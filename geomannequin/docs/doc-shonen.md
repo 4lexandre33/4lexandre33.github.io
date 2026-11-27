@@ -106,10 +106,48 @@ Cada cena:
 - **Catálogo:** linhas e buscas;
 - **inglês e manual:** os nomes em inglês dos objetos e o capítulo 65.
 
+## Teste cego (agente só com o capítulo 65) e correções
+O agente fez 8 tarefas, e todas compilaram:
+- navio na chuva à noite;
+- arena destruída com cena pronta;
+- vila ninja em festival;
+- praça espiritual abandonada na neve;
+- escola de feitiçaria energizada;
+- banquete da guilda;
+- nuvem voadora e gávea;
+- três cenas prontas.
+
+Quatro tarefas precisaram de uma segunda tentativa.
+
+**Corrigido:**
+- **Cor do modelo:** dois objetos com o mesmo modelo (por exemplo, dois baús pretos) perdiam a cor por causa da checagem de "cor repetida". Agora cada objeto fica com a cor do seu modelo.
+- **Espadachim:** as poses com espada larga agora seguram a espada.
+- **Veículo:**
+  - **tipo no lugar do nome:** `Kai embarca nuvemVoadora` explica que é preciso pôr o veículo com um nome e lista todos os veículos;
+  - **assento errado:** a última palavra da linha vira o assento, e o erro mostra a lista certa.
+- **Tamanho:** os objetos com `tamanho` não cresciam no desenho, só na colisão. Agora as peças acompanham a medida; por exemplo, o ringue de 16 m aparece com 16 m.
+- **Pessoa em cima de plataforma:** ficava escondida, desenhada por baixo do tampo. Isso valia também para o `palco` antigo. Agora é desenhada por cima.
+- **Degraus:** a pessoa fica na altura do degrau em que pisa.
+- **Atravessáveis:** círculos, cratera, cúpula, barreira, pilar de luz, fumaça e rastros não empurram mais ninguém.
+- **Trono e banquete:** nas cenas prontas, o vilão senta no trono e dois sentam em cadeiras à mesa.
+- **Navio:** quem está na gávea fica no cesto, ao lado do mastro, e não dentro dele.
+- **Neve:** as manchas de neve ficaram maiores e em maior número.
+- **Veículos novos:** bote, trem mágico, barco da guilda, nuvem e nave ficaram ocos, com piso; quem embarca não atravessa o casco.
+- **Cenas prontas:** as 3.000 enquadram todas as cabeças, e ninguém fica dentro dos objetos da cena.
+- **Catálogo:** a miniatura de cada modelo e de cada variante é desenhada na hora, porque o atlas só tem a base.
+- **Manual:**
+  - como pôr e embarcar o veículo;
+  - `base` para voar;
+  - hora e clima: só com variante, e só a hora muda no quadro;
+  - quantas pessoas cada situação pede;
+  - como ficar em cima de objetos.
+
 ## Limitações
 - **Lugares ao ar livre:** ficam esparsos na escala real, porque os objetos mantêm o tamanho.
 - **Poses geradas:** algumas ficam estranhas, mesmo dentro dos limites.
 - **Meditação:** nas cenas prontas, as pernas não ficam assentadas no chão.
 - **Altura dos objetos de cena:** não há altura de base; tudo fica no chão.
-- **Plano `costas-a` com a cúpula de energia:** a cúpula empurra as pessoas.
 - **Ondas de energia:** são rastros e esferas, não um feixe contínuo.
+- **Clima:** a chuva e a neve não são desenhadas no ar; aparecem só no chão (poças e manchas) e no prompt de imagem.
+- **Objetos do lugar e da cena pronta:** uma cena pronta não desvia dos objetos do lugar. Quem cai dentro de um é empurrado para fora, com aviso.
+- **Plano frontal do trono:** a cadeira pode cobrir quem está sentado.

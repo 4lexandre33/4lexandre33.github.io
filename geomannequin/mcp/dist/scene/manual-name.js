@@ -1310,7 +1310,7 @@ ${EXEMPLO_FILME}
     de magia, ondas de energia) — nenhum personagem, emblema, técnica ou cena de obra protegida. Os nomes são genéricos.
   OBJETOS (200 bases × 15 modelos = 3.000; "objeto TIPO "Nome" em (x,z) [gira g] [tamanho LxPxA] [modelo COR-ESTADO]"):
     MODELO = cor (vermelho, azul, dourado, preto, branco) + estado (novo, quebrado = peças tortas e entulho, energizado = anéis e
-    faíscas no chão). Sem modelo vale a cor normal. Ex.: objeto bauTesouro "Baú" em (1,0) modelo dourado-novo.
+    faíscas no chão). Sem modelo vale a cor normal. Vários objetos podem ter o mesmo modelo. Ex.: objeto bauTesouro "Baú" em (1,0) modelo dourado-novo.
     · piratas e mar: timaoNavio, canhaoNavio, balasCanhao, barrilPolvora, bauTesouro, mastroVela, bandeiraCaveira, ancoraPirata,
       lunetaTripe, redeCarga, pranchaPirata, canecaGigante, carneOsso, mesaBanquete, cadeiraCapitao, mapaTesouro, sinoNavio,
       lampiaoNavio, cordaEnrolada, gaiolaPrisao, figuraProa, caixoteFrutas, barrilRum, cartazRecompensa, cofreForte, fogueiraPraia,
@@ -1338,13 +1338,16 @@ ${EXEMPLO_FILME}
       chavesDouradas, cristalComunicacao, livroMagia, bigornaMagica, fogueiraDragao, palcoTaverna, cartazGuilda, espadaCristal,
       bauGuilda, estatuaMago, mesaAlquimia, portaGuilda, mapaContinente, baloesFesta, asasMagicas, cadeiraTaverna, pratoFesta,
       caldeiraoGuilda, espelhoMagia, relogioTorre
-    VEÍCULOS ("Kai embarca V ASSENTO"): bote (remador, proa) · navioPirata (timoneiro, proa, gavea, conves1-4, popa1-2) ·
-      tremMagico (banco1-3) · barcoGuilda (banco1-4) · nuvemVoadora (piloto em pé de lado, sentado) · naveRedonda (piloto, passageiro). Assento errado dá erro com a lista certa.
+    VEÍCULOS: primeiro PONHA o veículo com um nome (objeto navioPirata "Navio" em (0,-6)), depois embarque pelo NOME:
+      "Kai embarca Navio timoneiro". Para voar, dê altura com base: objeto nuvemVoadora "Nuvem" em (0,0) base 3 (metros).
+      Assentos: bote (remador, proa) · navioPirata (timoneiro, proa, gavea, conves1-4, popa1-2) ·
+      tremMagico (banco1-3) · barcoGuilda (banco1-4) · nuvemVoadora (piloto — em pé, de lado —; sentado) · naveRedonda (piloto, passageiro). Assento errado dá erro com a lista certa.
   LUGARES (120 bases × 25 variantes = 3.000; "local preset TIPO [variante ESTADO-CLIMA] [largura L] [profundidade P] [nome "X"]"):
     VARIANTE = estado (intacto, destruido = crateras, pilares quebrados e entulho; festival = lanternas e bandeirolas; abandonado =
     mato, pedras e telhas no chão; energizado = círculos mágicos, esferas e pilares de luz) + clima ou hora (dia, noite = tochas,
-    entardecer, chuva = poças e céu fechado, neve = montes de neve). O lugar já traz "hora" e "clima"; o quadro herda (e pode mudar
-    com "quadro 1 local "X" hora noite"). COM VARIANTE O NOME GANHA O SUFIXO ("Arena do torneio (destruído, entardecer)"): dê nome "X"
+    entardecer, chuva = poças e céu fechado, neve = montes de neve). Com variante, o lugar traz "hora" e "clima" e o quadro herda;
+    no quadro só se muda a HORA ("quadro 1 local "X" hora noite"). Noite com chuva: variante ESTADO-chuva + "hora noite" no quadro.
+    Sem variante não há hora nem clima. COM VARIANTE O NOME GANHA O SUFIXO ("Arena do torneio (destruído, entardecer)"): dê nome "X"
     para usar um nome curto no quadro.
     · Piratas e mar: conves-navio, porto-pirata, ilha-tesouro, taverna-porto, mercado-porto, estaleiro, caverna-tesouro,
       fortaleza-marinha, conves-restaurante, coliseu-ilha, ilha-gelo, floresta-gigante, cidade-canais, ilha-vulcao, base-naval,
@@ -1367,6 +1370,9 @@ ${EXEMPLO_FILME}
       ilha-sagrada, mercado-festival, canal-pontes, torre-magos, caverna-cristais, termas
     Cada lugar tem as MARCAS (locais_prontos mostra; ex.: arena-torneio → "canto 1", "canto 2", "centro"; conves-navio → "timão",
     "proa", "mastro") e a câmera sugerida. Interiores são salas vazadas (capítulo 64).
+    EM CIMA DE UM OBJETO: ponha a pessoa nas coordenadas dele ("Kai em (x,z)" ou "Kai em marca "M""). Em ringueTorneio,
+    palcoTaverna, telhadoVila e degrausInfinitos ela sobe para o tampo; em objetos de luz e de chão (circuloMagico, circuloRitual,
+    cratera, cupulaEnergia, barreiraNegra, pilarEnergia, rastrosEnergia, fumacaBomba…) ela pode ficar dentro.
   POSES (3.011; "Kai pose NOME"; cada uma difere ≥ 66° de TODAS as outras do programa, sem o corpo atravessar). O nome junta
     FAMÍLIA + BASE + BRAÇOS [+ variação OlhaLado/Tronco/Recua/Frente] [+ Esq = espelhada]. Famílias (19): ondaEnergia, aura,
     pirataAventura, espadachim, feiticeiro, ninjaVila, magoGuilda, chegada, rival, ferido, comedia, banquete, juramento, voo,
@@ -1377,7 +1383,8 @@ ${EXEMPLO_FILME}
     rivalEmpeCostasViradas, feridoAjoelhadoMaoBarriga, comediaEmpeChoroCachoeira, banqueteSentadoDevorando, juramentoEmpeMaoCentro,
     vooVooBracosAbertos, golpeFinalArcoSocoCarregado, vilaoPoderFlutuandoDedoBaixo, treinoChaoFlexaoUmBraco, reacaoRecuoSurpresa,
     posturaLutaArcoUmPunhoAlto. Nem toda combinação existe (as parecidas demais foram podadas): busque no Catálogo ("onda", "aura",
-    "ninja", "pirata", "banquete"…); nome errado dá erro com a sugestão. As poses de espada já vêm com a katana.
+    "ninja", "pirata", "banquete"…); nome errado dá erro com a sugestão. As poses de espadachim e de golpe com espada já vêm
+    segurando a espada (ou a katana); as de ninja, a kunai.
   CENAS PRONTAS (3.000; DENTRO do quadro: "cena preset shonen.SITUAÇÃO.ENCENAÇÃO.PLANO com Kai, Mira"):
     40 SITUAÇÕES: duelo-olhar, choque-energia, choque-espadas, golpe-final, carga-aura, despertar, onda-carrega, chegada-heroi,
       chegada-equipe, vilao-trono, vilao-ri, cercado, costas-costas, emboscada-telhado, perseguicao, salto-ataque, resgate, juramento,
@@ -1388,8 +1395,11 @@ ${EXEMPLO_FILME}
     25 PLANOS: geral, conjunto, inteiro-a, americano-a, medio-a, close-a, olhos-a, contra-heroico, contra-grupo, plongee, aereo,
       holandes-a, holandes-grupo, perfil, perfil-oposto, costas-a, ombro-a, ombro-b, close-b, medio-b, pes, medio-lado, painel-largo,
       tele, giro-90 ("-a" = no primeiro do elenco; "-b" = no segundo).
-    A cena arruma o elenco (posição, giro e pose), põe os objetos (cratera, esfera, mesa de banquete…) e a câmera. Quantas pessoas
-    cada situação pede: veja o Catálogo (tipo Pré-configurações, "Mangá de ação") ou catalogo_poses tipo "preset".
+    A cena arruma o elenco (posição, giro e pose), põe os objetos (cratera, esfera, mesa de banquete, trono…) e a câmera; no trono e no
+    banquete quem senta senta de verdade. QUANTAS PESSOAS: 1 — carga-aura, onda-carrega, meditacao, invocacao, espirito-portao;
+    3 — chegada-heroi, vilao-trono, emboscada-telhado, despedida-amigos, festa-guilda, abordagem, exame-ninja, comedia-briga;
+    4 — chegada-equipe, juramento, banquete; 5 — cercado; as outras 23, 2. Com gente de menos, o erro
+    diz quantas faltam.
   EXEMPLO COMPLETO:
       local preset arena-torneio variante destruido-entardecer nome "Arena"
         objeto esferaEnergia "Esfera" em (0,2) modelo azul-energizado
