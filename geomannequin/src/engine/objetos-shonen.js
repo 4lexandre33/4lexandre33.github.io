@@ -258,6 +258,8 @@ function shVariar(base, o) { const M = shModelo(o && o.modelo), ps = base.partes
     for (let k = 0; k < 6; k++) { const a = k * 1.047, y = H * (0.3 + (k % 3) * 0.25); ps.push(Object.assign(E([Math.cos(a) * R * 0.9, y, Math.sin(a) * R * 0.9], [0.28, 0.5, 0.28]), { cor: ce })); } }
   return ps; }
 const OBJ_SHONEN = {};
+/* plataformas: quem fica em cima sobe para o tampo (fração da altura) em vez de ser empurrado para fora */
+Object.assign(S.ringueTorneio, { plataforma: 0.85 }); Object.assign(S.palcoTaverna, { plataforma: 0.4 }); Object.assign(S.telhadoVila, { plataforma: 0.8 });
 for (const [id, b] of Object.entries(S)) OBJ_SHONEN[id] = Object.assign({}, b, { modelos: SH_MODELOS.slice(), shonen: true, corModelo: m => shModelo(m).cor, partes: o => shVariar(b, o) });
 const SINONIMOS_SHONEN = { "navio pirata": "navioPirata", timao: "timaoNavio", "timão": "timaoNavio", "barril de polvora": "barrilPolvora", "bau do tesouro": "bauTesouro", "baú do tesouro": "bauTesouro", "carne no osso": "carneOsso", "boneco de madeira": "bonecoMadeira",
   "barraca de lamen": "barracaLamen", "barraca de ramen": "barracaLamen", "portao da vila": "portaoVila", "torii": "toriiVermelho", "pergaminho": "pergaminhoGrande", "nuvem voadora": "nuvemVoadora", "bastao magico": "bastaoExtensivel", "quadro de pedidos": "quadroPedidos",

@@ -61,7 +61,7 @@ function acTexto(m) {
     case "atitude": return AC_EL1 + "quadro 1 inteiro alvo Kai lado 3/4\n  Kai em (0,0) atitude " + m.v + "\n";
     case "interacao": return AC_EL2 + "quadro 1 inteiro alvo Kai, Mira lado perfil\n  Kai em (0,0) interacao " + m.v + " com Mira\n";
     case "efeito": return AC_EL1 + "quadro 1 inteiro alvo Kai lado 3/4\n  Kai em (0,0) efeito " + m.v + " colorido\n";
-    case "objeto": return AC_EL1 + "quadro 1 conjunto alvo Kai lado 3/4\n  Kai em (-0.6,0)\n  objeto " + m.v + ' "o" em (0.5,0.3)\n';
+    case "objeto": { const [t, md] = String(m.v).split("@"); return AC_EL1 + "quadro 1 conjunto alvo Kai lado 3/4\n  Kai em (-0.6,0)\n  objeto " + t + ' "o" em (0.5,0.3)' + (md ? " modelo " + md : "") + "\n"; }
     case "corpo": return "elenco\n  Kai relevante corpo " + (/^(magro|atletico|musculoso|cheio)$/.test(m.v) ? "masculino " + m.v : m.v) + "\nquadro 1 inteiro alvo Kai lado 3/4\n  Kai em (0,0)\n";
     case "especie": return "elenco\n  Trovao animal " + m.v + "\nquadro 1 alvo Trovao\n  Trovao em (0,0) gira 90\n";
     case "apose": return "elenco\n  Trovao animal cavalo\nquadro 1 alvo Trovao\n  Trovao em (0,0) gira 90 pose " + m.v + "\n";
@@ -73,7 +73,7 @@ function acTexto(m) {
     case "pose": return AC_EL1 + "quadro 1 inteiro alvo Kai lado 3/4\n  Kai em (0,0) pose " + m.v + "\n";
     case "narrativa": return NR.has(m.v) ? nrDemoTexto(m.v) : "";
     case "nramo": return NR.has(m.exemplo) ? nrDemoTexto(m.exemplo) : "";
-    case "localpronto": { try { const L = localPronto(m.v); return L.codigo + "elenco\n  Kai\nquadro 1 local \"" + L.nome + "\" geral angulo plongee\n  Kai em (0,0)\n"; } catch (e) { return ""; } }
+    case "localpronto": { try { const [tv, va] = String(m.v).split("@"), L = localPronto(tv, va ? { variante: va } : {}); return L.codigo + "elenco\n  Kai\nquadro 1 local \"" + L.nome + "\" geral angulo plongee\n  Kai em (0,0)\n"; } catch (e) { return ""; } }
     case "golpe": { const g = listaGolpes().find(x => x.nome === m.v); return g ? AC_EL1 + "quadro 1 inteiro alvo Kai lado 3/4\n  Kai em (0,0) segura " + g.teste + " como " + g.nome + "\n" : ""; }
   } return ""; }
 /* ===== miniaturas prontas (atlas gerados por ferramentas/miniaturas.mjs): instantâneas; sem atlas, desenha na hora ===== */

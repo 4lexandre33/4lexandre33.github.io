@@ -1631,7 +1631,8 @@ function nmCompilar0(texto, opts = {}) {
         /* ninguém dentro de parede, poço, banca…: sai pelo lado mais perto (e avisa) */
         SCN.list.forEach(it => { if (it.oculto || it.name === "__vazio__") return; let o = nmDentroDe(it, Q.segurados);
           /* em cima de um nível (plataforma, mezanino, passarela): sobe para o topo em vez de sair */
-          if (o && o.nivel && o.chao !== true) { it.params.bodyLift = (o.base || 0) + o.alt; it.params.ground = 0; o = nmDentroDe(it, Q.segurados); }
+          const plat = o && COMPOSTOS[o.tipo] && COMPOSTOS[o.tipo].plataforma; /* objeto-plataforma (ringue, tatame, palco, telhado): sobe no tampo */
+          if (o && (o.nivel || plat) && o.chao !== true) { it.params.bodyLift = (o.base || 0) + o.alt * (typeof plat === "number" ? plat : 1); it.params.ground = 0; const o0 = o; o = nmDentroDe(it, Q.segurados); if (o === o0) o = null; }
           /* numa escada: fica no degrau da altura daquele ponto */
           if (o && o.tipo === "rampaDegraus") { const g = (o.giro || 0) * Math.PI / 180, dx = it.params.wx - o.x, dz = it.params.wz - o.z, lz = dx * Math.sin(g) + dz * Math.cos(g), t = Math.max(0, Math.min(1, (lz + o.prof / 2) / o.prof));
             it.params.bodyLift = (o.base || 0) + o.alt * t; it.params.ground = 0; o = null; }

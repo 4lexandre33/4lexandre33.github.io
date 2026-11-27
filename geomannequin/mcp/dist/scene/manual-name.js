@@ -1304,7 +1304,109 @@ ${EXEMPLO_FILME}
   CATÁLOGO: tipo "Lugares prontos" (78, com miniatura e a linha "local preset TIPO") e "Objetos e veículos" agora com miniatura
     (antes ficavam em branco) e os grupos Comércio, Saúde e escola, Natureza, Fantasia e terror. A busca pelo nome exato do objeto
     põe o objeto primeiro ("moto" → a moto).
-  MCP: catalogo_poses tipo "lugar" (com camera e marcas) e objeto_da_pose nas poses · locais_prontos lista os 78 com marcas e câmera.`;
+  MCP: catalogo_poses tipo "lugar" (com camera e marcas) e objeto_da_pose nas poses · locais_prontos lista os 78 com marcas e câmera.
+65. MANGÁ DE AÇÃO: 3.011 POSES, 3.000 OBJETOS, 3.000 LUGARES E 3.000 CENAS PRONTAS
+  ORIGINAL: tudo é INSPIRADO no clima dos mangás de ação (piratas, torneios, vilas ninja, espadas e espíritos, feitiçaria, guildas
+    de magia, ondas de energia) — nenhum personagem, emblema, técnica ou cena de obra protegida. Os nomes são genéricos.
+  OBJETOS (200 bases × 15 modelos = 3.000; "objeto TIPO "Nome" em (x,z) [gira g] [tamanho LxPxA] [modelo COR-ESTADO]"):
+    MODELO = cor (vermelho, azul, dourado, preto, branco) + estado (novo, quebrado = peças tortas e entulho, energizado = anéis e
+    faíscas no chão). Sem modelo vale a cor normal. Ex.: objeto bauTesouro "Baú" em (1,0) modelo dourado-novo.
+    · piratas e mar: timaoNavio, canhaoNavio, balasCanhao, barrilPolvora, bauTesouro, mastroVela, bandeiraCaveira, ancoraPirata,
+      lunetaTripe, redeCarga, pranchaPirata, canecaGigante, carneOsso, mesaBanquete, cadeiraCapitao, mapaTesouro, sinoNavio,
+      lampiaoNavio, cordaEnrolada, gaiolaPrisao, figuraProa, caixoteFrutas, barrilRum, cartazRecompensa, cofreForte, fogueiraPraia,
+      rochaPraia, palmeiraTorta, botijaoAgua, relogioAreia, boiaPorto
+    · torneio e treino: ringueTorneio (plataforma: quem fica em cima sobe), placarTorneio, gongoTorneio, bonecoMadeira, postesTreino,
+      rochaGigante, haltereGigante, cascoPeso, troncoTreino, baldesAgua, cachoeiraTreino, arquibancadaTorneio, bandeirolasTorneio,
+      microfoneLocutor, cinturaoCampeao, trofeuTorneio, dojoPlaca, suporteArmas, barrisAreia, escadariaTemplo, sinoVitoria,
+      lanchoneteTorneio, tatameRedondo, bandeiraLargada
+    · batalha e energia: cratera, pilarQuebrado, paredeRachada, arvoreQuebrada, pedregulhos, carroAmassado, posteTorto, pilarEnergia,
+      esferaEnergia, cupulaEnergia, circuloMagico, rastrosEnergia, ondaEnergia, radarBolso, camaraGravidade, tanqueCura,
+      armaduraBatalha, bastaoExtensivel, capsulaViagem
+    · vila ninja: portaoVila, toriiVermelho, barracaLamen, tigelaMacarrao, pergaminhoGrande, pergaminhoAberto, alvoTreino, torreVigia,
+      telhadoVila (de correr em cima), lanternaPapel, lanternaPedra, bambuzal, ponteArco, estatuaRosto, kotatsu, futon, biombo,
+      bancoMadeiraVila, pocoVila, cartazMissoes, caixaKunai, mascaraAnimal, arvoreTreino, toraSubstituta, fumacaBomba,
+      pergaminhoInvocacao, bancoDeTreino, telhaQuebrada, estandarteVila, lagoCarpas, mesaChaBaixa, almofadaZabuton
+    · espadas e espíritos: espadaLarga, portalPapel, borboletaNegra, haoriCabide, mascaraOssea, torreBranca, cidadeEspiritoPorta,
+      lanternaEspirito, cristalAprisiona, tronoBranco, fileiraLanternasPedra, ossosCriatura, lapideEspirito, sinoEspirito,
+      cortinaDividida, degrausInfinitos, estacaoPortal, bancoCapitao, bonecoPanoVazio, jarroCinzas, altarOferenda, pedraMeditacao,
+      tochaAzul, ponteCorrente, relogioSol, vasoFlores, arcoTemplo, espadaCaixa, almofadaOracao
+    · feitiçaria e maldições: talismaParede, seloCaixa, bonecoPalha, circuloRitual, barreiraNegra, carteiraQuebrada, uniformeCabide,
+      espelhoMaldito, criaturaMaldicao, caveiraVelas, correntePresa, santuarioDemoniaco, bancoTreinoEscola, vagaoAbandonado,
+      olhoGigante, sinalTransito, caixaMaquinaVenda, bancoParada, bastaoCranio, tumbaSelada, mesaAutopsia, vasoSakura,
+      predioDestruido, faixaPolicial, telefonePublico, arquivoCasos, reliquiaEstojo, corredorEscola, velasFila, mesaLanchonete, traveVelha
+    · guilda de magia: balcaoGuilda, quadroPedidos, mesaLongaGuilda, bancoTaverna, barrilCerveja, tronoMestre, estandarteGuilda,
+      chavesDouradas, cristalComunicacao, livroMagia, bigornaMagica, fogueiraDragao, palcoTaverna, cartazGuilda, espadaCristal,
+      bauGuilda, estatuaMago, mesaAlquimia, portaGuilda, mapaContinente, baloesFesta, asasMagicas, cadeiraTaverna, pratoFesta,
+      caldeiraoGuilda, espelhoMagia, relogioTorre
+    VEÍCULOS ("Kai embarca V ASSENTO"): bote (remador, proa) · navioPirata (timoneiro, proa, gavea, conves1-4, popa1-2) ·
+      tremMagico (banco1-3) · barcoGuilda (banco1-4) · nuvemVoadora (piloto em pé de lado, sentado) · naveRedonda (piloto, passageiro). Assento errado dá erro com a lista certa.
+  LUGARES (120 bases × 25 variantes = 3.000; "local preset TIPO [variante ESTADO-CLIMA] [largura L] [profundidade P] [nome "X"]"):
+    VARIANTE = estado (intacto, destruido = crateras, pilares quebrados e entulho; festival = lanternas e bandeirolas; abandonado =
+    mato, pedras e telhas no chão; energizado = círculos mágicos, esferas e pilares de luz) + clima ou hora (dia, noite = tochas,
+    entardecer, chuva = poças e céu fechado, neve = montes de neve). O lugar já traz "hora" e "clima"; o quadro herda (e pode mudar
+    com "quadro 1 local "X" hora noite"). COM VARIANTE O NOME GANHA O SUFIXO ("Arena do torneio (destruído, entardecer)"): dê nome "X"
+    para usar um nome curto no quadro.
+    · Piratas e mar: conves-navio, porto-pirata, ilha-tesouro, taverna-porto, mercado-porto, estaleiro, caverna-tesouro,
+      fortaleza-marinha, conves-restaurante, coliseu-ilha, ilha-gelo, floresta-gigante, cidade-canais, ilha-vulcao, base-naval,
+      cais-noturno, vila-pescadores, deserto-reino, ilha-ceu, prisao-subaquatica
+    · Torneio e treino: arena-torneio, deserto-rochoso, casinha-ilha, templo-celeste, sala-tempo, camara-gravidade, cidade-futura,
+      campo-treino-montanha, planeta-pequeno, laboratorio-genio, cidade-arrasada, desfiladeiro, campo-rochas, quartel-inimigo,
+      lago-montanha, dojo-montanha, tenda-torneio, ruinas-batalha, estrada-montanha, loja-capsulas
+    · Vila ninja: portao-vila-ninja, rua-vila-ninja, telhados-vila, campo-treino-ninja, floresta-ninja, barraca-lamen, sala-lider,
+      academia-ninja, ponte-abismo, vale-estatuas, esconderijo, arena-exame, vila-chuvosa, vila-areia, cemiterio-vila, hospital-vila,
+      pantano-nevoa, mercado-noturno, templo-montanha, campo-guerra
+    · Espadas e espíritos: bairro-espiritos, praca-portal, patio-torre-branca, corredor-palacio, salao-capitaes, deserto-branco-lua,
+      sala-trono-branco, rua-cidade-moderna, telhado-escola, rio-ponte-noite, colina-prisao, subsolo-treino, ruas-antigas,
+      cemiterio-espiritos, floresta-morta, cidade-falsa, lago-espiritual, ponte-abismo-espiritual, escritorio-loja, sala-conselho
+    · Feitiçaria e maldições: patio-escola-feiticeiros, sala-aula-feiticeiros, dormitorio-escola, corredor-assombrado, ginasio-escola,
+      estacao-metro-maldita, cruzamento-noite, beco-neon, predio-abandonado, hospital-abandonado, parque-abandonado,
+      santuario-montanha, bambuzal-noite, lanchonete-esquina, cinema-velho, apartamento-pequeno, deposito-subsolo, terraco-predio,
+      ponte-cidade, templo-maldicao
+    · Guilda de magia: salao-guilda, bar-guilda, praca-cidade-magica, catedral, biblioteca-magica, arena-magia, montanha-nevada,
+      praia-festival, floresta-magica, salao-castelo, porto-cidade-magica, estacao-trem-magico, vila-cerejeiras, ruinas-dragao,
+      ilha-sagrada, mercado-festival, canal-pontes, torre-magos, caverna-cristais, termas
+    Cada lugar tem as MARCAS (locais_prontos mostra; ex.: arena-torneio → "canto 1", "canto 2", "centro"; conves-navio → "timão",
+    "proa", "mastro") e a câmera sugerida. Interiores são salas vazadas (capítulo 64).
+  POSES (3.011; "Kai pose NOME"; cada uma difere ≥ 66° de TODAS as outras do programa, sem o corpo atravessar). O nome junta
+    FAMÍLIA + BASE + BRAÇOS [+ variação OlhaLado/Tronco/Recua/Frente] [+ Esq = espelhada]. Famílias (19): ondaEnergia, aura,
+    pirataAventura, espadachim, feiticeiro, ninjaVila, magoGuilda, chegada, rival, ferido, comedia, banquete, juramento, voo,
+    golpeFinal, vilaoPoder, treino, reacao, posturaLuta. Bases: Arco, Aberta, LadoBaixo, Ar, Pouso, Recuo, CorridaInclinada, Empe,
+    Peso, Sentado, Chao, Joelho, Ajoelhado, Deitado, Brucos, Ponta, UmPe, Flutuando, Voo.
+    Exemplos que existem: ondaEnergiaArcoUmaPalma, auraAbertaPunhosTensos, pirataAventuraEmpeMaoChapeu, espadachimArcoEspadaOmbro,
+    feiticeiroAbertaSeloDedos, ninjaVilaCorridaInclinadaSeloCobra, magoGuildaEmpePunhoChamas, chegadaPousoCapaMao,
+    rivalEmpeCostasViradas, feridoAjoelhadoMaoBarriga, comediaEmpeChoroCachoeira, banqueteSentadoDevorando, juramentoEmpeMaoCentro,
+    vooVooBracosAbertos, golpeFinalArcoSocoCarregado, vilaoPoderFlutuandoDedoBaixo, treinoChaoFlexaoUmBraco, reacaoRecuoSurpresa,
+    posturaLutaArcoUmPunhoAlto. Nem toda combinação existe (as parecidas demais foram podadas): busque no Catálogo ("onda", "aura",
+    "ninja", "pirata", "banquete"…); nome errado dá erro com a sugestão. As poses de espada já vêm com a katana.
+  CENAS PRONTAS (3.000; DENTRO do quadro: "cena preset shonen.SITUAÇÃO.ENCENAÇÃO.PLANO com Kai, Mira"):
+    40 SITUAÇÕES: duelo-olhar, choque-energia, choque-espadas, golpe-final, carga-aura, despertar, onda-carrega, chegada-heroi,
+      chegada-equipe, vilao-trono, vilao-ri, cercado, costas-costas, emboscada-telhado, perseguicao, salto-ataque, resgate, juramento,
+      despedida-amigos, banquete, festa-guilda, treino-mestre, treino-rocha, meditacao, selo-ritual, barreira, invocacao,
+      feitico-cidade, pirata-proa, abordagem, tesouro, exame-ninja, portao-vila, capitao-chega, espirito-portao, comedia-briga,
+      comedia-fome, derrota-chuva, rival-reconhece, voo-ceu.
+    3 ENCENAÇÕES: perto · afastados (×1,7) · diagonal (35°).
+    25 PLANOS: geral, conjunto, inteiro-a, americano-a, medio-a, close-a, olhos-a, contra-heroico, contra-grupo, plongee, aereo,
+      holandes-a, holandes-grupo, perfil, perfil-oposto, costas-a, ombro-a, ombro-b, close-b, medio-b, pes, medio-lado, painel-largo,
+      tele, giro-90 ("-a" = no primeiro do elenco; "-b" = no segundo).
+    A cena arruma o elenco (posição, giro e pose), põe os objetos (cratera, esfera, mesa de banquete…) e a câmera. Quantas pessoas
+    cada situação pede: veja o Catálogo (tipo Pré-configurações, "Mangá de ação") ou catalogo_poses tipo "preset".
+  EXEMPLO COMPLETO:
+      local preset arena-torneio variante destruido-entardecer nome "Arena"
+        objeto esferaEnergia "Esfera" em (0,2) modelo azul-energizado
+      elenco
+        Kai
+        Mira
+      quadro 1 local "Arena"
+        Kai em marca "canto 1"
+        Mira em marca "canto 2"
+        Kai pose ondaEnergiaArcoUmaPalma
+        Mira pose posturaLutaArcoUmPunhoAlto
+      quadro 2 local "Arena"
+        cena preset shonen.choque-energia.afastados.contra-heroico com Kai, Mira
+  CATÁLOGO: "Objetos › Mangá de ação" (cada modelo é um item com miniatura: "bauTesouro dourado-quebrado"), "Lugares › Mangá de
+    ação › família" (cada variante é um item), as poses pelas famílias e as cenas em Pré-configurações › Mangá de ação.
+  MCP: catalogo_poses (tipo objeto, lugar, pose, preset; a linha já vem com modelo/variante) · locais_prontos (os 198 lugares, com
+    variantes) · linha_no_palco com qualquer linha acima.`;
 }
 
 /* ===================== CATÁLOGO DSL: todas as poses e animações em código (para mandar à IA de fora) ===================== */

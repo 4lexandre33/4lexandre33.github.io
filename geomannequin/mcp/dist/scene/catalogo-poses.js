@@ -88,14 +88,22 @@ function cxMontar() { const itens = [], B = pdParams({});
   /* objetos, veículos e instrumentos: categoria pelo grupo; a linha cria o objeto e o uso sugere senta-em / deita-em / toca / embarca / segura */
   const CX_GOBJ = { sala: "Casa/Sala e quarto", quarto: "Casa/Sala e quarto", cozinha: "Casa/Cozinha", banheiro: "Casa/Banheiro e serviço", servico: "Casa/Banheiro e serviço", escritorio: "Trabalho e escola/Escritório", escola: "Trabalho e escola/Escola", rua: "Rua e lazer/Rua", lazer: "Rua e lazer/Lazer",
     instrumento: "Música/Instrumentos", veiculo: "Veículos", cenario: "Cenário", forma: "Formas", carga: "Carga", viagem: "Viagem", trabalho: "Trabalho e escola/Ferramentas", "construção": "Construção", esporte: "Esporte", ferramenta: "Trabalho e escola/Ferramentas", rodas: "Carga", porta: "Portas", cotidiano: "Cotidiano (de mão)", magico: "Fantasia", comercio: "Comércio", saude: "Saúde e escola/Saúde", natureza: "Natureza", fantasia: "Fantasia e terror" };
+  const CX_GSH = { pirata: "Piratas e mar", torneio: "Torneio e treino", batalha: "Destroços de batalha", energia: "Energia e viagem", ninja: "Vila ninja", espiritual: "Espadas e espíritos", maldicao: "Feitiçaria e maldições", guilda: "Guilda de magia" };
   for (const [tipo, t] of Object.entries(TIPOS_OBJETO)) { const T = COMPOSTOS[tipo] || {}, g = t.grupo || "forma"; if (g === "animal" || /^arma|escudo/.test(g)) continue;
     const sub = CX_GOBJ[g] || "Objetos", veic = T.veiculo ? (T.veiculo === "agua" ? "Água" : T.veiculo === "ar" ? "Ar" : "Terra") : null, arv = ["Objetos"].concat((veic ? "Veículos/" + veic : sub).split("/"));
     const uso = T.assentos ? "embarca" : T.toca ? "toca" : T.deita ? "deita-em" : T.assento ? "senta-em" : T.pegas ? "segura" : "";
     const i = cxItemBase({ id: "obj:" + tipo, tipo: "objeto", ref: tipo, nome: t.nome, apelidos: [t.nome], en: "", tag: arv.slice(1).join("/"), desc: t.nome + " " + uso + (T.assentos ? " assentos " + Object.keys(T.assentos({})).join(" ") : ""), pessoas: 1, nivel: "em-pe", intensidade: 1, emocao: "neutra", contato: false, objeto: true });
-    i.arvore = arv; i.uso = uso; i.busca += " " + cxNorm(tipo) + " " + cxRaiz(cxNorm(tipo)) + " "; /* o nome do tipo (camaHospital) também acha */ itens.push(i); }
+    i.arvore = arv; i.uso = uso; i.busca += " " + cxNorm(tipo) + " " + cxRaiz(cxNorm(tipo)) + " "; /* o nome do tipo (camaHospital) também acha */
+    if (T.shonen) { /* objetos de mangá de ação: 15 modelos (5 cores × 3 estados), cada um é um item */ const gn = CX_GSH[g] || "Outros"; i.arvore = ["Objetos", "Mangá de ação", gn]; i.tag = "Mangá de ação/" + gn; i.generos = ["acao"].concat(i.generos.filter(x => x !== "cotidiano")); i.busca += " manga shonen anime acao ";
+      for (const md of T.modelos || []) { const [c, e] = md.split("-"), j = Object.assign({}, i, { id: "obj:" + tipo + "@" + md, nome: t.nome + " — " + c + (e === "novo" ? "" : ", " + e), apelidos: [t.nome], modelo: md, busca: i.busca + " " + c + " " + e + " " + cxNorm(md) + " " }); j.arvore = i.arvore.concat([e === "novo" ? "Novos" : e === "quebrado" ? "Quebrados" : "Energizados"]); itens.push(j); } }
+    itens.push(i); }
   /* lugares prontos (local preset): planta com chão, paredes, objetos, marcas e câmera sugerida */
   try { for (const l of listaLocaisProntos()) { const i = cxItemBase({ id: "lugar:" + l.tipo, tipo: "lugar", ref: l.tipo, nome: l.nome, apelidos: [l.tipo], en: "", tag: "Lugares/" + (l.grupo === "interior" ? "Interior" : "Exterior"), desc: l.desc + " " + (l.marcas || []).join(" "), pessoas: 1, nivel: "em-pe", intensidade: 1, emocao: "neutra", contato: false, objeto: true });
-    i.arvore = ["Lugares", l.grupo === "interior" ? "Interior" : "Exterior"]; i.busca += " " + cxNorm(l.tipo) + " " + cxRaiz(cxNorm(l.tipo)) + " "; i.camera = l.camera; i.marcas = l.marcas || []; itens.push(i); } } catch (e) { }
+    i.arvore = ["Lugares", l.grupo === "interior" ? "Interior" : "Exterior"]; i.busca += " " + cxNorm(l.tipo) + " " + cxRaiz(cxNorm(l.tipo)) + " "; i.camera = l.camera; i.marcas = l.marcas || [];
+    if (l.familia) { /* lugares de mangá de ação: 25 variantes (estado × clima), cada uma é um item */ i.arvore = ["Lugares", "Mangá de ação", l.familia]; i.tag = "Lugares/Mangá de ação/" + l.familia; i.generos = ["acao"].concat(i.generos.filter(x => x !== "cotidiano")); i.busca += " manga shonen anime acao " + cxNorm(l.familia) + " ";
+      for (const v of l.variantes || []) { const [e, c] = v.split("-"), rot = { intacto: "", destruido: "destruído", festival: "festival", abandonado: "abandonado", energizado: "energizado" }[e], rc = { dia: "dia", noite: "noite", entardecer: "entardecer", chuva: "chuva", neve: "neve" }[c];
+        const j = Object.assign({}, i, { id: "lugar:" + l.tipo + "@" + v, nome: l.nome + " — " + [rot, rc].filter(Boolean).join(", "), variante: v, busca: i.busca + " " + e + " " + c + " " + cxNorm(rot || "") + " " }); j.arvore = i.arvore.concat([rc[0].toUpperCase() + rc.slice(1)]); itens.push(j); } }
+    itens.push(i); } } catch (e) { }
   /* poses que pedem um objeto (POSE_OBJETO): a pose marca "com objeto" e o bloco de texto já põe o objeto */
   /* gêneros de cinema das poses novas ("Cinema/Romance" → romance…) */
   const CX_CINE = { romance: "romance", noir: "suspense", faroeste: "faroeste", espionagem: "acao", "comedia fisica": "comedia", "poster e hq": "acao" };
@@ -136,8 +144,8 @@ function cxLinha(item, nomes0 = []) { const q = x => /^[A-Za-zÀ-ÿ][\wÀ-ÿ]*$/
   case "pose": return n[0] + " pose " + item.ref; case "interacao": return n[0] + ", " + (n[1] || "Mira") + " interacao " + item.ref;
   case "grupo": return "grupo-pose " + item.ref + (nomes.length ? " com " + nomes.slice(0, item.pessoas).join(", ") : ""); case "situacao": return "situacao " + item.ref + (nomes.length ? " com " + nomes.slice(0, item.pessoas).join(", ") : ""); case "animacao": return "0s " + n[0] + " anima " + item.ref;
   case "preset": return "cena preset " + item.ref + " com " + n.slice(0, Math.max(1, item.pessoas)).join(", ");
-  case "objeto": { const nm = item.ref.charAt(0).toUpperCase() + item.ref.slice(1); return "objeto " + item.ref + ' "' + nm + '" em (1.5,0)'; }
-  case "lugar": return "local preset " + item.ref; } return ""; }
+  case "objeto": { const nm = item.ref.charAt(0).toUpperCase() + item.ref.slice(1); return "objeto " + item.ref + ' "' + nm + '" em (1.5,0)' + (item.modelo ? " modelo " + item.modelo : ""); }
+  case "lugar": return "local preset " + item.ref + (item.variante ? " variante " + item.variante : ""); } return ""; }
 /* como usar o objeto (segunda linha do bloco de texto) */
 function cxUsoObjeto(item, quem = "Kai") { const nm = item.ref.charAt(0).toUpperCase() + item.ref.slice(1); return !item.uso ? "" : item.uso === "segura" ? quem + " segura " + item.ref : quem + " " + item.uso + " " + nm; }
 /* ---------- miniatura de grupo (bonecos de linha na frente, mais longe = mais alto e menor; planta no canto) ---------- */
@@ -153,8 +161,8 @@ function cxMiniatura(item, o = {}) { try { if (item.tipo === "pose") return pdMi
     if (item.tipo === "grupo") return cxMiniaturaGrupo(GRUPOS_POSES[item.ref], o);
     if (item.tipo === "situacao") return cxMiniaturaGrupo(SITUACOES[item.ref], o);
     if (item.tipo === "interacao") { const d = PARES[item.ref]; if (d) return cxMiniaturaGrupo({ nome: item.nome, papeis: [{ pose: (d.A && d.A.pose) || "empe", x: 0, z: 0, g: 0 }, { pose: (d.B && d.B.pose) || "empe", x: -(d.l || 0) * 0.114, z: (d.f || 3) * 0.114, g: d.giro || 180 }] }, o); }
-    if (item.tipo === "objeto") return pdMiniaturaItem({ tipo: "objeto", v: item.ref });
-    if (item.tipo === "lugar") return pdMiniaturaItem({ tipo: "localpronto", v: item.ref });
+    if (item.tipo === "objeto") return pdMiniaturaItem({ tipo: "objeto", v: item.ref + (item.modelo ? "@" + item.modelo : "") });
+    if (item.tipo === "lugar") return pdMiniaturaItem({ tipo: "localpronto", v: item.ref + (item.variante ? "@" + item.variante : "") });
     if (item.tipo === "preset") { const d = PRECONFIG[item.ref]; if (d && d.arranjo) return cxMiniaturaGrupo({ nome: d.nome, papeis: d.papeis.map(p => { const a = d.arranjo[p] || {}; return { pose: a.pose || "empe", x: a.x || 0, z: a.z || 0, g: a.g || 0 }; }) }, o); }
   } catch (e) { } return ""; }
 function cxResumo() { const { itens } = cxIndice(), c = {}; itens.forEach(i => { c[i.tipo] = (c[i.tipo] || 0) + 1; }); return { total: itens.length, porTipo: c, novos: itens.filter(i => i.novo).length, eixos: CX_EIXOS }; }
