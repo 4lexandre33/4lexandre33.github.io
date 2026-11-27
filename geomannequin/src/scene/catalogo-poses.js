@@ -97,6 +97,9 @@ function cxMontar() { const itens = [], B = pdParams({});
   try { for (const l of listaLocaisProntos()) { const i = cxItemBase({ id: "lugar:" + l.tipo, tipo: "lugar", ref: l.tipo, nome: l.nome, apelidos: [l.tipo], en: "", tag: "Lugares/" + (l.grupo === "interior" ? "Interior" : "Exterior"), desc: l.desc + " " + (l.marcas || []).join(" "), pessoas: 1, nivel: "em-pe", intensidade: 1, emocao: "neutra", contato: false, objeto: true });
     i.arvore = ["Lugares", l.grupo === "interior" ? "Interior" : "Exterior"]; i.busca += " " + cxNorm(l.tipo) + " " + cxRaiz(cxNorm(l.tipo)) + " "; i.camera = l.camera; i.marcas = l.marcas || []; itens.push(i); } } catch (e) { }
   /* poses que pedem um objeto (POSE_OBJETO): a pose marca "com objeto" e o bloco de texto já põe o objeto */
+  /* gêneros de cinema das poses novas ("Cinema/Romance" → romance…) */
+  const CX_CINE = { romance: "romance", noir: "suspense", faroeste: "faroeste", espionagem: "acao", "comedia fisica": "comedia", "poster e hq": "acao" };
+  for (const i of itens) if (i.tipo === "pose" && i.arvore[0] === "Cinema") { const g = CX_CINE[cxNorm(i.arvore[1] || "")]; if (g && !i.generos.includes(g)) { i.generos = [g].concat(i.generos.filter(x => x !== "cotidiano")); i.busca += " " + g + " "; } }
   for (const i of itens) if (i.tipo === "pose" && POSE_OBJETO[i.ref]) { i.objeto = true; i.usaObjeto = POSE_OBJETO[i.ref]; i.busca += " " + cxNorm(POSE_OBJETO[i.ref]) + " "; }
   const porId = new Map(itens.map(i => [i.id, i])); CX_IDX = { itens, porId }; return CX_IDX; }
 function cxIndice() { return CX_IDX || cxMontar(); }

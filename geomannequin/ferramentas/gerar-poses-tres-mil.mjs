@@ -346,6 +346,8 @@ escrever(C); core.loadApp();
 const w = core.createWorld(), it = w.cena.ativo, P = () => w.SCN.list[w.SCN.active].params, novos = new Set(C.map(p => p.nome));
 const K = ["spineFlex", "spineSide", "spineTwist", "pelvisTwist", "bodyPitch", "bodyRoll", "bodyLift", "headYaw", "headPitch", "headRoll"].concat(...["hipFlex", "hipAbd", "hipRot", "kneeFlex", "ankleFlex", "armAbd", "armFlex", "armRot", "elbow"].map(k => [k + "L", k + "R"]));
 const vec = {}, ruim = {}; let feitos = 0;
+const vecD = {}; /* também com o molejo padrão (como a pose aparece no palco): as duas medidas precisam passar */
+for (const n of w.todasPoses()) { try { it.poseRapida(n); } catch (e) { continue; } const p = P(); vecD[n] = K.map(k => +(p[k] || 0) * (k === "bodyLift" ? 10 : 1)); }
 for (const n of w.todasPoses()) { try { it.poseRapida(n, { molejo: 0 }); } catch (e) { if (novos.has(n)) ruim[n] = "erro " + e.message; continue; } const p = P(); vec[n] = K.map(k => +(p[k] || 0) * (k === "bodyLift" ? 10 : 1));
   if (novos.has(n)) { if (++feitos % 500 === 0) console.log("  conferidas", feitos); it.poseRapida(n); const v = it.validarPose(), pr = Math.max(0, ...v.atravessa.map(a => a.profundidade)); if (pr > 0.72) ruim[n] = "atravessa " + pr.toFixed(2); else if (v.limites.length) ruim[n] = "limites";
     const p = P(); if (!ruim[n] && (p.bodyLift || 0) < 0.8) { const Cs = w.capsulas(Object.assign({}, p, { wx: 0, wz: 0, wRot: 0 })).caps; let g = 1e9; for (const c of Cs) g = Math.min(g, c.a[1] - c.r, c.b[1] - c.r);
@@ -356,7 +358,9 @@ const dist = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) s += Math
 const base = Object.keys(vec).filter(n => !novos.has(n)), aceitos = [];
 /* ordem de aceite intercalada entre famílias (para que nenhuma família fique só com as primeiras combinações) */
 const porTag = {}; for (const p of C) (porTag[p.tag] = porTag[p.tag] || []).push(p); const fila = []; { const ls = Object.values(porTag); for (let i = 0; ls.some(l => i < l.length); i++) for (const l of ls) if (i < l.length) fila.push(l[i]); }
-for (const p of fila) { if (ruim[p.nome] || !vec[p.nome]) continue; const v = vec[p.nome]; let m = 1e9; for (const o of base) { m = Math.min(m, dist(v, vec[o])); if (m < LIMIAR) break; } if (m >= LIMIAR) for (const o of aceitos) { m = Math.min(m, dist(v, vec[o.nome])); if (m < LIMIAR) break; } if (m >= LIMIAR) aceitos.push(p); }
+const LIM_D = LIMIAR - 4, longe = (V, v, lim, lista) => { for (const o of lista) if (dist(v, V[o]) < lim) return false; return true; };
+for (const p of fila) { if (ruim[p.nome] || !vec[p.nome] || !vecD[p.nome]) continue; const ac = aceitos.map(o => o.nome);
+  if (longe(vec, vec[p.nome], LIMIAR, base) && longe(vec, vec[p.nome], LIMIAR, ac) && longe(vecD, vecD[p.nome], LIM_D, base) && longe(vecD, vecD[p.nome], LIM_D, ac)) aceitos.push(p); }
 const motivos = {}; for (const r of Object.values(ruim)) { const k = r.split(" ")[0]; motivos[k] = (motivos[k] || 0) + 1; }
 console.log("ruins:", Object.keys(ruim).length, JSON.stringify(motivos), Object.entries(ruim).slice(0, 6).map(x => x.join(":")).join(" | "));
 console.log("aceitos:", aceitos.length, "de", C.length, JSON.stringify(aceitos.reduce((a, p) => (a[p.tag] = (a[p.tag] || 0) + 1, a), {})));

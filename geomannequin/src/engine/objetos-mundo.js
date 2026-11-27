@@ -299,7 +299,7 @@ const OBJ_MUNDO = {
     assentos: () => ({ remador: { p: [0, 2.7, -1.6], olha: 1, chao: 2.7, pesFrente: 8, reclina: 8, rema: true } }) },
   pranchaSurfe: { nome: "prancha de surfe", larg: 5, prof: 18, alt: 0.8, grupo: "veiculo", veiculo: "agua", corPadrao: "#3ab0c8",
     partes: o => [E([0, 0.4, 0], [2.4, 0.4, 9]), ink(B([-0.1, 0.78, -8], [0.1, 0.82, 8]))],
-    assentos: () => ({ surfista: { p: [0, 0.8, 0], olha: 1, pe: true, emPeVeiculo: "lado", pesEm: [[0, 0.8, 3], [0, 0.8, -3]] }, remando: { p: [0, 0.8, -1], olha: 1, pe: true, deita: true } }) },
+    assentos: () => ({ surfista: { p: [0, 0.8, 0], olha: 1, pe: true, emPeVeiculo: "lado", pesEm: [[0, 1.05, 3], [0, 1.05, -3]] }, remando: { p: [0, 0.8, -1], olha: 1, pe: true, deita: true } }) },
   standUp: { nome: "stand-up paddle (prancha e remo)", larg: 6, prof: 26, alt: 1, grupo: "veiculo", veiculo: "agua", corPadrao: "#e6b33a",
     partes: o => [E([0, 0.5, 0], [2.8, 0.5, 13]), T([3, 0, 4], [3, 16, 2], 0.12), cor(E([3, 0.6, 4.4], [0.15, 1.4, 0.8]), "#2a2a2e")],
     assentos: () => ({ remador: { p: [0, 1, 0], olha: 1, pe: true, emPeVeiculo: "frente", pesEm: [[1, 1, 0], [-1, 1, 0]] } }) },
