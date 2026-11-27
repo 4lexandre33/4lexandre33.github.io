@@ -125,12 +125,14 @@ function lpAchar(n) { const k = String(n || "").toLowerCase().normalize("NFD").r
 function localPronto(tipo, o = {}) { const k = lpAchar(tipo); if (!k) throw new Error("Local pronto “" + tipo + "” não existe. Há: " + Object.keys(LOCAIS_PRONTOS).join(", ") + ".");
   const L = LOCAIS_PRONTOS[k], op = Object.assign({}, L.padrao, Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== null && v !== "")));
   for (const q of ["largura", "profundidade", "altura"]) if (op[q] !== undefined) op[q] = Math.max(q === "altura" ? 0 : 2, Math.min(50, +op[q]));
-  const linhas = L.gerar(op, LP_RND(+op.semente || 7)), nome = op.nome || L.nome;
-  return { tipo: k, nome, codigo: "local \"" + nome + "\" unidade m origem (0,0)\n" + linhas.map(l => "  " + l).join("\n") + "\n", pecas: linhas.length, desc: L.desc, opcoes: op }; }
-function listaLocaisProntos() { return Object.entries(LOCAIS_PRONTOS).map(([k, L]) => ({ tipo: k, nome: L.nome, grupo: L.grupo, desc: L.desc, padrao: L.padrao, camera: L.camera || "geral alto lado 3/4", marcas: L.marcas || [] })); }
+  let linhas = L.gerar(op, LP_RND(+op.semente || 7)), nome = op.nome || L.nome, extraCab = "";
+  /* variante (lugares de mangá de ação): estado (destruido, festival, abandonado, energizado) × clima/hora (dia, noite, entardecer, chuva, neve) */
+  if (op.variante && L.variar) { const v = L.variar(op, String(op.variante), linhas, LP_RND((+op.semente || 7) + 11)); linhas = linhas.concat(v.linhas); if (v.hora) extraCab += " hora " + v.hora; if (v.clima) extraCab += " clima " + v.clima; if (!op.nome && v.sufixo) nome = L.nome + " (" + v.sufixo + ")"; }
+  return { tipo: k, nome, codigo: "local \"" + nome + "\" unidade m origem (0,0)" + extraCab + "\n" + linhas.map(l => "  " + l).join("\n") + "\n", pecas: linhas.length, desc: L.desc, opcoes: op }; }
+function listaLocaisProntos() { return Object.entries(LOCAIS_PRONTOS).map(([k, L]) => ({ tipo: k, nome: L.nome, grupo: L.grupo, desc: L.desc, padrao: L.padrao, camera: L.camera || "geral alto lado 3/4", marcas: L.marcas || [], variantes: L.variantes || [], familia: L.familia || null })); }
 /* "local preset sala largura 6 [nome "Sala do Kai"] [semente 3]" (linha do texto) → bloco "local" completo */
 function lpExpandirTexto(texto) { return String(texto).replace(/^([ \t]*)local\s+(?:preset|pronto)\s+(\S+)([^\n]*)$/gim, (_, ind, tipo, resto) => {
   const o = {}, nm = /"([^"]+)"/.exec(resto); if (nm) o.nome = nm[1]; const sem = resto.replace(/"[^"]*"/g, "");
-  for (const m of sem.matchAll(/(largura|profundidade|altura|semente|densidade|padrao|padrão)\s+([\w.,-]+)/gi)) o[m[1].toLowerCase().replace("padrão", "padrao")] = /^[\d.]+$/.test(m[2]) ? +m[2] : m[2];
+  for (const m of sem.matchAll(/(largura|profundidade|altura|semente|densidade|padrao|padrão|variante)\s+([\w.,-]+)/gi)) o[m[1].toLowerCase().replace("padrão", "padrao")] = /^[\d.]+$/.test(m[2]) ? +m[2] : m[2];
   return localPronto(tipo, o).codigo.replace(/\n$/, "").split("\n").map(l => ind + l).join("\n"); }); }
 export { LOCAIS_PRONTOS, LP_SIN, localPronto, listaLocaisProntos, lpExpandirTexto, lpAchar };

@@ -66,7 +66,7 @@ function editarObjeto(q, o) {
   if (typeof o.noTrilho === "string") { q.noTrilho = o.noTrilho.slice(0, 24); if (Number.isFinite(o.trilhoS)) q.trilhoS = o.trilhoS; }
   if (Number.isFinite(o.aberto)) q.aberto = Math.max(0, Math.min(1, o.aberto)); if (o.paraDentro) q.paraDentro = true;
   if (Number.isFinite(o.vagoes)) q.vagoes = Math.max(0, Math.min(6, Math.round(o.vagoes)));
-  if (typeof o.modelo === "string" && o.modelo) { q.modelo = o.modelo.slice(0, 20); const Mc = q.tipo === "carro" && VC_CARROS[q.modelo]; if (Mc && Mc.cor && o.cor === undefined) try { setCorObjeto(q, Mc.cor); } catch (e) { } }
+  if (typeof o.modelo === "string" && o.modelo) { q.modelo = o.modelo.slice(0, 20); const Mc = q.tipo === "carro" && VC_CARROS[q.modelo], cm = !Mc && COMPOSTOS[q.tipo] && COMPOSTOS[q.tipo].corModelo ? COMPOSTOS[q.tipo].corModelo(q.modelo) : null; if (Mc && Mc.cor && o.cor === undefined) try { setCorObjeto(q, Mc.cor); } catch (e) { } if (cm && o.cor === undefined) try { setCorObjeto(q, cm); } catch (e) { } /* modelo com cor (vermelho-quebrado…) pinta o objeto */ }
   if (o.cor !== undefined) { if (o.cor === null || o.cor === "auto") { q.col = null; q.hue = nextHue(q); } else setCorObjeto(q, String(o.cor), o.contorno); }
   if (o.sobre !== undefined) {
     if (o.sobre === null || o.sobre === false || o.sobre === "chao" || o.sobre === "chão") q.sobre = null;

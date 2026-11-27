@@ -535,4 +535,4 @@ function pcDemoTexto(def, o = {}) { const NM = ["Kai", "Mira", "Leo", "Ana", "Ru
   const nomes = def.papeis.map((p, i) => p === "M" ? "Trovao" : NM[i]), fada = def.id.startsWith("escala.fada"), gig = def.id.startsWith("escala") && !fada;
   const el = def.papeis.map((p, i) => p === "M" ? "  Trovao animal " + esp + (esp === "cavalo" ? " sela" : "") : "  " + nomes[i] + " relevante corpo " + (i % 2 ? "feminino" : "masculino") + (gig && i === 0 ? " gigante" : fada && i === 1 ? " fada" : "")).join("\n");
   return "elenco\n" + el + "\nquadro 1" + (o.formato ? " formato " + o.formato : "") + "\n  cena preset " + def.id + " com " + nomes.join(", ") + "\n"; }
-export { pcDemoTexto, PRECONFIG, PC_ENQ, pcAchar, pcArvore, pcBuscar, pcProximos, pcCamera, pcAplicarCamera, pcArranjoTexto, pcExemplo, pcGeo };
+export { pcAdd, PC_IDX, pcDemoTexto, PRECONFIG, PC_ENQ, pcAchar, pcArvore, pcBuscar, pcProximos, pcCamera, pcAplicarCamera, pcArranjoTexto, pcExemplo, pcGeo };

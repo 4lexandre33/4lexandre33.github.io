@@ -39,12 +39,15 @@ import { AV_VERBOS } from "./aves-anim.js";
 import { CR_VERBOS, ALADO_VERBOS } from "./criaturas-anim.js";
 import { lpExpandirTexto, lpAchar, localPronto } from "./locais-prontos.js";
 import "./locais-prontos-2.js"; /* os 66 lugares novos entram no registro (na versão em módulos alguém precisa importar) */
+import "./locais-shonen.js";
 import { vcChaveAssento, vcTremNoTrilho, VC_VELOC, vcEhVeiculo, vcAssentos, vcEmbarcar, vcAtrelar, vcAtualizar } from "./veiculos.js";
 import { lcPulo, lcMergulho, lcNadar, lcEngatinharCiclo, lcRastejarCiclo, lcAgachadoCiclo, lcPorDistancia, lcCair, lcLevantar, lcRolar, lcAguaEm, lcNaLinhaDaAgua, lcNivelAgua, LC_NADO, LC_PULOS } from "./locomocao.js";
 import { pcAchar, pcAplicarCamera, pcArranjoTexto, pcBuscar } from "./preconfig.js";
 import { clExpandirTexto, clEscolher, clCabecas, clResumo } from "./celulas.js";
 import { ltExpandirName } from "./lote.js";
 import { POSE_OBJETO } from "./poses-tres-mil.js";
+import "./poses-shonen.js";
+import "./preconfig-shonen.js";
 import { TONS_CENA, renderizarQuadro, paginaQuadros, recorteQuadro, cabecasNaTela } from "./quadros.js";
 import { capsulasObjeto, vcTrilhoAmostras, vcTrilhoEm, SINONIMOS_MAO, qdMedidas, qdEhCriatura, cameraNoMundo, qdEspecie, qdPontoMundo, QD_ESPECIES, qdEhAve, rotM, capsulas, restGround, telaDoMundo, effScale, TIPOS_OBJETO, SINONIMOS_COMPOSTOS, COMPOSTOS, CY, CATALOGO, analisarFolha, analisarImagemUnica, svgPlanta, comFundo, encaixar, renderScene, H, W } from "../engine/index.js";
 
@@ -121,7 +124,7 @@ function nmSubst(t, vars) {
 
 /* ===================== cenário geométrico ===================== */
 const NM_CLASSE_COR = { parede: [150, 150, 152], madeira: [196, 128, 60], vegetacao: [70, 150, 70], agua: [70, 190, 205], pedra: [128, 122, 115], areia: [226, 204, 140],
-  piso: [205, 200, 190], grama: [120, 175, 90], terra: [160, 120, 80], tecido: [190, 90, 90], metal: [140, 150, 165], telhado: [170, 90, 70], neve: [240, 244, 248], gelo: [196, 222, 238], asfalto: [78, 80, 86] };
+  piso: [205, 200, 190], grama: [120, 175, 90], terra: [160, 120, 80], tecido: [190, 90, 90], metal: [140, 150, 165], telhado: [170, 90, 70], neve: [240, 244, 248], gelo: [196, 222, 238], asfalto: [78, 80, 86], lava: [224, 96, 42] };
 const NM_TIPO_CLASSE = { parede: "parede", predio: "parede", sala: "parede", coluna: "pedra", pilar: "pedra", rampaDegraus: "madeira", escada: "madeira", arvore: "vegetacao", palmeira: "vegetacao", arbusto: "vegetacao", agua: "agua", poco: "pedra", banco: "madeira", mesa: "madeira", caixote: "madeira", barril: "madeira" };
 const NM_PRIM = { caixa: "caixa", bloco: "caixa", cilindro: "cilindro", esfera: "esfera", cone: "cone", prisma: "prisma", rampa: "rampaDegraus", banca: "caixa", balcao: "caixa", "balcão": "caixa", cama: "cama", porta: null };
 /* um local → plano {itens, marcas, regioes, niveis, salas, chao} em R, já com a origem aplicada */
@@ -136,7 +139,8 @@ function nmLerLocal(bloco, ctx) {
     else if (w === "norte") { plano.norte = /^-/.test(cab[++k].v) ? -1 : 1; }
     else if (w === "herda" || w === "de") { plano.herda = cab[++k].v; }
     else if (w === "planta") { plano.planta = cab[++k].v; if (cab[k + 1] && nmNorm(cab[k + 1].v) === "linha") { k++; plano.linha = cab[++k].v; } }
-    else if (w === "largura") { plano.largura = cab[++k].v; } }
+    else if (w === "largura") { plano.largura = cab[++k].v; }
+    else if (w === "hora" || w === "luz") { plano.hora = cab[++k].v; } else if (w === "clima" || w === "tempo") { plano.clima = cab[++k].v; } }
   const U = plano.unidade === "R" ? 1 : NM_M, rnd = ctx.rnd;
   /* local salvo (sem corpo nem planta): vem da biblioteca */
   if (!bloco.corpo.length && !plano.planta && !plano.herda) {
@@ -1637,8 +1641,10 @@ function nmCompilar0(texto, opts = {}) {
         if (!SCN.list.some(x => !x.oculto && x.name !== "__vazio__")) { SCN.list[0].oculto = true; }
         SCN.active = Math.max(0, SCN.list.findIndex(x => !x.oculto));
         const fq = Q.cab.formato; SCN.recorte = fq ? recorteQuadro(fq) : null;
-        if (Q.cab.hora) { const hh = NM_HORAS[nmNorm(Q.cab.hora).replace(/\s+/g, "-")]; if (hh) { P.lightAz = hh[0]; P.lightEl = hh[1]; } ctx.hora = hh ? hh[2] : String(Q.cab.hora); }
-        Q.hora = ctx.hora || null;
+        /* o lugar pode trazer a hora e o clima ("local preset vila variante festival-noite"); o quadro manda mais */
+        const horaQ = Q.cab.hora || (localAtual && localAtual.hora && !ctx.hora ? localAtual.hora : null);
+        if (horaQ) { const hh = NM_HORAS[nmNorm(horaQ).replace(/\s+/g, "-")]; if (hh) { P.lightAz = hh[0]; P.lightEl = hh[1]; } ctx.hora = hh ? hh[2] : String(horaQ); }
+        Q.hora = ctx.hora || null; Q.clima = (localAtual && localAtual.clima) || null;
         if (Q.cab.diretor || ctx.diretor) nmDiretor(ctx, Q);
         let plano = nmCamera(ctx, Q);
         /* diretor: plano e contraplano ficam do mesmo lado do eixo dos dois (regra dos 180°) */
@@ -1660,7 +1666,7 @@ function nmCompilar0(texto, opts = {}) {
         (Q.viraCamera || []).forEach(it => nmVirarPara(it, camW())); (Q.costasCamera || []).forEach(it => { nmVirarPara(it, camW()); it.params.wRot = ((it.params.wRot + 360) % 360) - 180 + 180; });
         SCN.recorte = salvoRecorte; SCN.active = 0; /* o reserva escondido fica ativo: sem alças de seleção no quadro */
         const legenda = Q.cab.legenda || (Q.celula ? (Q.celula.ficha && Q.celula.ficha.descricao) || "" : nmLegenda(ctx, Q));
-        quadros.push({ preset: Q.presetCamera ? { id: Q.presetCamera.def.id, enq: Q.presetCamera.def.cam.enq || null, alvos: [].concat(Q.presetCamera.def.cam.tipo === "ombro" ? [Q.presetCamera.def.cam.alvo] : Q.presetCamera.def.cam.tipo === "orbita" ? Q.presetCamera.def.cam.alvo || [] : []).map(p => Q.presetCamera.mapa[p]).filter(Boolean) } : null, tom: Q.cab.tom || null, cabecas: Q.cabecas || {}, planoUsado: plano, diretor: !!(Q.cab.diretor || ctx.diretor), borda: Q.cab.borda || null, bordaGraus: Q.cab.bordaGraus || null, bordaDir: Q.cab.bordaDir || null, bordaPts: Q.cab.bordaPts || null, junto: !!Q.cab.junto, celula: Q.celula || null, recorteCel: Q.cab.recorteCel || null, ritmo: Q.cab.ritmo || null, respiro: Q.cab.respiro || null, splash: Q.cab.tamanho === "splash", filme: Q.filme || null, local: Q.localNome || null, hora: Q.hora || null, plano: plano || null, angulo: Q.cab.angulo || null, lado: Q.cab.lado ?? null, lente: Q.cab.lente || null, camChaves, velocidade: Q.cab.velocidade || null, duracao: Q.cab.duracao || null, movCamera: Q.cab.movCamera ? { tipo: Q.cab.movCamera, valor: Q.cab.movValor } : null, animacoes: (Q.animacoes || []).map(a => ({ quem: a.quem, anim: a.anim, base: a.base, instante: a.instante, inicio: a.inicio || 0 })), indice, n: Q.cab.n || indice + 1, titulo: Q.cab.titulo || "", formato: Q.cab.formato || "16:9", tamanho: NM_TAMANHOS[Q.cab.tamanho] || (Q.cab.funcao && /climax|clímax|impacto|revela/i.test(Q.cab.funcao) ? 2 : 1), funcao: Q.cab.funcao, plano, local: Q.localNome, transicao: Q.tipoTransicao || null,
+        quadros.push({ preset: Q.presetCamera ? { id: Q.presetCamera.def.id, enq: Q.presetCamera.def.cam.enq || null, alvos: [].concat(Q.presetCamera.def.cam.tipo === "ombro" ? [Q.presetCamera.def.cam.alvo] : Q.presetCamera.def.cam.tipo === "orbita" ? Q.presetCamera.def.cam.alvo || [] : []).map(p => Q.presetCamera.mapa[p]).filter(Boolean) } : null, tom: Q.cab.tom || null, cabecas: Q.cabecas || {}, planoUsado: plano, diretor: !!(Q.cab.diretor || ctx.diretor), borda: Q.cab.borda || null, bordaGraus: Q.cab.bordaGraus || null, bordaDir: Q.cab.bordaDir || null, bordaPts: Q.cab.bordaPts || null, junto: !!Q.cab.junto, celula: Q.celula || null, recorteCel: Q.cab.recorteCel || null, ritmo: Q.cab.ritmo || null, respiro: Q.cab.respiro || null, splash: Q.cab.tamanho === "splash", filme: Q.filme || null, local: Q.localNome || null, hora: Q.hora, clima: Q.clima || null || null, plano: plano || null, angulo: Q.cab.angulo || null, lado: Q.cab.lado ?? null, lente: Q.cab.lente || null, camChaves, velocidade: Q.cab.velocidade || null, duracao: Q.cab.duracao || null, movCamera: Q.cab.movCamera ? { tipo: Q.cab.movCamera, valor: Q.cab.movValor } : null, animacoes: (Q.animacoes || []).map(a => ({ quem: a.quem, anim: a.anim, base: a.base, instante: a.instante, inicio: a.inicio || 0 })), indice, n: Q.cab.n || indice + 1, titulo: Q.cab.titulo || "", formato: Q.cab.formato || "16:9", tamanho: NM_TAMANHOS[Q.cab.tamanho] || (Q.cab.funcao && /climax|clímax|impacto|revela/i.test(Q.cab.funcao) ? 2 : 1), funcao: Q.cab.funcao, plano, local: Q.localNome, transicao: Q.tipoTransicao || null,
           legenda, falas: Q.falas, personagens: [...Q.presentes].map(n => ({ nome: n, cor: (ctx.elenco.get(n) || {}).nomeCor, hex: (ctx.elenco.get(n) || {}).hex })), figurantes: Q.multidoes.reduce((s, m) => s + m.n, 0),
           avisos: Q.avisos, linha: b.linha, estado: JSON.parse(JSON.stringify(sceneState())), L: Object.assign(JSON.parse(JSON.stringify(L)), { girdle: false, prop: false, grid: false }), pagina: pagina.n });
         pagina.quadros.push(indice);
