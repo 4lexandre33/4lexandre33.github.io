@@ -12,7 +12,7 @@ for (const [tipo, lista] of Object.entries(todas)) { if (so.length && !so.includ
   for (const v of lista) { let b64 = ""; try { const tx = w.acTexto({ tipo, v }); const r = tx ? w.compilarName(tx, { semCache: true, salvar: false }) : null; if (r && r.quadros[0]) b64 = (await toPng(w.renderizarQuadro(r.quadros[0], { passes: false }).svg, CW * 2)).toString("base64"); } catch (e) { }
     if (b64) { itens[v] = cel.length; cel.push(b64); } }
   /* monta a folha com o Pillow (folhas grandes demoram demais no SVG); WebP aceita até 16.383 px: muitas células → mais colunas */
-  const cols = cel.length > 3000 ? 32 : COLS, tmp = join(OUT, "_cel_" + tipo); mkdirSync(tmp, { recursive: true }); cel.forEach((b, i) => writeFileSync(join(tmp, i + ".png"), Buffer.from(b, "base64")));
+  const cols = Math.max(cel.length > 3000 ? 32 : COLS, Math.ceil(cel.length / Math.floor(16383 / CH))), tmp = join(OUT, "_cel_" + tipo); mkdirSync(tmp, { recursive: true }); cel.forEach((b, i) => writeFileSync(join(tmp, i + ".png"), Buffer.from(b, "base64")));
   execFileSync("python3", ["-c", `import sys,os
 from PIL import Image
 d,n,c,cw,ch,out=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]),int(sys.argv[5]),sys.argv[6]
