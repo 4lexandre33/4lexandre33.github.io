@@ -7,13 +7,13 @@ const ok = (c, t) => { if (!c) falhou = true; console.log((c ? "  ok  " : "  FAL
 const dHue = (a, b) => Math.min(Math.abs(a - b), 360 - Math.abs(a - b));
 
 /* todos os tipos: criam, desenham e têm partes */
-{ const w = createWorld(); let x = -30;
-  const tipos = Object.keys(w.TIPOS_OBJETO);
-  tipos.forEach(t => { const o = w.cena.objeto(t, { x, z: -20 }); x += 6; });
-  ok(tipos.length >= 13 && w.SCN.objetos.length === tipos.length, "13 tipos de objeto (" + tipos.join(", ") + ")");
+{ const w0 = createWorld(), tipos = Object.keys(w0.TIPOS_OBJETO); let criados = 0, camadas = 0, w = null, r = null;
+  /* a cena aceita até 300 objetos: confere em lotes de 250 */
+  for (let i = 0; i < tipos.length; i += 250) { const wl = createWorld(); w = w || wl; let x = -30; const lote = tipos.slice(i, i + 250); lote.forEach(t => { wl.cena.objeto(t, { x, z: -20 }); x += 6; }); criados += wl.SCN.objetos.length;
+    const rl = wl.renderScene(wl.sceneList(true), wl.L, false, 0); r = r || rl; camadas += (rl.svg.match(/id="objeto-/g) || []).length; }
+  ok(tipos.length >= 13 && criados === tipos.length, tipos.length + " tipos de objeto criados");
   ok(["cilindro", "copo", "coluna", "barril", "mesaRedonda"].every(t => w.TIPOS_OBJETO[t].forma === "cilindro"), "cilindros: cilindro, copo, coluna, barril e mesa redonda");
-  const r = w.renderScene(w.sceneList(true), w.L, false, 0);
-  ok((r.svg.match(/id="objeto-/g) || []).length === tipos.length, "cada objeto vira uma camada no desenho");
+  ok(camadas === tipos.length, "cada objeto vira uma camada no desenho");
   /* cores exclusivas: matizes longe uns dos outros e dos manequins */
   w.cena.adicionar(); w.cena.adicionar();
   /* com dezenas de itens o círculo de matizes acaba: a exclusividade vale para os ~22 primeiros (depois os tons se repetem; multidões e plantas usam cor de grupo) */

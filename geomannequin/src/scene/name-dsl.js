@@ -119,7 +119,7 @@ function nmSubst(t, vars) {
 
 /* ===================== cenário geométrico ===================== */
 const NM_CLASSE_COR = { parede: [150, 150, 152], madeira: [196, 128, 60], vegetacao: [70, 150, 70], agua: [70, 190, 205], pedra: [128, 122, 115], areia: [226, 204, 140],
-  piso: [205, 200, 190], grama: [120, 175, 90], terra: [160, 120, 80], tecido: [190, 90, 90], metal: [140, 150, 165], telhado: [170, 90, 70], neve: [240, 244, 248], gelo: [196, 222, 238] };
+  piso: [205, 200, 190], grama: [120, 175, 90], terra: [160, 120, 80], tecido: [190, 90, 90], metal: [140, 150, 165], telhado: [170, 90, 70], neve: [240, 244, 248], gelo: [196, 222, 238], asfalto: [78, 80, 86] };
 const NM_TIPO_CLASSE = { parede: "parede", predio: "parede", sala: "parede", coluna: "pedra", pilar: "pedra", rampaDegraus: "madeira", escada: "madeira", arvore: "vegetacao", palmeira: "vegetacao", arbusto: "vegetacao", agua: "agua", poco: "pedra", banco: "madeira", mesa: "madeira", caixote: "madeira", barril: "madeira" };
 const NM_PRIM = { caixa: "caixa", bloco: "caixa", cilindro: "cilindro", esfera: "esfera", cone: "cone", prisma: "prisma", rampa: "rampaDegraus", banca: "caixa", balcao: "caixa", "balcão": "caixa", cama: "cama", porta: null };
 /* um local → plano {itens, marcas, regioes, niveis, salas, chao} em R, já com a origem aplicada */

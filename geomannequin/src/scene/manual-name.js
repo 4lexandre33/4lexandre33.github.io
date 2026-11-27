@@ -1227,7 +1227,65 @@ ${EXEMPLO_FILME}
     "quadro 1 local "Sala"" com "Kai usa PC" ("sobre" usa o NOME do objeto de baixo e só vale no local).
   MCP: ajustar_corpo {nome?, pose?, maos?: [{mao, lugar}], cruzar?, naturalizar?, usar?: {acao, objeto, jeito?}, efeitos?} — usar precisa do
     objeto já na cena da conversa (crie com objetos; na linha de comando gm cada chamada é uma cena nova: use um texto Name inteiro) ·
-    catalogo_poses tipo "objeto" e efeitos_sugeridos · objetos (todos os tipos novos).`;
+    catalogo_poses tipo "objeto" e efeitos_sugeridos · objetos (todos os tipos novos).
+
+64. +3.000 POSES NOVAS, 111 OBJETOS E VEÍCULOS NOVOS E 78 LUGARES PRONTOS
+  POSES (3.441, cada uma difere ≥ 66° de TODAS as outras, sem o corpo atravessar e dentro dos limites; "Kai pose NOME"; o Catálogo
+    acha por palavra: "samurai", "flamenco", "bombeiro", "noir"…). Os nomes juntam família + base + braços + variação, ex.:
+    shonenBasePunhoErguido, samuraiIaiDesembainha, ninjaTelhadoKunaiOlhaLado, kungfuGarcaGarcaBico, capoeiraGingaProtege,
+    dancaFlamencoArqueadaBracosAlto, profBombeiroBaseMangueira, casaCozinharEmPeMexe, espSurfeManobraEquilibrio, noirEncostadoChapeuBaixo.
+    Variações: (nada) · OlhaLado · Tronco (torcido) · Recua (para trás, queixo erguido) · Frente (inclinado para a frente).
+    · ANIME: shōnen, garota mágica, mecha (piloto), samurai, ninja, transformação, vilão, power-up.
+    · ARTES MARCIAIS: judô, jiu-jítsu (no chão), taekwondo, kung fu dos animais (tigre, garça, louva-a-deus, cobra, dragão, macaco),
+      muay thai, esgrima histórica, kendô, capoeira.
+    · DANÇAS: flamenco, hula, bollywood, irlandesa, cossaco, axé, funk, valsa, jazz, sapateado, dança aérea (tecido).
+    · PROFISSÕES: médico, bombeiro, policial, chef, mecânico, pedreiro, agricultor, garçom, professor, astronauta, mergulhador,
+      fotógrafo, pintor, músico de rua.
+    · CASA: banho, cozinhar, limpar, vestir-se, maquiagem, celular, computador, cuidar de crianças, pets.
+    · ESPORTES: ginástica, surfe, escalada, natação, atletismo, lutas olímpicas, esportes de inverno, e-sports.
+    · FANTASIA (magia, guerreiro) · TERROR (monstro, vítima) · CINEMA (noir, faroeste, espionagem, romance, comédia física, pôster/HQ)
+    · RELAÇÃO (gestos de uma pessoa: oferecer a mão, pedir abraço, chamar, dar tchau, pedido com anel, desculpa, brinde, mão no ombro)
+    · MÃOS NO CORPO × POSTURAS NOVAS (encostado na parede, sentado no chão, largado no sofá, na ponta dos pés, de lado, pé no degrau,
+      na janela, deitado de lado) · PERNAS CRUZADAS NA CADEIRA, NO SOFÁ, NA BANQUETA, NO CHÃO E NO AR (meditação flutuando).
+    POSE COM OBJETO: mais de 1.000 poses novas trazem o objeto que combina (chef → fogao, samurai → katana, mecânico → carro,
+    fotógrafo → cavalete…). O Catálogo marca "com objeto" e o MCP devolve objeto_da_pose. Efeitos sugeridos: "Kai pose X efeitos 2".
+  OBJETOS NOVOS (111; "objeto TIPO "Nome" em (x,z) [gira g]"):
+    · casa: varal, aspirador, cestoRoupa, sapateira, cabideiro, escadaDobravel, cadeiraBalanco, cadeiraRodas, andador, camaHospital,
+      bau, aquario · comércio: caixaRegistradora, balcaoLoja, prateleiraMercado, provador, manequimVitrine, mesaBar, caixaEletronico,
+      catraca, guiche · saúde e escola: cadeiraDentista, maca, suporteSoro, microscopio, globo, esqueletoDidatico, bancadaLab, armarioLab
+    · esporte: esteira, bikeErgometrica, supino, halteres, barraFixa, sacoPancada, tatame, cestaBasquete, golFutebol, redeVolei,
+      mesaPingPong, trampolim · ferramentas: furadeira, serrote, chaveInglesa, betoneira, andaime, maquinaCostura, cavalete, tear,
+      bancadaFerramentas, carrinhoFerramentas · natureza: rochas, troncoCaido, toco, bananeira, cacto, barcoEncalhado, ponteMadeira,
+      cercaViva, espantalho, pinheiro, flores, cogumeloGigante · fantasia e terror: caldeirao, altar, trono, sarcofago, lapide, caixao,
+      bolaCristal, estanteGrimorio, portalMagico, cristais · instrumentos: atabaque, berimbau, estanteMusica, orgao, mesaDJ, taiko, triangulo.
+  VEÍCULOS NOVOS ("Kai embarca V ASSENTO"): terra — onibusDoisAndares (motorista, andarCima1-5), caminhaoBombeiro, viatura (presoE/D
+    atrás), taxi, limusine (vip1-4), jipe, buggy, carroAntigo, tanqueGuerra (comandante, artilheiro), empilhadeira e retroescavadeira
+    (operador), triciclo, tukTuk, carrinhoGolfe, monociclo · trilhos — bonde (condutor, em-pe, banco1-10), metro (bancoE/D1-5, em-pe),
+    tremBala (janela/corredor 1-8), montanhaRussa · água — caiaque (remador), pranchaSurfe (surfista em pé; remando deitado),
+    standUp (remador), gondola (gondoleiro, passageiro), iate (capitao, deque, proa, solario) · ar e fantasia — balao, asaDelta,
+    paraquedas, dirigivel, naveEspacial, tapeteVoador, vassouraBruxa (bruxa).
+    Na prancha (skate, surfe, stand-up) a pessoa fica solta: joelhos dobrados, braços abertos, cabeça para onde vai. A garupa (moto,
+    jet ski) abraça o piloto pela cintura. O saxofone fica com o bocal na boca.
+  CÂMERAS PRONTAS DOS VEÍCULOS NOVOS: cena preset veiculo.bombeiro|viatura|taxi|jipe|buggy|tuktuk|monociclo|caiaque|surfe|gondola|
+    balao|asadelta|nave|tapete|vassoura.lateral|frontal|baixa-traseira|drone|holandes com Kai. A legenda mostra o nome do veículo.
+  LUGARES PRONTOS (78; "local preset TIPO [largura L] [profundidade P] [nome "X"]", depois "quadro 1 local "Nome"" e "Kai em marca "M""):
+    · casa: sala, quarto, cozinha, banheiro, sala-jantar, lavanderia, garagem, quintal, varanda, sotao, porao, quarto-crianca
+    · cidade: calcada, rua (faixa, semáforo, ponto de ônibus), praca, beco, estacionamento, posto, feira, mercado, shopping, cinema,
+      teatro, restaurante, bar, cafe, padaria, barbearia
+    · trabalho e instituições: escritorio, sala-reuniao, sala-aula, biblioteca, laboratorio, hospital-quarto, centro-cirurgico,
+      recepcao-hospital, delegacia, tribunal, igreja, academia, estudio-musica, palco-show, estudio-tv
+    · transporte: estacao-trem, metro-plataforma, aeroporto-portao, aeroporto-pista, porto
+    · natureza: praia, montanha, deserto, caverna, cachoeira, selva, campo, fazenda, acampamento, neve, floresta, lago, rio-ponte
+    · fantasia, terror e sci-fi: masmorra, cemiterio, casa-assombrada, lab-cientista, nave-interior, ponte-comando, arena-luta, dojo,
+      templo, ruinas, mercado-medieval, castelo, taverna
+    Cada um tem chão, paredes (porta e janela), os objetos montados (os de verdade: Kai senta-em "cadeira 1", Kai usa "fogao"…),
+    MARCAS onde as pessoas ficam (Kai em marca "fogão") e uma câmera sugerida (dentro: "geral alto lado 3/4-costas", para as paredes
+    da frente não taparem; fora: "geral alto lado 3/4"). Sinônimos valem: hospital, metrô, aeroporto, ringue, cemitério, escola…
+    Largura e profundidade escalam o desenho; os objetos mantêm o tamanho.
+  CATÁLOGO: tipo "Lugares prontos" (78, com miniatura e a linha "local preset TIPO") e "Objetos e veículos" agora com miniatura
+    (antes ficavam em branco) e os grupos Comércio, Saúde e escola, Natureza, Fantasia e terror. A busca pelo nome exato do objeto
+    põe o objeto primeiro ("moto" → a moto).
+  MCP: catalogo_poses tipo "lugar" (com camera e marcas) e objeto_da_pose nas poses · locais_prontos lista os 78 com marcas e câmera.`;
 }
 
 /* ===================== CATÁLOGO DSL: todas as poses e animações em código (para mandar à IA de fora) ===================== */
