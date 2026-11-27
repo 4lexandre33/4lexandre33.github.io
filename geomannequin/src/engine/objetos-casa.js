@@ -392,4 +392,4 @@ const SINONIMOS_CASA = { "sofá": "sofa", sofa: "sofa", "sofá de 3 lugares": "s
   trator: "trator", "carro de corrida": "carroCorrida", "fórmula 1": "carroCorrida", "formula 1": "carroCorrida", f1: "carroCorrida", kart: "carroCorrida", skate: "skate", patinete: "patinete", "jet ski": "jetski", jetski: "jetski", quadriciclo: "quadriciclo" };
 /* modelo implícito no sinônimo */
 const MODELO_SINONIMO = { scooter: ["moto", "scooter"], lambreta: ["moto", "scooter"], ambulancia: ["van", "ambulancia"], "ambulância": ["van", "ambulancia"], kart: ["carroCorrida", "kart"], carreta: ["caminhao", "bau"] };
-export { OBJ_CASA, SINONIMOS_CASA, MODELO_SINONIMO, BIKES, MOTOS };
+export { OBJ_CASA, SINONIMOS_CASA, MODELO_SINONIMO, BIKES, MOTOS, ccU, ccRot, B, C, T, E, A, ink, fundo, pega, pes4, roda, vcBancoCasa, cabine, ocLuz };
