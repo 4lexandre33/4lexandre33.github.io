@@ -38,6 +38,7 @@ import { AMA, AMA_VERBOS, AMA_POSE_ANIM, animacaoAnimal, amaAmostrar, amaNoMundo
 import { AV_VERBOS } from "./aves-anim.js";
 import { CR_VERBOS, ALADO_VERBOS } from "./criaturas-anim.js";
 import { lpExpandirTexto, lpAchar, localPronto } from "./locais-prontos.js";
+import "./locais-prontos-2.js"; /* os 66 lugares novos entram no registro (na versão em módulos alguém precisa importar) */
 import { vcChaveAssento, vcTremNoTrilho, VC_VELOC, vcEhVeiculo, vcAssentos, vcEmbarcar, vcAtrelar, vcAtualizar } from "./veiculos.js";
 import { lcPulo, lcMergulho, lcNadar, lcEngatinharCiclo, lcRastejarCiclo, lcAgachadoCiclo, lcPorDistancia, lcCair, lcLevantar, lcRolar, lcAguaEm, lcNaLinhaDaAgua, lcNivelAgua, LC_NADO, LC_PULOS } from "./locomocao.js";
 import { pcAchar, pcAplicarCamera, pcArranjoTexto, pcBuscar } from "./preconfig.js";

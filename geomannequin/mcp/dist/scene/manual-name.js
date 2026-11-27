@@ -1050,8 +1050,8 @@ ${EXEMPLO_FILME}
   Cada ação de mouse escreve a linha equivalente no histórico da barra de comando (para aprender o texto fazendo).
 
 59. APRENDER (tutorial interativo) E O QUE CADA IA PODE FAZER
-  Site: botão Aprender (F1). 13 capítulos (palco, comando, inspetor, planta e grupos, área aleatória, efeitos, veículos e sentar, Name e páginas,
-    pacotes de cenas, prompt de imagem, catálogo de poses e grupos, filme, nuvem e MCP). "Mostrar fazendo": um cursor vai até o lugar e faz de verdade; "automático" passa sozinho; alguns passos
+  Site: botão Aprender (F1). 14 capítulos (palco, comando, inspetor, planta e grupos, área aleatória, efeitos, veículos e sentar, Name e páginas,
+    pacotes de cenas, prompt de imagem, catálogo de poses e grupos, situações narrativas, filme, nuvem e MCP). "Mostrar fazendo": um cursor vai até o lugar e faz de verdade; "automático" passa sozinho; alguns passos
     pedem para você repetir. Ao sair, dá para voltar à cena de antes.
   MCP (Claude, ChatGPT, Gemini) e linha de comando (node mcp/gm.mjs <ferramenta> …): linha_no_palco (qualquer linha deste manual, incluindo espalha,
     grupo, apaga, duplica), celulas_* (pacotes), prompt_imagem / prompt_catalogo (cap. 60), catalogo_poses / grupo_pose (cap. 61), miniaturas (folha de contato de poses por categoria, animações ou células), paginas_hq, webtoon,
@@ -1123,7 +1123,188 @@ ${EXEMPLO_FILME}
     Pôr no texto (Name), Usar no Prompt, Copiar. No palco, os nomes vêm das pessoas que já estão lá (a escolhida primeiro).
   Autocompletar: depois de "grupo-pose " aparecem os grupos com miniatura; depois de "pose " as poses (as novas incluídas).
   MCP: catalogo_poses {busca?, tipo?, pessoas?, genero?, funcao?, nivel?, intensidade?, emocao?, lugar?, categoria?, contato?, objeto?,
-    novos?, miniaturas?, facetas?, arvore?, nomes?} → itens com a linha pronta; grupo_pose {id, nomes?, x?, z?, giro?, espelhado?, so_ver?}.`;
+    novos?, miniaturas?, facetas?, arvore?, nomes?} → itens com a linha pronta; grupo_pose {id, nomes?, x?, z?, giro?, espelhado?, so_ver?}.
+
+62. SITUAÇÕES NARRATIVAS: MAIS DE 1.000 CENAS PRONTAS (POSES, OLHARES, EXPRESSÕES, OBJETOS, TOQUES E CÂMERA)
+  Uma SITUAÇÃO é uma cena de história pronta: quem está (papéis 1 a 12), onde cada um fica, para onde olha, a pose, a expressão,
+    os toques (interações), os objetos (mesa, porta, parede, carro…), os efeitos (chuva, fumaça, aura…) e a CÂMERA (enquadramento e
+    ângulo, que seguem as pessoas). Use no Name, na barra do palco, no Catálogo (tipo "Situações") e no MCP.
+  situacao ID [com Kai, Mira, …] [em (x,z)] [gira G] [espelhado] [sem-camera] [sem-poses] [falas] [nome Guarda]
+    Ex.: situacao revelacao.verdadeNaCara com Kai, Mira · situacao festa.parabens com Ana em (3,0) · situacao medo.olhandoTras com Kai falas
+    Quem você não nomear vira figurante (Figurante1, Figurante2… na ordem dos papéis que faltaram; o aviso do quadro diz os nomes), e os
+    mesmos figurantes seguem nos quadros seguintes ("Figurante1 sai" tira). Os figurantes entram no FIM do elenco: quem você declarou
+    antes fica com as primeiras cores. No palco, se só houver o "Manequim 1" do começo, ele vira o primeiro papel.
+    A câmera vira a linha "camera preset sit.ID com …"; com "sem-camera" vale a câmera escrita na linha do quadro (plano, ângulo,
+    lado…) ou a automática. "falas" acrescenta a fala sugerida (138 situações têm uma; nas outras aparece um aviso)
+    (ex.: "Kai fala \"Eu sei de tudo.\""; a boca de fala troca a expressão de quem fala). O id pode ser curto (verdadeNaCara) se não
+    houver outro igual. Também vale como "cena preset sit.ID com Kai, Mira" (só poses e câmera, sem olhares nem expressões).
+  FAMÍLIAS (34; entre parênteses, exemplos de subfamílias — a lista completa sai no Catálogo e na ferramenta situacoes): revelacao (descoberta, confissão, identidade, passado, pista) · segredo (confidência, pacto, mentira,
+    esconder, chantagem, conspiração, fofoca) · espionagem (vigilância, disfarce, infiltração, troca, captura) · investigacao (cena do crime,
+    interrogatório, perícia, depoimento, teoria, desfecho) · decisao (escolha, dilema, ruptura, compromisso, virada, redenção) · amizade ·
+    inimizade (rivalidade, provocação, humilhação, ameaça, sabotagem, trégua) · romance (primeiro encontro, carinho, beijo, dança, pedido,
+    casamento, ciúme, término) · familia (bebê, rotina, irmãos, avós, conflito, luto) · encontro (chegada, despedida, reencontro, apresentação)
+    · raiva (discussão, explosão, frustração, briga) · medo (escuro, presença, encurralado, fobia, pânico, assombração) · tristeza (luto,
+    saudade, solidão, choro, derrota, despedida) · alegria (vitória, conquista, sorte, superação, gratidão) · comedia (pastelão, vexame,
+    gafe, flagra, travessura, azar) · festa (aniversário, balada, casamento, natal, ano novo, carnaval, festa popular) · descanso (cochilo,
+    leitura, praia, acampamento, hobby, passeio) · cotidiano (manhã, cozinha, faxina, tarefas, compras, noite) · trabalho (reunião,
+    pressão, negócio, saúde, oficina, restaurante, entrevista) · escola (aula, prova, recreio, formatura, disciplina) · acidente (queda,
+    trânsito, ferimento, primeiros socorros, incêndio, água) · perigo (terremoto, tsunami, desabamento, enchente, tempestade, bomba, kaiju)
+    · resgate · saude (emergência, espera, recuperação, consulta, nascimento) · fuga (perseguição a pé, telhados, veículo, esconder,
+    captura) · crime (assalto, sequestro, refém, prisão, furto, tribunal, gangue, máfia) · conflito (golpe, defesa, agarramento, espadas,
+    impasse, cerco, boxe, treino) · poder (realeza, corporação, tirania, militar, política, justiça) · sobrenatural (possessão, vampiro,
+    lobisomem, zumbis, fantasma, ritual, maldição) · fantasia (dragão, magia, escolhido, portal, transformação, super-herói, espaço) ·
+    esporte (futebol, basquete, vôlei, tênis, atletismo, natação, radical, vitória, torcida) · viagem (aeroporto, turismo, trilha, mar,
+    selva, deserto) · guerra (trincheira, ataque, ferido, rendição, cerimônia, operação especial, paz) · sociedade (protesto, política,
+    show, fila, arte de rua, vigília, celebração).
+  ASSENTOS: quem está sentado ganha uma cadeira atrás de si; nas situações de sofá e de banco de praça, um SOFÁ (ou banco de praça)
+    de verdade com cada um no lugar mais perto (capítulo 63); quem está deitado fica no chão. Situações dentro de carro, trem ou avião mostram só as pessoas.
+  TAMANHOS: 1, 2, 3, 4, 5, 6, 8 e 12 pessoas (as de 8 e 12 partem das poses de grupo do capítulo 61 e trocam um papel por quem
+    conduz a cena: o DJ, o técnico, o oficial…).
+  CLASSIFICAÇÃO (Catálogo e MCP): família › subfamília · evento (descoberta, revelação, segredo, espionagem, investigação, decisão,
+    convivência, conflito, encontro amoroso, encontro, discussão, ameaça, perda, conquista, trapalhada, festa, descanso, rotina, trabalho,
+    escola, acidente, catástrofe, resgate, saúde, perseguição, crime, luta, poder, sobrenatural, aventura, competição, viagem, guerra,
+    evento público) · relação (sozinho, dupla, grupo, amigos, casal, família, inimigos, aliados, chefe, mestre, negócio…) · emoção ·
+    gênero · lugar · intensidade · pessoas · com toque · com objeto.
+  NENHUMA situação repete outra: um teste confere que poses, lugares, giros, toques e objetos nunca são iguais, que todas compilam,
+    que ninguém começa dentro de um objeto e que a câmera de cada uma existe.
+  Autocompletar: "situacao " mostra as famílias; "situacao romance." mostra as situações com miniatura.
+  Prompt de imagem: cada quadro com situação ganha "Narrative situation: …" (inglês) / "Situação narrativa: …" (português).
+  MCP: situacoes {busca?, familia?, evento?, relacao?, emocao?, genero?, lugar?, pessoas?, intensidade?, facetas?, miniaturas?, nomes?}
+    (sem nada: as famílias com as contagens) → itens com poses, câmera, objetos, toques, fala e a linha pronta;
+    aplicar_situacao {id, nomes?, x?, z?, giro?, espelhado?, falas?, sem_camera?, so_ver?, imagem?} → a cena montada e a imagem.
+    catalogo_poses também aceita tipo "situacao".
+
+63. PERNAS CRUZADAS DE VERDADE, MÃOS NO LUGAR CERTO, OBJETOS DO DIA A DIA, INSTRUMENTOS, VEÍCULOS, EFEITOS E +1.000 POSES
+  O QUE ERA O PROBLEMA: a trava "as pernas não se atravessam" só sabia ABRIR as coxas (perna cruzada virava perna aberta) e a
+    cinemática do braço escolhia soluções com o braço por cima da cabeça. Os ossos e a anatomia estavam certos; o que faltava era
+    a cinemática: agora um resolvedor põe a coxa APOIADA na outra (encostar pode, atravessar não) e o braço é natural (cotovelo para
+    baixo e para fora), com a mão indo a MARCOS do corpo.
+  PERNAS: Kai cruza perna-dir sobre perna-esq (sentado: joelho sobre joelho; em pé: o pé cruza na frente do outro)
+    · Kai cruza perna-esq sobre joelho-dir (tornozelo no joelho, a "figura 4") · Kai cruza tornozelos
+    · Kai cruza pernas indio|lotus|borboleta|lado|empe [dir|esq] (no chão: cada pé sob o joelho oposto, lótus, solas juntas, de lado)
+    · "cruza pernas" sozinho escolhe pelo corpo (sentado na cadeira → perna sobre perna; no chão → índio; em pé → em pé).
+    No chão (indio, lotus, borboleta, lado) o corpo já assenta no chão, de qualquer pose. Perna sobre perna, figura 4 e tornozelos são
+    sentados: ponha a pessoa no assento antes ("Kai senta-em Sofa" e depois "Kai cruza perna-dir sobre perna-esq", na mesma linha ou
+    na seguinte); sem assento, ela senta numa cadeira invisível. Em pé, "perna-X sobre perna-Y" cruza o pé na frente do outro.
+    As poses de pernas cruzadas (sentadoPernasCruzadas, meditando, yogaLotus, lotusFlutuando, sereiaSentadaPedra…) já usam isto.
+  MÃOS: Kai mao-dir no queixo · Kai mao-esq na cintura · Kai maos nos bolsos · Kai maos na nuca · Kai mao-dir no coracao.
+    Lugares: queixo, boca, bochecha/rosto, testa, olhos, orelha/ouvido (telefone), nuca, cabeca, peito, coracao, cruzado (braços
+    cruzados), abraco (abraçando a si mesmo), ombro (oposto), prece, barriga, cintura/quadril, bolso, bolso-tras, costas, lombar, coxa
+    (segue a perna, sentado ou em pé), colo, cotovelo (apoiando o outro braço). Se a mão não chega (a pose não deixa), o aviso diz a
+    distância. Kai cruza bracos = braços cruzados naturais. Kai naturaliza bracos = refaz os dois braços com cotovelo natural sem
+    tirar as mãos do lugar.
+  OBJETOS NOVOS (formas geométricas simples; "objeto TIPO "Nome" em (x,z) [gira g]"): sala e quarto (sofa, poltrona, pufe, mesaCentro,
+    rack, tv, estante, abajur, luminaria, lareira, camaCasal, beliche, berco, criadoMudo, guardaRoupa, comoda, espelhoPe, rede) ·
+    cozinha (geladeira, fogao, pia, balcao, armarioCozinha, microondas, mesaJantar, banquetaAlta) · banheiro e serviço (vasoSanitario,
+    banheira, chuveiro, lavatorio, maquinaLavar, tabuaPassar, lixeira, vassouraPe) · escritório e escola (escrivaninha, cadeiraEscritorio,
+    computador, notebook, arquivo, quadroNegro, carteiraEscolar, mesaProfessor, bebedouro, mochilaEscolar) · rua e lazer (bancoPraca,
+    posteLuz, semaforo, hidrante, lixeiraRua, pontoOnibus, orelhao, caixaCorreio, cadeiraPraia, guardaSol, churrasqueira, balanco,
+    escorregador, gangorra, mesaPiquenique, barraca, fogueira, cercaMadeira, placa, vasoPlanta, carrinhoBebe, carrinhoMercado).
+  USAR: Kai senta-em Sofa (altura certa do assento, costas no encosto) · Kai deita-em Cama [de-lado|de-brucos] (sofá, cama, banco de
+    praça, banheira, rede: ao longo do lado comprido, apoiado em cima) · Kai usa Fogao|Pia|Computador|Lousa|Churrasqueira|Lavatorio|
+    TabuaPassar|Bebedouro (fica no lugar, mãos nos pontos de uso, olhando para lá).
+  INSTRUMENTOS: grandes, para tocar (Kai toca Piano): piano, pianoCauda, teclado, bateria, harpa, violoncelo, contrabaixo,
+    microfonePedestal, xilofone (+ amplificador). De mão (Kai segura saxofone — já na pegada de tocar): saxofone, clarinete,
+    ukulele, cavaquinho, baixo, pandeiro, gaita, acordeao, trombone, além de violao, guitarra, violino, flauta, trompete, microfone.
+  VEÍCULOS POR CATEGORIA: bicicleta (modelo urbana|speed|bmx|mountain; assentos ciclista, em-pe) · moto (esportiva|custom|scooter|
+    trilha|policia; piloto, garupa) · caminhao (bau|carroceria|tanque|cacamba|cegonha; motorista, carona, carga) · van (perua|
+    ambulancia|escolar) · trator · carroCorrida (formula|kart) · skate (skatista, de lado na prancha) · patinete · jetski (piloto,
+    garupa) · quadriciclo — além de carro, ônibus, trem, locomotiva, barcos, avião e helicóptero. "Kai embarca Moto piloto": montado
+    (pernas abertas no selim, pés nas pedaleiras/pedais, mãos no guidão, tronco inclinado conforme o modelo); garupa abraça o piloto.
+  EFEITOS PARA TODAS AS POSES: "Kai pose X efeitos [1|2|3]" põe os efeitos sugeridos da pose (1 sutil, 2 normal, 3 forte, com linhas
+    de tela). Em veículo ("Kai embarca Moto piloto efeitos") são os de velocidade (linhas no corpo, rastro, poeira, linhas de tela).
+    Em situações: "situacao ID com Kai, Mira efeitos". O Catálogo e o MCP mostram efeitos_sugeridos de cada pose.
+  +1.000 POSES NOVAS (cada uma difere ≥ 60° de todas as outras): anime (luta, golpes especiais, poses estilosas, dança e idol), 12
+    estilos de dança (hip hop, k-pop, samba, frevo, balé, salsa, breakdance, vogue, contemporânea, forró, tango, shuffle), palco e
+    música, pilotando (moto na curva, empinando, sprint de bicicleta, skate, surfe, snowboard), esportes (golfe, beisebol, esgrima,
+    hóquei, tiro com arco, futebol americano, handebol, escalada), emoções, profissões, mãos no corpo × posturas, sentado de pernas
+    cruzadas × mãos, deitado, comédia, terror, infância, velhice e cerimônia.
+  CÂMERAS PRONTAS: cena preset veiculo.moto|bicicleta|carro|caminhao|skate|kart.lateral|frontal|baixa-traseira|drone|holandes com Kai
+    · musica.piano|bateria|teclado|microfone|guitarra|violao.palco|contra|maos|lateral · objeto.sofa-deitado|sofa-pernas|cama-lendo|
+    cozinha-fogao|escritorio-pc|aula-lousa|praca-banco.geral|medio|alto (o objeto e a ação vêm junto).
+  CATÁLOGO: tipo "Objetos e veículos" (mais de 200, com a linha que cria e o uso: senta-em, deita-em, toca, embarca, segura).
+  COMPUTADOR NA MESA: no LOCAL (local "Sala" / objeto escrivaninha "Mesa" em (0,0) / objeto computador "PC" sobre Mesa), e no quadro
+    "quadro 1 local "Sala"" com "Kai usa PC" ("sobre" usa o NOME do objeto de baixo e só vale no local).
+  MCP: ajustar_corpo {nome?, pose?, maos?: [{mao, lugar}], cruzar?, naturalizar?, usar?: {acao, objeto, jeito?}, efeitos?} — usar precisa do
+    objeto já na cena da conversa (crie com objetos; na linha de comando gm cada chamada é uma cena nova: use um texto Name inteiro) ·
+    catalogo_poses tipo "objeto" e efeitos_sugeridos · objetos (todos os tipos novos).
+
+64. +3.000 POSES NOVAS, 111 OBJETOS E VEÍCULOS NOVOS E 78 LUGARES PRONTOS
+  POSES (3.438, cada uma difere ≥ 66° de TODAS as outras, sem o corpo atravessar e dentro dos limites; "Kai pose NOME"; o Catálogo
+    acha por palavra: "samurai", "flamenco", "bombeiro", "noir"…). Os nomes juntam família + base + braços + variação, ex.:
+    shonenBasePunhoErguido, samuraiIaiDesembainha, ninjaTelhadoKunaiOlhaLado, kungfuGarcaGarcaBico, capoeiraGingaProtege,
+    dancaFlamencoArqueadaPalmas, profBombeiroBaseMangueira, casaCozinharEmPeMexeRecua, espSurfeManobraEquilibrio, noirEncostadoChapeuBaixo.
+    Variações: (nada) · OlhaLado · Tronco (torcido) · Recua (para trás, queixo erguido) · Frente (inclinado para a frente).
+    Nem toda combinação existe (as parecidas demais com outra pose foram tiradas): confira o nome no Catálogo; nome errado
+    dá erro com a sugestão mais parecida.
+    · ANIME: shōnen, garota mágica, mecha (piloto), samurai, ninja, transformação, vilão, power-up.
+    · ARTES MARCIAIS: judô, jiu-jítsu (no chão), taekwondo, kung fu dos animais (tigre, garça, louva-a-deus, cobra, dragão, macaco),
+      muay thai, esgrima histórica, kendô, capoeira.
+    · DANÇAS: flamenco, hula, bollywood, irlandesa, cossaco, axé, funk, valsa, jazz, sapateado, dança aérea (tecido).
+    · PROFISSÕES: médico, bombeiro, policial, chef, mecânico, pedreiro, agricultor, garçom, professor, astronauta, mergulhador,
+      fotógrafo, pintor, músico de rua.
+    · CASA: banho, cozinhar, limpar, vestir-se, maquiagem, celular, computador, cuidar de crianças, pets.
+    · ESPORTES: ginástica, surfe, escalada, natação, atletismo, lutas olímpicas, esportes de inverno, e-sports.
+    · FANTASIA (magia, guerreiro) · TERROR (monstro, vítima) · CINEMA (noir, faroeste, espionagem, romance, comédia física, pôster/HQ)
+    · RELAÇÃO (gestos de uma pessoa: oferecer a mão, pedir abraço, chamar, dar tchau, pedido com anel, desculpa, brinde, mão no ombro)
+    · MÃOS NO CORPO × POSTURAS NOVAS (encostado na parede, sentado no chão, largado no sofá, na ponta dos pés, de lado, pé no degrau,
+      na janela, deitado de lado) · PERNAS CRUZADAS NA CADEIRA, NO SOFÁ, NA BANQUETA, NO CHÃO E NO AR (meditação flutuando).
+    POSE COM OBJETO: mais de 1.000 poses novas trazem o objeto que combina (chef → fogao, samurai → katana, mecânico → carro,
+    fotógrafo → cavalete…). O Catálogo marca "com objeto" e o MCP devolve objeto_da_pose. As poses de espada (samurai, kendô,
+    esgrima → katana/espada; ninja → kunai) já vêm segurando a arma; nas outras, ponha o objeto: "Kai segura varinha" (de mão) ou
+    "objeto fogao \"Fogão\" em (1.6,0.6)" (o bloco de texto do Catálogo já traz a linha). Efeitos sugeridos: "Kai pose X efeitos 2".
+  OBJETOS NOVOS (111; "objeto TIPO "Nome" em (x,z) [gira g]"):
+    · casa: varal, aspirador, cestoRoupa, sapateira, cabideiro, escadaDobravel, cadeiraBalanco, cadeiraRodas, andador, camaHospital,
+      bau, aquario · comércio: caixaRegistradora, balcaoLoja, prateleiraMercado, provador, manequimVitrine, mesaBar, caixaEletronico,
+      catraca, guiche · saúde e escola: cadeiraDentista, maca, suporteSoro, microscopio, globo, esqueletoDidatico, bancadaLab, armarioLab
+    · esporte: esteira, bikeErgometrica, supino, halteres, barraFixa, sacoPancada, tatame, cestaBasquete, golFutebol, redeVolei,
+      mesaPingPong, trampolim · ferramentas: furadeira, serrote, chaveInglesa, betoneira, andaime, maquinaCostura, cavalete, tear,
+      bancadaFerramentas, carrinhoFerramentas · natureza: rochas, troncoCaido, toco, bananeira, cacto, barcoEncalhado, ponteMadeira,
+      cercaViva, espantalho, pinheiro, flores, cogumeloGigante · fantasia e terror: caldeirao, altar, trono, sarcofago, lapide, caixao,
+      bolaCristal, estanteGrimorio, portalMagico, cristais · instrumentos: atabaque, berimbau, estanteMusica, orgao, mesaDJ, taiko, triangulo.
+  VEÍCULOS NOVOS ("Kai embarca V ASSENTO"; assento errado dá erro com a lista certa; ônibus/caminhão/viatura/táxi/limusine/jipe/buggy/
+    carroAntigo/carrinhoGolfe: motorista, carona e os de trás — táxi passageiroE/D, viatura presoE/D, jipe atrasE/D, limusine vip1-4;
+    balao, dirigivel, tapeteVoador: piloto, passageiro; asaDelta, naveEspacial: piloto): terra — onibusDoisAndares (motorista, andarCima1-5), caminhaoBombeiro, viatura (presoE/D
+    atrás), taxi, limusine (vip1-4), jipe, buggy, carroAntigo, tanqueGuerra (comandante, artilheiro), empilhadeira e retroescavadeira
+    (operador), triciclo, tukTuk, carrinhoGolfe, monociclo · trilhos — bonde (condutor, em-pe, banco1-10), metro (bancoE/D1-5, em-pe),
+    tremBala (janela/corredor 1-8), montanhaRussa · água — caiaque (remador), pranchaSurfe (surfista em pé; remando deitado),
+    standUp (remador), gondola (gondoleiro, passageiro), iate (capitao, deque, proa, solario) · ar e fantasia — balao, asaDelta,
+    paraquedas, dirigivel, naveEspacial, tapeteVoador, vassouraBruxa (bruxa).
+    Na prancha (skate, surfe, stand-up) a pessoa fica solta: joelhos dobrados, braços abertos, cabeça para onde vai. A garupa (moto,
+    jet ski) abraça o piloto pela cintura. O saxofone fica com o bocal na boca.
+  CÂMERAS PRONTAS DOS VEÍCULOS NOVOS: cena preset veiculo.bombeiro|viatura|taxi|jipe|buggy|tuktuk|monociclo|caiaque|surfe|gondola|
+    balao|asadelta|nave|tapete|vassoura.lateral|frontal|baixa-traseira|drone|holandes com Kai. A legenda mostra o nome do veículo.
+  LUGARES PRONTOS (78; "local preset TIPO [largura L] [profundidade P] [nome "X"]", depois "quadro 1 local "Nome"" e "Kai em marca "M""):
+    · casa: sala, quarto, cozinha, banheiro, sala-jantar, lavanderia, garagem, quintal, varanda, sotao, porao, quarto-crianca
+    · cidade: calcada, rua (faixa, semáforo, ponto de ônibus), praca, beco, estacionamento, posto, feira, mercado, shopping, cinema,
+      teatro, restaurante, bar, cafe, padaria, barbearia
+    · trabalho e instituições: escritorio, sala-reuniao, sala-aula, biblioteca, laboratorio, hospital-quarto, centro-cirurgico,
+      recepcao-hospital, delegacia, tribunal, igreja, academia, estudio-musica, palco-show, estudio-tv
+    · transporte: estacao-trem, metro-plataforma, aeroporto-portao, aeroporto-pista, porto
+    · natureza: praia, montanha, deserto, caverna, cachoeira, selva, campo, fazenda, acampamento, neve, floresta, lago, rio-ponte
+    · fantasia, terror e sci-fi: masmorra, cemiterio, casa-assombrada, lab-cientista, nave-interior, ponte-comando, arena-luta, dojo,
+      templo, ruinas, mercado-medieval, castelo, taverna
+    Cada um tem chão, paredes (porta e janela), os objetos montados (os de verdade: Kai senta-em "cadeira 1", Kai usa fogao, Mira
+    deita-em camaHospital…; repetidos são numerados: cadeira 1, cadeira 2…; os nomes aparecem na planta e em locais_prontos com
+    tipo), MARCAS onde as pessoas ficam (Kai em marca "fogão") e a câmera sugerida "geral alto lado 3/4". Dentro de casa a sala é
+    VAZADA: as paredes do lado da câmera viram rodapé (maquete em corte), de qualquer ângulo. Fora, a água fica do lado sul (z
+    negativo): praia, porto e cachoeira. Sinônimos valem: hospital, metrô, aeroporto, ringue, cemitério, escola…
+    Largura e profundidade escalam o desenho; os objetos mantêm o tamanho. O quadro precisa dizer o lugar: quadro 1 local "Cozinha"
+    (sem isso, aviso). Um objeto seu com o mesmo nome de um do lugar: vale o seu (o mais novo).
+    EXEMPLO COMPLETO:
+      local preset cozinha
+      elenco
+        Kai
+        Mira
+      quadro 1 local "Cozinha" geral alto lado 3/4
+        Kai em marca "fogão"
+        Kai pose casaCozinharEmPeMexeRecua
+        Mira senta-em "cadeira 1"
+    CÂMERA PRONTA vai DENTRO do quadro: quadro 1 / (recuo) cena preset veiculo.surfe.lateral com Kai.
+  CATÁLOGO: tipo "Lugares prontos" (78, com miniatura e a linha "local preset TIPO") e "Objetos e veículos" agora com miniatura
+    (antes ficavam em branco) e os grupos Comércio, Saúde e escola, Natureza, Fantasia e terror. A busca pelo nome exato do objeto
+    põe o objeto primeiro ("moto" → a moto).
+  MCP: catalogo_poses tipo "lugar" (com camera e marcas) e objeto_da_pose nas poses · locais_prontos lista os 78 com marcas e câmera.`;
 }
 
 /* ===================== CATÁLOGO DSL: todas as poses e animações em código (para mandar à IA de fora) ===================== */

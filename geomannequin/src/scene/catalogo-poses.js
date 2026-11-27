@@ -62,7 +62,7 @@ function cxEmocao(expr, texto) { const e = expr || ""; for (const [k, re] of Obj
 const cxTodos = (lista, txt) => { const out = new Set(); for (const [re, k] of lista) if (re.test(txt)) out.add(k); return [...out]; };
 /* ---------- índice (montado na primeira busca) ---------- */
 let CX_IDX = null;
-const i_tipoPalavra = t => ({ pose: "pose solo", interacao: "interacao dupla contato", grupo: "grupo", situacao: "situacao narrativa cena historia", animacao: "animacao movimento", preset: "camera preset" })[t] || "";
+const i_tipoPalavra = t => ({ pose: "pose solo", interacao: "interacao dupla contato", grupo: "grupo", situacao: "situacao narrativa cena historia", animacao: "animacao movimento", preset: "camera preset", objeto: "objeto", lugar: "lugar local cenario" })[t] || "";
 function cxItemBase(o) { const txt = [o.nome, (o.apelidos || []).join(" "), o.en || "", o.tag || "", o.desc || ""].join(" "), tagTxt = (o.tag || "") + " " + txt;
   const generos = cxTodos(CX_GEN, tagTxt), funcoes = cxTodos(CX_FUNC, tagTxt), lugares = cxTodos(CX_LUGAR, tagTxt);
   return Object.assign(o, { arvore: (o.tag || "Outras").split("/").map(s => s.trim()).filter(Boolean), generos: generos.length ? generos : ["cotidiano"], funcoes, lugares, busca: cxPalavras(txt + " " + generos.join(" ") + " " + funcoes.join(" ") + " " + lugares.join(" ")) + " " + i_tipoPalavra(o.tipo) + cxPalavras((CX_EIXOS.nivel[o.nivel] || "") + " " + (CX_EIXOS.emocao[o.emocao] || "") + " " + (CX_EIXOS.intensidade[o.intensidade] || "") + " " + generos.map(g => CX_EIXOS.genero[g]).join(" ") + " " + lugares.map(g => CX_EIXOS.lugar[g]).join(" ")) }); }

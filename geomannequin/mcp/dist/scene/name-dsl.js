@@ -12,7 +12,9 @@ import { sceneState, loadScene } from "./estado.js";
 import { pMundo } from "./colisoes.js";
 import { L } from "./modos.js";
 import { cena, camera, apiFor } from "./comandos.js";
-import { adicionarObjeto, removerObjeto, acharObjeto, olharNatural, sentar } from "./cenario.js";
+import { MARCO_ALIAS, maoComando, cruzaComando, naturalizarBracos } from "./pernas-cruzadas.js";
+import { efeitosDaPose } from "./efeitos-pose.js";
+import { adicionarObjeto, removerObjeto, acharObjeto, olharNatural, sentar, deitarEm, tocarEm } from "./cenario.js";
 import { mdSorteio, separar, posicoesArranjo, olharParaPonto } from "./multidao.js";
 import { todasPoses, nomePose, EXPRESSOES, chaveExpressao, misturarExpressoes } from "./poses.js";
 import { INTERACOES, PARES } from "./interacoes.js";
@@ -36,11 +38,13 @@ import { AMA, AMA_VERBOS, AMA_POSE_ANIM, animacaoAnimal, amaAmostrar, amaNoMundo
 import { AV_VERBOS } from "./aves-anim.js";
 import { CR_VERBOS, ALADO_VERBOS } from "./criaturas-anim.js";
 import { lpExpandirTexto, lpAchar, localPronto } from "./locais-prontos.js";
+import "./locais-prontos-2.js"; /* os 66 lugares novos entram no registro (na versão em módulos alguém precisa importar) */
 import { vcChaveAssento, vcTremNoTrilho, VC_VELOC, vcEhVeiculo, vcAssentos, vcEmbarcar, vcAtrelar, vcAtualizar } from "./veiculos.js";
 import { lcPulo, lcMergulho, lcNadar, lcEngatinharCiclo, lcRastejarCiclo, lcAgachadoCiclo, lcPorDistancia, lcCair, lcLevantar, lcRolar, lcAguaEm, lcNaLinhaDaAgua, lcNivelAgua, LC_NADO, LC_PULOS } from "./locomocao.js";
 import { pcAchar, pcAplicarCamera, pcArranjoTexto, pcBuscar } from "./preconfig.js";
 import { clExpandirTexto, clEscolher, clCabecas, clResumo } from "./celulas.js";
 import { ltExpandirName } from "./lote.js";
+import { POSE_OBJETO } from "./poses-tres-mil.js";
 import { TONS_CENA, renderizarQuadro, paginaQuadros, recorteQuadro, cabecasNaTela } from "./quadros.js";
 import { capsulasObjeto, vcTrilhoAmostras, vcTrilhoEm, SINONIMOS_MAO, qdMedidas, qdEhCriatura, cameraNoMundo, qdEspecie, qdPontoMundo, QD_ESPECIES, qdEhAve, rotM, capsulas, restGround, telaDoMundo, effScale, TIPOS_OBJETO, SINONIMOS_COMPOSTOS, COMPOSTOS, CY, CATALOGO, analisarFolha, analisarImagemUnica, svgPlanta, comFundo, encaixar, renderScene, H, W } from "../engine/index.js";
 
@@ -117,7 +121,7 @@ function nmSubst(t, vars) {
 
 /* ===================== cenário geométrico ===================== */
 const NM_CLASSE_COR = { parede: [150, 150, 152], madeira: [196, 128, 60], vegetacao: [70, 150, 70], agua: [70, 190, 205], pedra: [128, 122, 115], areia: [226, 204, 140],
-  piso: [205, 200, 190], grama: [120, 175, 90], terra: [160, 120, 80], tecido: [190, 90, 90], metal: [140, 150, 165], telhado: [170, 90, 70] };
+  piso: [205, 200, 190], grama: [120, 175, 90], terra: [160, 120, 80], tecido: [190, 90, 90], metal: [140, 150, 165], telhado: [170, 90, 70], neve: [240, 244, 248], gelo: [196, 222, 238], asfalto: [78, 80, 86] };
 const NM_TIPO_CLASSE = { parede: "parede", predio: "parede", sala: "parede", coluna: "pedra", pilar: "pedra", rampaDegraus: "madeira", escada: "madeira", arvore: "vegetacao", palmeira: "vegetacao", arbusto: "vegetacao", agua: "agua", poco: "pedra", banco: "madeira", mesa: "madeira", caixote: "madeira", barril: "madeira" };
 const NM_PRIM = { caixa: "caixa", bloco: "caixa", cilindro: "cilindro", esfera: "esfera", cone: "cone", prisma: "prisma", rampa: "rampaDegraus", banca: "caixa", balcao: "caixa", "balcão": "caixa", cama: "cama", porta: null };
 /* um local → plano {itens, marcas, regioes, niveis, salas, chao} em R, já com a origem aplicada */
@@ -203,7 +207,7 @@ function nmLerLocal(bloco, ctx) {
     const dx = b[0] - a[0], dz = b[1] - a[1], Lg = Math.hypot(dx, dz); if (Lg < 0.05) return; const ux = dx / Lg, uz = dz / Lg, alt = o.alt || 2.8 * NM_M, esp = o.esp || 0.25 * NM_M;
     const cortes = []; (o.vaos || []).forEach(v => { const t = (v.P[0] - a[0]) * ux + (v.P[1] - a[1]) * uz, d = Math.abs((v.P[0] - a[0]) * uz - (v.P[1] - a[1]) * ux); if (d < esp + 0.6 * NM_M && t > -v.larg / 2 && t < Lg + v.larg / 2) cortes.push({ t0: t - v.larg / 2, t1: t + v.larg / 2, janela: v.tipo === "janela" }); });
     cortes.sort((p, q) => p.t0 - q.t0); let t = 0; const giro = Math.atan2(ux, uz) * 180 / Math.PI;
-    const seg = (t0, t1, base, h) => { if (t1 - t0 < 0.05) return; const c = (t0 + t1) / 2; add({ tipo: "parede", x: a[0] + ux * c, z: a[1] + uz * c, larg: esp, prof: t1 - t0, alt: h, giro, base, classe: o.classe || "parede", nome: o.nome || "parede" }); };
+    const seg = (t0, t1, base, h) => { if (t1 - t0 < 0.05) return; const c = (t0 + t1) / 2; add({ tipo: "parede", x: a[0] + ux * c, z: a[1] + uz * c, larg: esp, prof: t1 - t0, alt: h, giro, base, classe: o.classe || "parede", nome: o.nome || "parede", vazada: o.vazadaSala || undefined, salaC: o.salaC }); };
     for (const c of cortes) { seg(t, Math.max(t, c.t0), 0, alt); if (c.janela) { seg(c.t0, c.t1, 0, 0.95 * NM_M); seg(c.t0, c.t1, 2.1 * NM_M, alt - 2.1 * NM_M); } else if (alt > 2.2 * NM_M) seg(c.t0, c.t1, 2.15 * NM_M, alt - 2.15 * NM_M); t = Math.max(t, c.t1); }
     seg(t, Lg, 0, alt);
   };
@@ -232,7 +236,7 @@ function nmLerLocal(bloco, ctx) {
         else { const vaos = (o.vaos || []).slice(), meio = (a, b) => (a + b) / 2;
           (o.portas || []).forEach(pt => { const L0 = pt.em !== null ? pt.em : null;
             const P0 = pt.lado === "norte" ? [L0 ?? meio(r[0], r[2]), r[3]] : pt.lado === "sul" ? [L0 ?? meio(r[0], r[2]), r[1]] : pt.lado === "leste" ? [r[2], L0 ?? meio(r[1], r[3])] : [r[0], L0 ?? meio(r[1], r[3])]; vaos.push({ tipo: pt.janela ? "janela" : "porta", P: P0, larg: pt.larg }); });
-          const op = Object.assign({}, o, { alt, vaos }), c = [[r[0], r[1]], [r[2], r[1]], [r[2], r[3]], [r[0], r[3]], [r[0], r[1]]];
+          const op = Object.assign({}, o, { alt, vaos, vazadaSala: /\bvazad[ao]s?\b/i.test(l.txt) ? nomeS : null, salaC: [meio(r[0], r[2]), meio(r[1], r[3])] }), c = [[r[0], r[1]], [r[2], r[1]], [r[2], r[3]], [r[0], r[3]], [r[0], r[1]]];
           for (let i = 0; i < 4; i++) parede(c[i], c[i + 1], op);
           if (o.telhado || /telhado|coberta|fechada/.test(l.txt)) add({ tipo: "caixa", x: meio(r[0], r[2]), z: meio(r[1], r[3]), larg: r[2] - r[0] + 0.4, prof: r[3] - r[1] + 0.4, alt: 0.3 * NM_M, base: alt, classe: "telhado", nome: nomeS + " (teto)" }); }
       } else if (cmd === "escada" || cmd === "escadaria" || cmd === "rampa") {
@@ -338,7 +342,7 @@ function nmMontarLocal(plano) {
       const q = adicionarObjeto(it.tipo, { x: it.x, z: it.z, larg: Math.max(0.03, it.larg), prof: Math.max(0.03, it.prof), alt: Math.max(0.03, it.alt), giro: it.giro || 0, nome: (it.nome + (cont[it.nome] > 1 ? " " + cont[it.nome] : "")).slice(0, 24) , vagoes: it.vagoes, modelo: it.modelo, caminhoAbs: it.caminhoAbs, noTrilho: it.noTrilho, trilhoS: it.trilhoS, aberto: it.aberto, paraDentro: it.paraDentro });
       if (it.base) { q.emAr = true; q.base = it.base; q.sobre = null; }
       if (it.rot3) { q.rot3 = it.rot3.slice(); q.emAr = true; q.base = it.base || 0; q.sobre = null; }
-      q.grupo = "local:" + plano.nome; if (it.chao) q.chao = true; if (it.nivel && it.tipo === "caixa") q.nivel = it.nivel;
+      q.grupo = "local:" + plano.nome; if (it.chao) q.chao = true; if (it.vazada) { q.vazada = it.vazada; q.salaC = it.salaC; } if (it.nivel && it.tipo === "caixa") q.nivel = it.nivel;
       const base = it.cor && /^#[0-9a-f]{6}$/i.test(it.cor) ? null : NM_CLASSE_COR[it.classe];
       if (it.cor && /^#[0-9a-f]{6}$/i.test(it.cor)) q.col = { fill: it.cor.toLowerCase(), ink: nmTinta(it.cor) };
       else if (base) { const v = ((cont[it.nome] * 37) % 17) - 8, hx = c => Math.max(0, Math.min(255, c + v)).toString(16).padStart(2, "0"); q.col = { fill: "#" + base.map(hx).join(""), ink: "#" + base.map(c => Math.round(c * 0.42).toString(16).padStart(2, "0")).join("") }; }
@@ -487,7 +491,7 @@ function nmCabQuadro(cab, linha) {
 }
 const NM_HORAS = { manha: [-60, 25, "manhã"], "manhã": [-60, 25, "manhã"], dia: [-40, 55, "dia"], "meio-dia": [-20, 75, "meio-dia"], tarde: [60, 22, "fim de tarde"], "fim-de-tarde": [60, 15, "fim de tarde"], entardecer: [70, 10, "entardecer"], noite: [30, 8, "noite"], interior: [-30, 60, "interior"] };
 const NM_CHAVES_Q = new Set(["celula", "recorte", "junto", "tom", "velocidade", "duracao", "camera-move", "movimento", "hora", "luz", "local", "continua", "novo", "corte", "plano", "angulo", "alvo", "lado", "lente", "formato", "tamanho", "funcao", "legenda", "titulo", "camera", "elevacao", ...Object.keys(NM_PLANOS), ...Object.keys(NM_ANGULOS), ...Object.keys(NM_TAMANHOS)]);
-const NM_CHAVES_P = new Set(["anda-por", "corre-por", "caminha-por", "gesto", "atitude", "postura", "papel", "conversa", "tom", "anima", "pescoco", "coluna", "ombros", "perna", "pe", "braco", "em", "frente-de", "atras-de", "atrás-de", "ao-lado-de", "esquerda-de", "direita-de", "perto-de", "distancia", "distância", "nivel", "nível", "sobre", "gira", "vira-para", "anda-ate", "corre-ate", "espera", "aguarda", "descansa", "oferece", "pede", "entrega", "recebe", "aponta", "acena", "cumprimenta", "abre-porta", "bebe", "le", "atende", "olha-relogio", "encolhe-ombros", "chora", "ri", "cai-de-joelhos", "coca-cabeca", "cruza-bracos", "espreguica", "boceja", "comemora", "suspira", "bate-palmas", "grita", "sussurra", "berra", "cochicha", "fala-radio", "radio", "monta", "montar", "cavalga", "desmonta", "apeia", "escala", "gigante", "anao", "anão", "fada", "titã", "tita", "miniatura", "paira", "flutua", "voa", "voa-ate", "voa-até", "voa-para", "pousa", "aterrissa", "sobre-mao", "sobre-mão", "sobre-ombro", "sobre-cabeca", "sobre-cabeça", "sobre-costas", "sobre-dorso", "sobre-pescoco", "sobre-pescoço", "inclina-corpo", "tomba-corpo", "de-lado", "de-cabeca-para-baixo", "anda", "caminha", "corre", "pega", "pegar", "larga", "largar", "solta", "soltar", "joga", "jogar", "arremessa", "passa", "pula", "mergulha", "nada", "engatinha", "rasteja", "anda-agachado", "cai", "levanta-se", "rola", "olha", "olha-para", "pose", "acao", "ação", "expressao", "expressão", "intensidade", "segura", "como", "interacao", "interação", "interage", "com", "efeito", "molejo", "fala", "sai", "some", "oculto", "centro", "fundo", "frente", "deitado", "sentado", "senta-em", "senta-na", "senta-no", "sentado-em", "sentada-em"]);
+const NM_CHAVES_P = new Set(["anda-por", "corre-por", "caminha-por", "gesto", "atitude", "postura", "papel", "conversa", "tom", "anima", "pescoco", "coluna", "ombros", "perna", "pe", "braco", "em", "frente-de", "atras-de", "atrás-de", "ao-lado-de", "esquerda-de", "direita-de", "perto-de", "distancia", "distância", "nivel", "nível", "sobre", "gira", "vira-para", "anda-ate", "corre-ate", "espera", "aguarda", "descansa", "oferece", "pede", "entrega", "recebe", "aponta", "acena", "cumprimenta", "abre-porta", "bebe", "le", "atende", "olha-relogio", "encolhe-ombros", "chora", "ri", "cai-de-joelhos", "coca-cabeca", "cruza-bracos", "espreguica", "boceja", "comemora", "suspira", "bate-palmas", "grita", "sussurra", "berra", "cochicha", "fala-radio", "radio", "monta", "montar", "cavalga", "desmonta", "apeia", "escala", "gigante", "anao", "anão", "fada", "titã", "tita", "miniatura", "paira", "flutua", "voa", "voa-ate", "voa-até", "voa-para", "pousa", "aterrissa", "sobre-mao", "sobre-mão", "sobre-ombro", "sobre-cabeca", "sobre-cabeça", "sobre-costas", "sobre-dorso", "sobre-pescoco", "sobre-pescoço", "inclina-corpo", "tomba-corpo", "de-lado", "de-cabeca-para-baixo", "anda", "caminha", "corre", "pega", "pegar", "larga", "largar", "solta", "soltar", "joga", "jogar", "arremessa", "passa", "pula", "mergulha", "nada", "engatinha", "rasteja", "anda-agachado", "cai", "levanta-se", "rola", "olha", "olha-para", "pose", "acao", "ação", "expressao", "expressão", "intensidade", "segura", "como", "interacao", "interação", "interage", "com", "efeito", "molejo", "fala", "sai", "some", "oculto", "centro", "fundo", "frente", "deitado", "sentado", "senta-em", "senta-na", "senta-no", "sentado-em", "sentada-em", "deita-em", "deita-na", "deita-no", "deitado-em", "deitada-em", "deita", "toca", "usa", "toca-em", "efeitos", "com-efeitos", "mao-dir", "mao-esq", "maos", "mao-direita", "mao-esquerda", "cruza", "cruza-pernas", "cruza-tornozelos", "naturaliza", "naturaliza-bracos"]);
 /* ponto do mundo (R) para um alvo: personagem, marca, região, (x,z) em metros, objeto */
 function nmPontoDe(ctx, tok, toks, k) {
   if (tok.t === "tupla") return [nmXZ(tok.v), k + 1];
@@ -874,7 +878,7 @@ function nmPersonagem(ctx, l, Q) {
         x.params.wx = o.x + Math.cos(g) * lado + Math.sin(g) * S.p[2]; x.params.wz = o.z - Math.sin(g) * lado + Math.cos(g) * S.p[2]; x.params.wRot = ((o.giro || 0) + 90) % 360; }));
       if (nx && acharObjeto(nx.v)) k++; feito.anima = "desembarca"; }
     else if (/^(embarca|embarcar|entra-em|entra-no|entra-na|rema|remar)$/.test(w)) { /* veículo: "Kai embarca barco [assento remador]" · "Kai rema barco" (= assento do remador) */
-      const vn = nx && nx.v; k++; let ass = /^rema/.test(w) ? "rema" : null; if (toks[k + 1] && /^(assento|banco|lugar|como)$/.test(nmNorm(toks[k + 1].v)) && toks[k + 2]) { ass = nmNorm(toks[k + 2].v); k += 2; } else if (toks[k + 1] && toks[k + 1].t === "pal" && !NM_CHAVES_P.has(nmNorm(toks[k + 1].v))) { const cand = nmNorm(toks[k + 1].v); if (["cocheiro", "condutor", "passageiro", "passageiro2", "remador", "proa", "popa", "timoneiro", "tripulante", "em-pe", "borda", "carga"].includes(cand)) { ass = cand; k++; } }
+      const vn = nx && nx.v; k++; let ass = /^rema/.test(w) ? "rema" : null; if (toks[k + 1] && /^(assento|banco|lugar|como)$/.test(nmNorm(toks[k + 1].v)) && toks[k + 2]) { ass = nmNorm(toks[k + 2].v); k += 2; } else if (toks[k + 1] && toks[k + 1].t === "pal" && !NM_CHAVES_P.has(nmNorm(toks[k + 1].v))) { const cand = nmNorm(toks[k + 1].v); if (["cocheiro", "condutor", "passageiro", "passageiro2", "remador", "proa", "popa", "timoneiro", "tripulante", "em-pe", "borda", "carga"].includes(cand) || nmAssentosConhecidos().has(cand)) { ass = cand; k++; } }
       depois.push(() => { const o = acharObjeto(vn); if (!o || !vcEhVeiculo(o)) throw new NmErro(w + " EM QUAL veículo? Ponha um no quadro/local (ex.: objeto barcoRemo \"barco\" em (0,3)). Veículos: carruagem, carroca, barcoRemo, canoa, veleiro, balsa.", l.linha);
         const A = vcAssentos(o); let nome = ass; if (ass === "rema") nome = Object.keys(A).find(a => A[a].rema) || Object.keys(A)[0]; if (nome && !A[nome]) nome = vcChaveAssento(A, nome) || nome; if (nome && !A[nome]) throw new NmErro("Assento “" + nome + "” não existe em " + o.nome + ". Há: " + Object.keys(A).join(", ") + ".", l.linha);
         its.forEach((x, i) => { const livre = nome || Object.keys(A).find(a => !(o.passageiros || {})[a] || o.passageiros[a] === x.name) || Object.keys(A)[i % Object.keys(A).length]; vcEmbarcar(x, o, livre); }); }); feito.anima = "embarca " + vn; }
@@ -1024,7 +1028,9 @@ function nmPersonagem(ctx, l, Q) {
       feito.anima = an.descricao + (obj ? " (" + obj + ")" : "") + (paraQ ? " para " + paraQ.tok.v : ""); }
     else if (w === "pose") { if (!nx) throw new NmErro("pose: qual?", l.linha); const pv = pdValoresPose(nx.v, it.params, ctx, l.linha);
       if (pv.origem === "pronta") its.forEach(x => apiFor(x).poseRapida(pv.nome, { molejo: Q.molejo ?? 0.5, semente: x.name + Q.indice })); else its.forEach(x => Object.assign(x.params, pv.valores));
-      its.forEach(x => { x.poseNome = pv.nome; }); feito.pose = pv.nome; k++; }
+      its.forEach(x => { x.poseNome = pv.nome; }); feito.pose = pv.nome; k++;
+      /* pose de espada (samurai → katana, esgrima → espada, ninja → kunai): já vem segurando, se a linha não diz o que segura */
+      const om = POSE_OBJETO[pv.nome]; if (om && /^(katana|espada|kunai)$/.test(om) && !toks.slice(k + 1).some(t => /^(segura|carrega|sem-objeto)$/.test(nmNorm(String(t.v))))) toks.splice(k + 1, 0, Object.assign({}, toks[k], { v: "segura" }), Object.assign({}, toks[k], { v: om })); }
     else if (w === "acao" || w === "ação") { const a = nx.v; if (!ACOES_LUTA[a]) { const s = nmParecida(a, Object.keys(ACOES_LUTA)); throw new NmErro("Ação “" + a + "” não existe." + (s ? " Quis dizer “" + s + "”?" : ""), l.linha); } its.forEach(x => { cena.marcarEstado = cena.marcarEstado || (() => { }); apiFor(x).acao(a, { efeitos: Q.efeitos !== false }); }); feito.acao = a; k++; }
     else if (w === "expressao" || w === "expressão" || w === "rosto") { const ex = nmExpressaoValida(nx.v, l.linha); let int = 1; if (toks[k + 2] && nmNorm(toks[k + 2].v) === "intensidade") { int = toks[k + 3].v; k += 2; } its.forEach(x => apiFor(x).expressao(ex, int)); feito.expressao = ex; k++; }
     else if (w === "olha" || w === "olha-para" || w === "olhando") { const alvo = nx; k++; let modo = "natural";
@@ -1064,6 +1070,12 @@ function nmPersonagem(ctx, l, Q) {
       if (!INTERACOES[tipo]) { const s = nmParecida(tipo, Object.keys(INTERACOES)); throw new NmErro("Interação “" + tipo + "” não existe." + (s ? " Quis dizer “" + s + "”?" : " Algumas: " + [...new Set(Object.keys(INTERACOES).filter(k => nmNorm(k).includes(nmNorm(tipo).slice(0, 4))).concat(Object.keys(INTERACOES)))].slice(0, 10).join(", ") + "…"), l.linha); }
       const B = nmManequim(ctx, outro); B.oculto = false; Q.presentes.add(outro);
       depois.push(() => { const r = cena.interagir(it.name, outro, tipo); if (r.alcance !== "ok") Q.avisos.push(it.name + "–" + outro + ": " + r.alcance); }); feito.interacao = tipo + " com " + outro; }
+    else if (w === "efeitos" || w === "com-efeitos") { /* efeitos sugeridos para a pose (ou o veículo): "Kai pose socoDireto efeitos [1|2|3]" */
+      let I = 2; if (nx && nx.t === "num") { I = Math.max(1, Math.min(3, Math.round(nx.v))); k++; } else if (nx && /^(sutil|leve|forte|max|maximo)$/.test(nmNorm(nx.v))) { I = /sutil|leve/.test(nmNorm(nx.v)) ? 1 : 3; k++; }
+      const T0e = Q.tempoAgora ?? null, planoE = Q.planoN ?? null;
+      depois.push(() => its.forEach(x => { const lista = efeitosDaPose(x.poseNome || feito.pose || "", I, (x.embarcadoEm ? " veiculo velocidade " : "") + (feito.toca ? " instrumento musica " : "") + (feito.expr || ""));
+        for (const spec of lista) { try { const tk = nmTokens("efeito " + spec), ef = nmEfeitoOpcoes(ctx, tk, 1, l.linha, x.name); nmEfeitoCriar(tk[1].v, ef, x.name, T0e, planoE, Q); } catch (e) { Q.avisos.push("efeitos: " + spec + ": " + e.message); } }
+        (feito.efeitosSug = feito.efeitosSug || []).push(...lista); })); }
     else if (w === "efeito") { const tipo = nx.v; k++; if (!CATALOGO[tipo] && tipo !== "explosao_completa") { const sg = nmParecida(tipo, Object.keys(CATALOGO).concat(["explosao_completa"])); throw new NmErro("Efeito “" + tipo + "” não existe." + (sg ? " Quis dizer “" + sg + "”?" : ""), l.linha); }
       const ef = nmEfeitoOpcoes(ctx, toks, k, l.linha, it.name); k = ef.k; const T0 = Q.tempoAgora ?? null, plano = Q.planoN ?? null;
       depois.push(() => { try { nmEfeitoCriar(tipo, ef, it.name, T0, plano, Q); } catch (e) { Q.avisos.push("efeito " + tipo + ": " + e.message); } }); feito.efeito = tipo; }
@@ -1079,6 +1091,19 @@ function nmPersonagem(ctx, l, Q) {
       if (!Object.keys(PAPEIS_CONVERSA).some(x => nmNorm(x) === nmNorm(papel))) { const sg = nmParecida(papel, Object.keys(PAPEIS_CONVERSA)); throw new NmErro("Papel “" + papel + "” não existe." + (sg ? " Quis dizer “" + sg + "”?" : " Papéis: " + Object.keys(PAPEIS_CONVERSA).join(", ") + "."), l.linha); }
       const p0 = papel; depois.unshift(() => its.forEach(x => { const r = aplicarPapel(x, p0, { semente: ctx.semente + ":" + Q.indice + x.name, texto: (Q.falas.find(f => f.quem === x.name) || {}).texto, tom: feito.tom }); if (com) try { apiFor(x).olhar(com); } catch (e) { } feito.papelR = r; }));
       feito.papel = papel; if (com) feito.olha = feito.olha || com; temGesto = true; }
+    else if (/^(mao|maos)(-(dir|esq|direita|esquerda))?$/.test(nmNorm(w).replace(/ã/g, "a"))) { /* mão num lugar do corpo: "mao-dir no queixo", "maos na cintura" */
+      let j = k + 1; if (toks[j] && /^(no|na|nos|nas|em|ao|atras|atrás)$/.test(nmNorm(toks[j].v))) j++; const lug = toks[j]; if (!lug || lug.t !== "pal") throw new NmErro(t.v + " ONDE? Ex.: mao-dir no queixo · maos na cintura · mao-esq no bolso. Lugares: " + Object.keys(MARCO_ALIAS).slice(0, 24).join(", ") + "…", l.linha);
+      if (!MARCO_ALIAS[nmNorm(lug.v).replace(/^(no|na|nos|nas|em)-/, "")]) { const sg = nmParecida(nmNorm(lug.v), Object.keys(MARCO_ALIAS)); throw new NmErro("Lugar da mão “" + lug.v + "” não existe." + (sg ? " Quis dizer “" + sg + "”?" : " Use: " + Object.keys(MARCO_ALIAS).join(", ") + "."), l.linha); }
+      k = j; const mt = t.v, lv = lug.v; depois.push(() => its.forEach(x => { const r = maoComando(x.params, mt, lv); Object.entries(r.erro).forEach(([lado, e]) => { if (e > 0.6) Q.avisos.push(x.name + ": a mão " + lado + " ficou a " + Math.round(e * 10) + " cm de “" + lv + "” (a pose não deixa chegar)."); }); }));
+      (feito.ajustes = feito.ajustes || []).push(mt + " " + lv); }
+    else if (w === "cruza" || w === "cruza-pernas" || w === "cruza-tornozelos") { /* pernas cruzadas de verdade: "cruza perna-dir sobre perna-esq", "cruza pernas indio", "cruza tornozelos" */
+      const pal = w === "cruza" ? [] : [w.slice(6)]; let j = k + 1; while (toks[j] && toks[j].t === "pal" && pal.length < 4 && (!NM_CHAVES_P.has(nmNorm(toks[j].v)) || /^(perna|pe|sobre)$/.test(nmNorm(toks[j].v))) && !nmQuem(ctx, toks[j].v)) { pal.push(toks[j].v); j++; }
+      let us; try { us = cruzaComando(Object.assign({}, it.params, { hipFlexL: 90, hipFlexR: 90, kneeFlexL: 90, kneeFlexR: 90 }), pal).usados; } catch (e) { throw new NmErro(e.message, l.linha); }
+      const pl = pal.slice(0, us); k += us - (w === "cruza" ? 0 : 1);
+      depois.push(() => its.forEach(x => { const r = cruzaComando(x.params, pl); if (r.folga !== undefined && r.folga < -0.1) Q.avisos.push(x.name + ": as pernas encostam demais (" + r.modo + ")."); }));
+      (feito.ajustes = feito.ajustes || []).push("cruza " + pl.join(" ")); }
+    else if (w === "naturaliza" || w === "naturaliza-bracos") { if (w === "naturaliza") { if (!nx || !/^(bracos|braços|braco|braço)$/.test(nmNorm(nx.v))) throw new NmErro("naturaliza O QUÊ? Use: naturaliza bracos.", l.linha); k++; }
+      depois.push(() => its.forEach(x => naturalizarBracos(x.params))); (feito.ajustes = feito.ajustes || []).push("naturaliza bracos"); }
     else if (/^(pescoco|pescoço|cabeca|cabeça|coluna|tronco|ombros|ombro|perna|pe|pé|braco|braço)$/.test(w)) {
       let parte = nmNorm(t.v); if (/^(ombro|perna|pe|braco)$/.test(parte) && toks[k + 1] && /^(direit[oa]|esquerd[oa])$/.test(nmNorm(toks[k + 1].v))) { parte += "-" + nmNorm(toks[k + 1].v); k++; }
       const ops = []; while (toks[k + 1] && (toks[k + 1].t === "pal" || toks[k + 1].t === "num")) { const o0 = toks[k + 1];
@@ -1098,6 +1123,12 @@ function nmPersonagem(ctx, l, Q) {
       if (w !== "pensa") { feito.fala = true; depois.push(() => its.forEach(x => { if (!temGesto && !feito.semGesto) { const lista = PAPEIS_CONVERSA[feito.tom === "raiva" ? "discutindo" : feito.tom === "pergunta" ? "perguntando" : "falante"].gestos.filter(Boolean), r = mdSorteio(ctx.semente + ":" + Q.indice + x.name); aplicarGestoConversa(x, lista[Math.floor(r() * lista.length)], { intensidade: 0.75, mao: r() < 0.7 ? "direita" : "esquerda" }); }
         falar(x, feito.tom || "calmo", txt, Q.indice); })); } }
     else if (w === "sai" || w === "some" || w === "oculto" || w === "fora") { its.forEach(x => { x.oculto = true; Q.presentes.delete(x.name); }); }
+    else if ((w === "toca" || w === "usa" || w === "toca-em") && nx && nx.t === "pal" && acharObjeto(nx.v) && COMPOSTOS[acharObjeto(nx.v).tipo] && COMPOSTOS[acharObjeto(nx.v).tipo].toca) { /* toca piano/bateria/teclado…, usa fogão/pia/computador/lousa */
+      const ref = nx.v; k++; depois.push(() => its.forEach(x => { const r = tocarEm(x, ref); r.erro.forEach((e, i) => { if (e > 1.2) Q.avisos.push(x.name + ": a mão " + (i ? "direita" : "esquerda") + " ficou a " + Math.round(e * 11.4) + " cm do ponto de " + ref + "."); }); })); feito.pose = w === "usa" ? "usando" : "tocando"; feito.toca = ref; }
+    else if (w === "deita-em" || w === "deita-na" || w === "deita-no" || w === "deitado-em" || w === "deitada-em" || (w === "deita" && nx && nx.t === "pal" && /^(em|na|no)$/.test(nmNorm(nx.v)))) { /* deita em cima: cama, sofá, banco, banheira, rede */
+      if (nx && /^(em|na|no)$/.test(nmNorm(nx.v))) k++; const ref = toks[k + 1]; if (!ref) throw new NmErro("deita em QUÊ? Ex.: Kai deita-em Sofa [de-lado|de-brucos] (um objeto do quadro ou do local).", l.linha); k++;
+      let jeito = "costas"; if (toks[k + 1] && /^(de-lado|de-brucos|de-bruços|de-costas|lado|brucos|bruços|costas)$/.test(nmNorm(toks[k + 1].v))) { jeito = nmNorm(toks[k + 1].v).replace("de-", ""); k++; }
+      depois.push(() => its.forEach(x => { if (!acharObjeto(ref.v)) throw new NmErro("Objeto “" + ref.v + "” não existe para deitar.", l.linha); deitarEm(x, ref.v, jeito); })); feito.pose = "deitado"; feito.deitaEm = ref.v; }
     else if ((w === "senta-em" || w === "senta-na" || w === "senta-no" || w === "sentado-em" || w === "sentada-em" || ((w === "sentado" || w === "senta") && nx && nx.t === "pal" && /^(em|na|no)$/.test(nmNorm(nx.v)))) || (w === "senta" && nx && nx.t === "pal" && acharObjeto(nx.v))) { /* senta numa cadeira/banco/sofá/caixa: ísquios no assento, pés no chão */
       if (nx && /^(em|na|no)$/.test(nmNorm(nx.v)) && !acharObjeto(nx.v)) k++; const ref = toks[k + 1]; if (!ref) throw new NmErro("senta em QUÊ? Ex.: Kai senta-em Cadeira (um objeto do quadro ou do local).", l.linha); k++;
       depois.unshift(() => its.forEach(x => { if (!acharObjeto(ref.v)) throw new NmErro("Objeto “" + ref.v + "” não existe para sentar.", l.linha); sentar(x, ref.v, x.poseNome || null); })); feito.pose = "sentado"; feito.sentaEm = ref.v; }
@@ -1106,7 +1137,7 @@ function nmPersonagem(ctx, l, Q) {
     else { const s = nmParecida(t.v, [...NM_CHAVES_P]); throw new NmErro("Em “" + nomes.join(", ") + "”, não entendi “" + t.v + "”." + (s ? " Quis dizer “" + s + "”?" : ""), l.linha); }
   }
   /* na água: a legenda diz até onde ela chega */
-  depois.push(() => { try { const n = lcNivelAgua(it); if (n) feito.agua = n; } catch (e) { } });
+  depois.push(() => { try { if (it.embarcadoEm) return; /* a bordo (barco, prancha): não está "na água" */ const n = lcNivelAgua(it); if (n) feito.agua = n; } catch (e) { } });
   Q.feitos.push(feito); Q.depois.push(...depois);
   return true;
 }
@@ -1296,7 +1327,10 @@ function nmExpandirPresets(blocos, ctx) { ctx._animais = new Set(); for (const b
       out.push({ txt: "camera preset " + pr.def.id + " com " + pr.nomes.join(", ") + (pr.o.lente ? " lente " + pr.o.lente : "") + (pr.o.espelhar ? " espelhado" : ""), linha: l.linha, ind: l.ind }); }
     b.corpo = out; } return blocos; }
 const NM_PC_PLANO = { olhos: "detalhe", detalhe: "detalhe", close: "close", "primeiro-plano": "primeiro plano", medio: "medio", americano: "americano", inteiro: "inteiro", conjunto: "conjunto", geral: "geral", "grande-geral": "geral" };
-function nmCamera(ctx, Q) {
+/* a câmera do quadro; depois, nas salas "vazadas", as paredes do lado da câmera viram rodapé (refeito a cada câmera) */
+function nmCamera(ctx, Q) { for (const o of SCN.objetos) if (o.recortada) { o.alt = o.recortada.alt; o.recortada = null; }
+  const r = nmCamera0(ctx, Q); try { nmRecortarParedes(); } catch (e) { } return r; }
+function nmCamera0(ctx, Q) {
   if (Q.presetCamera) { const pc = Q.presetCamera; pcAplicarCamera(pc.def, pc.mapa, pc.o); return pc.def.cam.tipo === "pov" ? "pov" : NM_PC_PLANO[pc.def.cam.enq] || (pc.def.cam.tipo === "ombro" ? "primeiro plano" : "inteiro"); }
   const alvos = (Q.cab.alvo && Q.cab.alvo.length ? Q.cab.alvo.map(a => nmQuem(ctx, a) || a) : [...Q.presentes]).filter(n => SCN.list.find(x => x.name === n && !x.oculto));
   const alvosObj = (Q.cab.alvo || []).filter(a => !alvos.includes(nmQuem(ctx, a) || a) && nmObjetoAlvo(a)).map(a => String(a).replace(/"/g, ""));
@@ -1330,6 +1364,8 @@ function nmCamera(ctx, Q) {
     for (const dx of [-r, r]) for (const dz of [-r, r]) { pts.push([cc[0] + dx, topo + hc * 0.1, cc[2] + dz], [cc[0] + dx, base, cc[2] + dz]); }
     nmCentrar(recorteQuadro(Q.cab.formato || "16:9"), 0.96, pts); };
   try { fechar(); } catch (e) { if (typeof process !== "undefined" && process.env && process.env.NM_DEBUG) console.error("fechar", e.stack); }
+  /* sala "vazada" (os lugares prontos de interior): as paredes do lado da câmera viram rodapé, como numa maquete em corte */
+  const recortou = nmRecortarParedes();
   /* câmera dentro de parede, ou parede entre a câmera e o alvo: tenta outros lados (o mais perto do pedido primeiro) */
   const bloq0 = alvos.length ? nmBloqueada() : null;
   if (alvos.length && bloq0) { let ok = false; const qual = typeof bloq0 === "object" ? (bloq0.nome || bloq0.tipo) : typeof bloq0 === "string" ? bloq0 : "";
@@ -1418,6 +1454,10 @@ function nmEnquadrarGrupo(nomes, plano, rc) {
   nmCentrar(rc, plano === "close" || plano === "detalhe" ? 0.96 : 0.9, pts);
 }
 /* a linha câmera → alvo passa por dentro de um objeto alto (parede, prédio, árvore…)? */
+function nmRecortarParedes() { let n = 0; const W = SCN.objetos.filter(o => o.vazada && o.salaC); if (!W.length) return 0; const pos = leituraBlocking().camera.pos;
+  for (const o of W) { if (o.recortada) continue; const dx = o.x - o.salaC[0], dz = o.z - o.salaC[1], cx = pos[0] - o.salaC[0], cz = pos[2] - o.salaC[1], L = Math.hypot(dx, dz) || 1;
+    /* a parede fica do lado da câmera e a câmera está fora dela */ if ((dx * cx + dz * cz) / L > L + 0.3) { o.recortada = { alt: o.alt, base: o.base || 0 }; if ((o.base || 0) > 0) { o.alt = 0.03; } else o.alt = Math.min(o.alt, 0.32 * NM_M); n++; } }
+  return n; }
 function nmBloqueada() {
   const d = leituraBlocking(), pos = d.camera.pos, alvo = [P.tx || 0, P.ty || 0, P.tz || 0];
   for (let i = 0; i <= 14; i++) { const t = i / 14 * 0.9, p = [pos[0] + (alvo[0] - pos[0]) * t, pos[1] + (alvo[1] - pos[1]) * t, pos[2] + (alvo[2] - pos[2]) * t], o = nmPontoBloqueado(p, d.chao); if (o) return o; }
@@ -1442,7 +1482,8 @@ function nmLegenda(ctx, Q) {
     if (f.olha) acts.push(f.olhaR && !f.olhaR.alcancou ? "tentando olhar para " + f.olha + " (fora do alcance)" : (f.olhaModo === "so-olhos" ? "só os olhos em " : f.olhaModo === "so-cabeca" ? "virando a cabeça para " : "olhando para ") + f.olha);
     partes.push(quem + (acts.length ? ": " + acts.join(", ") : "") + "."); }
   for (const m of Q.multidoes) partes.push(m.n + " figurantes (cinza)" + (m.regras.length ? ", " + m.regras.join(", ") : "") + ".");
-  return partes.join(" ").replace(/\s+/g, " ").trim();
+  /* objetos das cenas prontas ("pc-moto") aparecem pelo nome de gente ("moto") */
+  return partes.join(" ").replace(/\s+/g, " ").replace(/\bpc-([a-zà-ú]+)(?:-[\wÀ-ÿ]+)?/g, (_, n) => ({ bike: "bicicleta", mic: "microfone", sofa: "sofá", fogao: "fogão", caminhao: "caminhão", computador: "computador" })[n] || n).trim();
 }
 const NM_FRASES = { empe: "em pé", "em-pe": "em pé", sentadoChao: "sentado no chão", deitadoCostas: "deitado de costas", agachar: "agachado", aleatorio: "aleatório" };
 function nmFrase(k) { if (NM_FRASES[k]) return NM_FRASES[k]; return String(k).replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase(); }
@@ -1456,7 +1497,17 @@ function compilarName(texto, opts = {}) {
   const r = nmCompilar(texto, opts); if (chave) { NM_CACHE.set(chave, r); if (NM_CACHE.size > 4) NM_CACHE.delete(NM_CACHE.keys().next().value); }
   return r;
 }
-function nmCompilar(texto, opts = {}) {
+/* "local preset X" vira várias linhas antes de compilar: os números de linha dos erros e avisos voltam para o texto que a pessoa escreveu */
+function nmCompilar(texto, opts = {}) { const r = nmCompilar1(texto, opts), t0 = String(texto);
+  /* ajudas para os enganos comuns (antes ficavam em silêncio) */
+  try { const solta = /^cena\s+preset\s+\S+/im.exec(t0); if (!r.quadros.length && solta && r.erros && !r.erros.length) { r.erros.push({ linha: t0.slice(0, solta.index).split("\n").length, erro: "“" + solta[0] + "” vai DENTRO de um quadro: escreva “quadro 1” numa linha e, embaixo, a linha da cena com recuo (dois espaços)." }); r.ok = false; }
+    const pres = [...t0.matchAll(/^[ \t]*local\s+(?:preset|pronto)\s+(\S+)[^\n]*$/gim)]; if (pres.length && r.quadros.length && !/^\s*quadro\b[^\n]*\blocal\s+"/im.test(t0) && !/^\s+local\s+"/m.test(t0)) { let nm = pres[0][1]; try { nm = localPronto(pres[0][1], {}).nome; } catch (e) { } (r.avisos = r.avisos || []).push("o lugar pronto “" + pres[0][1] + "” foi montado, mas nenhum quadro o usa: escreva quadro 1 local \"" + nm + "\""); } } catch (e) { }
+  return r; }
+function nmCompilar1(texto, opts = {}) { const t0 = String(texto); if (!/^[ \t]*local\s+(?:preset|pronto)\s/im.test(t0)) return nmCompilar0(texto, opts);
+  const mapa = []; t0.split("\n").forEach((ln, i) => { let n = 1; if (/^[ \t]*local\s+(?:preset|pronto)\s/i.test(ln)) { try { n = lpExpandirTexto(ln).split("\n").length; } catch (e) { n = 1; } } for (let k = 0; k < n; k++) mapa.push(i + 1); });
+  const r = nmCompilar0(texto, opts), fix = e => { if (e && typeof e.linha === "number" && e.linha > 0 && mapa[e.linha - 1]) e.linha = mapa[e.linha - 1]; };
+  (r.erros || []).forEach(fix); (r.quadros || []).forEach(q => { if (typeof q.linha === "number" && mapa[q.linha - 1]) q.linha = mapa[q.linha - 1]; }); return r; }
+function nmCompilar0(texto, opts = {}) {
   try { const tem = /^(narrativa|historia|história)\s/im.test(texto), semC = /^(narrativa|historia|história)\s.*\bsem-corrigir\b/im.test(texto); texto = nrExpandirTexto(ltExpandirName(clExpandirTexto(texto)).texto); if (tem && !semC && !opts._narrCorrigindo) texto = nrVerificar(texto, (t, o2) => nmCompilar(t, Object.assign({}, o2, opts, { _narrCorrigindo: true }))).texto; } catch (e) { return { ok: false, erros: [{ linha: 0, erro: e.message }], avisos: [], quadros: [], paginas: [], elenco: [] }; }
   const ctx = { elenco: new Map(), apelidos: new Map(), coresUsadas: new Set(), locais: new Map(), vars: {}, semente: 1, rnd: null, imagens: opts.imagens || {}, modelos: new Map(), locaisRuins: new Set(), animacoes: new Map(), poses: new Map(), defs: [], salvar: opts.salvar !== false };
   const erros = [], avisos = [], quadros = [], paginas = []; ctx.erros = erros;
@@ -1665,6 +1716,8 @@ function nmItens(tmp, toks, k0, l, ctx, juntas, c, segurar, avisos, modo) {
         k++; let v = 0; if (toks[k + 1] && toks[k + 1].t === "num") { v = toks[k + 1].v; k++; } ajusteFino(tmp, parte, nmNorm(o0.v), v); } }
     else throw new NmErro((modo === "pose" ? "Na pose" : "Na chave") + ", não entendi “" + toks[k].v + "” (use juntas como ombro.direito(frente 40), pose X, atalhos como agacha 50% · ajoelha direito · peso esquerdo · inclina frente 20 · espelha bracos" + (modo === "pose" ? "" : ", move frente 0.5, olha Mira, segurar 0.3s, curva, fala") + ").", l.linha); }
 }
+/* nomes de assento de todos os veículos (motorista, piloto, garupa, ciclista, skatista…) */
+let NM_ASS = null; function nmAssentosConhecidos() { if (!NM_ASS) { NM_ASS = new Set(); for (const t of Object.values(COMPOSTOS)) if (t.assentos) try { Object.keys(t.assentos({})).forEach(k => NM_ASS.add(nmNorm(k))); } catch (e) { } } return NM_ASS; }
 const NM_ROSTO_K = /^(jawOpen|smile|eyeLid|browUp|browIn|eyeYaw|eyePitch|blush|tears)$/;
 function nmValoresDe(params) { const vals = {}; for (const kk of Object.keys(params)) if ((POSEKEYS.has(kk) || NM_ROSTO_K.test(kk)) && Number.isFinite(params[kk])) vals[kk] = params[kk]; return vals; }
 function nmCabNome(cab, bloco, tipo) { const t = cab[0]; if (!t || (t.t !== "str" && t.t !== "pal")) throw new NmErro(tipo + ": dê um nome, ex.: " + tipo + ' "meu-' + tipo + '".', bloco.linha); return String(t.v); }
