@@ -491,7 +491,7 @@ Object.assign(ACOES, {
     contatos: k => [pgNaPega(k, k.s, "cabo", { polegar: k.B.frenteChao }), pgPalmaEm(k, -k.s, [0, 2.4, 0], pgMul(k.B.esqChao, -k.s), { dedos: UP })] },
   soproVertical: { desc: "Clarinete/saxofone: bocal na boca, o instrumento desce para a frente, as duas mãos nas chaves", grupo: "tocar", maos: 2, modo: "carregar", teste: ["clarinete", {}], gesto: "segurar", fechar: "envolver", semColisao: true,
     corpo: (Q, s) => { Object.assign(Q, { headPitch: 10, spineFlex: 4 }); pgPasso(Q, s, 0.12, -0.12, 0.02, 0.13, false); },
-    lugar: k => { const Y = pgNorm(pgComb([UP, 0.86], [k.B.frenteChao, -0.5])), boca = pgComb([k.B.cab, 1], [k.B.frenteChao, 1.35], [UP, -1.0]), L = k.o.alt || 6, yp = ({ clarinete: 3.8, saxofone: 3.0 })[k.o.tipo] ?? L * 0.6;
+    lugar: k => { const Y = pgNorm(pgComb([UP, 0.86], [k.B.frenteChao, -0.5])), boca = pgComb([k.B.cab, 1], [k.B.frenteChao, 1.35], [UP, -1.0]), L = k.o.alt || 6, yp = ({ clarinete: 3.8, saxofone: 4.2 })[k.o.tipo] ?? L * 0.6;
       return pgPorPega(k, k.o.tipo === "saxofone" ? "corpo" : "cabo", pgAdd(boca, pgMul(Y, -(L - yp))), Y, pgMul(k.B.frenteChao, -1)); },
     contatos: k => [pgNaPega(k, k.s, k.o.tipo === "saxofone" ? "cabo" : "cabo", { polegar: UP }), pgNaPega(k, -k.s, k.o.tipo === "saxofone" ? "corpo" : "cabo2", { polegar: UP })] },
   pandeiroTocando: pgMao1("Pandeiro erguido na frente do peito, a outra mão batendo", "tocar", "pandeiro",

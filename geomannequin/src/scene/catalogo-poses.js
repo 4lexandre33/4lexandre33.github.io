@@ -10,7 +10,9 @@ import { POSES_EXTRA_INFO } from "./poses-extra.js";
 import { TAGS_POSES } from "./acoes-luta.js";
 import { PARES, INTERACOES } from "./interacoes.js";
 import { GRUPOS_POSES } from "./grupos-poses.js";
-import { pdValoresPose, pdParams, pdMiniatura } from "./pose-dsl.js";
+import { pdValoresPose, pdParams, pdMiniatura, pdMiniaturaItem } from "./pose-dsl.js";
+import { listaLocaisProntos } from "./locais-prontos.js";
+import { POSE_OBJETO } from "./poses-tres-mil.js";
 import { bibliotecaAnimacoes } from "./animacao.js";
 import { PRECONFIG } from "./preconfig.js";
 import { SITUACOES, ST_FAMILIAS } from "./situacoes.js";
@@ -26,7 +28,7 @@ const CX_VAL = new Map();
 function cxValores(nome) { if (CX_VAL.has(nome)) return CX_VAL.get(nome); let v = null; try { if (POSES_CORPO[nome]) { v = Object.assign({}, POSE0); POSES_CORPO[nome](v, 1); } else v = pdValoresPose(nome, pdParams({}), null, 0).valores; } catch (e) { v = null; } CX_VAL.set(nome, v); return v; }
 /* ---------- vocabulário dos eixos ---------- */
 const CX_EIXOS = {
-  tipo: { pose: "pose (1 pessoa)", interacao: "interação a dois", grupo: "pose de grupo", situacao: "situação narrativa", animacao: "animação", preset: "cena + câmera pronta", objeto: "objeto / veículo / instrumento" },
+  tipo: { pose: "pose (1 pessoa)", interacao: "interação a dois", grupo: "pose de grupo", situacao: "situação narrativa", animacao: "animação", preset: "cena + câmera pronta", objeto: "objeto / veículo / instrumento", lugar: "lugar pronto" },
   evento: {}, relacao: {},
   nivel: { "em-pe": "de pé", sentado: "sentado / agachado", ajoelhado: "ajoelhado", deitado: "deitado / no chão", "no-ar": "no ar", invertido: "de cabeça para baixo" },
   intensidade: { 1: "calma", 2: "média", 3: "explosiva" },
@@ -85,12 +87,17 @@ function cxMontar() { const itens = [], B = pdParams({});
   for (const d of Object.values(PRECONFIG)) itens.push(cxItemBase({ id: "preset:" + d.id, tipo: "preset", ref: d.id, nome: d.nome, apelidos: [d.tecnico || ""], en: d.tecnico || "", tag: (d.grupo || "Pré-configuração").replace(/\s*\(.*?\)/g, ""), desc: d.desc || "", pessoas: (d.papeis || []).length, nivel: /sentad/i.test(d.nome + d.grupo) ? "sentado" : "em-pe", intensidade: cxIntensidade(d.nome + " " + d.grupo, "", null), emocao: cxEmocao("", d.nome + " " + d.grupo + " " + (d.desc || "")), contato: /abraç|abrac|beij|mão no|mao no|aperto/i.test(d.nome), objeto: !!(d.objetos && d.objetos.length) }));
   /* objetos, veículos e instrumentos: categoria pelo grupo; a linha cria o objeto e o uso sugere senta-em / deita-em / toca / embarca / segura */
   const CX_GOBJ = { sala: "Casa/Sala e quarto", quarto: "Casa/Sala e quarto", cozinha: "Casa/Cozinha", banheiro: "Casa/Banheiro e serviço", servico: "Casa/Banheiro e serviço", escritorio: "Trabalho e escola/Escritório", escola: "Trabalho e escola/Escola", rua: "Rua e lazer/Rua", lazer: "Rua e lazer/Lazer",
-    instrumento: "Música/Instrumentos", veiculo: "Veículos", cenario: "Cenário", forma: "Formas", carga: "Carga", viagem: "Viagem", trabalho: "Trabalho e escola/Ferramentas", "construção": "Construção", esporte: "Esporte", ferramenta: "Trabalho e escola/Ferramentas", rodas: "Carga", porta: "Portas", cotidiano: "Cotidiano (de mão)", magico: "Fantasia" };
+    instrumento: "Música/Instrumentos", veiculo: "Veículos", cenario: "Cenário", forma: "Formas", carga: "Carga", viagem: "Viagem", trabalho: "Trabalho e escola/Ferramentas", "construção": "Construção", esporte: "Esporte", ferramenta: "Trabalho e escola/Ferramentas", rodas: "Carga", porta: "Portas", cotidiano: "Cotidiano (de mão)", magico: "Fantasia", comercio: "Comércio", saude: "Saúde e escola/Saúde", natureza: "Natureza", fantasia: "Fantasia e terror" };
   for (const [tipo, t] of Object.entries(TIPOS_OBJETO)) { const T = COMPOSTOS[tipo] || {}, g = t.grupo || "forma"; if (g === "animal" || /^arma|escudo/.test(g)) continue;
     const sub = CX_GOBJ[g] || "Objetos", veic = T.veiculo ? (T.veiculo === "agua" ? "Água" : T.veiculo === "ar" ? "Ar" : "Terra") : null, arv = ["Objetos"].concat((veic ? "Veículos/" + veic : sub).split("/"));
     const uso = T.assentos ? "embarca" : T.toca ? "toca" : T.deita ? "deita-em" : T.assento ? "senta-em" : T.pegas ? "segura" : "";
     const i = cxItemBase({ id: "obj:" + tipo, tipo: "objeto", ref: tipo, nome: t.nome, apelidos: [t.nome], en: "", tag: arv.slice(1).join("/"), desc: t.nome + " " + uso + (T.assentos ? " assentos " + Object.keys(T.assentos({})).join(" ") : ""), pessoas: 1, nivel: "em-pe", intensidade: 1, emocao: "neutra", contato: false, objeto: true });
     i.arvore = arv; i.uso = uso; itens.push(i); }
+  /* lugares prontos (local preset): planta com chão, paredes, objetos, marcas e câmera sugerida */
+  try { for (const l of listaLocaisProntos()) { const i = cxItemBase({ id: "lugar:" + l.tipo, tipo: "lugar", ref: l.tipo, nome: l.nome, apelidos: [l.tipo], en: "", tag: "Lugares/" + (l.grupo === "interior" ? "Interior" : "Exterior"), desc: l.desc + " " + (l.marcas || []).join(" "), pessoas: 1, nivel: "em-pe", intensidade: 1, emocao: "neutra", contato: false, objeto: true });
+    i.arvore = ["Lugares", l.grupo === "interior" ? "Interior" : "Exterior"]; i.camera = l.camera; i.marcas = l.marcas || []; itens.push(i); } } catch (e) { }
+  /* poses que pedem um objeto (POSE_OBJETO): a pose marca "com objeto" e o bloco de texto já põe o objeto */
+  for (const i of itens) if (i.tipo === "pose" && POSE_OBJETO[i.ref]) { i.objeto = true; i.usaObjeto = POSE_OBJETO[i.ref]; i.busca += " " + cxNorm(POSE_OBJETO[i.ref]) + " "; }
   const porId = new Map(itens.map(i => [i.id, i])); CX_IDX = { itens, porId }; return CX_IDX; }
 function cxIndice() { return CX_IDX || cxMontar(); }
 function cxRecontar() { CX_IDX = null; }
@@ -112,7 +119,8 @@ function cxBuscar(q = "", filtros = {}, o = {}) { const { itens } = cxIndice(), 
   const inc = toks.filter(x => !x.startsWith("-")).map(x => " " + cxRaiz(CX_SIN[x] || x)), exc = toks.filter(x => x.startsWith("-") && x.length > 1).map(x => " " + cxRaiz(x.slice(1)));
   const res = []; for (const i of itens) { if (!cxPassa(i, f)) continue; if (exc.some(x => i.busca.includes(x))) continue; let s = 0, ok = true;
     for (const x of inc) { if (!i.busca.includes(x)) { ok = false; break; } s += cxPalavras(i.nome).includes(x) ? 6 : cxPalavras(i.tag).includes(x) ? 4 : (i.apelidos || []).some(a => cxPalavras(a).includes(x)) ? 3 : 1; }
-    if (!ok) continue; s += i.tipo === "grupo" ? 0.3 : i.tipo === "situacao" ? 0.35 : 0; s += i.novo ? 0.2 : 0; res.push([s, i]); }
+    if (!ok) continue; if (inc.length && i.ref && (i.tipo === "objeto" || i.tipo === "lugar")) { const q1 = toks.filter(x => !x.startsWith("-")).join(""), r = cxNorm(String(i.ref)); if (r === q1) s += 12; else if (r.startsWith(q1)) s += 2; }
+    s += i.tipo === "grupo" ? 0.3 : i.tipo === "situacao" ? 0.35 : 0; s += i.novo ? 0.2 : 0; res.push([s, i]); }
   res.sort((a, b) => b[0] - a[0] || a[1].nome.localeCompare(b[1].nome)); const lista = res.map(r => r[1]), de = o.de || 0, lim = o.limite || 60;
   return { total: lista.length, itens: lista.slice(de, de + lim), facetas: cxFacetas(lista), filtros: f, texto: t }; }
 function cxFacetas(lista) { const F = { tipo: {}, pessoas: {}, nivel: {}, intensidade: {}, emocao: {}, genero: {}, funcao: {}, lugar: {}, categoria: {}, evento: {}, relacao: {}, contato: { sim: 0 }, objeto: { sim: 0 } }, inc = (o, k) => { o[k] = (o[k] || 0) + 1; };
@@ -125,7 +133,8 @@ function cxLinha(item, nomes0 = []) { const q = x => /^[A-Za-zÀ-ÿ][\wÀ-ÿ]*$/
   case "pose": return n[0] + " pose " + item.ref; case "interacao": return n[0] + ", " + (n[1] || "Mira") + " interacao " + item.ref;
   case "grupo": return "grupo-pose " + item.ref + (nomes.length ? " com " + nomes.slice(0, item.pessoas).join(", ") : ""); case "situacao": return "situacao " + item.ref + (nomes.length ? " com " + nomes.slice(0, item.pessoas).join(", ") : ""); case "animacao": return "0s " + n[0] + " anima " + item.ref;
   case "preset": return "cena preset " + item.ref + " com " + n.slice(0, Math.max(1, item.pessoas)).join(", ");
-  case "objeto": { const nm = item.ref.charAt(0).toUpperCase() + item.ref.slice(1); return "objeto " + item.ref + ' "' + nm + '" em (1.5,0)'; } } return ""; }
+  case "objeto": { const nm = item.ref.charAt(0).toUpperCase() + item.ref.slice(1); return "objeto " + item.ref + ' "' + nm + '" em (1.5,0)'; }
+  case "lugar": return "local preset " + item.ref; } return ""; }
 /* como usar o objeto (segunda linha do bloco de texto) */
 function cxUsoObjeto(item, quem = "Kai") { const nm = item.ref.charAt(0).toUpperCase() + item.ref.slice(1); return !item.uso ? "" : item.uso === "segura" ? quem + " segura " + item.ref : quem + " " + item.uso + " " + nm; }
 /* ---------- miniatura de grupo (bonecos de linha na frente, mais longe = mais alto e menor; planta no canto) ---------- */
@@ -141,6 +150,8 @@ function cxMiniatura(item, o = {}) { try { if (item.tipo === "pose") return pdMi
     if (item.tipo === "grupo") return cxMiniaturaGrupo(GRUPOS_POSES[item.ref], o);
     if (item.tipo === "situacao") return cxMiniaturaGrupo(SITUACOES[item.ref], o);
     if (item.tipo === "interacao") { const d = PARES[item.ref]; if (d) return cxMiniaturaGrupo({ nome: item.nome, papeis: [{ pose: (d.A && d.A.pose) || "empe", x: 0, z: 0, g: 0 }, { pose: (d.B && d.B.pose) || "empe", x: -(d.l || 0) * 0.114, z: (d.f || 3) * 0.114, g: d.giro || 180 }] }, o); }
+    if (item.tipo === "objeto") return pdMiniaturaItem({ tipo: "objeto", v: item.ref });
+    if (item.tipo === "lugar") return pdMiniaturaItem({ tipo: "localpronto", v: item.ref });
     if (item.tipo === "preset") { const d = PRECONFIG[item.ref]; if (d && d.arranjo) return cxMiniaturaGrupo({ nome: d.nome, papeis: d.papeis.map(p => { const a = d.arranjo[p] || {}; return { pose: a.pose || "empe", x: a.x || 0, z: a.z || 0, g: a.g || 0 }; }) }, o); }
   } catch (e) { } return ""; }
 function cxResumo() { const { itens } = cxIndice(), c = {}; itens.forEach(i => { c[i.tipo] = (c[i.tipo] || 0) + 1; }); return { total: itens.length, porTipo: c, novos: itens.filter(i => i.novo).length, eixos: CX_EIXOS }; }

@@ -1469,7 +1469,8 @@ function nmLegenda(ctx, Q) {
     if (f.olha) acts.push(f.olhaR && !f.olhaR.alcancou ? "tentando olhar para " + f.olha + " (fora do alcance)" : (f.olhaModo === "so-olhos" ? "só os olhos em " : f.olhaModo === "so-cabeca" ? "virando a cabeça para " : "olhando para ") + f.olha);
     partes.push(quem + (acts.length ? ": " + acts.join(", ") : "") + "."); }
   for (const m of Q.multidoes) partes.push(m.n + " figurantes (cinza)" + (m.regras.length ? ", " + m.regras.join(", ") : "") + ".");
-  return partes.join(" ").replace(/\s+/g, " ").trim();
+  /* objetos das cenas prontas ("pc-moto") aparecem pelo nome de gente ("moto") */
+  return partes.join(" ").replace(/\s+/g, " ").replace(/\bpc-([a-zà-ú]+)(?:-[\wÀ-ÿ]+)?/g, (_, n) => ({ bike: "bicicleta", mic: "microfone", sofa: "sofá", fogao: "fogão", caminhao: "caminhão", computador: "computador" })[n] || n).trim();
 }
 const NM_FRASES = { empe: "em pé", "em-pe": "em pé", sentadoChao: "sentado no chão", deitadoCostas: "deitado de costas", agachar: "agachado", aleatorio: "aleatório" };
 function nmFrase(k) { if (NM_FRASES[k]) return NM_FRASES[k]; return String(k).replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase(); }

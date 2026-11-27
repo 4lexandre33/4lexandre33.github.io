@@ -46,7 +46,7 @@ const AC_CORPO = { masculino: "", feminino: "", crianca: "", menino: "", menina:
 const AC_CACHE = new Map();
 const acImg = svg => '<img alt="" src="data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg) + '">';
 function acQuadro(texto) { if (AC_CACHE.has(texto)) return AC_CACHE.get(texto); let s = "";
-  try { const r = compilarName(texto, { semCache: true, salvar: false }); const q = r.quadros[0]; if (q) s = acImg(renderizarQuadro(q, { passes: false, semFundo: false }).svg); } catch (e) { s = ""; }
+  try { const r = compilarName(texto, { semCache: true, salvar: false }); const q = r.quadros[0]; if (q) s = acImg(renderizarQuadro(q, { passes: false, semFundo: false }).svg); } catch (e) { s = ""; if (typeof process !== "undefined" && process.env.GM_DEBUG) console.error("acQuadro", e); }
   if (AC_CACHE.size > 300) AC_CACHE.clear(); AC_CACHE.set(texto, s); return s; }
 const AC_EL1 = "elenco\n  Kai relevante corpo masculino\n", AC_EL2 = AC_EL1 + "  Mira relevante corpo feminino\n";
 function acTexto(m) {
@@ -120,7 +120,7 @@ function acDiagrama(m) { const v = m.v;
   if (m.tipo === "balao") { const g = { fala: '<ellipse cx="60" cy="28" rx="42" ry="18" fill="#fff" ' + AC_S + '/><path d="M48 44L40 60L60 45" fill="#fff" ' + AC_S + "/>", pensa: '<ellipse cx="60" cy="26" rx="42" ry="17" fill="#fff" ' + AC_S + ' stroke-dasharray="1 0"/><circle cx="40" cy="50" r="5" fill="#fff" ' + AC_S + '/><circle cx="32" cy="60" r="3" fill="#fff" ' + AC_S + "/>",
       grita: '<path d="M20 30L32 22L30 10L48 18L60 6L70 18L90 10L88 24L104 30L90 38L96 52L76 44L62 58L52 44L32 52L36 38z" fill="#fff" ' + AC_S + "/>", sussurra: '<ellipse cx="60" cy="28" rx="42" ry="18" fill="#fff" ' + AC_S + ' stroke-dasharray="4 3"/>', radio: '<path d="M20 28L28 14L40 20L52 8L64 18L78 8L90 20L102 16L98 30L104 42L88 44L76 52L62 44L46 52L36 42L22 42z" fill="#fff" ' + AC_S + "/>", narra: '<rect x="14" y="12" width="92" height="36" fill="#fff8d8" ' + AC_S + "/>" }[v]; return AC_V(g || ""); }
   return ""; }
-PD_MINI_EXTRA.fn = (m) => { const sp = acSprite(m); if (sp) return sp; if (m.tipo === "grupo" && GRUPOS_POSES[m.v]) return cxMiniaturaGrupo(GRUPOS_POSES[m.v], { tam: 120 }); if (m.tipo === "situacao" && SITUACOES[m.v]) return cxMiniaturaGrupo(SITUACOES[m.v], { tam: 120 }); if (/^(cmov|curva|trans|ritmo|formato|borda|tam|balao|grade|cor)$/.test(m.tipo)) return acDiagrama(m); if (typeof document !== "undefined" && !AC_ATLAS.indice && AC_ATLAS.pedido) return ""; const t = acTexto(m); return t ? acQuadro(t) : ""; };
+PD_MINI_EXTRA.fn = (m) => { const sp = acSprite(m); if (sp) return sp; if (m.tipo === "grupo" && GRUPOS_POSES[m.v]) return cxMiniaturaGrupo(GRUPOS_POSES[m.v], { tam: 120 }); if (m.tipo === "situacao" && SITUACOES[m.v]) return cxMiniaturaGrupo(SITUACOES[m.v], { tam: 120 }); if (/^(cmov|curva|trans|ritmo|formato|borda|tam|balao|grade|cor)$/.test(m.tipo)) return acDiagrama(m); if (typeof document !== "undefined" && !AC_ATLAS.indice && AC_ATLAS.pedido && !/^(objeto|localpronto|especie|apose|aanim|golpe)$/.test(m.tipo)) return ""; /* objetos e lugares não têm atlas: desenha já */ const t = acTexto(m); return t ? acQuadro(t) : ""; };
 
 /* ===== as listas por palavra-chave ===== */
 const acL = (obj, tipo, desc) => ({ pv, item }) => Object.keys(obj).map(k => item(pv + k + " ", tipo, typeof desc === "function" ? desc(k) : (obj[k] || desc || ""), { tipo, v: k }));

@@ -227,7 +227,23 @@ const PC_VEIC = {
   carro: { nome: "carro (motorista)", ob: { tipo: "carro", nome: "pc-carro", x: 0, z: 0, g: 0, modelo: "esportivo" }, acao: "embarca pc-carro motorista efeitos" },
   caminhao: { nome: "caminhão (motorista)", ob: { tipo: "caminhao", nome: "pc-caminhao", x: 0, z: 0, g: 0 }, acao: "embarca pc-caminhao motorista efeitos" },
   skate: { nome: "skate", ob: { tipo: "skate", nome: "pc-skate", x: 0, z: 0, g: 0 }, acao: "embarca pc-skate skatista efeitos" },
-  kart: { nome: "kart de corrida", ob: { tipo: "carroCorrida", nome: "pc-kart", x: 0, z: 0, g: 0, modelo: "kart" }, acao: "embarca pc-kart piloto efeitos" }
+  kart: { nome: "kart de corrida", ob: { tipo: "carroCorrida", nome: "pc-kart", x: 0, z: 0, g: 0, modelo: "kart" }, acao: "embarca pc-kart piloto efeitos" },
+  /* veículos novos (rodada de 3.000 poses) */
+  bombeiro: { nome: "caminhão de bombeiros", ob: { tipo: "caminhaoBombeiro", nome: "pc-bombeiros", x: 0, z: 0, g: 0 }, acao: "embarca pc-bombeiros motorista efeitos" },
+  viatura: { nome: "viatura de polícia", ob: { tipo: "viatura", nome: "pc-viatura", x: 0, z: 0, g: 0 }, acao: "embarca pc-viatura motorista efeitos" },
+  taxi: { nome: "táxi", ob: { tipo: "taxi", nome: "pc-taxi", x: 0, z: 0, g: 0 }, acao: "embarca pc-taxi motorista efeitos" },
+  jipe: { nome: "jipe na trilha", ob: { tipo: "jipe", nome: "pc-jipe", x: 0, z: 0, g: 0 }, acao: "embarca pc-jipe motorista efeitos" },
+  buggy: { nome: "buggy nas dunas", ob: { tipo: "buggy", nome: "pc-buggy", x: 0, z: 0, g: 0 }, acao: "embarca pc-buggy motorista efeitos" },
+  tuktuk: { nome: "tuk-tuk", ob: { tipo: "tukTuk", nome: "pc-tuktuk", x: 0, z: 0, g: 0 }, acao: "embarca pc-tuktuk piloto efeitos" },
+  monociclo: { nome: "monociclo", ob: { tipo: "monociclo", nome: "pc-monociclo", x: 0, z: 0, g: 0 }, acao: "embarca pc-monociclo ciclista efeitos" },
+  caiaque: { nome: "caiaque", ob: { tipo: "caiaque", nome: "pc-caiaque", x: 0, z: 0, g: 0 }, acao: "embarca pc-caiaque remador efeitos" },
+  surfe: { nome: "prancha de surfe", ob: { tipo: "pranchaSurfe", nome: "pc-prancha", x: 0, z: 0, g: 0 }, acao: "embarca pc-prancha surfista efeitos" },
+  gondola: { nome: "gôndola", ob: { tipo: "gondola", nome: "pc-gondola", x: 0, z: 0, g: 0 }, acao: "embarca pc-gondola gondoleiro" },
+  balao: { nome: "balão de ar quente", ob: { tipo: "balao", nome: "pc-balao", x: 0, z: 0, g: 0 }, acao: "embarca pc-balao piloto" },
+  asadelta: { nome: "asa-delta", ob: { tipo: "asaDelta", nome: "pc-asa", x: 0, z: 0, g: 0 }, acao: "embarca pc-asa piloto efeitos" },
+  nave: { nome: "nave espacial", ob: { tipo: "naveEspacial", nome: "pc-nave", x: 0, z: 0, g: 0 }, acao: "embarca pc-nave piloto efeitos" },
+  tapete: { nome: "tapete voador", ob: { tipo: "tapeteVoador", nome: "pc-tapete", x: 0, z: 0, g: 0 }, acao: "embarca pc-tapete piloto efeitos" },
+  vassoura: { nome: "vassoura de bruxa", ob: { tipo: "vassouraBruxa", nome: "pc-vassoura", x: 0, z: 0, g: 0 }, acao: "embarca pc-vassoura bruxa efeitos" }
 };
 const PC_VEIC_PLANOS = [
   ["lateral", "panorâmica lateral (acompanha)", "tracking side shot", "velocidade de lado, o fundo passando", { tipo: "orbita", alvo: "A", enq: "inteiro", az: 90, el: 4 }],
