@@ -9,9 +9,16 @@ const idxF = join(OUT, "indice.json"), indice = existsSync(idxF) ? JSON.parse(re
 for (const [tipo, lista] of Object.entries(todas)) { if (so.length && !so.includes(tipo)) continue; const t0 = Date.now(), cel = [], itens = {};
   for (const v of lista) { let b64 = ""; try { const tx = w.acTexto({ tipo, v }); const r = tx ? w.compilarName(tx, { semCache: true, salvar: false }) : null; if (r && r.quadros[0]) b64 = (await toPng(w.renderizarQuadro(r.quadros[0], { passes: false }).svg, CW * 2)).toString("base64"); } catch (e) { }
     if (b64) { itens[v] = cel.length; cel.push(b64); } }
-  const rows = Math.ceil(cel.length / COLS), svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + COLS * CW + '" height="' + rows * CH + '">' + cel.map((b, i) => '<image x="' + (i % COLS) * CW + '" y="' + Math.floor(i / COLS) * CH + '" width="' + CW + '" height="' + CH + '" preserveAspectRatio="xMidYMid slice" href="data:image/png;base64,' + b + '"/>').join("") + "</svg>";
-  const png = join(OUT, tipo + ".png"); writeFileSync(png, await toPng(svg, COLS * CW));
-  execFileSync("python3", ["-c", "from PIL import Image;import sys;Image.open(sys.argv[1]).convert('RGB').save(sys.argv[2],'WEBP',quality=74,method=6)", png, join(OUT, tipo + ".webp")]); execFileSync("rm", [png]);
-  indice[tipo] = { arquivo: tipo + ".webp", cols: COLS, n: cel.length, w: CW, h: CH, itens }; writeFileSync(idxF, JSON.stringify(indice));
+  /* monta a folha com o Pillow (folhas grandes demoram demais no SVG); WebP aceita até 16.383 px: muitas células → mais colunas */
+  const cols = cel.length > 3000 ? 32 : COLS, tmp = join(OUT, "_cel_" + tipo); mkdirSync(tmp, { recursive: true }); cel.forEach((b, i) => writeFileSync(join(tmp, i + ".png"), Buffer.from(b, "base64")));
+  execFileSync("python3", ["-c", `import sys,os
+from PIL import Image
+d,n,c,cw,ch,out=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]),int(sys.argv[5]),sys.argv[6]
+rows=(n+c-1)//c; im=Image.new("RGB",(c*cw,rows*ch),"white")
+for i in range(n):
+  t=Image.open(os.path.join(d,str(i)+".png")).convert("RGB"); r=max(cw/t.width,ch/t.height); t=t.resize((max(cw,round(t.width*r)),max(ch,round(t.height*r))),Image.LANCZOS); x0=(t.width-cw)//2; y0=(t.height-ch)//2
+  im.paste(t.crop((x0,y0,x0+cw,y0+ch)),((i%c)*cw,(i//c)*ch))
+im.save(out,"WEBP",quality=74,method=6)`, tmp, String(cel.length), String(cols), String(CW), String(CH), join(OUT, tipo + ".webp")]); execFileSync("rm", ["-rf", tmp]);
+  indice[tipo] = { arquivo: tipo + ".webp", cols, n: cel.length, w: CW, h: CH, itens }; writeFileSync(idxF, JSON.stringify(indice));
   console.log(tipo, cel.length + "/" + lista.length, ((Date.now() - t0) / 1000).toFixed(0) + "s"); }
 process.exit(0);
