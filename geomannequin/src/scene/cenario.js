@@ -2,7 +2,7 @@
    objetos (banco, cadeira, caixa, degrau, mesa, parede), sentar/subir/encostar, orientar o corpo por eixo,
    deitar ao longo de um eixo, olhar para algo, mão/pé em um ponto, apontar. Eixos do mundo: x (lado), y (altura),
    z (profundidade; a câmera padrão olha de +z). 1 R ≈ 11,4 cm. */
-import { SCN, novoIdObjeto, P, setP, nextHue, setCorObjeto, atualizarApoios } from "./modelo.js";
+import { SCN, novoIdObjeto, P, setP, nextHue, setCorObjeto, atualizarApoios, hex2rgb, mixHex } from "./modelo.js";
 import { doBodyPose, guardArms, POSE0 } from "./poses.js";
 import { pMundo } from "./colisoes.js";
 import { capsulas, VC_CARROS, COMPOSTOS, SINONIMOS_COMPOSTOS, TIPOS_OBJETO, objetoPadrao, ehCilindro, D, applyA, chainSetup, clamp, comp, doMundo, ikArm, ikLeg, legPose, mT, mv, paraMundo, restGround, shape, armJoint, armDims, aplicarGesto } from "../engine/index.js";
@@ -66,7 +66,7 @@ function editarObjeto(q, o) {
   if (typeof o.noTrilho === "string") { q.noTrilho = o.noTrilho.slice(0, 24); if (Number.isFinite(o.trilhoS)) q.trilhoS = o.trilhoS; }
   if (Number.isFinite(o.aberto)) q.aberto = Math.max(0, Math.min(1, o.aberto)); if (o.paraDentro) q.paraDentro = true;
   if (Number.isFinite(o.vagoes)) q.vagoes = Math.max(0, Math.min(6, Math.round(o.vagoes)));
-  if (typeof o.modelo === "string" && o.modelo) { q.modelo = o.modelo.slice(0, 20); const Mc = q.tipo === "carro" && VC_CARROS[q.modelo], cm = !Mc && COMPOSTOS[q.tipo] && COMPOSTOS[q.tipo].corModelo ? COMPOSTOS[q.tipo].corModelo(q.modelo) : null; if (Mc && Mc.cor && o.cor === undefined) try { setCorObjeto(q, Mc.cor); } catch (e) { } if (cm && o.cor === undefined) try { setCorObjeto(q, cm); } catch (e) { } /* modelo com cor (vermelho-quebrado…) pinta o objeto */ }
+  if (typeof o.modelo === "string" && o.modelo) { q.modelo = o.modelo.slice(0, 20); const Mc = q.tipo === "carro" && VC_CARROS[q.modelo], cm = !Mc && COMPOSTOS[q.tipo] && COMPOSTOS[q.tipo].corModelo ? COMPOSTOS[q.tipo].corModelo(q.modelo) : null; if (Mc && Mc.cor && o.cor === undefined) try { setCorObjeto(q, Mc.cor); } catch (e) { } if (cm && o.cor === undefined) { const A = hex2rgb(cm), l = (0.3 * A[0] + 0.59 * A[1] + 0.11 * A[2]) / 255; q.col = { fill: cm.toLowerCase(), ink: mixHex(cm, l > 0.5 ? "#000000" : "#ffffff", 0.72).toLowerCase() }; } /* cor do modelo: vários objetos podem ter a mesma (sem a checagem de cor repetida) */ /* modelo com cor (vermelho-quebrado…) pinta o objeto */ }
   if (o.cor !== undefined) { if (o.cor === null || o.cor === "auto") { q.col = null; q.hue = nextHue(q); } else setCorObjeto(q, String(o.cor), o.contorno); }
   if (o.sobre !== undefined) {
     if (o.sobre === null || o.sobre === false || o.sobre === "chao" || o.sobre === "chão") q.sobre = null;

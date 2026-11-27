@@ -286,6 +286,11 @@ function comporCamadas(plan, opts) {
   if (objs.length && list0.length) {
     const pc = list0[0].p, palO = list0.palObjetos || list0[0].pal, g0 = list0.chao !== undefined ? list0.chao : (list0[0].gy || 0);
     objs.forEach((o, k) => { const res = desenharObjeto(o, pc, palO, g0, L); cams.push({ g: { membros: [], obj: k, lanc: [], velho: false, congelado: false }, res, prof: o.chao || (o.alt <= 1 && !o.emAr && o.larg * o.prof > 400) ? -1e9 : res.info.depth, ordem: o.ordem || 0, objeto: o }); }); /* piso/terreno: sempre atrás de tudo */
+    /* plataforma, palco, ringue, telhado: quem está EM CIMA dela é desenhado depois dela (senão o tampo cobre a pessoa) */
+    for (const c of cams) { if (!c.objeto) continue; const o = c.objeto, topo = (o.base || 0) + (o.alt || 0), g = (o.giro || 0) * Math.PI / 180;
+      for (const pe of cams) { if (pe.objeto || !pe.g.membros || !pe.g.membros.length) continue; const pp = list0[pe.g.membros[0]].p, lift = pp.bodyLift || 0; if (lift < 1 || lift < topo * 0.5 || lift > topo + 3) continue;
+        const dx = (pp.wx || 0) - o.x, dz = (pp.wz || 0) - o.z, lx = dx * Math.cos(g) - dz * Math.sin(g), lz = dx * Math.sin(g) + dz * Math.cos(g);
+        if (Math.abs(lx) < (o.larg || 0) / 2 + 0.5 && Math.abs(lz) < (o.prof || 0) / 2 + 0.5 && c.prof >= pe.prof) c.prof = pe.prof - 1e-3; } }
   }
   let efeitosQuadro="";
   for(const i of plan.idx){

@@ -46,7 +46,7 @@ function lsVariar(L) { return (o, v, linhas, r) => { const [e0, c0] = String(v).
   if (e === "energizado") { obj("circuloMagico", 0, "azul-energizado"); obj("esferaEnergia", 1, "azul-energizado", "base 1.2"); if (!pq) obj("pilarEnergia", 2, "branco-energizado"); }
   if (c === "noite") { obj(inter ? "lampiaoNavio" : "tochaAzul", 4, inter ? "dourado-novo" : null); obj(inter ? "lanternaPapel" : "lanternaPedra", 5); }
   if (c === "chuva" && !inter) { for (const k of [4, 5, 6]) { const [x, z] = P(k); out.push("agua em " + lsP(x, z) + " tamanho 1.6x1.2x0.05"); } }
-  if (c === "neve" && !inter) { for (const k of [4, 5, 6]) { const [x, z] = P(k); out.push("chao circulo em " + lsP(x, z) + " raio " + lsN(1.2 + r() * 1.4) + " classe neve"); } }
+  if (c === "neve" && !inter) { for (const k of [4, 5, 6, 0, 1, 2]) { const [x, z] = P(k); out.push("chao circulo em " + lsP(x, z) + " raio " + lsN(2.4 + r() * 1.8) + " classe neve"); } }
   return { linhas: out, hora: c === "noite" ? "noite" : c === "entardecer" ? "entardecer" : c === "chuva" ? "tarde" : "dia", clima: c === "chuva" ? "chuva" : c === "neve" ? "neve" : null, sufixo: [LS_ROT[e], LS_ROT[c]].filter(Boolean).join(", ") }; }; }
 
 const LS = {};
