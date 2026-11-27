@@ -103,7 +103,8 @@ function acharObjeto(ref) {
   if (ref && typeof ref === "object" && ref.id) return SCN.objetos.find(o => o.id === ref.id) || null;
   if (typeof ref === "number") return SCN.objetos.find(o => o.id === ref) || SCN.objetos[ref] || null;
   const s = semAcento(ref); let t = null; try { t = tipoObjeto(ref); } catch (e) { }
-  return SCN.objetos.find(o => semAcento(o.nome) === s) || SCN.objetos.find(o => o.tipo === t) || null;
+  /* nome repetido (um objeto do quadro com o mesmo nome de um do lugar): vale o mais novo */
+  return SCN.objetos.findLast(o => semAcento(o.nome) === s) || SCN.objetos.find(o => o.tipo === t) || null;
 }
 
 /* ===== orientação ===== */

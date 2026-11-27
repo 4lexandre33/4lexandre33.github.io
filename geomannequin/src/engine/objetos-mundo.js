@@ -312,7 +312,7 @@ const OBJ_MUNDO = {
     assentos: () => ({ capitao: { p: [0, 28, -6], olha: 1, chao: 24.6, pesFrente: 4, dirige: true, volante: { c: [0, 31, -1.6], r: 1.6 } }, deque: { p: [0, 11.2, -29], olha: -1, pe: true, chao: 11.2 }, proa: { p: [0, 11.2, 32], olha: 1, pe: true, chao: 11.2 }, solario: { p: [0, 13.1, -39], olha: 1, pe: true, chao: 13.1 } }) },
 
   /* =================== VEÍCULOS: AR E FANTASIA =================== */
-  balao: { nome: "balão de ar quente (cesto e chama)", larg: 30, prof: 30, alt: 60, grupo: "veiculo", veiculo: "ar", corPadrao: "#d84a3a",
+  balao: { nome: "balão de ar quente (cesto e chama)", larg: 30, prof: 30, alt: 60, grupo: "veiculo", veiculo: "ar", corPadrao: "#e6a23a",
     partes: o => [B([-4, 0, -4], [4, 0.4, 4]), B([-4, 0, -4], [-3.6, 9, 4]), B([3.6, 0, -4], [4, 9, 4]), B([-4, 0, -4], [4, 9, -3.6]), B([-4, 0, 3.6], [4, 9, 4]), cor(A([0, 9.3, 0], 5.4, 0.3, "y"), "#6b4a2b"), ...[-1, 1].flatMap(sx => [-1, 1].map(sz => T([sx * 4, 9.6, sz * 4], [sx * 8, 26, sz * 8], 0.08))), cor(C([0, 12, 0], 1, 1.2), "#2a2a2e"), cor(E([0, 15, 0], [0.8, 1.6, 0.8]), "#f5a83a"), E([0, 42, 0], [15, 18, 15]), C([0, 27, 0], 7, 2, { r1: 10 }), ...[0, 1, 2].map(k => cor(E([0, 42, 0], [15.1 - k * 0.05, 18, 3 + k * 4]), ["#e6b33a", "#f0f0f0", "#3a8ac8"][k]))],
     assentos: () => ({ piloto: { p: [1.4, 0.4, -0.6], olha: 1, pe: true }, passageiro: { p: [-1.6, 0.4, 0.6], olha: 1, pe: true } }) },
   asaDelta: { nome: "asa-delta (piloto deitado)", larg: 60, prof: 24, alt: 14, grupo: "veiculo", veiculo: "ar", corPadrao: "#3ab0c8",

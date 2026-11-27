@@ -92,10 +92,10 @@ function cxMontar() { const itens = [], B = pdParams({});
     const sub = CX_GOBJ[g] || "Objetos", veic = T.veiculo ? (T.veiculo === "agua" ? "Água" : T.veiculo === "ar" ? "Ar" : "Terra") : null, arv = ["Objetos"].concat((veic ? "Veículos/" + veic : sub).split("/"));
     const uso = T.assentos ? "embarca" : T.toca ? "toca" : T.deita ? "deita-em" : T.assento ? "senta-em" : T.pegas ? "segura" : "";
     const i = cxItemBase({ id: "obj:" + tipo, tipo: "objeto", ref: tipo, nome: t.nome, apelidos: [t.nome], en: "", tag: arv.slice(1).join("/"), desc: t.nome + " " + uso + (T.assentos ? " assentos " + Object.keys(T.assentos({})).join(" ") : ""), pessoas: 1, nivel: "em-pe", intensidade: 1, emocao: "neutra", contato: false, objeto: true });
-    i.arvore = arv; i.uso = uso; itens.push(i); }
+    i.arvore = arv; i.uso = uso; i.busca += " " + cxNorm(tipo) + " " + cxRaiz(cxNorm(tipo)) + " "; /* o nome do tipo (camaHospital) também acha */ itens.push(i); }
   /* lugares prontos (local preset): planta com chão, paredes, objetos, marcas e câmera sugerida */
   try { for (const l of listaLocaisProntos()) { const i = cxItemBase({ id: "lugar:" + l.tipo, tipo: "lugar", ref: l.tipo, nome: l.nome, apelidos: [l.tipo], en: "", tag: "Lugares/" + (l.grupo === "interior" ? "Interior" : "Exterior"), desc: l.desc + " " + (l.marcas || []).join(" "), pessoas: 1, nivel: "em-pe", intensidade: 1, emocao: "neutra", contato: false, objeto: true });
-    i.arvore = ["Lugares", l.grupo === "interior" ? "Interior" : "Exterior"]; i.camera = l.camera; i.marcas = l.marcas || []; itens.push(i); } } catch (e) { }
+    i.arvore = ["Lugares", l.grupo === "interior" ? "Interior" : "Exterior"]; i.busca += " " + cxNorm(l.tipo) + " " + cxRaiz(cxNorm(l.tipo)) + " "; i.camera = l.camera; i.marcas = l.marcas || []; itens.push(i); } } catch (e) { }
   /* poses que pedem um objeto (POSE_OBJETO): a pose marca "com objeto" e o bloco de texto já põe o objeto */
   for (const i of itens) if (i.tipo === "pose" && POSE_OBJETO[i.ref]) { i.objeto = true; i.usaObjeto = POSE_OBJETO[i.ref]; i.busca += " " + cxNorm(POSE_OBJETO[i.ref]) + " "; }
   const porId = new Map(itens.map(i => [i.id, i])); CX_IDX = { itens, porId }; return CX_IDX; }

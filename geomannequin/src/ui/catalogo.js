@@ -69,7 +69,9 @@ function detalhe(id) { const it = cxItem(id); if (!it) return; CS.sel = id; docu
   $("cxPrompt").addEventListener("click", async () => { const P = await import("./prompt.js"); P.inserirNoPrompt(cxLinha(it, nomesPalco()), it); abrirCatalogo(false); }); }
 /* um quadro de texto completo para o Name */
 function blocoTexto(it) { const nomes = ["Kai", "Mira", "Leo", "Ana", "Rui"].slice(0, Math.min(5, Math.max(1, it.pessoas))), l = cxLinha(it, it.tipo === "grupo" ? nomes : nomes);
-  return (it.tipo === "grupo" || it.tipo === "situacao" ? "" : "elenco\n" + nomes.map(n => "  " + n).join("\n") + "\n") + "quadro 1" + (it.tipo === "situacao" ? "" : " " + (it.pessoas > 2 ? "conjunto" : "inteiro")) + "\n  " + (it.tipo === "animacao" || it.tipo === "objeto" ? nomes[0] + " em (0,0)\n  " : "") + l.replace(/^0s /, "") + "\n" + (it.tipo === "objeto" && cxUsoObjeto(it) ? "  " + cxUsoObjeto(it) + "\n" : ""); }
+  return (it.tipo === "grupo" || it.tipo === "situacao" ? "" : "elenco\n" + nomes.map(n => "  " + n).join("\n") + "\n") + "quadro 1" + (it.tipo === "situacao" ? "" : " " + (it.pessoas > 2 ? "conjunto" : "inteiro")) + "\n  " + (it.tipo === "animacao" || it.tipo === "objeto" ? nomes[0] + " em (0,0)\n  " : "") + l.replace(/^0s /, "") + "\n" + (it.tipo === "objeto" && cxUsoObjeto(it) ? "  " + cxUsoObjeto(it) + "\n" : "")
+    /* pose com objeto: o objeto que combina vai junto (de mão: segura; os outros ficam ao lado) */
+    + (it.tipo === "pose" && it.usaObjeto ? (/^(varinha|katana|kunai|espada|escudo|cajado|violao|lanterna)$/.test(it.usaObjeto) ? (/^(katana|espada|kunai)$/.test(it.usaObjeto) ? "" : "  " + nomes[0] + " segura " + it.usaObjeto + "\n") : "  objeto " + it.usaObjeto + ' "' + it.usaObjeto + '" em (1.6,0.6)\n') : ""); }
 function nomesPalco() { const L = SCN.list.filter(x => x.name && x.name !== "__vazio__" && !x.oculto), a = SCN.list[SCN.active]; return (a && L.includes(a) ? [a] : []).concat(L.filter(x => x !== a)).map(x => x.name); }
 async function aplicar(it) { if (!it) return; const O = await import("./oficina.js"); const ns = nomesPalco(); let linha = cxLinha(it, ns), r;
   try {

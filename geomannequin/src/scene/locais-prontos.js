@@ -127,7 +127,7 @@ function localPronto(tipo, o = {}) { const k = lpAchar(tipo); if (!k) throw new 
   for (const q of ["largura", "profundidade", "altura"]) if (op[q] !== undefined) op[q] = Math.max(q === "altura" ? 0 : 2, Math.min(50, +op[q]));
   const linhas = L.gerar(op, LP_RND(+op.semente || 7)), nome = op.nome || L.nome;
   return { tipo: k, nome, codigo: "local \"" + nome + "\" unidade m origem (0,0)\n" + linhas.map(l => "  " + l).join("\n") + "\n", pecas: linhas.length, desc: L.desc, opcoes: op }; }
-function listaLocaisProntos() { return Object.entries(LOCAIS_PRONTOS).map(([k, L]) => ({ tipo: k, nome: L.nome, grupo: L.grupo, desc: L.desc, padrao: L.padrao, camera: L.camera || (L.grupo === "interior" ? "geral alto lado 3/4-costas" : "geral alto lado 3/4"), marcas: L.marcas || [] })); }
+function listaLocaisProntos() { return Object.entries(LOCAIS_PRONTOS).map(([k, L]) => ({ tipo: k, nome: L.nome, grupo: L.grupo, desc: L.desc, padrao: L.padrao, camera: L.camera || "geral alto lado 3/4", marcas: L.marcas || [] })); }
 /* "local preset sala largura 6 [nome "Sala do Kai"] [semente 3]" (linha do texto) → bloco "local" completo */
 function lpExpandirTexto(texto) { return String(texto).replace(/^([ \t]*)local\s+(?:preset|pronto)\s+(\S+)([^\n]*)$/gim, (_, ind, tipo, resto) => {
   const o = {}, nm = /"([^"]+)"/.exec(resto); if (nm) o.nome = nm[1]; const sem = resto.replace(/"[^"]*"/g, "");

@@ -43,7 +43,7 @@ function vcMundo(o, p, g0) { const g = (o.giro || 0) * Math.PI / 180, c = Math.c
 const vcSemAcento = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 function vcChaveAssento(A, nome) { if (nome && A[nome]) return nome; const n = vcSemAcento(nome); return nome ? Object.keys(A).find(k => vcSemAcento(k) === n) : Object.keys(A)[0]; }
 const vcCaps = it => { const cs = capsulas(pMundo(it)); return cs.caps || cs; };
-function vcPorNoBanco(it, S, P, tam) { try { const L = vcCaps(it); if (S.pe) { const pe = Math.min(...L.map(c => Math.min(c.a[1], c.b[1]) - (c.r || 0))); it.params.bodyLift += (P[1] - pe) / tam; }
+function vcPorNoBanco(it, S, P, tam) { try { const L = vcCaps(it); if (S.pe) { const pe = Math.min(...L.filter(c => !S.deita || /torax|abdomen|pelve/.test(c.nome)).map(c => Math.min(c.a[1], c.b[1]) - (c.r || 0))); /* deitado: o tronco apoia na prancha (os braços remam pelos lados) */ it.params.bodyLift += (P[1] - pe) / tam; }
     else { const pel = L.find(c => c.nome === "pelve"), yA = pel ? Math.min(pel.a[1], pel.b[1]) - (pel.r || 0) * 0.7 : null; if (yA !== null) it.params.bodyLift += (P[1] - yA) / tam; } } catch (e) { } }
 function vcMembroEm(it, lado, W, perna) { const Q = it.params, Sh = shape(Q), al = doMundo(pMundo(it))(W), L_ = lado > 0 ? "L" : "R";
   if (perna) { const r = ikLeg(Q, Sh, lado, al); Object.assign(Q, { ["hipFlex" + L_]: r.hipFlex, ["hipAbd" + L_]: r.hipAbd, ["hipRot" + L_]: r.hipRot, ["kneeFlex" + L_]: r.knee }); }

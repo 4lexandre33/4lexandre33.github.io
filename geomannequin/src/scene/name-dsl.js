@@ -43,6 +43,7 @@ import { lcPulo, lcMergulho, lcNadar, lcEngatinharCiclo, lcRastejarCiclo, lcAgac
 import { pcAchar, pcAplicarCamera, pcArranjoTexto, pcBuscar } from "./preconfig.js";
 import { clExpandirTexto, clEscolher, clCabecas, clResumo } from "./celulas.js";
 import { ltExpandirName } from "./lote.js";
+import { POSE_OBJETO } from "./poses-tres-mil.js";
 import { TONS_CENA, renderizarQuadro, paginaQuadros, recorteQuadro, cabecasNaTela } from "./quadros.js";
 import { capsulasObjeto, vcTrilhoAmostras, vcTrilhoEm, SINONIMOS_MAO, qdMedidas, qdEhCriatura, cameraNoMundo, qdEspecie, qdPontoMundo, QD_ESPECIES, qdEhAve, rotM, capsulas, restGround, telaDoMundo, effScale, TIPOS_OBJETO, SINONIMOS_COMPOSTOS, COMPOSTOS, CY, CATALOGO, analisarFolha, analisarImagemUnica, svgPlanta, comFundo, encaixar, renderScene, H, W } from "../engine/index.js";
 
@@ -205,7 +206,7 @@ function nmLerLocal(bloco, ctx) {
     const dx = b[0] - a[0], dz = b[1] - a[1], Lg = Math.hypot(dx, dz); if (Lg < 0.05) return; const ux = dx / Lg, uz = dz / Lg, alt = o.alt || 2.8 * NM_M, esp = o.esp || 0.25 * NM_M;
     const cortes = []; (o.vaos || []).forEach(v => { const t = (v.P[0] - a[0]) * ux + (v.P[1] - a[1]) * uz, d = Math.abs((v.P[0] - a[0]) * uz - (v.P[1] - a[1]) * ux); if (d < esp + 0.6 * NM_M && t > -v.larg / 2 && t < Lg + v.larg / 2) cortes.push({ t0: t - v.larg / 2, t1: t + v.larg / 2, janela: v.tipo === "janela" }); });
     cortes.sort((p, q) => p.t0 - q.t0); let t = 0; const giro = Math.atan2(ux, uz) * 180 / Math.PI;
-    const seg = (t0, t1, base, h) => { if (t1 - t0 < 0.05) return; const c = (t0 + t1) / 2; add({ tipo: "parede", x: a[0] + ux * c, z: a[1] + uz * c, larg: esp, prof: t1 - t0, alt: h, giro, base, classe: o.classe || "parede", nome: o.nome || "parede" }); };
+    const seg = (t0, t1, base, h) => { if (t1 - t0 < 0.05) return; const c = (t0 + t1) / 2; add({ tipo: "parede", x: a[0] + ux * c, z: a[1] + uz * c, larg: esp, prof: t1 - t0, alt: h, giro, base, classe: o.classe || "parede", nome: o.nome || "parede", vazada: o.vazadaSala || undefined, salaC: o.salaC }); };
     for (const c of cortes) { seg(t, Math.max(t, c.t0), 0, alt); if (c.janela) { seg(c.t0, c.t1, 0, 0.95 * NM_M); seg(c.t0, c.t1, 2.1 * NM_M, alt - 2.1 * NM_M); } else if (alt > 2.2 * NM_M) seg(c.t0, c.t1, 2.15 * NM_M, alt - 2.15 * NM_M); t = Math.max(t, c.t1); }
     seg(t, Lg, 0, alt);
   };
@@ -234,7 +235,7 @@ function nmLerLocal(bloco, ctx) {
         else { const vaos = (o.vaos || []).slice(), meio = (a, b) => (a + b) / 2;
           (o.portas || []).forEach(pt => { const L0 = pt.em !== null ? pt.em : null;
             const P0 = pt.lado === "norte" ? [L0 ?? meio(r[0], r[2]), r[3]] : pt.lado === "sul" ? [L0 ?? meio(r[0], r[2]), r[1]] : pt.lado === "leste" ? [r[2], L0 ?? meio(r[1], r[3])] : [r[0], L0 ?? meio(r[1], r[3])]; vaos.push({ tipo: pt.janela ? "janela" : "porta", P: P0, larg: pt.larg }); });
-          const op = Object.assign({}, o, { alt, vaos }), c = [[r[0], r[1]], [r[2], r[1]], [r[2], r[3]], [r[0], r[3]], [r[0], r[1]]];
+          const op = Object.assign({}, o, { alt, vaos, vazadaSala: /\bvazad[ao]s?\b/i.test(l.txt) ? nomeS : null, salaC: [meio(r[0], r[2]), meio(r[1], r[3])] }), c = [[r[0], r[1]], [r[2], r[1]], [r[2], r[3]], [r[0], r[3]], [r[0], r[1]]];
           for (let i = 0; i < 4; i++) parede(c[i], c[i + 1], op);
           if (o.telhado || /telhado|coberta|fechada/.test(l.txt)) add({ tipo: "caixa", x: meio(r[0], r[2]), z: meio(r[1], r[3]), larg: r[2] - r[0] + 0.4, prof: r[3] - r[1] + 0.4, alt: 0.3 * NM_M, base: alt, classe: "telhado", nome: nomeS + " (teto)" }); }
       } else if (cmd === "escada" || cmd === "escadaria" || cmd === "rampa") {
@@ -340,7 +341,7 @@ function nmMontarLocal(plano) {
       const q = adicionarObjeto(it.tipo, { x: it.x, z: it.z, larg: Math.max(0.03, it.larg), prof: Math.max(0.03, it.prof), alt: Math.max(0.03, it.alt), giro: it.giro || 0, nome: (it.nome + (cont[it.nome] > 1 ? " " + cont[it.nome] : "")).slice(0, 24) , vagoes: it.vagoes, modelo: it.modelo, caminhoAbs: it.caminhoAbs, noTrilho: it.noTrilho, trilhoS: it.trilhoS, aberto: it.aberto, paraDentro: it.paraDentro });
       if (it.base) { q.emAr = true; q.base = it.base; q.sobre = null; }
       if (it.rot3) { q.rot3 = it.rot3.slice(); q.emAr = true; q.base = it.base || 0; q.sobre = null; }
-      q.grupo = "local:" + plano.nome; if (it.chao) q.chao = true; if (it.nivel && it.tipo === "caixa") q.nivel = it.nivel;
+      q.grupo = "local:" + plano.nome; if (it.chao) q.chao = true; if (it.vazada) { q.vazada = it.vazada; q.salaC = it.salaC; } if (it.nivel && it.tipo === "caixa") q.nivel = it.nivel;
       const base = it.cor && /^#[0-9a-f]{6}$/i.test(it.cor) ? null : NM_CLASSE_COR[it.classe];
       if (it.cor && /^#[0-9a-f]{6}$/i.test(it.cor)) q.col = { fill: it.cor.toLowerCase(), ink: nmTinta(it.cor) };
       else if (base) { const v = ((cont[it.nome] * 37) % 17) - 8, hx = c => Math.max(0, Math.min(255, c + v)).toString(16).padStart(2, "0"); q.col = { fill: "#" + base.map(hx).join(""), ink: "#" + base.map(c => Math.round(c * 0.42).toString(16).padStart(2, "0")).join("") }; }
@@ -1026,7 +1027,9 @@ function nmPersonagem(ctx, l, Q) {
       feito.anima = an.descricao + (obj ? " (" + obj + ")" : "") + (paraQ ? " para " + paraQ.tok.v : ""); }
     else if (w === "pose") { if (!nx) throw new NmErro("pose: qual?", l.linha); const pv = pdValoresPose(nx.v, it.params, ctx, l.linha);
       if (pv.origem === "pronta") its.forEach(x => apiFor(x).poseRapida(pv.nome, { molejo: Q.molejo ?? 0.5, semente: x.name + Q.indice })); else its.forEach(x => Object.assign(x.params, pv.valores));
-      its.forEach(x => { x.poseNome = pv.nome; }); feito.pose = pv.nome; k++; }
+      its.forEach(x => { x.poseNome = pv.nome; }); feito.pose = pv.nome; k++;
+      /* pose de espada (samurai → katana, esgrima → espada, ninja → kunai): já vem segurando, se a linha não diz o que segura */
+      const om = POSE_OBJETO[pv.nome]; if (om && /^(katana|espada|kunai)$/.test(om) && !toks.slice(k + 1).some(t => /^(segura|carrega|sem-objeto)$/.test(nmNorm(String(t.v))))) toks.splice(k + 1, 0, Object.assign({}, toks[k], { v: "segura" }), Object.assign({}, toks[k], { v: om })); }
     else if (w === "acao" || w === "ação") { const a = nx.v; if (!ACOES_LUTA[a]) { const s = nmParecida(a, Object.keys(ACOES_LUTA)); throw new NmErro("Ação “" + a + "” não existe." + (s ? " Quis dizer “" + s + "”?" : ""), l.linha); } its.forEach(x => { cena.marcarEstado = cena.marcarEstado || (() => { }); apiFor(x).acao(a, { efeitos: Q.efeitos !== false }); }); feito.acao = a; k++; }
     else if (w === "expressao" || w === "expressão" || w === "rosto") { const ex = nmExpressaoValida(nx.v, l.linha); let int = 1; if (toks[k + 2] && nmNorm(toks[k + 2].v) === "intensidade") { int = toks[k + 3].v; k += 2; } its.forEach(x => apiFor(x).expressao(ex, int)); feito.expressao = ex; k++; }
     else if (w === "olha" || w === "olha-para" || w === "olhando") { const alvo = nx; k++; let modo = "natural";
@@ -1133,7 +1136,7 @@ function nmPersonagem(ctx, l, Q) {
     else { const s = nmParecida(t.v, [...NM_CHAVES_P]); throw new NmErro("Em “" + nomes.join(", ") + "”, não entendi “" + t.v + "”." + (s ? " Quis dizer “" + s + "”?" : ""), l.linha); }
   }
   /* na água: a legenda diz até onde ela chega */
-  depois.push(() => { try { const n = lcNivelAgua(it); if (n) feito.agua = n; } catch (e) { } });
+  depois.push(() => { try { if (it.embarcadoEm) return; /* a bordo (barco, prancha): não está "na água" */ const n = lcNivelAgua(it); if (n) feito.agua = n; } catch (e) { } });
   Q.feitos.push(feito); Q.depois.push(...depois);
   return true;
 }
@@ -1323,7 +1326,10 @@ function nmExpandirPresets(blocos, ctx) { ctx._animais = new Set(); for (const b
       out.push({ txt: "camera preset " + pr.def.id + " com " + pr.nomes.join(", ") + (pr.o.lente ? " lente " + pr.o.lente : "") + (pr.o.espelhar ? " espelhado" : ""), linha: l.linha, ind: l.ind }); }
     b.corpo = out; } return blocos; }
 const NM_PC_PLANO = { olhos: "detalhe", detalhe: "detalhe", close: "close", "primeiro-plano": "primeiro plano", medio: "medio", americano: "americano", inteiro: "inteiro", conjunto: "conjunto", geral: "geral", "grande-geral": "geral" };
-function nmCamera(ctx, Q) {
+/* a câmera do quadro; depois, nas salas "vazadas", as paredes do lado da câmera viram rodapé (refeito a cada câmera) */
+function nmCamera(ctx, Q) { for (const o of SCN.objetos) if (o.recortada) { o.alt = o.recortada.alt; o.recortada = null; }
+  const r = nmCamera0(ctx, Q); try { nmRecortarParedes(); } catch (e) { } return r; }
+function nmCamera0(ctx, Q) {
   if (Q.presetCamera) { const pc = Q.presetCamera; pcAplicarCamera(pc.def, pc.mapa, pc.o); return pc.def.cam.tipo === "pov" ? "pov" : NM_PC_PLANO[pc.def.cam.enq] || (pc.def.cam.tipo === "ombro" ? "primeiro plano" : "inteiro"); }
   const alvos = (Q.cab.alvo && Q.cab.alvo.length ? Q.cab.alvo.map(a => nmQuem(ctx, a) || a) : [...Q.presentes]).filter(n => SCN.list.find(x => x.name === n && !x.oculto));
   const alvosObj = (Q.cab.alvo || []).filter(a => !alvos.includes(nmQuem(ctx, a) || a) && nmObjetoAlvo(a)).map(a => String(a).replace(/"/g, ""));
@@ -1357,6 +1363,8 @@ function nmCamera(ctx, Q) {
     for (const dx of [-r, r]) for (const dz of [-r, r]) { pts.push([cc[0] + dx, topo + hc * 0.1, cc[2] + dz], [cc[0] + dx, base, cc[2] + dz]); }
     nmCentrar(recorteQuadro(Q.cab.formato || "16:9"), 0.96, pts); };
   try { fechar(); } catch (e) { if (typeof process !== "undefined" && process.env && process.env.NM_DEBUG) console.error("fechar", e.stack); }
+  /* sala "vazada" (os lugares prontos de interior): as paredes do lado da câmera viram rodapé, como numa maquete em corte */
+  const recortou = nmRecortarParedes();
   /* câmera dentro de parede, ou parede entre a câmera e o alvo: tenta outros lados (o mais perto do pedido primeiro) */
   const bloq0 = alvos.length ? nmBloqueada() : null;
   if (alvos.length && bloq0) { let ok = false; const qual = typeof bloq0 === "object" ? (bloq0.nome || bloq0.tipo) : typeof bloq0 === "string" ? bloq0 : "";
@@ -1445,6 +1453,10 @@ function nmEnquadrarGrupo(nomes, plano, rc) {
   nmCentrar(rc, plano === "close" || plano === "detalhe" ? 0.96 : 0.9, pts);
 }
 /* a linha câmera → alvo passa por dentro de um objeto alto (parede, prédio, árvore…)? */
+function nmRecortarParedes() { let n = 0; const W = SCN.objetos.filter(o => o.vazada && o.salaC); if (!W.length) return 0; const pos = leituraBlocking().camera.pos;
+  for (const o of W) { if (o.recortada) continue; const dx = o.x - o.salaC[0], dz = o.z - o.salaC[1], cx = pos[0] - o.salaC[0], cz = pos[2] - o.salaC[1], L = Math.hypot(dx, dz) || 1;
+    /* a parede fica do lado da câmera e a câmera está fora dela */ if ((dx * cx + dz * cz) / L > L + 0.3) { o.recortada = { alt: o.alt, base: o.base || 0 }; if ((o.base || 0) > 0) { o.alt = 0.03; } else o.alt = Math.min(o.alt, 0.32 * NM_M); n++; } }
+  return n; }
 function nmBloqueada() {
   const d = leituraBlocking(), pos = d.camera.pos, alvo = [P.tx || 0, P.ty || 0, P.tz || 0];
   for (let i = 0; i <= 14; i++) { const t = i / 14 * 0.9, p = [pos[0] + (alvo[0] - pos[0]) * t, pos[1] + (alvo[1] - pos[1]) * t, pos[2] + (alvo[2] - pos[2]) * t], o = nmPontoBloqueado(p, d.chao); if (o) return o; }
@@ -1484,7 +1496,17 @@ function compilarName(texto, opts = {}) {
   const r = nmCompilar(texto, opts); if (chave) { NM_CACHE.set(chave, r); if (NM_CACHE.size > 4) NM_CACHE.delete(NM_CACHE.keys().next().value); }
   return r;
 }
-function nmCompilar(texto, opts = {}) {
+/* "local preset X" vira várias linhas antes de compilar: os números de linha dos erros e avisos voltam para o texto que a pessoa escreveu */
+function nmCompilar(texto, opts = {}) { const r = nmCompilar1(texto, opts), t0 = String(texto);
+  /* ajudas para os enganos comuns (antes ficavam em silêncio) */
+  try { const solta = /^cena\s+preset\s+\S+/im.exec(t0); if (!r.quadros.length && solta && r.erros && !r.erros.length) { r.erros.push({ linha: t0.slice(0, solta.index).split("\n").length, erro: "“" + solta[0] + "” vai DENTRO de um quadro: escreva “quadro 1” numa linha e, embaixo, a linha da cena com recuo (dois espaços)." }); r.ok = false; }
+    const pres = [...t0.matchAll(/^[ \t]*local\s+(?:preset|pronto)\s+(\S+)[^\n]*$/gim)]; if (pres.length && r.quadros.length && !/^\s*quadro\b[^\n]*\blocal\s+"/im.test(t0) && !/^\s+local\s+"/m.test(t0)) { let nm = pres[0][1]; try { nm = localPronto(pres[0][1], {}).nome; } catch (e) { } (r.avisos = r.avisos || []).push("o lugar pronto “" + pres[0][1] + "” foi montado, mas nenhum quadro o usa: escreva quadro 1 local \"" + nm + "\""); } } catch (e) { }
+  return r; }
+function nmCompilar1(texto, opts = {}) { const t0 = String(texto); if (!/^[ \t]*local\s+(?:preset|pronto)\s/im.test(t0)) return nmCompilar0(texto, opts);
+  const mapa = []; t0.split("\n").forEach((ln, i) => { let n = 1; if (/^[ \t]*local\s+(?:preset|pronto)\s/i.test(ln)) { try { n = lpExpandirTexto(ln).split("\n").length; } catch (e) { n = 1; } } for (let k = 0; k < n; k++) mapa.push(i + 1); });
+  const r = nmCompilar0(texto, opts), fix = e => { if (e && typeof e.linha === "number" && e.linha > 0 && mapa[e.linha - 1]) e.linha = mapa[e.linha - 1]; };
+  (r.erros || []).forEach(fix); (r.quadros || []).forEach(q => { if (typeof q.linha === "number" && mapa[q.linha - 1]) q.linha = mapa[q.linha - 1]; }); return r; }
+function nmCompilar0(texto, opts = {}) {
   try { const tem = /^(narrativa|historia|história)\s/im.test(texto), semC = /^(narrativa|historia|história)\s.*\bsem-corrigir\b/im.test(texto); texto = nrExpandirTexto(ltExpandirName(clExpandirTexto(texto)).texto); if (tem && !semC && !opts._narrCorrigindo) texto = nrVerificar(texto, (t, o2) => nmCompilar(t, Object.assign({}, o2, opts, { _narrCorrigindo: true }))).texto; } catch (e) { return { ok: false, erros: [{ linha: 0, erro: e.message }], avisos: [], quadros: [], paginas: [], elenco: [] }; }
   const ctx = { elenco: new Map(), apelidos: new Map(), coresUsadas: new Set(), locais: new Map(), vars: {}, semente: 1, rnd: null, imagens: opts.imagens || {}, modelos: new Map(), locaisRuins: new Set(), animacoes: new Map(), poses: new Map(), defs: [], salvar: opts.salvar !== false };
   const erros = [], avisos = [], quadros = [], paginas = []; ctx.erros = erros;

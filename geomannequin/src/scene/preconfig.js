@@ -226,7 +226,7 @@ const PC_VEIC = {
   bicicleta: { nome: "bicicleta (ciclista em sprint)", ob: { tipo: "bicicleta", nome: "pc-bike", x: 0, z: 0, g: 0, modelo: "speed" }, acao: "embarca pc-bike ciclista efeitos" },
   carro: { nome: "carro (motorista)", ob: { tipo: "carro", nome: "pc-carro", x: 0, z: 0, g: 0, modelo: "esportivo" }, acao: "embarca pc-carro motorista efeitos" },
   caminhao: { nome: "caminhão (motorista)", ob: { tipo: "caminhao", nome: "pc-caminhao", x: 0, z: 0, g: 0 }, acao: "embarca pc-caminhao motorista efeitos" },
-  skate: { nome: "skate", ob: { tipo: "skate", nome: "pc-skate", x: 0, z: 0, g: 0 }, acao: "embarca pc-skate skatista efeitos" },
+  skate: { nome: "skate", ob: { tipo: "skate", nome: "pc-skate", x: 0, z: 0, g: 0 }, acao: "embarca pc-skate skatista efeitos", azExtra: -90 },
   kart: { nome: "kart de corrida", ob: { tipo: "carroCorrida", nome: "pc-kart", x: 0, z: 0, g: 0, modelo: "kart" }, acao: "embarca pc-kart piloto efeitos" },
   /* veículos novos (rodada de 3.000 poses) */
   bombeiro: { nome: "caminhão de bombeiros", ob: { tipo: "caminhaoBombeiro", nome: "pc-bombeiros", x: 0, z: 0, g: 0 }, acao: "embarca pc-bombeiros motorista efeitos" },
@@ -237,7 +237,7 @@ const PC_VEIC = {
   tuktuk: { nome: "tuk-tuk", ob: { tipo: "tukTuk", nome: "pc-tuktuk", x: 0, z: 0, g: 0 }, acao: "embarca pc-tuktuk piloto efeitos" },
   monociclo: { nome: "monociclo", ob: { tipo: "monociclo", nome: "pc-monociclo", x: 0, z: 0, g: 0 }, acao: "embarca pc-monociclo ciclista efeitos" },
   caiaque: { nome: "caiaque", ob: { tipo: "caiaque", nome: "pc-caiaque", x: 0, z: 0, g: 0 }, acao: "embarca pc-caiaque remador efeitos" },
-  surfe: { nome: "prancha de surfe", ob: { tipo: "pranchaSurfe", nome: "pc-prancha", x: 0, z: 0, g: 0 }, acao: "embarca pc-prancha surfista efeitos" },
+  surfe: { nome: "prancha de surfe", ob: { tipo: "pranchaSurfe", nome: "pc-prancha", x: 0, z: 0, g: 0 }, acao: "embarca pc-prancha surfista efeitos", azExtra: -90 },
   gondola: { nome: "gôndola", ob: { tipo: "gondola", nome: "pc-gondola", x: 0, z: 0, g: 0 }, acao: "embarca pc-gondola gondoleiro" },
   balao: { nome: "balão de ar quente", ob: { tipo: "balao", nome: "pc-balao", x: 0, z: 0, g: 0 }, acao: "embarca pc-balao piloto" },
   asadelta: { nome: "asa-delta", ob: { tipo: "asaDelta", nome: "pc-asa", x: 0, z: 0, g: 0 }, acao: "embarca pc-asa piloto efeitos" },
@@ -252,7 +252,8 @@ const PC_VEIC_PLANOS = [
   ["drone", "drone de cima", "overhead drone shot", "o trajeto e o espaço", { tipo: "orbita", alvo: "A", enq: "geral", az: 60, el: 55 }],
   ["holandes", "inclinada (holandês)", "dutch angle speed", "perigo, adrenalina", { tipo: "orbita", alvo: "A", enq: "americano", az: 50, el: -6, roll: 15 }]
 ];
-for (const [vk, V] of Object.entries(PC_VEIC)) for (const [sk, nome, tec, desc, cam] of PC_VEIC_PLANOS) pcAdd("veiculo." + vk + "." + sk, { grupo: "Veículo/" + V.nome, nome: nome + " — " + V.nome, tecnico: tec, desc, papeis: ["A"], arranjo: { A: { x: 0, z: 0, g: 0, acao: V.acao } }, objetos: [V.ob], cam });
+/* na prancha a pessoa fica de lado: os planos contam a partir da direção da prancha (azExtra) */
+for (const [vk, V] of Object.entries(PC_VEIC)) for (const [sk, nome, tec, desc, cam] of PC_VEIC_PLANOS) pcAdd("veiculo." + vk + "." + sk, { grupo: "Veículo/" + V.nome, nome: nome + " — " + V.nome, tecnico: tec, desc, papeis: ["A"], arranjo: { A: { x: 0, z: 0, g: 0, acao: V.acao } }, objetos: [V.ob], cam: V.azExtra ? Object.assign({}, cam, { az: cam.az + V.azExtra }) : cam });
 /* ---------- música: tocando no palco ---------- */
 const PC_MUS = {
   piano: { nome: "pianista", ob: { tipo: "pianoCauda", nome: "pc-piano", x: 0, z: -8.9, g: 0 }, acao: "toca pc-piano" },

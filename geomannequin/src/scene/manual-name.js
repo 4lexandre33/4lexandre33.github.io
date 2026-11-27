@@ -1233,8 +1233,10 @@ ${EXEMPLO_FILME}
   POSES (3.441, cada uma difere ≥ 66° de TODAS as outras, sem o corpo atravessar e dentro dos limites; "Kai pose NOME"; o Catálogo
     acha por palavra: "samurai", "flamenco", "bombeiro", "noir"…). Os nomes juntam família + base + braços + variação, ex.:
     shonenBasePunhoErguido, samuraiIaiDesembainha, ninjaTelhadoKunaiOlhaLado, kungfuGarcaGarcaBico, capoeiraGingaProtege,
-    dancaFlamencoArqueadaBracosAlto, profBombeiroBaseMangueira, casaCozinharEmPeMexe, espSurfeManobraEquilibrio, noirEncostadoChapeuBaixo.
+    dancaFlamencoArqueadaPalmas, profBombeiroBaseMangueira, casaCozinharEmPeMexeRecua, espSurfeManobraEquilibrio, noirEncostadoChapeuBaixo.
     Variações: (nada) · OlhaLado · Tronco (torcido) · Recua (para trás, queixo erguido) · Frente (inclinado para a frente).
+    Nem toda combinação existe (as parecidas demais com outra pose foram tiradas): confira o nome no Catálogo; nome errado
+    dá erro com a sugestão mais parecida.
     · ANIME: shōnen, garota mágica, mecha (piloto), samurai, ninja, transformação, vilão, power-up.
     · ARTES MARCIAIS: judô, jiu-jítsu (no chão), taekwondo, kung fu dos animais (tigre, garça, louva-a-deus, cobra, dragão, macaco),
       muay thai, esgrima histórica, kendô, capoeira.
@@ -1248,7 +1250,9 @@ ${EXEMPLO_FILME}
     · MÃOS NO CORPO × POSTURAS NOVAS (encostado na parede, sentado no chão, largado no sofá, na ponta dos pés, de lado, pé no degrau,
       na janela, deitado de lado) · PERNAS CRUZADAS NA CADEIRA, NO SOFÁ, NA BANQUETA, NO CHÃO E NO AR (meditação flutuando).
     POSE COM OBJETO: mais de 1.000 poses novas trazem o objeto que combina (chef → fogao, samurai → katana, mecânico → carro,
-    fotógrafo → cavalete…). O Catálogo marca "com objeto" e o MCP devolve objeto_da_pose. Efeitos sugeridos: "Kai pose X efeitos 2".
+    fotógrafo → cavalete…). O Catálogo marca "com objeto" e o MCP devolve objeto_da_pose. As poses de espada (samurai, kendô,
+    esgrima → katana/espada; ninja → kunai) já vêm segurando a arma; nas outras, ponha o objeto: "Kai segura varinha" (de mão) ou
+    "objeto fogao \"Fogão\" em (1.6,0.6)" (o bloco de texto do Catálogo já traz a linha). Efeitos sugeridos: "Kai pose X efeitos 2".
   OBJETOS NOVOS (111; "objeto TIPO "Nome" em (x,z) [gira g]"):
     · casa: varal, aspirador, cestoRoupa, sapateira, cabideiro, escadaDobravel, cadeiraBalanco, cadeiraRodas, andador, camaHospital,
       bau, aquario · comércio: caixaRegistradora, balcaoLoja, prateleiraMercado, provador, manequimVitrine, mesaBar, caixaEletronico,
@@ -1258,7 +1262,9 @@ ${EXEMPLO_FILME}
       bancadaFerramentas, carrinhoFerramentas · natureza: rochas, troncoCaido, toco, bananeira, cacto, barcoEncalhado, ponteMadeira,
       cercaViva, espantalho, pinheiro, flores, cogumeloGigante · fantasia e terror: caldeirao, altar, trono, sarcofago, lapide, caixao,
       bolaCristal, estanteGrimorio, portalMagico, cristais · instrumentos: atabaque, berimbau, estanteMusica, orgao, mesaDJ, taiko, triangulo.
-  VEÍCULOS NOVOS ("Kai embarca V ASSENTO"): terra — onibusDoisAndares (motorista, andarCima1-5), caminhaoBombeiro, viatura (presoE/D
+  VEÍCULOS NOVOS ("Kai embarca V ASSENTO"; assento errado dá erro com a lista certa; ônibus/caminhão/viatura/táxi/limusine/jipe/buggy/
+    carroAntigo/carrinhoGolfe: motorista, carona e os de trás — táxi passageiroE/D, viatura presoE/D, jipe atrasE/D, limusine vip1-4;
+    balao, dirigivel, tapeteVoador: piloto, passageiro; asaDelta, naveEspacial: piloto): terra — onibusDoisAndares (motorista, andarCima1-5), caminhaoBombeiro, viatura (presoE/D
     atrás), taxi, limusine (vip1-4), jipe, buggy, carroAntigo, tanqueGuerra (comandante, artilheiro), empilhadeira e retroescavadeira
     (operador), triciclo, tukTuk, carrinhoGolfe, monociclo · trilhos — bonde (condutor, em-pe, banco1-10), metro (bancoE/D1-5, em-pe),
     tremBala (janela/corredor 1-8), montanhaRussa · água — caiaque (remador), pranchaSurfe (surfista em pé; remando deitado),
@@ -1278,10 +1284,23 @@ ${EXEMPLO_FILME}
     · natureza: praia, montanha, deserto, caverna, cachoeira, selva, campo, fazenda, acampamento, neve, floresta, lago, rio-ponte
     · fantasia, terror e sci-fi: masmorra, cemiterio, casa-assombrada, lab-cientista, nave-interior, ponte-comando, arena-luta, dojo,
       templo, ruinas, mercado-medieval, castelo, taverna
-    Cada um tem chão, paredes (porta e janela), os objetos montados (os de verdade: Kai senta-em "cadeira 1", Kai usa "fogao"…),
-    MARCAS onde as pessoas ficam (Kai em marca "fogão") e uma câmera sugerida (dentro: "geral alto lado 3/4-costas", para as paredes
-    da frente não taparem; fora: "geral alto lado 3/4"). Sinônimos valem: hospital, metrô, aeroporto, ringue, cemitério, escola…
-    Largura e profundidade escalam o desenho; os objetos mantêm o tamanho.
+    Cada um tem chão, paredes (porta e janela), os objetos montados (os de verdade: Kai senta-em "cadeira 1", Kai usa fogao, Mira
+    deita-em camaHospital…; repetidos são numerados: cadeira 1, cadeira 2…; os nomes aparecem na planta e em locais_prontos com
+    tipo), MARCAS onde as pessoas ficam (Kai em marca "fogão") e a câmera sugerida "geral alto lado 3/4". Dentro de casa a sala é
+    VAZADA: as paredes do lado da câmera viram rodapé (maquete em corte), de qualquer ângulo. Fora, a água fica do lado sul (z
+    negativo): praia, porto e cachoeira. Sinônimos valem: hospital, metrô, aeroporto, ringue, cemitério, escola…
+    Largura e profundidade escalam o desenho; os objetos mantêm o tamanho. O quadro precisa dizer o lugar: quadro 1 local "Cozinha"
+    (sem isso, aviso). Um objeto seu com o mesmo nome de um do lugar: vale o seu (o mais novo).
+    EXEMPLO COMPLETO:
+      local preset cozinha
+      elenco
+        Kai
+        Mira
+      quadro 1 local "Cozinha" geral alto lado 3/4
+        Kai em marca "fogão"
+        Kai pose casaCozinharEmPeMexeRecua
+        Mira senta-em "cadeira 1"
+    CÂMERA PRONTA vai DENTRO do quadro: quadro 1 / (recuo) cena preset veiculo.surfe.lateral com Kai.
   CATÁLOGO: tipo "Lugares prontos" (78, com miniatura e a linha "local preset TIPO") e "Objetos e veículos" agora com miniatura
     (antes ficavam em branco) e os grupos Comércio, Saúde e escola, Natureza, Fantasia e terror. A busca pelo nome exato do objeto
     põe o objeto primeiro ("moto" → a moto).

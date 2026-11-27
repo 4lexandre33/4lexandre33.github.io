@@ -55,6 +55,18 @@ ok(POSES_TRES_MIL.every(n => set.has(n)), "todas as poses novas estão registrad
 { const r = comp('local preset escritorio\nelenco\n  Kai\nquadro 1 local "Escritório"\n  Kai senta-em "cadeira 1"\n'); ok(r.ok && !(r.avisos || []).some(a => /dentro/.test(a)), "escritório: Kai senta na cadeira 1 " + (r.avisos || []).join(" | ")); }
 for (const s of ["hospital", "metrô", "praia", "masmorra", "ringue", "cemitério"]) { const r = comp("local preset " + s + "\nelenco\n  Kai\nquadro 1\n  Kai em (0,0)\n"); ok(r.ok, "sinônimo: local preset " + s); }
 
+/* ---------- correções do teste cego ---------- */
+{ const r = comp('local preset cozinha\nelenco\n  Kai\n  Mira\nquadro 1 local "Cozinha" geral alto lado 3/4\n  Kai em marca "fogão"\n  Kai pose casaCozinharEmPeMexeRecua\n  Mira senta-em "cadeira 1"\n');
+  const ps = r.ok ? r.quadros[0].estado.objetos.filter(o => o.tipo === "parede") : [], baixas = ps.filter(o => o.alt < 4).length;
+  ok(r.ok && baixas >= 2 && baixas < ps.length, "sala vazada: as paredes do lado da câmera viram rodapé (" + baixas + " de " + ps.length + ") — exemplo do manual compila"); }
+{ const r = comp('local preset cozinha\nelenco\n  Kai\nquadro 1 local "Cozinha"\n  Kai pose naoExisteNada\n'); ok(!r.ok && r.erros[0].linha === 5, "erro na linha certa do texto escrito (linha " + (r.erros[0] || {}).linha + ", não a do lugar expandido)"); }
+{ const r = comp("elenco\n  Kai\ncena preset veiculo.surfe.lateral com Kai\n"); ok(!r.ok && /DENTRO de um quadro/.test(r.erros[0].erro), "cena preset fora do quadro: erro que explica"); }
+{ const r = comp("local preset beco\nelenco\n  Kai\nquadro 1\n  Kai pose empe\n"); ok(r.ok && r.avisos.some(a => /nenhum quadro o usa/.test(a)), "lugar pronto sem “local” no quadro: aviso"); }
+{ const r = comp('local preset praia\nelenco\n  Kai\nquadro 1 local "Praia"\n  objeto pranchaSurfe "Prancha" em (0,-12)\n  Kai embarca Prancha surfista\n'), k = r.ok && pessoa(r, "Kai");
+  ok(r.ok && k.params.wz < -90 && !/água/.test(r.quadros[0].legenda), "objeto com o mesmo nome de um do lugar: vale o novo; a bordo a legenda não diz “na água”"); }
+{ const r = comp("elenco\n  Kai\nquadro 1\n  Kai pose samuraiBaseCorteLado\n"); ok(r.ok && r.quadros[0].estado.objetos.some(o => o.tipo === "katana"), "pose de samurai já vem com a katana na mão"); }
+{ const r = w.cxBuscar("camaHospital", {}, { limite: 2 }); ok(r.itens[0] && r.itens[0].id === "obj:camaHospital", "busca pelo nome do tipo (camaHospital) acha o objeto"); }
+
 /* ---------- catálogo ---------- */
 { const r = w.cxBuscar("", { tipo: "lugar" }, { limite: 1 }); ok(r.total >= 78, "catálogo: " + r.total + " lugares (tipo lugar)"); const i = w.cxItem("lugar:praia"); ok(i && w.cxLinha(i) === "local preset praia", "catálogo: a linha do lugar é “local preset praia”"); }
 { const r = w.cxBuscar("moto", {}, { limite: 3 }); ok(r.itens[0] && r.itens[0].id === "obj:moto", "busca “moto”: a moto vem primeiro (" + r.itens.slice(0, 3).map(i => i.id).join(", ") + ")"); }
