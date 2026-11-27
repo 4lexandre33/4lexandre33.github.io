@@ -1230,7 +1230,7 @@ ${EXEMPLO_FILME}
     catalogo_poses tipo "objeto" e efeitos_sugeridos · objetos (todos os tipos novos).
 
 64. +3.000 POSES NOVAS, 111 OBJETOS E VEÍCULOS NOVOS E 78 LUGARES PRONTOS
-  POSES (3.441, cada uma difere ≥ 66° de TODAS as outras, sem o corpo atravessar e dentro dos limites; "Kai pose NOME"; o Catálogo
+  POSES (3.438, cada uma difere ≥ 66° de TODAS as outras, sem o corpo atravessar e dentro dos limites; "Kai pose NOME"; o Catálogo
     acha por palavra: "samurai", "flamenco", "bombeiro", "noir"…). Os nomes juntam família + base + braços + variação, ex.:
     shonenBasePunhoErguido, samuraiIaiDesembainha, ninjaTelhadoKunaiOlhaLado, kungfuGarcaGarcaBico, capoeiraGingaProtege,
     dancaFlamencoArqueadaPalmas, profBombeiroBaseMangueira, casaCozinharEmPeMexeRecua, espSurfeManobraEquilibrio, noirEncostadoChapeuBaixo.

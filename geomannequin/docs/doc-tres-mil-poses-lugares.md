@@ -2,8 +2,8 @@
 
 Data: 2026-11-27 · Manual: capítulo 64 · Tutorial: "3.000 poses novas, objetos, veículos e lugares"
 
-## Poses novas: 3.441
-As poses são geradas por `ferramentas/gerar-poses-tres-mil.mjs` e ficam em `src/scene/poses-tres-mil.js`. A ferramenta combina, em cada família, a base do corpo, os braços e a variação. Depois poda as candidatas no mundo real: de 5.167, ficam 3.441.
+## Poses novas: 3.438
+As poses são geradas por `ferramentas/gerar-poses-tres-mil.mjs` e ficam em `src/scene/poses-tres-mil.js`. A ferramenta combina, em cada família, a base do corpo, os braços e a variação. Depois poda as candidatas no mundo real: de 5.167, ficam 3.438 (medidas sem molejo e com o molejo do palco).
 
 Cada pose aceita:
 - difere ≥ 66° (soma de 28 juntas) de **todas** as outras, tanto das 2.515 que já existiam quanto das novas;
@@ -94,7 +94,7 @@ Classes de chão novas: `neve` e `gelo`.
 
 ## Testes
 `testes/tres-mil-lugares.mjs` confere:
-- 3.441 poses registradas;
+- 3.438 poses registradas;
 - diferença ≥ 66° de todas as outras;
 - nenhum corpo atravessando;
 - 71 famílias;
@@ -112,10 +112,37 @@ Classes de chão novas: `neve` e `gelo`.
 
 ## Limitações
 - As poses são geradas por combinação. Algumas ficam estranhas, mesmo dentro dos limites e sem atravessar: "split" aéreo pouco aberto, jiu-jítsu de lado torto, deitado de lado com uma perna esticada.
-- Nos lugares de interior, a câmera de fora é bloqueada pelas paredes da frente. A câmera sugerida é alta e de costas (3/4-costas). A câmera ainda gira sozinha quando uma parede tapa o alvo.
 - A montanha usa patamares em degraus, não um relevo contínuo.
 - Na estação, a cobertura tampa a plataforma na vista de cima.
 - A pista do aeroporto usa um avião pequeno: o avião grande passa de 51 m e foge da escala do palco.
 - O navio do porto é o modelo antigo (velas).
 - Nas famílias de pernas cruzadas por lugar, poucas poses passaram na poda (28). A maioria ficou parecida demais com as que já existiam.
 - A legenda do veículo diz "embarca moto", não "pilota a moto".
+
+## Teste cego (agente só com o capítulo 64) e correções
+O agente fez 8 tarefas: cozinha, samurai no dojô, surfe na praia, moto com garupa, buscas no Catálogo, hospital, táxi e balão, câmera pronta. Tudo compilou, mas algumas tarefas só na segunda ou terceira tentativa.
+
+**Corrigido:**
+- **Interiores:** as paredes escondiam as pessoas. Agora os lugares de interior são salas **vazadas**: as paredes do lado da câmera viram rodapé (corte de maquete), de qualquer ângulo. A palavra `vazada` também vale em qualquer `sala`.
+- **Número da linha nos erros:** agora é o do texto escrito, não o do lugar expandido.
+- **Erros que passavam em silêncio:**
+  - `cena preset` fora do quadro dá um erro que explica;
+  - lugar pronto que nenhum quadro usa dá aviso;
+  - objeto com o mesmo nome de um objeto do lugar: vale o mais novo.
+- **Poses de espada:** samurai, kendô e esgrima já vêm com a katana ou a espada; ninja, com a kunai. Nas outras, o bloco de texto do Catálogo traz a linha do objeto.
+- **Surfe:** a pessoa remando fica apoiada pelo tronco na prancha; os pés do surfista ficam sobre ela.
+- **Legenda:** quem está a bordo não aparece mais "na água".
+- **Busca:** acha pelo nome do tipo ("camaHospital").
+- **Câmeras da prancha:** contam a partir da direção da prancha; a lateral mostra a prancha de lado.
+- **Balão:** agora é laranja, não da cor do Kai.
+- **Objetos repetidos no lugar:** numerados desde 1 ("cadeira 1", "cadeira 2").
+- **Manual:**
+  - exemplos de pose corrigidos;
+  - assentos dos veículos novos;
+  - exemplo completo de cozinha;
+  - onde fica a água.
+- **Catálogo:** gêneros de cinema nas poses novas ("namoro" acha romance).
+
+**Conferido, não é defeito:**
+- **Táxi:** cada pessoa está no seu banco; da câmera de trás, uma tapa a outra.
+- **Piloto da moto:** está montado; as pedaleiras ficam baixas.
