@@ -407,8 +407,8 @@ function nmLerElenco(bloco, ctx) {
       else if (w === "figurante" || w === "figurantes" || w === "extra" || w === "extras" || w === "multidao") { e.papel = "figurante"; e.grupo = true; }
       else if (w === "corpo") { const a = toks[k + 1] ? toks[k + 1].v : ""; const b = toks[k + 2] && /^(magro|medio|médio|atletico|atlético|musculoso|cheio)$/i.test(toks[k + 2].v) ? toks[k + 2].v : null; e.corpo = b ? a + " " + b : a; k += b ? 2 : 1; }
       else if (w === "crianca" || w === "criança" || w === "menino" || w === "menina") e.corpo = w;
-      else if (w === "forma" || w === "e-um" || w === "como") { const f = toks[k + 1] && formaDe(toks[k + 1].v); if (!f) throw new NmErro("forma QUAL? (" + Object.keys(FORMAS).join(", ") + "; ou a espécie: sereia, naga, centauro, lobisomem, anjo, fada, ettin, esfinge…).", l.linha); e.forma = toks[++k].v; }
-      else if (!/^(gigante|tita|titã|miniatura|normal|anao|anão)$/.test(w) && formaDe(w) && !e.animal) e.forma = toks[k].v;
+      else if (w === "forma" || w === "e-um" || w === "como") { const f = toks[k + 1] && formaDe(toks[k + 1].v); if (!f) throw new NmErro("forma QUAL? (" + Object.keys(FORMAS).join(", ") + "; ou a espécie: sereia, naga, centauro, lobisomem, anjo, fada, ettin, esfinge…).", l.linha); if (e.forma) throw new NmErro(nome + " já tem a forma “" + e.forma + "”: cada pessoa tem uma forma só (demonioAlado já vem com asas e cauda; gargula também).", l.linha); e.forma = toks[++k].v; }
+      else if (!/^(gigante|tita|titã|miniatura|normal|anao|anão)$/.test(w) && formaDe(w) && !e.animal) { if (e.forma) throw new NmErro(nome + " já tem a forma “" + e.forma + "”: cada pessoa tem uma forma só (demonioAlado já vem com asas e cauda; gargula também).", l.linha); e.forma = toks[k].v; }
       else if (w === "cor") { e.cor = toks[++k].v; }
       else if (w === "animal" || w === "bicho") { const sp = toks[k + 1] && qdEspecie(toks[k + 1].v); if (!sp) throw new NmErro("animal QUAL? (" + Object.keys(QD_ESPECIES).join(", ") + ").", l.linha); e.animal = sp; k++; }
       else if (w === "sela" || w === "selado") e.sela = true;
@@ -462,7 +462,7 @@ function nmCabQuadro(cab, linha) {
     else if (NM_ANGULOS[w]) q.angulo = NM_ANGULOS[w];
     else if (w === "alvo" || w === "foco" || w === "em-quem") { const a = []; while (toks[k + 1] && (toks[k + 1].t === "pal" || toks[k + 1].t === "str") && !NM_CHAVES_Q.has(nmNorm(toks[k + 1].v))) { a.push(toks[++k].v); if (toks[k + 1] && toks[k + 1].v === ",") k++; else break; } q.alvo = a; }
     else if ((w === "lado" || w === "vista") && toks[k + 1] && toks[k + 1].t === "num") { q.lado = +toks[++k].v; }
-    else if (w === "lado" || w === "vista" || w === "de") { const v = nmNorm(toks[++k].v); if (NM_LADOS[v] === undefined) throw new NmErro("Lado da câmera “" + toks[k].v + "”: use frente, 3/4, 3/4-direita, perfil, perfil-direito, 3/4-costas, 3/4-costas-direita, costas ou um número de graus (lado 30).", linha); q.lado = NM_LADOS[v]; }
+    else if (w === "lado" || w === "vista" || w === "de") { if (!toks[k + 1]) throw new NmErro(w + " QUAL? (frente, 3/4, 3/4-direita, perfil, perfil-direito, 3/4-costas, costas ou um número de graus).", l.linha); const v = nmNorm(toks[++k].v); if (NM_LADOS[v] === undefined) throw new NmErro("Lado da câmera “" + toks[k].v + "”: use frente, 3/4, 3/4-direita, perfil, perfil-direito, 3/4-costas, 3/4-costas-direita, costas ou um número de graus (lado 30).", linha); q.lado = NM_LADOS[v]; }
     else if (w === "lente") q.lente = toks[++k].v;
     else if (w === "formato") q.formato = toks[++k].v + (toks[k + 1] && toks[k + 1].v === ":" ? (k++, ":" + toks[++k].v) : "");
     else if (/^\d+:\d+$/.test(t.v)) q.formato = t.v;
@@ -1367,6 +1367,8 @@ function nmCamera0(ctx, Q) {
     P.persp = 1; P.lens = 35; cena.enquadrarTudo({ yaw: yawBase, pitch: pit });
     if (P.camDist >= 1199) { P.lens = 20; cena.enquadrarTudo({ yaw: yawBase, pitch: pit }); }
     SCN.pivo = null; SCN.orbitaArea = null; SCN.seguirCamera = null; nmCentrar(recorteQuadro(Q.cab.formato || "16:9"));
+    /* gente com escala (gigante, ettin, fada, kaiju): o plano geral enquadra pelo corpo de verdade (a caixa da cena não vê a escala) */
+    { const vis = [...Q.presentes].filter(n => SCN.list.find(x => x.name === n && !x.oculto)); if (vis.length && vis.some(n => { const it = SCN.list.find(x => x.name === n); return Math.abs((it.params.tamanho || 1) - 1) > 0.05; })) { try { camera.orbitar(vis.length > 1 ? vis : vis[0], { azimute: lado, elevacao: Q.cab.angulo === "zenital" ? 60 : 14 }); nmEnquadrarGrupo(vis, "conjunto", recorteQuadro(Q.cab.formato || "16:9")); } catch (e) { } } }
     if (Q.cab.lente) try { camera.lente(Q.cab.lente, true); } catch (e) { }
     if (Q.cab.angulo === "holandês") camera.angulo("holandês", Q.cab.anguloGraus);
     return plano; }
@@ -1374,7 +1376,8 @@ function nmCamera0(ctx, Q) {
   if (Q.cab.angulo) camera.angulo(Q.cab.angulo, Q.cab.anguloGraus);
   if (Q.cab.lente) camera.lente(Q.cab.lente);
   const mapa = { conjunto: "geral", inteiro: "inteiro", americano: "americano", medio: "medio", "primeiro plano": "primeiro plano", close: "close", detalhe: "detalhe", pov: "close" };
-  const enq = () => { if (alvosObj.length && !/^(close|detalhe|primeiro plano)$/.test(plano)) { nmEnquadrarGrupo(alvos.concat(alvosObj), plano, recorteQuadro(Q.cab.formato || "16:9")); return; } if (alvos.length > 1 || /^(conjunto|inteiro|americano|medio)$/.test(plano)) { nmEnquadrarGrupo(alvos, plano, recorteQuadro(Q.cab.formato || "16:9")); return; } try { camera.enquadramento(mapa[plano] || "inteiro", alvos.length ? (alvos.length > 1 && !["close", "detalhe", "primeiro plano"].includes(plano) ? alvos : alvos[0]) : undefined); } catch (e) { Q.avisos.push("enquadramento: " + e.message); } };
+  const enq = () => { if (alvosObj.length && !/^(close|detalhe|primeiro plano)$/.test(plano)) { nmEnquadrarGrupo(alvos.concat(alvosObj), plano, recorteQuadro(Q.cab.formato || "16:9")); return; } const grandeOuForma = !/^(close|detalhe|primeiro plano)$/.test(plano) && alvos.some(n => { const it = SCN.list.find(x => x.name === n); return it && (Math.abs((it.params.tamanho || 1) - 1) > 0.05 || it.params.forma); }); /* gigante, sereia, centauro, asas: enquadra pelo corpo de verdade (com os anexos) */
+    if (alvos.length > 1 || grandeOuForma || /^(conjunto|inteiro|americano|medio)$/.test(plano)) { nmEnquadrarGrupo(alvos, plano, recorteQuadro(Q.cab.formato || "16:9")); return; } try { camera.enquadramento(mapa[plano] || "inteiro", alvos.length ? (alvos.length > 1 && !["close", "detalhe", "primeiro plano"].includes(plano) ? alvos : alvos[0]) : undefined); } catch (e) { Q.avisos.push("enquadramento: " + e.message); } };
   enq();
   /* planos fechados (close, primeiro plano, detalhe) de UMA pessoa: acerta pela cabeça projetada — cabeça inteira com respiro em cima, até o queixo/peito/ombros */
   const fechar = () => { if (alvos.length !== 1 || !/^(close|primeiro plano|detalhe)$/.test(plano)) return; const m = leituraBlocking().manequins.find(x => x.nome === alvos[0]); if (!m) return;
@@ -1459,7 +1462,9 @@ function nmPtsDe(nomes, plano) {
   const d = leituraBlocking(), pts = [], f0 = NM_FAIXA[plano] ?? 0;
   for (const n of nomes) { const m = d.manequins.find(x => x.nome === n); if (!m) continue; const ys = m.caps.flatMap(c => [c.a[1] + c.r, c.b[1] + c.r, c.a[1] - c.r, c.b[1] - c.r]), y0 = Math.min(...ys), y1 = Math.max(...ys), lo = y0 + f0 * (y1 - y0), hi = y1 + 0.05 * (y1 - y0);
     const xs = m.caps.flatMap(c => [c.a[0], c.b[0]]), zs = m.caps.flatMap(c => [c.a[2], c.b[2]]), x0 = Math.min(...xs) - 1, x1 = Math.max(...xs) + 1, z0 = Math.min(...zs) - 1, z1 = Math.max(...zs) + 1;
-    for (const x of [x0, x1]) for (const z of [z0, z1]) for (const y of [lo, hi]) pts.push([x, y, z]); }
+    for (const x of [x0, x1]) for (const z of [z0, z1]) for (const y of [lo, hi]) pts.push([x, y, z]);
+    /* anexos da forma (cauda de sereia, corpo de centauro, asas): os cantos entram */
+    const it = SCN.list.find(x => x.name === n), g1 = SCN.list.length ? restGround(SCN.list[0].params) : 0; if (it) for (const o of SCN.objetos) if (o.anexo && o.anexo.dono === it.id) for (const sx of [-1, 1]) for (const sz of [-1, 1]) for (const y of [g1 + (o.base || 0) + Math.max(0, f0) * o.alt, g1 + (o.base || 0) + o.alt]) pts.push([o.x + sx * o.larg / 2, y, o.z + sz * o.prof / 2]); }
   /* objetos e veículos no alvo (alvo Kai, "Fusca"): os cantos das caixas entram no enquadramento */
   const g0 = SCN.list.length ? restGround(SCN.list[0].params) : 0;
   for (const n of nomes) { if (d.manequins.find(x => x.nome === n)) continue; const o = nmObjetoAlvo(n); if (!o) continue; let ps = []; try { ps = partesDoObjeto(o, g0).filter(b => b.h && b.e); } catch (e) { ps = []; }

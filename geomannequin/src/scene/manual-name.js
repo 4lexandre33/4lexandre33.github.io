@@ -1433,6 +1433,9 @@ ${EXEMPLO_FILME}
     · só proporção: anao, goblin, hobbit, gnomo, chibi (atarracado) · elfoAlto, grey, slender (esguio) · ogro, troll, yeti,
       peGrande, golem (brutamontes) · humano, gigante, tita, elfo, orc, zumbi, androide.
     A cor continua a da pessoa (a do elenco). A escala ("Kai tamanho 3") vale para o corpo e para os anexos.
+    UMA FORMA POR PESSOA (não se combinam): demonioAlado e gargula já vêm com asas E cauda; lobisomem, fauno, minotauro e
+    homemGato já vêm com cauda; manticora com cauda de escorpião. Algumas espécies já têm tamanho: ettin 1,6×, ogro 1,6×,
+    troll 1,8×, kaiju 25×, fada 0,12× ("Kai ettin tamanho 1" volta ao normal). Unidade R: 1 R ≈ 11,4 cm (gente ≈ 15 R).
   POSTURA DA FORMA: "Kai forma-pose NOME" —
     sereia: sentada (padrão), em-pe, nadando (deitada na água, flutuando), cauda-de-lado, deitada · naga: erguida, alta, baixa,
     enrolada, bote · fantasma: flutuando, alto, rente-ao-chao, cauda-enrolada · centauro: parado, empinado, deitado, coice,
@@ -1442,7 +1445,9 @@ ${EXEMPLO_FILME}
   POSE DE UM ANEXO (números): "Kai cauda curva 40 balanca 20", "Kai asas abre 0.3 bate 30", "Kai anexo corpo dobra 0",
     "Kai bracos-extras abre 40". Valores: cauda de peixe {dobra, ondula, lado, nadadeira} · cauda de serpente {ergue, amplitude,
     enrola} · fumaça {dobra, ondula} · cauda {curva, balanca, ondula} · asas {abre 0..1, bate graus} · aranha {patas, fase} ·
-    braços extras {abre}. A pose do tronco é a pose humana de sempre ("Kai pose …").
+    braços extras {abre}. Faixas: ergue 2–16 (altura da cintura da naga, em R), amplitude 0–6, enrola 0–1 (1 = espiral de quase
+    duas voltas), abre 0–1, bate e curva em graus. Chave errada dá erro com as que valem. A pose do tronco é a pose humana de
+    sempre ("Kai pose …"; nomes no Catálogo).
   ANIMAIS E CRIATURAS ("Rex animal ESPÉCIE" no elenco; "Rex pose …", "0s Rex anima …" no filme):
     · quadrúpedes novos: sauropode, rato, coelho, esquilo, hamster, capivara, toupeira, oitoPatas, feraSeisPatas,
       caoTresCabecas, quimera, hidra · aves: dodo, aveDoTerror · pinípedes: morsa, leaoMarinho · membrana: morcego, pterossauro
@@ -1455,8 +1460,24 @@ ${EXEMPLO_FILME}
       andadorPequeno, roboAranha, roboSeisPernas, tanqueRobo, roboDomestico, drone, naveDrone).
     POSES (as de criatura valem para todos: boca-aberta, agachado, esticado, achatado, flutuando, asas-abertas, asas-fechadas,
       torre-esquerda, torre-direita, mirando, flor-aberta, emergindo…).
-    ANIMAÇÕES NO FILME: anda (o certo para cada plano: patas, rastejar, esteira, quicar), nada, voa, pula, quica, pulsa, flutua,
-      abocanha, emerge, balanca, gira-torre / mira.
+    ANIMAÇÕES NO FILME (VERBOS, numa linha de tempo do plano: "0s Rex quica"): anda (o certo para cada plano: patas, rastejar,
+      esteira, quicar), nada, voa, pula, quica, pulsa, flutua, abocanha, emerge, balanca, gira-torre / mira. Pelo NOME (com anima):
+      "0s Rex anima quicar" — saltar-canguru, voar-inseto, pousado-inseto, rastejar-lento, emergir, nadar-2, pulsar, quicar,
+      flutuar, voar-drone, abocanhar, balancar-planta, andar-patas, andar-esteira, girar-torre.
+    MÁQUINAS: andador e andadorPequeno = mecha de pernas invertidas; roboAranha tem 4 pernas, roboSeisPernas 6; tanqueRobo e
+      roboDomestico andam sobre esteira/rodas; drone e naveDrone flutuam (rotores).
+    FILME (capítulo 15; cena e plano RECUADOS):
+      filme "Criaturas" fps 12
+      elenco
+        Bolha animal gosma
+        Roo animal canguru
+      cena "c"
+        plano 1 duracao 3s
+          camera (-20,10,-12) olhando (0,1,0)
+          0s Bolha em (-2,0)
+          0s Roo em (2,0)
+          0s Bolha quica
+          0s Roo pula
   EXEMPLO:
       elenco
         Kai sereia

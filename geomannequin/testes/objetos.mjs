@@ -7,7 +7,7 @@ const ok = (c, t) => { if (!c) falhou = true; console.log((c ? "  ok  " : "  FAL
 const dHue = (a, b) => Math.min(Math.abs(a - b), 360 - Math.abs(a - b));
 
 /* todos os tipos: criam, desenham e têm partes */
-{ const w0 = createWorld(), tipos = Object.keys(w0.TIPOS_OBJETO); let criados = 0, camadas = 0, w = null, r = null;
+{ const w0 = createWorld(), tipos = Object.keys(w0.TIPOS_OBJETO).filter(t => t !== "anexo"); /* "anexo" é parte de forma de corpo: só existe com dono */ let criados = 0, camadas = 0, w = null, r = null;
   /* a cena aceita até 300 objetos: confere em lotes de 250 */
   for (let i = 0; i < tipos.length; i += 250) { const wl = createWorld(); w = w || wl; let x = -30; const lote = tipos.slice(i, i + 250); lote.forEach(t => { wl.cena.objeto(t, { x, z: -20 }); x += 6; }); criados += wl.SCN.objetos.length;
     const rl = wl.renderScene(wl.sceneList(true), wl.L, false, 0); r = r || rl; camadas += (rl.svg.match(/id="objeto-/g) || []).length; }

@@ -62,11 +62,13 @@ const GER = {
     return out; },
   /* naga / lâmia: desce da pelve, curva para trás e corre pelo chão em S */
   caudaSerpente(J, o, P) { const k = J.k, pel = J.pelve, B = J.B, r0 = Math.max(0.85, (B.hip || 1.1) * 0.9) * k, out = [], fr = J.frente, up = [0, 1, 0];
-    const desce = (P.ergue ?? o.ergue ?? 6.5) * k, n1 = 5, pts = [fA(pel.o, fM(pel.y, -0.3 * k))]; let q = pts[0];
+    const desce = Math.max(2, Math.min(16, P.ergue ?? o.ergue ?? 6.5)) * k, n1 = 5, pts = [fA(pel.o, fM(pel.y, -0.3 * k))]; let q = pts[0];
     for (let i = 1; i <= n1; i++) { const t = i / n1, ang = t * Math.PI / 2, d = fN(fA(fM(up, -Math.cos(ang)), fM(fr, -Math.sin(ang) * 0.9))); q = fA(q, fM(d, desce / n1 * 1.15)); pts.push(q); }
-    const n2 = 14, seg = (o.comp || 34) * k / n2, amp = (P.amplitude ?? 2.6) * k, fase = P.fase || 0, base = q, lat = J.esq;
-    for (let i = 1; i <= n2; i++) { const t = i / n2, w = Math.sin(fase + t * Math.PI * 2.2) * amp * (0.3 + t * 0.7), enr = (P.enrola || 0) * t;
-      const dir = fN(fA(fM(fr, -Math.cos(enr * Math.PI)), fM(lat, Math.sin(enr * Math.PI)))); q = fA(fA(base, fM(dir, seg * i)), fM(lat, w)); pts.push([q[0], base[1] - (i === 1 ? 0 : 0), q[2]]); }
+    const n2 = 16, seg = (o.comp || 24) * k / n2, amp = Math.max(0, Math.min(6, P.amplitude ?? 2.2)) * k, fase = P.fase || 0, base = q, lat = J.esq, enr = Math.max(0, Math.min(1, P.enrola || 0));
+    if (enr > 0.05) { /* enrolada: espiral no chão em volta de um centro atrás da pessoa (raio diminui a cada volta) */
+      const R0 = 3.4 * k, c0 = fA(base, fM(lat, R0)); let ang = Math.PI; const voltas = 0.8 + enr * 1.6, passo = voltas * Math.PI * 2 / n2;
+      for (let i = 1; i <= n2; i++) { ang += passo; const rr = R0 * (1 - 0.55 * i / n2) , p2 = fA(c0, fA(fM(lat, Math.cos(ang) * rr), fM(fr, -Math.sin(ang) * rr))); pts.push([p2[0], base[1] + (i > n2 * 0.6 ? (i - n2 * 0.6) / n2 * r0 * 1.6 * enr : 0), p2[2]]); } }
+    else for (let i = 1; i <= n2; i++) { const t = i / n2, w = Math.sin(fase + t * Math.PI * 2.2) * amp * (0.3 + t * 0.7); q = fA(fA(base, fM(fM(fr, -1), seg * i)), fM(lat, w)); pts.push([q[0], base[1], q[2]]); }
     for (let i = 0; i < pts.length - 1; i++) { const t = i / (pts.length - 1), r = r0 * (1 - t * 0.85), r1 = r0 * (1 - (i + 1) / (pts.length - 1) * 0.85); out.push(tubo(pts[i], pts[i + 1], r, r1), elip(pts[i + 1], [r1, r1, r1])); }
     for (let i = 2; i < pts.length - 1; i += 2) { const t = i / (pts.length - 1), r = r0 * (1 - t * 0.85); out.push(elip(fA(pts[i], fM(up, -r * 0.55)), [r * 0.9, r * 0.25, r * 0.9], null, "claro")); }
     return out; },
@@ -112,7 +114,7 @@ const GER = {
       else { out.push(elip(fA(pata, fM(fw, 0.25 * k)), [rc * 0.55, rc * 0.32, rc * 0.75], fw)); for (const d of [-1, 0, 1]) { const lado = fN(fX([0, 1, 0], fw)); out.push(elip(fA(fA(pata, fM(fw, 0.85 * k)), fM(lado, d * 0.28 * k)), [0.16 * k, 0.14 * k, 0.24 * k], null, "escuro")); } } }
     return out; },
   /* cauda humana (lagarto, demônio, macaco, raposa, gato, kaiju, escorpião) */
-  cauda(J, o, P) { const k = J.k, pel = J.pelve, est = o.estilo || "lagarto", out = [], cfg = { lagarto: [9, 0.75, 0.08, -25], demonio: [10, 0.22, 0.12, 20], macaco: [11, 0.22, 0.16, 70], raposa: [8, 0.45, 0.3, 10], gato: [8, 0.2, 0.16, 50], kaiju: [16, 2.6, 0.5, -55], escorpiao: [12, 0.5, 0.3, 160], lobo: [7, 0.4, 0.25, -10] }[est] || [9, 0.6, 0.1, 0];
+  cauda(J, o, P) { const k = J.k, pel = J.pelve, est = o.estilo || "lagarto", out = [], cfg = { lagarto: [9, 0.75, 0.08, 25], demonio: [10, 0.32, 0.16, 20], macaco: [11, 0.22, 0.16, 70], raposa: [8, 0.45, 0.3, 10], gato: [8, 0.2, 0.16, 50], kaiju: [16, 2.6, 0.5, 55], escorpiao: [12, 0.5, 0.3, 160], lobo: [7, 0.4, 0.25, 10] }[est] || [9, 0.6, 0.1, 0];
     const [Lc, r0, r1, curva] = cfg, n = 10, base = fA(fA(pel.o, fM(pel.z, -1.0 * k)), fM(pel.y, -0.5 * k)), d0 = fN(fA(fM(pel.z, -1), fM(pel.y, est === "kaiju" ? -0.9 : -0.6)));
     const pts = cadeia(base, d0, n, (o.comp || Lc) * k / n, J.esq, ((P.curva ?? curva) * FM_D), [0, 1, 0], (P.balanca || 0) * FM_D, (P.ondula || 0) * FM_D, P.fase || 0);
     for (let i = 0; i < n; i++) { const t = i / n, ra = (r0 + (r1 - r0) * t) * k * (est === "raposa" ? 1 + Math.sin(t * Math.PI) * 1.4 : 1), rb = (r0 + (r1 - r0) * (i + 1) / n) * k * (est === "raposa" ? 1 + Math.sin((i + 1) / n * Math.PI) * 1.4 : 1);
@@ -136,13 +138,13 @@ const GER = {
         for (let i = 0; i < 6; i++) { const b0 = fL(omb, pun, 0.15 + i * 0.15), dir = fN(fA(v, fM(a, 0.25))), L2 = Lw * (0.32 + i * 0.03); out.push(placa(b0, fA(b0, fM(dir, L2)), 0.11 * Lw, 0.06 * k, a, "claro")); } }
       else if (est === "membrana") { const sobe = d => fN(fA(fM(d, Math.cos(bt * FM_D)), fM(up, Math.sin(bt * FM_D)))), abr = sobe(fN(fA(fM(lat, s), fM(fw, -0.2)))), dob = fN(fA(fM(up, 0.6), fA(fM(fw, -0.6), fM(lat, s * 0.25))));
         const d1 = fN(fA(fM(dob, 1 - ab), fM(abr, ab))), cot = fA(omb, fM(d1, env * 0.2)), d2 = fN(fA(fM(fN(fA(up, fM(fw, -0.3))), 1 - ab), fM(sobe(fN(fA(fM(lat, s), fM(up, 0.35)))), ab))), pun = fA(cot, fM(d2, env * 0.18));
-        out.push(tubo(omb, cot, 0.32 * k, 0.24 * k), tubo(cot, pun, 0.24 * k, 0.16 * k), elip(cot, [0.3 * k, 0.3 * k, 0.3 * k]));
-        const dedos = [0, 1, 2, 3].map(i => { const dd = fN(fA(fM(d2, 1 - i * 0.28), fM(fN(fA(fM(up, -1), fM(fw, -0.4))), i * 0.32 * (0.4 + ab)))), pt = fA(pun, fM(dd, env * (0.3 - i * 0.03))); out.push(tubo(pun, pt, 0.13 * k, 0.05 * k)); return pt; });
+        out.push(tubo(omb, cot, 0.32 * k, 0.24 * k, "escuro"), tubo(cot, pun, 0.24 * k, 0.16 * k, "escuro"), elip(cot, [0.3 * k, 0.3 * k, 0.3 * k], null, "escuro"));
+        const dedos = [0, 1, 2, 3].map(i => { const dd = fN(fA(fM(d2, 1 - i * 0.28), fM(fN(fA(fM(up, -1), fM(fw, -0.4))), i * 0.32 * (0.4 + ab)))), pt = fA(pun, fM(dd, env * (0.3 - i * 0.03))); out.push(tubo(pun, pt, 0.13 * k, 0.05 * k, "escuro")); return pt; });
         out.push(tubo(pun, fA(pun, fM(d2, 0.9 * k)), 0.14 * k, 0.04 * k, "escuro"));
         /* membrana: leque de tiras estreitas do punho até a borda entre as pontas dos dedos (e do último dedo até o flanco) */
         const borda = [...dedos, fA(fA(omb, fM(up, -4.5 * k)), fM(fw, -0.6 * k))];
         for (let i = 0; i < borda.length - 1; i++) for (let f = 0; f < 4; f++) { const t0 = fL(borda[i], borda[i + 1], (f + 0.5) / 4), L2 = Math.hypot(...fS(borda[i + 1], borda[i])) / 4, ori = i === borda.length - 2 ? fL(pun, omb, (f + 0.5) / 4 * 0.9) : pun;
-          out.push(placa(ori, fL(ori, t0, 0.97), L2 * 1.15, 0.05 * k, fS(borda[i + 1], borda[i]), "claro")); } }
+          out.push(placa(ori, fL(ori, t0, 0.97), L2 * 1.15, 0.05 * k, fS(borda[i + 1], borda[i]))); } }
       else { for (const [i, an, L2] of [[0, 18, 1], [1, -22, 0.82]]) { const d = fN(fRot(fA(fM(lat, s), fM(up, 0.15)), fw, s * (an + bt * 0.3) * FM_D)), dd = fN(fA(fM(d, ab), fM(fN(fA(fM(fw, -1), fM(up, 0.3))), 1 - ab))), c = fA(omb, fM(dd, env * 0.25 * L2));
           out.push(Object.assign(elip(c, [env * 0.25 * L2, 0.05 * k, env * 0.09 * L2], null, "claro"), { R: (() => { const X = dd, Y = fN(fX(fw, X)), Z = fX(X, Y); return [X[0], Y[0], Z[0], X[1], Y[1], Z[1], X[2], Y[2], Z[2]]; })() })); void i; } } }
     return out; },
@@ -194,7 +196,7 @@ const FORMAS = {
   naga: { nome: "naga / lâmia (cauda de serpente)", grupo: "Bípedes eretos", n: 9, modo: "baixo", apoio: "chao", anexos: [{ ger: "caudaSerpente" }], serve: "naga, lâmia, mulher-serpente", especies: { naga: { cor: "#5a8a5a" }, lamia: { cor: "#8a6a3a" } } },
   sereia: { nome: "sereia / tritão (cauda de peixe)", grupo: "Bípedes eretos", n: 10, modo: "baixo", apoio: "chao", anexos: [{ ger: "caudaPeixe" }], serve: "sereia, tritão, selkie de cauda", especies: { sereia: { cor: "#4a9a9a" }, tritao: { cor: "#3a6a9a", params: { muscle: 0.8 } } } },
   fantasma: { nome: "fantasma (sem pernas, flutua)", grupo: "Bípedes eretos", n: 11, modo: "baixo", apoio: "flutua", altura: 2.5, anexos: [{ ger: "caudaFumaca" }], serve: "fantasma, gênio, espectro, banshee", especies: { fantasma: { cor: "#dfe6ee" }, genio: { cor: "#5a7ac8", params: { muscle: 0.7, shW: 1.95 } }, espectro: { cor: "#3a3a44" } } },
-  cabecas2: { nome: "humanoide de duas cabeças", grupo: "Bípedes eretos", n: 12, modo: "soma", cabecas: 2, serve: "ettin, gigante de duas cabeças", especies: { ettin: { tamanho: 2.5, cor: "#8a7a5a" } } },
+  cabecas2: { nome: "humanoide de duas cabeças", grupo: "Bípedes eretos", n: 12, modo: "soma", cabecas: 2, serve: "ettin, gigante de duas cabeças", especies: { ettin: { tamanho: 1.6, cor: "#8a7a5a" } } },
   cabecas3: { nome: "humanoide de três cabeças", grupo: "Bípedes eretos", n: 12, modo: "soma", cabecas: 3, serve: "divindade de três rostos", especies: { tresRostos: {} } },
   kaiju: { nome: "kaiju ereto (cauda grossa)", grupo: "Bípedes inclinados", n: 17, modo: "baixo", apoio: "pernas", params: { armLen: 0.8, legLen: 0.95, shW: 2.0, muscle: 0.9, fat: 0.45, headScale: 0.85, waist: 1.25 }, tamanho: 25, anexos: [{ ger: "pernasBicho" }, { ger: "cauda", estilo: "kaiju" }], serve: "monstro gigante clássico, dinossauro de filme antigo", especies: { kaiju: { cor: "#4a5a4a" } } },
   centauro: { nome: "centauro (tronco humano sobre quadrúpede)", grupo: "Híbridos", n: 28, modo: "baixo", apoio: "chao", anexos: [{ ger: "animal", especie: "cavalo" }], serve: "centauro, taurocentauro, “leãotauro”",

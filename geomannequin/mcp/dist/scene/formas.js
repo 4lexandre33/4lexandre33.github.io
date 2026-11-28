@@ -7,6 +7,8 @@
 import { SCN, novoIdObjeto, instColors } from "./modelo.js";
 import { FORMAS, FORMA_POSTURAS, formaDe, formaDef, formaParams, fmJuntas, fmBaixo, formaAnexoGer, restGround } from "../engine/index.js";
 
+/* o que cada anexo aceita na pose numérica */
+const FM_CHAVES_POSE = { caudaPeixe: ["dobra", "ondula", "lado", "nadadeira", "fase"], caudaSerpente: ["ergue", "amplitude", "enrola", "fase"], caudaFumaca: ["dobra", "ondula", "lado", "fase"], cauda: ["curva", "balanca", "ondula", "fase"], asas: ["abre", "bate"], aranha: ["patas", "fase"], bracos: ["abre"], baseElemental: ["fase"], animal: [], pernasBicho: [], galhos: [], armadura: [] };
 const FM_NOMES = { caudaPeixe: "cauda", caudaSerpente: "cauda", caudaFumaca: "névoa", baseElemental: "base", animal: "corpo", aranha: "corpo de aranha", pernasBicho: "pernas", cauda: "cauda", asas: "asas", bracos: "braços extras", galhos: "galhos", armadura: "armadura" };
 /* parâmetros que a forma muda (para desfazer) */
 const FM_CHAVES = ["legLen", "armLen", "headScale", "shW", "muscle", "fat", "waist", "neckLen", "neck", "tamanho", "bodyLift"];
@@ -28,6 +30,7 @@ function removerForma(it, manterAnexos) {
 /* pose de um anexo (cauda, asas, animal…): soma aos valores atuais */
 function formaPose(it, ger, valores) { if (!it || !it.params.forma) throw new Error((it ? it.name : "Ela") + " não tem forma (use “corpo-forma sereia”)."); const d = formaDef(it.params);
   const gn = String(ger || "").toLowerCase(), a = d.anexos.find(x => x.ger.toLowerCase() === gn || FM_NOMES[x.ger] === gn) || (ger === "corpo" || ger === "baixo" ? d.anexos[0] : null); if (!a) throw new Error("A forma " + d.nome + " não tem “" + ger + "”. Tem: " + d.anexos.map(x => FM_NOMES[x.ger] || x.ger).join(", ") + ".");
+  const val = FM_CHAVES_POSE[a.ger] || [], ruins = Object.keys(valores).filter(k => !val.includes(k)); if (ruins.length) throw new Error("“" + ruins.join(", ") + "” não vale para " + (FM_NOMES[a.ger] || a.ger) + (val.length ? ". Vale: " + val.join(", ") + "." : ": esta parte não tem pose própria (use as posturas: forma-pose …)."));
   it.formaPose = it.formaPose || {}; it.formaPose[a.ger] = Object.assign({}, it.formaPose[a.ger] || {}, valores); atualizarFormas(); return it.formaPose[a.ger]; }
 /* postura pronta da forma ("Kai forma-pose nadando"): as poses dos anexos e a altura */
 function formaPostura(it, nome) { if (!it || !it.params.forma) throw new Error((it ? it.name : "Ela") + " não tem forma."); const T = FORMA_POSTURAS[it.params.forma] || {}, n = String(nome || "").toLowerCase(), P = T[n];
