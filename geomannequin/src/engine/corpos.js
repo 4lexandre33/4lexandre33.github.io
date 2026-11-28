@@ -114,7 +114,7 @@ const GER = {
   /* cauda humana (lagarto, demônio, macaco, raposa, gato, kaiju, escorpião) */
   cauda(J, o, P) { const k = J.k, pel = J.pelve, est = o.estilo || "lagarto", out = [], cfg = { lagarto: [9, 0.75, 0.08, -25], demonio: [10, 0.22, 0.12, 20], macaco: [11, 0.22, 0.16, 70], raposa: [8, 0.45, 0.3, 10], gato: [8, 0.2, 0.16, 50], kaiju: [16, 2.6, 0.5, -55], escorpiao: [12, 0.5, 0.3, 160], lobo: [7, 0.4, 0.25, -10] }[est] || [9, 0.6, 0.1, 0];
     const [Lc, r0, r1, curva] = cfg, n = 10, base = fA(fA(pel.o, fM(pel.z, -1.0 * k)), fM(pel.y, -0.5 * k)), d0 = fN(fA(fM(pel.z, -1), fM(pel.y, est === "kaiju" ? -0.9 : -0.6)));
-    const pts = cadeia(base, d0, n, (o.comp || Lc) * k / n, J.esq, -((P.curva ?? curva) * FM_D), [0, 1, 0], (P.balanca || 0) * FM_D, (P.ondula || 0) * FM_D, P.fase || 0);
+    const pts = cadeia(base, d0, n, (o.comp || Lc) * k / n, J.esq, ((P.curva ?? curva) * FM_D), [0, 1, 0], (P.balanca || 0) * FM_D, (P.ondula || 0) * FM_D, P.fase || 0);
     for (let i = 0; i < n; i++) { const t = i / n, ra = (r0 + (r1 - r0) * t) * k * (est === "raposa" ? 1 + Math.sin(t * Math.PI) * 1.4 : 1), rb = (r0 + (r1 - r0) * (i + 1) / n) * k * (est === "raposa" ? 1 + Math.sin((i + 1) / n * Math.PI) * 1.4 : 1);
       out.push(tubo(pts[i], pts[i + 1], ra, rb)); if (est === "escorpiao" || est === "kaiju" && i % 2 === 0) out.push(elip(pts[i + 1], [rb * 1.15, rb * 1.15, rb * 1.15])); }
     const fim = pts[n], dir = fN(fS(pts[n], pts[n - 1]));
@@ -207,6 +207,20 @@ const FORMAS = {
   ente: { nome: "árvore andante (ente)", grupo: "Plantas", n: 58, modo: "soma", params: { legLen: 1.1, armLen: 1.15, shW: 1.7, muscle: 0.5, headScale: 0.9 }, tamanho: 2.2, anexos: [{ ger: "galhos" }], serve: "ente, homem-árvore, dríade", especies: { ente: { cor: "#7a5a3a" }, driade: { tamanho: 1, cor: "#8a9a5a" } } },
   mecha: { nome: "mecha humanoide", grupo: "Máquinas", n: 64, modo: "soma", params: { shW: 2.1, muscle: 0.8, fat: 0.2, waist: 0.95, headScale: 0.9, armLen: 1.05 }, tamanho: 3, anexos: [{ ger: "armadura" }], serve: "robô gigante, armadura motorizada, golem de metal", especies: { mecha: { cor: "#b8bcc4" }, armaduraMotorizada: { tamanho: 1.15, cor: "#6a7a8a" } } }
 };
+/* posturas prontas de cada forma: pose dos anexos (por gerador) e altura (R) acima do chão */
+const FM_EMPINA = { corpoInclina: 40, pescoco: 25, pernas: { de: [40, -100, 20], dd: [55, -110, 20], te: [-34, 0, 0], td: [-30, 0, 0] } }, FM_DEITA = { deitado: 1, pernas: { de: [75, -150, 40], dd: [70, -140, 30], te: [85, -120, 50], td: [80, -115, 45] } };
+const FORMA_POSTURAS = {
+  sereia: { sentada: { caudaPeixe: { dobra: 75 } }, "em-pe": { caudaPeixe: { dobra: 0, lado: 0 } }, nadando: { caudaPeixe: { dobra: -10, ondula: 18 }, altura: 6, params: { bodyPitch: 75 } }, "cauda-de-lado": { caudaPeixe: { dobra: 80, lado: 60 } }, deitada: { caudaPeixe: { dobra: 95, nadadeira: 0.3 } } },
+  naga: { erguida: { caudaSerpente: { ergue: 6.5 } }, alta: { caudaSerpente: { ergue: 10 } }, baixa: { caudaSerpente: { ergue: 3.5 } }, enrolada: { caudaSerpente: { ergue: 5, enrola: 0.8, amplitude: 1.5 } }, bote: { caudaSerpente: { ergue: 11, amplitude: 1 } } },
+  fantasma: { flutuando: { altura: 2.5 }, alto: { altura: 7 }, "rente-ao-chao": { altura: 0.5 }, "cauda-enrolada": { caudaFumaca: { dobra: 140, ondula: 25 } } },
+  centauro: { parado: { animal: { animal: {} } }, empinado: { animal: { animal: FM_EMPINA } }, deitado: { animal: { animal: FM_DEITA } }, coice: { animal: { animal: { corpoInclina: -12, pernas: { te: [-60, 30, 0], td: [-65, 30, 0] } } } }, "pata-levantada": { animal: { animal: { pernas: { de: [25, -80, 10] } } } } },
+  esfinge: { sentada: { animal: { animal: { sentado: 1, corpoInclina: 38, pernas: { de: [-30, 0, 0], dd: [-30, 0, 0], te: [70, -150, 60], td: [70, -150, 60] } } } }, deitada: { animal: { animal: FM_DEITA } }, "em-pe": { animal: { animal: {} } } },
+  aracne: { "patas-andando": { aranha: { patas: 1, fase: 0.3 } }, "patas-paradas": { aranha: { patas: 0 } } },
+  alado: { "asas-fechadas": { asas: { abre: 0, bate: 0 } }, "asas-abertas": { asas: { abre: 1, bate: 20 } }, "asas-erguidas": { asas: { abre: 0.8, bate: 60 } }, "batendo-asas": { asas: { abre: 1, bate: -20 } } },
+  cauda: { erguida: { cauda: { curva: 70 } }, baixa: { cauda: { curva: -50 } }, enrolada: { cauda: { curva: 220 } }, "de-lado": { cauda: { balanca: 50 } } },
+  bracos4: { "bracos-abertos": { bracos: { abre: 45 } }, "bracos-juntos": { bracos: { abre: 0 } } }, bracos6: { "bracos-abertos": { bracos: { abre: 35 } }, "bracos-juntos": { bracos: { abre: 0 } } },
+  elemental: { alto: { altura: 2 }, baixo: { altura: 0 } }
+};
 const FORMA_SIN = { anao: "atarracado", "anão": "atarracado", goblin: "atarracado", hobbit: "atarracado", gnomo: "atarracado", chibi: "atarracado", elfo: "esguio", grey: "esguio", slender: "esguio", ogro: "brutamontes", troll: "brutamontes", yeti: "brutamontes", golem: "brutamontes",
   "pe-grande": "brutamontes", "pé-grande": "brutamontes", lobisomem: "digitigrado", fauno: "digitigrado", satiro: "digitigrado", "sátiro": "digitigrado", minotauro: "digitigrado", "homem-gato": "digitigrado", kobold: "cauda", demonio: "cauda", "demônio": "cauda", draconico: "cauda", "dracônico": "cauda",
   "homem-lagarto": "cauda", kitsune: "cauda", anjo: "alado", fada: "alado", gargula: "alado", "gárgula": "alado", tengu: "alado", asura: "bracos4", "quatro-bracos": "bracos4", "quatro-braços": "bracos4", "seis-bracos": "bracos6", "seis-braços": "bracos6", lamia: "naga", "lâmia": "naga",
@@ -232,4 +246,4 @@ function fmBaixo(ps) { let m = 1e9; for (const b of ps) { const R = b.R || [1, 0
 /* aplica a forma nos parâmetros (proporções e tamanho); devolve os parâmetros mudados */
 function formaParams(forma, especie) { const F = FORMAS[forma]; if (!F) return {}; const E = (F.especies || {})[especie] || {}; return Object.assign({}, F.params || {}, E.params || {}, E.tamanho || F.tamanho ? { tamanho: E.tamanho || F.tamanho } : {}); }
 function formaCor(forma, especie) { const F = FORMAS[forma]; return F ? ((F.especies || {})[especie] || {}).cor || F.cor || null : null; }
-export { FORMAS, FORMA_SIN, formaDe, formaDef, formaFlags, formaAnexoPartes, formaAnexoGer, formaParams, formaCor, fmJuntas, fmBaixo };
+export { FORMA_POSTURAS, FORMAS, FORMA_SIN, formaDe, formaDef, formaFlags, formaAnexoPartes, formaAnexoGer, formaParams, formaCor, fmJuntas, fmBaixo };

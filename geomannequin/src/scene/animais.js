@@ -52,7 +52,7 @@ const CR_POSES = {
   "asas-abertas": { asas: { abre: 1, bate: 20 }, pescoco: 25, cabeca: 10 }, voando: { asas: { abre: 1, bate: 30 }, voo: 6, corpoInclina: -5, pernas: { 0: [-40, 30, 30], 1: [-50, 30, 40] } },
   planando: { asas: { abre: 1, bate: 5 }, voo: 8, corpoInclina: -3, pernas: { 0: [-40, 30, 30], 1: [-50, 30, 40] } }, "cuspindo-fogo": { pescoco: 12, cabeca: -8, boca: 1, asas: { abre: 0.6, bate: 25 } },
   empinado: { corpoInclina: 35, pescoco: 25, boca: 0.6, asas: { abre: 1, bate: 35 } }, "de-pe": { corpoInclina: 55, ereto: 1, pescoco: -45, pernas: { 0: [-75, 0, 10], 1: [-24, 0, -10] } }, agachado: { agacha: 1 },
-  "tentaculos-abertos": { tentaculos: { abre: 1, enrola: 0.1 } }, "tentaculos-enrolados": { tentaculos: { abre: 0.2, enrola: 1 } }, "pincas-abertas": { pincas: 1, pescoco: 10 }, ameacando: { pincas: 1, boca: 0.8, cauda: 40, pescoco: 15, asas: { abre: 0.8, bate: 30 } }
+  "tentaculos-abertos": { tentaculos: { abre: 1, enrola: 0.1 } }, "tentaculos-enrolados": { tentaculos: { abre: 0.2, enrola: 1 } }, "pincas-abertas": { pincas: 1, pescoco: 10 }, "boca-fechada": { boca: 0 }, esticado: { ereto: 1 }, achatado: { agacha: 1 }, "asas-fechadas": { asas: { abre: 0, bate: 0 } }, "torre-esquerda": { cabecaGiro: 60 }, "torre-direita": { cabecaGiro: -60 }, mirando: { pescoco: 12 }, flutuando: { voo: 2 }, "flor-aberta": { boca: 1 }, emergindo: { ereto: 1, boca: 1 }, ameacando: { pincas: 1, boca: 0.8, cauda: 40, pescoco: 15, asas: { abre: 0.8, bate: 30 } }
 };
 const amEhCriatura = esp => !!((QD_ESPECIES[qdEspecie(esp) || ""] || {}).classe === "criatura");
 const amEhAve = esp => !!((QD_ESPECIES[qdEspecie(esp) || ""] || {}).classe === "ave");

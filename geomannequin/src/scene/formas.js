@@ -5,7 +5,7 @@
    anexo encostar no chão; o fantasma flutua. A colisão da pessoa deixa de ter as pernas e o anexo colide como objeto (menos com
    o próprio dono). Pose dos anexos: formaPose(it, "cauda", { curva: 40 }) — dobra, ondula, fase, abre, bate, ergue, enrola… */
 import { SCN, novoIdObjeto, instColors } from "./modelo.js";
-import { FORMAS, formaDe, formaDef, formaParams, fmJuntas, fmBaixo, formaAnexoGer, restGround } from "../engine/index.js";
+import { FORMAS, FORMA_POSTURAS, formaDe, formaDef, formaParams, fmJuntas, fmBaixo, formaAnexoGer, restGround } from "../engine/index.js";
 
 const FM_NOMES = { caudaPeixe: "cauda", caudaSerpente: "cauda", caudaFumaca: "névoa", baseElemental: "base", animal: "corpo", aranha: "corpo de aranha", pernasBicho: "pernas", cauda: "cauda", asas: "asas", bracos: "braços extras", galhos: "galhos", armadura: "armadura" };
 /* parâmetros que a forma muda (para desfazer) */
@@ -29,6 +29,10 @@ function removerForma(it, manterAnexos) {
 function formaPose(it, ger, valores) { if (!it || !it.params.forma) throw new Error((it ? it.name : "Ela") + " não tem forma (use “corpo-forma sereia”)."); const d = formaDef(it.params);
   const a = d.anexos.find(x => x.ger === ger || FM_NOMES[x.ger] === ger) || (ger === "corpo" || ger === "baixo" ? d.anexos[0] : null); if (!a) throw new Error("A forma " + d.nome + " não tem “" + ger + "”. Tem: " + d.anexos.map(x => FM_NOMES[x.ger] || x.ger).join(", ") + ".");
   it.formaPose = it.formaPose || {}; it.formaPose[a.ger] = Object.assign({}, it.formaPose[a.ger] || {}, valores); atualizarFormas(); return it.formaPose[a.ger]; }
+/* postura pronta da forma ("Kai forma-pose nadando"): as poses dos anexos e a altura */
+function formaPostura(it, nome) { if (!it || !it.params.forma) throw new Error((it ? it.name : "Ela") + " não tem forma."); const T = FORMA_POSTURAS[it.params.forma] || {}, n = String(nome || "").toLowerCase(), P = T[n];
+  if (!P) throw new Error("A forma " + it.params.forma + " não tem a postura “" + nome + "”." + (Object.keys(T).length ? " Tem: " + Object.keys(T).join(", ") + "." : " Use a pose do anexo (ex.: cauda curva 40)."));
+  it.formaPose = it.formaPose || {}; for (const [g, v] of Object.entries(P)) if (g !== "altura" && g !== "params") it.formaPose[g] = JSON.parse(JSON.stringify(v)); if (P.params) Object.assign(it.params, P.params); else if (it.formaPosturaParams) for (const kk of Object.keys(it.formaPosturaParams)) it.params[kk] = it.formaPosturaParams[kk]; it.formaPosturaParams = P.params ? Object.fromEntries(Object.keys(P.params).map(kk => [kk, 0])) : null; it.formaAltura = P.altura !== undefined ? P.altura - (formaDef(it.params).altura || 0) : 0; atualizarFormas(); return P; }
 /* chamado antes de colisões e do desenho (atualizarApoios) */
 function atualizarFormas(ground) {
   if (ground === undefined) ground = SCN.list.length ? restGround(SCN.list[0].params) : 0;
@@ -54,6 +58,6 @@ function atualizarFormas(ground) {
 /* o objeto é anexo desta pessoa? (colisão, "dentro de", legendas) */
 const ehAnexoDe = (o, it) => !!(o && o.anexo && it && o.anexo.dono === it.id);
 /* lista para o Catálogo e o MCP */
-function listaFormas() { return Object.entries(FORMAS).map(([id, F]) => ({ id, nome: F.nome, grupo: F.grupo, numero: F.n, modo: F.modo, serve: F.serve, especies: Object.keys(F.especies || {}), anexos: (F.anexos || []).map(a => FM_NOMES[a.ger] || a.ger) })); }
+function listaFormas() { return Object.entries(FORMAS).map(([id, F]) => ({ id, nome: F.nome, grupo: F.grupo, numero: F.n, modo: F.modo, serve: F.serve, especies: Object.keys(F.especies || {}), posturas: Object.keys(FORMA_POSTURAS[id] || {}), anexos: (F.anexos || []).map(a => FM_NOMES[a.ger] || a.ger) })); }
 SCN.antesApoios = (SCN.antesApoios || []).filter(f => f.name !== "atualizarFormas").concat([atualizarFormas]);
-export { aplicarForma, removerForma, formaPose, atualizarFormas, ehAnexoDe, listaFormas, FM_NOMES };
+export { formaPostura, aplicarForma, removerForma, formaPose, atualizarFormas, ehAnexoDe, listaFormas, FM_NOMES };
