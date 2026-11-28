@@ -37,6 +37,7 @@ const CR_SINONIMOS = { "jacaré": "jacare", "camaleão": "camaleao", komodo: "va
   "salmão": "salmao", baleiaAzul: "baleia", "escorpião": "escorpiao", "rã": "sapo", ra: "sapo", "dragão": "dragao", "dragão oriental": "dragaoOriental", "dragao-oriental": "dragaoOriental", serpe: "wyvern",
   chimpanze: "macaco", "chimpanzé": "macaco", lagartixa: "lagarto", "caranguejo-gigante": "caranguejo", tarantula: "aranha", "tarântula": "aranha" };
 /* pose: tudo em graus/frações; pernas = { índice: [avança, levanta, dobra] } */
+for (const E of Object.values(CR_ESPECIES_2)) { if (!E.R) E.R = (E.h || 0.5) * 0.3; if (!E.L) E.L = Math.max(E.R * 2.4, E.h || 0); } /* medidas mínimas para o esqueleto genérico */
 Object.assign(CR_ESPECIES, CR_ESPECIES_2); Object.assign(CR_SINONIMOS, CR_SINONIMOS_2); /* planos novos (criaturas-2.js) */
 function crPosePadrao() { return { ondula: 0, fase: 0, ondas: 1, ondulaV: 0, curva: 0, pescoco: 0, cabeca: 0, cabecaGiro: 0, boca: 0, cauda: 0, caudaLado: 0, corpoInclina: 0, rolo: 0, voo: 0, agacha: 0, ereto: 0,
   asas: { abre: 0, bate: 0 }, pernas: {}, tentaculos: { enrola: 0.35, abre: 0.5, fase: 0 }, nadadeiras: 0, pincas: 0 }; }
@@ -230,7 +231,12 @@ function crPartes(o) {
 /* um ponto no mundo: sela (costas), cabeca, boca, cauda, pes, frente, tras */
 /* onde fica a sela em cada plano (fração do comprimento a partir do focinho): no meio do dorso, entre as asas do dragão, atrás da cabeça do peixe, no topo do manto do polvo, nos ombros do macaco */
 const CR_SELA_T = { reptil: 0.36, teropode: 0.34, serpente: 0.22, peixe: 0.32, cetaceo: 0.3, cefalopode: 0.05, artropode: 0.45, anfibio: 0.42, dragao: 0.36, primata: 0.24 };
-function crPontoMundo(o, ponto, g0 = 0) { const S = crEsqueleto(o), dy = crPartes(o).dy || 0, q = S.quadro(0.42), r = S.raio(Math.round(0.42 * S.N));
+function crPontoMundo(o, ponto, g0 = 0) {
+  /* planos novos: pelo desenho (sela = topo do corpo no meio; cabeça/frente = ponta da frente; trás; pés = chão) */
+  { const A = o.animal || {}, E2 = CR_ESPECIES[crEspecie(A.especie) || "lagarto"] || {}; if (CR_PLANOS_2[E2.plano]) { const ps = crPartes(o); let x0 = 1e9, x1 = -1e9, y1 = -1e9, z0 = 1e9, z1 = -1e9;
+    for (const b of ps) { const r = b.esf ? Math.max(...b.r) : b.cil ? Math.max(b.r, b.r1 || 0) : b.h ? Math.max(...b.h) : b.toro ? b.Rm : 0; x0 = Math.min(x0, b.c[0] - r); x1 = Math.max(x1, b.c[0] + r); z0 = Math.min(z0, b.c[2] - r); z1 = Math.max(z1, b.c[2] + r); if (Math.abs(b.c[0]) < (x1 - x0) * 0.35 + 0.01 && Math.abs(b.c[2] - (z0 + z1) / 2) < (z1 - z0) * 0.4 + 0.01) y1 = Math.max(y1, b.c[1] + (b.esf ? b.r[1] : r)); }
+    if (!isFinite(y1)) y1 = Math.max(...ps.map(b => b.c[1])); const cz = (z0 + z1) / 2, loc = ponto === "cabeca" || ponto === "boca" || ponto === "frente" ? [0, y1 * 0.8, z1] : ponto === "cauda" || ponto === "tras" ? [0, y1 * 0.6, z0] : ponto === "pes" ? [0, 0, cz] : [0, y1, cz];
+    const g = (o.giro || 0) * CR_D, c = Math.cos(g), s = Math.sin(g); return [o.x + loc[0] * c + loc[2] * s, g0 + (o.base || 0) + loc[1], o.z - loc[0] * s + loc[2] * c]; } } const S = crEsqueleto(o), dy = crPartes(o).dy || 0, q = S.quadro(0.42), r = S.raio(Math.round(0.42 * S.N));
   let loc = ponto === "cabeca" ? S.sp[1] : ponto === "boca" || ponto === "frente" ? S.sp[0] : ponto === "cauda" || ponto === "tras" ? S.sp[S.N] : ponto === "pes" ? [S.sp[Math.round(S.N / 2)][0], -dy, S.sp[Math.round(S.N / 2)][2]] : (() => { const t = ponto === "sela" ? (CR_SELA_T[S.pl] ?? 0.42) : S.pl === "dragao" ? 0.38 : 0.42, qs = S.quadro(t), rs = S.raio(Math.round(t * S.N)); if (S.pl === "cefalopode") { const E = CR_ESPECIES[crEspecie(o.animal.especie)], R = E.R * (o.animal.escala || 1) * CR_M, q5 = S.quadro(0.5); return crA(S.at(0.5), crMl(q5.up, R * (1.3 + (E.manto || 1.3) * (ponto === "sela" ? 0.85 : 1)))); } return crA(S.at(t), crMl(qs.up, rs * 0.95)); })();
   const g = (o.giro || 0) * CR_D, c = Math.cos(g), s = Math.sin(g), v = [loc[0], loc[1] + dy, loc[2]]; return [o.x + v[0] * c + v[2] * s, g0 + (o.base || 0) + v[1], o.z - v[0] * s + v[2] * c]; }
 function crMedidas(especie, escala = 1) { const E = CR_ESPECIES[crEspecie(especie)] || CR_ESPECIES.lagarto, k = escala * CR_M;
