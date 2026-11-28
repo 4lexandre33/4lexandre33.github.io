@@ -24,6 +24,8 @@ const AV_ESPECIES = {
   papagaio: { h: 0.4, c: 0.25, w: 0.14, env: 0.7, n: 0.06, na: 75, cab: 0.08, bico: 0.045, perna: 0.06, cauda: 0.28, inc: 55, dedos: "zigo", cor: "#3aa04a", voa: 1, bicoCurvo: true },
   flamingo: { h: 1.3, c: 0.45, w: 0.22, env: 1.5, n: 0.65, na: 80, cab: 0.08, bico: 0.12, perna: 0.85, cauda: 0.12, inc: 5, dedos: "palmado", cor: "#f08aa0", voa: 1, pescocoS: 45, bicoCurvo: true },
   pinguim: { h: 0.75, c: 0.38, w: 0.3, env: 0.75, n: 0.05, na: 85, cab: 0.11, bico: 0.07, perna: 0.06, cauda: 0.05, inc: 80, dedos: "palmado", cor: "#22242c", barriga: "#f2f2ee", nadadeira: true, voa: 0 },
+  dodo: { h: 0.7, c: 0.5, w: 0.38, env: 0.4, n: 0.12, na: 60, cab: 0.14, bico: 0.14, perna: 0.2, cauda: 0.06, inc: 15, dedos: "aniso", cor: "#8a8478", voa: 0 },
+  aveDoTerror: { h: 2.2, c: 1.1, w: 0.5, env: 0.8, n: 0.7, na: 70, cab: 0.45, bico: 0.4, perna: 1.0, cauda: 0.4, inc: 20, dedos: "aniso", cor: "#6a5a4a", voa: 0, montaria: true },
   avestruz: { h: 2.4, c: 1.0, w: 0.6, env: 1.8, n: 0.95, na: 80, cab: 0.13, bico: 0.1, perna: 1.1, cauda: 0.3, inc: 10, dedos: "dois", cor: "#2a2624", voa: 0, montaria: true, bicoChato: true },
   beijaflor: { h: 0.1, c: 0.07, w: 0.03, env: 0.12, n: 0.01, na: 60, cab: 0.018, bico: 0.03, perna: 0.01, cauda: 0.03, inc: 20, dedos: "aniso", cor: "#2c9a8c", voa: 1 }
 };

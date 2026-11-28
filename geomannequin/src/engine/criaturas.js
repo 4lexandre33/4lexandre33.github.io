@@ -6,6 +6,7 @@
      anfibio (sapo) · dragao (dragão, wyvern, dragão oriental) · primata (macaco, gorila)
    Todas têm OSSOS (modo "ossos": crânio, vértebras, costelas, cintura, ossos dos membros, raios das asas e nadadeiras)
    e ESCALA livre (0,01× a 100×: um lagarto ×100 vira um lagarto gigante). Coordenadas em R (1 R ≈ 0,114 m); cabeça para +z. */
+import { CR_PLANOS_2, CR_ESPECIES_2, CR_SINONIMOS_2 } from "./criaturas-2.js";
 const CR_M = 1 / 0.114, CR_D = Math.PI / 180;
 /* espécies: plano, L = comprimento (m), R = raio do corpo (m), cor e detalhes do plano */
 const CR_ESPECIES = {
@@ -20,6 +21,7 @@ const CR_ESPECIES = {
   atum: { plano: "peixe", L: 2, R: 0.28, cor: "#4a6080", aquatico: true }, salmao: { plano: "peixe", L: 0.8, R: 0.1, cor: "#c08a78", aquatico: true }, peixePalhaco: { plano: "peixe", L: 0.1, R: 0.025, cor: "#ff8030", aquatico: true, alto: true },
   golfinho: { plano: "cetaceo", L: 2.5, R: 0.25, cor: "#8a98a8", aquatico: true, bico: true }, baleia: { plano: "cetaceo", L: 15, R: 1.6, cor: "#4a5a6a", aquatico: true },
   orca: { plano: "cetaceo", L: 7, R: 0.75, cor: "#202428", aquatico: true, dorsalAlta: true }, foca: { plano: "cetaceo", L: 1.6, R: 0.28, cor: "#7a7a70", aquatico: true, pinipede: true },
+  morsa: { plano: "cetaceo", L: 3, R: 0.55, cor: "#8a6a5a", aquatico: true, pinipede: true, presas: true }, leaoMarinho: { plano: "cetaceo", L: 2.2, R: 0.3, cor: "#5a4a3a", aquatico: true, pinipede: true },
   polvo: { plano: "cefalopode", L: 1, R: 0.12, cor: "#c06050", aquatico: true, bracos: 8 }, lula: { plano: "cefalopode", L: 1.5, R: 0.09, cor: "#d8a0a0", aquatico: true, bracos: 10, manto: 2.2 },
   kraken: { plano: "cefalopode", L: 20, R: 2.4, cor: "#7a3a4a", aquatico: true, bracos: 8 },
   besouro: { plano: "artropode", L: 0.05, R: 0.012, cor: "#2a3a2a", pernas: 6 }, formiga: { plano: "artropode", L: 0.012, R: 0.0018, cor: "#3a2018", pernas: 6, cintura: true },
@@ -35,6 +37,7 @@ const CR_SINONIMOS = { "jacaré": "jacare", "camaleão": "camaleao", komodo: "va
   "salmão": "salmao", baleiaAzul: "baleia", "escorpião": "escorpiao", "rã": "sapo", ra: "sapo", "dragão": "dragao", "dragão oriental": "dragaoOriental", "dragao-oriental": "dragaoOriental", serpe: "wyvern",
   chimpanze: "macaco", "chimpanzé": "macaco", lagartixa: "lagarto", "caranguejo-gigante": "caranguejo", tarantula: "aranha", "tarântula": "aranha" };
 /* pose: tudo em graus/frações; pernas = { índice: [avança, levanta, dobra] } */
+Object.assign(CR_ESPECIES, CR_ESPECIES_2); Object.assign(CR_SINONIMOS, CR_SINONIMOS_2); /* planos novos (criaturas-2.js) */
 function crPosePadrao() { return { ondula: 0, fase: 0, ondas: 1, ondulaV: 0, curva: 0, pescoco: 0, cabeca: 0, cabecaGiro: 0, boca: 0, cauda: 0, caudaLado: 0, corpoInclina: 0, rolo: 0, voo: 0, agacha: 0, ereto: 0,
   asas: { abre: 0, bate: 0 }, pernas: {}, tentaculos: { enrola: 0.35, abre: 0.5, fase: 0 }, nadadeiras: 0, pincas: 0 }; }
 const crA = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], crS = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], crMl = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
@@ -127,6 +130,10 @@ function crEspecie(nome) { const n = String(nome || "").trim(); if (CR_ESPECIES[
 
 /* ===================== partes (para desenhar) ===================== */
 function crPartes(o) {
+  /* planos novos (saltador, inseto voador, molusco, verme, raia, plesio, radial, miriápode, gosma, orbe, planta, cogumelo, mímico, enxame, máquinas) */
+  { const A = o.animal || {}, E2 = Object.assign({}, CR_ESPECIES[crEspecie(A.especie) || "lagarto"], A.p || {}); if (CR_PLANOS_2[E2.plano]) { const P0 = crPosePadrao(), Pp = A.pose || {}, P = Object.assign({}, P0, Pp, { asas: Object.assign({}, P0.asas, Pp.asas || {}) }), k = (A.escala || 1) * CR_M;
+    const out = CR_PLANOS_2[E2.plano](E2, k, P, o) || []; let mn = 1e9; for (const b of out) { const R = b.R || [1, 0, 0, 0, 1, 0, 0, 0, 1]; const e = b.cil ? Math.abs(R[4]) * b.hh + Math.max(b.r, b.r1 || 0) * Math.hypot(R[3], R[5]) : b.esf ? Math.hypot(R[3] * b.r[0], R[4] * b.r[1], R[5] * b.r[2]) : b.toro ? (b.Rm + b.rt) * Math.hypot(R[3], R[5]) + b.rt : b.h ? Math.abs(R[3]) * b.h[0] + Math.abs(R[4]) * b.h[1] + Math.abs(R[5]) * b.h[2] : 0; mn = Math.min(mn, b.c[1] - e); }
+    const flut = /^(orbe|drone|enxame)$/.test(E2.plano) || (E2.aquatico && (P.voo || 0) > 0), dy = (flut ? 0 : -mn + 0.02) + (P.voo || 0) * CR_M; out.forEach(b => { b.c = [b.c[0], b.c[1] + dy, b.c[2]]; }); out.dy = dy; out.pisa = mn; return out; } }
   const S = crEsqueleto(o), { E, k, L, R, P, N, sp, raio, tan, at, quadro, pl } = S, out = [], ossos = !!(o.animal && o.animal.ossos), esc = "escuro", mn = [], ob = Math.max(0.02, R * 0.08);
   const corpoSeg = (i0, i1, fat = 1, achata = 1, lat0 = 1) => { for (let i = i0; i < i1; i++) { const a = sp[i], b = sp[i + 1], r = (raio(i) + raio(i + 1)) / 2 * fat, Ls = Math.hypot(...crS(b, a)), q = quadro(i / N);
       out.push(crElip(crMl(crA(a, b), 0.5), [r * achata, Ls * 0.62 + r * 0.25, r * (lat0 || 1)], crS(b, a), q.up)); } };
@@ -169,6 +176,7 @@ function crPartes(o) {
       const cab = pl === "primata" ? crA(sp[2], crMl(up, rc * 0.5)) : sp[1];
       if (!aq) out.push(crElip(cab, pl === "anfibio" ? [rc * 0.55, rc * 0.9, rc * 1.25] : [rc * 0.78, rc * 1.15, rc * 0.92], fw, up));
       if (aq && E.bico) out.push(crTubo(sp[0], crA(sp[0], crMl(fw, foc)), raio(0) * 0.45, raio(0) * 0.3));
+      if (E.presas) for (const sx of [1, -1]) { const b0 = crA(crA(sp[0], crMl(lat, sx * raio(0) * 0.3)), crMl(up, -raio(0) * 0.3)); out.push(crTubo(b0, crA(b0, crA(crMl(up, -raio(0) * 1.6), crMl(fw, raio(0) * 0.3))), raio(0) * 0.09, raio(0) * 0.03, { cor: "claro" })); } /* morsa */
       if (!aq && foc > 0.01) { const pf = crA(cab, crMl(fw, rc + foc)); out.push(crTubo(crA(cab, crMl(fw, rc * 0.5)), pf, rc * 0.62, rc * 0.4)); const bo = Math.max(0, Math.min(1, P.boca || 0)) * 32 * CR_D, dmand = crN(crA(crMl(fw, Math.cos(bo)), crMl(up, -Math.sin(bo))));
         out.push(crTubo(crA(cab, crMl(up, -rc * 0.35)), crA(crA(cab, crMl(up, -rc * 0.35)), crMl(dmand, rc + foc * 0.95)), rc * 0.45, rc * 0.3));
         if (bo > 0.05 && (pl === "teropode" || pl === "dragao" || E.focinho)) for (let j = 0; j < 4; j++) out.push(crTubo(crA(pf, crMl(fw, -foc * (0.2 + j * 0.2))), crA(crA(pf, crMl(fw, -foc * (0.2 + j * 0.2))), crMl(up, -rc * 0.18)), rc * 0.05, 0.005, { cor: "#f4f0e0" })); }
@@ -226,6 +234,7 @@ function crPontoMundo(o, ponto, g0 = 0) { const S = crEsqueleto(o), dy = crParte
   let loc = ponto === "cabeca" ? S.sp[1] : ponto === "boca" || ponto === "frente" ? S.sp[0] : ponto === "cauda" || ponto === "tras" ? S.sp[S.N] : ponto === "pes" ? [S.sp[Math.round(S.N / 2)][0], -dy, S.sp[Math.round(S.N / 2)][2]] : (() => { const t = ponto === "sela" ? (CR_SELA_T[S.pl] ?? 0.42) : S.pl === "dragao" ? 0.38 : 0.42, qs = S.quadro(t), rs = S.raio(Math.round(t * S.N)); if (S.pl === "cefalopode") { const E = CR_ESPECIES[crEspecie(o.animal.especie)], R = E.R * (o.animal.escala || 1) * CR_M, q5 = S.quadro(0.5); return crA(S.at(0.5), crMl(q5.up, R * (1.3 + (E.manto || 1.3) * (ponto === "sela" ? 0.85 : 1)))); } return crA(S.at(t), crMl(qs.up, rs * 0.95)); })();
   const g = (o.giro || 0) * CR_D, c = Math.cos(g), s = Math.sin(g), v = [loc[0], loc[1] + dy, loc[2]]; return [o.x + v[0] * c + v[2] * s, g0 + (o.base || 0) + v[1], o.z - v[0] * s + v[2] * c]; }
 function crMedidas(especie, escala = 1) { const E = CR_ESPECIES[crEspecie(especie)] || CR_ESPECIES.lagarto, k = escala * CR_M;
+  if (CR_PLANOS_2[E.plano]) { const R = E.R || 0.3; return { larg: Math.max(R * 2.6, E.larg || 0, (E.pernas ? R * 5.4 : 0)) * k, prof: Math.max(E.L || R * 2.6, R * 2) * k, alt: Math.max(E.h || R * 2, (E.flutua || 0) + R * 2) * k }; }
   const alt = E.plano === "teropode" || E.plano === "primata" ? (E.h || 1) * 1.3 : E.plano === "cefalopode" ? E.R * 4 : E.plano === "artropode" ? E.R * 3 : E.R * (E.plano === "dragao" ? 4 : 2.4);
   return { larg: Math.max(E.R * 3, (E.env || 0) * 0.35, E.plano === "artropode" ? E.R * 8 : 0) * k, prof: E.L * k, alt: alt * k }; }
 export { crAsaQuadrupede, CR_ESPECIES, CR_SINONIMOS, crEspecie, crPosePadrao, crEsqueleto, crPartes, crPontoMundo, crMedidas };

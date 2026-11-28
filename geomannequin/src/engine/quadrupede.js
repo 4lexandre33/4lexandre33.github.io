@@ -40,6 +40,19 @@ const QD_ESPECIES = {
   pegaso: { raboAng: -78, h: 1.6, c: 1.65, w: 0.58, n: 0.8, na: 52, cab: 0.6, foc: 0.25, ore: 0.15, rabo: 0.75, perna: 0.11, cor: "#eeeae4", montaria: true, pe: "casco", asas: 5.5 },
   unicornio: { raboAng: -78, h: 1.55, c: 1.6, w: 0.56, n: 0.8, na: 54, cab: 0.58, foc: 0.24, ore: 0.15, rabo: 0.75, perna: 0.1, cor: "#f4f0f8", montaria: true, pe: "casco", corno: 0.5 },
   grifo: { raboAng: -30, h: 1.15, c: 1.6, w: 0.52, n: 0.45, na: 40, cab: 0.4, foc: 0.12, ore: 0.08, rabo: 0.85, perna: 0.1, cor: "#b08a52", pe: "pata", montaria: true, asas: 6.5, juba: 0.3 },
+  /* novos (manequins de quadrúpede): saurópode, roedores, toupeira, muitas patas, várias cabeças */
+  sauropode: { raboAng: -55, h: 4.2, c: 6.5, w: 2.2, n: 7.5, na: 40, cab: 0.7, foc: 0.25, ore: 0.05, rabo: 9, perna: 0.45, cor: "#7a8a6a", pe: "coluna", montaria: true },
+  rato: { raboAng: 10, h: 0.07, c: 0.12, w: 0.05, n: 0.02, na: 25, cab: 0.04, foc: 0.02, ore: 0.02, rabo: 0.16, perna: 0.008, cor: "#8a8078", pe: "pata" },
+  coelho: { raboAng: 60, h: 0.24, c: 0.3, w: 0.14, n: 0.05, na: 35, cab: 0.09, foc: 0.03, ore: 0.13, rabo: 0.05, perna: 0.018, cor: "#d8d0c4", pe: "pata" },
+  esquilo: { raboAng: 75, h: 0.12, c: 0.2, w: 0.07, n: 0.03, na: 40, cab: 0.05, foc: 0.02, ore: 0.025, rabo: 0.22, perna: 0.012, cor: "#a8643a", pe: "pata" },
+  hamster: { raboAng: 0, h: 0.06, c: 0.12, w: 0.07, n: 0.01, na: 20, cab: 0.05, foc: 0.015, ore: 0.015, rabo: 0.01, perna: 0.008, cor: "#e0b070", pe: "pata" },
+  capivara: { raboAng: 0, h: 0.55, c: 1.0, w: 0.4, n: 0.15, na: 20, cab: 0.28, foc: 0.12, ore: 0.04, rabo: 0.02, perna: 0.05, cor: "#8a6a4a", pe: "pata" },
+  toupeira: { raboAng: 10, h: 0.06, c: 0.15, w: 0.07, n: 0.01, na: 0, cab: 0.04, foc: 0.025, ore: 0.005, rabo: 0.03, perna: 0.015, cor: "#3a3036", pe: "plantigrado" },
+  oitoPatas: { raboAng: -78, h: 1.7, c: 2.2, w: 0.6, n: 0.8, na: 52, cab: 0.62, foc: 0.25, ore: 0.15, rabo: 0.8, perna: 0.11, cor: "#9a9a9e", montaria: true, pe: "casco", pares: 4 },
+  feraSeisPatas: { raboAng: -20, h: 1.4, c: 2.6, w: 0.75, n: 0.5, na: 30, cab: 0.5, foc: 0.2, ore: 0.08, rabo: 1, perna: 0.13, cor: "#6a7a5a", pe: "pata", pares: 3, montaria: true },
+  caoTresCabecas: { raboAng: -20, h: 1.3, c: 1.6, w: 0.55, n: 0.45, na: 45, cab: 0.45, foc: 0.2, ore: 0.13, rabo: 0.7, perna: 0.1, cor: "#2a2628", pe: "pata", cabecas: 3, montaria: true },
+  quimera: { raboAng: -40, h: 1.2, c: 1.7, w: 0.55, n: 0.4, na: 35, cab: 0.45, foc: 0.16, ore: 0.08, rabo: 1.2, perna: 0.1, juba: 0.4, cor: "#b08a52", pe: "pata", cabecas: 2, chifre: 0.25 },
+  hidra: { raboAng: -50, h: 1.8, c: 3.2, w: 1.2, n: 2.6, na: 45, cab: 0.55, foc: 0.3, ore: 0.03, rabo: 3, perna: 0.22, cor: "#3a6a4a", pe: "plantigrado", cabecas: 5 },
   rinoceronte: { raboAng: -80, h: 1.7, c: 2.6, w: 1.1, n: 0.4, na: 10, cab: 0.75, foc: 0.25, ore: 0.12, rabo: 0.5, perna: 0.22, cor: "#8a8784", pe: "coluna", corno: 0.5, montaria: true }
 };
 /* AVES entram na mesma lista (classe "ave": desenho e pontos vêm de ave.js) */
@@ -49,7 +62,7 @@ for (const [k, e] of Object.entries(CR_ESPECIES)) QD_ESPECIES[k] = Object.assign
 /* tipo de pé de cada espécie (o resto é casco) */
 const QD_PE = { cavalo: "casco", ponei: "casco", burro: "casco", camelo: "almofada", dromedario: "almofada", bode: "fendido", ovelha: "fendido", boi: "fendido", cervo: "fendido", cachorro: "pata", cachorroPequeno: "pata", lobo: "pata", gato: "pata" };
 const qdPe = E => E.pe || "casco";
-const QD_SINONIMOS = { ...AV_SINONIMOS, ...CR_SINONIMOS, "leão": "leao", leoa: "leao", "ursa": "urso", "javali": "porco", rino: "rinoceronte", "rinoceronte": "rinoceronte", onca: "tigre", "onça": "tigre", pantera: "tigre", "pônei": "ponei", pony: "ponei", jumento: "burro", mula: "burro", asno: "burro", "dromedário": "dromedario", cabra: "bode", carneiro: "ovelha", vaca: "boi", touro: "boi", "cão": "cachorro", cao: "cachorro", cachorrinho: "cachorroPequeno", "cachorro pequeno": "cachorroPequeno", gatinho: "gato", veado: "cervo", alce: "cervo", rena: "cervo", camela: "camelo" };
+const QD_SINONIMOS = { ...AV_SINONIMOS, ...CR_SINONIMOS, brontossauro: "sauropode", diplodoco: "sauropode", "saurópode": "sauropode", ratazana: "rato", camundongo: "rato", lebre: "coelho", "cérbero": "caoTresCabecas", cerbero: "caoTresCabecas", "cao-de-tres-cabecas": "caoTresCabecas", "cavalo-de-oito-patas": "oitoPatas", "oito-patas": "oitoPatas", "hexapode": "feraSeisPatas", "hexápode": "feraSeisPatas", "hidra-de-lerna": "hidra", "capivara": "capivara", "leão": "leao", leoa: "leao", "ursa": "urso", "javali": "porco", rino: "rinoceronte", "rinoceronte": "rinoceronte", onca: "tigre", "onça": "tigre", pantera: "tigre", "pônei": "ponei", pony: "ponei", jumento: "burro", mula: "burro", asno: "burro", "dromedário": "dromedario", cabra: "bode", carneiro: "ovelha", vaca: "boi", touro: "boi", "cão": "cachorro", cao: "cachorro", cachorrinho: "cachorroPequeno", "cachorro pequeno": "cachorroPequeno", gatinho: "gato", veado: "cervo", alce: "cervo", rena: "cervo", camela: "camelo" };
 function qdEspecie(nome) { const n = String(nome || "cavalo").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); return QD_ESPECIES[n] ? n : QD_SINONIMOS[n] || QD_SINONIMOS[String(nome || "").toLowerCase()] || (Object.keys(QD_ESPECIES).find(k => k.toLowerCase() === n) || null); }
 /* pose padrão (graus): pernas [ombro/quadril, joelho, boleto] (+ = para a frente), pescoço/cabeça (+ = para cima), rabo, corpo */
 function qdPosePadrao() { return { pescoco: 0, cabeca: 0, cabecaGiro: 0, rabo: 0, raboLado: 0, rolo: 0, voo: 0, corpoInclina: 0, corpoAltura: 0, pernas: { de: [0, 0, 0], dd: [0, 0, 0], te: [0, 0, 0], td: [0, 0, 0] }, asaAbre: 0, asaBate: 0, deitado: 0, sentado: 0, coluna: 0, pescocoCurva: 0, raboCurva: 0, boca: 0 }; }
@@ -128,6 +141,7 @@ function qdPartes(o) {
     const semCab = !!(o.animal && o.animal.semCabeca); /* centauro, esfinge: o pescoço e a cabeça são do manequim humano */
     if (E.juba && !semCab) out.push({ esf: true, c: qdAdd(nTopo, qdMul(qdAdd(nBase, qdMul(nTopo, -1)), 0.35)), r: [E.juba * k * 0.75, E.juba * k * 0.85, E.juba * k * 0.7], facetas: 9, semente: 7 });
     /* pescoço em 2 segmentos */
+    const iCab = out.length;
     if (!semCab) {
     const nr0 = Math.max(r * 0.42, E.perna * k * 1.4), nr1 = Math.max(r * 0.3, E.perna * k);
     out.push(qdTubo(nBase, nMeio, nr0, (nr0 + nr1) / 2), qdTubo(nMeio, nTopo, (nr0 + nr1) / 2, nr1));
@@ -143,16 +157,24 @@ function qdPartes(o) {
     if (E.corno) { const b = qdAdd(cFim, qdMul(sobe, cw * 0.3)); out.push(qdTubo(b, qdAdd(b, qdAdd(qdMul(sobe, E.corno * k * 0.8), qdMul(cDir, E.corno * k * 0.3))), cw * 0.16, 0.02, { cor: esc })); }
     if (E.tromba) { const a = cFim, b = qdAdd(a, [0, -E.tromba * k * 0.85, E.tromba * k * 0.25]); out.push(qdTubo(a, b, cw * 0.18, cw * 0.1)); }
     }
+    /* várias cabeças (cão de 3 cabeças, quimera, hidra): o pescoço e a cabeça repetidos, girados em volta da base do pescoço */
+    if ((E.cabecas || 1) > 1 && !semCab) { const cab = out.slice(iCab), n = E.cabecas, Ry = a => { const c = Math.cos(a), s = Math.sin(a); return [c, 0, s, 0, 1, 0, -s, 0, c]; }, mm = (A, B) => [0, 1, 2].flatMap(i => [0, 1, 2].map(j => A[i * 3] * B[j] + A[i * 3 + 1] * B[3 + j] + A[i * 3 + 2] * B[6 + j]));
+      const abre = n > 3 ? 22 : 30; for (let h = 1; h < n; h++) { const lado = (h % 2 ? 1 : -1) * Math.ceil(h / 2), a = lado * abre * QD, R = Ry(a), piv = nBase;
+        cab.forEach(b => { const v = qdRot([b.c[0] - piv[0], b.c[1] - piv[1], b.c[2] - piv[2]], "y", a); out.push(Object.assign({}, b, { c: qdAdd(piv, [v[0], v[1] - Math.abs(lado) * r * 0.08, v[2]]), R: mm(R, b.R || [1, 0, 0, 0, 1, 0, 0, 0, 1]) })); }); } }
     /* rabo em cadeia */
     for (let i = 0; i < 5; i++) out.push(qdTubo(S.cauda[i], S.cauda[i + 1], Math.max(0.1, E.perna * k * 0.5) * (1 - i * 0.12), Math.max(0.06, E.perna * k * 0.5) * (1 - (i + 1) * 0.12)));
     /* pernas: frente = antebraço, carpo, canela, boleto, quartela + pé; trás = coxa (soldra), tíbia (jarrete), canela, boleto, quartela + pé */
-    for (const [kk, pts] of Object.entries(pernas)) { const [q, j1, j2, j3] = pts, tras = kk[0] === "t", b = boletos[kk];
+    const iPer = {};
+    for (const [kk, pts] of Object.entries(pernas)) { const [q, j1, j2, j3] = pts, tras = kk[0] === "t", b = boletos[kk]; iPer[kk] = out.length;
       out.push(qdCaixaEntre(q, j1, pw * 1.35, pw * 1.6), qdCaixaEntre(j1, j2, pw, pw * 1.05));
       out.push({ esf: true, c: j1, r: [pw * 0.6, pw * 0.6, pw * 0.65] });
       if (tras) out.push(qdCaixaEntre(j2, b, pw * 0.8, pw * 0.85), { esf: true, c: j2, r: [pw * 0.5, pw * 0.55, pw * 0.7] }, qdCaixaEntre(b, j3, pw * 0.7, pw * 0.75));
       else out.push(qdCaixaEntre(j2, j3, pw * 0.75, pw * 0.8));
       out.push({ esf: true, c: tras ? b : j2, r: [pw * 0.5, pw * 0.5, pw * 0.55] });
-      out.push(...qdPeDesenho(S.pe, j3, pw, esc)); mn.push(j3[1]); }
+      out.push(...qdPeDesenho(S.pe, j3, pw, esc)); mn.push(j3[1]); iPer[kk + "_fim"] = out.length; }
+    /* muitas patas (cavalo de 8 patas, fera de 6): pares do meio = cópias das pernas da frente, recuadas ao longo do corpo (passo alternado) */
+    if ((E.pares || 2) > 2) { const np = E.pares - 2, fr = ["de", "dd"].map(kk => out.slice(iPer[kk], iPer[kk + "_fim"])), zf = (anat.de.cernelha || [0, 0, c * 0.3])[2], zt = (anat.te.ilio || [0, 0, -c * 0.3])[2];
+      for (let j = 1; j <= np; j++) { const dz = (zf - zt) * j / (np + 1), fase = j % 2 ? 1 : 0; fr[fase].concat(fr[1 - fase].map(b => Object.assign({}, b, { c: [b.c[0], b.c[1], b.c[2]] }))).slice(0, fr[0].length + fr[1].length).forEach(b => out.push(Object.assign({}, b, { c: [b.c[0], b.c[1], b.c[2] - dz] }))); } }
     /* sela (montaria, com alguém em cima ou "com sela") */
     if (o.animal && (o.animal.sela || o.animal.cavaleiro)) { const s = S.sela; out.push({ c: s, h: [r * 0.75, r * 0.12, r * 0.55], cor: esc }); }
   } else {
