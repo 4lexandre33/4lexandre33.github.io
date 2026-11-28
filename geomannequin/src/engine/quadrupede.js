@@ -17,6 +17,7 @@ const QD_KT = 1 / (0.42 * Math.cos(14 * Math.PI / 180) + 0.38 * Math.cos(24 * Ma
 /* espécies: medidas em metros — cernelha (altura), corpo (comprimento), largura, pescoço, ângulo do pescoço, cabeça, focinho,
    orelha, rabo, perna (espessura), corcova (0/1/2), chifre, tromba */
 const QD_ESPECIES = {
+  mulaSemCabeca: { raboAng: -78, h: 1.5, c: 1.55, w: 0.55, n: 0.8, na: 52, cab: 0.6, foc: 0.25, ore: 0.15, rabo: 0.75, perna: 0.11, cor: "#4a3428", pe: "casco", semCabeca: true, fogo: true },
   cavalo: { raboAng: -78, h: 1.6, c: 1.65, w: 0.58, n: 0.8, na: 52, cab: 0.6, foc: 0.25, ore: 0.15, rabo: 0.75, perna: 0.11, cor: "#8b5a3c", montaria: true, pe: "casco" },
   ponei: { raboAng: -75, h: 1.15, c: 1.15, w: 0.46, n: 0.55, na: 50, cab: 0.45, foc: 0.18, ore: 0.12, rabo: 0.55, perna: 0.09, cor: "#a77b52", montaria: true, pe: "casco" },
   burro: { raboAng: -72, h: 1.2, c: 1.15, w: 0.44, n: 0.5, na: 42, cab: 0.5, foc: 0.18, ore: 0.3, rabo: 0.5, perna: 0.08, cor: "#8d8580", montaria: true, pe: "casco" },
@@ -138,11 +139,14 @@ function qdPartes(o) {
       out.push(qdCaixaEntre(qdAdd(f.cernelha, [sx * r * 0.25, -r * 0.1, 0]), f.pontaOmbro, r * 0.5, r * 0.3));
       out.push({ esf: true, c: qdMul(qdAdd(t.ilio, pernas[sx > 0 ? "te" : "td"][1]), 0.5), r: [r * 0.42, r * 0.62, r * 0.48] }); }
     if (E.corcova) { const n = E.corcova; for (let i = 0; i < n; i++) { const z = n === 1 ? 0 : (i === 0 ? c * 0.15 : -c * 0.18); out.push({ esf: true, c: corpo([0, yb + r * 0.95, z]), r: [r * 0.6, r * 0.75, r * 0.7] }); } }
-    const semCab = !!(o.animal && o.animal.semCabeca); /* centauro, esfinge: o pescoço e a cabeça são do manequim humano */
+    const semCab = !!(o.animal && o.animal.semCabeca) || !!E.semCabeca; /* centauro, esfinge: o pescoço e a cabeça são do manequim humano */
     if (E.juba && !semCab) out.push({ esf: true, c: qdAdd(nTopo, qdMul(qdAdd(nBase, qdMul(nTopo, -1)), 0.35)), r: [E.juba * k * 0.75, E.juba * k * 0.85, E.juba * k * 0.7], facetas: 9, semente: 7 });
     /* pescoço em 2 segmentos */
     const iCab = out.length;
-    if (semCab && o.animal.manterPescoco) { const nr0 = Math.max(r * 0.42, E.perna * k * 1.4), nr1 = Math.max(r * 0.3, E.perna * k); out.push(qdTubo(nBase, nMeio, nr0, (nr0 + nr1) / 2), qdTubo(nMeio, nTopo, (nr0 + nr1) / 2, nr1)); }
+    /* mula-sem-cabeça: o pescoço termina num toco que solta fogo */
+    if (E.fogo && E.semCabeca) { const nr0 = Math.max(r * 0.42, E.perna * k * 1.4), nr1 = Math.max(r * 0.3, E.perna * k); out.push(qdTubo(nBase, nMeio, nr0, (nr0 + nr1) / 2), qdTubo(nMeio, nTopo, (nr0 + nr1) / 2, nr1));
+      for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2, b = qdAdd(nTopo, [Math.cos(a) * nr1 * 0.6, 0, Math.sin(a) * nr1 * 0.6]), t = qdAdd(b, [Math.cos(a) * nr1 * 0.5, (1.2 + (i % 3) * 0.6) * nr1 * 2, Math.sin(a) * nr1 * 0.5 + nr1]); out.push(Object.assign(qdTubo(b, t, nr1 * 0.4, 0.01), i % 2 ? { cor: "claro" } : {})); } }
+    if (semCab && o.animal && o.animal.manterPescoco) { const nr0 = Math.max(r * 0.42, E.perna * k * 1.4), nr1 = Math.max(r * 0.3, E.perna * k); out.push(qdTubo(nBase, nMeio, nr0, (nr0 + nr1) / 2), qdTubo(nMeio, nTopo, (nr0 + nr1) / 2, nr1)); }
     if (!semCab) {
     const nr0 = Math.max(r * 0.42, E.perna * k * 1.4), nr1 = Math.max(r * 0.3, E.perna * k);
     out.push(qdTubo(nBase, nMeio, nr0, (nr0 + nr1) / 2), qdTubo(nMeio, nTopo, (nr0 + nr1) / 2, nr1));

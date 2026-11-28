@@ -139,6 +139,9 @@ function sceneList(exp,exportarReferencias=!!exp){
     }
   });
   /* cabeças extras (ettin, três rostos): cópias só da cabeça, ao lado da cabeça de verdade (não entram na colisão nem na escolha) */
+  /* cabeça solta (nukekubi): a cabeça de verdade voa acima do corpo, puxando um fio de pescoço */
+  SCN.list.forEach((it,i)=>{const ff=formaFlags(it.params);if(!ff||!ff.cabecaSolta||it.oculto)return;const p0=lst[i].p,g=(p0.wRot||0)*Math.PI/180,k=Math.max(0.02,p0.tamanho||1),fw=[Math.sin(g),Math.cos(g)],alt=(it.formaPose&&it.formaPose.semCabeca&&it.formaPose.semCabeca.alto)||4;
+    lst.push({p:Object.assign({},p0,{_so:"cabeca",_id:it.id+"#solta",_nome:it.name,_ativo:false,fmCabeca:1,fmPost:undefined,wx:(p0.wx||0)+fw[0]*1.2*k,wz:(p0.wz||0)+fw[1]*1.2*k,bodyLift:(p0.bodyLift||0)+alt,headRoll:(p0.headRoll||0)+12}),pal:lst[i].pal,gy:lst[i].gy});});
   SCN.list.forEach((it,i)=>{const n=formaFlags(it.params)?.cabecas||1;if(n<2||it.oculto)return;const p0=lst[i].p,g=(p0.wRot||0)*Math.PI/180,k=Math.max(0.02,p0.tamanho||1),d=1.35*k,ex=[Math.cos(g),-Math.sin(g)];
     const lados=n===2?[-1]:n===3?[-1,1]:[-1,1,-2,2];lados.forEach((s,j)=>lst.push({p:Object.assign({},p0,{_so:"cabeca",_id:it.id+"#cab"+j,_nome:it.name,_ativo:false,wx:(p0.wx||0)+ex[0]*s*d,wz:(p0.wz||0)+ex[1]*s*d,headYaw:(p0.headYaw||0)+s*16,headRoll:(p0.headRoll||0)-s*10,bodyLift:(p0.bodyLift||0)-0.35}),pal:lst[i].pal,gy:lst[i].gy}));});
   lst.objetos=SCN.objetos.map(o=>{

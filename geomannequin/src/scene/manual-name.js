@@ -1417,9 +1417,9 @@ ${EXEMPLO_FILME}
     ação › família" (cada variante é um item), as poses pelas famílias e as cenas em Pré-configurações › Mangá de ação.
   MCP: catalogo_poses (tipo objeto, lugar, pose, preset; a linha já vem com modelo/variante) · locais_prontos (os 198 lugares, com
     variantes) · linha_no_palco com qualquer linha acima.
-66. OS 86 MANEQUINS (FORMAS DE CORPO E CRIATURAS)
+66. OS 122 MANEQUINS (FORMAS DE CORPO, PARTES COMBINÁVEIS E CRIATURAS)
   IDEIA: um manequim é um PLANO CORPORAL; muitos seres usam o mesmo e só mudam escala e detalhes (o de cachorro serve para
-    cavalo; o humano serve para gigante). Lista completa com as espécies: Catálogo, tipo "Manequins (corpos)" (86 grupos, 249
+    cavalo; o humano serve para gigante). Lista completa com as espécies: Catálogo, tipo "Manequins (corpos)" (122 grupos, 334
     espécies), ou a ferramenta manequins do MCP.
   FORMAS (partem do manequim HUMANO: a pessoa continua com todas as poses, expressões, falas e animações; só muda a parte necessária):
     no elenco "Kai sereia" (ou "Kai forma sereia"); no quadro "Kai forma centauro", "Kai vira naga", "Kai sem-forma".
@@ -1438,6 +1438,34 @@ ${EXEMPLO_FILME}
       bracosTentaculo, mutante · cila, bruxaDoMar (pernas de tentáculo) · semBracos, estatua · cabecaGigante, cabecaMinuscula ·
       lencol (fantasma de lençol) · banshee, ceifador (manto com capuz) · esqueleto, lich · mumia · anubis, homemPeixe,
       homemRaposa, homemLobo (cabeça de bicho) · ciclope (olho único).
+    · HÍBRIDOS, FOLCLORE E O RESTO (87 a 122): sirena, alkonost (corpo de ave) · homemEscorpiao · ictiocentauro (frente de cavalo
+      e cauda de peixe) · centauroAlado · lamassu, esfingeAlada · mapinguari · kappa, homemTartaruga · elementalAr, elementalGelo,
+      elementalLava, elementalSombra, elementalRaio, elementalPlanta · serafim (6 asas) · xenomorfo · ciborgue · jack (abóbora),
+      caveiraFogo, cabecaTV · cavaleiroSemCabeca, dullahan (a cabeça na mão) · nukekubi (a cabeça voa sozinha) · argos (muitos
+      olhos) · medusa, gorgonaNaga · nekomimi, usagimimi, inumimi, kitsunemimi (orelhas e cauda de bicho) · homemLouvaDeus,
+      foiceHumana · homemCaranguejo · garrasLongas, maosGigantes · oitoBracos · bracosMecanicos · saci (uma perna, gorro e
+      cachimbo) · curupira (pés virados, cabelo de fogo) · pernaDePau · roboRodas, humanoRodas · genioNuvem, macacoNuvem ·
+      homemInseto, rainhaFormiga (seis patas) · sumo, fisiculturista, bebe, crianca, idoso · bonecoArticulado, marionete,
+      roboDesenho, astronauta, espantalho, homemInvisivel · bonecoNeve · corpoCristal, corpoMetal, corpoPedra · 12 mascotes
+      (mascoteUrso, mascoteCoelho, mascotePorco, mascoteRato, mascoteRaposa, mascoteGato, mascoteCachorro, mascoteTigre, mascotePato,
+      mascoteSapo, mascoteTubarao, mascoteCavalo) · horus, garuda, tot, sobek, ganesha, homemMosca, cthulhu, homemTubarao.
+      Animais do folclore: "Rex animal mulaSemCabeca" e "Boi animal boitata".
+  PARTES COMBINÁVEIS (qualquer forma, ou o humano, ganha ou perde partes; cada parte ocupa um LUGAR e a nova troca a velha):
+    "Kai acrescenta asas membrana", "Kai acrescenta cauda raposa", "Kai acrescenta cabeca touro", "Kai acrescenta chifres carneiro",
+    "Kai acrescenta bracos-extras 6", "Kai acrescenta bracos foice", "Kai acrescenta pernas uma", "Kai acrescenta baixo tentaculos",
+    "Kai tira cauda" (ou "tira-parte cauda"). Junto com a forma: "Kai lobisomem" + "Kai acrescenta asas membrana" = lobisomem alado;
+    "Kai sereia" + "Kai acrescenta asas penas" = sereia alada. Partes e estilos:
+    asas (penas, membrana, inseto) · asas-seis · cauda (lagarto, demonio, macaco, raposa, gato, lobo, kaiju, escorpiao) ·
+    cabeca (lobo, chacal, raposa, gato, touro, lagarto, corvo, morcego, peixe, urso, coelho, porco, rato, cachorro, tigre, cavalo,
+      elefante, crocodilo, falcao, ibis, tubarao, sapo, mosca, polvo, pato, abobora, caveira, tv, saco, capacete, neve, xeno, boneco,
+      robo) · sem-cabeca · chifres (chifres, carneiro, fauno) · orelhas (gato, lobo, raposa, coelho, urso, rato, elfo, goblin) ·
+    presas · olho-unico · aureola · olhos · cabelo-serpentes · chapeu (gorro, palha, bruxa, fogo) · boca-barriga · casco · cristais ·
+    tubos-costas · galhos · armadura (metal, pedra) · manto · ossos · faixas · nadadeiras · corcova · boneco (articulado, marionete,
+    robo, astronauta, espantalho, invisivel, ciborgue, neve) · bracos-extras (4, 6, 8) · bracos (articulado, tentaculo, asa, toco,
+    foice, pinca, canhao) · maos (garras, gigantes) · bracos-mecanicos · pernas (bicho, casco, ave, uma, curupira, pau, rodas, nuvem,
+    inseto) · baixo (sereia, naga, fantasma, tentaculos, aranha, escorpiao, ave, fogo, agua, pedra, ar, gelo, lava, sombra, raio,
+    planta, cavalo, boi, leao, lencol). Números depois da parte vão para a pose dela: "Kai acrescenta asas membrana abre 1 bate 40".
+    Trocar de forma mantém as partes acrescentadas; "Kai sem-forma" tira tudo.
     POSTURA BASE: cada forma já vem com o corpo certo e ela vale POR CIMA de qualquer pose ou animação — zumbi com os braços à
       frente, troll e gorila curvados com braços até o joelho, goblin de joelhos dobrados, corcunda, rastejante de quatro. A cabeça
       também muda de tamanho (grey, chibi, gnomo; cabeça gigante 2,2×, minúscula 0,5×). "Kai sem-forma" desfaz tudo.
@@ -1456,7 +1484,8 @@ ${EXEMPLO_FILME}
     pata-levantada · esfinge: sentada, deitada, em-pe · aracne: patas-andando, patas-paradas · alado: asas-abertas, asas-fechadas,
     asas-erguidas, batendo-asas · cauda: erguida, baixa, enrolada, de-lado · bracos4/bracos6: bracos-abertos, bracos-juntos ·
     elemental: alto, baixo · digitigrado: agachado · doisCotovelos: bracos-dobrados, bracos-esticados · bracosTentaculo: enrolados,
-    soltos · cila: tentaculos-abertos, tentaculos-juntos, erguida · lencol e encapuzado: flutuando, alto · harpia:
+    soltos · cila: tentaculos-abertos, tentaculos-juntos, erguida · lencol e encapuzado: flutuando, alto · sirena: asas-abertas, asas-fechadas · serafim: asas-abertas, asas-cobrindo · nuvem e
+    elemental2: alto, baixo · saci: pulando · homemEscorpiao: ferrao-erguido · harpia:
     asas-abertas, asas-erguidas, asas-fechadas (os braços-asas abrem) · pernasAve: agachado. As outras (corcunda, esqueleto,
     mumia, ciclope, cabecaAnimal…) não têm postura pronta: use a pose do corpo ("Kai pose …") e a do anexo. Altura livre acima do chão: "Kai forma-altura 4" (R).
   POSE DE UM ANEXO (números): "Kai cauda curva 40 balanca 20", "Kai asas abre 0.3 bate 30", "Kai anexo corpo dobra 0",

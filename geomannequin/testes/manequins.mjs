@@ -10,8 +10,8 @@ const w = createWorld(), comp = t => w.compilarName(t, { semCache: true, salvar:
 const pessoa = (r, n) => r.quadros[0].estado.list.find(x => x.name === n);
 const anexos = (r, n) => { w.loadScene(JSON.parse(JSON.stringify(r.quadros[0].estado))); w.atualizarFormas(); const p = w.SCN.list.find(x => x.name === n); return w.SCN.objetos.filter(o => o.anexo && p && o.anexo.dono === p.id); };
 
-/* ---------- a lista dos 86 ---------- */
-ok(w.MANEQUINS.length === 86 && w.MANEQUINS.every((m, i) => m.n === i + 1), "86 manequins numerados");
+/* ---------- a lista dos 122 ---------- */
+ok(w.MANEQUINS.length === 122 && w.MANEQUINS.every((m, i) => m.n === i + 1), "122 manequins numerados");
 ok(!w.mqConferir().length, "toda espécie da lista existe " + w.mqConferir().slice(0, 5).join(", "));
 { const n = w.MANEQUINS.reduce((s, m) => s + m.especies.length, 0); ok(n >= 200, "espécies: " + n); }
 
@@ -79,10 +79,22 @@ const animEsp = w.MANEQUINS.filter(m => m.tipo === "animal").flatMap(m => m.espe
   const topo = Math.max(...A[0].partesAnexo.map(b => b.c[1])); ok(A.length && topo > 4, "esfinge: o pescoço do leão sobe até a cabeça (" + topo.toFixed(1) + " R)"); void cab; void g; }
 { const novos = ["pescocoLongo", "bracosLongos", "doisCotovelos", "pernasLongas", "homemPassaro", "harpia", "corcunda", "rastejante", "bracosTentaculo", "cila", "semBracos", "cabecaGigante", "lencol", "banshee", "esqueleto", "mumia", "anubis", "ciclope"]; const ruins = novos.filter(e => !w.mqFormaDe(e)); ok(!ruins.length, "18 manequins novos existem " + ruins.join(",")); }
 
+/* ---------- partes combináveis ---------- */
+{ const r = comp("elenco\n  Kai lobisomem\nquadro 1\n  Kai em (0,0)\n  Kai acrescenta asas membrana\n  Kai tira cauda\n"), A = anexos(r, "Kai").map(o => o.anexo.ger); ok(r.ok && A.includes("asas") && !A.includes("cauda") && A.includes("pernasBicho"), "lobisomem alado sem cauda (acrescenta e tira) " + A.join(",")); }
+{ const r = comp("elenco\n  Kai\nquadro 1\n  Kai em (0,0)\n  Kai acrescenta cabeca touro\n  Kai acrescenta pernas uma\n"), p = pessoa(r, "Kai"), caps = w.capsulas(Object.assign({}, p.params, { wy: 0 })).caps.map(c => c.nome); ok(r.ok && p.params.forma === "humano" && !caps.some(n => /^(coxa|perna|pe)[ED]$/.test(n)), "humano ganha cabeça de touro e uma perna (pernas humanas somem)"); }
+{ const r = comp("elenco\n  Kai sereia\nquadro 1\n  Kai em (0,0)\n  Kai acrescenta baixo naga\n"), A = anexos(r, "Kai").map(o => o.anexo.ger); ok(A.includes("caudaSerpente") && !A.includes("caudaPeixe"), "a parte nova troca a do mesmo lugar (sereia → cauda de naga)"); }
+{ const r = comp("elenco\n  Kai\nquadro 1\n  Kai em (0,0)\n  Kai acrescenta asas plasma\n"); ok(!r.ok && /estilo/.test(r.erros[0].erro) && /membrana/.test(r.erros[0].erro), "estilo errado dá erro com os estilos"); }
+{ const r = comp("elenco\n  Kai\nquadro 1\n  Kai em (0,0)\n  Kai acrescenta asas membrana\n  Kai acrescenta bracos-extras 6\n"); w.loadScene(JSON.parse(JSON.stringify(r.quadros[0].estado))); const st = JSON.parse(JSON.stringify(w.sceneState())); w.loadScene(st); const it = w.SCN.list.find(x => x.name === "Kai");
+  ok((it.params.formaExtras || []).length === 2 && /acrescenta asas membrana/.test(w.dslDoPalco()) && /bracos-extras 6/.test(w.dslDoPalco()), "salvar/carregar e barra do palco mantêm as partes"); }
+{ w.loadScene({ list: [{ name: "Kai", params: {} }], objetos: [] }); const r = w.aplicarLinhaNoPalco("Kai acrescenta cauda raposa"); ok(r.ok && (w.SCN.list[0].params.formaExtras || []).some(a => a.ger === "cauda"), "barra: acrescenta no palco"); }
+{ const g = w.piGerar("prompt\n  formato 1:1\nelenco\n  Kai\nquadro 1\n  Kai em (0,0)\n  Kai acrescenta asas membrana\n"), t = JSON.stringify(g.prompt || g); ok(g.ok && /wings/.test(t), "prompt de imagem descreve as partes acrescentadas"); }
+{ const r = comp("elenco\n  Kai nukekubi\nquadro 1\n  Kai em (0,0)\n"); w.loadScene(JSON.parse(JSON.stringify(r.quadros[0].estado))); ok(w.sceneList(true).some(x => x.p._so === "cabeca" && x.p.bodyLift > 2), "nukekubi: a cabeça voa acima do corpo"); }
+{ const novos = ["sirena", "homemEscorpiao", "ictiocentauro", "lamassu", "mapinguari", "kappa", "elementalAr", "serafim", "xenomorfo", "ciborgue", "jack", "dullahan", "argos", "medusa", "nekomimi", "homemLouvaDeus", "saci", "curupira", "roboRodas", "genioNuvem", "homemInseto", "sumo", "bebe", "astronauta", "espantalho", "bonecoNeve", "corpoCristal", "mascoteUrso", "ganesha"]; const ruins = novos.filter(e => !w.mqFormaDe(e)); ok(!ruins.length, "corpos da rodada “todas as formas” existem " + ruins.join(",")); }
+
 /* ---------- catálogo e MCP ---------- */
 { const r = w.cxBuscar("", { tipo: "manequim" }, { limite: 1 }); ok(r.total >= 200, "catálogo: " + r.total + " itens de manequim"); }
 { const i = w.cxItem("mq:sereia"), j = w.cxItem("mq:canguru"); ok(i && w.cxLinha(i, ["Kai"]) === "Kai forma sereia" && j && /animal canguru/.test(w.cxLinha(j)), "catálogo: linhas de forma e de animal"); }
 { const r = w.cxBuscar("centauro", {}, { limite: 5 }); ok(r.itens.some(i => i.id === "mq:centauro"), "catálogo: busca “centauro” acha o manequim"); }
-{ const m = w.manualName(); ok(/66\. OS 86 MANEQUINS/.test(m) && /forma-pose/.test(m), "manual: capítulo 66"); }
+{ const m = w.manualName(); ok(/66\. OS 122 MANEQUINS/.test(m) && /PARTES COMBINÁVEIS/.test(m) && /forma-pose/.test(m), "manual: capítulo 66"); }
 
 console.log(falhas ? "\n" + falhas + " FALHA(S)" : "\nmanequins: tudo ok"); process.exit(falhas ? 1 : 0);

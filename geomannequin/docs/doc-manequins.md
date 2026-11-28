@@ -1,8 +1,8 @@
-# Os 86 manequins: formas de corpo e criaturas
+# Os 122 manequins: formas, partes combináveis e criaturas
 
-Data: 2026-11-28 · Manual: capítulo 66 · Tutorial: "86 manequins: formas de corpo e criaturas"
+Data: 2026-11-28 · Manual: capítulo 66 · Tutorial: "122 manequins: formas, partes e criaturas"
 
-**Ideia.** Um manequim é um plano corporal. Muitos seres usam o mesmo plano e só mudam a escala e os detalhes: o manequim de cachorro serve para cavalo; o humano serve para gigante. A lista dos 86 fica em `src/scene/manequins.js`. No Catálogo, o tipo "Manequins (corpos)" traz 86 grupos e 249 espécies. No MCP, a ferramenta é `manequins`.
+**Ideia.** Um manequim é um plano corporal. Muitos seres usam o mesmo plano e só mudam a escala e os detalhes: o manequim de cachorro serve para cavalo; o humano serve para gigante. A lista dos 122 fica em `src/scene/manequins.js`. No Catálogo, o tipo "Manequins (corpos)" traz 122 grupos e 334 espécies. No MCP, a ferramenta é `manequins`.
 
 ## Formas a partir do humano
 O código fica em `src/engine/corpos.js` (geradores e definições) e `src/scene/formas.js` (cena).
@@ -121,6 +121,46 @@ Data: 2026-11-28.
 - O plano geral enquadra quem tem forma pelo corpo de verdade.
 - A cabeça extra entra na colisão.
 
+## Rodada 3: partes combináveis e as formas que faltavam
+Data: 2026-11-28.
+
+**Partes combináveis** (`parteDe`, `lugarDe` e `PARTES_FORMA` em `corpos.js`; `acrescentarParte` e `tirarParte` em `formas.js`):
+- **Lugares:** cada anexo ocupa um lugar do corpo — cabeça, orelhas, chifres, asas, cauda, braços, braços extras, mãos, pernas/baixo, manto, boneco… Acrescentar uma parte troca a que já estava no mesmo lugar.
+- **No texto:** `Kai acrescenta asas membrana`, `Kai acrescenta cabeca touro`, `Kai acrescenta pernas uma`, `Kai tira cauda` (ou `tira-parte cauda`).
+- **Onde as partes ficam:** em `p.formaExtras` e `p.formaTira`.
+- **Integração:** salvar e carregar, barra do palco (gera as linhas `acrescenta` e `tira-parte`), prompt de imagem ("with membrane wings"), MCP (`ajustar_corpo` com `acrescentar` e `tirar`).
+- **Troca de forma:** mudar de forma mantém as partes acrescentadas.
+
+**Geradores novos** (`src/engine/corpos-2.js`):
+- **Cabeças de bicho:** urso, coelho, porco, rato, cachorro, tigre, cavalo, elefante, crocodilo, falcão, íbis, tubarão, sapo, mosca, polvo, pato.
+- **Cabeças de objeto:** abóbora, caveira em chamas, TV, saco, capacete, boneco de neve, xenomorfo, boneco, robô.
+- **Outras partes de cabeça e corpo:** sem cabeça (toco e cabeça na mão), muitos olhos, cabelo de serpentes, orelhas de bicho, chapéu (gorro, palha, bruxa, fogo), boca na barriga, casco de kappa, cristais, tubos nas costas.
+- **Braços e mãos:** foice, pinça, canhão; garras e mãos gigantes; braços mecânicos.
+- **Pernas:** uma perna, pés virados, perna de pau, rodas, nuvem, seis patas.
+- **Corpos de baixo:** corpo de ave (sirena), escorpião.
+- **Elementais:** ar, gelo, lava, sombra, raio, planta.
+- **Bonecos:** neve, marionete, articulado, robô, astronauta, espantalho, invisível, ciborgue.
+- **Animal:** ganhou a metade da frente com cauda de peixe (ictiocentauro) e asas nas costas (centauro alado, lamassu, esfinge alada).
+- **Asas:** "pares: 3" (serafim).
+- **Cabeça solta (nukekubi):** uma cópia da cabeça voa acima do corpo e entra no enquadramento.
+
+**Animais do folclore:** `mulaSemCabeca` (cavalo sem cabeça, com fogo no pescoço) e `boitata` (serpente de fogo).
+
+**36 manequins novos (87 a 122):**
+- **Híbridos:** sirena, homem-escorpião, ictiocentauro, centauro alado, lamassu.
+- **Folclore:** mapinguari, kappa, saci, curupira; mula-sem-cabeça e boitatá.
+- **Elementais e seres:** elementais novos, serafim, xenomorfo, ciborgue.
+- **Cabeças:** cabeça de objeto, sem cabeça, cabeça solta, muitos olhos, gorgona, kemonomimi.
+- **Braços e pernas:** louva-a-deus, pinça, mãos extremas, oito braços, braços mecânicos, perna de pau, rodas, nuvem, homem-inseto.
+- **Proporções e materiais:** sumô, fisiculturista, bebê, criança, idoso; bonecos, boneco de neve, materiais.
+- **Mascotes e deuses:** 12 mascotes; deuses com cabeça de bicho.
+
+**Correção grave no arquivo único:**
+- **O problema:** a versão de arquivo único estava cortada desde pelo menos 2026-11-20. O build trocava `</body>` com `String.replace`, e o código tem `"$&"` (escape de expressão regular). Isso virava o padrão de troca e inseria um `</body>` falso no meio do script, e o fragmento terminava ali.
+- **A correção:** troca por função; o fragmento vai do primeiro `<body>` ao último `</body>`.
+- **O tamanho:** o arquivo inteiro passava de 16 MB. Agora o bundle sai minificado (`keepNames`) e os atlas grandes vão recomprimidos só no arquivo único. Resultado: cerca de 13,9 MB.
+- **O teste:** o Playwright agora abre o fragmento embrulhado como no artifact.
+
 ## Testes
 `testes/manequins.mjs` confere:
 - a lista dos 68 e todas as espécies;
@@ -144,6 +184,7 @@ Data: 2026-11-28.
 ## Limitações
 - **Animação dos anexos:** o anexo segue o passo humano. Asas e posturas mudam por plano, e não há ciclo próprio de bater asas no filme.
 - **Cabeça extra:** é cópia da cabeça (mesma expressão).
+- **Partes:** uma parte por lugar; os números depois da parte vão para a pose dela.
 - **Cabeça de bicho:** cobre a cabeça humana encolhida. Por isso as expressões do rosto não aparecem; só a boca do bicho abre.
 - **Estilo:** os anexos são peças sólidas (tubos e elipsoides), mais simples que a malha anatômica do humano.
 - **Enquadramento:** as câmeras prontas enquadram a pessoa; asas e caudas grandes podem sair do quadro.

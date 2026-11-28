@@ -10,7 +10,7 @@ import { compilarName } from "./name-dsl.js";
 import { ltExpandir } from "./lote.js";
 import { delInst, dupInst } from "./modelo.js";
 import { removerObjeto, duplicarObjeto } from "./cenario.js";
-import { removerForma } from "./formas.js";
+import { removerForma, linhasPartes } from "./formas.js";
 
 const BC_M = 0.114, bcN = v => +(+v * BC_M).toFixed(2);
 const bcNome = s => /^[A-Za-zÀ-ÿ][\wÀ-ÿ]*$/.test(s) ? s : '"' + String(s).replace(/"/g, "") + '"';
@@ -24,7 +24,7 @@ function dslDoPalco() {
   for (const o of objs) if (o.animal && o.nome) linhas.push("  " + bcNome(o.nome) + " em (" + bcN(o.x || 0) + "," + bcN(o.z || 0) + ")" + (o.giro ? " gira " + Math.round(o.giro) : ""));
   for (const it of gente) linhas.push("  " + bcNome(it.name) + " em (" + bcN(it.params.wx || 0) + "," + bcN(it.params.wz || 0) + ")" + (it.params.wRot ? " gira " + Math.round(it.params.wRot) : ""));
   /* a pose dos anexos da forma (cauda, asas…) e a altura da forma */
-  for (const it of gente) { if (!it.params.forma) continue; for (const [g, v] of Object.entries(it.formaPose || {})) { const nums = Object.entries(v || {}).filter(([, x]) => typeof x === "number"); if (nums.length) linhas.push("  " + bcNome(it.name) + " anexo " + g + " " + nums.map(([kk, x]) => kk + " " + (+x.toFixed(3))).join(" ")); }
+  for (const it of gente) { if (!it.params.forma) continue; for (const t of linhasPartes(it)) linhas.push("  " + bcNome(it.name) + " " + t); for (const [g, v] of Object.entries(it.formaPose || {})) { const nums = Object.entries(v || {}).filter(([, x]) => typeof x === "number"); if (nums.length) linhas.push("  " + bcNome(it.name) + " anexo " + g + " " + nums.map(([kk, x]) => kk + " " + (+x.toFixed(3))).join(" ")); }
     if (it.formaAltura) linhas.push("  " + bcNome(it.name) + " forma-altura " + (+it.formaAltura.toFixed(3))); }
   for (const it of gente) { if (it.embarcadoEm && it.embarcadoEm.veiculo) linhas.push("  " + bcNome(it.name) + " embarca " + bcNome(it.embarcadoEm.veiculo) + " assento " + it.embarcadoEm.assento); else if (it.montadoEm) linhas.push("  " + bcNome(it.name) + " monta " + bcNome(it.montadoEm)); else if (it.apoioEm) { const q = objs.find(o => o.id === it.apoioEm); if (q && q.nome && /cadeira|banco|sofa|poltrona|cama|caixa|degrau|trono/.test(q.tipo) && (it.params.hipFlexL || 0) > 50) linhas.push("  " + bcNome(it.name) + " senta-em " + bcNome(q.nome)); } }
   return "elenco\n" + (elenco.length ? elenco.join("\n") : "  __ninguem__") + "\nquadro 1\n" + linhas.join("\n") + "\n";
@@ -94,7 +94,7 @@ function aplicarLinhaNoPalco(linha, opts = {}) {
   return { ok: true, mudou, linhas: linha.split("\n").length, avisos: avisosLote.concat((rB.avisos || []).filter(a => !(rA.avisos || []).includes(a) && !/olha para a borda mais perto|pouco espaço na frente/.test(a))) };
 }
 /* palavras para o autocompletar da barra (verbos e opções mais usados) */
-const BC_SUGESTOES = ["espalha 6 pessoas em area (0,0) (5,4) pose aleatoria", "situacao", "cruza perna-dir sobre perna-esq", "cruza pernas indio", "mao-dir no queixo", "maos na cintura", "naturaliza bracos", "deita-em", "toca", "usa", "efeitos", "grupo-pose", "grupo", "alinha fila em", "aleatoria-de", "pose", "em (x,z)", "gira", "vira-para", "olha", "senta-em", "embarca", "monta", "sobre-cabeca", "sobre-costas", "segura", "golpeia", "dispara", "anima", "anda-ate", "expressao", "gesto",
+const BC_SUGESTOES = ["acrescenta asas membrana", "acrescenta cabeca touro", "acrescenta cauda raposa", "acrescenta bracos foice", "acrescenta pernas uma", "acrescenta baixo tentaculos", "tira-parte asas", "espalha 6 pessoas em area (0,0) (5,4) pose aleatoria", "situacao", "cruza perna-dir sobre perna-esq", "cruza pernas indio", "mao-dir no queixo", "maos na cintura", "naturaliza bracos", "deita-em", "toca", "usa", "efeitos", "grupo-pose", "grupo", "alinha fila em", "aleatoria-de", "pose", "em (x,z)", "gira", "vira-para", "olha", "senta-em", "embarca", "monta", "sobre-cabeca", "sobre-costas", "segura", "golpeia", "dispara", "anima", "anda-ate", "expressao", "gesto",
   "objeto carro", "objeto onibus", "objeto aviao", "objeto helicoptero", "objeto lancha", "objeto trem", "objeto porta", "objeto portaoTita", "objeto castelo", "objeto casteloMagico", "objeto floresta",
   "efeito feixe de", "efeito explosao em", "efeito aura em", "efeito raio_cadeia de", "efeito rugido em", "efeito pisada_gigante em", "efeito teia em", "efeito rasgo_dimensional em", "camera (x,y,z) olhando (x,y,z)", "animal cavalo", "animal dragao monstro"];
 export { dslDoPalco, aplicarLinhaNoPalco, BC_SUGESTOES };

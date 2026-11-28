@@ -3,7 +3,8 @@
    - dist/geomannequin-fragmento.html  mesmo conteúdo sem <html>/<head>/<body> (para artifacts do Claude)
    Uso: npm install && npm run construir */
 import { build } from "esbuild";
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
@@ -13,7 +14,7 @@ const html = readFileSync(join(ROOT, "index.html"), "utf8");
 /* JavaScript: todos os módulos num script só (mesma ordem de execução dos módulos) */
 const r = await build({
   entryPoints: [join(ROOT, "src", "main.js")], bundle: true, format: "iife", write: false,
-  target: "es2020", charset: "utf8", legalComments: "none", logLevel: "warning",
+  target: "es2020", charset: "utf8", legalComments: "none", logLevel: "warning", minify: true, keepNames: true, /* minificado (mantendo os nomes das funções): o arquivo único cabe no limite de 16 MB do artifact */
   /* no arquivo único o worker vem embutido (abaixo); o caminho com import.meta só vale na versão em pastas */
   logOverride: { "empty-import-meta": "silent" }
 });
@@ -33,20 +34,25 @@ const css = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)">/g)].map(m 
 /* miniaturas do autocompletar (atlas .webp) embutidas como data: URI */
 let miniaturas = "";
 try { const dir = join(ROOT, "img", "miniaturas"), indice = JSON.parse(readFileSync(join(dir, "indice.json"), "utf8")), arquivos = {};
-  for (const a of Object.values(indice)) arquivos[a.arquivo] = "data:image/webp;base64," + readFileSync(join(dir, a.arquivo)).toString("base64");
+  /* no arquivo único os atlas grandes vão recomprimidos (qualidade menor, mesmo tamanho em pixels) para caber no limite de 16 MB */
+  const tmp = join(ROOT, "dist", ".miniaturas-tmp"); mkdirSync(tmp, { recursive: true });
+  try { execFileSync("python3", ["-c", `import sys,os\nfrom PIL import Image\nsrc,dst=sys.argv[1],sys.argv[2]\nfor f in os.listdir(src):\n  if f.endswith('.webp'):\n    q=24 if f in ('pose.webp','preset.webp','situacao.webp','grupo.webp','objeto.webp') else 40\n    Image.open(os.path.join(src,f)).save(os.path.join(dst,f),'WEBP',quality=q,method=6)`, dir, tmp]); } catch (e) { console.warn("atlas sem recompressão:", e.message); }
+  const ler = f => { try { return readFileSync(join(tmp, f)); } catch (e) { return readFileSync(join(dir, f)); } };
+  for (const a of Object.values(indice)) arquivos[a.arquivo] = "data:image/webp;base64," + ler(a.arquivo).toString("base64");
+  try { rmSync(tmp, { recursive: true, force: true }); } catch (e) { }
   miniaturas = "<script>window.GM_MINIATURAS=" + JSON.stringify({ indice, arquivos }) + "</script>\n"; } catch (e) { console.warn("sem miniaturas:", e.message); }
 let page = html
   .replace(/<link rel="stylesheet" href="[^"]+">\n?/g, "")
   .replace(/<script type="module" src="[^"]+"><\/script>\n?/, "")
-  .replace("</head>", `<style>\n${css}</style>\n</head>`)
-  .replace("</body>", `${miniaturas}<script type="text/plain" id="gm-trabalhador">${jsw}</script>\n<script>\n${js}</script>\n</body>`);
+  .replace("</head>", () => `<style>\n${css}</style>\n</head>`)
+  .replace("</body>", () => `${miniaturas}<script type="text/plain" id="gm-trabalhador">${jsw}</script>\n<script>\n${js}</script>\n</body>`); /* função: o código pode ter "$&" (minificado) e virar padrão de troca */
 mkdirSync(join(ROOT, "dist"), { recursive: true });
 writeFileSync(join(ROOT, "dist", "geomannequin.html"), page);
 
 /* fragmento: o conteúdo do <head> (menos charset/viewport) + o do <body> */
 const head = /<head>([\s\S]*?)<\/head>/.exec(page)[1]
   .replace(/<meta charset[^>]*>\n?/, "").replace(/<meta name="viewport"[^>]*>\n?/, "");
-const body = /<body>([\s\S]*?)<\/body>/.exec(page)[1];
+const body = page.slice(page.indexOf("<body>") + 6, page.lastIndexOf("</body>"));
 writeFileSync(join(ROOT, "dist", "geomannequin-fragmento.html"), head.trim() + "\n" + body.trim() + "\n");
 console.log("dist/geomannequin.html", Math.round(page.length / 1024), "KB");
 

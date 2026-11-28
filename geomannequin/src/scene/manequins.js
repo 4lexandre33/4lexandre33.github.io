@@ -1,4 +1,4 @@
-/* GeoMannequin — os 86 MANEQUINS (planos corporais): cada um serve a muitos seres, que só mudam escala e detalhes.
+/* GeoMannequin — os 122 MANEQUINS (planos corporais): cada um serve a muitos seres, que só mudam escala e detalhes.
    "forma" = parte do manequim humano (o humano fica igual e só muda a parte necessária: "Kai forma sereia");
    "animal" = manequim de quadrúpede, ave ou criatura ("Rex animal canguru"). Cada item lista as espécies prontas. */
 import { FORMAS, QD_ESPECIES } from "../engine/index.js";
@@ -89,7 +89,43 @@ const MQ = [
   [83, "Esqueleto", "Bípedes eretos", "forma", ["esqueleto", "lich"], "esqueleto, morto-vivo, lich"],
   [84, "Múmia", "Bípedes eretos", "forma", ["mumia"], "múmia, ferido enfaixado"],
   [85, "Cabeça de bicho", "Bípedes eretos", "forma", ["anubis", "homemPeixe", "homemRaposa", "homemLobo"], "anúbis, homem-peixe, homem-raposa"],
-  [86, "Ciclope", "Bípedes eretos", "forma", ["ciclope"], "ciclope, gigante de um olho"]
+  [86, "Ciclope", "Bípedes eretos", "forma", ["ciclope"], "ciclope, gigante de um olho"],
+  [87, "Sirena (tronco humano sobre ave)", "Híbridos", "forma", ["sirena","alkonost"], "sirena grega, mulher-pássaro, alkonost"],
+  [88, "Homem-escorpião", "Híbridos", "forma", ["homemEscorpiao"], "homem-escorpião (Gilgamesh), demônio-escorpião"],
+  [89, "Ictiocentauro (centauro do mar)", "Híbridos", "forma", ["ictiocentauro"], "ictiocentauro, hipocampo com tronco humano"],
+  [90, "Centauro alado", "Híbridos", "forma", ["centauroAlado"], "centauro alado, pégaso-centauro"],
+  [91, "Animal alado com cabeça humana", "Híbridos", "forma", ["lamassu","esfingeAlada"], "lamassu, shedu, esfinge alada"],
+  [92, "Mapinguari (olho único e boca na barriga)", "Folclore brasileiro", "forma", ["mapinguari"], "mapinguari, monstro peludo da Amazônia"],
+  [93, "Kappa (casco e prato na cabeça)", "Folclore japonês", "forma", ["kappa","homemTartaruga"], "kappa, homem-tartaruga"],
+  [94, "Elementais de ar, gelo, lava, sombra, raio e planta", "Amorfos", "forma", ["elementalAr","elementalGelo","elementalLava","elementalSombra","elementalRaio","elementalPlanta"], "elemental de ar (tornado), gelo, lava, sombra, raio, planta"],
+  [95, "Serafim (seis asas)", "Bípedes eretos", "forma", ["serafim"], "serafim, querubim, anjo bíblico"],
+  [96, "Xenomorfo (alienígena de crânio longo)", "Bípedes inclinados", "forma", ["xenomorfo"], "xenomorfo, alienígena de filme de terror"],
+  [97, "Ciborgue (meio máquina)", "Máquinas", "forma", ["ciborgue"], "ciborgue, exterminador, soldado biônico"],
+  [98, "Cabeça de objeto", "Bípedes eretos", "forma", ["jack","caveiraFogo","cabecaTV"], "Jack o'lantern, cabeça de TV, motoqueiro de caveira em chamas"],
+  [99, "Sem cabeça", "Bípedes eretos", "forma", ["cavaleiroSemCabeca","dullahan"], "cavaleiro sem cabeça, dullahan"],
+  [100, "Cabeça solta (voa sozinha)", "Folclore japonês", "forma", ["nukekubi"], "nukekubi, cabeça voadora"],
+  [101, "Muitos olhos", "Bípedes eretos", "forma", ["argos"], "Argos, monstro de muitos olhos, demônio"],
+  [102, "Gorgona (cabelo de serpentes)", "Bípedes eretos", "forma", ["medusa","gorgonaNaga"], "Medusa, gorgona"],
+  [103, "Orelhas e cauda de bicho (kemonomimi)", "Bípedes eretos", "forma", ["nekomimi","usagimimi","inumimi","kitsunemimi"], "nekomimi, usagimimi, garota-lobo, kitsune de anime"],
+  [104, "Braços de foice (louva-a-deus)", "Proporções extremas", "forma", ["homemLouvaDeus","foiceHumana"], "homem louva-a-deus, inseto guerreiro"],
+  [105, "Braços de pinça (caranguejo)", "Proporções extremas", "forma", ["homemCaranguejo"], "homem-caranguejo, mutante do mar"],
+  [106, "Garras longas ou mãos gigantes", "Proporções extremas", "forma", ["garrasLongas","maosGigantes"], "garras de lâmina, monstro de mãos enormes"],
+  [107, "Oito braços", "Proporções extremas", "forma", ["oitoBracos"], "hecatônquiro, divindade de muitos braços"],
+  [108, "Braços mecânicos nas costas", "Máquinas", "forma", ["bracosMecanicos"], "cientista de braços mecânicos, ciborgue"],
+  [109, "Saci (uma perna e gorro)", "Folclore brasileiro", "forma", ["saci"], "saci-pererê"],
+  [110, "Curupira (pés virados e cabelo de fogo)", "Folclore brasileiro", "forma", ["curupira"], "curupira, guardião da mata"],
+  [111, "Perna de pau (pirata)", "Proporções extremas", "forma", ["pernaDePau"], "pirata, veterano de guerra"],
+  [112, "Rodas no lugar das pernas", "Máquinas", "forma", ["roboRodas","humanoRodas"], "robô de rodas, androide de entrega"],
+  [113, "Sobre uma nuvem", "Bípedes eretos", "forma", ["genioNuvem","macacoNuvem"], "gênio da lâmpada, Sun Wukong na nuvem, deus do céu"],
+  [114, "Tronco humano sobre seis patas", "Híbridos", "forma", ["homemInseto","rainhaFormiga"], "centauro-inseto, rainha das formigas"],
+  [115, "Corpos de proporção extrema", "Proporções extremas", "forma", ["sumo","fisiculturista","bebe","crianca","idoso"], "sumô, fisiculturista, bebê, criança, idoso"],
+  [116, "Bonecos e materiais", "Objetos vivos", "forma", ["bonecoArticulado","marionete","roboDesenho","astronauta","espantalho","homemInvisivel"], "boneco articulado de madeira, marionete, robô de desenho, astronauta, espantalho, homem invisível"],
+  [117, "Boneco de neve", "Objetos vivos", "forma", ["bonecoNeve"], "boneco de neve vivo"],
+  [118, "Corpo de cristal, metal ou pedra", "Objetos vivos", "forma", ["corpoCristal","corpoMetal","corpoPedra"], "homem de cristal, homem de metal, homem de pedra"],
+  [119, "Mascote (animal antropomórfico)", "Bípedes eretos", "forma", ["mascoteUrso","mascoteCoelho","mascotePorco","mascoteRato","mascoteRaposa","mascoteGato","mascoteCachorro","mascoteTigre","mascotePato","mascoteSapo","mascoteTubarao","mascoteCavalo"], "mascote de time, personagem de desenho, furry"],
+  [120, "Deuses e heróis com cabeça de bicho", "Bípedes eretos", "forma", ["horus","garuda","tot","sobek","ganesha","homemMosca","cthulhu","homemTubarao"], "Hórus, Garuda, Tot, Sobek, Ganesha, homem-mosca, Cthulhu"],
+  [121, "Mula-sem-cabeça", "Folclore brasileiro", "animal", ["mulaSemCabeca"], "mula-sem-cabeça (fogo no pescoço)"],
+  [122, "Boitatá (serpente de fogo)", "Folclore brasileiro", "animal", ["boitata"], "boitatá, serpente de fogo"]
 ].map(([n, nome, grupo, tipo, especies, serve]) => ({ n, nome, grupo, tipo, especies, serve }));
 /* a forma (id) de uma espécie de forma ("sereia" → sereia; "lobisomem" → digitigrado) */
 const mqFormaDe = e => Object.keys(FORMAS).find(f => (FORMAS[f].especies || {})[e]) || null;

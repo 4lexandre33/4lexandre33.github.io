@@ -15,7 +15,7 @@ const CR_ESPECIES = {
   varano: { plano: "reptil", L: 2.6, R: 0.16, cor: "#6a6a52", cauda: 0.5 }, camaleao: { plano: "reptil", L: 0.35, R: 0.04, cor: "#58b048", cauda: 0.5, caudaEnrola: true, alto: true },
   tartaruga: { plano: "reptil", L: 0.8, R: 0.2, cor: "#6f7a46", cauda: 0.1, casco: true }, salamandra: { plano: "reptil", L: 0.2, R: 0.012, cor: "#e07030", cauda: 0.5 },
   tiranossauro: { plano: "teropode", L: 12, R: 0.9, cor: "#6a7a52", cauda: 0.48, h: 3.8 }, raptor: { plano: "teropode", L: 2, R: 0.14, cor: "#8a7050", cauda: 0.5, h: 0.8, garraPe: true },
-  cobra: { plano: "serpente", L: 1.5, R: 0.025, cor: "#6a8a3a" }, piton: { plano: "serpente", L: 5, R: 0.11, cor: "#8a7448" }, naja: { plano: "serpente", L: 1.8, R: 0.03, cor: "#7a6a40", capuz: true },
+  cobra: { plano: "serpente", L: 1.5, R: 0.025, cor: "#6a8a3a" }, piton: { plano: "serpente", L: 5, R: 0.11, cor: "#8a7448" }, naja: { plano: "serpente", L: 1.8, R: 0.03, cor: "#7a6a40", capuz: true }, boitata: { plano: "serpente", L: 9, R: 0.22, cor: "#e0702a", fogo: true },
   enguia: { plano: "serpente", L: 1, R: 0.03, cor: "#5a6a6a", aquatico: true }, minhoca: { plano: "serpente", L: 0.15, R: 0.004, cor: "#c08070" },
   peixe: { plano: "peixe", L: 0.3, R: 0.05, cor: "#9ab0c0", aquatico: true }, tubarao: { plano: "peixe", L: 4, R: 0.4, cor: "#7a8a98", aquatico: true, dorsalAlta: true, tubarao: true },
   atum: { plano: "peixe", L: 2, R: 0.28, cor: "#4a6080", aquatico: true }, salmao: { plano: "peixe", L: 0.8, R: 0.1, cor: "#c08a78", aquatico: true }, peixePalhaco: { plano: "peixe", L: 0.1, R: 0.025, cor: "#ff8030", aquatico: true, alto: true },
@@ -185,6 +185,8 @@ function crPartes(o) {
       if (E.chifres) for (const sx of [1, -1]) out.push(crTubo(crA(cab, crA(crMl(lat, sx * rc * 0.5), crMl(up, rc * 0.6))), crA(cab, crA(crMl(lat, sx * rc * 0.9), crA(crMl(up, rc * 1.4), crMl(fw, -rc * 1.6)))), rc * 0.18, 0.01, { cor: "#d8c8a0" }));
       if (E.crista) for (let i = 2; i < N * 0.7; i += 2) { const q = quadro(i / N); out.push(crPlaca(crA(sp[i], crMl(q.up, raio(i) * 0.8)), crA(sp[i], crMl(q.up, raio(i) * 0.8 + E.crista * k)), raio(i) * 0.4, raio(i) * 0.1, q.fw)); }
       if (E.capuz && (P.ereto || 0) > 0.2) { const q = quadro(0.1); out.push(crElip(at(0.1), [raio(3) * 0.5, raio(3) * 2.2, raio(3) * 3], q.fw, q.up)); }
+      /* boitatá: a serpente de fogo — línguas de fogo ao longo do dorso */
+      if (E.fogo) for (let i = 1; i < N - 2; i += 2) { const q = quadro(i / N), b = crA(sp[i], crMl(q.up, raio(i) * 0.6)); for (const sx of [-1, 0, 1]) out.push(crTubo(b, crA(b, crA(crMl(q.up, raio(i) * (1.6 + (i % 3) * 0.5)), crA(crMl(q.lat, sx * raio(i) * 0.9), crMl(q.fw, -raio(i) * 0.8)))), raio(i) * 0.35, 0.004, { cor: sx ? "claro" : undefined })); }
       if (E.casco) { const q = quadro(0.5); out.push(crElip(crA(at(0.5), crMl(q.up, R * 0.25)), [R * 0.8, L * 0.4, R * 1.5], q.fw, q.up, { cor: "#5a4a2a" })); }
       if (pl === "dragao" && !E.oriental) for (let i = Math.round(N * 0.08); i < N - 1; i += 2) { const q = quadro(i / N); out.push(crPlaca(crA(sp[i], crMl(q.up, raio(i) * 0.85)), crA(sp[i], crMl(q.up, raio(i) * 0.85 + R * 0.35 * (1 - i / N))), raio(i) * 0.35, raio(i) * 0.08, q.fw, { cor: esc })); }
       if (E.oriental) { const q = quadro(0.03); for (const sx of [1, -1]) { let p = crA(sp[1], crMl(q.lat, sx * raio(1))), d = crN(crA(crMl(q.lat, sx), crMl(q.fw, 0.3))); for (let j = 0; j < 5; j++) { const b = crA(p, crMl(d, R * 0.9)); out.push(crTubo(p, b, R * 0.05, R * 0.04)); p = b; d = crN(crA(crMl(d, 0.8), crMl(q.fw, -0.5))); } } }
