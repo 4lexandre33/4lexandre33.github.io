@@ -95,8 +95,8 @@ const GER2 = {
   chapeu(J, o, P) { const k = J.k * J.hk, F = J.cabeca, Lq = noQ(F, k), out = [], est = o.estilo || "gorro"; void P;
     if (est === "gorro") { const pts = curva(Lq([0, 0.6, -0.05]), F.y, 5, 0.35 * k, F.x, -100 * D2); liso(out, pts, t => (0.95 - t * 0.85) * k, "escuro", true); out.push(elip(Lq([0, 0.55, -0.05]), [1.0 * k, 0.45 * k, 1.0 * k], matQ(F), "escuro")); }
     else if (est === "palha" || est === "bruxa") { out.push(tubo(Lq([0, 0.65, 0]), Lq([0, 0.75, 0]), 1.9 * k, 1.9 * k, "escuro"), tubo(Lq([0, 0.7, 0]), Lq([0.15, est === "bruxa" ? 2.6 : 1.4, -0.2]), 0.9 * k, est === "bruxa" ? 0.05 * k : 0.75 * k, "escuro")); }
-    else if (est === "fogo") { for (let i = 0; i < 11; i++) { const a = i / 11 * Math.PI * 2, b = Lq([Math.cos(a) * 0.65, 0.55, Math.sin(a) * 0.6 - 0.1]), pts = curva(b, N(A(F.y, M(F.z, -0.5))), 5, (0.35 + (i % 3) * 0.12) * k, F.x, (i % 2 ? 50 : -30) * D2); liso(out, pts, t => (0.28 - t * 0.25) * k, i % 2 ? "claro" : null, true); } }
-    if (o.cachimbo) { const b = Lq([0.25, -0.65, 0.95]), m = A(b, M(F.z, 0.5 * k)); out.push(tubo(b, m, 0.05 * k, 0.05 * k, "escuro"), tubo(m, A(m, M(F.y, 0.3 * k)), 0.12 * k, 0.14 * k, "escuro")); }
+    else if (est === "fogo") { out.push(elip(Lq([0, 0.45, -0.1]), [1.0 * k, 0.6 * k, 1.05 * k], matQ(F))); for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2, b = Lq([Math.cos(a) * 0.7, 0.6 + Math.abs(Math.sin(a)) * 0.15, Math.sin(a) * 0.65 - 0.15]), d = N(A(A(F.y, M(F.z, -0.7)), M(F.x, Math.cos(a) * 0.4))), pts = curva(b, d, 6, (0.32 + (i % 4) * 0.12) * k, N(X(d, F.y)), (i % 2 ? 70 : -60) * D2, 40 * D2, i); liso(out, pts, t => (0.36 - t * 0.33) * k, i % 3 === 0 ? "claro" : null, true); } }
+    if (o.cachimbo) { const b = Lq([0.22, -0.62, 1.0]), m = A(A(b, M(F.z, 0.75 * k)), M(F.x, 0.15 * k)); out.push(tubo(b, m, 0.07 * k, 0.07 * k, "escuro"), tubo(A(m, M(F.y, -0.05 * k)), A(m, M(F.y, 0.4 * k)), 0.16 * k, 0.19 * k, "escuro"), elip(A(m, M(F.y, 0.42 * k)), [0.12 * k, 0.04 * k, 0.12 * k], null, "claro")); }
     return out; },
   /* boca na barriga (mapinguari) */
   bocaBarriga(J, o, P) { const k = J.k, pe = J.peito, c = A(A(pe.o, M(pe.y, -1.7 * k)), M(pe.z, 1.0 * k)), out = [elip(c, [0.85 * k, 0.45 * k * (1 + (P.abre ?? 0.6)), 0.25 * k], matQ(pe), "escuro")];
@@ -164,13 +164,13 @@ const GER2 = {
       return out; }
     return out; },
   /* CORPOS DE BAIXO NOVOS: ave (sirena grega: tronco humano sobre corpo de ave), escorpião (homem-escorpião) */
-  corpoAve(J, o, P) { const k = J.k, pel = J.pelve, fr = J.frente, lat = J.esq, up = [0, 1, 0], out = [], ab = Math.max(0, Math.min(1, P.abre ?? 0.1));
+  corpoAve(J, o, P) { const k = J.k, pel = J.pelve, fr = J.frente, lat = J.esq, up = [0, 1, 0], out = [], ab = Math.max(0, Math.min(1, P.abre ?? 0.35));
     cintura(J, out); const c = A(pel.o, A(M(up, -1.6 * k), M(fr, -0.9 * k)));
-    out.push(elip(c, [2.3 * k, 3.2 * k, 2.1 * k], ccRot(N(A(fr, M(up, 0.35)))), null), elip(A(c, A(M(fr, 1.4 * k), M(up, 0.3 * k))), [1.6 * k, 1.4 * k, 1.2 * k], null, "claro"));
+    out.push(elip(A(c, M(fr, -0.6 * k)), [2.0 * k, 3.6 * k, 1.8 * k], ccRot(N(A(fr, M(up, 0.15))))), elip(A(c, A(M(fr, 1.2 * k), M(up, 0.5 * k))), [1.5 * k, 1.5 * k, 1.3 * k]));
     /* cauda de penas */
     for (let i = 0; i < 7; i++) { const d = N(A(A(M(fr, -1), M(up, -0.15)), M(lat, (i - 3) * 0.18))), b = A(c, M(fr, -1.6 * k)); out.push(placa(b, A(b, M(d, 3.2 * k)), 0.55 * k, 0.06 * k, up, "claro")); }
     /* asas dobradas ao lado (abrem com "abre") */
-    for (const s of [1, -1]) { const om = A(c, A(M(lat, s * 1.5 * k), M(up, 0.9 * k))), d = N(A(A(M(fr, -1 + ab), M(lat, s * (0.3 + ab * 1.2))), M(up, ab * 0.8))); for (let f = 0; f < 6; f++) { const dd = N(Rot(d, lat, -s * f * 0.12)), L2 = (4.2 - f * 0.3) * k * (1 + ab * 0.4); out.push(placa(A(om, M(dd, -0.3 * k)), A(om, M(dd, L2)), 0.7 * k, 0.06 * k, N(X(dd, up)), "claro")); } }
+    for (const s of [1, -1]) { const om = A(c, A(M(lat, s * 1.6 * k), M(up, 1.2 * k))), d = N(A(A(M(fr, -1 + ab * 0.8), M(lat, s * (0.3 + ab * 1.4))), M(up, 0.25 + ab * 0.9))); out.push(elip(A(om, M(d, 1.6 * k)), [0.8 * k, 1.9 * k, 0.35 * k], ccRot(d))); for (let f = 0; f < 8; f++) { const dd = N(Rot(d, lat, -s * f * 0.1)), L2 = (5.2 - f * 0.35) * k * (1 + ab * 0.3); out.push(placa(A(om, M(dd, -0.3 * k)), A(om, M(dd, L2)), 0.8 * k, 0.06 * k, N(X(dd, up)))); } }
     /* pernas de ave sob o corpo */
     for (const s of [1, -1]) { const b = A(c, A(M(lat, s * 0.7 * k), M(up, -1.6 * k))), jo = A(A(b, M(fr, -0.6 * k)), M(up, -1.6 * k)), pe = A(A(jo, M(fr, 0.6 * k)), M(up, -2.0 * k)); out.push(tubo(b, jo, 0.35 * k, 0.2 * k), tubo(jo, pe, 0.18 * k, 0.15 * k, "escuro"));
       for (const a of [-28, 0, 28]) { const d = N(Rot(fr, up, a * D2)); out.push(tubo(pe, A(A(pe, M(d, 1.0 * k)), [0, -0.15 * k, 0]), 0.12 * k, 0.02 * k, "escuro")); } }
@@ -179,7 +179,7 @@ const GER2 = {
     cintura(J, out); const cef = A(pel.o, A(M(up, -1.6 * k), M(fr, -0.5 * k)));
     out.push(tubo(A(pel.o, M(up, -0.4 * J.k)), cef, 1.0 * J.k, 1.5 * k), elip(cef, [2.2 * k, 2.6 * k, 1.2 * k], ccRot(fr)));
     let q = cef; for (let i = 0; i < 5; i++) { const nq = A(q, M(fr, -1.25 * k)); out.push(elip(L(q, nq, 0.5), [2.1 * k * (1 - i * 0.07), 0.8 * k, 1.05 * k], null), { toro: true, c: nq, Rm: 1.6 * k * (1 - i * 0.07), rt: 0.06 * k, ra: 0.06 * k, R: ccRot(fr), cor: "escuro" }); q = nq; }
-    const pts = curva(q, N(A(M(fr, -1), M(up, 0.7))), 7, 1.05 * k, lat, (-200 + 15 * Math.sin(fase)) * D2); for (let i = 0; i < pts.length - 1; i++) out.push(tubo(pts[i], pts[i + 1], 0.55 * k * (1 - i * 0.06), 0.5 * k * (1 - i * 0.06)), elip(pts[i + 1], [0.58 * k * (1 - i * 0.06), 0.58 * k * (1 - i * 0.06), 0.58 * k * (1 - i * 0.06)]));
+    const pts = curva(q, N(A(M(fr, -1), M(up, 1.2))), 7, 1.05 * k, M(lat, -1), (150 + 25 * Math.sin(fase)) * D2); for (let i = 0; i < pts.length - 1; i++) out.push(tubo(pts[i], pts[i + 1], 0.55 * k * (1 - i * 0.06), 0.5 * k * (1 - i * 0.06)), elip(pts[i + 1], [0.58 * k * (1 - i * 0.06), 0.58 * k * (1 - i * 0.06), 0.58 * k * (1 - i * 0.06)]));
     { const f = pts[pts.length - 1], d = N(S(f, pts[pts.length - 2])); out.push(elip(A(f, M(d, 0.4 * k)), [0.5 * k, 0.7 * k, 0.5 * k], ccRot(d)), tubo(A(f, M(d, 0.9 * k)), A(A(f, M(d, 1.4 * k)), M(up, -0.6 * k)), 0.18 * k, 0.02 * k, "escuro")); }
     for (let i = 0; i < 4; i++) for (const s of [1, -1]) { const a = (-35 + i * 25) * D2, rad = N(A(M(lat, s * Math.cos(a)), M(fr, Math.sin(a) - 0.4))), base = A(A(cef, M(fr, -i * 1.1 * k)), M(lat, s * 0.9 * k)), sw = Math.sin(fase + i * 1.7 + (s > 0 ? 0 : Math.PI)) * 0.25, joe = A(A(base, M(Rot(rad, up, sw), 2.6 * k)), M(up, 1.8 * k)), pe = A(A(base, M(Rot(rad, up, sw), 4.4 * k)), M(up, -3.0 * k));
       out.push(tubo(base, joe, 0.3 * k, 0.22 * k), elip(joe, [0.24 * k, 0.24 * k, 0.24 * k]), tubo(joe, pe, 0.22 * k, 0.05 * k, "escuro")); }
@@ -205,6 +205,7 @@ const GER2 = {
      robô de desenho, astronauta (traje, mochila), espantalho (palha e estaca), homem invisível (óculos, faixas e casaco), ciborgue (meia armadura) */
   boneco(J, o, P) { const k = J.k, out = [], est = o.estilo || "articulado", pel = J.pelve, pe = J.peito, fase = P.fase || 0;
     if (est === "neve") { const c1 = A(pel.o, [0, -2.6 * k, 0]); out.push(elip(c1, [3.0 * k, 2.8 * k, 3.0 * k]), elip(A(pe.o, M(pe.y, -0.6 * k)), [2.1 * k, 2.0 * k, 2.0 * k])); for (let i = 0; i < 3; i++) out.push(elip(A(A(pe.o, M(pe.y, (0.4 - i * 0.8) * k)), M(pe.z, 2.0 * k)), [0.16 * k, 0.16 * k, 0.1 * k], null, "escuro"));
+      for (const sx of [1, -1]) { const b = A(A(pe.o, M(pe.x, sx * 1.8 * k)), M(pe.y, 0.2 * k)), d = N(A(M(pe.x, sx), [0, 0.6, 0])), t = A(b, M(d, 3.2 * k)); out.push(tubo(b, t, 0.14 * k, 0.07 * k, "escuro"), tubo(L(b, t, 0.6), A(L(b, t, 0.6), M(N(A(M(pe.x, sx), [0, 1.4, 0])), 1.0 * k)), 0.07 * k, 0.03 * k, "escuro")); }
       out.push({ toro: true, c: A(J.pescoco.o, M(pe.y, 0.1 * k)), Rm: 1.0 * k, rt: 0.28 * k, ra: 0.28 * k, R: ccRot([0, 1, 0]) }, tubo(A(A(J.pescoco.o, M(pe.x, 0.6 * k)), M(pe.z, 0.6 * k)), A(A(A(J.pescoco.o, M(pe.x, 0.9 * k)), M(pe.z, 0.9 * k)), [0, -2.2 * k, 0]), 0.3 * k, 0.32 * k)); return out; }
     if (est === "marionete") { const cruz = A(J.cabeca.o, [0, 9 * k, 0]); out.push(tubo(A(cruz, M(J.esq, 2.6 * k)), A(cruz, M(J.esq, -2.6 * k)), 0.12 * k, 0.12 * k, "escuro"), tubo(A(cruz, M(J.frente, 2.0 * k)), A(cruz, M(J.frente, -2.0 * k)), 0.12 * k, 0.12 * k, "escuro"));
       for (const [pt, dx] of [[J.maoE, 2.4], [J.maoD, -2.4], [J.joelhoE, 0.8], [J.joelhoD, -0.8], [A(J.cabeca.o, M(J.cabeca.y, 1.0 * k)), 0]]) out.push(tubo(pt, A(cruz, M(J.esq, dx * k)), 0.025 * k, 0.025 * k, "escuro"));

@@ -420,6 +420,7 @@ function nmLerElenco(bloco, ctx) {
       else if (w === "veste" || w === "visual" || w === "roupa" || w === "usa") { e.visual = toks[++k].v; }
       else if (/^(masculino|feminino)$/.test(w)) e.corpo = w + (toks[k + 1] && /^(magro|medio|atletico|musculoso|cheio)$/i.test(toks[k + 1].v) ? " " + toks[++k].v : "");
       else if (/^(magro|medio|atletico|musculoso|cheio)$/.test(w)) e.corpo = (e.corpo || "masculino") + " " + w;
+      else if (w.length > 3 && toks[k].t === "pal") { const todas = Object.values(FORMAS).flatMap(F => Object.keys(F.especies || {})), sg = nmParecida(toks[k].v, todas); if (sg) throw new NmErro(nome + ": “" + toks[k].v + "” não é forma nem opção do elenco. Quis dizer “" + sg + "”?", l.linha); }
     }
     if (ctx.elenco.has(nome)) throw new NmErro("“" + nome + "” aparece duas vezes no elenco.", l.linha);
     ctx.elenco.set(nome, e); e.apelidos.forEach(a => ctx.apelidos.set(nmNorm(a), nome));
@@ -462,7 +463,7 @@ function nmCabQuadro(cab, linha) {
     else if (NM_ANGULOS[w]) q.angulo = NM_ANGULOS[w];
     else if (w === "alvo" || w === "foco" || w === "em-quem") { const a = []; while (toks[k + 1] && (toks[k + 1].t === "pal" || toks[k + 1].t === "str") && !NM_CHAVES_Q.has(nmNorm(toks[k + 1].v))) { a.push(toks[++k].v); if (toks[k + 1] && toks[k + 1].v === ",") k++; else break; } q.alvo = a; }
     else if ((w === "lado" || w === "vista") && toks[k + 1] && toks[k + 1].t === "num") { q.lado = +toks[++k].v; }
-    else if (w === "lado" || w === "vista" || w === "de") { if (!toks[k + 1]) throw new NmErro(w + " QUAL? (frente, 3/4, 3/4-direita, perfil, perfil-direito, 3/4-costas, costas ou um número de graus).", l.linha); const v = nmNorm(toks[++k].v); if (NM_LADOS[v] === undefined) throw new NmErro("Lado da câmera “" + toks[k].v + "”: use frente, 3/4, 3/4-direita, perfil, perfil-direito, 3/4-costas, 3/4-costas-direita, costas ou um número de graus (lado 30).", linha); q.lado = NM_LADOS[v]; }
+    else if (w === "lado" || w === "vista" || w === "de") { if (!toks[k + 1]) throw new NmErro(w + " QUAL? (frente, 3/4, 3/4-direita, perfil, perfil-direito, 3/4-costas, costas ou um número de graus).", linha); const v = nmNorm(toks[++k].v); if (NM_LADOS[v] === undefined) throw new NmErro("Lado da câmera “" + toks[k].v + "”: use frente, 3/4, 3/4-direita, perfil, perfil-direito, 3/4-costas, 3/4-costas-direita, costas ou um número de graus (lado 30).", linha); q.lado = NM_LADOS[v]; }
     else if (w === "lente") q.lente = toks[++k].v;
     else if (w === "formato") q.formato = toks[++k].v + (toks[k + 1] && toks[k + 1].v === ":" ? (k++, ":" + toks[++k].v) : "");
     else if (/^\d+:\d+$/.test(t.v)) q.formato = t.v;
@@ -1037,12 +1038,12 @@ function nmPersonagem(ctx, l, Q) {
       feito.anima = an.descricao + (obj ? " (" + obj + ")" : "") + (paraQ ? " para " + paraQ.tok.v : ""); }
     else if (w === "forma" || w === "vira" || w === "transforma-em" || w === "sem-forma") { /* "Kai forma sereia", "Kai vira centauro", "Kai sem-forma" */
       if (w === "sem-forma" || (nx && /^(humano|normal|nenhuma)$/.test(nmNorm(nx.v)))) { removerForma(it); if (w !== "sem-forma") k++; feito.anima = "volta a humano"; }
-      else { if (!nx || !formaDe(nx.v)) throw new NmErro(w + " QUAL forma? (" + Object.keys(FORMAS).join(", ") + "; ou a espécie: sereia, tritao, naga, centauro, lobisomem, fauno, anjo, fada, gargula, ettin, esfinge, manticora…).", l.linha); aplicarForma(it, nx.v); k++; feito.anima = "vira " + nx.v; } }
+      else { if (!nx || !formaDe(nx.v)) { const todas = Object.values(FORMAS).flatMap(F => Object.keys(F.especies || {})), sg = nx && nmParecida(nx.v, todas); throw new NmErro(w + " QUAL forma?" + (sg ? " Quis dizer “" + sg + "”?" : "") + " Há " + todas.length + ": " + todas.join(", ") + ".", l.linha); } aplicarForma(it, nx.v); k++; feito.anima = "vira " + nx.v; } }
     else if (w === "acrescenta" || w === "tira-parte" || (w === "tira" && nx && (PARTES_FORMA[nmNorm(nx.v)] || PARTE_SIN[nmNorm(nx.v)]))) { /* "Kai acrescenta asas membrana abre 1", "Kai tira asas" */
       if (!nx) throw new NmErro(w + " O QUÊ? Partes: " + Object.keys(PARTES_FORMA).join(", ") + " (ex.: “" + it.name + " acrescenta asas membrana”, “" + it.name + " acrescenta cabeca touro”).", l.linha);
       const parte = nmNorm(nx.v); k++;
       if (w !== "acrescenta") { try { tirarParte(it, parte); } catch (e) { throw new NmErro(e.message, l.linha); } feito.anima = "tira " + parte; }
-      else { let estilo = null; const P0 = PARTES_FORMA[PARTE_SIN[parte] || parte]; if (P0 && toks[k + 1] && toks[k + 1].t === "pal" && (P0.estilos || []).some(e => nmNorm(e) === nmNorm(toks[k + 1].v))) { estilo = P0.estilos.find(e => nmNorm(e) === nmNorm(toks[k + 1].v)); k++; } else if (P0 && toks[k + 1] && toks[k + 1].t === "num" && (P0.estilos || []).includes(String(toks[k + 1].v))) { estilo = String(toks[k + 1].v); k++; } else if (P0 && (P0.estilos || []).length && toks[k + 1] && toks[k + 1].t === "pal" && !(toks[k + 2] && toks[k + 2].t === "num") && !NM_CHAVES_P.has(nmNorm(toks[k + 1].v))) { estilo = nmNorm(toks[k + 1].v); k++; }
+      else { let estilo = null; const P0 = PARTES_FORMA[PARTE_SIN[parte] || parte]; if (P0 && toks[k + 1] && toks[k + 1].t === "pal" && (P0.estilos || []).some(e => nmNorm(e) === nmNorm(toks[k + 1].v))) { estilo = P0.estilos.find(e => nmNorm(e) === nmNorm(toks[k + 1].v)); k++; } else if (P0 && toks[k + 1] && toks[k + 1].t === "num" && (P0.estilos || []).some(e => /^\d+$/.test(e)) && !(toks[k + 2] && toks[k + 2].t === "num")) { estilo = String(toks[k + 1].v); k++; } else if (P0 && (P0.estilos || []).length && toks[k + 1] && toks[k + 1].t === "pal" && !(toks[k + 2] && toks[k + 2].t === "num") && !NM_CHAVES_P.has(nmNorm(toks[k + 1].v))) { estilo = nmNorm(toks[k + 1].v); k++; }
         const vals = {}; while (toks[k + 1] && toks[k + 1].t === "pal" && toks[k + 2] && toks[k + 2].t === "num") { vals[nmNorm(toks[k + 1].v)] = +toks[k + 2].v; k += 2; }
         try { acrescentarParte(it, parte, estilo, vals); } catch (e) { throw new NmErro(e.message, l.linha); } feito.anima = "acrescenta " + parte + (estilo ? " " + estilo : ""); } }
     else if (w === "forma-altura") { if (!it.params.forma) throw new NmErro(it.name + " não tem forma.", l.linha); it.formaAltura = +nx.v || 0; k++; }

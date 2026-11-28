@@ -1465,7 +1465,10 @@ ${EXEMPLO_FILME}
     foice, pinca, canhao) · maos (garras, gigantes) · bracos-mecanicos · pernas (bicho, casco, ave, uma, curupira, pau, rodas, nuvem,
     inseto) · baixo (sereia, naga, fantasma, tentaculos, aranha, escorpiao, ave, fogo, agua, pedra, ar, gelo, lava, sombra, raio,
     planta, cavalo, boi, leao, lencol). Números depois da parte vão para a pose dela: "Kai acrescenta asas membrana abre 1 bate 40".
-    Trocar de forma mantém as partes acrescentadas; "Kai sem-forma" tira tudo.
+    Trocar de forma mantém as partes acrescentadas; "Kai sem-forma" tira tudo. "tira" só vale para partes que a pessoa tem.
+    Sinônimos: rabo = cauda, asa = asas, chifre = chifres, orelha = orelhas, medusa = cabelo-serpentes, gorro = chapeu,
+    serafim = asas-seis, corpo / parte-baixo = baixo. As asas da SIRENA são do corpo de ave: "Kai anexo corpo abre 1" ou
+    "Kai forma-pose asas-abertas" (não "asas").
     POSTURA BASE: cada forma já vem com o corpo certo e ela vale POR CIMA de qualquer pose ou animação — zumbi com os braços à
       frente, troll e gorila curvados com braços até o joelho, goblin de joelhos dobrados, corcunda, rastejante de quatro. A cabeça
       também muda de tamanho (grey, chibi, gnomo; cabeça gigante 2,2×, minúscula 0,5×). "Kai sem-forma" desfaz tudo.
@@ -1485,7 +1488,7 @@ ${EXEMPLO_FILME}
     asas-erguidas, batendo-asas · cauda: erguida, baixa, enrolada, de-lado · bracos4/bracos6: bracos-abertos, bracos-juntos ·
     elemental: alto, baixo · digitigrado: agachado · doisCotovelos: bracos-dobrados, bracos-esticados · bracosTentaculo: enrolados,
     soltos · cila: tentaculos-abertos, tentaculos-juntos, erguida · lencol e encapuzado: flutuando, alto · sirena: asas-abertas, asas-fechadas · serafim: asas-abertas, asas-cobrindo · nuvem e
-    elemental2: alto, baixo · saci: pulando · homemEscorpiao: ferrao-erguido · harpia:
+    elemental2: alto, baixo · saci: pulando · homemEscorpiao: ferrao-erguido · ictiocentauro: nadando, deitado · harpia:
     asas-abertas, asas-erguidas, asas-fechadas (os braços-asas abrem) · pernasAve: agachado. As outras (corcunda, esqueleto,
     mumia, ciclope, cabecaAnimal…) não têm postura pronta: use a pose do corpo ("Kai pose …") e a do anexo. Altura livre acima do chão: "Kai forma-altura 4" (R).
   POSE DE UM ANEXO (números): "Kai cauda curva 40 balanca 20", "Kai asas abre 0.3 bate 30", "Kai anexo corpo dobra 0",
@@ -1541,7 +1544,8 @@ ${EXEMPLO_FILME}
         Bolha em (1.5,-1.5)
   NO FILME: quando a pessoa anda, o corpo trocado anda junto — as patas do centauro e da aracne seguem o passo, a cauda balança,
     a névoa, a cauda de peixe e os tentáculos ondulam. Asas e posturas mudam por plano ("0s Leo asas abre 1 bate 60").
-  LIMITAÇÕES: a cabeça extra é uma cópia da cabeça (mesma expressão); a esfinge mostra só a cabeça humana; as partes novas são
+  LIMITAÇÕES: vários corpos do folclore e os mascotes são o corpo humano com cabeça, cauda e proporções trocadas (sem pelo nem
+    fantasia de pelúcia); a cabeça extra é uma cópia da cabeça (mesma expressão); a esfinge mostra só a cabeça humana; as partes novas são
     sólidos lisos (tubos e elipsoides), mais simples que a malha do corpo humano.`;
 }
 
