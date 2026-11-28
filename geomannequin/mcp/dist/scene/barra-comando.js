@@ -10,18 +10,22 @@ import { compilarName } from "./name-dsl.js";
 import { ltExpandir } from "./lote.js";
 import { delInst, dupInst } from "./modelo.js";
 import { removerObjeto, duplicarObjeto } from "./cenario.js";
+import { removerForma } from "./formas.js";
 
 const BC_M = 0.114, bcN = v => +(+v * BC_M).toFixed(2);
 const bcNome = s => /^[A-Za-zÀ-ÿ][\wÀ-ÿ]*$/.test(s) ? s : '"' + String(s).replace(/"/g, "") + '"';
 /* a cena da tela em texto (elenco + um quadro com posições, giros e objetos) */
 function dslDoPalco() {
   const gente = SCN.list.filter(it => it.name && it.name !== "__vazio__"), objs = SCN.objetos || [];
-  const elenco = gente.map(it => "  " + bcNome(it.name)).concat(objs.filter(o => o.animal && o.nome).map(o => "  " + bcNome(o.nome) + " animal " + o.animal.especie + (o.animal.escala && Math.abs(o.animal.escala - 1) > 0.01 ? " escala " + (+o.animal.escala).toFixed(2) : "")));
+  const elenco = gente.map(it => "  " + bcNome(it.name) + (it.params.forma ? " forma " + (it.params.formaEspecie || it.params.forma) : "")).concat(objs.filter(o => o.animal && o.nome).map(o => "  " + bcNome(o.nome) + " animal " + o.animal.especie + (o.animal.escala && Math.abs(o.animal.escala - 1) > 0.01 ? " escala " + (+o.animal.escala).toFixed(2) : "")));
   const linhas = [];
-  for (const o of objs) { if (o.animal || o.chao || o.tipo === "corda") continue; const nm = o.nome || (o.tipo + o.id);
+  for (const o of objs) { if (o.animal || o.chao || o.tipo === "corda" || o.anexo || o.tipo === "anexo") continue; const nm = o.nome || (o.tipo + o.id);
     linhas.push("  objeto " + o.tipo + ' "' + String(nm).replace(/"/g, "") + '" em (' + bcN(o.x || 0) + "," + bcN(o.z || 0) + ")" + (o.giro ? " gira " + Math.round(o.giro) : "") + (o.base ? " base " + bcN(o.base) : "") + (o.modelo ? " modelo " + o.modelo : "") + (o.vagoes !== undefined ? " vagoes " + o.vagoes : "")); }
   for (const o of objs) if (o.animal && o.nome) linhas.push("  " + bcNome(o.nome) + " em (" + bcN(o.x || 0) + "," + bcN(o.z || 0) + ")" + (o.giro ? " gira " + Math.round(o.giro) : ""));
   for (const it of gente) linhas.push("  " + bcNome(it.name) + " em (" + bcN(it.params.wx || 0) + "," + bcN(it.params.wz || 0) + ")" + (it.params.wRot ? " gira " + Math.round(it.params.wRot) : ""));
+  /* a pose dos anexos da forma (cauda, asas…) e a altura da forma */
+  for (const it of gente) { if (!it.params.forma) continue; for (const [g, v] of Object.entries(it.formaPose || {})) { const nums = Object.entries(v || {}).filter(([, x]) => typeof x === "number"); if (nums.length) linhas.push("  " + bcNome(it.name) + " anexo " + g + " " + nums.map(([kk, x]) => kk + " " + (+x.toFixed(3))).join(" ")); }
+    if (it.formaAltura) linhas.push("  " + bcNome(it.name) + " forma-altura " + (+it.formaAltura.toFixed(3))); }
   for (const it of gente) { if (it.embarcadoEm && it.embarcadoEm.veiculo) linhas.push("  " + bcNome(it.name) + " embarca " + bcNome(it.embarcadoEm.veiculo) + " assento " + it.embarcadoEm.assento); else if (it.montadoEm) linhas.push("  " + bcNome(it.name) + " monta " + bcNome(it.montadoEm)); else if (it.apoioEm) { const q = objs.find(o => o.id === it.apoioEm); if (q && q.nome && /cadeira|banco|sofa|poltrona|cama|caixa|degrau|trono/.test(q.tipo) && (it.params.hipFlexL || 0) > 50) linhas.push("  " + bcNome(it.name) + " senta-em " + bcNome(q.nome)); } }
   return "elenco\n" + (elenco.length ? elenco.join("\n") : "  __ninguem__") + "\nquadro 1\n" + linhas.join("\n") + "\n";
 }
@@ -71,11 +75,13 @@ function aplicarLinhaNoPalco(linha, opts = {}) {
     if (pose) { live.poseNome = pb.poseNome || live.poseNome || null; if (pb.exprNome) live.exprNome = pb.exprNome; }
     let mexeu = pose; for (const k of Object.keys(pb.params)) { if (pose && POSEKEYS.has(k)) live.params[k] = pb.params[k]; else if (!igual(pb.params[k], pa.params[k])) { live.params[k] = pb.params[k]; mexeu = true; } }
     if (Number.isInteger(pb.apoioEm) && B.objetos && B.objetos[pb.apoioEm] && !igual(pb.apoioEm, pa.apoioEm)) { const nm = B.objetos[pb.apoioEm].nome, q = (SCN.objetos || []).find(o => o.nome === nm); if (q) { live.apoioEm = q.id; mexeu = true; } }
-    for (const k of ["embarcadoEm", "montadoEm", "oculto", "papel"]) if (!igual(pb[k], pa[k]) && pb[k] !== undefined) { live[k] = pb[k]; mexeu = true; }
+    for (const k of ["embarcadoEm", "montadoEm", "oculto", "papel", "formaPose", "formaAltura", "formaAntes"]) if (!igual(pb[k], pa[k]) && pb[k] !== undefined) { live[k] = pb[k]; mexeu = true; }
+    /* forma de corpo trocada ou tirada: a pose dos anexos e o que desfazer vêm juntos */
+    if ((pb.params.forma || null) !== (pa.params.forma || null)) { if (!pb.params.forma) { removerForma(live); } else { live.formaPose = JSON.parse(JSON.stringify(pb.formaPose || {})); live.formaAltura = pb.formaAltura || 0; if (pb.formaAntes) live.formaAntes = JSON.parse(JSON.stringify(pb.formaAntes)); } mexeu = true; }
     if (mexeu) mudou.push(pb.name + (pose ? ": pose" : ": posição")); }
   /* objetos e animais: novos entram; os que a linha mexeu mudam */
   const chave = o => o.nome || o.tipo;
-  for (const ob of B.objetos || []) { if (ob.chao) continue; const oa = (A.objetos || []).find(x => chave(x) === chave(ob) && x.tipo === ob.tipo), live = (SCN.objetos || []).find(x => chave(x) === chave(ob) && x.tipo === ob.tipo);
+  for (const ob of B.objetos || []) { if (ob.chao || ob.anexo || ob.tipo === "anexo") continue; /* partes de forma: refeitas pela forma da pessoa */ const oa = (A.objetos || []).find(x => chave(x) === chave(ob) && x.tipo === ob.tipo), live = (SCN.objetos || []).find(x => chave(x) === chave(ob) && x.tipo === ob.tipo);
     if (!oa || !live || (!citado(ob.nome) && oa)) { if (!live) { const novo = JSON.parse(JSON.stringify(sceneState())); novo.objetos = (novo.objetos || []).concat([ob]); loadScene(novo); mudou.push((ob.nome || ob.tipo) + " entrou na cena"); } continue; }
     let algum = false; for (const k of Object.keys(ob)) { if (k === "id") continue; if (!igual(ob[k], oa[k])) { live[k] = JSON.parse(JSON.stringify(ob[k])); algum = true; } } if (algum) mudou.push((ob.nome || ob.tipo) + " mudou"); }
   /* efeitos: os que a linha criou */

@@ -16,7 +16,8 @@ import { POSE_OBJETO } from "./poses-tres-mil.js";
 import { bibliotecaAnimacoes } from "./animacao.js";
 import { PRECONFIG } from "./preconfig.js";
 import { SITUACOES, ST_FAMILIAS } from "./situacoes.js";
-import { TIPOS_OBJETO, COMPOSTOS } from "../engine/index.js";
+import { TIPOS_OBJETO, COMPOSTOS, FORMAS } from "../engine/index.js";
+import { MANEQUINS, mqFormaDe, mqLinha } from "./manequins.js";
 
 const cxNorm = t => String(t == null ? "" : t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 /* texto de busca: separa camelCase e pontuação em palavras */
@@ -62,7 +63,7 @@ function cxEmocao(expr, texto) { const e = expr || ""; for (const [k, re] of Obj
 const cxTodos = (lista, txt) => { const out = new Set(); for (const [re, k] of lista) if (re.test(txt)) out.add(k); return [...out]; };
 /* ---------- índice (montado na primeira busca) ---------- */
 let CX_IDX = null;
-const i_tipoPalavra = t => ({ pose: "pose solo", interacao: "interacao dupla contato", grupo: "grupo", situacao: "situacao narrativa cena historia", animacao: "animacao movimento", preset: "camera preset", objeto: "objeto", lugar: "lugar local cenario" })[t] || "";
+const i_tipoPalavra = t => ({ pose: "pose solo", interacao: "interacao dupla contato", grupo: "grupo", situacao: "situacao narrativa cena historia", animacao: "animacao movimento", preset: "camera preset", objeto: "objeto", lugar: "lugar local cenario", manequim: "manequim corpo forma criatura bicho" })[t] || "";
 function cxItemBase(o) { const txt = [o.nome, (o.apelidos || []).join(" "), o.en || "", o.tag || "", o.desc || ""].join(" "), tagTxt = (o.tag || "") + " " + txt;
   const generos = cxTodos(CX_GEN, tagTxt), funcoes = cxTodos(CX_FUNC, tagTxt), lugares = cxTodos(CX_LUGAR, tagTxt);
   return Object.assign(o, { arvore: (o.tag || "Outras").split("/").map(s => s.trim()).filter(Boolean), generos: generos.length ? generos : ["cotidiano"], funcoes, lugares, busca: cxPalavras(txt + " " + generos.join(" ") + " " + funcoes.join(" ") + " " + lugares.join(" ")) + " " + i_tipoPalavra(o.tipo) + cxPalavras((CX_EIXOS.nivel[o.nivel] || "") + " " + (CX_EIXOS.emocao[o.emocao] || "") + " " + (CX_EIXOS.intensidade[o.intensidade] || "") + " " + generos.map(g => CX_EIXOS.genero[g]).join(" ") + " " + lugares.map(g => CX_EIXOS.lugar[g]).join(" ")) }); }
@@ -97,6 +98,10 @@ function cxMontar() { const itens = [], B = pdParams({});
     if (T.shonen) { /* objetos de mangá de ação: 15 modelos (5 cores × 3 estados), cada um é um item */ const gn = CX_GSH[g] || "Outros"; i.arvore = ["Objetos", "Mangá de ação", gn]; i.tag = "Mangá de ação/" + gn; i.generos = ["acao"].concat(i.generos.filter(x => x !== "cotidiano")); i.busca += " manga shonen anime acao ";
       for (const md of T.modelos || []) { const [c, e] = md.split("-"), j = Object.assign({}, i, { id: "obj:" + tipo + "@" + md, nome: t.nome + " — " + c + (e === "novo" ? "" : ", " + e), apelidos: [t.nome], modelo: md, busca: i.busca + " " + c + " " + e + " " + cxNorm(md) + " " }); j.arvore = i.arvore.concat([e === "novo" ? "Novos" : e === "quebrado" ? "Quebrados" : "Energizados"]); itens.push(j); } }
     itens.push(i); }
+  /* os 68 MANEQUINS (planos corporais) e as espécies de cada um: forma do humano ("Kai forma sereia") ou animal ("Rex animal canguru") */
+  for (const m of MANEQUINS) for (const e of m.especies) { const nm = e.replace(/([A-Z])/g, " $1").toLowerCase(), F = m.tipo === "forma" ? FORMAS[mqFormaDe(e)] : null;
+    const i = cxItemBase({ id: "mq:" + e, tipo: "manequim", ref: e, nome: nm + " — " + m.nome, apelidos: [nm, e], en: "", tag: "Manequins/" + m.grupo + "/" + m.n + ". " + m.nome, desc: m.serve + " " + (F ? F.serve + " " + F.nome : ""), pessoas: 1, nivel: "empe", intensidade: 1, emocao: "neutra", contato: false, objeto: false });
+    i.arvore = ["Manequins", m.grupo, m.n + ". " + m.nome]; i.mq = m.n; i.mqTipo = m.tipo; i.serve = m.serve; i.busca += " " + cxNorm(e) + " " + cxNorm(nm) + " " + cxPalavras(m.serve) + " "; itens.push(i); }
   /* lugares prontos (local preset): planta com chão, paredes, objetos, marcas e câmera sugerida */
   try { for (const l of listaLocaisProntos()) { const i = cxItemBase({ id: "lugar:" + l.tipo, tipo: "lugar", ref: l.tipo, nome: l.nome, apelidos: [l.tipo], en: "", tag: "Lugares/" + (l.grupo === "interior" ? "Interior" : "Exterior"), desc: l.desc + " " + (l.marcas || []).join(" "), pessoas: 1, nivel: "em-pe", intensidade: 1, emocao: "neutra", contato: false, objeto: true });
     i.arvore = ["Lugares", l.grupo === "interior" ? "Interior" : "Exterior"]; i.busca += " " + cxNorm(l.tipo) + " " + cxRaiz(cxNorm(l.tipo)) + " "; i.camera = l.camera; i.marcas = l.marcas || [];
@@ -145,6 +150,7 @@ function cxLinha(item, nomes0 = []) { const q = x => /^[A-Za-zÀ-ÿ][\wÀ-ÿ]*$/
   case "grupo": return "grupo-pose " + item.ref + (nomes.length ? " com " + nomes.slice(0, item.pessoas).join(", ") : ""); case "situacao": return "situacao " + item.ref + (nomes.length ? " com " + nomes.slice(0, item.pessoas).join(", ") : ""); case "animacao": return "0s " + n[0] + " anima " + item.ref;
   case "preset": return "cena preset " + item.ref + " com " + n.slice(0, Math.max(1, item.pessoas)).join(", ");
   case "objeto": { const nm = item.ref.charAt(0).toUpperCase() + item.ref.slice(1); return "objeto " + item.ref + ' "' + nm + '" em (1.5,0)' + (item.modelo ? " modelo " + item.modelo : ""); }
+  case "manequim": { const m = MANEQUINS.find(x => x.n === item.mq); return m ? mqLinha(m, item.ref, m.tipo === "forma" ? nomes[0] : undefined) : ""; }
   case "lugar": return "local preset " + item.ref + (item.variante ? " variante " + item.variante : ""); } return ""; }
 /* como usar o objeto (segunda linha do bloco de texto) */
 function cxUsoObjeto(item, quem = "Kai") { const nm = item.ref.charAt(0).toUpperCase() + item.ref.slice(1); return !item.uso ? "" : item.uso === "segura" ? quem + " segura " + item.ref : quem + " " + item.uso + " " + nm; }
@@ -162,6 +168,7 @@ function cxMiniatura(item, o = {}) { try { if (item.tipo === "pose") return pdMi
     if (item.tipo === "situacao") return cxMiniaturaGrupo(SITUACOES[item.ref], o);
     if (item.tipo === "interacao") { const d = PARES[item.ref]; if (d) return cxMiniaturaGrupo({ nome: item.nome, papeis: [{ pose: (d.A && d.A.pose) || "empe", x: 0, z: 0, g: 0 }, { pose: (d.B && d.B.pose) || "empe", x: -(d.l || 0) * 0.114, z: (d.f || 3) * 0.114, g: d.giro || 180 }] }, o); }
     if (item.tipo === "objeto") return pdMiniaturaItem({ tipo: "objeto", v: item.ref + (item.modelo ? "@" + item.modelo : "") });
+    if (item.tipo === "manequim") return pdMiniaturaItem({ tipo: item.mqTipo === "forma" ? "forma" : "especie", v: item.ref });
     if (item.tipo === "lugar") return pdMiniaturaItem({ tipo: "localpronto", v: item.ref + (item.variante ? "@" + item.variante : "") });
     if (item.tipo === "preset") { const d = PRECONFIG[item.ref]; if (d && d.arranjo) return cxMiniaturaGrupo({ nome: d.nome, papeis: d.papeis.map(p => { const a = d.arranjo[p] || {}; return { pose: a.pose || "empe", x: a.x || 0, z: a.z || 0, g: a.g || 0 }; }) }, o); }
   } catch (e) { } return ""; }

@@ -23,7 +23,8 @@ import { ESGRIMA, GOLPES, ACOES, ALIAS_PEGADA, PEGADA_PADRAO, trilhaDoGolpe } fr
 import { nrExpandirTexto, nrVerificar } from "./narrativa.js";
 import { ELEMENTOS } from "../engine/index.js";
 import { VT_CAMINHOS, vtPonto, vtAncora, vtCaminho, vtNoCaminho } from "./vfx-trajeto.js";
-import { pontosLocaisDoObjeto, partesDoObjeto } from "../engine/index.js";
+import { pontosLocaisDoObjeto, partesDoObjeto, formaDe, FORMAS, formaDef } from "../engine/index.js";
+import { aplicarForma, removerForma, formaPose, formaPostura } from "./formas.js";
 import { ACOES_LUTA } from "./acoes-luta.js";
 import { leituraBlocking, aplicarCameraBlk } from "./blocking.js";
 import { travarPes, apoioNoTempo, animacaoGiro, animacaoAndarAte } from "./movimento.js";
@@ -379,7 +380,7 @@ function bibliotecaLocais() {
 /* o cenário que está no palco → código DSL (para salvar depois de montar à mão ou ler uma planta) */
 function localDoPalco(nome) {
   const f = v => Math.round(v / NM_M * 100) / 100, linhas = ["local \"" + (nome || "Meu local") + "\" unidade m origem (0,0)"];
-  SCN.objetos.forEach(o => { const t = o.tipo === "caixa" && o.chao ? "chao retangulo " + f(o.x - o.larg / 2) + "," + f(o.z - o.prof / 2) + " a " + f(o.x + o.larg / 2) + "," + f(o.z + o.prof / 2) : null;
+  SCN.objetos.forEach(o => { if (o.anexo || o.tipo === "anexo") return; /* partes de forma de corpo: vêm da forma da pessoa */ const t = o.tipo === "caixa" && o.chao ? "chao retangulo " + f(o.x - o.larg / 2) + "," + f(o.z - o.prof / 2) + " a " + f(o.x + o.larg / 2) + "," + f(o.z + o.prof / 2) : null;
     if (t) { linhas.push("  " + t); return; }
     linhas.push("  " + o.tipo + " \"" + (o.nome || o.tipo).replace(/"/g, "'") + "\" em (" + f(o.x) + "," + f(o.z) + ")" + (o.giro ? " gira " + Math.round(o.giro) : "") + " tamanho " + f(o.larg) + "x" + f(o.prof) + "x" + f(o.alt) + (o.base && o.emAr ? " base " + f(o.base) : "") + (o.col ? " cor " + o.col.fill : "")); });
   if (SCN.localAtual) { for (const [k, v] of Object.entries(SCN.localAtual.marcas || {})) linhas.push("  marca \"" + k + "\" em (" + f(v[0]) + "," + f(v[1]) + ")");
@@ -406,6 +407,8 @@ function nmLerElenco(bloco, ctx) {
       else if (w === "figurante" || w === "figurantes" || w === "extra" || w === "extras" || w === "multidao") { e.papel = "figurante"; e.grupo = true; }
       else if (w === "corpo") { const a = toks[k + 1] ? toks[k + 1].v : ""; const b = toks[k + 2] && /^(magro|medio|médio|atletico|atlético|musculoso|cheio)$/i.test(toks[k + 2].v) ? toks[k + 2].v : null; e.corpo = b ? a + " " + b : a; k += b ? 2 : 1; }
       else if (w === "crianca" || w === "criança" || w === "menino" || w === "menina") e.corpo = w;
+      else if (w === "forma" || w === "e-um" || w === "como") { const f = toks[k + 1] && formaDe(toks[k + 1].v); if (!f) throw new NmErro("forma QUAL? (" + Object.keys(FORMAS).join(", ") + "; ou a espécie: sereia, naga, centauro, lobisomem, anjo, fada, ettin, esfinge…).", l.linha); e.forma = toks[++k].v; }
+      else if (!/^(gigante|tita|titã|miniatura|normal|anao|anão)$/.test(w) && formaDe(w) && !e.animal) e.forma = toks[k].v;
       else if (w === "cor") { e.cor = toks[++k].v; }
       else if (w === "animal" || w === "bicho") { const sp = toks[k + 1] && qdEspecie(toks[k + 1].v); if (!sp) throw new NmErro("animal QUAL? (" + Object.keys(QD_ESPECIES).join(", ") + ").", l.linha); e.animal = sp; k++; }
       else if (w === "sela" || w === "selado") e.sela = true;
@@ -435,7 +438,8 @@ function nmManequim(ctx, nome, criar = true) {
   it = addInst({ wx: 0, wz: 0 }, nome, true);
   if (e) { const m = apiFor(it); if (e.corpo) try { m.corpo(nmNorm(e.corpo).replace(/ /g, "_").replace(/_(magro|medio|atletico|musculoso|cheio)$/, " $1")); } catch (er) { try { m.corpo(e.corpo); } catch (e2) { } }
     if (e.tipoCorpo) { const pr = NM_TIPO_CORPO[e.tipoCorpo]; Object.assign(it.params, pr.params); if (pr.paira) it.params.bodyLift = pr.paira * NM_M / (it.params.tamanho || 1); }
-    if (e.tamanho) it.params.tamanho = Math.max(0.02, Math.min(40, +e.tamanho)); it.col = { fill: e.hex, ink: nmTinta(e.hex) }; it.papel = e.papel; }
+    if (e.tamanho) it.params.tamanho = Math.max(0.02, Math.min(40, +e.tamanho)); it.col = { fill: e.hex, ink: nmTinta(e.hex) }; it.papel = e.papel;
+    if (e.forma) { aplicarForma(it, e.forma, e.tamanho ? { tamanho: e.tamanho } : {}); if (e.tamanho) it.params.tamanho = Math.max(0.02, Math.min(40, +e.tamanho)); } }
   return it;
 }
 
@@ -495,7 +499,7 @@ function nmCabQuadro(cab, linha) {
 }
 const NM_HORAS = { manha: [-60, 25, "manhã"], "manhã": [-60, 25, "manhã"], dia: [-40, 55, "dia"], "meio-dia": [-20, 75, "meio-dia"], tarde: [60, 22, "fim de tarde"], "fim-de-tarde": [60, 15, "fim de tarde"], entardecer: [70, 10, "entardecer"], noite: [30, 8, "noite"], interior: [-30, 60, "interior"] };
 const NM_CHAVES_Q = new Set(["celula", "recorte", "junto", "tom", "velocidade", "duracao", "camera-move", "movimento", "hora", "luz", "local", "continua", "novo", "corte", "plano", "angulo", "alvo", "lado", "lente", "formato", "tamanho", "funcao", "legenda", "titulo", "camera", "elevacao", ...Object.keys(NM_PLANOS), ...Object.keys(NM_ANGULOS), ...Object.keys(NM_TAMANHOS)]);
-const NM_CHAVES_P = new Set(["anda-por", "corre-por", "caminha-por", "gesto", "atitude", "postura", "papel", "conversa", "tom", "anima", "pescoco", "coluna", "ombros", "perna", "pe", "braco", "em", "frente-de", "atras-de", "atrás-de", "ao-lado-de", "esquerda-de", "direita-de", "perto-de", "distancia", "distância", "nivel", "nível", "sobre", "gira", "vira-para", "anda-ate", "corre-ate", "espera", "aguarda", "descansa", "oferece", "pede", "entrega", "recebe", "aponta", "acena", "cumprimenta", "abre-porta", "bebe", "le", "atende", "olha-relogio", "encolhe-ombros", "chora", "ri", "cai-de-joelhos", "coca-cabeca", "cruza-bracos", "espreguica", "boceja", "comemora", "suspira", "bate-palmas", "grita", "sussurra", "berra", "cochicha", "fala-radio", "radio", "monta", "montar", "cavalga", "desmonta", "apeia", "escala", "gigante", "anao", "anão", "fada", "titã", "tita", "miniatura", "paira", "flutua", "voa", "voa-ate", "voa-até", "voa-para", "pousa", "aterrissa", "sobre-mao", "sobre-mão", "sobre-ombro", "sobre-cabeca", "sobre-cabeça", "sobre-costas", "sobre-dorso", "sobre-pescoco", "sobre-pescoço", "inclina-corpo", "tomba-corpo", "de-lado", "de-cabeca-para-baixo", "anda", "caminha", "corre", "pega", "pegar", "larga", "largar", "solta", "soltar", "joga", "jogar", "arremessa", "passa", "pula", "mergulha", "nada", "engatinha", "rasteja", "anda-agachado", "cai", "levanta-se", "rola", "olha", "olha-para", "pose", "acao", "ação", "expressao", "expressão", "intensidade", "segura", "como", "interacao", "interação", "interage", "com", "efeito", "molejo", "fala", "sai", "some", "oculto", "centro", "fundo", "frente", "deitado", "sentado", "senta-em", "senta-na", "senta-no", "sentado-em", "sentada-em", "deita-em", "deita-na", "deita-no", "deitado-em", "deitada-em", "deita", "toca", "usa", "toca-em", "efeitos", "com-efeitos", "mao-dir", "mao-esq", "maos", "mao-direita", "mao-esquerda", "cruza", "cruza-pernas", "cruza-tornozelos", "naturaliza", "naturaliza-bracos"]);
+const NM_CHAVES_P = new Set(["forma-altura", "forma-pose", "postura-forma", "forma", "vira", "transforma-em", "sem-forma", "cauda", "asas", "anexo", "parte-baixo", "bracos-extras", "anda-por", "corre-por", "caminha-por", "gesto", "atitude", "postura", "papel", "conversa", "tom", "anima", "pescoco", "coluna", "ombros", "perna", "pe", "braco", "em", "frente-de", "atras-de", "atrás-de", "ao-lado-de", "esquerda-de", "direita-de", "perto-de", "distancia", "distância", "nivel", "nível", "sobre", "gira", "vira-para", "anda-ate", "corre-ate", "espera", "aguarda", "descansa", "oferece", "pede", "entrega", "recebe", "aponta", "acena", "cumprimenta", "abre-porta", "bebe", "le", "atende", "olha-relogio", "encolhe-ombros", "chora", "ri", "cai-de-joelhos", "coca-cabeca", "cruza-bracos", "espreguica", "boceja", "comemora", "suspira", "bate-palmas", "grita", "sussurra", "berra", "cochicha", "fala-radio", "radio", "monta", "montar", "cavalga", "desmonta", "apeia", "escala", "gigante", "anao", "anão", "fada", "titã", "tita", "miniatura", "paira", "flutua", "voa", "voa-ate", "voa-até", "voa-para", "pousa", "aterrissa", "sobre-mao", "sobre-mão", "sobre-ombro", "sobre-cabeca", "sobre-cabeça", "sobre-costas", "sobre-dorso", "sobre-pescoco", "sobre-pescoço", "inclina-corpo", "tomba-corpo", "de-lado", "de-cabeca-para-baixo", "anda", "caminha", "corre", "pega", "pegar", "larga", "largar", "solta", "soltar", "joga", "jogar", "arremessa", "passa", "pula", "mergulha", "nada", "engatinha", "rasteja", "anda-agachado", "cai", "levanta-se", "rola", "olha", "olha-para", "pose", "acao", "ação", "expressao", "expressão", "intensidade", "segura", "como", "interacao", "interação", "interage", "com", "efeito", "molejo", "fala", "sai", "some", "oculto", "centro", "fundo", "frente", "deitado", "sentado", "senta-em", "senta-na", "senta-no", "sentado-em", "sentada-em", "deita-em", "deita-na", "deita-no", "deitado-em", "deitada-em", "deita", "toca", "usa", "toca-em", "efeitos", "com-efeitos", "mao-dir", "mao-esq", "maos", "mao-direita", "mao-esquerda", "cruza", "cruza-pernas", "cruza-tornozelos", "naturaliza", "naturaliza-bracos"]);
 /* ponto do mundo (R) para um alvo: personagem, marca, região, (x,z) em metros, objeto */
 function nmPontoDe(ctx, tok, toks, k) {
   if (tok.t === "tupla") return [nmXZ(tok.v), k + 1];
@@ -577,7 +581,8 @@ function nmPousarAveEm(o, it, parte) { if (!o || !it) return; const g0 = amChaoM
   o.x = P[0]; o.z = P[2]; o.base = top - g0 - 0.05; o.emAr = true; o.sobre = null; o.giro = it.params.wRot || 0; o.animal.pousadoEm = it.name; }
 function nmAnimalLinha(ctx, l, Q, nome, toks, k) {
   const o = nmAnimal(ctx, nome), feito = { nome }, mudancas = [], ave = qdEhAve(o), cria = qdEhCriatura(o), alado = !ave && !cria && !!(QD_ESPECIES[qdEspecie(o.animal.especie)] || {}).asas;
-  const verboAnim = w => cria ? CR_VERBOS[w] : ave ? AV_VERBOS[w] : (alado && ALADO_VERBOS[w]) || AMA_VERBOS[w], posesDe = cria ? CR_POSES : ave ? AV_POSES : AM_POSES; (Q.animaisPresentes || (Q.animaisPresentes = new Set())).add(nome);
+  const plCria = cria ? ((QD_ESPECIES[qdEspecie(o.animal.especie)] || {}).plano || "") : "", VB_ALT = { anda: ["andar-criatura", "andar-patas", "rastejar-lento", "andar-esteira", "quicar"], caminha: ["andar-criatura", "andar-patas", "rastejar-lento", "andar-esteira"], nada: ["nadar", "nadar-2"], voa: ["voar-dragao", "voar-inseto", "voar-drone"], voar: ["voar-dragao", "voar-inseto", "voar-drone"], pula: ["saltar-sapo", "saltar-canguru", "quicar"], salta: ["saltar-sapo", "saltar-canguru", "quicar"], rasteja: ["rastejar", "rastejar-lento"], respira: ["respirar-criatura", "pulsar", "flutuar", "balancar-planta"] };
+  const verboAnim = w => cria ? ((VB_ALT[w] || []).find(n => AMA[n] && AMA[n].planos && AMA[n].planos.includes(plCria)) || CR_VERBOS[w]) : ave ? AV_VERBOS[w] : (alado && ALADO_VERBOS[w]) || AMA_VERBOS[w], posesDe = cria ? CR_POSES : ave ? AV_POSES : AM_POSES; (Q.animaisPresentes || (Q.animaisPresentes = new Set())).add(nome);
   const ang = p => Math.atan2(p[0] - o.x, p[1] - o.z) * 180 / Math.PI, d0 = nmAnimalEstado(o), depoisAve = [];
   for (; k < toks.length; k++) { const tk = toks[k], w = nmNorm(tk.v), nx = toks[k + 1];
     if (w === "em" || w === "at") { const [p, k2] = nmPontoDe(ctx, nx, toks, k + 1); if (!p) throw new NmErro(nome + " em ONDE?", l.linha); o.x = p[0]; o.z = p[1]; k = k2 - 1; }
@@ -1030,6 +1035,17 @@ function nmPersonagem(ctx, l, Q) {
       const an = adAcaoPara(verbo, { mao }); depois.push(() => its.forEach(x => nmTocar(Q, x, an, null)));
       if (obj) { /* com objeto: segura na mão (o objeto acompanha a mão) */ const sub = { txt: it.name + " segura " + (/\s/.test(obj) ? '"' + obj + '"' : obj), linha: l.linha }; nmPersonagem(ctx, sub, Q); }
       feito.anima = an.descricao + (obj ? " (" + obj + ")" : "") + (paraQ ? " para " + paraQ.tok.v : ""); }
+    else if (w === "forma" || w === "vira" || w === "transforma-em" || w === "sem-forma") { /* "Kai forma sereia", "Kai vira centauro", "Kai sem-forma" */
+      if (w === "sem-forma" || (nx && /^(humano|normal|nenhuma)$/.test(nmNorm(nx.v)))) { removerForma(it); if (w !== "sem-forma") k++; feito.anima = "volta a humano"; }
+      else { if (!nx || !formaDe(nx.v)) throw new NmErro(w + " QUAL forma? (" + Object.keys(FORMAS).join(", ") + "; ou a espécie: sereia, tritao, naga, centauro, lobisomem, fauno, anjo, fada, gargula, ettin, esfinge, manticora…).", l.linha); aplicarForma(it, nx.v); k++; feito.anima = "vira " + nx.v; } }
+    else if (w === "forma-altura") { if (!it.params.forma) throw new NmErro(it.name + " não tem forma.", l.linha); it.formaAltura = +nx.v || 0; k++; }
+    else if (w === "forma-pose" || w === "postura-forma") { if (!nx) throw new NmErro(w + ": qual? (ex.: sentada, nadando, empinado, asas-abertas)", l.linha); formaPostura(it, nmNorm(nx.v)); k++; }
+    else if ((w === "cauda" || w === "asas" || w === "anexo" || w === "parte-baixo" || w === "bracos-extras") && it.params.forma) { /* "Kai cauda curva 40 balanca 20", "Kai asas abre 0.3 bate 30", "Kai anexo corpo dobra 0" */
+      let ger = w === "anexo" ? (k++, nmNorm(nx.v)) : w === "parte-baixo" ? "corpo" : w === "bracos-extras" ? "bracos" : w; const vals = {};
+      while (toks[k + 1] && toks[k + 1].t === "pal" && toks[k + 2] && toks[k + 2].t === "num") { vals[nmNorm(toks[k + 1].v).replace(/ç/g, "c")] = +toks[k + 2].v; k += 2; }
+      if (!Object.keys(vals).length) throw new NmErro(w + ": diga o que mudar (ex.: “" + it.name + " cauda curva 40”, “" + it.name + " asas abre 0.3 bate 30”, “" + it.name + " cauda dobra 0 ondula 20”).", l.linha);
+      if (ger === "corpo") { const d = formaDef(it.params); ger = d && d.anexos[0] ? d.anexos[0].ger : ger; } else if (ger === "cauda") { const d = formaDef(it.params); const c = d && d.anexos.find(a => /^cauda/.test(a.ger)); if (c) ger = c.ger; }
+      formaPose(it, ger, vals); }
     else if (w === "pose") { if (!nx) throw new NmErro("pose: qual?", l.linha); const pv = pdValoresPose(nx.v, it.params, ctx, l.linha);
       if (pv.origem === "pronta") its.forEach(x => apiFor(x).poseRapida(pv.nome, { molejo: Q.molejo ?? 0.5, semente: x.name + Q.indice })); else its.forEach(x => Object.assign(x.params, pv.valores));
       its.forEach(x => { x.poseNome = pv.nome; }); feito.pose = pv.nome; k++;
@@ -1408,7 +1424,7 @@ function nmCentrar(rc, folga = 0.9, pts0, soPan) {
 const x0 = its => (its && its[0] && its[0].name) || "Kai";
 function nmDentroDe(it, ignorar) {
   const x = it.params.wx || 0, z = it.params.wz || 0, h = it.params.bodyLift || 0;
-  for (const o of SCN.objetos) { if (o.chao || (COMPOSTOS[o.tipo] && COMPOSTOS[o.tipo].passavel) || o.tipo === "floresta" || o.tipo === "castelo" || o.tipo === "casteloMagico" || o.tipo === "agua" || o.classe === "agua" || o.alt < 2 || (ignorar && ignorar.has(o.id)) || o.grip || o.gripV3 || (o.animal && o.animal.pousadoEm === it.name) || (o.emAr && (o.base || 0) > 15) || (it.montadoEm && o.nome === it.montadoEm) || (it.embarcadoEm && o.nome === it.embarcadoEm.veiculo) || (it.apoioEm && it.apoioEm === o.id) || o.nome === "pc-cadeira-" + it.name) continue; if (h >= (o.base || 0) + o.alt - 0.5) continue;
+  for (const o of SCN.objetos) { if (o.chao || (o.anexo && o.anexo.dono === it.id) || (COMPOSTOS[o.tipo] && COMPOSTOS[o.tipo].passavel) || o.tipo === "floresta" || o.tipo === "castelo" || o.tipo === "casteloMagico" || o.tipo === "agua" || o.classe === "agua" || o.alt < 2 || (ignorar && ignorar.has(o.id)) || o.grip || o.gripV3 || (o.animal && o.animal.pousadoEm === it.name) || (o.emAr && (o.base || 0) > 15) || (it.montadoEm && o.nome === it.montadoEm) || (it.embarcadoEm && o.nome === it.embarcadoEm.veiculo) || (it.apoioEm && it.apoioEm === o.id) || o.nome === "pc-cadeira-" + it.name) continue; if (h >= (o.base || 0) + o.alt - 0.5) continue;
     const dx = x - o.x, dz = z - o.z, g = (o.giro || 0) * Math.PI / 180, lx = dx * Math.cos(g) - dz * Math.sin(g), lz = dx * Math.sin(g) + dz * Math.cos(g);
     /* debaixo da mesa: quem cabe por baixo do tampo não está "dentro" dela */
     if (/^mesa/i.test(o.tipo || "")) { try { const cp = capsulas(Object.assign({}, it.params, { wx: 0, wz: 0, wRot: 0 })); if (cp.hi[1] - cp.lo[1] < (o.alt || 7) - 0.6) continue; } catch (e) { } }
@@ -1431,7 +1447,7 @@ function nmLivre() {
   return L0;
 }
 function nmPontoBloqueado(p, g0) {
-  for (const o of SCN.objetos) { if (o.chao || o.alt <= 4 || /^(arbusto|agua|animal|floresta|castelo|casteloMagico)$/.test(o.tipo) || vcEhVeiculo(o)) continue; /* veículo não é parede (e quem está dentro dele é o alvo) */ const y0 = g0 + (o.base || 0); if (p[1] < y0 - 0.5 || p[1] > y0 + o.alt + 0.5) continue; const dx = p[0] - o.x, dz = p[2] - o.z, g = (o.giro || 0) * Math.PI / 180;
+  for (const o of SCN.objetos) { if (o.chao || o.alt <= 4 || /^(arbusto|agua|animal|anexo|floresta|castelo|casteloMagico)$/.test(o.tipo) || vcEhVeiculo(o)) continue; /* veículo não é parede (e quem está dentro dele é o alvo) */ const y0 = g0 + (o.base || 0); if (p[1] < y0 - 0.5 || p[1] > y0 + o.alt + 0.5) continue; const dx = p[0] - o.x, dz = p[2] - o.z, g = (o.giro || 0) * Math.PI / 180;
     if (o.raio && /^(arvore|palmeira|cilindro|poco|coluna)$/.test(o.tipo)) { if (Math.hypot(dx, dz) < (o.raio || o.larg / 2) + 0.6) return o; continue; }
     const lx = dx * Math.cos(g) - dz * Math.sin(g), lz = dx * Math.sin(g) + dz * Math.cos(g); if (Math.abs(lx) < o.larg / 2 + 0.6 && Math.abs(lz) < o.prof / 2 + 0.6) return o; }
   return null;

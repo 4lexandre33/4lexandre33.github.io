@@ -2,7 +2,7 @@
 import { PAL_EXPORT, PAL_SCREEN, STYLES, styleName } from "./paletas.js";
 import { L } from "./modos.js";
 import { refreshScene, render, syncControls } from "./ambiente.js";
-import { gripSite, ventoNoQuadro, geometriaReferencia, DEF, newCache, renderScene, restGround } from "../engine/index.js";
+import { gripSite, ventoNoQuadro, geometriaReferencia, DEF, newCache, renderScene, restGround, formaFlags } from "../engine/index.js";
 import { atualizarFocoOrbita } from "./orbita.js";
 import {updateGrip} from "./preensao-v2.js";
 import {updateRigidGrip} from "./grip-v3.js";
@@ -82,6 +82,8 @@ function atualizarApoios(){
   const por=new Map(SCN.objetos.map(o=>[o.id,o]));
   const topo=(o,vis)=>{if(!o.sobre||!por.has(o.sobre)||vis.has(o.id)){o.sobre=o.sobre&&por.has(o.sobre)?o.sobre:null;return 0}vis.add(o.id);const s=por.get(o.sobre);return topo(s,vis)+s.alt};
   const ground=SCN.list.length?restGround(SCN.list[0].params):0;
+  // 0) Formas de corpo (sereia, centauro, asas…): os anexos seguem as juntas e a pessoa sobe até o anexo pisar no chão.
+  (SCN.antesApoios||[]).forEach(f=>{try{f(ground)}catch(e){}});
   // 1) Resolver posições dos objetos agarrados ANTES de colisão/renderização.
   SCN.objetos.forEach(o=>{
     if(o.gripV3){
@@ -136,6 +138,9 @@ function sceneList(exp,exportarReferencias=!!exp){
       o.referencia=it.cache.referencia;
     }
   });
+  /* cabeças extras (ettin, três rostos): cópias só da cabeça, ao lado da cabeça de verdade (não entram na colisão nem na escolha) */
+  SCN.list.forEach((it,i)=>{const n=formaFlags(it.params)?.cabecas||1;if(n<2||it.oculto)return;const p0=lst[i].p,g=(p0.wRot||0)*Math.PI/180,k=Math.max(0.02,p0.tamanho||1),d=1.35*k,ex=[Math.cos(g),-Math.sin(g)];
+    const lados=n===2?[-1]:n===3?[-1,1]:[-1,1,-2,2];lados.forEach((s,j)=>lst.push({p:Object.assign({},p0,{_so:"cabeca",_id:it.id+"#cab"+j,_nome:it.name,_ativo:false,wx:(p0.wx||0)+ex[0]*s*d,wz:(p0.wz||0)+ex[1]*s*d,headYaw:(p0.headYaw||0)+s*16,headRoll:(p0.headRoll||0)-s*10,bodyLift:(p0.bodyLift||0)-0.35}),pal:lst[i].pal,gy:lst[i].gy}));});
   lst.objetos=SCN.objetos.map(o=>{
     const copia={...o,_cor:corObjeto(o,exp)};
     if(o.modeloMao&&o.vistaPega==="guia")copia._guiaPega=gripSite(o,"baseMao").local;

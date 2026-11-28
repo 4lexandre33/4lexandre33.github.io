@@ -28,7 +28,7 @@ import { INTERACOES_NARRATIVAS } from "./interacoes-narrativas.js";
 import { INTERACOES_EXTRA } from "./interacoes-extra.js";
 import { INTERACOES } from "./interacoes.js";
 import { acTexto } from "./autocompletar.js";
-import { capsulas, telaDoMundo, cameraNoMundo, restGround, capsulasObjeto, partesDoObjeto, TIPOS_OBJETO, QD_ESPECIES } from "../engine/index.js";
+import { capsulas, telaDoMundo, cameraNoMundo, restGround, capsulasObjeto, partesDoObjeto, TIPOS_OBJETO, QD_ESPECIES, FORMAS } from "../engine/index.js";
 
 const PI_M = 0.114, PI_D = 180 / Math.PI;
 const piNorm = t => String(t == null ? "" : t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
@@ -183,9 +183,10 @@ function piAnalisar(q, razao, o = {}) {
       const cores = instColors(it, true), e = (o.desc || {})[it.name] || null, perto = Math.min(...L0.flatMap(c => [distCam(c.a), distCam(c.b)]));
       const angH = ang - ((it.params.headYaw || 0) + (it.params.neckTwist || 0)), olharT = Math.abs(du) < 0.02 ? (Math.abs(((angH + 540) % 360) - 180) < 90 ? ["para a câmera", "toward the camera"] : ["para longe da câmera", "away from the camera"]) : du < 0 ? ["para a esquerda do quadro", "toward frame left"] : ["para a direita do quadro", "toward frame right"];
       itens.push({ tipo: "pessoa", nome: it.name, caixa: b, dist: distCam(centro), alturaQuadro: b.cv1 - b.cv0, face: piFace(ang), anguloFace: Math.round(ang), olhar: olharT, perto, sentado: (it.params.hipFlexL || 0) > 50 && (it.params.hipFlexR || 0) > 50,
+        forma: it.params.forma ? { pt: (FORMAS[it.params.forma] || {}).nome || it.params.forma, en: PI_FORMA_EN[it.params.forma] || it.params.forma, especie: it.params.formaEspecie || null } : null,
         pose: piPose(it.poseNome), expressao: it.exprNome || null, cor: piHex(cores.fill), descricao: e, mundo: [piF2(pos[0] * PI_M), piF2(pos[2] * PI_M)], giro: it.params.wRot || 0, carta: carta(pos), alturaM: piF2(((cab ? Math.max(cab.a[1], cab.b[1]) + (cab.r || 0) : Math.max(...L0.map(c => Math.max(c.a[1], c.b[1]) + (c.r || 0)))) - Math.min(...L0.map(c => Math.min(c.a[1], c.b[1]) - (c.r || 0)))) * PI_M),
         noAr: Math.min(...L0.map(c => Math.min(c.a[1], c.b[1]) - (c.r || 0))) - g0 > 2.5, embarcado: it.embarcadoEm ? it.embarcadoEm : null, montado: it.montadoEm || null, apoio: Number.isInteger(it.apoioEm) || typeof it.apoioEm === "number" ? ((SCN.objetos || []).find(x => x.id === it.apoioEm) || {}).nome || null : null }); }
-    for (const ob of SCN.objetos || []) { if (ob.chao) continue; let caps = [], partes = []; if (!ob.animal) { try { partes = partesDoObjeto(ob, g0).filter(b => b.h && b.e); } catch (e) { partes = []; } } if (!partes.length) { try { caps = capsulasObjeto(ob, g0); } catch (e) { caps = []; } }
+    for (const ob of SCN.objetos || []) { if (ob.chao || ob.anexo) continue; /* cauda, asas, corpo de cavalo: descritos na pessoa */ let caps = [], partes = []; if (!ob.animal) { try { partes = partesDoObjeto(ob, g0).filter(b => b.h && b.e); } catch (e) { partes = []; } } if (!partes.length) { try { caps = capsulasObjeto(ob, g0); } catch (e) { caps = []; } }
       const pts = []; if (partes.length) partes.slice(0, 400).forEach(b => { for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) { const w = [0, 1, 2].map(k => b.c[k] + b.e[0][k] * b.h[0] * sx + b.e[1][k] * b.h[1] * sy + b.e[2][k] * b.h[2] * sz), t = ver(w); pts.push([t[0], t[1], 0]); } });
       else if (caps.length) caps.forEach(c => { for (const p of [c.a, c.b]) { const t = ver(p); pts.push([t[0], t[1], (c.r || 0) * t[3]]); } });
       else { const r = Math.hypot(ob.larg || 2, ob.prof || 2) / 2, y0 = g0 + (ob.base || 0); for (const [dx, dz] of [[-r, -r], [r, -r], [r, r], [-r, r]]) for (const y of [y0, y0 + (ob.alt || 2)]) { const t = ver([(ob.x || 0) + dx, y, (ob.z || 0) + dz]); pts.push([t[0], t[1], 0]); } }
@@ -221,10 +222,15 @@ function piAnalisar(q, razao, o = {}) {
   });
 }
 
+/* formas de corpo em inglês (para a IA de imagem) */
+const PI_FORMA_EN = { humano: "humanoid", atarracado: "stocky short humanoid (dwarf-like proportions)", esguio: "tall, very slender humanoid", brutamontes: "hulking brute humanoid with long arms", digitigrado: "humanoid with digitigrade animal legs (hocks and paws or hooves)",
+  cauda: "humanoid with a tail", alado: "winged humanoid (wings on the back)", bracos4: "four-armed humanoid", bracos6: "six-armed humanoid", naga: "naga: human torso, long serpent tail instead of legs", sereia: "merfolk: human torso, fish tail with a fin instead of legs",
+  fantasma: "ghost: human torso fading into a smoky tail, floating", cabecas2: "two-headed humanoid", cabecas3: "three-headed humanoid", kaiju: "giant upright kaiju monster with a thick tail", centauro: "centaur: human torso on a four-legged animal body",
+  aracne: "arachne: human torso on a giant spider body", esfinge: "human head on a lion-like body", elemental: "elemental: human torso rising from a base of fire, water or stone", ente: "tree-person with bark skin and branches", mecha: "humanoid mecha robot in armor plates" };
 /* ===== texto ===== */
 function piItemTexto(i, lingua, compacto) { const en = lingua === "en", L = en ? 1 : 0, cx = i.caixa, ret = (en ? "occupying x " : "ocupando x ") + piPc(Math.max(0, cx.u0)) + "–" + piPc(Math.min(1, cx.u1)) + "%, y " + piPc(Math.max(0, cx.v0)) + "–" + piPc(Math.min(1, cx.v1)) + "%" + (en ? " of the frame" : " do quadro");
   const desc = i.descricao && !compacto ? piCoresNoTexto(i.descricao, lingua) : null, cor = i.cor && !compacto ? piNomeCor(i.cor) : null; const p = [];
-  if (i.tipo === "pessoa") { p.push(i.nome + (desc ? " (" + desc + ")" : "")); if (i.pose) p.push(en ? "pose: " + i.pose.en : "pose: " + i.pose.pt); if (i.expressao) p.push((en ? "expression: " : "expressão: ") + piHumano(i.expressao));
+  if (i.tipo === "pessoa") { p.push(i.nome + (desc ? " (" + desc + ")" : "")); if (i.forma) p.push((en ? "body: " + i.forma.en : "corpo: " + i.forma.pt) + (i.forma.especie ? " — " + piHumano(i.forma.especie) : "")); if (i.pose) p.push(en ? "pose: " + i.pose.en : "pose: " + i.pose.pt); if (i.expressao) p.push((en ? "expression: " : "expressão: ") + piHumano(i.expressao));
     if (i.embarcado) p.push(en ? "inside the " + i.embarcado.veiculo + (i.embarcado.assento ? " (" + i.embarcado.assento + " seat)" : "") : "dentro de " + i.embarcado.veiculo + (i.embarcado.assento ? " (assento " + i.embarcado.assento + ")" : "")); if (i.montado) p.push(en ? "riding " + i.montado : "montado em " + i.montado); if (i.apoio) p.push(en ? "sitting on " + i.apoio : "sentado em " + i.apoio); if (i.noAr && !i.montado && !i.embarcado && !i.apoio) p.push(en ? "in mid-air" : "no ar");
     p.push(i.face[L] + ", " + (en ? "looking " : "olhando ") + i.olhar[L]); if (!desc && cor) p.push((en ? "main outfit color " : "roupa principal ") + (en ? cor.en : cor.pt) + " (" + cor.hex + ")"); }
   else { const nm = en ? i.nomeObj.en : i.nomeObj.pt; p.push((i.tipo === "animal" ? (i.monstro ? (en ? "giant monster " : "monstro gigante ") : "") : "") + (desc || nm) + (compacto ? "" : "") + (i.nome && !/^(gp|pc)-/.test(i.nome) && piNorm(i.nome) !== piNorm(i.objeto || "") && piNorm(i.nome) !== piNorm(i.especie || "") ? " “" + i.nome + "”" : "")); if (cor && !desc) p.push((en ? "color " : "cor ") + (en ? cor.en : cor.pt) + " (" + cor.hex + ")");

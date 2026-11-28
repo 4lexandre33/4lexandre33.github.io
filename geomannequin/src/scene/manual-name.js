@@ -1416,7 +1416,62 @@ ${EXEMPLO_FILME}
   CATÁLOGO: "Objetos › Mangá de ação" (cada modelo é um item com miniatura: "bauTesouro dourado-quebrado"), "Lugares › Mangá de
     ação › família" (cada variante é um item), as poses pelas famílias e as cenas em Pré-configurações › Mangá de ação.
   MCP: catalogo_poses (tipo objeto, lugar, pose, preset; a linha já vem com modelo/variante) · locais_prontos (os 198 lugares, com
-    variantes) · linha_no_palco com qualquer linha acima.`;
+    variantes) · linha_no_palco com qualquer linha acima.
+66. OS 68 MANEQUINS (FORMAS DE CORPO E CRIATURAS)
+  IDEIA: um manequim é um PLANO CORPORAL; muitos seres usam o mesmo e só mudam escala e detalhes (o de cachorro serve para
+    cavalo; o humano serve para gigante). Lista completa com as espécies: Catálogo, tipo "Manequins (corpos)" (68 grupos, 212
+    espécies), ou a ferramenta manequins do MCP.
+  FORMAS (partem do manequim HUMANO: a pessoa continua com todas as poses, expressões, falas e animações; só muda a parte necessária):
+    no elenco "Kai sereia" (ou "Kai forma sereia"); no quadro "Kai forma centauro", "Kai vira naga", "Kai sem-forma".
+    · trocam a parte de baixo (as pernas somem; o anexo encosta no chão ou flutua): sereia, tritao (cauda de peixe) · naga, lamia
+      (cauda de serpente) · fantasma, genio, espectro (cauda de fumaça, flutua) · centauro, taurocentauro, leaotauro (corpo de
+      quadrúpede) · aracne, drider (corpo de aranha) · elementalFogo, elementalAgua, elementalPedra (base) · esfinge, manticora (só a
+      cabeça humana sobre um leão) · lobisomem, fauno, minotauro, homemGato (pernas de bicho: jarrete e pata ou casco; + cauda)
+    · somam partes (o humano inteiro continua): cauda (homemLagarto, kobold, draconico, demonio, reiMacaco, kitsune) · asas (anjo e
+      tengu de penas; demonioAlado, gargula e morcegoHumanoide de membrana; fada de inseto) · braços extras (quatroBracos, asura,
+      seisBracos) · cabeças extras (ettin, tresRostos) · ente, driade (galhos) · mecha, armaduraMotorizada (placas) · kaiju
+    · só proporção: anao, goblin, hobbit, gnomo, chibi (atarracado) · elfoAlto, grey, slender (esguio) · ogro, troll, yeti,
+      peGrande, golem (brutamontes) · humano, gigante, tita, elfo, orc, zumbi, androide.
+    A cor continua a da pessoa (a do elenco). A escala ("Kai tamanho 3") vale para o corpo e para os anexos.
+  POSTURA DA FORMA: "Kai forma-pose NOME" —
+    sereia: sentada (padrão), em-pe, nadando (deitada na água, flutuando), cauda-de-lado, deitada · naga: erguida, alta, baixa,
+    enrolada, bote · fantasma: flutuando, alto, rente-ao-chao, cauda-enrolada · centauro: parado, empinado, deitado, coice,
+    pata-levantada · esfinge: sentada, deitada, em-pe · aracne: patas-andando, patas-paradas · alado: asas-abertas, asas-fechadas,
+    asas-erguidas, batendo-asas · cauda: erguida, baixa, enrolada, de-lado · bracos4/bracos6: bracos-abertos, bracos-juntos ·
+    elemental: alto, baixo. Altura livre acima do chão: "Kai forma-altura 4" (R).
+  POSE DE UM ANEXO (números): "Kai cauda curva 40 balanca 20", "Kai asas abre 0.3 bate 30", "Kai anexo corpo dobra 0",
+    "Kai bracos-extras abre 40". Valores: cauda de peixe {dobra, ondula, lado, nadadeira} · cauda de serpente {ergue, amplitude,
+    enrola} · fumaça {dobra, ondula} · cauda {curva, balanca, ondula} · asas {abre 0..1, bate graus} · aranha {patas, fase} ·
+    braços extras {abre}. A pose do tronco é a pose humana de sempre ("Kai pose …").
+  ANIMAIS E CRIATURAS ("Rex animal ESPÉCIE" no elenco; "Rex pose …", "0s Rex anima …" no filme):
+    · quadrúpedes novos: sauropode, rato, coelho, esquilo, hamster, capivara, toupeira, oitoPatas, feraSeisPatas,
+      caoTresCabecas, quimera, hidra · aves: dodo, aveDoTerror · pinípedes: morsa, leaoMarinho · membrana: morcego, pterossauro
+    · planos novos: saltador (canguru, wallaby, coelhoEmPe) · inseto voador (libelula, abelha, vespa, borboleta, mariposa,
+      besouroVoador) · molusco (lesma, caracol, lesmaGigante) · verme (sanguessuga, vermeGigante, vermeTunel) · raia (raia, manta,
+      linguado) · réptil marinho (plesiossauro, mosassauro, monstroDoLago) · radial (aguaViva, estrelaDoMar, ouricoDoMar, anemona) ·
+      miriápode (centopeia, lacraia, embua, centopeiaGigante) · gosma (gosma, slimeRei, ameba, gelatinaViva) · orbe (olhoFlutuante,
+      espiritoEsfera, fogoFatuo) · planta (plantaCarnivora, florMonstro, mandragora) · cogumelo (cogumeloAndante, cogumeloGigante2) ·
+      mímico (bauMimico, casaComPernas, armarioMonstro) · enxame (enxameInsetos, bandoCorvos, nuvemEspiritos) · máquinas (andador,
+      andadorPequeno, roboAranha, roboSeisPernas, tanqueRobo, roboDomestico, drone, naveDrone).
+    POSES (as de criatura valem para todos: boca-aberta, agachado, esticado, achatado, flutuando, asas-abertas, asas-fechadas,
+      torre-esquerda, torre-direita, mirando, flor-aberta, emergindo…).
+    ANIMAÇÕES NO FILME: anda (o certo para cada plano: patas, rastejar, esteira, quicar), nada, voa, pula, quica, pulsa, flutua,
+      abocanha, emerge, balanca, gira-torre / mira.
+  EXEMPLO:
+      elenco
+        Kai sereia
+        Mira centauro
+        Leo anjo
+        Bolha animal gosma
+      quadro 1 geral lado 3/4
+        Kai em (0,0)
+        Kai forma-pose sentada
+        Mira em (3,1) gira -90
+        Leo em (-2.5,1)
+        Leo asas abre 1 bate 40
+        Bolha em (1.5,-1.5)
+  LIMITAÇÕES: os anexos seguem a pose, mas não se animam sozinhos no filme (mude a pose do anexo por plano); a cabeça extra é uma
+    cópia da cabeça (mesma expressão); a esfinge mostra só a cabeça humana.`;
 }
 
 /* ===================== CATÁLOGO DSL: todas as poses e animações em código (para mandar à IA de fora) ===================== */

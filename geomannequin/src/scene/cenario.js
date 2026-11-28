@@ -83,6 +83,7 @@ function editarObjeto(q, o) {
 function removerObjeto(q) {
   const i = SCN.objetos.indexOf(q); if (i < 0) return;
   SCN.objetos.splice(i, 1); SCN.list.forEach(it => { if (it.apoioEm === q.id) it.apoioEm = null; });
+  if (q.anexo || q.tipo === "anexo") return; /* parte de forma de corpo: ninguém depende dela (e atualizar a refaria) */
   /* o que estava em cima cai para o apoio de baixo (ou para o chão) */
   SCN.objetos.forEach(o => { if (o.sobre === q.id) o.sobre = q.sobre || null; });
   atualizarApoios();

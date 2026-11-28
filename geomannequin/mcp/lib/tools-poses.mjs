@@ -71,18 +71,31 @@ export function registerPosesTools(server, W) {
     inputSchema: { nome: z.string().max(60).describe("manequim (padrão: o ativo)").optional(), pose: z.string().max(80).optional().describe("pose a aplicar antes (opcional)"),
       maos: z.array(z.object({ mao: z.enum(["direita", "esquerda", "ambas"]), lugar: z.string().max(40) })).max(2).optional(), cruzar: z.string().max(80).optional(), naturalizar: z.boolean().optional(),
       usar: z.object({ acao: z.enum(["senta-em", "deita-em", "toca", "usa", "embarca"]), objeto: z.string().max(60), jeito: z.string().max(30).optional().describe("deita-em: de-lado | de-brucos; embarca: nome do assento (piloto, garupa, ciclista…)") }).optional().describe("usar um objeto da cena: sentar no sofá, deitar na cama, tocar o piano, usar o fogão, embarcar na moto"),
-      efeitos: z.number().int().min(1).max(3).optional().describe("efeitos sugeridos para a pose ou o veículo (1 sutil, 2 normal, 3 forte)"), imagem: z.boolean().optional() },
+      efeitos: z.number().int().min(1).max(3).optional().describe("efeitos sugeridos para a pose ou o veículo (1 sutil, 2 normal, 3 forte)"),
+      forma: z.string().max(40).optional().describe("FORMA DE CORPO a partir do humano: sereia, tritao, naga, lamia, fantasma, centauro, taurocentauro, aracne, lobisomem, fauno, minotauro, kitsune, demonio, anjo, fada, gargula, quatroBracos, seisBracos, ettin, esfinge, manticora, elementalFogo, ente, mecha, kaiju, anao, goblin, elfoAlto, ogro… (\"humano\" tira a forma). Lista completa: ferramenta manequins"),
+      forma_pose: z.string().max(40).optional().describe("postura pronta da forma: sereia sentada|em-pe|nadando|deitada, naga erguida|alta|baixa|enrolada|bote, centauro empinado|deitado|coice, alado asas-abertas|asas-fechadas|asas-erguidas, cauda erguida|baixa|enrolada…"),
+      anexo: z.object({ parte: z.string().max(30).describe("cauda, asas, corpo, bracos…"), valores: z.record(z.number()).describe("ex.: {curva:40, balanca:20} · cauda de peixe {dobra, ondula, lado, nadadeira} · serpente {ergue, amplitude, enrola} · asas {abre 0..1, bate graus}") }).optional(), imagem: z.boolean().optional() },
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   }, async a => { try { const w0 = W(), st = w0.sceneState(), nome = a.nome || (st.list[st.active] || {}).name; if (!nome) throw new Error("Não há manequim na cena (use adicionar_manequim).");
       const q = n => /^[A-Za-zÀ-ÿ][\wÀ-ÿ]*$/.test(n) ? n : '"' + String(n).replace(/"/g, "") + '"';
       const partes = []; if (a.pose) partes.push("pose " + a.pose); for (const m of a.maos || []) partes.push((m.mao === "ambas" ? "maos" : m.mao === "direita" ? "mao-dir" : "mao-esq") + " no " + String(m.lugar).trim().replace(/\s+/g, "-"));
       if (a.usar) partes.push(a.usar.acao + " " + q(a.usar.objeto) + (a.usar.jeito ? " " + a.usar.jeito : ""));
+      if (a.forma) partes.unshift(/^(humano|normal|nenhuma)$/i.test(a.forma) ? "sem-forma" : "forma " + String(a.forma).trim());
+      if (a.forma_pose) partes.push("forma-pose " + String(a.forma_pose).trim()); if (a.anexo) partes.push("anexo " + String(a.anexo.parte).trim() + " " + Object.entries(a.anexo.valores || {}).map(([k, v]) => k + " " + v).join(" "));
       if (a.cruzar) partes.push("cruza " + String(a.cruzar).trim()); if (a.naturalizar) partes.push("naturaliza bracos"); if (a.efeitos) partes.push("efeitos " + a.efeitos);
-      if (!partes.length) throw new Error("Diga o que ajustar: maos, cruzar, naturalizar, usar ou efeitos.");
+      if (!partes.length) throw new Error("Diga o que ajustar: forma, forma_pose, anexo, maos, cruzar, naturalizar, usar ou efeitos.");
       const linha = q(nome) + " " + partes.join(" "), res = w0.aplicarLinhaNoPalco(linha); if (!res.ok) throw new Error((res.erros || []).join("; "));
       const out = { nome, linha, avisos: res.avisos || [], lugares: Object.keys(w0.MARCO_ALIAS), modos_pernas: w0.PC_MODOS };
       const content = [{ type: "text", text: JSON.stringify(out, null, 1) }]; if (a.imagem !== false) content.push({ type: "image", data: (await toPng(w0.renderizarQuadro({ estado: w0.sceneState(), n: 1 }, { passes: false }).svg, 900)).toString("base64"), mimeType: "image/png" });
       return { content, structuredContent: out }; } catch (e) { return ERRO(e); } });
+
+  server.registerTool("manequins", {
+    title: "Os 68 manequins (planos corporais): humanoides, híbridos, quadrúpedes, voadores, aquáticos, artrópodes, amorfos e máquinas",
+    description: "Lista os 68 MANEQUINS — cada um serve a muitos seres, que só mudam escala e detalhes (o de cachorro serve para cavalo; o humano serve para gigante). Os que partem do humano são FORMAS: a pessoa continua com todas as poses e só muda a parte necessária (sereia troca as pernas por cauda; centauro por um corpo de cavalo; alado ganha asas) — linha \"Kai forma sereia\" (ou ajustar_corpo {forma}). Os outros são ANIMAIS/criaturas — linha \"Rex animal canguru em (1.5,0)\". Filtros: grupo, busca (\"sereia\", \"robô\", \"inseto\"). Manual: capítulo 66.",
+    inputSchema: { grupo: z.string().max(40).optional(), busca: z.string().max(60).optional() }, annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
+  }, async a => { try { const w0 = W(), n = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      const L = w0.MANEQUINS.filter(m => (!a.grupo || n(m.grupo).includes(n(a.grupo))) && (!a.busca || n(m.nome + " " + m.serve + " " + m.especies.join(" ")).includes(n(a.busca)))).map(m => ({ numero: m.n, nome: m.nome, grupo: m.grupo, tipo: m.tipo, serve: m.serve, especies: m.especies, linha: w0.mqLinha(m, m.especies[0]), posturas: m.tipo === "forma" ? Object.keys(w0.FORMA_POSTURAS[w0.mqFormaDe(m.especies[0])] || {}) : undefined }));
+      return { content: [{ type: "text", text: JSON.stringify({ total: L.length, manequins: L }, null, 1) }], structuredContent: { total: L.length, manequins: L } }; } catch (e) { return ERRO(e); } });
 
   server.registerTool("grupo_pose", {
     title: "Pose de grupo (2 a 12 pessoas) na cena: casal, família, equipe tática, time, festa, batalha…",

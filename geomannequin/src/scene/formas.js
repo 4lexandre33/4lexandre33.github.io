@@ -27,7 +27,7 @@ function removerForma(it, manterAnexos) {
   if (!manterAnexos) SCN.objetos = SCN.objetos.filter(o => !(o.anexo && o.anexo.dono === it.id)); }
 /* pose de um anexo (cauda, asas, animal…): soma aos valores atuais */
 function formaPose(it, ger, valores) { if (!it || !it.params.forma) throw new Error((it ? it.name : "Ela") + " não tem forma (use “corpo-forma sereia”)."); const d = formaDef(it.params);
-  const a = d.anexos.find(x => x.ger === ger || FM_NOMES[x.ger] === ger) || (ger === "corpo" || ger === "baixo" ? d.anexos[0] : null); if (!a) throw new Error("A forma " + d.nome + " não tem “" + ger + "”. Tem: " + d.anexos.map(x => FM_NOMES[x.ger] || x.ger).join(", ") + ".");
+  const gn = String(ger || "").toLowerCase(), a = d.anexos.find(x => x.ger.toLowerCase() === gn || FM_NOMES[x.ger] === gn) || (ger === "corpo" || ger === "baixo" ? d.anexos[0] : null); if (!a) throw new Error("A forma " + d.nome + " não tem “" + ger + "”. Tem: " + d.anexos.map(x => FM_NOMES[x.ger] || x.ger).join(", ") + ".");
   it.formaPose = it.formaPose || {}; it.formaPose[a.ger] = Object.assign({}, it.formaPose[a.ger] || {}, valores); atualizarFormas(); return it.formaPose[a.ger]; }
 /* postura pronta da forma ("Kai forma-pose nadando"): as poses dos anexos e a altura */
 function formaPostura(it, nome) { if (!it || !it.params.forma) throw new Error((it ? it.name : "Ela") + " não tem forma."); const T = FORMA_POSTURAS[it.params.forma] || {}, n = String(nome || "").toLowerCase(), P = T[n];

@@ -23,7 +23,7 @@ import { NR, NR_ESTRUTURAS, NR_TONS, NR_VERSOES, NR_FORMATOS, nrProximos, nrDemo
 import { listaGolpes } from "./pegadas.js";
 import { TONS_CENA, renderizarQuadro } from "./quadros.js";
 import { compilarName } from "./name-dsl.js";
-import { CATALOGO, TIPOS_OBJETO, QD_ESPECIES, TONS, ELEMENTOS } from "../engine/index.js";
+import { CATALOGO, TIPOS_OBJETO, QD_ESPECIES, TONS, ELEMENTOS, FORMAS } from "../engine/index.js";
 import { PI_CORES } from "./prompt-img.js";
 
 const AC_ENQ = { geral: "o lugar todo", conjunto: "o grupo e o lugar", inteiro: "corpo inteiro", americano: "dos joelhos para cima", medio: "da cintura para cima", "primeiro-plano": "do peito para cima", close: "o rosto", detalhe: "um pedaço (olhos, mão)" };
@@ -63,6 +63,7 @@ function acTexto(m) {
     case "efeito": return AC_EL1 + "quadro 1 inteiro alvo Kai lado 3/4\n  Kai em (0,0) efeito " + m.v + " colorido\n";
     case "objeto": { const [t, md] = String(m.v).split("@"); return AC_EL1 + "quadro 1 conjunto alvo Kai lado 3/4\n  Kai em (-0.6,0)\n  objeto " + t + ' "o" em (0.5,0.3)' + (md ? " modelo " + md : "") + "\n"; }
     case "corpo": return "elenco\n  Kai relevante corpo " + (/^(magro|atletico|musculoso|cheio)$/.test(m.v) ? "masculino " + m.v : m.v) + "\nquadro 1 inteiro alvo Kai lado 3/4\n  Kai em (0,0)\n";
+    case "forma": return "elenco\n  Kai forma " + m.v + "\nquadro 1 geral alvo Kai lado 3/4\n  Kai em (0,0)\n";
     case "especie": return "elenco\n  Trovao animal " + m.v + "\nquadro 1 alvo Trovao\n  Trovao em (0,0) gira 90\n";
     case "apose": return "elenco\n  Trovao animal cavalo\nquadro 1 alvo Trovao\n  Trovao em (0,0) gira 90 pose " + m.v + "\n";
     case "aanim": return "elenco\n  Trovao animal cavalo\nquadro 1 alvo Trovao\n  Trovao em (0,0) gira 90\n  Trovao anima " + m.v + "\n";
@@ -90,7 +91,7 @@ acCarregarAtlas();
 function acTodas() { const out = {}, add = (t, ks) => { out[t] = [...new Set(ks)]; };
   add("enq", Object.keys(AC_ENQ)); add("ang", Object.keys(AC_ANG)); add("lado", Object.keys(AC_LADO)); add("lente", Object.keys(AC_LENTE)); add("tom", Object.keys(TONS_CENA));
   add("expr", Object.keys(EXPRESSOES)); add("gesto", Object.keys(GESTOS_CONVERSA)); add("atitude", Object.keys(ATITUDES)); add("interacao", Object.keys(INTERACOES)); add("efeito", Object.keys(CATALOGO));
-  add("objeto", Object.keys(TIPOS_OBJETO)); add("corpo", Object.keys(AC_CORPO)); add("especie", Object.keys(QD_ESPECIES)); add("apose", Object.keys(AM_POSES));
+  add("objeto", Object.keys(TIPOS_OBJETO)); add("corpo", Object.keys(AC_CORPO)); add("especie", Object.keys(QD_ESPECIES)); add("forma", Object.values(FORMAS).flatMap(F => Object.keys(F.especies || {}))); add("apose", Object.keys(AM_POSES));
   add("aanim", listaAnimacoesAnimal().map(a => a.nome || a).concat(Object.keys(AM_MARCHAS))); add("preset", PRECONFIG.map(d => d.id)); add("narrativa", [...NR.keys()]); add("golpe", listaGolpes().map(g => g.nome)); add("grupo", Object.keys(GRUPOS_POSES)); add("situacao", Object.keys(SITUACOES)); add("pose", Object.keys(POSES_NARRATIVAS_INFO)); return out; }
 
 /* ===== diagramas (sem render) ===== */
@@ -120,7 +121,7 @@ function acDiagrama(m) { const v = m.v;
   if (m.tipo === "balao") { const g = { fala: '<ellipse cx="60" cy="28" rx="42" ry="18" fill="#fff" ' + AC_S + '/><path d="M48 44L40 60L60 45" fill="#fff" ' + AC_S + "/>", pensa: '<ellipse cx="60" cy="26" rx="42" ry="17" fill="#fff" ' + AC_S + ' stroke-dasharray="1 0"/><circle cx="40" cy="50" r="5" fill="#fff" ' + AC_S + '/><circle cx="32" cy="60" r="3" fill="#fff" ' + AC_S + "/>",
       grita: '<path d="M20 30L32 22L30 10L48 18L60 6L70 18L90 10L88 24L104 30L90 38L96 52L76 44L62 58L52 44L32 52L36 38z" fill="#fff" ' + AC_S + "/>", sussurra: '<ellipse cx="60" cy="28" rx="42" ry="18" fill="#fff" ' + AC_S + ' stroke-dasharray="4 3"/>', radio: '<path d="M20 28L28 14L40 20L52 8L64 18L78 8L90 20L102 16L98 30L104 42L88 44L76 52L62 44L46 52L36 42L22 42z" fill="#fff" ' + AC_S + "/>", narra: '<rect x="14" y="12" width="92" height="36" fill="#fff8d8" ' + AC_S + "/>" }[v]; return AC_V(g || ""); }
   return ""; }
-PD_MINI_EXTRA.fn = (m) => { const sp = acSprite(m); if (sp) return sp; if (m.tipo === "grupo" && GRUPOS_POSES[m.v]) return cxMiniaturaGrupo(GRUPOS_POSES[m.v], { tam: 120 }); if (m.tipo === "situacao" && SITUACOES[m.v]) return cxMiniaturaGrupo(SITUACOES[m.v], { tam: 120 }); if (/^(cmov|curva|trans|ritmo|formato|borda|tam|balao|grade|cor)$/.test(m.tipo)) return acDiagrama(m); if (typeof document !== "undefined" && !AC_ATLAS.indice && AC_ATLAS.pedido && !/^(objeto|localpronto|especie|apose|aanim|golpe)$/.test(m.tipo)) return ""; /* objetos e lugares não têm atlas: desenha já */ const t = acTexto(m); return t ? acQuadro(t) : ""; };
+PD_MINI_EXTRA.fn = (m) => { const sp = acSprite(m); if (sp) return sp; if (m.tipo === "grupo" && GRUPOS_POSES[m.v]) return cxMiniaturaGrupo(GRUPOS_POSES[m.v], { tam: 120 }); if (m.tipo === "situacao" && SITUACOES[m.v]) return cxMiniaturaGrupo(SITUACOES[m.v], { tam: 120 }); if (/^(cmov|curva|trans|ritmo|formato|borda|tam|balao|grade|cor)$/.test(m.tipo)) return acDiagrama(m); if (typeof document !== "undefined" && !AC_ATLAS.indice && AC_ATLAS.pedido && !/^(objeto|localpronto|especie|forma|apose|aanim|golpe)$/.test(m.tipo)) return ""; /* objetos e lugares não têm atlas: desenha já */ const t = acTexto(m); return t ? acQuadro(t) : ""; };
 
 /* ===== as listas por palavra-chave ===== */
 const acL = (obj, tipo, desc) => ({ pv, item }) => Object.keys(obj).map(k => item(pv + k + " ", tipo, typeof desc === "function" ? desc(k) : (obj[k] || desc || ""), { tipo, v: k }));
@@ -135,7 +136,7 @@ Object.assign(PD_AC_EXTRA, {
   interacao: acL(Object.fromEntries(Object.keys(INTERACOES).map(k => [k, (INTERACOES[k] && INTERACOES[k].desc) || ""])), "interacao"), "interação": acL(Object.fromEntries(Object.keys(INTERACOES).map(k => [k, ""])), "interacao"),
   efeito: acL(Object.fromEntries(Object.keys(CATALOGO).map(k => [k, (CATALOGO[k] && CATALOGO[k].nome) || ""])), "efeito"), objeto: acL(Object.fromEntries(Object.keys(TIPOS_OBJETO).map(k => [k, ""])), "objeto"),
   grade: acL(AC_GRADE, "grade"), idioma: acL(AC_IDIOMA, "idioma"), variar: acL(AC_VARIAR, "variar"),
-  corpo: acL(AC_CORPO, "corpo"), animal: acL(Object.fromEntries(Object.keys(QD_ESPECIES).map(k => [k, "espécie"])), "especie"), balao: acL(AC_BALAO, "balao")
+  forma: acL(Object.fromEntries(Object.entries(FORMAS).flatMap(([f, F]) => Object.keys(F.especies || {}).map(e => [e, F.nome]))), "forma"), corpo: acL(AC_CORPO, "corpo"), animal: acL(Object.fromEntries(Object.keys(QD_ESPECIES).map(k => [k, "espécie"])), "especie"), balao: acL(AC_BALAO, "balao")
 });
 /* "pose" de animal e "anima" de animal: só quando a linha começa com um animal do elenco (o resto continua com as poses de gente) */
 const acEhAnimal = (linha, info, antes) => { const n = (/^\s*(\S+)/.exec(linha) || [])[1]; if (!n) return false; if ((info.animais || []).includes(n)) return true; return new RegExp("^\\s+" + n.replace(/[^\wÀ-ÿ-]/g, "") + "\\s+animal\\b", "m").test(antes); };
