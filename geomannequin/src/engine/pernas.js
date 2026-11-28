@@ -1,4 +1,5 @@
 /* GeoMannequin — pernas: coxa, joelho, perna, tornozelo, pé, dedos e glúteo */
+import { fmP } from "./forma-post.js";
 import { bodyEff, SOBE_QUADRIL } from "./corpo.js";
 import { D, clamp, comp, gauss, lerp, rotM, rotP, sstep } from "./matematica.js";
 import { blobMesh, fingerMesh, tubeMesh } from "./malhas.js";
@@ -145,7 +146,7 @@ function buildGlute(p,s){
   },[G.rx,G.ry,G.rz]);
 }
 function glutePose(p,F,ch,s){
-  const G=gluteDims(p),J=hipJoint(F,s),fl=s>0?p.hipFlexL:p.hipFlexR;
+  const G=gluteDims(p),J=hipJoint(F,s),fl=(s>0?p.hipFlexL:p.hipFlexR)+fmP(p,"quadril");
   const C=[J[0]+s*0.06,F.yHip-0.5,-0.48-0.58*G.g];
   const R=rotP(rotM(0,-(fl>0?0.42*fl:0.25*fl)*D,0),J);
   return comp(ch.Pel,comp(R,{M:[1,0,0,0,1,0,0,0,1],T:C}));
@@ -154,7 +155,7 @@ function glutePose(p,F,ch,s){
 /* quadros que o glúteo e a virilha seguem: parte da flexão/extensão do quadril (e um pouco da abertura), em volta da articulação */
 function quadrosGluteo(p,F,ch){
   return [1,-1].map(s=>{
-    const fl=(s>0?p.hipFlexL:p.hipFlexR)||0,ab=(s>0?p.hipAbdL:p.hipAbdR)||0;
+    const fl=((s>0?p.hipFlexL:p.hipFlexR)||0)+fmP(p,"quadril"),ab=(s>0?p.hipAbdL:p.hipAbdR)||0;
     const a=fl>0?0.5*fl*(1-0.25*sstep((fl-60)/70)):0.35*fl;
     return comp(ch.Pel,rotP(rotM(0,-a*D,s*0.25*ab*D),hipJoint(F,s)));
   });

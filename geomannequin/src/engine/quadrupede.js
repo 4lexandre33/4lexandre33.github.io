@@ -142,6 +142,7 @@ function qdPartes(o) {
     if (E.juba && !semCab) out.push({ esf: true, c: qdAdd(nTopo, qdMul(qdAdd(nBase, qdMul(nTopo, -1)), 0.35)), r: [E.juba * k * 0.75, E.juba * k * 0.85, E.juba * k * 0.7], facetas: 9, semente: 7 });
     /* pescoço em 2 segmentos */
     const iCab = out.length;
+    if (semCab && o.animal.manterPescoco) { const nr0 = Math.max(r * 0.42, E.perna * k * 1.4), nr1 = Math.max(r * 0.3, E.perna * k); out.push(qdTubo(nBase, nMeio, nr0, (nr0 + nr1) / 2), qdTubo(nMeio, nTopo, (nr0 + nr1) / 2, nr1)); }
     if (!semCab) {
     const nr0 = Math.max(r * 0.42, E.perna * k * 1.4), nr1 = Math.max(r * 0.3, E.perna * k);
     out.push(qdTubo(nBase, nMeio, nr0, (nr0 + nr1) / 2), qdTubo(nMeio, nTopo, (nr0 + nr1) / 2, nr1));

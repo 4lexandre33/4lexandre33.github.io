@@ -1,4 +1,4 @@
-/* GeoMannequin — os 68 MANEQUINS (planos corporais): cada um serve a muitos seres, que só mudam escala e detalhes.
+/* GeoMannequin — os 86 MANEQUINS (planos corporais): cada um serve a muitos seres, que só mudam escala e detalhes.
    "forma" = parte do manequim humano (o humano fica igual e só muda a parte necessária: "Kai forma sereia");
    "animal" = manequim de quadrúpede, ave ou criatura ("Rex animal canguru"). Cada item lista as espécies prontas. */
 import { FORMAS, QD_ESPECIES } from "../engine/index.js";
@@ -7,7 +7,7 @@ const MQ = [
   [1, "Humanoide padrão", "Bípedes eretos", "forma", ["humano", "gigante", "tita", "elfo", "orc", "zumbi", "androide"], "humano, gigante, titã, elfo, orc, vampiro, zumbi, androide"],
   [2, "Humanoide atarracado", "Bípedes eretos", "forma", ["anao", "goblin", "hobbit", "gnomo", "chibi"], "anão, goblin, hobbit, gnomo, criança, chibi"],
   [3, "Humanoide esguio", "Bípedes eretos", "forma", ["elfoAlto", "grey", "slender"], "elfo alto, alienígena “grey”, slender"],
-  [4, "Humanoide brutamontes", "Bípedes eretos", "forma", ["ogro", "troll", "yeti", "peGrande", "golem"], "gorila, ogro, troll, yeti, pé-grande, golem"],
+  [4, "Humanoide brutamontes", "Bípedes eretos", "forma", ["ogro", "troll", "yeti", "peGrande", "gorila", "golem"], "gorila, ogro, troll, yeti, pé-grande, golem"],
   [5, "Pernas de bicho (digitígrado)", "Bípedes eretos", "forma", ["lobisomem", "fauno", "minotauro", "homemGato"], "lobisomem, sátiro/fauno, minotauro, homem-gato"],
   [6, "Humanoide com cauda", "Bípedes eretos", "forma", ["homemLagarto", "kobold", "draconico", "demonio", "reiMacaco", "kitsune"], "homem-lagarto, kobold, dracônico, demônio, rei macaco"],
   [7, "Humanoide alado", "Bípedes eretos", "forma", ["anjo", "demonioAlado", "fada", "gargula", "tengu", "morcegoHumanoide"], "anjo, demônio, fada, gárgula, tengu"],
@@ -71,7 +71,25 @@ const MQ = [
   [65, "Andador de pernas invertidas", "Máquinas", "animal", ["andador", "andadorPequeno"], "mecha de pernas invertidas"],
   [66, "Robô aranha", "Máquinas", "animal", ["roboAranha", "roboSeisPernas"], "robô de 4 ou 6 pernas"],
   [67, "Esteira e rodas", "Máquinas", "animal", ["tanqueRobo", "roboDomestico"], "tanque-robô, robô doméstico"],
-  [68, "Drone", "Máquinas", "animal", ["drone", "naveDrone"], "drone, nave pequena"]
+  [68, "Drone", "Máquinas", "animal", ["drone", "naveDrone"], "drone, nave pequena"],
+  [69, "Pescoço longo", "Proporções extremas", "forma", ["pescocoLongo", "rokurokubi", "homemGirafa"], "rokurokubi, homem-girafa, alienígena alto"],
+  [70, "Braços longos", "Proporções extremas", "forma", ["bracosLongos", "tenaga"], "tenaga (yokai), criatura de terror"],
+  [71, "Braços com dois cotovelos", "Proporções extremas", "forma", ["doisCotovelos", "insetoide"], "alienígena, inseto humanoide"],
+  [72, "Pernas longas", "Proporções extremas", "forma", ["pernasLongas", "ashinaga"], "ashinaga (yokai), pernas de pau"],
+  [73, "Pernas de ave (joelho invertido)", "Bípedes eretos", "forma", ["homemPassaro", "pernasDeAve"], "homem-pássaro, alienígena"],
+  [74, "Harpia (braços-asas)", "Bípedes eretos", "forma", ["harpia", "homemCorvo"], "harpia, homem-corvo, sirene grega"],
+  [75, "Corcunda", "Proporções extremas", "forma", ["corcunda", "bruxaVelha"], "sineiro, bruxa velha"],
+  [76, "Rastejante (de quatro)", "Proporções extremas", "forma", ["rastejante", "possuido"], "criatura de terror, possuído"],
+  [77, "Braços de tentáculo", "Proporções extremas", "forma", ["bracosTentaculo", "mutante"], "alienígena, mutante, cultista do mar"],
+  [78, "Pernas de tentáculo (cila)", "Bípedes eretos", "forma", ["cila", "bruxaDoMar"], "cila, bruxa do mar"],
+  [79, "Sem braços", "Proporções extremas", "forma", ["semBracos", "estatua"], "estátua quebrada, boneco"],
+  [80, "Cabeça gigante ou minúscula", "Proporções extremas", "forma", ["cabecaGigante", "cabecaMinuscula"], "cabeçudo de carnaval, caricatura"],
+  [81, "Fantasma de lençol", "Bípedes eretos", "forma", ["lencol"], "fantasma de lençol, assombração de desenho"],
+  [82, "Espectro de manto", "Bípedes eretos", "forma", ["banshee", "ceifador"], "banshee, ceifador, mago espectral"],
+  [83, "Esqueleto", "Bípedes eretos", "forma", ["esqueleto", "lich"], "esqueleto, morto-vivo, lich"],
+  [84, "Múmia", "Bípedes eretos", "forma", ["mumia"], "múmia, ferido enfaixado"],
+  [85, "Cabeça de bicho", "Bípedes eretos", "forma", ["anubis", "homemPeixe", "homemRaposa", "homemLobo"], "anúbis, homem-peixe, homem-raposa"],
+  [86, "Ciclope", "Bípedes eretos", "forma", ["ciclope"], "ciclope, gigante de um olho"]
 ].map(([n, nome, grupo, tipo, especies, serve]) => ({ n, nome, grupo, tipo, especies, serve }));
 /* a forma (id) de uma espécie de forma ("sereia" → sereia; "lobisomem" → digitigrado) */
 const mqFormaDe = e => Object.keys(FORMAS).find(f => (FORMAS[f].especies || {})[e]) || null;

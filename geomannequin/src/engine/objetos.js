@@ -384,8 +384,12 @@ function desenharObjeto(o, p, pal0, g0, L) {
       else svg += '<path d="M' + fc.pts.map(q => f1(q[0]) + " " + f1(q[1])).join("L") + 'Z" style="fill:' + cor + ';stroke:' + pal.ink + ';stroke-width:1.5;stroke-linejoin:round"/>';
     }
     /* silhueta do cilindro (a projeção de um cilindro é convexa), logo depois das faces dele */
-    if (g.malha && g.malha.contorno) svg += '<path d="' + g.malha.contorno + '" style="fill:none;stroke:' + pal.ink + ';stroke-width:1.6;stroke-linecap:round"/>';
-    if (g.cil) { const h = cascaConvexa(g.cil.pts); if (h.length > 2) svg += '<path d="M' + h.map(q => f1(q[0]) + " " + f1(q[1])).join("L") + 'Z" style="fill:none;stroke:' + pal.ink + ';stroke-width:1.6;stroke-linejoin:round"/>'; }
+    if (g.malha && g.malha.contorno && !g.b.semContorno) svg += '<path d="' + g.malha.contorno + '" style="fill:none;stroke:' + pal.ink + ';stroke-width:1.6;stroke-linecap:round"/>';
+    if (g.cil && g.b.emenda) { /* tubo emendado: só as linhas dos lados (e da ponta solta), sem o anel na emenda */
+      const nn = g.cil.pts.length / 2, h = cascaConvexa(g.cil.pts.map((q, i) => [q[0], q[1], i < nn ? 0 : 1])); let d = "";
+      for (let i = 0; i < h.length; i++) { const a = h[i], c = h[(i + 1) % h.length]; if (a[2] === c[2] && g.b.emenda[a[2]]) continue; d += "M" + f1(a[0]) + " " + f1(a[1]) + "L" + f1(c[0]) + " " + f1(c[1]); }
+      if (d) svg += '<path d="' + d + '" style="fill:none;stroke:' + pal.ink + ';stroke-width:1.6;stroke-linecap:round"/>'; }
+    else if (g.cil) { const h = cascaConvexa(g.cil.pts); if (h.length > 2) svg += '<path d="M' + h.map(q => f1(q[0]) + " " + f1(q[1])).join("L") + 'Z" style="fill:none;stroke:' + pal.ink + ';stroke-width:1.6;stroke-linejoin:round"/>'; }
   }
   /* água: translúcida — quem está dentro aparece por baixo da superfície */
   if (o.tipo === "agua" || o.classe === "agua") svg = '<g opacity="0.5">' + svg + "</g>";
@@ -500,6 +504,7 @@ function cilindroFaces(b, ci, LD, faces) { /* faces: lista onde as faces visíve
   }
   for (const sy of [-1, 1]) {
     if ((sy < 0 ? b.r0 ?? b.r : b.r1 ?? b.r) < 0.03) continue;
+    if (b.emenda && b.emenda[sy < 0 ? 0 : 1]) continue; /* ponta emendada noutra peça (cauda, tentáculo): sem tampa */
     const ids = [...Array(n).keys()].map(i => i + (sy > 0 ? n : 0)), m = ci.cs(b.c.map((v,j)=>v+sy*b.hh*b.e[1][j])), up = ci.cs(b.c.map((v,j)=>v+sy*(b.hh+1)*b.e[1][j]));
     const nn = [up[0] - m[0], up[1] - m[1], up[2] - m[2]], e = olho(m); if (nn[0] * e[0] + nn[1] * e[1] + nn[2] * e[2] <= 0) continue;
     faces.push({ pts: ids.map(k => T[k]), z: m[2] + 0.001, lum: nn[0] * LD[0] + nn[1] * LD[1] + nn[2] * LD[2], tampa: true });

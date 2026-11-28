@@ -1,4 +1,5 @@
 /* GeoMannequin — corpo: tipo corporal efetivo, perfil do tronco, seções e escápula */
+import { fmP } from "./forma-post.js";
 import { D, clamp, lerp } from "./matematica.js";
 
 /* ===== Corpo: tipo corporal, tronco até a pelve, braços, mãos e coxas ===== */
@@ -123,7 +124,7 @@ function sdTri(px,py,A,B,C){
   return inside?-dmin:dmin;
 }
 function scapTri(p,F,s){
-  const pr=s>0?p.shProtL:p.shProtR,el=s>0?p.shElevL:p.shElevR,ab=(s>0?p.armAbdL:p.armAbdR)*D,fl=(s>0?p.armFlexL:p.armFlexR)*D;
+  const pr=s>0?p.shProtL:p.shProtR,el=s>0?p.shElevL:p.shElevR,ab=((s>0?p.armAbdL:p.armAbdR)+fmP(p,"bracoAbd"))*D,fl=((s>0?p.armFlexL:p.armFlexR)+fmP(p,"bracoFlex"))*D;
   const sk=0.85+0.25*(F.W-1.4),sx0=0.56+0.3*(F.W-1.2)+0.22*pr+0.16*Math.max(0,fl-0.35),sy0=F.yJ-1.0+0.18*Math.max(el,0)+0.12*Math.max(0,ab-1)+0.06*Math.max(0,fl-1.2);
   /* rotação para cima da escápula: o ritmo automático com o braço + o ajuste do lado (scapRot −1 a 1 ≈ ±25°) */
   const rotS=0.5*Math.max(0,ab-0.2)+0.3*Math.max(0,fl-1.0)+0.44*((s>0?p.scapRotL:p.scapRotR)||0),cr=Math.cos(rotS),sr=Math.sin(rotS);

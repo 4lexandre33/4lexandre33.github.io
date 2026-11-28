@@ -1,4 +1,5 @@
 /* GeoMannequin — braços: braço, cotovelo, antebraço com torção, deltoide e pose do braço */
+import { fmP } from "./forma-post.js";
 import { bodyEff } from "./corpo.js";
 import { D, clamp, gauss, lerp, mmul, mv, rotM, sstep } from "./matematica.js";
 import { blobMesh, tubeMesh } from "./malhas.js";
@@ -79,7 +80,7 @@ function armJoint(p,F,s){return shoulderWarp([s*(F.W-0.06),F.yAc-0.3,F.zT+0.02],
 /* braço: abertura, frente/trás, giro, cotovelo, rotação do antebraço e punho (pose de repouso, em coordenadas do tórax) */
 function armPose(p,F,s){
   const L=s>0;
-  const ab=L?p.armAbdL:p.armAbdR,fl=L?p.armFlexL:p.armFlexR,ro=L?p.armRotL:p.armRotR,el=L?p.elbowL:p.elbowR;
+  const ab=(L?p.armAbdL:p.armAbdR)+fmP(p,"bracoAbd"),fl=(L?p.armFlexL:p.armFlexR)+fmP(p,"bracoFlex"),ro=L?p.armRotL:p.armRotR,el=(L?p.elbowL:p.elbowR)+fmP(p,"cotovelo");
   const pr=L?p.pronL:p.pronR,wf=L?p.wristL:p.wristR;
   const G=armJoint(p,F,s),M=rotM(s*ro*D,-fl*D,s*ab*D),A=armDims(p);
   const e=mv(M,[0,-A.L1,0]);

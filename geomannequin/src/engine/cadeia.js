@@ -1,4 +1,5 @@
 /* GeoMannequin — cadeia do corpo: pelve → coluna → pescoço, poses das pernas e cinemática inversa (pernas e braços) */
+import { fmP } from "./forma-post.js";
 import { bustFrame, faixaColuna, tauTronco } from "./corpo.js";
 import { poseSetup } from "./montagem.js";
 import { D, applyA, clamp, comp, mT, mmul, mv, rotM, rotP } from "./matematica.js";
@@ -30,7 +31,7 @@ function quadroTronco(ch,y){return ch.tab[Math.round(clamp(tauTronco(y,ch.F),0,2
 /* ===== Cadeia: pelve → lombar → torácica → pescoço/cabeça, com limites e acoplamentos ===== */
 function chainSetup(p,S){
   const F=bustFrame(p,S),po=poseSetup(p,S);
-  const flex=p.spineFlex,side=p.spineSide,tw=p.spineTwist;
+  const flex=p.spineFlex+fmP(p,"coluna"),side=p.spineSide,tw=p.spineTwist;
   const tilt=p.pelvisTilt+0.45*Math.max(0,flex-35);
   const Pp=[0,F.yHip,-0.48],Lp=[0,F.yAt(3.6),-0.7],Tp=[0,F.yJ-1.9,-0.85];
   /* corpo inteiro: inclinar (deitar de costas/bruços, de cabeça para baixo) e rolar (deitar de lado), em volta da pelve */
@@ -55,7 +56,10 @@ function chainSetup(p,S){
     dy+=gY-mn;
   }
   if(dy){Pel.T[1]+=dy;tab.forEach(t=>{t.T=[t.T[0],t.T[1]+dy,t.T[2]]})}
-  return {F,tab,Pel,tilt,gY,A2:tab[128],A3:tab[192]};
+  /* cabeça da forma (grey, chibi, gnomo, cabeça minúscula): escala o quadro da cabeça em volta do queixo, que fica no pescoço */
+  let A3=tab[192];const hk=clamp(Number.isFinite(p.fmCabeca)?p.fmCabeca:1,0.35,2.6);
+  if(hk!==1){const up=mv(A3.M,[0,-0.95*(1-hk),0.1*(1-hk)]);A3={M:A3.M.map(x=>x*hk),T:[A3.T[0]+up[0],A3.T[1]+up[1],A3.T[2]+up[2]]}}
+  return {F,tab,Pel,tilt,gY,A2:tab[128],A3};
 }
 /* o ponto mais baixo do corpo (em pé: a sola do pé; deitado: costas, ombro, cabeça…) */
 function pontoMaisBaixo(p,F,tab,Pel,tilt){
@@ -81,8 +85,8 @@ function pontoMaisBaixo(p,F,tab,Pel,tilt){
 /* perna: quadril (frente/trás, abrir/fechar, girar), joelho (só dobra para trás), tornozelo (apontar/levantar a ponta, inverter/everter) */
 function legPose(p,F,ch,s){
   const L=s>0;
-  const fl=(L?p.hipFlexL:p.hipFlexR)+ch.tilt,ab=(L?p.hipAbdL:p.hipAbdR),ro=(L?p.hipRotL:p.hipRotR)-p.pelvisTwist;
-  const kf=clamp(L?p.kneeFlexL:p.kneeFlexR,0,150),af=L?p.ankleFlexL:p.ankleFlexR,at=L?p.ankleTiltL:p.ankleTiltR;
+  const fl=(L?p.hipFlexL:p.hipFlexR)+fmP(p,"quadril")+ch.tilt,ab=(L?p.hipAbdL:p.hipAbdR),ro=(L?p.hipRotL:p.hipRotR)-p.pelvisTwist;
+  const kf=clamp((L?p.kneeFlexL:p.kneeFlexR)+fmP(p,"joelho"),0,150),af=(L?p.ankleFlexL:p.ankleFlexR)+fmP(p,"tornozelo"),at=L?p.ankleTiltL:p.ankleTiltR;
   const J=hipJoint(F,s),A=legDims(p);
   /* ordem anatômica: gira a coxa no próprio eixo, abre para o lado e depois leva para a frente — assim, com o quadril
      dobrado, "abrir" afasta os joelhos (sentar de pernas cruzadas, cócoras) em vez de girar a coxa sobre si mesma */

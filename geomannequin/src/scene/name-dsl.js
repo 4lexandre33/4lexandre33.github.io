@@ -1368,7 +1368,7 @@ function nmCamera0(ctx, Q) {
     if (P.camDist >= 1199) { P.lens = 20; cena.enquadrarTudo({ yaw: yawBase, pitch: pit }); }
     SCN.pivo = null; SCN.orbitaArea = null; SCN.seguirCamera = null; nmCentrar(recorteQuadro(Q.cab.formato || "16:9"));
     /* gente com escala (gigante, ettin, fada, kaiju): o plano geral enquadra pelo corpo de verdade (a caixa da cena não vê a escala) */
-    { const vis = [...Q.presentes].filter(n => SCN.list.find(x => x.name === n && !x.oculto)); if (vis.length && vis.some(n => { const it = SCN.list.find(x => x.name === n); return Math.abs((it.params.tamanho || 1) - 1) > 0.05; })) { try { camera.orbitar(vis.length > 1 ? vis : vis[0], { azimute: lado, elevacao: Q.cab.angulo === "zenital" ? 60 : 14 }); nmEnquadrarGrupo(vis, "conjunto", recorteQuadro(Q.cab.formato || "16:9")); } catch (e) { } } }
+    { const vis = [...Q.presentes].filter(n => SCN.list.find(x => x.name === n && !x.oculto)); if (vis.length && vis.some(n => { const it = SCN.list.find(x => x.name === n); return Math.abs((it.params.tamanho || 1) - 1) > 0.05 || it.params.forma; })) { try { camera.orbitar(vis.length > 1 ? vis : vis[0], { azimute: lado, elevacao: Q.cab.angulo === "zenital" ? 60 : 14 }); nmEnquadrarGrupo(vis, "conjunto", recorteQuadro(Q.cab.formato || "16:9")); } catch (e) { } } }
     if (Q.cab.lente) try { camera.lente(Q.cab.lente, true); } catch (e) { }
     if (Q.cab.angulo === "holandês") camera.angulo("holandês", Q.cab.anguloGraus);
     return plano; }
@@ -1416,12 +1416,14 @@ function nmCentrar(rc, folga = 0.9, pts0, soPan) {
   SCN.objetos.forEach(o => { const r = Math.max(o.larg || 1, o.prof || 1) / 2; for (const a of [-1, 1]) for (const b of [-1, 1]) for (const h of [0, o.alt || 1]) pts.push([o.x + a * r, (o.base || 0) + h, o.z + b * r]); }); }
   if (!pts.length) return;
   const xc = rc.x + rc.w / 2, yc = rc.y + rc.h / 2;
-  for (let k = 0; k < 10; k++) { const c = Object.assign({}, SCN.list[0].params, P), Sc = Math.max(0.01, effScale(c)); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  /* assunto muito grande (kaiju, titã): mais passos para a câmera chegar longe o bastante */
+  let nk = 10; { let a = [1e9, -1e9]; for (const p of pts) { a[0] = Math.min(a[0], p[1]); a[1] = Math.max(a[1], p[1]); } if (a[1] - a[0] > 80) nk = 18; }
+  for (let k = 0; k < nk; k++) { const c = Object.assign({}, SCN.list[0].params, P), Sc = Math.max(0.01, effScale(c)); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
     for (const p of pts) { const t = telaDoMundo(c, [p[0], p[1] + g0, p[2]]); x0 = Math.min(x0, t[0]); x1 = Math.max(x1, t[0]); y0 = Math.min(y0, t[1]); y1 = Math.max(y1, t[1]); }
     P.panX = +(P.panX - ((x0 + x1) / 2 - xc) / Sc).toFixed(3); P.panY = +(P.panY + ((y0 + y1) / 2 - yc) / Sc).toFixed(3);
     const f = Math.max((x1 - x0) / (rc.w * folga), (y1 - y0) / (rc.h * folga));
-    if (k < 8 && soPan && P.persp) P.lens = Math.max(18, Math.min(200, P.lens / Math.max(0.7, Math.min(1.4, f))));
-    else if (k < 8) { if (P.persp) { const nd = P.camDist * Math.max(0.7, Math.min(1.4, f)); if (nd < 6) { P.lens = Math.max(18, Math.min(200, (P.lens || 50) * 6 / Math.max(0.5, nd))); P.camDist = 6; } else P.camDist = Math.min(1200, nd); } else P.zoom = Math.max(0.01, Math.min(12, P.zoom / Math.max(0.7, Math.min(1.4, f)))); } }
+    if (k < nk - 2 && soPan && P.persp) P.lens = Math.max(18, Math.min(200, P.lens / Math.max(0.7, Math.min(1.4, f))));
+    else if (k < nk - 2) { if (P.persp) { const nd = P.camDist * Math.max(0.7, Math.min(1.4, f)); if (nd < 6) { P.lens = Math.max(18, Math.min(200, (P.lens || 50) * 6 / Math.max(0.5, nd))); P.camDist = 6; } else if (nd > 1200) { P.lens = Math.max(12, (P.lens || 50) * 1200 / nd); P.camDist = 1200; } else P.camDist = nd; } else P.zoom = Math.max(0.01, Math.min(12, P.zoom / Math.max(0.7, Math.min(1.4, f)))); } }
 }
 /* o manequim está dentro de um objeto alto (e não em cima dele)? */
 const x0 = its => (its && its[0] && its[0].name) || "Kai";

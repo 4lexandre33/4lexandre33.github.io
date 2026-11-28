@@ -1,4 +1,5 @@
 /* GeoMannequin — montagem: cache de malhas, rotações e pose de cada parte */
+import { fmP } from "./forma-post.js";
 import { buildEar, buildHead } from "./cabeca.js";
 import {oralMeshV2,toothMeshesV2,tongueMeshV2,orbitMeshesV2} from "./head/index.js";
 import { buildBust } from "./tronco.js";
@@ -30,12 +31,12 @@ function getMeshes(p,S){
       ].filter(q=>q.mesh);
     }else C.meshes.headV2Parts=[];
   }
-  const bk=[p.headModel||"v1",p.jaw,p.face,p.neck,p.neckLen,p.shW,p.shDrop,p.chestF,p.adam,p.shElevL,p.shElevR,p.shProtL,p.shProtR,p.shTension,p.shTensL||0,p.shTensR||0,p.scapRotL||0,p.scapRotR||0,p.armAbdL,p.armAbdR,p.armFlexL,p.armFlexR,p.muscle,p.fat,p.fem,p.waist,p.hips,p.gluteVol,Math.round(p.spineSide),Math.round(p.spineFlex)].join("|");
+  const bk=[p.headModel||"v1",p.jaw,p.face,p.neck,p.neckLen,p.shW,p.shDrop,p.chestF,p.adam,p.shElevL,p.shElevR,p.shProtL,p.shProtR,p.shTension,p.shTensL||0,p.shTensR||0,p.scapRotL||0,p.scapRotR||0,p.armAbdL,p.armAbdR,p.armFlexL,p.armFlexR,p.muscle,p.fat,p.fem,p.waist,p.hips,p.gluteVol,Math.round(p.spineSide),Math.round(p.spineFlex+fmP(p,"coluna")),JSON.stringify(p.fmPost||0)].join("|");
   if(bk!==C.bustKey){C.bustKey=bk;C.meshes.bust=buildBust(p,S)}
   const ak=[p.armLen,p.armThick,p.muscle,p.fat,p.fem].join("|");
   if(ak!==C.armKey){C.armKey=ak;C.jointKey={};[["R",-1],["L",1]].forEach(([n,s])=>{C.meshes["fore"+n]=buildForearm(p,s);C.meshes["delt"+n]=buildDelt(p,s)});C.handKey=["",""]}
   /* braço/cotovelo e joelho dependem do ângulo da junta (refeitos a cada 5°) */
-  [["R",-1,p.elbowR,p.kneeFlexR],["L",1,p.elbowL,p.kneeFlexL]].forEach(([n,s,el,kf])=>{
+  [["R",-1,p.elbowR+fmP(p,"cotovelo"),p.kneeFlexR+fmP(p,"joelho")],["L",1,p.elbowL+fmP(p,"cotovelo"),p.kneeFlexL+fmP(p,"joelho")]].forEach(([n,s,el,kf])=>{
     const ek=ak+"|"+Math.round(el/5);if(C.jointKey["e"+n]!==ek){C.jointKey["e"+n]=ek;C.meshes["arm"+n]=buildArm(p,s,Math.round(el/5)*5);C.meshes["elb"+n]=buildElbow(p,s,Math.round(el/5)*5)}
     const kk=[p.legLen,p.thighThick,p.muscle,p.fat,p.fem].join("|")+"|"+Math.round(kf/5);if(C.jointKey["k"+n]!==kk){C.jointKey["k"+n]=kk;C.meshes["knee"+n]=buildKnee(p,Math.round(kf/5)*5)}
   });
@@ -51,7 +52,7 @@ function getMeshes(p,S){
 }
 /* cadeia cervical: a base do pescoço dobra uma parte do movimento, o resto gira em torno da base do crânio */
 function poseSetup(p,S){
-  const ya=p.headYaw*D,pa=p.headPitch*D,ra=p.headRoll*D,nt=(p.neckTwist||0)*D,nf=(p.neckFlex||0)*D,ns=(p.neckSide||0)*D;
+  const ya=p.headYaw*D,pa=(p.headPitch+fmP(p,"cabeca"))*D,ra=p.headRoll*D,nt=(p.neckTwist||0)*D,nf=((p.neckFlex||0)+fmP(p,"pescoco"))*D,ns=(p.neckSide||0)*D;
   const F=bustFrame(p,S),yb=F.yJ+0.15,B=[0,yb,bustZc(yb,F)],Hs=[0,-0.55,-0.22];
   const kb=[0.4,0.45,0.45];
   /* cervical: parte da rotação da cabeça + o ajuste próprio do pescoço (neckFlex/Side/Twist) acontece na base do pescoço */

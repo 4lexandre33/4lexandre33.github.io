@@ -1417,9 +1417,9 @@ ${EXEMPLO_FILME}
     ação › família" (cada variante é um item), as poses pelas famílias e as cenas em Pré-configurações › Mangá de ação.
   MCP: catalogo_poses (tipo objeto, lugar, pose, preset; a linha já vem com modelo/variante) · locais_prontos (os 198 lugares, com
     variantes) · linha_no_palco com qualquer linha acima.
-66. OS 68 MANEQUINS (FORMAS DE CORPO E CRIATURAS)
+66. OS 86 MANEQUINS (FORMAS DE CORPO E CRIATURAS)
   IDEIA: um manequim é um PLANO CORPORAL; muitos seres usam o mesmo e só mudam escala e detalhes (o de cachorro serve para
-    cavalo; o humano serve para gigante). Lista completa com as espécies: Catálogo, tipo "Manequins (corpos)" (68 grupos, 212
+    cavalo; o humano serve para gigante). Lista completa com as espécies: Catálogo, tipo "Manequins (corpos)" (86 grupos, 249
     espécies), ou a ferramenta manequins do MCP.
   FORMAS (partem do manequim HUMANO: a pessoa continua com todas as poses, expressões, falas e animações; só muda a parte necessária):
     no elenco "Kai sereia" (ou "Kai forma sereia"); no quadro "Kai forma centauro", "Kai vira naga", "Kai sem-forma".
@@ -1431,21 +1431,40 @@ ${EXEMPLO_FILME}
       tengu de penas; demonioAlado, gargula e morcegoHumanoide de membrana; fada de inseto) · braços extras (quatroBracos, asura,
       seisBracos) · cabeças extras (ettin, tresRostos) · ente, driade (galhos) · mecha, armaduraMotorizada (placas) · kaiju
     · só proporção: anao, goblin, hobbit, gnomo, chibi (atarracado) · elfoAlto, grey, slender (esguio) · ogro, troll, yeti,
-      peGrande, golem (brutamontes) · humano, gigante, tita, elfo, orc, zumbi, androide.
+      peGrande, gorila, golem (brutamontes) · humano, gigante, tita, elfo, orc, zumbi, androide.
+    · PROPORÇÕES EXTREMAS E CORPOS NOVOS (69 a 86): pescocoLongo, rokurokubi, homemGirafa (pescoço longo) · bracosLongos, tenaga ·
+      doisCotovelos, insetoide (braço de três partes) · pernasLongas, ashinaga · homemPassaro, pernasDeAve (pernas de ave, joelho
+      invertido) · harpia, homemCorvo (braços-asas e pés de ave) · corcunda, bruxaVelha · rastejante, possuido (anda de quatro) ·
+      bracosTentaculo, mutante · cila, bruxaDoMar (pernas de tentáculo) · semBracos, estatua · cabecaGigante, cabecaMinuscula ·
+      lencol (fantasma de lençol) · banshee, ceifador (manto com capuz) · esqueleto, lich · mumia · anubis, homemPeixe,
+      homemRaposa, homemLobo (cabeça de bicho) · ciclope (olho único).
+    POSTURA BASE: cada forma já vem com o corpo certo e ela vale POR CIMA de qualquer pose ou animação — zumbi com os braços à
+      frente, troll e gorila curvados com braços até o joelho, goblin de joelhos dobrados, corcunda, rastejante de quatro. A cabeça
+      também muda de tamanho (grey, chibi, gnomo; cabeça gigante 2,2×, minúscula 0,5×). "Kai sem-forma" desfaz tudo.
+    CABEÇA DE BICHO (minotauro = touro, lobisomem = lobo, homemGato, homemLagarto e kobold = lagarto, tengu e homemCorvo = corvo,
+      morcegoHumanoide, anubis = chacal, homemPeixe, homemRaposa): a cabeça humana encolhe por dentro; a boca do bicho abre com
+      a boca do rosto ("Kai expressao grito" ou "Kai anexo cabeca boca 1").
     A cor continua a da pessoa (a do elenco). A escala ("Kai tamanho 3") vale para o corpo e para os anexos.
     UMA FORMA POR PESSOA (não se combinam): demonioAlado e gargula já vêm com asas E cauda; lobisomem, fauno, minotauro e
     homemGato já vêm com cauda; manticora com cauda de escorpião. Algumas espécies já têm tamanho: ettin 1,6×, ogro 1,6×,
-    troll 1,8×, kaiju 25×, fada 0,12× ("Kai ettin tamanho 1" volta ao normal). Unidade R: 1 R ≈ 11,4 cm (gente ≈ 15 R).
+    troll 1,8×, ciclope 2,4×, kaiju 25×, fada 0,12× ("Kai ettin tamanho 1" volta ao normal). Nas mensagens aparece o
+    PLANO da espécie (bruxaVelha → corcunda, homemCorvo → harpia, anubis → cabecaAnimal). Corpos grandes andam mais devagar
+    (o passo cresce com o tamanho, mas o centauro e a aracne seguem o passo humano). Unidade R: 1 R ≈ 11,4 cm (gente ≈ 15 R).
   POSTURA DA FORMA: "Kai forma-pose NOME" —
     sereia: sentada (padrão), em-pe, nadando (deitada na água, flutuando), cauda-de-lado, deitada · naga: erguida, alta, baixa,
     enrolada, bote · fantasma: flutuando, alto, rente-ao-chao, cauda-enrolada · centauro: parado, empinado, deitado, coice,
     pata-levantada · esfinge: sentada, deitada, em-pe · aracne: patas-andando, patas-paradas · alado: asas-abertas, asas-fechadas,
     asas-erguidas, batendo-asas · cauda: erguida, baixa, enrolada, de-lado · bracos4/bracos6: bracos-abertos, bracos-juntos ·
-    elemental: alto, baixo. Altura livre acima do chão: "Kai forma-altura 4" (R).
+    elemental: alto, baixo · digitigrado: agachado · doisCotovelos: bracos-dobrados, bracos-esticados · bracosTentaculo: enrolados,
+    soltos · cila: tentaculos-abertos, tentaculos-juntos, erguida · lencol e encapuzado: flutuando, alto · harpia:
+    asas-abertas, asas-erguidas, asas-fechadas (os braços-asas abrem) · pernasAve: agachado. As outras (corcunda, esqueleto,
+    mumia, ciclope, cabecaAnimal…) não têm postura pronta: use a pose do corpo ("Kai pose …") e a do anexo. Altura livre acima do chão: "Kai forma-altura 4" (R).
   POSE DE UM ANEXO (números): "Kai cauda curva 40 balanca 20", "Kai asas abre 0.3 bate 30", "Kai anexo corpo dobra 0",
     "Kai bracos-extras abre 40". Valores: cauda de peixe {dobra, ondula, lado, nadadeira} · cauda de serpente {ergue, amplitude,
     enrola} · fumaça {dobra, ondula} · cauda {curva, balanca, ondula} · asas {abre 0..1, bate graus} · aranha {patas, fase} ·
-    braços extras {abre}. Faixas: ergue 2–16 (altura da cintura da naga, em R), amplitude 0–6, enrola 0–1 (1 = espiral de quase
+    braços extras {abre} · braços da forma — doisCotovelos, bracosTentaculo, harpia, semBracos ("Kai anexo bracos dobra 70": dobra, enrola, ondula,
+    fase; a ASA DA HARPIA é o braço: abre com a pose do braço ou com forma-pose asas-abertas, não com "asas") · tentáculos {abre, fase} · cabeça
+    {boca 0..1}. Faixas: ergue 2–16 (altura da cintura da naga, em R), amplitude 0–6, enrola 0–1 (1 = espiral de quase
     duas voltas), abre 0–1, bate e curva em graus. Chave errada dá erro com as que valem. A pose do tronco é a pose humana de
     sempre ("Kai pose …"; nomes no Catálogo).
   ANIMAIS E CRIATURAS ("Rex animal ESPÉCIE" no elenco; "Rex pose …", "0s Rex anima …" no filme):
@@ -1473,9 +1492,9 @@ ${EXEMPLO_FILME}
         Roo animal canguru
       cena "c"
         plano 1 duracao 3s
-          camera (-20,10,-12) olhando (0,1,0)
-          0s Bolha em (-2,0)
-          0s Roo em (2,0)
+          Bolha em (-2,0)
+          Roo em (2,0)
+          camera fixa
           0s Bolha quica
           0s Roo pula
   EXEMPLO:
@@ -1491,8 +1510,10 @@ ${EXEMPLO_FILME}
         Leo em (-2.5,1)
         Leo asas abre 1 bate 40
         Bolha em (1.5,-1.5)
-  LIMITAÇÕES: os anexos seguem a pose, mas não se animam sozinhos no filme (mude a pose do anexo por plano); a cabeça extra é uma
-    cópia da cabeça (mesma expressão); a esfinge mostra só a cabeça humana.`;
+  NO FILME: quando a pessoa anda, o corpo trocado anda junto — as patas do centauro e da aracne seguem o passo, a cauda balança,
+    a névoa, a cauda de peixe e os tentáculos ondulam. Asas e posturas mudam por plano ("0s Leo asas abre 1 bate 60").
+  LIMITAÇÕES: a cabeça extra é uma cópia da cabeça (mesma expressão); a esfinge mostra só a cabeça humana; as partes novas são
+    sólidos lisos (tubos e elipsoides), mais simples que a malha do corpo humano.`;
 }
 
 /* ===================== CATÁLOGO DSL: todas as poses e animações em código (para mandar à IA de fora) ===================== */

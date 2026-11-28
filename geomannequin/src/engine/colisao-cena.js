@@ -65,7 +65,10 @@ function capsulas(p) {
     cap("pe" + L, applyA(Ft, [0, -0.35, -0.1]), applyA(Ft, [0, -0.45, 1.45 * f]), 0.26);
   });
   /* formas de corpo: as pernas (ou o corpo todo, na esfinge) viram anexos, que colidem como objetos */
-  const ff = formaFlags(p); if (ff && (ff.semPernas || ff.soCabeca)) { const fora = ff.soCabeca ? n => n !== "cabeca" && n !== "pescoco" : n => /^(coxa|perna|pe)[ED]$/.test(n); for (let i = out.length - 1; i >= 0; i--) if (fora(out[i].nome)) out.splice(i, 1); }
+  const ff = formaFlags(p); if (ff && (ff.semPernas || ff.soCabeca || ff.semBracos)) { const fora = ff.soCabeca ? n => n !== "cabeca" && n !== "pescoco" : n => (ff.semPernas && /^(coxa|perna|pe)[ED]$/.test(n)) || (ff.semBracos && /^(braco|antebraco|mao)[ED]$/.test(n)); for (let i = out.length - 1; i >= 0; i--) if (fora(out[i].nome)) out.splice(i, 1); }
+  /* cabeças extras (ettin, três rostos): cópias da cápsula da cabeça ao lado, como no desenho */
+  if (ff && ff.cabecas > 1) { const cb = out.find(c => c.nome === "cabeca"); if (cb) { const g = (p.wRot || 0) * Math.PI / 180, d = 1.35 * kT, ex = [Math.cos(g), 0, -Math.sin(g)], lados = ff.cabecas === 2 ? [-1] : ff.cabecas === 3 ? [-1, 1] : [-1, 1, -2, 2];
+    for (const s of lados) out.push({ nome: "cabeca", a: cb.a.map((v, i) => v + ex[i] * s * d), b: cb.b.map((v, i) => v + ex[i] * s * d), r: cb.r }); } }
   let lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
   out.forEach(c => [c.a, c.b].forEach(q => { for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], q[k] - c.r); hi[k] = Math.max(hi[k], q[k] + c.r); } }));
   return { caps: out, lo, hi };

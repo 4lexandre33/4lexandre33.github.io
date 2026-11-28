@@ -38,7 +38,7 @@ function setCasters(v){return CASTERS=v||[]}
 function scene(p,L,pal,fast,mode){
   setLight(p.lightAz,p.lightEl);
   /* formas de corpo: sem pernas (sereia, naga, centauro…), só a cabeça (esfinge, cabeças extras) */
-  {const ff=formaFlags(p);if(ff&&ff.semPernas)L=Object.assign({},L,{legs:false});if((ff&&ff.soCabeca)||p._so==="cabeca")L=Object.assign({},L,{torso:false,shadow:false})}
+  {const ff=formaFlags(p);if(ff&&ff.semPernas)L=Object.assign({},L,{legs:false});if(ff&&ff.semBracos)L=Object.assign({},L,{arms:false});if((ff&&ff.soCabeca)||p._so==="cabeca")L=Object.assign({},L,{torso:false,shadow:false})}
   /* tamanho do corpo (criança, gigante): escala tudo em volta do ponto do chão sob o manequim (os pés continuam no chão) */
   const TK=clamp(p.tamanho||1,0.02,40);
   {const cam=makeXf(Object.assign({},p,{wRot:0})),T=cam([(p.wx||0)-(p.tx||0),(p.wy||0)-(p.ty||0)+(TK!==1?(1-TK)*restGround(p):0),(p.wz||0)-(p.tz||0)]);setPAN(T);setSPAN([p.panX,p.panY]);setPERSP(p.persp?Math.max(3,p.camDist||20):0)}

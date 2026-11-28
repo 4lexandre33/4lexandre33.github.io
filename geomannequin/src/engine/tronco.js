@@ -1,4 +1,5 @@
 /* GeoMannequin — tronco: relevo da pele, ombros, clavícula, deformação e malha do busto */
+import { fmP } from "./forma-post.js";
 import { D, clamp, gauss, lerp, mv, rotAbout, rotM, sstep } from "./matematica.js";
 import { muscleBump, sdPoly } from "./musculos.js";
 import { bustFrame, bustR, bustZc, scapTri, segDist, tauTronco } from "./corpo.js";
@@ -78,7 +79,7 @@ function bustBump(x,y,th,p,F){
   dz+=(p.shTension+0.5*((s>0?p.shTensL:p.shTensR)||0))*0.045*gauss(y,F.yTr-0.12,0.14)*gauss(ax,0.72,0.3);
   dz+=muscleBump(x,y,th,p,F)+relevoTronco(x,y,th,p,F);
   {
-    const sb=(p.spineSide||0)/30,sf=(p.spineFlex||0)/40,gw=gauss(y,F.yWst-0.15,0.55),side=Math.abs(Math.sin(th));
+    const sb=(p.spineSide||0)/30,sf=((p.spineFlex||0)+fmP(p,"coluna"))/40,gw=gauss(y,F.yWst-0.15,0.55),side=Math.abs(Math.sin(th));
     dz+=side*gw*(0.07*Math.max(0,-s*sb)-0.03*Math.max(0,s*sb));
     dz+=gw*(cf*0.05*Math.max(0,sf)*gauss(y,F.yNav+0.15,0.35)-cb*0.025*Math.max(0,sf));
   }
