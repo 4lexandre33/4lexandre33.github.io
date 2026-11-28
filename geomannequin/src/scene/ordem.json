@@ -19,6 +19,7 @@
     "junta-controle.js",
     "camadas-cena.js",
     "colisoes.js",
+    "formas.js",
     "cenario.js",
     "contato-v2.js",
     "preensao-v2.js",

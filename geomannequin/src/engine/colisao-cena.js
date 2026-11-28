@@ -5,6 +5,7 @@
    pontos mais próximos dá a direção para sair.
    Este módulo só mede; quem corrige (afastar, girar, mexer na pose) é scene/colisoes.js. */
 import { applyA, clamp, comp } from "./matematica.js";
+import { formaFlags } from "./corpos.js";
 import { shape } from "./cabeca.js";
 import { chainSetup, legPose } from "./cadeia.js";
 import { armDims, armPose } from "./bracos.js";
@@ -63,6 +64,8 @@ function capsulas(p) {
     cap("perna" + L, Cf.T, Ft.T, 0.42 * kk);
     cap("pe" + L, applyA(Ft, [0, -0.35, -0.1]), applyA(Ft, [0, -0.45, 1.45 * f]), 0.26);
   });
+  /* formas de corpo: as pernas (ou o corpo todo, na esfinge) viram anexos, que colidem como objetos */
+  const ff = formaFlags(p); if (ff && (ff.semPernas || ff.soCabeca)) { const fora = ff.soCabeca ? n => n !== "cabeca" && n !== "pescoco" : n => /^(coxa|perna|pe)[ED]$/.test(n); for (let i = out.length - 1; i >= 0; i--) if (fora(out[i].nome)) out.splice(i, 1); }
   let lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
   out.forEach(c => [c.a, c.b].forEach(q => { for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], q[k] - c.r); hi[k] = Math.max(hi[k], q[k] + c.r); } }));
   return { caps: out, lo, hi };

@@ -22,7 +22,7 @@ const contatoPermitido = (a, b) => (a.contato || []).includes(b.id) || (b.contat
 function visiveis() { return SCN.list.filter(it => !it.oculto); }
 function chao() { return restGround(SCN.list[0].params); }
 /* objetos da cena como cápsulas; o objeto em que o manequim está sentado/apoiado não conta */
-function capsObjetos(it) { return SCN.objetos.filter(o => !it || it.apoioEm !== o.id).map(o => capsulasObjeto(o, chao())); }
+function capsObjetos(it) { return SCN.objetos.filter(o => !it || (it.apoioEm !== o.id && !(o.anexo && o.anexo.dono === it.id))).map(o => capsulasObjeto(o, chao())); }
 function capsOutros(it) { return visiveis().filter(o => o !== it && !contatoPermitido(it, o)).map(o => capsulas(pMundo(o))).concat(capsObjetos(it)); }
 function penet(it, params, outros) { const A = capsulas(pMundo(it, params)); let s = 0; for (const B of outros) for (const c of contatosEntre(A, B)) s += c.prof; return s; }
 
@@ -55,7 +55,7 @@ function colisoesDaCena() {
   }
   /* manequim × objeto (banco, parede…) */
   vis.forEach((it, i) => SCN.objetos.forEach((o, k) => {
-    if (it.apoioEm === o.id) return;
+    if (it.apoioEm === o.id || (o.anexo && o.anexo.dono === it.id)) return; /* a cauda, as asas, o corpo de cavalo são do próprio dono */
     if (o.tipo === "corda" && o.corda && o.corda.manequim !== it.id) { /* corda de outro: conta normalmente */ }
     /* a pegada é um contato previsto: a mão que segura (principal ou secundária) não colide com o próprio objeto;
        o resto do corpo continua valendo (encosto na coxa, assento no peito…) */
@@ -68,6 +68,7 @@ function colisoesDaCena() {
   const objs = SCN.objetos, g0 = chao();
   for (let k = 0; k < objs.length; k++) for (let j = k + 1; j < objs.length; j++) {
     const A = objs[k], B = objs[j]; if (A.sobre === B.id || B.sobre === A.id) continue;
+    if (A.anexo && B.anexo && A.anexo.dono === B.anexo.dono) continue;
     if ((A.corda && A.corda.objeto === B.id) || (B.corda && B.corda.objeto === A.id) || A.tipo === "corda" && B.tipo === "corda") continue;
     const cs = colisaoEntreObjetos(A, B, g0); if (!cs.length) continue;
     out.push({ a: -1, b: -1, objeto: k, objeto2: j, prof: cs[0].prof, contatos: cs, texto: nomeObj(A) + " entra em " + nomeObj(B) + " (" + Math.max(1, Math.round(cs[0].prof * CM)) + " cm)" });
@@ -82,7 +83,7 @@ function separarObjeto(o, max) {
   for (let it = 0; it < 24; it++) {
     let vx = 0, vz = 0, pm = 0; const mine = capsulasObjeto(o, g0);
     SCN.objetos.forEach(b => { if (b === o || b.sobre === o.id || o.sobre === b.id) return; colisaoEntreObjetos(o, b, g0, 0).forEach(c => { const d = c.plano + 0.06; vx += c.n[0] * d; vz += c.n[2] * d; pm = Math.max(pm, c.prof); }); });
-    visiveis().forEach(m => { if (m.apoioEm === o.id) return; contatosEntre(mine, capsulas(pMundo(m)), 0).forEach(c => { const d = c.prof + 0.06, L = Math.hypot(c.n[0], c.n[2]) || 1; vx += c.n[0] / L * d; vz += c.n[2] / L * d; pm = Math.max(pm, c.prof); }); });
+    visiveis().forEach(m => { if (m.apoioEm === o.id || (o.anexo && o.anexo.dono === m.id)) return; contatosEntre(mine, capsulas(pMundo(m)), 0).forEach(c => { const d = c.prof + 0.06, L = Math.hypot(c.n[0], c.n[2]) || 1; vx += c.n[0] / L * d; vz += c.n[2] / L * d; pm = Math.max(pm, c.prof); }); });
     if (pm <= 0.03) break;
     const L = Math.hypot(vx, vz); if (L < 1e-6) { vx = 1; vz = 0; }
     const st = Math.min(L || 1, 3); o.x += vx / (L || 1) * st; o.z += vz / (L || 1) * st; mov += st;

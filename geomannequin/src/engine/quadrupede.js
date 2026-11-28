@@ -125,8 +125,10 @@ function qdPartes(o) {
       out.push(qdCaixaEntre(qdAdd(f.cernelha, [sx * r * 0.25, -r * 0.1, 0]), f.pontaOmbro, r * 0.5, r * 0.3));
       out.push({ esf: true, c: qdMul(qdAdd(t.ilio, pernas[sx > 0 ? "te" : "td"][1]), 0.5), r: [r * 0.42, r * 0.62, r * 0.48] }); }
     if (E.corcova) { const n = E.corcova; for (let i = 0; i < n; i++) { const z = n === 1 ? 0 : (i === 0 ? c * 0.15 : -c * 0.18); out.push({ esf: true, c: corpo([0, yb + r * 0.95, z]), r: [r * 0.6, r * 0.75, r * 0.7] }); } }
-    if (E.juba) out.push({ esf: true, c: qdAdd(nTopo, qdMul(qdAdd(nBase, qdMul(nTopo, -1)), 0.35)), r: [E.juba * k * 0.75, E.juba * k * 0.85, E.juba * k * 0.7], facetas: 9, semente: 7 });
+    const semCab = !!(o.animal && o.animal.semCabeca); /* centauro, esfinge: o pescoço e a cabeça são do manequim humano */
+    if (E.juba && !semCab) out.push({ esf: true, c: qdAdd(nTopo, qdMul(qdAdd(nBase, qdMul(nTopo, -1)), 0.35)), r: [E.juba * k * 0.75, E.juba * k * 0.85, E.juba * k * 0.7], facetas: 9, semente: 7 });
     /* pescoço em 2 segmentos */
+    if (!semCab) {
     const nr0 = Math.max(r * 0.42, E.perna * k * 1.4), nr1 = Math.max(r * 0.3, E.perna * k);
     out.push(qdTubo(nBase, nMeio, nr0, (nr0 + nr1) / 2), qdTubo(nMeio, nTopo, (nr0 + nr1) / 2, nr1));
     /* cabeça: crânio + focinho (maxila) + mandíbula que abre; orelhas; chifres; corno; tromba */
@@ -140,6 +142,7 @@ function qdPartes(o) {
       if (E.chifre) { const ch = qdAdd(base, qdMul(cDir, -cw * 0.1)); out.push(qdTubo(ch, qdAdd(ch, qdAdd(qdMul(sobe, E.chifre * k * 0.8), qdAdd(qdMul(lado, s * E.chifre * k * 0.45), qdMul(cDir, -E.chifre * k * 0.35)))), Math.max(0.12, cw * 0.11), 0.03, { cor: esc })); } }
     if (E.corno) { const b = qdAdd(cFim, qdMul(sobe, cw * 0.3)); out.push(qdTubo(b, qdAdd(b, qdAdd(qdMul(sobe, E.corno * k * 0.8), qdMul(cDir, E.corno * k * 0.3))), cw * 0.16, 0.02, { cor: esc })); }
     if (E.tromba) { const a = cFim, b = qdAdd(a, [0, -E.tromba * k * 0.85, E.tromba * k * 0.25]); out.push(qdTubo(a, b, cw * 0.18, cw * 0.1)); }
+    }
     /* rabo em cadeia */
     for (let i = 0; i < 5; i++) out.push(qdTubo(S.cauda[i], S.cauda[i + 1], Math.max(0.1, E.perna * k * 0.5) * (1 - i * 0.12), Math.max(0.06, E.perna * k * 0.5) * (1 - (i + 1) * 0.12)));
     /* pernas: frente = antebraço, carpo, canela, boleto, quartela + pé; trás = coxa (soldra), tíbia (jarrete), canela, boleto, quartela + pé */

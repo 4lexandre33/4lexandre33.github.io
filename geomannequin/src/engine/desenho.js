@@ -17,6 +17,7 @@ import { suave } from "./atlas/util.js";
 import { ossosDoCorpo } from "./esqueleto.js";
 import { SMN, SMO, hid, hz, raster, rasterH, rasterS, setSMO, setSMS, sm, visAt, zb } from "./zbuffer.js";
 import { restGround } from "./cena.js";
+import { formaFlags } from "./corpos.js";
 import { FS, FSRaw, shadowMesh } from "./sombra.js";
 import { FA, FB, FH, FK, FR, Fc, blurPlain, makeFields } from "./campos.js";
 import { calfR, legDims, linhaDedao, quadrosGluteo, thighR } from "./pernas.js";
@@ -36,6 +37,8 @@ let CASTERS=[];
 function setCasters(v){return CASTERS=v||[]}
 function scene(p,L,pal,fast,mode){
   setLight(p.lightAz,p.lightEl);
+  /* formas de corpo: sem pernas (sereia, naga, centauro…), só a cabeça (esfinge, cabeças extras) */
+  {const ff=formaFlags(p);if(ff&&ff.semPernas)L=Object.assign({},L,{legs:false});if((ff&&ff.soCabeca)||p._so==="cabeca")L=Object.assign({},L,{torso:false,shadow:false})}
   /* tamanho do corpo (criança, gigante): escala tudo em volta do ponto do chão sob o manequim (os pés continuam no chão) */
   const TK=clamp(p.tamanho||1,0.02,40);
   {const cam=makeXf(Object.assign({},p,{wRot:0})),T=cam([(p.wx||0)-(p.tx||0),(p.wy||0)-(p.ty||0)+(TK!==1?(1-TK)*restGround(p):0),(p.wz||0)-(p.tz||0)]);setPAN(T);setSPAN([p.panX,p.panY]);setPERSP(p.persp?Math.max(3,p.camDist||20):0)}
