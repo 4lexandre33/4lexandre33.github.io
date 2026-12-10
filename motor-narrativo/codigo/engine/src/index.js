@@ -25,6 +25,8 @@ import { DETECTORES } from './detectores/index.js';
 
 export { FUNCOES, VERSAO } from './schema.js';
 import { calcularCamadas } from './camadas.js';
+export { lerSentido, vetorDeSentido, bancoDePrototipos } from './sentido.js';
+export { escrever, planejar, gerador, normalizarFicha, contarCombinacoes, fraseNumero, BEATS, BANCO } from './escritor.js';
 export { calcularCamadas, PRIMITIVAS, FAMILIAS, ONTOLOGIA, TIPOS_SITUACAO, DISCURSO, MODELOS_PAPEL, nomePapel, TOTAL_PAPEIS, sugerirInsercao, inserirDepois, removerFrase, impactoDeRemover, transformarSituacao, listaDePapeis, contextoDaCena, lemasDeOperacao } from './camadas.js';
 export { segmentar } from './segmentar.js';
 export { criarRegistro, pontuar } from './registro.js';

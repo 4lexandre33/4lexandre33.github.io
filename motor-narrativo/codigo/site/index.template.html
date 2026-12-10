@@ -286,6 +286,29 @@ button.chip[aria-pressed=true]{background:var(--acc);color:var(--bg)}
       <div class="elenco" id="camLista" style="margin-top:8px"></div>
     </section>
     <section>
+      <h2>Escrever a história <small>determinístico</small></h2>
+      <p class="mut">Defina quem, onde, o quê e para onde. O motor planeja o enredo, simula o mundo, escreve e confere cada frase com o próprio leitor. Mesma ficha e mesma semente dão o mesmo texto.</p>
+      <div id="escPers"></div>
+      <div class="manip">
+        <input id="escLug" aria-label="Lugares, separados por vírgula" placeholder="Lugares: vila, floresta, templo" style="flex:1;min-width:180px">
+        <input id="escObj" aria-label="Objeto de valor" placeholder="Objeto: amuleto" style="width:140px">
+      </div>
+      <textarea id="escIni" rows="2" aria-label="Início" placeholder="Início (opcional): onde e como a história começa" style="width:100%;margin-top:6px"></textarea>
+      <div class="manip">
+        <label>Destino <select id="escDest"><option value="sucesso">Sucesso</option><option value="fracasso">Fracasso</option><option value="acordo">Acordo</option><option value="sacrificio">Sacrifício</option><option value="revelacao">Revelação</option><option value="resgate">Resgate</option></select></label>
+        <label>Tom <select id="escTom"><option value="aventura">Aventura</option><option value="drama">Drama</option><option value="terror">Terror</option><option value="romance">Romance</option></select></label>
+        <label>Cenas <input id="escCen" type="number" min="3" max="12" value="5" style="width:56px"></label>
+        <label>Semente <input id="escSem" value="1" style="width:80px"></label>
+        <button class="bt" type="button" id="escGo">Escrever</button>
+        <button class="bt" type="button" id="escOutra">Outra versão</button>
+      </div>
+      <div id="escOut"></div>
+      <p class="cenaEv">Biblioteca combinatória</p>
+      <p class="mut" id="escBib"></p>
+      <div class="manip"><input id="escNum" aria-label="Número da frase" value="734002119" style="width:180px"><button class="bt" type="button" id="escVer">Ver a frase nº</button></div>
+      <p id="escFrase" style="margin:6px 0 0"></p>
+    </section>
+    <section>
       <h2>Biblioteca de palavras</h2>
       <p class="mut" id="lexEstado">Carregando a biblioteca grande…</p>
       <form class="ia-linha" id="lexForm" style="margin-top:8px"><input id="lexBusca" type="text" placeholder="Consultar palavra: cambaleou, espadas, taverna" aria-label="Consultar palavra" style="flex:1;min-width:0"><button class="bt" type="submit">Consultar</button></form>
@@ -1068,6 +1091,7 @@ function htmlCamadasDaFrase(f) {
     <b>C3</b><span>${els.length ? els.map((e) => `${esc(e.nome)} <span class="mut">${e.o}</span>`).join(', ') : '<span class="mut">—</span>'}</span>
     <b>C2</b><span>${ops.length ? ops.map((o) => `${esc(o.papelNome)}${o.portador ? ` <span class="mut">(${esc(o.portador)})</span>` : ''}`).join(' · ') : '<span class="mut">—</span>'}</span>
     <b>C1</b><span>${ops.length ? ops.map((o) => `<span class="op" title="${esc(o.pistas.join(' · '))}"><i style="background:${M.PRIMITIVAS[o.n].cor}"></i>${o.n} ${esc(M.PRIMITIVAS[o.n].nome)} ${Math.round(o.score * 100)}%</span>`).join(' ') : '<span class="mut">∅ nenhuma operação</span>'} <span class="mut">· tensão ${Math.round(p.tensao * 100)}%</span></span></div>
+    ${(() => { try { const L = f.tipo === 'narracao' && M.lerSentido(f.texto); return L ? `<p class="mut" style="margin:4px 0 0">Segunda leitura (protótipos): ${esc(L.n)} ${esc(M.PRIMITIVAS[L.n].nome)} · ${esc(M.nomePapel(L.n, L.papel))} · confiança ${Math.round(L.confianca * 100)}%</p>` : ''; } catch { return ''; } })()}
     <div class="manip">${sel}<button class="bt" type="button" id="camIns">Inserir depois desta frase</button><button class="bt perigo" type="button" id="camRem">Remover esta frase</button>${sitT ? '<button class="bt" type="button" id="camTrans">Reescrever a situação</button>' : ''}</div>
     <div id="camOut"></div></div>`;
 }
@@ -1095,6 +1119,39 @@ function ligarCamadas(f) {
     if (t) trocarTexto(st.texto.slice(0, f.inicio) + t.dataset.troca + st.texto.slice(f.fim), 'Frase reescrita');
   });
 }
+
+
+/* ---------- Escrever a história ---------- */
+const PAPEIS_ESC = [['protagonista', 'Protagonista'], ['antagonista', 'Antagonista'], ['aliado', 'Aliado'], ['mentor', 'Mentor']];
+const PERS0 = [['Yuki', 'f', 'protagonista'], ['Mahito', 'm', 'antagonista'], ['Ren', 'm', 'aliado'], ['Tsuru', 'f', 'mentor']];
+$('escPers').innerHTML = PERS0.map(([n, g, p], i) => `<div class="manip"><input data-pn="${i}" value="${n}" aria-label="Nome" style="width:120px"><select data-pg="${i}" aria-label="Gênero"><option value="m"${g === 'm' ? ' selected' : ''}>ele</option><option value="f"${g === 'f' ? ' selected' : ''}>ela</option></select><select data-pp="${i}" aria-label="Papel">${PAPEIS_ESC.map(([v, t]) => `<option value="${v}"${v === p ? ' selected' : ''}>${t}</option>`).join('')}</select></div>`).join('');
+$('escLug').value = 'vila, floresta, templo, montanha';
+$('escObj').value = 'amuleto';
+function fichaDaTela() {
+  const personagens = [0, 1, 2, 3].map((i) => ({ nome: document.querySelector(`[data-pn="${i}"]`).value.trim(), genero: document.querySelector(`[data-pg="${i}"]`).value, papel: document.querySelector(`[data-pp="${i}"]`).value })).filter((p) => p.nome);
+  return { personagens, lugares: $('escLug').value.split(',').map((x) => x.trim()).filter(Boolean), objeto: $('escObj').value.trim(), inicio: $('escIni').value.trim(), destino: $('escDest').value, tom: $('escTom').value, cenas: Number($('escCen').value), semente: $('escSem').value };
+}
+const lerOp = (t) => { const r = M.analisar(t); const p = r.camadas.porFrase.find((x) => r.frases[x.indice].tipo !== 'quebra'); const id = p && p.c1.principal; return id == null ? null : r.camadas.c1.operacoes[id].n; };
+let ultimaHist = null;
+function escreverHist() {
+  const h = M.escrever(fichaDaTela(), lerOp);
+  ultimaHist = h;
+  if (h.erro) { $('escOut').innerHTML = `<p class="mut">${esc(h.erro)}</p>`; return; }
+  const chips = h.plano.map((b) => { const n = b.split('.')[0]; return `<span class="chip"><i style="background:${M.PRIMITIVAS[n].cor};width:10px;height:10px;border-radius:3px"></i>${esc(M.nomePapel(n, b.split('.')[1]))}</span>`; }).join('');
+  const corpo = h.frases.map((f) => f.texto === '◇◇◇' ? '<p class="mut" style="text-align:center">◇◇◇</p>' : `<span title="${esc(f.beat ? `${f.n} ${M.PRIMITIVAS[f.n].nome} · ${f.papel}${f.confirmada ? ' · confirmada pelo leitor' : ' · o leitor não confirmou'}` : f.d || '')}" style="${f.beat ? `box-shadow:inset 0 -2px 0 ${M.PRIMITIVAS[f.n].cor}` : ''}">${esc(f.texto)}</span> `).join('');
+  $('escOut').innerHTML = `<p class="mut" style="margin:8px 0 4px">Enredo escolhido entre 60 versões simuladas · nota ${h.nota} · o leitor confirmou ${h.fidelidade}% das frases · semente ${esc(h.semente)}</p><div class="chips">${chips}</div><div style="font:16px/1.6 Literata,Georgia,serif;margin-top:8px">${corpo}</div><div class="manip"><button class="bt" type="button" id="escEditor">Levar ao editor</button></div>`;
+  $('escEditor').addEventListener('click', () => { trocarTexto(h.texto, 'História gerada levada ao editor'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+}
+$('escGo').addEventListener('click', escreverHist);
+$('escOutra').addEventListener('click', () => { $('escSem').value = String((Number($('escSem').value) || 0) + 1); escreverHist(); });
+{
+  const c = M.contarCombinacoes();
+  const fmt = (b) => b.toLocaleString('pt-BR');
+  $('escBib').textContent = `${fmt(c.frases)} frases geráveis · ${fmt(c.paragrafos)} parágrafos geráveis · ${fmt(BigInt(c.palavrasReais))} formas de palavras reais. Nada disso ocupa disco: cada frase é calculada pelo número.`;
+}
+$('escVer').addEventListener('click', () => {
+  try { const f = M.fraseNumero($('escNum').value.replace(/\D/g, '') || '0'); $('escFrase').innerHTML = f ? `<b>${esc(f.texto)}</b> <span class="mut">· ${esc(f.operacao)} ${esc(M.PRIMITIVAS[f.operacao].nome)} · ${esc(f.papel)}</span>` : '<span class="mut">Número além do fim da biblioteca.</span>'; } catch { $('escFrase').textContent = 'Número inválido.'; }
+});
 
 function htmlAnatomia(f) {
   const nomes = new Map((st.r.elenco || []).flatMap((p) => [[p.nome.toLowerCase(), p.nome], ...p.apelidos.map((a) => [a.toLowerCase(), p.nome])]));

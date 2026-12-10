@@ -9,7 +9,7 @@ var FUNCOES = Object.freeze([
   "focalizar",
   "avaliar"
 ]);
-var VERSAO = "1.2.0";
+var VERSAO = "1.3.0";
 var LIMIAR_PADRAO = 0.35;
 function funcaoVazia() {
   return { score: 0, ativo: false, pistas: [] };
@@ -3634,7 +3634,7 @@ function trechosDeFala(texto, tipo) {
   return out;
 }
 var PRON = { ele: "m", ela: "f", eles: "m", elas: "f" };
-function extrairEventos(frases, ident, mundo, narrador) {
+function extrairEventos(frases, ident, mundo2, narrador) {
   const I = indice4();
   const eventos = [];
   const genero = ident.genero || /* @__PURE__ */ new Map();
@@ -3654,7 +3654,7 @@ function extrairEventos(frases, ident, mundo, narrador) {
     }
     const texto = f.texto;
     const toks = tokens2(texto);
-    const ments = (mundo ? mundo.mencoesPorFrase[iF] : []).map((m) => ({ ...m, a: m.ini - f.inicio, b: m.fim - f.inicio }));
+    const ments = (mundo2 ? mundo2.mencoesPorFrase[iF] : []).map((m) => ({ ...m, a: m.ini - f.inicio, b: m.fim - f.inicio }));
     const falas = trechosDeFala(texto, f.tipo);
     const naFala = (pos) => falas.some(([a, b]) => pos >= a && pos < b);
     const lugarNaFrase = ments.find((m) => m.categoria === "lugar" && !PARTE.has(m.nome) && !naFala(m.a));
@@ -4842,6 +4842,519 @@ var CARGA = {
   "N2.oportunidade": 1
 };
 
+// engine/src/escritor.js
+function gerador(semente) {
+  let h = 2166136261;
+  for (const c of String(semente ?? "mesa")) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  const r = () => {
+    h = h + 1831565813 | 0;
+    let t = h;
+    t = Math.imul(t ^ t >>> 15, t | 1);
+    t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+  r.escolher = (lst) => lst[Math.floor(r() * lst.length)];
+  r.embaralhar = (lst) => {
+    const a = [...lst];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(r() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+  return r;
+}
+var FEM = /(a|ção|dade|gem|ez|ã)$/;
+var MASC_A = /^(dia|mapa|planeta|poeta|problema|tema|sistema|fantasma|profeta|pirata|guia|clima)$/;
+function artigo(nome) {
+  if (!nome) return "";
+  if (/^(o|a|os|as|um|uma) /i.test(nome) || /^[\p{Lu}]/u.test(nome)) return nome;
+  const f = FEM.test(nome) && !MASC_A.test(nome);
+  const pl = /s$/.test(nome) && !/(ás|ês|ís|ós|ús|us|is)$/.test(nome);
+  return `${f ? "a" : "o"}${pl ? "s" : ""} ${nome}`;
+}
+var contrair = (t) => t.replace(/\bEm (o|a|os|as) /g, (_, a) => `N${a} `).replace(/\bDe (o|a|os|as) /g, (_, a) => `D${a} `).replace(/\b(de|em|por) (o|a|os|as) /g, (_, p, a) => ({ de: "d", em: "n", por: "pel" })[p] + (p === "por" ? (a[0] === "o" ? "o" : "a") + (a.endsWith("s") ? "s" : "") : a) + " ").replace(/\ba (o|os) /g, (_, a) => `a${a} `.replace("aa", "ao").replace("ao", "ao")).replace(/\ba a /g, "à ").replace(/\ba as /g, "às ").replace(/\bao /g, "ao ");
+var cap = (s) => s.replace(/^(\s*[—–-]?\s*)(\p{Ll})/u, (_, a, b) => a + b.toUpperCase());
+function concordarCom(adj, fem) {
+  if (!fem) return adj;
+  if (/o$/.test(adj)) return adj.replace(/o$/, "a");
+  if (/os$/.test(adj)) return adj.replace(/os$/, "as");
+  if (/ês$/.test(adj)) return adj.replace(/ês$/, "esa");
+  if (/or$/.test(adj)) return adj + "a";
+  return adj;
+}
+var TOM = {
+  aventura: { adjL: ["antigo", "silencioso", "iluminado", "estreito", "imenso", "esquecido"], ceu: ["O sol se punha atrás das montanhas.", "O vento trazia cheiro de terra molhada.", "Nuvens pesadas cobriam o céu."], emoNeg: ["medo", "raiva", "angústia"], emoPos: ["alívio", "esperança", "orgulho"] },
+  drama: { adjL: ["vazio", "frio", "cinzento", "silencioso", "pequeno", "abafado"], ceu: ["A chuva fina não parava.", "A tarde caía devagar.", "Nada se movia lá fora."], emoNeg: ["tristeza", "culpa", "mágoa"], emoPos: ["alívio", "ternura", "paz"] },
+  terror: { adjL: ["escuro", "úmido", "abandonado", "gelado", "estreito", "podre"], ceu: ["A lua sumiu atrás das nuvens.", "Um silêncio pesado tomou conta de tudo.", "O frio vinha de lugar nenhum."], emoNeg: ["pavor", "medo", "desespero"], emoPos: ["alívio", "coragem", "calma"] },
+  romance: { adjL: ["tranquilo", "florido", "iluminado", "quente", "pequeno", "cheio de gente"], ceu: ["O céu estava limpo e azul.", "Uma brisa leve atravessava a rua.", "A cidade acendia as primeiras luzes."], emoNeg: ["saudade", "ciúme", "insegurança"], emoPos: ["alegria", "ternura", "esperança"] }
+};
+var GESTO = { medo: "as mãos tremiam", raiva: "cerrou os punhos", angústia: "o peito apertou", tristeza: "os olhos se encheram de lágrimas", culpa: "baixou os olhos", mágoa: "engoliu em seco", pavor: "o coração disparou", desespero: "a respiração falhou", saudade: "sorriu sem vontade", ciúme: "desviou o olhar", insegurança: "mordeu o lábio", alívio: "soltou o ar devagar", esperança: "levantou a cabeça", orgulho: "endireitou os ombros", ternura: "sorriu de leve", paz: "fechou os olhos por um instante", coragem: "deu um passo à frente", calma: "respirou fundo", alegria: "riu sem perceber" };
+var TRANSICOES = ["Na manhã seguinte,", "Horas depois,", "Ao cair da noite,", "Dias se passaram.", "Pouco depois,", "Quando o sol nasceu,"];
+var BEATS = {
+  "N1.referencia": { pre: () => true, efeito: () => {
+  }, moldes: ["Havia em {L} uma paz que ninguém questionava.", "{L} permanecia igual havia muitos anos.", "Em {L}, todos se conheciam."] },
+  "N1.identidade": { pre: () => true, efeito: () => {
+  }, moldes: ["{P} era conhecid{a:P} em {L} por nunca desistir.", "{P} era conhecid{a:P} por proteger {L} como ninguém.", "Todos sabiam que {P} guardava {O}."] },
+  "N1.vinculo": { pre: (w) => !!w.B, efeito: () => {
+  }, moldes: ["{P} e {B} eram amigos desde a infância.", "{B} vivia ao lado de {P} desde sempre."] },
+  "N2.perda": { pre: (w) => w.objeto.dono === "P", efeito: (w) => {
+    w.objeto.dono = "A";
+    w.Q.push("recuperar");
+  }, moldes: ["Naquela noite, {A} roubou {O} de {P}.", "{A} invadiu {L} e levou {O}.", "Quando {P} voltou, {O} tinha desaparecido."] },
+  "N2.ameaca": { pre: (w) => w.vivo.A, efeito: (w) => {
+    w.Q.push("ameaça");
+  }, moldes: ["— Se você vier atrás de mim, vai se arrepender — ameaçou {A}.", "{A} ameaçou destruir {L} inteira."] },
+  "N2.escalacao": { pre: (w) => w.Q.length > 0, efeito: (w) => {
+    if (w.B) w.ferido.B = true;
+  }, moldes: ["E, como se não bastasse, {A} feriu {B}.", "A situação piorou: {A} atacou {B} pelas costas."], so: (w) => !!w.B },
+  "N2.crise": { pre: () => true, efeito: () => {
+  }, moldes: ["De repente, o teto de {L} desabou.", "Um incêndio se espalhou por {L} em segundos."] },
+  "N3.objetivo": { pre: (w) => w.objeto.dono !== "P", efeito: (w) => {
+    w.T = "recuperar";
+  }, moldes: ["{P} precisava recuperar {O} antes do amanhecer.", "{P} jurou que traria {O} de volta.", "{P} decidiu ir atrás de {A}."] },
+  "N3.plano": { pre: (w) => w.T, efeito: () => {
+  }, moldes: ["{P} traçou um plano: primeiro {L2}, depois {A}.", "{M} explicou a {P} o caminho até {L2}."], so: () => true },
+  "N3.travessia": { pre: (w) => w.T, efeito: (w) => {
+    w.lugar = w.proxLugar();
+  }, moldes: ["{P} atravessou {L2} em direção ao esconderijo de {A}.", "{P} partiu rumo a {L2} sem olhar para trás.", "{P} seguiu em busca de {A} até {L2}."] },
+  "N3.busca": { pre: (w) => w.T, efeito: () => {
+  }, moldes: ["{P} vasculhou {L} em busca de qualquer sinal de {O}.", "{P} procurou {A} por toda {L}."] },
+  "N4.obstaculo": { pre: (w) => w.T, efeito: (w) => {
+    w.custos++;
+  }, moldes: ["Mas a ponte tinha caído, e o caminho estava bloqueado.", "Uma tempestade impediu {P} de seguir adiante.", "Por mais que tentasse, {P} não conseguia passar."] },
+  "N4.confronto": { pre: (w) => w.vivo.A && w.vivo.P, efeito: (w) => {
+    w.ferido.P = true;
+    w.custos++;
+  }, moldes: ["{A} atacou {P} antes que {ele:P} pudesse reagir.", "{P} e {A} lutaram até o chão tremer.", "{A} enfrentou {P} no meio de {L}."] },
+  "N4.cerco": { pre: (w) => w.vivo.A, efeito: (w) => {
+    w.custos++;
+  }, moldes: ["Os homens de {A} cercaram {P} por todos os lados.", "{P} ficou encurralad{a:P} entre as paredes de {L}."] },
+  "N5.pista": { pre: () => true, efeito: (w) => {
+    w.sabe.add("pista");
+  }, moldes: ["{P} encontrou pegadas que levavam a {L2}.", "{P} notou uma marca estranha no chão de {L}."] },
+  "N5.descoberta": { pre: (w) => w.sabe.has("pista") || w.mentira, efeito: (w) => {
+    w.sabe.add("verdade");
+    w.mentira = false;
+  }, moldes: ["{P} descobriu que {A} tinha escondido {O} em {L2}.", "{P} percebeu que tinha sido enganad{a:P} desde o começo.", "Foi então que a verdade veio à tona."] },
+  "N5.segredo": { pre: (w) => !!w.M, efeito: (w) => {
+    w.sabe.add("segredo");
+  }, moldes: ["— Fui eu quem deixou {A} entrar — confessou {M}.", "{M} revelou a {P} o segredo de {O}."], so: (w) => !!w.M },
+  "N9.mentira": { pre: (w) => w.vivo.A, efeito: (w) => {
+    w.mentira = true;
+    w.Q.push("verdade");
+  }, moldes: ["{A} mentiu sobre o paradeiro de {O}.", "{A} fingiu ser um aliado de {P}."] },
+  "N10.encruzilhada": { pre: (w) => w.T, efeito: (w) => {
+    w.dilema = true;
+  }, moldes: ["O caminho se dividia em duas trilhas.", "{P} podia salvar {B} ou alcançar {A}, mas não os dois."] },
+  "N6.escolha": { pre: (w) => w.dilema, efeito: (w) => {
+    w.dilema = false;
+  }, moldes: ["{P} escolheu a trilha da esquerda, deixando a outra para trás.", "Entre {B} e {O}, {P} ficou com {B}.", "{P} decidiu seguir sozinh{a:P}."] },
+  "N6.decisao": { pre: () => true, efeito: () => {
+  }, moldes: ["{P} decidiu enfrentar {A} de uma vez.", "Depois de muito pensar, {P} abriu mão do medo e avançou."] },
+  "N7.sucesso": { pre: (w) => w.vivo.P, efeito: (w) => {
+    w.objeto.dono = "P";
+    w.fechar();
+  }, moldes: ["Por fim, {P} derrotou {A} e recuperou {O}.", "Finalmente, {P} conseguiu trazer {O} de volta."] },
+  "N7.fracasso": { pre: () => true, efeito: (w) => {
+    w.fechar();
+  }, moldes: ["{P} tentou com todas as forças, mas falhou.", "O plano deu errado, e {A} escapou com {O}."] },
+  "N7.acordo": { pre: (w) => w.vivo.A, efeito: (w) => {
+    w.fechar();
+  }, moldes: ["No fim, {P} e {A} fizeram as pazes.", "{P} e {A} selaram um acordo de paz."] },
+  "N7.resgate": { pre: (w) => !!w.B, efeito: (w) => {
+    w.ferido.B = false;
+    w.fechar();
+  }, moldes: ["{P} salvou {B} no último instante.", "{P} resgatou {B} das ruínas de {L}."], so: (w) => !!w.B },
+  "N8.custo": { pre: () => true, efeito: () => {
+  }, moldes: ["A vitória custou caro: {P} nunca mais seria {a:P} mesm{a:P}.", "O preço da vitória foi alto para {P}."] },
+  "N8.recompensa": { pre: () => true, efeito: () => {
+  }, moldes: ["Como recompensa, {L} inteira celebrou o nome de {P}.", "Em troca, {M} entregou a {P} a chave de {L}."] },
+  "N8.alteracao": { pre: () => true, efeito: () => {
+  }, moldes: ["Desde aquele dia, {L} nunca mais foi a mesma.", "Por isso, {P} passou a ser lembrad{a:P} por todos."] },
+  "N11.dissipacao": { pre: () => true, efeito: () => {
+  }, moldes: ["Com o passar dos anos, o rancor entre {P} e {A} foi passando.", "Aos poucos, o medo de {P} se dissolveu."] }
+};
+var DESFECHO = {
+  sucesso: ["N7.sucesso", "N8.recompensa"],
+  fracasso: ["N7.fracasso", "N8.alteracao"],
+  acordo: ["N7.acordo", "N11.dissipacao"],
+  sacrificio: ["N7.sucesso", "N8.custo"],
+  revelacao: ["N5.descoberta", "N8.alteracao"],
+  resgate: ["N7.resgate", "N8.alteracao"]
+};
+var BLOCOS = [
+  ["N4.obstaculo"],
+  ["N4.confronto"],
+  ["N4.cerco"],
+  ["N5.pista", "N5.descoberta"],
+  ["N9.mentira", "N5.descoberta"],
+  ["N10.encruzilhada", "N6.escolha"],
+  ["N2.escalacao"],
+  ["N3.travessia"],
+  ["N3.busca", "N5.pista"],
+  ["N5.segredo"],
+  ["N2.crise"],
+  ["N2.ameaca"]
+];
+function mundo(ficha) {
+  const w = {
+    B: !!ficha.papel.B,
+    M: !!ficha.papel.M,
+    objeto: { dono: "P" },
+    vivo: { P: true, A: true, B: true, M: true },
+    ferido: {},
+    Q: [],
+    T: null,
+    sabe: /* @__PURE__ */ new Set(),
+    mentira: false,
+    dilema: false,
+    custos: 0,
+    li: 0,
+    lugares: ficha.lugares
+  };
+  w.lugar = ficha.lugares[0];
+  w.proxLugar = () => ficha.lugares[Math.min(ficha.lugares.length - 1, ++w.li)];
+  w.fechar = () => {
+    w.Q = [];
+    w.T = null;
+  };
+  return w;
+}
+function simular(ficha, enredo) {
+  const w = mundo(ficha);
+  for (const b of enredo) {
+    const B = BEATS[b];
+    if (!B || !B.pre(w) || B.so && !B.so(w)) return null;
+    B.efeito(w);
+  }
+  return w;
+}
+var tensaoDe = (enredo) => {
+  let t = 0;
+  return enredo.map((b) => {
+    const n = b.split(".")[0];
+    t = Math.max(0, Math.min(1, t * 0.92 + PRIMITIVAS[n].tensao));
+    return t;
+  });
+};
+function pontuar2(enredo, w) {
+  const t = tensaoDe(enredo);
+  const n = t.length;
+  const alvo = t.map((_, i) => {
+    const x = i / (n - 1);
+    return x < 0.75 ? 0.15 + 0.85 * (x / 0.75) : 1 - 2.4 * (x - 0.75);
+  });
+  const erro = t.reduce((s, v, i) => s + (v - Math.max(0, alvo[i])) ** 2, 0) / n;
+  const variedade = new Set(enredo.map((b) => b.split(".")[0])).size / 11;
+  const repet = enredo.filter((b, i) => i && b === enredo[i - 1]).length;
+  const climax = t.indexOf(Math.max(...t)) / (n - 1);
+  return 1 - erro * 2 + variedade * 0.5 - repet * 0.3 - Math.abs(climax - 0.75) * 0.6 - (w.Q.length ? 0.5 : 0);
+}
+function planejar(ficha, rnd, tentativas = 60) {
+  const [res2, con] = DESFECHO[ficha.destino] || DESFECHO.sucesso;
+  const meio = Math.max(2, (ficha.cenas || 5) - 2);
+  let melhor = null;
+  for (let k = 0; k < tentativas; k++) {
+    const enredo = ["N1.referencia", "N1.identidade"];
+    if (ficha.papel.B) enredo.push("N1.vinculo");
+    enredo.push(rnd() < 0.7 ? "N2.perda" : "N2.ameaca", "N3.objetivo");
+    if (ficha.lugares.length > 1) enredo.push("N3.travessia");
+    if (ficha.papel.M && rnd() < 0.6) enredo.push("N3.plano");
+    for (let j = 0; j < meio; j++) enredo.push(...rnd.escolher(BLOCOS));
+    enredo.push("N6.decisao", "N4.confronto", res2, con);
+    const w = simular(ficha, enredo);
+    if (!w) continue;
+    const nota = pontuar2(enredo, w);
+    if (!melhor || nota > melhor.nota) melhor = { enredo, nota, mundo: w };
+  }
+  return melhor;
+}
+function preencher(molde, ficha, lugar, lugar2) {
+  const p = ficha.papel;
+  const fem = (k) => p[k]?.genero === "f";
+  let s = molde.replace(/\{a:(\w)\}/g, (_, k) => fem(k) ? "a" : "o").replace(/\{ele:(\w)\}/g, (_, k) => fem(k) ? "ela" : "ele").replace(/\{([PABM])\}/g, (_, k) => p[k]?.nome || "alguém").replace(/\{O\}/g, artigo(ficha.objeto)).replace(/\{L\}/g, artigo(lugar)).replace(/\{L2\}/g, artigo(lugar2));
+  return cap(contrair(s));
+}
+function escrever(ficha0, ler = null) {
+  const ficha = normalizarFicha(ficha0);
+  const rnd = gerador(ficha.semente);
+  const plano = planejar(ficha, rnd);
+  if (!plano) return { erro: "Nenhum enredo coerente com essa ficha. Acrescente um aliado ou mais lugares." };
+  const tom = TOM[ficha.tom] || TOM.aventura;
+  const usados = /* @__PURE__ */ new Set();
+  const frases = [];
+  const w = mundo(ficha);
+  let cena = 0;
+  const porCena = Math.ceil(plano.enredo.length / (ficha.cenas || 5));
+  if (ficha.inicio) frases.push({ texto: cap(ficha.inicio.trim().replace(/([^.!?])$/, "$1.")), beat: null, d: "D3" });
+  frases.push({ texto: cap(contrair(`${artigo(w.lugar)} era ${concordarCom(rnd.escolher(tom.adjL), FEM.test(w.lugar))}.`)), beat: null, d: "D2.2" });
+  plano.enredo.forEach((b, i) => {
+    if (i && i % porCena === 0) {
+      cena++;
+      frases.push({ texto: "◇◇◇", beat: null, d: "D8.3" });
+      const novo = (lst) => {
+        const l = lst.filter((x2) => !usados.has(x2));
+        const x = rnd.escolher(l.length ? l : lst);
+        usados.add(x);
+        return x;
+      };
+      const tr = novo(TRANSICOES);
+      frases.push({ texto: /,$/.test(tr) ? tr.replace(/,$/, `, ${novo(tom.ceu).replace(/^(\p{Lu})/u, (m) => m.toLowerCase())}`) : `${tr} ${novo(tom.ceu)}`, beat: null, d: "D8.1" });
+    }
+    const B = BEATS[b];
+    const lugarAntes = w.lugar;
+    const lugar2 = ficha.lugares[Math.min(ficha.lugares.length - 1, w.li + 1)];
+    B.efeito(w);
+    const opcoes = rnd.embaralhar(B.moldes).filter((m) => !usados.has(m));
+    const n = b.split(".")[0];
+    let escolhida = null;
+    let confirmada = false;
+    for (const m of opcoes.length ? opcoes : B.moldes) {
+      const t = preencher(m, ficha, b === "N3.travessia" ? lugarAntes : w.lugar, lugar2);
+      const lido = ler ? ler(t) : null;
+      if (!escolhida) escolhida = t;
+      if (!ler || lido === n) {
+        escolhida = t;
+        confirmada = !!ler;
+        usados.add(m);
+        break;
+      }
+    }
+    frases.push({ texto: escolhida, beat: b, n, papel: nomePapel(n, b.split(".")[1]), confirmada, cena });
+    const carga = ["N2", "N4", "N9"].includes(n) ? -1 : ["N7", "N5"].includes(n) && b !== "N7.fracasso" ? 1 : 0;
+    if (carga && rnd() < 0.55) {
+      const lst = (carga < 0 ? tom.emoNeg : tom.emoPos).filter((e) => !usados.has("emo:" + e));
+      const emo = rnd.escolher(lst.length ? lst : carga < 0 ? tom.emoNeg : tom.emoPos);
+      usados.add("emo:" + emo);
+      const P = ficha.papel.P;
+      frases.push({ texto: cap(`${P.nome} sentiu ${emo} crescer por dentro; ${GESTO[emo] || "respirou fundo"}.`), beat: null, d: "D4.6" });
+    }
+  });
+  const texto = frases.map((f) => f.texto).join(" ").replace(/ ?◇◇◇ ?/g, "\n\n◇◇◇\n\n");
+  const comBeat = frases.filter((f) => f.beat);
+  return {
+    texto,
+    frases,
+    plano: plano.enredo,
+    nota: Math.round(plano.nota * 100) / 100,
+    tensao: tensaoDe(plano.enredo),
+    fidelidade: ler ? Math.round(comBeat.filter((f) => f.confirmada).length / comBeat.length * 100) : null,
+    semente: ficha.semente,
+    ficha
+  };
+}
+function normalizarFicha(f = {}) {
+  const ps = (f.personagens && f.personagens.length ? f.personagens : [{ nome: "Kenji", genero: "m", papel: "protagonista" }, { nome: "Sora", genero: "f", papel: "antagonista" }]).map((p) => ({ nome: String(p.nome || "").trim() || "Alguém", genero: p.genero === "f" ? "f" : "m", papel: p.papel || "protagonista" }));
+  const por = (r) => ps.find((p) => p.papel === r);
+  const papel = { P: por("protagonista") || ps[0], A: por("antagonista") || ps.find((p) => p !== ps[0]) || { nome: "o inimigo", genero: "m" }, B: por("aliado"), M: por("mentor") };
+  const lugares = (f.lugares && f.lugares.length ? f.lugares : ["vila", "floresta", "castelo"]).map((x) => String(x).trim()).filter(Boolean);
+  return { ...f, personagens: ps, papel, lugares, objeto: (f.objeto || "espada").trim(), destino: f.destino || "sucesso", tom: f.tom || "aventura", cenas: Math.max(3, Math.min(12, Number(f.cenas) || 5)), semente: String(f.semente ?? "mesa") };
+}
+var SILABAS = "a ka ki ko ku sa shi su ta to na ni no ha hi ho ma mi mo ya yu yo ra ri ro ru re ke se te ne me ze ji da do ga go ba bo".split(" ");
+var NOMES_BASE = "Kenji Sora Yuki Haru Rin Aiko Takeshi Mei Ren Hana Daichi Kaori Sakura Riku Akira Emi Kaito Nami Shun Yuna Gojo Megumi Nobara Yuji Maki Toji Naoya Sayaka Kenta Hiro Lin Rei Ayumi Shoto Mai Hinata Riko Kaede Tadashi Mizuki Ana Bruno Carla Diego Elisa Felipe Gabriela Heitor Iara João Lara Mateus Nina Otávio Paula Rafael Sofia Tiago Vitória".split(" ");
+var NOMES_GERADOS = SILABAS.flatMap((a) => SILABAS.map((b) => (a + b)[0].toUpperCase() + (a + b).slice(1)));
+var BANCO = {
+  nomes: [.../* @__PURE__ */ new Set([...NOMES_BASE, ...NOMES_GERADOS])],
+  lugares: "vila floresta castelo cripta masmorra caverna torre templo santuário porto cidade montanha vale deserto ponte biblioteca academia taverna palácio ruína ilha pântano estação escola praça mercado navio arena fortaleza cabana catedral mina farol abadia cemitério jardim muralha oásis geleira vulcão aldeia capital fronteira estrada clareira".split(" "),
+  objetos: "espada adaga anel colar amuleto mapa chave livro diário carta relicário coroa cetro lanterna bússola medalhão pergaminho grimório escudo arco cálice selo frasco máscara elmo machado lança tiara bracelete talismã espelho cristal orbe tomo baú cofre báculo cajado".split(" ")
+};
+function contarCombinacoes(banco = BANCO) {
+  const nN = BigInt(banco.nomes.length);
+  const nL = BigInt(banco.lugares.length);
+  const nO = BigInt(banco.objetos.length);
+  let frases = 0n;
+  const porBeat = {};
+  for (const [k, b] of Object.entries(BEATS)) {
+    let tot = 0n;
+    for (const m of b.moldes) {
+      const pess = new Set(m.match(/\{([PABM])\}/g) || []).size;
+      let c = 1n;
+      for (let i = 0; i < pess; i++) c *= nN * 2n;
+      if (/\{L\}/.test(m)) c *= nL;
+      if (/\{L2\}/.test(m)) c *= nL;
+      if (/\{O\}/.test(m)) c *= nO;
+      tot += c;
+    }
+    porBeat[k] = tot;
+    frases += tot;
+  }
+  const tons = Object.values(TOM);
+  const apoio = BigInt(tons.reduce((s, t) => s + t.adjL.length, 0)) * nL + nN * 2n * BigInt(Object.keys(GESTO).length) + BigInt(TRANSICOES.length * tons.reduce((s, t) => s + t.ceu.length, 0));
+  frases += apoio;
+  const media = frases / BigInt(Object.keys(BEATS).length);
+  const paragrafos2 = media ** 3n;
+  return { frases, apoio, porBeat, paragrafos: paragrafos2, palavrasReais: 54225151 };
+}
+function fraseNumero(N, banco = BANCO) {
+  let n = BigInt(N);
+  const { porBeat } = contarCombinacoes(banco);
+  for (const [k, tot] of Object.entries(porBeat)) {
+    if (n >= tot) {
+      n -= tot;
+      continue;
+    }
+    for (const m of BEATS[k].moldes) {
+      const slots = [...new Set(m.match(/\{([PABMOL]2?)\}/g) || [])];
+      const radices = slots.map((s) => s === "{O}" ? banco.objetos.length : s.startsWith("{L") ? banco.lugares.length : banco.nomes.length * 2);
+      const c = radices.reduce((a, r) => a * BigInt(r), 1n);
+      if (n >= c) {
+        n -= c;
+        continue;
+      }
+      const ficha = { papel: {}, lugares: [], objeto: "" };
+      let lugar = "", lugar2 = "";
+      for (let i = 0; i < slots.length; i++) {
+        const r = BigInt(radices[i]);
+        const v = Number(n % r);
+        n /= r;
+        const s = slots[i];
+        if (s === "{O}") ficha.objeto = banco.objetos[v];
+        else if (s === "{L}") lugar = banco.lugares[v];
+        else if (s === "{L2}") lugar2 = banco.lugares[v];
+        else ficha.papel[s[1]] = { nome: banco.nomes[v >> 1], genero: v & 1 ? "f" : "m" };
+      }
+      const n0 = k.split(".")[0];
+      return { numero: String(N), beat: k, operacao: n0, papel: nomePapel(n0, k.split(".")[1]), texto: preencher(m, ficha, lugar, lugar2) };
+    }
+  }
+  return null;
+}
+
+// engine/src/sentido.js
+var PARADAS = new Set("o a os as um uma uns umas de do da dos das em no na nos nas por pelo pela pelos pelas para com sem e ou mas que se ao à aos às lhe lhes me te nos vos ele ela eles elas eu tu você seu sua seus suas meu minha isso isto aquilo este esta esse essa aquele aquela muito mais menos já ainda também só como quando onde porque pois então até sobre entre tão bem foi era é são estava estavam tinha havia".split(" "));
+var NEG = /* @__PURE__ */ new Set(["não", "nunca", "jamais", "nem", "ninguém", "nada"]);
+var semAcento = (w) => w.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+var radical = (w) => semAcento(w.toLowerCase()).replace(/(ssemos|ssem|sse|ram|ria|ava|avam|iam|ia|ou|eu|iu|ar|er|ir|ado|ada|ido|ida|ados|adas|idos|idas|ando|endo|indo|s)$/, "").slice(0, 7);
+function vetorDeSentido(texto, { mascarar = [] } = {}) {
+  const v = /* @__PURE__ */ new Map();
+  const add2 = (k, w = 1) => v.set(k, (v.get(k) || 0) + w);
+  const toks = texto.match(/[\p{L}][\p{L}'-]*|[?!—]/gu) || [];
+  let neg = false;
+  toks.forEach((t, i) => {
+    if (t === "?") {
+      add2("#pergunta");
+      return;
+    }
+    if (t === "!") {
+      add2("#exclamação", 0.5);
+      return;
+    }
+    if (t === "—") {
+      add2("#fala", 0.5);
+      return;
+    }
+    const low = t.toLowerCase();
+    if (NEG.has(low)) {
+      neg = true;
+      add2("#neg");
+      return;
+    }
+    if (mascarar.includes(t) || /^[\p{Lu}]/u.test(t) && i > 0) {
+      add2("#nome", 0.3);
+      return;
+    }
+    if (PARADAS.has(low) || low.length < 3) return;
+    const r = radical(low);
+    add2("r:" + r);
+    if (neg) {
+      add2("n:" + r, 1.2);
+      neg = false;
+    }
+    if (lexicoCarregado()) {
+      const a = analisarPalavra(low);
+      if (a && a.sentido) add2("s:" + a.sentido, 0.6);
+      if (a && /verbo/.test(a.classe || "") && relacoesCarregadas()) {
+        const S = relacoesDe(a.lema)?.S;
+        if (S && S[0]) add2("r:" + radical(S[0]), 0.4);
+      }
+    }
+  });
+  return v;
+}
+var BANCO_P = null;
+var IDF = /* @__PURE__ */ new Map();
+function bancoDePrototipos(extra = []) {
+  if (BANCO_P && !extra.length) return BANCO_P;
+  const rnd = gerador("prototipos");
+  const itens = [];
+  const preencherMascarado = (m) => {
+    const nomes = [rnd.escolher(BANCO.nomes), rnd.escolher(BANCO.nomes), rnd.escolher(BANCO.nomes), rnd.escolher(BANCO.nomes)];
+    const t = m.replace(/\{a:\w\}/g, "o").replace(/\{ele:\w\}/g, "ele").replace(/\{P\}/g, nomes[0]).replace(/\{A\}/g, nomes[1]).replace(/\{B\}/g, nomes[2]).replace(/\{M\}/g, nomes[3]).replace(/\{O\}/g, "o " + rnd.escolher(BANCO.objetos)).replace(/\{L2?\}/g, "a " + rnd.escolher(BANCO.lugares));
+    return { t, nomes };
+  };
+  for (const [chave, b] of Object.entries(BEATS)) for (const m of b.moldes) for (let k = 0; k < 3; k++) {
+    const { t, nomes } = preencherMascarado(m);
+    itens.push({ texto: t, chave, mascarar: nomes });
+  }
+  for (const [chave, lst] of Object.entries(MODELOS_PAPEL)) for (const m of lst) for (let k = 0; k < 2; k++) {
+    const { t, nomes } = preencherMascarado(m);
+    itens.push({ texto: t, chave, mascarar: nomes });
+  }
+  for (const linha of VERBOS_OPERACAO.trim().split("\n")) {
+    const m = linha.match(/^(N\d+)\.(\w+) [\d.]+: (.+)$/);
+    if (!m) continue;
+    for (const v0 of m[3].trim().split(/\s+/)) {
+      const v = v0.replace(/-se$/, "");
+      for (const [tempo, p] of [["perfeito", 2], ["imperfeito", 2], ["presente", 2]]) {
+        const f = conjugar(v, tempo, p);
+        if (!f) continue;
+        const nomes = [rnd.escolher(BANCO.nomes), rnd.escolher(BANCO.nomes)];
+        itens.push({ texto: `${nomes[0]} ${f} ${rnd() < 0.5 ? nomes[1] : "o " + rnd.escolher(BANCO.objetos)}.`, chave: `${m[1]}.${m[2]}`, mascarar: nomes });
+      }
+    }
+  }
+  for (const x of extra) itens.push(x);
+  const df = /* @__PURE__ */ new Map();
+  for (const it of itens) {
+    it.v = vetorDeSentido(it.texto, { mascarar: it.mascarar || [] });
+    for (const k of it.v.keys()) df.set(k, (df.get(k) || 0) + 1);
+  }
+  IDF.clear();
+  for (const [k, d] of df) IDF.set(k, Math.log((itens.length + 1) / (d + 0.5)));
+  for (const it of itens) it.norma = normalizar(it.v);
+  BANCO_P = itens;
+  return itens;
+}
+function normalizar(v) {
+  const out = /* @__PURE__ */ new Map();
+  let s = 0;
+  for (const [k, w] of v) {
+    const x = w * (IDF.get(k) ?? 2);
+    out.set(k, x);
+    s += x * x;
+  }
+  s = Math.sqrt(s) || 1;
+  for (const [k, x] of out) out.set(k, x / s);
+  return out;
+}
+function lerSentido(texto, k = 7) {
+  const banco = bancoDePrototipos();
+  const q = normalizar(vetorDeSentido(texto));
+  if (!q.size) return null;
+  const sims = [];
+  for (const it of banco) {
+    let s = 0;
+    for (const [f, x] of q) {
+      const y = it.norma.get(f);
+      if (y) s += x * y;
+    }
+    if (s > 0) sims.push([s, it]);
+  }
+  sims.sort((a, b) => b[0] - a[0]);
+  const viz = sims.slice(0, k);
+  if (!viz.length) return null;
+  const votos = /* @__PURE__ */ new Map();
+  for (const [s, it] of viz) {
+    const n2 = it.chave.split(".")[0];
+    votos.set(n2, (votos.get(n2) || 0) + s);
+  }
+  const tot = [...votos.values()].reduce((a, b) => a + b, 0);
+  const [n, vn] = [...votos].sort((a, b) => b[1] - a[1])[0];
+  const melhorPapel = viz.find(([, it]) => it.chave.startsWith(n + "."))[1].chave;
+  return { n, chave: melhorPapel, papel: melhorPapel.split(".")[1], confianca: Math.round(vn / tot * 100) / 100, semelhanca: Math.round(viz[0][0] * 100) / 100, vizinhos: viz.slice(0, 3).map(([s, it]) => ({ texto: it.texto, chave: it.chave, s: Math.round(s * 100) / 100 })) };
+}
+
 // engine/src/camadas.js
 var LEMAS = /* @__PURE__ */ new Map();
 var FORMAS = /* @__PURE__ */ new Map();
@@ -4860,10 +5373,10 @@ for (const linha of VERBOS_OPERACAO.trim().split("\n")) {
     }
   }
 }
-var semAcento = (w) => w.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+var semAcento2 = (w) => w.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 var FORMAS_SA = /* @__PURE__ */ new Map();
 for (const [f, ls] of FORMAS) {
-  const k = semAcento(f);
+  const k = semAcento2(f);
   if (!FORMAS_SA.has(k)) FORMAS_SA.set(k, /* @__PURE__ */ new Set());
   for (const l of ls) FORMAS_SA.get(k).add(l);
 }
@@ -4905,7 +5418,7 @@ function lemasDe(tok) {
   const out = /* @__PURE__ */ new Set();
   for (const k of [w, semCliticos(w)]) for (const l of FORMAS.get(k) || []) out.add(l);
   if (!out.size) {
-    const sa = semAcento(semCliticos(w));
+    const sa = semAcento2(semCliticos(w));
     for (const k of [sa, sa.replace(/oi$/, "ui"), sa.replace(/oem$/, "uem")]) for (const l of FORMAS_SA.get(k) || []) out.add(l);
   }
   if (!out.size && lexicoCarregado() && w.length > 3) {
@@ -4958,6 +5471,7 @@ var MODAIS = /* @__PURE__ */ new Set(["para", "de", "a", "fim", "modo", "ia", "i
 var MODAIS_LEMA = /* @__PURE__ */ new Set(["querer", "precisar", "pretender", "tentar", "desejar", "planejar", "decidir", "conseguir", "começar", "parar", "deixar", "ousar", "jurar", "prometer", "escolher", "optar", "preferir"]);
 var ehModal = (w) => /^(começou|começaram|parou|pararam|ousou|decidiu|decidiram|resolveu|resolveram|jurou|prometeu|tentando|querendo)$/.test(w);
 var RX_DUR = u(DURATIVO);
+var SEM_MIN = 1.1;
 var CONCESSIVA = u(/\b(por mais que|embora|mesmo que|ainda que|apesar d[eoa]s?)\b/i);
 var SUBORD = u(/(^|[,;]\s*|\s)(quando|enquanto|assim que|logo que|depois que|antes que|embora|caso|porque|já que|uma vez que|por mais que|mesmo que|ainda que|onde)\s/gi);
 function emSubordinada(texto, pos) {
@@ -4997,7 +5511,7 @@ var ANTES = u(/\b((anos|séculos|meses|dias|décadas|tempos|gerações) (antes|a
 var SER_COMUM = u(/^(o |a )?(capelão|batedor|guarda|soldado|rei|rainha|príncipe|princesa|homem|mulher|menino|menina|velho|velha|mago|bruxa|guerreiro|cavaleiro|monge|padre|sacerdote|juiz|médico|motorista|policial|ladrão|criança|garoto|garota|estranho|estranha|mestre|aluno|aluna|servo|serva|pai|mãe|irmão|irmã|filho|filha|lobo|dragão|demônio|fera|criatura|monstro)\b/i);
 var VINCULO = u(/\b(aliança|amizade|pacto|acordo|relação|casamento|noivado|parceria|vínculo|laço|laços|confiança|lealdade)\b/i);
 var RX_LIG = u(LIGACAO2);
-var NEG = /* @__PURE__ */ new Set(["não", "nunca", "jamais", "nem", "ninguém", "nada"]);
+var NEG2 = /* @__PURE__ */ new Set(["não", "nunca", "jamais", "nem", "ninguém", "nada"]);
 var DETERMINANTES = /* @__PURE__ */ new Set(["o", "a", "os", "as", "um", "uma", "uns", "umas", "do", "da", "dos", "das", "no", "na", "nos", "nas", "ao", "à", "pelo", "pela", "seu", "sua", "seus", "suas", "meu", "minha", "teu", "tua", "nosso", "nossa", "este", "esta", "esse", "essa", "aquele", "aquela", "num", "numa"]);
 var TR = {
   N0: { N1: 0.12, N2: 0.08 },
@@ -5021,16 +5535,16 @@ var tokens3 = (texto) => {
   while (m = re.exec(texto)) out.push({ t: m[0], ini: m.index, fim: m.index + m[0].length });
   return out;
 };
-var cap = (s) => s ? s[0].toUpperCase() + s.slice(1) : s;
-var MASC_A = /^(dia|mapa|planeta|poeta|cometa|problema|tema|sistema|programa|clima|drama|idioma|fantasma|profeta|pirata|atleta|guia|monarca|patriarca|samurai)$/;
-var femHeur = (w) => /(a|ção|dade|gem|ez)$/.test(w) && !MASC_A.test(w);
+var cap2 = (s) => s ? s[0].toUpperCase() + s.slice(1) : s;
+var MASC_A2 = /^(dia|mapa|planeta|poeta|cometa|problema|tema|sistema|programa|clima|drama|idioma|fantasma|profeta|pirata|atleta|guia|monarca|patriarca|samurai)$/;
+var femHeur = (w) => /(a|ção|dade|gem|ez)$/.test(w) && !MASC_A2.test(w);
 function comArtigo(nome) {
   if (!nome || /^[\p{Lu}]/u.test(nome) || /^(o|a|os|as|um|uma) /i.test(nome)) return nome;
   const g = lexicoCarregado() && generoDe(nome) || (femHeur(nome) ? "f" : "m");
   const pl = /s$/.test(nome) && !/(ás|ês|ís|ós|ús|us|is)$/.test(nome);
   return `${g === "f" ? "a" : "o"}${pl ? "s" : ""} ${nome}`;
 }
-var contrair = (t) => t.replace(/\b(em|de|por) (o|a|os|as) /g, (_, p, a) => (p === "em" ? "n" : p === "de" ? "d" : "pel") + (p === "por" ? (a.startsWith("o") ? "o" : "a") + (a.endsWith("s") ? "s" : "") : a) + " ").replace(/\ba (o|os) /g, "a$1 ".replace("aa", "ao"));
+var contrair2 = (t) => t.replace(/\b(em|de|por) (o|a|os|as) /g, (_, p, a) => (p === "em" ? "n" : p === "de" ? "d" : "pel") + (p === "por" ? (a.startsWith("o") ? "o" : "a") + (a.endsWith("s") ? "s" : "") : a) + " ").replace(/\ba (o|os) /g, "a$1 ".replace("aa", "ao"));
 var participio = (lema) => PARTICIPIOS[lema] || conjugar(lema, "particípio") || lema.replace(/ar$/, "ado").replace(/[ei]r$/, "ido");
 var generoGuess = (nome) => {
   const w = String(nome || "").replace(/^(o|a|os|as|um|uma)\s+/i, "").split(/\s+/)[0].toLowerCase();
@@ -5106,7 +5620,7 @@ function candidatos(f, info) {
     if (!tempo && /(ia|iam)$/.test(tk.t.toLowerCase()) && lemas.some((l) => /[ei]r$/.test(l) && [conjugar(l, "imperfeito", 2), conjugar(l, "imperfeito", 5)].includes(tk.t.toLowerCase()))) tempo = "imperfeito";
     const emFala = tk.ini < fimFala;
     const antes = toks.slice(Math.max(0, k - 2), k).map((x) => x.t.toLowerCase());
-    const negado = antes.some((x) => NEG.has(x));
+    const negado = antes.some((x) => NEG2.has(x));
     const depois = texto.slice(tk.fim, tk.fim + 60).toLowerCase();
     const ant1 = antes[antes.length - 1] || "";
     const complemento = lemas.includes(tk.t.toLowerCase()) && (MODAIS.has(ant1) || [...lemasDe(ant1)].some((l) => MODAIS_LEMA.has(l)) || ehModal(ant1));
@@ -5281,6 +5795,11 @@ function candidatos(f, info) {
   if (info.relacoes.length && semVerboForte) add2("N1", "vinculo", 0.52, "relação vigente");
   if (info.regras.length && semVerboForte) add2("N1", "regra", 0.58, "regra do mundo");
   if (info.estados.length && semVerboForte && RX.copula.test(texto)) add2("N1", "referencia", 0.5, "estado vigente");
+  const maxRegra = Math.max(0, ...[...c.values()].map((x) => x.score));
+  if (maxRegra < 0.4 && f.tipo === "narracao" && f.dominante === "representar" && !f.funcoes?.interiorizar?.ativo && !vozNarrador && !/\?\s*$/.test(texto) && toks.length >= 3) {
+    const L2 = lerSentido(texto);
+    if (L2 && L2.confianca >= 0.4 && L2.semelhanca >= SEM_MIN) add2(L2.n, L2.papel, 0.3 + 0.3 * L2.confianca, `protótipos (${Math.round(L2.confianca * 100)}%): parecida com "${L2.vizinhos[0].texto}"`, { prototipo: true });
+  }
   if (f.tipo === "dialogo") {
     const fala = falaPura(f);
     if (u(/\b(vou te|vou lhe|vai pagar|vai se arrepender|se você|se der mais|ou eu|você vai morrer|eu te mato)\b/i).test(fala)) add2("N2", "ameaca", 0.62, "ameaça na fala");
@@ -5704,7 +6223,7 @@ function calcularCamadas(resultado) {
         virtual: e.modo !== "aconteceu",
         evento: e.id,
         participantes: [...new Set([e.agente, e.alvo, e.instrumento, e.lugar].filter(Boolean))],
-        descricao: `${e.agente || cap(quem || "—")} · ${e.lema}${e.alvo ? " → " + e.alvo : ""}${e.lugar ? " @ " + e.lugar : ""}`
+        descricao: `${e.agente || cap2(quem || "—")} · ${e.lema}${e.alvo ? " → " + e.alvo : ""}${e.lugar ? " @ " + e.lugar : ""}`
       };
       if (muda && quem && !sit.virtual) {
         const dep = concordar(participio(e.lema), quem);
@@ -6363,8 +6882,8 @@ function sugerirInsercao(resultado, i, chave) {
   const [n] = chave.split(".");
   const ctx = contextoDaCena(resultado, i);
   const modelos = MODELOS_PAPEL[chave] || [];
-  const preencher = (s) => contrair(s.replace(/\{([ABLO])\}/g, (_, k) => ctx[k])).replace(/^(—\s)?(.)/, (m) => m.toUpperCase());
-  return { chave, n, papel: nomePapel(n, chave.split(".")[1]), primitiva: PRIMITIVAS[n]?.nome, contexto: ctx, frases: modelos.map(preencher) };
+  const preencher2 = (s) => contrair2(s.replace(/\{([ABLO])\}/g, (_, k) => ctx[k])).replace(/^(—\s)?(.)/, (m) => m.toUpperCase());
+  return { chave, n, papel: nomePapel(n, chave.split(".")[1]), primitiva: PRIMITIVAS[n]?.nome, contexto: ctx, frases: modelos.map(preencher2) };
 }
 function inserirDepois(texto, resultado, i, nova) {
   const f = resultado.frases[i];
@@ -6405,17 +6924,17 @@ function transformarSituacao(sit, opcoes = {}) {
   if (!sit || !sit.lema) return [];
   const A = sit.agente || opcoes.agente || "Ele";
   const alvo = sit.alvo ? ` ${comArtigo(sit.alvo)}` : "";
-  const lugar = sit.lugar && sit.lugar !== sit.alvo ? contrair(` em ${comArtigo(sit.lugar)} `).trimEnd() : "";
+  const lugar = sit.lugar && sit.lugar !== sit.alvo ? contrair2(` em ${comArtigo(sit.lugar)} `).trimEnd() : "";
   const pf = perfeito3(sit.lema);
   const out = [
-    { d: "D1.2", nome: "Representar · ação", texto: `${cap(A)} ${pf}${alvo}${lugar}.` },
-    { d: "D4.1", nome: "Interiorizar · percepção", texto: `${cap(A)} sentiu o instante em que ${pf}${alvo}, como se o corpo agisse antes da mente.` },
-    { d: "D4.8", nome: "Interiorizar · intenção", texto: `${cap(A)} pensou em ${sit.lema}${alvo}${lugar}.` },
+    { d: "D1.2", nome: "Representar · ação", texto: `${cap2(A)} ${pf}${alvo}${lugar}.` },
+    { d: "D4.1", nome: "Interiorizar · percepção", texto: `${cap2(A)} sentiu o instante em que ${pf}${alvo}, como se o corpo agisse antes da mente.` },
+    { d: "D4.8", nome: "Interiorizar · intenção", texto: `${cap2(A)} pensou em ${sit.lema}${alvo}${lugar}.` },
     { d: "D5.4", nome: "Enunciar · comissivo", texto: `— Vou ${sit.lema}${alvo} — disse ${A}.` },
     { d: "D5.1", nome: "Enunciar · assertivo (relato)", texto: `— Eu ${conjugar(sit.lema, "perfeito", 0) || pf}${alvo}${lugar} — contou ${A}.` },
     { d: "D3.2", nome: "Expor · anteceder", texto: `Tempos antes, ${A} já havia ${participio(sit.lema)}${alvo}${lugar}.` },
     { d: "D8.1", nome: "Estruturar · sumário", texto: `Durante dias, ${A} voltou a ${sit.lema}${alvo}${lugar}, sempre do mesmo jeito.` },
-    { d: "D2.4", nome: "Descrever · gesto", texto: `${cap(A)} tinha o porte de quem acabara de ${sit.lema}${alvo}.` }
+    { d: "D2.4", nome: "Descrever · gesto", texto: `${cap2(A)} tinha o porte de quem acabara de ${sit.lema}${alvo}.` }
   ];
   return out.filter((x) => !opcoes.so || opcoes.so.includes(x.d));
 }
@@ -6453,7 +6972,7 @@ function analisar(texto, opcoes = {}) {
   for (const [k, v] of detectarPersonagens(base, opcoes.personagens || [])) if (!personagens.has(k)) personagens.set(k, v);
   const pres = base.map((f) => preprocessar(f, personagens));
   const narrador = { pessoa: opcoes.pessoa || pessoaDoNarrador(base, pres) };
-  const mundo = opcoes.mundo === false ? null : reconhecerMundo(base, ident, narrador);
+  const mundo2 = opcoes.mundo === false ? null : reconhecerMundo(base, ident, narrador);
   const extras = Array.isArray(opcoes.termosExtras) ? opcoes.termosExtras.filter((x) => x && x.chave && x.termo) : [];
   const ctx = {
     personagens,
@@ -6491,10 +7010,10 @@ function analisar(texto, opcoes = {}) {
       funcoes[nome] = { ...r, ativo: r.score >= (limiares[nome] ?? limiar) };
     }
     const lex = f.tipo === "quebra" || f.tipo === "titulo" ? { porSub: {}, achados: [] } : casar(f.texto, extras);
-    votarPorEntidades(lex, mundo ? mundo.mencoesPorFrase[i] : []);
+    votarPorEntidades(lex, mundo2 ? mundo2.mencoesPorFrase[i] : []);
     aplicarBiblioteca(funcoes, lex, f, pres[i], limiar, limiares, ligadas);
     falaLivre(funcoes, f, pres[i], narrador, limiar);
-    reforcoPorTerceiroNivel(funcoes, lex, f, limiar, limiares, ligadas, mundo ? mundo.mencoesPorFrase[i] : []);
+    reforcoPorTerceiroNivel(funcoes, lex, f, limiar, limiares, ligadas, mundo2 ? mundo2.mencoesPorFrase[i] : []);
     const foc = funcoes.focalizar;
     if (foc.quem && (foc.ativo || !ctx.focoAtual)) {
       ctx.focoAtual = foc.quem;
@@ -6540,7 +7059,7 @@ function analisar(texto, opcoes = {}) {
       funcoes,
       termos: lex.achados.filter((a) => !a.entidade).slice(0, 12).map((a) => ({ chave: a.chave, termo: a.termo })),
       ...lex.n3 && lex.n3.length ? { narrativa: [...new Set(lex.n3.map((x) => x.chave3))] } : {},
-      entidades: mundo ? mundo.mencoesPorFrase[i].map((m) => ({ nome: m.nome, categoria: m.categoria, subtipo: m.subtipo, ini: m.ini, fim: m.fim })) : [],
+      entidades: mundo2 ? mundo2.mencoesPorFrase[i].map((m) => ({ nome: m.nome, categoria: m.categoria, subtipo: m.subtipo, ini: m.ini, fim: m.fim })) : [],
       dominante,
       confianca: Math.round(confianca * 100) / 100
     };
@@ -6570,7 +7089,7 @@ function analisar(texto, opcoes = {}) {
     frases,
     transicoes,
     cenas: cenas(frases, ident.genero),
-    mundo: mundo ? { entidades: mundo.entidades, porCategoria: mundo.porCategoria, relacoes: mundo.relacoes } : null,
+    mundo: mundo2 ? { entidades: mundo2.entidades, porCategoria: mundo2.porCategoria, relacoes: mundo2.relacoes } : null,
     estatisticas: estatisticas(frases, transicoes)
   };
   const narr = frases.filter((f) => f.tipo === "narracao").length || 1;
@@ -6579,15 +7098,15 @@ function analisar(texto, opcoes = {}) {
     p.noFoco = resultado.estatisticas.focalizadores[p.nome] || 0;
     p.naMente = frases.filter((f) => f.funcoes.interiorizar.quem === p.nome).length;
     p.papel = p.tipo !== "personagem" ? null : (p.noFoco / narr >= 0.3 || p.mencoes === maxMenc) && p.mencoes >= 2 ? "principal" : p.mencoes >= 3 || p.falas >= 2 ? "secundário" : "figurante";
-    const fi = mundo && mundo.entidades.find((e) => e.categoria === "personagem" && e.nome === p.nome);
+    const fi = mundo2 && mundo2.entidades.find((e) => e.categoria === "personagem" && e.nome === p.nome);
     if (fi) {
       p.natureza = fi.natureza || p.criatura || "pessoa";
       p.atributos = fi.atributos;
     }
-    p.relacoes = mundo ? mundo.relacoes.filter((r) => r.a === p.nome || r.b === p.nome).slice(0, 6) : [];
+    p.relacoes = mundo2 ? mundo2.relacoes.filter((r) => r.a === p.nome || r.b === p.nome).slice(0, 6) : [];
   }
-  if (opcoes.eventos !== false && mundo) {
-    resultado.eventos = extrairEventos(frases, ident, mundo, narrador);
+  if (opcoes.eventos !== false && mundo2) {
+    resultado.eventos = extrairEventos(frases, ident, mundo2, narrador);
     for (const f of frases) f.eventos = [];
     for (const e of resultado.eventos.eventos) frases[e.frase].eventos.push(e.id);
     for (const p of resultado.elenco) {
@@ -6991,6 +7510,8 @@ function cenas(frases) {
 }
 export {
   ATMOSFERAS,
+  BANCO,
+  BEATS,
   BIBLIOTECA,
   CATEGORIAS,
   DETECTORES,
@@ -7017,6 +7538,7 @@ export {
   analisarPalavra,
   analisesDaForma,
   anatomia,
+  bancoDePrototipos,
   calcularCamadas,
   estatisticas as calcularEstatisticas,
   calcularTransicoes,
@@ -7026,26 +7548,33 @@ export {
   carregarRelacoes,
   casar,
   conjugar,
+  contarCombinacoes,
   contextoDaCena,
   criarRegistro,
   descreverEvento,
+  escrever,
   especificos,
   estatisticasLexico,
   estatisticasRelacoes,
   extrairEventos,
   flexionarComo,
+  fraseNumero,
   generoDe,
+  gerador,
   gerarFormas,
   identificarPersonagens,
   impactoDeRemover,
   inserirDepois,
   lemasDeOperacao,
+  lerSentido,
   lexicoCarregado,
   listaDePapeis,
   nome3,
   nomePapel,
+  normalizarFicha,
   palavrasDe,
   paraGabarito,
+  planejar,
   pontuar,
   promptParaIA,
   reconhecerMundo,
@@ -7064,5 +7593,6 @@ export {
   tempoEPessoa,
   transformarSituacao,
   trocarComConcordancia,
-  valorDe
+  valorDe,
+  vetorDeSentido
 };

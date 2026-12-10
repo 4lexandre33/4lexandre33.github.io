@@ -649,3 +649,41 @@ describe('v1.2 · verificação pesada: correções', () => {
     expect(ok / g.itens.length).toBeGreaterThanOrEqual(0.9);
   });
 });
+
+describe('v1.3 · escritor determinístico e leitor por protótipos', async () => {
+  const M = await import('../src/index.js');
+  const ler = (t) => { const r = M.analisar(t); const p = r.camadas.porFrase.find((x) => r.frases[x.indice].tipo !== 'quebra'); const id = p?.c1.principal; return id == null ? null : r.camadas.c1.operacoes[id].n; };
+  const ficha = { personagens: [{ nome: 'Yuki', genero: 'f', papel: 'protagonista' }, { nome: 'Mahito', genero: 'm', papel: 'antagonista' }, { nome: 'Ren', genero: 'm', papel: 'aliado' }], lugares: ['vila', 'floresta', 'templo'], objeto: 'amuleto', destino: 'sucesso', cenas: 5, semente: 't1' };
+  it('mesma ficha e semente = mesmo texto; outra semente = outro texto', () => {
+    const a = M.escrever(ficha, ler); const b = M.escrever(ficha, ler); const c = M.escrever({ ...ficha, semente: 't2' }, ler);
+    expect(a.texto).toBe(b.texto);
+    expect(c.texto).not.toBe(a.texto);
+  });
+  it('enredo coerente: começa estabelecendo, tem gatilho, objetivo, clímax e desfecho pedido', () => {
+    const h = M.escrever(ficha, ler);
+    expect(h.plano[0]).toBe('N1.referencia');
+    expect(h.plano).toContain('N2.perda');
+    expect(h.plano).toContain('N3.objetivo');
+    expect(h.plano).toContain('N4.confronto');
+    expect(h.plano).toContain('N7.sucesso');
+    expect(M.escrever({ ...ficha, destino: 'fracasso' }, ler).plano).toContain('N7.fracasso');
+  });
+  it('o leitor confirma ≥ 90% das frases escritas; concordância de gênero', () => {
+    const h = M.escrever(ficha, ler);
+    expect(h.fidelidade).toBeGreaterThanOrEqual(90);
+    expect(h.texto).not.toMatch(/\bEm a\b|\bde a\b|\bem o\b/);
+    expect(h.texto).toMatch(/Yuki/);
+  });
+  it('biblioteca combinatória: mais de 1 bilhão de frases, cada uma pelo número', () => {
+    const c = M.contarCombinacoes();
+    expect(c.frases > 1000000000n).toBe(true);
+    expect(c.paragrafos > 1000000000n).toBe(true);
+    const f = M.fraseNumero(734002119);
+    expect(f.texto.length).toBeGreaterThan(10);
+    expect(M.fraseNumero(734002119).texto).toBe(f.texto);
+  });
+  it('leitor por protótipos lê o sentido de frases', () => {
+    expect(M.lerSentido('Haruto roubou o colar da rainha.').n).toBe('N2');
+    expect(M.lerSentido('Mirei fugiu da cidade.').n).toBe('N3');
+  });
+});

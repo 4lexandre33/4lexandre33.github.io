@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      1.2.0
+// @version      1.3.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -30,7 +30,7 @@
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "1.2.0";
+  var VERSAO = "1.3.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -4496,6 +4496,83 @@ N11.extincao 0.5: sumir desaparecer
     ["D5.7", /^(?:\s*)(alô|oi|olá|ei|psiu|hm+|hum+|ahn?|ué|bom dia|boa (tarde|noite)|tchau|adeus|até (logo|mais)|tudo bem|está me ouvindo|entendeu|certo)\b[\s,!?.…]*$/i],
     ["D5.5", /\b(obrigad[oa]|desculp|perdão|sinto muito|parabéns|que bom|que pena|graças a deus|maldito|maldita|droga|merda|porra|ai|ah|oh|uau|caramba|nossa|meu deus|que (lindo|horror|alívio|bom|triste))\b|!$/i]
   ];
+  var MODELOS_PAPEL = {
+    "N1.referencia": ["{L} permanecia em silêncio, como em todas as noites.", "Havia em {L} {O} que ninguém ousava tocar."],
+    "N1.condicao": ["Naquele tempo, {A} ainda não sabia o que o esperava."],
+    "N1.normalidade": ["Todas as manhãs, {A} repetia o mesmo caminho até {L}."],
+    "N1.identidade": ["{A} era conhecido em {L} por nunca recuar."],
+    "N1.status": ["{A} era o líder de {L} desde a última guerra."],
+    "N1.regra": ["Ninguém podia entrar em {L} sem permissão."],
+    "N1.regime": ["Sob o domínio do conselho, {L} vivia em silêncio."],
+    "N1.vinculo": ["{A} e {B} estavam ligados por uma promessa antiga."],
+    "N2.gatilho": ["Foi então que {O} desapareceu de {L}.", "De repente, um estrondo sacudiu {L}."],
+    "N2.intrusao": ["Um estranho entrou em {L} sem bater."],
+    "N2.ameaca": ["— Se você der mais um passo, não sai daqui vivo — ameaçou {B}."],
+    "N2.perda": ["{O} se partiu nas mãos de {A}."],
+    "N2.oportunidade": ["A porta de {L} ficou destrancada, pela primeira vez em anos."],
+    "N2.ruptura": ["{B} virou as costas para {A} e não olhou para trás."],
+    "N2.crise": ["O teto de {L} desabou de uma só vez."],
+    "N2.escalacao": ["E, como se não bastasse, a situação piorou."],
+    "N3.objetivo": ["{A} precisava recuperar {O} antes do amanhecer."],
+    "N3.intencao": ["{A} pretendia ir até {L} naquela mesma noite."],
+    "N3.plano": ["{A} traçou um plano: primeiro {L}, depois {O}."],
+    "N3.busca": ["{A} vasculhou {L} em busca de {O}."],
+    "N3.fuga": ["{A} fugiu de {L} sem olhar para trás."],
+    "N3.perseguicao": ["{A} seguiu {B} pelas ruas escuras."],
+    "N3.travessia": ["{A} atravessou {L} em direção ao norte."],
+    "N3.correcao": ["No meio do caminho, {A} mudou de rumo."],
+    "N4.obstaculo": ["Mas {O} estava emperrado e não cedia.", "Algo impediu {A} de seguir adiante."],
+    "N4.bloqueio": ["Os guardas barraram a passagem de {A}."],
+    "N4.barramento": ["A porta de {L} estava trancada por dentro."],
+    "N4.confronto": ["{B} atacou {A} antes que ele pudesse reagir."],
+    "N4.cerco": ["Cercaram {A} por todos os lados."],
+    "N4.sabotagem": ["Alguém tinha sabotado {O} durante a noite."],
+    "N4.desinformacao": ["{B} despistou {A} com uma pista falsa."],
+    "N4.dilema": ["{A} hesitou: ir em frente era trair {B}."],
+    "N5.pista": ["{A} notou uma marca estranha em {O}."],
+    "N5.descoberta": ["{A} descobriu que {O} nunca estivera em {L}."],
+    "N5.identificacao": ["{A} reconheceu {B} pelo tom da voz."],
+    "N5.decifracao": ["{A} finalmente entendeu o que a inscrição dizia."],
+    "N5.confirmacao": ["{A} confirmou o que temia."],
+    "N5.desmistificacao": ["Na verdade, {B} não passava de um impostor."],
+    "N5.segredo": ["— Fui eu quem escondeu {O} — confessou {B}."],
+    "N6.delimitacao": ["Restavam apenas dois caminhos."],
+    "N6.poda": ["{A} descartou a ideia de voltar."],
+    "N6.priorizacao": ["Antes de tudo, {A} precisava salvar {B}."],
+    "N6.comparacao": ["{A} pesou as duas opções em silêncio."],
+    "N6.escolha": ["{A} escolheu {O}, deixando o resto para trás."],
+    "N6.decisao": ["{A} decidiu ficar."],
+    "N6.veto": ["{A} recusou a proposta de {B}."],
+    "N7.sucesso": ["Por fim, {A} conseguiu recuperar {O}."],
+    "N7.fracasso": ["{A} tentou, mas falhou."],
+    "N7.resgate": ["{A} salvou {B} no último instante."],
+    "N7.abandono": ["{A} desistiu de procurar."],
+    "N7.acordo": ["{A} e {B} selaram a paz com um aperto de mão."],
+    "N7.impasse": ["Nenhum dos dois cedeu, e a questão ficou em aberto."],
+    "N8.propagacao": ["A notícia se espalhou por toda {L}."],
+    "N8.alteracao": ["Desde então, {L} nunca mais foi a mesma."],
+    "N8.custo": ["A vitória custou a {A} {O}."],
+    "N8.recompensa": ["Em troca, {A} recebeu {O}."],
+    "N8.punicao": ["Por isso, {A} foi banido de {L}."],
+    "N8.pendencia": ["Mas agora havia um novo problema."],
+    "N9.encobrimento": ["{B} escondeu {O} antes que alguém visse."],
+    "N9.disfarce": ["{B} fingiu não conhecer {A}."],
+    "N9.esquecimento": ["{A} já não se lembrava do caminho até {L}."],
+    "N9.mentira": ["— Nunca vi {O} — mentiu {B}."],
+    "N9.ruido": ["A fumaça apagou as marcas que levavam a {L}."],
+    "N9.apagamento": ["Alguém arrancou as páginas do registro."],
+    "N10.encruzilhada": ["O túnel se dividia em dois caminhos."],
+    "N10.divisao": ["O grupo se separou: uns foram para {L}, outros ficaram."],
+    "N10.nova_rota": ["A explosão abriu uma segunda saída."],
+    "N10.dilema_aberto": ["{A} podia salvar {B} ou {O}, mas não os dois."],
+    "N10.multiplas": ["De repente, havia três caminhos possíveis."],
+    "N11.dissipacao": ["Com o passar dos anos, o rancor se dissolveu."],
+    "N11.esvaziamento": ["Aos poucos, a guerra perdeu o sentido."],
+    "N11.esquecimento_afetivo": ["{A} já não sentia raiva de {B}."],
+    "N11.extincao": ["A amizade entre {A} e {B} foi se apagando."],
+    "N11.tregua": ["Sem que ninguém dissesse nada, pararam de lutar."],
+    "N11.desistencia": ["Pouco a pouco, {A} deixou de procurar."]
+  };
   var NOMES_OPERACAO = {
     fuga: ["N3", "fuga"],
     escapada: ["N3", "fuga"],
@@ -4682,6 +4759,255 @@ N11.extincao 0.5: sumir desaparecer
     "N2.oportunidade": 1
   };
 
+  // engine/src/escritor.js
+  function gerador(semente) {
+    let h2 = 2166136261;
+    for (const c of String(semente ?? "mesa")) h2 = Math.imul(h2 ^ c.charCodeAt(0), 16777619);
+    const r = () => {
+      h2 = h2 + 1831565813 | 0;
+      let t = h2;
+      t = Math.imul(t ^ t >>> 15, t | 1);
+      t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+    r.escolher = (lst) => lst[Math.floor(r() * lst.length)];
+    r.embaralhar = (lst) => {
+      const a = [...lst];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(r() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    };
+    return r;
+  }
+  var BEATS = {
+    "N1.referencia": { pre: () => true, efeito: () => {
+    }, moldes: ["Havia em {L} uma paz que ninguém questionava.", "{L} permanecia igual havia muitos anos.", "Em {L}, todos se conheciam."] },
+    "N1.identidade": { pre: () => true, efeito: () => {
+    }, moldes: ["{P} era conhecid{a:P} em {L} por nunca desistir.", "{P} era conhecid{a:P} por proteger {L} como ninguém.", "Todos sabiam que {P} guardava {O}."] },
+    "N1.vinculo": { pre: (w) => !!w.B, efeito: () => {
+    }, moldes: ["{P} e {B} eram amigos desde a infância.", "{B} vivia ao lado de {P} desde sempre."] },
+    "N2.perda": { pre: (w) => w.objeto.dono === "P", efeito: (w) => {
+      w.objeto.dono = "A";
+      w.Q.push("recuperar");
+    }, moldes: ["Naquela noite, {A} roubou {O} de {P}.", "{A} invadiu {L} e levou {O}.", "Quando {P} voltou, {O} tinha desaparecido."] },
+    "N2.ameaca": { pre: (w) => w.vivo.A, efeito: (w) => {
+      w.Q.push("ameaça");
+    }, moldes: ["— Se você vier atrás de mim, vai se arrepender — ameaçou {A}.", "{A} ameaçou destruir {L} inteira."] },
+    "N2.escalacao": { pre: (w) => w.Q.length > 0, efeito: (w) => {
+      if (w.B) w.ferido.B = true;
+    }, moldes: ["E, como se não bastasse, {A} feriu {B}.", "A situação piorou: {A} atacou {B} pelas costas."], so: (w) => !!w.B },
+    "N2.crise": { pre: () => true, efeito: () => {
+    }, moldes: ["De repente, o teto de {L} desabou.", "Um incêndio se espalhou por {L} em segundos."] },
+    "N3.objetivo": { pre: (w) => w.objeto.dono !== "P", efeito: (w) => {
+      w.T = "recuperar";
+    }, moldes: ["{P} precisava recuperar {O} antes do amanhecer.", "{P} jurou que traria {O} de volta.", "{P} decidiu ir atrás de {A}."] },
+    "N3.plano": { pre: (w) => w.T, efeito: () => {
+    }, moldes: ["{P} traçou um plano: primeiro {L2}, depois {A}.", "{M} explicou a {P} o caminho até {L2}."], so: () => true },
+    "N3.travessia": { pre: (w) => w.T, efeito: (w) => {
+      w.lugar = w.proxLugar();
+    }, moldes: ["{P} atravessou {L2} em direção ao esconderijo de {A}.", "{P} partiu rumo a {L2} sem olhar para trás.", "{P} seguiu em busca de {A} até {L2}."] },
+    "N3.busca": { pre: (w) => w.T, efeito: () => {
+    }, moldes: ["{P} vasculhou {L} em busca de qualquer sinal de {O}.", "{P} procurou {A} por toda {L}."] },
+    "N4.obstaculo": { pre: (w) => w.T, efeito: (w) => {
+      w.custos++;
+    }, moldes: ["Mas a ponte tinha caído, e o caminho estava bloqueado.", "Uma tempestade impediu {P} de seguir adiante.", "Por mais que tentasse, {P} não conseguia passar."] },
+    "N4.confronto": { pre: (w) => w.vivo.A && w.vivo.P, efeito: (w) => {
+      w.ferido.P = true;
+      w.custos++;
+    }, moldes: ["{A} atacou {P} antes que {ele:P} pudesse reagir.", "{P} e {A} lutaram até o chão tremer.", "{A} enfrentou {P} no meio de {L}."] },
+    "N4.cerco": { pre: (w) => w.vivo.A, efeito: (w) => {
+      w.custos++;
+    }, moldes: ["Os homens de {A} cercaram {P} por todos os lados.", "{P} ficou encurralad{a:P} entre as paredes de {L}."] },
+    "N5.pista": { pre: () => true, efeito: (w) => {
+      w.sabe.add("pista");
+    }, moldes: ["{P} encontrou pegadas que levavam a {L2}.", "{P} notou uma marca estranha no chão de {L}."] },
+    "N5.descoberta": { pre: (w) => w.sabe.has("pista") || w.mentira, efeito: (w) => {
+      w.sabe.add("verdade");
+      w.mentira = false;
+    }, moldes: ["{P} descobriu que {A} tinha escondido {O} em {L2}.", "{P} percebeu que tinha sido enganad{a:P} desde o começo.", "Foi então que a verdade veio à tona."] },
+    "N5.segredo": { pre: (w) => !!w.M, efeito: (w) => {
+      w.sabe.add("segredo");
+    }, moldes: ["— Fui eu quem deixou {A} entrar — confessou {M}.", "{M} revelou a {P} o segredo de {O}."], so: (w) => !!w.M },
+    "N9.mentira": { pre: (w) => w.vivo.A, efeito: (w) => {
+      w.mentira = true;
+      w.Q.push("verdade");
+    }, moldes: ["{A} mentiu sobre o paradeiro de {O}.", "{A} fingiu ser um aliado de {P}."] },
+    "N10.encruzilhada": { pre: (w) => w.T, efeito: (w) => {
+      w.dilema = true;
+    }, moldes: ["O caminho se dividia em duas trilhas.", "{P} podia salvar {B} ou alcançar {A}, mas não os dois."] },
+    "N6.escolha": { pre: (w) => w.dilema, efeito: (w) => {
+      w.dilema = false;
+    }, moldes: ["{P} escolheu a trilha da esquerda, deixando a outra para trás.", "Entre {B} e {O}, {P} ficou com {B}.", "{P} decidiu seguir sozinh{a:P}."] },
+    "N6.decisao": { pre: () => true, efeito: () => {
+    }, moldes: ["{P} decidiu enfrentar {A} de uma vez.", "Depois de muito pensar, {P} abriu mão do medo e avançou."] },
+    "N7.sucesso": { pre: (w) => w.vivo.P, efeito: (w) => {
+      w.objeto.dono = "P";
+      w.fechar();
+    }, moldes: ["Por fim, {P} derrotou {A} e recuperou {O}.", "Finalmente, {P} conseguiu trazer {O} de volta."] },
+    "N7.fracasso": { pre: () => true, efeito: (w) => {
+      w.fechar();
+    }, moldes: ["{P} tentou com todas as forças, mas falhou.", "O plano deu errado, e {A} escapou com {O}."] },
+    "N7.acordo": { pre: (w) => w.vivo.A, efeito: (w) => {
+      w.fechar();
+    }, moldes: ["No fim, {P} e {A} fizeram as pazes.", "{P} e {A} selaram um acordo de paz."] },
+    "N7.resgate": { pre: (w) => !!w.B, efeito: (w) => {
+      w.ferido.B = false;
+      w.fechar();
+    }, moldes: ["{P} salvou {B} no último instante.", "{P} resgatou {B} das ruínas de {L}."], so: (w) => !!w.B },
+    "N8.custo": { pre: () => true, efeito: () => {
+    }, moldes: ["A vitória custou caro: {P} nunca mais seria {a:P} mesm{a:P}.", "O preço da vitória foi alto para {P}."] },
+    "N8.recompensa": { pre: () => true, efeito: () => {
+    }, moldes: ["Como recompensa, {L} inteira celebrou o nome de {P}.", "Em troca, {M} entregou a {P} a chave de {L}."] },
+    "N8.alteracao": { pre: () => true, efeito: () => {
+    }, moldes: ["Desde aquele dia, {L} nunca mais foi a mesma.", "Por isso, {P} passou a ser lembrad{a:P} por todos."] },
+    "N11.dissipacao": { pre: () => true, efeito: () => {
+    }, moldes: ["Com o passar dos anos, o rancor entre {P} e {A} foi passando.", "Aos poucos, o medo de {P} se dissolveu."] }
+  };
+  var SILABAS = "a ka ki ko ku sa shi su ta to na ni no ha hi ho ma mi mo ya yu yo ra ri ro ru re ke se te ne me ze ji da do ga go ba bo".split(" ");
+  var NOMES_BASE = "Kenji Sora Yuki Haru Rin Aiko Takeshi Mei Ren Hana Daichi Kaori Sakura Riku Akira Emi Kaito Nami Shun Yuna Gojo Megumi Nobara Yuji Maki Toji Naoya Sayaka Kenta Hiro Lin Rei Ayumi Shoto Mai Hinata Riko Kaede Tadashi Mizuki Ana Bruno Carla Diego Elisa Felipe Gabriela Heitor Iara João Lara Mateus Nina Otávio Paula Rafael Sofia Tiago Vitória".split(" ");
+  var NOMES_GERADOS = SILABAS.flatMap((a) => SILABAS.map((b) => (a + b)[0].toUpperCase() + (a + b).slice(1)));
+  var BANCO = {
+    nomes: [.../* @__PURE__ */ new Set([...NOMES_BASE, ...NOMES_GERADOS])],
+    lugares: "vila floresta castelo cripta masmorra caverna torre templo santuário porto cidade montanha vale deserto ponte biblioteca academia taverna palácio ruína ilha pântano estação escola praça mercado navio arena fortaleza cabana catedral mina farol abadia cemitério jardim muralha oásis geleira vulcão aldeia capital fronteira estrada clareira".split(" "),
+    objetos: "espada adaga anel colar amuleto mapa chave livro diário carta relicário coroa cetro lanterna bússola medalhão pergaminho grimório escudo arco cálice selo frasco máscara elmo machado lança tiara bracelete talismã espelho cristal orbe tomo baú cofre báculo cajado".split(" ")
+  };
+
+  // engine/src/sentido.js
+  var PARADAS = new Set("o a os as um uma uns umas de do da dos das em no na nos nas por pelo pela pelos pelas para com sem e ou mas que se ao à aos às lhe lhes me te nos vos ele ela eles elas eu tu você seu sua seus suas meu minha isso isto aquilo este esta esse essa aquele aquela muito mais menos já ainda também só como quando onde porque pois então até sobre entre tão bem foi era é são estava estavam tinha havia".split(" "));
+  var NEG = /* @__PURE__ */ new Set(["não", "nunca", "jamais", "nem", "ninguém", "nada"]);
+  var semAcento = (w) => w.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  var radical = (w) => semAcento(w.toLowerCase()).replace(/(ssemos|ssem|sse|ram|ria|ava|avam|iam|ia|ou|eu|iu|ar|er|ir|ado|ada|ido|ida|ados|adas|idos|idas|ando|endo|indo|s)$/, "").slice(0, 7);
+  function vetorDeSentido(texto, { mascarar = [] } = {}) {
+    const v = /* @__PURE__ */ new Map();
+    const add2 = (k, w = 1) => v.set(k, (v.get(k) || 0) + w);
+    const toks = texto.match(/[\p{L}][\p{L}'-]*|[?!—]/gu) || [];
+    let neg = false;
+    toks.forEach((t, i) => {
+      if (t === "?") {
+        add2("#pergunta");
+        return;
+      }
+      if (t === "!") {
+        add2("#exclamação", 0.5);
+        return;
+      }
+      if (t === "—") {
+        add2("#fala", 0.5);
+        return;
+      }
+      const low = t.toLowerCase();
+      if (NEG.has(low)) {
+        neg = true;
+        add2("#neg");
+        return;
+      }
+      if (mascarar.includes(t) || /^[\p{Lu}]/u.test(t) && i > 0) {
+        add2("#nome", 0.3);
+        return;
+      }
+      if (PARADAS.has(low) || low.length < 3) return;
+      const r = radical(low);
+      add2("r:" + r);
+      if (neg) {
+        add2("n:" + r, 1.2);
+        neg = false;
+      }
+      if (lexicoCarregado()) {
+        const a = analisarPalavra(low);
+        if (a && a.sentido) add2("s:" + a.sentido, 0.6);
+        if (a && /verbo/.test(a.classe || "") && relacoesCarregadas()) {
+          const S = relacoesDe(a.lema)?.S;
+          if (S && S[0]) add2("r:" + radical(S[0]), 0.4);
+        }
+      }
+    });
+    return v;
+  }
+  var BANCO_P = null;
+  var IDF = /* @__PURE__ */ new Map();
+  function bancoDePrototipos(extra = []) {
+    if (BANCO_P && !extra.length) return BANCO_P;
+    const rnd = gerador("prototipos");
+    const itens = [];
+    const preencherMascarado = (m) => {
+      const nomes = [rnd.escolher(BANCO.nomes), rnd.escolher(BANCO.nomes), rnd.escolher(BANCO.nomes), rnd.escolher(BANCO.nomes)];
+      const t = m.replace(/\{a:\w\}/g, "o").replace(/\{ele:\w\}/g, "ele").replace(/\{P\}/g, nomes[0]).replace(/\{A\}/g, nomes[1]).replace(/\{B\}/g, nomes[2]).replace(/\{M\}/g, nomes[3]).replace(/\{O\}/g, "o " + rnd.escolher(BANCO.objetos)).replace(/\{L2?\}/g, "a " + rnd.escolher(BANCO.lugares));
+      return { t, nomes };
+    };
+    for (const [chave, b] of Object.entries(BEATS)) for (const m of b.moldes) for (let k = 0; k < 3; k++) {
+      const { t, nomes } = preencherMascarado(m);
+      itens.push({ texto: t, chave, mascarar: nomes });
+    }
+    for (const [chave, lst] of Object.entries(MODELOS_PAPEL)) for (const m of lst) for (let k = 0; k < 2; k++) {
+      const { t, nomes } = preencherMascarado(m);
+      itens.push({ texto: t, chave, mascarar: nomes });
+    }
+    for (const linha of VERBOS_OPERACAO.trim().split("\n")) {
+      const m = linha.match(/^(N\d+)\.(\w+) [\d.]+: (.+)$/);
+      if (!m) continue;
+      for (const v0 of m[3].trim().split(/\s+/)) {
+        const v = v0.replace(/-se$/, "");
+        for (const [tempo, p] of [["perfeito", 2], ["imperfeito", 2], ["presente", 2]]) {
+          const f = conjugar(v, tempo, p);
+          if (!f) continue;
+          const nomes = [rnd.escolher(BANCO.nomes), rnd.escolher(BANCO.nomes)];
+          itens.push({ texto: `${nomes[0]} ${f} ${rnd() < 0.5 ? nomes[1] : "o " + rnd.escolher(BANCO.objetos)}.`, chave: `${m[1]}.${m[2]}`, mascarar: nomes });
+        }
+      }
+    }
+    for (const x of extra) itens.push(x);
+    const df = /* @__PURE__ */ new Map();
+    for (const it of itens) {
+      it.v = vetorDeSentido(it.texto, { mascarar: it.mascarar || [] });
+      for (const k of it.v.keys()) df.set(k, (df.get(k) || 0) + 1);
+    }
+    IDF.clear();
+    for (const [k, d] of df) IDF.set(k, Math.log((itens.length + 1) / (d + 0.5)));
+    for (const it of itens) it.norma = normalizar(it.v);
+    BANCO_P = itens;
+    return itens;
+  }
+  function normalizar(v) {
+    const out = /* @__PURE__ */ new Map();
+    let s = 0;
+    for (const [k, w] of v) {
+      const x = w * (IDF.get(k) ?? 2);
+      out.set(k, x);
+      s += x * x;
+    }
+    s = Math.sqrt(s) || 1;
+    for (const [k, x] of out) out.set(k, x / s);
+    return out;
+  }
+  function lerSentido(texto, k = 7) {
+    const banco = bancoDePrototipos();
+    const q = normalizar(vetorDeSentido(texto));
+    if (!q.size) return null;
+    const sims = [];
+    for (const it of banco) {
+      let s = 0;
+      for (const [f, x] of q) {
+        const y = it.norma.get(f);
+        if (y) s += x * y;
+      }
+      if (s > 0) sims.push([s, it]);
+    }
+    sims.sort((a, b) => b[0] - a[0]);
+    const viz = sims.slice(0, k);
+    if (!viz.length) return null;
+    const votos = /* @__PURE__ */ new Map();
+    for (const [s, it] of viz) {
+      const n2 = it.chave.split(".")[0];
+      votos.set(n2, (votos.get(n2) || 0) + s);
+    }
+    const tot = [...votos.values()].reduce((a, b) => a + b, 0);
+    const [n, vn] = [...votos].sort((a, b) => b[1] - a[1])[0];
+    const melhorPapel = viz.find(([, it]) => it.chave.startsWith(n + "."))[1].chave;
+    return { n, chave: melhorPapel, papel: melhorPapel.split(".")[1], confianca: Math.round(vn / tot * 100) / 100, semelhanca: Math.round(viz[0][0] * 100) / 100, vizinhos: viz.slice(0, 3).map(([s, it]) => ({ texto: it.texto, chave: it.chave, s: Math.round(s * 100) / 100 })) };
+  }
+
   // engine/src/camadas.js
   var LEMAS = /* @__PURE__ */ new Map();
   var FORMAS = /* @__PURE__ */ new Map();
@@ -4700,10 +5026,10 @@ N11.extincao 0.5: sumir desaparecer
       }
     }
   }
-  var semAcento = (w) => w.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  var semAcento2 = (w) => w.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   var FORMAS_SA = /* @__PURE__ */ new Map();
   for (const [f, ls] of FORMAS) {
-    const k = semAcento(f);
+    const k = semAcento2(f);
     if (!FORMAS_SA.has(k)) FORMAS_SA.set(k, /* @__PURE__ */ new Set());
     for (const l of ls) FORMAS_SA.get(k).add(l);
   }
@@ -4742,7 +5068,7 @@ N11.extincao 0.5: sumir desaparecer
     const out = /* @__PURE__ */ new Set();
     for (const k of [w, semCliticos(w)]) for (const l of FORMAS.get(k) || []) out.add(l);
     if (!out.size) {
-      const sa = semAcento(semCliticos(w));
+      const sa = semAcento2(semCliticos(w));
       for (const k of [sa, sa.replace(/oi$/, "ui"), sa.replace(/oem$/, "uem")]) for (const l of FORMAS_SA.get(k) || []) out.add(l);
     }
     if (!out.size && lexicoCarregado() && w.length > 3) {
@@ -4795,6 +5121,7 @@ N11.extincao 0.5: sumir desaparecer
   var MODAIS_LEMA = /* @__PURE__ */ new Set(["querer", "precisar", "pretender", "tentar", "desejar", "planejar", "decidir", "conseguir", "começar", "parar", "deixar", "ousar", "jurar", "prometer", "escolher", "optar", "preferir"]);
   var ehModal = (w) => /^(começou|começaram|parou|pararam|ousou|decidiu|decidiram|resolveu|resolveram|jurou|prometeu|tentando|querendo)$/.test(w);
   var RX_DUR = u(DURATIVO);
+  var SEM_MIN = 1.1;
   var CONCESSIVA = u(/\b(por mais que|embora|mesmo que|ainda que|apesar d[eoa]s?)\b/i);
   var SUBORD = u(/(^|[,;]\s*|\s)(quando|enquanto|assim que|logo que|depois que|antes que|embora|caso|porque|já que|uma vez que|por mais que|mesmo que|ainda que|onde)\s/gi);
   function emSubordinada(texto, pos) {
@@ -4834,7 +5161,7 @@ N11.extincao 0.5: sumir desaparecer
   var SER_COMUM = u(/^(o |a )?(capelão|batedor|guarda|soldado|rei|rainha|príncipe|princesa|homem|mulher|menino|menina|velho|velha|mago|bruxa|guerreiro|cavaleiro|monge|padre|sacerdote|juiz|médico|motorista|policial|ladrão|criança|garoto|garota|estranho|estranha|mestre|aluno|aluna|servo|serva|pai|mãe|irmão|irmã|filho|filha|lobo|dragão|demônio|fera|criatura|monstro)\b/i);
   var VINCULO = u(/\b(aliança|amizade|pacto|acordo|relação|casamento|noivado|parceria|vínculo|laço|laços|confiança|lealdade)\b/i);
   var RX_LIG = u(LIGACAO2);
-  var NEG = /* @__PURE__ */ new Set(["não", "nunca", "jamais", "nem", "ninguém", "nada"]);
+  var NEG2 = /* @__PURE__ */ new Set(["não", "nunca", "jamais", "nem", "ninguém", "nada"]);
   var DETERMINANTES = /* @__PURE__ */ new Set(["o", "a", "os", "as", "um", "uma", "uns", "umas", "do", "da", "dos", "das", "no", "na", "nos", "nas", "ao", "à", "pelo", "pela", "seu", "sua", "seus", "suas", "meu", "minha", "teu", "tua", "nosso", "nossa", "este", "esta", "esse", "essa", "aquele", "aquela", "num", "numa"]);
   var TR = {
     N0: { N1: 0.12, N2: 0.08 },
@@ -4935,7 +5262,7 @@ N11.extincao 0.5: sumir desaparecer
       if (!tempo && /(ia|iam)$/.test(tk.t.toLowerCase()) && lemas.some((l) => /[ei]r$/.test(l) && [conjugar(l, "imperfeito", 2), conjugar(l, "imperfeito", 5)].includes(tk.t.toLowerCase()))) tempo = "imperfeito";
       const emFala = tk.ini < fimFala;
       const antes = toks.slice(Math.max(0, k - 2), k).map((x) => x.t.toLowerCase());
-      const negado = antes.some((x) => NEG.has(x));
+      const negado = antes.some((x) => NEG2.has(x));
       const depois = texto.slice(tk.fim, tk.fim + 60).toLowerCase();
       const ant1 = antes[antes.length - 1] || "";
       const complemento = lemas.includes(tk.t.toLowerCase()) && (MODAIS.has(ant1) || [...lemasDe(ant1)].some((l) => MODAIS_LEMA.has(l)) || ehModal(ant1));
@@ -5110,6 +5437,11 @@ N11.extincao 0.5: sumir desaparecer
     if (info.relacoes.length && semVerboForte) add2("N1", "vinculo", 0.52, "relação vigente");
     if (info.regras.length && semVerboForte) add2("N1", "regra", 0.58, "regra do mundo");
     if (info.estados.length && semVerboForte && RX.copula.test(texto)) add2("N1", "referencia", 0.5, "estado vigente");
+    const maxRegra = Math.max(0, ...[...c.values()].map((x) => x.score));
+    if (maxRegra < 0.4 && f.tipo === "narracao" && f.dominante === "representar" && !f.funcoes?.interiorizar?.ativo && !vozNarrador && !/\?\s*$/.test(texto) && toks.length >= 3) {
+      const L2 = lerSentido(texto);
+      if (L2 && L2.confianca >= 0.4 && L2.semelhanca >= SEM_MIN) add2(L2.n, L2.papel, 0.3 + 0.3 * L2.confianca, `protótipos (${Math.round(L2.confianca * 100)}%): parecida com "${L2.vizinhos[0].texto}"`, { prototipo: true });
+    }
     if (f.tipo === "dialogo") {
       const fala = falaPura(f);
       if (u(/\b(vou te|vou lhe|vai pagar|vai se arrepender|se você|se der mais|ou eu|você vai morrer|eu te mato)\b/i).test(fala)) add2("N2", "ameaca", 0.62, "ameaça na fala");

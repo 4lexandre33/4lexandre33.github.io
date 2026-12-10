@@ -213,3 +213,18 @@ Ferramentas: `node tools/estresse.mjs [--lexico] [--erros]` (63 paráfrases em 4
 As linhas de cima foram usadas para corrigir o motor; a última não, e mostra o acerto em frases realmente novas.
 
 Correções: herança só por sinônimos do mesmo campo semântico; maiúscula de início de frase não vira nome; infinitivo solto não é ação; oração subordinada pesa menos; voz do narrador e pergunta na fala não viram operação; ~20 expressões fixas (veio à tona, abriu mão, deu errado, desde aquele dia, o tempo apagou…); concessiva e estado que bloqueia como oposição; sujeito oculto; a Camada 4 usa o mesmo agente que a Camada 1.
+
+## v1.3 · Escritor determinístico e leitor por protótipos
+
+**Escrever a história** (`engine/src/escritor.js`, painel no site): você define personagens (protagonista, antagonista, aliado, mentor), lugares, objeto de valor, início, destino (sucesso, fracasso, acordo, sacrifício, revelação, resgate), tom, número de cenas e semente.
+
+1. **Planejador** — monta 60 enredos com a gramática EST → PER → DIR → (blocos de OPO, REV, OFU, BIF/SEL…) → decisão → confronto → desfecho → consequência, e pontua cada um pela curva de tensão (clímax perto de 75%), variedade e questões fechadas.
+2. **Simulador** — cada beat tem pré-condição e efeito no mundo (quem tem o objeto, quem está ferido, o que se sabe, dilemas, questões abertas); enredos incoerentes são descartados.
+3. **Realizador** — moldes por papel com concordância de gênero e contrações, descrição de lugar pelo tom, reação interior pela carga da cena, transições entre cenas sem repetir.
+4. **Leitor** — o próprio motor lê cada frase escrita; se a operação lida não é a planejada, troca o molde. Nos testes: 100% confirmadas.
+
+Mesma ficha + mesma semente = mesmo texto.
+
+**Biblioteca combinatória**: 59.932.655.565 frases geráveis e ~8,8 × 10²⁷ parágrafos, calculados pelo número (`fraseNumero(N)`), sem ocupar disco. Palavras reais continuam 54.225.151 formas: o português não tem 1 bilhão de palavras distintas; os bilhões estão nas combinações.
+
+**Leitor por protótipos** (`engine/src/sentido.js`): vetor de sentido (radicais, negação, conectores, campo semântico) comparado por cosseno com ~1.500 frases rotuladas (moldes do escritor + um protótipo por verbo em três tempos). No teste cego 4 (frases novas): 63% sozinho, contra 60% das regras. Combinado com as regras só onde elas não têm certeza, não melhorou o cego 4 e custou uma frase no texto real — por isso está **desligado nas decisões** e aparece como "segunda leitura" no detalhe da frase. Ele ganha força com um banco maior de frases reais rotuladas.

@@ -183,6 +183,19 @@ console.log('transformar:', await p5.evaluate(() => [...document.querySelectorAl
 await p5.evaluate(() => document.querySelector('#modos [data-m="c1"]').click());
 await p5.evaluate(() => document.getElementById('curva').scrollIntoView());
 await p5.screenshot({ path: '/tmp/v10.png' });
+
+// p7 · escrever a história
+await p5.evaluate(() => document.getElementById('escGo').click());
+await new Promise((r) => setTimeout(r, 800));
+console.log('escrever:', await p5.evaluate(() => document.getElementById('escOut').textContent.replace(/\s+/g, ' ').slice(0, 400)));
+console.log('biblioteca:', await p5.evaluate(() => document.getElementById('escBib').textContent));
+await p5.evaluate(() => document.getElementById('escVer').click());
+console.log('frase nº:', await p5.evaluate(() => document.getElementById('escFrase').textContent));
+await p5.evaluate(() => document.getElementById('escEditor').click());
+await new Promise((r) => setTimeout(r, 1200));
+console.log('no editor:', await p5.evaluate(() => document.getElementById('texto').value.slice(0, 120)));
+await p5.evaluate(() => document.getElementById('escOut').scrollIntoView());
+await p5.screenshot({ path: '/tmp/v13.png' });
 srv.close();
 console.log('erros:', erros);
 await b.close();

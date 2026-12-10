@@ -17,6 +17,7 @@
  * medir o impacto de remover uma frase e reescrever a mesma situação em outra função D.
  */
 import { formas, semCliticos } from './conjugar.js';
+import { lerSentido } from './sentido.js';
 import { tempoDe } from './preprocessar.js';
 import { u } from './re.js';
 import { analisarPalavra, lexicoCarregado, conjugar, generoDe, relacoesCarregadas, relacoesDe } from './lexico-grande.js';
@@ -145,6 +146,8 @@ const MODAIS = new Set(['para', 'de', 'a', 'fim', 'modo', 'ia', 'iam', 'iria', '
 const MODAIS_LEMA = new Set(['querer', 'precisar', 'pretender', 'tentar', 'desejar', 'planejar', 'decidir', 'conseguir', 'começar', 'parar', 'deixar', 'ousar', 'jurar', 'prometer', 'escolher', 'optar', 'preferir']);
 const ehModal = (w) => /^(começou|começaram|parou|pararam|ousou|decidiu|decidiram|resolveu|resolveram|jurou|prometeu|tentando|querendo)$/.test(w);
 const RX_DUR = u(DURATIVO);
+export let SEM_MIN = 1.1; // desligado: com 0,5 não melhorou o cego 4 e custou 1 frase no texto real (ver README v1.3)
+export function definirSemelhancaMinima(x) { SEM_MIN = x; }
 const CONCESSIVA = u(/\b(por mais que|embora|mesmo que|ainda que|apesar d[eoa]s?)\b/i);
 const SUBORD = u(/(^|[,;]\s*|\s)(quando|enquanto|assim que|logo que|depois que|antes que|embora|caso|porque|já que|uma vez que|por mais que|mesmo que|ainda que|onde)\s/gi);
 /** A posição cai dentro de uma oração subordinada (até a próxima vírgula)? */
@@ -446,6 +449,12 @@ function candidatos(f, info) {
   if (info.relacoes.length && semVerboForte) add('N1', 'vinculo', 0.52, 'relação vigente');
   if (info.regras.length && semVerboForte) add('N1', 'regra', 0.58, 'regra do mundo');
   if (info.estados.length && semVerboForte && RX.copula.test(texto)) add('N1', 'referencia', 0.5, 'estado vigente');
+  // v1.3 · leitor por protótipos: só quando as regras não têm certeza
+  const maxRegra = Math.max(0, ...[...c.values()].map((x) => x.score));
+  if (maxRegra < 0.4 && f.tipo === 'narracao' && f.dominante === 'representar' && !f.funcoes?.interiorizar?.ativo && !vozNarrador && !/\?\s*$/.test(texto) && toks.length >= 3) {
+    const L = lerSentido(texto);
+    if (L && L.confianca >= 0.4 && L.semelhanca >= SEM_MIN) add(L.n, L.papel, 0.3 + 0.3 * L.confianca, `protótipos (${Math.round(L.confianca * 100)}%): parecida com "${L.vizinhos[0].texto}"`, { prototipo: true });
+  }
   if (f.tipo === 'dialogo') {
     const fala = falaPura(f);
     if (u(/\b(vou te|vou lhe|vai pagar|vai se arrepender|se você|se der mais|ou eu|você vai morrer|eu te mato)\b/i).test(fala)) add('N2', 'ameaca', 0.62, 'ameaça na fala');
