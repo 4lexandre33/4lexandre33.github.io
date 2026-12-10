@@ -1,0 +1,320 @@
+{
+ "fonte": "Teste de estresse: famílias de paráfrase (variações de escrita)",
+ "itens": [
+  {
+   "texto": "O demônio destruiu o templo.",
+   "n": "N2",
+   "variacao": "ativa"
+  },
+  {
+   "texto": "O templo foi destruído pelo demônio.",
+   "n": "N2",
+   "variacao": "passiva"
+  },
+  {
+   "texto": "A destruição do templo pegou todos de surpresa.",
+   "n": "N2",
+   "variacao": "nominal"
+  },
+  {
+   "texto": "Ele destrói o templo com um só golpe.",
+   "n": "N2",
+   "variacao": "presente"
+  },
+  {
+   "texto": "Eu vi o templo virar pó.",
+   "n": "N2",
+   "variacao": "1ª pessoa"
+  },
+  {
+   "texto": "O mundo de Hana desmoronou naquela tarde.",
+   "n": "N2",
+   "variacao": "metáfora"
+  },
+  {
+   "texto": "Do templo, não sobrou nada.",
+   "n": "N2",
+   "variacao": "elipse"
+  },
+  {
+   "texto": "Rebentou a porta com um pontapé.",
+   "n": "N2",
+   "variacao": "pt-PT"
+  },
+  {
+   "texto": "Mano, o cara simplesmente explodiu a parada toda.",
+   "n": "N2",
+   "variacao": "informal"
+  },
+  {
+   "texto": "Sem que ninguém percebesse, o veneno começou a agir no corpo do rei.",
+   "n": "N2",
+   "variacao": "oração longa"
+  },
+  {
+   "texto": "Shoto partiu em busca do pai.",
+   "n": "N3",
+   "variacao": "ativa"
+  },
+  {
+   "texto": "A busca pelo pai levou Shoto ao norte.",
+   "n": "N3",
+   "variacao": "nominal"
+  },
+  {
+   "texto": "Precisava encontrar o pai antes do anoitecer.",
+   "n": "N3",
+   "variacao": "sem sujeito"
+  },
+  {
+   "texto": "Eu tinha que chegar ao hospital a tempo.",
+   "n": "N3",
+   "variacao": "1ª pessoa"
+  },
+  {
+   "texto": "Correndo, Mai tentava alcançar o trem.",
+   "n": "N3",
+   "variacao": "gerúndio"
+  },
+  {
+   "texto": "O plano era simples: entrar, pegar o colar e sair.",
+   "n": "N3",
+   "variacao": "plano"
+  },
+  {
+   "texto": "Fujam! — gritou Kenta, e todos dispararam rumo à floresta.",
+   "n": "N3",
+   "variacao": "fala+ação"
+  },
+  {
+   "texto": "Bora, a gente precisa achar esse cara hoje.",
+   "n": "N3",
+   "variacao": "informal"
+  },
+  {
+   "texto": "O guarda barrou a entrada de Hiro.",
+   "n": "N4",
+   "variacao": "ativa"
+  },
+  {
+   "texto": "A entrada foi barrada pelos guardas.",
+   "n": "N4",
+   "variacao": "passiva"
+  },
+  {
+   "texto": "Por mais que tentasse, a porta não se movia.",
+   "n": "N4",
+   "variacao": "concessiva"
+  },
+  {
+   "texto": "Um muro de chamas separava Lin da saída.",
+   "n": "N4",
+   "variacao": "estado-obstáculo"
+  },
+  {
+   "texto": "Eu tentei gritar, mas a voz não saiu.",
+   "n": "N4",
+   "variacao": "1ª pessoa"
+  },
+  {
+   "texto": "A neve, cada vez mais funda, atrasava a marcha.",
+   "n": "N4",
+   "variacao": "gerúndio/estado"
+  },
+  {
+   "texto": "Aquela promessa o impedia de lutar.",
+   "n": "N4",
+   "variacao": "abstrato"
+  },
+  {
+   "texto": "Akane percebeu que o irmão mentia.",
+   "n": "N5",
+   "variacao": "ativa"
+  },
+  {
+   "texto": "Foi então que a verdade veio à tona.",
+   "n": "N5",
+   "variacao": "idiomática"
+  },
+  {
+   "texto": "A carta revelava o nome do assassino.",
+   "n": "N5",
+   "variacao": "objeto revela"
+  },
+  {
+   "texto": "Só então entendi tudo.",
+   "n": "N5",
+   "variacao": "1ª pessoa"
+  },
+  {
+   "texto": "O sangue na manga denunciava o culpado.",
+   "n": "N5",
+   "variacao": "pista"
+  },
+  {
+   "texto": "— O traidor é você — disse Rei, e o salão inteiro ficou em silêncio.",
+   "n": "N5",
+   "variacao": "fala"
+  },
+  {
+   "texto": "Aos poucos, Yuna foi juntando as peças.",
+   "n": "N5",
+   "variacao": "gradual"
+  },
+  {
+   "texto": "Daichi optou pelo caminho mais longo.",
+   "n": "N6",
+   "variacao": "ativa"
+  },
+  {
+   "texto": "Entre a espada e a vida do amigo, ficou com o amigo.",
+   "n": "N6",
+   "variacao": "elíptica"
+  },
+  {
+   "texto": "A decisão estava tomada: ela iria sozinha.",
+   "n": "N6",
+   "variacao": "nominal"
+  },
+  {
+   "texto": "Escolhi ficar.",
+   "n": "N6",
+   "variacao": "1ª pessoa"
+  },
+  {
+   "texto": "Depois de muito pensar, Ren abriu mão da coroa.",
+   "n": "N6",
+   "variacao": "expressão"
+  },
+  {
+   "texto": "Finalmente, Rui derrotou o dragão.",
+   "n": "N7",
+   "variacao": "ativa"
+  },
+  {
+   "texto": "O dragão foi derrotado.",
+   "n": "N7",
+   "variacao": "passiva"
+  },
+  {
+   "texto": "Missão cumprida.",
+   "n": "N7",
+   "variacao": "nominal curta"
+  },
+  {
+   "texto": "Consegui!",
+   "n": "N7",
+   "variacao": "1ª pessoa exclamação"
+  },
+  {
+   "texto": "Tudo terminou em empate.",
+   "n": "N7",
+   "variacao": "impasse"
+  },
+  {
+   "texto": "Por fim, eles fizeram as pazes.",
+   "n": "N7",
+   "variacao": "acordo"
+  },
+  {
+   "texto": "O plano deu errado.",
+   "n": "N7",
+   "variacao": "fracasso idiomático"
+  },
+  {
+   "texto": "Por isso, Kaito foi expulso da academia.",
+   "n": "N8",
+   "variacao": "conector"
+  },
+  {
+   "texto": "Desde aquele dia, ninguém mais confiou nele.",
+   "n": "N8",
+   "variacao": "temporal"
+  },
+  {
+   "texto": "O preço da vitória foi alto: perdeu o braço.",
+   "n": "N8",
+   "variacao": "custo"
+  },
+  {
+   "texto": "Graças à coragem dela, a vila sobreviveu.",
+   "n": "N8",
+   "variacao": "graças a"
+  },
+  {
+   "texto": "Como resultado, a guerra recomeçou.",
+   "n": "N8",
+   "variacao": "resultado"
+  },
+  {
+   "texto": "Ele escondeu a carta debaixo do colchão.",
+   "n": "N9",
+   "variacao": "ativa"
+  },
+  {
+   "texto": "A névoa engoliu as pegadas.",
+   "n": "N9",
+   "variacao": "metáfora"
+  },
+  {
+   "texto": "Mentiu para todos sobre o acidente.",
+   "n": "N9",
+   "variacao": "sem sujeito"
+  },
+  {
+   "texto": "Ninguém se lembrava mais do nome dela.",
+   "n": "N9",
+   "variacao": "esquecimento"
+  },
+  {
+   "texto": "A estrada se bifurcava diante deles.",
+   "n": "N10",
+   "variacao": "ativa"
+  },
+  {
+   "texto": "Havia dois caminhos: lutar ou fugir.",
+   "n": "N10",
+   "variacao": "dilema"
+  },
+  {
+   "texto": "O grupo se dividiu em dois.",
+   "n": "N10",
+   "variacao": "divisão"
+  },
+  {
+   "texto": "Com o tempo, o medo foi passando.",
+   "n": "N11",
+   "variacao": "gradual"
+  },
+  {
+   "texto": "A raiva dela se dissipou aos poucos.",
+   "n": "N11",
+   "variacao": "ativa"
+  },
+  {
+   "texto": "Os anos apagaram o ódio entre as famílias.",
+   "n": "N11",
+   "variacao": "metáfora"
+  },
+  {
+   "texto": "Era uma vez um reino à beira do mar.",
+   "n": "N1",
+   "variacao": "fórmula"
+  },
+  {
+   "texto": "Haru morava sozinho numa cabana.",
+   "n": "N1",
+   "variacao": "imperfeito"
+  },
+  {
+   "texto": "No vilarejo, todos se conheciam.",
+   "n": "N1",
+   "variacao": "normalidade"
+  },
+  {
+   "texto": "Lin era a melhor espadachim do clã.",
+   "n": "N1",
+   "variacao": "identidade"
+  }
+ ]
+}
