@@ -608,3 +608,44 @@ describe('v1.1 · camadas 1 a 4 aperfeiçoadas', () => {
     expect(ok / tot).toBeGreaterThanOrEqual(0.9);
   });
 });
+
+describe('v1.2 · verificação pesada: correções', () => {
+  const opN = (t) => { const r = analisar(t); const p = r.camadas.porFrase[0].c1.principal; return p == null ? null : r.camadas.c1.operacoes[p].n; };
+  it('expressões fixas', () => {
+    expect(opN('Foi então que a verdade veio à tona.')).toBe('N5');
+    expect(opN('Depois de muito pensar, Ren abriu mão da coroa.')).toBe('N6');
+    expect(opN('O plano deu errado.')).toBe('N7');
+    expect(opN('Desde aquele dia, ninguém mais confiou nele.')).toBe('N8');
+    expect(opN('Os anos apagaram o ódio entre as famílias.')).toBe('N11');
+  });
+  it('concessiva, estado que bloqueia e oração subordinada', () => {
+    expect(opN('Por mais que tentasse, a porta não se movia.')).toBe('N4');
+    expect(opN('Um muro de chamas separava Lin da saída.')).toBe('N4');
+    expect(opN('Quando a noite caiu, João entregou a espada ao Capelão, encerrando a disputa.')).toBe('N7');
+  });
+  it('infinitivo, voz do narrador e pergunta na fala não viram operação', () => {
+    expect(opN('Yuji viu o sensei cair do céu.')).not.toBe('N2');
+    expect(opN('Confesso que, até hoje, não sei o que eu esperava ouvir.')).toBe(null);
+    expect(opN('— Vai pedir o quê? — perguntou Maki.')).toBe(null);
+    expect(opN('Kaori acordou cedo.')).toBe(null);
+  });
+  it('nomes próprios: maiúscula de início de frase não é nome', () => {
+    const r = analisar('Sessenta e oito? Que lugar horrível. Três horas depois, Sukuna avançou.');
+    const novos = r.camadas.c3.elementos.filter((e) => e.novo).map((e) => e.nome);
+    expect(novos).not.toContain('Sessenta');
+    expect(novos).not.toContain('Que');
+    expect(novos).not.toContain('Três');
+    expect(novos).toContain('Sukuna');
+  });
+  it('C4 usa o mesmo agente que C1; sujeito oculto', () => {
+    const c = analisar('Megumi recuou. Sukuna avançou. Kaori acordou cedo. Precisava encontrar a mãe antes do inverno.').camadas;
+    expect(c.c4.situacoes.find((s) => s.lema === 'avançar').agente).toBe('Sukuna');
+    expect(c.c1.operacoes.find((o) => o.frase === 3).agente).toBe('Kaori');
+  });
+  it('estresse: paráfrases ≥ 90% e texto real ≥ 90%', async () => {
+    const fs = await import('node:fs');
+    const g = JSON.parse(fs.readFileSync(new URL('../../corpus/camadas/estresse.json', import.meta.url), 'utf8'));
+    const ok = g.itens.filter((it) => [].concat(it.n).includes(opN(it.texto))).length;
+    expect(ok / g.itens.length).toBeGreaterThanOrEqual(0.9);
+  });
+});

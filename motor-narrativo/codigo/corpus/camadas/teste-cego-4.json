@@ -1,0 +1,180 @@
+{
+ "fonte": "Teste cego 4 — frases novas, medidas uma vez, sem ajuste",
+ "itens": [
+  {
+   "texto": "Havia séculos que a floresta guardava o santuário.",
+   "n": "N1",
+   "variacao": "estado antigo"
+  },
+  {
+   "texto": "Todos na escola sabiam que Riko nunca perdia uma luta.",
+   "n": "N1",
+   "variacao": "normalidade"
+  },
+  {
+   "texto": "O celular tocou no meio da madrugada.",
+   "n": "N2",
+   "variacao": "gatilho"
+  },
+  {
+   "texto": "Alguém tinha arrombado a porta do laboratório.",
+   "n": "N2",
+   "variacao": "mais-que-perfeito"
+  },
+  {
+   "texto": "O teto inteiro veio abaixo em segundos.",
+   "n": "N2",
+   "variacao": "idioma"
+  },
+  {
+   "texto": "A notícia da morte do capitão abalou o esquadrão.",
+   "n": "N2",
+   "variacao": "nominal"
+  },
+  {
+   "texto": "Hinata saiu correndo atrás do ladrão.",
+   "n": "N3",
+   "variacao": "perseguição"
+  },
+  {
+   "texto": "Eles marcharam rumo à capital durante três dias.",
+   "n": "N3",
+   "variacao": "travessia"
+  },
+  {
+   "texto": "Ela queria, mais do que tudo, voltar para casa.",
+   "n": "N3",
+   "variacao": "desejo"
+  },
+  {
+   "texto": "Escapamos por um túnel antigo.",
+   "n": "N3",
+   "variacao": "1ª pessoa plural"
+  },
+  {
+   "texto": "Uma tempestade fechou a única estrada da montanha.",
+   "n": "N4",
+   "variacao": "natureza bloqueia"
+  },
+  {
+   "texto": "Os guardas não deixaram ninguém passar.",
+   "n": "N4",
+   "variacao": "negação"
+  },
+  {
+   "texto": "O inimigo cercou a cidade por todos os lados.",
+   "n": "N4",
+   "variacao": "cerco"
+  },
+  {
+   "texto": "Por mais que gritasse, ninguém o ouvia.",
+   "n": "N4",
+   "variacao": "concessiva"
+  },
+  {
+   "texto": "Só no fim da carta ela descobriu quem era o pai.",
+   "n": "N5",
+   "variacao": "descoberta"
+  },
+  {
+   "texto": "Kenji reconheceu a voz do outro lado da linha.",
+   "n": "N5",
+   "variacao": "reconhecimento"
+  },
+  {
+   "texto": "A verdade é que o rei nunca esteve doente.",
+   "n": "N5",
+   "variacao": "desmistificação"
+  },
+  {
+   "texto": "No fim, Aiko preferiu ficar com a mãe.",
+   "n": "N6",
+   "variacao": "escolha"
+  },
+  {
+   "texto": "Ele recusou a oferta do demônio.",
+   "n": "N6",
+   "variacao": "veto"
+  },
+  {
+   "texto": "Depois de muito pesar os prós e contras, decidiram atacar ao amanhecer.",
+   "n": "N6",
+   "variacao": "decisão"
+  },
+  {
+   "texto": "Os heróis venceram a batalha final.",
+   "n": "N7",
+   "variacao": "sucesso"
+  },
+  {
+   "texto": "A operação de resgate fracassou.",
+   "n": "N7",
+   "variacao": "fracasso"
+  },
+  {
+   "texto": "O bombeiro tirou a criança das chamas a tempo.",
+   "n": "N7",
+   "variacao": "resgate"
+  },
+  {
+   "texto": "No fim, os dois clãs fizeram um pacto de paz.",
+   "n": "N7",
+   "variacao": "acordo"
+  },
+  {
+   "texto": "Por causa da explosão, metade da cidade ficou sem luz.",
+   "n": "N8",
+   "variacao": "causa nominal"
+  },
+  {
+   "texto": "Depois disso, ele nunca mais pisou naquela casa.",
+   "n": "N8",
+   "variacao": "depois disso"
+  },
+  {
+   "texto": "Ganhou o torneio, mas perdeu o melhor amigo no caminho.",
+   "n": "N8",
+   "variacao": "custo"
+  },
+  {
+   "texto": "O conselho puniu os desertores com o exílio.",
+   "n": "N8",
+   "variacao": "punição"
+  },
+  {
+   "texto": "Ela disfarçou o medo com um sorriso.",
+   "n": "N9",
+   "variacao": "disfarce"
+  },
+  {
+   "texto": "Ele apagou todas as mensagens antes que alguém visse.",
+   "n": "N9",
+   "variacao": "apagamento"
+  },
+  {
+   "texto": "A fumaça tornou impossível ver o caminho.",
+   "n": "N9",
+   "variacao": "ruído"
+  },
+  {
+   "texto": "Ali o rio se dividia em três braços.",
+   "n": "N10",
+   "variacao": "bifurcação"
+  },
+  {
+   "texto": "Restava saber se iriam pelo mar ou pela serra.",
+   "n": "N10",
+   "variacao": "dilema"
+  },
+  {
+   "texto": "Com o passar dos meses, a saudade foi diminuindo.",
+   "n": "N11",
+   "variacao": "dissipação"
+  },
+  {
+   "texto": "A rivalidade entre os dois simplesmente perdeu o sentido.",
+   "n": "N11",
+   "variacao": "esvaziamento"
+  }
+ ]
+}

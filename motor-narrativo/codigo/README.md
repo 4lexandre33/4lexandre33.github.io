@@ -197,3 +197,19 @@ Verificação com um teste cego novo (`corpus/camadas/teste-cego-2.json`, 38 fra
 - **C2** · papéis pelo contexto: intrusão, oportunidade, crise, impasse, acordo, recompensa, delimitação, mentira; o primeiro PER da cena fica marcado como gatilho sem perder o papel específico; actantes de Greimas (sujeito, objeto, oponentes, adjuvantes, destinador, destinatário); elementos de Tchekhov.
 - **C3** · elementos fora do catálogo pelo léxico (noun.person, artifact, substance, location, group, communication) e por uma lista de cenário; nomes próprios novos; aposto vira identidade (O.R1); relações no plural.
 - **C4** · σ com particípio irregular e concordância ("a porta": fechada → aberta); estado oposto como σ antes; uma situação por oração; verbos estativos como estado; presença na cena; ordem da fábula; os 4 testes calculados de verdade.
+
+## v1.2 · Verificação pesada e primeiras correções
+
+Ferramentas: `node tools/estresse.mjs [--lexico] [--erros]` (63 paráfrases em 40 variações de escrita, perturbações automáticas e gabarito por frase de um texto real de fanfic, `corpus/camadas/texto-real.json`).
+
+| Conjunto | Antes | Depois |
+|---|---|---|
+| Paráfrases (com léxico) | 67% | 98% |
+| Texto real, frase a frase (com léxico) | 79% | 100% |
+| Oração subordinada antes da principal | 82% | 100% |
+| Nomes próprios falsos no texto real | 8 | 0 |
+| **Teste cego 4** (35 frases novas, medido uma vez, sem ajuste) | — | **60%** |
+
+As linhas de cima foram usadas para corrigir o motor; a última não, e mostra o acerto em frases realmente novas.
+
+Correções: herança só por sinônimos do mesmo campo semântico; maiúscula de início de frase não vira nome; infinitivo solto não é ação; oração subordinada pesa menos; voz do narrador e pergunta na fala não viram operação; ~20 expressões fixas (veio à tona, abriu mão, deu errado, desde aquele dia, o tempo apagou…); concessiva e estado que bloqueia como oposição; sujeito oculto; a Camada 4 usa o mesmo agente que a Camada 1.

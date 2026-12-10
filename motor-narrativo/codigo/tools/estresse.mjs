@@ -41,4 +41,20 @@ for (const [nome, fn] of Object.entries(T)) {
   }
   console.log(`  ${nome.padEnd(18)} ${ok}/${tot2} ${Math.round((ok / tot2) * 100)}%`);
 }
+// texto real: gabarito por frase
+{
+  const { readdirSync } = await import('node:fs');
+  const dir = new URL('../corpus/gabarito/', import.meta.url);
+  const texto = readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(new URL(f, dir), 'utf8')).texto).join('\n\n');
+  const r = M.analisar(texto);
+  const gt = JSON.parse(readFileSync(new URL('../corpus/camadas/texto-real.json', import.meta.url), 'utf8')).itens;
+  let ok = 0, fp = 0, tot = 0;
+  for (const it of gt) {
+    const f = r.frases.find((x) => x.texto.includes(it.trecho)); if (!f) continue;
+    const id = r.camadas.porFrase[f.indice].c1.principal; const n = id == null ? null : r.camadas.c1.operacoes[id].n;
+    tot++; if (it.n.includes(n)) ok++; else { if (n && !it.n.includes(null) || n) fp++; erros.push(`real: esperado ${it.n.join('/')} → ${n || '∅'} · ${f.texto.slice(0, 70)}`); }
+  }
+  const novos = r.camadas.c3.elementos.filter((e) => e.novo);
+  console.log(`== Texto real: ${ok}/${tot} ${Math.round((ok / tot) * 100)}% · nomes novos: ${novos.map((e) => e.nome).join(', ') || 'nenhum'}`);
+}
 if (process.argv.includes('--erros')) { console.log('== Erros de paráfrase'); erros.forEach((e) => console.log('  ✗ ' + e)); console.log('== Quebras de robustez'); quebras.forEach((e) => console.log('  ✗ ' + e)); }
