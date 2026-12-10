@@ -9,7 +9,7 @@ var FUNCOES = Object.freeze([
   "focalizar",
   "avaliar"
 ]);
-var VERSAO = "0.8.0";
+var VERSAO = "0.9.0";
 var LIMIAR_PADRAO = 0.35;
 function funcaoVazia() {
   return { score: 0, ativo: false, pistas: [] };
@@ -908,6 +908,7 @@ function carregarLexico(texto) {
   let versao = 1;
   let comN3 = 0;
   let formasGeradas = 0;
+  let formasTotal = 0;
   const linhas = String(texto).split("\n");
   for (const l of linhas) {
     if (!l) continue;
@@ -917,6 +918,7 @@ function carregarLexico(texto) {
       if (l.startsWith("#narrativa ")) NARR = l.slice(11).split(" ").map((s2) => s2.trim());
       if (l.startsWith("#lexico-motor-narrativo ")) versao = parseInt(l.split(" ")[1], 10) || 1;
       if (l.startsWith("#formas ")) formasGeradas = parseInt(l.slice(8), 10) || 0;
+      if (l.startsWith("#formas_total ")) formasTotal = parseInt(l.slice(14), 10) || 0;
       continue;
     }
     if (l[0] === "@") {
@@ -934,6 +936,7 @@ function carregarLexico(texto) {
     let fl = "";
     let gen = "";
     let n3 = null;
+    let n3f = false;
     if (tab >= 0) {
       const campos = l.slice(tab + 1).split("	");
       if (versao >= 2) fl = campos.shift() || "";
@@ -946,6 +949,7 @@ function carregarLexico(texto) {
       if (campos[3]) {
         n3 = NARR[parseInt(campos[3], 16)] || null;
         if (n3) comN3++;
+        if (campos[3].endsWith("!")) n3f = true;
       }
     }
     const inf = s && s.endsWith("~");
@@ -954,7 +958,7 @@ function carregarLexico(texto) {
       inferidos++;
     }
     const chave = classe === "P" ? w : w.toLowerCase();
-    const ent = { c: classe, s, i: inf || void 0, f: fl || void 0, m: mu || void 0, g: gen || void 0, n: n3 || void 0 };
+    const ent = { c: classe, s, i: inf || void 0, f: fl || void 0, m: mu || void 0, g: gen || void 0, n: n3 || void 0, nf: n3f || void 0 };
     const ja = lex.get(chave);
     if (!ja || classe === "V") lex.set(chave, ent);
     else if (fl && ja.f !== fl) ja.f = (ja.f || "") + fl;
@@ -962,7 +966,7 @@ function carregarLexico(texto) {
     porClasse[classe] = (porClasse[classe] || 0) + 1;
   }
   LEX = lex;
-  STATS = { verbetes: lex.size, porClasse, comSentido, sentidoPorDerivacao: inferidos, comLugarNoMundo: comMundo, formasGeradas, comSubSubtipo: comN3, comGenero: [...lex.values()].filter((e) => e.g).length };
+  STATS = { verbetes: lex.size, porClasse, comSentido, sentidoPorDerivacao: inferidos, comLugarNoMundo: comMundo, formasGeradas, formasTotal: formasTotal || formasGeradas, comSubSubtipo: comN3, comGenero: [...lex.values()].filter((e) => e.g).length };
   POR_N3 = null;
   CACHE.clear();
   return STATS;
@@ -1002,7 +1006,7 @@ var NOME = [
   ["s", [""]]
 ];
 var GENERO = [["ã", ["ão"]], ["ora", ["or"]], ["esa", ["ês"]], ["ona", ["ão"]], ["eia", ["eu"]], ["a", ["o", "e", ""]]];
-var GRAU = [["zinho", [""]], ["zinha", [""]], ["inho", ["o", "e", ""]], ["inha", ["a", "o"]], ["íssimo", ["o", "e"]], ["íssima", ["a", "o"]], ["ão", ["o", "a", ""]], ["ona", ["a", "o"]]];
+var GRAU = [["zinho", [""]], ["zinha", [""]], ["zão", [""]], ["inho", ["o", "e", "a", ""]], ["inha", ["a", "o", "e", ""]], ["íssimo", ["o", "e", "a"]], ["íssima", ["a", "o", "e"]], ["ão", ["o", "a", ""]], ["ona", ["a", "o"]]];
 function tenta(w, regras, filtro) {
   for (const [suf, troca] of regras) {
     if (!w.endsWith(suf) || w.length - suf.length < 2) continue;
@@ -1015,7 +1019,7 @@ function tenta(w, regras, filtro) {
   }
   return null;
 }
-var res = (lema, e, flexao, extra) => ({ ...e.n ? { narrativa: e.n } : {}, ...e.g ? { genero: e.g } : {}, lema, classe: CLASSES[e.c], codigo: e.c, sentido: e.s, rotulo: e.s ? SENTIDOS_PT[e.s] || e.s : null, inferido: !!e.i, mundo: e.m || (e.s && !e.i && SENTIDO_PARA_MUNDO[e.s] ? SENTIDO_PARA_MUNDO[e.s].join(".") : null), flexao, ...extra || {} });
+var res = (lema, e, flexao, extra) => ({ ...e.n ? { narrativa: e.n, ...e.nf ? { narrativaForte: true } : {} } : {}, ...e.g ? { genero: e.g } : {}, lema, classe: CLASSES[e.c], codigo: e.c, sentido: e.s, rotulo: e.s ? SENTIDOS_PT[e.s] || e.s : null, inferido: !!e.i, mundo: e.m || (e.s && !e.i && SENTIDO_PARA_MUNDO[e.s] ? SENTIDO_PARA_MUNDO[e.s].join(".") : null), flexao, ...extra || {} });
 var AMBIGUAS = /* @__PURE__ */ new Set(["o", "a", "as", "e", "es", "em", "am", "os", "ar", "er", "ir", "ara", "era", "ira", "ada", "ido", "ida", "ado", "idas", "ados", "adas", "idos", "eis", "ais", "amos", "emos"]);
 function analisarHeuristico(palavra) {
   if (!LEX || !palavra) return null;
@@ -1346,6 +1350,40 @@ function descrever(w, a, todas) {
   if (comoVerbo && classe !== "verbo") r.tambemVerbo = comoVerbo.lema;
   return r;
 }
+var CLUS_RE = "(no-l[oa]s?|vo-l[oa]s?|se-(?:me|te|lhes|lhe|nos|vos)|lh[oa]s?|lhes|lhe|m[oa]s?|t[oa]s?|l[oa]s?|n[oa]s?|me|te|se|nos|vos|[oa]s?)";
+var RE_MESO = new RegExp(`^(.+?)-${CLUS_RE}-(ei|ás|á|emos|eis|ão|ia|ias|íamos|íeis|iam)$`);
+var RE_ENCL = new RegExp(`^(.+?)-${CLUS_RE}$`);
+var SEM_ACENTO = { á: "a", ê: "e", ô: "o", â: "a" };
+var tira = (s) => s.replace(/[áêôâ]$/, (c) => SEM_ACENTO[c]);
+var FUNCAO_PRON = (c) => /^(lhe|lhes)$/.test(c) ? "objeto indireto" : /^(l|n)?[oa]s?$/.test(c) ? "objeto direto" : /^(se|me|te|nos|vos)$/.test(c) ? "reflexivo ou objeto" : "objeto direto e indireto juntos";
+function verboDe(base) {
+  const as = analisesDaForma(base).filter((a2) => a2.e.c === "V" && (a2.flag === null || CONJ.has(a2.flag) || a2.flag >= ""));
+  if (!as.length) return null;
+  const a = escolher(base, as);
+  const r = descrever(base, a, as);
+  return r.classe === "verbo" ? r : null;
+}
+function analisarComPronome(w) {
+  let m = w.match(RE_MESO);
+  if (m) {
+    const [, st2, clus2, fim] = m;
+    const raiz = /^l[oa]s?$/.test(clus2) ? tira(st2) + "r" : st2;
+    const r = verboDe(raiz + fim);
+    if (r) return { ...r, flexao: "conjugado com pronome", traços: { ...r.traços || {}, pronome: clus2, funcaoPronome: FUNCAO_PRON(clus2), colocacao: "mesóclise" } };
+  }
+  m = w.match(RE_ENCL);
+  if (!m) return null;
+  const [, st, clus] = m;
+  let cands = [st];
+  if (/^l[oa]s?$/.test(clus)) cands = [tira(st) + "r", st + "s", tira(st) + "z", st.replace(/ô$/, "ôs"), st.replace(/ô$/, "ôr"), st + "r"];
+  else if (/^n[oa]s?$/.test(clus) && /(m|ão|õe)$/.test(st)) cands = [st];
+  else if (clus === "nos" && /mo$/.test(st)) cands = [st + "s", st];
+  for (const b of cands) {
+    const r = verboDe(b);
+    if (r) return { ...r, flexao: "conjugado com pronome", traços: { ...r.traços || {}, pronome: clus, funcaoPronome: FUNCAO_PRON(clus), colocacao: "ênclise" } };
+  }
+  return null;
+}
 function analisarPalavra(palavra) {
   if (!LEX || !palavra) return null;
   const chave = String(palavra);
@@ -1356,6 +1394,19 @@ function analisarPalavra(palavra) {
     else {
       const w = chave.toLowerCase();
       let as = analisesDaForma(w);
+      if (w.includes("-") && (!as.length || as.every((x) => x.e.c !== "V" || x.flag === null || !CONJ.has(x.flag)))) {
+        const rp = analisarComPronome(w);
+        if (rp) {
+          CACHE.set(chave, rp);
+          return rp;
+        }
+      } else if (w.includes("-") && as.length) {
+        const rp = analisarComPronome(w);
+        if (rp) {
+          CACHE.set(chave, rp);
+          return rp;
+        }
+      }
       if (!as.length && w.includes("-")) as = analisesDaForma(w.replace(/-(se|me|te|lhe|lhes|nos|vos|o|a|os|as|lo|la|los|las|no|na)$/, ""));
       if (as.length) {
         const a = escolher(w, as);
@@ -1524,6 +1575,7 @@ var TAXONOMIA = {
   },
   interiorizar: {
     nome: "Interiorizar",
+    def: "Tudo o que acontece por dentro de quem vive a história (pessoa, criatura, espírito ou máquina com mente): pensar, deduzir, crer, lembrar, querer, decidir, duvidar, imaginar, pressentir, sentir emoções e sensações do corpo.",
     subtipos: {
       pensamento: { nome: "Pensamento", def: "Raciocínio, conclusão, pergunta interna.", ex: "Ele concluiu que não havia saída." },
       memoria: { nome: "Memória", def: "Lembrança que volta à mente.", ex: "Lembrou da primeira vez em que o viu." },
@@ -1531,7 +1583,9 @@ var TAXONOMIA = {
       corpo: { nome: "Sensação interna", def: "O corpo por dentro: coração, estômago, respiração.", ex: "O coração disparou." },
       desejo: { nome: "Desejo e medo", def: "Querer, temer, esperar.", ex: "Queria, mais que tudo, voltar para casa." },
       decisao: { nome: "Decisão", def: "Escolha e intenção que mudam o rumo.", ex: "Decidiu que iria sozinho." },
-      duvida: { nome: "Dúvida", def: "Hesitação, pergunta sem resposta.", ex: "Será que ela tinha razão?" }
+      duvida: { nome: "Dúvida", def: "Hesitação, pergunta sem resposta.", ex: "Será que ela tinha razão?" },
+      imaginacao: { nome: "Imaginação e sonho", def: "Sonhar, devanear, imaginar, fantasiar, ver na mente.", ex: "Imaginou a casa vazia, o portão aberto." },
+      intuicao: { nome: "Intuição e pressentimento", def: "Saber sem saber como: palpite, instinto, mau pressentimento.", ex: "O lobo pressentiu a armadilha antes de vê-la." }
     }
   },
   estruturar: {
@@ -2138,6 +2192,18 @@ var BIBLIOTECA = {
     l: ["{tomar} uma decisão", "{pôr} na cabeça", "de uma vez por todas", "não ia desistir", "estava decidido|decidida", "nem que fosse"],
     peso: 1
   },
+  "interiorizar.imaginacao": {
+    v: "imaginar sonhar devanear fantasiar idealizar visualizar delirar",
+    p: "sonho devaneio fantasia imaginação delírio pesadelo visão miragem quimera",
+    l: ["em sonho", "no sonho", "na imaginação", "{imaginar} que", "sonhou com", "via na mente", "como se pudesse ver"],
+    peso: 1
+  },
+  "interiorizar.intuicao": {
+    v: "pressentir intuir adivinhar farejar",
+    p: "pressentimento intuição palpite instinto presságio",
+    l: ["mau pressentimento", "algo lhe dizia", "algo dizia que", "por instinto", "sem saber por quê", "sentia que algo", "tinha a impressão de", "o instinto dizia"],
+    peso: 1.1
+  },
   "interiorizar.duvida": {
     v: "duvidar hesitar vacilar",
     p: "será talvez",
@@ -2428,7 +2494,7 @@ function casar(texto, extras = []) {
       if (t.w.length < 3) return;
       const a = analisarPalavra(t.w);
       if (!a) return;
-      if (a.narrativa) n3.push({ chave3: a.narrativa, termo: t.w, pos: i });
+      if (a.narrativa) n3.push({ chave3: a.narrativa, termo: t.w, pos: i, classe: a.classe, forte: !!a.narrativaForte, participio: !!(a.traços && a.traços.tempo === "particípio") });
       if (coberto.has(i) || idx.palavras.has(t.w) || idx.palavras.has(t.b) || t.w.length < 4) return;
       if (a.narrativa) {
         somar(a.narrativa.split(".").slice(0, 2).join("."), 0.5, t.w, "x", i);
@@ -2897,6 +2963,14 @@ var TAXONOMIA3 = {
     solidao: "Solidão",
     calma: "Calma"
   },
+  "interiorizar.pensamento": { raciocinio: "Raciocínio e reflexão", deducao: "Dedução e conclusão", crenca: "Crença e suposição", compreensao: "Compreensão e percepção de algo" },
+  "interiorizar.memoria": { lembranca: "Lembrança", esquecimento: "Esquecimento", reconhecimento: "Reconhecimento", nostalgia: "Saudade e nostalgia" },
+  "interiorizar.corpo": { dor: "Dor", fome: "Fome e sede", cansaco: "Cansaço e sono", nausea: "Náusea e tontura", arrepio: "Arrepio e frio por dentro", coracao: "Coração e respiração" },
+  "interiorizar.desejo": { vontade: "Vontade e anseio", intencao: "Intenção e plano", necessidade: "Necessidade" },
+  "interiorizar.decisao": { escolha: "Escolha", resolucao: "Resolução", renuncia: "Desistência e renúncia", aceitacao: "Aceitação" },
+  "interiorizar.duvida": { incerteza: "Incerteza e hesitação", suspeita: "Suspeita e desconfiança", pergunta: "Pergunta a si mesmo", confusao: "Confusão" },
+  "interiorizar.imaginacao": { sonho: "Sonho e devaneio", fantasia: "Imaginar e fantasiar", pesadelo: "Pesadelo e delírio" },
+  "interiorizar.intuicao": { pressentimento: "Pressentimento", instinto: "Instinto" },
   "representar.movimento": {
     marcha: "Andar",
     corrida: "Correr",
@@ -4159,7 +4233,7 @@ function analisar(texto, opcoes = {}) {
     votarPorEntidades(lex, mundo ? mundo.mencoesPorFrase[i] : []);
     aplicarBiblioteca(funcoes, lex, f, pres[i], limiar, limiares, ligadas);
     falaLivre(funcoes, f, pres[i], narrador, limiar);
-    reforcoPorTerceiroNivel(funcoes, lex, f, limiar, limiares, ligadas);
+    reforcoPorTerceiroNivel(funcoes, lex, f, limiar, limiares, ligadas, mundo ? mundo.mencoesPorFrase[i] : []);
     const foc = funcoes.focalizar;
     if (foc.quem && (foc.ativo || !ctx.focoAtual)) {
       ctx.focoAtual = foc.quem;
@@ -4517,18 +4591,38 @@ var PISTA_SUBTIPO = {
   representar: [["fala", "fala_direta"], ["ação", "acao"]]
 };
 var LIGA_ESTADO = u(/\b(estava|estavam|está|estão|ficou|ficaram|ficava|sentia|sentiu|sentiam|parecia|pareciam|andava|tomad[oa]s? de|chei[oa]s? de|de)\s+(\p{L}+\s+)?$/iu);
-function reforcoPorTerceiroNivel(funcoes, lex, f, limiar, limiares, ligadas) {
-  if (!lex.n3 || !lex.n3.length || f.tipo !== "narracao") return;
+var PERGUNTA_A_SI = u(/\b(perguntou-se|perguntava-se|se perguntou|se perguntava|questionou-se|se questionava|indagou-se|se indagava)\b/i);
+function reforcoPorTerceiroNivel(funcoes, lex, f, limiar, limiares, ligadas, mencoes = []) {
+  if (f.tipo !== "narracao" || !ligadas.has("interiorizar")) return;
+  const n3 = lex.n3 || [];
   const toks = [...f.texto.matchAll(/[\p{L}]+(?:-[\p{L}]+)*/gu)];
-  const emo = lex.n3.find((x) => x.chave3.startsWith("interiorizar.emocao.") && toks[x.pos] && LIGA_ESTADO.test(f.texto.slice(0, toks[x.pos].index)));
   const it = funcoes.interiorizar;
-  if (emo && ligadas.has("interiorizar") && !it.ativo) {
-    it.score = Math.max(it.score, 0.5);
-    it.ativo = it.score >= (limiares.interiorizar ?? limiar);
-    it.modo = it.modo || 1;
-    it.subtipo = "emocao";
-    it.pistas = [...it.pistas || [], `emoção pelo léxico: ${emo.termo}`];
+  const acende = (sub, termo, pos, score) => {
+    if (!it.ativo) {
+      it.score = Math.max(it.score, score);
+      it.ativo = it.score >= (limiares.interiorizar ?? limiar);
+      it.modo = it.modo || 1;
+      it.subtipo = sub;
+    }
+    it.pistas = [...it.pistas || [], `interior pelo léxico: ${termo}`];
+    if (!it.quem && pos != null && toks[pos]) {
+      const ini = f.inicio + toks[pos].index;
+      const m = mencoes.find((x) => (x.categoria === "personagem" || x.categoria === "criatura") && x.fim <= ini);
+      if (m) it.quem = m.nome;
+    }
+  };
+  const estado = n3.find((x) => /^interiorizar\.(emocao|corpo)\./.test(x.chave3) && (x.classe !== "verbo" || x.participio) && toks[x.pos] && LIGA_ESTADO.test(f.texto.slice(0, toks[x.pos].index)));
+  if (estado) {
+    acende(estado.chave3.split(".")[1], estado.termo, estado.pos, 0.5);
+    return;
   }
+  const ehNome = (x) => toks[x.pos] && mencoes.some((m) => m.categoria === "personagem" && m.ini <= f.inicio + toks[x.pos].index && m.fim >= f.inicio + toks[x.pos].index + toks[x.pos][0].length);
+  const verbo = n3.find((x) => x.forte && x.chave3.startsWith("interiorizar.") && !x.chave3.startsWith("interiorizar.emocao.") && x.classe === "verbo" && !x.participio && !ehNome(x));
+  if (verbo && !/(^|[^\p{L}])vocês?(?![\p{L}])/iu.test(f.texto.slice(0, toks[verbo.pos] ? toks[verbo.pos].index : 0))) {
+    acende(verbo.chave3.split(".")[1], verbo.termo, verbo.pos, 0.45);
+    return;
+  }
+  if (PERGUNTA_A_SI.test(f.texto)) acende("duvida", "pergunta a si mesmo", 0, 0.5);
 }
 function aplicarBiblioteca(funcoes, lex, f, pre, limiar, limiares, ligadas) {
   const porFuncao = {};

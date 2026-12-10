@@ -64,6 +64,7 @@ export const TAXONOMIA = {
   },
   interiorizar: {
     nome: 'Interiorizar',
+    def: 'Tudo o que acontece por dentro de quem vive a história (pessoa, criatura, espírito ou máquina com mente): pensar, deduzir, crer, lembrar, querer, decidir, duvidar, imaginar, pressentir, sentir emoções e sensações do corpo.',
     subtipos: {
       pensamento: { nome: 'Pensamento', def: 'Raciocínio, conclusão, pergunta interna.', ex: 'Ele concluiu que não havia saída.' },
       memoria: { nome: 'Memória', def: 'Lembrança que volta à mente.', ex: 'Lembrou da primeira vez em que o viu.' },
@@ -72,6 +73,8 @@ export const TAXONOMIA = {
       desejo: { nome: 'Desejo e medo', def: 'Querer, temer, esperar.', ex: 'Queria, mais que tudo, voltar para casa.' },
       decisao: { nome: 'Decisão', def: 'Escolha e intenção que mudam o rumo.', ex: 'Decidiu que iria sozinho.' },
       duvida: { nome: 'Dúvida', def: 'Hesitação, pergunta sem resposta.', ex: 'Será que ela tinha razão?' },
+      imaginacao: { nome: 'Imaginação e sonho', def: 'Sonhar, devanear, imaginar, fantasiar, ver na mente.', ex: 'Imaginou a casa vazia, o portão aberto.' },
+      intuicao: { nome: 'Intuição e pressentimento', def: 'Saber sem saber como: palpite, instinto, mau pressentimento.', ex: 'O lobo pressentiu a armadilha antes de vê-la.' },
     },
   },
   estruturar: {
@@ -357,6 +360,18 @@ export const BIBLIOTECA = {
     v: 'decidir resolver escolher planejar prometer jurar determinar',
     l: ['{tomar} uma decisão', '{pôr} na cabeça', 'de uma vez por todas', 'não ia desistir', 'estava decidido|decidida', 'nem que fosse'],
     peso: 1,
+  },
+  'interiorizar.imaginacao': {
+    v: 'imaginar sonhar devanear fantasiar idealizar visualizar delirar',
+    p: 'sonho devaneio fantasia imaginação delírio pesadelo visão miragem quimera',
+    l: ['em sonho', 'no sonho', 'na imaginação', '{imaginar} que', 'sonhou com', 'via na mente', 'como se pudesse ver'],
+    peso: 1,
+  },
+  'interiorizar.intuicao': {
+    v: 'pressentir intuir adivinhar farejar',
+    p: 'pressentimento intuição palpite instinto presságio',
+    l: ['mau pressentimento', 'algo lhe dizia', 'algo dizia que', 'por instinto', 'sem saber por quê', 'sentia que algo', 'tinha a impressão de', 'o instinto dizia'],
+    peso: 1.1,
   },
   'interiorizar.duvida': {
     v: 'duvidar hesitar vacilar',

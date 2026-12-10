@@ -429,3 +429,37 @@ describe('v0.8 · português de Portugal, gênero e subtipos dos subtipos', asyn
     L.descarregarLexico();
   });
 });
+
+describe('v0.9 · interior de qualquer ser e 54 milhões de formas', async () => {
+  const fs = await import('node:fs');
+  const L = await import('../src/lexico-grande.js');
+  const ler = (n) => fs.readFileSync(new URL('../../lexico/' + n, import.meta.url), 'utf8');
+  it('carrega e conta mais de 50 milhões de formas', () => {
+    L.carregarLexico(ler('lexico.txt')); L.carregarAfixos(ler('afixos.txt')); L.carregarRelacoes(ler('relacoes.txt'));
+    expect(L.estatisticasLexico().formasTotal).toBeGreaterThan(50000000);
+  });
+  it('verbo com pronome colado: ênclise e mesóclise', () => {
+    const a = L.analisarPalavra('deu-lho');
+    expect(a.lema).toBe('dar');
+    expect(a.traços.pronome).toBe('lho');
+    expect(L.analisarPalavra('fazê-lo').lema).toBe('fazer');
+    expect(L.analisarPalavra('dir-te-ia').traços.tempo).toBe('futuro do pretérito');
+    expect(L.analisarPalavra('amá-lo-ei').traços.colocacao).toBe('mesóclise');
+    expect(L.analisarPalavra('dragãozinho').lema).toBe('dragão');
+  });
+  it('interiorizar cobre pensamento, memória, desejo, decisão, dúvida, imaginação, intuição e corpo', () => {
+    for (const [w, c] of [['deduziu', 'interiorizar.pensamento.deducao'], ['lembrou', 'interiorizar.memoria.lembranca'], ['desistiu', 'interiorizar.decisao.renuncia'], ['suspeitava', 'interiorizar.duvida.suspeita'], ['sonhou', 'interiorizar.imaginacao.sonho'], ['pressentiu', 'interiorizar.intuicao.pressentimento'], ['faminto', 'interiorizar.corpo.fome']]) {
+      expect(L.analisarPalavra(w).narrativa).toBe(c);
+    }
+  });
+  it('o interior de uma criatura também conta', () => {
+    const r = analisar('O lobo pressentiu a armadilha e recuou.', {});
+    const it2 = r.frases[0].funcoes.interiorizar;
+    expect(it2.ativo).toBe(true);
+    expect(it2.subtipo).toBe('intuicao');
+    expect(it2.quem).toBe('lobo');
+    const r2 = analisar('A fera estava faminta.', {});
+    expect(r2.frases[0].funcoes.interiorizar.subtipo).toBe('corpo');
+    L.descarregarLexico();
+  });
+});

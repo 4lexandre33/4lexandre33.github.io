@@ -45,6 +45,12 @@ r.estatisticas.mudancasDeFoco
 `dist/motor-narrativo.iife.js` expõe o mesmo como `window.MotorNarrativo` (serve para `@require` ou para o webapp).
 Cada função é um detector registrado (`criarRegistro().registrar(nome, fn)`), então dá para trocar um sem mexer nos outros.
 
+## Novidades da v0.9 · O interior de qualquer ser e 54 milhões de palavras
+
+- **Interiorizar** agora cobre tudo o que acontece por dentro de quem vive a história, seja pessoa, criatura, espírito ou máquina: pensamento (raciocínio, dedução, crença, compreensão), memória (lembrança, esquecimento, reconhecimento, saudade), emoção (16), sensação interna (dor, fome, cansaço, náusea, arrepio, coração), desejo (vontade, intenção, necessidade), decisão (escolha, resolução, renúncia, aceitação), dúvida (incerteza, suspeita, pergunta a si mesmo, confusão) e dois subtipos novos: **imaginação e sonho** (sonho, fantasia, pesadelo) e **intuição** (pressentimento, instinto).
+- O motor acende Interiorizar por qualquer verbo de vida interior conjugado e por estados do corpo e da emoção ("A fera estava faminta"), e diz **quem**: "O lobo pressentiu a armadilha" → Interiorizar › Intuição, quem: lobo. Frases dirigidas ao leitor ("você vai entender") ficam de fora. O acerto do gabarito ficou igual (91% e 93%).
+- **54.225.151 palavras distintas** (`tools/contar-formas.py`): as 10,7 milhões de formas das regras de flexão, mais os verbos com **pronome colado** — ênclise ("deu-lho", "fazê-lo", "amamo-nos", "dão-no", "entregou-se-lhe") e mesóclise ("dir-te-ia", "amá-lo-ei") —, mais diminutivos, aumentativos e superlativos produtivos ("dragãozinho", "tristíssima"). O motor reconhece cada uma com verbo, tempo, pessoa, pronome e função do pronome (objeto direto, indireto, reflexivo). Em 20 mil formas com pronome sorteadas, reconheceu 99,86%; em 5 mil de grau, 100%.
+
 ## Novidades da v0.8 · Português de Portugal, gênero e subtipos dos subtipos
 
 - **10.774.724 palavras distintas**: ao VERO juntou-se o dicionário de Portugal da Universidade do Minho (16.744 verbetes novos, grafias de antes do Acordo de 1990 como "facto" e "abjecção", 1.290 regras de flexão a mais). 337.028 verbetes no total.
@@ -118,7 +124,7 @@ Editor com grifos sob o texto, partitura, avisos ao vivo (foco trocando no meio 
 
 ```
 npm install
-npm test                 # 72 testes (motor + userscript com jsdom)
+npm test                 # 76 testes (motor + userscript com jsdom)
 npm run build:site       # gera site/index.html com o motor embutido
 npm run testar:site      # teste de ponta a ponta no Chrome (precisa de puppeteer-core)
 npm run build            # gera dist/

@@ -178,6 +178,35 @@ SEMENTES3 = {
  'focalizar.percepcao.paladar': 'provar saborear degustar experimentar',
  'focalizar.percepcao.tato': 'tocar tatear apalpar acariciar afagar roçar alisar sentir',
  'focalizar.percepcao.sensacao': 'arrepiar formigar latejar doer arder queimar coçar',
+ 'interiorizar.pensamento.raciocinio': 'pensar raciocinar refletir ponderar considerar analisar matutar meditar cogitar',
+ 'interiorizar.pensamento.deducao': 'deduzir concluir inferir depreender presumir supor induzir dedução conclusão inferência',
+ 'interiorizar.pensamento.crenca': 'crer acreditar julgar crença convicção certeza opinião',
+ 'interiorizar.pensamento.compreensao': 'entender compreender sacar compreensão entendimento',
+ 'interiorizar.memoria.lembranca': 'lembrar recordar rememorar evocar relembrar reviver lembrança recordação memória reminiscência',
+ 'interiorizar.memoria.esquecimento': 'esquecer olvidar esquecimento olvido',
+ 'interiorizar.memoria.reconhecimento': 'reconhecer identificar reconhecimento',
+ 'interiorizar.memoria.nostalgia': 'saudade nostalgia nostálgico saudoso',
+ 'interiorizar.corpo.dor': 'dor doer latejar arder pontada aflição queimação',
+ 'interiorizar.corpo.fome': 'fome sede apetite faminto sedento esfomeado',
+ 'interiorizar.corpo.cansaco': 'cansaço exaustão fadiga sono sonolência esgotamento cansado exausto sonolento esgotado',
+ 'interiorizar.corpo.nausea': 'náusea enjoo tontura vertigem zonzo tonto enjoado nauseado',
+ 'interiorizar.corpo.arrepio': 'arrepio calafrio frêmito',
+ 'interiorizar.corpo.coracao': 'palpitação pulsação batimento coração respiração fôlego ofegante',
+ 'interiorizar.desejo.vontade': 'querer desejar ansiar almejar cobiçar ambicionar aspirar vontade desejo anseio ânsia cobiça ambição',
+ 'interiorizar.desejo.intencao': 'pretender planejar tencionar intentar visar intenção plano propósito objetivo',
+ 'interiorizar.desejo.necessidade': 'precisar necessitar carecer necessidade carência',
+ 'interiorizar.decisao.escolha': 'escolher optar eleger preferir escolha opção',
+ 'interiorizar.decisao.resolucao': 'decidir resolver determinar decidir-se decisão resolução determinação',
+ 'interiorizar.decisao.renuncia': 'desistir renunciar abdicar abandonar desistência renúncia',
+ 'interiorizar.decisao.aceitacao': 'aceitar consentir concordar admitir aceitação',
+ 'interiorizar.duvida.incerteza': 'duvidar hesitar vacilar titubear dúvida incerteza hesitação indecisão',
+ 'interiorizar.duvida.suspeita': 'suspeitar desconfiar estranhar suspeita desconfiança',
+ 'interiorizar.duvida.confusao': 'confuso perplexo desnorteado atordoado confusão perplexidade',
+ 'interiorizar.imaginacao.sonho': 'sonhar devanear sonho devaneio',
+ 'interiorizar.imaginacao.fantasia': 'imaginar fantasiar idealizar visualizar fantasia imaginação',
+ 'interiorizar.imaginacao.pesadelo': 'pesadelo delírio delirar alucinação alucinar',
+ 'interiorizar.intuicao.pressentimento': 'pressentir intuir adivinhar pressentimento intuição palpite presságio',
+ 'interiorizar.intuicao.instinto': 'instinto faro',
  'interiorizar.emocao.alegria': 'alegria felicidade júbilo contentamento euforia êxtase prazer deleite satisfação regozijo feliz alegre contente radiante eufórico exultante',
  'interiorizar.emocao.tristeza': 'tristeza melancolia desânimo pesar mágoa dor luto desolação abatimento amargura triste melancólico abatido desolado amargurado cabisbaixo',
  'interiorizar.emocao.medo': 'medo pavor terror pânico temor horror receio susto apavorado assustado amedrontado aterrorizado temeroso receoso temer recear',
@@ -247,6 +276,10 @@ for cod, ws in SEMENTES3.items():
     for w in ws.split():
         semente_de.setdefault(w.replace('-se', ''), cod)
 LEXOK = {'focalizar.percepcao': ('verb.perception',), 'interiorizar.emocao': ('noun.feeling', 'verb.emotion', 'adj.all'),
+         'interiorizar.pensamento': ('verb.cognition', 'noun.cognition'), 'interiorizar.memoria': ('verb.cognition', 'noun.cognition', 'noun.feeling'),
+         'interiorizar.corpo': ('noun.state', 'noun.feeling', 'verb.body', 'adj.all'), 'interiorizar.desejo': ('verb.emotion', 'verb.cognition', 'noun.feeling', 'noun.motive', 'noun.cognition'),
+         'interiorizar.decisao': ('verb.cognition', 'noun.act', 'noun.cognition'), 'interiorizar.duvida': ('verb.cognition', 'noun.cognition', 'noun.state', 'adj.all'),
+         'interiorizar.imaginacao': ('verb.cognition', 'verb.creation', 'noun.cognition', 'noun.state'), 'interiorizar.intuicao': ('noun.cognition', 'verb.cognition'),
          'representar.movimento': ('verb.motion',), 'representar.acao': ('verb.contact', 'verb.competition'), 'representar.gesto': ('verb.body', 'noun.act'),
          'representar.fala_relatada': ('verb.communication',), 'descrever.sensorial': ('noun.attribute', 'noun.phenomenon', 'adj.all', 'noun.cognition'),
          'avaliar.juizo': ('adj.all',), 'expor.relacao': ('noun.person',)}
@@ -285,9 +318,12 @@ def compativel(cod, classe, w):
     if classe in 'NAJ' and cod.split('.')[0] in ('representar', 'focalizar') and not cod.startswith('representar.gesto') and not cod.startswith('representar.fala'):
         return False
     return True
+forte3 = set()
 def n3_de(w, classe):
-    for cand in (semente_de.get(w), _n3_de(w, classe), espalhado.get(w)):
-        if cand and compativel(cand, classe, w): return cand
+    for k, cand in enumerate((semente_de.get(w), _n3_de(w, classe), espalhado.get(w))):
+        if cand and compativel(cand, classe, w):
+            if k == 0: forte3.add(w)
+            return cand
     return ''
 
 def mundo_de(w):
@@ -326,6 +362,8 @@ if ptpt_dir:
             if not w or not re.match(r"^[\wÀ-ÿ'-]+$", w): continue
             m = re.search(r'CAT=(\w+)', morf); cat = CATS.get(m.group(1)) if m else None
             if not cat: continue
+            # forma verbal solta (não infinitivo) fica de fora: as regras já a geram a partir do verbo
+            if cat == 'V' and not re.search(r'(ar|er|ir|or|ôr)$', w): continue
             g = re.search(r'G=([mf])\b', morf)
             fl2 = ''.join(MAPA_FLAG(x) for x in fl)
             variantes = [w] + re.findall(r'PREAO90=([^,\]]+)', morf)
@@ -458,7 +496,7 @@ for w, pw in pos_wn.items():
 # códigos curtos para os lexnames
 LN = sorted({v for d in saida_por.values() for v in d.values() if v})
 MU = sorted({v for v in mundo_por.values() if v})
-N3 = sorted(set(ANCORAS3.values()))
+N3 = sorted(set(ANCORAS3.values()) | set(SEMENTES3.keys()) | set(EMO_VERB.keys()))
 cont3 = collections.Counter()
 codigo = {ln: i for i, ln in enumerate(LN)}
 
@@ -486,7 +524,7 @@ with open(saida, 'w', encoding='utf8') as out:
             fl = ''.join(ch for ch in ent.get(w, '') if ch != 'ý')
             n3 = n3_de(w, c)
             if n3: cont3[n3] += 1
-            campos = [fl, format(codigo[ln], 'x') if ln else '', format(MU.index(mu), 'x') if mu else '', genero.get(w, ''), format(N3.index(n3), 'x') if n3 else '']
+            campos = [fl, format(codigo[ln], 'x') if ln else '', format(MU.index(mu), 'x') if mu else '', genero.get(w, ''), (format(N3.index(n3), 'x') + ('!' if w in forte3 else '')) if n3 else '']
             while campos and not campos[-1]: campos.pop()
             out.write(b36(k) + w[k:] + ''.join('\t' + x for x in campos) + '\n')
             prev = w

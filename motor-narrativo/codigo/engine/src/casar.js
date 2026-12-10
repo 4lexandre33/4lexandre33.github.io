@@ -117,7 +117,7 @@ export function casar(texto, extras = []) {
       if (t.w.length < 3) return;
       const a = analisarPalavra(t.w);
       if (!a) return;
-      if (a.narrativa) n3.push({ chave3: a.narrativa, termo: t.w, pos: i });
+      if (a.narrativa) n3.push({ chave3: a.narrativa, termo: t.w, pos: i, classe: a.classe, forte: !!a.narrativaForte, participio: !!(a.traços && a.traços.tempo === 'particípio') });
       if (coberto.has(i) || idx.palavras.has(t.w) || idx.palavras.has(t.b) || t.w.length < 4) return;
       if (a.narrativa) { somar(a.narrativa.split('.').slice(0, 2).join('.'), 0.5, t.w, 'x', i); return; }
       if (!a.sentido || a.inferido) return;

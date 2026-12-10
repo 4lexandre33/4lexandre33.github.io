@@ -70,6 +70,7 @@ export function carregarLexico(texto) {
   let versao = 1;
   let comN3 = 0;
   let formasGeradas = 0;
+  let formasTotal = 0;
   const linhas = String(texto).split('\n');
   for (const l of linhas) {
     if (!l) continue;
@@ -79,6 +80,7 @@ export function carregarLexico(texto) {
       if (l.startsWith('#narrativa ')) NARR = l.slice(11).split(' ').map((s) => s.trim());
       if (l.startsWith('#lexico-motor-narrativo ')) versao = parseInt(l.split(' ')[1], 10) || 1;
       if (l.startsWith('#formas ')) formasGeradas = parseInt(l.slice(8), 10) || 0;
+      if (l.startsWith('#formas_total ')) formasTotal = parseInt(l.slice(14), 10) || 0;
       continue;
     }
     if (l[0] === '@') { classe = l[1]; prev = ''; continue; }
@@ -92,6 +94,7 @@ export function carregarLexico(texto) {
     let fl = '';
     let gen = '';
     let n3 = null;
+    let n3f = false;
     if (tab >= 0) {
       const campos = l.slice(tab + 1).split('\t');
       // versão 2: flags de afixo, sentido, mundo; versão 1: sentido, mundo
@@ -99,12 +102,12 @@ export function carregarLexico(texto) {
       if (campos[0]) { s = SENTIDOS[parseInt(campos[0], 16)] || null; comSentido++; }
       if (campos[1]) mu = MUNDOS[parseInt(campos[1], 16)] || null;
       if (campos[2]) gen = campos[2];
-      if (campos[3]) { n3 = NARR[parseInt(campos[3], 16)] || null; if (n3) comN3++; }
+      if (campos[3]) { n3 = NARR[parseInt(campos[3], 16)] || null; if (n3) comN3++; if (campos[3].endsWith('!')) n3f = true; }
     }
     const inf = s && s.endsWith('~');
     if (inf) { s = s.slice(0, -1); inferidos++; }
     const chave = classe === 'P' ? w : w.toLowerCase();
-    const ent = { c: classe, s, i: inf || undefined, f: fl || undefined, m: mu || undefined, g: gen || undefined, n: n3 || undefined };
+    const ent = { c: classe, s, i: inf || undefined, f: fl || undefined, m: mu || undefined, g: gen || undefined, n: n3 || undefined, nf: n3f || undefined };
     const ja = lex.get(chave);
     if (!ja || classe === 'V') lex.set(chave, ent);
     else if (fl && ja.f !== fl) ja.f = (ja.f || '') + fl; // mesma grafia em duas classes: junta as flags
@@ -112,7 +115,7 @@ export function carregarLexico(texto) {
     porClasse[classe] = (porClasse[classe] || 0) + 1;
   }
   LEX = lex;
-  STATS = { verbetes: lex.size, porClasse, comSentido, sentidoPorDerivacao: inferidos, comLugarNoMundo: comMundo, formasGeradas, comSubSubtipo: comN3, comGenero: [...lex.values()].filter((e) => e.g).length };
+  STATS = { verbetes: lex.size, porClasse, comSentido, sentidoPorDerivacao: inferidos, comLugarNoMundo: comMundo, formasGeradas, formasTotal: formasTotal || formasGeradas, comSubSubtipo: comN3, comGenero: [...lex.values()].filter((e) => e.g).length };
   POR_N3 = null;
   CACHE.clear();
   return STATS;
@@ -145,7 +148,7 @@ const NOME = [
   ['is', ['il']], ['ns', ['m']], ['eses', ['ês']], ['zes', ['z']], ['res', ['r']], ['ses', ['s']], ['s', ['']],
 ];
 const GENERO = [['ã', ['ão']], ['ora', ['or']], ['esa', ['ês']], ['ona', ['ão']], ['eia', ['eu']], ['a', ['o', 'e', '']]];
-const GRAU = [['zinho', ['']], ['zinha', ['']], ['inho', ['o', 'e', '']], ['inha', ['a', 'o']], ['íssimo', ['o', 'e']], ['íssima', ['a', 'o']], ['ão', ['o', 'a', '']], ['ona', ['a', 'o']]];
+const GRAU = [['zinho', ['']], ['zinha', ['']], ['zão', ['']], ['inho', ['o', 'e', 'a', '']], ['inha', ['a', 'o', 'e', '']], ['íssimo', ['o', 'e', 'a']], ['íssima', ['a', 'o', 'e']], ['ão', ['o', 'a', '']], ['ona', ['a', 'o']]];
 
 function tenta(w, regras, filtro) {
   for (const [suf, troca] of regras) {
@@ -160,7 +163,7 @@ function tenta(w, regras, filtro) {
   return null;
 }
 
-const res = (lema, e, flexao, extra) => ({ ...(e.n ? { narrativa: e.n } : {}), ...(e.g ? { genero: e.g } : {}), lema, classe: CLASSES[e.c], codigo: e.c, sentido: e.s, rotulo: e.s ? SENTIDOS_PT[e.s] || e.s : null, inferido: !!e.i, mundo: e.m || (e.s && !e.i && SENTIDO_PARA_MUNDO[e.s] ? SENTIDO_PARA_MUNDO[e.s].join('.') : null), flexao, ...(extra || {}) });
+const res = (lema, e, flexao, extra) => ({ ...(e.n ? { narrativa: e.n, ...(e.nf ? { narrativaForte: true } : {}) } : {}), ...(e.g ? { genero: e.g } : {}), lema, classe: CLASSES[e.c], codigo: e.c, sentido: e.s, rotulo: e.s ? SENTIDOS_PT[e.s] || e.s : null, inferido: !!e.i, mundo: e.m || (e.s && !e.i && SENTIDO_PARA_MUNDO[e.s] ? SENTIDO_PARA_MUNDO[e.s].join('.') : null), flexao, ...(extra || {}) });
 
 // terminações de verbo que também são de nome ("luzes", "casa", "porta"): aí o nome ganha
 const AMBIGUAS = new Set(['o', 'a', 'as', 'e', 'es', 'em', 'am', 'os', 'ar', 'er', 'ir', 'ara', 'era', 'ira', 'ada', 'ido', 'ida', 'ado', 'idas', 'ados', 'adas', 'idos', 'eis', 'ais', 'amos', 'emos']);
@@ -467,6 +470,42 @@ function descrever(w, a, todas) {
   return r;
 }
 
+/* ---------- pronome átono colado ao verbo (ênclise e mesóclise) ---------- */
+const CLUS_RE = '(no-l[oa]s?|vo-l[oa]s?|se-(?:me|te|lhes|lhe|nos|vos)|lh[oa]s?|lhes|lhe|m[oa]s?|t[oa]s?|l[oa]s?|n[oa]s?|me|te|se|nos|vos|[oa]s?)';
+const RE_MESO = new RegExp(`^(.+?)-${CLUS_RE}-(ei|ás|á|emos|eis|ão|ia|ias|íamos|íeis|iam)$`);
+const RE_ENCL = new RegExp(`^(.+?)-${CLUS_RE}$`);
+const SEM_ACENTO = { á: 'a', ê: 'e', ô: 'o', â: 'a' };
+const tira = (s) => s.replace(/[áêôâ]$/, (c) => SEM_ACENTO[c]);
+const FUNCAO_PRON = (c) => (/^(lhe|lhes)$/.test(c) ? 'objeto indireto' : /^(l|n)?[oa]s?$/.test(c) ? 'objeto direto' : /^(se|me|te|nos|vos)$/.test(c) ? 'reflexivo ou objeto' : 'objeto direto e indireto juntos');
+function verboDe(base) {
+  const as = analisesDaForma(base).filter((a) => a.e.c === 'V' && (a.flag === null || CONJ.has(a.flag) || a.flag >= '\uE000'));
+  if (!as.length) return null;
+  const a = escolher(base, as);
+  const r = descrever(base, a, as);
+  return r.classe === 'verbo' ? r : null;
+}
+function analisarComPronome(w) {
+  let m = w.match(RE_MESO);
+  if (m) {
+    const [, st, clus, fim] = m;
+    const raiz = /^l[oa]s?$/.test(clus) ? tira(st) + 'r' : st;
+    const r = verboDe(raiz + fim);
+    if (r) return { ...r, flexao: 'conjugado com pronome', traços: { ...(r.traços || {}), pronome: clus, funcaoPronome: FUNCAO_PRON(clus), colocacao: 'mesóclise' } };
+  }
+  m = w.match(RE_ENCL);
+  if (!m) return null;
+  const [, st, clus] = m;
+  let cands = [st];
+  if (/^l[oa]s?$/.test(clus)) cands = [tira(st) + 'r', st + 's', tira(st) + 'z', st.replace(/ô$/, 'ôs'), st.replace(/ô$/, 'ôr'), st + 'r'];
+  else if (/^n[oa]s?$/.test(clus) && /(m|ão|õe)$/.test(st)) cands = [st];
+  else if (clus === 'nos' && /mo$/.test(st)) cands = [st + 's', st];
+  for (const b of cands) {
+    const r = verboDe(b);
+    if (r) return { ...r, flexao: 'conjugado com pronome', traços: { ...(r.traços || {}), pronome: clus, funcaoPronome: FUNCAO_PRON(clus), colocacao: 'ênclise' } };
+  }
+  return null;
+}
+
 /**
  * Analisa uma palavra (com ou sem flexão). Usa as regras de afixo quando carregadas
  * (reconhece mais de 10 milhões de formas) e, sem elas, regras aproximadas.
@@ -482,6 +521,14 @@ export function analisarPalavra(palavra) {
     else {
       const w = chave.toLowerCase();
       let as = analisesDaForma(w);
+      // verbo com pronome colado: a análise com o pronome diz tempo, pessoa e função do pronome
+      if (w.includes('-') && (!as.length || as.every((x) => x.e.c !== 'V' || x.flag === null || !CONJ.has(x.flag)))) {
+        const rp = analisarComPronome(w);
+        if (rp) { CACHE.set(chave, rp); return rp; }
+      } else if (w.includes('-') && as.length) {
+        const rp = analisarComPronome(w);
+        if (rp) { CACHE.set(chave, rp); return rp; }
+      }
       // pronome colado que o dicionário não prevê: "esgueirou-se"
       if (!as.length && w.includes('-')) as = analisesDaForma(w.replace(/-(se|me|te|lhe|lhes|nos|vos|o|a|os|as|lo|la|los|las|no|na)$/, ''));
       if (as.length) {

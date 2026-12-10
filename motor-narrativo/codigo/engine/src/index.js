@@ -120,7 +120,7 @@ export function analisar(texto, opcoes = {}) {
     votarPorEntidades(lex, mundo ? mundo.mencoesPorFrase[i] : []);
     aplicarBiblioteca(funcoes, lex, f, pres[i], limiar, limiares, ligadas);
     falaLivre(funcoes, f, pres[i], narrador, limiar);
-    reforcoPorTerceiroNivel(funcoes, lex, f, limiar, limiares, ligadas);
+    reforcoPorTerceiroNivel(funcoes, lex, f, limiar, limiares, ligadas, mundo ? mundo.mencoesPorFrase[i] : []);
 
     // T16 · contexto: o foco vale até aparecer uma marca de mudança.
     // Uma marca fraca (abaixo do limiar) só define o foco quando ainda não há nenhum.
@@ -550,18 +550,37 @@ const PISTA_SUBTIPO = {
  * percebeu. O estado emocional dito pelo narrador basta para acender Interiorizar (psiconarração).
  */
 const LIGA_ESTADO = u(/\b(estava|estavam|está|estão|ficou|ficaram|ficava|sentia|sentiu|sentiam|parecia|pareciam|andava|tomad[oa]s? de|chei[oa]s? de|de)\s+(\p{L}+\s+)?$/iu);
-function reforcoPorTerceiroNivel(funcoes, lex, f, limiar, limiares, ligadas) {
-  if (!lex.n3 || !lex.n3.length || f.tipo !== 'narracao') return;
+const PERGUNTA_A_SI = u(/\b(perguntou-se|perguntava-se|se perguntou|se perguntava|questionou-se|se questionava|indagou-se|se indagava)\b/i);
+function reforcoPorTerceiroNivel(funcoes, lex, f, limiar, limiares, ligadas, mencoes = []) {
+  if (f.tipo !== 'narracao' || !ligadas.has('interiorizar')) return;
+  const n3 = lex.n3 || [];
   const toks = [...f.texto.matchAll(/[\p{L}]+(?:-[\p{L}]+)*/gu)];
-  const emo = lex.n3.find((x) => x.chave3.startsWith('interiorizar.emocao.') && toks[x.pos] && LIGA_ESTADO.test(f.texto.slice(0, toks[x.pos].index)));
   const it = funcoes.interiorizar;
-  if (emo && ligadas.has('interiorizar') && !it.ativo) {
-    it.score = Math.max(it.score, 0.5);
-    it.ativo = it.score >= (limiares.interiorizar ?? limiar);
-    it.modo = it.modo || 1;
-    it.subtipo = 'emocao';
-    it.pistas = [...(it.pistas || []), `emoção pelo léxico: ${emo.termo}`];
-  }
+  const acende = (sub, termo, pos, score) => {
+    if (!it.ativo) {
+      it.score = Math.max(it.score, score);
+      it.ativo = it.score >= (limiares.interiorizar ?? limiar);
+      it.modo = it.modo || 1;
+      it.subtipo = sub;
+    }
+    it.pistas = [...(it.pistas || []), `interior pelo léxico: ${termo}`];
+    // quem pensa ou sente pode ser qualquer ser: a menção de personagem ou criatura antes da palavra
+    if (!it.quem && pos != null && toks[pos]) {
+      const ini = f.inicio + toks[pos].index;
+      const m = mencoes.find((x) => (x.categoria === 'personagem' || x.categoria === 'criatura') && x.fim <= ini);
+      if (m) it.quem = m.nome;
+    }
+  };
+  // 1. estado emocional ou do corpo dito pelo narrador: "estava apavorada", "sentia fome", "tremia de medo"
+  const estado = n3.find((x) => /^interiorizar\.(emocao|corpo)\./.test(x.chave3) && (x.classe !== 'verbo' || x.participio) && toks[x.pos] && LIGA_ESTADO.test(f.texto.slice(0, toks[x.pos].index)));
+  if (estado) { acende(estado.chave3.split('.')[1], estado.termo, estado.pos, 0.5); return; }
+  // 2. verbo de vida interior conjugado: pensar, deduzir, lembrar, querer, decidir, duvidar, sonhar, pressentir...
+  const ehNome = (x) => toks[x.pos] && mencoes.some((m) => m.categoria === 'personagem' && m.ini <= f.inicio + toks[x.pos].index && m.fim >= f.inicio + toks[x.pos].index + toks[x.pos][0].length);
+  const verbo = n3.find((x) => x.forte && x.chave3.startsWith('interiorizar.') && !x.chave3.startsWith('interiorizar.emocao.') && x.classe === 'verbo' && !x.participio && !ehNome(x));
+  // "você vai entender": o narrador fala com o leitor (enunciar), não é a mente de ninguém
+  if (verbo && !/(^|[^\p{L}])vocês?(?![\p{L}])/iu.test(f.texto.slice(0, toks[verbo.pos] ? toks[verbo.pos].index : 0))) { acende(verbo.chave3.split('.')[1], verbo.termo, verbo.pos, 0.45); return; }
+  // 3. pergunta a si mesmo
+  if (PERGUNTA_A_SI.test(f.texto)) acende('duvida', 'pergunta a si mesmo', 0, 0.5);
 }
 
 function aplicarBiblioteca(funcoes, lex, f, pre, limiar, limiares, ligadas) {

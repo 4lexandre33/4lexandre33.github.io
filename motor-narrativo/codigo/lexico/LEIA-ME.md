@@ -15,6 +15,13 @@ Três arquivos:
 e 11.818 com lugar no catálogo do mundo da história. Com as flexões (plural, feminino, conjugações),
 o motor reconhece perto de 1,9 milhão de formas.
 
+## 54 milhões de palavras
+
+`tools/contar-formas.py` conta as palavras distintas que o motor reconhece: as formas das regras de flexão (10.731.948),
+os verbos com pronome átono colado em ênclise e mesóclise (37 combinações de pronome por forma verbal) e o grau produtivo
+dos nomes (-inho, -zinho, -ão, -ona, -íssimo). Total: **54.225.151**, gravado no cabeçalho de `lexico.txt` (`#formas_total`).
+As formas não ficam guardadas uma a uma: o motor as reconhece desfazendo o pronome e o grau e analisando a base.
+
 ## Fontes
 
 - **Dicionário de Portugal** (pacote npm `dictionary-pt-pt`), de José João de Almeida, Rui Vilela e Alberto Simões,
