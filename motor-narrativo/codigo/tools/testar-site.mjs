@@ -155,6 +155,34 @@ await p5.evaluate(() => { document.getElementById('lexBusca').value = 'apavorada
 console.log('consulta v0.8:', await p5.evaluate(() => document.getElementById('lexRes').textContent.replace(/\s+/g, ' ').slice(0, 300)));
 await p5.evaluate(() => document.querySelector('#lexEstado').scrollIntoView());
 await p5.screenshot({ path: '/tmp/v7.png' });
+
+// p6 · Norma C: as 5 camadas
+await p5.evaluate(() => { const ta = document.getElementById('texto'); ta.value = 'A Cripta das Três Chaves mantinha-se selada sob o altar. João e Maria eram irmãos. Naquela noite, a comporta cedeu e a água inundou o recinto. João correu pelo corredor para alcançar o selo. A trava de ferro impediu que ele erguesse a comporta. Maria descobriu que a urna estava vazia. João escolheu a adaga, deixando a espada sobre o altar. Ele conseguiu estancar o vazamento. Por isso, a basílica foi fechada.'; ta.dispatchEvent(new Event('input')); });
+await new Promise((r) => setTimeout(r, 1500));
+console.log('camadas:', await p5.evaluate(() => document.getElementById('camN').textContent + ' | ' + document.getElementById('camRes').textContent + ' | ' + document.getElementById('camFases').textContent));
+console.log('curva pontos:', await p5.evaluate(() => document.querySelectorAll('#curva circle').length));
+console.log('C1 lista:', await p5.evaluate(() => [...document.querySelectorAll('#camLista .ent b')].map((x) => x.textContent).join(' | ')));
+for (const aba of ['q', 'c2', 'c3', 'c4', 'c5', 'arcos', 'coer']) {
+  await p5.evaluate((a) => document.querySelector(`#camAbas [data-aba="${a}"]`).click(), aba);
+  console.log(`aba ${aba}:`, await p5.evaluate(() => document.getElementById('camLista').textContent.replace(/\s+/g, ' ').slice(0, 220)));
+}
+await p5.evaluate(() => document.querySelector('#camAbas [data-aba="c1"]').click());
+await p5.evaluate(() => document.querySelector('#camLista [data-camf="4"]').click());
+console.log('frase em 5 camadas:', await p5.evaluate(() => document.querySelector('#det .cam').textContent.replace(/\s+/g, ' ')));
+await p5.evaluate(() => { document.getElementById('camPapel').value = 'N5.pista'; document.getElementById('camIns').click(); });
+console.log('modelos:', await p5.evaluate(() => [...document.querySelectorAll('#camOut .modelo')].map((x) => x.textContent).join(' | ')));
+await p5.evaluate(() => document.querySelector('#camOut [data-ins]').click());
+await new Promise((r) => setTimeout(r, 1200));
+console.log('depois de inserir:', await p5.evaluate(() => document.getElementById('texto').value.split('. ').slice(4, 6).join('. ')));
+await p5.evaluate(() => document.querySelector('#camLista [data-camf="8"]')?.click() || window.scrollTo(0, 0));
+await p5.evaluate(() => document.getElementById('camRem').click());
+console.log('impacto:', await p5.evaluate(() => document.getElementById('camOut').textContent.replace(/\s+/g, ' ').slice(0, 300)));
+await p5.evaluate(() => document.querySelector('#camLista [data-camf="7"]').click());
+await p5.evaluate(() => document.getElementById('camTrans')?.click());
+console.log('transformar:', await p5.evaluate(() => [...document.querySelectorAll('#camOut .modelo')].map((x) => x.textContent.replace(/Trocar a fraseInserir depois/, '')).join(' | ').slice(0, 400)));
+await p5.evaluate(() => document.querySelector('#modos [data-m="c1"]').click());
+await p5.evaluate(() => document.getElementById('curva').scrollIntoView());
+await p5.screenshot({ path: '/tmp/v10.png' });
 srv.close();
 console.log('erros:', erros);
 await b.close();

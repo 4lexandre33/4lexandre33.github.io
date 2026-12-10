@@ -226,6 +226,16 @@ pre.json{max-height:240px;overflow:auto;background:var(--panel);border-radius:10
 button.chip[aria-pressed=true]{background:var(--acc);color:var(--bg)}
 .fundo s s{border-radius:2px}
 .troca{font:14px/1.45 Literata,Georgia,serif;background:var(--panel);border-radius:8px;padding:6px 8px;margin-top:4px;display:block}
+.curva{width:100%;height:120px;display:block;margin-top:8px;background:var(--panel);border-radius:10px;cursor:pointer}
+.cam{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 10px;font-size:14px;margin:6px 0}
+.cam b{font:600 12px "Hanken Grotesk",system-ui,sans-serif;color:var(--mute);padding-top:2px}
+.cam .op{display:inline-flex;align-items:center;gap:6px}
+.cam .op i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.manip{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.manip select{max-width:100%}
+.modelo{display:block;width:100%;text-align:left;font:14px/1.45 Literata,Georgia,serif;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin-top:4px;cursor:pointer}
+.modelo small{display:block;font:12px "Hanken Grotesk",system-ui,sans-serif;color:var(--mute)}
+.impacto li{font-size:13px;margin:2px 0}
 </style>
   <aside class="insp" aria-label="Análise">
     <section>
@@ -266,6 +276,14 @@ button.chip[aria-pressed=true]{background:var(--acc);color:var(--bg)}
       <div class="chips" id="evVista"></div>
       <div class="chips" id="evTipos"></div>
       <div class="elenco" id="eventos" style="margin-top:8px"></div>
+    </section>
+    <section>
+      <h2>Camadas da narrativa <small id="camN"></small></h2>
+      <p class="mut" id="camRes"></p>
+      <svg class="curva" id="curva" role="img" aria-label="Curva de tensão da trama"></svg>
+      <p class="mut" id="camFases" style="margin:4px 0 0"></p>
+      <div class="chips" id="camAbas"></div>
+      <div class="elenco" id="camLista" style="margin-top:8px"></div>
     </section>
     <section>
       <h2>Biblioteca de palavras</h2>
@@ -490,6 +508,7 @@ $('regras').addEventListener('change', (e) => {
 
 /* ---------- grifos sob o texto ---------- */
 function fundoDaFrase(f) {
+  if (['c1', 'c2', 'c4', 'c5'].includes(st.modo)) return fundoCamada(f);
   const m = st.modo;
   if (m === 'dominante') return `background:color-mix(in srgb,${cor(f.dominante)} 20%,transparent)`;
   if (m === 'foco') {
@@ -647,7 +666,7 @@ $('compSel').addEventListener('change', (e) => {
 });
 
 /* ---------- modos ---------- */
-const MODOS = [['dominante', 'Dominante'], ['foco', 'Foco'], ['mente', 'Mente'], ['mundo', 'Mundo'], ['eventos', 'Acontecimentos'], ['avisos', 'Avisos'], ...F.map((f) => [f, NOMES[f]])];
+const MODOS = [['dominante', 'Dominante'], ['foco', 'Foco'], ['mente', 'Mente'], ['mundo', 'Mundo'], ['eventos', 'Acontecimentos'], ['c1', 'C1 Dinâmica'], ['c2', 'C2 Papel'], ['c4', 'C4 Situação'], ['c5', 'C5 Discurso'], ['avisos', 'Avisos'], ...F.map((f) => [f, NOMES[f]])];
 function desenharModos() {
   $('modos').innerHTML = MODOS.map(([m, n]) => `<button type="button" class="modo" data-m="${m}" aria-pressed="${st.modo === m}">${F.includes(m) ? `<i style="background:${cor(m)}"></i>` : ''}${n}</button>`).join('');
 }
@@ -729,8 +748,9 @@ function desenharDetalhe() {
       <datalist id="dlp">${[...st.ordem, 'narrador'].map((p) => `<option value="${esc(p)}">`).join('')}</datalist>
       <div class="acoes"><button class="bt forte" type="submit">Salvar correção</button>${f.corrigida ? '<button class="bt" type="button" id="desfaz">Voltar ao que o motor disse</button>' : ''}
       <button class="bt" type="button" id="ant" ${f.indice ? '' : 'disabled'} aria-label="Frase anterior">←</button><button class="bt" type="button" id="prox" ${f.indice < st.r.frases.length - 1 ? '' : 'disabled'} aria-label="Próxima frase">→</button></div>
-    </form>${htmlEventosDaFrase(f)}${htmlAnatomia(f)}${ia}${nav}`;
+    </form>${htmlEventosDaFrase(f)}${htmlCamadasDaFrase(f)}${htmlAnatomia(f)}${ia}${nav}`;
   ligarAnatomia(f);
+  ligarCamadas(f);
   $('cDom').addEventListener('change', () => {
     $('cSub').innerHTML = Object.entries(M.TAXONOMIA[$('cDom').value].subtipos).map(([k, v]) => `<option value="${k}">${esc(v.nome)}</option>`).join('');
   });
@@ -918,6 +938,154 @@ document.addEventListener('click', (e) => {
   st.evSel = ev.id; definirModo('eventos'); selecionar(ev.frase, true);
 });
 
+
+/* ---------- Norma C: as 5 camadas ---------- */
+const COR_D = { D1: 'representar', D2: 'descrever', D3: 'expor', D4: 'interiorizar', D5: 'enunciar', D6: 'avaliar', D7: 'focalizar', D8: 'estruturar' };
+const COR_SIT = { EST: '#868e96', EVE: '#0c8599', ACA: '#1971c2', PRO: '#74b816', REL: '#d6336c' };
+st.camAba = st.camAba || 'c1';
+const opDe = (id) => (id == null || !st.r.camadas ? null : st.r.camadas.c1.operacoes[id]);
+function fundoCamada(f) {
+  const cam = st.r.camadas; if (!cam) return '';
+  const p = cam.porFrase[f.indice]; if (!p) return '';
+  let c = null;
+  if (st.modo === 'c1' || st.modo === 'c2') { const op = opDe(p.c1.principal); c = op ? M.PRIMITIVAS[op.n].cor : null; }
+  if (st.modo === 'c4') { const s0 = p.c4.map((id) => cam.c4.situacoes[id])[0]; c = s0 ? COR_SIT[s0.tipo] : null; }
+  if (st.modo === 'c5') c = cor(COR_D[p.c5.d] || 'representar');
+  return c ? `background:color-mix(in srgb,${c} 24%,transparent);box-shadow:inset 0 -2px 0 ${c}` : '';
+}
+function linhaOp(op, comFrase = true) {
+  const P = M.PRIMITIVAS[op.n];
+  const quem = [op.agente, op.alvo && op.alvo !== op.agente ? '→ ' + op.alvo : ''].filter(Boolean).join(' ');
+  const tags = [op.detalhe ? `<span class="tag">${esc(op.detalhe)}</span>` : '', op.abre != null ? '<span class="tag forte">abre questão</span>' : '', op.fecha != null ? '<span class="tag forte">fecha questão</span>' : '', op.decorreDe != null ? `<span class="tag">decorre da frase ${op.decorreDe + 1}</span>` : '', op.principal ? '' : '<span class="tag">secundária</span>'].join('');
+  return `<button type="button" class="ent" data-camf="${op.frase}"><i style="background:${P.cor}"></i><b>${op.n} ${P.sigla} · ${esc(op.papelNome)}</b><span class="mut" style="grid-column:auto">${comFrase ? 'frase ' + (op.frase + 1) : Math.round(op.score * 100) + '%'}</span><span class="mut">${esc(P.nome)}${quem ? ' · ' + esc(quem) : ''}${op.verbo ? ' · “' + esc(op.verbo) + '”' : ''}${op.meta ? ' · meta: ' + esc(op.meta) : ''}<br>${tags}</span></button>`;
+}
+function linhaSit(s0, comFrase = true) {
+  const T = M.TIPOS_SITUACAO[s0.tipo];
+  const tags = [s0.subtipoNome ? `<span class="tag">${esc(s0.subtipo)} ${esc(s0.subtipoNome)}</span>` : '', s0.virtual ? `<span class="tag">${esc(s0.modo || 'virtual')}</span>` : '', s0.relatado ? '<span class="tag">numa fala</span>' : '', s0.ordem && s0.ordem !== 'agora' ? `<span class="tag">${s0.ordem === 'antes' ? 'antes (analepse)' : 'depois (prolepse)'}</span>` : '', s0.muda ? `<span class="tag forte">σ: ${esc(s0.muda.antes || '?')} → ${esc(s0.muda.depois)}</span>` : ''].join('');
+  return `<button type="button" class="ent" data-camf="${s0.frase}"><i style="background:${COR_SIT[s0.tipo]}"></i><b>${s0.tipo} · ${esc(s0.descricao)}</b><span class="mut" style="grid-column:auto">${comFrase ? 'frase ' + (s0.frase + 1) : ''}</span><span class="mut">${esc(T.nome)}${s0.quando ? ' · ' + esc(s0.quando) : ''}<br>${tags}</span></button>`;
+}
+function desenharCurva() {
+  const cam = st.r.camadas, svg = $('curva');
+  if (!cam) { svg.innerHTML = ''; return; }
+  const t = cam.c1.tensao, n = Math.max(2, t.length), W = 600, H = 120;
+  const x = (i) => 6 + (i / (n - 1)) * (W - 12), y = (v) => H - 10 - v * (H - 22);
+  const linha = t.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('');
+  const pts = cam.c1.operacoes.filter((o) => o.principal).map((o) => `<circle cx="${x(o.frase).toFixed(1)}" cy="${y(t[o.frase]).toFixed(1)}" r="${o.n === 'N2' || o.n === 'N7' ? 4 : 3}" fill="${M.PRIMITIVAS[o.n].cor}"><title>Frase ${o.frase + 1}: ${o.n} ${M.PRIMITIVAS[o.n].sigla} · ${o.papelNome}</title></circle>`).join('');
+  const cl = cam.c1.fases.climax;
+  const sel = st.sel != null ? `<line x1="${x(st.sel)}" x2="${x(st.sel)}" y1="4" y2="${H - 4}" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="3 3"/>` : '';
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML = `${sel}<path d="${linha}" fill="none" stroke="currentColor" stroke-opacity=".7" stroke-width="1.6"/>${pts}${cl != null ? `<text x="${Math.min(W - 40, x(cl) + 4)}" y="12" font-size="11" fill="currentColor" opacity=".7">clímax</text>` : ''}`;
+}
+$('curva').addEventListener('click', (e) => {
+  const cam = st.r && st.r.camadas; if (!cam) return;
+  const r = e.currentTarget.getBoundingClientRect();
+  const i = Math.round(((e.clientX - r.left) / r.width) * (cam.c1.tensao.length - 1));
+  selecionar(Math.max(0, Math.min(cam.c1.tensao.length - 1, i)), true);
+});
+function desenharCamadas() {
+  const cam = st.r.camadas;
+  if (!cam) { $('camLista').innerHTML = ''; return; }
+  const R = cam.resumo;
+  $('camN').textContent = `${R.operacoes} operações`;
+  $('camRes').textContent = `${R.situacoes} situações · ${R.elementos} elementos · ${R.regras} regras · ${R.relacoes} relações · ${R.questoes} questões, ${R.lacunas} sem desfecho · foco ${cam.c5.estabilidade}`;
+  const F0 = cam.c1.fases;
+  $('camFases').textContent = [F0.exposicao ? `exposição até a frase ${F0.exposicao[1] + 1}` : '', F0.complicacao ? `complicação ${F0.complicacao[0] + 1}–${F0.complicacao[1] + 1}` : '', F0.climax != null ? `clímax na frase ${F0.climax + 1}` : '', F0.desfecho ? `desfecho a partir da ${F0.desfecho[0] + 1}` : ''].filter(Boolean).join(' · ');
+  desenharCurva();
+  const abas = [['c1', 'C1 Dinâmica'], ['q', 'Questões'], ['c2', 'C2 Papéis'], ['c3', 'C3 Elementos'], ['c4', 'C4 Situações'], ['c5', 'C5 Discurso'], ['arcos', 'Arcos'], ['coer', `Coerência · ${cam.coerencia.length}`]];
+  $('camAbas').innerHTML = abas.map(([k, n]) => `<button type="button" class="chip" data-aba="${k}" aria-pressed="${st.camAba === k}">${esc(n)}</button>`).join('');
+  let h = '';
+  const a = st.camAba;
+  if (a === 'c1') {
+    h = `<div class="chips">${Object.entries(cam.c1.porPrimitiva).filter(([, v]) => v).map(([n, v]) => `<span class="chip"><i style="background:${M.PRIMITIVAS[n].cor};width:10px;height:10px;border-radius:3px"></i>${n} ${M.PRIMITIVAS[n].nome} · ${v}</span>`).join('')}</div>`;
+    h += cam.c1.operacoes.filter((o) => o.principal).slice(0, 150).map((o) => linhaOp(o)).join('') || '<p class="mut">Nenhuma operação reconhecida ainda.</p>';
+  } else if (a === 'q') {
+    h = cam.c1.questoes.map((q) => `<button type="button" class="ent" data-camf="${q.abre}"><i style="background:${q.desfecho ? '#0c8599' : '#e03131'}"></i><b>${esc(q.pergunta)}</b><span class="mut" style="grid-column:auto">frase ${q.abre + 1}</span><span class="mut">${q.desfecho ? `desfecho: ${esc(q.desfecho)} na frase ${q.fecha + 1}` : 'em aberto'}${q.custos.length ? ` · ${q.custos.length} oposição(ões)` : ''} · ${esc(q.tipo)}</span></button>`).join('') || '<p class="mut">Nenhuma questão aberta: falta uma perturbação ou um objetivo.</p>';
+    if (cam.c1.trajetorias.length) h += `<p class="cenaEv">Trajetórias</p>` + cam.c1.trajetorias.map((t) => `<button type="button" class="ent" data-camf="${t.inicio}"><i style="background:#1971c2"></i><b>${esc(t.agente || '?')} → ${esc(t.meta)}</b><span class="mut" style="grid-column:auto">frase ${t.inicio + 1}</span><span class="mut">${t.desfecho ? esc(t.desfecho) + ' na frase ' + (t.fim + 1) : 'em curso'}${t.oposicoes.length ? ' · oposições nas frases ' + t.oposicoes.map((x) => x + 1).join(', ') : ''}</span></button>`).join('');
+    const K = Object.entries(cam.c1.conhecimento);
+    if (K.length) h += `<p class="cenaEv">Quem sabe o quê (K)</p>` + K.map(([q, l]) => `<p class="mut" style="margin:2px 0"><b>${esc(q)}</b>: ${l.map((x) => `${x.via === 'OFU' ? '✕ ' : ''}${esc(x.info || '?')} (frase ${x.frase + 1})`).join(' · ')}</p>`).join('');
+  } else if (a === 'c2') {
+    const pp = Object.entries(cam.c2.porPapel).sort((x, y) => y[1] - x[1]);
+    h = `<div class="chips">${pp.map(([k, v]) => { const [n, pa] = k.split('.'); return `<span class="chip"><i style="background:${M.PRIMITIVAS[n].cor};width:10px;height:10px;border-radius:3px"></i>${esc(M.nomePapel(n, pa))} · ${v}</span>`; }).join('')}</div>`;
+    if (cam.c2.pagamentos.length) h += `<p class="cenaEv">Promessa e pagamento</p>` + cam.c2.pagamentos.map((p) => `<button type="button" class="ent" data-camf="${p.semente}"><i style="background:${p.pagamento != null ? '#0c8599' : '#f08c00'}"></i><b>${esc(p.papel)}</b><span class="mut" style="grid-column:auto">frase ${p.semente + 1}</span><span class="mut">${p.pagamento != null ? 'paga na frase ' + (p.pagamento + 1) : 'ainda sem pagamento'}</span></button>`).join('');
+    const com = cam.c3.elementos.filter((e) => e.papeis.length);
+    if (com.length) h += `<p class="cenaEv">Papel de cada elemento ao longo do texto</p>` + com.slice(0, 30).map((e) => `<p class="mut" style="margin:2px 0"><b>${esc(e.nome)}</b>: ${e.papeis.map((x) => `${esc(x.nome)} (${x.frase + 1})`).join(' → ')}</p>`).join('');
+  } else if (a === 'c3') {
+    h = `<div class="chips">${Object.entries(cam.c3.porTipo).map(([o, v]) => `<span class="chip">${o} ${esc(M.ONTOLOGIA[o].nome)} · ${v}</span>`).join('')}</div>`;
+    h += cam.c3.elementos.slice(0, 80).map((e) => `<button type="button" class="ent" data-camf="${e.frases[0] ?? 0}"><i style="background:#495057"></i><b>${esc(e.nome)}</b><span class="mut" style="grid-column:auto">${e.o}</span><span class="mut">${esc(e.oNome)} · ${esc(e.familia)} · ${e.mencoes} menção(ões)${e.estados.length ? ' · estados: ' + e.estados.map((x) => esc(x.valor)).join(', ') : ''}${e.relacoes.length ? ' · ' + e.relacoes.map((x) => `${esc(M.ONTOLOGIA[x.codigo].nome.toLowerCase())} com ${esc(x.com || '?')}`).join(', ') : ''}</span></button>`).join('');
+    if (cam.c3.relacoes.length) h += `<p class="cenaEv">Relações (O.R)</p>` + cam.c3.relacoes.slice(0, 40).map((r) => `<p class="mut" style="margin:2px 0">${r.codigo} ${esc(r.nome)}: <b>${esc(r.a || '?')}</b> · ${esc(r.marca)} · <b>${esc(r.b || '')}</b>${r.frase != null ? ` (frase ${r.frase + 1})` : ''}</p>`).join('');
+    if (cam.c3.regras.length) h += `<p class="cenaEv">Regras do mundo (O.G)</p>` + cam.c3.regras.map((r) => `<button type="button" class="ent" data-camf="${r.frase}"><i style="background:#5f3dc4"></i><b>${r.codigo} ${esc(r.nome)}</b><span class="mut" style="grid-column:auto">frase ${r.frase + 1}</span><span class="mut">${esc(r.texto.slice(0, 120))}</span></button>`).join('');
+    if (cam.c3.vetados.length) h += `<p class="mut">Fora da Camada 3: ${cam.c3.vetados.slice(0, 8).map((v) => `${esc(v.nome)} (${esc(v.motivo)})`).join(' · ')}</p>`;
+  } else if (a === 'c4') {
+    h = `<div class="chips">${Object.entries(cam.c4.porTipo).map(([t, v]) => `<span class="chip"><i style="background:${COR_SIT[t]};width:10px;height:10px;border-radius:3px"></i>${esc(M.TIPOS_SITUACAO[t].nome)} · ${v}</span>`).join('')}</div>` + cam.c4.situacoes.slice(0, 150).map((x) => linhaSit(x)).join('');
+  } else if (a === 'c5') {
+    h = `<div class="chips">${Object.entries(cam.c5.porFuncao).sort().map(([d, v]) => `<span class="chip"><i style="background:${cor(COR_D[d])};width:10px;height:10px;border-radius:3px"></i>${d} ${esc(M.DISCURSO[d].nome)} · ${v}</span>`).join('')}</div>`;
+    h += `<p class="mut">Foco ${esc(cam.c5.estabilidade)}${cam.c5.focalizadores.length ? ': ' + cam.c5.focalizadores.map(esc).join(', ') : ''}.</p>`;
+    h += Object.entries(M.DISCURSO).map(([d, x]) => `<p class="mut" style="margin:4px 0"><b>${d} ${esc(x.nome)}</b> (${x.tipo}) · ${esc(x.pergunta)}</p>`).join('');
+  } else if (a === 'arcos') {
+    const ar = Object.entries(cam.c1.arcosResumo);
+    h = ar.length ? ar.map(([q, s0]) => `<p style="margin:4px 0"><b>${esc(q)}</b> <span class="mut">${esc(s0)}</span></p>`).join('') : '<p class="mut">Nenhum arco ainda.</p>';
+    h += `<p class="cenaEv">Parágrafos</p>` + cam.paragrafos.slice(0, 60).map((p) => `<button type="button" class="ent" data-camf="${p.frases[0]}"><i style="background:${p.operacao ? M.PRIMITIVAS[p.operacao].cor : 'var(--line)'}"></i><b>§ ${p.paragrafo + 1}${p.operacao ? ' · ' + M.PRIMITIVAS[p.operacao].nome : ''}</b><span class="mut" style="grid-column:auto">tensão ${Math.round(p.tensao * 100)}%</span><span class="mut">${p.elementos.map(esc).join(', ')}${p.continuidade != null ? ` · continuidade com o anterior ${Math.round(p.continuidade * 100)}%` : ''}</span></button>`).join('');
+  } else if (a === 'coer') {
+    h = cam.coerencia.map((c) => `<button type="button" class="ent" data-camf="${c.frase}"><i style="background:${c.gravidade === 'erro' ? 'var(--alerta)' : c.gravidade === 'aviso' ? '#f08c00' : '#868e96'}"></i><b>${esc(c.tipo)}</b><span class="mut" style="grid-column:auto">frase ${c.frase + 1}</span><span class="mut">${esc(c.mensagem)}</span></button>`).join('') || '<p class="mut">Nada incoerente encontrado.</p>';
+  }
+  $('camLista').innerHTML = h;
+}
+$('camAbas').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-aba]'); if (!b) return;
+  st.camAba = b.dataset.aba; desenharCamadas();
+  const m = { c1: 'c1', q: 'c1', c2: 'c2', c3: 'mundo', c4: 'c4', c5: 'c5', arcos: 'c1', coer: 'c1' }[st.camAba];
+  if (m) definirModo(m);
+});
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-camf]'); if (!b) return;
+  selecionar(Number(b.dataset.camf), true);
+});
+function htmlCamadasDaFrase(f) {
+  const cam = st.r.camadas; if (!cam) return '';
+  const p = cam.porFrase[f.indice]; if (!p) return '';
+  const c5 = p.c5;
+  const d5 = [c5.subNome ? `${c5.sub} ${c5.subNome}` : c5.d + ' ' + c5.nome, c5.modo ? 'modo ' + c5.modo : '', c5.enunciador ? 'quem fala: ' + c5.enunciador : '', c5.controle ? `${c5.controle} por trás` : '', 'tempo ' + c5.tempo.ordem + ', ' + c5.tempo.ritmo, c5.distancia, c5.foco.quem ? `foco ${c5.foco.grau} em ${c5.foco.quem}` : `foco ${c5.foco.grau}`, c5.informacional || '', c5.discursiva || ''].filter(Boolean).map(esc).join(' · ');
+  const sits = p.c4.map((id) => cam.c4.situacoes[id]);
+  const els = p.c3.map((id) => cam.c3.elementos.find((e) => e.id === id)).filter(Boolean);
+  const ops = [opDe(p.c1.principal), ...p.c1.secundarias.map(opDe)].filter(Boolean);
+  const papeis = M.listaDePapeis();
+  const fam = [...new Set(papeis.map((x) => x.n))];
+  const sel = `<select id="camPapel" aria-label="Papel para inserir">${fam.map((n) => `<optgroup label="${n} ${esc(M.FAMILIAS[n].nome)}">${papeis.filter((x) => x.n === n).map((x) => `<option value="${x.chave}">${esc(x.nome)}</option>`).join('')}</optgroup>`).join('')}</select>`;
+  const sitT = sits.find((x) => x.lema && x.tipo !== 'EST' && x.tipo !== 'REL');
+  return `<div class="evfr"><h3>As 5 camadas desta frase</h3>
+    <div class="cam"><b>C5</b><span>${d5}</span>
+    <b>C4</b><span>${sits.length ? sits.map((x) => `<span class="op"><i style="background:${COR_SIT[x.tipo]}"></i>${x.tipo} ${esc(x.descricao)}${x.muda ? ` (${esc(x.muda.antes || '?')} → ${esc(x.muda.depois)})` : ''}</span>`).join('<br>') : '<span class="mut">nenhuma situação nova</span>'}</span>
+    <b>C3</b><span>${els.length ? els.map((e) => `${esc(e.nome)} <span class="mut">${e.o}</span>`).join(', ') : '<span class="mut">—</span>'}</span>
+    <b>C2</b><span>${ops.length ? ops.map((o) => `${esc(o.papelNome)}${o.portador ? ` <span class="mut">(${esc(o.portador)})</span>` : ''}`).join(' · ') : '<span class="mut">—</span>'}</span>
+    <b>C1</b><span>${ops.length ? ops.map((o) => `<span class="op" title="${esc(o.pistas.join(' · '))}"><i style="background:${M.PRIMITIVAS[o.n].cor}"></i>${o.n} ${esc(M.PRIMITIVAS[o.n].nome)} ${Math.round(o.score * 100)}%</span>`).join(' ') : '<span class="mut">∅ nenhuma operação</span>'} <span class="mut">· tensão ${Math.round(p.tensao * 100)}%</span></span></div>
+    <div class="manip">${sel}<button class="bt" type="button" id="camIns">Inserir depois desta frase</button><button class="bt perigo" type="button" id="camRem">Remover esta frase</button>${sitT ? '<button class="bt" type="button" id="camTrans">Reescrever a situação</button>' : ''}</div>
+    <div id="camOut"></div></div>`;
+}
+function ligarCamadas(f) {
+  if (!$('camIns')) return;
+  const out = $('camOut');
+  $('camIns').addEventListener('click', () => {
+    const s0 = M.sugerirInsercao(st.r, f.indice, $('camPapel').value);
+    out.innerHTML = `<p class="mut" style="margin:6px 0 0">${esc(s0.primitiva)} › ${esc(s0.papel)}. Clique para inserir e depois reescreva do seu jeito:</p>` + s0.frases.map((x) => `<button type="button" class="modelo" data-ins="${esc(x)}">${esc(x)}</button>`).join('');
+  });
+  $('camRem').addEventListener('click', () => {
+    const imp = M.impactoDeRemover(st.r, f.indice);
+    out.innerHTML = `<p class="mut" style="margin:6px 0 2px">Se esta frase sair:</p><ul class="impacto">${imp.map((x) => `<li><b>${esc(x.gravidade)}</b> · ${esc(x.texto)}</li>`).join('')}</ul><button class="bt perigo" type="button" id="camRemOk">Remover mesmo assim</button>`;
+    $('camRemOk').addEventListener('click', () => { st.sel = null; trocarTexto(M.removerFrase(st.texto, st.r, f.indice), 'Frase removida'); });
+  });
+  $('camTrans')?.addEventListener('click', () => {
+    const cam = st.r.camadas;
+    const sit = cam.porFrase[f.indice].c4.map((id) => cam.c4.situacoes[id]).find((x) => x.lema && x.tipo !== 'EST' && x.tipo !== 'REL');
+    const vs = M.transformarSituacao(sit);
+    out.innerHTML = `<p class="mut" style="margin:6px 0 0">A mesma situação (C4) em outras funções do discurso (C5). Trocar a frase ou inserir depois:</p>` + vs.map((v) => `<div class="modelo"><small>${esc(v.d)} · ${esc(v.nome)}</small>${esc(v.texto)}<div class="manip"><button class="bt" type="button" data-troca="${esc(v.texto)}">Trocar a frase</button><button class="bt" type="button" data-ins="${esc(v.texto)}">Inserir depois</button></div></div>`).join('');
+  });
+  out.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-ins]'); const t = e.target.closest('[data-troca]');
+    if (a) trocarTexto(M.inserirDepois(st.texto, st.r, f.indice, a.dataset.ins), 'Frase inserida');
+    if (t) trocarTexto(st.texto.slice(0, f.inicio) + t.dataset.troca + st.texto.slice(f.fim), 'Frase reescrita');
+  });
+}
+
 function htmlAnatomia(f) {
   const nomes = new Map((st.r.elenco || []).flatMap((p) => [[p.nome.toLowerCase(), p.nome], ...p.apelidos.map((a) => [a.toLowerCase(), p.nome])]));
   const toks = M.anatomia(f.texto, nomes);
@@ -1026,7 +1194,7 @@ Responda só com JSON: [{"texto": "...", "funcao": "nome da função e subtipo e
 
 function selecionar(i, rolar) {
   st.sel = i;
-  desenharFundo(); partituras(); desenharDetalhe();
+  desenharFundo(); partituras(); desenharDetalhe(); if (st.r.camadas) desenharCurva();
   if (rolar) {
     const f = st.r.frases[i];
     $('texto').setSelectionRange(f.inicio, f.inicio);
@@ -1221,7 +1389,7 @@ function carregarNaTela() {
   desenharCapitulos();
 }
 function redesenhar() {
-  ajustarAltura(); desenharFundo(); partituras(); desenharResumo(); desenharAvisos(); desenharSugestoes(); desenharElenco(); desenharMundo(); desenharEventos(); desenharDetalhe(); desenharComparacao();
+  ajustarAltura(); desenharFundo(); partituras(); desenharResumo(); desenharAvisos(); desenharSugestoes(); desenharElenco(); desenharMundo(); desenharEventos(); desenharCamadas(); desenharDetalhe(); desenharComparacao();
   $('json').textContent = JSON.stringify(anotacao(), null, 1).slice(0, 20000);
 }
 let tSalvar = null;

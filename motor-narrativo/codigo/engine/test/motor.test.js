@@ -463,3 +463,89 @@ describe('v0.9 · interior de qualquer ser e 54 milhões de formas', async () =>
     L.descarregarLexico();
   });
 });
+
+describe('v1.0 · Norma C: as 5 camadas', async () => {
+  const C = await import('../src/camadas.js');
+  const historia = 'A Cripta das Três Chaves mantinha-se selada sob o altar. João e Maria eram irmãos. Naquela noite, a comporta cedeu e a água inundou o recinto. João correu pelo corredor para alcançar o selo. A trava de ferro impediu que ele erguesse a comporta. Maria descobriu que a urna estava vazia. João escolheu a adaga, deixando a espada sobre o altar. Ele conseguiu estancar o vazamento. Por isso, a basílica foi fechada.';
+  const r = analisar(historia);
+  const c = r.camadas;
+  const op = (i) => { const p = c.porFrase[i].c1.principal; return p == null ? null : c.c1.operacoes[p]; };
+
+  it('C1: a sequência EST → EST → PER → DIR → OPO → REV → SEL → RES → CON', () => {
+    expect([...Array(9)].map((_, i) => op(i)?.n)).toEqual(['N1', 'N1', 'N2', 'N3', 'N4', 'N5', 'N6', 'N7', 'N8']);
+  });
+  it('C2: papel pelo contexto (o primeiro PER é gatilho; obstáculo; escolha; sucesso)', () => {
+    expect(op(2).papel).toBe('gatilho');
+    expect(op(4).papel).toBe('obstaculo');
+    expect(op(6).papel).toBe('escolha');
+    expect(op(7).papel).toBe('sucesso');
+  });
+  it('C1: questões abertas e fechadas, trajetória com oposição e desfecho', () => {
+    const tr = c.c1.trajetorias[0];
+    expect(tr.agente).toBe('João');
+    expect(tr.oposicoes).toContain(4);
+    expect(tr.desfecho).toBe('alcançada');
+    expect(c.c1.lacunas.length).toBe(0);
+    expect(c.c1.tensao[6]).toBeGreaterThan(c.c1.tensao[8]);
+  });
+  it('C3: tipos ontológicos e relação de parentesco', () => {
+    const tipo = (n) => c.c3.elementos.find((e) => e.nome === n)?.o;
+    expect(tipo('João')).toBe('O.E1');
+    expect(tipo('água')).toBe('O.E3');
+    expect(tipo('adaga')).toBe('O.E2');
+    expect(c.c3.relacoes.some((x) => x.codigo === 'O.R3')).toBe(true);
+  });
+  it('C4: estado, evento, ação e passiva com σ1 → σ2', () => {
+    const tipos = c.c4.situacoes.map((s) => s.tipo);
+    expect(tipos).toContain('EST');
+    expect(tipos).toContain('EVE');
+    expect(tipos).toContain('ACA');
+    expect(c.c4.situacoes.find((s) => s.frase === 8).muda.depois).toBe('fechada');
+  });
+  it('C5: códigos D, ato de fala e enunciador', () => {
+    const r2 = analisar('Gojo entrou na sala.\n\n— Onde está a chave? — perguntou Gojo.\n\n— Fiquem aqui — ordenou Gojo.');
+    const d = r2.camadas.porFrase.map((p) => p.c5.sub);
+    expect(d[0]).toBe('D1.2');
+    expect(d).toContain('D5.2');
+    expect(d).toContain('D5.3');
+    expect(r2.camadas.porFrase.find((p) => p.c5.sub === 'D5.2').c5.enunciador).toBe('Gojo');
+  });
+  it('gabarito Norma C: 100% nos exemplos canônicos e ≥ 90% no teste cego', async () => {
+    const fs = await import('node:fs');
+    for (const [arq, min] of [['norma-c.json', 1], ['teste-cego.json', 0.9]]) {
+      const g = JSON.parse(fs.readFileSync(new URL(`../../corpus/camadas/${arq}`, import.meta.url), 'utf8'));
+      let ok = 0, tot = 0;
+      for (const it of g.itens.filter((x) => x.n)) {
+        const rr = analisar(it.texto);
+        const p = rr.camadas.porFrase[0].c1.principal;
+        tot++; if ([].concat(it.n).includes(p == null ? null : rr.camadas.c1.operacoes[p].n)) ok++;
+      }
+      expect(ok / tot).toBeGreaterThanOrEqual(min);
+    }
+  });
+  it('manipular: inserir papel, impacto de remover e transformar a situação', () => {
+    const s = C.sugerirInsercao(r, 3, 'N4.obstaculo');
+    expect(s.frases.length).toBeGreaterThan(0);
+    expect(s.frases.join(' ')).toMatch(/João/);
+    const imp = C.impactoDeRemover(r, 7);
+    expect(imp.some((x) => x.gravidade === 'alto')).toBe(true);
+    const novo = C.removerFrase(historia, r, 7);
+    expect(novo).not.toMatch(/estancar/);
+    const r3 = analisar(novo);
+    expect(r3.camadas.c1.lacunas.length).toBeGreaterThan(0);
+    const sit = c.c4.situacoes.find((x) => x.tipo === 'ACA' && x.lema === 'escolher');
+    const vs = C.transformarSituacao(sit);
+    expect(vs.find((v) => v.d === 'D5.4').texto).toMatch(/^— Vou escolher/);
+    expect(vs.find((v) => v.d === 'D1.2').texto).toMatch(/João escolheu/);
+  });
+  it('coerência: personagem morto que volta a agir', () => {
+    const r4 = analisar('Kenji morreu na ponte. Na manhã seguinte, Kenji abriu a janela e sorriu.');
+    expect(r4.camadas.coerencia.some((x) => x.tipo === 'morto que age')).toBe(true);
+  });
+  it('11 famílias e todos os papéis com frase-modelo', () => {
+    expect(Object.keys(C.FAMILIAS).length).toBe(11);
+    const papeis = C.listaDePapeis();
+    expect(papeis.length).toBe(C.TOTAL_PAPEIS);
+    for (const p of papeis) expect(C.MODELOS_PAPEL[p.chave], p.chave).toBeTruthy();
+  });
+});

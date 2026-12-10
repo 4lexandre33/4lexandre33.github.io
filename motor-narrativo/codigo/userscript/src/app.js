@@ -494,6 +494,18 @@ export function criarApp(win = window) {
     }));
 
     // formulário de correção
+    function camadasDaFrase(res, k) {
+      const cam = res.camadas; const p = cam && cam.porFrase[k];
+      if (!p) return null;
+      const ops = [p.c1.principal, ...p.c1.secundarias].filter((x) => x != null).map((id) => cam.c1.operacoes[id]);
+      const sits = p.c4.map((id) => cam.c4.situacoes[id]);
+      const linha = (rot, txt) => h('tr', {}, h('td', {}, rot), h('td', {}, txt));
+      return h('table', { style: { marginTop: '6px' } },
+        linha('C5', `${p.c5.sub || p.c5.d}${p.c5.subNome ? ' ' + p.c5.subNome : ''} · ${p.c5.tempo.ritmo}`),
+        linha('C4', sits.length ? sits.map((x) => `${x.tipo} ${x.descricao}`).join(' · ') : '—'),
+        linha('C2', ops.length ? ops.map((o) => o.papelNome).join(' · ') : '—'),
+        linha('C1', ops.length ? ops.map((o) => `${o.n} ${o.nome}`).join(' · ') + ` · tensão ${Math.round(p.tensao * 100)}%` : '∅'));
+    }
     const sel = h('select', {}, FUNCOES.map((n) => h('option', { value: n, selected: n === f.dominante }, CORES[n].nome)));
     const caixas = FUNCOES.map((n) => {
       const cb = h('input', { type: 'checkbox', checked: f.funcoes[n].ativo });
@@ -519,6 +531,7 @@ export function criarApp(win = window) {
       h('div', { class: 'detalhe' },
         h('p', { class: 'texto' }, f.texto),
         tabela,
+        camadasDaFrase(r, i),
         h('div', { class: 'correcao' },
           h('div', { class: 'linha' }, 'Dominante:', sel),
           h('div', { class: 'grade' }, caixas.map(([, , l]) => l)),

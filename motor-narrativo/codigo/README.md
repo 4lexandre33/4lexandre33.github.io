@@ -168,3 +168,23 @@ site/              o site "Mesa do narrador" (npm run build:site gera site/index
 - **T24 · Spirit Fanfics:** os seletores do capítulo são prováveis, não confirmados; se não achar o texto, a heurística entra, e dá para informar o seletor certo em ⚙.
 - **T31–T33:** rodar nas 20 fics, corrigir no painel, exportar para `corpus/gabarito/` e rodar `npm run avaliar`. O relatório diz se vale seguir para o webapp.
 - **Revisão com IA (T19):** desligada por padrão. Envia só as frases incertas à API da Anthropic, com a sua chave. Use em textos seus ou com permissão.
+
+## v1.0 · Norma C: as 5 camadas da narrativa
+
+O motor agora reconhece, liga e deixa manipular as 5 camadas (`engine/src/camadas.js`, tabelas em `camadas-dados.js`):
+
+| Camada | Pergunta | O que o motor marca |
+|---|---|---|
+| C1 Dinâmica | Que transformação abstrata acontece? | N1–N11 (EST, PER, DIR, OPO, REV, SEL, RES, CON, OFU, BIF, DIS), escolhidas por um Viterbi de sequência sobre um léxico de 407 verbos de operação e sinais de contexto (conectores, aspecto, negação, tentativa, propósito) |
+| C2 Função | Que papel dramático cumpre? | 11 famílias e 75 papéis (gatilho, intrusão, obstáculo, pista, escolha, sucesso, punição…), com o papel ajustado pelo contexto (1ª perturbação = gatilho; depois, escalação) |
+| C3 Elementos | Quem ou o que participa de W? | O.E1–E7, O.S1–S4, O.R1–R10, O.G1–G7 e as 10 famílias de cobertura; veto de vazamento (acontecimentos e tempo ficam fora) |
+| C4 Situação | O que de fato acontece ou é verdade? | EST, EVE, ACA, PRO, REL, com âncoras (quem, onde, quando), σ1 → σ2 e os 4 testes |
+| C5 Discurso | Como chega ao leitor? | D1–D8 com subtipos (D3.4a–d, D4.1–D4.10, D5.1–D5.7 atos de fala, D6.1–D6.6), modo e enunciador da fala, foco (grau e estabilidade), tempo, ritmo e distância |
+
+Também calcula as questões abertas e fechadas (Q), as trajetórias (T), quem sabe o quê (K), a curva de tensão com exposição, complicação, clímax e desfecho, os arcos de cada personagem, pistas e promessas com pagamento, o grafo da história (frase ↔ situação ↔ elemento ↔ papel ↔ operação) e avisos de coerência (lacuna, morto que age, resolução sem questão, pista sem pagamento…).
+
+Manipular: `sugerirInsercao(r, i, 'N4.obstaculo')`, `inserirDepois`, `removerFrase`, `impactoDeRemover(r, i)` e `transformarSituacao(sit)` (a mesma situação em D1, D4, D5, D3, D8).
+
+Mudança em relação às funções do motor: na Norma C, **Enunciar (D5) é o ato de fala**. A voz do narrador que o motor chamava de enunciar (intrusão, metanarrativa) aparece na camada 5 como **D6.5 Comentar**. As 8 funções do motor continuam com os mesmos nomes e o mesmo gabarito.
+
+Validação (`node tools/avaliar-camadas.mjs [arquivo] --erros`): 93/93 nos exemplos canônicos da Norma C (`corpus/camadas/norma-c.json`); no teste cego (`corpus/camadas/teste-cego.json`, frases novas) 87% na primeira passada e 98% depois dos ajustes gerais.

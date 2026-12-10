@@ -1,0 +1,167 @@
+{
+ "fonte": "Teste cego das camadas (frases novas, não usadas no ajuste)",
+ "itens": [
+  {
+   "texto": "Na vila de Konoha, os ninjas viviam em paz havia décadas.",
+   "n": "N1",
+   "c4": "EST"
+  },
+  {
+   "texto": "Gojo era o feiticeiro mais forte do mundo.",
+   "n": "N1"
+  },
+  {
+   "texto": "De repente, a barreira explodiu e uma maldição invadiu o colégio.",
+   "n": "N2"
+  },
+  {
+   "texto": "Sukuna ameaçou destruir a cidade inteira.",
+   "n": "N2",
+   "papel": "ameaca"
+  },
+  {
+   "texto": "Itadori traiu a confiança do mestre.",
+   "n": "N2",
+   "papel": "ruptura"
+  },
+  {
+   "texto": "Megumi correu até o portão para avisar os outros.",
+   "n": "N3"
+  },
+  {
+   "texto": "Nobara procurou o boneco em todos os quartos do dormitório.",
+   "n": "N3",
+   "papel": "busca"
+  },
+  {
+   "texto": "O monstro fugiu para a floresta.",
+   "n": "N3",
+   "papel": "fuga"
+  },
+  {
+   "texto": "Mas a porta estava trancada e ninguém conseguia abri-la.",
+   "n": "N4"
+  },
+  {
+   "texto": "Os guardas cercaram Naruto no telhado.",
+   "n": "N4",
+   "papel": "cerco"
+  },
+  {
+   "texto": "Kakashi reconheceu o símbolo do clã na máscara.",
+   "n": "N5"
+  },
+  {
+   "texto": "Sakura confessou que tinha escondido o pergaminho.",
+   "n": "N5",
+   "papel": "segredo"
+  },
+  {
+   "texto": "Hinata decidiu ficar na aldeia.",
+   "n": "N6"
+  },
+  {
+   "texto": "Entre a espada e o escudo, Luffy preferiu o escudo.",
+   "n": "N6"
+  },
+  {
+   "texto": "Finalmente, Naruto derrotou Pain.",
+   "n": "N7",
+   "papel": "sucesso"
+  },
+  {
+   "texto": "A missão fracassou e todos voltaram feridos.",
+   "n": "N7"
+  },
+  {
+   "texto": "Zoro salvou a menina no último segundo.",
+   "n": "N7",
+   "papel": "resgate"
+  },
+  {
+   "texto": "Por causa disso, o conselho baniu Orochimaru da vila.",
+   "n": "N8",
+   "papel": "punicao"
+  },
+  {
+   "texto": "Desde então, ninguém mais entrou na floresta.",
+   "n": "N8"
+  },
+  {
+   "texto": "Gojo fingiu não ouvir a pergunta.",
+   "n": "N9",
+   "papel": "disfarce"
+  },
+  {
+   "texto": "Com o tempo, Sasuke esqueceu o rosto da mãe.",
+   "n": [
+    "N9",
+    "N11"
+   ]
+  },
+  {
+   "texto": "O caminho se dividiu em duas trilhas estreitas.",
+   "n": "N10"
+  },
+  {
+   "texto": "Aos poucos, a raiva de Vegeta foi se dissolvendo.",
+   "n": "N11"
+  },
+  {
+   "texto": "A neve caía lentamente sobre o vale.",
+   "c4": "PRO"
+  },
+  {
+   "texto": "O raio atingiu a torre ao anoitecer.",
+   "c4": "EVE"
+  },
+  {
+   "texto": "Goku arremessou a pedra no lago.",
+   "c4": "ACA"
+  },
+  {
+   "texto": "Kenji estava exausto.",
+   "o": [
+    "O.S1"
+   ]
+  },
+  {
+   "texto": "Mikasa e Eren eram irmãos adotivos.",
+   "o": [
+    "O.R3"
+   ]
+  },
+  {
+   "texto": "Ninguém podia entrar no templo depois do pôr do sol.",
+   "o": [
+    "O.G3"
+   ]
+  },
+  {
+   "texto": "Levi jurou proteger a humanidade.",
+   "o": [
+    "O.G6"
+   ]
+  },
+  {
+   "texto": "— Você vai pagar por isso! — gritou Bakugo.",
+   "d": "D5"
+  },
+  {
+   "texto": "— Quem fez isso? — perguntou Deku.",
+   "sub": "D5.2"
+  },
+  {
+   "texto": "— Fiquem aqui — ordenou o capitão.",
+   "sub": "D5.3"
+  },
+  {
+   "texto": "— Prometo que volto — disse Naruto.",
+   "sub": "D5.4"
+  },
+  {
+   "texto": "Tanjiro pensou na irmã.",
+   "d": "D4"
+  }
+ ]
+}
