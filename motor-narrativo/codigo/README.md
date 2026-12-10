@@ -45,6 +45,16 @@ r.estatisticas.mudancasDeFoco
 `dist/motor-narrativo.iife.js` expõe o mesmo como `window.MotorNarrativo` (serve para `@require` ou para o webapp).
 Cada função é um detector registrado (`criarRegistro().registrar(nome, fn)`), então dá para trocar um sem mexer nos outros.
 
+## Novidades da v0.8 · Português de Portugal, gênero e subtipos dos subtipos
+
+- **10.774.724 palavras distintas**: ao VERO juntou-se o dicionário de Portugal da Universidade do Minho (16.744 verbetes novos, grafias de antes do Acordo de 1990 como "facto" e "abjecção", 1.290 regras de flexão a mais). 337.028 verbetes no total.
+- **Gênero** de 17.490 substantivos: a troca de palavra acerta o artigo ("a espada" → "o florete").
+- **Terceiro nível da taxonomia** (`engine/src/taxonomia3.js`): 70 subtipos de subtipos, como Interiorizar › Emoção › Medo, Focalizar › Percepção › Audição, Representar › Movimento › Queda, Representar › Fala relatada › Sussurro, Descrever › Sensorial › Cheiro, Avaliar › Juízo › Belo. 1.942 verbetes ligados pelos hiperônimos do WordNet e por sementes em português, valendo para todas as flexões.
+- Cada função ativa traz `subsubtipo`; cada frase, a lista `narrativa`; cada cena, um **perfil** (emoções, sentidos, ação, juízo e atmosfera: tensa, violenta, melancólica, afetuosa, calma, sombria).
+- **Algoritmo:** um estado emocional dito pelo narrador ("estava apavorada", "tremia de medo") acende Interiorizar pelo léxico, mesmo sem a palavra na biblioteca curada. O acerto do gabarito ficou igual (91% e 93%).
+- **Sugestões novas:** cena em que tudo entra pelos olhos (com exemplos de som, cheiro, textura e temperatura); qualquer emoção nomeada vira gestos daquela emoção; quatro frases seguidas do mesmo tamanho pedem variação de ritmo.
+- No site: palavras da frase com o subtipo do subtipo; detalhe da frase com o terceiro nível; consulta com o caminho na taxonomia e as outras palavras do grupo; cena com a atmosfera.
+
 ## Novidades da v0.7 · 10 milhões de formas e relações de sentido
 
 - **10.497.781 palavras distintas** reconhecidas: as regras de flexão do VERO (`lexico/afixos.txt`) aplicadas aos 324.670 verbetes. Cada forma volta com a forma de dicionário, a classe e os traços (tempo e pessoa do verbo, número, gênero, grau, prefixo). Numa amostra de 20 mil formas sorteadas, o motor reconheceu 99,99%.
@@ -108,7 +118,7 @@ Editor com grifos sob o texto, partitura, avisos ao vivo (foco trocando no meio 
 
 ```
 npm install
-npm test                 # 68 testes (motor + userscript com jsdom)
+npm test                 # 72 testes (motor + userscript com jsdom)
 npm run build:site       # gera site/index.html com o motor embutido
 npm run testar:site      # teste de ponta a ponta no Chrome (precisa de puppeteer-core)
 npm run build            # gera dist/

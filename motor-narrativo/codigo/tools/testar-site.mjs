@@ -145,6 +145,14 @@ console.log('sugestões:', await p5.evaluate(() => [...document.querySelectorAll
 await p5.evaluate(() => document.querySelector('#sugs [data-op]').click());
 await new Promise((r) => setTimeout(r, 1200));
 console.log('texto depois de trocar:', await p5.evaluate(() => document.getElementById('texto').value));
+await p5.evaluate(() => { const ta = document.getElementById('texto'); ta.value = 'Lia subiu a escada escura. Ela viu a porta vermelha e olhou para a luz que brilhava na janela. Ela estava apavorada. O corredor parecia sombrio e a parede tinha manchas escuras. Lia avistou uma sombra no canto. A espada estava no chão. Ela pegou a espada. A espada pesava.'; ta.dispatchEvent(new Event('input')); });
+await new Promise((r) => setTimeout(r, 2000));
+console.log('sugestões v0.8:', await p5.evaluate(() => [...document.querySelectorAll('#sugs li b')].map((x) => x.textContent).join(' | ')));
+const iRep = await p5.evaluate(() => [...document.querySelectorAll('#sugs li')].findIndex((li) => li.textContent.includes('3 frases seguidas')));
+if (iRep >= 0) { await p5.evaluate((k) => document.querySelectorAll('#sugs li')[k].querySelector('[data-op]').click(), iRep); await new Promise((r) => setTimeout(r, 1200)); }
+console.log('troca com concordância:', await p5.evaluate(() => document.getElementById('texto').value.split('.').slice(-3).join('.')));
+await p5.evaluate(() => { document.getElementById('lexBusca').value = 'apavorada'; document.getElementById('lexForm').requestSubmit(); });
+console.log('consulta v0.8:', await p5.evaluate(() => document.getElementById('lexRes').textContent.replace(/\s+/g, ' ').slice(0, 300)));
 await p5.evaluate(() => document.querySelector('#lexEstado').scrollIntoView());
 await p5.screenshot({ path: '/tmp/v7.png' });
 srv.close();

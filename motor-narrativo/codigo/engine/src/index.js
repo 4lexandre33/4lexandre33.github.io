@@ -17,8 +17,9 @@ import { CATEGORIAS } from './catalogo.js';
 import { TAXONOMIA, BIBLIOTECA } from './biblioteca.js';
 import { u } from './re.js';
 import { sugerir, especificos, sinonimosFlexionados } from './sugestoes.js';
+import { TAXONOMIA3, nome3, GESTOS_POR_EMOCAO, ATMOSFERAS } from './taxonomia3.js';
 import { extrairEventos, TIPOS_EVENTO, descreverEvento } from './eventos.js';
-import { carregarLexico, lexicoCarregado, analisarPalavra, tamanhoDoLexico, estatisticasLexico, SENTIDOS_PT, carregarAfixos, afixosCarregados, carregarRelacoes, relacoesCarregadas, estatisticasRelacoes, relacoesDe, flexionarComo, gerarFormas, conjugar, tempoEPessoa, NOMES_REL, analisesDaForma, TEMPOS } from './lexico-grande.js';
+import { carregarLexico, lexicoCarregado, analisarPalavra, tamanhoDoLexico, estatisticasLexico, SENTIDOS_PT, carregarAfixos, afixosCarregados, carregarRelacoes, relacoesCarregadas, estatisticasRelacoes, relacoesDe, flexionarComo, gerarFormas, conjugar, tempoEPessoa, NOMES_REL, analisesDaForma, TEMPOS, palavrasDe, generoDe, trocarComConcordancia } from './lexico-grande.js';
 import { criarRegistro } from './registro.js';
 import { DETECTORES } from './detectores/index.js';
 
@@ -119,6 +120,7 @@ export function analisar(texto, opcoes = {}) {
     votarPorEntidades(lex, mundo ? mundo.mencoesPorFrase[i] : []);
     aplicarBiblioteca(funcoes, lex, f, pres[i], limiar, limiares, ligadas);
     falaLivre(funcoes, f, pres[i], narrador, limiar);
+    reforcoPorTerceiroNivel(funcoes, lex, f, limiar, limiares, ligadas);
 
     // T16 · contexto: o foco vale até aparecer uma marca de mudança.
     // Uma marca fraca (abaixo do limiar) só define o foco quando ainda não há nenhum.
@@ -151,6 +153,15 @@ export function analisar(texto, opcoes = {}) {
     const confianca = Math.max(0, ordenadas[0][1] - ordenadas[1][1]);
 
     for (const n of FUNCOES) if (!funcoes[n].ativo) funcoes[n].subtipo = null;
+    // terceiro nível: o sub-subtipo mais votado pelas palavras da frase dentro do subtipo escolhido
+    for (const n of FUNCOES) {
+      const fn = funcoes[n];
+      if (!fn.ativo || !fn.subtipo || !lex.n3) continue;
+      const cont = {};
+      for (const x of lex.n3) if (x.chave3.startsWith(`${n}.${fn.subtipo}.`)) cont[x.chave3] = (cont[x.chave3] || 0) + 1;
+      const melhor = Object.entries(cont).sort((a, b) => b[1] - a[1])[0];
+      if (melhor) fn.subsubtipo = melhor[0].split('.')[2];
+    }
     const frase = {
       indice: i,
       texto: f.texto,
@@ -161,6 +172,7 @@ export function analisar(texto, opcoes = {}) {
       ...(f.italicos ? { italicos: f.italicos } : {}),
       funcoes,
       termos: lex.achados.filter((a) => !a.entidade).slice(0, 12).map((a) => ({ chave: a.chave, termo: a.termo })),
+      ...(lex.n3 && lex.n3.length ? { narrativa: [...new Set(lex.n3.map((x) => x.chave3))] } : {}),
       entidades: mundo ? mundo.mencoesPorFrase[i].map((m) => ({ nome: m.nome, categoria: m.categoria, subtipo: m.subtipo, ini: m.ini, fim: m.fim })) : [],
       dominante,
       confianca: Math.round(confianca * 100) / 100,
@@ -468,7 +480,7 @@ export function calibrarLimiares(pares, base = LIMIAR_PADRAO) {
 
 /* ---------------- Subtipos ---------------- */
 
-export { TAXONOMIA, BIBLIOTECA, casar, tamanhoDaBiblioteca, identificarPersonagens, sugerir, alternativas, anatomia, MAPA_SEMANTICO, CATEGORIAS, reconhecerMundo, extrairEventos, TIPOS_EVENTO, descreverEvento, carregarLexico, lexicoCarregado, analisarPalavra, tamanhoDoLexico, estatisticasLexico, SENTIDOS_PT, carregarAfixos, afixosCarregados, carregarRelacoes, relacoesCarregadas, estatisticasRelacoes, relacoesDe, flexionarComo, gerarFormas, conjugar, tempoEPessoa, NOMES_REL, analisesDaForma, TEMPOS, especificos, sinonimosFlexionados };
+export { TAXONOMIA, BIBLIOTECA, casar, tamanhoDaBiblioteca, identificarPersonagens, sugerir, alternativas, anatomia, MAPA_SEMANTICO, CATEGORIAS, reconhecerMundo, extrairEventos, TIPOS_EVENTO, descreverEvento, carregarLexico, lexicoCarregado, analisarPalavra, tamanhoDoLexico, estatisticasLexico, SENTIDOS_PT, carregarAfixos, afixosCarregados, carregarRelacoes, relacoesCarregadas, estatisticasRelacoes, relacoesDe, flexionarComo, gerarFormas, conjugar, tempoEPessoa, NOMES_REL, analisesDaForma, TEMPOS, especificos, sinonimosFlexionados, TAXONOMIA3, nome3, GESTOS_POR_EMOCAO, ATMOSFERAS, palavrasDe, generoDe, trocarComConcordancia };
 
 /** As entidades da frase votam no subtipo: lugar → topografia, objeto → objeto, corpo → aparência, tempo → cronografia. */
 const VOTO_ENTIDADE = {
@@ -531,6 +543,26 @@ const PISTA_SUBTIPO = {
   focalizar: [['cabeçalho', 'cabecalho'], ['percepção', 'percepcao'], ['explícita', 'explicito'], ['abre a cena', 'percepcao']],
   representar: [['fala', 'fala_direta'], ['ação', 'acao']],
 };
+
+/**
+ * O léxico grande sabe que "apavorada", "furioso", "angústia" são emoções e que "ouviu", "cheirou" são percepções.
+ * Quando a frase diz o estado de alguém ("estava apavorada", "ficou furioso", "com medo") ou o que alguém
+ * percebeu. O estado emocional dito pelo narrador basta para acender Interiorizar (psiconarração).
+ */
+const LIGA_ESTADO = u(/\b(estava|estavam|está|estão|ficou|ficaram|ficava|sentia|sentiu|sentiam|parecia|pareciam|andava|tomad[oa]s? de|chei[oa]s? de|de)\s+(\p{L}+\s+)?$/iu);
+function reforcoPorTerceiroNivel(funcoes, lex, f, limiar, limiares, ligadas) {
+  if (!lex.n3 || !lex.n3.length || f.tipo !== 'narracao') return;
+  const toks = [...f.texto.matchAll(/[\p{L}]+(?:-[\p{L}]+)*/gu)];
+  const emo = lex.n3.find((x) => x.chave3.startsWith('interiorizar.emocao.') && toks[x.pos] && LIGA_ESTADO.test(f.texto.slice(0, toks[x.pos].index)));
+  const it = funcoes.interiorizar;
+  if (emo && ligadas.has('interiorizar') && !it.ativo) {
+    it.score = Math.max(it.score, 0.5);
+    it.ativo = it.score >= (limiares.interiorizar ?? limiar);
+    it.modo = it.modo || 1;
+    it.subtipo = 'emocao';
+    it.pistas = [...(it.pistas || []), `emoção pelo léxico: ${emo.termo}`];
+  }
+}
 
 function aplicarBiblioteca(funcoes, lex, f, pre, limiar, limiares, ligadas) {
   const porFuncao = {};
@@ -625,7 +657,19 @@ function cenas(frases) {
     else if (focos.size >= 2) regime = 'interna variável';
     else if (!mentes.size && !marcas) regime = 'externa';
     else regime = 'interna fixa';
-    out.push({ inicio: fr[0].indice, fim: fr[fr.length - 1].indice, regime, focalizadores: [...focos], mentes: [...mentes] });
+    // campo semântico da cena: a soma dos sub-subtipos das palavras dá emoções, sentidos e atmosfera
+    const cont = {};
+    for (const f of fr) for (const c of f.narrativa || []) cont[c] = (cont[c] || 0) + 1;
+    const top = (prefixo) => Object.entries(cont).filter(([k]) => k.startsWith(prefixo)).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ chave: k, nome: nome3(k), vezes: v }));
+    const pontos = ATMOSFERAS.map((a) => ({ nome: a.nome, p: a.sinais.reduce((s, x) => s + Object.entries(cont).filter(([k]) => k.endsWith('.' + x)).reduce((t, [, v]) => t + v, 0), 0) })).sort((a, b) => b.p - a.p);
+    const perfil = {
+      emocoes: top('interiorizar.emocao.').slice(0, 4),
+      sentidos: [...top('focalizar.percepcao.'), ...top('descrever.sensorial.')].slice(0, 5),
+      acao: [...top('representar.movimento.'), ...top('representar.acao.'), ...top('representar.gesto.')].slice(0, 4),
+      juizo: top('avaliar.juizo.'),
+      atmosfera: pontos[0] && pontos[0].p >= 2 ? pontos[0].nome : null,
+    };
+    out.push({ inicio: fr[0].indice, fim: fr[fr.length - 1].indice, regime, focalizadores: [...focos], mentes: [...mentes], perfil });
   };
   frases.forEach((f, i) => { if (f.tipo === 'quebra') { fechar(i); ini = i + 1; } });
   fechar(frases.length);

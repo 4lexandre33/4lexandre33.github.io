@@ -708,7 +708,7 @@ function desenharDetalhe() {
     if (n === 'interiorizar' && fn.modo) extra = `${fn.quem || '?'}, modo ${fn.modo}`;
     const tr = (n === 'focalizar' || n === 'interiorizar') && f.transicoes[n] !== 'mantem' ? (f.transicoes[n] === 'muda' ? 'troca aqui' : 'volta aqui') : '';
     const pist = [extra, tr, (fn.pistas || []).join(', ')].filter(Boolean).join(' · ');
-    const subN = fn.ativo && fn.subtipo ? SUB(n, fn.subtipo) : '';
+    const subN = fn.ativo && fn.subtipo ? SUB(n, fn.subtipo) + (fn.subsubtipo ? ' › ' + M.nome3(`${n}.${fn.subtipo}.${fn.subsubtipo}`) : '') : '';
     const pist2 = [subN ? 'subtipo: ' + subN : '', pist].filter(Boolean).join(' · ');
     return `<div class="linhaf ${fn.ativo ? 'on' : ''}"><span class="n">${NOMES[n]}</span><span class="tr"><i style="width:${Math.round(fn.score * 100)}%;background:${fn.ativo ? cor(n) : 'var(--mute)'}"></i></span><span class="v">${Math.round(fn.score * 100)}%</span>${pist2 ? `<span class="pistas">${esc(pist2)}</span>` : ''}</div>`;
   }).join('');
@@ -795,7 +795,15 @@ $('sugs').addEventListener('click', (e) => {
   const ap = e.target.closest('[data-aplicar]');
   if (ap) { const s = ss[Number(ap.dataset.aplicar)]; if (s && s.troca) substituirFrase(s.iTroca ?? s.i, s.troca.de, s.troca.para); return; }
   const op = e.target.closest('[data-op]');
-  if (op) { const [k, j] = op.dataset.op.split('|').map(Number); const s = ss[k]; if (s && s.palavra) { const o = s.opcoes[j]; substituirFrase(s.iTroca ?? s.i, s.palavra, /^[A-ZÀ-Ý]/.test(s.palavra) ? o.charAt(0).toUpperCase() + o.slice(1) : o); } return; }
+  if (op) {
+    const [k, j] = op.dataset.op.split('|').map(Number); const s = ss[k];
+    if (s && s.palavra) {
+      const o = s.opcoes[j]; const fi = s.iTroca ?? s.i; const fr = st.r.frases[fi];
+      const novo = !/\s/.test(s.palavra) && fr ? M.trocarComConcordancia(fr.texto, s.palavra, o) : null;
+      if (novo) substituirFrase(fi, fr.texto, novo); else substituirFrase(fi, s.palavra, /^[A-ZÀ-Ý]/.test(s.palavra) ? o.charAt(0).toUpperCase() + o.slice(1) : o);
+    }
+    return;
+  }
   const b = e.target.closest('button[data-s]'); if (b) selecionar(ss[Number(b.dataset.s)].i, true);
 });
 function desenharElenco() {
@@ -878,7 +886,10 @@ function desenharEventos() {
   } else if (st.evVista === 'cenas') {
     h = ev.cenas.map((c) => {
       const lista = c.nucleos.map((id) => ev.eventos[id]).filter(passa);
-      const cab = `Cena ${c.cena + 1} · frases ${c.primeira + 1}–${c.ultima + 1}${c.lugar ? ' · lugar: ' + c.lugar : ''}${c.quando ? ' · ' + c.quando : ''}${c.agentes.length ? ' · quem age: ' + c.agentes.join(', ') : ''}`;
+      const cena = (st.r.cenas || []).find((x) => x.inicio <= c.primeira && x.fim >= c.primeira);
+      const pf = cena && cena.perfil;
+      const campo = pf ? [pf.atmosfera ? 'atmosfera ' + pf.atmosfera : '', pf.emocoes.length ? 'emoções: ' + pf.emocoes.map((x) => x.nome.toLowerCase()).join(', ') : '', pf.sentidos.length ? 'sentidos: ' + pf.sentidos.map((x) => x.nome.toLowerCase()).join(', ') : ''].filter(Boolean).join(' · ') : '';
+      const cab = `Cena ${c.cena + 1} · frases ${c.primeira + 1}–${c.ultima + 1}${c.lugar ? ' · lugar: ' + c.lugar : ''}${c.quando ? ' · ' + c.quando : ''}${c.agentes.length ? ' · quem age: ' + c.agentes.join(', ') : ''}${campo ? ' · ' + campo : ''}`;
       return `<p class="cenaEv">${esc(cab)}</p>` + (lista.length ? lista.map((e) => linhaEvento(e)).join('') : '<p class="mut">Nada muda nesta cena.</p>');
     }).join('');
   } else {
@@ -911,7 +922,8 @@ function htmlAnatomia(f) {
   const nomes = new Map((st.r.elenco || []).flatMap((p) => [[p.nome.toLowerCase(), p.nome], ...p.apelidos.map((a) => [a.toLowerCase(), p.nome])]));
   const toks = M.anatomia(f.texto, nomes);
   const semNome = (x) => (x && x.includes('.') ? ((M.CATEGORIAS[x.split('.')[0]] || {}).subtipos || {})[x.split('.')[1]]?.nome || x : x);
-  const chips = toks.map((x) => `<span style="--c:${COR_CLASSE[x.classe] || 'transparent'}" title="${esc(x.classe)}${x.sem ? ': ' + esc(semNome(x.sem)) : ''}${x.lema ? ' · de ' + esc(x.lema) : ''}">${esc(x.t)}<small>${SIGLA[x.classe] || ''}${x.sem && x.classe !== 'pronome' ? ' · ' + esc(semNome(x.sem)) : ''}</small></span>`).join('');
+  const caminho = (n3) => { const [fn, sb] = n3.split('.'); return `${NOMES[fn]} › ${SUB(fn, sb)} › ${M.nome3(n3)}`; };
+  const chips = toks.map((x) => `<span style="--c:${COR_CLASSE[x.classe] || 'transparent'}" title="${esc(x.classe)}${x.sem ? ': ' + esc(semNome(x.sem)) : ''}${x.lema ? ' · de ' + esc(x.lema) : ''}${x.tracos ? ' · ' + esc(Object.values(x.tracos).join(', ')) : ''}${x.narr ? ' · ' + esc(caminho(x.narr)) : ''}">${esc(x.t)}<small>${SIGLA[x.classe] || ''}${x.narr ? ' · ' + esc(M.nome3(x.narr).toLowerCase()) : x.sem && x.classe !== 'pronome' ? ' · ' + esc(semNome(x.sem)) : ''}</small></span>`).join('');
   const trocas = (f.termos || []).filter((x) => x.chave && M.BIBLIOTECA[x.chave]).slice(0, 3).map((x) => {
     const alt = M.alternativas(x.chave, x.termo, 5);
     return alt.length ? `<div class="mut">“${esc(x.termo)}” (${esc(SUB(x.chave.split('.')[0], x.chave.split('.')[1]).toLowerCase())}) → ${alt.map(esc).join(', ')}</div>` : '';
@@ -936,7 +948,7 @@ function ligarAnatomia(f) {
   det.addEventListener('click', (e) => {
     const ch = e.target.closest('[data-ens]'); if (ch) { $('termoNovo').value = ch.dataset.ens; return; }
     const sn = e.target.closest('[data-sin]');
-    if (sn) { const [de, para] = sn.dataset.sin.split('|'); substituirFrase(f.indice, de, /^[A-ZÀ-Ý]/.test(de) ? para.charAt(0).toUpperCase() + para.slice(1) : para); return; }
+    if (sn) { const [de, para] = sn.dataset.sin.split('|'); const novo = M.trocarComConcordancia ? M.trocarComConcordancia(f.texto, de, para) : null; if (novo) substituirFrase(f.indice, f.texto, novo); else substituirFrase(f.indice, de, /^[A-ZÀ-Ý]/.test(de) ? para.charAt(0).toUpperCase() + para.slice(1) : para); return; }
     const rm = e.target.closest('[data-rm]');
     if (rm) { e.preventDefault(); const [c, t] = rm.dataset.rm.split('|'); st.termos = st.termos.filter((x) => !(x.chave === c && x.termo === t)); gravarLS('mesa-narrador:termos', st.termos); mudou(true); }
   });
@@ -1311,7 +1323,7 @@ async function carregarBibliotecaGrande() {
   if (af) { M.carregarAfixos(af); if (worker) worker.postMessage({ afixos: af }); }
   let rs = null;
   if (rel) { rs = M.carregarRelacoes(rel); if (worker) worker.postMessage({ relacoes: rel }); }
-  $('lexEstado').innerHTML = `<b>${n(af ? e.formasGeradas : M.tamanhoDoLexico().formasEstimadas)} palavras distintas</b> reconhecidas${af ? ' (todas as formas que as regras de flexão do dicionário geram)' : ' (estimativa)'}, a partir de ${n(e.verbetes)} verbetes: ${n(e.porClasse.V)} verbos, ${n(e.porClasse.N)} substantivos, ${n(e.porClasse.A)} adjetivos, ${n(e.porClasse.J)} substantivos ou adjetivos, ${n(e.porClasse.R)} advérbios e ${n(e.porClasse.P)} nomes próprios. ${n(e.comSentido)} com categoria de sentido, ${n(e.comLugarNoMundo)} com lugar no catálogo do mundo${rs ? `, ${n(rs.palavras)} com relações (sinônimos, antônimos, mais gerais, mais específicos, partes, grupos, causas)` : ''}.`;
+  $('lexEstado').innerHTML = `<b>${n(af ? e.formasGeradas : M.tamanhoDoLexico().formasEstimadas)} palavras distintas</b> reconhecidas${af ? ' (todas as formas que as regras de flexão do dicionário geram)' : ' (estimativa)'}, a partir de ${n(e.verbetes)} verbetes: ${n(e.porClasse.V)} verbos, ${n(e.porClasse.N)} substantivos, ${n(e.porClasse.A)} adjetivos, ${n(e.porClasse.J)} substantivos ou adjetivos, ${n(e.porClasse.R)} advérbios e ${n(e.porClasse.P)} nomes próprios. ${n(e.comSentido)} com categoria de sentido, ${n(e.comLugarNoMundo)} com lugar no catálogo do mundo, ${n(e.comSubSubtipo)} ligados a um subtipo de subtipo das funções do narrador (vale para todas as flexões deles), ${n(e.comGenero)} substantivos com gênero${rs ? `, ${n(rs.palavras)} com relações (sinônimos, antônimos, mais gerais, mais específicos, partes, grupos, causas)` : ''}.`;
   mudou(false, false);
 }
 const FLEXAO = { lema: 'forma de dicionário', infinitivo: 'infinitivo', conjugado: 'conjugado', plural: 'plural', feminino: 'feminino', flexionado: 'flexionado', grau: 'diminutivo, aumentativo ou superlativo', nome: 'nome próprio', derivado: 'derivado' };
@@ -1323,13 +1335,16 @@ $('lexForm').addEventListener('submit', (e) => {
   const a = M.analisarPalavra(w);
   if (!a) { $('lexRes').innerHTML = `<p class="mut">"${esc(w)}" não está na biblioteca. Você pode ensinar o termo em "Palavras da frase".</p>`; return; }
   const mundo = a.mundo ? (() => { const [c, sb] = a.mundo.split('.'); const C = M.CATEGORIAS[c]; return C ? `${C.nome}: ${(C.subtipos[sb] || {}).nome || sb}` : a.mundo; })() : '';
-  const fn = { 'verb.perception': 'Focalizar (percepção)', 'verb.cognition': 'Interiorizar (pensamento)', 'verb.emotion': 'Interiorizar (emoção)', 'verb.motion': 'Representar (movimento)', 'verb.contact': 'Representar (ação)', 'verb.competition': 'Representar (ação)', 'verb.body': 'Representar (gesto)', 'verb.communication': 'Representar (fala)', 'noun.feeling': 'Interiorizar (emoção)', 'adj.all': 'Descrever ou Avaliar' }[a.sentido] || '';
+  const fnN3 = a.narrativa ? (() => { const [f1, sb] = a.narrativa.split('.'); return `${NOMES[f1]} › ${SUB(f1, sb)} › ${M.nome3(a.narrativa)}`; })() : '';
+  const fn = fnN3 || { 'verb.perception': 'Focalizar (percepção)', 'verb.cognition': 'Interiorizar (pensamento)', 'verb.emotion': 'Interiorizar (emoção)', 'verb.motion': 'Representar (movimento)', 'verb.contact': 'Representar (ação)', 'verb.competition': 'Representar (ação)', 'verb.body': 'Representar (gesto)', 'verb.communication': 'Representar (fala)', 'noun.feeling': 'Interiorizar (emoção)', 'adj.all': 'Descrever ou Avaliar' }[a.sentido] || '';
   const tr = a.traços ? Object.entries(a.traços).map(([k, v]) => `${k}: ${v}`).join(', ') : '';
-  const linhas = [['Palavra', w], ['Forma de dicionário', a.lema], ['Classe', a.classe], ['Flexão', FLEXAO[a.flexao] || a.flexao], ['Traços', tr], ['Sentido', a.rotulo ? a.rotulo + (a.inferido ? ' (pela terminação)' : '') : ''], ['No mundo da história', mundo], ['Função do narrador', fn], ['Também pode ser', (a.outras || []).join(', ')]].filter((x) => x[1]);
+  const linhas = [['Palavra', w], ['Forma de dicionário', a.lema], ['Classe', a.classe], ['Flexão', FLEXAO[a.flexao] || a.flexao], ['Traços', tr], ['Sentido', a.rotulo ? a.rotulo + (a.inferido ? ' (pela terminação)' : '') : ''], ['No mundo da história', mundo], ['Função do narrador', fn], ['Também pode ser', (a.outras || []).join(', ')], ['Gênero', a.genero === 'f' ? 'feminino' : a.genero === 'm' ? 'masculino' : '']].filter((x) => x[1]);
   const rel = M.relacoesCarregadas() ? M.relacoesDe(a.lema) : null;
   const relHtml = rel ? Object.entries(M.NOMES_REL).filter(([k]) => k !== 'X' && rel[k] && rel[k].length).map(([k, nome]) => `<p class="mut" style="margin:6px 0 0"><b>${esc(nome)}:</b> ${rel[k].map((x) => `<a href="#" data-cons="${esc(x)}">${esc(x)}</a>`).join(', ')}</p>`).join('') : '';
   const ehVerbo = a.classe === 'verbo';
-  $('lexRes').innerHTML = `<div class="ent" style="cursor:default">${linhas.map(([k, v]) => `<span class="mut" style="grid-column:auto">${esc(k)}</span><b style="grid-column:2/4">${esc(v)}</b>`).join('')}</div>${relHtml}
+  const grupo = a.narrativa ? M.palavrasDe(a.narrativa, 24).filter((x) => x !== a.lema) : [];
+  const grupoHtml = grupo.length ? `<p class="mut" style="margin:6px 0 0"><b>Outras palavras de ${esc(M.nome3(a.narrativa).toLowerCase())}:</b> ${grupo.map((x) => `<a href="#" data-cons="${esc(x)}">${esc(x)}</a>`).join(', ')}</p>` : '';
+  $('lexRes').innerHTML = `<div class="ent" style="cursor:default">${linhas.map(([k, v]) => `<span class="mut" style="grid-column:auto">${esc(k)}</span><b style="grid-column:2/4">${esc(v)}</b>`).join('')}</div>${grupoHtml}${relHtml}
     ${M.afixosCarregados() ? `<details style="margin-top:8px"><summary>${ehVerbo ? 'Conjugação' : 'Formas da palavra'}</summary>${ehVerbo ? tabelaConjugacao(a.lema) : `<p class="mut">${M.gerarFormas(a.lema, 120).map(esc).join(', ')}</p>`}</details>` : ''}`;
 });
 function tabelaConjugacao(lema) {

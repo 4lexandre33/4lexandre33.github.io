@@ -20,14 +20,17 @@ var MotorNarrativo = (() => {
   // engine/src/index.js
   var index_exports = {};
   __export(index_exports, {
+    ATMOSFERAS: () => ATMOSFERAS,
     BIBLIOTECA: () => BIBLIOTECA,
     CATEGORIAS: () => CATEGORIAS,
     DETECTORES: () => DETECTORES,
     FUNCOES: () => FUNCOES,
+    GESTOS_POR_EMOCAO: () => GESTOS_POR_EMOCAO,
     MAPA_SEMANTICO: () => MAPA_SEMANTICO,
     NOMES_REL: () => NOMES_REL,
     SENTIDOS_PT: () => SENTIDOS_PT,
     TAXONOMIA: () => TAXONOMIA,
+    TAXONOMIA3: () => TAXONOMIA3,
     TEMPOS: () => TEMPOS,
     TIPOS_EVENTO: () => TIPOS_EVENTO,
     VERSAO: () => VERSAO,
@@ -52,9 +55,12 @@ var MotorNarrativo = (() => {
     estatisticasRelacoes: () => estatisticasRelacoes,
     extrairEventos: () => extrairEventos,
     flexionarComo: () => flexionarComo,
+    generoDe: () => generoDe,
     gerarFormas: () => gerarFormas,
     identificarPersonagens: () => identificarPersonagens,
     lexicoCarregado: () => lexicoCarregado,
+    nome3: () => nome3,
+    palavrasDe: () => palavrasDe,
     paraGabarito: () => paraGabarito,
     pontuar: () => pontuar,
     promptParaIA: () => promptParaIA,
@@ -70,6 +76,7 @@ var MotorNarrativo = (() => {
     tamanhoDaBiblioteca: () => tamanhoDaBiblioteca,
     tamanhoDoLexico: () => tamanhoDoLexico,
     tempoEPessoa: () => tempoEPessoa,
+    trocarComConcordancia: () => trocarComConcordancia,
     valorDe: () => valorDe
   });
 
@@ -84,7 +91,7 @@ var MotorNarrativo = (() => {
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "0.7.0";
+  var VERSAO = "0.8.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -880,6 +887,8 @@ var MotorNarrativo = (() => {
   var CLASSES = { V: "verbo", N: "substantivo", A: "adjetivo", J: "substantivo/adjetivo", R: "advérbio", P: "nome próprio" };
   var LEX = null;
   var SENTIDOS = [];
+  var NARR = [];
+  var POR_N3 = null;
   var MUNDOS = [];
   var STATS = null;
   var IRREG = null;
@@ -979,6 +988,7 @@ var MotorNarrativo = (() => {
     let inferidos = 0;
     let comMundo = 0;
     let versao = 1;
+    let comN3 = 0;
     let formasGeradas = 0;
     const linhas = String(texto).split("\n");
     for (const l of linhas) {
@@ -986,6 +996,7 @@ var MotorNarrativo = (() => {
       if (l[0] === "#") {
         if (l.startsWith("#sentidos ")) SENTIDOS = l.slice(10).split(" ").map((s2) => s2.trim());
         if (l.startsWith("#mundo ")) MUNDOS = l.slice(7).split(" ").map((s2) => s2.trim());
+        if (l.startsWith("#narrativa ")) NARR = l.slice(11).split(" ").map((s2) => s2.trim());
         if (l.startsWith("#lexico-motor-narrativo ")) versao = parseInt(l.split(" ")[1], 10) || 1;
         if (l.startsWith("#formas ")) formasGeradas = parseInt(l.slice(8), 10) || 0;
         continue;
@@ -1003,6 +1014,8 @@ var MotorNarrativo = (() => {
       let s = null;
       let mu = null;
       let fl = "";
+      let gen = "";
+      let n3 = null;
       if (tab >= 0) {
         const campos = l.slice(tab + 1).split("	");
         if (versao >= 2) fl = campos.shift() || "";
@@ -1011,6 +1024,11 @@ var MotorNarrativo = (() => {
           comSentido++;
         }
         if (campos[1]) mu = MUNDOS[parseInt(campos[1], 16)] || null;
+        if (campos[2]) gen = campos[2];
+        if (campos[3]) {
+          n3 = NARR[parseInt(campos[3], 16)] || null;
+          if (n3) comN3++;
+        }
       }
       const inf = s && s.endsWith("~");
       if (inf) {
@@ -1018,7 +1036,7 @@ var MotorNarrativo = (() => {
         inferidos++;
       }
       const chave = classe === "P" ? w : w.toLowerCase();
-      const ent = { c: classe, s, i: inf || void 0, f: fl || void 0, m: mu || void 0 };
+      const ent = { c: classe, s, i: inf || void 0, f: fl || void 0, m: mu || void 0, g: gen || void 0, n: n3 || void 0 };
       const ja = lex.get(chave);
       if (!ja || classe === "V") lex.set(chave, ent);
       else if (fl && ja.f !== fl) ja.f = (ja.f || "") + fl;
@@ -1026,7 +1044,8 @@ var MotorNarrativo = (() => {
       porClasse[classe] = (porClasse[classe] || 0) + 1;
     }
     LEX = lex;
-    STATS = { verbetes: lex.size, porClasse, comSentido, sentidoPorDerivacao: inferidos, comLugarNoMundo: comMundo, formasGeradas };
+    STATS = { verbetes: lex.size, porClasse, comSentido, sentidoPorDerivacao: inferidos, comLugarNoMundo: comMundo, formasGeradas, comSubSubtipo: comN3, comGenero: [...lex.values()].filter((e) => e.g).length };
+    POR_N3 = null;
     CACHE.clear();
     return STATS;
   }
@@ -1078,7 +1097,7 @@ var MotorNarrativo = (() => {
     }
     return null;
   }
-  var res = (lema, e, flexao, extra) => ({ lema, classe: CLASSES[e.c], codigo: e.c, sentido: e.s, rotulo: e.s ? SENTIDOS_PT[e.s] || e.s : null, inferido: !!e.i, mundo: e.m || (e.s && !e.i && SENTIDO_PARA_MUNDO[e.s] ? SENTIDO_PARA_MUNDO[e.s].join(".") : null), flexao, ...extra || {} });
+  var res = (lema, e, flexao, extra) => ({ ...e.n ? { narrativa: e.n } : {}, ...e.g ? { genero: e.g } : {}, lema, classe: CLASSES[e.c], codigo: e.c, sentido: e.s, rotulo: e.s ? SENTIDOS_PT[e.s] || e.s : null, inferido: !!e.i, mundo: e.m || (e.s && !e.i && SENTIDO_PARA_MUNDO[e.s] ? SENTIDO_PARA_MUNDO[e.s].join(".") : null), flexao, ...extra || {} });
   var AMBIGUAS = /* @__PURE__ */ new Set(["o", "a", "as", "e", "es", "em", "am", "os", "ar", "er", "ir", "ara", "era", "ira", "ada", "ido", "ida", "ado", "idas", "ados", "adas", "idos", "eis", "ais", "amos", "emos"]);
   function analisarHeuristico(palavra) {
     if (!LEX || !palavra) return null;
@@ -1110,7 +1129,7 @@ var MotorNarrativo = (() => {
       const e = LEX.get(cand);
       if (e && e.c === "V") {
         if (AMBIGUAS.has(suf)) {
-          const n = tenta(w, NOME, naoV) || tenta(w, GENERO, naoV);
+          const n = tenta(w, NOME, naoV) || tenta(w, GENERO, naoV) || (w.endsWith("s") ? tenta(w.slice(0, -1), GENERO, naoV) : null);
           if (n) return res(n.lema, n.e, "plural", { tambemVerbo: cand });
         }
         return res(cand, e, "conjugado");
@@ -1372,7 +1391,7 @@ var MotorNarrativo = (() => {
   }
   function descrever(w, a, todas) {
     const info = a.flag ? FLAG[a.flag] : null;
-    const ehConj = a.flag && CONJ.has(a.flag);
+    const ehConj = a.flag && (CONJ.has(a.flag) || a.flag >= "" && a.e.c === "V");
     let classe = CLASSES[a.e.c];
     if (info && info[2]) classe = info[2];
     if (ehConj || a.flag && FLAG[a.flag] && FLAG[a.flag][1] === "verbo com pronome") classe = "verbo";
@@ -1428,6 +1447,10 @@ var MotorNarrativo = (() => {
       }
     }
     if (!r) r = analisarHeuristico(chave);
+    else if (r.classe === "verbo" && r.traços && /2ª/.test(r.traços.pessoa || "")) {
+      const h = analisarHeuristico(chave);
+      if (h && h.classe !== "verbo") r = h;
+    }
     if (CACHE.size > 5e4) CACHE.clear();
     CACHE.set(chave, r);
     return r;
@@ -1487,6 +1510,48 @@ var MotorNarrativo = (() => {
     if (a.traços && a.traços.genero === "feminino" && /o$/.test(w)) w = w.replace(/o$/, "a");
     if (a.traços && a.traços.numero === "plural") w = pluralizar(w);
     return w;
+  }
+  function palavrasDe(chave3, n = 12) {
+    if (!LEX) return [];
+    if (!POR_N3) {
+      POR_N3 = /* @__PURE__ */ new Map();
+      for (const [w, e] of LEX) if (e.n && !e.i && /^[a-zà-ÿ]+$/.test(w)) {
+        if (!POR_N3.has(e.n)) POR_N3.set(e.n, []);
+        POR_N3.get(e.n).push(w);
+      }
+    }
+    const l = POR_N3.get(chave3) || [];
+    const out = [];
+    const passo = Math.max(1, Math.floor(l.length / n));
+    for (let k = 0; k < l.length && out.length < n; k += passo) out.push(l[k]);
+    return out;
+  }
+  var PAR_GENERO = { o: "a", os: "as", um: "uma", uns: "umas", do: "da", dos: "das", no: "na", nos: "nas", pelo: "pela", pelos: "pelas", ao: "à", aos: "às", este: "esta", estes: "estas", esse: "essa", esses: "essas", aquele: "aquela", aqueles: "aquelas", seu: "sua", seus: "suas", meu: "minha", meus: "minhas", teu: "tua", teus: "tuas", nosso: "nossa", nossos: "nossas", dele: "dele", num: "numa", dum: "duma" };
+  var GENERO_INV = Object.fromEntries(Object.entries(PAR_GENERO).flatMap(([m, f]) => [[m, f], [f, m]]));
+  function generoDe(palavra) {
+    const a = analisarPalavra(palavra);
+    if (!a) return null;
+    if (a.genero) return a.traços && a.traços.genero === "feminino" && a.genero === "m" ? "f" : a.genero;
+    return null;
+  }
+  function trocarComConcordancia(texto, de, para) {
+    const re = new RegExp(`(^|[^\\p{L}])(${de.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})(?![\\p{L}])`, "u");
+    const m = re.exec(texto);
+    if (!m) return null;
+    const ini = m.index + m[1].length;
+    let antes = texto.slice(0, ini);
+    const gDe = generoDe(de), gPara = generoDe(para);
+    if (gDe && gPara && gDe !== gPara) {
+      antes = antes.replace(/([\p{L}]+)(\s+)$/u, (t, art, esp) => {
+        const low = art.toLowerCase();
+        const novo = GENERO_INV[low];
+        if (!novo) return t;
+        const caixa = /^[A-ZÀ-Ý]/.test(art) ? novo.charAt(0).toUpperCase() + novo.slice(1) : novo;
+        return caixa + esp;
+      });
+    }
+    const casado = /^[A-ZÀ-Ý]/.test(de) ? para.charAt(0).toUpperCase() + para.slice(1) : para;
+    return antes + casado + texto.slice(ini + de.length);
   }
 
   // engine/src/biblioteca.js
@@ -2439,11 +2504,19 @@ var MotorNarrativo = (() => {
         somar(h.chave, h.peso, t.w, h.verbo ? "v" : "p", i);
       }
     });
+    const n3 = [];
     if (lexicoCarregado()) {
       toks.forEach((t, i) => {
-        if (coberto.has(i) || idx.palavras.has(t.w) || idx.palavras.has(t.b) || t.w.length < 4) return;
+        if (t.w.length < 3) return;
         const a = analisarPalavra(t.w);
-        if (!a || !a.sentido || a.inferido) return;
+        if (!a) return;
+        if (a.narrativa) n3.push({ chave3: a.narrativa, termo: t.w, pos: i });
+        if (coberto.has(i) || idx.palavras.has(t.w) || idx.palavras.has(t.b) || t.w.length < 4) return;
+        if (a.narrativa) {
+          somar(a.narrativa.split(".").slice(0, 2).join("."), 0.5, t.w, "x", i);
+          return;
+        }
+        if (!a.sentido || a.inferido) return;
         const chave = SENTIDO_PARA_FUNCAO[a.sentido];
         if (chave && (a.codigo === "V" || a.sentido === "noun.feeling")) somar(chave, 0.5, t.w, "x", i);
       });
@@ -2457,7 +2530,7 @@ var MotorNarrativo = (() => {
         }
       }
     }
-    return { porSub, achados };
+    return { porSub, achados, n3 };
   }
   function alternativas(chave, termo, n = 6) {
     const e = BIBLIOTECA[chave];
@@ -2632,18 +2705,20 @@ var MotorNarrativo = (() => {
         classe = "outro";
       }
       let tracos = lx && lx.traços ? lx.traços : null;
+      let narr = lx && lx.narrativa ? lx.narrativa : null;
       if (lexicoCarregado() && !lx && ["verbo", "substantivo", "adjetivo"].includes(classe)) {
         const l2 = analisarPalavra(t);
         if (l2 && (l2.classe === classe || l2.classe.includes(classe))) {
           if (!lema) lema = l2.lema;
           tracos = l2.traços || null;
+          narr = l2.narrativa || null;
         }
       }
       if (classe === "verbo" && tracos && tracos.tempo === "particípio" && ant && ant.classe === "substantivo") {
         classe = "adjetivo";
         sem = "estado";
       }
-      out.push({ t, ...lema && lema !== w ? { lema } : {}, ...tracos ? { tracos } : {}, classe: classe === "preposicao" ? "preposição" : classe === "conjuncao" ? "conjunção" : classe === "interjeicao" ? "interjeição" : classe, sem, ini: m.index, fim: m.index + t.length });
+      out.push({ t, ...lema && lema !== w ? { lema } : {}, ...tracos ? { tracos } : {}, ...narr ? { narr } : {}, classe: classe === "preposicao" ? "preposição" : classe === "conjuncao" ? "conjunção" : classe === "interjeicao" ? "interjeição" : classe, sem, ini: m.index, fim: m.index + t.length });
       i++;
     }
     return out;
@@ -2876,6 +2951,123 @@ var MotorNarrativo = (() => {
     return { entidades, porCategoria, relacoes: [...rel.values()].sort((a, b) => b.vezes - a.vezes), mencoesPorFrase };
   }
 
+  // engine/src/taxonomia3.js
+  var TAXONOMIA3 = {
+    "focalizar.percepcao": {
+      visao: "Visão",
+      audicao: "Audição",
+      olfato: "Olfato",
+      paladar: "Paladar",
+      tato: "Tato",
+      sensacao: "Sensação do corpo"
+    },
+    "interiorizar.emocao": {
+      alegria: "Alegria",
+      tristeza: "Tristeza",
+      medo: "Medo",
+      ansiedade: "Ansiedade",
+      raiva: "Raiva",
+      nojo: "Nojo",
+      surpresa: "Surpresa",
+      amor: "Amor",
+      odio: "Ódio",
+      vergonha: "Vergonha",
+      culpa: "Culpa",
+      esperanca: "Esperança",
+      ciume: "Ciúme",
+      orgulho: "Orgulho",
+      solidao: "Solidão",
+      calma: "Calma"
+    },
+    "representar.movimento": {
+      marcha: "Andar",
+      corrida: "Correr",
+      salto: "Saltar",
+      queda: "Cair",
+      subida: "Subir e escalar",
+      rastejo: "Rastejar",
+      nado: "Nadar",
+      deslocamento: "Deslocar-se"
+    },
+    "representar.acao": {
+      golpe: "Golpear",
+      ferimento: "Ferir e cortar",
+      agarrar: "Agarrar e segurar",
+      puxar: "Puxar",
+      lancar: "Lançar",
+      luta: "Lutar",
+      ataque: "Atacar"
+    },
+    "representar.gesto": {
+      sorriso: "Sorrir",
+      choro: "Chorar",
+      riso: "Rir",
+      suspiro: "Suspirar",
+      tremor: "Tremer",
+      rubor: "Corar",
+      careta: "Franzir e fazer careta",
+      aceno: "Acenar"
+    },
+    "representar.fala_relatada": {
+      grito: "Gritar",
+      sussurro: "Sussurrar",
+      pergunta: "Perguntar",
+      resposta: "Responder",
+      ordem: "Ordenar",
+      gagueira: "Gaguejar"
+    },
+    "descrever.sensorial": {
+      cor: "Cor",
+      luz: "Luz e sombra",
+      som: "Som",
+      cheiro: "Cheiro",
+      textura: "Textura",
+      temperatura: "Temperatura",
+      clima: "Clima"
+    },
+    "avaliar.juizo": { positivo: "Juízo positivo", negativo: "Juízo negativo", belo: "Belo", feio: "Feio" },
+    "expor.relacao": { parentesco: "Parentesco" }
+  };
+  function nome3(chave) {
+    if (!chave) return "";
+    const p = chave.split(".");
+    const t = TAXONOMIA3[p[0] + "." + p[1]];
+    return t && t[p[2]] || p[2] || "";
+  }
+  var GESTOS_POR_EMOCAO = {
+    alegria: ["abriu um sorriso largo", "riu sem motivo", "os olhos brilharam"],
+    tristeza: ["um nó se formou na garganta", "os olhos marejaram", "baixou a cabeça"],
+    medo: ["engoliu em seco", "as mãos suavam", "deu um passo para trás"],
+    ansiedade: ["mordeu o lábio", "olhou o relógio de novo", "andou de um lado para o outro"],
+    raiva: ["cerrou os punhos", "rangeu os dentes", "o maxilar travou"],
+    nojo: ["torceu o nariz", "o estômago revirou", "afastou o prato"],
+    surpresa: ["arregalou os olhos", "a boca ficou aberta", "parou no meio do passo"],
+    amor: ["não conseguiu parar de olhar", "sorriu sem perceber", "o coração disparou"],
+    odio: ["o olhar endureceu", "cuspiu as palavras", "apertou a mandíbula"],
+    vergonha: ["ficou vermelho até as orelhas", "baixou os olhos", "escondeu o rosto nas mãos"],
+    culpa: ["não conseguiu sustentar o olhar", "a voz falhou", "apertou as mãos no colo"],
+    esperanca: ["endireitou os ombros", "segurou a respiração", "olhou para a porta mais uma vez"],
+    ciume: ["apertou o copo com força", "fingiu não olhar", "o sorriso saiu torto"],
+    orgulho: ["ergueu o queixo", "estufou o peito", "sorriu de canto"],
+    solidao: ["olhou para a cadeira vazia", "o silêncio pesou", "abraçou os próprios joelhos"],
+    calma: ["os ombros relaxaram", "respirou fundo", "a voz saiu mansa"]
+  };
+  var ATMOSFERAS = [
+    { nome: "tensa", sinais: ["medo", "ansiedade", "surpresa", "tremor", "sussurro"] },
+    { nome: "violenta", sinais: ["raiva", "odio", "golpe", "ferimento", "luta", "ataque", "grito"] },
+    { nome: "melancólica", sinais: ["tristeza", "solidao", "culpa", "choro", "suspiro"] },
+    { nome: "afetuosa", sinais: ["amor", "alegria", "sorriso", "riso", "esperanca"] },
+    { nome: "calma", sinais: ["calma", "marcha"] },
+    { nome: "sombria", sinais: ["luz:escuro", "temperatura:frio", "nojo", "feio"] }
+  ];
+  var EXEMPLOS_SENTIDOS = {
+    som: ["o rangido da madeira", "um zumbido distante", "o eco dos passos"],
+    cheiro: ["cheiro de mofo", "um aroma de café", "o fedor de ferrugem"],
+    textura: ["a parede áspera", "o tecido macio", "o corrimão pegajoso"],
+    temperatura: ["o ar gelado", "um calor abafado", "o chão frio sob os pés"],
+    paladar: ["gosto de sangue na boca", "o amargo do chá"]
+  };
+
   // engine/src/sugestoes.js
   var MOSTRAR_EMOCAO = {
     raiva: ["cerrou os punhos", "rangeu os dentes", "o maxilar travou", "bateu a porta com força"],
@@ -2938,6 +3130,9 @@ var MotorNarrativo = (() => {
     }
     return out;
   }
+  function opcoesDeSentidos() {
+    return { opcoes: ["som", "cheiro", "textura", "temperatura"].map((k) => EXEMPLOS_SENTIDOS[k][0]).concat(EXEMPLOS_SENTIDOS.cheiro[1], EXEMPLOS_SENTIDOS.som[1]) };
+  }
   function sugerir(r) {
     const fr = r.frases;
     const out = [];
@@ -2990,6 +3185,24 @@ var MotorNarrativo = (() => {
           detalhe: "Nomear a emoção informa; um gesto ou sensação faz o leitor sentir junto.",
           opcoes: MOSTRAR_EMOCAO[emo.termo]
         });
+      }
+      if (!emo && lexicoCarregado() && !temCorpo && /\b(sentiu|sentia|estava|ficou|com|de)\b/i.test(t)) {
+        for (const m of t.matchAll(/[\p{L}]+/gu)) {
+          const a = analisarPalavra(m[0]);
+          if (!a || !a.narrativa || !a.narrativa.startsWith("interiorizar.emocao.") || a.classe === "verbo" && !(a.traços && a.traços.tempo === "particípio")) continue;
+          const tipo = a.narrativa.split(".")[2];
+          if (GESTOS_POR_EMOCAO[tipo]) {
+            add2({
+              i,
+              regra: "mostrar",
+              funcao: "interiorizar",
+              titulo: `"${m[0]}": mostre o ${nome3(a.narrativa).toLowerCase()} pelo corpo`,
+              detalhe: "Nomear a emoção informa; um gesto ou sensação faz o leitor sentir junto.",
+              opcoes: GESTOS_POR_EMOCAO[tipo]
+            });
+            break;
+          }
+        }
       }
       const mente = (t.match(/\b[a-zà-ÿ]{4,}mente\b/gi) || []).filter((w) => !/^(mente|somente|semente|clemente|demente)$/i.test(w));
       if (mente.length >= 2) {
@@ -3048,12 +3261,23 @@ var MotorNarrativo = (() => {
         detalhe: "Uma frase de orientação (lugar, hora, quem está) nas primeiras linhas evita que o leitor se perca."
       });
       const desc = sc.filter((f) => f.funcoes.descrever.ativo);
-      if (desc.length >= 3 && !temSub("descrever", ["sensorial", "atmosfera"])) add2({
+      const sentidos = c.perfil && c.perfil.sentidos || [];
+      const soVisao = sentidos.length && sentidos.every((x) => /\.(visao|cor|luz)$/.test(x.chave)) && sentidos.reduce((t, x) => t + x.vezes, 0) >= 3;
+      if (!soVisao && desc.length >= 3 && !temSub("descrever", ["sensorial", "atmosfera"])) add2({
         i: desc[0].indice,
         regra: "sentidos",
         funcao: "descrever",
         titulo: "Descrição só com a visão",
-        detalhe: 'Um cheiro, um som ou uma textura faz o lugar existir: "cheirava a", "o som de", "frio na pele".'
+        detalhe: 'Um cheiro, um som ou uma textura faz o lugar existir: "cheirava a", "o som de", "frio na pele".',
+        ...opcoesDeSentidos()
+      });
+      if (soVisao && lexicoCarregado()) add2({
+        i: sc[0].indice,
+        regra: "sentidos-variados",
+        funcao: "focalizar",
+        titulo: "Nesta cena tudo entra pelos olhos",
+        detalhe: `Há ${sentidos.map((x) => x.nome.toLowerCase()).join(", ")}, mas nenhum som, cheiro, textura ou temperatura. Um outro sentido põe o leitor dentro da cena.`,
+        ...opcoesDeSentidos()
       });
       if (!c.mentes.length && sc.length >= 6) add2({
         i: sc[Math.floor(sc.length / 2)].indice,
@@ -3081,7 +3305,7 @@ var MotorNarrativo = (() => {
             titulo: `"${w}" em 3 frases seguidas`,
             detalhe: "Troque uma das ocorrências ou reescreva para não repetir." + (ops.length ? " Sinônimos com a mesma flexão: " + ops.join(", ") + "." : ""),
             ...ops.length ? { opcoes: ops, palavra: orig, iTroca: iUlt } : {},
-            ...ops.length && orig && !/substantivo|nome/.test((analisarPalavra(orig) || {}).classe || "") ? { troca: { de: fr[iUlt].texto, para: fr[iUlt].texto.replace(orig, casarCaixa(orig, ops[0])) }, iTroca: iUlt } : {}
+            ...ops.length && orig ? { troca: { de: fr[iUlt].texto, para: trocarComConcordancia(fr[iUlt].texto, orig, ops[0]) || fr[iUlt].texto.replace(orig, casarCaixa(orig, ops[0])) }, iTroca: iUlt } : {}
           });
         }
       }
@@ -3161,6 +3385,35 @@ var MotorNarrativo = (() => {
           }
         });
       }
+    }
+    {
+      let corrida = [];
+      const tam = (f) => (f.texto.match(/[\p{L}]+/gu) || []).length;
+      const fecha = () => {
+        if (corrida.length >= 4) {
+          const ts = corrida.map(tam);
+          const media = ts.reduce((a, b) => a + b, 0) / ts.length;
+          const tipo = media >= 22 ? "longas" : media <= 6 ? "curtas" : null;
+          if (tipo && ts.every((x) => Math.abs(x - media) <= Math.max(4, media * 0.3))) add2({
+            i: corrida[0].indice,
+            regra: "ritmo",
+            funcao: "estruturar",
+            titulo: `${corrida.length} frases ${tipo} seguidas`,
+            detalhe: tipo === "longas" ? "Uma frase curta no meio dá fôlego e destaca o que importa." : "Uma frase mais longa no meio quebra o staccato e liga as ações."
+          });
+        }
+        corrida = [];
+      };
+      fr.forEach((f) => {
+        if (!narr(f)) {
+          fecha();
+          return;
+        }
+        const t = tam(f);
+        if (corrida.length && Math.abs(t - tam(corrida[corrida.length - 1])) > Math.max(5, t * 0.4)) fecha();
+        corrida.push(f);
+      });
+      fecha();
     }
     const ev = r.eventos;
     if (ev) {
@@ -3988,6 +4241,7 @@ var MotorNarrativo = (() => {
       votarPorEntidades(lex, mundo ? mundo.mencoesPorFrase[i] : []);
       aplicarBiblioteca(funcoes, lex, f, pres[i], limiar, limiares, ligadas);
       falaLivre(funcoes, f, pres[i], narrador, limiar);
+      reforcoPorTerceiroNivel(funcoes, lex, f, limiar, limiares, ligadas);
       const foc = funcoes.focalizar;
       if (foc.quem && (foc.ativo || !ctx.focoAtual)) {
         ctx.focoAtual = foc.quem;
@@ -4014,6 +4268,14 @@ var MotorNarrativo = (() => {
       if (f.tipo === "quebra" || f.tipo === "titulo") dominante = funcoes.focalizar.marcado ? "focalizar" : "estruturar";
       const confianca = Math.max(0, ordenadas[0][1] - ordenadas[1][1]);
       for (const n of FUNCOES) if (!funcoes[n].ativo) funcoes[n].subtipo = null;
+      for (const n of FUNCOES) {
+        const fn = funcoes[n];
+        if (!fn.ativo || !fn.subtipo || !lex.n3) continue;
+        const cont = {};
+        for (const x of lex.n3) if (x.chave3.startsWith(`${n}.${fn.subtipo}.`)) cont[x.chave3] = (cont[x.chave3] || 0) + 1;
+        const melhor = Object.entries(cont).sort((a, b) => b[1] - a[1])[0];
+        if (melhor) fn.subsubtipo = melhor[0].split(".")[2];
+      }
       const frase = {
         indice: i,
         texto: f.texto,
@@ -4024,6 +4286,7 @@ var MotorNarrativo = (() => {
         ...f.italicos ? { italicos: f.italicos } : {},
         funcoes,
         termos: lex.achados.filter((a) => !a.entidade).slice(0, 12).map((a) => ({ chave: a.chave, termo: a.termo })),
+        ...lex.n3 && lex.n3.length ? { narrativa: [...new Set(lex.n3.map((x) => x.chave3))] } : {},
         entidades: mundo ? mundo.mencoesPorFrase[i].map((m) => ({ nome: m.nome, categoria: m.categoria, subtipo: m.subtipo, ini: m.ini, fim: m.fim })) : [],
         dominante,
         confianca: Math.round(confianca * 100) / 100
@@ -4335,6 +4598,20 @@ var MotorNarrativo = (() => {
     focalizar: [["cabeçalho", "cabecalho"], ["percepção", "percepcao"], ["explícita", "explicito"], ["abre a cena", "percepcao"]],
     representar: [["fala", "fala_direta"], ["ação", "acao"]]
   };
+  var LIGA_ESTADO = u(/\b(estava|estavam|está|estão|ficou|ficaram|ficava|sentia|sentiu|sentiam|parecia|pareciam|andava|tomad[oa]s? de|chei[oa]s? de|de)\s+(\p{L}+\s+)?$/iu);
+  function reforcoPorTerceiroNivel(funcoes, lex, f, limiar, limiares, ligadas) {
+    if (!lex.n3 || !lex.n3.length || f.tipo !== "narracao") return;
+    const toks = [...f.texto.matchAll(/[\p{L}]+(?:-[\p{L}]+)*/gu)];
+    const emo = lex.n3.find((x) => x.chave3.startsWith("interiorizar.emocao.") && toks[x.pos] && LIGA_ESTADO.test(f.texto.slice(0, toks[x.pos].index)));
+    const it = funcoes.interiorizar;
+    if (emo && ligadas.has("interiorizar") && !it.ativo) {
+      it.score = Math.max(it.score, 0.5);
+      it.ativo = it.score >= (limiares.interiorizar ?? limiar);
+      it.modo = it.modo || 1;
+      it.subtipo = "emocao";
+      it.pistas = [...it.pistas || [], `emoção pelo léxico: ${emo.termo}`];
+    }
+  }
   function aplicarBiblioteca(funcoes, lex, f, pre, limiar, limiares, ligadas) {
     const porFuncao = {};
     const forca = {};
@@ -4416,7 +4693,18 @@ var MotorNarrativo = (() => {
       else if (focos.size >= 2) regime = "interna variável";
       else if (!mentes.size && !marcas) regime = "externa";
       else regime = "interna fixa";
-      out.push({ inicio: fr[0].indice, fim: fr[fr.length - 1].indice, regime, focalizadores: [...focos], mentes: [...mentes] });
+      const cont = {};
+      for (const f of fr) for (const c of f.narrativa || []) cont[c] = (cont[c] || 0) + 1;
+      const top = (prefixo) => Object.entries(cont).filter(([k]) => k.startsWith(prefixo)).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ chave: k, nome: nome3(k), vezes: v }));
+      const pontos = ATMOSFERAS.map((a) => ({ nome: a.nome, p: a.sinais.reduce((s, x) => s + Object.entries(cont).filter(([k]) => k.endsWith("." + x)).reduce((t, [, v]) => t + v, 0), 0) })).sort((a, b) => b.p - a.p);
+      const perfil = {
+        emocoes: top("interiorizar.emocao.").slice(0, 4),
+        sentidos: [...top("focalizar.percepcao."), ...top("descrever.sensorial.")].slice(0, 5),
+        acao: [...top("representar.movimento."), ...top("representar.acao."), ...top("representar.gesto.")].slice(0, 4),
+        juizo: top("avaliar.juizo."),
+        atmosfera: pontos[0] && pontos[0].p >= 2 ? pontos[0].nome : null
+      };
+      out.push({ inicio: fr[0].indice, fim: fr[fr.length - 1].indice, regime, focalizadores: [...focos], mentes: [...mentes], perfil });
     };
     frases.forEach((f, i) => {
       if (f.tipo === "quebra") {

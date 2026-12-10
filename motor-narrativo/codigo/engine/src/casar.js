@@ -110,12 +110,17 @@ export function casar(texto, extras = []) {
       somar(h.chave, h.peso, t.w, h.verbo ? 'v' : 'p', i);
     }
   });
-  // léxico grande: verbos e sentimentos fora da biblioteca curada dão uma pista fraca
+  // léxico grande: o sub-subtipo de cada palavra (função.subtipo.sub-subtipo) e, fora da biblioteca curada, uma pista fraca
+  const n3 = [];
   if (lexicoCarregado()) {
     toks.forEach((t, i) => {
-      if (coberto.has(i) || idx.palavras.has(t.w) || idx.palavras.has(t.b) || t.w.length < 4) return;
+      if (t.w.length < 3) return;
       const a = analisarPalavra(t.w);
-      if (!a || !a.sentido || a.inferido) return;
+      if (!a) return;
+      if (a.narrativa) n3.push({ chave3: a.narrativa, termo: t.w, pos: i });
+      if (coberto.has(i) || idx.palavras.has(t.w) || idx.palavras.has(t.b) || t.w.length < 4) return;
+      if (a.narrativa) { somar(a.narrativa.split('.').slice(0, 2).join('.'), 0.5, t.w, 'x', i); return; }
+      if (!a.sentido || a.inferido) return;
       const chave = SENTIDO_PARA_FUNCAO[a.sentido];
       if (chave && (a.codigo === 'V' || a.sentido === 'noun.feeling')) somar(chave, 0.5, t.w, 'x', i);
     });
@@ -127,7 +132,7 @@ export function casar(texto, extras = []) {
       if (tk.every((x, j) => toks[i + j].w === x || toks[i + j].b === x)) { somar(ex.chave, 1.2, ex.termo, tk.length > 1 ? 'l' : 'p', i); break; }
     }
   }
-  return { porSub, achados };
+  return { porSub, achados, n3 };
 }
 
 /** Outras palavras do mesmo subtipo, para sugerir troca ("a palavra certa"). */

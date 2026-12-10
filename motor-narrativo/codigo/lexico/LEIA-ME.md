@@ -2,8 +2,8 @@
 
 Três arquivos:
 
-- `lexico.txt`: 324.670 verbetes com classe gramatical, marcas de flexão, sentido e lugar no catálogo do mundo.
-- `afixos.txt`: as 25.829 regras de flexão e derivação do VERO. Com elas, os verbetes geram **10.497.781 formas
+- `lexico.txt`: 337.028 verbetes com classe gramatical, marcas de flexão, sentido, lugar no catálogo do mundo, gênero (substantivos) e subtipo do subtipo das funções do narrador.
+- `afixos.txt`: as 27.119 regras de flexão e derivação do VERO e do dicionário de Portugal. Com elas, os verbetes geram **10.774.724 formas
   distintas** (conjugações, plurais, femininos, graus, prefixos, pronomes colados), e o motor reconhece qualquer uma
   delas, com a forma de dicionário, o tempo e a pessoa.
 - `relacoes.txt`: relações de sentido de 35.104 palavras (209 mil ligações): sinônimos, antônimos, mais gerais,
@@ -16,6 +16,10 @@ e 11.818 com lugar no catálogo do mundo da história. Com as flexões (plural, 
 o motor reconhece perto de 1,9 milhão de formas.
 
 ## Fontes
+
+- **Dicionário de Portugal** (pacote npm `dictionary-pt-pt`), de José João de Almeida, Rui Vilela e Alberto Simões,
+  Universidade do Minho. Licença GPL/LGPL/MPL (ver `LICENCA-PORTUGAL.txt`). Dá verbetes de Portugal, grafias de antes do
+  Acordo de 1990, o gênero dos substantivos e mais regras de flexão (marcas convertidas para U+E000–U+E07F).
 
 - **VERO – Verificador Ortográfico Livre** (Hunspell pt-BR), de Raimundo Santos Moura e equipe,
   pacote npm `dictionary-pt`. Licença LGPLv3 e MPL (ver `LICENCA-VERO.txt`). Dá os verbetes e as
@@ -47,7 +51,6 @@ P partes, T faz parte de, M grupo de que faz parte, N membros, C causa ou implic
 ```
 npm pack dictionary-pt && tar xzf dictionary-pt-*.tgz
 git clone --depth 1 https://github.com/own-pt/openWordnet-PT
-python3 tools/construir-lexico.py package openWordnet-PT lexico/lexico.txt
+python3 tools/construir-lexico.py package openWordnet-PT lexico/lexico.txt pacote-pt-pt  # também escreve lexico/afixos.txt
 python3 tools/construir-relacoes.py openWordnet-PT lexico/relacoes.txt
-(echo "#afixos-motor-narrativo 1"; grep -E "^(SFX|PFX)" package/index.aff) > lexico/afixos.txt
 ```

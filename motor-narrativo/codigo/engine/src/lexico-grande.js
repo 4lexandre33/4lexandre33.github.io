@@ -15,6 +15,8 @@ const CLASSES = { V: 'verbo', N: 'substantivo', A: 'adjetivo', J: 'substantivo/a
 
 let LEX = null;
 let SENTIDOS = [];
+let NARR = [];
+let POR_N3 = null;
 let MUNDOS = [];
 let STATS = null;
 let IRREG = null;
@@ -66,6 +68,7 @@ export function carregarLexico(texto) {
   let inferidos = 0;
   let comMundo = 0;
   let versao = 1;
+  let comN3 = 0;
   let formasGeradas = 0;
   const linhas = String(texto).split('\n');
   for (const l of linhas) {
@@ -73,6 +76,7 @@ export function carregarLexico(texto) {
     if (l[0] === '#') {
       if (l.startsWith('#sentidos ')) SENTIDOS = l.slice(10).split(' ').map((s) => s.trim());
       if (l.startsWith('#mundo ')) MUNDOS = l.slice(7).split(' ').map((s) => s.trim());
+      if (l.startsWith('#narrativa ')) NARR = l.slice(11).split(' ').map((s) => s.trim());
       if (l.startsWith('#lexico-motor-narrativo ')) versao = parseInt(l.split(' ')[1], 10) || 1;
       if (l.startsWith('#formas ')) formasGeradas = parseInt(l.slice(8), 10) || 0;
       continue;
@@ -86,17 +90,21 @@ export function carregarLexico(texto) {
     let s = null;
     let mu = null;
     let fl = '';
+    let gen = '';
+    let n3 = null;
     if (tab >= 0) {
       const campos = l.slice(tab + 1).split('\t');
       // versão 2: flags de afixo, sentido, mundo; versão 1: sentido, mundo
       if (versao >= 2) fl = campos.shift() || '';
       if (campos[0]) { s = SENTIDOS[parseInt(campos[0], 16)] || null; comSentido++; }
       if (campos[1]) mu = MUNDOS[parseInt(campos[1], 16)] || null;
+      if (campos[2]) gen = campos[2];
+      if (campos[3]) { n3 = NARR[parseInt(campos[3], 16)] || null; if (n3) comN3++; }
     }
     const inf = s && s.endsWith('~');
     if (inf) { s = s.slice(0, -1); inferidos++; }
     const chave = classe === 'P' ? w : w.toLowerCase();
-    const ent = { c: classe, s, i: inf || undefined, f: fl || undefined, m: mu || undefined };
+    const ent = { c: classe, s, i: inf || undefined, f: fl || undefined, m: mu || undefined, g: gen || undefined, n: n3 || undefined };
     const ja = lex.get(chave);
     if (!ja || classe === 'V') lex.set(chave, ent);
     else if (fl && ja.f !== fl) ja.f = (ja.f || '') + fl; // mesma grafia em duas classes: junta as flags
@@ -104,7 +112,8 @@ export function carregarLexico(texto) {
     porClasse[classe] = (porClasse[classe] || 0) + 1;
   }
   LEX = lex;
-  STATS = { verbetes: lex.size, porClasse, comSentido, sentidoPorDerivacao: inferidos, comLugarNoMundo: comMundo, formasGeradas };
+  STATS = { verbetes: lex.size, porClasse, comSentido, sentidoPorDerivacao: inferidos, comLugarNoMundo: comMundo, formasGeradas, comSubSubtipo: comN3, comGenero: [...lex.values()].filter((e) => e.g).length };
+  POR_N3 = null;
   CACHE.clear();
   return STATS;
 }
@@ -151,7 +160,7 @@ function tenta(w, regras, filtro) {
   return null;
 }
 
-const res = (lema, e, flexao, extra) => ({ lema, classe: CLASSES[e.c], codigo: e.c, sentido: e.s, rotulo: e.s ? SENTIDOS_PT[e.s] || e.s : null, inferido: !!e.i, mundo: e.m || (e.s && !e.i && SENTIDO_PARA_MUNDO[e.s] ? SENTIDO_PARA_MUNDO[e.s].join('.') : null), flexao, ...(extra || {}) });
+const res = (lema, e, flexao, extra) => ({ ...(e.n ? { narrativa: e.n } : {}), ...(e.g ? { genero: e.g } : {}), lema, classe: CLASSES[e.c], codigo: e.c, sentido: e.s, rotulo: e.s ? SENTIDOS_PT[e.s] || e.s : null, inferido: !!e.i, mundo: e.m || (e.s && !e.i && SENTIDO_PARA_MUNDO[e.s] ? SENTIDO_PARA_MUNDO[e.s].join('.') : null), flexao, ...(extra || {}) });
 
 // terminações de verbo que também são de nome ("luzes", "casa", "porta"): aí o nome ganha
 const AMBIGUAS = new Set(['o', 'a', 'as', 'e', 'es', 'em', 'am', 'os', 'ar', 'er', 'ir', 'ara', 'era', 'ira', 'ada', 'ido', 'ida', 'ado', 'idas', 'ados', 'adas', 'idos', 'eis', 'ais', 'amos', 'emos']);
@@ -187,7 +196,7 @@ function analisarHeuristico(palavra) {
     const e = LEX.get(cand);
     if (e && e.c === 'V') {
       if (AMBIGUAS.has(suf)) {
-        const n = tenta(w, NOME, naoV) || tenta(w, GENERO, naoV);
+        const n = tenta(w, NOME, naoV) || tenta(w, GENERO, naoV) || (w.endsWith('s') ? tenta(w.slice(0, -1), GENERO, naoV) : null);
         if (n) return res(n.lema, n.e, 'plural', { tambemVerbo: cand });
       }
       return res(cand, e, 'conjugado');
@@ -425,7 +434,7 @@ function escolher(w, as) {
 
 function descrever(w, a, todas) {
   const info = a.flag ? FLAG[a.flag] : null;
-  const ehConj = a.flag && CONJ.has(a.flag);
+  const ehConj = a.flag && (CONJ.has(a.flag) || (a.flag >= '\uE000' && a.e.c === 'V'));
   let classe = CLASSES[a.e.c];
   if (info && info[2]) classe = info[2];
   if (ehConj || (a.flag && FLAG[a.flag] && FLAG[a.flag][1] === 'verbo com pronome')) classe = 'verbo';
@@ -484,6 +493,11 @@ export function analisarPalavra(palavra) {
     }
   }
   if (!r) r = analisarHeuristico(chave);
+  // verbo na 2ª pessoa é raro na narração: se as regras aproximadas acham um nome ("vermelhas"), fica o nome
+  else if (r.classe === 'verbo' && r.traços && /2ª/.test(r.traços.pessoa || '')) {
+    const h = analisarHeuristico(chave);
+    if (h && h.classe !== 'verbo') r = h;
+  }
   if (CACHE.size > 50000) CACHE.clear();
   CACHE.set(chave, r);
   return r;
@@ -552,4 +566,56 @@ export function flexionarComo(formaOriginal, novoLema) {
   if (a.traços && a.traços.genero === 'feminino' && /o$/.test(w)) w = w.replace(/o$/, 'a');
   if (a.traços && a.traços.numero === 'plural') w = pluralizar(w);
   return w;
+}
+
+
+/** Palavras (forma de dicionário) de um sub-subtipo, para sugerir ("descrever.sensorial.cheiro" → aroma, odor...). */
+export function palavrasDe(chave3, n = 12) {
+  if (!LEX) return [];
+  if (!POR_N3) {
+    POR_N3 = new Map();
+    for (const [w, e] of LEX) if (e.n && !e.i && /^[a-zà-ÿ]+$/.test(w)) { if (!POR_N3.has(e.n)) POR_N3.set(e.n, []); POR_N3.get(e.n).push(w); }
+  }
+  const l = POR_N3.get(chave3) || [];
+  // estável, mas variado: espalha pela lista
+  const out = [];
+  const passo = Math.max(1, Math.floor(l.length / n));
+  for (let k = 0; k < l.length && out.length < n; k += passo) out.push(l[k]);
+  return out;
+}
+
+// artigos e determinantes nas duas formas de gênero
+const PAR_GENERO = { o: 'a', os: 'as', um: 'uma', uns: 'umas', do: 'da', dos: 'das', no: 'na', nos: 'nas', pelo: 'pela', pelos: 'pelas', ao: 'à', aos: 'às', este: 'esta', estes: 'estas', esse: 'essa', esses: 'essas', aquele: 'aquela', aqueles: 'aquelas', seu: 'sua', seus: 'suas', meu: 'minha', meus: 'minhas', teu: 'tua', teus: 'tuas', nosso: 'nossa', nossos: 'nossas', dele: 'dele', num: 'numa', dum: 'duma' };
+const GENERO_INV = Object.fromEntries(Object.entries(PAR_GENERO).flatMap(([m, f]) => [[m, f], [f, m]]));
+
+/** Gênero de um substantivo ("m", "f" ou null), pela forma de dicionário. */
+export function generoDe(palavra) {
+  const a = analisarPalavra(palavra);
+  if (!a) return null;
+  if (a.genero) return a.traços && a.traços.genero === 'feminino' && a.genero === 'm' ? 'f' : a.genero;
+  return null;
+}
+
+/**
+ * Troca uma palavra dentro de um texto acertando o artigo antes dela ("a espada" → "o florete").
+ * Devolve o texto novo, ou null se a palavra não estiver lá.
+ */
+export function trocarComConcordancia(texto, de, para) {
+  const re = new RegExp(`(^|[^\\p{L}])(${de.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})(?![\\p{L}])`, 'u');
+  const m = re.exec(texto);
+  if (!m) return null;
+  const ini = m.index + m[1].length;
+  let antes = texto.slice(0, ini);
+  const gDe = generoDe(de), gPara = generoDe(para);
+  if (gDe && gPara && gDe !== gPara) {
+    antes = antes.replace(/([\p{L}]+)(\s+)$/u, (t, art, esp) => {
+      const low = art.toLowerCase();
+      const novo = GENERO_INV[low];
+      if (!novo) return t;
+      const caixa = /^[A-ZÀ-Ý]/.test(art) ? novo.charAt(0).toUpperCase() + novo.slice(1) : novo;
+      return caixa + esp;
+    });
+  }
+  const casado = /^[A-ZÀ-Ý]/.test(de) ? para.charAt(0).toUpperCase() + para.slice(1) : para;
+  return antes + casado + texto.slice(ini + de.length);
 }

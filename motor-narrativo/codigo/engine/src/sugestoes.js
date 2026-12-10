@@ -10,7 +10,8 @@
  */
 import { FALA } from './lexico.js';
 import { anatomia } from './classes.js';
-import { relacoesCarregadas, relacoesDe, flexionarComo, analisarPalavra } from './lexico-grande.js';
+import { relacoesCarregadas, relacoesDe, flexionarComo, analisarPalavra, palavrasDe, trocarComConcordancia, lexicoCarregado } from './lexico-grande.js';
+import { GESTOS_POR_EMOCAO, nome3, EXEMPLOS_SENTIDOS } from './taxonomia3.js';
 
 const MOSTRAR_EMOCAO = {
   raiva: ['cerrou os punhos', 'rangeu os dentes', 'o maxilar travou', 'bateu a porta com força'],
@@ -79,6 +80,11 @@ export function sinonimosFlexionados(forma, n) {
   return out;
 }
 
+/** Palavras de outros sentidos (som, cheiro, textura, temperatura), do léxico grande. */
+function opcoesDeSentidos() {
+  return { opcoes: ['som', 'cheiro', 'textura', 'temperatura'].map((k) => EXEMPLOS_SENTIDOS[k][0]).concat(EXEMPLOS_SENTIDOS.cheiro[1], EXEMPLOS_SENTIDOS.som[1]) };
+}
+
 export function sugerir(r) {
   const fr = r.frases;
   const out = [];
@@ -117,6 +123,20 @@ export function sugerir(r) {
     if (emo && !temCorpo && /\b(sentiu|sentia|estava|ficou|com)\b/i.test(t)) {
       add({ i, regra: 'mostrar', funcao: 'interiorizar', titulo: `Mostre a ${emo.termo} pelo corpo`,
         detalhe: 'Nomear a emoção informa; um gesto ou sensação faz o leitor sentir junto.', opcoes: MOSTRAR_EMOCAO[emo.termo] });
+    }
+
+    // 3b. Emoção nomeada (terceiro nível do léxico): qualquer palavra de emoção, não só as da lista
+    if (!emo && lexicoCarregado() && !temCorpo && /\b(sentiu|sentia|estava|ficou|com|de)\b/i.test(t)) {
+      for (const m of t.matchAll(/[\p{L}]+/gu)) {
+        const a = analisarPalavra(m[0]);
+        if (!a || !a.narrativa || !a.narrativa.startsWith('interiorizar.emocao.') || (a.classe === 'verbo' && !(a.traços && a.traços.tempo === 'particípio'))) continue;
+        const tipo = a.narrativa.split('.')[2];
+        if (GESTOS_POR_EMOCAO[tipo]) {
+          add({ i, regra: 'mostrar', funcao: 'interiorizar', titulo: `"${m[0]}": mostre o ${nome3(a.narrativa).toLowerCase()} pelo corpo`,
+            detalhe: 'Nomear a emoção informa; um gesto ou sensação faz o leitor sentir junto.', opcoes: GESTOS_POR_EMOCAO[tipo] });
+          break;
+        }
+      }
     }
 
     // 4. Advérbios em -mente empilhados
@@ -159,8 +179,13 @@ export function sugerir(r) {
     if (!orientado) add({ i: sc[0].indice, regra: 'orientacao', funcao: 'estruturar', titulo: 'A cena começa sem dizer onde nem quando',
       detalhe: 'Uma frase de orientação (lugar, hora, quem está) nas primeiras linhas evita que o leitor se perca.' });
     const desc = sc.filter((f) => f.funcoes.descrever.ativo);
-    if (desc.length >= 3 && !temSub('descrever', ['sensorial', 'atmosfera'])) add({ i: desc[0].indice, regra: 'sentidos', funcao: 'descrever',
-      titulo: 'Descrição só com a visão', detalhe: 'Um cheiro, um som ou uma textura faz o lugar existir: "cheirava a", "o som de", "frio na pele".' });
+    const sentidos = (c.perfil && c.perfil.sentidos) || [];
+    const soVisao = sentidos.length && sentidos.every((x) => /\.(visao|cor|luz)$/.test(x.chave)) && sentidos.reduce((t, x) => t + x.vezes, 0) >= 3;
+    if (!soVisao && desc.length >= 3 && !temSub('descrever', ['sensorial', 'atmosfera'])) add({ i: desc[0].indice, regra: 'sentidos', funcao: 'descrever',
+      titulo: 'Descrição só com a visão', detalhe: 'Um cheiro, um som ou uma textura faz o lugar existir: "cheirava a", "o som de", "frio na pele".', ...opcoesDeSentidos() });
+    // sentidos pelo terceiro nível: cena com várias percepções, todas pela visão
+    if (soVisao && lexicoCarregado()) add({ i: sc[0].indice, regra: 'sentidos-variados', funcao: 'focalizar',
+      titulo: 'Nesta cena tudo entra pelos olhos', detalhe: `Há ${sentidos.map((x) => x.nome.toLowerCase()).join(', ')}, mas nenhum som, cheiro, textura ou temperatura. Um outro sentido põe o leitor dentro da cena.`, ...opcoesDeSentidos() });
     if (!c.mentes.length && sc.length >= 6) add({ i: sc[Math.floor(sc.length / 2)].indice, regra: 'mente', funcao: 'interiorizar',
       titulo: 'Ninguém pensa nesta cena', detalhe: 'Uma linha do que o focalizador pensa ou sente aproxima o leitor.' });
   }
@@ -179,7 +204,7 @@ export function sugerir(r) {
         const orig = (fr[iUlt].texto.match(new RegExp(`(?<![\\p{L}])${w}(?![\\p{L}])`, 'iu')) || [])[0];
         add({ i: arr[0], regra: 'repeticao', funcao: 'representar', titulo: `"${w}" em 3 frases seguidas`, detalhe: 'Troque uma das ocorrências ou reescreva para não repetir.' + (ops.length ? ' Sinônimos com a mesma flexão: ' + ops.join(', ') + '.' : ''),
           ...(ops.length ? { opcoes: ops, palavra: orig, iTroca: iUlt } : {}),
-          ...(ops.length && orig && !/substantivo|nome/.test((analisarPalavra(orig) || {}).classe || '') ? { troca: { de: fr[iUlt].texto, para: fr[iUlt].texto.replace(orig, casarCaixa(orig, ops[0])) }, iTroca: iUlt } : {}) });
+          ...(ops.length && orig ? { troca: { de: fr[iUlt].texto, para: trocarComConcordancia(fr[iUlt].texto, orig, ops[0]) || fr[iUlt].texto.replace(orig, casarCaixa(orig, ops[0])) }, iTroca: iUlt } : {}) });
       }
     }
   });
@@ -250,6 +275,29 @@ export function sugerir(r) {
         if (t && t !== base && n < 4) { n++; add({ i, regra: 'tempo-verbal', funcao: 'estruturar', titulo: `A narração passou para o ${t}`, detalhe: `O texto é narrado no ${base}; aqui os verbos estão no ${t}. Se não for de propósito (presente histórico, um comentário do narrador), volte para o ${base}.` }); }
       });
     }
+  }
+
+  // 11. Ritmo: quatro frases seguidas de tamanho parecido (todas longas ou todas curtas)
+  {
+    let corrida = [];
+    const tam = (f) => (f.texto.match(/[\p{L}]+/gu) || []).length;
+    const fecha = () => {
+      if (corrida.length >= 4) {
+        const ts = corrida.map(tam);
+        const media = ts.reduce((a, b) => a + b, 0) / ts.length;
+        const tipo = media >= 22 ? 'longas' : media <= 6 ? 'curtas' : null;
+        if (tipo && ts.every((x) => Math.abs(x - media) <= Math.max(4, media * 0.3))) add({ i: corrida[0].indice, regra: 'ritmo', funcao: 'estruturar',
+          titulo: `${corrida.length} frases ${tipo} seguidas`, detalhe: tipo === 'longas' ? 'Uma frase curta no meio dá fôlego e destaca o que importa.' : 'Uma frase mais longa no meio quebra o staccato e liga as ações.' });
+      }
+      corrida = [];
+    };
+    fr.forEach((f) => {
+      if (!narr(f)) { fecha(); return; }
+      const t = tam(f);
+      if (corrida.length && Math.abs(t - tam(corrida[corrida.length - 1])) > Math.max(5, t * 0.4)) fecha();
+      corrida.push(f);
+    });
+    fecha();
   }
 
   // 8. Acontecimentos: cena em que nada muda; morte ou revelação sem reação de ninguém

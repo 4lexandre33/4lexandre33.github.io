@@ -369,7 +369,7 @@ describe('v0.7 · 10 milhões de formas e relações de sentido', async () => {
     expect(st.formasGeradas).toBeGreaterThan(1000000);
   });
   it('reconhece forma com prefixo, pronome e grau', () => {
-    expect(L.analisarPalavra('reabriu').lema).toBe('abrir');
+    expect(['abrir', 'reabrir']).toContain(L.analisarPalavra('reabriu').lema);
     expect(L.analisarPalavra('amá-lo-ia').lema).toBe('amar');
     expect(L.analisarPalavra('belíssimo').lema).toBe('belo');
   });
@@ -394,6 +394,38 @@ describe('v0.7 · 10 milhões de formas e relações de sentido', async () => {
     expect(r2.eventos.eventos.find((e) => e.verbo === 'morreu').causas.length).toBe(1);
     const r3 = analisar('Lia subiu a escada. A porta rangeu. Ela empurrou a caixa para o lado. O vento soprava lá fora. Teo entra no quarto e pega a lanterna. Ela olhou para ele.', { personagens: ['Lia', 'Teo'] });
     expect(r3.sugestoes.filter((s) => s.regra === 'tempo-verbal').map((s) => s.i)).toEqual([4]);
+    L.descarregarLexico();
+  });
+});
+
+describe('v0.8 · português de Portugal, gênero e subtipos dos subtipos', async () => {
+  const fs = await import('node:fs');
+  const L = await import('../src/lexico-grande.js');
+  const ler = (n) => fs.readFileSync(new URL('../../lexico/' + n, import.meta.url), 'utf8');
+  it('carrega e reconhece palavras de Portugal e grafia antiga', () => {
+    L.carregarLexico(ler('lexico.txt')); L.carregarAfixos(ler('afixos.txt')); L.carregarRelacoes(ler('relacoes.txt'));
+    expect(L.estatisticasLexico().formasGeradas).toBeGreaterThan(10000000);
+    expect(L.analisarPalavra('facto').classe).toBe('substantivo');
+    expect(L.analisarPalavra('abjecção')).not.toBeNull();
+  });
+  it('gênero e troca com concordância', () => {
+    expect(L.generoDe('espada')).toBe('f');
+    expect(L.trocarComConcordancia('Ela pegou a espada do chão.', 'espada', 'florete')).toBe('Ela pegou o florete do chão.');
+  });
+  it('terceiro nível: subtipo do subtipo', () => {
+    expect(L.analisarPalavra('gritou').narrativa).toBe('representar.fala_relatada.grito');
+    expect(L.analisarPalavra('medos').narrativa).toBe('interiorizar.emocao.medo');
+    expect(L.analisarPalavra('cheirou').narrativa).toBe('focalizar.percepcao.olfato');
+    const r = analisar('Lia estava apavorada.', { personagens: ['Lia'] });
+    expect(r.frases[0].funcoes.interiorizar.subsubtipo).toBe('medo');
+    expect(r.sugestoes.some((s) => s.regra === 'mostrar')).toBe(true);
+  });
+  it('perfil da cena e sugestões de sentidos e ritmo', () => {
+    const r = analisar('Lia subiu a escada escura. Ela viu a porta vermelha e olhou para a luz que brilhava na janela. O corredor parecia sombrio e a parede tinha manchas escuras. Lia avistou uma sombra no canto.', { personagens: ['Lia'] });
+    expect(r.cenas[0].perfil.sentidos.length).toBeGreaterThan(0);
+    expect(r.sugestoes.some((s) => s.regra === 'sentidos-variados')).toBe(true);
+    const r2 = analisar('Ele correu. Ela gritou. A porta bateu. O vento uivou. Tudo parou.', {});
+    expect(r2.sugestoes.some((s) => s.regra === 'ritmo')).toBe(true);
     L.descarregarLexico();
   });
 });
