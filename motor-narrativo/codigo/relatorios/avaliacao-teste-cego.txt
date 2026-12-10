@@ -1,0 +1,19 @@
+Gabarito: 1 arquivos, 12 frases (0 com segmentação diferente)
+
+Função          Precisão  Cobertura   F1
+representar      100%      100%      100%
+expor            100%      100%      100%
+enunciar            —         —         —
+descrever         50%      100%       67%
+interiorizar      80%      100%       89%
+estruturar       100%      100%      100%
+focalizar        100%      100%      100%
+avaliar             —         —         —
+média                                 93%
+
+Dominante certa ........  100%  (12/12)
+Focalizador certo ......  100%  (9/9)
+Transição de foco ......  100%  (12/12)
+Modo de interiorização .  100%  (4/4)
+
+Relatório salvo em relatorios/avaliacao-teste-cego.json

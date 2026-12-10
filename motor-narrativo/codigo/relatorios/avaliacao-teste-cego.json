@@ -1,0 +1,147 @@
+{
+ "data": "2026-12-09T22:38:23.483Z",
+ "arquivos": [
+  "cego-E-sotao.json"
+ ],
+ "totais": {
+  "frases": 12,
+  "naoAlinhadas": 0,
+  "funcao": {
+   "representar": {
+    "vp": 4,
+    "fp": 0,
+    "fn": 0
+   },
+   "expor": {
+    "vp": 1,
+    "fp": 0,
+    "fn": 0
+   },
+   "enunciar": {
+    "vp": 0,
+    "fp": 0,
+    "fn": 0
+   },
+   "descrever": {
+    "vp": 1,
+    "fp": 1,
+    "fn": 0
+   },
+   "interiorizar": {
+    "vp": 4,
+    "fp": 1,
+    "fn": 0
+   },
+   "estruturar": {
+    "vp": 2,
+    "fp": 0,
+    "fn": 0
+   },
+   "focalizar": {
+    "vp": 3,
+    "fp": 0,
+    "fn": 0
+   },
+   "avaliar": {
+    "vp": 0,
+    "fp": 0,
+    "fn": 0
+   }
+  },
+  "dominante": [
+   12,
+   12
+  ],
+  "focalizador": [
+   9,
+   9
+  ],
+  "transicaoFoco": [
+   12,
+   12
+  ],
+  "modo": [
+   4,
+   4
+  ]
+ },
+ "porFuncao": {
+  "representar": {
+   "precisao": 1,
+   "cobertura": 1,
+   "f1": 1,
+   "vp": 4,
+   "fp": 0,
+   "fn": 0
+  },
+  "expor": {
+   "precisao": 1,
+   "cobertura": 1,
+   "f1": 1,
+   "vp": 1,
+   "fp": 0,
+   "fn": 0
+  },
+  "enunciar": {
+   "precisao": null,
+   "cobertura": null,
+   "f1": null,
+   "vp": 0,
+   "fp": 0,
+   "fn": 0
+  },
+  "descrever": {
+   "precisao": 0.5,
+   "cobertura": 1,
+   "f1": 0.6666666666666666,
+   "vp": 1,
+   "fp": 1,
+   "fn": 0
+  },
+  "interiorizar": {
+   "precisao": 0.8,
+   "cobertura": 1,
+   "f1": 0.888888888888889,
+   "vp": 4,
+   "fp": 1,
+   "fn": 0
+  },
+  "estruturar": {
+   "precisao": 1,
+   "cobertura": 1,
+   "f1": 1,
+   "vp": 2,
+   "fp": 0,
+   "fn": 0
+  },
+  "focalizar": {
+   "precisao": 1,
+   "cobertura": 1,
+   "f1": 1,
+   "vp": 3,
+   "fp": 0,
+   "fn": 0
+  },
+  "avaliar": {
+   "precisao": null,
+   "cobertura": null,
+   "f1": null,
+   "vp": 0,
+   "fp": 0,
+   "fn": 0
+  }
+ },
+ "f1Medio": 0.9259259259259259,
+ "erros": [
+  {
+   "arq": "cego-E-sotao.json",
+   "frase": "Fazia dois anos que ninguém subia ao sótão, desde o enterro.",
+   "erro": "descrever: sobrou"
+  },
+  {
+   "arq": "cego-E-sotao.json",
+   "frase": "— Achei! — gritou ela.",
+   "erro": "interiorizar: sobrou"
+  }
+ ]
+}

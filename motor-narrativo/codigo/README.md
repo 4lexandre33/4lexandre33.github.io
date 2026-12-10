@@ -1,0 +1,133 @@
+# Motor narrativo
+
+Marca, frase a frase, as 8 funções do narrador e mostra como cada uma **se mantém, muda ou alterna** ao longo do texto:
+
+| Função | O que o motor procura |
+|---|---|
+| **Representar** | ação no perfeito, fala de personagem, verbo de fala |
+| **Expor** | mais-que-perfeito, "desde", "porque", regras ("funcionava"), generalização |
+| **Enunciar** | narrador falando com o leitor ou da própria narração ("confesso", "esta história") |
+| **Descrever** | verbos de estado + palavras sensoriais + posição no espaço |
+| **Interiorizar** | entra numa mente; diz **quem** e o **modo** (1 psiconarração · 2 indireto livre · 3 pensamento citado) |
+| **Estruturar** | quebra de cena, título, "três dias depois", analepse, prolepse |
+| **Focalizar** | por quais olhos: verbo de percepção com sujeito, cabeçalho "POV Megumi" / "~ Gojo ~"; o foco é herdado até a próxima marca |
+| **Avaliar** | juízo do narrador ("ridículo", "felizmente", "como sempre"); no indireto livre o juízo é da personagem e é atenuado |
+
+## Como usar o userscript
+
+1. Instale o **Tampermonkey** no navegador.
+2. Abra `dist/motor-narrativo.user.js` no Tampermonkey (Painel › Utilitários › Importar arquivo, ou crie um script novo e cole o conteúdo).
+3. Entre num capítulo do **AO3** ou do **Spirit Fanfics**. Aparece o botão **◐ Analisar narração** no canto inferior direito.
+
+No painel:
+- **Grifo:** função dominante, foco (quem vê, com ⟶ onde muda e ↻ onde alterna), mente (quem pensa, com o modo 1/2/3) ou uma função só.
+- **Partitura:** uma coluna por frase, 8 faixas de função + Foco + Mente. Clique para ir até a frase.
+- **Dica:** passe o mouse numa frase para ver as etiquetas.
+- **Correção:** clique numa frase, ajuste as funções, o foco e o modo, e salve. As correções ficam guardadas por página.
+- **Exportar anotação (JSON):** gera um arquivo no formato de gabarito. Coloque em `corpus/gabarito/` e ele passa a contar na avaliação.
+- **⚙ Configurações:** lista de personagens (`Gojo|Satoru` junta apelidos), funções ligadas, sensibilidade, seletor CSS próprio e a revisão opcional com IA.
+
+No **campo de escrita** (postar capítulo), o script não mexe no seu texto: mostra a análise numa pré-visualização dentro do painel.
+
+Para testar sem Tampermonkey: abra `demo/demo-ao3.html` no navegador e rode no console
+`localStorage.setItem('gm:config', JSON.stringify({seletor:'.userstuff'}))`, recarregue e clique no botão.
+
+## Usar o motor no seu código
+
+```js
+import { analisar } from './dist/motor-narrativo.esm.js';
+const r = analisar(texto, { personagens: ['Gojo|Satoru', 'Megumi'] });
+r.frases[5].funcoes.focalizar.quem   // 'Megumi'
+r.frases[5].transicoes.focalizar     // 'muda' | 'mantem' | 'alterna'
+r.estatisticas.mudancasDeFoco
+```
+
+`dist/motor-narrativo.iife.js` expõe o mesmo como `window.MotorNarrativo` (serve para `@require` ou para o webapp).
+Cada função é um detector registrado (`criarRegistro().registrar(nome, fn)`), então dá para trocar um sem mexer nos outros.
+
+## Novidades da v0.5 · Acontecimentos
+
+`resultado.eventos` (em `engine/src/eventos.js`) lista cada acontecimento do texto com:
+
+- **o quê:** 9 tipos e 33 subtipos (conflito, movimento, comunicação, virada interior, vida e morte, relação, posse, poder, o mundo muda), mais os acontecimentos nomeados por substantivo ("a batalha", "o funeral");
+- **quem:** agente (com nome, sem nome, "eu" do narrador, "todos") e alvo; instrumento ("com a lanterna");
+- **onde e quando:** lugar da frase ou da cena, marca de tempo ("naquela noite", "três dias depois");
+- **ordem:** agora, antes (volta no tempo) ou depois (antecipação), segundo Genette;
+- **modo:** aconteceu, negado, tentado, possível, planejado, iminente (Bremond); hábito ou uma vez só;
+- **relatado:** quando o acontecimento é contado dentro de uma fala;
+- **causa e consequência:** "porque", "por isso", "fez com que";
+- **peso:** núcleo (muda o rumo) ou catálise (preenche a cena), segundo Barthes e Chatman.
+
+Também traz o resumo por cena (lugar, quando, quem age, núcleos), a linha do tempo da história, onde cada personagem está no fim, e duas sugestões novas: "Nada muda nesta cena" e acontecimento forte sem reação. No site: painel Acontecimentos com três vistas (ordem do texto, ordem da história, por cena) e modo de grifo próprio.
+
+## Novidades da v0.4
+
+- **Mundo da história** (`analisar(texto, { mundo: true })` → `resultado.mundo`): catálogo com 11 categorias e 67 subtipos (personagem, criatura, lugar, objeto, natureza, corpo, grupo, poder, acontecimento, tempo, ideia), 1.164 palavras em `engine/src/catalogo.js`. Cada entidade tem menções, frases, adjetivos ligados e primeira aparição; personagens sem nome ("o velho") e criaturas com nome entram no elenco.
+- **Relações:** conversam, aparecem juntos, possui, está em.
+- **Classes de palavras e papel semântico** (`anatomia()` em `engine/src/classes.js`): verbo, substantivo, adjetivo, advérbio e palavras fechadas, cada papel ligado à função do narrador (`MAPA_SEMANTICO`).
+- **Lacunas de teoria cobertas:** fala direta livre (`representar.fala_livre`) e retorno/frequência repetitiva (`estruturar.repeticao`); 58 subtipos no total.
+- **Biblioteca pessoal:** `termosExtras` acrescenta palavras de quem escreve; `alternativas()` dá sinônimos do mesmo subtipo.
+- **Gabarito com subtipos** e métrica "Subtipo da dominante" no avaliador.
+- No site: painel "Mundo da história", "Palavras da frase" com troca de termos e "Ensinar", dica perto do cursor.
+
+## Novidades da v0.3
+
+- **56 subtipos** nas 8 funções (`engine/src/biblioteca.js`, objeto `TAXONOMIA`); cada função ativa traz `subtipo`.
+- **Biblioteca de palavras:** 1.655 termos, 568 locuções, 6.753 formas verbais (`conjugar.js` + `casar.js`).
+- **Personagens:** `identificarPersonagens()` acha nomes sem lista, separa lugares, junta apelidos, estima gênero; `resultado.elenco` traz a ficha de cada um. Pronomes "ele/ela" são resolvidos pelo gênero.
+- **Regime de focalização por cena** em `resultado.cenas` (zero, interna fixa, interna variável, externa).
+- **Sugestões por regra** em `resultado.sugestoes`, algumas com reescrita pronta (`troca`).
+- No site: painel de sugestões com "Aplicar", elenco, subtipo no detalhe e na dica, e "Reescrever como" / "Continuar daqui" com o Claude.
+
+## Site Mesa do narrador (v0.2)
+
+Editor com grifos sob o texto, partitura, avisos ao vivo (foco trocando no meio da cena, exposição ou descrição em sequência, cena sem ninguém pensando, narrador opinando muito, frase longa), navegação por trocas de foco e frases incertas, desfazer correções, comparação entre capítulos, exportação em JSON/Markdown/texto, calibragem pelas correções (limiar por função), sugestão de personagens, dica ao passar o mouse, modo foco e revisão com Claude. A análise roda num Web Worker para não travar a digitação.
+
+## Desenvolvimento
+
+```
+npm install
+npm test                 # 59 testes (motor + userscript com jsdom)
+npm run build:site       # gera site/index.html com o motor embutido
+npm run testar:site      # teste de ponta a ponta no Chrome (precisa de puppeteer-core)
+npm run build            # gera dist/
+npm run avaliar          # compara com corpus/gabarito
+node tools/avaliar.mjs corpus/teste-cego --erros
+node tools/avaliar.mjs --sem-personagens   # sem lista de nomes
+```
+
+## Resultados atuais
+
+| Conjunto | F1 médio | Dominante | Subtipo | Focalizador | Transição de foco | Modo |
+|---|---|---|---|---|---|---|
+| Semente (40 frases, usada nos ajustes) | 91% | 93% | 89% | 100% | 98% | 92% |
+| Teste cego (12 frases, não usada nos ajustes) | 93% | 100% | 92% | 100% | 100% | 100% |
+
+**Leia com cautela.** O gabarito é pequeno e foi escrito e anotado pela mesma pessoa que ajustou o motor, então os números de verdade só aparecem com fics reais (tarefas T2 e T31). Na v0.2, expor e descrever passaram a exigir dois sinais (ou um forte) e a precisão de expor foi a 100% nos dois conjuntos; **descrever** ainda marca demais (50–67%). Textos curtos sem a lista de personagens perdem o focalizador; o site sugere nomes para adicionar.
+
+## Estrutura
+
+```
+engine/src/        motor (sem dependências)
+  schema.js        T1  formato de saída e de gabarito
+  segmentar.js     T5  frases, diálogo com travessão, abreviações
+  preprocessar.js  T6  tempos verbais, personagens
+  registro.js      T7  registro de detectores
+  detectores/      T8–T15 os 8 detectores
+  index.js         T16–T19 contexto, transições, API, IA opcional
+  lexico.js        listas de palavras (amplie aqui)
+userscript/src/    T23–T30 adaptadores, mapa frase↔página, painel, partitura, config, exportar
+corpus/gabarito/   T2/T3 semente anotada à mão
+corpus/teste-cego/ trecho anotado antes de rodar o motor
+tools/avaliar.mjs  T21 avaliação
+relatorios/        resultados (antes e depois dos ajustes, T22)
+dist/              arquivos prontos
+site/              o site "Mesa do narrador" (npm run build:site gera site/index.html)
+```
+
+## O que falta (depende de você)
+
+- **T2 · Corpus real:** 20 trechos (10 Spirit, 10 AO3), com permissão dos autores, ou fics suas.
+- **T24 · Spirit Fanfics:** os seletores do capítulo são prováveis, não confirmados; se não achar o texto, a heurística entra, e dá para informar o seletor certo em ⚙.
+- **T31–T33:** rodar nas 20 fics, corrigir no painel, exportar para `corpus/gabarito/` e rodar `npm run avaliar`. O relatório diz se vale seguir para o webapp.
+- **Revisão com IA (T19):** desligada por padrão. Envia só as frases incertas à API da Anthropic, com a sua chave. Use em textos seus ou com permissão.

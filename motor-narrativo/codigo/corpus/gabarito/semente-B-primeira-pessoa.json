@@ -1,0 +1,126 @@
+{
+ "fonte": "semente-B-primeira-pessoa",
+ "anotador": "semente escrita e anotada à mão para teste; substituir por fics reais (T2)",
+ "texto": "Eu nunca gostei de despedidas, e você vai entender por quê.\n\nNaquela noite, a estação estava vazia. As lâmpadas zumbiam sobre os trilhos e o vento trazia cheiro de chuva.\n\nKaito chegou atrasado, como sempre. Eu vi a mala dele antes de ver o rosto.\n\n— Você veio mesmo — falei.\n\nConfesso que, até hoje, não sei o que eu esperava ouvir. Talvez um pedido de desculpas. Talvez nada.\n\nEle sorriu daquele jeito idiota e subiu no trem.",
+ "frases": [
+  {
+   "texto": "Eu nunca gostei de despedidas, e você vai entender por quê.",
+   "funcoes": [
+    "enunciar",
+    "expor"
+   ],
+   "dominante": "enunciar",
+   "focalizador": "narrador",
+   "interiorizado": null,
+   "modo": null,
+   "subtipo": "apelo_leitor"
+  },
+  {
+   "texto": "Naquela noite, a estação estava vazia.",
+   "funcoes": [
+    "estruturar",
+    "descrever"
+   ],
+   "dominante": "descrever",
+   "focalizador": "narrador",
+   "interiorizado": null,
+   "modo": null,
+   "subtipo": "topografia"
+  },
+  {
+   "texto": "As lâmpadas zumbiam sobre os trilhos e o vento trazia cheiro de chuva.",
+   "funcoes": [
+    "descrever"
+   ],
+   "dominante": "descrever",
+   "focalizador": "narrador",
+   "interiorizado": null,
+   "modo": null,
+   "subtipo": "sensorial"
+  },
+  {
+   "texto": "Kaito chegou atrasado, como sempre.",
+   "funcoes": [
+    "representar",
+    "avaliar"
+   ],
+   "dominante": "representar",
+   "focalizador": "narrador",
+   "interiorizado": null,
+   "modo": null,
+   "subtipo": "movimento"
+  },
+  {
+   "texto": "Eu vi a mala dele antes de ver o rosto.",
+   "funcoes": [
+    "representar",
+    "focalizar"
+   ],
+   "dominante": "focalizar",
+   "focalizador": "narrador",
+   "interiorizado": null,
+   "modo": null,
+   "subtipo": "percepcao"
+  },
+  {
+   "texto": "— Você veio mesmo — falei.",
+   "funcoes": [
+    "representar"
+   ],
+   "dominante": "representar",
+   "focalizador": "narrador",
+   "interiorizado": null,
+   "modo": null,
+   "subtipo": "fala_direta"
+  },
+  {
+   "texto": "Confesso que, até hoje, não sei o que eu esperava ouvir.",
+   "funcoes": [
+    "enunciar",
+    "interiorizar"
+   ],
+   "dominante": "enunciar",
+   "focalizador": "narrador",
+   "interiorizado": "narrador",
+   "modo": 1,
+   "subtipo": "intrusao"
+  },
+  {
+   "texto": "Talvez um pedido de desculpas.",
+   "funcoes": [
+    "interiorizar"
+   ],
+   "dominante": "interiorizar",
+   "focalizador": "narrador",
+   "interiorizado": "narrador",
+   "modo": 2,
+   "subtipo": "duvida"
+  },
+  {
+   "texto": "Talvez nada.",
+   "funcoes": [
+    "interiorizar"
+   ],
+   "dominante": "interiorizar",
+   "focalizador": "narrador",
+   "interiorizado": "narrador",
+   "modo": 2,
+   "subtipo": "duvida"
+  },
+  {
+   "texto": "Ele sorriu daquele jeito idiota e subiu no trem.",
+   "funcoes": [
+    "representar",
+    "avaliar"
+   ],
+   "dominante": "representar",
+   "focalizador": "narrador",
+   "interiorizado": null,
+   "modo": null,
+   "subtipo": "gesto"
+  }
+ ],
+ "personagens": [
+  "Kaito"
+ ]
+}

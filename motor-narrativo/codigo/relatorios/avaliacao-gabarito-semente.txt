@@ -1,0 +1,19 @@
+Gabarito: 4 arquivos, 40 frases (0 com segmentação diferente)
+
+Função          Precisão  Cobertura   F1
+representar       94%       94%       94%
+expor            100%       75%       86%
+enunciar         100%      100%      100%
+descrever         57%       80%       67%
+interiorizar     100%      100%      100%
+estruturar       100%      100%      100%
+focalizar        100%      100%      100%
+avaliar           67%      100%       80%
+média                                 91%
+
+Dominante certa ........   93%  (37/40)
+Focalizador certo ......  100%  (35/35)
+Transição de foco ......   98%  (39/40)
+Modo de interiorização .   92%  (12/13)
+
+Relatório salvo em relatorios/avaliacao-gabarito-semente.json

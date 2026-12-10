@@ -1,0 +1,327 @@
+import { describe, it, expect } from 'vitest';
+import { analisar, segmentar, calcularTransicoes, FUNCOES, paraGabarito, refinarComIA } from '../src/index.js';
+import * as D from '../src/detectores/index.js';
+import { preprocessar, detectarPersonagens, tempoDe } from '../src/preprocessar.js';
+import { u } from '../src/re.js';
+
+const ctxBase = (extra = {}) => ({
+  personagens: new Map([['gojo', 'Gojo'], ['megumi', 'Megumi'], ['nobara', 'Nobara']]),
+  narrador: { pessoa: 3 }, focoAtual: null, ultimaMente: null, ultimoNome: null, anterior: null, depoisDeQuebra: false,
+  ...extra,
+});
+function rodar(det, texto, tipo = 'narracao', ctx = ctxBase()) {
+  const frase = { texto, tipo, fala: tipo === 'dialogo' ? 1 : 0, paragrafo: 0 };
+  return det(frase, preprocessar(frase, ctx.personagens), ctx);
+}
+
+describe('T5 · segmentar', () => {
+  it('não corta em abreviações', () => {
+    const f = segmentar('O Sr. Gojo chegou. Ela riu.');
+    expect(f.map((x) => x.texto)).toEqual(['O Sr. Gojo chegou.', 'Ela riu.']);
+  });
+  it('separa fala e narração no mesmo parágrafo', () => {
+    const f = segmentar('— Vamos. — Ele se levantou e saiu.');
+    expect(f).toHaveLength(2);
+    expect(f[0].tipo).toBe('dialogo');
+    expect(f[1].tipo).toBe('narracao');
+  });
+  it('mantém a atribuição junto da fala', () => {
+    const f = segmentar('— Vamos? — disse ele.');
+    expect(f).toHaveLength(1);
+    expect(f[0].tipo).toBe('dialogo');
+  });
+  it('reconhece quebra de cena e cabeçalho de POV', () => {
+    const f = segmentar('Texto.\n\n***\n\nPOV Megumi\n\nOutro texto.');
+    expect(f.map((x) => x.tipo)).toEqual(['narracao', 'quebra', 'titulo', 'narracao']);
+  });
+  it('guarda posições exatas no texto original', () => {
+    const t = 'Primeira frase.  Segunda frase!\nTerceira.';
+    for (const f of segmentar(t)) expect(t.slice(f.inicio, f.fim)).toBe(f.texto);
+  });
+});
+
+describe('T6 · pré-processar', () => {
+  it('reconhece tempos verbais por terminação', () => {
+    expect(tempoDe('olhou')).toBe('perfeito');
+    expect(tempoDe('caminhava')).toBe('imperfeito');
+    expect(tempoDe('cruzara')).toBe('mais_que_perfeito');
+    expect(tempoDe('diria')).toBe('futuro_pret');
+    expect(tempoDe('família')).toBe(null);
+  });
+  it('não confunde nome próprio com verbo', () => {
+    const p = preprocessar({ texto: 'Nobara fingiu ler.', tipo: 'narracao' }, new Map([['nobara', 'Nobara']]));
+    expect(p.tempos.mais_que_perfeito).toBe(0);
+  });
+  it('detecta personagens repetidos e respeita apelidos', () => {
+    const frases = segmentar('Ontem Kaito chegou. Depois Kaito saiu. Satoru riu.');
+    const p = detectarPersonagens(frases, ['Gojo|Satoru']);
+    expect(p.get('kaito')).toBe('Kaito');
+    expect(p.get('satoru')).toBe('Gojo');
+  });
+});
+
+describe('T8–T15 · detectores', () => {
+  it('representar: ação no perfeito e fala', () => {
+    expect(rodar(D.representar, 'Megumi saltou para trás e rolou pelo chão.').score).toBeGreaterThan(0.5);
+    expect(rodar(D.representar, '— Vamos — disse ele.', 'dialogo').score).toBeGreaterThan(0.6);
+  });
+  it('expor: passado anterior e regras', () => {
+    expect(rodar(D.expor, 'Desde que cruzara o portal, o Infinito funcionava pela metade.').score).toBeGreaterThan(0.6);
+    expect(rodar(D.expor, 'Ele correu.').score).toBeLessThan(0.35);
+  });
+  it('enunciar: narrador fala com o leitor', () => {
+    expect(rodar(D.enunciar, 'Caro leitor, esta história não termina bem.').score).toBeGreaterThan(0.6);
+    expect(rodar(D.enunciar, 'Ela abriu a porta.').score).toBe(0);
+  });
+  it('descrever: estado + sensorial + espaço', () => {
+    expect(rodar(D.descrever, 'O ar era quente e a ponte se estendia sobre um rio escuro.').score).toBeGreaterThan(0.6);
+    expect(rodar(D.descrever, 'Não era justo?').score).toBeLessThan(0.35);
+  });
+  it('interiorizar: três modos de Cohn', () => {
+    const m1 = rodar(D.interiorizar, 'Megumi sentia uma raiva antiga crescer.');
+    expect(m1.modo).toBe(1);
+    expect(m1.quem).toBe('Megumi');
+    const m2 = rodar(D.interiorizar, 'Por que ela tinha que ser tão bonita?', 'narracao', ctxBase({ focoAtual: 'Nobara' }));
+    expect(m2.modo).toBe(2);
+    expect(m2.quem).toBe('Nobara');
+    const m3 = rodar(D.interiorizar, '*Fala alguma coisa*, pensou Nobara.');
+    expect(m3.modo).toBe(3);
+  });
+  it('estruturar: transição de tempo e quebra', () => {
+    expect(rodar(D.estruturar, 'Três dias depois, tudo tinha mudado.').score).toBeGreaterThan(0.6);
+    expect(rodar(D.estruturar, '***', 'quebra').score).toBeGreaterThan(0.9);
+  });
+  it('focalizar: percepção dá o nome de quem vê', () => {
+    const r = rodar(D.focalizar, 'Megumi observou o sensei parado.');
+    expect(r.quem).toBe('Megumi');
+    expect(r.score).toBeGreaterThan(0.5);
+    const pov = rodar(D.focalizar, 'POV Gojo', 'titulo');
+    expect(pov.quem).toBe('Gojo');
+  });
+  it('avaliar: juízo do narrador, mas não o de dentro das aspas', () => {
+    expect(rodar(D.avaliar, 'Era um plano ridículo, obviamente.').score).toBeGreaterThan(0.6);
+    expect(rodar(D.avaliar, '*Que idiota*, pensou ela.').score).toBeLessThan(0.35);
+  });
+});
+
+describe('T16–T18 · contexto, transições e API', () => {
+  const texto = 'POV Gojo\n\nGojo olhou para o céu. Outro mundo?\n\n~ Megumi ~\n\nMegumi viu o sensei.\n\n~ Gojo ~\n\nGojo riu.';
+  const r = analisar(texto, { personagens: ['Gojo', 'Megumi'] });
+
+  it('devolve as 8 funções em toda frase', () => {
+    for (const f of r.frases) expect(Object.keys(f.funcoes).sort()).toEqual([...FUNCOES].sort());
+  });
+  it('o foco é herdado até uma marca nova', () => {
+    const outro = r.frases.find((f) => f.texto === 'Outro mundo?');
+    expect(outro.funcoes.focalizar.quem).toBe('Gojo');
+    expect(outro.funcoes.focalizar.marcado).toBe(false);
+  });
+  it('marca mudança e alternância de foco (A → B → A)', () => {
+    const tipos = r.transicoes.focalizar.map((t) => `${t.antes ?? '∅'}→${t.depois}:${t.tipo}`);
+    expect(tipos).toContain('Gojo→Megumi:muda');
+    expect(tipos).toContain('Megumi→Gojo:alterna');
+  });
+  it('estatísticas contam mudanças e alternâncias', () => {
+    expect(r.estatisticas.mudancasDeFoco).toBe(1);
+    expect(r.estatisticas.alternanciasDeFoco).toBe(1);
+  });
+  it('calcularTransicoes classifica mantém/muda/alterna em booleanos', () => {
+    const fr = [true, true, false, true].map((a) => ({ funcoes: Object.fromEntries(FUNCOES.map((n) => [n, { ativo: n === 'descrever' ? a : false }])) }));
+    calcularTransicoes(fr);
+    expect(fr.map((f) => f.transicoes.descrever)).toEqual(['mantem', 'mantem', 'muda', 'alterna']);
+  });
+  it('funções desligadas ficam zeradas', () => {
+    const r2 = analisar('Gojo olhou o céu.', { funcoes: ['representar'] });
+    expect(r2.frases[0].funcoes.focalizar.score).toBe(0);
+  });
+  it('paraGabarito produz o formato que o avaliador lê', () => {
+    const g = paraGabarito(r, 'teste');
+    expect(g.frases[0]).toHaveProperty('funcoes');
+    expect(g.frases[0]).toHaveProperty('focalizador');
+  });
+  it('aguenta texto vazio', () => {
+    expect(analisar('').frases).toEqual([]);
+  });
+});
+
+describe('T19 · camada de IA (com resposta simulada)', () => {
+  it('aplica a revisão nas frases incertas', async () => {
+    const r = analisar('Ela ficou ali. O resto não importava.');
+    const falso = async () => JSON.stringify(r.frases.map((f) => ({ i: f.indice, funcoes: ['interiorizar'], dominante: 'interiorizar', focalizador: null, interiorizado: 'Ela', modo: 2 })));
+    const { revisadas } = await refinarComIA(r, falso, { limiar: 1 });
+    expect(revisadas).toBeGreaterThan(0);
+    expect(r.frases[0].dominante).toBe('interiorizar');
+    expect(r.frases[0].fonte).toBe('ia');
+  });
+});
+
+describe('fronteira de palavra com acento', () => {
+  it('u() entende "atrás" e "é"', () => {
+    expect(u(/\banos atrás\b/i).test('Dois anos atrás, ela partiu')).toBe(true);
+    expect(u(/\bé claro\b/i).test('e é claro que sim')).toBe(true);
+  });
+});
+
+describe('itálico vindo do HTML', () => {
+  it('pensamento em itálico vira monólogo citado (modo 3) e não conta como juízo do narrador', () => {
+    const t = 'Fala alguma coisa, idiota, pensou Nobara.';
+    const r = analisar(t, { personagens: ['Nobara'], italicos: [[0, 25]] });
+    expect(r.frases[0].funcoes.interiorizar.modo).toBe(3);
+    expect(r.frases[0].funcoes.avaliar.ativo).toBe(false);
+  });
+});
+
+describe('melhorias v0.2', () => {
+  it('limiares por função: subir o de avaliar desliga avaliações fracas', async () => {
+    const { analisar: a } = await import('../src/index.js');
+    const t = 'Era um plano ridículo.';
+    expect(a(t).frases[0].funcoes.avaliar.ativo).toBe(true);
+    expect(a(t, { limiares: { avaliar: 0.9 } }).frases[0].funcoes.avaliar.ativo).toBe(false);
+  });
+  it('sugere personagens que aparecem uma vez como sujeito', async () => {
+    const { sugerirPersonagens } = await import('../src/index.js');
+    const s = sugerirPersonagens('Megumi saltou para trás. Ontem choveu. Ele riu.', []);
+    expect(s.map((x) => x.nome)).toContain('Megumi');
+    expect(s.map((x) => x.nome)).not.toContain('Ontem');
+  });
+  it('calibragem sobe o limiar da função que a pessoa vive desmarcando', async () => {
+    const { calibrarLimiares } = await import('../src/index.js');
+    const pares = [1, 2, 3].map(() => ({ antes: ['descrever', 'representar'], depois: ['representar'] }));
+    expect(calibrarLimiares(pares).descrever).toBeGreaterThan(0.35);
+  });
+});
+
+describe('v0.3 · subtipos, biblioteca, personagens e sugestões', () => {
+  it('conjugador gera formas regulares e irregulares', async () => {
+    const { formas } = await import('../src/conjugar.js');
+    expect(formas('lembrar').has('lembrou')).toBe(true);
+    expect(formas('ficar').has('fiquei')).toBe(true);
+    expect(formas('dar').has('deu')).toBe(true);
+    expect(formas('compor').has('compôs')).toBe(true);
+  });
+  it('casa locuções com verbo conjugado e clítico', async () => {
+    const { casar } = await import('../src/casar.js');
+    expect(casar('Ela deu de ombros.').porSub['representar.gesto']).toBeGreaterThan(0);
+    expect(casar('Ele se deu conta do erro.').porSub['interiorizar.pensamento']).toBeGreaterThan(0);
+    expect(casar('Mal sabia ela o que viria.').porSub['estruturar.prolepse']).toBeGreaterThan(0);
+  });
+  it('dá subtipo às funções ativas', () => {
+    const r = analisar('Lia empurrou a porta.\nDiziam que o avô fora feiticeiro.\nTrês dias depois, a casa estava vazia.', { personagens: ['Lia'], sugestoes: false });
+    expect(r.frases[0].funcoes.representar.subtipo).toBe('acao');
+    expect(r.frases[1].funcoes.expor.subtipo).toBe('rumor');
+    expect(r.frases[2].funcoes.estruturar.subtipo).toBe('elipse');
+  });
+  it('identifica personagens, gênero e separa lugar', async () => {
+    const { identificarPersonagens } = await import('../src/personagens.js');
+    const fr = segmentar('Nobara chegou cansada. Ela olhou para Maki.\n— Vamos para Sendai — disse Maki.\nA garota Maki riu.');
+    const { lista } = identificarPersonagens(fr, []);
+    const por = Object.fromEntries(lista.map((p) => [p.nome, p]));
+    expect(por.Nobara.genero).toBe('f');
+    expect(por.Maki.tipo).toBe('personagem');
+    expect(por.Sendai?.tipo).not.toBe('personagem');
+  });
+  it('resolve "ela" para a personagem feminina, não para o foco masculino', () => {
+    const r = analisar('POV Gojo\nGojo viu Nobara entrar.\nEla sentia uma raiva antiga.', { personagens: ['Gojo', 'Nobara'], sugestoes: false });
+    expect(r.frases[2].funcoes.interiorizar.quem).toBe('Nobara');
+  });
+  it('classifica o regime de focalização da cena', () => {
+    const r = analisar('Gojo pensou no passado. Megumi sentia medo.', { personagens: ['Gojo', 'Megumi'], sugestoes: false });
+    expect(r.cenas[0].regime).toBe('zero');
+  });
+  it('sugere tirar o filtro e oferece a reescrita', () => {
+    const r = analisar('POV Lia\nLia entrou.\nEla percebeu que a porta estava aberta.', { personagens: ['Lia'] });
+    const s = r.sugestoes.find((x) => x.regra === 'filtro');
+    expect(s.troca.para).toBe('A porta estava aberta.');
+  });
+});
+
+describe('v0.4 · mundo da história, classes de palavras e lacunas', () => {
+  it('reconhece personagens com e sem nome, criaturas, lugares, objetos e poderes', async () => {
+    const { analisar: a } = await import('../src/index.js');
+    const r = a('Lia empurrou a porta do sótão. Uma espada enferrujada pendia da parede.\nO velho sorriu. O dragão Ignis sobrevoava o reino de Aldoria.\nA técnica amaldiçoada era proibida. Lia riu.', { sugestoes: false });
+    const tem = (cat, nome) => r.mundo.entidades.some((e) => e.categoria === cat && e.nome === nome);
+    expect(tem('personagem', 'Lia')).toBe(true);
+    expect(tem('personagem', 'o velho')).toBe(true);
+    expect(tem('criatura', 'dragão')).toBe(true);
+    expect(tem('lugar', 'Aldoria')).toBe(true);
+    expect(tem('objeto', 'espada')).toBe(true);
+    expect(tem('poder', 'técnica amaldiçoada')).toBe(true);
+    expect(r.mundo.entidades.find((e) => e.nome === 'espada').atributos).toContain('enferrujada');
+    expect(r.elenco.find((p) => p.nome === 'Ignis').natureza).toBe('dragão');
+  });
+  it('acha relações: conversam e possui', async () => {
+    const { analisar: a } = await import('../src/index.js');
+    const r = a('— Desce daí! — gritou Teo.\n— Já vou! — respondeu Lia.\nA espada de Lia brilhava. Teo e Lia riram.', { personagens: ['Lia', 'Teo'], sugestoes: false });
+    const tipos = r.mundo.relacoes.map((x) => `${x.tipo}:${x.a}:${x.b}`);
+    expect(tipos).toContain('conversam:Lia:Teo');
+    expect(tipos).toContain('possui:Lia:espada');
+  });
+  it('classifica as palavras e o papel de cada uma', async () => {
+    const { anatomia } = await import('../src/index.js');
+    const t = anatomia('Ela sorriu calmamente, mas o velho estava cansado sob a chuva.');
+    const por = Object.fromEntries(t.map((x) => [x.t, x]));
+    expect(por.sorriu.classe).toBe('verbo');
+    expect(por.calmamente.classe).toBe('advérbio');
+    expect(por.velho.sem).toBe('personagem.sem_nome');
+    expect(por.estava.sem).toBe('ligação');
+    expect(por.cansado.classe).toBe('adjetivo');
+    expect(por.chuva.sem).toBe('natureza.fenomeno');
+  });
+  it('detecta fala direta livre e retorno de um fato', async () => {
+    const { analisar: a } = await import('../src/index.js');
+    const r = a('Ela bateu a porta. Você não manda em mim, nunca mandou.\nO sensei caiu do céu e derrubou o café quente.\nO vento soprou.\nNinguém falou.\nDe novo, o sensei caiu do céu e derrubou o café quente.', { sugestoes: false });
+    expect(r.frases[1].funcoes.representar.subtipo).toBe('fala_livre');
+    expect(r.frases[5].funcoes.estruturar.subtipo).toBe('repeticao');
+  });
+  it('termos pessoais entram na análise e alternativas vêm do mesmo subtipo', async () => {
+    const { analisar: a, alternativas } = await import('../src/index.js');
+    const r = a('Ela fez cara de paisagem.', { termosExtras: [{ chave: 'representar.gesto', termo: 'cara de paisagem' }], sugestoes: false });
+    expect(r.frases[0].funcoes.representar.subtipo).toBe('gesto');
+    expect(alternativas('representar.gesto', 'dar de ombros').length).toBeGreaterThan(3);
+  });
+});
+
+describe('v0.5 · acontecimentos', () => {
+  const T = `Naquela noite, Lia entrou no sótão com a lanterna. O velho tinha morrido anos atrás, e ninguém abria aquela porta desde o funeral. Ela abriu o baú e encontrou a espada do avô.
+— Você não devia estar aqui — disse Teo, que subiu a escada atrás dela.
+Lia não respondeu. Por isso Teo agarrou o braço dela.
+Se o dragão acordasse, todos morreriam. De repente, o chão tremeu.
+
+***
+
+Todas as manhãs, Teo corria até o rio.`;
+  const r = analisar(T, { personagens: ['Lia', 'Teo'] });
+  const ev = r.eventos.eventos;
+  const achar = (v) => ev.find((e) => e.verbo.includes(v));
+  it('acha tipo, agente, lugar e quando', () => {
+    const e = achar('entrou');
+    expect(e.tipo + '.' + e.subtipo).toBe('movimento.chegada');
+    expect(e.agente).toBe('Lia');
+    expect(e.lugar).toBe('sótão');
+    expect(e.quando).toBe('naquela noite');
+    expect(e.nucleo).toBe(true);
+  });
+  it('mais-que-perfeito vai para antes; ninguém nega', () => {
+    expect(achar('morrido').ordem).toBe('antes');
+    expect(achar('abria').modo).toBe('negado');
+  });
+  it('alvo não é o dono do objeto', () => {
+    expect(achar('encontrou').alvo).toBe('espada');
+  });
+  it('possível, causa e hábito', () => {
+    expect(achar('morreriam').modo).toBe('possível');
+    expect(achar('agarrou').causas.length).toBe(1);
+    expect(achar('corria').frequencia).toBe('habitual');
+  });
+  it('substantivo não vira verbo e acontecimento nominal entra', () => {
+    const r2 = analisar('Teo tentou esquecer a batalha.', { personagens: ['Teo'] });
+    expect(r2.eventos.eventos.some((e) => e.verbo === 'batalha' && !e.nominal)).toBe(false);
+    expect(r2.eventos.eventos.some((e) => e.nominal && e.tipo === 'conflito')).toBe(true);
+  });
+  it('fala vira acontecimento relatado; cenas e posições', () => {
+    const r3 = analisar('— Eu matei o guarda ontem — disse Teo.', { personagens: ['Teo'] });
+    expect(r3.eventos.eventos[0].relatado).toBe(true);
+    expect(r.eventos.cenas.length).toBe(2);
+    expect(r.eventos.posicoes.Teo).toBe('rio');
+  });
+});

@@ -1,0 +1,632 @@
+/**
+ * T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.
+ *
+ *   import { analisar } from 'motor-narrativo';
+ *   const r = analisar(texto, { personagens: ['Gojo|Satoru', 'Megumi'] });
+ *   r.frases[3].funcoes.focalizar.quem      // 'Megumi'
+ *   r.frases[3].transicoes.focalizar        // 'muda'
+ */
+import { FUNCOES, VERSAO, LIMIAR_PADRAO, funcaoVazia } from './schema.js';
+import { segmentar } from './segmentar.js';
+import { preprocessar, detectarPersonagens } from './preprocessar.js';
+import { identificarPersonagens } from './personagens.js';
+import { casar, tamanhoDaBiblioteca, alternativas } from './casar.js';
+import { reconhecerMundo } from './entidades.js';
+import { anatomia, MAPA_SEMANTICO } from './classes.js';
+import { CATEGORIAS } from './catalogo.js';
+import { TAXONOMIA, BIBLIOTECA } from './biblioteca.js';
+import { u } from './re.js';
+import { sugerir } from './sugestoes.js';
+import { extrairEventos, TIPOS_EVENTO, descreverEvento } from './eventos.js';
+import { criarRegistro } from './registro.js';
+import { DETECTORES } from './detectores/index.js';
+
+export { FUNCOES, VERSAO } from './schema.js';
+export { segmentar } from './segmentar.js';
+export { criarRegistro, pontuar } from './registro.js';
+export { DETECTORES } from './detectores/index.js';
+
+/** Registro padrão com os 8 detectores. Pode ser trocado em opcoes.registro. */
+export function registroPadrao() {
+  const r = criarRegistro();
+  for (const nome of FUNCOES) r.registrar(nome, DETECTORES[nome]);
+  return r;
+}
+
+function pessoaDoNarrador(frases, pres) {
+  let primeira = 0;
+  let narr = 0;
+  frases.forEach((f, i) => {
+    if (f.tipo !== 'narracao') return;
+    narr++;
+    if (pres[i].primeiraPessoa > 0) primeira++;
+  });
+  return narr && primeira / narr >= 0.2 ? 1 : 3;
+}
+
+/**
+ * Analisa um texto.
+ * @param {string} texto
+ * @param {Object} [opcoes]
+ * @param {string[]} [opcoes.personagens]  nomes; use "Gojo|Satoru" para apelidos do mesmo personagem
+ * @param {number}   [opcoes.limiar]       score mínimo para uma função ficar ativa (padrão 0,35)
+ * @param {Object}   [opcoes.limiares]     limiar próprio por função, ex.: { avaliar: 0.45 }
+ * @param {Array}    [opcoes.italicos]     faixas [inicio, fim] em itálico (vindas do HTML)
+ * @param {string[]} [opcoes.funcoes]      funções ligadas (padrão: as 8)
+ * @param {Object}   [opcoes.registro]     registro de detectores próprio
+ * @returns {import('./schema.js').Resultado}
+ */
+export function analisar(texto, opcoes = {}) {
+  const limiar = opcoes.limiar ?? LIMIAR_PADRAO;
+  const limiares = opcoes.limiares || {};  // limiar por função (calibragem pelas correções)
+  const ligadas = new Set(opcoes.funcoes || FUNCOES);
+  const registro = opcoes.registro || registroPadrao();
+
+  const base = segmentar(String(texto || ''));
+  marcarItalicos(base, opcoes.italicos || []);
+  const ident = identificarPersonagens(base, opcoes.personagens || []);
+  const personagens = ident.mapa;
+  // nomes que só o método antigo achava continuam valendo
+  for (const [k, v] of detectarPersonagens(base, opcoes.personagens || [])) if (!personagens.has(k)) personagens.set(k, v);
+  const pres = base.map((f) => preprocessar(f, personagens));
+  const narrador = { pessoa: opcoes.pessoa || pessoaDoNarrador(base, pres) };
+  const mundo = opcoes.mundo === false ? null : reconhecerMundo(base, ident, narrador);
+  const extras = Array.isArray(opcoes.termosExtras) ? opcoes.termosExtras.filter((x) => x && x.chave && x.termo) : [];
+
+  const ctx = {
+    personagens,
+    narrador,
+    focoAtual: narrador.pessoa === 1 ? 'narrador' : null,
+    ultimaMente: null,
+    ultimoNome: null,
+    ultimoPorGenero: { m: null, f: null },
+    resolverPronome(p) {
+      const g = p === 'ele' || p === 'eles' || p === 'dele' ? 'm' : p === 'ela' || p === 'elas' || p === 'dela' ? 'f' : null;
+      if (!g) return null;
+      const c = ctx.ultimoPorGenero[g];
+      if (c) return c;
+      // sem candidato desse gênero: o foco atual só serve se o gênero dele não contradiz
+      const gf = ident.genero.get(ctx.focoAtual);
+      return ctx.focoAtual && (!gf || gf === g) ? ctx.focoAtual : null;
+    },
+    anterior: null,
+    depoisDeQuebra: true,
+  };
+
+  const frases = base.map((f, i) => {
+    const brutos = registro.executar(f, pres[i], ctx);
+    // No indireto livre, o juízo e a dúvida são da personagem, não do narrador
+    if (brutos.interiorizar?.modo === 2 && brutos.interiorizar.score >= limiar && brutos.avaliar) {
+      brutos.avaliar = { ...brutos.avaliar, score: brutos.avaliar.score * 0.5, pistas: [...brutos.avaliar.pistas, '(atenuado: juízo da personagem no indireto livre)'] };
+      if (brutos.descrever) brutos.descrever = { ...brutos.descrever, score: brutos.descrever.score * 0.7, pistas: [...brutos.descrever.pistas, '(atenuado: dentro do pensamento)'] };
+    }
+    // Expor e descrever só acendem com dois sinais, ou um sinal forte (evita marcar demais)
+    for (const nome of ['expor', 'descrever']) {
+      const b = brutos[nome];
+      if (b && b.score > 0 && b.score < 0.55 && (b.pistas || []).filter((p) => !p.startsWith('(')).length < 2) {
+        brutos[nome] = { ...b, score: b.score * 0.7, pistas: [...b.pistas, '(atenuado: sinal único)'] };
+      }
+    }
+    const funcoes = {};
+    for (const nome of FUNCOES) {
+      const r = ligadas.has(nome) && brutos[nome] ? brutos[nome] : funcaoVazia();
+      funcoes[nome] = { ...r, ativo: r.score >= (limiares[nome] ?? limiar) };
+    }
+
+    // biblioteca: reforça as funções e escolhe o subtipo de cada uma
+    const lex = f.tipo === 'quebra' || f.tipo === 'titulo' ? { porSub: {}, achados: [] } : casar(f.texto, extras);
+    votarPorEntidades(lex, mundo ? mundo.mencoesPorFrase[i] : []);
+    aplicarBiblioteca(funcoes, lex, f, pres[i], limiar, limiares, ligadas);
+    falaLivre(funcoes, f, pres[i], narrador, limiar);
+
+    // T16 · contexto: o foco vale até aparecer uma marca de mudança.
+    // Uma marca fraca (abaixo do limiar) só define o foco quando ainda não há nenhum.
+    const foc = funcoes.focalizar;
+    if (foc.quem && (foc.ativo || !ctx.focoAtual)) {
+      ctx.focoAtual = foc.quem;
+      foc.marcado = foc.ativo;
+    } else {
+      foc.quem = ctx.focoAtual;
+      foc.marcado = false;
+      foc.ativo = false;
+    }
+    const intr = funcoes.interiorizar;
+    if (intr.ativo) {
+      if (!intr.quem) intr.quem = ctx.focoAtual;
+      if (intr.quem) ctx.ultimaMente = intr.quem;
+      // entrar no indireto livre ou no pensamento citado de alguém implica olhar por ele
+      if (!ctx.focoAtual && intr.quem && intr.modo >= 2) {
+        ctx.focoAtual = intr.quem;
+        foc.quem = intr.quem;
+      }
+    } else {
+      intr.quem = null;
+      intr.modo = null;
+    }
+
+    const ordenadas = FUNCOES.map((n) => [n, funcoes[n].score]).sort((a, b) => b[1] - a[1]);
+    let dominante = ordenadas[0][1] > 0 ? ordenadas[0][0] : (f.tipo === 'dialogo' ? 'representar' : 'representar');
+    if (f.tipo === 'quebra' || f.tipo === 'titulo') dominante = funcoes.focalizar.marcado ? 'focalizar' : 'estruturar';
+    const confianca = Math.max(0, ordenadas[0][1] - ordenadas[1][1]);
+
+    for (const n of FUNCOES) if (!funcoes[n].ativo) funcoes[n].subtipo = null;
+    const frase = {
+      indice: i,
+      texto: f.texto,
+      inicio: f.inicio,
+      fim: f.fim,
+      paragrafo: f.paragrafo,
+      tipo: f.tipo,
+      ...(f.italicos ? { italicos: f.italicos } : {}),
+      funcoes,
+      termos: lex.achados.filter((a) => !a.entidade).slice(0, 12).map((a) => ({ chave: a.chave, termo: a.termo })),
+      entidades: mundo ? mundo.mencoesPorFrase[i].map((m) => ({ nome: m.nome, categoria: m.categoria, subtipo: m.subtipo, ini: m.ini, fim: m.fim })) : [],
+      dominante,
+      confianca: Math.round(confianca * 100) / 100,
+    };
+
+    if (f.tipo === 'narracao' && pres[i].nomes.length) {
+      ctx.ultimoNome = pres[i].nomes[0].nome;
+      for (const n of [...pres[i].nomes].reverse()) { const g = ident.genero.get(n.nome); if (g) ctx.ultimoPorGenero[g] = n.nome; }
+      const g0 = ident.genero.get(pres[i].nomes[0].nome);
+      if (g0) ctx.ultimoPorGenero[g0] = pres[i].nomes[0].nome; // o sujeito pesa mais
+    }
+    if (f.tipo === 'quebra') ctx.focoAtual = narrador.pessoa === 1 ? 'narrador' : ctx.focoAtual;
+    ctx.depoisDeQuebra = f.tipo === 'quebra' || f.tipo === 'titulo' ? true : (ctx.depoisDeQuebra && f.tipo !== 'narracao');
+    ctx.anterior = f;
+    return frase;
+  });
+
+  preencherFocoDaCena(frases);
+  marcarGanchos(frases);
+  marcarRepeticoes(frases);
+  const transicoes = calcularTransicoes(frases);
+  const resultado = {
+    versao: VERSAO,
+    narrador,
+    personagens: [...new Set(personagens.values())],
+    elenco: ident.lista.map((p) => ({ ...p, noFoco: 0, naMente: 0 })),
+    frases,
+    transicoes,
+    cenas: cenas(frases, ident.genero),
+    mundo: mundo ? { entidades: mundo.entidades, porCategoria: mundo.porCategoria, relacoes: mundo.relacoes } : null,
+    estatisticas: estatisticas(frases, transicoes),
+  };
+  const narr = frases.filter((f) => f.tipo === 'narracao').length || 1;
+  const maxMenc = Math.max(1, ...resultado.elenco.map((p) => p.mencoes));
+  for (const p of resultado.elenco) {
+    p.noFoco = resultado.estatisticas.focalizadores[p.nome] || 0;
+    p.naMente = frases.filter((f) => f.funcoes.interiorizar.quem === p.nome).length;
+    // papel na narrativa: principal (carrega o foco ou é o mais citado), secundário, figurante
+    p.papel = p.tipo !== 'personagem' ? null : (p.noFoco / narr >= 0.3 || p.mencoes === maxMenc) && p.mencoes >= 2 ? 'principal' : p.mencoes >= 3 || p.falas >= 2 ? 'secundário' : 'figurante';
+    const fi = mundo && mundo.entidades.find((e) => e.categoria === 'personagem' && e.nome === p.nome);
+    if (fi) { p.natureza = fi.natureza || p.criatura || 'pessoa'; p.atributos = fi.atributos; }
+    p.relacoes = mundo ? mundo.relacoes.filter((r) => r.a === p.nome || r.b === p.nome).slice(0, 6) : [];
+  }
+  if (opcoes.eventos !== false && mundo) {
+    resultado.eventos = extrairEventos(frases, ident, mundo, narrador);
+    for (const f of frases) f.eventos = [];
+    for (const e of resultado.eventos.eventos) frases[e.frase].eventos.push(e.id);
+    for (const p of resultado.elenco) {
+      const meus = resultado.eventos.eventos.filter((e) => e.agente === p.nome && !e.relatado);
+      p.acoes = meus.length;
+      p.nucleos = meus.filter((e) => e.nucleo).length;
+      p.ondeEsta = resultado.eventos.posicoes[p.nome] || null;
+    }
+  } else resultado.eventos = null;
+  if (opcoes.sugestoes !== false) resultado.sugestoes = sugerir(resultado);
+  return resultado;
+}
+
+/**
+ * Itálico vem do HTML (<em>, <i>), que o texto puro perde. O userscript passa as faixas
+ * em opcoes.italicos = [[inicio, fim], ...]; cada frase guarda os trechos em itálico.
+ */
+function marcarItalicos(frases, faixas) {
+  if (!faixas.length) return;
+  for (const f of frases) {
+    const trechos = [];
+    for (const [a, b] of faixas) {
+      const ini = Math.max(a, f.inicio);
+      const fim = Math.min(b, f.fim);
+      if (fim > ini) trechos.push(f.texto.slice(ini - f.inicio, fim - f.inicio));
+    }
+    if (trechos.length) f.italicos = trechos;
+  }
+}
+
+/**
+ * O ponto de vista de uma cena costuma se revelar nas primeiras frases.
+ * Frases do começo da cena sem foco recebem o primeiro foco que aparecer nela.
+ */
+function preencherFocoDaCena(frases) {
+  let inicio = 0;
+  const fechar = (fim) => {
+    const primeira = frases.slice(inicio, fim).find((f) => f.funcoes.focalizar.quem);
+    if (!primeira) return;
+    for (let k = inicio; k < fim && !frases[k].funcoes.focalizar.quem; k++) {
+      if (frases[k].tipo !== 'quebra') frases[k].funcoes.focalizar.quem = primeira.funcoes.focalizar.quem;
+    }
+  };
+  frases.forEach((f, i) => {
+    if (f.tipo === 'quebra' || f.tipo === 'titulo') {
+      fechar(i);
+      inicio = i + 1;
+    }
+  });
+  fechar(frases.length);
+}
+
+/** Valor de uma função numa frase, para comparar com a frase seguinte. */
+export function valorDe(frase, nome) {
+  const f = frase.funcoes[nome];
+  if (nome === 'focalizar' || nome === 'interiorizar') return f.quem || null;
+  return Boolean(f.ativo);
+}
+
+/**
+ * T17 · Transições por função entre frases vizinhas.
+ *  - mantem: mesmo valor da frase anterior
+ *  - muda:   valor novo
+ *  - alterna: volta ao valor de antes da última mudança (A → B → A)
+ * Grava o tipo em cada frase (frase.transicoes[funcao]) e devolve as mudanças por função.
+ */
+export function calcularTransicoes(frases) {
+  const porFuncao = {};
+  for (const nome of FUNCOES) {
+    porFuncao[nome] = [];
+    let anterior;
+    let antesDaUltimaMudanca;
+    let temAntesDaMudanca = false;
+    frases.forEach((f, i) => {
+      f.transicoes = f.transicoes || {};
+      const v = valorDe(f, nome);
+      if (i === 0) {
+        f.transicoes[nome] = 'mantem';
+        anterior = v;
+        return;
+      }
+      let tipo;
+      if (v === anterior) tipo = 'mantem';
+      else if (temAntesDaMudanca && v === antesDaUltimaMudanca) tipo = 'alterna';
+      else tipo = 'muda';
+      f.transicoes[nome] = tipo;
+      if (tipo !== 'mantem') {
+        porFuncao[nome].push({ de: i - 1, para: i, tipo, antes: anterior, depois: v });
+        antesDaUltimaMudanca = anterior;
+        temAntesDaMudanca = true;
+      }
+      anterior = v;
+    });
+  }
+  return porFuncao;
+}
+
+function estatisticas(frases, transicoes) {
+  const total = frases.length;
+  const ativas = {};
+  const dominantes = {};
+  for (const n of FUNCOES) {
+    ativas[n] = 0;
+    dominantes[n] = 0;
+  }
+  const focalizadores = {};
+  const modos = { 1: 0, 2: 0, 3: 0 };
+  for (const f of frases) {
+    for (const n of FUNCOES) if (f.funcoes[n].ativo) ativas[n]++;
+    dominantes[f.dominante]++;
+    const q = f.funcoes.focalizar.quem;
+    if (q) focalizadores[q] = (focalizadores[q] || 0) + 1;
+    const m = f.funcoes.interiorizar.modo;
+    if (m) modos[m]++;
+  }
+  const foco = transicoes.focalizar || [];
+  return {
+    totalFrases: total,
+    ativas,
+    dominantes,
+    focalizadores,
+    modosInteriorizacao: modos,
+    mudancasDeFoco: foco.filter((t) => t.tipo === 'muda' && t.antes).length,
+    alternanciasDeFoco: foco.filter((t) => t.tipo === 'alterna').length,
+  };
+}
+
+/* ---------------- Gabarito (T3 / T30) ---------------- */
+
+/** Converte um resultado no formato de gabarito, para corrigir à mão e reaproveitar. */
+export function paraGabarito(resultado, fonte = '') {
+  return {
+    fonte,
+    versaoMotor: resultado.versao,
+    frases: resultado.frases.map((f) => ({
+      texto: f.texto,
+      funcoes: FUNCOES.filter((n) => f.funcoes[n].ativo),
+      dominante: f.dominante,
+      focalizador: f.funcoes.focalizar.quem || null,
+      interiorizado: f.funcoes.interiorizar.quem || null,
+      modo: f.funcoes.interiorizar.modo || null,
+      ...(f.corrigida ? { corrigida: true } : {}),
+    })),
+  };
+}
+
+/* ---------------- T19 · Camada de IA (opcional) ---------------- */
+
+/** Monta o pedido para um modelo de linguagem revisar as frases incertas. */
+export function promptParaIA(resultado, indices) {
+  const linhas = indices.map((i) => {
+    const f = resultado.frases[i];
+    const ctxAnt = resultado.frases[i - 1]?.texto || '';
+    return `#${i} [contexto: "${ctxAnt.slice(0, 160)}"]\n"${f.texto}"`;
+  });
+  return [
+    'Você é um narratólogo. Para cada frase de ficção abaixo, diga quais destas 8 funções do narrador ela cumpre:',
+    'representar (ação/fala em cena), expor (contexto, passado anterior, regras), enunciar (o narrador se mostra, fala com o leitor),',
+    'descrever (espaço, aparência, sensação), interiorizar (entra na mente de alguém), estruturar (corte, transição de tempo/lugar),',
+    'focalizar (marca por quais olhos se vê), avaliar (juízo de valor do narrador).',
+    'Para interiorizar, diga o modo: 1 psiconarração, 2 indireto livre, 3 pensamento citado.',
+    `Personagens conhecidos: ${resultado.personagens.join(', ') || 'nenhum'}.`,
+    'Responda SÓ com JSON: [{"i": número, "funcoes": [..], "dominante": "..", "focalizador": "nome ou null", "interiorizado": "nome ou null", "modo": 1|2|3|null}]',
+    '',
+    ...linhas,
+  ].join('\n');
+}
+
+/**
+ * Revisa com IA as frases de baixa confiança.
+ * @param {Object} resultado     saída de analisar()
+ * @param {(prompt:string)=>Promise<string>} chamarLLM  função que envia o prompt e devolve o texto da resposta
+ * @param {{limiar?:number, maxFrases?:number}} [opcoes]
+ */
+export async function refinarComIA(resultado, chamarLLM, opcoes = {}) {
+  const limiar = opcoes.limiar ?? 0.2;
+  const max = opcoes.maxFrases ?? 40;
+  const indices = resultado.frases
+    .filter((f) => f.tipo === 'narracao' && f.confianca < limiar)
+    .slice(0, max)
+    .map((f) => f.indice);
+  if (!indices.length) return { resultado, revisadas: 0 };
+  const resposta = await chamarLLM(promptParaIA(resultado, indices));
+  const json = String(resposta).match(/\[[\s\S]*\]/);
+  if (!json) throw new Error('A IA não devolveu JSON');
+  const itens = JSON.parse(json[0]);
+  let revisadas = 0;
+  for (const it of itens) {
+    const f = resultado.frases[it.i];
+    if (!f || !Array.isArray(it.funcoes)) continue;
+    for (const n of FUNCOES) {
+      const ativo = it.funcoes.includes(n);
+      f.funcoes[n].ativo = ativo;
+      if (ativo) f.funcoes[n].score = Math.max(f.funcoes[n].score, 0.6);
+    }
+    if (FUNCOES.includes(it.dominante)) f.dominante = it.dominante;
+    if (it.focalizador !== undefined) f.funcoes.focalizar.quem = it.focalizador || f.funcoes.focalizar.quem;
+    f.funcoes.interiorizar.quem = it.interiorizado || null;
+    f.funcoes.interiorizar.modo = it.modo || null;
+    f.fonte = 'ia';
+    revisadas++;
+  }
+  resultado.transicoes = calcularTransicoes(resultado.frases);
+  resultado.estatisticas = estatisticas(resultado.frases, resultado.transicoes);
+  return { resultado, revisadas };
+}
+
+export { estatisticas as calcularEstatisticas };
+
+/* ---------------- Sugestão de personagens ---------------- */
+
+import { STOPWORDS_NOMES } from './lexico.js';
+import { palavras, tempoDe } from './preprocessar.js';
+
+const NAO_NOMES = new Set(['Ontem', 'Hoje', 'Amanhã', 'Lá', 'Aqui', 'Ali', 'Agora', 'Então', 'Depois', 'Antes', 'Nunca', 'Sempre', 'Talvez', 'Ninguém', 'Alguém', 'Todos', 'Tudo']);
+
+/**
+ * Sugere nomes que o motor ainda não conhece: palavra com maiúscula que abre a frase
+ * seguida de verbo ("Megumi saltou"), ou que aparece no meio da frase.
+ * Não muda a análise: só devolve candidatos para a pessoa confirmar.
+ */
+export function sugerirPersonagens(texto, conhecidos = []) {
+  const ja = new Set();
+  for (const e of conhecidos) for (const f of String(e).split('|')) ja.add(f.trim().toLowerCase());
+  const conta = new Map();
+  for (const f of segmentar(String(texto || ''))) {
+    if (f.tipo === 'quebra') continue;
+    const ws = palavras(f.texto);
+    ws.forEach((w, i) => {
+      if (!/^[A-ZÀ-Ý][a-zà-ÿ]{2,}$/.test(w) || STOPWORDS_NOMES.has(w) || NAO_NOMES.has(w) || ja.has(w.toLowerCase())) return;
+      const prox = ws[i + 1] || '';
+      const sujeito = i === 0 && ['perfeito', 'imperfeito', 'mais_que_perfeito'].includes(tempoDe(prox));
+      if (i > 0 || sujeito || f.tipo === 'titulo') conta.set(w, (conta.get(w) || 0) + 1);
+    });
+  }
+  return [...conta.entries()].sort((a, b) => b[1] - a[1]).map(([nome, vezes]) => ({ nome, vezes }));
+}
+
+/**
+ * Calibragem: compara o que o motor marcou com o que a pessoa corrigiu e sugere um limiar
+ * por função. Função que a pessoa vive desmarcando sobe o limiar; a que ela vive marcando, desce.
+ * @param {Array<{antes:string[], depois:string[]}>} pares
+ */
+export function calibrarLimiares(pares, base = LIMIAR_PADRAO) {
+  const out = {};
+  for (const n of FUNCOES) {
+    let fp = 0, fn = 0;
+    for (const { antes, depois } of pares) {
+      const a = antes.includes(n), d = depois.includes(n);
+      if (a && !d) fp++;
+      if (!a && d) fn++;
+    }
+    const total = fp + fn;
+    if (total < 2) continue;
+    const ajuste = Math.max(-0.15, Math.min(0.2, 0.05 * (fp - fn)));
+    if (ajuste) out[n] = Math.round((base + ajuste) * 100) / 100;
+  }
+  return out;
+}
+
+/* ---------------- Subtipos ---------------- */
+
+export { TAXONOMIA, BIBLIOTECA, casar, tamanhoDaBiblioteca, identificarPersonagens, sugerir, alternativas, anatomia, MAPA_SEMANTICO, CATEGORIAS, reconhecerMundo, extrairEventos, TIPOS_EVENTO, descreverEvento };
+
+/** As entidades da frase votam no subtipo: lugar → topografia, objeto → objeto, corpo → aparência, tempo → cronografia. */
+const VOTO_ENTIDADE = {
+  lugar: 'descrever.topografia', objeto: 'descrever.objeto', corpo: 'descrever.prosopografia', tempo: 'descrever.cronografia',
+  'natureza.fenomeno': 'descrever.cronografia', 'natureza.materia': 'descrever.sensorial', poder: 'expor.regra_mundo', grupo: 'expor.relacao',
+};
+function votarPorEntidades(lex, mencoes) {
+  for (const m of mencoes || []) {
+    const ch = VOTO_ENTIDADE[`${m.categoria}.${m.subtipo}`] || VOTO_ENTIDADE[m.categoria];
+    if (!ch) continue;
+    lex.porSub[ch] = (lex.porSub[ch] || 0) + 0.3;
+    lex.achados.push({ chave: ch, termo: m.nome, peso: 0.3, tipo: 'e', entidade: true });
+  }
+}
+
+/** Discurso direto livre: 1ª ou 2ª pessoa no meio de uma narração em 3ª, sem travessão nem aspas. */
+function falaLivre(funcoes, f, pre, narrador, limiar) {
+  if (f.tipo !== 'narracao' || narrador.pessoa !== 3 || f.italicos?.length) return;
+  if (!u(/\b(eu|me|mim|comigo|meu|minha|meus|minhas|você|vocês|te|teu|tua|contigo)\b/i).test(f.texto)) return;
+  const r = funcoes.representar;
+  r.score = Math.max(r.score, 0.55);
+  r.ativo = r.score >= limiar;
+  r.subtipo = 'fala_livre';
+  r.pistas = [...(r.pistas || []), '1ª ou 2ª pessoa sem travessão (fala direta livre)'];
+  // um "eu" solto na narração em 3ª pessoa não é o narrador se mostrando
+  if (funcoes.enunciar.ativo && !funcoes.enunciar.pistas.some((p) => p.includes('leitor'))) { funcoes.enunciar.score *= 0.5; funcoes.enunciar.ativo = funcoes.enunciar.score >= limiar; }
+}
+
+/** Frequência repetitiva: a mesma coisa contada de novo mais adiante. */
+function marcarRepeticoes(frases) {
+  const sinal = (t) => new Set((t.toLowerCase().match(/[a-zà-ÿ]{4,}/g) || []));
+  const conj = frases.map((f) => (f.tipo === 'narracao' ? sinal(f.texto) : new Set()));
+  for (let i = 0; i < frases.length; i++) {
+    if (conj[i].size < 4) continue;
+    for (let j = 0; j < i - 2; j++) {
+      if (conj[j].size < 4) continue;
+      let n = 0;
+      for (const w of conj[i]) if (conj[j].has(w)) n++;
+      const jac = n / (conj[i].size + conj[j].size - n);
+      if (jac >= 0.55) {
+        const e = frases[i].funcoes.estruturar;
+        e.score = Math.max(e.score, 0.5);
+        e.ativo = true;
+        e.subtipo = 'repeticao';
+        e.pistas = [...(e.pistas || []), `retoma a frase ${j + 1}`];
+        frases[i].repete = j;
+        break;
+      }
+    }
+  }
+}
+
+/** Pista do detector → subtipo, para quando a biblioteca não decide sozinha. */
+const PISTA_SUBTIPO = {
+  expor: [['passado anterior', 'antecedente'], ['mais-que-perfeito', 'antecedente'], ['regra', 'regra_mundo'], ['causal', 'causa'], ['fonte', 'rumor'], ['generalização', 'antecedente']],
+  descrever: [['sensorial', 'sensorial'], ['espaço', 'topografia'], ['comparação', 'atmosfera'], ['estado', 'topografia'], ['durativo', 'topografia']],
+  enunciar: [['leitor', 'apelo_leitor'], ['própria narração', 'metanarrativa'], ['presente da narração', 'intrusao'], ['1ª pessoa', 'intrusao']],
+  avaliar: [['moral', 'moral'], ['ironia', 'ironia'], ['modalizador', 'modalizacao'], ['comparação', 'comparacao'], ['juízo', 'juizo']],
+  interiorizar: [['emoção', 'emocao'], ['memória', 'pensamento'], ['pergunta', 'duvida'], ['pensamento', 'pensamento'], ['citado', 'pensamento'], ['interjeição', 'pensamento'], ['fragmento', 'pensamento']],
+  focalizar: [['cabeçalho', 'cabecalho'], ['percepção', 'percepcao'], ['explícita', 'explicito'], ['abre a cena', 'percepcao']],
+  representar: [['fala', 'fala_direta'], ['ação', 'acao']],
+};
+
+function aplicarBiblioteca(funcoes, lex, f, pre, limiar, limiares, ligadas) {
+  const porFuncao = {};
+  const forca = {}; // evidência para reforçar o score: locução vale inteira, verbo 70%, palavra solta 35%
+  for (const a of lex.achados) {
+    const [fn, sub] = a.chave.split('.');
+    (porFuncao[fn] ||= {})[sub] = ((porFuncao[fn] || {})[sub] || 0) + a.peso;
+    forca[fn] = (forca[fn] || 0) + a.peso * (a.tipo === 'l' ? 1 : a.tipo === 'v' ? 0.7 : 0.35);
+  }
+  for (const nome of FUNCOES) {
+    const fn = funcoes[nome];
+    if (!ligadas.has(nome)) continue;
+    const subs = porFuncao[nome] || {};
+    // descrever precisa de duas pistas na biblioteca (uma palavra de lugar sozinha não descreve)
+    const nAchados = lex.achados.filter((x) => x.chave.startsWith(nome + '.')).length;
+    const soma = nome === 'descrever' && nAchados < 2 ? 0 : forca[nome] || 0;
+    // reforço moderado: a biblioteca confirma, os detectores continuam mandando
+    const indiretoLivre = funcoes.interiorizar.ativo && funcoes.interiorizar.modo === 2;
+    const pode = (f.tipo === 'narracao' || (f.tipo === 'dialogo' && nome === 'representar')) && nome !== 'focalizar' && nome !== 'estruturar' && !(nome === 'avaliar' && indiretoLivre);
+    if (pode && soma > 0 && fn.score > 0.12) {
+      fn.score = 1 - (1 - fn.score) * Math.exp(-0.22 * Math.min(soma, 3));
+      fn.ativo = fn.score >= (limiares[nome] ?? limiar);
+    }
+    // locuções específicas ("diziam que", "mal sabia ela") bastam sozinhas
+    // marcas de estrutura só valem no começo da frase ("Do outro lado da cidade, ...")
+    const loc = lex.achados.filter((a) => a.chave.startsWith(nome + '.') && a.tipo === 'l' && (nome !== 'estruturar' || a.pos <= 1 || a.chave === 'estruturar.prolepse')).reduce((s, a) => s + a.peso, 0);
+    if (f.tipo === 'narracao' && loc >= 1.2 && !(nome === 'avaliar' && indiretoLivre)) {
+      const base = 1 - Math.exp(-0.4 * Math.min(loc, 4));
+      if (base > fn.score) {
+        fn.score = base;
+        fn.pistas = [...(fn.pistas || []), 'locução da biblioteca'];
+        fn.ativo = fn.score >= (limiares[nome] ?? limiar);
+      }
+    }
+    // subtipo: a biblioteca vota; regras fortes e pistas desempatam
+    let sub = null;
+    const ordem = Object.entries(subs).sort((a, b) => b[1] - a[1]);
+    if (ordem.length) sub = ordem[0][0];
+    if (nome === 'representar') {
+      if (f.tipo === 'dialogo') sub = 'fala_direta';
+      else if (!sub || (sub === 'fala_direta' && !subs.fala_relatada)) sub = subs.fala_relatada ? 'fala_relatada' : (sub === 'fala_direta' ? 'fala_relatada' : sub || 'acao');
+    }
+    if (nome === 'estruturar' && fn.marca) {
+      sub = { quebra: 'quebra', titulo: 'titulo', analepse: 'analepse', prolepse: 'prolepse' }[fn.marca] || (fn.marca === 'transicao' ? (subs.transicao_espaco ? 'transicao_espaco' : subs.paralela ? 'paralela' : 'elipse') : sub);
+    }
+    if (nome === 'focalizar' && f.tipo === 'titulo' && fn.quem) sub = 'cabecalho';
+    if (nome === 'interiorizar' && pre.pergunta && f.tipo === 'narracao' && !subs.memoria) sub = 'duvida';
+    if (!sub) {
+      for (const [pista, s] of PISTA_SUBTIPO[nome] || []) if ((fn.pistas || []).some((p) => p.includes(pista))) { sub = s; break; }
+    }
+    if (!sub && fn.ativo) sub = Object.keys(TAXONOMIA[nome].subtipos)[0];
+    fn.subtipo = fn.ativo ? sub : null;
+    if (fn.ativo && Object.keys(subs).length) fn.subtiposVotos = subs;
+  }
+}
+
+/** Fim de cena com tensão vira gancho (estruturar.gancho). */
+function marcarGanchos(frases) {
+  for (let i = 0; i < frases.length; i++) {
+    const f = frases[i];
+    const prox = frases[i + 1];
+    const fimDeCena = !prox || prox.tipo === 'quebra' || prox.tipo === 'titulo';
+    if (!fimDeCena || f.tipo !== 'narracao') continue;
+    const tenso = /(\.\.\.|…|!)["”»]?$/.test(f.texto) || u(/\b(de repente|foi quando|até que|e então|então,? (a|o) )/i).test(f.texto);
+    if (!tenso) continue;
+    const e = f.funcoes.estruturar;
+    e.score = Math.max(e.score, 0.5);
+    e.ativo = true;
+    e.subtipo = 'gancho';
+    e.pistas = [...(e.pistas || []), 'fim de cena com tensão'];
+  }
+}
+
+/**
+ * Regime de focalização por cena (Genette):
+ *   externa  ninguém pensa e ninguém percebe com nome: câmera
+ *   interna fixa  uma só consciência na cena
+ *   interna variável  o foco troca dentro da cena
+ *   zero (onisciente)  a narração entra em duas ou mais mentes na mesma cena
+ */
+function cenas(frases) {
+  const out = [];
+  let ini = 0;
+  const fechar = (fim) => {
+    const fr = frases.slice(ini, fim).filter((f) => f.tipo === 'narracao' || f.tipo === 'dialogo');
+    if (!fr.length) return;
+    const mentes = new Set(fr.map((f) => f.funcoes.interiorizar.quem).filter(Boolean));
+    const focos = new Set(fr.filter((f) => f.tipo === 'narracao').map((f) => f.funcoes.focalizar.quem).filter(Boolean));
+    const marcas = fr.filter((f) => f.funcoes.focalizar.ativo).length;
+    let regime;
+    if (mentes.size >= 2) regime = 'zero';
+    else if (focos.size >= 2) regime = 'interna variável';
+    else if (!mentes.size && !marcas) regime = 'externa';
+    else regime = 'interna fixa';
+    out.push({ inicio: fr[0].indice, fim: fr[fr.length - 1].indice, regime, focalizadores: [...focos], mentes: [...mentes] });
+  };
+  frases.forEach((f, i) => { if (f.tipo === 'quebra') { fechar(i); ini = i + 1; } });
+  fechar(frases.length);
+  return out;
+}
