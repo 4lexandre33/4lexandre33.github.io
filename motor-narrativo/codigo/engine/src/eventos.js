@@ -20,6 +20,7 @@
 import { formas, semCliticos } from './conjugar.js';
 import { tempoDe } from './preprocessar.js';
 import { u } from './re.js';
+import { analisarPalavra, lexicoCarregado, SENTIDO_PARA_EVENTO } from './lexico-grande.js';
 
 const lista = (s) => s.trim().split(/\s+/).filter(Boolean);
 
@@ -68,6 +69,8 @@ export const TIPOS_EVENTO = {
       ferimento: { nome: 'Ferimento', v: 'ferir machucar sangrar desmaiar quebrar adoecer envenenar queimar' },
       cura: { nome: 'Cura, salvamento ou despertar', v: 'curar salvar resgatar socorrer ressuscitar sobreviver acordar despertar' },
       nascimento: { nome: 'Nascimento', v: 'nascer renascer reencarnar' },
+      consumo: { nome: 'Comer e beber', v: 'comer beber devorar engolir mastigar provar saborear' },
+      corpo: { nome: 'Corpo', v: 'dormir chorar respirar suar bocejar espirrar vomitar tossir' },
     },
   },
   relacao: {
@@ -76,6 +79,7 @@ export const TIPOS_EVENTO = {
       encontro: { nome: 'Encontro', v: 'encontrar reencontrar conhecer achar visitar' },
       aproximacao: { nome: 'Aproximação', v: 'abraçar beijar ajudar aliar-se casar consolar acolher apoiar confiar' },
       ruptura: { nome: 'Ruptura', v: 'trair abandonar separar-se romper expulsar rejeitar humilhar' },
+      social: { nome: 'Vida social', v: 'cumprimentar saudar convidar receber hospedar servir obedecer desobedecer' },
       cerimonia: { nome: 'Cerimônia ou festa', v: 'celebrar comemorar festejar enterrar velar coroar brindar dançar' },
     },
   },
@@ -85,6 +89,7 @@ export const TIPOS_EVENTO = {
       ganho: { nome: 'Ganho', v: 'ganhar receber obter conseguir herdar encontrar pegar apanhar' },
       perda: { nome: 'Perda', v: 'perder roubar furtar tomar arrancar destruir' },
       troca: { nome: 'Entrega ou troca', v: 'entregar dar devolver trocar vender comprar oferecer' },
+      criacao: { nome: 'Criar ou consertar', v: 'construir criar forjar fabricar consertar costurar pintar escrever desenhar cozinhar' },
       manipulacao: { nome: 'Uso de objeto', v: 'abrir fechar segurar empunhar sacar guardar erguer levantar jogar largar soltar acender apagar' },
     },
   },
@@ -99,6 +104,7 @@ export const TIPOS_EVENTO = {
     nome: 'O mundo muda', cor: '#0c8599',
     subtipos: {
       natureza: { nome: 'Natureza', v: 'chover trovejar ventar nevar amanhecer anoitecer escurecer clarear tremer ruir desabar explodir inundar' },
+      mudanca: { nome: 'Mudança', v: 'mudar transformar alterar quebrar rachar derreter congelar apodrecer murchar crescer encolher' },
       inicio_fim: { nome: 'Começo e fim', v: 'começar terminar acabar iniciar encerrar interromper' },
       ocorrencia: { nome: 'Ocorrência', v: 'acontecer ocorrer suceder irromper soar estourar' },
     },
@@ -236,7 +242,13 @@ export function extrairEventos(frases, ident, mundo, narrador) {
       if (/^[A-ZÀ-Ý]/.test(t) && k > 0) continue; // nome próprio
       const b = semCliticos(w);
       if (NAO_EVENTO.has(b)) continue;
-      const hit = I.verbo.get(w) || I.verbo.get(b);
+      let hit = I.verbo.get(w) || I.verbo.get(b);
+      if (!hit && lexicoCarregado() && b.length > 3 && !/^[A-ZÀ-Ý]/.test(t)) {
+        // léxico grande: verbo fora das listas, pelo sentido do WordNet (só forma conjugada)
+        const a = analisarPalavra(b);
+        const ch = a && a.codigo === 'V' && !a.inferido && a.flexao === 'conjugado' && SENTIDO_PARA_EVENTO[a.sentido];
+        if (ch && !/(ado|ada|ados|adas|ido|ida|idos|idas)$/.test(b)) hit = { chave: ch, lema: a.lema, lexico: true };
+      }
       if (!hit) continue;
       const ant = toks[k - 1]?.w || '';
       // "a luta", "o corte", "um salto": substantivo, não verbo ("ele a viu" continua verbo)
@@ -328,6 +340,7 @@ export function extrairEventos(frases, ident, mundo, narrador) {
         frequencia,
         relatado,
         nominal: false,
+        ...(hit.lexico ? { origem: 'léxico' } : {}),
         nucleo: false,
         causas: [],
         efeitos: [],

@@ -18,6 +18,7 @@ import { TAXONOMIA, BIBLIOTECA } from './biblioteca.js';
 import { u } from './re.js';
 import { sugerir } from './sugestoes.js';
 import { extrairEventos, TIPOS_EVENTO, descreverEvento } from './eventos.js';
+import { carregarLexico, lexicoCarregado, analisarPalavra, tamanhoDoLexico, estatisticasLexico, SENTIDOS_PT } from './lexico-grande.js';
 import { criarRegistro } from './registro.js';
 import { DETECTORES } from './detectores/index.js';
 
@@ -467,7 +468,7 @@ export function calibrarLimiares(pares, base = LIMIAR_PADRAO) {
 
 /* ---------------- Subtipos ---------------- */
 
-export { TAXONOMIA, BIBLIOTECA, casar, tamanhoDaBiblioteca, identificarPersonagens, sugerir, alternativas, anatomia, MAPA_SEMANTICO, CATEGORIAS, reconhecerMundo, extrairEventos, TIPOS_EVENTO, descreverEvento };
+export { TAXONOMIA, BIBLIOTECA, casar, tamanhoDaBiblioteca, identificarPersonagens, sugerir, alternativas, anatomia, MAPA_SEMANTICO, CATEGORIAS, reconhecerMundo, extrairEventos, TIPOS_EVENTO, descreverEvento, carregarLexico, lexicoCarregado, analisarPalavra, tamanhoDoLexico, estatisticasLexico, SENTIDOS_PT };
 
 /** As entidades da frase votam no subtipo: lugar → topografia, objeto → objeto, corpo → aparência, tempo → cronografia. */
 const VOTO_ENTIDADE = {
@@ -537,14 +538,14 @@ function aplicarBiblioteca(funcoes, lex, f, pre, limiar, limiares, ligadas) {
   for (const a of lex.achados) {
     const [fn, sub] = a.chave.split('.');
     (porFuncao[fn] ||= {})[sub] = ((porFuncao[fn] || {})[sub] || 0) + a.peso;
-    forca[fn] = (forca[fn] || 0) + a.peso * (a.tipo === 'l' ? 1 : a.tipo === 'v' ? 0.7 : 0.35);
+    forca[fn] = (forca[fn] || 0) + a.peso * (a.tipo === 'l' ? 1 : a.tipo === 'v' ? 0.7 : a.tipo === 'x' ? 0.2 : 0.35);
   }
   for (const nome of FUNCOES) {
     const fn = funcoes[nome];
     if (!ligadas.has(nome)) continue;
     const subs = porFuncao[nome] || {};
     // descrever precisa de duas pistas na biblioteca (uma palavra de lugar sozinha não descreve)
-    const nAchados = lex.achados.filter((x) => x.chave.startsWith(nome + '.')).length;
+    const nAchados = lex.achados.filter((x) => x.chave.startsWith(nome + '.') && x.tipo !== 'x').length;
     const soma = nome === 'descrever' && nAchados < 2 ? 0 : forca[nome] || 0;
     // reforço moderado: a biblioteca confirma, os detectores continuam mandando
     const indiretoLivre = funcoes.interiorizar.ativo && funcoes.interiorizar.modo === 2;

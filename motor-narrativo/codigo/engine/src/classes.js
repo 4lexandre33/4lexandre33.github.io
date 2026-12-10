@@ -14,6 +14,7 @@ import { BIBLIOTECA } from './biblioteca.js';
 import { CATEGORIAS, PESSOAS_COMUNS, COLETIVOS, plural } from './catalogo.js';
 import { formas, semCliticos } from './conjugar.js';
 import { tempoDe } from './preprocessar.js';
+import { analisarPalavra, lexicoCarregado, SENTIDOS_PT } from './lexico-grande.js';
 
 const lista = (s) => (s || '').trim().split(/\s+/).filter(Boolean);
 
@@ -42,6 +43,8 @@ const SEM_VERBO = {
   'interiorizar.emocao': 'emoção', 'interiorizar.desejo': 'desejo', 'interiorizar.decisao': 'vontade', 'interiorizar.duvida': 'dúvida',
   'expor.regra_mundo': 'regra', 'descrever.sensorial': 'sensação',
 };
+// sentido do WordNet → o mesmo rótulo que a biblioteca curada usa
+const SEM_VERBO_LEX = { 'verb.motion': 'movimento', 'verb.perception': 'percepção', 'verb.cognition': 'cognição', 'verb.emotion': 'emoção', 'verb.communication': 'fala', 'verb.change': 'mudança', 'verb.possession': 'posse', 'verb.stative': 'estado', 'verb.contact': 'ação', 'verb.competition': 'ação', 'verb.body': 'gesto', 'verb.social': 'ação', 'verb.creation': 'ação', 'verb.consumption': 'ação', 'verb.weather': 'sensação' };
 const LIGACAO = new Set([...formas('ser'), ...formas('estar'), ...formas('parecer'), ...formas('permanecer'), ...formas('continuar')]);
 const POSSE = new Set([...formas('ter'), ...formas('possuir'), ...formas('haver')]);
 const MUDANCA = new Set([...formas('tornar'), ...formas('virar'), ...formas('ficar'), ...formas('transformar')]);
@@ -108,6 +111,8 @@ export function anatomia(texto, nomes = new Map()) {
     const ant = out[out.length - 1];
     let classe = null;
     let sem = null;
+    let lema = null;
+    let lx = null;
     const inicio = i === 0 || /[.!?—–"“]\s*$/.test(texto.slice(Math.max(0, m.index - 3), m.index));
     if (/^[A-ZÀ-Ý]/.test(t) && (nomes.has(w) || (!inicio && !I.fech.has(w)))) { classe = 'nome próprio'; sem = nomes.has(w) ? 'personagem' : 'nome'; }
     else if (I.fech.has(w) && !(w === 'a' && ant && ant.classe === 'verbo')) {
@@ -119,7 +124,22 @@ export function anatomia(texto, nomes = new Map()) {
       classe = 'verbo'; sem = LIGACAO.has(b) ? 'ligação' : 'posse';
     } else if (I.subst.has(w) && !(ant && (ant.classe === 'pronome' && /^(se|me|te|lhe|nos)$/.test(ant.t.toLowerCase())))) {
       classe = 'substantivo'; sem = I.subst.get(w);
-    } else if (I.verbo.has(w) || I.verbo.has(b) || LIGACAO.has(b) || POSSE.has(b) || MUDANCA.has(b) || (tempoDe(b) && !(ant && ant.classe === 'artigo'))) {
+    } else if (I.verbo.has(w) || I.verbo.has(b) || LIGACAO.has(b) || POSSE.has(b) || MUDANCA.has(b)) {
+      classe = 'verbo';
+      sem = LIGACAO.has(b) ? 'ligação' : POSSE.has(b) ? 'posse' : MUDANCA.has(b) ? 'mudança' : I.verbo.get(w) || I.verbo.get(b) || 'ação';
+    } else if (!I.adj.has(w) && (lx = lexicoCarregado() ? analisarPalavra(t) : null)) {
+      // léxico grande: classe e sentido de mais de 300 mil verbetes
+      const depoisDeDet = ant && (ant.classe === 'artigo' || ant.classe === 'preposição' || (ant.classe === 'pronome' && /^(meu|minha|seu|sua|teu|tua|nosso|nossa|este|esta|esse|essa|aquele|aquela|meus|minhas|seus|suas)$/.test(ant.t.toLowerCase())));
+      const sujeitoAntes = ant && /^(eu|ele|ela|nós|eles|elas|você|se|me|te|lhe|nos|não|já|que|quem)$/.test(ant.t.toLowerCase());
+      if (lx.tambemVerbo && sujeitoAntes) { classe = 'verbo'; lema = lx.tambemVerbo; sem = 'ação'; }
+      else {
+        lema = lx.lema;
+        classe = lx.codigo === 'J' ? (depoisDeDet ? 'substantivo' : ant && ant.classe === 'substantivo' ? 'adjetivo' : 'substantivo') : lx.classe;
+        if (classe === 'nome próprio') classe = 'nome próprio';
+        sem = lx.mundo && classe === 'substantivo' ? lx.mundo : (lx.rotulo || (classe === 'verbo' ? 'ação' : null));
+        if (classe === 'verbo' && SEM_VERBO_LEX[lx.sentido]) sem = SEM_VERBO_LEX[lx.sentido];
+      }
+    } else if (tempoDe(b) && !(ant && ant.classe === 'artigo')) {
       classe = 'verbo';
       sem = LIGACAO.has(b) ? 'ligação' : POSSE.has(b) ? 'posse' : MUDANCA.has(b) ? 'mudança' : I.verbo.get(w) || I.verbo.get(b) || 'ação';
     } else if (I.adj.has(w)) { classe = 'adjetivo'; sem = I.adj.get(w); }
@@ -127,7 +147,7 @@ export function anatomia(texto, nomes = new Map()) {
     else if (/(oso|osa|osos|osas|ável|ível|áveis|íveis|ivo|iva|ivos|ivas|ente|entes|ante|antes|ado|ada|ido|ida|ico|ica|ento|enta)$/.test(w) && w.length > 4) { classe = 'adjetivo'; sem = 'qualidade'; }
     else if (ant && (ant.classe === 'artigo' || ant.classe === 'preposicao')) { classe = 'substantivo'; sem = 'coisa'; }
     else { classe = 'outro'; }
-    out.push({ t, classe: classe === 'preposicao' ? 'preposição' : classe === 'conjuncao' ? 'conjunção' : classe === 'interjeicao' ? 'interjeição' : classe, sem, ini: m.index, fim: m.index + t.length });
+    out.push({ t, ...(lema && lema !== w ? { lema } : {}), classe: classe === 'preposicao' ? 'preposição' : classe === 'conjuncao' ? 'conjunção' : classe === 'interjeicao' ? 'interjeição' : classe, sem, ini: m.index, fim: m.index + t.length });
     i++;
   }
   return out;

@@ -6,6 +6,7 @@
  * da mesma entidade numa ficha (quantas vezes, em que frases, com que adjetivos) e acha
  * relações: quem conversa com quem, quem aparece junto, de quem é o objeto, quem está onde.
  */
+import { analisarPalavra, lexicoCarregado } from './lexico-grande.js';
 import { CATEGORIAS, PESSOAS_COMUNS, COLETIVOS, plural } from './catalogo.js';
 import { FALA } from './lexico.js';
 import { anatomia } from './classes.js';
@@ -134,6 +135,25 @@ export function reconhecerMundo(frases, ident, narrador) {
         // descarta verbo homógrafo: "corte" depois de pronome, "sol" ok
         if (anat[k] && anat[k].classe === 'verbo' && !DET.has(ant)) continue;
         add(k, 1, e.cat, e.sub, e.lema);
+        continue;
+      }
+      // léxico grande: substantivo concreto depois de artigo ("o ferreiro", "uma coruja", "a taverna")
+      if (!e && lexicoCarregado() && t.length > 2) {
+        const maiusc = /^[A-ZÀ-Ý]/.test(t);
+        if (maiusc && k > 0 && !nomeados.has(w)) {
+          const a = analisarPalavra(t);
+          if (a && a.codigo === 'P' && a.mundo && a.mundo.startsWith('lugar.')) { const [c, sb] = a.mundo.split('.'); add(k, 1, c, sb, t); }
+          continue;
+        }
+        if (maiusc || !DET.has(ant) || (anat[k] && anat[k].classe === 'verbo')) continue;
+        const a = analisarPalavra(w);
+        if (!a || !a.mundo || a.codigo === 'V' || a.codigo === 'R' || a.codigo === 'A') continue;
+        const [c, sb] = a.mundo.split('.');
+        if (c === 'personagem') {
+          const fem = /^(a|as|uma|aquela|aquelas|esta|essa|essas|da|na|à|pela|das|nas)$/.test(ant);
+          if (/s$/.test(w) && a.flexao !== 'lema') add(k, 1, 'personagem', 'coletivo', `${fem ? 'as' : 'os'} ${w}`);
+          else add(k, 1, 'personagem', 'sem_nome', `${fem ? 'a' : 'o'} ${w}`);
+        } else add(k, 1, c, sb, a.lema);
       }
     }
   });

@@ -2,6 +2,7 @@
  * Casa uma frase com a biblioteca: palavras, formas verbais e locuções de várias palavras.
  * Devolve quanto cada subtipo ("funcao.subtipo") pontuou e o que foi achado.
  */
+import { analisarPalavra, lexicoCarregado, SENTIDO_PARA_FUNCAO } from './lexico-grande.js';
 import { BIBLIOTECA } from './biblioteca.js';
 import { formas, semCliticos } from './conjugar.js';
 
@@ -109,6 +110,16 @@ export function casar(texto, extras = []) {
       somar(h.chave, h.peso, t.w, h.verbo ? 'v' : 'p', i);
     }
   });
+  // léxico grande: verbos e sentimentos fora da biblioteca curada dão uma pista fraca
+  if (lexicoCarregado()) {
+    toks.forEach((t, i) => {
+      if (coberto.has(i) || idx.palavras.has(t.w) || idx.palavras.has(t.b) || t.w.length < 4) return;
+      const a = analisarPalavra(t.w);
+      if (!a || !a.sentido || a.inferido) return;
+      const chave = SENTIDO_PARA_FUNCAO[a.sentido];
+      if (chave && (a.codigo === 'V' || a.sentido === 'noun.feeling')) somar(chave, 0.5, t.w, 'x', i);
+    });
+  }
   // termos da biblioteca pessoal (aprendidos com as correções de quem escreve)
   for (const ex of extras) {
     const tk = ex.termo.toLowerCase().split(/\s+/);

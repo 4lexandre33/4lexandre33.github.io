@@ -4,7 +4,7 @@
  * futuro do pretérito (1ª e 3ª pessoas), gerúndio, particípio e infinitivo.
  */
 
-const IRREGULARES = {
+export const IRREGULARES = {
   ser: 'sou é são fui foi foram era eram fora fôramos seria seriam sendo sido ser fosse fossem seja',
   estar: 'estou está estão estive esteve estiveram estava estavam estivera estaria estariam estando estado estar estivesse',
   ter: 'tenho tem têm tive teve tiveram tinha tinham tivera teria teriam tendo tido ter tivesse',

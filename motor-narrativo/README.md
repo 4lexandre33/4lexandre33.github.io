@@ -1,4 +1,4 @@
-# Mesa do narrador · Motor narrativo (v0.5.0)
+# Mesa do narrador · Motor narrativo (v0.6.0)
 
 - **Site:** abra `index.html` (publicado em https://4lexandre33.github.io/motor-narrativo/).
 - **Userscript (Tampermonkey):** `motor-narrativo.user.js`, para Spirit Fanfics e AO3.
@@ -6,3 +6,6 @@
 
 Fora do Claude, o site guarda os capítulos neste navegador; as funções com o Claude
 ("Revisar frases incertas", "Reescrever como", "Continuar daqui") só funcionam na versão aberta dentro do Claude.
+
+**Biblioteca grande:** `lexico.txt` (324.670 palavras, classe gramatical, sentido e lugar no catálogo do mundo).
+Fontes: VERO (LGPLv3/MPL) e OpenWordNet-PT (CC BY-SA 4.0); detalhes em `codigo/lexico/LEIA-ME.md`.

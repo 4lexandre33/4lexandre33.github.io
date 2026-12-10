@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      0.5.0
+// @version      0.6.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -9,6 +9,8 @@
 // @grant        GM_getValue
 // @grant        GM_setValue
 // @grant        GM_xmlhttpRequest
+// @grant        GM_getResourceText
+// @resource     lexico https://4lexandre33.github.io/motor-narrativo/lexico.txt
 // @connect      api.anthropic.com
 // @run-at       document-idle
 // @noframes
@@ -26,7 +28,7 @@
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "0.5.0";
+  var VERSAO = "0.6.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -737,6 +739,335 @@
       if (p.genero) genero.set(p.nome, p.genero);
     }
     return { lista: lista5, mapa, genero };
+  }
+
+  // engine/src/conjugar.js
+  var IRREGULARES = {
+    ser: "sou é são fui foi foram era eram fora fôramos seria seriam sendo sido ser fosse fossem seja",
+    estar: "estou está estão estive esteve estiveram estava estavam estivera estaria estariam estando estado estar estivesse",
+    ter: "tenho tem têm tive teve tiveram tinha tinham tivera teria teriam tendo tido ter tivesse",
+    haver: "hei há hão houve houveram havia haviam houvera haveria haveriam havendo havido haver houvesse",
+    ir: "vou vai vão fui foi foram ia iam fora iria iriam indo ido ir fosse",
+    vir: "venho vem vêm vim veio vieram vinha vinham viera viria viriam vindo vindo vir viesse",
+    fazer: "faço faz fazem fiz fez fizeram fazia faziam fizera faria fariam fazendo feito fazer fizesse",
+    dizer: "digo diz dizem disse disseram dizia diziam dissera diria diriam dizendo dito dizer dissesse",
+    dar: "dou dá dão dei deu deram dava davam dera daria dariam dando dado dar desse",
+    ver: "vejo vê veem vi viu viram via viam vira veria veriam vendo visto ver visse",
+    pôr: "ponho põe põem pus pôs puseram punha punham pusera poria poriam pondo posto pôr pusesse",
+    saber: "sei sabe sabem soube souberam sabia sabiam soubera saberia saberiam sabendo sabido saber soubesse",
+    querer: "quero quer querem quis quiseram queria queriam quisera quereria quereriam querendo querido querer quisesse",
+    poder: "posso pode podem pude pôde puderam podia podiam pudera poderia poderiam podendo podido poder pudesse",
+    trazer: "trago traz trazem trouxe trouxeram trazia traziam trouxera traria trariam trazendo trazido trazer",
+    cair: "caio cai caem caí caiu caíram caía caíam caíra cairia cairiam caindo caído cair",
+    sair: "saio sai saem saí saiu saíram saía saíam saíra sairia sairiam saindo saído sair",
+    ouvir: "ouço ouve ouvem ouvi ouviu ouviram ouvia ouviam ouvira ouviria ouviriam ouvindo ouvido ouvir",
+    pedir: "peço pede pedem pedi pediu pediram pedia pediam pedira pediria pediriam pedindo pedido pedir",
+    sentir: "sinto sente sentem senti sentiu sentiram sentia sentiam sentira sentiria sentiriam sentindo sentido sentir",
+    seguir: "sigo segue seguem segui seguiu seguiram seguia seguiam seguira seguiria seguindo seguido seguir",
+    perder: "perco perde perdem perdi perdeu perderam perdia perdiam perdera perderia perdendo perdido perder",
+    ler: "leio lê leem li leu leram lia liam lera leria lendo lido ler",
+    crer: "creio crê creem cri creu creram cria criam crera creria crendo crido crer",
+    rir: "rio ri riem ri riu riram ria riam rira riria rindo rido rir",
+    subir: "subo sobe sobem subi subiu subiram subia subiam subira subiria subindo subido subir",
+    fugir: "fujo foge fogem fugi fugiu fugiram fugia fugiam fugira fugiria fugindo fugido fugir",
+    dormir: "durmo dorme dormem dormi dormiu dormiram dormia dormiam dormira dormiria dormindo dormido dormir",
+    mentir: "minto mente mentem menti mentiu mentiram mentia mentiam mentira mentiria mentindo mentido mentir",
+    servir: "sirvo serve servem servi serviu serviram servia serviam servira serviria servindo servido servir",
+    vestir: "visto veste vestem vesti vestiu vestiram vestia vestiam vestira vestiria vestindo vestido vestir",
+    ferir: "firo fere ferem feri feriu feriram feria feriam ferira feriria ferindo ferido ferir",
+    preferir: "prefiro prefere preferem preferi preferiu preferiram preferia preferiam preferira preferindo preferido preferir",
+    medir: "meço mede medem medi mediu mediram media mediam medira medindo medido medir",
+    valer: "valho vale valem vali valeu valeram valia valiam valera valeria valendo valido valer",
+    caber: "caibo cabe cabem coube couberam cabia cabiam coubera caberia cabendo cabido caber",
+    abrir: "abro abre abrem abri abriu abriram abria abriam abrira abriria abrindo aberto abrir",
+    cobrir: "cubro cobre cobrem cobri cobriu cobriram cobria cobriam cobrira cobriria cobrindo coberto cobrir",
+    descobrir: "descubro descobre descobrem descobri descobriu descobriram descobria descobriam descobrira descobrindo descoberto descobrir",
+    escrever: "escrevo escreve escrevem escrevi escreveu escreveram escrevia escreviam escrevera escrevendo escrito escrever",
+    morrer: "morro morre morrem morri morreu morreram morria morriam morrera morreria morrendo morto morrido morrer",
+    matar: "mato mata matam matei matou mataram matava matavam matara mataria matando matado morto matar"
+  };
+  var SUFIXOS = {
+    ar: ["o", "a", "am", "ei", "ou", "aram", "ava", "avam", "ara", "aria", "ariam", "ando", "ado", "ar", "asse", "ávamos", "amos"],
+    er: ["o", "e", "em", "i", "eu", "eram", "ia", "iam", "era", "eria", "eriam", "endo", "ido", "er", "esse", "íamos", "emos"],
+    ir: ["o", "e", "em", "i", "iu", "iram", "ia", "iam", "ira", "iria", "iriam", "indo", "ido", "ir", "isse", "íamos", "imos"]
+  };
+  var cache = /* @__PURE__ */ new Map();
+  function formas(lema) {
+    const l = lema.toLowerCase().replace(/-se$/, "").trim();
+    if (cache.has(l)) return cache.get(l);
+    let out;
+    if (IRREGULARES[l]) out = IRREGULARES[l].split(" ");
+    else {
+      const m = l.match(/^(.*)(ar|er|ir|or)$/);
+      if (!m) out = [l];
+      else if (m[2] === "or") out = IRREGULARES["pôr"].split(" ").map((f) => m[1].slice(0, -1) + f.replace("pôr", "por"));
+      else {
+        const [, raiz, t] = m;
+        out = SUFIXOS[t].map((s) => raiz + s);
+        if (t === "ar") {
+          if (raiz.endsWith("c")) out.push(raiz.slice(0, -1) + "quei");
+          if (raiz.endsWith("g")) out.push(raiz + "uei");
+          if (raiz.endsWith("ç")) out.push(raiz.slice(0, -1) + "cei");
+        }
+        if ((t === "er" || t === "ir") && /[gc]$/.test(raiz)) out.push(raiz.slice(0, -1) + (raiz.endsWith("g") ? "jo" : "ço"));
+      }
+    }
+    const set2 = new Set(out.filter(Boolean));
+    cache.set(l, set2);
+    return set2;
+  }
+  function semCliticos(palavra) {
+    return palavra.toLowerCase().replace(/-(se|me|te|lhe|lhes|nos|vos|o|a|os|as|lo|la|los|las|no|na)$/, "");
+  }
+
+  // engine/src/lexico-grande.js
+  var CLASSES = { V: "verbo", N: "substantivo", A: "adjetivo", J: "substantivo/adjetivo", R: "advérbio", P: "nome próprio" };
+  var LEX = null;
+  var SENTIDOS = [];
+  var MUNDOS = [];
+  var STATS = null;
+  var IRREG = null;
+  var SENTIDOS_PT = {
+    "noun.person": "pessoa",
+    "noun.animal": "animal",
+    "noun.plant": "planta",
+    "noun.artifact": "objeto feito",
+    "noun.location": "lugar",
+    "noun.body": "corpo",
+    "noun.food": "comida",
+    "noun.group": "grupo",
+    "noun.substance": "matéria",
+    "noun.object": "coisa natural",
+    "noun.event": "acontecimento",
+    "noun.act": "ação",
+    "noun.time": "tempo",
+    "noun.feeling": "sentimento",
+    "noun.cognition": "ideia",
+    "noun.communication": "comunicação",
+    "noun.attribute": "qualidade",
+    "noun.state": "estado",
+    "noun.phenomenon": "fenômeno",
+    "noun.possession": "posse",
+    "noun.quantity": "quantidade",
+    "noun.relation": "relação",
+    "noun.shape": "forma",
+    "noun.process": "processo",
+    "noun.motive": "motivo",
+    "noun.Tops": "geral",
+    "verb.motion": "movimento",
+    "verb.contact": "contato",
+    "verb.communication": "fala",
+    "verb.perception": "percepção",
+    "verb.cognition": "cognição",
+    "verb.emotion": "emoção",
+    "verb.change": "mudança",
+    "verb.social": "social",
+    "verb.possession": "posse",
+    "verb.creation": "criação",
+    "verb.consumption": "consumo",
+    "verb.body": "corpo",
+    "verb.competition": "conflito",
+    "verb.stative": "estado",
+    "verb.weather": "clima",
+    "adj.all": "qualidade",
+    "adj.pert": "relativo a",
+    "adj.ppl": "particípio",
+    "adv.all": "modo"
+  };
+  var SENTIDO_PARA_MUNDO = {
+    "noun.person": ["personagem", "sem_nome"],
+    "noun.animal": ["criatura", "selvagem"],
+    "noun.plant": ["natureza", "planta"],
+    "noun.artifact": ["objeto", "ferramenta"],
+    "noun.location": ["lugar", "regiao"],
+    "noun.body": ["corpo", "parte"],
+    "noun.food": ["objeto", "comida"],
+    "noun.group": ["grupo", "instituicao"],
+    "noun.substance": ["natureza", "materia"],
+    "noun.object": ["natureza", "materia"],
+    "noun.event": ["evento", "encontro"],
+    "noun.time": ["tempo", "periodo"],
+    "noun.phenomenon": ["natureza", "fenomeno"]
+  };
+  var SENTIDO_PARA_FUNCAO = {
+    "verb.perception": "focalizar.percepcao",
+    "verb.cognition": "interiorizar.pensamento",
+    "verb.emotion": "interiorizar.emocao",
+    "verb.motion": "representar.movimento",
+    "verb.contact": "representar.acao",
+    "verb.competition": "representar.acao",
+    "verb.body": "representar.gesto",
+    "noun.feeling": "interiorizar.emocao",
+    "verb.weather": "descrever.cronografia"
+  };
+  var SENTIDO_PARA_EVENTO = {
+    "verb.motion": "movimento.deslocamento",
+    "verb.competition": "conflito.combate",
+    "verb.contact": "posse.manipulacao",
+    "verb.change": "mundo.mudanca",
+    "verb.social": "relacao.social",
+    "verb.possession": "posse.troca",
+    "verb.creation": "posse.criacao",
+    "verb.consumption": "vida.consumo",
+    "verb.body": "vida.corpo",
+    "verb.weather": "mundo.natureza",
+    "verb.emotion": "mente.sentimento"
+  };
+  function carregarLexico(texto) {
+    const lex = /* @__PURE__ */ new Map();
+    let classe = "N";
+    let prev = "";
+    const porClasse = {};
+    let comSentido = 0;
+    let inferidos = 0;
+    let comMundo = 0;
+    const linhas = String(texto).split("\n");
+    for (const l of linhas) {
+      if (!l) continue;
+      if (l[0] === "#") {
+        if (l.startsWith("#sentidos ")) SENTIDOS = l.slice(10).split(" ").map((s2) => s2.trim());
+        if (l.startsWith("#mundo ")) MUNDOS = l.slice(7).split(" ").map((s2) => s2.trim());
+        continue;
+      }
+      if (l[0] === "@") {
+        classe = l[1];
+        prev = "";
+        continue;
+      }
+      const tab = l.indexOf("	");
+      const corpo = tab < 0 ? l : l.slice(0, tab);
+      const k = parseInt(corpo[0], 36);
+      const w = prev.slice(0, k) + corpo.slice(1);
+      prev = w;
+      let s = null;
+      let mu = null;
+      if (tab >= 0) {
+        const campos = l.slice(tab + 1).split("	");
+        if (campos[0]) {
+          s = SENTIDOS[parseInt(campos[0], 16)] || null;
+          comSentido++;
+        }
+        if (campos[1]) mu = MUNDOS[parseInt(campos[1], 16)] || null;
+      }
+      const inf = s && s.endsWith("~");
+      if (inf) {
+        s = s.slice(0, -1);
+        inferidos++;
+      }
+      const chave = classe === "P" ? w : w.toLowerCase();
+      if (!lex.has(chave) || classe === "V") lex.set(chave, mu ? { c: classe, s, i: inf || void 0, m: mu } : { c: classe, s, i: inf || void 0 });
+      if (mu) comMundo++;
+      porClasse[classe] = (porClasse[classe] || 0) + 1;
+    }
+    LEX = lex;
+    STATS = { verbetes: lex.size, porClasse, comSentido, sentidoPorDerivacao: inferidos, comLugarNoMundo: comMundo };
+    return STATS;
+  }
+  var lexicoCarregado = () => !!LEX;
+  function irregulares() {
+    if (IRREG) return IRREG;
+    IRREG = /* @__PURE__ */ new Map();
+    for (const [lema, s] of Object.entries(IRREGULARES)) for (const f of s.split(" ")) if (!IRREG.has(f)) IRREG.set(f, lema);
+    return IRREG;
+  }
+  var VERB = [];
+  var add = (inf, lista5) => {
+    for (const s of lista5.split(" ")) VERB.push([s, inf]);
+  };
+  add("ar", "o as a amos ais am ei aste ou astes aram ava avas ávamos áveis avam ara aras áramos áreis arei arás ará aremos areis arão aria arias aríamos aríeis ariam e es emos eis em asse asses ássemos ásseis assem ar ares armos ardes arem ando ado ada ados adas");
+  add("er", "o es e emos eis em i este eu estes eram ia ias íamos íeis iam era eras êramos êreis erei erás erá eremos ereis erão eria erias eríamos eríeis eriam a as amos ais am esse esses êssemos êsseis essem er eres ermos erdes erem endo ido ida idos idas");
+  add("ir", "o es e imos is em i iste iu istes iram ia ias íamos íeis iam ira iras íramos íreis irei irás irá iremos ireis irão iria irias iríamos iríeis iriam a as amos ais am isse isses íssemos ísseis issem ir ires irmos irdes irem indo ido ida idos idas");
+  var GRAFIA = [["quei", "car"], ["que", "car"], ["ques", "car"], ["quem", "car"], ["guei", "gar"], ["gue", "gar"], ["guem", "gar"], ["cei", "çar"], ["ce", "çar"], ["cem", "çar"], ["ço", "cer"], ["ça", "cer"], ["çam", "cer"], ["jo", "ger"], ["ja", "ger"], ["jo", "gir"], ["ja", "gir"]];
+  VERB.sort((a, b) => b[0].length - a[0].length);
+  var NOME = [
+    ["ões", ["ão"]],
+    ["ães", ["ão"]],
+    ["ãos", ["ão"]],
+    ["ais", ["al"]],
+    ["éis", ["el", "il"]],
+    ["eis", ["el", "il"]],
+    ["óis", ["ol"]],
+    ["uis", ["ul"]],
+    ["is", ["il"]],
+    ["ns", ["m"]],
+    ["eses", ["ês"]],
+    ["zes", ["z"]],
+    ["res", ["r"]],
+    ["ses", ["s"]],
+    ["s", [""]]
+  ];
+  var GENERO = [["ã", ["ão"]], ["ora", ["or"]], ["esa", ["ês"]], ["ona", ["ão"]], ["eia", ["eu"]], ["a", ["o", "e", ""]]];
+  var GRAU = [["zinho", [""]], ["zinha", [""]], ["inho", ["o", "e", ""]], ["inha", ["a", "o"]], ["íssimo", ["o", "e"]], ["íssima", ["a", "o"]], ["ão", ["o", "a", ""]], ["ona", ["a", "o"]]];
+  function tenta(w, regras, filtro) {
+    for (const [suf, troca] of regras) {
+      if (!w.endsWith(suf) || w.length - suf.length < 2) continue;
+      const base = w.slice(0, -suf.length);
+      for (const t of troca) {
+        const cand = base + t;
+        const e = LEX.get(cand);
+        if (e && filtro(e)) return { lema: cand, e };
+      }
+    }
+    return null;
+  }
+  var res = (lema, e, flexao, extra) => ({ lema, classe: CLASSES[e.c], codigo: e.c, sentido: e.s, rotulo: e.s ? SENTIDOS_PT[e.s] || e.s : null, inferido: !!e.i, mundo: e.m || (e.s && !e.i && SENTIDO_PARA_MUNDO[e.s] ? SENTIDO_PARA_MUNDO[e.s].join(".") : null), flexao, ...extra || {} });
+  var AMBIGUAS = /* @__PURE__ */ new Set(["o", "a", "as", "e", "es", "em", "am", "os", "ar", "er", "ir", "ara", "era", "ira", "ada", "ido", "ida", "ado", "idas", "ados", "adas", "idos", "eis", "ais", "amos", "emos"]);
+  function analisarPalavra(palavra) {
+    if (!LEX || !palavra) return null;
+    const orig = String(palavra);
+    const w = orig.toLowerCase().replace(/-(se|me|te|lhe|lhes|nos|vos|o|a|os|as|lo|la|los|las|no|na)$/, "");
+    if (/^[A-ZÀ-Ý]/.test(orig) && LEX.has(orig) && LEX.get(orig).c === "P") return res(orig, LEX.get(orig), "nome");
+    const exato = LEX.get(w);
+    if (exato && exato.c !== "V") {
+      if (w.endsWith("s")) {
+        const sing = tenta(w, NOME, (e) => e.c !== "V" && e.c !== "P" && (e.s || e.m));
+        if (sing && (sing.e.m || !exato.s)) return res(sing.lema, sing.e, "plural");
+      }
+      return res(w, exato, "lema");
+    }
+    const irr = irregulares().get(w);
+    if (irr && LEX.has(irr)) return res(irr, LEX.get(irr), w === irr ? "infinitivo" : "conjugado");
+    if (exato) return res(w, exato, "infinitivo");
+    const ehV = (e) => e.c === "V";
+    for (const [suf, inf] of GRAFIA) {
+      if (w.endsWith(suf) && w.length > suf.length + 1) {
+        const cand = w.slice(0, -suf.length) + inf;
+        if (LEX.get(cand)?.c === "V") return res(cand, LEX.get(cand), "conjugado");
+      }
+    }
+    const naoV = (e) => e.c !== "V" && e.c !== "P";
+    for (const [suf, inf] of VERB) {
+      if (!w.endsWith(suf) || w.length - suf.length < 2) continue;
+      const cand = w.slice(0, -suf.length) + inf;
+      const e = LEX.get(cand);
+      if (e && e.c === "V") {
+        if (AMBIGUAS.has(suf)) {
+          const n = tenta(w, NOME, naoV) || tenta(w, GENERO, naoV);
+          if (n) return res(n.lema, n.e, "plural", { tambemVerbo: cand });
+        }
+        return res(cand, e, "conjugado");
+      }
+    }
+    let r = tenta(w, NOME, naoV);
+    if (r) return res(r.lema, r.e, "plural");
+    r = tenta(w, GENERO, naoV);
+    if (r) return res(r.lema, r.e, "feminino");
+    for (const [suf] of NOME) {
+      if (!w.endsWith(suf)) continue;
+      const sing = tenta(w, [[suf, NOME.find((x) => x[0] === suf)[1]]], () => true);
+      if (sing) break;
+      for (const t of NOME.find((x) => x[0] === suf)[1]) {
+        const r2 = tenta(w.slice(0, -suf.length) + t, GENERO, naoV) || tenta(w.slice(0, -suf.length) + t, GRAU, naoV);
+        if (r2) return res(r2.lema, r2.e, "flexionado");
+      }
+    }
+    r = tenta(w, GRAU, naoV);
+    if (r) return res(r.lema, r.e, "grau");
+    if (w.endsWith("mente") && w.length > 7) {
+      const adj = LEX.get(w.slice(0, -5)) || LEX.get(w.slice(0, -6) + "o");
+      if (adj) return { lema: w, classe: "advérbio", codigo: "R", sentido: "adv.all", rotulo: "modo", inferido: true, flexao: "derivado" };
+    }
+    return null;
   }
 
   // engine/src/biblioteca.js
@@ -1589,85 +1920,6 @@
     }
   };
 
-  // engine/src/conjugar.js
-  var IRREGULARES = {
-    ser: "sou é são fui foi foram era eram fora fôramos seria seriam sendo sido ser fosse fossem seja",
-    estar: "estou está estão estive esteve estiveram estava estavam estivera estaria estariam estando estado estar estivesse",
-    ter: "tenho tem têm tive teve tiveram tinha tinham tivera teria teriam tendo tido ter tivesse",
-    haver: "hei há hão houve houveram havia haviam houvera haveria haveriam havendo havido haver houvesse",
-    ir: "vou vai vão fui foi foram ia iam fora iria iriam indo ido ir fosse",
-    vir: "venho vem vêm vim veio vieram vinha vinham viera viria viriam vindo vindo vir viesse",
-    fazer: "faço faz fazem fiz fez fizeram fazia faziam fizera faria fariam fazendo feito fazer fizesse",
-    dizer: "digo diz dizem disse disseram dizia diziam dissera diria diriam dizendo dito dizer dissesse",
-    dar: "dou dá dão dei deu deram dava davam dera daria dariam dando dado dar desse",
-    ver: "vejo vê veem vi viu viram via viam vira veria veriam vendo visto ver visse",
-    pôr: "ponho põe põem pus pôs puseram punha punham pusera poria poriam pondo posto pôr pusesse",
-    saber: "sei sabe sabem soube souberam sabia sabiam soubera saberia saberiam sabendo sabido saber soubesse",
-    querer: "quero quer querem quis quiseram queria queriam quisera quereria quereriam querendo querido querer quisesse",
-    poder: "posso pode podem pude pôde puderam podia podiam pudera poderia poderiam podendo podido poder pudesse",
-    trazer: "trago traz trazem trouxe trouxeram trazia traziam trouxera traria trariam trazendo trazido trazer",
-    cair: "caio cai caem caí caiu caíram caía caíam caíra cairia cairiam caindo caído cair",
-    sair: "saio sai saem saí saiu saíram saía saíam saíra sairia sairiam saindo saído sair",
-    ouvir: "ouço ouve ouvem ouvi ouviu ouviram ouvia ouviam ouvira ouviria ouviriam ouvindo ouvido ouvir",
-    pedir: "peço pede pedem pedi pediu pediram pedia pediam pedira pediria pediriam pedindo pedido pedir",
-    sentir: "sinto sente sentem senti sentiu sentiram sentia sentiam sentira sentiria sentiriam sentindo sentido sentir",
-    seguir: "sigo segue seguem segui seguiu seguiram seguia seguiam seguira seguiria seguindo seguido seguir",
-    perder: "perco perde perdem perdi perdeu perderam perdia perdiam perdera perderia perdendo perdido perder",
-    ler: "leio lê leem li leu leram lia liam lera leria lendo lido ler",
-    crer: "creio crê creem cri creu creram cria criam crera creria crendo crido crer",
-    rir: "rio ri riem ri riu riram ria riam rira riria rindo rido rir",
-    subir: "subo sobe sobem subi subiu subiram subia subiam subira subiria subindo subido subir",
-    fugir: "fujo foge fogem fugi fugiu fugiram fugia fugiam fugira fugiria fugindo fugido fugir",
-    dormir: "durmo dorme dormem dormi dormiu dormiram dormia dormiam dormira dormiria dormindo dormido dormir",
-    mentir: "minto mente mentem menti mentiu mentiram mentia mentiam mentira mentiria mentindo mentido mentir",
-    servir: "sirvo serve servem servi serviu serviram servia serviam servira serviria servindo servido servir",
-    vestir: "visto veste vestem vesti vestiu vestiram vestia vestiam vestira vestiria vestindo vestido vestir",
-    ferir: "firo fere ferem feri feriu feriram feria feriam ferira feriria ferindo ferido ferir",
-    preferir: "prefiro prefere preferem preferi preferiu preferiram preferia preferiam preferira preferindo preferido preferir",
-    medir: "meço mede medem medi mediu mediram media mediam medira medindo medido medir",
-    valer: "valho vale valem vali valeu valeram valia valiam valera valeria valendo valido valer",
-    caber: "caibo cabe cabem coube couberam cabia cabiam coubera caberia cabendo cabido caber",
-    abrir: "abro abre abrem abri abriu abriram abria abriam abrira abriria abrindo aberto abrir",
-    cobrir: "cubro cobre cobrem cobri cobriu cobriram cobria cobriam cobrira cobriria cobrindo coberto cobrir",
-    descobrir: "descubro descobre descobrem descobri descobriu descobriram descobria descobriam descobrira descobrindo descoberto descobrir",
-    escrever: "escrevo escreve escrevem escrevi escreveu escreveram escrevia escreviam escrevera escrevendo escrito escrever",
-    morrer: "morro morre morrem morri morreu morreram morria morriam morrera morreria morrendo morto morrido morrer",
-    matar: "mato mata matam matei matou mataram matava matavam matara mataria matando matado morto matar"
-  };
-  var SUFIXOS = {
-    ar: ["o", "a", "am", "ei", "ou", "aram", "ava", "avam", "ara", "aria", "ariam", "ando", "ado", "ar", "asse", "ávamos", "amos"],
-    er: ["o", "e", "em", "i", "eu", "eram", "ia", "iam", "era", "eria", "eriam", "endo", "ido", "er", "esse", "íamos", "emos"],
-    ir: ["o", "e", "em", "i", "iu", "iram", "ia", "iam", "ira", "iria", "iriam", "indo", "ido", "ir", "isse", "íamos", "imos"]
-  };
-  var cache = /* @__PURE__ */ new Map();
-  function formas(lema) {
-    const l = lema.toLowerCase().replace(/-se$/, "").trim();
-    if (cache.has(l)) return cache.get(l);
-    let out;
-    if (IRREGULARES[l]) out = IRREGULARES[l].split(" ");
-    else {
-      const m = l.match(/^(.*)(ar|er|ir|or)$/);
-      if (!m) out = [l];
-      else if (m[2] === "or") out = IRREGULARES["pôr"].split(" ").map((f) => m[1].slice(0, -1) + f.replace("pôr", "por"));
-      else {
-        const [, raiz, t] = m;
-        out = SUFIXOS[t].map((s) => raiz + s);
-        if (t === "ar") {
-          if (raiz.endsWith("c")) out.push(raiz.slice(0, -1) + "quei");
-          if (raiz.endsWith("g")) out.push(raiz + "uei");
-          if (raiz.endsWith("ç")) out.push(raiz.slice(0, -1) + "cei");
-        }
-        if ((t === "er" || t === "ir") && /[gc]$/.test(raiz)) out.push(raiz.slice(0, -1) + (raiz.endsWith("g") ? "jo" : "ço"));
-      }
-    }
-    const set2 = new Set(out.filter(Boolean));
-    cache.set(l, set2);
-    return set2;
-  }
-  function semCliticos(palavra) {
-    return palavra.toLowerCase().replace(/-(se|me|te|lhe|lhes|nos|vos|o|a|os|as|lo|la|los|las|no|na)$/, "");
-  }
-
   // engine/src/casar.js
   var indice = null;
   var lista = (s) => (s || "").trim().split(/\s+/).filter(Boolean);
@@ -1681,7 +1933,7 @@
     const palavras2 = /* @__PURE__ */ new Map();
     const locucoes = /* @__PURE__ */ new Map();
     const locucoesAbertas = [];
-    const add = (mapa, k, v) => {
+    const add2 = (mapa, k, v) => {
       if (!mapa.has(k)) mapa.set(k, []);
       mapa.get(k).push(v);
     };
@@ -1690,18 +1942,18 @@
       const peso = e.peso ?? 1;
       for (const v of lista(e.v)) {
         nTermos++;
-        for (const f of formas(v)) add(palavras2, f, { chave, peso, termo: v, verbo: true });
+        for (const f of formas(v)) add2(palavras2, f, { chave, peso, termo: v, verbo: true });
       }
       for (const p of lista(e.p)) {
         nTermos++;
-        add(palavras2, p.toLowerCase(), { chave, peso: peso * 0.8, termo: p });
+        add2(palavras2, p.toLowerCase(), { chave, peso: peso * 0.8, termo: p });
       }
       for (const l of e.l || []) {
         nTermos++;
         const specs = l.trim().split(/\s+/).map(especificar);
         const item = { chave, peso: Math.max(1, peso) * 1.2, specs, termo: l };
         if (specs[0].qualquer) locucoesAbertas.push(item);
-        else for (const f of specs[0].set) add(locucoes, f, item);
+        else for (const f of specs[0].set) add2(locucoes, f, item);
       }
     }
     indice = { palavras: palavras2, locucoes, locucoesAbertas, nTermos, nFormas: palavras2.size };
@@ -1762,6 +2014,15 @@
         somar(h2.chave, h2.peso, t.w, h2.verbo ? "v" : "p", i);
       }
     });
+    if (lexicoCarregado()) {
+      toks.forEach((t, i) => {
+        if (coberto.has(i) || idx.palavras.has(t.w) || idx.palavras.has(t.b) || t.w.length < 4) return;
+        const a = analisarPalavra(t.w);
+        if (!a || !a.sentido || a.inferido) return;
+        const chave = SENTIDO_PARA_FUNCAO[a.sentido];
+        if (chave && (a.codigo === "V" || a.sentido === "noun.feeling")) somar(chave, 0.5, t.w, "x", i);
+      });
+    }
     for (const ex of extras) {
       const tk = ex.termo.toLowerCase().split(/\s+/);
       for (let i = 0; i + tk.length <= toks.length; i++) {
@@ -1809,6 +2070,7 @@
     "expor.regra_mundo": "regra",
     "descrever.sensorial": "sensação"
   };
+  var SEM_VERBO_LEX = { "verb.motion": "movimento", "verb.perception": "percepção", "verb.cognition": "cognição", "verb.emotion": "emoção", "verb.communication": "fala", "verb.change": "mudança", "verb.possession": "posse", "verb.stative": "estado", "verb.contact": "ação", "verb.competition": "ação", "verb.body": "gesto", "verb.social": "ação", "verb.creation": "ação", "verb.consumption": "ação", "verb.weather": "sensação" };
   var LIGACAO = /* @__PURE__ */ new Set([...formas("ser"), ...formas("estar"), ...formas("parecer"), ...formas("permanecer"), ...formas("continuar")]);
   var POSSE = /* @__PURE__ */ new Set([...formas("ter"), ...formas("possuir"), ...formas("haver")]);
   var MUDANCA = /* @__PURE__ */ new Set([...formas("tornar"), ...formas("virar"), ...formas("ficar"), ...formas("transformar")]);
@@ -1867,6 +2129,8 @@
       const ant = out[out.length - 1];
       let classe = null;
       let sem = null;
+      let lema = null;
+      let lx = null;
       const inicio = i === 0 || /[.!?—–"“]\s*$/.test(texto.slice(Math.max(0, m.index - 3), m.index));
       if (/^[A-ZÀ-Ý]/.test(t) && (nomes.has(w) || !inicio && !I.fech.has(w))) {
         classe = "nome próprio";
@@ -1885,7 +2149,24 @@
       } else if (I.subst.has(w) && !(ant && (ant.classe === "pronome" && /^(se|me|te|lhe|nos)$/.test(ant.t.toLowerCase())))) {
         classe = "substantivo";
         sem = I.subst.get(w);
-      } else if (I.verbo.has(w) || I.verbo.has(b) || LIGACAO.has(b) || POSSE.has(b) || MUDANCA.has(b) || tempoDe(b) && !(ant && ant.classe === "artigo")) {
+      } else if (I.verbo.has(w) || I.verbo.has(b) || LIGACAO.has(b) || POSSE.has(b) || MUDANCA.has(b)) {
+        classe = "verbo";
+        sem = LIGACAO.has(b) ? "ligação" : POSSE.has(b) ? "posse" : MUDANCA.has(b) ? "mudança" : I.verbo.get(w) || I.verbo.get(b) || "ação";
+      } else if (!I.adj.has(w) && (lx = lexicoCarregado() ? analisarPalavra(t) : null)) {
+        const depoisDeDet = ant && (ant.classe === "artigo" || ant.classe === "preposição" || ant.classe === "pronome" && /^(meu|minha|seu|sua|teu|tua|nosso|nossa|este|esta|esse|essa|aquele|aquela|meus|minhas|seus|suas)$/.test(ant.t.toLowerCase()));
+        const sujeitoAntes = ant && /^(eu|ele|ela|nós|eles|elas|você|se|me|te|lhe|nos|não|já|que|quem)$/.test(ant.t.toLowerCase());
+        if (lx.tambemVerbo && sujeitoAntes) {
+          classe = "verbo";
+          lema = lx.tambemVerbo;
+          sem = "ação";
+        } else {
+          lema = lx.lema;
+          classe = lx.codigo === "J" ? depoisDeDet ? "substantivo" : ant && ant.classe === "substantivo" ? "adjetivo" : "substantivo" : lx.classe;
+          if (classe === "nome próprio") classe = "nome próprio";
+          sem = lx.mundo && classe === "substantivo" ? lx.mundo : lx.rotulo || (classe === "verbo" ? "ação" : null);
+          if (classe === "verbo" && SEM_VERBO_LEX[lx.sentido]) sem = SEM_VERBO_LEX[lx.sentido];
+        }
+      } else if (tempoDe(b) && !(ant && ant.classe === "artigo")) {
         classe = "verbo";
         sem = LIGACAO.has(b) ? "ligação" : POSSE.has(b) ? "posse" : MUDANCA.has(b) ? "mudança" : I.verbo.get(w) || I.verbo.get(b) || "ação";
       } else if (I.adj.has(w)) {
@@ -1903,7 +2184,7 @@
       } else {
         classe = "outro";
       }
-      out.push({ t, classe: classe === "preposicao" ? "preposição" : classe === "conjuncao" ? "conjunção" : classe === "interjeicao" ? "interjeição" : classe, sem, ini: m.index, fim: m.index + t.length });
+      out.push({ t, ...lema && lema !== w ? { lema } : {}, classe: classe === "preposicao" ? "preposição" : classe === "conjuncao" ? "conjunção" : classe === "interjeicao" ? "interjeição" : classe, sem, ini: m.index, fim: m.index + t.length });
       i++;
     }
     return out;
@@ -1974,7 +2255,7 @@
         }
         return out;
       };
-      const add = (k, len, cat, sub, nome) => {
+      const add2 = (k, len, cat, sub, nome) => {
         const fi = ficha(cat, sub, nome);
         fi.mencoes++;
         if (fi.frases[fi.frases.length - 1] !== iF) fi.frases.push(iF);
@@ -1993,11 +2274,11 @@
           if (p.tipo === "personagem") {
             const fi = ficha("personagem", "nomeado", p.nome);
             if (antes && antes.cat === "criatura") fi.natureza = antes.lema;
-            add(k, len, "personagem", "nomeado", p.nome);
+            add2(k, len, "personagem", "nomeado", p.nome);
           } else {
             const cat = antes && ["lugar", "grupo"].includes(antes.cat) ? antes.cat : antes && antes.cat === "criatura" ? "criatura" : "lugar";
             const sub = antes && antes.cat === cat ? antes.sub : cat === "grupo" ? "familia" : "regiao";
-            add(k, len, cat, sub, p.nome);
+            add2(k, len, cat, sub, p.nome);
           }
           k += len - 1;
           continue;
@@ -2014,19 +2295,19 @@
         if (DET.has(ant) && I.pessoas.has(w) && !(toks[k + 1] && /^[A-ZÀ-Ý]/.test(toks[k + 1].t) && nomeados.has(toks[k + 1].w))) {
           const fem = /^(a|as|uma|aquela|aquelas|esta|essa|essas|da|na|à|pela|das|nas)$/.test(ant);
           const ehPlural = /s$/.test(w) && w !== "deus";
-          if (ehPlural || I.coletivos.has(w)) add(k, 1, "personagem", "coletivo", `${fem ? "as" : "os"} ${w}`);
-          else add(k, 1, "personagem", "sem_nome", `${fem ? "a" : "o"} ${w}`);
+          if (ehPlural || I.coletivos.has(w)) add2(k, 1, "personagem", "coletivo", `${fem ? "as" : "os"} ${w}`);
+          else add2(k, 1, "personagem", "sem_nome", `${fem ? "a" : "o"} ${w}`);
           continue;
         }
         if (I.coletivos.has(w) && DET.has(ant)) {
-          add(k, 1, "personagem", "coletivo", w);
+          add2(k, 1, "personagem", "coletivo", w);
           continue;
         }
         const cands = I.multi.get(w);
         if (cands) {
           const c = cands.find((x) => x.toks.every((tk, j) => toks[k + j] && toks[k + j].w === tk));
           if (c) {
-            add(k, c.toks.length, c.cat, c.sub, c.lema);
+            add2(k, c.toks.length, c.cat, c.sub, c.lema);
             k += c.toks.length - 1;
             continue;
           }
@@ -2034,7 +2315,28 @@
         const e = I.um.get(w);
         if (e && !/^[A-ZÀ-Ý]/.test(t) || e && k === 0) {
           if (anat[k] && anat[k].classe === "verbo" && !DET.has(ant)) continue;
-          add(k, 1, e.cat, e.sub, e.lema);
+          add2(k, 1, e.cat, e.sub, e.lema);
+          continue;
+        }
+        if (!e && lexicoCarregado() && t.length > 2) {
+          const maiusc = /^[A-ZÀ-Ý]/.test(t);
+          if (maiusc && k > 0 && !nomeados.has(w)) {
+            const a2 = analisarPalavra(t);
+            if (a2 && a2.codigo === "P" && a2.mundo && a2.mundo.startsWith("lugar.")) {
+              const [c2, sb2] = a2.mundo.split(".");
+              add2(k, 1, c2, sb2, t);
+            }
+            continue;
+          }
+          if (maiusc || !DET.has(ant) || anat[k] && anat[k].classe === "verbo") continue;
+          const a = analisarPalavra(w);
+          if (!a || !a.mundo || a.codigo === "V" || a.codigo === "R" || a.codigo === "A") continue;
+          const [c, sb] = a.mundo.split(".");
+          if (c === "personagem") {
+            const fem = /^(a|as|uma|aquela|aquelas|esta|essa|essas|da|na|à|pela|das|nas)$/.test(ant);
+            if (/s$/.test(w) && a.flexao !== "lema") add2(k, 1, "personagem", "coletivo", `${fem ? "as" : "os"} ${w}`);
+            else add2(k, 1, "personagem", "sem_nome", `${fem ? "a" : "o"} ${w}`);
+          } else add2(k, 1, c, sb, a.lema);
         }
       }
     });
@@ -2120,14 +2422,14 @@
   function sugerir(r) {
     const fr = r.frases;
     const out = [];
-    const add = (s) => out.push(s);
+    const add2 = (s) => out.push(s);
     const narr = (f) => f && f.tipo === "narracao";
     fr.forEach((f, i) => {
       if (!narr(f)) return;
       const t = f.texto;
       const mF = t.match(FILTRO);
       if (mF && f.funcoes.focalizar.quem) {
-        add({
+        add2({
           i,
           regra: "filtro",
           funcao: "focalizar",
@@ -2138,7 +2440,7 @@
       }
       const mP = t.match(PENSOU_QUE);
       if (mP && f.funcoes.interiorizar.modo === 1) {
-        add({
+        add2({
           i,
           regra: "indireto-livre",
           funcao: "interiorizar",
@@ -2149,7 +2451,7 @@
       }
       const mQ = t.match(PERGUNTOU_SE);
       if (mQ) {
-        add({
+        add2({
           i,
           regra: "indireto-livre",
           funcao: "interiorizar",
@@ -2161,7 +2463,7 @@
       const emo = (f.termos || []).find((x) => x.chave === "interiorizar.emocao" && MOSTRAR_EMOCAO[x.termo]);
       const temCorpo = [fr[i - 1], f, fr[i + 1]].some((x) => x && (x.termos || []).some((y) => y.chave === "representar.gesto" || y.chave === "interiorizar.corpo"));
       if (emo && !temCorpo && /\b(sentiu|sentia|estava|ficou|com)\b/i.test(t)) {
-        add({
+        add2({
           i,
           regra: "mostrar",
           funcao: "interiorizar",
@@ -2172,7 +2474,7 @@
       }
       const mente = (t.match(/\b[a-zà-ÿ]{4,}mente\b/gi) || []).filter((w) => !/^(mente|somente|semente|clemente|demente)$/i.test(w));
       if (mente.length >= 2) {
-        add({
+        add2({
           i,
           regra: "adverbios",
           funcao: "avaliar",
@@ -2186,7 +2488,7 @@
         const g = pron === "Ele" ? "m" : "f";
         const nomes = r.elenco.filter((p) => p.genero === g && new RegExp(`\\b${p.nome.split(" ")[0]}\\b`).test(ant.texto));
         if (nomes.length >= 2) {
-          add({
+          add2({
             i,
             regra: "pronome",
             funcao: "focalizar",
@@ -2205,7 +2507,7 @@
       const v = (f.texto.toLowerCase().match(/[—–-]\s*([a-zà-ÿ]+)/g) || []).map((x) => x.replace(/[—–-]\s*/, "")).find((w) => FALA.has(w));
       if (v && !["disse", "perguntou", "respondeu", "falou"].includes(v)) seq.push(i);
       else seq = [];
-      if (seq.length === 3) add({
+      if (seq.length === 3) add2({
         i: seq[0],
         regra: "fala",
         funcao: "representar",
@@ -2219,7 +2521,7 @@
       const temSub = (fn, subs) => sc.some((f) => f.funcoes[fn].ativo && subs.includes(f.funcoes[fn].subtipo));
       const abre = sc.slice(0, 3);
       const orientado = abre.some((f) => ["orientacao", "elipse", "transicao_espaco", "paralela", "analepse"].includes(f.funcoes.estruturar.subtipo) || ["topografia", "cronografia"].includes(f.funcoes.descrever.subtipo));
-      if (!orientado) add({
+      if (!orientado) add2({
         i: sc[0].indice,
         regra: "orientacao",
         funcao: "estruturar",
@@ -2227,14 +2529,14 @@
         detalhe: "Uma frase de orientação (lugar, hora, quem está) nas primeiras linhas evita que o leitor se perca."
       });
       const desc = sc.filter((f) => f.funcoes.descrever.ativo);
-      if (desc.length >= 3 && !temSub("descrever", ["sensorial", "atmosfera"])) add({
+      if (desc.length >= 3 && !temSub("descrever", ["sensorial", "atmosfera"])) add2({
         i: desc[0].indice,
         regra: "sentidos",
         funcao: "descrever",
         titulo: "Descrição só com a visão",
         detalhe: 'Um cheiro, um som ou uma textura faz o lugar existir: "cheirava a", "o som de", "frio na pele".'
       });
-      if (!c.mentes.length && sc.length >= 6) add({
+      if (!c.mentes.length && sc.length >= 6) add2({
         i: sc[Math.floor(sc.length / 2)].indice,
         regra: "mente",
         funcao: "interiorizar",
@@ -2250,7 +2552,7 @@
         arr.push(i);
         visto.set(w, arr);
         if (arr.length === 3 && !r.personagens.some((p) => p.toLowerCase() === w)) {
-          add({ i: arr[0], regra: "repeticao", funcao: "representar", titulo: `"${w}" em 3 frases seguidas`, detalhe: "Troque uma das ocorrências ou reescreva para não repetir." });
+          add2({ i: arr[0], regra: "repeticao", funcao: "representar", titulo: `"${w}" em 3 frases seguidas`, detalhe: "Troque uma das ocorrências ou reescreva para não repetir." });
         }
       }
     });
@@ -2258,7 +2560,7 @@
     if (ev) {
       for (const c of ev.cenas) {
         const tam = c.ultima - c.primeira + 1;
-        if (tam >= 6 && !c.nucleos.length) add({
+        if (tam >= 6 && !c.nucleos.length) add2({
           i: c.primeira,
           regra: "nada-muda",
           funcao: "representar",
@@ -2269,7 +2571,7 @@
       for (const e of ev.eventos) {
         if (!e.nucleo || !["vida", "comunicacao", "conflito"].includes(e.tipo) || !["morte", "revelacao", "ferimento", "vitoria"].includes(e.subtipo)) continue;
         const depois = fr.slice(e.frase + 1, e.frase + 4);
-        if (depois.length && !depois.some((f) => f.funcoes.interiorizar.ativo || f.tipo === "dialogo")) add({
+        if (depois.length && !depois.some((f) => f.funcoes.interiorizar.ativo || f.tipo === "dialogo")) add2({
           i: e.frase,
           regra: "sem-reacao",
           funcao: "interiorizar",
@@ -2331,7 +2633,9 @@
         morte: { nome: "Morte", v: "morrer matar falecer assassinar executar sacrificar exterminar aniquilar" },
         ferimento: { nome: "Ferimento", v: "ferir machucar sangrar desmaiar quebrar adoecer envenenar queimar" },
         cura: { nome: "Cura, salvamento ou despertar", v: "curar salvar resgatar socorrer ressuscitar sobreviver acordar despertar" },
-        nascimento: { nome: "Nascimento", v: "nascer renascer reencarnar" }
+        nascimento: { nome: "Nascimento", v: "nascer renascer reencarnar" },
+        consumo: { nome: "Comer e beber", v: "comer beber devorar engolir mastigar provar saborear" },
+        corpo: { nome: "Corpo", v: "dormir chorar respirar suar bocejar espirrar vomitar tossir" }
       }
     },
     relacao: {
@@ -2341,6 +2645,7 @@
         encontro: { nome: "Encontro", v: "encontrar reencontrar conhecer achar visitar" },
         aproximacao: { nome: "Aproximação", v: "abraçar beijar ajudar aliar-se casar consolar acolher apoiar confiar" },
         ruptura: { nome: "Ruptura", v: "trair abandonar separar-se romper expulsar rejeitar humilhar" },
+        social: { nome: "Vida social", v: "cumprimentar saudar convidar receber hospedar servir obedecer desobedecer" },
         cerimonia: { nome: "Cerimônia ou festa", v: "celebrar comemorar festejar enterrar velar coroar brindar dançar" }
       }
     },
@@ -2351,6 +2656,7 @@
         ganho: { nome: "Ganho", v: "ganhar receber obter conseguir herdar encontrar pegar apanhar" },
         perda: { nome: "Perda", v: "perder roubar furtar tomar arrancar destruir" },
         troca: { nome: "Entrega ou troca", v: "entregar dar devolver trocar vender comprar oferecer" },
+        criacao: { nome: "Criar ou consertar", v: "construir criar forjar fabricar consertar costurar pintar escrever desenhar cozinhar" },
         manipulacao: { nome: "Uso de objeto", v: "abrir fechar segurar empunhar sacar guardar erguer levantar jogar largar soltar acender apagar" }
       }
     },
@@ -2367,6 +2673,7 @@
       cor: "#0c8599",
       subtipos: {
         natureza: { nome: "Natureza", v: "chover trovejar ventar nevar amanhecer anoitecer escurecer clarear tremer ruir desabar explodir inundar" },
+        mudanca: { nome: "Mudança", v: "mudar transformar alterar quebrar rachar derreter congelar apodrecer murchar crescer encolher" },
         inicio_fim: { nome: "Começo e fim", v: "começar terminar acabar iniciar encerrar interromper" },
         ocorrencia: { nome: "Ocorrência", v: "acontecer ocorrer suceder irromper soar estourar" }
       }
@@ -2491,7 +2798,12 @@
         if (/^[A-ZÀ-Ý]/.test(t) && k > 0) continue;
         const b = semCliticos(w);
         if (NAO_EVENTO.has(b)) continue;
-        const hit = I.verbo.get(w) || I.verbo.get(b);
+        let hit = I.verbo.get(w) || I.verbo.get(b);
+        if (!hit && lexicoCarregado() && b.length > 3 && !/^[A-ZÀ-Ý]/.test(t)) {
+          const a = analisarPalavra(b);
+          const ch = a && a.codigo === "V" && !a.inferido && a.flexao === "conjugado" && SENTIDO_PARA_EVENTO[a.sentido];
+          if (ch && !/(ado|ada|ados|adas|ido|ida|idos|idas)$/.test(b)) hit = { chave: ch, lema: a.lema, lexico: true };
+        }
         if (!hit) continue;
         const ant = toks[k - 1]?.w || "";
         if (DET2.has(ant)) {
@@ -2568,6 +2880,7 @@
           frequencia,
           relatado,
           nominal: false,
+          ...hit.lexico ? { origem: "léxico" } : {},
           nucleo: false,
           causas: [],
           efeitos: []
@@ -3336,13 +3649,13 @@
     for (const a of lex.achados) {
       const [fn, sub] = a.chave.split(".");
       (porFuncao[fn] || (porFuncao[fn] = {}))[sub] = ((porFuncao[fn] || {})[sub] || 0) + a.peso;
-      forca[fn] = (forca[fn] || 0) + a.peso * (a.tipo === "l" ? 1 : a.tipo === "v" ? 0.7 : 0.35);
+      forca[fn] = (forca[fn] || 0) + a.peso * (a.tipo === "l" ? 1 : a.tipo === "v" ? 0.7 : a.tipo === "x" ? 0.2 : 0.35);
     }
     for (const nome of FUNCOES) {
       const fn = funcoes[nome];
       if (!ligadas.has(nome)) continue;
       const subs = porFuncao[nome] || {};
-      const nAchados = lex.achados.filter((x) => x.chave.startsWith(nome + ".")).length;
+      const nAchados = lex.achados.filter((x) => x.chave.startsWith(nome + ".") && x.tipo !== "x").length;
       const soma = nome === "descrever" && nAchados < 2 ? 0 : forca[nome] || 0;
       const indiretoLivre = funcoes.interiorizar.ativo && funcoes.interiorizar.modo === 2;
       const pode = (f.tipo === "narracao" || f.tipo === "dialogo" && nome === "representar") && nome !== "focalizar" && nome !== "estruturar" && !(nome === "avaliar" && indiretoLivre);
@@ -3763,9 +4076,9 @@ canvas{display:block;cursor:crosshair}
           "anthropic-dangerous-direct-browser-access": "true"
         },
         data: JSON.stringify({ model: modelo, max_tokens: 4e3, messages: [{ role: "user", content: prompt }] }),
-        onload: (res) => {
+        onload: (res2) => {
           try {
-            const j = JSON.parse(res.responseText);
+            const j = JSON.parse(res2.responseText);
             if (j.error) return reject(new Error(j.error.message));
             resolve((j.content || []).map((c) => c.text || "").join(""));
           } catch (e) {
@@ -4413,6 +4726,11 @@ canvas{display:block;cursor:crosshair}
   }
 
   // userscript/src/main.js
+  try {
+    const t = typeof GM_getResourceText === "function" ? GM_getResourceText("lexico") : "";
+    if (t && t.startsWith("#lexico-motor-narrativo")) carregarLexico(t);
+  } catch {
+  }
   function iniciar() {
     if (window.top !== window.self) return;
     if (document.getElementById("mn-host")) return;

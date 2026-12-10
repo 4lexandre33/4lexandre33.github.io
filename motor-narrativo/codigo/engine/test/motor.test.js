@@ -325,3 +325,36 @@ Todas as manhãs, Teo corria até o rio.`;
     expect(r.eventos.posicoes.Teo).toBe('rio');
   });
 });
+
+describe('v0.6 · léxico grande', async () => {
+  const fs = await import('node:fs');
+  const L = await import('../src/lexico-grande.js');
+  const { anatomia } = await import('../src/index.js');
+  const st = L.carregarLexico(fs.readFileSync(new URL('../../lexico/lexico.txt', import.meta.url), 'utf8'));
+  it('tem mais de 100 mil palavras distintas', () => {
+    expect(st.verbetes).toBeGreaterThan(100000);
+    expect(L.tamanhoDoLexico().formasEstimadas).toBeGreaterThan(1000000);
+  });
+  it('acha o lema de palavras flexionadas', () => {
+    expect(L.analisarPalavra('correram').lema).toBe('correr');
+    expect(L.analisarPalavra('fiquei').lema).toBe('ficar');
+    expect(L.analisarPalavra('dragões').lema).toBe('dragão');
+    expect(L.analisarPalavra('luzes').lema).toBe('luz');
+    expect(L.analisarPalavra('esgueirou-se').lema).toBe('esgueirar');
+  });
+  it('classifica pelo sentido e pelo lugar no mundo', () => {
+    expect(L.analisarPalavra('espadas').mundo).toBe('objeto.arma');
+    expect(L.analisarPalavra('taverna').mundo).toBe('lugar.edificacao');
+    expect(L.analisarPalavra('corujas').mundo).toBe('criatura.ave');
+    expect(L.analisarPalavra('cambaleou').sentido).toBe('verb.motion');
+  });
+  it('anatomia, mundo e acontecimentos usam o léxico', () => {
+    const an = anatomia('O ferreiro cambaleou até a taverna.');
+    expect(an[1].sem).toBe('personagem.sem_nome');
+    expect(an[2].lema).toBe('cambalear');
+    const r = analisar('O ferreiro cambaleou até a taverna, empunhando um machado.');
+    expect(r.mundo.entidades.some((e) => e.nome === 'machado' && e.subtipo === 'arma')).toBe(true);
+    expect(r.eventos.eventos.some((e) => e.verbo === 'cambaleou' && e.tipo === 'movimento')).toBe(true);
+    L.descarregarLexico();
+  });
+});

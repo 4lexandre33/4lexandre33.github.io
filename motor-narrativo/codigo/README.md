@@ -45,6 +45,16 @@ r.estatisticas.mudancasDeFoco
 `dist/motor-narrativo.iife.js` expõe o mesmo como `window.MotorNarrativo` (serve para `@require` ou para o webapp).
 Cada função é um detector registrado (`criarRegistro().registrar(nome, fn)`), então dá para trocar um sem mexer nos outros.
 
+## Novidades da v0.6 · Biblioteca grande
+
+- **324.670 palavras distintas** (`lexico/lexico.txt`), cada uma com classe gramatical: 17.158 verbos, 202.470 substantivos, 58.642 adjetivos, 27.199 que podem ser os dois, 2.104 advérbios e 17.136 nomes próprios. Com as flexões, cerca de 1,9 milhão de formas reconhecidas.
+- **Sentido:** 81.814 palavras com categoria de sentido do WordNet (pessoa, animal, planta, artefato, lugar, movimento, percepção, cognição, emoção...), 51.351 delas deduzidas pela terminação.
+- **Catálogo do mundo:** 11.818 substantivos já ligados a uma categoria e subtipo (arma, veículo, mobília, edificação, cômodo, ave, réptil, criatura fantástica, lugar com água, cidade, região...), pelos hiperônimos do WordNet.
+- **Analisador de flexões** (`analisarPalavra`): acha a forma de dicionário de verbos conjugados ("fiquei" → ficar), plurais ("dragões" → dragão), femininos, diminutivos e pronomes colados ("esgueirou-se").
+- O léxico alimenta a anatomia da frase, o mundo da história ("o ferreiro", "a taverna", "um machado"), os acontecimentos (verbos fora das listas, pelo sentido) e dá pistas fracas às funções do narrador. A biblioteca curada continua mandando; o acerto no gabarito não mudou (91% e 93%).
+- Fontes: VERO (LGPLv3/MPL) e OpenWordNet-PT (CC BY-SA 4.0). Detalhes em `lexico/LEIA-ME.md`.
+- No site: painel "Biblioteca de palavras" com consulta. O userscript baixa a biblioteca uma vez por `@resource`.
+
 ## Novidades da v0.5 · Acontecimentos
 
 `resultado.eventos` (em `engine/src/eventos.js`) lista cada acontecimento do texto com:
@@ -87,7 +97,7 @@ Editor com grifos sob o texto, partitura, avisos ao vivo (foco trocando no meio 
 
 ```
 npm install
-npm test                 # 59 testes (motor + userscript com jsdom)
+npm test                 # 63 testes (motor + userscript com jsdom)
 npm run build:site       # gera site/index.html com o motor embutido
 npm run testar:site      # teste de ponta a ponta no Chrome (precisa de puppeteer-core)
 npm run build            # gera dist/

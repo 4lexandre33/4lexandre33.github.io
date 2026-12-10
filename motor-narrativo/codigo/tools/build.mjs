@@ -20,6 +20,8 @@ const meta = `// ==UserScript==
 // @grant        GM_getValue
 // @grant        GM_setValue
 // @grant        GM_xmlhttpRequest
+// @grant        GM_getResourceText
+// @resource     lexico https://4lexandre33.github.io/motor-narrativo/lexico.txt
 // @connect      api.anthropic.com
 // @run-at       document-idle
 // @noframes

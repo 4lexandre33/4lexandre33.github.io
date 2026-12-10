@@ -12,10 +12,10 @@
  *  - transição de foco (mantém/muda/alterna): acerto
  *  - modo de interiorização (1/2/3) onde o gabarito marca interiorizar: acerto
  */
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { analisar, FUNCOES } from '../engine/src/index.js';
+import { analisar, FUNCOES, carregarLexico } from '../engine/src/index.js';
 
 const aqui = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -24,6 +24,9 @@ const saidaJson = iJson >= 0 ? args[iJson + 1] : null;
 const posicionais = args.filter((a, i) => !a.startsWith("--") && (iJson < 0 || i !== iJson + 1));
 const pasta = resolve(posicionais[0] || join(aqui, '../corpus/gabarito'));
 const mostrarErros = args.includes('--erros');
+// léxico grande (lexico/lexico.txt), a menos que --sem-lexico
+const arqLex = join(aqui, '../lexico/lexico.txt');
+if (!args.includes('--sem-lexico') && existsSync(arqLex)) { const e = carregarLexico(readFileSync(arqLex, 'utf8')); console.log(`Léxico grande: ${e.verbetes.toLocaleString('pt-BR')} verbetes\n`); }
 
 const norm = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 

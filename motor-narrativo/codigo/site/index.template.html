@@ -266,6 +266,12 @@ button.chip[aria-pressed=true]{background:var(--acc);color:var(--bg)}
       <div class="elenco" id="eventos" style="margin-top:8px"></div>
     </section>
     <section>
+      <h2>Biblioteca de palavras</h2>
+      <p class="mut" id="lexEstado">Carregando a biblioteca grande…</p>
+      <form class="ia-linha" id="lexForm" style="margin-top:8px"><input id="lexBusca" type="text" placeholder="Consultar palavra: cambaleou, espadas, taverna" aria-label="Consultar palavra" style="flex:1;min-width:0"><button class="bt" type="submit">Consultar</button></form>
+      <div id="lexRes" style="margin-top:8px"></div>
+    </section>
+    <section>
       <h2>Elenco <small id="elencoN"></small></h2>
       <div class="elenco" id="elenco"></div>
     </section>
@@ -341,7 +347,7 @@ const st = {
 /* ---------- análise: Web Worker para não travar a digitação ---------- */
 let worker = null, pedido = 0;
 try {
-  const src = $('motor').textContent + '\nself.onmessage=function(e){var d=e.data;try{postMessage({id:d.id,r:MotorNarrativo.analisar(d.texto,d.op)})}catch(x){postMessage({id:d.id,erro:String(x)})}};';
+  const src = $('motor').textContent + '\nself.onmessage=function(e){var d=e.data;if(d.lexico){try{MotorNarrativo.carregarLexico(d.lexico)}catch(x){}return}try{postMessage({id:d.id,r:MotorNarrativo.analisar(d.texto,d.op)})}catch(x){postMessage({id:d.id,erro:String(x)})}};';
   worker = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
 } catch { worker = null; }
 st.termos = lerLS('mesa-narrador:termos', []);
@@ -901,7 +907,7 @@ function htmlAnatomia(f) {
   const nomes = new Map((st.r.elenco || []).flatMap((p) => [[p.nome.toLowerCase(), p.nome], ...p.apelidos.map((a) => [a.toLowerCase(), p.nome])]));
   const toks = M.anatomia(f.texto, nomes);
   const semNome = (x) => (x && x.includes('.') ? ((M.CATEGORIAS[x.split('.')[0]] || {}).subtipos || {})[x.split('.')[1]]?.nome || x : x);
-  const chips = toks.map((x) => `<span style="--c:${COR_CLASSE[x.classe] || 'transparent'}" title="${esc(x.classe)}${x.sem ? ': ' + esc(semNome(x.sem)) : ''}">${esc(x.t)}<small>${SIGLA[x.classe] || ''}${x.sem && x.classe !== 'pronome' ? ' · ' + esc(semNome(x.sem)) : ''}</small></span>`).join('');
+  const chips = toks.map((x) => `<span style="--c:${COR_CLASSE[x.classe] || 'transparent'}" title="${esc(x.classe)}${x.sem ? ': ' + esc(semNome(x.sem)) : ''}${x.lema ? ' · de ' + esc(x.lema) : ''}">${esc(x.t)}<small>${SIGLA[x.classe] || ''}${x.sem && x.classe !== 'pronome' ? ' · ' + esc(semNome(x.sem)) : ''}</small></span>`).join('');
   const trocas = (f.termos || []).filter((x) => x.chave && M.BIBLIOTECA[x.chave]).slice(0, 3).map((x) => {
     const alt = M.alternativas(x.chave, x.termo, 5);
     return alt.length ? `<div class="mut">“${esc(x.termo)}” (${esc(SUB(x.chave.split('.')[0], x.chave.split('.')[1]).toLowerCase())}) → ${alt.map(esc).join(', ')}</div>` : '';
@@ -1271,6 +1277,40 @@ function usarLocal() {
   desenharCapitulos();
 }
 
+/* ---------- biblioteca grande (lexico.txt, mais de 300 mil palavras) ---------- */
+const LEX_URLS = [...(location.protocol === 'file:' ? [] : ['lexico.txt']), 'https://4lexandre33.github.io/motor-narrativo/lexico.txt'];
+async function carregarBibliotecaGrande() {
+  for (const u of LEX_URLS) {
+    try {
+      const resp = await fetch(u);
+      if (!resp.ok) continue;
+      const txt = await resp.text();
+      if (!txt.startsWith('#lexico-motor-narrativo')) continue;
+      const e = M.carregarLexico(txt);
+      if (worker) worker.postMessage({ lexico: txt });
+      const t = M.tamanhoDoLexico();
+      const n = (x) => Number(x || 0).toLocaleString('pt-BR');
+      $('lexEstado').textContent = `${n(e.verbetes)} palavras distintas carregadas (${n(e.porClasse.V)} verbos, ${n(e.porClasse.N)} substantivos, ${n(e.porClasse.A)} adjetivos, ${n(e.porClasse.J)} substantivos ou adjetivos, ${n(e.porClasse.R)} advérbios, ${n(e.porClasse.P)} nomes próprios). ${n(e.comSentido)} com categoria de sentido, ${n(e.comLugarNoMundo)} com lugar no catálogo do mundo. Contando as flexões, cerca de ${n(t.formasEstimadas)} formas reconhecidas.`;
+      mudou(false, false);
+      return;
+    } catch {}
+  }
+  $('lexEstado').textContent = 'A biblioteca grande não carregou aqui; o motor usa só a biblioteca curada.';
+}
+const FLEXAO = { lema: 'forma de dicionário', infinitivo: 'infinitivo', conjugado: 'conjugado', plural: 'plural', feminino: 'feminino', flexionado: 'flexionado', grau: 'diminutivo, aumentativo ou superlativo', nome: 'nome próprio', derivado: 'derivado' };
+$('lexForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const w = $('lexBusca').value.trim().split(/\s+/)[0];
+  if (!w) return;
+  if (!M.lexicoCarregado()) { $('lexRes').innerHTML = '<p class="mut">A biblioteca grande ainda não carregou.</p>'; return; }
+  const a = M.analisarPalavra(w);
+  if (!a) { $('lexRes').innerHTML = `<p class="mut">"${esc(w)}" não está na biblioteca. Você pode ensinar o termo em "Palavras da frase".</p>`; return; }
+  const mundo = a.mundo ? (() => { const [c, sb] = a.mundo.split('.'); const C = M.CATEGORIAS[c]; return C ? `${C.nome}: ${(C.subtipos[sb] || {}).nome || sb}` : a.mundo; })() : '';
+  const fn = { 'verb.perception': 'Focalizar (percepção)', 'verb.cognition': 'Interiorizar (pensamento)', 'verb.emotion': 'Interiorizar (emoção)', 'verb.motion': 'Representar (movimento)', 'verb.contact': 'Representar (ação)', 'verb.competition': 'Representar (ação)', 'verb.body': 'Representar (gesto)', 'verb.communication': 'Representar (fala)', 'noun.feeling': 'Interiorizar (emoção)', 'adj.all': 'Descrever ou Avaliar' }[a.sentido] || '';
+  const linhas = [['Palavra', w], ['Forma de dicionário', a.lema], ['Classe', a.classe], ['Flexão', FLEXAO[a.flexao] || a.flexao], ['Sentido', a.rotulo ? a.rotulo + (a.inferido ? ' (pela terminação)' : '') : ''], ['No mundo da história', mundo], ['Função do narrador', fn], ['Também pode ser verbo', a.tambemVerbo || '']].filter((x) => x[1]);
+  $('lexRes').innerHTML = `<div class="ent" style="cursor:default">${linhas.map(([k, v]) => `<span class="mut" style="grid-column:auto">${esc(k)}</span><b style="grid-column:2/4">${esc(v)}</b>`).join('')}</div>`;
+});
+
 desenharModos();
 carregarNaTela();
 usarLocal();
@@ -1279,6 +1319,7 @@ redesenhar();
 $('estado').textContent = 'Exemplo';
 if (window.claude && window.claude.use) { ligarDb(); ligarIA(); }
 else $('iaTxt').textContent = 'A revisão com Claude aparece quando a página está aberta no Claude.';
+carregarBibliotecaGrande();
 }
 </script>
 </body>
