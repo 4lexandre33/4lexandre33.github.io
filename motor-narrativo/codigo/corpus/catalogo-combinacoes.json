@@ -1,13 +1,13 @@
 {
  "resumo": {
-  "moldes": 165,
-  "frasesBrutas": "1706892046872",
-  "frasesValidas": "1702475117626",
-  "taxaValida": 99.74,
-  "amostraLida": 990,
+  "moldes": 179,
+  "frasesBrutas": "2517174126968",
+  "frasesValidas": "2509263223353",
+  "taxaValida": 99.68,
+  "amostraLida": 1074,
   "leituraCerta": 100,
   "comProblemaDeForma": 0,
-  "moldesComRecusa": 80,
+  "moldesComRecusa": 94,
   "moldesLeituraBaixa": []
  },
  "linhas": [
@@ -18,19 +18,14 @@
    "molde": "Havia em {L} uma paz que ninguém questionava.",
    "exige": {},
    "pessoas": [],
-   "bruto": "45",
-   "valido": "45",
+   "bruto": "67",
+   "valido": "67",
    "taxa": 100,
    "recusas": {},
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Havia na ruína uma paz que ninguém questionava.",
-     "lido": "N1",
-     "forma": []
-    },
-    {
-     "texto": "Havia na catedral uma paz que ninguém questionava.",
+     "texto": "Havia no santuário uma paz que ninguém questionava.",
      "lido": "N1",
      "forma": []
     },
@@ -40,17 +35,22 @@
      "forma": []
     },
     {
-     "texto": "Havia na escola uma paz que ninguém questionava.",
+     "texto": "Havia no farol uma paz que ninguém questionava.",
      "lido": "N1",
      "forma": []
     },
     {
-     "texto": "Havia na abadia uma paz que ninguém questionava.",
+     "texto": "Havia na arena uma paz que ninguém questionava.",
      "lido": "N1",
      "forma": []
     },
     {
-     "texto": "Havia na torre uma paz que ninguém questionava.",
+     "texto": "Havia no teatro uma paz que ninguém questionava.",
+     "lido": "N1",
+     "forma": []
+    },
+    {
+     "texto": "Havia no oásis uma paz que ninguém questionava.",
      "lido": "N1",
      "forma": []
     }
@@ -63,39 +63,39 @@
    "molde": "{L} permanecia igual havia muitos anos.",
    "exige": {},
    "pessoas": [],
-   "bruto": "45",
-   "valido": "45",
+   "bruto": "67",
+   "valido": "67",
    "taxa": 100,
    "recusas": {},
    "leitura": 100,
    "amostra": [
     {
-     "texto": "A praça permanecia igual havia muitos anos.",
+     "texto": "A biblioteca permanecia igual havia muitos anos.",
      "lido": "N1",
      "forma": []
     },
     {
-     "texto": "A arena permanecia igual havia muitos anos.",
+     "texto": "A muralha permanecia igual havia muitos anos.",
      "lido": "N1",
      "forma": []
     },
     {
-     "texto": "O deserto permanecia igual havia muitos anos.",
+     "texto": "O oásis permanecia igual havia muitos anos.",
      "lido": "N1",
      "forma": []
     },
     {
-     "texto": "A torre permanecia igual havia muitos anos.",
+     "texto": "O mosteiro permanecia igual havia muitos anos.",
      "lido": "N1",
      "forma": []
     },
     {
-     "texto": "A ruína permanecia igual havia muitos anos.",
+     "texto": "A fronteira permanecia igual havia muitos anos.",
      "lido": "N1",
      "forma": []
     },
     {
-     "texto": "A clareira permanecia igual havia muitos anos.",
+     "texto": "A estrada permanecia igual havia muitos anos.",
      "lido": "N1",
      "forma": []
     }
@@ -110,41 +110,41 @@
     "L": "habitado"
    },
    "pessoas": [],
-   "bruto": "45",
-   "valido": "14",
-   "taxa": 31.11,
+   "bruto": "67",
+   "valido": "24",
+   "taxa": 35.82,
    "recusas": {
-    "lugar sem o traço \"habitado\" (31 de 45)": "31"
+    "lugar sem o traço \"habitado\" (43 de 67)": "43"
    },
    "leitura": 100,
    "amostra": [
-    {
-     "texto": "Na aldeia, todos se conheciam.",
-     "lido": "N1",
-     "forma": []
-    },
-    {
-     "texto": "Na aldeia, todos se conheciam.",
-     "lido": "N1",
-     "forma": []
-    },
-    {
-     "texto": "Na cidade, todos se conheciam.",
-     "lido": "N1",
-     "forma": []
-    },
     {
      "texto": "Na academia, todos se conheciam.",
      "lido": "N1",
      "forma": []
     },
     {
-     "texto": "No mercado, todos se conheciam.",
+     "texto": "Na aldeia, todos se conheciam.",
      "lido": "N1",
      "forma": []
     },
     {
-     "texto": "Na abadia, todos se conheciam.",
+     "texto": "No castelo, todos se conheciam.",
+     "lido": "N1",
+     "forma": []
+    },
+    {
+     "texto": "Na estalagem, todos se conheciam.",
+     "lido": "N1",
+     "forma": []
+    },
+    {
+     "texto": "Na escola, todos se conheciam.",
+     "lido": "N1",
+     "forma": []
+    },
+    {
+     "texto": "Na capital, todos se conheciam.",
      "lido": "N1",
      "forma": []
     }
@@ -157,19 +157,19 @@
    "molde": "Nada de novo acontecia em {L} havia muito tempo.",
    "exige": {},
    "pessoas": [],
-   "bruto": "45",
-   "valido": "45",
+   "bruto": "67",
+   "valido": "67",
    "taxa": 100,
    "recusas": {},
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Nada de novo acontecia na escola havia muito tempo.",
+     "texto": "Nada de novo acontecia na cabana havia muito tempo.",
      "lido": "N1",
      "forma": []
     },
     {
-     "texto": "Nada de novo acontecia na caverna havia muito tempo.",
+     "texto": "Nada de novo acontecia no navio havia muito tempo.",
      "lido": "N1",
      "forma": []
     },
@@ -179,17 +179,115 @@
      "forma": []
     },
     {
-     "texto": "Nada de novo acontecia na muralha havia muito tempo.",
+     "texto": "Nada de novo acontecia na ilha havia muito tempo.",
      "lido": "N1",
      "forma": []
     },
     {
-     "texto": "Nada de novo acontecia no templo havia muito tempo.",
+     "texto": "Nada de novo acontecia na cabana havia muito tempo.",
      "lido": "N1",
      "forma": []
     },
     {
-     "texto": "Nada de novo acontecia no vulcão havia muito tempo.",
+     "texto": "Nada de novo acontecia na geleira havia muito tempo.",
+     "lido": "N1",
+     "forma": []
+    }
+   ]
+  },
+  {
+   "beat": "N1.referencia",
+   "operacao": "N1",
+   "papel": "Estado de referência",
+   "molde": "As árvores de {L} cresciam havia séculos.",
+   "exige": {
+    "L": "natural"
+   },
+   "pessoas": [],
+   "bruto": "67",
+   "valido": "12",
+   "taxa": 17.91,
+   "recusas": {
+    "lugar sem o traço \"natural\" (55 de 67)": "55"
+   },
+   "leitura": 100,
+   "amostra": [
+    {
+     "texto": "As árvores da montanha cresciam havia séculos.",
+     "lido": "N1",
+     "forma": []
+    },
+    {
+     "texto": "As árvores da floresta cresciam havia séculos.",
+     "lido": "N1",
+     "forma": []
+    },
+    {
+     "texto": "As árvores do vulcão cresciam havia séculos.",
+     "lido": "N1",
+     "forma": []
+    },
+    {
+     "texto": "As árvores da clareira cresciam havia séculos.",
+     "lido": "N1",
+     "forma": []
+    },
+    {
+     "texto": "As árvores do pântano cresciam havia séculos.",
+     "lido": "N1",
+     "forma": []
+    },
+    {
+     "texto": "As árvores do vale cresciam havia séculos.",
+     "lido": "N1",
+     "forma": []
+    }
+   ]
+  },
+  {
+   "beat": "N1.referencia",
+   "operacao": "N1",
+   "papel": "Estado de referência",
+   "molde": "As águas de {L} eram calmas naquele tempo.",
+   "exige": {
+    "L": "aquatico"
+   },
+   "pessoas": [],
+   "bruto": "67",
+   "valido": "10",
+   "taxa": 14.92,
+   "recusas": {
+    "lugar sem o traço \"aquatico\" (57 de 67)": "57"
+   },
+   "leitura": 100,
+   "amostra": [
+    {
+     "texto": "As águas da lagoa eram calmas naquele tempo.",
+     "lido": "N1",
+     "forma": []
+    },
+    {
+     "texto": "As águas do cais eram calmas naquele tempo.",
+     "lido": "N1",
+     "forma": []
+    },
+    {
+     "texto": "As águas do lago eram calmas naquele tempo.",
+     "lido": "N1",
+     "forma": []
+    },
+    {
+     "texto": "As águas do cais eram calmas naquele tempo.",
+     "lido": "N1",
+     "forma": []
+    },
+    {
+     "texto": "As águas da ilha eram calmas naquele tempo.",
+     "lido": "N1",
+     "forma": []
+    },
+    {
+     "texto": "As águas do navio eram calmas naquele tempo.",
      "lido": "N1",
      "forma": []
     }
@@ -204,39 +302,39 @@
    "pessoas": [
     "P"
    ],
-   "bruto": "148140",
-   "valido": "148140",
+   "bruto": "220564",
+   "valido": "220564",
    "taxa": 100,
    "recusas": {},
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Haji era conhecida na fronteira por nunca desistir.",
+     "texto": "Teno era conhecido na planície por nunca desistir.",
      "lido": "N1",
      "forma": []
     },
     {
-     "texto": "Mogo era conhecida no pântano por nunca desistir.",
+     "texto": "Zeke era conhecida no mosteiro por nunca desistir.",
      "lido": "N1",
      "forma": []
     },
     {
-     "texto": "Rise era conhecido na caverna por nunca desistir.",
+     "texto": "Kiha era conhecida no farol por nunca desistir.",
      "lido": "N1",
      "forma": []
     },
     {
-     "texto": "Suma era conhecido na cabana por nunca desistir.",
+     "texto": "Rara era conhecido no moinho por nunca desistir.",
      "lido": "N1",
      "forma": []
     },
     {
-     "texto": "Gomo era conhecido na praça por nunca desistir.",
+     "texto": "Gami era conhecida no armazém por nunca desistir.",
      "lido": "N1",
      "forma": []
     },
     {
-     "texto": "Yaki era conhecido na vila por nunca desistir.",
+     "texto": "Rado era conhecida no mercado por nunca desistir.",
      "lido": "N1",
      "forma": []
     }
@@ -251,39 +349,39 @@
    "pessoas": [
     "P"
    ],
-   "bruto": "148140",
-   "valido": "148140",
+   "bruto": "220564",
+   "valido": "220564",
    "taxa": 100,
    "recusas": {},
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Dane era conhecido por proteger o palácio como ninguém.",
+     "texto": "Yumi era conhecido por proteger o rio como ninguém.",
      "lido": "N1",
      "forma": []
     },
     {
-     "texto": "Goro era conhecido por proteger o palácio como ninguém.",
+     "texto": "Yuyu era conhecido por proteger a fortaleza como ninguém.",
      "lido": "N1",
      "forma": []
     },
     {
-     "texto": "Yoha era conhecida por proteger o porto como ninguém.",
+     "texto": "Ame era conhecida por proteger a ruína como ninguém.",
      "lido": "N1",
      "forma": []
     },
     {
-     "texto": "Tema era conhecido por proteger o farol como ninguém.",
+     "texto": "Meka era conhecida por proteger o jardim como ninguém.",
      "lido": "N1",
      "forma": []
     },
     {
-     "texto": "Gore era conhecido por proteger a masmorra como ninguém.",
+     "texto": "Rama era conhecido por proteger a ilha como ninguém.",
      "lido": "N1",
      "forma": []
     },
     {
-     "texto": "Suma era conhecida por proteger a abadia como ninguém.",
+     "texto": "Sesa era conhecida por proteger o mosteiro como ninguém.",
      "lido": "N1",
      "forma": []
     }
@@ -300,41 +398,41 @@
    "pessoas": [
     "P"
    ],
-   "bruto": "125096",
-   "valido": "88884",
-   "taxa": 71.05,
+   "bruto": "167892",
+   "valido": "118512",
+   "taxa": 70.58,
    "recusas": {
-    "objeto sem o traço \"guardavel\" (11 de 38)": "36212"
+    "objeto sem o traço \"guardavel\" (15 de 51)": "49380"
    },
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Todos sabiam que Doka guardava a máscara.",
+     "texto": "Todos sabiam que Gani guardava o broche.",
      "lido": "N1",
      "forma": []
     },
     {
-     "texto": "Todos sabiam que Neshi guardava o relicário.",
+     "texto": "Todos sabiam que Rani guardava o relicário.",
      "lido": "N1",
      "forma": []
     },
     {
-     "texto": "Todos sabiam que Hori guardava a chave.",
+     "texto": "Todos sabiam que Aga guardava o cristal.",
      "lido": "N1",
      "forma": []
     },
     {
-     "texto": "Todos sabiam que Yame guardava o anel.",
+     "texto": "Todos sabiam que Himo guardava o anel.",
      "lido": "N1",
      "forma": []
     },
     {
-     "texto": "Todos sabiam que Jiji guardava o bracelete.",
+     "texto": "Todos sabiam que Ruko guardava o colar.",
      "lido": "N1",
      "forma": []
     },
     {
-     "texto": "Todos sabiam que Shun guardava a espada.",
+     "texto": "Todos sabiam que Riku guardava a espada.",
      "lido": "N1",
      "forma": []
     }
@@ -349,39 +447,39 @@
    "pessoas": [
     "P"
    ],
-   "bruto": "148140",
-   "valido": "148140",
+   "bruto": "220564",
+   "valido": "220564",
    "taxa": 100,
    "recusas": {},
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Yute era a mais teimosa do vale.",
+     "texto": "Reyu era o mais teimoso da caverna.",
      "lido": "N1",
      "forma": []
     },
     {
-     "texto": "Rura era o mais teimoso da floresta.",
+     "texto": "Kate era a mais teimosa da fortaleza.",
      "lido": "N1",
      "forma": []
     },
     {
-     "texto": "Rani era o mais teimoso da cidade.",
+     "texto": "Tame era a mais teimosa da ruína.",
      "lido": "N1",
      "forma": []
     },
     {
-     "texto": "Sugo era a mais teimosa da fronteira.",
+     "texto": "Gose era a mais teimosa da cidade.",
      "lido": "N1",
      "forma": []
     },
     {
-     "texto": "Doya era o mais teimoso da ponte.",
+     "texto": "Baze era o mais teimoso do farol.",
      "lido": "N1",
      "forma": []
     },
     {
-     "texto": "Ahi era o mais teimoso da estrada.",
+     "texto": "Neshi era o mais teimoso do armazém.",
      "lido": "N1",
      "forma": []
     }
@@ -597,41 +695,41 @@
     "A",
     "P"
    ],
-   "bruto": "411816032",
-   "valido": "411565840",
+   "bruto": "552700464",
+   "valido": "552364680",
    "taxa": 99.93,
    "recusas": {
-    "mesmo nome em dois papéis": "250192"
+    "mesmo nome em dois papéis": "335784"
    },
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Durante a noite, Sumo roubou o cajado de Nimi.",
+     "texto": "Durante a noite, Neyu roubou a lanterna de Boka.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "Durante a noite, Yoji roubou a chave de Moyu.",
+     "texto": "Durante a noite, Ren roubou o sabre de Ama.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "Durante a noite, Rono roubou o medalhão de Sate.",
+     "texto": "Durante a noite, Ruko roubou a lanterna de Koko.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "Durante a noite, Sane roubou a lanterna de Kuno.",
+     "texto": "Durante a noite, Reze roubou o sabre de Seshi.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "Durante a noite, Baji roubou o baú de Neyu.",
+     "texto": "Durante a noite, Yare roubou o relicário de Moni.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "Durante a noite, Yore roubou o cristal de Doko.",
+     "texto": "Durante a noite, Mobo roubou a besta de Shibo.",
      "lido": "N2",
      "forma": []
     }
@@ -646,39 +744,39 @@
    "pessoas": [
     "A"
    ],
-   "bruto": "5629320",
-   "valido": "5629320",
+   "bruto": "11248764",
+   "valido": "11248764",
    "taxa": 100,
    "recusas": {},
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Nimi invadiu a ruína e levou o espelho.",
+     "texto": "Zesa invadiu a praia e levou o cofre.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "Shite invadiu a abadia e levou o relicário.",
+     "texto": "Kuya invadiu a arena e levou a foice.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "Rodo invadiu a escola e levou o cajado.",
+     "texto": "Gamo invadiu a praça e levou a bússola.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "Neto invadiu o porto e levou o bracelete.",
+     "texto": "Hihi invadiu a taverna e levou o amuleto.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "Hako invadiu a montanha e levou o grimório.",
+     "texto": "Lin invadiu o moinho e levou a pena.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "Kari invadiu a muralha e levou o colar.",
+     "texto": "Maba invadiu a caverna e levou a besta.",
      "lido": "N2",
      "forma": []
     }
@@ -693,39 +791,39 @@
    "pessoas": [
     "P"
    ],
-   "bruto": "125096",
-   "valido": "125096",
+   "bruto": "167892",
+   "valido": "167892",
    "taxa": 100,
    "recusas": {},
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Quando Yumi voltou, o mapa tinha desaparecido.",
+     "texto": "Quando Mego voltou, o livro tinha desaparecido.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "Quando Yaho voltou, o grimório tinha desaparecido.",
+     "texto": "Quando Doto voltou, a lanterna tinha desaparecido.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "Quando Yohi voltou, o amuleto tinha desaparecido.",
+     "texto": "Quando Tehi voltou, a talismã tinha desaparecido.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "Quando Kemi voltou, a chave tinha desaparecido.",
+     "texto": "Quando Seta voltou, a pedra tinha desaparecido.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "Quando Meshi voltou, o frasco tinha desaparecido.",
+     "texto": "Quando Sayaka voltou, o espelho tinha desaparecido.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "Quando Tiago voltou, o selo tinha desaparecido.",
+     "texto": "Quando Tono voltou, o cofre tinha desaparecido.",
      "lido": "N2",
      "forma": []
     }
@@ -789,41 +887,41 @@
    "pessoas": [
     "A"
    ],
-   "bruto": "148140",
-   "valido": "46088",
-   "taxa": 31.11,
+   "bruto": "220564",
+   "valido": "79008",
+   "taxa": 35.82,
    "recusas": {
-    "lugar sem o traço \"habitado\" (31 de 45)": "102052"
+    "lugar sem o traço \"habitado\" (43 de 67)": "141556"
    },
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Seshi ameaçou destruir a praça inteira.",
+     "texto": "Home ameaçou destruir a fazenda inteira.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "Nena ameaçou destruir a abadia inteira.",
+     "texto": "Koshi ameaçou destruir o castelo inteiro.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "Hose ameaçou destruir a abadia inteira.",
+     "texto": "Rugo ameaçou destruir o castelo inteiro.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "Mahi ameaçou destruir o palácio inteiro.",
+     "texto": "Taji ameaçou destruir o cais inteiro.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "Moba ameaçou destruir a estação inteira.",
+     "texto": "Bako ameaçou destruir a mansão inteira.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "Keri ameaçou destruir a praça inteira.",
+     "texto": "Teha ameaçou destruir a taverna inteira.",
      "lido": "N2",
      "forma": []
     }
@@ -1032,41 +1130,41 @@
     "L": "coberto"
    },
    "pessoas": [],
-   "bruto": "45",
-   "valido": "19",
-   "taxa": 42.22,
+   "bruto": "67",
+   "valido": "29",
+   "taxa": 43.28,
    "recusas": {
-    "lugar sem o traço \"coberto\" (26 de 45)": "26"
+    "lugar sem o traço \"coberto\" (38 de 67)": "38"
    },
    "leitura": 100,
    "amostra": [
     {
-     "texto": "De repente, o teto da cripta desabou.",
+     "texto": "De repente, o teto do mosteiro desabou.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "De repente, o teto do templo desabou.",
+     "texto": "De repente, o teto da abadia desabou.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "De repente, o teto da catedral desabou.",
+     "texto": "De repente, o teto da torre desabou.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "De repente, o teto da biblioteca desabou.",
+     "texto": "De repente, o teto da abadia desabou.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "De repente, o teto da biblioteca desabou.",
+     "texto": "De repente, o teto da taverna desabou.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "De repente, o teto da cabana desabou.",
+     "texto": "De repente, o teto do mosteiro desabou.",
      "lido": "N2",
      "forma": []
     }
@@ -1081,41 +1179,41 @@
     "L": "queima"
    },
    "pessoas": [],
-   "bruto": "45",
-   "valido": "21",
-   "taxa": 46.66,
+   "bruto": "67",
+   "valido": "34",
+   "taxa": 50.74,
    "recusas": {
-    "lugar sem o traço \"queima\" (24 de 45)": "24"
+    "lugar sem o traço \"queima\" (33 de 67)": "33"
    },
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Um incêndio se espalhou pela cidade em segundos.",
+     "texto": "Um incêndio se espalhou pelo templo em segundos.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "Um incêndio se espalhou pela torre em segundos.",
+     "texto": "Um incêndio se espalhou pelo palácio em segundos.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "Um incêndio se espalhou pela torre em segundos.",
+     "texto": "Um incêndio se espalhou pelo navio em segundos.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "Um incêndio se espalhou pela cidade em segundos.",
+     "texto": "Um incêndio se espalhou pela estalagem em segundos.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "Um incêndio se espalhou pela escola em segundos.",
+     "texto": "Um incêndio se espalhou pela catedral em segundos.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "Um incêndio se espalhou pela taverna em segundos.",
+     "texto": "Um incêndio se espalhou pela floresta em segundos.",
      "lido": "N2",
      "forma": []
     }
@@ -1128,14 +1226,19 @@
    "molde": "De repente, uma tempestade violenta caiu sobre {L}.",
    "exige": {},
    "pessoas": [],
-   "bruto": "45",
-   "valido": "45",
+   "bruto": "67",
+   "valido": "67",
    "taxa": 100,
    "recusas": {},
    "leitura": 100,
    "amostra": [
     {
-     "texto": "De repente, uma tempestade violenta caiu sobre a masmorra.",
+     "texto": "De repente, uma tempestade violenta caiu sobre a lagoa.",
+     "lido": "N2",
+     "forma": []
+    },
+    {
+     "texto": "De repente, uma tempestade violenta caiu sobre a estrada.",
      "lido": "N2",
      "forma": []
     },
@@ -1145,22 +1248,17 @@
      "forma": []
     },
     {
-     "texto": "De repente, uma tempestade violenta caiu sobre a mina.",
+     "texto": "De repente, uma tempestade violenta caiu sobre o moinho.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "De repente, uma tempestade violenta caiu sobre a fortaleza.",
+     "texto": "De repente, uma tempestade violenta caiu sobre o celeiro.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "De repente, uma tempestade violenta caiu sobre o pântano.",
-     "lido": "N2",
-     "forma": []
-    },
-    {
-     "texto": "De repente, uma tempestade violenta caiu sobre a academia.",
+     "texto": "De repente, uma tempestade violenta caiu sobre a muralha.",
      "lido": "N2",
      "forma": []
     }
@@ -1173,39 +1271,39 @@
    "molde": "De repente, o chão de {L} começou a tremer.",
    "exige": {},
    "pessoas": [],
-   "bruto": "45",
-   "valido": "45",
+   "bruto": "67",
+   "valido": "67",
    "taxa": 100,
    "recusas": {},
    "leitura": 100,
    "amostra": [
     {
-     "texto": "De repente, o chão da ilha começou a tremer.",
+     "texto": "De repente, o chão da aldeia começou a tremer.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "De repente, o chão da ponte começou a tremer.",
+     "texto": "De repente, o chão do acampamento começou a tremer.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "De repente, o chão da escola começou a tremer.",
+     "texto": "De repente, o chão do lago começou a tremer.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "De repente, o chão da escola começou a tremer.",
+     "texto": "De repente, o chão da planície começou a tremer.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "De repente, o chão da montanha começou a tremer.",
+     "texto": "De repente, o chão da torre começou a tremer.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "De repente, o chão da cripta começou a tremer.",
+     "texto": "De repente, o chão da caverna começou a tremer.",
      "lido": "N2",
      "forma": []
     }
@@ -1220,16 +1318,16 @@
     "L": "habitado"
    },
    "pessoas": [],
-   "bruto": "45",
-   "valido": "14",
-   "taxa": 31.11,
+   "bruto": "67",
+   "valido": "24",
+   "taxa": 35.82,
    "recusas": {
-    "lugar sem o traço \"habitado\" (31 de 45)": "31"
+    "lugar sem o traço \"habitado\" (43 de 67)": "43"
    },
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Uma enchente invadiu a cidade durante a noite.",
+     "texto": "Uma enchente invadiu a capital durante a noite.",
      "lido": "N2",
      "forma": []
     },
@@ -1239,22 +1337,120 @@
      "forma": []
     },
     {
-     "texto": "Uma enchente invadiu o mercado durante a noite.",
+     "texto": "Uma enchente invadiu a vila durante a noite.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "Uma enchente invadiu a taverna durante a noite.",
+     "texto": "Uma enchente invadiu a fazenda durante a noite.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "Uma enchente invadiu a escola durante a noite.",
+     "texto": "Uma enchente invadiu o porto durante a noite.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "Uma enchente invadiu a taverna durante a noite.",
+     "texto": "Uma enchente invadiu a praça durante a noite.",
+     "lido": "N2",
+     "forma": []
+    }
+   ]
+  },
+  {
+   "beat": "N2.crise",
+   "operacao": "N2",
+   "papel": "Crise / colapso",
+   "molde": "As águas de {L} subiram de repente.",
+   "exige": {
+    "L": "aquatico"
+   },
+   "pessoas": [],
+   "bruto": "67",
+   "valido": "10",
+   "taxa": 14.92,
+   "recusas": {
+    "lugar sem o traço \"aquatico\" (57 de 67)": "57"
+   },
+   "leitura": 100,
+   "amostra": [
+    {
+     "texto": "As águas do cais subiram de repente.",
+     "lido": "N2",
+     "forma": []
+    },
+    {
+     "texto": "As águas do pântano subiram de repente.",
+     "lido": "N2",
+     "forma": []
+    },
+    {
+     "texto": "As águas do porto subiram de repente.",
+     "lido": "N2",
+     "forma": []
+    },
+    {
+     "texto": "As águas do oásis subiram de repente.",
+     "lido": "N2",
+     "forma": []
+    },
+    {
+     "texto": "As águas da ilha subiram de repente.",
+     "lido": "N2",
+     "forma": []
+    },
+    {
+     "texto": "As águas do lago subiram de repente.",
+     "lido": "N2",
+     "forma": []
+    }
+   ]
+  },
+  {
+   "beat": "N2.crise",
+   "operacao": "N2",
+   "papel": "Crise / colapso",
+   "molde": "Um deslizamento de terra atingiu {L}.",
+   "exige": {
+    "L": "natural"
+   },
+   "pessoas": [],
+   "bruto": "67",
+   "valido": "12",
+   "taxa": 17.91,
+   "recusas": {
+    "lugar sem o traço \"natural\" (55 de 67)": "55"
+   },
+   "leitura": 100,
+   "amostra": [
+    {
+     "texto": "Um deslizamento de terra atingiu a geleira.",
+     "lido": "N2",
+     "forma": []
+    },
+    {
+     "texto": "Um deslizamento de terra atingiu o vulcão.",
+     "lido": "N2",
+     "forma": []
+    },
+    {
+     "texto": "Um deslizamento de terra atingiu a clareira.",
+     "lido": "N2",
+     "forma": []
+    },
+    {
+     "texto": "Um deslizamento de terra atingiu o bosque.",
+     "lido": "N2",
+     "forma": []
+    },
+    {
+     "texto": "Um deslizamento de terra atingiu o vulcão.",
+     "lido": "N2",
+     "forma": []
+    },
+    {
+     "texto": "Um deslizamento de terra atingiu o bosque.",
      "lido": "N2",
      "forma": []
     }
@@ -1269,39 +1465,39 @@
    "pessoas": [
     "P"
    ],
-   "bruto": "125096",
-   "valido": "125096",
+   "bruto": "167892",
+   "valido": "167892",
    "taxa": 100,
    "recusas": {},
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Dano precisava recuperar o escudo antes do amanhecer.",
+     "texto": "Jiha precisava recuperar o sino antes do amanhecer.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Keda precisava recuperar o grimório antes do amanhecer.",
+     "texto": "Hoya precisava recuperar o selo antes do amanhecer.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Tono precisava recuperar o cajado antes do amanhecer.",
+     "texto": "Reto precisava recuperar o frasco antes do amanhecer.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Tone precisava recuperar a carta antes do amanhecer.",
+     "texto": "Tayu precisava recuperar o orbe antes do amanhecer.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Kesu precisava recuperar a chave antes do amanhecer.",
+     "texto": "Kaga precisava recuperar a carta antes do amanhecer.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Reke precisava recuperar o tomo antes do amanhecer.",
+     "texto": "Reki precisava recuperar o arco antes do amanhecer.",
      "lido": "N3",
      "forma": []
     }
@@ -1316,39 +1512,39 @@
    "pessoas": [
     "P"
    ],
-   "bruto": "125096",
-   "valido": "125096",
+   "bruto": "167892",
+   "valido": "167892",
    "taxa": 100,
    "recusas": {},
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Mike jurou que traria o baú de volta.",
+     "texto": "João jurou que traria o relicário de volta.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Hiya jurou que traria a coroa de volta.",
+     "texto": "Rake jurou que traria a espada de volta.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Nimi jurou que traria o relicário de volta.",
+     "texto": "Yuma jurou que traria o selo de volta.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Ano jurou que traria o cajado de volta.",
+     "texto": "Boke jurou que traria o sino de volta.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Gabriela jurou que traria o selo de volta.",
+     "texto": "Jiro jurou que traria o broche de volta.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Bado jurou que traria a carta de volta.",
+     "texto": "Same jurou que traria o cristal de volta.",
      "lido": "N3",
      "forma": []
     }
@@ -1413,39 +1609,39 @@
    "pessoas": [
     "P"
    ],
-   "bruto": "125096",
-   "valido": "125096",
+   "bruto": "167892",
+   "valido": "167892",
    "taxa": 100,
    "recusas": {},
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Meho prometeu que encontraria o medalhão, custasse o que custasse.",
+     "texto": "Hoke prometeu que encontraria a besta, custasse o que custasse.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Noda prometeu que encontraria o livro, custasse o que custasse.",
+     "texto": "Gose prometeu que encontraria a adaga, custasse o que custasse.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Zero prometeu que encontraria a lanterna, custasse o que custasse.",
+     "texto": "Koyo prometeu que encontraria o medalhão, custasse o que custasse.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Nome prometeu que encontraria o machado, custasse o que custasse.",
+     "texto": "Bami prometeu que encontraria o báculo, custasse o que custasse.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Shimo prometeu que encontraria o pergaminho, custasse o que custasse.",
+     "texto": "Sesa prometeu que encontraria o livro, custasse o que custasse.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Runo prometeu que encontraria a lanterna, custasse o que custasse.",
+     "texto": "Rota prometeu que encontraria o elmo, custasse o que custasse.",
      "lido": "N3",
      "forma": []
     }
@@ -1460,39 +1656,39 @@
    "pessoas": [
     "P"
    ],
-   "bruto": "125096",
-   "valido": "125096",
+   "bruto": "167892",
+   "valido": "167892",
    "taxa": 100,
    "recusas": {},
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Jido resolveu recuperar o báculo com as próprias mãos.",
+     "texto": "Yoke resolveu recuperar a bússola com as próprias mãos.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Suya resolveu recuperar o bracelete com as próprias mãos.",
+     "texto": "Rama resolveu recuperar a foice com as próprias mãos.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Yogo resolveu recuperar o espelho com as próprias mãos.",
+     "texto": "Rihi resolveu recuperar o báculo com as próprias mãos.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Nesa resolveu recuperar o cálice com as próprias mãos.",
+     "texto": "Tasa resolveu recuperar o medalhão com as próprias mãos.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Ruho resolveu recuperar o báculo com as próprias mãos.",
+     "texto": "Taru resolveu recuperar a coroa com as próprias mãos.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Kora resolveu recuperar a carta com as próprias mãos.",
+     "texto": "Naho resolveu recuperar a máscara com as próprias mãos.",
      "lido": "N3",
      "forma": []
     }
@@ -1508,41 +1704,41 @@
     "P",
     "A"
    ],
-   "bruto": "487676880",
-   "valido": "487380600",
+   "bruto": "726096688",
+   "valido": "725655560",
    "taxa": 99.93,
    "recusas": {
-    "mesmo nome em dois papéis": "296280"
+    "mesmo nome em dois papéis": "441128"
    },
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Kisa traçou um plano: primeiro o vale, depois Teze.",
+     "texto": "Jisu traçou um plano: primeiro o celeiro, depois Seta.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Kuro traçou um plano: primeiro a ponte, depois Rase.",
+     "texto": "Rayo traçou um plano: primeiro a taverna, depois Bato.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Rado traçou um plano: primeiro o porto, depois Suka.",
+     "texto": "Namo traçou um plano: primeiro a selva, depois Suno.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Hayo traçou um plano: primeiro a fortaleza, depois Aho.",
+     "texto": "Doda traçou um plano: primeiro o vulcão, depois Misa.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Bayo traçou um plano: primeiro a geleira, depois Niba.",
+     "texto": "Mai traçou um plano: primeiro o navio, depois Yoga.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Suya traçou um plano: primeiro a floresta, depois Gora.",
+     "texto": "Sua traçou um plano: primeiro o templo, depois Roda.",
      "lido": "N3",
      "forma": []
     }
@@ -1558,41 +1754,41 @@
     "M",
     "P"
    ],
-   "bruto": "487676880",
-   "valido": "487380600",
+   "bruto": "726096688",
+   "valido": "725655560",
    "taxa": 99.93,
    "recusas": {
-    "mesmo nome em dois papéis": "296280"
+    "mesmo nome em dois papéis": "441128"
    },
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Runo explicou a Baki o caminho até o porto.",
+     "texto": "Yara explicou a Mego o caminho até a vila.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Yote explicou a Nini o caminho até a praça.",
+     "texto": "Kute explicou a Yomo o caminho até a prisão.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Miki explicou a Yara o caminho até a capital.",
+     "texto": "Rasu explicou a Royu o caminho até a estação.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Neme explicou a Aiko o caminho até o castelo.",
+     "texto": "Meha explicou a Toke o caminho até o quartel.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Jida explicou a Mago o caminho até o jardim.",
+     "texto": "Neba explicou a Rori o caminho até a vila.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Hoho explicou a Game o caminho até o palácio.",
+     "texto": "Shike explicou a Boki o caminho até a academia.",
      "lido": "N3",
      "forma": []
     }
@@ -1608,41 +1804,41 @@
     "P",
     "M"
    ],
-   "bruto": "487676880",
-   "valido": "487380600",
+   "bruto": "726096688",
+   "valido": "725655560",
    "taxa": 99.93,
    "recusas": {
-    "mesmo nome em dois papéis": "296280"
+    "mesmo nome em dois papéis": "441128"
    },
-   "leitura": 83,
+   "leitura": 100,
    "amostra": [
     {
-     "texto": "Kuse e Dake combinaram um plano para chegar à muralha.",
+     "texto": "Shiho e Gore combinaram um plano para chegar à mina.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Gaze e Bani combinaram um plano para chegar à geleira.",
-     "lido": "N8",
-     "forma": []
-    },
-    {
-     "texto": "Yoyo e Roro combinaram um plano para chegar à ruína.",
+     "texto": "Zeha e Haru combinaram um plano para chegar à torre.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Seru e Toshi combinaram um plano para chegar ao oásis.",
+     "texto": "Meno e Neda combinaram um plano para chegar à planície.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Yuro e Toko combinaram um plano para chegar à caverna.",
+     "texto": "Shina e Noyo combinaram um plano para chegar à lagoa.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Rari e Mote combinaram um plano para chegar à aldeia.",
+     "texto": "Neko e Maji combinaram um plano para chegar ao navio.",
+     "lido": "N3",
+     "forma": []
+    },
+    {
+     "texto": "Yoyo e Doka combinaram um plano para chegar à ponte.",
      "lido": "N3",
      "forma": []
     }
@@ -1655,39 +1851,39 @@
    "molde": "O plano era simples: entrar em {L2} sem ser vist{a:P}.",
    "exige": {},
    "pessoas": [],
-   "bruto": "45",
-   "valido": "45",
+   "bruto": "67",
+   "valido": "67",
    "taxa": 100,
    "recusas": {},
    "leitura": 100,
    "amostra": [
     {
-     "texto": "O plano era simples: entrar na abadia sem ser visto.",
+     "texto": "O plano era simples: entrar na masmorra sem ser visto.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "O plano era simples: entrar no pântano sem ser visto.",
+     "texto": "O plano era simples: entrar na estação sem ser visto.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "O plano era simples: entrar no vulcão sem ser visto.",
+     "texto": "O plano era simples: entrar no armazém sem ser visto.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "O plano era simples: entrar na floresta sem ser visto.",
+     "texto": "O plano era simples: entrar na vila sem ser visto.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "O plano era simples: entrar na ponte sem ser visto.",
+     "texto": "O plano era simples: entrar no porto sem ser visto.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "O plano era simples: entrar na geleira sem ser visto.",
+     "texto": "O plano era simples: entrar na biblioteca sem ser visto.",
      "lido": "N3",
      "forma": []
     }
@@ -1705,42 +1901,42 @@
     "P",
     "A"
    ],
-   "bruto": "487676880",
-   "valido": "270767000",
-   "taxa": 55.52,
+   "bruto": "726096688",
+   "valido": "400735160",
+   "taxa": 55.19,
    "recusas": {
-    "mesmo nome em dois papéis": "296280",
-    "lugar sem o traço \"aberto\" (20 de 45)": "216745280"
+    "mesmo nome em dois papéis": "441128",
+    "lugar sem o traço \"aberto\" (30 de 67)": "325117920"
    },
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Taba atravessou a cidade em direção ao esconderijo de Teha.",
+     "texto": "Teto atravessou o lago em direção ao esconderijo de Jiga.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Sare atravessou o pântano em direção ao esconderijo de Yomi.",
+     "texto": "Hote atravessou a lagoa em direção ao esconderijo de Momo.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Hihi atravessou o porto em direção ao esconderijo de Zeji.",
+     "texto": "Hase atravessou o cais em direção ao esconderijo de Tashi.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Suba atravessou a geleira em direção ao esconderijo de Taki.",
+     "texto": "Neme atravessou a clareira em direção ao esconderijo de Yodo.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Meze atravessou a fronteira em direção ao esconderijo de Noyo.",
+     "texto": "Zeto atravessou o jardim em direção ao esconderijo de Kuro.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Hiri atravessou o cemitério em direção ao esconderijo de Kaku.",
+     "texto": "Hado atravessou o jardim em direção ao esconderijo de Nano.",
      "lido": "N3",
      "forma": []
     }
@@ -1755,39 +1951,39 @@
    "pessoas": [
     "P"
    ],
-   "bruto": "148140",
-   "valido": "148140",
+   "bruto": "220564",
+   "valido": "220564",
    "taxa": 100,
    "recusas": {},
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Teki partiu rumo à capital sem olhar para trás.",
+     "texto": "Memi partiu rumo à clareira sem olhar para trás.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Rimo partiu rumo à arena sem olhar para trás.",
+     "texto": "Boha partiu rumo ao templo sem olhar para trás.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Taku partiu rumo ao pântano sem olhar para trás.",
+     "texto": "Mimi partiu rumo ao porto sem olhar para trás.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Garu partiu rumo à capital sem olhar para trás.",
+     "texto": "Bori partiu rumo à escola sem olhar para trás.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Reha partiu rumo ao castelo sem olhar para trás.",
+     "texto": "Sago partiu rumo à mansão sem olhar para trás.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Sebo partiu rumo à caverna sem olhar para trás.",
+     "texto": "Taba partiu rumo ao vulcão sem olhar para trás.",
      "lido": "N3",
      "forma": []
     }
@@ -1803,41 +1999,41 @@
     "P",
     "A"
    ],
-   "bruto": "487676880",
-   "valido": "487380600",
+   "bruto": "726096688",
+   "valido": "725655560",
    "taxa": 99.93,
    "recusas": {
-    "mesmo nome em dois papéis": "296280"
+    "mesmo nome em dois papéis": "441128"
    },
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Hima seguiu em busca de Jini até o jardim.",
+     "texto": "Suni seguiu em busca de Bosu até a lagoa.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Roma seguiu em busca de Sego até a mina.",
+     "texto": "Meho seguiu em busca de Nimi até a estação.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Doji seguiu em busca de Maga até a ponte.",
+     "texto": "Taka seguiu em busca de Gado até a geleira.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Teno seguiu em busca de Yosu até a taverna.",
+     "texto": "Tosu seguiu em busca de Shiji até o teatro.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Bane seguiu em busca de Nara até a cabana.",
+     "texto": "Gako seguiu em busca de Jini até a aldeia.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Nine seguiu em busca de Suno até a fronteira.",
+     "texto": "Rahi seguiu em busca de Sare até a caverna.",
      "lido": "N3",
      "forma": []
     }
@@ -1852,39 +2048,39 @@
    "pessoas": [
     "P"
    ],
-   "bruto": "148140",
-   "valido": "148140",
+   "bruto": "220564",
+   "valido": "220564",
    "taxa": 100,
    "recusas": {},
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Jida viajou dias inteiros até chegar ao jardim.",
+     "texto": "Rago viajou dias inteiros até chegar ao celeiro.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Kiku viajou dias inteiros até chegar ao jardim.",
+     "texto": "Jisu viajou dias inteiros até chegar ao celeiro.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Reto viajou dias inteiros até chegar à montanha.",
+     "texto": "Mite viajou dias inteiros até chegar ao deserto.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Boto viajou dias inteiros até chegar à caverna.",
+     "texto": "Gama viajou dias inteiros até chegar à planície.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Migo viajou dias inteiros até chegar ao cemitério.",
+     "texto": "Keku viajou dias inteiros até chegar ao cemitério.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Hose viajou dias inteiros até chegar à torre.",
+     "texto": "Sare viajou dias inteiros até chegar ao vulcão.",
      "lido": "N3",
      "forma": []
     }
@@ -1899,41 +2095,143 @@
    "pessoas": [
     "P"
    ],
-   "bruto": "6666300",
-   "valido": "6518160",
-   "taxa": 97.77,
+   "bruto": "14777788",
+   "valido": "14557224",
+   "taxa": 98.5,
    "recusas": {
-    "ir para o mesmo lugar onde já está": "148140"
+    "ir para o mesmo lugar onde já está": "220564"
    },
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Raga deixou a torre para trás e partiu para a capital.",
+     "texto": "Rishi deixou a ilha para trás e partiu para a capital.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Kayo deixou a arena para trás e partiu para a aldeia.",
+     "texto": "Yaku deixou a catedral para trás e partiu para a aldeia.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Note deixou a biblioteca para trás e partiu para a geleira.",
+     "texto": "Daka deixou o labirinto para trás e partiu para o oásis.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Roa deixou a praça para trás e partiu para a muralha.",
+     "texto": "Neho deixou a geleira para trás e partiu para o jardim.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Nena deixou a taverna para trás e partiu para a arena.",
+     "texto": "Yusu deixou o oásis para trás e partiu para o bosque.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Yaro deixou o navio para trás e partiu para a estação.",
+     "texto": "Yasa deixou a mansão para trás e partiu para a clareira.",
+     "lido": "N3",
+     "forma": []
+    }
+   ]
+  },
+  {
+   "beat": "N3.travessia",
+   "operacao": "N3",
+   "papel": "Travessia",
+   "molde": "{P} cruzou {L2} de barco.",
+   "exige": {
+    "L2": "aquatico"
+   },
+   "pessoas": [
+    "P"
+   ],
+   "bruto": "220564",
+   "valido": "32920",
+   "taxa": 14.92,
+   "recusas": {
+    "lugar sem o traço \"aquatico\" (57 de 67)": "187644"
+   },
+   "leitura": 100,
+   "amostra": [
+    {
+     "texto": "Nine cruzou a lagoa de barco.",
+     "lido": "N3",
+     "forma": []
+    },
+    {
+     "texto": "Tona cruzou a ilha de barco.",
+     "lido": "N3",
+     "forma": []
+    },
+    {
+     "texto": "Heitor cruzou o cais de barco.",
+     "lido": "N3",
+     "forma": []
+    },
+    {
+     "texto": "Mana cruzou o oásis de barco.",
+     "lido": "N3",
+     "forma": []
+    },
+    {
+     "texto": "Nate cruzou o rio de barco.",
+     "lido": "N3",
+     "forma": []
+    },
+    {
+     "texto": "Shika cruzou o pântano de barco.",
+     "lido": "N3",
+     "forma": []
+    }
+   ]
+  },
+  {
+   "beat": "N3.travessia",
+   "operacao": "N3",
+   "papel": "Travessia",
+   "molde": "{P} subiu pelas trilhas de {L2}.",
+   "exige": {
+    "L2": "natural"
+   },
+   "pessoas": [
+    "P"
+   ],
+   "bruto": "220564",
+   "valido": "39504",
+   "taxa": 17.91,
+   "recusas": {
+    "lugar sem o traço \"natural\" (55 de 67)": "181060"
+   },
+   "leitura": 100,
+   "amostra": [
+    {
+     "texto": "Hize subiu pelas trilhas da geleira.",
+     "lido": "N3",
+     "forma": []
+    },
+    {
+     "texto": "Nira subiu pelas trilhas da clareira.",
+     "lido": "N3",
+     "forma": []
+    },
+    {
+     "texto": "Yoyo subiu pelas trilhas do vale.",
+     "lido": "N3",
+     "forma": []
+    },
+    {
+     "texto": "Hame subiu pelas trilhas da selva.",
+     "lido": "N3",
+     "forma": []
+    },
+    {
+     "texto": "Roki subiu pelas trilhas da montanha.",
+     "lido": "N3",
+     "forma": []
+    },
+    {
+     "texto": "Ari subiu pelas trilhas da planície.",
      "lido": "N3",
      "forma": []
     }
@@ -1948,39 +2246,39 @@
    "pessoas": [
     "P"
    ],
-   "bruto": "5629320",
-   "valido": "5629320",
+   "bruto": "11248764",
+   "valido": "11248764",
    "taxa": 100,
    "recusas": {},
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Shihi vasculhou o farol em busca de qualquer sinal do bracelete.",
+     "texto": "Sasa vasculhou a aldeia em busca de qualquer sinal da adaga.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Neyu vasculhou a estrada em busca de qualquer sinal do amuleto.",
+     "texto": "Yaku vasculhou o mosteiro em busca de qualquer sinal do grimório.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Take vasculhou a fronteira em busca de qualquer sinal do diário.",
+     "texto": "Abo vasculhou a lagoa em busca de qualquer sinal do elmo.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Dome vasculhou a escola em busca de qualquer sinal do espelho.",
+     "texto": "Tega vasculhou o navio em busca de qualquer sinal da espada.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Jime vasculhou a abadia em busca de qualquer sinal do colar.",
+     "texto": "Suba vasculhou o deserto em busca de qualquer sinal do pingente.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Sabo vasculhou o vale em busca de qualquer sinal da adaga.",
+     "texto": "Rido vasculhou a igreja em busca de qualquer sinal da lança.",
      "lido": "N3",
      "forma": []
     }
@@ -1996,41 +2294,41 @@
     "P",
     "A"
    ],
-   "bruto": "487676880",
-   "valido": "487380600",
+   "bruto": "726096688",
+   "valido": "725655560",
    "taxa": 99.93,
    "recusas": {
-    "mesmo nome em dois papéis": "296280"
+    "mesmo nome em dois papéis": "441128"
    },
-   "leitura": 100,
+   "leitura": 83,
    "amostra": [
     {
-     "texto": "Bona procurou Rase por todo o jardim.",
+     "texto": "Toku procurou Mina por todo o pântano.",
+     "lido": "N4",
+     "forma": []
+    },
+    {
+     "texto": "Rado procurou Zeyu por toda a biblioteca.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Bona procurou Roto por todo o farol.",
+     "texto": "Yuki procurou Keze por toda a torre.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Kahi procurou Rin por todo o mercado.",
+     "texto": "Maro procurou Kise por todo o castelo.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Yada procurou Reko por toda a cidade.",
+     "texto": "Roro procurou Shisa por toda a igreja.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Damo procurou Suko por toda a vila.",
-     "lido": "N3",
-     "forma": []
-    },
-    {
-     "texto": "Nido procurou Rime por todo o jardim.",
+     "texto": "Rura procurou Tayo por toda a praça.",
      "lido": "N3",
      "forma": []
     }
@@ -2045,39 +2343,39 @@
    "pessoas": [
     "P"
    ],
-   "bruto": "5629320",
-   "valido": "5629320",
+   "bruto": "11248764",
+   "valido": "11248764",
    "taxa": 100,
    "recusas": {},
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Boni procurou pistas da adaga em cada canto da masmorra.",
+     "texto": "Gato procurou pistas do medalhão em cada canto do oásis.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Gata procurou pistas do báculo em cada canto do vale.",
+     "texto": "Suse procurou pistas do pingente em cada canto do cais.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Tamo procurou pistas do anel em cada canto do mercado.",
+     "texto": "Yuse procurou pistas do punhal em cada canto do moinho.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Koko procurou pistas da talismã em cada canto da montanha.",
+     "texto": "Heitor procurou pistas do grimório em cada canto do vale.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Keno procurou pistas do machado em cada canto da abadia.",
+     "texto": "Dago procurou pistas do sino em cada canto da cripta.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Roba procurou pistas da tiara em cada canto da catedral.",
+     "texto": "Mosa procurou pistas da harpa em cada canto da taverna.",
      "lido": "N3",
      "forma": []
     }
@@ -2276,19 +2574,24 @@
    "molde": "Um desabamento fechou o caminho até {L2}.",
    "exige": {},
    "pessoas": [],
-   "bruto": "45",
-   "valido": "45",
+   "bruto": "67",
+   "valido": "67",
    "taxa": 100,
    "recusas": {},
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Um desabamento fechou o caminho até a biblioteca.",
+     "texto": "Um desabamento fechou o caminho até a montanha.",
      "lido": "N4",
      "forma": []
     },
     {
-     "texto": "Um desabamento fechou o caminho até a fortaleza.",
+     "texto": "Um desabamento fechou o caminho até a planície.",
+     "lido": "N4",
+     "forma": []
+    },
+    {
+     "texto": "Um desabamento fechou o caminho até a planície.",
      "lido": "N4",
      "forma": []
     },
@@ -2298,17 +2601,12 @@
      "forma": []
     },
     {
-     "texto": "Um desabamento fechou o caminho até a torre.",
+     "texto": "Um desabamento fechou o caminho até a fronteira.",
      "lido": "N4",
      "forma": []
     },
     {
-     "texto": "Um desabamento fechou o caminho até a masmorra.",
-     "lido": "N4",
-     "forma": []
-    },
-    {
-     "texto": "Um desabamento fechou o caminho até a ruína.",
+     "texto": "Um desabamento fechou o caminho até a taverna.",
      "lido": "N4",
      "forma": []
     }
@@ -2324,41 +2622,143 @@
     "A",
     "P"
    ],
-   "bruto": "487676880",
-   "valido": "487380600",
+   "bruto": "726096688",
+   "valido": "725655560",
    "taxa": 99.93,
    "recusas": {
-    "mesmo nome em dois papéis": "296280"
+    "mesmo nome em dois papéis": "441128"
    },
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Os guardas de Tobo impediram Rome de entrar na ilha.",
+     "texto": "Os guardas de Hiha impediram Gosa de entrar na taverna.",
      "lido": "N4",
      "forma": []
     },
     {
-     "texto": "Os guardas de Tomo impediram Gaze de entrar no mercado.",
+     "texto": "Os guardas de Nobara impediram Baya de entrar na geleira.",
      "lido": "N4",
      "forma": []
     },
     {
-     "texto": "Os guardas de Baru impediram Tori de entrar na capital.",
+     "texto": "Os guardas de Hibo impediram Hiki de entrar na montanha.",
      "lido": "N4",
      "forma": []
     },
     {
-     "texto": "Os guardas de Nobara impediram Hoga de entrar na ilha.",
+     "texto": "Os guardas de Shino impediram Yusa de entrar no porto.",
      "lido": "N4",
      "forma": []
     },
     {
-     "texto": "Os guardas de Sene impediram Riha de entrar na mina.",
+     "texto": "Os guardas de Rego impediram Kogo de entrar na catedral.",
      "lido": "N4",
      "forma": []
     },
     {
-     "texto": "Os guardas de Hito impediram Gosu de entrar no oásis.",
+     "texto": "Os guardas de Nesu impediram Aha de entrar na estrada.",
+     "lido": "N4",
+     "forma": []
+    }
+   ]
+  },
+  {
+   "beat": "N4.obstaculo",
+   "operacao": "N4",
+   "papel": "Obstáculo",
+   "molde": "A correnteza de {L} impedia {P} de atravessar.",
+   "exige": {
+    "L": "aquatico"
+   },
+   "pessoas": [
+    "P"
+   ],
+   "bruto": "220564",
+   "valido": "32920",
+   "taxa": 14.92,
+   "recusas": {
+    "lugar sem o traço \"aquatico\" (57 de 67)": "187644"
+   },
+   "leitura": 100,
+   "amostra": [
+    {
+     "texto": "A correnteza do lago impedia Ara de atravessar.",
+     "lido": "N4",
+     "forma": []
+    },
+    {
+     "texto": "A correnteza do cais impedia Hore de atravessar.",
+     "lido": "N4",
+     "forma": []
+    },
+    {
+     "texto": "A correnteza da lagoa impedia Miko de atravessar.",
+     "lido": "N4",
+     "forma": []
+    },
+    {
+     "texto": "A correnteza do cais impedia Subo de atravessar.",
+     "lido": "N4",
+     "forma": []
+    },
+    {
+     "texto": "A correnteza da ilha impedia Kena de atravessar.",
+     "lido": "N4",
+     "forma": []
+    },
+    {
+     "texto": "A correnteza do navio impedia Sedo de atravessar.",
+     "lido": "N4",
+     "forma": []
+    }
+   ]
+  },
+  {
+   "beat": "N4.obstaculo",
+   "operacao": "N4",
+   "papel": "Obstáculo",
+   "molde": "Os espinhos de {L} fecharam o caminho de {P}.",
+   "exige": {
+    "L": "natural"
+   },
+   "pessoas": [
+    "P"
+   ],
+   "bruto": "220564",
+   "valido": "39504",
+   "taxa": 17.91,
+   "recusas": {
+    "lugar sem o traço \"natural\" (55 de 67)": "181060"
+   },
+   "leitura": 100,
+   "amostra": [
+    {
+     "texto": "Os espinhos da montanha fecharam o caminho de Doya.",
+     "lido": "N4",
+     "forma": []
+    },
+    {
+     "texto": "Os espinhos do pântano fecharam o caminho de Nino.",
+     "lido": "N4",
+     "forma": []
+    },
+    {
+     "texto": "Os espinhos da planície fecharam o caminho de Rome.",
+     "lido": "N4",
+     "forma": []
+    },
+    {
+     "texto": "Os espinhos da colina fecharam o caminho de Daro.",
+     "lido": "N4",
+     "forma": []
+    },
+    {
+     "texto": "Os espinhos da montanha fecharam o caminho de Moku.",
+     "lido": "N4",
+     "forma": []
+    },
+    {
+     "texto": "Os espinhos do pântano fecharam o caminho de Yogo.",
      "lido": "N4",
      "forma": []
     }
@@ -2474,41 +2874,41 @@
     "A",
     "P"
    ],
-   "bruto": "487676880",
-   "valido": "487380600",
+   "bruto": "726096688",
+   "valido": "725655560",
    "taxa": 99.93,
    "recusas": {
-    "mesmo nome em dois papéis": "296280"
+    "mesmo nome em dois papéis": "441128"
    },
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Dosa enfrentou Koyu no meio da estrada.",
+     "texto": "Hoko enfrentou Shime no meio da vila.",
      "lido": "N4",
      "forma": []
     },
     {
-     "texto": "Reki enfrentou Rori no meio do vulcão.",
+     "texto": "Hata enfrentou Maa no meio do armazém.",
      "lido": "N4",
      "forma": []
     },
     {
-     "texto": "Gori enfrentou Noga no meio da floresta.",
+     "texto": "Jimo enfrentou Nini no meio do pântano.",
      "lido": "N4",
      "forma": []
     },
     {
-     "texto": "Suba enfrentou Suha no meio da biblioteca.",
+     "texto": "Mino enfrentou Risu no meio do labirinto.",
      "lido": "N4",
      "forma": []
     },
     {
-     "texto": "Ayumi enfrentou Nida no meio da vila.",
+     "texto": "Yusu enfrentou Kuba no meio da biblioteca.",
      "lido": "N4",
      "forma": []
     },
     {
-     "texto": "Yushi enfrentou Aba no meio da academia.",
+     "texto": "Yoshi enfrentou Toho no meio da fazenda.",
      "lido": "N4",
      "forma": []
     }
@@ -2624,41 +3024,41 @@
     "A",
     "P"
    ],
-   "bruto": "487676880",
-   "valido": "487380600",
+   "bruto": "726096688",
+   "valido": "725655560",
    "taxa": 99.93,
    "recusas": {
-    "mesmo nome em dois papéis": "296280"
+    "mesmo nome em dois papéis": "441128"
    },
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Ruya atacou Nata no meio da torre.",
+     "texto": "Goa atacou Yami no meio do mosteiro.",
      "lido": "N4",
      "forma": []
     },
     {
-     "texto": "Sasu atacou Temi no meio da praça.",
+     "texto": "Hiji atacou Taka no meio do oásis.",
      "lido": "N4",
      "forma": []
     },
     {
-     "texto": "Niku atacou Yame no meio da masmorra.",
+     "texto": "Sete atacou Yaro no meio da arena.",
      "lido": "N4",
      "forma": []
     },
     {
-     "texto": "Emi atacou Moda no meio da arena.",
+     "texto": "Rama atacou Niyu no meio da estação.",
      "lido": "N4",
      "forma": []
     },
     {
-     "texto": "Zeto atacou Yoko no meio da escola.",
+     "texto": "Mese atacou Boro no meio do vulcão.",
      "lido": "N4",
      "forma": []
     },
     {
-     "texto": "Seba atacou Noko no meio da ruína.",
+     "texto": "Nesa atacou Gane no meio do rio.",
      "lido": "N4",
      "forma": []
     }
@@ -2674,41 +3074,147 @@
     "P",
     "A"
    ],
-   "bruto": "487676880",
-   "valido": "487380600",
+   "bruto": "726096688",
+   "valido": "725655560",
    "taxa": 99.93,
    "recusas": {
-    "mesmo nome em dois papéis": "296280"
+    "mesmo nome em dois papéis": "441128"
    },
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Kira e Mite se enfrentaram diante de todos no templo.",
+     "texto": "Mashi e Boda se enfrentaram diante de todos no celeiro.",
      "lido": "N4",
      "forma": []
     },
     {
-     "texto": "Daka e Noba se enfrentaram diante de todos na arena.",
+     "texto": "Dashi e Gohi se enfrentaram diante de todos na fronteira.",
      "lido": "N4",
      "forma": []
     },
     {
-     "texto": "Moka e Aro se enfrentaram diante de todos no porto.",
+     "texto": "Maro e Hayo se enfrentaram diante de todos na biblioteca.",
      "lido": "N4",
      "forma": []
     },
     {
-     "texto": "Nasu e Homa se enfrentaram diante de todos na abadia.",
+     "texto": "Meta e Koro se enfrentaram diante de todos na cidade.",
      "lido": "N4",
      "forma": []
     },
     {
-     "texto": "Tamo e Daki se enfrentaram diante de todos na aldeia.",
+     "texto": "Tani e Kubo se enfrentaram diante de todos na mansão.",
      "lido": "N4",
      "forma": []
     },
     {
-     "texto": "Nena e Kuku se enfrentaram diante de todos na masmorra.",
+     "texto": "Daki e Yugo se enfrentaram diante de todos no labirinto.",
+     "lido": "N4",
+     "forma": []
+    }
+   ]
+  },
+  {
+   "beat": "N4.confronto",
+   "operacao": "N4",
+   "papel": "Confronto / ataque",
+   "molde": "{A} e {P} lutaram sob as árvores de {L}.",
+   "exige": {
+    "L": "natural"
+   },
+   "pessoas": [
+    "A",
+    "P"
+   ],
+   "bruto": "726096688",
+   "valido": "129968160",
+   "taxa": 17.89,
+   "recusas": {
+    "mesmo nome em dois papéis": "441128",
+    "lugar sem o traço \"natural\" (55 de 67)": "596049520"
+   },
+   "leitura": 83,
+   "amostra": [
+    {
+     "texto": "Reze e Nona lutaram sob as árvores da montanha.",
+     "lido": "N4",
+     "forma": []
+    },
+    {
+     "texto": "Moya e Aa lutaram sob as árvores da clareira.",
+     "lido": "N4",
+     "forma": []
+    },
+    {
+     "texto": "Miri e Sashi lutaram sob as árvores da geleira.",
+     "lido": "N4",
+     "forma": []
+    },
+    {
+     "texto": "Kaga e Bano lutaram sob as árvores do bosque.",
+     "lido": "N8",
+     "forma": []
+    },
+    {
+     "texto": "Niro e Aku lutaram sob as árvores da floresta.",
+     "lido": "N4",
+     "forma": []
+    },
+    {
+     "texto": "Gote e Rare lutaram sob as árvores da floresta.",
+     "lido": "N4",
+     "forma": []
+    }
+   ]
+  },
+  {
+   "beat": "N4.confronto",
+   "operacao": "N4",
+   "papel": "Confronto / ataque",
+   "molde": "{P} ergueu {O} contra {A}.",
+   "exige": {
+    "O": "arma"
+   },
+   "pessoas": [
+    "P",
+    "A"
+   ],
+   "bruto": "552700464",
+   "valido": "140798840",
+   "taxa": 25.47,
+   "recusas": {
+    "mesmo nome em dois papéis": "335784",
+    "objeto sem o traço \"arma\" (38 de 51)": "411816032"
+   },
+   "leitura": 100,
+   "amostra": [
+    {
+     "texto": "Mei ergueu o báculo contra Hibo.",
+     "lido": "N4",
+     "forma": []
+    },
+    {
+     "texto": "Sune ergueu a espada contra Miga.",
+     "lido": "N4",
+     "forma": []
+    },
+    {
+     "texto": "Reku ergueu a lança contra Ruki.",
+     "lido": "N4",
+     "forma": []
+    },
+    {
+     "texto": "Niro ergueu o elmo contra Hoto.",
+     "lido": "N4",
+     "forma": []
+    },
+    {
+     "texto": "Jime ergueu a besta contra Koro.",
+     "lido": "N4",
+     "forma": []
+    },
+    {
+     "texto": "Tere ergueu a adaga contra Kenta.",
      "lido": "N4",
      "forma": []
     }
@@ -2775,41 +3281,41 @@
    "pessoas": [
     "P"
    ],
-   "bruto": "148140",
-   "valido": "62548",
-   "taxa": 42.22,
+   "bruto": "220564",
+   "valido": "95468",
+   "taxa": 43.28,
    "recusas": {
-    "lugar sem o traço \"coberto\" (26 de 45)": "85592"
+    "lugar sem o traço \"coberto\" (38 de 67)": "125096"
    },
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Kosa ficou encurralada entre as paredes do santuário.",
+     "texto": "Keho ficou encurralada entre as paredes da estalagem.",
      "lido": "N4",
      "forma": []
     },
     {
-     "texto": "Riro ficou encurralada entre as paredes da caverna.",
+     "texto": "Zeku ficou encurralado entre as paredes do santuário.",
      "lido": "N4",
      "forma": []
     },
     {
-     "texto": "Rine ficou encurralada entre as paredes da biblioteca.",
+     "texto": "Hara ficou encurralado entre as paredes da cabana.",
      "lido": "N4",
      "forma": []
     },
     {
-     "texto": "Dano ficou encurralada entre as paredes da masmorra.",
+     "texto": "Gana ficou encurralada entre as paredes da estalagem.",
      "lido": "N4",
      "forma": []
     },
     {
-     "texto": "Raa ficou encurralada entre as paredes do castelo.",
+     "texto": "Reji ficou encurralado entre as paredes da taverna.",
      "lido": "N4",
      "forma": []
     },
     {
-     "texto": "Nore ficou encurralado entre as paredes da mina.",
+     "texto": "Kiki ficou encurralada entre as paredes do farol.",
      "lido": "N4",
      "forma": []
     }
@@ -2830,7 +3336,7 @@
    "valido": "3292",
    "taxa": 100,
    "recusas": {
-    "lugar sem o traço \"coberto\" (44 de 45)": "3218"
+    "lugar sem o traço \"coberto\" (66 de 67)": "3242"
    },
    "leitura": 100,
    "amostra": [
@@ -2925,39 +3431,39 @@
    "pessoas": [
     "P"
    ],
-   "bruto": "148140",
-   "valido": "148140",
+   "bruto": "220564",
+   "valido": "220564",
    "taxa": 100,
    "recusas": {},
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Saki encontrou pegadas que levavam à taverna.",
+     "texto": "Jigo encontrou pegadas que levavam ao teatro.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "Dara encontrou pegadas que levavam ao jardim.",
+     "texto": "Dote encontrou pegadas que levavam à biblioteca.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "Hoko encontrou pegadas que levavam à ilha.",
+     "texto": "Nesa encontrou pegadas que levavam à taverna.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "Mimi encontrou pegadas que levavam ao templo.",
+     "texto": "Meki encontrou pegadas que levavam ao vale.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "Bose encontrou pegadas que levavam à mina.",
+     "texto": "Jiki encontrou pegadas que levavam à muralha.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "Keyu encontrou pegadas que levavam à mina.",
+     "texto": "Yuya encontrou pegadas que levavam à caverna.",
      "lido": "N5",
      "forma": []
     }
@@ -2972,39 +3478,39 @@
    "pessoas": [
     "P"
    ],
-   "bruto": "148140",
-   "valido": "148140",
+   "bruto": "220564",
+   "valido": "220564",
    "taxa": 100,
    "recusas": {},
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Boku notou uma marca estranha no chão da arena.",
+     "texto": "Dose notou uma marca estranha no chão da academia.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "Mike notou uma marca estranha no chão da montanha.",
+     "texto": "Kike notou uma marca estranha no chão da abadia.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "Kemi notou uma marca estranha no chão da arena.",
+     "texto": "Noni notou uma marca estranha no chão da geleira.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "Hose notou uma marca estranha no chão da vila.",
+     "texto": "Daji notou uma marca estranha no chão da prisão.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "Kemi notou uma marca estranha no chão do pântano.",
+     "texto": "Kame notou uma marca estranha no chão do deserto.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "Miyo notou uma marca estranha no chão da geleira.",
+     "texto": "Bayu notou uma marca estranha no chão da fronteira.",
      "lido": "N5",
      "forma": []
     }
@@ -3020,41 +3526,92 @@
     "P",
     "A"
    ],
-   "bruto": "487676880",
-   "valido": "487380600",
+   "bruto": "726096688",
+   "valido": "725655560",
    "taxa": 99.93,
    "recusas": {
-    "mesmo nome em dois papéis": "296280"
+    "mesmo nome em dois papéis": "441128"
    },
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Um velho contou a Yuze que tinha visto Jishi rumo ao vulcão.",
+     "texto": "Um velho contou a Sayaka que tinha visto Toba rumo à aldeia.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "Um velho contou a Rasu que tinha visto Baya rumo ao pântano.",
+     "texto": "Um velho contou a Rine que tinha visto Rona rumo ao acampamento.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "Um velho contou a Noni que tinha visto Kuni rumo à ponte.",
+     "texto": "Um velho contou a Seni que tinha visto Hayo rumo à caverna.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "Um velho contou a Boho que tinha visto Kiha rumo ao oásis.",
+     "texto": "Um velho contou a Suhi que tinha visto Suto rumo à clareira.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "Um velho contou a Yara que tinha visto Moni rumo à ponte.",
+     "texto": "Um velho contou a Hiyu que tinha visto Boa rumo à geleira.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "Um velho contou a Niya que tinha visto Yaa rumo à arena.",
+     "texto": "Um velho contou a Doku que tinha visto Keme rumo ao teatro.",
+     "lido": "N5",
+     "forma": []
+    }
+   ]
+  },
+  {
+   "beat": "N5.pista",
+   "operacao": "N5",
+   "papel": "Pista / indício",
+   "molde": "{P} achou pegadas na lama de {L}.",
+   "exige": {
+    "L": "natural"
+   },
+   "pessoas": [
+    "P"
+   ],
+   "bruto": "220564",
+   "valido": "39504",
+   "taxa": 17.91,
+   "recusas": {
+    "lugar sem o traço \"natural\" (55 de 67)": "181060"
+   },
+   "leitura": 100,
+   "amostra": [
+    {
+     "texto": "Asa achou pegadas na lama da clareira.",
+     "lido": "N5",
+     "forma": []
+    },
+    {
+     "texto": "Mia achou pegadas na lama da geleira.",
+     "lido": "N5",
+     "forma": []
+    },
+    {
+     "texto": "Teko achou pegadas na lama da montanha.",
+     "lido": "N5",
+     "forma": []
+    },
+    {
+     "texto": "Yoto achou pegadas na lama do vulcão.",
+     "lido": "N5",
+     "forma": []
+    },
+    {
+     "texto": "Mateus achou pegadas na lama do pântano.",
+     "lido": "N5",
+     "forma": []
+    },
+    {
+     "texto": "Hika achou pegadas na lama do bosque.",
      "lido": "N5",
      "forma": []
     }
@@ -3070,41 +3627,41 @@
     "P",
     "A"
    ],
-   "bruto": "18531721440",
-   "valido": "18520462800",
+   "bruto": "37030931088",
+   "valido": "37008433560",
    "taxa": 99.93,
    "recusas": {
-    "mesmo nome em dois papéis": "11258640"
+    "mesmo nome em dois papéis": "22497528"
    },
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Hiho descobriu que Kiha tinha escondido o livro no palácio.",
+     "texto": "Mate descobriu que Gayu tinha escondido o sabre na estação.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "Kaku descobriu que Jiru tinha escondido o tomo no palácio.",
+     "texto": "Kata descobriu que Kimi tinha escondido o escudo no pântano.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "Hana descobriu que Shimo tinha escondido o diário na capital.",
+     "texto": "Miri descobriu que Kehi tinha escondido o baú na masmorra.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "Yahi descobriu que Doya tinha escondido o baú na abadia.",
+     "texto": "Doze descobriu que Tosa tinha escondido o punhal no mosteiro.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "Risa descobriu que Maa tinha escondido o cálice no santuário.",
+     "texto": "Boka descobriu que Aho tinha escondido o sino na colina.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "Rino descobriu que Mado tinha escondido a máscara na arena.",
+     "texto": "Kiya descobriu que Koko tinha escondido o cálice na estalagem.",
      "lido": "N5",
      "forma": []
     }
@@ -3212,41 +3769,41 @@
     "P",
     "A"
    ],
-   "bruto": "411816032",
-   "valido": "411565840",
+   "bruto": "552700464",
+   "valido": "552364680",
    "taxa": 99.93,
    "recusas": {
-    "mesmo nome em dois papéis": "250192"
+    "mesmo nome em dois papéis": "335784"
    },
-   "leitura": 100,
+   "leitura": 83,
    "amostra": [
     {
-     "texto": "Shira descobriu onde Rida escondia o espelho.",
+     "texto": "Shigo descobriu onde Saki escondia o mapa.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "Boke descobriu onde Mesu escondia o anel.",
+     "texto": "Mato descobriu onde Zere escondia o pingente.",
+     "lido": "N2",
+     "forma": []
+    },
+    {
+     "texto": "Saho descobriu onde Goru escondia a pena.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "Nosa descobriu onde Mema escondia o cristal.",
+     "texto": "Noka descobriu onde Suta escondia o tomo.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "Gahi descobriu onde Dana escondia o cetro.",
+     "texto": "Kato descobriu onde Raa escondia o anel.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "Gaka descobriu onde Yaa escondia o livro.",
-     "lido": "N5",
-     "forma": []
-    },
-    {
-     "texto": "Kogo descobriu onde Nino escondia o báculo.",
+     "texto": "Jiyu descobriu onde Ruta escondia a harpa.",
      "lido": "N5",
      "forma": []
     }
@@ -3312,41 +3869,41 @@
     "P",
     "A"
    ],
-   "bruto": "487676880",
-   "valido": "487380600",
+   "bruto": "726096688",
+   "valido": "725655560",
    "taxa": 99.93,
    "recusas": {
-    "mesmo nome em dois papéis": "296280"
+    "mesmo nome em dois papéis": "441128"
    },
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Bomi descobriu que Suba estava na ruína.",
+     "texto": "Hoyu descobriu que Kudo estava no quartel.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "Yuji descobriu que Rugo estava no palácio.",
+     "texto": "Zema descobriu que Haku estava na torre.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "Mire descobriu que Miko estava no castelo.",
+     "texto": "Doyu descobriu que Mari estava no porto.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "Maa descobriu que Kuno estava na fortaleza.",
+     "texto": "Yara descobriu que Bora estava na clareira.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "Yoshi descobriu que Yodo estava na ponte.",
+     "texto": "Yura descobriu que Doji estava na taverna.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "Raha descobriu que Saro estava na masmorra.",
+     "texto": "Carla descobriu que Boji estava no cais.",
      "lido": "N5",
      "forma": []
     }
@@ -3361,39 +3918,92 @@
    "pessoas": [
     "P"
    ],
-   "bruto": "5629320",
-   "valido": "5629320",
+   "bruto": "11248764",
+   "valido": "11248764",
    "taxa": 100,
    "recusas": {},
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Sase descobriu que o frasco nunca tinha saído do oásis.",
+     "texto": "Jiji descobriu que o baú nunca tinha saído do moinho.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "Zeko descobriu que o cetro nunca tinha saído da academia.",
+     "texto": "Sema descobriu que a tiara nunca tinha saído da aldeia.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "Rego descobriu que o cetro nunca tinha saído da fronteira.",
+     "texto": "Mosu descobriu que o cofre nunca tinha saído da fortaleza.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "Ruyu descobriu que o elmo nunca tinha saído da aldeia.",
+     "texto": "Gayo descobriu que o medalhão nunca tinha saído da masmorra.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "Kumo descobriu que o diário nunca tinha saído da clareira.",
+     "texto": "Reto descobriu que o orbe nunca tinha saído da muralha.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "Gaka descobriu que a carta nunca tinha saído da fronteira.",
+     "texto": "Boka descobriu que o selo nunca tinha saído da praça.",
+     "lido": "N5",
+     "forma": []
+    }
+   ]
+  },
+  {
+   "beat": "N5.descoberta",
+   "operacao": "N5",
+   "papel": "Descoberta",
+   "molde": "{P} descobriu em {O} onde {A} se escondia.",
+   "exige": {
+    "O": "escrito"
+   },
+   "pessoas": [
+    "P",
+    "A"
+   ],
+   "bruto": "552700464",
+   "valido": "86645440",
+   "taxa": 15.67,
+   "recusas": {
+    "mesmo nome em dois papéis": "335784",
+    "objeto sem o traço \"escrito\" (43 de 51)": "466002352"
+   },
+   "leitura": 83,
+   "amostra": [
+    {
+     "texto": "Bahi descobriu no mapa onde Suba se escondia.",
+     "lido": "N3",
+     "forma": []
+    },
+    {
+     "texto": "Tayu descobriu na carta onde Yumi se escondia.",
+     "lido": "N5",
+     "forma": []
+    },
+    {
+     "texto": "Tadashi descobriu no livro onde Moze se escondia.",
+     "lido": "N5",
+     "forma": []
+    },
+    {
+     "texto": "Tesu descobriu no grimório onde Seji se escondia.",
+     "lido": "N5",
+     "forma": []
+    },
+    {
+     "texto": "Gohi descobriu no selo onde Toba se escondia.",
+     "lido": "N5",
+     "forma": []
+    },
+    {
+     "texto": "Suri descobriu no livro onde Neto se escondia.",
      "lido": "N5",
      "forma": []
     }
@@ -3461,42 +4071,42 @@
     "M",
     "P"
    ],
-   "bruto": "411816032",
-   "valido": "97476120",
-   "taxa": 23.66,
+   "bruto": "552700464",
+   "valido": "162460200",
+   "taxa": 29.39,
    "recusas": {
-    "mesmo nome em dois papéis": "250192",
-    "objeto sem o traço \"magico\" (29 de 38)": "314280656"
+    "mesmo nome em dois papéis": "335784",
+    "objeto sem o traço \"magico\" (36 de 51)": "390141504"
    },
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Moyo revelou a Haru o segredo do orbe.",
+     "texto": "Domi revelou a Meme o segredo do cetro.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "Noru revelou a Mea o segredo da talismã.",
+     "texto": "Mego revelou a Daro o segredo do orbe.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "Sakura revelou a Damo o segredo do espelho.",
+     "texto": "Shiba revelou a Yusa o segredo da gema.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "Teyo revelou a Kego o segredo do cristal.",
+     "texto": "Ruya revelou a Masu o segredo do sino.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "Yaha revelou a Shiba o segredo da talismã.",
+     "texto": "Yano revelou a Kori o segredo do orbe.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "Heitor revelou a Neya o segredo da máscara.",
+     "texto": "Hoda revelou a Toni o segredo do cristal.",
      "lido": "N5",
      "forma": []
     }
@@ -3561,39 +4171,39 @@
    "pessoas": [
     "M"
    ],
-   "bruto": "125096",
-   "valido": "125096",
+   "bruto": "167892",
+   "valido": "167892",
    "taxa": 100,
    "recusas": {},
    "leitura": 100,
    "amostra": [
     {
-     "texto": "— Eu sei onde a adaga está — admitiu Jiji.",
+     "texto": "— Eu sei onde a adaga está — admitiu Nime.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "— Eu sei onde o machado está — admitiu Dano.",
+     "texto": "— Eu sei onde o sino está — admitiu Rame.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "— Eu sei onde o relicário está — admitiu Raho.",
+     "texto": "— Eu sei onde a espada está — admitiu Miku.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "— Eu sei onde o amuleto está — admitiu Doga.",
+     "texto": "— Eu sei onde o colar está — admitiu Hisu.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "— Eu sei onde a bússola está — admitiu Yoya.",
+     "texto": "— Eu sei onde a besta está — admitiu Kiyo.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "— Eu sei onde a bússola está — admitiu Jiku.",
+     "texto": "— Eu sei onde o bracelete está — admitiu Yama.",
      "lido": "N5",
      "forma": []
     }
@@ -3610,41 +4220,41 @@
     "P",
     "A"
    ],
-   "bruto": "1605432288960",
-   "valido": "1602507412800",
+   "bruto": "2390310296896",
+   "valido": "2385955481280",
    "taxa": 99.81,
    "recusas": {
-    "mesmo nome em dois papéis": "2924876160"
+    "mesmo nome em dois papéis": "4354815616"
    },
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Hashi revelou a Nashi que Tosu já tinha estado na praça.",
+     "texto": "Sada revelou a Goba que Yoni já tinha estado no armazém.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "Himo revelou a Mete que Boji já tinha estado na mina.",
+     "texto": "Zeme revelou a Sado que Kayu já tinha estado no vale.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "Naga revelou a Naki que Koyo já tinha estado na ruína.",
+     "texto": "Hino revelou a Nida que Taru já tinha estado no mosteiro.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "Name revelou a Miga que Shido já tinha estado no mercado.",
+     "texto": "Shite revelou a Mine que Rato já tinha estado na biblioteca.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "Shire revelou a Nera que Shime já tinha estado no deserto.",
+     "texto": "Rusu revelou a Yaho que Mohi já tinha estado na clareira.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "Moku revelou a Reku que Nebo já tinha estado na escola.",
+     "texto": "Gore revelou a Hone que Done já tinha estado no castelo.",
      "lido": "N5",
      "forma": []
     }
@@ -3659,39 +4269,39 @@
    "pessoas": [
     "M"
    ],
-   "bruto": "125096",
-   "valido": "125096",
+   "bruto": "167892",
+   "valido": "167892",
    "taxa": 100,
    "recusas": {},
    "leitura": 100,
    "amostra": [
     {
-     "texto": "— Eu sei quem levou o amuleto — confessou Tato.",
+     "texto": "— Eu sei quem levou a tiara — confessou Sane.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "— Eu sei quem levou o colar — confessou Gayu.",
+     "texto": "— Eu sei quem levou o punhal — confessou Daba.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "— Eu sei quem levou o cofre — confessou Kihi.",
+     "texto": "— Eu sei quem levou o medalhão — confessou Nami.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "— Eu sei quem levou o tomo — confessou Ana.",
+     "texto": "— Eu sei quem levou o elmo — confessou Keji.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "— Eu sei quem levou a adaga — confessou Aba.",
+     "texto": "— Eu sei quem levou o relicário — confessou Kena.",
      "lido": "N5",
      "forma": []
     },
     {
-     "texto": "— Eu sei quem levou o baú — confessou Kite.",
+     "texto": "— Eu sei quem levou a pena — confessou Nimi.",
      "lido": "N5",
      "forma": []
     }
@@ -3706,39 +4316,39 @@
    "pessoas": [
     "A"
    ],
-   "bruto": "125096",
-   "valido": "125096",
+   "bruto": "167892",
+   "valido": "167892",
    "taxa": 100,
    "recusas": {},
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Dome mentiu sobre o paradeiro da talismã.",
+     "texto": "Gada mentiu sobre o paradeiro do elmo.",
      "lido": "N9",
      "forma": []
     },
     {
-     "texto": "Kuka mentiu sobre o paradeiro da lança.",
+     "texto": "Tera mentiu sobre o paradeiro da flauta.",
      "lido": "N9",
      "forma": []
     },
     {
-     "texto": "Toshi mentiu sobre o paradeiro da talismã.",
+     "texto": "Kete mentiu sobre o paradeiro do cofre.",
      "lido": "N9",
      "forma": []
     },
     {
-     "texto": "Karo mentiu sobre o paradeiro da tiara.",
+     "texto": "Tose mentiu sobre o paradeiro da chave.",
      "lido": "N9",
      "forma": []
     },
     {
-     "texto": "Saya mentiu sobre o paradeiro da máscara.",
+     "texto": "Moma mentiu sobre o paradeiro da pena.",
      "lido": "N9",
      "forma": []
     },
     {
-     "texto": "Jisa mentiu sobre o paradeiro da lanterna.",
+     "texto": "Semi mentiu sobre o paradeiro do sabre.",
      "lido": "N9",
      "forma": []
     }
@@ -3904,41 +4514,41 @@
     "A",
     "P"
    ],
-   "bruto": "411816032",
-   "valido": "411565840",
+   "bruto": "552700464",
+   "valido": "552364680",
    "taxa": 99.93,
    "recusas": {
-    "mesmo nome em dois papéis": "250192"
+    "mesmo nome em dois papéis": "335784"
    },
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Kese mentiu para Daro sobre a coroa.",
+     "texto": "Megumi mentiu para Ruyu sobre o arco.",
      "lido": "N9",
      "forma": []
     },
     {
-     "texto": "Hiba mentiu para Jiho sobre a carta.",
+     "texto": "Kame mentiu para Neto sobre a lança.",
      "lido": "N9",
      "forma": []
     },
     {
-     "texto": "Horu mentiu para Rashi sobre o cajado.",
+     "texto": "Susa mentiu para Yusu sobre o espelho.",
      "lido": "N9",
      "forma": []
     },
     {
-     "texto": "Teshi mentiu para Saa sobre o cristal.",
+     "texto": "Kedo mentiu para Moda sobre a pena.",
      "lido": "N9",
      "forma": []
     },
     {
-     "texto": "Kabo mentiu para Doyo sobre o anel.",
+     "texto": "Yoyo mentiu para Hise sobre o baú.",
      "lido": "N9",
      "forma": []
     },
     {
-     "texto": "Keri mentiu para Kuni sobre o baú.",
+     "texto": "Tare mentiu para Ama sobre a harpa.",
      "lido": "N9",
      "forma": []
     }
@@ -3954,41 +4564,41 @@
     "A",
     "P"
    ],
-   "bruto": "487676880",
-   "valido": "487380600",
+   "bruto": "726096688",
+   "valido": "725655560",
    "taxa": 99.93,
    "recusas": {
-    "mesmo nome em dois papéis": "296280"
+    "mesmo nome em dois papéis": "441128"
    },
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Meyo enganou Riri sobre o caminho até o castelo.",
+     "texto": "Rego enganou Susu sobre o caminho até a cripta.",
      "lido": "N9",
      "forma": []
     },
     {
-     "texto": "Nore enganou Suki sobre o caminho até a cripta.",
+     "texto": "Babo enganou Nono sobre o caminho até a escola.",
      "lido": "N9",
      "forma": []
     },
     {
-     "texto": "Haru enganou Kuha sobre o caminho até a vila.",
+     "texto": "Tami enganou Kega sobre o caminho até o moinho.",
      "lido": "N9",
      "forma": []
     },
     {
-     "texto": "Kime enganou Kuyo sobre o caminho até o castelo.",
+     "texto": "Tohi enganou Tena sobre o caminho até o mosteiro.",
      "lido": "N9",
      "forma": []
     },
     {
-     "texto": "Haro enganou Yuha sobre o caminho até a catedral.",
+     "texto": "Teme enganou Tase sobre o caminho até o acampamento.",
      "lido": "N9",
      "forma": []
     },
     {
-     "texto": "Shito enganou Homo sobre o caminho até a ponte.",
+     "texto": "Koko enganou Mero sobre o caminho até a mina.",
      "lido": "N9",
      "forma": []
     }
@@ -4144,39 +4754,39 @@
    "molde": "Em {L}, o caminho se dividia em dois.",
    "exige": {},
    "pessoas": [],
-   "bruto": "45",
-   "valido": "45",
+   "bruto": "67",
+   "valido": "67",
    "taxa": 100,
    "recusas": {},
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Na taverna, o caminho se dividia em dois.",
+     "texto": "No pântano, o caminho se dividia em dois.",
      "lido": "N10",
      "forma": []
     },
     {
-     "texto": "Na mina, o caminho se dividia em dois.",
+     "texto": "Na escola, o caminho se dividia em dois.",
      "lido": "N10",
      "forma": []
     },
     {
-     "texto": "Na ilha, o caminho se dividia em dois.",
+     "texto": "Na mansão, o caminho se dividia em dois.",
      "lido": "N10",
      "forma": []
     },
     {
-     "texto": "Na masmorra, o caminho se dividia em dois.",
+     "texto": "Na estação, o caminho se dividia em dois.",
      "lido": "N10",
      "forma": []
     },
     {
-     "texto": "Na arena, o caminho se dividia em dois.",
+     "texto": "No cais, o caminho se dividia em dois.",
      "lido": "N10",
      "forma": []
     },
     {
-     "texto": "Na fronteira, o caminho se dividia em dois.",
+     "texto": "No navio, o caminho se dividia em dois.",
      "lido": "N10",
      "forma": []
     }
@@ -4189,14 +4799,29 @@
    "molde": "Na saída de {L}, havia duas trilhas.",
    "exige": {},
    "pessoas": [],
-   "bruto": "45",
-   "valido": "45",
+   "bruto": "67",
+   "valido": "67",
    "taxa": 100,
    "recusas": {},
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Na saída da aldeia, havia duas trilhas.",
+     "texto": "Na saída do deserto, havia duas trilhas.",
+     "lido": "N10",
+     "forma": []
+    },
+    {
+     "texto": "Na saída da planície, havia duas trilhas.",
+     "lido": "N10",
+     "forma": []
+    },
+    {
+     "texto": "Na saída do vale, havia duas trilhas.",
+     "lido": "N10",
+     "forma": []
+    },
+    {
+     "texto": "Na saída da arena, havia duas trilhas.",
      "lido": "N10",
      "forma": []
     },
@@ -4206,22 +4831,7 @@
      "forma": []
     },
     {
-     "texto": "Na saída da praça, havia duas trilhas.",
-     "lido": "N10",
-     "forma": []
-    },
-    {
-     "texto": "Na saída do farol, havia duas trilhas.",
-     "lido": "N10",
-     "forma": []
-    },
-    {
-     "texto": "Na saída da mina, havia duas trilhas.",
-     "lido": "N10",
-     "forma": []
-    },
-    {
-     "texto": "Na saída da fronteira, havia duas trilhas.",
+     "texto": "Na saída do jardim, havia duas trilhas.",
      "lido": "N10",
      "forma": []
     }
@@ -4284,41 +4894,41 @@
     "B",
     "P"
    ],
-   "bruto": "411816032",
-   "valido": "411565840",
+   "bruto": "552700464",
+   "valido": "552364680",
    "taxa": 99.93,
    "recusas": {
-    "mesmo nome em dois papéis": "250192"
+    "mesmo nome em dois papéis": "335784"
    },
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Entre Raku e a adaga, Moma ficou com Raku.",
+     "texto": "Entre Yoze e o cajado, Rahi ficou com Yoze.",
      "lido": "N6",
      "forma": []
     },
     {
-     "texto": "Entre Nama e o baú, Keri ficou com Nama.",
+     "texto": "Entre Raba e o báculo, Nete ficou com Raba.",
      "lido": "N6",
      "forma": []
     },
     {
-     "texto": "Entre Reku e o cajado, Kuyu ficou com Reku.",
+     "texto": "Entre Roze e o relógio, Yome ficou com Roze.",
      "lido": "N6",
      "forma": []
     },
     {
-     "texto": "Entre Roku e a carta, Kuda ficou com Roku.",
+     "texto": "Entre Meho e o escudo, Seyo ficou com Meho.",
      "lido": "N6",
      "forma": []
     },
     {
-     "texto": "Entre Seha e o baú, Hari ficou com Seha.",
+     "texto": "Entre Zeku e o medalhão, Vitória ficou com Zeku.",
      "lido": "N6",
      "forma": []
     },
     {
-     "texto": "Entre Saba e o orbe, Yaze ficou com Saba.",
+     "texto": "Entre Kimo e o orbe, Zeno ficou com Kimo.",
      "lido": "N6",
      "forma": []
     }
@@ -4670,41 +5280,41 @@
     "P",
     "A"
    ],
-   "bruto": "487676880",
-   "valido": "487380600",
+   "bruto": "726096688",
+   "valido": "725655560",
    "taxa": 99.93,
    "recusas": {
-    "mesmo nome em dois papéis": "296280"
+    "mesmo nome em dois papéis": "441128"
    },
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Zeto decidiu que enfrentaria Jina na torre.",
+     "texto": "Aki decidiu que enfrentaria Mome na prisão.",
      "lido": "N6",
      "forma": []
     },
     {
-     "texto": "Toru decidiu que enfrentaria Meri na catedral.",
+     "texto": "Mita decidiu que enfrentaria Mona no armazém.",
      "lido": "N6",
      "forma": []
     },
     {
-     "texto": "None decidiu que enfrentaria Rune na cabana.",
+     "texto": "Nemo decidiu que enfrentaria Mere no teatro.",
      "lido": "N6",
      "forma": []
     },
     {
-     "texto": "Hane decidiu que enfrentaria Roshi na ponte.",
+     "texto": "Mimo decidiu que enfrentaria Rara na torre.",
      "lido": "N6",
      "forma": []
     },
     {
-     "texto": "Noyu decidiu que enfrentaria Rada no vale.",
+     "texto": "Rana decidiu que enfrentaria Rumo na mina.",
      "lido": "N6",
      "forma": []
     },
     {
-     "texto": "Zere decidiu que enfrentaria Noyo na biblioteca.",
+     "texto": "Mohi decidiu que enfrentaria Kihi no lago.",
      "lido": "N6",
      "forma": []
     }
@@ -4770,41 +5380,41 @@
     "P",
     "A"
    ],
-   "bruto": "411816032",
-   "valido": "411565840",
+   "bruto": "552700464",
+   "valido": "552364680",
    "taxa": 99.93,
    "recusas": {
-    "mesmo nome em dois papéis": "250192"
+    "mesmo nome em dois papéis": "335784"
    },
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Por fim, Daro derrotou Tato e recuperou a carta.",
+     "texto": "Por fim, Yuri derrotou Yuyu e recuperou o cristal.",
      "lido": "N7",
      "forma": []
     },
     {
-     "texto": "Por fim, Rora derrotou Hosu e recuperou a carta.",
+     "texto": "Por fim, Nogo derrotou Yaku e recuperou o sabre.",
      "lido": "N7",
      "forma": []
     },
     {
-     "texto": "Por fim, Ana derrotou Kamo e recuperou o grimório.",
+     "texto": "Por fim, Meda derrotou Dado e recuperou a pedra.",
      "lido": "N7",
      "forma": []
     },
     {
-     "texto": "Por fim, Yuse derrotou Shiga e recuperou a espada.",
+     "texto": "Por fim, Suro derrotou Dasa e recuperou a harpa.",
      "lido": "N7",
      "forma": []
     },
     {
-     "texto": "Por fim, Riha derrotou Jiko e recuperou o medalhão.",
+     "texto": "Por fim, Kamo derrotou Susa e recuperou a lança.",
      "lido": "N7",
      "forma": []
     },
     {
-     "texto": "Por fim, Sero derrotou Ruhi e recuperou o relicário.",
+     "texto": "Por fim, Bori derrotou Rere e recuperou o diário.",
      "lido": "N7",
      "forma": []
     }
@@ -4819,39 +5429,39 @@
    "pessoas": [
     "P"
    ],
-   "bruto": "125096",
-   "valido": "125096",
+   "bruto": "167892",
+   "valido": "167892",
    "taxa": 100,
    "recusas": {},
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Finalmente, Kani conseguiu trazer o grimório de volta.",
+     "texto": "Finalmente, Ari conseguiu trazer o broche de volta.",
      "lido": "N7",
      "forma": []
     },
     {
-     "texto": "Finalmente, Nara conseguiu trazer o pergaminho de volta.",
+     "texto": "Finalmente, Mogo conseguiu trazer o colar de volta.",
      "lido": "N7",
      "forma": []
     },
     {
-     "texto": "Finalmente, Sumo conseguiu trazer a carta de volta.",
+     "texto": "Finalmente, Toto conseguiu trazer a carta de volta.",
      "lido": "N7",
      "forma": []
     },
     {
-     "texto": "Finalmente, Nito conseguiu trazer o elmo de volta.",
+     "texto": "Finalmente, Neki conseguiu trazer o espelho de volta.",
      "lido": "N7",
      "forma": []
     },
     {
-     "texto": "Finalmente, Semi conseguiu trazer o mapa de volta.",
+     "texto": "Finalmente, Meho conseguiu trazer o livro de volta.",
      "lido": "N7",
      "forma": []
     },
     {
-     "texto": "Finalmente, Daha conseguiu trazer o medalhão de volta.",
+     "texto": "Finalmente, Dome conseguiu trazer a adaga de volta.",
      "lido": "N7",
      "forma": []
     }
@@ -4867,41 +5477,41 @@
     "P",
     "A"
    ],
-   "bruto": "411816032",
-   "valido": "411565840",
+   "bruto": "552700464",
+   "valido": "552364680",
    "taxa": 99.93,
    "recusas": {
-    "mesmo nome em dois papéis": "250192"
+    "mesmo nome em dois papéis": "335784"
    },
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Kune venceu Jiya e retomou o escudo.",
+     "texto": "Miko venceu Gora e retomou a espada.",
      "lido": "N7",
      "forma": []
     },
     {
-     "texto": "Kare venceu Yura e retomou o orbe.",
+     "texto": "Sero venceu Name e retomou a foice.",
      "lido": "N7",
      "forma": []
     },
     {
-     "texto": "Kisa venceu Yubo e retomou o elmo.",
+     "texto": "Yasa venceu Kuri e retomou o tomo.",
      "lido": "N7",
      "forma": []
     },
     {
-     "texto": "Yuki venceu Tano e retomou o escudo.",
+     "texto": "Tera venceu Mego e retomou o relicário.",
      "lido": "N7",
      "forma": []
     },
     {
-     "texto": "Iara venceu Shiyo e retomou o medalhão.",
+     "texto": "Mosu venceu Nasa e retomou a máscara.",
      "lido": "N7",
      "forma": []
     },
     {
-     "texto": "Naji venceu Keya e retomou a talismã.",
+     "texto": "Kata venceu Kuri e retomou o orbe.",
      "lido": "N7",
      "forma": []
     }
@@ -4963,39 +5573,39 @@
    "pessoas": [
     "A"
    ],
-   "bruto": "125096",
-   "valido": "125096",
+   "bruto": "167892",
+   "valido": "167892",
    "taxa": 100,
    "recusas": {},
    "leitura": 100,
    "amostra": [
     {
-     "texto": "O plano deu errado, e Doyu escapou com a lanterna.",
+     "texto": "O plano deu errado, e Hoyo escapou com o machado.",
      "lido": "N7",
      "forma": []
     },
     {
-     "texto": "O plano deu errado, e Rama escapou com o colar.",
+     "texto": "O plano deu errado, e Jiho escapou com o grimório.",
      "lido": "N7",
      "forma": []
     },
     {
-     "texto": "O plano deu errado, e Jida escapou com o cajado.",
+     "texto": "O plano deu errado, e Suse escapou com a coroa.",
      "lido": "N7",
      "forma": []
     },
     {
-     "texto": "O plano deu errado, e Rafael escapou com a máscara.",
+     "texto": "O plano deu errado, e Mehi escapou com a talismã.",
      "lido": "N7",
      "forma": []
     },
     {
-     "texto": "O plano deu errado, e Kone escapou com o grimório.",
+     "texto": "O plano deu errado, e Dasu escapou com o báculo.",
      "lido": "N7",
      "forma": []
     },
     {
-     "texto": "O plano deu errado, e Zeshi escapou com o machado.",
+     "texto": "O plano deu errado, e Suto escapou com a máscara.",
      "lido": "N7",
      "forma": []
     }
@@ -5360,42 +5970,42 @@
     "P",
     "B"
    ],
-   "bruto": "487676880",
-   "valido": "238274960",
-   "taxa": 48.85,
+   "bruto": "726096688",
+   "valido": "346581760",
+   "taxa": 47.73,
    "recusas": {
-    "mesmo nome em dois papéis": "296280",
-    "lugar sem o traço \"desaba\" (23 de 45)": "249257072"
+    "mesmo nome em dois papéis": "441128",
+    "lugar sem o traço \"desaba\" (35 de 67)": "379304240"
    },
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Miko resgatou Yuto das ruínas da estação.",
+     "texto": "Daru resgatou Remo das ruínas da caverna.",
      "lido": "N7",
      "forma": []
     },
     {
-     "texto": "Roka resgatou Memi das ruínas da academia.",
+     "texto": "Bono resgatou Rize das ruínas do palácio.",
      "lido": "N7",
      "forma": []
     },
     {
-     "texto": "Meni resgatou Rake das ruínas da abadia.",
+     "texto": "Hata resgatou Doda das ruínas da escola.",
      "lido": "N7",
      "forma": []
     },
     {
-     "texto": "Nime resgatou Kumo das ruínas do castelo.",
+     "texto": "Nasu resgatou Meta das ruínas do castelo.",
      "lido": "N7",
      "forma": []
     },
     {
-     "texto": "Yaga resgatou Bosu das ruínas da muralha.",
+     "texto": "Reni resgatou Mote das ruínas da prisão.",
      "lido": "N7",
      "forma": []
     },
     {
-     "texto": "Shiha resgatou Kehi das ruínas do palácio.",
+     "texto": "Hino resgatou Meno das ruínas da estalagem.",
      "lido": "N7",
      "forma": []
     }
@@ -5700,41 +6310,41 @@
    "pessoas": [
     "P"
    ],
-   "bruto": "148140",
-   "valido": "46088",
-   "taxa": 31.11,
+   "bruto": "220564",
+   "valido": "79008",
+   "taxa": 35.82,
    "recusas": {
-    "lugar sem o traço \"habitado\" (31 de 45)": "102052"
+    "lugar sem o traço \"habitado\" (43 de 67)": "141556"
    },
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Como recompensa, a vila inteira celebrou o nome de Boka.",
+     "texto": "Como recompensa, o teatro inteiro celebrou o nome de Nine.",
      "lido": "N8",
      "forma": []
     },
     {
-     "texto": "Como recompensa, a abadia inteira celebrou o nome de Haze.",
+     "texto": "Como recompensa, o acampamento inteiro celebrou o nome de Hihi.",
      "lido": "N8",
      "forma": []
     },
     {
-     "texto": "Como recompensa, o castelo inteiro celebrou o nome de Koke.",
+     "texto": "Como recompensa, a igreja inteira celebrou o nome de Taho.",
      "lido": "N8",
      "forma": []
     },
     {
-     "texto": "Como recompensa, a praça inteira celebrou o nome de Kuze.",
+     "texto": "Como recompensa, a praça inteira celebrou o nome de Game.",
      "lido": "N8",
      "forma": []
     },
     {
-     "texto": "Como recompensa, a academia inteira celebrou o nome de Teyu.",
+     "texto": "Como recompensa, o cais inteiro celebrou o nome de Kise.",
      "lido": "N8",
      "forma": []
     },
     {
-     "texto": "Como recompensa, a estação inteira celebrou o nome de Dota.",
+     "texto": "Como recompensa, a prisão inteira celebrou o nome de Yago.",
      "lido": "N8",
      "forma": []
     }
@@ -5752,42 +6362,42 @@
     "M",
     "P"
    ],
-   "bruto": "487676880",
-   "valido": "205782920",
-   "taxa": 42.19,
+   "bruto": "726096688",
+   "valido": "314089720",
+   "taxa": 43.25,
    "recusas": {
-    "mesmo nome em dois papéis": "296280",
-    "lugar sem o traço \"coberto\" (26 de 45)": "281768864"
+    "mesmo nome em dois papéis": "441128",
+    "lugar sem o traço \"coberto\" (38 de 67)": "411816032"
    },
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Em troca, Shike entregou a Kuri a chave da torre.",
+     "texto": "Em troca, Jibo entregou a Mona a chave da catedral.",
      "lido": "N8",
      "forma": []
     },
     {
-     "texto": "Em troca, Basa entregou a Gaa a chave da mina.",
+     "texto": "Em troca, Dogo entregou a Roro a chave do celeiro.",
      "lido": "N8",
      "forma": []
     },
     {
-     "texto": "Em troca, Kume entregou a Hone a chave do palácio.",
+     "texto": "Em troca, Yoha entregou a Nisu a chave do castelo.",
      "lido": "N8",
      "forma": []
     },
     {
-     "texto": "Em troca, Reru entregou a Seke a chave da escola.",
+     "texto": "Em troca, Hoya entregou a Domi a chave da prisão.",
      "lido": "N8",
      "forma": []
     },
     {
-     "texto": "Em troca, Yama entregou a Seho a chave da estação.",
+     "texto": "Em troca, Nosu entregou a Rido a chave da prisão.",
      "lido": "N8",
      "forma": []
     },
     {
-     "texto": "Em troca, Niba entregou a Mateus a chave da escola.",
+     "texto": "Em troca, Ashi entregou a Shoto a chave da biblioteca.",
      "lido": "N8",
      "forma": []
     }
@@ -5855,7 +6465,7 @@
    "valido": "3292",
    "taxa": 100,
    "recusas": {
-    "lugar sem o traço \"habitado\" (44 de 45)": "3218"
+    "lugar sem o traço \"habitado\" (66 de 67)": "3242"
    },
    "leitura": 100,
    "amostra": [
@@ -5898,39 +6508,39 @@
    "molde": "Desde aquele dia, {L} nunca mais foi {a:L} mesm{a:L}.",
    "exige": {},
    "pessoas": [],
-   "bruto": "45",
-   "valido": "45",
+   "bruto": "67",
+   "valido": "67",
    "taxa": 100,
    "recusas": {},
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Desde aquele dia, a fronteira nunca mais foi a mesma.",
+     "texto": "Desde aquele dia, a floresta nunca mais foi a mesma.",
      "lido": "N8",
      "forma": []
     },
     {
-     "texto": "Desde aquele dia, a vila nunca mais foi a mesma.",
+     "texto": "Desde aquele dia, a estrada nunca mais foi a mesma.",
      "lido": "N8",
      "forma": []
     },
     {
-     "texto": "Desde aquele dia, a capital nunca mais foi a mesma.",
+     "texto": "Desde aquele dia, a clareira nunca mais foi a mesma.",
      "lido": "N8",
      "forma": []
     },
     {
-     "texto": "Desde aquele dia, a vila nunca mais foi a mesma.",
+     "texto": "Desde aquele dia, a fortaleza nunca mais foi a mesma.",
      "lido": "N8",
      "forma": []
     },
     {
-     "texto": "Desde aquele dia, a taverna nunca mais foi a mesma.",
+     "texto": "Desde aquele dia, a mansão nunca mais foi a mesma.",
      "lido": "N8",
      "forma": []
     },
     {
-     "texto": "Desde aquele dia, a montanha nunca mais foi a mesma.",
+     "texto": "Desde aquele dia, o farol nunca mais foi o mesmo.",
      "lido": "N8",
      "forma": []
     }
@@ -6086,16 +6696,16 @@
     "L": "habitado"
    },
    "pessoas": [],
-   "bruto": "45",
-   "valido": "14",
-   "taxa": 31.11,
+   "bruto": "67",
+   "valido": "24",
+   "taxa": 35.82,
    "recusas": {
-    "lugar sem o traço \"habitado\" (31 de 45)": "31"
+    "lugar sem o traço \"habitado\" (43 de 67)": "43"
    },
    "leitura": 100,
    "amostra": [
     {
-     "texto": "No castelo, ninguém saía depois do anoitecer.",
+     "texto": "Na abadia, ninguém saía depois do anoitecer.",
      "lido": "N1",
      "forma": []
     },
@@ -6105,12 +6715,7 @@
      "forma": []
     },
     {
-     "texto": "Na escola, ninguém saía depois do anoitecer.",
-     "lido": "N1",
-     "forma": []
-    },
-    {
-     "texto": "Na praça, ninguém saía depois do anoitecer.",
+     "texto": "Na vila, ninguém saía depois do anoitecer.",
      "lido": "N1",
      "forma": []
     },
@@ -6120,7 +6725,12 @@
      "forma": []
     },
     {
-     "texto": "Na vila, ninguém saía depois do anoitecer.",
+     "texto": "Na abadia, ninguém saía depois do anoitecer.",
+     "lido": "N1",
+     "forma": []
+    },
+    {
+     "texto": "No quartel, ninguém saía depois do anoitecer.",
      "lido": "N1",
      "forma": []
     }
@@ -6135,41 +6745,41 @@
     "L": "habitado"
    },
    "pessoas": [],
-   "bruto": "45",
-   "valido": "14",
-   "taxa": 31.11,
+   "bruto": "67",
+   "valido": "24",
+   "taxa": 35.82,
    "recusas": {
-    "lugar sem o traço \"habitado\" (31 de 45)": "31"
+    "lugar sem o traço \"habitado\" (43 de 67)": "43"
    },
    "leitura": 100,
    "amostra": [
     {
-     "texto": "A lei do porto proibia carregar armas.",
+     "texto": "A lei do cais proibia carregar armas.",
      "lido": "N1",
      "forma": []
     },
     {
-     "texto": "A lei da capital proibia carregar armas.",
+     "texto": "A lei da fazenda proibia carregar armas.",
      "lido": "N1",
      "forma": []
     },
     {
-     "texto": "A lei da capital proibia carregar armas.",
+     "texto": "A lei da igreja proibia carregar armas.",
      "lido": "N1",
      "forma": []
     },
     {
-     "texto": "A lei do mercado proibia carregar armas.",
+     "texto": "A lei do cais proibia carregar armas.",
      "lido": "N1",
      "forma": []
     },
     {
-     "texto": "A lei da cidade proibia carregar armas.",
+     "texto": "A lei da praça proibia carregar armas.",
      "lido": "N1",
      "forma": []
     },
     {
-     "texto": "A lei da estação proibia carregar armas.",
+     "texto": "A lei do acampamento proibia carregar armas.",
      "lido": "N1",
      "forma": []
     }
@@ -6325,39 +6935,39 @@
    "pessoas": [
     "P"
    ],
-   "bruto": "148140",
-   "valido": "148140",
+   "bruto": "220564",
+   "valido": "220564",
    "taxa": 100,
    "recusas": {},
    "leitura": 100,
    "amostra": [
     {
-     "texto": "No jardim, Rora ouviu falar de uma passagem secreta.",
+     "texto": "Na fazenda, Keshi ouviu falar de uma passagem secreta.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "Na torre, Rishi ouviu falar de uma passagem secreta.",
+     "texto": "Na taverna, Seko ouviu falar de uma passagem secreta.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "Na ruína, Kibo ouviu falar de uma passagem secreta.",
+     "texto": "Na ponte, Mike ouviu falar de uma passagem secreta.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "Na estrada, Domi ouviu falar de uma passagem secreta.",
+     "texto": "Na cripta, Sushi ouviu falar de uma passagem secreta.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "No vulcão, Tahi ouviu falar de uma passagem secreta.",
+     "texto": "No celeiro, Meji ouviu falar de uma passagem secreta.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "No castelo, Meka ouviu falar de uma passagem secreta.",
+     "texto": "Na estrada, Rosa ouviu falar de uma passagem secreta.",
      "lido": "N2",
      "forma": []
     }
@@ -6374,41 +6984,41 @@
    "pessoas": [
     "P"
    ],
-   "bruto": "148140",
-   "valido": "46088",
-   "taxa": 31.11,
+   "bruto": "220564",
+   "valido": "79008",
+   "taxa": 35.82,
    "recusas": {
-    "lugar sem o traço \"habitado\" (31 de 45)": "102052"
+    "lugar sem o traço \"habitado\" (43 de 67)": "141556"
    },
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Um velho da vila ofereceu ajuda a Taya.",
+     "texto": "Um velho do porto ofereceu ajuda a Bago.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "Um velho da abadia ofereceu ajuda a Hini.",
+     "texto": "Um velho da cidade ofereceu ajuda a Ruku.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "Um velho da capital ofereceu ajuda a Keri.",
+     "texto": "Um velho da fazenda ofereceu ajuda a Zene.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "Um velho da academia ofereceu ajuda a Saji.",
+     "texto": "Um velho da escola ofereceu ajuda a Yusa.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "Um velho da abadia ofereceu ajuda a Bosu.",
+     "texto": "Um velho do acampamento ofereceu ajuda a Boyu.",
      "lido": "N2",
      "forma": []
     },
     {
-     "texto": "Um velho da vila ofereceu ajuda a Toke.",
+     "texto": "Um velho do porto ofereceu ajuda a Taya.",
      "lido": "N2",
      "forma": []
     }
@@ -6526,7 +7136,7 @@
    "valido": "3292",
    "taxa": 100,
    "recusas": {
-    "lugar sem o traço \"coberto\" (44 de 45)": "3218"
+    "lugar sem o traço \"coberto\" (66 de 67)": "3242"
    },
    "leitura": 100,
    "amostra": [
@@ -6626,7 +7236,7 @@
    "taxa": 99.93,
    "recusas": {
     "mesmo nome em dois papéis": "6584",
-    "lugar sem o traço \"coberto\" (44 de 45)": "10596435"
+    "lugar sem o traço \"coberto\" (66 de 67)": "10675513"
    },
    "leitura": 100,
    "amostra": [
@@ -6671,39 +7281,39 @@
    "pessoas": [
     "P"
    ],
-   "bruto": "148140",
-   "valido": "148140",
+   "bruto": "220564",
+   "valido": "220564",
    "taxa": 100,
    "recusas": {},
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Saho fugiu da capital antes do amanhecer.",
+     "texto": "Garo fugiu da taverna antes do amanhecer.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Boko fugiu da praça antes do amanhecer.",
+     "texto": "Kuke fugiu da prisão antes do amanhecer.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Gana fugiu da catedral antes do amanhecer.",
+     "texto": "Baku fugiu da torre antes do amanhecer.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Rime fugiu do mercado antes do amanhecer.",
+     "texto": "Seya fugiu da catedral antes do amanhecer.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Roma fugiu da escola antes do amanhecer.",
+     "texto": "Riho fugiu da mina antes do amanhecer.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Kora fugiu da abadia antes do amanhecer.",
+     "texto": "Nomi fugiu do templo antes do amanhecer.",
      "lido": "N3",
      "forma": []
     }
@@ -6771,42 +7381,42 @@
     "P",
     "A"
    ],
-   "bruto": "487676880",
-   "valido": "205782920",
-   "taxa": 42.19,
+   "bruto": "726096688",
+   "valido": "314089720",
+   "taxa": 43.25,
    "recusas": {
-    "mesmo nome em dois papéis": "296280",
-    "lugar sem o traço \"coberto\" (26 de 45)": "281768864"
+    "mesmo nome em dois papéis": "441128",
+    "lugar sem o traço \"coberto\" (38 de 67)": "411816032"
    },
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Toki fugiu de Bosa pelos fundos da academia.",
+     "texto": "Yaze fugiu de Baa pelos fundos da fortaleza.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Rina fugiu de Kuko pelos fundos da masmorra.",
+     "texto": "Rome fugiu de Kisu pelos fundos da biblioteca.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Roshi fugiu de Kaori pelos fundos da caverna.",
+     "texto": "Tomo fugiu de Kuma pelos fundos da caverna.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Base fugiu de Bona pelos fundos do palácio.",
+     "texto": "Jiya fugiu de Tera pelos fundos da mansão.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Mora fugiu de Teni pelos fundos da estação.",
+     "texto": "Moze fugiu de Romo pelos fundos da masmorra.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Suyo fugiu de Zego pelos fundos da fortaleza.",
+     "texto": "Haa fugiu de Nabo pelos fundos da estalagem.",
      "lido": "N3",
      "forma": []
     }
@@ -6821,39 +7431,141 @@
    "pessoas": [
     "P"
    ],
-   "bruto": "148140",
-   "valido": "148140",
+   "bruto": "220564",
+   "valido": "220564",
    "taxa": 100,
    "recusas": {},
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Bayu escapou do porto por uma passagem estreita.",
+     "texto": "Hina escapou da montanha por uma passagem estreita.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Noha escapou da geleira por uma passagem estreita.",
+     "texto": "Meho escapou do mosteiro por uma passagem estreita.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Sayu escapou da ponte por uma passagem estreita.",
+     "texto": "Tohi escapou da clareira por uma passagem estreita.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Kiyo escapou do pântano por uma passagem estreita.",
+     "texto": "Gone escapou da abadia por uma passagem estreita.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Sero escapou da praça por uma passagem estreita.",
+     "texto": "Shida escapou do pântano por uma passagem estreita.",
      "lido": "N3",
      "forma": []
     },
     {
-     "texto": "Neme escapou do vulcão por uma passagem estreita.",
+     "texto": "Kure escapou do palácio por uma passagem estreita.",
+     "lido": "N3",
+     "forma": []
+    }
+   ]
+  },
+  {
+   "beat": "N3.fuga",
+   "operacao": "N3",
+   "papel": "Fuga / afastamento",
+   "molde": "{P} fugiu a nado pelas águas de {L}.",
+   "exige": {
+    "L": "aquatico"
+   },
+   "pessoas": [
+    "P"
+   ],
+   "bruto": "220564",
+   "valido": "32920",
+   "taxa": 14.92,
+   "recusas": {
+    "lugar sem o traço \"aquatico\" (57 de 67)": "187644"
+   },
+   "leitura": 100,
+   "amostra": [
+    {
+     "texto": "Dora fugiu a nado pelas águas da ilha.",
+     "lido": "N3",
+     "forma": []
+    },
+    {
+     "texto": "Name fugiu a nado pelas águas do lago.",
+     "lido": "N3",
+     "forma": []
+    },
+    {
+     "texto": "Kota fugiu a nado pelas águas do pântano.",
+     "lido": "N3",
+     "forma": []
+    },
+    {
+     "texto": "João fugiu a nado pelas águas da praia.",
+     "lido": "N3",
+     "forma": []
+    },
+    {
+     "texto": "Yumo fugiu a nado pelas águas do lago.",
+     "lido": "N3",
+     "forma": []
+    },
+    {
+     "texto": "Kuru fugiu a nado pelas águas do pântano.",
+     "lido": "N3",
+     "forma": []
+    }
+   ]
+  },
+  {
+   "beat": "N3.fuga",
+   "operacao": "N3",
+   "papel": "Fuga / afastamento",
+   "molde": "{P} fugiu por entre as árvores de {L}.",
+   "exige": {
+    "L": "natural"
+   },
+   "pessoas": [
+    "P"
+   ],
+   "bruto": "220564",
+   "valido": "39504",
+   "taxa": 17.91,
+   "recusas": {
+    "lugar sem o traço \"natural\" (55 de 67)": "181060"
+   },
+   "leitura": 100,
+   "amostra": [
+    {
+     "texto": "Tayo fugiu por entre as árvores da clareira.",
+     "lido": "N3",
+     "forma": []
+    },
+    {
+     "texto": "Kohi fugiu por entre as árvores do vale.",
+     "lido": "N3",
+     "forma": []
+    },
+    {
+     "texto": "Rase fugiu por entre as árvores da planície.",
+     "lido": "N3",
+     "forma": []
+    },
+    {
+     "texto": "Nini fugiu por entre as árvores do vulcão.",
+     "lido": "N3",
+     "forma": []
+    },
+    {
+     "texto": "Miba fugiu por entre as árvores do vale.",
+     "lido": "N3",
+     "forma": []
+    },
+    {
+     "texto": "Neshi fugiu por entre as árvores da colina.",
      "lido": "N3",
      "forma": []
     }
@@ -6870,41 +7582,41 @@
    "pessoas": [
     "A"
    ],
-   "bruto": "148140",
-   "valido": "62548",
-   "taxa": 42.22,
+   "bruto": "220564",
+   "valido": "95468",
+   "taxa": 43.28,
    "recusas": {
-    "lugar sem o traço \"coberto\" (26 de 45)": "85592"
+    "lugar sem o traço \"coberto\" (38 de 67)": "125096"
    },
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Os guardas de Bake bloquearam a entrada do santuário.",
+     "texto": "Os guardas de Dado bloquearam a entrada do santuário.",
      "lido": "N4",
      "forma": []
     },
     {
-     "texto": "Os guardas de Moga bloquearam a entrada do templo.",
+     "texto": "Os guardas de Ami bloquearam a entrada da torre.",
      "lido": "N4",
      "forma": []
     },
     {
-     "texto": "Os guardas de Yoji bloquearam a entrada da escola.",
+     "texto": "Os guardas de Moki bloquearam a entrada da mansão.",
      "lido": "N4",
      "forma": []
     },
     {
-     "texto": "Os guardas de Yora bloquearam a entrada da taverna.",
+     "texto": "Os guardas de Hara bloquearam a entrada da estação.",
      "lido": "N4",
      "forma": []
     },
     {
-     "texto": "Os guardas de Tomo bloquearam a entrada da caverna.",
+     "texto": "Os guardas de Kami bloquearam a entrada da igreja.",
      "lido": "N4",
      "forma": []
     },
     {
-     "texto": "Os guardas de Haho bloquearam a entrada da escola.",
+     "texto": "Os guardas de Niko bloquearam a entrada da biblioteca.",
      "lido": "N4",
      "forma": []
     }
@@ -7056,41 +7768,41 @@
    "pessoas": [
     "A"
    ],
-   "bruto": "148140",
-   "valido": "62548",
-   "taxa": 42.22,
+   "bruto": "220564",
+   "valido": "95468",
+   "taxa": 43.28,
    "recusas": {
-    "lugar sem o traço \"coberto\" (26 de 45)": "85592"
+    "lugar sem o traço \"coberto\" (38 de 67)": "125096"
    },
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Os guardas de Kimo bloquearam a saída da taverna.",
+     "texto": "Os guardas de Ruyo bloquearam a saída do templo.",
      "lido": "N4",
      "forma": []
     },
     {
-     "texto": "Os guardas de Jisu bloquearam a saída do farol.",
+     "texto": "Os guardas de Bome bloquearam a saída da escola.",
      "lido": "N4",
      "forma": []
     },
     {
-     "texto": "Os guardas de Kita bloquearam a saída da mina.",
+     "texto": "Os guardas de Teru bloquearam a saída da igreja.",
      "lido": "N4",
      "forma": []
     },
     {
-     "texto": "Os guardas de Tabo bloquearam a saída da biblioteca.",
+     "texto": "Os guardas de Rosa bloquearam a saída da cripta.",
      "lido": "N4",
      "forma": []
     },
     {
-     "texto": "Os guardas de Neshi bloquearam a saída da academia.",
+     "texto": "Os guardas de Goze bloquearam a saída do santuário.",
      "lido": "N4",
      "forma": []
     },
     {
-     "texto": "Os guardas de Miku bloquearam a saída da torre.",
+     "texto": "Os guardas de Yani bloquearam a saída do palácio.",
      "lido": "N4",
      "forma": []
     }
@@ -7154,41 +7866,41 @@
    "pessoas": [
     "P"
    ],
-   "bruto": "125096",
-   "valido": "88884",
-   "taxa": 71.05,
+   "bruto": "167892",
+   "valido": "118512",
+   "taxa": 70.58,
    "recusas": {
-    "objeto sem o traço \"guardavel\" (11 de 38)": "36212"
+    "objeto sem o traço \"guardavel\" (15 de 51)": "49380"
    },
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Tamo decidiu que o mapa vinha antes de tudo.",
+     "texto": "Sabo decidiu que o relógio vinha antes de tudo.",
      "lido": "N6",
      "forma": []
     },
     {
-     "texto": "Riho decidiu que a chave vinha antes de tudo.",
+     "texto": "Shire decidiu que o cristal vinha antes de tudo.",
      "lido": "N6",
      "forma": []
     },
     {
-     "texto": "Yobo decidiu que o bracelete vinha antes de tudo.",
+     "texto": "Gaze decidiu que o colar vinha antes de tudo.",
      "lido": "N6",
      "forma": []
     },
     {
-     "texto": "Kaki decidiu que a chave vinha antes de tudo.",
+     "texto": "Yona decidiu que a pedra vinha antes de tudo.",
      "lido": "N6",
      "forma": []
     },
     {
-     "texto": "Yori decidiu que o tomo vinha antes de tudo.",
+     "texto": "Sahi decidiu que a flauta vinha antes de tudo.",
      "lido": "N6",
      "forma": []
     },
     {
-     "texto": "Riyo decidiu que a adaga vinha antes de tudo.",
+     "texto": "Shine decidiu que a máscara vinha antes de tudo.",
      "lido": "N6",
      "forma": []
     }
@@ -7203,39 +7915,39 @@
    "pessoas": [
     "P"
    ],
-   "bruto": "125096",
-   "valido": "125096",
+   "bruto": "167892",
+   "valido": "167892",
    "taxa": 100,
    "recusas": {},
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Para Shina, recuperar o cajado era o que mais importava agora.",
+     "texto": "Para Mosu, recuperar o punhal era o que mais importava agora.",
      "lido": "N6",
      "forma": []
     },
     {
-     "texto": "Para Hisa, recuperar o escudo era o que mais importava agora.",
+     "texto": "Para Yasa, recuperar o amuleto era o que mais importava agora.",
      "lido": "N6",
      "forma": []
     },
     {
-     "texto": "Para Nase, recuperar a espada era o que mais importava agora.",
+     "texto": "Para Saba, recuperar o diário era o que mais importava agora.",
      "lido": "N6",
      "forma": []
     },
     {
-     "texto": "Para Dori, recuperar o bracelete era o que mais importava agora.",
+     "texto": "Para Tashi, recuperar a talismã era o que mais importava agora.",
      "lido": "N6",
      "forma": []
     },
     {
-     "texto": "Para Yata, recuperar o mapa era o que mais importava agora.",
+     "texto": "Para Nimo, recuperar o baú era o que mais importava agora.",
      "lido": "N6",
      "forma": []
     },
     {
-     "texto": "Para Hira, recuperar a chave era o que mais importava agora.",
+     "texto": "Para Mata, recuperar a flauta era o que mais importava agora.",
      "lido": "N6",
      "forma": []
     }
@@ -7250,39 +7962,39 @@
    "pessoas": [
     "P"
    ],
-   "bruto": "125096",
-   "valido": "125096",
+   "bruto": "167892",
+   "valido": "167892",
    "taxa": 100,
    "recusas": {},
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Acima de qualquer coisa, Yoma queria o selo de volta.",
+     "texto": "Acima de qualquer coisa, Boga queria a adaga de volta.",
      "lido": "N6",
      "forma": []
     },
     {
-     "texto": "Acima de qualquer coisa, Roya queria a máscara de volta.",
+     "texto": "Acima de qualquer coisa, Doke queria a flauta de volta.",
      "lido": "N6",
      "forma": []
     },
     {
-     "texto": "Acima de qualquer coisa, Koki queria o arco de volta.",
+     "texto": "Acima de qualquer coisa, Kuha queria a espada de volta.",
      "lido": "N6",
      "forma": []
     },
     {
-     "texto": "Acima de qualquer coisa, Jiku queria a carta de volta.",
+     "texto": "Acima de qualquer coisa, Jito queria o punhal de volta.",
      "lido": "N6",
      "forma": []
     },
     {
-     "texto": "Acima de qualquer coisa, Gore queria o cajado de volta.",
+     "texto": "Acima de qualquer coisa, Aa queria a besta de volta.",
      "lido": "N6",
      "forma": []
     },
     {
-     "texto": "Acima de qualquer coisa, Zete queria o arco de volta.",
+     "texto": "Acima de qualquer coisa, Shida queria o sabre de volta.",
      "lido": "N6",
      "forma": []
     }
@@ -7719,39 +8431,39 @@
    "pessoas": [
     "P"
    ],
-   "bruto": "148140",
-   "valido": "148140",
+   "bruto": "220564",
+   "valido": "220564",
    "taxa": 100,
    "recusas": {},
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Sem alternativa, Nida seguiu por uma trilha esquecida rumo à aldeia.",
+     "texto": "Sem alternativa, More seguiu por uma trilha esquecida rumo à capital.",
      "lido": "N10",
      "forma": []
     },
     {
-     "texto": "Sem alternativa, Jito seguiu por uma trilha esquecida rumo ao vale.",
+     "texto": "Sem alternativa, Tobo seguiu por uma trilha esquecida rumo à estrada.",
      "lido": "N10",
      "forma": []
     },
     {
-     "texto": "Sem alternativa, Ruho seguiu por uma trilha esquecida rumo ao palácio.",
+     "texto": "Sem alternativa, Haho seguiu por uma trilha esquecida rumo ao quartel.",
      "lido": "N10",
      "forma": []
     },
     {
-     "texto": "Sem alternativa, Shiyo seguiu por uma trilha esquecida rumo à vila.",
+     "texto": "Sem alternativa, Nero seguiu por uma trilha esquecida rumo à estalagem.",
      "lido": "N10",
      "forma": []
     },
     {
-     "texto": "Sem alternativa, Goha seguiu por uma trilha esquecida rumo à escola.",
+     "texto": "Sem alternativa, Sabo seguiu por uma trilha esquecida rumo à ilha.",
      "lido": "N10",
      "forma": []
     },
     {
-     "texto": "Sem alternativa, Yoji seguiu por uma trilha esquecida rumo à arena.",
+     "texto": "Sem alternativa, Nega seguiu por uma trilha esquecida rumo ao cais.",
      "lido": "N10",
      "forma": []
     }
@@ -7766,39 +8478,39 @@
    "pessoas": [
     "P"
    ],
-   "bruto": "148140",
-   "valido": "148140",
+   "bruto": "220564",
+   "valido": "220564",
    "taxa": 100,
    "recusas": {},
    "leitura": 100,
    "amostra": [
     {
-     "texto": "Hona encontrou outro caminho até a vila.",
+     "texto": "Zeke encontrou outro caminho até o teatro.",
      "lido": "N10",
      "forma": []
     },
     {
-     "texto": "Zeno encontrou outro caminho até a vila.",
+     "texto": "Raya encontrou outro caminho até o vulcão.",
      "lido": "N10",
      "forma": []
     },
     {
-     "texto": "Noro encontrou outro caminho até o palácio.",
+     "texto": "Toshi encontrou outro caminho até a cabana.",
      "lido": "N10",
      "forma": []
     },
     {
-     "texto": "Haru encontrou outro caminho até a montanha.",
+     "texto": "Momi encontrou outro caminho até a abadia.",
      "lido": "N10",
      "forma": []
     },
     {
-     "texto": "Noyu encontrou outro caminho até o oásis.",
+     "texto": "Maru encontrou outro caminho até a estalagem.",
      "lido": "N10",
      "forma": []
     },
     {
-     "texto": "Jia encontrou outro caminho até a cripta.",
+     "texto": "Masa encontrou outro caminho até a planície.",
      "lido": "N10",
      "forma": []
     }

@@ -263,3 +263,23 @@ Mesma ficha + mesma semente = mesmo texto.
 (F1 %, fronteira exata.) A ida e volta mede o leitor contra o escritor que foi feito junto com ele: é alto porque os dois falam a mesma língua. O teste escrito à mão é o que vale para texto real — na primeira rodada deu arco 67 · ato 40 · sequência 53 · cena 48; depois das melhorias gerais (locuções de tempo do português, cortes por enredo) ficou no que está acima, e por ter sido visto uma vez já não é cego. Sem nenhuma pista de tempo ou lugar, dividir cenas é ambíguo até para pessoas — por isso os 58%.
 
 **Leitura de frases (Camada 1)** melhorou de quebra: expressões de enredo frequentes (partir rumo a, jurou que traria, fazer as pazes, ninguém saía, outro caminho, a situação piorou…), reações do corpo e atmosfera não contam mais como operação, palavras de função no começo da frase ("Pouco", "De", "Algumas") não viram nomes. Teste cego 4: **60% → 66%** (sem ajuste nele). Os demais conjuntos seguem em 100% / 100% / 96%, paráfrases 100%, texto real 100%, 8 funções do narrador 93%.
+
+## v1.5 · Continuidade: o mundo como entidades com componentes (ECS)
+
+**O que faltava:** o leitor via cada frase sozinha — não guardava onde cada um está, com quem está o objeto, quem está ferido, quem sabe o quê. O escritor longo começava cada arco do zero.
+
+**Modelo** (`engine/src/continuidade.js`, aba "Mundo" no site):
+- **Entidade** = tudo o que existe (personagem, criatura, lugar, objeto, grupo).
+- **Componentes**: identidade e traços (*permanentes*); local, vida, o que carrega, com quem está, estado, o que sabe, relações (*duradouros*: mudam só por acontecimento e persistem); emoção (*transitória*).
+- **Sistemas**: movimento → local; roubar/recuperar/entregar/perder → dono; ferir/matar/curar → vida; descobrir/revelar → conhecimento; atacar/aproximar/romper → relação.
+- **Registro de mudanças**: cada uma com frase, antes → depois e causa. O estado em qualquer frase é a soma das mudanças até ela (`estadoNaFrase`).
+- **Avisos de continuidade**: morto que age; usa o que não tem; em dois lugares na mesma cena; objeto destruído que volta; aliado que ataca sem motivo.
+- **Persistência**: `exportarMundo` guarda só o que dura; no site, um capítulo pode **continuar o mundo** de outro (salvo junto com o capítulo, no navegador ou na conta).
+
+**Escritor com memória**: o que muda num arco persiste nos seguintes (objeto conquistado, ferida → marca, inimigo derrotado que volta, inimigo que venceu e ainda tem o objeto, aliado por acordo), com frases de continuidade conferidas pelo leitor; a protagonista só usa o objeto se estiver com ele.
+
+**Mais combinações com sentido**: +22 lugares, +13 objetos, traços aquático e natural, 14 moldes novos → 179 moldes, **2.509.263.223.353 frases com sentido** (99,68% das brutas); 1.074 frases sorteadas lidas 100% certas.
+
+**Números** (`tools/continuidade.mjs`): 12 histórias longas, 501 mudanças lidas — 1 dica falsa; textos reais: 0 avisos falsos; dono final de cada objeto igual ao do escritor em 73%. Camadas sem regressão (C1 cego 4: 66%; demais 100/100/96; 8 funções 93%); 118 testes.
+
+**Análise das camadas — o que ainda falta**: C1 sujeito-verbo-objeto por dependência e tempo por oração; C2 gabarito maior; C3 correferência (ele/ela, "o velho" = Kenji) — é o que mais limita a continuidade; C4 estatuto de verdade (crença, mentira, sonho); testemunho (quem estava presente também sabe); bíblia única da obra, editável.

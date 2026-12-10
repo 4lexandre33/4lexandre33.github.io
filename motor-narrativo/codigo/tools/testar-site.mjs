@@ -162,7 +162,7 @@ await new Promise((r) => setTimeout(r, 1500));
 console.log('camadas:', await p5.evaluate(() => document.getElementById('camN').textContent + ' | ' + document.getElementById('camRes').textContent + ' | ' + document.getElementById('camFases').textContent));
 console.log('curva pontos:', await p5.evaluate(() => document.querySelectorAll('#curva circle').length));
 console.log('C1 lista:', await p5.evaluate(() => [...document.querySelectorAll('#camLista .ent b')].map((x) => x.textContent).join(' | ')));
-for (const aba of ['est', 'cenas', 'act', 'q', 'c2', 'c3', 'c4', 'c5', 'arcos', 'coer']) {
+for (const aba of ['est', 'cont', 'cenas', 'act', 'q', 'c2', 'c3', 'c4', 'c5', 'arcos', 'coer']) {
   await p5.evaluate((a) => document.querySelector(`#camAbas [data-aba="${a}"]`).click(), aba);
   console.log(`aba ${aba}:`, await p5.evaluate(() => document.getElementById('camLista').textContent.replace(/\s+/g, ' ').slice(0, 220)));
 }
@@ -202,6 +202,10 @@ await new Promise((r) => setTimeout(r, 6000));
 console.log('longa:', await p5.evaluate(() => document.getElementById('escOut').querySelector('p').textContent));
 await p5.evaluate(() => document.getElementById('escEditor').click());
 await new Promise((r) => setTimeout(r, 4000));
+await p5.evaluate(() => document.querySelector('#camAbas [data-aba="cont"]').click());
+console.log('mundo da longa:', await p5.evaluate(() => document.getElementById('camLista').textContent.replace(/\s+/g, ' ').slice(0, 400)));
+await p5.screenshot({ path: '/tmp/v15.png' });
+await p5.evaluate(() => document.querySelector('#camAbas [data-aba="est"]').click());
 console.log('estrutura lida:', await p5.evaluate(() => document.getElementById('camLista').textContent.replace(/\s+/g, ' ').slice(0, 300)));
 await p5.evaluate(() => document.getElementById('camAbas').scrollIntoView());
 await p5.screenshot({ path: '/tmp/v14.png' });

@@ -712,7 +712,7 @@ describe('v1.4 · combinações com sentido e estrutura em níveis', async () =>
       expect(M.problemasDeForma(f.texto)).toEqual([]);
     }
     const am = M.amostrarMolde('N2.crise', 'De repente, o teto de {L} desabou.', 20);
-    for (const a of am) expect(a.texto).toMatch(/castelo|cripta|masmorra|caverna|torre|templo|santuário|biblioteca|academia|taverna|palácio|estação|escola|fortaleza|cabana|catedral|mina|farol|abadia/);
+    for (const a of am) expect([...M.TRACOS_LUGAR.coberto].some((l) => a.texto.includes(' ' + l + ' '))).toBe(true);
     for (const a of M.amostrarMolde('N4.confronto', '{P} e {A} lutaram até o chão tremer.', 30)) { const [p, x] = a.texto.split(' e '); expect(p).not.toBe(x.split(' ')[0]); }
   });
   it('concordância de lugar: "a ponte", "a capital", "toda a geleira", "todo o castelo"', () => {
@@ -769,5 +769,56 @@ describe('v1.4 · combinações com sentido e estrutura em níveis', async () =>
       expect(r.camadas.c1.operacoes.filter((o) => o.frase >= 1 && o.principal)).toEqual([]);
     }
     expect(lerOp('A luz da tocha mostrou o brasão gravado na espada.')).toBe('N5');
+  });
+});
+
+describe('v1.5 · continuidade: mundo de entidades e componentes', async () => {
+  const M = await import('../src/index.js');
+  const T = 'Kenji guardava a espada na vila. Naquela noite, Sora roubou a espada de Kenji. Kenji ficou ferido. Kenji partiu para a floresta. Na floresta, Kenji encontrou Rin. Rin abraçou Kenji. Kenji descobriu que Sora era a filha do rei. Kenji ergueu a espada. Kenji atacou Rin. Sora morreu. Depois, Sora atacou Kenji.';
+  const r = M.analisar(T, { sugestoes: false });
+  const C = r.continuidade;
+  const ent = (n) => C.entidades.find((e) => e.nome === n);
+  it('cada acontecimento muda componentes e a mudança persiste', () => {
+    expect(ent('espada').comp.dono).toBe('Sora');
+    expect(ent('Kenji').comp.local).toBe('floresta');
+    expect(ent('Kenji').comp.vida).toBe('ferido');
+    expect(ent('Sora').comp.vida).toBe('morto');
+    expect(ent('Kenji').comp.conhecimento.join(' ')).toMatch(/filha do rei/);
+    expect(ent('Kenji').comp.relacoes.Rin).toBe('hostil');
+    // estado em qualquer frase = soma das mudanças até ela
+    expect(M.estadoNaFrase(C, 'espada', 0).dono).toBe('Kenji');
+    expect(M.estadoNaFrase(C, 'Kenji', 2).local).toBe('vila');
+  });
+  it('avisa o que quebra a continuidade', () => {
+    const tipos = C.avisos.map((a) => a.tipo);
+    expect(tipos).toContain('morto que age');
+    expect(tipos).toContain('usa o que não tem');
+    expect(tipos).toContain('virada de relação sem motivo');
+  });
+  it('não acusa nada nos textos reais nem nas histórias do escritor', () => {
+    const lerOp = (t) => { const x = M.analisar(t, { sugestoes: false, estrutura: false, continuidade: false }); const p = x.camadas.porFrase.find((y) => x.frases[y.indice].tipo !== 'quebra'); const id = p && p.c1.principal; return id == null ? null : x.camadas.c1.operacoes[id].n; };
+    const h = M.escreverLonga({ personagens: [{ nome: 'Kenji', genero: 'm', papel: 'protagonista' }, { nome: 'Sora', genero: 'f', papel: 'antagonista' }, { nome: 'Rin', genero: 'f', papel: 'aliado' }], arcos: 3, semente: 'c1' }, lerOp);
+    expect(M.analisar(h.texto, { sugestoes: false }).continuidade.avisos).toEqual([]);
+  });
+  it('persistência entre capítulos: o capítulo 2 começa do mundo do capítulo 1', () => {
+    const mundo1 = M.exportarMundo(C);
+    expect(mundo1.entidades.find((e) => e.nome === 'Kenji').comp.emocao).toBeUndefined(); // transitório não passa
+    const r2 = M.analisar('Sora atacou Kenji na vila.', { sugestoes: false, mundoAnterior: mundo1 });
+    expect(r2.continuidade.resumo.herdadas).toBeGreaterThan(0);
+    expect(r2.continuidade.avisos.map((a) => a.tipo)).toContain('morto que age');
+  });
+  it('o escritor longo lembra o que persistiu entre os arcos', () => {
+    const h = M.escreverLonga({ personagens: [{ nome: 'Kenji', genero: 'm', papel: 'protagonista' }, { nome: 'Sora', genero: 'f', papel: 'antagonista' }], arcos: 4, semente: 'x' });
+    expect(h.continuidade.registro.length).toBeGreaterThan(4);
+    expect(h.continuidade.lembrancas.length).toBeGreaterThan(0);
+    expect(h.texto).toContain(h.continuidade.lembrancas[0]);
+  });
+  it('mais combinações com sentido: lugares aquáticos e naturais, objetos por tipo', () => {
+    expect(M.verificarMolde('{P} cruzou {L2} de barco.', { L: 'vila', L2: 'deserto' })).toMatch(/aquatico/);
+    expect(M.verificarMolde('{P} cruzou {L2} de barco.', { L: 'vila', L2: 'lago' })).toBeNull();
+    expect(M.verificarMolde('{P} ergueu {O} contra {A}.', { O: 'livro' })).toMatch(/arma/);
+    expect(M.artigo('planície')).toBe('a planície');
+    expect(M.artigo('prisão')).toBe('a prisão');
+    expect(M.catalogoDeCombinacoes().linhas.length).toBeGreaterThanOrEqual(179);
   });
 });

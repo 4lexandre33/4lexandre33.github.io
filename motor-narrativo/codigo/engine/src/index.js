@@ -28,6 +28,8 @@ import { calcularCamadas } from './camadas.js';
 export { lerSentido, vetorDeSentido, bancoDePrototipos } from './sentido.js';
 export { escrever, escreverLonga, planejar, gerador, normalizarFicha, contarCombinacoes, catalogoDeCombinacoes, verificarMolde, fraseNumero, amostrarMolde, problemasDeForma, artigo, ehFem, BEATS, BANCO, EXIGE, TRACOS_LUGAR, TRACOS_OBJETO } from './escritor.js';
 import { detectarEstrutura } from './estrutura.js';
+import { construirMundo } from './continuidade.js';
+export { construirMundo, estadoNaFrase, exportarMundo, NATUREZA, COMPONENTES } from './continuidade.js';
 export { detectarEstrutura, compararEstrutura } from './estrutura.js';
 export { calcularCamadas, PRIMITIVAS, FAMILIAS, ONTOLOGIA, TIPOS_SITUACAO, DISCURSO, MODELOS_PAPEL, nomePapel, TOTAL_PAPEIS, sugerirInsercao, inserirDepois, removerFrase, impactoDeRemover, transformarSituacao, listaDePapeis, contextoDaCena, lemasDeOperacao } from './camadas.js';
 export { segmentar } from './segmentar.js';
@@ -235,6 +237,7 @@ export function analisar(texto, opcoes = {}) {
   } else resultado.eventos = null;
   if (opcoes.camadas !== false) resultado.camadas = calcularCamadas(resultado);
   if (resultado.camadas && opcoes.estrutura !== false) resultado.estrutura = detectarEstrutura(resultado);
+  if (resultado.camadas && resultado.eventos && opcoes.continuidade !== false) resultado.continuidade = construirMundo(resultado, opcoes.mundoAnterior || null);
   if (opcoes.sugestoes !== false) resultado.sugestoes = sugerir(resultado);
   return resultado;
 }

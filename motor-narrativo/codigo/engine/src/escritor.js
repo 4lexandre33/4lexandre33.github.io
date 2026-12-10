@@ -31,7 +31,7 @@ export function gerador(semente) {
 const FEM = /(a|ção|dade|gem|ez|ã)$/;
 const MASC_A = /^(dia|mapa|planeta|poeta|problema|tema|sistema|fantasma|profeta|pirata|guia|clima)$/;
 /** Femininos que não terminam em -a/-ção/-dade… (a ponte, a torre, a capital). */
-const FEM_EXTRA = new Set('ponte torre capital catedral fonte árvore noite paz lei cruz nave chave mão ordem nuvem cidadela base sede rede corte'.split(' '));
+const FEM_EXTRA = new Set('foice planície prisão mansão ponte torre capital catedral fonte árvore noite paz lei cruz nave chave mão ordem nuvem cidadela base sede rede corte'.split(' '));
 export const ehFem = (nome) => { const n = String(nome || '').toLowerCase().trim(); return FEM_EXTRA.has(n) || (FEM.test(n) && !MASC_A.test(n)); };
 export function artigo(nome) {
   if (!nome) return '';
@@ -118,22 +118,22 @@ const TRANSICOES = ['Na manhã seguinte,', 'Horas depois,', 'Ao cair da noite,',
  * Slots: {P} protagonista, {A} antagonista, {B} aliado, {M} mentor, {O} objeto, {L} lugar atual, {L2} próximo lugar.
  */
 export const BEATS = {
-  'N1.referencia': { pre: () => true, efeito: () => {}, moldes: ['Havia em {L} uma paz que ninguém questionava.', '{L} permanecia igual havia muitos anos.', 'Em {L}, todos se conheciam.', 'Nada de novo acontecia em {L} havia muito tempo.'] },
+  'N1.referencia': { pre: () => true, efeito: () => {}, moldes: ['Havia em {L} uma paz que ninguém questionava.', '{L} permanecia igual havia muitos anos.', 'Em {L}, todos se conheciam.', 'Nada de novo acontecia em {L} havia muito tempo.', 'As árvores de {L} cresciam havia séculos.', 'As águas de {L} eram calmas naquele tempo.'] },
   'N1.identidade': { pre: () => true, efeito: () => {}, moldes: ['{P} era conhecid{a:P} em {L} por nunca desistir.', '{P} era conhecid{a:P} por proteger {L} como ninguém.', 'Todos sabiam que {P} guardava {O}.', '{P} era {a:P} mais teimos{a:P} de {L}.'] },
   'N1.vinculo': { pre: (w) => !!w.B, efeito: () => {}, moldes: ['{P} e {B} eram amig{os:PB} desde a infância.', '{B} vivia ao lado de {P} desde sempre.', '{P} confiava em {B} mais do que em qualquer pessoa.', '{B} e {P} nunca se separavam.'] },
   'N2.perda': { pre: (w) => w.objeto.dono === 'P', efeito: (w) => { w.objeto.dono = 'A'; w.Q.push('recuperar'); }, moldes: ['Durante a noite, {A} roubou {O} de {P}.', '{A} invadiu {L} e levou {O}.', 'Quando {P} voltou, {O} tinha desaparecido.'] },
   'N2.ameaca': { pre: (w) => w.vivo.A, efeito: (w) => { w.Q.push('ameaça'); }, moldes: ['— Se você vier atrás de mim, vai se arrepender — ameaçou {A}.', '{A} ameaçou destruir {L} inteir{a:L}.', 'Uma mensagem de {A} chegou: ninguém estaria a salvo.'] },
   'N2.escalacao': { pre: (w) => w.Q.length > 0, efeito: (w) => { if (w.B) w.ferido.B = true; }, moldes: ['E, como se não bastasse, {A} feriu {B}.', 'A situação piorou: {A} atacou {B} pelas costas.', 'Como se não bastasse, {B} caiu doente.'], so: (w) => !!w.B },
-  'N2.crise': { pre: () => true, efeito: () => {}, moldes: ['De repente, o teto de {L} desabou.', 'Um incêndio se espalhou por {L} em segundos.', 'De repente, uma tempestade violenta caiu sobre {L}.', 'De repente, o chão de {L} começou a tremer.', 'Uma enchente invadiu {L} durante a noite.'] },
+  'N2.crise': { pre: () => true, efeito: () => {}, moldes: ['De repente, o teto de {L} desabou.', 'Um incêndio se espalhou por {L} em segundos.', 'De repente, uma tempestade violenta caiu sobre {L}.', 'De repente, o chão de {L} começou a tremer.', 'Uma enchente invadiu {L} durante a noite.', 'As águas de {L} subiram de repente.', 'Um deslizamento de terra atingiu {L}.'] },
   'N3.objetivo': { pre: (w) => w.objeto.dono !== 'P', efeito: (w) => { w.T = 'recuperar'; }, moldes: ['{P} precisava recuperar {O} antes do amanhecer.', '{P} jurou que traria {O} de volta.', '{P} decidiu ir atrás de {A}.', '{P} prometeu que encontraria {O}, custasse o que custasse.', '{P} resolveu recuperar {O} com as próprias mãos.'] },
   'N3.plano': { pre: (w) => w.T, efeito: () => {}, moldes: ['{P} traçou um plano: primeiro {L2}, depois {A}.', '{M} explicou a {P} o caminho até {L2}.', '{P} e {M} combinaram um plano para chegar a {L2}.', 'O plano era simples: entrar em {L2} sem ser vist{a:P}.'], so: () => true },
-  'N3.travessia': { pre: (w) => w.T, efeito: (w) => { w.lugar = w.proxLugar(); }, moldes: ['{P} atravessou {L2} em direção ao esconderijo de {A}.', '{P} partiu rumo a {L2} sem olhar para trás.', '{P} seguiu em busca de {A} até {L2}.', '{P} viajou dias inteiros até chegar a {L2}.', '{P} deixou {L} para trás e partiu para {L2}.'] },
+  'N3.travessia': { pre: (w) => w.T, efeito: (w) => { w.lugar = w.proxLugar(); }, moldes: ['{P} atravessou {L2} em direção ao esconderijo de {A}.', '{P} partiu rumo a {L2} sem olhar para trás.', '{P} seguiu em busca de {A} até {L2}.', '{P} viajou dias inteiros até chegar a {L2}.', '{P} deixou {L} para trás e partiu para {L2}.', '{P} cruzou {L2} de barco.', '{P} subiu pelas trilhas de {L2}.'] },
   'N3.busca': { pre: (w) => w.T, efeito: () => {}, moldes: ['{P} vasculhou {L} em busca de qualquer sinal de {O}.', '{P} procurou {A} por tod{a:L} {L}.', '{P} procurou pistas de {O} em cada canto de {L}.'] },
-  'N4.obstaculo': { pre: (w) => w.T, efeito: (w) => { w.custos++; }, moldes: ['Mas a ponte tinha caído, e o caminho estava bloqueado.', 'Uma tempestade impediu {P} de seguir adiante.', 'Por mais que tentasse, {P} não conseguia passar.', 'Os guardas não deixaram {P} passar.', 'Um desabamento fechou o caminho até {L2}.', 'Os guardas de {A} impediram {P} de entrar em {L2}.'] },
-  'N4.confronto': { pre: (w) => w.vivo.A && w.vivo.P, efeito: (w) => { w.ferido.P = true; w.custos++; }, moldes: ['{A} atacou {P} antes que {ele:P} pudesse reagir.', '{P} e {A} lutaram até o chão tremer.', '{A} enfrentou {P} no meio de {L}.', '{A} desafiou {P} para um duelo.', '{P} enfrentou {A} cara a cara.', '{A} atacou {P} no meio de {L}.', '{P} e {A} se enfrentaram diante de todos em {L}.'] },
+  'N4.obstaculo': { pre: (w) => w.T, efeito: (w) => { w.custos++; }, moldes: ['Mas a ponte tinha caído, e o caminho estava bloqueado.', 'Uma tempestade impediu {P} de seguir adiante.', 'Por mais que tentasse, {P} não conseguia passar.', 'Os guardas não deixaram {P} passar.', 'Um desabamento fechou o caminho até {L2}.', 'Os guardas de {A} impediram {P} de entrar em {L2}.', 'A correnteza de {L} impedia {P} de atravessar.', 'Os espinhos de {L} fecharam o caminho de {P}.'] },
+  'N4.confronto': { pre: (w) => w.vivo.A && w.vivo.P, efeito: (w) => { w.ferido.P = true; w.custos++; }, moldes: ['{A} atacou {P} antes que {ele:P} pudesse reagir.', '{P} e {A} lutaram até o chão tremer.', '{A} enfrentou {P} no meio de {L}.', '{A} desafiou {P} para um duelo.', '{P} enfrentou {A} cara a cara.', '{A} atacou {P} no meio de {L}.', '{P} e {A} se enfrentaram diante de todos em {L}.', '{A} e {P} lutaram sob as árvores de {L}.', '{P} ergueu {O} contra {A}.'] },
   'N4.cerco': { pre: (w) => w.vivo.A, efeito: (w) => { w.custos++; }, moldes: ['Os homens de {A} cercaram {P} por todos os lados.', '{P} ficou encurralad{a:P} entre as paredes de {L}.', 'Os soldados de {A} fecharam todas as saídas.', '{P} se viu cercad{a:P} pelos aliados de {A}.'] },
-  'N5.pista': { pre: () => true, efeito: (w) => { w.sabe.add('pista'); }, moldes: ['{P} encontrou pegadas que levavam a {L2}.', '{P} notou uma marca estranha no chão de {L}.', 'Um velho contou a {P} que tinha visto {A} rumo a {L2}.'] },
-  'N5.descoberta': { pre: (w) => w.sabe.has('pista') || w.mentira, efeito: (w) => { w.sabe.add('verdade'); w.mentira = false; }, moldes: ['{P} descobriu que {A} tinha escondido {O} em {L2}.', '{P} percebeu que tinha sido enganad{a:P} desde o começo.', 'Foi então que a verdade veio à tona.', '{P} descobriu onde {A} escondia {O}.', 'Só então {P} entendeu o que {A} queria de verdade.', '{P} descobriu que {A} estava em {L2}.', '{P} descobriu que {O} nunca tinha saído de {L}.'] },
+  'N5.pista': { pre: () => true, efeito: (w) => { w.sabe.add('pista'); }, moldes: ['{P} encontrou pegadas que levavam a {L2}.', '{P} notou uma marca estranha no chão de {L}.', 'Um velho contou a {P} que tinha visto {A} rumo a {L2}.', '{P} achou pegadas na lama de {L}.'] },
+  'N5.descoberta': { pre: (w) => w.sabe.has('pista') || w.mentira, efeito: (w) => { w.sabe.add('verdade'); w.mentira = false; }, moldes: ['{P} descobriu que {A} tinha escondido {O} em {L2}.', '{P} percebeu que tinha sido enganad{a:P} desde o começo.', 'Foi então que a verdade veio à tona.', '{P} descobriu onde {A} escondia {O}.', 'Só então {P} entendeu o que {A} queria de verdade.', '{P} descobriu que {A} estava em {L2}.', '{P} descobriu que {O} nunca tinha saído de {L}.', '{P} descobriu em {O} onde {A} se escondia.'] },
   'N5.segredo': { pre: (w) => !!w.M, efeito: (w) => { w.sabe.add('segredo'); }, moldes: ['— Fui eu quem deixou {A} entrar — confessou {M}.', '{M} revelou a {P} o segredo de {O}.', '{M} confessou que conhecia {A} desde a juventude.', '— Eu sei onde {O} está — admitiu {M}.', '{M} revelou a {P} que {A} já tinha estado em {L}.', '— Eu sei quem levou {O} — confessou {M}.'], so: (w) => !!w.M },
   'N9.mentira': { pre: (w) => w.vivo.A, efeito: (w) => { w.mentira = true; w.Q.push('verdade'); }, moldes: ['{A} mentiu sobre o paradeiro de {O}.', '{A} fingiu ser um aliado de {P}.', '{A} espalhou o boato de que {P} era um traidor.', '{A} enganou {P} com uma promessa falsa.', '{A} mentiu para {P} sobre {O}.', '{A} enganou {P} sobre o caminho até {L2}.'] },
   'N10.encruzilhada': { pre: (w) => w.T, efeito: (w) => { w.dilema = true; }, moldes: ['O caminho se dividia em duas trilhas.', '{P} podia salvar {B} ou alcançar {A}, mas não as duas coisas.', 'Havia dois caminhos, e só um levava a {A}.', 'Em {L}, o caminho se dividia em dois.', 'Na saída de {L}, havia duas trilhas.'] },
@@ -149,7 +149,7 @@ export const BEATS = {
   // v1.4: beats para sequências longas (cada sequência abre uma questão e a fecha)
   'N1.regra': { pre: () => true, efeito: () => {}, moldes: ['Em {L}, ninguém saía depois do anoitecer.', 'A lei de {L} proibia carregar armas.'] },
   'N2.oportunidade': { pre: (w) => w.T, efeito: () => {}, moldes: ['{P} ouviu falar de uma passagem secreta.', 'Um velho mercador ofereceu ajuda a {P}.', 'Um desconhecido ofereceu ajuda a {P}.', 'Em {L}, {P} ouviu falar de uma passagem secreta.', 'Um velho de {L} ofereceu ajuda a {P}.'] },
-  'N3.fuga': { pre: (w) => w.vivo.P, efeito: () => {}, moldes: ['{P} fugiu antes que {A} voltasse.', '{P} escapou por pouco, sem fôlego.', '{P} conseguiu fugir pela saída dos fundos.', '{P} correu sem olhar para trás.', '{P} escapou de {A} pela janela.', '{P} fugiu de {L} antes do amanhecer.', '{P} escapou das mãos de {A}.', '{P} fugiu de {A} pelos fundos de {L}.', '{P} escapou de {L} por uma passagem estreita.'] },
+  'N3.fuga': { pre: (w) => w.vivo.P, efeito: () => {}, moldes: ['{P} fugiu antes que {A} voltasse.', '{P} escapou por pouco, sem fôlego.', '{P} conseguiu fugir pela saída dos fundos.', '{P} correu sem olhar para trás.', '{P} escapou de {A} pela janela.', '{P} fugiu de {L} antes do amanhecer.', '{P} escapou das mãos de {A}.', '{P} fugiu de {A} pelos fundos de {L}.', '{P} escapou de {L} por uma passagem estreita.', '{P} fugiu a nado pelas águas de {L}.', '{P} fugiu por entre as árvores de {L}.'] },
   'N4.bloqueio': { pre: (w) => w.T, efeito: (w) => { w.custos++; }, moldes: ['Os guardas de {A} bloquearam a entrada de {L}.', 'Uma muralha de pedra bloqueava a passagem.', 'Um portão de ferro trancava a entrada.', 'A passagem estava bloqueada por rochas.', 'Os guardas de {A} bloquearam a saída de {L}.'] },
   'N5.confirmacao': { pre: (w) => w.sabe.has('pista'), efeito: (w) => { w.sabe.add('verdade'); }, moldes: ['As marcas confirmaram o que {P} suspeitava.'] },
   'N6.priorizacao': { pre: (w) => w.T, efeito: () => {}, moldes: ['{P} decidiu que {O} vinha antes de tudo.', 'Para {P}, recuperar {O} era o que mais importava agora.', 'Acima de qualquer coisa, {P} queria {O} de volta.', 'Para {P}, {B} vinha em primeiro lugar.'] },
@@ -290,6 +290,8 @@ export function escrever(ficha0, ler = null) {
   };
 }
 
+/** Moldes em que a protagonista usa o objeto: só valem se ela estiver com ele. */
+const USA_OBJETO_P = new Set(['{P} ergueu {O} contra {A}.', '{P} descobriu em {O} onde {A} se escondia.', 'Todos sabiam que {P} guardava {O}.']);
 /** Interior (D4): reação da protagonista proporcional à carga da operação (às vezes). */
 function interior(b, rnd, usados, tom, ficha, prob = 0.55) {
   const n = b.split('.')[0];
@@ -324,7 +326,8 @@ function realizarBeat(b, w, ficha, rnd, usados, ler) {
   const L2 = b === 'N3.travessia' ? w.lugar : lugar2;
   const recusados = [];
   const comSentido = B.moldes.filter((m) => {
-    const motivo = verificarMolde(m, { L, L2, O: ficha.objeto, papel: ficha.papel });
+    // continuidade: quem usa o objeto precisa tê-lo agora (o mundo sabe com quem ele está)
+    const motivo = (USA_OBJETO_P.has(m) && w.objeto.dono !== 'P' ? `${ficha.papel.P?.nome} não está com ${ficha.objeto}` : null) || verificarMolde(m, { L, L2, O: ficha.objeto, papel: ficha.papel });
     if (motivo) recusados.push({ molde: m, motivo });
     return !motivo;
   });
@@ -353,18 +356,20 @@ export function normalizarFicha(f = {}) {
 /** Traços de cada lugar e objeto do banco (o que cada um permite). */
 const T = (s) => new Set(s.split(' '));
 export const TRACOS_LUGAR = {
-  coberto: T('castelo cripta masmorra caverna torre templo santuário biblioteca academia taverna palácio estação escola fortaleza cabana catedral mina farol abadia'),
-  aberto: T('vila floresta montanha vale deserto ponte porto cidade ilha pântano praça mercado arena ruína jardim muralha oásis geleira vulcão aldeia capital fronteira estrada clareira cemitério'),
-  habitado: T('vila cidade aldeia capital porto mercado praça taverna academia escola palácio castelo estação abadia'),
-  queima: T('vila floresta castelo torre templo santuário biblioteca academia taverna palácio estação escola cabana catedral abadia mercado aldeia cidade capital navio jardim'),
-  desaba: T('castelo cripta masmorra caverna torre templo santuário biblioteca academia taverna palácio estação escola fortaleza cabana catedral mina farol abadia ponte muralha ruína'),
+  coberto: T('castelo cripta masmorra caverna torre templo santuário biblioteca academia taverna palácio estação escola fortaleza cabana catedral mina farol abadia mosteiro prisão quartel moinho mansão teatro igreja celeiro armazém estalagem'),
+  aberto: T('vila floresta montanha vale deserto ponte porto cidade ilha pântano praça mercado arena ruína jardim muralha oásis geleira vulcão aldeia capital fronteira estrada clareira cemitério lago rio praia lagoa bosque colina planície selva fazenda cais acampamento labirinto'),
+  habitado: T('vila cidade aldeia capital porto mercado praça taverna academia escola palácio castelo estação abadia mosteiro prisão quartel fazenda cais mansão teatro igreja estalagem acampamento'),
+  queima: T('vila floresta castelo torre templo santuário biblioteca academia taverna palácio estação escola cabana catedral abadia mercado aldeia cidade capital navio jardim bosque selva mosteiro quartel fazenda moinho mansão teatro igreja celeiro armazém estalagem acampamento'),
+  aquatico: T('porto ilha navio lago rio praia lagoa cais pântano oásis'),
+  natural: T('floresta montanha vale bosque colina planície selva clareira pântano jardim geleira vulcão'),
+  desaba: T('castelo cripta masmorra caverna torre templo santuário biblioteca academia taverna palácio estação escola fortaleza cabana catedral mina farol abadia ponte muralha ruína mosteiro prisão quartel moinho mansão teatro igreja celeiro armazém estalagem'),
 };
 export const TRACOS_OBJETO = {
-  joia: T('anel colar amuleto medalhão tiara bracelete coroa talismã'),
-  arma: T('espada adaga escudo arco lança machado cajado báculo elmo'),
+  joia: T('anel colar amuleto medalhão tiara bracelete coroa talismã pingente broche gema'),
+  arma: T('espada adaga escudo arco lança machado cajado báculo elmo punhal sabre foice besta'),
   escrito: T('livro diário carta pergaminho grimório mapa tomo selo'),
-  magico: T('amuleto grimório orbe cristal talismã báculo cetro espelho máscara'),
-  guardavel: T('espada adaga anel colar amuleto mapa chave livro diário carta relicário coroa cetro medalhão pergaminho grimório cálice selo frasco máscara tiara bracelete talismã espelho cristal orbe tomo'),
+  magico: T('amuleto grimório orbe cristal talismã báculo cetro espelho máscara pedra gema sino harpa flauta pena'),
+  guardavel: T('espada adaga anel colar amuleto mapa chave livro diário carta relicário coroa cetro medalhão pergaminho grimório cálice selo frasco máscara tiara bracelete talismã espelho cristal orbe tomo pingente broche punhal sabre pena relógio pedra gema flauta'),
 };
 /** Exigências de cada molde: que traço o lugar ou o objeto precisa ter para a frase fazer sentido. */
 export const EXIGE = {
@@ -385,6 +390,20 @@ export const EXIGE = {
   'Os guardas de {A} bloquearam a entrada de {L}.': { L: 'coberto' },
   '{P} decidiu que {O} vinha antes de tudo.': { O: 'guardavel' },
   'Uma enchente invadiu {L} durante a noite.': { L: 'habitado' },
+  'As árvores de {L} cresciam havia séculos.': { L: 'natural' },
+  'As águas de {L} eram calmas naquele tempo.': { L: 'aquatico' },
+  'As águas de {L} subiram de repente.': { L: 'aquatico' },
+  'Um deslizamento de terra atingiu {L}.': { L: 'natural' },
+  '{P} cruzou {L2} de barco.': { L2: 'aquatico' },
+  '{P} subiu pelas trilhas de {L2}.': { L2: 'natural' },
+  'A correnteza de {L} impedia {P} de atravessar.': { L: 'aquatico' },
+  'Os espinhos de {L} fecharam o caminho de {P}.': { L: 'natural' },
+  '{P} achou pegadas na lama de {L}.': { L: 'natural' },
+  '{P} fugiu a nado pelas águas de {L}.': { L: 'aquatico' },
+  '{P} fugiu por entre as árvores de {L}.': { L: 'natural' },
+  '{A} e {P} lutaram sob as árvores de {L}.': { L: 'natural' },
+  '{P} ergueu {O} contra {A}.': { O: 'arma' },
+  '{P} descobriu em {O} onde {A} se escondia.': { O: 'escrito' },
   '{P} fugiu de {A} pelos fundos de {L}.': { L: 'coberto' },
   'Os guardas de {A} bloquearam a saída de {L}.': { L: 'coberto' },
   'Um velho de {L} ofereceu ajuda a {P}.': { L: 'habitado' },
@@ -424,8 +443,8 @@ const NOMES_BASE = 'Kenji Sora Yuki Haru Rin Aiko Takeshi Mei Ren Hana Daichi Ka
 const NOMES_GERADOS = SILABAS.flatMap((a) => SILABAS.map((b) => (a + b)[0].toUpperCase() + (a + b).slice(1)));
 export const BANCO = {
   nomes: [...new Set([...NOMES_BASE, ...NOMES_GERADOS])],
-  lugares: 'vila floresta castelo cripta masmorra caverna torre templo santuário porto cidade montanha vale deserto ponte biblioteca academia taverna palácio ruína ilha pântano estação escola praça mercado navio arena fortaleza cabana catedral mina farol abadia cemitério jardim muralha oásis geleira vulcão aldeia capital fronteira estrada clareira'.split(' '),
-  objetos: 'espada adaga anel colar amuleto mapa chave livro diário carta relicário coroa cetro lanterna bússola medalhão pergaminho grimório escudo arco cálice selo frasco máscara elmo machado lança tiara bracelete talismã espelho cristal orbe tomo baú cofre báculo cajado'.split(' '),
+  lugares: 'vila floresta castelo cripta masmorra caverna torre templo santuário porto cidade montanha vale deserto ponte biblioteca academia taverna palácio ruína ilha pântano estação escola praça mercado navio arena fortaleza cabana catedral mina farol abadia cemitério jardim muralha oásis geleira vulcão aldeia capital fronteira estrada clareira lago rio praia lagoa bosque colina planície selva mosteiro prisão quartel fazenda moinho cais mansão teatro igreja celeiro armazém estalagem acampamento labirinto'.split(' '),
+  objetos: 'espada adaga anel colar amuleto mapa chave livro diário carta relicário coroa cetro lanterna bússola medalhão pergaminho grimório escudo arco cálice selo frasco máscara elmo machado lança tiara bracelete talismã espelho cristal orbe tomo baú cofre báculo cajado pingente broche punhal sabre foice besta pena relógio pedra gema sino harpa flauta'.split(' '),
 };
 /** Falling factorial n·(n−1)·…·(n−k+1), em BigInt. */
 const arranjo = (n, k) => { let r = 1n; for (let i = 0; i < k; i++) r *= BigInt(n - i); return r; };
@@ -663,6 +682,34 @@ export function escreverLonga(ficha0, ler = null) {
   const transicoes = [...TRANSICOES, ...MAIS_TRANSICOES];
   const novo = (lst, chave) => { const l = lst.filter((x) => !usados.has(chave + x)); if (!l.length) for (const x of lst) usados.delete(chave + x); const x = rnd.escolher(l.length ? l : lst); usados.add(chave + x); return x; };
 
+  // v1.5 · memória da história (continuidade entre arcos): o que muda num arco persiste nos seguintes
+  const P0 = ficha.papel.P;
+  const H = { vida: 'vivo', cicatrizes: [], objetos: [], antag: {}, conhecimento: [], aliados: [], registro: [] };
+  const reg = (arco, entidade, componente, antes, depois, causa) => H.registro.push({ arco, entidade, componente, antes, depois, causa });
+  const lembrar = (b, k, A, objeto) => {
+    if (b === 'N2.perda') reg(k, objeto, 'dono', P0.nome, A.nome, 'roubo');
+    if (b === 'N4.confronto' && H.vida === 'vivo') { H.vida = 'ferido'; reg(k, P0.nome, 'vida', 'vivo', 'ferido', `luta contra ${A.nome}`); H.ultimaLuta = A.nome; }
+    if (b === 'N8.custo') { H.cicatrizes.push(A.nome); reg(k, P0.nome, 'traços', null, `cicatriz (${A.nome})`, 'o preço da vitória'); }
+    if (b === 'N7.sucesso' || b === 'N7.resgate') { if (!H.objetos.includes(objeto)) H.objetos.push(objeto); H.antag[A.nome] = 'derrotado'; reg(k, objeto, 'dono', A.nome, P0.nome, 'vitória'); reg(k, A.nome, 'estado', 'livre', 'derrotad' + (A.genero === 'f' ? 'a' : 'o'), 'clímax'); }
+    if (b === 'N7.fracasso') { H.antag[A.nome] = 'venceu:' + objeto; reg(k, A.nome, 'posse', null, objeto, 'fracasso de ' + P0.nome); }
+    if (b === 'N7.acordo') { H.antag[A.nome] = 'aliado'; reg(k, A.nome, 'relação', 'hostil', 'aliado', 'acordo'); }
+    if (/^N5\.(descoberta|segredo|confirmacao)$/.test(b)) { H.conhecimento.push(`${b} (arco ${k + 1})`); reg(k, P0.nome, 'conhecimento', null, b.split('.')[1], 'arco ' + (k + 1)); }
+  };
+  /** Frases que lembram o que persistiu dos arcos anteriores (o leitor confere: só entra o que ele lê como estado ou como apoio). */
+  const lembrancas = (k, A, objeto) => {
+    if (k === 0) return [];
+    const out = [];
+    const P = P0.nome;
+    const ant = H.objetos.filter((o) => o !== objeto && !H.lembrados?.has(o)).slice(-1)[0];
+    if (ant) { (H.lembrados ||= new Set()).add(ant); out.push(`${P} ainda guardava ${artigo(ant)} da última aventura.`); }
+    if (H.cicatrizes.length) out.push(`${P} ainda tinha a cicatriz daquela noite.`);
+    else if (H.ultimaLuta && !H.marcaDita) { H.marcaDita = true; out.push(`${P} ainda trazia no braço a marca da última batalha.`); }
+    const est = H.antag[A.nome];
+    if (est === 'derrotado') out.push(`${A.nome} estava livre de novo.`);
+    if (est && est.startsWith('venceu:')) out.push(`${A.nome} ainda tinha ${artigo(est.slice(7))}.`);
+    for (const [nome, e] of Object.entries(H.antag)) if (e === 'aliado' && nome !== A.nome && !H.aliados.includes(nome)) { H.aliados.push(nome); out.push(`${nome} agora era aliad${antags.find((x) => x.nome === nome)?.genero === 'f' ? 'a' : 'o'} de ${P}.`); }
+    return out.map(cap);
+  };
   for (let k = 0; k < nArcos; k++) {
     const ultimo = k === nArcos - 1;
     const A = antags[k % antags.length];
@@ -707,9 +754,18 @@ export function escreverLonga(ficha0, ler = null) {
           for (const b of cenaBeats) {
             const r = realizarBeat(b, w, fa, rnd, usados, ler);
             frases.push({ ...r, ...nivel, beat: id.beat, chave: b });
+            lembrar(b, k, A, objeto);
             const int = interior(b, rnd, usados, tom, fa, 0.6);
             if (int) frases.push({ ...int, ...nivel, beat: id.beat, apoio: true });
             id.beat++;
+          }
+          // primeira cena de um arco novo: o que persistiu (objeto guardado, cicatriz, inimigo que volta, aliado novo)
+          if (ci === 0 && ato.ato === 1 && sq.tipo === 'abertura') {
+            for (const t of lembrancas(k, A, objeto)) {
+              const l = ler ? ler(t) : null;
+              if (l === null) frases.push({ texto: t, d: 'D1.3', ...nivel, beat: id.beat - 1, apoio: true, continuidade: true });
+              else if (l === 'N1') { frases.push({ texto: t, beat: id.beat, n: 'N1', papel: nomePapel('N1', 'referencia'), confirmada: true, ...nivel, chave: 'N1.referencia', continuidade: true }); id.beat++; }
+            }
           }
           id.cena++;
         });
@@ -718,6 +774,8 @@ export function escreverLonga(ficha0, ler = null) {
       id.ato++;
     });
     destinoAnterior = destino;
+    // entre arcos o tempo passa: ferimento sara (fica a lembrança), emoções se dissolvem
+    if (H.vida === 'ferido' && !ultimo) { H.vida = 'vivo'; reg(k, P0.nome, 'vida', 'ferido', 'vivo', 'o tempo passou'); }
   }
   // texto com e sem marcadores; posição de cada frase no texto (para alinhar com a leitura)
   const montar = (comMarcas) => {
@@ -745,6 +803,7 @@ export function escreverLonga(ficha0, ler = null) {
     contagem: { arcos: nArcos, atos: id.ato, sequencias: id.seq, cenas: id.cena, beats: id.beat, frases: frases.filter((f) => !f.tipo).length, palavras },
     fidelidade: ler ? Math.round((comBeat.filter((f) => f.confirmada).length / comBeat.length) * 100) : null,
     semSentido: comBeat.filter((f) => f.semSentido).length,
+    continuidade: { registro: H.registro, final: { vida: H.vida, objetos: H.objetos, cicatrizes: H.cicatrizes, antagonistas: H.antag, conhecimento: H.conhecimento }, lembrancas: frases.filter((f) => f.continuidade).map((f) => f.texto) },
     verificacao: {
       forma: frases.filter((f) => !f.tipo && problemasDeForma(f.texto).length).length,
       distintas: new Set(frases.filter((f) => !f.tipo).map((f) => f.texto)).size,

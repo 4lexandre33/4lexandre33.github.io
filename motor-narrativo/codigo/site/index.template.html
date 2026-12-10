@@ -398,7 +398,8 @@ try {
   worker = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
 } catch { worker = null; }
 st.termos = lerLS('mesa-narrador:termos', []);
-const opcoes = () => ({ personagens: st.personagens, limiar: st.limiar, limiares: st.aprender ? limiaresAprendidos() : {}, termosExtras: st.termos });
+const mundoAnterior = () => (st.continuaDe ? st.capitulos.find((c) => c.id === st.continuaDe)?.mundo || null : null);
+const opcoes = () => ({ personagens: st.personagens, limiar: st.limiar, limiares: st.aprender ? limiaresAprendidos() : {}, termosExtras: st.termos, mundoAnterior: mundoAnterior() });
 function analisarAgora(texto = st.texto, op = opcoes()) { return M.analisar(texto, op); }
 function analisarNoFundo() {
   const id = ++pedido;
@@ -1018,13 +1019,15 @@ function desenharCamadas() {
   const F0 = cam.c1.fases;
   $('camFases').textContent = [F0.exposicao ? `exposição até a frase ${F0.exposicao[1] + 1}` : '', F0.complicacao ? `complicação ${F0.complicacao[0] + 1}–${F0.complicacao[1] + 1}` : '', F0.climax != null ? `clímax na frase ${F0.climax + 1}` : '', F0.desfecho ? `desfecho a partir da ${F0.desfecho[0] + 1}` : ''].filter(Boolean).join(' · ');
   desenharCurva();
-  const abas = [['c1', 'C1 Dinâmica'], ['est', 'Estrutura'], ['cenas', 'Cenas'], ['q', 'Questões'], ['c2', 'C2 Papéis'], ['act', 'Actantes'], ['c3', 'C3 Elementos'], ['c4', 'C4 Situações'], ['c5', 'C5 Discurso'], ['arcos', 'Arcos'], ['coer', `Coerência · ${cam.coerencia.length}`]];
+  const abas = [['c1', 'C1 Dinâmica'], ['est', 'Estrutura'], ['cont', `Mundo · ${st.r.continuidade?.avisos.length || 0}`], ['cenas', 'Cenas'], ['q', 'Questões'], ['c2', 'C2 Papéis'], ['act', 'Actantes'], ['c3', 'C3 Elementos'], ['c4', 'C4 Situações'], ['c5', 'C5 Discurso'], ['arcos', 'Arcos'], ['coer', `Coerência · ${cam.coerencia.length}`]];
   $('camAbas').innerHTML = abas.map(([k, n]) => `<button type="button" class="chip" data-aba="${k}" aria-pressed="${st.camAba === k}">${esc(n)}</button>`).join('');
   let h = '';
   const a = st.camAba;
   if (a === 'c1') {
     h = `<div class="chips">${Object.entries(cam.c1.porPrimitiva).filter(([, v]) => v).map(([n, v]) => `<span class="chip"><i style="background:${M.PRIMITIVAS[n].cor};width:10px;height:10px;border-radius:3px"></i>${n} ${M.PRIMITIVAS[n].nome} · ${v}</span>`).join('')}</div>`;
     h += cam.c1.operacoes.filter((o) => o.principal).slice(0, 150).map((o) => linhaOp(o)).join('') || '<p class="mut">Nenhuma operação reconhecida ainda.</p>';
+  } else if (a === 'cont') {
+    h = htmlContinuidade(st.r.continuidade);
   } else if (a === 'est') {
     h = htmlEstrutura(st.r.estrutura, st.r.frases.length);
   } else if (a === 'cenas') {
@@ -1072,7 +1075,7 @@ $('camLista').addEventListener('click', (e) => { if (e.target.id === 'camFab') {
 $('camAbas').addEventListener('click', (e) => {
   const b = e.target.closest('[data-aba]'); if (!b) return;
   st.camAba = b.dataset.aba; desenharCamadas();
-  const m = { c1: 'c1', est: 'c1', cenas: 'c1', act: 'c2', q: 'c1', c2: 'c2', c3: 'mundo', c4: 'c4', c5: 'c5', arcos: 'c1', coer: 'c1' }[st.camAba];
+  const m = { c1: 'c1', est: 'c1', cont: 'c4', cenas: 'c1', act: 'c2', q: 'c1', c2: 'c2', c3: 'mundo', c4: 'c4', c5: 'c5', arcos: 'c1', coer: 'c1' }[st.camAba];
   if (m) definirModo(m);
 });
 document.addEventListener('click', (e) => {
@@ -1126,6 +1129,27 @@ function ligarCamadas(f) {
   });
 }
 
+
+/* ---------- Mundo persistente: entidades, componentes e o que muda ---------- */
+const COR_NAT = { permanente: '#5f3dc4', duradouro: '#1971c2', 'transitório': '#868e96' };
+const valorTxt = (v) => v == null ? '—' : Array.isArray(v) ? (v.length ? v.join(', ') : 'nada') : typeof v === 'object' ? Object.entries(v).map(([k, x]) => `${k}: ${x}`).join(', ') : String(v);
+function htmlContinuidade(C) {
+  if (!C) return '<p class="mut">Sem dados.</p>';
+  const outros = st.capitulos.filter((c) => c.id !== st.id);
+  let h = `<p class="mut">Tudo o que existe na história é uma entidade com componentes (onde está, vida, o que carrega, com quem está, o que sabe, relações, estado, emoção). Cada acontecimento muda componentes; a mudança <b>persiste</b> até outro acontecimento. <span style="color:${COR_NAT.permanente}">permanente</span> · <span style="color:${COR_NAT.duradouro}">duradouro</span> · <span style="color:${COR_NAT['transitório']}">transitório (passa com o tempo)</span>.</p>`;
+  h += `<div class="manip"><label>Continuar o mundo do capítulo <select id="contDe"><option value="">— nenhum (começa do zero)</option>${outros.map((c) => `<option value="${esc(c.id)}" ${c.id === st.continuaDe ? 'selected' : ''}>${esc(c.titulo || 'Sem título')}${c.mundo ? '' : ' (abra e salve para guardar o mundo)'}</option>`).join('')}</select></label></div>`;
+  h += `<p class="mut">${C.resumo.entidades} entidades${C.resumo.herdadas ? ` (${C.resumo.herdadas} vindas do capítulo anterior)` : ''} · ${C.resumo.mudancas} mudanças · ${C.resumo.avisos} avisos de continuidade</p>`;
+  if (C.avisos.length) h += '<p class="cenaEv">Continuidade</p>' + C.avisos.map((a) => `<button type="button" class="ent" data-camf="${a.frase}"><i style="background:${a.gravidade === 'erro' ? 'var(--alerta)' : a.gravidade === 'aviso' ? '#f08c00' : '#868e96'}"></i><b>${esc(a.tipo)}</b><span class="mut" style="grid-column:auto">frase ${a.frase + 1}</span><span class="mut">${esc(a.mensagem)}</span></button>`).join('');
+  const ordem = { personagem: 0, criatura: 1, objeto: 2, lugar: 3 };
+  const lista = C.entidades.filter((e) => e.historico.length || e.herdado || ['personagem', 'criatura'].includes(e.categoria)).sort((a, b) => (ordem[a.categoria] ?? 9) - (ordem[b.categoria] ?? 9) || b.historico.length - a.historico.length).slice(0, 60);
+  h += '<p class="cenaEv">Entidades</p>' + lista.map((e) => {
+    const comps = Object.entries(e.comp).filter(([k]) => !['identidade', 'primeira'].includes(k)).map(([k, v]) => `<span class="chip" style="border-color:${COR_NAT[M.NATUREZA[k] || 'duradouro']}"><b>${esc(M.COMPONENTES[k] || k)}</b>&nbsp;${esc(valorTxt(v))}</span>`).join('');
+    const hist = e.historico.map((m) => `<div class="mut" style="margin:2px 0"><button type="button" class="chip" data-camf="${m.frase}">frase ${m.frase + 1}</button> ${esc(M.COMPONENTES[m.componente] || m.componente)}: ${esc(valorTxt(m.antes))} → <b>${esc(valorTxt(m.depois))}</b> <span>(${esc(m.causa)})</span></div>`).join('');
+    return `<details class="estSeq"><summary><b>${esc(e.nome)}</b> <span class="mut">${esc(e.categoria)}${e.herdado ? ' · veio do capítulo anterior' : ''} · ${e.historico.length} mudança(s)</span></summary><div class="chips">${comps || '<span class="mut">sem componentes ainda</span>'}</div>${hist}</details>`;
+  }).join('');
+  return h;
+}
+document.addEventListener('change', (e) => { if (e.target.id === 'contDe') { st.continuaDe = e.target.value || null; mudou(true); salvar(); } });
 
 /* ---------- Estrutura: arco ⊃ ato ⊃ sequência ⊃ cena ⊃ beat ---------- */
 const COR_NIVEL = { arcos: '#5f3dc4', atos: '#1971c2', sequencias: '#0c8599', cenas: '#2b8a3e', beats: '#e67700' };
@@ -1195,7 +1219,7 @@ function escreverLongaHist(ficha) {
       arv += '</details>';
     }
     const corpo = h.frases.map((f) => f.tipo === 'quebra' ? '<p class="mut" style="text-align:center">◇◇◇</p>' : f.tipo === 'titulo' ? `<h3 style="margin:14px 0 4px">${esc(f.texto)}</h3>` : `<span title="${esc(`arco ${f.arco + 1} · ato ${(f.ato % 3) + 1} · sequência ${f.seq + 1} · cena ${f.cena + 1} · beat ${f.beat + 1}${f.chave ? ' · ' + f.n + ' ' + f.papel + (f.confirmada ? ' · confirmada pelo leitor' : '') : ''}`)}" style="${f.chave ? `box-shadow:inset 0 -2px 0 ${M.PRIMITIVAS[f.n].cor}` : ''}">${esc(f.texto)}</span> `).join('');
-    $('escOut').innerHTML = `<p class="mut" style="margin:8px 0 4px">${C.arcos} arcos · ${C.atos} atos · ${C.sequencias} sequências · ${C.cenas} cenas · ${C.beats} beats · ${C.frases} frases · ${C.palavras.toLocaleString('pt-BR')} palavras · o leitor confirmou ${h.fidelidade}% dos beats · ${V.distintas} frases diferentes · ${V.recusadasPorSentido} combinações recusadas por não fazer sentido · ${V.forma} com problema de forma</p><details><summary>Plano (o que o motor registrou)</summary>${arv}</details><div style="font:16px/1.6 Literata,Georgia,serif;margin-top:8px">${corpo}</div><div class="manip"><button class="bt" type="button" id="escEditor">Levar ao editor e ver a Estrutura lida</button></div>`;
+    $('escOut').innerHTML = `<p class="mut" style="margin:8px 0 4px">${C.arcos} arcos · ${C.atos} atos · ${C.sequencias} sequências · ${C.cenas} cenas · ${C.beats} beats · ${C.frases} frases · ${C.palavras.toLocaleString('pt-BR')} palavras · o leitor confirmou ${h.fidelidade}% dos beats · ${V.distintas} frases diferentes · ${V.recusadasPorSentido} combinações recusadas por não fazer sentido · ${V.forma} com problema de forma</p><details><summary>Plano (o que o motor registrou)</summary>${arv}</details><details><summary>Memória da história (o que persistiu entre os arcos)</summary>${h.continuidade.registro.map((m) => `<div class="mut" style="margin:2px 0">Arco ${m.arco + 1} · <b>${esc(m.entidade)}</b> · ${esc(m.componente)}: ${esc(valorTxt(m.antes))} → <b>${esc(valorTxt(m.depois))}</b> (${esc(m.causa)})</div>`).join('')}${h.continuidade.lembrancas.length ? `<p class="mut">Frases de continuidade no texto: ${h.continuidade.lembrancas.map(esc).join(' · ')}</p>` : ''}</details><div style="font:16px/1.6 Literata,Georgia,serif;margin-top:8px">${corpo}</div><div class="manip"><button class="bt" type="button" id="escEditor">Levar ao editor e ver a Estrutura lida</button></div>`;
     $('escEditor').addEventListener('click', () => { st.camAba = 'est'; trocarTexto(h.texto, 'História longa levada ao editor'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
   }, 20);
 }
@@ -1450,7 +1474,7 @@ $('arquivo').addEventListener('change', async (e) => {
 /* ---------- capítulos: conta (db) ou este navegador ---------- */
 const LS = 'mesa-narrador:v1';
 function docAtual() {
-  return { titulo: st.titulo, texto: st.texto, personagens: st.personagens, correcoes: st.correcoes, limiar: st.limiar, aprender: st.aprender, atualizado: Date.now() };
+  return { titulo: st.titulo, texto: st.texto, personagens: st.personagens, correcoes: st.correcoes, limiar: st.limiar, aprender: st.aprender, continuaDe: st.continuaDe || null, mundo: st.r?.continuidade ? M.exportarMundo(st.r.continuidade) : null, atualizado: Date.now() };
 }
 let salvando = null, pendente = false;
 async function salvar() {
@@ -1496,7 +1520,7 @@ function desenharCapitulos() {
   desenharComparacao();
 }
 function abrirCapitulo(c) {
-  Object.assign(st, { id: c.id, titulo: c.titulo || '', texto: c.texto || '', personagens: c.personagens || [], correcoes: { ...(c.correcoes || {}) }, limiar: c.limiar || 0.35, aprender: c.aprender !== false, exemplo: false, sel: null, hist: [], comp: null });
+  Object.assign(st, { id: c.id, titulo: c.titulo || '', texto: c.texto || '', personagens: c.personagens || [], correcoes: { ...(c.correcoes || {}) }, limiar: c.limiar || 0.35, aprender: c.aprender !== false, continuaDe: c.continuaDe || null, exemplo: false, sel: null, hist: [], comp: null });
   carregarNaTela(); mudou(true, false);
 }
 $('capitulos').addEventListener('change', (e) => {
