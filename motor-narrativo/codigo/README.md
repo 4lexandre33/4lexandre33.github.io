@@ -283,3 +283,37 @@ Mesma ficha + mesma semente = mesmo texto.
 **Números** (`tools/continuidade.mjs`): 12 histórias longas, 501 mudanças lidas — 1 dica falsa; textos reais: 0 avisos falsos; dono final de cada objeto igual ao do escritor em 73%. Camadas sem regressão (C1 cego 4: 66%; demais 100/100/96; 8 funções 93%); 118 testes.
 
 **Análise das camadas — o que ainda falta**: C1 sujeito-verbo-objeto por dependência e tempo por oração; C2 gabarito maior; C3 correferência (ele/ela, "o velho" = Kenji) — é o que mais limita a continuidade; C4 estatuto de verdade (crença, mentira, sonho); testemunho (quem estava presente também sabe); bíblia única da obra, editável.
+
+## v1.6 · Obra longa pelo algoritmo (piloto: Gojo reencarnado)
+
+O motor agora escreve capítulos longos sozinho, sem IA na escrita. A IA externa (se usada) só ajuda a preencher o banco do universo; quem escreve é o algoritmo.
+
+- **Correferência** (`correferencia.js`): apelidos declarados (`personagens: ['Gojo|Satoru|o albino']`) e nomes de agente deduzidos do texto ("Sora roubou… a ladra fugiu" → a ladra = Sora) ligam a mesma entidade no mundo ECS. Apelido de várias palavras não vira palavra solta.
+- **Banco do universo** (`universos.js`): lugares com sentidos (som, cheiro, luz, tato), elenco com vozes e apelidos e técnicas com custo de energia. Tudo foi escrito para esta obra, sem copiar a obra original. `validarUniverso()` confere o banco.
+- **Diretor + agentes** (`obra.js`): o plano do piloto tem 10 capítulos. Depois do capítulo 10, o diretor monta arcos de 5 capítulos (treino → investigação → luta → conversa → política). Até 100 capítulos.
+  - Pontos fixos do autor: `fixos: [{capitulo, titulo, cenas, contra}]`. Restrições: `protegidos: ['G']`.
+  - Cada personagem tem energia, ferimentos, saber e relações numéricas (afeto, confiança, medo, respeito, rivalidade).
+  - Ferido numa luta → a próxima cena vira cura. A energia gasta muda a luta (o Infinito cai, a luta vira corpo a corpo).
+- **Escrever como texto (microplanejamento)**:
+  - Referências: nome, pronome, epíteto ou sujeito nulo, este só depois de conectivo.
+  - Agregação de ações sem repetir a mesma ação. Contrações (em o → no, de a → da).
+  - Falas combinatórias: molde do ato × proposição do tema da cena, com alternância sem atribuição.
+  - Pensamentos em várias formas. A mesma frase não volta antes de 12 capítulos, e o mesmo gesto não se repete no capítulo.
+- **Releitura**: cada capítulo é relido pelo próprio leitor (`analisar` com os apelidos da obra) e conferido pelo mundo ECS. O leitor ficou mais rigoroso:
+  - fala não é fato ("— Já matei feiticeiros" não mata ninguém);
+  - objeto indefinido é objeto novo;
+  - lugar pensado não é lugar onde se está;
+  - interjeições no início da fala não viram personagem.
+- **Site**: nova seção "Obra longa", com capítulos, palavras, semente e "Gojo não se fere". Ela permite navegar pelos capítulos, reler e conferir, levar ao editor e baixar a obra em .md.
+- **Ferramenta**: `node tools/piloto.mjs 10 gojo saida/` gera os capítulos e mede palavras, frases distintas, repetição de 4-gramas e avisos de continuidade.
+
+Números medidos (semente `gojo`):
+
+| Medida | Resultado |
+|---|---|
+| 10 capítulos | 50.680 palavras em ~0,2 s; todos com 5.000+ palavras; nenhuma frase repetida no capítulo |
+| Releitura com o leitor | 0 avisos de continuidade (50 capítulos conferidos em 5 sementes, com e sem a biblioteca grande) |
+| 100 capítulos | 505 mil palavras em ~2 s |
+| Repetição de sequências de 4 palavras | ~31% |
+
+A repetição de sequências de 4 palavras ainda é bem maior que em prosa humana. O texto é coerente e consistente, mas ainda soa mecânico. Para soar menos mecânico, o próximo passo é aumentar o banco (mais moldes, falas e ações por universo) e levar o planejamento de diálogo a objetivos por cena.

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      1.5.0
+// @version      1.6.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -30,7 +30,7 @@
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "1.5.0";
+  var VERSAO = "1.6.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -150,6 +150,7 @@
   var DEITICOS = u(/\b(agora|aqui|hoje|amanhã|ontem|neste momento|já não|ainda)\b/i);
   var INTERJEICOES = u(/^(droga|merda|ah|oh|ei|nossa|caramba|maldição|tch|tsc|hm+|hum|uau|céus|deus|claro|ótimo|perfeito|típico|sério)\b/i);
   var STOPWORDS_NOMES = set(`
+  Desistir Aja Tenho Pense Pensa Errar Fica Fico Dessa Desta Chato Chata Olhos Ruga Nossa Precisava Nem Frestas Faixas Dá Tá Obrigado Obrigada Valeu Sombras Ninguém Garoto Fique Pode Fala Lembre Cuidado Mesmo Todo Engraçado Imagina Vai Respira Pensa Escute Escuta Olha Havia Dava Veja Espera Calma Relaxa Atenção Sério Valeu Perdão Jovem Desde Acontece Postura Errar Força Passo Tenta Quanto Precisa Impressionante Alguém Venha Seria Toda Há
   O A Os As Um Uma Uns Umas E Mas Porém Então Quando Enquanto Depois Antes Ele Ela Eles Elas
   Eu Você Nós Não Sim Se Que Quem Onde Como Por Para Com Sem Sobre No Na Nos Nas Do Da Dos
   Das Ao Aos À Às Em Este Esta Esse Essa Aquele Aquela Isso Isto Aquilo Mais Menos Muito
@@ -569,6 +570,64 @@
   var SUBST_GENERO = { garoto: "m", menino: "m", rapaz: "m", homem: "m", velho: "m", jovem: null, garota: "f", menina: "f", moça: "f", mulher: "f", velha: "f", irmão: "m", irmã: "f", pai: "m", mãe: "f", filho: "m", filha: "f" };
   var LIGA = /* @__PURE__ */ new Set(["estava", "ficou", "parecia", "era", "continuava", "permanecia", "seguia", "andava", "sentia-se", "mostrava-se"]);
   var NAO_NOMES = /* @__PURE__ */ new Set([
+    "Garoto",
+    "Fique",
+    "Pode",
+    "Fala",
+    "Lembre",
+    "Lembre-se",
+    "Cuidado",
+    "Mesmo",
+    "Todo",
+    "Engraçado",
+    "Imagina",
+    "Vai",
+    "Respira",
+    "Pensa",
+    "Escute",
+    "Atenção",
+    "Muito",
+    "Tá",
+    "Hum",
+    "Sério",
+    "Valeu",
+    "Obrigado",
+    "Perdão",
+    "Jovem",
+    "Desde",
+    "Ninguém",
+    "Acontece",
+    "Eu",
+    "Retire-se",
+    "Postura",
+    "Errar",
+    "Força",
+    "Nada",
+    "Passo",
+    "Relaxa",
+    "Tenta",
+    "Isso",
+    "Quanto",
+    "Quem",
+    "Por",
+    "Precisa",
+    "Impressionante",
+    "Alguém",
+    "Venha",
+    "Seria",
+    "Toda",
+    "Há",
+    "Os",
+    "Não",
+    "Escuta",
+    "Olha",
+    "Havia",
+    "Dava",
+    "Veja",
+    "Espera",
+    "Calma",
+    "Relaxa",
+    "Ouvia-se",
     "Ontem",
     "Hoje",
     "Amanhã",
@@ -638,7 +697,7 @@
       r.pessoa += 10;
       for (const f of formas2) {
         ligar(f, formas2[0]);
-        for (const p of f.split(/\s+/)) if (p.length > 2) ligar(p, formas2[0]);
+        for (const p of f.split(/\s+/)) if (p.length > 2 && /^\p{Lu}/u.test(p)) ligar(p, formas2[0]);
       }
     }
     const canon = (w) => apelido.get(w.toLowerCase()) || null;
@@ -684,6 +743,7 @@
         } else ligar(w, nome);
         r.mencoes++;
         r.primeira = Math.min(r.primeira, iFrase);
+        if (!(i === 0 || /[—–]$/.test(ws[i - 1] || "") || /[.!?…]$/.test(ws[i - 1] || ""))) r.meio = (r.meio || 0) + 1;
         const ant = (ws[i - 1] || "").toLowerCase().replace(/\.$/, "");
         const ant2 = (ws[i - 2] || "").toLowerCase();
         const prox = (ws[j] || "").toLowerCase();
@@ -747,8 +807,11 @@
         if (/^[A-ZÀ-Ý]/.test(seg.texto) && canon((seg.texto.match(/^[A-Za-zÀ-ÿ]+/) || [""])[0])) break;
       }
     });
+    const minusculas = /* @__PURE__ */ new Set();
+    for (const f of frases) for (const w of String(f.texto || "").match(/(?<![\p{L}])\p{Ll}[\p{L}-]*/gu) || []) minusculas.add(w);
     const lista5 = [];
     for (const r of C.values()) {
+      if (!r.dado && !r.meio && !r.nome.includes(" ") && minusculas.has(r.nome.toLowerCase())) continue;
       const ult = r.nome.split(" ").pop().toLowerCase();
       if (/a$/.test(ult)) r.g.f += 0.6;
       else if (/o$/.test(ult)) r.g.m += 0.6;
@@ -5655,7 +5718,7 @@ N11.extincao 0.5: sumir desaparecer
   var OBJ_CENARIO = /* @__PURE__ */ new Map();
   for (const o of ["O.E7", "O.E6", "O.E5", "O.E4", "O.E3", "O.E2"]) for (const w of CENARIO[o].split(" ")) if (!OBJ_CENARIO.has(w)) OBJ_CENARIO.set(w, o);
   var PRIOR_SENT = ["noun.person", "noun.animal", "noun.group", "noun.location", "noun.artifact", "noun.object", "noun.substance", "noun.food", "noun.plant", "noun.body"];
-  var NAO_NOME = new Set("Que Quantos Quantas Qual Quem Desde Até Talvez Confesso Fala Vai Vou Bora Mano Foi Era Sem Rápido Devagar Obrigado Sim Não Ah Oh Ei Hm Droga Tchau Ele Ela Eles Elas Mas E Então Depois Quando Se Não Já Ainda Talvez Nunca Sempre Aquele Aquela Isso Aquilo Este Esta Esse Essa Por Para Com Sem Em No Na Nos Nas Um Uma O A Os As De Do Da Ao À Eu Tu Você Nós Vós Vocês Meu Minha Seu Sua Naquela Naquele Nesse Nessa Neste Nesta Enquanto Como Onde Porque Pois Logo Assim Ninguém Alguém Tudo Nada Cada Todo Toda Todos Todas Agora Hoje Ontem Amanhã Sim Lá Aqui Ali Mais Muito Pouco".split(" "));
+  var NAO_NOME = new Set("Garoto Fique Pode Fala Lembre Cuidado Mesmo Todo Engraçado Imagina Vai Respira Pensa Escute Atenção Muito Tá Hum Sério Valeu Obrigado Perdão Jovem Desde Ninguém Acontece Eu Postura Errar Força Nada Passo Relaxa Tenta Isso Quanto Quem Por Precisa Impressionante Alguém Venha Seria Toda Há Os Não Escuta Olha Havia Dava Veja Espera Calma Relaxa Que Quantos Quantas Qual Quem Desde Até Talvez Confesso Fala Vai Vou Bora Mano Foi Era Sem Rápido Devagar Obrigado Sim Não Ah Oh Ei Hm Droga Tchau Ele Ela Eles Elas Mas E Então Depois Quando Se Não Já Ainda Talvez Nunca Sempre Aquele Aquela Isso Aquilo Este Esta Esse Essa Por Para Com Sem Em No Na Nos Nas Um Uma O A Os As De Do Da Ao À Eu Tu Você Nós Vós Vocês Meu Minha Seu Sua Naquela Naquele Nesse Nessa Neste Nesta Enquanto Como Onde Porque Pois Logo Assim Ninguém Alguém Tudo Nada Cada Todo Toda Todos Todas Agora Hoje Ontem Amanhã Sim Lá Aqui Ali Mais Muito Pouco".split(" "));
   var RELACIONAIS = new Set("frente lado meio fundo cima baixo volta redor centro beira perto longe direita esquerda costas vez tempo jeito modo forma maneira parte resto".split(" "));
   var NOMES_NO_MEIO = /* @__PURE__ */ new Set();
   var dentroDeItalico = (t, pos) => {
@@ -6934,7 +6997,7 @@ N11.extincao 0.5: sumir desaparecer
   var SERES = /* @__PURE__ */ new Set(["personagem", "criatura"]);
   var EMOCOES2 = /\b(medo|raiva|alívio|esperança|culpa|saudade|tristeza|angústia|mágoa|pavor|desespero|ciúme|insegurança|orgulho|ternura|paz|coragem|calma|alegria|vergonha|ódio)\b/i;
   var QUEBRADO = /\b(quebrad|destruíd|partid|despedaçad|estilhaçad|queimad|derretid)[oa]s?\b/i;
-  var NAO_LUGAR = /* @__PURE__ */ new Set(["céu", "lua", "sol", "horizonte", "estrelas", "estrela", "nuvens", "nuvem", "ar", "chão", "mundo"]);
+  var NAO_LUGAR = /* @__PURE__ */ new Set(["céu", "lua", "sol", "horizonte", "estrelas", "estrela", "nuvens", "nuvem", "ar", "chão", "mundo", "costa", "costas", "cabeça", "mão", "mãos", "peito", "ombro", "braço", "bolso", "espelho", "escuridão", "silêncio", "império", "terra", "varanda", "fenda", "fresta", "buraco", "canto", "cantos", "fundo", "lado", "frente", "meio", "alto", "topo", "beira", "borda", "centro", "cima", "ponta", "parede", "teto", "janela", "porta"]);
   var USAR = /^(erguer|empunhar|usar|brandir|segurar|vestir|cravar|atirar|disparar|ler|abrir|tocar|girar|apontar|levantar|manejar|beber|acender)$/;
   var norm = (s) => String(s || "").toLowerCase().replace(/^(o|a|os|as|um|uma)\s+/, "").trim();
   function mundoInicial(anterior) {
@@ -6953,7 +7016,9 @@ N11.extincao 0.5: sumir desaparecer
     const frases = resultado.frases || [];
     const evs = resultado.eventos?.eventos || [];
     const cam = resultado.camadas;
-    const pegar = (nome, categoria = null) => {
+    const apelido = resultado.correferencia?.mapa || {};
+    const pegar = (nome0, categoria = null) => {
+      const nome = apelido[String(nome0 || "").toLowerCase().trim()] || nome0;
       const k = norm(nome);
       if (!k) return null;
       if (!ent.has(k)) ent.set(k, { nome, categoria: categoria || "outro", comp: { identidade: { nome, tipo: categoria || "outro" } } });
@@ -7062,7 +7127,7 @@ N11.extincao 0.5: sumir desaparecer
       const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       const t0 = frases[i]?.texto || "";
       const locativo = lugarValido && new RegExp(`\\b(em|no|na|nos|nas|num|numa)\\s+(?:o |a |os |as )?${esc(norm(ev.lugar))}\\b`, "i").test(t0) && !new RegExp(`\\bque\\b.*\\b${esc(norm(ev.lugar))}\\b`, "i").test(t0);
-      const lugarDito = locativo && ev.tipo !== "mente" && lugaresDa(i).some((l) => norm(l) === norm(ev.lugar)) ? ev.lugar : null;
+      const lugarDito = locativo && ev.tipo !== "mente" && !/\b(pens|lembr|imagin|sonh|esquec|record)\w*/i.test(t0) && lugaresDa(i).some((l) => norm(l) === norm(ev.lugar)) ? ev.lugar : null;
       if (ag && SERES.has(ag.categoria) && lugarDito) {
         const ult = ultimaMudanca(ag, "local");
         if (ag.comp.local && norm(ag.comp.local) !== norm(ev.lugar) && !/^\(fora/.test(ag.comp.local) && ult && !/^está na cena/.test(ult.causa) && cenaDe(ult.frase) === cenaDe(i) && ult.frase < i) {
@@ -7074,6 +7139,7 @@ N11.extincao 0.5: sumir desaparecer
       }
       if (ev.tipo === "vida") {
         const quem = al && SERES.has(al.categoria) ? al : ag;
+        if (/^\s*[—–-]/.test(t0) && quem && !new RegExp(`\\b${esc(norm(quem.nome))}\\b`, "i").test(norm(t0))) continue;
         if (ev.subtipo === "morte") mudar(quem, "vida", "morto", i, causa);
         else if (ev.subtipo === "ferimento") {
           if (quem?.comp.vida !== "morto") mudar(quem, "vida", "ferido", i, causa);
@@ -7084,7 +7150,8 @@ N11.extincao 0.5: sumir desaparecer
         const objs = [ev.objeto, ev.alvoCategoria === "objeto" ? ev.alvo : null, ...objetosDa(i)].filter(Boolean);
         const obj = objs[0] ? pegar(objs[0], "objeto") : null;
         if (!obj) continue;
-        if (obj.comp.estado && QUEBRADO.test(obj.comp.estado) && ev.subtipo !== "criacao") {
+        const indefinido = new RegExp(`\\b(um|uma|uns|umas)\\s+${esc(norm(obj.nome))}`, "i").test(norm(t0));
+        if (obj.comp.estado && QUEBRADO.test(obj.comp.estado) && ev.subtipo !== "criacao" && !indefinido) {
           avisos.push({ tipo: "objeto destruído volta", frase: i, gravidade: "aviso", entidade: obj.nome, mensagem: `${obj.nome} ficou ${obj.comp.estado} antes, mas aqui volta a ser usado sem conserto.` });
         }
         const tirar = (dono) => {
@@ -7113,7 +7180,8 @@ N11.extincao 0.5: sumir desaparecer
           tirar(obj.comp.dono || ag?.nome);
           dar(al);
         } else if (ev.subtipo === "manipulacao" && ag && SERES.has(ag.categoria)) {
-          if (USAR.test(ev.lema || "") && obj.comp.dono && obj.comp.dono !== "(perdido)" && norm(obj.comp.dono) !== norm(ag.nome)) {
+          const definido = new RegExp(`\\b(o|a|os|as|seu|sua|seus|suas|meu|minha|teu|tua|dele|dela|do|da|no|na|pelo|pela)\\s+${esc(norm(obj.nome))}`, "i").test(norm(t0));
+          if (definido && USAR.test(ev.lema || "") && obj.comp.dono && obj.comp.dono !== "(perdido)" && norm(obj.comp.dono) !== norm(ag.nome)) {
             const m = ultimaMudanca(obj, "dono");
             avisos.push({ tipo: "usa o que não tem", frase: i, gravidade: "aviso", entidade: ag.nome, mensagem: `${ag.nome} ${ev.verbo} ${obj.nome}, que está com ${obj.comp.dono}${m ? ` desde a frase ${m.frase + 1}` : ""}.` });
           } else if (!obj.comp.dono && USAR.test(ev.lema || "")) dar(ag);
@@ -7133,7 +7201,10 @@ N11.extincao 0.5: sumir desaparecer
           mudar(x, "relacoes", r, i, causa);
         };
         const atual = ag.comp.relacoes?.[al.nome];
-        if (ev.tipo === "conflito" && ["ataque", "combate"].includes(ev.subtipo)) {
+        const temFala = /^\s*[—–-]/.test(t0) || /[—–]\s*\p{Ll}+(?:\s+\p{Ll}+)?\s+\p{Lu}/u.test(t0);
+        const semEtiqueta = t0.replace(/[—–]\s*\p{Ll}+(?:\s+\p{Ll}+){0,2}\s+\p{Lu}[\p{L}]*\.?\s*$/u, "");
+        const ditoNaFala = temFala && ![ag.nome, al.nome].some((n) => new RegExp(`\\b${esc(norm(n))}\\b`, "i").test(norm(semEtiqueta)));
+        if (ev.tipo === "conflito" && ["ataque", "combate"].includes(ev.subtipo) && !ditoNaFala) {
           if (atual === "aliado") {
             const m = ultimaMudanca(ag, "relacoes");
             avisos.push({ tipo: "virada de relação sem motivo", frase: i, gravidade: "dica", entidade: ag.nome, mensagem: `${ag.nome} e ${al.nome} eram próximos${m ? ` (frase ${m.frase + 1})` : ""}; o ataque pede um motivo (traição, engano, controle).` });
@@ -7159,6 +7230,55 @@ N11.extincao 0.5: sumir desaparecer
     const porComponente = {};
     for (const m of mudancas) porComponente[m.componente] = (porComponente[m.componente] || 0) + 1;
     return { entidades, mudancas, avisos, resumo: { entidades: entidades.length, mudancas: mudancas.length, avisos: avisos.length, porComponente, herdadas: entidades.filter((e) => e.herdado).length } };
+  }
+
+  // engine/src/correferencia.js
+  var AGENTE_DE = [
+    [/^(ladr[aã]o|ladra|gatun[oa])$/, /\b(roub|furt|levou|arrancou)/],
+    [/^(assassin[oa]|matador[a]?)$/, /\b(mat(ou|aram)|assassin)/],
+    [/^(traidor[a]?)$/, /\b(tra[ií](u|ram|ra)|enganou|mentiu)/],
+    [/^(fugitiv[oa])$/, /\b(fug(iu|iram)|escap(ou|aram))/],
+    [/^(vencedor[a]?)$/, /\b(venc(eu|eram)|derrot(ou|aram))/],
+    [/^(invasor[a]?)$/, /\b(invad(iu|iram))/]
+  ];
+  var norm2 = (s) => String(s || "").toLowerCase().trim();
+  function resolverCorreferencia(resultado, apelidosExtras = []) {
+    const mapa = /* @__PURE__ */ new Map();
+    const elenco = resultado.elenco || [];
+    for (const p of elenco) for (const a of p.apelidos || []) if (a && a !== p.nome) mapa.set(norm2(a), p.nome);
+    for (const s of apelidosExtras) {
+      const [nome, ...outros] = String(s).split("|");
+      for (const o of outros) mapa.set(norm2(o), nome.trim());
+    }
+    const genero = new Map(elenco.map((p) => [p.nome, p.genero]));
+    const ligacoes = [];
+    const atos = [];
+    const evs = resultado.eventos?.eventos || [];
+    (resultado.frases || []).forEach((f, i) => {
+      if (f.tipo === "quebra" || f.tipo === "titulo") return;
+      const t = f.texto;
+      for (const [forma, nome] of mapa) {
+        const re = new RegExp(`(^|[^\\p{L}])(${forma.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})(?![\\p{L}])`, "iu");
+        const m = t.match(re);
+        if (m && !/^\p{Lu}/u.test(forma)) ligacoes.push({ frase: i, texto: m[2], refere: nome, motivo: "apelido declarado" });
+      }
+      for (const m of t.matchAll(/(?:^|[^\p{L}])([oOaA])\s+(\p{Ll}+)/gu)) {
+        const nomeAg = m[2];
+        m[1] = m[1].toLowerCase();
+        const regra = AGENTE_DE.find(([re]) => re.test(nomeAg));
+        if (!regra || mapa.has(norm2(`${m[1]} ${nomeAg}`))) continue;
+        const g = m[1] === "a" ? "f" : "m";
+        const ato = [...atos].reverse().find((x) => regra[1].test(x.texto) && (genero.get(x.nome) || g) === g);
+        if (ato) {
+          mapa.set(norm2(`${m[1]} ${nomeAg}`), ato.nome);
+          mapa.set(norm2(nomeAg), ato.nome);
+          ligacoes.push({ frase: i, texto: `${m[1]} ${nomeAg}`, refere: ato.nome, motivo: `fez o ato na frase ${ato.frase + 1}` });
+        }
+      }
+      for (const e of evs.filter((x) => x.frase === i && x.agente)) atos.push({ frase: i, nome: mapa.get(norm2(e.agente)) || e.agente, texto: t.toLowerCase() });
+    });
+    const unicas = ligacoes.filter((l, k) => !ligacoes.some((o, j) => j !== k && o.frase === l.frase && o.texto.length > l.texto.length && o.texto.toLowerCase().includes(l.texto.toLowerCase())));
+    return { mapa: Object.fromEntries(mapa), ligacoes: unicas };
   }
 
   // engine/src/index.js
@@ -7335,6 +7455,7 @@ N11.extincao 0.5: sumir desaparecer
     } else resultado.eventos = null;
     if (opcoes.camadas !== false) resultado.camadas = calcularCamadas(resultado);
     if (resultado.camadas && opcoes.estrutura !== false) resultado.estrutura = detectarEstrutura(resultado);
+    if (resultado.eventos) resultado.correferencia = resolverCorreferencia(resultado, opcoes.personagens || []);
     if (resultado.camadas && resultado.eventos && opcoes.continuidade !== false) resultado.continuidade = construirMundo(resultado, opcoes.mundoAnterior || null);
     if (opcoes.sugestoes !== false) resultado.sugestoes = sugerir(resultado);
     return resultado;

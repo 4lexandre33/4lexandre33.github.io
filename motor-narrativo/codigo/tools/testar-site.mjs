@@ -211,6 +211,18 @@ await p5.evaluate(() => document.getElementById('camAbas').scrollIntoView());
 await p5.screenshot({ path: '/tmp/v14.png' });
 await p5.evaluate(() => document.getElementById('escCat').click());
 console.log('catálogo:', await p5.evaluate(() => document.getElementById('escCatOut').textContent.slice(0, 200)));
+// p9 · obra longa (v1.6)
+await p5.evaluate(() => { document.getElementById('obCap').value = '10'; document.getElementById('obGo').click(); });
+await new Promise((r) => setTimeout(r, 6000));
+console.log('obra:', await p5.evaluate(() => document.getElementById('obOut').querySelector('p').textContent));
+await p5.evaluate(() => { document.getElementById('obProx').click(); document.getElementById('obReler').click(); });
+await new Promise((r) => setTimeout(r, 3000));
+console.log('capítulo 2:', await p5.evaluate(() => document.getElementById('obMed').textContent.slice(0, 400)));
+await p5.evaluate(() => document.getElementById('obra').scrollIntoView());
+await p5.screenshot({ path: '/tmp/v16.png' });
+await p5.evaluate(() => document.getElementById('obEditor').click());
+await new Promise((r) => setTimeout(r, 6000));
+console.log('obra no editor:', await p5.evaluate(() => document.getElementById('texto').value.slice(0, 100)));
 srv.close();
 console.log('erros:', erros);
 await b.close();

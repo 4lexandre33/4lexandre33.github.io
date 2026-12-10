@@ -28,7 +28,7 @@ const SERES = new Set(['personagem', 'criatura']);
 const EMOCOES = /\b(medo|raiva|alívio|esperança|culpa|saudade|tristeza|angústia|mágoa|pavor|desespero|ciúme|insegurança|orgulho|ternura|paz|coragem|calma|alegria|vergonha|ódio)\b/i;
 const QUEBRADO = /\b(quebrad|destruíd|partid|despedaçad|estilhaçad|queimad|derretid)[oa]s?\b/i;
 
-const NAO_LUGAR = new Set(['céu', 'lua', 'sol', 'horizonte', 'estrelas', 'estrela', 'nuvens', 'nuvem', 'ar', 'chão', 'mundo']);
+const NAO_LUGAR = new Set(['céu', 'lua', 'sol', 'horizonte', 'estrelas', 'estrela', 'nuvens', 'nuvem', 'ar', 'chão', 'mundo', 'costa', 'costas', 'cabeça', 'mão', 'mãos', 'peito', 'ombro', 'braço', 'bolso', 'espelho', 'escuridão', 'silêncio', 'império', 'terra', 'varanda', 'fenda', 'fresta', 'buraco', 'canto', 'cantos', 'fundo', 'lado', 'frente', 'meio', 'alto', 'topo', 'beira', 'borda', 'centro', 'cima', 'ponta', 'parede', 'teto', 'janela', 'porta']);
 /** Verbos de usar um objeto (só eles contam para "usa o que não tem"; procurar ou falar dele não conta). */
 const USAR = /^(erguer|empunhar|usar|brandir|segurar|vestir|cravar|atirar|disparar|ler|abrir|tocar|girar|apontar|levantar|manejar|beber|acender)$/;
 const norm = (s) => String(s || '').toLowerCase().replace(/^(o|a|os|as|um|uma)\s+/, '').trim();
@@ -56,7 +56,9 @@ export function construirMundo(resultado, anterior = null) {
   const evs = resultado.eventos?.eventos || [];
   const cam = resultado.camadas;
 
-  const pegar = (nome, categoria = null) => {
+  const apelido = resultado.correferencia?.mapa || {};
+  const pegar = (nome0, categoria = null) => {
+    const nome = apelido[String(nome0 || '').toLowerCase().trim()] || nome0; // "a ladra" → Sora
     const k = norm(nome);
     if (!k) return null;
     if (!ent.has(k)) ent.set(k, { nome, categoria: categoria || 'outro', comp: { identidade: { nome, tipo: categoria || 'outro' } } });
@@ -165,7 +167,7 @@ export function construirMundo(resultado, anterior = null) {
     const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const t0 = frases[i]?.texto || '';
     const locativo = lugarValido && new RegExp(`\\b(em|no|na|nos|nas|num|numa)\\s+(?:o |a |os |as )?${esc(norm(ev.lugar))}\\b`, 'i').test(t0) && !new RegExp(`\\bque\\b.*\\b${esc(norm(ev.lugar))}\\b`, 'i').test(t0);
-    const lugarDito = locativo && ev.tipo !== 'mente' && lugaresDa(i).some((l) => norm(l) === norm(ev.lugar)) ? ev.lugar : null;
+    const lugarDito = locativo && ev.tipo !== 'mente' && !/\b(pens|lembr|imagin|sonh|esquec|record)\w*/i.test(t0) && lugaresDa(i).some((l) => norm(l) === norm(ev.lugar)) ? ev.lugar : null;
     if (ag && SERES.has(ag.categoria) && lugarDito) {
       const ult = ultimaMudanca(ag, 'local');
       if (ag.comp.local && norm(ag.comp.local) !== norm(ev.lugar) && !/^\(fora/.test(ag.comp.local) && ult && !/^está na cena/.test(ult.causa) && cenaDe(ult.frase) === cenaDe(i) && ult.frase < i) {
@@ -178,6 +180,8 @@ export function construirMundo(resultado, anterior = null) {
 
     if (ev.tipo === 'vida') {
       const quem = al && SERES.has(al.categoria) ? al : ag;
+      // fala é afirmação de personagem, não fato narrado: "— Já matei feiticeiros" não mata ninguém da cena
+      if (/^\s*[—–-]/.test(t0) && quem && !new RegExp(`\\b${esc(norm(quem.nome))}\\b`, 'i').test(norm(t0))) continue;
       if (ev.subtipo === 'morte') mudar(quem, 'vida', 'morto', i, causa);
       else if (ev.subtipo === 'ferimento') { if (quem?.comp.vida !== 'morto') mudar(quem, 'vida', 'ferido', i, causa); }
       else if (ev.subtipo === 'cura') mudar(quem, 'vida', 'vivo', i, causa);
@@ -188,7 +192,8 @@ export function construirMundo(resultado, anterior = null) {
       const objs = [ev.objeto, ev.alvoCategoria === 'objeto' ? ev.alvo : null, ...objetosDa(i)].filter(Boolean);
       const obj = objs[0] ? pegar(objs[0], 'objeto') : null;
       if (!obj) continue;
-      if (obj.comp.estado && QUEBRADO.test(obj.comp.estado) && ev.subtipo !== 'criacao') {
+      const indefinido = new RegExp(`\\b(um|uma|uns|umas)\\s+${esc(norm(obj.nome))}`, 'i').test(norm(t0));
+      if (obj.comp.estado && QUEBRADO.test(obj.comp.estado) && ev.subtipo !== 'criacao' && !indefinido) {
         avisos.push({ tipo: 'objeto destruído volta', frase: i, gravidade: 'aviso', entidade: obj.nome, mensagem: `${obj.nome} ficou ${obj.comp.estado} antes, mas aqui volta a ser usado sem conserto.` });
       }
       const tirar = (dono) => { if (!dono) return; const d = pegar(dono); mudar(d, 'posse', (d.comp.posse || []).filter((x) => norm(x) !== norm(obj.nome)), i, causa); };
@@ -200,7 +205,9 @@ export function construirMundo(resultado, anterior = null) {
       } else if (ev.subtipo === 'ganho' && ag) { if (obj.comp.dono && norm(obj.comp.dono) !== norm(ag.nome) && obj.comp.dono !== '(perdido)') tirar(obj.comp.dono); dar(ag); }
       else if (ev.subtipo === 'troca' && al && SERES.has(al.categoria)) { tirar(obj.comp.dono || ag?.nome); dar(al); }
       else if (ev.subtipo === 'manipulacao' && ag && SERES.has(ag.categoria)) {
-        if (USAR.test(ev.lema || '') && obj.comp.dono && obj.comp.dono !== '(perdido)' && norm(obj.comp.dono) !== norm(ag.nome)) {
+        // "abriu um pacote de doces": objeto novo/indefinido, não o mesmo de antes
+        const definido = new RegExp(`\\b(o|a|os|as|seu|sua|seus|suas|meu|minha|teu|tua|dele|dela|do|da|no|na|pelo|pela)\\s+${esc(norm(obj.nome))}`, 'i').test(norm(t0));
+        if (definido && USAR.test(ev.lema || '') && obj.comp.dono && obj.comp.dono !== '(perdido)' && norm(obj.comp.dono) !== norm(ag.nome)) {
           const m = ultimaMudanca(obj, 'dono');
           avisos.push({ tipo: 'usa o que não tem', frase: i, gravidade: 'aviso', entidade: ag.nome, mensagem: `${ag.nome} ${ev.verbo} ${obj.nome}, que está com ${obj.comp.dono}${m ? ` desde a frase ${m.frase + 1}` : ''}.` });
         } else if (!obj.comp.dono && USAR.test(ev.lema || '')) dar(ag);
@@ -218,7 +225,11 @@ export function construirMundo(resultado, anterior = null) {
     if (ag && al && SERES.has(ag.categoria) && SERES.has(al.categoria)) {
       const rel = (x, y, tipo) => { const r = { ...(x.comp.relacoes || {}) }; r[y.nome] = tipo; mudar(x, 'relacoes', r, i, causa); };
       const atual = ag.comp.relacoes?.[al.nome];
-      if (ev.tipo === 'conflito' && ['ataque', 'combate'].includes(ev.subtipo)) {
+      // dentro de fala, ataque sem o alvo nomeado é dito, não feito ("Eu luto melhor com açúcar")
+      const temFala = /^\s*[—–-]/.test(t0) || /[—–]\s*\p{Ll}+(?:\s+\p{Ll}+)?\s+\p{Lu}/u.test(t0);
+      const semEtiqueta = t0.replace(/[—–]\s*\p{Ll}+(?:\s+\p{Ll}+){0,2}\s+\p{Lu}[\p{L}]*\.?\s*$/u, '');
+      const ditoNaFala = temFala && ![ag.nome, al.nome].some((n) => new RegExp(`\\b${esc(norm(n))}\\b`, 'i').test(norm(semEtiqueta)));
+      if (ev.tipo === 'conflito' && ['ataque', 'combate'].includes(ev.subtipo) && !ditoNaFala) {
         if (atual === 'aliado') {
           const m = ultimaMudanca(ag, 'relacoes');
           avisos.push({ tipo: 'virada de relação sem motivo', frase: i, gravidade: 'dica', entidade: ag.nome, mensagem: `${ag.nome} e ${al.nome} eram próximos${m ? ` (frase ${m.frase + 1})` : ''}; o ataque pede um motivo (traição, engano, controle).` });

@@ -312,6 +312,19 @@ button.chip[aria-pressed=true]{background:var(--acc);color:var(--bg)}
       <div class="manip"><input id="escNum" aria-label="Número da frase" value="734002119" style="width:180px"><button class="bt" type="button" id="escVer">Ver a frase nº</button></div>
       <p id="escFrase" style="margin:6px 0 0"></p>
     </section>
+    <section id="obra">
+      <h2>Obra longa <small>capítulos pelo algoritmo</small></h2>
+      <p class="mut">Escreve capítulos de milhares de palavras a partir do banco do universo, sem IA: o diretor planeja cada capítulo, os personagens agem com energia, ferimentos, saber e relações, e o texto é montado frase a frase sem repetir. Depois, o próprio leitor relê cada capítulo e confere a continuidade.</p>
+      <div class="manip">
+        <label>Universo <select id="obUni"><option value="jujutsu">Jujutsu (piloto)</option></select></label>
+        <label title="Os 10 primeiros seguem o plano do piloto; depois, o diretor monta arcos de 5 capítulos">Capítulos <input id="obCap" type="number" min="1" max="100" value="10" style="width:60px"></label>
+        <label>Palavras por capítulo <input id="obPal" type="number" min="1000" max="12000" step="500" value="5000" style="width:80px"></label>
+        <label>Semente <input id="obSem" value="gojo" style="width:80px"></label>
+        <label title="Restrição do autor: o protagonista não sai ferido das lutas"><input id="obProt" type="checkbox"> Gojo não se fere</label>
+        <button class="bt" type="button" id="obGo">Escrever a obra</button>
+      </div>
+      <div id="obOut"></div>
+    </section>
     <section>
       <h2>Biblioteca de palavras</h2>
       <p class="mut" id="lexEstado">Carregando a biblioteca grande…</p>
@@ -1223,6 +1236,51 @@ function escreverLongaHist(ficha) {
     $('escEditor').addEventListener('click', () => { st.camAba = 'est'; trocarTexto(h.texto, 'História longa levada ao editor'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
   }, 20);
 }
+/* ---------- obra longa (v1.6) ---------- */
+let ultimaObra = null;
+function escreverObraTela() {
+  $('obOut').innerHTML = '<p class="mut">Planejando e escrevendo os capítulos…</p>';
+  setTimeout(() => {
+    const t0 = performance.now();
+    const o = M.escreverObra({ universo: $('obUni').value, capitulos: Number($('obCap').value) || 10, palavras: Number($('obPal').value) || 5000, semente: $('obSem').value, protegidos: $('obProt').checked ? ['G'] : [] });
+    const ms = Math.round(performance.now() - t0);
+    ultimaObra = o;
+    const opts = o.capitulos.map((c, i) => `<option value="${i}">${esc(c.titulo)} · ${c.palavras.toLocaleString('pt-BR')} palavras</option>`).join('');
+    const reg = o.registro.map((m) => `<div class="mut" style="margin:2px 0">Cap. ${m.capitulo} · <b>${esc(m.entidade)}</b> · ${esc(m.componente)}: ${esc(valorTxt(m.antes))} → <b>${esc(valorTxt(m.depois))}</b> (${esc(m.causa)})</div>`).join('');
+    $('obOut').innerHTML = `<p class="mut" style="margin:8px 0 4px">${o.capitulos.length} capítulos · <b>${o.palavras.toLocaleString('pt-BR')} palavras</b> · escritos em ${ms} ms · ${o.registro.length} mudanças no mundo da obra</p>
+      <div class="manip"><button class="bt" type="button" id="obAnt" aria-label="Capítulo anterior">‹</button><select id="obSel" aria-label="Capítulo" style="flex:1;min-width:0">${opts}</select><button class="bt" type="button" id="obProx" aria-label="Próximo capítulo">›</button></div>
+      <div class="manip"><button class="bt" type="button" id="obReler">Reler e conferir este capítulo</button><button class="bt" type="button" id="obEditor">Levar ao editor</button><button class="bt" type="button" id="obMd">Baixar a obra (.md)</button></div>
+      <p class="mut" id="obMed"></p>
+      <details><summary>Memória da obra (o que mudou e por quê)</summary>${reg}</details>
+      <div id="obTexto" style="font:16px/1.6 Literata,Georgia,serif;margin-top:8px;max-height:520px;overflow:auto"></div>`;
+    const mostrar = () => {
+      const c = o.capitulos[Number($('obSel').value)];
+      $('obTexto').innerHTML = c.texto.split('\n').filter((l) => l !== '').map((l, i) => i === 0 ? `<h3 style="margin:0 0 8px">${esc(l)}</h3>` : l === '◇◇◇' ? '<p class="mut" style="text-align:center">◇◇◇</p>' : `<p style="margin:0 0 10px">${esc(l)}</p>`).join('');
+      const m = M.medirCapitulo(c);
+      $('obMed').textContent = `${m.palavras.toLocaleString('pt-BR')} palavras · ${m.frases} frases (${m.distintas} diferentes) · repetição de sequências de 4 palavras: ${m.repeticao4gramas}% · cenas: ${c.plano.join(', ')}`;
+      $('obTexto').scrollTop = 0;
+    };
+    $('obSel').addEventListener('change', mostrar);
+    $('obAnt').addEventListener('click', () => { const s0 = $('obSel'); if (s0.selectedIndex > 0) { s0.selectedIndex--; mostrar(); } });
+    $('obProx').addEventListener('click', () => { const s0 = $('obSel'); if (s0.selectedIndex < s0.options.length - 1) { s0.selectedIndex++; mostrar(); } });
+    $('obReler').addEventListener('click', () => {
+      const c = o.capitulos[Number($('obSel').value)];
+      const r = M.analisar(c.texto, { personagens: o.personagens, sugestoes: false });
+      const av = r.continuidade?.avisos || [];
+      $('obMed').textContent += ` · releitura: ${av.length ? av.length + ' aviso(s) de continuidade: ' + av.slice(0, 3).map((a) => a.mensagem).join(' | ') : 'nenhum aviso de continuidade'} · elenco lido: ${r.elenco.filter((e) => e.tipo === 'personagem' && e.mencoes > 0).map((e) => e.nome).join(', ')}`;
+    });
+    $('obEditor').addEventListener('click', () => { const c = o.capitulos[Number($('obSel').value)]; st.personagens = [...o.personagens]; $('pers').value = o.personagens.join('\n'); trocarTexto(c.texto, `${c.titulo} levado ao editor`); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    $('obMd').addEventListener('click', () => {
+      const md = o.capitulos.map((c) => c.texto.replace(/^(Capítulo[^\n]*)/, '## $1')).join('\n\n');
+      const a0 = document.createElement('a');
+      a0.href = URL.createObjectURL(new Blob([`# ${o.universo}\n\n${md}\n`], { type: 'text/markdown' }));
+      a0.download = `obra-${$('obSem').value || 'semente'}.md`;
+      document.body.appendChild(a0); a0.click(); a0.remove();
+    });
+    mostrar();
+  }, 20);
+}
+$('obGo').addEventListener('click', escreverObraTela);
 $('escGo').addEventListener('click', escreverHist);
 $('escOutra').addEventListener('click', () => { $('escSem').value = String((Number($('escSem').value) || 0) + 1); escreverHist(); });
 {

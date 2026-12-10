@@ -25,7 +25,7 @@ const PREP_LUGAR = new Set(['em', 'no', 'na', 'nos', 'nas', 'para', 'pra', 'até
 const NOME_LUGAR = new Set(['cidade', 'vila', 'aldeia', 'escola', 'academia', 'colégio', 'rua', 'avenida', 'reino', 'império', 'país', 'distrito', 'templo', 'monte', 'rio', 'lago', 'ilha', 'clã', 'time', 'equipe', 'grupo', 'guilda', 'ordem', 'bairro', 'estação', 'hospital', 'castelo', 'floresta', 'universidade', 'empresa', 'loja', 'mar', 'oceano', 'continente', 'planeta', 'mundo', 'região', 'província', 'capital']);
 const SUBST_GENERO = { garoto: 'm', menino: 'm', rapaz: 'm', homem: 'm', velho: 'm', jovem: null, garota: 'f', menina: 'f', moça: 'f', mulher: 'f', velha: 'f', irmão: 'm', irmã: 'f', pai: 'm', mãe: 'f', filho: 'm', filha: 'f' };
 const LIGA = new Set(['estava', 'ficou', 'parecia', 'era', 'continuava', 'permanecia', 'seguia', 'andava', 'sentia-se', 'mostrava-se']);
-const NAO_NOMES = new Set(['Ontem', 'Hoje', 'Amanhã', 'Lá', 'Aqui', 'Ali', 'Agora', 'Então', 'Depois', 'Antes', 'Nunca', 'Sempre', 'Talvez', 'Ninguém', 'Alguém', 'Todos', 'Tudo', 'Nada', 'Cada', 'Sim', 'Não', 'Caro', 'Cara', 'Querido', 'Querida', 'Finalmente', 'Rápido', 'Teimoso', 'Mais', 'Menos', 'Por', 'Pra', 'Mal', 'Será', 'Certo', 'Errado', 'Ótimo', 'Claro',
+const NAO_NOMES = new Set(['Garoto', 'Fique', 'Pode', 'Fala', 'Lembre', 'Lembre-se', 'Cuidado', 'Mesmo', 'Todo', 'Engraçado', 'Imagina', 'Vai', 'Respira', 'Pensa', 'Escute', 'Atenção', 'Muito', 'Tá', 'Hum', 'Sério', 'Valeu', 'Obrigado', 'Perdão', 'Jovem', 'Desde', 'Ninguém', 'Acontece', 'Eu', 'Retire-se', 'Postura', 'Errar', 'Força', 'Nada', 'Passo', 'Relaxa', 'Tenta', 'Isso', 'Quanto', 'Quem', 'Por', 'Precisa', 'Impressionante', 'Alguém', 'Venha', 'Seria', 'Toda', 'Há', 'Os', 'Não', 'Escuta', 'Olha', 'Havia', 'Dava', 'Veja', 'Espera', 'Calma', 'Relaxa', 'Ouvia-se', 'Ontem', 'Hoje', 'Amanhã', 'Lá', 'Aqui', 'Ali', 'Agora', 'Então', 'Depois', 'Antes', 'Nunca', 'Sempre', 'Talvez', 'Ninguém', 'Alguém', 'Todos', 'Tudo', 'Nada', 'Cada', 'Sim', 'Não', 'Caro', 'Cara', 'Querido', 'Querida', 'Finalmente', 'Rápido', 'Teimoso', 'Mais', 'Menos', 'Por', 'Pra', 'Mal', 'Será', 'Certo', 'Errado', 'Ótimo', 'Claro',
   // v1.4: palavras de função que abrem frase ('Pouco depois', 'De madrugada', 'Algumas horas depois') não são nomes
   ...'Pouco Muito Algumas Alguns Algum Alguma Horas Dias Meses Anos Semanas Dois Duas Três Quatro Cinco De Do Da Dos Das Naquela Naquele Naquelas Ao Aos À Às Sem Com Para Em No Na Nos Nas Quando Ainda Uma Um Uns Umas Desde Até Enquanto Durante Após Logo Como Assim Mesmo Foi Era Entre Sobre Contra Dentro Fora Perto Longe Atrás Diante Pela Pelo Num Numa Esse Essa Este Esta Aquele Aquela Isso Aquilo Ninguém Nenhum Nenhuma Quase Somente Apenas Só Também Por Aos Deste Desta Daquele Daquela Muitos Muitas Poucos Poucas Outro Outra Outros Outras Vários Várias Nuvens Anos'.split(' ')]);
 
@@ -62,7 +62,8 @@ export function identificarPersonagens(frases, conhecidos = []) {
     r.pessoa += 10;
     for (const f of formas) {
       ligar(f, formas[0]);
-      for (const p of f.split(/\s+/)) if (p.length > 2) ligar(p, formas[0]);
+      // só partes com maiúscula ("Gojo Satoru" → Gojo, Satoru); "o assassino sem energia" não vira "sem"
+      for (const p of f.split(/\s+/)) if (p.length > 2 && /^\p{Lu}/u.test(p)) ligar(p, formas[0]);
     }
   }
 
@@ -108,6 +109,7 @@ export function identificarPersonagens(frases, conhecidos = []) {
       else ligar(w, nome);
       r.mencoes++;
       r.primeira = Math.min(r.primeira, iFrase);
+      if (!(i === 0 || /[—–]$/.test(ws[i - 1] || '') || /[.!?…]$/.test(ws[i - 1] || ''))) r.meio = (r.meio || 0) + 1;
 
       const ant = (ws[i - 1] || '').toLowerCase().replace(/\.$/, '');
       const ant2 = (ws[i - 2] || '').toLowerCase();
@@ -146,8 +148,12 @@ export function identificarPersonagens(frases, conhecidos = []) {
   });
 
   // passo 2: decide quem é personagem
+  // palavra que só aparece maiúscula no começo de frase/fala e também aparece minúscula no texto é palavra comum ("Pronto", "Fica")
+  const minusculas = new Set();
+  for (const f of frases) for (const w of String(f.texto || '').match(/(?<![\p{L}])\p{Ll}[\p{L}-]*/gu) || []) minusculas.add(w);
   const lista = [];
   for (const r of C.values()) {
+    if (!r.dado && !r.meio && !r.nome.includes(' ') && minusculas.has(r.nome.toLowerCase())) continue;
     // pista fraca pela terminação do nome (Lia, Nobara → f; Teo, Gojo → m)
     const ult = r.nome.split(' ').pop().toLowerCase();
     if (/a$/.test(ult)) r.g.f += 0.6;

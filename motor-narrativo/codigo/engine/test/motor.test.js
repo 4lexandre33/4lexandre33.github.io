@@ -822,3 +822,46 @@ describe('v1.5 · continuidade: mundo de entidades e componentes', async () => {
     expect(M.catalogoDeCombinacoes().linhas.length).toBeGreaterThanOrEqual(179);
   });
 });
+
+describe('v1.6 · correferência e obra longa pelo algoritmo', async () => {
+  const M = await import('../src/index.js');
+  it('liga apelidos declarados e nomes de agente ao personagem', () => {
+    const r = M.analisar('Sora roubou a espada. Depois, a ladra fugiu pela janela. Gojo riu. O albino não ligou.', { sugestoes: false, personagens: ['Gojo|o albino'] });
+    const ref = Object.fromEntries(r.correferencia.ligacoes.map((l) => [l.texto.toLowerCase(), l.refere]));
+    expect(ref['a ladra']).toBe('Sora');
+    expect(ref['o albino']).toBe('Gojo');
+  });
+  it('apelido de várias palavras não vira palavra solta ("o assassino sem energia" ≠ "sem")', () => {
+    const r = M.analisar('Toji chegou. Sem pressa, Gojo esperou.', { sugestoes: false, personagens: ['Toji|o assassino sem energia'] });
+    expect(r.correferencia.ligacoes.some((l) => /^sem$/i.test(l.texto))).toBe(false);
+  });
+  it('fala não é fato: "— Já matei feiticeiros" não mata ninguém da cena', () => {
+    const r = M.analisar('Gojo olhou para Toji. — Já matei feiticeiros mais velhos que você — avisou Toji. Gojo saltou para trás.', { sugestoes: false });
+    expect(r.continuidade.avisos.filter((a) => a.tipo === 'morto que age')).toEqual([]);
+  });
+  it('o universo piloto é válido', () => {
+    expect(M.validarUniverso(M.UNIVERSOS.jujutsu)).toEqual([]);
+  });
+  it('escreve capítulos de 5000+ palavras, sem frase repetida, de forma determinística', () => {
+    const a = M.escreverObra({ capitulos: 3, semente: 't' });
+    const b = M.escreverObra({ capitulos: 3, semente: 't' });
+    expect(a.capitulos.map((c) => c.texto)).toEqual(b.capitulos.map((c) => c.texto));
+    for (const c of a.capitulos) {
+      const m = M.medirCapitulo(c);
+      expect(m.palavras).toBeGreaterThanOrEqual(5000);
+      expect(m.distintas).toBe(m.frases);
+    }
+  });
+  it('a releitura dos capítulos não acha erros de continuidade', () => {
+    const o = M.escreverObra({ capitulos: 10, semente: 'gojo' });
+    for (const c of o.capitulos) expect(M.analisar(c.texto, { sugestoes: false, personagens: o.personagens }).continuidade.avisos).toEqual([]);
+  }, 60000);
+  it('o diretor estende a obra além do piloto e respeita restrições', () => {
+    const o = M.escreverObra({ capitulos: 14, semente: 'd', palavras: 1500, protegidos: ['G'] });
+    expect(o.capitulos.length).toBe(14);
+    expect(new Set(o.capitulos.map((c) => c.titulo.replace(/^Capítulo \d+ — /, ''))).size).toBe(14);
+    expect(o.registro.some((x) => x.entidade === 'Gojo' && x.depois === 'ferido')).toBe(false);
+    const f = M.escreverObra({ capitulos: 2, semente: 'd', palavras: 1500, fixos: [{ capitulo: 2, titulo: 'Fixado pelo autor' }] });
+    expect(f.capitulos[1].titulo).toContain('Fixado pelo autor');
+  });
+});
