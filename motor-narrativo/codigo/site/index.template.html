@@ -227,6 +227,7 @@ button.chip[aria-pressed=true]{background:var(--acc);color:var(--bg)}
 .fundo s s{border-radius:2px}
 .troca{font:14px/1.45 Literata,Georgia,serif;background:var(--panel);border-radius:8px;padding:6px 8px;margin-top:4px;display:block}
 .curva{width:100%;height:120px;display:block;margin-top:8px;background:var(--panel);border-radius:10px;cursor:pointer}
+.estBandas{display:grid;gap:4px;margin:8px 0}.estFaixa{display:grid;grid-template-columns:90px 1fr;align-items:center;gap:8px}.estFaixa>div{position:relative;height:16px;background:var(--panel);border-radius:6px;overflow:hidden}.estFaixa button{position:absolute;top:0;bottom:0;border:0;padding:0;cursor:pointer;border-right:1px solid var(--bg,#fff)}.estFaixa button:hover{outline:2px solid currentColor}.estAto{margin:4px 0 4px 4px}.estSeq{border-left:3px solid var(--line);padding-left:8px;margin:6px 0}
 .cam{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 10px;font-size:14px;margin:6px 0}
 .cam b{font:600 12px "Hanken Grotesk",system-ui,sans-serif;color:var(--mute);padding-top:2px}
 .cam .op{display:inline-flex;align-items:center;gap:6px}
@@ -298,6 +299,9 @@ button.chip[aria-pressed=true]{background:var(--acc);color:var(--bg)}
         <label>Destino <select id="escDest"><option value="sucesso">Sucesso</option><option value="fracasso">Fracasso</option><option value="acordo">Acordo</option><option value="sacrificio">Sacrifício</option><option value="revelacao">Revelação</option><option value="resgate">Resgate</option></select></label>
         <label>Tom <select id="escTom"><option value="aventura">Aventura</option><option value="drama">Drama</option><option value="terror">Terror</option><option value="romance">Romance</option></select></label>
         <label>Cenas <input id="escCen" type="number" min="3" max="12" value="5" style="width:56px"></label>
+        <label title="1 = história curta; 2 ou mais = história longa em arcos, atos, sequências, cenas e beats">Arcos <input id="escArcos" type="number" min="1" max="12" value="1" style="width:56px"></label>
+        <label title="Sequências no Ato II de cada arco">Sequências <input id="escSeq" type="number" min="2" max="8" value="3" style="width:56px"></label>
+        <label><input id="escMarcas" type="checkbox" checked> marcar cenas e arcos</label>
         <label>Semente <input id="escSem" value="1" style="width:80px"></label>
         <button class="bt" type="button" id="escGo">Escrever</button>
         <button class="bt" type="button" id="escOutra">Outra versão</button>
@@ -1014,13 +1018,15 @@ function desenharCamadas() {
   const F0 = cam.c1.fases;
   $('camFases').textContent = [F0.exposicao ? `exposição até a frase ${F0.exposicao[1] + 1}` : '', F0.complicacao ? `complicação ${F0.complicacao[0] + 1}–${F0.complicacao[1] + 1}` : '', F0.climax != null ? `clímax na frase ${F0.climax + 1}` : '', F0.desfecho ? `desfecho a partir da ${F0.desfecho[0] + 1}` : ''].filter(Boolean).join(' · ');
   desenharCurva();
-  const abas = [['c1', 'C1 Dinâmica'], ['cenas', 'Cenas'], ['q', 'Questões'], ['c2', 'C2 Papéis'], ['act', 'Actantes'], ['c3', 'C3 Elementos'], ['c4', 'C4 Situações'], ['c5', 'C5 Discurso'], ['arcos', 'Arcos'], ['coer', `Coerência · ${cam.coerencia.length}`]];
+  const abas = [['c1', 'C1 Dinâmica'], ['est', 'Estrutura'], ['cenas', 'Cenas'], ['q', 'Questões'], ['c2', 'C2 Papéis'], ['act', 'Actantes'], ['c3', 'C3 Elementos'], ['c4', 'C4 Situações'], ['c5', 'C5 Discurso'], ['arcos', 'Arcos'], ['coer', `Coerência · ${cam.coerencia.length}`]];
   $('camAbas').innerHTML = abas.map(([k, n]) => `<button type="button" class="chip" data-aba="${k}" aria-pressed="${st.camAba === k}">${esc(n)}</button>`).join('');
   let h = '';
   const a = st.camAba;
   if (a === 'c1') {
     h = `<div class="chips">${Object.entries(cam.c1.porPrimitiva).filter(([, v]) => v).map(([n, v]) => `<span class="chip"><i style="background:${M.PRIMITIVAS[n].cor};width:10px;height:10px;border-radius:3px"></i>${n} ${M.PRIMITIVAS[n].nome} · ${v}</span>`).join('')}</div>`;
     h += cam.c1.operacoes.filter((o) => o.principal).slice(0, 150).map((o) => linhaOp(o)).join('') || '<p class="mut">Nenhuma operação reconhecida ainda.</p>';
+  } else if (a === 'est') {
+    h = htmlEstrutura(st.r.estrutura, st.r.frases.length);
   } else if (a === 'cenas') {
     h = '<p class="mut">Cada cena deveria virar: começar com um valor (+ bom, − ruim para quem age) e terminar com outro.</p>' + cam.c1.cenas.map((c) => `<button type="button" class="ent" data-camf="${c.frases[0]}"><i style="background:${c.virada ? '#0c8599' : '#f08c00'}"></i><b>Cena ${c.cena + 1} · ${c.inicio} → ${c.fim}${c.virada ? ' · vira' : ' · não vira'}</b><span class="mut" style="grid-column:auto">frases ${c.frases[0] + 1}–${c.frases[1] + 1}</span><span class="mut">${esc(c.operacoes.join(' → ') || 'sem operações')} · tensão máxima ${Math.round(c.tensaoMax * 100)}%</span></button>`).join('');
   } else if (a === 'act') {
@@ -1066,7 +1072,7 @@ $('camLista').addEventListener('click', (e) => { if (e.target.id === 'camFab') {
 $('camAbas').addEventListener('click', (e) => {
   const b = e.target.closest('[data-aba]'); if (!b) return;
   st.camAba = b.dataset.aba; desenharCamadas();
-  const m = { c1: 'c1', cenas: 'c1', act: 'c2', q: 'c1', c2: 'c2', c3: 'mundo', c4: 'c4', c5: 'c5', arcos: 'c1', coer: 'c1' }[st.camAba];
+  const m = { c1: 'c1', est: 'c1', cenas: 'c1', act: 'c2', q: 'c1', c2: 'c2', c3: 'mundo', c4: 'c4', c5: 'c5', arcos: 'c1', coer: 'c1' }[st.camAba];
   if (m) definirModo(m);
 });
 document.addEventListener('click', (e) => {
@@ -1121,6 +1127,31 @@ function ligarCamadas(f) {
 }
 
 
+/* ---------- Estrutura: arco ⊃ ato ⊃ sequência ⊃ cena ⊃ beat ---------- */
+const COR_NIVEL = { arcos: '#5f3dc4', atos: '#1971c2', sequencias: '#0c8599', cenas: '#2b8a3e', beats: '#e67700' };
+function htmlEstrutura(E, total) {
+  if (!E || !E.cenas.length) return '<p class="mut">Escreva ou cole um texto para ver a estrutura.</p>';
+  const N = Math.max(1, total);
+  const faixa = (nome, lst, rot) => `<div class="estFaixa"><span class="mut">${nome}</span><div>${lst.map((u, i) => `<button type="button" data-camf="${u.frases[0]}" title="${esc(rot(u, i))} · frases ${u.frases[0] + 1}–${u.frases[1] + 1}" style="left:${(u.frases[0] / N) * 100}%;width:${Math.max(0.4, ((u.frases[1] - u.frases[0] + 1) / N) * 100)}%;background:${COR_NIVEL[nome.toLowerCase().replace('ê', 'e').replace('sequências', 'sequencias')] || '#868e96'};opacity:${0.55 + 0.45 * (i % 2)}"></button>`).join('')}</div></div>`;
+  let h = `<p class="mut">Onde começa e termina cada nível. Clique numa faixa para ir à frase. ${E.contagem.arcos} arco(s) · ${E.contagem.atos} atos · ${E.contagem.sequencias} sequências · ${E.contagem.cenas} cenas · ${E.contagem.beats} beats.</p>`;
+  h += `<div class="estBandas">${faixa('Arcos', E.arcos, (u) => u.titulo || `Arco ${u.indice + 1}`)}${faixa('Atos', E.atos, (u) => u.nome)}${faixa('Sequências', E.sequencias, (u) => `${u.abre || '—'} → ${u.fecha || '—'}`)}${faixa('Cenas', E.cenas, (u) => `${u.tipo} · ${u.motivo.join(', ')}`)}${faixa('Beats', E.beats, (u) => u.papel || 'apoio')}</div>`;
+  for (const ar of E.arcos) {
+    h += `<p class="cenaEv">${ar.titulo ? esc(ar.titulo) : `Arco ${ar.indice + 1}`} <span class="mut">· frases ${ar.frases[0] + 1}–${ar.frases[1] + 1} · ${esc(ar.motivo)}${ar.resolve ? ' · resolve em ' + esc(ar.resolve) : ''}</span></p>`;
+    for (const at of E.atos.filter((x) => x.arco === ar.indice)) {
+      h += `<details class="estAto" ${at.numero === 1 ? 'open' : ''}><summary><b>${esc(at.nome)}</b> <span class="mut">frases ${at.frases[0] + 1}–${at.frases[1] + 1}</span></summary>`;
+      for (const sq of E.sequencias.filter((x) => x.frases[0] >= at.frases[0] && x.frases[0] <= at.frases[1])) {
+        h += `<div class="estSeq"><span class="mut">Sequência ${sq.indice + 1} · ${sq.completa ? `abre em ${esc(sq.abre)}, fecha em ${esc(sq.fecha)}` : sq.abre ? `abre em ${esc(sq.abre)}, não fecha` : 'sem questão própria'}</span>`;
+        for (const c of E.cenas.filter((x) => x.frases[0] >= sq.frases[0] && x.frases[0] <= sq.frases[1])) {
+          h += `<button type="button" class="ent" data-camf="${c.frases[0]}"><i style="background:${c.tipo === 'ação' ? COR_NIVEL.cenas : '#868e96'}"></i><b>Cena ${c.indice + 1} · ${esc(c.tipo)} · ${c.inicio} → ${c.fim}</b><span class="mut" style="grid-column:auto">frases ${c.frases[0] + 1}–${c.frases[1] + 1}</span><span class="mut">${esc(c.operacoes.join(' → ') || 'sem operações')} · começa por: ${esc(c.motivo.join(', '))}</span></button>`;
+        }
+        h += '</div>';
+      }
+      h += '</details>';
+    }
+  }
+  return h;
+}
+
 /* ---------- Escrever a história ---------- */
 const PAPEIS_ESC = [['protagonista', 'Protagonista'], ['antagonista', 'Antagonista'], ['aliado', 'Aliado'], ['mentor', 'Mentor']];
 const PERS0 = [['Yuki', 'f', 'protagonista'], ['Mahito', 'm', 'antagonista'], ['Ren', 'm', 'aliado'], ['Tsuru', 'f', 'mentor']];
@@ -1129,12 +1160,14 @@ $('escLug').value = 'vila, floresta, templo, montanha';
 $('escObj').value = 'amuleto';
 function fichaDaTela() {
   const personagens = [0, 1, 2, 3].map((i) => ({ nome: document.querySelector(`[data-pn="${i}"]`).value.trim(), genero: document.querySelector(`[data-pg="${i}"]`).value, papel: document.querySelector(`[data-pp="${i}"]`).value })).filter((p) => p.nome);
-  return { personagens, lugares: $('escLug').value.split(',').map((x) => x.trim()).filter(Boolean), objeto: $('escObj').value.trim(), inicio: $('escIni').value.trim(), destino: $('escDest').value, tom: $('escTom').value, cenas: Number($('escCen').value), semente: $('escSem').value };
+  return { personagens, lugares: $('escLug').value.split(',').map((x) => x.trim()).filter(Boolean), objeto: $('escObj').value.trim(), inicio: $('escIni').value.trim(), destino: $('escDest').value, tom: $('escTom').value, cenas: Number($('escCen').value), semente: $('escSem').value, arcos: Number($('escArcos').value) || 1, sequencias: Number($('escSeq').value) || 3, marcadores: $('escMarcas').checked };
 }
 const lerOp = (t) => { const r = M.analisar(t); const p = r.camadas.porFrase.find((x) => r.frases[x.indice].tipo !== 'quebra'); const id = p && p.c1.principal; return id == null ? null : r.camadas.c1.operacoes[id].n; };
 let ultimaHist = null;
 function escreverHist() {
-  const h = M.escrever(fichaDaTela(), lerOp);
+  const ficha = fichaDaTela();
+  if (ficha.arcos > 1) return escreverLongaHist(ficha);
+  const h = M.escrever(ficha, lerOp);
   ultimaHist = h;
   if (h.erro) { $('escOut').innerHTML = `<p class="mut">${esc(h.erro)}</p>`; return; }
   const chips = h.plano.map((b) => { const n = b.split('.')[0]; return `<span class="chip"><i style="background:${M.PRIMITIVAS[n].cor};width:10px;height:10px;border-radius:3px"></i>${esc(M.nomePapel(n, b.split('.')[1]))}</span>`; }).join('');
@@ -1142,12 +1175,42 @@ function escreverHist() {
   $('escOut').innerHTML = `<p class="mut" style="margin:8px 0 4px">Enredo escolhido entre 60 versões simuladas · nota ${h.nota} · o leitor confirmou ${h.fidelidade}% das frases · semente ${esc(h.semente)}</p><div class="chips">${chips}</div><div style="font:16px/1.6 Literata,Georgia,serif;margin-top:8px">${corpo}</div><div class="manip"><button class="bt" type="button" id="escEditor">Levar ao editor</button></div>`;
   $('escEditor').addEventListener('click', () => { trocarTexto(h.texto, 'História gerada levada ao editor'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
 }
+function escreverLongaHist(ficha) {
+  $('escOut').innerHTML = '<p class="mut">Planejando arcos, atos, sequências, cenas e beats…</p>';
+  setTimeout(() => {
+    const h = M.escreverLonga(ficha, lerOp);
+    ultimaHist = h;
+    const C = h.contagem, V = h.verificacao;
+    let arv = '';
+    let seq = 0, cena = 0;
+    for (const a of h.plano) {
+      arv += `<details${a.arco === 0 ? ' open' : ''}><summary><b>${esc(a.titulo)}</b> <span class="mut">· contra ${esc(a.antagonista)} · ${esc(a.lugares.join(' → '))} · desfecho: ${esc(a.destino)}</span></summary>`;
+      for (const at of a.atos) {
+        arv += `<div class="estSeq"><b>Ato ${['I', 'II', 'III'][at.ato - 1]}</b>`;
+        for (const s of at.sequencias) {
+          arv += `<div class="mut" style="margin:2px 0 2px 10px">Sequência ${++seq} · ${esc(s.tipo)}${s.pontoMedio ? ' · ponto médio' : ''}: ${s.cenas.map((c) => `[cena ${++cena}: ${c.map((b) => esc(M.nomePapel(b.split('.')[0], b.split('.')[1]))).join(' + ')}]`).join(' ')}</div>`;
+        }
+        arv += '</div>';
+      }
+      arv += '</details>';
+    }
+    const corpo = h.frases.map((f) => f.tipo === 'quebra' ? '<p class="mut" style="text-align:center">◇◇◇</p>' : f.tipo === 'titulo' ? `<h3 style="margin:14px 0 4px">${esc(f.texto)}</h3>` : `<span title="${esc(`arco ${f.arco + 1} · ato ${(f.ato % 3) + 1} · sequência ${f.seq + 1} · cena ${f.cena + 1} · beat ${f.beat + 1}${f.chave ? ' · ' + f.n + ' ' + f.papel + (f.confirmada ? ' · confirmada pelo leitor' : '') : ''}`)}" style="${f.chave ? `box-shadow:inset 0 -2px 0 ${M.PRIMITIVAS[f.n].cor}` : ''}">${esc(f.texto)}</span> `).join('');
+    $('escOut').innerHTML = `<p class="mut" style="margin:8px 0 4px">${C.arcos} arcos · ${C.atos} atos · ${C.sequencias} sequências · ${C.cenas} cenas · ${C.beats} beats · ${C.frases} frases · ${C.palavras.toLocaleString('pt-BR')} palavras · o leitor confirmou ${h.fidelidade}% dos beats · ${V.distintas} frases diferentes · ${V.recusadasPorSentido} combinações recusadas por não fazer sentido · ${V.forma} com problema de forma</p><details><summary>Plano (o que o motor registrou)</summary>${arv}</details><div style="font:16px/1.6 Literata,Georgia,serif;margin-top:8px">${corpo}</div><div class="manip"><button class="bt" type="button" id="escEditor">Levar ao editor e ver a Estrutura lida</button></div>`;
+    $('escEditor').addEventListener('click', () => { st.camAba = 'est'; trocarTexto(h.texto, 'História longa levada ao editor'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  }, 20);
+}
 $('escGo').addEventListener('click', escreverHist);
 $('escOutra').addEventListener('click', () => { $('escSem').value = String((Number($('escSem').value) || 0) + 1); escreverHist(); });
 {
   const c = M.contarCombinacoes();
   const fmt = (b) => b.toLocaleString('pt-BR');
-  $('escBib').textContent = `${fmt(c.frases)} frases geráveis · ${fmt(c.paragrafos)} parágrafos geráveis · ${fmt(BigInt(c.palavrasReais))} formas de palavras reais. Nada disso ocupa disco: cada frase é calculada pelo número.`;
+  const cat = M.catalogoDeCombinacoes();
+  $('escBib').innerHTML = `${fmt(c.frases)} frases geráveis, das quais <b>${fmt(c.validas)} fazem sentido</b> (${cat.taxa.toLocaleString('pt-BR')}%) · ${fmt(c.paragrafos)} parágrafos · ${fmt(BigInt(c.palavrasReais))} formas de palavras reais. Cada frase é calculada pelo número; o número só percorre as que fazem sentido. <button type="button" class="chip" id="escCat">Ver o catálogo (${cat.linhas.length} moldes)</button><span id="escCatOut"></span>`;
+  $('escCat').addEventListener('click', () => {
+    const o = $('escCatOut');
+    if (o.innerHTML) { o.innerHTML = ''; return; }
+    o.innerHTML = '<div style="margin-top:6px">' + cat.linhas.map((l) => `<div class="mut" style="margin:3px 0"><b style="color:${M.PRIMITIVAS[l.operacao].cor}">${esc(l.beat)}</b> ${esc(l.molde)} · ${l.taxa.toLocaleString('pt-BR')}% com sentido${Object.keys(l.recusas).length ? ' · recusa: ' + esc(Object.keys(l.recusas).join('; ')) : ''}</div>`).join('') + '</div>';
+  });
 }
 $('escVer').addEventListener('click', () => {
   try { const f = M.fraseNumero($('escNum').value.replace(/\D/g, '') || '0'); $('escFrase').innerHTML = f ? `<b>${esc(f.texto)}</b> <span class="mut">· ${esc(f.operacao)} ${esc(M.PRIMITIVAS[f.operacao].nome)} · ${esc(f.papel)}</span>` : '<span class="mut">Número além do fim da biblioteca.</span>'; } catch { $('escFrase').textContent = 'Número inválido.'; }

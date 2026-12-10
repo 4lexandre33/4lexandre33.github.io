@@ -1,12 +1,265 @@
-# Mesa do narrador · Motor narrativo (v0.9.0)
+# Motor narrativo
 
-- **Site:** abra `index.html` (publicado em https://4lexandre33.github.io/motor-narrativo/).
-- **Userscript (Tampermonkey):** `motor-narrativo.user.js`, para Spirit Fanfics e AO3.
-- **Código completo:** pasta `codigo/` (motor, userscript, site, testes, gabarito). Veja `codigo/README.md`.
+Marca, frase a frase, as 8 funções do narrador e mostra como cada uma **se mantém, muda ou alterna** ao longo do texto:
 
-Fora do Claude, o site guarda os capítulos neste navegador; as funções com o Claude
-("Revisar frases incertas", "Reescrever como", "Continuar daqui") só funcionam na versão aberta dentro do Claude.
+| Função | O que o motor procura |
+|---|---|
+| **Representar** | ação no perfeito, fala de personagem, verbo de fala |
+| **Expor** | mais-que-perfeito, "desde", "porque", regras ("funcionava"), generalização |
+| **Enunciar** | narrador falando com o leitor ou da própria narração ("confesso", "esta história") |
+| **Descrever** | verbos de estado + palavras sensoriais + posição no espaço |
+| **Interiorizar** | entra numa mente; diz **quem** e o **modo** (1 psiconarração · 2 indireto livre · 3 pensamento citado) |
+| **Estruturar** | quebra de cena, título, "três dias depois", analepse, prolepse |
+| **Focalizar** | por quais olhos: verbo de percepção com sujeito, cabeçalho "POV Megumi" / "~ Gojo ~"; o foco é herdado até a próxima marca |
+| **Avaliar** | juízo do narrador ("ridículo", "felizmente", "como sempre"); no indireto livre o juízo é da personagem e é atenuado |
 
-**Biblioteca grande:** `lexico.txt` (332.640 verbetes com classe, sentido, gênero, lugar no catálogo do mundo e subtipo do subtipo das funções do narrador),
-`afixos.txt` (regras de flexão; com os verbos de pronome colado e o grau, 54.225.151 palavras reconhecidas) e `relacoes.txt` (relações de sentido de 35 mil palavras).
-Fontes: VERO (LGPLv3/MPL), dicionário de Portugal da UMinho (GPL/LGPL/MPL) e OpenWordNet-PT (CC BY-SA 4.0); detalhes em `codigo/lexico/LEIA-ME.md`.
+## Como usar o userscript
+
+1. Instale o **Tampermonkey** no navegador.
+2. Abra `dist/motor-narrativo.user.js` no Tampermonkey (Painel › Utilitários › Importar arquivo, ou crie um script novo e cole o conteúdo).
+3. Entre num capítulo do **AO3** ou do **Spirit Fanfics**. Aparece o botão **◐ Analisar narração** no canto inferior direito.
+
+No painel:
+- **Grifo:** função dominante, foco (quem vê, com ⟶ onde muda e ↻ onde alterna), mente (quem pensa, com o modo 1/2/3) ou uma função só.
+- **Partitura:** uma coluna por frase, 8 faixas de função + Foco + Mente. Clique para ir até a frase.
+- **Dica:** passe o mouse numa frase para ver as etiquetas.
+- **Correção:** clique numa frase, ajuste as funções, o foco e o modo, e salve. As correções ficam guardadas por página.
+- **Exportar anotação (JSON):** gera um arquivo no formato de gabarito. Coloque em `corpus/gabarito/` e ele passa a contar na avaliação.
+- **⚙ Configurações:** lista de personagens (`Gojo|Satoru` junta apelidos), funções ligadas, sensibilidade, seletor CSS próprio e a revisão opcional com IA.
+
+No **campo de escrita** (postar capítulo), o script não mexe no seu texto: mostra a análise numa pré-visualização dentro do painel.
+
+Para testar sem Tampermonkey: abra `demo/demo-ao3.html` no navegador e rode no console
+`localStorage.setItem('gm:config', JSON.stringify({seletor:'.userstuff'}))`, recarregue e clique no botão.
+
+## Usar o motor no seu código
+
+```js
+import { analisar } from './dist/motor-narrativo.esm.js';
+const r = analisar(texto, { personagens: ['Gojo|Satoru', 'Megumi'] });
+r.frases[5].funcoes.focalizar.quem   // 'Megumi'
+r.frases[5].transicoes.focalizar     // 'muda' | 'mantem' | 'alterna'
+r.estatisticas.mudancasDeFoco
+```
+
+`dist/motor-narrativo.iife.js` expõe o mesmo como `window.MotorNarrativo` (serve para `@require` ou para o webapp).
+Cada função é um detector registrado (`criarRegistro().registrar(nome, fn)`), então dá para trocar um sem mexer nos outros.
+
+## Novidades da v0.9 · O interior de qualquer ser e 54 milhões de palavras
+
+- **Interiorizar** agora cobre tudo o que acontece por dentro de quem vive a história, seja pessoa, criatura, espírito ou máquina: pensamento (raciocínio, dedução, crença, compreensão), memória (lembrança, esquecimento, reconhecimento, saudade), emoção (16), sensação interna (dor, fome, cansaço, náusea, arrepio, coração), desejo (vontade, intenção, necessidade), decisão (escolha, resolução, renúncia, aceitação), dúvida (incerteza, suspeita, pergunta a si mesmo, confusão) e dois subtipos novos: **imaginação e sonho** (sonho, fantasia, pesadelo) e **intuição** (pressentimento, instinto).
+- O motor acende Interiorizar por qualquer verbo de vida interior conjugado e por estados do corpo e da emoção ("A fera estava faminta"), e diz **quem**: "O lobo pressentiu a armadilha" → Interiorizar › Intuição, quem: lobo. Frases dirigidas ao leitor ("você vai entender") ficam de fora. O acerto do gabarito ficou igual (91% e 93%).
+- **54.225.151 palavras distintas** (`tools/contar-formas.py`): as 10,7 milhões de formas das regras de flexão, mais os verbos com **pronome colado** — ênclise ("deu-lho", "fazê-lo", "amamo-nos", "dão-no", "entregou-se-lhe") e mesóclise ("dir-te-ia", "amá-lo-ei") —, mais diminutivos, aumentativos e superlativos produtivos ("dragãozinho", "tristíssima"). O motor reconhece cada uma com verbo, tempo, pessoa, pronome e função do pronome (objeto direto, indireto, reflexivo). Em 20 mil formas com pronome sorteadas, reconheceu 99,86%; em 5 mil de grau, 100%.
+
+## Novidades da v0.8 · Português de Portugal, gênero e subtipos dos subtipos
+
+- **10.774.724 palavras distintas**: ao VERO juntou-se o dicionário de Portugal da Universidade do Minho (16.744 verbetes novos, grafias de antes do Acordo de 1990 como "facto" e "abjecção", 1.290 regras de flexão a mais). 337.028 verbetes no total.
+- **Gênero** de 17.490 substantivos: a troca de palavra acerta o artigo ("a espada" → "o florete").
+- **Terceiro nível da taxonomia** (`engine/src/taxonomia3.js`): 70 subtipos de subtipos, como Interiorizar › Emoção › Medo, Focalizar › Percepção › Audição, Representar › Movimento › Queda, Representar › Fala relatada › Sussurro, Descrever › Sensorial › Cheiro, Avaliar › Juízo › Belo. 1.942 verbetes ligados pelos hiperônimos do WordNet e por sementes em português, valendo para todas as flexões.
+- Cada função ativa traz `subsubtipo`; cada frase, a lista `narrativa`; cada cena, um **perfil** (emoções, sentidos, ação, juízo e atmosfera: tensa, violenta, melancólica, afetuosa, calma, sombria).
+- **Algoritmo:** um estado emocional dito pelo narrador ("estava apavorada", "tremia de medo") acende Interiorizar pelo léxico, mesmo sem a palavra na biblioteca curada. O acerto do gabarito ficou igual (91% e 93%).
+- **Sugestões novas:** cena em que tudo entra pelos olhos (com exemplos de som, cheiro, textura e temperatura); qualquer emoção nomeada vira gestos daquela emoção; quatro frases seguidas do mesmo tamanho pedem variação de ritmo.
+- No site: palavras da frase com o subtipo do subtipo; detalhe da frase com o terceiro nível; consulta com o caminho na taxonomia e as outras palavras do grupo; cena com a atmosfera.
+
+## Novidades da v0.7 · 10 milhões de formas e relações de sentido
+
+- **10.497.781 palavras distintas** reconhecidas: as regras de flexão do VERO (`lexico/afixos.txt`) aplicadas aos 324.670 verbetes. Cada forma volta com a forma de dicionário, a classe e os traços (tempo e pessoa do verbo, número, gênero, grau, prefixo). Numa amostra de 20 mil formas sorteadas, o motor reconheceu 99,99%.
+- **Relações de sentido** (`lexico/relacoes.txt`): 35.104 palavras e 209 mil ligações (sinônimos, antônimos, mais gerais, mais específicos, partes, todo, grupo, membros, causa, parecidos).
+- **Flexionar como:** troca uma palavra mantendo a flexão ("andou" + cambalear → "cambaleou", "disse" + murmurar → "murmurou", "espadas" + lâmina → "lâminas"); conjugação completa dos verbos regulares e dos irregulares mais comuns.
+- **Sugestões novas para quem escreve:** verbo genérico → verbos mais específicos já conjugados; "muito + adjetivo" → adjetivo mais forte, no gênero certo; verbo + advérbio de modo → verbo que já carrega o modo; repetição → sinônimos com a mesma flexão. Um clique troca no texto.
+- **Tempo verbal da narração:** avisa quando a cena narrada no passado escorrega para o presente (ou o contrário), sem contar falas, pensamentos e regras do mundo.
+- **Causa pelo sentido nos acontecimentos:** "matou" e, logo depois, "morreu" ficam ligados como causa e consequência.
+- **Anatomia da frase** com forma de dicionário e traços de cada palavra; particípio depois de nome conta como adjetivo.
+- No site: consulta mostra relações (clicáveis) e a tabela de conjugação; "Palavras da frase" sugere trocas para cada palavra.
+
+## Novidades da v0.6 · Biblioteca grande
+
+- **324.670 palavras distintas** (`lexico/lexico.txt`), cada uma com classe gramatical: 17.158 verbos, 202.470 substantivos, 58.642 adjetivos, 27.199 que podem ser os dois, 2.104 advérbios e 17.136 nomes próprios. Com as flexões, cerca de 1,9 milhão de formas reconhecidas.
+- **Sentido:** 81.814 palavras com categoria de sentido do WordNet (pessoa, animal, planta, artefato, lugar, movimento, percepção, cognição, emoção...), 51.351 delas deduzidas pela terminação.
+- **Catálogo do mundo:** 11.818 substantivos já ligados a uma categoria e subtipo (arma, veículo, mobília, edificação, cômodo, ave, réptil, criatura fantástica, lugar com água, cidade, região...), pelos hiperônimos do WordNet.
+- **Analisador de flexões** (`analisarPalavra`): acha a forma de dicionário de verbos conjugados ("fiquei" → ficar), plurais ("dragões" → dragão), femininos, diminutivos e pronomes colados ("esgueirou-se").
+- O léxico alimenta a anatomia da frase, o mundo da história ("o ferreiro", "a taverna", "um machado"), os acontecimentos (verbos fora das listas, pelo sentido) e dá pistas fracas às funções do narrador. A biblioteca curada continua mandando; o acerto no gabarito não mudou (91% e 93%).
+- Fontes: VERO (LGPLv3/MPL) e OpenWordNet-PT (CC BY-SA 4.0). Detalhes em `lexico/LEIA-ME.md`.
+- No site: painel "Biblioteca de palavras" com consulta. O userscript baixa a biblioteca uma vez por `@resource`.
+
+## Novidades da v0.5 · Acontecimentos
+
+`resultado.eventos` (em `engine/src/eventos.js`) lista cada acontecimento do texto com:
+
+- **o quê:** 9 tipos e 33 subtipos (conflito, movimento, comunicação, virada interior, vida e morte, relação, posse, poder, o mundo muda), mais os acontecimentos nomeados por substantivo ("a batalha", "o funeral");
+- **quem:** agente (com nome, sem nome, "eu" do narrador, "todos") e alvo; instrumento ("com a lanterna");
+- **onde e quando:** lugar da frase ou da cena, marca de tempo ("naquela noite", "três dias depois");
+- **ordem:** agora, antes (volta no tempo) ou depois (antecipação), segundo Genette;
+- **modo:** aconteceu, negado, tentado, possível, planejado, iminente (Bremond); hábito ou uma vez só;
+- **relatado:** quando o acontecimento é contado dentro de uma fala;
+- **causa e consequência:** "porque", "por isso", "fez com que";
+- **peso:** núcleo (muda o rumo) ou catálise (preenche a cena), segundo Barthes e Chatman.
+
+Também traz o resumo por cena (lugar, quando, quem age, núcleos), a linha do tempo da história, onde cada personagem está no fim, e duas sugestões novas: "Nada muda nesta cena" e acontecimento forte sem reação. No site: painel Acontecimentos com três vistas (ordem do texto, ordem da história, por cena) e modo de grifo próprio.
+
+## Novidades da v0.4
+
+- **Mundo da história** (`analisar(texto, { mundo: true })` → `resultado.mundo`): catálogo com 11 categorias e 67 subtipos (personagem, criatura, lugar, objeto, natureza, corpo, grupo, poder, acontecimento, tempo, ideia), 1.164 palavras em `engine/src/catalogo.js`. Cada entidade tem menções, frases, adjetivos ligados e primeira aparição; personagens sem nome ("o velho") e criaturas com nome entram no elenco.
+- **Relações:** conversam, aparecem juntos, possui, está em.
+- **Classes de palavras e papel semântico** (`anatomia()` em `engine/src/classes.js`): verbo, substantivo, adjetivo, advérbio e palavras fechadas, cada papel ligado à função do narrador (`MAPA_SEMANTICO`).
+- **Lacunas de teoria cobertas:** fala direta livre (`representar.fala_livre`) e retorno/frequência repetitiva (`estruturar.repeticao`); 58 subtipos no total.
+- **Biblioteca pessoal:** `termosExtras` acrescenta palavras de quem escreve; `alternativas()` dá sinônimos do mesmo subtipo.
+- **Gabarito com subtipos** e métrica "Subtipo da dominante" no avaliador.
+- No site: painel "Mundo da história", "Palavras da frase" com troca de termos e "Ensinar", dica perto do cursor.
+
+## Novidades da v0.3
+
+- **56 subtipos** nas 8 funções (`engine/src/biblioteca.js`, objeto `TAXONOMIA`); cada função ativa traz `subtipo`.
+- **Biblioteca de palavras:** 1.655 termos, 568 locuções, 6.753 formas verbais (`conjugar.js` + `casar.js`).
+- **Personagens:** `identificarPersonagens()` acha nomes sem lista, separa lugares, junta apelidos, estima gênero; `resultado.elenco` traz a ficha de cada um. Pronomes "ele/ela" são resolvidos pelo gênero.
+- **Regime de focalização por cena** em `resultado.cenas` (zero, interna fixa, interna variável, externa).
+- **Sugestões por regra** em `resultado.sugestoes`, algumas com reescrita pronta (`troca`).
+- No site: painel de sugestões com "Aplicar", elenco, subtipo no detalhe e na dica, e "Reescrever como" / "Continuar daqui" com o Claude.
+
+## Site Mesa do narrador (v0.2)
+
+Editor com grifos sob o texto, partitura, avisos ao vivo (foco trocando no meio da cena, exposição ou descrição em sequência, cena sem ninguém pensando, narrador opinando muito, frase longa), navegação por trocas de foco e frases incertas, desfazer correções, comparação entre capítulos, exportação em JSON/Markdown/texto, calibragem pelas correções (limiar por função), sugestão de personagens, dica ao passar o mouse, modo foco e revisão com Claude. A análise roda num Web Worker para não travar a digitação.
+
+## Desenvolvimento
+
+```
+npm install
+npm test                 # 76 testes (motor + userscript com jsdom)
+npm run build:site       # gera site/index.html com o motor embutido
+npm run testar:site      # teste de ponta a ponta no Chrome (precisa de puppeteer-core)
+npm run build            # gera dist/
+npm run avaliar          # compara com corpus/gabarito
+node tools/avaliar.mjs corpus/teste-cego --erros
+node tools/avaliar.mjs --sem-personagens   # sem lista de nomes
+```
+
+## Resultados atuais
+
+| Conjunto | F1 médio | Dominante | Subtipo | Focalizador | Transição de foco | Modo |
+|---|---|---|---|---|---|---|
+| Semente (40 frases, usada nos ajustes) | 91% | 93% | 89% | 100% | 98% | 92% |
+| Teste cego (12 frases, não usada nos ajustes) | 93% | 100% | 92% | 100% | 100% | 100% |
+
+**Leia com cautela.** O gabarito é pequeno e foi escrito e anotado pela mesma pessoa que ajustou o motor, então os números de verdade só aparecem com fics reais (tarefas T2 e T31). Na v0.2, expor e descrever passaram a exigir dois sinais (ou um forte) e a precisão de expor foi a 100% nos dois conjuntos; **descrever** ainda marca demais (50–67%). Textos curtos sem a lista de personagens perdem o focalizador; o site sugere nomes para adicionar.
+
+## Estrutura
+
+```
+engine/src/        motor (sem dependências)
+  schema.js        T1  formato de saída e de gabarito
+  segmentar.js     T5  frases, diálogo com travessão, abreviações
+  preprocessar.js  T6  tempos verbais, personagens
+  registro.js      T7  registro de detectores
+  detectores/      T8–T15 os 8 detectores
+  index.js         T16–T19 contexto, transições, API, IA opcional
+  lexico.js        listas de palavras (amplie aqui)
+userscript/src/    T23–T30 adaptadores, mapa frase↔página, painel, partitura, config, exportar
+corpus/gabarito/   T2/T3 semente anotada à mão
+corpus/teste-cego/ trecho anotado antes de rodar o motor
+tools/avaliar.mjs  T21 avaliação
+relatorios/        resultados (antes e depois dos ajustes, T22)
+dist/              arquivos prontos
+site/              o site "Mesa do narrador" (npm run build:site gera site/index.html)
+```
+
+## O que falta (depende de você)
+
+- **T2 · Corpus real:** 20 trechos (10 Spirit, 10 AO3), com permissão dos autores, ou fics suas.
+- **T24 · Spirit Fanfics:** os seletores do capítulo são prováveis, não confirmados; se não achar o texto, a heurística entra, e dá para informar o seletor certo em ⚙.
+- **T31–T33:** rodar nas 20 fics, corrigir no painel, exportar para `corpus/gabarito/` e rodar `npm run avaliar`. O relatório diz se vale seguir para o webapp.
+- **Revisão com IA (T19):** desligada por padrão. Envia só as frases incertas à API da Anthropic, com a sua chave. Use em textos seus ou com permissão.
+
+## v1.0 · Norma C: as 5 camadas da narrativa
+
+O motor agora reconhece, liga e deixa manipular as 5 camadas (`engine/src/camadas.js`, tabelas em `camadas-dados.js`):
+
+| Camada | Pergunta | O que o motor marca |
+|---|---|---|
+| C1 Dinâmica | Que transformação abstrata acontece? | N1–N11 (EST, PER, DIR, OPO, REV, SEL, RES, CON, OFU, BIF, DIS), escolhidas por um Viterbi de sequência sobre um léxico de 407 verbos de operação e sinais de contexto (conectores, aspecto, negação, tentativa, propósito) |
+| C2 Função | Que papel dramático cumpre? | 11 famílias e 75 papéis (gatilho, intrusão, obstáculo, pista, escolha, sucesso, punição…), com o papel ajustado pelo contexto (1ª perturbação = gatilho; depois, escalação) |
+| C3 Elementos | Quem ou o que participa de W? | O.E1–E7, O.S1–S4, O.R1–R10, O.G1–G7 e as 10 famílias de cobertura; veto de vazamento (acontecimentos e tempo ficam fora) |
+| C4 Situação | O que de fato acontece ou é verdade? | EST, EVE, ACA, PRO, REL, com âncoras (quem, onde, quando), σ1 → σ2 e os 4 testes |
+| C5 Discurso | Como chega ao leitor? | D1–D8 com subtipos (D3.4a–d, D4.1–D4.10, D5.1–D5.7 atos de fala, D6.1–D6.6), modo e enunciador da fala, foco (grau e estabilidade), tempo, ritmo e distância |
+
+Também calcula as questões abertas e fechadas (Q), as trajetórias (T), quem sabe o quê (K), a curva de tensão com exposição, complicação, clímax e desfecho, os arcos de cada personagem, pistas e promessas com pagamento, o grafo da história (frase ↔ situação ↔ elemento ↔ papel ↔ operação) e avisos de coerência (lacuna, morto que age, resolução sem questão, pista sem pagamento…).
+
+Manipular: `sugerirInsercao(r, i, 'N4.obstaculo')`, `inserirDepois`, `removerFrase`, `impactoDeRemover(r, i)` e `transformarSituacao(sit)` (a mesma situação em D1, D4, D5, D3, D8).
+
+Mudança em relação às funções do motor: na Norma C, **Enunciar (D5) é o ato de fala**. A voz do narrador que o motor chamava de enunciar (intrusão, metanarrativa) aparece na camada 5 como **D6.5 Comentar**. As 8 funções do motor continuam com os mesmos nomes e o mesmo gabarito.
+
+Validação (`node tools/avaliar-camadas.mjs [arquivo] --erros`): 93/93 nos exemplos canônicos da Norma C (`corpus/camadas/norma-c.json`); no teste cego (`corpus/camadas/teste-cego.json`, frases novas) 87% na primeira passada e 98% depois dos ajustes gerais.
+
+## v1.1 · Camadas 1 a 4 aperfeiçoadas
+
+Verificação com um teste cego novo (`corpus/camadas/teste-cego-2.json`, 38 frases escritas para achar lacunas), com o léxico carregado: **51% antes → 100% depois** (C1 48% → 100%, C2 35% → 100%, C3 67% → 100%, C4 83% → 100%). Sem regressão: 93/93 nos exemplos da Norma C, 46/46 no teste cego 1, gabarito das funções igual (93%).
+
+- **C1** · operação herdada por sinônimos, verbos ligados e hiperônimos do léxico (WordNet); nomes de ação ("a fuga de Kenji deixou…" = consequência; "a traição mudou tudo" = ruptura); confissão e ameaça na fala; subjuntivo não conta como ação feita; virada de cada cena (+/−) e avisos de ritmo (cena sem virada, resolução fácil, início lento, falta de gatilho).
+- **C2** · papéis pelo contexto: intrusão, oportunidade, crise, impasse, acordo, recompensa, delimitação, mentira; o primeiro PER da cena fica marcado como gatilho sem perder o papel específico; actantes de Greimas (sujeito, objeto, oponentes, adjuvantes, destinador, destinatário); elementos de Tchekhov.
+- **C3** · elementos fora do catálogo pelo léxico (noun.person, artifact, substance, location, group, communication) e por uma lista de cenário; nomes próprios novos; aposto vira identidade (O.R1); relações no plural.
+- **C4** · σ com particípio irregular e concordância ("a porta": fechada → aberta); estado oposto como σ antes; uma situação por oração; verbos estativos como estado; presença na cena; ordem da fábula; os 4 testes calculados de verdade.
+
+## v1.2 · Verificação pesada e primeiras correções
+
+Ferramentas: `node tools/estresse.mjs [--lexico] [--erros]` (63 paráfrases em 40 variações de escrita, perturbações automáticas e gabarito por frase de um texto real de fanfic, `corpus/camadas/texto-real.json`).
+
+| Conjunto | Antes | Depois |
+|---|---|---|
+| Paráfrases (com léxico) | 67% | 98% |
+| Texto real, frase a frase (com léxico) | 79% | 100% |
+| Oração subordinada antes da principal | 82% | 100% |
+| Nomes próprios falsos no texto real | 8 | 0 |
+| **Teste cego 4** (35 frases novas, medido uma vez, sem ajuste) | — | **60%** |
+
+As linhas de cima foram usadas para corrigir o motor; a última não, e mostra o acerto em frases realmente novas.
+
+Correções: herança só por sinônimos do mesmo campo semântico; maiúscula de início de frase não vira nome; infinitivo solto não é ação; oração subordinada pesa menos; voz do narrador e pergunta na fala não viram operação; ~20 expressões fixas (veio à tona, abriu mão, deu errado, desde aquele dia, o tempo apagou…); concessiva e estado que bloqueia como oposição; sujeito oculto; a Camada 4 usa o mesmo agente que a Camada 1.
+
+## v1.3 · Escritor determinístico e leitor por protótipos
+
+**Escrever a história** (`engine/src/escritor.js`, painel no site): você define personagens (protagonista, antagonista, aliado, mentor), lugares, objeto de valor, início, destino (sucesso, fracasso, acordo, sacrifício, revelação, resgate), tom, número de cenas e semente.
+
+1. **Planejador** — monta 60 enredos com a gramática EST → PER → DIR → (blocos de OPO, REV, OFU, BIF/SEL…) → decisão → confronto → desfecho → consequência, e pontua cada um pela curva de tensão (clímax perto de 75%), variedade e questões fechadas.
+2. **Simulador** — cada beat tem pré-condição e efeito no mundo (quem tem o objeto, quem está ferido, o que se sabe, dilemas, questões abertas); enredos incoerentes são descartados.
+3. **Realizador** — moldes por papel com concordância de gênero e contrações, descrição de lugar pelo tom, reação interior pela carga da cena, transições entre cenas sem repetir.
+4. **Leitor** — o próprio motor lê cada frase escrita; se a operação lida não é a planejada, troca o molde. Nos testes: 100% confirmadas.
+
+Mesma ficha + mesma semente = mesmo texto.
+
+**Biblioteca combinatória**: 59.932.655.565 frases geráveis e ~8,8 × 10²⁷ parágrafos, calculados pelo número (`fraseNumero(N)`), sem ocupar disco. Palavras reais continuam 54.225.151 formas: o português não tem 1 bilhão de palavras distintas; os bilhões estão nas combinações.
+
+**Leitor por protótipos** (`engine/src/sentido.js`): vetor de sentido (radicais, negação, conectores, campo semântico) comparado por cosseno com ~1.500 frases rotuladas (moldes do escritor + um protótipo por verbo em três tempos). No teste cego 4 (frases novas): 63% sozinho, contra 60% das regras. Combinado com as regras só onde elas não têm certeza, não melhorou o cego 4 e custou uma frase no texto real — por isso está **desligado nas decisões** e aparece como "segunda leitura" no detalhe da frase. Ele ganha força com um banco maior de frases reais rotuladas.
+
+## v1.4 · Combinações com sentido e história longa em níveis
+
+**Nem toda combinação faz sentido** — agora o motor sabe disso e registra.
+
+- **Traços** de cada lugar (coberto, aberto, habitado, queima, desaba) e objeto (joia, arma, escrito, mágico, guardável) e **exigências** por molde (`EXIGE`): "o teto de {L} desabou" pede lugar coberto; "em {L}, todos se conheciam" pede lugar habitado; "{M} revelou o segredo de {O}" pede objeto mágico.
+- **Regras gerais**: papéis diferentes têm nomes diferentes; o próximo lugar não é o atual; quem não está no elenco não aparece (sem mentor, nada de "{M}").
+- **Concordância de lugar**: "a ponte", "a capital", "toda a geleira / todo o castelo", "nunca mais foi a mesma / o mesmo".
+- **Catálogo** (`catalogoDeCombinacoes()`, `tools/catalogo.mjs`, `corpus/catalogo-combinacoes.json`): 165 moldes, cada um com frases brutas, frases com sentido, taxa e motivos de recusa. Total: 1.706.892.046.872 brutas → **1.702.475.117.626 com sentido (99,74%)**. `fraseNumero(N)` agora só percorre as válidas.
+- **Verificação de alto nível**: 990 frases sorteadas do catálogo (6 por molde) lidas de volta pelo motor — **100% com a operação certa**, 0 problemas de forma (sobra de molde, contração esquecida, espaço duplo).
+- O planejador só põe um beat onde existe frase que faz sentido ali; o realizador recusa moldes sem sentido e registra a recusa.
+
+**História longa** (`escreverLonga(ficha, leitor)`, campo "Arcos" no site):
+
+- **Arco** — história completa com objetivo, objeto, antagonista e lugares próprios; o desfecho de um arco liga ao próximo (pendência, mesmo objeto se fracassou).
+- **Ato** — I: mundo comum → gatilho → compromisso; II: sequências de complicação, com uma revelação no ponto médio; III: decisão → clímax → desfecho.
+- **Sequência** — uma questão aberta e fechada (busca → pista → descoberta; mentira → descoberta; encruzilhada → escolha; obstáculo → nova rota; confronto → fuga…).
+- **Cena** — tempo e lugar contínuos; abre com transição de tempo e/ou descrição do lugar; ação ou reação.
+- **Beat** — uma operação da Camada 1 + as frases de apoio (descrição, interior).
+- Cada frase sai registrada com `{arco, ato, seq, cena, beat}`. 12 arcos × 8 sequências: ~830 frases em ~1,5 s, leitor confirma 99% dos beats, 74% das frases diferentes entre si.
+
+**Leitor de estrutura** (`detectarEstrutura(resultado)`, aba "Estrutura" no site): faixas por nível, clique para ir à frase, cada cena com tipo, virada e motivo da fronteira (quebra, título, salto de tempo, mudança de lugar, troca de elenco, enredo: questão fechada → novo problema).
+
+**Números honestos** (`tools/estrutura.mjs`, `tools/estrutura-mao.mjs`):
+
+| Teste | arco | ato | sequência | cena | beat |
+|---|---|---|---|---|---|
+| Ida e volta, 16 histórias do próprio escritor, com marcadores | 100 | 99 | 100 | 100 | 99 |
+| Idem, sem marcadores | 100 | 98 | 97 | 100 | 99 |
+| Idem, sem marcadores e sem frases de transição de tempo | 100 | 95 | 90 | 58 | 100 |
+| **Duas histórias escritas à mão** (fora dos moldes) | 100 | 43 | 53 | 71 | — |
+
+(F1 %, fronteira exata.) A ida e volta mede o leitor contra o escritor que foi feito junto com ele: é alto porque os dois falam a mesma língua. O teste escrito à mão é o que vale para texto real — na primeira rodada deu arco 67 · ato 40 · sequência 53 · cena 48; depois das melhorias gerais (locuções de tempo do português, cortes por enredo) ficou no que está acima, e por ter sido visto uma vez já não é cego. Sem nenhuma pista de tempo ou lugar, dividir cenas é ambíguo até para pessoas — por isso os 58%.
+
+**Leitura de frases (Camada 1)** melhorou de quebra: expressões de enredo frequentes (partir rumo a, jurou que traria, fazer as pazes, ninguém saía, outro caminho, a situação piorou…), reações do corpo e atmosfera não contam mais como operação, palavras de função no começo da frase ("Pouco", "De", "Algumas") não viram nomes. Teste cego 4: **60% → 66%** (sem ajuste nele). Os demais conjuntos seguem em 100% / 100% / 96%, paráfrases 100%, texto real 100%, 8 funções do narrador 93%.

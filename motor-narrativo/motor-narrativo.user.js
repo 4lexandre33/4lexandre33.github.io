@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      1.3.0
+// @version      1.4.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -30,7 +30,7 @@
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "1.3.0";
+  var VERSAO = "1.4.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -116,7 +116,7 @@
     u(/^(primeiro|em seguida|por fim|finalmente|então|assim que|quando)\b/i)
   ];
   var QUEBRA_CENA = /^\s*([*~#\-=_•◇◆○●♦✦★☆+]\s*){3,}\s*$|^\s*[◇◆♦✦★☆❖]+\s*$/;
-  var TITULO = u(/^\s*(cap[íi]tulo|chapter|parte|pr[óo]logo|ep[íi]logo|interl[úu]dio)\b.{0,60}$/i);
+  var TITULO = u(/^\s*(?:(?:cap[íi]tulo|chapter|parte|pr[óo]logo|ep[íi]logo|interl[úu]dio)\b|(?:arco|livro|ato|volume|temporada|saga)\s+(?:[ivxlc]+|\d+|um|dois|tr[êe]s)\b).{0,60}$/i);
   var POV_CABECALHO = [
     /^\s*(?:pov|p\.o\.v\.?|ponto de vista)\s*[:\-–—]?\s*(?:d[eoa]\s+)?([A-ZÀ-Ý][\wÀ-ÿ'-]+(?:\s+[A-ZÀ-Ý][\wÀ-ÿ'-]+)?)\s*$/i,
     /^\s*([A-ZÀ-Ý][\wÀ-ÿ'-]+(?:\s+[A-ZÀ-Ý][\wÀ-ÿ'-]+)?)(?:'s)?\s*(?:pov|p\.o\.v\.?)\s*$/i,
@@ -568,7 +568,48 @@
   var NOME_LUGAR = /* @__PURE__ */ new Set(["cidade", "vila", "aldeia", "escola", "academia", "colégio", "rua", "avenida", "reino", "império", "país", "distrito", "templo", "monte", "rio", "lago", "ilha", "clã", "time", "equipe", "grupo", "guilda", "ordem", "bairro", "estação", "hospital", "castelo", "floresta", "universidade", "empresa", "loja", "mar", "oceano", "continente", "planeta", "mundo", "região", "província", "capital"]);
   var SUBST_GENERO = { garoto: "m", menino: "m", rapaz: "m", homem: "m", velho: "m", jovem: null, garota: "f", menina: "f", moça: "f", mulher: "f", velha: "f", irmão: "m", irmã: "f", pai: "m", mãe: "f", filho: "m", filha: "f" };
   var LIGA = /* @__PURE__ */ new Set(["estava", "ficou", "parecia", "era", "continuava", "permanecia", "seguia", "andava", "sentia-se", "mostrava-se"]);
-  var NAO_NOMES = /* @__PURE__ */ new Set(["Ontem", "Hoje", "Amanhã", "Lá", "Aqui", "Ali", "Agora", "Então", "Depois", "Antes", "Nunca", "Sempre", "Talvez", "Ninguém", "Alguém", "Todos", "Tudo", "Nada", "Cada", "Sim", "Não", "Caro", "Cara", "Querido", "Querida", "Finalmente", "Rápido", "Teimoso", "Mais", "Menos", "Por", "Pra", "Mal", "Será", "Certo", "Errado", "Ótimo", "Claro"]);
+  var NAO_NOMES = /* @__PURE__ */ new Set([
+    "Ontem",
+    "Hoje",
+    "Amanhã",
+    "Lá",
+    "Aqui",
+    "Ali",
+    "Agora",
+    "Então",
+    "Depois",
+    "Antes",
+    "Nunca",
+    "Sempre",
+    "Talvez",
+    "Ninguém",
+    "Alguém",
+    "Todos",
+    "Tudo",
+    "Nada",
+    "Cada",
+    "Sim",
+    "Não",
+    "Caro",
+    "Cara",
+    "Querido",
+    "Querida",
+    "Finalmente",
+    "Rápido",
+    "Teimoso",
+    "Mais",
+    "Menos",
+    "Por",
+    "Pra",
+    "Mal",
+    "Será",
+    "Certo",
+    "Errado",
+    "Ótimo",
+    "Claro",
+    // v1.4: palavras de função que abrem frase ('Pouco depois', 'De madrugada', 'Algumas horas depois') não são nomes
+    ..."Pouco Muito Algumas Alguns Algum Alguma Horas Dias Meses Anos Semanas Dois Duas Três Quatro Cinco De Do Da Dos Das Naquela Naquele Naquelas Ao Aos À Às Sem Com Para Em No Na Nos Nas Quando Ainda Uma Um Uns Umas Desde Até Enquanto Durante Após Logo Como Assim Mesmo Foi Era Entre Sobre Contra Dentro Fora Perto Longe Atrás Diante Pela Pelo Num Numa Esse Essa Este Esta Aquele Aquela Isso Aquilo Ninguém Nenhum Nenhuma Quase Somente Apenas Só Também Por Aos Deste Desta Daquele Daquela Muitos Muitas Poucos Poucas Outro Outra Outros Outras Vários Várias Nuvens Anos".split(" ")
+  ]);
   var palavrasCom = (t) => t.match(/[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*\.?/g) || [];
   var ehMaiuscula = (w) => /^[A-ZÀ-Ý][a-zà-ÿ]/.test(w);
   var limparPonto = (w) => w.replace(/\.$/, "");
@@ -978,10 +1019,10 @@
         s = s.slice(0, -1);
         inferidos++;
       }
-      const chave = classe === "P" ? w : w.toLowerCase();
+      const chave2 = classe === "P" ? w : w.toLowerCase();
       const ent = { c: classe, s, i: inf || void 0, f: fl || void 0, m: mu || void 0, g: gen || void 0, n: n3 || void 0, nf: n3f || void 0 };
-      const ja = lex.get(chave);
-      if (!ja || classe === "V") lex.set(chave, ent);
+      const ja = lex.get(chave2);
+      if (!ja || classe === "V") lex.set(chave2, ent);
       else if (fl && ja.f !== fl) ja.f = (ja.f || "") + fl;
       if (mu) comMundo++;
       porClasse[classe] = (porClasse[classe] || 0) + 1;
@@ -1383,24 +1424,24 @@
   }
   function analisarPalavra(palavra) {
     if (!LEX || !palavra) return null;
-    const chave = String(palavra);
-    if (CACHE.has(chave)) return CACHE.get(chave);
+    const chave2 = String(palavra);
+    if (CACHE.has(chave2)) return CACHE.get(chave2);
     let r = null;
     if (SFX) {
-      if (/^[A-ZÀ-Ý]/.test(chave) && LEX.get(chave)?.c === "P") r = res(chave, LEX.get(chave), "nome");
+      if (/^[A-ZÀ-Ý]/.test(chave2) && LEX.get(chave2)?.c === "P") r = res(chave2, LEX.get(chave2), "nome");
       else {
-        const w = chave.toLowerCase();
+        const w = chave2.toLowerCase();
         let as = analisesDaForma(w);
         if (w.includes("-") && (!as.length || as.every((x) => x.e.c !== "V" || x.flag === null || !CONJ.has(x.flag)))) {
           const rp = analisarComPronome(w);
           if (rp) {
-            CACHE.set(chave, rp);
+            CACHE.set(chave2, rp);
             return rp;
           }
         } else if (w.includes("-") && as.length) {
           const rp = analisarComPronome(w);
           if (rp) {
-            CACHE.set(chave, rp);
+            CACHE.set(chave2, rp);
             return rp;
           }
         }
@@ -1412,13 +1453,13 @@
         }
       }
     }
-    if (!r) r = analisarHeuristico(chave);
+    if (!r) r = analisarHeuristico(chave2);
     else if (r.classe === "verbo" && r.traços && /2ª/.test(r.traços.pessoa || "")) {
-      const h2 = analisarHeuristico(chave);
+      const h2 = analisarHeuristico(chave2);
       if (h2 && h2.classe !== "verbo") r = h2;
     }
     if (CACHE.size > 5e4) CACHE.clear();
-    CACHE.set(chave, r);
+    CACHE.set(chave2, r);
     return r;
   }
   var REL = null;
@@ -2386,20 +2427,20 @@
       mapa.get(k).push(v);
     };
     let nTermos = 0;
-    for (const [chave, e] of Object.entries(BIBLIOTECA)) {
+    for (const [chave2, e] of Object.entries(BIBLIOTECA)) {
       const peso = e.peso ?? 1;
       for (const v of lista(e.v)) {
         nTermos++;
-        for (const f of formas(v)) add2(palavras2, f, { chave, peso, termo: v, verbo: true });
+        for (const f of formas(v)) add2(palavras2, f, { chave: chave2, peso, termo: v, verbo: true });
       }
       for (const p of lista(e.p)) {
         nTermos++;
-        add2(palavras2, p.toLowerCase(), { chave, peso: peso * 0.8, termo: p });
+        add2(palavras2, p.toLowerCase(), { chave: chave2, peso: peso * 0.8, termo: p });
       }
       for (const l of e.l || []) {
         nTermos++;
         const specs = l.trim().split(/\s+/).map(especificar);
-        const item = { chave, peso: Math.max(1, peso) * 1.2, specs, termo: l };
+        const item = { chave: chave2, peso: Math.max(1, peso) * 1.2, specs, termo: l };
         if (specs[0].qualquer) locucoesAbertas.push(item);
         else for (const f of specs[0].set) add2(locucoes, f, item);
       }
@@ -2426,9 +2467,9 @@
     const porSub = {};
     const achados = [];
     const coberto = /* @__PURE__ */ new Set();
-    const somar = (chave, peso, termo, tipo, pos) => {
-      porSub[chave] = (porSub[chave] || 0) + peso;
-      achados.push({ chave, termo, peso, tipo, pos });
+    const somar = (chave2, peso, termo, tipo, pos) => {
+      porSub[chave2] = (porSub[chave2] || 0) + peso;
+      achados.push({ chave: chave2, termo, peso, tipo, pos });
     };
     for (let i = 0; i < toks.length; i++) {
       const cands = [...idx.locucoes.get(toks[i].w) || [], ...toks[i].b !== toks[i].w ? idx.locucoes.get(toks[i].b) || [] : [], ...idx.locucoesAbertas];
@@ -2475,8 +2516,8 @@
           return;
         }
         if (!a.sentido || a.inferido) return;
-        const chave = SENTIDO_PARA_FUNCAO[a.sentido];
-        if (chave && (a.codigo === "V" || a.sentido === "noun.feeling")) somar(chave, 0.5, t.w, "x", i);
+        const chave2 = SENTIDO_PARA_FUNCAO[a.sentido];
+        if (chave2 && (a.codigo === "V" || a.sentido === "noun.feeling")) somar(chave2, 0.5, t.w, "x", i);
       });
     }
     for (const ex of extras) {
@@ -2949,9 +2990,9 @@
     "avaliar.juizo": { positivo: "Juízo positivo", negativo: "Juízo negativo", belo: "Belo", feio: "Feio" },
     "expor.relacao": { parentesco: "Parentesco" }
   };
-  function nome3(chave) {
-    if (!chave) return "";
-    const p = chave.split(".");
+  function nome3(chave2) {
+    if (!chave2) return "";
+    const p = chave2.split(".");
     const t = TAXONOMIA3[p[0] + "." + p[1]];
     return t && t[p[2]] || p[2] || "";
   }
@@ -3172,8 +3213,8 @@
       const sc = fr.slice(c.inicio, c.fim + 1).filter(narr);
       if (sc.length < 4) continue;
       const temSub = (fn, subs) => sc.some((f) => f.funcoes[fn].ativo && subs.includes(f.funcoes[fn].subtipo));
-      const abre = sc.slice(0, 3);
-      const orientado = abre.some((f) => ["orientacao", "elipse", "transicao_espaco", "paralela", "analepse"].includes(f.funcoes.estruturar.subtipo) || ["topografia", "cronografia"].includes(f.funcoes.descrever.subtipo));
+      const abre2 = sc.slice(0, 3);
+      const orientado = abre2.some((f) => ["orientacao", "elipse", "transicao_espaco", "paralela", "analepse"].includes(f.funcoes.estruturar.subtipo) || ["topografia", "cronografia"].includes(f.funcoes.descrever.subtipo));
       if (!orientado) add2({
         i: sc[0].indice,
         regra: "orientacao",
@@ -3310,7 +3351,7 @@
     {
       let corrida = [];
       const tam = (f) => (f.texto.match(/[\p{L}]+/gu) || []).length;
-      const fecha = () => {
+      const fecha2 = () => {
         if (corrida.length >= 4) {
           const ts = corrida.map(tam);
           const media = ts.reduce((a, b) => a + b, 0) / ts.length;
@@ -3327,14 +3368,14 @@
       };
       fr.forEach((f) => {
         if (!narr(f)) {
-          fecha();
+          fecha2();
           return;
         }
         const t = tam(f);
-        if (corrida.length && Math.abs(t - tam(corrida[corrida.length - 1])) > Math.max(5, t * 0.4)) fecha();
+        if (corrida.length && Math.abs(t - tam(corrida[corrida.length - 1])) > Math.max(5, t * 0.4)) fecha2();
         corrida.push(f);
       });
-      fecha();
+      fecha2();
     }
     const ev = r.eventos;
     if (ev) {
@@ -4781,90 +4822,139 @@ N11.extincao 0.5: sumir desaparecer
     };
     return r;
   }
+  var FEM_EXTRA = new Set("ponte torre capital catedral fonte árvore noite paz lei cruz nave chave mão ordem nuvem cidadela base sede rede corte".split(" "));
+  var CEU_COMPOSTO = [
+    ["O vento", ["soprava devagar", "soprava com força", "soprava sem parar", "trazia vozes distantes"]],
+    ["A chuva", ["caía devagar", "caía sem parar", "caía com força", "não parava"]],
+    ["As nuvens", ["cobriam o céu", "vinham do norte", "passavam depressa"]],
+    ["A névoa", ["cobria o chão", "subia devagar", "escondia o horizonte"]],
+    ["O céu", ["estava cinzento", "continuava escuro", "estava limpo"]],
+    ["O frio", ["vinha de todos os lados", "aumentava a cada hora"]],
+    ["O silêncio", ["era quase total", "pesava sobre tudo"]],
+    ["A lua", ["brilhava alta", "iluminava o caminho"]],
+    ["As estrelas", ["brilhavam fracas", "enchiam o céu"]],
+    ["O sol", ["brilhava forte", "se punha devagar", "nasceu pálido"]]
+  ].flatMap(([s, ps]) => ps.map((p) => `${s} ${p}.`));
   var BEATS = {
     "N1.referencia": { pre: () => true, efeito: () => {
-    }, moldes: ["Havia em {L} uma paz que ninguém questionava.", "{L} permanecia igual havia muitos anos.", "Em {L}, todos se conheciam."] },
+    }, moldes: ["Havia em {L} uma paz que ninguém questionava.", "{L} permanecia igual havia muitos anos.", "Em {L}, todos se conheciam.", "Nada de novo acontecia em {L} havia muito tempo."] },
     "N1.identidade": { pre: () => true, efeito: () => {
-    }, moldes: ["{P} era conhecid{a:P} em {L} por nunca desistir.", "{P} era conhecid{a:P} por proteger {L} como ninguém.", "Todos sabiam que {P} guardava {O}."] },
+    }, moldes: ["{P} era conhecid{a:P} em {L} por nunca desistir.", "{P} era conhecid{a:P} por proteger {L} como ninguém.", "Todos sabiam que {P} guardava {O}.", "{P} era {a:P} mais teimos{a:P} de {L}."] },
     "N1.vinculo": { pre: (w) => !!w.B, efeito: () => {
-    }, moldes: ["{P} e {B} eram amigos desde a infância.", "{B} vivia ao lado de {P} desde sempre."] },
+    }, moldes: ["{P} e {B} eram amig{os:PB} desde a infância.", "{B} vivia ao lado de {P} desde sempre.", "{P} confiava em {B} mais do que em qualquer pessoa.", "{B} e {P} nunca se separavam."] },
     "N2.perda": { pre: (w) => w.objeto.dono === "P", efeito: (w) => {
       w.objeto.dono = "A";
       w.Q.push("recuperar");
-    }, moldes: ["Naquela noite, {A} roubou {O} de {P}.", "{A} invadiu {L} e levou {O}.", "Quando {P} voltou, {O} tinha desaparecido."] },
+    }, moldes: ["Durante a noite, {A} roubou {O} de {P}.", "{A} invadiu {L} e levou {O}.", "Quando {P} voltou, {O} tinha desaparecido."] },
     "N2.ameaca": { pre: (w) => w.vivo.A, efeito: (w) => {
       w.Q.push("ameaça");
-    }, moldes: ["— Se você vier atrás de mim, vai se arrepender — ameaçou {A}.", "{A} ameaçou destruir {L} inteira."] },
+    }, moldes: ["— Se você vier atrás de mim, vai se arrepender — ameaçou {A}.", "{A} ameaçou destruir {L} inteir{a:L}.", "Uma mensagem de {A} chegou: ninguém estaria a salvo."] },
     "N2.escalacao": { pre: (w) => w.Q.length > 0, efeito: (w) => {
       if (w.B) w.ferido.B = true;
-    }, moldes: ["E, como se não bastasse, {A} feriu {B}.", "A situação piorou: {A} atacou {B} pelas costas."], so: (w) => !!w.B },
+    }, moldes: ["E, como se não bastasse, {A} feriu {B}.", "A situação piorou: {A} atacou {B} pelas costas.", "Como se não bastasse, {B} caiu doente."], so: (w) => !!w.B },
     "N2.crise": { pre: () => true, efeito: () => {
-    }, moldes: ["De repente, o teto de {L} desabou.", "Um incêndio se espalhou por {L} em segundos."] },
+    }, moldes: ["De repente, o teto de {L} desabou.", "Um incêndio se espalhou por {L} em segundos.", "De repente, uma tempestade violenta caiu sobre {L}.", "De repente, o chão de {L} começou a tremer.", "Uma enchente invadiu {L} durante a noite."] },
     "N3.objetivo": { pre: (w) => w.objeto.dono !== "P", efeito: (w) => {
       w.T = "recuperar";
-    }, moldes: ["{P} precisava recuperar {O} antes do amanhecer.", "{P} jurou que traria {O} de volta.", "{P} decidiu ir atrás de {A}."] },
+    }, moldes: ["{P} precisava recuperar {O} antes do amanhecer.", "{P} jurou que traria {O} de volta.", "{P} decidiu ir atrás de {A}.", "{P} prometeu que encontraria {O}, custasse o que custasse.", "{P} resolveu recuperar {O} com as próprias mãos."] },
     "N3.plano": { pre: (w) => w.T, efeito: () => {
-    }, moldes: ["{P} traçou um plano: primeiro {L2}, depois {A}.", "{M} explicou a {P} o caminho até {L2}."], so: () => true },
+    }, moldes: ["{P} traçou um plano: primeiro {L2}, depois {A}.", "{M} explicou a {P} o caminho até {L2}.", "{P} e {M} combinaram um plano para chegar a {L2}.", "O plano era simples: entrar em {L2} sem ser vist{a:P}."], so: () => true },
     "N3.travessia": { pre: (w) => w.T, efeito: (w) => {
       w.lugar = w.proxLugar();
-    }, moldes: ["{P} atravessou {L2} em direção ao esconderijo de {A}.", "{P} partiu rumo a {L2} sem olhar para trás.", "{P} seguiu em busca de {A} até {L2}."] },
+    }, moldes: ["{P} atravessou {L2} em direção ao esconderijo de {A}.", "{P} partiu rumo a {L2} sem olhar para trás.", "{P} seguiu em busca de {A} até {L2}.", "{P} viajou dias inteiros até chegar a {L2}.", "{P} deixou {L} para trás e partiu para {L2}."] },
     "N3.busca": { pre: (w) => w.T, efeito: () => {
-    }, moldes: ["{P} vasculhou {L} em busca de qualquer sinal de {O}.", "{P} procurou {A} por toda {L}."] },
+    }, moldes: ["{P} vasculhou {L} em busca de qualquer sinal de {O}.", "{P} procurou {A} por tod{a:L} {L}.", "{P} procurou pistas de {O} em cada canto de {L}."] },
     "N4.obstaculo": { pre: (w) => w.T, efeito: (w) => {
       w.custos++;
-    }, moldes: ["Mas a ponte tinha caído, e o caminho estava bloqueado.", "Uma tempestade impediu {P} de seguir adiante.", "Por mais que tentasse, {P} não conseguia passar."] },
+    }, moldes: ["Mas a ponte tinha caído, e o caminho estava bloqueado.", "Uma tempestade impediu {P} de seguir adiante.", "Por mais que tentasse, {P} não conseguia passar.", "Os guardas não deixaram {P} passar.", "Um desabamento fechou o caminho até {L2}.", "Os guardas de {A} impediram {P} de entrar em {L2}."] },
     "N4.confronto": { pre: (w) => w.vivo.A && w.vivo.P, efeito: (w) => {
       w.ferido.P = true;
       w.custos++;
-    }, moldes: ["{A} atacou {P} antes que {ele:P} pudesse reagir.", "{P} e {A} lutaram até o chão tremer.", "{A} enfrentou {P} no meio de {L}."] },
+    }, moldes: ["{A} atacou {P} antes que {ele:P} pudesse reagir.", "{P} e {A} lutaram até o chão tremer.", "{A} enfrentou {P} no meio de {L}.", "{A} desafiou {P} para um duelo.", "{P} enfrentou {A} cara a cara.", "{A} atacou {P} no meio de {L}.", "{P} e {A} se enfrentaram diante de todos em {L}."] },
     "N4.cerco": { pre: (w) => w.vivo.A, efeito: (w) => {
       w.custos++;
-    }, moldes: ["Os homens de {A} cercaram {P} por todos os lados.", "{P} ficou encurralad{a:P} entre as paredes de {L}."] },
+    }, moldes: ["Os homens de {A} cercaram {P} por todos os lados.", "{P} ficou encurralad{a:P} entre as paredes de {L}.", "Os soldados de {A} fecharam todas as saídas.", "{P} se viu cercad{a:P} pelos aliados de {A}."] },
     "N5.pista": { pre: () => true, efeito: (w) => {
       w.sabe.add("pista");
-    }, moldes: ["{P} encontrou pegadas que levavam a {L2}.", "{P} notou uma marca estranha no chão de {L}."] },
+    }, moldes: ["{P} encontrou pegadas que levavam a {L2}.", "{P} notou uma marca estranha no chão de {L}.", "Um velho contou a {P} que tinha visto {A} rumo a {L2}."] },
     "N5.descoberta": { pre: (w) => w.sabe.has("pista") || w.mentira, efeito: (w) => {
       w.sabe.add("verdade");
       w.mentira = false;
-    }, moldes: ["{P} descobriu que {A} tinha escondido {O} em {L2}.", "{P} percebeu que tinha sido enganad{a:P} desde o começo.", "Foi então que a verdade veio à tona."] },
+    }, moldes: ["{P} descobriu que {A} tinha escondido {O} em {L2}.", "{P} percebeu que tinha sido enganad{a:P} desde o começo.", "Foi então que a verdade veio à tona.", "{P} descobriu onde {A} escondia {O}.", "Só então {P} entendeu o que {A} queria de verdade.", "{P} descobriu que {A} estava em {L2}.", "{P} descobriu que {O} nunca tinha saído de {L}."] },
     "N5.segredo": { pre: (w) => !!w.M, efeito: (w) => {
       w.sabe.add("segredo");
-    }, moldes: ["— Fui eu quem deixou {A} entrar — confessou {M}.", "{M} revelou a {P} o segredo de {O}."], so: (w) => !!w.M },
+    }, moldes: ["— Fui eu quem deixou {A} entrar — confessou {M}.", "{M} revelou a {P} o segredo de {O}.", "{M} confessou que conhecia {A} desde a juventude.", "— Eu sei onde {O} está — admitiu {M}.", "{M} revelou a {P} que {A} já tinha estado em {L}.", "— Eu sei quem levou {O} — confessou {M}."], so: (w) => !!w.M },
     "N9.mentira": { pre: (w) => w.vivo.A, efeito: (w) => {
       w.mentira = true;
       w.Q.push("verdade");
-    }, moldes: ["{A} mentiu sobre o paradeiro de {O}.", "{A} fingiu ser um aliado de {P}."] },
+    }, moldes: ["{A} mentiu sobre o paradeiro de {O}.", "{A} fingiu ser um aliado de {P}.", "{A} espalhou o boato de que {P} era um traidor.", "{A} enganou {P} com uma promessa falsa.", "{A} mentiu para {P} sobre {O}.", "{A} enganou {P} sobre o caminho até {L2}."] },
     "N10.encruzilhada": { pre: (w) => w.T, efeito: (w) => {
       w.dilema = true;
-    }, moldes: ["O caminho se dividia em duas trilhas.", "{P} podia salvar {B} ou alcançar {A}, mas não os dois."] },
+    }, moldes: ["O caminho se dividia em duas trilhas.", "{P} podia salvar {B} ou alcançar {A}, mas não as duas coisas.", "Havia dois caminhos, e só um levava a {A}.", "Em {L}, o caminho se dividia em dois.", "Na saída de {L}, havia duas trilhas."] },
     "N6.escolha": { pre: (w) => w.dilema, efeito: (w) => {
       w.dilema = false;
-    }, moldes: ["{P} escolheu a trilha da esquerda, deixando a outra para trás.", "Entre {B} e {O}, {P} ficou com {B}.", "{P} decidiu seguir sozinh{a:P}."] },
+    }, moldes: ["{P} escolheu a trilha da esquerda, deixando a outra para trás.", "Entre {B} e {O}, {P} ficou com {B}.", "{P} decidiu seguir sozinh{a:P}.", "{P} escolheu proteger {B} em vez de perseguir {A}.", "Sem hesitar, {P} preferiu o caminho mais curto."] },
     "N6.decisao": { pre: () => true, efeito: () => {
-    }, moldes: ["{P} decidiu enfrentar {A} de uma vez.", "Depois de muito pensar, {P} abriu mão do medo e avançou."] },
+    }, moldes: ["{P} decidiu enfrentar {A} de uma vez.", "Depois de muito pensar, {P} abriu mão do medo e avançou.", "{P} resolveu que não fugiria mais.", "Naquela noite, {P} tomou sua decisão: ia até o fim.", "{P} decidiu que enfrentaria {A} em {L}.", "{P} resolveu que não fugiria mais de {A}."] },
     "N7.sucesso": { pre: (w) => w.vivo.P, efeito: (w) => {
       w.objeto.dono = "P";
       w.fechar();
-    }, moldes: ["Por fim, {P} derrotou {A} e recuperou {O}.", "Finalmente, {P} conseguiu trazer {O} de volta."] },
+    }, moldes: ["Por fim, {P} derrotou {A} e recuperou {O}.", "Finalmente, {P} conseguiu trazer {O} de volta.", "{P} venceu {A} e retomou {O}."] },
     "N7.fracasso": { pre: () => true, efeito: (w) => {
       w.fechar();
-    }, moldes: ["{P} tentou com todas as forças, mas falhou.", "O plano deu errado, e {A} escapou com {O}."] },
+    }, moldes: ["{P} tentou com todas as forças, mas falhou.", "O plano deu errado, e {A} escapou com {O}.", "Apesar de tudo, {P} perdeu a luta.", "{A} venceu, e {P} ficou sem nada."] },
     "N7.acordo": { pre: (w) => w.vivo.A, efeito: (w) => {
       w.fechar();
-    }, moldes: ["No fim, {P} e {A} fizeram as pazes.", "{P} e {A} selaram um acordo de paz."] },
+    }, moldes: ["No fim, {P} e {A} fizeram as pazes.", "{P} e {A} selaram um acordo de paz.", "{P} e {A} chegaram a um acordo.", "Depois de muito discutir, {P} e {A} fizeram um pacto."] },
     "N7.resgate": { pre: (w) => !!w.B, efeito: (w) => {
       w.ferido.B = false;
       w.fechar();
-    }, moldes: ["{P} salvou {B} no último instante.", "{P} resgatou {B} das ruínas de {L}."], so: (w) => !!w.B },
+    }, moldes: ["{P} salvou {B} no último instante.", "{P} resgatou {B} das ruínas de {L}.", "{P} tirou {B} do perigo a tempo.", "No último segundo, {P} libertou {B}."], so: (w) => !!w.B },
     "N8.custo": { pre: () => true, efeito: () => {
-    }, moldes: ["A vitória custou caro: {P} nunca mais seria {a:P} mesm{a:P}.", "O preço da vitória foi alto para {P}."] },
+    }, moldes: ["A vitória custou caro: {P} nunca mais seria {a:P} mesm{a:P}.", "O preço da vitória foi alto para {P}.", "A vitória deixou cicatrizes em {P}.", "{P} venceu, mas perdeu muito pelo caminho."] },
     "N8.recompensa": { pre: () => true, efeito: () => {
-    }, moldes: ["Como recompensa, {L} inteira celebrou o nome de {P}.", "Em troca, {M} entregou a {P} a chave de {L}."] },
+    }, moldes: ["Como recompensa, {L} inteir{a:L} celebrou o nome de {P}.", "Em troca, {M} entregou a {P} a chave de {L}.", "Como recompensa, {P} recebeu a gratidão de todos.", "{P} foi recebid{a:P} com festa por todos."] },
     "N8.alteracao": { pre: () => true, efeito: () => {
-    }, moldes: ["Desde aquele dia, {L} nunca mais foi a mesma.", "Por isso, {P} passou a ser lembrad{a:P} por todos."] },
+    }, moldes: ["Desde aquele dia, {L} nunca mais foi {a:L} mesm{a:L}.", "Por isso, {P} passou a ser lembrad{a:P} por todos.", "Depois daquilo, {P} nunca mais foi {a:P} mesm{a:P}.", "A partir daquele dia, tudo mudou para {P}."] },
+    // v1.4: beats para sequências longas (cada sequência abre uma questão e a fecha)
+    "N1.regra": { pre: () => true, efeito: () => {
+    }, moldes: ["Em {L}, ninguém saía depois do anoitecer.", "A lei de {L} proibia carregar armas."] },
+    "N2.oportunidade": { pre: (w) => w.T, efeito: () => {
+    }, moldes: ["{P} ouviu falar de uma passagem secreta.", "Um velho mercador ofereceu ajuda a {P}.", "Um desconhecido ofereceu ajuda a {P}.", "Em {L}, {P} ouviu falar de uma passagem secreta.", "Um velho de {L} ofereceu ajuda a {P}."] },
+    "N3.fuga": { pre: (w) => w.vivo.P, efeito: () => {
+    }, moldes: ["{P} fugiu antes que {A} voltasse.", "{P} escapou por pouco, sem fôlego.", "{P} conseguiu fugir pela saída dos fundos.", "{P} correu sem olhar para trás.", "{P} escapou de {A} pela janela.", "{P} fugiu de {L} antes do amanhecer.", "{P} escapou das mãos de {A}.", "{P} fugiu de {A} pelos fundos de {L}.", "{P} escapou de {L} por uma passagem estreita."] },
+    "N4.bloqueio": { pre: (w) => w.T, efeito: (w) => {
+      w.custos++;
+    }, moldes: ["Os guardas de {A} bloquearam a entrada de {L}.", "Uma muralha de pedra bloqueava a passagem.", "Um portão de ferro trancava a entrada.", "A passagem estava bloqueada por rochas.", "Os guardas de {A} bloquearam a saída de {L}."] },
+    "N5.confirmacao": { pre: (w) => w.sabe.has("pista"), efeito: (w) => {
+      w.sabe.add("verdade");
+    }, moldes: ["As marcas confirmaram o que {P} suspeitava."] },
+    "N6.priorizacao": { pre: (w) => w.T, efeito: () => {
+    }, moldes: ["{P} decidiu que {O} vinha antes de tudo.", "Para {P}, recuperar {O} era o que mais importava agora.", "Acima de qualquer coisa, {P} queria {O} de volta.", "Para {P}, {B} vinha em primeiro lugar."] },
+    "N8.pendencia": { pre: () => true, efeito: () => {
+    }, moldes: ["Mas {A} ainda estava solt{a:A}, em algum lugar.", "Ainda assim, uma pergunta ficou sem resposta.", "Mas {A} ainda estava por aí.", "Nada estava resolvido de verdade."] },
+    "N10.nova_rota": { pre: (w) => w.T, efeito: () => {
+    }, moldes: ["{P} encontrou outro caminho, mais longo e mais perigoso.", "Sem alternativa, {P} seguiu por uma trilha esquecida.", "{P} tomou outro rumo, pelas montanhas.", "{P} encontrou um atalho que ninguém usava.", "Sem alternativa, {P} seguiu por uma trilha esquecida rumo a {L2}.", "{P} encontrou outro caminho até {L2}."] },
     "N11.dissipacao": { pre: () => true, efeito: () => {
-    }, moldes: ["Com o passar dos anos, o rancor entre {P} e {A} foi passando.", "Aos poucos, o medo de {P} se dissolveu."] }
+    }, moldes: ["Com o passar dos anos, o rancor entre {P} e {A} foi passando.", "Aos poucos, o medo de {P} se dissolveu.", "Com o tempo, a raiva de {P} desapareceu.", "Pouco a pouco, a dor de {P} foi passando."] }
   };
+  var T = (s) => new Set(s.split(" "));
+  var TRACOS_LUGAR = {
+    coberto: T("castelo cripta masmorra caverna torre templo santuário biblioteca academia taverna palácio estação escola fortaleza cabana catedral mina farol abadia"),
+    aberto: T("vila floresta montanha vale deserto ponte porto cidade ilha pântano praça mercado arena ruína jardim muralha oásis geleira vulcão aldeia capital fronteira estrada clareira cemitério"),
+    habitado: T("vila cidade aldeia capital porto mercado praça taverna academia escola palácio castelo estação abadia"),
+    queima: T("vila floresta castelo torre templo santuário biblioteca academia taverna palácio estação escola cabana catedral abadia mercado aldeia cidade capital navio jardim"),
+    desaba: T("castelo cripta masmorra caverna torre templo santuário biblioteca academia taverna palácio estação escola fortaleza cabana catedral mina farol abadia ponte muralha ruína")
+  };
+  var TRACOS_OBJETO = {
+    joia: T("anel colar amuleto medalhão tiara bracelete coroa talismã"),
+    arma: T("espada adaga escudo arco lança machado cajado báculo elmo"),
+    escrito: T("livro diário carta pergaminho grimório mapa tomo selo"),
+    magico: T("amuleto grimório orbe cristal talismã báculo cetro espelho máscara"),
+    guardavel: T("espada adaga anel colar amuleto mapa chave livro diário carta relicário coroa cetro medalhão pergaminho grimório cálice selo frasco máscara tiara bracelete talismã espelho cristal orbe tomo")
+  };
+  var CONHECIDOS_L = new Set(Object.values(TRACOS_LUGAR).flatMap((x) => [...x]).concat("navio arena cemitério".split(" ")));
+  var CONHECIDOS_O = new Set(Object.values(TRACOS_OBJETO).flatMap((x) => [...x]).concat("lanterna bússola baú cofre".split(" ")));
   var SILABAS = "a ka ki ko ku sa shi su ta to na ni no ha hi ho ma mi mo ya yu yo ra ri ro ru re ke se te ne me ze ji da do ga go ba bo".split(" ");
   var NOMES_BASE = "Kenji Sora Yuki Haru Rin Aiko Takeshi Mei Ren Hana Daichi Kaori Sakura Riku Akira Emi Kaito Nami Shun Yuna Gojo Megumi Nobara Yuji Maki Toji Naoya Sayaka Kenta Hiro Lin Rei Ayumi Shoto Mai Hinata Riko Kaede Tadashi Mizuki Ana Bruno Carla Diego Elisa Felipe Gabriela Heitor Iara João Lara Mateus Nina Otávio Paula Rafael Sofia Tiago Vitória".split(" ");
   var NOMES_GERADOS = SILABAS.flatMap((a) => SILABAS.map((b) => (a + b)[0].toUpperCase() + (a + b).slice(1)));
@@ -4936,13 +5026,13 @@ N11.extincao 0.5: sumir desaparecer
       const t = m.replace(/\{a:\w\}/g, "o").replace(/\{ele:\w\}/g, "ele").replace(/\{P\}/g, nomes[0]).replace(/\{A\}/g, nomes[1]).replace(/\{B\}/g, nomes[2]).replace(/\{M\}/g, nomes[3]).replace(/\{O\}/g, "o " + rnd.escolher(BANCO.objetos)).replace(/\{L2?\}/g, "a " + rnd.escolher(BANCO.lugares));
       return { t, nomes };
     };
-    for (const [chave, b] of Object.entries(BEATS)) for (const m of b.moldes) for (let k = 0; k < 3; k++) {
+    for (const [chave2, b] of Object.entries(BEATS)) for (const m of b.moldes) for (let k = 0; k < 3; k++) {
       const { t, nomes } = preencherMascarado(m);
-      itens.push({ texto: t, chave, mascarar: nomes });
+      itens.push({ texto: t, chave: chave2, mascarar: nomes });
     }
-    for (const [chave, lst] of Object.entries(MODELOS_PAPEL)) for (const m of lst) for (let k = 0; k < 2; k++) {
+    for (const [chave2, lst] of Object.entries(MODELOS_PAPEL)) for (const m of lst) for (let k = 0; k < 2; k++) {
       const { t, nomes } = preencherMascarado(m);
-      itens.push({ texto: t, chave, mascarar: nomes });
+      itens.push({ texto: t, chave: chave2, mascarar: nomes });
     }
     for (const linha of VERBOS_OPERACAO.trim().split("\n")) {
       const m = linha.match(/^(N\d+)\.(\w+) [\d.]+: (.+)$/);
@@ -5154,7 +5244,34 @@ N11.extincao 0.5: sumir desaparecer
     [/\b(todos se conheciam|todo mundo se conhecia|como sempre|como de costume|como todos os dias)\b/i, "N1", "normalidade", 0.66, "como sempre"],
     [/\b(\S+ (horas|dias|semanas|meses|anos) depois|pouco depois|mais tarde)\b.*\bainda\b/i, "N8", "alteracao", 0.62, "tempo depois, ainda…"],
     [/\b(saltou para trás|pulou para trás|se esquivou|esquivou-se|desviou do golpe|desviou-se)\b/i, "N3", "fuga", 0.6, "esquiva"],
-    [/\b(passou (a um palmo|raspando|de raspão|rente)|por um triz|por pouco não|quase (o |a )?(acertou|atingiu|matou|pegou))\b/i, "N2", "ameaca", 0.66, "por um triz"]
+    [/\b(passou (a um palmo|raspando|de raspão|rente)|por um triz|por pouco não|quase (o |a )?(acertou|atingiu|matou|pegou))\b/i, "N2", "ameaca", 0.66, "por um triz"],
+    // v1.4: construções de enredo frequentes em histórias longas (cada uma marca o começo ou o fim de uma sequência)
+    [/\b(partiu|partiram|parti|seguiu viagem|seguiram viagem|pôs-se a caminho|se pôs a caminho) (rumo|para|em direção|com destino|em busca)\b/i, "N3", "travessia", 0.8, "partir rumo a"],
+    [/\b(jurou|juraram|jurei|prometeu|prometeram|prometi) que (traria|ia|iria|faria|voltaria|encontraria|recuperaria|salvaria|vingaria)\b/i, "N3", "objetivo", 0.8, "jurou que traria"],
+    [/\b(decidiu|decidiram|resolveu|resolveram) (ir atrás|procurar|buscar|recuperar|encontrar|resgatar|perseguir|caçar)\b/i, "N3", "intencao", 0.82, "decidiu ir atrás"],
+    [/\b(explicou|mostrou|desenhou|ensinou|indicou) .{0,25}\b(o caminho|a rota|a trilha|um plano|o plano)\b/i, "N3", "plano", 0.8, "explicou o caminho"],
+    [/\b(tempestade|incêndio|terremoto|enchente|inundação|explosão|avalanche|nevasca|praga|epidemia)\b.{0,30}\b(caiu|atingiu|destruiu|se espalhou|varreu|devastou|tomou conta)\b/i, "N2", "crise", 0.8, "a tempestade caiu"],
+    [/\b(caminho|passagem|estrada|ponte|entrada|saída|porta|portão) (estava|estavam|ficou|ficaram|tinha sido) (bloquead|fechad|interditad|destruíd|caíd)/i, "N4", "bloqueio", 0.8, "o caminho estava bloqueado"],
+    [/\b(fizeram|fizemos|fazer|fez) as pazes\b/i, "N7", "acordo", 0.82, "fazer as pazes"],
+    [/\b(ninguém (saía|entrava|podia|ousava)|(a lei|a regra|o costume|a tradição) d[aeo]s? .{1,30} (proibia|obrigava|mandava|exigia|permitia))\b/i, "N1", "regra", 0.8, "ninguém saía / a lei proibia"],
+    [/\b(ouviu|ouviram|ouvi) falar d[eaos]|(ofereceu|ofereceram|oferecia) (ajuda|abrigo|uma chance|uma saída)\b/i, "N2", "oportunidade", 0.78, "ouviu falar de"],
+    [/\b(conseguiu|conseguiram|consegui) (fugir|escapar|sair|se esconder)\b/i, "N3", "fuga", 0.84, "conseguiu fugir"],
+    [/\b(era|é|seria) o que mais importava|\bvinha antes de tudo|acima de qualquer coisa|\bem primeiro lugar\b/i, "N6", "priorizacao", 0.8, "o que mais importava"],
+    [/\b(ainda estava|ainda estavam|continuava|continuavam) (solt|livre|à solta|por aí|em algum lugar)|\bficou sem resposta\b|\bnada estava resolvido\b/i, "N8", "pendencia", 0.8, "ainda estava solto"],
+    [/\b(encontrou|achou|tomou|pegou) (outro|um novo|um outro|um) (caminho|rumo|atalho)|\bsem alternativa\b|\bpor uma trilha (esquecida|abandonada|estreita)/i, "N10", "nova_rota", 0.84, "outro caminho"],
+    [/\bnunca mais (foi|seria|seriam|foram|era) (o|a|os|as) mesm[oa]s?\b|\ba partir daquele (dia|momento|instante)\b/i, "N8", "alteracao", 0.8, "nunca mais foi o mesmo"],
+    [/\b(libertou|libertaram|libertei|resgatou|resgataram)\b|\btirou .{1,25} do perigo\b/i, "N7", "resgate", 0.8, "libertou / tirou do perigo"],
+    [/\b(fizeram|fizemos|selaram|firmaram) (um|o) (pacto|acordo|trato)\b|\bchegaram a um acordo\b/i, "N7", "acordo", 0.82, "fizeram um pacto"],
+    [/\b(foi|foram) (recebid|aclamad|celebrad|homenagead)[oa]s? (como (herói|heroína|heróis)|com festa)\b/i, "N8", "recompensa", 0.8, "recebido como herói"],
+    [/\bnunca se separavam\b|\bconfiava em .{1,20} mais do que\b/i, "N1", "vinculo", 0.78, "nunca se separavam"],
+    [/\bdesafiou .{1,25} (para|a) (um|uma) (duelo|luta|combate|batalha)\b/i, "N4", "confronto", 0.82, "desafiou para um duelo"],
+    [/\b(espalhou|espalharam) (o|um) boato\b|\bpromessa falsa\b/i, "N9", "mentira", 0.8, "espalhou o boato"],
+    [/\bse viu (cercad|encurralad)/i, "N4", "cerco", 0.82, "se viu cercado"],
+    [/\b(correu|fugiu|escapou|disparou) sem olhar para trás\b/i, "N3", "fuga", 0.84, "correu sem olhar para trás"],
+    [/\bnão (deixou|deixaram|deixava|deixavam) .{1,25} passar\b/i, "N4", "bloqueio", 0.8, "não deixaram passar"],
+    [/\bmas perdeu muito\b|\bcustou caro\b/i, "N8", "custo", 0.78, "custou caro"],
+    [/\b(tinha|havia|tinham|haviam) (desaparecido|sumido)\b/i, "N2", "perda", 0.78, "tinha desaparecido"],
+    [/\b(a situação|as coisas|tudo) (piorou|ficou pior|se complicou)|\bcomo se não bastasse\b/i, "N2", "escalacao", 0.82, "a situação piorou"]
   ].map(([re, ...r]) => [u(re), ...r]);
   var ESTATIVOS = new Set("manter conservar guardar repousar jazer permanecer vigorar existir habitar morar viver residir pertencer manter-se".split(" "));
   var ANTES = u(/\b((anos|séculos|meses|dias|décadas|tempos|gerações) (antes|atrás)|muito tempo atrás|outrora|há (muito|séculos|anos|décadas))\b/i);
@@ -5228,6 +5345,10 @@ N11.extincao 0.5: sumir desaparecer
     if (/\b(cumprimentou|saudou|despediu-se)\b/i.test(texto)) return "D5.7";
     return "D5.1";
   }
+  var ATMOSFERA = u(/^(?:[^,]{0,40},\s*)?(?:o|a|os|as|um|uma|nenhuma|nenhum)\s+(?:chuva|tempestade fina|vento|brisa|céu|nuvens?|sol|lua|estrelas?|névoa|neblina|frio|calor|ar|silêncio|noite|tarde|manhã|bando de pássaros|corvo|pétalas|música|cheiro|luz|luzes|primeiras luzes|horas|fim de tarde|chuva fina)\b/i);
+  var ATMO_VERBO = u(/\b(passavam|caíam|subia|escondia|aumentava|pesava|brilhavam|estava|estavam|era|eram|cobria|cobriam|trazia|caía|caiu|começou a cair|brilhava|brilhavam|iluminava|soprava|sopravam|passava|mudou de direção|cruzou o céu|enchiam|tingia|pairava|vinha|vinham|batia|tomou conta|não parava|aquecia|se acendiam|custavam|rangia|grasnou|nasceu|se punha|voavam|cheirava|sumiu|continuava|chegou)\b/i);
+  var EMOCAO_INTERIOR = u(/\b(?:(?:uma onda|um arrepio|uma pontada|um aperto|um calafrio) de (?:medo|raiva|alívio|esperança|culpa|saudade|tristeza|angústia|mágoa|pavor|desespero|ciúme|insegurança|orgulho|ternura|paz|coragem|calma|alegria|vergonha|ódio|nervosismo|ansiedade|emoção|emoções|lágrimas|dor)\s+(?:atravessou|tomou conta de|invadiu|percorreu|subiu por)|(?:tentou|tentava|tentaram) (?:disfarçar|esconder|controlar|conter|engolir) (?:o|a|os|as|seu|sua|seus|suas) (?:medo|raiva|alívio|esperança|culpa|saudade|tristeza|angústia|mágoa|pavor|desespero|ciúme|insegurança|orgulho|ternura|paz|coragem|calma|alegria|vergonha|ódio|nervosismo|ansiedade|emoção|emoções|lágrimas|dor))\b/gi);
+  var GESTO_SOMATICO = u(/\b(?:(?:as mãos|os joelhos|as pernas|a voz|o queixo|os lábios|o corpo|os dedos)\s+(?:tremiam|tremia|tremeram|tremeu|falharam|falhou|cederam|vacilaram)|(?:o coração|o peito|a garganta|o estômago)\s+(?:disparou|disparava|apertou|apertava|acelerou|fechou|afundou|gelou|deu um salto)|soltou o ar|soltou um suspiro|prendeu a respiração|respirou fundo|cerrou os punhos|baixou os olhos|desviou o olhar|mordeu o lábio|engoliu em seco|endireitou os ombros|levantou a cabeça|fechou os olhos|sorriu sem vontade|sorriu de leve|riu sem perceber|a respiração falhou|os olhos se encheram de lágrimas)\b/gi);
   function candidatos(f, info) {
     const c = /* @__PURE__ */ new Map();
     const add2 = (n, papel, s, pista, extra = {}) => {
@@ -5254,8 +5375,15 @@ N11.extincao 0.5: sumir desaparecer
       const k = texto.slice(2).search(/\s[—–]\s/);
       return k >= 0 ? k + 2 : texto.length;
     })() : 0;
+    const comSer = (info?.menc || []).some((m) => m.categoria === "personagem") || /\b(ele|ela|eles|elas|eu|nós|você|vocês)\b/i.test(texto);
+    if (!comSer && ATMOSFERA.test(texto) && ATMO_VERBO.test(texto.replace(/^[^,]{0,40},\s*/, ""))) return c;
+    if (!comSer && /^\s*(?:(?:dias|semanas|meses|anos|décadas) se passaram|um ano se passou|muito tempo depois|as estações mudaram|o tempo passou|a vida seguiu)\b/i.test(texto)) return c;
+    const somatico = [...texto.matchAll(GESTO_SOMATICO), ...texto.matchAll(EMOCAO_INTERIOR)].map((m) => [m.index, m.index + m[0].length]);
+    const interiorEmocional = somatico.length > 0 && EMOCAO_INTERIOR.test(texto);
+    EMOCAO_INTERIOR.lastIndex = 0;
     for (let k = 0; k < toks.length; k++) {
       const tk = toks[k];
+      if (somatico.some(([a, b]) => tk.ini >= a && tk.ini < b)) continue;
       const lemas = lemasDe(tk.t);
       if (!lemas.length) continue;
       let tempo = tempoDe(tk.t);
@@ -5340,7 +5468,7 @@ N11.extincao 0.5: sumir desaparecer
         }
       }
     }
-    if (RX.tent.test(texto)) {
+    if (RX.tent.test(texto) && !interiorEmocional) {
       add2("N3", "objetivo", 0.55 * fatorFala, "tentativa");
       if (RX.adv.test(texto) || RX.falha.test(texto)) add2("N4", "obstaculo", 0.62 * fatorFala, "tentativa frustrada");
     }
@@ -5511,9 +5639,9 @@ N11.extincao 0.5: sumir desaparecer
           if (e < -8) continue;
           const bonus = s === "∅" ? 0 : 0.8 * (TR[mem]?.[s] || 0);
           const m2 = s === "∅" ? mem : s;
-          const chave = `${s}|${m2}`;
+          const chave2 = `${s}|${m2}`;
           const total = v + e + bonus;
-          if (!nv.has(chave) || nv.get(chave).v < total) nv.set(chave, { v: total, trilha: [...trilha, s] });
+          if (!nv.has(chave2) || nv.get(chave2).v < total) nv.set(chave2, { v: total, trilha: [...trilha, s] });
         }
       }
       V = new Map([...nv].sort((a, b) => b[1].v - a[1].v).slice(0, 40));
@@ -6266,8 +6394,8 @@ N11.extincao 0.5: sumir desaparecer
     }
     const RANK = { antes: 0, agora: 1, depois: 2 };
     const fabula = situacoes.filter((x) => !x.virtual && !x.relatado).map((x) => x.id).sort((a, b) => (RANK[situacoes[a].ordem] ?? 1) - (RANK[situacoes[b].ordem] ?? 1) || situacoes[a].frase - situacoes[b].frase);
-    const carga = (o) => CARGA[`${o.n}.${o.papel}`] ?? CARGA[o.n] ?? 0;
-    const sinal = (x) => x > 0 ? "+" : x < 0 ? "−" : "=";
+    const carga2 = (o) => CARGA[`${o.n}.${o.papel}`] ?? CARGA[o.n] ?? 0;
+    const sinal2 = (x) => x > 0 ? "+" : x < 0 ? "−" : "=";
     const cenasC1 = [];
     {
       let ini = 0;
@@ -6275,10 +6403,10 @@ N11.extincao 0.5: sumir desaparecer
         const ops = [];
         for (let k = a; k <= b; k++) if (opPorFrase[k]?.principal) ops.push(opPorFrase[k].principal);
         if (!ops.length && b - a < 1) return;
-        const cs = ops.map(carga).filter((x) => x !== 0);
+        const cs = ops.map(carga2).filter((x) => x !== 0);
         const inicio = cs.length ? cs[0] : 0;
         const fim = cs.length ? cs[cs.length - 1] : 0;
-        cenasC1.push({ cena: cenasC1.length, frases: [a, b], operacoes: ops.map((o) => o.sigla), inicio: sinal(inicio), fim: sinal(fim), virada: cs.length >= 2 && inicio !== fim, tensaoMax: Math.max(0, ...tensao.slice(a, b + 1)) });
+        cenasC1.push({ cena: cenasC1.length, frases: [a, b], operacoes: ops.map((o) => o.sigla), inicio: sinal2(inicio), fim: sinal2(fim), virada: cs.length >= 2 && inicio !== fim, tensaoMax: Math.max(0, ...tensao.slice(a, b + 1)) });
       };
       frases.forEach((f, i) => {
         if (quebras[i]) {
@@ -6501,6 +6629,292 @@ N11.extincao 0.5: sumir desaparecer
     };
   }
 
+  // engine/src/estrutura.js
+  var TEMPO_CENA = /^(?:na manhã seguinte|no dia seguinte|horas depois|algumas horas depois|ao cair da noite|pouco depois|quando o sol nasceu|mais tarde|ao amanhecer|naquela (?:mesma )?noite|de madrugada|ao meio-dia|dois dias depois|dias depois|dias se passaram|enquanto isso|à noite|na noite seguinte|minutos depois|logo depois|depois disso|no outro dia|ao entardecer|naquela tarde|naquela manhã|na mesma hora|em outro lugar|do outro lado)/i;
+  var TEMPO_GERAL = /^(?:num[a]? (?:manhã|tarde|noite|madrugada|dia|domingo|segunda|sexta)|certa (?:noite|manhã|tarde|vez|madrugada)|certo dia|à (?:tarde|noite)|na (?:primavera|manhã|tarde|noite|madrugada|semana seguinte|véspera)|no (?:verão|inverno|outono|fim da tarde|fim do dia|fim de semana|anoitecer|entardecer)|ao (?:anoitecer|entardecer|amanhecer|chegar|voltar|acordar)|quando (?:anoiteceu|amanheceu|escureceu)|horas mais tarde|dias mais tarde|na hora seguinte|no instante seguinte|um dia depois|uma semana depois|duas semanas depois|três dias depois)\b/i;
+  var TEMPO_GRANDE = /^(?:meses se passaram|um ano se passou|anos se passaram|anos depois|meses depois|semanas (?:se passaram|depois)|muito tempo depois|as estações mudaram|com o passar dos anos|uma década)/i;
+  var TITULO_ARCO = /^\s*(?:arco|parte|livro|volume|saga|temporada)\b/i;
+  var DESCRICAO_LUGAR = /^(?:o|a|os|as)\s+[\p{L}-]+\s+(?:era|estava|parecia|continuava|permanecia)\b/iu;
+  var FECHA = /* @__PURE__ */ new Set(["N5.descoberta", "N5.confirmacao", "N5.identificacao", "N5.decifracao", "N5.desmistificacao", "N6.escolha", "N6.priorizacao", "N6.decisao", "N3.fuga", "N3.objetivo", "N3.intencao", "N3.plano", "N3.correcao", "N10.nova_rota", "N11.dissipacao", "N11.tregua", "N11.desistencia"]);
+  var ABRE = /* @__PURE__ */ new Set(["N2", "N4", "N9", "N10.encruzilhada", "N10.divisao", "N10.dilema_aberto", "N10.multiplas", "N5.segredo", "N3.busca", "N3.perseguicao"]);
+  var chave = (op) => op ? `${op.n}.${op.papel}` : null;
+  var fecha = (op) => !!op && (FECHA.has(chave(op)) || op.n === "N7" || op.n === "N8");
+  var abre = (op) => !!op && (ABRE.has(chave(op)) || ABRE.has(op.n)) && !FECHA.has(chave(op));
+  var carga = (op) => op ? CARGA[chave(op)] ?? CARGA[op.n] ?? 0 : 0;
+  var sinal = (x) => x > 0 ? "+" : x < 0 ? "−" : "=";
+  function detectarEstrutura(resultado, opcoes = {}) {
+    const usarMarcas = opcoes.usarMarcadores !== false;
+    const frases = resultado.frases;
+    const cam = resultado.camadas;
+    if (!cam) return null;
+    const ops = cam.c1.operacoes;
+    const opDe = (i) => {
+      const p = cam.porFrase[i]?.c1?.principal;
+      return p != null ? ops[p] : null;
+    };
+    const marca = (i) => frases[i].tipo === "quebra" || frases[i].tipo === "titulo";
+    const idx = frases.map((_, i) => i).filter((i) => !marca(i));
+    if (!idx.length) return { beats: [], cenas: [], sequencias: [], atos: [], arcos: [], porFrase: [] };
+    const lugaresDe = (i) => (frases[i].entidades || []).filter((m) => m.categoria === "lugar").map((m) => m.nome.toLowerCase());
+    const seresDe = (i) => (frases[i].entidades || []).filter((m) => m.categoria === "personagem" || m.categoria === "criatura").map((m) => m.nome);
+    const antesMarca = {}, tituloArco = {};
+    {
+      let pendente = null, arcoPend = false;
+      frases.forEach((f, i) => {
+        if (marca(i)) {
+          pendente = f.tipo;
+          if (f.tipo === "titulo" && TITULO_ARCO.test(f.texto)) arcoPend = true;
+          return;
+        }
+        if (pendente) {
+          antesMarca[i] = pendente;
+          if (arcoPend) tituloArco[i] = true;
+        }
+        pendente = null;
+        arcoPend = false;
+      });
+    }
+    const sinais = idx.map((i, k) => {
+      const t = frases[i].texto.trim();
+      const op = opDe(i);
+      return {
+        i,
+        op,
+        t,
+        quebra: usarMarcas && !!antesMarca[i],
+        titulo: usarMarcas && antesMarca[i] === "titulo",
+        tituloArco: usarMarcas && !!tituloArco[i],
+        tempo: TEMPO_CENA.test(t) || TEMPO_GERAL.test(t),
+        tempoGrande: TEMPO_GRANDE.test(t),
+        descricao: DESCRICAO_LUGAR.test(t),
+        lugares: lugaresDe(i),
+        seres: seresDe(i),
+        paragrafo: k > 0 && frases[i].paragrafo !== frases[idx[k - 1]].paragrafo
+      };
+    });
+    const inicioCena = new Array(sinais.length).fill(false);
+    inicioCena[0] = true;
+    const pontoCena = sinais.map(() => 0);
+    let lugarAtual = null, moveu = false;
+    for (let k = 0; k < sinais.length; k++) {
+      const s = sinais[k];
+      let p = 0;
+      if (k > 0) {
+        if (s.quebra) p += 1;
+        if (s.tempo || s.tempoGrande) p += 0.7;
+        const lugarNovo = s.lugares.find((l) => l !== lugarAtual);
+        if (lugarNovo && lugarAtual && s.descricao && !s.op?.n?.startsWith("N3")) {
+          p += moveu ? 0.6 : 0.5;
+          s.mudouLugar = true;
+        }
+        if (s.descricao && !sinais[k - 1].tempo) p += 0.15;
+        const quem = (x) => [x.op?.agente, x.op?.alvo].filter((n) => n && x.seres.includes(n));
+        const antes = new Set(sinais.slice(Math.max(0, k - 4), k).flatMap(quem));
+        const depois = new Set(sinais.slice(k, k + 4).flatMap(quem));
+        if (antes.size && depois.size) {
+          const inter = [...depois].filter((x) => antes.has(x)).length;
+          if (inter / (/* @__PURE__ */ new Set([...antes, ...depois])).size < 0.2) {
+            p += 0.25;
+            s.mudouElenco = true;
+          }
+        }
+        if (s.paragrafo) p += 0.1;
+        const ultimoInicio = inicioCena.lastIndexOf(true, k - 1);
+        if (!s.quebra && k - ultimoInicio < 2) p = Math.min(p, 0.4);
+        if (!s.quebra && !sinais.slice(ultimoInicio, k).some((x) => x.op)) p = Math.min(p, 0.4);
+      }
+      pontoCena[k] = p;
+      if (k > 0 && p >= 0.6) {
+        inicioCena[k] = true;
+        moveu = false;
+        lugarAtual = null;
+      }
+      if (s.op && s.op.n === "N3" && /travessia|fuga|perseguicao/.test(s.op.papel)) moveu = true;
+      if (s.lugares.length) lugarAtual = s.lugares[s.lugares.length - 1];
+    }
+    const nOps = sinais.filter((x) => x.op).length;
+    const nCues = inicioCena.filter(Boolean).length;
+    const modoConteudo = nOps >= 6 && nCues / nOps < 0.15;
+    const cortesPorEnredo = nOps >= 4;
+    if (cortesPorEnredo) {
+      let ultimoOp = null, resolveu = false;
+      for (let k = 1; k < sinais.length; k++) {
+        const op = sinais[k].op;
+        if (!op) continue;
+        if (op.n === "N7") resolveu = true;
+        let corta = false;
+        if (ultimoOp && fecha(ultimoOp) && !["N7", "N8", "N11"].includes(op.n) && !(op.n === "N3" && op.papel === "plano") && !(fecha(op) && op.n === ultimoOp.n)) corta = true;
+        if (resolveu && op.n === "N1" && ultimoOp && ultimoOp.n !== "N1") corta = true;
+        if (corta) {
+          const ini0 = inicioCena.lastIndexOf(true, k);
+          if (!sinais.slice(ini0, k).some((x) => x.op)) corta = false;
+        }
+        if (corta) {
+          let ini = k;
+          while (ini - 1 > 0 && !sinais[ini - 1].op && (sinais[ini - 1].descricao || sinais[ini - 1].tempo || sinais[ini - 1].tempoGrande)) ini--;
+          inicioCena[ini] = true;
+          if (op.n === "N1") resolveu = false;
+        }
+        ultimoOp = op;
+      }
+    }
+    const blocos = (inicios) => {
+      const r = [];
+      inicios.forEach((v, k) => {
+        if (v) r.push([k, k]);
+        else r[r.length - 1][1] = k;
+      });
+      return r;
+    };
+    const cenasK = blocos(inicioCena);
+    const beatsK = [];
+    for (const [a, b] of cenasK) {
+      const comOp = [];
+      const apoio = (x) => x.descricao && x.op.n === "N1" && (x.op.pistas || []).every((p) => p === "estado vigente");
+      for (let k = a; k <= b; k++) if (sinais[k].op && !apoio(sinais[k])) comOp.push(k);
+      if (!comOp.length) {
+        beatsK.push([a, b]);
+        continue;
+      }
+      comOp.forEach((k, j) => beatsK.push([j === 0 ? a : k, j + 1 < comOp.length ? comOp[j + 1] - 1 : b]));
+    }
+    const inicioArco = sinais.map((s, k) => k === 0);
+    const cenaDe = (k) => cenasK.findIndex(([a, b]) => k >= a && k <= b);
+    for (let c = 1; c < cenasK.length; c++) {
+      const [a] = cenasK[c];
+      const s = sinais[a];
+      if (s.tituloArco) {
+        inicioArco[a] = true;
+        continue;
+      }
+      const [pa, pb] = cenasK[c - 1];
+      const resolveuAntes = sinais.slice(Math.max(0, pa - 4), pb + 1).some((x) => x.op && (x.op.n === "N7" || x.op.n === "N8"));
+      const novoComeco = sinais.slice(a, Math.min(cenasK[c][1] + 1, a + 4)).some((x) => x.op && x.op.n === "N1");
+      if (resolveuAntes && (s.tempoGrande || novoComeco && (s.titulo || s.tempo || modoConteudo))) inicioArco[a] = true;
+    }
+    const arcosK = blocos(inicioArco);
+    const inicioAto = sinais.map(() => false);
+    const inicioSeq = sinais.map(() => false);
+    const infoAtos = [];
+    for (const [aa, ab] of arcosK) {
+      const cs = cenasK.filter(([a]) => a >= aa && a <= ab);
+      const seqs = [];
+      let atual = [], temAbre = false;
+      cs.forEach(([a, b], j) => {
+        atual.push(j);
+        const opsC = [];
+        for (let k = a; k <= b; k++) if (sinais[k].op) opsC.push(sinais[k].op);
+        if (opsC.some(abre)) temAbre = true;
+        const ultima = opsC[opsC.length - 1];
+        if (fecha(ultima) && (temAbre || atual.length >= 2) || atual.length >= 4 || j === cs.length - 1) {
+          seqs.push(atual);
+          atual = [];
+          temAbre = false;
+        }
+      });
+      const opsArco = [];
+      for (let k = aa; k <= ab; k++) if (sinais[k].op) opsArco.push({ k, op: sinais[k].op });
+      const primeiroN2 = opsArco.find((x) => x.op.n === "N2");
+      const compromisso = primeiroN2 && opsArco.find((x) => x.k > primeiroN2.k && x.op.n === "N3");
+      const seqDe = (k) => seqs.findIndex((sq) => sq.some((j) => k >= cs[j][0] && k <= cs[j][1]));
+      let fimAto1 = compromisso ? seqDe(compromisso.k) : Math.max(0, Math.round(seqs.length * 0.25) - 1);
+      const ultimoN7 = [...opsArco].reverse().find((x) => x.op.n === "N7");
+      const decisao = ultimoN7 && [...opsArco].reverse().find((x) => x.k <= ultimoN7.k && x.op.n === "N6");
+      let iniAto3 = decisao ? seqDe(decisao.k) : ultimoN7 ? seqDe(ultimoN7.k) : Math.round(seqs.length * 0.75);
+      if (seqs.length >= 3) {
+        fimAto1 = Math.min(fimAto1, seqs.length - 3);
+        iniAto3 = Math.max(iniAto3, fimAto1 + 2);
+        iniAto3 = Math.min(iniAto3, seqs.length - 1);
+      }
+      const sinaisAto = { compromisso: compromisso ? idx[compromisso.k] : null, decisao: decisao ? idx[decisao.k] : null, climax: ultimoN7 ? idx[ultimoN7.k] : null, porPosicao: !compromisso || !ultimoN7 };
+      seqs.forEach((sq, s) => {
+        const k0 = cs[sq[0]][0];
+        inicioSeq[k0] = true;
+        if (s === 0 || seqs.length >= 3 && (s === fimAto1 + 1 || s === iniAto3)) inicioAto[k0] = true;
+      });
+      infoAtos.push(sinaisAto);
+    }
+    for (let k = 0; k < sinais.length; k++) if (inicioArco[k]) {
+      inicioAto[k] = true;
+      inicioSeq[k] = true;
+    }
+    const atosK = blocos(inicioAto);
+    const seqsK = blocos(inicioSeq);
+    const F = (k) => idx[k];
+    const faixa = ([a, b]) => [F(a), F(b)];
+    const opsEm = ([a, b]) => {
+      const r = [];
+      for (let k = a; k <= b; k++) if (sinais[k].op) r.push(sinais[k].op);
+      return r;
+    };
+    const cenas2 = cenasK.map((c, j) => {
+      const os = opsEm(c);
+      const cs = os.map(carga).filter((x) => x !== 0);
+      const acao = os.some((o) => ["N3", "N4", "N2"].includes(o.n) && !/fuga/.test(o.papel)) || !os.length;
+      const reacao = !acao || os.every((o) => ["N6", "N5", "N8", "N11", "N1"].includes(o.n));
+      const motivo = [];
+      const s = sinais[c[0]];
+      if (j === 0) motivo.push("início do texto");
+      else {
+        if (s.quebra) motivo.push(s.titulo ? "título" : "quebra de cena");
+        if (s.tempo || s.tempoGrande) motivo.push("salto de tempo");
+        if (s.mudouLugar) motivo.push("mudança de lugar");
+        if (s.mudouElenco) motivo.push("troca de elenco");
+        if (s.descricao) motivo.push("descrição de lugar");
+        if (!motivo.length) motivo.push("enredo: questão fechada, novo problema");
+        if (!motivo.length) motivo.push("enredo: questão fechada, novo problema");
+        if (s.paragrafo) motivo.push("parágrafo");
+      }
+      return {
+        indice: j,
+        frases: faixa(c),
+        tipo: reacao ? "reação" : "ação",
+        objetivo: os.find((o) => o.n === "N3")?.sigla || null,
+        conflito: os.find((o) => o.n === "N4" || o.n === "N2")?.sigla || null,
+        desfecho: os.length ? os[os.length - 1].sigla : null,
+        inicio: sinal(cs[0] ?? 0),
+        fim: sinal(cs[cs.length - 1] ?? 0),
+        virada: cs.length >= 1 && (cs.length >= 2 ? cs[0] !== cs[cs.length - 1] : true),
+        operacoes: os.map((o) => o.sigla),
+        motivo,
+        certeza: j === 0 || s.quebra ? 1 : Math.min(1, pontoCena[c[0]])
+      };
+    });
+    const beats = beatsK.map((b, j) => {
+      const os = opsEm(b);
+      return { indice: j, frases: faixa(b), operacao: os[0]?.sigla || null, papel: os[0]?.papelNome || null };
+    });
+    const sequencias = seqsK.map((s, j) => {
+      const os = opsEm(s);
+      const ab = os.find(abre), fe = [...os].reverse().find(fecha);
+      return { indice: j, frases: faixa(s), cenas: cenas2.filter((c) => c.frases[0] >= F(s[0]) && c.frases[0] <= F(s[1])).length, abre: ab?.sigla || null, fecha: fe?.sigla || null, completa: !!(ab && fe) };
+    });
+    const atos = [];
+    {
+      let n = 0, arcoAtual = -1;
+      atosK.forEach((a) => {
+        const arco = arcosK.findIndex(([x, y]) => a[0] >= x && a[0] <= y);
+        if (arco !== arcoAtual) {
+          n = 0;
+          arcoAtual = arco;
+        }
+        n++;
+        atos.push({ indice: atos.length, arco, numero: Math.min(3, n), frases: faixa(a), nome: ["Ato I · apresentação", "Ato II · complicação", "Ato III · clímax e desfecho"][Math.min(3, n) - 1], sinais: infoAtos[arco] });
+      });
+    }
+    const arcos = arcosK.map((a, j) => {
+      const os = opsEm(a);
+      const s = sinais[a[0]];
+      return { indice: j, frases: faixa(a), titulo: s.tituloArco ? frases[F(a[0]) - 1]?.texto?.trim() || null : null, resolve: os.filter((o) => o.n === "N7").map((o) => o.sigla).pop() || null, motivo: j === 0 ? "início do texto" : s.tituloArco ? "título de arco" : s.tempoGrande ? "resolução + grande salto de tempo" : "resolução + novo começo" };
+    });
+    const porFrase = frases.map(() => null);
+    const dentro = (lst, i) => lst.findIndex((x) => i >= x.frases[0] && i <= x.frases[1]);
+    idx.forEach((i) => {
+      porFrase[i] = { arco: dentro(arcos, i), ato: dentro(atos, i), seq: dentro(sequencias, i), cena: dentro(cenas2, i), beat: dentro(beats, i) };
+    });
+    return { beats, cenas: cenas2, sequencias, atos, arcos, porFrase, contagem: { arcos: arcos.length, atos: atos.length, sequencias: sequencias.length, cenas: cenas2.length, beats: beats.length } };
+  }
+
   // engine/src/index.js
   function registroPadrao() {
     const r = criarRegistro();
@@ -6674,6 +7088,7 @@ N11.extincao 0.5: sumir desaparecer
       }
     } else resultado.eventos = null;
     if (opcoes.camadas !== false) resultado.camadas = calcularCamadas(resultado);
+    if (resultado.camadas && opcoes.estrutura !== false) resultado.estrutura = detectarEstrutura(resultado);
     if (opcoes.sugestoes !== false) resultado.sugestoes = sugerir(resultado);
     return resultado;
   }
@@ -6865,8 +7280,8 @@ N11.extincao 0.5: sumir desaparecer
     }
   }
   function marcarRepeticoes(frases) {
-    const sinal = (t) => new Set(t.toLowerCase().match(/[a-zà-ÿ]{4,}/g) || []);
-    const conj = frases.map((f) => f.tipo === "narracao" ? sinal(f.texto) : /* @__PURE__ */ new Set());
+    const sinal2 = (t) => new Set(t.toLowerCase().match(/[a-zà-ÿ]{4,}/g) || []);
+    const conj = frases.map((f) => f.tipo === "narracao" ? sinal2(f.texto) : /* @__PURE__ */ new Set());
     for (let i = 0; i < frases.length; i++) {
       if (conj[i].size < 4) continue;
       for (let j = 0; j < i - 2; j++) {
@@ -7340,18 +7755,18 @@ canvas{display:block;cursor:crosshair}
     } catch {
     }
   }
-  function lerCorrecoes(chave) {
+  function lerCorrecoes(chave2) {
     try {
       const todas = temGM ? GM_getValue("correcoes", {}) : JSON.parse(globalThis.localStorage?.getItem("mn-correcoes") || "{}");
-      return todas[chave] || {};
+      return todas[chave2] || {};
     } catch {
       return {};
     }
   }
-  function salvarCorrecoes(chave, correcoes) {
+  function salvarCorrecoes(chave2, correcoes) {
     try {
       const todas = temGM ? GM_getValue("correcoes", {}) : JSON.parse(globalThis.localStorage?.getItem("mn-correcoes") || "{}");
-      todas[chave] = correcoes;
+      todas[chave2] = correcoes;
       if (temGM) GM_setValue("correcoes", todas);
       else globalThis.localStorage?.setItem("mn-correcoes", JSON.stringify(todas));
     } catch {
@@ -7359,16 +7774,16 @@ canvas{display:block;cursor:crosshair}
   }
 
   // userscript/src/ia.js
-  function criarChamadaClaude({ chave, modelo }) {
+  function criarChamadaClaude({ chave: chave2, modelo }) {
     return (prompt) => new Promise((resolve, reject) => {
-      if (!chave) return reject(new Error("Falta a chave da API nas configurações"));
+      if (!chave2) return reject(new Error("Falta a chave da API nas configurações"));
       if (typeof GM_xmlhttpRequest !== "function") return reject(new Error("GM_xmlhttpRequest indisponível"));
       GM_xmlhttpRequest({
         method: "POST",
         url: "https://api.anthropic.com/v1/messages",
         headers: {
           "content-type": "application/json",
-          "x-api-key": chave,
+          "x-api-key": chave2,
           "anthropic-version": "2023-06-01",
           "anthropic-dangerous-direct-browser-access": "true"
         },

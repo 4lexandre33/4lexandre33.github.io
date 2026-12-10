@@ -162,7 +162,7 @@ await new Promise((r) => setTimeout(r, 1500));
 console.log('camadas:', await p5.evaluate(() => document.getElementById('camN').textContent + ' | ' + document.getElementById('camRes').textContent + ' | ' + document.getElementById('camFases').textContent));
 console.log('curva pontos:', await p5.evaluate(() => document.querySelectorAll('#curva circle').length));
 console.log('C1 lista:', await p5.evaluate(() => [...document.querySelectorAll('#camLista .ent b')].map((x) => x.textContent).join(' | ')));
-for (const aba of ['cenas', 'act', 'q', 'c2', 'c3', 'c4', 'c5', 'arcos', 'coer']) {
+for (const aba of ['est', 'cenas', 'act', 'q', 'c2', 'c3', 'c4', 'c5', 'arcos', 'coer']) {
   await p5.evaluate((a) => document.querySelector(`#camAbas [data-aba="${a}"]`).click(), aba);
   console.log(`aba ${aba}:`, await p5.evaluate(() => document.getElementById('camLista').textContent.replace(/\s+/g, ' ').slice(0, 220)));
 }
@@ -196,6 +196,17 @@ await new Promise((r) => setTimeout(r, 1200));
 console.log('no editor:', await p5.evaluate(() => document.getElementById('texto').value.slice(0, 120)));
 await p5.evaluate(() => document.getElementById('escOut').scrollIntoView());
 await p5.screenshot({ path: '/tmp/v13.png' });
+// p8 · história longa em arcos + estrutura lida
+await p5.evaluate(() => { document.getElementById('escArcos').value = '3'; document.getElementById('escSeq').value = '3'; document.getElementById('escGo').click(); });
+await new Promise((r) => setTimeout(r, 6000));
+console.log('longa:', await p5.evaluate(() => document.getElementById('escOut').querySelector('p').textContent));
+await p5.evaluate(() => document.getElementById('escEditor').click());
+await new Promise((r) => setTimeout(r, 4000));
+console.log('estrutura lida:', await p5.evaluate(() => document.getElementById('camLista').textContent.replace(/\s+/g, ' ').slice(0, 300)));
+await p5.evaluate(() => document.getElementById('camAbas').scrollIntoView());
+await p5.screenshot({ path: '/tmp/v14.png' });
+await p5.evaluate(() => document.getElementById('escCat').click());
+console.log('catálogo:', await p5.evaluate(() => document.getElementById('escCatOut').textContent.slice(0, 200)));
 srv.close();
 console.log('erros:', erros);
 await b.close();

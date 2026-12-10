@@ -228,3 +228,38 @@ Mesma ficha + mesma semente = mesmo texto.
 **Biblioteca combinatória**: 59.932.655.565 frases geráveis e ~8,8 × 10²⁷ parágrafos, calculados pelo número (`fraseNumero(N)`), sem ocupar disco. Palavras reais continuam 54.225.151 formas: o português não tem 1 bilhão de palavras distintas; os bilhões estão nas combinações.
 
 **Leitor por protótipos** (`engine/src/sentido.js`): vetor de sentido (radicais, negação, conectores, campo semântico) comparado por cosseno com ~1.500 frases rotuladas (moldes do escritor + um protótipo por verbo em três tempos). No teste cego 4 (frases novas): 63% sozinho, contra 60% das regras. Combinado com as regras só onde elas não têm certeza, não melhorou o cego 4 e custou uma frase no texto real — por isso está **desligado nas decisões** e aparece como "segunda leitura" no detalhe da frase. Ele ganha força com um banco maior de frases reais rotuladas.
+
+## v1.4 · Combinações com sentido e história longa em níveis
+
+**Nem toda combinação faz sentido** — agora o motor sabe disso e registra.
+
+- **Traços** de cada lugar (coberto, aberto, habitado, queima, desaba) e objeto (joia, arma, escrito, mágico, guardável) e **exigências** por molde (`EXIGE`): "o teto de {L} desabou" pede lugar coberto; "em {L}, todos se conheciam" pede lugar habitado; "{M} revelou o segredo de {O}" pede objeto mágico.
+- **Regras gerais**: papéis diferentes têm nomes diferentes; o próximo lugar não é o atual; quem não está no elenco não aparece (sem mentor, nada de "{M}").
+- **Concordância de lugar**: "a ponte", "a capital", "toda a geleira / todo o castelo", "nunca mais foi a mesma / o mesmo".
+- **Catálogo** (`catalogoDeCombinacoes()`, `tools/catalogo.mjs`, `corpus/catalogo-combinacoes.json`): 165 moldes, cada um com frases brutas, frases com sentido, taxa e motivos de recusa. Total: 1.706.892.046.872 brutas → **1.702.475.117.626 com sentido (99,74%)**. `fraseNumero(N)` agora só percorre as válidas.
+- **Verificação de alto nível**: 990 frases sorteadas do catálogo (6 por molde) lidas de volta pelo motor — **100% com a operação certa**, 0 problemas de forma (sobra de molde, contração esquecida, espaço duplo).
+- O planejador só põe um beat onde existe frase que faz sentido ali; o realizador recusa moldes sem sentido e registra a recusa.
+
+**História longa** (`escreverLonga(ficha, leitor)`, campo "Arcos" no site):
+
+- **Arco** — história completa com objetivo, objeto, antagonista e lugares próprios; o desfecho de um arco liga ao próximo (pendência, mesmo objeto se fracassou).
+- **Ato** — I: mundo comum → gatilho → compromisso; II: sequências de complicação, com uma revelação no ponto médio; III: decisão → clímax → desfecho.
+- **Sequência** — uma questão aberta e fechada (busca → pista → descoberta; mentira → descoberta; encruzilhada → escolha; obstáculo → nova rota; confronto → fuga…).
+- **Cena** — tempo e lugar contínuos; abre com transição de tempo e/ou descrição do lugar; ação ou reação.
+- **Beat** — uma operação da Camada 1 + as frases de apoio (descrição, interior).
+- Cada frase sai registrada com `{arco, ato, seq, cena, beat}`. 12 arcos × 8 sequências: ~830 frases em ~1,5 s, leitor confirma 99% dos beats, 74% das frases diferentes entre si.
+
+**Leitor de estrutura** (`detectarEstrutura(resultado)`, aba "Estrutura" no site): faixas por nível, clique para ir à frase, cada cena com tipo, virada e motivo da fronteira (quebra, título, salto de tempo, mudança de lugar, troca de elenco, enredo: questão fechada → novo problema).
+
+**Números honestos** (`tools/estrutura.mjs`, `tools/estrutura-mao.mjs`):
+
+| Teste | arco | ato | sequência | cena | beat |
+|---|---|---|---|---|---|
+| Ida e volta, 16 histórias do próprio escritor, com marcadores | 100 | 99 | 100 | 100 | 99 |
+| Idem, sem marcadores | 100 | 98 | 97 | 100 | 99 |
+| Idem, sem marcadores e sem frases de transição de tempo | 100 | 95 | 90 | 58 | 100 |
+| **Duas histórias escritas à mão** (fora dos moldes) | 100 | 43 | 53 | 71 | — |
+
+(F1 %, fronteira exata.) A ida e volta mede o leitor contra o escritor que foi feito junto com ele: é alto porque os dois falam a mesma língua. O teste escrito à mão é o que vale para texto real — na primeira rodada deu arco 67 · ato 40 · sequência 53 · cena 48; depois das melhorias gerais (locuções de tempo do português, cortes por enredo) ficou no que está acima, e por ter sido visto uma vez já não é cego. Sem nenhuma pista de tempo ou lugar, dividir cenas é ambíguo até para pessoas — por isso os 58%.
+
+**Leitura de frases (Camada 1)** melhorou de quebra: expressões de enredo frequentes (partir rumo a, jurou que traria, fazer as pazes, ninguém saía, outro caminho, a situação piorou…), reações do corpo e atmosfera não contam mais como operação, palavras de função no começo da frase ("Pouco", "De", "Algumas") não viram nomes. Teste cego 4: **60% → 66%** (sem ajuste nele). Os demais conjuntos seguem em 100% / 100% / 96%, paráfrases 100%, texto real 100%, 8 funções do narrador 93%.

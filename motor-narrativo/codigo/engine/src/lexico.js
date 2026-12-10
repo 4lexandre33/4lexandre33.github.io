@@ -98,7 +98,7 @@ export const ESTRUTURA_INICIO = [
 
 export const QUEBRA_CENA = /^\s*([*~#\-=_•◇◆○●♦✦★☆+]\s*){3,}\s*$|^\s*[◇◆♦✦★☆❖]+\s*$/;
 
-export const TITULO = u(/^\s*(cap[íi]tulo|chapter|parte|pr[óo]logo|ep[íi]logo|interl[úu]dio)\b.{0,60}$/i);
+export const TITULO = u(/^\s*(?:(?:cap[íi]tulo|chapter|parte|pr[óo]logo|ep[íi]logo|interl[úu]dio)\b|(?:arco|livro|ato|volume|temporada|saga)\s+(?:[ivxlc]+|\d+|um|dois|tr[êe]s)\b).{0,60}$/i);
 
 /** Marcadores de ponto de vista comuns em fanfic: "POV Megumi", "Megumi's POV", "~ Gojo ~". */
 export const POV_CABECALHO = [

@@ -183,6 +183,33 @@ const EXPRESSOES = [
   [/\b(\S+ (horas|dias|semanas|meses|anos) depois|pouco depois|mais tarde)\b.*\bainda\b/i, 'N8', 'alteracao', 0.62, 'tempo depois, ainda…'],
   [/\b(saltou para trás|pulou para trás|se esquivou|esquivou-se|desviou do golpe|desviou-se)\b/i, 'N3', 'fuga', 0.6, 'esquiva'],
   [/\b(passou (a um palmo|raspando|de raspão|rente)|por um triz|por pouco não|quase (o |a )?(acertou|atingiu|matou|pegou))\b/i, 'N2', 'ameaca', 0.66, 'por um triz'],
+  // v1.4: construções de enredo frequentes em histórias longas (cada uma marca o começo ou o fim de uma sequência)
+  [/\b(partiu|partiram|parti|seguiu viagem|seguiram viagem|pôs-se a caminho|se pôs a caminho) (rumo|para|em direção|com destino|em busca)\b/i, 'N3', 'travessia', 0.8, 'partir rumo a'],
+  [/\b(jurou|juraram|jurei|prometeu|prometeram|prometi) que (traria|ia|iria|faria|voltaria|encontraria|recuperaria|salvaria|vingaria)\b/i, 'N3', 'objetivo', 0.8, 'jurou que traria'],
+  [/\b(decidiu|decidiram|resolveu|resolveram) (ir atrás|procurar|buscar|recuperar|encontrar|resgatar|perseguir|caçar)\b/i, 'N3', 'intencao', 0.82, 'decidiu ir atrás'],
+  [/\b(explicou|mostrou|desenhou|ensinou|indicou) .{0,25}\b(o caminho|a rota|a trilha|um plano|o plano)\b/i, 'N3', 'plano', 0.8, 'explicou o caminho'],
+  [/\b(tempestade|incêndio|terremoto|enchente|inundação|explosão|avalanche|nevasca|praga|epidemia)\b.{0,30}\b(caiu|atingiu|destruiu|se espalhou|varreu|devastou|tomou conta)\b/i, 'N2', 'crise', 0.8, 'a tempestade caiu'],
+  [/\b(caminho|passagem|estrada|ponte|entrada|saída|porta|portão) (estava|estavam|ficou|ficaram|tinha sido) (bloquead|fechad|interditad|destruíd|caíd)/i, 'N4', 'bloqueio', 0.8, 'o caminho estava bloqueado'],
+  [/\b(fizeram|fizemos|fazer|fez) as pazes\b/i, 'N7', 'acordo', 0.82, 'fazer as pazes'],
+  [/\b(ninguém (saía|entrava|podia|ousava)|(a lei|a regra|o costume|a tradição) d[aeo]s? .{1,30} (proibia|obrigava|mandava|exigia|permitia))\b/i, 'N1', 'regra', 0.8, 'ninguém saía / a lei proibia'],
+  [/\b(ouviu|ouviram|ouvi) falar d[eaos]|(ofereceu|ofereceram|oferecia) (ajuda|abrigo|uma chance|uma saída)\b/i, 'N2', 'oportunidade', 0.78, 'ouviu falar de'],
+  [/\b(conseguiu|conseguiram|consegui) (fugir|escapar|sair|se esconder)\b/i, 'N3', 'fuga', 0.84, 'conseguiu fugir'],
+  [/\b(era|é|seria) o que mais importava|\bvinha antes de tudo|acima de qualquer coisa|\bem primeiro lugar\b/i, 'N6', 'priorizacao', 0.8, 'o que mais importava'],
+  [/\b(ainda estava|ainda estavam|continuava|continuavam) (solt|livre|à solta|por aí|em algum lugar)|\bficou sem resposta\b|\bnada estava resolvido\b/i, 'N8', 'pendencia', 0.8, 'ainda estava solto'],
+  [/\b(encontrou|achou|tomou|pegou) (outro|um novo|um outro|um) (caminho|rumo|atalho)|\bsem alternativa\b|\bpor uma trilha (esquecida|abandonada|estreita)/i, 'N10', 'nova_rota', 0.84, 'outro caminho'],
+  [/\bnunca mais (foi|seria|seriam|foram|era) (o|a|os|as) mesm[oa]s?\b|\ba partir daquele (dia|momento|instante)\b/i, 'N8', 'alteracao', 0.8, 'nunca mais foi o mesmo'],
+  [/\b(libertou|libertaram|libertei|resgatou|resgataram)\b|\btirou .{1,25} do perigo\b/i, 'N7', 'resgate', 0.8, 'libertou / tirou do perigo'],
+  [/\b(fizeram|fizemos|selaram|firmaram) (um|o) (pacto|acordo|trato)\b|\bchegaram a um acordo\b/i, 'N7', 'acordo', 0.82, 'fizeram um pacto'],
+  [/\b(foi|foram) (recebid|aclamad|celebrad|homenagead)[oa]s? (como (herói|heroína|heróis)|com festa)\b/i, 'N8', 'recompensa', 0.8, 'recebido como herói'],
+  [/\bnunca se separavam\b|\bconfiava em .{1,20} mais do que\b/i, 'N1', 'vinculo', 0.78, 'nunca se separavam'],
+  [/\bdesafiou .{1,25} (para|a) (um|uma) (duelo|luta|combate|batalha)\b/i, 'N4', 'confronto', 0.82, 'desafiou para um duelo'],
+  [/\b(espalhou|espalharam) (o|um) boato\b|\bpromessa falsa\b/i, 'N9', 'mentira', 0.8, 'espalhou o boato'],
+  [/\bse viu (cercad|encurralad)/i, 'N4', 'cerco', 0.82, 'se viu cercado'],
+  [/\b(correu|fugiu|escapou|disparou) sem olhar para trás\b/i, 'N3', 'fuga', 0.84, 'correu sem olhar para trás'],
+  [/\bnão (deixou|deixaram|deixava|deixavam) .{1,25} passar\b/i, 'N4', 'bloqueio', 0.8, 'não deixaram passar'],
+  [/\bmas perdeu muito\b|\bcustou caro\b/i, 'N8', 'custo', 0.78, 'custou caro'],
+  [/\b(tinha|havia|tinham|haviam) (desaparecido|sumido)\b/i, 'N2', 'perda', 0.78, 'tinha desaparecido'],
+  [/\b(a situação|as coisas|tudo) (piorou|ficou pior|se complicou)|\bcomo se não bastasse\b/i, 'N2', 'escalacao', 0.82, 'a situação piorou'],
 ].map(([re, ...r]) => [u(re), ...r]);
 const ESTATIVOS = new Set('manter conservar guardar repousar jazer permanecer vigorar existir habitar morar viver residir pertencer manter-se'.split(' '));
 const ANTES = u(/\b((anos|séculos|meses|dias|décadas|tempos|gerações) (antes|atrás)|muito tempo atrás|outrora|há (muito|séculos|anos|décadas))\b/i);
@@ -278,6 +305,11 @@ function atoRelatado(texto) {
 
 // ───────────────────────── C1 · candidatos por frase ─────────────────────────
 
+/** v1.4: reação do corpo (as mãos tremiam, soltou o ar, cerrou os punhos) é interior, não operação de enredo. */
+const ATMOSFERA = u(/^(?:[^,]{0,40},\s*)?(?:o|a|os|as|um|uma|nenhuma|nenhum)\s+(?:chuva|tempestade fina|vento|brisa|céu|nuvens?|sol|lua|estrelas?|névoa|neblina|frio|calor|ar|silêncio|noite|tarde|manhã|bando de pássaros|corvo|pétalas|música|cheiro|luz|luzes|primeiras luzes|horas|fim de tarde|chuva fina)\b/i);
+const ATMO_VERBO = u(/\b(passavam|caíam|subia|escondia|aumentava|pesava|brilhavam|estava|estavam|era|eram|cobria|cobriam|trazia|caía|caiu|começou a cair|brilhava|brilhavam|iluminava|soprava|sopravam|passava|mudou de direção|cruzou o céu|enchiam|tingia|pairava|vinha|vinham|batia|tomou conta|não parava|aquecia|se acendiam|custavam|rangia|grasnou|nasceu|se punha|voavam|cheirava|sumiu|continuava|chegou)\b/i);
+const EMOCAO_INTERIOR = u(/\b(?:(?:uma onda|um arrepio|uma pontada|um aperto|um calafrio) de (?:medo|raiva|alívio|esperança|culpa|saudade|tristeza|angústia|mágoa|pavor|desespero|ciúme|insegurança|orgulho|ternura|paz|coragem|calma|alegria|vergonha|ódio|nervosismo|ansiedade|emoção|emoções|lágrimas|dor)\s+(?:atravessou|tomou conta de|invadiu|percorreu|subiu por)|(?:tentou|tentava|tentaram) (?:disfarçar|esconder|controlar|conter|engolir) (?:o|a|os|as|seu|sua|seus|suas) (?:medo|raiva|alívio|esperança|culpa|saudade|tristeza|angústia|mágoa|pavor|desespero|ciúme|insegurança|orgulho|ternura|paz|coragem|calma|alegria|vergonha|ódio|nervosismo|ansiedade|emoção|emoções|lágrimas|dor))\b/gi);
+const GESTO_SOMATICO = u(/\b(?:(?:as mãos|os joelhos|as pernas|a voz|o queixo|os lábios|o corpo|os dedos)\s+(?:tremiam|tremia|tremeram|tremeu|falharam|falhou|cederam|vacilaram)|(?:o coração|o peito|a garganta|o estômago)\s+(?:disparou|disparava|apertou|apertava|acelerou|fechou|afundou|gelou|deu um salto)|soltou o ar|soltou um suspiro|prendeu a respiração|respirou fundo|cerrou os punhos|baixou os olhos|desviou o olhar|mordeu o lábio|engoliu em seco|endireitou os ombros|levantou a cabeça|fechou os olhos|sorriu sem vontade|sorriu de leve|riu sem perceber|a respiração falhou|os olhos se encheram de lágrimas)\b/gi);
 function candidatos(f, info) {
   const c = new Map();
   const add = (n, papel, s, pista, extra = {}) => {
@@ -297,8 +329,16 @@ function candidatos(f, info) {
   const vozNarrador = f.tipo === 'narracao' && u(/^\s*(confesso|admito|acho|sei|juro|acredito|reconheço|confesso que|não sei)\b/i).test(texto);
   const fimFala = f.tipo === 'dialogo' ? (() => { const k = texto.slice(2).search(/\s[—–]\s/); return k >= 0 ? k + 2 : texto.length; })() : 0;
 
+  // v1.4: frase de atmosfera (chuva, vento, céu, silêncio…) sem nenhum ser em cena: descrição, não operação
+  const comSer = (info?.menc || []).some((m) => m.categoria === 'personagem') || /\b(ele|ela|eles|elas|eu|nós|você|vocês)\b/i.test(texto);
+  if (!comSer && ATMOSFERA.test(texto) && ATMO_VERBO.test(texto.replace(/^[^,]{0,40},\s*/, ''))) return c;
+  // salto grande de tempo sem ninguém em cena ('Meses se passaram.', 'As estações mudaram, e a vida seguiu.'): moldura, não operação
+  if (!comSer && /^\s*(?:(?:dias|semanas|meses|anos|décadas) se passaram|um ano se passou|muito tempo depois|as estações mudaram|o tempo passou|a vida seguiu)\b/i.test(texto)) return c;
+  const somatico = [...texto.matchAll(GESTO_SOMATICO), ...texto.matchAll(EMOCAO_INTERIOR)].map((m) => [m.index, m.index + m[0].length]);
+  const interiorEmocional = somatico.length > 0 && EMOCAO_INTERIOR.test(texto); EMOCAO_INTERIOR.lastIndex = 0;
   for (let k = 0; k < toks.length; k++) {
     const tk = toks[k];
+    if (somatico.some(([a, b]) => tk.ini >= a && tk.ini < b)) continue;
     const lemas = lemasDe(tk.t);
     if (!lemas.length) continue;
     let tempo = tempoDe(tk.t);
@@ -363,9 +403,9 @@ function candidatos(f, info) {
   }
 
   // tentativa: "tentou abrir" → direção; "tentou…, mas" → oposição
-  if (RX.tent.test(texto)) {
+  if (RX.tent.test(texto) && !interiorEmocional) {
     add('N3', 'objetivo', 0.55 * fatorFala, 'tentativa');
-    if (RX.adv.test(texto) || RX.falha.test(texto)) add('N4', 'obstaculo', 0.62 * fatorFala, 'tentativa frustrada');
+    if ((RX.adv.test(texto) || RX.falha.test(texto))) add('N4', 'obstaculo', 0.62 * fatorFala, 'tentativa frustrada');
   }
   if (RX.falha.test(texto)) {
     if (RX.fracasso.test(texto)) add('N7', 'fracasso', 0.66, 'em vão / sem sucesso');

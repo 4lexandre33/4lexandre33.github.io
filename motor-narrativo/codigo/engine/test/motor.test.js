@@ -687,3 +687,87 @@ describe('v1.3 · escritor determinístico e leitor por protótipos', async () =
     expect(M.lerSentido('Mirei fugiu da cidade.').n).toBe('N3');
   });
 });
+
+describe('v1.4 · combinações com sentido e estrutura em níveis', async () => {
+  const M = await import('../src/index.js');
+  const lerOp = (t) => { const r = M.analisar(t, { sugestoes: false, estrutura: false }); const p = r.camadas.porFrase.find((x) => r.frases[x.indice].tipo !== 'quebra'); const id = p && p.c1.principal; return id == null ? null : r.camadas.c1.operacoes[id].n; };
+  const ficha = { personagens: [{ nome: 'Kenji', genero: 'm', papel: 'protagonista' }, { nome: 'Sora', genero: 'f', papel: 'antagonista' }, { nome: 'Rin', genero: 'f', papel: 'aliado' }, { nome: 'Haru', genero: 'm', papel: 'mentor' }], lugares: ['vila', 'floresta', 'castelo'], arcos: 2, sequencias: 2, semente: 't' };
+  it('recusa combinações sem sentido e conta só as válidas', () => {
+    expect(M.verificarMolde('De repente, o teto de {L} desabou.', { L: 'floresta' })).toMatch(/coberto/);
+    expect(M.verificarMolde('De repente, o teto de {L} desabou.', { L: 'castelo' })).toBeNull();
+    expect(M.verificarMolde('Em {L}, todos se conheciam.', { L: 'deserto' })).toMatch(/habitado/);
+    expect(M.verificarMolde('{P} atravessou {L2} em direção ao esconderijo de {A}.', { L: 'vila', L2: 'vila' })).toMatch(/igual/);
+    expect(M.verificarMolde('Em troca, {M} entregou a {P} a chave de {L}.', { L: 'castelo', papel: { P: {} } })).toMatch(/mentor/);
+    const c = M.contarCombinacoes();
+    expect(c.validas < c.frases).toBe(true);
+    const cat = M.catalogoDeCombinacoes();
+    expect(cat.linhas.length).toBeGreaterThan(150);
+    expect(cat.linhas.find((l) => l.molde === 'Em {L}, todos se conheciam.').taxa).toBeLessThan(50);
+  });
+  it('a frase nº N percorre só combinações válidas, com nomes diferentes em papéis diferentes', () => {
+    const c = M.contarCombinacoes();
+    for (const N of [0n, 7n, 123456789n, (c.validas - c.apoio) / 2n, c.validas - c.apoio - 1n]) {
+      const f = M.fraseNumero(N);
+      expect(f).not.toBeNull();
+      expect(M.problemasDeForma(f.texto)).toEqual([]);
+    }
+    const am = M.amostrarMolde('N2.crise', 'De repente, o teto de {L} desabou.', 20);
+    for (const a of am) expect(a.texto).toMatch(/castelo|cripta|masmorra|caverna|torre|templo|santuário|biblioteca|academia|taverna|palácio|estação|escola|fortaleza|cabana|catedral|mina|farol|abadia/);
+    for (const a of M.amostrarMolde('N4.confronto', '{P} e {A} lutaram até o chão tremer.', 30)) { const [p, x] = a.texto.split(' e '); expect(p).not.toBe(x.split(' ')[0]); }
+  });
+  it('concordância de lugar: "a ponte", "a capital", "toda a geleira", "todo o castelo"', () => {
+    expect(M.artigo('ponte')).toBe('a ponte');
+    expect(M.artigo('capital')).toBe('a capital');
+    const am = M.amostrarMolde('N3.busca', '{P} procurou {A} por tod{a:L} {L}.', 40);
+    for (const a of am) expect(a.texto).toMatch(/por (toda a|todo o) /);
+  });
+  it('história longa: arcos > atos > sequências > cenas > beats, determinística e registrada', () => {
+    const h = M.escreverLonga(ficha, lerOp);
+    const h2 = M.escreverLonga(ficha, lerOp);
+    expect(h.texto).toBe(h2.texto);
+    expect(h.contagem.arcos).toBe(2);
+    expect(h.contagem.atos).toBe(6);
+    expect(h.contagem.sequencias).toBeGreaterThanOrEqual(10);
+    expect(h.contagem.cenas).toBeGreaterThan(h.contagem.sequencias);
+    expect(h.contagem.beats).toBeGreaterThanOrEqual(h.contagem.cenas);
+    expect(h.fidelidade).toBeGreaterThanOrEqual(95);
+    expect(h.semSentido).toBe(0);
+    expect(h.verificacao.forma).toBe(0);
+    // toda frase de conteúdo tem seu lugar em cada nível
+    for (const f of h.frases.filter((x) => !x.tipo)) for (const k of ['arco', 'ato', 'seq', 'cena', 'beat']) expect(typeof f[k]).toBe('number');
+  });
+  it('o leitor acha as fronteiras que o escritor registrou (com e sem marcadores)', () => {
+    const h = M.escreverLonga(ficha, lerOp);
+    for (const [texto, pos, marcas] of [[h.texto, h.posicoes, true], [h.textoSemMarcas, h.posicoesSemMarcas, false]]) {
+      const r = M.analisar(texto, { sugestoes: false });
+      const g = r.frases.map((fr) => { if (fr.tipo === 'quebra' || fr.tipo === 'titulo') return null; const j = h.frases.findIndex((f, q) => pos[q] != null && !f.tipo && fr.inicio >= pos[q] && fr.inicio < pos[q] + f.texto.length); const f = h.frases[j]; return { arco: f.arco, ato: f.ato, seq: f.seq, cena: f.cena, beat: f.beat }; });
+      const c = M.compararEstrutura(M.detectarEstrutura(r, { usarMarcadores: marcas }), g);
+      expect(c.arco.f1).toBeGreaterThanOrEqual(90);
+      expect(c.ato.f1).toBeGreaterThanOrEqual(80);
+      expect(c.seq.f1).toBeGreaterThanOrEqual(85);
+      expect(c.cena.f1).toBeGreaterThanOrEqual(90);
+      expect(c.beat.f1).toBeGreaterThanOrEqual(90);
+    }
+  });
+  it('estrutura em texto escrito à mão: tempo, lugar e enredo abrem cenas; título e salto grande abrem arco', () => {
+    const t = 'O reino vivia em paz. Certa noite, o duque roubou a coroa e fugiu. Inês jurou que traria a coroa de volta. Ela partiu rumo ao norte. Na passagem, a neve bloqueou o caminho. Inês encontrou outro caminho. No castelo, Inês enfrentou o duque. Ela o derrotou e recuperou a coroa. Anos se passaram. O reino crescia em paz. Numa manhã de outono, chegou a notícia de um novo exército.';
+    const r = M.analisar(t, { sugestoes: false });
+    const e = r.estrutura;
+    expect(e.arcos.length).toBe(2);
+    expect(e.cenas.length).toBeGreaterThanOrEqual(4);
+    expect(e.cenas.some((c) => c.motivo.includes('salto de tempo'))).toBe(true);
+    // encaixe: toda cena está dentro de uma sequência, que está dentro de um ato, que está dentro de um arco
+    for (const c of e.cenas) {
+      const s = e.sequencias.find((x) => c.frases[0] >= x.frases[0] && c.frases[1] <= x.frases[1]);
+      expect(s).toBeTruthy();
+      expect(e.atos.some((a) => s.frases[0] >= a.frases[0] && s.frases[1] <= a.frases[1])).toBe(true);
+    }
+  });
+  it('reação do corpo e atmosfera são interior/descrição, não operação', () => {
+    for (const t of ['As mãos tremiam.', 'Uma onda de medo atravessou Kenji; o peito apertou.', 'Kenji tentou disfarçar o medo, mas a voz falhou.', 'Horas depois, a chuva caía sem parar.', 'O vento mudou de direção.']) {
+      const r = M.analisar('Sora fugiu. ' + t, { sugestoes: false });
+      expect(r.camadas.c1.operacoes.filter((o) => o.frase >= 1 && o.principal)).toEqual([]);
+    }
+    expect(lerOp('A luz da tocha mostrou o brasão gravado na espada.')).toBe('N5');
+  });
+});
