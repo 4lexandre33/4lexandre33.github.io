@@ -1,0 +1,202 @@
+{
+ "fonte": "Teste cego 2 (lacunas das camadas 1–4)",
+ "itens": [
+  {
+   "texto": "O dragão aniquilou a vila inteira.",
+   "n": "N2",
+   "papel": "perda"
+  },
+  {
+   "texto": "A espada despedaçou-se contra a rocha.",
+   "n": "N2"
+  },
+  {
+   "texto": "Rin escapuliu pela janela dos fundos.",
+   "n": "N3",
+   "papel": "fuga"
+  },
+  {
+   "texto": "Os soldados esquadrinharam a floresta atrás do fugitivo.",
+   "n": "N3",
+   "papel": "busca"
+  },
+  {
+   "texto": "A fuga de Kenji deixou a aldeia sem defesa.",
+   "n": "N8"
+  },
+  {
+   "texto": "A traição de Mahito mudou tudo.",
+   "n": "N2",
+   "papel": "ruptura"
+  },
+  {
+   "texto": "A vitória custou a vida de três ninjas.",
+   "n": "N8",
+   "papel": "custo"
+  },
+  {
+   "texto": "Um forasteiro entrou na taverna sem bater.",
+   "n": "N2",
+   "papel": "intrusao"
+  },
+  {
+   "texto": "O portão do castelo finalmente se abriu para eles.",
+   "n": "N2",
+   "papel": "oportunidade"
+  },
+  {
+   "texto": "A torre desabou e o incêndio se espalhou pela cidade.",
+   "n": "N2",
+   "papel": "crise"
+  },
+  {
+   "texto": "Nenhum dos dois cedeu, e a luta terminou empatada.",
+   "n": "N7",
+   "papel": "impasse"
+  },
+  {
+   "texto": "Como recompensa, o rei deu a Yuki um cavalo branco.",
+   "n": "N8",
+   "papel": "recompensa"
+  },
+  {
+   "texto": "Restavam apenas duas saídas: o rio ou a montanha.",
+   "n": "N6",
+   "papel": "delimitacao"
+  },
+  {
+   "texto": "Ela tinha que escolher entre salvar o irmão ou salvar a cidade.",
+   "n": [
+    "N10",
+    "N6"
+   ]
+  },
+  {
+   "texto": "Os dois reinos assinaram um tratado de paz.",
+   "n": "N7",
+   "papel": "acordo"
+  },
+  {
+   "texto": "Kaori queria encontrar a mãe antes do inverno.",
+   "n": "N3",
+   "papel": "objetivo"
+  },
+  {
+   "texto": "A muralha impedia qualquer avanço do exército.",
+   "n": "N4"
+  },
+  {
+   "texto": "Toji emboscou os feiticeiros na estrada.",
+   "n": "N4",
+   "papel": "confronto"
+  },
+  {
+   "texto": "O mapa estava errado de propósito.",
+   "n": [
+    "N9",
+    "N4"
+   ]
+  },
+  {
+   "texto": "Sayaka não se lembrava mais do rosto do pai.",
+   "n": "N9",
+   "papel": "esquecimento"
+  },
+  {
+   "texto": "Com os anos, a amizade entre eles esfriou.",
+   "n": "N11"
+  },
+  {
+   "texto": "— Fui eu quem matou o rei — confessou Akira.",
+   "n": "N5",
+   "papel": "segredo"
+  },
+  {
+   "texto": "— Se você contar a alguém, eu acabo com você — ameaçou Gin.",
+   "n": "N2",
+   "papel": "ameaca"
+  },
+  {
+   "texto": "A comporta rangia sob o peso da água.",
+   "el": {
+    "comporta": "O.E2",
+    "água": "O.E3"
+   }
+  },
+  {
+   "texto": "A guilda dos mercadores controlava o porto.",
+   "el": {
+    "guilda": "O.E6"
+   }
+  },
+  {
+   "texto": "O capelão guardava o pergaminho na cripta.",
+   "el": {
+    "capelão": "O.E1",
+    "pergaminho": "O.E7",
+    "cripta": "O.E4"
+   }
+  },
+  {
+   "texto": "A multidão invadiu a praça central.",
+   "el": {
+    "multidão": "O.E5",
+    "praça": "O.E4"
+   }
+  },
+  {
+   "texto": "O veneno escorria pela lâmina.",
+   "el": {
+    "veneno": "O.E3"
+   }
+  },
+  {
+   "texto": "Haruto, o capitão da guarda, abriu o portão.",
+   "o": [
+    "O.R1"
+   ]
+  },
+  {
+   "texto": "O anel de Sauron pertencia ao senhor sombrio.",
+   "o": [
+    "O.R4"
+   ]
+  },
+  {
+   "texto": "Os elfos enxergam no escuro por natureza.",
+   "o": [
+    "O.G7"
+   ]
+  },
+  {
+   "texto": "Yuta pegou a espada e correu para fora.",
+   "c4all": [
+    "ACA"
+   ]
+  },
+  {
+   "texto": "A chuva caía sem parar enquanto ela esperava.",
+   "c4": "PRO"
+  },
+  {
+   "texto": "O vaso caiu da mesa.",
+   "c4": "EVE"
+  },
+  {
+   "texto": "A porta estava aberta.",
+   "c4": "EST"
+  },
+  {
+   "texto": "Naoya e Toji eram primos.",
+   "c4": "REL"
+  },
+  {
+   "texto": "O gelo derretia lentamente sob o sol.",
+   "c4": "PRO"
+  },
+  {
+   "texto": "Kenji abriu a porta.",
+   "sigma": "aberta"
+  }
+ ]
+}

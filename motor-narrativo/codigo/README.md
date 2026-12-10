@@ -188,3 +188,12 @@ Manipular: `sugerirInsercao(r, i, 'N4.obstaculo')`, `inserirDepois`, `removerFra
 Mudança em relação às funções do motor: na Norma C, **Enunciar (D5) é o ato de fala**. A voz do narrador que o motor chamava de enunciar (intrusão, metanarrativa) aparece na camada 5 como **D6.5 Comentar**. As 8 funções do motor continuam com os mesmos nomes e o mesmo gabarito.
 
 Validação (`node tools/avaliar-camadas.mjs [arquivo] --erros`): 93/93 nos exemplos canônicos da Norma C (`corpus/camadas/norma-c.json`); no teste cego (`corpus/camadas/teste-cego.json`, frases novas) 87% na primeira passada e 98% depois dos ajustes gerais.
+
+## v1.1 · Camadas 1 a 4 aperfeiçoadas
+
+Verificação com um teste cego novo (`corpus/camadas/teste-cego-2.json`, 38 frases escritas para achar lacunas), com o léxico carregado: **51% antes → 100% depois** (C1 48% → 100%, C2 35% → 100%, C3 67% → 100%, C4 83% → 100%). Sem regressão: 93/93 nos exemplos da Norma C, 46/46 no teste cego 1, gabarito das funções igual (93%).
+
+- **C1** · operação herdada por sinônimos, verbos ligados e hiperônimos do léxico (WordNet); nomes de ação ("a fuga de Kenji deixou…" = consequência; "a traição mudou tudo" = ruptura); confissão e ameaça na fala; subjuntivo não conta como ação feita; virada de cada cena (+/−) e avisos de ritmo (cena sem virada, resolução fácil, início lento, falta de gatilho).
+- **C2** · papéis pelo contexto: intrusão, oportunidade, crise, impasse, acordo, recompensa, delimitação, mentira; o primeiro PER da cena fica marcado como gatilho sem perder o papel específico; actantes de Greimas (sujeito, objeto, oponentes, adjuvantes, destinador, destinatário); elementos de Tchekhov.
+- **C3** · elementos fora do catálogo pelo léxico (noun.person, artifact, substance, location, group, communication) e por uma lista de cenário; nomes próprios novos; aposto vira identidade (O.R1); relações no plural.
+- **C4** · σ com particípio irregular e concordância ("a porta": fechada → aberta); estado oposto como σ antes; uma situação por oração; verbos estativos como estado; presença na cena; ordem da fábula; os 4 testes calculados de verdade.

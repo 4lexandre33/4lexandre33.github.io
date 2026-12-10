@@ -162,7 +162,7 @@ await new Promise((r) => setTimeout(r, 1500));
 console.log('camadas:', await p5.evaluate(() => document.getElementById('camN').textContent + ' | ' + document.getElementById('camRes').textContent + ' | ' + document.getElementById('camFases').textContent));
 console.log('curva pontos:', await p5.evaluate(() => document.querySelectorAll('#curva circle').length));
 console.log('C1 lista:', await p5.evaluate(() => [...document.querySelectorAll('#camLista .ent b')].map((x) => x.textContent).join(' | ')));
-for (const aba of ['q', 'c2', 'c3', 'c4', 'c5', 'arcos', 'coer']) {
+for (const aba of ['cenas', 'act', 'q', 'c2', 'c3', 'c4', 'c5', 'arcos', 'coer']) {
   await p5.evaluate((a) => document.querySelector(`#camAbas [data-aba="${a}"]`).click(), aba);
   console.log(`aba ${aba}:`, await p5.evaluate(() => document.getElementById('camLista').textContent.replace(/\s+/g, ' ').slice(0, 220)));
 }

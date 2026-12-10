@@ -19,11 +19,11 @@
 import { formas, semCliticos } from './conjugar.js';
 import { tempoDe } from './preprocessar.js';
 import { u } from './re.js';
-import { analisarPalavra, lexicoCarregado, conjugar, generoDe } from './lexico-grande.js';
+import { analisarPalavra, lexicoCarregado, conjugar, generoDe, relacoesCarregadas, relacoesDe } from './lexico-grande.js';
 import {
   PRIMITIVAS, ORDEM_N, FAMILIAS, nomePapel, VERBOS_OPERACAO, MOVIMENTO_FRACO, ONTOLOGIA, CATEGORIA_PARA_O, ESTADOS_TIPO,
   PADROES_RELACAO, LIGACAO, PADROES_REGRA, TIPOS_SITUACAO, INVOLUNTARIO, DURATIVO, DISCURSO, FUNCAO_PARA_D, SUBTIPO_PARA_D,
-  ATOS_DE_FALA, MODELOS_PAPEL, TOTAL_PAPEIS,
+  ATOS_DE_FALA, MODELOS_PAPEL, TOTAL_PAPEIS, NOMES_OPERACAO, VERBOS_CAUSA, PARTICIPIOS, OPOSTOS, CENARIO, SENTIDO_PARA_O, FAMILIA_DO_O, CARGA,
 } from './camadas-dados.js';
 
 export { PRIMITIVAS, FAMILIAS, ONTOLOGIA, TIPOS_SITUACAO, DISCURSO, MODELOS_PAPEL, nomePapel, TOTAL_PAPEIS };
@@ -50,6 +50,30 @@ for (const linha of VERBOS_OPERACAO.trim().split('\n')) {
 const semAcento = (w) => w.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const FORMAS_SA = new Map();
 for (const [f, ls] of FORMAS) { const k = semAcento(f); if (!FORMAS_SA.has(k)) FORMAS_SA.set(k, new Set()); for (const l of ls) FORMAS_SA.get(k).add(l); }
+// v1.1 · operação herdada pelos sinônimos (S), verbos ligados (V) e hiperônimos (G) do léxico
+const DERIVADAS = new Map();
+const SEM_HERANCA = new Set('ser estar ter haver ir vir fazer dar ficar poder dever ver olhar dizer falar pensar sentir saber achar parecer pôr colocar deixar levar trazer passar tornar começar continuar voltar chegar entrar sair andar'.split(' '));
+export function entradasDe(lema) {
+  if (LEMAS.has(lema)) return LEMAS.get(lema);
+  if (DERIVADAS.has(lema)) return DERIVADAS.get(lema);
+  let out = [];
+  if (relacoesCarregadas() && !SEM_HERANCA.has(lema)) {
+    const r = relacoesDe(lema);
+    if (r) {
+      const best = new Map();
+      for (const [lst, f] of [[r.S, 0.85], [r.V, 0.8], [r.G, 0.7]]) for (const v of lst || []) for (const e of LEMAS.get(v) || []) {
+        const k = `${e.n}.${e.papel}`;
+        const w = e.peso * f;
+        if (!best.has(k) || best.get(k).peso < w) best.set(k, { ...e, peso: w, via: v });
+      }
+      out = [...best.values()].sort((a, b) => b.peso - a.peso).slice(0, 2);
+    }
+  }
+  DERIVADAS.set(lema, out);
+  return out;
+}
+const FORMAS_CAUSA = new Map();
+for (const v of VERBOS_CAUSA) for (const f of [v, ...formas(v)]) FORMAS_CAUSA.set(f, v);
 export function lemasDeOperacao() {
   return LEMAS;
 }
@@ -65,7 +89,7 @@ function lemasDe(tok) {
   }
   if (!out.size && lexicoCarregado() && w.length > 3) {
     const a = analisarPalavra(w);
-    if (a && a.lema && LEMAS.has(a.lema) && /verbo/i.test(a.classe || a.rotulo || 'verbo')) out.add(a.lema);
+    if (a && a.lema && /verbo/i.test(a.classe || '') && entradasDe(a.lema).length) out.add(a.lema);
   }
   return [...out];
 }
@@ -117,6 +141,7 @@ const MODAIS = new Set(['para', 'de', 'a', 'fim', 'modo', 'ia', 'iam', 'iria', '
 const MODAIS_LEMA = new Set(['querer', 'precisar', 'pretender', 'tentar', 'desejar', 'planejar', 'decidir', 'conseguir', 'começar', 'parar', 'deixar', 'ousar', 'jurar', 'prometer', 'escolher', 'optar', 'preferir']);
 const ehModal = (w) => /^(começou|começaram|parou|pararam|ousou|decidiu|decidiram|resolveu|resolveram|jurou|prometeu|tentando|querendo)$/.test(w);
 const RX_DUR = u(DURATIVO);
+const ESTATIVOS = new Set('manter conservar guardar repousar jazer permanecer vigorar existir habitar morar viver residir pertencer manter-se'.split(' '));
 const ANTES = u(/\b((anos|séculos|meses|dias|décadas|tempos|gerações) (antes|atrás)|muito tempo atrás|outrora|há (muito|séculos|anos|décadas))\b/i);
 const SER_COMUM = u(/^(o |a )?(capelão|batedor|guarda|soldado|rei|rainha|príncipe|princesa|homem|mulher|menino|menina|velho|velha|mago|bruxa|guerreiro|cavaleiro|monge|padre|sacerdote|juiz|médico|motorista|policial|ladrão|criança|garoto|garota|estranho|estranha|mestre|aluno|aluna|servo|serva|pai|mãe|irmão|irmã|filho|filha|lobo|dragão|demônio|fera|criatura|monstro)\b/i);
 const VINCULO = u(/\b(aliança|amizade|pacto|acordo|relação|casamento|noivado|parceria|vínculo|laço|laços|confiança|lealdade)\b/i);
@@ -153,15 +178,33 @@ const tokens = (texto) => {
   return out;
 };
 const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
+const MASC_A = /^(dia|mapa|planeta|poeta|cometa|problema|tema|sistema|programa|clima|drama|idioma|fantasma|profeta|pirata|atleta|guia|monarca|patriarca|samurai)$/;
+const femHeur = (w) => /(a|ção|dade|gem|ez)$/.test(w) && !MASC_A.test(w);
 /** "adaga" → "a adaga"; nomes próprios ficam sem artigo. */
 function comArtigo(nome) {
   if (!nome || /^[\p{Lu}]/u.test(nome) || /^(o|a|os|as|um|uma) /i.test(nome)) return nome;
-  const g = (lexicoCarregado() && generoDe(nome)) || (/(a|ção|dade|gem|ez)$/.test(nome) && !/(ma|ta|pa)$/.test(nome) ? 'f' : 'm');
+  const g = (lexicoCarregado() && generoDe(nome)) || (femHeur(nome) ? 'f' : 'm');
   const pl = /s$/.test(nome) && !/(ás|ês|ís|ós|ús|us|is)$/.test(nome);
   return `${g === 'f' ? 'a' : 'o'}${pl ? 's' : ''} ${nome}`;
 }
 const contrair = (t) => t.replace(/\b(em|de|por) (o|a|os|as) /g, (_, p, a) => (p === 'em' ? 'n' : p === 'de' ? 'd' : 'pel') + (p === 'por' ? (a.startsWith('o') ? 'o' : 'a') + (a.endsWith('s') ? 's' : '') : a) + ' ').replace(/\ba (o|os) /g, 'a$1 '.replace('aa', 'ao'));
-const participio = (lema) => conjugar(lema, 'particípio') || lema.replace(/ar$/, 'ado').replace(/[ei]r$/, 'ido');
+const participio = (lema) => PARTICIPIOS[lema] || conjugar(lema, 'particípio') || lema.replace(/ar$/, 'ado').replace(/[ei]r$/, 'ido');
+const generoGuess = (nome) => {
+  const w = String(nome || '').replace(/^(o|a|os|as|um|uma)\s+/i, '').split(/\s+/)[0].toLowerCase();
+  if (/^(a|as|uma)\s/i.test(nome)) return 'f';
+  if (/^(o|os|um)\s/i.test(nome)) return 'm';
+  return (lexicoCarregado() && generoDe(w)) || (femHeur(w) ? 'f' : 'm');
+};
+/** Particípio ou estado concordando com quem muda ("a porta" → aberta). */
+function concordar(palavra, portador) {
+  if (!palavra || /\s/.test(palavra)) return palavra;
+  const pl = /^(os|as)\s/i.test(portador || '') || (/s$/.test(portador || '') && !/(ás|ês|ís|ós|ús|us|is)$/.test(portador || ''));
+  let w = palavra;
+  if (generoGuess(portador) === 'f') w = w.replace(/o$/, 'a');
+  if (pl && !/s$/.test(w)) w += 's';
+  return w;
+}
+const estadoAntes = (depois) => OPOSTOS[depois.replace(/a(s?)$/, 'o$1').replace(/s$/, '')] || null;
 const perfeito3 = (lema) => conjugar(lema, 'perfeito', 2) || lema;
 
 function falanteDe(f) {
@@ -199,20 +242,23 @@ function candidatos(f, info) {
     const a = c.get(n);
     // a mesma operação sinalizada por outro verbo soma evidência
     const outro = a && extra.lema && a.lema && a.lema !== extra.lema;
-    if (!a || s > a.score) c.set(n, { n, papel, score: Math.min(1, s + (outro ? 0.08 : 0)), pistas: [...(a ? a.pistas : []), pista], ...extra });
-    else { a.pistas.push(pista); if (outro) a.score = Math.min(1, a.score + 0.08); }
+    if (!a || s > a.score) c.set(n, { n, papel, score: Math.min(1, s + (outro ? 0.08 : 0)), pistas: [...(a ? a.pistas : []), pista], ...extra, multi: !!(outro || a?.multi) });
+    else { a.pistas.push(pista); if (outro) { a.score = Math.min(1, a.score + 0.08); a.multi = true; } }
   };
   const texto = f.texto;
   if (f.tipo === 'quebra' || f.tipo === 'titulo') return c;
   const toks = tokens(texto);
   const low = texto.toLowerCase();
-  const fatorFala = f.tipo === 'dialogo' ? 0.8 : 1;
+  const fatorFala = 1;
+  const fimFala = f.tipo === 'dialogo' ? (() => { const k = texto.slice(2).search(/\s[—–]\s/); return k >= 0 ? k + 2 : texto.length; })() : 0;
 
   for (let k = 0; k < toks.length; k++) {
     const tk = toks[k];
     const lemas = lemasDe(tk.t);
     if (!lemas.length) continue;
-    const tempo = tempoDe(tk.t);
+    let tempo = tempoDe(tk.t);
+    if (!tempo && /(ia|iam)$/.test(tk.t.toLowerCase()) && lemas.some((l) => /[ei]r$/.test(l) && [conjugar(l, 'imperfeito', 2), conjugar(l, 'imperfeito', 5)].includes(tk.t.toLowerCase()))) tempo = 'imperfeito';
+    const emFala = tk.ini < fimFala;
     const antes = toks.slice(Math.max(0, k - 2), k).map((x) => x.t.toLowerCase());
     const negado = antes.some((x) => NEG.has(x));
     const depois = texto.slice(tk.fim, tk.fim + 60).toLowerCase();
@@ -223,14 +269,16 @@ function candidatos(f, info) {
     if (DETERMINANTES.has(ant1)) continue;
     if (f.tipo === 'narracao' && /^(confesso|admito|conto|juro|prometo|revelo|confessei|admiti)$/i.test(tk.t)) continue; // voz do narrador (D6.5) // "o comando", "a luta": substantivo, não verbo
     const auxAntes = /^(foi|foram|fora|é|são|era|eram|tinha|tinham|havia|haviam|tem|têm|sido|ter|ser|estava|estavam|ficou|ficaram)$/.test(ant1);
-    const ehPart = /(ad|id)[oa]s?$/.test(tk.t.toLowerCase()) && !auxAntes;
+    const ehPart = /(ad|id)[oa]s?$/.test(tk.t.toLowerCase()) && (!auxAntes || /^(estava|estavam|ficou|ficaram|está|estão|tinha|tinham)$/.test(ant1) && !/(ad|id)[oa]s?$/.test(ant1) && /^(estava|estavam|está|estão)$/.test(ant1));
     if (ehPart) continue; // particípio como adjetivo ("corredor inundado", "trava emperrada")
     const subj = /(sse|ssem|ssemos)$/.test(tk.t.toLowerCase());
+    if (subj) continue; // subjuntivo: ação pedida, temida ou impedida, não feita
     for (const lema of lemas) {
-      for (const e of LEMAS.get(lema)) {
+      for (const e of entradasDe(lema)) {
         let { n, papel } = e;
         let s = e.peso * fatorFala;
-        const p = [`${tk.t} (${lema})`];
+        const p = [`${tk.t} (${lema}${e.via ? ', como ' + e.via : ''})`];
+        if (emFala) s *= ['N2', 'N3', 'N4', 'N7'].includes(n) ? 0.55 : 0.8;
         if (tempo === 'imperfeito') {
           if (n === 'N1') s *= 1.15;
           else if (['N2', 'N4', 'N5', 'N6', 'N7'].includes(n)) s *= 0.78;
@@ -306,9 +354,11 @@ function candidatos(f, info) {
     else if (/\b(deixou de|deixaram de)\s+(procurar|lutar|buscar|esperar|tentar)/i.test(texto)) add('N11', 'desistencia', 0.62, 'deixou de');
     else if (u(/\b(rancor|ódio|raiva|amor|amizade|medo|vínculo|guerra|conflito|disputa|rivalidade)\b/i).test(texto)) add('N11', /amizade|amor|vínculo/i.test(texto) ? 'extincao' : 'esvaziamento', 0.6, 'sentimento ou conflito que se apaga');
   }
-  if (RX.bif.test(texto)) add('N10', /separ|divid|grupo/.test(low) ? 'divisao' : 'encruzilhada', 0.7, 'dois caminhos / encruzilhada');
+  const delim = /\b(restavam|restava|só havia|havia apenas|apenas duas|apenas dois)\b.{0,40}\b(opções|caminhos|saídas|escolhas|alternativas)/i.test(texto);
+  const bif = RX.bif.test(texto) && !delim;
+  if (bif) add('N10', /separ|divid|grupo/.test(low) ? 'divisao' : 'encruzilhada', 0.78, 'dois caminhos / encruzilhada');
   if (/\b(podia|poderia|podiam)\b.{3,60}\bou\b/i.test(texto) && /\bmas não (os|as) (dois|duas)|apenas um|só um/i.test(texto)) add('N10', 'dilema_aberto', 0.7, 'ou… ou, não os dois');
-  if (/\b(restavam|restava|só havia|havia apenas|apenas duas|apenas dois)\b.{0,40}\b(opções|caminhos|saídas|escolhas|alternativas)/i.test(texto)) add('N6', 'delimitacao', 0.66, 'opções contadas');
+  if (/\b(restavam|restava|só havia|havia apenas|apenas duas|apenas dois)\b.{0,40}\b(opções|caminhos|saídas|escolhas|alternativas)/i.test(texto)) add('N6', 'delimitacao', 0.76, 'opções contadas');
   if (RX.sel.test(texto)) {
     const ja = c.get('N6');
     if (ja) { ja.score = Math.min(1, ja.score + 0.15); ja.pistas.push('em vez de / deixando'); }
@@ -325,6 +375,15 @@ function candidatos(f, info) {
     if (ja) ja.score = Math.min(1, ja.score + 0.2);
     else add('N9', /lembr/.test(low) ? 'esquecimento' : /apag/.test(low) ? 'apagamento' : 'ruido', 0.58, 'perda de clareza');
   }
+  // v1.1 · papéis pelo contexto
+  if (/^\s*(um|uma|uns|umas|alguém)\s/i.test(texto) && u(/\b(chegou|chegaram|entrou|entraram|apareceu|apareceram|surgiu|surgiram|irrompeu|invadiu|invadiram|adentrou|veio|vieram|bateu à porta)\b/i).test(texto)) add('N2', 'intrusao', 0.72, 'alguém de fora chega');
+  if (!RX.bif.test(texto) && u(/\b(abriu|abriram|abriu-se|se abriu|se abriram|destrancou|destrancaram|liberou|cedeu passagem|deu passagem)\b/i).test(texto) && RX.barreira.test(texto) && (RX.fim.test(texto) || u(/\b(para (ele|ela|eles|elas|nós|todos)|livre|caminho|passagem|saída)\b/i).test(texto))) add('N2', 'oportunidade', 0.72, 'caminho que se abre');
+  if (u(/\b(empat|nenhum dos dois|impasse|sem vencedor|ninguém venceu|nem um nem outro)/i).test(texto)) add('N7', 'impasse', 0.8, 'ninguém vence');
+  if (u(/\b(assinaram|assinou|selaram|selou|firmaram|firmou|fizeram as pazes|apertaram as mãos)\b/i).test(texto) && u(/\b(tratado|acordo|paz|pacto|trégua|aliança|contrato|mãos)\b/i).test(texto)) add('N7', 'acordo', 0.76, 'acordo firmado');
+  if (u(/\b(como recompensa|em recompensa|como prêmio|em troca|recompensou|premiou)\b/i).test(texto)) add('N8', 'recompensa', 0.76, 'recompensa');
+  if (u(/\b(de propósito|propositalmente|falsificad|forjad|adulterad|era falso|era falsa)/i).test(texto)) add('N9', 'mentira', 0.62, 'falsidade deliberada');
+  if (f.tipo === 'dialogo' && u(/\b(fui eu|era eu|eu (matei|menti|roubei|traí|escondi|fiz isso)|a verdade é|confesso|tenho que (te |lhe )?contar)\b/i).test(texto.slice(0, fimFala))) add('N5', 'segredo', 0.76, 'confissão na fala');
+  nominais(texto, toks, add);
   const semVerboForte = ![...c.values()].some((x) => x.n !== 'N1' && x.score >= 0.5);
   if (RX.est.test(texto)) add('N1', 'referencia', 0.66, 'havia / existia / vivia');
   if (RX.ident.test(texto)) add('N1', 'identidade', 0.62, 'chamava-se / era conhecido');
@@ -339,6 +398,34 @@ function candidatos(f, info) {
     else if (u(/\b(prometo|juro)\b/i).test(fala)) add('N3', 'intencao', 0.5, 'promessa na fala');
   }
   return c;
+}
+
+/** v1.1 · nomes de ação: "a fuga de Kenji deixou…" (causa) ou "a traição mudou tudo" (a própria operação). */
+const CAUSAL_ANTES = u(/\b(por causa d[oa]s?|devido [àa]s?|após [oa]s?|depois d[oa]s?|em razão d[oa]s?|graças [àa]s?|com [oa]s?)\s*$/i);
+function nominais(texto, toks, add) {
+  for (let k = 0; k < toks.length; k++) {
+    const w = toks[k].t.toLowerCase();
+    const nom = NOMES_OPERACAO[w] || NOMES_OPERACAO[w.replace(/s$/, '')];
+    if (!nom) continue;
+    const ant = (toks[k - 1]?.t || '').toLowerCase();
+    if (!DETERMINANTES.has(ant) && !/^(sua|seu|tal|essa|esta|aquela)$/.test(ant)) continue;
+    const [n, papel] = nom;
+    const antes = texto.slice(0, toks[k].ini);
+    if (CAUSAL_ANTES.test(antes)) { add('N8', 'alteracao', 0.62, `por causa d${ant.endsWith('a') ? 'a' : 'o'} ${w}`); continue; }
+    const sujeito = toks.slice(0, k).every((x) => DETERMINANTES.has(x.t.toLowerCase()) || /^[\p{Lu}]/u.test(x.t) === false && x.t.length < 4);
+    let verbo = null;
+    for (let j = k + 1; j < toks.length && j < k + 8; j++) {
+      const t = toks[j].t.toLowerCase();
+      if (FORMAS_CAUSA.has(t)) { verbo = FORMAS_CAUSA.get(t); break; }
+      if (lemasDe(t).length) { verbo = '!'; break; }
+      if (tempoDe(t)) { verbo = '?'; break; }
+    }
+    const mudaTudo = u(/^\s*(de \p{L}+\s+)?(mudou|mudara|abalou|transformou|virou|destruiu|arruinou|acabou com)\b/i).test(texto.slice(toks[k].fim));
+    if (sujeito && verbo && !['?', '!'].includes(verbo)) {
+      const pc = verbo === 'custar' ? 'custo' : ['render', 'valer', 'garantir', 'conceder', 'dar'].includes(verbo) ? 'recompensa' : verbo === 'condenar' ? 'punicao' : 'alteracao';
+      add('N8', pc, 0.74, `"${w}" causa: ${verbo}`);
+    } else add(n, papel, sujeito && mudaTudo ? 0.72 : verbo === '!' ? 0.35 : sujeito ? 0.6 : 0.4, `nome de ação: ${w}`, { lema: w });
+  }
 }
 
 /** Viterbi sobre as frases: a operação principal de cada frase, pela evidência e pela sequência. */
@@ -376,6 +463,62 @@ function viterbi(listas, quebras) {
 
 // ───────────────────────── C3/C4 · extração por frase ─────────────────────────
 
+const OBJ_CENARIO = new Map();
+for (const o of ['O.E7', 'O.E6', 'O.E5', 'O.E4', 'O.E3', 'O.E2']) for (const w of CENARIO[o].split(' ')) if (!OBJ_CENARIO.has(w)) OBJ_CENARIO.set(w, o);
+const PRIOR_SENT = ['noun.person', 'noun.animal', 'noun.group', 'noun.location', 'noun.artifact', 'noun.object', 'noun.substance', 'noun.food', 'noun.plant', 'noun.body'];
+const NAO_NOME = new Set('Ele Ela Eles Elas Mas E Então Depois Quando Se Não Já Ainda Talvez Nunca Sempre Aquele Aquela Isso Aquilo Este Esta Esse Essa Por Para Com Sem Em No Na Nos Nas Um Uma O A Os As De Do Da Ao À Eu Tu Você Nós Vós Vocês Meu Minha Seu Sua Naquela Naquele Nesse Nessa Neste Nesta Enquanto Como Onde Porque Pois Logo Assim Ninguém Alguém Tudo Nada Cada Todo Toda Todos Todas Agora Hoje Ontem Amanhã Sim Lá Aqui Ali Mais Muito Pouco'.split(' '));
+const tipoLexical = (w) => {
+  const sing = w.replace(/(ões|ães)$/, 'ão').replace(/s$/, '');
+  if (OBJ_CENARIO.has(w)) return { lema: w, o: OBJ_CENARIO.get(w) };
+  if (OBJ_CENARIO.has(sing)) return { lema: sing, o: OBJ_CENARIO.get(sing) };
+  if (!lexicoCarregado()) return null;
+  const a = analisarPalavra(w);
+  if (!a || !/substantivo/.test(a.classe || '')) return null;
+  const X = (relacoesCarregadas() && relacoesDe(a.lema)?.X) || [a.sentido];
+  if (X.includes('noun.communication') && X.some((x) => ['noun.artifact', 'noun.substance', 'noun.object'].includes(x))) return { lema: a.lema, o: 'O.E7' };
+  const sent = PRIOR_SENT.find((x) => X.includes(x)) || (PRIOR_SENT.includes(a.sentido) ? a.sentido : null);
+  if (!sent) return null;
+  let o = SENTIDO_PARA_O[sent];
+  if (o === 'O.E5' && (a.mundo === 'grupo.instituicao' || OBJ_CENARIO.get(a.lema) === 'O.E6')) o = 'O.E6';
+  return { lema: a.lema, o };
+};
+/** v1.1 · elementos que o catálogo não traz: substantivos concretos (léxico + cenário) e nomes próprios novos. */
+function mencoesLexicais(f, menc) {
+  if (f.tipo === 'quebra' || f.tipo === 'titulo') return [];
+  const out = [];
+  const ocupado = (ini, fim) => menc.some((m) => m.ini < fim && m.fim > ini) || out.some((m) => m.ini < fim && m.fim > ini);
+  const toks = tokens(f.texto);
+  for (let k = 0; k < toks.length; k++) {
+    const tk = toks[k];
+    const ini = f.inicio + tk.ini, fim = f.inicio + tk.fim;
+    if (ocupado(ini, fim)) continue;
+    const ant = (toks[k - 1]?.t || '').toLowerCase();
+    if (/^[\p{Lu}]/u.test(tk.t) && !NAO_NOME.has(tk.t) && (k > 0 || toks.length > 1)) {
+      // nome próprio novo: "Haruto", "Mahito", "Sendai"
+      let j = k; let nome = tk.t;
+      while (toks[j + 1] && (/^[\p{Lu}]/u.test(toks[j + 1].t) || (/^(d[eoa]s?)$/.test(toks[j + 1].t) && toks[j + 2] && /^[\p{Lu}]/u.test(toks[j + 2].t)))) { j++; nome += ' ' + toks[j].t; }
+      if (k === 0 && !toks[1]) continue;
+      const depois = toks[j + 1]?.t || '';
+      const lugar = /^(em|no|na|para|de|até)$/i.test(ant) && !/(ou|eu|iu|ava|ia)$/.test(depois);
+      const lex = lexicoCarregado() ? analisarPalavra(tk.t) : null;
+      if (lex && lex.classe && !/nome|próprio|substantivo/.test(lex.classe) && k === 0) continue;
+      const cab = tipoLexical(tk.t.toLowerCase());
+      const comArt = /^(o|a|os|as|um|uma|do|da|no|na|ao|à|pelo|pela)$/.test(ant);
+      const o = lugar || /^lugar/.test(lex?.mundo || '') ? 'O.E4' : comArt && cab ? cab.o : 'O.E1';
+      out.push({ nome, categoria: o === 'O.E1' ? 'personagem' : 'lugar', subtipo: 'novo', o, id: 'N:' + nome, ini, fim: f.inicio + toks[j].fim });
+      k = j;
+      continue;
+    }
+    if (!DETERMINANTES.has(ant) && !/^(sua|seu|suas|seus|meu|minha|tal|cada|velho|velha|antigo|antiga|grande)$/.test(ant)) continue;
+    const w = tk.t.toLowerCase();
+    if (NOMES_OPERACAO[w] || w.length < 3) continue;
+    const t = tipoLexical(w);
+    if (!t) continue;
+    out.push({ nome: t.lema, categoria: 'lexico', subtipo: null, o: t.o, id: 'L:' + t.lema, ini, fim });
+  }
+  return out;
+}
+
 /** O sujeito como texto ("A Cripta das Três Chaves"), quando não é uma entidade reconhecida. */
 function sujeitoTexto(texto) {
   let t = texto.replace(/^\s*[^,]{1,25},\s*/, (m) => (/^\s*(por isso|então|depois|assim|naquela|naquele|com isso|logo|portanto|em seguida|mais tarde)/i.test(m) ? '' : m));
@@ -407,6 +550,8 @@ function estadosDa(f, menc) {
 
 function relacoesDa(f, menc) {
   const out = [];
+  const ap = f.texto.match(/([\p{Lu}][\p{L}'-]+(?:\s[\p{Lu}][\p{L}'-]+)?),\s+(?:o|a)\s+([^,.;]{3,45}),/u);
+  if (ap) out.push({ codigo: 'O.R1', marca: 'aposto', a: ap[1], b: ap[2].trim(), aId: null, bId: null });
   const tem = RX_LIG.test(f.texto) || /\b(pertenc|comand|lider|obedec|represent|simboliz|signific|possu|ligava|ligavam|conectava|jurisdi)/i.test(f.texto);
   if (!tem) return out;
   for (const [cod, re] of PADROES_RELACAO) {
@@ -565,7 +710,19 @@ export function calcularCamadas(resultado) {
   let ultimoAgente = null;
   let falanteAnterior = null;
   const infos = frases.map((f, i) => {
-    const menc = (f.entidades || []).map((m) => ({ ...m, id: idPorNome.get(m.nome) || m.nome })).filter((m) => m.categoria !== 'tempo' && m.categoria !== 'evento');
+    const menc0 = (f.entidades || []).map((m) => ({ ...m, id: idPorNome.get(m.nome) || m.nome })).filter((m) => m.categoria !== 'tempo' && m.categoria !== 'evento');
+    const lexs = mencoesLexicais(f, (f.entidades || []));
+    for (const m of lexs) {
+      let el = elPorId.get(m.id) || elementos.find((e) => e.nome.toLowerCase() === m.nome.toLowerCase());
+      if (!el) {
+        el = { id: m.id, nome: m.nome, o: m.o, oNome: ONTOLOGIA[m.o].nome, grupo: ONTOLOGIA[m.o].grupo, familia: FAMILIA_DO_O[m.o], categoria: m.categoria, subtipo: m.subtipo, mencoes: 0, frases: [], estados: [], papeis: [], relacoes: [], novo: true };
+        elementos.push(el); elPorId.set(el.id, el); idPorNome.set(el.nome, el.id);
+      }
+      m.id = el.id;
+      if (el.novo) { el.mencoes++; if (!el.frases.includes(i)) el.frases.push(i); }
+      if (el.o === 'O.E1') nomesSeres.add(el.nome);
+    }
+    const menc = [...menc0, ...lexs].sort((a, b) => a.ini - b.ini);
     const eventos = evs.filter((e) => e.frase === i);
     const estados = f.tipo === 'narracao' ? estadosDa(f, menc) : [];
     const rels = f.tipo !== 'quebra' ? relacoesDa(f, menc) : [];
@@ -589,9 +746,14 @@ export function calcularCamadas(resultado) {
   frases.forEach((f, i) => {
     const info = infos[i];
     const dur = RX_DUR.test(f.texto);
-    for (const e of info.eventos) {
+    for (let e of info.eventos) {
       if (['encontrar', 'achar'].includes(e.lema) && /-se$/.test(e.verbo)) continue; // "encontram-se separados" = estar
       const tempo = tempoDe(e.verbo);
+      {
+        const pv = f.inicio + Math.max(0, f.texto.indexOf(e.verbo));
+        const antesV = info.menc.filter((m) => m.fim <= pv).slice(-1)[0];
+        if (antesV && !nomesSeres.has(antesV.nome) && pv - antesV.fim <= 25 && e.agente && !f.texto.slice(antesV.fim - f.inicio, pv - f.inicio).includes(e.agente)) e = { ...e, agente: null };
+      }
       if (!e.agente) {
         const pos = f.texto.indexOf(e.verbo);
         const suj = info.menc.filter((m) => m.ini - f.inicio < pos && nomesSeres.has(m.nome)).slice(-1)[0];
@@ -600,11 +762,12 @@ export function calcularCamadas(resultado) {
         else if (sujT && (SER_COMUM.test(sujT) || /^[\p{Lu}][\p{Ll}'-]+$/u.test(sujT) && !/^\s*(O|A|Os|As)\s/.test(f.texto))) e.agente = sujT;
       }
       const agenteSer = e.agente && (nomesSeres.has(e.agente) || SER_COMUM.test(e.agente) || /^[\p{Lu}]/u.test(e.agente));
-      let tipo = e.frequencia === 'habitual' ? 'EST'
+      let tipo = e.frequencia === 'habitual' || ESTATIVOS.has(e.lema) ? 'EST'
         : dur || (tempo === 'imperfeito' && ['mundo', 'vida'].includes(e.tipo)) ? 'PRO'
         : agenteSer && !INVOLUNTARIO.has(e.lema) ? 'ACA' : 'EVE';
       const muda = ['mundo', 'vida', 'poder'].includes(e.tipo) || ['perda', 'ganho', 'troca', 'criacao', 'manipulacao', 'ruptura', 'aproximacao'].includes(e.subtipo);
-      const quem = e.alvo || e.agente || info.menc[0]?.nome || null;
+      const posV = f.inicio + Math.max(0, f.texto.indexOf(e.verbo));
+      const quem = e.alvo || info.menc.find((m) => m.ini > posV && !nomesSeres.has(m.nome))?.nome || e.agente || info.menc[0]?.nome || null;
       const sit = {
         id: situacoes.length, frase: i, tipo, tipoNome: TIPOS_SITUACAO[tipo].nome, subtipo: `${e.tipo}.${e.subtipo}`, lema: e.lema, verbo: e.verbo,
         agente: e.agente, alvo: e.alvo, lugar: e.lugar && f.texto.includes(e.lugar) ? e.lugar : null, lugarDaCena: e.lugar, quando: e.quando, ordem: e.ordem, modo: e.modo, relatado: e.relatado,
@@ -613,7 +776,8 @@ export function calcularCamadas(resultado) {
         descricao: `${e.agente || cap(quem || '—')} · ${e.lema}${e.alvo ? ' → ' + e.alvo : ''}${e.lugar ? ' @ ' + e.lugar : ''}`,
       };
       if (muda && quem && !sit.virtual) {
-        sit.muda = { portador: quem, antes: ultimoEstado.get(quem) || null, depois: participio(e.lema) };
+        const dep = concordar(participio(e.lema), quem);
+        sit.muda = { portador: quem, antes: ultimoEstado.get(quem) || (estadoAntes(participio(e.lema)) ? concordar(estadoAntes(participio(e.lema)), quem) : null), depois: dep };
         ultimoEstado.set(quem, sit.muda.depois);
       }
       sit.validacao = { realidade: !sit.virtual && !sit.relatado, tempo: true, independencia: true, cenico: sit.participantes.length > 0 };
@@ -631,8 +795,12 @@ export function calcularCamadas(resultado) {
       }
     }
     // verbo de ação ou processo que o catálogo de acontecimentos não traz
-    if (f.tipo === 'narracao' && !sitPorFrase[i].length) {
+    if (f.tipo === 'narracao') {
+      let feitos = 0;
+      const jaVerbos = new Set(info.eventos.map((e) => e.verbo.toLowerCase()));
       for (const tk of tokens(f.texto)) {
+        if (feitos >= 3 || jaVerbos.has(tk.t.toLowerCase())) continue;
+        if (sitPorFrase[i].length && !/^(e|mas|depois|então)$/i.test(tokens(f.texto.slice(0, tk.ini)).slice(-1)[0]?.t || '') && !/,\s*$/.test(f.texto.slice(0, tk.ini))) continue;
         const tm = tempoDe(tk.t) || (/(ía|íam)$/.test(tk.t) ? 'imperfeito' : null);
         if (!tm || !['perfeito', 'imperfeito'].includes(tm) || /^(era|eram|estava|estavam|tinha|tinham|havia|ia|iam|foi|foram)$/i.test(tk.t)) continue;
         if (tm === 'imperfeito' && !RX_DUR.test(f.texto)) continue;
@@ -644,7 +812,7 @@ export function calcularCamadas(resultado) {
         const sit = { id: situacoes.length, frase: i, tipo, tipoNome: TIPOS_SITUACAO[tipo].nome, subtipo: 'verbo', lema, verbo: tk.t, agente: ser ? suj : null, alvo: null, participantes: suj ? [suj] : [], descricao: `${suj || '—'} · ${lema}`, ordem: 'agora', modo: 'aconteceu', virtual: false, relatado: false };
         sit.validacao = { realidade: true, tempo: true, independencia: true, cenico: sit.participantes.length > 0 };
         situacoes.push(sit); sitPorFrase[i].push(sit.id);
-        break;
+        feitos++;
       }
     }
     // voz passiva sem acontecimento reconhecido: "a basílica foi fechada"
@@ -710,7 +878,10 @@ export function calcularCamadas(resultado) {
     const antesTxt = op.ini != null ? frases[i].texto.slice(0, op.ini) : '';
     const nomeColado = (antesTxt.match(/(?:^|[\s,;])([\p{Lu}][\p{L}'-]+)\s+$/u) || [])[1];
     const colado = absIni != null && sujeito && absIni - sujeito.fim <= 3 && (nomesSeres.has(sujeito.nome) || /^[\p{Lu}]/u.test(sujeito.nome));
-    const agente = (colado ? sujeito.nome : null) || (nomeColado && !/^(O|A|Os|As|Um|Uma|Ele|Ela|Mas|E|Então|Depois|Ninguém)$/.test(nomeColado) ? nomeColado : null) || ev?.agente || (sujeito && nomesSeres.has(sujeito.nome) ? sujeito.nome : null) || (/^\s*(ele|ela)\b/i.test(frases[i].texto) ? ultimoAgenteAte(i) : null) || infos[i].falante;
+    const sujeitoCoisa = sujeito && !nomesSeres.has(sujeito.nome) && absIni != null && absIni - sujeito.fim <= 25 && !/^\s*(ele|ela)\b/i.test(frases[i].texto);
+    const pron = /^\s*(ele|ela|eles|elas)\b/i.test(frases[i].texto);
+    const dono = pron ? (() => { for (let k = i - 1; k >= 0 && k >= i - 8; k--) { const o = opPorFrase[k].principal; if (o && o.n === 'N3' && o.agente) return o.agente; } return null; })() : null;
+    const agente = sujeitoCoisa ? null : (colado ? sujeito.nome : null) || dono || (nomeColado && !/^(O|A|Os|As|Um|Uma|Ele|Ela|Mas|E|Então|Depois|Ninguém)$/.test(nomeColado) ? nomeColado : null) || ev?.agente || (sujeito && nomesSeres.has(sujeito.nome) ? sujeito.nome : null) || (/^\s*(ele|ela)\b/i.test(frases[i].texto) ? ultimoAgenteAte(i) : null) || infos[i].falante;
     const alvo = ev?.alvo || objeto?.nome || null;
     let portador = null;
     if (op.n === 'N4') portador = sujeito && !nomesSeres.has(sujeito.nome) ? sujeito.nome : (objeto?.nome || agente);
@@ -754,8 +925,10 @@ export function calcularCamadas(resultado) {
     if (quebras[i]) { perNaCena = 0; resDesde = true; }
     for (const op of [opPorFrase[i].principal, ...opPorFrase[i].secundarias].filter(Boolean)) {
       if (op.n === 'N2') {
-        if (perNaCena === 0 && ['gatilho', 'perda', 'crise', 'intrusao'].includes(op.papel) && op.principal) { op.detalhe = op.papelNome; op.papel = 'gatilho'; }
-        else if (perNaCena > 0 && !resDesde && !['ameaca', 'ruptura', 'intrusao'].includes(op.papel) && op.principal) { op.detalhe = op.papelNome; op.papel = 'escalacao'; }
+        const cx = listas[i].get('N2');
+        if (cx && cx.multi && ['perda', 'gatilho'].includes(op.papel)) { op.detalhe = op.papelNome; op.papel = 'crise'; }
+        if (perNaCena === 0 && op.principal) op.gatilho = true;
+        else if (perNaCena > 0 && !resDesde && ['perda', 'gatilho'].includes(op.papel) && op.principal) { op.detalhe = op.papelNome; op.papel = 'escalacao'; }
         perNaCena++; resDesde = false;
       }
       if (op.n === 'N4' && ['obstaculo', 'bloqueio'].includes(op.papel) && op.portador && RX.barreira.test(op.portador)) { op.detalhe = op.papelNome; op.papel = 'barramento'; }
@@ -813,10 +986,10 @@ export function calcularCamadas(resultado) {
         const k = op.agente || op.alvo || 'leitor';
         (conhecimento[k] ||= []).push({ frase: i, info: op.alvo || op.verbo || '', via: 'OFU', papel: op.papel });
       }
-      if (op.n === 'N7' || op.n === 'N11') {
+      if ((op.n === 'N7' || op.n === 'N11') && op.principal) {
         const tr = [...trajetorias].reverse().find((x) => !x.desfecho && (!op.agente || !x.agente || x.agente === op.agente)) || null;
         let q = tr ? questoes.find((x) => x.trajetoria === tr.id && !x.desfecho) : null;
-        if (!q) q = [...abertas()].reverse().find((x) => !op.agente || x.participantes.includes(op.agente) || x.participantes.includes(op.alvo)) || abertas().slice(-1)[0];
+        if (!q) q = [...abertas()].reverse().find((x) => !op.agente || x.participantes.includes(op.agente) || x.participantes.includes(op.alvo)) || (op.agente ? null : abertas().slice(-1)[0]);
         const desf = op.n === 'N11' ? 'dissolvida' : op.papel === 'fracasso' ? 'fracasso' : op.papel === 'abandono' ? 'abandono' : op.papel === 'impasse' ? 'impasse' : op.papel === 'acordo' ? 'acordo' : 'sucesso';
         if (tr) { tr.desfecho = desf === 'sucesso' ? 'alcançada' : desf === 'fracasso' ? 'frustrada' : desf; tr.fim = i; }
         if (q && desf !== 'impasse') { q.desfecho = desf; q.fecha = i; op.fecha = q.id; ligacoes.push({ de: i, para: q.abre, tipo: `resolve (${desf})` }); }
@@ -859,6 +1032,83 @@ export function calcularCamadas(resultado) {
     const cumpre = operacoes.find((o) => o.frase > r.frase && ['N7', 'N8'].includes(o.n) && [o.agente, o.alvo, o.portador].some((x) => x && els.has(x)));
     pagamentos.push({ semente: r.frase, papel: 'Promessa vinculante', pagamento: cumpre ? cumpre.frase : null });
   }
+
+  // ── v1.1 · C4: presença na cena, ordem da fábula e testes calculados
+  {
+    let presentes = new Set();
+    let lugarCena = null;
+    frases.forEach((f, i) => {
+      if (quebras[i]) { presentes = new Set(); lugarCena = null; return; }
+      for (const m of infos[i].menc) {
+        if (nomesSeres.has(m.nome)) presentes.add(m.nome);
+        if (m.categoria === 'lugar' || elPorId.get(m.id)?.o === 'O.E4') lugarCena = m.nome;
+      }
+      for (const id of sitPorFrase[i]) {
+        const st = situacoes[id];
+        st.presentes = [...presentes];
+        st.lugarDaCena = st.lugarDaCena || lugarCena;
+        st.validacao = {
+          realidade: !st.virtual && !st.relatado,
+          tempo: !!(st.quando || st.ordem),
+          independencia: st.tipo !== 'EST' || st.subtipo !== 'O.S4' || !frases[i].funcoes?.avaliar?.ativo,
+          cenico: (st.participantes.length > 0 || st.presentes.length > 0) && !!(st.lugar || st.lugarDaCena || st.tipo === 'REL' || st.tipo === 'EST'),
+        };
+        st.valida = Object.values(st.validacao).every(Boolean);
+      }
+    });
+  }
+  const RANK = { antes: 0, agora: 1, depois: 2 };
+  const fabula = situacoes.filter((x) => !x.virtual && !x.relatado).map((x) => x.id).sort((a, b) => (RANK[situacoes[a].ordem] ?? 1) - (RANK[situacoes[b].ordem] ?? 1) || situacoes[a].frase - situacoes[b].frase);
+
+  // ── v1.1 · C1: virada de cada cena (valor no início × no fim) e ritmo
+  const carga = (o) => CARGA[`${o.n}.${o.papel}`] ?? CARGA[o.n] ?? 0;
+  const sinal = (x) => (x > 0 ? '+' : x < 0 ? '−' : '=');
+  const cenasC1 = [];
+  {
+    let ini = 0;
+    const fechar = (a, b) => {
+      const ops = [];
+      for (let k = a; k <= b; k++) if (opPorFrase[k]?.principal) ops.push(opPorFrase[k].principal);
+      if (!ops.length && b - a < 1) return;
+      const cs = ops.map(carga).filter((x) => x !== 0);
+      const inicio = cs.length ? cs[0] : 0;
+      const fim = cs.length ? cs[cs.length - 1] : 0;
+      cenasC1.push({ cena: cenasC1.length, frases: [a, b], operacoes: ops.map((o) => o.sigla), inicio: sinal(inicio), fim: sinal(fim), virada: cs.length >= 2 && inicio !== fim, tensaoMax: Math.max(0, ...tensao.slice(a, b + 1)) });
+    };
+    frases.forEach((f, i) => { if (quebras[i]) { if (i > ini) fechar(ini, i - 1); ini = i + 1; } });
+    if (ini < frases.length) fechar(ini, frases.length - 1);
+  }
+  const ritmo = [];
+  for (const c of cenasC1) if (c.frases[1] - c.frases[0] >= 5 && !c.virada) ritmo.push({ tipo: 'cena sem virada', frase: c.frases[0], gravidade: 'dica', mensagem: `A cena das frases ${c.frases[0] + 1}–${c.frases[1] + 1} termina com o mesmo valor com que começou (${c.inicio} → ${c.fim}). Uma cena costuma virar: algo melhora ou piora.` });
+  for (const tr of trajetorias) if (tr.desfecho === 'alcançada' && !tr.oposicoes.length && tr.fim - tr.inicio <= 2) ritmo.push({ tipo: 'resolução fácil', frase: tr.fim, gravidade: 'dica', mensagem: `${tr.agente || 'A personagem'} conseguiu "${tr.meta}" sem nenhum obstáculo no caminho.` });
+  const narrs = frases.filter((f) => f.tipo === 'narracao').length;
+  const pp = operacoes.find((o) => o.n === 'N2' && o.principal);
+  if (narrs >= 12 && pp && pp.frase / frases.length > 0.3) ritmo.push({ tipo: 'início lento', frase: 0, gravidade: 'dica', mensagem: `A primeira perturbação só aparece na frase ${pp.frase + 1} (${Math.round((pp.frase / frases.length) * 100)}% do texto).` });
+  if (narrs >= 12 && !pp) ritmo.push({ tipo: 'sem perturbação', frase: 0, gravidade: 'dica', mensagem: 'Nada desestabiliza a situação inicial: falta um gatilho.' });
+
+  // ── v1.1 · C2: actantes (Greimas)
+  const cont = (arr) => { const m = new Map(); for (const x of arr.filter(Boolean)) m.set(x, (m.get(x) || 0) + 1); return [...m].sort((a, b) => b[1] - a[1]).map(([k]) => k); };
+  const sujeito = cont(trajetorias.map((t) => t.agente))[0] || cont(operacoes.filter((o) => o.principal && nomesSeres.has(o.agente)).map((o) => o.agente))[0] || null;
+  const actantes = { sujeito, objeto: null, oponentes: [], adjuvantes: [], destinador: null, destinatario: null };
+  if (sujeito) {
+    const minhas = trajetorias.filter((t) => t.agente === sujeito);
+    actantes.objeto = cont(minhas.map((t) => operacoes[t.op]?.alvo || t.meta))[0] || null;
+    actantes.oponentes = cont([
+      ...operacoes.filter((o) => o.n === 'N4' && (o.trajetoria != null && trajetorias[o.trajetoria]?.agente === sujeito || o.alvo === sujeito)).map((o) => (o.agente && o.agente !== sujeito ? o.agente : o.portador)),
+      ...operacoes.filter((o) => ['N2', 'N9'].includes(o.n) && o.alvo === sujeito && o.agente !== sujeito).map((o) => o.agente),
+    ]).filter((x) => x && x !== sujeito).slice(0, 4);
+    actantes.adjuvantes = cont([
+      ...operacoes.filter((o) => o.n === 'N7' && o.papel === 'resgate' && o.alvo === sujeito).map((o) => o.agente),
+      ...evs.filter((e) => e.alvo === sujeito && e.agente && e.agente !== sujeito && ['aproximacao', 'cura', 'troca'].includes(e.subtipo)).map((e) => e.agente),
+    ]).filter((x) => x && x !== sujeito && !actantes.oponentes.includes(x)).slice(0, 4);
+    actantes.destinador = cont(evs.filter((e) => e.alvo === sujeito && e.subtipo === 'pedido' && e.agente !== sujeito).map((e) => e.agente))[0] || null;
+    actantes.destinatario = cont(operacoes.filter((o) => o.agente === sujeito && ['N7', 'N8'].includes(o.n) && o.alvo && nomesSeres.has(o.alvo)).map((o) => o.alvo))[0] || null;
+  }
+
+  // ── v1.1 · C2: elementos de Tchekhov (apresentados com peso e nunca usados)
+  const usados = new Set([...operacoes.flatMap((o) => [o.portador, o.alvo, o.agente]), ...situacoes.filter((x) => x.tipo === 'ACA' || x.tipo === 'EVE').flatMap((x) => x.participantes)].filter(Boolean));
+  const tchekhov = elementos.filter((e) => ['O.E2', 'O.E7'].includes(e.o) && e.frases.length && e.frases[0] < frases.length / 2 && frases.length >= 8 && !usados.has(e.nome) && frases[e.frases[0]].funcoes?.descrever?.ativo && e.subtipo !== 'mobilia').slice(0, 6).map((e) => ({ elemento: e.nome, frase: e.frases[0] }));
+  for (const t of tchekhov) ritmo.push({ tipo: 'Tchekhov', frase: t.frase, gravidade: 'dica', mensagem: `${t.elemento} é apresentado com destaque e não volta a ter papel na história.` });
 
   // ── C5 · foco (grau e estabilidade)
   const cenaDe = [];
@@ -972,6 +1222,7 @@ export function calcularCamadas(resultado) {
     if (sabe[ch] != null) coerencia.push({ tipo: 'revelação repetida', frase: x.frase, gravidade: 'dica', mensagem: `${k} já sabia disso desde a frase ${sabe[ch] + 1}.` });
     else sabe[ch] = x.frase;
   }
+  coerencia.push(...ritmo);
   coerencia.sort((a, b) => a.frase - b.frase);
 
   // ── grafo da história
@@ -1006,10 +1257,10 @@ export function calcularCamadas(resultado) {
 
   return {
     porFrase,
-    c1: { operacoes, porPrimitiva: contaN, questoes, trajetorias, conhecimento, tensao, fases, lacunas, arcos, arcosResumo },
-    c2: { porPapel: contaPapel, pagamentos },
+    c1: { operacoes, porPrimitiva: contaN, questoes, trajetorias, conhecimento, tensao, fases, lacunas, arcos, arcosResumo, cenas: cenasC1 },
+    c2: { porPapel: contaPapel, pagamentos, actantes, tchekhov },
     c3: { elementos, relacoes, regras, porTipo: contaO, vetados },
-    c4: { situacoes, porTipo: contaS },
+    c4: { situacoes, porTipo: contaS, fabula },
     c5: { porFuncao: contaD, estabilidade, focalizadores: [...todosFocos] },
     grafo: { nos, arestas, ligacoes },
     coerencia,

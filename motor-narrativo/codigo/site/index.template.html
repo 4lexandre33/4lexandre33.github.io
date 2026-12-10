@@ -956,12 +956,12 @@ function fundoCamada(f) {
 function linhaOp(op, comFrase = true) {
   const P = M.PRIMITIVAS[op.n];
   const quem = [op.agente, op.alvo && op.alvo !== op.agente ? '→ ' + op.alvo : ''].filter(Boolean).join(' ');
-  const tags = [op.detalhe ? `<span class="tag">${esc(op.detalhe)}</span>` : '', op.abre != null ? '<span class="tag forte">abre questão</span>' : '', op.fecha != null ? '<span class="tag forte">fecha questão</span>' : '', op.decorreDe != null ? `<span class="tag">decorre da frase ${op.decorreDe + 1}</span>` : '', op.principal ? '' : '<span class="tag">secundária</span>'].join('');
+  const tags = [op.detalhe ? `<span class="tag">${esc(op.detalhe)}</span>` : '', op.abre != null ? '<span class="tag forte">abre questão</span>' : '', op.fecha != null ? '<span class="tag forte">fecha questão</span>' : '', op.decorreDe != null ? `<span class="tag">decorre da frase ${op.decorreDe + 1}</span>` : '', op.principal ? '' : '<span class="tag">secundária</span>', op.gatilho ? '<span class="tag forte">gatilho da cena</span>' : ''].join('');
   return `<button type="button" class="ent" data-camf="${op.frase}"><i style="background:${P.cor}"></i><b>${op.n} ${P.sigla} · ${esc(op.papelNome)}</b><span class="mut" style="grid-column:auto">${comFrase ? 'frase ' + (op.frase + 1) : Math.round(op.score * 100) + '%'}</span><span class="mut">${esc(P.nome)}${quem ? ' · ' + esc(quem) : ''}${op.verbo ? ' · “' + esc(op.verbo) + '”' : ''}${op.meta ? ' · meta: ' + esc(op.meta) : ''}<br>${tags}</span></button>`;
 }
 function linhaSit(s0, comFrase = true) {
   const T = M.TIPOS_SITUACAO[s0.tipo];
-  const tags = [s0.subtipoNome ? `<span class="tag">${esc(s0.subtipo)} ${esc(s0.subtipoNome)}</span>` : '', s0.virtual ? `<span class="tag">${esc(s0.modo || 'virtual')}</span>` : '', s0.relatado ? '<span class="tag">numa fala</span>' : '', s0.ordem && s0.ordem !== 'agora' ? `<span class="tag">${s0.ordem === 'antes' ? 'antes (analepse)' : 'depois (prolepse)'}</span>` : '', s0.muda ? `<span class="tag forte">σ: ${esc(s0.muda.antes || '?')} → ${esc(s0.muda.depois)}</span>` : ''].join('');
+  const tags = [s0.subtipoNome ? `<span class="tag">${esc(s0.subtipo)} ${esc(s0.subtipoNome)}</span>` : '', s0.virtual ? `<span class="tag">${esc(s0.modo || 'virtual')}</span>` : '', s0.relatado ? '<span class="tag">numa fala</span>' : '', s0.ordem && s0.ordem !== 'agora' ? `<span class="tag">${s0.ordem === 'antes' ? 'antes (analepse)' : 'depois (prolepse)'}</span>` : '', s0.muda ? `<span class="tag forte">σ: ${esc(s0.muda.antes || '?')} → ${esc(s0.muda.depois)}</span>` : '', s0.presentes && s0.presentes.length ? `<span class="tag">presentes: ${esc(s0.presentes.slice(0, 4).join(', '))}</span>` : '', s0.validacao && !s0.valida ? `<span class="tag" title="${esc(Object.entries(s0.validacao).filter(([, v]) => !v).map(([k]) => k).join(', '))}">falha num teste</span>` : ''].join('');
   return `<button type="button" class="ent" data-camf="${s0.frase}"><i style="background:${COR_SIT[s0.tipo]}"></i><b>${s0.tipo} · ${esc(s0.descricao)}</b><span class="mut" style="grid-column:auto">${comFrase ? 'frase ' + (s0.frase + 1) : ''}</span><span class="mut">${esc(T.nome)}${s0.quando ? ' · ' + esc(s0.quando) : ''}<br>${tags}</span></button>`;
 }
 function desenharCurva() {
@@ -991,13 +991,20 @@ function desenharCamadas() {
   const F0 = cam.c1.fases;
   $('camFases').textContent = [F0.exposicao ? `exposição até a frase ${F0.exposicao[1] + 1}` : '', F0.complicacao ? `complicação ${F0.complicacao[0] + 1}–${F0.complicacao[1] + 1}` : '', F0.climax != null ? `clímax na frase ${F0.climax + 1}` : '', F0.desfecho ? `desfecho a partir da ${F0.desfecho[0] + 1}` : ''].filter(Boolean).join(' · ');
   desenharCurva();
-  const abas = [['c1', 'C1 Dinâmica'], ['q', 'Questões'], ['c2', 'C2 Papéis'], ['c3', 'C3 Elementos'], ['c4', 'C4 Situações'], ['c5', 'C5 Discurso'], ['arcos', 'Arcos'], ['coer', `Coerência · ${cam.coerencia.length}`]];
+  const abas = [['c1', 'C1 Dinâmica'], ['cenas', 'Cenas'], ['q', 'Questões'], ['c2', 'C2 Papéis'], ['act', 'Actantes'], ['c3', 'C3 Elementos'], ['c4', 'C4 Situações'], ['c5', 'C5 Discurso'], ['arcos', 'Arcos'], ['coer', `Coerência · ${cam.coerencia.length}`]];
   $('camAbas').innerHTML = abas.map(([k, n]) => `<button type="button" class="chip" data-aba="${k}" aria-pressed="${st.camAba === k}">${esc(n)}</button>`).join('');
   let h = '';
   const a = st.camAba;
   if (a === 'c1') {
     h = `<div class="chips">${Object.entries(cam.c1.porPrimitiva).filter(([, v]) => v).map(([n, v]) => `<span class="chip"><i style="background:${M.PRIMITIVAS[n].cor};width:10px;height:10px;border-radius:3px"></i>${n} ${M.PRIMITIVAS[n].nome} · ${v}</span>`).join('')}</div>`;
     h += cam.c1.operacoes.filter((o) => o.principal).slice(0, 150).map((o) => linhaOp(o)).join('') || '<p class="mut">Nenhuma operação reconhecida ainda.</p>';
+  } else if (a === 'cenas') {
+    h = '<p class="mut">Cada cena deveria virar: começar com um valor (+ bom, − ruim para quem age) e terminar com outro.</p>' + cam.c1.cenas.map((c) => `<button type="button" class="ent" data-camf="${c.frases[0]}"><i style="background:${c.virada ? '#0c8599' : '#f08c00'}"></i><b>Cena ${c.cena + 1} · ${c.inicio} → ${c.fim}${c.virada ? ' · vira' : ' · não vira'}</b><span class="mut" style="grid-column:auto">frases ${c.frases[0] + 1}–${c.frases[1] + 1}</span><span class="mut">${esc(c.operacoes.join(' → ') || 'sem operações')} · tensão máxima ${Math.round(c.tensaoMax * 100)}%</span></button>`).join('');
+  } else if (a === 'act') {
+    const A = cam.c2.actantes;
+    const L = (r, v) => `<p style="margin:4px 0"><b>${r}</b> <span class="mut">${v && (!Array.isArray(v) || v.length) ? esc([].concat(v).join(', ')) : '—'}</span></p>`;
+    h = '<p class="mut">Modelo actancial de Greimas: quem busca o quê, contra quem e com ajuda de quem.</p>' + L('Sujeito (quem busca)', A.sujeito) + L('Objeto (o que busca)', A.objeto) + L('Oponentes', A.oponentes) + L('Adjuvantes (ajudam)', A.adjuvantes) + L('Destinador (quem manda ou motiva)', A.destinador) + L('Destinatário (quem recebe o resultado)', A.destinatario);
+    if (cam.c2.tchekhov.length) h += `<p class="cenaEv">Elementos apresentados e não usados (Tchekhov)</p>` + cam.c2.tchekhov.map((t) => `<button type="button" class="ent" data-camf="${t.frase}"><i style="background:#f08c00"></i><b>${esc(t.elemento)}</b><span class="mut" style="grid-column:auto">frase ${t.frase + 1}</span><span class="mut">aparece com destaque e não volta a ter papel</span></button>`).join('');
   } else if (a === 'q') {
     h = cam.c1.questoes.map((q) => `<button type="button" class="ent" data-camf="${q.abre}"><i style="background:${q.desfecho ? '#0c8599' : '#e03131'}"></i><b>${esc(q.pergunta)}</b><span class="mut" style="grid-column:auto">frase ${q.abre + 1}</span><span class="mut">${q.desfecho ? `desfecho: ${esc(q.desfecho)} na frase ${q.fecha + 1}` : 'em aberto'}${q.custos.length ? ` · ${q.custos.length} oposição(ões)` : ''} · ${esc(q.tipo)}</span></button>`).join('') || '<p class="mut">Nenhuma questão aberta: falta uma perturbação ou um objetivo.</p>';
     if (cam.c1.trajetorias.length) h += `<p class="cenaEv">Trajetórias</p>` + cam.c1.trajetorias.map((t) => `<button type="button" class="ent" data-camf="${t.inicio}"><i style="background:#1971c2"></i><b>${esc(t.agente || '?')} → ${esc(t.meta)}</b><span class="mut" style="grid-column:auto">frase ${t.inicio + 1}</span><span class="mut">${t.desfecho ? esc(t.desfecho) + ' na frase ' + (t.fim + 1) : 'em curso'}${t.oposicoes.length ? ' · oposições nas frases ' + t.oposicoes.map((x) => x + 1).join(', ') : ''}</span></button>`).join('');
@@ -1016,7 +1023,9 @@ function desenharCamadas() {
     if (cam.c3.regras.length) h += `<p class="cenaEv">Regras do mundo (O.G)</p>` + cam.c3.regras.map((r) => `<button type="button" class="ent" data-camf="${r.frase}"><i style="background:#5f3dc4"></i><b>${r.codigo} ${esc(r.nome)}</b><span class="mut" style="grid-column:auto">frase ${r.frase + 1}</span><span class="mut">${esc(r.texto.slice(0, 120))}</span></button>`).join('');
     if (cam.c3.vetados.length) h += `<p class="mut">Fora da Camada 3: ${cam.c3.vetados.slice(0, 8).map((v) => `${esc(v.nome)} (${esc(v.motivo)})`).join(' · ')}</p>`;
   } else if (a === 'c4') {
-    h = `<div class="chips">${Object.entries(cam.c4.porTipo).map(([t, v]) => `<span class="chip"><i style="background:${COR_SIT[t]};width:10px;height:10px;border-radius:3px"></i>${esc(M.TIPOS_SITUACAO[t].nome)} · ${v}</span>`).join('')}</div>` + cam.c4.situacoes.slice(0, 150).map((x) => linhaSit(x)).join('');
+    const fab = st.camFabula;
+    const lista = fab ? cam.c4.fabula.map((id) => cam.c4.situacoes[id]) : cam.c4.situacoes;
+    h = `<div class="chips">${Object.entries(cam.c4.porTipo).map(([t, v]) => `<span class="chip"><i style="background:${COR_SIT[t]};width:10px;height:10px;border-radius:3px"></i>${esc(M.TIPOS_SITUACAO[t].nome)} · ${v}</span>`).join('')}<button type="button" class="chip" id="camFab" aria-pressed="${!!fab}">Na ordem da história</button></div>` + lista.slice(0, 150).map((x) => linhaSit(x)).join('');
   } else if (a === 'c5') {
     h = `<div class="chips">${Object.entries(cam.c5.porFuncao).sort().map(([d, v]) => `<span class="chip"><i style="background:${cor(COR_D[d])};width:10px;height:10px;border-radius:3px"></i>${d} ${esc(M.DISCURSO[d].nome)} · ${v}</span>`).join('')}</div>`;
     h += `<p class="mut">Foco ${esc(cam.c5.estabilidade)}${cam.c5.focalizadores.length ? ': ' + cam.c5.focalizadores.map(esc).join(', ') : ''}.</p>`;
@@ -1030,10 +1039,11 @@ function desenharCamadas() {
   }
   $('camLista').innerHTML = h;
 }
+$('camLista').addEventListener('click', (e) => { if (e.target.id === 'camFab') { st.camFabula = !st.camFabula; desenharCamadas(); } });
 $('camAbas').addEventListener('click', (e) => {
   const b = e.target.closest('[data-aba]'); if (!b) return;
   st.camAba = b.dataset.aba; desenharCamadas();
-  const m = { c1: 'c1', q: 'c1', c2: 'c2', c3: 'mundo', c4: 'c4', c5: 'c5', arcos: 'c1', coer: 'c1' }[st.camAba];
+  const m = { c1: 'c1', cenas: 'c1', act: 'c2', q: 'c1', c2: 'c2', c3: 'mundo', c4: 'c4', c5: 'c5', arcos: 'c1', coer: 'c1' }[st.camAba];
   if (m) definirModo(m);
 });
 document.addEventListener('click', (e) => {

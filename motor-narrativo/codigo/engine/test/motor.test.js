@@ -475,7 +475,7 @@ describe('v1.0 · Norma C: as 5 camadas', async () => {
     expect([...Array(9)].map((_, i) => op(i)?.n)).toEqual(['N1', 'N1', 'N2', 'N3', 'N4', 'N5', 'N6', 'N7', 'N8']);
   });
   it('C2: papel pelo contexto (o primeiro PER é gatilho; obstáculo; escolha; sucesso)', () => {
-    expect(op(2).papel).toBe('gatilho');
+    expect(op(2).gatilho).toBe(true);
     expect(op(4).papel).toBe('obstaculo');
     expect(op(6).papel).toBe('escolha');
     expect(op(7).papel).toBe('sucesso');
@@ -547,5 +547,64 @@ describe('v1.0 · Norma C: as 5 camadas', async () => {
     const papeis = C.listaDePapeis();
     expect(papeis.length).toBe(C.TOTAL_PAPEIS);
     for (const p of papeis) expect(C.MODELOS_PAPEL[p.chave], p.chave).toBeTruthy();
+  });
+});
+
+describe('v1.1 · camadas 1 a 4 aperfeiçoadas', () => {
+  const op = (t) => { const r = analisar(t); const p = r.camadas.porFrase[0].c1.principal; return p == null ? null : r.camadas.c1.operacoes[p]; };
+  it('C1: nomes de ação como causa e como operação', () => {
+    expect(op('A fuga de Kenji deixou a aldeia sem defesa.').n).toBe('N8');
+    expect(op('A vitória custou a vida de três ninjas.').papel).toBe('custo');
+    expect(op('A traição de Mahito mudou tudo.').papel).toBe('ruptura');
+  });
+  it('C1: confissão na fala é revelação; subjuntivo não é ação feita', () => {
+    expect(op('— Fui eu quem matou o rei — confessou Akira.').n).toBe('N5');
+    const r = analisar('O mestre ordenou que João salvasse o relicário.');
+    expect(r.camadas.c1.operacoes.some((o) => o.n === 'N7')).toBe(false);
+  });
+  it('C2: intrusão, oportunidade, impasse, acordo, recompensa, delimitação', () => {
+    expect(op('Um forasteiro entrou na taverna sem bater.').papel).toBe('intrusao');
+    expect(op('O portão do castelo finalmente se abriu para eles.').papel).toBe('oportunidade');
+    expect(op('Nenhum dos dois cedeu, e a luta terminou empatada.').papel).toBe('impasse');
+    expect(op('Os dois reinos assinaram um tratado de paz.').papel).toBe('acordo');
+    expect(op('Como recompensa, o rei deu a Yuki um cavalo branco.').papel).toBe('recompensa');
+    expect(op('Restavam apenas duas saídas: o rio ou a montanha.').papel).toBe('delimitacao');
+  });
+  const hist = 'Naquela noite, a comporta cedeu e a água inundou o recinto. O mestre ordenou que João salvasse o relicário. João correu pelo corredor para alcançar o selo. Kaito tentou impedir João, mas falhou. A trava de ferro impediu que ele erguesse a comporta. Ele conseguiu estancar o vazamento. Por isso, a basílica foi fechada.';
+  const c = analisar(hist).camadas;
+  it('C2: actantes', () => {
+    expect(c.c2.actantes.sujeito).toBe('João');
+    expect(c.c2.actantes.oponentes).toContain('Kaito');
+    expect(c.c2.actantes.destinador).toMatch(/mestre/);
+  });
+  it('C1: virada da cena e trajetória com oposições', () => {
+    expect(c.c1.cenas[0].virada).toBe(true);
+    expect(c.c1.trajetorias[0].oposicoes.length).toBeGreaterThanOrEqual(1);
+    expect(c.coerencia.some((x) => x.tipo === 'resolução sem questão')).toBe(false);
+  });
+  it('C3: elementos de cenário fora do catálogo e aposto', () => {
+    const tipo = (n) => c.c3.elementos.find((e) => e.nome === n)?.o;
+    expect(tipo('comporta')).toBe('O.E2');
+    expect(tipo('recinto')).toBe('O.E4');
+    const r = analisar('Haruto, o capitão da guarda, abriu o portão.');
+    expect(r.camadas.c3.relacoes.some((x) => x.codigo === 'O.R1')).toBe(true);
+    expect(analisar('Naoya e Toji eram primos.').camadas.c4.situacoes.some((s) => s.tipo === 'REL')).toBe(true);
+  });
+  it('C4: σ com particípio irregular, concordância e estado oposto; presença e fábula', () => {
+    const s = analisar('Kenji abriu a porta.').camadas.c4.situacoes.find((x) => x.muda);
+    expect(s.muda.depois).toBe('aberta');
+    expect(s.muda.antes).toBe('fechada');
+    const sit = c.c4.situacoes.find((x) => x.frase === 2);
+    expect(sit.presentes).toContain('João');
+    expect(c.c4.fabula.length).toBeGreaterThan(3);
+  });
+  it('teste cego 2 (sem léxico) ≥ 90%', async () => {
+    const fs = await import('node:fs');
+    const g = JSON.parse(fs.readFileSync(new URL('../../corpus/camadas/teste-cego-2.json', import.meta.url), 'utf8'));
+    let ok = 0, tot = 0;
+    for (const it of g.itens.filter((x) => x.n)) {
+      const o = op(it.texto); tot++; if ([].concat(it.n).includes(o?.n)) ok++;
+    }
+    expect(ok / tot).toBeGreaterThanOrEqual(0.9);
   });
 });

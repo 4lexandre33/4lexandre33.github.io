@@ -84,7 +84,7 @@ N1.vinculo 0.45: pertencer servir
 N2.gatilho 0.6: acontecer ocorrer suceder começar irromper estourar soar disparar eclodir deflagrar
 N2.intrusao 0.6: invadir irromper adentrar infiltrar-se surgir aparecer emergir despontar materializar-se assomar
 N2.ameaca 0.65: ameaçar intimidar desafiar avisar alertar rondar espreitar ameaçar-se
-N2.perda 0.65: perder ferir machucar morrer matar assassinar destruir roubar furtar sequestrar raptar arrancar quebrar rachar queimar incendiar envenenar sangrar desmaiar adoecer afogar arruinar danificar estragar despedaçar partir-se ceder romper-se rasgar desabar mutilar decepar
+N2.perda 0.65: aniquilar dizimar devastar arrasar massacrar exterminar despedaçar estilhaçar esmagar demolir pulverizar trucidar chacinar perder ferir machucar morrer matar assassinar destruir roubar furtar sequestrar raptar arrancar quebrar rachar queimar incendiar envenenar sangrar desmaiar adoecer afogar arruinar danificar estragar despedaçar partir-se ceder romper-se rasgar desabar mutilar decepar
 N2.oportunidade 0.5: libertar soltar oferecer destravar desbloquear liberar destrancar
 N2.ruptura 0.65: trair abandonar romper separar-se brigar discutir expulsar rejeitar humilhar ofender desprezar renegar desonrar
 N2.crise 0.7: desabar ruir desmoronar colapsar explodir inundar afundar implodir tremer naufragar alagar transbordar
@@ -93,14 +93,14 @@ N3.objetivo 0.5: querer precisar desejar almejar visar ansiar cobiçar
 N3.intencao 0.55: pretender tencionar intentar propor-se
 N3.plano 0.6: planejar tramar arquitetar conspirar preparar organizar calcular traçar armar maquinar
 N3.busca 0.6: procurar buscar investigar vasculhar rastrear examinar interrogar inspecionar explorar pesquisar sondar averiguar esquadrinhar
-N3.fuga 0.62: fugir escapar evadir-se esconder-se afastar-se recuar retirar-se esquivar-se evitar safar-se
+N3.fuga 0.62: escapulir debandar fugir escapar evadir-se esconder-se afastar-se recuar retirar-se esquivar-se evitar safar-se
 N3.perseguicao 0.6: perseguir seguir caçar aproximar-se acompanhar acossar
 N3.travessia 0.45: atravessar cruzar viajar percorrer navegar cavalgar marchar avançar dirigir-se rumar partir caminhar correr subir descer escalar voar nadar
 N3.correcao 0.5: desviar retornar voltar reconsiderar reajustar corrigir regressar
 N4.obstaculo 0.62: opor-se impedir dificultar atrapalhar emperrar travar atrasar estorvar
 N4.bloqueio 0.62: bloquear barrar deter conter vedar interditar proibir negar recusar segurar
 N4.barramento 0.6: trancar fechar murar obstruir entupir cercar-se
-N4.confronto 0.62: atacar golpear lutar enfrentar confrontar combater duelar investir socar chutar esfaquear apunhalar atirar agredir esmurrar
+N4.confronto 0.62: emboscar assaltar acometer arremeter atacar golpear lutar enfrentar confrontar combater duelar investir socar chutar esfaquear apunhalar atirar agredir esmurrar
 N4.cerco 0.62: cercar encurralar sitiar coagir forçar obrigar chantagear pressionar prender capturar aprisionar acuar
 N4.sabotagem 0.65: sabotar adulterar minar
 N4.desinformacao 0.5: despistar iludir ludibriar
@@ -122,9 +122,9 @@ N7.sucesso 0.62: encerrar conseguir vencer conquistar triunfar derrotar realizar
 N7.fracasso 0.65: fracassar falhar sucumbir render-se
 N7.resgate 0.65: salvar resgatar socorrer
 N7.abandono 0.6: desistir
-N7.acordo 0.6: reconciliar-se perdoar pactuar concordar negociar aceitar
+N7.acordo 0.6: pacificar reconciliar-se perdoar pactuar concordar negociar aceitar
 N7.impasse 0.6: empatar estagnar
-N8.recompensa 0.65: conceder recompensar premiar condecorar agraciar
+N8.recompensa 0.65: premiar-se gratificar conceder recompensar premiar condecorar agraciar
 N8.punicao 0.65: punir castigar condenar banir exilar multar sentenciar degredar
 N8.custo 0.55: custar sacrificar
 N8.alteracao 0.4: tornar-se transformar-se resultar decorrer
@@ -203,7 +203,7 @@ export const ESTADOS_TIPO = {
 export const PADROES_RELACAO = [
   ['O.R1', /\b(era|eram|é|são) (o mesmo|a mesma|na verdade|ninguém menos que|o próprio|a própria)\b/i],
   ['O.R2', /\b(parte (integrante )?d[eoa]s?|faz(ia)? parte|compunha|compõe|pedaço d[eoa])\b/i],
-  ['O.R3', /\b(irmã|irmão|irmãos|irmãs|pai|mãe|filho|filha|filhos|tio|tia|avô|avó|neto|neta|primo|prima|esposa|marido|sobrinh[oa]|cunhad[oa]|genro|nora|sogr[oa]|gêmeo|gêmea|herdeir[oa]|linhagem)\b/i],
+  ['O.R3', /\b(irmã|irmão|irmãos|irmãs|pai|pais|mãe|mães|filh[oa]s?|ti[oa]s?|avô|avó|avós|net[oa]s?|prim[oa]s?|esposa|marido|sobrinh[oa]s?|cunhad[oa]s?|genro|nora|sogr[oa]s?|gêmeos?|gêmeas?|herdeir[oa]s?|linhagem|parentes?)\b/i],
   ['O.R4', /\b(pertencia|pertenciam|pertence|pertencem|era d[eoa]|possuía|possuíam|dono|dona|proprietári[oa]|membro d[eoa])\b/i],
   ['O.R5', /\b(comandava|comandavam|mestre d[eoa]|senhor d[eoa]|senhora d[eoa]|rei d[eoa]|rainha d[eoa]|servo|serva|subordinad[oa]|líder d[eoa]|lideravam?|obedecia|obedeciam|jurisdição|autoridade sobre|discípul[oa]|aprendiz|vassal[oa]|súdit[oa]|capitão|general)\b/i],
   ['O.R6', /\b(aliad[oa]s?|aliança|inimig[oa]s?|rival|rivais|inimizade|em guerra|adversári[oa]s?|nêmesis|odiavam-se|consórcio)\b/i],
@@ -374,4 +374,62 @@ export const MODELOS_PAPEL = {
   'N11.extincao': ['A amizade entre {A} e {B} foi se apagando.'],
   'N11.tregua': ['Sem que ninguém dissesse nada, pararam de lutar.'],
   'N11.desistencia': ['Pouco a pouco, {A} deixou de procurar.'],
+};
+
+// ───────────────────────── v1.1 · nomes de ação, particípios, antônimos, cenário ─────────────────────────
+
+/** Substantivos que nomeiam uma operação ("a fuga de Kenji", "a traição"). */
+export const NOMES_OPERACAO = {
+  fuga: ['N3', 'fuga'], escapada: ['N3', 'fuga'], fugida: ['N3', 'fuga'], busca: ['N3', 'busca'], procura: ['N3', 'busca'], investigação: ['N3', 'busca'],
+  perseguição: ['N3', 'perseguicao'], caçada: ['N3', 'perseguicao'], plano: ['N3', 'plano'], viagem: ['N3', 'travessia'], jornada: ['N3', 'travessia'], missão: ['N3', 'objetivo'],
+  traição: ['N2', 'ruptura'], separação: ['N2', 'ruptura'], rompimento: ['N2', 'ruptura'], briga: ['N2', 'ruptura'], invasão: ['N2', 'intrusao'], chegada: ['N2', 'intrusao'],
+  morte: ['N2', 'perda'], assassinato: ['N2', 'perda'], destruição: ['N2', 'perda'], roubo: ['N2', 'perda'], sequestro: ['N2', 'perda'], ferimento: ['N2', 'perda'],
+  explosão: ['N2', 'crise'], incêndio: ['N2', 'crise'], desabamento: ['N2', 'crise'], inundação: ['N2', 'crise'], terremoto: ['N2', 'crise'], colapso: ['N2', 'crise'], queda: ['N2', 'crise'],
+  ameaça: ['N2', 'ameaca'], ataque: ['N4', 'confronto'], emboscada: ['N4', 'confronto'], batalha: ['N4', 'confronto'], luta: ['N4', 'confronto'], guerra: ['N4', 'confronto'],
+  cerco: ['N4', 'cerco'], armadilha: ['N4', 'obstaculo'], bloqueio: ['N4', 'bloqueio'], sabotagem: ['N4', 'sabotagem'],
+  descoberta: ['N5', 'descoberta'], revelação: ['N5', 'segredo'], confissão: ['N5', 'segredo'], pista: ['N5', 'pista'],
+  decisão: ['N6', 'decisao'], escolha: ['N6', 'escolha'], recusa: ['N6', 'veto'],
+  vitória: ['N7', 'sucesso'], conquista: ['N7', 'sucesso'], triunfo: ['N7', 'sucesso'], derrota: ['N7', 'fracasso'], fracasso: ['N7', 'fracasso'], resgate: ['N7', 'resgate'],
+  salvamento: ['N7', 'resgate'], acordo: ['N7', 'acordo'], tratado: ['N7', 'acordo'], paz: ['N7', 'acordo'], trégua: ['N11', 'tregua'], empate: ['N7', 'impasse'], impasse: ['N7', 'impasse'],
+  punição: ['N8', 'punicao'], castigo: ['N8', 'punicao'], exílio: ['N8', 'punicao'], recompensa: ['N8', 'recompensa'], prêmio: ['N8', 'recompensa'],
+  mentira: ['N9', 'mentira'], disfarce: ['N9', 'disfarce'], esquecimento: ['N9', 'esquecimento'],
+};
+/** Verbos que, com um nome de ação como sujeito, fazem dele causa (Consequência). */
+export const VERBOS_CAUSA = new Set('deixar custar obrigar fazer levar trazer provocar causar resultar render valer garantir conceder dar gerar forçar condenar acarretar desencadear'.split(' '));
+
+/** Particípios irregulares (σ depois). */
+export const PARTICIPIOS = {
+  abrir: 'aberto', reabrir: 'reaberto', cobrir: 'coberto', descobrir: 'descoberto', encobrir: 'encoberto', escrever: 'escrito', fazer: 'feito', desfazer: 'desfeito',
+  dizer: 'dito', ver: 'visto', pôr: 'posto', vir: 'vindo', morrer: 'morto', matar: 'morto', ganhar: 'ganho', gastar: 'gasto', pagar: 'pago', prender: 'preso',
+  acender: 'aceso', eleger: 'eleito', entregar: 'entregue', soltar: 'solto', salvar: 'salvo', aceitar: 'aceito', imprimir: 'impresso', suspender: 'suspenso',
+  romper: 'rompido', expulsar: 'expulso', limpar: 'limpo', secar: 'seco', encher: 'cheio', fechar: 'fechado', trancar: 'trancado',
+};
+/** Pares de estados opostos (σ antes ↔ σ depois). */
+export const OPOSTOS = {
+  aberto: 'fechado', fechado: 'aberto', destrancado: 'trancado', trancado: 'destrancado', morto: 'vivo', vivo: 'morto', aceso: 'apagado', apagado: 'aceso',
+  quebrado: 'inteiro', partido: 'inteiro', rachado: 'inteiro', destruído: 'intacto', preso: 'livre', solto: 'preso', libertado: 'preso', cheio: 'vazio', vazio: 'cheio',
+  salvo: 'em perigo', ferido: 'ileso', curado: 'ferido', acordado: 'adormecido', adormecido: 'acordado', molhado: 'seco', seco: 'molhado', perdido: 'possuído',
+  roubado: 'guardado', derrotado: 'de pé', vencido: 'de pé', inundado: 'seco', queimado: 'intacto', congelado: 'líquido', derretido: 'sólido', desaparecido: 'presente',
+};
+
+/** Substantivos de cenário que o catálogo e o WordNet não classificam. */
+export const CENARIO = {
+  'O.E4': 'cripta masmorra catacumba câmara salão sacristia basílica capela templo santuário caverna gruta túnel corredor recinto pátio claustro torre muralha cidadela fortaleza taverna estalagem dormitório vila aldeia praça porto cais beco viela clareira desfiladeiro vale planície estepe pântano ruína ruínas arena colégio escola academia castelo palácio mansão cabana acampamento',
+  'O.E2': 'comporta trava tranca alavanca selo urna relicário amuleto medalhão anel colar adaga espada lâmina lança machado arco escudo armadura elmo baú cofre chave mapa bússola lanterna tocha vela vaso cálice taça frasco pergaminho grimório livro diário carta bilhete tabuleta estandarte bandeira coroa cetro trono cadeira mesa cama porta portão janela barco balsa navio carroça cavalo',
+  'O.E3': 'água sangue fogo fumaça vapor névoa neblina gelo neve lama areia sal veneno ácido óleo vinho poção mana éter cinzas cinza pólvora lava',
+  'O.E5': 'multidão tropa patrulha bando gangue horda enxame plateia torcida comitiva caravana família grupo equipe esquadrão exército',
+  'O.E6': 'guilda ordem conselho tribunal igreja clã reino império república governo academia irmandade seita confraria liga senado polícia',
+  'O.E7': 'pergaminho grimório livro diário carta bilhete mapa tabuleta inscrição inscrições runa runas símbolo brasão selo contrato registro documento arquivo',
+};
+/** Sentido do WordNet → código ontológico. */
+export const SENTIDO_PARA_O = {
+  'noun.person': 'O.E1', 'noun.animal': 'O.E1', 'noun.artifact': 'O.E2', 'noun.object': 'O.E2', 'noun.plant': 'O.E2', 'noun.body': 'O.E2',
+  'noun.substance': 'O.E3', 'noun.food': 'O.E3', 'noun.location': 'O.E4', 'noun.group': 'O.E5', 'noun.communication': 'O.E7',
+};
+export const FAMILIA_DO_O = { 'O.E1': 'Agentes', 'O.E2': 'Objetos e tecnologia', 'O.E3': 'Recursos', 'O.E4': 'Espaços', 'O.E5': 'Coletivos', 'O.E6': 'Organizações', 'O.E7': 'Informação e conteúdo' };
+
+/** Carga de valor de cada papel (para a virada da cena): + bom para o sujeito, − ruim. */
+export const CARGA = {
+  N2: -1, N4: -1, N9: -1, N3: 0, N1: 0, N6: 0, N10: 0, N11: 0, N5: 1, N7: 1, N8: 0,
+  'N7.fracasso': -1, 'N7.abandono': -1, 'N7.impasse': 0, 'N8.custo': -1, 'N8.punicao': -1, 'N8.recompensa': 1, 'N8.pendencia': -1, 'N2.oportunidade': 1,
 };
