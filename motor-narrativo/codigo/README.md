@@ -45,6 +45,17 @@ r.estatisticas.mudancasDeFoco
 `dist/motor-narrativo.iife.js` expõe o mesmo como `window.MotorNarrativo` (serve para `@require` ou para o webapp).
 Cada função é um detector registrado (`criarRegistro().registrar(nome, fn)`), então dá para trocar um sem mexer nos outros.
 
+## Novidades da v0.7 · 10 milhões de formas e relações de sentido
+
+- **10.497.781 palavras distintas** reconhecidas: as regras de flexão do VERO (`lexico/afixos.txt`) aplicadas aos 324.670 verbetes. Cada forma volta com a forma de dicionário, a classe e os traços (tempo e pessoa do verbo, número, gênero, grau, prefixo). Numa amostra de 20 mil formas sorteadas, o motor reconheceu 99,99%.
+- **Relações de sentido** (`lexico/relacoes.txt`): 35.104 palavras e 209 mil ligações (sinônimos, antônimos, mais gerais, mais específicos, partes, todo, grupo, membros, causa, parecidos).
+- **Flexionar como:** troca uma palavra mantendo a flexão ("andou" + cambalear → "cambaleou", "disse" + murmurar → "murmurou", "espadas" + lâmina → "lâminas"); conjugação completa dos verbos regulares e dos irregulares mais comuns.
+- **Sugestões novas para quem escreve:** verbo genérico → verbos mais específicos já conjugados; "muito + adjetivo" → adjetivo mais forte, no gênero certo; verbo + advérbio de modo → verbo que já carrega o modo; repetição → sinônimos com a mesma flexão. Um clique troca no texto.
+- **Tempo verbal da narração:** avisa quando a cena narrada no passado escorrega para o presente (ou o contrário), sem contar falas, pensamentos e regras do mundo.
+- **Causa pelo sentido nos acontecimentos:** "matou" e, logo depois, "morreu" ficam ligados como causa e consequência.
+- **Anatomia da frase** com forma de dicionário e traços de cada palavra; particípio depois de nome conta como adjetivo.
+- No site: consulta mostra relações (clicáveis) e a tabela de conjugação; "Palavras da frase" sugere trocas para cada palavra.
+
 ## Novidades da v0.6 · Biblioteca grande
 
 - **324.670 palavras distintas** (`lexico/lexico.txt`), cada uma com classe gramatical: 17.158 verbos, 202.470 substantivos, 58.642 adjetivos, 27.199 que podem ser os dois, 2.104 advérbios e 17.136 nomes próprios. Com as flexões, cerca de 1,9 milhão de formas reconhecidas.
@@ -97,7 +108,7 @@ Editor com grifos sob o texto, partitura, avisos ao vivo (foco trocando no meio 
 
 ```
 npm install
-npm test                 # 63 testes (motor + userscript com jsdom)
+npm test                 # 68 testes (motor + userscript com jsdom)
 npm run build:site       # gera site/index.html com o motor embutido
 npm run testar:site      # teste de ponta a ponta no Chrome (precisa de puppeteer-core)
 npm run build            # gera dist/

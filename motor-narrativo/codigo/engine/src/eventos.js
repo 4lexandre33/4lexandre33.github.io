@@ -20,7 +20,7 @@
 import { formas, semCliticos } from './conjugar.js';
 import { tempoDe } from './preprocessar.js';
 import { u } from './re.js';
-import { analisarPalavra, lexicoCarregado, SENTIDO_PARA_EVENTO } from './lexico-grande.js';
+import { analisarPalavra, lexicoCarregado, SENTIDO_PARA_EVENTO, relacoesCarregadas, relacoesDe } from './lexico-grande.js';
 
 const lista = (s) => s.trim().split(/\s+/).filter(Boolean);
 
@@ -109,6 +109,15 @@ export const TIPOS_EVENTO = {
       ocorrencia: { nome: 'Ocorrência', v: 'acontecer ocorrer suceder irromper soar estourar' },
     },
   },
+};
+
+/** Causas típicas da narrativa que o WordNet não traz ou traz com outro verbo. */
+const CAUSA = {
+  matar: ['morrer', 'cair', 'tombar'], assassinar: ['morrer'], envenenar: ['morrer', 'adoecer'], ferir: ['sangrar', 'gemer', 'gritar', 'cair'],
+  golpear: ['cair', 'sangrar', 'recuar'], socar: ['cair', 'sangrar', 'recuar'], empurrar: ['cair', 'tropeçar', 'recuar'], atirar: ['cair', 'morrer', 'sangrar'],
+  esfaquear: ['sangrar', 'morrer', 'cair'], explodir: ['desabar', 'cair', 'morrer'], ofender: ['chorar', 'calar'], revelar: ['descobrir', 'entender'],
+  ameaçar: ['fugir', 'recuar', 'tremer'], assustar: ['gritar', 'fugir', 'tremer'], beijar: ['corar', 'sorrir'], salvar: ['sobreviver', 'agradecer'],
+  curar: ['acordar', 'levantar', 'sobreviver'], acordar: ['levantar'], chamar: ['vir', 'responder', 'virar'], perguntar: ['responder', 'calar'],
 };
 
 /** Tipos que costumam mudar o rumo da história (núcleos). */
@@ -406,6 +415,22 @@ export function extrairEventos(frases, ident, mundo, narrador) {
   // liga causas e efeitos por id
   for (const e of eventos) {
     if (e._efeito) { e.efeitos.push(e._efeito.id); e._efeito.causas.push(e.id); delete e._efeito; }
+  }
+  // causa pelo sentido (WordNet: matar causa morrer, ferir causa sangrar), até 3 frases depois na mesma cena
+  if (relacoesCarregadas()) {
+    for (let x = 0; x < eventos.length; x++) {
+      const a = eventos[x];
+      if (a.nominal || a.relatado || a.modo !== 'aconteceu') continue;
+      const rel = relacoesDe(a.lema);
+      const alvo = new Set([...((rel && rel.C) || []), ...(CAUSA[a.lema] || [])]);
+      if (!alvo.size) continue;
+      for (let y = x + 1; y < eventos.length; y++) {
+        const b = eventos[y];
+        if (b.cena !== a.cena || b.frase - a.frase > 3) break;
+        const liga = !b.nominal && (alvo.has(b.lema) || ((relacoesDe(b.lema) || {}).S || []).some((x) => alvo.has(x)));
+        if (liga && !a.efeitos.includes(b.id)) { a.efeitos.push(b.id); b.causas.push(a.id); b.causaPorSentido = true; }
+      }
+    }
   }
 
   // núcleo × catálise: tipo que muda o rumo, acontecimento nomeado, frase-gancho ou com causa/efeito

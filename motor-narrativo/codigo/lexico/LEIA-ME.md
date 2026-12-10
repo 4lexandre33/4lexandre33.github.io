@@ -1,4 +1,15 @@
-# Biblioteca grande de palavras (lexico.txt)
+# Biblioteca grande de palavras
+
+Três arquivos:
+
+- `lexico.txt`: 324.670 verbetes com classe gramatical, marcas de flexão, sentido e lugar no catálogo do mundo.
+- `afixos.txt`: as 25.829 regras de flexão e derivação do VERO. Com elas, os verbetes geram **10.497.781 formas
+  distintas** (conjugações, plurais, femininos, graus, prefixos, pronomes colados), e o motor reconhece qualquer uma
+  delas, com a forma de dicionário, o tempo e a pessoa.
+- `relacoes.txt`: relações de sentido de 35.104 palavras (209 mil ligações): sinônimos, antônimos, mais gerais,
+  mais específicos, partes, todo, grupo, membros, causa ou implica, parecidos.
+
+## lexico.txt
 
 324.670 palavras distintas do português, cada uma com classe gramatical; 81.814 com categoria de sentido
 e 11.818 com lugar no catálogo do mundo da história. Com as flexões (plural, feminino, conjugações),
@@ -24,10 +35,19 @@ Uma seção por classe: `@V` verbo, `@N` substantivo, `@A` adjetivo, `@J` substa
 (base 36) é quantas letras repetem da palavra anterior. Os códigos de sentido e de mundo estão nas
 linhas `#sentidos` e `#mundo`. Sentido marcado com `~` foi deduzido pela terminação da palavra.
 
+## relacoes.txt
+
+Vem do OpenWordNet-PT (relações entre conceitos e entre palavras) e dos antônimos do WordNet de Princeton,
+herdados pelo conceito. Formato: `#palavras N`, a lista de palavras, `#relacoes N` e uma linha por palavra:
+`<id>\t<tipo>:<ids>...`, com ids em base 36. Tipos: S sinônimos, A antônimos, G mais gerais, E mais específicos,
+P partes, T faz parte de, M grupo de que faz parte, N membros, C causa ou implica, V parecidos, X sentidos.
+
 ## Como refazer
 
 ```
 npm pack dictionary-pt && tar xzf dictionary-pt-*.tgz
 git clone --depth 1 https://github.com/own-pt/openWordnet-PT
 python3 tools/construir-lexico.py package openWordnet-PT lexico/lexico.txt
+python3 tools/construir-relacoes.py openWordnet-PT lexico/relacoes.txt
+(echo "#afixos-motor-narrativo 1"; grep -E "^(SFX|PFX)" package/index.aff) > lexico/afixos.txt
 ```

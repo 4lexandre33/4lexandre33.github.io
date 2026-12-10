@@ -9,6 +9,8 @@
  * ficam com a IA, no site.
  */
 import { FALA } from './lexico.js';
+import { anatomia } from './classes.js';
+import { relacoesCarregadas, relacoesDe, flexionarComo, analisarPalavra } from './lexico-grande.js';
 
 const MOSTRAR_EMOCAO = {
   raiva: ['cerrou os punhos', 'rangeu os dentes', 'o maxilar travou', 'bateu a porta com força'],
@@ -35,6 +37,47 @@ const PENSOU_QUE = /^(?<suj>[A-ZÀ-Ý][\wÀ-ÿ'-]*|Ele|Ela)\s+(?:pensou|achou|im
 const PERGUNTOU_SE = /^(?<suj>[A-ZÀ-Ý][\wÀ-ÿ'-]*|Ele|Ela)\s+(?:se perguntou|perguntou-se|se questionou|questionou-se)\s+se\s+(?<resto>.+?)([.!?…]*)$/u;
 const maiuscula = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const STOP = new Set('a o as os um uma de do da dos das e que em no na nos nas para por com sem se não mas como ele ela eles elas seu sua seus suas lhe me te nos já mais muito foi era ser estar ao à é pelo pela isso este esta esse essa aquele aquela quando onde porque pois então ainda só também havia tinha estava'.split(' '));
+
+// verbos que dizem pouco sobre o jeito da ação
+const GENERICOS = new Set('andar ir vir olhar ver falar dizer pegar fazer colocar pôr ficar sair entrar comer beber rir chorar correr tocar segurar mexer abrir fechar bater cair levantar sentar mover dar ter usar'.split(' '));
+const casarCaixa = (modelo, w) => (/^[A-ZÀ-Ý]/.test(modelo) ? w.charAt(0).toUpperCase() + w.slice(1) : w);
+
+/** Verbos mais específicos, já conjugados como a forma original. */
+export function especificos(lema, forma, n) {
+  const rel = relacoesDe(lema);
+  if (!rel) return [];
+  const out = [];
+  // primeiro os que são ao mesmo tempo sinônimos e mais específicos, depois intercala sinônimos e específicos
+  const S = rel.S || [], E = rel.E || [];
+  const ambos = S.filter((x) => E.includes(x));
+  const mist = [];
+  for (let k = 0; k < Math.max(S.length, E.length); k++) { if (S[k]) mist.push(S[k]); if (E[k]) mist.push(E[k]); }
+  for (const x of [...ambos, ...mist]) {
+    if (x === lema || /\s/.test(x)) continue;
+    const a = analisarPalavra(x);
+    if (!a || a.classe !== 'verbo' || GENERICOS.has(a.lema)) continue;
+    const f = flexionarComo(forma, x.replace(/-se$/, ''));
+    if (f && !out.includes(f)) out.push(f);
+    if (out.length >= n) break;
+  }
+  return out;
+}
+
+/** Sinônimos com a mesma flexão da palavra ("espadas" → "lâminas"). */
+export function sinonimosFlexionados(forma, n) {
+  if (!relacoesCarregadas()) return [];
+  const a = analisarPalavra(forma);
+  const rel = relacoesDe(a ? a.lema : forma);
+  if (!rel) return [];
+  const out = [];
+  for (const x of [...(rel.S || []), ...(rel.V || [])]) {
+    if (/\s/.test(x) || x === (a && a.lema)) continue;
+    const f = flexionarComo(forma, x.replace(/-se$/, ''));
+    if (f && !out.includes(f) && f !== forma) out.push(f);
+    if (out.length >= n) break;
+  }
+  return out;
+}
 
 export function sugerir(r) {
   const fr = r.frases;
@@ -131,10 +174,83 @@ export function sugerir(r) {
       arr.push(i);
       visto.set(w, arr);
       if (arr.length === 3 && !r.personagens.some((p) => p.toLowerCase() === w)) {
-        add({ i: arr[0], regra: 'repeticao', funcao: 'representar', titulo: `"${w}" em 3 frases seguidas`, detalhe: 'Troque uma das ocorrências ou reescreva para não repetir.' });
+        const ops = sinonimosFlexionados(w, 6);
+        const iUlt = arr[arr.length - 1];
+        const orig = (fr[iUlt].texto.match(new RegExp(`(?<![\\p{L}])${w}(?![\\p{L}])`, 'iu')) || [])[0];
+        add({ i: arr[0], regra: 'repeticao', funcao: 'representar', titulo: `"${w}" em 3 frases seguidas`, detalhe: 'Troque uma das ocorrências ou reescreva para não repetir.' + (ops.length ? ' Sinônimos com a mesma flexão: ' + ops.join(', ') + '.' : ''),
+          ...(ops.length ? { opcoes: ops, palavra: orig, iTroca: iUlt } : {}),
+          ...(ops.length && orig && !/substantivo|nome/.test((analisarPalavra(orig) || {}).classe || '') ? { troca: { de: fr[iUlt].texto, para: fr[iUlt].texto.replace(orig, casarCaixa(orig, ops[0])) }, iTroca: iUlt } : {}) });
       }
     }
   });
+
+  // 9. Palavra mais precisa (com as relações do WordNet): verbo genérico, "muito + adjetivo", verbo + advérbio de modo
+  if (relacoesCarregadas()) {
+    let feitas = 0;
+    fr.forEach((f, i) => {
+      if (!narr(f) || feitas >= 12) return;
+      const toks = [...f.texto.matchAll(/[\p{L}]+(?:-[\p{L}]+)*/gu)];
+      for (let k = 0; k < toks.length && feitas < 12; k++) {
+        const t = toks[k][0];
+        const a = analisarPalavra(t);
+        if (!a) continue;
+        // verbo genérico → específicos ("andou" → "cambaleou, marchou, perambulou")
+        if (a.classe === 'verbo' && GENERICOS.has(a.lema)) {
+          const ops = especificos(a.lema, t, 6);
+          if (ops.length >= 2) {
+            feitas++;
+            add({ i, regra: 'verbo-generico', funcao: 'representar', titulo: `"${t}" é um verbo genérico`, detalhe: `Um verbo mais específico mostra o jeito da ação: ${ops.join(', ')}.`, opcoes: ops, palavra: t,
+              troca: { de: f.texto, para: f.texto.slice(0, toks[k].index) + casarCaixa(t, ops[0]) + f.texto.slice(toks[k].index + t.length) } });
+          }
+        }
+        // "muito cansado" → "exausto"
+        if (/^(muito|bem|bastante|tão|super|extremamente|realmente)$/i.test(t) && toks[k + 1]) {
+          const b = analisarPalavra(toks[k + 1][0]);
+          if (b && /adjetivo/.test(b.classe)) {
+            const rel = relacoesDe(b.lema);
+            const ops = rel ? [...new Set([...(rel.V || []), ...(rel.S || [])])].filter((x) => x !== b.lema && !/\s/.test(x)).map((x) => flexionarComo(toks[k + 1][0], x) || x).filter((x, j, arr) => x.toLowerCase() !== toks[k + 1][0].toLowerCase() && arr.indexOf(x) === j).slice(0, 6) : [];
+            if (ops.length >= 2) {
+              feitas++;
+              add({ i, regra: 'intensificador', funcao: 'descrever', titulo: `"${t} ${toks[k + 1][0]}": um adjetivo mais forte`, detalhe: `Em vez de reforçar com "${t}", troque por uma palavra mais precisa: ${ops.join(', ')}.`, opcoes: ops, palavra: `${t} ${toks[k + 1][0]}` });
+            }
+          }
+        }
+        // verbo + advérbio de modo ("andou lentamente") → verbo que já carrega o modo
+        if (/mente$/i.test(t) && k > 0) {
+          const v = analisarPalavra(toks[k - 1][0]);
+          if (v && v.classe === 'verbo') {
+            const ops = especificos(v.lema, toks[k - 1][0], 6);
+            if (ops.length >= 2) { feitas++; add({ i, regra: 'verbo-e-adverbio', funcao: 'representar', titulo: `"${toks[k - 1][0]} ${t}"`, detalhe: `Um verbo que já traz o jeito dispensa o advérbio: ${ops.join(', ')}.`, opcoes: ops, palavra: `${toks[k - 1][0]} ${t}` }); }
+          }
+        }
+      }
+    });
+  }
+
+  // 10. Tempo verbal da narração: a cena narrada no passado escorrega para o presente (ou o contrário)
+  if (relacoesCarregadas()) {
+    const nomesMap = new Map((r.personagens || []).map((p) => [p.toLowerCase(), p]));
+    const tempos = fr.map((f) => {
+      if (!narr(f) || f.funcoes.interiorizar.ativo || (f.funcoes.expor.ativo && f.funcoes.expor.subtipo === 'regra_mundo')) return null;
+      let pas = 0, pre = 0;
+      for (const x of anatomia(f.texto, nomesMap)) {
+        if (x.classe !== 'verbo') continue;
+        const tr = x.tracos || (analisarPalavra(x.t) || {}).traços;
+        if (!tr || !tr.pessoa || !/3ª/.test(tr.pessoa)) continue;
+        if (/perfeito|imperfeito|mais-que/.test(tr.tempo)) pas++; else if (tr.tempo === 'presente') pre++;
+      }
+      return pas > pre ? 'passado' : pre > pas ? 'presente' : null;
+    });
+    const cont = { passado: 0, presente: 0 };
+    for (const t of tempos) if (t) cont[t]++;
+    const base = cont.passado >= cont.presente ? 'passado' : 'presente';
+    if (cont[base] >= 4) {
+      let n = 0;
+      tempos.forEach((t, i) => {
+        if (t && t !== base && n < 4) { n++; add({ i, regra: 'tempo-verbal', funcao: 'estruturar', titulo: `A narração passou para o ${t}`, detalhe: `O texto é narrado no ${base}; aqui os verbos estão no ${t}. Se não for de propósito (presente histórico, um comentário do narrador), volte para o ${base}.` }); }
+      });
+    }
+  }
 
   // 8. Acontecimentos: cena em que nada muda; morte ou revelação sem reação de ninguém
   const ev = r.eventos;

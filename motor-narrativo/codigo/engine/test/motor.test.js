@@ -355,6 +355,45 @@ describe('v0.6 · léxico grande', async () => {
     const r = analisar('O ferreiro cambaleou até a taverna, empunhando um machado.');
     expect(r.mundo.entidades.some((e) => e.nome === 'machado' && e.subtipo === 'arma')).toBe(true);
     expect(r.eventos.eventos.some((e) => e.verbo === 'cambaleou' && e.tipo === 'movimento')).toBe(true);
+  });
+});
+
+describe('v0.7 · 10 milhões de formas e relações de sentido', async () => {
+  const fs = await import('node:fs');
+  const L = await import('../src/lexico-grande.js');
+  const ler = (n) => fs.readFileSync(new URL('../../lexico/' + n, import.meta.url), 'utf8');
+  const st = L.carregarLexico(ler('lexico.txt'));
+  L.carregarAfixos(ler('afixos.txt'));
+  L.carregarRelacoes(ler('relacoes.txt'));
+  it('o dicionário gera mais de 1 milhão de formas distintas', () => {
+    expect(st.formasGeradas).toBeGreaterThan(1000000);
+  });
+  it('reconhece forma com prefixo, pronome e grau', () => {
+    expect(L.analisarPalavra('reabriu').lema).toBe('abrir');
+    expect(L.analisarPalavra('amá-lo-ia').lema).toBe('amar');
+    expect(L.analisarPalavra('belíssimo').lema).toBe('belo');
+  });
+  it('diz tempo e pessoa e conjuga', () => {
+    expect(L.analisarPalavra('correram').traços).toEqual({ tempo: 'perfeito', pessoa: '3ª do plural' });
+    expect(L.flexionarComo('andou', 'cambalear')).toBe('cambaleou');
+    expect(L.flexionarComo('disse', 'murmurar')).toBe('murmurou');
+    expect(L.flexionarComo('espadas', 'lâmina')).toBe('lâminas');
+  });
+  it('relações de sentido', () => {
+    const r = L.relacoesDe('cachorro');
+    expect(r.S).toContain('cão');
+    expect(r.M).toContain('matilha');
+    expect(L.relacoesDe('árvore').P).toContain('tronco');
+  });
+  it('sugere verbo mais específico e liga causa pelo sentido', () => {
+    const r = analisar('Lia andou até a janela. Ela estava muito cansada.', { personagens: ['Lia'] });
+    const g = r.sugestoes.find((s) => s.regra === 'verbo-generico');
+    expect(g && g.opcoes.length).toBeGreaterThan(1);
+    expect(r.sugestoes.some((s) => s.regra === 'intensificador' && s.opcoes.includes('exausta'))).toBe(true);
+    const r2 = analisar('Sukuna matou o guarda. O homem morreu ali mesmo.', { personagens: ['Sukuna'] });
+    expect(r2.eventos.eventos.find((e) => e.verbo === 'morreu').causas.length).toBe(1);
+    const r3 = analisar('Lia subiu a escada. A porta rangeu. Ela empurrou a caixa para o lado. O vento soprava lá fora. Teo entra no quarto e pega a lanterna. Ela olhou para ele.', { personagens: ['Lia', 'Teo'] });
+    expect(r3.sugestoes.filter((s) => s.regra === 'tempo-verbal').map((s) => s.i)).toEqual([4]);
     L.descarregarLexico();
   });
 });

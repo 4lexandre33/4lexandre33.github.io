@@ -216,6 +216,8 @@ pre.json{max-height:240px;overflow:auto;background:var(--panel);border-radius:10
 .ent:hover{outline:1px solid var(--line)}
 .ent i{width:10px;height:10px;border-radius:3px}
 .ent .mut{grid-column:2/4;font-size:13px}
+.conj{border-collapse:collapse;font-size:13px;margin-top:6px}.conj th,.conj td{border-bottom:1px solid var(--line);padding:3px 8px;text-align:left;white-space:nowrap}.conj th{color:var(--mute);font-weight:500}
+.sins{margin-top:8px;font-size:13px}.sins div{margin:3px 0}.sins button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:2px 8px;margin:2px;cursor:pointer;font:inherit}
 .tag{display:inline-block;font-size:12px;line-height:18px;border:1px solid var(--line);border-radius:6px;padding:0 6px;margin:2px 4px 0 0;color:var(--mute)}
 .tag.forte{border-color:currentColor;color:var(--ink)}
 .cenaEv{font-size:13px;color:var(--mute);margin:10px 0 2px}
@@ -347,7 +349,7 @@ const st = {
 /* ---------- análise: Web Worker para não travar a digitação ---------- */
 let worker = null, pedido = 0;
 try {
-  const src = $('motor').textContent + '\nself.onmessage=function(e){var d=e.data;if(d.lexico){try{MotorNarrativo.carregarLexico(d.lexico)}catch(x){}return}try{postMessage({id:d.id,r:MotorNarrativo.analisar(d.texto,d.op)})}catch(x){postMessage({id:d.id,erro:String(x)})}};';
+  const src = $('motor').textContent + '\nself.onmessage=function(e){var d=e.data;if(d.lexico){try{MotorNarrativo.carregarLexico(d.lexico)}catch(x){}return}if(d.afixos){try{MotorNarrativo.carregarAfixos(d.afixos)}catch(x){}return}if(d.relacoes){try{MotorNarrativo.carregarRelacoes(d.relacoes)}catch(x){}return}try{postMessage({id:d.id,r:MotorNarrativo.analisar(d.texto,d.op)})}catch(x){postMessage({id:d.id,erro:String(x)})}};';
   worker = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
 } catch { worker = null; }
 st.termos = lerLS('mesa-narrador:termos', []);
@@ -786,12 +788,14 @@ function desenharSugestoes() {
   const ss = st.r.sugestoes || [];
   const corDe = { representar: 'var(--f-representar)', expor: 'var(--f-expor)', enunciar: 'var(--f-enunciar)', descrever: 'var(--f-descrever)', interiorizar: 'var(--f-interiorizar)', estruturar: 'var(--f-estruturar)', focalizar: 'var(--f-focalizar)', avaliar: 'var(--f-avaliar)' };
   $('sugN').textContent = ss.length ? String(ss.length) : '';
-  $('sugs').innerHTML = ss.length ? ss.slice(0, 30).map((s, k) => `<li><button type="button" data-s="${k}" style="--c:${corDe[s.funcao] || 'var(--mute)'}"><b>${esc(s.titulo)}</b><span>Frase ${s.i + 1}. ${esc(s.detalhe)}</span>${s.troca ? `<span class="troca">→ ${esc(s.troca.para)}</span><span><u data-aplicar="${k}">Aplicar no texto</u></span>` : ''}${s.opcoes ? `<span>Ideias: ${s.opcoes.map(esc).join(' · ')}</span>` : ''}</button></li>`).join('') : '<li class="mut">Nenhuma sugestão por enquanto.</li>';
+  $('sugs').innerHTML = ss.length ? ss.slice(0, 30).map((s, k) => `<li><button type="button" data-s="${k}" style="--c:${corDe[s.funcao] || 'var(--mute)'}"><b>${esc(s.titulo)}</b><span>Frase ${s.i + 1}. ${esc(s.detalhe)}</span>${s.troca ? `<span class="troca">→ ${esc(s.troca.para)}</span><span><u data-aplicar="${k}">Aplicar no texto</u></span>` : ''}${s.opcoes ? `<span>${s.palavra ? 'Trocar por: ' + s.opcoes.map((o, j) => `<u data-op="${k}|${j}">${esc(o)}</u>`).join(' · ') : 'Ideias: ' + s.opcoes.map(esc).join(' · ')}</span>` : ''}</button></li>`).join('') : '<li class="mut">Nenhuma sugestão por enquanto.</li>';
 }
 $('sugs').addEventListener('click', (e) => {
   const ss = st.r.sugestoes || [];
   const ap = e.target.closest('[data-aplicar]');
-  if (ap) { const s = ss[Number(ap.dataset.aplicar)]; if (s && s.troca) substituirFrase(s.i, s.troca.de, s.troca.para); return; }
+  if (ap) { const s = ss[Number(ap.dataset.aplicar)]; if (s && s.troca) substituirFrase(s.iTroca ?? s.i, s.troca.de, s.troca.para); return; }
+  const op = e.target.closest('[data-op]');
+  if (op) { const [k, j] = op.dataset.op.split('|').map(Number); const s = ss[k]; if (s && s.palavra) { const o = s.opcoes[j]; substituirFrase(s.iTroca ?? s.i, s.palavra, /^[A-ZÀ-Ý]/.test(s.palavra) ? o.charAt(0).toUpperCase() + o.slice(1) : o); } return; }
   const b = e.target.closest('button[data-s]'); if (b) selecionar(ss[Number(b.dataset.s)].i, true);
 });
 function desenharElenco() {
@@ -912,10 +916,14 @@ function htmlAnatomia(f) {
     const alt = M.alternativas(x.chave, x.termo, 5);
     return alt.length ? `<div class="mut">“${esc(x.termo)}” (${esc(SUB(x.chave.split('.')[0], x.chave.split('.')[1]).toLowerCase())}) → ${alt.map(esc).join(', ')}</div>` : '';
   }).join('');
+  const sins = M.relacoesCarregadas() ? [...new Map(toks.filter((x) => ['verbo', 'substantivo', 'adjetivo', 'advérbio'].includes(x.classe) && x.t.length > 3).map((x) => [x.t.toLowerCase(), x])).values()].slice(0, 8).map((x) => {
+    const ops = x.classe === 'verbo' ? [...new Set([...M.especificos(x.lema || x.t, x.t, 4), ...M.sinonimosFlexionados(x.t, 4)])].slice(0, 7) : M.sinonimosFlexionados(x.t, 6);
+    return ops.length ? `<div><b>${esc(x.t)}</b> → ${ops.map((o) => `<button type="button" data-sin="${esc(x.t + '|' + o)}" title="Trocar no texto">${esc(o)}</button>`).join('')}</div>` : '';
+  }).join('') : '';
   const conhecidos = new Set((f.termos || []).map((x) => x.termo.toLowerCase()));
   const ensinaveis = [...new Set(toks.filter((x) => ['verbo', 'adjetivo', 'substantivo', 'advérbio'].includes(x.classe) && !conhecidos.has(x.t.toLowerCase())).map((x) => x.t.toLowerCase()))].slice(0, 8);
   const alvos = F.flatMap((fn) => Object.entries(M.TAXONOMIA[fn].subtipos).map(([k, v]) => `<option value="${fn}.${k}">${NOMES[fn]}: ${esc(v.nome)}</option>`)).join('');
-  return `<details style="margin-top:10px" ${st.anatAberta ? 'open' : ''} id="anatDet"><summary>Palavras da frase: classe e papel</summary><div class="anat">${chips}</div>${trocas ? '<p class="mut" style="margin:6px 0 2px">Outras palavras do mesmo subtipo:</p>' + trocas : ''}
+  return `<details style="margin-top:10px" ${st.anatAberta ? 'open' : ''} id="anatDet"><summary>Palavras da frase: classe e papel</summary><div class="anat">${chips}</div>${sins ? `<div class="sins"><p class="mut" style="margin:6px 0 2px">Trocar por (mesma flexão; clique para trocar no texto):</p>${sins}</div>` : ''}${trocas ? '<p class="mut" style="margin:6px 0 2px">Outras palavras do mesmo subtipo:</p>' + trocas : ''}
     <div class="ia-linha"><input type="text" id="termoNovo" placeholder="ensinar palavra ou expressão" style="flex:1;min-width:140px" value=""><select id="termoAlvo" aria-label="Subtipo do termo">${alvos}</select><button class="bt" type="button" id="termoAdd">Ensinar</button></div>
     ${ensinaveis.length ? `<div class="chips">${ensinaveis.map((w) => `<button type="button" class="chip" data-ens="${esc(w)}">${esc(w)}</button>`).join('')}</div>` : ''}
     <p class="mut">${st.termos.length ? `Biblioteca pessoal: ${st.termos.length} termos. ` : ''}${st.termos.slice(-6).map((x) => `<a href="#" data-rm="${esc(x.chave + '|' + x.termo)}">${esc(x.termo)} ✕</a>`).join(' · ')}</p></details>`;
@@ -927,6 +935,8 @@ function ligarAnatomia(f) {
   if (sub) $('termoAlvo').value = `${f.dominante}.${sub}`;
   det.addEventListener('click', (e) => {
     const ch = e.target.closest('[data-ens]'); if (ch) { $('termoNovo').value = ch.dataset.ens; return; }
+    const sn = e.target.closest('[data-sin]');
+    if (sn) { const [de, para] = sn.dataset.sin.split('|'); substituirFrase(f.indice, de, /^[A-ZÀ-Ý]/.test(de) ? para.charAt(0).toUpperCase() + para.slice(1) : para); return; }
     const rm = e.target.closest('[data-rm]');
     if (rm) { e.preventDefault(); const [c, t] = rm.dataset.rm.split('|'); st.termos = st.termos.filter((x) => !(x.chave === c && x.termo === t)); gravarLS('mesa-narrador:termos', st.termos); mudou(true); }
   });
@@ -1278,24 +1288,31 @@ function usarLocal() {
 }
 
 /* ---------- biblioteca grande (lexico.txt, mais de 300 mil palavras) ---------- */
-const LEX_URLS = [...(location.protocol === 'file:' ? [] : ['lexico.txt']), 'https://4lexandre33.github.io/motor-narrativo/lexico.txt'];
-async function carregarBibliotecaGrande() {
-  for (const u of LEX_URLS) {
+const BASES = [...(location.protocol === 'file:' ? [] : ['']), 'https://4lexandre33.github.io/motor-narrativo/'];
+async function baixar(nome, cabecalho) {
+  for (const b of BASES) {
     try {
-      const resp = await fetch(u);
+      const resp = await fetch(b + nome);
       if (!resp.ok) continue;
       const txt = await resp.text();
-      if (!txt.startsWith('#lexico-motor-narrativo')) continue;
-      const e = M.carregarLexico(txt);
-      if (worker) worker.postMessage({ lexico: txt });
-      const t = M.tamanhoDoLexico();
-      const n = (x) => Number(x || 0).toLocaleString('pt-BR');
-      $('lexEstado').textContent = `${n(e.verbetes)} palavras distintas carregadas (${n(e.porClasse.V)} verbos, ${n(e.porClasse.N)} substantivos, ${n(e.porClasse.A)} adjetivos, ${n(e.porClasse.J)} substantivos ou adjetivos, ${n(e.porClasse.R)} advérbios, ${n(e.porClasse.P)} nomes próprios). ${n(e.comSentido)} com categoria de sentido, ${n(e.comLugarNoMundo)} com lugar no catálogo do mundo. Contando as flexões, cerca de ${n(t.formasEstimadas)} formas reconhecidas.`;
-      mudou(false, false);
-      return;
+      if (txt.startsWith(cabecalho)) return txt;
     } catch {}
   }
-  $('lexEstado').textContent = 'A biblioteca grande não carregou aqui; o motor usa só a biblioteca curada.';
+  return null;
+}
+async function carregarBibliotecaGrande() {
+  const n = (x) => Number(x || 0).toLocaleString('pt-BR');
+  const lex = await baixar('lexico.txt', '#lexico-motor-narrativo');
+  if (!lex) { $('lexEstado').textContent = 'A biblioteca grande não carregou aqui; o motor usa só a biblioteca curada.'; return; }
+  const e = M.carregarLexico(lex);
+  if (worker) worker.postMessage({ lexico: lex });
+  $('lexEstado').textContent = `${n(e.verbetes)} verbetes carregados. Carregando as regras de flexão e as relações…`;
+  const [af, rel] = await Promise.all([baixar('afixos.txt', '#afixos-motor-narrativo'), baixar('relacoes.txt', '#relacoes-motor-narrativo')]);
+  if (af) { M.carregarAfixos(af); if (worker) worker.postMessage({ afixos: af }); }
+  let rs = null;
+  if (rel) { rs = M.carregarRelacoes(rel); if (worker) worker.postMessage({ relacoes: rel }); }
+  $('lexEstado').innerHTML = `<b>${n(af ? e.formasGeradas : M.tamanhoDoLexico().formasEstimadas)} palavras distintas</b> reconhecidas${af ? ' (todas as formas que as regras de flexão do dicionário geram)' : ' (estimativa)'}, a partir de ${n(e.verbetes)} verbetes: ${n(e.porClasse.V)} verbos, ${n(e.porClasse.N)} substantivos, ${n(e.porClasse.A)} adjetivos, ${n(e.porClasse.J)} substantivos ou adjetivos, ${n(e.porClasse.R)} advérbios e ${n(e.porClasse.P)} nomes próprios. ${n(e.comSentido)} com categoria de sentido, ${n(e.comLugarNoMundo)} com lugar no catálogo do mundo${rs ? `, ${n(rs.palavras)} com relações (sinônimos, antônimos, mais gerais, mais específicos, partes, grupos, causas)` : ''}.`;
+  mudou(false, false);
 }
 const FLEXAO = { lema: 'forma de dicionário', infinitivo: 'infinitivo', conjugado: 'conjugado', plural: 'plural', feminino: 'feminino', flexionado: 'flexionado', grau: 'diminutivo, aumentativo ou superlativo', nome: 'nome próprio', derivado: 'derivado' };
 $('lexForm').addEventListener('submit', (e) => {
@@ -1307,8 +1324,24 @@ $('lexForm').addEventListener('submit', (e) => {
   if (!a) { $('lexRes').innerHTML = `<p class="mut">"${esc(w)}" não está na biblioteca. Você pode ensinar o termo em "Palavras da frase".</p>`; return; }
   const mundo = a.mundo ? (() => { const [c, sb] = a.mundo.split('.'); const C = M.CATEGORIAS[c]; return C ? `${C.nome}: ${(C.subtipos[sb] || {}).nome || sb}` : a.mundo; })() : '';
   const fn = { 'verb.perception': 'Focalizar (percepção)', 'verb.cognition': 'Interiorizar (pensamento)', 'verb.emotion': 'Interiorizar (emoção)', 'verb.motion': 'Representar (movimento)', 'verb.contact': 'Representar (ação)', 'verb.competition': 'Representar (ação)', 'verb.body': 'Representar (gesto)', 'verb.communication': 'Representar (fala)', 'noun.feeling': 'Interiorizar (emoção)', 'adj.all': 'Descrever ou Avaliar' }[a.sentido] || '';
-  const linhas = [['Palavra', w], ['Forma de dicionário', a.lema], ['Classe', a.classe], ['Flexão', FLEXAO[a.flexao] || a.flexao], ['Sentido', a.rotulo ? a.rotulo + (a.inferido ? ' (pela terminação)' : '') : ''], ['No mundo da história', mundo], ['Função do narrador', fn], ['Também pode ser verbo', a.tambemVerbo || '']].filter((x) => x[1]);
-  $('lexRes').innerHTML = `<div class="ent" style="cursor:default">${linhas.map(([k, v]) => `<span class="mut" style="grid-column:auto">${esc(k)}</span><b style="grid-column:2/4">${esc(v)}</b>`).join('')}</div>`;
+  const tr = a.traços ? Object.entries(a.traços).map(([k, v]) => `${k}: ${v}`).join(', ') : '';
+  const linhas = [['Palavra', w], ['Forma de dicionário', a.lema], ['Classe', a.classe], ['Flexão', FLEXAO[a.flexao] || a.flexao], ['Traços', tr], ['Sentido', a.rotulo ? a.rotulo + (a.inferido ? ' (pela terminação)' : '') : ''], ['No mundo da história', mundo], ['Função do narrador', fn], ['Também pode ser', (a.outras || []).join(', ')]].filter((x) => x[1]);
+  const rel = M.relacoesCarregadas() ? M.relacoesDe(a.lema) : null;
+  const relHtml = rel ? Object.entries(M.NOMES_REL).filter(([k]) => k !== 'X' && rel[k] && rel[k].length).map(([k, nome]) => `<p class="mut" style="margin:6px 0 0"><b>${esc(nome)}:</b> ${rel[k].map((x) => `<a href="#" data-cons="${esc(x)}">${esc(x)}</a>`).join(', ')}</p>`).join('') : '';
+  const ehVerbo = a.classe === 'verbo';
+  $('lexRes').innerHTML = `<div class="ent" style="cursor:default">${linhas.map(([k, v]) => `<span class="mut" style="grid-column:auto">${esc(k)}</span><b style="grid-column:2/4">${esc(v)}</b>`).join('')}</div>${relHtml}
+    ${M.afixosCarregados() ? `<details style="margin-top:8px"><summary>${ehVerbo ? 'Conjugação' : 'Formas da palavra'}</summary>${ehVerbo ? tabelaConjugacao(a.lema) : `<p class="mut">${M.gerarFormas(a.lema, 120).map(esc).join(', ')}</p>`}</details>` : ''}`;
+});
+function tabelaConjugacao(lema) {
+  const tempos = ['presente', 'perfeito', 'imperfeito', 'mais-que-perfeito', 'futuro', 'futuro do pretérito', 'subjuntivo presente', 'subjuntivo imperfeito'];
+  const ps = ['eu', 'tu', 'ele/ela', 'nós', 'vós', 'eles/elas'];
+  const linhas = tempos.map((t) => { const fs = ps.map((_, i) => M.conjugar(lema, t, i)); return fs.some(Boolean) ? `<tr><th>${esc(t)}</th>${fs.map((x) => `<td>${esc(x || '—')}</td>`).join('')}</tr>` : ''; }).join('');
+  const extra = [['gerúndio', M.conjugar(lema, 'gerúndio')], ['particípio', M.conjugar(lema, 'particípio')]].filter((x) => x[1]).map(([k, v]) => `${k}: ${esc(v)}`).join(' · ');
+  return linhas ? `<div style="overflow:auto"><table class="conj"><tr><th></th>${ps.map((p) => `<th>${p}</th>`).join('')}</tr>${linhas}</table></div><p class="mut">${extra}</p>` : `<p class="mut">${M.gerarFormas(lema, 120).map(esc).join(', ')}</p>`;
+}
+$('lexRes').addEventListener('click', (e) => {
+  const a = e.target.closest('[data-cons]'); if (!a) return;
+  e.preventDefault(); $('lexBusca').value = a.dataset.cons; $('lexForm').requestSubmit();
 });
 
 desenharModos();

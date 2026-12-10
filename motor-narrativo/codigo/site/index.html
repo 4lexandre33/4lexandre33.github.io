@@ -216,6 +216,8 @@ pre.json{max-height:240px;overflow:auto;background:var(--panel);border-radius:10
 .ent:hover{outline:1px solid var(--line)}
 .ent i{width:10px;height:10px;border-radius:3px}
 .ent .mut{grid-column:2/4;font-size:13px}
+.conj{border-collapse:collapse;font-size:13px;margin-top:6px}.conj th,.conj td{border-bottom:1px solid var(--line);padding:3px 8px;text-align:left;white-space:nowrap}.conj th{color:var(--mute);font-weight:500}
+.sins{margin-top:8px;font-size:13px}.sins div{margin:3px 0}.sins button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:2px 8px;margin:2px;cursor:pointer;font:inherit}
 .tag{display:inline-block;font-size:12px;line-height:18px;border:1px solid var(--line);border-radius:6px;padding:0 6px;margin:2px 4px 0 0;color:var(--mute)}
 .tag.forte{border-color:currentColor;color:var(--ink)}
 .cenaEv{font-size:13px;color:var(--mute);margin:10px 0 2px}
@@ -332,23 +334,34 @@ var MotorNarrativo = (() => {
     DETECTORES: () => DETECTORES,
     FUNCOES: () => FUNCOES,
     MAPA_SEMANTICO: () => MAPA_SEMANTICO,
+    NOMES_REL: () => NOMES_REL,
     SENTIDOS_PT: () => SENTIDOS_PT,
     TAXONOMIA: () => TAXONOMIA,
+    TEMPOS: () => TEMPOS,
     TIPOS_EVENTO: () => TIPOS_EVENTO,
     VERSAO: () => VERSAO,
+    afixosCarregados: () => afixosCarregados,
     alternativas: () => alternativas,
     analisar: () => analisar,
     analisarPalavra: () => analisarPalavra,
+    analisesDaForma: () => analisesDaForma,
     anatomia: () => anatomia,
     calcularEstatisticas: () => estatisticas,
     calcularTransicoes: () => calcularTransicoes,
     calibrarLimiares: () => calibrarLimiares,
+    carregarAfixos: () => carregarAfixos,
     carregarLexico: () => carregarLexico,
+    carregarRelacoes: () => carregarRelacoes,
     casar: () => casar,
+    conjugar: () => conjugar,
     criarRegistro: () => criarRegistro,
     descreverEvento: () => descreverEvento,
+    especificos: () => especificos,
     estatisticasLexico: () => estatisticasLexico,
+    estatisticasRelacoes: () => estatisticasRelacoes,
     extrairEventos: () => extrairEventos,
+    flexionarComo: () => flexionarComo,
+    gerarFormas: () => gerarFormas,
     identificarPersonagens: () => identificarPersonagens,
     lexicoCarregado: () => lexicoCarregado,
     paraGabarito: () => paraGabarito,
@@ -357,11 +370,15 @@ var MotorNarrativo = (() => {
     reconhecerMundo: () => reconhecerMundo,
     refinarComIA: () => refinarComIA,
     registroPadrao: () => registroPadrao,
+    relacoesCarregadas: () => relacoesCarregadas,
+    relacoesDe: () => relacoesDe,
     segmentar: () => segmentar,
+    sinonimosFlexionados: () => sinonimosFlexionados,
     sugerir: () => sugerir,
     sugerirPersonagens: () => sugerirPersonagens,
     tamanhoDaBiblioteca: () => tamanhoDaBiblioteca,
     tamanhoDoLexico: () => tamanhoDoLexico,
+    tempoEPessoa: () => tempoEPessoa,
     valorDe: () => valorDe
   });
 
@@ -376,7 +393,7 @@ var MotorNarrativo = (() => {
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "0.6.0";
+  var VERSAO = "0.7.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -1175,6 +1192,7 @@ var MotorNarrativo = (() => {
   var MUNDOS = [];
   var STATS = null;
   var IRREG = null;
+  var CACHE = /* @__PURE__ */ new Map();
   var SENTIDOS_PT = {
     "noun.person": "pessoa",
     "noun.animal": "animal",
@@ -1269,12 +1287,16 @@ var MotorNarrativo = (() => {
     let comSentido = 0;
     let inferidos = 0;
     let comMundo = 0;
+    let versao = 1;
+    let formasGeradas = 0;
     const linhas = String(texto).split("\n");
     for (const l of linhas) {
       if (!l) continue;
       if (l[0] === "#") {
         if (l.startsWith("#sentidos ")) SENTIDOS = l.slice(10).split(" ").map((s2) => s2.trim());
         if (l.startsWith("#mundo ")) MUNDOS = l.slice(7).split(" ").map((s2) => s2.trim());
+        if (l.startsWith("#lexico-motor-narrativo ")) versao = parseInt(l.split(" ")[1], 10) || 1;
+        if (l.startsWith("#formas ")) formasGeradas = parseInt(l.slice(8), 10) || 0;
         continue;
       }
       if (l[0] === "@") {
@@ -1289,8 +1311,10 @@ var MotorNarrativo = (() => {
       prev = w;
       let s = null;
       let mu = null;
+      let fl = "";
       if (tab >= 0) {
         const campos = l.slice(tab + 1).split("	");
+        if (versao >= 2) fl = campos.shift() || "";
         if (campos[0]) {
           s = SENTIDOS[parseInt(campos[0], 16)] || null;
           comSentido++;
@@ -1303,12 +1327,16 @@ var MotorNarrativo = (() => {
         inferidos++;
       }
       const chave = classe === "P" ? w : w.toLowerCase();
-      if (!lex.has(chave) || classe === "V") lex.set(chave, mu ? { c: classe, s, i: inf || void 0, m: mu } : { c: classe, s, i: inf || void 0 });
+      const ent = { c: classe, s, i: inf || void 0, f: fl || void 0, m: mu || void 0 };
+      const ja = lex.get(chave);
+      if (!ja || classe === "V") lex.set(chave, ent);
+      else if (fl && ja.f !== fl) ja.f = (ja.f || "") + fl;
       if (mu) comMundo++;
       porClasse[classe] = (porClasse[classe] || 0) + 1;
     }
     LEX = lex;
-    STATS = { verbetes: lex.size, porClasse, comSentido, sentidoPorDerivacao: inferidos, comLugarNoMundo: comMundo };
+    STATS = { verbetes: lex.size, porClasse, comSentido, sentidoPorDerivacao: inferidos, comLugarNoMundo: comMundo, formasGeradas };
+    CACHE.clear();
     return STATS;
   }
   var lexicoCarregado = () => !!LEX;
@@ -1361,7 +1389,7 @@ var MotorNarrativo = (() => {
   }
   var res = (lema, e, flexao, extra) => ({ lema, classe: CLASSES[e.c], codigo: e.c, sentido: e.s, rotulo: e.s ? SENTIDOS_PT[e.s] || e.s : null, inferido: !!e.i, mundo: e.m || (e.s && !e.i && SENTIDO_PARA_MUNDO[e.s] ? SENTIDO_PARA_MUNDO[e.s].join(".") : null), flexao, ...extra || {} });
   var AMBIGUAS = /* @__PURE__ */ new Set(["o", "a", "as", "e", "es", "em", "am", "os", "ar", "er", "ir", "ara", "era", "ira", "ada", "ido", "ida", "ado", "idas", "ados", "adas", "idos", "eis", "ais", "amos", "emos"]);
-  function analisarPalavra(palavra) {
+  function analisarHeuristico(palavra) {
     if (!LEX || !palavra) return null;
     const orig = String(palavra);
     const w = orig.toLowerCase().replace(/-(se|me|te|lhe|lhes|nos|vos|o|a|os|as|lo|la|los|las|no|na)$/, "");
@@ -1423,6 +1451,351 @@ var MotorNarrativo = (() => {
     const v = STATS.porClasse.V || 0;
     const nomes = (STATS.porClasse.N || 0) + (STATS.porClasse.A || 0) + (STATS.porClasse.J || 0);
     return { ...STATS, formasEstimadas: STATS.verbetes + v * 60 + nomes * 2 };
+  }
+  var SFX = null;
+  var PFX = null;
+  var MAX_SFX = 0;
+  var MAX_PFX = 0;
+  var NREGRAS = 0;
+  var FLAG = {
+    A: ["flexão", "plural"],
+    B: ["flexão", "plural"],
+    C: ["flexão", "plural"],
+    D: ["flexão", "gênero e número"],
+    E: ["flexão", "gênero, número e grau"],
+    F: ["flexão", "feminino"],
+    G: ["flexão", "gênero, número e grau"],
+    H: ["grau", "superlativo"],
+    I: ["grau", "superlativo"],
+    J: ["derivação", "advérbio em -mente", "advérbio"],
+    K: ["derivação", "advérbio em -mente", "advérbio"],
+    L: ["flexão", "particípio", "adjetivo"],
+    M: ["derivação", "substantivo em -mento", "substantivo"],
+    N: ["derivação", "adjetivo em -tório", "adjetivo"],
+    O: ["grau", "diminutivo"],
+    P: ["grau", "diminutivo"],
+    Q: ["grau", "diminutivo"],
+    R: ["grau", "diminutivo"],
+    S: ["grau", "diminutivo"],
+    T: ["grau", "diminutivo"],
+    U: ["grau", "diminutivo"],
+    7: ["grau", "diminutivo"],
+    V: ["grau", "aumentativo"],
+    W: ["grau", "aumentativo"],
+    6: ["grau", "aumentativo"],
+    X: ["derivação", "substantivo em -idade", "substantivo"],
+    Y: ["derivação", "adjetivo em -ante", "adjetivo"],
+    Z: ["derivação", "substantivo em -ismo", "substantivo"],
+    1: ["derivação", "substantivo em -ismo", "substantivo"],
+    2: ["derivação", "nome em -ista", "substantivo/adjetivo"],
+    3: ["derivação", "nome em -ista", "substantivo/adjetivo"],
+    4: ["derivação", "adjetivo em -lógico", "adjetivo"],
+    5: ["nome", "estado brasileiro", "nome próprio"],
+    8: ["nome", "sigla", "nome próprio"],
+    9: ["flexão", "composição"],
+    b: ["flexão", "particípio", "adjetivo"],
+    j: ["derivação", "nome em -dor", "substantivo/adjetivo"],
+    k: ["flexão", "verbo com pronome"],
+    m: ["flexão", "verbo com pronome"],
+    n: ["flexão", "verbo com pronome"],
+    o: ["flexão", "verbo com pronome"],
+    p: ["flexão", "verbo com pronome"],
+    q: ["flexão", "verbo com pronome"],
+    r: ["flexão", "verbo com pronome"],
+    s: ["flexão", "verbo com pronome"],
+    v: ["flexão", "verbo com pronome"]
+  };
+  var CONJ = new Set("acdefghituw".split(""));
+  function carregarAfixos(texto) {
+    SFX = /* @__PURE__ */ new Map();
+    PFX = /* @__PURE__ */ new Map();
+    MAX_SFX = 0;
+    MAX_PFX = 0;
+    NREGRAS = 0;
+    const cab = {};
+    for (const l of String(texto).split("\n")) {
+      if (!l || l[0] === "#") continue;
+      const p = l.trim().split(/\s+/);
+      if (p.length === 4 && /^[YN]$/.test(p[2])) {
+        cab[p[0] + p[1]] = p[2] === "Y";
+        continue;
+      }
+      if (p.length < 5) continue;
+      const [tipo, flag, st, ad, cond] = p;
+      const r = { flag, strip: st === "0" ? "" : st, add: ad === "0" ? "" : ad, cross: !!cab[tipo + flag] };
+      try {
+        r.cond = cond === "." ? null : new RegExp(tipo === "SFX" ? cond + "$" : "^" + cond, "u");
+      } catch {
+        continue;
+      }
+      const m = tipo === "SFX" ? SFX : PFX;
+      if (!m.has(r.add)) m.set(r.add, []);
+      m.get(r.add).push(r);
+      if (tipo === "SFX") MAX_SFX = Math.max(MAX_SFX, r.add.length);
+      else MAX_PFX = Math.max(MAX_PFX, r.add.length);
+      NREGRAS++;
+    }
+    CACHE.clear();
+    return { regras: NREGRAS };
+  }
+  var afixosCarregados = () => !!SFX;
+  function sufixos(w, exigeCross) {
+    const out = [];
+    for (let L2 = Math.min(MAX_SFX, w.length - 1); L2 >= 0; L2--) {
+      const rs = SFX.get(L2 ? w.slice(-L2) : "");
+      if (!rs) continue;
+      const base = w.slice(0, w.length - L2);
+      for (const r of rs) {
+        if (exigeCross && !r.cross) continue;
+        const stem = base + r.strip;
+        if (r.cond && !r.cond.test(stem)) continue;
+        const e = LEX.get(stem);
+        if (e && e.f && e.f.includes(r.flag)) out.push({ lema: stem, e, flag: r.flag });
+      }
+    }
+    return out;
+  }
+  function analisesDaForma(palavra) {
+    if (!LEX || !SFX) return [];
+    const w = String(palavra).toLowerCase();
+    const out = [];
+    const e0 = LEX.get(w);
+    if (e0) out.push({ lema: w, e: e0, flag: null });
+    for (const a of sufixos(w, false)) out.push(a);
+    for (let L2 = 1; L2 <= Math.min(MAX_PFX, w.length - 2); L2++) {
+      const rs = PFX.get(w.slice(0, L2));
+      if (!rs) continue;
+      for (const r of rs) {
+        const stem = r.strip + w.slice(L2);
+        if (r.cond && !r.cond.test(stem)) continue;
+        const e = LEX.get(stem);
+        if (e && e.f && e.f.includes(r.flag)) out.push({ lema: stem, e, flag: r.flag, prefixo: r.add });
+        if (r.cross) {
+          for (const a of sufixos(stem, true)) if (a.e.f.includes(r.flag)) out.push({ ...a, prefixo: r.add });
+        }
+      }
+    }
+    return out;
+  }
+  var PESSOAS = ["1ª do singular", "2ª do singular", "3ª do singular", "1ª do plural", "2ª do plural", "3ª do plural"];
+  var TEMPOS = {
+    ar: { presente: "o as a amos ais am", perfeito: "ei aste ou amos astes aram", imperfeito: "ava avas ava ávamos áveis avam", "mais-que-perfeito": "ara aras ara áramos áreis aram", futuro: "arei arás ará aremos areis arão", "futuro do pretérito": "aria arias aria aríamos aríeis ariam", "subjuntivo presente": "e es e emos eis em", "subjuntivo imperfeito": "asse asses asse ássemos ásseis assem", "infinitivo pessoal": "ar ares ar armos ardes arem", gerúndio: "ando", particípio: "ado" },
+    er: { presente: "o es e emos eis em", perfeito: "i este eu emos estes eram", imperfeito: "ia ias ia íamos íeis iam", "mais-que-perfeito": "era eras era êramos êreis eram", futuro: "erei erás erá eremos ereis erão", "futuro do pretérito": "eria erias eria eríamos eríeis eriam", "subjuntivo presente": "a as a amos ais am", "subjuntivo imperfeito": "esse esses esse êssemos êsseis essem", "infinitivo pessoal": "er eres er ermos erdes erem", gerúndio: "endo", particípio: "ido" },
+    ir: { presente: "o es e imos is em", perfeito: "i iste iu imos istes iram", imperfeito: "ia ias ia íamos íeis iam", "mais-que-perfeito": "ira iras ira íramos íreis iram", futuro: "irei irás irá iremos ireis irão", "futuro do pretérito": "iria irias iria iríamos iríeis iriam", "subjuntivo presente": "a as a amos ais am", "subjuntivo imperfeito": "isse isses isse íssemos ísseis issem", "infinitivo pessoal": "ir ires ir irmos irdes irem", gerúndio: "indo", particípio: "ido" }
+  };
+  var IRREG_POS = [["presente", 0], ["presente", 2], ["presente", 5], ["perfeito", 0], ["perfeito", 2], ["perfeito", 5], ["imperfeito", 2], ["imperfeito", 5], ["mais-que-perfeito", 2], ["futuro do pretérito", 2], ["futuro do pretérito", 5], ["gerúndio", null], ["particípio", null], ["infinitivo", null], ["subjuntivo imperfeito", 2]];
+  var IRREG_POS14 = IRREG_POS.filter((_, j) => j !== 3);
+  var posDe = (lista5) => lista5.length === 15 ? IRREG_POS : lista5.length === 14 ? IRREG_POS14 : null;
+  function tempoEPessoa(forma, lema) {
+    const f = String(forma).toLowerCase().replace(/-.*$/, "");
+    if (f === lema) return { tempo: "infinitivo", pessoa: null };
+    const irr = IRREGULARES[lema];
+    if (irr) {
+      const lista5 = irr.split(" ");
+      const POS = posDe(lista5);
+      if (POS) {
+        const ks = lista5.map((x, j) => x === f ? j : -1).filter((j) => j >= 0 && POS[j]);
+        const k = ks.find((j) => POS[j][1] === 2) ?? ks[0] ?? -1;
+        if (k >= 0) {
+          const [tempo, i] = POS[k];
+          return { tempo, pessoa: i == null ? null : PESSOAS[i], i: i ?? 2 };
+        }
+      }
+    }
+    const m = String(lema).match(/^(.*)(ar|er|ir)$/);
+    if (!m) return null;
+    const [, raiz, conj] = m;
+    const raizes = (st) => [st, st.replace(/qu$/, "c"), st.replace(/gu$/, "g"), st.replace(/c$/, "ç"), st.replace(/ç$/, "c"), st.replace(/j$/, "g")];
+    for (const [tempo, s] of Object.entries(TEMPOS[conj])) {
+      const lista5 = s.split(" ");
+      const ordem = lista5.length === 6 ? [2, 5, 0, 3, 1, 4] : [0];
+      for (const i of ordem) {
+        const suf = lista5[i];
+        if (!f.endsWith(suf)) continue;
+        if (raizes(f.slice(0, f.length - suf.length)).includes(raiz)) return { tempo, pessoa: lista5.length === 6 ? lista5[0] === lista5[2] && i === 2 ? "1ª ou 3ª do singular" : PESSOAS[i] : null, i };
+      }
+    }
+    if (/(ada|ados|adas|ida|idos|idas)$/.test(f)) return { tempo: "particípio", pessoa: null };
+    return null;
+  }
+  function conjugar(lema, tempo, i = 2) {
+    const m = String(lema).match(/^(.*)(ar|er|ir)$/);
+    if (IRREGULARES[lema]) {
+      const lista6 = IRREGULARES[lema].split(" ");
+      const POS = posDe(lista6);
+      if (!POS) return null;
+      const k = POS.findIndex(([t, p]) => t === tempo && (p === null || p === i));
+      return k >= 0 ? lista6[k] : null;
+    }
+    if (!m) return null;
+    const [, raiz, conj] = m;
+    const lista5 = (TEMPOS[conj][tempo] || "").split(" ");
+    if (!lista5[0]) return null;
+    const suf = lista5.length === 6 ? lista5[i] : lista5[0];
+    let r = raiz;
+    if (conj === "ar" && /^[eé]/.test(suf)) r = r.replace(/c$/, "qu").replace(/g$/, "gu").replace(/ç$/, "c");
+    if (conj !== "ar" && /^[oa]/.test(suf)) r = r.replace(/c$/, "ç").replace(/g$/, "j");
+    return r + suf;
+  }
+  function pluralizar(w) {
+    if (/ão$/.test(w)) return w.replace(/ão$/, "ões");
+    if (/[rzs]$/.test(w) && !/[ê]s$/.test(w)) return /s$/.test(w) ? w : w + "es";
+    if (/al$/.test(w)) return w.replace(/al$/, "ais");
+    if (/el$/.test(w)) return w.replace(/el$/, "éis");
+    if (/ol$/.test(w)) return w.replace(/ol$/, "óis");
+    if (/il$/.test(w)) return w.replace(/il$/, "is");
+    if (/m$/.test(w)) return w.replace(/m$/, "ns");
+    return w + "s";
+  }
+  function gerarFormas(lema, limite = 400) {
+    if (!LEX || !SFX) return [];
+    const e = LEX.get(lema);
+    if (!e || !e.f) return [lema];
+    const out = /* @__PURE__ */ new Set([lema]);
+    for (const rs of SFX.values()) {
+      for (const r of rs) {
+        if (!e.f.includes(r.flag)) continue;
+        if (r.strip && !lema.endsWith(r.strip)) continue;
+        if (r.cond && !r.cond.test(lema)) continue;
+        out.add(lema.slice(0, lema.length - r.strip.length) + r.add);
+        if (out.size >= limite) return [...out];
+      }
+    }
+    return [...out];
+  }
+  var ORDEM_CLASSE = { V: 1, N: 2, J: 2, A: 3, R: 4, P: 5 };
+  function escolher(w, as) {
+    const pluralDe = (a) => a.flag && "ABCDEG".includes(a.flag) && w.endsWith("s") && !a.lema.endsWith("s");
+    const temPlural = as.some(pluralDe);
+    const peso = (a) => {
+      let p = (a.flag === null ? 0 : 10) + (a.prefixo ? 5 : 0) + (a.flag && FLAG[a.flag] && FLAG[a.flag][0] === "derivação" ? 4 : 0) + (a.e.s ? 0 : 1) + (a.e.c === "P" ? 3 : 0);
+      if (a.flag === null && temPlural && w.endsWith("s")) p += 12;
+      if (a.flag && CONJ.has(a.flag)) {
+        const tp = tempoEPessoa(w, a.lema);
+        if (!tp || /2ª/.test(tp.pessoa || "")) p += 8;
+        else if (/subjuntivo/.test(tp.tempo)) p += 3;
+      }
+      return p;
+    };
+    return [...as].sort((a, b) => peso(a) - peso(b) || ORDEM_CLASSE[a.e.c] - ORDEM_CLASSE[b.e.c])[0];
+  }
+  function descrever(w, a, todas) {
+    const info = a.flag ? FLAG[a.flag] : null;
+    const ehConj = a.flag && CONJ.has(a.flag);
+    let classe = CLASSES[a.e.c];
+    if (info && info[2]) classe = info[2];
+    if (ehConj || a.flag && FLAG[a.flag] && FLAG[a.flag][1] === "verbo com pronome") classe = "verbo";
+    const flexao = a.flag === null ? a.e.c === "V" ? "infinitivo" : "lema" : ehConj || FLAG[a.flag]?.[1] === "verbo com pronome" ? "conjugado" : info ? info[1] : "flexionado";
+    const tp = classe === "verbo" ? tempoEPessoa(w, a.lema) : null;
+    const traços = {};
+    if (tp) {
+      traços.tempo = tp.tempo;
+      if (tp.pessoa) traços.pessoa = tp.pessoa;
+    }
+    if (classe !== "verbo") {
+      if (/s$/.test(w) && !/s$/.test(a.lema)) traços.numero = "plural";
+      if (/(a|as|ã|ãs|ora|oras|esa|esas)$/.test(w) && !/(a|ã)$/.test(a.lema)) traços.genero = "feminino";
+      if (info && info[0] === "grau") traços.grau = info[1];
+    }
+    if (a.prefixo) traços.prefixo = a.prefixo.replace(/-$/, "");
+    let lemaFinal = a.lema;
+    if (/adjetivo/.test(classe) && /a$/.test(a.lema)) {
+      const masc = a.lema.replace(/a$/, "o");
+      const em = LEX.get(masc);
+      if (em && (em.c === "A" || em.c === "J")) {
+        lemaFinal = masc;
+        traços.genero = "feminino";
+      }
+    }
+    const outras = todas.filter((x) => x !== a && (x.lema !== a.lema || x.e.c !== a.e.c)).map((x) => `${x.lema} (${CLASSES[x.e.c]})`);
+    const eFinal = lemaFinal !== a.lema ? LEX.get(lemaFinal) : a.e;
+    const r = res(lemaFinal, { ...eFinal, s: eFinal.s || a.e.s }, flexao, { ...Object.keys(traços).length ? { traços } : {}, ...outras.length ? { outras: [...new Set(outras)].slice(0, 4) } : {} });
+    r.classe = classe;
+    if (classe === "verbo") r.codigo = "V";
+    if (classe === "advérbio") r.codigo = "R";
+    if (a.e.c === "V" && classe !== "verbo") r.codigo = classe === "adjetivo" ? "A" : classe === "substantivo" ? "N" : "J";
+    const comoVerbo = todas.find((x) => x.e.c === "V" && x !== a);
+    if (comoVerbo && classe !== "verbo") r.tambemVerbo = comoVerbo.lema;
+    return r;
+  }
+  function analisarPalavra(palavra) {
+    if (!LEX || !palavra) return null;
+    const chave = String(palavra);
+    if (CACHE.has(chave)) return CACHE.get(chave);
+    let r = null;
+    if (SFX) {
+      if (/^[A-ZÀ-Ý]/.test(chave) && LEX.get(chave)?.c === "P") r = res(chave, LEX.get(chave), "nome");
+      else {
+        const w = chave.toLowerCase();
+        let as = analisesDaForma(w);
+        if (!as.length && w.includes("-")) as = analisesDaForma(w.replace(/-(se|me|te|lhe|lhes|nos|vos|o|a|os|as|lo|la|los|las|no|na)$/, ""));
+        if (as.length) {
+          const a = escolher(w, as);
+          r = descrever(w, a, as);
+          if (!r.sentido && a.e.c === "V") r.sentido = a.e.s || null;
+        }
+      }
+    }
+    if (!r) r = analisarHeuristico(chave);
+    if (CACHE.size > 5e4) CACHE.clear();
+    CACHE.set(chave, r);
+    return r;
+  }
+  var REL = null;
+  var VOC = null;
+  var RSTATS = null;
+  var NOMES_REL = { S: "sinônimos", A: "antônimos", G: "mais gerais", E: "mais específicos", P: "partes", T: "faz parte de", M: "grupo de que faz parte", N: "membros", C: "causa ou implica", V: "parecidos", X: "sentidos" };
+  function carregarRelacoes(texto) {
+    const L2 = String(texto).split("\n");
+    let i = 0;
+    while (i < L2.length && !L2[i].startsWith("#palavras ")) i++;
+    const n = parseInt(L2[i].split(" ")[1], 10);
+    VOC = L2.slice(i + 1, i + 1 + n);
+    i += 1 + n;
+    REL = /* @__PURE__ */ new Map();
+    let total = 0;
+    for (let k = i + 1; k < L2.length; k++) {
+      const l = L2[k];
+      if (!l) continue;
+      const c = l.split("	");
+      REL.set(VOC[parseInt(c[0], 36)], c.slice(1));
+      total += c.length - 1;
+    }
+    RSTATS = { palavras: REL.size, vocabulario: VOC.length };
+    return RSTATS;
+  }
+  var relacoesCarregadas = () => !!REL;
+  var estatisticasRelacoes = () => RSTATS;
+  function relacoesDe(palavra) {
+    if (!REL) return null;
+    let w = String(palavra).toLowerCase();
+    if (!REL.has(w)) {
+      const a = analisarPalavra(palavra);
+      if (a && REL.has(a.lema)) w = a.lema;
+      else return null;
+    }
+    const out = { lema: w };
+    for (const campo of REL.get(w)) {
+      const k = campo[0];
+      const v = campo.slice(2);
+      out[k] = k === "X" ? v.split(",") : v.split(",").map((x) => VOC[parseInt(x, 36)]);
+    }
+    return out;
+  }
+  function flexionarComo(formaOriginal, novoLema) {
+    const a = analisarPalavra(formaOriginal);
+    if (!a) return novoLema;
+    if (a.classe === "verbo") {
+      if (!a.traços || !a.traços.tempo) return a.flexao === "infinitivo" ? novoLema : null;
+      if (a.traços.tempo === "infinitivo") return novoLema;
+      const tp = tempoEPessoa(formaOriginal, a.lema);
+      if (!tp) return null;
+      return conjugar(novoLema, tp.tempo, tp.i ?? 2);
+    }
+    let w = novoLema;
+    if (a.traços && a.traços.genero === "feminino" && /o$/.test(w)) w = w.replace(/o$/, "a");
+    if (a.traços && a.traços.numero === "plural") w = pluralizar(w);
+    return w;
   }
 
   // engine/src/biblioteca.js
@@ -2567,7 +2940,19 @@ var MotorNarrativo = (() => {
       } else {
         classe = "outro";
       }
-      out.push({ t, ...lema && lema !== w ? { lema } : {}, classe: classe === "preposicao" ? "preposição" : classe === "conjuncao" ? "conjunção" : classe === "interjeicao" ? "interjeição" : classe, sem, ini: m.index, fim: m.index + t.length });
+      let tracos = lx && lx.traços ? lx.traços : null;
+      if (lexicoCarregado() && !lx && ["verbo", "substantivo", "adjetivo"].includes(classe)) {
+        const l2 = analisarPalavra(t);
+        if (l2 && (l2.classe === classe || l2.classe.includes(classe))) {
+          if (!lema) lema = l2.lema;
+          tracos = l2.traços || null;
+        }
+      }
+      if (classe === "verbo" && tracos && tracos.tempo === "particípio" && ant && ant.classe === "substantivo") {
+        classe = "adjetivo";
+        sem = "estado";
+      }
+      out.push({ t, ...lema && lema !== w ? { lema } : {}, ...tracos ? { tracos } : {}, classe: classe === "preposicao" ? "preposição" : classe === "conjuncao" ? "conjunção" : classe === "interjeicao" ? "interjeição" : classe, sem, ini: m.index, fim: m.index + t.length });
       i++;
     }
     return out;
@@ -2825,6 +3210,43 @@ var MotorNarrativo = (() => {
   var PERGUNTOU_SE = /^(?<suj>[A-ZÀ-Ý][\wÀ-ÿ'-]*|Ele|Ela)\s+(?:se perguntou|perguntou-se|se questionou|questionou-se)\s+se\s+(?<resto>.+?)([.!?…]*)$/u;
   var maiuscula = (s) => s.charAt(0).toUpperCase() + s.slice(1);
   var STOP = new Set("a o as os um uma de do da dos das e que em no na nos nas para por com sem se não mas como ele ela eles elas seu sua seus suas lhe me te nos já mais muito foi era ser estar ao à é pelo pela isso este esta esse essa aquele aquela quando onde porque pois então ainda só também havia tinha estava".split(" "));
+  var GENERICOS = new Set("andar ir vir olhar ver falar dizer pegar fazer colocar pôr ficar sair entrar comer beber rir chorar correr tocar segurar mexer abrir fechar bater cair levantar sentar mover dar ter usar".split(" "));
+  var casarCaixa = (modelo, w) => /^[A-ZÀ-Ý]/.test(modelo) ? w.charAt(0).toUpperCase() + w.slice(1) : w;
+  function especificos(lema, forma, n) {
+    const rel = relacoesDe(lema);
+    if (!rel) return [];
+    const out = [];
+    const S = rel.S || [], E = rel.E || [];
+    const ambos = S.filter((x) => E.includes(x));
+    const mist = [];
+    for (let k = 0; k < Math.max(S.length, E.length); k++) {
+      if (S[k]) mist.push(S[k]);
+      if (E[k]) mist.push(E[k]);
+    }
+    for (const x of [...ambos, ...mist]) {
+      if (x === lema || /\s/.test(x)) continue;
+      const a = analisarPalavra(x);
+      if (!a || a.classe !== "verbo" || GENERICOS.has(a.lema)) continue;
+      const f = flexionarComo(forma, x.replace(/-se$/, ""));
+      if (f && !out.includes(f)) out.push(f);
+      if (out.length >= n) break;
+    }
+    return out;
+  }
+  function sinonimosFlexionados(forma, n) {
+    if (!relacoesCarregadas()) return [];
+    const a = analisarPalavra(forma);
+    const rel = relacoesDe(a ? a.lema : forma);
+    if (!rel) return [];
+    const out = [];
+    for (const x of [...rel.S || [], ...rel.V || []]) {
+      if (/\s/.test(x) || x === (a && a.lema)) continue;
+      const f = flexionarComo(forma, x.replace(/-se$/, ""));
+      if (f && !out.includes(f) && f !== forma) out.push(f);
+      if (out.length >= n) break;
+    }
+    return out;
+  }
   function sugerir(r) {
     const fr = r.frases;
     const out = [];
@@ -2958,10 +3380,97 @@ var MotorNarrativo = (() => {
         arr.push(i);
         visto.set(w, arr);
         if (arr.length === 3 && !r.personagens.some((p) => p.toLowerCase() === w)) {
-          add2({ i: arr[0], regra: "repeticao", funcao: "representar", titulo: `"${w}" em 3 frases seguidas`, detalhe: "Troque uma das ocorrências ou reescreva para não repetir." });
+          const ops = sinonimosFlexionados(w, 6);
+          const iUlt = arr[arr.length - 1];
+          const orig = (fr[iUlt].texto.match(new RegExp(`(?<![\\p{L}])${w}(?![\\p{L}])`, "iu")) || [])[0];
+          add2({
+            i: arr[0],
+            regra: "repeticao",
+            funcao: "representar",
+            titulo: `"${w}" em 3 frases seguidas`,
+            detalhe: "Troque uma das ocorrências ou reescreva para não repetir." + (ops.length ? " Sinônimos com a mesma flexão: " + ops.join(", ") + "." : ""),
+            ...ops.length ? { opcoes: ops, palavra: orig, iTroca: iUlt } : {},
+            ...ops.length && orig && !/substantivo|nome/.test((analisarPalavra(orig) || {}).classe || "") ? { troca: { de: fr[iUlt].texto, para: fr[iUlt].texto.replace(orig, casarCaixa(orig, ops[0])) }, iTroca: iUlt } : {}
+          });
         }
       }
     });
+    if (relacoesCarregadas()) {
+      let feitas = 0;
+      fr.forEach((f, i) => {
+        if (!narr(f) || feitas >= 12) return;
+        const toks = [...f.texto.matchAll(/[\p{L}]+(?:-[\p{L}]+)*/gu)];
+        for (let k = 0; k < toks.length && feitas < 12; k++) {
+          const t = toks[k][0];
+          const a = analisarPalavra(t);
+          if (!a) continue;
+          if (a.classe === "verbo" && GENERICOS.has(a.lema)) {
+            const ops = especificos(a.lema, t, 6);
+            if (ops.length >= 2) {
+              feitas++;
+              add2({
+                i,
+                regra: "verbo-generico",
+                funcao: "representar",
+                titulo: `"${t}" é um verbo genérico`,
+                detalhe: `Um verbo mais específico mostra o jeito da ação: ${ops.join(", ")}.`,
+                opcoes: ops,
+                palavra: t,
+                troca: { de: f.texto, para: f.texto.slice(0, toks[k].index) + casarCaixa(t, ops[0]) + f.texto.slice(toks[k].index + t.length) }
+              });
+            }
+          }
+          if (/^(muito|bem|bastante|tão|super|extremamente|realmente)$/i.test(t) && toks[k + 1]) {
+            const b = analisarPalavra(toks[k + 1][0]);
+            if (b && /adjetivo/.test(b.classe)) {
+              const rel = relacoesDe(b.lema);
+              const ops = rel ? [.../* @__PURE__ */ new Set([...rel.V || [], ...rel.S || []])].filter((x) => x !== b.lema && !/\s/.test(x)).map((x) => flexionarComo(toks[k + 1][0], x) || x).filter((x, j, arr) => x.toLowerCase() !== toks[k + 1][0].toLowerCase() && arr.indexOf(x) === j).slice(0, 6) : [];
+              if (ops.length >= 2) {
+                feitas++;
+                add2({ i, regra: "intensificador", funcao: "descrever", titulo: `"${t} ${toks[k + 1][0]}": um adjetivo mais forte`, detalhe: `Em vez de reforçar com "${t}", troque por uma palavra mais precisa: ${ops.join(", ")}.`, opcoes: ops, palavra: `${t} ${toks[k + 1][0]}` });
+              }
+            }
+          }
+          if (/mente$/i.test(t) && k > 0) {
+            const v = analisarPalavra(toks[k - 1][0]);
+            if (v && v.classe === "verbo") {
+              const ops = especificos(v.lema, toks[k - 1][0], 6);
+              if (ops.length >= 2) {
+                feitas++;
+                add2({ i, regra: "verbo-e-adverbio", funcao: "representar", titulo: `"${toks[k - 1][0]} ${t}"`, detalhe: `Um verbo que já traz o jeito dispensa o advérbio: ${ops.join(", ")}.`, opcoes: ops, palavra: `${toks[k - 1][0]} ${t}` });
+              }
+            }
+          }
+        }
+      });
+    }
+    if (relacoesCarregadas()) {
+      const nomesMap = new Map((r.personagens || []).map((p) => [p.toLowerCase(), p]));
+      const tempos = fr.map((f) => {
+        if (!narr(f) || f.funcoes.interiorizar.ativo || f.funcoes.expor.ativo && f.funcoes.expor.subtipo === "regra_mundo") return null;
+        let pas = 0, pre = 0;
+        for (const x of anatomia(f.texto, nomesMap)) {
+          if (x.classe !== "verbo") continue;
+          const tr = x.tracos || (analisarPalavra(x.t) || {}).traços;
+          if (!tr || !tr.pessoa || !/3ª/.test(tr.pessoa)) continue;
+          if (/perfeito|imperfeito|mais-que/.test(tr.tempo)) pas++;
+          else if (tr.tempo === "presente") pre++;
+        }
+        return pas > pre ? "passado" : pre > pas ? "presente" : null;
+      });
+      const cont = { passado: 0, presente: 0 };
+      for (const t of tempos) if (t) cont[t]++;
+      const base = cont.passado >= cont.presente ? "passado" : "presente";
+      if (cont[base] >= 4) {
+        let n = 0;
+        tempos.forEach((t, i) => {
+          if (t && t !== base && n < 4) {
+            n++;
+            add2({ i, regra: "tempo-verbal", funcao: "estruturar", titulo: `A narração passou para o ${t}`, detalhe: `O texto é narrado no ${base}; aqui os verbos estão no ${t}. Se não for de propósito (presente histórico, um comentário do narrador), volte para o ${base}.` });
+          }
+        });
+      }
+    }
     const ev = r.eventos;
     if (ev) {
       for (const c of ev.cenas) {
@@ -3084,6 +3593,28 @@ var MotorNarrativo = (() => {
         ocorrencia: { nome: "Ocorrência", v: "acontecer ocorrer suceder irromper soar estourar" }
       }
     }
+  };
+  var CAUSA = {
+    matar: ["morrer", "cair", "tombar"],
+    assassinar: ["morrer"],
+    envenenar: ["morrer", "adoecer"],
+    ferir: ["sangrar", "gemer", "gritar", "cair"],
+    golpear: ["cair", "sangrar", "recuar"],
+    socar: ["cair", "sangrar", "recuar"],
+    empurrar: ["cair", "tropeçar", "recuar"],
+    atirar: ["cair", "morrer", "sangrar"],
+    esfaquear: ["sangrar", "morrer", "cair"],
+    explodir: ["desabar", "cair", "morrer"],
+    ofender: ["chorar", "calar"],
+    revelar: ["descobrir", "entender"],
+    ameaçar: ["fugir", "recuar", "tremer"],
+    assustar: ["gritar", "fugir", "tremer"],
+    beijar: ["corar", "sorrir"],
+    salvar: ["sobreviver", "agradecer"],
+    curar: ["acordar", "levantar", "sobreviver"],
+    acordar: ["levantar"],
+    chamar: ["vir", "responder", "virar"],
+    perguntar: ["responder", "calar"]
   };
   var NUCLEO = /* @__PURE__ */ new Set([
     "conflito.vitoria",
@@ -3378,6 +3909,25 @@ var MotorNarrativo = (() => {
         delete e._efeito;
       }
     }
+    if (relacoesCarregadas()) {
+      for (let x = 0; x < eventos.length; x++) {
+        const a = eventos[x];
+        if (a.nominal || a.relatado || a.modo !== "aconteceu") continue;
+        const rel = relacoesDe(a.lema);
+        const alvo = /* @__PURE__ */ new Set([...rel && rel.C || [], ...CAUSA[a.lema] || []]);
+        if (!alvo.size) continue;
+        for (let y = x + 1; y < eventos.length; y++) {
+          const b = eventos[y];
+          if (b.cena !== a.cena || b.frase - a.frase > 3) break;
+          const liga = !b.nominal && (alvo.has(b.lema) || ((relacoesDe(b.lema) || {}).S || []).some((x2) => alvo.has(x2)));
+          if (liga && !a.efeitos.includes(b.id)) {
+            a.efeitos.push(b.id);
+            b.causas.push(a.id);
+            b.causaPorSentido = true;
+          }
+        }
+      }
+    }
     for (const e of eventos) {
       const f = frases[e.frase];
       const gancho = f.funcoes && f.funcoes.estruturar && f.funcoes.estruturar.ativo && /gancho|ruptura/.test(f.funcoes.estruturar.subtipo || "");
@@ -3528,7 +4078,7 @@ var MotorNarrativo = (() => {
       [ctx.narrador.pessoa === 1 && pre.primeiraPessoa > 0 ? 0.2 : 0, "narrador em 1ª pessoa"]
     ]);
   }
-  function descrever(frase, pre) {
+  function descrever2(frase, pre) {
     if (frase.tipo === "dialogo" || frase.tipo === "quebra" || frase.tipo === "titulo") return { score: 0, pistas: [] };
     const { minus, tempos } = pre;
     const sensorial = conta(minus, SENSORIAL);
@@ -3676,7 +4226,7 @@ var MotorNarrativo = (() => {
       [u(/\b(deveria|não deveria|devia ter)\b/i).test(frase.texto) ? 0.45 : 0, "julgamento moral"]
     ]);
   }
-  var DETECTORES = { representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar };
+  var DETECTORES = { representar, expor, enunciar, descrever: descrever2, interiorizar, estruturar, focalizar, avaliar };
 
   // engine/src/index.js
   function registroPadrao() {
@@ -4230,7 +4780,7 @@ const st = {
 /* ---------- análise: Web Worker para não travar a digitação ---------- */
 let worker = null, pedido = 0;
 try {
-  const src = $('motor').textContent + '\nself.onmessage=function(e){var d=e.data;if(d.lexico){try{MotorNarrativo.carregarLexico(d.lexico)}catch(x){}return}try{postMessage({id:d.id,r:MotorNarrativo.analisar(d.texto,d.op)})}catch(x){postMessage({id:d.id,erro:String(x)})}};';
+  const src = $('motor').textContent + '\nself.onmessage=function(e){var d=e.data;if(d.lexico){try{MotorNarrativo.carregarLexico(d.lexico)}catch(x){}return}if(d.afixos){try{MotorNarrativo.carregarAfixos(d.afixos)}catch(x){}return}if(d.relacoes){try{MotorNarrativo.carregarRelacoes(d.relacoes)}catch(x){}return}try{postMessage({id:d.id,r:MotorNarrativo.analisar(d.texto,d.op)})}catch(x){postMessage({id:d.id,erro:String(x)})}};';
   worker = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
 } catch { worker = null; }
 st.termos = lerLS('mesa-narrador:termos', []);
@@ -4669,12 +5219,14 @@ function desenharSugestoes() {
   const ss = st.r.sugestoes || [];
   const corDe = { representar: 'var(--f-representar)', expor: 'var(--f-expor)', enunciar: 'var(--f-enunciar)', descrever: 'var(--f-descrever)', interiorizar: 'var(--f-interiorizar)', estruturar: 'var(--f-estruturar)', focalizar: 'var(--f-focalizar)', avaliar: 'var(--f-avaliar)' };
   $('sugN').textContent = ss.length ? String(ss.length) : '';
-  $('sugs').innerHTML = ss.length ? ss.slice(0, 30).map((s, k) => `<li><button type="button" data-s="${k}" style="--c:${corDe[s.funcao] || 'var(--mute)'}"><b>${esc(s.titulo)}</b><span>Frase ${s.i + 1}. ${esc(s.detalhe)}</span>${s.troca ? `<span class="troca">→ ${esc(s.troca.para)}</span><span><u data-aplicar="${k}">Aplicar no texto</u></span>` : ''}${s.opcoes ? `<span>Ideias: ${s.opcoes.map(esc).join(' · ')}</span>` : ''}</button></li>`).join('') : '<li class="mut">Nenhuma sugestão por enquanto.</li>';
+  $('sugs').innerHTML = ss.length ? ss.slice(0, 30).map((s, k) => `<li><button type="button" data-s="${k}" style="--c:${corDe[s.funcao] || 'var(--mute)'}"><b>${esc(s.titulo)}</b><span>Frase ${s.i + 1}. ${esc(s.detalhe)}</span>${s.troca ? `<span class="troca">→ ${esc(s.troca.para)}</span><span><u data-aplicar="${k}">Aplicar no texto</u></span>` : ''}${s.opcoes ? `<span>${s.palavra ? 'Trocar por: ' + s.opcoes.map((o, j) => `<u data-op="${k}|${j}">${esc(o)}</u>`).join(' · ') : 'Ideias: ' + s.opcoes.map(esc).join(' · ')}</span>` : ''}</button></li>`).join('') : '<li class="mut">Nenhuma sugestão por enquanto.</li>';
 }
 $('sugs').addEventListener('click', (e) => {
   const ss = st.r.sugestoes || [];
   const ap = e.target.closest('[data-aplicar]');
-  if (ap) { const s = ss[Number(ap.dataset.aplicar)]; if (s && s.troca) substituirFrase(s.i, s.troca.de, s.troca.para); return; }
+  if (ap) { const s = ss[Number(ap.dataset.aplicar)]; if (s && s.troca) substituirFrase(s.iTroca ?? s.i, s.troca.de, s.troca.para); return; }
+  const op = e.target.closest('[data-op]');
+  if (op) { const [k, j] = op.dataset.op.split('|').map(Number); const s = ss[k]; if (s && s.palavra) { const o = s.opcoes[j]; substituirFrase(s.iTroca ?? s.i, s.palavra, /^[A-ZÀ-Ý]/.test(s.palavra) ? o.charAt(0).toUpperCase() + o.slice(1) : o); } return; }
   const b = e.target.closest('button[data-s]'); if (b) selecionar(ss[Number(b.dataset.s)].i, true);
 });
 function desenharElenco() {
@@ -4795,10 +5347,14 @@ function htmlAnatomia(f) {
     const alt = M.alternativas(x.chave, x.termo, 5);
     return alt.length ? `<div class="mut">“${esc(x.termo)}” (${esc(SUB(x.chave.split('.')[0], x.chave.split('.')[1]).toLowerCase())}) → ${alt.map(esc).join(', ')}</div>` : '';
   }).join('');
+  const sins = M.relacoesCarregadas() ? [...new Map(toks.filter((x) => ['verbo', 'substantivo', 'adjetivo', 'advérbio'].includes(x.classe) && x.t.length > 3).map((x) => [x.t.toLowerCase(), x])).values()].slice(0, 8).map((x) => {
+    const ops = x.classe === 'verbo' ? [...new Set([...M.especificos(x.lema || x.t, x.t, 4), ...M.sinonimosFlexionados(x.t, 4)])].slice(0, 7) : M.sinonimosFlexionados(x.t, 6);
+    return ops.length ? `<div><b>${esc(x.t)}</b> → ${ops.map((o) => `<button type="button" data-sin="${esc(x.t + '|' + o)}" title="Trocar no texto">${esc(o)}</button>`).join('')}</div>` : '';
+  }).join('') : '';
   const conhecidos = new Set((f.termos || []).map((x) => x.termo.toLowerCase()));
   const ensinaveis = [...new Set(toks.filter((x) => ['verbo', 'adjetivo', 'substantivo', 'advérbio'].includes(x.classe) && !conhecidos.has(x.t.toLowerCase())).map((x) => x.t.toLowerCase()))].slice(0, 8);
   const alvos = F.flatMap((fn) => Object.entries(M.TAXONOMIA[fn].subtipos).map(([k, v]) => `<option value="${fn}.${k}">${NOMES[fn]}: ${esc(v.nome)}</option>`)).join('');
-  return `<details style="margin-top:10px" ${st.anatAberta ? 'open' : ''} id="anatDet"><summary>Palavras da frase: classe e papel</summary><div class="anat">${chips}</div>${trocas ? '<p class="mut" style="margin:6px 0 2px">Outras palavras do mesmo subtipo:</p>' + trocas : ''}
+  return `<details style="margin-top:10px" ${st.anatAberta ? 'open' : ''} id="anatDet"><summary>Palavras da frase: classe e papel</summary><div class="anat">${chips}</div>${sins ? `<div class="sins"><p class="mut" style="margin:6px 0 2px">Trocar por (mesma flexão; clique para trocar no texto):</p>${sins}</div>` : ''}${trocas ? '<p class="mut" style="margin:6px 0 2px">Outras palavras do mesmo subtipo:</p>' + trocas : ''}
     <div class="ia-linha"><input type="text" id="termoNovo" placeholder="ensinar palavra ou expressão" style="flex:1;min-width:140px" value=""><select id="termoAlvo" aria-label="Subtipo do termo">${alvos}</select><button class="bt" type="button" id="termoAdd">Ensinar</button></div>
     ${ensinaveis.length ? `<div class="chips">${ensinaveis.map((w) => `<button type="button" class="chip" data-ens="${esc(w)}">${esc(w)}</button>`).join('')}</div>` : ''}
     <p class="mut">${st.termos.length ? `Biblioteca pessoal: ${st.termos.length} termos. ` : ''}${st.termos.slice(-6).map((x) => `<a href="#" data-rm="${esc(x.chave + '|' + x.termo)}">${esc(x.termo)} ✕</a>`).join(' · ')}</p></details>`;
@@ -4810,6 +5366,8 @@ function ligarAnatomia(f) {
   if (sub) $('termoAlvo').value = `${f.dominante}.${sub}`;
   det.addEventListener('click', (e) => {
     const ch = e.target.closest('[data-ens]'); if (ch) { $('termoNovo').value = ch.dataset.ens; return; }
+    const sn = e.target.closest('[data-sin]');
+    if (sn) { const [de, para] = sn.dataset.sin.split('|'); substituirFrase(f.indice, de, /^[A-ZÀ-Ý]/.test(de) ? para.charAt(0).toUpperCase() + para.slice(1) : para); return; }
     const rm = e.target.closest('[data-rm]');
     if (rm) { e.preventDefault(); const [c, t] = rm.dataset.rm.split('|'); st.termos = st.termos.filter((x) => !(x.chave === c && x.termo === t)); gravarLS('mesa-narrador:termos', st.termos); mudou(true); }
   });
@@ -5161,24 +5719,31 @@ function usarLocal() {
 }
 
 /* ---------- biblioteca grande (lexico.txt, mais de 300 mil palavras) ---------- */
-const LEX_URLS = [...(location.protocol === 'file:' ? [] : ['lexico.txt']), 'https://4lexandre33.github.io/motor-narrativo/lexico.txt'];
-async function carregarBibliotecaGrande() {
-  for (const u of LEX_URLS) {
+const BASES = [...(location.protocol === 'file:' ? [] : ['']), 'https://4lexandre33.github.io/motor-narrativo/'];
+async function baixar(nome, cabecalho) {
+  for (const b of BASES) {
     try {
-      const resp = await fetch(u);
+      const resp = await fetch(b + nome);
       if (!resp.ok) continue;
       const txt = await resp.text();
-      if (!txt.startsWith('#lexico-motor-narrativo')) continue;
-      const e = M.carregarLexico(txt);
-      if (worker) worker.postMessage({ lexico: txt });
-      const t = M.tamanhoDoLexico();
-      const n = (x) => Number(x || 0).toLocaleString('pt-BR');
-      $('lexEstado').textContent = `${n(e.verbetes)} palavras distintas carregadas (${n(e.porClasse.V)} verbos, ${n(e.porClasse.N)} substantivos, ${n(e.porClasse.A)} adjetivos, ${n(e.porClasse.J)} substantivos ou adjetivos, ${n(e.porClasse.R)} advérbios, ${n(e.porClasse.P)} nomes próprios). ${n(e.comSentido)} com categoria de sentido, ${n(e.comLugarNoMundo)} com lugar no catálogo do mundo. Contando as flexões, cerca de ${n(t.formasEstimadas)} formas reconhecidas.`;
-      mudou(false, false);
-      return;
+      if (txt.startsWith(cabecalho)) return txt;
     } catch {}
   }
-  $('lexEstado').textContent = 'A biblioteca grande não carregou aqui; o motor usa só a biblioteca curada.';
+  return null;
+}
+async function carregarBibliotecaGrande() {
+  const n = (x) => Number(x || 0).toLocaleString('pt-BR');
+  const lex = await baixar('lexico.txt', '#lexico-motor-narrativo');
+  if (!lex) { $('lexEstado').textContent = 'A biblioteca grande não carregou aqui; o motor usa só a biblioteca curada.'; return; }
+  const e = M.carregarLexico(lex);
+  if (worker) worker.postMessage({ lexico: lex });
+  $('lexEstado').textContent = `${n(e.verbetes)} verbetes carregados. Carregando as regras de flexão e as relações…`;
+  const [af, rel] = await Promise.all([baixar('afixos.txt', '#afixos-motor-narrativo'), baixar('relacoes.txt', '#relacoes-motor-narrativo')]);
+  if (af) { M.carregarAfixos(af); if (worker) worker.postMessage({ afixos: af }); }
+  let rs = null;
+  if (rel) { rs = M.carregarRelacoes(rel); if (worker) worker.postMessage({ relacoes: rel }); }
+  $('lexEstado').innerHTML = `<b>${n(af ? e.formasGeradas : M.tamanhoDoLexico().formasEstimadas)} palavras distintas</b> reconhecidas${af ? ' (todas as formas que as regras de flexão do dicionário geram)' : ' (estimativa)'}, a partir de ${n(e.verbetes)} verbetes: ${n(e.porClasse.V)} verbos, ${n(e.porClasse.N)} substantivos, ${n(e.porClasse.A)} adjetivos, ${n(e.porClasse.J)} substantivos ou adjetivos, ${n(e.porClasse.R)} advérbios e ${n(e.porClasse.P)} nomes próprios. ${n(e.comSentido)} com categoria de sentido, ${n(e.comLugarNoMundo)} com lugar no catálogo do mundo${rs ? `, ${n(rs.palavras)} com relações (sinônimos, antônimos, mais gerais, mais específicos, partes, grupos, causas)` : ''}.`;
+  mudou(false, false);
 }
 const FLEXAO = { lema: 'forma de dicionário', infinitivo: 'infinitivo', conjugado: 'conjugado', plural: 'plural', feminino: 'feminino', flexionado: 'flexionado', grau: 'diminutivo, aumentativo ou superlativo', nome: 'nome próprio', derivado: 'derivado' };
 $('lexForm').addEventListener('submit', (e) => {
@@ -5190,8 +5755,24 @@ $('lexForm').addEventListener('submit', (e) => {
   if (!a) { $('lexRes').innerHTML = `<p class="mut">"${esc(w)}" não está na biblioteca. Você pode ensinar o termo em "Palavras da frase".</p>`; return; }
   const mundo = a.mundo ? (() => { const [c, sb] = a.mundo.split('.'); const C = M.CATEGORIAS[c]; return C ? `${C.nome}: ${(C.subtipos[sb] || {}).nome || sb}` : a.mundo; })() : '';
   const fn = { 'verb.perception': 'Focalizar (percepção)', 'verb.cognition': 'Interiorizar (pensamento)', 'verb.emotion': 'Interiorizar (emoção)', 'verb.motion': 'Representar (movimento)', 'verb.contact': 'Representar (ação)', 'verb.competition': 'Representar (ação)', 'verb.body': 'Representar (gesto)', 'verb.communication': 'Representar (fala)', 'noun.feeling': 'Interiorizar (emoção)', 'adj.all': 'Descrever ou Avaliar' }[a.sentido] || '';
-  const linhas = [['Palavra', w], ['Forma de dicionário', a.lema], ['Classe', a.classe], ['Flexão', FLEXAO[a.flexao] || a.flexao], ['Sentido', a.rotulo ? a.rotulo + (a.inferido ? ' (pela terminação)' : '') : ''], ['No mundo da história', mundo], ['Função do narrador', fn], ['Também pode ser verbo', a.tambemVerbo || '']].filter((x) => x[1]);
-  $('lexRes').innerHTML = `<div class="ent" style="cursor:default">${linhas.map(([k, v]) => `<span class="mut" style="grid-column:auto">${esc(k)}</span><b style="grid-column:2/4">${esc(v)}</b>`).join('')}</div>`;
+  const tr = a.traços ? Object.entries(a.traços).map(([k, v]) => `${k}: ${v}`).join(', ') : '';
+  const linhas = [['Palavra', w], ['Forma de dicionário', a.lema], ['Classe', a.classe], ['Flexão', FLEXAO[a.flexao] || a.flexao], ['Traços', tr], ['Sentido', a.rotulo ? a.rotulo + (a.inferido ? ' (pela terminação)' : '') : ''], ['No mundo da história', mundo], ['Função do narrador', fn], ['Também pode ser', (a.outras || []).join(', ')]].filter((x) => x[1]);
+  const rel = M.relacoesCarregadas() ? M.relacoesDe(a.lema) : null;
+  const relHtml = rel ? Object.entries(M.NOMES_REL).filter(([k]) => k !== 'X' && rel[k] && rel[k].length).map(([k, nome]) => `<p class="mut" style="margin:6px 0 0"><b>${esc(nome)}:</b> ${rel[k].map((x) => `<a href="#" data-cons="${esc(x)}">${esc(x)}</a>`).join(', ')}</p>`).join('') : '';
+  const ehVerbo = a.classe === 'verbo';
+  $('lexRes').innerHTML = `<div class="ent" style="cursor:default">${linhas.map(([k, v]) => `<span class="mut" style="grid-column:auto">${esc(k)}</span><b style="grid-column:2/4">${esc(v)}</b>`).join('')}</div>${relHtml}
+    ${M.afixosCarregados() ? `<details style="margin-top:8px"><summary>${ehVerbo ? 'Conjugação' : 'Formas da palavra'}</summary>${ehVerbo ? tabelaConjugacao(a.lema) : `<p class="mut">${M.gerarFormas(a.lema, 120).map(esc).join(', ')}</p>`}</details>` : ''}`;
+});
+function tabelaConjugacao(lema) {
+  const tempos = ['presente', 'perfeito', 'imperfeito', 'mais-que-perfeito', 'futuro', 'futuro do pretérito', 'subjuntivo presente', 'subjuntivo imperfeito'];
+  const ps = ['eu', 'tu', 'ele/ela', 'nós', 'vós', 'eles/elas'];
+  const linhas = tempos.map((t) => { const fs = ps.map((_, i) => M.conjugar(lema, t, i)); return fs.some(Boolean) ? `<tr><th>${esc(t)}</th>${fs.map((x) => `<td>${esc(x || '—')}</td>`).join('')}</tr>` : ''; }).join('');
+  const extra = [['gerúndio', M.conjugar(lema, 'gerúndio')], ['particípio', M.conjugar(lema, 'particípio')]].filter((x) => x[1]).map(([k, v]) => `${k}: ${esc(v)}`).join(' · ');
+  return linhas ? `<div style="overflow:auto"><table class="conj"><tr><th></th>${ps.map((p) => `<th>${p}</th>`).join('')}</tr>${linhas}</table></div><p class="mut">${extra}</p>` : `<p class="mut">${M.gerarFormas(lema, 120).map(esc).join(', ')}</p>`;
+}
+$('lexRes').addEventListener('click', (e) => {
+  const a = e.target.closest('[data-cons]'); if (!a) return;
+  e.preventDefault(); $('lexBusca').value = a.dataset.cons; $('lexForm').requestSubmit();
 });
 
 desenharModos();

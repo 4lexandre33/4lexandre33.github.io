@@ -15,7 +15,7 @@
 import { readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { analisar, FUNCOES, carregarLexico } from '../engine/src/index.js';
+import { analisar, FUNCOES, carregarLexico, carregarAfixos, carregarRelacoes } from '../engine/src/index.js';
 
 const aqui = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -26,7 +26,13 @@ const pasta = resolve(posicionais[0] || join(aqui, '../corpus/gabarito'));
 const mostrarErros = args.includes('--erros');
 // léxico grande (lexico/lexico.txt), a menos que --sem-lexico
 const arqLex = join(aqui, '../lexico/lexico.txt');
-if (!args.includes('--sem-lexico') && existsSync(arqLex)) { const e = carregarLexico(readFileSync(arqLex, 'utf8')); console.log(`Léxico grande: ${e.verbetes.toLocaleString('pt-BR')} verbetes\n`); }
+if (!args.includes('--sem-lexico') && existsSync(arqLex)) {
+  const e = carregarLexico(readFileSync(arqLex, 'utf8'));
+  const af = join(aqui, '../lexico/afixos.txt'); const rl = join(aqui, '../lexico/relacoes.txt');
+  if (existsSync(af)) carregarAfixos(readFileSync(af, 'utf8'));
+  if (existsSync(rl)) carregarRelacoes(readFileSync(rl, 'utf8'));
+  console.log(`Léxico grande: ${e.verbetes.toLocaleString('pt-BR')} verbetes, ${(e.formasGeradas || 0).toLocaleString('pt-BR')} formas\n`);
+}
 
 const norm = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 

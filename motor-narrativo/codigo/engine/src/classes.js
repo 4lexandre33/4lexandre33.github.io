@@ -147,7 +147,14 @@ export function anatomia(texto, nomes = new Map()) {
     else if (/(oso|osa|osos|osas|ável|ível|áveis|íveis|ivo|iva|ivos|ivas|ente|entes|ante|antes|ado|ada|ido|ida|ico|ica|ento|enta)$/.test(w) && w.length > 4) { classe = 'adjetivo'; sem = 'qualidade'; }
     else if (ant && (ant.classe === 'artigo' || ant.classe === 'preposicao')) { classe = 'substantivo'; sem = 'coisa'; }
     else { classe = 'outro'; }
-    out.push({ t, ...(lema && lema !== w ? { lema } : {}), classe: classe === 'preposicao' ? 'preposição' : classe === 'conjuncao' ? 'conjunção' : classe === 'interjeicao' ? 'interjeição' : classe, sem, ini: m.index, fim: m.index + t.length });
+    let tracos = lx && lx.traços ? lx.traços : null;
+    if (lexicoCarregado() && !lx && ['verbo', 'substantivo', 'adjetivo'].includes(classe)) {
+      const l2 = analisarPalavra(t);
+      if (l2 && (l2.classe === classe || l2.classe.includes(classe))) { if (!lema) lema = l2.lema; tracos = l2.traços || null; }
+    }
+    // particípio depois de nome funciona como adjetivo: "as espadas quebradas"
+    if (classe === 'verbo' && tracos && tracos.tempo === 'particípio' && ant && ant.classe === 'substantivo') { classe = 'adjetivo'; sem = 'estado'; }
+    out.push({ t, ...(lema && lema !== w ? { lema } : {}), ...(tracos ? { tracos } : {}), classe: classe === 'preposicao' ? 'preposição' : classe === 'conjuncao' ? 'conjunção' : classe === 'interjeicao' ? 'interjeição' : classe, sem, ini: m.index, fim: m.index + t.length });
     i++;
   }
   return out;

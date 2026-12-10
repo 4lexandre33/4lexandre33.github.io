@@ -16,9 +16,9 @@ import { anatomia, MAPA_SEMANTICO } from './classes.js';
 import { CATEGORIAS } from './catalogo.js';
 import { TAXONOMIA, BIBLIOTECA } from './biblioteca.js';
 import { u } from './re.js';
-import { sugerir } from './sugestoes.js';
+import { sugerir, especificos, sinonimosFlexionados } from './sugestoes.js';
 import { extrairEventos, TIPOS_EVENTO, descreverEvento } from './eventos.js';
-import { carregarLexico, lexicoCarregado, analisarPalavra, tamanhoDoLexico, estatisticasLexico, SENTIDOS_PT } from './lexico-grande.js';
+import { carregarLexico, lexicoCarregado, analisarPalavra, tamanhoDoLexico, estatisticasLexico, SENTIDOS_PT, carregarAfixos, afixosCarregados, carregarRelacoes, relacoesCarregadas, estatisticasRelacoes, relacoesDe, flexionarComo, gerarFormas, conjugar, tempoEPessoa, NOMES_REL, analisesDaForma, TEMPOS } from './lexico-grande.js';
 import { criarRegistro } from './registro.js';
 import { DETECTORES } from './detectores/index.js';
 
@@ -468,7 +468,7 @@ export function calibrarLimiares(pares, base = LIMIAR_PADRAO) {
 
 /* ---------------- Subtipos ---------------- */
 
-export { TAXONOMIA, BIBLIOTECA, casar, tamanhoDaBiblioteca, identificarPersonagens, sugerir, alternativas, anatomia, MAPA_SEMANTICO, CATEGORIAS, reconhecerMundo, extrairEventos, TIPOS_EVENTO, descreverEvento, carregarLexico, lexicoCarregado, analisarPalavra, tamanhoDoLexico, estatisticasLexico, SENTIDOS_PT };
+export { TAXONOMIA, BIBLIOTECA, casar, tamanhoDaBiblioteca, identificarPersonagens, sugerir, alternativas, anatomia, MAPA_SEMANTICO, CATEGORIAS, reconhecerMundo, extrairEventos, TIPOS_EVENTO, descreverEvento, carregarLexico, lexicoCarregado, analisarPalavra, tamanhoDoLexico, estatisticasLexico, SENTIDOS_PT, carregarAfixos, afixosCarregados, carregarRelacoes, relacoesCarregadas, estatisticasRelacoes, relacoesDe, flexionarComo, gerarFormas, conjugar, tempoEPessoa, NOMES_REL, analisesDaForma, TEMPOS, especificos, sinonimosFlexionados };
 
 /** As entidades da frase votam no subtipo: lugar → topografia, objeto → objeto, corpo → aparência, tempo → cronografia. */
 const VOTO_ENTIDADE = {

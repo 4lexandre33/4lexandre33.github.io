@@ -18,6 +18,7 @@ let SENTIDOS = [];
 let MUNDOS = [];
 let STATS = null;
 let IRREG = null;
+const CACHE = new Map();
 
 /** Rótulo em português de cada categoria de sentido do WordNet. */
 export const SENTIDOS_PT = {
@@ -64,12 +65,16 @@ export function carregarLexico(texto) {
   let comSentido = 0;
   let inferidos = 0;
   let comMundo = 0;
+  let versao = 1;
+  let formasGeradas = 0;
   const linhas = String(texto).split('\n');
   for (const l of linhas) {
     if (!l) continue;
     if (l[0] === '#') {
       if (l.startsWith('#sentidos ')) SENTIDOS = l.slice(10).split(' ').map((s) => s.trim());
       if (l.startsWith('#mundo ')) MUNDOS = l.slice(7).split(' ').map((s) => s.trim());
+      if (l.startsWith('#lexico-motor-narrativo ')) versao = parseInt(l.split(' ')[1], 10) || 1;
+      if (l.startsWith('#formas ')) formasGeradas = parseInt(l.slice(8), 10) || 0;
       continue;
     }
     if (l[0] === '@') { classe = l[1]; prev = ''; continue; }
@@ -80,27 +85,34 @@ export function carregarLexico(texto) {
     prev = w;
     let s = null;
     let mu = null;
+    let fl = '';
     if (tab >= 0) {
       const campos = l.slice(tab + 1).split('\t');
+      // versão 2: flags de afixo, sentido, mundo; versão 1: sentido, mundo
+      if (versao >= 2) fl = campos.shift() || '';
       if (campos[0]) { s = SENTIDOS[parseInt(campos[0], 16)] || null; comSentido++; }
       if (campos[1]) mu = MUNDOS[parseInt(campos[1], 16)] || null;
     }
     const inf = s && s.endsWith('~');
     if (inf) { s = s.slice(0, -1); inferidos++; }
     const chave = classe === 'P' ? w : w.toLowerCase();
-    if (!lex.has(chave) || classe === 'V') lex.set(chave, mu ? { c: classe, s, i: inf || undefined, m: mu } : { c: classe, s, i: inf || undefined });
+    const ent = { c: classe, s, i: inf || undefined, f: fl || undefined, m: mu || undefined };
+    const ja = lex.get(chave);
+    if (!ja || classe === 'V') lex.set(chave, ent);
+    else if (fl && ja.f !== fl) ja.f = (ja.f || '') + fl; // mesma grafia em duas classes: junta as flags
     if (mu) comMundo++;
     porClasse[classe] = (porClasse[classe] || 0) + 1;
   }
   LEX = lex;
-  STATS = { verbetes: lex.size, porClasse, comSentido, sentidoPorDerivacao: inferidos, comLugarNoMundo: comMundo };
+  STATS = { verbetes: lex.size, porClasse, comSentido, sentidoPorDerivacao: inferidos, comLugarNoMundo: comMundo, formasGeradas };
+  CACHE.clear();
   return STATS;
 }
 
 export const lexicoCarregado = () => !!LEX;
 export const estatisticasLexico = () => STATS;
 /** Para testes: esquece o léxico. */
-export function descarregarLexico() { LEX = null; STATS = null; }
+export function descarregarLexico() { LEX = null; STATS = null; SFX = null; PFX = null; REL = null; VOC = null; CACHE.clear(); }
 
 function irregulares() {
   if (IRREG) return IRREG;
@@ -148,7 +160,7 @@ const AMBIGUAS = new Set(['o', 'a', 'as', 'e', 'es', 'em', 'am', 'os', 'ar', 'er
  * Analisa uma palavra (com ou sem flexão). Devolve null se não achar.
  * @returns {{lema, classe, codigo, sentido, rotulo, inferido, flexao}|null}
  */
-export function analisarPalavra(palavra) {
+function analisarHeuristico(palavra) {
   if (!LEX || !palavra) return null;
   const orig = String(palavra);
   const w = orig.toLowerCase().replace(/-(se|me|te|lhe|lhes|nos|vos|o|a|os|as|lo|la|los|las|no|na)$/, '');
@@ -210,4 +222,334 @@ export function tamanhoDoLexico() {
   const v = STATS.porClasse.V || 0;
   const nomes = (STATS.porClasse.N || 0) + (STATS.porClasse.A || 0) + (STATS.porClasse.J || 0);
   return { ...STATS, formasEstimadas: STATS.verbetes + v * 60 + nomes * 2 };
+}
+
+
+/* ====================== morfologia pelas regras de afixo (Hunspell) ====================== */
+
+let SFX = null; // Map add → regras
+let PFX = null;
+let MAX_SFX = 0;
+let MAX_PFX = 0;
+let NREGRAS = 0;
+
+/** O que cada marca de afixo do VERO faz com a palavra. */
+const FLAG = {
+  A: ['flexão', 'plural'], B: ['flexão', 'plural'], C: ['flexão', 'plural'], D: ['flexão', 'gênero e número'], E: ['flexão', 'gênero, número e grau'],
+  F: ['flexão', 'feminino'], G: ['flexão', 'gênero, número e grau'], H: ['grau', 'superlativo'], I: ['grau', 'superlativo'],
+  J: ['derivação', 'advérbio em -mente', 'advérbio'], K: ['derivação', 'advérbio em -mente', 'advérbio'], L: ['flexão', 'particípio', 'adjetivo'],
+  M: ['derivação', 'substantivo em -mento', 'substantivo'], N: ['derivação', 'adjetivo em -tório', 'adjetivo'],
+  O: ['grau', 'diminutivo'], P: ['grau', 'diminutivo'], Q: ['grau', 'diminutivo'], R: ['grau', 'diminutivo'], S: ['grau', 'diminutivo'],
+  T: ['grau', 'diminutivo'], U: ['grau', 'diminutivo'], 7: ['grau', 'diminutivo'], V: ['grau', 'aumentativo'], W: ['grau', 'aumentativo'], 6: ['grau', 'aumentativo'],
+  X: ['derivação', 'substantivo em -idade', 'substantivo'], Y: ['derivação', 'adjetivo em -ante', 'adjetivo'],
+  Z: ['derivação', 'substantivo em -ismo', 'substantivo'], 1: ['derivação', 'substantivo em -ismo', 'substantivo'],
+  2: ['derivação', 'nome em -ista', 'substantivo/adjetivo'], 3: ['derivação', 'nome em -ista', 'substantivo/adjetivo'],
+  4: ['derivação', 'adjetivo em -lógico', 'adjetivo'], 5: ['nome', 'estado brasileiro', 'nome próprio'], 8: ['nome', 'sigla', 'nome próprio'], 9: ['flexão', 'composição'],
+  b: ['flexão', 'particípio', 'adjetivo'], j: ['derivação', 'nome em -dor', 'substantivo/adjetivo'],
+  k: ['flexão', 'verbo com pronome'], m: ['flexão', 'verbo com pronome'], n: ['flexão', 'verbo com pronome'], o: ['flexão', 'verbo com pronome'],
+  p: ['flexão', 'verbo com pronome'], q: ['flexão', 'verbo com pronome'], r: ['flexão', 'verbo com pronome'], s: ['flexão', 'verbo com pronome'], v: ['flexão', 'verbo com pronome'],
+};
+const CONJ = new Set('acdefghituw'.split(''));
+
+/** Lê as regras de afixo (lexico/afixos.txt, o .aff do VERO). */
+export function carregarAfixos(texto) {
+  SFX = new Map(); PFX = new Map(); MAX_SFX = 0; MAX_PFX = 0; NREGRAS = 0;
+  const cab = {};
+  for (const l of String(texto).split('\n')) {
+    if (!l || l[0] === '#') continue;
+    const p = l.trim().split(/\s+/);
+    if (p.length === 4 && /^[YN]$/.test(p[2])) { cab[p[0] + p[1]] = p[2] === 'Y'; continue; }
+    if (p.length < 5) continue;
+    const [tipo, flag, st, ad, cond] = p;
+    const r = { flag, strip: st === '0' ? '' : st, add: ad === '0' ? '' : ad, cross: !!cab[tipo + flag] };
+    try { r.cond = cond === '.' ? null : new RegExp(tipo === 'SFX' ? cond + '$' : '^' + cond, 'u'); } catch { continue; }
+    const m = tipo === 'SFX' ? SFX : PFX;
+    if (!m.has(r.add)) m.set(r.add, []);
+    m.get(r.add).push(r);
+    if (tipo === 'SFX') MAX_SFX = Math.max(MAX_SFX, r.add.length); else MAX_PFX = Math.max(MAX_PFX, r.add.length);
+    NREGRAS++;
+  }
+  CACHE.clear();
+  return { regras: NREGRAS };
+}
+export const afixosCarregados = () => !!SFX;
+
+function sufixos(w, exigeCross) {
+  const out = [];
+  for (let L = Math.min(MAX_SFX, w.length - 1); L >= 0; L--) {
+    const rs = SFX.get(L ? w.slice(-L) : '');
+    if (!rs) continue;
+    const base = w.slice(0, w.length - L);
+    for (const r of rs) {
+      if (exigeCross && !r.cross) continue;
+      const stem = base + r.strip;
+      if (r.cond && !r.cond.test(stem)) continue;
+      const e = LEX.get(stem);
+      if (e && e.f && e.f.includes(r.flag)) out.push({ lema: stem, e, flag: r.flag });
+    }
+  }
+  return out;
+}
+
+/** Todas as análises possíveis de uma forma (pode ser mais de uma: "casa" é nome e verbo). */
+export function analisesDaForma(palavra) {
+  if (!LEX || !SFX) return [];
+  const w = String(palavra).toLowerCase();
+  const out = [];
+  const e0 = LEX.get(w);
+  if (e0) out.push({ lema: w, e: e0, flag: null });
+  for (const a of sufixos(w, false)) out.push(a);
+  for (let L = 1; L <= Math.min(MAX_PFX, w.length - 2); L++) {
+    const rs = PFX.get(w.slice(0, L));
+    if (!rs) continue;
+    for (const r of rs) {
+      const stem = r.strip + w.slice(L);
+      if (r.cond && !r.cond.test(stem)) continue;
+      const e = LEX.get(stem);
+      if (e && e.f && e.f.includes(r.flag)) out.push({ lema: stem, e, flag: r.flag, prefixo: r.add });
+      if (r.cross) for (const a of sufixos(stem, true)) if (a.e.f.includes(r.flag)) out.push({ ...a, prefixo: r.add });
+    }
+  }
+  return out;
+}
+
+// terminações de cada tempo verbal (para dizer tempo e pessoa de uma forma conjugada e para conjugar)
+const PESSOAS = ['1ª do singular', '2ª do singular', '3ª do singular', '1ª do plural', '2ª do plural', '3ª do plural'];
+export const TEMPOS = {
+  ar: { presente: 'o as a amos ais am', perfeito: 'ei aste ou amos astes aram', imperfeito: 'ava avas ava ávamos áveis avam', 'mais-que-perfeito': 'ara aras ara áramos áreis aram', futuro: 'arei arás ará aremos areis arão', 'futuro do pretérito': 'aria arias aria aríamos aríeis ariam', 'subjuntivo presente': 'e es e emos eis em', 'subjuntivo imperfeito': 'asse asses asse ássemos ásseis assem', 'infinitivo pessoal': 'ar ares ar armos ardes arem', gerúndio: 'ando', particípio: 'ado' },
+  er: { presente: 'o es e emos eis em', perfeito: 'i este eu emos estes eram', imperfeito: 'ia ias ia íamos íeis iam', 'mais-que-perfeito': 'era eras era êramos êreis eram', futuro: 'erei erás erá eremos ereis erão', 'futuro do pretérito': 'eria erias eria eríamos eríeis eriam', 'subjuntivo presente': 'a as a amos ais am', 'subjuntivo imperfeito': 'esse esses esse êssemos êsseis essem', 'infinitivo pessoal': 'er eres er ermos erdes erem', gerúndio: 'endo', particípio: 'ido' },
+  ir: { presente: 'o es e imos is em', perfeito: 'i iste iu imos istes iram', imperfeito: 'ia ias ia íamos íeis iam', 'mais-que-perfeito': 'ira iras ira íramos íreis iram', futuro: 'irei irás irá iremos ireis irão', 'futuro do pretérito': 'iria irias iria iríamos iríeis iriam', 'subjuntivo presente': 'a as a amos ais am', 'subjuntivo imperfeito': 'isse isses isse íssemos ísseis issem', 'infinitivo pessoal': 'ir ires ir irmos irdes irem', gerúndio: 'indo', particípio: 'ido' },
+};
+const desfaz = (s) => s.replace(/qu(?=[ei])/, 'c').replace(/gu(?=[ei])/, 'g').replace(/c(?=[ei])$/, 'ç').replace(/ç(?=[oa])/, 'c').replace(/j(?=[oa])/, 'g');
+
+/** Tempo e pessoa de uma forma verbal (null se não souber). */
+const IRREG_POS = [['presente', 0], ['presente', 2], ['presente', 5], ['perfeito', 0], ['perfeito', 2], ['perfeito', 5], ['imperfeito', 2], ['imperfeito', 5], ['mais-que-perfeito', 2], ['futuro do pretérito', 2], ['futuro do pretérito', 5], ['gerúndio', null], ['particípio', null], ['infinitivo', null], ['subjuntivo imperfeito', 2]];
+const IRREG_POS14 = IRREG_POS.filter((_, j) => j !== 3);
+const posDe = (lista) => (lista.length === 15 ? IRREG_POS : lista.length === 14 ? IRREG_POS14 : null);
+export function tempoEPessoa(forma, lema) {
+  const f = String(forma).toLowerCase().replace(/-.*$/, '');
+  if (f === lema) return { tempo: 'infinitivo', pessoa: null };
+  const irr = IRREGULARES[lema];
+  if (irr) {
+    const lista = irr.split(' ');
+    const POS = posDe(lista);
+    if (POS) {
+      const ks = lista.map((x, j) => (x === f ? j : -1)).filter((j) => j >= 0 && POS[j]);
+      const k = ks.find((j) => POS[j][1] === 2) ?? ks[0] ?? -1;
+      if (k >= 0) { const [tempo, i] = POS[k]; return { tempo, pessoa: i == null ? null : PESSOAS[i], i: i ?? 2 }; }
+    }
+    // lista curta ou forma fora dela: tenta o paradigma regular ("subiu", "subiam")
+  }
+  const m = String(lema).match(/^(.*)(ar|er|ir)$/);
+  if (!m) return null;
+  const [, raiz, conj] = m;
+  const raizes = (st) => [st, st.replace(/qu$/, 'c'), st.replace(/gu$/, 'g'), st.replace(/c$/, 'ç'), st.replace(/ç$/, 'c'), st.replace(/j$/, 'g')];
+  for (const [tempo, s] of Object.entries(TEMPOS[conj])) {
+    const lista = s.split(' ');
+    // 3ª pessoa primeiro: na narração "olhava" é quase sempre ele ou ela
+    const ordem = lista.length === 6 ? [2, 5, 0, 3, 1, 4] : [0];
+    for (const i of ordem) {
+      const suf = lista[i];
+      if (!f.endsWith(suf)) continue;
+      if (raizes(f.slice(0, f.length - suf.length)).includes(raiz)) return { tempo, pessoa: lista.length === 6 ? (lista[0] === lista[2] && i === 2 ? '1ª ou 3ª do singular' : PESSOAS[i]) : null, i };
+    }
+  }
+  if (/(ada|ados|adas|ida|idos|idas)$/.test(f)) return { tempo: 'particípio', pessoa: null };
+  return null;
+}
+
+/** Conjuga um verbo regular num tempo e pessoa (índice 0–5). Irregular conhecido: devolve null. */
+export function conjugar(lema, tempo, i = 2) {
+  const m = String(lema).match(/^(.*)(ar|er|ir)$/);
+  if (IRREGULARES[lema]) {
+    const lista = IRREGULARES[lema].split(' ');
+    const POS = posDe(lista);
+    if (!POS) return null;
+    const k = POS.findIndex(([t, p]) => t === tempo && (p === null || p === i));
+    return k >= 0 ? lista[k] : null;
+  }
+  if (!m) return null;
+  const [, raiz, conj] = m;
+  const lista = (TEMPOS[conj][tempo] || '').split(' ');
+  if (!lista[0]) return null;
+  const suf = lista.length === 6 ? lista[i] : lista[0];
+  let r = raiz;
+  if (conj === 'ar' && /^[eé]/.test(suf)) r = r.replace(/c$/, 'qu').replace(/g$/, 'gu').replace(/ç$/, 'c');
+  if (conj !== 'ar' && /^[oa]/.test(suf)) r = r.replace(/c$/, 'ç').replace(/g$/, 'j');
+  return r + suf;
+}
+
+/** Plural simples de um nome (para trocar "espadas" por "lâminas"). */
+export function pluralizar(w) {
+  if (/ão$/.test(w)) return w.replace(/ão$/, 'ões');
+  if (/[rzs]$/.test(w) && !/[ê]s$/.test(w)) return /s$/.test(w) ? w : w + 'es';
+  if (/al$/.test(w)) return w.replace(/al$/, 'ais');
+  if (/el$/.test(w)) return w.replace(/el$/, 'éis');
+  if (/ol$/.test(w)) return w.replace(/ol$/, 'óis');
+  if (/il$/.test(w)) return w.replace(/il$/, 'is');
+  if (/m$/.test(w)) return w.replace(/m$/, 'ns');
+  return w + 's';
+}
+
+/** Gera as formas de uma palavra pelas regras de afixo (todas as conjugações, plurais, graus...). */
+export function gerarFormas(lema, limite = 400) {
+  if (!LEX || !SFX) return [];
+  const e = LEX.get(lema);
+  if (!e || !e.f) return [lema];
+  const out = new Set([lema]);
+  for (const rs of SFX.values()) {
+    for (const r of rs) {
+      if (!e.f.includes(r.flag)) continue;
+      if (r.strip && !lema.endsWith(r.strip)) continue;
+      if (r.cond && !r.cond.test(lema)) continue;
+      out.add(lema.slice(0, lema.length - r.strip.length) + r.add);
+      if (out.size >= limite) return [...out];
+    }
+  }
+  return [...out];
+}
+
+const ORDEM_CLASSE = { V: 1, N: 2, J: 2, A: 3, R: 4, P: 5 };
+function escolher(w, as) {
+  // prefere: forma de dicionário, depois flexão sem derivação, depois a de sentido conhecido
+  const pluralDe = (a) => a.flag && 'ABCDEG'.includes(a.flag) && w.endsWith('s') && !a.lema.endsWith('s');
+  const temPlural = as.some(pluralDe);
+  const peso = (a) => {
+    let p = (a.flag === null ? 0 : 10) + (a.prefixo ? 5 : 0) + (a.flag && FLAG[a.flag] && FLAG[a.flag][0] === 'derivação' ? 4 : 0) + (a.e.s ? 0 : 1) + (a.e.c === 'P' ? 3 : 0);
+    if (a.flag === null && temPlural && w.endsWith('s')) p += 12; // "espadas": o singular "espada" explica melhor
+    if (a.flag && CONJ.has(a.flag)) { const tp = tempoEPessoa(w, a.lema); if (!tp || /2ª/.test(tp.pessoa || '')) p += 8; else if (/subjuntivo/.test(tp.tempo)) p += 3; }
+    return p;
+  };
+  return [...as].sort((a, b) => peso(a) - peso(b) || ORDEM_CLASSE[a.e.c] - ORDEM_CLASSE[b.e.c])[0];
+}
+
+function descrever(w, a, todas) {
+  const info = a.flag ? FLAG[a.flag] : null;
+  const ehConj = a.flag && CONJ.has(a.flag);
+  let classe = CLASSES[a.e.c];
+  if (info && info[2]) classe = info[2];
+  if (ehConj || (a.flag && FLAG[a.flag] && FLAG[a.flag][1] === 'verbo com pronome')) classe = 'verbo';
+  const flexao = a.flag === null ? (a.e.c === 'V' ? 'infinitivo' : 'lema') : ehConj || FLAG[a.flag]?.[1] === 'verbo com pronome' ? 'conjugado' : info ? info[1] : 'flexionado';
+  const tp = classe === 'verbo' ? tempoEPessoa(w, a.lema) : null;
+  const traços = {};
+  if (tp) { traços.tempo = tp.tempo; if (tp.pessoa) traços.pessoa = tp.pessoa; }
+  if (classe !== 'verbo') {
+    if (/s$/.test(w) && !/s$/.test(a.lema)) traços.numero = 'plural';
+    if (/(a|as|ã|ãs|ora|oras|esa|esas)$/.test(w) && !/(a|ã)$/.test(a.lema)) traços.genero = 'feminino';
+    if (info && info[0] === 'grau') traços.grau = info[1];
+  }
+  if (a.prefixo) traços.prefixo = a.prefixo.replace(/-$/, '');
+  // adjetivo registrado no feminino ("cansada"): a forma de dicionário é a masculina
+  let lemaFinal = a.lema;
+  if (/adjetivo/.test(classe) && /a$/.test(a.lema)) {
+    const masc = a.lema.replace(/a$/, 'o');
+    const em = LEX.get(masc);
+    if (em && (em.c === 'A' || em.c === 'J')) { lemaFinal = masc; traços.genero = 'feminino'; }
+  }
+  const outras = todas.filter((x) => x !== a && (x.lema !== a.lema || x.e.c !== a.e.c)).map((x) => `${x.lema} (${CLASSES[x.e.c]})`);
+  const eFinal = lemaFinal !== a.lema ? LEX.get(lemaFinal) : a.e;
+  const r = res(lemaFinal, { ...eFinal, s: eFinal.s || a.e.s }, flexao, { ...(Object.keys(traços).length ? { traços } : {}), ...(outras.length ? { outras: [...new Set(outras)].slice(0, 4) } : {}) });
+  r.classe = classe;
+  if (classe === 'verbo') r.codigo = 'V';
+  if (classe === 'advérbio') r.codigo = 'R';
+  if (a.e.c === 'V' && classe !== 'verbo') r.codigo = classe === 'adjetivo' ? 'A' : classe === 'substantivo' ? 'N' : 'J';
+  const comoVerbo = todas.find((x) => x.e.c === 'V' && x !== a);
+  if (comoVerbo && classe !== 'verbo') r.tambemVerbo = comoVerbo.lema;
+  return r;
+}
+
+/**
+ * Analisa uma palavra (com ou sem flexão). Usa as regras de afixo quando carregadas
+ * (reconhece mais de 10 milhões de formas) e, sem elas, regras aproximadas.
+ * @returns {{lema, classe, codigo, sentido, rotulo, inferido, mundo, flexao, traços?, outras?, tambemVerbo?}|null}
+ */
+export function analisarPalavra(palavra) {
+  if (!LEX || !palavra) return null;
+  const chave = String(palavra);
+  if (CACHE.has(chave)) return CACHE.get(chave);
+  let r = null;
+  if (SFX) {
+    if (/^[A-ZÀ-Ý]/.test(chave) && LEX.get(chave)?.c === 'P') r = res(chave, LEX.get(chave), 'nome');
+    else {
+      const w = chave.toLowerCase();
+      let as = analisesDaForma(w);
+      // pronome colado que o dicionário não prevê: "esgueirou-se"
+      if (!as.length && w.includes('-')) as = analisesDaForma(w.replace(/-(se|me|te|lhe|lhes|nos|vos|o|a|os|as|lo|la|los|las|no|na)$/, ''));
+      if (as.length) {
+        const a = escolher(w, as);
+        r = descrever(w, a, as);
+        // particípio/flexão de verbo cujo sentido está no infinitivo
+        if (!r.sentido && a.e.c === 'V') r.sentido = a.e.s || null;
+      }
+    }
+  }
+  if (!r) r = analisarHeuristico(chave);
+  if (CACHE.size > 50000) CACHE.clear();
+  CACHE.set(chave, r);
+  return r;
+}
+
+/* ====================== relações de sentido (OpenWordNet-PT) ====================== */
+
+let REL = null;
+let VOC = null;
+let RSTATS = null;
+const NOMES_REL = { S: 'sinônimos', A: 'antônimos', G: 'mais gerais', E: 'mais específicos', P: 'partes', T: 'faz parte de', M: 'grupo de que faz parte', N: 'membros', C: 'causa ou implica', V: 'parecidos', X: 'sentidos' };
+export { NOMES_REL };
+
+/** Lê lexico/relacoes.txt. */
+export function carregarRelacoes(texto) {
+  const L = String(texto).split('\n');
+  let i = 0;
+  while (i < L.length && !L[i].startsWith('#palavras ')) i++;
+  const n = parseInt(L[i].split(' ')[1], 10);
+  VOC = L.slice(i + 1, i + 1 + n);
+  i += 1 + n;
+  REL = new Map();
+  let total = 0;
+  for (let k = i + 1; k < L.length; k++) {
+    const l = L[k];
+    if (!l) continue;
+    const c = l.split('\t');
+    REL.set(VOC[parseInt(c[0], 36)], c.slice(1));
+    total += c.length - 1;
+  }
+  RSTATS = { palavras: REL.size, vocabulario: VOC.length };
+  return RSTATS;
+}
+export const relacoesCarregadas = () => !!REL;
+export const estatisticasRelacoes = () => RSTATS;
+
+/** Relações de uma palavra (aceita forma flexionada). */
+export function relacoesDe(palavra) {
+  if (!REL) return null;
+  let w = String(palavra).toLowerCase();
+  if (!REL.has(w)) { const a = analisarPalavra(palavra); if (a && REL.has(a.lema)) w = a.lema; else return null; }
+  const out = { lema: w };
+  for (const campo of REL.get(w)) {
+    const k = campo[0];
+    const v = campo.slice(2);
+    out[k] = k === 'X' ? v.split(',') : v.split(',').map((x) => VOC[parseInt(x, 36)]);
+  }
+  return out;
+}
+
+/**
+ * Troca uma palavra por outra mantendo a flexão: "andou" + "cambalear" → "cambaleou";
+ * "espadas" + "lâmina" → "lâminas". Devolve null se não souber flexionar.
+ */
+export function flexionarComo(formaOriginal, novoLema) {
+  const a = analisarPalavra(formaOriginal);
+  if (!a) return novoLema;
+  if (a.classe === 'verbo') {
+    if (!a.traços || !a.traços.tempo) return a.flexao === 'infinitivo' ? novoLema : null;
+    if (a.traços.tempo === 'infinitivo') return novoLema;
+    const tp = tempoEPessoa(formaOriginal, a.lema);
+    if (!tp) return null;
+    return conjugar(novoLema, tp.tempo, tp.i ?? 2);
+  }
+  let w = novoLema;
+  if (a.traços && a.traços.genero === 'feminino' && /o$/.test(w)) w = w.replace(/o$/, 'a');
+  if (a.traços && a.traços.numero === 'plural') w = pluralizar(w);
+  return w;
 }

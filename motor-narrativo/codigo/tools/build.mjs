@@ -22,6 +22,8 @@ const meta = `// ==UserScript==
 // @grant        GM_xmlhttpRequest
 // @grant        GM_getResourceText
 // @resource     lexico https://4lexandre33.github.io/motor-narrativo/lexico.txt
+// @resource     afixos https://4lexandre33.github.io/motor-narrativo/afixos.txt
+// @resource     relacoes https://4lexandre33.github.io/motor-narrativo/relacoes.txt
 // @connect      api.anthropic.com
 // @run-at       document-idle
 // @noframes

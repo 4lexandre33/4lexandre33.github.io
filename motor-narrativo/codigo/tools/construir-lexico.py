@@ -112,6 +112,48 @@ def mundo_de(w):
     ln = lexname.get(ordem[0], '')
     return PADRAO.get(ln, '')
 
+# ---------- formas flexionadas: quantas o dicionário gera com as regras de afixo ----------
+def contar_formas():
+    regras = {}
+    for line in open(f'{dic_dir}/index.aff', encoding='utf8'):
+        p = line.split()
+        if len(p) == 4 and p[0] in ('SFX', 'PFX') and p[2] in ('Y', 'N'):
+            regras[p[1]] = {'tipo': p[0], 'cross': p[2] == 'Y', 'r': []}
+        elif len(p) >= 5 and p[0] in ('SFX', 'PFX') and p[1] in regras:
+            regras[p[1]]['r'].append(('' if p[2] == '0' else p[2], '' if p[3] == '0' else p[3], re.compile(('^' if p[0] == 'PFX' else '') + p[4] + ('$' if p[0] == 'SFX' else ''))))
+    def aplica(w, f):
+        g = regras[f]; out = []
+        for st, ad, cond in g['r']:
+            if not cond.search(w): continue
+            if g['tipo'] == 'SFX':
+                if st and not w.endswith(st): continue
+                out.append(w[:len(w) - len(st)] + ad)
+            else:
+                if st and not w.startswith(st): continue
+                out.append(ad + w[len(st):])
+        return out
+    formas = set()
+    with open(f'{dic_dir}/index.dic', encoding='utf8') as f:
+        next(f)
+        for line in f:
+            w, _, fl = line.strip().partition('/')
+            if not w or 'ý' in fl: continue
+            formas.add(w)
+            fs = []
+            for x in fl:
+                if x in regras and regras[x]['tipo'] == 'SFX':
+                    for y in aplica(w, x): formas.add(y); fs.append((y, regras[x]['cross']))
+            for x in fl:
+                if x in regras and regras[x]['tipo'] == 'PFX':
+                    for y in aplica(w, x): formas.add(y)
+                    if regras[x]['cross']:
+                        for (y, cr) in fs:
+                            if cr:
+                                for z in aplica(y, x): formas.add(z)
+    return len(formas)
+total_formas = contar_formas()
+print('formas distintas geradas', total_formas)
+
 # ---------- VERO ----------
 VERBO_FLAGS = set('acdefghituw')
 ent = {}
@@ -195,7 +237,8 @@ def b36(n):
 
 total = 0
 with open(saida, 'w', encoding='utf8') as out:
-    out.write('#lexico-motor-narrativo 1\n')
+    out.write('#lexico-motor-narrativo 2\n')
+    out.write(f'#formas {total_formas}\n')
     out.write('#fontes VERO (LGPLv3/MPL) + OpenWordNet-PT (CC BY-SA 4.0)\n')
     out.write('#sentidos ' + ' '.join(LN) + '\n')
     out.write('#mundo ' + ' '.join(MU) + '\n')
@@ -208,9 +251,10 @@ with open(saida, 'w', encoding='utf8') as out:
             while k < min(len(prev), len(w), 35) and prev[k] == w[k]: k += 1
             ln = saida_por[c][w]
             mu = mundo_por.get(w, '') if c in 'NJP' else ''
-            campo = ('\t' + (format(codigo[ln], 'x') if ln else '')) if (ln or mu) else ''
-            if mu: campo += '\t' + format(MU.index(mu), 'x')
-            out.write(b36(k) + w[k:] + campo + '\n')
+            fl = ''.join(ch for ch in ent.get(w, '') if ch != 'ý')
+            campos = [fl, format(codigo[ln], 'x') if ln else '', format(MU.index(mu), 'x') if mu else '']
+            while campos and not campos[-1]: campos.pop()
+            out.write(b36(k) + w[k:] + ''.join('\t' + x for x in campos) + '\n')
             prev = w
             total += 1
 print('verbetes', total, {c: len(saida_por[c]) for c in 'VNAJRP'})

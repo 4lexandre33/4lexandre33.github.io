@@ -1,3 +1,5 @@
 node_modules/
 .DS_Store
 site/lexico.txt
+site/afixos.txt
+site/relacoes.txt

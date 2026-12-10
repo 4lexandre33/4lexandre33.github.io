@@ -8,5 +8,5 @@ const modelo = readFileSync(join(raiz, 'site/index.template.html'), 'utf8');
 const motor = readFileSync(join(raiz, 'dist/motor-narrativo.iife.js'), 'utf8').replaceAll('</script', '<\\/script');
 writeFileSync(join(raiz, 'site/index.html'), modelo.replace('/*MOTOR*/', () => motor));
 const lex = join(raiz, 'lexico/lexico.txt');
-if (existsSync(lex)) copyFileSync(lex, join(raiz, 'site/lexico.txt'));
+for (const n of ['lexico.txt', 'afixos.txt', 'relacoes.txt']) if (existsSync(join(raiz, 'lexico', n))) copyFileSync(join(raiz, 'lexico', n), join(raiz, 'site', n));
 console.log('site/index.html pronto' + (existsSync(lex) ? ' (com site/lexico.txt)' : ''));
