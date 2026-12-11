@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      1.7.0
+// @version      1.8.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -19,6 +19,74 @@
 // ==/UserScript==
 
 (() => {
+  // engine/src/qualidade.js
+  var VAZIAS = new Set("a o as os um uma uns umas de da do das dos em na no nas nos por pela pelo pelas pelos para pra com sem sob sobre entre até e ou mas que se como quando onde porque pois já não nem mais menos muito pouco tão também só ainda então lá ali aqui aí ele ela eles elas eu tu você vocês nós me te lhe lhes nos vos seu sua seus suas meu minha meus minhas teu tua dele dela deles delas isso isto aquilo esse essa este esta aquele aquela era foi ser estar estava está tinha ter há havia é são ao aos à às num numa".split(" "));
+  function frasesDe(texto) {
+    return String(texto).replace(/\r/g, "").split(/(?<=[.!?…])\s+(?![—–]\s*\p{Ll})|\n+/u).map((f) => f.replace(/^[\s—–-]+/, "").trim()).filter((f) => /\p{L}/u.test(f));
+  }
+
+  // engine/src/intencoes.js
+  var VAZIAS2 = new Set("a o as os um uma de da do das dos em na no nas nos por pela pelo para com sem e ou mas que se como quando já não mais muito tão ele ela eles elas seu sua dele dela isso isto era foi ser estava tinha havia ao à às aos me te lhe nos".split(" "));
+  var INTENCAO = /(?<![\p{L}])(quer(?:ia|o|em)?|precis(?:a|ava|o|am)|decidiu|decidi|resolveu|prometeu|prometo|jurou|juro|planejava|pretendia|tentou|tentaria|tentava|queria muito)\s+(?:que\s+)?((?:se\s+)?\p{L}+(?:ar|er|ir|ôr|or))(?![\p{L}])([^.;!?]{0,70})/gu;
+  var DESFECHOS = [
+    [/(?<![\p{L}])(conseguiu|enfim|finalmente|cumpriu|estava feito|tinha conseguido|realizou)(?![\p{L}])/u, "concluído"],
+    [/(?<![\p{L}])(não conseguiu|falhou|fracassou|não deu|perdeu a chance|venceu sem ser cumprida)(?![\p{L}])/u, "frustrado"],
+    [/(?<![\p{L}])(desistiu|abriu mão|largou de vez)(?![\p{L}])/u, "abandonado"],
+    [/(?<![\p{L}])(adiou|deixou para depois|teria de esperar|ficou para outra|por enquanto)(?![\p{L}])/u, "suspenso"],
+    [/(?<![\p{L}])(mudou de ideia|mudou de forma|já não bastava|deixou de ser o ponto)(?![\p{L}])/u, "alterado"],
+    [/(?<![\p{L}])(já não havia como|tornou-se impossível|ficou impossível)(?![\p{L}])/u, "impossível"],
+    [/(?<![\p{L}])(fez o que .{1,30} queria|chegou antes)(?![\p{L}])/u, "cumprido por outro"]
+  ];
+  var raiz = (w) => w.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").slice(0, 5);
+  var chaves = (t) => [...new Set((t.toLowerCase().match(/\p{L}+/gu) || []).filter((w) => w.length > 3 && !VAZIAS2.has(w)).map(raiz))];
+  function analisarIntencoes(texto, nomes = []) {
+    const fs = frasesDe(texto);
+    const nomesRe = nomes.length ? new RegExp(`(?<![\\p{L}])(${nomes.map((n2) => n2.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![\\p{L}])`, "u") : /(?<=\s|^)(\p{Lu}\p{Ll}{2,})(?![\p{L}])/u;
+    const abertos = [], todos = [];
+    let ultimoDono = null;
+    fs.forEach((f, i) => {
+      const dn = f.match(nomesRe);
+      if (dn) ultimoDono = dn[1];
+      for (const [re, estado] of DESFECHOS) {
+        if (!re.test(f)) continue;
+        const k = chaves(f);
+        let alvo = null;
+        for (let j = abertos.length - 1; j >= 0 && !alvo; j--) {
+          const a = abertos[j];
+          if (i - a.frase > 400) break;
+          if (a.chaves.some((x) => k.includes(x))) alvo = a;
+        }
+        if (!alvo) for (let j = abertos.length - 1; j >= 0 && !alvo; j--) {
+          const a = abertos[j];
+          if (a.dono && dn && a.dono === dn[1] && i - a.frase < 40) alvo = a;
+        }
+        if (alvo) {
+          alvo.estado = estado;
+          alvo.desfecho = { frase: i, texto: f };
+          if (!["suspenso"].includes(estado)) abertos.splice(abertos.indexOf(alvo), 1);
+        }
+        break;
+      }
+      INTENCAO.lastIndex = 0;
+      let m;
+      while (m = INTENCAO.exec(f)) {
+        const dono = (f.slice(0, m.index).match(nomesRe) || [])[1] || ultimoDono;
+        const objeto = (m[2] + m[3]).split(/\s[—–]\s/)[0].replace(/[,;:]\s*$/, "").trim();
+        const it = { frase: i, dono, marca: m[1], objeto, chaves: chaves(objeto), estado: "aberto", texto: f };
+        if (!it.chaves.length) continue;
+        todos.push(it);
+        abertos.push(it);
+      }
+      const kk = chaves(f);
+      for (const a of abertos) if (a.frase < i && a.chaves.some((x) => kk.includes(x))) a.ultimaMencao = i;
+    });
+    const n = fs.length;
+    for (const a of todos) if (a.estado === "aberto" && n - (a.ultimaMencao ?? a.frase) > 60) a.estado = "sem desfecho explícito";
+    const por = {};
+    for (const a of todos) por[a.estado] = (por[a.estado] || 0) + 1;
+    return { total: todos.length, porEstado: por, resolvidos: todos.filter((a) => !["aberto", "sem desfecho explícito"].includes(a.estado)).length, lista: todos.map(({ chaves: _, ...a }) => a) };
+  }
+
   // engine/src/schema.js
   var FUNCOES = Object.freeze([
     "representar",
@@ -30,7 +98,7 @@
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "1.7.0";
+  var VERSAO = "1.8.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -908,14 +976,14 @@
       if (!m) out = [l];
       else if (m[2] === "or") out = IRREGULARES["pôr"].split(" ").map((f) => m[1].slice(0, -1) + f.replace("pôr", "por"));
       else {
-        const [, raiz, t] = m;
-        out = SUFIXOS[t].map((s) => raiz + s);
+        const [, raiz2, t] = m;
+        out = SUFIXOS[t].map((s) => raiz2 + s);
         if (t === "ar") {
-          if (raiz.endsWith("c")) out.push(raiz.slice(0, -1) + "quei");
-          if (raiz.endsWith("g")) out.push(raiz + "uei");
-          if (raiz.endsWith("ç")) out.push(raiz.slice(0, -1) + "cei");
+          if (raiz2.endsWith("c")) out.push(raiz2.slice(0, -1) + "quei");
+          if (raiz2.endsWith("g")) out.push(raiz2 + "uei");
+          if (raiz2.endsWith("ç")) out.push(raiz2.slice(0, -1) + "cei");
         }
-        if ((t === "er" || t === "ir") && /[gc]$/.test(raiz)) out.push(raiz.slice(0, -1) + (raiz.endsWith("g") ? "jo" : "ço"));
+        if ((t === "er" || t === "ir") && /[gc]$/.test(raiz2)) out.push(raiz2.slice(0, -1) + (raiz2.endsWith("g") ? "jo" : "ço"));
       }
     }
     const set2 = new Set(out.filter(Boolean));
@@ -1353,7 +1421,7 @@
     }
     const m = String(lema).match(/^(.*)(ar|er|ir)$/);
     if (!m) return null;
-    const [, raiz, conj] = m;
+    const [, raiz2, conj] = m;
     const raizes = (st) => [st, st.replace(/qu$/, "c"), st.replace(/gu$/, "g"), st.replace(/c$/, "ç"), st.replace(/ç$/, "c"), st.replace(/j$/, "g")];
     for (const [tempo, s] of Object.entries(TEMPOS[conj])) {
       const lista5 = s.split(" ");
@@ -1361,7 +1429,7 @@
       for (const i of ordem) {
         const suf = lista5[i];
         if (!f.endsWith(suf)) continue;
-        if (raizes(f.slice(0, f.length - suf.length)).includes(raiz)) return { tempo, pessoa: lista5.length === 6 ? lista5[0] === lista5[2] && i === 2 ? "1ª ou 3ª do singular" : PESSOAS[i] : null, i };
+        if (raizes(f.slice(0, f.length - suf.length)).includes(raiz2)) return { tempo, pessoa: lista5.length === 6 ? lista5[0] === lista5[2] && i === 2 ? "1ª ou 3ª do singular" : PESSOAS[i] : null, i };
       }
     }
     if (/(ada|ados|adas|ida|idos|idas)$/.test(f)) return { tempo: "particípio", pessoa: null };
@@ -1377,11 +1445,11 @@
       return k >= 0 ? lista6[k] : null;
     }
     if (!m) return null;
-    const [, raiz, conj] = m;
+    const [, raiz2, conj] = m;
     const lista5 = (TEMPOS[conj][tempo] || "").split(" ");
     if (!lista5[0]) return null;
     const suf = lista5.length === 6 ? lista5[i] : lista5[0];
-    let r = raiz;
+    let r = raiz2;
     if (conj === "ar" && /^[eé]/.test(suf)) r = r.replace(/c$/, "qu").replace(/g$/, "gu").replace(/ç$/, "c");
     if (conj !== "ar" && /^[oa]/.test(suf)) r = r.replace(/c$/, "ç").replace(/g$/, "j");
     return r + suf;
@@ -1468,8 +1536,8 @@
     let m = w.match(RE_MESO);
     if (m) {
       const [, st2, clus2, fim] = m;
-      const raiz = /^l[oa]s?$/.test(clus2) ? tira(st2) + "r" : st2;
-      const r = verboDe(raiz + fim);
+      const raiz2 = /^l[oa]s?$/.test(clus2) ? tira(st2) + "r" : st2;
+      const r = verboDe(raiz2 + fim);
       if (r) return { ...r, flexao: "conjugado com pronome", traços: { ...r.traços || {}, pronome: clus2, funcaoPronome: FUNCAO_PRON(clus2), colocacao: "mesóclise" } };
     }
     m = w.match(RE_ENCL);
@@ -3614,7 +3682,7 @@
   var PARTE = new Set(lista4("porta portão janela parede teto chão piso muro degrau escada corredor telhado grade cerca portas janelas paredes"));
   var NEGA = /* @__PURE__ */ new Set(["não", "nunca", "jamais", "nem", "tampouco"]);
   var TENTATIVA = new Set([...formas("tentar"), ...formas("tentar").values()].map((x) => x));
-  var INTENCAO = /* @__PURE__ */ new Set([...formas("querer"), ...formas("planejar"), ...formas("pretender"), ...formas("desejar"), ...formas("precisar"), ...formas("dever"), "ia", "iam", "iria", "iriam", "vou", "vai", "vamos", "vão"]);
+  var INTENCAO2 = /* @__PURE__ */ new Set([...formas("querer"), ...formas("planejar"), ...formas("pretender"), ...formas("desejar"), ...formas("precisar"), ...formas("dever"), "ia", "iam", "iria", "iriam", "vou", "vai", "vamos", "vão"]);
   var POSSIVEL = /* @__PURE__ */ new Set([...formas("poder")]);
   var HABITO_VERBO = /* @__PURE__ */ new Set([...formas("costumar")]);
   var COMECO = /* @__PURE__ */ new Set([...formas("começar"), ...formas("passar"), ...formas("voltar")]);
@@ -3725,7 +3793,7 @@
         if (ninguem || janela.some((x) => NEGA.has(x))) modo = "negado";
         else if (janela.some((x) => TENTATIVA.has(x))) modo = "tentado";
         else if (RE_IMINENTE.test(texto.slice(0, ini))) modo = "iminente";
-        else if (janela.some((x) => INTENCAO.has(x)) || RE_PARA.test(texto.slice(Math.max(0, ini - 12), ini))) modo = "planejado";
+        else if (janela.some((x) => INTENCAO2.has(x)) || RE_PARA.test(texto.slice(Math.max(0, ini - 12), ini))) modo = "planejado";
         else if (janela.some((x) => POSSIVEL.has(x)) || tempo === "futuro_pret" || /(asse|esse|isse|assem|essem|issem)$/.test(b) || RE_SE.test(texto.slice(0, ini).split(/[.;]/).pop())) modo = "possível";
         if (forma === "infinitivo" && modo === "aconteceu") {
           if (!janela.some((x) => COMECO.has(x))) modo = "planejado";
@@ -6105,8 +6173,8 @@ N11.extincao 0.5: sumir desaparecer
       if (f.tipo === "narracao") {
         const pm = f.texto.match(/\b(foi|foram)\s+(\p{L}+?)(ad[oa]s?|id[oa]s?)\b/u);
         if (pm && !info.eventos.some((e) => f.texto.indexOf(e.verbo) >= pm.index)) {
-          const raiz = pm[2];
-          const lema = pm[3].startsWith("a") ? raiz + "ar" : LEMAS.has(raiz + "ir") || /(ir|uir)$/.test(raiz + "ir") && !LEMAS.has(raiz + "er") ? raiz + "ir" : raiz + "er";
+          const raiz2 = pm[2];
+          const lema = pm[3].startsWith("a") ? raiz2 + "ar" : LEMAS.has(raiz2 + "ir") || /(ir|uir)$/.test(raiz2 + "ir") && !LEMAS.has(raiz2 + "er") ? raiz2 + "ir" : raiz2 + "er";
           const quem = sujeitoTexto(f.texto) || info.menc[0]?.nome || null;
           const por = f.texto.slice(pm.index).match(/\bpel[oa]s?\s+([\p{L}'-]+)/u);
           const sit = {
@@ -7670,10 +7738,7 @@ pousar|pardal libélula corvo vespa
   });
 
   // engine/src/obra.js
-  var VAZIAS2 = new Set("a o as os um uma uns umas de da do das dos em na no nas nos por pela pelo para com sem e ou mas que se como quando onde porque já não nem mais muito tão também só ainda então ele ela eles elas seu sua dele dela isso isto aquilo esse essa este esta aquele aquela era foi ser estava tinha havia é são ao aos à às num numa".split(" "));
-
-  // engine/src/qualidade.js
-  var VAZIAS = new Set("a o as os um uma uns umas de da do das dos em na no nas nos por pela pelo pelas pelos para pra com sem sob sobre entre até e ou mas que se como quando onde porque pois já não nem mais menos muito pouco tão também só ainda então lá ali aqui aí ele ela eles elas eu tu você vocês nós me te lhe lhes nos vos seu sua seus suas meu minha meus minhas teu tua dele dela deles delas isso isto aquilo esse essa este esta aquele aquela era foi ser estar estava está tinha ter há havia é são ao aos à às num numa".split(" "));
+  var VAZIAS22 = new Set("a o as os um uma uns umas de da do das dos em na no nas nos por pela pelo para com sem e ou mas que se como quando onde porque já não nem mais muito tão também só ainda então ele ela eles elas seu sua dele dela isso isto aquilo esse essa este esta aquele aquela era foi ser estava tinha havia é são ao aos à às num numa".split(" "));
 
   // engine/src/index.js
   function registroPadrao() {
@@ -7850,6 +7915,7 @@ pousar|pardal libélula corvo vespa
     if (opcoes.camadas !== false) resultado.camadas = calcularCamadas(resultado);
     if (resultado.camadas && opcoes.estrutura !== false) resultado.estrutura = detectarEstrutura(resultado);
     if (resultado.eventos) resultado.correferencia = resolverCorreferencia(resultado, opcoes.personagens || []);
+    if (opcoes.objetivos !== false) resultado.objetivos = analisarIntencoes(texto, [.../* @__PURE__ */ new Set([...(resultado.elenco || []).filter((e) => e.tipo === "personagem").map((e) => e.nome), ...(opcoes.personagens || []).map((p) => String(p).split("|")[0])])]);
     if (resultado.camadas && resultado.eventos && opcoes.continuidade !== false) resultado.continuidade = construirMundo(resultado, opcoes.mundoAnterior || null);
     if (opcoes.sugestoes !== false) resultado.sugestoes = sugerir(resultado);
     return resultado;
@@ -8318,7 +8384,7 @@ pousar|pardal libélula corvo vespa
   var BLOCOS = /* @__PURE__ */ new Set(["P", "DIV", "BR", "H1", "H2", "H3", "H4", "H5", "H6", "LI", "UL", "OL", "BLOCKQUOTE", "HR", "SECTION", "ARTICLE", "PRE", "TABLE", "TR", "CENTER"]);
   var PULAR = /* @__PURE__ */ new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEXTAREA", "BUTTON", "SELECT", "SVG"]);
   var ITALICOS = /* @__PURE__ */ new Set(["EM", "I", "CITE"]);
-  function textoDoElemento(raiz, ignorar = "") {
+  function textoDoElemento(raiz2, ignorar = "") {
     const pedacos = [];
     const italicos = [];
     let texto = "";
@@ -8345,7 +8411,7 @@ pousar|pardal libélula corvo vespa
       if (ITALICOS.has(no.tagName) && texto.length > ini) italicos.push([ini, texto.length]);
       if (bloco) quebra();
     };
-    visitar(raiz);
+    visitar(raiz2);
     return { texto, pedacos, italicos };
   }
   function envolverFrases(mapa, frases, doc = mapa.pedacos[0]?.no.ownerDocument) {
@@ -8379,9 +8445,9 @@ pousar|pardal libélula corvo vespa
     }
     return porIndice;
   }
-  function desembrulhar(raiz) {
+  function desembrulhar(raiz2) {
     const pais = /* @__PURE__ */ new Set();
-    for (const span of raiz.querySelectorAll("span.mn-frase")) {
+    for (const span of raiz2.querySelectorAll("span.mn-frase")) {
       pais.add(span.parentNode);
       span.replaceWith(span.ownerDocument.createTextNode(span.textContent));
     }
@@ -8619,10 +8685,10 @@ canvas{display:block;cursor:crosshair}
     (doc.head || doc.documentElement).appendChild(estiloPagina);
     const host = h("div", { class: "mn-ui", id: "mn-host" });
     doc.documentElement.appendChild(host);
-    const raiz = host.attachShadow({ mode: "open" });
-    raiz.append(h("style", {}, CSS_PAINEL + "\n" + cssDosGrifos()));
+    const raiz2 = host.attachShadow({ mode: "open" });
+    raiz2.append(h("style", {}, CSS_PAINEL + "\n" + cssDosGrifos()));
     const app = h("div", { class: "raiz" });
-    raiz.append(app);
+    raiz2.append(app);
     const lancador = h("button", { class: "lancador", type: "button", onclick: () => alternarPainel(true) }, "◐ Analisar narração");
     const dica = h("div", { class: "dica", hidden: true });
     const corpo = h("div", { class: "corpo" });
@@ -8716,7 +8782,7 @@ canvas{display:block;cursor:crosshair}
     function definirModo(m) {
       estado.modoGrifo = m;
       seletorModo.value = m;
-      const alvos = [doc.documentElement, raiz.querySelector(".previa")].filter(Boolean);
+      const alvos = [doc.documentElement, raiz2.querySelector(".previa")].filter(Boolean);
       for (const el of alvos) {
         el.classList.remove(...[...el.classList].filter((c) => c.startsWith("mn-modo-")));
         if (estado.resultado) el.classList.add(`mn-modo-${m}`);
@@ -8795,9 +8861,9 @@ canvas{display:block;cursor:crosshair}
     }
     function selecionar(i, rolar = false) {
       for (const s of doc.querySelectorAll(".mn-frase.mn-sel")) s.classList.remove("mn-sel");
-      for (const s of raiz.querySelectorAll(".mn-frase.mn-sel")) s.classList.remove("mn-sel");
+      for (const s of raiz2.querySelectorAll(".mn-frase.mn-sel")) s.classList.remove("mn-sel");
       estado.selecionada = i;
-      const spans = estado.modo === "leitura" ? estado.spans.get(i) || [] : [...raiz.querySelectorAll(`.previa .mn-frase[data-i="${i}"]`)];
+      const spans = estado.modo === "leitura" ? estado.spans.get(i) || [] : [...raiz2.querySelectorAll(`.previa .mn-frase[data-i="${i}"]`)];
       spans.forEach((s) => s.classList.add("mn-sel"));
       if (rolar && spans[0]) spans[0].scrollIntoView({ block: "center", behavior: "smooth" });
       desenharDetalhe();
@@ -8841,8 +8907,8 @@ canvas{display:block;cursor:crosshair}
     };
     doc.addEventListener("mouseover", aoPassar);
     doc.addEventListener("click", aoClicar);
-    raiz.addEventListener("mouseover", aoPassar);
-    raiz.addEventListener("click", aoClicar);
+    raiz2.addEventListener("mouseover", aoPassar);
+    raiz2.addEventListener("click", aoClicar);
     function alternarPainel(abrir) {
       painel.hidden = !abrir;
       lancador.hidden = abrir;
@@ -9206,7 +9272,7 @@ canvas{display:block;cursor:crosshair}
       modal.hidden = false;
     }
     win.addEventListener("resize", () => desenharPartitura());
-    const api = { executar, exportar, limpar, selecionar, definirModo, alternarPainel, estado, raiz };
+    const api = { executar, exportar, limpar, selecionar, definirModo, alternarPainel, estado, raiz: raiz2 };
     if (estado.config.autoAnalisar) {
       const alvos = encontrarAlvos(doc, win.location, estado.config);
       if (alvos.leitura.length) {

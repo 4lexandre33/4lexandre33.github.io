@@ -379,3 +379,68 @@ Cada medida vale 100 dentro da faixa humana e cai à medida que se afasta. Erros
 - analisa a obra inteira.
 
 Seções novas: "Qualidade do texto" (mede qualquer texto do editor) e "Base teórica".
+
+## v1.8 · Sentido: objetivos, estados, conflito, promessas
+
+**O problema medido na obra de 120 capítulos (v1.7).**
+- A mesma pista era achada de novo: 101 achados, só 8 pistas diferentes.
+- A decisão de "fundar algo seu" se repetia 44 vezes.
+- O assassino recuava para as sombras em 8 capítulos, sem desfecho.
+- O motor feria quem já estava ferido.
+- As relações só subiam.
+- Só 0,6% das falas citavam um fato da história.
+
+**Modelo de objetivos (`objetivos.js`).** Cada objetivo tem:
+- dono e escala (curto = cena, médio = arco, longo = obra);
+- tipo: objetivo, necessidade, promessa ou ameaça;
+- objeto escrito como condição sobre o mundo;
+- impossibilidade, pré-condição, prazo, prioridade, valor, pai, aliados e oponentes;
+- histórico de tentativas, cada uma com desfecho sim / não / sim, mas / não, e pior.
+
+Depois de cada evento, o motor reavalia todos os objetivos abertos:
+
+| Estado | Quando |
+|---|---|
+| concluído | a condição ficou verdadeira |
+| impossível | não pode mais ficar verdadeira |
+| suspenso → em andamento | falta uma pré-condição; volta quando ela aparece |
+| frustrado | prazo vencido |
+| abandonado | falhas × custo maiores que o valor (só nos curtos e em alguns médios) |
+| alterado | informação nova muda o objeto; nasce outro objetivo ligado a ele |
+| cumprido por outro | outro personagem realizou |
+
+**Enredo (`enredo.js`, piloto Jujutsu).**
+- **Quer** (longo): construir um lugar onde ninguém seja peça de ninguém.
+- **Precisa** (necessidade): aprender a confiar em alguém de novo; medida pela confiança nos aliados.
+- **Antagonistas com objetivos próprios:** Toji quer cumprir o contrato, Kiyoshi quer controlar o herdeiro, Geto quer recrutá-lo e, depois do rompimento, provar que estava certo.
+- **Objetivos médios em cadeia:** dominar Infinito → Azul → Vermelho; sobreviver ao assassino; descobrir o mandante → expor o mandante (objetivo alterado); conquistar aliados; ensinar Megumi; entender a fenda → atravessar → preparar os aliados; ondas de maldições com escalada.
+- **Cenas com propósito:** cada cena tem objetivo + obstáculo + desfecho, avaliação antes do núcleo e sequela depois (reação → dilema → decisão).
+- **Pistas em cadeia:** 5 pistas, nunca repetidas; a última revela o mandante.
+- **Promessas por personagem:** com prazo, cumpridas ou quebradas; quebrar uma promessa custa confiança.
+- **Relações:** sobem e descem por evento.
+- **Diretor:** escolhe o próximo arco pelo objetivo mais urgente, com penalidade para arcos repetidos.
+- **Ritmo:** escala com o tamanho da obra (40 capítulos = 1; 120 = 3).
+- **Escolha do autor:** destino de Toji (`decisoes.toji`: derrota, trégua ou conversão).
+- **Falas e pensamentos:** tratam dos fatos e objetivos vivos (contrato, última pista, Infinito, proposta de Geto, promessa). O mesmo assunto dura a troca inteira; antagonistas só falam do que é deles.
+
+**Leitor de intenções (`intencoes.js`, para qualquer texto).**
+- Liga marcas de intenção (querer, precisar, decidir, prometer, jurar, planejar, tentar…) a marcas de desfecho (conseguiu, falhou, desistiu, adiou, mudou de ideia, já não havia como…) pelo objeto e pelo dono.
+- Separa intenções abertas, resolvidas e "sem desfecho explícito".
+- O leitor não afirma que uma intenção foi esquecida: em *O Guarani*, quase todas as intenções se resolvem sem marca explícita.
+
+**Medidas de sentido (`medidasDeSentido`).**
+- M1: frases ligadas a um objetivo.
+- M2: objetivos fechados, abertos e esquecidos.
+- M3: núcleos com texto repetido.
+- M4: cenas com conflito e distribuição dos desfechos.
+- M5: ligações de causa.
+- M6: a necessidade interna ao longo da obra.
+- Promessas feitas, cumpridas e quebradas.
+
+`node tools/obra-sentido.mjs 120 gojo pasta/` gera a obra e o diagnóstico completo.
+
+**Site.**
+- Painel "Objetivos" na Obra longa: por personagem, quer / precisa / prometeu / ameaça, com estado, capítulos e linha do tempo.
+- Medidas de sentido na análise da obra.
+- "Destino de Toji" como escolha do autor.
+- "Objetivos no texto" na seção de qualidade, para qualquer texto do editor.

@@ -1,3 +1,4 @@
+import { analisarIntencoes } from './intencoes.js';
 /**
  * T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.
  *
@@ -242,6 +243,8 @@ export function analisar(texto, opcoes = {}) {
   if (opcoes.camadas !== false) resultado.camadas = calcularCamadas(resultado);
   if (resultado.camadas && opcoes.estrutura !== false) resultado.estrutura = detectarEstrutura(resultado);
   if (resultado.eventos) resultado.correferencia = resolverCorreferencia(resultado, opcoes.personagens || []);
+  // v1.8: intenções e desfechos (objetivos abertos, resolvidos, esquecidos)
+  if (opcoes.objetivos !== false) resultado.objetivos = analisarIntencoes(texto, [...new Set([...(resultado.elenco || []).filter((e) => e.tipo === 'personagem').map((e) => e.nome), ...(opcoes.personagens || []).map((p) => String(p).split('|')[0])])]);
   if (resultado.camadas && resultado.eventos && opcoes.continuidade !== false) resultado.continuidade = construirMundo(resultado, opcoes.mundoAnterior || null);
   if (opcoes.sugestoes !== false) resultado.sugestoes = sugerir(resultado);
   return resultado;
@@ -711,5 +714,8 @@ function cenas(frases) {
   return out;
 }
 export { avaliarQualidade, medirTexto, FAIXA_HUMANA, errosDeForma } from './qualidade.js';
-export { analisarObra, analisarCapitulo } from './analiseobra.js';
+export { analisarObra, analisarCapitulo, medidasDeSentido } from './analiseobra.js';
+export { analisarIntencoes } from './intencoes.js';
+export { Objetivos, ESTADOS, narrarTransicao } from './objetivos.js';
+export { criarEnredo } from './enredo.js';
 export { gerarObra } from './obra.js';

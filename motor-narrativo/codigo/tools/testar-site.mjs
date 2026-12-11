@@ -218,6 +218,7 @@ console.log('obra:', await p5.evaluate(() => document.getElementById('obOut').qu
 await p5.evaluate(() => { document.getElementById('obProx').click(); document.getElementById('obReler').click(); });
 await new Promise((r) => setTimeout(r, 3000));
 console.log('capítulo 2:', await p5.evaluate(() => document.getElementById('obMed').textContent.slice(0, 400)));
+console.log('objetivos:', await p5.evaluate(() => [...document.querySelectorAll('#obOut details')].find((d) => /Objetivos/.test(d.querySelector('summary')?.textContent || ''))?.textContent.replace(/\s+/g, ' ').slice(0, 300)));
 console.log('nota do capítulo:', await p5.evaluate(() => document.getElementById('obQual').querySelector('summary')?.textContent));
 await p5.evaluate(() => document.getElementById('obAnalise').click());
 await p5.waitForFunction(() => document.querySelector('#obAnaliseOut table'), { timeout: 120000 });
@@ -228,6 +229,7 @@ await p5.evaluate(() => document.getElementById('obEditor').click());
 await new Promise((r) => setTimeout(r, 6000));
 console.log('obra no editor:', await p5.evaluate(() => document.getElementById('texto').value.slice(0, 100)));
 await p5.evaluate(() => document.getElementById('qualGo').click());
+console.log('intenções no editor:', await p5.evaluate(() => [...document.querySelectorAll('#qualOut summary')].map((x) => x.textContent).join(' | ').slice(0, 200)));
 console.log('qualidade do editor:', await p5.evaluate(() => document.getElementById('qualOut').textContent.replace(/\s+/g, ' ').slice(0, 160)));
 srv.close();
 console.log('erros:', erros);

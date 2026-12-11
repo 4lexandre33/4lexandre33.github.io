@@ -908,3 +908,51 @@ describe('v1.7 · qualidade da prosa e narratologia', async () => {
     expect(A.resumo.tensao.length).toBe(12);
   }, 120000);
 });
+
+describe('v1.8 · objetivos, estados, conflito e sentido', async () => {
+  const M = await import('../src/index.js');
+  const { Objetivos } = await import('../src/objetivos.js');
+  it('ciclo de vida: ativo → andamento → concluído; impossível; suspenso e volta; frustrado por prazo; abandonado', () => {
+    const O = new Objetivos();
+    const w = { x: 0, alvoVivo: true, porta: false };
+    const a = O.criar({ dono: 'G', escala: 'medio', descricao: 'chegar a 3', condicao: (m) => m.x >= 3 }, 1);
+    const b = O.criar({ dono: 'G', escala: 'medio', descricao: 'pegar o alvo', condicao: () => false, impossivel: (m) => !m.alvoVivo }, 1);
+    const c = O.criar({ dono: 'G', escala: 'medio', descricao: 'entrar', condicao: () => false, pre: (m) => m.porta, motivoPre: 'porta trancada' }, 1);
+    const d = O.criar({ dono: 'G', escala: 'curto', tipo: 'promessa', descricao: 'voltar cedo', condicao: () => false, prazo: 2 }, 1);
+    const e = O.criar({ dono: 'G', escala: 'curto', descricao: 'abrir o pote', condicao: () => false, valor: 1 }, 1);
+    O.tentativa(a, 'nao', 1); expect(a.estado).toBe('andamento');
+    O.atualizar(w, 1); expect(c.estado).toBe('suspenso');
+    w.porta = true; O.atualizar(w, 2); expect(c.estado).toBe('andamento');
+    w.x = 3; w.alvoVivo = false; O.tentativa(e, 'nao', 2, 2); O.tentativa(e, 'nao', 2, 2); O.atualizar(w, 3);
+    expect(a.estado).toBe('concluido'); expect(b.estado).toBe('impossivel'); expect(d.estado).toBe('frustrado'); expect(e.estado).toBe('abandonado');
+    const n = O.alterar(c, { dono: 'G', escala: 'medio', descricao: 'entrar pela janela', condicao: () => false }, 3, 'informação nova');
+    expect(c.estado).toBe('alterado'); expect(n.substitui).toBe(c.id);
+    expect(O.log.length).toBeGreaterThan(10);
+  });
+  it('a obra tem objetivos que fecham, antagonista resolvido, pistas sem repetir e necessidade que cresce', () => {
+    const o = M.escreverObra({ capitulos: 40, semente: 'gojo', palavras: 1500 });
+    const L = o.objetivos.lista;
+    expect(L.find((g) => g.descricao.startsWith('sobreviver ao assassino')).estado).toBe('concluido');
+    expect(L.find((g) => g.descricao.startsWith('cumprir o contrato')).estado).toBe('impossivel');
+    const pistas = o.registro.filter((r) => r.componente === 'conhecimento' && String(r.depois).startsWith('pista'));
+    expect(new Set(pistas.map((p) => p.depois)).size).toBe(pistas.length);
+    const S = M.medidasDeSentido(o);
+    expect(S.M2_objetivos.fechados).toBeGreaterThanOrEqual(15);
+    expect(S.M2_objetivos.esquecidos).toBe(0);
+    expect(S.M6_necessidade.fim).toBeGreaterThan(S.M6_necessidade.inicio);
+    expect(S.M4_cenasComConflito).toBeGreaterThan(30);
+    // não fere quem já está ferido; decisão do objetivo longo só uma vez
+    expect(L.filter((g) => g.descricao === 'construir um lugar onde ninguém seja peça de ninguém').length).toBe(1);
+  }, 300000);
+  it('o destino do antagonista é escolha do autor (trégua)', () => {
+    const o = M.escreverObra({ capitulos: 40, semente: 'gojo', palavras: 1500, decisoes: { toji: 'tregua' } });
+    expect(o.objetivos.mundo.toji === 'tregua' || o.objetivos.mundo.toji === 'ativo').toBe(true);
+    expect(o.objetivos.mundo.toji).not.toBe('derrotado');
+  }, 300000);
+  it('leitor de intenções: acha intenção e desfecho em texto qualquer', () => {
+    const r = M.analisarIntencoes('Ana queria encontrar a chave do sótão. Procurou a tarde toda. No fim, Ana conseguiu encontrar a chave atrás do relógio. Pedro decidiu pintar a cerca. Depois, Pedro desistiu da cerca.', ['Ana', 'Pedro']);
+    const ana = r.lista.find((x) => x.dono === 'Ana'), pedro = r.lista.find((x) => x.dono === 'Pedro');
+    expect(ana.estado).toBe('concluído');
+    expect(pedro.estado).toBe('abandonado');
+  });
+});

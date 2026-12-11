@@ -320,7 +320,8 @@ button.chip[aria-pressed=true]{background:var(--acc);color:var(--bg)}
         <label title="Os 10 primeiros seguem o plano do piloto; depois, o diretor monta arcos como jogadas de Propp (dano, ardil, aliado, passagem entre reinos)">Capítulos <input id="obCap" type="number" min="1" max="1000" value="10" style="width:70px"></label>
         <label>Palavras por capítulo <input id="obPal" type="number" min="1000" max="12000" step="500" value="5000" style="width:80px"></label>
         <label>Semente <input id="obSem" value="gojo" style="width:80px"></label>
-        <label title="Restrição do autor: o protagonista não sai ferido das lutas"><input id="obProt" type="checkbox"> Gojo não se fere</label>
+        <label title="Restrição do autor: o protagonista não se fere nas lutas"><input id="obProt" type="checkbox"> Gojo não se fere</label>
+        <label title="Escolha do autor: como termina o arco do assassino contratado">Destino de Toji <select id="obToji"><option value="derrota">derrota</option><option value="tregua">trégua</option><option value="conversao">vira aliado</option></select></label>
         <button class="bt" type="button" id="obGo">Escrever a obra</button>
       </div>
       <div id="obOut"></div>
@@ -336,7 +337,8 @@ button.chip[aria-pressed=true]{background:var(--acc);color:var(--bg)}
       <details><summary>Ver os modelos usados</summary><ul class="mut" style="font-size:13px;padding-left:18px">
         <li><b>Propp</b> (funções do conto): o plano de cada capítulo e os arcos do diretor são sequências de funções (dano, prova, auxílio, combate, partida…).</li>
         <li><b>Greimas</b> (actantes): elenco com papéis de sujeito, adjuvante, oponente e destinador (protagonista, aliados, antagonistas, conselho).</li>
-        <li><b>Bremond</b> (possibilidades): cada núcleo é uma bifurcação (conseguiu/não conseguiu) que muda o mundo e fica no registro.</li>
+        <li><b>Bremond</b> (possibilidades): cada objetivo vai de virtual a atualizado e termina acabado ou não; cada cena tem desfecho sim / não / sim, mas / não, e pior (Swain).</li>
+        <li><b>Objetivos (v1.8)</b>: quer × precisa (McKee, Truby), objetivos de todos (Greimas), ciclo de vida com estados (ativo, em andamento, suspenso, alterado, concluído, frustrado, abandonado, impossível, cumprido por outro, substituído), promessas com prazo, pistas em cadeia, diretor pelo objetivo mais urgente.</li>
         <li><b>Todorov</b> (equilíbrio → perturbação → novo equilíbrio): jogadas de dano a cada três arcos; a tensão sobe e volta.</li>
         <li><b>Barthes</b> (núcleos e catálises): cada cena tem um acontecimento que importa; o resto é catálise.</li>
         <li><b>Labov</b> (orientação, avaliação, resolução, coda): abertura da cena, frase de avaliação antes do núcleo, coda no fim.</li>
@@ -1260,7 +1262,7 @@ function escreverLongaHist(ficha) {
 let ultimaObra = null;
 function escreverObraTela() {
   const N = Math.max(1, Math.min(1000, Number($('obCap').value) || 10));
-  const op = { universo: $('obUni').value, capitulos: N, palavras: Number($('obPal').value) || 5000, semente: $('obSem').value, protegidos: $('obProt').checked ? ['G'] : [] };
+  const op = { universo: $('obUni').value, capitulos: N, palavras: Number($('obPal').value) || 5000, semente: $('obSem').value, protegidos: $('obProt').checked ? ['G'] : [], decisoes: { toji: $('obToji').value } };
   $('obOut').innerHTML = '<p class="mut" id="obProg">Planejando a obra…</p>';
   $('obGo').disabled = true;
   // capítulo a capítulo: a página não trava, e dá para ver o progresso
@@ -1286,6 +1288,7 @@ function montarObra(o, ms) {
       <div class="manip"><button class="bt" type="button" id="obAnalise">Analisar a obra inteira (forma + narratologia)</button></div>
       <div id="obAnaliseOut"></div>
       <details><summary>Memória da obra (o que mudou e por quê)</summary>${reg}</details>
+      <details open><summary><b>Objetivos</b> — o que cada um quer, precisa e prometeu, e como terminou</summary>${painelObjetivos(o)}</details>
       <div id="obTexto" style="font:16px/1.6 Literata,Georgia,serif;margin-top:8px;max-height:520px;overflow:auto"></div>`;
     const mostrar = () => {
       const c = o.capitulos[Number($('obSel').value)];
@@ -1320,7 +1323,15 @@ function montarObra(o, ms) {
           <tr><td>Trechos repetidos de capítulos anteriores (prosa humana: 1–3%)</td><td>${r.repeticaoEntreCapitulos.primeiro10}% no início · ${r.repeticaoEntreCapitulos.ultimos10}% no fim</td></tr>
           <tr><td>Títulos diferentes</td><td>${r.titulosDistintos} de ${r.capitulos}</td></tr>
           <tr><td>Tensão por capítulo (0–5)</td><td style="font-family:monospace">${r.tensao.join('')}</td></tr>
-          <tr><td>Funções de Propp na obra</td><td>${prop}</td></tr></table>`;
+          <tr><td>Funções de Propp na obra</td><td>${prop}</td></tr>
+          ${r.sentido ? `<tr><td colspan="2"><b>Sentido</b></td></tr>
+          <tr><td>Frases ligadas a um objetivo (M1)</td><td>${r.sentido.M1_frasesComObjetivo}%</td></tr>
+          <tr><td>Objetivos (M2): fechados · abertos · esquecidos</td><td>${r.sentido.M2_objetivos.fechados} · ${r.sentido.M2_objetivos.abertos} · ${r.sentido.M2_objetivos.esquecidos} (de ${r.sentido.M2_objetivos.total})</td></tr>
+          <tr><td>Núcleos com texto repetido (M3)</td><td>${r.sentido.M3_nucleosRepetidos.pct}%</td></tr>
+          <tr><td>Cenas com conflito (M4)</td><td>${r.sentido.M4_cenasComConflito}% · desfechos: ${Object.entries(r.sentido.M4_desfechos).map(([k, v]) => ({ sim: 'sim', simMas: 'sim, mas', nao: 'não', naoEPior: 'não, e pior' }[k] + ' ' + v)).join(' · ')}</td></tr>
+          <tr><td>Ligações de causa por mil palavras (M5)</td><td>${r.sentido.M5_causaisPorMil}</td></tr>
+          <tr><td>Necessidade interna — confiar (M6, 0–10)</td><td>início ${r.sentido.M6_necessidade.inicio} · meio ${r.sentido.M6_necessidade.meio} · fim ${r.sentido.M6_necessidade.fim}</td></tr>
+          <tr><td>Promessas</td><td>${r.sentido.promessas.feitas} feitas · ${r.sentido.promessas.cumpridas} cumpridas · ${r.sentido.promessas.quebradas} quebradas</td></tr>` : ''}</table>`;
       }, 20);
     });
     $('obMd').addEventListener('click', () => {
@@ -1333,6 +1344,19 @@ function montarObra(o, ms) {
     mostrar();
   }
 }
+/** Painel de objetivos: por dono e escala, com estado e histórico (quer × precisa × prometeu). */
+function painelObjetivos(o) {
+  if (!o.objetivos) return '';
+  const EST = { ativo: 'ativo', andamento: 'em andamento', suspenso: 'suspenso', alterado: 'alterado', concluido: 'concluído', frustrado: 'frustrado', abandonado: 'abandonado', impossivel: 'impossível', cumpridoPorOutro: 'cumprido por outro', substituido: 'substituído' };
+  const COR = { concluido: '#1b7a3a', impossivel: '#7a1b1b', frustrado: '#b26b00', abandonado: '#b26b00', suspenso: '#555', andamento: '#1d4ed8', ativo: '#1d4ed8', alterado: '#6b21a8' };
+  const L = o.objetivos.lista.filter((g) => g.escala !== 'curto' || g.tipo === 'promessa');
+  const por = {};
+  for (const g of L) (por[g.dono] ||= []).push(g);
+  const ordem = { longo: 0, medio: 1, curto: 2 };
+  const bloco = Object.entries(por).map(([dono, gs]) => `<div style="margin:6px 0"><b>${esc(dono)}</b><ul style="margin:2px 0 0;padding-left:18px">${gs.sort((a, b) => ordem[a.escala] - ordem[b.escala]).map((g) => `<li>${esc(g.tipo === 'necessidade' ? 'precisa' : g.tipo === 'promessa' ? 'prometeu' : g.tipo === 'ameaca' ? 'ameaça' : g.escala === 'longo' ? 'quer (obra)' : 'quer (arco)')}: ${esc(g.descricao)} — <span style="color:${COR[g.estado] || 'inherit'}">${esc(EST[g.estado] || g.estado)}</span> <span class="mut">(cap. ${g.criadoEm}${g.atualizadoEm ? '→' + g.atualizadoEm : ''}; ${g.tentativas.length} tentativa(s))</span></li>`).join('')}</ul></div>`).join('');
+  const linha = o.objetivos.log.filter((t) => t.escala !== 'curto' && t.para !== 'andamento').map((t) => `<div class="mut" style="margin:1px 0">cap. ${t.cap} · ${esc(t.dono)} · ${esc(t.descricao)}: ${esc(EST[t.de] || '—')} → <b>${esc(EST[t.para] || t.para)}</b> <span>(${esc(t.causa)})</span></div>`).join('');
+  return bloco + `<details><summary>Linha do tempo dos objetivos</summary>${linha}</details>`;
+}
 /** Painel de qualidade: nota, medidas com a faixa humana e erros de forma. */
 function painelQualidade(q) {
   const linhas = q.itens.map((i) => `<tr><td>${esc(i.nome)}</td><td>${i.valor}</td><td>${i.faixa.join(' – ')}</td><td style="color:${i.nota >= 100 ? 'inherit' : i.nota >= 50 ? '#b26b00' : '#b00020'}">${i.nota}</td></tr>`).join('');
@@ -1341,7 +1365,15 @@ function painelQualidade(q) {
     <table class="mut" style="font-size:13px;border-collapse:collapse;width:100%"><tr><th align="left">Medida</th><th align="left">Valor</th><th align="left">Faixa humana</th><th align="left">Nota</th></tr>${linhas}</table>
     <p class="mut" style="font-size:13px">Erros de forma: ${erros}</p></details>`;
 }
-$('qualGo')?.addEventListener('click', () => { const t = $('texto').value; $('qualOut').innerHTML = t.trim().split(/\s+/).length < 300 ? '<p class="mut">Use pelo menos 300 palavras: as medidas são estáveis a partir de trechos longos (a faixa humana foi medida em trechos de 5.000).</p>' : painelQualidade(M.avaliarQualidade(t)); });
+$('qualGo')?.addEventListener('click', () => {
+  const t = $('texto').value;
+  const nomes = (st.personagens || []).map((p) => String(p).split('|')[0]);
+  const I = M.analisarIntencoes(t, nomes);
+  const EST = Object.entries(I.porEstado).map(([k, v]) => `${esc(k)} ${v}`).join(' · ') || 'nenhuma';
+  const itens = I.lista.slice(0, 40).map((x) => `<li>${esc(x.dono || '?')} ${esc(x.marca)} <i>${esc(x.objeto)}</i> — <b>${esc(x.estado)}</b>${x.desfecho ? ` <span class="mut">(“${esc(x.desfecho.texto.slice(0, 90))}…”)</span>` : ''}</li>`).join('');
+  const intencoes = `<details><summary><b>Objetivos no texto</b>: ${I.total} intenções · ${EST}</summary><p class="mut" style="font-size:13px">Marcas de intenção (querer, precisar, decidir, prometer, tentar…) ligadas a marcas de desfecho (conseguiu, desistiu, adiou, mudou de ideia…) pelo objeto. “Sem desfecho explícito” não quer dizer esquecido: prosa humana muitas vezes resolve sem dizer.</p><ul style="font-size:13px;padding-left:18px">${itens}</ul></details>`;
+  $('qualOut').innerHTML = (t.trim().split(/\s+/).length < 300 ? '<p class="mut">Use pelo menos 300 palavras para a nota de forma: as medidas são estáveis a partir de trechos longos (a faixa humana foi medida em trechos de 5.000).</p>' : painelQualidade(M.avaliarQualidade(t))) + intencoes;
+});
 $('obGo').addEventListener('click', escreverObraTela);
 $('escGo').addEventListener('click', escreverHist);
 $('escOutra').addEventListener('click', () => { $('escSem').value = String((Number($('escSem').value) || 0) + 1); escreverHist(); });

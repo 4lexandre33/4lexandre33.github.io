@@ -584,12 +584,14 @@ export const PECAS = {
 const art = (n, pl, def = true) => (def ? (n.g === 'f' ? (pl ? 'as' : 'a') : (pl ? 'os' : 'o')) : (n.g === 'f' ? (pl ? 'umas' : 'uma') : (pl ? 'uns' : 'um')));
 /** Contrações do português (aplicadas à frase pronta). */
 export function contrair(t) {
+  // fronteiras com \p{L} (o \b do JavaScript não conhece acento: "por aí" não pode virar "pelaí")
+  const F = '(?![\\p{L}])', I = '(?<![\\p{L}])';
   return t
-    .replace(/\b([Ee])m (o|a|os|as|um|uma)\b/g, (m, e, a) => ({ o: 'no', a: 'na', os: 'nos', as: 'nas', um: 'num', uma: 'numa' }[a].replace(/^n/, e === 'E' ? 'N' : 'n')))
-    .replace(/\b([Dd])e (o|a|os|as)\b/g, (m, d, a) => d + a)
-    .replace(/\b([Pp])or (o|a|os|as)\b/g, (m, p, a) => (p === 'P' ? 'Pel' : 'pel') + a)
-    .replace(/(^|[^\p{L}])a (o|os)\b/gu, '$1a$2')
-    .replace(/(^|[^\p{L}])a a\b/gu, '$1à').replace(/(^|[^\p{L}])a as\b/gu, '$1às');
+    .replace(new RegExp(`${I}([Ee])m (o|a|os|as|um|uma)${F}`, 'gu'), (m, e, a) => ({ o: 'no', a: 'na', os: 'nos', as: 'nas', um: 'num', uma: 'numa' }[a].replace(/^n/, e === 'E' ? 'N' : 'n')))
+    .replace(new RegExp(`${I}([Dd])e (o|a|os|as)${F}`, 'gu'), (m, d, a) => d + a)
+    .replace(new RegExp(`${I}([Pp])or (o|a|os|as)${F}`, 'gu'), (m, p, a) => (p === 'P' ? 'Pel' : 'pel') + a)
+    .replace(new RegExp(`${I}a (o|os)${F}`, 'gu'), 'a$1')
+    .replace(new RegExp(`${I}a a${F}`, 'gu'), 'à').replace(new RegExp(`${I}a as${F}`, 'gu'), 'às');
 }
 
 /**
@@ -728,7 +730,7 @@ export function criarProsa(rnd, escolher) {
   // ── pensamento (livre indireto, lembrança, pergunta)
   function pensar(S, tema, ctx) {
     const as = ASSUNTOS[tema] || ASSUNTOS.futuro;
-    const [g, n, preds] = ctx?.topico && (ASSUNTOS[ctx.topico[0]] || []).find((x) => x[1] === ctx.topico[1]) || um(as, 'ass' + tema);
+    const [g, n, preds] = ctx?.topicoObj || (ctx?.topico && (ASSUNTOS[ctx.topico[0]] || []).find((x) => x[1] === ctx.topico[1])) || um(as, 'ass' + tema);
     const o = `${g === 'f' ? 'a' : 'o'} ${n}`;
     const pr = um(preds, 'pred' + n);
     const va = um(VIDA_ANTERIOR.acoes, 'va'), vq = um(VIDA_ANTERIOR.quando, 'vq');
@@ -754,7 +756,7 @@ export function criarProsa(rnd, escolher) {
   function fala(voz, tema, ctx, ato = 'comentar') {
     const V = VOZ[voz] || VOZ.seco;
     const as = ASSUNTOS[tema] || ASSUNTOS.amizade;
-    const top = ctx?.topico && (ASSUNTOS[ctx.topico[0]] || []).find((x) => x[1] === ctx.topico[1]);
+    const top = ctx?.topicoObj || (ctx?.topico && (ASSUNTOS[ctx.topico[0]] || []).find((x) => x[1] === ctx.topico[1]));
     const [g, n, preds] = top || um(as, 'fass' + tema);
     const o = `${g === 'f' ? 'a' : 'o'} ${n}`;
     const ele = g === 'f' ? 'ela' : 'ele';

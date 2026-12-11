@@ -54,6 +54,37 @@ function repeticaoEntreCapitulos(caps) {
   });
 }
 
+/** Medidas de sentido (M1–M6) a partir dos objetivos da obra gerada. */
+export function medidasDeSentido(obra) {
+  const fr = obra.capitulos.flatMap((c) => c.frases.filter((f) => f.tipo !== 'quebra'));
+  const ob = obra.objetivos;
+  if (!ob) return null;
+  const naoCurtos = ob.lista.filter((g) => g.escala !== 'curto' || g.tipo === 'promessa');
+  const fechados = naoCurtos.filter((g) => ['concluido', 'frustrado', 'abandonado', 'impossivel', 'cumpridoPorOutro', 'alterado', 'substituido'].includes(g.estado));
+  const ultimoCap = obra.capitulos.length;
+  const esquecidos = naoCurtos.filter((g) => !fechados.includes(g) && ultimoCap - (g.atualizadoEm || g.criadoEm) > 30 && !(g.tentativas || []).some((t) => ultimoCap - t.cap <= 30));
+  // núcleos repetidos: o mesmo texto de núcleo em capítulos diferentes
+  const nucleos = obra.capitulos.flatMap((c) => c.frases.filter((f) => f.tipo === 'nucleo').map((f) => f.texto));
+  const repetidos = nucleos.length - new Set(nucleos).size;
+  // conflito por cena: cenas com objetivo curto cujo desfecho não foi "sim" ou que tinham oponente
+  const curtos = ob.lista.filter((g) => g.escala === 'curto' && g.tipo === 'objetivo');
+  const comConflito = curtos.filter((g) => g.oponente || (g.tentativas || []).some((t) => t.resultado !== 'sim')).length;
+  const texto = obra.capitulos.map((c) => c.texto).join('\n');
+  const causais = (texto.match(/(?<![\p{L}])(porque|por isso|então|já que|por causa d[aeo]s?|só podia querer dizer|graças a)(?![\p{L}])/giu) || []).length;
+  const resultados = {}; for (const g of curtos) for (const t of g.tentativas || []) resultados[t.resultado] = (resultados[t.resultado] || 0) + 1;
+  return {
+    M1_frasesComObjetivo: +((100 * fr.filter((f) => f.objetivo).length) / Math.max(1, fr.length)).toFixed(1),
+    M2_objetivos: { total: naoCurtos.length, fechados: fechados.length, abertos: naoCurtos.length - fechados.length - esquecidos.length, esquecidos: esquecidos.length, porEstado: naoCurtos.reduce((a, g) => ((a[g.estado] = (a[g.estado] || 0) + 1), a), {}) },
+    M3_nucleosRepetidos: { nucleos: nucleos.length, repetidos, pct: +((100 * repetidos) / Math.max(1, nucleos.length)).toFixed(1) },
+    M4_cenasComConflito: +((100 * comConflito) / Math.max(1, curtos.length)).toFixed(1),
+    M4_desfechos: resultados,
+    M5_causaisPorMil: +((1000 * causais) / Math.max(1, obra.palavras)).toFixed(2),
+    M6_necessidade: { inicio: ob.necessidade[0], meio: ob.necessidade[Math.floor(ob.necessidade.length / 2)], fim: ob.necessidade[ob.necessidade.length - 1] },
+    promessas: { feitas: ob.lista.filter((g) => g.tipo === 'promessa').length, cumpridas: ob.lista.filter((g) => g.tipo === 'promessa' && g.estado === 'concluido').length, quebradas: ob.lista.filter((g) => g.tipo === 'promessa' && g.estado === 'frustrado').length },
+    linhaDoTempo: ob.log.filter((t) => t.escala !== 'curto' && t.para !== 'andamento').map((t) => `cap. ${t.cap} · ${t.dono} · ${t.descricao}: ${t.de || '—'} → ${t.para}`),
+  };
+}
+
 export function analisarObra(obra) {
   const caps = obra.capitulos.map(analisarCapitulo);
   const entre = repeticaoEntreCapitulos(obra.capitulos);
@@ -84,6 +115,7 @@ export function analisarObra(obra) {
       funcoesPropp: prop,
       tensao,
       trechosMonotonos: monotonia,
+      sentido: medidasDeSentido(obra),
     },
   };
 }
