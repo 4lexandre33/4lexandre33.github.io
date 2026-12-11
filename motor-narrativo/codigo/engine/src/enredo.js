@@ -115,7 +115,7 @@ export function criarEnredo(P, rnd, escolher, opcoes = {}) {
   function resolverCena(tipo, g, cap, outro, contra, protegidos) {
     if (!g) return { resultado: null, textos: [] };
     m.cap = cap; m.ultimoAgente = 'G';
-    const sorteio = (pSim, pSimMas, pNao) => { const r = rnd(); return r < pSim ? 'sim' : r < pSim + pSimMas ? 'simMas' : r < pSim + pSimMas + pNao ? 'nao' : 'naoEPior'; };
+    const sorteio = (pSim, pSimMas, pNao) => { const d = opcoes.vies?.() || 0; if (d) { pSim = Math.max(0.03, Math.min(0.9, pSim + d)); pNao = Math.max(0.03, Math.min(0.8, pNao - d * 0.6)); } const r = rnd(); return r < pSim ? 'sim' : r < pSim + pSimMas ? 'simMas' : r < pSim + pSimMas + pNao ? 'nao' : 'naoEPior'; };
     const T = [];
     let res = 'sim';
     const ferir = (causa) => { if (!P.G.ferido && !protegidos.has('G')) { P.G.ferido = true; return true; } return false; };

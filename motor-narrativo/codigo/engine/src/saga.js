@@ -153,7 +153,7 @@ export function criarSaga({ P, E, AF, MOT, OB, rnd, esc, nCap, opcoes = {} }) {
     return t;
   }
 
-  const sorteio = (pSim, pMas, pNao) => { const r = rnd(); return r < pSim ? 'sim' : r < pSim + pMas ? 'simMas' : r < pSim + pMas + pNao ? 'nao' : 'naoEPior'; };
+  const sorteio = (pSim, pMas, pNao) => { const d = opcoes.vies?.() || 0; if (d) { pSim = Math.max(0.03, Math.min(0.9, pSim + d)); pNao = Math.max(0.03, Math.min(0.8, pNao - d * 0.6)); } const r = rnd(); return r < pSim ? 'sim' : r < pSim + pMas ? 'simMas' : r < pSim + pMas + pNao ? 'nao' : 'naoEPior'; };
   /** Cena central (passo do arco) ou de apoio. Devolve {g, orientacao}. */
   function iniciarCena(tipo, cap, outro, central) {
     if (!central && (tipo === 'interior' || tipo === 'decisao')) return { g: null };

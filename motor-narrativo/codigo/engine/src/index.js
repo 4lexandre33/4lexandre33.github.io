@@ -725,6 +725,8 @@ export { criarObstaculos, OBSTACULOS, GATILHOS, GRAUS, CLASSES as CLASSES_OBSTAC
 export { medidasAfetivas } from './analiseobra.js';
 export { CATALOGOS, PLANOS, resumoDosCatalogos, contarPlanos, PAPEIS, VINCULOS, OPERACOES } from './catalogos/index.js';
 export { criarSaga } from './saga.js';
+export { criarMundo, consultarMundo, ONTOLOGIA as ONTOLOGIA_MUNDO, AFFORDANCES, EVENTOS, RELOGIOS, REQUISITOS, FUNCOES_NARRADOR, funcaoDe, tiposDe, affordancesDe } from './mundo.js';
+export { FORMAS, NOMES_FORMAS, arcoEmocional, classificarCurva, arcoDosDesfechos, sorteAlvo, suavizarDCT } from './arcos.js';
 export { Objetivos, ESTADOS, narrarTransicao } from './objetivos.js';
 export { criarEnredo } from './enredo.js';
 export { gerarObra } from './obra.js';

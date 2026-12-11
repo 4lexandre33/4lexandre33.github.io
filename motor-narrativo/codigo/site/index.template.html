@@ -321,6 +321,8 @@ button.chip[aria-pressed=true]{background:var(--acc);color:var(--bg)}
         <label>Palavras por capítulo <input id="obPal" type="number" min="1000" max="12000" step="500" value="5000" style="width:80px"></label>
         <label>Semente <input id="obSem" value="gojo" style="width:80px"></label>
         <label title="Restrição do autor: o protagonista não se fere nas lutas"><input id="obProt" type="checkbox"> Gojo não se fere</label>
+        <label title="As seis formas de arco emocional (Jockers; Reagan e colegas): a sorte de cada capítulo puxa os desfechos">Arco <select id="obArco"><option value="">livre</option><option value="ascensao">Ascensão (má → boa sorte)</option><option value="declinio">Declínio (tragédia)</option><option value="icaro">Ícaro (sobe e cai)</option><option value="edipo">Édipo (cai, sobe, cai)</option><option value="cinderela">Cinderela (sobe, cai, sobe)</option><option value="homemNoBuraco">Homem no buraco (cai e sobe)</option></select></label>
+        <label title="Funções do narrador: a mistura de representar, interiorizar, descrever e expor">Narrador <select id="obFun"><option value="">equilibrado</option><option value='{"representar":1.6,"interiorizar":0.6}'>mais ação (representar)</option><option value='{"interiorizar":1.8,"representar":0.6}'>mais interior (interiorizar)</option><option value='{"descrever":1.8,"expor":2}'>mais descrição e exposição</option></select></label>
         <label title="Escolha do autor: como termina o arco do assassino contratado">Destino de Toji <select id="obToji"><option value="derrota">derrota</option><option value="tregua">trégua</option><option value="conversao">vira aliado</option></select></label>
         <button class="bt" type="button" id="obGo">Escrever a obra</button>
         <button class="bt" type="button" id="obParar" disabled>Parar</button>
@@ -349,6 +351,8 @@ button.chip[aria-pressed=true]{background:var(--acc);color:var(--bg)}
         <li><b>Bremond</b> (possibilidades): cada objetivo vai de virtual a atualizado e termina acabado ou não; cada cena tem desfecho sim / não / sim, mas / não, e pior (Swain).</li>
         <li><b>Objetivos (v1.8)</b>: quer × precisa (McKee, Truby), objetivos de todos (Greimas), ciclo de vida com estados (ativo, em andamento, suspenso, alterado, concluído, frustrado, abandonado, impossível, cumprido por outro, substituído), promessas com prazo, pistas em cadeia, diretor pelo objetivo mais urgente.</li>
         <li><b>Coração (v1.9)</b>: avaliação do evento (Scherer: novidade, relevância, quem causou, controle, justiça) → emoção das famílias de Ortony, Clore e Collins → humor e temperamento em três tempos (ALMA, Gebhard) → regulação (Gross: esconder, reinterpretar, distrair). Objetivos do abstrato ao concreto (Powers; Carver e Scheier: ser → projeto → arco → cena → ação), 16 desejos básicos (Reiss) em camadas (Maslow), ferida → crença falsa → necessidade (Truby, Weiland), oposição ativa × obstáculos passivos, gatilhos, e ninguém fala do que não sabe.</li>
+        <li><b>Saga e catálogos (v2.0)</b>: catálogos por esquema (motivos de Reiss e Maslow, conflitos das 36 situações de Polti, obstáculos, dilemas, planos hierárquicos) calculados pelo número; livros com pergunta dramática, antagonista com plano próprio e dilema que escolhe o arco.</li>
+        <li><b>Mundo e funções do narrador (v2.1)</b>: o mundo como banco de dados em camadas (ontologia → tipos por herança → instâncias → situação); cada coisa com número, atributos compatíveis, estado, lugar e dono; affordances (o que cada coisa proporciona); frases com pré-condição (sem chá, não há chá esfriando); eventos disponíveis, liberados e condicionados (como storylets); memória episódica (tem, deve, precisa, quer, lembra); cada frase com função do narrador e fonte. Arco emocional nas seis formas medidas por mineração de texto (Jockers; Reagan e colegas, Vermont): ascensão, declínio, Ícaro, Édipo, Cinderela, homem no buraco — para gerar e para ler.</li>
         <li><b>Todorov</b> (equilíbrio → perturbação → novo equilíbrio): jogadas de dano a cada três arcos; a tensão sobe e volta.</li>
         <li><b>Barthes</b> (núcleos e catálises): cada cena tem um acontecimento que importa; o resto é catálise.</li>
         <li><b>Labov</b> (orientação, avaliação, resolução, coda): abertura da cena, frase de avaliação antes do núcleo, coda no fim.</li>
@@ -1272,7 +1276,7 @@ function escreverLongaHist(ficha) {
 let ultimaObra = null;
 function escreverObraTela() {
   const N = Math.max(1, Math.min(1000, Number($('obCap').value) || 10));
-  const op = { universo: $('obUni').value, capitulos: N, palavras: Number($('obPal').value) || 5000, semente: $('obSem').value, protegidos: $('obProt').checked ? ['G'] : [], decisoes: { toji: $('obToji').value } };
+  const op = { universo: $('obUni').value, capitulos: N, palavras: Number($('obPal').value) || 5000, semente: $('obSem').value, protegidos: $('obProt').checked ? ['G'] : [], decisoes: { toji: $('obToji').value }, arco: $('obArco').value || undefined, funcoes: $('obFun').value ? JSON.parse($('obFun').value) : undefined };
   $('obOut').innerHTML = '<p class="mut" id="obProg">Planejando a obra…</p>';
   $('obGo').disabled = true;
   // capítulo a capítulo: a página não trava, e dá para ver o progresso
@@ -1304,9 +1308,16 @@ function montarObra(o, ms) {
       <details open><summary><b>Objetivos</b> — o que cada um quer, precisa e prometeu, e como terminou</summary>${painelObjetivos(o)}</details>
       <details><summary><b>Coração</b> — emoções, motivos, obstáculos e gatilhos</summary>${painelCoracao(o)}</details>
       ${o.afeto?.saga?.livros?.length ? `<details open><summary><b>Saga</b> — livros, dilemas, oponentes e tramas paralelas</summary>${painelSaga(o)}</details>` : ''}
+      ${o.arco?.desfechos ? `<details${o.arco.alvo ? ' open' : ''}><summary><b>Arco emocional</b> — ${o.arco.alvo ? 'pedido: ' + esc(M.FORMAS[o.arco.alvo].nome) + ' · ' : ''}lido no texto: ${esc(o.arco.texto.nome || '—')}</summary>${painelArco(o)}</details>` : ''}
+      ${o.narrador ? `<details><summary><b>Funções do narrador</b> — representar, interiorizar, expor e as demais</summary>${painelFuncoes(o)}</details>` : ''}
+      ${o.mundo ? `<details><summary><b>Mundo</b> — lugares, coisas, o que proporcionam, eventos, memórias e fichas</summary>${painelMundo(o)}</details>` : ''}
+      <label class="mut" style="font-size:13px;display:block;margin-top:6px"><input type="checkbox" id="obMarcar"> marcar cada frase com a função do narrador</label>
       <div id="obTexto" style="font:16px/1.6 Literata,Georgia,serif;margin-top:8px;max-height:520px;overflow:auto"></div>`;
     const mostrar = () => {
       const c = o.capitulos[Number($('obSel').value)];
+      if ($('obMarcar')?.checked && c.frases?.length > 1) {
+        $('obTexto').innerHTML = `<h3 style="margin:0 0 8px">${esc(c.titulo)}</h3><p class="mut" style="font-size:12px">${Object.entries(COR_FUNCAO).map(([k, v]) => `<span style="border-bottom:3px solid ${v};margin-right:8px">${k}</span>`).join('')}</p><p>` + c.frases.map((f) => f.tipo === 'quebra' ? '</p><p class="mut" style="text-align:center">◇◇◇</p><p>' : `<span title="${esc((f.funcao || M.funcaoDe(f)) + (f.fonte ? ' · fonte: ' + f.fonte : ''))}" style="border-bottom:2px solid ${COR_FUNCAO[f.funcao || M.funcaoDe(f)] || '#999'}">${esc(f.texto)}</span> `).join('') + '</p>';
+      } else
       $('obTexto').innerHTML = c.texto.split('\n').filter((l) => l !== '').map((l, i) => i === 0 ? `<h3 style="margin:0 0 8px">${esc(l)}</h3>` : l === '◇◇◇' ? '<p class="mut" style="text-align:center">◇◇◇</p>' : `<p style="margin:0 0 10px">${esc(l)}</p>`).join('');
       const m = M.medirCapitulo(c);
       $('obMed').textContent = `${m.palavras.toLocaleString('pt-BR')} palavras · ${m.frases} frases (${m.distintas} diferentes) · cenas: ${c.plano.join(', ')} · funções de Propp: ${(c.propp || []).join(', ')}`;
@@ -1314,6 +1325,8 @@ function montarObra(o, ms) {
       $('obTexto').scrollTop = 0;
     };
     $('obSel').addEventListener('change', mostrar);
+    $('obMarcar')?.addEventListener('change', mostrar);
+    $('mundoGo')?.addEventListener('click', () => { $('mundoOut').innerHTML = M.consultarMundo(o.mundo, $('mundoQ').value).map((x) => `<li>${esc(x)}</li>`).join(''); });
     $('obAnt').addEventListener('click', () => { const s0 = $('obSel'); if (s0.selectedIndex > 0) { s0.selectedIndex--; mostrar(); } });
     $('obProx').addEventListener('click', () => { const s0 = $('obSel'); if (s0.selectedIndex < s0.options.length - 1) { s0.selectedIndex++; mostrar(); } });
     $('obReler').addEventListener('click', () => {
@@ -1467,6 +1480,41 @@ document.addEventListener('click', (ev) => {
   };
   $('catGo').addEventListener('click', go); $('catSel').addEventListener('change', go); $('catDes').addEventListener('change', go);
 })();
+const COR_FUNCAO = { representar: '#d9822b', enunciar: '#3d8bd9', descrever: '#5aa469', interiorizar: '#a05ad9', expor: '#d94a6a', estruturar: '#888', focalizar: '#2bb5b5', avaliar: '#c9a227' };
+/** Linhas de várias curvas (−1..1) no mesmo gráfico. */
+function curvasSvg(series, w = 560, h = 110) {
+  const linha = (v, cor, tr) => { const d = v.map((y, i) => `${i ? 'L' : 'M'}${((i / Math.max(1, v.length - 1)) * (w - 8) + 4).toFixed(1)},${(h / 2 - Math.max(-1, Math.min(1, y)) * (h / 2 - 6)).toFixed(1)}`).join(' '); return `<path d="${d}" fill="none" stroke="${cor}" stroke-width="2" ${tr ? 'stroke-dasharray="5 4"' : ''}/>`; };
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" role="img" aria-label="Curvas de sorte ao longo da obra"><line x1="0" x2="${w}" y1="${h / 2}" y2="${h / 2}" stroke="currentColor" stroke-opacity=".2"/>${series.map(([v, cor, tr]) => linha(v, cor, tr)).join('')}</svg>`;
+}
+/** Painel do arco: forma pedida, curva dos desfechos e curva lida no texto, com as correlações. */
+function painelArco(o) {
+  const A = o.arco; const alvo = A.alvo ? Array.from({ length: 21 }, (_, i) => M.FORMAS[A.alvo].f(i / 20)) : null;
+  const tab = (r) => M.NOMES_FORMAS.map((k) => `${esc(M.FORMAS[k].nome)} ${r.correlacoes[k]}`).join(' · ');
+  return `<p class="mut" style="font-size:13px">Seis formas básicas de arco emocional, medidas por mineração de texto em milhares de romances (Jockers; Laboratório de História Computacional de Vermont): ascensão, declínio, Ícaro, Édipo, Cinderela, homem no buraco. A curva do texto é o sentimento por capítulo, suavizado por transformada de cosseno e comparado às seis formas.</p>
+    ${curvasSvg([alvo && [alvo, '#999', true], [A.desfechos.curva, '#d9822b'], [A.texto.curva || [], '#3d8bd9']].filter(Boolean))}
+    <p style="font-size:13px"><span style="color:#999">- - forma pedida</span> · <span style="color:#d9822b">desfechos do enredo: ${esc(A.desfechos.nome)} (${A.desfechos.correlacao})</span> · <span style="color:#3d8bd9">lida no texto: ${esc(A.texto.nome || '—')} (${A.texto.correlacao ?? '—'}, confiança ${esc(A.texto.confianca || '—')})</span></p>
+    <p class="mut" style="font-size:12px">Correlação do texto com cada forma: ${A.texto.correlacoes ? tab(A.texto) : '—'}</p>`;
+}
+/** Painel das funções do narrador: proporção de cada função na obra. */
+function painelFuncoes(o) {
+  const P = o.narrador.proporcao; const tot = Object.values(P).reduce((a, b) => a + b, 0) || 1;
+  return `<p class="mut" style="font-size:13px">Cada frase nasce de uma função do narrador e de uma fonte no modelo: <b>representar</b> vem de ações e eventos do mundo; <b>interiorizar</b>, da ficha mental (quer, lembra, sente); <b>expor</b>, de fatos que o leitor ainda não sabe, uma vez e só quando a cena pede. Marque "marcar cada frase" abaixo para ver a função e a fonte de cada frase.</p>
+    <div style="display:flex;height:18px;border-radius:4px;overflow:hidden">${Object.entries(P).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div title="${k} ${v}%" style="width:${(100 * v) / tot}%;background:${COR_FUNCAO[k] || '#999'}"></div>`).join('')}</div>
+    <p style="font-size:13px">${Object.entries(P).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<span style="border-bottom:3px solid ${COR_FUNCAO[k] || '#999'}">${k} ${v}%</span>`).join(' · ')}</p>`;
+}
+/** Painel do mundo: inventário por lugar (com o que cada coisa proporciona), linha do tempo, memórias, fichas e consultas. */
+function painelMundo(o) {
+  const W = o.mundo;
+  const lug = W.lugares.map((L) => `<details><summary>${esc(L.nome)} — ${L.inventario.length} coisas · ${L.visitas} visitas</summary><ul style="font-size:12px;padding-left:18px">${L.inventario.slice(0, 40).map((i) => `<li><b>${esc(i.nome)}</b>${i.atributo ? ' (' + esc(i.atributo) + ')' : ''} — ${esc(i.zona)}${i.dono ? ', com ' + esc(i.dono) : ''}${Object.keys(i.estado || {}).length ? ' · estado: ' + esc(Object.entries(i.estado).map(([k, v]) => k + '=' + v).join(', ')) : ''} · proporciona: ${esc(i.proporciona.join(', '))}</li>`).join('')}</ul></details>`).join('');
+  const ev = W.linhaDoTempo.slice(-40).map((e) => `<li>cap. ${e.cap} · ${esc(e.lugar || '')}: ${esc(e.evento)}${e.objeto ? ' (' + esc(e.objeto) + ')' : ''}${e.quem ? ' — ' + esc(e.quem) : ''}${e.causa ? ' · ' + esc(e.causa) : ''}</li>`).join('');
+  const fichas = Object.entries(W.fichas || {}).slice(0, 12).map(([n, f]) => `<details><summary>${esc(n)}</summary><p style="font-size:12px"><b>Tem:</b> ${esc([...(f.tem.posses || []), ...(f.tem.tecnicas || [])].join(', ') || '—')}<br><b>Deve:</b> ${esc(f.deve.join('; ') || '—')}<br><b>Precisa:</b> ${esc(f.precisa || '—')}<br><b>Quer:</b> ${esc(f.quer.join('; ') || '—')}<br><b>Sabe:</b> ${esc(f.crencas.join('; ') || '—')}<br><b>Lembra:</b> ${esc(f.lembra.join(' | ') || '—')}</p></details>`).join('');
+  const c = W.contagem;
+  return `<p class="mut" style="font-size:13px">O mundo da obra como banco de dados: cada coisa citada vira uma instância com número, atributos compatíveis, estado, lugar e dono; a frase que pressupõe o que a situação não tem não sai (${c.requisitosBarrados} barradas: ${esc(Object.entries(c.barradosPor).map(([k, v]) => k + ' ' + v).join(', '))}). ${c.instancias} instâncias · ${c.eventos} eventos com pré-condição · ${c.lembrancas} lembranças disparadas por lugar ou pessoa · ${c.exposicoes} exposições. Situação final: ${esc(W.situacao.lugar || '—')}, ${esc(W.situacao.hora)}, ${esc(W.situacao.clima)}.</p>
+    <div class="manip"><input id="mundoQ" placeholder="onde está a lanterna? · o que tem no jardim? · o que dá para fazer no templo? · o que Gojo lembra?" style="flex:1;min-width:0" aria-label="Pergunta ao mundo"><button class="bt" type="button" id="mundoGo">Perguntar</button></div><ul id="mundoOut" style="font-size:13px;padding-left:18px"></ul>
+    <details><summary>Lugares e inventário</summary>${lug}</details>
+    <details><summary>Linha do tempo dos eventos (últimos 40)</summary><ul style="font-size:12px;padding-left:18px">${ev || '<li>—</li>'}</ul></details>
+    <details><summary>Fichas: tem, deve, precisa, quer, sabe, lembra</summary>${fichas}</details>`;
+}
 /** Painel de qualidade: nota, medidas com a faixa humana e erros de forma. */
 function painelQualidade(q) {
   const linhas = q.itens.map((i) => `<tr><td>${esc(i.nome)}</td><td>${i.valor}</td><td>${i.faixa.join(' – ')}</td><td style="color:${i.nota >= 100 ? 'inherit' : i.nota >= 50 ? '#b26b00' : '#b00020'}">${i.nota}</td></tr>`).join('');
@@ -1486,7 +1534,9 @@ $('qualGo')?.addEventListener('click', () => {
   const FAM = Object.entries(Em.familias).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${esc(NOME_EMO[k] || k)} ${v}`).join(' · ') || 'nenhuma';
   const porP = Object.entries(Em.porPersonagem).filter(([k]) => k !== '(sem dono)').sort((a, b) => b[1].total - a[1].total).slice(0, 8).map(([k, v]) => `<li><b>${esc(k)}</b>: ${Object.entries(v.familias).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([f, n]) => `${esc(NOME_EMO[f] || f)} ${n}`).join(' · ')}${v.escondidas ? ` · ${v.escondidas} escondida(s)` : ''}${v.curva.length > 2 ? curvaSvg(v.curva, 480, 50) : ''}</li>`).join('');
   const emocoes = `<details><summary><b>Emoções no texto</b>: ${Em.total} · ${FAM}</summary><p class="mut" style="font-size:13px">${Em.sinais.nomeadas} nomeadas · ${Em.sinais.mostradas} mostradas por gesto ou corpo · ${Em.sinais.inferidas} deduzidas de um desfecho · ${Em.comCausa} com causa no texto · ${Em.negadas} negadas · ${Em.escondidas} escondidas. Motivos: ${Object.entries(Em.motivos).map(([k, v]) => `${esc(k)} ${v}`).join(' · ') || '—'}. Gatilhos: ${Object.entries(Em.gatilhos.porTipo).map(([k, v]) => `${esc(k)} ${v}`).join(' · ') || '—'}. Oposição ativa: ${Em.oposicaoAtiva.total}. Obstáculos passivos: ${Object.entries(Em.obstaculosPassivos.porClasse).map(([k, v]) => `${esc(k)} ${v}`).join(' · ') || '—'}. Leitura heurística: acerta o que está marcado na superfície do texto.</p><ul style="font-size:13px;padding-left:18px">${porP}</ul>${Em.avisos.length ? `<p class="mut" style="font-size:13px">Viradas de humor sem causa marcada: ${Em.avisos.slice(0, 6).map((x) => esc(x.texto)).join(' | ')}</p>` : ''}</details>`;
-  $('qualOut').innerHTML = (t.trim().split(/\s+/).length < 300 ? '<p class="mut">Use pelo menos 300 palavras para a nota de forma: as medidas são estáveis a partir de trechos longos (a faixa humana foi medida em trechos de 5.000).</p>' : painelQualidade(M.avaliarQualidade(t))) + intencoes + emocoes;
+  const Ar = M.arcoEmocional(t);
+  const arcoTxt = Ar.forma ? `<details><summary><b>Arco emocional</b>: ${esc(Ar.nome)} — ${esc(Ar.descricao)} (correlação ${Ar.correlacao}, confiança ${esc(Ar.confianca)})</summary>${curvasSvg([[Ar.curva, '#3d8bd9'], [Array.from({ length: 21 }, (_, i) => M.FORMAS[Ar.forma].f(i / 20)), '#999', true]])}<p class="mut" style="font-size:12px">Sentimento por janela de texto (${Ar.janelas} janelas), suavizado e comparado às seis formas (Jockers; Reagan e colegas): ${M.NOMES_FORMAS.map((k) => esc(M.FORMAS[k].nome) + ' ' + Ar.correlacoes[k]).join(' · ')}. Leitura heurística por palavras de sentimento; em textos curtos a curva é instável.</p></details>` : `<p class="mut" style="font-size:13px">Arco emocional: ${esc(Ar.motivo)}.</p>`;
+  $('qualOut').innerHTML = (t.trim().split(/\s+/).length < 300 ? '<p class="mut">Use pelo menos 300 palavras para a nota de forma: as medidas são estáveis a partir de trechos longos (a faixa humana foi medida em trechos de 5.000).</p>' : painelQualidade(M.avaliarQualidade(t))) + intencoes + emocoes + arcoTxt;
 });
 $('obGo').addEventListener('click', escreverObraTela);
 $('escGo').addEventListener('click', escreverHist);

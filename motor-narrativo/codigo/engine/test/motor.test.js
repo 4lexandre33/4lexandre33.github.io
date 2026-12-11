@@ -1052,3 +1052,41 @@ describe('v2.0 — catálogos e saga', async () => {
     expect(o.capitulos.every((c) => c.frases.every((f) => f.tipo === 'nucleo'))).toBe(true);
   }, 120000);
 });
+
+describe('v2.1 — mundo, funções do narrador e arcos', async () => {
+  const M = await import('../src/index.js');
+  const P = await import('../src/prosa.js');
+  it('atributos: a mesma coisa nunca recebe atributos que se contradizem', () => {
+    expect(P.compativel(['enferrujado'], 'polido')).toBe(false);
+    expect(P.compativel(['velho'], 'gasto')).toBe(true);
+    expect(P.compativel(['frio'], 'ainda quente')).toBe(false);
+  });
+  it('obra: coisas contáveis mantêm número e atributos na cena; frases com pré-condição barradas; eventos e memória', () => {
+    const o = M.escreverObra({ capitulos: 4, semente: 'cont' });
+    const W = o.mundo;
+    expect(W.contagem.instancias).toBeGreaterThan(20);
+    expect(W.contagem.requisitosBarrados).toBeGreaterThan(0);
+    expect(W.linhaDoTempo.length).toBeGreaterThan(0);
+    for (const L of W.lugares) for (const i of L.inventario) { const a = (i.atributo || '').split(', ').filter(Boolean); for (let x = 0; x < a.length; x++) for (let y = x + 1; y < a.length; y++) expect(P.compativel([a[x]], a[y])).toBe(true); }
+    // nenhuma frase pressupõe chá onde não há casa nem bule
+    expect(M.consultarMundo(W, 'o que tem no jardim?').length).toBeGreaterThan(0);
+    expect(Object.keys(W.fichas).length).toBeGreaterThan(3);
+    expect(o.narrador.proporcao.representar).toBeGreaterThan(20);
+    expect(o.narrador.proporcao.interiorizar).toBeGreaterThan(5);
+    expect(o.capitulos.every((c) => c.frases.every((f) => f.funcao))).toBe(true);
+  }, 120000);
+  it('affordances herdadas pela ontologia', () => {
+    const vela = P.NOMES.find((n) => n.s === 'vela');
+    expect(Object.keys(M.affordancesDe(vela))).toEqual(expect.arrayContaining(['acender', 'pegar']));
+  });
+  it('arcos: as seis formas se reconhecem e a obra segue a forma pedida', () => {
+    for (const k of M.NOMES_FORMAS) { const v = Array.from({ length: 30 }, (_, i) => M.FORMAS[k].f(i / 29) + Math.sin(i * 7) * 0.15); expect(M.classificarCurva(v).forma).toBe(k); }
+    const o = M.escreverObra({ capitulos: 12, semente: 'arco', arco: 'homemNoBuraco', leve: true });
+    expect(o.arco.desfechos.forma).toBe('homemNoBuraco');
+  }, 180000);
+  it('pesos das funções do narrador mudam a mistura', () => {
+    const a = M.escreverObra({ capitulos: 2, semente: 'fn', funcoes: { interiorizar: 1.8, representar: 0.6 } });
+    const b = M.escreverObra({ capitulos: 2, semente: 'fn', funcoes: { representar: 1.6, interiorizar: 0.5 } });
+    expect(a.narrador.proporcao.interiorizar).toBeGreaterThan(b.narrador.proporcao.interiorizar + 3);
+  }, 120000);
+});

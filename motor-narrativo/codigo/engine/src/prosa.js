@@ -60,63 +60,63 @@ export function conj(inf, t = 'pp') {
 // classes: peq (pegável) fixo (estrutura) nat (natureza) ser (animal) sent (dá para sentar) pass (dá para atravessar)
 //          sub (dá para subir) abr (abre e fecha) pis (pisa-se) col (colhe-se) luz (dá luz) agua (é água) ilum (recebe luz)
 const NOMES_TXT = `
-m|amuleto|amuletos|peq|*
+m|amuleto|amuletos|peq|casa ruina
 m|relógio de bolso|relógios de bolso|peq met mini|*
-f|bússola|bússolas|peq met mini|*
-m|mapa|mapas|peq pap dobra|*
-m|diário|diários|peq pap|*
-m|caderno de anotações|cadernos de anotações|peq pap|*
-f|carta lacrada|cartas lacrada|peq pap dobra|*
-f|chave de ferro|chaves de ferro|peq met mini|*
-f|caixa de música|caixas de música|peq mad|*
-m|espelho de prata|espelhos de prata|peq met|*
-m|retrato|retratos|peq pap|*
-f|máscara|máscaras|peq mad|*
-m|lampião|lampiões|peq met luz|*
-m|sino|sinos|peq met|*
-f|flauta|flautas|peq mad|*
-m|cachimbo|cachimbos|peq mad|*
-f|bengala|bengalas|peq mad|*
-m|lenço bordado|lenços bordado|peq tec dobra|*
-m|manto|mantos|tec dobra|*
-m|chapéu|chapéus|peq tec|*
-m|cinto|cintos|peq tec|*
-m|sinete|sinetes|peq met mini|*
-f|pena de escrever|penas de escrever|peq mini|*
-m|ábaco|ábacos|peq mad|*
-f|balança|balanças|peq met|*
-f|luneta|lunetas|peq met|*
-m|candelabro|candelabros|met luz|*
-m|vaso antigo|vasos antigo|cer|*
-f|urna|urnas|cer|*
-m|relicário|relicários|peq met|*
-f|estatueta|estatuetas|peq ped|*
-f|boneca de pano|bonecas de pano|peq tec|*
-m|pião|piões|peq mad mini|*
-m|tabuleiro de xadrez|tabuleiros de xadrez|peq mad|*
-m|baralho|baralhos|peq pap|*
-f|moeda antiga|moedas antiga|peq met mini|*
-f|bolsa de moedas|bolsas de moedas|peq tec|*
-m|pente de marfim|pentes de marfim|peq mini|*
-m|frasco de perfume|frascos de perfume|peq vid|*
-m|frasco de remédio|frascos de remédio|peq vid|*
-f|caixa de chá|caixas de chá|peq mad|*
-f|garrafa de saquê|garrafas de saquê|peq vid|*
-f|partitura|partituras|peq pap|*
-m|quadro|quadros|mad|*
-f|colcha de retalhos|colchas de retalhos|tec dobra|*
-m|manuscrito|manuscritos|peq pap|*
-f|fotografia|fotografias|peq pap|*
-f|lanterna|lanternas|peq met luz|*
-f|vela de cera|velas de cera|peq cera luz|*
-f|caixa de cartas|caixas de cartas|peq mad pap|*
-m|álbum de fotografias|álbuns de fotografias|peq pap|*
-m|punhal|punhais|peq met|*
-f|adaga|adagas|peq met|*
-f|katana|katanas|met|*
-m|arco|arcos|mad|*
-m|cajado|cajados|mad|*
-m|rosário|rosários|peq mini|*
+f|bússola|bússolas|peq met mini|casa escola ruina
+m|mapa|mapas|peq pap dobra|casa escola ruina
+m|diário|diários|peq pap|casa escola
+m|caderno de anotações|cadernos de anotações|peq pap|casa escola
+f|carta lacrada|cartas lacrada|peq pap dobra|casa escola
+f|chave de ferro|chaves de ferro|peq met mini|casa ruina
+f|caixa de música|caixas de música|peq mad|casa
+m|espelho de prata|espelhos de prata|peq met|casa
+m|retrato|retratos|peq pap|casa
+f|máscara|máscaras|peq mad|casa ruina
+m|lampião|lampiões|peq met luz|casa rua ruina
+m|sino|sinos|peq met|casa jardim
+f|flauta|flautas|peq mad|casa jardim
+m|cachimbo|cachimbos|peq mad|casa
+f|bengala|bengalas|peq mad|casa rua
+m|lenço bordado|lenços bordado|peq tec dobra|casa
+m|manto|mantos|tec dobra|casa
+m|chapéu|chapéus|peq tec|casa rua
+m|cinto|cintos|peq tec|casa
+m|sinete|sinetes|peq met mini|casa
+f|pena de escrever|penas de escrever|peq mini|casa escola
+m|ábaco|ábacos|peq mad|casa escola
+f|balança|balanças|peq met|casa rua
+f|luneta|lunetas|peq met|casa escola
+m|candelabro|candelabros|met luz|casa ruina
+m|vaso antigo|vasos antigo|cer|casa jardim ruina
+f|urna|urnas|cer|casa ruina
+m|relicário|relicários|peq met|casa ruina
+f|estatueta|estatuetas|peq ped|casa jardim ruina
+f|boneca de pano|bonecas de pano|peq tec|casa
+m|pião|piões|peq mad mini|casa escola rua
+m|tabuleiro de xadrez|tabuleiros de xadrez|peq mad|casa escola
+m|baralho|baralhos|peq pap|casa escola
+f|moeda antiga|moedas antiga|peq met mini|casa ruina rua
+f|bolsa de moedas|bolsas de moedas|peq tec|casa rua
+m|pente de marfim|pentes de marfim|peq mini|casa
+m|frasco de perfume|frascos de perfume|peq vid|casa
+m|frasco de remédio|frascos de remédio|peq vid|casa escola
+f|caixa de chá|caixas de chá|peq mad|casa
+f|garrafa de saquê|garrafas de saquê|peq vid|casa
+f|partitura|partituras|peq pap|casa escola
+m|quadro|quadros|mad|casa escola
+f|colcha de retalhos|colchas de retalhos|tec dobra|casa
+m|manuscrito|manuscritos|peq pap|casa escola ruina
+f|fotografia|fotografias|peq pap|casa escola
+f|lanterna|lanternas|peq met luz|casa rua campo jardim
+f|vela de cera|velas de cera|peq cera luz|casa ruina
+f|caixa de cartas|caixas de cartas|peq mad pap|casa
+m|álbum de fotografias|álbuns de fotografias|peq pap|casa
+m|punhal|punhais|peq met|campo ruina
+f|adaga|adagas|peq met|campo ruina
+f|katana|katanas|met|campo casa
+m|arco|arcos|mad|campo
+m|cajado|cajados|mad|campo ruina mato
+m|rosário|rosários|peq mini|casa
 f|xícara|xícaras|peq cer|casa escola
 m|bule|bules|peq cer|casa
 f|tigela|tigelas|peq cer|casa escola
@@ -364,7 +364,7 @@ largar||peq
 examinar||peq fixo ser
 virar|nas mãos|peq
 apertar||peq
-limpar|com a manga|peq
+limpar|com a manga/na barra da camisa/com a ponta dos dedos/com cuidado|peq
 equilibrar|na palma da mão|mini
 devolver|ao lugar|peq
 soprar a poeira de||peq
@@ -384,13 +384,13 @@ afastar|do caminho|nat peq
 colher||col
 seguir com os olhos||ser
 espantar|com um gesto|ser
-medir|com os olhos|fixo nat
+medir|com os olhos/de cima a baixo/de longe|fixo nat
 bater de leve em||fixo
 passar os dedos por||fixo nat
 encostar o ombro em||fixo
 ajeitar||peq fixo
 arrastar||peq
-erguer|contra a luz|peq
+erguer|contra a luz/até a altura dos olhos/para ver melhor/com as duas mãos|peq
 cheirar||com veg
 esconder|atrás das costas|mini
 sacudir||peq tec
@@ -410,7 +410,7 @@ ficar olhando para||fixo nat ser peq
 aproximar-se de||fixo nat ser
 afastar-se de||fixo nat ser
 alisar||tec pap
-cutucar|com o pé|peq nat
+cutucar|com o pé/com a ponta do sapato/com um graveto|peq nat
 segurar com força||peq
 rodear||fixo nat
 encarar||fixo nat ser
@@ -424,7 +424,7 @@ export const VERBOS = VERBOS_TXT.trim().split('\n').map((l) => {
   const [v, resto, cl] = l.split('|');
   const se = /^se /.test(v) || /-se\b/.test(v);
   const partes = v.replace(/^se /, '').replace('-se', '').split(' ');
-  return { inf: partes[0], meio: partes.slice(1).join(' '), resto, cl: cl.split(' '), se };
+  return { inf: partes[0], meio: partes.slice(1).join(' '), resto, restos: resto && resto.includes('/') ? resto.split('/') : null, cl: cl.split(' '), se };
 });
 // gestos sem objeto (o corpo)
 const GESTOS_TXT = `
@@ -559,7 +559,7 @@ export const ASSUNTOS = {
     ['f', 'técnica nova', ['ainda está crua', 'cobra um preço alto', 'precisa de um nome melhor', 'funciona uma vez em cada três']],
     ['f', 'concentração', ['some quando o estômago ronca', 'melhora depois do chá', 'é metade da técnica']],
     ['m', 'corpo de criança', ['cansa antes da cabeça', 'não alcança a prateleira de cima', 'cresce mais devagar do que a energia']],
-    ['m', 'Azul', ['puxa coisas demais ao mesmo tempo', 'dobra o espaço por um segundo', 'ainda não obedece direito']],
+    ['m', 'Azul', ['puxa coisas demais de uma vez', 'dobra o espaço por um segundo', 'ainda não obedece direito']],
   ],
   perigo: [
     ['f', 'maldição do templo', ['deixou marcas que não somem', 'não estava sozinha', 'apareceu de novo perto da cidade', 'era mais velha do que parecia']],
@@ -622,11 +622,12 @@ export const PECAS = {
   lfim: ['tremia de leve', 'se espalhava pelo chão', 'mudava a cada minuto', 'deixava tudo mais quieto', 'mal chegava até o canto', 'desenhava riscos compridos', 'parecia mais velha do que o lugar', 'escorregava pelas paredes'],
   lmud: ['mudou de lugar', 'ficou mais fraca', 'tremeu um pouco', 'se apagou por um segundo', 'voltou mais forte'],
   amfim: ['ninguém parecia notar', 'era o único movimento', 'o resto ficava parado', 'o mundo seguia sem pressa', 'parecia que ia durar para sempre', 'ninguém se importava'],
-  dfim: ['tinha um arranhão comprido de um lado', 'era bonito de um jeito triste', 'parecia ter visto muita coisa', 'tinha marcas de mãos pequenas', 'estava ali havia anos', 'ocupava metade da vista', 'chamava a atenção sem motivo', 'parecia esperar alguma coisa', 'guardava marcas de outras épocas', 'tinha um ar de coisa esquecida', 'parecia menor de perto', 'carregava a poeira de muitos invernos'],
+  dfimPl: ['tinham marcas de outras épocas', 'pareciam esperar alguma coisa', 'estavam ali havia anos', 'chamavam a atenção sem motivo', 'pareciam menores de perto'],
+  dfim: ['tinha um arranhão comprido de um lado', 'parecia ter visto muita coisa', 'tinha marcas de mãos pequenas', 'estava ali havia anos', 'ocupava metade da vista', 'chamava a atenção sem motivo', 'parecia esperar alguma coisa', 'guardava marcas de outras épocas', 'tinha um ar de coisa esquecida', 'parecia menor de perto', 'carregava a poeira de muitos invernos'],
   lfim2: ['mal chegava ao chão', 'pintava tudo de outra cor', 'parecia mais fraca do que antes', 'se movia com o vento', 'deixava as sombras compridas'],
   det: ['sem pressa', 'teimosamente', 'como sempre', 'num ritmo que dava sono', 'de tempos em tempos', 'sem razão aparente'],
   par: ['uma lembrança', 'um aviso', 'uma casa antiga', 'o começo de alguma coisa', 'um sonho mal lembrado', 'uma pergunta'],
-  pdir: ['pensou ele', 'ele pensou', 'disse a si mesmo', 'repetiu por dentro', 'concluiu sem vontade', 'admitiu, a contragosto', 'lembrou de repente'],
+  pdir: ['pensou ele', 'ele pensou', 'disse a si mesmo', 'repetiu por dentro', 'concluiu sem vontade', 'admitiu, a contragosto', 'lembrou de repente', 'reconheceu', 'disse para si', 'achou, sem dizer nada', 'decidiu ali mesmo'],
   aval: ['Estranho', 'Engraçado', 'Injusto', 'Curioso', 'Ridículo', 'Absurdo', 'Previsível', 'Triste'],
   nin: ['parecia se importar', 'dizia nada', 'fazia nada a respeito', 'achava isso estranho', 'tocava no assunto', 'perguntava o porquê'],
   quaseRiu: ['quase riu de si mesmo', 'sentiu uma saudade boba', 'balançou a cabeça', 'não soube se ria ou não', 'achou tudo muito longe', 'sentiu falta de coisas pequenas'],
@@ -658,20 +659,38 @@ export function contrair(t) {
 const PEGA = new Set(['pegar', 'segurar', 'guardar', 'apertar', 'recolher', 'esconder', 'erguer', 'girar', 'equilibrar', 'virar', 'arrastar', 'sacudir']);
 const SOLTA = new Set(['largar', 'devolver', 'espalhar', 'chutar']);
 const POSSE = { donos: null, quem: null };
+// atributos que não podem valer juntos para a mesma coisa
+const CONFLITOS_ADJ = [
+  [['novo', 'bem cuidado', 'polido', 'liso'], ['velho', 'gasto', 'antigo', 'desbotado', 'enferrujado', 'lascado', 'rachado', 'amassado', 'remendado', 'torto de tanto uso', 'quebradiço', 'coberto de poeira', 'manchado', 'esquecido']],
+  [['frio', 'gelado'], ['morno', 'ainda quente']], [['úmido'], ['seco']], [['pesado'], ['leve']], [['estreito'], ['largo']], [['liso', 'polido'], ['áspero']],
+];
+export function compativel(adjs, a) { if (!adjs?.length) return true; for (const [X, Y] of CONFLITOS_ADJ) { if (X.includes(a) && adjs.some((b) => Y.includes(b))) return false; if (Y.includes(a) && adjs.some((b) => X.includes(b))) return false; } return true; }
 /** Quem está agindo agora e o mapa objeto → dono da cena (para não usar o que está com outro). */
 export function definirPosse(donos, quem) { POSSE.donos = donos; POSSE.quem = quem; }
+/** Mundo da obra (Parte 25): inventário persistente da cena — número, atributo e estado das coisas não mudam sozinhos. */
+const MUNDO = { W: null };
+export function definirMundo(W) { MUNDO.W = W; }
+/** Nomes de um ambiente, sem filtro de inventário (usado para povoar os lugares). */
+export const nomesDoAmbiente = (amb, cls) => NOMES.filter((n) => (n.amb.includes('*') || amb.some((a) => n.amb.includes(a))) && (!cls || cls.some((c) => n.cl.includes(c))));
 export function criarProsa(rnd, escolher, hooks = {}) {
   const um = (l, k) => escolher(l, k);
   const chance = (p) => rnd() < p;
-  const nomesDe = (amb, cls) => NOMES.filter((n) => (n.amb.includes('*') || amb.some((a) => n.amb.includes(a))) && (!cls || cls.some((c) => n.cl.includes(c))));
+  const nomesDe = (amb, cls) => { const b = nomesDoAmbiente(amb, cls); if (!MUNDO.W) return b; const f = b.filter((n) => MUNDO.W.aceitaNome(n)); return f.length ? f : b.filter((n) => !MUNDO.W.espiar(n)?.estado.sumiu); };
+  /** Instância da coisa na cena: o número pedido só vale na primeira vez; depois fica o da instância. */
+  // coisas contáveis (portáteis e fixas) ficam com número e atributo fixos; seres e elementos soltos da paisagem
+  // (corvos, folhas, pétalas, musgo) existem em quantidade, e "um corvo" / "os corvos" não se contradizem
+  const COLETIVO = (n) => ['ser', 'nat', 'veg', 'pis', 'col'].some((c) => n.cl.includes(c)) && !n.cl.includes('fixo');
+  const I = (n, pl) => { if (!MUNDO.W) return null; const i = MUNDO.W.inst(n, pl); if (MUNDO.W.exp?.plLivre) return { pl, adjs: (i.adjs ||= []) }; return COLETIVO(n) ? { pl, adjs: (i.adjs ||= []), coletivo: true } : i; };
   const achar = (s) => NOMES.find((n) => n.s === s);
 
   /** Sintagma nominal: artigo + nome (+ adjetivo). */
-  function sn(n, { def = true, pl = false, adj = 0.35 } = {}) {
+  function sn(n, { def = true, pl = false, adj = 0.35, i = null } = {}) {
+    if (i) pl = i.pl;
     let t = `${art(n, pl, def)} ${pl ? n.p : n.s}`;
     if (chance(adj)) {
-      const as = ADJETIVOS.filter((a) => a.cl.some((c) => n.cl.includes(c)) && ![a.m, a.f].some((x) => (' ' + n.s + ' ' + n.p + ' ').includes(' ' + x.split(' ')[0].slice(0, -1))));
-      if (as.length) t += ' ' + concordar(um(as, 'adj'), n.g, pl);
+      // a mesma coisa pode ganhar outros atributos, mas nunca um que contradiga o que já foi dito (polida × enferrujada)
+      const as = ADJETIVOS.filter((a) => a.cl.some((c) => n.cl.includes(c)) && ![a.m, a.f].some((x) => (' ' + n.s + ' ' + n.p + ' ').includes(' ' + x.split(' ')[0].slice(0, -1))) && (!i || MUNDO.W?.exp?.adjLivre || (i.adjs?.length >= (MUNDO.W?.exp?.capAdj || 3) ? i.adjs.includes(a.m) : compativel(i.adjs, a.m))));
+      if (as.length) { const a = um(as, 'adj'); if (i) { (i.adjs ||= []); if (!i.adjs.includes(a.m)) i.adjs.push(a.m); } t += ' ' + concordar(a, n.g, pl); }
     }
     return t;
   }
@@ -688,11 +707,14 @@ export function criarProsa(rnd, escolher, hooks = {}) {
       const daCena = props ? cand.filter((n) => props.includes(n.s)) : [];
       if (props && !daCena.length && k < 6) continue;
       const n = daCena.length && chance(0.8) ? um(daCena, 'prop') : um(cand, 'obj' + v.inf);
-      const pl = n.cl.includes('peq') ? chance(0.15) : chance(0.1);
-      const obj = sn(n, { def: chance(0.75), pl });
+      const i = I(n, n.cl.includes('peq') ? chance(0.15) : chance(0.1));
+      const pl = i ? i.pl : (n.cl.includes('peq') ? chance(0.15) : chance(0.1));
+      const obj = sn(n, { def: chance(0.75), pl, i });
       const verbo = conj(v.inf, tempo) + (v.meio ? ' ' + v.meio : '');
       if (donos && quem) { if (PEGA.has(v.inf)) donos[n.s] = quem; else if (SOLTA.has(v.inf)) delete donos[n.s]; }
-      return { texto: `${v.se ? 'se ' : ''}${verbo} ${obj}${v.resto ? ' ' + v.resto : ''}`, nome: n, verbo: v.inf };
+      if (i && MUNDO.W) MUNDO.W.efeitoVerbo(v.inf, i, quem);
+      const resto = v.restos ? um(v.restos, 'resto' + v.inf) : v.resto;
+      return { texto: `${v.se ? 'se ' : ''}${verbo} ${obj}${resto ? ' ' + resto : ''}`, nome: n, verbo: v.inf };
     }
     return null;
   }
@@ -704,10 +726,10 @@ export function criarProsa(rnd, escolher, hooks = {}) {
       const cand = nomesDe(amb).filter((n) => a.quem.includes(n.s));
       if (!cand.length) continue;
       const n = um(cand, 'ambn' + a.inf);
-      const pl = chance(0.3);
+      const i = I(n, chance(0.3)); const pl = i ? i.pl : chance(0.3);
       const t = tempo === 'pp' ? (pl ? 'ppl' : 'pp') : (pl ? 'impl' : 'imp');
       const extra = chance(0.4) ? ' ' + um(onde(amb), 'onde') : '';
-      return `${sn(n, { pl, adj: 0.25 })} ${conj(a.inf, t)}${extra}`;
+      return `${sn(n, { pl, adj: 0.25, i })} ${conj(a.inf, t)}${extra}`;
     }
     return null;
   }
@@ -717,17 +739,20 @@ export function criarProsa(rnd, escolher, hooks = {}) {
       const fontes = nomesDe(amb).filter((n) => s.fontes.includes(n.s));
       if (!fontes.length) continue;
       const f = um(fontes, 'somf' + s.s);
-      const pl = chance(0.3);
+      const fi = I(f, chance(0.3)); const pl = fi ? fi.pl : chance(0.3);
       return `${s.g === 'f' ? 'a' : 'o'} ${s.s} de ${art(f, pl)} ${pl ? f.p : f.s}`;
     }
     return null;
   }
-  function cheiro(amb) { const base = amb.flatMap((a) => CHEIRO_AMB[a] || []); const l = base.length ? base : CHEIROS; const a = um(l, 'ch'); let b = um(l, 'ch'); if (b === a) b = um(CHEIROS, 'ch2'); return chance(0.5) ? `cheiro de ${a}` : `cheiro de ${a} e ${b}`; }
+  function cheiro(amb) { const base = amb.flatMap((a) => CHEIRO_AMB[a] || []); const l = base.length ? base : CHEIROS; const a = um(l, 'ch'); let b = um(l, 'ch'); if (b === a) b = um(CHEIROS, 'ch2'); const h = um(['cheiro', 'cheiro', 'odor', 'aroma'], 'chh'); return chance(0.5) ? `${h} de ${a}` : `${h} de ${a} e ${b}`; }
   function luz(amb) {
     const l = um(LUZES, 'luz');
-    const fontes = nomesDe(amb, ['ilum', 'luz', 'agua']);
+    // luz apagada não ilumina; de dia, a luz vem de fora e cai sobre as coisas fixas do lugar
+    const W = MUNDO.W, dia = W && W.sit.hora !== 'noite';
+    const fontes = nomesDe(amb, dia ? ['ilum', 'luz', 'agua', 'fixo'] : ['ilum', 'luz', 'agua']).filter((f) => !(W && f.cl.includes('luz') && !W.acesa(W.espiar(f) || {})));
     const f = fontes.length ? um(fontes, 'luzf' + l.s) : null;
-    return f ? `${l.g === 'f' ? 'a' : 'o'} ${l.s} ${f.cl.includes('luz') ? 'de' : 'sobre'} ${art(f, false)} ${f.s}` : null;
+    if (!f) return null; const fi = I(f, false); const pl = fi ? fi.pl : false;
+    return `${l.g === 'f' ? 'a' : 'o'} ${l.s} ${f.cl.includes('luz') ? 'de' : 'sobre'} ${art(f, pl)} ${pl ? f.p : f.s}`;
   }
 
   // ── frases de descrição do lugar (5 sentidos), com moldes variados
@@ -737,16 +762,16 @@ export function criarProsa(rnd, escolher, hooks = {}) {
       () => s && `Dava para ouvir ${s} ${um(onde(amb), 'onde')}.`,
       () => s && a && l && `${cap1(s)} vinha ${um(onde(amb), 'onde')}; ${a}, e ${l} ${um(PECAS.lfim2, 'lfim2')}.`,
       () => a && `Tudo parecia parado, a não ser por um detalhe: ${a} ${um(onde(amb), 'onde')}, ${um(PECAS.det, 'det')}.`,
-      () => c && s && `O ${c} se misturava ${contrair('a ' + s)}, e por um instante aquilo pareceu ${um(PECAS.par, 'par')}.`,
-      () => s && `${cap1(s)} chegava de longe, ${um(PECAS.sfim, 'sfim')}.`,
-      () => s && a && `Em algum lugar, ${a}, e ${s} ${um(PECAS.resp, 'resp')}.`,
+      () => c && s && `O ${c} se misturava ${contrair('a ' + s)}, e ${um(['por um instante aquilo pareceu', 'por um segundo aquilo lembrou', 'sem motivo nenhum aquilo lembrou'], 'pip')} ${um(PECAS.par, 'par')}.`,
+      () => s && `${cap1(s)} ${um(['chegava de longe', 'vinha de longe', 'soava ao longe', 'chegava abafado', 'vinha de algum lugar'], 'cdl')}, ${um(PECAS.sfim, 'sfim')}.`,
+      () => s && a && `${um(['Em algum lugar', 'Não muito longe', 'Num canto qualquer', 'Por perto'], 'eal')}, ${a}, e ${s} ${um(PECAS.resp, 'resp')}.`,
       () => `Havia no ar um ${c}.`,
       () => `O ${c} ${um(PECAS.chfim, 'chfim')}.`,
       () => l && `${cap1(l)} ${um(PECAS.lfim, 'lfim')}.`,
       () => a && `${cap1(a)}.`,
       () => a2 && l && `${cap1(a2)}, e ${l} ${um(PECAS.lmud, 'lmud')}.`,
       () => a && `Lá fora, ${a}; ${um(PECAS.amfim, 'amfim')}.`,
-      () => { const n = um(nomesDe(amb, ['fixo', 'nat']), 'desc'); return n && `${cap1(sn(n, { adj: 1 }))} ${um(PECAS.dfim, 'dfim')}.`; },
+      () => { const n = um(nomesDe(amb, ['fixo', 'nat']), 'desc'); if (!n) return null; const i = I(n, false); const pl = i ? i.pl : false; return `${cap1(sn(n, { adj: 1, i }))} ${pl ? um(PECAS.dfimPl, 'dfimPl') : um(PECAS.dfim, 'dfim')}.`; },
     ];
     return tentarMoldes(moldes, 'desc', ctx);
   }
@@ -773,7 +798,7 @@ export function criarProsa(rnd, escolher, hooks = {}) {
       () => `${cap1(su)} ${ge}.`,
       () => `${um(['Ele esperou.', 'Nada aconteceu.', 'Silêncio.', 'Ninguém veio.', 'Só isso.', 'Ainda não.', 'Quase.', 'Bom.', 'Pronto.', 'Paciência.'], 'curto')}`,
       () => `${cap1(su)} ${um(['riu', 'suspirou', 'esperou', 'parou', 'piscou', 'hesitou', 'se calou', 'desistiu', 'insistiu', 'recomeçou'], 'curto2')}.`,
-      () => v1 && g && a && v1.nome !== g.nome && `${um(SUB_TEMPO, 'sub')}, ${su} ${v1.texto}, ${g.texto}, e por um momento ${a}.`,
+      () => v1 && g && a && v1.nome !== g.nome && `${um(SUB_TEMPO, 'sub')}, ${su} ${v1.texto}, ${g.texto}, e ${um(['por um momento', 'por um segundo', 'de repente', 'logo em seguida'], 'pum')} ${a}.`,
       () => v1 && a2 && `${cap1(su)} ${v1.texto} e ficou ${um(ESTADOS, 'est')}, enquanto ${a2.replace(/^(\S+ \S+)/, '$1')} ${um(onde(amb), 'onde')}.`,
       () => v1 && v2 && g && v1.nome !== v2.nome && `${cap1(su)} ${v1.texto}, depois ${v2.texto} e, ${g.texto}, ficou ${um(ESTADOS, 'est')}.`,
       () => v1 && `${cap1(su)} ${v1.texto}, mas a cabeça estava em outro lugar, ${um(PECAS.cab, 'cab')}.`,
@@ -799,10 +824,10 @@ export function criarProsa(rnd, escolher, hooks = {}) {
       () => `Antes, a vida era ${va} ${vq}. Agora havia ${o}, e ${o} ${pr}.`,
       () => `${um(PECAS.aval, 'aval')}: ${o} ${pr}, e ninguém ${um(PECAS.nin, 'nin')}.`,
       () => `${cap1(su)} se perguntou por quanto tempo ainda seria assim, se ${o} ${pr}.`,
-      () => (hooks.humor ? hooks.humor() >= -0.1 : true) && `${cap1(su)} se lembrou de ${va} ${vq} e ${um(PECAS.quaseRiu, 'qr')}.`,
+      () => (hooks.humor ? hooks.humor() >= -0.1 : true) && `${cap1(su)} ${um(['se lembrou de', 'lembrou de repente de', 'voltou a pensar em'], 'slde')} ${va} ${vq} e ${um(PECAS.quaseRiu, 'qr')}.`,
       // o sentimento citado é o que o personagem sente agora (afeto.js); sem emoção viva, a frase não é usada
       () => { const se = hooks.sentimento ? hooks.sentimento() : um(PECAS.sentimento, 'sent'); return se && se !== 'medo' && `Não era medo. Era outra coisa, mais parecida com ${se}, e tinha a ver com ${o}.`; },
-      () => `${cap1(su)} tentou não pensar ${contrair('em ' + o)}; ${um(PECAS.conseguiu, 'cons')}, porque ${o} ${pr}.`,
+      () => `${cap1(su)} ${um(['tentou não pensar', 'fez força para não pensar', 'procurou não pensar'], 'tnp')} ${contrair('em ' + o)}; ${um(PECAS.conseguiu, 'cons')}, porque ${o} ${pr}.`,
       () => `Talvez ${o} ${pr}. ${um(PECAS.talvezFim, 'tf')}`,
       () => { const co = hooks.corpo ? hooks.corpo() : um(PECAS.corpo, 'corpo'); return co && `${cap1(su)} sentiu ${co} ao lembrar que ${o} ${pr}.`; },
       () => `Quando era adulto, em outro corpo, ${su} ${um(PECAS.adulto, 'adulto')}; agora tinha cinco palmos de altura e ${o} ${pr}.`,

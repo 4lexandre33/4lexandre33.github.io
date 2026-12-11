@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      2.0.0
+// @version      2.1.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -289,7 +289,7 @@
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "2.0.0";
+  var VERSAO = "2.1.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -7541,65 +7541,76 @@ N11.extincao 0.5: sumir desaparecer
     return { mapa: Object.fromEntries(mapa), ligacoes: unicas };
   }
 
+  // engine/src/arcos.js
+  var FORMAS2 = {
+    ascensao: { nome: "Ascensão", descricao: "da má à boa sorte", f: (t) => -Math.cos(Math.PI * t) },
+    declinio: { nome: "Declínio", descricao: "da boa à má sorte (tragédia)", f: (t) => Math.cos(Math.PI * t) },
+    icaro: { nome: "Ícaro", descricao: "sobe e depois cai", f: (t) => -Math.cos(2 * Math.PI * t) },
+    edipo: { nome: "Édipo", descricao: "cai, sobe e cai de novo", f: (t) => Math.cos(3 * Math.PI * t) },
+    cinderela: { nome: "Cinderela", descricao: "sobe, cai e sobe", f: (t) => -Math.cos(3 * Math.PI * t) },
+    homemNoBuraco: { nome: "Homem no buraco", descricao: "cai e depois sobe", f: (t) => Math.cos(2 * Math.PI * t) }
+  };
+  var NOMES_FORMAS = Object.keys(FORMAS2);
+
   // engine/src/prosa.js
   var NOMES_TXT = `
-m|amuleto|amuletos|peq|*
+m|amuleto|amuletos|peq|casa ruina
 m|relógio de bolso|relógios de bolso|peq met mini|*
-f|bússola|bússolas|peq met mini|*
-m|mapa|mapas|peq pap dobra|*
-m|diário|diários|peq pap|*
-m|caderno de anotações|cadernos de anotações|peq pap|*
-f|carta lacrada|cartas lacrada|peq pap dobra|*
-f|chave de ferro|chaves de ferro|peq met mini|*
-f|caixa de música|caixas de música|peq mad|*
-m|espelho de prata|espelhos de prata|peq met|*
-m|retrato|retratos|peq pap|*
-f|máscara|máscaras|peq mad|*
-m|lampião|lampiões|peq met luz|*
-m|sino|sinos|peq met|*
-f|flauta|flautas|peq mad|*
-m|cachimbo|cachimbos|peq mad|*
-f|bengala|bengalas|peq mad|*
-m|lenço bordado|lenços bordado|peq tec dobra|*
-m|manto|mantos|tec dobra|*
-m|chapéu|chapéus|peq tec|*
-m|cinto|cintos|peq tec|*
-m|sinete|sinetes|peq met mini|*
-f|pena de escrever|penas de escrever|peq mini|*
-m|ábaco|ábacos|peq mad|*
-f|balança|balanças|peq met|*
-f|luneta|lunetas|peq met|*
-m|candelabro|candelabros|met luz|*
-m|vaso antigo|vasos antigo|cer|*
-f|urna|urnas|cer|*
-m|relicário|relicários|peq met|*
-f|estatueta|estatuetas|peq ped|*
-f|boneca de pano|bonecas de pano|peq tec|*
-m|pião|piões|peq mad mini|*
-m|tabuleiro de xadrez|tabuleiros de xadrez|peq mad|*
-m|baralho|baralhos|peq pap|*
-f|moeda antiga|moedas antiga|peq met mini|*
-f|bolsa de moedas|bolsas de moedas|peq tec|*
-m|pente de marfim|pentes de marfim|peq mini|*
-m|frasco de perfume|frascos de perfume|peq vid|*
-m|frasco de remédio|frascos de remédio|peq vid|*
-f|caixa de chá|caixas de chá|peq mad|*
-f|garrafa de saquê|garrafas de saquê|peq vid|*
-f|partitura|partituras|peq pap|*
-m|quadro|quadros|mad|*
-f|colcha de retalhos|colchas de retalhos|tec dobra|*
-m|manuscrito|manuscritos|peq pap|*
-f|fotografia|fotografias|peq pap|*
-f|lanterna|lanternas|peq met luz|*
-f|vela de cera|velas de cera|peq cera luz|*
-f|caixa de cartas|caixas de cartas|peq mad pap|*
-m|álbum de fotografias|álbuns de fotografias|peq pap|*
-m|punhal|punhais|peq met|*
-f|adaga|adagas|peq met|*
-f|katana|katanas|met|*
-m|arco|arcos|mad|*
-m|cajado|cajados|mad|*
-m|rosário|rosários|peq mini|*
+f|bússola|bússolas|peq met mini|casa escola ruina
+m|mapa|mapas|peq pap dobra|casa escola ruina
+m|diário|diários|peq pap|casa escola
+m|caderno de anotações|cadernos de anotações|peq pap|casa escola
+f|carta lacrada|cartas lacrada|peq pap dobra|casa escola
+f|chave de ferro|chaves de ferro|peq met mini|casa ruina
+f|caixa de música|caixas de música|peq mad|casa
+m|espelho de prata|espelhos de prata|peq met|casa
+m|retrato|retratos|peq pap|casa
+f|máscara|máscaras|peq mad|casa ruina
+m|lampião|lampiões|peq met luz|casa rua ruina
+m|sino|sinos|peq met|casa jardim
+f|flauta|flautas|peq mad|casa jardim
+m|cachimbo|cachimbos|peq mad|casa
+f|bengala|bengalas|peq mad|casa rua
+m|lenço bordado|lenços bordado|peq tec dobra|casa
+m|manto|mantos|tec dobra|casa
+m|chapéu|chapéus|peq tec|casa rua
+m|cinto|cintos|peq tec|casa
+m|sinete|sinetes|peq met mini|casa
+f|pena de escrever|penas de escrever|peq mini|casa escola
+m|ábaco|ábacos|peq mad|casa escola
+f|balança|balanças|peq met|casa rua
+f|luneta|lunetas|peq met|casa escola
+m|candelabro|candelabros|met luz|casa ruina
+m|vaso antigo|vasos antigo|cer|casa jardim ruina
+f|urna|urnas|cer|casa ruina
+m|relicário|relicários|peq met|casa ruina
+f|estatueta|estatuetas|peq ped|casa jardim ruina
+f|boneca de pano|bonecas de pano|peq tec|casa
+m|pião|piões|peq mad mini|casa escola rua
+m|tabuleiro de xadrez|tabuleiros de xadrez|peq mad|casa escola
+m|baralho|baralhos|peq pap|casa escola
+f|moeda antiga|moedas antiga|peq met mini|casa ruina rua
+f|bolsa de moedas|bolsas de moedas|peq tec|casa rua
+m|pente de marfim|pentes de marfim|peq mini|casa
+m|frasco de perfume|frascos de perfume|peq vid|casa
+m|frasco de remédio|frascos de remédio|peq vid|casa escola
+f|caixa de chá|caixas de chá|peq mad|casa
+f|garrafa de saquê|garrafas de saquê|peq vid|casa
+f|partitura|partituras|peq pap|casa escola
+m|quadro|quadros|mad|casa escola
+f|colcha de retalhos|colchas de retalhos|tec dobra|casa
+m|manuscrito|manuscritos|peq pap|casa escola ruina
+f|fotografia|fotografias|peq pap|casa escola
+f|lanterna|lanternas|peq met luz|casa rua campo jardim
+f|vela de cera|velas de cera|peq cera luz|casa ruina
+f|caixa de cartas|caixas de cartas|peq mad pap|casa
+m|álbum de fotografias|álbuns de fotografias|peq pap|casa
+m|punhal|punhais|peq met|campo ruina
+f|adaga|adagas|peq met|campo ruina
+f|katana|katanas|met|campo casa
+m|arco|arcos|mad|campo
+m|cajado|cajados|mad|campo ruina mato
+m|rosário|rosários|peq mini|casa
 f|xícara|xícaras|peq cer|casa escola
 m|bule|bules|peq cer|casa
 f|tigela|tigelas|peq cer|casa escola
@@ -7840,7 +7851,7 @@ largar||peq
 examinar||peq fixo ser
 virar|nas mãos|peq
 apertar||peq
-limpar|com a manga|peq
+limpar|com a manga/na barra da camisa/com a ponta dos dedos/com cuidado|peq
 equilibrar|na palma da mão|mini
 devolver|ao lugar|peq
 soprar a poeira de||peq
@@ -7860,13 +7871,13 @@ afastar|do caminho|nat peq
 colher||col
 seguir com os olhos||ser
 espantar|com um gesto|ser
-medir|com os olhos|fixo nat
+medir|com os olhos/de cima a baixo/de longe|fixo nat
 bater de leve em||fixo
 passar os dedos por||fixo nat
 encostar o ombro em||fixo
 ajeitar||peq fixo
 arrastar||peq
-erguer|contra a luz|peq
+erguer|contra a luz/até a altura dos olhos/para ver melhor/com as duas mãos|peq
 cheirar||com veg
 esconder|atrás das costas|mini
 sacudir||peq tec
@@ -7886,7 +7897,7 @@ ficar olhando para||fixo nat ser peq
 aproximar-se de||fixo nat ser
 afastar-se de||fixo nat ser
 alisar||tec pap
-cutucar|com o pé|peq nat
+cutucar|com o pé/com a ponta do sapato/com um graveto|peq nat
 segurar com força||peq
 rodear||fixo nat
 encarar||fixo nat ser
@@ -7900,7 +7911,7 @@ arrumar||peq fixo
     const [v, resto, cl] = l.split("|");
     const se = /^se /.test(v) || /-se\b/.test(v);
     const partes2 = v.replace(/^se /, "").replace("-se", "").split(" ");
-    return { inf: partes2[0], meio: partes2.slice(1).join(" "), resto, cl: cl.split(" "), se };
+    return { inf: partes2[0], meio: partes2.slice(1).join(" "), resto, restos: resto && resto.includes("/") ? resto.split("/") : null, cl: cl.split(" "), se };
   });
   var GESTOS_TXT = `
 respirar fundo

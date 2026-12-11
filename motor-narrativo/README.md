@@ -589,3 +589,45 @@ Os capítulos da saga têm o mesmo fôlego do piloto: 8–9 cenas, com a cena ce
 - *Memória:* a medida chegou a 650 MB no fim, mas esse número inclui o conjunto de 4-gramas guardado pela própria ferramenta de medida. O consumo do motor sozinho não foi isolado.
 - *Expressões emocionais:* são 5.420, abaixo da meta de 20 mil.
 - *Não feito:* universo separado do motor (só existe o piloto Jujutsu); memória hierárquica; plantar e colher a centenas de capítulos de distância; personagens que envelhecem ou morrem; Web Worker; exportar em .epub; retomar uma obra parada.
+
+## v2.1 · O mundo como banco de dados, funções do narrador e as seis formas de arco
+
+**Por que.** Uma sonda nova mede a continuidade dentro de cada cena. A releitura antiga não pegava esses erros, porque lia o texto sem consultar o mundo do gerador. Na v2.0, a mesma coisa mudava de atributo dentro da cena (uma lamparina "enferrujada" virava "polida") e de número (de "uma lamparina" para "as lamparinas"). Algumas frases pressupunham o que não existia: chá que esfriava sem chá na cena, alguém dormindo no banco de trás durante uma caminhada.
+
+**O modelo** (`engine/src/mundo.js`), em camadas que servem para qualquer história:
+- **Do abstrato ao concreto:** ontologia universal (ser, coisa, substância, lugar, informação, evento…) → tipos com herança (coisa → portátil → escrito) → instâncias → situação atual (lugar, quem está, hora, clima, inventário).
+- **Inventário:** cada lugar recebe um inventário na primeira visita e o mantém. Cada coisa citada vira uma instância com número fixo na cena, atributos que não podem se contradizer, estado (aceso, aberto, quebrado, sumido), zona e dono. As luzes seguem a hora até alguém acender ou apagar.
+- **O que cada coisa proporciona:** sentar, abrir, acender, esconder, ler… herdado pelo tipo, com pré-condições e efeitos. O site responde "o que dá para fazer aqui".
+- **Requisitos das frases:** uma frase que pressupõe algo só sai se a situação tiver aquilo (chá, chuva, lago, veículo, sol).
+- **Eventos com pré-condições:** o modelo sabe quais estão disponíveis na situação atual e quais um evento libera. Exemplo de cadeia: achar algo escondido → investigar a origem; a luz falha → acender de novo; algo some → volta. Há também relógios (festival, mudança de estação). Tudo fica numa linha do tempo de causa e efeito.
+- **Ficha mental:** o que cada um **tem, deve, precisa, quer, sabe e lembra**. A memória guarda episódios com lugar, companhia, emoção e importância. Uma lembrança é disparada pelo lugar ou por quem está presente ("Foi ali mesmo, semanas antes, que ele tentou…").
+- **Funções do narrador:** cada frase sai marcada com a função (representar, enunciar, descrever, interiorizar, expor, estruturar, focalizar, avaliar) e com a fonte no modelo. Pesos mudam a mistura das funções. A exposição acontece uma vez e só quando a cena pede (quem entra pela primeira vez, lugar novo, técnica).
+- **Consultas:** `consultarMundo(obra.mundo, 'onde está a lanterna?')`, além de "o que tem em…", "o que dá para fazer em…" e "o que Gojo lembra?".
+
+**As seis formas de arco** (`engine/src/arcos.js`). Matthew Jockers (Nebraska) e o Laboratório de História Computacional de Vermont (Reagan e colegas) mediram o sentimento ao longo de milhares de romances. Chegaram a seis formas: ascensão, declínio, Ícaro, Édipo, Cinderela e homem no buraco. O motor usa essas formas nos dois sentidos:
+- **Para gerar:** `arco: 'icaro'` faz a sorte-alvo de cada capítulo puxar os desfechos, e as emoções acompanham.
+- **Para ler:** `arcoEmocional(texto)` mede o sentimento por janela, suaviza com transformada de cosseno (como o Syuzhet) e compara a curva com as seis formas.
+
+O site mostra a forma pedida, a curva dos desfechos e a curva lida no texto. Também lê o arco de qualquer texto colado na análise.
+
+**Medidas (v2.0 → v2.1).**
+
+| Medida | v2.0 | v2.1 |
+|---|---|---|
+| Sonda de cena (20 capítulos): atributos que se contradizem, por cena | 0,593 | 0 |
+| Sonda de cena: coisas contáveis que trocam singular ↔ plural, por cena | 3,24 | 0,19 |
+| 30 capítulos, semente gojo: nota média / capítulos abaixo de 80 | 84,20 / 5 | 85,51 / 1 |
+| 30 capítulos, semente p: nota média / capítulos abaixo de 80 | 84,82 / 1 | 85,37 / 0 |
+| 120 capítulos, semente p: nota média / capítulos abaixo de 80 | 83,84 / 8 | 84,42 / 8 |
+
+- **Arcos, 6 formas × 2 sementes, 24 capítulos:** a curva dos desfechos segue a forma pedida em 12 de 12 casos. A leitura do texto acerta 11 de 12; Ícaro foi lido como ascensão, com correlação 0,66.
+- **Pesos das funções do narrador:** "mais interior" leva interiorizar de 14,7% para 18,5%. "Mais ação" leva representar de 53% para 63%.
+- **Um teste antes/depois evitou uma piora:** a primeira versão do inventário derrubou a nota de 84,8 para 81,2 (semente p). As causas foram o número sempre fixo, um atributo único por coisa e as luzes apagadas de dia. Corrigi com número fixo só dentro da cena, atributos compatíveis em vez de um só, e luz do dia sobre as coisas fixas. Também dei mais variedade às frases que mais se repetiam.
+
+**Limites honestos.**
+- **Sonda:** "coisas citadas uma vez" continua em cerca de 65%. Restringir o inventário baixava esse número, mas derrubava a nota em 2 a 3 pontos (a mesma janela citada 30 vezes), por isso ficou sem restrição.
+- **Coletivos:** corvos, folhas e pétalas podem variar de número sem contradição, então não entram na regra.
+- **Arco lido no texto:** é heurístico (palavras de sentimento) e fica instável em obras curtas; abaixo de uns 12 capítulos pode errar.
+- **Universo:** ainda é o piloto Jujutsu. O modelo é genérico, mas o pacote de outro universo não foi feito.
+- **Eventos:** são 16 esquemas, abaixo da meta de 1.000. Cada um se multiplica pelas coisas e lugares que cabem no papel.
+- **O leitor não reconstrói o mundo do texto colado:** a releitura cruzada (V3) não foi feita.
