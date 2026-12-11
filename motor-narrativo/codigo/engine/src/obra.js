@@ -16,7 +16,14 @@ import { gerador } from './escritor.js';
 import { UNIVERSOS } from './universos.js';
 
 import { criarEnredo } from './enredo.js';
-import { criarProsa, definirPosse, QUANDO as QUANDO2, MODO as MODO2 } from './prosa.js';
+import { criarProsa, definirPosse, QUANDO as QUANDO2, MODO as MODO2, VIDA_ANTERIOR as VIDA2 } from './prosa.js';
+import { criarAfeto, EMOCOES, POSITIVAS as POS_EMO, NEGATIVAS as NEG_EMO } from './afeto.js';
+import { criarMotivos } from './motivos.js';
+import { criarObstaculos } from './obstaculos.js';
+// K1: palavras de emoção que não podem aparecer em frase comum se o humor do protagonista for o oposto
+const POS_RX = /(^|[^\p{L}])(sorri\p{L}*|riu|ria|riam|rindo|risada\p{L}*|alegr\p{L}*|feliz\p{L}*|content\p{L}*|aliviad\p{L}*|achou graça|quase riu|satisfeit\p{L}*|animad\p{L}*)(?![\p{L}])/iu;
+const NEG_RX = /(^|[^\p{L}])(chor\p{L}*|lágrima\p{L}*|desesper\p{L}*|trist\p{L}*|apavor\p{L}*|angústia|amargur\p{L}*)(?![\p{L}])/iu;
+const DOR_FERIDO = ['O ombro ainda latejava a cada movimento mais brusco.', 'O ferimento repuxava quando ele esquecia e esticava o braço.', 'Cada passo lembrava a luta: o corpo ainda não tinha perdoado.', 'Doía para respirar fundo, e ele respirava raso de propósito.', 'O curativo estava úmido de novo; ele fingiu não perceber.'];
 const VAZIAS2 = new Set('a o as os um uma uns umas de da do das dos em na no nas nos por pela pelo para com sem e ou mas que se como quando onde porque já não nem mais muito tão também só ainda então ele ela eles elas seu sua dele dela isso isto aquilo esse essa este esta aquele aquela era foi ser estava tinha havia é são ao aos à às num numa'.split(' '));
 const FIGURANTES = {
   casa: ['uma serva', 'um guarda do clã', 'a velha cozinheira', 'um mensageiro', 'uma criada nova', 'o mordomo'],
@@ -278,6 +285,17 @@ export function* gerarObra(opcoes = {}) {
   const mudarRel = (a, b, campo, d, cap0, causa) => { const r = rel(a, b); const antes = r[campo]; r[campo] = Math.max(-10, Math.min(10, r[campo] + d)); registro.push({ capitulo: cap0, entidade: P[a].nome, componente: `relação com ${P[b].nome} · ${campo}`, antes, depois: r[campo], causa }); };
   const registro = [];
   const E = criarEnredo(P, rnd, (l, k) => escolher(l, k), opcoes);
+  // Parte 23: afeto (emoção, humor, temperamento), motivos (16 desejos, hierarquia ser → ação), obstáculos e gatilhos
+  let capAtual = 1;
+  const AF = criarAfeto(P, rnd, (l, k) => escolher(l, k), (a, b, campo, d, causa) => mudarRel(a, b, campo, d, capAtual, causa));
+  const MOT = criarMotivos(P, rnd, (l, k) => escolher(l, k));
+  const OB = criarObstaculos(rnd, (l, k) => escolher(l, k));
+  const saberes = {}; // K3: quem sabe de cada fato (o protagonista sabe tudo o que viveu)
+  let barradosK3 = 0;
+  const ultimoPorPai = new Map(); // último desfecho por objetivo maior (para o alívio: deu certo depois de dar errado)
+  const pensadosObra = new Set();
+  const NOMES_RX = new RegExp('(^|[^\\p{L}])(' + U.elenco.flatMap((p) => [p.nome, ...(p.apelidos || [])]).concat(['ele', 'ela', 'Ele', 'Ela']).map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).sort((a, b) => b.length - a.length).join('|') + ')(?![\\p{L}])', 'gu');
+  const adaptacoes = {}; // A6: frase de adaptação do oponente, a usar no próximo encontro
   // diretor por objetivos (D4): depois do piloto, cada capítulo nasce do objetivo mais urgente
   const ARCO_POR_TIPO = { treino: ARCO[0], investigacao: ARCO[1], luta: ARCO[2], conversa: ARCO[3], politica: ARCO[4], dano: ARCO[5], ardil: ARCO[6], aliado: ARCO[7], reino: ARCO[8], contencao: { central: 'luta', contra: 'A', titulos: ['O amigo do outro lado', 'Maldições na cidade', 'O que sobra de uma amizade'], cenas: ['investigacao', 'conversa', 'viagem', 'luta', 'cura', 'interior', 'conversa', 'decisao', 'pausa'] } };
   const titulosUsados = new Set(plano.map((p) => p.titulo));
@@ -316,13 +334,15 @@ export function* gerarObra(opcoes = {}) {
   };
 
   const capitulos = [];
-  const G = criarProsa(rnd, escolher);
+  const G = criarProsa(rnd, escolher, { sentimento: () => AF.sentimentoAtual('G'), corpo: () => AF.corpoAtual('G'), humor: () => AF.valencia('G') });
   const DICENDI2 = { comentar: ['disse', 'comentou', 'murmurou', 'observou', 'falou'], perguntar: ['perguntou', 'quis saber', 'arriscou'], provocar: ['provocou', 'zombou', 'alfinetou'], avisar: ['avisou', 'advertiu', 'disse baixo'], recusar: ['respondeu', 'retrucou', 'encerrou'], prometer: ['prometeu', 'garantiu', 'disse'], responder: ['respondeu', 'devolveu', 'admitiu', 'concordou'] };
   const ATO = { provocar: 'provocar', perguntar: 'perguntar', prometer: 'prometer', brincar: 'comentar', confortar: 'responder', agradecer: 'responder', ordenar: 'avisar', avisar: 'avisar', revelar: 'comentar', recusar: 'recusar', ameacar: 'avisar' };
   let local = U.lugares[0];
   for (let c = 0; c < nCap; c++) {
     const pc = planejar(c);
+    capAtual = c + 1;
     if (c === 0) E.inicializar(); else E.inicioCapitulo(c + 1);
+    AF.decair(0.35); // dias entre capítulos: a emoção baixa, o humor volta ao temperamento
     P.G.energia = P.G.ferido ? 60 : 100; // entre capítulos, descanso
     const frases = [];
     let palavras = 0;
@@ -369,14 +389,14 @@ export function* gerarObra(opcoes = {}) {
     const pparte = () => ({ aceita: checarParte, amb: local.amb, props: ctx.props, topico: rnd() < 0.5 ? ctx.topico : null });
     const minus = (t) => (/^(Gojo|Yaga|Shoko|Megumi|Geto|Toji|Kiyoshi|Satoru|O Infinito|O Azul|Os Seis)/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1));
     /** Frase composta: duas orações aprovadas juntas por um conectivo (só quando o ritmo pede frase longa). */
-    const composta = (a, b, tipo, quem, c3 = null) => {
+    const composta = (a, b, tipo, quem, c3 = null, extra = {}) => {
       if (c3 && b && !/[?!]$/.test(c3) && !/[?!]$/.test(b)) b = b.replace(/\.$/, '') + escolher([', e ', '; ', ' — '], 'con3') + minus(c3);
       if (!a || !b || /[?!]$/.test(a) || /[?!]$/.test(b) || /^(Ele esperou|Nada aconteceu|Silêncio|Ninguém veio|Só isso|Ainda não|Quase|Bom|Pronto|Paciência)\./.test(a + b)) return false;
       const con = escolher(['; ', ' — ', ', e ', '. Lá fora, ', '; ao mesmo tempo, '], 'con' + tipo);
       const b2 = con === '. Lá fora, ' ? minus(b) : minus(b);
       if (con === '. Lá fora, ' && /lá fora/i.test(b)) return false;
       if (con === '. Lá fora, ' && !local.amb.some((x) => ['jardim', 'mato', 'campo', 'rua'].includes(x))) return false;
-      return frase(a.replace(/\.$/, '') + con + b2, { tipo, quem });
+      return frase(a.replace(/\.$/, '') + con + b2, { tipo, quem, ...extra });
     };
     const longa = () => faixaAlvo && faixaAlvo[0] >= 17 && rnd() < 0.85;
     const muitoLonga = () => faixaAlvo && faixaAlvo[0] >= 29;
@@ -400,8 +420,19 @@ export function* gerarObra(opcoes = {}) {
       t = cap(contrair(t.replace(/\s+/g, ' ').replace(/\s([,.;:!?])/g, '$1').replace(/,\./g, '.').replace(/\.\./g, '.').trim()));
       if (!t) return false;
       if (usadas.has(t) && c - usadas.get(t) < JANELA) return false;
+      // T5: um pensamento com causa nunca se repete na obra (o mesmo molde com outro nome também conta)
+      const tN = meta.pensamento ? t.replace(NOMES_RX, 'S') : null;
+      if (tN && pensadosObra.has(tN)) return false;
+      // K1: coerência emocional — frase comum não pode contradizer o humor do protagonista (só frases de emoção podem)
+      if (!meta.emocao && ['acao', 'interior', 'descricao', 'sumario', 'transicao'].includes(meta.tipo) && (!meta.quem || meta.quem === 'G')) {
+        const v = AF.valencia('G'), dm = AF.dominante('G', 2);
+        const triste = dm ? NEG_EMO.has(dm.e) : v < -0.12, alegre = dm ? POS_EMO.has(dm.e) : v > 0.3;
+        if (triste && POS_RX.test(t)) return false;
+        if (alegre && NEG_RX.test(t)) return false;
+      }
       if (!checar(t, frouxo, meta.tipo === 'fala')) return false;
       usadas.set(t, c);
+      if (tN) pensadosObra.add(tN);
       const w = toks(t);
       for (let i = 0; i + 4 <= w.length; i++) vistos4.add(w.slice(i, i + 4).join(' '));
       for (let i = 0; i + 3 <= w.length; i++) { const k3 = w.slice(i, i + 3).join(' '); vistos3.set(k3, (vistos3.get(k3) || 0) + 1); }
@@ -423,20 +454,60 @@ export function* gerarObra(opcoes = {}) {
     });
     const acaoLista = (id, lista, chave) => tentar(() => { const s = ref(id); const v = escolher(lista, chave); return frase(`${s} ${v}${rnd() < 0.4 ? ', ' + escolher(MODO2, 'modo2') : ''}.`, { tipo: 'acao', quem: id }); }, 3);
     // transições de objetivos (concluído, suspenso, alterado, promessa vencida…) viram frases e ficam no registro
-    const narrarObjetivos = () => { for (const { texto, t } of E.narrarPendentes()) { if (frase(texto, { tipo: 'nucleo', quem: t.dono, objetivo: true, transicao: t.para }, true)) registro.push({ capitulo: c + 1, entidade: P[t.dono]?.nome || t.dono, componente: `objetivo (${t.escala}${t.tipo !== 'objetivo' ? ', ' + t.tipo : ''})`, antes: t.de, depois: t.para, causa: `${t.descricao} — ${t.causa}` }); } };
+    const narrarObjetivos = () => { for (const { texto, t } of E.narrarPendentes()) { if (frase(texto, { tipo: 'nucleo', quem: t.dono, objetivo: true, transicao: t.para }, true)) { registro.push({ capitulo: c + 1, entidade: P[t.dono]?.nome || t.dono, componente: `objetivo (${t.escala}${t.tipo !== 'objetivo' ? ', ' + t.tipo : ''})`, antes: t.de, depois: t.para, causa: `${t.descricao} — ${t.causa}` }); reagirTransicao(t); } } };
+    // a mudança de estado de um objetivo também é um evento avaliado (OCC): concluir alegra, frustrar decepciona,
+    // o plano do inimigo ficar impossível alivia; a necessidade cumprida traz a autorrevelação (N4)
+    const reagirTransicao = (t) => {
+      const doG = t.dono === 'G'; const imp = { curto: 0.4, medio: 0.75, longo: 1 }[t.escala] || 0.6;
+      if (doG && t.chave === 'confiar' && t.para === 'concluido') { MOT.crencaMuda('G', -10); frase(MOT.revelacao('G', ref('G')), { tipo: 'interior', quem: 'G', gatilho: true, pensamento: 'revelacao' }, true); }
+      if (doG && t.para === 'concluido') reagir('G', { desej: 0.8, importancia: imp, causador: 'self', origem: 'objetivo' }, { chance: 0.7 });
+      else if (doG && ['frustrado', 'abandonado', 'impossivel'].includes(t.para)) reagir('G', { desej: -0.7, importancia: imp, causador: 'mundo', controle: 0.3, origem: 'objetivo' }, { chance: 0.7 });
+      else if (!doG && ['impossivel', 'frustrado'].includes(t.para) && ['A2', 'A', 'X'].includes(t.dono)) { AF.sentir({ quem: t.dono, desej: -0.8, importancia: imp, causador: 'G', controle: 0.4, cap: c + 1, causa: t.descricao }); reagir('G', { desej: 0.6, importancia: imp, confirma: false, origem: 'objetivo' }, { chance: 0.6 }); }
+      else if (t.tipo === 'promessa' && t.para === 'frustrado') reagir('G', { desej: -0.6, importancia: 0.6, causador: 'self', justo: -0.6, origem: 'promessa' }, { chance: 0.8 });
+    };
     // figurantes: gente do lugar que passa (dá vida à cena e varia o sujeito)
+    // ── Parte 23: emoção com causa, pensamento com gatilho, eco emocional, lembrança com gatilho, corpo ferido
+    // K3: ninguém fala do que não sabe. O protagonista sabe o que viveu; os antagonistas, o que é deles;
+    // os outros só depois de estar na cena em que aconteceu ou de ouvir alguém contar
+    const sabe = (id, f) => id === 'G' || ['A2', 'A', 'X'].includes(id) || !!saberes[f[1]]?.has(id);
+    const ensinar = (id, nome) => { (saberes[nome] ||= new Set()).add(id); };
+    const fatoPara = (id) => { const f = E.falaDeFato(id); if (!f) return null; if (sabe(id, f)) return f; ctx.barradosK3 = (ctx.barradosK3 || 0) + 1; barradosK3++; return null; };
+    const reagir = (quem, ev, { modo = null, causa = null, chance = 1 } = {}) => {
+      const d = AF.sentir({ ...ev, quem, cap: c + 1 });
+      if (!d || rnd() > chance) return d;
+      tentar(() => { const S = ref(quem); const f = AF.frase(quem, d, S, { causa, modo }); return f && frase(f.texto, { tipo: 'emocao', quem, emocao: d.e, valencia: EMOCOES[d.e].pad[0], modo: f.modo, causa: ev.origem || 'evento' }, 'medio'); }, 4)
+        || tentar(() => { const S = ref(quem); const f = AF.frase(quem, d, S, { causa, modo }); return f && frase(f.texto, { tipo: 'emocao', quem, emocao: d.e, valencia: EMOCOES[d.e].pad[0], modo: f.modo, causa: ev.origem || 'evento' }, true); }, 3);
+      return d;
+    };
+    const pensarComCausa = (d, resultado, g) => {
+      let tipoP = AF.tipoDePensamento(d, resultado, !!ctx.outro);
+      if (!tipoP) return false;
+      const ser = g ? MOT.serDe(g) : null;
+      if ((tipoP === 'serAmeacado' || tipoP === 'serReforcado') && !ser) tipoP = tipoP === 'serAmeacado' ? 'ruminar' : 'planejar';
+      if (tipoP === 'lerOutro' && ctx.outro && rnd() < 0.4) { const t = MOT.lerFerida(ctx.outro, ref('G'), P[ctx.outro].nome); if (t && frase(t, { tipo: 'interior', quem: 'G', gatilho: true, pensamento: 'lerOutro' }, 'medio')) return true; }
+      return tentar(() => frase(AF.pensamento(tipoP, { S: ref('G'), X: ser?.descricao || '', D: g?.descricao || '', O: ctx.outro ? P[ctx.outro].nome : '' }), { tipo: 'interior', quem: 'G', gatilho: true, pensamento: tipoP }, 'medio'), 3);
+    };
+    const ecoEmocional = () => tentar(() => { const e = AF.eco('G', ref('G')); return e && frase(e.texto, { tipo: 'emocao', quem: 'G', emocao: e.e, valencia: EMOCOES[e.e].pad[0], modo: 'eco', causa: 'eco' }); }, 3);
+    const lembrar = () => tentar(() => { const ns = G.nomesDe(local.amb).filter((n) => n.cl.some((x) => ['peq', 'mini', 'pap', 'cer', 'tec', 'com', 'vid', 'met'].includes(x)) && !n.cl.some((x) => ['fixo', 'pis', 'pass', 'agua', 'abr'].includes(x))); if (!ns.length) return false; const n = escolher(ns, 'lembN'); const va = escolher(VIDA2.acoes, 'va'), vq = escolher(VIDA2.quando, 'vq'); const t = escolher([`${cap(G.sn(n, { adj: 0 }))} lembrou ${ref('G')} de ${va} ${vq}, e por um instante a outra vida ficou mais perto que esta.`, `Bastou olhar ${contrair('para ' + G.sn(n, { adj: 0 }))} para ${ref('G')} voltar, sem querer, ao tempo em que costumava ${va} ${vq}.`], 'lembT'); if (frase(t, { tipo: 'interior', quem: 'G', gatilho: true, pensamento: 'lembrar', lembranca: true })) { OB.gatilho('lembranca', c + 1, ctx.cena); return true; } return false; }, 3);
+    const doerFerido = () => P.G.ferido && frase(escolher(DOR_FERIDO, 'dorF'), { tipo: 'interior', quem: 'G', corpo: true }, 'medio');
     const figurante = () => tentar(() => { const f = escolher(FIGURANTES[local.amb[0]] || ['alguém'], 'fig' + local.amb[0]); definirPosse(ctx.donos, f); ctx.ultimo = null; return frase(G.agir(f, local.amb, pctx()), { tipo: 'acao', quem: 'figurante' }); }, 4);
     const sentir = () => tentar(() => {
       if (longa() && composta(G.descrever(local.amb, pparte()), G.descrever(local.amb, pparte()), 'descricao', undefined, muitoLonga() ? G.descrever(local.amb, pparte()) : null)) return true;
       return frase(G.descrever(local.amb, pctx()), { tipo: 'descricao' });
     });
     const pensar = (tema) => tentar(() => {
+      const dm = AF.dominante('G', 2.5);
+      if (dm && rnd() < 0.2 && pensarComCausa(dm, null, ctx.objCena)) return true;
+      // o tema do pensamento vem do estado: a emoção viva ou o objetivo da cena (gatilho); sorteio só sem nenhum dos dois
+      const dm2 = AF.dominante('G', 1.2); let gat = null;
+      if (dm2) { tema = { medo: 'medo', raiva: 'poder', frustracao: 'poder', tristeza: 'identidade', decepcao: 'identidade', vergonha: 'identidade', culpa: 'identidade', alegria: 'determinacao', orgulho: 'determinacao', determinacao: 'determinacao', esperanca: 'meta', alivio: 'meta' }[dm2.e] || tema; gat = 'emocao'; }
+      else if (ctx.objCena) { const sr = MOT.serDe(ctx.objCena); if (sr) { tema = { 'ser:forte': 'poder', 'ser:livre': 'meta', 'ser:proteger': 'identidade' }[sr.chave] || tema; gat = 'objetivo'; } }
       const s = ref('G');
       // pensamento sobre um objetivo ou fato vivo (D1) em metade das vezes
       const fato = rnd() < 0.5 ? E.falaDeFato() : null;
       if (fato) { const t = G.pensar(s, 'futuro', { ...pctx(), topicoObj: fato }); if (t && frase(t, { tipo: 'interior', quem: 'G', objetivo: true })) return true; }
-      if (longa() && composta(G.pensar(s, TEMA_PROP2[tema] || tema, pparte()), rnd() < 0.5 ? G.agir('ele', local.amb, pparte()) : G.descrever(local.amb, pparte()), 'interior', 'G', muitoLonga() ? G.descrever(local.amb, pparte()) : null)) return true;
-      return frase(G.pensar(s, TEMA_PROP2[tema] || tema, pctx()), { tipo: 'interior', quem: 'G' });
+      if (longa() && composta(G.pensar(s, TEMA_PROP2[tema] || tema, pparte()), rnd() < 0.5 ? G.agir('ele', local.amb, pparte()) : G.descrever(local.amb, pparte()), 'interior', 'G', muitoLonga() ? G.descrever(local.amb, pparte()) : null, { gatilho: gat || undefined })) return true;
+      return frase(G.pensar(s, TEMA_PROP2[tema] || tema, pctx()), { tipo: 'interior', quem: 'G', gatilho: gat || undefined });
     });
     const falar = (id, ato0, com) => tentar(() => {
       const ato = ATO[ato0] || ato0;
@@ -444,10 +515,11 @@ export function* gerarObra(opcoes = {}) {
       // o mesmo fato vale para a troca inteira (pergunta → resposta → réplica): só muda quando começa uma troca nova
       const prevF = frases[frases.length - 1];
       const trocaEmCurso = prevF?.tipo === 'fala' && prevF.quem !== id && !ctx.novaTroca;
-      if (!trocaEmCurso || (['A2', 'A', 'X'].includes(id) && ctx.fatoAtual && E.falaDeFato(id)?.[1] !== ctx.fatoAtual[1])) { ctx.fatoAtual = rnd() < 0.6 ? E.falaDeFato(id) : null; ctx.novaTroca = false; }
+      if (!trocaEmCurso || (['A2', 'A', 'X'].includes(id) && ctx.fatoAtual && E.falaDeFato(id)?.[1] !== ctx.fatoAtual[1]) || (ctx.fatoAtual && !sabe(id, ctx.fatoAtual))) { ctx.fatoAtual = rnd() < 0.6 ? fatoPara(id) : null; ctx.novaTroca = false; }
       const fato = ctx.fatoAtual;
       const linha = G.fala(P[id].voz, ctx.tema || 'amizade', { aceita: (t) => checar(t, false, true), amb: local.amb, topico: ctx.topico, topicoObj: fato, com: com && P[com] ? P[com].nome : null }, ato);
       ctx.falaComFato = !!fato;
+      if (fato && com && linha) ensinar(com, fato[1]); // quem ouve passa a saber (K3)
       if (!linha) return false;
       const semPonto = linha.replace(/\.$/, '');
       const nome = P[id].nome;
@@ -523,7 +595,7 @@ export function* gerarObra(opcoes = {}) {
           ctx.ultimo = aId; ctx.penultimoOutros = [aId];
           const inf = tecG[0];
           if (P.G.energia > 30 && !(aId === 'A2' && rnd() < 0.45)) {
-            tentar(() => frase(`${escolher(['O golpe', 'O ataque', 'A investida', 'O impacto', 'A garra', 'O punho'], 'ga')} ${escolher(['parou a um palmo', 'perdeu a força no ar', 'desacelerou até quase parar', 'ficou preso no vazio', 'morreu no meio do caminho'], 'gb')} ${escolher(['diante dele', 'antes de tocá-lo', 'sem chegar perto', 'como se batesse em vidro', 'contra o Infinito'], 'gc')}.`, { tipo: 'acao', quem: 'G' }), 4);
+            tentar(() => frase(`${escolher(['O golpe', 'O ataque', 'A investida', 'O impacto', 'A garra', 'O punho'], 'ga')} ${escolher(['parou a um palmo', 'perdeu a força no ar', 'desacelerou até quase parar', 'ficou preso no vazio', 'se desfez no meio do caminho'], 'gb')} ${escolher(['diante dele', 'antes de tocá-lo', 'sem chegar perto', 'como se batesse em vidro', 'contra o Infinito'], 'gc')}.`, { tipo: 'acao', quem: 'G' }), 4);
             P.G.energia -= inf.custo;
           } else {
             acao('G');
@@ -560,17 +632,38 @@ export function* gerarObra(opcoes = {}) {
       // objetivo curto da cena (Swain: objetivo → obstáculo → desfecho) ligado a um objetivo maior
       ctx.outro = ['treino', 'cura', 'politica', 'segredo', 'alianca', 'pausa', 'conversa'].includes(tipo) ? outroDe(tipo) : null;
       const contra = tipo === 'luta' ? (pc.contra === 'A2' && E.mundo.toji === 'ativo' ? 'A2' : pc.contra === 'A' && !E.mundo.getoContido ? 'A' : 'inimigo') : null;
+      // gatilho da cena (G2/G3): o que a põe em movimento
+      const gTipo = contra ? 'ameaca' : tipo === 'decisao' ? 'decisao' : (tipo === 'investigacao' && E.mundo.pistas > 0) ? 'informacao' : (k > 0 && (ctx.resultado === 'nao' || ctx.resultado === 'naoEPior')) ? 'consequencia' : (ctx.outro && !ctx.vistos?.has(ctx.outro)) ? 'chegada' : E.O.abertos((g) => g.tipo === 'promessa' && g.prazo && g.prazo - (c + 1) <= 1).length ? 'prazo' : null;
+      (ctx.vistos ||= new Set()); if (ctx.outro) ctx.vistos.add(ctx.outro);
+      if (gTipo) { const gt = OB.gatilho(gTipo, c + 1, tipo, { O: ctx.outro ? P[ctx.outro].nome : 'alguém' }); if (gt && rnd() < 0.3) frase(gt, { tipo: 'orientacao', quem: 'G', gatilho: gTipo }, 'medio'); }
+      if (contra && adaptacoes[contra]) { frase(adaptacoes[contra], { tipo: 'orientacao', quem: contra, oposicao: true }, 'medio'); adaptacoes[contra] = null; }
+      if (gTipo === 'ameaca' && contra && contra !== 'inimigo') AF.sentir({ quem: 'G', desej: -0.6, importancia: 0.7, prospectivo: true, controle: 0.4, cap: c + 1, causa: P[contra]?.nome });
       const ini = E.iniciarCena(tipo, c + 1, ctx.outro, contra);
       ctx.objCena = ini.g;
       if (ini.orientacao) frase(ini.orientacao, { tipo: 'orientacao', quem: 'G', objetivo: true }, true);
+      const obst = ini.g ? OB.para(tipo, contra && contra !== 'inimigo' ? contra : null) : null;
       const metaCena = meta;
       if (tipo !== 'luta') meta = palavras + alvoCena * (0.5 + rnd() * 0.25);
       (CENA[tipo] || CENA.interior)(ctx.outro || (ctx.outro = outroDe(tipo)));
       // Labov: avaliação antes do núcleo; Barthes: o núcleo é o desfecho, que muda o mundo e os objetivos
       if (ini.g) {
+        if (obst) frase(obst.texto, { tipo: 'obstaculo', quem: 'G', classe: obst.classe, ativo: obst.ativo }, true);
         if (rnd() < 0.4) frase(escolher(AVALIACAO, 'aval'), { tipo: 'avaliacao' }, true);
         const r = E.resolverCena(tipo, ini.g, c + 1, ctx.outro, contra, protegidos);
-        for (const t of r.textos) frase(t, { tipo: 'nucleo', quem: 'G', central: true, objetivo: true }, true);
+        if (obst) { const ro = OB.resolver(obst, r.resultado, c + 1); frase(ro.venceu ? `${ref('G')} ${ro.texto}.` : cap(ro.texto) + '.', { tipo: 'obstaculo', quem: 'G', classe: obst.classe, vencido: ro.venceu }, true); }
+        for (const t of r.textos) frase(t, { tipo: 'nucleo', quem: 'G', central: true, objetivo: true, resultado: r.resultado }, true);
+        // avaliação do desfecho (Scherer/OCC) → emoção → pensamento com causa; quem estava junto também reage
+        const DES = { sim: 0.8, simMas: 0.35, nao: -0.55, naoEPior: -0.9 }[r.resultado] ?? 0;
+        const causadorMau = contra && contra !== 'inimigo' ? contra : tipo === 'politica' ? 'X' : tipo === 'proposta' ? 'A' : 'mundo';
+        const ajudante = ['alianca', 'conversa', 'pausa', 'cura', 'treino'].includes(tipo) && ctx.outro ? ctx.outro : 'self';
+        const ev = { desej: DES, importancia: MOT.pesoDe(ini.g), causador: DES < 0 ? causadorMau : ajudante, controle: { treino: 0.7, investigacao: 0.6, luta: 0.35, politica: 0.3, ameaca: 0.3 }[tipo] ?? 0.5, inesperado: r.resultado === 'naoEPior' ? 0.8 : (obst?.forca === 3 && DES > 0 ? 0.6 : 0.3), justo: tipo === 'politica' && DES < 0 ? -0.7 : 0, esforco: obst?.forca || 1, prevFalha: DES > 0 && (ultimoPorPai.get(ini.g.pai?.id ?? tipo) === 'ruim'), origem: 'nucleo' };
+        ultimoPorPai.set(ini.g.pai?.id ?? tipo, DES < 0 ? 'ruim' : 'bom');
+        const dG = reagir('G', ev, { causa: DES < 0 && P[causadorMau] ? P[causadorMau].nome : null, chance: 0.9 });
+        if (dG && rnd() < 0.6) pensarComCausa(dG, r.resultado, ini.g);
+        if (ctx.outro && P[ctx.outro] && rnd() < 0.5) reagir(ctx.outro, { sobre: 'G', desej: DES, importancia: 0.6, origem: 'outro' }, { modo: 'mostrada', chance: 0.6 });
+        if (contra && P[contra] && DES > 0) { AF.sentir({ quem: contra, desej: -DES, importancia: 0.8, causador: 'G', controle: 0.6, cap: c + 1, causa: 'a derrota' }); const ad = OB.adaptar(contra); adaptacoes[contra] = ad.frase; if (rnd() < 0.5) reagir(contra, { desej: -0.3, importancia: 0.4, causador: 'G', controle: 0.6, origem: 'oponente' }, { modo: 'mostrada', chance: 0.7 }); }
+        // necessidade (N3): ser ajudado e dar certo desafia a crença falsa; ficar sozinho e dar errado a reforça
+        if (ajudante !== 'self' && DES > 0) MOT.crencaMuda('G', -0.5); else if (DES < 0 && !ctx.outro) MOT.crencaMuda('G', +0.3);
         registro.push({ capitulo: c + 1, entidade: 'Gojo', componente: 'objetivo da cena', antes: ini.g.descricao, depois: { sim: 'sim', simMas: 'sim, mas', nao: 'não', naoEPior: 'não, e pior' }[r.resultado], causa: tipo });
         narrarObjetivos();
         ctx.resultado = r.resultado;
@@ -578,11 +671,19 @@ export function* gerarObra(opcoes = {}) {
       meta = metaCena;
       if (tipo !== 'luta') (CENA[tipo] || CENA.interior)(ctx.outro);
       // sequela: reação → dilema → decisão
-      if (ini.g && rnd() < 0.55) for (const t of E.sequela(ini.g, ctx.resultado)) frase(t, { tipo: 'sequela', quem: 'G', objetivo: true }, true);
+      if (ini.g && rnd() < 0.55) {
+        for (const t of E.sequela(ini.g, ctx.resultado)) frase(t, { tipo: 'sequela', quem: 'G', objetivo: true }, true);
+        // H7: dilema entre dois objetivos que servem a "seres" diferentes
+        if (rnd() < 0.25) { const dl = MOT.dilema(E.O.abertos((g) => g.dono === 'G' && g.escala === 'medio')); if (dl) frase(dl.texto, { tipo: 'sequela', quem: 'G', dilema: true }, 'medio'); }
+      }
+      // N3: a crença falsa aparece numa escolha (aceitar ou recusar ajuda)
+      if (ctx.outro && ['treino', 'cura', 'luta', 'alianca'].includes(tipo) && rnd() < 0.2) { const t = MOT.escolhaPelaCrenca('G', ref('G')); if (t) frase(t, { tipo: 'interior', quem: 'G', crenca: MOT.crenca('G') }, 'medio'); }
       if (ini.g && rnd() < 0.4) frase(escolher(CODAS, 'coda'), { tipo: 'coda' }, true);
       ctx.objCena = null;
       const comp = ['interior', 'decisao', 'portal'].includes(tipo) ? null : (ctx.outro || outroDe(tipo));
-      encher(() => { const r0 = rnd(); if (comp && r0 < 0.3) { falar('G', escolher(['perguntar', 'brincar', 'provocar'], 'xG'), comp); falar(comp, escolher(['responder', 'comentar'], 'xo'), 'G'); } else if (r0 < 0.5) sentir(); else if (r0 < 0.65) acao('G'); else if (r0 < 0.8) figurante(); else pensar(escolher(['meta', 'identidade', 'determinacao', 'poder'], 'ex')); }, 40);
+      encher(() => { const r0 = rnd(); if (comp && r0 < 0.36) { falar('G', escolher(['perguntar', 'brincar', 'provocar'], 'xG'), comp); falar(comp, escolher(['responder', 'comentar'], 'xo'), 'G'); } else if (r0 < 0.42 && AF.dominante('G', 2) && rnd() < 0.5) ecoEmocional(); else if (r0 < 0.45 && P.G.ferido) doerFerido(); else if (r0 < 0.48) lembrar(); else if (r0 < 0.52) sentir(); else if (r0 < 0.65) acao('G'); else if (r0 < 0.8) figurante(); else pensar(escolher(['meta', 'identidade', 'determinacao', 'poder'], 'ex')); }, 40);
+      AF.decair(0.6); // fim da cena: a emoção baixa
+      if (ctx.outro && ini.g) for (const f of E.assuntos()) ensinar(ctx.outro, f[1]); // quem estava na cena viu
     }
     // fecho: se faltou chegar ao alvo, uma cena curta de reflexão à noite
     if (palavras < alvoPalavras) {
@@ -615,7 +716,17 @@ export function* gerarObra(opcoes = {}) {
     mundo: { ...E.mundo, aliados: [...E.mundo.aliados].map((x) => P[x]?.nome), promessasCumpridas: [...E.mundo.promessasCumpridas] },
     necessidade: Array.from({ length: capitulos.length }, (_, i) => capitulos[i].necessidade),
   };
-  return { universo: U.nome, capitulos, registro, estado, objetivos, personagens: aliases, palavras: capitulos.reduce((s, c) => s + c.palavras, 0) };
+  // Parte 23: o coração da obra — emoções por personagem, motivos e hierarquia, obstáculos, gatilhos, conhecimento
+  const cadeias = E.O.lista.filter((g) => g.dono === 'G' && g.escala !== 'curto').map((g) => ({ descricao: g.descricao, estado: g.estado, escala: g.escala, cadeia: MOT.cadeia(g).map((n) => `${n.nivel}: ${n.descricao}`) }));
+  const nomeDe = (id) => P[id]?.nome || id;
+  const afR = AF.resumo();
+  const afeto = {
+    emocoes: { log: afR.log.map((r) => ({ ...r, quem: nomeDe(r.quem), alvo: r.alvo ? nomeDe(r.alvo) : null })), porPersonagem: Object.fromEntries(Object.entries(afR.porPersonagem).map(([k, v]) => [nomeDe(k), v])), humorFinal: Object.fromEntries(Object.entries(afR.humorFinal).map(([k, v]) => [nomeDe(k), v])) },
+    motivos: Object.fromEntries(Object.entries(MOT.resumo().perfis).map(([k, v]) => [nomeDe(k), v])),
+    cadeias, obstaculos: OB.resumo(), obstaculosLista: OB.usados, gatilhos: OB.lista,
+    conhecimento: { fatos: Object.fromEntries(Object.entries(saberes).map(([f, ids]) => [f, [...ids].map(nomeDe)])), falasBarradas: barradosK3 },
+  };
+  return { universo: U.nome, capitulos, registro, estado, objetivos, afeto, personagens: aliases, palavras: capitulos.reduce((s, c) => s + c.palavras, 0) };
 }
 
 /** Agrupa as frases em parágrafos: fala sozinha, ações e descrições em blocos de até 4. */

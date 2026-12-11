@@ -219,6 +219,7 @@ await p5.evaluate(() => { document.getElementById('obProx').click(); document.ge
 await new Promise((r) => setTimeout(r, 3000));
 console.log('capítulo 2:', await p5.evaluate(() => document.getElementById('obMed').textContent.slice(0, 400)));
 console.log('objetivos:', await p5.evaluate(() => [...document.querySelectorAll('#obOut details')].find((d) => /Objetivos/.test(d.querySelector('summary')?.textContent || ''))?.textContent.replace(/\s+/g, ' ').slice(0, 300)));
+console.log('coração:', await p5.evaluate(() => [...document.querySelectorAll('#obOut details')].find((d) => /Coração/.test(d.querySelector('summary')?.textContent || ''))?.textContent.replace(/\s+/g, ' ').slice(0, 260)), '· svg:', await p5.evaluate(() => document.querySelectorAll('#obOut svg').length));
 console.log('nota do capítulo:', await p5.evaluate(() => document.getElementById('obQual').querySelector('summary')?.textContent));
 await p5.evaluate(() => document.getElementById('obAnalise').click());
 await p5.waitForFunction(() => document.querySelector('#obAnaliseOut table'), { timeout: 120000 });

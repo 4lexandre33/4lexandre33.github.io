@@ -339,6 +339,7 @@ button.chip[aria-pressed=true]{background:var(--acc);color:var(--bg)}
         <li><b>Greimas</b> (actantes): elenco com papéis de sujeito, adjuvante, oponente e destinador (protagonista, aliados, antagonistas, conselho).</li>
         <li><b>Bremond</b> (possibilidades): cada objetivo vai de virtual a atualizado e termina acabado ou não; cada cena tem desfecho sim / não / sim, mas / não, e pior (Swain).</li>
         <li><b>Objetivos (v1.8)</b>: quer × precisa (McKee, Truby), objetivos de todos (Greimas), ciclo de vida com estados (ativo, em andamento, suspenso, alterado, concluído, frustrado, abandonado, impossível, cumprido por outro, substituído), promessas com prazo, pistas em cadeia, diretor pelo objetivo mais urgente.</li>
+        <li><b>Coração (v1.9)</b>: avaliação do evento (Scherer: novidade, relevância, quem causou, controle, justiça) → emoção das famílias de Ortony, Clore e Collins → humor e temperamento em três tempos (ALMA, Gebhard) → regulação (Gross: esconder, reinterpretar, distrair). Objetivos do abstrato ao concreto (Powers; Carver e Scheier: ser → projeto → arco → cena → ação), 16 desejos básicos (Reiss) em camadas (Maslow), ferida → crença falsa → necessidade (Truby, Weiland), oposição ativa × obstáculos passivos, gatilhos, e ninguém fala do que não sabe.</li>
         <li><b>Todorov</b> (equilíbrio → perturbação → novo equilíbrio): jogadas de dano a cada três arcos; a tensão sobe e volta.</li>
         <li><b>Barthes</b> (núcleos e catálises): cada cena tem um acontecimento que importa; o resto é catálise.</li>
         <li><b>Labov</b> (orientação, avaliação, resolução, coda): abertura da cena, frase de avaliação antes do núcleo, coda no fim.</li>
@@ -1289,6 +1290,7 @@ function montarObra(o, ms) {
       <div id="obAnaliseOut"></div>
       <details><summary>Memória da obra (o que mudou e por quê)</summary>${reg}</details>
       <details open><summary><b>Objetivos</b> — o que cada um quer, precisa e prometeu, e como terminou</summary>${painelObjetivos(o)}</details>
+      <details><summary><b>Coração</b> — emoções, motivos, obstáculos e gatilhos</summary>${painelCoracao(o)}</details>
       <div id="obTexto" style="font:16px/1.6 Literata,Georgia,serif;margin-top:8px;max-height:520px;overflow:auto"></div>`;
     const mostrar = () => {
       const c = o.capitulos[Number($('obSel').value)];
@@ -1331,7 +1333,15 @@ function montarObra(o, ms) {
           <tr><td>Cenas com conflito (M4)</td><td>${r.sentido.M4_cenasComConflito}% · desfechos: ${Object.entries(r.sentido.M4_desfechos).map(([k, v]) => ({ sim: 'sim', simMas: 'sim, mas', nao: 'não', naoEPior: 'não, e pior' }[k] + ' ' + v)).join(' · ')}</td></tr>
           <tr><td>Ligações de causa por mil palavras (M5)</td><td>${r.sentido.M5_causaisPorMil}</td></tr>
           <tr><td>Necessidade interna — confiar (M6, 0–10)</td><td>início ${r.sentido.M6_necessidade.inicio} · meio ${r.sentido.M6_necessidade.meio} · fim ${r.sentido.M6_necessidade.fim}</td></tr>
-          <tr><td>Promessas</td><td>${r.sentido.promessas.feitas} feitas · ${r.sentido.promessas.cumpridas} cumpridas · ${r.sentido.promessas.quebradas} quebradas</td></tr>` : ''}</table>`;
+          <tr><td>Promessas</td><td>${r.sentido.promessas.feitas} feitas · ${r.sentido.promessas.cumpridas} cumpridas · ${r.sentido.promessas.quebradas} quebradas</td></tr>` : ''}
+          ${r.afeto ? `<tr><td colspan="2"><b>Coração</b></td></tr>
+          <tr><td>Reação emocional depois de um acontecimento (Q1)</td><td>${r.afeto.Q1_reacaoAposNucleo}%</td></tr>
+          <tr><td>Viradas de humor sem causa (Q2)</td><td>${r.afeto.Q2_viradasSemCausa}%</td></tr>
+          <tr><td>Emoção compatível com o desfecho (Q3)</td><td>${r.afeto.Q3_congruencia}%</td></tr>
+          <tr><td>Objetivos ligados a quem ele quer ser (Q4)</td><td>${r.afeto.Q4_objetivosLigadosAoSer}%</td></tr>
+          <tr><td>Obstáculos (Q5): ativos · passivos · vencidos</td><td>${r.afeto.Q5_obstaculos.ativos} · ${r.afeto.Q5_obstaculos.passivos} · ${r.afeto.Q5_obstaculos.vencidos}</td></tr>
+          <tr><td>Pensamentos com gatilho (Q6) · repetidos</td><td>${r.afeto.Q6_pensamentosComGatilho}% · ${r.afeto.pensamentosRepetidos}</td></tr>
+          <tr><td>Falas barradas porque o personagem não sabia do fato (K3)</td><td>${r.afeto.K3_falasBarradas}</td></tr>` : ''}</table>`;
       }, 20);
     });
     $('obMd').addEventListener('click', () => {
@@ -1357,6 +1367,38 @@ function painelObjetivos(o) {
   const linha = o.objetivos.log.filter((t) => t.escala !== 'curto' && t.para !== 'andamento').map((t) => `<div class="mut" style="margin:1px 0">cap. ${t.cap} · ${esc(t.dono)} · ${esc(t.descricao)}: ${esc(EST[t.de] || '—')} → <b>${esc(EST[t.para] || t.para)}</b> <span>(${esc(t.causa)})</span></div>`).join('');
   return bloco + `<details><summary>Linha do tempo dos objetivos</summary>${linha}</details>`;
 }
+/** Painel Coração: emoções por personagem e curva, motivos e hierarquia, necessidade, obstáculos, gatilhos, conhecimento. */
+const NOME_EMO = { alegria: 'alegria', tristeza: 'tristeza', esperanca: 'esperança', medo: 'medo', alivio: 'alívio', decepcao: 'decepção', frustracao: 'frustração', surpresa: 'surpresa', determinacao: 'teimosia', orgulho: 'orgulho', vergonha: 'vergonha', culpa: 'culpa', admiracao: 'admiração', reprovacao: 'desaprovação', gratidao: 'gratidão', raiva: 'raiva', alegrarPor: 'alegria pelo outro', pena: 'pena', inveja: 'inveja', afeto: 'carinho', aversao: 'aversão', angustia: 'angústia' };
+function curvaSvg(pontos, w = 560, h = 70) {
+  if (!pontos?.length) return '';
+  const xs = pontos.map((p) => p[0]), x0 = Math.min(...xs), x1 = Math.max(...xs, x0 + 1), y = (v) => h / 2 - (Math.max(-10, Math.min(10, v)) / 10) * (h / 2 - 4);
+  const d = pontos.map((p, i) => `${i ? 'L' : 'M'}${(((p[0] - x0) / (x1 - x0)) * (w - 8) + 4).toFixed(1)},${y(p[1]).toFixed(1)}`).join(' ');
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" role="img" aria-label="Curva emocional: acima da linha, positiva; abaixo, negativa"><line x1="0" x2="${w}" y1="${h / 2}" y2="${h / 2}" stroke="currentColor" stroke-opacity=".25"/><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
+}
+function painelCoracao(o) {
+  const a = o.afeto; if (!a) return '';
+  const emo = Object.entries(a.emocoes.porPersonagem).sort((x, y) => Object.values(y[1].contagem).reduce((s, v) => s + v, 0) - Object.values(x[1].contagem).reduce((s, v) => s + v, 0)).map(([nome, p]) => {
+    const top = Object.entries(p.contagem).sort((x, y) => y[1] - x[1]).slice(0, 5).map(([e, n]) => `${esc(NOME_EMO[e] || e)} ${n}`).join(' · ');
+    return `<div style="margin:6px 0"><b>${esc(nome)}</b> <span class="mut">${top}</span>${p.curva.length > 2 ? curvaSvg(p.curva) : ''}</div>`;
+  }).join('');
+  const mot = Object.entries(a.motivos).map(([nome, m]) => {
+    const des = Object.entries(m.desejos).sort((x, y) => y[1] - x[1]).slice(0, 5).map(([d, v]) => `${esc(d)} ${v}`).join(' · ');
+    return `<li><b>${esc(nome)}</b> — quer ser: ${esc(m.ser.join('; '))}. Desejos mais fortes: ${des}. <span class="mut">Ferida: ${esc(m.ferida)}. Crença falsa: “${esc(m.mentira)}” (força final ${m.crencaFinal ?? '—'}/10). Precisa: ${esc(m.necessidade)}. Arco ${esc(m.arco)}.</span></li>`;
+  }).join('');
+  const cad = a.cadeias.map((c) => `<li>${c.cadeia.slice().reverse().map((n) => esc(n)).join(' → ')} <span class="mut">(${esc(c.estado)})</span></li>`).join('');
+  const ob = a.obstaculos;
+  const cls = Object.entries(ob.porClasse).sort((x, y) => y[1] - x[1]).map(([k, v]) => `${esc(k)} ${v}`).join(' · ');
+  const gat = Object.entries(ob.porGatilho || {}).sort((x, y) => y[1] - x[1]).map(([k, v]) => `${esc(k)} ${v}`).join(' · ');
+  const graus = Object.entries(ob.graus || {}).map(([k, v]) => `${esc(k)}: ${esc(v)}`).join(' · ') || '—';
+  const fatos = Object.entries(a.conhecimento.fatos).slice(0, 12).map(([f, q]) => `<li>${esc(f)}: ${esc(q.join(', '))}</li>`).join('');
+  return `<p class="mut" style="font-size:13px">Cada acontecimento é avaliado (novidade, quanto importa para um objetivo, quem causou, se dá para lidar, se é justo) e vira emoção; a emoção muda o humor, os pensamentos, os gestos e as relações, e vai baixando com o tempo. A curva fica acima da linha quando o capítulo foi bom para o personagem e abaixo quando foi ruim.</p>
+    <h4 style="margin:8px 0 2px">Emoções por personagem</h4>${emo}
+    <h4 style="margin:10px 0 2px">Motivos (16 desejos), quem cada um quer ser, ferida e crença falsa</h4><ul style="font-size:13px;padding-left:18px">${mot}</ul>
+    <details><summary>Do abstrato ao concreto: cada objetivo do protagonista ligado a quem ele quer ser</summary><ul style="font-size:13px;padding-left:18px">${cad}</ul></details>
+    <h4 style="margin:10px 0 2px">Obstáculos e oposição</h4><p class="mut" style="font-size:13px">${ob.obstaculos} obstáculos: ${ob.ativos} com vontade (oposição ativa) · ${ob.passivos} sem vontade (passivos) · ${ob.vencidos} vencidos. Por classe: ${cls}. Grau de ação dos oponentes no fim: ${graus}.</p>
+    <h4 style="margin:10px 0 2px">Gatilhos</h4><p class="mut" style="font-size:13px">${ob.gatilhos} gatilhos (${ob.internos} internos): ${gat}.</p>
+    <details><summary>Quem sabe o quê (${a.conhecimento.falasBarradas} falas barradas porque o personagem não sabia)</summary><ul style="font-size:13px;padding-left:18px">${fatos}</ul></details>`;
+}
 /** Painel de qualidade: nota, medidas com a faixa humana e erros de forma. */
 function painelQualidade(q) {
   const linhas = q.itens.map((i) => `<tr><td>${esc(i.nome)}</td><td>${i.valor}</td><td>${i.faixa.join(' – ')}</td><td style="color:${i.nota >= 100 ? 'inherit' : i.nota >= 50 ? '#b26b00' : '#b00020'}">${i.nota}</td></tr>`).join('');
@@ -1372,7 +1414,11 @@ $('qualGo')?.addEventListener('click', () => {
   const EST = Object.entries(I.porEstado).map(([k, v]) => `${esc(k)} ${v}`).join(' · ') || 'nenhuma';
   const itens = I.lista.slice(0, 40).map((x) => `<li>${esc(x.dono || '?')} ${esc(x.marca)} <i>${esc(x.objeto)}</i> — <b>${esc(x.estado)}</b>${x.desfecho ? ` <span class="mut">(“${esc(x.desfecho.texto.slice(0, 90))}…”)</span>` : ''}</li>`).join('');
   const intencoes = `<details><summary><b>Objetivos no texto</b>: ${I.total} intenções · ${EST}</summary><p class="mut" style="font-size:13px">Marcas de intenção (querer, precisar, decidir, prometer, tentar…) ligadas a marcas de desfecho (conseguiu, desistiu, adiou, mudou de ideia…) pelo objeto. “Sem desfecho explícito” não quer dizer esquecido: prosa humana muitas vezes resolve sem dizer.</p><ul style="font-size:13px;padding-left:18px">${itens}</ul></details>`;
-  $('qualOut').innerHTML = (t.trim().split(/\s+/).length < 300 ? '<p class="mut">Use pelo menos 300 palavras para a nota de forma: as medidas são estáveis a partir de trechos longos (a faixa humana foi medida em trechos de 5.000).</p>' : painelQualidade(M.avaliarQualidade(t))) + intencoes;
+  const Em = M.analisarEmocoes(t, st.personagens || []);
+  const FAM = Object.entries(Em.familias).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${esc(NOME_EMO[k] || k)} ${v}`).join(' · ') || 'nenhuma';
+  const porP = Object.entries(Em.porPersonagem).filter(([k]) => k !== '(sem dono)').sort((a, b) => b[1].total - a[1].total).slice(0, 8).map(([k, v]) => `<li><b>${esc(k)}</b>: ${Object.entries(v.familias).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([f, n]) => `${esc(NOME_EMO[f] || f)} ${n}`).join(' · ')}${v.escondidas ? ` · ${v.escondidas} escondida(s)` : ''}${v.curva.length > 2 ? curvaSvg(v.curva, 480, 50) : ''}</li>`).join('');
+  const emocoes = `<details><summary><b>Emoções no texto</b>: ${Em.total} · ${FAM}</summary><p class="mut" style="font-size:13px">${Em.sinais.nomeadas} nomeadas · ${Em.sinais.mostradas} mostradas por gesto ou corpo · ${Em.sinais.inferidas} deduzidas de um desfecho · ${Em.comCausa} com causa no texto · ${Em.negadas} negadas · ${Em.escondidas} escondidas. Motivos: ${Object.entries(Em.motivos).map(([k, v]) => `${esc(k)} ${v}`).join(' · ') || '—'}. Gatilhos: ${Object.entries(Em.gatilhos.porTipo).map(([k, v]) => `${esc(k)} ${v}`).join(' · ') || '—'}. Oposição ativa: ${Em.oposicaoAtiva.total}. Obstáculos passivos: ${Object.entries(Em.obstaculosPassivos.porClasse).map(([k, v]) => `${esc(k)} ${v}`).join(' · ') || '—'}. Leitura heurística: acerta o que está marcado na superfície do texto.</p><ul style="font-size:13px;padding-left:18px">${porP}</ul>${Em.avisos.length ? `<p class="mut" style="font-size:13px">Viradas de humor sem causa marcada: ${Em.avisos.slice(0, 6).map((x) => esc(x.texto)).join(' | ')}</p>` : ''}</details>`;
+  $('qualOut').innerHTML = (t.trim().split(/\s+/).length < 300 ? '<p class="mut">Use pelo menos 300 palavras para a nota de forma: as medidas são estáveis a partir de trechos longos (a faixa humana foi medida em trechos de 5.000).</p>' : painelQualidade(M.avaliarQualidade(t))) + intencoes + emocoes;
 });
 $('obGo').addEventListener('click', escreverObraTela);
 $('escGo').addEventListener('click', escreverHist);

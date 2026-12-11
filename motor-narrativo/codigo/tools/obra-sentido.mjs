@@ -19,6 +19,8 @@ const diag = {
   falasComFato: `${falasFato} de ${falas} (${(100 * falasFato / Math.max(1, falas)).toFixed(1)}%)`,
   releituraAvisosPorMil: +(1000 * avisos / palavrasLidas).toFixed(3),
   sentido: { ...A.resumo.sentido, linhaDoTempo: undefined },
+  afeto: A.resumo.afeto ? { ...A.resumo.afeto, Q5_obstaculos: { ...A.resumo.afeto.Q5_obstaculos } } : null,
+  crencaFinalG: obra.afeto?.motivos?.Gojo?.crencaFinal, humorFinal: obra.afeto?.emocoes?.humorFinal,
 };
 console.log(JSON.stringify(diag, null, 1));
-if (pasta) { mkdirSync(pasta, { recursive: true }); writeFileSync(`${pasta}/analise.json`, JSON.stringify({ diagnostico: diag, linhaDoTempo: A.resumo.sentido.linhaDoTempo, objetivos: obra.objetivos.lista, capitulos: A.capitulos }, null, 1)); writeFileSync(`${pasta}/obra.md`, obra.capitulos.map((c) => c.texto.replace(/^(Capítulo[^\n]*)/, '## $1')).join('\n\n')); }
+if (pasta) { mkdirSync(pasta, { recursive: true }); writeFileSync(`${pasta}/analise.json`, JSON.stringify({ diagnostico: diag, linhaDoTempo: A.resumo.sentido.linhaDoTempo, objetivos: obra.objetivos.lista, afeto: obra.afeto, capitulos: A.capitulos }, null, 1)); writeFileSync(`${pasta}/obra.md`, obra.capitulos.map((c) => c.texto.replace(/^(Capítulo[^\n]*)/, '## $1')).join('\n\n')); }

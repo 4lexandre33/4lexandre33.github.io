@@ -444,3 +444,83 @@ Depois de cada evento, o motor reavalia todos os objetivos abertos:
 - Medidas de sentido na análise da obra.
 - "Destino de Toji" como escolha do autor.
 - "Objetivos no texto" na seção de qualidade, para qualquer texto do editor.
+
+## v1.9 · Coração: emoções, motivos, obstáculos, gatilhos e continuidade
+
+**O problema medido na obra gerada (v1.8, 20 capítulos, medido pelo texto).**
+- Só 20,6% dos acontecimentos tinham alguma reação emocional nas 6 frases seguintes.
+- 29,7% das viradas de humor do protagonista não tinham causa.
+- A emoção combinava com o desfecho em 65% das vezes.
+- Só 14,5% dos pensamentos tinham gatilho.
+- A função que deveria "sentir" só descrevia o ambiente, e o sentimento de "Não era medo, era…" era sorteado.
+
+**Afeto (`afeto.js`).** Por personagem, em três tempos (ALMA, Gebhard):
+- **Emoção:** dura a cena e decai.
+- **Humor:** valência, ativação e domínio; muda devagar e volta ao temperamento.
+- **Temperamento:** fixo, vem do perfil.
+
+Todo evento passa por uma avaliação, à maneira de Scherer: é novo, importa para algum objetivo (e em que nível da hierarquia), quem causou, dá para lidar, é justo. Daí sai uma emoção das famílias de Ortony, Clore e Collins:
+- por evento: alegria, tristeza, esperança, medo, alívio, decepção, frustração;
+- por agente: orgulho, vergonha, culpa, admiração, desaprovação, gratidão, raiva;
+- pelos outros: alegria pelo outro, pena, inveja;
+- por objeto: carinho, aversão;
+- além de surpresa e teimosia.
+
+Cada personagem regula do seu jeito (Gross). Gojo esconde atrás de piada, Yaga reinterpreta, Shoko se distrai. Emoção com alvo muda a relação: raiva baixa a confiança, gratidão sobe o afeto. A reação aparece de cinco jeitos: nomeada, mostrada por gesto, pelo corpo, pela vontade de agir, ou disfarçada.
+
+**Motivos (`motivos.js`).**
+- **Hierarquia de objetivos (Powers; Carver e Scheier):** SER → projeto → arco → cena → ação. Cada objetivo do enredo é ligado a quem o personagem quer ser; para Gojo: ser livre, proteger quem ele gosta, ser forte. Quanto mais alto o nível ameaçado, mais forte a emoção.
+- **16 desejos básicos (Reiss),** em camadas no estilo de Maslow. Cada personagem tem um perfil de intensidade, padrões morais e gostos (OCC).
+- **Necessidade:** ferida → crença falsa → necessidade (Truby, Weiland). A força da crença vai de 0 a 10 e aparece nas escolhas: aceitar ou recusar ajuda. Quando a necessidade se cumpre, vem a autorrevelação. Antagonistas e coadjuvantes também têm ferida e crença falsa.
+- **Dilema:** dois objetivos que servem a "seres" diferentes disputam a mesma escolha.
+
+**Obstáculos, oposição e gatilhos (`obstaculos.js`).**
+- **Obstáculos passivos:** físicos, recursos, regras, internos, informação, acaso.
+- **Oposição ativa:** antagonista, rival, oposição por cuidado, instituição.
+- **Ficha de cada obstáculo:** força, como se vence (contornar, superar, aceitar), custo e o que revela do personagem.
+- **Oponentes que aprendem:** a cada derrota sobem de grau (vigiar → atrasar → … → atacar sem aviso) e mudam de tática.
+- **Gatilho de cada cena:** ameaça, consequência, chegada, informação nova, prazo, decisão ou lembrança. A lembrança da outra vida passa a ser acordada por um objeto do lugar.
+
+**Pensamento.** Tem causa e tipo: ruminar, "e se eu tivesse…", planejar, avaliar, duvidar, culpar-se, ameaça ou reforço ao SER, ler o outro (pela ferida dele). O tema dos pensamentos soltos vem da emoção viva ou do objetivo da cena, e nenhum pensamento com causa se repete na obra.
+
+**Coerência e continuidade.**
+- **Humor:** frase comum não pode contradizer o humor do protagonista (nada de "riu" logo depois de uma derrota). Só frases de emoção, com causa, mudam o humor.
+- **Corpo:** o ferimento continua doendo até a cura.
+- **Conhecimento:** ninguém fala de um fato que não viu nem ouviu. O protagonista sabe o que viveu, os antagonistas sabem o que é deles e os outros aprendem estando na cena ou ouvindo alguém contar.
+
+**Leitor (`emocoes.js`, para qualquer texto).**
+- Emoções nomeadas, mostradas (gesto, corpo, voz) e deduzidas de desfechos, com quem sente, intensidade, negação ("não sentia alegria"), fingimento ("fingiu não se importar") e causa.
+- Curva por personagem e avisos de virada de humor sem causa.
+- Também marca motivos (16 desejos), gatilhos, oposição ativa, obstáculos passivos e frases de necessidade.
+
+No site: painel "Coração" na Obra longa e "Emoções no texto" na seção de qualidade.
+
+**Medidas (`medidasAfetivas`) e resultados (20 capítulos, medido pelo texto, mesma régua para as duas versões).**
+
+| Medida | v1.8 | v1.9 | Meta |
+|---|---|---|---|
+| Reação emocional após acontecimento (Q1) | 20,6% | 89,8% | ≥ 80% |
+| Viradas de humor sem causa (Q2) | 29,7% | 11,9% | ≤ 10% |
+| Emoção compatível com o desfecho (Q3) | 65%* | 100% | ≥ 90% |
+| Pensamentos com gatilho (Q6) | 14,5% | 91,2% | ≥ 70% |
+| Pensamentos repetidos | 22 | 8 | 0 |
+| Nota da prosa, A/B 30 caps. (gojo · p) | 82,55 · 83,68 | 83,11 · 83,54 | não cair |
+
+**Obra de 120 capítulos (semente gojo), v1.8 → v1.9.**
+- **Nota da prosa:** 82,78 → 82,81 (mínima 75,2 → 76,0).
+- **Capítulos abaixo de 80:** 18 → 21. Entre as rodadas desta versão, esse número variou de 16 a 23 conforme o sorteio. Na semente p foram 28 → 20.
+- **Coração:** reação após acontecimento 88%; viradas de humor sem causa 5,7%; congruência 100%; objetivos ligados ao SER 100%; pensamentos com gatilho 90%, nenhum repetido.
+- **Obstáculos:** 807 no total, 213 com vontade (oposição ativa) e 594 passivos.
+- **Gatilhos:** 746, dos quais 86 internos.
+- **Conhecimento:** 329 falas barradas porque o personagem não sabia do fato.
+- **Releitura de continuidade:** 0,073 → 0,089 avisos por mil palavras. Os avisos vêm de objetos passando de mão em mão e de lugares citados nas descrições, que são do texto antigo. Na faixa nova, duas frases que o leitor tomava por morte foram corrigidas: "o assunto morreu ali" e "a garra morreu no meio do caminho".
+- **Defeito da v1.8 corrigido:** o afeto dos aliados por Gojo só descia, nunca subia.
+
+\* Na v1.8 o desfecho não ficava gravado e foi lido por expressões do texto. Na v1.9 ele vem do próprio gerador.
+
+**Limites.**
+- **Leitor:** é heurístico. Em *O Guarani*, numa amostra de 10 ocorrências lidas à mão, acertou 5 ou 6 em quem sente e no quê. Erra quando a emoção é dirigida a alguém (dá a emoção a quem recebe), em perguntas e em negação distante. A grafia antiga também escapa ao léxico.
+- **Viradas de humor:** ainda ficam um pouco acima da meta.
+- **Falas:** ficaram em 15,6% do texto, logo abaixo da faixa humana (16–44%), porque as frases de emoção tomam parte do espaço.
+- **Tramas paralelas:** ainda não existem.
+- **Perfis:** são do piloto (Jujutsu); outros universos usam o temperamento padrão.

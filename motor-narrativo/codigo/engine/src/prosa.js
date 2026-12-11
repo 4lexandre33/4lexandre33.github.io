@@ -603,7 +603,7 @@ const SOLTA = new Set(['largar', 'devolver', 'espalhar', 'chutar']);
 const POSSE = { donos: null, quem: null };
 /** Quem está agindo agora e o mapa objeto → dono da cena (para não usar o que está com outro). */
 export function definirPosse(donos, quem) { POSSE.donos = donos; POSSE.quem = quem; }
-export function criarProsa(rnd, escolher) {
+export function criarProsa(rnd, escolher, hooks = {}) {
   const um = (l, k) => escolher(l, k);
   const chance = (p) => rnd() < p;
   const nomesDe = (amb, cls) => NOMES.filter((n) => (n.amb.includes('*') || amb.some((a) => n.amb.includes(a))) && (!cls || cls.some((c) => n.cl.includes(c))));
@@ -742,11 +742,12 @@ export function criarProsa(rnd, escolher) {
       () => `Antes, a vida era ${va} ${vq}. Agora havia ${o}, e ${o} ${pr}.`,
       () => `${um(PECAS.aval, 'aval')}: ${o} ${pr}, e ninguém ${um(PECAS.nin, 'nin')}.`,
       () => `${cap1(su)} se perguntou por quanto tempo ainda seria assim, se ${o} ${pr}.`,
-      () => `${cap1(su)} se lembrou de ${va} ${vq} e ${um(PECAS.quaseRiu, 'qr')}.`,
-      () => `Não era medo. Era outra coisa, mais parecida com ${um(PECAS.sentimento, 'sent')}, e tinha a ver com ${o}.`,
+      () => (hooks.humor ? hooks.humor() >= -0.1 : true) && `${cap1(su)} se lembrou de ${va} ${vq} e ${um(PECAS.quaseRiu, 'qr')}.`,
+      // o sentimento citado é o que o personagem sente agora (afeto.js); sem emoção viva, a frase não é usada
+      () => { const se = hooks.sentimento ? hooks.sentimento() : um(PECAS.sentimento, 'sent'); return se && se !== 'medo' && `Não era medo. Era outra coisa, mais parecida com ${se}, e tinha a ver com ${o}.`; },
       () => `${cap1(su)} tentou não pensar ${contrair('em ' + o)}; ${um(PECAS.conseguiu, 'cons')}, porque ${o} ${pr}.`,
       () => `Talvez ${o} ${pr}. ${um(PECAS.talvezFim, 'tf')}`,
-      () => `${cap1(su)} sentiu ${um(PECAS.corpo, 'corpo')} ao lembrar que ${o} ${pr}.`,
+      () => { const co = hooks.corpo ? hooks.corpo() : um(PECAS.corpo, 'corpo'); return co && `${cap1(su)} sentiu ${co} ao lembrar que ${o} ${pr}.`; },
       () => `Quando era adulto, em outro corpo, ${su} ${um(PECAS.adulto, 'adulto')}; agora tinha cinco palmos de altura e ${o} ${pr}.`,
     ];
     return tentarMoldes(moldes, 'pensar', ctx);

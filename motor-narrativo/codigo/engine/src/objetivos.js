@@ -42,7 +42,7 @@ export class Objetivos {
   abertos(filtro = () => true) { return this.lista.filter((g) => !FINAIS.has(g.estado) && filtro(g)); }
   transicao(g, para, cap, causa, extra = {}) {
     if (g.estado === para) return null;
-    const t = { cap, id: g.id, dono: g.dono, descricao: g.descricao, escala: g.escala, tipo: g.tipo, de: g.estado, para, causa, ...extra };
+    const t = { cap, id: g.id, chave: g.chave, dono: g.dono, descricao: g.descricao, escala: g.escala, tipo: g.tipo, de: g.estado, para, causa, ...extra };
     g.estado = para; g.atualizadoEm = cap;
     this.log.push(t);
     return t;

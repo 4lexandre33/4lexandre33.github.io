@@ -1,4 +1,5 @@
 import { analisarIntencoes } from './intencoes.js';
+import { analisarEmocoes } from './emocoes.js';
 /**
  * T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.
  *
@@ -245,6 +246,7 @@ export function analisar(texto, opcoes = {}) {
   if (resultado.eventos) resultado.correferencia = resolverCorreferencia(resultado, opcoes.personagens || []);
   // v1.8: intenções e desfechos (objetivos abertos, resolvidos, esquecidos)
   if (opcoes.objetivos !== false) resultado.objetivos = analisarIntencoes(texto, [...new Set([...(resultado.elenco || []).filter((e) => e.tipo === 'personagem').map((e) => e.nome), ...(opcoes.personagens || []).map((p) => String(p).split('|')[0])])]);
+  if (opcoes.emocoes !== false) resultado.emocoes = analisarEmocoes(texto, [...new Set([...(resultado.elenco || []).filter((e) => e.tipo === 'personagem').map((e) => e.nome), ...(opcoes.personagens || [])])]);
   if (resultado.camadas && resultado.eventos && opcoes.continuidade !== false) resultado.continuidade = construirMundo(resultado, opcoes.mundoAnterior || null);
   if (opcoes.sugestoes !== false) resultado.sugestoes = sugerir(resultado);
   return resultado;
@@ -716,6 +718,11 @@ function cenas(frases) {
 export { avaliarQualidade, medirTexto, FAIXA_HUMANA, errosDeForma } from './qualidade.js';
 export { analisarObra, analisarCapitulo, medidasDeSentido } from './analiseobra.js';
 export { analisarIntencoes } from './intencoes.js';
+export { analisarEmocoes, FAMILIAS as FAMILIAS_EMOCAO } from './emocoes.js';
+export { criarAfeto, EMOCOES, TEMPERAMENTO, TIPOS_PENSAMENTO } from './afeto.js';
+export { criarMotivos, DESEJOS, PERFIS, CAMADAS } from './motivos.js';
+export { criarObstaculos, OBSTACULOS, GATILHOS, GRAUS, CLASSES as CLASSES_OBSTACULO } from './obstaculos.js';
+export { medidasAfetivas } from './analiseobra.js';
 export { Objetivos, ESTADOS, narrarTransicao } from './objetivos.js';
 export { criarEnredo } from './enredo.js';
 export { gerarObra } from './obra.js';

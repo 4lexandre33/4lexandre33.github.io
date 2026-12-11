@@ -55,6 +55,43 @@ function repeticaoEntreCapitulos(caps) {
 }
 
 /** Medidas de sentido (M1–M6) a partir dos objetivos da obra gerada. */
+/**
+ * Medidas afetivas (Parte 23, faixa 163), pelas marcas que o gerador deixa nas frases:
+ * Q1 reação emocional do protagonista até 6 frases depois de um núcleo; Q2 viradas de valência sem causa próxima;
+ * Q3 emoção congruente com o desfecho (sim → positiva; não / não, e pior → negativa); Q4 objetivos ligados ao SER;
+ * Q5 obstáculos por classe (ativo × passivo); Q6 pensamentos com gatilho e repetidos; K3 falas barradas.
+ */
+export function medidasAfetivas(obra) {
+  if (!obra.afeto) return null;
+  let nuc = 0, reag = 0, cong = 0, inc = 0, emo = 0, flips = 0, flipsSem = 0, inter = 0, gat = 0;
+  const pens = new Map(); const modos = {}; const porEmo = {};
+  for (const c of obra.capitulos) {
+    const F = c.frases.filter((f) => f.tipo !== 'quebra'); let ult = null;
+    F.forEach((f, i) => {
+      if (f.tipo === 'emocao' && f.quem === 'G') {
+        emo++; modos[f.modo] = (modos[f.modo] || 0) + 1; porEmo[f.emocao] = (porEmo[f.emocao] || 0) + 1;
+        const v = Math.sign(f.valencia || 0);
+        if (v && ult && v !== ult.v) { flips++; if (!F.slice(Math.max(0, i - 6), i).some((x) => ['nucleo', 'obstaculo'].includes(x.tipo) || x.gatilho)) flipsSem++; }
+        if (v) ult = { v, i };
+      }
+      if (f.tipo === 'interior') { inter++; if (f.gatilho || f.objetivo) gat++; if (f.pensamento) pens.set(f.texto, (pens.get(f.texto) || 0) + 1); }
+      if (f.tipo === 'nucleo' && f.central) {
+        nuc++; const r = F.slice(i + 1, i + 7).find((x) => x.tipo === 'emocao' && x.quem === 'G');
+        if (r) { reag++; if (f.resultado && f.resultado !== 'simMas') { const ok = ['sim'].includes(f.resultado) ? r.valencia > 0 : r.valencia < 0; ok ? cong++ : inc++; } }
+      }
+    });
+  }
+  const pct = (a, b) => +(100 * a / Math.max(1, b)).toFixed(1);
+  const cad = obra.afeto.cadeias || [];
+  return {
+    Q1_reacaoAposNucleo: pct(reag, nuc), Q2_viradasSemCausa: pct(flipsSem, Math.max(1, emo)), Q3_congruencia: pct(cong, cong + inc),
+    Q4_objetivosLigadosAoSer: pct(cad.filter((x) => x.cadeia.some((n) => n.startsWith('ser:'))).length, cad.length),
+    Q5_obstaculos: obra.afeto.obstaculos, Q6_pensamentosComGatilho: pct(gat, inter),
+    pensamentosRepetidos: [...pens.values()].filter((x) => x > 1).length, frasesDeEmocao: emo, modos, porEmocao: porEmo,
+    K3_falasBarradas: obra.afeto.conhecimento?.falasBarradas ?? 0,
+  };
+}
+
 export function medidasDeSentido(obra) {
   const fr = obra.capitulos.flatMap((c) => c.frases.filter((f) => f.tipo !== 'quebra'));
   const ob = obra.objetivos;
@@ -116,6 +153,7 @@ export function analisarObra(obra) {
       tensao,
       trechosMonotonos: monotonia,
       sentido: medidasDeSentido(obra),
+      afeto: medidasAfetivas(obra),
     },
   };
 }

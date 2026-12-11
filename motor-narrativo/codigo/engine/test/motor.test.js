@@ -956,3 +956,65 @@ describe('v1.8 · objetivos, estados, conflito e sentido', async () => {
     expect(pedro.estado).toBe('abandonado');
   });
 });
+
+describe('v1.9 — coração: afeto, motivos, obstáculos, gatilhos, leitor de emoções', async () => {
+  const M = await import('../src/index.js');
+  const P = { G: { nome: 'Gojo', genero: 'm', rel: {} }, B2: { nome: 'Megumi', genero: 'm', rel: {} }, A2: { nome: 'Toji', genero: 'm', rel: {} } };
+  let i = 0; const esc = (l) => l[(i++) % l.length];
+  it('avaliação OCC: falha própria → frustração/vergonha; ajuda de outro → gratidão; ataque → medo; derrota do inimigo → pena nenhuma', () => {
+    const A = M.criarAfeto(P, () => 0.5, esc);
+    const a = A.sentir({ quem: 'G', desej: -0.8, importancia: 0.9, causador: 'self', controle: 0.7, cap: 1 });
+    expect(['frustracao', 'tristeza']).toContain(a.e); expect(a.todas.map((x) => x.e)).toContain('vergonha');
+    const b = A.sentir({ quem: 'G', desej: 0.7, importancia: 0.6, causador: 'B2', cap: 1 });
+    expect(b.todas.map((x) => x.e)).toContain('gratidao');
+    const c = A.sentir({ quem: 'G', desej: -0.9, importancia: 1, causador: 'A2', controle: 0.2, inesperado: 0.9, cap: 2 });
+    expect(c.e).toBe('medo');
+    const d = A.sentir({ quem: 'A2', sobre: 'G', desej: -0.8, cap: 2 });
+    expect(d?.e).not.toBe('pena'); // antagonista não sente pena do herói
+  });
+  it('humor muda com a emoção e volta ao temperamento; emoção decai', () => {
+    const A = M.criarAfeto(P, () => 0.5, esc);
+    const h0 = A.valencia('G'); A.sentir({ quem: 'G', desej: -0.9, importancia: 1, causador: 'mundo', cap: 1 });
+    const h1 = A.valencia('G'); expect(h1).toBeLessThan(h0);
+    for (let k = 0; k < 12; k++) A.decair(0.5);
+    expect(A.dominante('G', 0.5)).toBeNull(); expect(Math.abs(A.valencia('G') - h0)).toBeLessThan(Math.abs(h1 - h0));
+  });
+  it('motivos: cadeia do concreto ao SER, dilema e crença falsa', () => {
+    const MOT = M.criarMotivos(P, () => 0.3, esc);
+    const pai = { chave: 'mandante', dono: 'G', escala: 'medio', descricao: 'descobrir quem pagou o assassino' };
+    const g = { dono: 'G', escala: 'curto', descricao: 'achar a próxima pista', pai };
+    const c = MOT.cadeia(g); expect(c.map((n) => n.nivel)).toEqual(['cena', 'arco', 'ser']); expect(c[2].descricao).toBe('ser livre');
+    const dl = MOT.dilema([pai, { chave: 'aliadoB2', dono: 'G', escala: 'medio', descricao: 'conquistar a confiança de Megumi' }]);
+    expect(dl.texto.length).toBeGreaterThan(20);
+    expect(MOT.crencaMuda('G', -10)).toBe(0); expect(MOT.escolhaPelaCrenca('G', 'Gojo')).toMatch(/aceitou|já não lembrava/i);
+  });
+  it('obstáculos: ficha, resolução e oposição que aprende', () => {
+    const OB = M.criarObstaculos(() => 0.3, esc);
+    const o = OB.para('investigacao', null); expect(o.ativo).toBe(false);
+    expect(OB.resolver(o, 'sim', 1).venceu).toBe(true); expect(OB.resolver(o, 'naoEPior', 2).venceu).toBe(false);
+    const l = OB.para('luta', 'A2'); expect(l.ativo).toBe(true);
+    const g1 = OB.adaptar('A2').grau, g2 = OB.adaptar('A2').grau; expect(M.GRAUS.indexOf(g2)).toBeGreaterThan(M.GRAUS.indexOf(g1));
+  });
+  it('leitor: nomeada, mostrada, negada, escondida, causa, motivo, gatilho, oposição, obstáculo, necessidade', () => {
+    const t = 'Ana estava furiosa porque o irmão tinha mentido. Ela cerrou os punhos. Pedro sorriu, mas não sentia alegria nenhuma. Ana fingiu não se importar, embora sentisse uma ponta de medo. De repente, a carta chegou: o pai morreu. O tio proibiu a viagem. A porta estava trancada. Ela entendeu finalmente que precisava aprender a pedir ajuda. Ana queria vingança.';
+    const r = M.analisarEmocoes(t, ['Ana', 'Pedro']);
+    const oc = (q, f) => r.ocorrencias.find((x) => x.quem === q && x.familia === f);
+    expect(oc('Ana', 'raiva').causa).toMatch(/irmão/); expect(r.ocorrencias.some((x) => x.quem === 'Ana' && x.sinal === 'mostrada')).toBe(true);
+    expect(oc('Pedro', 'alegria')).toBeTruthy(); expect(r.ocorrencias.find((x) => x.quem === 'Pedro' && x.familia === 'alegria' && x.sinal === 'nomeada').negada).toBe(true);
+    expect(oc('Ana', 'medo').escondida).toBe(true); expect(oc('Ana', 'medo').intensidade).toBe(1);
+    expect(r.motivos.vinganca).toBe(1); expect(r.gatilhos.porTipo.perda).toBe(1); expect(r.oposicaoAtiva.total).toBeGreaterThan(0);
+    expect(r.obstaculosPassivos.porClasse['físico']).toBe(1); expect(r.necessidade.length).toBe(1);
+  });
+  it('obra de 12 capítulos: reação, congruência, pensamentos com gatilho, sem repetição, objetivos ligados ao ser', () => {
+    const o = M.escreverObra({ capitulos: 12, semente: 'gojo' });
+    const q = M.medidasAfetivas(o);
+    expect(q.Q1_reacaoAposNucleo).toBeGreaterThanOrEqual(75);
+    expect(q.Q3_congruencia).toBeGreaterThanOrEqual(90);
+    expect(q.Q6_pensamentosComGatilho).toBeGreaterThanOrEqual(70);
+    expect(q.pensamentosRepetidos).toBe(0);
+    expect(q.Q4_objetivosLigadosAoSer).toBeGreaterThanOrEqual(80);
+    expect(o.afeto.obstaculos.ativos).toBeGreaterThan(0); expect(o.afeto.obstaculos.passivos).toBeGreaterThan(0);
+    // K1: nenhuma frase comum do protagonista com riso logo depois de um desfecho ruim
+    for (const c of o.capitulos) c.frases.forEach((f, k) => { if (f.tipo === 'nucleo' && f.resultado === 'naoEPior') { const prox = c.frases.slice(k + 1, k + 4).find((x) => x.tipo === 'acao' && x.quem === 'G'); if (prox) expect(prox.texto).not.toMatch(/(^|\s)(riu|sorriu|risada)/); } });
+  }, 120000);
+});
