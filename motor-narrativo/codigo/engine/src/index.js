@@ -710,3 +710,6 @@ function cenas(frases) {
   fechar(frases.length);
   return out;
 }
+export { avaliarQualidade, medirTexto, FAIXA_HUMANA, errosDeForma } from './qualidade.js';
+export { analisarObra, analisarCapitulo } from './analiseobra.js';
+export { gerarObra } from './obra.js';

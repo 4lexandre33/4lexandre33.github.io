@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      1.6.0
+// @version      1.7.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -30,7 +30,7 @@
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "1.6.0";
+  var VERSAO = "1.7.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -150,7 +150,7 @@
   var DEITICOS = u(/\b(agora|aqui|hoje|amanhã|ontem|neste momento|já não|ainda)\b/i);
   var INTERJEICOES = u(/^(droga|merda|ah|oh|ei|nossa|caramba|maldição|tch|tsc|hm+|hum|uau|céus|deus|claro|ótimo|perfeito|típico|sério)\b/i);
   var STOPWORDS_NOMES = set(`
-  Desistir Aja Tenho Pense Pensa Errar Fica Fico Dessa Desta Chato Chata Olhos Ruga Nossa Precisava Nem Frestas Faixas Dá Tá Obrigado Obrigada Valeu Sombras Ninguém Garoto Fique Pode Fala Lembre Cuidado Mesmo Todo Engraçado Imagina Vai Respira Pensa Escute Escuta Olha Havia Dava Veja Espera Calma Relaxa Atenção Sério Valeu Perdão Jovem Desde Acontece Postura Errar Força Passo Tenta Quanto Precisa Impressionante Alguém Venha Seria Toda Há
+  Bom Silêncio Paciência Quase Talvez Antes Agora Durante Enquanto Desistir Aja Tenho Pense Pensa Errar Fica Fico Dessa Desta Chato Chata Olhos Ruga Nossa Precisava Nem Frestas Faixas Dá Tá Obrigado Obrigada Valeu Sombras Ninguém Garoto Fique Pode Fala Lembre Cuidado Mesmo Todo Engraçado Imagina Vai Respira Pensa Escute Escuta Olha Havia Dava Veja Espera Calma Relaxa Atenção Sério Valeu Perdão Jovem Desde Acontece Postura Errar Força Passo Tenta Quanto Precisa Impressionante Alguém Venha Seria Toda Há
   O A Os As Um Uma Uns Umas E Mas Porém Então Quando Enquanto Depois Antes Ele Ela Eles Elas
   Eu Você Nós Não Sim Se Que Quem Onde Como Por Para Com Sem Sobre No Na Nos Nas Do Da Dos
   Das Ao Aos À Às Em Este Esta Esse Essa Aquele Aquela Isso Isto Aquilo Mais Menos Muito
@@ -2482,7 +2482,7 @@
     return { set: new Set(tok.split("|").map((x) => x.toLowerCase())) };
   }
   function compilar() {
-    const palavras2 = /* @__PURE__ */ new Map();
+    const palavras3 = /* @__PURE__ */ new Map();
     const locucoes = /* @__PURE__ */ new Map();
     const locucoesAbertas = [];
     const add2 = (mapa, k, v) => {
@@ -2494,11 +2494,11 @@
       const peso = e.peso ?? 1;
       for (const v of lista(e.v)) {
         nTermos++;
-        for (const f of formas(v)) add2(palavras2, f, { chave: chave2, peso, termo: v, verbo: true });
+        for (const f of formas(v)) add2(palavras3, f, { chave: chave2, peso, termo: v, verbo: true });
       }
       for (const p of lista(e.p)) {
         nTermos++;
-        add2(palavras2, p.toLowerCase(), { chave: chave2, peso: peso * 0.8, termo: p });
+        add2(palavras3, p.toLowerCase(), { chave: chave2, peso: peso * 0.8, termo: p });
       }
       for (const l of e.l || []) {
         nTermos++;
@@ -2508,7 +2508,7 @@
         else for (const f of specs[0].set) add2(locucoes, f, item);
       }
     }
-    indice = { palavras: palavras2, locucoes, locucoesAbertas, nTermos, nFormas: palavras2.size };
+    indice = { palavras: palavras3, locucoes, locucoesAbertas, nTermos, nFormas: palavras3.size };
     return indice;
   }
   function tokens(texto) {
@@ -3998,7 +3998,7 @@
   var conta = (lista5, conjunto) => lista5.reduce((n, w) => n + (conjunto.has(w) ? 1 : 0), 0);
   function representar(frase, pre) {
     if (frase.tipo === "quebra" || frase.tipo === "titulo") return { score: 0, pistas: [] };
-    const { tempos, minus, palavras: palavras2 } = pre;
+    const { tempos, minus, palavras: palavras3 } = pre;
     const verbosFala = conta(minus, FALA);
     const estados = conta(minus, ESTADO);
     const mente = conta(minus, MENTE);
@@ -4010,7 +4010,7 @@
       [pre.curta && acao ? 0.3 : 0, "frase curta de ação"],
       [-0.25 * estados, ""],
       [-0.3 * tempos.mais_que_perfeito, ""],
-      [palavras2.length > 35 ? -0.3 : 0, ""]
+      [palavras3.length > 35 ? -0.3 : 0, ""]
     ]);
   }
   function expor(frase, pre) {
@@ -6997,7 +6997,7 @@ N11.extincao 0.5: sumir desaparecer
   var SERES = /* @__PURE__ */ new Set(["personagem", "criatura"]);
   var EMOCOES2 = /\b(medo|raiva|alívio|esperança|culpa|saudade|tristeza|angústia|mágoa|pavor|desespero|ciúme|insegurança|orgulho|ternura|paz|coragem|calma|alegria|vergonha|ódio)\b/i;
   var QUEBRADO = /\b(quebrad|destruíd|partid|despedaçad|estilhaçad|queimad|derretid)[oa]s?\b/i;
-  var NAO_LUGAR = /* @__PURE__ */ new Set(["céu", "lua", "sol", "horizonte", "estrelas", "estrela", "nuvens", "nuvem", "ar", "chão", "mundo", "costa", "costas", "cabeça", "mão", "mãos", "peito", "ombro", "braço", "bolso", "espelho", "escuridão", "silêncio", "império", "terra", "varanda", "fenda", "fresta", "buraco", "canto", "cantos", "fundo", "lado", "frente", "meio", "alto", "topo", "beira", "borda", "centro", "cima", "ponta", "parede", "teto", "janela", "porta"]);
+  var NAO_LUGAR = /* @__PURE__ */ new Set(["céu", "lua", "sol", "horizonte", "estrelas", "estrela", "nuvens", "nuvem", "ar", "chão", "mundo", "costa", "costas", "cabeça", "mão", "mãos", "peito", "ombro", "braço", "bolso", "espelho", "escuridão", "silêncio", "império", "terra", "varanda", "quarto", "sala", "ponte", "calçada", "tatame", "degrau", "fenda", "fresta", "buraco", "canto", "cantos", "fundo", "lado", "frente", "meio", "alto", "topo", "beira", "borda", "centro", "cima", "ponta", "parede", "teto", "janela", "porta"]);
   var USAR = /^(erguer|empunhar|usar|brandir|segurar|vestir|cravar|atirar|disparar|ler|abrir|tocar|girar|apontar|levantar|manejar|beber|acender)$/;
   var norm = (s) => String(s || "").toLowerCase().replace(/^(o|a|os|as|um|uma)\s+/, "").trim();
   function mundoInicial(anterior) {
@@ -7127,7 +7127,7 @@ N11.extincao 0.5: sumir desaparecer
       const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       const t0 = frases[i]?.texto || "";
       const locativo = lugarValido && new RegExp(`\\b(em|no|na|nos|nas|num|numa)\\s+(?:o |a |os |as )?${esc(norm(ev.lugar))}\\b`, "i").test(t0) && !new RegExp(`\\bque\\b.*\\b${esc(norm(ev.lugar))}\\b`, "i").test(t0);
-      const lugarDito = locativo && ev.tipo !== "mente" && !/\b(pens|lembr|imagin|sonh|esquec|record)\w*/i.test(t0) && lugaresDa(i).some((l) => norm(l) === norm(ev.lugar)) ? ev.lugar : null;
+      const lugarDito = locativo && ev.tipo !== "mente" && !/\b(pens|lembr|imagin|sonh|esquec|record|costumava|outra vida|a vida era)\w*/i.test(t0) && lugaresDa(i).some((l) => norm(l) === norm(ev.lugar)) ? ev.lugar : null;
       if (ag && SERES.has(ag.categoria) && lugarDito) {
         const ult = ultimaMudanca(ag, "local");
         if (ag.comp.local && norm(ag.comp.local) !== norm(ev.lugar) && !/^\(fora/.test(ag.comp.local) && ult && !/^está na cena/.test(ult.causa) && cenaDe(ult.frase) === cenaDe(i) && ult.frase < i) {
@@ -7139,6 +7139,7 @@ N11.extincao 0.5: sumir desaparecer
       }
       if (ev.tipo === "vida") {
         const quem = al && SERES.has(al.categoria) ? al : ag;
+        if (ev.verbo && new RegExp(`\\bque\\s+(?:\\S+\\s+)?${esc(norm(ev.verbo))}\\b`, "i").test(norm(t0)) && quem && !new RegExp(`\\b${esc(norm(quem.nome))}\\s+que\\b`, "i").test(norm(t0))) continue;
         if (/^\s*[—–-]/.test(t0) && quem && !new RegExp(`\\b${esc(norm(quem.nome))}\\b`, "i").test(norm(t0))) continue;
         if (ev.subtipo === "morte") mudar(quem, "vida", "morto", i, causa);
         else if (ev.subtipo === "ferimento") {
@@ -7280,6 +7281,399 @@ N11.extincao 0.5: sumir desaparecer
     const unicas = ligacoes.filter((l, k) => !ligacoes.some((o, j) => j !== k && o.frase === l.frase && o.texto.length > l.texto.length && o.texto.toLowerCase().includes(l.texto.toLowerCase())));
     return { mapa: Object.fromEntries(mapa), ligacoes: unicas };
   }
+
+  // engine/src/prosa.js
+  var NOMES_TXT = `
+f|xícara|xícaras|peq cer|casa escola
+m|bule|bules|peq cer|casa
+f|tigela|tigelas|peq cer|casa escola
+m|leque|leques|peq pap mad|casa
+m|pincel|pincéis|peq mad mini|casa escola
+m|pergaminho|pergaminhos|peq pap dobra|casa ruina escola
+m|talismã|talismãs|peq pap mini|casa ruina
+f|vela|velas|peq luz cera|casa ruina
+f|chave|chaves|peq met mini|casa escola
+f|moeda|moedas|peq met mini|rua casa
+m|caderno|cadernos|peq pap|escola casa
+m|lápis|lápis|peq mad mini|escola
+f|fita|fitas|peq tec mini dobra|casa jardim
+m|doce de feijão|doces de feijão|peq com mini|casa rua
+m|bolinho de arroz|bolinhos de arroz|peq com|casa rua escola
+f|caixa de madeira|caixas de madeira|peq mad|casa ruina
+f|corda|cordas|peq tec|campo ruina
+f|espada de madeira|espadas de madeira|peq mad|campo escola
+m|bastão|bastões|peq mad|campo escola
+f|toalha|toalhas|peq tec dobra|campo escola casa
+f|garrafa de água|garrafas de água|peq vid|campo escola rua
+f|lanterna de mão|lanternas de mão|peq luz met|ruina rua
+m|guarda-chuva|guarda-chuvas|peq tec|rua escola
+m|seixo|seixos|peq nat ped mini|jardim mato campo
+f|pinha|pinhas|peq nat veg|mato jardim
+f|pena de corvo|penas de corvo|peq nat veg mini|mato ruina jardim
+m|caco de cerâmica|cacos de cerâmica|peq cer mini|ruina
+m|osso pequeno|ossos pequenos|peq ped mini|ruina mato
+f|folha seca|folhas secas|peq nat pis veg|jardim mato campo
+m|galho fino|galhos finos|peq nat mad veg|jardim mato
+f|pétala|pétalas|peq nat veg mini|jardim
+f|mesa baixa|mesas baixas|fixo mad|casa escola
+f|porta de correr|portas de correr|fixo abr pass mad pap|casa
+m|biombo de papel|biombos de papel|fixo abr pap mad|casa
+m|tatame|tatames|fixo sent pis tec|casa escola
+f|viga do teto|vigas do teto|alto mad|casa ruina
+m|corredor|corredores|fixo pass mad|casa escola
+f|varanda|varandas|fixo sent ilum mad|casa
+m|degrau|degraus|fixo sent sub pis mad ped|casa ruina jardim escola
+f|pilastra|pilastras|fixo mad|casa ruina
+f|janela|janelas|fixo abr ilum vid mad|casa escola rua
+m|altar|altares|fixo ped mad|ruina
+m|portão|portões|fixo abr pass mad met|casa ruina escola
+m|muro baixo|muros baixos|fixo sent sub ped|jardim rua campo
+f|lanterna de pedra|lanternas de pedra|fixo ilum ped|jardim ruina
+f|estátua rachada|estátuas rachadas|fixo ped|ruina jardim
+m|sino rachado|sinos rachados|fixo met|ruina
+f|parede|paredes|fixo ped|casa ruina escola rua
+m|assoalho|assoalhos|fixo pis mad|casa ruina
+m|banco de madeira|bancos de madeira|fixo sent mad|jardim escola campo rua
+f|ponte de madeira|pontes de madeira|fixo pass sub mad|jardim mato
+m|trilho enferrujado|trilhos enferrujados|fixo pis met|ruina
+m|poste|postes|fixo luz met|rua campo
+m|letreiro|letreiros|alto luz met|rua
+f|calçada|calçadas|fixo pis ped|rua
+f|vitrine|vitrines|fixo ilum vid|rua
+m|telhado|telhados|fixo sub ilum mad|casa rua ruina
+f|escada|escadas|fixo sub pass mad ped|casa escola ruina rua
+m|quadro de avisos|quadros de avisos|fixo mad pap|escola
+f|estante|estantes|fixo mad|escola casa
+m|ginásio|ginásios|fixo pass mad|escola
+m|boneco de treino|bonecos de treino|fixo mad tec|campo escola
+m|alvo de palha|alvos de palha|fixo veg|campo
+f|cerca|cercas|fixo sub mad|campo jardim
+m|lago|lagos|nat agua ilum|jardim
+f|carpa|carpas|nat ser|jardim
+m|bambu|bambus|nat veg|jardim mato
+m|musgo|musgos|nat pis|jardim ruina mato
+f|cerejeira|cerejeiras|nat sub ilum veg|jardim
+f|pedra grande|pedras grandes|nat sent sub ped|jardim mato campo
+m|cascalho|cascalhos|nat pis|jardim
+f|raiz|raízes|nat pis veg|mato jardim
+m|tronco caído|troncos caídos|nat sent sub mad veg|mato
+f|poça|poças|nat agua pis ilum|rua campo ruina mato
+f|trilha|trilhas|nat pass pis|mato
+m|riacho|riachos|nat agua pass|mato
+f|samambaia|samambaias|nat veg|mato ruina
+f|flor branca|flores brancas|nat col|jardim mato
+m|capim alto|capins altos|nat pis|campo mato
+f|terra batida|terras batidas|nat pis|campo
+m|corvo|corvos|ser|ruina mato rua
+m|pardal|pardais|ser|jardim campo rua
+m|gato de rua|gatos de rua|ser|rua casa
+f|cigarra|cigarras|ser|jardim mato campo
+m|sapo|sapos|ser|jardim mato
+f|libélula|libélulas|ser|jardim mato
+m|incensário|incensários|fixo met|casa ruina
+f|almofada|almofadas|peq tec dobra|casa
+m|rolo de pergaminho|rolos de pergaminho|peq pap|casa escola
+f|tigela de arroz|tigelas de arroz|peq cer com|casa
+f|travessa de madeira|travessas de madeira|peq mad|casa
+m|pote de chá|potes de chá|peq cer|casa
+m|kimono dobrado|kimonos dobrados|peq tec|casa
+m|pente de madeira|pentes de madeira|peq mad mini|casa
+m|guizo|guizos|peq met mini|casa jardim
+f|cortina de contas|cortinas de contas|fixo|casa
+m|baú|baús|fixo abr mad|casa ruina
+f|gaveta|gavetas|fixo abr mad|casa escola
+m|pátio interno|pátios internos|fixo pass pis ilum|casa
+f|lamparina|lamparinas|peq luz met|casa ruina
+f|mesa de chá|mesas de chá|fixo mad|casa
+m|vaso de bonsai|vasos de bonsai|peq cer|casa jardim
+m|caminho de pedras|caminhos de pedras|fixo pass pis ped|jardim
+m|lago das carpas|lagos das carpas|nat agua ilum|jardim
+f|fonte de bambu|fontes de bambu|fixo veg|jardim
+f|azaleia|azaleias|nat col veg|jardim
+f|lanterna de papel|lanternas de papel|fixo luz pap|jardim rua casa
+f|cabaça|cabaças|peq veg|jardim campo
+m|regador|regadores|peq met|jardim
+f|corda do sino|cordas do sino|peq tec|ruina
+m|tapete de palha|tapetes de palha|fixo pis veg|ruina casa
+f|oferenda podre|oferendas podres|peq com|ruina
+m|selo de papel|selos de papel|peq pap mini|ruina
+m|incenso apagado|incensos apagados|peq mini|ruina casa
+f|teia de aranha|teias de aranha|nat|ruina mato
+f|coluna caída|colunas caídas|fixo sent sub ped|ruina
+m|nicho na parede|nichos na parede|fixo ped|ruina
+m|caco de vidro|cacos de vidro|peq vid mini|ruina rua
+f|agulha de pinheiro|agulhas de pinheiro|peq veg mini|mato
+m|cogumelo|cogumelos|nat col veg|mato
+m|toco de árvore|tocos de árvore|nat sent veg|mato
+f|clareira|clareiras|nat pass pis ilum|mato
+f|pedra coberta de líquen|pedras cobertas de líquen|nat ped sent|mato
+f|vespa|vespas|ser|mato jardim
+m|esquilo|esquilos|ser|mato
+f|carteira escolar|carteiras escolares|fixo mad sent|escola
+m|quadro-negro|quadros-negros|fixo|escola
+m|giz|gizes|peq mini|escola
+f|mochila|mochilas|peq tec|escola rua
+m|armário de metal|armários de metal|fixo abr met|escola
+m|apito|apitos|peq met mini|escola campo
+f|bola de borracha|bolas de borracha|peq|escola campo
+f|faixa de pano|faixas de pano|peq tec mini dobra|campo escola
+m|saco de areia|sacos de areia|fixo tec|campo
+f|bandeirinha|bandeirinhas|peq tec|campo
+m|balde|baldes|peq met|campo jardim
+m|toldo|toldos|fixo tec|rua
+f|máquina de bebidas|máquinas de bebidas|fixo met luz|rua
+f|bicicleta|bicicletas|fixo met|rua
+m|semáforo|semáforos|alto luz met|rua
+f|lata vazia|latas vazias|peq met|rua campo
+m|panfleto|panfletos|peq pap mini dobra|rua escola
+m|guarda-corpo|guarda-corpos|fixo met|rua ruina
+f|banca de jornal|bancas de jornal|fixo|rua
+m|bueiro|bueiros|fixo met pis|rua
+m|copo de barro|copos de barro|peq cer|casa campo
+f|colher de pau|colheres de pau|peq mad|casa
+m|fogareiro|fogareiros|fixo met|casa
+f|chaleira|chaleiras|peq met|casa
+m|cesto de vime|cestos de vime|peq veg|casa jardim mato
+f|esteira|esteiras|fixo veg pis sent|casa jardim
+m|espelho de bronze|espelhos de bronze|peq met|casa
+f|caligrafia emoldurada|caligrafias emolduradas|fixo pap|casa
+m|tinteiro|tinteiros|peq cer mini|casa escola
+f|pedra de amolar|pedras de amolar|peq ped|casa campo
+m|novelo de linha|novelos de linha|peq tec mini|casa
+m|sapato de madeira|sapatos de madeira|peq mad|casa jardim
+m|cabide|cabides|fixo mad|casa escola
+f|bacia de cobre|bacias de cobre|peq met|casa
+m|pilão|pilões|peq ped|casa
+f|ripa solta|ripas soltas|peq mad|ruina casa
+m|prego torto|pregos tortos|peq met mini|ruina campo
+f|corrente enferrujada|correntes enferrujadas|peq met|ruina
+m|degrau quebrado|degraus quebrados|fixo pis mad|ruina
+f|tábua podre|tábuas podres|fixo pis mad|ruina
+m|banco de pedra|bancos de pedra|fixo sent ped|jardim ruina
+m|pinheiro|pinheiros|nat sub veg|mato jardim
+f|trepadeira|trepadeiras|nat veg|ruina jardim
+f|ameixeira|ameixeiras|nat veg ilum|jardim
+m|bebedouro de pássaros|bebedouros de pássaros|fixo ped agua|jardim
+f|vara de pescar|varas de pescar|peq mad|jardim mato
+m|graveto|gravetos|peq veg mini|mato jardim campo
+f|amora|amoras|peq com col mini|mato
+f|bota velha|botas velhas|peq tec|mato rua
+m|livro de capa dura|livros de capa dura|peq pap|escola casa
+f|régua|réguas|peq mad mini|escola
+f|lousa|lousas|fixo|escola
+m|bebedouro|bebedouros|fixo met agua|escola campo
+m|cronômetro|cronômetros|peq met mini|campo escola
+m|escudo de treino|escudos de treino|peq mad|campo
+f|marca no chão|marcas no chão|fixo pis|campo
+m|cartaz rasgado|cartazes rasgados|fixo pap|rua
+f|moto estacionada|motos estacionadas|fixo met|rua
+m|guarda-sol|guarda-sóis|fixo tec|rua
+m|copo de papel|copos de papel|peq pap|rua escola
+f|grade de ferro|grades de ferro|fixo met|rua ruina
+`;
+  var NOMES = NOMES_TXT.trim().split("\n").map((l) => {
+    const [g, s, p, cl, amb] = l.split("|");
+    return { g, s, p, cl: cl.split(" "), amb: amb === "*" ? ["*"] : amb.split(" ") };
+  });
+  var ADJ_TXT = `
+velho/velha|mad pap tec cer ped met
+gasto/gasta|mad tec pap
+úmido/úmida|mad ped tec pap veg
+frio/fria|ped met cer vid
+morno/morna|com cer
+rachado/rachada|cer ped mad
+coberto de poeira/coberta de poeira|mad pap cer ped met vid
+coberto de musgo/coberta de musgo|ped
+esquecido/esquecida|peq
+torto/torta|mad met cera
+escuro/escura|mad ped
+pesado/pesada|ped met mad
+leve|pap tec veg
+pequeno/pequena|peq ser
+manchado/manchada|pap tec mad
+lascado/lascada|mad ped cer
+ainda quente/ainda quente|com
+desbotado/desbotada|pap tec
+enferrujado/enferrujada|met
+amassado/amassada|pap met
+seco/seca|veg
+liso/lisa|ped mad
+antigo/antiga|mad ped met cer pap
+novo/nova|tec pap met
+estreito/estreita|fixo
+largo/larga|fixo
+torto de tanto uso/torta de tanto uso|mad met
+bem cuidado/bem cuidada|mad cer tec
+remendado/remendada|tec pap
+áspero/áspera|ped mad
+polido/polida|ped met mad
+quebradiço/quebradiça|veg pap
+gelado/gelada|met ped agua
+`;
+  var ADJETIVOS = ADJ_TXT.trim().split("\n").map((l) => {
+    const [formas2, cl] = l.split("|");
+    const [m, f] = formas2.split("/");
+    return { m, f: f || m, cl: cl.split(" ") };
+  });
+  var VERBOS_TXT = `
+pegar||peq
+segurar||peq
+girar|entre os dedos|mini
+guardar|no bolso|mini
+largar||peq
+examinar||peq fixo ser
+virar|nas mãos|peq
+apertar||peq
+limpar|com a manga|peq
+equilibrar|na palma da mão|mini
+devolver|ao lugar|peq
+soprar a poeira de||peq
+tocar||fixo nat peq
+apoiar a mão em||fixo
+empurrar||abr peq
+contornar||fixo nat
+olhar para||fixo nat peq ser
+observar||fixo nat ser
+sentar em||sent
+atravessar||pass
+subir em||sub
+abrir||abr
+fechar||abr
+pisar em||pis
+afastar|do caminho|nat peq
+colher||col
+seguir com os olhos||ser
+espantar|com um gesto|ser
+medir|com os olhos|fixo nat
+bater de leve em||fixo
+passar os dedos por||fixo nat
+encostar o ombro em||fixo
+ajeitar||peq fixo
+arrastar||peq
+erguer|contra a luz|peq
+cheirar||com veg
+esconder|atrás das costas|mini
+sacudir||peq tec
+dobrar|com cuidado|dobra
+desenrolar||pap
+recolher|do chão|peq
+chutar|para longe|peq
+endireitar||peq fixo
+contar||ser
+estudar||fixo nat peq ser
+tatear||fixo
+seguir||pass
+espiar por trás de||fixo
+agachar perto de||nat fixo peq
+esperar perto de||fixo nat
+ficar olhando para||fixo nat ser peq
+aproximar-se de||fixo nat ser
+afastar-se de||fixo nat ser
+alisar||tec pap
+cutucar|com o pé|peq nat
+segurar com força||peq
+rodear||fixo nat
+encarar||fixo nat ser
+farejar||com veg
+bater a poeira de||tec peq
+procurar algo em||fixo abr
+espalhar|pelo chão|mini
+arrumar||peq fixo
+`;
+  var VERBOS = VERBOS_TXT.trim().split("\n").map((l) => {
+    const [v, resto, cl] = l.split("|");
+    const se = /^se /.test(v) || /-se\b/.test(v);
+    const partes = v.replace(/^se /, "").replace("-se", "").split(" ");
+    return { inf: partes[0], meio: partes.slice(1).join(" "), resto, cl: cl.split(" "), se };
+  });
+  var GESTOS_TXT = `
+respirar fundo
+parar no meio do caminho
+inclinar a cabeça
+cruzar os braços
+erguer uma sobrancelha
+coçar a nuca
+apertar os olhos
+morder o lábio
+enfiar as mãos nos bolsos
+estalar os dedos
+esfregar as mãos
+ajeitar a gola
+bocejar sem cerimônia
+endireitar as costas
+olhar por cima do ombro
+balançar a cabeça
+segurar o riso
+fechar os olhos por um instante
+soltar o ar devagar
+dar de ombros
+passar a mão no cabelo
+puxar a manga da camisa
+tamborilar os dedos no joelho
+desviar o olhar
+encolher os ombros
+apertar os punhos
+espreguiçar até estalar as costas
+torcer o nariz
+piscar devagar
+franzir a testa
+levantar o queixo
+abaixar a cabeça
+sentar sobre os calcanhares
+cutucar a bochecha com o dedo
+assobiar baixinho
+prender a respiração
+mexer os dedos dos pés
+fazer uma careta
+sorrir de canto
+olhar para os próprios pés
+coçar o queixo
+fazer uma pausa
+contar nos dedos
+esticar o pescoço
+se balançar nos calcanhares
+pigarrear
+bater o pé no chão
+olhar para o teto
+fechar a cara
+abrir um meio sorriso
+apoiar o queixo na mão
+`;
+  var GESTOS = GESTOS_TXT.trim().split("\n").map((l) => {
+    const p = l.split(" ");
+    return { inf: p[0], resto: p.slice(1).join(" ") };
+  });
+  var AMBIENTE_TXT = `
+balançar|bambu cerejeira lanterna de mão fita galho fino capim alto samambaia sino rachado
+ranger|porta de correr assoalho viga do teto portão degrau ponte de madeira escada banco de madeira
+estalar|bambu galho fino assoalho viga do teto tronco caído
+brilhar|lago poça vitrine letreiro poste lanterna de pedra janela vela
+tremer|vela lanterna de mão flor branca folha seca libélula
+cair|folha seca pétala galho fino pena de corvo
+cantar|cigarra pardal sapo
+passar|libélula corvo pardal gato de rua
+pingar|teia de aranha samambaia toldo telhado
+zumbir|vespa máquina de bebidas letreiro
+piscar|semáforo letreiro lanterna de papel máquina de bebidas lamparina
+oscilar|lanterna de papel lamparina cortina de contas bandeirinha toldo
+farfalhar|cerejeira azaleia samambaia capim alto bambu
+correr|esquilo gato de rua
+sumir|libélula esquilo vespa corvo
+escorregar|gota de chuva pétala folha seca
+se mover|sombra cortina de contas trepadeira
+cheirar|ameixeira azaleia flor branca incenso apagado
+pousar|pardal libélula corvo vespa
+`;
+  var AMBIENTE = AMBIENTE_TXT.trim().split("\n").map((l) => {
+    const [v, quem] = l.split("|");
+    return { inf: v, quem };
+  });
+
+  // engine/src/obra.js
+  var VAZIAS2 = new Set("a o as os um uma uns umas de da do das dos em na no nas nos por pela pelo para com sem e ou mas que se como quando onde porque já não nem mais muito tão também só ainda então ele ela eles elas seu sua dele dela isso isto aquilo esse essa este esta aquele aquela era foi ser estava tinha havia é são ao aos à às num numa".split(" "));
+
+  // engine/src/qualidade.js
+  var VAZIAS = new Set("a o as os um uma uns umas de da do das dos em na no nas nos por pela pelo pelas pelos para pra com sem sob sobre entre até e ou mas que se como quando onde porque pois já não nem mais menos muito pouco tão também só ainda então lá ali aqui aí ele ela eles elas eu tu você vocês nós me te lhe lhes nos vos seu sua seus suas meu minha meus minhas teu tua dele dela deles delas isso isto aquilo esse essa este esta aquele aquela era foi ser estar estava está tinha ter há havia é são ao aos à às num numa".split(" "));
 
   // engine/src/index.js
   function registroPadrao() {

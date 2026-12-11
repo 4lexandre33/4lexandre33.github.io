@@ -317,13 +317,33 @@ button.chip[aria-pressed=true]{background:var(--acc);color:var(--bg)}
       <p class="mut">Escreve capítulos de milhares de palavras a partir do banco do universo, sem IA: o diretor planeja cada capítulo, os personagens agem com energia, ferimentos, saber e relações, e o texto é montado frase a frase sem repetir. Depois, o próprio leitor relê cada capítulo e confere a continuidade.</p>
       <div class="manip">
         <label>Universo <select id="obUni"><option value="jujutsu">Jujutsu (piloto)</option></select></label>
-        <label title="Os 10 primeiros seguem o plano do piloto; depois, o diretor monta arcos de 5 capítulos">Capítulos <input id="obCap" type="number" min="1" max="100" value="10" style="width:60px"></label>
+        <label title="Os 10 primeiros seguem o plano do piloto; depois, o diretor monta arcos como jogadas de Propp (dano, ardil, aliado, passagem entre reinos)">Capítulos <input id="obCap" type="number" min="1" max="1000" value="10" style="width:70px"></label>
         <label>Palavras por capítulo <input id="obPal" type="number" min="1000" max="12000" step="500" value="5000" style="width:80px"></label>
         <label>Semente <input id="obSem" value="gojo" style="width:80px"></label>
         <label title="Restrição do autor: o protagonista não sai ferido das lutas"><input id="obProt" type="checkbox"> Gojo não se fere</label>
         <button class="bt" type="button" id="obGo">Escrever a obra</button>
       </div>
       <div id="obOut"></div>
+    </section>
+    <section id="qualidade">
+      <h2>Qualidade do texto <small>contra prosa humana</small></h2>
+      <p class="mut">Mede o texto do editor (seu ou gerado) com as mesmas réguas usadas no motor. São 9 medidas, entre elas repetição de trechos, variedade de vocabulário, tamanho e variação das frases, começos, eco de palavras e nomes. Cada uma é comparada à faixa de romances brasileiros em domínio público (O Guarani, Memórias Póstumas). Erros de forma descontam à parte. A nota mede a forma; enredo e emoção pedem leitura.</p>
+      <div class="manip"><button class="bt" type="button" id="qualGo">Medir o texto do editor</button></div>
+      <div id="qualOut"></div>
+    </section>
+    <section id="teoria">
+      <h2>Base teórica <small>onde cada ideia entra</small></h2>
+      <details><summary>Ver os modelos usados</summary><ul class="mut" style="font-size:13px;padding-left:18px">
+        <li><b>Propp</b> (funções do conto): o plano de cada capítulo e os arcos do diretor são sequências de funções (dano, prova, auxílio, combate, partida…).</li>
+        <li><b>Greimas</b> (actantes): elenco com papéis de sujeito, adjuvante, oponente e destinador (protagonista, aliados, antagonistas, conselho).</li>
+        <li><b>Bremond</b> (possibilidades): cada núcleo é uma bifurcação (conseguiu/não conseguiu) que muda o mundo e fica no registro.</li>
+        <li><b>Todorov</b> (equilíbrio → perturbação → novo equilíbrio): jogadas de dano a cada três arcos; a tensão sobe e volta.</li>
+        <li><b>Barthes</b> (núcleos e catálises): cada cena tem um acontecimento que importa; o resto é catálise.</li>
+        <li><b>Labov</b> (orientação, avaliação, resolução, coda): abertura da cena, frase de avaliação antes do núcleo, coda no fim.</li>
+        <li><b>Genette</b> (ordem, duração, frequência): analepses (lembranças da outra vida), sumários iterativos entre cenas, cena e pausa descritiva.</li>
+        <li><b>Zwaan</b> (indexação de eventos): mudanças de tempo, lugar e personagem sempre marcadas no texto.</li>
+        <li><b>Gramática</b>: léxico com classes, verbos com moldura (restrição de seleção), concordância, contrações; leitor com 5 camadas, correferência e mundo como entidades.</li>
+      </ul></details>
     </section>
     <section>
       <h2>Biblioteca de palavras</h2>
@@ -396,6 +416,7 @@ var MotorNarrativo = (() => {
     DETECTORES: () => DETECTORES,
     DISCURSO: () => DISCURSO,
     EXIGE: () => EXIGE,
+    FAIXA_HUMANA: () => FAIXA_HUMANA,
     FAMILIAS: () => FAMILIAS,
     FUNCOES: () => FUNCOES,
     GESTOS_POR_EMOCAO: () => GESTOS_POR_EMOCAO,
@@ -421,10 +442,13 @@ var MotorNarrativo = (() => {
     alternativas: () => alternativas,
     amostrarMolde: () => amostrarMolde,
     analisar: () => analisar,
+    analisarCapitulo: () => analisarCapitulo,
+    analisarObra: () => analisarObra,
     analisarPalavra: () => analisarPalavra,
     analisesDaForma: () => analisesDaForma,
     anatomia: () => anatomia,
     artigo: () => artigo,
+    avaliarQualidade: () => avaliarQualidade,
     bancoDePrototipos: () => bancoDePrototipos,
     calcularCamadas: () => calcularCamadas,
     calcularEstatisticas: () => estatisticas,
@@ -444,6 +468,7 @@ var MotorNarrativo = (() => {
     descreverEvento: () => descreverEvento,
     detectarEstrutura: () => detectarEstrutura,
     ehFem: () => ehFem,
+    errosDeForma: () => errosDeForma,
     escrever: () => escrever,
     escreverLonga: () => escreverLonga,
     escreverObra: () => escreverObra,
@@ -458,6 +483,7 @@ var MotorNarrativo = (() => {
     generoDe: () => generoDe,
     gerador: () => gerador,
     gerarFormas: () => gerarFormas,
+    gerarObra: () => gerarObra,
     identificarPersonagens: () => identificarPersonagens,
     impactoDeRemover: () => impactoDeRemover,
     inserirDepois: () => inserirDepois,
@@ -466,6 +492,7 @@ var MotorNarrativo = (() => {
     lexicoCarregado: () => lexicoCarregado,
     listaDePapeis: () => listaDePapeis,
     medirCapitulo: () => medirCapitulo,
+    medirTexto: () => medirTexto,
     nome3: () => nome3,
     nomePapel: () => nomePapel,
     normalizarFicha: () => normalizarFicha,
@@ -509,7 +536,7 @@ var MotorNarrativo = (() => {
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "1.6.0";
+  var VERSAO = "1.7.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -629,7 +656,7 @@ var MotorNarrativo = (() => {
   var DEITICOS = u(/\b(agora|aqui|hoje|amanhã|ontem|neste momento|já não|ainda)\b/i);
   var INTERJEICOES = u(/^(droga|merda|ah|oh|ei|nossa|caramba|maldição|tch|tsc|hm+|hum|uau|céus|deus|claro|ótimo|perfeito|típico|sério)\b/i);
   var STOPWORDS_NOMES = set(`
-  Desistir Aja Tenho Pense Pensa Errar Fica Fico Dessa Desta Chato Chata Olhos Ruga Nossa Precisava Nem Frestas Faixas Dá Tá Obrigado Obrigada Valeu Sombras Ninguém Garoto Fique Pode Fala Lembre Cuidado Mesmo Todo Engraçado Imagina Vai Respira Pensa Escute Escuta Olha Havia Dava Veja Espera Calma Relaxa Atenção Sério Valeu Perdão Jovem Desde Acontece Postura Errar Força Passo Tenta Quanto Precisa Impressionante Alguém Venha Seria Toda Há
+  Bom Silêncio Paciência Quase Talvez Antes Agora Durante Enquanto Desistir Aja Tenho Pense Pensa Errar Fica Fico Dessa Desta Chato Chata Olhos Ruga Nossa Precisava Nem Frestas Faixas Dá Tá Obrigado Obrigada Valeu Sombras Ninguém Garoto Fique Pode Fala Lembre Cuidado Mesmo Todo Engraçado Imagina Vai Respira Pensa Escute Escuta Olha Havia Dava Veja Espera Calma Relaxa Atenção Sério Valeu Perdão Jovem Desde Acontece Postura Errar Força Passo Tenta Quanto Precisa Impressionante Alguém Venha Seria Toda Há
   O A Os As Um Uma Uns Umas E Mas Porém Então Quando Enquanto Depois Antes Ele Ela Eles Elas
   Eu Você Nós Não Sim Se Que Quem Onde Como Por Para Com Sem Sobre No Na Nos Nas Do Da Dos
   Das Ao Aos À Às Em Este Esta Esse Essa Aquele Aquela Isso Isto Aquilo Mais Menos Muito
@@ -1840,9 +1867,9 @@ var MotorNarrativo = (() => {
     }
     const m = String(lema).match(/^(.*)(ar|er|ir)$/);
     if (!m) return null;
-    const [, raiz, conj] = m;
+    const [, raiz, conj2] = m;
     const raizes = (st) => [st, st.replace(/qu$/, "c"), st.replace(/gu$/, "g"), st.replace(/c$/, "ç"), st.replace(/ç$/, "c"), st.replace(/j$/, "g")];
-    for (const [tempo, s] of Object.entries(TEMPOS[conj])) {
+    for (const [tempo, s] of Object.entries(TEMPOS[conj2])) {
       const lista5 = s.split(" ");
       const ordem = lista5.length === 6 ? [2, 5, 0, 3, 1, 4] : [0];
       for (const i of ordem) {
@@ -1864,13 +1891,13 @@ var MotorNarrativo = (() => {
       return k >= 0 ? lista6[k] : null;
     }
     if (!m) return null;
-    const [, raiz, conj] = m;
-    const lista5 = (TEMPOS[conj][tempo] || "").split(" ");
+    const [, raiz, conj2] = m;
+    const lista5 = (TEMPOS[conj2][tempo] || "").split(" ");
     if (!lista5[0]) return null;
     const suf = lista5.length === 6 ? lista5[i] : lista5[0];
     let r = raiz;
-    if (conj === "ar" && /^[eé]/.test(suf)) r = r.replace(/c$/, "qu").replace(/g$/, "gu").replace(/ç$/, "c");
-    if (conj !== "ar" && /^[oa]/.test(suf)) r = r.replace(/c$/, "ç").replace(/g$/, "j");
+    if (conj2 === "ar" && /^[eé]/.test(suf)) r = r.replace(/c$/, "qu").replace(/g$/, "gu").replace(/ç$/, "c");
+    if (conj2 !== "ar" && /^[oa]/.test(suf)) r = r.replace(/c$/, "ç").replace(/g$/, "j");
     return r + suf;
   }
   function pluralizar(w) {
@@ -2115,11 +2142,11 @@ var MotorNarrativo = (() => {
     let antes = texto.slice(0, ini);
     const gDe = generoDe(de), gPara = generoDe(para);
     if (gDe && gPara && gDe !== gPara) {
-      antes = antes.replace(/([\p{L}]+)(\s+)$/u, (t, art, esp) => {
-        const low = art.toLowerCase();
+      antes = antes.replace(/([\p{L}]+)(\s+)$/u, (t, art2, esp) => {
+        const low = art2.toLowerCase();
         const novo = GENERO_INV[low];
         if (!novo) return t;
-        const caixa = /^[A-ZÀ-Ý]/.test(art) ? novo.charAt(0).toUpperCase() + novo.slice(1) : novo;
+        const caixa = /^[A-ZÀ-Ý]/.test(art2) ? novo.charAt(0).toUpperCase() + novo.slice(1) : novo;
         return caixa + esp;
       });
     }
@@ -3002,7 +3029,7 @@ var MotorNarrativo = (() => {
     return { set: new Set(tok.split("|").map((x) => x.toLowerCase())) };
   }
   function compilar() {
-    const palavras2 = /* @__PURE__ */ new Map();
+    const palavras3 = /* @__PURE__ */ new Map();
     const locucoes = /* @__PURE__ */ new Map();
     const locucoesAbertas = [];
     const add2 = (mapa, k, v) => {
@@ -3014,11 +3041,11 @@ var MotorNarrativo = (() => {
       const peso = e.peso ?? 1;
       for (const v of lista(e.v)) {
         nTermos++;
-        for (const f of formas(v)) add2(palavras2, f, { chave: chave2, peso, termo: v, verbo: true });
+        for (const f of formas(v)) add2(palavras3, f, { chave: chave2, peso, termo: v, verbo: true });
       }
       for (const p of lista(e.p)) {
         nTermos++;
-        add2(palavras2, p.toLowerCase(), { chave: chave2, peso: peso * 0.8, termo: p });
+        add2(palavras3, p.toLowerCase(), { chave: chave2, peso: peso * 0.8, termo: p });
       }
       for (const l of e.l || []) {
         nTermos++;
@@ -3028,7 +3055,7 @@ var MotorNarrativo = (() => {
         else for (const f of specs[0].set) add2(locucoes, f, item);
       }
     }
-    indice = { palavras: palavras2, locucoes, locucoesAbertas, nTermos, nFormas: palavras2.size };
+    indice = { palavras: palavras3, locucoes, locucoesAbertas, nTermos, nFormas: palavras3.size };
     return indice;
   }
   function tamanhoDaBiblioteca() {
@@ -4369,10 +4396,10 @@ var MotorNarrativo = (() => {
           if (g) ultimoPorGenero[g] = agente;
         }
         if (!relatado && modo === "aconteceu" && ordem === "agora" && agente && tipo === "movimento") {
-          const onde = sub === "partida" ? null : lugarAlvo ? lugarAlvo.nome : null;
-          if (onde || sub === "partida") {
-            posicoes.set(agente, onde || "(saiu)");
-            historicoPos.push({ frase: iF, quem: agente, onde: onde || "(saiu)" });
+          const onde2 = sub === "partida" ? null : lugarAlvo ? lugarAlvo.nome : null;
+          if (onde2 || sub === "partida") {
+            posicoes.set(agente, onde2 || "(saiu)");
+            historicoPos.push({ frase: iF, quem: agente, onde: onde2 || "(saiu)" });
           }
         }
       }
@@ -4581,7 +4608,7 @@ var MotorNarrativo = (() => {
   var conta = (lista5, conjunto) => lista5.reduce((n, w) => n + (conjunto.has(w) ? 1 : 0), 0);
   function representar(frase, pre) {
     if (frase.tipo === "quebra" || frase.tipo === "titulo") return { score: 0, pistas: [] };
-    const { tempos, minus, palavras: palavras2 } = pre;
+    const { tempos, minus, palavras: palavras3 } = pre;
     const verbosFala = conta(minus, FALA);
     const estados = conta(minus, ESTADO);
     const mente = conta(minus, MENTE);
@@ -4593,7 +4620,7 @@ var MotorNarrativo = (() => {
       [pre.curta && acao ? 0.3 : 0, "frase curta de ação"],
       [-0.25 * estados, ""],
       [-0.3 * tempos.mais_que_perfeito, ""],
-      [palavras2.length > 35 ? -0.3 : 0, ""]
+      [palavras3.length > 35 ? -0.3 : 0, ""]
     ]);
   }
   function expor(frase, pre) {
@@ -6361,7 +6388,7 @@ N11.extincao 0.5: sumir desaparecer
     };
     const com = montar(true), sem = montar(false);
     const comBeat = frases.filter((f) => f.beat != null && !f.apoio && f.chave);
-    const palavras2 = frases.filter((f) => !f.tipo).reduce((s, f) => s + f.texto.split(/\s+/).length, 0);
+    const palavras3 = frases.filter((f) => !f.tipo).reduce((s, f) => s + f.texto.split(/\s+/).length, 0);
     return {
       texto: com.texto,
       posicoes: com.pos,
@@ -6369,7 +6396,7 @@ N11.extincao 0.5: sumir desaparecer
       posicoesSemMarcas: sem.pos,
       frases,
       plano,
-      contagem: { arcos: nArcos, atos: id.ato, sequencias: id.seq, cenas: id.cena, beats: id.beat, frases: frases.filter((f) => !f.tipo).length, palavras: palavras2 },
+      contagem: { arcos: nArcos, atos: id.ato, sequencias: id.seq, cenas: id.cena, beats: id.beat, frases: frases.filter((f) => !f.tipo).length, palavras: palavras3 },
       fidelidade: ler ? Math.round(comBeat.filter((f) => f.confirmada).length / comBeat.length * 100) : null,
       semSentido: comBeat.filter((f) => f.semSentido).length,
       continuidade: { registro: H.registro, final: { vida: H.vida, objetos: H.objetos, cicatrizes: H.cicatrizes, antagonistas: H.antag, conhecimento: H.conhecimento }, lembrancas: frases.filter((f) => f.continuidade).map((f) => f.texto) },
@@ -8481,7 +8508,7 @@ N11.extincao 0.5: sumir desaparecer
   var SERES = /* @__PURE__ */ new Set(["personagem", "criatura"]);
   var EMOCOES2 = /\b(medo|raiva|alívio|esperança|culpa|saudade|tristeza|angústia|mágoa|pavor|desespero|ciúme|insegurança|orgulho|ternura|paz|coragem|calma|alegria|vergonha|ódio)\b/i;
   var QUEBRADO = /\b(quebrad|destruíd|partid|despedaçad|estilhaçad|queimad|derretid)[oa]s?\b/i;
-  var NAO_LUGAR = /* @__PURE__ */ new Set(["céu", "lua", "sol", "horizonte", "estrelas", "estrela", "nuvens", "nuvem", "ar", "chão", "mundo", "costa", "costas", "cabeça", "mão", "mãos", "peito", "ombro", "braço", "bolso", "espelho", "escuridão", "silêncio", "império", "terra", "varanda", "fenda", "fresta", "buraco", "canto", "cantos", "fundo", "lado", "frente", "meio", "alto", "topo", "beira", "borda", "centro", "cima", "ponta", "parede", "teto", "janela", "porta"]);
+  var NAO_LUGAR = /* @__PURE__ */ new Set(["céu", "lua", "sol", "horizonte", "estrelas", "estrela", "nuvens", "nuvem", "ar", "chão", "mundo", "costa", "costas", "cabeça", "mão", "mãos", "peito", "ombro", "braço", "bolso", "espelho", "escuridão", "silêncio", "império", "terra", "varanda", "quarto", "sala", "ponte", "calçada", "tatame", "degrau", "fenda", "fresta", "buraco", "canto", "cantos", "fundo", "lado", "frente", "meio", "alto", "topo", "beira", "borda", "centro", "cima", "ponta", "parede", "teto", "janela", "porta"]);
   var USAR = /^(erguer|empunhar|usar|brandir|segurar|vestir|cravar|atirar|disparar|ler|abrir|tocar|girar|apontar|levantar|manejar|beber|acender)$/;
   var norm = (s) => String(s || "").toLowerCase().replace(/^(o|a|os|as|um|uma)\s+/, "").trim();
   function mundoInicial(anterior) {
@@ -8561,7 +8588,7 @@ N11.extincao 0.5: sumir desaparecer
       return null;
     };
     const cenaDe = (i) => cam?.porFrase?.[i]?.cena ?? 0;
-    const POSSE2 = [
+    const POSSE3 = [
       [/\b(recuperou|recuperaram|retomou|retomaram|reconquistou|reconquistaram|resgatou|trouxe .{1,30} de volta|trazer .{1,30} de volta|pegou de volta|reaveu)\b/i, "ganho", "recuperar"],
       [/\b(roubou|roubaram|levou|levaram|arrancou|arrancaram|tomou|tomaram|furtou)\b/i, "perda", "roubar"],
       [/\b(entregou|entregaram|deu|deram|passou|devolveu|devolveram)\b/i, "troca", "entregar"],
@@ -8573,7 +8600,7 @@ N11.extincao 0.5: sumir desaparecer
       const objs = objetosDa(i);
       if (!objs.length) return;
       const t = f.texto;
-      for (const [re, subtipo, lema] of POSSE2) {
+      for (const [re, subtipo, lema] of POSSE3) {
         const m = t.match(re);
         if (!m) continue;
         if (evs.some((e) => e.frase === i && e.tipo === "posse" && e.subtipo === subtipo)) break;
@@ -8611,7 +8638,7 @@ N11.extincao 0.5: sumir desaparecer
       const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       const t0 = frases[i]?.texto || "";
       const locativo = lugarValido && new RegExp(`\\b(em|no|na|nos|nas|num|numa)\\s+(?:o |a |os |as )?${esc(norm(ev.lugar))}\\b`, "i").test(t0) && !new RegExp(`\\bque\\b.*\\b${esc(norm(ev.lugar))}\\b`, "i").test(t0);
-      const lugarDito = locativo && ev.tipo !== "mente" && !/\b(pens|lembr|imagin|sonh|esquec|record)\w*/i.test(t0) && lugaresDa(i).some((l) => norm(l) === norm(ev.lugar)) ? ev.lugar : null;
+      const lugarDito = locativo && ev.tipo !== "mente" && !/\b(pens|lembr|imagin|sonh|esquec|record|costumava|outra vida|a vida era)\w*/i.test(t0) && lugaresDa(i).some((l) => norm(l) === norm(ev.lugar)) ? ev.lugar : null;
       if (ag && SERES.has(ag.categoria) && lugarDito) {
         const ult = ultimaMudanca(ag, "local");
         if (ag.comp.local && norm(ag.comp.local) !== norm(ev.lugar) && !/^\(fora/.test(ag.comp.local) && ult && !/^está na cena/.test(ult.causa) && cenaDe(ult.frase) === cenaDe(i) && ult.frase < i) {
@@ -8623,6 +8650,7 @@ N11.extincao 0.5: sumir desaparecer
       }
       if (ev.tipo === "vida") {
         const quem = al && SERES.has(al.categoria) ? al : ag;
+        if (ev.verbo && new RegExp(`\\bque\\s+(?:\\S+\\s+)?${esc(norm(ev.verbo))}\\b`, "i").test(norm(t0)) && quem && !new RegExp(`\\b${esc(norm(quem.nome))}\\s+que\\b`, "i").test(norm(t0))) continue;
         if (/^\s*[—–-]/.test(t0) && quem && !new RegExp(`\\b${esc(norm(quem.nome))}\\b`, "i").test(norm(t0))) continue;
         if (ev.subtipo === "morte") mudar(quem, "vida", "morto", i, causa);
         else if (ev.subtipo === "ferimento") {
@@ -8793,14 +8821,14 @@ N11.extincao 0.5: sumir desaparecer
       energia: "energia amaldiçoada",
       inimigoGenerico: ["a maldição", "o espírito amaldiçoado", "a criatura"],
       lugares: [
-        { nome: "mansão do clã Gojo", tracos: ["coberto", "habitado"], som: ["o rangido do assoalho antigo", "passos apressados de serventes", "o vento nos biombos de papel"], cheiro: ["incenso queimado", "madeira encerada", "chá verde"], luz: ["a luz pálida das lanternas", "o sol filtrado pelo papel das portas"], tato: ["o tatame frio sob os pés", "o ar parado dos corredores"] },
-        { nome: "jardim de pedras", tracos: ["aberto", "natural"], som: ["a água correndo no bambu", "o canto de cigarras"], cheiro: ["terra molhada", "musgo"], luz: ["o reflexo do lago", "a sombra das cerejeiras"], tato: ["o cascalho sob as sandálias", "a brisa fria da manhã"] },
-        { nome: "templo abandonado", tracos: ["coberto", "desaba"], som: ["o gotejar de uma goteira", "um sino rachado balançando"], cheiro: ["mofo", "cinzas velhas"], luz: ["frestas de luz entre as tábuas", "a escuridão do altar"], tato: ["a poeira grossa nos degraus", "o frio que vinha do chão"] },
-        { nome: "floresta de bambu", tracos: ["aberto", "natural"], som: ["o bambu estalando com o vento", "o silêncio de pássaros que fugiram"], cheiro: ["folhas úmidas", "resina"], luz: ["faixas de luz verde", "a névoa entre os troncos"], tato: ["o chão macio de folhas", "o ar úmido"] },
-        { nome: "colégio jujutsu", tracos: ["coberto", "habitado"], som: ["o eco de golpes no ginásio", "conversas abafadas nos corredores"], cheiro: ["poeira de livros", "suor de treino"], luz: ["a luz branca das janelas altas", "lâmpadas antigas"], tato: ["o piso liso do ginásio", "o corrimão gasto"] },
-        { nome: "cidade baixa", tracos: ["aberto", "habitado"], som: ["buzinas distantes", "o zumbido dos letreiros"], cheiro: ["asfalto molhado", "comida de rua"], luz: ["letreiros coloridos", "faróis cortando a chuva"], tato: ["a chuva fina no rosto", "o vapor quente dos bueiros"] },
-        { nome: "túnel abandonado", tracos: ["coberto", "desaba"], som: ["ecos que voltavam errados", "água pingando em trilhos"], cheiro: ["ferrugem", "ar parado"], luz: ["a lanterna tremendo", "escuridão absoluta adiante"], tato: ["as paredes frias e úmidas", "o chão irregular"] },
-        { nome: "campo de treino", tracos: ["aberto"], som: ["o estalo de madeira contra madeira", "respiração ofegante"], cheiro: ["grama cortada", "poeira"], luz: ["o sol do meio-dia", "sombras curtas"], tato: ["a terra batida", "o calor subindo do chão"] }
+        { nome: "mansão do clã Gojo", amb: ["casa"], curto: "a mansão", tracos: ["coberto", "habitado"], som: ["o rangido do assoalho antigo", "passos apressados de serventes", "o vento nos biombos de papel"], cheiro: ["incenso queimado", "madeira encerada", "chá verde"], luz: ["a luz pálida das lanternas", "o sol filtrado pelo papel das portas"], tato: ["o tatame frio sob os pés", "o ar parado dos corredores"] },
+        { nome: "jardim de pedras", amb: ["jardim"], curto: "o jardim", tracos: ["aberto", "natural"], som: ["a água correndo no bambu", "o canto de cigarras"], cheiro: ["terra molhada", "musgo"], luz: ["o reflexo do lago", "a sombra das cerejeiras"], tato: ["o cascalho sob as sandálias", "a brisa fria da manhã"] },
+        { nome: "templo abandonado", amb: ["ruina"], curto: "o templo", tracos: ["coberto", "desaba"], som: ["o gotejar de uma goteira", "um sino rachado balançando"], cheiro: ["mofo", "cinzas velhas"], luz: ["frestas de luz entre as tábuas", "a escuridão do altar"], tato: ["a poeira grossa nos degraus", "o frio que vinha do chão"] },
+        { nome: "floresta de bambu", amb: ["mato"], curto: "a floresta", tracos: ["aberto", "natural"], som: ["o bambu estalando com o vento", "o silêncio de pássaros que fugiram"], cheiro: ["folhas úmidas", "resina"], luz: ["faixas de luz verde", "a névoa entre os troncos"], tato: ["o chão macio de folhas", "o ar úmido"] },
+        { nome: "colégio jujutsu", amb: ["escola"], curto: "o colégio", tracos: ["coberto", "habitado"], som: ["o eco de golpes no ginásio", "conversas abafadas nos corredores"], cheiro: ["poeira de livros", "suor de treino"], luz: ["a luz branca das janelas altas", "lâmpadas antigas"], tato: ["o piso liso do ginásio", "o corrimão gasto"] },
+        { nome: "cidade baixa", amb: ["rua"], curto: "a cidade baixa", tracos: ["aberto", "habitado"], som: ["buzinas distantes", "o zumbido dos letreiros"], cheiro: ["asfalto molhado", "comida de rua"], luz: ["letreiros coloridos", "faróis cortando a chuva"], tato: ["a chuva fina no rosto", "o vapor quente dos bueiros"] },
+        { nome: "túnel abandonado", amb: ["ruina"], curto: "o túnel", tracos: ["coberto", "desaba"], som: ["ecos que voltavam errados", "água pingando em trilhos"], cheiro: ["ferrugem", "ar parado"], luz: ["a lanterna tremendo", "escuridão absoluta adiante"], tato: ["as paredes frias e úmidas", "o chão irregular"] },
+        { nome: "campo de treino", amb: ["campo"], curto: "o campo de treino", tracos: ["aberto"], som: ["o estalo de madeira contra madeira", "respiração ofegante"], cheiro: ["grama cortada", "poeira"], luz: ["o sol do meio-dia", "sombras curtas"], tato: ["a terra batida", "o calor subindo do chão"] }
       ],
       elenco: [
         { id: "G", nome: "Gojo", genero: "m", papel: "protagonista", apelidos: ["Satoru", "o garoto de cabelos brancos", "o herdeiro dos Gojo"], tracos: ["debochado", "curioso", "protetor"], metas: ["ficar mais forte", "esconder quem ele é", "proteger quem gosta", "fundar algo seu"], voz: "debochado", protegido: true },
@@ -8844,137 +8872,836 @@ N11.extincao 0.5: sumir desaparecer
     return erros;
   }
 
-  // engine/src/obra.js
-  var cap3 = (s) => s.replace(/^(\s*[—"“«]?\s*)(\p{Ll})/u, (m, a, b) => a + b.toUpperCase());
-  var contar = (t) => (t.match(/[\p{L}\d]+/gu) || []).length;
-  var TEMPO = ["Na manhã seguinte,", "Horas depois,", "Ao entardecer,", "Naquela noite,", "Dois dias depois,", "Pouco antes do amanhecer,", "Mais tarde,", "No fim da tarde,", "Ao meio-dia,", "Uma semana depois,", "Três dias se passaram, e", "Quando o sol já ia alto,", "Depois do jantar,", "Logo cedo,"];
-  var SENTIDOS2 = {
-    som: ["Dava para ouvir {x}.", "O único som era {x}.", "Ao longe, vinha {x}.", "{X} enchia o silêncio.", "De vez em quando, chegava {x}.", "Por baixo de tudo, havia {x}."],
-    cheiro: ["Havia no ar um cheiro de {x}.", "O lugar cheirava a {x}.", "Um cheiro de {x} vinha de algum canto.", "O ar trazia {x}, fraco e insistente.", "Tudo ali tinha um fundo de {x}."],
-    luz: ["{X} {desenhava} formas no chão.", "Tudo ali parecia tingido por {x}.", "{X} mal {deixava} ver o fundo.", "{X} {alongava} as sombras.", "Os olhos se acostumaram devagar com {x}."],
-    tato: ["Dava para sentir {x}.", "{X} {lembrava} a todos onde estavam.", "Na pele, só {x}.", "{X} não {deixava} ninguém relaxar."]
+  // engine/src/prosa.js
+  var IRREG2 = {
+    ver: ["viu", "via", "vendo", "viram", "viam", "visto"],
+    fazer: ["fez", "fazia", "fazendo", "fizeram", "faziam", "feito"],
+    pôr: ["pôs", "punha", "pondo", "puseram", "punham", "posto"],
+    trazer: ["trouxe", "trazia", "trazendo", "trouxeram", "traziam", "trazido"],
+    ter: ["teve", "tinha", "tendo", "tiveram", "tinham", "tido"],
+    estar: ["esteve", "estava", "estando", "estiveram", "estavam", "estado"],
+    ir: ["foi", "ia", "indo", "foram", "iam", "ido"],
+    vir: ["veio", "vinha", "vindo", "vieram", "vinham", "vindo"],
+    dizer: ["disse", "dizia", "dizendo", "disseram", "diziam", "dito"],
+    ser: ["foi", "era", "sendo", "foram", "eram", "sido"],
+    dar: ["deu", "dava", "dando", "deram", "davam", "dado"],
+    poder: ["pôde", "podia", "podendo", "puderam", "podiam", "podido"],
+    querer: ["quis", "queria", "querendo", "quiseram", "queriam", "querido"],
+    saber: ["soube", "sabia", "sabendo", "souberam", "sabiam", "sabido"],
+    cair: ["caiu", "caía", "caindo", "caíram", "caíam", "caído"],
+    sair: ["saiu", "saía", "saindo", "saíram", "saíam", "saído"],
+    abrir: ["abriu", "abria", "abrindo", "abriram", "abriam", "aberto"],
+    cobrir: ["cobriu", "cobria", "cobrindo", "cobriram", "cobriam", "coberto"],
+    escrever: ["escreveu", "escrevia", "escrevendo", "escreveram", "escreviam", "escrito"],
+    haver: ["houve", "havia", "havendo", "houve", "havia", "havido"],
+    manter: ["manteve", "mantinha", "mantendo", "mantiveram", "mantinham", "mantido"],
+    conter: ["conteve", "continha", "contendo", "contiveram", "continham", "contido"],
+    distrair: ["distraiu", "distraía", "distraindo", "distraíram", "distraíam", "distraído"],
+    atrair: ["atraiu", "atraía", "atraindo", "atraíram", "atraíam", "atraído"],
+    construir: ["construiu", "construía", "construindo", "construíram", "construíam", "construído"],
+    destruir: ["destruiu", "destruía", "destruindo", "destruíram", "destruíam", "destruído"],
+    ler: ["leu", "lia", "lendo", "leram", "liam", "lido"],
+    rir: ["riu", "ria", "rindo", "riram", "riam", "rido"],
+    sorrir: ["sorriu", "sorria", "sorrindo", "sorriram", "sorriam", "sorrido"],
+    medir: ["mediu", "media", "medindo", "mediram", "mediam", "medido"],
+    pedir: ["pediu", "pedia", "pedindo", "pediram", "pediam", "pedido"],
+    ouvir: ["ouviu", "ouvia", "ouvindo", "ouviram", "ouviam", "ouvido"]
   };
-  function contrair3(t) {
-    return t.replace(/\b(em|de|por) (o|a|os|as)\b/g, (m, p, a) => ({ em: "n", de: "d", por: "pel" }[p] + (p === "por" ? a : a)).replace(/^peloo/, "pelo")).replace(/\bpel(o|a|os|as)\b/g, "pel$1").replace(/(^|\s)a o\b/g, "$1ao").replace(/(^|\s)a os\b/g, "$1aos");
+  var TEMPOS2 = { pp: 0, imp: 1, ger: 2, ppl: 3, impl: 4, part: 5 };
+  function conj(inf, t = "pp") {
+    const i = TEMPOS2[t];
+    if (t === "inf") return inf;
+    if (IRREG2[inf]) return IRREG2[inf][i];
+    const r = inf.slice(0, -2), e = inf.slice(-2);
+    const T2 = { ar: ["ou", "ava", "ando", "aram", "avam", "ado"], er: ["eu", "ia", "endo", "eram", "iam", "ido"], ir: ["iu", "ia", "indo", "iram", "iam", "ido"] }[e];
+    if (!T2) return inf;
+    return r + T2[i];
   }
-  function ajustar(molde, x) {
-    const plural2 = /^(os|as)\s|^\p{L}+s\s|^\p{L}+s$/u.test(x) && !/^(o|a)\s/.test(x);
-    let t = molde.replace(/\{(desenhava|deixava|alongava|lembrava)\}/g, (_, v) => plural2 ? v.replace(/a$/, "am") : v);
-    t = t.replace("{x}", x).replace("{X}", x.charAt(0).toUpperCase() + x.slice(1));
-    return t.replace(/\bpor o\b/g, "pelo").replace(/\bpor a\b/g, "pela").replace(/\bpor os\b/g, "pelos").replace(/\bpor as\b/g, "pelas").replace(/\bde o\b/g, "do").replace(/\bde a\b/g, "da").replace(/\bcom o sol\b/g, "com o sol");
+  var NOMES_TXT = `
+f|xícara|xícaras|peq cer|casa escola
+m|bule|bules|peq cer|casa
+f|tigela|tigelas|peq cer|casa escola
+m|leque|leques|peq pap mad|casa
+m|pincel|pincéis|peq mad mini|casa escola
+m|pergaminho|pergaminhos|peq pap dobra|casa ruina escola
+m|talismã|talismãs|peq pap mini|casa ruina
+f|vela|velas|peq luz cera|casa ruina
+f|chave|chaves|peq met mini|casa escola
+f|moeda|moedas|peq met mini|rua casa
+m|caderno|cadernos|peq pap|escola casa
+m|lápis|lápis|peq mad mini|escola
+f|fita|fitas|peq tec mini dobra|casa jardim
+m|doce de feijão|doces de feijão|peq com mini|casa rua
+m|bolinho de arroz|bolinhos de arroz|peq com|casa rua escola
+f|caixa de madeira|caixas de madeira|peq mad|casa ruina
+f|corda|cordas|peq tec|campo ruina
+f|espada de madeira|espadas de madeira|peq mad|campo escola
+m|bastão|bastões|peq mad|campo escola
+f|toalha|toalhas|peq tec dobra|campo escola casa
+f|garrafa de água|garrafas de água|peq vid|campo escola rua
+f|lanterna de mão|lanternas de mão|peq luz met|ruina rua
+m|guarda-chuva|guarda-chuvas|peq tec|rua escola
+m|seixo|seixos|peq nat ped mini|jardim mato campo
+f|pinha|pinhas|peq nat veg|mato jardim
+f|pena de corvo|penas de corvo|peq nat veg mini|mato ruina jardim
+m|caco de cerâmica|cacos de cerâmica|peq cer mini|ruina
+m|osso pequeno|ossos pequenos|peq ped mini|ruina mato
+f|folha seca|folhas secas|peq nat pis veg|jardim mato campo
+m|galho fino|galhos finos|peq nat mad veg|jardim mato
+f|pétala|pétalas|peq nat veg mini|jardim
+f|mesa baixa|mesas baixas|fixo mad|casa escola
+f|porta de correr|portas de correr|fixo abr pass mad pap|casa
+m|biombo de papel|biombos de papel|fixo abr pap mad|casa
+m|tatame|tatames|fixo sent pis tec|casa escola
+f|viga do teto|vigas do teto|alto mad|casa ruina
+m|corredor|corredores|fixo pass mad|casa escola
+f|varanda|varandas|fixo sent ilum mad|casa
+m|degrau|degraus|fixo sent sub pis mad ped|casa ruina jardim escola
+f|pilastra|pilastras|fixo mad|casa ruina
+f|janela|janelas|fixo abr ilum vid mad|casa escola rua
+m|altar|altares|fixo ped mad|ruina
+m|portão|portões|fixo abr pass mad met|casa ruina escola
+m|muro baixo|muros baixos|fixo sent sub ped|jardim rua campo
+f|lanterna de pedra|lanternas de pedra|fixo ilum ped|jardim ruina
+f|estátua rachada|estátuas rachadas|fixo ped|ruina jardim
+m|sino rachado|sinos rachados|fixo met|ruina
+f|parede|paredes|fixo ped|casa ruina escola rua
+m|assoalho|assoalhos|fixo pis mad|casa ruina
+m|banco de madeira|bancos de madeira|fixo sent mad|jardim escola campo rua
+f|ponte de madeira|pontes de madeira|fixo pass sub mad|jardim mato
+m|trilho enferrujado|trilhos enferrujados|fixo pis met|ruina
+m|poste|postes|fixo luz met|rua campo
+m|letreiro|letreiros|alto luz met|rua
+f|calçada|calçadas|fixo pis ped|rua
+f|vitrine|vitrines|fixo ilum vid|rua
+m|telhado|telhados|fixo sub ilum mad|casa rua ruina
+f|escada|escadas|fixo sub pass mad ped|casa escola ruina rua
+m|quadro de avisos|quadros de avisos|fixo mad pap|escola
+f|estante|estantes|fixo mad|escola casa
+m|ginásio|ginásios|fixo pass mad|escola
+m|boneco de treino|bonecos de treino|fixo mad tec|campo escola
+m|alvo de palha|alvos de palha|fixo veg|campo
+f|cerca|cercas|fixo sub mad|campo jardim
+m|lago|lagos|nat agua ilum|jardim
+f|carpa|carpas|nat ser|jardim
+m|bambu|bambus|nat veg|jardim mato
+m|musgo|musgos|nat pis|jardim ruina mato
+f|cerejeira|cerejeiras|nat sub ilum veg|jardim
+f|pedra grande|pedras grandes|nat sent sub ped|jardim mato campo
+m|cascalho|cascalhos|nat pis|jardim
+f|raiz|raízes|nat pis veg|mato jardim
+m|tronco caído|troncos caídos|nat sent sub mad veg|mato
+f|poça|poças|nat agua pis ilum|rua campo ruina mato
+f|trilha|trilhas|nat pass pis|mato
+m|riacho|riachos|nat agua pass|mato
+f|samambaia|samambaias|nat veg|mato ruina
+f|flor branca|flores brancas|nat col|jardim mato
+m|capim alto|capins altos|nat pis|campo mato
+f|terra batida|terras batidas|nat pis|campo
+m|corvo|corvos|ser|ruina mato rua
+m|pardal|pardais|ser|jardim campo rua
+m|gato de rua|gatos de rua|ser|rua casa
+f|cigarra|cigarras|ser|jardim mato campo
+m|sapo|sapos|ser|jardim mato
+f|libélula|libélulas|ser|jardim mato
+m|incensário|incensários|fixo met|casa ruina
+f|almofada|almofadas|peq tec dobra|casa
+m|rolo de pergaminho|rolos de pergaminho|peq pap|casa escola
+f|tigela de arroz|tigelas de arroz|peq cer com|casa
+f|travessa de madeira|travessas de madeira|peq mad|casa
+m|pote de chá|potes de chá|peq cer|casa
+m|kimono dobrado|kimonos dobrados|peq tec|casa
+m|pente de madeira|pentes de madeira|peq mad mini|casa
+m|guizo|guizos|peq met mini|casa jardim
+f|cortina de contas|cortinas de contas|fixo|casa
+m|baú|baús|fixo abr mad|casa ruina
+f|gaveta|gavetas|fixo abr mad|casa escola
+m|pátio interno|pátios internos|fixo pass pis ilum|casa
+f|lamparina|lamparinas|peq luz met|casa ruina
+f|mesa de chá|mesas de chá|fixo mad|casa
+m|vaso de bonsai|vasos de bonsai|peq cer|casa jardim
+m|caminho de pedras|caminhos de pedras|fixo pass pis ped|jardim
+m|lago das carpas|lagos das carpas|nat agua ilum|jardim
+f|fonte de bambu|fontes de bambu|fixo veg|jardim
+f|azaleia|azaleias|nat col veg|jardim
+f|lanterna de papel|lanternas de papel|fixo luz pap|jardim rua casa
+f|cabaça|cabaças|peq veg|jardim campo
+m|regador|regadores|peq met|jardim
+f|corda do sino|cordas do sino|peq tec|ruina
+m|tapete de palha|tapetes de palha|fixo pis veg|ruina casa
+f|oferenda podre|oferendas podres|peq com|ruina
+m|selo de papel|selos de papel|peq pap mini|ruina
+m|incenso apagado|incensos apagados|peq mini|ruina casa
+f|teia de aranha|teias de aranha|nat|ruina mato
+f|coluna caída|colunas caídas|fixo sent sub ped|ruina
+m|nicho na parede|nichos na parede|fixo ped|ruina
+m|caco de vidro|cacos de vidro|peq vid mini|ruina rua
+f|agulha de pinheiro|agulhas de pinheiro|peq veg mini|mato
+m|cogumelo|cogumelos|nat col veg|mato
+m|toco de árvore|tocos de árvore|nat sent veg|mato
+f|clareira|clareiras|nat pass pis ilum|mato
+f|pedra coberta de líquen|pedras cobertas de líquen|nat ped sent|mato
+f|vespa|vespas|ser|mato jardim
+m|esquilo|esquilos|ser|mato
+f|carteira escolar|carteiras escolares|fixo mad sent|escola
+m|quadro-negro|quadros-negros|fixo|escola
+m|giz|gizes|peq mini|escola
+f|mochila|mochilas|peq tec|escola rua
+m|armário de metal|armários de metal|fixo abr met|escola
+m|apito|apitos|peq met mini|escola campo
+f|bola de borracha|bolas de borracha|peq|escola campo
+f|faixa de pano|faixas de pano|peq tec mini dobra|campo escola
+m|saco de areia|sacos de areia|fixo tec|campo
+f|bandeirinha|bandeirinhas|peq tec|campo
+m|balde|baldes|peq met|campo jardim
+m|toldo|toldos|fixo tec|rua
+f|máquina de bebidas|máquinas de bebidas|fixo met luz|rua
+f|bicicleta|bicicletas|fixo met|rua
+m|semáforo|semáforos|alto luz met|rua
+f|lata vazia|latas vazias|peq met|rua campo
+m|panfleto|panfletos|peq pap mini dobra|rua escola
+m|guarda-corpo|guarda-corpos|fixo met|rua ruina
+f|banca de jornal|bancas de jornal|fixo|rua
+m|bueiro|bueiros|fixo met pis|rua
+m|copo de barro|copos de barro|peq cer|casa campo
+f|colher de pau|colheres de pau|peq mad|casa
+m|fogareiro|fogareiros|fixo met|casa
+f|chaleira|chaleiras|peq met|casa
+m|cesto de vime|cestos de vime|peq veg|casa jardim mato
+f|esteira|esteiras|fixo veg pis sent|casa jardim
+m|espelho de bronze|espelhos de bronze|peq met|casa
+f|caligrafia emoldurada|caligrafias emolduradas|fixo pap|casa
+m|tinteiro|tinteiros|peq cer mini|casa escola
+f|pedra de amolar|pedras de amolar|peq ped|casa campo
+m|novelo de linha|novelos de linha|peq tec mini|casa
+m|sapato de madeira|sapatos de madeira|peq mad|casa jardim
+m|cabide|cabides|fixo mad|casa escola
+f|bacia de cobre|bacias de cobre|peq met|casa
+m|pilão|pilões|peq ped|casa
+f|ripa solta|ripas soltas|peq mad|ruina casa
+m|prego torto|pregos tortos|peq met mini|ruina campo
+f|corrente enferrujada|correntes enferrujadas|peq met|ruina
+m|degrau quebrado|degraus quebrados|fixo pis mad|ruina
+f|tábua podre|tábuas podres|fixo pis mad|ruina
+m|banco de pedra|bancos de pedra|fixo sent ped|jardim ruina
+m|pinheiro|pinheiros|nat sub veg|mato jardim
+f|trepadeira|trepadeiras|nat veg|ruina jardim
+f|ameixeira|ameixeiras|nat veg ilum|jardim
+m|bebedouro de pássaros|bebedouros de pássaros|fixo ped agua|jardim
+f|vara de pescar|varas de pescar|peq mad|jardim mato
+m|graveto|gravetos|peq veg mini|mato jardim campo
+f|amora|amoras|peq com col mini|mato
+f|bota velha|botas velhas|peq tec|mato rua
+m|livro de capa dura|livros de capa dura|peq pap|escola casa
+f|régua|réguas|peq mad mini|escola
+f|lousa|lousas|fixo|escola
+m|bebedouro|bebedouros|fixo met agua|escola campo
+m|cronômetro|cronômetros|peq met mini|campo escola
+m|escudo de treino|escudos de treino|peq mad|campo
+f|marca no chão|marcas no chão|fixo pis|campo
+m|cartaz rasgado|cartazes rasgados|fixo pap|rua
+f|moto estacionada|motos estacionadas|fixo met|rua
+m|guarda-sol|guarda-sóis|fixo tec|rua
+m|copo de papel|copos de papel|peq pap|rua escola
+f|grade de ferro|grades de ferro|fixo met|rua ruina
+`;
+  var NOMES = NOMES_TXT.trim().split("\n").map((l) => {
+    const [g, s, p, cl, amb] = l.split("|");
+    return { g, s, p, cl: cl.split(" "), amb: amb === "*" ? ["*"] : amb.split(" ") };
+  });
+  var ADJ_TXT = `
+velho/velha|mad pap tec cer ped met
+gasto/gasta|mad tec pap
+úmido/úmida|mad ped tec pap veg
+frio/fria|ped met cer vid
+morno/morna|com cer
+rachado/rachada|cer ped mad
+coberto de poeira/coberta de poeira|mad pap cer ped met vid
+coberto de musgo/coberta de musgo|ped
+esquecido/esquecida|peq
+torto/torta|mad met cera
+escuro/escura|mad ped
+pesado/pesada|ped met mad
+leve|pap tec veg
+pequeno/pequena|peq ser
+manchado/manchada|pap tec mad
+lascado/lascada|mad ped cer
+ainda quente/ainda quente|com
+desbotado/desbotada|pap tec
+enferrujado/enferrujada|met
+amassado/amassada|pap met
+seco/seca|veg
+liso/lisa|ped mad
+antigo/antiga|mad ped met cer pap
+novo/nova|tec pap met
+estreito/estreita|fixo
+largo/larga|fixo
+torto de tanto uso/torta de tanto uso|mad met
+bem cuidado/bem cuidada|mad cer tec
+remendado/remendada|tec pap
+áspero/áspera|ped mad
+polido/polida|ped met mad
+quebradiço/quebradiça|veg pap
+gelado/gelada|met ped agua
+`;
+  var ADJETIVOS = ADJ_TXT.trim().split("\n").map((l) => {
+    const [formas2, cl] = l.split("|");
+    const [m, f] = formas2.split("/");
+    return { m, f: f || m, cl: cl.split(" ") };
+  });
+  var plural2 = (w) => w.split(" ").map((p, i) => i > 0 && /^(de|do|da|dos|das)$/.test(p) ? p : i > 0 && /^(poeira|musgo|feijão|arroz|madeira|água|mão|papel|pedra|treino|palha|rua|corvo|avisos|cerâmica|teto|o|a)$/.test(p) ? p : /[aeiouáéíóú]$/i.test(p) ? p + "s" : /l$/.test(p) ? p.slice(0, -1) + "is" : /m$/.test(p) ? p.slice(0, -1) + "ns" : p).join(" ");
+  function concordar2(adj, g, pl) {
+    const w = g === "f" ? adj.f : adj.m;
+    return pl ? plural2(w) : w;
   }
-  var INTERIOR = {
-    despertar: [
-      "Na vida anterior, {S} nunca tinha acordado num quarto tão grande.",
-      "{S} olhou para as próprias mãos pequenas e precisou de um minuto inteiro para aceitar que eram dele.",
-      "As lembranças de outra vida voltavam em pedaços: um apartamento apertado, uma tela acesa de madrugada.",
-      "{S} sabia o nome daquele corpo antes de alguém dizê-lo em voz alta.",
-      "Era estranho ter cinco anos de idade e trinta anos de memória."
-    ],
-    meta: [
-      "{S} conhecia aquele mundo de outro jeito: das páginas que tinha lido na vida anterior.",
-      "Se a história seguisse o caminho que ele lembrava, muita gente morreria antes do tempo.",
-      "{S} anotou mentalmente o que sabia do futuro e o que já tinha mudado.",
-      "Cada escolha dele afastava um pouco mais aquele mundo do que estava escrito.",
-      "O que ele sabia do futuro era uma vantagem — até o dia em que deixasse de valer."
-    ],
-    identidade: [
-      "Ninguém podia saber que o herdeiro dos Gojo tinha outra alma.",
-      "{S} sorria do jeito que o Gojo sorriria, mas pensava do jeito que ele mesmo pensava.",
-      "Às vezes, o corpo reagia antes da cabeça, como se lembrasse de coisas que ele nunca tinha vivido.",
-      "{S} se perguntou quanto daquele menino ainda existia ali dentro."
+  var VERBOS_TXT = `
+pegar||peq
+segurar||peq
+girar|entre os dedos|mini
+guardar|no bolso|mini
+largar||peq
+examinar||peq fixo ser
+virar|nas mãos|peq
+apertar||peq
+limpar|com a manga|peq
+equilibrar|na palma da mão|mini
+devolver|ao lugar|peq
+soprar a poeira de||peq
+tocar||fixo nat peq
+apoiar a mão em||fixo
+empurrar||abr peq
+contornar||fixo nat
+olhar para||fixo nat peq ser
+observar||fixo nat ser
+sentar em||sent
+atravessar||pass
+subir em||sub
+abrir||abr
+fechar||abr
+pisar em||pis
+afastar|do caminho|nat peq
+colher||col
+seguir com os olhos||ser
+espantar|com um gesto|ser
+medir|com os olhos|fixo nat
+bater de leve em||fixo
+passar os dedos por||fixo nat
+encostar o ombro em||fixo
+ajeitar||peq fixo
+arrastar||peq
+erguer|contra a luz|peq
+cheirar||com veg
+esconder|atrás das costas|mini
+sacudir||peq tec
+dobrar|com cuidado|dobra
+desenrolar||pap
+recolher|do chão|peq
+chutar|para longe|peq
+endireitar||peq fixo
+contar||ser
+estudar||fixo nat peq ser
+tatear||fixo
+seguir||pass
+espiar por trás de||fixo
+agachar perto de||nat fixo peq
+esperar perto de||fixo nat
+ficar olhando para||fixo nat ser peq
+aproximar-se de||fixo nat ser
+afastar-se de||fixo nat ser
+alisar||tec pap
+cutucar|com o pé|peq nat
+segurar com força||peq
+rodear||fixo nat
+encarar||fixo nat ser
+farejar||com veg
+bater a poeira de||tec peq
+procurar algo em||fixo abr
+espalhar|pelo chão|mini
+arrumar||peq fixo
+`;
+  var VERBOS = VERBOS_TXT.trim().split("\n").map((l) => {
+    const [v, resto, cl] = l.split("|");
+    const se = /^se /.test(v) || /-se\b/.test(v);
+    const partes = v.replace(/^se /, "").replace("-se", "").split(" ");
+    return { inf: partes[0], meio: partes.slice(1).join(" "), resto, cl: cl.split(" "), se };
+  });
+  var GESTOS_TXT = `
+respirar fundo
+parar no meio do caminho
+inclinar a cabeça
+cruzar os braços
+erguer uma sobrancelha
+coçar a nuca
+apertar os olhos
+morder o lábio
+enfiar as mãos nos bolsos
+estalar os dedos
+esfregar as mãos
+ajeitar a gola
+bocejar sem cerimônia
+endireitar as costas
+olhar por cima do ombro
+balançar a cabeça
+segurar o riso
+fechar os olhos por um instante
+soltar o ar devagar
+dar de ombros
+passar a mão no cabelo
+puxar a manga da camisa
+tamborilar os dedos no joelho
+desviar o olhar
+encolher os ombros
+apertar os punhos
+espreguiçar até estalar as costas
+torcer o nariz
+piscar devagar
+franzir a testa
+levantar o queixo
+abaixar a cabeça
+sentar sobre os calcanhares
+cutucar a bochecha com o dedo
+assobiar baixinho
+prender a respiração
+mexer os dedos dos pés
+fazer uma careta
+sorrir de canto
+olhar para os próprios pés
+coçar o queixo
+fazer uma pausa
+contar nos dedos
+esticar o pescoço
+se balançar nos calcanhares
+pigarrear
+bater o pé no chão
+olhar para o teto
+fechar a cara
+abrir um meio sorriso
+apoiar o queixo na mão
+`;
+  var GESTOS = GESTOS_TXT.trim().split("\n").map((l) => {
+    const p = l.split(" ");
+    return { inf: p[0], resto: p.slice(1).join(" ") };
+  });
+  var AMBIENTE_TXT = `
+balançar|bambu cerejeira lanterna de mão fita galho fino capim alto samambaia sino rachado
+ranger|porta de correr assoalho viga do teto portão degrau ponte de madeira escada banco de madeira
+estalar|bambu galho fino assoalho viga do teto tronco caído
+brilhar|lago poça vitrine letreiro poste lanterna de pedra janela vela
+tremer|vela lanterna de mão flor branca folha seca libélula
+cair|folha seca pétala galho fino pena de corvo
+cantar|cigarra pardal sapo
+passar|libélula corvo pardal gato de rua
+pingar|teia de aranha samambaia toldo telhado
+zumbir|vespa máquina de bebidas letreiro
+piscar|semáforo letreiro lanterna de papel máquina de bebidas lamparina
+oscilar|lanterna de papel lamparina cortina de contas bandeirinha toldo
+farfalhar|cerejeira azaleia samambaia capim alto bambu
+correr|esquilo gato de rua
+sumir|libélula esquilo vespa corvo
+escorregar|gota de chuva pétala folha seca
+se mover|sombra cortina de contas trepadeira
+cheirar|ameixeira azaleia flor branca incenso apagado
+pousar|pardal libélula corvo vespa
+`;
+  var AMBIENTE = AMBIENTE_TXT.trim().split("\n").map((l) => {
+    const [v, quem] = l.split("|");
+    return { inf: v, quem };
+  });
+  var SONS = [
+    { s: "rangido", g: "m", fontes: ["porta de correr", "assoalho", "portão", "degrau", "ponte de madeira", "escada", "viga do teto", "banco de madeira"] },
+    { s: "estalo", g: "m", fontes: ["bambu", "galho fino", "assoalho", "tronco caído", "viga do teto"] },
+    { s: "eco", g: "m", fontes: ["corredor", "ginásio", "altar", "parede", "escada"] },
+    { s: "zumbido", g: "m", fontes: ["letreiro", "poste", "cigarra"] },
+    { s: "canto", g: "m", fontes: ["cigarra", "pardal", "sapo"] },
+    { s: "murmúrio", g: "m", fontes: ["riacho", "lago", "bambu"] },
+    { s: "batida", g: "f", fontes: ["porta de correr", "portão", "janela", "sino rachado"] },
+    { s: "gotejar", g: "m", fontes: ["viga do teto", "parede", "telhado", "trilho enferrujado"] },
+    { s: "farfalhar", g: "m", fontes: ["bambu", "samambaia", "capim alto", "folha seca", "cerejeira"] },
+    { s: "grasnado", g: "m", fontes: ["corvo"] }
+  ];
+  var CHEIROS = ["incenso", "chá verde", "madeira encerada", "papel velho", "terra molhada", "musgo", "mofo", "cinza fria", "resina", "folha úmida", "ferrugem", "óleo de máquina", "asfalto molhado", "caldo quente", "grama cortada", "poeira", "suor", "sabão", "chuva", "fumaça", "flor de cerejeira", "arroz cozido", "tinta fresca", "pedra molhada"];
+  var CHEIRO_AMB = { casa: ["incenso", "chá verde", "madeira encerada", "papel velho", "arroz cozido", "sabão"], jardim: ["terra molhada", "musgo", "flor de cerejeira", "pedra molhada", "folha úmida"], ruina: ["mofo", "cinza fria", "ferrugem", "poeira", "pedra molhada"], mato: ["resina", "folha úmida", "terra molhada", "musgo"], escola: ["papel velho", "suor", "tinta fresca", "poeira", "sabão"], rua: ["asfalto molhado", "caldo quente", "fumaça", "óleo de máquina", "chuva"], campo: ["grama cortada", "poeira", "suor", "terra molhada"] };
+  var LUZES = [
+    { s: "luz", g: "f" },
+    { s: "claridade", g: "f" },
+    { s: "sombra", g: "f" },
+    { s: "reflexo", g: "m" },
+    { s: "brilho", g: "m" },
+    { s: "penumbra", g: "f" }
+  ];
+  var ONDE_DENTRO = ["perto da cozinha", "atrás do biombo", "no quarto vizinho", "no fim do corredor", "no corredor ao lado", "atrás de uma porta", "em algum quarto", "no andar de cima", "perto da entrada", "num canto escuro", "do outro lado da parede", "a poucos passos", "no fundo da sala"];
+  var ONDE_FORA = ["perto do portão", "no alto das árvores", "do lado de lá", "por trás das pedras", "no caminho de volta", "lá fora", "do outro lado", "mais adiante", "logo atrás", "bem longe", "perto do muro", "entre as árvores", "a poucos passos", "acima da cabeça dele"];
+  var SUB_TEMPO = ["Quando a água ferveu", "Depois que o mensageiro saiu", "Assim que o sol bateu na parede", "Antes que alguém chamasse", "Logo depois do almoço", "Quando o vento parou", "Mal o barulho acabou", "Enquanto ninguém olhava", "Assim que a porta se fechou", "Quando o sino tocou pela segunda vez", "Depois que os passos sumiram", "Antes que o chá esfriasse", "Logo que a luz mudou", "Assim que ficou sozinho", "Quando ninguém mais olhava", "Depois de um tempo", "Sem que ninguém pedisse", "Antes de responder", "Quando a conversa acabou", "Depois do último gole de chá"];
+  var ESTADOS = ["com a impressão de estar sendo observado", "mais cansado do que admitia", "com fome de repente", "contando os próprios passos", "com uma pergunta presa na boca", "esquecido do tempo", "parado no meio do caminho", "com a cabeça longe", "sem saber o que fazer com as mãos", "esperando que alguém dissesse alguma coisa", "meio sem jeito", "quieto por um bom tempo", "olhando para o nada", "com a sensação de ter esquecido alguma coisa", "de ouvidos atentos", "com um sorriso que não explicava"];
+  var QUANDO = ["Na manhã seguinte", "Dois dias depois", "Pouco antes do almoço", "Quando o sol já baixava", "Depois do jantar", "Antes que alguém acordasse", "No meio da tarde", "Com a primeira luz", "Horas mais tarde", "Ao cair da noite", "Na volta do treino", "Assim que a chuva parou", "Naquela mesma tarde", "Bem cedo", "Perto da meia-noite", "Três dias depois", "Numa manhã nublada", "Quando ninguém olhava"];
+  var MODO = ["sem tirar os olhos dali", "com um cuidado quase exagerado", "só por fazer", "de leve", "devagarinho", "sem nenhuma cerimônia", "como um adulto faria", "do jeito que tinham ensinado", "com a ponta dos dedos", "sem vontade nenhuma", "devagar", "sem pressa", "com cuidado", "quase sem pensar", "com uma calma estranha", "de um jeito distraído", "sem fazer barulho", "como se fosse importante", "como quem não quer nada", "meio a contragosto", "com atenção demais", "com as duas mãos"];
+  var VIDA_ANTERIOR = {
+    acoes: ["pegar o ônibus das seis", "responder e-mails que ninguém lia", "esquentar a marmita no micro-ondas", "contar moedas para o café", "olhar o relógio a cada cinco minutos", "dormir com o celular na mão", "subir quatro andares de escada", "pagar boletos no último dia", "fingir que entendia as reuniões", "ouvir o vizinho tocar violão", "comer macarrão instantâneo", "perder o último trem", "decorar senhas que mudavam todo mês", "fazer hora extra sem receber", "esperar o elevador que nunca chegava", "dividir o aluguel com um desconhecido", "cozinhar arroz demais", "assistir séries até de madrugada", "esquecer o guarda-chuva no ônibus", "treinar discursos que nunca fazia", "regar uma planta que secou mesmo assim", "pedir desculpas por coisas que não fez", "comprar café na mesma esquina", "ler mangá escondido no banheiro do escritório", "contar os dias até as férias", "ligar para a mãe aos domingos"],
+    quando: ["toda segunda-feira", "no fim do mês", "depois do expediente", "quase todo dia", "nas noites de chuva", "aos domingos", "antes de tudo isso", "naquela outra cidade", "nos invernos mais longos", "quando ainda tinha trinta anos", "nas semanas de fechamento", "no último ano daquela vida", "sem que ninguém notasse"]
+  };
+  var ASSUNTOS = {
+    cla: [
+      ["m", "conselho", ["quer um herdeiro obediente", "se reúne de novo amanhã", "decide tudo sem perguntar a ninguém", "tem medo do que esse garoto pode virar", "não perdoa erro nenhum", "conta cada passo do herdeiro"]],
+      ["f", "tradição", ["pesa mais do que as pessoas", "não muda só porque alguém quer", "serve para proteger os velhos", "tem regra para tudo, até para rir"]],
+      ["m", "nome Gojo", ["abre portas e cria inimigos", "pesa nas costas de uma criança", "vale mais do que uma vida inteira de trabalho", "chega antes da pessoa em qualquer lugar"]],
+      ["f", "herança", ["vem cheia de regras", "não é um presente", "tem dono desde antes do nascimento"]],
+      ["f", "cerimônia do mês que vem", ["vai encher a mansão de visitas", "exige roupa nova e sorriso falso", "serve para mostrar o herdeiro como troféu"]],
+      ["m", "mapa da propriedade", ["tem salas que ninguém usa", "mostra uma porta que não existe mais", "foi desenhado por alguém com medo"]],
+      ["m", "ancião Kiyoshi", ["sorri demais para quem não confia em ninguém", "faz perguntas que já sabe responder", "anda pelos corredores à noite"]]
     ],
     poder: [
-      "Os Seis Olhos não davam descanso: cada fio de energia ao redor pedia atenção.",
-      "{S} sentia a energia correndo sob a pele como água num cano estreito demais.",
-      "Usar o Infinito exigia contas que a cabeça de uma criança mal conseguia fazer.",
-      "Quanto mais ele via, mais pesada ficava a cabeça."
+      ["m", "Infinito", ["ainda falha com o cansaço", "para tudo, menos a fome", "precisa de mais controle", "ficou mais estável esta semana", "treme quando a concentração escapa"]],
+      ["f", "energia", ["acaba mais rápido do que devia", "responde melhor de manhã", "escapa com a raiva", "cresce um pouco a cada dia"]],
+      ["m", "treino", ["vai ser mais pesado amanhã", "não termina antes do pôr do sol", "rendeu mais do que ontem", "cobra cada minuto de preguiça"]],
+      ["f", "técnica nova", ["ainda está crua", "cobra um preço alto", "precisa de um nome melhor", "funciona uma vez em cada três"]],
+      ["f", "concentração", ["some quando o estômago ronca", "melhora depois do chá", "é metade da técnica"]],
+      ["m", "corpo de criança", ["cansa antes da cabeça", "não alcança a prateleira de cima", "cresce mais devagar do que a energia"]],
+      ["m", "Azul", ["puxa coisas demais ao mesmo tempo", "dobra o espaço por um segundo", "ainda não obedece direito"]]
     ],
-    medo: [
-      "{S} sabia que havia gente disposta a pagar muito pela cabeça dele.",
-      "Ser o mais forte não queria dizer ser invencível — não ainda.",
-      "O medo veio baixo, quase educado, e se instalou no peito de {S}."
+    perigo: [
+      ["f", "maldição do templo", ["deixou marcas que não somem", "não estava sozinha", "apareceu de novo perto da cidade", "era mais velha do que parecia"]],
+      ["m", "homem daquela noite", ["não usa energia nenhuma", "conhece os caminhos da mansão", "trabalha por dinheiro", "não tem pressa"]],
+      ["m", "contrato", ["tem o nome do herdeiro", "ainda está valendo", "paga mais do que qualquer um recusaria"]],
+      ["m", "ferimento", ["vai deixar cicatriz", "abre de novo com qualquer esforço", "fechou mais rápido do que devia"]],
+      ["f", "sombra no corredor", ["passou duas vezes esta semana", "some quando alguém acende a luz", "não tem dono conhecido"]],
+      ["m", "cheiro de queimado", ["veio do depósito", "não tinha explicação", "ainda estava no ar de manhã"]],
+      ["m", "túnel velho", ["guarda alguma coisa lá no fundo", "engole o som dos passos", "não aparece em mapa nenhum"]]
     ],
-    determinacao: [
-      "Se aquele mundo ia ter um imperador, seria alguém que soubesse o preço de cada escolha.",
-      "{S} decidiu que não seria peça no jogo de ninguém.",
-      "Um dia, ele iria além daquele mundo. Primeiro, precisava sobreviver a ele.",
-      "{S} prometeu a si mesmo que ninguém que confiasse nele seria deixado para trás."
+    futuro: [
+      ["m", "plano", ["precisa de mais gente", "começa pequeno", "não cabe dentro deste clã", "depende de um pouco de sorte"]],
+      ["f", "fenda no ar", ["apareceu de novo", "leva para algum outro lugar", "não devia existir", "fica maior a cada noite"]],
+      ["m", "mundo lá fora", ["é bem maior do que este clã", "não espera ninguém crescer", "tem gente esperando ajuda"]],
+      ["f", "outra vida", ["parece cada vez mais distante", "ensinou a desconfiar de chefes", "deixou algumas manias"]],
+      ["m", "primeiro aliado", ["ainda não apareceu", "vai precisar de coragem", "talvez já esteja por perto"]],
+      ["m", "futuro", ["não está escrito em lugar nenhum", "depende do que for feito agora", "chega mais rápido do que parece"]]
+    ],
+    amizade: [
+      ["m", "doce que sobrou", ["sumiu da cozinha", "estava ótimo", "tem dono, e o dono não divide"]],
+      ["f", "conversa de ontem", ["ficou rondando a cabeça", "não precisava ter acabado daquele jeito", "mudou alguma coisa entre eles"]],
+      ["m", "dia de folga", ["acabou rápido demais", "virou treino escondido", "ainda não foi aprovado por ninguém"]],
+      ["f", "promessa", ["continua de pé", "vale mais do que qualquer regra", "foi feita meio de brincadeira"]],
+      ["m", "gato da cozinha", ["come melhor do que os serventes", "some sempre na hora do banho", "escolheu um dono e não foi o herdeiro"]],
+      ["f", "aposta de ontem", ["ainda não foi paga", "foi meio injusta", "envolvia três doces e um segredo"]],
+      ["f", "chuva", ["não para desde cedo", "deixou o pátio cheio de poças", "atrasou o treino da tarde"]]
     ]
   };
-  var GESTOS = {
-    debochado: ["sorriu de canto", "pôs as mãos atrás da cabeça", "arqueou uma sobrancelha", "soltou uma risada curta", "deu de ombros"],
-    severo: ["cruzou os braços", "franziu a testa", "esperou em silêncio", "bateu de leve na mesa"],
-    seco: ["desviou o olhar", "suspirou", "ficou em silêncio por um momento", "ajeitou a manga da roupa"],
-    calmo: ["inclinou a cabeça", "sorriu sem mostrar os dentes", "juntou as mãos diante do corpo"],
-    frio: ["não mudou de expressão", "girou a lâmina entre os dedos", "mediu a distância com os olhos"],
-    formal: ["fez uma reverência curta", "ajeitou o quimono", "pigarreou antes de falar"]
+  var VOZ = {
+    debochado: { ab: ["Ei", "Olha só", "Ah, qual é", "Relaxa", "Hmm", "Espera", "Fala sério", "Nossa"], fe: ["né?", "Fácil.", "Juro.", "Ou quase isso.", "Confia.", "Pode rir."] },
+    severo: { ab: ["Escute", "Concentre-se", "De novo", "Atenção", "Chega"], fe: ["Sem desculpas.", "Entendido?", "Agora.", "Mais uma vez."] },
+    seco: { ab: ["Tá", "Certo", "Hum", "Olha", "Bom"], fe: ["Só isso.", "Pronto.", "Tanto faz.", "Vai por mim."] },
+    formal: { ab: ["Jovem mestre", "Com todo o respeito", "Senhor", "Perdoe a franqueza"], fe: ["O clã espera isso do senhor.", "É a tradição.", "Pense nisso."] },
+    calmo: { ab: ["Satoru", "Pense bem", "Veja", "Escute"], fe: ["Não precisa responder agora.", "Você sabe disso.", "Eu espero."] },
+    frio: { ab: ["Garoto", "Olha aqui", "Escuta"], fe: ["Nada pessoal.", "É só trabalho.", "Não vai doer muito."] }
   };
-  var PROPS = {
-    cla: ["o conselho decide tudo por mim", "os anciãos têm medo do que eu posso fazer", "o clã precisa de um herdeiro obediente", "alguém dentro desta casa vende informações", "a tradição vale mais que as pessoas", "meu nome pesa mais do que eu", "as regras daqui foram feitas para proteger os velhos", "ninguém nesta casa diz o que pensa", "cada reunião do conselho é uma armadilha", "o herdeiro não pode errar nunca"],
-    poder: ["o Infinito tem um limite", "os Seis Olhos enxergam mais do que deviam", "controle vem antes de força", "a energia amaldiçoada cansa como qualquer músculo", "nenhuma técnica é perfeita", "força demais assusta até os aliados", "eu ainda não sei até onde consigo ir", "cada erro no treino é um erro a menos na luta", "talento sem disciplina não dura", "a parte difícil é parar na hora certa"],
-    perigo: ["tem gente pagando pela minha cabeça", "aquela maldição não apareceu por acaso", "alguém está nos observando", "o próximo ataque vai ser pior", "o homem daquela noite ainda está por perto", "as maldições estão ficando mais fortes", "quem mandou aquele homem conhece esta casa", "um erro agora custa caro", "o perigo vem de onde ninguém olha", "a noite é a hora preferida deles"],
-    futuro: ["as coisas podem ser diferentes", "um dia ninguém vai mandar na gente", "dá para construir algo melhor", "o mundo é maior do que este clã", "existe alguma coisa além deste mundo", "quem é forte devia proteger, não mandar", "dá para mudar as regras se alguém tiver coragem", "o lugar certo para nós ainda não existe"],
-    amizade: ["ninguém precisa enfrentar isso sozinho", "a gente se vira melhor junto", "eu confio em você mais do que deveria", "você merece mais do que essa vida", "rir de vez em quando também é treino", "um dia ruim não define ninguém", "ter alguém por perto muda tudo", "pedir ajuda não é fraqueza", "ninguém aqui está sozinho de verdade", "cansaço também é sinal de que a gente tentou", "dá para errar e continuar", "tem gente que se importa, mesmo calada", "até os mais fortes precisam de descanso", "um doce resolve metade dos problemas", "a gente ainda tem tempo", "amanhã pode ser melhor"]
+  var PREFIXOS = {
+    comentar: ["Fique sabendo que", "Pelo que eu sei,", "Desconfio que", "Tenho a impressão de que", "A verdade é que", "Ouvi dizer que", "Acho que", "Pra mim,", "O problema é que", "Ninguém fala, mas", "Pelo que eu vi,", "Se quer saber,", "Não sei você, mas pra mim", "Uma coisa é certa:", "Pode anotar:", "Pelo jeito,", "Dizem por aí que", "Do meu ponto de vista,"],
+    perguntar: ["Você já percebeu que", "Alguém te avisou que", "Será mesmo que", "Você sabia que", "Então é verdade que", "Você acha que", "Será que", "É verdade que", "Desde quando", "Quem disse que", "É impressão minha ou", "Alguém já te contou que", "Então é sério que", "Você reparou que", "Por acaso você sabia que"],
+    provocar: ["Vai me dizer que", "Todo mundo já sabe que", "Engraçado como", "Logo você vem me dizer que", "Até as paredes sabem que", "Você é o último a perceber que"],
+    avisar: ["Anote aí:", "Melhor saber logo:", "Não diga que não avisei:", "Lembre-se de que", "Cuidado:", "Não esqueça que", "Preste atenção, porque", "Fique de olho:", "Guarde isso:", "Escute bem:", "Antes que reclame, saiba que", "Só para constar:"],
+    responder: ["Pode até ser. Só lembro que", "Concordo. Também acho que", "Bom, pra mim", "Engraçado você falar isso, porque", "Sei lá. Pelo menos", "Talvez. Mas", "Não sei. Só sei que", "É. E", "Pode ser. O que me preocupa é que", "Duvido. Pra mim,", "Também acho. E", "Nem tanto. Mas", "Faz sentido. Ainda assim,", "Hum. Mesmo assim,", "Verdade. Só que"]
   };
-  var MOLDES = {
-    perguntar: ["Você acha mesmo que {p}?", "Desde quando {p}?", "E se {p}?", "Quem te disse que {p}?", "Você também percebeu que {p}?", "Ninguém mais acha que {p}?", "Por que todo mundo finge que não {p}?"],
-    revelar: ["Eu sei que {p}.", "O problema é que {p}.", "Ninguém fala, mas {p}.", "Acontece que {p}.", "Pensa comigo: {p}.", "Eu percebi uma coisa: {p}."],
-    recusar: ["Eu sei que {p}, mas a resposta continua sendo não.", "Mesmo sabendo que {p}, eu não vou mudar de ideia.", "Não me importa se {p}."],
-    avisar: ["Cuidado: {p}.", "Não esqueça que {p}.", "Lembre-se de que {p}.", "Fique atento, porque {p}."],
-    confortar: ["Mesmo sabendo que {p}, lembra que você não está sozinho.", "Eu sei que {p}. Mas hoje você foi bem.", "Respira. Eu sei que {p}, mas a gente dá um jeito."],
-    provocar: ["Vai me dizer que {p}?", "Engraçado: {p}, e mesmo assim aqui estamos.", "Todo mundo sabe que {p}. Até você."],
-    prometer: ["Eu sei que {p}, e mesmo assim vou dar um jeito.", "Pode apostar: mesmo sabendo que {p}, eu não recuo."],
-    brincar: ["Se {p}, eu vou precisar de mais doce.", "Tá, {p}. Alguém anota isso.", "Então {p}? Que novidade."],
-    ordenar: ["Escute bem: {p}. Aja de acordo.", "Não discuta. {P}."],
-    agradecer: ["Valeu. Eu sei que {p}, e mesmo assim você ficou.", "Obrigado por lembrar que {p}.", "Precisava ouvir isso: {p}.", "Fico te devendo essa. No fundo, {p}."]
+  var PECAS = {
+    abA: ["Com uma pontada de curiosidade", "Sem pedir licença", "Ainda meio tonto", "Quase sem fôlego", "Com a desculpa de descansar", "Para passar o tempo", "Sem saber bem por quê", "Sem dizer nada", "Por um momento", "Distraído", "De repente", "Ainda pensativo", "Mais uma vez", "Por fim", "Só então", "Sem pressa", "Num impulso", "Quase rindo", "Com o rosto sério", "Meio sonolento", "De costas para a porta", "Ainda de pé", "Sem olhar para ninguém", "Do nada", "Por teimosia", "Por puro tédio", "Com algum esforço"],
+    fic: ["à espera de uma resposta", "mordendo a bochecha", "com o coração aos pulos", "como quem decora um lugar", "esperando", "parado ali", "olhando o nada", "quieto por um tempo", "um instante sem se mexer", "de braços cruzados", "com a testa franzida", "em silêncio", "meio perdido", "de olhos fechados", "com a respiração presa", "escutando", "imóvel", "sem graça", "pensativo", "atento a qualquer barulho"],
+    cq: ["procura uma resposta", "confere se ainda existe", "mede o tamanho do mundo", "não tem outra coisa a fazer", "guarda um segredo", "espera um sinal", "reaprende a usar as mãos", "pede desculpas a alguém", "faz isso pela primeira vez", "tenta lembrar um nome", "esconde o que sente", "treina para uma prova"],
+    mas: ["ele parou", "a vontade passou", "ele esqueceu o que fazia", "ele mudou de ideia", "a coragem sumiu", "achou melhor não", "o momento passou", "riu da própria ideia", "ficou só na intenção", "deixou para depois"],
+    esp: ["ficou um tempo ali", "deixou o tempo passar", "esperou que algo acontecesse", "contou até dez em silêncio", "respirou até a vontade passar", "deixou os pensamentos correrem", "escutou o próprio coração", "tentou não pensar em nada", "quase cochilou", "mediu as próprias forças"],
+    cab: ["longe dali", "numa outra vida", "no que tinha ouvido de manhã", "em perguntas sem resposta", "num rosto que já nem lembrava direito", "num prédio cinzento de outra cidade", "no barulho de um trem", "em contas que não fechavam", "no cheiro de café requentado", "numa música que não existia mais ali"],
+    porMomento: ["Por um longo momento", "Durante um tempo", "Por alguns segundos", "Enquanto durou", "Por um instante comprido", "Pelo tempo de uma respiração"],
+    comoSe: ["como se o mundo pudesse esperar", "como se tivesse todo o tempo", "como se fosse importante", "como se ninguém o visse", "como se aquilo fosse um ritual", "como se o resto não existisse", "como se tivesse feito isso a vida toda", "como se alguém fosse cobrar depois"],
+    resto: ["deixou o resto para depois", "esqueceu o que ia fazer", "não pensou em mais nada", "achou que bastava", "deu o assunto por encerrado", "fingiu que era normal", "se deu por satisfeito"],
+    sfim: ["e logo sumia", "quase sem querer", "sem pressa nenhuma", "como um aviso", "e depois mais nada", "aos pedaços", "de vez em quando", "num ritmo preguiçoso", "e voltava", "cada vez mais longe"],
+    resp: ["respondia", "se misturava a isso", "vinha junto", "ficava por cima", "cobria tudo", "chegava atrasado", "fazia coro"],
+    chfim: ["dava vontade de espirrar", "trazia lembranças que não eram dele", "deixava o ar mais pesado", "grudava na roupa", "enchia o espaço", "vinha e ia com o vento", "era a primeira coisa que se notava", "parecia mais forte perto do chão", "lembrava outra época", "subia devagar", "ficava no fundo da garganta", "não deixava ninguém esquecer onde estava"],
+    lfim: ["tremia de leve", "se espalhava pelo chão", "mudava a cada minuto", "deixava tudo mais quieto", "mal chegava até o canto", "desenhava riscos compridos", "parecia mais velha do que o lugar", "escorregava pelas paredes"],
+    lmud: ["mudou de lugar", "ficou mais fraca", "tremeu um pouco", "se apagou por um segundo", "voltou mais forte"],
+    amfim: ["ninguém parecia notar", "era o único movimento", "o resto ficava parado", "o mundo seguia sem pressa", "parecia que ia durar para sempre", "ninguém se importava"],
+    dfim: ["tinha um arranhão comprido de um lado", "era bonito de um jeito triste", "parecia ter visto muita coisa", "tinha marcas de mãos pequenas", "estava ali havia anos", "ocupava metade da vista", "chamava a atenção sem motivo", "parecia esperar alguma coisa", "guardava marcas de outras épocas", "tinha um ar de coisa esquecida", "parecia menor de perto", "carregava a poeira de muitos invernos"],
+    lfim2: ["mal chegava ao chão", "pintava tudo de outra cor", "parecia mais fraca do que antes", "se movia com o vento", "deixava as sombras compridas"],
+    det: ["sem pressa", "teimosamente", "como sempre", "num ritmo que dava sono", "de tempos em tempos", "sem razão aparente"],
+    par: ["uma lembrança", "um aviso", "uma casa antiga", "o começo de alguma coisa", "um sonho mal lembrado", "uma pergunta"],
+    pdir: ["pensou ele", "ele pensou", "disse a si mesmo", "repetiu por dentro", "concluiu sem vontade", "admitiu, a contragosto", "lembrou de repente"],
+    aval: ["Estranho", "Engraçado", "Injusto", "Curioso", "Ridículo", "Absurdo", "Previsível", "Triste"],
+    nin: ["parecia se importar", "dizia nada", "fazia nada a respeito", "achava isso estranho", "tocava no assunto", "perguntava o porquê"],
+    quaseRiu: ["quase riu de si mesmo", "sentiu uma saudade boba", "balançou a cabeça", "não soube se ria ou não", "achou tudo muito longe", "sentiu falta de coisas pequenas"],
+    sentimento: ["cansaço", "pressa", "saudade", "raiva", "curiosidade", "vergonha", "teimosia", "inveja", "alívio"],
+    corpo: ["o peito apertado", "as mãos frias", "um nó na garganta", "o estômago revirar", "os ombros pesados", "a nuca arrepiar", "o rosto esquentar", "as pernas fracas"],
+    adulto: ["teria resolvido isso com uma planilha", "teria fingido que não era com ele", "teria pedido demissão", "teria ligado para alguém", "teria dormido sobre o assunto", "teria pedido uma pizza e esquecido"],
+    talvezFim: ["Talvez fosse só o sono falando, ou o cansaço de um dia comprido demais.", "Era cedo para saber, e ninguém naquela casa ia responder por ele.", "Ninguém ia confirmar, e perguntar seria pior.", "Melhor não pensar muito, pelo menos até o dia seguinte.", "Ou talvez fosse só vontade de que fosse assim."],
+    conseguiu: ["não adiantou", "durou pouco", "foi inútil", "a ideia voltou", "não conseguiu"]
   };
-  var TEMA_CENA = { politica: "cla", segredo: "cla", treino: "poder", percepcao: "poder", ameaca: "perigo", luta: "perigo", investigacao: "perigo", proposta: "futuro", alianca: "futuro", decisao: "futuro", portal: "futuro", conversa: "amizade", pausa: "amizade", cura: "amizade" };
-  var GESTO_COMB = { v: ["olhou para", "desviou os olhos para", "apontou com o queixo para", "se virou para"], o: ["a janela", "o chão", "as próprias mãos", "a porta", "o teto", "a xícara esquecida", "o jardim lá fora", "a sombra no canto"] };
-  var FALAS = {
-    debochado: {
-      provocar: ["Só isso? Eu esperava pelo menos um aquecimento.", "Você treinou a semana inteira pra isso?", "Relaxa, eu nem comecei.", "Tenta de novo. Dessa vez, com vontade."],
-      perguntar: ["E aí, {A}, alguém vai me explicar o que está acontecendo?", "Isso é um teste ou vocês só gostam de drama?", "Quanto tempo a gente tem antes de dar tudo errado?"],
-      prometer: ["Eu resolvo. Sempre resolvo.", "Ninguém encosta em quem está comigo.", "Pode deixar. Dessa vez eu fico."],
-      recusar: ["Não. E não adianta pedir com essa cara.", "Passo. Tenho coisa melhor pra fazer.", "Hoje não, {A}."],
-      brincar: ["Se eu ficar mais bonito, vou precisar de um segundo Infinito só pra afastar os fãs.", "Alguém trouxe doce? Eu luto melhor com açúcar.", "Calma, {A}. Ruga cedo não combina com você."],
-      confortar: ["Ei. Respira. Eu estou aqui.", "Ninguém vai te machucar enquanto eu estiver olhando.", "Você foi bem, {A}. Melhor do que eu esperava."],
-      ameacar: ["Dá mais um passo e você descobre o que é distância de verdade.", "Eu sou paciente. Até não ser mais."],
-      revelar: ["Eu sei mais do que pareço saber, {A}.", "Tem coisa nesse mundo que eu já vi acontecer — e não vou deixar repetir."],
-      agradecer: ["Valeu, {A}. Fico te devendo uma.", "Obrigado. Sério."]
-    },
-    severo: {
-      ordenar: ["De novo. Até sair certo.", "Postura. O resto vem depois.", "Ninguém sai daqui antes de acertar dez seguidas."],
-      perguntar: ["Você sabe o que está pedindo, {A}?", "Por que você luta?", "Quanto da sua força você controla de verdade?"],
-      recusar: ["Não. Você ainda não está pronto.", "Isso não está em discussão."],
-      confortar: ["Errar faz parte. Desistir, não.", "Você está melhor do que ontem. Isso basta por hoje."],
-      avisar: ["Força sem controle é só destruição.", "Lá fora, ninguém vai esperar você ficar pronto."]
-    },
-    seco: {
-      perguntar: ["Você está machucado ou só fazendo cena?", "Vai me contar o que aconteceu ou eu adivinho?", "Precisa mesmo fazer tudo sozinho?"],
-      recusar: ["Não vou fingir que isso foi uma boa ideia.", "Nem pensar."],
-      confortar: ["Fica quieto e deixa eu terminar o curativo.", "Você vai ficar bem. Chato, mas bem."],
-      provocar: ["Alguém aqui precisa crescer, e não sou eu.", "Impressionante. Agora tenta sem se exibir."],
-      agradecer: ["Tá. Obrigado.", "Eu não ia conseguir sozinho."]
-    },
-    calmo: {
-      perguntar: ["Você nunca se perguntou por que protege quem não te protege, {A}?", "O que um mundo desses fez por você?"],
-      prometer: ["Venha comigo, e ninguém vai mandar em você outra vez.", "Eu posso te mostrar um caminho diferente."],
-      ameacar: ["Seria uma pena ter que convencer você de outro jeito.", "Toda paciência tem fim, {A}."],
-      revelar: ["Os anciãos têm medo de você. Sempre tiveram.", "Há mais gente querendo sua cabeça do que você imagina."]
-    },
-    frio: {
-      ameacar: ["Nada pessoal. É trabalho.", "Já matei feiticeiros mais velhos que você.", "O contrato diz a cabeça. O resto é opcional."],
-      provocar: ["Os Seis Olhos não veem tudo, garoto.", "Você depende demais do que nasceu com você."],
-      recusar: ["Não negocio com o alvo."]
-    },
-    formal: {
-      ordenar: ["O herdeiro fará o que o conselho decidir.", "Retire-se. Este assunto é dos mais velhos."],
-      avisar: ["O clã inteiro depende do senhor, jovem mestre.", "Há olhos sobre esta casa. Muitos olhos."],
-      perguntar: ["O jovem mestre está se sentindo bem?", "Posso saber onde o senhor esteve?"]
+  var art = (n, pl, def = true) => def ? n.g === "f" ? pl ? "as" : "a" : pl ? "os" : "o" : n.g === "f" ? pl ? "umas" : "uma" : pl ? "uns" : "um";
+  function contrair3(t) {
+    return t.replace(/\b([Ee])m (o|a|os|as|um|uma)\b/g, (m, e, a) => ({ o: "no", a: "na", os: "nos", as: "nas", um: "num", uma: "numa" })[a].replace(/^n/, e === "E" ? "N" : "n")).replace(/\b([Dd])e (o|a|os|as)\b/g, (m, d, a) => d + a).replace(/\b([Pp])or (o|a|os|as)\b/g, (m, p, a) => (p === "P" ? "Pel" : "pel") + a).replace(/(^|[^\p{L}])a (o|os)\b/gu, "$1a$2").replace(/(^|[^\p{L}])a a\b/gu, "$1à").replace(/(^|[^\p{L}])a as\b/gu, "$1às");
+  }
+  var PEGA = /* @__PURE__ */ new Set(["pegar", "segurar", "guardar", "apertar", "recolher", "esconder", "erguer", "girar", "equilibrar", "virar", "arrastar", "sacudir"]);
+  var SOLTA = /* @__PURE__ */ new Set(["largar", "devolver", "espalhar", "chutar"]);
+  var POSSE2 = { donos: null, quem: null };
+  function definirPosse(donos, quem) {
+    POSSE2.donos = donos;
+    POSSE2.quem = quem;
+  }
+  function criarProsa(rnd, escolher2) {
+    const um = (l, k) => escolher2(l, k);
+    const chance = (p) => rnd() < p;
+    const nomesDe = (amb, cls) => NOMES.filter((n) => (n.amb.includes("*") || amb.some((a) => n.amb.includes(a))) && (!cls || cls.some((c) => n.cl.includes(c))));
+    const achar = (s) => NOMES.find((n) => n.s === s);
+    function sn(n, { def = true, pl = false, adj = 0.35 } = {}) {
+      let t = `${art(n, pl, def)} ${pl ? n.p : n.s}`;
+      if (chance(adj)) {
+        const as = ADJETIVOS.filter((a) => a.cl.some((c) => n.cl.includes(c)) && ![a.m, a.f].some((x) => (" " + n.s + " " + n.p + " ").includes(" " + x.split(" ")[0].slice(0, -1))));
+        if (as.length) t += " " + concordar2(um(as, "adj"), n.g, pl);
+      }
+      return t;
     }
+    function vp(amb, tempo = "pp", classes = null, props = null) {
+      for (let k = 0; k < 10; k++) {
+        const v = um(VERBOS, "vb" + tempo);
+        const cand = nomesDe(amb, v.cl).filter((n2) => !classes || classes.some((c) => n2.cl.includes(c)));
+        if (!cand.length) continue;
+        const donos = POSSE2.donos, quem = POSSE2.quem;
+        if (donos && quem) {
+          for (let i = cand.length - 1; i >= 0; i--) if (donos[cand[i].s] && donos[cand[i].s] !== quem) cand.splice(i, 1);
+          if (!cand.length) continue;
+        }
+        const daCena = props ? cand.filter((n2) => props.includes(n2.s)) : [];
+        if (props && !daCena.length && k < 6) continue;
+        const n = daCena.length && chance(0.8) ? um(daCena, "prop") : um(cand, "obj" + v.inf);
+        const pl = n.cl.includes("peq") ? chance(0.15) : chance(0.1);
+        const obj = sn(n, { def: chance(0.75), pl });
+        const verbo = conj(v.inf, tempo) + (v.meio ? " " + v.meio : "");
+        if (donos && quem) {
+          if (PEGA.has(v.inf)) donos[n.s] = quem;
+          else if (SOLTA.has(v.inf)) delete donos[n.s];
+        }
+        return { texto: `${v.se ? "se " : ""}${verbo} ${obj}${v.resto ? " " + v.resto : ""}`, nome: n, verbo: v.inf };
+      }
+      return null;
+    }
+    function gesto(tempo = "pp") {
+      const g = um(GESTOS, "gesto" + tempo);
+      return `${conj(g.inf, tempo)} ${g.resto}`.trim();
+    }
+    function ambiente(amb, tempo = "pp") {
+      for (let k = 0; k < 8; k++) {
+        const a = um(AMBIENTE, "amb" + tempo);
+        const cand = nomesDe(amb).filter((n2) => a.quem.includes(n2.s));
+        if (!cand.length) continue;
+        const n = um(cand, "ambn" + a.inf);
+        const pl = chance(0.3);
+        const t = tempo === "pp" ? pl ? "ppl" : "pp" : pl ? "impl" : "imp";
+        const extra = chance(0.4) ? " " + um(onde(amb), "onde") : "";
+        return `${sn(n, { pl, adj: 0.25 })} ${conj(a.inf, t)}${extra}`;
+      }
+      return null;
+    }
+    function som(amb) {
+      for (let k = 0; k < 8; k++) {
+        const s = um(SONS, "som");
+        const fontes = nomesDe(amb).filter((n) => s.fontes.includes(n.s));
+        if (!fontes.length) continue;
+        const f = um(fontes, "somf" + s.s);
+        const pl = chance(0.3);
+        return `${s.g === "f" ? "a" : "o"} ${s.s} de ${art(f, pl)} ${pl ? f.p : f.s}`;
+      }
+      return null;
+    }
+    function cheiro(amb) {
+      const base2 = amb.flatMap((a2) => CHEIRO_AMB[a2] || []);
+      const l = base2.length ? base2 : CHEIROS;
+      const a = um(l, "ch");
+      let b = um(l, "ch");
+      if (b === a) b = um(CHEIROS, "ch2");
+      return chance(0.5) ? `cheiro de ${a}` : `cheiro de ${a} e ${b}`;
+    }
+    function luz(amb) {
+      const l = um(LUZES, "luz");
+      const fontes = nomesDe(amb, ["ilum", "luz", "agua"]);
+      const f = fontes.length ? um(fontes, "luzf" + l.s) : null;
+      return f ? `${l.g === "f" ? "a" : "o"} ${l.s} ${f.cl.includes("luz") ? "de" : "sobre"} ${art(f, false)} ${f.s}` : null;
+    }
+    function descrever3(amb, ctx) {
+      const s = som(amb), c = cheiro(amb), l = luz(amb), a = ambiente(amb, "imp"), a2 = ambiente(amb, "pp");
+      const moldes = [
+        () => s && `Dava para ouvir ${s} ${um(onde(amb), "onde")}.`,
+        () => s && a && l && `${cap1(s)} vinha ${um(onde(amb), "onde")}; ${a}, e ${l} ${um(PECAS.lfim2, "lfim2")}.`,
+        () => a && `Tudo parecia parado, a não ser por um detalhe: ${a} ${um(onde(amb), "onde")}, ${um(PECAS.det, "det")}.`,
+        () => c && s && `O ${c} se misturava ${contrair3("a " + s)}, e por um instante aquilo pareceu ${um(PECAS.par, "par")}.`,
+        () => s && `${cap1(s)} chegava de longe, ${um(PECAS.sfim, "sfim")}.`,
+        () => s && a && `Em algum lugar, ${a}, e ${s} ${um(PECAS.resp, "resp")}.`,
+        () => `Havia no ar um ${c}.`,
+        () => `O ${c} ${um(PECAS.chfim, "chfim")}.`,
+        () => l && `${cap1(l)} ${um(PECAS.lfim, "lfim")}.`,
+        () => a && `${cap1(a)}.`,
+        () => a2 && l && `${cap1(a2)}, e ${l} ${um(PECAS.lmud, "lmud")}.`,
+        () => a && `Lá fora, ${a}; ${um(PECAS.amfim, "amfim")}.`,
+        () => {
+          const n = um(nomesDe(amb, ["fixo", "nat"]), "desc");
+          return n && `${cap1(sn(n, { adj: 1 }))} ${um(PECAS.dfim, "dfim")}.`;
+        }
+      ];
+      return tentarMoldes(moldes, "desc", ctx);
+    }
+    function agir(S, amb, ctx, opts = {}) {
+      const pr = ctx?.props;
+      const v1 = vp(amb, "pp", opts.classes, pr), v2 = vp(amb, "pp", opts.classes, pr), g = vp(amb, "ger", opts.classes, pr);
+      const ge = gesto("pp"), geG = gesto("ger");
+      const a = ambiente(amb, "imp"), a2 = ambiente(amb, "pp");
+      const su = S || "ele";
+      const moldes = [
+        () => v1 && `${cap1(su)} ${v1.texto}.`,
+        () => v1 && `${cap1(su)} ${v1.texto} ${um(MODO, "modo")}.`,
+        () => v1 && v2 && v1.nome !== v2.nome && `${cap1(su)} ${v1.texto} e depois ${v2.texto}.`,
+        () => v1 && g && v1.nome !== g.nome && `${cap1(su)} ${v1.texto}, ${g.texto}.`,
+        () => v1 && a && `Enquanto ${a}, ${su} ${v1.texto}.`,
+        () => v1 && a2 && `Quando ${su} ${v1.texto}, ${a2}.`,
+        () => v1 && `${um(PECAS.abA, "abA")}, ${su} ${v1.texto}.`,
+        () => v1 && `${cap1(su)} ${ge}, ${v1.texto} e ficou ${um(PECAS.fic, "fic")}.`,
+        () => v1 && a2 && `${cap1(su)} ia ${infDe(v1)}, mas ${a2}; ${um(["desistiu", "mudou de ideia", "esqueceu o que fazia", "deixou para depois", "achou melhor não", "ficou só na intenção", "riu da própria ideia"], "mas2")}.`,
+        () => g && `${cap1(geG)}, ${su} ${um(PECAS.esp, "esp")}.`,
+        () => v1 && `${cap1(su)} ${v1.texto} como quem ${um(PECAS.cq, "cq")}.`,
+        () => `${cap1(su)} ${ge}.`,
+        () => `${um(["Ele esperou.", "Nada aconteceu.", "Silêncio.", "Ninguém veio.", "Só isso.", "Ainda não.", "Quase.", "Bom.", "Pronto.", "Paciência."], "curto")}`,
+        () => `${cap1(su)} ${um(["riu", "suspirou", "esperou", "parou", "piscou", "hesitou", "se calou", "desistiu", "insistiu", "recomeçou"], "curto2")}.`,
+        () => v1 && g && a && v1.nome !== g.nome && `${um(SUB_TEMPO, "sub")}, ${su} ${v1.texto}, ${g.texto}, e por um momento ${a}.`,
+        () => v1 && a2 && `${cap1(su)} ${v1.texto} e ficou ${um(ESTADOS, "est")}, enquanto ${a2.replace(/^(\S+ \S+)/, "$1")} ${um(onde(amb), "onde")}.`,
+        () => v1 && v2 && g && v1.nome !== v2.nome && `${cap1(su)} ${v1.texto}, depois ${v2.texto} e, ${g.texto}, ficou ${um(ESTADOS, "est")}.`,
+        () => v1 && `${cap1(su)} ${v1.texto}, mas a cabeça estava em outro lugar, ${um(PECAS.cab, "cab")}.`,
+        () => v1 && a && `${um(PECAS.porMomento, "pm")}, ${a}, e ${su} só ${v1.texto} ${um(MODO, "modo")}, ${um(PECAS.comoSe, "cs")}.`,
+        () => g && v1 && g.nome !== v1.nome && `${cap1(g.texto)}, ${su} ${v1.texto} e ${um(PECAS.resto, "resto")}.`
+      ];
+      return tentarMoldes(moldes, "agir", ctx, opts.semMolde);
+    }
+    const infDe = (v) => v.texto.replace(/^(se )?(\S+)/, (m, se, verbo) => (se || "") + (VERBOS.find((x) => conj(x.inf, "pp") === verbo)?.inf || verbo));
+    function pensar(S, tema, ctx) {
+      const as = ASSUNTOS[tema] || ASSUNTOS.futuro;
+      const [g, n, preds] = ctx?.topico && (ASSUNTOS[ctx.topico[0]] || []).find((x) => x[1] === ctx.topico[1]) || um(as, "ass" + tema);
+      const o = `${g === "f" ? "a" : "o"} ${n}`;
+      const pr = um(preds, "pred" + n);
+      const va = um(VIDA_ANTERIOR.acoes, "va"), vq = um(VIDA_ANTERIOR.quando, "vq");
+      const su = S || "ele";
+      const moldes = [
+        () => `${cap1(o)} ${pr}, ${um(PECAS.pdir, "pdir")}.`,
+        () => `${cap1(su)} pensou ${contrair3("em " + o)} e, por um instante, esqueceu onde estava.`,
+        () => `Na outra vida, ele costumava ${va} ${vq}; aqui, ${o} ${pr}.`,
+        () => `Antes, a vida era ${va} ${vq}. Agora havia ${o}, e ${o} ${pr}.`,
+        () => `${um(PECAS.aval, "aval")}: ${o} ${pr}, e ninguém ${um(PECAS.nin, "nin")}.`,
+        () => `${cap1(su)} se perguntou por quanto tempo ainda seria assim, se ${o} ${pr}.`,
+        () => `${cap1(su)} se lembrou de ${va} ${vq} e ${um(PECAS.quaseRiu, "qr")}.`,
+        () => `Não era medo. Era outra coisa, mais parecida com ${um(PECAS.sentimento, "sent")}, e tinha a ver com ${o}.`,
+        () => `${cap1(su)} tentou não pensar ${contrair3("em " + o)}; ${um(PECAS.conseguiu, "cons")}, porque ${o} ${pr}.`,
+        () => `Talvez ${o} ${pr}. ${um(PECAS.talvezFim, "tf")}`,
+        () => `${cap1(su)} sentiu ${um(PECAS.corpo, "corpo")} ao lembrar que ${o} ${pr}.`,
+        () => `Quando era adulto, em outro corpo, ${su} ${um(PECAS.adulto, "adulto")}; agora tinha cinco palmos de altura e ${o} ${pr}.`
+      ];
+      return tentarMoldes(moldes, "pensar", ctx);
+    }
+    function fala(voz, tema, ctx, ato = "comentar") {
+      const V = VOZ[voz] || VOZ.seco;
+      const as = ASSUNTOS[tema] || ASSUNTOS.amizade;
+      const top = ctx?.topico && (ASSUNTOS[ctx.topico[0]] || []).find((x) => x[1] === ctx.topico[1]);
+      const [g, n, preds] = top || um(as, "fass" + tema);
+      const o = `${g === "f" ? "a" : "o"} ${n}`;
+      const ele = g === "f" ? "ela" : "ele";
+      const pr = um(preds, "fpred" + n);
+      let pr2 = um(preds, "fpred" + n);
+      if (pr2 === pr) pr2 = um(preds, "fpred" + n);
+      const resolvido = g === "f" ? "resolvida" : "resolvido";
+      const pf = (k) => um(PREFIXOS[k], "pf" + k);
+      const nucleos = {
+        comentar: [() => `${cap1(o)} ${pr}.`, () => `${pf("comentar")} ${o} ${pr}.`, () => `${pf("comentar")} ${o} ${pr}.`, () => `Sabe ${o}? ${cap1(pr)}.`],
+        perguntar: [() => `${pf("perguntar")} ${o} ${pr}?`, () => `${pf("perguntar")} ${o} ${pr}?`, () => `E ${o}?`, () => `O que você sabe ${contrair3("de " + o)}?`],
+        provocar: [() => `${pf("provocar")} ${o} ${pr}?`.replace(/^(Todo mundo já sabe que|Engraçado como|Até as paredes sabem que|Você é o último a perceber que)(.*)\?$/, "$1$2.")],
+        avisar: [() => `${pf("avisar")} ${o} ${pr}.`, () => `${pf("avisar")} ${o} ${pr}.`],
+        recusar: [() => `Não. Sei que ${ele} ${pr}, mas a resposta é não.`, () => `Nem pensar. ${cap1(o)} ${pr}, e isso não muda nada.`, () => `Hoje não. ${cap1(o)} ${pr}.`, () => `Pode esquecer. ${cap1(o)} ${pr}, eu sei, e mesmo assim não.`],
+        prometer: [() => `Deixa ${o} comigo.`, () => `Eu resolvo ${o}, prometo.`, () => `Até amanhã ${o} está ${resolvido}.`, () => `Pode confiar: ${o} não vai ser problema.`, () => `Prometo cuidar ${contrair3("de " + o)} antes do jantar.`],
+        responder: [() => `${pf("responder")} ${ele} ${pr2}.`, () => `${pf("responder")} ${ele} ${pr2}.`, () => `${pf("responder")} ${o} ${pr2}.`]
+      };
+      const lst = nucleos[ato] || nucleos.comentar;
+      const comAbertura = !["responder", "recusar"].includes(ato);
+      const segundo = { comentar: "perguntar", perguntar: "comentar", provocar: "comentar", avisar: "comentar", responder: "perguntar", recusar: "avisar", prometer: "comentar" }[ato];
+      const moldes = lst.map((f) => () => {
+        let nu = f();
+        if (!nu) return null;
+        if (segundo && chance(0)) {
+          const g2 = (nucleos[segundo] || [])[Math.floor(rnd() * (nucleos[segundo] || []).length)];
+          const n2 = g2 && g2();
+          if (n2 && n2 !== nu) nu = `${nu} ${n2}`;
+        }
+        if (ctx?.com && chance(0.3)) nu = nu.replace(/([.?!])$/, `, ${ctx.com}$1`);
+        const ab = comAbertura && chance(0.4) ? um(V.ab, "ab" + voz) : "";
+        let t = ab ? `${ab}, ${nu.charAt(0).toLowerCase()}${nu.slice(1)}` : nu;
+        if (!/\?$/.test(t) && chance(0.25)) {
+          const fe = um(V.fe, "fe" + voz);
+          t = /^\p{Ll}/u.test(fe) ? t.replace(/\.$/, ", " + fe) : t + " " + fe;
+        }
+        return t;
+      });
+      return tentarMoldes(moldes, "fala" + ato, ctx, true);
+    }
+    function assunto(tema) {
+      const [g, n] = um(ASSUNTOS[tema] || ASSUNTOS.amizade, "topico" + tema);
+      return [tema in ASSUNTOS ? tema : "amizade", n, g];
+    }
+    function tentarMoldes(moldes, chave2, ctx, cru = false) {
+      const idx = moldes.map((_, i) => i);
+      for (let i = idx.length - 1; i > 0; i--) {
+        const j = Math.floor(rnd() * (i + 1));
+        [idx[i], idx[j]] = [idx[j], idx[i]];
+      }
+      for (const i of idx) {
+        const t = moldes[i]();
+        if (!t) continue;
+        const pronto = cru ? t : contrair3(t);
+        if (!ctx?.aceita || ctx.aceita(pronto)) return pronto;
+      }
+      return null;
+    }
+    return { sn, vp, gesto, ambiente, som, cheiro, luz, descrever: descrever3, agir, pensar, fala, assunto, nomesDe, achar };
+  }
+  function onde(amb) {
+    return amb.some((a) => ["casa", "escola", "ruina"].includes(a)) ? ONDE_DENTRO : ONDE_FORA;
+  }
+  var cap1 = (s) => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+
+  // engine/src/obra.js
+  var VAZIAS2 = new Set("a o as os um uma uns umas de da do das dos em na no nas nos por pela pelo para com sem e ou mas que se como quando onde porque já não nem mais muito tão também só ainda então ele ela eles elas seu sua dele dela isso isto aquilo esse essa este esta aquele aquela era foi ser estava tinha havia é são ao aos à às num numa".split(" "));
+  var FIGURANTES = {
+    casa: ["uma serva", "um guarda do clã", "a velha cozinheira", "um mensageiro", "uma criada nova", "o mordomo"],
+    jardim: ["o jardineiro", "uma criada", "um aprendiz de jardineiro", "uma serva apressada"],
+    ruina: ["alguém", "uma figura encapuzada"],
+    mato: ["um lenhador", "um caçador", "uma velha com um cesto"],
+    escola: ["um aluno mais velho", "uma professora", "o zelador", "uma aluna distraída"],
+    rua: ["um vendedor de rua", "uma mulher de guarda-chuva", "um ciclista", "um velho de chapéu", "um grupo de estudantes"],
+    campo: ["um aprendiz", "um instrutor", "um aluno cansado"]
   };
-  var DICENDI = { provocar: ["provocou", "disse", "zombou"], perguntar: ["perguntou", "quis saber"], prometer: ["prometeu", "garantiu"], recusar: ["respondeu", "retrucou"], brincar: ["brincou", "disse"], confortar: ["disse", "murmurou"], ameacar: ["avisou", "disse em voz baixa", "rosnou"], revelar: ["contou", "admitiu"], agradecer: ["disse", "murmurou"], ordenar: ["ordenou", "mandou"], avisar: ["avisou", "lembrou"] };
+  var AVALIACAO = ["Foi aí que alguma coisa mudou.", "O que veio depois ele ia lembrar por muito tempo.", "Então aconteceu o que ninguém esperava.", "Mais tarde, ele diria que tudo começou ali.", "Nada naquele dia indicava o que estava para acontecer.", "E, de repente, deixou de ser um dia comum."];
+  var NUCLEOS = {
+    treino: [
+      (S, O, A, e) => [`${e(["Pela primeira vez", "No fim da tarde", "Depois de muitas tentativas", "Quase sem perceber", "Contra todas as apostas"], "nt1")}, o Infinito ${e(["aguentou", "segurou", "resistiu a"], "nt2")} ${e(["três", "cinco", "sete", "dez", "doze"], "nt3")} ${e(["respirações", "golpes de Yaga", "pedras seguidas", "contagens lentas"], "nt4")} sem ${e(["tremer", "falhar", "ceder", "piscar"], "nt5")}.`, "controle do Infinito", "mais firme"],
+      (S, O, A, e) => [`${O || "Yaga"} ${e(["parou o treino no meio", "cruzou os braços", "ficou um tempo calado"], "nt6")} e, sem elogio nenhum, ${e(["mudou o exercício para um mais difícil", "mandou dobrar a distância", "tirou a venda dos olhos dele e pôs outra mais grossa"], "nt7")}.`, "nível do treino", "mais alto"]
+    ],
+    investigacao: [(S, O, A, e) => {
+      const p = e(["um selo com o brasão de outro clã", "um pedaço de tecido escuro rasgado", "uma pegada pequena demais para um adulto", "um amuleto ainda morno", "um bilhete com uma data marcada", "uma marca de mão queimada na pedra", "um fio de energia que não se apagava"], "ni2");
+      return [`${e(["Atrás do altar", "Debaixo de uma tábua solta", "No fundo de um nicho", "Entre as cinzas", "Preso numa fresta"], "ni1")}, ${S} encontrou ${p}.`, "pista", p];
+    }],
+    conversa: [(S, O, A, e) => [`${e(["Pela primeira vez", "No meio da conversa", "Sem querer", "Antes de ir embora", "Quase num sussurro"], "nc1")}, ${O || "ela"} ${e(["contou o que sabia sobre", "admitiu ter medo de", "prometeu ajudar com", "perguntou de verdade sobre", "mudou de opinião sobre"], "nc2")} ${A || "aquilo"}.`.replace(/\b(sobre|de|com) (o|a) /, (m, p, a) => ({ de: "d", sobre: "sobre ", com: "com " })[p] === "d" ? "d" + a + " " : m), "confiança", "maior"]],
+    pausa: [(S, O, A, e) => [`Por ${e(["algumas horas", "uma tarde inteira", "um tempo que pareceu curto", "um bom pedaço do dia"], "np1")}, ${e(["ninguém lembrou que ele era herdeiro de nada", "o clã deixou de existir", "os dois foram só crianças", "nada pesou"], "np2")}.`, "paz", "breve"]],
+    politica: [(S, O, A, e) => [`O conselho decidiu ${e(["dar ao herdeiro um guarda novo, o que na prática queria dizer um espião", "adiantar a cerimônia", "proibir as saídas noturnas", "que o herdeiro estudaria com um tutor escolhido pelos anciãos"], "npo")}.`, "pressão do clã", "maior"]],
+    percepcao: [(S, O, A, e) => [`Os Seis Olhos mostraram ${e(["um fio de energia saindo da mansão", "uma mancha escura perto do muro norte", "um rastro que ninguém mais via"], "npe1")} , ${e(["que seguia para a cidade", "que sumia no chão", "que voltava sempre ao mesmo lugar"], "npe2")}.`, "pista", "rastro de energia"]],
+    viagem: [(S, O, A, e) => [`No caminho, ${S} ${e(["percebeu que alguém seguia os seus passos", "viu a mesma silhueta duas vezes", "notou um corvo que não saía de perto"], "nv1")}, ${e(["sempre à mesma distância", "sem nunca se aproximar", "como uma sombra paciente"], "nv2")}.`, "perseguidor", "percebido"]]
+  };
+  var CODAS = ["Quando tudo acabou, ficou só o barulho de sempre.", "Ele guardou aquilo para pensar depois.", "O resto do dia passou devagar, como se nada tivesse acontecido.", "Era pouco, mas era alguma coisa.", "Ninguém comentou o assunto no jantar.", "Naquela noite, demorou a dormir."];
+  var ITER_QUANDO = ["Nos dias seguintes", "Durante aquela semana", "Pelas manhãs", "Por quase um mês", "Naquele inverno", "Ao longo dos dias", "Por várias tardes seguidas", "Enquanto a estação mudava"];
+  var ITER_FREQ = ["quase todo dia", "sempre que podia", "sem que ninguém mandasse", "até cansar", "de manhã bem cedo", "quando a casa dormia", "como um ritual"];
+  var PROPP = { despertar: "situação inicial", interior: "situação inicial", treino: "qualificação (prova preparatória)", percepcao: "recepção do meio mágico", investigacao: "investigação", conversa: "mediação", pausa: "equilíbrio", politica: "proibição", segredo: "ardil do antagonista", ameaca: "dano (ameaça)", proposta: "ardil do antagonista", luta: "combate", cura: "auxílio do doador", alianca: "aliado (auxiliar)", decisao: "partida (decisão do herói)", portal: "deslocamento entre reinos", viagem: "deslocamento" };
+  var TEMA_PROP2 = { meta: "futuro", determinacao: "futuro", medo: "perigo", poder: "poder", identidade: "cla", despertar: "futuro" };
+  var cap3 = (s) => s.replace(/^(\s*[—"“«]?\s*)(\p{Ll})/u, (m, a, b) => a + b.toUpperCase());
+  var contar = (t) => (t.match(/[\p{L}\d]+/gu) || []).length;
+  function contrair4(t) {
+    return t.replace(/\b(em|de|por) (o|a|os|as)\b/g, (m, p, a) => ({ em: "n", de: "d", por: "pel" }[p] + (p === "por" ? a : a)).replace(/^peloo/, "pelo")).replace(/\bpel(o|a|os|as)\b/g, "pel$1").replace(/(^|\s)a o\b/g, "$1ao").replace(/(^|\s)a os\b/g, "$1aos");
+  }
+  var TEMA_CENA = { politica: "cla", segredo: "cla", treino: "poder", percepcao: "poder", ameaca: "perigo", luta: "perigo", investigacao: "perigo", proposta: "futuro", alianca: "futuro", decisao: "futuro", portal: "futuro", conversa: "amizade", pausa: "amizade", cura: "amizade" };
   var ACOES = {
     treinoG: ["tentou fazer uma pedrinha parar no ar", "segurou a respiração para medir a energia", "contou até cem com o Infinito ligado", "sentiu as pernas tremerem", "esfregou os olhos cansados", "riu do próprio erro", "mudou o ângulo dos braços", "mirou num tronco do outro lado do campo", "sentou para recuperar o fôlego", "apertou os punhos até os dedos doerem", "concentrou a energia nas palmas das mãos", "respirou devagar, contando as batidas do coração", "tentou manter o Infinito ativo por mais alguns segundos", "errou o alvo por um palmo", "caiu sentado na terra", "levantou sem reclamar", "limpou o suor da testa com o antebraço", "repetiu o movimento mais uma vez", "fechou os olhos para enxergar melhor com os Seis Olhos", "sentiu a energia escapar entre os dedos", "firmou os pés no chão", "ignorou a dor nos braços"],
     treinoM: ["jogou uma pedra sem aviso", "apontou para o alvo seguinte", "anotou algo num caderninho", "mandou recomeçar com um gesto", "ficou de costas, ouvindo", "ajustou o cronômetro", "cruzou os braços", "corrigiu a postura dele com um toque no ombro", "marcou outro alvo no chão", "observou em silêncio", "contou os segundos em voz baixa", "balançou a cabeça devagar"],
@@ -8982,29 +9709,6 @@ N11.extincao 0.5: sumir desaparecer
     viagem: ["pegou o atalho pelo bosque", "foi até a plataforma vazia esperar o trem", "contou as lanternas da rua", "pulou um muro baixo", "seguiu o rio por um bom tempo", "dormiu um pouco no banco de trás", "acenou para um vendedor de rua", "subiu a ladeira sem diminuir o passo", "atravessou o portão principal", "seguiu pela estrada de terra", "subiu os degraus de pedra", "desceu do carro sem esperar ninguém", "cruzou a ponte de madeira", "parou para olhar o caminho de volta"],
     defesa: ["girou o corpo e o golpe pegou só o ar", "escorregou por baixo do braço do inimigo", "usou uma pilastra como escudo", "recuou três passos de uma vez", "pulou por cima da lâmina", "se jogou atrás de uma pedra", "desviou para o lado no último instante", "rolou pelo chão e voltou de pé", "bloqueou com o antebraço", "saltou para trás", "abaixou a cabeça, e o golpe passou raspando"],
     pausa: ["dividiu um bolinho com o gato da casa", "deitou de costas para ver as nuvens", "brincou com a água do lago", "fingiu dormir para não ser chamado", "contou as rachaduras do teto", "mastigou um doce devagar", "equilibrou uma xícara na cabeça", "tomou um gole de chá", "abriu um pacote de doces", "deitou de costas no tatame", "olhou o céu pela janela", "esticou as pernas", "rabiscou alguma coisa num caderno"]
-  };
-  var TERRENO = { coberto: ["Uma parede inteira desabou atrás deles.", "Vigas do teto caíram numa chuva de poeira.", "As portas de papel se rasgaram com o impacto."], natural: ["Dois troncos tombaram com um estalo seco.", "O chão se abriu numa fenda comprida.", "Folhas e terra subiram como uma onda."], aberto: ["O chão rachou em linhas finas.", "Uma nuvem de poeira cobriu tudo.", "O impacto ecoou longe."] };
-  var MENTE2 = {
-    aberturas: ["", "", "", "", "", "Por um instante,", "Naquele momento,", "Quase sem querer,", "Antes de dormir,", "Pela décima vez,", "Sem querer,", "Mais uma vez,", "No fundo,", "Em silêncio,", "Enquanto isso,", "Por algum motivo,", "De novo,"],
-    verbos: ["ficou remoendo", "deixou a mente voltar para", "repassou na cabeça", "pesou mais uma vez", "teve medo de esquecer", "guardou para si", "pensou em", "lembrou de", "voltou a pensar em", "não conseguia esquecer", "tentou não pensar em", "se pegou pensando em", "comparou tudo com", "fez as contas sobre"],
-    objetos: {
-      despertar: ["a vida que tinha deixado para trás", "o apartamento apertado da outra vida", "o barulho do trânsito que não existia mais", "o próprio nome antigo, que ninguém ali conhecia", "a última noite antes de acordar naquele corpo", "as mãos pequenas demais para as lembranças que carregavam", "o rosto que via no espelho e ainda não reconhecia", "o cheiro de café que nunca mais sentiria igual"],
-      meta: ["o futuro que conhecia das páginas", "as mortes que ainda podiam ser evitadas", "o dia em que a história começaria de verdade", "os nomes que ainda iam aparecer", "cada desvio que já tinha causado", "o que mudaria se ele falasse demais", "a ordem dos acontecimentos que lembrava", "quem ainda nem tinha nascido naquele mundo"],
-      identidade: ["o menino que existia antes dele", "o jeito certo de sorrir como um Gojo", "as perguntas que os anciãos faziam baixo", "o segredo que não podia contar a ninguém", "o quanto já se parecia com aquele corpo", "a voz que às vezes saía mais infantil do que queria", "os hábitos que o corpo trazia sem pedir licença"],
-      poder: ["o peso dos Seis Olhos atrás da testa", "a energia que corria rápido demais", "a matemática do Infinito", "o limite que ainda não conhecia", "o cansaço que vinha depois de cada técnica", "a distância entre ver e controlar", "o que faria quando fosse adulto"],
-      medo: ["os assassinos que o clã mencionava aos sussurros", "o preço que tinham posto na cabeça dele", "o que aconteceria se falhasse uma vez só", "os olhos que o seguiam pelos corredores", "as sombras que pareciam se mexer à noite"],
-      determinacao: ["o império que ainda não tinha nome", "as pessoas que queria proteger", "o mundo além daquele mundo", "o dia em que ninguém mandaria nele", "o tipo de líder que não queria ser", "a promessa que tinha feito a si mesmo"]
-    }
-  };
-  var MODOS = ["", "", "", "", "", "", "devagar", "sem pressa", "com cuidado", "de repente", "em silêncio", "quase sem perceber", "de novo", "com atenção"];
-  var CAUDAS = ["", "", "", "", "", "", "", "", "", "", "", "", "sem tirar os olhos do chão", "enquanto contava mentalmente", "como se ninguém estivesse olhando", "com um suspiro", "sem dizer nada", "com o coração acelerado", "antes que alguém percebesse", "mordendo o lábio", "quase rindo de si mesmo", "com a testa franzida", "sem pensar muito", "meio distraído", "com as orelhas atentas", "prendendo a respiração", "com uma calma estranha", "fingindo que não era nada", "ainda meio sonolento"];
-  var ABERTURAS_FALA = {
-    debochado: ["", "", "Ei,", "Olha só,", "Sério?", "Fala sério,", "Hum.", "Tá bom.", "Espera aí,", "Nossa,", "Pronto,", "Escuta só,"],
-    severo: ["", "", "Escute.", "Atenção.", "Muito bem."],
-    seco: ["", "", "Olha,", "Tá.", "Hum."],
-    calmo: ["", "", "Veja,", "Pense bem,", "Sabe,"],
-    frio: ["", "", "Escuta,", "Garoto,"],
-    formal: ["", "", "Jovem mestre,", "Com todo o respeito,", "Perdão,"]
   };
   var PILOTO_JUJUTSU = [
     { titulo: "O menino que acordou duas vezes", central: "despertar", cenas: ["interior", "conversa", "percepcao", "pausa", "politica", "interior", "conversa", "investigacao", "interior"] },
@@ -9019,11 +9723,17 @@ N11.extincao 0.5: sumir desaparecer
     { titulo: "A proposta do monge", central: "proposta", contra: "A", cenas: ["viagem", "conversa", "proposta", "interior", "conversa", "pausa", "interior", "decisao", "portal"] }
   ];
   function escreverObra(opcoes = {}) {
+    const it = gerarObra(opcoes);
+    let r;
+    while (!(r = it.next()).done) ;
+    return r.value;
+  }
+  function* gerarObra(opcoes = {}) {
     const U = UNIVERSOS[opcoes.universo || "jujutsu"];
     const rnd = gerador(String(opcoes.semente ?? "obra") + "|obra");
     const alvoPalavras = Math.max(1e3, Math.min(12e3, Number(opcoes.palavras) || 5e3));
     const plano = JSON.parse(JSON.stringify(opcoes.plano || PILOTO_JUJUTSU));
-    const nCap = Math.max(1, Math.min(100, Number(opcoes.capitulos) || plano.length));
+    const nCap = Math.max(1, Math.min(1e3, Number(opcoes.capitulos) || plano.length));
     const rndD = gerador(String(opcoes.semente ?? "obra") + "|diretor");
     const ARCO = [
       { central: "treino", titulos: ["Mais rápido que ontem", "O limite do Infinito", "Disciplina"], cenas: ["treino", "interior", "conversa", "treino", "pausa", "treino", "interior", "conversa", "treino"] },
@@ -9032,17 +9742,29 @@ N11.extincao 0.5: sumir desaparecer
       { central: "conversa", titulos: ["O que não se diz", "Doces e segredos", "Uma tarde comum"], cenas: ["pausa", "conversa", "interior", "conversa", "pausa", "conversa", "interior", "conversa", "interior"] },
       { central: "politica", titulos: ["A sala dos velhos", "Herdeiro", "Peças no tabuleiro"], cenas: ["politica", "interior", "segredo", "conversa", "politica", "pausa", "interior", "conversa", "decisao"] }
     ];
+    ARCO.push(
+      { central: "luta", contra: "A2", titulos: ["O preço do contrato", "Sombras pagas", "A volta do assassino"], cenas: ["ameaca", "investigacao", "conversa", "luta", "cura", "interior", "conversa", "pausa", "decisao"], tipo: "dano" },
+      { central: "proposta", titulos: ["Uma oferta gentil", "O monge", "Palavras doces"], cenas: ["proposta", "interior", "conversa", "segredo", "pausa", "conversa", "interior", "decisao", "treino"], tipo: "ardil" },
+      { central: "alianca", com: "B2", titulos: ["Um aliado improvável", "Sombras amigas", "Dois contra o mundo"], cenas: ["viagem", "conversa", "investigacao", "alianca", "pausa", "treino", "conversa", "interior", "pausa"], tipo: "aliado" },
+      { central: "portal", titulos: ["A fenda", "Outro céu", "Do outro lado"], cenas: ["percepcao", "interior", "investigacao", "portal", "interior", "conversa", "viagem", "decisao", "pausa"], tipo: "reino" }
+    );
     const base2 = plano.length;
+    let ultimo = [], k0 = 0;
     for (let c = base2; c < nCap; c++) {
       const k = c - base2;
-      const a = ARCO[k % ARCO.length];
-      const volta = Math.floor(k / ARCO.length);
+      const opcoesArco = ARCO.map((a2, i) => i).filter((i) => !ultimo.includes(i) && (k % 3 === 2 ? ARCO[i].tipo === "dano" || ARCO[i].central === "luta" : true));
+      const ia = opcoesArco[Math.floor(rndD() * opcoesArco.length)] ?? 0;
+      ultimo = [...ultimo, ia].slice(-2);
+      const a = ARCO[ia];
+      a.vez = (a.vez || 0) + 1;
+      const volta = a.vez - 1;
       const cenas2 = [...a.cenas];
       for (let i = cenas2.length - 1; i > 0; i--) {
         const j = Math.floor(rndD() * (i + 1));
         [cenas2[i], cenas2[j]] = [cenas2[j], cenas2[i]];
       }
-      plano.push({ titulo: a.titulos[volta % a.titulos.length] + (volta >= a.titulos.length ? ` ${Math.floor(volta / a.titulos.length) + 1}` : ""), central: a.central, contra: a.contra, cenas: cenas2 });
+      plano.push({ titulo: a.titulos[volta % a.titulos.length] + (volta >= a.titulos.length ? ` ${Math.floor(volta / a.titulos.length) + 1}` : ""), central: a.central, contra: a.contra, com: a.com, cenas: cenas2 });
+      k0++;
     }
     for (const f of opcoes.fixos || []) if (plano[f.capitulo - 1]) Object.assign(plano[f.capitulo - 1], f);
     const protegidos = new Set(opcoes.protegidos || []);
@@ -9062,273 +9784,373 @@ N11.extincao 0.5: sumir desaparecer
     const usadas = /* @__PURE__ */ new Map();
     const JANELA = 12;
     const usoMolde = /* @__PURE__ */ new Map();
+    const vistosObra = /* @__PURE__ */ new Set();
     const escolher2 = (lst, chave2) => {
-      const k = (x2) => chave2 + "|" + x2;
-      const livres = lst.filter((x2) => !usoMolde.has(k(x2)));
-      const pool = livres.length ? livres : [...lst].sort((a, b) => usoMolde.get(k(a)) - usoMolde.get(k(b))).slice(0, Math.max(1, Math.ceil(lst.length / 2)));
-      const x = pool[Math.floor(rnd() * pool.length)];
-      usoMolde.set(k(x), (usoMolde.get(k(x)) || 0) + 1);
-      return x;
+      let m = usoMolde.get(chave2);
+      if (!m) usoMolde.set(chave2, m = /* @__PURE__ */ new Map());
+      if (!lst.length) return void 0;
+      let melhor = null, nMelhor = Infinity;
+      const t = Math.min(lst.length, 5);
+      for (let i = 0; i < t; i++) {
+        const x = lst[Math.floor(rnd() * lst.length)];
+        const n = m.get(x) || 0;
+        if (n < nMelhor) {
+          melhor = x;
+          nMelhor = n;
+          if (n === 0) break;
+        }
+      }
+      m.set(melhor, nMelhor + 1);
+      return melhor;
     };
     const capitulos = [];
+    const G = criarProsa(rnd, escolher2);
+    const DICENDI2 = { comentar: ["disse", "comentou", "murmurou", "observou", "falou"], perguntar: ["perguntou", "quis saber", "arriscou"], provocar: ["provocou", "zombou", "alfinetou"], avisar: ["avisou", "advertiu", "disse baixo"], recusar: ["respondeu", "retrucou", "encerrou"], prometer: ["prometeu", "garantiu", "disse"], responder: ["respondeu", "devolveu", "admitiu", "concordou"] };
+    const ATO = { provocar: "provocar", perguntar: "perguntar", prometer: "prometer", brincar: "comentar", confortar: "responder", agradecer: "responder", ordenar: "avisar", avisar: "avisar", revelar: "comentar", recusar: "recusar", ameacar: "avisar" };
     let local = U.lugares[0];
     for (let c = 0; c < nCap; c++) {
       const pc = plano[c];
       P.G.energia = P.G.ferido ? 60 : 100;
       const frases = [];
-      let palavras2 = 0;
+      let palavras3 = 0;
       const ctx = { ultimo: null, mencoes: {}, penultimoOutros: [] };
-      const ref = (id, inicio) => {
+      const vistos4 = /* @__PURE__ */ new Set();
+      const comecos = /* @__PURE__ */ new Map();
+      const recentes = [];
+      let somaTam = 0, nTam = 0;
+      const toks = (t) => t.toLowerCase().match(/[\p{L}\d]+/gu) || [];
+      const vistos3 = /* @__PURE__ */ new Map();
+      const conteudo = (w) => w.filter((x) => x.length > 3 && !VAZIAS2.has(x));
+      let faixaAlvo = null;
+      const sortearFaixa = () => {
+        const r = rnd();
+        faixaAlvo = r < 0.17 ? [1, 7] : r < 0.4 ? [8, 16] : r < 0.7 ? [17, 28] : [29, 70];
+      };
+      const reforcarLonga = () => {
+        faixaAlvo = rnd() < 0.6 ? [17, 28] : [12, 22];
+      };
+      sortearFaixa();
+      let antConteudo = /* @__PURE__ */ new Set();
+      const contar4 = (w, max) => {
+        let r = 0;
+        for (let i = 0; i + 4 <= w.length; i++) if (vistos4.has(w[i] + " " + w[i + 1] + " " + w[i + 2] + " " + w[i + 3]) && ++r > max) return r;
+        return r;
+      };
+      const contar3 = (w, max) => {
+        let r = 0;
+        for (let i = 0; i + 3 <= w.length; i++) if (vistos3.has(w[i] + " " + w[i + 1] + " " + w[i + 2]) && ++r > max) return r;
+        return r;
+      };
+      const contar3ok = (w) => contar3(w, Math.max(1, Math.floor(w.length / 8))) <= Math.max(1, Math.floor(w.length / 8));
+      const checar = (t, frouxo = false, fala = false) => {
+        const w = toks(t);
+        if (!w.length) return false;
+        const limite = frouxo === true ? Math.max(1, Math.floor(w.length / 6)) : w.length >= 16 ? 1 : 0;
+        if (!frouxo) {
+          if (!fala && faixaAlvo && (w.length < faixaAlvo[0] || w.length > faixaAlvo[1])) return false;
+          const ini = w[0] + " " + (w[1] || "");
+          if ((comecos.get(ini) || 0) >= 2 || recentes.slice(-8).includes(ini)) return false;
+          let eco = 0;
+          const vistosEco = /* @__PURE__ */ new Set();
+          for (const x of w) if (x.length > 3 && !VAZIAS2.has(x) && antConteudo.has(x) && !vistosEco.has(x)) {
+            vistosEco.add(x);
+            if (++eco > 1) return false;
+          }
+          if (contar4(w, limite) > limite) return false;
+          if (!contar3ok(w)) return false;
+          return true;
+        }
+        if (contar4(w, limite) > limite) return false;
+        if (frouxo === "medio") return contar3(w, 99) <= Math.max(1, Math.floor(w.length / 5)) && !recentes.slice(-3).includes(w.slice(0, 2).join(" ")) && (w.length >= 12 || rnd() < 0.25);
+        return true;
+      };
+      const aceita = (t) => checar(t, false);
+      const checarParte = (t) => {
+        const w = toks(t);
+        return contar4(w, 0) === 0 && contar3(w, Math.floor(w.length / 8)) <= Math.floor(w.length / 8);
+      };
+      const pparte = () => ({ aceita: checarParte, amb: local.amb, props: ctx.props, topico: rnd() < 0.5 ? ctx.topico : null });
+      const minus = (t) => /^(Gojo|Yaga|Shoko|Megumi|Geto|Toji|Kiyoshi|Satoru|O Infinito|O Azul|Os Seis)/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1);
+      const composta = (a, b, tipo, quem, c3 = null) => {
+        if (c3 && b && !/[?!]$/.test(c3) && !/[?!]$/.test(b)) b = b.replace(/\.$/, "") + escolher2([", e ", "; ", " — "], "con3") + minus(c3);
+        if (!a || !b || /[?!]$/.test(a) || /[?!]$/.test(b) || /^(Ele esperou|Nada aconteceu|Silêncio|Ninguém veio|Só isso|Ainda não|Quase|Bom|Pronto|Paciência)\./.test(a + b)) return false;
+        const con = escolher2(["; ", " — ", ", e ", ". Lá fora, ", "; ao mesmo tempo, "], "con" + tipo);
+        const b2 = con === ". Lá fora, " ? minus(b) : minus(b);
+        if (con === ". Lá fora, " && /lá fora/i.test(b)) return false;
+        if (con === ". Lá fora, " && !local.amb.some((x) => ["jardim", "mato", "campo", "rua"].includes(x))) return false;
+        return frase(a.replace(/\.$/, "") + con + b2, { tipo, quem });
+      };
+      const longa = () => faixaAlvo && faixaAlvo[0] >= 17 && rnd() < 0.85;
+      const muitoLonga = () => faixaAlvo && faixaAlvo[0] >= 29;
+      const pctx = () => ({ aceita, amb: local.amb, props: ctx.props, topico: rnd() < 0.5 ? ctx.topico : null });
+      const ref = (id) => {
         const p = P[id];
+        definirPosse(ctx.donos, p.nome);
         ctx.mencoes[id] = (ctx.mencoes[id] || 0) + 1;
         const outroMesmoGenero = ctx.penultimoOutros.some((o) => o !== id && P[o]?.genero === p.genero);
         let r;
-        if (ctx.ultimo === id && !outroMesmoGenero && rnd() < 0.45) r = "";
-        else if (ctx.ultimo === id && !outroMesmoGenero) r = p.genero === "f" ? "ela" : "ele";
-        else if (ctx.mencoes[id] > 2 && p.apelidos?.length && rnd() < 0.22) r = escolher2(p.apelidos, "ap" + id);
+        if (ctx.ultimo === id && !outroMesmoGenero && rnd() < 0.35) r = p.genero === "f" ? "ela" : "ele";
+        else if (ctx.mencoes[id] > 2 && p.apelidos?.length && rnd() < 0.25) r = escolher2(p.apelidos, "ap" + id);
         else r = p.nome;
         ctx.penultimoOutros = [id];
         ctx.ultimo = id;
         return r;
       };
-      const frase = (t, meta2 = {}) => {
-        t = cap3(contrair3(t.replace(/\s+/g, " ").replace(/\s([,.;:!?])/g, "$1").replace(/,\./g, ".").trim()));
+      const frase = (t, meta2 = {}, frouxo = false) => {
+        if (!t) return false;
+        t = cap3(contrair4(t.replace(/\s+/g, " ").replace(/\s([,.;:!?])/g, "$1").replace(/,\./g, ".").replace(/\.\./g, ".").trim()));
         if (!t) return false;
         if (usadas.has(t) && c - usadas.get(t) < JANELA) return false;
+        if (!checar(t, frouxo, meta2.tipo === "fala")) return false;
         usadas.set(t, c);
+        const w = toks(t);
+        for (let i = 0; i + 4 <= w.length; i++) vistos4.add(w.slice(i, i + 4).join(" "));
+        for (let i = 0; i + 3 <= w.length; i++) {
+          const k3 = w.slice(i, i + 3).join(" ");
+          vistos3.set(k3, (vistos3.get(k3) || 0) + 1);
+        }
+        sortearFaixa();
+        const ini = w.slice(0, 2).join(" ");
+        comecos.set(ini, (comecos.get(ini) || 0) + 1);
+        recentes.push(ini);
+        somaTam += w.length;
+        nTam++;
         frases.push({ texto: t, ...meta2 });
-        palavras2 += contar(t);
+        antConteudo = new Set(frases.slice(-2).flatMap((f) => toks(f.texto)).filter((x) => x.length > 3 && !VAZIAS2.has(x)));
+        palavras3 += contar(t);
         return true;
       };
-      const tentar2 = (fazer) => {
-        for (let k = 0; k < 6; k++) if (fazer()) return true;
+      const tentar2 = (fazer, n = 9) => {
+        const longo = faixaAlvo && faixaAlvo[0] >= 17;
+        for (let k = 0; k < n; k++) {
+          const snap = ctx.donos ? { ...ctx.donos } : null;
+          if (fazer()) return true;
+          if (snap) {
+            for (const x of Object.keys(ctx.donos)) delete ctx.donos[x];
+            Object.assign(ctx.donos, snap);
+          }
+          if (k === 4) longo ? reforcarLonga() : sortearFaixa();
+          if (k === 7) sortearFaixa();
+        }
         return false;
       };
-      const predCap = /* @__PURE__ */ new Set();
-      const acao = (id, preds0, conectivo = "") => {
-        const preds = preds0.filter((x) => !predCap.has(x) || ctx.cena === "luta");
-        if (!preds.length) return false;
-        return tentar2(() => {
-          const ctx0 = { ...ctx, mencoes: { ...ctx.mencoes } };
-          let s = ref(id);
-          if (!s && !conectivo) s = P[id].genero === "f" ? "ela" : "ele";
-          const unicos = [...new Set(preds)];
-          const lista5 = unicos.length === 1 ? unicos[0] : unicos.slice(0, -1).join(", ") + " e " + unicos[unicos.length - 1];
-          const modo = unicos.length === 1 && ctx.cena !== "luta" && !/\b(e|com|de novo|devagar|instante|raspando|força)\b/.test(unicos[0]) ? escolher2(MODOS, "modo") : "";
-          const cauda = modo ? "" : escolher2(CAUDAS, "cauda");
-          const ok = frase(`${conectivo ? conectivo + " " : ""}${s ? s + " " : ""}${lista5}${modo ? " " + modo : ""}${cauda ? ", " + cauda : ""}.`, { tipo: "acao", quem: id });
-          if (!ok) Object.assign(ctx, ctx0);
-          else for (const x of unicos) predCap.add(x);
-          return ok;
-        });
-      };
-      const falar = (id, ato, com) => tentar2(() => {
-        const voz = FALAS[P[id].voz] || FALAS.debochado;
-        const atos = voz[ato] ? ato : Object.keys(voz)[0];
-        const tema = ctx.tema || "amizade";
-        const usarComb = MOLDES[ato] && rnd() < 0.6;
-        let nucleo;
-        if (usarComb) {
-          const pr = escolher2(PROPS[tema], "pr" + tema);
-          nucleo = escolher2(MOLDES[ato], "mol" + ato).replace("{p}", pr).replace("{P}", pr.charAt(0).toUpperCase() + pr.slice(1));
-        } else nucleo = escolher2(voz[atos], "fala" + id + atos).replace("{A}", com ? P[com].nome : "");
-        nucleo = nucleo.replace(/,\s*([,.?!])/g, "$1").replace(/\s+([,.?!])/g, "$1");
-        const ab = escolher2(ABERTURAS_FALA[P[id].voz] || [""], "abf" + id);
-        const linha = ab ? /,$/.test(ab) ? `${ab} ${nucleo.charAt(0).toLowerCase()}${nucleo.slice(1)}` : `${ab} ${nucleo}` : nucleo;
-        const verbo = escolher2(DICENDI[atos] || ["disse"], "dic" + atos);
-        const s = P[id].nome;
-        ctx.ultimo = id;
-        ctx.penultimoOutros = [id];
+      const acao = (id, opts = {}) => tentar2(() => {
+        const s = ref(id);
+        if (longa()) {
+          const a = G.agir(s, local.amb, pparte(), opts);
+          const b = rnd() < 0.6 ? G.descrever(local.amb, pparte()) : id === "G" ? G.pensar("ele", TEMA_PROP2[ctx.tema] || ctx.tema || "futuro", pparte()) : G.agir(P[id].genero === "f" ? "ela" : "ele", local.amb, pparte(), opts);
+          const c3 = muitoLonga() ? rnd() < 0.5 ? G.descrever(local.amb, pparte()) : G.agir(P[id].genero === "f" ? "ela" : "ele", local.amb, pparte(), opts) : null;
+          if (composta(a, b, "acao", id, c3)) return true;
+        }
+        return frase(G.agir(s, local.amb, pctx(), opts), { tipo: "acao", quem: id });
+      });
+      const acaoLista = (id, lista5, chave2) => tentar2(() => {
+        const s = ref(id);
+        const v = escolher2(lista5, chave2);
+        return frase(`${s} ${v}${rnd() < 0.4 ? ", " + escolher2(MODO, "modo2") : ""}.`, { tipo: "acao", quem: id });
+      }, 3);
+      const figurante = () => tentar2(() => {
+        const f = escolher2(FIGURANTES[local.amb[0]] || ["alguém"], "fig" + local.amb[0]);
+        definirPosse(ctx.donos, f);
+        ctx.ultimo = null;
+        return frase(G.agir(f, local.amb, pctx()), { tipo: "acao", quem: "figurante" });
+      }, 4);
+      const sentir = () => tentar2(() => {
+        if (longa() && composta(G.descrever(local.amb, pparte()), G.descrever(local.amb, pparte()), "descricao", void 0, muitoLonga() ? G.descrever(local.amb, pparte()) : null)) return true;
+        return frase(G.descrever(local.amb, pctx()), { tipo: "descricao" });
+      });
+      const pensar = (tema) => tentar2(() => {
+        const s = ref("G");
+        if (longa() && composta(G.pensar(s, TEMA_PROP2[tema] || tema, pparte()), rnd() < 0.5 ? G.agir("ele", local.amb, pparte()) : G.descrever(local.amb, pparte()), "interior", "G", muitoLonga() ? G.descrever(local.amb, pparte()) : null)) return true;
+        return frase(G.pensar(s, TEMA_PROP2[tema] || tema, pctx()), { tipo: "interior", quem: "G" });
+      });
+      const falar = (id, ato0, com) => tentar2(() => {
+        const ato = ATO[ato0] || ato0;
+        if (!ctx.topico || ctx.linhasTopico++ > 4 + Math.floor(rnd() * 4)) {
+          ctx.topico = G.assunto(ctx.tema || "amizade");
+          ctx.linhasTopico = 0;
+        }
+        const linha = G.fala(P[id].voz, ctx.tema || "amizade", { aceita: (t) => checar(t, false, true), amb: local.amb, topico: ctx.topico, com: com && P[com] ? P[com].nome : null }, ato);
+        if (!linha) return false;
         const semPonto = linha.replace(/\.$/, "");
+        const nome = P[id].nome;
         const prev = frases[frases.length - 1];
         const r0 = rnd();
-        if (prev?.tipo === "fala" && prev.quem === com && ctx.falaAnterior === id && r0 < 0.35) return frase(`— ${linha}`, { tipo: "fala", quem: id, ato: atos });
+        ctx.ultimo = id;
+        ctx.penultimoOutros = [id];
+        if (prev?.tipo === "fala" && prev.quem === com && ctx.falaAnterior === id && r0 < 0.4) {
+          return frase(`— ${linha}`, { tipo: "fala", quem: id, ato });
+        }
         ctx.falaAnterior = id;
-        if (r0 < 0.65) return frase(`— ${semPonto} — ${verbo} ${s}.`, { tipo: "fala", quem: id, ato: atos });
-        const gesto = rnd() < 0.5 ? escolher2(GESTOS[P[id].voz] || GESTOS.calmo, "g" + id) : `${escolher2(GESTO_COMB.v, "gv")} ${escolher2(GESTO_COMB.o, "go")}`;
-        return frase(`${s} ${gesto}. — ${linha}`, { tipo: "fala", quem: id, ato: atos });
-      });
-      const sentir = (lugar) => tentar2(() => {
-        const sentido = escolher2(["som", "cheiro", "luz", "tato"], "sent");
-        const x = escolher2(lugar[sentido], "sx" + lugar.nome + sentido);
-        const molde = escolher2(SENTIDOS2[sentido], "sm" + sentido);
-        return frase(ajustar(molde, x), { tipo: "descricao" });
-      });
-      const TEMA_PROP = { meta: "futuro", determinacao: "futuro", medo: "perigo", poder: "poder", identidade: "cla", despertar: "futuro" };
-      const pensar = (tema) => tentar2(() => {
-        if (rnd() < 0.25 && TEMA_PROP[tema]) {
-          const pr = escolher2(PROPS[TEMA_PROP[tema]], "pr" + TEMA_PROP[tema]);
-          const f = escolher2(["E se {p}?", "Talvez {p}. Talvez não.", "Era difícil admitir, mas {p}.", "Uma ideia não o deixava em paz: {p}.", "Ninguém dizia em voz alta, mas {p}.", "Ele tinha quase certeza de que {p}.", "O pior era saber que {p}."], "pint");
-          ctx.ultimo = "G";
-          return frase(f.replace("{p}", pr), { tipo: "interior", quem: "G" });
+        const dic = escolher2(DICENDI2[ato] || ["disse"], "dic" + ato);
+        if (r0 < 0.45) return frase(`— ${semPonto} — ${dic} ${nome}.`, { tipo: "fala", quem: id, ato });
+        if (r0 < 0.62) {
+          const g = G.vp(local.amb, "ger", null, ctx.props);
+          return g && frase(`— ${semPonto} — ${dic} ${nome}, ${g.texto}.`, { tipo: "fala", quem: id, ato });
         }
-        const s = ref("G");
-        if (rnd() < 0.55 && MENTE2.objetos[tema]) {
-          const ab = escolher2(MENTE2.aberturas, "mab");
-          const t2 = `${ab ? ab + " " : ""}${s || "ele"} ${escolher2(MENTE2.verbos, "mv")} ${escolher2(MENTE2.objetos[tema], "mo" + tema)}.`;
-          return frase(t2, { tipo: "interior", quem: "G" });
-        }
-        const t = escolher2(INTERIOR[tema], "int" + tema);
-        return frase(t.replace("{S}", s || "ele"), { tipo: "interior", quem: "G" });
+        const ok = frase(G.agir(nome, local.amb, pctx()) || `${nome} ${G.gesto("pp")}.`, { tipo: "acao", quem: id });
+        if (!ok) return false;
+        return frase(`— ${linha}`, { tipo: "fala", quem: id, ato }, true) || true;
       });
       const abrirCena = (k, lugar, tipo) => {
         ctx.ultimo = null;
-        const tr = k === 0 ? "" : escolher2(TEMPO, "tempo");
         const novoLugar = lugar.nome !== local.nome;
         local = lugar;
-        if (tr) frase(`${tr} ${novoLugar ? `${ref("G")} estava ${/clã|mansão|cidade|floresta/.test(lugar.nome) ? "na" : "no"} ${lugar.nome}` : escolher2(["o dia parecia comprido demais", "nada parecia ter mudado", "o ar estava pesado", "o vento tinha mudado de direção", "tudo ficou em silêncio por um momento", "o tempo parecia andar devagar"], "trx")}.`, { tipo: "transicao", cena: tipo });
-        else {
-          const art = /clã|mansão|cidade|floresta/.test(lugar.nome) ? "na" : "no";
-          tentar2(() => {
-            ctx.ultimo = null;
-            const para = art === "na" ? "para a" : "para o";
-            return frase(`${escolher2([`${P.G.nome} estava ${art}`, `No fim da tarde, ${P.G.nome} estava ${art}`, `Logo cedo, ${P.G.nome} seguiu ${para}`, `${P.G.nome} passou a manhã ${art}`, `Depois do almoço, ${P.G.nome} foi ${para}`, `Naquele dia, ${P.G.nome} tinha ido ${para}`], "ab0")} ${lugar.nome}.`, { tipo: "transicao", cena: tipo });
-          });
-          ctx.ultimo = "G";
-          ctx.penultimoOutros = ["G"];
+        const cands = G.nomesDe(lugar.amb, ["peq", "fixo", "nat"]);
+        ctx.donos || (ctx.donos = {});
+        ctx.props = [];
+        for (let i = 0; i < 4 && cands.length; i++) {
+          const n = escolher2(cands, "props" + lugar.nome);
+          if (!ctx.props.includes(n.s)) ctx.props.push(n.s);
         }
-        sentir(lugar);
-        if (rnd() < 0.6) sentir(lugar);
+        ctx.topico = null;
+        const q = escolher2(QUANDO, "quando");
+        const mov = escolher2(["foi até", "voltou para", "atravessou", "chegou a", "seguiu para", "passou por"], "mov");
+        tentar2(() => frase(k === 0 && c === 0 ? `${P.G.nome} acordou ${/^a /.test(lugar.curto) ? "na" : "no"} ${lugar.curto.replace(/^(a|o) /, "")}.` : novoLugar ? `${q}, ${ref("G")} ${mov} ${lugar.curto}.` : `${q}, ${G.ambiente(lugar.amb, "pp") || "nada mudou"}.`, { tipo: "transicao", cena: tipo }, true), 3);
+        ctx.ultimo = "G";
+        ctx.penultimoOutros = ["G"];
+        sentir();
+        if (rnd() < 0.6) sentir();
       };
       const lugarPara = (tipo) => {
         const L2 = U.lugares;
-        const por = { interior: ["mansão do clã Gojo", "jardim de pedras"], treino: ["campo de treino", "jardim de pedras"], luta: ["templo abandonado", "floresta de bambu", "túnel abandonado", "cidade baixa"], investigacao: ["templo abandonado", "túnel abandonado", "cidade baixa", "floresta de bambu"], politica: ["mansão do clã Gojo"], cura: ["colégio jujutsu", "mansão do clã Gojo"], viagem: ["floresta de bambu", "cidade baixa", "jardim de pedras"], pausa: ["mansão do clã Gojo", "jardim de pedras", "colégio jujutsu"], conversa: ["jardim de pedras", "colégio jujutsu", "mansão do clã Gojo"], percepcao: ["jardim de pedras", "mansão do clã Gojo"] };
+        const por = { interior: ["mansão do clã Gojo", "jardim de pedras"], treino: ["campo de treino", "jardim de pedras"], luta: ["templo abandonado", "floresta de bambu", "túnel abandonado", "cidade baixa"], investigacao: ["templo abandonado", "túnel abandonado", "cidade baixa", "floresta de bambu"], politica: ["mansão do clã Gojo"], segredo: ["mansão do clã Gojo"], cura: ["colégio jujutsu", "mansão do clã Gojo"], viagem: ["floresta de bambu", "cidade baixa", "jardim de pedras"], pausa: ["mansão do clã Gojo", "jardim de pedras", "colégio jujutsu"], conversa: ["jardim de pedras", "colégio jujutsu", "mansão do clã Gojo"], percepcao: ["jardim de pedras", "mansão do clã Gojo"] };
         const nomes = por[tipo] || L2.map((l) => l.nome);
         return L2.find((l) => l.nome === escolher2(nomes, "lug" + tipo)) || L2[0];
       };
-      const outroDe = (tipo) => tipo === "treino" ? "M" : tipo === "cura" ? "B" : tipo === "politica" ? "X" : tipo === "alianca" ? pc.com || "B2" : escolher2(["M", "B", "B2"].filter((x) => P[x]?.vivo), "outro");
+      const outroDe = (tipo) => tipo === "treino" ? "M" : tipo === "cura" ? "B" : tipo === "politica" || tipo === "segredo" ? "X" : tipo === "alianca" ? pc.com || "B2" : escolher2(["M", "B", "B2"].filter((x) => P[x]?.vivo), "outro");
       const alvoCena = alvoPalavras / pc.cenas.length;
+      let meta = 0;
+      const encher = (passo, limite = 90) => {
+        let n = 0, falhas = 0;
+        while (palavras3 < meta && n++ < limite && falhas < 12) {
+          const antes = palavras3;
+          passo(n);
+          falhas = palavras3 === antes ? falhas + 1 : 0;
+        }
+      };
+      const conversa = (a, b, atosA, atosB) => encher(() => {
+        falar(a, escolher2(atosA, "ca" + a), b);
+        if (rnd() < 0.5) acao(b);
+        falar(b, escolher2(atosB, "cb" + b), a);
+        if (rnd() < 0.3) pensar(escolher2(["identidade", "meta"], "tc"));
+        if (rnd() < 0.25) sentir();
+      });
       const CENA = {
         interior: () => {
           const temas = c === 0 ? ["despertar", "identidade", "meta"] : ["meta", "identidade", "poder", "medo", "determinacao"];
-          let n = 0;
-          while (palavras2 < meta && n++ < 56) {
+          encher(() => {
             pensar(escolher2(temas, "tema" + c));
-            if (rnd() < 0.4) acao("G", [escolher2(ACOES.pausa, "pz")]);
-          }
+            if (rnd() < 0.5) acao("G");
+            if (rnd() < 0.35) sentir();
+            if (rnd() < 0.25) figurante();
+          });
         },
         conversa: (o) => {
-          let n = 0;
-          const atosG = ["perguntar", "brincar", "provocar", "confortar", "prometer", "agradecer"];
-          while (palavras2 < meta && n++ < 72) {
-            falar("G", escolher2(atosG, "aG"), o);
-            const vo = FALAS[P[o].voz] || FALAS.seco;
-            falar(o, escolher2(Object.keys(vo).filter((x) => x !== "ordenar"), "a" + o), "G");
-            if (rnd() < 0.35) pensar(escolher2(["identidade", "meta"], "tc"));
-          }
+          conversa("G", o, ["perguntar", "brincar", "provocar", "confortar", "prometer"], ["responder", "comentar", "perguntar", "avisar"]);
           mudarRel("G", o, "afeto", 1, c + 1, "conversa");
           mudarRel(o, "G", "confianca", 1, c + 1, "conversa");
         },
         treino: () => {
-          let n = 0;
-          while (palavras2 < meta && n++ < 64) {
-            acao("G", [escolher2(ACOES.treinoG, "tg"), escolher2(ACOES.treinoG, "tg")], n > 1 && rnd() < 0.3 ? escolher2(["Então,", "Mais uma vez,", "Sem parar,"], "cn") : "");
-            acao("M", [escolher2(ACOES.treinoM, "tm")]);
-            if (rnd() < 0.5) falar("M", escolher2(["ordenar", "avisar", "confortar"], "tM"), "G");
+          encher(() => {
+            if (!acaoLista("G", ACOES.treinoG, "tg")) acao("G", { classes: ["peq", "fixo"] });
+            if (rnd() < 0.6) acaoLista("M", ACOES.treinoM, "tm") || acao("M");
+            if (rnd() < 0.5) falar("M", escolher2(["ordenar", "avisar", "perguntar"], "tM"), "G");
+            if (rnd() < 0.3) falar("G", "brincar", "M");
             if (rnd() < 0.3) pensar("poder");
-          }
+            if (rnd() < 0.3) sentir();
+          });
           P.G.energia = Math.max(20, P.G.energia - 15);
           mudarRel("M", "G", "respeito", 1, c + 1, "treino");
         },
         percepcao: () => {
-          let n = 0;
-          while (palavras2 < meta && n++ < 48) {
-            const t = U.tecnicas.G.find((x) => x.tipo === "percepcao");
-            frase(`Com ${t.nome}, ${t.efeito}.`, { tipo: "acao", quem: "G" });
-            acao("G", [escolher2(ACOES.investiga, "iv")]);
+          const t = U.tecnicas.G.find((x) => x.tipo === "percepcao");
+          frase(`Com ${t.nome}, ${t.efeito}.`, { tipo: "acao", quem: "G" }, true);
+          encher(() => {
+            acao("G", { classes: ["fixo", "nat", "ser"] });
             pensar(escolher2(["poder", "meta"], "tp"));
-            sentir(local);
-          }
+            sentir();
+          });
           P.G.saber.add("os Seis Olhos");
           registro.push({ capitulo: c + 1, entidade: "Gojo", componente: "conhecimento", antes: null, depois: "os Seis Olhos", causa: "despertar do poder" });
         },
         investigacao: () => {
-          let n = 0;
-          while (palavras2 < meta && n++ < 48) {
-            acao("G", [escolher2(ACOES.investiga, "iv"), escolher2(ACOES.investiga, "iv")], n > 1 ? escolher2(["Logo depois,", "Então", "Mais adiante,"], "ci") : "");
-            sentir(local);
+          encher(() => {
+            if (!acaoLista("G", ACOES.investiga, "iv")) acao("G", { classes: ["fixo", "peq"] });
+            sentir();
             if (rnd() < 0.4) pensar("meta");
-          }
+          });
         },
         viagem: () => {
-          let n = 0;
-          while (palavras2 < meta && n++ < 40) {
-            acao("G", [escolher2(ACOES.viagem, "vg"), escolher2(ACOES.viagem, "vg")]);
-            sentir(local);
+          encher(() => {
+            if (!acaoLista("G", ACOES.viagem, "vg")) acao("G");
+            sentir();
+            if (rnd() < 0.4) figurante();
             if (rnd() < 0.5) pensar(escolher2(["determinacao", "meta"], "tv"));
-          }
+          });
         },
         pausa: () => {
           const o = outroDe("pausa");
-          let n = 0;
-          while (palavras2 < meta && n++ < 40) {
-            acao("G", [escolher2(ACOES.pausa, "pz"), escolher2(ACOES.pausa, "pz")]);
+          encher(() => {
+            if (!acaoLista("G", ACOES.pausa, "pz")) acao("G");
             falar("G", "brincar", o);
-            falar(o, escolher2(Object.keys(FALAS[P[o].voz] || FALAS.seco), "po"), "G");
-          }
+            falar(o, escolher2(["responder", "comentar"], "po"), "G");
+            if (rnd() < 0.4) sentir();
+          });
           mudarRel(o, "G", "afeto", 1, c + 1, "momento leve");
         },
         politica: () => {
-          let n = 0;
-          while (palavras2 < meta && n++ < 48) {
-            falar("X", escolher2(["ordenar", "avisar", "perguntar"], "px"), "G");
-            falar("G", escolher2(["recusar", "provocar", "perguntar"], "pg"), "X");
-            if (rnd() < 0.4) pensar(escolher2(["identidade", "medo"], "tpol"));
-          }
+          conversa("X", "G", ["ordenar", "avisar", "perguntar"], ["recusar", "provocar", "perguntar"]);
           mudarRel("X", "G", "medo", 1, c + 1, "conselho");
           mudarRel("G", "X", "confianca", -1, c + 1, "conselho");
         },
         segredo: () => {
-          let n = 0;
-          while (palavras2 < meta && n++ < 40) {
+          encher(() => {
             falar("X", "perguntar", "G");
             pensar("identidade");
             falar("G", escolher2(["brincar", "recusar"], "sg"), "X");
-          }
+            if (rnd() < 0.4) acao("G");
+          });
           registro.push({ capitulo: c + 1, entidade: "Kiyoshi", componente: "conhecimento", antes: null, depois: "desconfia que o herdeiro mudou", causa: "segredo em risco" });
           P.X.saber.add("desconfia");
         },
         alianca: () => {
           const o = pc.com || "B2";
           CENA.conversa(o);
-          acao(o, ["estendeu a mão", "esperou"]);
-          acao("G", ["apertou a mão dele sem pensar duas vezes"]);
+          frase(`${P[o].nome} estendeu a mão, e ${P.G.nome} apertou sem pensar duas vezes.`, { tipo: "acao", quem: o, central: true }, true);
           mudarRel("G", o, "confianca", 3, c + 1, "aliança");
           mudarRel(o, "G", "confianca", 3, c + 1, "aliança");
         },
         ameaca: () => {
-          const a = pc.contra || "A2";
-          let n = 0;
-          while (palavras2 < meta && n++ < 32) {
-            falar(a === "inimigo" ? "A2" : a, "ameacar", "G");
+          const a = pc.contra && pc.contra !== "inimigo" ? pc.contra : "A2";
+          encher(() => {
+            falar(a, "ameacar", "G");
             pensar("medo");
-            sentir(local);
-          }
-          mudarRel("G", a === "inimigo" ? "A2" : a, "medo", 1, c + 1, "ameaça");
+            sentir();
+            if (rnd() < 0.4) acao("G");
+          }, 40);
+          mudarRel("G", a, "medo", 1, c + 1, "ameaça");
         },
         proposta: () => {
-          const a = "A";
-          let n = 0;
-          while (palavras2 < meta && n++ < 40) {
-            falar(a, escolher2(["perguntar", "prometer", "revelar"], "pr"), "G");
-            falar("G", escolher2(["perguntar", "recusar", "provocar"], "prg"), a);
-            pensar(escolher2(["meta", "determinacao"], "tpr"));
-          }
-          mudarRel("G", a, "rivalidade", 2, c + 1, "proposta recusada");
+          conversa("A", "G", ["perguntar", "prometer", "revelar"], ["perguntar", "recusar", "provocar"]);
+          mudarRel("G", "A", "rivalidade", 2, c + 1, "proposta recusada");
         },
         decisao: () => {
-          let n = 0;
-          while (palavras2 < meta && n++ < 24) pensar("determinacao");
-          frase(`${ref("G")} decidiu, ali mesmo, que construiria algo seu — um lugar onde ninguém seria peça de ninguém.`, { tipo: "acao", quem: "G", central: true });
+          encher(() => {
+            pensar("determinacao");
+            if (rnd() < 0.5) acao("G");
+            if (rnd() < 0.3) sentir();
+          }, 40);
+          frase(`${ref("G")} decidiu, ali mesmo, que construiria algo seu — um lugar onde ninguém seria peça de ninguém.`, { tipo: "acao", quem: "G", central: true }, true);
           registro.push({ capitulo: c + 1, entidade: "Gojo", componente: "meta", antes: "sobreviver", depois: "fundar algo seu (semente do Império)", causa: "decisão" });
         },
         portal: () => {
-          frase(`Naquela noite, os Seis Olhos viram algo que não pertencia àquele mundo: uma fenda fina no ar, como um risco de giz num quadro negro.`, { tipo: "acao", quem: "G", central: true });
-          let n = 0;
-          while (palavras2 < meta && n++ < 24) {
+          frase(`Naquela noite, os Seis Olhos viram algo que não pertencia àquele mundo: uma fenda fina no ar, como um risco de giz num quadro negro.`, { tipo: "acao", quem: "G", central: true }, true);
+          encher(() => {
             pensar(escolher2(["meta", "determinacao"], "tpt"));
-            sentir(local);
-          }
+            sentir();
+            if (rnd() < 0.4) acao("G");
+          }, 40);
           P.G.saber.add("existe algo além deste mundo");
           registro.push({ capitulo: c + 1, entidade: "Gojo", componente: "conhecimento", antes: null, depois: "existe algo além deste mundo", causa: "a fenda" });
         },
@@ -9337,12 +10159,12 @@ N11.extincao 0.5: sumir desaparecer
             CENA.conversa("B");
             return;
           }
-          let n = 0;
-          while (palavras2 < meta && n++ < 40) {
-            acao("B", [escolher2(["passou as mãos sobre o ferimento", "limpou o corte com cuidado", "concentrou a energia nos dedos", "enfaixou o braço dele"], "cb")]);
-            falar("B", escolher2(["confortar", "perguntar"], "cB"), "G");
+          encher(() => {
+            acaoLista("B", ["passou as mãos sobre o ferimento", "limpou o corte", "concentrou a energia nos dedos", "enfaixou o braço dele", "conferiu os pontos", "pediu que ele ficasse quieto", "trocou o curativo", "apertou a atadura"], "cb") || acao("B");
+            falar("B", escolher2(["confortar", "perguntar", "avisar"], "cB"), "G");
             falar("G", escolher2(["agradecer", "brincar"], "cG"), "B");
-          }
+            if (rnd() < 0.3) sentir();
+          });
           if (P.G.ferido) {
             P.G.ferido = false;
             registro.push({ capitulo: c + 1, entidade: "Gojo", componente: "vida", antes: "ferido", depois: "vivo", causa: "cura de Shoko" });
@@ -9352,103 +10174,139 @@ N11.extincao 0.5: sumir desaparecer
         luta: () => {
           const aId = pc.contra === "inimigo" || !pc.contra ? null : pc.contra;
           const nomeA = aId ? P[aId].nome : escolher2(U.inimigoGenerico, "ini");
-          const tecA = aId ? U.tecnicas[aId] || U.tecnicas.inimigo : U.tecnicas.inimigo;
           const tecG = U.tecnicas.G.filter((t) => t.tipo !== "percepcao");
           let rodada = 0;
           let hpA = aId === "A2" ? 5 : 3;
-          if (!aId) frase(`${cap3(nomeA)} surgiu da escuridão, maior do que qualquer coisa que ${ref("G")} já tinha visto naquele mundo.`, { tipo: "acao", central: true });
+          const quemA = () => aId ? P[aId].nome : rnd() < 0.5 ? cap3(nomeA) : escolher2(["A coisa", "O inimigo", "A criatura"], "qa");
+          if (!aId) frase(`${cap3(nomeA)} surgiu da escuridão, maior do que qualquer coisa que ${ref("G")} já tinha visto naquele mundo.`, { tipo: "acao", central: true }, true);
           else falar(aId, "ameacar", "G");
           let avisouCansaco = false;
-          const CORPO = ["acertou um chute baixo", "girou e golpeou com o cotovelo", "avançou de surpresa e acertou o queixo", "atirou uma pedra com toda a força", "usou o impulso da queda para golpear", "fingiu recuar e voltou com um soco", "pisou forte e acertou o joelho do inimigo"];
-          while ((palavras2 < meta || hpA > 0) && rodada++ < 14) {
-            if (rodada > 1 && rnd() < 0.4) {
-              const tg0 = escolher2(tecG.slice(1), "tgc");
-              if (P.G.energia >= tg0.custo + 10) {
-                frase(`${escolher2(["Dessa vez,", "Sem esperar,", "Antes que o inimigo se recuperasse,", "Aproveitando a brecha,"], "ini" + c)} ${ref("G") || "ele"} usou ${tg0.nome}: ${tg0.efeito}.`, { tipo: "acao", quem: "G" });
-                P.G.energia -= tg0.custo;
-                hpA -= 1;
-              } else acao("G", [escolher2(CORPO, "corpo")], escolher2(["Sem energia sobrando,", "No braço mesmo,", "Do jeito que dava,"], "corpo0"));
-            }
-            const ta = escolher2(tecA, "ta" + nomeA);
-            frase(aId ? `${P[aId].nome} atacou com ${ta.nome}: ${ta.efeito}.` : `${cap3(nomeA)} atacou com ${ta.nome}: ${ta.efeito}.`, { tipo: "acao", quem: aId || "inimigo" });
+          while ((palavras3 < meta || hpA > 0) && rodada++ < 18) {
+            tentar2(() => frase(`${quemA()} ${escolher2(["avançou", "saltou", "girou no ar", "investiu", "se jogou para a frente", "veio rasteiro"], "ia")} ${escolher2(["pela esquerda", "de cima", "sem aviso", "rente ao chão", "em linha reta", "por trás de uma coluna", "num ângulo estranho"], "ib")} e ${escolher2(["mirou", "tentou acertar", "foi direto para", "buscou"], "ic")} ${escolher2(["o rosto", "o ombro", "as costas", "o peito", "as pernas", "a garganta", "o braço esquerdo"], "id")} ${escolher2(["dele", "do garoto"], "ie")}.`, { tipo: "acao", quem: aId || "inimigo" }), 4);
             ctx.ultimo = aId;
             ctx.penultimoOutros = [aId];
             const inf = tecG[0];
             if (P.G.energia > 30 && !(aId === "A2" && rnd() < 0.45)) {
-              frase(`${ref("G")} manteve ${inf.nome}, e ${inf.efeito}.`, { tipo: "acao", quem: "G" });
+              tentar2(() => frase(`${escolher2(["O golpe", "O ataque", "A investida", "O impacto", "A garra", "O punho"], "ga")} ${escolher2(["parou a um palmo", "perdeu a força no ar", "desacelerou até quase parar", "ficou preso no vazio", "morreu no meio do caminho"], "gb")} ${escolher2(["diante dele", "antes de tocá-lo", "sem chegar perto", "como se batesse em vidro", "contra o Infinito"], "gc")}.`, { tipo: "acao", quem: "G" }), 4);
               P.G.energia -= inf.custo;
             } else {
-              acao("G", [escolher2(ACOES.defesa, "df")]);
+              acao("G");
               if (rnd() < 0.5 && !protegidos.has("G")) {
                 P.G.ferido = true;
-                frase(`Um corte abriu no ombro de ${P.G.nome}.`, { tipo: "acao", quem: "G" });
+                frase(`Um corte abriu no ombro de ${P.G.nome}.`, { tipo: "acao", quem: "G" }, true);
                 registro.push({ capitulo: c + 1, entidade: "Gojo", componente: "vida", antes: "vivo", depois: "ferido", causa: `luta contra ${nomeA}` });
               }
             }
             const tg = escolher2(tecG.slice(1), "tgc");
             if (P.G.energia >= tg.custo) {
-              frase(`${cap3(ref("G") || "ele")} respondeu com ${tg.nome}: ${tg.efeito}.`, { tipo: "acao", quem: "G" });
+              const alvos = G.nomesDe(local.amb, ["fixo", "nat", "peq"]);
+              tentar2(() => {
+                const n = escolher2(alvos, "alvo");
+                const f = n.g === "f";
+                const efeito = tg.nome.includes("Azul") ? escolher2([`arrancou ${G.sn(n, { adj: 0 })} do chão`, `puxou ${G.sn(n, { adj: 0 })} para um ponto no ar`, `dobrou o espaço e arrastou ${G.sn(n, { adj: 0 })}`, `fez ${G.sn(n, { adj: 0 })} girar em direção ao inimigo`], "efA") : escolher2([`jogou ${G.sn(n, { adj: 0 })} longe`, `partiu ${G.sn(n, { adj: 0 })} ao meio`, `abriu um buraco ${contrair4("em " + G.sn(n, { adj: 0 }))}`, `empurrou tudo, até ${G.sn(n, { adj: 0 })}, para trás`], "efV");
+                return frase(`${cap3(ref("G") || "ele")} ${escolher2(["usou", "soltou", "lançou", "respondeu com", "devolveu com"], "tv")} ${tg.nome}, e a força ${efeito}.`, { tipo: "acao", quem: "G" });
+              }, 5);
               P.G.energia -= tg.custo;
               hpA -= aId === "A2" && rnd() < 0.5 ? 0 : 1;
             } else if (!avisouCansaco) {
               avisouCansaco = true;
-              frase(`A energia de ${P.G.nome} estava quase no fim; ${escolher2(["o Infinito tremeu como vidro trincado", "a vista escureceu nas bordas", "os dedos já não obedeciam"], "fad")}.`, { tipo: "acao", quem: "G" });
+              frase(`A energia de ${P.G.nome} estava quase no fim; ${escolher2(["o Infinito tremeu como vidro trincado", "a vista escureceu nas bordas", "os dedos já não obedeciam"], "fad")}.`, { tipo: "acao", quem: "G" }, true);
             } else {
-              acao("G", [escolher2(CORPO, "corpo")]);
+              acao("G");
               hpA -= rnd() < 0.5 ? 1 : 0;
             }
-            if (rnd() < 0.45) frase(escolher2(TERRENO[local.tracos.includes("coberto") ? "coberto" : local.tracos.includes("natural") ? "natural" : "aberto"], "ter" + local.nome), { tipo: "descricao" });
-            if (rnd() < 0.35) falar("G", escolher2(["provocar", "ameacar"], "lg"), aId);
+            if (rnd() < 0.5) sentir();
+            if (rnd() < 0.35) falar("G", escolher2(["provocar", "avisar"], "lg"), aId);
             if (rnd() < 0.25) pensar(escolher2(["poder", "medo"], "tl"));
-            if (palavras2 > meta * 1.6) break;
+            if (palavras3 > meta * 1.6) break;
           }
           if (aId === "A2" && P.G.ferido) {
-            frase(`${P.A2.nome} recuou para as sombras antes do golpe final. Não era derrota; era paciência.`, { tipo: "acao", central: true });
+            frase(`${P.A2.nome} recuou para as sombras antes do golpe final. Não era derrota; era paciência.`, { tipo: "acao", central: true }, true);
             mudarRel("G", "A2", "rivalidade", 3, c + 1, "luta");
           } else if (aId) {
-            frase(`${P[aId].nome} caiu de joelhos, sem ar, e desapareceu antes que ${P.G.nome} pudesse alcançá-lo.`, { tipo: "acao", central: true });
+            frase(`${P[aId].nome} caiu de joelhos, sem ar, e desapareceu antes que ${P.G.nome} pudesse alcançá-lo.`, { tipo: "acao", central: true }, true);
             mudarRel("G", aId, "rivalidade", 2, c + 1, "luta");
           } else {
-            frase(`${cap3(nomeA)} se desfez em fumaça escura, e o silêncio voltou de uma vez.`, { tipo: "acao", central: true });
+            frase(`${cap3(nomeA)} se desfez em fumaça escura, e o silêncio voltou de uma vez.`, { tipo: "acao", central: true }, true);
             registro.push({ capitulo: c + 1, entidade: cap3(nomeA), componente: "vida", antes: "viva", depois: "destruída", causa: "luta" });
           }
         }
       };
-      let meta = 0;
       const cenas2 = [...pc.cenas];
       for (let k = 0; k < cenas2.length; k++) {
         let tipo = cenas2[k];
         if (P.G.ferido && k > 0 && cenas2[k - 1] === "luta" && tipo !== "cura") tipo = "cura";
         const lugar = lugarPara(tipo);
-        meta = palavras2 + alvoCena;
+        meta = palavras3 + alvoCena;
         frases.push({ texto: "◇◇◇", tipo: "quebra", cena: tipo });
         ctx.tema = TEMA_CENA[tipo] || "amizade";
         ctx.cena = tipo;
+        if (k > 0 && rnd() < 0.45) tentar2(() => {
+          const v1 = G.vp(lugar.amb, "imp"), v2 = G.vp(lugar.amb, "imp");
+          return v1 && v2 && v1.nome !== v2.nome && frase(`${escolher2(ITER_QUANDO, "iterq")}, ${ref("G")} ${v1.texto} ${escolher2(ITER_FREQ, "iterf")}, e ${v2.texto} ${escolher2(ITER_FREQ, "iterf")}.`, { tipo: "sumario", quem: "G" });
+        }, 4);
         abrirCena(k, lugar, tipo);
-        (CENA[tipo] || CENA.interior)(outroDe(tipo));
-        let extra = 0;
-        while (palavras2 < meta && extra++ < 8) {
-          if (rnd() < 0.5) sentir(local);
-          else pensar(escolher2(["meta", "identidade", "determinacao", "poder"], "ex"));
+        const nuc = NUCLEOS[tipo];
+        const metaCena = meta;
+        if (nuc) {
+          meta = palavras3 + alvoCena * (0.55 + rnd() * 0.25);
+          ctx.outro = outroDe(tipo);
+          (CENA[tipo] || CENA.interior)(ctx.outro);
         }
+        if (nuc) {
+          const [texto2, comp2, valor] = escolher2(nuc, "nuc" + tipo)(P.G.nome, ctx.outro ? P[ctx.outro]?.nome : null, ctx.topico ? `${ctx.topico[2] === "f" ? "a" : "o"} ${ctx.topico[1]}` : null, escolher2);
+          if (rnd() < 0.5) frase(escolher2(AVALIACAO, "aval"), { tipo: "avaliacao" }, true);
+          if (frase(texto2, { tipo: "nucleo", quem: "G", central: true }, true)) registro.push({ capitulo: c + 1, entidade: "Gojo", componente: comp2, antes: null, depois: valor, causa: `${tipo} (núcleo da cena)` });
+        }
+        meta = metaCena;
+        (CENA[tipo] || CENA.interior)(ctx.outro || (ctx.outro = outroDe(tipo)));
+        ctx.outro = null;
+        if (nuc && rnd() < 0.6) frase(escolher2(CODAS, "coda"), { tipo: "coda" }, true);
+        const comp = ["interior", "decisao", "portal"].includes(tipo) ? null : ctx.outro || outroDe(tipo);
+        encher(() => {
+          const r0 = rnd();
+          if (comp && r0 < 0.3) {
+            falar("G", escolher2(["perguntar", "brincar", "provocar"], "xG"), comp);
+            falar(comp, escolher2(["responder", "comentar"], "xo"), "G");
+          } else if (r0 < 0.5) sentir();
+          else if (r0 < 0.65) acao("G");
+          else if (r0 < 0.8) figurante();
+          else pensar(escolher2(["meta", "identidade", "determinacao", "poder"], "ex"));
+        }, 40);
       }
-      if (palavras2 < alvoPalavras) {
+      if (palavras3 < alvoPalavras) {
         frases.push({ texto: "◇◇◇", tipo: "quebra", cena: "fecho" });
         ctx.ultimo = null;
         ctx.tema = "futuro";
-        frase(`${escolher2(["Naquela noite,", "Mais tarde,", "Quando a casa enfim dormiu,", "Já deitado,"], "fecho" + c)} ${ref("G")} ficou um tempo olhando o escuro.`, { tipo: "transicao", cena: "fecho" });
-        let n = 0;
-        while (palavras2 < alvoPalavras && n++ < 120) {
+        frase(`${escolher2(["Naquela noite", "Mais tarde", "Quando a casa enfim dormiu", "Já deitado", "Perto da meia-noite"], "fecho" + c)}, ${ref("G")} ficou um tempo olhando o escuro.`, { tipo: "transicao", cena: "fecho" }, true);
+        meta = alvoPalavras;
+        encher(() => {
           const r0 = rnd();
-          if (r0 < 0.6) pensar(escolher2(["meta", "identidade", "determinacao", "poder", "medo"], "fx"));
-          else if (r0 < 0.8) sentir(local);
-          else acao("G", [escolher2(ACOES.pausa, "pz")]);
+          if (r0 < 0.5) pensar(escolher2(["meta", "identidade", "determinacao", "poder", "medo"], "fx"));
+          else if (r0 < 0.75) sentir();
+          else acao("G");
+        }, 160);
+        let n = 0;
+        const medio = { aceita: (t) => checar(t, "medio"), amb: local.amb, props: ctx.props };
+        while (palavras3 < alvoPalavras && n++ < 900) {
+          const s = ref("G");
+          const r0 = rnd();
+          frase(r0 < 0.4 ? G.pensar(s, escolher2(["futuro", "poder", "cla", "perigo", "amizade"], "fz"), medio) : r0 < 0.7 ? G.descrever(local.amb, medio) : G.agir(r0 < 0.85 ? s : escolher2(FIGURANTES[local.amb[0]] || ["alguém"], "fig"), local.amb, medio), { tipo: "interior", quem: "G" }, n < 600 ? "medio" : true);
         }
+      }
+      let g0 = 0;
+      while (palavras3 < alvoPalavras && g0++ < 3e3) {
+        const s0 = ref("G");
+        const r0 = rnd();
+        const base3 = { aceita: () => true, amb: local.amb, props: ctx.props };
+        frase(r0 < 0.35 ? G.pensar(s0, escolher2(["futuro", "poder", "cla", "perigo", "amizade"], "fz2"), base3) : r0 < 0.7 ? G.descrever(local.amb, base3) : G.agir(s0, local.amb, base3), { tipo: "interior", quem: "G" }, true);
       }
       if (frases[0]?.tipo === "quebra") frases.shift();
       const titulo = `Capítulo ${c + 1} — ${pc.titulo}`;
       const texto = [titulo, "", ...paragrafos2(frases)].join("\n");
-      capitulos.push({ numero: c + 1, titulo, plano: pc.cenas, central: pc.central, frases, palavras: palavras2, texto });
+      for (const k of vistos4) vistosObra.add(k);
+      capitulos.push({ numero: c + 1, titulo, plano: pc.cenas, central: pc.central, propp: [...new Set(pc.cenas.map((t) => PROPP[t]).filter(Boolean))], frases, palavras: palavras3, texto });
+      yield capitulos[capitulos.length - 1];
     }
     const estado = Object.values(P).map((p) => ({ nome: p.nome, energia: p.energia, ferido: p.ferido, vivo: p.vivo, saber: [...p.saber], relacoes: p.rel }));
     const aliases = U.elenco.map((p) => [p.nome, ...p.apelidos || []].join("|"));
@@ -9493,6 +10351,237 @@ N11.extincao 0.5: sumir desaparecer
     const tipos = {};
     for (const f of cap0.frases) if (f.tipo !== "quebra") tipos[f.tipo] = (tipos[f.tipo] || 0) + 1;
     return { palavras: cap0.palavras, frases: fr.length, distintas: new Set(fr).size, mediaPalavrasPorFrase: Math.round(media * 10) / 10, variacaoTamanho: Math.round(desvio * 10) / 10, repeticao4gramas: Math.round(rep4 * 1e3) / 10, tipos };
+  }
+
+  // engine/src/qualidade.js
+  var PALAVRA = /[\p{L}]+(?:-[\p{L}]+)*/gu;
+  var VAZIAS = new Set("a o as os um uma uns umas de da do das dos em na no nas nos por pela pelo pelas pelos para pra com sem sob sobre entre até e ou mas que se como quando onde porque pois já não nem mais menos muito pouco tão também só ainda então lá ali aqui aí ele ela eles elas eu tu você vocês nós me te lhe lhes nos vos seu sua seus suas meu minha meus minhas teu tua dele dela deles delas isso isto aquilo esse essa este esta aquele aquela era foi ser estar estava está tinha ter há havia é são ao aos à às num numa".split(" "));
+  function palavras2(texto) {
+    return String(texto).toLowerCase().match(PALAVRA) || [];
+  }
+  function frasesDe(texto) {
+    return String(texto).replace(/\r/g, "").split(/(?<=[.!?…])\s+(?![—–]\s*\p{Ll})|\n+/u).map((f) => f.replace(/^[\s—–-]+/, "").trim()).filter((f) => /\p{L}/u.test(f));
+  }
+  function repeticao(ws, n = 4) {
+    const m = /* @__PURE__ */ new Map();
+    for (let i = 0; i + n <= ws.length; i++) {
+      const k = ws.slice(i, i + n).join(" ");
+      m.set(k, (m.get(k) || 0) + 1);
+    }
+    let rep = 0, tot = 0;
+    for (const v of m.values()) {
+      tot += v;
+      if (v > 1) rep += v - 1;
+    }
+    return tot ? 100 * rep / tot : 0;
+  }
+  function mattr(ws, janela = 500) {
+    if (ws.length <= janela) return new Set(ws).size / Math.max(1, ws.length);
+    let soma = 0, n = 0;
+    const conta2 = /* @__PURE__ */ new Map();
+    for (let i = 0; i < ws.length; i++) {
+      conta2.set(ws[i], (conta2.get(ws[i]) || 0) + 1);
+      if (i >= janela) {
+        const s = ws[i - janela];
+        const v = conta2.get(s) - 1;
+        if (v) conta2.set(s, v);
+        else conta2.delete(s);
+      }
+      if (i >= janela - 1) {
+        soma += conta2.size / janela;
+        n++;
+      }
+    }
+    return soma / n;
+  }
+  function medirTexto(texto) {
+    const ws = palavras2(texto);
+    const fs = frasesDe(texto);
+    const tam = fs.map((f) => (f.match(PALAVRA) || []).length).filter((x) => x > 0);
+    const media = tam.reduce((a, b) => a + b, 0) / Math.max(1, tam.length);
+    const dp = Math.sqrt(tam.reduce((a, b) => a + (b - media) ** 2, 0) / Math.max(1, tam.length));
+    const inicio = /* @__PURE__ */ new Map();
+    for (const f of fs) {
+      const k = (f.toLowerCase().match(PALAVRA) || []).slice(0, 2).join(" ");
+      if (k) inicio.set(k, (inicio.get(k) || 0) + 1);
+    }
+    const inicioMax = Math.max(0, ...inicio.values());
+    const inicioRep = fs.length ? 100 * [...inicio.values()].reduce((a, v) => a + (v > 1 ? v - 1 : 0), 0) / fs.length : 0;
+    let eco = 0, conteudo = 0;
+    const conjuntos = fs.map((f) => new Set((f.toLowerCase().match(PALAVRA) || []).filter((w) => w.length > 3 && !VAZIAS.has(w))));
+    for (let i = 0; i < conjuntos.length; i++) {
+      for (const w of conjuntos[i]) {
+        conteudo++;
+        if (conjuntos[i + 1]?.has(w) || conjuntos[i + 2]?.has(w)) eco++;
+      }
+    }
+    let nomes = 0;
+    for (const f of fs) {
+      const t = f.match(PALAVRA) || [];
+      for (let i = 1; i < t.length; i++) if (/^\p{Lu}/u.test(t[i])) nomes++;
+    }
+    const linhas = String(texto).split("\n").filter((l) => l.trim());
+    const fala = linhas.filter((l) => /^\s*(—|–|--|-)/.test(l)).length;
+    const freq = /* @__PURE__ */ new Map();
+    for (const w of ws) if (w.length > 3 && !VAZIAS.has(w)) freq.set(w, (freq.get(w) || 0) + 1);
+    const totC = [...freq.values()].reduce((a, b) => a + b, 0);
+    const topo = [...freq.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10);
+    const topo10 = totC ? 100 * topo.reduce((a, [, v]) => a + v, 0) / totC : 0;
+    return {
+      palavras: ws.length,
+      frases: fs.length,
+      rep4: +repeticao(ws, 4).toFixed(2),
+      rep3: +repeticao(ws, 3).toFixed(2),
+      mattr: +mattr(ws).toFixed(4),
+      tamMedio: +media.toFixed(2),
+      tamVariacao: +(dp / Math.max(1, media)).toFixed(3),
+      inicioRep: +inicioRep.toFixed(2),
+      inicioMax,
+      eco: +(conteudo ? 100 * eco / conteudo : 0).toFixed(2),
+      nomes: +(100 * nomes / Math.max(1, ws.length)).toFixed(2),
+      fala: +(100 * fala / Math.max(1, linhas.length)).toFixed(1),
+      topo10: +topo10.toFixed(2),
+      palavrasTopo: topo.map(([w, v]) => `${w} ${v}`)
+    };
+  }
+  var FAIXA_HUMANA = { "rep4": [0.16, 0.91], "rep3": [1.19, 2.98], "mattr": [0.5589, 0.5914], "tamMedio": [13.63, 19.83], "tamVariacao": [0.734, 0.933], "inicioRep": [8.05, 19.19], "inicioMax": [4, 14], "eco": [3.31, 5.22], "nomes": [1.97, 3.91], "topo10": [5.17, 10.06], "fala": [15.8, 44.2] };
+  var MEDIDAS = {
+    rep4: { peso: 3, nome: "trechos de 4 palavras repetidos", menorMelhor: true },
+    rep3: { peso: 1, nome: "trechos de 3 palavras repetidos", menorMelhor: true },
+    mattr: { peso: 2, nome: "variedade de vocabulário" },
+    tamMedio: { peso: 1, nome: "tamanho médio das frases" },
+    tamVariacao: { peso: 1, nome: "variação no tamanho das frases" },
+    inicioRep: { peso: 1, nome: "frases começando igual", menorMelhor: true },
+    eco: { peso: 1, nome: "palavras ecoando em frases vizinhas", menorMelhor: true },
+    nomes: { peso: 1, nome: "nomes próprios repetidos" },
+    topo10: { peso: 1, nome: "peso das 10 palavras mais usadas", menorMelhor: true }
+  };
+  function errosDeForma(texto) {
+    const t = String(texto);
+    const achar = (re, nome) => {
+      const m = t.match(re) || [];
+      return m.length ? [{ nome, n: m.length, exemplo: m[0] }] : [];
+    };
+    return [
+      ...achar(/\b(em|de|por) (o|a|os|as) (?=\p{L})/giu, "contração faltando (em o → no, de a → da)"),
+      ...achar(/\b(\p{L}{3,}) \1\b/giu, "palavra repetida colada"),
+      ...(() => {
+        const min = new Set(t.match(/(?<![\p{L}])\p{Ll}[\p{L}]*/gu) || []);
+        const m = [...t.matchAll(/, (\p{Lu}\p{Ll}+)/gu)].filter((x) => min.has(x[1].toLowerCase()));
+        return m.length ? [{ nome: "maiúscula depois de vírgula", n: m.length, exemplo: m[0][0] }] : [];
+      })(),
+      ...achar(/\s[,.;:!?]/g, "espaço antes de pontuação"),
+      ...achar(/[,;] *[.!?]/g, "pontuação dupla"),
+      ...achar(/\.\s*—\s*\p{Ll}+ \p{Lu}/gu, "ponto antes do verbo de fala"),
+      ...achar(/ {2,}/g, "espaço duplo"),
+      ...achar(/\b(devagar|com cuidado|em silêncio)\b[^.]{0,40}\b\1\b/gu, "mesmo advérbio duas vezes na frase")
+    ];
+  }
+  function nota1(v, [lo, hi], menorMelhor) {
+    if (v >= lo && v <= hi) return 1;
+    const larg = Math.max(hi - lo, Math.abs(hi) * 0.15, 1e-6);
+    if (menorMelhor && v < lo) return 1;
+    const dist = v < lo ? lo - v : v - hi;
+    return Math.max(0, 1 - dist / (2 * larg));
+  }
+  function avaliarQualidade(texto, extras = {}) {
+    const m = medirTexto(texto);
+    const itens = [];
+    let soma = 0, pesos = 0;
+    for (const [k, cfg] of Object.entries(MEDIDAS)) {
+      const faixa = FAIXA_HUMANA[k];
+      const n = nota1(m[k], faixa, cfg.menorMelhor);
+      itens.push({ medida: k, nome: cfg.nome, valor: m[k], faixa, nota: +(n * 100).toFixed(0) });
+      soma += n * cfg.peso;
+      pesos += cfg.peso;
+    }
+    const base2 = 100 * soma / pesos;
+    const erros = errosDeForma(texto);
+    const nErros = erros.reduce((a, e) => a + e.n, 0);
+    const avisos = extras.avisosContinuidade || 0;
+    const porMil = 1e3 * (nErros + 3 * avisos) / Math.max(1, m.palavras);
+    const desconto = Math.min(40, porMil * 10);
+    return { nota: +Math.max(0, base2 - desconto).toFixed(1), base: +base2.toFixed(1), desconto: +desconto.toFixed(1), medidas: m, itens, erros, avisos };
+  }
+
+  // engine/src/analiseobra.js
+  var TENSAO = { luta: 5, ameaca: 4, proposta: 3, segredo: 3, politica: 3, investigacao: 3, portal: 4, decisao: 3, treino: 2, percepcao: 2, viagem: 2, conversa: 1, cura: 1, pausa: 0, interior: 1, alianca: 2 };
+  function analisarCapitulo(cap4) {
+    const q = avaliarQualidade(cap4.texto);
+    const fr = cap4.frases.filter((f) => f.tipo !== "quebra");
+    const conta2 = (t) => fr.filter((f) => f.tipo === t).length;
+    const cenas2 = cap4.frases.filter((f) => f.tipo === "quebra").length + 1;
+    const n = fr.length || 1;
+    const analepses = fr.filter((f) => /outra vida|Antes, a vida|Quando era adulto|costumava/.test(f.texto)).length;
+    const marcasTempo = fr.filter((f) => f.tipo === "transicao" || f.tipo === "sumario").length;
+    const nucleos = conta2("nucleo") + fr.filter((f) => f.central && f.tipo !== "nucleo").length;
+    return {
+      numero: cap4.numero,
+      titulo: cap4.titulo,
+      palavras: cap4.palavras,
+      nota: q.nota,
+      medidasFora: q.itens.filter((i) => i.nota < 100).map((i) => `${i.nome} ${i.valor} (faixa ${i.faixa.join("–")})`),
+      erros: q.erros,
+      barthes: { nucleos, catalises: n - nucleos, nucleosPorMil: +(1e3 * nucleos / Math.max(1, cap4.palavras)).toFixed(2) },
+      labov: { orientacao: conta2("transicao"), avaliacao: conta2("avaliacao"), nucleo: conta2("nucleo"), coda: conta2("coda") },
+      genette: { cena: +(100 * (conta2("acao") + conta2("fala") + conta2("nucleo")) / n).toFixed(1), pausa: +(100 * conta2("descricao") / n).toFixed(1), sumario: conta2("sumario"), interior: +(100 * conta2("interior") / n).toFixed(1), analepses },
+      zwaan: { cenas: cenas2, mudancasMarcadas: marcasTempo, cobertura: +Math.min(100, 100 * marcasTempo / Math.max(1, cenas2)).toFixed(0) },
+      fala: +(100 * conta2("fala") / n).toFixed(1),
+      propp: cap4.propp || [],
+      tensao: Math.max(0, ...(cap4.plano || []).map((t) => TENSAO[t] ?? 1))
+    };
+  }
+  function repeticaoEntreCapitulos(caps) {
+    const vistos = /* @__PURE__ */ new Set();
+    return caps.map((c) => {
+      const w = palavras2(c.texto);
+      let rep = 0, tot = 0;
+      const meus = /* @__PURE__ */ new Set();
+      for (let i = 0; i + 4 <= w.length; i++) {
+        const k = w[i] + " " + w[i + 1] + " " + w[i + 2] + " " + w[i + 3];
+        meus.add(k);
+      }
+      for (const k of meus) {
+        tot++;
+        if (vistos.has(k)) rep++;
+      }
+      for (const k of meus) vistos.add(k);
+      return +(100 * rep / Math.max(1, tot)).toFixed(1);
+    });
+  }
+  function analisarObra(obra) {
+    const caps = obra.capitulos.map(analisarCapitulo);
+    const entre = repeticaoEntreCapitulos(obra.capitulos);
+    caps.forEach((c, i) => {
+      c.repeticaoComAnteriores = entre[i];
+    });
+    const media = (f) => +(caps.reduce((a, c) => a + f(c), 0) / Math.max(1, caps.length)).toFixed(2);
+    const prop = {};
+    for (const c of caps) for (const f of c.propp) prop[f] = (prop[f] || 0) + 1;
+    const titulos = new Set(obra.capitulos.map((c) => c.titulo.replace(/^Capítulo \d+ — /, "")));
+    const tensao = caps.map((c) => c.tensao);
+    let monotonia = 0;
+    for (let i = 4; i < tensao.length; i++) if (new Set(tensao.slice(i - 4, i + 1)).size === 1) monotonia++;
+    return {
+      capitulos: caps,
+      resumo: {
+        capitulos: caps.length,
+        palavras: obra.palavras,
+        notaMedia: media((c) => c.nota),
+        notaMinima: Math.min(...caps.map((c) => c.nota)),
+        capitulosAbaixoDe80: caps.filter((c) => c.nota < 80).length,
+        nucleosPorCapitulo: media((c) => c.barthes.nucleos),
+        sumariosPorCapitulo: media((c) => c.genette.sumario),
+        analepsesPorCapitulo: media((c) => c.genette.analepses),
+        falaPercentual: media((c) => c.fala),
+        coberturaZwaan: media((c) => c.zwaan.cobertura),
+        repeticaoEntreCapitulos: { primeiro10: +(entre.slice(1, 10).reduce((a, b) => a + b, 0) / Math.max(1, Math.min(9, entre.length - 1))).toFixed(1), ultimos10: +(entre.slice(-10).reduce((a, b) => a + b, 0) / Math.min(10, entre.length)).toFixed(1) },
+        titulosDistintos: titulos.size,
+        funcoesPropp: prop,
+        tensao,
+        trechosMonotonos: monotonia
+      }
+    };
   }
 
   // engine/src/index.js
@@ -9896,14 +10985,14 @@ N11.extincao 0.5: sumir desaparecer
   }
   function marcarRepeticoes(frases) {
     const sinal2 = (t) => new Set(t.toLowerCase().match(/[a-zà-ÿ]{4,}/g) || []);
-    const conj = frases.map((f) => f.tipo === "narracao" ? sinal2(f.texto) : /* @__PURE__ */ new Set());
+    const conj2 = frases.map((f) => f.tipo === "narracao" ? sinal2(f.texto) : /* @__PURE__ */ new Set());
     for (let i = 0; i < frases.length; i++) {
-      if (conj[i].size < 4) continue;
+      if (conj2[i].size < 4) continue;
       for (let j = 0; j < i - 2; j++) {
-        if (conj[j].size < 4) continue;
+        if (conj2[j].size < 4) continue;
         let n = 0;
-        for (const w of conj[i]) if (conj[j].has(w)) n++;
-        const jac = n / (conj[i].size + conj[j].size - n);
+        for (const w of conj2[i]) if (conj2[j].has(w)) n++;
+        const jac = n / (conj2[i].size + conj2[j].size - n);
         if (jac >= 0.55) {
           const e = frases[i].funcoes.estruturar;
           e.score = Math.max(e.score, 0.5);
@@ -10938,11 +12027,22 @@ function escreverLongaHist(ficha) {
 /* ---------- obra longa (v1.6) ---------- */
 let ultimaObra = null;
 function escreverObraTela() {
-  $('obOut').innerHTML = '<p class="mut">Planejando e escrevendo os capítulos…</p>';
-  setTimeout(() => {
-    const t0 = performance.now();
-    const o = M.escreverObra({ universo: $('obUni').value, capitulos: Number($('obCap').value) || 10, palavras: Number($('obPal').value) || 5000, semente: $('obSem').value, protegidos: $('obProt').checked ? ['G'] : [] });
-    const ms = Math.round(performance.now() - t0);
+  const N = Math.max(1, Math.min(1000, Number($('obCap').value) || 10));
+  const op = { universo: $('obUni').value, capitulos: N, palavras: Number($('obPal').value) || 5000, semente: $('obSem').value, protegidos: $('obProt').checked ? ['G'] : [] };
+  $('obOut').innerHTML = '<p class="mut" id="obProg">Planejando a obra…</p>';
+  $('obGo').disabled = true;
+  // capítulo a capítulo: a página não trava, e dá para ver o progresso
+  const it = M.gerarObra(op); let feitos = 0; const t0 = performance.now();
+  const passo = () => {
+    const r = it.next();
+    if (!r.done) { feitos++; $('obProg').textContent = `Escrevendo… capítulo ${feitos} de ${N} (${Math.round((performance.now() - t0) / 1000)} s)`; setTimeout(passo, 0); return; }
+    $('obGo').disabled = false;
+    montarObra(r.value, Math.round(performance.now() - t0));
+  };
+  setTimeout(passo, 20);
+}
+function montarObra(o, ms) {
+  {
     ultimaObra = o;
     const opts = o.capitulos.map((c, i) => `<option value="${i}">${esc(c.titulo)} · ${c.palavras.toLocaleString('pt-BR')} palavras</option>`).join('');
     const reg = o.registro.map((m) => `<div class="mut" style="margin:2px 0">Cap. ${m.capitulo} · <b>${esc(m.entidade)}</b> · ${esc(m.componente)}: ${esc(valorTxt(m.antes))} → <b>${esc(valorTxt(m.depois))}</b> (${esc(m.causa)})</div>`).join('');
@@ -10950,13 +12050,17 @@ function escreverObraTela() {
       <div class="manip"><button class="bt" type="button" id="obAnt" aria-label="Capítulo anterior">‹</button><select id="obSel" aria-label="Capítulo" style="flex:1;min-width:0">${opts}</select><button class="bt" type="button" id="obProx" aria-label="Próximo capítulo">›</button></div>
       <div class="manip"><button class="bt" type="button" id="obReler">Reler e conferir este capítulo</button><button class="bt" type="button" id="obEditor">Levar ao editor</button><button class="bt" type="button" id="obMd">Baixar a obra (.md)</button></div>
       <p class="mut" id="obMed"></p>
+      <div id="obQual"></div>
+      <div class="manip"><button class="bt" type="button" id="obAnalise">Analisar a obra inteira (forma + narratologia)</button></div>
+      <div id="obAnaliseOut"></div>
       <details><summary>Memória da obra (o que mudou e por quê)</summary>${reg}</details>
       <div id="obTexto" style="font:16px/1.6 Literata,Georgia,serif;margin-top:8px;max-height:520px;overflow:auto"></div>`;
     const mostrar = () => {
       const c = o.capitulos[Number($('obSel').value)];
       $('obTexto').innerHTML = c.texto.split('\n').filter((l) => l !== '').map((l, i) => i === 0 ? `<h3 style="margin:0 0 8px">${esc(l)}</h3>` : l === '◇◇◇' ? '<p class="mut" style="text-align:center">◇◇◇</p>' : `<p style="margin:0 0 10px">${esc(l)}</p>`).join('');
       const m = M.medirCapitulo(c);
-      $('obMed').textContent = `${m.palavras.toLocaleString('pt-BR')} palavras · ${m.frases} frases (${m.distintas} diferentes) · repetição de sequências de 4 palavras: ${m.repeticao4gramas}% · cenas: ${c.plano.join(', ')}`;
+      $('obMed').textContent = `${m.palavras.toLocaleString('pt-BR')} palavras · ${m.frases} frases (${m.distintas} diferentes) · cenas: ${c.plano.join(', ')} · funções de Propp: ${(c.propp || []).join(', ')}`;
+      $('obQual').innerHTML = painelQualidade(M.avaliarQualidade(c.texto));
       $('obTexto').scrollTop = 0;
     };
     $('obSel').addEventListener('change', mostrar);
@@ -10969,6 +12073,24 @@ function escreverObraTela() {
       $('obMed').textContent += ` · releitura: ${av.length ? av.length + ' aviso(s) de continuidade: ' + av.slice(0, 3).map((a) => a.mensagem).join(' | ') : 'nenhum aviso de continuidade'} · elenco lido: ${r.elenco.filter((e) => e.tipo === 'personagem' && e.mencoes > 0).map((e) => e.nome).join(', ')}`;
     });
     $('obEditor').addEventListener('click', () => { const c = o.capitulos[Number($('obSel').value)]; st.personagens = [...o.personagens]; $('pers').value = o.personagens.join('\n'); trocarTexto(c.texto, `${c.titulo} levado ao editor`); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    $('obAnalise').addEventListener('click', () => {
+      $('obAnaliseOut').innerHTML = '<p class="mut">Analisando…</p>';
+      setTimeout(() => {
+        const A = M.analisarObra(o); const r = A.resumo;
+        const prop = Object.entries(r.funcoesPropp).sort((a, b) => b[1] - a[1]).map(([f, n]) => `${esc(f)} ${n}`).join(' · ');
+        $('obAnaliseOut').innerHTML = `<table class="mut" style="font-size:13px;border-collapse:collapse;width:100%">
+          <tr><td>Nota média da prosa (0–100, contra a faixa humana)</td><td><b>${r.notaMedia}</b> (mínima ${r.notaMinima}; ${r.capitulosAbaixoDe80} capítulos abaixo de 80)</td></tr>
+          <tr><td>Núcleos por capítulo (Barthes: acontecimentos que mudam o mundo)</td><td>${r.nucleosPorCapitulo}</td></tr>
+          <tr><td>Sumários por capítulo (Genette: tempo comprimido)</td><td>${r.sumariosPorCapitulo}</td></tr>
+          <tr><td>Lembranças da outra vida por capítulo (Genette: analepses)</td><td>${r.analepsesPorCapitulo}</td></tr>
+          <tr><td>Frases de diálogo</td><td>${r.falaPercentual}%</td></tr>
+          <tr><td>Mudanças de tempo e lugar marcadas (Zwaan)</td><td>${r.coberturaZwaan}%</td></tr>
+          <tr><td>Trechos repetidos de capítulos anteriores (prosa humana: 1–3%)</td><td>${r.repeticaoEntreCapitulos.primeiro10}% no início · ${r.repeticaoEntreCapitulos.ultimos10}% no fim</td></tr>
+          <tr><td>Títulos diferentes</td><td>${r.titulosDistintos} de ${r.capitulos}</td></tr>
+          <tr><td>Tensão por capítulo (0–5)</td><td style="font-family:monospace">${r.tensao.join('')}</td></tr>
+          <tr><td>Funções de Propp na obra</td><td>${prop}</td></tr></table>`;
+      }, 20);
+    });
     $('obMd').addEventListener('click', () => {
       const md = o.capitulos.map((c) => c.texto.replace(/^(Capítulo[^\n]*)/, '## $1')).join('\n\n');
       const a0 = document.createElement('a');
@@ -10977,8 +12099,17 @@ function escreverObraTela() {
       document.body.appendChild(a0); a0.click(); a0.remove();
     });
     mostrar();
-  }, 20);
+  }
 }
+/** Painel de qualidade: nota, medidas com a faixa humana e erros de forma. */
+function painelQualidade(q) {
+  const linhas = q.itens.map((i) => `<tr><td>${esc(i.nome)}</td><td>${i.valor}</td><td>${i.faixa.join(' – ')}</td><td style="color:${i.nota >= 100 ? 'inherit' : i.nota >= 50 ? '#b26b00' : '#b00020'}">${i.nota}</td></tr>`).join('');
+  const erros = q.erros.length ? q.erros.map((e) => `${esc(e.nome)}: ${e.n} (ex.: “${esc(e.exemplo)}”)`).join('<br>') : 'nenhum';
+  return `<details open><summary><b>Qualidade da prosa: ${q.nota}/100</b> <span class="mut">(medida contra a faixa de prosa humana; ${q.desconto ? 'desconto de ' + q.desconto + ' por erros' : 'sem desconto'})</span></summary>
+    <table class="mut" style="font-size:13px;border-collapse:collapse;width:100%"><tr><th align="left">Medida</th><th align="left">Valor</th><th align="left">Faixa humana</th><th align="left">Nota</th></tr>${linhas}</table>
+    <p class="mut" style="font-size:13px">Erros de forma: ${erros}</p></details>`;
+}
+$('qualGo')?.addEventListener('click', () => { const t = $('texto').value; $('qualOut').innerHTML = t.trim().split(/\s+/).length < 300 ? '<p class="mut">Use pelo menos 300 palavras: as medidas são estáveis a partir de trechos longos (a faixa humana foi medida em trechos de 5.000).</p>' : painelQualidade(M.avaliarQualidade(t)); });
 $('obGo').addEventListener('click', escreverObraTela);
 $('escGo').addEventListener('click', escreverHist);
 $('escOutra').addEventListener('click', () => { $('escSem').value = String((Number($('escSem').value) || 0) + 1); escreverHist(); });

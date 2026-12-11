@@ -28,7 +28,7 @@ const SERES = new Set(['personagem', 'criatura']);
 const EMOCOES = /\b(medo|raiva|alívio|esperança|culpa|saudade|tristeza|angústia|mágoa|pavor|desespero|ciúme|insegurança|orgulho|ternura|paz|coragem|calma|alegria|vergonha|ódio)\b/i;
 const QUEBRADO = /\b(quebrad|destruíd|partid|despedaçad|estilhaçad|queimad|derretid)[oa]s?\b/i;
 
-const NAO_LUGAR = new Set(['céu', 'lua', 'sol', 'horizonte', 'estrelas', 'estrela', 'nuvens', 'nuvem', 'ar', 'chão', 'mundo', 'costa', 'costas', 'cabeça', 'mão', 'mãos', 'peito', 'ombro', 'braço', 'bolso', 'espelho', 'escuridão', 'silêncio', 'império', 'terra', 'varanda', 'fenda', 'fresta', 'buraco', 'canto', 'cantos', 'fundo', 'lado', 'frente', 'meio', 'alto', 'topo', 'beira', 'borda', 'centro', 'cima', 'ponta', 'parede', 'teto', 'janela', 'porta']);
+const NAO_LUGAR = new Set(['céu', 'lua', 'sol', 'horizonte', 'estrelas', 'estrela', 'nuvens', 'nuvem', 'ar', 'chão', 'mundo', 'costa', 'costas', 'cabeça', 'mão', 'mãos', 'peito', 'ombro', 'braço', 'bolso', 'espelho', 'escuridão', 'silêncio', 'império', 'terra', 'varanda', 'quarto', 'sala', 'ponte', 'calçada', 'tatame', 'degrau', 'fenda', 'fresta', 'buraco', 'canto', 'cantos', 'fundo', 'lado', 'frente', 'meio', 'alto', 'topo', 'beira', 'borda', 'centro', 'cima', 'ponta', 'parede', 'teto', 'janela', 'porta']);
 /** Verbos de usar um objeto (só eles contam para "usa o que não tem"; procurar ou falar dele não conta). */
 const USAR = /^(erguer|empunhar|usar|brandir|segurar|vestir|cravar|atirar|disparar|ler|abrir|tocar|girar|apontar|levantar|manejar|beber|acender)$/;
 const norm = (s) => String(s || '').toLowerCase().replace(/^(o|a|os|as|um|uma)\s+/, '').trim();
@@ -167,7 +167,7 @@ export function construirMundo(resultado, anterior = null) {
     const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const t0 = frases[i]?.texto || '';
     const locativo = lugarValido && new RegExp(`\\b(em|no|na|nos|nas|num|numa)\\s+(?:o |a |os |as )?${esc(norm(ev.lugar))}\\b`, 'i').test(t0) && !new RegExp(`\\bque\\b.*\\b${esc(norm(ev.lugar))}\\b`, 'i').test(t0);
-    const lugarDito = locativo && ev.tipo !== 'mente' && !/\b(pens|lembr|imagin|sonh|esquec|record)\w*/i.test(t0) && lugaresDa(i).some((l) => norm(l) === norm(ev.lugar)) ? ev.lugar : null;
+    const lugarDito = locativo && ev.tipo !== 'mente' && !/\b(pens|lembr|imagin|sonh|esquec|record|costumava|outra vida|a vida era)\w*/i.test(t0) && lugaresDa(i).some((l) => norm(l) === norm(ev.lugar)) ? ev.lugar : null;
     if (ag && SERES.has(ag.categoria) && lugarDito) {
       const ult = ultimaMudanca(ag, 'local');
       if (ag.comp.local && norm(ag.comp.local) !== norm(ev.lugar) && !/^\(fora/.test(ag.comp.local) && ult && !/^está na cena/.test(ult.causa) && cenaDe(ult.frase) === cenaDe(i) && ult.frase < i) {
@@ -180,6 +180,8 @@ export function construirMundo(resultado, anterior = null) {
 
     if (ev.tipo === 'vida') {
       const quem = al && SERES.has(al.categoria) ? al : ag;
+      // oração relativa: "uma planta que morreu" — quem morre é o antecedente do "que", não o sujeito da frase
+      if (ev.verbo && new RegExp(`\\bque\\s+(?:\\S+\\s+)?${esc(norm(ev.verbo))}\\b`, 'i').test(norm(t0)) && quem && !new RegExp(`\\b${esc(norm(quem.nome))}\\s+que\\b`, 'i').test(norm(t0))) continue;
       // fala é afirmação de personagem, não fato narrado: "— Já matei feiticeiros" não mata ninguém da cena
       if (/^\s*[—–-]/.test(t0) && quem && !new RegExp(`\\b${esc(norm(quem.nome))}\\b`, 'i').test(norm(t0))) continue;
       if (ev.subtipo === 'morte') mudar(quem, 'vida', 'morto', i, causa);

@@ -317,13 +317,33 @@ button.chip[aria-pressed=true]{background:var(--acc);color:var(--bg)}
       <p class="mut">Escreve capítulos de milhares de palavras a partir do banco do universo, sem IA: o diretor planeja cada capítulo, os personagens agem com energia, ferimentos, saber e relações, e o texto é montado frase a frase sem repetir. Depois, o próprio leitor relê cada capítulo e confere a continuidade.</p>
       <div class="manip">
         <label>Universo <select id="obUni"><option value="jujutsu">Jujutsu (piloto)</option></select></label>
-        <label title="Os 10 primeiros seguem o plano do piloto; depois, o diretor monta arcos de 5 capítulos">Capítulos <input id="obCap" type="number" min="1" max="100" value="10" style="width:60px"></label>
+        <label title="Os 10 primeiros seguem o plano do piloto; depois, o diretor monta arcos como jogadas de Propp (dano, ardil, aliado, passagem entre reinos)">Capítulos <input id="obCap" type="number" min="1" max="1000" value="10" style="width:70px"></label>
         <label>Palavras por capítulo <input id="obPal" type="number" min="1000" max="12000" step="500" value="5000" style="width:80px"></label>
         <label>Semente <input id="obSem" value="gojo" style="width:80px"></label>
         <label title="Restrição do autor: o protagonista não sai ferido das lutas"><input id="obProt" type="checkbox"> Gojo não se fere</label>
         <button class="bt" type="button" id="obGo">Escrever a obra</button>
       </div>
       <div id="obOut"></div>
+    </section>
+    <section id="qualidade">
+      <h2>Qualidade do texto <small>contra prosa humana</small></h2>
+      <p class="mut">Mede o texto do editor (seu ou gerado) com as mesmas réguas usadas no motor. São 9 medidas, entre elas repetição de trechos, variedade de vocabulário, tamanho e variação das frases, começos, eco de palavras e nomes. Cada uma é comparada à faixa de romances brasileiros em domínio público (O Guarani, Memórias Póstumas). Erros de forma descontam à parte. A nota mede a forma; enredo e emoção pedem leitura.</p>
+      <div class="manip"><button class="bt" type="button" id="qualGo">Medir o texto do editor</button></div>
+      <div id="qualOut"></div>
+    </section>
+    <section id="teoria">
+      <h2>Base teórica <small>onde cada ideia entra</small></h2>
+      <details><summary>Ver os modelos usados</summary><ul class="mut" style="font-size:13px;padding-left:18px">
+        <li><b>Propp</b> (funções do conto): o plano de cada capítulo e os arcos do diretor são sequências de funções (dano, prova, auxílio, combate, partida…).</li>
+        <li><b>Greimas</b> (actantes): elenco com papéis de sujeito, adjuvante, oponente e destinador (protagonista, aliados, antagonistas, conselho).</li>
+        <li><b>Bremond</b> (possibilidades): cada núcleo é uma bifurcação (conseguiu/não conseguiu) que muda o mundo e fica no registro.</li>
+        <li><b>Todorov</b> (equilíbrio → perturbação → novo equilíbrio): jogadas de dano a cada três arcos; a tensão sobe e volta.</li>
+        <li><b>Barthes</b> (núcleos e catálises): cada cena tem um acontecimento que importa; o resto é catálise.</li>
+        <li><b>Labov</b> (orientação, avaliação, resolução, coda): abertura da cena, frase de avaliação antes do núcleo, coda no fim.</li>
+        <li><b>Genette</b> (ordem, duração, frequência): analepses (lembranças da outra vida), sumários iterativos entre cenas, cena e pausa descritiva.</li>
+        <li><b>Zwaan</b> (indexação de eventos): mudanças de tempo, lugar e personagem sempre marcadas no texto.</li>
+        <li><b>Gramática</b>: léxico com classes, verbos com moldura (restrição de seleção), concordância, contrações; leitor com 5 camadas, correferência e mundo como entidades.</li>
+      </ul></details>
     </section>
     <section>
       <h2>Biblioteca de palavras</h2>
@@ -1239,11 +1259,22 @@ function escreverLongaHist(ficha) {
 /* ---------- obra longa (v1.6) ---------- */
 let ultimaObra = null;
 function escreverObraTela() {
-  $('obOut').innerHTML = '<p class="mut">Planejando e escrevendo os capítulos…</p>';
-  setTimeout(() => {
-    const t0 = performance.now();
-    const o = M.escreverObra({ universo: $('obUni').value, capitulos: Number($('obCap').value) || 10, palavras: Number($('obPal').value) || 5000, semente: $('obSem').value, protegidos: $('obProt').checked ? ['G'] : [] });
-    const ms = Math.round(performance.now() - t0);
+  const N = Math.max(1, Math.min(1000, Number($('obCap').value) || 10));
+  const op = { universo: $('obUni').value, capitulos: N, palavras: Number($('obPal').value) || 5000, semente: $('obSem').value, protegidos: $('obProt').checked ? ['G'] : [] };
+  $('obOut').innerHTML = '<p class="mut" id="obProg">Planejando a obra…</p>';
+  $('obGo').disabled = true;
+  // capítulo a capítulo: a página não trava, e dá para ver o progresso
+  const it = M.gerarObra(op); let feitos = 0; const t0 = performance.now();
+  const passo = () => {
+    const r = it.next();
+    if (!r.done) { feitos++; $('obProg').textContent = `Escrevendo… capítulo ${feitos} de ${N} (${Math.round((performance.now() - t0) / 1000)} s)`; setTimeout(passo, 0); return; }
+    $('obGo').disabled = false;
+    montarObra(r.value, Math.round(performance.now() - t0));
+  };
+  setTimeout(passo, 20);
+}
+function montarObra(o, ms) {
+  {
     ultimaObra = o;
     const opts = o.capitulos.map((c, i) => `<option value="${i}">${esc(c.titulo)} · ${c.palavras.toLocaleString('pt-BR')} palavras</option>`).join('');
     const reg = o.registro.map((m) => `<div class="mut" style="margin:2px 0">Cap. ${m.capitulo} · <b>${esc(m.entidade)}</b> · ${esc(m.componente)}: ${esc(valorTxt(m.antes))} → <b>${esc(valorTxt(m.depois))}</b> (${esc(m.causa)})</div>`).join('');
@@ -1251,13 +1282,17 @@ function escreverObraTela() {
       <div class="manip"><button class="bt" type="button" id="obAnt" aria-label="Capítulo anterior">‹</button><select id="obSel" aria-label="Capítulo" style="flex:1;min-width:0">${opts}</select><button class="bt" type="button" id="obProx" aria-label="Próximo capítulo">›</button></div>
       <div class="manip"><button class="bt" type="button" id="obReler">Reler e conferir este capítulo</button><button class="bt" type="button" id="obEditor">Levar ao editor</button><button class="bt" type="button" id="obMd">Baixar a obra (.md)</button></div>
       <p class="mut" id="obMed"></p>
+      <div id="obQual"></div>
+      <div class="manip"><button class="bt" type="button" id="obAnalise">Analisar a obra inteira (forma + narratologia)</button></div>
+      <div id="obAnaliseOut"></div>
       <details><summary>Memória da obra (o que mudou e por quê)</summary>${reg}</details>
       <div id="obTexto" style="font:16px/1.6 Literata,Georgia,serif;margin-top:8px;max-height:520px;overflow:auto"></div>`;
     const mostrar = () => {
       const c = o.capitulos[Number($('obSel').value)];
       $('obTexto').innerHTML = c.texto.split('\n').filter((l) => l !== '').map((l, i) => i === 0 ? `<h3 style="margin:0 0 8px">${esc(l)}</h3>` : l === '◇◇◇' ? '<p class="mut" style="text-align:center">◇◇◇</p>' : `<p style="margin:0 0 10px">${esc(l)}</p>`).join('');
       const m = M.medirCapitulo(c);
-      $('obMed').textContent = `${m.palavras.toLocaleString('pt-BR')} palavras · ${m.frases} frases (${m.distintas} diferentes) · repetição de sequências de 4 palavras: ${m.repeticao4gramas}% · cenas: ${c.plano.join(', ')}`;
+      $('obMed').textContent = `${m.palavras.toLocaleString('pt-BR')} palavras · ${m.frases} frases (${m.distintas} diferentes) · cenas: ${c.plano.join(', ')} · funções de Propp: ${(c.propp || []).join(', ')}`;
+      $('obQual').innerHTML = painelQualidade(M.avaliarQualidade(c.texto));
       $('obTexto').scrollTop = 0;
     };
     $('obSel').addEventListener('change', mostrar);
@@ -1270,6 +1305,24 @@ function escreverObraTela() {
       $('obMed').textContent += ` · releitura: ${av.length ? av.length + ' aviso(s) de continuidade: ' + av.slice(0, 3).map((a) => a.mensagem).join(' | ') : 'nenhum aviso de continuidade'} · elenco lido: ${r.elenco.filter((e) => e.tipo === 'personagem' && e.mencoes > 0).map((e) => e.nome).join(', ')}`;
     });
     $('obEditor').addEventListener('click', () => { const c = o.capitulos[Number($('obSel').value)]; st.personagens = [...o.personagens]; $('pers').value = o.personagens.join('\n'); trocarTexto(c.texto, `${c.titulo} levado ao editor`); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    $('obAnalise').addEventListener('click', () => {
+      $('obAnaliseOut').innerHTML = '<p class="mut">Analisando…</p>';
+      setTimeout(() => {
+        const A = M.analisarObra(o); const r = A.resumo;
+        const prop = Object.entries(r.funcoesPropp).sort((a, b) => b[1] - a[1]).map(([f, n]) => `${esc(f)} ${n}`).join(' · ');
+        $('obAnaliseOut').innerHTML = `<table class="mut" style="font-size:13px;border-collapse:collapse;width:100%">
+          <tr><td>Nota média da prosa (0–100, contra a faixa humana)</td><td><b>${r.notaMedia}</b> (mínima ${r.notaMinima}; ${r.capitulosAbaixoDe80} capítulos abaixo de 80)</td></tr>
+          <tr><td>Núcleos por capítulo (Barthes: acontecimentos que mudam o mundo)</td><td>${r.nucleosPorCapitulo}</td></tr>
+          <tr><td>Sumários por capítulo (Genette: tempo comprimido)</td><td>${r.sumariosPorCapitulo}</td></tr>
+          <tr><td>Lembranças da outra vida por capítulo (Genette: analepses)</td><td>${r.analepsesPorCapitulo}</td></tr>
+          <tr><td>Frases de diálogo</td><td>${r.falaPercentual}%</td></tr>
+          <tr><td>Mudanças de tempo e lugar marcadas (Zwaan)</td><td>${r.coberturaZwaan}%</td></tr>
+          <tr><td>Trechos repetidos de capítulos anteriores (prosa humana: 1–3%)</td><td>${r.repeticaoEntreCapitulos.primeiro10}% no início · ${r.repeticaoEntreCapitulos.ultimos10}% no fim</td></tr>
+          <tr><td>Títulos diferentes</td><td>${r.titulosDistintos} de ${r.capitulos}</td></tr>
+          <tr><td>Tensão por capítulo (0–5)</td><td style="font-family:monospace">${r.tensao.join('')}</td></tr>
+          <tr><td>Funções de Propp na obra</td><td>${prop}</td></tr></table>`;
+      }, 20);
+    });
     $('obMd').addEventListener('click', () => {
       const md = o.capitulos.map((c) => c.texto.replace(/^(Capítulo[^\n]*)/, '## $1')).join('\n\n');
       const a0 = document.createElement('a');
@@ -1278,8 +1331,17 @@ function escreverObraTela() {
       document.body.appendChild(a0); a0.click(); a0.remove();
     });
     mostrar();
-  }, 20);
+  }
 }
+/** Painel de qualidade: nota, medidas com a faixa humana e erros de forma. */
+function painelQualidade(q) {
+  const linhas = q.itens.map((i) => `<tr><td>${esc(i.nome)}</td><td>${i.valor}</td><td>${i.faixa.join(' – ')}</td><td style="color:${i.nota >= 100 ? 'inherit' : i.nota >= 50 ? '#b26b00' : '#b00020'}">${i.nota}</td></tr>`).join('');
+  const erros = q.erros.length ? q.erros.map((e) => `${esc(e.nome)}: ${e.n} (ex.: “${esc(e.exemplo)}”)`).join('<br>') : 'nenhum';
+  return `<details open><summary><b>Qualidade da prosa: ${q.nota}/100</b> <span class="mut">(medida contra a faixa de prosa humana; ${q.desconto ? 'desconto de ' + q.desconto + ' por erros' : 'sem desconto'})</span></summary>
+    <table class="mut" style="font-size:13px;border-collapse:collapse;width:100%"><tr><th align="left">Medida</th><th align="left">Valor</th><th align="left">Faixa humana</th><th align="left">Nota</th></tr>${linhas}</table>
+    <p class="mut" style="font-size:13px">Erros de forma: ${erros}</p></details>`;
+}
+$('qualGo')?.addEventListener('click', () => { const t = $('texto').value; $('qualOut').innerHTML = t.trim().split(/\s+/).length < 300 ? '<p class="mut">Use pelo menos 300 palavras: as medidas são estáveis a partir de trechos longos (a faixa humana foi medida em trechos de 5.000).</p>' : painelQualidade(M.avaliarQualidade(t)); });
 $('obGo').addEventListener('click', escreverObraTela);
 $('escGo').addEventListener('click', escreverHist);
 $('escOutra').addEventListener('click', () => { $('escSem').value = String((Number($('escSem').value) || 0) + 1); escreverHist(); });

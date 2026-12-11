@@ -317,3 +317,65 @@ Números medidos (semente `gojo`):
 | Repetição de sequências de 4 palavras | ~31% |
 
 A repetição de sequências de 4 palavras ainda é bem maior que em prosa humana. O texto é coerente e consistente, mas ainda soa mecânico. Para soar menos mecânico, o próximo passo é aumentar o banco (mais moldes, falas e ações por universo) e levar o planejamento de diálogo a objetivos por cena.
+
+## v1.7 · Prosa composicional, qualidade medida contra prosa humana e narratologia
+
+**Como a qualidade é medida.** A régua vem de prosa humana: 23 trechos de 5.000 palavras de romances brasileiros em domínio público (*O Guarani* e *Memórias Póstumas de Brás Cubas*), passados por `tools/faixa-humana.mjs`. São 9 medidas:
+- repetição de trechos de 3 e 4 palavras;
+- variedade de vocabulário (MATTR);
+- tamanho médio das frases e a variação desse tamanho;
+- frases que começam igual;
+- eco de palavras entre frases vizinhas;
+- densidade de nomes próprios;
+- peso das 10 palavras mais usadas.
+
+Cada medida vale 100 dentro da faixa humana e cai à medida que se afasta. Erros de forma (contração faltando, palavra colada repetida, pontuação) descontam à parte. Os livros não ficam no motor; só os números. A nota mede a forma; enredo e emoção pedem leitura.
+
+| | v1.6 | v1.7 |
+|---|---|---|
+| Nota média (0–100) | 8,8 | ~82 |
+| Trechos de 4 palavras repetidos no capítulo | 31% | ~1% (humano: 0,2–0,9%) |
+| Frases de diálogo | — | ~15% (humano: 16–44% das linhas) |
+
+**O que mudou na escrita (`prosa.js`).** A frase deixou de ser pronta e passou a ser montada por gramática:
+- léxico com classes: pegável, abre e fecha, dá para sentar e outras, mais o material de cada objeto;
+- verbos com moldura e restrição de seleção (cada verbo só aceita nomes que fazem sentido);
+- adjetivos com concordância, conjugação e contrações;
+- orações subordinadas, gerúndio e frases compostas de 2 a 3 orações;
+- ambiente como sujeito, sons, cheiros e luzes compostos;
+- objetos da cena com dono (quem pegou, quem largou);
+- falas com assunto que dura algumas réplicas, prefixos por ato de fala, vocativo e voz por personagem.
+
+**Orçamento de repetição.** A frase é recusada se:
+- repetir trechos de 4 palavras já usados no capítulo;
+- começar igual a uma frase recente;
+- ecoar mais de uma palavra das duas frases anteriores;
+- fugir do tamanho sorteado pela distribuição humana (24% curtas, 18% médias, 26% longas, 32% muito longas). As falas ficam livres dessa régua de tamanho.
+
+**Narratologia aplicada.**
+- **Propp:** os arcos depois do capítulo 10 são jogadas de funções (dano → reparação, ardil, aliado, passagem entre reinos). Há uma jogada de dano a cada três arcos.
+- **Barthes e Labov:** cada cena tem um núcleo que muda o mundo e fica no registro. Uma avaliação pode vir antes do núcleo e uma coda no fim.
+- **Genette:** há sumários iterativos entre cenas e analepses (lembranças da outra vida).
+- **Zwaan:** as mudanças de tempo e lugar são marcadas no texto.
+- **Greimas, Bremond e Todorov:** estão documentados no painel "Base teórica" do site.
+
+**Comparações antes de aplicar** (2 sementes × 30 capítulos):
+
+| Mudança | Resultado | Decisão |
+|---|---|---|
+| Núcleos, avaliação, coda e sumários | nota +0,8 em 3 sementes | aplicada |
+| Barrar trechos de capítulos anteriores | nota caiu de 81 para 58 e as falas sumiram | rejeitada |
+| Falas fora da régua de tamanho | diálogo subiu de 10% para 14%, nota igual | aplicada |
+| Jogadas de Propp no diretor | nota igual, funções e tensão variadas | aplicada |
+| Correções de concordância e sentido | nota +1,5 | aplicada |
+
+**Teste grande.** `node tools/obra-grande.mjs 120 gojo pasta/` gera 120 capítulos com 5.000+ palavras cada e a análise completa (forma, narratologia e releitura).
+
+**Limites medidos (honestos).** A repetição *entre* capítulos cresce numa obra longa: cerca de 30% no começo e mais de 60% depois do capítulo 100, enquanto em prosa humana fica em 1 a 3%. A causa é o tamanho do banco, não o filtro: barrar a repetição derrubou a qualidade. O caminho para obras de 100 ou mais capítulos é um banco de 5 a 10 vezes maior por universo. O leitor do motor ainda erra um pouco em frases compostas: cerca de 0,05 aviso falso a cada 1.000 palavras.
+
+**Site.** A seção "Obra longa" agora:
+- gera capítulo a capítulo, até 1.000 capítulos, mostrando o progresso;
+- mostra a nota de cada capítulo, com as medidas e a faixa humana;
+- analisa a obra inteira.
+
+Seções novas: "Qualidade do texto" (mede qualquer texto do editor) e "Base teórica".
