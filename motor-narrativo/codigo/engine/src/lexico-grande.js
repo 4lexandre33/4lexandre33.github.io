@@ -666,3 +666,9 @@ export function trocarComConcordancia(texto, de, para) {
   const casado = /^[A-ZÀ-Ý]/.test(de) ? para.charAt(0).toUpperCase() + para.slice(1) : para;
   return antes + casado + texto.slice(ini + de.length);
 }
+
+/** Percorre os verbetes carregados: [palavra, {classe, sentido, mundo, genero, narrativa, inferido}] (para montar catálogos). */
+export function* entradasDoLexico() {
+  if (!LEX) return;
+  for (const [w, e] of LEX) yield [w, { classe: e.c, sentido: e.s || null, mundo: e.m || null, genero: e.g || null, narrativa: e.n || null, inferido: !!e.i }];
+}

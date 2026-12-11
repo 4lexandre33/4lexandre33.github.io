@@ -347,5 +347,5 @@ export function criarEnredo(P, rnd, escolher, opcoes = {}) {
   function alvoAliado() { const g = O.abertos((x) => x.chave?.startsWith('aliado'))[0]; return g ? g.chave.slice(6) : ALIADOS.find((x) => !m.aliados.has(x)) || 'B2'; }
   function inicializar() { garantirMedios(1); transicoes.length = 0; }
 
-  return { O, mundo: m, foco, alvoAliado, iniciarCena, resolverCena, prometer, inicioCapitulo, decidir, sequela, arcoUrgente, assuntos, falaDeFato, narrarPendentes, criarLongo, garantirMedios, inicializar, necessidade, rel };
+  return { nomes, criar, registrar: (...ts) => { for (const t of ts) if (t) transicoes.push(t); }, O, mundo: m, foco, alvoAliado, iniciarCena, resolverCena, prometer, inicioCapitulo, decidir, sequela, arcoUrgente, assuntos, falaDeFato, narrarPendentes, criarLongo, garantirMedios, inicializar, necessidade, rel };
 }

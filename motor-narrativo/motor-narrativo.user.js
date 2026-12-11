@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      1.9.0
+// @version      2.0.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -289,7 +289,7 @@
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "1.9.0";
+  var VERSAO = "2.0.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -938,11 +938,11 @@
     return null;
   }
   function identificarPersonagens(frases, conhecidos = []) {
-    const C = /* @__PURE__ */ new Map();
+    const C2 = /* @__PURE__ */ new Map();
     const apelido = /* @__PURE__ */ new Map();
     const reg = (nome) => {
-      if (!C.has(nome)) C.set(nome, { nome, apelidos: /* @__PURE__ */ new Set([nome]), pessoa: 0, lugar: 0, mencoes: 0, falas: 0, sujeito: 0, primeira: Infinity, g: { m: 0, f: 0 }, dado: false });
-      return C.get(nome);
+      if (!C2.has(nome)) C2.set(nome, { nome, apelidos: /* @__PURE__ */ new Set([nome]), pessoa: 0, lugar: 0, mencoes: 0, falas: 0, sujeito: 0, primeira: Infinity, g: { m: 0, f: 0 }, dado: false });
+      return C2.get(nome);
     };
     const ligar = (forma, nome) => {
       apelido.set(forma.toLowerCase(), nome);
@@ -1069,7 +1069,7 @@
     const minusculas = /* @__PURE__ */ new Set();
     for (const f of frases) for (const w of String(f.texto || "").match(/(?<![\p{L}])\p{Ll}[\p{L}-]*/gu) || []) minusculas.add(w);
     const lista5 = [];
-    for (const r of C.values()) {
+    for (const r of C2.values()) {
       if (!r.dado && !r.meio && !r.nome.includes(" ") && minusculas.has(r.nome.toLowerCase())) continue;
       const ult = r.nome.split(" ").pop().toLowerCase();
       if (/a$/.test(ult)) r.g.f += 0.6;
@@ -1549,10 +1549,10 @@
   }
   function sufixos(w, exigeCross) {
     const out = [];
-    for (let L2 = Math.min(MAX_SFX, w.length - 1); L2 >= 0; L2--) {
-      const rs = SFX.get(L2 ? w.slice(-L2) : "");
+    for (let L3 = Math.min(MAX_SFX, w.length - 1); L3 >= 0; L3--) {
+      const rs = SFX.get(L3 ? w.slice(-L3) : "");
       if (!rs) continue;
-      const base = w.slice(0, w.length - L2);
+      const base = w.slice(0, w.length - L3);
       for (const r of rs) {
         if (exigeCross && !r.cross) continue;
         const stem = base + r.strip;
@@ -1570,11 +1570,11 @@
     const e0 = LEX.get(w);
     if (e0) out.push({ lema: w, e: e0, flag: null });
     for (const a of sufixos(w, false)) out.push(a);
-    for (let L2 = 1; L2 <= Math.min(MAX_PFX, w.length - 2); L2++) {
-      const rs = PFX.get(w.slice(0, L2));
+    for (let L3 = 1; L3 <= Math.min(MAX_PFX, w.length - 2); L3++) {
+      const rs = PFX.get(w.slice(0, L3));
       if (!rs) continue;
       for (const r of rs) {
-        const stem = r.strip + w.slice(L2);
+        const stem = r.strip + w.slice(L3);
         if (r.cond && !r.cond.test(stem)) continue;
         const e = LEX.get(stem);
         if (e && e.f && e.f.includes(r.flag)) out.push({ lema: stem, e, flag: r.flag, prefixo: r.add });
@@ -1788,16 +1788,16 @@
   var VOC = null;
   var RSTATS = null;
   function carregarRelacoes(texto) {
-    const L2 = String(texto).split("\n");
+    const L3 = String(texto).split("\n");
     let i = 0;
-    while (i < L2.length && !L2[i].startsWith("#palavras ")) i++;
-    const n = parseInt(L2[i].split(" ")[1], 10);
-    VOC = L2.slice(i + 1, i + 1 + n);
+    while (i < L3.length && !L3[i].startsWith("#palavras ")) i++;
+    const n = parseInt(L3[i].split(" ")[1], 10);
+    VOC = L3.slice(i + 1, i + 1 + n);
     i += 1 + n;
     REL = /* @__PURE__ */ new Map();
     let total = 0;
-    for (let k = i + 1; k < L2.length; k++) {
-      const l = L2[k];
+    for (let k = i + 1; k < L3.length; k++) {
+      const l = L3[k];
       if (!l) continue;
       const c = l.split("	");
       REL.set(VOC[parseInt(c[0], 36)], c.slice(1));
@@ -2921,10 +2921,10 @@
     addAdj(lista2(BIBLIOTECA["descrever.sensorial"].p).filter((w) => /(o|a|e|l)$/.test(w) && !/^(cheiro|aroma|odor|perfume|fedor|som|ruído|barulho|estrondo|zumbido|chiado|eco|sussurro|silêncio|gosto|sabor|textura|frio|calor|brilho|reflexo|sombra|penumbra|claridade|escuridão|luz|cor|fragrância)$/.test(w)).join(" "), "sensação");
     const subst = /* @__PURE__ */ new Map();
     for (const [cat, c] of Object.entries(CATEGORIAS)) {
-      for (const [sub, s] of Object.entries(c.subtipos)) {
+      for (const [sub2, s] of Object.entries(c.subtipos)) {
         for (const p of lista2(s.p)) {
           if (p.includes("_")) continue;
-          for (const f of [p, ...plural(p)]) if (!subst.has(f)) subst.set(f, `${cat}.${sub}`);
+          for (const f of [p, ...plural(p)]) if (!subst.has(f)) subst.set(f, `${cat}.${sub2}`);
         }
       }
     }
@@ -3032,14 +3032,14 @@
     const um = /* @__PURE__ */ new Map();
     const multi = /* @__PURE__ */ new Map();
     for (const [cat, c] of Object.entries(CATEGORIAS)) {
-      for (const [sub, s] of Object.entries(c.subtipos)) {
+      for (const [sub2, s] of Object.entries(c.subtipos)) {
         for (const p of lista3(s.p)) {
           if (p.includes("_")) {
             const toks = p.split("_");
             if (!multi.has(toks[0])) multi.set(toks[0], []);
-            multi.get(toks[0]).push({ toks, cat, sub, lema: toks.join(" ") });
+            multi.get(toks[0]).push({ toks, cat, sub: sub2, lema: toks.join(" ") });
           } else {
-            for (const f of [p, ...plural(p)]) if (!um.has(f)) um.set(f, { cat, sub, lema: p });
+            for (const f of [p, ...plural(p)]) if (!um.has(f)) um.set(f, { cat, sub: sub2, lema: p });
           }
         }
       }
@@ -3064,9 +3064,9 @@
     const I = indice3();
     const fichas = /* @__PURE__ */ new Map();
     const mencoesPorFrase = [];
-    const ficha = (cat, sub, nome) => {
+    const ficha = (cat, sub2, nome) => {
       const k = `${cat}:${nome.toLowerCase()}`;
-      if (!fichas.has(k)) fichas.set(k, { id: k, nome, categoria: cat, subtipo: sub, mencoes: 0, frases: [], atributos: /* @__PURE__ */ new Map(), formas: /* @__PURE__ */ new Set() });
+      if (!fichas.has(k)) fichas.set(k, { id: k, nome, categoria: cat, subtipo: sub2, mencoes: 0, frases: [], atributos: /* @__PURE__ */ new Map(), formas: /* @__PURE__ */ new Set() });
       return fichas.get(k);
     };
     const nomeados = /* @__PURE__ */ new Map();
@@ -3088,13 +3088,13 @@
         }
         return out;
       };
-      const add2 = (k, len, cat, sub, nome) => {
-        const fi = ficha(cat, sub, nome);
+      const add2 = (k, len, cat, sub2, nome) => {
+        const fi = ficha(cat, sub2, nome);
         fi.mencoes++;
         if (fi.frases[fi.frases.length - 1] !== iF) fi.frases.push(iF);
         fi.formas.add(f.texto.slice(toks[k].ini, toks[k + len - 1].fim));
         for (const a of adjDe(k + len - 1)) fi.atributos.set(a, (fi.atributos.get(a) || 0) + 1);
-        ms.push({ id: fi.id, nome, categoria: cat, subtipo: sub, ini: f.inicio + toks[k].ini, fim: f.inicio + toks[k + len - 1].fim });
+        ms.push({ id: fi.id, nome, categoria: cat, subtipo: sub2, ini: f.inicio + toks[k].ini, fim: f.inicio + toks[k + len - 1].fim });
       };
       for (let k = 0; k < toks.length; k++) {
         const { t, w } = toks[k];
@@ -3110,8 +3110,8 @@
             add2(k, len, "personagem", "nomeado", p.nome);
           } else {
             const cat = antes && ["lugar", "grupo"].includes(antes.cat) ? antes.cat : antes && antes.cat === "criatura" ? "criatura" : "lugar";
-            const sub = antes && antes.cat === cat ? antes.sub : cat === "grupo" ? "familia" : "regiao";
-            add2(k, len, cat, sub, p.nome);
+            const sub2 = antes && antes.cat === cat ? antes.sub : cat === "grupo" ? "familia" : "regiao";
+            add2(k, len, cat, sub2, p.nome);
           }
           k += len - 1;
           continue;
@@ -3383,12 +3383,12 @@
     const rel = relacoesDe(lema);
     if (!rel) return [];
     const out = [];
-    const S = rel.S || [], E = rel.E || [];
-    const ambos = S.filter((x) => E.includes(x));
+    const S = rel.S || [], E2 = rel.E || [];
+    const ambos = S.filter((x) => E2.includes(x));
     const mist = [];
-    for (let k = 0; k < Math.max(S.length, E.length); k++) {
+    for (let k = 0; k < Math.max(S.length, E2.length); k++) {
       if (S[k]) mist.push(S[k]);
-      if (E[k]) mist.push(E[k]);
+      if (E2[k]) mist.push(E2[k]);
     }
     for (const x of [...ambos, ...mist]) {
       if (x === lema || /\s/.test(x)) continue;
@@ -3893,14 +3893,14 @@
     if (IDX3) return IDX3;
     const verbo = /* @__PURE__ */ new Map();
     for (const [tipo, t] of Object.entries(TIPOS_EVENTO)) {
-      for (const [sub, s] of Object.entries(t.subtipos)) {
+      for (const [sub2, s] of Object.entries(t.subtipos)) {
         for (const lema of lista4(s.v)) {
           const l = lema.replace(/-se$/, "");
           const m = l.match(/^(.*)(ar|er|ir)$/);
           const extra = m ? REG[m[2]].map((x) => m[1] + x) : [];
           for (const f of [...formas(lema), ...extra]) {
             if (f.length < 3) continue;
-            if (!verbo.has(f)) verbo.set(f, { chave: `${tipo}.${sub}`, lema: lema.replace(/-se$/, "") });
+            if (!verbo.has(f)) verbo.set(f, { chave: `${tipo}.${sub2}`, lema: lema.replace(/-se$/, "") });
           }
         }
       }
@@ -3919,9 +3919,9 @@
     const out = [];
     for (const m of texto.matchAll(/[“"«]([^”"»]*)[”"»]/g)) out.push([m.index, m.index + m[0].length]);
     if (tipo === "dialogo" && /^\s*[—–-]/.test(texto)) {
-      const partes = [...texto.matchAll(/\s*[—–]\s*/g)].map((m) => m.index);
-      partes.push(texto.length);
-      for (let k = 0; k < partes.length - 1; k += 2) out.push([partes[k], partes[k + 1]]);
+      const partes2 = [...texto.matchAll(/\s*[—–]\s*/g)].map((m) => m.index);
+      partes2.push(texto.length);
+      for (let k = 0; k < partes2.length - 1; k += 2) out.push([partes2[k], partes2[k + 1]]);
     }
     return out;
   }
@@ -4023,7 +4023,7 @@
         const instr = depois.find((m) => ["objeto", "poder", "corpo"].includes(m.categoria) && comX(m));
         const lugarAlvo = depois.find((m) => m.categoria === "lugar" && !PARTE.has(m.nome));
         const relatado = naFala(ini);
-        const [tipo, sub] = hit.chave.split(".");
+        const [tipo, sub2] = hit.chave.split(".");
         const ev = {
           id: eventos.length,
           frase: iF,
@@ -4033,7 +4033,7 @@
           verbo: aux ? `${toks[k - 1].t} ${t}` : t,
           lema: hit.lema,
           tipo,
-          subtipo: sub,
+          subtipo: sub2,
           agente: relatado ? null : agente,
           alvo: alvo ? alvo.nome : null,
           alvoCategoria: alvo ? alvo.categoria : null,
@@ -4057,8 +4057,8 @@
           if (g) ultimoPorGenero[g] = agente;
         }
         if (!relatado && modo === "aconteceu" && ordem === "agora" && agente && tipo === "movimento") {
-          const onde = sub === "partida" ? null : lugarAlvo ? lugarAlvo.nome : null;
-          if (onde || sub === "partida") {
+          const onde = sub2 === "partida" ? null : lugarAlvo ? lugarAlvo.nome : null;
+          if (onde || sub2 === "partida") {
             posicoes.set(agente, onde || "(saiu)");
             historicoPos.push({ frase: iF, quem: agente, onde: onde || "(saiu)" });
           }
@@ -4067,7 +4067,7 @@
       for (const m of ments) {
         if (m.categoria !== "evento") continue;
         const ch = NOMINAL[m.subtipo] || "mundo.ocorrencia";
-        const [tipo, sub] = ch.split(".");
+        const [tipo, sub2] = ch.split(".");
         daFrase.push({
           id: -1,
           frase: iF,
@@ -4077,7 +4077,7 @@
           verbo: m.nome,
           lema: m.nome,
           tipo,
-          subtipo: sub,
+          subtipo: sub2,
           agente: null,
           alvo: null,
           alvoCategoria: null,
@@ -5722,7 +5722,7 @@ N11.extincao 0.5: sumir desaparecer
       if (complemento) continue;
       if (DETERMINANTES.has(ant1) && !(tempo && /(ia|iam|ava|avam|ou|eu|iu|aram|eram|iram)$/.test(tk.t.toLowerCase()))) continue;
       if (lemas.includes(tk.t.toLowerCase()) && !/^(ao|sem|após)$/.test(ant1)) continue;
-      const sub = emSubordinada(texto, tk.ini);
+      const sub2 = emSubordinada(texto, tk.ini);
       if (f.tipo === "narracao" && /^(confesso|admito|conto|juro|prometo|revelo|confessei|admiti)$/i.test(tk.t)) continue;
       const auxAntes = /^(foi|foram|fora|é|são|era|eram|tinha|tinham|havia|haviam|tem|têm|sido|ter|ser|estava|estavam|ficou|ficaram)$/.test(ant1);
       const ehPart = /(ad|id)[oa]s?$/.test(tk.t.toLowerCase()) && (!auxAntes || /^(estava|estavam|ficou|ficaram|está|estão|tinha|tinham)$/.test(ant1) && !/(ad|id)[oa]s?$/.test(ant1) && /^(estava|estavam|está|estão)$/.test(ant1));
@@ -5736,7 +5736,7 @@ N11.extincao 0.5: sumir desaparecer
           const p = [`${tk.t} (${lema}${e.via ? ", como " + e.via : ""})`];
           if (emFala) s *= ["N2", "N3", "N4", "N7"].includes(n) ? 0.55 : 0.8;
           if (emFala && perguntaNaFala) s *= 0.35;
-          if (sub) s *= 0.6;
+          if (sub2) s *= 0.6;
           if (vozNarrador) s *= 0.4;
           if (lema === "esconder" && n === "N3" && !/-se$|^se$/.test(tk.t + " " + ant1) && !/\bse\s+escond/i.test(texto)) continue;
           if (lema === "esconder" && n === "N9" && (/-se$/.test(tk.t) || /\bse\s+escond/i.test(texto))) continue;
@@ -5892,8 +5892,8 @@ N11.extincao 0.5: sumir desaparecer
     if (info.estados.length && semVerboForte && RX.copula.test(texto)) add2("N1", "referencia", 0.5, "estado vigente");
     const maxRegra = Math.max(0, ...[...c.values()].map((x) => x.score));
     if (maxRegra < 0.4 && f.tipo === "narracao" && f.dominante === "representar" && !f.funcoes?.interiorizar?.ativo && !vozNarrador && !/\?\s*$/.test(texto) && toks.length >= 3) {
-      const L2 = lerSentido(texto);
-      if (L2 && L2.confianca >= 0.4 && L2.semelhanca >= SEM_MIN) add2(L2.n, L2.papel, 0.3 + 0.3 * L2.confianca, `protótipos (${Math.round(L2.confianca * 100)}%): parecida com "${L2.vizinhos[0].texto}"`, { prototipo: true });
+      const L3 = lerSentido(texto);
+      if (L3 && L3.confianca >= 0.4 && L3.semelhanca >= SEM_MIN) add2(L3.n, L3.papel, 0.3 + 0.3 * L3.confianca, `protótipos (${Math.round(L3.confianca * 100)}%): parecida com "${L3.vizinhos[0].texto}"`, { prototipo: true });
     }
     if (f.tipo === "dialogo") {
       const fala = falaPura(f);
@@ -6110,13 +6110,13 @@ N11.extincao 0.5: sumir desaparecer
     for (const nome of Object.keys(FUNCAO_PARA_D)) {
       const x = fn[nome];
       if (!x || !x.ativo) continue;
-      const sub2 = x.subsubtipo && SUBTIPO_PARA_D[`${nome}.${x.subtipo}.${x.subsubtipo}`] || SUBTIPO_PARA_D[`${nome}.${x.subtipo}`] || null;
-      out.ativas.push({ funcao: nome, d: FUNCAO_PARA_D[nome], sub: sub2 });
+      const sub3 = x.subsubtipo && SUBTIPO_PARA_D[`${nome}.${x.subtipo}.${x.subsubtipo}`] || SUBTIPO_PARA_D[`${nome}.${x.subtipo}`] || null;
+      out.ativas.push({ funcao: nome, d: FUNCAO_PARA_D[nome], sub: sub3 });
     }
     const rep = fn.representar || {};
     const fala = f.tipo === "dialogo" || rep.ativo && ["fala_direta", "fala_relatada", "fala_livre"].includes(rep.subtipo);
     let d = FUNCAO_PARA_D[f.dominante] || "D1";
-    let sub = null;
+    let sub2 = null;
     let dominante = f.dominante;
     if ((d === "D7" || d === "D8") && f.tipo === "narracao") {
       const cont = Object.keys(FUNCAO_PARA_D).filter((n) => !["focalizar", "estruturar"].includes(n) && fn[n]?.ativo).sort((a, b) => fn[b].score - fn[a].score)[0];
@@ -6133,61 +6133,61 @@ N11.extincao 0.5: sumir desaparecer
       d = "D5";
       if (f.tipo === "dialogo") {
         const t = falaPura(f);
-        sub = atoDeFala(t);
+        sub2 = atoDeFala(t);
         const verboFala = (f.texto.match(/[—–]\s*(\p{L}+)\s+[\p{Lu}]/u) || [])[1] || "";
-        if (/^(ordenou|mandou|exigiu|implorou|suplicou|pediu)$/.test(verboFala)) sub = "D5.3";
-        else if (/^(perguntou|indagou)$/.test(verboFala)) sub = "D5.2";
-        else if (/^(prometeu|jurou|ameaçou)$/.test(verboFala)) sub = "D5.4";
-        else if (/^(agradeceu|desculpou-se|xingou|praguejou)$/.test(verboFala)) sub = "D5.5";
+        if (/^(ordenou|mandou|exigiu|implorou|suplicou|pediu)$/.test(verboFala)) sub2 = "D5.3";
+        else if (/^(perguntou|indagou)$/.test(verboFala)) sub2 = "D5.2";
+        else if (/^(prometeu|jurou|ameaçou)$/.test(verboFala)) sub2 = "D5.4";
+        else if (/^(agradeceu|desculpou-se|xingou|praguejou)$/.test(verboFala)) sub2 = "D5.5";
         out.modo = "direto";
         out.fala = t;
       } else {
-        sub = atoRelatado(f.texto);
+        sub2 = atoRelatado(f.texto);
         out.modo = rep.subtipo === "fala_livre" ? "indireto livre" : "indireto";
       }
       out.enunciador = contexto.falante || null;
     } else if (/\b(conversaram|discutiram|falaram|negociaram|trocaram palavras)\b/i.test(f.texto) && !fn.interiorizar?.ativo) {
       d = "D5";
-      sub = "D5.1";
+      sub2 = "D5.1";
       out.modo = "narrativizado";
     } else {
       const ativ = out.ativas.find((a) => a.d === d && dominante === a.funcao);
-      sub = ativ?.sub || null;
+      sub2 = ativ?.sub || null;
       if (d === "D1") {
         const tipos = new Set(sits.filter((s) => !s.relatado).map((s) => s.tipo));
         const muda = sits.some((s) => s.muda);
-        sub = tipos.has("PRO") ? "D1.5" : muda && tipos.has("EVE") ? "D1.4" : tipos.has("ACA") ? "D1.2" : tipos.has("EVE") ? "D1.1" : tipos.has("EST") ? "D1.3" : sub || "D1.2";
+        sub2 = tipos.has("PRO") ? "D1.5" : muda && tipos.has("EVE") ? "D1.4" : tipos.has("ACA") ? "D1.2" : tipos.has("EVE") ? "D1.1" : tipos.has("EST") ? "D1.3" : sub2 || "D1.2";
       }
       if (d === "D3") {
-        if (u(/\b(porque|pois|já que|uma vez que|visto que|por causa d)/i).test(f.texto)) sub = "D3.4a";
-        else if (u(/\b(é preciso|era preciso|deve-se|devia-se|basta|primeiro,|para isso)/i).test(f.texto)) sub = "D3.4b";
-        else if (u(/^\s*(se|caso)\b|\b(a menos que|desde que|contanto que)\b/i).test(f.texto)) sub = "D3.4c";
-        else if (u(/\b(para que|a fim de que|com o objetivo de)\b/i).test(f.texto)) sub = "D3.4d";
-        else sub = sub || "D3.1";
+        if (u(/\b(porque|pois|já que|uma vez que|visto que|por causa d)/i).test(f.texto)) sub2 = "D3.4a";
+        else if (u(/\b(é preciso|era preciso|deve-se|devia-se|basta|primeiro,|para isso)/i).test(f.texto)) sub2 = "D3.4b";
+        else if (u(/^\s*(se|caso)\b|\b(a menos que|desde que|contanto que)\b/i).test(f.texto)) sub2 = "D3.4c";
+        else if (u(/\b(para que|a fim de que|com o objetivo de)\b/i).test(f.texto)) sub2 = "D3.4d";
+        else sub2 = sub2 || "D3.1";
       }
       if (d === "D4") {
-        if (!sub) sub = "D4.2";
-        if (u(/\b(planejou|planejava|traçou um plano|calculou|primeiro .{2,40} depois)\b/i).test(f.texto)) sub = "D4.10";
-        else if (u(/\b(pretendia|tinha a intenção|tencionava|estava decidid[oa] a|ia +\p{L}+r)\b/i).test(f.texto) && sub === "D4.7") sub = "D4.8";
-        if (fn.focalizar?.ativo && fn.focalizar.subtipo === "percepcao" && !fn.interiorizar?.subtipo) sub = "D4.1";
+        if (!sub2) sub2 = "D4.2";
+        if (u(/\b(planejou|planejava|traçou um plano|calculou|primeiro .{2,40} depois)\b/i).test(f.texto)) sub2 = "D4.10";
+        else if (u(/\b(pretendia|tinha a intenção|tencionava|estava decidid[oa] a|ia +\p{L}+r)\b/i).test(f.texto) && sub2 === "D4.7") sub2 = "D4.8";
+        if (fn.focalizar?.ativo && fn.focalizar.subtipo === "percepcao" && !fn.interiorizar?.subtipo) sub2 = "D4.1";
       }
-      if (d === "D6" && !sub) sub = dominante === "enunciar" ? "D6.5" : "D6.1";
-      if (d === "D2" && !sub) sub = "D2.5";
-      if (d === "D7" && !sub) sub = "D7.1";
-      if (d === "D8" && !sub) sub = "D8.3";
+      if (d === "D6" && !sub2) sub2 = dominante === "enunciar" ? "D6.5" : "D6.1";
+      if (d === "D2" && !sub2) sub2 = "D2.5";
+      if (d === "D7" && !sub2) sub2 = "D7.1";
+      if (d === "D8" && !sub2) sub2 = "D8.3";
     }
     if (!fala && f.tipo === "narracao" && ANTES.test(f.texto) && /\b(fora|foram|tinha|tinham|havia|haviam|\p{L}+ara|\p{L}+era|\p{L}+ira)\b/u.test(f.texto) && !fn.interiorizar?.ativo) {
       d = "D3";
-      sub = "D3.2";
+      sub2 = "D3.2";
     }
     if (f.tipo === "quebra" || f.tipo === "titulo") {
       d = "D8";
-      sub = "D8.3";
+      sub2 = "D8.3";
     }
     out.d = d;
-    out.sub = sub;
+    out.sub = sub2;
     out.nome = DISCURSO[d].nome;
-    out.subNome = sub ? DISCURSO[d.replace(/\..*/, "")]?.subs[sub] || DISCURSO[sub.slice(0, 2)]?.subs[sub] : null;
+    out.subNome = sub2 ? DISCURSO[d.replace(/\..*/, "")]?.subs[sub2] || DISCURSO[sub2.slice(0, 2)]?.subs[sub2] : null;
     const foc = fn.focalizar || {};
     out.foco = { quem: foc.quem || null, grau: contexto.grau };
     const est = fn.estruturar || {};
@@ -7543,6 +7543,63 @@ N11.extincao 0.5: sumir desaparecer
 
   // engine/src/prosa.js
   var NOMES_TXT = `
+m|amuleto|amuletos|peq|*
+m|relógio de bolso|relógios de bolso|peq met mini|*
+f|bússola|bússolas|peq met mini|*
+m|mapa|mapas|peq pap dobra|*
+m|diário|diários|peq pap|*
+m|caderno de anotações|cadernos de anotações|peq pap|*
+f|carta lacrada|cartas lacrada|peq pap dobra|*
+f|chave de ferro|chaves de ferro|peq met mini|*
+f|caixa de música|caixas de música|peq mad|*
+m|espelho de prata|espelhos de prata|peq met|*
+m|retrato|retratos|peq pap|*
+f|máscara|máscaras|peq mad|*
+m|lampião|lampiões|peq met luz|*
+m|sino|sinos|peq met|*
+f|flauta|flautas|peq mad|*
+m|cachimbo|cachimbos|peq mad|*
+f|bengala|bengalas|peq mad|*
+m|lenço bordado|lenços bordado|peq tec dobra|*
+m|manto|mantos|tec dobra|*
+m|chapéu|chapéus|peq tec|*
+m|cinto|cintos|peq tec|*
+m|sinete|sinetes|peq met mini|*
+f|pena de escrever|penas de escrever|peq mini|*
+m|ábaco|ábacos|peq mad|*
+f|balança|balanças|peq met|*
+f|luneta|lunetas|peq met|*
+m|candelabro|candelabros|met luz|*
+m|vaso antigo|vasos antigo|cer|*
+f|urna|urnas|cer|*
+m|relicário|relicários|peq met|*
+f|estatueta|estatuetas|peq ped|*
+f|boneca de pano|bonecas de pano|peq tec|*
+m|pião|piões|peq mad mini|*
+m|tabuleiro de xadrez|tabuleiros de xadrez|peq mad|*
+m|baralho|baralhos|peq pap|*
+f|moeda antiga|moedas antiga|peq met mini|*
+f|bolsa de moedas|bolsas de moedas|peq tec|*
+m|pente de marfim|pentes de marfim|peq mini|*
+m|frasco de perfume|frascos de perfume|peq vid|*
+m|frasco de remédio|frascos de remédio|peq vid|*
+f|caixa de chá|caixas de chá|peq mad|*
+f|garrafa de saquê|garrafas de saquê|peq vid|*
+f|partitura|partituras|peq pap|*
+m|quadro|quadros|mad|*
+f|colcha de retalhos|colchas de retalhos|tec dobra|*
+m|manuscrito|manuscritos|peq pap|*
+f|fotografia|fotografias|peq pap|*
+f|lanterna|lanternas|peq met luz|*
+f|vela de cera|velas de cera|peq cera luz|*
+f|caixa de cartas|caixas de cartas|peq mad pap|*
+m|álbum de fotografias|álbuns de fotografias|peq pap|*
+m|punhal|punhais|peq met|*
+f|adaga|adagas|peq met|*
+f|katana|katanas|met|*
+m|arco|arcos|mad|*
+m|cajado|cajados|mad|*
+m|rosário|rosários|peq mini|*
 f|xícara|xícaras|peq cer|casa escola
 m|bule|bules|peq cer|casa
 f|tigela|tigelas|peq cer|casa escola
@@ -7842,8 +7899,8 @@ arrumar||peq fixo
   var VERBOS = VERBOS_TXT.trim().split("\n").map((l) => {
     const [v, resto, cl] = l.split("|");
     const se = /^se /.test(v) || /-se\b/.test(v);
-    const partes = v.replace(/^se /, "").replace("-se", "").split(" ");
-    return { inf: partes[0], meio: partes.slice(1).join(" "), resto, cl: cl.split(" "), se };
+    const partes2 = v.replace(/^se /, "").replace("-se", "").split(" ");
+    return { inf: partes2[0], meio: partes2.slice(1).join(" "), resto, cl: cl.split(" "), se };
   });
   var GESTOS_TXT = `
 respirar fundo
@@ -8025,6 +8082,26 @@ pousar|pardal libélula corvo vespa
   };
   var TIPOS_PENSAMENTO = Object.keys(PENSAMENTOS);
 
+  // engine/src/motivos.js
+  var DESEJOS = {
+    poder: { nome: "poder", camada: "estima", passos: ["ganhar influência", "tomar decisões pelos outros", "controlar quem atrapalha"] },
+    independencia: { nome: "independência", camada: "realizacao", passos: ["decidir sozinho", "quebrar uma regra imposta", "sair de baixo de quem manda"] },
+    curiosidade: { nome: "curiosidade", camada: "realizacao", passos: ["investigar o que não entende", "perguntar a quem sabe", "testar uma ideia"] },
+    aceitacao: { nome: "aceitação", camada: "pertencimento", passos: ["ser aprovado", "evitar a crítica", "agradar quem importa"] },
+    ordem: { nome: "ordem", camada: "seguranca", passos: ["seguir a regra", "manter as coisas no lugar", "planejar antes de agir"] },
+    poupanca: { nome: "poupar e juntar", camada: "seguranca", passos: ["juntar recursos", "cobrar o que é devido", "não desperdiçar"] },
+    honra: { nome: "honra", camada: "estima", passos: ["cumprir a palavra", "defender o nome", "pagar uma dívida"] },
+    idealismo: { nome: "idealismo", camada: "realizacao", passos: ["mudar o que é injusto", "convencer os outros", "sacrificar-se por uma causa"] },
+    contato: { nome: "contato social", camada: "pertencimento", passos: ["fazer amigos", "passar tempo junto", "não ficar sozinho"] },
+    familia: { nome: "família", camada: "pertencimento", passos: ["proteger os seus", "cuidar de quem depende dele", "reunir quem se separou"] },
+    status: { nome: "status", camada: "estima", passos: ["ser reconhecido", "subir de posição", "mostrar o que vale"] },
+    vinganca: { nome: "vingança", camada: "estima", passos: ["descobrir quem fez", "encontrar", "confrontar", "fazer pagar"] },
+    romance: { nome: "romance", camada: "pertencimento", passos: ["aproximar-se", "declarar-se", "ficar junto"] },
+    comer: { nome: "comer", camada: "sobrevivencia", passos: ["conseguir comida", "dividir a mesa"] },
+    exercicio: { nome: "exercício físico", camada: "sobrevivencia", passos: ["treinar o corpo", "superar o próprio limite"] },
+    tranquilidade: { nome: "tranquilidade", camada: "seguranca", passos: ["evitar o perigo", "fugir do conflito", "achar um lugar seguro"] }
+  };
+
   // engine/src/obstaculos.js
   var O = (classe, forca, texto, vence, falha, revela) => ({ classe, forca, ativo: classe.startsWith("A"), texto, vence, falha, revela });
   var OBSTACULOS = {
@@ -8067,9 +8144,511 @@ pousar|pardal libélula corvo vespa
     ],
     viagem: [
       O("P1", 2, "A chuva transformou a estrada num rio de lama.", { superar: "seguiu a pé, com a água pela canela", contornar: "cortou caminho pelo morro" }, "a estrada os fez voltar", "persistência"),
-      O("P2", 1, "O dinheiro não dava para a passagem de todos.", { contornar: "trocou um favor pela viagem", aceitar: "foram em dois grupos" }, "alguém ficou para trás", "generosidade")
+      O("P2", 1, "O dinheiro não dava para a passagem de todos.", { contornar: "trocou um favor pela viagem", aceitar: "dividiu a viagem em duas levas" }, "alguém ficou para trás", "generosidade")
     ],
     cura: [O("P4", 2, "Ele não queria admitir o quanto estava machucado.", { superar: "deixou Shoko ver o ferimento inteiro", aceitar: "admitiu, a contragosto" }, "o ferimento piorou escondido", "orgulho")]
+  };
+
+  // engine/src/catalogos/vocab.js
+  var L2 = (s) => s.trim().split(/\s*;\s*/).filter(Boolean).map((x) => {
+    const [w, g, n] = x.split("|");
+    return { w, g: g || "m", p: n === "p" };
+  });
+  var VOCAB = {
+    parente: L2(`pai|m; mãe|f; irmão|m; irmã|f; avô|m; avó|f; tio|m; tia|f; primo|m; prima|f; filho|m; filha|f; sobrinho|m; sobrinha|f;
+    neto|m; neta|f; padrinho|m; madrinha|f; padrasto|m; madrasta|f; enteado|m; enteada|f; cunhado|m; cunhada|f; sogro|m; sogra|f;
+    bisavô|m; bisavó|f; irmão mais velho|m; irmã mais velha|f; irmão caçula|m; irmã caçula|f; meio-irmão|m; meia-irmã|f;
+    pai adotivo|m; mãe adotiva|f; noivo|m; noiva|f; marido|m; esposa|f; tio-avô|m; tia-avó|f`),
+    laco: L2(`mestre|m; mestra|f; amigo de infância|m; amiga de infância|f; discípulo|m; discípula|f; protetor|m; protetora|f;
+    companheiro de armas|m; companheira de armas|f; antigo rival|m; antiga rival|f; melhor amigo|m; melhor amiga|f; primeiro amor|m;
+    benfeitor|m; benfeitora|f; velho aliado|m; velha aliada|f; antigo mestre|m; parceiro de viagem|m; parceira de viagem|f;
+    vizinho de sempre|m; vizinha de sempre|f; colega de turma|m; padrinho de batismo|m; ama de leite|f; tutor|m; tutora|f`),
+    posse: L2(`espada|f; adaga|f; arco|m; lança|f; escudo|m; armadura|f; elmo|m; anel|m; colar|m; broche|m; pulseira|f; medalhão|m;
+    amuleto|m; talismã|m; relógio de bolso|m; bússola|f; mapa|m; diário|m; caderno de anotações|m; carta lacrada|f; livro de orações|m;
+    grimório|m; pergaminho|m; chave de ferro|f; cofre|m; caixa de música|f; espelho de prata|m; retrato|m; máscara|f; coroa|f; cetro|m;
+    cálice|m; lampião|m; sino|m; flauta|f; violino|m; alaúde|m; tambor|m; cachimbo|m; bengala|f; cajado|m; leque|m; lenço bordado|m;
+    manto|m; capa|f; chapéu|m; luvas|f|p; botas|f|p; cinto|m; selo da família|m; sinete|m; estandarte|m; brasão|m; pena de escrever|f;
+    tinteiro|m; ábaco|m; balança|f; astrolábio|m; luneta|f; candelabro|m; vaso antigo|m; urna|f; relicário|m; terço|m; rosário|m;
+    estatueta|f; boneca de pano|f; cavalo de madeira|m; pião|m; tabuleiro de xadrez|m; baralho|m; dado de osso|m; moeda antiga|f;
+    bolsa de moedas|f; colar de pérolas|m; brinco|m; diadema|m; tiara|f; pente de marfim|m; frasco de perfume|m; frasco de veneno|m;
+    frasco de remédio|m; caixa de chá|f; garrafa de vinho|f; barco|m; carroça|f; cavalo|m; égua|f; falcão|m; cão de caça|m;
+    receita da avó|f; partitura|f; quadro|m; tapeçaria|f; colcha de retalhos|f; manuscrito|m; contrato|m; testamento|m; título de posse|m;
+    escritura|f; certidão|f; lista de nomes|f; código cifrado|m; chave do cofre|f; anel de noivado|m; aliança|f; medalha|f; troféu|m;
+    sabre|m; machado|m; martelo|m; foice|f; besta|f; punhal|m; mosquete|m; pistola|f; arpão|m; rede de pesca|f; bigorna|f;
+    lanterna|f; vela de cera|f; sinete de ouro|m; caixa de cartas|f; álbum de fotografias|m; fotografia|f; mecha de cabelo|f`),
+    bem: L2(`honra|f; nome|m; título|m; herança|f; terra|f; casa da família|f; posto|m; cargo|m; lugar no conselho|m; liberdade|f;
+    reputação|f; fortuna|f; palavra dada|f; confiança do povo|f; direito ao trono|m; comando da tropa|m; oficina do pai|f;
+    loja da família|f; fazenda|f; barco da família|m; lugar na escola|m; cadeira de mestre|f; voto|m; licença|f; bênção|f;
+    paz da aldeia|f; colheita|f; rebanho|m; ofício|m; saúde|f; memória|f; voz|f; visão|f; juventude|f; tempo|m`),
+    lugar: L2(`aldeia|f; vila|f; cidade natal|f; capital|f; porto|m; fortaleza|f; castelo|m; templo|m; santuário|m; mosteiro|m;
+    biblioteca|f; arquivo|m; mercado|m; taverna|f; estalagem|f; ponte|f; farol|m; mina|f; floresta|f; pântano|m; deserto|m;
+    montanha|f; vale|m; ilha|f; caverna|f; ruína|f; cemitério|m; prisão|f; palácio|m; quartel|m; escola|f; academia|f; hospital|m;
+    fábrica|f; estação|f; porão|m; sótão|m; jardim|m; poço|m; torre|f; muralha|f; fronteira|f; estrada velha|f; rio|m; lago|m;
+    praia|f; campo|m; fazenda|f; moinho|m; oficina|f; forja|f; casa de banhos|f; teatro|m; arena|f; praça|f; beco|m; cais|m;
+    estaleiro|m; armazém|m; celeiro|m; estábulo|m; capela|f; catedral|f; sala do trono|f; salão do conselho|m; cripta|f; catacumbas|f|p;
+    passagem secreta|f; jardim interno|m; observatório|m; ateliê|m; laboratório|m; enfermaria|f; acampamento|m; aldeia vizinha|f;
+    cidade portuária|f; posto de fronteira|m; casa abandonada|f; casa de chá|f; pousada|f; feira|f; bosque|m; desfiladeiro|m;
+    cachoeira|f; gruta|f; colina|f; planície|f; ilha distante|f; cidade em ruínas|f; vila de pescadores|f; mosteiro da montanha|m`),
+    pessoa: L2(`ferreiro|m; curandeira|f; mercador|m; capitão|m; guarda|m; soldado|m; sacerdote|m; sacerdotisa|f; monge|m; juiz|m; escrivão|m;
+    ladrão|m; ladra|f; contrabandista|m; mercenário|m; mercenária|f; caçador|m; caçadora|f; pescador|m; marinheiro|m; médico|m; médica|f;
+    professora|f; professor|m; viúva|f; viúvo|m; órfão|m; órfã|f; estrangeiro|m; estrangeira|f; espião|m; espiã|f; mensageiro|m;
+    conselheiro|m; conselheira|f; rainha|f; rei|m; príncipe|m; princesa|f; duque|m; duquesa|f; general|m; bibliotecária|f;
+    cartógrafo|m; alquimista|m; feiticeira|f; feiticeiro|m; bardo|m; cozinheira|f; taberneiro|m; estalajadeira|f; mendigo|m; carcereiro|m;
+    coveiro|m; parteira|f; tecelã|f; carpinteiro|m; pedreiro|m; padeiro|m; costureira|f; boticário|m; banqueiro|m; agiota|m;
+    governador|m; prefeito|m; xerife|m; detetive|m; jornalista|f; poeta|m; pintora|f; músico|m; ator|m; atriz|f; dançarina|f;
+    aprendiz de ferreiro|m; criada|f; mordomo|m; cocheiro|m; barqueiro|m; guia da montanha|m; eremita|m; peregrina|f; profeta|m;
+    vidente|f; herdeiro|m; herdeira|f; viajante|m; refugiada|f; desertor|m; pirata|m; capitã do porto|f; mestre de obras|m`),
+    grupo: L2(`clã|m; guilda|f; ordem|f; conselho|m; exército|m; bando|m; irmandade|f; seita|f; corte|f; família rival|f; tribo|f;
+    tripulação|f; guarnição|f; confraria|f; milícia|f; guarda da cidade|f; igreja|f; academia|f; companhia de comércio|f;
+    sociedade secreta|f; liga dos mercadores|f; casa nobre|f; ordem dos cavaleiros|f; escola rival|f; trupe de artistas|f;
+    quadrilha|f; cartel|m; sindicato|m; senado|m; tribunal|m; inquisição|f; resistência|f; rebeldes|m|p; nômades|m|p;
+    caçadores de recompensa|m|p; peregrinos|m|p; aldeões|m|p; anciãos|m|p; estudantes|m|p; soldados do rei|m|p`),
+    ameaca: L2(`lobo|m; urso|m; dragão|m; fantasma|m; espírito|m; demônio|m; maldição|f; praga|f; monstro|m; serpente gigante|f;
+    bando de saqueadores|m; assassino|m; caçador de cabeças|m; exército invasor|m; feiticeiro renegado|m; besta da floresta|f;
+    criatura do pântano|f; tirano|m; usurpador|m; impostor|m; traidor|m; chantagista|m; agiota|m; inquisidor|m; carrasco|m;
+    espírito vingativo|m; sombra sem rosto|f; doença sem nome|f; fera ferida|f; matilha|f`),
+    fenomeno: L2(`tempestade|f; nevasca|f; enchente|f; seca|f; incêndio|m; terremoto|m; neblina|f; epidemia|f; eclipse|m; inverno longo|m;
+    fome|f; guerra|f; revolta|f; geada|f; ventania|f; maré alta|f; deslizamento|m; nevoeiro|m; chuva de granizo|f; onda de calor|f;
+    escuridão|f; avalanche|f; ciclone|m; peste|f; colheita perdida|f`),
+    valor: L2(`lealdade|f; justiça|f; verdade|f; tradição|f; liberdade|f; honra|f; misericórdia|f; dever|m; família|f; fé|f;
+    coragem|f; humildade|f; ambição|f; ordem|f; compaixão|f; obediência|f; independência|f; sabedoria|f; beleza|f; trabalho|m`),
+    parte: L2(`mãos|f|p; dedos|m|p; ombros|m|p; peito|m; garganta|f; estômago|m; joelhos|m|p; pernas|f|p; nuca|f; rosto|m; olhos|m|p;
+    lábios|m|p; maxilar|m; voz|f; respiração|f; coração|m; testa|f; costas|f|p; pescoço|m; punhos|m|p; pálpebras|f|p; queixo|m; ventre|m`),
+    intensificador: L2(`sem parar|m; por um instante|m; de leve|m; com força|m; sem que ele quisesse|m; mais do que devia|m; por muito tempo|m; aos poucos|m`)
+  };
+  function sn(x, modo = "o") {
+    const g = x.g === "f", p = x.p;
+    const art = { o: g ? p ? "as" : "a" : p ? "os" : "o", um: g ? p ? "umas" : "uma" : p ? "uns" : "um", de: g ? p ? "das" : "da" : p ? "dos" : "do", em: g ? p ? "nas" : "na" : p ? "nos" : "no", a: g ? p ? "às" : "à" : p ? "aos" : "ao", por: g ? p ? "pelas" : "pela" : p ? "pelos" : "pelo", seu: g ? p ? "suas" : "sua" : p ? "seus" : "seu", nu: "" }[modo] ?? "";
+    return (art ? art + " " : "") + x.w;
+  }
+  var sub = (lista5, nomes) => {
+    const S = new Set(nomes.split(";").map((x) => x.trim()));
+    const r = VOCAB[lista5].filter((x) => S.has(x.w));
+    if (r.length !== S.size) throw new Error("subconjunto com palavra fora da lista: " + [...S].filter((w) => !r.some((x) => x.w === w)).join(", "));
+    return r;
+  };
+  Object.assign(VOCAB, {
+    bemPoder: sub("bem", "título; posto; cargo; lugar no conselho; direito ao trono; comando da tropa; voto; cadeira de mestre; licença"),
+    bemFamilia: sub("bem", "herança; terra; casa da família; oficina do pai; loja da família; fazenda; barco da família; nome; honra; rebanho; colheita"),
+    bemPessoal: sub("bem", "liberdade; saúde; memória; voz; visão; juventude; reputação; nome; ofício; tempo"),
+    pessoaPoder: sub("pessoa", "rei; rainha; duque; duquesa; governador; prefeito; general; juiz; xerife; conselheiro; banqueiro; agiota; capitão"),
+    pessoaRomance: sub("pessoa", "estrangeira; estrangeiro; princesa; príncipe; curandeira; bibliotecária; capitão; dançarina; músico; pintora; herdeira; herdeiro; viajante; poeta; professora; costureira; marinheiro; médica; feiticeira; atriz"),
+    lugarGrande: sub("lugar", "aldeia; vila; cidade natal; capital; porto; fortaleza; castelo; ilha; vila de pescadores; cidade portuária; aldeia vizinha; mosteiro da montanha"),
+    lugarDificil: sub("lugar", "deserto; montanha; pântano; floresta; desfiladeiro; ilha distante; planície; cidade em ruínas"),
+    lugarGuarda: sub("lugar", "fortaleza; castelo; templo; mosteiro; biblioteca; arquivo; prisão; palácio; quartel; cripta; catacumbas; torre; armazém; porão; sótão; caverna; ruína; casa abandonada; observatório; laboratório"),
+    escrita: sub("posse", "diário; caderno de anotações; carta lacrada; grimório; pergaminho; manuscrito; código cifrado; mapa; partitura; testamento; lista de nomes; livro de orações; receita da avó"),
+    ameacaHumana: sub("ameaca", "assassino; caçador de cabeças; tirano; usurpador; impostor; traidor; chantagista; agiota; inquisidor; carrasco; bando de saqueadores; exército invasor; feiticeiro renegado"),
+    posseValiosa: sub("posse", "espada; armadura; anel; colar de pérolas; medalhão; amuleto; talismã; mapa; grimório; cofre; coroa; cetro; cálice; selo da família; sinete; estandarte; relicário; moeda antiga; bolsa de moedas; diadema; testamento; título de posse; escritura; lista de nomes; código cifrado; chave do cofre; sinete de ouro; manuscrito; contrato; cavalo; barco; quadro; tapeçaria; sabre"),
+    fenomenoLongo: sub("fenomeno", "seca; inverno longo; fome; colheita perdida; guerra; enchente; peste; epidemia")
+  });
+  var PRAZOS = [{ texto: "", caps: null }, ...["antes do inverno", "antes da festa da colheita", "antes do casamento", "antes da lua cheia", "antes que a guerra chegue", "antes do fim do ano", "antes do julgamento", "antes que o navio parta", "antes da coroação", "antes que seja tarde", "em sete dias", "até o próximo verão", "antes que o segredo se espalhe", "antes da próxima tempestade", "antes que o dinheiro acabe"].map((t, k) => ({ texto: t, caps: [8, 15, 10, 4, 20, 25, 6, 5, 12, 3, 2, 30, 6, 7, 9][k] }))];
+
+  // engine/src/catalogos/esquema.js
+  var RX2 = /\{(?:(\w+):)?(\w+)\}/g;
+  var BASE = (slot) => slot.replace(/\d+$/, "");
+  function realizar(gen, valores) {
+    return gen.replace(RX2, (_, modo, slot) => {
+      const x = valores[slot];
+      if (!x) return slot;
+      if (!modo || modo === "o") return sn(x, "o");
+      if (["um", "de", "em", "a", "por", "nu", "seu"].includes(modo)) return sn(x, modo);
+      return modo + " " + sn(x, "o");
+    }).replace(/~(?:(\w+):)?([^|~]*)\|([^~]*)~/g, (_, slot, sg, pl) => (slot ? valores[slot] : Object.values(valores)[0])?.p ? pl : sg).replace(/\^(\w+):([^|^]*)\|([^^]*)\^/g, (_, slot, m, f) => valores[slot]?.g === "f" ? f : m).replace(/(^|\s)(por|de|em) (o|a|os|as)(?=\s)/g, (_, e, p, art) => e + CONTR[p][art]).replace(/\s+/g, " ").trim();
+  }
+  var CONTR = { por: { o: "pelo", a: "pela", os: "pelos", as: "pelas" }, de: { o: "do", a: "da", os: "dos", as: "das" }, em: { o: "no", a: "na", os: "nos", as: "nas" } };
+  function criarCatalogo(nome, esquemas, { listas = VOCAB, extras = [] } = {}) {
+    const prep = esquemas.map((e) => {
+      const slots = [...new Set([...e.gen.matchAll(RX2)].map((m) => m[2]))];
+      const fontes = slots.map((s) => {
+        const l = listas[e.listas && e.listas[s] || BASE(s)];
+        if (!l) throw new Error(`${nome}/${e.id}: lista "${s}" não existe`);
+        return l;
+      });
+      let n = 1;
+      for (const f of fontes) n *= f.length;
+      for (const x of extras) n *= x.valores.length;
+      return { ...e, slots, fontes, n };
+    });
+    const inicio = [];
+    let total = 0;
+    for (const p of prep) {
+      inicio.push(total);
+      total += p.n;
+    }
+    function item(i) {
+      i = (Math.floor(i) % total + total) % total;
+      let lo = 0, hi = prep.length - 1;
+      while (lo < hi) {
+        const mid = lo + hi + 1 >> 1;
+        if (inicio[mid] <= i) lo = mid;
+        else hi = mid - 1;
+      }
+      const e = prep[lo];
+      let r = i - inicio[lo];
+      const ext = {};
+      for (const x of extras) {
+        ext[x.nome] = x.valores[r % x.valores.length];
+        r = Math.floor(r / x.valores.length);
+      }
+      const valores = {};
+      const usados = /* @__PURE__ */ new Set();
+      e.slots.forEach((s, k) => {
+        const f = e.fontes[k];
+        let j = r % f.length;
+        r = Math.floor(r / f.length);
+        let v = f[j];
+        let guard = 0;
+        while (usados.has(v.w) && guard++ < f.length) v = f[++j % f.length];
+        usados.add(v.w);
+        valores[s] = v;
+      });
+      const texto = realizar(e.gen, valores) + (ext.prazo?.texto ? " " + ext.prazo.texto : "");
+      return { id: `${nome}:${i}`, catalogo: nome, esquema: e.id, generico: e.gen, texto, papeis: Object.fromEntries(Object.entries(valores).map(([k, v]) => [k, v.w])), valores, ...ext, ...e.meta };
+    }
+    const amostrar = (n, rnd = Math.random) => Array.from({ length: n }, () => item(Math.floor(rnd() * total)));
+    function sortear(filtro, rnd = Math.random, { uniforme = true } = {}) {
+      const ok = prep.map((p, k) => [p, k]).filter(([p]) => !filtro || filtro(p.meta || {}, p));
+      if (!ok.length) return null;
+      if (uniforme) {
+        const [p, k] = ok[Math.floor(rnd() * ok.length)];
+        return item(inicio[k] + Math.floor(rnd() * p.n));
+      }
+      const soma = ok.reduce((s, [p]) => s + p.n, 0);
+      let x = Math.floor(rnd() * soma);
+      for (const [p, k] of ok) {
+        if (x < p.n) return item(inicio[k] + x);
+        x -= p.n;
+      }
+      return null;
+    }
+    const esquemasDe = (filtro = () => true) => prep.filter((p) => filtro(p.meta || {}, p)).map((p) => ({ id: p.id, gen: p.gen, n: p.n, meta: p.meta }));
+    function contar(chave2) {
+      const por = {};
+      for (const p of prep) {
+        const k = chave2 ? p.meta?.[chave2] ?? "—" : p.id;
+        por[k] = (por[k] || 0) + p.n;
+      }
+      return { total, genericos: prep.length, por };
+    }
+    return { nome, total, item, amostrar, sortear, esquemasDe, contar, genericos: prep.length };
+  }
+
+  // engine/src/catalogos/index.js
+  var M = (desejo, orientacao, tipo, dominio, plano, sucesso, fracasso, opostos, lista5) => lista5.map(([gen, alvo], k) => ({ id: `${desejo}.${orientacao}.${k}`, gen, meta: { desejo, camada: DESEJOS[desejo]?.camada, orientacao, tipo, dominio, plano: Array.isArray(plano) ? plano[k] : plano, sucesso, fracasso, opostos, alvo } }));
+  var MOTIVOS2 = [
+    ...M("familia", "aproximar", "realizacao", "família", ["recuperar", "descobrir", "cumprir", "reunir", "reconciliar", "salvar"], "alegria", "tristeza", ["independencia", "poder"], [
+      ["recuperar {posse} {de:parente}", "{posse} {de:parente}"],
+      ["descobrir o paradeiro {de:parente}", "o paradeiro {de:parente}"],
+      ["cumprir a última vontade {de:parente}", "a última vontade {de:parente}"],
+      ["reunir a família {em:lugarGrande}", "a família"],
+      ["fazer as pazes {com:parente}", "{parente}"],
+      ["salvar {parente} {de:fenomeno}", "{parente}"]
+    ]),
+    ...M("familia", "manter", "preservacao", "família", ["proteger", "proteger", "pagar", "proteger"], "alivio", "medo", ["independencia"], [
+      ["proteger {parente} {de:ameaca}", "{parente}"],
+      ["manter {bemFamilia} nas mãos da família", "{bemFamilia}"],
+      ["pagar a dívida {de:parente}", "a dívida {de:parente}"],
+      ["manter {parente} longe {de:ameaca}", "{parente}"]
+    ]),
+    ...M("vinganca", "aproximar", "realizacao", "justiça pessoal", ["vingar", "vingar", "descobrir", "recuperar", "expor", "vingar"], "alivio", "raiva", ["tranquilidade", "aceitacao"], [
+      ["vingar a morte {de:parente}", "a morte {de:parente}"],
+      ["fazer {ameacaHumana} pagar pelo que fez {a:parente}", "{ameacaHumana}"],
+      ["descobrir quem incendiou {lugar}", "o incêndio {de:lugar}"],
+      ["recuperar {bemFamilia} que {grupo} ~grupo:tomou|tomaram~ {de:parente}", "{bemFamilia}"],
+      ["expor {pessoa} que traiu {parente}", "{pessoa}"],
+      ["punir {grupo} pela traição {de:laco}", "{grupo}"]
+    ]),
+    ...M("poder", "aproximar", "realizacao", "poder", ["conquistar", "derrubar", "conquistar", "conquistar"], "orgulho", "frustracao", ["tranquilidade", "idealismo"], [
+      ["tomar o controle {de:grupo}", "o controle {de:grupo}"],
+      ["derrubar {pessoaPoder} {de:lugarGrande}", "{pessoaPoder}"],
+      ["conquistar {bemPoder} {em:grupo}", "{bemPoder}"],
+      ["governar {lugarGrande}", "{lugarGrande}"]
+    ]),
+    ...M("poder", "manter", "preservacao", "poder", ["defender", "proteger"], "orgulho", "medo", ["idealismo"], [
+      ["impedir que {grupo} tome {lugarGrande}", "{lugarGrande}"],
+      ["manter {bemPoder} contra a ambição {de:grupo}", "{bemPoder}"]
+    ]),
+    ...M("independencia", "evitar", "delta", "liberdade", ["fugir", "fugir", "pagar", "recuperar", "fugir"], "alivio", "frustracao", ["familia", "ordem", "aceitacao"], [
+      ["sair de baixo das ordens {de:grupo}", "a liberdade"],
+      ["deixar {lugar} para sempre", "{lugar}"],
+      ["pagar a dívida {com:pessoa} e ficar livre", "a dívida"],
+      ["recuperar {bemPessoal}", "{bemPessoal}"],
+      ["fugir {de:grupo}", "a fuga"]
+    ]),
+    ...M("curiosidade", "aproximar", "realizacao", "saber", ["descobrir", "descobrir", "decifrar", "descobrir", "aprender", "descobrir"], "alegria", "frustracao", ["tranquilidade", "ordem"], [
+      ["descobrir a verdadeira origem {de:posse}", "a origem {de:posse}"],
+      ["descobrir o que aconteceu {em:lugar}", "o que aconteceu {em:lugar}"],
+      ["decifrar {escrita}", "{escrita}"],
+      ["encontrar a entrada secreta {de:lugarGuarda}", "a entrada secreta {de:lugarGuarda}"],
+      ["aprender o ofício {de:pessoa}", "o ofício {de:pessoa}"],
+      ["entender a fraqueza {de:ameaca}", "a fraqueza {de:ameaca}"]
+    ]),
+    ...M("aceitacao", "aproximar", "realizacao", "pertencimento", ["convencer", "convencer", "superar", "convencer"], "alegria", "vergonha", ["independencia"], [
+      ["ser aceito {por:grupo}", "{grupo}"],
+      ["conquistar o respeito {de:laco}", "o respeito {de:laco}"],
+      ["provar o próprio valor diante {de:grupo}", "o próprio valor"],
+      ["ganhar a bênção {de:parente}", "a bênção {de:parente}"]
+    ]),
+    ...M("ordem", "manter", "preservacao", "comunidade", ["defender", "defender", "reconstruir", "defender"], "alivio", "frustracao", ["independencia", "vinganca"], [
+      ["restaurar a paz {em:lugarGrande}", "a paz {em:lugarGrande}"],
+      ["fazer valer a lei {em:lugarGrande}", "a lei"],
+      ["reconstruir {lugar}", "{lugar}"],
+      ["organizar a defesa {de:lugarGrande} contra {ameaca}", "{lugarGrande}"]
+    ]),
+    ...M("poupanca", "manter", "instrumental", "dinheiro", ["pagar", "conseguir", "proteger", "pagar"], "alivio", "medo", ["honra", "idealismo"], [
+      ["pagar a dívida {de:parente}", "a dívida {de:parente}"],
+      ["juntar dinheiro para comprar {posse}", "{posse}"],
+      ["salvar {bemFamilia} da ruína", "{bemFamilia}"],
+      ["cobrar o que {pessoa} devia", "a dívida {de:pessoa}"]
+    ]),
+    ...M("honra", "aproximar", "realizacao", "honra", ["cumprir", "expor", "cumprir", "superar"], "orgulho", "vergonha", ["poupanca", "tranquilidade"], [
+      ["cumprir a promessa feita {a:parente}", "a promessa feita {a:parente}"],
+      ["limpar o nome {de:parente}", "o nome {de:parente}"],
+      ["devolver {posse} {a:pessoa}", "{posse}"],
+      ["vencer {laco} num duelo justo", "{laco}"]
+    ]),
+    ...M("idealismo", "aproximar", "delta", "justiça", ["derrubar", "derrubar", "defender", "convencer", "salvar"], "orgulho", "raiva", ["poder", "poupanca"], [
+      ["libertar {lugarGrande} {de:pessoaPoder}", "{lugarGrande}"],
+      ["acabar com a injustiça {de:grupo}", "a injustiça {de:grupo}"],
+      ["proteger os mais fracos {de:lugarGrande}", "os mais fracos"],
+      ["mudar as regras {de:grupo}", "as regras {de:grupo}"],
+      ["salvar {lugarGrande} {de:fenomeno}", "{lugarGrande}"]
+    ]),
+    ...M("contato", "aproximar", "prazer", "amizade", ["reconciliar", "reunir", "proteger", "convencer"], "alegria", "tristeza", ["independencia"], [
+      ["fazer as pazes {com:laco}", "{laco}"],
+      ["reencontrar {laco}", "{laco}"],
+      ["ficar ao lado {de:laco} até o fim", "{laco}"],
+      ["conquistar a amizade {de:pessoa}", "a amizade {de:pessoa}"]
+    ]),
+    ...M("status", "aproximar", "realizacao", "reconhecimento", ["superar", "conquistar", "superar", "superar"], "orgulho", "vergonha", ["tranquilidade"], [
+      ["vencer o torneio {de:lugarGrande}", "o torneio {de:lugarGrande}"],
+      ["ganhar {bemPoder}", "{bemPoder}"],
+      ["superar {laco}", "{laco}"],
+      ["ter o nome lembrado {em:lugarGrande}", "o próprio nome"]
+    ]),
+    ...M("romance", "aproximar", "prazer", "amor", ["convencer", "convencer", "proteger", "reunir"], "alegria", "tristeza", ["independencia", "honra"], [
+      ["conquistar o coração {de:pessoaRomance}", "o coração {de:pessoaRomance}"],
+      ["casar {com:pessoaRomance}", "{pessoaRomance}"],
+      ["proteger {pessoaRomance} {de:ameaca}", "{pessoaRomance}"],
+      ["reencontrar {pessoaRomance} {em:lugar}", "{pessoaRomance}"]
+    ]),
+    ...M("comer", "manter", "satisfacao", "sobrevivência", ["conseguir", "proteger"], "alivio", "medo", ["status"], [
+      ["conseguir comida para {lugarGrande} durante {fenomenoLongo}", "comida para {lugarGrande}"],
+      ["salvar a colheita {de:fenomeno}", "a colheita"]
+    ]),
+    ...M("exercicio", "aproximar", "realizacao", "corpo", ["superar", "atravessar", "superar"], "orgulho", "frustracao", ["tranquilidade"], [
+      ["vencer {pessoa} numa prova de força", "{pessoa}"],
+      ["atravessar {lugarDificil} a pé", "{lugarDificil}"],
+      ["treinar até superar {laco}", "{laco}"]
+    ]),
+    ...M("tranquilidade", "evitar", "crise", "segurança", ["fugir", "esconder", "fugir", "convencer", "proteger"], "alivio", "medo", ["vinganca", "status", "poder"], [
+      ["fugir {de:ameaca}", "{ameaca}"],
+      ["esconder {parente} {de:grupo}", "{parente}"],
+      ["encontrar um lugar seguro longe {de:ameaca}", "um lugar seguro"],
+      ["evitar a guerra entre {grupo} e {grupo2}", "a paz"],
+      ["manter {lugar} longe {de:fenomeno}", "{lugar}"]
+    ])
+  ];
+  var P = (nome, passos) => ({ nome, passos: passos.map(([op, x]) => ({ op, x })) });
+  var PLANOS = {
+    recuperar: [
+      P("investigar e tomar de volta", [["descobrir", "descobrir onde estava {A}"], ["deslocar", "chegar até {L}"], ["obter", "pegar {A} sem ser visto"], ["enfrentar", "escapar de quem guardava {A}"]]),
+      P("negociar", [["descobrir", "achar quem tinha {A}"], ["negociar", "oferecer uma troca justa por {A}"], ["convencer", "convencer {P} a cumprir o trato"]]),
+      P("desafiar o dono atual", [["preparar", "se preparar para disputar {A}"], ["enfrentar", "desafiar quem estava com {A}"], ["obter", "levar {A} de volta para casa"]])
+    ],
+    proteger: [
+      P("vigiar", [["preparar", "reforçar a guarda em volta de {A}"], ["descobrir", "descobrir de onde viria o perigo"], ["enfrentar", "enfrentar a primeira ameaça a {A}"]]),
+      P("esconder", [["esconder", "tirar {A} de vista"], ["deslocar", "levar {A} para {L}"], ["convencer", "convencer {P} a guardar o segredo"]]),
+      P("juntar defensores", [["reunir", "reunir gente disposta a defender {A}"], ["preparar", "treinar os voluntários"], ["enfrentar", "resistir ao primeiro ataque"]])
+    ],
+    descobrir: [
+      P("investigar", [["descobrir", "juntar as primeiras pistas sobre {A}"], ["convencer", "fazer {P} contar o que sabia"], ["descobrir", "ligar as pistas"], ["revelar", "confirmar a verdade sobre {A}"]]),
+      P("buscar a fonte", [["deslocar", "ir até {L}, onde havia registros"], ["obter", "conseguir acesso aos registros"], ["descobrir", "ler o que ninguém tinha lido sobre {A}"]])
+    ],
+    vingar: [
+      P("caçar o culpado", [["descobrir", "descobrir quem estava por trás de {A}"], ["deslocar", "seguir o rastro até {L}"], ["preparar", "se preparar para o confronto"], ["enfrentar", "confrontar o culpado"]]),
+      P("justiça em público", [["descobrir", "juntar provas sobre {A}"], ["convencer", "convencer {P} a testemunhar"], ["revelar", "expor o culpado diante de todos"]])
+    ],
+    conquistar: [
+      P("merecer", [["preparar", "provar que merecia {A}"], ["convencer", "ganhar o apoio de {P}"], ["revelar", "reivindicar {A} em público"]]),
+      P("disputar", [["descobrir", "conhecer os rivais na disputa por {A}"], ["enfrentar", "vencer o rival mais forte"], ["negociar", "firmar alianças para garantir {A}"]])
+    ],
+    fugir: [P("escapar", [["preparar", "planejar a saída em segredo"], ["obter", "conseguir o necessário para partir"], ["deslocar", "partir de noite, sem olhar para trás"], ["esconder", "apagar o próprio rastro"]])],
+    convencer: [
+      P("ganhar a confiança", [["convencer", "puxar conversa sem pressa"], ["cuidar", "ajudar quando ninguém pedia"], ["revelar", "dizer o que sentia de verdade"]]),
+      P("mostrar com fatos", [["preparar", "fazer algo que provasse o próprio valor"], ["revelar", "mostrar o resultado a quem importava"], ["convencer", "pedir, enfim, o que queria"]])
+    ],
+    salvar: [
+      P("curar", [["descobrir", "descobrir o que podia salvar {A}"], ["deslocar", "buscar o remédio em {L}"], ["cuidar", "cuidar até o perigo passar"]]),
+      P("resgatar", [["descobrir", "descobrir onde {A} corria perigo"], ["deslocar", "chegar a tempo"], ["enfrentar", "tirar {A} do perigo"]])
+    ],
+    reconciliar: [P("conversa franca", [["convencer", "procurar o outro depois de muito tempo"], ["revelar", "admitir o próprio erro"], ["negociar", "aceitar as condições para recomeçar"]])],
+    derrubar: [P("reunir a oposição", [["descobrir", "descobrir os segredos de {A}"], ["reunir", "reunir quem também queria a queda"], ["revelar", "expor {A} diante do povo"], ["enfrentar", "resistir à reação"]])],
+    defender: [
+      P("defesa", [["reunir", "reunir os moradores"], ["preparar", "erguer defesas para {A}"], ["enfrentar", "resistir ao ataque"]]),
+      P("acordo", [["descobrir", "descobrir o que o outro lado queria"], ["negociar", "propor um acordo"], ["convencer", "fazer todos aceitarem os termos"]])
+    ],
+    pagar: [
+      P("trabalho", [["preparar", "aceitar trabalho de qualquer tipo"], ["obter", "juntar o valor aos poucos"], ["negociar", "quitar {A} e pedir o recibo"]]),
+      P("novo acordo", [["convencer", "pedir mais prazo a {P}"], ["negociar", "oferecer outra forma de pagar {A}"]])
+    ],
+    cumprir: [P("promessa", [["preparar", "lembrar exatamente o que tinha prometido"], ["deslocar", "ir até onde a promessa levava"], ["decidir", "cumprir {A} mesmo quando custava caro"]])],
+    superar: [P("treino", [["preparar", "treinar todos os dias"], ["enfrentar", "testar a si mesmo contra {A}"], ["preparar", "corrigir o que tinha falhado"]])],
+    reunir: [P("reunir", [["descobrir", "descobrir onde cada um estava"], ["deslocar", "viajar atrás deles"], ["convencer", "convencer cada um a voltar"]])],
+    esconder: [P("sumir", [["esconder", "mudar de lugar sem avisar ninguém"], ["convencer", "inventar uma história que convencesse"], ["esconder", "manter a mentira de pé"]])],
+    decifrar: [P("decifrar", [["descobrir", "estudar {A} linha por linha"], ["deslocar", "procurar em {L} quem entendesse aquela escrita"], ["descobrir", "achar a chave que faltava"]])],
+    expor: [P("provas", [["descobrir", "juntar provas contra {A}"], ["esconder", "guardar as provas em lugar seguro"], ["revelar", "mostrar a verdade a quem importava"]])],
+    aprender: [P("aprendiz", [["convencer", "pedir para ser aceito como aprendiz"], ["preparar", "aprender o básico com paciência"], ["preparar", "fazer o primeiro trabalho sozinho"]])],
+    reconstruir: [P("obra", [["reunir", "juntar ajuda e material"], ["preparar", "erguer de novo {A}"], ["negociar", "convencer os vizinhos a voltar"]])],
+    atravessar: [P("travessia", [["preparar", "preparar a travessia"], ["deslocar", "atravessar {A}"], ["enfrentar", "sobreviver ao pior trecho"]])],
+    conseguir: [P("buscar", [["descobrir", "descobrir onde ainda havia o que faltava"], ["negociar", "trocar o que tinha pelo necessário"], ["deslocar", "trazer tudo de volta em segurança"]])]
+  };
+  var CENA_DA_OPERACAO = { descobrir: "investigacao", deslocar: "viagem", obter: "segredo", convencer: "conversa", negociar: "alianca", enfrentar: "luta", preparar: "treino", esconder: "segredo", revelar: "politica", cuidar: "cura", reunir: "alianca", decidir: "decisao" };
+  var OPERACOES = Object.keys(CENA_DA_OPERACAO);
+  var O2 = (classe, forca, vencer, gen) => ({ id: `${classe}.${gen.slice(0, 18)}`, gen, meta: { classe, ativo: classe.startsWith("A"), forca, vencer } });
+  var OBSTACULOS2 = [
+    O2("P1", 2, ["contornar", "superar"], "o caminho até {lugar} estava bloqueado por {um:fenomeno}"),
+    O2("P1", 3, ["superar", "aceitar"], "{lugar} ficava do outro lado {de:lugarDificil}"),
+    O2("P1", 2, ["contornar", "superar"], "a entrada {de:lugarGuarda} estava trancada por dentro"),
+    O2("P1", 2, ["contornar", "aceitar"], "{um:fenomeno} fechou as estradas que levavam {a:lugarGrande}"),
+    O2("P2", 2, ["contornar", "aceitar"], "faltava dinheiro para pagar {a:pessoa}"),
+    O2("P2", 2, ["contornar", "superar"], "era preciso {um:posse}, e não havia nenhum à mão"),
+    O2("P2", 1, ["contornar", "aceitar"], "ninguém {em:lugarGrande} ajudava sem receber antes"),
+    O2("P2", 3, ["superar", "aceitar"], "o tempo era curto: {fenomeno} chegaria antes"),
+    O2("P3", 3, ["contornar", "superar"], "a lei {de:grupo} proibia entrar {em:lugarGuarda}"),
+    O2("P3", 2, ["contornar", "aceitar"], "a tradição dizia que só {pessoaPoder} podia decidir aquilo"),
+    O2("P3", 2, ["superar", "aceitar"], "um juramento antigo {a:grupo} impedia o passo seguinte"),
+    O2("P4", 2, ["superar", "aceitar"], "o medo {de:ameaca} voltava toda noite"),
+    O2("P4", 2, ["superar", "aceitar"], "a culpa pelo que tinha acontecido {em:lugar} ainda pesava"),
+    O2("P4", 2, ["superar", "contornar"], "era difícil confiar em qualquer pessoa {de:grupo}"),
+    O2("P4", 1, ["aceitar", "superar"], "o corpo ainda não tinha se recuperado depois {de:fenomeno}"),
+    O2("P5", 2, ["contornar", "superar"], "ninguém sabia onde estava {posse}"),
+    O2("P5", 2, ["contornar", "superar"], "as únicas pistas tinham se perdido {em:fenomeno}"),
+    O2("P5", 2, ["contornar", "superar"], "{pessoa} mentia sobre o que tinha visto {em:lugar}"),
+    O2("P6", 1, ["aceitar", "contornar"], "{um:fenomeno} chegou sem aviso"),
+    O2("P6", 1, ["contornar", "aceitar"], "um mal-entendido {com:pessoa} atrasou tudo"),
+    O2("A1", 3, ["superar", "contornar"], "{ameaca} esperava {em:lugar}"),
+    O2("A1", 3, ["superar", "contornar"], "{pessoa} queria o mesmo e tinha chegado primeiro"),
+    O2("A2", 2, ["superar", "contornar"], "{laco} queria a mesma coisa e não ia ceder"),
+    O2("A3", 2, ["contornar", "superar"], "{parente} proibiu, com medo de perdê-lo"),
+    O2("A3", 2, ["superar", "contornar"], "{laco} achou a ideia perigosa demais e tentou impedir"),
+    O2("A4", 2, ["contornar", "superar"], "{grupo} ~grupo:vigiava|vigiavam~ cada passo"),
+    O2("A4", 2, ["contornar", "aceitar"], "{grupo} ~grupo:exigiu|exigiram~ uma permissão que levaria meses"),
+    O2("P1", 2, ["contornar", "superar"], "para chegar {a:lugarGuarda} era preciso passar {por:lugarDificil}"),
+    O2("P2", 2, ["contornar", "superar"], "{pessoa} {em:lugarGrande} só ajudava em troca {de:posseValiosa}"),
+    O2("P2", 2, ["aceitar", "contornar"], "a única pessoa que sabia o caminho era {pessoa}, e {pessoa2} vigiava cada passo dela"),
+    O2("P3", 2, ["contornar", "superar"], "o costume {de:lugarGrande} não deixava estrangeiros entrarem {em:lugarGuarda}"),
+    O2("P4", 2, ["superar", "aceitar"], "a lembrança {de:parente} voltava toda vez que via {um:posse}"),
+    O2("P5", 2, ["contornar", "superar"], "o mapa que levava {a:lugarGuarda} tinha se perdido {em:lugar}"),
+    O2("P5", 2, ["contornar", "superar"], "{pessoa} sabia a verdade, mas tinha medo {de:ameaca}"),
+    O2("P6", 1, ["aceitar", "contornar"], "{pessoa} o reconheceu {em:lugar} na pior hora"),
+    O2("A1", 3, ["superar", "contornar"], "{ameaca} tinha cercado {lugar}"),
+    O2("A1", 3, ["superar", "contornar"], "{pessoa} pagou {a:grupo} para impedir a passagem"),
+    O2("A3", 2, ["contornar", "superar"], "{parente} escondeu {posse} para que ele desistisse"),
+    O2("A4", 3, ["contornar", "superar"], "{grupo} ~grupo:fechou|fecharam~ {lugar} até segunda ordem")
+  ];
+  var C = (n, nome, gen, nivel) => ({ id: `polti${n}`, gen, meta: { situacao: n, nome, nivel } });
+  var CONFLITOS = [
+    C(1, "súplica", "{pessoa} implora proteção {a:pessoaPoder} contra {ameaca}", "social"),
+    C(2, "salvamento", "{laco} chega para salvar {parente} {de:ameaca}", "pessoal"),
+    C(3, "vingança de um crime", "{parente} persegue {pessoa} por um crime antigo {em:lugar}", "pessoal"),
+    C(4, "vingança entre parentes", "{parente} quer vingar {parente2} contra alguém da própria família", "pessoal"),
+    C(5, "perseguição", "{pessoa} foge {de:grupo} por algo que fez {em:lugar}", "social"),
+    C(6, "desastre", "{um:fenomeno} destrói {lugarGrande} e muda o poder {de:grupo}", "cósmico"),
+    C(7, "vítima da crueldade ou do azar", "{pessoa} perde tudo por causa {de:pessoaPoder}", "social"),
+    C(8, "revolta", "{grupo} ~grupo:se levanta|se levantam~ contra {pessoaPoder}", "social"),
+    C(9, "tentativa ousada", "{pessoa} tenta tomar {posseValiosa} ^posseValiosa:guardado|guardada^ {em:lugarGuarda}", "pessoal"),
+    C(10, "rapto", "{ameaca} leva {parente} para {lugarGuarda}", "pessoal"),
+    C(11, "enigma", "{pessoa} precisa decifrar {escrita} para não perder {bemPessoal}", "interno"),
+    C(12, "obter algo", "{pessoa} tenta obter {bemPoder} {de:grupo}, por astúcia ou força", "social"),
+    C(13, "ódio entre parentes", "{parente} e {parente2} se odeiam por causa {de:bemFamilia}", "pessoal"),
+    C(14, "rivalidade entre parentes", "{parente} e {parente2} disputam {bemFamilia}", "pessoal"),
+    C(15, "adultério que mata", "um caso escondido termina em morte {em:lugar}", "pessoal"),
+    C(16, "loucura", "{pessoa} perde o juízo depois {de:fenomeno}", "interno"),
+    C(17, "imprudência fatal", "um descuido {de:pessoa} custa a vida {de:parente}", "interno"),
+    C(18, "amor proibido sem saber", "dois apaixonados descobrem um laço de sangue que não sabiam {em:lugar}", "pessoal"),
+    C(19, "matar um parente sem saber", "{pessoa} fere {parente} sem reconhecê-lo", "pessoal"),
+    C(20, "sacrifício por um ideal", "{pessoa} abre mão {de:bemPessoal} pela {nu:valor}", "interno"),
+    C(21, "sacrifício pela família", "{pessoa} abre mão {de:bemPessoal} para salvar {parente}", "interno"),
+    C(22, "tudo por uma paixão", "{pessoa} sacrifica {bemFamilia} por amor {a:pessoaRomance}", "interno"),
+    C(23, "sacrificar quem se ama", "{pessoaPoder} precisa entregar {parente} {a:grupo}", "interno"),
+    C(24, "rivais desiguais", "{pessoa} disputa {pessoaRomance} {com:pessoaPoder}", "pessoal"),
+    C(25, "adultério", "a traição {de:laco} vem à tona {em:lugar}", "pessoal"),
+    C(26, "crimes de amor", "um amor que a lei {de:grupo} condena", "social"),
+    C(27, "descobrir a desonra de quem se ama", "{pessoa} descobre o que {parente} fez {em:lugar}", "interno"),
+    C(28, "amor impedido", "{grupo} ~grupo:impede|impedem~ o casamento {de:pessoa} {com:pessoaRomance}", "social"),
+    C(29, "amar um inimigo", "{pessoa} se apaixona por alguém {de:grupo} inimigo", "interno"),
+    C(30, "ambição", "{pessoa} faz de tudo {por:bemPoder}", "interno"),
+    C(31, "conflito com um deus", "{pessoa} desafia o que se diz sagrado {em:lugar}", "cósmico"),
+    C(32, "ciúme injusto", "{pessoa} desconfia {de:laco} sem motivo", "interno"),
+    C(33, "erro de julgamento", "{pessoaPoder} condena {pessoa} por engano", "social"),
+    C(34, "remorso", "{pessoa} não esquece o que fez {a:parente}", "interno"),
+    C(35, "reencontro", "{parente} reaparece {em:lugar} depois de anos", "pessoal"),
+    C(36, "perder quem se ama", "{pessoa} vê {parente} partir sem poder fazer nada", "interno")
+  ];
+  var partes = (nomes) => {
+    const S = new Set(nomes.split(";").map((x) => x.trim()));
+    return VOCAB.parte.filter((x) => S.has(x.w));
+  };
+  var LISTAS_EMO = { ...VOCAB, pTremor: partes("mãos; dedos; joelhos; pernas; voz; lábios; queixo; ombros; pálpebras"), pCalor: partes("rosto; testa; pescoço; nuca; peito"), pAperto: partes("peito; garganta; estômago; coração; ventre; punhos; maxilar"), pPeso: partes("ombros; costas; pernas; pálpebras; peito"), pVivo: partes("coração; peito; respiração; olhos; mãos"), pFrio: partes("mãos; dedos; nuca; estômago; costas; pernas") };
+  var E = (fam, gens) => gens.map(([gen, l], k) => ({ id: `${fam}.${k}`, gen, listas: { parte: l }, meta: { familia: fam } }));
+  var QUANDO_EMO = ["quando ouviu aquele nome", "quando a porta se abriu", "ao lembrar do que tinha acontecido", "diante de todos", "assim que ficou sozinho", "quando a carta chegou", "ao ver o estrago", "quando o outro olhou para ele", "no meio da conversa", "antes de responder", "quando entendeu o que aquilo queria dizer", "ao ouvir os passos no corredor", "quando o silêncio ficou comprido", "na hora de decidir", "quando a notícia se espalhou", "ao reconhecer aquela voz", "quando tudo acabou", "no instante em que pisou ali", "quando ninguém mais olhava", "ao lembrar da promessa"].map((w) => ({ w, g: "m", p: false }));
+  var INT_EMO = VOCAB.intensificador.filter((x) => !["de leve", "aos poucos"].includes(x.w));
+  LISTAS_EMO.quando = QUANDO_EMO;
+  LISTAS_EMO.intensificador = INT_EMO;
+  var EXPRESSOES2 = [
+    ...E("medo", [["{parte} ~tremia|tremiam~ {nu:intensificador} {nu:quando}", "pTremor"], ["{parte} ~gelou|gelaram~ {nu:quando}", "pFrio"], ["{parte} ~se apertou|se apertaram~ {nu:quando}", "pAperto"]]),
+    ...E("raiva", [["{parte} ~ardia|ardiam~ {nu:intensificador} {nu:quando}", "pCalor"], ["{parte} ~travou|travaram~ {nu:quando}", "pAperto"], ["{parte} ~tremia|tremiam~ de raiva {nu:quando}", "pTremor"]]),
+    ...E("tristeza", [["{parte} ~pesava|pesavam~ {nu:intensificador} {nu:quando}", "pPeso"], ["{parte} ~se fechou|se fecharam~ {nu:quando}", "pAperto"]]),
+    ...E("vergonha", [["{parte} ~queimava|queimavam~ {nu:intensificador} {nu:quando}", "pCalor"]]),
+    ...E("alegria", [["{parte} ~disparou|dispararam~ {nu:quando}", "pVivo"], ["{parte} ~ficou leve|ficaram leves~ {nu:quando}", "pPeso"]]),
+    ...E("alivio", [["{parte} ~relaxou|relaxaram~ {nu:quando}", "pPeso"], ["{parte} ~se soltou|se soltaram~ {nu:quando}", "pAperto"]]),
+    ...E("ansiedade", [["{parte} ~formigava|formigavam~ {nu:intensificador} {nu:quando}", "pFrio"], ["{parte} ~se apertou|se apertaram~ de novo {nu:quando}", "pAperto"]]),
+    ...E("culpa", [["{parte} ~pesou|pesaram~ {nu:quando}", "pPeso"], ["{parte} ~se encolheu|se encolheram~ {nu:quando}", "pAperto"]]),
+    ...E("surpresa", [["{parte} ~parou|pararam~ de repente {nu:quando}", "pVivo"]]),
+    ...E("determinacao", [["{parte} ~se firmou|se firmaram~ {nu:quando}", "pTremor"]])
+  ];
+  var D = (tipo, gen, lados) => ({ id: `${tipo}.${gen.slice(0, 14)}`, gen, meta: { tipo, lados } });
+  var DILEMAS = [
+    D("lealdade × verdade", "contar a verdade {a:grupo} ou proteger {laco}", ["honra", "contato"]),
+    D("dever × desejo", "cumprir o dever {com:grupo} ou ir atrás {de:pessoaRomance}", ["ordem", "romance"]),
+    D("eu × grupo", "salvar {parente} ou salvar {lugarGrande}", ["familia", "idealismo"]),
+    D("agora × depois", "aceitar {bemPoder} agora ou esperar {por:bemFamilia}", ["status", "familia"]),
+    D("dois bens", "ficar ao lado {de:laco} ou ao lado {de:parente}", ["contato", "familia"]),
+    D("dois males", "entregar {posseValiosa} {a:ameacaHumana} ou deixar {lugar} sem defesa", ["poupanca", "ordem"]),
+    D("vingança × perdão", "vingar {parente} ou perdoar {pessoa}", ["vinganca", "tranquilidade"]),
+    D("liberdade × família", "partir para longe {de:lugarGrande} ou cuidar {de:parente}", ["independencia", "familia"]),
+    D("ambição × lealdade", "aceitar a oferta {de:grupo} ou ficar {com:laco}", ["poder", "contato"]),
+    D("segurança × justiça", "ficar quieto e seguro ou denunciar {pessoaPoder}", ["tranquilidade", "idealismo"]),
+    D("saber × paz", "descobrir o que aconteceu {em:lugar} ou deixar o passado em paz", ["curiosidade", "tranquilidade"]),
+    D("honra × vida", "manter a palavra dada {a:pessoa} ou salvar a própria pele", ["honra", "tranquilidade"])
+  ];
+  var G = (tipo, gen, efeitos) => ({ id: `${tipo}.${gen.slice(0, 14)}`, gen, meta: { tipo, efeitos } });
+  var GATILHOS = [
+    G("perda", "a morte {de:parente}", ["luto", "novo objetivo: vingar ou cumprir a última vontade", "herança em disputa"]),
+    G("chegada", "a chegada {de:pessoa} {em:lugarGrande}", ["notícia", "desconfiança", "proposta"]),
+    G("ameaça", "a notícia de que {grupo} marchava para {lugarGrande}", ["medo", "preparar defesa", "fuga de moradores"]),
+    G("informação", "uma carta que revelava o paradeiro {de:parente}", ["viagem", "esperança"]),
+    G("desastre", "{um:fenomeno} {em:lugarGrande}", ["fome", "migração", "oportunidade para os gananciosos"]),
+    G("roubo", "o roubo {de:posse} {de:parente}", ["raiva", "investigação"]),
+    G("traição", "a traição {de:laco}", ["raiva", "desconfiança", "vínculo rompido"]),
+    G("oferta", "uma oferta {de:grupo} boa demais para ser verdade", ["tentação", "dilema"]),
+    G("prazo", "o aviso de que {bemFamilia} seria tomado em poucos dias", ["urgência", "medo"]),
+    G("descoberta", "a descoberta {de:escrita} ^escrita:escondido|escondida^ {em:lugarGuarda}", ["curiosidade", "novo mistério"])
+  ];
+  var SEGREDOS = ["quem matou {parente}", "o verdadeiro dono {de:posse}", "onde {grupo} ~grupo:escondia|escondiam~ {posseValiosa}", "o que {pessoa} fez {em:lugar} anos atrás", "a entrada secreta {de:lugarGuarda}", "quem traiu {grupo} por dentro", "por que {parente} foi embora", "a dívida que {parente} nunca contou"].map((gen, k) => ({ id: "seg" + k, gen, meta: { tipo: "segredo" } }));
+  var COMPROMISSOS = [["promessa", "prometer {a:parente} voltar antes {de:fenomeno}"], ["juramento", "jurar diante {de:grupo} defender {lugarGrande}"], ["dívida", "dever {posseValiosa} {a:pessoa}"], ["ameaça", "ameaçar contar o segredo {de:pessoa} {a:grupo}"], ["promessa", "prometer {a:laco} nunca mais mentir"], ["dívida", "dever a vida {a:pessoa}"]].map(([tipo, gen], k) => ({ id: "comp" + k, gen, meta: { tipo } }));
+  var FERIDAS = [["perdeu {parente} {em:fenomeno}", "nada do que se ama dura"], ["foi traído {por:laco}", "confiar é dar a faca para o outro"], ["cresceu {em:lugar} sem ninguém por perto", "é mais seguro não precisar de ninguém"], ["foi humilhado diante {de:grupo}", "só o poder protege da vergonha"], ["viu {lugarGrande} cair sem poder fazer nada", "quem é fraco não tem direito a nada"], ["foi expulso {de:grupo}", "nunca vai pertencer a lugar nenhum"], ["carregou a culpa pela morte {de:parente}", "não merece ser feliz"], ["foi abandonado por {parente}", "quem ama sempre vai embora"]].map(([gen, mentira], k) => ({ id: "fer" + k, gen, meta: { mentira } }));
+  var CATALOGOS = {
+    motivos: criarCatalogo("motivo", MOTIVOS2, { extras: [{ nome: "prazo", valores: PRAZOS }] }),
+    obstaculos: criarCatalogo("obstaculo", OBSTACULOS2),
+    conflitos: criarCatalogo("conflito", CONFLITOS),
+    expressoes: criarCatalogo("expressao", EXPRESSOES2, { listas: LISTAS_EMO }),
+    dilemas: criarCatalogo("dilema", DILEMAS),
+    gatilhos: criarCatalogo("gatilho", GATILHOS),
+    segredos: criarCatalogo("segredo", SEGREDOS),
+    compromissos: criarCatalogo("compromisso", COMPROMISSOS),
+    feridas: criarCatalogo("ferida", FERIDAS)
   };
 
   // engine/src/obra.js
@@ -8481,12 +9060,12 @@ pousar|pardal libélula corvo vespa
     const n3 = lex.n3 || [];
     const toks = [...f.texto.matchAll(/[\p{L}]+(?:-[\p{L}]+)*/gu)];
     const it = funcoes.interiorizar;
-    const acende = (sub, termo, pos, score) => {
+    const acende = (sub2, termo, pos, score) => {
       if (!it.ativo) {
         it.score = Math.max(it.score, score);
         it.ativo = it.score >= (limiares.interiorizar ?? limiar);
         it.modo = it.modo || 1;
-        it.subtipo = sub;
+        it.subtipo = sub2;
       }
       it.pistas = [...it.pistas || [], `interior pelo léxico: ${termo}`];
       if (!it.quem && pos != null && toks[pos]) {
@@ -8512,8 +9091,8 @@ pousar|pardal libélula corvo vespa
     const porFuncao = {};
     const forca = {};
     for (const a of lex.achados) {
-      const [fn, sub] = a.chave.split(".");
-      (porFuncao[fn] || (porFuncao[fn] = {}))[sub] = ((porFuncao[fn] || {})[sub] || 0) + a.peso;
+      const [fn, sub2] = a.chave.split(".");
+      (porFuncao[fn] || (porFuncao[fn] = {}))[sub2] = ((porFuncao[fn] || {})[sub2] || 0) + a.peso;
       forca[fn] = (forca[fn] || 0) + a.peso * (a.tipo === "l" ? 1 : a.tipo === "v" ? 0.7 : a.tipo === "x" ? 0.2 : 0.35);
     }
     for (const nome of FUNCOES) {
@@ -8537,26 +9116,26 @@ pousar|pardal libélula corvo vespa
           fn.ativo = fn.score >= (limiares[nome] ?? limiar);
         }
       }
-      let sub = null;
+      let sub2 = null;
       const ordem = Object.entries(subs).sort((a, b) => b[1] - a[1]);
-      if (ordem.length) sub = ordem[0][0];
+      if (ordem.length) sub2 = ordem[0][0];
       if (nome === "representar") {
-        if (f.tipo === "dialogo") sub = "fala_direta";
-        else if (!sub || sub === "fala_direta" && !subs.fala_relatada) sub = subs.fala_relatada ? "fala_relatada" : sub === "fala_direta" ? "fala_relatada" : sub || "acao";
+        if (f.tipo === "dialogo") sub2 = "fala_direta";
+        else if (!sub2 || sub2 === "fala_direta" && !subs.fala_relatada) sub2 = subs.fala_relatada ? "fala_relatada" : sub2 === "fala_direta" ? "fala_relatada" : sub2 || "acao";
       }
       if (nome === "estruturar" && fn.marca) {
-        sub = { quebra: "quebra", titulo: "titulo", analepse: "analepse", prolepse: "prolepse" }[fn.marca] || (fn.marca === "transicao" ? subs.transicao_espaco ? "transicao_espaco" : subs.paralela ? "paralela" : "elipse" : sub);
+        sub2 = { quebra: "quebra", titulo: "titulo", analepse: "analepse", prolepse: "prolepse" }[fn.marca] || (fn.marca === "transicao" ? subs.transicao_espaco ? "transicao_espaco" : subs.paralela ? "paralela" : "elipse" : sub2);
       }
-      if (nome === "focalizar" && f.tipo === "titulo" && fn.quem) sub = "cabecalho";
-      if (nome === "interiorizar" && pre.pergunta && f.tipo === "narracao" && !subs.memoria) sub = "duvida";
-      if (!sub) {
+      if (nome === "focalizar" && f.tipo === "titulo" && fn.quem) sub2 = "cabecalho";
+      if (nome === "interiorizar" && pre.pergunta && f.tipo === "narracao" && !subs.memoria) sub2 = "duvida";
+      if (!sub2) {
         for (const [pista, s] of PISTA_SUBTIPO[nome] || []) if ((fn.pistas || []).some((p) => p.includes(pista))) {
-          sub = s;
+          sub2 = s;
           break;
         }
       }
-      if (!sub && fn.ativo) sub = Object.keys(TAXONOMIA[nome].subtipos)[0];
-      fn.subtipo = fn.ativo ? sub : null;
+      if (!sub2 && fn.ativo) sub2 = Object.keys(TAXONOMIA[nome].subtipos)[0];
+      fn.subtipo = fn.ativo ? sub2 : null;
       if (fn.ativo && Object.keys(subs).length) fn.subtiposVotos = subs;
     }
   }

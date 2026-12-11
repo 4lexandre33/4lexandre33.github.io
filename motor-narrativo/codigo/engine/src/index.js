@@ -723,6 +723,8 @@ export { criarAfeto, EMOCOES, TEMPERAMENTO, TIPOS_PENSAMENTO } from './afeto.js'
 export { criarMotivos, DESEJOS, PERFIS, CAMADAS } from './motivos.js';
 export { criarObstaculos, OBSTACULOS, GATILHOS, GRAUS, CLASSES as CLASSES_OBSTACULO } from './obstaculos.js';
 export { medidasAfetivas } from './analiseobra.js';
+export { CATALOGOS, PLANOS, resumoDosCatalogos, contarPlanos, PAPEIS, VINCULOS, OPERACOES } from './catalogos/index.js';
+export { criarSaga } from './saga.js';
 export { Objetivos, ESTADOS, narrarTransicao } from './objetivos.js';
 export { criarEnredo } from './enredo.js';
 export { gerarObra } from './obra.js';

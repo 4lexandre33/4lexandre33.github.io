@@ -1018,3 +1018,37 @@ describe('v1.9 — coração: afeto, motivos, obstáculos, gatilhos, leitor de e
     for (const c of o.capitulos) c.frases.forEach((f, k) => { if (f.tipo === 'nucleo' && f.resultado === 'naoEPior') { const prox = c.frases.slice(k + 1, k + 4).find((x) => x.tipo === 'acao' && x.quem === 'G'); if (prox) expect(prox.texto).not.toMatch(/(^|\s)(riu|sorriu|risada)/); } });
   }, 120000);
 });
+
+describe('v2.0 — catálogos e saga', async () => {
+  const M = await import('../src/index.js');
+  it('catálogos: contagens acima das metas, ids estáveis, concordância', () => {
+    const R = M.resumoDosCatalogos();
+    expect(M.CATALOGOS.motivos.total).toBeGreaterThanOrEqual(500000);
+    expect(M.CATALOGOS.obstaculos.total + M.CATALOGOS.conflitos.total).toBeGreaterThanOrEqual(100000);
+    expect(M.CATALOGOS.dilemas.total).toBeGreaterThanOrEqual(10000);
+    expect(R.total).toBeGreaterThanOrEqual(1000000);
+    const a = M.CATALOGOS.motivos.item(123456), b = M.CATALOGOS.motivos.item(123456);
+    expect(a.texto).toBe(b.texto); expect(a.id).toBe(b.id);
+    let rnd = 1; const r = () => ((rnd = (rnd * 16807) % 2147483647) / 2147483647);
+    for (const k of Object.keys(M.CATALOGOS)) for (let i = 0; i < 300; i++) {
+      const t = M.CATALOGOS[k].sortear(null, r).texto;
+      expect(t).not.toMatch(/\{|\}|~|\^|undefined|\bpor o\b|\bpor a\b|\bcom com\b|\bde o\b|\bem o\b|\ba o\b/);
+    }
+  });
+  it('sorteio uniforme por esquema: nenhum esquema domina', () => {
+    let s = 7; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+    const cont = {}; for (let i = 0; i < 3000; i++) { const it = M.CATALOGOS.motivos.sortear(null, r); cont[it.esquema] = (cont[it.esquema] || 0) + 1; }
+    expect(Math.max(...Object.values(cont)) / 3000).toBeLessThan(0.1);
+  });
+  it('saga: livros, dilema decidido pelo leitor, oponente fora de cena, trama paralela, modo leve', () => {
+    const o = M.escreverObra({ capitulos: 22, semente: 'saga', sagaDesde: 3, leve: true, decisoes: { saga: ['b'] } });
+    const g = o.afeto.saga;
+    expect(g.livros.length).toBeGreaterThanOrEqual(1);
+    expect(g.decisoes.length).toBeGreaterThanOrEqual(1);
+    expect(g.decisoes[0].escolhida).toBe(g.decisoes[0].opcoes[1]);
+    expect(g.gerados.length).toBeGreaterThanOrEqual(1); expect(g.gerados[0].mentira).toBeTruthy();
+    expect(g.acoesOponente.length).toBeGreaterThanOrEqual(1);
+    expect(o.capitulos.some((c) => c.frases.some((f) => f.paralela))).toBe(true);
+    expect(o.capitulos.every((c) => c.frases.every((f) => f.tipo === 'nucleo'))).toBe(true);
+  }, 120000);
+});

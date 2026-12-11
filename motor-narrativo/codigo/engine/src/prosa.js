@@ -60,6 +60,63 @@ export function conj(inf, t = 'pp') {
 // classes: peq (pegável) fixo (estrutura) nat (natureza) ser (animal) sent (dá para sentar) pass (dá para atravessar)
 //          sub (dá para subir) abr (abre e fecha) pis (pisa-se) col (colhe-se) luz (dá luz) agua (é água) ilum (recebe luz)
 const NOMES_TXT = `
+m|amuleto|amuletos|peq|*
+m|relógio de bolso|relógios de bolso|peq met mini|*
+f|bússola|bússolas|peq met mini|*
+m|mapa|mapas|peq pap dobra|*
+m|diário|diários|peq pap|*
+m|caderno de anotações|cadernos de anotações|peq pap|*
+f|carta lacrada|cartas lacrada|peq pap dobra|*
+f|chave de ferro|chaves de ferro|peq met mini|*
+f|caixa de música|caixas de música|peq mad|*
+m|espelho de prata|espelhos de prata|peq met|*
+m|retrato|retratos|peq pap|*
+f|máscara|máscaras|peq mad|*
+m|lampião|lampiões|peq met luz|*
+m|sino|sinos|peq met|*
+f|flauta|flautas|peq mad|*
+m|cachimbo|cachimbos|peq mad|*
+f|bengala|bengalas|peq mad|*
+m|lenço bordado|lenços bordado|peq tec dobra|*
+m|manto|mantos|tec dobra|*
+m|chapéu|chapéus|peq tec|*
+m|cinto|cintos|peq tec|*
+m|sinete|sinetes|peq met mini|*
+f|pena de escrever|penas de escrever|peq mini|*
+m|ábaco|ábacos|peq mad|*
+f|balança|balanças|peq met|*
+f|luneta|lunetas|peq met|*
+m|candelabro|candelabros|met luz|*
+m|vaso antigo|vasos antigo|cer|*
+f|urna|urnas|cer|*
+m|relicário|relicários|peq met|*
+f|estatueta|estatuetas|peq ped|*
+f|boneca de pano|bonecas de pano|peq tec|*
+m|pião|piões|peq mad mini|*
+m|tabuleiro de xadrez|tabuleiros de xadrez|peq mad|*
+m|baralho|baralhos|peq pap|*
+f|moeda antiga|moedas antiga|peq met mini|*
+f|bolsa de moedas|bolsas de moedas|peq tec|*
+m|pente de marfim|pentes de marfim|peq mini|*
+m|frasco de perfume|frascos de perfume|peq vid|*
+m|frasco de remédio|frascos de remédio|peq vid|*
+f|caixa de chá|caixas de chá|peq mad|*
+f|garrafa de saquê|garrafas de saquê|peq vid|*
+f|partitura|partituras|peq pap|*
+m|quadro|quadros|mad|*
+f|colcha de retalhos|colchas de retalhos|tec dobra|*
+m|manuscrito|manuscritos|peq pap|*
+f|fotografia|fotografias|peq pap|*
+f|lanterna|lanternas|peq met luz|*
+f|vela de cera|velas de cera|peq cera luz|*
+f|caixa de cartas|caixas de cartas|peq mad pap|*
+m|álbum de fotografias|álbuns de fotografias|peq pap|*
+m|punhal|punhais|peq met|*
+f|adaga|adagas|peq met|*
+f|katana|katanas|met|*
+m|arco|arcos|mad|*
+m|cajado|cajados|mad|*
+m|rosário|rosários|peq mini|*
 f|xícara|xícaras|peq cer|casa escola
 m|bule|bules|peq cer|casa
 f|tigela|tigelas|peq cer|casa escola
@@ -733,7 +790,7 @@ export function criarProsa(rnd, escolher, hooks = {}) {
     const [g, n, preds] = ctx?.topicoObj || (ctx?.topico && (ASSUNTOS[ctx.topico[0]] || []).find((x) => x[1] === ctx.topico[1])) || um(as, 'ass' + tema);
     const o = `${g === 'f' ? 'a' : 'o'} ${n}`;
     const pr = um(preds, 'pred' + n);
-    const va = um(VIDA_ANTERIOR.acoes, 'va'), vq = um(VIDA_ANTERIOR.quando, 'vq');
+    const va = um(VIDA_ANTERIOR.acoes, 'va'); let vq = um(VIDA_ANTERIOR.quando, 'vq'); if (/domingo|todo dia|todo mês|cinco minutos/.test(va) && /domingo|todo dia|segunda|fim do mês/.test(vq)) vq = 'naquela outra cidade';
     const su = S || 'ele';
     const moldes = [
       () => `${cap1(o)} ${pr}, ${um(PECAS.pdir, 'pdir')}.`,

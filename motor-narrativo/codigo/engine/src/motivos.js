@@ -76,17 +76,23 @@ const SERVE = {
 };
 const serveDe = (chave) => { if (!chave) return null; for (const [k, v] of Object.entries(SERVE)) if (chave === k || chave.startsWith(k)) return v; return null; };
 
-export function criarMotivos(P, rnd, esc) {
+/** Desejo → qual "ser" do protagonista ele serve (para objetivos que vêm do catálogo). */
+const SER_DO_DESEJO_G = { familia: 'proteger', contato: 'proteger', romance: 'proteger', aceitacao: 'proteger', ordem: 'proteger', comer: 'proteger', tranquilidade: 'proteger', independencia: 'livre', curiosidade: 'livre', vinganca: 'livre', idealismo: 'livre', poupanca: 'livre', poder: 'forte', status: 'forte', exercicio: 'forte', honra: 'forte' };
+
+export function criarMotivos(P, rnd, esc, buscar = () => null) {
   const crenca = {}; // força da crença falsa (0–10) por personagem
+  const extras = {}; // perfis gerados durante a obra (saga)
   for (const id of Object.keys(PERFIS)) crenca[id] = 8;
-  const perfil = (id) => PERFIS[id] || null;
+  const perfil = (id) => PERFIS[id] || extras[id] || null;
+  const registrarPerfil = (id, p) => { extras[id] = p; crenca[id] = 8; };
   const importancia = (id, desejos) => { const p = perfil(id); if (!p || !desejos?.length) return 0.5; return Math.max(...desejos.map((d) => (p.desejos[d] || 3) / 10)); };
 
   /** Cadeia do objetivo até o SER: [ser, projeto?, arco?, cena]. Usa o campo pai dos objetivos do enredo. */
   function cadeia(g) {
     const niveis = []; let x = g, guard = 0;
-    while (x && guard++ < 6) { niveis.push({ nivel: x.escala === 'curto' ? 'cena' : x.escala === 'medio' ? 'arco' : 'projeto', descricao: x.descricao, chave: x.chave }); x = x.pai; }
-    const topo = niveis[niveis.length - 1]; const sv = serveDe(topo?.chave) || serveDe(g?.chave);
+    while (x && guard++ < 6) { niveis.push({ nivel: x.escala === 'curto' ? 'cena' : x.escala === 'medio' ? 'arco' : 'projeto', descricao: x.descricao, chave: x.chave, desejo: x.desejo }); x = typeof x.pai === 'string' ? buscar(x.pai) : x.pai; }
+    const topo = niveis[niveis.length - 1]; const comDesejo = niveis.find((n) => n.desejo);
+    const sv = serveDe(topo?.chave) || serveDe(g?.chave) || (comDesejo ? [(g?.dono || 'G') === 'G' ? SER_DO_DESEJO_G[comDesejo.desejo] || 'livre' : 'principal', [comDesejo.desejo]] : null);
     const dono = g?.dono || 'G'; const p = perfil(dono);
     if (sv && p?.ser?.[sv[0]]) niveis.push({ nivel: 'ser', descricao: p.ser[sv[0]], chave: 'ser:' + sv[0], desejos: sv[1] });
     return niveis;
@@ -127,5 +133,5 @@ export function criarMotivos(P, rnd, esc) {
   /** Ler o outro pela ferida dele (teoria da mente com base no perfil). */
   function lerFerida(o, S, nomeO) { const p = perfil(o); if (!p) return null; return esc([`${S} desconfiou que ${nomeO} acreditava, lá no fundo, que ${p.mentira}.`, `Havia alguma coisa em ${nomeO} que ${S} começava a entender: ${p.ferida}.`], 'lerF'); }
   const resumo = () => ({ perfis: Object.fromEntries(Object.entries(PERFIS).map(([k, p]) => [k, { desejos: p.desejos, ser: Object.values(p.ser), padroes: p.padroes, ferida: p.ferida, mentira: p.mentira, necessidade: p.necessidade, arco: p.arco, crencaFinal: crenca[k] }])) });
-  return { perfil, cadeia, serDe, pesoDe, dilema, crencaMuda, crenca: (id) => crenca[id], escolhaPelaCrenca, revelacao, lerFerida, resumo };
+  return { registrarPerfil, perfil, cadeia, serDe, pesoDe, dilema, crencaMuda, crenca: (id) => crenca[id], escolhaPelaCrenca, revelacao, lerFerida, resumo };
 }

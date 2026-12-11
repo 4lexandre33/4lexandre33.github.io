@@ -524,3 +524,68 @@ No site: painel "Coração" na Obra longa e "Emoções no texto" na seção de q
 - **Falas:** ficaram em 15,6% do texto, logo abaixo da faixa humana (16–44%), porque as frases de emoção tomam parte do espaço.
 - **Tramas paralelas:** ainda não existem.
 - **Perfis:** são do piloto (Jujutsu); outros universos usam o temperamento padrão.
+
+## v2.0 · Gerador de histórias de alto nível: catálogos, saga e obras de 1.000 capítulos
+
+**O que mudou.** Na v1.9, o enredo era o piloto escrito à mão. Ele tinha uns 60 capítulos de objetivos. Na v2.0, a obra continua sozinha a partir de catálogos e se organiza em livros.
+
+**Catálogos por esquema** (`engine/src/catalogos/`). Cada catálogo é um conjunto de esquemas genéricos escritos para o motor, como `recuperar {posse} {de:parente}`. Esses esquemas são preenchidos com um vocabulário curado, que tem gênero, número e subconjuntos de plausibilidade. O item *i* de um catálogo é calculado na hora, não guardado. Assim, cabem milhões de itens sem ocupar memória, e cada um tem um id estável. O sorteio é uniforme por esquema, para que os esquemas com mais combinações não dominem. As marcas `~sg|pl~` e `^m|f^` cuidam da concordância, e as contrações ("pela", "do", "na") são feitas depois do preenchimento.
+
+| Catálogo | Itens concretos | Esquemas genéricos |
+|---|---|---|
+| Motivos (16 desejos de Reiss × camadas de Maslow × orientação × prazo) | 912.080 | 76 |
+| Conflitos (as 36 situações de Polti, resumidas com palavras próprias) | 1.535.499 | 36 |
+| Obstáculos (passivos e ativos, com força e modo de vencer) | 96.245 | 39 |
+| Dilemas | 49.727 | 12 |
+| Segredos · compromissos · gatilhos | 10.044 · 8.459 · 7.600 | 8 · 6 · 10 |
+| Expressões emocionais | 5.420 | 19 |
+| Feridas, cada uma com sua crença falsa | 1.346 | 8 |
+| Planos concretos (método → passos → operação → cena) | ≈ 11,2 milhões | 33 |
+| **Total** | **≈ 13,85 milhões** | |
+
+**A saga** (`engine/src/saga.js`). Ela começa quando os objetivos do piloto acabam, ou no capítulo 60. A opção `sagaDesde` antecipa o início.
+
+- Cada livro tem 12 a 50 capítulos e uma pergunta dramática. O conflito vem de Polti.
+- Cada livro tem um antagonista gerado, com nome, ferida, crença falsa e um motivo oposto ao do protagonista. Também tem um aliado, que leva uma trama paralela.
+- **R1:** um dilema entre dois motivos escolhe o arco. O peso vem dos desejos, da crença falsa e do humor. O leitor pode forçar a escolha com `decisoes.saga`. O motivo perdido fica registrado como abandonado e cobra uma emoção.
+- **R2:** o oponente executa o plano dele fora de cena, um passo por vez.
+- **R3:** a trama paralela do aliado anda sozinha.
+- **R4:** os valores entram na avaliação (justiça e lealdade).
+- **R5:** com a crença falsa forte, o protagonista recusa ajuda e vai sozinho. Se falhar, aprende.
+- **R6:** os outros também têm arco.
+
+Os capítulos da saga têm o mesmo fôlego do piloto: 8–9 cenas, com a cena central do passo do plano.
+
+**Memória.** Os objetivos de cena agora fecham no fim da cena, e o conjunto de frases usadas é podado a cada 10 capítulos. No modo `leve`, que o site liga acima de 300 capítulos, cada capítulo pronto guarda só o texto.
+
+**Site.**
+- Painel **Saga**: livros, decisões, o oponente fora de cena, arcos dos outros, elenco gerado e um botão para baixar cada livro.
+- Seção **Catálogos**: contagem, sorteio, filtro por desejo e por palavra.
+- Botão **Parar**, com estimativa de tempo restante.
+- A última obra fica guardada no navegador (IndexedDB).
+
+**Medidas (v1.9 → v2.0).**
+
+| | v1.9 | v2.0 |
+|---|---|---|
+| 30 capítulos, semente gojo: nota média | 83,73 | 84,20 |
+| 30 capítulos, semente p: nota média | 83,35 | 84,82 |
+| 120 capítulos, semente p: nota média | 82,73 | 83,84 |
+| 120 capítulos, semente p, caps. 61–120: nota / capítulos abaixo de 80 | 82,51 / 13 | 83,91 / 2 |
+| 300 capítulos: núcleos repetidos no último trecho | 97,8% | 9,2% |
+| 300 capítulos: memória / segundos por capítulo | 348 MB / 1,43 s | 250 MB / 1,25 s |
+
+**Obra de 1.000 capítulos (Node, `tools/escala.mjs 1000 100`, modo leve).**
+- Tamanho e tempo: 5,16 milhões de palavras em 23,5 minutos (1,2 a 1,7 s por capítulo). 940 desses capítulos são da saga.
+- Emoções: 7,7 por capítulo, estáveis do começo ao fim.
+- Núcleos repetidos por bloco de 100 capítulos:
+
+| Capítulos | 1–100 | 101–200 | 201–300 | 401–500 | 601–700 | 801–900 | 901–1.000 |
+|---|---|---|---|---|---|---|---|
+| Núcleos repetidos | 35,8% | 4,1% | 9,2% | 21,1% | 24,6% | 27,6% | 33,2% |
+
+**Limites honestos.**
+- *Repetição da prosa:* a fração de 4-gramas novos ainda cai, de 48% no capítulo 100 para 17,9% no capítulo 1.000. A meta era 37%. As frases de ligação e de cenário vêm de bancos pequenos, e o léxico grande não entrou na prosa porque o sentido automático erra demais.
+- *Memória:* a medida chegou a 650 MB no fim, mas esse número inclui o conjunto de 4-gramas guardado pela própria ferramenta de medida. O consumo do motor sozinho não foi isolado.
+- *Expressões emocionais:* são 5.420, abaixo da meta de 20 mil.
+- *Não feito:* universo separado do motor (só existe o piloto Jujutsu); memória hierárquica; plantar e colher a centenas de capítulos de distância; personagens que envelhecem ou morrem; Web Worker; exportar em .epub; retomar uma obra parada.

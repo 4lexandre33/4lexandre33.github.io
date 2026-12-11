@@ -56,7 +56,7 @@ export const OBSTACULOS = {
   ],
   viagem: [
     O('P1', 2, 'A chuva transformou a estrada num rio de lama.', { superar: 'seguiu a pé, com a água pela canela', contornar: 'cortou caminho pelo morro' }, 'a estrada os fez voltar', 'persistência'),
-    O('P2', 1, 'O dinheiro não dava para a passagem de todos.', { contornar: 'trocou um favor pela viagem', aceitar: 'foram em dois grupos' }, 'alguém ficou para trás', 'generosidade'),
+    O('P2', 1, 'O dinheiro não dava para a passagem de todos.', { contornar: 'trocou um favor pela viagem', aceitar: 'dividiu a viagem em duas levas' }, 'alguém ficou para trás', 'generosidade'),
   ],
   cura: [O('P4', 2, 'Ele não queria admitir o quanto estava machucado.', { superar: 'deixou Shoko ver o ferimento inteiro', aceitar: 'admitiu, a contragosto' }, 'o ferimento piorou escondido', 'orgulho')],
 };
@@ -108,5 +108,10 @@ export function criarObstaculos(rnd, esc) {
     const porGatilho = {}; for (const g of gatilhos) porGatilho[g.tipo] = (porGatilho[g.tipo] || 0) + 1;
     return { obstaculos: usados.length, ativos, passivos, vencidos, porClasse, graus: Object.fromEntries(Object.entries(graus).map(([k, v]) => [k, GRAUS[Math.min(GRAUS.length - 1, v)]])), gatilhos: gatilhos.length, porGatilho, internos: gatilhos.filter((g) => g.origem === 'interno').length };
   }
-  return { para, resolver, adaptar, grau, gatilho, resumo, usados, lista: gatilhos };
+  /** Obstáculo do catálogo grande (Parte 24): ficha com classe, força e modos de vencer. */
+  function doCatalogo(it, tipo) {
+    const V = { contornar: 'achou outro jeito de passar', superar: 'insistiu até passar', aceitar: 'aceitou o limite e seguiu com o que tinha' };
+    return { classe: it.classe, forca: it.forca, ativo: it.ativo, texto: it.texto.charAt(0).toUpperCase() + it.texto.slice(1) + '.', vence: Object.fromEntries(it.vencer.map((k) => [k, V[k]])), falha: esc(['o obstáculo venceu dessa vez', 'não houve jeito de passar', 'o caminho continuou fechado'], 'falhaCat'), revela: '', tipo, contra: null, id: it.id };
+  }
+  return { doCatalogo, graus, para, resolver, adaptar, grau, gatilho, resumo, usados, lista: gatilhos };
 }

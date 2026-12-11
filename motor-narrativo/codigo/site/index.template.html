@@ -323,8 +323,17 @@ button.chip[aria-pressed=true]{background:var(--acc);color:var(--bg)}
         <label title="Restrição do autor: o protagonista não se fere nas lutas"><input id="obProt" type="checkbox"> Gojo não se fere</label>
         <label title="Escolha do autor: como termina o arco do assassino contratado">Destino de Toji <select id="obToji"><option value="derrota">derrota</option><option value="tregua">trégua</option><option value="conversao">vira aliado</option></select></label>
         <button class="bt" type="button" id="obGo">Escrever a obra</button>
+        <button class="bt" type="button" id="obParar" disabled>Parar</button>
+        <button class="bt" type="button" id="obUltima">Abrir a última obra guardada</button>
       </div>
+      <p class="mut" style="font-size:13px">Obras longas: depois que os objetivos do piloto se esgotam (ou do capítulo 60 em diante), a obra segue em livros gerados pelos catálogos — cada livro com pergunta dramática, conflito, antagonista com motivo próprio, aliado com trama paralela e arcos escolhidos por dilema. Acima de 300 capítulos, o modo leve guarda só o texto de cada capítulo para caber na memória. A obra pronta fica guardada neste navegador.</p>
       <div id="obOut"></div>
+    </section>
+    <section id="catalogos">
+      <h2>Catálogos <small>do abstrato ao concreto</small></h2>
+      <p class="mut">Motivos, obstáculos, conflitos (as 36 situações de Polti), dilemas, expressões emocionais, gatilhos, segredos, compromissos e feridas: esquemas escritos para o motor e preenchidos com um vocabulário curado. Cada item concreto é calculado pelo número, por isso cabem milhões sem ocupar memória.</p>
+      <div class="manip"><label>Catálogo <select id="catSel"></select></label><label>Desejo <select id="catDes"><option value="">todos</option></select></label><input id="catBusca" placeholder="filtrar por palavra" style="width:160px" aria-label="Filtrar por palavra"><button class="bt" type="button" id="catGo">Sortear 20</button></div>
+      <div id="catOut"></div>
     </section>
     <section id="qualidade">
       <h2>Qualidade do texto <small>contra prosa humana</small></h2>
@@ -1267,12 +1276,15 @@ function escreverObraTela() {
   $('obOut').innerHTML = '<p class="mut" id="obProg">Planejando a obra…</p>';
   $('obGo').disabled = true;
   // capítulo a capítulo: a página não trava, e dá para ver o progresso
-  const it = M.gerarObra(op); let feitos = 0; const t0 = performance.now();
+  if (N > 300) op.leve = true;
+  const it = M.gerarObra(op); let feitos = 0; const t0 = performance.now(); let parar = false;
+  $('obParar').disabled = false; $('obParar').onclick = () => { parar = true; };
   const passo = () => {
-    const r = it.next();
-    if (!r.done) { feitos++; $('obProg').textContent = `Escrevendo… capítulo ${feitos} de ${N} (${Math.round((performance.now() - t0) / 1000)} s)`; setTimeout(passo, 0); return; }
-    $('obGo').disabled = false;
-    montarObra(r.value, Math.round(performance.now() - t0));
+    const r = parar ? it.return() : it.next();
+    if (!r.done) { feitos++; const s0 = (performance.now() - t0) / 1000; $('obProg').textContent = `Escrevendo… capítulo ${feitos} de ${N} (${Math.round(s0)} s; faltam ~${Math.round(s0 / feitos * (N - feitos))} s)`; setTimeout(passo, 0); return; }
+    $('obGo').disabled = false; $('obParar').disabled = true;
+    if (!r.value) { $('obProg').textContent = `Parado no capítulo ${feitos}.`; return; }
+    montarObra(r.value, Math.round(performance.now() - t0)); guardarObra(r.value);
   };
   setTimeout(passo, 20);
 }
@@ -1280,7 +1292,7 @@ function montarObra(o, ms) {
   {
     ultimaObra = o;
     const opts = o.capitulos.map((c, i) => `<option value="${i}">${esc(c.titulo)} · ${c.palavras.toLocaleString('pt-BR')} palavras</option>`).join('');
-    const reg = o.registro.map((m) => `<div class="mut" style="margin:2px 0">Cap. ${m.capitulo} · <b>${esc(m.entidade)}</b> · ${esc(m.componente)}: ${esc(valorTxt(m.antes))} → <b>${esc(valorTxt(m.depois))}</b> (${esc(m.causa)})</div>`).join('');
+    const reg = (o.registro.length > 400 ? [{ capitulo: '…', entidade: `${o.registro.length - 400} mudanças anteriores`, componente: 'omitidas na tela', antes: '', depois: '', causa: 'estão no .json' }] : []).concat(o.registro.slice(-400)).map((m) => `<div class="mut" style="margin:2px 0">Cap. ${m.capitulo} · <b>${esc(m.entidade)}</b> · ${esc(m.componente)}: ${esc(valorTxt(m.antes))} → <b>${esc(valorTxt(m.depois))}</b> (${esc(m.causa)})</div>`).join('');
     $('obOut').innerHTML = `<p class="mut" style="margin:8px 0 4px">${o.capitulos.length} capítulos · <b>${o.palavras.toLocaleString('pt-BR')} palavras</b> · escritos em ${ms} ms · ${o.registro.length} mudanças no mundo da obra</p>
       <div class="manip"><button class="bt" type="button" id="obAnt" aria-label="Capítulo anterior">‹</button><select id="obSel" aria-label="Capítulo" style="flex:1;min-width:0">${opts}</select><button class="bt" type="button" id="obProx" aria-label="Próximo capítulo">›</button></div>
       <div class="manip"><button class="bt" type="button" id="obReler">Reler e conferir este capítulo</button><button class="bt" type="button" id="obEditor">Levar ao editor</button><button class="bt" type="button" id="obMd">Baixar a obra (.md)</button></div>
@@ -1291,6 +1303,7 @@ function montarObra(o, ms) {
       <details><summary>Memória da obra (o que mudou e por quê)</summary>${reg}</details>
       <details open><summary><b>Objetivos</b> — o que cada um quer, precisa e prometeu, e como terminou</summary>${painelObjetivos(o)}</details>
       <details><summary><b>Coração</b> — emoções, motivos, obstáculos e gatilhos</summary>${painelCoracao(o)}</details>
+      ${o.afeto?.saga?.livros?.length ? `<details open><summary><b>Saga</b> — livros, dilemas, oponentes e tramas paralelas</summary>${painelSaga(o)}</details>` : ''}
       <div id="obTexto" style="font:16px/1.6 Literata,Georgia,serif;margin-top:8px;max-height:520px;overflow:auto"></div>`;
     const mostrar = () => {
       const c = o.capitulos[Number($('obSel').value)];
@@ -1399,6 +1412,61 @@ function painelCoracao(o) {
     <h4 style="margin:10px 0 2px">Gatilhos</h4><p class="mut" style="font-size:13px">${ob.gatilhos} gatilhos (${ob.internos} internos): ${gat}.</p>
     <details><summary>Quem sabe o quê (${a.conhecimento.falasBarradas} falas barradas porque o personagem não sabia)</summary><ul style="font-size:13px;padding-left:18px">${fatos}</ul></details>`;
 }
+/** Painel da saga (Parte 24): livros, decisões por dilema, o oponente fora de cena, tramas paralelas, arcos dos outros, elenco gerado. */
+function painelSaga(o) {
+  const g = o.afeto.saga;
+  const livros = g.livros.map((l) => `<li><b>${esc(l.titulo)}</b> (caps. ${l.inicio}–${l.fim}) — ${esc(l.pergunta)} <span class="mut">Conflito: ${esc(l.conflito)}. Oponente: ${esc(l.oponente || '—')}, que queria ${esc(l.motivoOponente || '—')}. Trama paralela: ${esc(l.aliado || '—')}, que queria ${esc(l.motivoAliado || '—')}. ${l.arcos} arco(s). ${l.ganhou === true ? 'Pergunta respondida: sim.' : l.ganhou === false ? 'Pergunta respondida: não.' : 'Em aberto.'}</span> <button class="bt" type="button" data-livro="${l.n}" style="padding:1px 8px">baixar</button></li>`).join('');
+  const dec = g.decisoes.slice(-30).map((d) => `<li>cap. ${d.cap}: entre <i>${esc(d.opcoes[0])}</i> e <i>${esc(d.opcoes[1])}</i>, escolheu <b>${esc(d.escolhida)}</b> — ${esc(d.motivo)}.</li>`).join('');
+  const op = g.acoesOponente.slice(-20).map((a) => `<li>cap. ${a.cap} · ${esc(a.quem)} ${a.ok ? 'conseguiu' : 'tentou e falhou'}: ${esc(a.passo)}</li>`).join('');
+  const outros = g.arcosDosOutros.map((a) => `<li>cap. ${a.cap} · ${esc(a.quem)} (arco ${esc(a.arco)}): crença falsa em ${a.crenca}/10</li>`).join('') || '<li>—</li>';
+  const elenco = g.gerados.map((p) => `<li><b>${esc(p.nome)}</b> (${esc(p.papel)}) — desejos: ${esc(p.desejos.join(', '))}; ferida: ${esc(p.ferida)}; crença falsa: “${esc(p.mentira)}”; arco ${esc(p.arco)}</li>`).join('');
+  const cren = (o.afeto.escolhasPelaCrenca || []).length;
+  return `<p class="mut" style="font-size:13px">A saga começou no capítulo ${g.inicio}. ${g.livros.length} livro(s), ${g.decisoes.length} decisões por dilema, ${g.acoesOponente.length ? 'oponentes agindo fora de cena' : ''}; ${cren} vez(es) a crença falsa fez o protagonista recusar ajuda e ir sozinho.</p>
+    <ul style="font-size:13px;padding-left:18px">${livros}</ul>
+    <details><summary>Decisões (o dilema escolhe o próximo arco)</summary><ul style="font-size:13px;padding-left:18px">${dec || '<li>—</li>'}</ul></details>
+    <details><summary>O oponente fora de cena</summary><ul style="font-size:13px;padding-left:18px">${op || '<li>—</li>'}</ul></details>
+    <details><summary>Arcos dos outros (crença falsa ao longo da obra)</summary><ul style="font-size:13px;padding-left:18px">${outros}</ul></details>
+    <details><summary>Elenco gerado (${g.gerados.length})</summary><ul style="font-size:13px;padding-left:18px">${elenco}</ul></details>`;
+}
+/** Guarda a última obra no navegador (IndexedDB); falha em silêncio onde o armazenamento não existe. */
+function guardarObra(o) {
+  try {
+    const md = o.capitulos.map((c) => c.texto.replace(/^(Capítulo[^\n]*)/, '## $1')).join('\n\n');
+    const rq = indexedDB.open('mesa-do-narrador', 1);
+    rq.onupgradeneeded = () => rq.result.createObjectStore('obras');
+    rq.onsuccess = () => { try { const tx = rq.result.transaction('obras', 'readwrite'); tx.objectStore('obras').put({ quando: Date.now(), universo: o.universo, capitulos: o.capitulos.length, palavras: o.palavras, md }, 'ultima'); } catch (e) {} };
+  } catch (e) {}
+}
+$('obUltima')?.addEventListener('click', () => {
+  try {
+    const rq = indexedDB.open('mesa-do-narrador', 1);
+    rq.onupgradeneeded = () => rq.result.createObjectStore('obras');
+    rq.onsuccess = () => { try { const g = rq.result.transaction('obras').objectStore('obras').get('ultima'); g.onsuccess = () => { const x = g.result; if (!x) { $('obOut').innerHTML = '<p class="mut">Nenhuma obra guardada ainda.</p>'; return; } const a0 = document.createElement('a'); a0.href = URL.createObjectURL(new Blob([x.md], { type: 'text/markdown' })); a0.download = `obra-guardada-${x.capitulos}-capitulos.md`; $('obOut').innerHTML = `<p class="mut">Última obra guardada: ${x.capitulos} capítulos, ${x.palavras.toLocaleString('pt-BR')} palavras, de ${new Date(x.quando).toLocaleString('pt-BR')}. </p>`; a0.textContent = 'baixar (.md)'; $('obOut').appendChild(a0); }; } catch (e) {} };
+  } catch (e) { $('obOut').innerHTML = '<p class="mut">Este navegador não deixa guardar obras.</p>'; }
+});
+document.addEventListener('click', (ev) => {
+  const b = ev.target.closest?.('[data-livro]'); if (!b || !ultimaObra) return;
+  const l = ultimaObra.afeto.saga.livros.find((x) => String(x.n) === b.dataset.livro); if (!l) return;
+  const md = ultimaObra.capitulos.filter((c) => c.numero >= l.inicio && c.numero <= l.fim).map((c) => c.texto.replace(/^(Capítulo[^\n]*)/, '## $1')).join('\n\n');
+  const a0 = document.createElement('a'); a0.href = URL.createObjectURL(new Blob([`# ${l.titulo}\n\n${md}\n`], { type: 'text/markdown' })); a0.download = `livro-${l.n}.md`; document.body.appendChild(a0); a0.click(); a0.remove();
+});
+// Catálogos: contagem, amostra, filtro por desejo e por palavra
+(function () {
+  if (!$('catSel') || !M.CATALOGOS) return;
+  const R = M.resumoDosCatalogos();
+  const NOMES = { motivos: 'Motivos', obstaculos: 'Obstáculos', conflitos: 'Conflitos (Polti)', dilemas: 'Dilemas', expressoes: 'Expressões emocionais', gatilhos: 'Gatilhos', segredos: 'Segredos', compromissos: 'Compromissos', feridas: 'Feridas' };
+  $('catSel').innerHTML = Object.keys(M.CATALOGOS).map((k) => `<option value="${k}">${NOMES[k] || k} — ${M.CATALOGOS[k].total.toLocaleString('pt-BR')}</option>`).join('');
+  const porDesejo = {}; for (const e of M.CATALOGOS.motivos.esquemasDe()) porDesejo[e.meta.desejo] = (porDesejo[e.meta.desejo] || 0) + e.n;
+  $('catDes').innerHTML += Object.keys(porDesejo).sort().map((d) => `<option value="${d}">${(M.DESEJOS[d]?.nome || d)} — ${porDesejo[d].toLocaleString('pt-BR')} motivos</option>`).join('');
+  const go = () => {
+    const k = $('catSel').value, C = M.CATALOGOS[k], d = $('catDes').value, q = $('catBusca').value.trim().toLowerCase();
+    const itens = []; let tent = 0;
+    while (itens.length < 20 && tent++ < 4000) { const it = C.sortear(d && k === 'motivos' ? (mt) => mt.desejo === d : null); if (it && (!q || it.texto.toLowerCase().includes(q)) && !itens.some((x) => x.texto === it.texto)) itens.push(it); }
+    const meta = (it) => k === 'motivos' ? `${it.desejo} · ${it.camada} · ${it.orientacao} · ${it.tipo} · plano: ${it.plano}` : k === 'obstaculos' ? `${it.classe} · força ${it.forca} · ${it.vencer.join('/')}` : k === 'conflitos' ? `situação ${it.situacao}: ${it.nome} · ${it.nivel}` : k === 'dilemas' ? it.tipo : k === 'expressoes' ? it.familia : k === 'feridas' ? 'crença falsa: ' + it.mentira : (it.tipo || '');
+    $('catOut').innerHTML = `<p class="mut" style="font-size:13px">Total de itens concretos em todos os catálogos: <b>${R.total.toLocaleString('pt-BR')}</b> (inclui ${(R.planos?.total || 0).toLocaleString('pt-BR')} planos concretos e ${(R.cenas?.total || 0).toLocaleString('pt-BR')} cenas). Este catálogo: ${C.total.toLocaleString('pt-BR')} itens de ${R[k]?.genericos ?? '?'} esquemas genéricos.</p><ol style="font-size:13px;padding-left:22px">${itens.map((it) => `<li>${esc(it.texto)} <span class="mut">— ${esc(meta(it))} · <code>${esc(it.id)}</code></span></li>`).join('') || '<li>nada encontrado</li>'}</ol>`;
+  };
+  $('catGo').addEventListener('click', go); $('catSel').addEventListener('change', go); $('catDes').addEventListener('change', go);
+})();
 /** Painel de qualidade: nota, medidas com a faixa humana e erros de forma. */
 function painelQualidade(q) {
   const linhas = q.itens.map((i) => `<tr><td>${esc(i.nome)}</td><td>${i.valor}</td><td>${i.faixa.join(' – ')}</td><td style="color:${i.nota >= 100 ? 'inherit' : i.nota >= 50 ? '#b26b00' : '#b00020'}">${i.nota}</td></tr>`).join('');
