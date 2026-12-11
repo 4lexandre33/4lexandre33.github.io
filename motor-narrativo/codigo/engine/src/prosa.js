@@ -658,6 +658,7 @@ export function contrair(t) {
  */
 const PEGA = new Set(['pegar', 'segurar', 'guardar', 'apertar', 'recolher', 'esconder', 'erguer', 'girar', 'equilibrar', 'virar', 'arrastar', 'sacudir']);
 const SOLTA = new Set(['largar', 'devolver', 'espalhar', 'chutar']);
+import { adjetivoCabe, AJUSTE_POR_ADJ } from './seres.js';
 const POSSE = { donos: null, quem: null };
 // atributos que não podem valer juntos para a mesma coisa
 const CONFLITOS_ADJ = [
@@ -680,7 +681,7 @@ export function criarProsa(rnd, escolher, hooks = {}) {
   // coisas contáveis (portáteis e fixas) ficam com número e atributo fixos; seres e elementos soltos da paisagem
   // (corvos, folhas, pétalas, musgo) existem em quantidade, e "um corvo" / "os corvos" não se contradizem
   const COLETIVO = (n) => ['ser', 'nat', 'veg', 'pis', 'col'].some((c) => n.cl.includes(c)) && !n.cl.includes('fixo');
-  const I = (n, pl) => { if (!MUNDO.W) return null; const i = MUNDO.W.inst(n, pl); if (MUNDO.W.exp?.plLivre) return { pl, adjs: (i.adjs ||= []) }; return COLETIVO(n) ? { pl, adjs: (i.adjs ||= []), coletivo: true } : i; };
+  const I = (n, pl) => { if (!MUNDO.W) return null; const i = MUNDO.W.inst(n, pl); return COLETIVO(n) ? { pl, adjs: (i.adjs ||= []), coletivo: true, ref: i } : i; };
   const achar = (s) => NOMES.find((n) => n.s === s);
 
   /** Sintagma nominal: artigo + nome (+ adjetivo). */
@@ -689,8 +690,8 @@ export function criarProsa(rnd, escolher, hooks = {}) {
     let t = `${art(n, pl, def)} ${pl ? n.p : n.s}`;
     if (chance(adj)) {
       // a mesma coisa pode ganhar outros atributos, mas nunca um que contradiga o que já foi dito (polida × enferrujada)
-      const as = ADJETIVOS.filter((a) => a.cl.some((c) => n.cl.includes(c)) && ![a.m, a.f].some((x) => (' ' + n.s + ' ' + n.p + ' ').includes(' ' + x.split(' ')[0].slice(0, -1))) && (!i || MUNDO.W?.exp?.adjLivre || (i.adjs?.length >= (MUNDO.W?.exp?.capAdj || 3) ? i.adjs.includes(a.m) : compativel(i.adjs, a.m))));
-      if (as.length) { const a = um(as, 'adj'); if (i) { (i.adjs ||= []); if (!i.adjs.includes(a.m)) i.adjs.push(a.m); } t += ' ' + concordar(a, n.g, pl); }
+      const as = ADJETIVOS.filter((a) => a.cl.some((c) => n.cl.includes(c)) && ![a.m, a.f].some((x) => (' ' + n.s + ' ' + n.p + ' ').includes(' ' + x.split(' ')[0].slice(0, -1))) && (!i || ((i.adjs?.length >= 3 ? i.adjs.includes(a.m) : compativel(i.adjs, a.m)) && (MUNDO.W?.exp?.semComportamentos || adjetivoCabe(i.ref || i, a.m)))));
+      if (as.length) { const a = um(as, 'adj'); if (i) { (i.adjs ||= []); if (!i.adjs.includes(a.m)) { i.adjs.push(a.m); const aj = AJUSTE_POR_ADJ[a.m], e = i.ref || i; if (aj && e.attr && !MUNDO.W?.exp?.semComportamentos) e.attr[aj[0]] = aj[1]; } } t += ' ' + concordar(a, n.g, pl); }
     }
     return t;
   }
@@ -723,7 +724,7 @@ export function criarProsa(rnd, escolher, hooks = {}) {
   function ambiente(amb, tempo = 'pp') {
     for (let k = 0; k < 8; k++) {
       const a = um(AMBIENTE, 'amb' + tempo);
-      const cand = nomesDe(amb).filter((n) => a.quem.includes(n.s));
+      const cand = nomesDe(amb).filter((n) => a.quem.includes(n.s) && (!MUNDO.W || MUNDO.W.exp?.semComportamentos || MUNDO.W.ambientePode(n, a.inf)));
       if (!cand.length) continue;
       const n = um(cand, 'ambn' + a.inf);
       const i = I(n, chance(0.3)); const pl = i ? i.pl : chance(0.3);
@@ -829,7 +830,7 @@ export function criarProsa(rnd, escolher, hooks = {}) {
       () => { const se = hooks.sentimento ? hooks.sentimento() : um(PECAS.sentimento, 'sent'); return se && se !== 'medo' && `Não era medo. Era outra coisa, mais parecida com ${se}, e tinha a ver com ${o}.`; },
       () => `${cap1(su)} ${um(['tentou não pensar', 'fez força para não pensar', 'procurou não pensar'], 'tnp')} ${contrair('em ' + o)}; ${um(PECAS.conseguiu, 'cons')}, porque ${o} ${pr}.`,
       () => `Talvez ${o} ${pr}. ${um(PECAS.talvezFim, 'tf')}`,
-      () => { const co = hooks.corpo ? hooks.corpo() : um(PECAS.corpo, 'corpo'); return co && `${cap1(su)} sentiu ${co} ao lembrar que ${o} ${pr}.`; },
+      () => { const co = hooks.corpo ? hooks.corpo() : um(PECAS.corpo, 'corpo'); return co && `${cap1(su)} sentiu ${co} ${um(['ao lembrar que', 'só de pensar que', 'quando lembrou que', 'ao se dar conta de que'], 'alq')} ${o} ${pr}.`; },
       () => `Quando era adulto, em outro corpo, ${su} ${um(PECAS.adulto, 'adulto')}; agora tinha cinco palmos de altura e ${o} ${pr}.`,
     ];
     return tentarMoldes(moldes, 'pensar', ctx);

@@ -631,3 +631,61 @@ O site mostra a forma pedida, a curva dos desfechos e a curva lida no texto. Tam
 - **Universo:** ainda é o piloto Jujutsu. O modelo é genérico, mas o pacote de outro universo não foi feito.
 - **Eventos:** são 16 esquemas, abaixo da meta de 1.000. Cada um se multiplica pelas coisas e lugares que cabem no papel.
 - **O leitor não reconstrói o mundo do texto colado:** a releitura cruzada (V3) não foi feita.
+
+## v2.2 · Seres e coisas: atributos, comportamentos, herança e polimorfismo
+
+**O que muda.** Cada coisa da história, viva ou não, pertence a uma classe (`engine/src/seres.js`), e as classes formam uma árvore. A mesma árvore serve para qualquer gênero.
+
+```
+entidade
+├─ inanimado ─ coisa ─ recipiente · escrito · vestimenta · arma · frágil · assento · passagem · comida
+│              └─ luz ─ luz.chama · luz.eletrica          (fenômeno: chuva, vento, fogo)
+└─ animado ─ vivo ─ planta · animal ─ ave ─ corvo · mamífero ─ gato · peixe · anfíbio · inseto · dragão
+           │      └─ pessoa
+           └─ não-vivo ─ fantasma · robô
+```
+
+- **Herança:** atributos, comportamentos e bloqueios passam da classe-mãe para a filha. `remove` tira o que a filha não faz; uma planta é viva, mas não se move, não come e não dorme.
+- **Polimorfismo:** um mesmo comportamento vira o verbo de cada classe. Em "mover", a ave voa, o peixe nada, o gato passa sem barulho e o fantasma atravessa a parede. Em "emitir som", o corvo grasna, o gato mia e o dragão ruge. A chuva apaga a chama, mas não a luz elétrica.
+- **Atributos que sobem e descem, com limites e histórico:**
+  - integridade, umidade, temperatura e energia em todas as entidades;
+  - saúde e sono nos seres vivos;
+  - cera nas chamas, frescor na comida, fio nas armas, bateria nos robôs, fogo nos dragões.
+
+  Eventos e comportamentos mudam esses valores. A chuva molha o que está ao ar livre, a coisa seca com o tempo, a chama acesa gasta cera e a queda quebra. Correr gasta energia.
+- **Condições que desabilitam comportamentos:**
+  - ferido não corre, não pula e não escala;
+  - sem energia não luta;
+  - morto não faz nada;
+  - dormindo não fala nem se move;
+  - luz apagada, quebrada ou sem cera não ilumina;
+  - chama molhada não acende;
+  - recipiente quebrado não guarda;
+  - escrito molhado não se lê;
+  - robô molhado entra em curto.
+- **O atributo decide o adjetivo:** o que molhou deixa de poder ser "seco" até secar, e o que está inteiro não é "rachado". Ao escolher um adjetivo pela primeira vez, o atributo passa a valer o que ele diz.
+- **Na geração:** o gerador só usa comportamentos possíveis naquele momento, para coisas e para personagens.
+- **Na leitura:** `verificarComportamentos(texto)` avisa quando uma coisa inanimada recebe verbo de ser vivo ("personificação ou erro?"), quando uma luz apagada volta a brilhar sem ninguém acender e quando uma coisa quebrada continua funcionando.
+- **Outros universos:** um universo novo estende a árvore com `estenderClasses({ sereia: { pai: 'pessoa', … } })`.
+
+**Medidas.**
+
+| | sem as regras | v2.2 |
+|---|---|---|
+| Luz apagada brilhando, piscando ou tremendo (20 capítulos) | 209 | 5 |
+| Personagem fazendo o que não pode (ferido correndo, por exemplo) | 3 | 0 |
+
+| Nota da prosa | v2.1 | v2.2 |
+|---|---|---|
+| 30 capítulos, semente gojo | 85,51 | 84,81 |
+| 30 capítulos, semente p | 85,37 | 85,16 |
+| 120 capítulos, semente p | 84,42 (8 abaixo de 80) | 84,67 (5 abaixo de 80) |
+
+- Mudanças de atributo por obra de 20 capítulos: cerca de 340.
+- O leitor não acusou nada no texto gerado, nem por excesso nem por falta.
+
+**Limites honestos.**
+- As 5 luzes restantes vêm de frases fixas que o verificador não lê sujeito por sujeito.
+- O leitor reconhece só os nomes do vocabulário do motor. Personificação pode ser escolha do autor, por isso o leitor só avisa e não chama de erro.
+- Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
+- Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.

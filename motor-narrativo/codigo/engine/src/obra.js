@@ -17,6 +17,7 @@ import { UNIVERSOS } from './universos.js';
 
 import { criarEnredo } from './enredo.js';
 import { criarMundo, funcaoDe, consultarMundo } from './mundo.js';
+import { resolver as resolverClasse } from './seres.js';
 import { sorteAlvo, arcoEmocional, arcoDosDesfechos, FORMAS } from './arcos.js';
 import { criarProsa, definirPosse, definirMundo, nomesDoAmbiente, QUANDO as QUANDO2, MODO as MODO2, VIDA_ANTERIOR as VIDA2 } from './prosa.js';
 import { criarAfeto, EMOCOES, POSITIVAS as POS_EMO, NEGATIVAS as NEG_EMO } from './afeto.js';
@@ -433,7 +434,7 @@ export function* gerarObra(opcoes = {}) {
     const composta = (a, b, tipo, quem, c3 = null, extra = {}) => {
       if (c3 && b && !/[?!]$/.test(c3) && !/[?!]$/.test(b)) b = b.replace(/\.$/, '') + escolher([', e ', '; ', ' — '], 'con3') + minus(c3);
       if (!a || !b || /[?!]$/.test(a) || /[?!]$/.test(b) || /^(Ele esperou|Nada aconteceu|Silêncio|Ninguém veio|Só isso|Ainda não|Quase|Bom|Pronto|Paciência)\./.test(a + b)) return false;
-      const con = escolher(['; ', ' — ', ', e ', '. Lá fora, ', '; ao mesmo tempo, ', '; enquanto isso, ', '. Do lado de fora, '], 'con' + tipo);
+      const con = escolher(['; ', ' — ', ', e ', '. Lá fora, ', '; enquanto isso, ', '. Do lado de fora, ', '; perto dali, '], 'con' + tipo);
       const b2 = con === '. Lá fora, ' ? minus(b) : minus(b);
       const fora = con === '. Lá fora, ' || con === '. Do lado de fora, ';
       if (fora && /lá fora|lado de fora/i.test(b)) return false;
@@ -474,6 +475,8 @@ export function* gerarObra(opcoes = {}) {
       }
       // V2: a frase não pode pressupor o que a situação não tem (chá sem chá, chuva que não começou, sol à noite)
       if (!EXP.semRequisitos && !meta.central && meta.tipo !== 'nucleo' && !MW.permite(t)) return false;
+      // Parte 26: o personagem só faz o que pode agora (ferido não corre nem pula; sem energia não luta; morto não fala)
+      if (meta.quem && P[meta.quem] && !meta.central && meta.tipo !== 'nucleo' && meta.tipo !== 'memoria' && meta.tipo !== 'exposicao') { const pp = MW.pessoaPode(meta.quem, t, P); if (!pp.pode) { MW.contagem.violacoesSemBloqueio++; if (!EXP.semComportamentos) { MW.contagem.comportamentosBarrados++; MW.contagem.barradosPorComportamento[pp.porque] = (MW.contagem.barradosPorComportamento[pp.porque] || 0) + 1; return false; } } }
       // F2: pesos das funções do narrador
       const fn = funcaoDe(meta);
       if (PESO[fn] < 1 && !meta.central && !meta.objetivo && !['nucleo', 'quebra', 'transicao'].includes(meta.tipo) && rnd() > PESO[fn] * PESO[fn]) return false;
@@ -844,6 +847,9 @@ export function* gerarObra(opcoes = {}) {
     quer: E.O.lista.filter((g) => g.dono === id && g.escala !== 'curto' && !['concluido', 'frustrado', 'abandonado'].includes(g.estado)).map((g) => g.descricao).slice(0, 8),
     crencas: [...(P[id].saber || [])].slice(0, 12),
   })]));
+  // Parte 26: as classes usadas na obra (herança, comportamentos com a classe de origem, bloqueios)
+  const classesUsadas = new Set(['pessoa']); for (const L of mundo.lugares) for (const i of L.inventario) if (i.classe) classesUsadas.add(i.classe);
+  mundo.classes = Object.fromEntries([...classesUsadas].map((k) => { const R = resolverClasse(k); return [k, { animado: R.animado, linhagem: R.linhagem, comportamentos: Object.fromEntries(Object.entries(R.comportamentos).map(([n, b]) => [n, { verbos: b.verbos, de: R.origem[n] }])), bloqueios: [...new Set(R.bloqueios.map((b) => b.porque))], atributos: Object.keys(R.atributos) }]; }));
   const funcoes = {}; let nF = 0; for (const cp of capitulos) for (const f of cp.frases) { const fn = f.funcao || funcaoDe(f); funcoes[fn] = (funcoes[fn] || 0) + 1; nF++; }
   const narrador = { pesos: PESO, proporcao: Object.fromEntries(Object.entries(funcoes).map(([k, v]) => [k, +(100 * v / Math.max(1, nF)).toFixed(1)])) };
   const arco = capitulos.length >= 4 ? { alvo: FORMA, desfechos: arcoDosDesfechos({ capitulos }), texto: arcoEmocional(capitulos.map((x) => x.texto)) } : { alvo: FORMA };

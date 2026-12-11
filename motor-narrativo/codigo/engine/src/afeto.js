@@ -68,7 +68,7 @@ const CORPO = {
 };
 const GESTO = {
   alegria: ['riu alto, sem conseguir parar', 'deu um soco no ar', 'abriu um sorriso enorme', 'quase saiu pulando'],
-  tristeza: ['ficou olhando para as próprias mãos', 'desviou o rosto', 'abaixou a cabeça', 'respirou fundo duas vezes'],
+  tristeza: ['ficou olhando para as próprias mãos', 'mordeu o lábio', 'ficou um tempo calado', 'desviou o rosto', 'abaixou a cabeça', 'respirou fundo duas vezes'],
   esperanca: ['ergueu a cabeça', 'apertou os punhos, devagar', 'olhou para a frente'],
   medo: ['deu um passo para trás', 'engoliu em seco', 'prendeu a respiração', 'olhou para a porta sem querer'],
   alivio: ['soltou o ar de uma vez', 'deixou o corpo cair sentado', 'fechou os olhos por um instante', 'riu, mais de cansaço do que de graça'],

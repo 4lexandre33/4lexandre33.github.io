@@ -1090,3 +1090,46 @@ describe('v2.1 — mundo, funções do narrador e arcos', async () => {
     expect(a.narrador.proporcao.interiorizar).toBeGreaterThan(b.narrador.proporcao.interiorizar + 3);
   }, 120000);
 });
+
+describe('v2.2 — seres e coisas: herança, polimorfismo, bloqueios e atributos', async () => {
+  const M = await import('../src/index.js');
+  it('herança e polimorfismo: o mesmo comportamento vira verbos diferentes; planta não se move', () => {
+    expect(M.resolver('corvo').linhagem).toEqual(['corvo', 'ave', 'animal', 'vivo', 'animado', 'entidade']);
+    expect(M.resolver('corvo').comportamentos['emitir som'].verbos).toContain('grasnou');
+    expect(M.resolver('peixe').comportamentos.mover.verbos).toContain('nadou');
+    expect('emitir som' in M.resolver('peixe').comportamentos).toBe(false);
+    expect('mover' in M.resolver('planta').comportamentos).toBe(false);
+    expect(M.resolver('planta').animado).toBe(false);
+    expect('tremer a chama' in M.resolver('luz.eletrica').comportamentos).toBe(false);
+  });
+  it('condições desabilitam comportamentos e atributos sobem e descem com limites', () => {
+    const p = M.animar({}, 'pessoa');
+    expect(M.pode(p, 'correr').pode).toBe(true);
+    p.estado.ferido = true; expect(M.pode(p, 'correr')).toEqual({ pode: false, porque: 'ferido' });
+    p.estado.ferido = false; M.afetar(p, 'energia', -95, 'luta', 3); expect(p.attr.energia).toBe(5); expect(M.pode(p, 'lutar').porque).toBe('sem energia');
+    M.afetar(p, 'energia', +500, 'descanso', 4); expect(p.attr.energia).toBe(100); expect(p.historico.length).toBe(2);
+    p.estado.morto = true; expect(M.pode(p, 'falar').porque).toBe('morto');
+    const vela = M.animar({ estado: { aceso: true } }, 'luz.chama');
+    expect(M.pode(vela, 'iluminar').pode).toBe(true);
+    for (let i = 0; i < 30; i++) M.executar(vela, 'iluminar');
+    expect(vela.attr.cera).toBe(0); expect(M.pode(vela, 'iluminar').porque).toBe('a cera acabou');
+  });
+  it('outros gêneros pelos mesmos dados: robô, fantasma, dragão e uma classe nova', () => {
+    const r = M.animar({}, 'robo'); expect('dormir' in r.R.comportamentos).toBe(false); M.afetar(r, 'umidade', 90, 'chuva'); expect(M.pode(r, 'mover').porque).toBe('curto-circuito');
+    const d = M.animar({}, 'dragao'); const casa = M.animar({}, 'coisa'); M.executar(d, 'cuspir fogo', { alvo: casa }); expect(casa.attr.integridade).toBe(50); expect(d.attr.fogo).toBe(70);
+    M.estenderClasses({ sereia: { pai: 'pessoa', comportamentos: { nadar: { verbos: ['nadou'] }, mover: { verbos: ['nadou', 'mergulhou'] } }, remove: ['correr'] } });
+    const s = M.animar({}, 'sereia'); expect(M.pode(s, 'correr').pode).toBe(false); expect(M.pode(s, 'falar').pode).toBe(true);
+  });
+  it('atributo decide o adjetivo; a obra registra mudanças e não deixa luz apagada brilhar', () => {
+    const e = M.animar({}, 'coisa'); M.afetar(e, 'umidade', 60, 'chuva'); expect(M.adjetivoCabe(e, 'seco')).toBe(false); expect(M.adjetivoCabe(e, 'úmido')).toBe(true);
+    const o = M.escreverObra({ capitulos: 4, semente: 'seres' });
+    expect(o.mundo.contagem.atributosMudados).toBeGreaterThan(0);
+    expect(o.mundo.contagem.luzApagadaAgindo || 0).toBeLessThanOrEqual(3);
+    expect(Object.keys(o.mundo.classes).length).toBeGreaterThan(5);
+  }, 120000);
+  it('leitor: personificação e luz apagada que volta a brilhar', () => {
+    const r = M.verificarComportamentos('O banco de madeira sorriu para ela. Gojo apagou a vela. Depois de um tempo, a vela tremia no canto.');
+    expect(r.porTipo['personificação ou erro?']).toBe(1); expect(r.porTipo['luz apagada agindo']).toBe(1);
+    expect(M.verificarComportamentos('Gojo acendeu a vela. A vela tremia.').avisos.length).toBe(0);
+  });
+});

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      2.1.0
+// @version      2.2.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -289,7 +289,7 @@
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "2.1.0";
+  var VERSAO = "2.2.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -7541,6 +7541,98 @@ N11.extincao 0.5: sumir desaparecer
     return { mapa: Object.fromEntries(mapa), ligacoes: unicas };
   }
 
+  // engine/src/seres.js
+  var CLASSES2 = {
+    entidade: {
+      pai: null,
+      atributos: { integridade: { ini: 100, min: 0, max: 100 }, umidade: { ini: 10, min: 0, max: 100 }, temperatura: { ini: 20, min: -20, max: 300 } },
+      comportamentos: { "ser percebido": { verbos: ["estava ali"] } },
+      bloqueios: [{ quando: (e) => e.estado.sumiu, bloqueia: ["*"], porque: "sumiu" }]
+    },
+    inanimado: {
+      pai: "entidade",
+      animado: false,
+      comportamentos: { cair: { verbos: ["caiu", "tombou"] }, molhar: { verbos: ["ficou molhado"], efeitos: { umidade: 60 } }, secar: { verbos: ["secou"], efeitos: { umidade: -30 } } }
+    },
+    coisa: { pai: "inanimado", comportamentos: { ranger: { verbos: ["rangeu"] } } },
+    recipiente: {
+      pai: "coisa",
+      atributos: { cheio: { ini: 0, min: 0, max: 100 } },
+      comportamentos: { conter: { verbos: ["guardava"] }, abrir: { verbos: ["se abriu"] } },
+      bloqueios: [{ quando: (e) => e.attr.integridade < 30, bloqueia: ["conter"], porque: "quebrado" }]
+    },
+    escrito: { pai: "coisa", comportamentos: { "ser lido": { verbos: ["dizia"] } }, bloqueios: [{ quando: (e) => e.attr.umidade > 70, bloqueia: ["ser lido"], porque: "a tinta borrou" }, { quando: (e) => e.attr.integridade < 20, bloqueia: ["ser lido"], porque: "rasgado ou queimado" }] },
+    vestimenta: { pai: "coisa", comportamentos: { "ser vestido": { verbos: ["cabia"] } } },
+    arma: { pai: "coisa", atributos: { fio: { ini: 80, min: 0, max: 100 } }, comportamentos: { ferir: { verbos: ["cortou", "feriu"] } }, bloqueios: [{ quando: (e) => e.attr.fio < 15, bloqueia: ["ferir"], porque: "sem fio" }] },
+    fragil: { pai: "coisa", comportamentos: { quebrar: { verbos: ["se partiu", "se quebrou"], efeitos: { integridade: -85 } } } },
+    assento: { pai: "coisa", comportamentos: { "sustentar alguém": { verbos: ["aguentou o peso"] } }, bloqueios: [{ quando: (e) => e.attr.integridade < 40, bloqueia: ["sustentar alguém"], porque: "quebrado" }] },
+    passagem: { pai: "coisa", comportamentos: { "deixar passar": { verbos: ["dava passagem"] } }, bloqueios: [{ quando: (e) => e.estado.bloqueada, bloqueia: ["deixar passar"], porque: "bloqueada" }] },
+    comida: { pai: "coisa", atributos: { frescor: { ini: 90, min: 0, max: 100 } }, comportamentos: { "ser comido": { verbos: ["foi comido"] } }, bloqueios: [{ quando: (e) => e.attr.frescor < 15, bloqueia: ["ser comido"], porque: "estragou" }] },
+    luz: {
+      pai: "coisa",
+      comportamentos: { iluminar: { verbos: ["brilhava", "iluminava"] }, piscar: { verbos: ["piscou"] } },
+      bloqueios: [{ quando: (e, W) => !acesa(e, W), bloqueia: ["iluminar", "piscar", "tremer a chama"], porque: "apagada" }, { quando: (e) => e.attr.integridade < 30, bloqueia: ["iluminar", "piscar", "tremer a chama"], porque: "quebrada" }]
+    },
+    // polimorfismo: a chama treme, gasta cera, se apaga com vento e com chuva; a luz elétrica zumbe e só falha
+    "luz.chama": {
+      pai: "luz",
+      atributos: { cera: { ini: 100, min: 0, max: 100 } },
+      comportamentos: { "tremer a chama": { verbos: ["tremia"] }, iluminar: { verbos: ["tremeluzia", "iluminava"], efeitos: { cera: -4 } } },
+      bloqueios: [{ quando: (e) => e.attr.cera <= 0, bloqueia: ["iluminar", "tremer a chama", "piscar"], porque: "a cera acabou" }, { quando: (e) => e.attr.umidade > 60, bloqueia: ["acender"], porque: "molhada" }]
+    },
+    "luz.eletrica": { pai: "luz", comportamentos: { zumbir: { verbos: ["zumbia"] }, piscar: { verbos: ["piscou", "falhou"] } }, remove: ["tremer a chama"] },
+    fenomeno: { pai: "inanimado", comportamentos: { agir: { verbos: ["passou"] } } },
+    // ── animados
+    animado: {
+      pai: "entidade",
+      animado: true,
+      atributos: { energia: { ini: 100, min: 0, max: 100 } },
+      comportamentos: { mover: { verbos: ["se moveu"], custo: { energia: 2 } }, perceber: { verbos: ["percebeu"] } },
+      bloqueios: [{ quando: (e) => e.estado.preso, bloqueia: ["mover", "fugir", "correr", "voar", "nadar"], porque: "preso" }]
+    },
+    vivo: {
+      pai: "animado",
+      atributos: { saude: { ini: 100, min: 0, max: 100 }, sono: { ini: 10, min: 0, max: 100 } },
+      comportamentos: { comer: { verbos: ["comeu"] }, dormir: { verbos: ["dormiu"], efeitos: { sono: -60, energia: 40 } }, respirar: { verbos: ["respirou"] } },
+      bloqueios: [{ quando: (e) => e.estado.morto, bloqueia: ["*"], porque: "morto" }, { quando: (e) => e.estado.dormindo, bloqueia: ["mover", "falar", "perceber", "correr", "lutar", "emitir som"], porque: "dormindo" }]
+    },
+    planta: { pai: "vivo", animado: false, comportamentos: { crescer: { verbos: ["cresceu"] }, murchar: { verbos: ["murchou"] }, balancar: { verbos: ["balançava", "farfalhava"] } }, remove: ["mover", "comer", "dormir", "perceber"] },
+    animal: { pai: "vivo", comportamentos: { fugir: { verbos: ["fugiu"], custo: { energia: 5 } }, "emitir som": { verbos: ["fez um barulho"] } } },
+    ave: { pai: "animal", comportamentos: { mover: { verbos: ["voou", "pousou"] }, voar: { verbos: ["voou"] }, "emitir som": { verbos: ["cantou", "piou"] } } },
+    corvo: { pai: "ave", comportamentos: { "emitir som": { verbos: ["grasnou"] } } },
+    mamifero: { pai: "animal", comportamentos: { mover: { verbos: ["andou", "correu"] }, correr: { verbos: ["correu"], custo: { energia: 8 } } } },
+    gato: { pai: "mamifero", comportamentos: { "emitir som": { verbos: ["miou"] }, mover: { verbos: ["passou sem barulho", "pulou para o muro"] } } },
+    peixe: { pai: "animal", comportamentos: { mover: { verbos: ["nadou"] }, nadar: { verbos: ["nadou"] } }, remove: ["emitir som", "correr"] },
+    anfibio: { pai: "animal", comportamentos: { mover: { verbos: ["pulou"] }, "emitir som": { verbos: ["coaxou"] } } },
+    inseto: { pai: "animal", comportamentos: { mover: { verbos: ["voou", "pousou"] }, "emitir som": { verbos: ["zumbiu", "cantou"] } } },
+    pessoa: {
+      pai: "vivo",
+      atributos: { fome: { ini: 20, min: 0, max: 100 } },
+      comportamentos: { mover: { verbos: ["andou", "foi"] }, correr: { verbos: ["correu"], custo: { energia: 8 } }, saltar: { verbos: ["pulou", "saltou"], custo: { energia: 6 } }, escalar: { verbos: ["subiu", "escalou"], custo: { energia: 6 } }, lutar: { verbos: ["lutou"], custo: { energia: 15 } }, falar: { verbos: ["disse"] }, pensar: { verbos: ["pensou"] }, sentir: { verbos: ["sentiu"] }, "emitir som": { verbos: ["suspirou"] }, pegar: { verbos: ["pegou"] } },
+      bloqueios: [{ quando: (e) => e.estado.ferido, bloqueia: ["correr", "saltar", "escalar"], porque: "ferido" }, { quando: (e) => e.attr.energia < 15, bloqueia: ["correr", "saltar", "escalar", "lutar"], porque: "sem energia" }]
+    },
+    // ── animados não-vivos e criaturas (para outros gêneros; nenhum é usado pelo piloto, todos são testados)
+    "nao-vivo": { pai: "animado", comportamentos: { mover: { verbos: ["se moveu"] } } },
+    fantasma: { pai: "nao-vivo", comportamentos: { mover: { verbos: ["flutuou", "atravessou a parede"] }, "atravessar paredes": { verbos: ["atravessou a parede"] }, falar: { verbos: ["sussurrou"] } }, remove: ["pegar"], bloqueios: [{ quando: (e, W) => W?.sit?.hora === "manha", bloqueia: ["mover", "falar"], porque: "some com a luz do dia" }] },
+    robo: {
+      pai: "nao-vivo",
+      atributos: { bateria: { ini: 100, min: 0, max: 100 } },
+      comportamentos: { mover: { verbos: ["avançou", "rodou"], custo: { bateria: 3 } }, falar: { verbos: ["anunciou"] }, calcular: { verbos: ["calculou"] } },
+      bloqueios: [{ quando: (e) => e.attr.bateria <= 0, bloqueia: ["*"], porque: "sem bateria" }, { quando: (e) => e.attr.umidade > 80, bloqueia: ["mover", "falar"], porque: "curto-circuito" }]
+    },
+    dragao: {
+      pai: "animal",
+      atributos: { fogo: { ini: 100, min: 0, max: 100 } },
+      comportamentos: { mover: { verbos: ["voou", "pousou pesado"] }, voar: { verbos: ["voou"] }, "cuspir fogo": { verbos: ["cuspiu fogo"], custo: { fogo: 30 }, efeitos: { alvo: { integridade: -50, temperatura: 200 } } }, "emitir som": { verbos: ["rugiu"] } },
+      bloqueios: [{ quando: (e) => e.attr.fogo < 30, bloqueia: ["cuspir fogo"], porque: "sem fogo" }, { quando: (e) => e.estado.asaFerida, bloqueia: ["voar"], porque: "asa ferida" }]
+    }
+  };
+  CLASSES2.robo.animado = true;
+  CLASSES2["nao-vivo"].animado = true;
+  function acesa(e, W) {
+    return e?.estado?.aceso ?? (W?.sit ? W.sit.hora === "noite" : true);
+  }
+
   // engine/src/arcos.js
   var FORMAS2 = {
     ascensao: { nome: "Ascensão", descricao: "da má à boa sorte", f: (t) => -Math.cos(Math.PI * t) },
@@ -8257,7 +8349,7 @@ pousar|pardal libélula corvo vespa
   // engine/src/catalogos/esquema.js
   var RX2 = /\{(?:(\w+):)?(\w+)\}/g;
   var BASE = (slot) => slot.replace(/\d+$/, "");
-  function realizar(gen, valores) {
+  function realizar2(gen, valores) {
     return gen.replace(RX2, (_, modo, slot) => {
       const x = valores[slot];
       if (!x) return slot;
@@ -8313,7 +8405,7 @@ pousar|pardal libélula corvo vespa
         usados.add(v.w);
         valores[s] = v;
       });
-      const texto = realizar(e.gen, valores) + (ext.prazo?.texto ? " " + ext.prazo.texto : "");
+      const texto = realizar2(e.gen, valores) + (ext.prazo?.texto ? " " + ext.prazo.texto : "");
       return { id: `${nome}:${i}`, catalogo: nome, esquema: e.id, generico: e.gen, texto, papeis: Object.fromEntries(Object.entries(valores).map(([k, v]) => [k, v.w])), valores, ...ext, ...e.meta };
     }
     const amostrar = (n, rnd = Math.random) => Array.from({ length: n }, () => item(Math.floor(rnd() * total)));
@@ -8664,6 +8756,10 @@ pousar|pardal libélula corvo vespa
 
   // engine/src/obra.js
   var VAZIAS22 = new Set("a o as os um uma uns umas de da do das dos em na no nas nos por pela pelo para com sem e ou mas que se como quando onde porque já não nem mais muito tão também só ainda então ele ela eles elas seu sua dele dela isso isto aquilo esse essa este esta aquele aquela era foi ser estava tinha havia é são ao aos à às num numa".split(" "));
+
+  // engine/src/leitorseres.js
+  var ADJS = /* @__PURE__ */ new Set();
+  for (const a of ADJETIVOS) for (const f of [a.m, a.f, a.m + "s", a.f + "s"]) ADJS.add(f.split(" ")[0]);
 
   // engine/src/index.js
   function registroPadrao() {
@@ -9113,8 +9209,8 @@ pousar|pardal libélula corvo vespa
       const nAchados = lex.achados.filter((x) => x.chave.startsWith(nome + ".") && x.tipo !== "x").length;
       const soma = nome === "descrever" && nAchados < 2 ? 0 : forca[nome] || 0;
       const indiretoLivre = funcoes.interiorizar.ativo && funcoes.interiorizar.modo === 2;
-      const pode = (f.tipo === "narracao" || f.tipo === "dialogo" && nome === "representar") && nome !== "focalizar" && nome !== "estruturar" && !(nome === "avaliar" && indiretoLivre);
-      if (pode && soma > 0 && fn.score > 0.12) {
+      const pode2 = (f.tipo === "narracao" || f.tipo === "dialogo" && nome === "representar") && nome !== "focalizar" && nome !== "estruturar" && !(nome === "avaliar" && indiretoLivre);
+      if (pode2 && soma > 0 && fn.score > 0.12) {
         fn.score = 1 - (1 - fn.score) * Math.exp(-0.22 * Math.min(soma, 3));
         fn.ativo = fn.score >= (limiares[nome] ?? limiar);
       }
@@ -9630,7 +9726,7 @@ canvas{display:block;cursor:crosshair}
         "div",
         { class: "topo" },
         h("h1", {}, "Motor narrativo"),
-        h("button", { class: "botao", type: "button", title: "Analisar de novo", onclick: () => executar() }, "↻"),
+        h("button", { class: "botao", type: "button", title: "Analisar de novo", onclick: () => executar2() }, "↻"),
         h("button", { class: "botao", type: "button", title: "Configurações", onclick: abrirConfig }, "⚙"),
         h("button", { class: "botao", type: "button", title: "Fechar", onclick: () => alternarPainel(false) }, "✕")
       ),
@@ -9652,7 +9748,7 @@ canvas{display:block;cursor:crosshair}
       const c = estado.config;
       return { personagens: c.personagens, limiar: c.limiar, funcoes: c.funcoes };
     }
-    function executar() {
+    function executar2() {
       limpar();
       estado.semGrifos = false;
       estado.alvos = encontrarAlvos(doc, win.location, estado.config);
@@ -9838,7 +9934,7 @@ canvas{display:block;cursor:crosshair}
     function alternarPainel(abrir) {
       painel.hidden = !abrir;
       lancador.hidden = abrir;
-      if (abrir && !estado.resultado) executar();
+      if (abrir && !estado.resultado) executar2();
       else if (abrir) desenhar();
       if (!abrir) dica.hidden = true;
     }
@@ -10162,7 +10258,7 @@ canvas{display:block;cursor:crosshair}
         };
         salvarConfig(estado.config);
         modal.hidden = true;
-        executar();
+        executar2();
       };
       modal.replaceChildren(h(
         "div",
@@ -10198,11 +10294,11 @@ canvas{display:block;cursor:crosshair}
       modal.hidden = false;
     }
     win.addEventListener("resize", () => desenharPartitura());
-    const api = { executar, exportar, limpar, selecionar, definirModo, alternarPainel, estado, raiz: raiz2 };
+    const api = { executar: executar2, exportar, limpar, selecionar, definirModo, alternarPainel, estado, raiz: raiz2 };
     if (estado.config.autoAnalisar) {
       const alvos = encontrarAlvos(doc, win.location, estado.config);
       if (alvos.leitura.length) {
-        executar();
+        executar2();
       }
     }
     return api;

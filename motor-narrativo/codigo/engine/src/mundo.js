@@ -18,6 +18,8 @@
  *   B  consultas                onde está X? quem sabe Y? o que dá para fazer aqui? o que pode acontecer agora?
  */
 
+import { realizar as realizarSer, animar, classeDe, pode as podeSer, afetar, executar, resolver, acesa as acesaSer, VERBO_COMPORTAMENTO } from './seres.js';
+
 // ───────────────────────── M0 · M2 ontologia ─────────────────────────
 export const ONTOLOGIA = {
   ser: { pai: null, nome: 'ser' }, coisa: { pai: null, nome: 'coisa' }, substancia: { pai: null, nome: 'substância' },
@@ -43,10 +45,10 @@ export function tiposDe(n) {
   if (c.has('veg') && c.has('fixo')) t.add('ser.planta');
   if (c.has('peq')) t.add('coisa.portatil');
   if (c.has('mini')) t.add('coisa.miuda');
-  if (c.has('pap')) t.add('coisa.escrita');
+  if (c.has('pap') && c.has('peq')) t.add('coisa.escrita');
   if (ARMAS.has(n.s)) t.add('coisa.arma');
   if (VESTE.has(n.s)) t.add('coisa.vestimenta');
-  if (RECIP.test(n.s) || c.has('abr')) t.add('coisa.recipiente');
+  if (RECIP.test(n.s) || (c.has('abr') && !c.has('pass') && !/^(porta|portão|janela|biombo)/.test(n.s))) t.add('coisa.recipiente');
   if (c.has('luz')) t.add('coisa.luz');
   if (c.has('fixo')) t.add('coisa.fixa');
   if (c.has('sent')) t.add('coisa.assento');
@@ -121,27 +123,27 @@ export const EVENTOS = [
     textos: ['{O} tremeu e se apagou, e por um instante ninguém se mexeu no escuro.', 'Sem aviso, {O} apagou; o lugar ficou de outra cor.'] },
   { id: 'acender-de-novo', tipo: 'ação', papel: 'coisa.luz', pre: (s, o) => o.estado.aceso === false, efeito: (s, o) => { o.estado.aceso = true; }, libera: [],
     textos: ['Ele acendeu {O} de novo, protegendo a chama com a mão.', 'Alguém riscou um fósforo e {O} voltou a iluminar o canto.'] },
-  { id: 'quebra', tipo: 'acidente', papel: 'coisa.fragil', pre: (s, o) => o.estado.estado !== 'quebrado', efeito: (s, o) => { o.estado.estado = 'quebrado'; }, libera: ['culpa-quebra'],
+  { id: 'quebra', tipo: 'acidente', papel: 'coisa.fragil', pre: (s, o) => (o.attr?.integridade ?? 100) > 30, efeito: (s, o) => { o.estado.estado = 'quebrado'; executar(o, 'quebrar', { causa: 'caiu e quebrou', cap: s.cap }); }, libera: ['culpa-quebra'],
     textos: ['Um cotovelo distraído e {O} foi ao chão, em pedaços.', '{O} escorregou e se partiu com um estalo que fez todo mundo olhar.'] },
   { id: 'culpa-quebra', tipo: 'social', papel: null, pre: (s) => s.presentes.length > 1, efeito: () => {}, libera: [],
     textos: ['Ninguém disse de quem era a culpa pelo que tinha quebrado, mas todo mundo pensou.', 'Juntaram os cacos em silêncio; quem tinha derrubado pediu desculpas baixinho.'] },
-  { id: 'chuva-chega', tipo: 'clima', papel: null, pre: (s) => s.clima !== 'chuva' && s.aberto, efeito: (s) => { s.clima = 'chuva'; }, libera: ['abrigo'],
+  { id: 'chuva-chega', tipo: 'clima', papel: null, pre: (s) => s.clima !== 'chuva' && s.aberto, efeito: (s, o, W) => { s.clima = 'chuva'; W.molharTudo(); }, libera: ['abrigo'],
     textos: ['As primeiras gotas caíram grossas, e logo a chuva tomou conta de tudo.', 'O céu fechou de repente; começou a chover sem cerimônia.'] },
   { id: 'abrigo', tipo: 'ação', papel: 'coisa.fixa', pre: (s) => s.clima === 'chuva', efeito: () => {}, libera: [],
     textos: ['Correram para debaixo {de:O} e esperaram, encharcados, rindo sem motivo.', 'Ficaram encostados {em:O}, vendo a água escorrer.'] },
   { id: 'chuva-para', tipo: 'clima', papel: null, pre: (s) => s.clima === 'chuva', efeito: (s) => { s.clima = 'seco'; }, libera: [],
     textos: ['A chuva parou tão de repente quanto tinha começado; o chão ficou brilhando.', 'Aos poucos a chuva afinou e parou, e o ar ficou com cheiro de terra.'] },
   { id: 'animal-aparece', tipo: 'ambiente', papel: 'ser.animal', pre: (s, o) => !o.estado.visto, efeito: (s, o) => { o.estado.visto = true; }, libera: ['animal-volta'],
-    textos: ['{O} apareceu do nada e ficou olhando para eles, sem medo.', 'Um movimento no canto: era {O}, curioso, a dois passos.'] },
+    textos: ['{O} {mover} bem perto e ficou parado, sem medo.', 'Um movimento no canto: {O} {mover}, curioso, a dois passos.', '{O} apareceu do nada e ficou ali, sem medo de ninguém.'] },
   { id: 'animal-volta', tipo: 'ambiente', papel: 'ser.animal', pre: (s, o) => o.estado.visto, efeito: () => {}, libera: [],
-    textos: ['{O} da outra vez estava lá de novo, como se tivesse marcado hora.', 'Lá estava {O} outra vez, no mesmo lugar de antes.'] },
+    textos: ['{O} da outra vez estava lá de novo e {som}, como se tivesse marcado hora.', 'Lá estava {O} outra vez, no mesmo lugar de antes.'] },
   { id: 'chegada', tipo: 'social', papel: null, pre: (s) => s.ausentes.length > 0, efeito: (s, o, W) => W.chegar(), libera: ['conversa-chegada'],
     textos: ['Passos no corredor: {P} apareceu sem avisar.', '{P} chegou bem nessa hora, como quem não queria nada.'] },
   { id: 'conversa-chegada', tipo: 'social', papel: null, pre: (s) => s.presentes.length > 1, efeito: () => {}, libera: [],
     textos: ['A conversa mudou de rumo com a chegada, e ninguém reclamou.', 'Com mais gente ali, o assunto ficou mais leve, ou pelo menos pareceu.'] },
   { id: 'mensagem', tipo: 'informação', papel: null, pre: (s) => s.amb.some((a) => ['casa', 'escola'].includes(a)), efeito: () => {}, libera: ['investigar-origem'],
     textos: [{ t: 'Um mensageiro deixou um recado na porta e foi embora antes que perguntassem de quem era.', pista: 'o recado deixado na porta' }, { t: 'Alguém tinha deixado um recado sob a porta: poucas palavras, nenhuma assinatura.', pista: 'o recado sem assinatura' }] },
-  { id: 'objeto-sumiu', tipo: 'mistério', papel: 'coisa.portatil', pre: (s, o) => !o.dono && !o.estado.sumiu && o.vezes >= 2 && !o.n.cl.includes('nat') && !o.n.cl.includes('veg'), efeito: (s, o) => { o.estado.sumiu = true; }, libera: ['investigar-origem', 'objeto-volta'],
+  { id: 'objeto-sumiu', tipo: 'mistério', papel: 'coisa.portatil', pre: (s, o) => !o.dono && !o.estado.sumiu && o.vezes >= 2 && !['nat', 'veg', 'fixo', 'pass'].some((c) => o.n.cl.includes(c)), efeito: (s, o) => { o.estado.sumiu = true; }, libera: ['investigar-origem', 'objeto-volta'],
     textos: ['{O} não estava mais onde ele lembrava de ter visto.', 'Procurou {O} com os olhos: tinha sumido.'] },
   { id: 'objeto-volta', tipo: 'mistério', papel: 'coisa.portatil', pre: (s, o) => o.estado.sumiu, efeito: (s, o) => { o.estado.sumiu = false; }, libera: [],
     textos: ['{O}, que tinha sumido, estava de volta no lugar — como se nunca tivesse saído.', 'E lá estava {O} de novo, sem explicação.'] },
@@ -181,7 +183,7 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
   const liberados = new Set(EVENTOS.filter((e) => !EVENTOS.some((x) => x.libera.includes(e.id)) || ['chegada', 'mensagem', 'achar-escondido', 'luz-falha', 'quebra', 'chuva-chega', 'animal-aparece', 'objeto-sumiu'].includes(e.id)).map((e) => e.id));
   const memorias = {}; // MN2: id → [{cap, lugar, com, oque, resultado, emocao, importancia}]
   const leitorSabe = new Set(); // F3: o que o leitor já sabe (fatos expostos)
-  const contagem = { barradosPor: {}, requisitosBarrados: 0, eventos: 0, lembrancas: 0, exposicoes: 0, instancias: 0 };
+  const contagem = { comportamentosBarrados: 0, barradosPorComportamento: {}, violacoesSemBloqueio: 0, atributosMudados: 0, barradosPor: {}, requisitosBarrados: 0, eventos: 0, lembrancas: 0, exposicoes: 0, instancias: 0 };
   const ZONAS = ['perto da porta', 'junto à parede', 'no meio', 'num canto', 'perto da janela', 'ao fundo'];
   const CAP_INV = capInv;
 
@@ -203,6 +205,7 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
     if (!i) {
       const tipos = tiposDe(n);
       i = { s: n.s, n, tipos, pl: !!pl, adjs: [], estado: { aceso: undefined, aberto: tipos.includes('coisa.recipiente') ? false : undefined }, zona: ZONAS[Math.floor(rnd() * ZONAS.length)], dono: null, vezes: 0, desde: sit.cap };
+      animar(i, classeDe(n)); if (Lx.aberto) i.aoArLivre = true;
       Lx.inv.set(n.s, i); contagem.instancias++;
     }
     return i;
@@ -216,6 +219,13 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
     if (quando) avancarHora(quando);
     // luzes seguem a hora (acesas à noite, apagadas de dia) até alguém acender ou apagar; o novo capítulo zera o estado
     if (sit.capLuz !== sit.cap) { sit.capLuz = sit.cap; for (const x of lugares.values()) for (const i of x.inv.values()) if (i.tipos.includes('coisa.luz')) i.estado.aceso = undefined; }
+    // atributos que mudam com o tempo: o que molhou seca, a comida perde frescor, a chama acesa gasta cera
+    for (const i of Lx.inv.values()) {
+      if (!i.R) continue;
+      if (i.attr.umidade > 10 && sit.clima !== 'chuva') { afetar(i, 'umidade', -15, 'secou com o tempo', sit.cap); }
+      if (i.attr.frescor !== undefined && Lx.visitas > 1) afetar(i, 'frescor', -3, 'o tempo passou', sit.cap);
+      if (i.attr.cera !== undefined && acesaSer(i, { sit })) { if (afetar(i, 'cera', -6, 'queimou acesa', sit.cap)) contagem.atributosMudados++; }
+    }
     // S4: o que a pessoa carrega vai junto
     for (const [, x] of lugares) for (const [s, i] of x.inv) if (i.dono && presentes.includes(i.dono) && x !== Lx) { x.inv.delete(s); Lx.inv.set(s, i); }
     // numa revisita, o lugar pode ganhar uma coisa nova (a vida continua), sem passar do teto
@@ -253,12 +263,33 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
   /** Depois que a frase saiu: conta as menções reais (só frases aceitas contam), efeitos de estado e a hora. */
   function aplicar(texto, tipo) {
     const Lx = L0();
-    if (Lx) { const t = ' ' + texto.toLowerCase().replace(/[^\p{L}\s-]/gu, ' ') + ' '; for (const i of Lx.inv.values()) if (t.includes(' ' + i.s + ' ') || t.includes(' ' + i.n.p + ' ')) { i.vezes++; if (i.capVisto !== sit.cap) { i.capVisto = sit.cap; i.vezesCap = 0; } i.vezesCap++; } }
+    if (Lx) { const t = ' ' + texto.toLowerCase().replace(/[^\p{L}\s-]/gu, ' ') + ' '; for (const i of Lx.inv.values()) if (t.includes(' ' + i.s + ' ') || t.includes(' ' + i.n.p + ' ')) { if (i.R?.linhagem.includes('luz') && !acesa(i) && new RegExp('(' + i.s + '|' + i.n.p + ')( \\S+)? (brilhava|brilhou|piscava|piscou|tremia|tremeu|tremeluzia|iluminava)').test(t)) contagem.luzApagadaAgindo = (contagem.luzApagadaAgindo || 0) + 1; i.vezes++; if (i.capVisto !== sit.cap) { i.capVisto = sit.cap; i.vezesCap = 0; } i.vezesCap++; } }
     for (const r of REQUISITOS) if (r.rx.test(texto) && r.efeito) r.efeito(sit);
     if (tipo === 'transicao') avancarHora(texto);
   }
+  /** O sujeito de um verbo de ambiente pode fazer isso agora? (luz apagada não brilha; quebrada não pisca; animal dormindo não canta) */
+  const AMB_COMP = { brilhar: 'iluminar', piscar: 'piscar', tremer: 'tremer a chama', cantar: 'emitir som', zumbir: 'emitir som', passar: 'mover', pousar: 'mover', correr: 'mover', sumir: 'mover' };
+  function ambientePode(n, inf) {
+    const Lx = L0(); if (!Lx) return true;
+    const i = Lx.inv.get(n.s) || instanciar(Lx, n); const comp = AMB_COMP[inf]; if (!comp || !i.R) return !i.estado?.sumiu;
+    if (comp === 'tremer a chama' && !i.R.linhagem.includes('luz')) return true; // a flor treme; só a chama precisa estar acesa
+    if (comp === 'emitir som' && i.classe === 'luz.eletrica') return podeSer(i, 'zumbir', W2).pode;
+    if (comp !== 'mover' && comp !== 'emitir som' && !i.R.linhagem.includes('luz')) return true;
+    const r = podeSer(i, comp, W2); if (!r.pode) { const k = sit.cena + '|' + n.s + '|' + inf; if (!vistosBloq.has(k)) { vistosBloq.add(k); contagem.comportamentosBarrados++; contagem.barradosPorComportamento[r.porque] = (contagem.barradosPorComportamento[r.porque] || 0) + 1; } }
+    return r.pode;
+  }
+  /** Um personagem pode fazer o que a frase diz? (ferido não corre nem pula; sem energia não luta; morto não fala) */
+  function pessoaPode(id, texto, Pp) {
+    const p = Pp[id]; if (!p) return { pode: true };
+    const e = pessoas[id] ||= animar({ attr: {}, estado: {} }, p.gerado || P[id] ? 'pessoa' : 'pessoa');
+    e.attr.energia = p.energia ?? 100; e.estado.ferido = !!p.ferido; e.estado.morto = p.vivo === false;
+    for (const [rx, comp] of VERBO_COMPORTAMENTO) { if (!['correr', 'saltar', 'escalar', 'falar'].includes(comp) || !rx.test(texto)) continue; const r = podeSer(e, comp, W2); if (!r.pode) return { pode: false, porque: r.porque, comp }; }
+    return { pode: true };
+  }
+  const pessoas = {}; const vistosBloq = new Set();
+  const W2 = { sit };
   /** Uma luz está acesa? (estado explícito ou, sem ele, a hora). */
-  const acesa = (i) => i?.estado?.aceso ?? (sit.hora === 'noite');
+  const acesa = (i) => (i?.attr?.cera === undefined || i.attr.cera > 0) && (i?.attr?.integridade ?? 100) >= 30 && (i?.estado?.aceso ?? (sit.hora === 'noite'));
   /** A: o que dá para fazer aqui (por instância), respeitando estado. */
   function possiveis() {
     const Lx = L0(); if (!Lx) return [];
@@ -296,6 +327,8 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
     pistaNova: (p) => sit.pistas.push({ p, cap: sit.cap }),
     resolverPista: () => sit.pistas.shift(),
     chegar: () => { if (chegando) sit.presentes.push(chegando); },
+    // polimorfismo: a chuva molha tudo ao ar livre e APAGA as chamas; a luz elétrica continua
+    molharTudo: () => { const Lx = L0(); if (!Lx) return; for (const i of Lx.inv.values()) { if (!i.R) continue; if (afetar(i, 'umidade', +60, 'chuva', sit.cap)) contagem.atributosMudados++; if (i.R.linhagem.includes('luz.chama')) i.estado.aceso = false; } },
   };
   const recentes = []; const pendentesCadeia = new Set();
   /**
@@ -313,6 +346,8 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
     const tx = e.textos[Math.floor(rnd() * e.textos.length)];
     let t = typeof tx === 'string' ? tx : tx.t;
     if (/\{(a:)?[Pp]ista\}/.test(t)) { const pi = sit.pistas[0]?.p; if (!pi) return null; t = t.replace('{a:pista}', 'a ' + pi).replace('{Pista}', pi.replace(/^./, (x) => x.toUpperCase())); }
+    // polimorfismo: o mesmo comportamento vira o verbo da classe (o corvo voa, o gato passa sem barulho, a carpa nada)
+    if (/\{(mover|som)\}/.test(t)) { if (!o?.R) return null; const mv = realizarSer(o, 'mover', rnd), sm = realizarSer(o, 'emitir som', rnd); if ((t.includes('{mover}') && (!mv || !podeSer(o, 'mover', W2).pode)) || (t.includes('{som}') && (!sm || !podeSer(o, 'emitir som', W2).pode))) return null; t = t.replace('{mover}', mv).replace('{som}', sm); }
     t = realizar(t, o, quem);
     const pistaTxt = typeof tx === 'string' || !tx.pista ? null : realizar(tx.pista, o, quem);
     const ch = chegando;
@@ -351,7 +386,7 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
   function exportar() {
     return {
       situacao: { lugar: sit.lugar, hora: sit.hora, clima: sit.clima, pistasAbertas: sit.pistas.map((p) => p.p) },
-      lugares: [...lugares.values()].map((x) => ({ nome: x.nome, visitas: x.visitas, aberto: x.aberto, inventario: [...x.inv.values()].map((i) => ({ nome: i.pl ? i.n.p : i.s, singular: i.s, tipos: i.tipos, atributo: i.adjs?.join(', ') || null, zona: i.zona, dono: i.dono ? P[i.dono]?.nome || i.dono : null, estado: Object.fromEntries(Object.entries(i.estado).filter(([, v]) => v !== undefined)), citado: i.vezes, proporciona: Object.keys(affordancesDe(i.n)).slice(0, 8) })) })),
+      lugares: [...lugares.values()].map((x) => ({ nome: x.nome, visitas: x.visitas, aberto: x.aberto, inventario: [...x.inv.values()].map((i) => ({ nome: i.pl ? i.n.p : i.s, singular: i.s, tipos: i.tipos, atributo: i.adjs?.join(', ') || null, zona: i.zona, dono: i.dono ? P[i.dono]?.nome || i.dono : null, estado: Object.fromEntries(Object.entries(i.estado).filter(([, v]) => v !== undefined)), classe: i.classe, linhagem: i.R?.linhagem, atributos: i.attr ? Object.fromEntries(Object.entries(i.attr).map(([k, v]) => [k, Math.round(v)])) : null, historico: i.historico?.slice(-6), comportamentos: i.R ? Object.keys(i.R.comportamentos) : [], citado: i.vezes, proporciona: Object.keys(affordancesDe(i.n)).slice(0, 8) })) })),
       linhaDoTempo: linha,
       memorias: Object.fromEntries(Object.entries(memorias).map(([id, m]) => [P[id]?.nome || id, m.slice(-60)])),
       leitorSabe: [...leitorSabe],
@@ -359,7 +394,7 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
       eventosLiberados: [...liberados],
     };
   }
-  return { acesa, exp: null, espiar: (n) => L0()?.inv.get(n.s) || null, sabe: (k) => leitorSabe.has(k), sit, lugares, entrar, aceitaNome, inst, permite, aplicar, possiveis, efeitoVerbo, disponiveis, acontecer, relogio, lembrar, lembrancaPara, ficha, expor, onde, exportar, situacao, contagem, avancarHora };
+  return { ambientePode, pessoaPode, acesa, exp: null, espiar: (n) => L0()?.inv.get(n.s) || null, sabe: (k) => leitorSabe.has(k), sit, lugares, entrar, aceitaNome, inst, permite, aplicar, possiveis, efeitoVerbo, disponiveis, acontecer, relogio, lembrar, lembrancaPara, ficha, expor, onde, exportar, situacao, contagem, avancarHora };
 }
 
 /** Consultas sobre um mundo exportado (B1): onde está X? quem sabe? o que dá para fazer? */
