@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      2.2.0
+// @version      2.3.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -289,7 +289,7 @@
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "2.2.0";
+  var VERSAO = "2.3.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -7594,12 +7594,14 @@ N11.extincao 0.5: sumir desaparecer
       pai: "animado",
       atributos: { saude: { ini: 100, min: 0, max: 100 }, sono: { ini: 10, min: 0, max: 100 } },
       comportamentos: { comer: { verbos: ["comeu"] }, dormir: { verbos: ["dormiu"], efeitos: { sono: -60, energia: 40 } }, respirar: { verbos: ["respirou"] } },
-      bloqueios: [{ quando: (e) => e.estado.morto, bloqueia: ["*"], porque: "morto" }, { quando: (e) => e.estado.dormindo, bloqueia: ["mover", "falar", "perceber", "correr", "lutar", "emitir som"], porque: "dormindo" }]
+      bloqueios: [{ quando: (e) => e.estado.morto, bloqueia: ["*"], porque: "morto", estrita: true }, { quando: (e) => e.estado.dormindo, bloqueia: ["mover", "falar", "perceber", "correr", "lutar", "emitir som"], porque: "dormindo" }]
     },
     planta: { pai: "vivo", animado: false, comportamentos: { crescer: { verbos: ["cresceu"] }, murchar: { verbos: ["murchou"] }, balancar: { verbos: ["balançava", "farfalhava"] } }, remove: ["mover", "comer", "dormir", "perceber"] },
     animal: { pai: "vivo", comportamentos: { fugir: { verbos: ["fugiu"], custo: { energia: 5 } }, "emitir som": { verbos: ["fez um barulho"] } } },
     ave: { pai: "animal", comportamentos: { mover: { verbos: ["voou", "pousou"] }, voar: { verbos: ["voou"] }, "emitir som": { verbos: ["cantou", "piou"] } } },
     corvo: { pai: "ave", comportamentos: { "emitir som": { verbos: ["grasnou"] } } },
+    // exceção por subclasse: o pinguim é ave, mas não voa
+    pinguim: { pai: "ave", comportamentos: { mover: { verbos: ["andou bamboleando", "nadou"] }, nadar: { verbos: ["nadou"] } }, remove: ["voar"] },
     mamifero: { pai: "animal", comportamentos: { mover: { verbos: ["andou", "correu"] }, correr: { verbos: ["correu"], custo: { energia: 8 } } } },
     gato: { pai: "mamifero", comportamentos: { "emitir som": { verbos: ["miou"] }, mover: { verbos: ["passou sem barulho", "pulou para o muro"] } } },
     peixe: { pai: "animal", comportamentos: { mover: { verbos: ["nadou"] }, nadar: { verbos: ["nadou"] } }, remove: ["emitir som", "correr"] },
@@ -7608,8 +7610,8 @@ N11.extincao 0.5: sumir desaparecer
     pessoa: {
       pai: "vivo",
       atributos: { fome: { ini: 20, min: 0, max: 100 } },
-      comportamentos: { mover: { verbos: ["andou", "foi"] }, correr: { verbos: ["correu"], custo: { energia: 8 } }, saltar: { verbos: ["pulou", "saltou"], custo: { energia: 6 } }, escalar: { verbos: ["subiu", "escalou"], custo: { energia: 6 } }, lutar: { verbos: ["lutou"], custo: { energia: 15 } }, falar: { verbos: ["disse"] }, pensar: { verbos: ["pensou"] }, sentir: { verbos: ["sentiu"] }, "emitir som": { verbos: ["suspirou"] }, pegar: { verbos: ["pegou"] } },
-      bloqueios: [{ quando: (e) => e.estado.ferido, bloqueia: ["correr", "saltar", "escalar"], porque: "ferido" }, { quando: (e) => e.attr.energia < 15, bloqueia: ["correr", "saltar", "escalar", "lutar"], porque: "sem energia" }]
+      comportamentos: { ler: { verbos: ["leu"] }, mover: { verbos: ["andou", "foi"] }, correr: { verbos: ["correu"], custo: { energia: 8 } }, saltar: { verbos: ["pulou", "saltou"], custo: { energia: 6 } }, escalar: { verbos: ["subiu", "escalou"], custo: { energia: 6 } }, lutar: { verbos: ["lutou"], custo: { energia: 15 } }, falar: { verbos: ["disse"] }, pensar: { verbos: ["pensou"] }, sentir: { verbos: ["sentiu"] }, "emitir som": { verbos: ["suspirou"] }, pegar: { verbos: ["pegou"] } },
+      bloqueios: [{ quando: (e, W) => W?.escuro?.(), bloqueia: ["perceber", "ler"], porque: "escuro" }, { quando: (e) => e.estado.ferido, bloqueia: ["correr", "saltar", "escalar"], porque: "ferido" }, { quando: (e) => e.attr.energia < 15, bloqueia: ["correr", "saltar", "escalar", "lutar"], porque: "sem energia" }]
     },
     // ── animados não-vivos e criaturas (para outros gêneros; nenhum é usado pelo piloto, todos são testados)
     "nao-vivo": { pai: "animado", comportamentos: { mover: { verbos: ["se moveu"] } } },
@@ -7622,6 +7624,7 @@ N11.extincao 0.5: sumir desaparecer
     },
     dragao: {
       pai: "animal",
+      imune: ["fogo"],
       atributos: { fogo: { ini: 100, min: 0, max: 100 } },
       comportamentos: { mover: { verbos: ["voou", "pousou pesado"] }, voar: { verbos: ["voou"] }, "cuspir fogo": { verbos: ["cuspiu fogo"], custo: { fogo: 30 }, efeitos: { alvo: { integridade: -50, temperatura: 200 } } }, "emitir som": { verbos: ["rugiu"] } },
       bloqueios: [{ quando: (e) => e.attr.fogo < 30, bloqueia: ["cuspir fogo"], porque: "sem fogo" }, { quando: (e) => e.estado.asaFerida, bloqueia: ["voar"], porque: "asa ferida" }]

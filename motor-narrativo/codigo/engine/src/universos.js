@@ -24,7 +24,7 @@ export const UNIVERSOS = {
       { nome: 'campo de treino', amb: ['campo'], curto: 'o campo de treino', tracos: ['aberto'], som: ['o estalo de madeira contra madeira', 'respiração ofegante'], cheiro: ['grama cortada', 'poeira'], luz: ['o sol do meio-dia', 'sombras curtas'], tato: ['a terra batida', 'o calor subindo do chão'] },
     ],
     elenco: [
-      { id: 'G', nome: 'Gojo', genero: 'm', papel: 'protagonista', apelidos: ['Satoru', 'o garoto de cabelos brancos', 'o herdeiro dos Gojo'], tracos: ['debochado', 'curioso', 'protetor'], metas: ['ficar mais forte', 'esconder quem ele é', 'proteger quem gosta', 'fundar algo seu'], voz: 'debochado', protegido: true },
+      { id: 'G', nome: 'Gojo', genero: 'm', papel: 'protagonista', excecoes: [{ id: 'seis-olhos', permite: ['perceber', 'ler'], contra: ['escuro'], porque: 'os Seis Olhos não precisavam de luz' }], apelidos: ['Satoru', 'o garoto de cabelos brancos', 'o herdeiro dos Gojo'], tracos: ['debochado', 'curioso', 'protetor'], metas: ['ficar mais forte', 'esconder quem ele é', 'proteger quem gosta', 'fundar algo seu'], voz: 'debochado', protegido: true },
       { id: 'M', nome: 'Yaga', genero: 'm', papel: 'mentor', apelidos: ['o professor', 'o diretor do colégio'], tracos: ['severo', 'justo'], metas: ['formar feiticeiros'], voz: 'severo', protegido: true },
       { id: 'B', nome: 'Shoko', genero: 'f', papel: 'aliado', apelidos: ['a curandeira'], tracos: ['calma', 'irônica'], metas: ['curar quem chega ferido'], voz: 'seco', protegido: true },
       { id: 'B2', nome: 'Megumi', genero: 'm', papel: 'aliado', apelidos: ['o menino das sombras'], tracos: ['sério', 'leal'], metas: ['proteger a irmã'], voz: 'seco', protegido: true },

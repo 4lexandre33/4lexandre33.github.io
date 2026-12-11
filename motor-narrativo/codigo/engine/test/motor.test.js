@@ -1105,7 +1105,7 @@ describe('v2.2 — seres e coisas: herança, polimorfismo, bloqueios e atributos
   it('condições desabilitam comportamentos e atributos sobem e descem com limites', () => {
     const p = M.animar({}, 'pessoa');
     expect(M.pode(p, 'correr').pode).toBe(true);
-    p.estado.ferido = true; expect(M.pode(p, 'correr')).toEqual({ pode: false, porque: 'ferido' });
+    p.estado.ferido = true; expect(M.pode(p, 'correr')).toMatchObject({ pode: false, porque: 'ferido' });
     p.estado.ferido = false; M.afetar(p, 'energia', -95, 'luta', 3); expect(p.attr.energia).toBe(5); expect(M.pode(p, 'lutar').porque).toBe('sem energia');
     M.afetar(p, 'energia', +500, 'descanso', 4); expect(p.attr.energia).toBe(100); expect(p.historico.length).toBe(2);
     p.estado.morto = true; expect(M.pode(p, 'falar').porque).toBe('morto');
@@ -1131,5 +1131,47 @@ describe('v2.2 — seres e coisas: herança, polimorfismo, bloqueios e atributos
     const r = M.verificarComportamentos('O banco de madeira sorriu para ela. Gojo apagou a vela. Depois de um tempo, a vela tremia no canto.');
     expect(r.porTipo['personificação ou erro?']).toBe(1); expect(r.porTipo['luz apagada agindo']).toBe(1);
     expect(M.verificarComportamentos('Gojo acendeu a vela. A vela tremia.').avisos.length).toBe(0);
+  });
+});
+
+describe('v2.3 — continuidade e exceções', async () => {
+  const M = await import('../src/index.js');
+  it('relógio: transição que voltaria no tempo vira "dia seguinte"; viagem longa gasta tempo', () => {
+    const r = M.criarRelogio(); r.aplicar('Ao cair da noite', 1);
+    expect(r.cabe('Bem cedo')).toBe(false); expect(r.cabe('Na manhã seguinte')).toBe(true);
+    const q = r.escolher(['Bem cedo', 'Na manhã seguinte'], (l) => l[0], 'k', () => 0.99); expect(q).toBe('Na manhã seguinte');
+    const d0 = r.dia; r.aplicar(q, 1); expect(r.dia).toBe(d0 + 1);
+    r.m = 9; expect(r.viajar(2)).toBe(true);
+  });
+  it('exceções: precedência, justificativa, custo, orçamento e regra estrita', () => {
+    const p = M.animar({ excecoes: [{ permite: ['perceber'], contra: ['escuro'], porque: 'os Seis Olhos não precisavam de luz' }] }, 'pessoa');
+    const W = { escuro: () => true, orcamento: { limite: 1, usados: 0 }, excecoesUsadas: [] };
+    const r = M.pode(p, 'perceber', W); expect(r.pode).toBe(true); expect(r.excecao.fonte).toBe('indivíduo');
+    expect(M.pode(M.animar({}, 'pessoa'), 'perceber', W).porque).toBe('escuro');
+    p.estado.ferido = true; p.condicoes = [{ permite: ['correr'], contra: ['ferido'], usos: 1, porque: 'adrenalina', custo: { saude: -15 } }];
+    const c = M.pode(p, 'correr', W); M.usarExcecao(p, c.excecao, W); expect(p.attr.saude).toBe(85); expect(W.excecoesUsadas[1]?.porque ?? W.excecoesUsadas[0].porque).toBe('adrenalina');
+    p.condicoes.push({ permite: ['correr'], contra: ['ferido'], usos: 1, porque: 'de novo' }); expect(M.pode(p, 'correr', W).pode).toBe(false); // orçamento gasto
+    const morto = M.animar({ estado: { morto: true } }, 'pessoa');
+    expect(M.pode(morto, 'falar', { excecoesUniverso: M.GENEROS.fantasia.excecoes }).pode).toBe(false);
+    expect(M.pode(morto, 'falar', { excecoesUniverso: M.GENEROS.terror.excecoes }).pode).toBe(true);
+    expect(M.pode(M.animar({}, 'pinguim'), 'voar').pode).toBe(false);
+    const d = M.animar({}, 'dragao'); M.afetar(d, 'integridade', -40, 'fogo'); expect(d.attr.integridade).toBe(100);
+    const v = M.animar({}, 'pessoa'); M.modificar(v, { id: 'veneno', atributo: 'saude', delta: -2, cenas: 3 }); for (let i = 0; i < 5; i++) M.passarCena(v, i); expect(v.attr.saude).toBe(94);
+  });
+  it('obra: tempo não volta sem aviso; quem fala está na cena; plantado volta; registros de continuidade', () => {
+    const o = M.escreverObra({ capitulos: 8, semente: 'cont23', narrador: 'onisciente' });
+    const k = o.continuidade;
+    expect(k.relogio.dia).toBeGreaterThan(8);
+    expect(k.chegadasNarradas).toBeGreaterThan(0);
+    expect(k.plantados.total).toBeGreaterThan(0);
+    expect(o.mundo.linhaDoTempo.every((e) => e.dia != null)).toBe(true);
+    expect(M.consultarMundo(o.mundo, 'por que investigar?').length).toBeGreaterThan(0);
+  }, 180000);
+  it('leitor: gênero e exceção explicada no texto; anacronismo', () => {
+    expect(M.verificarComportamentos('O corvo disse que ia chover.').porTipo['animal falando']).toBe(1);
+    expect(M.verificarComportamentos('O corvo disse que ia chover.', { genero: 'fabula' }).avisos.length).toBe(0);
+    expect(M.verificarComportamentos('Por magia, o banco de madeira sorriu.').avisos.length).toBe(0);
+    expect(M.temAnacronismo('Ele pegou o celular.', 'medieval')).toBe(true);
+    expect(M.temAnacronismo('Ele pegou a espada.', 'medieval')).toBe(false);
   });
 });

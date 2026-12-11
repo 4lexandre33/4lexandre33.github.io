@@ -18,7 +18,7 @@
  *   B  consultas                onde está X? quem sabe Y? o que dá para fazer aqui? o que pode acontecer agora?
  */
 
-import { realizar as realizarSer, animar, classeDe, pode as podeSer, afetar, executar, resolver, acesa as acesaSer, VERBO_COMPORTAMENTO } from './seres.js';
+import { usarExcecao, GENEROS, realizar as realizarSer, animar, classeDe, pode as podeSer, afetar, executar, resolver, acesa as acesaSer, VERBO_COMPORTAMENTO } from './seres.js';
 
 // ───────────────────────── M0 · M2 ontologia ─────────────────────────
 export const ONTOLOGIA = {
@@ -108,6 +108,13 @@ export const REQUISITOS = [
 ];
 const HORAS = [[/\b(manhã|bem cedo|primeira luz|amanhecer|antes que alguém acordasse)\b/i, 'manha'], [/\b(almoço|meio da tarde|tarde\b|sol já baixava|à tarde)\b/i, 'tarde'], [/\b(noite|jantar|meia-noite|anoitecer)\b/i, 'noite']];
 
+// L4 · palavras fora da época do universo
+export const ANACRONISMOS = {
+  medieval: /\b(celular|carro|ônibus|trem|semáforo|máquina de bebidas|e-?mails?|letreiro|poste|motos?|asfalto|relógio de pulso|televisão|computador|plástico|elevador)\b/i,
+  antiga: /\b(celular|carro|ônibus|trem|semáforo|máquina de bebidas|e-?mails?|letreiro|poste|motos?|asfalto|relógio|televisão|computador|plástico|elevador|pólvora|óculos)\b/i,
+  futurista: null,
+};
+export const temAnacronismo = (texto, epoca) => !!ANACRONISMOS[epoca]?.test(texto);
 // ───────────────────────── EV · esquemas de evento ─────────────────────────
 /**
  * Eventos genéricos com pré-condições (na situação e na mente), efeitos, cadeia e textos.
@@ -115,7 +122,7 @@ const HORAS = [[/\b(manhã|bem cedo|primeira luz|amanhecer|antes que alguém aco
  * Cada esquema × objetos que cabem no papel × lugares = eventos concretos.
  */
 export const EVENTOS = [
-  { id: 'achar-escondido', tipo: 'descoberta', papel: 'coisa.recipiente', pre: (s, o) => !o.estado?.revistado, efeito: (s, o) => { o.estado.revistado = true; }, libera: ['investigar-origem'],
+  { id: 'achar-escondido', tipo: 'descoberta', papel: 'coisa.recipiente', pre: (s, o) => !o.estado?.revistado, efeito: (s, o, W) => { o.estado.revistado = true; W.plantar(o, 'guardava uma pista'); }, libera: ['investigar-origem'],
     textos: [{ t: 'Dentro {de:O}, alguém tinha deixado um bilhete dobrado em quatro, com uma letra que ele não conhecia.', pista: 'o bilhete dobrado em quatro' }, { t: 'No fundo {de:O} havia uma marca recente, como se alguém tivesse mexido ali pouco antes.', pista: 'a marca recente no fundo {de:O}' }] },
   { id: 'investigar-origem', tipo: 'investigação', papel: null, pre: (s) => s.pistas.length > 0, efeito: (s, o, W) => W.resolverPista(), libera: [],
     textos: ['Ele voltou {a:pista} e comparou com o que já sabia; as peças ainda não fechavam, mas agora havia uma direção.', '{Pista} não saía da cabeça; perguntou a quem podia e ouviu uma resposta torta, mas útil.'] },
@@ -147,6 +154,9 @@ export const EVENTOS = [
     textos: ['{O} não estava mais onde ele lembrava de ter visto.', 'Procurou {O} com os olhos: tinha sumido.'] },
   { id: 'objeto-volta', tipo: 'mistério', papel: 'coisa.portatil', pre: (s, o) => o.estado.sumiu, efeito: (s, o) => { o.estado.sumiu = false; }, libera: [],
     textos: ['{O}, que tinha sumido, estava de volta no lugar — como se nunca tivesse saído.', 'E lá estava {O} de novo, sem explicação.'] },
+  // S2 · a coisa plantada volta e serve (arma de Tchekhov) — e prepara o próximo desfecho (K4)
+  { id: 'colher-plantado', tipo: 'pagamento', papel: 'coisa', pre: (s, o) => o.plantado && !o.colhido && s.cap - o.plantado.cap >= 2 && !o.estado.sumiu, efeito: (s, o, W) => W.colher(o), libera: [],
+    textos: ['{O}, o mesmo de antes, finalmente fez sentido: era exatamente o que faltava para o próximo passo.', 'Ele voltou {a:O}; não estava ali por acaso, e agora sabia por quê.', 'Foi {O} que resolveu a dúvida que vinha arrastando havia dias.'] },
 ];
 /** Relógios (EV4): eventos agendados por capítulo, que acontecem se a condição ainda valer. */
 export const RELOGIOS = [
@@ -176,7 +186,7 @@ export function funcaoDe(f) {
 /**
  * @param U universo (lugares, elenco) · @param rnd · @param NOMES nomes da prosa · @param nomesDe (amb, cls) → nomes
  */
-export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 14, limiteCap = 999 }) {
+export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 14, limiteCap = 999, genero = 'realista', orcamentoExcecoes = 3 }) {
   const lugares = new Map(); // nome → {nome, amb, tracos, inv: Map(s → inst), visitas, zonas}
   const sit = { lugar: null, hora: 'manha', clima: 'seco', cap: 0, tipoCena: null, presentes: ['G'], pistas: [], aberto: false };
   const linha = []; // EV6: linha do tempo causal
@@ -257,13 +267,14 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
   /** V2: a frase pode sair na situação atual? Aplica os efeitos de estado (chuva parou → seco). */
   function permite(texto) {
     const s = situacao();
+    if (U?.epoca && ANACRONISMOS[U.epoca]?.test(texto)) { contagem.requisitosBarrados++; contagem.barradosPor['anacronismo'] = (contagem.barradosPor['anacronismo'] || 0) + 1; return false; }
     for (const r of REQUISITOS) if (r.rx.test(texto) && !r.ok(s)) { contagem.requisitosBarrados++; contagem.barradosPor[r.por] = (contagem.barradosPor[r.por] || 0) + 1; return false; }
     return true;
   }
   /** Depois que a frase saiu: conta as menções reais (só frases aceitas contam), efeitos de estado e a hora. */
   function aplicar(texto, tipo) {
     const Lx = L0();
-    if (Lx) { const t = ' ' + texto.toLowerCase().replace(/[^\p{L}\s-]/gu, ' ') + ' '; for (const i of Lx.inv.values()) if (t.includes(' ' + i.s + ' ') || t.includes(' ' + i.n.p + ' ')) { if (i.R?.linhagem.includes('luz') && !acesa(i) && new RegExp('(' + i.s + '|' + i.n.p + ')( \\S+)? (brilhava|brilhou|piscava|piscou|tremia|tremeu|tremeluzia|iluminava)').test(t)) contagem.luzApagadaAgindo = (contagem.luzApagadaAgindo || 0) + 1; i.vezes++; if (i.capVisto !== sit.cap) { i.capVisto = sit.cap; i.vezesCap = 0; } i.vezesCap++; } }
+    if (Lx) { const t = ' ' + texto.toLowerCase().replace(/[^\p{L}\s-]/gu, ' ') + ' '; for (const i of Lx.inv.values()) if (t.includes(' ' + i.s + ' ') || t.includes(' ' + i.n.p + ' ')) { if (i.R?.linhagem.includes('luz') && !acesa(i) && new RegExp('(' + i.s + '|' + i.n.p + ')( \\S+)? (brilhava|brilhou|piscava|piscou|tremia|tremeu|tremeluzia|iluminava)').test(t)) contagem.luzApagadaAgindo = (contagem.luzApagadaAgindo || 0) + 1; i.vezes++; if (i.capVisto !== sit.cap) { i.capVisto = sit.cap; i.vezesCap = 0; } i.vezesCap++; if (i.vezesCap === 5 && !i.plantado && i.n.cl.includes('peq') && !['nat', 'veg', 'pis', 'ser'].some((c) => i.n.cl.includes(c))) { i.plantado = { cap: sit.cap, por: 'citado com insistência' }; plantados.push(i); } } }
     for (const r of REQUISITOS) if (r.rx.test(texto) && r.efeito) r.efeito(sit);
     if (tipo === 'transicao') avancarHora(texto);
   }
@@ -279,17 +290,29 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
     return r.pode;
   }
   /** Um personagem pode fazer o que a frase diz? (ferido não corre nem pula; sem energia não luta; morto não fala) */
-  function pessoaPode(id, texto, Pp) {
-    const p = Pp[id]; if (!p) return { pode: true };
-    const e = pessoas[id] ||= animar({ attr: {}, estado: {} }, p.gerado || P[id] ? 'pessoa' : 'pessoa');
+  function pessoa(id, Pp = P) {
+    const p = Pp[id]; if (!p) return null;
+    const e = pessoas[id] ||= animar({ attr: {}, estado: {}, excecoes: (p.excecoes || []).map((x) => ({ ...x })), condicoes: [] }, 'pessoa');
     e.attr.energia = p.energia ?? 100; e.estado.ferido = !!p.ferido; e.estado.morto = p.vivo === false;
-    for (const [rx, comp] of VERBO_COMPORTAMENTO) { if (!['correr', 'saltar', 'escalar', 'falar'].includes(comp) || !rx.test(texto)) continue; const r = podeSer(e, comp, W2); if (!r.pode) return { pode: false, porque: r.porque, comp }; }
+    if (sit.cap - W2.orcamento.desde >= 10) { W2.orcamento.usados = 0; W2.orcamento.desde = sit.cap; } // orçamento renova a cada 10 capítulos
+    return e;
+  }
+  /** O personagem pode fazer o que a frase diz? Devolve também a exceção que o permitiu (para justificar e cobrar). */
+  function pessoaPode(id, texto, Pp) {
+    const e = pessoa(id, Pp); if (!e) return { pode: true };
+    for (const [rx, comp] of VERBO_COMPORTAMENTO) { if (!['correr', 'saltar', 'escalar', 'falar', 'perceber'].includes(comp) || !rx.test(texto)) continue; const r = podeSer(e, comp, W2); if (!r.pode) return { pode: false, porque: r.porque, comp }; if (r.excecao) return { pode: true, excecao: r.excecao, comp, e }; }
     return { pode: true };
   }
+  /** Concede uma condição temporária (adrenalina) — exceção que cobra depois. */
+  function condicao(id, cond) { const e = pessoa(id); if (e && !(e.condicoes || []).some((c) => c.id === cond.id && c.usos > 0)) e.condicoes.push({ ...cond }); }
+  function registrarExcecao(e, x, quem) { const r = usarExcecao(e, x, W2, { cap: sit.cap, quem }); if (r && x.fonte === 'indivíduo') { const orig = (e.excecoes || []).find((y) => y.porque === x.porque); if (orig) orig.plantada = true; } return r; }
   const pessoas = {}; const vistosBloq = new Set();
-  const W2 = { sit };
+  // exceções: do gênero (universo), orçamento por 10 capítulos, registro de cada uso com justificativa
+  const W2 = { sit, excecoesUniverso: (GENEROS[genero] || GENEROS.realista).excecoes, orcamento: { limite: orcamentoExcecoes, usados: 0, desde: 1 }, excecoesUsadas: [],
+    escuro: () => { const Lx = L0(); return sit.hora === 'noite' && !!Lx && !Lx.aberto && ![...Lx.inv.values()].some((i) => i.R?.linhagem.includes('luz') && acesa(i)); } };
   /** Uma luz está acesa? (estado explícito ou, sem ele, a hora). */
-  const acesa = (i) => (i?.attr?.cera === undefined || i.attr.cera > 0) && (i?.attr?.integridade ?? 100) >= 30 && (i?.estado?.aceso ?? (sit.hora === 'noite'));
+  // de noite, as luzes de lugar habitado se acendem; em lugar abandonado ninguém acende nada
+  const acesa = (i) => (i?.attr?.cera === undefined || i.attr.cera > 0) && (i?.attr?.integridade ?? 100) >= 30 && (i?.estado?.aceso ?? (sit.hora === 'noite' && !(L0()?.tracos || []).includes('desaba')));
   /** A: o que dá para fazer aqui (por instância), respeitando estado. */
   function possiveis() {
     const Lx = L0(); if (!Lx) return [];
@@ -315,8 +338,10 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
   function disponiveis() {
     const Lx = L0(); if (!Lx) return [];
     const s = situacao(); const r = [];
+    const nAcaso = acasoPorCap[sit.cap] || 0;
     for (const e of EVENTOS) {
-      if (!liberados.has(e.id)) continue;
+      if (!liberados.has(e.id) && e.id !== 'colher-plantado') continue;
+      if (ACASO.has(e.id) && nAcaso >= 2) continue; // K3: limite de acaso por capítulo
       if (!e.papel) { if (e.pre(s, null)) r.push({ e, o: null }); continue; }
       for (const i of Lx.inv.values()) if (i.tipos.some((t) => ancestrais(t).includes(e.papel)) && e.pre(s, i)) { r.push({ e, o: i }); }
     }
@@ -327,17 +352,20 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
     pistaNova: (p) => sit.pistas.push({ p, cap: sit.cap }),
     resolverPista: () => sit.pistas.shift(),
     chegar: () => { if (chegando) sit.presentes.push(chegando); },
+    plantar: (o, por) => { if (o && !o.plantado) { o.plantado = { cap: sit.cap, por }; plantados.push(o); } },
+    colher: (o) => { o.colhido = sit.cap; sit.bonusDesfecho = (sit.bonusDesfecho || 0) + 0.08; if (sit.pistas.length) sit.pistas.shift(); },
     // polimorfismo: a chuva molha tudo ao ar livre e APAGA as chamas; a luz elétrica continua
     molharTudo: () => { const Lx = L0(); if (!Lx) return; for (const i of Lx.inv.values()) { if (!i.R) continue; if (afetar(i, 'umidade', +60, 'chuva', sit.cap)) contagem.atributosMudados++; if (i.R.linhagem.includes('luz.chama')) i.estado.aceso = false; } },
   };
-  const recentes = []; const pendentesCadeia = new Set();
+  const recentes = []; const pendentesCadeia = new Set(); const plantados = []; const liberadoPor = {}; const acasoPorCap = {};
+  const ACASO = new Set(['chegada', 'mensagem', 'objeto-volta', 'achar-escondido', 'animal-aparece']);
   /**
    * EV2 + EV5: escolhe um evento disponível (peso maior para o que uma cadeia acabou de liberar, menor para o que se
    * repetiu há pouco) e devolve o texto com commit(): os efeitos só valem se a frase sair.
    */
   function acontecer(realizar) {
     const d = disponiveis(); if (!d.length) return null;
-    const pesos = d.map(({ e }) => Math.max(0.05, 1 + (pendentesCadeia.has(e.id) ? 2.5 : 0) - 0.9 * recentes.filter((x) => x === e.id).length));
+    const pesos = d.map(({ e, o }) => Math.max(0.05, 1 + (pendentesCadeia.has(e.id) ? 2.5 : 0) + (e.id === 'colher-plantado' ? (sit.cap - o.plantado.cap > 10 ? 5 : 2.5) : 0) - 0.9 * recentes.filter((x) => x === e.id).length));
     let r = rnd() * pesos.reduce((a, b) => a + b, 0), k = 0; while (k < d.length - 1 && (r -= pesos[k]) > 0) k++;
     const { e, o } = d[k];
     chegando = null;
@@ -353,11 +381,12 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
     const ch = chegando;
     return { texto: t, evento: e.id, objeto: o?.s, quem: ch, commit: () => {
       chegando = ch; e.efeito(sit, o, W); if (pistaTxt) W.pistaNova(pistaTxt);
-      for (const l of e.libera) { liberados.add(l); pendentesCadeia.add(l); }
+      for (const l of e.libera) { liberados.add(l); pendentesCadeia.add(l); liberadoPor[l] = { evento: e.id, cap: sit.cap, objeto: o?.s || null }; }
+      if (ACASO.has(e.id)) acasoPorCap[sit.cap] = (acasoPorCap[sit.cap] || 0) + 1;
       pendentesCadeia.delete(e.id);
       recentes.push(e.id); if (recentes.length > 6) recentes.shift();
       contagem.eventos++;
-      linha.push({ cap: sit.cap, lugar: sit.lugar, evento: e.id, tipo: e.tipo, objeto: o?.s || null, quem, causa: e.libera.length ? 'liberou: ' + e.libera.join(', ') : null });
+      linha.push({ cap: sit.cap, dia: sit.dia, hora: sit.hora, lugar: sit.lugar, evento: e.id, tipo: e.tipo, objeto: o?.s || null, quem, causa: e.libera.length ? 'liberou: ' + e.libera.join(', ') : null, porque: liberadoPor[e.id] ? `veio de ${liberadoPor[e.id].evento} (cap. ${liberadoPor[e.id].cap}${liberadoPor[e.id].objeto ? ', ' + liberadoPor[e.id].objeto : ''})` : (e.id === 'colher-plantado' ? `plantado no cap. ${o.plantado.cap} (${o.plantado.por})` : null) });
     } };
   }
   function relogio(cap) { const r = RELOGIOS.find((x) => cap > 1 && cap % x.cada === 0); if (!r) return null; linha.push({ cap, lugar: sit.lugar, evento: r.id, tipo: 'relógio' }); return r.textos[Math.floor(rnd() * r.textos.length)]; }
@@ -392,9 +421,12 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
       leitorSabe: [...leitorSabe],
       contagem,
       eventosLiberados: [...liberados],
+      plantados: plantados.map((i) => ({ nome: i.s, cap: i.plantado.cap, por: i.plantado.por, colhido: i.colhido ?? null })),
+      excecoesUsadas: W2.excecoesUsadas,
+      orcamentoExcecoes: { limite: W2.orcamento.limite },
     };
   }
-  return { ambientePode, pessoaPode, acesa, exp: null, espiar: (n) => L0()?.inv.get(n.s) || null, sabe: (k) => leitorSabe.has(k), sit, lugares, entrar, aceitaNome, inst, permite, aplicar, possiveis, efeitoVerbo, disponiveis, acontecer, relogio, lembrar, lembrancaPara, ficha, expor, onde, exportar, situacao, contagem, avancarHora };
+  return { W2, pessoa, condicao, registrarExcecao, ambientePode, pessoaPode, acesa, exp: null, espiar: (n) => L0()?.inv.get(n.s) || null, sabe: (k) => leitorSabe.has(k), sit, lugares, entrar, aceitaNome, inst, permite, aplicar, possiveis, efeitoVerbo, disponiveis, acontecer, relogio, lembrar, lembrancaPara, ficha, expor, onde, exportar, situacao, contagem, avancarHora };
 }
 
 /** Consultas sobre um mundo exportado (B1): onde está X? quem sabe? o que dá para fazer? */
@@ -410,7 +442,14 @@ export function consultarMundo(mx, pergunta) {
     const L = mx.lugares.find((x) => x.nome.toLowerCase().includes(m[4])); if (!L) return ['lugar desconhecido'];
     return L.inventario.slice(0, 12).map((i) => `${i.nome}: ${i.proporciona.join(', ')}`);
   }
+  if ((m = q.match(/^por ?que (.+?)\??$/))) {
+    const alvo = m[1].replace(/^(o|a|os|as) /, '');
+    const r = mx.linhaDoTempo.filter((e) => (e.evento + ' ' + (e.objeto || '') + ' ' + (e.quem || '')).toLowerCase().includes(alvo.split(' ').slice(-1)[0])).slice(-5).map((e) => `cap. ${e.cap}, ${e.lugar}: ${e.evento}${e.objeto ? ' (' + e.objeto + ')' : ''} — ${e.porque || 'sem causa anterior registrada'}`);
+    const x = (mx.excecoesUsadas || []).filter((e) => (e.comportamento + ' ' + e.regra + ' ' + (e.quem || '')).toLowerCase().includes(alvo.split(' ').slice(-1)[0])).map((e) => `cap. ${e.cap}: ${e.quem || ''} ${e.comportamento} apesar de "${e.regra}" — ${e.porque} (${e.fonte})`);
+    return r.concat(x).length ? r.concat(x) : ['nada registrado com esse nome'];
+  }
+  if ((m = q.match(/^quando (foi|aconteceu|houve) (.+?)\??$/))) { const alvo = m[2].split(' ').slice(-1)[0]; const r = mx.linhaDoTempo.filter((e) => (e.evento + ' ' + (e.objeto || '')).toLowerCase().includes(alvo)).map((e) => `dia ${e.dia ?? '?'}, ${e.hora || ''} (cap. ${e.cap}): ${e.evento}${e.objeto ? ' — ' + e.objeto : ''}`); return r.length ? r : ['não aconteceu'];  }
   if ((m = q.match(/^o que (\S+) lembra\??$/))) { const k = Object.keys(mx.memorias).find((n) => n.toLowerCase().startsWith(m[1])); return k ? mx.memorias[k].slice(-10).map((e) => `cap. ${e.cap}, ${e.lugar}: ${e.oque}`) : ['sem lembranças registradas']; }
   if (/^(o que|que) (tem|há) (em|no|na) /.test(q)) { const nome = q.replace(/^(o que|que) (tem|há) (em|no|na) /, '').replace(/\?$/, ''); const L = mx.lugares.find((x) => x.nome.toLowerCase().includes(nome)); return L ? L.inventario.map((i) => `${i.nome}${i.atributo ? ' (' + i.atributo + ')' : ''} — ${i.zona}`) : ['lugar desconhecido']; }
-  return ['perguntas aceitas: "onde está X?", "o que tem em LUGAR?", "o que dá para fazer em LUGAR?", "o que NOME lembra?"'];
+  return ['perguntas aceitas: "onde está X?", "o que tem em LUGAR?", "o que dá para fazer em LUGAR?", "o que NOME lembra?", "por que X?", "quando foi X?"'];
 }

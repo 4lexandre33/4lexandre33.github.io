@@ -52,24 +52,26 @@ export const CLASSES = {
   animado: { pai: 'entidade', animado: true, atributos: { energia: { ini: 100, min: 0, max: 100 } }, comportamentos: { mover: { verbos: ['se moveu'], custo: { energia: 2 } }, perceber: { verbos: ['percebeu'] } },
     bloqueios: [{ quando: (e) => e.estado.preso, bloqueia: ['mover', 'fugir', 'correr', 'voar', 'nadar'], porque: 'preso' }] },
   vivo: { pai: 'animado', atributos: { saude: { ini: 100, min: 0, max: 100 }, sono: { ini: 10, min: 0, max: 100 } }, comportamentos: { comer: { verbos: ['comeu'] }, dormir: { verbos: ['dormiu'], efeitos: { sono: -60, energia: +40 } }, respirar: { verbos: ['respirou'] } },
-    bloqueios: [{ quando: (e) => e.estado.morto, bloqueia: ['*'], porque: 'morto' }, { quando: (e) => e.estado.dormindo, bloqueia: ['mover', 'falar', 'perceber', 'correr', 'lutar', 'emitir som'], porque: 'dormindo' }] },
+    bloqueios: [{ quando: (e) => e.estado.morto, bloqueia: ['*'], porque: 'morto', estrita: true }, { quando: (e) => e.estado.dormindo, bloqueia: ['mover', 'falar', 'perceber', 'correr', 'lutar', 'emitir som'], porque: 'dormindo' }] },
   planta: { pai: 'vivo', animado: false, comportamentos: { crescer: { verbos: ['cresceu'] }, murchar: { verbos: ['murchou'] }, balancar: { verbos: ['balançava', 'farfalhava'] } }, remove: ['mover', 'comer', 'dormir', 'perceber'] },
   animal: { pai: 'vivo', comportamentos: { fugir: { verbos: ['fugiu'], custo: { energia: 5 } }, 'emitir som': { verbos: ['fez um barulho'] } } },
   ave: { pai: 'animal', comportamentos: { mover: { verbos: ['voou', 'pousou'] }, voar: { verbos: ['voou'] }, 'emitir som': { verbos: ['cantou', 'piou'] } } },
   corvo: { pai: 'ave', comportamentos: { 'emitir som': { verbos: ['grasnou'] } } },
+  // exceção por subclasse: o pinguim é ave, mas não voa
+  pinguim: { pai: 'ave', comportamentos: { mover: { verbos: ['andou bamboleando', 'nadou'] }, nadar: { verbos: ['nadou'] } }, remove: ['voar'] },
   mamifero: { pai: 'animal', comportamentos: { mover: { verbos: ['andou', 'correu'] }, correr: { verbos: ['correu'], custo: { energia: 8 } } } },
   gato: { pai: 'mamifero', comportamentos: { 'emitir som': { verbos: ['miou'] }, mover: { verbos: ['passou sem barulho', 'pulou para o muro'] } } },
   peixe: { pai: 'animal', comportamentos: { mover: { verbos: ['nadou'] }, nadar: { verbos: ['nadou'] } }, remove: ['emitir som', 'correr'] },
   anfibio: { pai: 'animal', comportamentos: { mover: { verbos: ['pulou'] }, 'emitir som': { verbos: ['coaxou'] } } },
   inseto: { pai: 'animal', comportamentos: { mover: { verbos: ['voou', 'pousou'] }, 'emitir som': { verbos: ['zumbiu', 'cantou'] } } },
-  pessoa: { pai: 'vivo', atributos: { fome: { ini: 20, min: 0, max: 100 } }, comportamentos: { mover: { verbos: ['andou', 'foi'] }, correr: { verbos: ['correu'], custo: { energia: 8 } }, saltar: { verbos: ['pulou', 'saltou'], custo: { energia: 6 } }, escalar: { verbos: ['subiu', 'escalou'], custo: { energia: 6 } }, lutar: { verbos: ['lutou'], custo: { energia: 15 } }, falar: { verbos: ['disse'] }, pensar: { verbos: ['pensou'] }, sentir: { verbos: ['sentiu'] }, 'emitir som': { verbos: ['suspirou'] }, pegar: { verbos: ['pegou'] } },
-    bloqueios: [{ quando: (e) => e.estado.ferido, bloqueia: ['correr', 'saltar', 'escalar'], porque: 'ferido' }, { quando: (e) => e.attr.energia < 15, bloqueia: ['correr', 'saltar', 'escalar', 'lutar'], porque: 'sem energia' }] },
+  pessoa: { pai: 'vivo', atributos: { fome: { ini: 20, min: 0, max: 100 } }, comportamentos: { ler: { verbos: ['leu'] }, mover: { verbos: ['andou', 'foi'] }, correr: { verbos: ['correu'], custo: { energia: 8 } }, saltar: { verbos: ['pulou', 'saltou'], custo: { energia: 6 } }, escalar: { verbos: ['subiu', 'escalou'], custo: { energia: 6 } }, lutar: { verbos: ['lutou'], custo: { energia: 15 } }, falar: { verbos: ['disse'] }, pensar: { verbos: ['pensou'] }, sentir: { verbos: ['sentiu'] }, 'emitir som': { verbos: ['suspirou'] }, pegar: { verbos: ['pegou'] } },
+    bloqueios: [{ quando: (e, W) => W?.escuro?.(), bloqueia: ['perceber', 'ler'], porque: 'escuro' }, { quando: (e) => e.estado.ferido, bloqueia: ['correr', 'saltar', 'escalar'], porque: 'ferido' }, { quando: (e) => e.attr.energia < 15, bloqueia: ['correr', 'saltar', 'escalar', 'lutar'], porque: 'sem energia' }] },
   // ── animados não-vivos e criaturas (para outros gêneros; nenhum é usado pelo piloto, todos são testados)
   'nao-vivo': { pai: 'animado', comportamentos: { mover: { verbos: ['se moveu'] } } },
   fantasma: { pai: 'nao-vivo', comportamentos: { mover: { verbos: ['flutuou', 'atravessou a parede'] }, 'atravessar paredes': { verbos: ['atravessou a parede'] }, falar: { verbos: ['sussurrou'] } }, remove: ['pegar'], bloqueios: [{ quando: (e, W) => W?.sit?.hora === 'manha', bloqueia: ['mover', 'falar'], porque: 'some com a luz do dia' }] },
   robo: { pai: 'nao-vivo', atributos: { bateria: { ini: 100, min: 0, max: 100 } }, comportamentos: { mover: { verbos: ['avançou', 'rodou'], custo: { bateria: 3 } }, falar: { verbos: ['anunciou'] }, calcular: { verbos: ['calculou'] } },
     bloqueios: [{ quando: (e) => e.attr.bateria <= 0, bloqueia: ['*'], porque: 'sem bateria' }, { quando: (e) => e.attr.umidade > 80, bloqueia: ['mover', 'falar'], porque: 'curto-circuito' }] },
-  dragao: { pai: 'animal', atributos: { fogo: { ini: 100, min: 0, max: 100 } }, comportamentos: { mover: { verbos: ['voou', 'pousou pesado'] }, voar: { verbos: ['voou'] }, 'cuspir fogo': { verbos: ['cuspiu fogo'], custo: { fogo: 30 }, efeitos: { alvo: { integridade: -50, temperatura: +200 } } }, 'emitir som': { verbos: ['rugiu'] } },
+  dragao: { pai: 'animal', imune: ['fogo'], atributos: { fogo: { ini: 100, min: 0, max: 100 } }, comportamentos: { mover: { verbos: ['voou', 'pousou pesado'] }, voar: { verbos: ['voou'] }, 'cuspir fogo': { verbos: ['cuspiu fogo'], custo: { fogo: 30 }, efeitos: { alvo: { integridade: -50, temperatura: +200 } } }, 'emitir som': { verbos: ['rugiu'] } },
     bloqueios: [{ quando: (e) => e.attr.fogo < 30, bloqueia: ['cuspir fogo'], porque: 'sem fogo' }, { quando: (e) => e.estado.asaFerida, bloqueia: ['voar'], porque: 'asa ferida' }] },
 };
 CLASSES.robo.animado = true; CLASSES['nao-vivo'].animado = true;
@@ -127,7 +129,7 @@ export function acesa(e, W) { return e?.estado?.aceso ?? (W?.sit ? W.sit.hora ==
 /** Prepara uma instância do mundo (ou um personagem) para o sistema: classe, atributos iniciais e histórico. */
 export function animar(e, classe) {
   if (e.R) return e;
-  e.R = resolver(classe); e.classe = classe;
+  e.R = resolver(classe); e.classe = classe; if (CLASSES[classe]?.imune) e.imune = [...(e.imune || []), ...CLASSES[classe].imune];
   e.attr ||= {}; for (const [k, a] of Object.entries(e.R.atributos)) if (e.attr[k] === undefined) e.attr[k] = a.ini;
   e.estado ||= {}; e.historico ||= [];
   return e;
@@ -135,6 +137,8 @@ export function animar(e, classe) {
 /** Muda um atributo (com limites) e registra a causa — subir, descer, zerar. */
 export function afetar(e, atributo, delta, causa, cap) {
   const a = e.R?.atributos[atributo]; if (!a) return null;
+  // imunidade (X6): o fogo não queima o dragão; a umidade não afeta o fantasma
+  if (delta < 0 && ['integridade', 'saude'].includes(atributo) && (e.imune || []).some((i) => String(causa || '').includes(i))) return null;
   const antes = e.attr[atributo]; const depois = clamp(antes + delta, a.min, a.max);
   if (depois === antes) return null;
   e.attr[atributo] = depois;
@@ -147,10 +151,65 @@ export function afetar(e, atributo, delta, causa, cap) {
  */
 export function pode(e, comportamento, W) {
   if (!e?.R) return { pode: true };
-  if (!(comportamento in e.R.comportamentos) && comportamento !== 'acender') return { pode: false, porque: `${e.classe} não faz isso` };
-  for (const b of e.R.bloqueios) { if ((b.bloqueia.includes('*') || b.bloqueia.includes(comportamento)) && b.quando(e, W)) return { pode: false, porque: b.porque }; }
+  if (!(comportamento in e.R.comportamentos) && comportamento !== 'acender') {
+    const x = acharExcecao(e, comportamento, `${e.classe} não faz isso`, false, W);
+    return x ? { pode: true, excecao: x } : { pode: false, porque: `${e.classe} não faz isso` };
+  }
+  for (const b of e.R.bloqueios) {
+    if (!(b.bloqueia.includes('*') || b.bloqueia.includes(comportamento)) || !b.quando(e, W)) continue;
+    const x = acharExcecao(e, comportamento, b.porque, !!b.estrita, W);
+    if (x) return { pode: true, excecao: x };
+    return { pode: false, porque: b.porque, estrita: !!b.estrita };
+  }
   return { pode: true };
 }
+
+// ───────────────────────── exceções (toda regra padrão pode ter uma) ─────────────────────────
+/**
+ * Fontes de exceção, da mais específica para a mais geral (X1):
+ *   indivíduo  e.excecoes        — esta entidade é assim (Gojo vê no escuro; este corvo tem a asa quebrada)
+ *   condição   e.condicoes       — vale por pouco tempo e cobra depois (adrenalina: ferido corre uma vez)
+ *   universo   W.excecoesUniverso — o gênero muda a regra (fábula: animais falam)
+ * A subclasse (pinguim) já é exceção pela herança. Regra ESTRITA (morto não age) só cede a exceção marcada `estrita`.
+ * Cada exceção tem `porque` (X2), pode ter `custo` (X3) e as de condição/narrativa gastam orçamento (X4).
+ */
+export const PRECEDENCIA = { indivíduo: 4, condição: 3, universo: 2 };
+function cabe(x, comportamento, porque) { return (x.permite || []).some((c) => c === '*' || c === comportamento) && (!x.contra || x.contra.includes('*') || x.contra.includes(porque)); }
+export function acharExcecao(e, comportamento, porque, estrita, W) {
+  const cands = [];
+  for (const x of e.excecoes || []) if (cabe(x, comportamento, porque)) cands.push({ ...x, fonte: 'indivíduo' });
+  for (const x of e.condicoes || []) if ((x.usos ?? 1) > 0 && cabe(x, comportamento, porque)) cands.push({ ...x, fonte: x.narrativa ? 'narrativa' : 'condição', ref: x });
+  for (const x of W?.excecoesUniverso || []) if ((!x.classe || e.R.linhagem.includes(x.classe)) && cabe(x, comportamento, porque)) cands.push({ ...x, fonte: 'universo' });
+  const ok = cands.filter((x) => !estrita || x.estrita).filter((x) => !(x.fonte === 'condição' || x.fonte === 'narrativa') || !W?.orcamento || W.orcamento.usados < W.orcamento.limite);
+  if (!ok.length) return null;
+  ok.sort((a, b) => (PRECEDENCIA[b.fonte] || 3) - (PRECEDENCIA[a.fonte] || 3));
+  return { ...ok[0], regra: porque, comportamento };
+}
+/** Usa a exceção: paga o custo, gasta um uso e o orçamento, registra a justificativa. */
+export function usarExcecao(e, x, W, { cap = 0, quem = null } = {}) {
+  if (!x) return null;
+  for (const [k, v] of Object.entries(x.custo || {})) afetar(e, k, v, 'custo da exceção: ' + x.porque, cap);
+  if (x.ref && x.ref.usos != null) x.ref.usos--;
+  if (W?.orcamento && (x.fonte === 'condição' || x.fonte === 'narrativa')) W.orcamento.usados++;
+  const reg = { cap, quem, comportamento: x.comportamento, regra: x.regra, fonte: x.fonte, porque: x.porque, custo: x.custo || null, primeira: !x.plantada };
+  if (W?.excecoesUsadas) W.excecoesUsadas.push(reg);
+  return reg;
+}
+/** Exceção por intenção do autor (milagre, reviravolta): uma vez, com justificativa e custo. */
+export function excecaoNarrativa(e, comportamento, porque, custo = null) { (e.condicoes ||= []).push({ id: 'narrativa', permite: [comportamento], contra: ['*'], usos: 1, porque, custo, narrativa: true }); }
+/** Modificador com duração (veneno, bênção): muda um atributo por cena; empilha até `teto` cópias iguais (X6). */
+export function modificar(e, mod) { e.mods ||= []; const iguais = e.mods.filter((m) => m.id === mod.id).length; if (iguais >= (mod.teto || 3)) return false; e.mods.push({ ...mod }); return true; }
+export function passarCena(e, cap) { if (!e.mods?.length) return; for (const m of e.mods) { afetar(e, m.atributo, m.delta, m.porque || m.id, cap); m.cenas--; } e.mods = e.mods.filter((m) => m.cenas > 0); }
+
+// ───────────────────────── pacotes de gênero (exceções de universo) ─────────────────────────
+export const GENEROS = {
+  realista: { nome: 'realista', excecoes: [] },
+  fabula: { nome: 'fábula', excecoes: [{ classe: 'animal', permite: ['falar', 'pensar'], porque: 'numa fábula, os animais falam' }], personificacao: true },
+  fantasia: { nome: 'fantasia', excecoes: [{ classe: 'coisa', permite: ['mover', 'emitir som'], porque: 'objetos encantados agem' }, { classe: 'animal', permite: ['falar'], porque: 'há animais que falam' }] },
+  terror: { nome: 'terror', excecoes: [{ classe: 'pessoa', permite: ['mover', 'falar'], contra: ['morto'], estrita: true, porque: 'os mortos não descansam' }] },
+  ficcao: { nome: 'ficção científica', excecoes: [{ classe: 'robo', permite: ['pensar', 'sentir'], porque: 'máquinas conscientes' }] },
+};
+
 /** Realização polimórfica: o verbo de um comportamento para esta classe (o corvo grasna, o gato mia). */
 export function realizar(e, comportamento, rnd = Math.random) { const b = e?.R?.comportamentos[comportamento]; if (!b) return null; return b.verbos[Math.floor(rnd() * b.verbos.length)]; }
 /** Executa um comportamento: paga o custo, aplica efeitos no próprio e no alvo. */
@@ -184,6 +243,7 @@ export const VERBO_COMPORTAMENTO = [
   [/\b(escalou|escalava|trepou)\b/, 'escalar'],
   [/\b(voou|voava)\b/, 'voar'], [/\b(nadou|nadava)\b/, 'nadar'],
   [/\b(disse|falou|respondeu|perguntou|gritou|sussurrou|murmurou)\b/, 'falar'],
+  [/\b(leu|lia|enxergou|reparou|notou|distinguiu)\b/, 'perceber'],
 ];
 /** Verbos que só animados fazem (o leitor avisa "personificação ou erro?" quando o sujeito é uma coisa). */
 export const SO_ANIMADOS = /^(disse|dizia|falou|falava|respondeu|perguntou|sorriu|sorria|riu|ria|chorou|chorava|pensou|pensava|decidiu|correu|corria|andou|andava|comeu|comia|dormiu|dormia|gritou|gritava|olhou|olhava|sonhou|sonhava|lembrou|lembrava|esperou|suspirou|suspirava|gemeu|sussurrou|murmurou)$/;

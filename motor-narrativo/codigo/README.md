@@ -689,3 +689,56 @@ entidade
 - O leitor reconhece só os nomes do vocabulário do motor. Personificação pode ser escolha do autor, por isso o leitor só avisa e não chama de erro.
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
+
+## v2.3 · Continuidade, coerência e exceções para toda regra
+
+**O que o diagnóstico mediu antes** (20 capítulos, semente p):
+- em 17% das transições a hora voltava sem o texto avisar ("Bem cedo" depois da noite);
+- 12 falas eram de personagens que não estavam na cena;
+- o conhecimento só barrava falas;
+- coisas plantadas nunca voltavam;
+- todos os bloqueios eram absolutos, sem exceção.
+
+**O que mudou.**
+- **Relógio da história** (`engine/src/tempo.js`):
+  - guarda dia, momento do dia e estação;
+  - a transição de cena é escolhida pelo relógio, e o tempo só volta se a frase disser que o dia virou;
+  - viajar para longe gasta tempo, e os resumos ("Durante aquela semana") avançam os dias;
+  - o ferimento cura em cinco dias.
+- **Presença:**
+  - quem fala ou age precisa estar na cena, e quando falta a chegada é narrada antes (reparo em vez de bloqueio);
+  - a própria cena traz quem ela implica: o treino traz o mestre, a luta traz o inimigo.
+- **Testemunhas e "como soube":** quem estava presente viu; quem ouviu, ouviu de alguém; tudo com dia registrado.
+- **Consequências marcadas:** uma mágoa grande volta dias depois como cobrança.
+- **Mentiras:** alguém mente com confiança e a verdade aparece capítulos depois. Com o narrador onisciente, o leitor sabe na hora (ironia dramática); com o limitado, descobre junto com o personagem.
+- **Focalização:** o narrador limitado não conta a ferida de um estranho nem o que só o narrador saberia.
+- **Preparação e pagamento:** o que é plantado volta para ser usado (a arma de Tchekhov) e melhora a chance do próximo desfecho. Há limite de acaso por capítulo, prenúncio antes de confronto e perguntas "por que X?" e "quando foi X?" ao mundo.
+- **Exceções** (`seres.js`):
+  - toda regra padrão aceita exceção, e a mais específica vence: indivíduo, depois condição passageira, depois gênero;
+  - a subclasse também é exceção: o pinguim é ave e não voa;
+  - regra estrita (morto não age) só cede a exceção estrita, como no terror;
+  - cada exceção se justifica no texto antes de valer ("os Seis Olhos não precisavam de luz"), tem custo (a adrenalina deixa o ferido correr uma vez e tira 15 de saúde) e gasta orçamento (3 a cada 10 capítulos);
+  - imunidades (o fogo não queima o dragão) e efeitos com duração que se acumulam até um teto (veneno: −2 por cena).
+- **Gêneros:** realista, fantasia, fábula, terror e ficção científica afrouxam regras diferentes, tanto na geração quanto no leitor. O leitor também aceita personificação como estilo e não avisa quando a exceção está explicada no próprio texto (magia, encanto, sonho).
+- **Palavras fora de época:** num universo medieval, celular e carro são barrados.
+
+**Medidas.**
+
+| Medida | antes | v2.3 |
+|---|---|---|
+| Transição com a hora voltando sem aviso (20 caps, semente p) | 14 | 1 |
+| Transição com a hora voltando sem aviso (semente gojo) | — | 0 |
+| Fala de quem não estava na cena (semente p) | 14 | 3 |
+| Fala de quem não estava na cena (semente gojo) | — | 0 |
+| Nota, 30 caps, semente gojo | 84,81 | 85,12 |
+| Nota, 30 caps, semente p | 85,16 | 85,60 |
+| Nota, 120 caps, semente p | 84,67 | 84,64 (5 abaixo de 80) |
+
+Em 20 capítulos houve cerca de 30 chegadas narradas, 20 a 40 transições corrigidas pelo relógio, cerca de 20 coisas plantadas que voltaram, cobranças, mentiras descobertas e curas pelo tempo. 157 testes passam.
+
+**Limites honestos.**
+- Só cerca de 21% do que é plantado volta: o limiar de "plantado" ainda é largo.
+- A história anda rápido no relógio, uns 200 dias em 20 capítulos, porque é o que as próprias frases dizem.
+- O apelido ainda não depende de quem fala, e os pronomes não seguem a classe.
+- A releitura cruzada entre o mundo do texto e o mundo do gerador é parcial: só o leitor de comportamentos.
+- O piloto quase não usa exceções (o ferido raramente luta). Elas estão testadas e aparecem com os Seis Olhos no escuro.

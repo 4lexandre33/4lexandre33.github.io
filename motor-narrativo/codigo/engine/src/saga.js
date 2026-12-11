@@ -227,5 +227,6 @@ export function criarSaga({ P, E, AF, MOT, OB, rnd, esc, nCap, opcoes = {} }) {
       decisoes, acoesOponente: acoesOponente.slice(-200), arcosDosOutros, gerados, inicio: primeira,
     };
   }
-  return { ativa, planejarCapitulo, abertura, iniciarCena, resolverCena, resolverParalela, companhia, resumo, get livro() { return livro; }, get arco() { return arco; }, get paralela() { return paralela; } };
+  const proximoPasso = () => (arco && !arco.fechado ? arco.passos[Math.min(arco.k, arco.passos.length - 1)] : null);
+  return { proximoPasso, ativa, planejarCapitulo, abertura, iniciarCena, resolverCena, resolverParalela, companhia, resumo, get livro() { return livro; }, get arco() { return arco; }, get paralela() { return paralela; } };
 }
