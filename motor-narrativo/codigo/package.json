@@ -1,6 +1,6 @@
 {
   "name": "motor-narrativo",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "description": "Motor de análise das 8 funções do narrador, frase a frase, com userscript para Spirit Fanfics e AO3",
   "type": "module",
   "main": "engine/src/index.js",

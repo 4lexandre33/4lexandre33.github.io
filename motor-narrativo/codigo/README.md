@@ -690,6 +690,57 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v2.4 · A rede narrativa: a camada 1 dentro do gerador
+
+Até a v2.3, o gerador marcava cada frase com a **função do narrador** (representar, interiorizar, expor…), mas as **operações da camada 1** (estabelecimento, perturbação, direcionamento, oposição, revelação, seleção, resolução, consequência…) só eram reconhecidas depois, pelo leitor. As camadas funcionavam, mas não partilhavam uma estrutura comum.
+
+**O átomo comum.** Cada frase passa a carregar a operação que realiza (`f.op`, como `N6.escolha` ou `N8.custo`) além da função do narrador. O cenário (`descricao`) fica sem operação: é satélite.
+
+**A pergunta é o fio** (`engine/src/rede.js`). Toda cena com objetivo abre uma pergunta. A ordem é:
+1. a perturbação abre a pergunta;
+2. o direcionamento a persegue;
+3. a oposição tensiona;
+4. a **seleção** mostra as duas vias e diz qual foi descartada;
+5. a resolução fecha a pergunta;
+6. a **consequência** deixa algo para trás:
+   - recompensa: sobe o respeito de quem estava junto;
+   - custo: gasta energia;
+   - pendência: vira uma pergunta com prazo.
+
+Depois, a pendência volta. Ou se resolve numa cena do mesmo tipo que dá certo, ou é abandonada no prazo (dissolução). Quando a escolha deu errado, a via descartada pode aparecer como arrependimento.
+
+**Luta e revelação.** Na luta, o texto diz quando a vantagem muda de lado. Uma revelação (uma fala que revela ou uma mentira descoberta) deixa reação em quem soube.
+
+**Saída e site.** A saída ganha o bloco `rede`, com:
+- operações por tipo;
+- a matriz operação × função do narrador;
+- as perguntas (abertas, fechadas, pendentes, resolvidas, abandonadas) e o estado de cada capítulo;
+- seleções e consequências.
+
+O site ganha o painel **Rede narrativa**. O experimento `{ semRede: true }` desliga tudo isso para A/B.
+
+| Medida (leitor de camadas, 8 capítulos) | semente p: antes → depois | semente gojo: antes → depois |
+|---|---|---|
+| Cenas com seleção | 35% → 58% | 36% → 60% |
+| Cenas com consequência | 35% → 47% | 31% → 42% |
+| Seleção entre as operações | 2,3% → 4,0% | 2,2% → 4,2% |
+| Pagamentos cumpridos | 51% → 59% | 53% → 50% |
+| Cenas sem virada | 39 → 33 | 30 → 41 |
+| Acordo plano × leitura (operação planejada = lida) | — → 34% | 27% → 35% |
+
+Notas da prosa:
+- 30 capítulos: gojo 85,12 → 85,85 (de 3 capítulos abaixo de 80 para 0); p 85,60 → 85,76 (0 abaixo de 80).
+- 120 capítulos (semente p): 84,64 → 84,99 (de 5 capítulos abaixo de 80 para 3).
+
+**Limites honestos**
+- O leitor ainda não reconhece a maioria das resoluções do gerador como resolução: o acordo entre plano e leitura fica em ~35%.
+- Na semente gojo, as cenas sem virada subiram e as perturbações resolvidas na mesma cena caíram. O efeito é misto e precisa de mais trabalho.
+- Ainda não feitos:
+  - peso das funções do narrador pela fase do arco (F6);
+  - ritmo de frase curta no auge da luta (L4);
+  - plano de informação e jogo limpo de pistas (I1, I3, I4);
+  - subtexto (H3).
+
 ## v2.3 · Continuidade, coerência e exceções para toda regra
 
 **O que o diagnóstico mediu antes** (20 capítulos, semente p):

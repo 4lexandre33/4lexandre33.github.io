@@ -735,3 +735,4 @@ export { FORMAS, NOMES_FORMAS, arcoEmocional, classificarCurva, arcoDosDesfechos
 export { Objetivos, ESTADOS, narrarTransicao } from './objetivos.js';
 export { criarEnredo } from './enredo.js';
 export { gerarObra } from './obra.js';
+export { criarRede, operacaoDe } from './rede.js';

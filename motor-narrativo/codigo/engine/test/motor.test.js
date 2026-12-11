@@ -1175,3 +1175,38 @@ describe('v2.3 — continuidade e exceções', async () => {
     expect(M.temAnacronismo('Ele pegou a espada.', 'medieval')).toBe(false);
   });
 });
+
+describe('v2.4 · a rede narrativa (camada 1 no gerador)', async () => {
+  const M = await import('../src/index.js');
+  it('operacaoDe: cada tipo de frase realiza uma operação', () => {
+    expect(M.operacaoDe({ tipo: 'nucleo', resultado: 'nao' })).toBe('N7.fracasso');
+    expect(M.operacaoDe({ tipo: 'selecao' })).toBe('N6.escolha');
+    expect(M.operacaoDe({ tipo: 'consequencia', papel: 'custo' })).toBe('N8.custo');
+    expect(M.operacaoDe({ tipo: 'sequela' }, 'Escolheu seguir em frente.')).toBe('N6.escolha');
+    expect(M.operacaoDe({ tipo: 'descricao' })).toBe(null);
+  });
+  it('criarRede: perguntas, pendências com prazo e textos de seleção e consequência', () => {
+    let s = 1; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    const R = M.criarRede({ rnd, prazoPendencia: 2 });
+    const q = R.abrir(1, 'luta', 'derrotar a maldição'); R.fechar(q, 'nao', 1);
+    const p = R.pendente(1, 'luta', 'derrotar a maldição');
+    expect(R.pendente(1, 'luta', 'derrotar a maldição')).toBe(p); // sem pendência duplicada
+    expect(R.pendenciaPara('luta', 2)).toBe(p);
+    expect(R.vencidas(3)).toContain(p);
+    const sel = R.selecao('luta', 'Gojo'); expect(sel.texto).toMatch(/Gojo|ia |Ficou com/); expect(sel.escolhida).not.toBe(sel.descartada);
+    const k = R.consequencia('simMas', 'treino', 'Gojo', null); expect(k.papel).toBe('custo');
+  });
+  it('obra: toda cena com objetivo fecha a pergunta; há seleções, consequências e operação por frase', () => {
+    const o = M.escreverObra({ capitulos: 6, semente: 'rede24' });
+    const R = o.rede;
+    expect(R.questoes.abertas).toBeGreaterThan(10);
+    expect(R.questoes.fechadas).toBe(R.questoes.abertas);
+    expect(R.nSelecoes).toBeGreaterThan(5);
+    expect(R.nConsequencias).toBeGreaterThan(5);
+    expect(R.porOperacao.N6).toBeGreaterThan(0);
+    expect(R.porOperacao.N8).toBeGreaterThan(0);
+    expect(o.capitulos.flatMap((c) => c.frases).some((f) => f.op === 'N6.escolha')).toBe(true);
+    const base = M.escreverObra({ capitulos: 2, semente: 'rede24', experimento: { semRede: true } });
+    expect(base.rede.nSelecoes).toBe(0);
+  }, 180000);
+});
