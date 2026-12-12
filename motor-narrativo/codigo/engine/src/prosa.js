@@ -351,7 +351,8 @@ export const ADJETIVOS = ADJ_TXT.trim().split('\n').map((l) => {
   return { m, f: f || m, cl: cl.split(' ') };
 });
 const plural = (w) => w.split(' ').map((p, i) => (i > 0 && /^(de|do|da|dos|das)$/.test(p) ? p : i > 0 && /^(poeira|musgo|feijão|arroz|madeira|água|mão|papel|pedra|treino|palha|rua|corvo|avisos|cerâmica|teto|o|a)$/.test(p) ? p : /[aeiouáéíóú]$/i.test(p) ? p + 's' : /l$/.test(p) ? p.slice(0, -1) + 'is' : /m$/.test(p) ? p.slice(0, -1) + 'ns' : p)).join(' ');
-export function concordar(adj, g, pl) { const w = g === 'f' ? adj.f : adj.m; return pl ? plural(w) : w; }
+// v2.6 · 4.3: adjetivo de várias palavras flexiona só o núcleo ("tortos de tanto uso", não "tortos de tantos usos")
+export function concordar(adj, g, pl) { const w = g === 'f' ? adj.f : adj.m; if (!pl) return w; const [n, ...resto] = w.split(' '); return resto.length ? [plural(n), ...resto].join(' ') : plural(w); }
 
 // ───────────────────────── verbos com moldura ─────────────────────────
 // a: o agente faz algo com {o} (classe exigida em c); se: reflexivo; prep: preposição antes do objeto
@@ -659,21 +660,21 @@ export function contrair(t) {
 const PEGA = new Set(['pegar', 'segurar', 'guardar', 'apertar', 'recolher', 'esconder', 'erguer', 'girar', 'equilibrar', 'virar', 'arrastar', 'sacudir']);
 const SOLTA = new Set(['largar', 'devolver', 'espalhar', 'chutar']);
 import { adjetivoCabe, AJUSTE_POR_ADJ } from './seres.js';
-const POSSE = { donos: null, quem: null };
 // atributos que não podem valer juntos para a mesma coisa
 const CONFLITOS_ADJ = [
   [['novo', 'bem cuidado', 'polido', 'liso'], ['velho', 'gasto', 'antigo', 'desbotado', 'enferrujado', 'lascado', 'rachado', 'amassado', 'remendado', 'torto de tanto uso', 'quebradiço', 'coberto de poeira', 'manchado', 'esquecido']],
   [['frio', 'gelado'], ['morno', 'ainda quente']], [['úmido'], ['seco']], [['pesado'], ['leve']], [['estreito'], ['largo']], [['liso', 'polido'], ['áspero']],
 ];
 export function compativel(adjs, a) { if (!adjs?.length) return true; for (const [X, Y] of CONFLITOS_ADJ) { if (X.includes(a) && adjs.some((b) => Y.includes(b))) return false; if (Y.includes(a) && adjs.some((b) => X.includes(b))) return false; } return true; }
-/** Quem está agindo agora e o mapa objeto → dono da cena (para não usar o que está com outro). */
-export function definirPosse(donos, quem) { POSSE.donos = donos; POSSE.quem = quem; }
-/** Mundo da obra (Parte 25): inventário persistente da cena — número, atributo e estado das coisas não mudam sozinhos. */
-const MUNDO = { W: null };
-export function definirMundo(W) { MUNDO.W = W; }
 /** Nomes de um ambiente, sem filtro de inventário (usado para povoar os lugares). */
 export const nomesDoAmbiente = (amb, cls) => NOMES.filter((n) => (n.amb.includes('*') || amb.some((a) => n.amb.includes(a))) && (!cls || cls.some((c) => n.cl.includes(c))));
 export function criarProsa(rnd, escolher, hooks = {}) {
+  // v2.6 · estado POR OBRA (antes era do módulo e vazava entre obras geradas ao mesmo tempo):
+  // quem age e o mapa objeto → dono da cena; e o mundo da obra (inventário persistente)
+  const POSSE = { donos: null, quem: null };
+  const MUNDO = { W: null };
+  const definirPosse = (donos, quem) => { POSSE.donos = donos; POSSE.quem = quem; };
+  const definirMundo = (W) => { MUNDO.W = W; };
   const um = (l, k) => escolher(l, k);
   const chance = (p) => rnd() < p;
   const nomesDe = (amb, cls) => { const b = nomesDoAmbiente(amb, cls); if (!MUNDO.W) return b; const f = b.filter((n) => MUNDO.W.aceitaNome(n)); return f.length ? f : b.filter((n) => !MUNDO.W.espiar(n)?.estado.sumiu); };
@@ -691,7 +692,7 @@ export function criarProsa(rnd, escolher, hooks = {}) {
     if (chance(adj)) {
       // a mesma coisa pode ganhar outros atributos, mas nunca um que contradiga o que já foi dito (polida × enferrujada)
       const as = ADJETIVOS.filter((a) => a.cl.some((c) => n.cl.includes(c)) && ![a.m, a.f].some((x) => (' ' + n.s + ' ' + n.p + ' ').includes(' ' + x.split(' ')[0].slice(0, -1))) && (!i || ((i.adjs?.length >= 3 ? i.adjs.includes(a.m) : compativel(i.adjs, a.m)) && (MUNDO.W?.exp?.semComportamentos || adjetivoCabe(i.ref || i, a.m)))));
-      if (as.length) { const a = um(as, 'adj'); if (i) { (i.adjs ||= []); if (!i.adjs.includes(a.m)) { i.adjs.push(a.m); const aj = AJUSTE_POR_ADJ[a.m], e = i.ref || i; if (aj && e.attr && !MUNDO.W?.exp?.semComportamentos) e.attr[aj[0]] = aj[1]; } } t += ' ' + concordar(a, n.g, pl); }
+      if (as.length) { const a = um(as, 'adj'); if (i) { (i.adjs ||= []); if (!i.adjs.includes(a.m)) { const adjs = i.adjs; adjs.push(a.m); const aj = AJUSTE_POR_ADJ[a.m], e = i.ref || i; let antes; if (aj && e.attr && !MUNDO.W?.exp?.semComportamentos) { antes = e.attr[aj[0]]; e.attr[aj[0]] = aj[1]; } MUNDO.W?.registrarDesfazer?.(() => { const k = adjs.lastIndexOf(a.m); if (k >= 0) adjs.splice(k, 1); if (aj && e.attr && antes !== undefined) e.attr[aj[0]] = antes; }); } } t += ' ' + concordar(a, n.g, pl); }
     }
     return t;
   }
@@ -712,7 +713,7 @@ export function criarProsa(rnd, escolher, hooks = {}) {
       const pl = i ? i.pl : (n.cl.includes('peq') ? chance(0.15) : chance(0.1));
       const obj = sn(n, { def: chance(0.75), pl, i });
       const verbo = conj(v.inf, tempo) + (v.meio ? ' ' + v.meio : '');
-      if (donos && quem) { if (PEGA.has(v.inf)) donos[n.s] = quem; else if (SOLTA.has(v.inf)) delete donos[n.s]; }
+      if (donos && quem) { const antes = donos[n.s]; if (PEGA.has(v.inf)) donos[n.s] = quem; else if (SOLTA.has(v.inf)) delete donos[n.s]; MUNDO.W?.registrarDesfazer?.(() => { if (antes === undefined) delete donos[n.s]; else donos[n.s] = antes; }); }
       if (i && MUNDO.W) MUNDO.W.efeitoVerbo(v.inf, i, quem);
       const resto = v.restos ? um(v.restos, 'resto' + v.inf) : v.resto;
       return { texto: `${v.se ? 'se ' : ''}${verbo} ${obj}${resto ? ' ' + resto : ''}`, nome: n, verbo: v.inf };
@@ -759,18 +760,20 @@ export function criarProsa(rnd, escolher, hooks = {}) {
   // ── frases de descrição do lugar (5 sentidos), com moldes variados
   function descrever(amb, ctx) {
     const s = som(amb), c = cheiro(amb), l = luz(amb), a = ambiente(amb, 'imp'), a2 = ambiente(amb, 'pp');
+    // v2.6 · 4.3: o fim da frase concorda com o gênero da luz ("o reflexo ficou mais fraco", não "mais fraca")
+    const cl = (t) => (l && /^o /.test(l) ? t.replace(/\bfraca\b/g, 'fraco').replace(/\bvelha\b/g, 'velho') : t);
     const moldes = [
       () => s && `Dava para ouvir ${s} ${um(onde(amb), 'onde')}.`,
-      () => s && a && l && `${cap1(s)} vinha ${um(onde(amb), 'onde')}; ${a}, e ${l} ${um(PECAS.lfim2, 'lfim2')}.`,
+      () => s && a && l && `${cap1(s)} vinha ${um(onde(amb), 'onde')}; ${a}, e ${l} ${cl(um(PECAS.lfim2, 'lfim2'))}.`,
       () => a && `Tudo parecia parado, a não ser por um detalhe: ${a} ${um(onde(amb), 'onde')}, ${um(PECAS.det, 'det')}.`,
       () => c && s && `O ${c} se misturava ${contrair('a ' + s)}, e ${um(['por um instante aquilo pareceu', 'por um segundo aquilo lembrou', 'sem motivo nenhum aquilo lembrou'], 'pip')} ${um(PECAS.par, 'par')}.`,
       () => s && `${cap1(s)} ${um(['chegava de longe', 'vinha de longe', 'soava ao longe', 'chegava abafado', 'vinha de algum lugar'], 'cdl')}, ${um(PECAS.sfim, 'sfim')}.`,
       () => s && a && `${um(['Em algum lugar', 'Não muito longe', 'Num canto qualquer', 'Por perto'], 'eal')}, ${a}, e ${s} ${um(PECAS.resp, 'resp')}.`,
       () => `Havia no ar um ${c}.`,
       () => `O ${c} ${um(PECAS.chfim, 'chfim')}.`,
-      () => l && `${cap1(l)} ${um(PECAS.lfim, 'lfim')}.`,
+      () => l && `${cap1(l)} ${cl(um(PECAS.lfim, 'lfim'))}.`,
       () => a && `${cap1(a)}.`,
-      () => a2 && l && `${cap1(a2)}, e ${l} ${um(PECAS.lmud, 'lmud')}.`,
+      () => a2 && l && `${cap1(a2)}, e ${l} ${cl(um(PECAS.lmud, 'lmud'))}.`,
       () => a && `Lá fora, ${a}; ${um(PECAS.amfim, 'amfim')}.`,
       () => { const n = um(nomesDe(amb, ['fixo', 'nat']), 'desc'); if (!n) return null; const i = I(n, false); const pl = i ? i.pl : false; return `${cap1(sn(n, { adj: 1, i }))} ${pl ? um(PECAS.dfimPl, 'dfimPl') : um(PECAS.dfim, 'dfim')}.`; },
     ];
@@ -890,7 +893,7 @@ export function criarProsa(rnd, escolher, hooks = {}) {
     return null;
   }
 
-  return { sn, vp, gesto, ambiente, som, cheiro, luz, descrever, agir, pensar, fala, assunto, nomesDe, achar };
+  return { sn, vp, gesto, ambiente, som, cheiro, luz, descrever, agir, pensar, fala, assunto, nomesDe, achar, definirPosse, definirMundo };
 }
 function onde(amb) { return amb.some((a) => ['casa', 'escola', 'ruina'].includes(a)) ? ONDE_DENTRO : ONDE_FORA; }
 const cap1 = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);

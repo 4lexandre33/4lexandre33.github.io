@@ -690,6 +690,39 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v2.6 · Estabilização do núcleo (Fase 1 da especificação v4)
+
+Especificação em `docs/ESPECIFICACAO_MOTOR_NARRATIVO_V4.md`. Auditoria, arquitetura, roadmap e limites ficam em `docs/`.
+
+**Correções confirmadas no código**
+- **Obras independentes:** obras geradas ao mesmo tempo não interferem mais. O estado de posse e de mundo saiu do módulo `prosa.js` e passou para cada instância.
+- **Transação da frase:** o que uma frase candidata mexe no mundo vai para um diário. Frase aceita confirma o diário; frase rejeitada o desfaz.
+- **Modo leve:** gera o mesmo texto e as mesmas estatísticas do modo normal.
+- **Sem enchimento:** os laços que aceitavam qualquer frase para bater a meta de palavras saíram. Capítulo curto ganha uma cena com objetivo.
+- **Gramática na origem:**
+  - "a mansão … vazia";
+  - "o reflexo … mais fraco";
+  - "prometeu a Yaga …" no lugar de "(a Yaga)";
+  - "tortos de tanto uso" no lugar de "tortos de tantos usos".
+- **Diálogo:** uma pergunta recebe resposta, recusa ou desvio. Uma fala que só repete a anterior é rejeitada.
+- **Críticos** (`criticos.js`): verificam concordância, diálogo e descrição. Cada ocorrência vem estruturada, com código, severidade, evidência, motivo e correção. Eles rejeitam a frase no gerador e descontam na nota.
+- **Nota mais honesta:** um erro grave impõe teto à nota. O texto ruim da auditoria caiu de 70,8 para 10,8.
+
+**Antes × depois** (4 sementes × 10 capítulos, mesmo avaliador novo nas duas versões)
+
+| Medida | v2.5 | v2.6 |
+|---|---|---|
+| Nota | 63,27 | 83,39 |
+| Capítulos abaixo de 80 | 40 de 40 | 6 de 40 |
+| Erro de concordância, por mil palavras | 0,063 | 0 |
+| Elemento repetido na frase, por mil palavras | 1,09 | 0,005 |
+| Eco no diálogo, por mil palavras | 0,32 | 0 |
+| Pergunta sem resposta, por mil palavras | 0,63 | 0,35 |
+
+Pelo avaliador antigo, a nota foi de 86,25 para 87,56. Os 168 testes passam.
+
+**Não feito nesta versão:** as fases 2 a 8 da especificação, a separação do Jujutsu do núcleo e a divisão de `obra.js`. Ver `docs/ROADMAP.md`.
+
 ## v2.5 · Léxico combinatório; objetivos, oposição e ponto de vista
 
 **Com quem cada palavra se combina** (`lexico/combinacoes.txt`, `engine/src/combinacoes.js`)

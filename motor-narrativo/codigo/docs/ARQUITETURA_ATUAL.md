@@ -1,0 +1,33 @@
+# Arquitetura atual (v2.6.0)
+
+Fluxo principal: `gerarObra(opcoes)` em `engine/src/obra.js`. É um gerador que entrega um capítulo por `yield`; `escreverObra` o consome inteiro.
+
+## Módulos e responsabilidades
+
+| Módulo | Responsabilidade | Estado próprio |
+|---|---|---|
+| `obra.js` | Orquestra capítulos e cenas, diálogo, continuidade, transação da frase, críticos no aceite, saída | Por obra (fechamentos dentro de `gerarObra`) |
+| `prosa.js` | Realização: sintagma nominal, verbo, descrição, gesto, fala | Por instância de `criarProsa` desde a v2.6 (posse e mundo) |
+| `mundo.js` | Inventário das cenas, classes, exceções, eventos, relógios, requisitos; diário de transação do candidato | Por obra |
+| `enredo.js` / `objetivos.js` / `motivos.js` | Objetivos, promessas, cadeias de motivo | Por obra |
+| `saga.js` | Livros, oponente, plano | Por obra |
+| `afeto.js` | Emoção e corpo | Por obra |
+| `tempo.js` | Relógio da história | Por obra |
+| `rede.js` | Operações da camada 1 por frase; perguntas, seleções, consequências | Por obra |
+| `metas.js` | Peso do objetivo, aposta, prazo, oposição, POV | Por obra |
+| `criticos.js` (novo) | Concordância, diálogo, descrição: ocorrências estruturadas | Sem estado; tabelas imutáveis |
+| `qualidade.js` | Medidas contra a faixa humana + críticos + teto por erro grave | Sem estado |
+| `combinacoes.js` | Léxico combinatório | Cache imutável depois de carregado |
+| `lexico-grande.js` | Léxico grande | Cache imutável depois de carregado |
+| `camadas.js` | Leitor por camadas (análise de texto) | `NOMES_NO_MEIO` é reiniciado a cada análise (seguro, porque a análise é síncrona) |
+
+## Caminho de uma frase
+
+Candidato gerado pela prosa (pode mexer no mundo pelo diário) → `frase()`:
+1. críticos rejeitam (ou corrigem, se for núcleo);
+2. checagem de repetição, requisitos do mundo, presença, exceções;
+3. aceita → `confirmarCandidato`; rejeita → `desfazerCandidato`.
+
+## Estado compartilhado permitido
+
+Só tabelas imutáveis (NOMES, ADJETIVOS, VERBOS, catálogos) e caches de dados carregados (léxico, combinações), que não mudam depois de carregados.

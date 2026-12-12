@@ -257,8 +257,9 @@ export function criarEnredo(P, rnd, escolher, opcoes = {}) {
   function prometer(o, cap) {
     if (O.abertos((g) => g.tipo === 'promessa').length >= 1 || !PROMESSAS[o] || !pode('promessa', 2)) return null;
     marca('promessa');
-    const desc = escolher(PROMESSAS[o], 'prom' + o) + ` (a ${nomes[o]})`;
-    return criar({ tipo: 'promessa', dono: 'G', para: o, escala: 'curto', descricao: desc, condicao: (w) => w.promessasCumpridas.has(desc), prazo: cap + 2 + Math.floor(rnd() * 3), prioridade: 6, valor: 5 }, cap, 'dito em voz alta, diante de testemunha');
+    // v2.6 · 4.3: a quem se prometeu fica num campo próprio e entra na frase com regência ("prometeu a Yaga não usar…"), não entre parênteses
+    const desc = escolher(PROMESSAS[o], 'prom' + o);
+    return criar({ tipo: 'promessa', dono: 'G', para: o, paraNome: nomes[o], escala: 'curto', descricao: desc, condicao: (w) => w.promessasCumpridas.has(desc), prazo: cap + 2 + Math.floor(rnd() * 3), prioridade: 6, valor: 5 }, cap, 'dito em voz alta, diante de testemunha');
   }
   /** No começo de cada capítulo: promessas podem ser cumpridas; as vencidas são cobradas. */
   function inicioCapitulo(cap) {
@@ -323,7 +324,7 @@ export function criarEnredo(P, rnd, escolher, opcoes = {}) {
     if (m.pistas > 0 && m.pistas <= PISTAS.length) L.push(['f', 'última pista', [`aponta para dentro da família`, `foi achada ${m.pistas === 1 ? 'no templo' : 'longe do templo'}`, `diz que ${PISTAS[m.pistas - 1][1]}`]]);
     const t = tecAtual(); if (t) L.push(['m', t, [`já aguenta ${NUM[Math.min(12, 3 + m.controle[t])]} respirações`, `ainda falha quando o cansaço chega`, `está mais firme do que na semana passada`]]);
     if (O.porChave('recrutar')) L.push(['f', 'proposta do Geto', [`continua de pé`, m.geto.propostas ? `já foi recusada ${m.geto.propostas === 1 ? 'uma vez' : NUM[m.geto.propostas] + ' vezes'}` : 'ainda nem foi feita direito', 'parece gentil demais para ser só gentileza']]);
-    for (const p of O.abertos((g) => g.tipo === 'promessa')) L.push(['f', `promessa de ${p.descricao.split(' (a ')[0]}`, [`vence em poucos dias`, `ainda está de pé`, `foi feita diante de testemunha`]]);
+    for (const p of O.abertos((g) => g.tipo === 'promessa')) L.push(['f', `promessa de ${p.descricao}${p.paraNome ? ' a ' + p.paraNome : ''}`, [`vence em poucos dias`, `ainda está de pé`, `foi feita diante de testemunha`]]);
     if (m.suspeita >= 2 && !m.exposto) L.push(['f', 'desconfiança do ancião', [`cresce a cada dia`, `já virou anotação num caderno`, `vai virar problema`]]);
     if (m.fenda > 0) L.push(['f', 'fenda no ar', [`aparece mais vezes agora`, `reage aos Seis Olhos`, m.passagem ? 'já foi atravessada uma vez' : 'ainda não foi atravessada']]);
     return L;

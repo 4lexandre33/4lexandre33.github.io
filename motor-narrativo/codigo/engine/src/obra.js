@@ -19,10 +19,11 @@ import { criarEnredo } from './enredo.js';
 import { criarMundo, funcaoDe, consultarMundo } from './mundo.js';
 import { criarRede, operacaoDe } from './rede.js';
 import { criarMetas, pesoObjetivo, papelDeOposicao } from './metas.js';
+import { rejeitarCandidato, criticoDialogo } from './criticos.js';
 import { resolver as resolverClasse } from './seres.js';
 import { criarRelogio, distancia, MOMENTOS } from './tempo.js';
 import { sorteAlvo, arcoEmocional, arcoDosDesfechos, FORMAS } from './arcos.js';
-import { criarProsa, definirPosse, definirMundo, nomesDoAmbiente, QUANDO as QUANDO2, MODO as MODO2, VIDA_ANTERIOR as VIDA2 } from './prosa.js';
+import { criarProsa, nomesDoAmbiente, QUANDO as QUANDO2, MODO as MODO2, VIDA_ANTERIOR as VIDA2 } from './prosa.js';
 import { criarAfeto, EMOCOES, POSITIVAS as POS_EMO, NEGATIVAS as NEG_EMO } from './afeto.js';
 import { criarMotivos } from './motivos.js';
 import { criarObstaculos } from './obstaculos.js';
@@ -369,12 +370,13 @@ export function* gerarObra(opcoes = {}) {
   const REL = criarRelogio();
   const NARRADOR = opcoes.narrador === 'onisciente' ? 'onisciente' : 'limitado';
   const RD = criarRede({ rnd });
+  const resumoFrases = []; // v2.6: tipo, operação e função de cada frase (sobrevive ao modo leve)
   const MT = criarMetas({ rnd }); // Parte 29: aposta, urgência, oposição com papéis e objetivos próprios, POV // Parte 28: perguntas, seleções e consequências (a camada 1 no gerador)
-  const cont = { chegadasNarradas: 0, falasDeAusentesSemReparo: 0, curasPeloTempo: 0, prenuncios: 0, cobrancas: [], mentiras: [], ironias: 0, exposicoesFocalizadas: 0, excecoesNarradas: 0, comoSoube: {} };
+  const cont = { criticos: {}, chegadasNarradas: 0, falasDeAusentesSemReparo: 0, curasPeloTempo: 0, prenuncios: 0, cobrancas: [], mentiras: [], ironias: 0, exposicoesFocalizadas: 0, excecoesNarradas: 0, comoSoube: {} };
   const agenda = []; // K2: consequências marcadas para um dia
   const sincronizarHora = () => { MW.sit.hora = REL.hora(); MW.sit.dia = REL.dia; };
   MW.exp = EXP;
-  if (!EXP.semInventario) definirMundo(MW);
+  if (!EXP.semInventario) G.definirMundo(MW);
   const fem = (w, g) => (g !== 'f' ? w : w.replace(/or$/, 'ora').replace(/o$/, 'a'));
   /** F3: exposição de um personagem (só o que a ficha tem; uma vez na obra). */
   const exposicaoDe = (id) => {
@@ -389,8 +391,10 @@ export function* gerarObra(opcoes = {}) {
       `Quem conhecia ${p.nome} sabia: ${tr.join(', ') || 'reservad' + (p.genero === 'f' ? 'a' : 'o')}${meta ? ', e com um só objetivo — ' + meta : ''}.`,
     ], 'expP');
   };
-  const TRACO_LUGAR = { coberto: 'tinha teto e paredes que guardavam os sons', habitado: 'quase nunca ficava vazio', aberto: 'ficava a céu aberto', natural: 'era mais natureza do que construção', desaba: 'estava caindo aos pedaços' };
-  const exposicaoLugar = (L) => `${L.curto.replace(/^./, (x) => x.toUpperCase())} ${(L.tracos || []).map((t) => TRACO_LUGAR[t]).filter(Boolean).join(' e ') || 'tinha uma história própria'}${(L.tracos || []).includes('desaba') ? '; ninguém entrava ali sem motivo' : ''}.`;
+  // v2.6 · 4.3: o traço concorda com o lugar ("a mansão ... vazia", "os jardins ... ficavam")
+  const TRACO_LUGAR = { coberto: (f, pl) => (pl ? 'tinham' : 'tinha') + ' teto e paredes que guardavam os sons', habitado: (f, pl) => `quase nunca ${pl ? 'ficavam' : 'ficava'} ${f ? 'vazia' : 'vazio'}${pl ? 's' : ''}`, aberto: (f, pl) => (pl ? 'ficavam' : 'ficava') + ' a céu aberto', natural: (f, pl) => (pl ? 'eram' : 'era') + ' mais natureza do que construção', desaba: (f, pl) => (pl ? 'estavam' : 'estava') + ' caindo aos pedaços' };
+  const generoLugar = (L) => { const a = (L.curto || '').split(' ')[0].toLowerCase(); return { f: ['a', 'as', 'uma', 'umas'].includes(a), pl: ['os', 'as', 'uns', 'umas'].includes(a) }; };
+  const exposicaoLugar = (L) => `${L.curto.replace(/^./, (x) => x.toUpperCase())} ${(L.tracos || []).map((t) => TRACO_LUGAR[t]?.(generoLugar(L).f, generoLugar(L).pl)).filter(Boolean).join(' e ') || (generoLugar(L).pl ? 'tinham' : 'tinha') + ' uma história própria'}${(L.tracos || []).includes('desaba') ? '; ninguém entrava ali sem motivo' : ''}.`;
   /** F4: lembrança de um episódio vivido (memória episódica), disparada pelo lugar ou por alguém. */
   const textoLembranca = (ep, cap) => {
     const d = cap - ep.cap; const tempo = d <= 6 ? 'poucos dias antes' : d <= 20 ? 'algumas semanas antes' : d <= 60 ? 'meses antes' : 'muito tempo antes';
@@ -473,7 +477,7 @@ export function* gerarObra(opcoes = {}) {
     // ── microplanejamento: como se refere a cada um
     const ref = (id) => {
       const p = P[id];
-      definirPosse(ctx.donos, p.nome);
+      G.definirPosse(ctx.donos, p.nome);
       ctx.mencoes[id] = (ctx.mencoes[id] || 0) + 1;
       const outroMesmoGenero = ctx.penultimoOutros.some((o) => o !== id && P[o]?.genero === p.genero);
       let r;
@@ -484,7 +488,19 @@ export function* gerarObra(opcoes = {}) {
       ctx.ultimo = id;
       return r;
     };
-    const frase = (t, meta = {}, frouxo = false) => {
+    // v2.6 · transação: a frase aprovada confirma o que o texto dela mexeu no mundo; a rejeitada desfaz (4.6)
+    // v2.6 · 48: críticos antes de aceitar — concordância e elemento repetido rejeitam o candidato (ou corrigem, se for núcleo);
+    // fala que só repete a anterior também volta
+    let ultimaFala = null;
+    const criticar0 = (t, meta) => {
+      if (EXP.semCriticos || typeof t !== 'string') return t;
+      const rj = rejeitarCandidato(t);
+      if (rj) { cont.criticos[rj.codigo] = (cont.criticos[rj.codigo] || 0) + 1; if (meta.central || meta.tipo === 'nucleo') return rj.correcao ? t.replace(rj.evidencia, rj.correcao) : t; return null; }
+      if (meta.tipo === 'fala' && ultimaFala && criticoDialogo(`${ultimaFala}\n${t}`).some((o) => o.codigo === 'DIAL-ECO')) { cont.criticos['DIAL-ECO'] = (cont.criticos['DIAL-ECO'] || 0) + 1; return null; }
+      return t;
+    };
+    const frase = (t, meta = {}, frouxo = false) => { const t2 = criticar0(t, meta); if (t2 === null) { if (!EXP.semTransacao && MW.desfazerCandidato) MW.desfazerCandidato(); return false; } t = t2; const ok = frase0(t, meta, frouxo); if (ok && meta.tipo === 'fala') ultimaFala = t; if (!EXP.semTransacao && MW.confirmarCandidato) (ok ? MW.confirmarCandidato() : MW.desfazerCandidato()); return ok; };
+    const frase0 = (t, meta = {}, frouxo = false) => {
       if (!t) return false;
       t = cap(contrair(t.replace(/\s+/g, ' ').replace(/\s([,.;:!?])/g, '$1').replace(/,\./g, '.').replace(/\.\./g, '.').trim()));
       if (!t) return false;
@@ -518,7 +534,7 @@ export function* gerarObra(opcoes = {}) {
       if (!checar(t, frouxo, meta.tipo === 'fala')) return false;
       if (ausente) {
         if (EXP.semPresenca) cont.falasDeAusentesSemReparo++;
-        else { const nm = P[meta.quem].nome; const ch = escolher([`${nm} apareceu na porta.`, `Foi nessa hora que ${nm} chegou.`, `${nm} se aproximou sem fazer barulho.`, `${nm} entrou e ficou por perto.`], 'chegou'); MW.sit.presentes.push(meta.quem); frases.push({ texto: ch, tipo: 'acao', quem: meta.quem, funcao: 'representar', fonte: 'reparo de presença' }); cont.chegadasNarradas++; }
+        else { const nm = P[meta.quem].nome; const ch = escolher([`${nm} apareceu na porta.`, `Foi nessa hora que ${nm} chegou.`, `${nm} se aproximou sem fazer barulho.`, `${nm} entrou e ficou por perto.`], 'chegou'); MW.sit.presentes.push(meta.quem); frases.push({ texto: ch, tipo: 'acao', quem: meta.quem, funcao: 'representar', fonte: 'reparo de presença', pov: 'G' }); cont.chegadasNarradas++; }
       }
       // X2/X5: a exceção se justifica no texto antes de valer (a primeira vez, ou sempre que é condição) e cobra o custo
       if (excecaoAqui) { const x = excecaoAqui.excecao; if (!x.plantada || x.fonte !== 'indivíduo') { frases.push({ texto: cap(x.porque) + '.', tipo: 'interior', quem: meta.quem, funcao: 'expor', fonte: 'exceção (' + x.fonte + ')' }); cont.excecoesNarradas++; } MW.registrarExcecao(excecaoAqui.e, x, P[meta.quem].nome); }
@@ -599,7 +615,7 @@ export function* gerarObra(opcoes = {}) {
       narrarObjetivos();
       meta = fim; encher(() => { rnd() < 0.6 ? acao(id) : sentir(); }, 20);
     };
-    const figurante = () => tentar(() => { const f = escolher(FIGURANTES[local.amb[0]] || ['alguém'], 'fig' + local.amb[0]); definirPosse(ctx.donos, f); ctx.ultimo = null; return frase(G.agir(f, local.amb, pctx()), { tipo: 'acao', quem: 'figurante' }); }, 4);
+    const figurante = () => tentar(() => { const f = escolher(FIGURANTES[local.amb[0]] || ['alguém'], 'fig' + local.amb[0]); G.definirPosse(ctx.donos, f); ctx.ultimo = null; return frase(G.agir(f, local.amb, pctx()), { tipo: 'acao', quem: 'figurante' }); }, 4);
     const sentir = () => tentar(() => {
       if (longa() && composta(G.descrever(local.amb, pparte()), G.descrever(local.amb, pparte()), 'descricao', undefined, muitoLonga() ? G.descrever(local.amb, pparte()) : null)) return true;
       return frase(G.descrever(local.amb, pctx()), { tipo: 'descricao' });
@@ -619,7 +635,14 @@ export function* gerarObra(opcoes = {}) {
       return frase(G.pensar(s, TEMA_PROP2[tema] || tema, pctx()), { tipo: 'interior', quem: 'G', gatilho: gat || undefined });
     });
     // I5: uma revelação feita a Gojo deixa reação (muda o que ele sente ou como vê quem falou)
-    const falar = (id, ato0, com) => { const ok = falar0(id, ato0, com); if (ok && ato0 === 'revelar' && com === 'G' && !EXP.semRede && rnd() < 0.5) frase(RD.reacao(ref('G'), c + 1, 'o que ' + P[id].nome + ' revelou'), { tipo: 'interior', quem: 'G', reacao: true, funcao: 'interiorizar' }, 'medio'); return ok; };
+    // v2.6 · 41: par adjacente — pergunta feita a alguém presente recebe resposta, recusa ou desvio na hora
+    const responderPergunta = (de, para) => {
+      cont.perguntas = (cont.perguntas || 0) + 1;
+      if (EXP.semParesAdjacentes || !para || !P[para] || para === de || para === 'inimigo' || P[para].vivo === false) { cont.perguntasSemDestino = (cont.perguntasSemDestino || 0) + 1; return; }
+      if (falar0(para, 'responder', de) || falar0(para, 'recusar', de)) { cont.paresAdjacentes = (cont.paresAdjacentes || 0) + 1; return; }
+      if (frase(`${P[para].nome} ${escolher(['não respondeu de imediato e desviou os olhos', 'deixou a pergunta no ar por um instante', 'fingiu não ter ouvido a pergunta', 'respondeu só com um gesto vago'], 'desvio')}.`, { tipo: 'acao', quem: para, funcao: 'representar', fonte: 'desvio de pergunta' }, true)) cont.paresAdjacentes = (cont.paresAdjacentes || 0) + 1;
+    };
+    const falar = (id, ato0, com) => { const ok = falar0(id, ato0, com); if (ok && (ato0 === 'perguntar' || /\?\s*(—|$)/.test(ultimaFala || ''))) responderPergunta(id, com); if (ok && ato0 === 'revelar' && com === 'G' && !EXP.semRede && rnd() < 0.5) frase(RD.reacao(ref('G'), c + 1, 'o que ' + P[id].nome + ' revelou'), { tipo: 'interior', quem: 'G', reacao: true, funcao: 'interiorizar' }, 'medio'); return ok; };
     const falar0 = (id, ato0, com) => tentar(() => {
       const ato = ATO[ato0] || ato0;
       if (!ctx.topico || ctx.linhasTopico++ > 4 + Math.floor(rnd() * 4)) { ctx.topico = G.assunto(ctx.tema || 'amizade'); ctx.linhasTopico = 0; }
@@ -775,8 +798,14 @@ export function* gerarObra(opcoes = {}) {
     };
     let centralFeita = false; let pressaoFeita = false;
     // o simulador ajusta o plano: ferido → a próxima cena vira cura
-    const cenas = [...pc.cenas];
+    const cenas = [...pc.cenas]; let cenasExtras = 0;
     for (let k = 0; k < cenas.length; k++) {
+      // v2.6 · 4.8: se o capítulo vai ficar curto, o diretor acrescenta uma cena com objetivo (desenvolvimento de verdade)
+      // em vez de encher o fim com frases soltas; no máximo 2 por capítulo
+      if (!EXP.preenchimentoAntigo && k === cenas.length - 1 && cenasExtras < 2 && palavras + 1.6 * alvoCena < alvoPalavras * 0.9) {
+        const ops = ['conversa', 'treino', 'investigacao', 'politica'].filter((x) => pc.cenas.includes(x) || x === 'conversa');
+        cenas.push(ops[Math.floor(rnd() * ops.length)]); cenasExtras++; cont.cenasExtras = (cont.cenasExtras || 0) + 1;
+      }
       let tipo = cenas[k];
       if (P.G.ferido && k > 0 && cenas[k - 1] === 'luta' && tipo !== 'cura') tipo = 'cura';
       const lugar = lugarPara(tipo);
@@ -897,15 +926,18 @@ export function* gerarObra(opcoes = {}) {
       ctx.ultimo = null; ctx.tema = 'futuro';
       frase(`${escolher(['Naquela noite', 'Mais tarde', 'Quando a casa enfim dormiu', 'Já deitado', 'Perto da meia-noite'], 'fecho' + c)}, ${ref('G')} ficou um tempo olhando o escuro.`, { tipo: 'transicao', cena: 'fecho' }, true);
       meta = alvoPalavras;
-      encher(() => { const r0 = rnd(); if (r0 < 0.5) pensar(escolher(['meta', 'identidade', 'determinacao', 'poder', 'medo'], 'fx')); else if (r0 < 0.75) sentir(); else acao('G'); }, 160);
+      const p0 = palavras;
+      encher(() => { const r0 = rnd(); if (r0 < 0.5) pensar(escolher(['meta', 'identidade', 'determinacao', 'poder', 'medo'], 'fx')); else if (r0 < 0.75) sentir(); else acao('G'); }, EXP.preenchimentoAntigo ? 160 : 30);
+      cont.palavrasDeFecho = (cont.palavrasDeFecho || 0) + (palavras - p0);
       // último recurso: frouxo (aceita alguma repetição) para não deixar o capítulo curto
       let n = 0;
       const medio = { aceita: (t) => checar(t, 'medio'), amb: local.amb, props: ctx.props };
-      while (palavras < alvoPalavras && n++ < 900) { const s = ref('G'); const r0 = sortearFuncao(); frase(r0 < 0.4 ? G.pensar(s, escolher(['futuro', 'poder', 'cla', 'perigo', 'amizade'], 'fz'), medio) : r0 < 0.7 ? G.descrever(local.amb, medio) : G.agir(r0 < 0.85 ? s : escolher(FIGURANTES[local.amb[0]] || ['alguém'], 'fig'), local.amb, medio), { tipo: r0 < 0.4 ? 'interior' : r0 < 0.7 ? 'descricao' : 'acao', quem: 'G' }, n < 600 ? 'medio' : true); }
+      while (EXP.preenchimentoAntigo && palavras < alvoPalavras && n++ < 900) { const s = ref('G'); const r0 = sortearFuncao(); frase(r0 < 0.4 ? G.pensar(s, escolher(['futuro', 'poder', 'cla', 'perigo', 'amizade'], 'fz'), medio) : r0 < 0.7 ? G.descrever(local.amb, medio) : G.agir(r0 < 0.85 ? s : escolher(FIGURANTES[local.amb[0]] || ['alguém'], 'fig'), local.amb, medio), { tipo: r0 < 0.4 ? 'interior' : r0 < 0.7 ? 'descricao' : 'acao', quem: 'G' }, n < 600 ? 'medio' : true); }
     }
     // garantia de tamanho: nunca entrega capítulo abaixo do alvo
     let g0 = 0;
-    while (palavras < alvoPalavras && g0++ < 3000) { const s0 = ref('G'); const r0 = sortearFuncao(0.35); const base = { aceita: () => true, amb: local.amb, props: ctx.props }; frase(r0 < 0.35 ? G.pensar(s0, escolher(['futuro', 'poder', 'cla', 'perigo', 'amizade'], 'fz2'), base) : r0 < 0.7 ? G.descrever(local.amb, base) : G.agir(s0, local.amb, base), { tipo: r0 < 0.35 ? 'interior' : r0 < 0.7 ? 'descricao' : 'acao', quem: 'G' }, true); }
+    // v2.6 · 4.8: o laço que aceitava qualquer frase para bater a meta só roda no modo antigo
+    while (EXP.preenchimentoAntigo && palavras < alvoPalavras && g0++ < 3000) { const s0 = ref('G'); const r0 = sortearFuncao(0.35); const base = { aceita: () => true, amb: local.amb, props: ctx.props }; frase(r0 < 0.35 ? G.pensar(s0, escolher(['futuro', 'poder', 'cla', 'perigo', 'amizade'], 'fz2'), base) : r0 < 0.7 ? G.descrever(local.amb, base) : G.agir(s0, local.amb, base), { tipo: r0 < 0.35 ? 'interior' : r0 < 0.7 ? 'descricao' : 'acao', quem: 'G' }, true); }
     // S4: prenúncio — o gerador sabe que o próximo capítulo tem confronto e deixa um aviso
     const proxLuta = pc.saga ? SG.proximoPasso?.()?.op === 'enfrentar' : plano[c + 1]?.central === 'luta';
     if (proxLuta && c + 1 < nCap && rnd() < 0.7 && !EXP.semPrenuncio) { if (frase(escolher(['Alguma coisa no ar dizia que a calma não ia durar.', 'Ele dormiu mal, com a sensação de que o dia seguinte ia cobrar caro.', 'Lá fora, tudo parecia quieto demais.', 'Naquela noite, até o silêncio parecia esperar alguma coisa.'], 'pren'), { tipo: 'interior', quem: 'G', funcao: 'expor', fonte: 'prenúncio do próximo capítulo' }, true)) cont.prenuncios++; }
@@ -918,6 +950,8 @@ export function* gerarObra(opcoes = {}) {
     capitulos.push({ necessidade, arco: pc.arco || null, numero: c + 1, titulo, plano: pc.cenas, central: pc.central, propp: [...new Set(pc.cenas.map((t) => PROPP[t]).filter(Boolean))], frases, palavras, texto });
     yield capitulos[capitulos.length - 1];
     // Z2: modo leve (obras muito longas): depois de entregue, o capítulo guarda só o texto e as frases de núcleo
+    // v2.6 · 4.7: as estatísticas guardam um resumo mínimo de cada frase ANTES do modo leve descartar os metadados
+    for (const f of capitulos[capitulos.length - 1].frases) resumoFrases.push({ tipo: f.tipo, op: f.op, funcao: f.funcao || funcaoDe(f) });
     if (opcoes.leve) { const cc = capitulos[capitulos.length - 1]; cc.frases = cc.frases.filter((f) => f.tipo === 'nucleo').map((f) => ({ tipo: f.tipo, texto: f.texto, resultado: f.resultado, ...(f.paralela ? { paralela: true } : {}) })); }
   }
   const estado = Object.values(P).map((p) => ({ nome: p.nome, energia: p.energia, ferido: p.ferido, vivo: p.vivo, saber: [...p.saber], relacoes: p.rel }));
@@ -951,10 +985,10 @@ export function* gerarObra(opcoes = {}) {
   // Parte 26: as classes usadas na obra (herança, comportamentos com a classe de origem, bloqueios)
   const classesUsadas = new Set(['pessoa']); for (const L of mundo.lugares) for (const i of L.inventario) if (i.classe) classesUsadas.add(i.classe);
   mundo.classes = Object.fromEntries([...classesUsadas].map((k) => { const R = resolverClasse(k); return [k, { animado: R.animado, linhagem: R.linhagem, comportamentos: Object.fromEntries(Object.entries(R.comportamentos).map(([n, b]) => [n, { verbos: b.verbos, de: R.origem[n] }])), bloqueios: [...new Set(R.bloqueios.map((b) => b.porque))], atributos: Object.keys(R.atributos) }]; }));
-  const funcoes = {}; let nF = 0; for (const cp of capitulos) for (const f of cp.frases) { const fn = f.funcao || funcaoDe(f); funcoes[fn] = (funcoes[fn] || 0) + 1; nF++; }
+  const funcoes = {}; let nF = 0; for (const f of resumoFrases) { const fn = f.funcao; funcoes[fn] = (funcoes[fn] || 0) + 1; nF++; }
   const narrador = { pesos: PESO, proporcao: Object.fromEntries(Object.entries(funcoes).map(([k, v]) => [k, +(100 * v / Math.max(1, nF)).toFixed(1)])) };
   const arco = capitulos.length >= 4 ? { alvo: FORMA, desfechos: arcoDosDesfechos({ capitulos }), texto: arcoEmocional(capitulos.map((x) => x.texto)) } : { alvo: FORMA };
-  definirMundo(null);
+  G.definirMundo(null);
   // Parte 27: continuidade (relógio, presença, exceções, preparação e pagamento, consequências, mentiras, pendências)
   const continuidade = {
     relogio: REL.exportar(), narrador: NARRADOR, genero: opcoes.genero || U.genero || 'realista',
@@ -965,7 +999,7 @@ export function* gerarObra(opcoes = {}) {
     comoSoube: cont.comoSoube,
     pendencias: { pistas: mundo.situacao.pistasAbertas, promessas: E.O.lista.filter((g) => g.tipo === 'promessa' && !['concluido', 'frustrado', 'abandonado'].includes(g.estado)).map((g) => g.descricao), mentirasNaoDescobertas: cont.mentiras.filter((m) => !m.desmentida).map((m) => m.mentira), cobrancasAgendadas: agenda.map((a) => ({ dia: a.dia, quem: P[a.quem]?.nome, motivo: a.motivo })) },
   };
-  const rede = RD.exportar(capitulos.flatMap((cp) => cp.frases));
+  const rede = RD.exportar(resumoFrases);
   const metas = { ...MT.exportar(P), maisPesados: E.O.lista.filter((g) => g.dono === 'G').map((g) => ({ descricao: g.descricao, escala: g.escala, estado: g.estado, prazo: g.prazo ?? null, aposta: g.aposta || null, peso: pesoObjetivo(g, nCap) })).sort((a, b) => b.peso - a.peso).slice(0, 12) };
   return { universo: U.nome, rede, metas, capitulos, registro, estado, objetivos, afeto, mundo, narrador, arco, continuidade, personagens: aliases, palavras: capitulos.reduce((s, c) => s + c.palavras, 0) };
 }

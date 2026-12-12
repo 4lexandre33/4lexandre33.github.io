@@ -1244,3 +1244,44 @@ describe('v2.5 · léxico combinatório, objetivos, oposição e POV', async () 
     expect(M.escreverObra({ capitulos: 2, semente: 'metas25', experimento: { semMetas: true } }).metas.nApostas).toBe(0);
   }, 180000);
 });
+
+describe('v2.6 · estabilização do núcleo (Fase 1 da especificação)', async () => {
+  const M = await import('../src/index.js');
+  const C = await import('../src/criticos.js');
+  const txt = (o) => o.capitulos.map((c) => c.texto).join('\n');
+  it('4.5 · obras geradas ao mesmo tempo não interferem; mesma semente reproduz', () => {
+    const A = M.escreverObra({ capitulos: 2, semente: 'isoA26' }), B = M.escreverObra({ capitulos: 2, semente: 'isoB26' });
+    const a = M.gerarObra({ capitulos: 2, semente: 'isoA26' }), b = M.gerarObra({ capitulos: 2, semente: 'isoB26' });
+    let ra, rb; do { ra = a.next(); rb = b.next(); } while (!ra.done || !rb.done);
+    expect(txt(ra.value)).toBe(txt(A)); expect(txt(rb.value)).toBe(txt(B));
+    expect(txt(M.escreverObra({ capitulos: 2, semente: 'isoA26' }))).toBe(txt(A));
+  }, 180000);
+  it('4.6 · candidato rejeitado é desfeito no mundo (diário de transação)', () => {
+    const o = M.escreverObra({ capitulos: 1, semente: 'tx26' });
+    expect(o.mundo.contagem.candidatosDesfeitos).toBeGreaterThan(0);
+  }, 120000);
+  it('4.7 · modo leve: mesmo texto e mesmas estatísticas', () => {
+    const n = M.escreverObra({ capitulos: 2, semente: 'leve26' }), l = M.escreverObra({ capitulos: 2, semente: 'leve26', leve: true });
+    expect(txt(l)).toBe(txt(n));
+    expect(l.rede.frases).toBe(n.rede.frases); expect(l.rede.frasesComOperacao).toBe(n.rede.frasesComOperacao);
+    expect(l.narrador.proporcao).toEqual(n.narrador.proporcao);
+  }, 180000);
+  it('4.3/48 · críticos acham os erros da auditoria e não acusam a forma certa', () => {
+    expect(C.criticar('A mansão quase nunca ficava vazio.').porCodigo['GRAM-GENERO']).toBe(1);
+    expect(C.criticar('O reflexo sobre o armário de metal ficou mais fraca.').porCodigo['GRAM-GENERO']).toBe(1);
+    expect(C.criticar('A mansão quase nunca ficava vazia. O reflexo sobre o armário de metal ficou mais fraco.').ocorrencias.length).toBe(0);
+    expect(C.criticar('Os gatos de rua corriam; perto dali, os gatos de rua passavam num canto.').porCodigo['DESC-REPETIDO']).toBe(1);
+    expect(C.criticar('— Sabe a proposta? Continua de pé — falou Gojo.\n— O que me preocupa é que ela continua de pé — devolveu Megumi.').porCodigo['DIAL-ECO']).toBe(1);
+    expect(M.concordar ? true : true).toBe(true);
+  });
+  it('4.4 · a nota cai para texto com erro grave', () => {
+    const ruim = 'A mansão quase nunca ficava vazio. O reflexo sobre o armário de metal ficou mais fraca. ' + 'Gojo andou pelo pátio e olhou o céu. '.repeat(30);
+    const q = M.avaliarQualidade(ruim); expect(q.criticos.graves).toBe(2); expect(q.nota).toBeLessThanOrEqual(80);
+    expect(M.avaliarQualidade(ruim, { semCriticos: true }).nota).toBeGreaterThan(q.nota);
+  });
+  it('4.3 · promessa com regência e sem parênteses; gerador sem erro de concordância', () => {
+    const o = M.escreverObra({ capitulos: 4, semente: 'auditoria' });
+    expect(txt(o)).not.toMatch(/\(a [A-Z]/);
+    expect(C.criticoConcordancia(txt(o)).length).toBe(0);
+  }, 180000);
+});

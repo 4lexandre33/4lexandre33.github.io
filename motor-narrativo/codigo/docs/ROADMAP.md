@@ -1,0 +1,18 @@
+# Roadmap (a partir da especificação v4)
+
+| Fase | Versão de referência | Estado |
+|---|---|---|
+| 1 · Estabilização do núcleo | 2.6 | **Feita em grande parte.** Isolamento, transação do candidato, modo leve, preenchimento, críticos de concordância, diálogo e descrição, nota sem inflação, testes de determinismo. Pendentes: separar Jujutsu do núcleo (só inventariado) e dividir `obra.js` |
+| 2 · Núcleo semântico | 3.0 | Não iniciada. Já existem peças: ontologia e classes (`seres.js`), requisitos e eventos (`mundo.js`), relógio (`tempo.js`), operação por frase (`rede.js`) |
+| 3 · Memória avançada | 3.1 | Não iniciada. Existem memória episódica limitada e "quem soube o quê" (v2.3) |
+| 4 · Agentes | 3.2 | Não iniciada. Existem metas por personagem e papéis de oposição (v2.5) |
+| 5 · Inteligência narrativa | 3.3 | Parcial de versões anteriores: perguntas, seleções, consequências, pendências (v2.4); plantar e colher, prenúncio (v2.3) |
+| 6 · Linguagem natural | 3.4 | Parcial: léxico combinatório (v2.5), correferência existente. Falta gramática composicional e planejador de discurso |
+| 7 · Crítica e autorrevisão | 3.5 | Iniciada na v2.6: 3 dos 24 críticos e pontuação com teto por erro grave |
+| 8 · Motor universal | 4.0 | Não iniciada |
+
+Próximos incrementos sugeridos, nesta ordem:
+1. Contrato de acontecimento (`NarrativeEvent`) emitido pelo núcleo de cada cena, com registro de eventos imutável.
+2. Planejador de discurso para os conectivos.
+3. Críticos temporal, epistemológico e de relevância.
+4. Pacote de universo (separar `enredo.js`/`universos.js`).

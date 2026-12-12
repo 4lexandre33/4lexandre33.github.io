@@ -250,9 +250,18 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
     if (Lx.inv.has(n.s)) { const i = Lx.inv.get(n.s); return !i.estado.sumiu && (i.capVisto !== sit.cap || i.vezesCap < limiteCap); }
     return Lx.inv.size < CAP_INV;
   }
+  // v2.6 · transação do candidato: o que uma frase ainda não aprovada mexe no mundo (coisa nova na cena, número,
+  // adjetivo, estado, dono) fica num diário; aprovada, confirma; rejeitada, desfaz tudo (4.6 da especificação)
+  const JRN = [];
+  const registrarDesfazer = (fn) => { JRN.push(fn); };
+  const confirmarCandidato = () => { JRN.length = 0; };
+  const desfazerCandidato = () => { if (JRN.length) contagem.candidatosDesfeitos = (contagem.candidatosDesfeitos || 0) + 1; while (JRN.length) { try { JRN.pop()(); } catch { /* desfazer é melhor esforço */ } } };
   function inst(n, plPedido) {
     const Lx = L0(); if (!Lx) return null;
+    const nova = !Lx.inv.has(n.s);
     const i = Lx.inv.get(n.s) || instanciar(Lx, n, plPedido);
+    if (nova) registrarDesfazer(() => { if (Lx.inv.get(n.s) === i) Lx.inv.delete(n.s); });
+    else { const pl0 = i.pl, cn0 = i.cenaNumero; registrarDesfazer(() => { i.pl = pl0; i.cenaNumero = cn0; }); }
     // o número se decide na primeira menção (como na prosa livre) e depois fica
     // o número se decide na primeira menção da cena e vale até a cena acabar (numa outra cena, pode haver outras iguais)
     if (i.cenaNumero !== sit.cena && plPedido != null) { i.pl = plPedido; i.cenaNumero = sit.cena; }
@@ -329,6 +338,7 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
   /** Efeito de um verbo da prosa sobre a instância (acender/apagar/abrir/fechar/quebrar/pegar/largar). */
   function efeitoVerbo(inf, i, quem) {
     if (!i?.estado) return;
+    { const a0 = i.estado.aceso, b0 = i.estado.aberto, d0 = i.dono; registrarDesfazer(() => { i.estado.aceso = a0; i.estado.aberto = b0; i.dono = d0; }); }
     if (/^acender/.test(inf)) i.estado.aceso = true; else if (/^apagar/.test(inf)) i.estado.aceso = false;
     else if (/^abrir/.test(inf)) i.estado.aberto = true; else if (/^fechar/.test(inf)) i.estado.aberto = false;
     else if (/^(pegar|segurar|guardar|recolher|esconder|erguer)/.test(inf)) i.dono = quem; else if (/^(largar|devolver|chutar|espalhar)/.test(inf)) i.dono = null;
@@ -426,7 +436,7 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
       orcamentoExcecoes: { limite: W2.orcamento.limite },
     };
   }
-  return { W2, pessoa, condicao, registrarExcecao, ambientePode, pessoaPode, acesa, exp: null, espiar: (n) => L0()?.inv.get(n.s) || null, sabe: (k) => leitorSabe.has(k), sit, lugares, entrar, aceitaNome, inst, permite, aplicar, possiveis, efeitoVerbo, disponiveis, acontecer, relogio, lembrar, lembrancaPara, ficha, expor, onde, exportar, situacao, contagem, avancarHora };
+  return { registrarDesfazer, confirmarCandidato, desfazerCandidato, W2, pessoa, condicao, registrarExcecao, ambientePode, pessoaPode, acesa, exp: null, espiar: (n) => L0()?.inv.get(n.s) || null, sabe: (k) => leitorSabe.has(k), sit, lugares, entrar, aceitaNome, inst, permite, aplicar, possiveis, efeitoVerbo, disponiveis, acontecer, relogio, lembrar, lembrancaPara, ficha, expor, onde, exportar, situacao, contagem, avancarHora };
 }
 
 /** Consultas sobre um mundo exportado (B1): onde está X? quem sabe? o que dá para fazer? */

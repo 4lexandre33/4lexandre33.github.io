@@ -10,6 +10,8 @@
  * até 0 conforme se afasta dela; erros de forma e de continuidade descontam à parte.
  */
 
+import { criticar } from './criticos.js';
+
 const PALAVRA = /[\p{L}]+(?:-[\p{L}]+)*/gu;
 const VAZIAS = new Set(('a o as os um uma uns umas de da do das dos em na no nas nos por pela pelo pelas pelos para pra com sem sob sobre entre até ' +
   'e ou mas que se como quando onde porque pois já não nem mais menos muito pouco tão também só ainda então lá ali aqui aí ' +
@@ -164,7 +166,13 @@ export function avaliarQualidade(texto, extras = {}) {
   const erros = errosDeForma(texto);
   const nErros = erros.reduce((a, e) => a + e.n, 0);
   const avisos = extras.avisosContinuidade || 0;
-  const porMil = (1000 * (nErros + 3 * avisos)) / Math.max(1, m.palavras);
-  const desconto = Math.min(40, porMil * 10); // 1 erro a cada 1.000 palavras tira 10 pontos
-  return { nota: +Math.max(0, base - desconto).toFixed(1), base: +base.toFixed(1), desconto: +desconto.toFixed(1), medidas: m, itens, erros, avisos };
+  // v2.6 · 4.4: os críticos (concordância, diálogo, descrição) também descontam; erro grave limita a nota —
+  // diversidade e pontuação não compensam um texto com erro de concordância ou diálogo sem resposta
+  const cr = extras.semCriticos ? { graves: 0, medias: 0, leves: 0, ocorrencias: [], porCodigo: {} } : criticar(texto);
+  const porMil = (1000 * (nErros + 3 * avisos + 3 * cr.graves + cr.medias + 0.3 * cr.leves)) / Math.max(1, m.palavras);
+  const desconto = Math.min(60, porMil * 10); // 1 erro a cada 1.000 palavras tira 10 pontos
+  let nota = Math.max(0, base - desconto);
+  const teto = cr.graves || avisos ? Math.max(40, 90 - 5 * cr.graves - 5 * avisos) : 100;
+  nota = Math.min(nota, teto);
+  return { nota: +nota.toFixed(1), base: +base.toFixed(1), desconto: +desconto.toFixed(1), teto, medidas: m, itens, erros, avisos, criticos: { porCodigo: cr.porCodigo, graves: cr.graves, medias: cr.medias, leves: cr.leves, exemplos: cr.ocorrencias.slice(0, 12) } };
 }

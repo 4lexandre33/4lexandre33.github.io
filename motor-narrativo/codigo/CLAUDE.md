@@ -1,0 +1,8 @@
+# Motor narrativo — orientações para quem desenvolve
+
+- Especificação completa: `docs/ESPECIFICACAO_MOTOR_NARRATIVO_V4.md`. Estado e decisões: `docs/PROGRESSO.md`, `docs/ROADMAP.md`, `docs/AUDITORIA_TECNICA.md`, `docs/LIMITACOES_CONHECIDAS.md`, `docs/ARQUITETURA_ATUAL.md`.
+- Testes: `npx vitest run`. Site: `npm run build:site` e depois `npm run testar:site` (o erro ERR_TUNNEL no sandbox é esperado).
+- Toda mudança passa por A/B antes × depois com as mesmas sementes. O critério é melhorar sem piorar. Use o mesmo avaliador nos dois lados.
+- Nada de estado mutável no nível do módulo: o estado de uma obra vive dentro de `gerarObra`/`criarProsa`/`criarMundo`.
+- Frase candidata: o que ela mexe no mundo passa por `registrarDesfazer`. Ao ser aceita, confirma; ao ser rejeitada, desfaz.
+- O texto dos bancos e catálogos é escrito com palavras próprias. Dados de corpora entram só como contagens.

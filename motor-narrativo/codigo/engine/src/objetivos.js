@@ -34,7 +34,7 @@ export class Objetivos {
   criar(o, cap, causa = 'decisão') {
     const g = { id: 'o' + (++this.seq), estado: 'ativo', tentativas: [], falhas: 0, custo: 0, criadoEm: cap, prioridade: 5, valor: 6, tipo: 'objetivo', ...o };
     this.lista.push(g);
-    this.log.push({ cap, id: g.id, dono: g.dono, descricao: g.descricao, escala: g.escala, tipo: g.tipo, de: null, para: 'ativo', causa });
+    this.log.push({ cap, id: g.id, dono: g.dono, descricao: g.descricao, escala: g.escala, tipo: g.tipo, paraNome: g.paraNome, de: null, para: 'ativo', causa });
     return g;
   }
   porChave(chave) { return this.lista.find((g) => g.chave === chave && !FINAIS.has(g.estado)); }
@@ -42,7 +42,7 @@ export class Objetivos {
   abertos(filtro = () => true) { return this.lista.filter((g) => !FINAIS.has(g.estado) && filtro(g)); }
   transicao(g, para, cap, causa, extra = {}) {
     if (g.estado === para) return null;
-    const t = { cap, id: g.id, chave: g.chave, dono: g.dono, descricao: g.descricao, escala: g.escala, tipo: g.tipo, de: g.estado, para, causa, ...extra };
+    const t = { cap, id: g.id, chave: g.chave, dono: g.dono, descricao: g.descricao, escala: g.escala, tipo: g.tipo, paraNome: g.paraNome, de: g.estado, para, causa, ...extra };
     g.estado = para; g.atualizadoEm = cap;
     this.log.push(t);
     return t;
@@ -101,7 +101,7 @@ export function narrarTransicao(t, nomes, esc) {
   const d = t.descricao;
   const Q = nomes[t.quem] || 'outra pessoa';
   const F = {
-    ativo: t.tipo === 'promessa' ? [`${S} prometeu ${d}.`, `Ficou combinado: ${S} ia ${d}.`] : t.tipo === 'ameaca' ? [`A ameaça estava feita: ${d}.`] : [`${S} decidiu ${d}.`, `A partir dali, ${S} tinha um objetivo claro: ${d}.`, `Foi assim que ${S} resolveu ${d}.`],
+    ativo: t.tipo === 'promessa' ? [`${S} prometeu${t.paraNome ? ' a ' + t.paraNome : ''} ${d}.`, `Ficou combinado${t.paraNome ? ' com ' + t.paraNome : ''}: ${S} ia ${d}.`] : t.tipo === 'ameaca' ? [`A ameaça estava feita: ${d}.`] : [`${S} decidiu ${d}.`, `A partir dali, ${S} tinha um objetivo claro: ${d}.`, `Foi assim que ${S} resolveu ${d}.`],
     suspenso: [`${cap1(d)} teria de esperar: ${t.causa}.`, `${S} deixou de lado, por enquanto, a ideia de ${d}; ${t.causa}.`],
     andamento: [`${S} voltou a pensar em ${d}; ${t.causa}.`],
     alterado: [`O objetivo mudou de forma: já não bastava ${d}.`, `Com o que sabia agora, ${d} deixou de ser o ponto.`],
