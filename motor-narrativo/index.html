@@ -329,6 +329,8 @@ button.chip[aria-pressed=true]{background:var(--acc);color:var(--bg)}
         <button class="bt" type="button" id="obGo">Escrever a obra</button>
         <button class="bt" type="button" id="obParar" disabled>Parar</button>
         <button class="bt" type="button" id="obUltima">Abrir a última obra guardada</button>
+        <button class="bt" type="button" id="obSalvas">Obras salvas (retomar, exportar)</button>
+        <label class="bt" style="cursor:pointer">Importar obra (.json)<input type="file" id="obImport" accept=".json,application/json" hidden></label>
       </div>
       <p class="mut" style="font-size:13px">Obras longas: depois que os objetivos do piloto se esgotam (ou do capítulo 60 em diante), a obra segue em livros gerados pelos catálogos — cada livro com pergunta dramática, conflito, antagonista com motivo próprio, aliado com trama paralela e arcos escolhidos por dilema. Acima de 300 capítulos, o modo leve guarda só o texto de cada capítulo para caber na memória. A obra pronta fica guardada neste navegador.</p>
       <div id="obOut"></div>
@@ -475,6 +477,8 @@ var MotorNarrativo = (() => {
     PAPEIS: () => PAPEIS,
     PAPEIS_OPOSICAO: () => PAPEIS_OPOSICAO,
     PERFIS: () => PERFIS,
+    PESOS_LEMBRANCA: () => PESOS_LEMBRANCA,
+    PESOS_RELEVANCIA: () => PESOS_RELEVANCIA,
     PILOTO_JUJUTSU: () => PILOTO_JUJUTSU,
     PLANOS: () => PLANOS,
     PRECEDENCIA: () => PRECEDENCIA,
@@ -494,6 +498,7 @@ var MotorNarrativo = (() => {
     TRACOS_OBJETO: () => TRACOS_OBJETO,
     UNIVERSOS: () => UNIVERSOS,
     VERSAO: () => VERSAO,
+    VERSAO_SALVO: () => VERSAO_SALVO,
     VINCULOS: () => VINCULOS,
     acharExcecao: () => acharExcecao,
     adjetivoCabe: () => adjetivoCabe,
@@ -541,6 +546,7 @@ var MotorNarrativo = (() => {
     contextoDaCena: () => contextoDaCena,
     criarAfeto: () => criarAfeto,
     criarEnredo: () => criarEnredo,
+    criarMemoria: () => criarMemoria,
     criarMetas: () => criarMetas,
     criarMotivos: () => criarMotivos,
     criarMundo: () => criarMundo,
@@ -577,6 +583,7 @@ var MotorNarrativo = (() => {
     gerador: () => gerador,
     gerarFormas: () => gerarFormas,
     gerarObra: () => gerarObra,
+    hashTexto: () => hashTexto,
     identificarPersonagens: () => identificarPersonagens,
     impactoDeRemover: () => impactoDeRemover,
     inserirDepois: () => inserirDepois,
@@ -618,6 +625,8 @@ var MotorNarrativo = (() => {
     resolver: () => resolver,
     resolverCorreferencia: () => resolverCorreferencia,
     resumoDosCatalogos: () => resumoDosCatalogos,
+    retomarObra: () => retomarObra,
+    salvarObra: () => salvarObra,
     segmentar: () => segmentar,
     sinonimosFlexionados: () => sinonimosFlexionados,
     sorteAlvo: () => sorteAlvo,
@@ -634,6 +643,7 @@ var MotorNarrativo = (() => {
     transformarSituacao: () => transformarSituacao,
     trocarComConcordancia: () => trocarComConcordancia,
     usarExcecao: () => usarExcecao,
+    validarSalvo: () => validarSalvo,
     validarUniverso: () => validarUniverso,
     valorDe: () => valorDe,
     verificarComportamentos: () => verificarComportamentos,
@@ -2378,7 +2388,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "3.0.0";
+  var VERSAO = "3.1.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -12067,7 +12077,6 @@ N11.extincao 0.5: sumir desaparecer
     }
     function lembrar(id, ep) {
       (memorias[id] || (memorias[id] = [])).push({ ...ep, lugar: ep.lugar ?? sit.lugar, cap: ep.cap ?? sit.cap });
-      if (memorias[id].length > 400) memorias[id].sort((a, b) => b.importancia - a.importancia).splice(300);
     }
     function lembrancaPara(id, cap4) {
       const m = memorias[id];
@@ -12104,6 +12113,8 @@ N11.extincao 0.5: sumir desaparecer
         lugares: [...lugares.values()].map((x) => ({ nome: x.nome, visitas: x.visitas, aberto: x.aberto, inventario: [...x.inv.values()].map((i) => ({ nome: i.pl ? i.n.p : i.s, singular: i.s, tipos: i.tipos, atributo: i.adjs?.join(", ") || null, zona: i.zona, dono: i.dono ? P2[i.dono]?.nome || i.dono : null, estado: Object.fromEntries(Object.entries(i.estado).filter(([, v]) => v !== void 0)), classe: i.classe, linhagem: i.R?.linhagem, atributos: i.attr ? Object.fromEntries(Object.entries(i.attr).map(([k, v]) => [k, Math.round(v)])) : null, historico: i.historico?.slice(-6), comportamentos: i.R ? Object.keys(i.R.comportamentos) : [], citado: i.vezes, proporciona: Object.keys(affordancesDe(i.n)).slice(0, 8) })) })),
         linhaDoTempo: linha,
         memorias: Object.fromEntries(Object.entries(memorias).map(([id, m]) => [P2[id]?.nome || id, m.slice(-60)])),
+        // exportação mostra os 60 últimos; o total fica em memoriasTotal
+        memoriasTotal: Object.fromEntries(Object.entries(memorias).map(([id, m]) => [P2[id]?.nome || id, m.length])),
         leitorSabe: [...leitorSabe],
         contagem,
         eventosLiberados: [...liberados],
@@ -12781,6 +12792,225 @@ N11.extincao 0.5: sumir desaparecer
       return ev ? C2.porQue(ev.id).map((x) => `${x.id} · cap. ${x.cap} · ${x.tipo}${x.intencao ? " — " + x.intencao : ""}`) : ["sem registro"];
     }
     return ["perguntas: quem tem X · quem sabe X · onde estava X no capítulo N · promessas · objetivos de X · histórico de X · por que X"];
+  }
+
+  // engine/src/memoria.js
+  var PESOS_RELEVANCIA = { sim: 0.3, imp: 0.2, emo: 0.15, ctx: 0.15, rec: 0.1, pend: 0.1 };
+  var PESOS_LEMBRANCA = Object.freeze({ ...PESOS_RELEVANCIA, sim: PESOS_RELEVANCIA.sim + PESOS_RELEVANCIA.rec, rec: 0 });
+  var VAZIAS3 = new Set("a o as os um uma de da do das dos em na no nas nos por pela pelo para com sem e ou que se mais ao à seu sua".split(" "));
+  var termos = (t) => (String(t || "").toLowerCase().match(/[\p{L}]{3,}/gu) || []).filter((w) => !VAZIAS3.has(w));
+  var RESULT_EMO = { sim: 0.4, simMas: 0.5, nao: 0.6, naoEPior: 0.9 };
+  function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo = 30, pesos = PESOS_RELEVANCIA } = {}) {
+    const eps = [];
+    const porDono = /* @__PURE__ */ new Map();
+    const df = /* @__PURE__ */ new Map();
+    let somaLen = 0;
+    const resumos = [];
+    const trabalho = { cap: 0, cena: null, lugar: null, presentes: [], objetivo: null, tema: null };
+    const lembrados = /* @__PURE__ */ new Set();
+    function gravar(dono, ep) {
+      const i = eps.length;
+      const txt = [ep.oque, ep.resultado, ep.lugar, ...ep.com || [], ep.emocao, ep.tema].filter(Boolean).join(" ");
+      const ts = termos(txt);
+      const e = { ...ep, dono, idx: i, termos: ts, len: ts.length, emo: ep.emo ?? RESULT_EMO[ep.resultado] ?? 0.3, importancia: ep.importancia ?? 0.4, revisoes: 0, pendente: !!ep.pendente };
+      eps.push(e);
+      (porDono.get(dono) || porDono.set(dono, []).get(dono)).push(i);
+      for (const w of new Set(ts)) df.set(w, (df.get(w) || 0) + 1);
+      somaLen += ts.length;
+      return e;
+    }
+    const arquivado = (e, cap4) => cap4 - e.cap >= idadeArquivo && e.importancia < 0.5 && e.emo < 0.6;
+    const acessibilidade = (e, cap4) => Math.min(1, (0.35 + 0.4 * e.importancia + 0.3 * e.emo + 0.1 * e.revisoes) / (1 + Math.max(0, cap4 - e.cap) / 60));
+    function bm25(qt, e) {
+      const N = eps.length || 1, avg = somaLen / N || 1;
+      let s = 0;
+      const tf = /* @__PURE__ */ new Map();
+      for (const w of e.termos) tf.set(w, (tf.get(w) || 0) + 1);
+      for (const w of qt) {
+        const f = tf.get(w);
+        if (!f) continue;
+        const n = df.get(w) || 0;
+        const idf = Math.log(1 + (N - n + 0.5) / (n + 0.5));
+        s += idf * (f * (k1 + 1) / (f + k1 * (1 - b + b * e.len / avg)));
+      }
+      return s;
+    }
+    function recuperar(dono, contexto = {}, { limite = 5, pesos: pesosR = pesos } = {}) {
+      const cap4 = contexto.cap ?? trabalho.cap;
+      const qt = termos([contexto.texto, contexto.objetivo, contexto.lugar, ...contexto.presentes || []].filter(Boolean).join(" "));
+      const cand = (porDono.get(dono) || []).map((i) => eps[i]).filter((e) => cap4 - e.cap >= (contexto.minIdade ?? 0) && (contexto.incluirArquivados || !arquivado(e, cap4)));
+      const sims = cand.map((e) => bm25(qt, e));
+      const maxS = Math.max(1e-9, ...sims);
+      const r = cand.map((e, j) => {
+        const ctx = (e.lugar && e.lugar === contexto.lugar ? 0.5 : 0) + ((e.com || []).some((x) => (contexto.presentes || []).includes(x)) ? 0.5 : 0);
+        const rec = 1 / (1 + Math.max(0, cap4 - e.cap) / 10);
+        const comp = { sim: sims[j] / maxS, imp: e.importancia, emo: e.emo, ctx, rec, pend: e.pendente ? 1 : 0 };
+        const R2 = Object.entries(pesosR).reduce((s, [k, w]) => s + w * comp[k], 0) * (0.5 + 0.5 * acessibilidade(e, cap4));
+        return { ep: e, R: +R2.toFixed(4), comp };
+      }).sort((x, y) => y.R - x.R || x.ep.idx - y.ep.idx);
+      return r.slice(0, limite);
+    }
+    function lembrancaPara(dono, contexto) {
+      const r = recuperar(dono, { ...contexto, minIdade: 3 }, { limite: 8, pesos: PESOS_LEMBRANCA }).filter((x) => !lembrados.has(x.ep.idx) && x.ep.importancia >= 0.45 && x.comp.sim >= 0.2);
+      if (!r.length || r[0].R < 0.35) return null;
+      const e = r[0].ep;
+      lembrados.add(e.idx);
+      e.revisoes++;
+      return { ...e, relevancia: r[0].R, porque: r[0].comp };
+    }
+    function consolidar(cap4) {
+      if (!nucleo) return null;
+      const evs = nucleo.eventos.filter((ev) => ev.instante.cap === cap4);
+      const nome = (id) => nucleo.entidadePorId(id)?.nome || id;
+      const chave2 = evs.filter((ev) => ["resolver_cena", "consequencia", "ferir", "curar", "mentir", "desmentir", "interferir", "morrer"].includes(ev.tipo) || ev.tipo === "objetivo" && ["concluido", "frustrado", "abandonado"].includes(ev.papeis.estado));
+      const rels = {};
+      for (const ev of evs.filter((e) => e.tipo === "mudar_relacao")) {
+        const k = `${nome(ev.papeis.agente)} → ${nome(ev.papeis.paciente)}`;
+        rels[k] = (rels[k] || 0) + Number(ev.papeis.delta || 0);
+      }
+      const r = {
+        cap: cap4,
+        eventos: evs.length,
+        chave: chave2.map((ev) => ev.id),
+        desfechos: evs.filter((e) => e.tipo === "resolver_cena").map((e) => ({ objetivo: nome(e.papeis.objetivo), resultado: e.papeis.resultado, evento: e.id })),
+        objetivos: evs.filter((e) => e.tipo === "objetivo").map((e) => ({ objetivo: nome(e.papeis.objetivo), estado: e.papeis.estado })),
+        saberes: [...new Set(evs.filter((e) => e.tipo === "saber").map((e) => `${nome(e.papeis.agente)}: ${e.papeis.fato}`))].slice(0, 20),
+        relacoes: rels,
+        fisico: evs.filter((e) => ["ferir", "curar", "morrer"].includes(e.tipo)).map((e) => `${e.tipo} ${nome(e.papeis.paciente)}`),
+        lugares: [...new Set(evs.filter((e) => e.tipo === "mover").map((e) => nome(e.papeis.local)))],
+        termos: [...new Set(evs.flatMap((e) => termos(e.intencao || "")))].slice(0, 40)
+      };
+      resumos.push(r);
+      return r;
+    }
+    function buscarResumos(texto, limite = 5) {
+      const qt = termos(texto);
+      return resumos.map((r) => ({ cap: r.cap, n: qt.filter((w) => r.termos.includes(w)).length, eventos: r.chave })).filter((x) => x.n).sort((a, b2) => b2.n - a.n || a.cap - b2.cap).slice(0, limite);
+    }
+    function conhecimento(persId) {
+      if (!nucleo) return [];
+      const id = nucleo.pers(persId);
+      const nome = (x) => nucleo.entidadePorId(x)?.nome || x;
+      const out = /* @__PURE__ */ new Map();
+      for (const ev of nucleo.eventos) {
+        if (ev.tipo === "saber" && ev.papeis.agente === id) {
+          const m = ev.intencao || "soube";
+          out.set(ev.papeis.fato, { fato: ev.papeis.fato, estado: "sabe", metodo: /viu/.test(m) ? "testemunhou" : /de /.test(m) ? "ouviu de alguém" : m, fonte: (m.match(/de (.+)$/) || [])[1] || null, confianca: /viu/.test(m) ? 1 : 0.85, desde: ev.instante.cap, evento: ev.id });
+        }
+        if (ev.tipo === "mentir" && ev.papeis.paciente === id) out.set(ev.papeis.falso, { fato: ev.papeis.falso, estado: "crê (falso)", metodo: "ouviu", fonte: nome(ev.papeis.agente), confianca: 0.6, desde: ev.instante.cap, evento: ev.id });
+        if (ev.tipo === "desmentir" && ev.papeis.paciente === id) {
+          const x = out.get(ev.papeis.falso);
+          if (x) Object.assign(x, { estado: "refutado", confianca: 0, refutadoEm: ev.instante.cap });
+          out.set(ev.papeis.fato, { fato: ev.papeis.fato, estado: "sabe", metodo: "descobriu", fonte: null, confianca: 1, desde: ev.instante.cap, evento: ev.id });
+        }
+      }
+      return [...out.values()];
+    }
+    function camadas(persId, extras = {}) {
+      const cap4 = trabalho.cap;
+      const meus = (porDono.get(persId) || []).map((i) => eps[i]);
+      const id = nucleo?.pers(persId);
+      const nome = (x) => nucleo?.entidadePorId(x)?.nome || x;
+      const meusEv = nucleo ? nucleo.eventos.filter((ev) => ev.agente === id || ev.papeis.paciente === id || ev.testemunhas?.includes(id)) : [];
+      const procedural = {};
+      for (const ev of meusEv) if (ev.tipo === "resolver_cena" && ev.agente === id && /sim/.test(ev.papeis.resultado)) {
+        const o = nome(ev.papeis.objetivo);
+        const k = (o.match(/infinito|vermelho|azul|seis olhos|técnica|truque|energia|luta|moeda/i) || ["outras práticas"])[0].toLowerCase();
+        procedural[k] = (procedural[k] || 0) + 1;
+      }
+      const relacional = {};
+      for (const ev of meusEv) if (ev.tipo === "mudar_relacao" && ev.agente === id) {
+        const k = nome(ev.papeis.paciente);
+        relacional[k] = (relacional[k] || 0) + Number(ev.papeis.delta || 0);
+      }
+      return {
+        trabalho: { ...trabalho },
+        curtoPrazo: meusEv.slice(-8).map((ev) => ({ id: ev.id, tipo: ev.tipo, cap: ev.instante.cap })),
+        episodica: { total: meus.length, acessiveis: meus.filter((e) => !arquivado(e, cap4)).length, arquivados: meus.filter((e) => arquivado(e, cap4)).length, poucoAcessiveis: meus.filter((e) => acessibilidade(e, cap4) < 0.2).length },
+        semantica: conhecimento(persId),
+        procedural,
+        emocional: meus.filter((e) => e.emo >= 0.75).slice(-10).map((e) => ({ cap: e.cap, oque: e.oque, resultado: e.resultado, emocao: e.emocao })),
+        relacional,
+        prospectiva: nucleo ? nucleo.consultas.objetivosAtivos(id) : [],
+        narrativa: extras.narrativa || null,
+        discursiva: extras.discursiva || null,
+        permanente: { eventos: nucleo ? nucleo.eventos.length : 0 }
+      };
+    }
+    return {
+      gravar,
+      recuperar,
+      lembrancaPara,
+      consolidar,
+      buscarResumos,
+      conhecimento,
+      camadas,
+      acessibilidade,
+      arquivado,
+      definirTrabalho(t) {
+        Object.assign(trabalho, t);
+      },
+      get episodios() {
+        return eps;
+      },
+      get resumos() {
+        return resumos;
+      },
+      exportar() {
+        const cap4 = trabalho.cap;
+        return { episodios: eps.length, porPersonagem: Object.fromEntries([...porDono.entries()].map(([k, v]) => [k, v.length])), arquivados: eps.filter((e) => arquivado(e, cap4)).length, lembrancas: lembrados.size, lembrancasAntigas: [...lembrados].filter((i) => cap4 - eps[i].cap >= 10).length, resumos: resumos.length, pesos };
+      }
+    };
+  }
+  var VERSAO_SALVO = 1;
+  function hashTexto(t) {
+    let h = 2166136261;
+    const s = String(t);
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h.toString(16).padStart(8, "0");
+  }
+  function salvarObra(obra, opcoes, { versaoMotor = "" } = {}) {
+    const caps = obra.capitulos || [];
+    return {
+      tipo: "motor-narrativo/obra",
+      versaoSalvo: VERSAO_SALVO,
+      versaoMotor,
+      salvoEm: null,
+      opcoes: { ...opcoes },
+      capitulosPlanejados: opcoes.capitulos,
+      capitulosGerados: caps.length,
+      hashes: caps.map((c) => hashTexto(c.texto)),
+      capitulos: caps.map((c) => ({ titulo: c.titulo, texto: c.texto, palavras: c.palavras })),
+      nucleo: obra.nucleoAPI ? { eventos: obra.nucleoAPI.eventos.map((e) => ({ ...e })), resumo: obra.nucleo } : obra.nucleo || null,
+      memoria: obra.memoria || null
+    };
+  }
+  function validarSalvo(s) {
+    const erros = [];
+    if (!s || s.tipo !== "motor-narrativo/obra") erros.push("não é uma obra salva do motor");
+    else {
+      if (s.versaoSalvo > VERSAO_SALVO) erros.push(`versão do salvo (${s.versaoSalvo}) mais nova que a do motor (${VERSAO_SALVO})`);
+      (s.capitulos || []).forEach((c, i) => {
+        if (hashTexto(c.texto) !== s.hashes[i]) erros.push(`capítulo ${i + 1} alterado ou corrompido`);
+      });
+    }
+    return { ok: !erros.length, erros };
+  }
+  function* retomarObra(salvo, gerarObra2) {
+    const v = validarSalvo(salvo);
+    if (!v.ok) throw new Error("salvo inválido: " + v.erros.join("; "));
+    const it = gerarObra2({ ...salvo.opcoes });
+    let i = 0, r;
+    while (!(r = it.next()).done) {
+      if (i < salvo.capitulosGerados) {
+        if (hashTexto(r.value.texto) !== salvo.hashes[i]) throw new Error(`retomada não reproduz o capítulo ${i + 1}: o motor ou os dados mudaram desde que a obra foi salva`);
+      } else yield r.value;
+      i++;
+    }
+    return r.value;
   }
 
   // engine/src/tempo.js
@@ -14579,6 +14809,7 @@ N11.extincao 0.5: sumir desaparecer
     const P2 = {};
     for (const p of U.elenco) P2[p.id] = { ...p, energia: 100, ferido: false, vivo: true, saber: /* @__PURE__ */ new Set(), rel: {} };
     const NUC = criarNucleo({ universo: U.nome, personagens: P2 });
+    const MEM = criarMemoria({ nucleo: NUC });
     const emitir = (...a) => EXP.semNucleo ? null : NUC.emitir(...a);
     let objLidos = 0;
     const sincObjetivos = (O3) => {
@@ -14726,14 +14957,19 @@ N11.extincao 0.5: sumir desaparecer
       return { f: ["a", "as", "uma", "umas"].includes(a), pl: ["os", "as", "uns", "umas"].includes(a) };
     };
     const exposicaoLugar = (L3) => `${L3.curto.replace(/^./, (x) => x.toUpperCase())} ${(L3.tracos || []).map((t) => TRACO_LUGAR[t]?.(generoLugar(L3).f, generoLugar(L3).pl)).filter(Boolean).join(" e ") || (generoLugar(L3).pl ? "tinham" : "tinha") + " uma história própria"}${(L3.tracos || []).includes("desaba") ? "; ninguém entrava ali sem motivo" : ""}.`;
-    const textoLembranca = (ep, cap4) => {
+    const textoLembranca = (ep, cap4, atual = "") => {
       const d = cap4 - ep.cap;
       const tempo = d <= 6 ? "poucos dias antes" : d <= 20 ? "algumas semanas antes" : d <= 60 ? "meses antes" : "muito tempo antes";
       const res2 = { sim: "tinha dado certo", simMas: "tinha dado certo, mas custou caro", nao: "não tinha dado certo", naoEPior: "tinha dado tudo errado" }[ep.resultado] || "ninguém sabia dizer como tinha terminado";
       const oque = String(ep.oque).replace(/\s*\([^)]*\)/g, "").trim();
       const comQuem = (ep.com || []).find((x) => MW.sit.presentes.includes(x) && P2[x]);
+      if (atual && oque === String(atual).replace(/\s*\([^)]*\)/g, "").trim()) {
+        const quem = comQuem ? ` com ${P2[comQuem].nome}` : ep.lugar === MW.sit.lugar ? ", ali mesmo" : "";
+        return escolher2([`Não era a primeira vez: ${tempo}, ele já tinha tentado o mesmo${quem}, e ${res2}.`, `Ele já tinha passado por isso ${tempo}${quem}; ${res2}.`, `A última vez que tentou aquilo${quem} tinha sido ${tempo}, e ${res2}.`], "lembI");
+      }
       if (ep.lugar === MW.sit.lugar) return escolher2([`Foi ali mesmo, ${tempo}, que ele tentou ${oque} — e ${res2}.`, `Aquele lugar trazia de volta a tentativa de ${oque}, ${tempo} — e ${res2}.`, `Ele reconheceu o lugar; ${tempo}, ali, tinha tentado ${oque}, e ${res2}.`], "lembL");
-      return escolher2([`Ver ${P2[comQuem].nome} trouxe de volta ${tempo}, quando tentaram ${oque}: ${res2}.`, `Com ${P2[comQuem].nome} ali, foi impossível não lembrar de ${tempo}, da vez em que tentaram ${oque} — ${res2}.`], "lembP");
+      if (comQuem) return escolher2([`Ver ${P2[comQuem].nome} trouxe de volta ${tempo}, quando tentaram ${oque}: ${res2}.`, `Com ${P2[comQuem].nome} ali, foi impossível não lembrar de ${tempo}, da vez em que tentaram ${oque} — ${res2}.`], "lembP");
+      return escolher2([`Não era a primeira vez: ${tempo}, ele já tinha tentado ${oque}, e ${res2}.`, `Aquilo lembrava outra tentativa, ${tempo}: ${oque} — e ${res2}.`, `Ele pensou na vez, ${tempo}, em que quis ${oque}; ${res2}.`], "lembT");
     };
     const realizarEvento = (t, o, quem) => {
       const sn2 = () => o ? G2.sn(o.n, { i: o, adj: 0.3 }) : "algo";
@@ -15188,6 +15424,7 @@ ${t}`).some((o) => o.codigo === "DIAL-ECO")) {
         MW.entrar(lugar, { tipoCena: tipo, presentes: ["G"], cap: c + 1 });
         NUC.definirInstante({ cap: c + 1, cena: k, dia: REL2.dia, m: REL2.m });
         sincObjetivos(E2.O);
+        MEM.definirTrabalho({ cap: c + 1, cena: k, lugar: lugar.nome, presentes: ["G"], tema: tipo });
         ctx.evMover = emitir("mover", { agente: "G", local: lugar.nome }, { intencao: "cena de " + tipo });
         const cands = G2.nomesDe(lugar.amb, ["peq", "fixo", "nat"]).filter((n) => EXP.propsLivres || MW.lugares.get(lugar.nome)?.inv.has(n.s));
         ctx.fatoAtual = null;
@@ -15580,8 +15817,9 @@ ${t}`).some((o) => o.codigo === "DIAL-ECO")) {
         if (ctx.outro && P2[ctx.outro] && MW.expor("pessoa:" + ctx.outro)) frase(exposicaoDe(ctx.outro), { tipo: "exposicao", quem: ctx.outro, funcao: "expor", fonte: "ficha de " + P2[ctx.outro].nome }, true);
         if (MW.expor("lugar:" + lugar.nome) && rnd() < 0.8) frase(exposicaoLugar(lugar), { tipo: "exposicao", funcao: "expor", fonte: "lugar " + lugar.nome }, true);
         if (tipo !== "luta" && (ctx.lembrancas || 0) < 2 && rnd() < 0.4) {
-          const ep = MW.lembrancaPara("G", c + 1);
-          if (ep && ++ctx.lembrancas) frase(textoLembranca(ep, c + 1), { tipo: "memoria", quem: "G", funcao: "interiorizar", fonte: "memória do cap. " + ep.cap }, true);
+          const gAtual = E2.O.abertos((g) => g.dono === "G").sort((a, b) => pesoObjetivo(b, c + 1) - pesoObjetivo(a, c + 1))[0];
+          const ep = EXP.memoriaAntiga ? MW.lembrancaPara("G", c + 1) : MEM.lembrancaPara("G", { texto: [tipo, ctx.tema, gAtual?.descricao].filter(Boolean).join(" "), lugar: local.nome, presentes: MW.sit.presentes, cap: c + 1 });
+          if (ep && ++ctx.lembrancas) frase(textoLembranca(ep, c + 1, EXP.memoriaAntiga ? "" : gAtual?.descricao), { tipo: "memoria", quem: "G", funcao: "interiorizar", fonte: "memória do cap. " + ep.cap }, true);
         }
         if (gTipo) {
           const gt = OB.gatilho(gTipo, c + 1, tipo, { O: ctx.outro ? P2[ctx.outro].nome : "alguém" });
@@ -15680,6 +15918,11 @@ ${t}`).some((o) => o.codigo === "DIAL-ECO")) {
           const epi = { oque: ini.g.descricao, resultado: r.resultado, com: ctx.outro ? [ctx.outro] : [], emocao: AF.dominante("G", 0)?.e || null, importancia: Math.min(1, Math.abs(DES) * 0.6 + (MOT.pesoDe(ini.g) || 0.3) * 0.6) };
           MW.lembrar("G", epi);
           if (ctx.outro && P2[ctx.outro]) MW.lembrar(ctx.outro, { ...epi, com: ["G"] });
+          {
+            const epM = { ...epi, cap: c + 1, lugar: local.nome, tema: tipo, evento: evNucleo, pendente: DES < 0 };
+            MEM.gravar("G", epM);
+            if (ctx.outro && P2[ctx.outro]) MEM.gravar(ctx.outro, { ...epM, com: ["G"] });
+          }
           if (dG && rnd() < 0.6) pensarComCausa(dG, r.resultado, ini.g);
           if (ctx.outro && P2[ctx.outro] && rnd() < 0.5) reagir(ctx.outro, { sobre: "G", desej: DES, importancia: 0.6, origem: "outro" }, { modo: "mostrada", chance: 0.6 });
           if (contra && P2[contra] && DES > 0) {
@@ -15770,6 +16013,8 @@ ${t}`).some((o) => o.codigo === "DIAL-ECO")) {
       }
       const necessidade = +(["B2", "B", "M"].reduce((a0, x) => a0 + (P2.G.rel[x]?.confianca || 0), 0) / 3).toFixed(2);
       capitulos.push({ necessidade, arco: pc.arco || null, numero: c + 1, titulo, plano: pc.cenas, central: pc.central, propp: [...new Set(pc.cenas.map((t) => PROPP[t]).filter(Boolean))], frases, palavras: palavras3, texto });
+      sincObjetivos(E2.O);
+      MEM.consolidar(c + 1);
       yield capitulos[capitulos.length - 1];
       for (const f of capitulos[capitulos.length - 1].frases) resumoFrases.push({ tipo: f.tipo, op: f.op, funcao: f.funcao || funcaoDe(f) });
       if (opcoes.leve) {
@@ -15856,8 +16101,10 @@ ${t}`).some((o) => o.codigo === "DIAL-ECO")) {
       return x;
     })();
     const metas = { ...MT.exportar(P2), maisPesados: E2.O.lista.filter((g) => g.dono === "G").map((g) => ({ descricao: g.descricao, escala: g.escala, estado: g.estado, prazo: g.prazo ?? null, aposta: g.aposta || null, peso: pesoObjetivo(g, nCap) })).sort((a, b) => b.peso - a.peso).slice(0, 12) };
-    const saida = { universo: U.nome, nucleo, rede, metas, capitulos, registro, estado, objetivos, afeto, mundo: mundo2, narrador, arco, continuidade, personagens: aliases, palavras: capitulos.reduce((s, c) => s + c.palavras, 0) };
+    const memoria = { ...MEM.exportar(), camadasDoProtagonista: MEM.camadas("G", { narrativa: { perguntasAbertas: rede.questoes.emAberto.length, pendencias: rede.questoes.emAberto.slice(0, 8) }, discursiva: { leitorJaSabe: (mundo2.leitorSabe || []).length ?? null } }), resumos: MEM.resumos.slice(-12) };
+    const saida = { universo: U.nome, nucleo, memoria, rede, metas, capitulos, registro, estado, objetivos, afeto, mundo: mundo2, narrador, arco, continuidade, personagens: aliases, palavras: capitulos.reduce((s, c) => s + c.palavras, 0) };
     Object.defineProperty(saida, "nucleoAPI", { value: NUC, enumerable: false });
+    Object.defineProperty(saida, "memoriaAPI", { value: MEM, enumerable: false });
     return saida;
   }
   function paragrafos2(frases) {
@@ -17906,20 +18153,56 @@ function escreverObraTela() {
   $('obGo').disabled = true;
   // capítulo a capítulo: a página não trava, e dá para ver o progresso
   if (N > 300) op.leve = true;
-  const it = M.gerarObra(op); let feitos = 0; const t0 = performance.now(); let parar = false;
-  $('obParar').disabled = false; $('obParar').onclick = () => { parar = true; };
+  rodarGerador(M.gerarObra(op), op, N, []);
+}
+/* Fase 3 · persistência: uma obra parada vira um salvo (configuração + textos + hashes + histórico) e pode ser retomada;
+   a retomada refaz a obra com a mesma semente, confere os hashes e continua até o fim planejado */
+const IDB = {
+  abrir: () => new Promise((ok, erro) => { const rq = indexedDB.open('motor-narrativo-salvos', 1); rq.onupgradeneeded = () => rq.result.createObjectStore('obras', { keyPath: 'id' }); rq.onsuccess = () => ok(rq.result); rq.onerror = () => erro(rq.error); }),
+  async salvar(s) { const db = await IDB.abrir(); return new Promise((ok, erro) => { const tx = db.transaction('obras', 'readwrite'); tx.objectStore('obras').put(s); tx.oncomplete = () => ok(s.id); tx.onerror = () => erro(tx.error); }); },
+  async listar() { const db = await IDB.abrir(); return new Promise((ok, erro) => { const rq = db.transaction('obras').objectStore('obras').getAll(); rq.onsuccess = () => ok(rq.result || []); rq.onerror = () => erro(rq.error); }); },
+  async apagar(id) { const db = await IDB.abrir(); return new Promise((ok) => { const tx = db.transaction('obras', 'readwrite'); tx.objectStore('obras').delete(id); tx.oncomplete = () => ok(); }); },
+};
+async function salvarNoNavegador(obraParcial, op) {
+  const s = M.salvarObra(obraParcial, op, { versaoMotor: M.VERSAO || '' }); s.id = `${op.semente || 'obra'}-${op.capitulos}-${Date.now()}`; s.salvoEm = new Date().toISOString(); s.nucleo = null; // o histórico se refaz na retomada
+  try { await IDB.salvar(s); } catch (e) { console.warn('IndexedDB indisponível', e); }
+  return s;
+}
+function rodarGerador(it, op, N, caps, jaFeitos = 0) {
+  let feitos = jaFeitos; const t0 = performance.now(); let parar = false;
+  $('obGo').disabled = true; $('obParar').disabled = false; $('obParar').onclick = () => { parar = true; };
   const passo = () => {
-    const r = parar ? it.return() : it.next();
-    if (!r.done) { feitos++; const s0 = (performance.now() - t0) / 1000; $('obProg').textContent = `Escrevendo… capítulo ${feitos} de ${N} (${Math.round(s0)} s; faltam ~${Math.round(s0 / feitos * (N - feitos))} s)`; setTimeout(passo, 0); return; }
+    let r; try { r = parar ? it.return() : it.next(); } catch (e) { $('obGo').disabled = false; $('obParar').disabled = true; $('obProg').textContent = 'Erro: ' + e.message; return; }
+    if (!r.done) { caps.push(r.value); feitos++; const s0 = (performance.now() - t0) / 1000; $('obProg').textContent = `Escrevendo… capítulo ${feitos} de ${N} (${Math.round(s0)} s; faltam ~${Math.round(s0 / feitos * (N - feitos))} s)`; setTimeout(passo, 0); return; }
     $('obGo').disabled = false; $('obParar').disabled = true;
-    if (!r.value) { $('obProg').textContent = `Parado no capítulo ${feitos}.`; return; }
+    if (!r.value) {
+      salvarNoNavegador({ capitulos: caps }, op).then((s) => { $('obProg').innerHTML = `Parado no capítulo ${feitos}. A obra foi salva no navegador e pode continuar de onde parou. <button class="bt" type="button" id="obRetomar">Retomar</button>`; $('obRetomar').onclick = () => retomarSalvo(s); window.__ultimoSalvo = s; });
+      return;
+    }
     montarObra(r.value, Math.round(performance.now() - t0)); guardarObra(r.value);
+    salvarNoNavegador(r.value, op);
   };
   setTimeout(passo, 20);
 }
+function retomarSalvo(s) {
+  const v = M.validarSalvo(s); if (!v.ok) { alert('Obra salva inválida: ' + v.erros.join('; ')); return; }
+  $('obOut').innerHTML = `<p class="mut" id="obProg">Retomando: refazendo os ${s.capitulosGerados} capítulos salvos (conferindo os hashes) e continuando até o ${s.capitulosPlanejados}…</p>`;
+  rodarGerador(M.retomarObra(s, M.gerarObra), s.opcoes, s.capitulosPlanejados, [...s.capitulos], s.capitulosGerados);
+}
+Object.assign(window, { IDB, salvarNoNavegador, retomarSalvo }); // este trecho fica dentro de um bloco: expõe para o console e os testes
+$('obSalvas').addEventListener('click', async () => {
+  let l = []; try { l = await IDB.listar(); } catch { /* sem IndexedDB */ }
+  l.sort((a, b) => String(b.salvoEm).localeCompare(String(a.salvoEm)));
+  $('obOut').innerHTML = l.length ? `<h3>Obras salvas</h3><ul style="padding-left:18px">${l.map((s) => `<li>${esc(s.opcoes.semente || '—')} · ${s.capitulosGerados} de ${s.capitulosPlanejados} capítulos · ${esc(s.salvoEm || '')} <button class="bt" data-ret="${esc(s.id)}">${s.capitulosGerados < s.capitulosPlanejados ? 'Retomar' : 'Refazer e abrir'}</button> <button class="bt" data-exp="${esc(s.id)}">Exportar JSON</button> <button class="bt" data-del="${esc(s.id)}">Apagar</button></li>`).join('')}</ul>` : '<p class="mut">Nenhuma obra salva neste navegador.</p>';
+  $('obOut').onclick = async (ev) => { const b = ev.target.closest('button'); if (!b) return; const s = l.find((x) => x.id === (b.dataset.ret || b.dataset.exp || b.dataset.del)); if (!s) return;
+    if (b.dataset.ret) retomarSalvo(s);
+    if (b.dataset.exp) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(s)], { type: 'application/json' })); a.download = `obra-${s.opcoes.semente || 'motor'}.json`; a.click(); }
+    if (b.dataset.del) { await IDB.apagar(s.id); $('obSalvas').click(); } };
+});
+$('obImport').addEventListener('change', async (ev) => { const f = ev.target.files[0]; if (!f) return; try { const s = JSON.parse(await f.text()); const v = M.validarSalvo(s); if (!v.ok) { alert('Arquivo inválido: ' + v.erros.join('; ')); return; } s.id ||= `importada-${Date.now()}`; await IDB.salvar(s).catch(() => {}); retomarSalvo(s); } catch (e) { alert('Não consegui ler o arquivo: ' + e.message); } });
 function montarObra(o, ms) {
   {
-    ultimaObra = o;
+    ultimaObra = o; window.__ultimaObra = o;
     const opts = o.capitulos.map((c, i) => `<option value="${i}">${esc(c.titulo)} · ${c.palavras.toLocaleString('pt-BR')} palavras</option>`).join('');
     const reg = (o.registro.length > 400 ? [{ capitulo: '…', entidade: `${o.registro.length - 400} mudanças anteriores`, componente: 'omitidas na tela', antes: '', depois: '', causa: 'estão no .json' }] : []).concat(o.registro.slice(-400)).map((m) => `<div class="mut" style="margin:2px 0">Cap. ${m.capitulo} · <b>${esc(m.entidade)}</b> · ${esc(m.componente)}: ${esc(valorTxt(m.antes))} → <b>${esc(valorTxt(m.depois))}</b> (${esc(m.causa)})</div>`).join('');
     $('obOut').innerHTML = `<p class="mut" style="margin:8px 0 4px">${o.capitulos.length} capítulos · <b>${o.palavras.toLocaleString('pt-BR')} palavras</b> · escritos em ${ms} ms · ${o.registro.length} mudanças no mundo da obra</p>
@@ -17935,6 +18218,7 @@ function montarObra(o, ms) {
       ${o.afeto?.saga?.livros?.length ? `<details open><summary><b>Saga</b> — livros, dilemas, oponentes e tramas paralelas</summary>${painelSaga(o)}</details>` : ''}
       ${o.arco?.desfechos ? `<details${o.arco.alvo ? ' open' : ''}><summary><b>Arco emocional</b> — ${o.arco.alvo ? 'pedido: ' + esc(M.FORMAS[o.arco.alvo].nome) + ' · ' : ''}lido no texto: ${esc(o.arco.texto.nome || '—')}</summary>${painelArco(o)}</details>` : ''}
       ${o.narrador ? `<details><summary><b>Funções do narrador</b> — representar, interiorizar, expor e as demais</summary>${painelFuncoes(o)}</details>` : ''}
+      ${o.memoria ? `<details><summary><b>Memória</b> — camadas do protagonista, lembranças por relevância, resumos por capítulo e o que cada um sabe</summary>${painelMemoria(o)}</details>` : ''}
       ${o.nucleo ? `<details><summary><b>Núcleo semântico</b> — entidades com ID, histórico de eventos, grafo de conhecimento e perguntas</summary>${painelNucleo(o)}</details>` : ''}
       ${o.metas ? `<details><summary><b>Objetivos, oposição e ponto de vista</b> — peso de cada objetivo, apostas, prazos, obstáculos passivos e oposição ativa, papéis e interferências</summary>${painelMetas(o)}</details>` : ''}
       ${o.rede ? `<details><summary><b>Rede narrativa</b> — operações da camada 1 em cada frase, perguntas abertas e fechadas, seleções e consequências</summary>${painelRede(o)}</details>` : ''}
@@ -18151,6 +18435,19 @@ function painelRede(o) {
     <details><summary>Perguntas por capítulo</summary><ul style="font-size:12px;padding-left:18px">${cap}</ul></details>
     <details><summary>Pendências ainda abertas</summary><ul style="font-size:12px;padding-left:18px">${Q.emAberto.map((x) => `<li>cap. ${x.cap}: ${esc(x.pergunta)}</li>`).join('') || '<li>—</li>'}</ul></details>`;
 }
+/** Fase 3: memória hierárquica do protagonista, recuperação e consolidação. */
+function painelMemoria(o) {
+  const m = o.memoria, k = m.camadasDoProtagonista; window.__obraMemoria = o.memoriaAPI || null;
+  const sem = k.semantica.slice(0, 14).map((x) => `<li>${esc(x.fato)} — <b>${esc(x.estado)}</b> (${esc(x.metodo)}${x.fonte ? ', ' + esc(x.fonte) : ''}; confiança ${x.confianca}; desde o cap. ${x.desde}${x.refutadoEm ? '; refutado no cap. ' + x.refutadoEm : ''})</li>`).join('');
+  const res = m.resumos.slice(-6).map((r) => `<li><b>cap. ${r.cap}</b>: ${r.desfechos.map((d) => `${esc(d.objetivo)} → ${esc(d.resultado)}`).join('; ') || '—'}${r.fisico.length ? ' · ' + r.fisico.map(esc).join(', ') : ''}</li>`).join('');
+  return `<p class="mut" style="font-size:13px">Nada é apagado: o histórico do núcleo é a memória permanente. Episódio antigo e pouco importante fica arquivado; o personagem pode esquecer (acessibilidade baixa) sem que o mundo esqueça. As lembranças da obra vêm de uma busca por relevância (BM25 + importância + emoção + contexto + recência + pendência), só sobre o que o personagem viveu ou soube.</p>
+    <p style="font-size:13px"><b>${m.episodios}</b> episódios (${Object.entries(m.porPersonagem).map(([id, n]) => `${esc(o.personagens?.[id]?.nome || id)} ${n}`).join(', ')}) · arquivados: ${m.arquivados} · lembranças narradas: ${m.lembrancas} (${m.lembrancasAntigas} de 10+ capítulos atrás) · resumos de capítulo: ${m.resumos}</p>
+    <p style="font-size:12px"><b>Episódica:</b> ${k.episodica.total} (acessíveis ${k.episodica.acessiveis}, pouco acessíveis ${k.episodica.poucoAcessiveis}) · <b>Procedural:</b> ${Object.entries(k.procedural).map(([h, n]) => `${esc(h)} ${n}×`).join(', ') || '—'} · <b>Relacional:</b> ${Object.entries(k.relacional).map(([p, v]) => `${esc(p)} ${v > 0 ? '+' : ''}${v}`).join(', ') || '—'} · <b>Prospectiva:</b> ${k.prospectiva.map((x) => esc(x.objetivo)).slice(0, 5).join('; ') || '—'} · <b>Emocional:</b> ${k.emocional.length} lembranças fortes</p>
+    <details><summary>Memória semântica (o que sabe, crê ou teve refutado)</summary><ul style="font-size:12px;padding-left:18px">${sem || '<li>—</li>'}</ul></details>
+    <details><summary>Resumos dos últimos capítulos</summary><ul style="font-size:12px;padding-left:18px">${res}</ul></details>
+    <form id="memForm" style="margin-top:6px;display:flex;gap:6px"><input id="memQ" placeholder="buscar na memória de Gojo: Infinito, contrato, Megumi…" style="flex:1"><button>Lembrar</button></form><div id="memR" class="mut" style="font-size:12px;margin-top:4px"></div>`;
+}
+document.addEventListener('submit', (ev) => { if (ev.target?.id !== 'memForm') return; ev.preventDefault(); const MEM = window.__obraMemoria; if (!MEM) return; const r = MEM.recuperar('G', { texto: $('memQ').value, incluirArquivados: true }, { limite: 6 }); $('memR').innerHTML = '<ul style="padding-left:18px">' + (r.map((x) => `<li>cap. ${x.ep.cap} · ${esc(x.ep.oque)} → ${esc(x.ep.resultado)} <span class="mut">(relevância ${x.R})</span></li>`).join('') || '<li>nada</li>') + '</ul>'; });
 /** Fase 2: o núcleo semântico — o que aconteceu, com IDs, causas e consultas. */
 function painelNucleo(o) {
   const n = o.nucleo; window.__obraNucleo = o.nucleoAPI || null;

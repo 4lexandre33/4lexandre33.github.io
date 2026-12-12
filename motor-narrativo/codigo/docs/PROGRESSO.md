@@ -1,5 +1,39 @@
 # Progresso
 
+## 2026-12-12 · v3.1.0 · Fase 3 (memória)
+
+**Arquivos**
+- Novo: `engine/src/memoria.js`.
+- Modificados: `obra.js` (gravação, recuperação e consolidação ligadas ao gerador), `mundo.js` (fim do corte 400→300 das memórias), `index.js`, site (painel "Memória", salvar e retomar no navegador, importar e exportar JSON), testes e `tools/testar-site.mjs`.
+
+**Implementado e ligado ao gerador**
+- **Memória por personagem.** Cada episódio fica na memória de quem viveu e de quem estava junto. A memória de um personagem não vaza para outro.
+- **Camadas** num instante: trabalho, curto prazo, episódica, semântica, procedural, emocional, relacional, prospectiva, narrativa (perguntas abertas), discursiva (o que o leitor já sabe) e permanente (o histórico do núcleo).
+- **Recuperação por relevância.** BM25 sobre os termos do episódio, combinado com R = 0,30 similaridade + 0,20 importância + 0,15 emoção + 0,15 contexto (mesmo lugar, mesma companhia) + 0,10 recência + 0,10 pendência, ponderado pela acessibilidade.
+  - A lembrança narrada na obra usa o assunto da cena e o objetivo atual, além do lugar e da companhia. Antes vinha só de lugar e companhia.
+  - Na lembrança narrada, a recência não conta (o peso dela passa para a similaridade): o leitor ainda tem o recente na cabeça.
+  - Cada episódio é narrado como lembrança uma vez só.
+- **Esquecimento sem perda.** A acessibilidade cai com a idade e sobe com importância, emoção e revisões. Um episódio antigo e pouco importante fica arquivado, mas nada é apagado. O fato continua no histórico do núcleo.
+- **Consolidação.** No fim de cada capítulo, um resumo estruturado: desfechos de objetivos com o ID do evento, estados de objetivo, saberes, saldo de relações, mudanças físicas, lugares e termos. É pesquisável com `buscarResumos`.
+- **Epistemologia** (a partir do núcleo): para cada fato, se o personagem sabe, crê (falso) ou teve a crença refutada, com fonte, método (testemunhou, ouviu de alguém, deduziu), confiança e capítulo.
+- **Sem corte arbitrário.** Saiu o corte 400→300 da memória do mundo. O total é exportado.
+- **Persistência.**
+  - `salvarObra` grava configuração, textos, hash FNV-1a de cada capítulo e histórico.
+  - `validarSalvo` acusa capítulo alterado ou versão de salvo mais nova.
+  - `retomarObra` refaz a obra com a mesma semente, confere capítulo a capítulo o hash dos já salvos e continua do ponto de parada. Se o motor ou os dados mudaram, a retomada recusa em vez de continuar divergente.
+  - No site: obra parada ou terminada é salva no IndexedDB. Lista com retomar, exportar JSON e apagar; também importa JSON.
+
+**Medidas**
+- Retomada determinística: salvar após 2 de 5 capítulos e retomar dá os mesmos 5 textos da geração contínua (teste). No site, salvar após 1 de 3 e retomar também dá texto idêntico (e2e). Salvo adulterado é recusado.
+- A/B, 10 capítulos × 8 sementes, mesmo avaliador. A lembrança antiga fica como referência em `experimento.memoriaAntiga`.
+  - Nota nova: 83,52 com a lembrança por relevância e 83,50 com a antiga. Conjunto 1: 83,71 × 83,39. Conjunto 2: 83,32 × 83,60.
+  - Avaliador antigo: 87,39 × 87,52.
+  - Capítulos abaixo de 80: 15 × 13 de 80.
+  - Leitura: empate dentro do ruído. A lembrança muda uma frase por capítulo, e isso altera os sorteios seguintes. Nas mesmas condições, apostas e pressões mudam para os dois lados conforme o conjunto de sementes: 13 × 15 apostas em 18 sementes.
+- Lembranças narradas (30 capítulos × 2 sementes): 80 com a recuperação nova e 73 com a antiga. As de 10 ou mais capítulos atrás foram 11 nos dois casos.
+- Tempo de geração: 13,3 s × 13,0 s por 10 capítulos (média de 2 rodadas, variação entre rodadas de ±1 s). `recuperar` custa cerca de 0,1 ms com 140 episódios. O bloco `memoria` da saída tem cerca de 40 kB em 10 capítulos.
+- Testes: 175 (4 novos de memória e persistência). Um teste de metas dependia de um único sorteio raro, uma aposta em 6 capítulos; passou a somar duas sementes.
+
 ## 2026-12-12 · v3.0.0 · Fase 2 (núcleo semântico)
 
 **Arquivos**

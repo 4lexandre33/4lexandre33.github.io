@@ -1,6 +1,6 @@
 // Teste de ponta a ponta do site no Chrome. Requer: npm i -D puppeteer-core e o Chrome instalado (CHROME=/caminho).
 import puppeteer from 'puppeteer-core';
-const b = await puppeteer.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const b = await puppeteer.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'], protocolTimeout: 900000 });
 const p = await b.newPage();
 const erros = [];
 p.on('pageerror', (e) => erros.push(e.message)); p.on('console', (m) => { if (m.type() === 'error') erros.push('console: ' + m.text()); });
@@ -231,6 +231,11 @@ console.log('v2.3:', await p5.evaluate(() => { const o = window.MotorNarrativo.e
 console.log('v2.4:', await p5.evaluate(() => { const o = window.MotorNarrativo.escreverObra({ capitulos: 4, semente: 's24' }); montarObra(o, 1); const d = [...document.querySelectorAll('#obOut details')].find((x) => /Rede narrativa/.test(x.querySelector('summary')?.textContent || '')); return d ? d.textContent.replace(/\s+/g, ' ').slice(0, 300) : 'SEM PAINEL'; }));
 console.log('v2.5:', await p5.evaluate(async () => { const o = window.MotorNarrativo.escreverObra({ capitulos: 3, semente: 's25' }); montarObra(o, 1); const d = [...document.querySelectorAll('#obOut details')].find((x) => /Objetivos, oposição/.test(x.querySelector('summary')?.textContent || '')); const g = (x) => document.getElementById(x); g('lexBusca').value = 'andava'; g('lexForm').requestSubmit(); for (let i = 0; i < 60 && !/Combinações de|não carregaram|ainda não carregou/.test((g('lexComb') || g('lexRes'))?.textContent || ''); i++) await new Promise((r) => setTimeout(r, 500)); return { painel: !!d, comb: ((g('lexComb') || g('lexRes'))?.textContent || '').replace(/\s+/g, ' ').slice(0, 160) }; }));
 console.log('v3.0:', await p5.evaluate(() => { const o = window.MotorNarrativo.escreverObra({ capitulos: 2, semente: 's30' }); montarObra(o, 1); const g = (x) => document.getElementById(x); if (!g('nucQ')) return 'SEM PAINEL'; g('nucQ').value = 'onde estava Gojo no capítulo 1?'; g('nucForm').requestSubmit(); return g('nucR').textContent; }));
+console.log('v3.1 memória:', await p5.evaluate(() => { const g = (x) => document.getElementById(x); if (!g('memQ')) return 'SEM PAINEL'; g('memQ').value = 'Infinito'; g('memForm').requestSubmit(); return g('memR').textContent.slice(0, 160); }));
+const salvoInfo = await p5.evaluate(async () => { const M = window.MotorNarrativo; const op = { capitulos: 3, semente: 's31' }; const it = M.gerarObra(op); const caps = [it.next().value]; it.return();
+  const s = await salvarNoNavegador({ capitulos: caps }, op); const lista = await IDB.listar(); window.__ultimaObra = null; retomarSalvo(lista.find((x) => x.id === s.id)); return `salvos=${lista.length} válido=${M.validarSalvo(s).ok}`; });
+await p5.waitForFunction(() => (window.__ultimaObra && window.__ultimaObra.capitulos.length === 3) || /Erro|inválid/.test(document.getElementById('obProg')?.textContent || ''), { timeout: 600000, polling: 1000 });
+console.log('v3.1 salvar/retomar:', salvoInfo, await p5.evaluate(() => { const inteira = window.MotorNarrativo.escreverObra({ capitulos: 3, semente: 's31' }); const u = window.__ultimaObra; if (!u) return 'FALHOU: ' + document.getElementById('obProg').textContent; return inteira.capitulos.every((c, i) => c.texto === u.capitulos[i].texto) ? 'retomada: 3 capítulos idênticos à geração contínua' : 'retomada DIFERENTE da geração contínua'; }));
 console.log('nota do capítulo:', await p5.evaluate(() => document.getElementById('obQual').querySelector('summary')?.textContent));
 await p5.evaluate(() => document.getElementById('obAnalise').click());
 await p5.waitForFunction(() => document.querySelector('#obAnaliseOut table'), { timeout: 120000 });

@@ -329,6 +329,8 @@ button.chip[aria-pressed=true]{background:var(--acc);color:var(--bg)}
         <button class="bt" type="button" id="obGo">Escrever a obra</button>
         <button class="bt" type="button" id="obParar" disabled>Parar</button>
         <button class="bt" type="button" id="obUltima">Abrir a última obra guardada</button>
+        <button class="bt" type="button" id="obSalvas">Obras salvas (retomar, exportar)</button>
+        <label class="bt" style="cursor:pointer">Importar obra (.json)<input type="file" id="obImport" accept=".json,application/json" hidden></label>
       </div>
       <p class="mut" style="font-size:13px">Obras longas: depois que os objetivos do piloto se esgotam (ou do capítulo 60 em diante), a obra segue em livros gerados pelos catálogos — cada livro com pergunta dramática, conflito, antagonista com motivo próprio, aliado com trama paralela e arcos escolhidos por dilema. Acima de 300 capítulos, o modo leve guarda só o texto de cada capítulo para caber na memória. A obra pronta fica guardada neste navegador.</p>
       <div id="obOut"></div>
@@ -1287,20 +1289,56 @@ function escreverObraTela() {
   $('obGo').disabled = true;
   // capítulo a capítulo: a página não trava, e dá para ver o progresso
   if (N > 300) op.leve = true;
-  const it = M.gerarObra(op); let feitos = 0; const t0 = performance.now(); let parar = false;
-  $('obParar').disabled = false; $('obParar').onclick = () => { parar = true; };
+  rodarGerador(M.gerarObra(op), op, N, []);
+}
+/* Fase 3 · persistência: uma obra parada vira um salvo (configuração + textos + hashes + histórico) e pode ser retomada;
+   a retomada refaz a obra com a mesma semente, confere os hashes e continua até o fim planejado */
+const IDB = {
+  abrir: () => new Promise((ok, erro) => { const rq = indexedDB.open('motor-narrativo-salvos', 1); rq.onupgradeneeded = () => rq.result.createObjectStore('obras', { keyPath: 'id' }); rq.onsuccess = () => ok(rq.result); rq.onerror = () => erro(rq.error); }),
+  async salvar(s) { const db = await IDB.abrir(); return new Promise((ok, erro) => { const tx = db.transaction('obras', 'readwrite'); tx.objectStore('obras').put(s); tx.oncomplete = () => ok(s.id); tx.onerror = () => erro(tx.error); }); },
+  async listar() { const db = await IDB.abrir(); return new Promise((ok, erro) => { const rq = db.transaction('obras').objectStore('obras').getAll(); rq.onsuccess = () => ok(rq.result || []); rq.onerror = () => erro(rq.error); }); },
+  async apagar(id) { const db = await IDB.abrir(); return new Promise((ok) => { const tx = db.transaction('obras', 'readwrite'); tx.objectStore('obras').delete(id); tx.oncomplete = () => ok(); }); },
+};
+async function salvarNoNavegador(obraParcial, op) {
+  const s = M.salvarObra(obraParcial, op, { versaoMotor: M.VERSAO || '' }); s.id = `${op.semente || 'obra'}-${op.capitulos}-${Date.now()}`; s.salvoEm = new Date().toISOString(); s.nucleo = null; // o histórico se refaz na retomada
+  try { await IDB.salvar(s); } catch (e) { console.warn('IndexedDB indisponível', e); }
+  return s;
+}
+function rodarGerador(it, op, N, caps, jaFeitos = 0) {
+  let feitos = jaFeitos; const t0 = performance.now(); let parar = false;
+  $('obGo').disabled = true; $('obParar').disabled = false; $('obParar').onclick = () => { parar = true; };
   const passo = () => {
-    const r = parar ? it.return() : it.next();
-    if (!r.done) { feitos++; const s0 = (performance.now() - t0) / 1000; $('obProg').textContent = `Escrevendo… capítulo ${feitos} de ${N} (${Math.round(s0)} s; faltam ~${Math.round(s0 / feitos * (N - feitos))} s)`; setTimeout(passo, 0); return; }
+    let r; try { r = parar ? it.return() : it.next(); } catch (e) { $('obGo').disabled = false; $('obParar').disabled = true; $('obProg').textContent = 'Erro: ' + e.message; return; }
+    if (!r.done) { caps.push(r.value); feitos++; const s0 = (performance.now() - t0) / 1000; $('obProg').textContent = `Escrevendo… capítulo ${feitos} de ${N} (${Math.round(s0)} s; faltam ~${Math.round(s0 / feitos * (N - feitos))} s)`; setTimeout(passo, 0); return; }
     $('obGo').disabled = false; $('obParar').disabled = true;
-    if (!r.value) { $('obProg').textContent = `Parado no capítulo ${feitos}.`; return; }
+    if (!r.value) {
+      salvarNoNavegador({ capitulos: caps }, op).then((s) => { $('obProg').innerHTML = `Parado no capítulo ${feitos}. A obra foi salva no navegador e pode continuar de onde parou. <button class="bt" type="button" id="obRetomar">Retomar</button>`; $('obRetomar').onclick = () => retomarSalvo(s); window.__ultimoSalvo = s; });
+      return;
+    }
     montarObra(r.value, Math.round(performance.now() - t0)); guardarObra(r.value);
+    salvarNoNavegador(r.value, op);
   };
   setTimeout(passo, 20);
 }
+function retomarSalvo(s) {
+  const v = M.validarSalvo(s); if (!v.ok) { alert('Obra salva inválida: ' + v.erros.join('; ')); return; }
+  $('obOut').innerHTML = `<p class="mut" id="obProg">Retomando: refazendo os ${s.capitulosGerados} capítulos salvos (conferindo os hashes) e continuando até o ${s.capitulosPlanejados}…</p>`;
+  rodarGerador(M.retomarObra(s, M.gerarObra), s.opcoes, s.capitulosPlanejados, [...s.capitulos], s.capitulosGerados);
+}
+Object.assign(window, { IDB, salvarNoNavegador, retomarSalvo }); // este trecho fica dentro de um bloco: expõe para o console e os testes
+$('obSalvas').addEventListener('click', async () => {
+  let l = []; try { l = await IDB.listar(); } catch { /* sem IndexedDB */ }
+  l.sort((a, b) => String(b.salvoEm).localeCompare(String(a.salvoEm)));
+  $('obOut').innerHTML = l.length ? `<h3>Obras salvas</h3><ul style="padding-left:18px">${l.map((s) => `<li>${esc(s.opcoes.semente || '—')} · ${s.capitulosGerados} de ${s.capitulosPlanejados} capítulos · ${esc(s.salvoEm || '')} <button class="bt" data-ret="${esc(s.id)}">${s.capitulosGerados < s.capitulosPlanejados ? 'Retomar' : 'Refazer e abrir'}</button> <button class="bt" data-exp="${esc(s.id)}">Exportar JSON</button> <button class="bt" data-del="${esc(s.id)}">Apagar</button></li>`).join('')}</ul>` : '<p class="mut">Nenhuma obra salva neste navegador.</p>';
+  $('obOut').onclick = async (ev) => { const b = ev.target.closest('button'); if (!b) return; const s = l.find((x) => x.id === (b.dataset.ret || b.dataset.exp || b.dataset.del)); if (!s) return;
+    if (b.dataset.ret) retomarSalvo(s);
+    if (b.dataset.exp) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(s)], { type: 'application/json' })); a.download = `obra-${s.opcoes.semente || 'motor'}.json`; a.click(); }
+    if (b.dataset.del) { await IDB.apagar(s.id); $('obSalvas').click(); } };
+});
+$('obImport').addEventListener('change', async (ev) => { const f = ev.target.files[0]; if (!f) return; try { const s = JSON.parse(await f.text()); const v = M.validarSalvo(s); if (!v.ok) { alert('Arquivo inválido: ' + v.erros.join('; ')); return; } s.id ||= `importada-${Date.now()}`; await IDB.salvar(s).catch(() => {}); retomarSalvo(s); } catch (e) { alert('Não consegui ler o arquivo: ' + e.message); } });
 function montarObra(o, ms) {
   {
-    ultimaObra = o;
+    ultimaObra = o; window.__ultimaObra = o;
     const opts = o.capitulos.map((c, i) => `<option value="${i}">${esc(c.titulo)} · ${c.palavras.toLocaleString('pt-BR')} palavras</option>`).join('');
     const reg = (o.registro.length > 400 ? [{ capitulo: '…', entidade: `${o.registro.length - 400} mudanças anteriores`, componente: 'omitidas na tela', antes: '', depois: '', causa: 'estão no .json' }] : []).concat(o.registro.slice(-400)).map((m) => `<div class="mut" style="margin:2px 0">Cap. ${m.capitulo} · <b>${esc(m.entidade)}</b> · ${esc(m.componente)}: ${esc(valorTxt(m.antes))} → <b>${esc(valorTxt(m.depois))}</b> (${esc(m.causa)})</div>`).join('');
     $('obOut').innerHTML = `<p class="mut" style="margin:8px 0 4px">${o.capitulos.length} capítulos · <b>${o.palavras.toLocaleString('pt-BR')} palavras</b> · escritos em ${ms} ms · ${o.registro.length} mudanças no mundo da obra</p>
@@ -1316,6 +1354,7 @@ function montarObra(o, ms) {
       ${o.afeto?.saga?.livros?.length ? `<details open><summary><b>Saga</b> — livros, dilemas, oponentes e tramas paralelas</summary>${painelSaga(o)}</details>` : ''}
       ${o.arco?.desfechos ? `<details${o.arco.alvo ? ' open' : ''}><summary><b>Arco emocional</b> — ${o.arco.alvo ? 'pedido: ' + esc(M.FORMAS[o.arco.alvo].nome) + ' · ' : ''}lido no texto: ${esc(o.arco.texto.nome || '—')}</summary>${painelArco(o)}</details>` : ''}
       ${o.narrador ? `<details><summary><b>Funções do narrador</b> — representar, interiorizar, expor e as demais</summary>${painelFuncoes(o)}</details>` : ''}
+      ${o.memoria ? `<details><summary><b>Memória</b> — camadas do protagonista, lembranças por relevância, resumos por capítulo e o que cada um sabe</summary>${painelMemoria(o)}</details>` : ''}
       ${o.nucleo ? `<details><summary><b>Núcleo semântico</b> — entidades com ID, histórico de eventos, grafo de conhecimento e perguntas</summary>${painelNucleo(o)}</details>` : ''}
       ${o.metas ? `<details><summary><b>Objetivos, oposição e ponto de vista</b> — peso de cada objetivo, apostas, prazos, obstáculos passivos e oposição ativa, papéis e interferências</summary>${painelMetas(o)}</details>` : ''}
       ${o.rede ? `<details><summary><b>Rede narrativa</b> — operações da camada 1 em cada frase, perguntas abertas e fechadas, seleções e consequências</summary>${painelRede(o)}</details>` : ''}
@@ -1532,6 +1571,19 @@ function painelRede(o) {
     <details><summary>Perguntas por capítulo</summary><ul style="font-size:12px;padding-left:18px">${cap}</ul></details>
     <details><summary>Pendências ainda abertas</summary><ul style="font-size:12px;padding-left:18px">${Q.emAberto.map((x) => `<li>cap. ${x.cap}: ${esc(x.pergunta)}</li>`).join('') || '<li>—</li>'}</ul></details>`;
 }
+/** Fase 3: memória hierárquica do protagonista, recuperação e consolidação. */
+function painelMemoria(o) {
+  const m = o.memoria, k = m.camadasDoProtagonista; window.__obraMemoria = o.memoriaAPI || null;
+  const sem = k.semantica.slice(0, 14).map((x) => `<li>${esc(x.fato)} — <b>${esc(x.estado)}</b> (${esc(x.metodo)}${x.fonte ? ', ' + esc(x.fonte) : ''}; confiança ${x.confianca}; desde o cap. ${x.desde}${x.refutadoEm ? '; refutado no cap. ' + x.refutadoEm : ''})</li>`).join('');
+  const res = m.resumos.slice(-6).map((r) => `<li><b>cap. ${r.cap}</b>: ${r.desfechos.map((d) => `${esc(d.objetivo)} → ${esc(d.resultado)}`).join('; ') || '—'}${r.fisico.length ? ' · ' + r.fisico.map(esc).join(', ') : ''}</li>`).join('');
+  return `<p class="mut" style="font-size:13px">Nada é apagado: o histórico do núcleo é a memória permanente. Episódio antigo e pouco importante fica arquivado; o personagem pode esquecer (acessibilidade baixa) sem que o mundo esqueça. As lembranças da obra vêm de uma busca por relevância (BM25 + importância + emoção + contexto + recência + pendência), só sobre o que o personagem viveu ou soube.</p>
+    <p style="font-size:13px"><b>${m.episodios}</b> episódios (${Object.entries(m.porPersonagem).map(([id, n]) => `${esc(o.personagens?.[id]?.nome || id)} ${n}`).join(', ')}) · arquivados: ${m.arquivados} · lembranças narradas: ${m.lembrancas} (${m.lembrancasAntigas} de 10+ capítulos atrás) · resumos de capítulo: ${m.resumos}</p>
+    <p style="font-size:12px"><b>Episódica:</b> ${k.episodica.total} (acessíveis ${k.episodica.acessiveis}, pouco acessíveis ${k.episodica.poucoAcessiveis}) · <b>Procedural:</b> ${Object.entries(k.procedural).map(([h, n]) => `${esc(h)} ${n}×`).join(', ') || '—'} · <b>Relacional:</b> ${Object.entries(k.relacional).map(([p, v]) => `${esc(p)} ${v > 0 ? '+' : ''}${v}`).join(', ') || '—'} · <b>Prospectiva:</b> ${k.prospectiva.map((x) => esc(x.objetivo)).slice(0, 5).join('; ') || '—'} · <b>Emocional:</b> ${k.emocional.length} lembranças fortes</p>
+    <details><summary>Memória semântica (o que sabe, crê ou teve refutado)</summary><ul style="font-size:12px;padding-left:18px">${sem || '<li>—</li>'}</ul></details>
+    <details><summary>Resumos dos últimos capítulos</summary><ul style="font-size:12px;padding-left:18px">${res}</ul></details>
+    <form id="memForm" style="margin-top:6px;display:flex;gap:6px"><input id="memQ" placeholder="buscar na memória de Gojo: Infinito, contrato, Megumi…" style="flex:1"><button>Lembrar</button></form><div id="memR" class="mut" style="font-size:12px;margin-top:4px"></div>`;
+}
+document.addEventListener('submit', (ev) => { if (ev.target?.id !== 'memForm') return; ev.preventDefault(); const MEM = window.__obraMemoria; if (!MEM) return; const r = MEM.recuperar('G', { texto: $('memQ').value, incluirArquivados: true }, { limite: 6 }); $('memR').innerHTML = '<ul style="padding-left:18px">' + (r.map((x) => `<li>cap. ${x.ep.cap} · ${esc(x.ep.oque)} → ${esc(x.ep.resultado)} <span class="mut">(relevância ${x.R})</span></li>`).join('') || '<li>nada</li>') + '</ul>'; });
 /** Fase 2: o núcleo semântico — o que aconteceu, com IDs, causas e consultas. */
 function painelNucleo(o) {
   const n = o.nucleo; window.__obraNucleo = o.nucleoAPI || null;

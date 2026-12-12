@@ -1,0 +1,191 @@
+/**
+ * Fase 3 da especificação v4 · memória hierárquica, recuperação por relevância, consolidação, epistemologia e
+ * persistência.
+ *
+ * Camadas (seção 13), todas derivadas do histórico confirmado do núcleo (memória permanente) — nada é apagado:
+ *   trabalho · curto prazo · episódica · semântica · procedural · emocional · relacional · prospectiva · narrativa ·
+ *   discursiva · permanente.
+ * Episódio antigo e pouco importante fica ARQUIVADO (fora da recuperação comum, mas encontrável). Esquecimento de um
+ * personagem baixa a ACESSIBILIDADE dele àquele episódio; a verdade do mundo continua no histórico.
+ *
+ * Recuperação (14): BM25 sobre os termos do episódio + a função de relevância
+ *   R = 0,30·similaridade + 0,20·importância + 0,15·emoção + 0,15·contexto + 0,10·recência + 0,10·pendência
+ * e só sobre o que o personagem viveu, presenciou ou soube.
+ * Consolidação (15): resumo estruturado de cada capítulo, que serve de índice para os eventos originais.
+ * Epistemologia (17): cada saber tem fonte, método, confiança, data e estado (sabido, crido, refutado).
+ * Persistência (18): salvarObra / retomarObra — retomada por repetição determinística verificada por hash.
+ */
+
+export const PESOS_RELEVANCIA = { sim: 0.30, imp: 0.20, emo: 0.15, ctx: 0.15, rec: 0.10, pend: 0.10 };
+export const PESOS_LEMBRANCA = Object.freeze({ ...PESOS_RELEVANCIA, sim: PESOS_RELEVANCIA.sim + PESOS_RELEVANCIA.rec, rec: 0 });
+const VAZIAS = new Set('a o as os um uma de da do das dos em na no nas nos por pela pelo para com sem e ou que se mais ao à seu sua'.split(' '));
+const termos = (t) => (String(t || '').toLowerCase().match(/[\p{L}]{3,}/gu) || []).filter((w) => !VAZIAS.has(w));
+const RESULT_EMO = { sim: 0.4, simMas: 0.5, nao: 0.6, naoEPior: 0.9 };
+
+export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo = 30, pesos = PESOS_RELEVANCIA } = {}) {
+  const eps = []; // episódios de todos (cada um com dono): nunca removidos
+  const porDono = new Map(); // id → índices em eps
+  const df = new Map(); let somaLen = 0; // BM25 por dono seria mais fiel; global é suficiente e determinístico
+  const resumos = []; // consolidação por capítulo
+  const trabalho = { cap: 0, cena: null, lugar: null, presentes: [], objetivo: null, tema: null };
+  const lembrados = new Set();
+
+  /** Grava um episódio na memória de quem viveu (e de quem estava junto). */
+  function gravar(dono, ep) {
+    const i = eps.length;
+    const txt = [ep.oque, ep.resultado, ep.lugar, ...(ep.com || []), ep.emocao, ep.tema].filter(Boolean).join(' ');
+    const ts = termos(txt);
+    const e = { ...ep, dono, idx: i, termos: ts, len: ts.length, emo: ep.emo ?? RESULT_EMO[ep.resultado] ?? 0.3, importancia: ep.importancia ?? 0.4, revisoes: 0, pendente: !!ep.pendente };
+    eps.push(e); (porDono.get(dono) || porDono.set(dono, []).get(dono)).push(i);
+    for (const w of new Set(ts)) df.set(w, (df.get(w) || 0) + 1); somaLen += ts.length;
+    return e;
+  }
+  const arquivado = (e, cap) => cap - e.cap >= idadeArquivo && e.importancia < 0.5 && e.emo < 0.6;
+  /** Acessibilidade psicológica: cai com a idade, sobe com importância, emoção e revisões (o fato no mundo não muda). */
+  const acessibilidade = (e, cap) => Math.min(1, (0.35 + 0.4 * e.importancia + 0.3 * e.emo + 0.1 * e.revisoes) / (1 + Math.max(0, cap - e.cap) / 60));
+
+  function bm25(qt, e) {
+    const N = eps.length || 1, avg = somaLen / N || 1; let s = 0;
+    const tf = new Map(); for (const w of e.termos) tf.set(w, (tf.get(w) || 0) + 1);
+    for (const w of qt) { const f = tf.get(w); if (!f) continue; const n = df.get(w) || 0; const idf = Math.log(1 + (N - n + 0.5) / (n + 0.5)); s += idf * ((f * (k1 + 1)) / (f + k1 * (1 - b + (b * e.len) / avg))); }
+    return s;
+  }
+
+  /**
+   * Recupera os episódios mais relevantes de um personagem para um contexto.
+   * contexto: { texto, lugar, presentes, cap, objetivo, minIdade, incluirArquivados }
+   */
+  function recuperar(dono, contexto = {}, { limite = 5, pesos: pesosR = pesos } = {}) {
+    const cap = contexto.cap ?? trabalho.cap;
+    const qt = termos([contexto.texto, contexto.objetivo, contexto.lugar, ...(contexto.presentes || [])].filter(Boolean).join(' '));
+    const cand = (porDono.get(dono) || []).map((i) => eps[i]).filter((e) => cap - e.cap >= (contexto.minIdade ?? 0) && (contexto.incluirArquivados || !arquivado(e, cap)));
+    const sims = cand.map((e) => bm25(qt, e)); const maxS = Math.max(1e-9, ...sims);
+    const r = cand.map((e, j) => {
+      const ctx = (e.lugar && e.lugar === contexto.lugar ? 0.5 : 0) + ((e.com || []).some((x) => (contexto.presentes || []).includes(x)) ? 0.5 : 0);
+      const rec = 1 / (1 + Math.max(0, cap - e.cap) / 10);
+      const comp = { sim: sims[j] / maxS, imp: e.importancia, emo: e.emo, ctx, rec, pend: e.pendente ? 1 : 0 };
+      const R = Object.entries(pesosR).reduce((s, [k, w]) => s + w * comp[k], 0) * (0.5 + 0.5 * acessibilidade(e, cap));
+      return { ep: e, R: +R.toFixed(4), comp };
+    }).sort((x, y) => y.R - x.R || x.ep.idx - y.ep.idx);
+    return r.slice(0, limite);
+  }
+
+  /** Lembrança para a cena atual: o episódio mais relevante (com 3+ capítulos de idade), uma vez cada. */
+  function lembrancaPara(dono, contexto) {
+    // a lembrança narrada é um eco para o leitor: o que aconteceu há pouco ainda está na cabeça dele, então a recência
+    // não conta aqui (o peso dela vai para a similaridade); para consultas do personagem, vale a fórmula padrão
+    const r = recuperar(dono, { ...contexto, minIdade: 3 }, { limite: 8, pesos: PESOS_LEMBRANCA }).filter((x) => !lembrados.has(x.ep.idx) && x.ep.importancia >= 0.45 && x.comp.sim >= 0.2);
+    if (!r.length || r[0].R < 0.35) return null;
+    const e = r[0].ep; lembrados.add(e.idx); e.revisoes++;
+    return { ...e, relevancia: r[0].R, porque: r[0].comp };
+  }
+
+  /** Consolidação (15): resumo estruturado de um capítulo a partir do histórico do núcleo. */
+  function consolidar(cap) {
+    if (!nucleo) return null;
+    const evs = nucleo.eventos.filter((ev) => ev.instante.cap === cap);
+    const nome = (id) => nucleo.entidadePorId(id)?.nome || id;
+    const chave = evs.filter((ev) => ['resolver_cena', 'consequencia', 'ferir', 'curar', 'mentir', 'desmentir', 'interferir', 'morrer'].includes(ev.tipo) || (ev.tipo === 'objetivo' && ['concluido', 'frustrado', 'abandonado'].includes(ev.papeis.estado)));
+    const rels = {}; for (const ev of evs.filter((e) => e.tipo === 'mudar_relacao')) { const k = `${nome(ev.papeis.agente)} → ${nome(ev.papeis.paciente)}`; rels[k] = (rels[k] || 0) + Number(ev.papeis.delta || 0); }
+    const r = {
+      cap, eventos: evs.length, chave: chave.map((ev) => ev.id),
+      desfechos: evs.filter((e) => e.tipo === 'resolver_cena').map((e) => ({ objetivo: nome(e.papeis.objetivo), resultado: e.papeis.resultado, evento: e.id })),
+      objetivos: evs.filter((e) => e.tipo === 'objetivo').map((e) => ({ objetivo: nome(e.papeis.objetivo), estado: e.papeis.estado })),
+      saberes: [...new Set(evs.filter((e) => e.tipo === 'saber').map((e) => `${nome(e.papeis.agente)}: ${e.papeis.fato}`))].slice(0, 20),
+      relacoes: rels, fisico: evs.filter((e) => ['ferir', 'curar', 'morrer'].includes(e.tipo)).map((e) => `${e.tipo} ${nome(e.papeis.paciente)}`),
+      lugares: [...new Set(evs.filter((e) => e.tipo === 'mover').map((e) => nome(e.papeis.local)))],
+      termos: [...new Set(evs.flatMap((e) => termos(e.intencao || '')))].slice(0, 40),
+    };
+    resumos.push(r); return r;
+  }
+  /** Busca nos resumos (índice) e devolve os eventos originais. */
+  function buscarResumos(texto, limite = 5) {
+    const qt = termos(texto);
+    return resumos.map((r) => ({ cap: r.cap, n: qt.filter((w) => r.termos.includes(w)).length, eventos: r.chave })).filter((x) => x.n).sort((a, b) => b.n - a.n || a.cap - b.cap).slice(0, limite);
+  }
+
+  /** Epistemologia (17): o que um personagem sabe, crê ou teve refutado, com fonte, método, confiança e data. */
+  function conhecimento(persId) {
+    if (!nucleo) return [];
+    const id = nucleo.pers(persId); const nome = (x) => nucleo.entidadePorId(x)?.nome || x;
+    const out = new Map();
+    for (const ev of nucleo.eventos) {
+      if (ev.tipo === 'saber' && ev.papeis.agente === id) { const m = ev.intencao || 'soube'; out.set(ev.papeis.fato, { fato: ev.papeis.fato, estado: 'sabe', metodo: /viu/.test(m) ? 'testemunhou' : /de /.test(m) ? 'ouviu de alguém' : m, fonte: (m.match(/de (.+)$/) || [])[1] || null, confianca: /viu/.test(m) ? 1 : 0.85, desde: ev.instante.cap, evento: ev.id }); }
+      if (ev.tipo === 'mentir' && ev.papeis.paciente === id) out.set(ev.papeis.falso, { fato: ev.papeis.falso, estado: 'crê (falso)', metodo: 'ouviu', fonte: nome(ev.papeis.agente), confianca: 0.6, desde: ev.instante.cap, evento: ev.id });
+      if (ev.tipo === 'desmentir' && ev.papeis.paciente === id) { const x = out.get(ev.papeis.falso); if (x) Object.assign(x, { estado: 'refutado', confianca: 0, refutadoEm: ev.instante.cap }); out.set(ev.papeis.fato, { fato: ev.papeis.fato, estado: 'sabe', metodo: 'descobriu', fonte: null, confianca: 1, desde: ev.instante.cap, evento: ev.id }); }
+    }
+    return [...out.values()];
+  }
+
+  /** As camadas de memória de um personagem (13), num instante. */
+  function camadas(persId, extras = {}) {
+    const cap = trabalho.cap; const meus = (porDono.get(persId) || []).map((i) => eps[i]);
+    const id = nucleo?.pers(persId); const nome = (x) => nucleo?.entidadePorId(x)?.nome || x;
+    const meusEv = nucleo ? nucleo.eventos.filter((ev) => ev.agente === id || ev.papeis.paciente === id || ev.testemunhas?.includes(id)) : [];
+    const procedural = {}; for (const ev of meusEv) if (ev.tipo === 'resolver_cena' && ev.agente === id && /sim/.test(ev.papeis.resultado)) { const o = nome(ev.papeis.objetivo); const k = (o.match(/infinito|vermelho|azul|seis olhos|técnica|truque|energia|luta|moeda/i) || ['outras práticas'])[0].toLowerCase(); procedural[k] = (procedural[k] || 0) + 1; }
+    const relacional = {}; for (const ev of meusEv) if (ev.tipo === 'mudar_relacao' && ev.agente === id) { const k = nome(ev.papeis.paciente); relacional[k] = (relacional[k] || 0) + Number(ev.papeis.delta || 0); }
+    return {
+      trabalho: { ...trabalho },
+      curtoPrazo: meusEv.slice(-8).map((ev) => ({ id: ev.id, tipo: ev.tipo, cap: ev.instante.cap })),
+      episodica: { total: meus.length, acessiveis: meus.filter((e) => !arquivado(e, cap)).length, arquivados: meus.filter((e) => arquivado(e, cap)).length, poucoAcessiveis: meus.filter((e) => acessibilidade(e, cap) < 0.2).length },
+      semantica: conhecimento(persId),
+      procedural,
+      emocional: meus.filter((e) => e.emo >= 0.75).slice(-10).map((e) => ({ cap: e.cap, oque: e.oque, resultado: e.resultado, emocao: e.emocao })),
+      relacional,
+      prospectiva: nucleo ? nucleo.consultas.objetivosAtivos(id) : [],
+      narrativa: extras.narrativa || null,
+      discursiva: extras.discursiva || null,
+      permanente: { eventos: nucleo ? nucleo.eventos.length : 0 },
+    };
+  }
+
+  return {
+    gravar, recuperar, lembrancaPara, consolidar, buscarResumos, conhecimento, camadas, acessibilidade, arquivado,
+    definirTrabalho(t) { Object.assign(trabalho, t); },
+    get episodios() { return eps; }, get resumos() { return resumos; },
+    exportar() { const cap = trabalho.cap; return { episodios: eps.length, porPersonagem: Object.fromEntries([...porDono.entries()].map(([k, v]) => [k, v.length])), arquivados: eps.filter((e) => arquivado(e, cap)).length, lembrancas: lembrados.size, lembrancasAntigas: [...lembrados].filter((i) => cap - eps[i].cap >= 10).length, resumos: resumos.length, pesos }; },
+  };
+}
+
+// ───────── persistência (18) ─────────
+export const VERSAO_SALVO = 1;
+/** Hash simples e estável (FNV-1a 32 bits) para verificar a integridade dos capítulos. */
+export function hashTexto(t) { let h = 0x811c9dc5; const s = String(t); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, '0'); }
+
+/** Salva uma obra (inteira ou interrompida): configuração, textos, hashes, histórico do núcleo e resumos. */
+export function salvarObra(obra, opcoes, { versaoMotor = '' } = {}) {
+  const caps = obra.capitulos || [];
+  return {
+    tipo: 'motor-narrativo/obra', versaoSalvo: VERSAO_SALVO, versaoMotor, salvoEm: null,
+    opcoes: { ...opcoes }, capitulosPlanejados: opcoes.capitulos, capitulosGerados: caps.length,
+    hashes: caps.map((c) => hashTexto(c.texto)), capitulos: caps.map((c) => ({ titulo: c.titulo, texto: c.texto, palavras: c.palavras })),
+    nucleo: obra.nucleoAPI ? { eventos: obra.nucleoAPI.eventos.map((e) => ({ ...e })), resumo: obra.nucleo } : obra.nucleo || null,
+    memoria: obra.memoria || null,
+  };
+}
+/** Confere a integridade de um salvo (estrutura e hashes dos textos). */
+export function validarSalvo(s) {
+  const erros = [];
+  if (!s || s.tipo !== 'motor-narrativo/obra') erros.push('não é uma obra salva do motor');
+  else {
+    if (s.versaoSalvo > VERSAO_SALVO) erros.push(`versão do salvo (${s.versaoSalvo}) mais nova que a do motor (${VERSAO_SALVO})`);
+    (s.capitulos || []).forEach((c, i) => { if (hashTexto(c.texto) !== s.hashes[i]) erros.push(`capítulo ${i + 1} alterado ou corrompido`); });
+  }
+  return { ok: !erros.length, erros };
+}
+/**
+ * Retomada determinística: refaz a obra com a mesma configuração e semente, confere capítulo a capítulo os hashes
+ * do salvo e continua até o total planejado. Se um hash não bate (motor ou dados de outra versão), para com erro claro.
+ * @param gerarObra o gerador da obra (de obra.js)
+ */
+export function* retomarObra(salvo, gerarObra) {
+  const v = validarSalvo(salvo); if (!v.ok) throw new Error('salvo inválido: ' + v.erros.join('; '));
+  const it = gerarObra({ ...salvo.opcoes });
+  let i = 0, r;
+  while (!(r = it.next()).done) {
+    if (i < salvo.capitulosGerados) { if (hashTexto(r.value.texto) !== salvo.hashes[i]) throw new Error(`retomada não reproduz o capítulo ${i + 1}: o motor ou os dados mudaram desde que a obra foi salva`); }
+    else yield r.value;
+    i++;
+  }
+  return r.value;
+}

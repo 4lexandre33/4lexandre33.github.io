@@ -690,6 +690,18 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v3.1 · Memória (Fase 3 da especificação v4)
+
+- **Memória por personagem.** Cada personagem guarda os episódios que viveu, e quem estava junto guarda uma cópia. A memória tem camadas: trabalho, curto prazo, episódica, semântica, procedural, emocional, relacional, prospectiva, narrativa, discursiva e permanente.
+- **Lembrança por relevância.** A lembrança de uma cena é buscada pelo assunto (BM25), pela importância, pela emoção, pelo contexto (lugar e companhia), pela recência e pelo que ficou pendente.
+- **Esquecer não apaga.** Episódios antigos e pouco importantes são arquivados, e o personagem pode esquecê-los. O mundo continua guardando o fato.
+- **Resumo por capítulo.** Cada capítulo ganha um resumo estruturado e pesquisável, ligado aos IDs dos eventos.
+- **O que cada um sabe.** Para cada fato aparecem a fonte, o método, a confiança e se é crença falsa ou já refutada.
+- **Salvar e retomar.** No site, a obra parada ou terminada fica salva no navegador (IndexedDB). Dá para retomar de onde parou, exportar e importar JSON. A retomada é determinística e confere o hash de cada capítulo.
+- **API:**
+  - `obra.memoria` e `obra.memoriaAPI` (`recuperar`, `lembrancaPara`, `buscarResumos`, `conhecimento`, `camadas`);
+  - `salvarObra`, `validarSalvo`, `retomarObra(salvo, gerarObra)`.
+
 ## v3.0 · Núcleo semântico (Fase 2 da especificação v4)
 
 `engine/src/nucleo.js`, ligado ao gerador.

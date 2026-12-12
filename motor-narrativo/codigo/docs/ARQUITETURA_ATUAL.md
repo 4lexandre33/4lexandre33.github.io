@@ -16,6 +16,7 @@ Fluxo principal: `gerarObra(opcoes)` em `engine/src/obra.js`. É um gerador que 
 | `rede.js` | Operações da camada 1 por frase; perguntas, seleções, consequências | Por obra |
 | `metas.js` | Peso do objetivo, aposta, prazo, oposição, POV | Por obra |
 | `nucleo.js` (v3.0) | Entidades com ID, histórico de eventos imutável, projeção reconstruível, regras, grafo de conhecimento, consultas | Por obra (`criarNucleo`) |
+| `memoria.js` (v3.1) | Memória por personagem em camadas, recuperação BM25 + relevância, acessibilidade, consolidação por capítulo, epistemologia, salvar/validar/retomar | Por obra (`criarMemoria`); funções de salvo sem estado |
 | `criticos.js` (novo) | Concordância, diálogo, descrição: ocorrências estruturadas | Sem estado; tabelas imutáveis |
 | `qualidade.js` | Medidas contra a faixa humana + críticos + teto por erro grave | Sem estado |
 | `combinacoes.js` | Léxico combinatório | Cache imutável depois de carregado |

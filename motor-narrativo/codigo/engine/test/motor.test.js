@@ -1237,7 +1237,8 @@ describe('v2.5 · léxico combinatório, objetivos, oposição e POV', async () 
     expect(M.pesoObjetivo({ valor: 6, escala: 'longo' }, 1)).toBeGreaterThan(M.pesoObjetivo({ valor: 6, escala: 'curto' }, 1));
     expect(M.papelDeOposicao({ papel: 'antagonista', metas: ['cumprir o contrato'] })).toBe('mercenário');
     const o = M.escreverObra({ capitulos: 6, semente: 'metas25' });
-    expect(o.metas.nApostas).toBeGreaterThan(0);
+    // a aposta é rara (cerca de 1 a cada 6 capítulos): a soma de duas sementes não depende de um sorteio só
+    expect(o.metas.nApostas + M.escreverObra({ capitulos: 6, semente: 'metas26' }).metas.nApostas).toBeGreaterThan(0);
     expect(o.metas.obstaculos.passivo + o.metas.obstaculos.ativo).toBeGreaterThan(0);
     expect(Object.values(o.metas.papeisDeOposicao)).toContain('vilão');
     expect(o.capitulos[0].frases.filter((f) => f.tipo !== 'quebra').every((f) => f.pov)).toBe(true);
@@ -1327,4 +1328,51 @@ describe('v3.0 · núcleo semântico (Fase 2)', async () => {
     expect(M.consultarNucleo(o.nucleoAPI, 'por que treino').length).toBeGreaterThan(0);
     expect(JSON.stringify(o.nucleoAPI.reconstruir())).toBe(JSON.stringify(o.nucleoAPI.estado));
   }, 180000);
+});
+
+describe('v3.1 · memória (Fase 3)', async () => {
+  const M = await import('../src/index.js');
+  it('recuperação: BM25 + relevância acha o episódio antigo do assunto, arquiva o irrelevante sem apagar', () => {
+    const MEM = M.criarMemoria();
+    MEM.gravar('G', { cap: 1, oque: 'aprender a segurar o Infinito com Yaga', resultado: 'nao', lugar: 'campo de treino', com: ['M'], importancia: 0.8 });
+    for (let c = 2; c <= 40; c++) MEM.gravar('G', { cap: c, oque: 'comprar doces na cidade', resultado: 'sim', lugar: 'cidade baixa', importancia: 0.2, emo: 0.1 });
+    MEM.gravar('B', { cap: 5, oque: 'segurar o Infinito', resultado: 'sim' }); // memória de outro personagem não vaza
+    const r = MEM.recuperar('G', { texto: 'treino do Infinito', cap: 41 }, { limite: 3 });
+    expect(r[0].ep.cap).toBe(1); expect(r[0].ep.dono).toBe('G');
+    expect(MEM.arquivado(MEM.episodios[1], 41)).toBe(true); expect(MEM.episodios).toHaveLength(41); // nada é removido
+    expect(MEM.acessibilidade(MEM.episodios[0], 41)).toBeLessThan(MEM.acessibilidade(MEM.episodios[0], 2));
+    const l = MEM.lembrancaPara('G', { texto: 'Infinito', cap: 41 }); expect(l.cap).toBe(1);
+    expect(MEM.lembrancaPara('G', { texto: 'Infinito', cap: 41 })).toBeNull(); // cada episódio é lembrado uma vez
+  });
+  it('epistemologia: fonte, método, confiança; mentira vira crença falsa e depois refutada', () => {
+    const N = M.criarNucleo({ personagens: { G: { nome: 'Gojo' }, B: { nome: 'Shoko' } } });
+    const MEM = M.criarMemoria({ nucleo: N });
+    N.definirInstante({ cap: 2 }); N.emitir('mentir', { agente: 'B', paciente: 'G', fato: 'o clã sabia', falso: 'ninguém sabia' });
+    let k = MEM.conhecimento('G').find((x) => x.fato === 'ninguém sabia');
+    expect(k).toMatchObject({ estado: 'crê (falso)', fonte: 'Shoko', desde: 2 }); expect(k.confianca).toBeLessThan(1);
+    N.definirInstante({ cap: 4 }); N.emitir('desmentir', { paciente: 'G', fato: 'o clã sabia', falso: 'ninguém sabia' });
+    k = MEM.conhecimento('G').find((x) => x.fato === 'ninguém sabia');
+    expect(k).toMatchObject({ estado: 'refutado', refutadoEm: 4, confianca: 0 });
+  });
+  it('obra: consolidação por capítulo, camadas, sem truncar episódios', () => {
+    const o = M.escreverObra({ capitulos: 4, semente: 'f3t' });
+    expect(o.memoria.resumos).toHaveLength(4); expect(o.memoria.resumos[0].desfechos.length).toBeGreaterThan(0);
+    expect(o.memoriaAPI.buscarResumos('Infinito').length).toBeGreaterThan(0);
+    const k = o.memoria.camadasDoProtagonista;
+    for (const c of ['trabalho', 'episodica', 'semantica', 'procedural', 'emocional', 'relacional', 'prospectiva', 'narrativa', 'discursiva', 'permanente']) expect(k).toHaveProperty(c);
+    expect(o.memoria.episodios).toBe(o.memoriaAPI.episodios.length);
+    expect(Object.keys(o)).not.toContain('memoriaAPI');
+  }, 180000);
+  it('persistência: salvar no meio + retomar == geração contínua; salvo adulterado é recusado', () => {
+    const op = { capitulos: 5, semente: 'ret' };
+    const cheia = M.escreverObra(op);
+    const it0 = M.gerarObra(op); const caps = [it0.next().value, it0.next().value]; it0.return();
+    const s = JSON.parse(JSON.stringify(M.salvarObra({ capitulos: caps }, op, { versaoMotor: M.VERSAO })));
+    expect(M.validarSalvo(s)).toEqual({ ok: true, erros: [] });
+    const g = M.retomarObra(s, M.gerarObra); const novos = []; let x; while (!(x = g.next()).done) novos.push(x.value);
+    expect(novos.map((c) => c.texto)).toEqual(cheia.capitulos.slice(2).map((c) => c.texto));
+    expect(x.value.capitulos.map((c) => M.hashTexto(c.texto))).toEqual(cheia.capitulos.map((c) => M.hashTexto(c.texto)));
+    const t = JSON.parse(JSON.stringify(s)); t.capitulos[0].texto += '!';
+    expect(M.validarSalvo(t).ok).toBe(false); expect(() => M.retomarObra(t, M.gerarObra).next()).toThrow(/inválido/);
+  }, 300000);
 });

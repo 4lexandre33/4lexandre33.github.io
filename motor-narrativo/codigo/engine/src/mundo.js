@@ -404,7 +404,7 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
   function relogio(cap) { const r = RELOGIOS.find((x) => cap > 1 && cap % x.cada === 0); if (!r) return null; linha.push({ cap, lugar: sit.lugar, evento: r.id, tipo: 'relógio' }); return r.textos[Math.floor(rnd() * r.textos.length)]; }
 
   // ── MN · memória episódica e ficha mental
-  function lembrar(id, ep) { (memorias[id] ||= []).push({ ...ep, lugar: ep.lugar ?? sit.lugar, cap: ep.cap ?? sit.cap }); if (memorias[id].length > 400) memorias[id].sort((a, b) => b.importancia - a.importancia).splice(300); }
+  function lembrar(id, ep) { (memorias[id] ||= []).push({ ...ep, lugar: ep.lugar ?? sit.lugar, cap: ep.cap ?? sit.cap }); } // v3.1: nada é cortado (antes: acima de 400 ficavam só os 300 mais importantes); a memória hierárquica arquiva em vez de apagar
   /** Lembrança disparada pelo lugar ou por quem está presente (F4). Só episódios importantes e antigos, cada um uma vez. */
   function lembrancaPara(id, cap) {
     const m = memorias[id]; if (!m) return null;
@@ -429,7 +429,8 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
       situacao: { lugar: sit.lugar, hora: sit.hora, clima: sit.clima, pistasAbertas: sit.pistas.map((p) => p.p) },
       lugares: [...lugares.values()].map((x) => ({ nome: x.nome, visitas: x.visitas, aberto: x.aberto, inventario: [...x.inv.values()].map((i) => ({ nome: i.pl ? i.n.p : i.s, singular: i.s, tipos: i.tipos, atributo: i.adjs?.join(', ') || null, zona: i.zona, dono: i.dono ? P[i.dono]?.nome || i.dono : null, estado: Object.fromEntries(Object.entries(i.estado).filter(([, v]) => v !== undefined)), classe: i.classe, linhagem: i.R?.linhagem, atributos: i.attr ? Object.fromEntries(Object.entries(i.attr).map(([k, v]) => [k, Math.round(v)])) : null, historico: i.historico?.slice(-6), comportamentos: i.R ? Object.keys(i.R.comportamentos) : [], citado: i.vezes, proporciona: Object.keys(affordancesDe(i.n)).slice(0, 8) })) })),
       linhaDoTempo: linha,
-      memorias: Object.fromEntries(Object.entries(memorias).map(([id, m]) => [P[id]?.nome || id, m.slice(-60)])),
+      memorias: Object.fromEntries(Object.entries(memorias).map(([id, m]) => [P[id]?.nome || id, m.slice(-60)])), // exportação mostra os 60 últimos; o total fica em memoriasTotal
+      memoriasTotal: Object.fromEntries(Object.entries(memorias).map(([id, m]) => [P[id]?.nome || id, m.length])),
       leitorSabe: [...leitorSabe],
       contagem,
       eventosLiberados: [...liberados],

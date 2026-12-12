@@ -21,6 +21,7 @@ import { criarRede, operacaoDe } from './rede.js';
 import { criarMetas, pesoObjetivo, papelDeOposicao } from './metas.js';
 import { rejeitarCandidato, criticoDialogo } from './criticos.js';
 import { criarNucleo } from './nucleo.js';
+import { criarMemoria } from './memoria.js';
 import { resolver as resolverClasse } from './seres.js';
 import { criarRelogio, distancia, MOMENTOS } from './tempo.js';
 import { sorteAlvo, arcoEmocional, arcoDosDesfechos, FORMAS } from './arcos.js';
@@ -305,6 +306,7 @@ export function* gerarObra(opcoes = {}) {
   for (const p of U.elenco) P[p.id] = { ...p, energia: 100, ferido: false, vivo: true, saber: new Set(), rel: {} };
   // Fase 2: núcleo semântico — IDs, histórico de eventos imutável, projeção, grafo, regras (não usa o gerador aleatório)
   const NUC = criarNucleo({ universo: U.nome, personagens: P });
+  const MEM = criarMemoria({ nucleo: NUC }); // Fase 3: memória hierárquica sobre o histórico do núcleo
   const emitir = (...a) => (EXP.semNucleo ? null : NUC.emitir(...a));
   let objLidos = 0; // objetivos: toda transição do registro de objetivos vira evento (promessas, metas, ameaças)
   const sincObjetivos = (O) => { if (!O?.log) return; for (; objLidos < O.log.length; objLidos++) { const x = O.log[objLidos]; emitir('objetivo', { agente: x.dono, objetivo: { id: x.id, descricao: x.descricao, tipo: x.tipo, dono: x.dono }, estado: x.para }, { intencao: x.causa || null }); } };
@@ -405,13 +407,21 @@ export function* gerarObra(opcoes = {}) {
   const generoLugar = (L) => { const a = (L.curto || '').split(' ')[0].toLowerCase(); return { f: ['a', 'as', 'uma', 'umas'].includes(a), pl: ['os', 'as', 'uns', 'umas'].includes(a) }; };
   const exposicaoLugar = (L) => `${L.curto.replace(/^./, (x) => x.toUpperCase())} ${(L.tracos || []).map((t) => TRACO_LUGAR[t]?.(generoLugar(L).f, generoLugar(L).pl)).filter(Boolean).join(' e ') || (generoLugar(L).pl ? 'tinham' : 'tinha') + ' uma história própria'}${(L.tracos || []).includes('desaba') ? '; ninguém entrava ali sem motivo' : ''}.`;
   /** F4: lembrança de um episódio vivido (memória episódica), disparada pelo lugar ou por alguém. */
-  const textoLembranca = (ep, cap) => {
+  const textoLembranca = (ep, cap, atual = '') => {
     const d = cap - ep.cap; const tempo = d <= 6 ? 'poucos dias antes' : d <= 20 ? 'algumas semanas antes' : d <= 60 ? 'meses antes' : 'muito tempo antes';
     const res = { sim: 'tinha dado certo', simMas: 'tinha dado certo, mas custou caro', nao: 'não tinha dado certo', naoEPior: 'tinha dado tudo errado' }[ep.resultado] || 'ninguém sabia dizer como tinha terminado';
     const oque = String(ep.oque).replace(/\s*\([^)]*\)/g, '').trim();
     const comQuem = (ep.com || []).find((x) => MW.sit.presentes.includes(x) && P[x]);
+    // Fase 3: a busca por assunto costuma trazer a tentativa anterior do mesmo objetivo; repetir a descrição inteira
+    // logo depois de a cena tê-la dito vira eco (trigramas repetidos), então a lembrança aponta para ela sem repeti-la
+    if (atual && oque === String(atual).replace(/\s*\([^)]*\)/g, '').trim()) {
+      const quem = comQuem ? ` com ${P[comQuem].nome}` : ep.lugar === MW.sit.lugar ? ', ali mesmo' : '';
+      return escolher([`Não era a primeira vez: ${tempo}, ele já tinha tentado o mesmo${quem}, e ${res}.`, `Ele já tinha passado por isso ${tempo}${quem}; ${res}.`, `A última vez que tentou aquilo${quem} tinha sido ${tempo}, e ${res}.`], 'lembI');
+    }
     if (ep.lugar === MW.sit.lugar) return escolher([`Foi ali mesmo, ${tempo}, que ele tentou ${oque} — e ${res}.`, `Aquele lugar trazia de volta a tentativa de ${oque}, ${tempo} — e ${res}.`, `Ele reconheceu o lugar; ${tempo}, ali, tinha tentado ${oque}, e ${res}.`], 'lembL');
-    return escolher([`Ver ${P[comQuem].nome} trouxe de volta ${tempo}, quando tentaram ${oque}: ${res}.`, `Com ${P[comQuem].nome} ali, foi impossível não lembrar de ${tempo}, da vez em que tentaram ${oque} — ${res}.`], 'lembP');
+    if (comQuem) return escolher([`Ver ${P[comQuem].nome} trouxe de volta ${tempo}, quando tentaram ${oque}: ${res}.`, `Com ${P[comQuem].nome} ali, foi impossível não lembrar de ${tempo}, da vez em que tentaram ${oque} — ${res}.`], 'lembP');
+    // Fase 3: lembrança puxada pelo assunto (recuperação por relevância), não só pelo lugar ou pela companhia
+    return escolher([`Não era a primeira vez: ${tempo}, ele já tinha tentado ${oque}, e ${res}.`, `Aquilo lembrava outra tentativa, ${tempo}: ${oque} — e ${res}.`, `Ele pensou na vez, ${tempo}, em que quis ${oque}; ${res}.`], 'lembT');
   };
   /** EV: realiza o texto de um evento com a instância do inventário (número e atributo fixos). */
   const realizarEvento = (t, o, quem) => { const sn = () => (o ? G.sn(o.n, { i: o, adj: 0.3 }) : 'algo'); return t.replace('{a:O}', 'a ' + sn()).replace('{de:O}', 'de ' + sn()).replace('{em:O}', 'em ' + sn()).replace('{O}', sn()).replace('{P}', quem || 'alguém'); };
@@ -685,7 +695,7 @@ export function* gerarObra(opcoes = {}) {
       const anterior = local;
       local = lugar;
       MW.entrar(lugar, { tipoCena: tipo, presentes: ['G'], cap: c + 1 });
-      NUC.definirInstante({ cap: c + 1, cena: k, dia: REL.dia, m: REL.m }); sincObjetivos(E.O); ctx.evMover = emitir('mover', { agente: 'G', local: lugar.nome }, { intencao: 'cena de ' + tipo });
+      NUC.definirInstante({ cap: c + 1, cena: k, dia: REL.dia, m: REL.m }); sincObjetivos(E.O); MEM.definirTrabalho({ cap: c + 1, cena: k, lugar: lugar.nome, presentes: ['G'], tema: tipo }); ctx.evMover = emitir('mover', { agente: 'G', local: lugar.nome }, { intencao: 'cena de ' + tipo });
       // objetos da cena: 3 a 4 coisas do inventário do lugar que vão voltar ao longo dela
       const cands = G.nomesDe(lugar.amb, ['peq', 'fixo', 'nat']).filter((n) => EXP.propsLivres || MW.lugares.get(lugar.nome)?.inv.has(n.s));
       ctx.fatoAtual = null; ctx.donos ||= {}; ctx.props = []; for (let i = 0; i < 4 && cands.length; i++) { const n = escolher(cands, 'props' + lugar.nome); if (!ctx.props.includes(n.s)) ctx.props.push(n.s); }
@@ -844,7 +854,7 @@ export function* gerarObra(opcoes = {}) {
       if (ctx.outro && P[ctx.outro] && MW.expor('pessoa:' + ctx.outro)) frase(exposicaoDe(ctx.outro), { tipo: 'exposicao', quem: ctx.outro, funcao: 'expor', fonte: 'ficha de ' + P[ctx.outro].nome }, true);
       if (MW.expor('lugar:' + lugar.nome) && rnd() < 0.8) frase(exposicaoLugar(lugar), { tipo: 'exposicao', funcao: 'expor', fonte: 'lugar ' + lugar.nome }, true);
       // F4: lembrança disparada pelo lugar ou por quem está ali (memória episódica)
-      if (tipo !== 'luta' && (ctx.lembrancas || 0) < 2 && rnd() < 0.4) { const ep = MW.lembrancaPara('G', c + 1); if (ep && ++ctx.lembrancas) frase(textoLembranca(ep, c + 1), { tipo: 'memoria', quem: 'G', funcao: 'interiorizar', fonte: 'memória do cap. ' + ep.cap }, true); }
+      if (tipo !== 'luta' && (ctx.lembrancas || 0) < 2 && rnd() < 0.4) { const gAtual = E.O.abertos((g) => g.dono === 'G').sort((a, b) => pesoObjetivo(b, c + 1) - pesoObjetivo(a, c + 1))[0]; const ep = EXP.memoriaAntiga ? MW.lembrancaPara('G', c + 1) : MEM.lembrancaPara('G', { texto: [tipo, ctx.tema, gAtual?.descricao].filter(Boolean).join(' '), lugar: local.nome, presentes: MW.sit.presentes, cap: c + 1 }); if (ep && ++ctx.lembrancas) frase(textoLembranca(ep, c + 1, EXP.memoriaAntiga ? '' : gAtual?.descricao), { tipo: 'memoria', quem: 'G', funcao: 'interiorizar', fonte: 'memória do cap. ' + ep.cap }, true); }
       if (gTipo) { const gt = OB.gatilho(gTipo, c + 1, tipo, { O: ctx.outro ? P[ctx.outro].nome : 'alguém' }); if (gt && rnd() < 0.3) frase(gt, { tipo: 'orientacao', quem: 'G', gatilho: gTipo }, 'medio'); }
       if (contra && adaptacoes[contra]) { frase(adaptacoes[contra], { tipo: 'orientacao', quem: contra, oposicao: true }, 'medio'); adaptacoes[contra] = null; }
       if (gTipo === 'ameaca' && contra && contra !== 'inimigo') AF.sentir({ quem: 'G', desej: -0.6, importancia: 0.7, prospectivo: true, controle: 0.4, cap: c + 1, causa: P[contra]?.nome });
@@ -907,6 +917,7 @@ export function* gerarObra(opcoes = {}) {
         // MN2: o episódio fica na memória de quem viveu (com lugar, companhia, emoção e importância)
         const epi = { oque: ini.g.descricao, resultado: r.resultado, com: ctx.outro ? [ctx.outro] : [], emocao: AF.dominante('G', 0)?.e || null, importancia: Math.min(1, Math.abs(DES) * 0.6 + (MOT.pesoDe(ini.g) || 0.3) * 0.6) };
         MW.lembrar('G', epi); if (ctx.outro && P[ctx.outro]) MW.lembrar(ctx.outro, { ...epi, com: ['G'] });
+        { const epM = { ...epi, cap: c + 1, lugar: local.nome, tema: tipo, evento: evNucleo, pendente: DES < 0 }; MEM.gravar('G', epM); if (ctx.outro && P[ctx.outro]) MEM.gravar(ctx.outro, { ...epM, com: ['G'] }); }
         if (dG && rnd() < 0.6) pensarComCausa(dG, r.resultado, ini.g);
         if (ctx.outro && P[ctx.outro] && rnd() < 0.5) reagir(ctx.outro, { sobre: 'G', desej: DES, importancia: 0.6, origem: 'outro' }, { modo: 'mostrada', chance: 0.6 });
         if (contra && P[contra] && DES > 0) { AF.sentir({ quem: contra, desej: -DES, importancia: 0.8, causador: 'G', controle: 0.6, cap: c + 1, causa: 'a derrota' }); const ad = OB.adaptar(contra); adaptacoes[contra] = ad.frase; if (rnd() < 0.5) reagir(contra, { desej: -0.3, importancia: 0.4, causador: 'G', controle: 0.6, origem: 'oponente' }, { modo: 'mostrada', chance: 0.7 }); }
@@ -963,6 +974,7 @@ export function* gerarObra(opcoes = {}) {
     if (c % 10 === 9) for (const [t, cc] of usadas) if (c - cc >= JANELA) usadas.delete(t);
     const necessidade = +(['B2', 'B', 'M'].reduce((a0, x) => a0 + (P.G.rel[x]?.confianca || 0), 0) / 3).toFixed(2);
     capitulos.push({ necessidade, arco: pc.arco || null, numero: c + 1, titulo, plano: pc.cenas, central: pc.central, propp: [...new Set(pc.cenas.map((t) => PROPP[t]).filter(Boolean))], frases, palavras, texto });
+    sincObjetivos(E.O); MEM.consolidar(c + 1); // Fase 3: consolidação estruturada do capítulo (índice para os eventos)
     yield capitulos[capitulos.length - 1];
     // Z2: modo leve (obras muito longas): depois de entregue, o capítulo guarda só o texto e as frases de núcleo
     // v2.6 · 4.7: as estatísticas guardam um resumo mínimo de cada frase ANTES do modo leve descartar os metadados
@@ -1025,8 +1037,10 @@ export function* gerarObra(opcoes = {}) {
     return x;
   })();
   const metas = { ...MT.exportar(P), maisPesados: E.O.lista.filter((g) => g.dono === 'G').map((g) => ({ descricao: g.descricao, escala: g.escala, estado: g.estado, prazo: g.prazo ?? null, aposta: g.aposta || null, peso: pesoObjetivo(g, nCap) })).sort((a, b) => b.peso - a.peso).slice(0, 12) };
-  const saida = { universo: U.nome, nucleo, rede, metas, capitulos, registro, estado, objetivos, afeto, mundo, narrador, arco, continuidade, personagens: aliases, palavras: capitulos.reduce((s, c) => s + c.palavras, 0) };
-  Object.defineProperty(saida, 'nucleoAPI', { value: NUC, enumerable: false }); // consultas e reconstrução em memória (não vai para JSON)
+  const memoria = { ...MEM.exportar(), camadasDoProtagonista: MEM.camadas('G', { narrativa: { perguntasAbertas: rede.questoes.emAberto.length, pendencias: rede.questoes.emAberto.slice(0, 8) }, discursiva: { leitorJaSabe: (mundo.leitorSabe || []).length ?? null } }), resumos: MEM.resumos.slice(-12) };
+  const saida = { universo: U.nome, nucleo, memoria, rede, metas, capitulos, registro, estado, objetivos, afeto, mundo, narrador, arco, continuidade, personagens: aliases, palavras: capitulos.reduce((s, c) => s + c.palavras, 0) };
+  Object.defineProperty(saida, 'nucleoAPI', { value: NUC, enumerable: false });
+  Object.defineProperty(saida, 'memoriaAPI', { value: MEM, enumerable: false }); // consultas e reconstrução em memória (não vai para JSON)
   return saida;
 }
 
