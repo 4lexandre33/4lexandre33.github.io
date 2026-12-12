@@ -3,7 +3,7 @@
 | Fase | Versão de referência | Estado |
 |---|---|---|
 | 1 · Estabilização do núcleo | 2.6 | **Feita em grande parte.** Isolamento, transação do candidato, modo leve, preenchimento, críticos de concordância, diálogo e descrição, nota sem inflação, testes de determinismo. Pendentes: separar Jujutsu do núcleo (só inventariado) e dividir `obra.js` |
-| 2 · Núcleo semântico | 3.0 | Não iniciada. Já existem peças: ontologia e classes (`seres.js`), requisitos e eventos (`mundo.js`), relógio (`tempo.js`), operação por frase (`rede.js`) |
+| 2 · Núcleo semântico | 3.0 | **Feita em grande parte.** IDs, eventos declarativos, histórico imutável com reconstrução, regras com pré-condições, inferência básica, grafo e consultas. Pendentes: hierarquia espacial e distâncias, ordem narrada × cronológica, regras de física, economia e magia, e o texto ainda não é gerado a partir do evento (o evento registra o que a frase narra) |
 | 3 · Memória avançada | 3.1 | Não iniciada. Existem memória episódica limitada e "quem soube o quê" (v2.3) |
 | 4 · Agentes | 3.2 | Não iniciada. Existem metas por personagem e papéis de oposição (v2.5) |
 | 5 · Inteligência narrativa | 3.3 | Parcial de versões anteriores: perguntas, seleções, consequências, pendências (v2.4); plantar e colher, prenúncio (v2.3) |

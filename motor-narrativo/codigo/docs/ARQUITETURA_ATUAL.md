@@ -15,6 +15,7 @@ Fluxo principal: `gerarObra(opcoes)` em `engine/src/obra.js`. É um gerador que 
 | `tempo.js` | Relógio da história | Por obra |
 | `rede.js` | Operações da camada 1 por frase; perguntas, seleções, consequências | Por obra |
 | `metas.js` | Peso do objetivo, aposta, prazo, oposição, POV | Por obra |
+| `nucleo.js` (v3.0) | Entidades com ID, histórico de eventos imutável, projeção reconstruível, regras, grafo de conhecimento, consultas | Por obra (`criarNucleo`) |
 | `criticos.js` (novo) | Concordância, diálogo, descrição: ocorrências estruturadas | Sem estado; tabelas imutáveis |
 | `qualidade.js` | Medidas contra a faixa humana + críticos + teto por erro grave | Sem estado |
 | `combinacoes.js` | Léxico combinatório | Cache imutável depois de carregado |
@@ -26,7 +27,7 @@ Fluxo principal: `gerarObra(opcoes)` em `engine/src/obra.js`. É um gerador que 
 Candidato gerado pela prosa (pode mexer no mundo pelo diário) → `frase()`:
 1. críticos rejeitam (ou corrigem, se for núcleo);
 2. checagem de repetição, requisitos do mundo, presença, exceções;
-3. aceita → `confirmarCandidato`; rejeita → `desfazerCandidato`.
+3. aceita → `confirmarCandidato` + `NUC.confirmar`; rejeita → `desfazerCandidato` + `NUC.descartar`. Evento pendente que viola restrição obrigatória (morto age, cura sem ferida) também rejeita a frase.
 
 ## Estado compartilhado permitido
 

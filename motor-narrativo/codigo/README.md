@@ -690,6 +690,40 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v3.0 · Núcleo semântico (Fase 2 da especificação v4)
+
+`engine/src/nucleo.js`, ligado ao gerador.
+
+**Entidades e eventos**
+- Personagens, lugares, objetos (cada um no seu lugar) e objetivos têm **ID estável**, separado do nome.
+- Cada acontecimento vira um **evento declarativo**: tipo, agente, papéis, lugar, instante, pré-condições, efeitos, causas, testemunhas e intenção.
+- O **histórico só cresce** e é imutável. O estado (quem tem o quê, onde cada um está, quem sabe ou acredita no quê, relações, objetivos) é **reconstruído** a partir dele até qualquer ponto, com snapshots periódicos.
+- Os eventos de uma frase candidata só valem se a frase for aceita.
+
+**Regras**
+- Cada ação tem pré-condições e efeitos declarados. Morto não age; cura sem ferida não acontece. Nesses casos a frase é rejeitada.
+- Pegar um objeto que está com outro vira aviso registrado.
+
+**Inferência**
+- Testemunhas passam a saber do que viram.
+- Refutar uma mentira derruba a crença que dependia dela.
+- Quem morre deixa de possuir.
+- Quem sai de um lugar deixa ali o que tinha pegado.
+
+**Grafo e consultas**
+- O grafo de conhecimento guarda relações com origem, início, fim, confiança e quem conhece.
+- Consultas aceitas: "quem tem a xícara?", "quem sabe do Infinito?", "onde estava Gojo no capítulo 2?", "objetivos de Gojo", "histórico de Shoko", "por que …" (a cadeia de causas).
+- Estão no painel **Núcleo semântico** do site e em `consultarNucleo(obra.nucleoAPI, pergunta)`.
+
+**Medidas**
+- O texto gerado é idêntico com e sem núcleo, e a nota não muda.
+- Custo de tempo: cerca de +3%.
+
+**Limites**
+- O texto ainda não nasce do evento. O evento registra o que a frase narra; inverter isso é a Fase 6.
+- Faltam a hierarquia espacial com distâncias e a separação entre a ordem narrada e a ordem cronológica.
+- Cerca de 2,5 avisos de posse por capítulo continuam sem prevenção.
+
 ## v2.6 · Estabilização do núcleo (Fase 1 da especificação v4)
 
 Especificação em `docs/ESPECIFICACAO_MOTOR_NARRATIVO_V4.md`. Auditoria, arquitetura, roadmap e limites ficam em `docs/`.

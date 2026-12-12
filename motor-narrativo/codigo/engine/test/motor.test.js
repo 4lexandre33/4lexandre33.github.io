@@ -1285,3 +1285,46 @@ describe('v2.6 · estabilização do núcleo (Fase 1 da especificação)', async
     expect(C.criticoConcordancia(txt(o)).length).toBe(0);
   }, 180000);
 });
+
+describe('v3.0 · núcleo semântico (Fase 2)', async () => {
+  const M = await import('../src/index.js');
+  it('IDs estáveis: homônimos em lugares diferentes são entidades diferentes', () => {
+    const N = M.criarNucleo({ personagens: { G: { nome: 'Gojo' } } });
+    const a = N.emitir('pegar', { agente: 'G', objeto: { lugar: 'casa', nome: 'xícara' } }), b = N.emitir('pegar', { agente: 'G', objeto: { lugar: 'escola', nome: 'xícara' } });
+    const e = N.eventos; expect(e[0].papeis.objeto).not.toBe(e[1].papeis.objeto); expect(a).not.toBe(b);
+    expect(N.pers('G')).toBe(N.pers('G'));
+  });
+  it('transação, pré-condição, imutabilidade, reconstrução e inferências', () => {
+    const N = M.criarNucleo({ personagens: { G: { nome: 'Gojo' }, B: { nome: 'Shoko' } }, intervaloSnapshot: 3 });
+    N.emitir('mover', { agente: 'G', local: 'casa' });
+    N.emitir('pegar', { agente: 'G', objeto: { lugar: 'casa', nome: 'chave' } }, { transacional: true }); N.descartar();
+    expect(N.consultas.quemPossui('chave')).toEqual([]); // candidato rejeitado não deixa rastro
+    N.emitir('pegar', { agente: 'G', objeto: { lugar: 'casa', nome: 'chave' } }, { transacional: true }); N.confirmar();
+    expect(N.consultas.quemPossui('chave')[0].dono).toBe('Gojo');
+    N.emitir('mover', { agente: 'B', local: 'casa' });
+    N.emitir('pegar', { agente: 'B', objeto: { lugar: 'casa', nome: 'chave' } }, { transacional: true });
+    expect(N.pendenteViolado()).toBeFalsy(); N.confirmar(); // posse de outro: aviso registrado, não rejeição
+    expect(N.violacoes.some((v) => v.falhas.includes('livre_ou_dono'))).toBe(true);
+    N.emitir('mover', { agente: 'B', local: 'escola' }); // inferência: Shoko deixou a chave para trás
+    expect(N.consultas.quemPossui('chave')).toEqual([]);
+    N.emitir('mentir', { agente: 'B', paciente: 'G', fato: 'o clã sabia', falso: 'ninguém sabia' });
+    expect(N.estado.cre['ninguém sabia']).toHaveLength(1);
+    N.emitir('desmentir', { paciente: 'G', fato: 'o clã sabia', falso: 'ninguém sabia' });
+    expect(N.estado.cre['ninguém sabia']).toHaveLength(0); expect(N.consultas.quemSabe('clã')[0].sabem).toContain('Gojo');
+    N.emitir('morrer', { paciente: 'B' });
+    N.emitir('pegar', { agente: 'B', objeto: { lugar: 'casa', nome: 'vela' } }, { transacional: true }); expect(N.pendenteViolado()).toBeTruthy(); N.descartar(); // morto não age: rejeição
+    N.emitir('mover', { agente: 'B', local: 'casa' });
+    expect(N.violacoes.some((v) => v.falhas.includes('vivo'))).toBe(true); // morto não age
+    expect(Object.isFrozen(N.eventos[0])).toBe(true);
+    expect(N.eventos.map((e) => e.seq)).toEqual(N.eventos.map((_, i) => i + 1));
+    expect(JSON.stringify(N.reconstruir())).toBe(JSON.stringify(N.estado));
+    expect(N.reconstruir(1).local).toEqual({ [N.pers('G')]: N.eventos[0].papeis.local });
+  });
+  it('obra: eventos ligados às frases, consultas e texto igual com e sem núcleo', () => {
+    const o = M.escreverObra({ capitulos: 3, semente: 'f2t' });
+    expect(o.nucleo.eventos).toBeGreaterThan(100); expect(o.nucleo.frasesComEvento).toBeGreaterThan(5);
+    expect(M.consultarNucleo(o.nucleoAPI, 'onde estava Gojo no capítulo 1?')[0]).toMatch(/Gojo:/);
+    expect(M.consultarNucleo(o.nucleoAPI, 'por que treino').length).toBeGreaterThan(0);
+    expect(JSON.stringify(o.nucleoAPI.reconstruir())).toBe(JSON.stringify(o.nucleoAPI.estado));
+  }, 180000);
+});

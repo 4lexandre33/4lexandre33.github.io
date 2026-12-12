@@ -738,3 +738,4 @@ export { gerarObra } from './obra.js';
 export { criarRede, operacaoDe } from './rede.js';
 export { carregarCombinacoes, combinacoesCarregadas, estatisticasCombinacoes, descarregarCombinacoes, combinacoesDe, explicarCombinacao, sugerir as sugerirCombinacao, plausibilidade, papelTematico, nomeRelacao } from './combinacoes.js';
 export { criarMetas, pesoObjetivo, papelDeOposicao, PAPEIS_OPOSICAO, DURABILIDADE } from './metas.js';
+export { criarNucleo, aplicarEvento, ACOES, consultarNucleo } from './nucleo.js';

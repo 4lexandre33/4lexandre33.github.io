@@ -1316,6 +1316,7 @@ function montarObra(o, ms) {
       ${o.afeto?.saga?.livros?.length ? `<details open><summary><b>Saga</b> — livros, dilemas, oponentes e tramas paralelas</summary>${painelSaga(o)}</details>` : ''}
       ${o.arco?.desfechos ? `<details${o.arco.alvo ? ' open' : ''}><summary><b>Arco emocional</b> — ${o.arco.alvo ? 'pedido: ' + esc(M.FORMAS[o.arco.alvo].nome) + ' · ' : ''}lido no texto: ${esc(o.arco.texto.nome || '—')}</summary>${painelArco(o)}</details>` : ''}
       ${o.narrador ? `<details><summary><b>Funções do narrador</b> — representar, interiorizar, expor e as demais</summary>${painelFuncoes(o)}</details>` : ''}
+      ${o.nucleo ? `<details><summary><b>Núcleo semântico</b> — entidades com ID, histórico de eventos, grafo de conhecimento e perguntas</summary>${painelNucleo(o)}</details>` : ''}
       ${o.metas ? `<details><summary><b>Objetivos, oposição e ponto de vista</b> — peso de cada objetivo, apostas, prazos, obstáculos passivos e oposição ativa, papéis e interferências</summary>${painelMetas(o)}</details>` : ''}
       ${o.rede ? `<details><summary><b>Rede narrativa</b> — operações da camada 1 em cada frase, perguntas abertas e fechadas, seleções e consequências</summary>${painelRede(o)}</details>` : ''}
       ${o.continuidade ? `<details><summary><b>Continuidade</b> — relógio, presença, exceções, preparação e pagamento, consequências, mentiras e pendências</summary>${painelContinuidade(o)}</details>` : ''}
@@ -1531,6 +1532,19 @@ function painelRede(o) {
     <details><summary>Perguntas por capítulo</summary><ul style="font-size:12px;padding-left:18px">${cap}</ul></details>
     <details><summary>Pendências ainda abertas</summary><ul style="font-size:12px;padding-left:18px">${Q.emAberto.map((x) => `<li>cap. ${x.cap}: ${esc(x.pergunta)}</li>`).join('') || '<li>—</li>'}</ul></details>`;
 }
+/** Fase 2: o núcleo semântico — o que aconteceu, com IDs, causas e consultas. */
+function painelNucleo(o) {
+  const n = o.nucleo; window.__obraNucleo = o.nucleoAPI || null;
+  const tipos = Object.entries(n.porTipo).sort((a, b) => b[1] - a[1]).map(([t, k]) => `${esc(t)} ${k}`).join(' · ');
+  const ult = n.ultimosEventos.slice(-12).map((e) => `<li><b>${esc(e.id)}</b> cap. ${e.cap} · ${esc(e.tipo)}${e.agente ? ' · ' + esc(e.agente) : ''}${e.intencao ? ' — ' + esc(e.intencao) : ''}${e.causas.length ? ' <span class="mut">(causas: ' + e.causas.map(esc).join(', ') + ')</span>' : ''}</li>`).join('');
+  return `<p class="mut" style="font-size:13px">Cada acontecimento relevante vira um evento com ID, agente, papéis, lugar, instante, pré-condições, efeitos e causas. O histórico só cresce e não muda; o estado (quem tem o quê, onde cada um está, quem sabe o quê, objetivos) é reconstruído a partir dele. Uma frase cujo acontecimento viola uma pré-condição é rejeitada.</p>
+    <p style="font-size:13px"><b>${n.entidades}</b> entidades (${Object.entries(n.porClasse).map(([c, k]) => `${esc(c)} ${k}`).join(', ')}) · <b>${n.eventos}</b> eventos · <b>${n.relacoes}</b> relações no grafo (${n.relacoesAbertas} valendo) · ${n.snapshots} snapshots · violações de pré-condição no histórico: ${n.violacoes} · frases ligadas a evento: ${n.frasesComEvento}</p>
+    <p class="mut" style="font-size:12px">${tipos}</p>
+    <details><summary>Últimos eventos</summary><ul style="font-size:12px;padding-left:18px">${ult}</ul></details>
+    <form id="nucForm" style="margin-top:6px;display:flex;gap:6px"><input id="nucQ" placeholder="quem tem a xícara? · quem sabe do Infinito? · onde estava Gojo no capítulo 2? · objetivos de Gojo · histórico de Shoko · por que …" style="flex:1"><button>Perguntar</button></form>
+    <div id="nucR" class="mut" style="font-size:12px;margin-top:4px"></div>`;
+}
+document.addEventListener('submit', (ev) => { if (ev.target?.id !== 'nucForm') return; ev.preventDefault(); const r = M.consultarNucleo(window.__obraNucleo, $('nucQ').value); $('nucR').innerHTML = '<ul style="padding-left:18px">' + r.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul>'; });
 /** Painel da Parte 29: objetivos com peso, aposta e urgência; oposição com papéis e objetivos próprios; POV. */
 function painelMetas(o) {
   const m = o.metas;
