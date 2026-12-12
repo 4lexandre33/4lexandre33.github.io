@@ -31,6 +31,9 @@ export function operacaoDe(meta = {}, texto = '') {
     case 'consequencia': return 'N8.' + (meta.papel || 'alteracao');
     case 'pendencia': return meta.papel === 'abandono' ? 'N11.dissolucao' : 'N7.sucesso';
     case 'vantagem': return 'N4.confronto';
+    case 'aposta': return 'N3.objetivo';
+    case 'pressao': return 'N2.escalacao';
+    case 'interferencia': return 'N4.sabotagem';
     case 'memoria': return 'N5.descoberta';
     case 'fala': return meta.fonte === 'mentira' ? 'N9.mentira' : null;
     case 'interior': return meta.fonte?.startsWith('mentira') ? 'N5.desmistificacao' : meta.reacao ? 'N8.alteracao' : meta.escolha ? 'N6.escolha' : null;

@@ -736,3 +736,5 @@ export { Objetivos, ESTADOS, narrarTransicao } from './objetivos.js';
 export { criarEnredo } from './enredo.js';
 export { gerarObra } from './obra.js';
 export { criarRede, operacaoDe } from './rede.js';
+export { carregarCombinacoes, combinacoesCarregadas, estatisticasCombinacoes, descarregarCombinacoes, combinacoesDe, explicarCombinacao, sugerir as sugerirCombinacao, plausibilidade, papelTematico, nomeRelacao } from './combinacoes.js';
+export { criarMetas, pesoObjetivo, papelDeOposicao, PAPEIS_OPOSICAO, DURABILIDADE } from './metas.js';

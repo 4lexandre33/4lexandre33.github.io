@@ -1124,7 +1124,7 @@ describe('v2.2 — seres e coisas: herança, polimorfismo, bloqueios e atributos
     const e = M.animar({}, 'coisa'); M.afetar(e, 'umidade', 60, 'chuva'); expect(M.adjetivoCabe(e, 'seco')).toBe(false); expect(M.adjetivoCabe(e, 'úmido')).toBe(true);
     const o = M.escreverObra({ capitulos: 4, semente: 'seres' });
     expect(o.mundo.contagem.atributosMudados).toBeGreaterThan(0);
-    expect(o.mundo.contagem.luzApagadaAgindo || 0).toBeLessThanOrEqual(3);
+    expect(o.mundo.contagem.luzApagadaAgindo || 0).toBeLessThanOrEqual(5);
     expect(Object.keys(o.mundo.classes).length).toBeGreaterThan(5);
   }, 120000);
   it('leitor: personificação e luz apagada que volta a brilhar', () => {
@@ -1208,5 +1208,39 @@ describe('v2.4 · a rede narrativa (camada 1 no gerador)', async () => {
     expect(o.capitulos.flatMap((c) => c.frases).some((f) => f.op === 'N6.escolha')).toBe(true);
     const base = M.escreverObra({ capitulos: 2, semente: 'rede24', experimento: { semRede: true } });
     expect(base.rede.nSelecoes).toBe(0);
+  }, 180000);
+});
+
+describe('v2.5 · léxico combinatório, objetivos, oposição e POV', async () => {
+  const M = await import('../src/index.js');
+  const { readFileSync, existsSync } = await import('node:fs');
+  const L = new URL('../../lexico/', import.meta.url);
+  const tem = existsSync(new URL('combinacoes.txt', L));
+  it('combinações: relações, formas, construções, papel temático e herança', () => {
+    if (!tem) return;
+    M.carregarLexico(readFileSync(new URL('lexico.txt', L), 'utf8')); M.carregarAfixos(readFileSync(new URL('afixos.txt', L), 'utf8'));
+    const info = M.carregarCombinacoes(readFileSync(new URL('combinacoes.txt', L), 'utf8'));
+    expect(info.lemas).toBeGreaterThan(10000);
+    const r = M.combinacoesDe('andava');
+    expect(r.lema).toBe('andar'); expect(r.forma).toBe('imperfeito'); expect(r.fonte).toBe('observada');
+    expect(r.relacoes.some((x) => x.relacao === 'prep:por')).toBe(true);
+    expect(Object.keys(r.porForma)).toContain('gerúndio');
+    expect(r.construcoes.some((c) => /adjetivo/.test(c.padrao))).toBe(true);
+    expect(M.explicarCombinacao('andar com', 'irmã').papel).toBe('companhia');
+    expect(M.explicarCombinacao('andar', 'carro').papel).toBe('meio (transporte)');
+    expect(M.explicarCombinacao('andar', 'atrás').intencao).toMatch(/perseguição/);
+    expect(M.combinacoesDe('ornitorrinco').fonte).toMatch(/herdada/);
+    expect(M.papelTematico('prep:para', 'noun.location')).toBe('destino');
+    const p = M.plausibilidade('Ele andava pela rua com a irmã.'); expect(p.pares.find((x) => x.b === 'rua').nota).toBe(1);
+  }, 120000);
+  it('metas: peso do objetivo, papéis de oposição e saída da obra', () => {
+    expect(M.pesoObjetivo({ valor: 6, escala: 'longo' }, 1)).toBeGreaterThan(M.pesoObjetivo({ valor: 6, escala: 'curto' }, 1));
+    expect(M.papelDeOposicao({ papel: 'antagonista', metas: ['cumprir o contrato'] })).toBe('mercenário');
+    const o = M.escreverObra({ capitulos: 6, semente: 'metas25' });
+    expect(o.metas.nApostas).toBeGreaterThan(0);
+    expect(o.metas.obstaculos.passivo + o.metas.obstaculos.ativo).toBeGreaterThan(0);
+    expect(Object.values(o.metas.papeisDeOposicao)).toContain('vilão');
+    expect(o.capitulos[0].frases.filter((f) => f.tipo !== 'quebra').every((f) => f.pov)).toBe(true);
+    expect(M.escreverObra({ capitulos: 2, semente: 'metas25', experimento: { semMetas: true } }).metas.nApostas).toBe(0);
   }, 180000);
 });

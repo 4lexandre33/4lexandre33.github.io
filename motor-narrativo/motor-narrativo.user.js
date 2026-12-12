@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      2.4.0
+// @version      2.5.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -289,7 +289,7 @@
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "2.4.0";
+  var VERSAO = "2.5.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -8763,6 +8763,17 @@ pousar|pardal libélula corvo vespa
   // engine/src/leitorseres.js
   var ADJS = /* @__PURE__ */ new Set();
   for (const a of ADJETIVOS) for (const f of [a.m, a.f, a.m + "s", a.f + "s"]) ADJS.add(f.split(" ")[0]);
+
+  // engine/src/combinacoes.js
+  var FUNC = {};
+  var fx = (c, ws) => {
+    for (const w of ws.split(" ")) FUNC[w] = c;
+  };
+  fx("D", "o a os as um uma uns umas");
+  fx("S", "ante após até com contra de desde em entre para perante por sem sob sobre trás");
+  fx("O", "eu tu ele ela nós eles elas me te se lhe lhes nos mim ti si você vocês isso isto aquilo esse essa este esta aquele aquela meu minha seu sua nosso nossa quem algo alguém ninguém nada tudo");
+  fx("C", "e ou mas porém contudo que porque pois quando enquanto embora nem portanto");
+  fx("U", "dois duas três quatro cinco seis sete oito nove dez cem mil");
 
   // engine/src/index.js
   function registroPadrao() {

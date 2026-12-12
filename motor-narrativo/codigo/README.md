@@ -690,6 +690,56 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v2.5 · Léxico combinatório; objetivos, oposição e ponto de vista
+
+**Com quem cada palavra se combina** (`lexico/combinacoes.txt`, `engine/src/combinacoes.js`)
+
+Para cada palavra, o motor guarda com quais outras ela se combina. As combinações são separadas por:
+- relação: sujeito, objeto, objeto indireto, preposição (por, com, em, de, para…), qualidade (adjetivo), advérbio, verbo de ligação + adjetivo, auxiliar + gerúndio, coordenação;
+- forma, ou seja, a conjugação: infinitivo, gerúndio, particípio, presente, perfeito, imperfeito, subjuntivo…;
+- classe da palavra (andar verbo × o andar substantivo);
+- sentido do parceiro (pessoa, lugar, animal, objeto, tempo…).
+
+Cada combinação traz frequência e peso (logDice, que mede o quanto ela é típica e não só frequente). Traz também:
+- **papel temático**, como agente, paciente, trajeto, destino, origem, lugar, companhia, instrumento, meio, tempo, modo;
+- **intenção implícita**: andar com alguém indica vínculo; andar atrás, busca ou perseguição; andar triste, um estado prolongado;
+- **efeito no mundo**: verbo de movimento + destino muda a posição; dar a alguém muda o dono.
+
+A ramificação por forma mostra o que muda com a conjugação. No gerúndio, por exemplo, "andar" aparece com auxiliar 35% das vezes, contra 6% no geral. Palavras nunca vistas herdam as combinações típicas do seu sentido ou da sua classe.
+
+**Fontes.** Só contagens; nenhum texto é copiado.
+- Treebanks Universal Dependencies do português do Brasil: GSD, Porttinari, PetroGold, PUD, DANTEStocks e Bosque (só as frases da Folha). São 77 mil frases e 1,57 milhão de palavras, com relações anotadas à mão. Licenças CC BY-SA 4.0 e CC BY 4.0.
+- Obra completa de Machado de Assis (domínio público, corpus `machado` do NLTK): 2,34 milhões de palavras, lidas em janela, com classe e tempo vindos do léxico do motor.
+- O CINTIL (licença NC-ND, português de Portugal) ficou de fora.
+
+Resultado: 18.205 palavras com combinações observadas, 269.702 pares e 135 classes de sentido para herança. Para refazer: `node tools/construir-combinacoes.mjs <pasta UD> <pasta machado>`.
+
+**API:**
+- `combinacoesDe(palavra)`;
+- `explicarCombinacao('andar com', 'irmã')`, que responde companhia e vínculo;
+- `sugerirCombinacao(palavra, relação, {sentido})`;
+- `plausibilidade(texto)`;
+- `papelTematico`.
+
+No site, a consulta da Biblioteca de palavras mostra as combinações. O arquivo é baixado na primeira consulta.
+
+**Objetivos, oposição e POV** (`engine/src/metas.js`)
+- **Peso do objetivo:** valor × durabilidade (cena 1, arco 2, livro 3) + urgência do prazo + aposta.
+- **Aposta:** o que se perde se falhar, dita antes da tentativa. Só aparece nas cenas que pesam: a cena central, uma oposição ativa ou um objetivo de peso alto.
+- **Prazo:** quando está perto, vira pressão no texto.
+- **Obstáculos:** são contados como passivos (sem vontade) ou como oposição ativa, com dono.
+- **Papéis de oposição:** vilão, tenente, mercenário, capanga, rival, aliado ambíguo. Cada um tem objetivo próprio e interfere indiretamente: manda gente vigiar, corta apoio no conselho, espalha boato, deixa armadilha. A interferência fica registrada e torna a próxima cena mais difícil.
+- **Ponto de vista:** cada frase tem POV (o protagonista, ou o personagem da cena paralela).
+- **No site:** painel "Objetivos, oposição e ponto de vista".
+- **Para A/B:** o experimento `{ semMetas: true }` desliga essas mudanças.
+
+**Limites honestos**
+- Não dá para registrar "todas as combinações possíveis" de todas as palavras. O banco tem o que os corpora mostram (por volta de 18 mil palavras observadas), e as outras herdam pelo sentido ou pela classe.
+- O sentido do parceiro vem do WordNet e é grosso.
+- A plausibilidade é conservadora: ela quase não acusa combinações estranhas, para não acusar as boas. Na história gerada, aparecem 8 suspeitas em 4.051 pares, e algumas são falsas ("seguia sem pressa").
+- Por isso o gerador não usa o banco como filtro.
+- A janela usada no Machado erra às vezes (sujeito invertido lido como objeto). A ortografia do século XIX aparece em algumas formas ("idéia").
+
 ## v2.4 · A rede narrativa: a camada 1 dentro do gerador
 
 Até a v2.3, o gerador marcava cada frase com a **função do narrador** (representar, interiorizar, expor…), mas as **operações da camada 1** (estabelecimento, perturbação, direcionamento, oposição, revelação, seleção, resolução, consequência…) só eram reconhecidas depois, pelo leitor. As camadas funcionavam, mas não partilhavam uma estrutura comum.

@@ -356,6 +356,7 @@ button.chip[aria-pressed=true]{background:var(--acc);color:var(--bg)}
         <li><b>Saga e catálogos (v2.0)</b>: catálogos por esquema (motivos de Reiss e Maslow, conflitos das 36 situações de Polti, obstáculos, dilemas, planos hierárquicos) calculados pelo número; livros com pergunta dramática, antagonista com plano próprio e dilema que escolhe o arco.</li>
         <li><b>Mundo e funções do narrador (v2.1)</b>: o mundo como banco de dados em camadas (ontologia → tipos por herança → instâncias → situação); cada coisa com número, atributos compatíveis, estado, lugar e dono; affordances (o que cada coisa proporciona); frases com pré-condição (sem chá, não há chá esfriando); eventos disponíveis, liberados e condicionados (como storylets); memória episódica (tem, deve, precisa, quer, lembra); cada frase com função do narrador e fonte. Arco emocional nas seis formas medidas por mineração de texto (Jockers; Reagan e colegas, Vermont): ascensão, declínio, Ícaro, Édipo, Cinderela, homem no buraco — para gerar e para ler.</li>
         <li><b>Seres e coisas (v2.2)</b>: cada coisa é de uma classe numa árvore (entidade → inanimado → coisa → luz → chama; entidade → animado → vivo → animal → ave → corvo); as classes herdam atributos e comportamentos e os sobrescrevem (polimorfismo), condições desabilitam comportamentos (ferido não corre, apagada não ilumina, molhada não acende, morto não fala) e eventos sobem e descem atributos (umidade, cera, integridade, energia), que decidem os adjetivos possíveis. Classes para outros gêneros (fantasma, robô, dragão) entram pelos mesmos dados.</li>
+        <li><b>Léxico combinatório, objetivos e oposição (v2.5)</b>: cada palavra tem um registro de com quem se combina — por relação (sujeito, objeto, preposição, qualidade, advérbio, ligação, auxiliar), por forma (a conjugação muda as combinações), por classe e pelo sentido do parceiro — com frequência, peso (logDice), papel temático (agente, trajeto, destino, companhia, instrumento…), intenção implícita e efeito no mundo; palavras nunca vistas herdam as combinações do seu sentido ou da sua classe. Os dados vêm de treebanks do português do Brasil e da obra de Machado de Assis (só contagens). No gerador: peso de cada objetivo (valor × durabilidade + urgência + aposta), aposta dita antes da tentativa, pressão do prazo, obstáculo passivo × oposição ativa, papéis de oposição (vilão, mercenário, rival…) com objetivo próprio que interfere, e o ponto de vista de cada frase.</li>
         <li><b>A rede narrativa (v2.4)</b>: a camada 1 entra no gerador — cada frase leva a operação (perturbação, direcionamento, oposição, revelação, seleção, resolução, consequência…) além da função do narrador; a pergunta da cena é o fio que liga as operações; toda cena com objetivo pode mostrar uma escolha entre duas vias, e toda resolução deixa recompensa, custo ou pendência; pendências voltam depois (resolvidas ou abandonadas no prazo); na luta, o texto diz quando a vantagem muda de lado; revelações deixam reação. O leitor de camadas confere o texto gerado.</li>
         <li><b>Continuidade e exceções (v2.3)</b>: relógio da história (dia, momento, estação) que escolhe as transições e conta a viagem; presença — quem fala precisa estar na cena, e a chegada é narrada quando falta; testemunhas e "como soube"; consequências que voltam como cobrança; mentiras descobertas depois (e ironia dramática no narrador onisciente); o que é plantado volta para ser usado (Tchekhov) e prepara o desfecho; prenúncio. Toda regra padrão aceita exceção, da mais específica à mais geral (indivíduo › condição › gênero), com justificativa no texto, custo e orçamento; regra estrita só cede a exceção estrita.</li>
         <li><b>Todorov</b> (equilíbrio → perturbação → novo equilíbrio): jogadas de dano a cada três arcos; a tensão sobe e volta.</li>
@@ -1315,6 +1316,7 @@ function montarObra(o, ms) {
       ${o.afeto?.saga?.livros?.length ? `<details open><summary><b>Saga</b> — livros, dilemas, oponentes e tramas paralelas</summary>${painelSaga(o)}</details>` : ''}
       ${o.arco?.desfechos ? `<details${o.arco.alvo ? ' open' : ''}><summary><b>Arco emocional</b> — ${o.arco.alvo ? 'pedido: ' + esc(M.FORMAS[o.arco.alvo].nome) + ' · ' : ''}lido no texto: ${esc(o.arco.texto.nome || '—')}</summary>${painelArco(o)}</details>` : ''}
       ${o.narrador ? `<details><summary><b>Funções do narrador</b> — representar, interiorizar, expor e as demais</summary>${painelFuncoes(o)}</details>` : ''}
+      ${o.metas ? `<details><summary><b>Objetivos, oposição e ponto de vista</b> — peso de cada objetivo, apostas, prazos, obstáculos passivos e oposição ativa, papéis e interferências</summary>${painelMetas(o)}</details>` : ''}
       ${o.rede ? `<details><summary><b>Rede narrativa</b> — operações da camada 1 em cada frase, perguntas abertas e fechadas, seleções e consequências</summary>${painelRede(o)}</details>` : ''}
       ${o.continuidade ? `<details><summary><b>Continuidade</b> — relógio, presença, exceções, preparação e pagamento, consequências, mentiras e pendências</summary>${painelContinuidade(o)}</details>` : ''}
       ${o.mundo?.classes ? `<details><summary><b>Seres e coisas</b> — classes, herança, polimorfismo, atributos e comportamentos bloqueados</summary>${painelSeres(o)}</details>` : ''}
@@ -1528,6 +1530,21 @@ function painelRede(o) {
     <details><summary>Consequências (últimas)</summary><ul style="font-size:12px;padding-left:18px">${con || '<li>—</li>'}</ul></details>
     <details><summary>Perguntas por capítulo</summary><ul style="font-size:12px;padding-left:18px">${cap}</ul></details>
     <details><summary>Pendências ainda abertas</summary><ul style="font-size:12px;padding-left:18px">${Q.emAberto.map((x) => `<li>cap. ${x.cap}: ${esc(x.pergunta)}</li>`).join('') || '<li>—</li>'}</ul></details>`;
+}
+/** Painel da Parte 29: objetivos com peso, aposta e urgência; oposição com papéis e objetivos próprios; POV. */
+function painelMetas(o) {
+  const m = o.metas;
+  const top = m.maisPesados.map((g) => `<li><b>${esc(g.descricao)}</b> <span class="mut">(${esc(g.escala)}, ${esc(g.estado)}${g.prazo ? ', prazo cap. ' + g.prazo : ''}) · peso ${g.peso}${g.aposta ? ' · aposta: ' + esc(g.aposta) : ''}</span></li>`).join('');
+  const pap = Object.entries(m.papeisDeOposicao).map(([n, p]) => `${esc(n)}: <b>${esc(p)}</b>`).join(' · ');
+  const itf = m.interferencias.map((x) => `<li>cap. ${x.cap} · ${esc(x.quem)} (${esc(x.papel)}) — ${esc(x.tipo)}, para ${esc(x.meta)}</li>`).join('');
+  const ap = m.apostas.slice(-10).map((x) => `<li>cap. ${x.cap} · ${esc(x.tipo)}: ${esc(x.aposta)}</li>`).join('');
+  const pov = Object.entries(m.pov).map(([id, n]) => `${esc(o.personagens?.[id]?.nome || (id === 'G' ? 'protagonista' : id))}: ${n} frases`).join(' · ');
+  return `<p class="mut" style="font-size:13px">Peso do objetivo = valor × durabilidade (cena 1, arco 2, livro 3) + urgência do prazo + aposta. A aposta (o que se perde se falhar) é dita antes da tentativa; o prazo perto vira pressão no texto. Obstáculos passivos não têm vontade; a oposição ativa vem de alguém com objetivo próprio, que interfere direta ou indiretamente.</p>
+    <p style="font-size:13px"><b>Apostas ditas:</b> ${m.nApostas} · <b>Pressões de prazo:</b> ${m.nPressoes} · <b>Interferências:</b> ${m.nInterferencias} · <b>Obstáculos:</b> ${m.obstaculos.passivo} passivos, ${m.obstaculos.ativo} ativos (${m.obstaculos.comDono} com dono) · <b>Ponto de vista:</b> ${pov}</p>
+    <p style="font-size:13px"><b>Papéis de oposição:</b> ${pap || '—'}</p>
+    <details><summary>Objetivos que mais pesam</summary><ul style="font-size:12px;padding-left:18px">${top || '<li>—</li>'}</ul></details>
+    <details><summary>Interferências dos opositores</summary><ul style="font-size:12px;padding-left:18px">${itf || '<li>—</li>'}</ul></details>
+    <details><summary>Apostas (últimas)</summary><ul style="font-size:12px;padding-left:18px">${ap || '<li>—</li>'}</ul></details>`;
 }
 function painelContinuidade(o) {
   const k = o.continuidade, r = k.relogio;
@@ -2038,8 +2055,34 @@ $('lexForm').addEventListener('submit', (e) => {
   const grupo = a.narrativa ? M.palavrasDe(a.narrativa, 24).filter((x) => x !== a.lema) : [];
   const grupoHtml = grupo.length ? `<p class="mut" style="margin:6px 0 0"><b>Outras palavras de ${esc(M.nome3(a.narrativa).toLowerCase())}:</b> ${grupo.map((x) => `<a href="#" data-cons="${esc(x)}">${esc(x)}</a>`).join(', ')}</p>` : '';
   $('lexRes').innerHTML = `<div class="ent" style="cursor:default">${linhas.map(([k, v]) => `<span class="mut" style="grid-column:auto">${esc(k)}</span><b style="grid-column:2/4">${esc(v)}</b>`).join('')}</div>${grupoHtml}${relHtml}
-    ${M.afixosCarregados() ? `<details style="margin-top:8px"><summary>${ehVerbo ? 'Conjugação' : 'Formas da palavra'}</summary>${ehVerbo ? tabelaConjugacao(a.lema) : `<p class="mut">${M.gerarFormas(a.lema, 120).map(esc).join(', ')}</p>`}</details>` : ''}`;
+    ${M.afixosCarregados() ? `<details style="margin-top:8px"><summary>${ehVerbo ? 'Conjugação' : 'Formas da palavra'}</summary>${ehVerbo ? tabelaConjugacao(a.lema) : `<p class="mut">${M.gerarFormas(a.lema, 120).map(esc).join(', ')}</p>`}</details>` : ''}<div id="lexComb" class="mut" style="margin-top:8px">Carregando as combinações…</div>`;
+  mostrarCombinacoes(w);
 });
+/* ---------- Parte 29 · léxico combinatório (carregado na primeira consulta) ---------- */
+let combPromessa = null;
+function carregarCombinacoesSite() { return (combPromessa ||= baixar('combinacoes.txt', '#combinacoes-motor-narrativo').then((t) => (t ? M.carregarCombinacoes(t) : null))); }
+async function mostrarCombinacoes(w) {
+  const info = await carregarCombinacoesSite();
+  const alvo = $('lexComb'); if (!alvo) return;
+  if (!info) { alvo.textContent = 'As combinações não carregaram aqui.'; return; }
+  alvo.innerHTML = htmlCombinacoes(M.combinacoesDe(w, { limite: 10 }));
+}
+function htmlCombinacoes(r) {
+  if (!r || !r.relacoes.length) return '<p class="mut">Sem combinações registradas para esta palavra.</p>';
+  const pct = (x) => Math.round(x * 100) + '%';
+  const rels = r.relacoes.slice(0, 14).map((x) => `<details><summary><b>${esc(x.nome)}</b> <span class="mut">(${x.total}${x.papel ? ' · papel típico: ' + esc(x.papel) : ''})</span></summary>
+    <p style="font-size:12px;margin:4px 0">${x.parceiros.map((p) => `<a href="#" data-cons="${esc(p.palavra)}" title="${esc(p.classe)} · ${p.freq}× · peso ${p.peso} · ${esc(p.fonte)}${p.papel ? ' · ' + esc(p.papel) : ''}">${esc(p.palavra)}</a>`).join(', ') || '—'}</p>
+    <p class="mut" style="font-size:12px;margin:0">Parceiros por sentido: ${x.sentidos.slice(0, 6).map((s) => `${esc(s.nome)} ${pct(s.parte)}`).join(' · ')}${x.intencao ? '<br>Intenção implícita: ' + esc(x.intencao) : ''}${x.comportamento ? '<br>No mundo: ' + esc(x.comportamento) : ''}</p></details>`).join('');
+  const formas = Object.entries(r.porForma).map(([f, l]) => `<li><b>${esc(f)}</b>: ${l.slice(0, 4).map((x) => `${esc(x.nome)} (${x.total}: ${x.parceiros.slice(0, 4).map(esc).join(', ')})`).join(' · ')}</li>`).join('');
+  const dif = r.diferencas.map((d) => `<li>no <b>${esc(d.forma)}</b>, "${esc(d.nome)}" é ${d.naForma}% das combinações (no geral, ${d.noGeral}%)</li>`).join('');
+  return `<p style="font-size:13px;margin:0"><b>Combinações de "${esc(r.lema)}"</b> (${esc(r.classe || '')}${r.nomeSentido ? ', ' + esc(r.nomeSentido) : ''}) — ${esc(r.fonte)}, ${r.total} ocorrências nos corpora${r.forma ? ' · forma consultada: ' + esc(r.forma) : ''}</p>
+    ${r.construcoes.length ? `<p style="font-size:12px;margin:4px 0">Construções: ${r.construcoes.map((c) => `<b>${esc(c.padrao)}</b> (ex.: ${esc(c.exemplo)}) = ${esc(c.significado)}`).join(' · ')}</p>` : ''}
+    ${r.restricoes.length ? `<p class="mut" style="font-size:12px;margin:2px 0">Restrição: ${r.restricoes.map(esc).join('; ')}</p>` : ''}
+    ${rels}
+    ${formas ? `<details><summary>Ramos por forma (conjugação)</summary><ul style="font-size:12px;padding-left:18px">${formas}</ul>${dif ? `<p style="font-size:12px;margin:4px 0"><b>O que muda com a forma:</b></p><ul style="font-size:12px;padding-left:18px">${dif}</ul>` : ''}</details>` : ''}
+    ${r.outrasClasses.length ? `<p class="mut" style="font-size:12px">Também aparece como ${r.outrasClasses.map((c) => `${esc(c.classe)} (${c.total}: ${c.relacoes.map(esc).join(', ')})`).join('; ')}.</p>` : ''}
+    <p class="mut" style="font-size:11px">Fontes: treebanks Universal Dependencies do português do Brasil e obra de Machado de Assis (só contagens).</p>`;
+}
 function tabelaConjugacao(lema) {
   const tempos = ['presente', 'perfeito', 'imperfeito', 'mais-que-perfeito', 'futuro', 'futuro do pretérito', 'subjuntivo presente', 'subjuntivo imperfeito'];
   const ps = ['eu', 'tu', 'ele/ela', 'nós', 'vós', 'eles/elas'];
