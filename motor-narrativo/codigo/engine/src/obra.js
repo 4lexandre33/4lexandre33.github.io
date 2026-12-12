@@ -22,6 +22,7 @@ import { criarMetas, pesoObjetivo, papelDeOposicao } from './metas.js';
 import { rejeitarCandidato, criticoDialogo } from './criticos.js';
 import { criarNucleo } from './nucleo.js';
 import { criarMemoria } from './memoria.js';
+import { criarAgentes } from './agentes.js';
 import { resolver as resolverClasse } from './seres.js';
 import { criarRelogio, distancia, MOMENTOS } from './tempo.js';
 import { sorteAlvo, arcoEmocional, arcoDosDesfechos, FORMAS } from './arcos.js';
@@ -307,11 +308,13 @@ export function* gerarObra(opcoes = {}) {
   // Fase 2: núcleo semântico — IDs, histórico de eventos imutável, projeção, grafo, regras (não usa o gerador aleatório)
   const NUC = criarNucleo({ universo: U.nome, personagens: P });
   const MEM = criarMemoria({ nucleo: NUC }); // Fase 3: memória hierárquica sobre o histórico do núcleo
+  // Fase 4: agentes BDI (necessidades, personalidade, GOAP, teoria da mente, relações em 18 dimensões, simulação fora de cena)
+  const AG = criarAgentes({ P, nucleo: NUC, semente: `${opcoes.semente ?? ''}|${U.nome}` });
   const emitir = (...a) => (EXP.semNucleo ? null : NUC.emitir(...a));
   let objLidos = 0; // objetivos: toda transição do registro de objetivos vira evento (promessas, metas, ameaças)
   const sincObjetivos = (O) => { if (!O?.log) return; for (; objLidos < O.log.length; objLidos++) { const x = O.log[objLidos]; emitir('objetivo', { agente: x.dono, objetivo: { id: x.id, descricao: x.descricao, tipo: x.tipo, dono: x.dono }, estado: x.para }, { intencao: x.causa || null }); } };
   const rel = (a, b) => (P[a].rel[b] ||= { afeto: 0, confianca: 0, medo: 0, respeito: 0, rivalidade: 0 });
-  const mudarRel = (a, b, campo, d, cap0, causa) => { emitir('mudar_relacao', { agente: a, paciente: b, delta: d }, { campo, intencao: causa }); const r = rel(a, b); const antes = r[campo]; r[campo] = Math.max(-10, Math.min(10, r[campo] + d)); registro.push({ capitulo: cap0, entidade: P[a].nome, componente: `relação com ${P[b].nome} · ${campo}`, antes, depois: r[campo], causa });
+  const mudarRel = (a, b, campo, d, cap0, causa) => { emitir('mudar_relacao', { agente: a, paciente: b, delta: d }, { campo, intencao: causa }); AG.deEnredo(a, b, campo, d, causa, cap0); const r = rel(a, b); const antes = r[campo]; r[campo] = Math.max(-10, Math.min(10, r[campo] + d)); registro.push({ capitulo: cap0, entidade: P[a].nome, componente: `relação com ${P[b].nome} · ${campo}`, antes, depois: r[campo], causa });
     // K2: mágoa grande não some — volta dias depois como cobrança
     if ((d <= -2 || (antes > -2 && r[campo] <= -2)) && ['afeto', 'confianca', 'respeito'].includes(campo) && (a === 'G' || b === 'G') && agenda.length < 40) agenda.push({ dia: REL.dia + 3 + Math.floor(rnd() * 6), quem: a === 'G' ? b : a, motivo: causa, desde: cap0 }); };
   const registro = [];
@@ -430,6 +433,9 @@ export function* gerarObra(opcoes = {}) {
   let local = U.lugares[0];
   for (let c = 0; c < nCap; c++) {
     const pc = planejar(c);
+    // Fase 4: o mundo anda antes do capítulo; quem o plano do capítulo traz é simulado em detalhe
+    { const js = JSON.stringify(pc); AG.simular(c + 1, { relevantes: Object.keys(P).filter((id) => id !== 'G' && js.includes(`"${id}"`)) }); }
+    const noticiasCap = new Set();
     capAtual = c + 1;
     if (c === 0) E.inicializar(); else E.inicioCapitulo(c + 1);
     if (c > 0) REL.novoCapitulo(rnd); sincronizarHora(); MW.sit.cap = c + 1;
@@ -658,7 +664,9 @@ export function* gerarObra(opcoes = {}) {
     const responderPergunta = (de, para) => {
       cont.perguntas = (cont.perguntas || 0) + 1;
       if (EXP.semParesAdjacentes || !para || !P[para] || para === de || para === 'inimigo' || P[para].vivo === false) { cont.perguntasSemDestino = (cont.perguntasSemDestino || 0) + 1; return; }
-      if (falar0(para, 'responder', de) || falar0(para, 'recusar', de)) { cont.paresAdjacentes = (cont.paresAdjacentes || 0) + 1; return; }
+      // Fase 4: a personalidade decide o primeiro movimento (quem é fechado recusa, quem é pouco honesto desvia)
+      const tend = EXP.semAgentes ? 'responder' : AG.tendenciaResposta(para, de); cont.tendencias = cont.tendencias || {}; cont.tendencias[tend] = (cont.tendencias[tend] || 0) + 1;
+      if (tend !== 'desviar' && (tend === 'recusar' ? falar0(para, 'recusar', de) || falar0(para, 'responder', de) : falar0(para, 'responder', de) || falar0(para, 'recusar', de))) { cont.paresAdjacentes = (cont.paresAdjacentes || 0) + 1; return; }
       if (frase(`${P[para].nome} ${escolher(['não respondeu de imediato e desviou os olhos', 'deixou a pergunta no ar por um instante', 'fingiu não ter ouvido a pergunta', 'respondeu só com um gesto vago'], 'desvio')}.`, { tipo: 'acao', quem: para, funcao: 'representar', fonte: 'desvio de pergunta' }, true)) cont.paresAdjacentes = (cont.paresAdjacentes || 0) + 1;
     };
     const falar = (id, ato0, com) => { const ok = falar0(id, ato0, com); if (ok && (ato0 === 'perguntar' || /\?\s*(—|$)/.test(ultimaFala || ''))) responderPergunta(id, com); if (ok && ato0 === 'revelar' && com === 'G' && !EXP.semRede && rnd() < 0.5) frase(RD.reacao(ref('G'), c + 1, 'o que ' + P[id].nome + ' revelou'), { tipo: 'interior', quem: 'G', reacao: true, funcao: 'interiorizar' }, 'medio'); return ok; };
@@ -799,7 +807,16 @@ export function* gerarObra(opcoes = {}) {
     // T5 · K2 · C2/C4: o que o relógio e a memória do mundo trazem no começo do capítulo
     const continuidadeDoDia = () => {
       // PA3: um opositor avança o próprio objetivo e atrapalha o do protagonista (interferência indireta)
-      if (!EXP.semMetas && c >= 1 && rnd() < 0.35) { const ops = Object.entries(P).filter(([id, p]) => id !== 'G' && p.vivo !== false && papelDeOposicao(p)); if (ops.length) { const [, p] = ops[Math.floor(rnd() * ops.length)]; const it = MT.interferencia(null, p, c + 1); if (it && frase(it.texto, { tipo: 'interferencia', quem: 'G', funcao: 'expor', fonte: 'objetivo de ' + p.nome }, 'medio')) { it.registrar(); emitir('interferir', { agente: Object.keys(P).find((k) => P[k] === p), tipo: it.tipo }, { intencao: (p.metas || [])[0] || null }); MW.sit.bonusDesfecho = (MW.sit.bonusDesfecho || 0) - 0.06; registro.push({ capitulo: c + 1, entidade: p.nome, componente: 'interferência', antes: null, depois: it.tipo, causa: 'objetivo próprio: ' + ((p.metas || [])[0] || '—') }); } } }
+      // Fase 4: só vira texto a interferência que um opositor de fato executou na simulação (tipo e objetivo dele);
+      // os sorteios do caminho antigo continuam sendo feitos, para não deslocar o resto da obra
+      if (!EXP.semMetas && c >= 1) {
+        const sorte = rnd() < 0.35; const real = EXP.semAgentes ? null : AG.interferenciaPara(c + 1);
+        let p = null, it = null;
+        if (sorte) { const ops = Object.entries(P).filter(([id, q]) => id !== 'G' && q.vivo !== false && papelDeOposicao(q)); if (ops.length) { p = ops[Math.floor(rnd() * ops.length)][1]; it = MT.interferencia(null, p, c + 1); } }
+        if (!EXP.semAgentes) { it = null; p = null; if (real && (sorte || real.chega <= c - 1)) { p = P[real.agente]; it = MT.interferenciaDe(p, real.tipo, real.objetivo); } else if (real) AG.devolver(real); }
+        if (p && it && frase(it.texto, { tipo: 'interferencia', quem: 'G', funcao: 'expor', fonte: real && it.tipo === real.tipo ? `agente ${p.nome}: ${real.acao.replace(/_/g, ' ')} (cap. ${real.cap})` : 'objetivo de ' + p.nome }, 'medio')) { it.registrar(); real?.confirmar?.(); emitir('interferir', { agente: Object.keys(P).find((k) => P[k] === p), tipo: it.tipo }, { intencao: real?.objetivo || (p.metas || [])[0] || null }); MW.sit.bonusDesfecho = (MW.sit.bonusDesfecho || 0) - 0.06; registro.push({ capitulo: c + 1, entidade: p.nome, componente: 'interferência', antes: null, depois: it.tipo, causa: 'objetivo próprio: ' + (real?.objetivo || (p.metas || [])[0] || '—') }); }
+        else if (real && p) AG.devolver(real);
+      }
       for (const q of RD.vencidas(c + 1).slice(0, 1)) if (frase(RD.textoAbandono(ref('G'), q), { tipo: 'pendencia', quem: 'G', papel: 'abandono', funcao: 'expor' }, 'medio')) RD.fechar(q, 'abandonada', c + 1); else RD.fechar(q, 'abandonada', c + 1);
       if (P.G.ferido) { P.G.feridoDesde ??= REL.dia; if (REL.dia - P.G.feridoDesde >= 5 && !EXP.semRelogio) { P.G.ferido = false; P.G.feridoDesde = null; cont.curasPeloTempo++; emitir('curar', { paciente: 'G' }, { intencao: 'cinco dias de descanso' }); frase(escolher(['O ombro já não doía como antes; os dias tinham feito o que a teimosia não fazia.', 'A ferida tinha fechado sozinha, devagar, sem pedir licença.'], 'curaT'), { tipo: 'interior', quem: 'G', funcao: 'interiorizar', fonte: 'relógio: cicatrização' }, true); registro.push({ capitulo: c + 1, entidade: P.G.nome, componente: 'vida', antes: 'ferido', depois: 'curado', causa: 'cinco dias de descanso' }); } } else P.G.feridoDesde = null;
       const vence = agenda.filter((a) => a.dia <= REL.dia && P[a.quem] && P[a.quem].vivo !== false);
@@ -851,7 +868,10 @@ export function* gerarObra(opcoes = {}) {
       MW.sit.presentes = ['G', ...(ctx.outro ? [ctx.outro] : []), ...INTR.filter((x) => x && P[x])];
       if (k === 0) continuidadeDoDia();
       // F3: expor quem entra pela primeira vez (uma vez na obra, só quando a cena pede)
-      if (ctx.outro && P[ctx.outro] && MW.expor('pessoa:' + ctx.outro)) frase(exposicaoDe(ctx.outro), { tipo: 'exposicao', quem: ctx.outro, funcao: 'expor', fonte: 'ficha de ' + P[ctx.outro].nome }, true);
+      const expos = !!(ctx.outro && P[ctx.outro] && MW.expor('pessoa:' + ctx.outro)); if (expos) frase(exposicaoDe(ctx.outro), { tipo: 'exposicao', quem: ctx.outro, funcao: 'expor', fonte: 'ficha de ' + P[ctx.outro].nome }, true);
+      // Fase 4: o aliado chega trazendo o que fez fora de cena, ou o dilema que a simulação criou para ele
+      if (!EXP.semAgentes && !expos && ctx.outro && P[ctx.outro] && !noticiasCap.size) { // uma por capítulo, e não logo depois da apresentação (nome em cima de nome)
+        const nt = AG.noticiaDe(ctx.outro, c + 1); if (nt && frase(nt.texto, { tipo: 'acao', quem: ctx.outro, funcao: 'representar', fonte: 'agente: ' + nt.tipo }, 'medio')) { nt.confirmar(); noticiasCap.add(ctx.outro); } }
       if (MW.expor('lugar:' + lugar.nome) && rnd() < 0.8) frase(exposicaoLugar(lugar), { tipo: 'exposicao', funcao: 'expor', fonte: 'lugar ' + lugar.nome }, true);
       // F4: lembrança disparada pelo lugar ou por quem está ali (memória episódica)
       if (tipo !== 'luta' && (ctx.lembrancas || 0) < 2 && rnd() < 0.4) { const gAtual = E.O.abertos((g) => g.dono === 'G').sort((a, b) => pesoObjetivo(b, c + 1) - pesoObjetivo(a, c + 1))[0]; const ep = EXP.memoriaAntiga ? MW.lembrancaPara('G', c + 1) : MEM.lembrancaPara('G', { texto: [tipo, ctx.tema, gAtual?.descricao].filter(Boolean).join(' '), lugar: local.nome, presentes: MW.sit.presentes, cap: c + 1 }); if (ep && ++ctx.lembrancas) frase(textoLembranca(ep, c + 1, EXP.memoriaAntiga ? '' : gAtual?.descricao), { tipo: 'memoria', quem: 'G', funcao: 'interiorizar', fonte: 'memória do cap. ' + ep.cap }, true); }
@@ -1038,9 +1058,11 @@ export function* gerarObra(opcoes = {}) {
   })();
   const metas = { ...MT.exportar(P), maisPesados: E.O.lista.filter((g) => g.dono === 'G').map((g) => ({ descricao: g.descricao, escala: g.escala, estado: g.estado, prazo: g.prazo ?? null, aposta: g.aposta || null, peso: pesoObjetivo(g, nCap) })).sort((a, b) => b.peso - a.peso).slice(0, 12) };
   const memoria = { ...MEM.exportar(), camadasDoProtagonista: MEM.camadas('G', { narrativa: { perguntasAbertas: rede.questoes.emAberto.length, pendencias: rede.questoes.emAberto.slice(0, 8) }, discursiva: { leitorJaSabe: (mundo.leitorSabe || []).length ?? null } }), resumos: MEM.resumos.slice(-12) };
-  const saida = { universo: U.nome, nucleo, memoria, rede, metas, capitulos, registro, estado, objetivos, afeto, mundo, narrador, arco, continuidade, personagens: aliases, palavras: capitulos.reduce((s, c) => s + c.palavras, 0) };
+  const agentes = AG.exportar();
+  const saida = { universo: U.nome, nucleo, memoria, agentes, rede, metas, capitulos, registro, estado, objetivos, afeto, mundo, narrador, arco, continuidade, personagens: aliases, palavras: capitulos.reduce((s, c) => s + c.palavras, 0) };
   Object.defineProperty(saida, 'nucleoAPI', { value: NUC, enumerable: false });
-  Object.defineProperty(saida, 'memoriaAPI', { value: MEM, enumerable: false }); // consultas e reconstrução em memória (não vai para JSON)
+  Object.defineProperty(saida, 'memoriaAPI', { value: MEM, enumerable: false });
+  Object.defineProperty(saida, 'agentesAPI', { value: AG, enumerable: false }); // consultas e reconstrução em memória (não vai para JSON)
   return saida;
 }
 

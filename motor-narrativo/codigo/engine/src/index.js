@@ -740,3 +740,4 @@ export { carregarCombinacoes, combinacoesCarregadas, estatisticasCombinacoes, de
 export { criarMetas, pesoObjetivo, papelDeOposicao, PAPEIS_OPOSICAO, DURABILIDADE } from './metas.js';
 export { criarNucleo, aplicarEvento, ACOES, consultarNucleo } from './nucleo.js';
 export { criarMemoria, PESOS_RELEVANCIA, PESOS_LEMBRANCA, salvarObra, validarSalvo, retomarObra, hashTexto, VERSAO_SALVO } from './memoria.js';
+export { criarAgentes, planejarGOAP, personalidadeDe, ACOES_AGENTE, TRACOS, NECESSIDADES, DIMENSOES } from './agentes.js';

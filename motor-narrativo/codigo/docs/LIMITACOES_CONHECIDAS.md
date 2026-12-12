@@ -1,4 +1,4 @@
-# Limitações conhecidas (v3.1.0)
+# Limitações conhecidas (v3.2.0)
 
 - **O avaliador ainda é automático.** A nota nova pune os erros que os críticos sabem achar (concordância predicativa, diálogo sem resposta ou em eco, elemento repetido, acúmulo de orações). Não mede relevância de cena, coerência psicológica nem qualidade literária. Não houve avaliação humana cega.
 - **Crítico de concordância:** cobre sujeito com artigo + nome (+ locução com preposição) + verbo de ligação + adjetivo biforme conhecido. Concordância em outras posições não é verificada.
@@ -13,4 +13,13 @@
   - A memória discursiva (o que o leitor já sabe) é registrada, mas ainda não decide o que narrar.
   - A retomada refaz a obra desde o capítulo 1, conferindo os hashes, em vez de restaurar um estado salvo. É exata, mas custa o tempo dos capítulos já feitos. Um salvo feito com outra versão do motor é recusado se o texto mudou.
   - A melhora de qualidade medida é nula: empate dentro do ruído.
-- As fases 4 a 8 da especificação não foram feitas (ver `ROADMAP.md`).
+- **Agentes (v3.2):**
+  - O protagonista não planeja com GOAP: as escolhas dele seguem o enredo. Ele aprende, sente necessidades e tem relações e crenças.
+  - Os estados do GOAP são abstratos (informação sobre o protagonista, aliados, armadilha…), não o mundo físico do núcleo.
+  - A teoria da mente muda custos de ação, mas ainda não escolhe o que um personagem diz.
+  - Não há facções nem organizações como agentes coletivos.
+  - Dilemas são raros (2 em 30 capítulos) e quase nunca chegam ao texto.
+  - Os modelos de frase de fora de cena são poucos (8) e fixos.
+  - Salvos da v3.1 não se retomam na v3.2, porque o texto mudou e a conferência dos hashes recusa.
+  - A melhora de qualidade medida é nula: empate dentro do ruído.
+- As fases 5 a 8 da especificação não foram feitas (ver `ROADMAP.md`).

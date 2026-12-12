@@ -1,5 +1,69 @@
 # Progresso
 
+## 2026-12-12 · v3.2.0 · Fase 4 (agentes)
+
+**Arquivos**
+- Novo: `engine/src/agentes.js`.
+- Modificados:
+  - `obra.js`: simulação antes de cada capítulo; interferência, notícia de fora de cena e dilema vindos dos agentes; resposta a perguntas pela personalidade.
+  - `metas.js`: interferência a partir de uma ação simulada, mais o tipo "recado".
+  - `index.js`, site (painel "Agentes"), testes e `tools/testar-site.mjs`.
+
+**Implementado e ligado ao gerador**
+- **Agentes BDI.**
+  - Crenças: vêm do núcleo (o que soube, mentira, refutação).
+  - Desejos: vêm das necessidades e das metas do elenco.
+  - Intenção: um objetivo com plano.
+  - Ciclo por capítulo: perceber, atualizar crenças, necessidades, escolher objetivo, planejar, agir, observar, aprender.
+  - Os objetivos que o enredo encerra, o agente também encerra: o enredo é a autoridade.
+  - Os aliados também têm vida própria (aulas, plantão, a irmã), não só os opositores.
+- **Personalidade em 18 traços.**
+  - Derivada dos adjetivos do elenco, dos 16 desejos e dos valores do perfil.
+  - Entra no custo das ações: honestidade encarece o engano, prudência encarece o risco, agressividade barateia a violência, paciência aceita ações longas.
+  - Entra também na escolha do objetivo, no compromisso com a intenção, no limite de falhas antes de desistir, na profundidade do planejamento (impulsivo planeja menos), na primeira resposta a uma pergunta (recusar, responder ou desviar) e no peso das mudanças de relação.
+  - Os traços mudam por experiência, sempre com causa registrada (trauma, desistência, engano racionalizado).
+- **Necessidades em 8 tipos** (física, psicológica, emocional, social, material, intelectual, existencial, estratégica). O déficit cresce conforme a personalidade e é satisfeito por ações. Necessidade forte vira objetivo e concorre com as metas.
+- **Conflito interno.** Dois objetivos de categorias opostas com utilidade próxima viram dilema na simulação. Pode haver:
+  - hesitação (o agente perde o capítulo);
+  - sacrifício;
+  - arrependimento (se o escolhido falha);
+  - dissonância entre valor e ação;
+  - abandono depois de muitas falhas.
+- **Teoria da mente, 2 níveis.** "A crê que B sabe X" (vale para quem estava na mesma cena), "quem mente crê que o outro não sabe" e "quem viu suspeita do engano". Crenças de segunda ordem falsas são detectadas contra o núcleo. Uso concreto: o opositor que crê ter sido descoberto troca o engano pela ação aberta.
+- **Relações em 18 dimensões**, direcionais e com histórico de causa.
+  - As 5 dimensões do enredo alimentam as derivadas (intimidade, admiração, ressentimento, hostilidade, inveja), moduladas pela personalidade de quem sente.
+  - Ações fora de cena criam dívida e obrigação.
+- **GOAP com A\*.**
+  - 20 ações com pré-condição, efeito, custo, duração, risco e chance de sucesso.
+  - Encadeamento para trás para podar o que não ajuda, heurística admissível, limite de expansões e cache por agente e por custos atuais.
+  - Exemplo achado sem roteiro: vigiar → vigiar → preparar armadilha → atacar.
+- **Aprendizado.**
+  - Habilidade por prática; chance de sucesso aprendida por ação.
+  - Hábito por repetição; erros; trauma por falha arriscada e superação depois.
+  - Especialização; transmissão (Gojo aprende treino com Yaga quando treinam juntos).
+  - Mudança de crença e abandono de objetivo.
+- **Fora de cena.**
+  - Níveis de detalhe: detalhado para quem o capítulo traz ou teve contato recente; resumido a cada 2 capítulos; agregado só nas necessidades. Opositor nunca cai para agregado.
+  - Agenda para ações longas; efeitos que se desfazem com o tempo; reativação que recupera os passos pendentes.
+  - As ações viram eventos `agir_fora_de_cena` no núcleo.
+- **No texto:**
+  - A interferência de opositor só aparece quando um agente de fato a executou. O tipo e o objetivo vêm dele, e o protagonista passa a saber.
+  - O aliado que entra na cena pode trazer o que fez fora dela, ou o dilema que viveu. Isso acontece uma vez por capítulo e nunca logo depois da apresentação dele.
+  - O caminho antigo continua em `experimento.semAgentes`.
+
+**Medidas**
+- A/B, 10 capítulos × 16 sementes (160 capítulos), mesmo avaliador:
+  - nota nova 83,43 com agentes × 83,34 sem;
+  - avaliador antigo 87,36 × 87,33;
+  - capítulos abaixo de 80: 32 × 31;
+  - por conjunto: 83,22 × 83,52 nas 8 primeiras sementes e 83,64 × 83,16 nas 8 seguintes.
+  - Leitura: empate dentro do ruído.
+- Interferências: 16 com agentes e 15 sem, em 80 capítulos; agora cada uma tem causa simulada. Notícias de fora de cena: cerca de 0,5 por capítulo.
+- Em 30 capítulos (semente p): 133 ações, 356 mudanças de relação com causa, 2 dilemas, 5 crenças de segunda ordem falsas.
+- Aprendizados nesses 30 capítulos: 44 objetivos alcançados, 12 especializações, 3 hábitos, 3 traumas e 3 superados, 2 abandonos, 3 transmissões e 3 mudanças de crença.
+- Tempo: sem diferença medível (cerca de 12 s por 10 capítulos nos dois casos).
+- Testes: 183 (8 novos de agentes). O e2e do site cobre o painel e o "planejar agora".
+
 ## 2026-12-12 · v3.1.0 · Fase 3 (memória)
 
 **Arquivos**

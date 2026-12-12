@@ -1376,3 +1376,83 @@ describe('v3.1 · memória (Fase 3)', async () => {
     expect(M.validarSalvo(t).ok).toBe(false); expect(() => M.retomarObra(t, M.gerarObra).next()).toThrow(/inválido/);
   }, 300000);
 });
+
+describe('v3.2 · agentes (Fase 4)', async () => {
+  const M = await import('../src/index.js');
+  const { UNIVERSOS } = await import('../src/universos.js');
+  const elenco = () => { const P = {}; for (const p of Object.values(UNIVERSOS)[0].elenco) P[p.id] = { ...p, vivo: true, energia: 100 }; return P; };
+  it('personalidade vem do elenco e do perfil e pesa no custo das ações', () => {
+    const P = elenco();
+    expect(M.personalidadeDe(P.A).honestidade).toBeLessThan(0.3); expect(M.personalidadeDe(P.A2).empatia).toBeLessThan(0.3); expect(M.personalidadeDe(P.G).curiosidade).toBeGreaterThan(0.8);
+    const AG = M.criarAgentes({ P, semente: 'x' });
+    AG.A.B.tracos.honestidade = 0.9; AG.A.A.tracos.honestidade = 0.1;
+    const sub = M.ACOES_AGENTE.subornar; expect(AG.custoPara('B')('subornar', sub)).toBeGreaterThan(AG.custoPara('A')('subornar', sub));
+    // a mesma meta, planos diferentes: quem é honesto negocia, quem não é suborna
+    AG.A.B.estado.recursos = 2; AG.A.A.estado.recursos = 2; AG.A.B.tracos.sociabilidade = AG.A.A.tracos.sociabilidade = 0.5;
+    expect(AG.planejar('A', { aliados: '>=1' }).plano).toEqual(['subornar']); expect(AG.planejar('B', { aliados: '>=1' }).plano).toEqual(['negociar']);
+  });
+  it('GOAP: A* encadeia ações não programadas juntas, respeita pré-condições e o limite de expansões', () => {
+    const custo = (n, a) => a.custo;
+    const r = M.planejarGOAP({ recursos: 0 }, { confronto: true }, M.ACOES_AGENTE, custo);
+    expect(r.plano.at(-1)).toBe('atacar'); expect(r.plano).toContain('preparar_armadilha');
+    expect(M.planejarGOAP({}, { inexistente: true }, M.ACOES_AGENTE, custo).plano).toBeNull();
+    expect(M.planejarGOAP({}, { confronto: true }, M.ACOES_AGENTE, custo, { maxExpansoes: 1 }).plano).toBeNull();
+  });
+  it('necessidade vira objetivo; objetivos opostos e próximos viram dilema; prudente hesita', () => {
+    const P = elenco(); const AG = M.criarAgentes({ P, semente: 'n', simulados: ['A2'] });
+    AG.A.A2.necessidades.fisica = 0.95; AG.simular(1, { relevantes: ['A2'] });
+    expect(AG.acoes.find((a) => a.agente === 'A2').acao).toBe('descansar');
+    const AG2 = M.criarAgentes({ P, semente: 'd', simulados: ['A2'] }); const t = AG2.A.A2.tracos;
+    t.ambicao = 0.9; t.disciplina = 0.2; t.prudencia = 0.9; t.paciencia = 0.9; t.impulsividade = 0.1;
+    for (let c = 1; c <= 8 && !AG2.dilemas.length; c++) { AG2.A.A2.necessidades.fisica = 0.5; AG2.simular(c, { relevantes: ['A2'] }); }
+    expect(AG2.dilemas.length).toBeGreaterThan(0); expect(AG2.dilemas[0].hesitou).toBe(true); expect(AG2.dilemas[0].categorias).toContain('violencia');
+  });
+  it('teoria da mente em 2 níveis: quem viu crê que o outro sabe; quem mente crê que o outro não sabe', () => {
+    const P = elenco(); const N = M.criarNucleo({ personagens: P }); const AG = M.criarAgentes({ P, nucleo: N, semente: 't' });
+    N.definirInstante({ cap: 1, cena: 0 }); N.emitir('mover', { agente: 'G', local: 'jardim' }); N.emitir('resolver_cena', { agente: 'G', resultado: 'sim' }, { testemunhas: ['B'] });
+    N.emitir('saber', { agente: 'G', fato: 'o contrato' }); N.emitir('mentir', { agente: 'X', paciente: 'G', fato: 'o clã sabia', falso: 'ninguém sabia' });
+    AG.perceber(1);
+    expect(AG.ToM.creQueSabe('B', 'G', 'o contrato')).toBe(true); expect(AG.ToM.creQueNaoSabe('X', 'G', 'o clã sabia')).toBe(true);
+    expect(AG.ToM.suspeitas('B')[0]).toMatchObject({ de: 'X', engana: 'G' });
+    N.definirInstante({ cap: 2, cena: 0 }); N.emitir('desmentir', { paciente: 'G', fato: 'o clã sabia', falso: 'ninguém sabia' }); AG.perceber(2);
+    expect(AG.ToM.falsas().some((f) => f.quem === 'Kiyoshi' && /não sabe/.test(f.cre))).toBe(true); // Kiyoshi ainda crê que ele não sabe
+  });
+  it('relações em 18 dimensões: direcionais, com causa e modulação pela personalidade', () => {
+    const P = elenco(); const AG = M.criarAgentes({ P, semente: 'r' });
+    AG.A.G.tracos.orgulho = 0.9; AG.A.B.tracos.orgulho = 0.1;
+    AG.deEnredo('G', 'X', 'confianca', -2, 'mentiu', 3); AG.deEnredo('B', 'X', 'confianca', -2, 'mentiu', 3);
+    expect(AG.R.G.X.ressentimento).toBeGreaterThan(AG.R.B.X.ressentimento); expect(AG.R.X?.G?.ressentimento || 0).toBe(0);
+    expect(M.DIMENSOES).toHaveLength(18); expect(AG.historicoRel.at(-1)).toMatchObject({ causa: 'mentiu', cap: 3 });
+  });
+  it('aprendizado: hábito por repetição, trauma por falha arriscada, abandono depois de falhas', () => {
+    const P = elenco(); const AG = M.criarAgentes({ P, semente: 'a', simulados: ['B'] });
+    for (let c = 1; c <= 12; c++) AG.simular(c, { relevantes: ['B'] });
+    expect(Object.keys(AG.A.B.habitos).length).toBeGreaterThan(0); expect(AG.aprendizados.some((x) => x.tipo === 'habito')).toBe(true);
+    const AG2 = M.criarAgentes({ P, semente: 'f', simulados: ['A2'] }); AG2.A.A2.estado = { info_G: 2, armadilha: true, recursos: 0, aliados: 0 };
+    AG2.A.A2.estimativas.atacar = { s: 0, f: 60 }; // aprendeu que atacar quase nunca dá certo
+    for (let c = 1; c <= 30; c++) { AG2.A.A2.necessidades.fisica = 0; AG2.A.A2.necessidades.social = 0; AG2.A.A2.necessidades.material = 0; AG2.A.A2.necessidades.intelectual = 0; AG2.A.A2.estado.armadilha = true; AG2.A.A2.estado.info_G = 2; AG2.simular(c, { relevantes: ['A2'] }); }
+    expect(AG2.aprendizados.some((x) => x.tipo === 'trauma')).toBe(true);
+    expect(AG2.A.A2.objetivos[0].estado).toBe('abandonado');
+  });
+  it('fora de cena: níveis de detalhe, reativação, interferência que chega ao protagonista', () => {
+    const P = elenco(); const N = M.criarNucleo({ personagens: P }); const AG = M.criarAgentes({ P, nucleo: N, semente: 'o' });
+    for (let c = 1; c <= 12; c++) AG.simular(c, { relevantes: c === 12 ? ['B2'] : [] });
+    expect(AG.A.X.lod).not.toBe('agregado'); // opositor nunca cai para agregado
+    expect(AG.aprendizados.some((x) => x.tipo === 'reativacao' && x.quem === 'Megumi')).toBe(true);
+    let x = null; for (let c = 13; c <= 40 && !x; c++) { AG.simular(c); x = AG.interferenciaPara(c); }
+    expect(x).toBeTruthy(); expect(AG.ToM.creQueNaoSabe(x.agente, 'G', 'interferencia:' + x.agente)).toBe(true);
+    const boato = M.ACOES_AGENTE.espalhar_boato; const antes = AG.custoPara(x.agente)('espalhar_boato', boato);
+    x.confirmar(); expect(AG.ToM.creQueSabe(x.agente, 'G', 'interferencia:' + x.agente)).toBe(true);
+    expect(AG.custoPara(x.agente)('espalhar_boato', boato)).toBeGreaterThan(antes); // descoberto, o engano fica mais caro expect(AG.R.G[x.agente].hostilidade).toBeGreaterThan(0);
+    expect(N.eventos.some((e) => e.tipo === 'agir_fora_de_cena')).toBe(true);
+  });
+  it('obra: bloco de agentes, interferência só quando um agente agiu, determinismo', () => {
+    const o = M.escreverObra({ capitulos: 4, semente: 'f4t' }); const o2 = M.escreverObra({ capitulos: 4, semente: 'f4t' });
+    expect(JSON.stringify(o.agentes)).toBe(JSON.stringify(o2.agentes)); expect(o.agentes.acoes).toBeGreaterThan(10);
+    expect(Object.keys(o)).not.toContain('agentesAPI'); expect(o.agentesAPI.A.G).toBeTruthy();
+    for (const f of o.capitulos.flatMap((c) => c.frases).filter((f) => f.tipo === 'interferencia')) expect(f.fonte).toMatch(/^agente /);
+    const sem = M.escreverObra({ capitulos: 4, semente: 'f4t', experimento: { semAgentes: true } });
+    expect(sem.capitulos.flatMap((c) => c.frases).some((f) => /^agente/.test(f.fonte || ''))).toBe(false);
+  }, 240000);
+});
+

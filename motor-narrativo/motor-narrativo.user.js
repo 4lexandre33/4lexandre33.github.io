@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      3.1.0
+// @version      3.2.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -851,7 +851,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "3.1.0";
+  var VERSAO = "3.2.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -8108,6 +8108,26 @@ N11.extincao 0.5: sumir desaparecer
   var PESOS_LEMBRANCA = Object.freeze({ ...PESOS_RELEVANCIA, sim: PESOS_RELEVANCIA.sim + PESOS_RELEVANCIA.rec, rec: 0 });
   var VAZIAS3 = new Set("a o as os um uma de da do das dos em na no nas nos por pela pelo para com sem e ou que se mais ao à seu sua".split(" "));
 
+  // engine/src/motivos.js
+  var DESEJOS = {
+    poder: { nome: "poder", camada: "estima", passos: ["ganhar influência", "tomar decisões pelos outros", "controlar quem atrapalha"] },
+    independencia: { nome: "independência", camada: "realizacao", passos: ["decidir sozinho", "quebrar uma regra imposta", "sair de baixo de quem manda"] },
+    curiosidade: { nome: "curiosidade", camada: "realizacao", passos: ["investigar o que não entende", "perguntar a quem sabe", "testar uma ideia"] },
+    aceitacao: { nome: "aceitação", camada: "pertencimento", passos: ["ser aprovado", "evitar a crítica", "agradar quem importa"] },
+    ordem: { nome: "ordem", camada: "seguranca", passos: ["seguir a regra", "manter as coisas no lugar", "planejar antes de agir"] },
+    poupanca: { nome: "poupar e juntar", camada: "seguranca", passos: ["juntar recursos", "cobrar o que é devido", "não desperdiçar"] },
+    honra: { nome: "honra", camada: "estima", passos: ["cumprir a palavra", "defender o nome", "pagar uma dívida"] },
+    idealismo: { nome: "idealismo", camada: "realizacao", passos: ["mudar o que é injusto", "convencer os outros", "sacrificar-se por uma causa"] },
+    contato: { nome: "contato social", camada: "pertencimento", passos: ["fazer amigos", "passar tempo junto", "não ficar sozinho"] },
+    familia: { nome: "família", camada: "pertencimento", passos: ["proteger os seus", "cuidar de quem depende dele", "reunir quem se separou"] },
+    status: { nome: "status", camada: "estima", passos: ["ser reconhecido", "subir de posição", "mostrar o que vale"] },
+    vinganca: { nome: "vingança", camada: "estima", passos: ["descobrir quem fez", "encontrar", "confrontar", "fazer pagar"] },
+    romance: { nome: "romance", camada: "pertencimento", passos: ["aproximar-se", "declarar-se", "ficar junto"] },
+    comer: { nome: "comer", camada: "sobrevivencia", passos: ["conseguir comida", "dividir a mesa"] },
+    exercicio: { nome: "exercício físico", camada: "sobrevivencia", passos: ["treinar o corpo", "superar o próprio limite"] },
+    tranquilidade: { nome: "tranquilidade", camada: "seguranca", passos: ["evitar o perigo", "fugir do conflito", "achar um lugar seguro"] }
+  };
+
   // engine/src/arcos.js
   var FORMAS2 = {
     ascensao: { nome: "Ascensão", descricao: "da má à boa sorte", f: (t) => -Math.cos(Math.PI * t) },
@@ -8215,26 +8235,6 @@ N11.extincao 0.5: sumir desaparecer
     ]
   };
   var TIPOS_PENSAMENTO = Object.keys(PENSAMENTOS);
-
-  // engine/src/motivos.js
-  var DESEJOS = {
-    poder: { nome: "poder", camada: "estima", passos: ["ganhar influência", "tomar decisões pelos outros", "controlar quem atrapalha"] },
-    independencia: { nome: "independência", camada: "realizacao", passos: ["decidir sozinho", "quebrar uma regra imposta", "sair de baixo de quem manda"] },
-    curiosidade: { nome: "curiosidade", camada: "realizacao", passos: ["investigar o que não entende", "perguntar a quem sabe", "testar uma ideia"] },
-    aceitacao: { nome: "aceitação", camada: "pertencimento", passos: ["ser aprovado", "evitar a crítica", "agradar quem importa"] },
-    ordem: { nome: "ordem", camada: "seguranca", passos: ["seguir a regra", "manter as coisas no lugar", "planejar antes de agir"] },
-    poupanca: { nome: "poupar e juntar", camada: "seguranca", passos: ["juntar recursos", "cobrar o que é devido", "não desperdiçar"] },
-    honra: { nome: "honra", camada: "estima", passos: ["cumprir a palavra", "defender o nome", "pagar uma dívida"] },
-    idealismo: { nome: "idealismo", camada: "realizacao", passos: ["mudar o que é injusto", "convencer os outros", "sacrificar-se por uma causa"] },
-    contato: { nome: "contato social", camada: "pertencimento", passos: ["fazer amigos", "passar tempo junto", "não ficar sozinho"] },
-    familia: { nome: "família", camada: "pertencimento", passos: ["proteger os seus", "cuidar de quem depende dele", "reunir quem se separou"] },
-    status: { nome: "status", camada: "estima", passos: ["ser reconhecido", "subir de posição", "mostrar o que vale"] },
-    vinganca: { nome: "vingança", camada: "estima", passos: ["descobrir quem fez", "encontrar", "confrontar", "fazer pagar"] },
-    romance: { nome: "romance", camada: "pertencimento", passos: ["aproximar-se", "declarar-se", "ficar junto"] },
-    comer: { nome: "comer", camada: "sobrevivencia", passos: ["conseguir comida", "dividir a mesa"] },
-    exercicio: { nome: "exercício físico", camada: "sobrevivencia", passos: ["treinar o corpo", "superar o próprio limite"] },
-    tranquilidade: { nome: "tranquilidade", camada: "seguranca", passos: ["evitar o perigo", "fugir do conflito", "achar um lugar seguro"] }
-  };
 
   // engine/src/obstaculos.js
   var O = (classe, forca, texto, vence, falha, revela) => ({ classe, forca, ativo: classe.startsWith("A"), texto, vence, falha, revela });

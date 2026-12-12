@@ -690,6 +690,22 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v3.2 · Agentes (Fase 4 da especificação v4)
+
+- **Cada personagem tem vida própria.** Tem personalidade (18 traços), necessidades (8 tipos), objetivos e um plano achado por busca (GOAP com A*). Entre um capítulo e outro, o mundo anda fora de cena.
+- **O que vira texto:**
+  - a interferência que um opositor de fato executou;
+  - o que um aliado andou fazendo enquanto o protagonista não via;
+  - um dilema que a simulação criou.
+- **A personalidade pesa:** no custo de cada ação, na escolha do objetivo, em quanto o personagem insiste antes de desistir, em como ele reage a uma pergunta e no tamanho das mudanças de relação.
+- **Teoria da mente** em 2 níveis: quem crê que alguém sabe ou não sabe algo, e quem suspeita de um engano.
+- **Relações** em 18 dimensões, direcionais e com a causa de cada mudança.
+- **Aprendizado:** hábitos, traumas e sua superação, especialização, transmissão de conhecimento e desistência.
+- **Onde ver:**
+  - painel **Agentes** no site, com "planejar agora";
+  - na API: `obra.agentes` e `obra.agentesAPI`;
+  - `criarAgentes`, `planejarGOAP`, `personalidadeDe`, `ACOES_AGENTE`.
+
 ## v3.1 · Memória (Fase 3 da especificação v4)
 
 - **Memória por personagem.** Cada personagem guarda os episódios que viveu, e quem estava junto guarda uma cópia. A memória tem camadas: trabalho, curto prazo, episódica, semântica, procedural, emocional, relacional, prospectiva, narrativa, discursiva e permanente.

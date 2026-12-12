@@ -55,6 +55,8 @@ const INTERF = {
   apoio: (ch, meta) => `Alguém tinha falado com o conselho antes dele: ${ch} queria ${meta}, e o caminho mais curto passava por deixá-lo sem apoio.`,
   boato: (ch, meta) => `Corria pela casa um boato sobre ele, e não era difícil adivinhar de onde vinha: ${ch}, que queria ${meta}.`,
   armadilha: (ch, meta) => `${ch} não apareceu, mas deixou o caminho preparado; quem queria ${meta} não perdia tempo com aviso.`,
+  // Fase 4: só chega pelo agente que de fato tentou se aproximar fora de cena (não entra no sorteio antigo)
+  recado: (ch, meta) => `Um desconhecido trouxe um recado de ${ch}: queria conversar, sem pressa e sem testemunhas. Quem queria ${meta} sabia esperar.`,
 };
 const TIPO_INTERF = { 'vilão': ['capanga', 'boato', 'armadilha'], tenente: ['armadilha', 'capanga'], 'mercenário': ['armadilha'], rival: ['apoio', 'boato'], 'aliado ambíguo': ['boato'], capanga: ['armadilha'] };
 
@@ -71,6 +73,11 @@ export function criarMetas({ rnd }) {
       const tipo = pick(TIPO_INTERF[papel] || ['boato']);
       const meta = (p.metas || [])[0] || 'tirar o herdeiro do caminho';
       return { texto: INTERF[tipo](p.nome, meta), tipo, papel, direta: false, registrar: () => interferencias.push({ cap, quem: p.nome, papel, tipo, meta }) };
+    },
+    /** Fase 4: a interferência que um agente realmente executou fora de cena (tipo e meta vêm da simulação, sem sorteio). */
+    interferenciaDe(p, tipo, meta) {
+      const papel = papelDeOposicao(p) || 'opositor'; const f = INTERF[tipo]; if (!f) return null;
+      return { texto: f(p.nome, meta || (p.metas || [])[0] || 'tirar o herdeiro do caminho'), tipo, papel, direta: false, registrar: () => interferencias.push({ cap: null, quem: p.nome, papel, tipo, meta, simulada: true }) };
     },
     obstaculo(o, dono) { if (!o) return; o.ativo ? obstaculos.ativo++ : obstaculos.passivo++; if (o.ativo && dono) obstaculos.comDono++; },
     focaliza(id) { pov[id] = (pov[id] || 0) + 1; },

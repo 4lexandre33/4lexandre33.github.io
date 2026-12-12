@@ -1,0 +1,488 @@
+/**
+ * Fase 4 · agentes (seções 19–26 da especificação v4).
+ *
+ * Cada personagem é um agente BDI: crenças (vindas do núcleo), desejos (vindos das necessidades e do perfil),
+ * intenções (um objetivo escolhido com um plano). O ciclo, a cada capítulo, é:
+ *   perceber → interpretar → atualizar crenças → necessidades → escolher objetivo → planejar → agir → observar → aprender.
+ *
+ * - Personalidade em 18 traços (0–1), derivada dos traços do elenco, dos desejos e dos valores do perfil, e que muda
+ *   por experiência (sempre com causa registrada). Os traços entram no custo das ações, na escolha do objetivo, na
+ *   persistência, na forma de responder no diálogo e no peso das mudanças de relação.
+ * - Necessidades em 8 tipos, com déficit que cresce e é satisfeito por ações; necessidade forte vira objetivo.
+ * - Conflito interno: dois objetivos incompatíveis com utilidade próxima formam um dilema na simulação (hesitação,
+ *   sacrifício, arrependimento, dissonância entre valor e ação, abandono).
+ * - Teoria da mente com 2 níveis no máximo: "A crê que B sabe X", "A suspeita que C engana B", "A crê que B não sabe".
+ * - Relações em 18 dimensões, direcionais, com histórico e causa de cada mudança.
+ * - GOAP: busca A* sobre ações com pré-condições, efeitos, custo, duração, risco, recursos e chance de sucesso.
+ * - Aprendizado: habilidade por prática, estimativa de sucesso por ação, hábitos, erros, traumas e sua superação,
+ *   especialização, transmissão de conhecimento e abandono de objetivos.
+ * - Simulação fora de cena em níveis de detalhe (detalhado, resumido, agregado), com agenda e reativação.
+ *
+ * Sem estado de módulo: tudo vive na instância de criarAgentes. Usa um gerador próprio, derivado da semente, para não
+ * mexer nos sorteios da prosa.
+ */
+import { PERFIS } from './motivos.js';
+
+export const TRACOS = ['ambicao', 'curiosidade', 'impulsividade', 'prudencia', 'empatia', 'agressividade', 'honestidade', 'lealdade', 'orgulho', 'disciplina', 'autocontrole', 'inteligencia', 'criatividade', 'risco', 'adaptabilidade', 'sociabilidade', 'paciencia', 'competitividade'];
+export const NECESSIDADES = ['fisica', 'psicologica', 'emocional', 'social', 'material', 'intelectual', 'existencial', 'estrategica'];
+export const DIMENSOES = ['afeto', 'confianca', 'respeito', 'medo', 'rivalidade', 'admiracao', 'gratidao', 'ressentimento', 'dependencia', 'obrigacao', 'intimidade', 'atracao', 'inveja', 'interesse', 'divida', 'autoridade', 'lealdade', 'hostilidade'];
+
+// adjetivo do elenco → deslocamento dos traços
+const ADJ = {
+  debochado: { orgulho: 0.2, impulsividade: 0.15, sociabilidade: 0.1, autocontrole: -0.1 },
+  curioso: { curiosidade: 0.3, criatividade: 0.1 }, curiosa: { curiosidade: 0.3, criatividade: 0.1 },
+  protetor: { empatia: 0.2, lealdade: 0.2, agressividade: 0.05 }, protetora: { empatia: 0.2, lealdade: 0.2 },
+  severo: { disciplina: 0.25, autocontrole: 0.15, paciencia: -0.05, empatia: -0.05 },
+  justo: { honestidade: 0.25, lealdade: 0.1 }, justa: { honestidade: 0.25, lealdade: 0.1 },
+  calmo: { paciencia: 0.25, autocontrole: 0.2, impulsividade: -0.2 }, calma: { paciencia: 0.25, autocontrole: 0.2, impulsividade: -0.2 },
+  'irônico': { inteligencia: 0.1, orgulho: 0.05, sociabilidade: -0.05 }, 'irônica': { inteligencia: 0.1, orgulho: 0.05, sociabilidade: -0.05 },
+  'sério': { disciplina: 0.2, sociabilidade: -0.1, impulsividade: -0.1 }, 'séria': { disciplina: 0.2, sociabilidade: -0.1, impulsividade: -0.1 },
+  leal: { lealdade: 0.3, honestidade: 0.1 },
+  manipulador: { honestidade: -0.35, inteligencia: 0.2, empatia: -0.15, adaptabilidade: 0.15 },
+  frio: { empatia: -0.3, autocontrole: 0.25, agressividade: 0.1 }, fria: { empatia: -0.3, autocontrole: 0.25, agressividade: 0.1 },
+  'pragmático': { prudencia: 0.15, adaptabilidade: 0.2, honestidade: -0.05 },
+  desconfiado: { prudencia: 0.25, sociabilidade: -0.2 }, desconfiada: { prudencia: 0.25, sociabilidade: -0.2 },
+  ambicioso: { ambicao: 0.3, competitividade: 0.2 }, ambiciosa: { ambicao: 0.3, competitividade: 0.2 },
+};
+// desejo do perfil (0–10; 5 é neutro) → traços, com peso
+const DES = {
+  poder: { ambicao: 1, competitividade: 0.5 }, independencia: { orgulho: 0.5, sociabilidade: -0.5 }, curiosidade: { curiosidade: 1 },
+  aceitacao: { sociabilidade: 1 }, ordem: { disciplina: 1, prudencia: 0.5 }, poupanca: { prudencia: 1 }, honra: { honestidade: 0.5, orgulho: 0.5 },
+  idealismo: { ambicao: 0.5 }, contato: { sociabilidade: 1 }, familia: { lealdade: 0.5, empatia: 0.5 }, status: { competitividade: 1, orgulho: 0.5 },
+  vinganca: { agressividade: 1 }, exercicio: { disciplina: 0.5, risco: 0.5 }, tranquilidade: { risco: -1, prudencia: 0.5, agressividade: -0.5 },
+};
+// valor do perfil (−10 a 10) → traços
+const VAL = {
+  lealdade: { lealdade: 1 }, justica: { honestidade: 0.5, empatia: 0.5 }, disciplina: { disciplina: 1 }, franqueza: { honestidade: 1 }, cuidado: { empatia: 1 },
+  contrato: { honestidade: 0.5, disciplina: 0.5 }, piedade: { empatia: 1 }, protecaoDosFortes: { empatia: -0.5, ambicao: 0.5 }, tradicao: { adaptabilidade: -1 },
+  obediencia: { disciplina: 0.5, adaptabilidade: -0.5 }, verdade: { honestidade: 1 }, liberdade: { adaptabilidade: 0.5 },
+};
+const lim = (x, a = 0.05, b = 0.95) => Math.max(a, Math.min(b, x));
+
+/** Personalidade inicial de um personagem (determinística). */
+export function personalidadeDe(p, perfil = PERFIS[p.id]) {
+  const t = Object.fromEntries(TRACOS.map((k) => [k, 0.5]));
+  for (const a of p.tracos || []) for (const [k, d] of Object.entries(ADJ[a] || {})) t[k] += d;
+  for (const [d, v] of Object.entries(perfil?.desejos || {})) for (const [k, w] of Object.entries(DES[d] || {})) t[k] += (v - 5) * 0.03 * w;
+  for (const [d, v] of Object.entries(perfil?.padroes || {})) for (const [k, w] of Object.entries(VAL[d] || {})) t[k] += v * 0.02 * w;
+  for (const k of TRACOS) t[k] = +lim(t[k]).toFixed(3);
+  return t;
+}
+
+/**
+ * Ações dos agentes (GOAP, seção 28). pre: condições sobre o estado do agente ('>=n' numérico ou valor exato);
+ * efe: +n soma, valor fixa. custo base, dur em capítulos, risco 0–1, prob de sucesso, tags (aprendizado e conflito),
+ * desonesta (pesa contra a honestidade), contraG (atinge o protagonista e pode chegar ao texto como interferência),
+ * necessidade que satisfaz, visivel (o que aliados fazem às claras e o texto pode mencionar depois).
+ */
+export const ACOES_AGENTE = {
+  vigiar: { pre: {}, efe: { info_G: 1 }, custo: 1, dur: 1, risco: 0.1, prob: 0.8, tags: ['investigar'] },
+  investigar: { pre: { info_G: '>=1' }, efe: { info_G: 1, segredo_G: true }, custo: 2, dur: 1, risco: 0.2, prob: 0.6, tags: ['investigar'], necessidade: 'intelectual' },
+  trabalhar: { pre: {}, efe: { recursos: 2 }, custo: 2, dur: 1, risco: 0.05, prob: 0.9, tags: ['trabalho'], necessidade: 'material', visivel: true },
+  subornar: { pre: { recursos: '>=2' }, efe: { aliados: 1, recursos: -2 }, custo: 1.5, dur: 1, risco: 0.3, prob: 0.7, tags: ['engano', 'social'], desonesta: true },
+  negociar: { pre: {}, efe: { aliados: 1 }, custo: 2.5, dur: 1, risco: 0.15, prob: 0.5, tags: ['social'], necessidade: 'social' },
+  recrutar: { pre: { recursos: '>=2' }, efe: { capanga: true, recursos: -2 }, custo: 1.5, dur: 1, risco: 0.2, prob: 0.7, tags: ['violencia', 'social'] },
+  espalhar_boato: { pre: { info_G: '>=1' }, efe: { boato: true, G_sem_apoio: true }, custo: 1.5, dur: 1, risco: 0.25, prob: 0.65, tags: ['engano'], desonesta: true, contraG: 'boato' },
+  pressionar_conselho: { pre: { aliados: '>=1' }, efe: { conselho: true, G_sem_apoio: true }, custo: 2, dur: 1, risco: 0.2, prob: 0.6, tags: ['politica'], contraG: 'apoio' },
+  preparar_armadilha: { pre: { info_G: '>=2' }, efe: { armadilha: true }, custo: 2, dur: 2, risco: 0.3, prob: 0.7, tags: ['violencia', 'plano'], contraG: 'armadilha' },
+  enviar_capanga: { pre: { capanga: true }, efe: { info_G: 1, capanga: false, testou_G: true }, custo: 1.5, dur: 1, risco: 0.35, prob: 0.6, tags: ['violencia'], contraG: 'capanga' },
+  atacar: { pre: { armadilha: true, info_G: '>=2' }, efe: { confronto: true }, custo: 3, dur: 1, risco: 0.7, prob: 0.35, tags: ['violencia'] },
+  treinar: { pre: {}, efe: { forca: 1 }, custo: 2, dur: 1, risco: 0.1, prob: 0.8, tags: ['treino'], necessidade: 'estrategica', visivel: true },
+  descansar: { pre: {}, efe: { descansado: true }, custo: 1, dur: 1, risco: 0, prob: 1, tags: ['descanso'], necessidade: 'fisica', visivel: true },
+  aproximar_G: { pre: { info_G: '>=1' }, efe: { G_simpatiza: 1 }, custo: 2, dur: 1, risco: 0.2, prob: 0.55, tags: ['social'], contraG: 'recado' },
+  pregar: { pre: {}, efe: { seguidores: 1 }, custo: 2, dur: 1, risco: 0.2, prob: 0.6, tags: ['social', 'ideal'], necessidade: 'existencial' },
+  ensinar_alunos: { pre: {}, efe: { alunos: 1 }, custo: 2, dur: 1, risco: 0.05, prob: 0.75, tags: ['treino', 'cuidado'], necessidade: 'existencial', visivel: true },
+  cuidar_irma: { pre: {}, efe: { irma_segura: true }, custo: 2, dur: 1, risco: 0.05, prob: 0.7, tags: ['cuidado'], necessidade: 'emocional', visivel: true },
+  atender_feridos: { pre: {}, efe: { feridos_atendidos: 1 }, custo: 1.5, dur: 1, risco: 0.05, prob: 0.85, tags: ['cuidado'], necessidade: 'existencial', visivel: true },
+  estudar: { pre: {}, efe: { saber: 1 }, custo: 2, dur: 1, risco: 0, prob: 0.8, tags: ['estudo'], necessidade: 'intelectual', visivel: true },
+  conviver: { pre: {}, efe: { convivio: true }, custo: 1.5, dur: 1, risco: 0.05, prob: 0.85, tags: ['social'], necessidade: 'social', visivel: true },
+};
+// o que cada meta do elenco quer como estado (predicado do GOAP); a descrição casa por expressão
+const METAS = [
+  [/contrato/, { confronto: true }, 'violencia'], [/controlar o herdeiro|herdeiro obediente/, { G_sem_apoio: true, conselho: true }, 'politica'],
+  [/atrair|para o seu lado|trazer gojo/i, { G_simpatiza: '>=2' }, 'social'], [/mudar o mundo/, { seguidores: '>=3' }, 'ideal'],
+  [/proteger a irmã|família/, { irma_segura: true }, 'cuidado'], [/curar/, { feridos_atendidos: '>=2' }, 'cuidado'],
+  [/formar feiticeiros|alunos/, { alunos: '>=2' }, 'cuidado'], [/forte|dominar/, { forca: '>=2' }, 'treino'],
+];
+const NEC_OBJ = { fisica: [{ descansado: true }, 'descanso'], material: [{ recursos: '>=3' }, 'trabalho'], intelectual: [{ saber: '>=1' }, 'estudo'], social: [{ convivio: true }, 'social'] };
+// categorias que puxam para lados opostos (conflito interno, seção 22)
+const OPOSTOS = [['violencia', 'cuidado'], ['engano', 'cuidado'], ['descanso', 'violencia'], ['descanso', 'politica'], ['descanso', 'treino'], ['social', 'violencia'], ['trabalho', 'ideal']];
+const opostos = (a, b) => OPOSTOS.some(([x, y]) => (x === a && y === b) || (x === b && y === a));
+// quanto cada necessidade cresce por capítulo (déficit), antes da personalidade
+const DERIVA = { fisica: 0.08, psicologica: 0.04, emocional: 0.05, social: 0.06, material: 0.05, intelectual: 0.04, existencial: 0.03, estrategica: 0.06 };
+
+// o mundo reage: um efeito conseguido não dura para sempre (capítulos até se desfazer)
+const DURA = { boato: 2, G_sem_apoio: 3, conselho: 5, armadilha: 4, confronto: 1, testou_G: 2, irma_segura: 3, convivio: 2, segredo_G: 99 };
+const RENOVA = ['alunos', 'feridos_atendidos']; // vocação: cumprida a meta, começa outra turma, outro plantão
+const satisfaz = (estado, pred) => Object.entries(pred).every(([k, v]) => (typeof v === 'string' && v.startsWith('>=') ? (estado[k] || 0) >= +v.slice(2) : (estado[k] ?? false) === v));
+const aplicarEfe = (estado, efe) => { const s = { ...estado }; for (const [k, v] of Object.entries(efe)) s[k] = typeof v === 'number' ? Math.max(0, Math.min(6, (s[k] || 0) + v)) : v; return s; };
+const chave = (s) => Object.keys(s).sort().map((k) => k + '=' + s[k]).join(',');
+const faltam = (s, pred) => Object.entries(pred).reduce((n, [k, v]) => n + (satisfaz(s, { [k]: v }) ? 0 : typeof v === 'string' ? Math.max(1, +v.slice(2) - (s[k] || 0)) : 1), 0);
+
+/**
+ * GOAP com A* (seção 28): menor custo total do estado ao predicado. Heurística admissível: cada condição que falta
+ * custa ao menos o menor custo de ação (cada ação resolve no máximo um ponto de condição por vez).
+ */
+export function planejarGOAP(estado, objetivo, acoes, custoDe, { maxExpansoes = 400, cache = null, cacheChave = null } = {}) {
+  const k0 = (cacheChave ?? '') + '|' + chave(estado) + '→' + chave(objetivo);
+  if (cache?.has(k0)) return cache.get(k0);
+  // só as ações que ajudam: as que mexem num fato do objetivo, ou na pré-condição de uma ação que ajuda (encadeamento para trás)
+  const relevantes = new Set(Object.keys(objetivo)); let mudou = true;
+  while (mudou) { mudou = false; for (const a of Object.values(acoes)) if (Object.keys(a.efe).some((k) => relevantes.has(k))) for (const k of Object.keys(a.pre)) if (!relevantes.has(k)) { relevantes.add(k); mudou = true; } }
+  const lista = Object.entries(acoes).filter(([, a]) => Object.entries(a.efe).some(([k, v]) => relevantes.has(k) && (typeof v !== 'number' || v > 0)));
+  if (!lista.length) { const r0 = { plano: null, custo: Infinity, expansoes: 0 }; cache?.set(k0, r0); return r0; }
+  const cMin = Math.min(...lista.map(([n, a]) => custoDe(n, a)));
+  const h = (s) => faltam(s, objetivo) * cMin;
+  const aberto = [{ s: estado, g: 0, f: h(estado), plano: [] }]; const visto = new Map([[chave(estado), 0]]); let exp = 0, res = null;
+  while (aberto.length && exp < maxExpansoes) {
+    aberto.sort((a, b) => a.f - b.f || a.plano.length - b.plano.length || a.plano.join().localeCompare(b.plano.join()));
+    const n = aberto.shift(); exp++;
+    if (satisfaz(n.s, objetivo)) { res = { plano: n.plano, custo: +n.g.toFixed(3), expansoes: exp }; break; }
+    if (n.plano.length >= 6) continue;
+    for (const [nome, a] of lista) {
+      if (!satisfaz(n.s, a.pre)) continue;
+      const s2 = aplicarEfe(n.s, a.efe); const k = chave(s2); const g = n.g + custoDe(nome, a);
+      if (visto.has(k) && visto.get(k) <= g) continue;
+      visto.set(k, g); aberto.push({ s: s2, g, f: g + h(s2), plano: [...n.plano, nome] });
+    }
+  }
+  res ||= { plano: null, custo: Infinity, expansoes: exp };
+  cache?.set(k0, res);
+  return res;
+}
+
+const rndDe = (semente) => { let h = 0x811c9dc5; for (const ch of String(semente)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 0x01000193) >>> 0; } let a = h || 1; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+
+/** Fala de um agente que o texto pode usar quando o aliado aparece (o mundo andou enquanto o protagonista não via). */
+const FORA_DE_CENA = {
+  trabalhar: (n, f) => `${n} tinha passado os últimos dias cuidando dos próprios assuntos, longe dali.`,
+  treinar: (n, f) => `${n} vinha treinando ${f ? 'sozinha' : 'sozinho'}; dava para ver nas mãos.`,
+  descansar: (n, f) => `${n} parecia mais ${f ? 'descansada' : 'descansado'} do que da última vez.`,
+  atender_feridos: (n) => `${n} tinha passado a noite atendendo feridos e ainda cheirava a desinfetante.`,
+  ensinar_alunos: (n) => `${n} vinha de uma aula com os alunos mais novos e ainda tinha giz nos dedos.`,
+  cuidar_irma: (n) => `${n} tinha ido ver a irmã antes de vir, mas não disse nada sobre isso.`,
+  estudar: (n) => `${n} tinha passado horas debruçado sobre registros antigos.`,
+  conviver: (n) => `${n} vinha de um almoço com gente do colégio, de humor melhor que o de costume.`,
+};
+
+export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, simulados = null } = {}) {
+  const rnd = rndDe(semente + '|agentes');
+  const ids = Object.keys(P);
+  const A = {}; // estado dos agentes
+  const R = {}; // relações: R[a][b] = { dim: valor }
+  const historicoRel = []; // { cap, de, para, dim, delta, causa, evento }
+  const tom = {}; // teoria da mente: tom[A] = { sabe: {B: Set(fato)}, naoSabe: {B: Set}, suspeita: [{de, engana}] }
+  const agenda = []; // ações longas e consequências adiadas
+  const filaG = []; // ações que atingem o protagonista e ainda não chegaram ao texto
+  const dilemas = []; const aprendizados = []; const acoesLog = [];
+  const cacheGOAP = new Map();
+  let lidos = 0; const presenca = new Map(); // cap:cena → Set(ids)
+  const nucId = (x) => (nucleo ? nucleo.pers(x) : x);
+  const idDe = new Map(ids.map((i) => [nucId(i), i]));
+  const nomeDe = (i) => P[i]?.nome || i;
+
+  const rel = (a, b) => ((R[a] ||= {})[b] ||= Object.fromEntries(DIMENSOES.map((d) => [d, 0])));
+  /** Muda uma dimensão de relação com causa rastreável; a personalidade de quem sente modula o tamanho. */
+  function mudarRelacao(a, b, dim, d, causa, cap, evento = null) {
+    if (!P[a] || !P[b] || a === b || !d) return 0;
+    const t = A[a]?.tracos; let m = 1;
+    if (t) {
+      if (dim === 'ressentimento' || dim === 'hostilidade') m = 0.6 + 0.8 * t.orgulho;
+      else if (dim === 'gratidao' || dim === 'afeto') m = 0.6 + 0.8 * t.empatia;
+      else if (dim === 'medo') m = 0.6 + 0.8 * (1 - t.risco);
+      else if (dim === 'confianca' && d < 0) m = 0.6 + 0.8 * t.prudencia;
+      else if (dim === 'inveja') m = 0.4 + 1.2 * t.competitividade;
+    }
+    const r = rel(a, b); const dd = +(d * m).toFixed(2); r[dim] = +Math.max(-10, Math.min(10, r[dim] + dd)).toFixed(2);
+    historicoRel.push({ cap, de: nomeDe(a), para: nomeDe(b), dim, delta: dd, causa, evento });
+    return dd;
+  }
+  // ligação com as 5 dimensões que o enredo já move, mais as derivadas (não simétricas)
+  function deEnredo(a, b, campo, d, causa, cap) {
+    if (!A[a] || !A[b]) return;
+    mudarRelacao(a, b, campo, d, causa, cap);
+    if (campo === 'afeto' && d > 0) mudarRelacao(a, b, 'intimidade', d * 0.3, causa, cap);
+    if (campo === 'respeito' && d > 0) mudarRelacao(a, b, 'admiracao', d * 0.5, causa, cap);
+    if ((campo === 'confianca' || campo === 'afeto') && d < 0) mudarRelacao(a, b, 'ressentimento', -d * 0.5, causa, cap);
+    if (campo === 'medo' && d > 0) mudarRelacao(a, b, 'hostilidade', d * 0.3, causa, cap);
+    if (campo === 'rivalidade' && d > 0) mudarRelacao(a, b, 'inveja', d * 0.3, causa, cap);
+  }
+
+  for (const id of ids) {
+    const p = P[id]; const perfil = perfis[id];
+    const tracos = personalidadeDe(p, perfil);
+    const objetivos = (p.metas || []).map((m, i) => { const x = METAS.find(([re]) => re.test(m)); return { id: `${id}:m${i}`, descricao: m, pred: x ? x[1] : { forca: '>=2' }, categoria: x ? x[2] : 'treino', origem: 'meta', estado: 'ativo', falhas: 0, utilidade: 0 }; });
+    A[id] = {
+      id, nome: p.nome, papel: p.papel, tracos, tracosBase: { ...tracos }, evolucao: [],
+      necessidades: Object.fromEntries(NECESSIDADES.map((n) => [n, 0.2])), crencas: new Map(), objetivos, intencao: null,
+      estado: { recursos: 1, info_G: id === 'X' || id === 'M' ? 1 : 0, aliados: 0 }, habilidades: {}, estimativas: {}, habitos: {}, sequencia: { acao: null, n: 0 },
+      traumas: [], erros: [], marcas: {}, lod: 'resumido', ultimoTick: 0, ultimoContato: 0, pendentesAgregados: 0, ocupadoAte: 0, foraDeCena: [], narrados: new Set(),
+      simula: id !== 'G' && (!simulados || simulados.includes(id)),
+    };
+    tom[id] = { sabe: {}, naoSabe: {}, suspeita: [] };
+  }
+  // relações iniciais que o papel já dá (autoridade do ancião e do mestre, interesse dos antagonistas)
+  const inicial = [['X', 'G', 'autoridade', 4], ['M', 'G', 'autoridade', 3], ['A', 'G', 'interesse', 4], ['A', 'G', 'admiracao', 2], ['A2', 'G', 'interesse', 3], ['B2', 'G', 'interesse', 1], ['G', 'M', 'respeito', 1]];
+  for (const [a, b, d, v] of inicial) if (A[a] && A[b]) mudarRelacao(a, b, d, v, 'papel inicial', 0);
+
+  const tr = (id) => A[id].tracos;
+  const assinatura = (id) => { const f = custoPara(id); return id + ':' + Object.entries(ACOES_AGENTE).map(([n, a]) => f(n, a)).join(','); };
+  /** Custo de uma ação para este agente: personalidade, aprendizado, hábitos e traumas (decisões e estratégias). */
+  const custoPara = (id) => (nome, a) => {
+    const t = tr(id); const ag = A[id];
+    let c = a.custo * (1 + a.risco * (1.6 * t.prudencia + 0.8 * (1 - t.risco) - 0.6));
+    if (a.desonesta) c *= 0.6 + 1.4 * t.honestidade;
+    // teoria da mente: se crê que o protagonista já sabe que ele age contra, o engano perde valor e a ação às claras ganha
+    if (a.contraG && tom[id]?.sabe.G?.has('interferencia:' + id)) c *= a.desonesta ? 1.6 : 0.85;
+    if (a.tags.includes('violencia')) c *= 1.3 - 0.6 * t.agressividade;
+    if (a.tags.includes('social')) c *= 1.3 - 0.6 * t.sociabilidade;
+    if (a.dur > 1) c *= 1.4 - 0.8 * t.paciencia;
+    if (ag.habitos[nome]) c *= 0.8;
+    if (ag.traumas.some((x) => !x.superado && a.tags.includes(x.tag))) c *= 1.5;
+    const e = ag.estimativas[nome]; if (e) c *= 1 + 0.6 * (a.prob - probPara(id, nome, a));
+    return +Math.max(0.2, c).toFixed(3);
+  };
+  /** Chance de sucesso aprendida: prior da ação + histórico do agente + prática na tag. */
+  function probPara(id, nome, a) {
+    const e = A[id].estimativas[nome] || { s: 0, f: 0 };
+    const pratica = Math.max(...a.tags.map((tg) => A[id].habilidades[tg]?.s || 0), 0);
+    return Math.min(0.97, (a.prob * 2 + e.s) / (2 + e.s + e.f) + 0.04 * Math.min(4, pratica));
+  }
+
+  // ───────── perceber: lê o núcleo desde a última vez (crenças, teoria da mente, objetivos do enredo) ─────────
+  function perceber(cap) {
+    if (!nucleo) return;
+    const evs = nucleo.eventos;
+    for (; lidos < evs.length; lidos++) {
+      const ev = evs[lidos]; const k = `${ev.instante.cap}:${ev.instante.cena}`;
+      const ag = idDe.get(ev.papeis.agente); const pa = idDe.get(ev.papeis.paciente);
+      if (ev.tipo === 'resolver_cena' || ev.tipo === 'mover') { const s = presenca.get(k) || new Set(); if (ag) s.add(ag); for (const w of ev.testemunhas || []) { const i = idDe.get(w); if (i) s.add(i); } presenca.set(k, s); }
+      if (ev.tipo === 'resolver_cena') for (const w of ev.testemunhas || []) { const i = idDe.get(w); if (i) A[i].ultimoContato = ev.instante.cap; }
+      if (ev.tipo === 'saber' && ag) {
+        A[ag].crencas.set(ev.papeis.fato, { valor: true, fonte: ev.intencao || 'soube', confianca: 1, desde: ev.instante.cap, evento: ev.id });
+        // 2 níveis: quem estava na mesma cena crê que este sabe; ele crê o mesmo dos outros que também souberam ali
+        for (const w of presenca.get(k) || []) if (w !== ag && tom[w]) { (tom[w].sabe[ag] ||= new Set()).add(ev.papeis.fato); tom[w].naoSabe[ag]?.delete(ev.papeis.fato); }
+      }
+      if (ev.tipo === 'mentir' && ag && pa) {
+        A[pa].crencas.set(ev.papeis.falso, { valor: true, fonte: nomeDe(ag), confianca: 0.6, desde: ev.instante.cap, evento: ev.id });
+        (tom[ag].naoSabe[pa] ||= new Set()).add(ev.papeis.fato); // quem mente crê que o outro não sabe a verdade
+        for (const w of presenca.get(k) || []) if (w !== ag && w !== pa && tom[w]) tom[w].suspeita.push({ de: ag, engana: pa, fato: ev.papeis.fato, cap: ev.instante.cap });
+      }
+      if (ev.tipo === 'desmentir' && pa) {
+        const c = A[pa].crencas.get(ev.papeis.falso); if (c) { c.valor = false; c.refutadaEm = ev.instante.cap; aprender(pa, 'crenca', `deixou de crer em "${ev.papeis.falso}"`, ev.instante.cap); }
+        A[pa].crencas.set(ev.papeis.fato, { valor: true, fonte: 'descoberta', confianca: 1, desde: ev.instante.cap, evento: ev.id });
+      }
+      if (ev.tipo === 'objetivo' && ag && A[ag]) { // o enredo é a autoridade: o que ele encerra, o agente encerra
+        const d = nucleo.entidadePorId(ev.papeis.objetivo)?.nome || ''; const o = A[ag].objetivos.find((x) => x.estado === 'ativo' && (d.includes(x.descricao) || x.descricao.includes(d)));
+        if (o && ['concluido', 'cumprido', 'frustrado', 'impossivel', 'abandonado', 'cancelado'].includes(ev.papeis.estado)) { o.estado = ev.papeis.estado; o.encerradoEm = ev.instante.cap; if (A[ag].intencao?.objetivo === o.id) A[ag].intencao = null; }
+      }
+      if (ev.tipo === 'resolver_cena' && ag === 'G') { // o protagonista aprende com o desfecho das próprias cenas
+        const tag = ev.intencao && /treino|infinito|segurar|dominar/i.test(ev.intencao) ? 'treino' : ev.papeis.paciente ? 'luta' : 'social';
+        praticar('G', tag, ['sim', 'simMas'].includes(ev.papeis.resultado), ev.instante.cap, ev.intencao);
+        const mestre = (ev.testemunhas || []).map((w) => idDe.get(w)).find((i) => i === 'M');
+        if (mestre && tag === 'treino' && (A.M.habilidades.treino?.s || 0) > (A.G.habilidades.treino?.s || 0)) transmitir('M', 'G', 'treino', ev.instante.cap);
+        for (const w of ev.testemunhas || []) { const i = idDe.get(w); if (i && A[i] && ev.papeis.resultado === 'sim' && tr(i).competitividade > 0.6 && ['antagonista', 'figurante'].includes(A[i].papel)) mudarRelacao(i, 'G', 'inveja', 0.5, 'viu o protagonista vencer', ev.instante.cap, ev.id); }
+      }
+      if (ev.tipo === 'ferir' && pa && A[pa]) { A[pa].necessidades.fisica = lim(A[pa].necessidades.fisica + 0.3, 0, 1); if (ag && A[ag]) mudarRelacao(pa, ag, 'medo', 1, 'foi ferido', ev.instante.cap, ev.id); }
+    }
+  }
+
+  // ───────── aprender (seção 25): nunca incremento automático; sempre a partir de um acontecimento ─────────
+  function aprender(id, tipo, texto, cap, extra = {}) { aprendizados.push({ cap, quem: nomeDe(id), tipo, texto, ...extra }); }
+  function mudarTraco(id, k, d, causa, cap) { const t = tr(id); const antes = t[k]; t[k] = +lim(t[k] + d).toFixed(3); if (t[k] !== antes) A[id].evolucao.push({ cap, traco: k, de: antes, para: t[k], causa }); }
+  function praticar(id, tag, sucesso, cap, oque = '') {
+    const h = (A[id].habilidades[tag] ||= { s: 0, f: 0 });
+    sucesso ? h.s++ : h.f++;
+    if (sucesso && h.s === 4) aprender(id, 'especializacao', `especializou-se em ${tag}`, cap);
+    const tz = A[id].traumas.find((x) => x.tag === tag && !x.superado);
+    if (sucesso && tz && cap - tz.desde >= 2) { tz.superado = cap; aprender(id, 'trauma superado', `voltou a arriscar em ${tag} e deu certo`, cap); mudarTraco(id, 'risco', 0.04, 'superou um medo', cap); }
+    if (!sucesso && oque) { A[id].erros.push({ cap, oque }); if (A[id].erros.length > 40) A[id].erros.shift(); }
+  }
+  function transmitir(de, para, tag, cap) {
+    const h = (A[para].habilidades[tag] ||= { s: 0, f: 0 }); h.s++;
+    aprender(para, 'transmissao', `aprendeu ${tag} com ${nomeDe(de)}`, cap);
+  }
+
+  // ───────── necessidades (seção 21) ─────────
+  function atualizarNecessidades(id, cap, passos = 1) {
+    const ag = A[id]; const t = ag.tracos; const p = P[id];
+    const peso = { fisica: 1, psicologica: 1.4 - t.risco, emocional: 0.6 + t.empatia * 0.8, social: 0.4 + t.sociabilidade * 1.2, material: 0.6 + t.prudencia * 0.8, intelectual: 0.4 + t.curiosidade * 1.2, existencial: 0.5 + t.ambicao, estrategica: 0.4 + t.ambicao * 0.6 + t.competitividade * 0.4 };
+    for (const n of NECESSIDADES) ag.necessidades[n] = +lim(ag.necessidades[n] + DERIVA[n] * peso[n] * passos, 0, 1).toFixed(3);
+    if (p.ferido || (p.energia ?? 100) < 40) ag.necessidades.fisica = lim(ag.necessidades.fisica + 0.2, 0, 1);
+    if (ag.traumas.some((x) => !x.superado)) ag.necessidades.psicologica = lim(ag.necessidades.psicologica + 0.05, 0, 1);
+  }
+
+  // ───────── escolher objetivo, com conflito interno (seções 21 e 22) ─────────
+  function candidatos(id) {
+    const ag = A[id]; const t = ag.tracos; const out = [];
+    for (const o of ag.objetivos) if (o.estado === 'ativo' && !satisfaz(ag.estado, o.pred)) out.push({ o, u: +(0.45 + 0.25 * t.ambicao + 0.2 * ag.necessidades.estrategica + 0.15 * t.disciplina - 0.06 * o.falhas).toFixed(3) });
+    for (const [n, [pred, cat]] of Object.entries(NEC_OBJ)) if (ag.necessidades[n] > 0.55 && !satisfaz(ag.estado, pred)) out.push({ o: { id: `${id}:nec:${n}`, descricao: { fisica: 'recuperar as forças', material: 'juntar recursos', intelectual: 'entender o que está acontecendo', social: 'estar com alguém' }[n], pred, categoria: cat, origem: 'necessidade', necessidade: n, estado: 'ativo', falhas: 0 }, u: +(0.25 + 0.6 * ag.necessidades[n] + (n === 'fisica' ? 0.2 * t.prudencia : 0) - (n === 'fisica' ? 0.15 * t.impulsividade : 0)).toFixed(3) });
+    return out.sort((a, b) => b.u - a.u || a.o.id.localeCompare(b.o.id));
+  }
+  function escolher(id, cap) {
+    const ag = A[id]; const c = candidatos(id); if (!c.length) return null;
+    const [x, y] = c;
+    if (ag.intencao && ag.intencao.objetivo !== x.o.id) { // compromisso: só troca se o novo valer claramente mais (paciência e disciplina seguram)
+      const atual = c.find((z) => z.o.id === ag.intencao.objetivo);
+      if (atual && x.u - atual.u < 0.1 + 0.15 * ag.tracos.disciplina) return atual.o;
+    }
+    if (y && x.u - y.u < 0.12 && opostos(x.o.categoria, y.o.categoria)) {
+      const hesita = ag.tracos.prudencia + ag.tracos.paciencia > ag.tracos.impulsividade + 0.7 && !dilemas.some((d) => d.agente === id && d.cap === cap - 1);
+      const d = { cap, agente: id, quem: ag.nome, opcoes: [x.o.descricao, y.o.descricao], categorias: [x.o.categoria, y.o.categoria], utilidades: [x.u, y.u], escolha: hesita ? null : x.o.descricao, sacrificio: hesita ? null : y.o.descricao, hesitou: hesita, narrado: false };
+      dilemas.push(d);
+      if (hesita) return null; // a hesitação custa um capítulo: o agente não age
+      if (y.o.origem === 'meta') y.o.adiada = (y.o.adiada || 0) + 1;
+      if (y.o.necessidade === 'fisica') aprender(id, 'sacrificio', `deixou de lado ${y.o.descricao} para ${x.o.descricao}`, cap);
+      d.objetivoEscolhido = x.o.id;
+    }
+    return x.o;
+  }
+
+  // ───────── agir (um passo do plano) ─────────
+  function passo(id, cap) {
+    const ag = A[id];
+    if (ag.ocupadoAte >= cap) return null;
+    const o = escolher(id, cap); if (!o) return null;
+    let it = ag.intencao;
+    if (!it || it.objetivo !== o.id || !it.plano?.length || !satisfaz(ag.estado, ACOES_AGENTE[it.plano[0]].pre)) {
+      const lim0 = Math.round(120 + 400 * (1 - ag.tracos.impulsividade) * (0.5 + ag.tracos.inteligencia)); // impulsivo planeja menos fundo
+      const r = planejarGOAP(ag.estado, o.pred, ACOES_AGENTE, custoPara(id), { maxExpansoes: lim0, cache: cacheGOAP, cacheChave: assinatura(id) + ':' + lim0 });
+      if (!r.plano) { o.falhas++; ag.intencao = null; return null; }
+      const replan = !!it && it.objetivo === o.id;
+      it = ag.intencao = { objetivo: o.id, descricao: o.descricao, plano: [...r.plano], custo: r.custo, desde: cap, replanejamentos: (replan ? (it.replanejamentos || 0) + 1 : 0) };
+    }
+    const nome = it.plano[0]; const a = ACOES_AGENTE[nome];
+    const p = probPara(id, nome, a); const ok = rnd() < p;
+    const e = (ag.estimativas[nome] ||= { s: 0, f: 0 }); ok ? e.s++ : e.f++;
+    for (const tg of a.tags) praticar(id, tg, ok, cap, ok ? '' : nome);
+    if (ok) {
+      ag.estado = aplicarEfe(ag.estado, a.efe); it.plano.shift();
+      for (const [k, v] of Object.entries(a.efe)) if (v === true && DURA[k]) ag.marcas[k] = cap;
+      if (a.necessidade) ag.necessidades[a.necessidade] = +lim(ag.necessidades[a.necessidade] - 0.45, 0, 1).toFixed(3);
+      if (a.tags.includes('descanso')) ag.estado.descansado = false; // descansar resolve agora, não para sempre
+      if (o.necessidade && a.necessidade === o.necessidade) { for (const k of Object.keys(o.pred)) if (typeof o.pred[k] === 'boolean') ag.estado[k] = false; it.plano = []; }
+      ag.sequencia = ag.sequencia.acao === nome ? { acao: nome, n: ag.sequencia.n + 1 } : { acao: nome, n: 1 };
+      if (ag.sequencia.n === 3 && !ag.habitos[nome]) { ag.habitos[nome] = cap; aprender(id, 'habito', `criou o hábito de ${nome.replace(/_/g, ' ')}`, cap); }
+      if (a.desonesta && ag.tracos.honestidade > 0.55) { // dissonância entre valor e ação: culpa ou racionalização
+        aprender(id, 'dissonancia', `agiu contra o próprio valor (${nome.replace(/_/g, ' ')})`, cap);
+        ag.necessidades.emocional = lim(ag.necessidades.emocional + 0.2, 0, 1); mudarTraco(id, 'honestidade', -0.02, 'racionalizou um engano', cap);
+      }
+      if (o.origem === 'meta' && satisfaz(ag.estado, o.pred)) { o.vezes = (o.vezes || 0) + 1; aprender(id, 'objetivo', `chegou ao que queria: ${o.descricao}`, cap); if (o.vezes === 1) mudarTraco(id, 'orgulho', 0.02, 'conseguiu o que queria', cap); for (const k of RENOVA) if (k in o.pred) ag.estado[k] = 0; }
+    } else {
+      o.falhas++;
+      if (a.risco >= 0.3 && !ag.traumas.some((x) => x.tag === a.tags[0] && !x.superado)) { ag.traumas.push({ tag: a.tags[0], desde: cap, acao: nome }); aprender(id, 'trauma', `ficou marcado por falhar em ${nome.replace(/_/g, ' ')}`, cap); mudarTraco(id, 'prudencia', 0.03, 'falhou num risco alto', cap); }
+      const d = dilemas.find((x) => x.agente === id && x.objetivoEscolhido === o.id && !x.arrependido);
+      if (d) { d.arrependido = cap; aprender(id, 'arrependimento', `arrependeu-se de ter escolhido ${o.descricao} em vez de ${d.sacrificio}`, cap); }
+      const limite = 2 + Math.round(ag.tracos.disciplina * 3 + ag.tracos.paciencia * 2);
+      if (o.origem === 'meta' && o.falhas >= limite) { o.estado = 'abandonado'; o.encerradoEm = cap; ag.intencao = null; aprender(id, 'abandono', `desistiu de ${o.descricao} depois de ${o.falhas} falhas`, cap); mudarTraco(id, 'adaptabilidade', 0.03, 'desistiu e mudou de rumo', cap); }
+    }
+    if (a.dur > 1) ag.ocupadoAte = cap + a.dur - 1;
+    const reg = { cap, agente: id, quem: ag.nome, acao: nome, objetivo: o.descricao, sucesso: ok, prob: +p.toFixed(2), lod: ag.lod };
+    acoesLog.push(reg);
+    if (ok && a.visivel) ag.foraDeCena.push(reg);
+    if (ok && a.contraG) {
+      const conclui = cap + a.dur - 1;
+      (a.dur > 1 ? agenda : filaG).push({ ...reg, tipo: a.contraG, chega: conclui, quemSabe: [id] });
+      if (nucleo) nucleo.emitir('agir_fora_de_cena', { agente: id, paciente: 'G' }, { intencao: `${nome} · ${o.descricao}`, fonte: 'agentes' });
+      (tom[id].naoSabe.G ||= new Set()).add('interferencia:' + id); // age crendo que o protagonista não sabe
+    } else if (ok && nucleo && ag.lod === 'detalhado') nucleo.emitir('agir_fora_de_cena', { agente: id }, { intencao: `${nome} · ${o.descricao}`, fonte: 'agentes' });
+    if (ok && nome === 'subornar') { const alvo = ['X', 'A', 'A2'].find((x) => x !== id && A[x] && P[x].vivo !== false); if (alvo) { mudarRelacao(alvo, id, 'divida', 2, 'aceitou um suborno', cap); mudarRelacao(alvo, id, 'obrigacao', 1, 'aceitou um suborno', cap); } }
+    if (ok && nome === 'negociar') { const alvo = ['X', 'A'].find((x) => x !== id && A[x]); if (alvo) mudarRelacao(id, alvo, 'interesse', 1, 'negociou', cap); }
+    return reg;
+  }
+
+  /**
+   * Simulação fora de cena (seção 26), uma vez por capítulo, antes de o capítulo ser escrito.
+   * relevantes: quem o plano do capítulo traz (detalhado). Os outros andam resumidos (a cada 2 capítulos) ou
+   * agregados (só necessidades) e, quando voltam a importar, recuperam os passos pendentes de uma vez (reativação).
+   */
+  function simular(cap, { relevantes = [] } = {}) {
+    perceber(cap);
+    nucleo?.definirInstante({ cap, cena: -1 }); // o que acontece fora de cena fica no começo do capítulo, antes da primeira cena
+    for (const ag of Object.values(A)) {
+      if (P[ag.id].vivo === false) { ag.lod = 'inativo'; continue; }
+      const rel0 = relevantes.includes(ag.id) || cap - ag.ultimoContato <= 2;
+      const antes = ag.lod;
+      // opositor (antagonista, ou com objetivo violento ou político ativo) age mesmo longe do protagonista: nunca cai para agregado
+      const opositor = ag.papel === 'antagonista' || ag.objetivos.some((o) => o.estado === 'ativo' && ['violencia', 'politica'].includes(o.categoria));
+      ag.lod = rel0 ? 'detalhado' : !opositor && cap - ag.ultimoContato > 5 ? 'agregado' : 'resumido';
+      atualizarNecessidades(ag.id, cap);
+      for (const [k, c0] of Object.entries(ag.marcas)) if (cap - c0 >= DURA[k]) { ag.estado[k] = false; delete ag.marcas[k]; }
+      if (cap % 4 === 0 && ag.estado.G_simpatiza > 0) ag.estado.G_simpatiza--; // a simpatia conquistada esfria sem contato
+      if (!ag.simula) continue;
+      if (ag.lod === 'agregado') { ag.pendentesAgregados++; continue; }
+      if (ag.lod === 'resumido' && cap % 2) { ag.pendentesAgregados++; continue; }
+      if (antes === 'agregado' && ag.pendentesAgregados) { const n = Math.min(3, ag.pendentesAgregados); for (let i = 0; i < n; i++) passo(ag.id, cap); aprender(ag.id, 'reativacao', `voltou à cena; ${n} passo(s) fora de cena recuperados`, cap); ag.pendentesAgregados = 0; }
+      passo(ag.id, cap); ag.ultimoTick = cap;
+    }
+    for (const x of agenda.filter((y) => y.chega <= cap)) { agenda.splice(agenda.indexOf(x), 1); filaG.push(x); }
+  }
+
+  /** A ação de um opositor contra o protagonista que pode virar texto neste capítulo (a mais antiga, uma por vez). */
+  function interferenciaPara(cap) {
+    const i = filaG.findIndex((x) => x.chega <= cap && P[x.agente]?.vivo !== false); if (i < 0) return null;
+    const x = filaG.splice(i, 1)[0];
+    return { ...x, confirmar: () => { // o protagonista percebeu: agora ele sabe, e a relação muda
+      x.narradoEm = cap; (tom[x.agente].sabe.G ||= new Set()).add('interferencia:' + x.agente); tom[x.agente].naoSabe.G?.delete('interferencia:' + x.agente);
+      mudarRelacao('G', x.agente, 'hostilidade', 1.5, `percebeu a interferência (${x.acao.replace(/_/g, ' ')})`, cap); mudarRelacao('G', x.agente, 'confianca', -1, 'interferência', cap);
+      if (nucleo) nucleo.emitir('saber', { agente: 'G', fato: 'interferência de ' + nomeDe(x.agente) }, { intencao: 'percebeu', fonte: 'agentes' });
+    } };
+  }
+  /** Devolve à fila uma interferência que não chegou ao texto neste capítulo (volta para a frente da fila). */
+  function devolver(x) { if (x && !x.narradoEm) filaG.unshift(x); }
+  /** Uma frase sobre o que o aliado fez fora de cena ou sobre um dilema dele, quando ele aparece (uma vez cada). */
+  function noticiaDe(id, cap) {
+    const ag = A[id]; if (!ag || id === 'G') return null;
+    const d = dilemas.find((x) => x.agente === id && !x.narrado && cap - x.cap <= 3);
+    if (d) return { texto: d.hesitou ? `${ag.nome} parecia ${P[id].genero === 'f' ? 'dividida' : 'dividido'} entre ${d.opcoes[0]} e ${d.opcoes[1]}, sem decidir nenhum dos dois.` : `${ag.nome} tinha escolhido ${d.escolha}, e dava para ver o que isso custara: ${d.sacrificio} ficou para depois.`, tipo: 'dilema', confirmar: () => { d.narrado = cap; } };
+    const f = ag.foraDeCena.filter((x) => !ag.narrados.has(x) && cap - x.cap <= 2 && FORA_DE_CENA[x.acao]).at(-1);
+    if (f) return { texto: FORA_DE_CENA[f.acao](ag.nome, P[id].genero === 'f'), tipo: 'fora de cena', confirmar: () => { ag.narrados.add(f); } };
+    return null;
+  }
+  /** Diálogo (seção 20): como este personagem tende a lidar com uma pergunta do outro. */
+  function tendenciaResposta(id, de) {
+    const t = A[id]?.tracos; if (!t) return 'responder';
+    const r = R[id]?.[de] || {};
+    if (t.sociabilidade < 0.35 || (t.orgulho > 0.65 && (r.confianca || 0) < 0) || (r.hostilidade || 0) > 3) return 'recusar';
+    if (t.honestidade < 0.3) return 'desviar';
+    return 'responder';
+  }
+
+  // ───────── teoria da mente: consultas ─────────
+  const ToM = {
+    creQueSabe: (a, b, fato) => !!tom[a]?.sabe[b]?.has(fato),
+    creQueNaoSabe: (a, b, fato) => !!tom[a]?.naoSabe[b]?.has(fato),
+    suspeitas: (a) => tom[a]?.suspeita || [],
+    /** Crença de segunda ordem errada: A crê que B sabe (ou não sabe) X, e o núcleo diz o contrário. */
+    falsas() {
+      const out = []; const sabeDe = (b, f) => !!A[b]?.crencas.get(f)?.valor || (f.startsWith('interferencia:') && !!tom[f.split(':')[1]]?.sabe[b]?.has(f));
+      for (const [a, m] of Object.entries(tom)) {
+        for (const [b, fs] of Object.entries(m.naoSabe)) for (const f of fs) if (sabeDe(b, f)) out.push({ quem: nomeDe(a), cre: `${nomeDe(b)} não sabe de "${f}"`, verdade: 'sabe' });
+        for (const [b, fs] of Object.entries(m.sabe)) for (const f of fs) if (!sabeDe(b, f) && !f.startsWith('interferencia:')) out.push({ quem: nomeDe(a), cre: `${nomeDe(b)} sabe de "${f}"`, verdade: 'não sabe' });
+      }
+      return out;
+    },
+  };
+
+  function exportar() {
+    const ag = Object.values(A).map((x) => ({
+      id: x.id, nome: x.nome, papel: x.papel, lod: x.lod, tracos: x.tracos,
+      tracosMudados: Object.fromEntries(TRACOS.filter((k) => x.tracos[k] !== x.tracosBase[k]).map((k) => [k, [x.tracosBase[k], x.tracos[k]]])),
+      necessidades: x.necessidades, estado: x.estado, intencao: x.intencao && { objetivo: x.intencao.descricao, plano: x.intencao.plano, custo: x.intencao.custo, desde: x.intencao.desde, replanejamentos: x.intencao.replanejamentos },
+      objetivos: x.objetivos.map((o) => ({ descricao: o.descricao, estado: o.estado, falhas: o.falhas, encerradoEm: o.encerradoEm || null })),
+      crencas: [...x.crencas].slice(-12).map(([f, c]) => ({ fato: f, ...c })), habilidades: x.habilidades, habitos: Object.keys(x.habitos), traumas: x.traumas, evolucao: x.evolucao.slice(-10),
+      relacoes: Object.fromEntries(Object.entries(R[x.id] || {}).map(([b, r]) => [nomeDe(b), Object.fromEntries(Object.entries(r).filter(([, v]) => v))])),
+      creQueSabem: Object.fromEntries(Object.entries(tom[x.id].sabe).map(([b, s]) => [nomeDe(b), [...s].slice(0, 8)])),
+      creQueNaoSabem: Object.fromEntries(Object.entries(tom[x.id].naoSabe).map(([b, s]) => [nomeDe(b), [...s]])),
+    }));
+    const porTipo = (l, k) => l.reduce((m, x) => ((m[x[k]] = (m[x[k]] || 0) + 1), m), {});
+    return {
+      agentes: ag, acoes: acoesLog.length, acoesPorTipo: porTipo(acoesLog, 'acao'), sucessoAcoes: +(acoesLog.filter((x) => x.sucesso).length / Math.max(1, acoesLog.length)).toFixed(2),
+      porNivel: porTipo(acoesLog, 'lod'), ultimasAcoes: acoesLog.slice(-20), dilemas: dilemas.slice(-15), nDilemas: dilemas.length,
+      aprendizados: aprendizados.slice(-30), aprendizadosPorTipo: porTipo(aprendizados, 'tipo'), mudancasDeRelacao: historicoRel.length, ultimasRelacoes: historicoRel.slice(-15),
+      contraProtagonista: { emFila: filaG.length, agendadas: agenda.length }, crencasFalsasDe2aOrdem: ToM.falsas().slice(0, 12), suspeitas: Object.entries(tom).flatMap(([a, m]) => m.suspeita.map((s) => ({ quem: nomeDe(a), suspeita: `${nomeDe(s.de)} engana ${nomeDe(s.engana)}`, cap: s.cap }))).slice(0, 12),
+    };
+  }
+
+  return { A, R, tom, ToM, simular, perceber, interferenciaPara, devolver, noticiaDe, tendenciaResposta, deEnredo, mudarRelacao, custoPara, probPara, planejar: (id, pred) => planejarGOAP(A[id].estado, pred, ACOES_AGENTE, custoPara(id), { cache: cacheGOAP, cacheChave: assinatura(id) }), exportar, historicoRel, dilemas, aprendizados, acoes: acoesLog };
+}
