@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-13 · v4.7.0 · Especificação mestra v6, incremento 7 (contratos e fontes de verdade)
+
+Contratos semânticos para entidades, eventos e proposições, com validação da obra inteira (0 violações). Ferimentos, mortes e relações dos personagens passaram a ter uma fonte só, o núcleo — antes divergiam (Toji morto na trama e vivo no núcleo; 28% das relações). A posse ainda diverge e fica para o próximo passo.
+
 ## 2026-12-13 · v4.6.0 · Especificação mestra v6, incremento 6 (armazenamento frio síncrono)
 
 Armazenamento só de acréscimo com leitura síncrona (memória, arquivo no Node, OPFS no Worker do navegador), consistente com o checkpoint. Episódios e memórias antigas guardam na RAM só o que a escolha usa. A memória total quase não mudou: o que ainda cresce está preso por referências entre módulos e depende da fase P03. Obra idêntica à v4.5.

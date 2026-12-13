@@ -23,6 +23,7 @@ Quem importa quem (gerado do código).
 | combinacoes.js | lexico-grande.js | index.js |
 | conjugar.js | — | camadas.js, casar.js, classes.js, eventos.js, lexico-grande.js |
 | continuidade.js | — | index.js, index.js |
+| contratos.js | nucleo.js | — |
 | correferencia.js | — | index.js, index.js |
 | criatividade.js | matematica.js | estaticos.js, index.js, obra.js |
 | criticas.js | criticos.js, qualidade.js, morfologia.js, semantica.js, discurso.js, narrativa.js, semantica.js | index.js, obra.js, observabilidade.js, pontuacao.js, revisao.js |
@@ -56,7 +57,7 @@ Quem importa quem (gerado do código).
 | multiverso.js | pacotes.js | estaticos.js, index.js, obra.js |
 | mundo.js | seres.js, serializacao.js | estaticos.js, index.js, index.js, obra.js |
 | narrativa.js | serializacao.js | criticas.js, estaticos.js, index.js, obra.js |
-| nucleo.js | serializacao.js | estaticos.js, index.js, index.js, obra.js |
+| nucleo.js | serializacao.js | contratos.js, estaticos.js, index.js, index.js, obra.js |
 | objetivos.js | — | enredo.js, estaticos.js, index.js, obra.js |
 | obra.js | escritor.js, serializacao.js, objetivos.js, estaticos.js, frio.js, universos.js, pacotes.js, aprendizado.js, limites.js, memoria.js, criatividade.js, multiverso.js, enredo.js, mundo.js, rede.js, metas.js, criticos.js, nucleo.js, memoria.js, agentes.js, narrativa.js, causal.js, enredo.js, discurso.js, dialogo.js, semantica.js, focalizacao.js, morfologia.js, sintaxe.js, revisao.js, pontuacao.js, criticas.js, dados/calibracao.js, semantica.js, prosa.js, seres.js, tempo.js, arcos.js, prosa.js, afeto.js, motivos.js, obstaculos.js, saga.js, catalogos/index.js | index.js, index.js, index.js |
 | observabilidade.js | criticas.js | index.js |

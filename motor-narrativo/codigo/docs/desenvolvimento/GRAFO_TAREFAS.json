@@ -690,8 +690,24 @@
    ]
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/contratos.test.js › todo o histórico de uma obra cumpre o contrato (eventos, entidades, proposições, ordem causal)",
+     "data": "2026-12-13"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/contratos.test.js › evento e entidade fora do contrato são apontados",
+     "data": "2026-12-13"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/contratos.test.js › saber, mentir e desmentir viram proposições com modalidade e confiança",
+     "data": "2026-12-13"
+    }
+   ],
    "id": "P03-A",
    "fase": "P03",
    "titulo": "Contratos semânticos (proposição, frame, evento)",
@@ -3439,8 +3455,19 @@
    "arquivosAfetados": []
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "em_implementacao",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/contratos.test.js › estado físico e relações dos personagens não divergem do núcleo (vistas, não cópias)",
+     "data": "2026-12-13"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/contratos.test.js › posse vista do núcleo (experimental) também não diverge",
+     "data": "2026-12-13"
+    }
+   ],
    "id": "P01-BUG-032",
    "fase": "P01",
    "titulo": "Corrigir BUG-032: Múltiplas representações mutáveis do mundo",

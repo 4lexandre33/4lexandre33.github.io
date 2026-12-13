@@ -40,7 +40,7 @@ export function codificar(raiz, { pinos = new Map(), estaticos = new Map(), clas
     else {
       const proto = Object.getPrototypeOf(v); let classe = null;
       if (proto !== Object.prototype && proto !== null) { classe = nomeClasse.get(proto); if (!classe) throw new Error(`instância de classe não registrada em ${caminho}: ${proto?.constructor?.name}`); }
-      const o = {}; for (const k of Object.keys(v)) o[k] = cod(v[k], caminho + '.' + k);
+      const o = {}; for (const k of Object.keys(v)) { if (Object.getOwnPropertyDescriptor(v, k)?.get) continue; o[k] = cod(v[k], caminho + '.' + k); } // acessor = visão derivada de outra fonte: não entra
       corpo = classe ? { $c: classe, o } : { $o: o };
     }
     return { $id: id, ...(pino ? { $p: pino } : {}), ...corpo };
@@ -58,7 +58,7 @@ export function decodificar(dado, { pinos = new Map(), estaticos = new Map(), cl
     if (corpo.$m) { const velho = fonte instanceof Map ? new Map(fonte) : new Map(); alvo.clear(); for (const [k, x] of corpo.$m) { const kk = dec(k); alvo.set(kk, dec(x, velho.get(kk))); } }
     else if (corpo.$s) { alvo.clear(); for (const x of corpo.$s) alvo.add(dec(x)); }
     else if (corpo.$a) { const velho = Array.isArray(fonte) ? [...fonte] : []; alvo.length = 0; corpo.$a.forEach((x, i) => alvo.push(dec(x, velho[i]))); }
-    else { const o = corpo.$o || corpo.o; const velho = ehObj(fonte) ? { ...fonte } : {}; for (const k of Object.keys(alvo)) if (!(k in o)) delete alvo[k]; for (const [k, x] of Object.entries(o)) alvo[k] = dec(x, velho[k]); }
+    else { const o = corpo.$o || corpo.o; const velho = ehObj(fonte) ? { ...fonte } : {}; const acessor = (k) => !!Object.getOwnPropertyDescriptor(alvo, k)?.get; for (const k of Object.keys(alvo)) if (!(k in o) && !acessor(k)) delete alvo[k]; for (const [k, x] of Object.entries(o)) if (!acessor(k)) alvo[k] = dec(x, velho[k]); }
   };
   const dec = (v, atual) => {
     if (v === null || typeof v !== 'object') return v;
@@ -115,7 +115,7 @@ export function mapaDeIdentidade(raizes, pular = null) {
     if (v instanceof Map) { let i = 0; for (const [k, x] of v) { fila.push([k, `${c}<k${i}>`]); fila.push([x, `${c}<${typeof k === 'object' ? '#' + i : String(k).slice(0, 40)}>`]); i++; } }
     else if (v instanceof Set) { let i = 0; for (const x of v) fila.push([x, `${c}{${i++}}`]); }
     else if (Array.isArray(v)) v.forEach((x, i) => fila.push([x, `${c}[${i}]`]));
-    else if (!(v instanceof Date) && !(v instanceof RegExp) && !ArrayBuffer.isView(v)) for (const k of Object.keys(v)) fila.push([v[k], `${c}.${k}`]);
+    else if (!(v instanceof Date) && !(v instanceof RegExp) && !ArrayBuffer.isView(v)) for (const k of Object.keys(v)) { if (Object.getOwnPropertyDescriptor(v, k)?.get) continue; fila.push([v[k], `${c}.${k}`]); }
   }
   return porObj;
 }

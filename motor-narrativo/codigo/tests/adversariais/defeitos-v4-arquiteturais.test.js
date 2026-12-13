@@ -42,7 +42,11 @@ describe('defeitos arquiteturais v4.0', () => {
     expect(b.fim.capitulos.filter((c) => c.compacto).length).toBe(16 - 5);
     expect(M.validarLimites({ historicoEmMemoria: 1 }).erros.length).toBe(1);
   }, 240000);
-  it.fails('BUG-032 uma só fonte autoritativa do mundo', () => { expect(obra.nucleo?.fonteUnica).toBe(true); });
+  it.fails('BUG-032 uma só fonte autoritativa do mundo (falta a posse: o mundo ainda guarda o dono por conta própria)', () => {
+    // físico e relações já são vistas do núcleo (tests/integracao/contratos.test.js); a posse vista do núcleo existe, mas piorou o A/B
+    const it = M.gerarObra({ capitulos: 10, semente: 'b32', palavras: 900, leve: true, auditarFontes: true }); let r; while (!(r = it.next()).done);
+    expect(r.value.observabilidade.fontes.posse.divergentes).toBe(0);
+  }, 120000);
   it.fails('BUG-033 ritmo não é uma curva global periódica', () => { const a = [1, 2, 3, 4, 5, 6, 7, 8].map((c) => M.alvoTensao(c, 100)); expect(a[4] - a[0]).not.toBeCloseTo(0.38 * 4 / 99, 5); });
   it.fails('BUG-034 avaliação com humanos na calibração', () => { expect(M.VALIDACAO_CALIBRACAO?.humana).toBeDefined(); });
   it.fails('BUG-035 maioria das ações sai da gramática composicional', () => { const fs = obra.capitulos.flatMap((c) => c.frases).filter((f) => f.tipo === 'acao'); expect(fs.filter((f) => f.sintaxe).length / fs.length).toBeGreaterThan(0.5); });

@@ -6,31 +6,31 @@ Gerada por `tools/desenvolvimento/inventario.mjs` e `gerar-relatorios.mjs`.
 
 | Indicador | Auditoria anterior | Agora |
 |---|---:|---:|
-| Módulos JavaScript | — | 79 |
-| Linhas dos módulos | 16.650 | 18.274 |
-| Tamanho de obra.js | 175 KB | 189.9 KB |
+| Módulos JavaScript | — | 80 |
+| Linhas dos módulos | 16.650 | 18.443 |
+| Tamanho de obra.js | 175 KB | 197.7 KB |
 | Módulos no caminho da geração (alcançáveis de obra.js) | — | 48 |
 
-Módulos fora do caminho da geração (usados pela análise de texto do site, pela API ou sem uso): analiseobra.js, armazenamento.js, biblioteca.js, camadas.js, casar.js, catalogo.js, classes.js, combinacoes.js, conjugar.js, continuidade.js, correferencia.js, detectores/index.js, emocoes.js, entidades.js, estrutura.js, eventos.js, index.js, intencoes.js, leitorseres.js, lexico-grande.js, lexico.js, observabilidade.js, personagens.js, preprocessar.js, re.js, registro.js, schema.js, segmentar.js, sentido.js, sugestoes.js, taxonomia3.js.
+Módulos fora do caminho da geração (usados pela análise de texto do site, pela API ou sem uso): analiseobra.js, armazenamento.js, biblioteca.js, camadas.js, casar.js, catalogo.js, classes.js, combinacoes.js, conjugar.js, continuidade.js, contratos.js, correferencia.js, detectores/index.js, emocoes.js, entidades.js, estrutura.js, eventos.js, index.js, intencoes.js, leitorseres.js, lexico-grande.js, lexico.js, observabilidade.js, personagens.js, preprocessar.js, re.js, registro.js, schema.js, segmentar.js, sentido.js, sugestoes.js, taxonomia3.js.
 
 ## Módulos
 
 | Módulo | Linhas | KB | Exportações | Importado por | Na geração | Responsabilidade declarada |
 |---|---:|---:|---:|---:|---|---|
 | camadas.js | 1519 | 105.4 | 12 | 2 | não | Norma C · reconhecimento das 5 camadas da narrativa. |
-| obra.js | 1450 | 189.9 | 6 | 3 | sim | Motor narrativo — v1.6 · A obra: capítulos longos escritos pelo próprio algoritmo (sem IA na prosa). |
+| obra.js | 1507 | 197.7 | 6 | 3 | sim | Motor narrativo — v1.6 · A obra: capítulos longos escritos pelo próprio algoritmo (sem IA na prosa). |
 | prosa.js | 901 | 61 | 27 | 6 | sim | Motor narrativo — v1.7 · Gramática de frase (prosa composicional). |
 | escritor.js | 818 | 60.9 | 18 | 3 | sim | Escritor determinístico: da ficha à história. |
 | index.js | 772 | 41.5 | 8 | 0 | não | T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional. |
 | lexico-grande.js | 675 | 35.5 | 27 | 10 | não | Léxico grande: mais de 300 mil verbetes do português com classe gramatical e categoria de sentido. |
 | eventos.js | 509 | 29.3 | 3 | 1 | não | E1–E9 · Acontecimentos (eventos) da história. |
 | agentes.js | 507 | 43.4 | 7 | 4 | sim | Fase 4 · agentes (seções 19–26 da especificação v4). |
-| mundo.js | 486 | 42.2 | 14 | 4 | sim | Motor narrativo — v2.1 · O mundo como banco de dados (Parte 25). |
+| mundo.js | 489 | 42.7 | 14 | 4 | sim | Motor narrativo — v2.1 · O mundo como banco de dados (Parte 25). |
 | biblioteca.js | 475 | 32.9 | 2 | 3 | não | L1–L9 · Biblioteca de palavras por função e subtipo. |
 | camadas-dados.js | 436 | 38.6 | 30 | 4 | sim | Norma C · tabelas das 5 camadas da narrativa. |
 | enredo.js | 373 | 37 | 2 | 4 | sim | Motor narrativo — v1.8 · Enredo por objetivos (piloto Jujutsu). |
+| nucleo.js | 336 | 38.3 | 8 | 5 | sim | Fase 2 da especificação v4 · núcleo semântico. |
 | afeto.js | 334 | 24.6 | 7 | 3 | sim | Afeto — emoção, humor e temperamento de cada personagem (Parte 23, faixa 159). |
-| nucleo.js | 328 | 36.9 | 8 | 4 | sim | Fase 2 da especificação v4 · núcleo semântico. |
 | sugestoes.js | 321 | 19 | 3 | 1 | não | Sugestões durante a escrita, por regra (sem IA, instantâneas). |
 | estrutura.js | 294 | 18.5 | 2 | 2 | não | Motor narrativo — v1.4 · Estrutura em níveis: arco ⊃ ato ⊃ sequência ⊃ cena ⊃ beat. |
 | narrativa.js | 283 | 24.2 | 9 | 4 | sim | Fase 5 · inteligência narrativa (seções 27, 29, 32–35 e 57 da especificação v4). |
@@ -56,7 +56,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | pacotes.js | 161 | 14.7 | 11 | 4 | sim | Motor narrativo — v4.0 · Pacotes de universo (Fase 8, seção 61). |
 | lexico.js | 159 | 9.6 | 24 | 6 | não | Listas de palavras usadas pelas heurísticas (português do Brasil). |
 | casar.js | 158 | 6.2 | 4 | 1 | não | Casa uma frase com a biblioteca: palavras, formas verbais e locuções de várias palavras. |
-| serializacao.js | 153 | 11.6 | 10 | 23 | sim | Motor narrativo — v4.3 · Serialização de grafos de estado (P02-D, BUG-030). |
+| serializacao.js | 153 | 11.9 | 10 | 23 | sim | Motor narrativo — v4.3 · Serialização de grafos de estado (P02-D, BUG-030). |
 | discurso.js | 145 | 11 | 8 | 4 | sim | Fase 6 · planejador de discurso e correferência (seções 37 e 40). |
 | motivos.js | 139 | 12.4 | 4 | 5 | sim | Motivos — do abstrato ao concreto (Parte 23, faixas 153–155). |
 | aprendizado.js | 137 | 10.7 | 14 | 2 | sim | Motor narrativo — v4.0 · Aprendizado por feedback (Fase 8, seção 52). |
@@ -71,6 +71,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | sintaxe.js | 112 | 8.7 | 11 | 2 | sim | Fase 6 · gramática composicional (seção 36): a frase sai de estruturas com traços, não de um molde fechado. |
 | pontuacao.js | 111 | 12.7 | 5 | 3 | sim | Fase 7 · pontuação multidimensional (seção 50), restrições obrigatórias (49) e calibração das métricas. |
 | criticos.js | 102 | 8.1 | 5 | 4 | sim | v2.6 · críticos especializados (seção 48 da especificação), primeira leva. |
+| contratos.js | 101 | 7.3 | 8 | 0 | não | Motor narrativo — v4.7 · Contratos semânticos (P03-A, seções 31 e 32 da especificação mestra). |
 | armazenamento.js | 99 | 9.6 | 4 | 1 | não | Motor narrativo — v4.2 · Armazenamento hierárquico (P02-A/P02-B, seção 24). |
 | catalogos/vocab.js | 97 | 11.7 | 4 | 2 | sim | Vocabulário curado dos catálogos (Parte 24, C4–C7). Escrito para o motor: palavras comuns, com gênero e número, |
 | conjugar.js | 94 | 6.5 | 3 | 5 | não | L3 · Conjugador simples do português (o suficiente para reconhecer verbos na narração). |
@@ -119,7 +120,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | P02-E | Paginação e salvamento de obras paginadas | incorreto | validada |
 | P02-F | Recuperação eficiente (Top-K, sem ordenar tudo) | nao_escalavel | validada |
 | P02-G | Geração incremental sem limite de 1.000 capítulos | parcial | pendente |
-| P03-A | Contratos semânticos (proposição, frame, evento) | parcial | pendente |
+| P03-A | Contratos semânticos (proposição, frame, evento) | parcial | concluida |
 | P03-B | DSL de ações com operadores declarativos | parcial | pendente |
 | P03-C | Estado autoritativo unificado (P, MW, NUC, AG, E, AF, MEM, NI) | nao_autoritativo | pendente |
 | P03-D | Simulação universal do mundo | parcial | pendente |

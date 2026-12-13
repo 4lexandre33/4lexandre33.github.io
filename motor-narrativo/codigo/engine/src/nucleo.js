@@ -82,7 +82,7 @@ export function aplicarEvento(E, ev) {
       case 'sabe': (E.saber[o] ||= []).includes(s) || E.saber[o].push(s); break;
       case 'cre': (E.cre[o] ||= []).includes(s) || E.cre[o].push(s); break;
       case 'refuta': E.refutado[o] = true; if (E.cre[o]) E.cre[o] = E.cre[o].filter((x) => x !== s); break; // a crença que dependia da mentira cai
-      case 'relacao': { const k = s + '|' + o + '|' + (f.campo || 'afeto'); E.rel[k] = (E.rel[k] || 0) + (Number(f.valor) || 0); break; }
+      case 'relacao': { const k = s + '|' + o + '|' + (f.campo || 'afeto'); E.rel[k] = ev.papeis?.valor != null ? Number(ev.papeis.valor) : (E.rel[k] || 0) + (Number(f.valor) || 0); break; } // v4.7: com 'valor', a relação passa a valer isso (a fonte única dos personagens)
       case 'objetivo': E.objetivos[s] = o; break;
       case 'tentou': E.tentativas++; break;
     }
@@ -160,6 +160,8 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
   const resolver = (v, papeis) => (typeof v === 'string' && v[0] === '$' ? papeis[v.slice(1)] ?? null : v);
   // v6 · transação: as ações da mesma transação enxergam os efeitos das anteriores (projeção temporária só das chaves lidas)
   function fisicoTx(s) { let f = E.fisico[s] ? { ...E.fisico[s] } : { vivo: true, ferido: false }; for (const ev of pend) for (const x of ev.efeitos) if (x.tipo === 'fisico' && x.sujeito === s) f[x.objeto] = x.valor; return f; }
+  // v4.7 · BUG-032: valor de uma relação como o núcleo a vê agora (contando a transação aberta)
+  function relTx(s, o, campo) { const k = s + '|' + o + '|' + campo; let v = E.rel[k] || 0; for (const ev of pend) for (const x of ev.efeitos) if (x.tipo === 'relacao' && x.sujeito === s && x.objeto === o && (x.campo || 'afeto') === campo) v = ev.papeis?.valor != null ? Number(ev.papeis.valor) : v + (Number(x.valor) || 0); return v; }
   function destruidoTx(s) { if (E.estado[s]?.destruido) return true; for (const ev of pend) for (const x of ev.efeitos) if (x.tipo === 'destruido' && x.sujeito === s) return true; return false; }
   function posseTx(o) { let d = E.posse[o]; for (const ev of pend) for (const x of ev.efeitos) { if (x.tipo === 'dono' && x.sujeito === o) d = x.objeto == null ? undefined : x.objeto; if (x.tipo === 'fisico' && x.objeto === 'vivo' && x.valor === false && d === x.sujeito) d = undefined; } return d; }
   function checar(c, papeis) {
@@ -239,6 +241,7 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
   }
   /** Restrição obrigatória (49): a frase candidata produziu evento que viola pré-condição? */
   // restrição obrigatória: morto não age, curar quem não está ferido; posse de outro fica como aviso (a cena já controla a posse local)
+  const ultimoPendenteRecusado = () => !!pend[pend.length - 1]?.violacoes?.some((v) => DURAS.has(v)); // v4.7: o mundo pergunta antes de mudar
   const pendenteViolado = () => pend.find((ev) => ev.violacoes?.some((v) => DURAS.has(v))) || null;
 
   /** v4.2 · P02-D: checkpoint do núcleo — tudo o que é preciso para continuar sem reprocessar, com hash de integridade. */
@@ -290,7 +293,12 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
   };
 
   return exporEstado({
-    entidadePorId: (id) => entidades.get(id), pendenteViolado, entidade, criarEntidade, registrarAcao, registrarExcecao, marcar, operadores: () => [...ops.keys()], get rejeitados() { return rejeitados; }, pers, emitir, confirmar, descartar, reconstruir, consultas,
+    entidadePorId: (id) => entidades.get(id), pendenteViolado, ultimoPendenteRecusado,
+    // v4.7 · BUG-032: estado físico de uma pessoa (vivo, ferido) como o núcleo o vê agora, contando a transação aberta
+    fisicoDe: (k) => fisicoTx(typeof k === 'string' && k.startsWith('ent_') ? k : pers(k)),
+    // v4.7 · BUG-032: quem carrega a instância do mundo, pelo nome (como o mundo a conhece); sem entidade, ninguém
+    posseDeInstancia: (inst) => { const ent = porInstancia.get(inst); if (!ent) return null; const d = posseTx(ent); return d ? entidades.get(d)?.nome ?? null : null; },
+    relacaoDe: (a, b, campo) => { const ea = porChave.get('pers:' + a), eb = porChave.get('pers:' + b); return ea && eb ? relTx(ea, eb, campo) : 0; }, /* ler não cria entidade */ entidade, criarEntidade, registrarAcao, registrarExcecao, marcar, operadores: () => [...ops.keys()], get rejeitados() { return rejeitados; }, pers, emitir, confirmar, descartar, reconstruir, consultas,
     eventoPorId: (id) => evPorId.get(id) || null, eventosDoCapitulo: (cap) => (idxCap.get(cap) || []).map((i) => log[i - baseLog]), eventosDaEntidade: (id, limite = Infinity) => { const l = idxEnt.get(id) || []; return l.slice(Math.max(0, l.length - limite)).map((i) => log[i - baseLog]).filter(Boolean); },
     exportarEstado, 
     totalEventos: () => baseLog + log.length, eventosDesde: (i) => log.slice(Math.max(0, i - baseLog)), primeiroEmMemoria: () => baseLog, paginar, paginarRelacoes, // leitura rápida sem passar pelo proxy (cópia rasa de eventos congelados)

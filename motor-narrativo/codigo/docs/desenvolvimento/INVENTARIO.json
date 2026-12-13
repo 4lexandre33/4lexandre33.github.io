@@ -1,10 +1,10 @@
 {
- "gerado": "2026-12-13T23:20:07.503Z",
+ "gerado": "2026-12-13T23:49:25.314Z",
  "totais": {
-  "modulos": 79,
-  "linhas": 18274,
-  "kb": 1500,
-  "obraKB": 189.9,
+  "modulos": 80,
+  "linhas": 18443,
+  "kb": 1517,
+  "obraKB": 197.7,
   "naGeracao": 48,
   "foraDaGeracao": [
    "analiseobra.js",
@@ -17,6 +17,7 @@
    "combinacoes.js",
    "conjugar.js",
    "continuidade.js",
+   "contratos.js",
    "correferencia.js",
    "detectores/index.js",
    "emocoes.js",
@@ -357,6 +358,19 @@
    "mencoesTeste": 2,
    "naGeracao": false,
    "exposto": true
+  },
+  "contratos.js": {
+   "linhas": 101,
+   "kb": 7.3,
+   "exportacoes": 8,
+   "imports": [
+    "nucleo.js"
+   ],
+   "importadoPor": [],
+   "responsabilidade": "Motor narrativo — v4.7 · Contratos semânticos (P03-A, seções 31 e 32 da especificação mestra).",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": false
   },
   "correferencia.js": {
    "linhas": 57,
@@ -1007,8 +1021,8 @@
    "exposto": true
   },
   "mundo.js": {
-   "linhas": 486,
-   "kb": 42.2,
+   "linhas": 489,
+   "kb": 42.7,
    "exportacoes": 14,
    "imports": [
     "seres.js",
@@ -1044,13 +1058,14 @@
    "exposto": true
   },
   "nucleo.js": {
-   "linhas": 328,
-   "kb": 36.9,
+   "linhas": 336,
+   "kb": 38.3,
    "exportacoes": 8,
    "imports": [
     "serializacao.js"
    ],
    "importadoPor": [
+    "contratos.js",
     "estaticos.js",
     "index.js",
     "index.js",
@@ -1078,8 +1093,8 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 1450,
-   "kb": 189.9,
+   "linhas": 1507,
+   "kb": 197.7,
    "exportacoes": 6,
    "imports": [
     "escritor.js",
@@ -1463,7 +1478,7 @@
   },
   "serializacao.js": {
    "linhas": 153,
-   "kb": 11.6,
+   "kb": 11.9,
    "exportacoes": 10,
    "imports": [],
    "importadoPor": [

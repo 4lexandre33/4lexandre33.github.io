@@ -2,7 +2,24 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
-## Incremento 6 · 2026-12-13 · v4.6.0 · Armazenamento frio síncrono (BUG-031, P02-B)
+## Incremento 7 · 2026-12-13 · v4.7.0 · P03 iniciada: contratos semânticos (P03-A) e fontes de verdade (BUG-032)
+
+**Tarefas:** P03-A **concluída**; BUG-032 em implementação (físico e relações resolvidos; posse experimental); auditoria das fontes em `docs/desenvolvimento/AUDITORIA_ESTADO.md`.
+
+**Contratos semânticos (`engine/src/contratos.js`):** entidade, evento (frame com papéis temáticos, instante, pré-condições, efeitos, causas, testemunhas, intenção, estado da ação, observabilidade) e proposição (predicado, argumentos, polaridade, modalidade, confiança) — com validadores. `validarHistorico(nucleo)` confere a obra inteira, inclusive a ordem causal e a sequência sem buracos. Três obras (saga de 30 capítulos, ilhas-de-sal com figurantes, final fechado): 3.682 eventos, 542 entidades, 976 proposições, **0 violações** (a primeira rodada achou um papel não declarado, "escolhida/descartada", que entrou no vocabulário).
+
+**Fontes de verdade (BUG-032), medido com `auditarFontes`:**
+- Antes: em 59 fins de capítulo, `ferido` divergiu 33 vezes e `vivo` 46 (Toji morto na trama, vivo no núcleo — a restrição "morto não age" não o protegia); relações divergiam em 28% dos valores (mudanças da trama que nunca chegavam ao núcleo); posse em 5–13% das conferências.
+- Agora: `P[id].ferido`, `P[id].vivo` e `P[a].rel[b]` são **vistas** do núcleo — ler consulta a projeção (com a transação aberta); escrever emite o acontecimento (`ferir`, `curar`, `morrer`, `mudar_relacao` com o valor novo), que passa pelas restrições e entra no histórico com as causas da cena em curso. Divergência 0 por construção, conferida nas obras de teste.
+- O mundo obedece ao veto do núcleo nos efeitos de verbo (o que o núcleo recusa, o mundo não aplica).
+- Posse: a vista do núcleo (`experimento.posseDoNucleo`) zera as divergências, mas piorou o A/B (nota nova 95,32 → 95,02; mais "objeto sumiu" e geradores sem candidato). Pela regra de não piorar, ficou experimental; o BUG-032 continua aberto por isso.
+- O checkpoint ignora propriedades de acesso (vistas): o estado delas está no núcleo.
+
+**A/B (mesmo avaliador, 8 capítulos × 6 sementes × 2 universos, duas amostras):** nota nova 95,32 → 95,36 e 95,75 → 95,90; avaliador antigo 96,34 → 96,38 e 96,63 → 96,74; multidimensional 90,67 → 90,70 e 90,67 → 90,72. Obras com texto diferente: 1/12 e 4/12. Custos: emocional −0,21 e diversidade −0,19 na segunda amostra (−0,03 na primeira).
+
+**Verificação:** retomada por checkpoint idêntica em 7 configurações e com janela de memória; 283 testes passando, 13 falhas esperadas.
+
+ 2026-12-13 · v4.6.0 · Armazenamento frio síncrono (BUG-031, P02-B)
 
 **Tarefas:** P02-B continua integrada (agora com armazenamento síncrono); BUG-031 em implementação — continua aberto, ver os números.
 

@@ -24,3 +24,6 @@
 22. **O próximo passo do BUG-031 é armazenamento síncrono** (arquivos no Node, OPFS em Worker no navegador): o que resta na RAM é consultado de forma síncrona durante a geração.
 23. **Frio só de acréscimo**: regravar acrescenta e marca o espaço perdido; em troca, o checkpoint é só índice + tamanho e a restauração é um corte. Compactação do arquivo fica para quando o espaço perdido importar (hoje é 0).
 24. **O frio guarda conteúdo, não decisões**: na RAM fica tudo o que escolhe (campos de pontuação e filtros); do frio só vem o que é devolvido. Assim a leitura é rara e o resultado não depende de quando ela acontece.
+25. **Vistas em vez de cópias**: `ferido`, `vivo` e as relações dos personagens viraram propriedades de acesso que leem o núcleo e escrevem emitindo o acontecimento. O código antigo continua escrevendo `P.G.ferido = true` e funciona; a diferença é que agora isso é um acontecimento com causa, e não uma cópia que pode discordar.
+26. **Causa corrente** (`CAUSA_FISICA`, `CAUSA_REL`): o que acontece ao corpo ou à relação durante a resolução de uma cena herda as causas dela (seleção, aposta, deslocamento), para o grafo causal não perder o porquê.
+27. **Posse continua no mundo** (por ora): a vista do núcleo zera a divergência, mas piorou o A/B; pela regra do projeto, fica atrás de `experimento.posseDoNucleo` até um ajuste que não piore.

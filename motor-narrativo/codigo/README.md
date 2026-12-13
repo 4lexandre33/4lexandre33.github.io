@@ -690,6 +690,12 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.7 · Uma fonte de verdade para o corpo e as relações (especificação mestra v6, incremento 7)
+
+- Quem está ferido, quem morreu e como cada um se sente pelo outro agora vem de um lugar só, o núcleo; antes, a trama e o núcleo podiam discordar (um personagem morto na história ainda "vivo" para as regras).
+- Contratos semânticos: `validarHistorico(obra.nucleoAPI)` confere todos os eventos, entidades e proposições da obra.
+- `auditarFontes: true` mede, a cada capítulo, onde a obra ainda guarda o mesmo fato em dois lugares.
+
 ## v4.6 · Armazenamento frio (especificação mestra v6, incremento 6)
 
 - `criarFrio(await baseFrioArquivo(caminho))` (Node) ou `baseOPFS(handle)` (Worker do navegador), passado em `opcoes.frio`: o conteúdo de lembranças antigas sai da RAM e volta por leitura direta quando é preciso. Funciona com checkpoint.

@@ -769,3 +769,4 @@ export { armazenamentoMemoria, armazenamentoArquivos, armazenamentoIndexedDB, cr
 export { codificar, decodificar, criarCheckpointer, mapaDeIdentidade, fabricar, exporEstado, FORMATO_CHECKPOINT } from './serializacao.js';
 export { VERSAO_CHECKPOINT } from './obra.js';
 export { criarFrio, baseMemoria as baseFrioMemoria, baseArquivo as baseFrioArquivo, baseOPFS } from './frio.js';
+export { validarEvento, validarEntidade, validarHistorico, proposicaoDe, validarProposicao, CLASSES_ENTIDADE, PAPEIS_TEMATICOS, MODALIDADES } from './contratos.js';

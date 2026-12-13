@@ -151,7 +151,7 @@ export const EVENTOS = [
     textos: ['A conversa mudou de rumo com a chegada, e ninguém reclamou.', 'Com mais gente ali, o assunto ficou mais leve, ou pelo menos pareceu.'] },
   { id: 'mensagem', tipo: 'informação', papel: null, pre: (s) => s.amb.some((a) => ['casa', 'escola'].includes(a)), efeito: () => {}, libera: ['investigar-origem'],
     textos: [{ t: 'Um mensageiro deixou um recado na porta e foi embora antes que perguntassem de quem era.', pista: 'o recado deixado na porta' }, { t: 'Alguém tinha deixado um recado sob a porta: poucas palavras, nenhuma assinatura.', pista: 'o recado sem assinatura' }] },
-  { id: 'objeto-sumiu', tipo: 'mistério', papel: 'coisa.portatil', pre: (s, o) => !o.dono && !o.estado.sumiu && o.vezes >= 2 && !['nat', 'veg', 'fixo', 'pass'].some((c) => o.n.cl.includes(c)), efeito: (s, o) => { o.estado.sumiu = true; }, libera: ['investigar-origem', 'objeto-volta'],
+  { id: 'objeto-sumiu', tipo: 'mistério', papel: 'coisa.portatil', pre: (s, o, donoDe = (x) => x.dono) => !donoDe(o) && !o.estado.sumiu && o.vezes >= 2 && !['nat', 'veg', 'fixo', 'pass'].some((c) => o.n.cl.includes(c)), efeito: (s, o) => { o.estado.sumiu = true; }, libera: ['investigar-origem', 'objeto-volta'],
     textos: ['{O} não estava mais onde ele lembrava de ter visto.', 'Procurou {O} com os olhos: tinha sumido.'] },
   { id: 'objeto-volta', tipo: 'mistério', papel: 'coisa.portatil', pre: (s, o) => o.estado.sumiu, efeito: (s, o) => { o.estado.sumiu = false; }, libera: [],
     textos: ['{O}, que tinha sumido, estava de volta no lugar — como se nunca tivesse saído.', 'E lá estava {O} de novo, sem explicação.'] },
@@ -187,7 +187,9 @@ export function funcaoDe(f) {
 /**
  * @param U universo (lugares, elenco) · @param rnd · @param NOMES nomes da prosa · @param nomesDe (amb, cls) → nomes
  */
-export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 14, limiteCap = 999, genero = 'realista', orcamentoExcecoes = 3, frio = null }) {
+export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 14, limiteCap = 999, genero = 'realista', orcamentoExcecoes = 3, frio = null, posseDe = null }) {
+  // v4.7 · BUG-032: com núcleo, quem carrega uma coisa é o que o núcleo diz (posseDe); sem ele, o campo da instância
+  const donoDe = (i) => (posseDe ? posseDe(i) : i.dono);
   const lugares = new Map(); // nome → {nome, amb, tracos, inv: Map(s → inst), visitas, zonas}
   const sit = { lugar: null, hora: 'manha', clima: 'seco', cap: 0, tipoCena: null, presentes: ['G'], pistas: [], aberto: false };
   const linha = []; // EV6: linha do tempo causal
@@ -238,7 +240,7 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
       if (i.attr.cera !== undefined && acesaSer(i, { sit })) { if (afetar(i, 'cera', -6, 'queimou acesa', sit.cap)) contagem.atributosMudados++; }
     }
     // S4: o que a pessoa carrega vai junto
-    for (const [, x] of lugares) for (const [s, i] of x.inv) if (i.dono && presentes.includes(i.dono) && x !== Lx) { x.inv.delete(s); Lx.inv.set(s, i); }
+    for (const [, x] of lugares) for (const [s, i] of x.inv) if (donoDe(i) && presentes.includes(donoDe(i)) && x !== Lx) { x.inv.delete(s); Lx.inv.set(s, i); }
     // numa revisita, o lugar pode ganhar uma coisa nova (a vida continua), sem passar do teto
     if (Lx.visitas > 1 && Lx.inv.size < CAP_INV && rnd() < 0.3) { const c = nomesDe(L.amb).filter((n) => !Lx.inv.has(n.s)); if (c.length) instanciar(Lx, c[Math.floor(rnd() * c.length)]); }
     return Lx;
@@ -340,11 +342,12 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
   /** Efeito de um verbo da prosa sobre a instância (acender/apagar/abrir/fechar/quebrar/pegar/largar). */
   function efeitoVerbo(inf, i, quem) {
     if (!i?.estado) return;
-    { const a0 = i.estado.aceso, b0 = i.estado.aberto, d0 = i.dono; registrarDesfazer(() => { i.estado.aceso = a0; i.estado.aberto = b0; i.dono = d0; }); }
-    aoEfeito?.(inf, i, quem, L0()?.nome);
+    { const a0 = i.estado.aceso, b0 = i.estado.aberto, d0 = i.dono; registrarDesfazer(() => { i.estado.aceso = a0; i.estado.aberto = b0; if (!posseDe) i.dono = d0; }); }
+    // v4.7 · BUG-032: o núcleo é a autoridade — se ele recusou o acontecimento (restrição obrigatória), o mundo não muda
+    if (aoEfeito?.(inf, i, quem, L0()?.nome) === false) return;
     if (/^acender/.test(inf)) i.estado.aceso = true; else if (/^apagar/.test(inf)) i.estado.aceso = false;
     else if (/^abrir/.test(inf)) i.estado.aberto = true; else if (/^fechar/.test(inf)) i.estado.aberto = false;
-    else if (/^(pegar|segurar|guardar|recolher|esconder|erguer)/.test(inf)) i.dono = quem; else if (/^(largar|devolver|chutar|espalhar)/.test(inf)) i.dono = null;
+    else if (!posseDe && /^(pegar|segurar|guardar|recolher|esconder|erguer)/.test(inf)) i.dono = quem; else if (!posseDe && /^(largar|devolver|chutar|espalhar)/.test(inf)) i.dono = null; // com núcleo, o evento emitido acima já é a mudança
   }
 
   // ── EV · eventos disponíveis, cadeias e relógios
@@ -356,7 +359,7 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
       if (!liberados.has(e.id) && e.id !== 'colher-plantado') continue;
       if (ACASO.has(e.id) && nAcaso >= 2) continue; // K3: limite de acaso por capítulo
       if (!e.papel) { if (e.pre(s, null)) r.push({ e, o: null }); continue; }
-      for (const i of Lx.inv.values()) if (i.tipos.some((t) => ancestrais(t).includes(e.papel)) && e.pre(s, i)) { r.push({ e, o: i }); }
+      for (const i of Lx.inv.values()) if (i.tipos.some((t) => ancestrais(t).includes(e.papel)) && e.pre(s, i, donoDe)) { r.push({ e, o: i }); }
     }
     return r;
   }
@@ -432,7 +435,7 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
     return memCompleta(c[0]);
   }
   function ficha(id, extra = {}) {
-    const posses = []; for (const x of lugares.values()) for (const i of x.inv.values()) if (i.dono === id) posses.push(i.s);
+    const posses = []; for (const x of lugares.values()) for (const i of x.inv.values()) if (donoDe(i) === id) posses.push(i.s);
     return { tem: { posses, ...extra.tem }, deve: extra.deve || [], precisa: extra.precisa || null, quer: extra.quer || [], lembra: (memorias[id] || []).slice(-8).map((e) => `cap. ${e.cap}, ${e.lugar}: ${e.oque} (${e.resultado || '—'})`), crencas: extra.crencas || [] };
   }
 
@@ -440,11 +443,11 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
   function expor(chave) { if (leitorSabe.has(chave)) return false; leitorSabe.add(chave); contagem.exposicoes++; return true; }
 
   // ── B · consultas
-  function onde(nomeCoisa) { const r = []; for (const x of lugares.values()) { const i = x.inv.get(nomeCoisa); if (i) r.push({ lugar: x.nome, zona: i.zona, dono: i.dono ? P[i.dono]?.nome || i.dono : null, estado: i.estado }); } return r; }
+  function onde(nomeCoisa) { const r = []; for (const x of lugares.values()) { const i = x.inv.get(nomeCoisa); if (i) r.push({ lugar: x.nome, zona: i.zona, dono: donoDe(i) ? P[donoDe(i)]?.nome || donoDe(i) : null, estado: i.estado }); } return r; }
   function exportar() {
     return {
       situacao: { lugar: sit.lugar, hora: sit.hora, clima: sit.clima, pistasAbertas: sit.pistas.map((p) => p.p) },
-      lugares: [...lugares.values()].map((x) => ({ nome: x.nome, visitas: x.visitas, aberto: x.aberto, inventario: [...x.inv.values()].map((i) => ({ nome: i.pl ? i.n.p : i.s, singular: i.s, tipos: i.tipos, atributo: i.adjs?.join(', ') || null, zona: i.zona, dono: i.dono ? P[i.dono]?.nome || i.dono : null, estado: Object.fromEntries(Object.entries(i.estado).filter(([, v]) => v !== undefined)), classe: i.classe, linhagem: i.R?.linhagem, atributos: i.attr ? Object.fromEntries(Object.entries(i.attr).map(([k, v]) => [k, Math.round(v)])) : null, historico: i.historico?.slice(-6), comportamentos: i.R ? Object.keys(i.R.comportamentos) : [], citado: i.vezes, proporciona: Object.keys(affordancesDe(i.n)).slice(0, 8) })) })),
+      lugares: [...lugares.values()].map((x) => ({ nome: x.nome, visitas: x.visitas, aberto: x.aberto, inventario: [...x.inv.values()].map((i) => ({ nome: i.pl ? i.n.p : i.s, singular: i.s, tipos: i.tipos, atributo: i.adjs?.join(', ') || null, zona: i.zona, dono: donoDe(i) ? P[donoDe(i)]?.nome || donoDe(i) : null, estado: Object.fromEntries(Object.entries(i.estado).filter(([, v]) => v !== undefined)), classe: i.classe, linhagem: i.R?.linhagem, atributos: i.attr ? Object.fromEntries(Object.entries(i.attr).map(([k, v]) => [k, Math.round(v)])) : null, historico: i.historico?.slice(-6), comportamentos: i.R ? Object.keys(i.R.comportamentos) : [], citado: i.vezes, proporciona: Object.keys(affordancesDe(i.n)).slice(0, 8) })) })),
       linhaDoTempo: linha,
       memorias: Object.fromEntries(Object.entries(memorias).map(([id, m]) => [P[id]?.nome || id, m.slice(-60)])), // exportação mostra os 60 últimos; o total fica em memoriasTotal
       memoriasTotal: Object.fromEntries(Object.entries(memorias).map(([id, m]) => [P[id]?.nome || id, (memoriasFora[id] || 0) + m.length])),
