@@ -690,6 +690,11 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.6 · Armazenamento frio (especificação mestra v6, incremento 6)
+
+- `criarFrio(await baseFrioArquivo(caminho))` (Node) ou `baseOPFS(handle)` (Worker do navegador), passado em `opcoes.frio`: o conteúdo de lembranças antigas sai da RAM e volta por leitura direta quando é preciso. Funciona com checkpoint.
+- No site, o modo em segundo plano usa um arquivo temporário do navegador (OPFS) para isso.
+
 ## v4.5 · Memória consultada por índice (especificação mestra v6, incremento 5)
 
 - A memória de cada personagem tem índice: a consulta olha só o que pode entrar entre os melhores; o resultado é o mesmo, mais rápido (até 4,6 vezes entre 120 mil episódios) e com menos memória.

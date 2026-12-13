@@ -2,7 +2,25 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
-## Incremento 5 · 2026-12-13 · v4.5.0 · Recuperação por índice (P02-F) e mais memória fora da RAM (BUG-031)
+## Incremento 6 · 2026-12-13 · v4.6.0 · Armazenamento frio síncrono (BUG-031, P02-B)
+
+**Tarefas:** P02-B continua integrada (agora com armazenamento síncrono); BUG-031 em implementação — continua aberto, ver os números.
+
+**O que foi feito:**
+- `engine/src/frio.js`: armazenamento só de acréscimo com leitura síncrona. Na RAM fica só o índice (chave → posição e tamanho). Três bases com a mesma interface: memória (testes; sem economia), arquivo no Node (descritor aberto, leitura e escrita síncronas) e OPFS no navegador (FileSystemSyncAccessHandle, dentro de um Worker).
+- Checkpoint consistente: como o arquivo só cresce, o checkpoint guarda o índice e o tamanho; a retomada corta o arquivo naquele tamanho (na base em memória, o conteúdo vai junto no checkpoint). Testado com arquivo real: escreve depois do checkpoint, restaura, e o que veio depois some.
+- Episódios da memória dos personagens: os antigos guardam na RAM só o que a recuperação pontua (capítulo, importância, emoção, revisões, pendência, tamanho, lugar, companhia); o conteúdo vai para o frio e volta por leitura síncrona só para os episódios devolvidos (a lembrança narrada usa isso durante a geração).
+- Memórias do mundo que ainda podem virar lembrança, fora das 60 recentes: mesma divisão.
+- Site: o modo "em segundo plano" (Worker) abre um arquivo temporário no OPFS para o frio e grava as páginas no IndexedDB quando a obra usa janela de memória; o arquivo é apagado no fim.
+- `observabilidade` passa a informar a janela, as páginas, o que foi para o frio e as estatísticas do frio.
+
+**Verificação:** obra idêntica à v4.5 sem janela; com janela + frio, texto e resumo idênticos (4 configurações); retomada idêntica com o mesmo arquivo de frio; teste do site: frio OPFS no Worker com texto idêntico.
+
+**Números, honestamente:** 300 capítulos (modo leve, janela 6, frio em arquivo): heap 21 MB no cap. 50 → 34 MB no cap. 300, ou seja, ≈ 0,05 MB por capítulo — praticamente o mesmo de antes. O frio guardou só 276 KB em 300 capítulos: os episódios e as memórias eram uma parte pequena do que cresce. A primeira versão lia o frio para cada candidato pontuado (83 mil leituras); corrigido para ler só o resultado (2,2 mil leituras).
+
+**O que ainda cresce e por quê:** objetivos (inclusive encerrados, referenciados por preparações, arcos da saga e motivações de outros módulos), entidades e instâncias do núcleo, relações abertas, contagens de uso de moldes de frase (chaves de texto), planos e ritmo da narrativa. Cada uma dessas é segurada por referências cruzadas entre módulos — tirar da RAM exige uma fonte única de estado com identificadores em vez de objetos compartilhados, que é a fase P03 (BUG-032). O BUG-031 depende disso.
+
+ 2026-12-13 · v4.5.0 · Recuperação por índice (P02-F) e mais memória fora da RAM (BUG-031)
 
 **Tarefas:** P01-BUG-029 **concluída** (Top-K agora com índice invertido); P02-F validada (fecha quando P02-C fechar, que depende de P02-B e do BUG-031); BUG-031 continua em implementação.
 

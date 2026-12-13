@@ -768,3 +768,4 @@ export { restaurarNucleo, ESTADOS_ACAO, CONDICOES as CONDICOES_NUCLEO, EFEITOS a
 export { armazenamentoMemoria, armazenamentoArquivos, armazenamentoIndexedDB, criarCacheLRU, SemEspaco } from './armazenamento.js';
 export { codificar, decodificar, criarCheckpointer, mapaDeIdentidade, fabricar, exporEstado, FORMATO_CHECKPOINT } from './serializacao.js';
 export { VERSAO_CHECKPOINT } from './obra.js';
+export { criarFrio, baseMemoria as baseFrioMemoria, baseArquivo as baseFrioArquivo, baseOPFS } from './frio.js';

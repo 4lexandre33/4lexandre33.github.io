@@ -16,7 +16,8 @@ import { gerador } from './escritor.js';
 import { exporEstado, escalarRng, criarCheckpointer, fabricar } from './serializacao.js';
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
-export const VERSAO_CHECKPOINT = '4.5.0';
+import { criarFrio } from './frio.js';
+export const VERSAO_CHECKPOINT = '4.6.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario } from './pacotes.js';
 import { criarAplicador } from './aprendizado.js';
@@ -352,7 +353,10 @@ export function* gerarObra(opcoes = {}) {
   if (VIAJ) { const v = VIAJ.identidade; Object.assign(P.G, { nome: v.nome, genero: v.genero, apelidos: v.apelidos, voz: v.voz, tracos: v.tracos, excecoes: v.excecoes, ferido: VIAJ.ferimentos.ferido, energia: VIAJ.ferimentos.energia, saber: new Set(VIAJ.conhecimentos), inventario: VIAJ.inventario, ausentes: VIAJ.ausentes, objetivosAnteriores: VIAJ.objetivos, memoriasAnteriores: VIAJ.memorias, viajante: true }); }
   // Fase 2: núcleo semântico — IDs, histórico de eventos imutável, projeção, grafo, regras (não usa o gerador aleatório)
   const NUC = criarNucleo({ universo: U.nome, personagens: P });
-  const MEM = criarMemoria({ nucleo: NUC }); // Fase 3: memória hierárquica sobre o histórico do núcleo
+  // v4.6 · BUG-031: armazenamento frio síncrono (opcoes.frio: criarFrio(baseArquivo(...)) no Node, baseOPFS no Worker);
+  // com janela de memória e sem frio dado, um frio em memória mantém o mesmo comportamento (sem economia)
+  const FRIO = opcoes.frio || (LIM.historicoEmMemoria ? criarFrio() : null);
+  const MEM = criarMemoria({ nucleo: NUC, frio: FRIO }); // Fase 3: memória hierárquica sobre o histórico do núcleo
   // Fase 4: agentes BDI (necessidades, personalidade, GOAP, teoria da mente, relações em 18 dimensões, simulação fora de cena)
   const SIMULADOS = LIM.agentesDetalhados >= 99 ? null : ['A', 'A2', 'X', 'M', 'B', 'B2', ...Object.keys(P)].filter((k, i, a) => k !== 'G' && P[k] && a.indexOf(k) === i).slice(0, LIM.agentesDetalhados);
   const AG = criarAgentes({ P, nucleo: NUC, semente: `${opcoes.semente ?? ''}|${U.nome}`, simulados: SIMULADOS, fatorPlanejamento: LIM.fatorPlanejamento });
@@ -518,7 +522,7 @@ export function* gerarObra(opcoes = {}) {
   const G = criarProsa(rnd, escolher, { sentimento: () => AF.sentimentoAtual('G'), corpo: () => AF.corpoAtual('G'), humor: () => AF.valencia('G'),
     ordenarObjetos: SEM_LING ? null : (v, cand) => ordenarPorColocacao(v, cand), escolheuObjeto: (v, n) => { const k = colocacao(v, n.s).classe; LING.colocacoes[k] = (LING.colocacoes[k] || 0) + 1; } });
   // Parte 25: o mundo como banco de dados — inventário persistente, requisitos, eventos, memória, exposição
-  const MW = criarMundo({ U, rnd: RNG('mundo'), NOMES: null, nomesDe: nomesDoAmbiente, P, genero: opcoes.genero || U.genero || 'realista', ...(opcoes.experimento?.capInv ? { capInv: opcoes.experimento.capInv } : {}), ...(opcoes.experimento?.limiteCap ? { limiteCap: opcoes.experimento.limiteCap } : {}) });
+  const MW = criarMundo({ frio: FRIO, U, rnd: RNG('mundo'), NOMES: null, nomesDe: nomesDoAmbiente, P, genero: opcoes.genero || U.genero || 'realista', ...(opcoes.experimento?.capInv ? { capInv: opcoes.experimento.capInv } : {}), ...(opcoes.experimento?.limiteCap ? { limiteCap: opcoes.experimento.limiteCap } : {}) });
   const EXP = opcoes.experimento || {};
   sitRef = MW.sit;
   // Parte 27: relógio da história, presença, consequências agendadas, mentiras, prenúncios
@@ -583,7 +587,7 @@ export function* gerarObra(opcoes = {}) {
     objLidos: [() => objLidos, (x) => { objLidos = x; }], sitRef: [() => sitRef, (x) => { sitRef = x; }], capAtual: [() => capAtual, (x) => { capAtual = x; }],
     barradosK3: [() => barradosK3, (x) => { barradosK3 = x; }], local: [() => local, (x) => { local = x; }], arquivadosAte: [() => arquivadosAte, (x) => { arquivadosAte = x; }], compactadosAte: [() => compactadosAte, (x) => { compactadosAte = x; }],
     ...Object.fromEntries(Object.entries(RNGS).map(([k, r]) => ['rng:' + k, escalarRng(r)])) });
-  const SISTEMAS = { NUC, MEM, AG, NI, GC, CAS, E, AF, MOT, OB, SG, DISC, DLG, DIV, FOC, G, MW, REL, RD, MT, ...(APR ? { APR } : {}), OBRA: ESTADO_OBRA };
+  const SISTEMAS = { NUC, MEM, AG, NI, GC, CAS, E, AF, MOT, OB, SG, DISC, DLG, DIV, FOC, G, MW, REL, RD, MT, ...(APR ? { APR } : {}), ...(FRIO ? { FRIO } : {}), OBRA: ESTADO_OBRA };
   const CKA = Math.max(0, Math.floor(Number(opcoes.checkpointACada) || 0));
   const CTRL = opcoes.controle || null; // v4.3: { checkpoint, parar } — pedido do chamador (ex.: botão parar do site)
   const CKP = !(CKA || opcoes.retomar || CTRL) ? null : criarCheckpointer({ sistemas: SISTEMAS, estaticos: dadosDoMotor(), classes: { Objetivos }, versao: VERSAO_CHECKPOINT, referencias: { classe: resolverClasse }, fabricas: { ...FAB, ...E.FABRICAS, ...SG.FABRICAS, ...AG.FABRICAS, ...NI.FABRICAS } });
@@ -597,9 +601,11 @@ export function* gerarObra(opcoes = {}) {
     if (saem.length) { GC.esquecer(saem); OBS.eventosPaginados = (OBS.eventosPaginados || 0) + saem.length; const pags = new Map(); for (const ev of saem) (pags.get(ev.instante.cap) || pags.set(ev.instante.cap, []).get(ev.instante.cap)).push(ev);
       for (const [cp, evs] of pags) arquivarPagina('historico', pad(cp), { capitulo: cp, eventos: evs }); }
     const rels = NUC.paginarRelacoes(ate); if (rels.length) { OBS.relacoesPaginadas = (OBS.relacoesPaginadas || 0) + rels.length; arquivarPagina('relacoes', pad(ate), { ateCapitulo: ate, relacoes: rels }); }
+    OBS.episodiosNoFrio = (OBS.episodiosNoFrio || 0) + MEM.esfriar(ate);
     const tObj = E.O.compactarLog(ate, objLidos); const rsm = MEM.compactar(ate); if (tObj.length || rsm.length) arquivarPagina('objetivos', pad(ate), { ateCapitulo: ate, transicoes: tObj, resumos: rsm });
     const rds = RD.compactar(ate); if (rds.questoes.length || rds.selecoes.length || rds.consequencias.length) arquivarPagina('rede', pad(ate), { ateCapitulo: ate, ...rds });
     const ags = AG.compactar(ate); const mws = MW.compactar(ate); const afs = AF.compactar(ate); if (ags.acoes.length || ags.aprendizados.length || ags.relacoes.length || mws.length || afs.length) arquivarPagina('personagens', pad(ate), { ateCapitulo: ate, ...ags, memoriasDoMundo: mws, emocoes: afs });
+    OBS.memoriasNoFrio = (OBS.memoriasNoFrio || 0) + MW.esfriar(ate); // depois de compactar: só as que ainda podem virar lembrança
     const ctr = NI.compactar(ate); const cvs = DLG.compactar(ate); if (ctr.length || cvs.length) arquivarPagina('cenas', pad(ate), { ateCapitulo: ate, contratos: ctr, conversas: cvs });
     // capítulos: o texto vai para o armazenamento; na memória fica o que a obra ainda consulta (plano, desfechos, contagens)
     for (; compactadosAte < capitulos.length && capitulos[compactadosAte].numero <= ate; compactadosAte++) {
@@ -1321,7 +1327,7 @@ export function* gerarObra(opcoes = {}) {
     marcar('fecho');
     { const ult = capitulos[capitulos.length - 1]; HASHES.push(hashTexto(ult.texto)); OBS.porCapitulo.push({ cap: c + 1, ms: Date.now() - OBS.t0Cap, palavras: ult.palavras, eventos: NUC.totalEventos() - idxEvCap });
       if ((c + 1) % 25 === 0 && typeof process !== 'undefined' && process.memoryUsage) OBS.memoriaMB.push({ cap: c + 1, heapMB: Math.round(process.memoryUsage().heapUsed / 1e6) });
-      if (LIM.snapshotACada && (c + 1) % LIM.snapshotACada === 0 && (opcoes.aoSnapshot || ARM)) { OBS.snapshots++; const salvoLeve = ({ tipo: 'motor-narrativo/obra', versaoSalvo: VERSAO_SALVO, versaoMotor: VERSAO_CHECKPOINT, salvoEm: null, leve: true, opcoes: JSON.parse(JSON.stringify(Object.fromEntries(Object.entries(opcoes).filter(([k, v]) => typeof v !== 'function' && !['armazenamento', 'modeloLinguagem', 'retomar', 'controle', '_ecoCheckpoint'].includes(k) && !(v && typeof v === 'object' && typeof v.pontuar === 'function'))))), capitulosPlanejados: nCap, capitulosGerados: c + 1, hashes: [...HASHES], capitulos: [] }); opcoes.aoSnapshot?.(salvoLeve); if (ARM) { gravarArm('salvos', pad(c + 1), salvoLeve); gravarArm('nucleo', pad(c + 1), NUC.exportarEstado()); } } }
+      if (LIM.snapshotACada && (c + 1) % LIM.snapshotACada === 0 && (opcoes.aoSnapshot || ARM)) { OBS.snapshots++; const salvoLeve = ({ tipo: 'motor-narrativo/obra', versaoSalvo: VERSAO_SALVO, versaoMotor: VERSAO_CHECKPOINT, salvoEm: null, leve: true, opcoes: JSON.parse(JSON.stringify(Object.fromEntries(Object.entries(opcoes).filter(([k, v]) => typeof v !== 'function' && !['armazenamento', 'modeloLinguagem', 'retomar', 'controle', '_ecoCheckpoint', 'frio'].includes(k) && !(v && typeof v === 'object' && typeof v.pontuar === 'function'))))), capitulosPlanejados: nCap, capitulosGerados: c + 1, hashes: [...HASHES], capitulos: [] }); opcoes.aoSnapshot?.(salvoLeve); if (ARM) { gravarArm('salvos', pad(c + 1), salvoLeve); gravarArm('nucleo', pad(c + 1), NUC.exportarEstado()); } } }
     yield capitulos[capitulos.length - 1];
     if (LIM.capitulosEmMemoria) for (let k = arquivadosAte; k < capitulos.length - LIM.capitulosEmMemoria; k++, arquivadosAte = k) { const x = capitulos[k]; if (x.arquivado) continue; opcoes.arquivar?.({ numero: x.numero, titulo: x.titulo, texto: x.texto, frases: x.frases, palavras: x.palavras }); gravarArm('capitulos', pad(x.numero), { numero: x.numero, titulo: x.titulo, texto: x.texto, frases: x.frases, palavras: x.palavras, hash: HASHES[k] }); x.hash = HASHES[k]; x.resumo = x.texto.slice(x.titulo.length + 1, x.titulo.length + 241).trim(); x.texto = ''; x.frases = []; x.arquivado = true; OBS.arquivados++; } // v4.0 · paginação
     // Z2: modo leve (obras muito longas): depois de entregue, o capítulo guarda só o texto e as frases de núcleo
@@ -1398,7 +1404,7 @@ export function* gerarObra(opcoes = {}) {
   const criatividade = { figurantesNomeados: CRIA ? CRIA.gerados.map(({ nome, genero, oficio, funcao, origem, regras }) => ({ nome, genero, oficio, funcao, origem, regras })) : null, ideias: compor({ P, U, rnd: gerador(String(opcoes.semente ?? 'obra') + '|ideias'), n: 3 }) };
   const aprendizado = APR ? { versao: APR.versao, construcoesRejeitadas: APR.rejeitadas, regras: APR.regras, ...APR.stats } : null;
   const totMs = OBS.porCapitulo.reduce((x, y) => x + y.ms, 0);
-  const observabilidade = { limites: LIM, tempoTotalMs: totMs, msPorCapitulo: +(totMs / Math.max(1, OBS.porCapitulo.length)).toFixed(0), fases: OBS.fases, porCapitulo: OBS.porCapitulo.slice(-200), memoriaMB: OBS.memoriaMB, rejeicoesPorMotivo: OBS.motivos, rejeitadasAmostra: OBS.rejeitadas, orcamentoEstourado: OBS.orcamentoEstourado, vazamentos: OBS.vazamentos ? { ...OBS.vazamentos, emissoes: emissoesEmTentativa } : null, capitulosArquivados: OBS.arquivados, snapshots: OBS.snapshots, hashes: HASHES, eventos: NUC.totalEventos() };
+  const observabilidade = { limites: LIM, tempoTotalMs: totMs, msPorCapitulo: +(totMs / Math.max(1, OBS.porCapitulo.length)).toFixed(0), fases: OBS.fases, porCapitulo: OBS.porCapitulo.slice(-200), memoriaMB: OBS.memoriaMB, rejeicoesPorMotivo: OBS.motivos, rejeitadasAmostra: OBS.rejeitadas, orcamentoEstourado: OBS.orcamentoEstourado, vazamentos: OBS.vazamentos ? { ...OBS.vazamentos, emissoes: emissoesEmTentativa } : null, capitulosArquivados: OBS.arquivados, snapshots: OBS.snapshots, hashes: HASHES, eventos: NUC.totalEventos(), ...(JANELA_MEM ? { janelaMemoria: JANELA_MEM, paginas: OBS.paginas || 0, eventosPaginados: OBS.eventosPaginados || 0, relacoesPaginadas: OBS.relacoesPaginadas || 0, episodiosNoFrio: OBS.episodiosNoFrio || 0, memoriasNoFrio: OBS.memoriasNoFrio || 0, frio: FRIO?.estatisticas() || null } : {}), ...(OBS.retomadaEm != null ? { retomadaEm: OBS.retomadaEm } : {}), checkpoints: OBS.checkpoints || 0 };
   const multiverso = VIAJ ? { viajante: VIAJ.identidade.nome, origem: VIAJ.origem.nome, destino: U.nome, relatorio: VIAJ.relatorio } : null;
   const canone = { ...avaliarCanone(U.eventosCanonicos, capitulos, { nivel: NIVEL_CANONE }), inseridosNoPlano: CANONE_PLANO.inseridos };
   const saida = { universo: U.nome, universoId: U.id, versaoPacote: U.versao, multiverso, canone, aprendizado, criatividade, observabilidade, nucleo, memoria, agentes, narrativa, linguagem, critica, rede, metas, capitulos, registro, estado, objetivos, afeto, mundo, narrador, arco, continuidade, personagens: aliases, palavras: capitulos.reduce((s, c) => s + c.palavras, 0) };

@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-13 · v4.6.0 · Especificação mestra v6, incremento 6 (armazenamento frio síncrono)
+
+Armazenamento só de acréscimo com leitura síncrona (memória, arquivo no Node, OPFS no Worker do navegador), consistente com o checkpoint. Episódios e memórias antigas guardam na RAM só o que a escolha usa. A memória total quase não mudou: o que ainda cresce está preso por referências entre módulos e depende da fase P03. Obra idêntica à v4.5.
+
 ## 2026-12-13 · v4.5.0 · Especificação mestra v6, incremento 5 (recuperação por índice)
 
 A memória dos personagens passou a ser consultada por índice invertido e blocos com cota superior: o resultado é exatamente o da varredura (teste de propriedade), mais rápido e com menos memória. Mais registros saem da RAM com a janela (agentes, emoções, perguntas narrativas, memórias do mundo). Obra idêntica à v4.4.

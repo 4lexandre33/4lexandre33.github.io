@@ -1,11 +1,11 @@
 {
- "gerado": "2026-12-13T22:48:37.992Z",
+ "gerado": "2026-12-13T23:20:07.503Z",
  "totais": {
-  "modulos": 78,
-  "linhas": 18175,
-  "kb": 1493,
-  "obraKB": 188.9,
-  "naGeracao": 47,
+  "modulos": 79,
+  "linhas": 18274,
+  "kb": 1500,
+  "obraKB": 189.9,
+  "naGeracao": 48,
   "foraDaGeracao": [
    "analiseobra.js",
    "armazenamento.js",
@@ -693,9 +693,23 @@
    "naGeracao": true,
    "exposto": true
   },
+  "frio.js": {
+   "linhas": 73,
+   "kb": 4.5,
+   "exportacoes": 3,
+   "imports": [],
+   "importadoPor": [
+    "index.js",
+    "obra.js"
+   ],
+   "responsabilidade": "Motor narrativo — v4.6 · Armazenamento frio síncrono (BUG-031).",
+   "mencoesTeste": 0,
+   "naGeracao": true,
+   "exposto": true
+  },
   "index.js": {
-   "linhas": 771,
-   "kb": 41.4,
+   "linhas": 772,
+   "kb": 41.5,
    "exportacoes": 8,
    "imports": [
     "intencoes.js",
@@ -784,7 +798,8 @@
     "nucleo.js",
     "armazenamento.js",
     "serializacao.js",
-    "obra.js"
+    "obra.js",
+    "frio.js"
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
@@ -900,8 +915,8 @@
    "exposto": true
   },
   "memoria.js": {
-   "linhas": 270,
-   "kb": 21.6,
+   "linhas": 281,
+   "kb": 22.6,
    "exportacoes": 9,
    "imports": [
     "serializacao.js"
@@ -992,8 +1007,8 @@
    "exposto": true
   },
   "mundo.js": {
-   "linhas": 478,
-   "kb": 41.5,
+   "linhas": 486,
+   "kb": 42.2,
    "exportacoes": 14,
    "imports": [
     "seres.js",
@@ -1063,14 +1078,15 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 1444,
-   "kb": 188.9,
+   "linhas": 1450,
+   "kb": 189.9,
    "exportacoes": 6,
    "imports": [
     "escritor.js",
     "serializacao.js",
     "objetivos.js",
     "estaticos.js",
+    "frio.js",
     "universos.js",
     "pacotes.js",
     "aprendizado.js",

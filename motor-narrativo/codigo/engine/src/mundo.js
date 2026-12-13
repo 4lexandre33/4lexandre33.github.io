@@ -187,7 +187,7 @@ export function funcaoDe(f) {
 /**
  * @param U universo (lugares, elenco) · @param rnd · @param NOMES nomes da prosa · @param nomesDe (amb, cls) → nomes
  */
-export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 14, limiteCap = 999, genero = 'realista', orcamentoExcecoes = 3 }) {
+export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 14, limiteCap = 999, genero = 'realista', orcamentoExcecoes = 3, frio = null }) {
   const lugares = new Map(); // nome → {nome, amb, tracos, inv: Map(s → inst), visitas, zonas}
   const sit = { lugar: null, hora: 'manha', clima: 'seco', cap: 0, tipoCena: null, presentes: ['G'], pistas: [], aberto: false };
   const linha = []; // EV6: linha do tempo causal
@@ -410,9 +410,17 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
   // v4.5 · BUG-031: sai o que de capítulos ≤ ateCap não pode mais virar lembrança (pouco importante ou já lembrado) e
   // não está entre os 60 últimos que o relatório mostra; a ordem dos que ficam não muda
   const memoriasFora = {};
+  // v4.6: memórias que ainda podem virar lembrança mas já saíram das 60 recentes guardam na RAM só o que a escolha usa
+  const MQ = new Set(['cap', 'lugar', 'com', 'importancia', 'lembrado', 'fk']); let memSeq = 0;
+  const memCompleta = (e) => (e?.fk != null && frio ? { ...frio.ler('mem', e.fk), ...e } : e);
+  function esfriar(ateCap) {
+    if (!frio) return 0; let n = 0;
+    for (const m of Object.values(memorias)) for (let i = 0; i < m.length - 60; i++) { const e = m[i]; if (e.fk != null || e.cap > ateCap) continue; const fria = {}; for (const k of Object.keys(e)) if (!MQ.has(k)) { fria[k] = e[k]; delete e[k]; } e.fk = ++memSeq; frio.gravar('mem', e.fk, fria); n++; }
+    return n;
+  }
   function compactar(ateCap) {
     const saem = [];
-    for (const [id, m] of Object.entries(memorias)) { const corte = m.length - 60; let k = 0; m.forEach((e, i) => { if (i < corte && e.cap <= ateCap && (e.lembrado || !(e.importancia >= 0.6))) { saem.push({ id, ...e }); memoriasFora[id] = (memoriasFora[id] || 0) + 1; } else m[k++] = e; }); m.length = k; }
+    for (const [id, m] of Object.entries(memorias)) { const corte = m.length - 60; let k = 0; m.forEach((e, i) => { if (i < corte && e.cap <= ateCap && (e.lembrado || !(e.importancia >= 0.6))) { saem.push({ id, ...memCompleta(e) }); memoriasFora[id] = (memoriasFora[id] || 0) + 1; } else m[k++] = e; }); m.length = k; }
     return saem;
   }
   function lembrancaPara(id, cap) {
@@ -421,7 +429,7 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
     if (!c.length) return null;
     c.sort((a, b) => b.importancia - a.importancia);
     c[0].lembrado = true; contagem.lembrancas++;
-    return c[0];
+    return memCompleta(c[0]);
   }
   function ficha(id, extra = {}) {
     const posses = []; for (const x of lugares.values()) for (const i of x.inv.values()) if (i.dono === id) posses.push(i.s);
@@ -448,7 +456,7 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
       orcamentoExcecoes: { limite: W2.orcamento.limite },
     };
   }
-  return exporEstado({ compactar, definirAoEfeito: (fn) => { aoEfeito = fn; }, registrarDesfazer, confirmarCandidato, desfazerCandidato, W2, pessoa, condicao, registrarExcecao, ambientePode, pessoaPode, acesa, exp: null, espiar: (n) => L0()?.inv.get(n.s) || null, sabe: (k) => leitorSabe.has(k), sit, lugares, entrar, aceitaNome, inst, permite, aplicar, possiveis, efeitoVerbo, disponiveis, acontecer, relogio, lembrar, lembrancaPara, ficha, expor, onde, exportar, situacao, contagem, avancarHora }, { lugares, sit, linha, liberados, memorias, memoriasFora, leitorSabe, contagem, JRN, pessoas, vistosBloq, W2, W, recentes, pendentesCadeia, plantados, liberadoPor, acasoPorCap }, { chegando: [() => chegando, (x) => { chegando = x; }] });
+  return exporEstado({ compactar, esfriar, definirAoEfeito: (fn) => { aoEfeito = fn; }, registrarDesfazer, confirmarCandidato, desfazerCandidato, W2, pessoa, condicao, registrarExcecao, ambientePode, pessoaPode, acesa, exp: null, espiar: (n) => L0()?.inv.get(n.s) || null, sabe: (k) => leitorSabe.has(k), sit, lugares, entrar, aceitaNome, inst, permite, aplicar, possiveis, efeitoVerbo, disponiveis, acontecer, relogio, lembrar, lembrancaPara, ficha, expor, onde, exportar, situacao, contagem, avancarHora }, { lugares, sit, linha, liberados, memorias, memoriasFora, MQ, leitorSabe, contagem, JRN, pessoas, vistosBloq, W2, W, recentes, pendentesCadeia, plantados, liberadoPor, acasoPorCap }, { chegando: [() => chegando, (x) => { chegando = x; }], memSeq: [() => memSeq, (x) => { memSeq = x; }] });
 }
 
 /** Consultas sobre um mundo exportado (B1): onde está X? quem sabe? o que dá para fazer? */

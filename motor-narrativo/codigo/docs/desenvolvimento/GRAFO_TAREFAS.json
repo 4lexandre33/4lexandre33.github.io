@@ -486,6 +486,16 @@
      "tipo": "teste",
      "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › P02-B parcial: janela de memória — histórico, relações, grafo causal, capítulos, crítica e contratos saem da RAM; obra e resumo idênticos",
      "data": "2026-12-13"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/persistencia/frio.test.js › grava, lê, regrava e apaga; o checkpoint corta o arquivo e o índice volta ao instante salvo",
+     "data": "2026-12-13"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/persistencia/frio.test.js › obra com janela e frio em arquivo: texto idêntico, episódios e memórias antigas fora da RAM, retomada idêntica com o mesmo arquivo",
+     "data": "2026-12-13"
     }
    ],
    "id": "P02-B",
@@ -3403,6 +3413,11 @@
     {
      "tipo": "teste",
      "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › P02-B parcial: janela de memória — histórico, relações, grafo causal, capítulos, crítica e contratos saem da RAM; obra e resumo idênticos",
+     "data": "2026-12-13"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/persistencia/frio.test.js › obra com janela e frio em arquivo: texto idêntico, episódios e memórias antigas fora da RAM, retomada idêntica com o mesmo arquivo",
      "data": "2026-12-13"
     }
    ],

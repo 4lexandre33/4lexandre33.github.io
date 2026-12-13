@@ -25,7 +25,7 @@ const RESULT_EMO = { sim: 0.4, simMas: 0.5, nao: 0.6, naoEPior: 0.9 };
 
 /** Os k melhores de uma lista sem ordenar a lista inteira (O(n·k), k pequeno). */
 export function topK(lista, k, cmp) { const out = []; for (const x of lista) { if (out.length < k) { out.push(x); out.sort(cmp); } else if (cmp(x, out[out.length - 1]) < 0) { out[out.length - 1] = x; out.sort(cmp); } } return out; }
-export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo = 30, pesos = PESOS_RELEVANCIA } = {}) {
+export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo = 30, pesos = PESOS_RELEVANCIA, frio = null } = {}) {
   const eps = []; // episódios de todos (cada um com dono): nunca removidos
   const porDono = new Map(); // id → índices em eps
   const df = new Map(); let somaLen = 0; // BM25 por dono seria mais fiel; global é suficiente e determinístico
@@ -39,6 +39,16 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
   const blocos = new Map(); // dono → [{ ini, imp, emo, pend, acc, capMax }] (máximos de cada bloco de TAM_BLOCO episódios)
   const pendentesDe = new Map(); // dono → idx dos episódios pendentes (o canal obrigatório pontua todos)
   const TAM_BLOCO = 64;
+  // v4.6 · BUG-031: episódios antigos guardam na RAM só o que a recuperação pontua; o resto (o que aconteceu, resultado,
+  // emoção, tema…) vai para o armazenamento frio e volta, por leitura síncrona, quando o episódio é devolvido
+  const QUENTES = new Set(['dono', 'idx', 'pos', 'cap', 'importancia', 'emo', 'revisoes', 'pendente', 'len', 'lugar', 'com', 'frio']);
+  let frioAte = 0;
+  const completo = (e) => (e.frio && frio ? { ...frio.ler('ep', e.idx), ...e } : e);
+  function esfriar(ateCap) {
+    if (!frio) return 0; let n = 0;
+    for (; frioAte < eps.length && eps[frioAte].cap <= ateCap; frioAte++) { const e = eps[frioAte]; const fria = {}; for (const k of Object.keys(e)) if (!QUENTES.has(k)) { fria[k] = e[k]; delete e[k]; } frio.gravar('ep', e.idx, fria); e.frio = true; n++; }
+    return n;
+  }
   const numAcc = (e) => 0.35 + 0.4 * e.importancia + 0.3 * e.emo + 0.1 * e.revisoes;
 
   /** Grava um episódio na memória de quem viveu (e de quem estava junto). */
@@ -109,7 +119,7 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
     const topo = topK(r, limite, melhor);
     const pend = topK(r.filter((x) => x.ep.pendente), Math.max(1, Math.ceil(limite / 3)), melhor);
     for (const x of pend) if (!topo.includes(x)) { const k = topo.length >= limite ? topo.findLastIndex((y) => !y.ep.pendente) : -1; if (k >= 0) topo.splice(k, 1, x); else if (topo.length < limite) topo.push(x); }
-    return topo.sort(melhor);
+    return topo.sort(melhor).map((x) => (x.ep.frio ? { ...x, ep: completo(x.ep) } : x)); // só o resultado volta do frio
   }
 
   /** Lembrança para a cena atual: o episódio mais relevante (com 3+ capítulos de idade), uma vez cada. */
@@ -118,8 +128,8 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
     // não conta aqui (o peso dela vai para a similaridade); para consultas do personagem, vale a fórmula padrão
     const r = recuperar(dono, { ...contexto, minIdade: 3 }, { limite: 8, pesos: PESOS_LEMBRANCA }).filter((x) => !lembrados.has(x.ep.idx) && x.ep.importancia >= 0.45 && x.comp.sim >= 0.2);
     if (!r.length || r[0].R < 0.35) return null;
-    const e = r[0].ep; lembrados.add(e.idx); e.revisoes++; const B = blocos.get(e.dono)?.[Math.floor(e.pos / TAM_BLOCO)]; if (B) B.acc = Math.max(B.acc, numAcc(e)); // a revisão aumenta a cota do bloco
-    return { ...e, relevancia: r[0].R, porque: r[0].comp };
+    const e = eps[r[0].ep.idx]; lembrados.add(e.idx); e.revisoes++; const B = blocos.get(e.dono)?.[Math.floor(e.pos / TAM_BLOCO)]; if (B) B.acc = Math.max(B.acc, numAcc(e)); // a revisão aumenta a cota do bloco
+    return { ...completo(e), relevancia: r[0].R, porque: r[0].comp };
   }
 
   /** Consolidação (15): resumo estruturado de um capítulo a partir do histórico do núcleo. */
@@ -183,7 +193,7 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
       episodica: { total: meus.length, acessiveis: meus.filter((e) => !arquivado(e, cap)).length, arquivados: meus.filter((e) => arquivado(e, cap)).length, poucoAcessiveis: meus.filter((e) => acessibilidade(e, cap) < 0.2).length },
       semantica: conhecimento(persId),
       procedural,
-      emocional: meus.filter((e) => e.emo >= 0.75).slice(-10).map((e) => ({ cap: e.cap, oque: e.oque, resultado: e.resultado, emocao: e.emocao })),
+      emocional: meus.filter((e) => e.emo >= 0.75).slice(-10).map(completo).map((e) => ({ cap: e.cap, oque: e.oque, resultado: e.resultado, emocao: e.emocao })),
       relacional,
       prospectiva: nucleo ? nucleo.consultas.objetivosAtivos(id) : [],
       narrativa: extras.narrativa || null,
@@ -196,10 +206,11 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
     gravar, recuperar, lembrancaPara, consolidar, buscarResumos, conhecimento, camadas, acessibilidade, arquivado,
     definirTrabalho(t) { Object.assign(trabalho, t); },
     get episodios() { return eps; }, get resumos() { return resumos; },
+    esfriar, episodio: (i) => (eps[i] ? completo(eps[i]) : null),
     compactar(ateCap) { let n = 0; while (n < resumos.length - 12 && resumos[n].cap <= ateCap) n++; // os 12 últimos ficam (o resumo da obra os mostra)
       resumosFora += n; return resumos.splice(0, n); }, // v4.4 · BUG-031
     exportar() { const cap = trabalho.cap; return { episodios: eps.length, porPersonagem: Object.fromEntries([...porDono.entries()].map(([k, v]) => [k, v.length])), arquivados: eps.filter((e) => arquivado(e, cap)).length, lembrancas: lembrados.size, lembrancasAntigas: [...lembrados].filter((i) => cap - eps[i].cap >= 10).length, resumos: resumosFora + resumos.length, pesos }; },
-  }, { eps, porDono, df, resumos, trabalho, lembrados, AGG, indice, blocos, pendentesDe }, { somaLen: [() => somaLen, (x) => { somaLen = x; }], lidosAgg: [() => lidosAgg, (x) => { lidosAgg = x; }], resumosFora: [() => resumosFora, (x) => { resumosFora = x; }] });
+  }, { eps, porDono, df, resumos, trabalho, lembrados, AGG, indice, blocos, pendentesDe }, { somaLen: [() => somaLen, (x) => { somaLen = x; }], lidosAgg: [() => lidosAgg, (x) => { lidosAgg = x; }], resumosFora: [() => resumosFora, (x) => { resumosFora = x; }], frioAte: [() => frioAte, (x) => { frioAte = x; }] });
 }
 
 // ───────── persistência (18) ─────────

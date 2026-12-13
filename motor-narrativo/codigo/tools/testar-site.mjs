@@ -253,6 +253,12 @@ console.log('v4.4 janela de memória:', await p5.evaluate(async () => { const M 
   const ig = o.capitulos.every((c, i) => c.hash ? c.hash === M.hashTexto(ref.capitulos[i].texto) : M.hashTexto(c.texto) === M.hashTexto(ref.capitulos[i].texto));
   const h = await A.listar('historico'); const pg = await A.get('historico', h[0]); const cap = await A.lerCapitulo?.(1);
   return `textos ${ig ? 'idênticos' : 'DIFERENTES'} · páginas de histórico no IndexedDB ${h.length} (1ª com ${pg?.eventos?.length} eventos) · eventos na memória ${o.nucleo.eventosEmMemoria}/${o.nucleo.eventos} · capítulo 1 lido de volta ${(await o.lerCapitulo(1))?.texto?.length > 100}`; }));
+console.log('v4.6 frio OPFS no worker:', await p5.evaluate(() => new Promise((ok) => { const M = window.MotorNarrativo; const op = { capitulos: 8, semente: 's46', palavras: 900, leve: true };
+  const ref = M.escreverObra(op).capitulos.map((c) => M.hashTexto(c.texto));
+  const w = new Worker(URL.createObjectURL(new Blob([document.getElementById('motor').textContent + '\n' + window.__trabalhoObra.toString() + '\nself.onmessage=function(e){trabalhoObra(e.data.op)}'], { type: 'text/javascript' })));
+  const t = setTimeout(() => ok('sem resposta do worker'), 300000);
+  w.onmessage = (e) => { if (e.data.progresso) return; clearTimeout(t); if (e.data.erro) return ok('ERRO ' + e.data.erro); const o = e.data.fim; const ig = o.capitulos.every((c, i) => (c.hash || M.hashTexto(c.texto)) === ref[i]); ok(`textos ${ig ? 'idênticos' : 'DIFERENTES'} · frio ${e.data.frio?.tipo} com ${e.data.frio?.registros} registros (${e.data.frio?.bytes} bytes) · episódios no frio ${o.observabilidade.episodiosNoFrio}`); };
+  w.postMessage({ op: { ...op, limites: { historicoEmMemoria: 2 } } }); })));
 console.log('nota do capítulo:', await p5.evaluate(() => document.getElementById('obQual').querySelector('summary')?.textContent));
 await p5.evaluate(() => document.getElementById('obAnalise').click());
 await p5.waitForFunction(() => document.querySelector('#obAnaliseOut table'), { timeout: 120000 });

@@ -1679,10 +1679,26 @@ function ligarFase8(o) {
 }
 /* geração em segundo plano: o mesmo motor num Web Worker; o texto sai igual ao da página (mesma semente) */
 let workerObra = null;
+/* v4.6 · BUG-031: no Worker, uma obra com janela de memória guarda o passado raramente lido num arquivo do OPFS com
+   acesso síncrono (o armazenamento frio) e as páginas no IndexedDB; no fim, o arquivo temporário é apagado */
+const TRABALHO_OBRA = async function trabalhoObra(op) {
+  var M = MotorNarrativo, h = null, dir = null, nome = null;
+  try {
+    if (op.limites && op.limites.historicoEmMemoria && self.navigator && navigator.storage && navigator.storage.getDirectory) {
+      try { dir = await navigator.storage.getDirectory(); nome = 'frio-' + Date.now() + '.bin'; var fh = await dir.getFileHandle(nome, { create: true }); h = await fh.createSyncAccessHandle(); op.frio = M.criarFrio(M.baseOPFS(h)); } catch (x) { h = null; }
+      try { op.armazenamento = M.armazenamentoIndexedDB('motor-narrativo-paginas'); } catch (x) {}
+    }
+    var it = M.gerarObra(op), r, n = 0; while (!(r = it.next()).done) { n++; postMessage({ progresso: n }); }
+    var frio = op.frio ? op.frio.estatisticas() : null;
+    postMessage({ fim: JSON.parse(JSON.stringify(r.value, function (k, v) { return v instanceof Set ? Array.from(v) : v instanceof Map ? Array.from(v) : v; })), frio: frio });
+  } catch (x) { postMessage({ erro: String((x && x.message) || x) }); }
+  finally { if (h) { try { h.close(); await dir.removeEntry(nome); } catch (x) {} } }
+};
+window.__trabalhoObra = TRABALHO_OBRA; // para o teste do site
 function gerarNoWorker(op, N) {
-  try { workerObra ||= new Worker(URL.createObjectURL(new Blob([$('motor').textContent + '\nself.onmessage=function(e){var op=e.data.op;try{var it=MotorNarrativo.gerarObra(op),r,n=0;while(!(r=it.next()).done){n++;postMessage({progresso:n})}postMessage({fim:JSON.parse(JSON.stringify(r.value,function(k,v){return v instanceof Set?Array.from(v):v instanceof Map?Array.from(v):v}))})}catch(x){postMessage({erro:String(x&&x.message||x)})}}'], { type: 'text/javascript' }))); } catch (e) { return false; }
+  try { workerObra ||= new Worker(URL.createObjectURL(new Blob([$('motor').textContent + '\n' + TRABALHO_OBRA.toString() + '\nself.onmessage=function(e){trabalhoObra(e.data.op)}'], { type: 'text/javascript' }))); } catch (e) { return false; }
   const t0 = performance.now(); $('obGo').disabled = true;
-  workerObra.onmessage = (e) => { const d = e.data; if (d.progresso) { $('obProg').textContent = `Escrevendo em segundo plano… capítulo ${d.progresso} de ${N} (a página continua livre)`; return; } $('obGo').disabled = false; if (d.erro) { $('obProg').textContent = 'Erro: ' + d.erro; return; } montarObra(d.fim, Math.round(performance.now() - t0)); guardarObra(d.fim); window.__obraWorker = d.fim; };
+  workerObra.onmessage = (e) => { const d = e.data; if (d.progresso) { $('obProg').textContent = `Escrevendo em segundo plano… capítulo ${d.progresso} de ${N} (a página continua livre)`; return; } $('obGo').disabled = false; if (d.erro) { $('obProg').textContent = 'Erro: ' + d.erro; return; } montarObra(d.fim, Math.round(performance.now() - t0)); guardarObra(d.fim); window.__obraWorker = d.fim; window.__frioWorker = d.frio; };
   workerObra.postMessage({ op }); return true;
 }
 function painelCritica(o) {

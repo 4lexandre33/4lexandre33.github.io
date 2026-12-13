@@ -589,6 +589,9 @@ var MotorNarrativo = (() => {
     avaliarCanone: () => avaliarCanone,
     avaliarQualidade: () => avaliarQualidade,
     bancoDePrototipos: () => bancoDePrototipos,
+    baseFrioArquivo: () => baseArquivo,
+    baseFrioMemoria: () => baseMemoria,
+    baseOPFS: () => baseOPFS,
     bigramas: () => bigramas,
     bracoDe: () => bracoDe,
     buscarOrdem: () => buscarOrdem,
@@ -637,6 +640,7 @@ var MotorNarrativo = (() => {
     criarDiversidade: () => criarDiversidade,
     criarEnredo: () => criarEnredo,
     criarFocalizacao: () => criarFocalizacao,
+    criarFrio: () => criarFrio,
     criarGrafoCausal: () => criarGrafoCausal,
     criarLRU: () => criarLRU,
     criarMemoria: () => criarMemoria,
@@ -854,7 +858,7 @@ var MotorNarrativo = (() => {
     const ids = /* @__PURE__ */ new Map();
     let n = 0;
     const nomeClasse = new Map(Object.entries(classes).map(([k, C2]) => [C2.prototype, k]));
-    const cod = (v, caminho) => {
+    const cod2 = (v, caminho) => {
       if (v === void 0) return { $u: 1 };
       if (typeof v === "number") {
         if (Number.isNaN(v)) return { $n: "NaN" };
@@ -868,7 +872,7 @@ var MotorNarrativo = (() => {
       }
       if (typeof v === "function") {
         const m = v[MARCA];
-        if (m) return { $f: m.nome, a: m.args.map((x, i) => cod(x, caminho + ".a" + i)) };
+        if (m) return { $f: m.nome, a: m.args.map((x, i) => cod2(x, caminho + ".a" + i)) };
         return { $k: caminho };
       }
       if (estaticos.has(v)) return { $p: estaticos.get(v) };
@@ -879,10 +883,10 @@ var MotorNarrativo = (() => {
       const pino = pinos.get(v);
       if (pino && Object.isFrozen(v) && !(v instanceof Map) && !(v instanceof Set)) return { $id: id, $p: pino };
       let corpo;
-      if (v instanceof Map) corpo = { $m: [...v].map(([k, x], i) => [cod(k, caminho + ".k" + i), cod(x, caminho + "." + String(k).slice(0, 20))]) };
-      else if (v instanceof Set) corpo = { $s: [...v].map((x, i) => cod(x, caminho + "[" + i + "]")) };
+      if (v instanceof Map) corpo = { $m: [...v].map(([k, x], i) => [cod2(k, caminho + ".k" + i), cod2(x, caminho + "." + String(k).slice(0, 20))]) };
+      else if (v instanceof Set) corpo = { $s: [...v].map((x, i) => cod2(x, caminho + "[" + i + "]")) };
       else if (v instanceof Date) corpo = { $d: v.getTime() };
-      else if (Array.isArray(v)) corpo = { $a: v.map((x, i) => cod(x, caminho + "[" + i + "]")) };
+      else if (Array.isArray(v)) corpo = { $a: v.map((x, i) => cod2(x, caminho + "[" + i + "]")) };
       else {
         const proto = Object.getPrototypeOf(v);
         let classe = null;
@@ -891,39 +895,39 @@ var MotorNarrativo = (() => {
           if (!classe) throw new Error(`instância de classe não registrada em ${caminho}: ${proto?.constructor?.name}`);
         }
         const o = {};
-        for (const k of Object.keys(v)) o[k] = cod(v[k], caminho + "." + k);
+        for (const k of Object.keys(v)) o[k] = cod2(v[k], caminho + "." + k);
         corpo = classe ? { $c: classe, o } : { $o: o };
       }
       return { $id: id, ...pino ? { $p: pino } : {}, ...corpo };
     };
-    return cod(raiz3, "$");
+    return cod2(raiz3, "$");
   }
   function decodificar(dado, { pinos = /* @__PURE__ */ new Map(), estaticos = /* @__PURE__ */ new Map(), classes = {}, fabricas = {}, referencias = {} } = {}) {
     const porId = /* @__PURE__ */ new Map();
     const ehObj = (x) => x && typeof x === "object";
-    const preencher2 = (alvo, corpo, dec2, fonte) => {
+    const preencher2 = (alvo, corpo, dec3, fonte) => {
       if (corpo.$m) {
         const velho = fonte instanceof Map ? new Map(fonte) : /* @__PURE__ */ new Map();
         alvo.clear();
         for (const [k, x] of corpo.$m) {
-          const kk = dec2(k);
-          alvo.set(kk, dec2(x, velho.get(kk)));
+          const kk = dec3(k);
+          alvo.set(kk, dec3(x, velho.get(kk)));
         }
       } else if (corpo.$s) {
         alvo.clear();
-        for (const x of corpo.$s) alvo.add(dec2(x));
+        for (const x of corpo.$s) alvo.add(dec3(x));
       } else if (corpo.$a) {
         const velho = Array.isArray(fonte) ? [...fonte] : [];
         alvo.length = 0;
-        corpo.$a.forEach((x, i) => alvo.push(dec2(x, velho[i])));
+        corpo.$a.forEach((x, i) => alvo.push(dec3(x, velho[i])));
       } else {
         const o = corpo.$o || corpo.o;
         const velho = ehObj(fonte) ? { ...fonte } : {};
         for (const k of Object.keys(alvo)) if (!(k in o)) delete alvo[k];
-        for (const [k, x] of Object.entries(o)) alvo[k] = dec2(x, velho[k]);
+        for (const [k, x] of Object.entries(o)) alvo[k] = dec3(x, velho[k]);
       }
     };
-    const dec = (v, atual) => {
+    const dec2 = (v, atual) => {
       if (v === null || typeof v !== "object") return v;
       if (v.$k) {
         if (typeof atual !== "function") throw new Error(`função viva sem correspondente na restauração: ${v.$k}`);
@@ -942,7 +946,7 @@ var MotorNarrativo = (() => {
       if (v.$f) {
         const f = fabricas[v.$f];
         if (!f) throw new Error(`fábrica de função desconhecida na restauração: ${v.$f}`);
-        const args = v.a.map(dec);
+        const args = v.a.map(dec2);
         const fn = f(...args);
         fn[MARCA] = { nome: v.$f, args };
         return fn;
@@ -970,10 +974,10 @@ var MotorNarrativo = (() => {
       } else alvo = {};
       porId.set(v.$id, alvo);
       if (v.$p && !v.$m && !v.$s && !v.$a && !v.$o && !v.$c) return alvo;
-      if (v.$d == null) preencher2(alvo, v, dec, v.$p ? alvo : atual);
+      if (v.$d == null) preencher2(alvo, v, dec2, v.$p ? alvo : atual);
       return alvo;
     };
-    return dec(dado);
+    return dec2(dado);
   }
   function exporEstado(alvo, pinos, escalares = {}) {
     Object.defineProperty(alvo, "_estado", { enumerable: false, value: () => ({
@@ -2821,7 +2825,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.5.0";
+  var VERSAO = "4.6.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -9122,7 +9126,7 @@ N11.extincao 0.5: sumir desaparecer
     return t2.trim();
   }
   function atoDeFala(texto) {
-    for (const [cod, re] of ATOS_DE_FALA) if (u(re).test(texto)) return cod;
+    for (const [cod2, re] of ATOS_DE_FALA) if (u(re).test(texto)) return cod2;
     if (/\?\s*$/.test(texto)) return "D5.2";
     return "D5.1";
   }
@@ -9525,15 +9529,15 @@ N11.extincao 0.5: sumir desaparecer
   function estadosDa(f, menc) {
     const out = [];
     const toks = tokens3(f.texto);
-    for (const [cod, raizes] of Object.entries(ESTADOS_TIPO)) {
+    for (const [cod2, raizes] of Object.entries(ESTADOS_TIPO)) {
       const rs = raizes.split(" ");
       for (const tk of toks) {
         const w = tk.t.toLowerCase();
         if (rs.some((r) => r.length <= 4 ? w === r || w === r + "s" || w === r + "a" || w === r + "o" || w === r + "as" || w === r + "os" : w.startsWith(r))) {
-          if (cod !== "O.S2" && !RX.copula.test(f.texto) && !/\b(ficou|ficaram|tornou-se|caiu|jazia|mantinha-se|parecia|pareciam|estava|estavam)\b/i.test(f.texto)) continue;
+          if (cod2 !== "O.S2" && !RX.copula.test(f.texto) && !/\b(ficou|ficaram|tornou-se|caiu|jazia|mantinha-se|parecia|pareciam|estava|estavam)\b/i.test(f.texto)) continue;
           const portador = menc.filter((m) => m.ini - f.inicio <= tk.ini).slice(-1)[0] || null;
           const nome = portador ? portador.nome : sujeitoTexto(f.texto) || menc[0]?.nome || null;
-          out.push({ codigo: cod, valor: w, portador: nome, portadorId: portador ? portador.id : null });
+          out.push({ codigo: cod2, valor: w, portador: nome, portadorId: portador ? portador.id : null });
           break;
         }
       }
@@ -9546,26 +9550,26 @@ N11.extincao 0.5: sumir desaparecer
     if (ap) out.push({ codigo: "O.R1", marca: "aposto", a: ap[1], b: ap[2].trim(), aId: null, bId: null });
     const tem = RX_LIG.test(f.texto) || /\b(pertenc|comand|lider|obedec|represent|simboliz|signific|possu|ligava|ligavam|conectava|jurisdi)/i.test(f.texto);
     if (!tem) return out;
-    for (const [cod, re] of PADROES_RELACAO) {
+    for (const [cod2, re] of PADROES_RELACAO) {
       const m = u(re).exec(f.texto);
       if (!m) continue;
-      if (cod === "O.R8" && menc.length < 2 && !/separad|entre/i.test(m[0])) continue;
+      if (cod2 === "O.R8" && menc.length < 2 && !/separad|entre/i.test(m[0])) continue;
       const a = menc[0] || null;
       const b = menc.find((x) => x.nome !== a?.nome) || null;
       const aNome = a?.nome || sujeitoTexto(f.texto);
       if (!aNome) continue;
-      out.push({ codigo: cod, marca: m[0], a: aNome, b: b?.nome || null, aId: a?.id || null, bId: b?.id || null });
+      out.push({ codigo: cod2, marca: m[0], a: aNome, b: b?.nome || null, aId: a?.id || null, bId: b?.id || null });
     }
     return out;
   }
   function regrasDa(f) {
     const out = [];
     if (f.tipo === "quebra" || f.tipo === "titulo") return out;
-    for (const [cod, re] of PADROES_REGRA) {
+    for (const [cod2, re] of PADROES_REGRA) {
       const m = u(re).exec(f.texto);
       if (!m) continue;
-      if (f.tipo === "dialogo" && cod !== "O.G6") continue;
-      out.push({ codigo: cod, marca: m[0] });
+      if (f.tipo === "dialogo" && cod2 !== "O.G6") continue;
+      out.push({ codigo: cod2, marca: m[0] });
     }
     return out;
   }
@@ -9696,9 +9700,9 @@ N11.extincao 0.5: sumir desaparecer
     const relacoes = [];
     const MAPA_REL = { possui: "O.R4", "está em": "O.R8", conversam: "O.R9" };
     for (const r of resultado.mundo ? resultado.mundo.relacoes : []) {
-      const cod = MAPA_REL[r.tipo];
-      if (!cod) continue;
-      relacoes.push({ codigo: cod, nome: ONTOLOGIA[cod].nome, a: r.a, b: r.b, frase: null, marca: r.tipo, vezes: r.vezes });
+      const cod2 = MAPA_REL[r.tipo];
+      if (!cod2) continue;
+      relacoes.push({ codigo: cod2, nome: ONTOLOGIA[cod2].nome, a: r.a, b: r.b, frase: null, marca: r.tipo, vezes: r.vezes });
     }
     const regras = [];
     let ultimoAgente = null;
@@ -11646,7 +11650,7 @@ N11.extincao 0.5: sumir desaparecer
         return f.paralela ? "focalizar" : "representar";
     }
   }
-  function criarMundo({ U, rnd, NOMES: NOMES2, nomesDe, P: P2, capInv = 999, inicial = 14, limiteCap = 999, genero = "realista", orcamentoExcecoes = 3 }) {
+  function criarMundo({ U, rnd, NOMES: NOMES2, nomesDe, P: P2, capInv = 999, inicial = 14, limiteCap = 999, genero = "realista", orcamentoExcecoes = 3, frio = null }) {
     const lugares = /* @__PURE__ */ new Map();
     const sit = { lugar: null, hora: "manha", clima: "seco", cap: 0, tipoCena: null, presentes: ["G"], pistas: [], aberto: false };
     const linha = [];
@@ -12022,6 +12026,26 @@ N11.extincao 0.5: sumir desaparecer
       (memorias[id] || (memorias[id] = [])).push({ ...ep, lugar: ep.lugar ?? sit.lugar, cap: ep.cap ?? sit.cap });
     }
     const memoriasFora = {};
+    const MQ = /* @__PURE__ */ new Set(["cap", "lugar", "com", "importancia", "lembrado", "fk"]);
+    let memSeq = 0;
+    const memCompleta = (e) => e?.fk != null && frio ? { ...frio.ler("mem", e.fk), ...e } : e;
+    function esfriar(ateCap) {
+      if (!frio) return 0;
+      let n = 0;
+      for (const m of Object.values(memorias)) for (let i = 0; i < m.length - 60; i++) {
+        const e = m[i];
+        if (e.fk != null || e.cap > ateCap) continue;
+        const fria = {};
+        for (const k of Object.keys(e)) if (!MQ.has(k)) {
+          fria[k] = e[k];
+          delete e[k];
+        }
+        e.fk = ++memSeq;
+        frio.gravar("mem", e.fk, fria);
+        n++;
+      }
+      return n;
+    }
     function compactar(ateCap) {
       const saem = [];
       for (const [id, m] of Object.entries(memorias)) {
@@ -12029,7 +12053,7 @@ N11.extincao 0.5: sumir desaparecer
         let k = 0;
         m.forEach((e, i) => {
           if (i < corte && e.cap <= ateCap && (e.lembrado || !(e.importancia >= 0.6))) {
-            saem.push({ id, ...e });
+            saem.push({ id, ...memCompleta(e) });
             memoriasFora[id] = (memoriasFora[id] || 0) + 1;
           } else m[k++] = e;
         });
@@ -12045,7 +12069,7 @@ N11.extincao 0.5: sumir desaparecer
       c.sort((a, b) => b.importancia - a.importancia);
       c[0].lembrado = true;
       contagem.lembrancas++;
-      return c[0];
+      return memCompleta(c[0]);
     }
     function ficha(id, extra = {}) {
       const posses = [];
@@ -12082,10 +12106,12 @@ N11.extincao 0.5: sumir desaparecer
         orcamentoExcecoes: { limite: W2.orcamento.limite }
       };
     }
-    return exporEstado({ compactar, definirAoEfeito: (fn) => {
+    return exporEstado({ compactar, esfriar, definirAoEfeito: (fn) => {
       aoEfeito = fn;
-    }, registrarDesfazer, confirmarCandidato, desfazerCandidato, W2, pessoa, condicao, registrarExcecao, ambientePode, pessoaPode, acesa: acesa2, exp: null, espiar: (n) => L0()?.inv.get(n.s) || null, sabe: (k) => leitorSabe.has(k), sit, lugares, entrar, aceitaNome, inst, permite, aplicar, possiveis, efeitoVerbo, disponiveis, acontecer, relogio, lembrar, lembrancaPara, ficha, expor: expor2, onde: onde2, exportar, situacao, contagem, avancarHora }, { lugares, sit, linha, liberados, memorias, memoriasFora, leitorSabe, contagem, JRN, pessoas, vistosBloq, W2, W, recentes, pendentesCadeia, plantados, liberadoPor, acasoPorCap }, { chegando: [() => chegando, (x) => {
+    }, registrarDesfazer, confirmarCandidato, desfazerCandidato, W2, pessoa, condicao, registrarExcecao, ambientePode, pessoaPode, acesa: acesa2, exp: null, espiar: (n) => L0()?.inv.get(n.s) || null, sabe: (k) => leitorSabe.has(k), sit, lugares, entrar, aceitaNome, inst, permite, aplicar, possiveis, efeitoVerbo, disponiveis, acontecer, relogio, lembrar, lembrancaPara, ficha, expor: expor2, onde: onde2, exportar, situacao, contagem, avancarHora }, { lugares, sit, linha, liberados, memorias, memoriasFora, MQ, leitorSabe, contagem, JRN, pessoas, vistosBloq, W2, W, recentes, pendentesCadeia, plantados, liberadoPor, acasoPorCap }, { chegando: [() => chegando, (x) => {
       chegando = x;
+    }], memSeq: [() => memSeq, (x) => {
+      memSeq = x;
     }] });
   }
   function consultarMundo(mx, pergunta) {
@@ -18485,6 +18511,138 @@ N11.extincao 0.5: sumir desaparecer
     return { prosa: prosa_exports, mundo: mundo_exports, seres: seres_exports, enredo: enredo_exports, saga: saga_exports, afeto: afeto_exports, motivos: motivos_exports, obstaculos: obstaculos_exports, dialogo: dialogo_exports, discurso: discurso_exports, narrativa: narrativa_exports, agentes: agentes_exports, causal: causal_exports, rede: rede_exports, metas: metas_exports, tempo: tempo_exports, arcos: arcos_exports, objetivos: objetivos_exports, semantica: semantica_exports, criticos: criticos_exports, focalizacao: focalizacao_exports, nucleo: nucleo_exports, morfologia: morfologia_exports, multiverso: multiverso_exports, criatividade: criatividade_exports, catalogos: catalogos_exports, colocacoes: colocacoes_exports };
   }
 
+  // engine/src/frio.js
+  var cod = new TextEncoder();
+  var dec = new TextDecoder();
+  function baseMemoria() {
+    let buf = new Uint8Array(1 << 16);
+    let n = 0;
+    return {
+      tipo: "memoria",
+      tamanho: () => n,
+      anexar(b) {
+        if (n + b.length > buf.length) {
+          const novo = new Uint8Array(Math.max(buf.length * 2, n + b.length));
+          novo.set(buf.subarray(0, n));
+          buf = novo;
+        }
+        buf.set(b, n);
+        const p = n;
+        n += b.length;
+        return p;
+      },
+      ler: (p, t2) => buf.slice(p, p + t2),
+      cortar(t2) {
+        if (t2 > n) throw new Error(`frio: o arquivo tem ${n} bytes, o checkpoint espera ${t2}`);
+        n = t2;
+      },
+      // sem arquivo, o conteúdo vai junto no checkpoint (registros JSON em UTF-8 concatenados viram texto)
+      exportarTexto: () => dec.decode(buf.subarray(0, n)),
+      importarTexto(t2) {
+        const b = cod.encode(t2);
+        buf = new Uint8Array(Math.max(1 << 16, b.length));
+        buf.set(b);
+        n = b.length;
+      }
+    };
+  }
+  async function baseArquivo(caminho) {
+    const fs = await import(["node", "fs"].join(":"));
+    const path = await import(["node", "path"].join(":"));
+    fs.mkdirSync(path.dirname(caminho), { recursive: true });
+    const fd = fs.openSync(caminho, fs.existsSync(caminho) ? "r+" : "w+");
+    let n = fs.fstatSync(fd).size;
+    return {
+      tipo: "arquivo",
+      caminho,
+      tamanho: () => n,
+      anexar(b) {
+        const p = n;
+        fs.writeSync(fd, b, 0, b.length, p);
+        n += b.length;
+        return p;
+      },
+      ler(p, t2) {
+        const b = Buffer.alloc(t2);
+        fs.readSync(fd, b, 0, t2, p);
+        return new Uint8Array(b.buffer, b.byteOffset, t2);
+      },
+      cortar(t2) {
+        if (t2 > n) throw new Error(`frio: o arquivo tem ${n} bytes, o checkpoint espera ${t2}`);
+        fs.ftruncateSync(fd, t2);
+        n = t2;
+      },
+      fechar() {
+        fs.closeSync(fd);
+      }
+    };
+  }
+  function baseOPFS(handle) {
+    let n = handle.getSize();
+    return {
+      tipo: "opfs",
+      tamanho: () => n,
+      anexar(b) {
+        const p = n;
+        handle.write(b, { at: p });
+        n += b.length;
+        return p;
+      },
+      ler(p, t2) {
+        const b = new Uint8Array(t2);
+        handle.read(b, { at: p });
+        return b;
+      },
+      cortar(t2) {
+        if (t2 > n) throw new Error(`frio: o arquivo tem ${n} bytes, o checkpoint espera ${t2}`);
+        handle.truncate(t2);
+        n = t2;
+      },
+      fechar() {
+        handle.flush();
+        handle.close();
+      }
+    };
+  }
+  function criarFrio(base2 = baseMemoria()) {
+    const indice5 = /* @__PURE__ */ new Map();
+    const st = { gravados: 0, lidos: 0, perdido: 0 };
+    const k = (c, ch) => c + "\0" + ch;
+    return {
+      base: base2,
+      gravar(c, ch, v) {
+        const b = cod.encode(JSON.stringify(v));
+        const p = base2.anexar(b);
+        const kk = k(c, ch);
+        const velho = indice5.get(kk);
+        if (velho) st.perdido += velho[1];
+        indice5.set(kk, [p, b.length]);
+        st.gravados++;
+      },
+      ler(c, ch) {
+        const x = indice5.get(k(c, ch));
+        if (!x) return void 0;
+        st.lidos++;
+        return JSON.parse(dec.decode(base2.ler(x[0], x[1])));
+      },
+      tem: (c, ch) => indice5.has(k(c, ch)),
+      apagar(c, ch) {
+        const kk = k(c, ch);
+        const x = indice5.get(kk);
+        if (x) {
+          st.perdido += x[1];
+          indice5.delete(kk);
+        }
+      },
+      estatisticas: () => ({ tipo: base2.tipo, registros: indice5.size, bytes: base2.tamanho(), ...st }),
+      /** Para o checkpoint: o índice e o tamanho do arquivo naquele instante. */
+      _estado: () => ({ pinos: { indice: indice5, st }, ler: () => ({ tamanho: base2.tamanho(), ...base2.exportarTexto ? { texto: base2.exportarTexto() } : {} }), escrever: (e) => {
+        if (e.texto != null && base2.importarTexto) base2.importarTexto(e.texto);
+        else base2.cortar(e.tamanho);
+      } })
+    };
+  }
+
   // engine/src/dados/pacotes.js
   var PACOTES = { "ilhas-de-sal": { "manifesto": { "id": "ilhas-de-sal", "nome": "Ilhas de Sal", "versao": "1.0.0", "formato": 1, "enredo": "piloto", "energia": "maré interior", "idioma": "pt-BR", "descricao": "Universo original de teste. Um arquipélago onde algumas famílias carregam a maré dentro do corpo e os afogados voltam como assombrações. A alma de alguém de outra vida acorda no corpo de Tomé, herdeiro da casa Valadares, aos 5 anos.", "autor": "Motor narrativo" }, "personagens": [{ "id": "G", "nome": "Tomé", "genero": "m", "papel": "protagonista", "excecoes": [{ "id": "olhos-de-sal", "permite": ["perceber", "ler"], "contra": ["escuro"], "porque": "os Olhos de Sal enxergavam a maré nas coisas, com luz ou sem ela" }], "apelidos": ["Tomezinho", "o menino de olhos cinzentos", "o herdeiro dos Valadares"], "tracos": ["debochado", "curioso", "protetor"], "metas": ["ficar mais forte", "esconder quem ele é", "proteger quem gosta", "fundar algo seu"], "voz": "debochado", "protegido": true }, { "id": "M", "nome": "Bento", "genero": "m", "papel": "mentor", "apelidos": ["o mestre de quilha", "o diretor da escola"], "tracos": ["severo", "justo"], "metas": ["formar navegantes"], "voz": "severo", "protegido": true }, { "id": "B", "nome": "Iara", "genero": "f", "papel": "aliado", "apelidos": ["a benzedeira"], "tracos": ["calma", "irônica"], "metas": ["curar quem chega ferido"], "voz": "seco", "protegido": true }, { "id": "B2", "nome": "Caio", "genero": "m", "papel": "aliado", "apelidos": ["o menino da névoa"], "tracos": ["sério", "leal"], "metas": ["proteger a irmã"], "voz": "seco", "protegido": true }, { "id": "A", "nome": "Severo", "genero": "m", "papel": "antagonista", "apelidos": ["o pregador"], "tracos": ["calmo", "manipulador"], "metas": ["mudar o mundo dos navegantes", "atrair Tomé para o seu lado"], "voz": "calmo", "protegido": true }, { "id": "A2", "nome": "Brás", "genero": "m", "papel": "antagonista", "apelidos": ["o matador sem maré"], "tracos": ["frio", "pragmático"], "metas": ["cumprir o contrato"], "voz": "frio", "protegido": true }, { "id": "X", "nome": "Anselmo", "genero": "m", "papel": "figurante", "apelidos": ["o velho conselheiro"], "tracos": ["desconfiado", "ambicioso"], "metas": ["controlar o herdeiro"], "voz": "formal" }], "lugares": [{ "nome": "solar dos Valadares", "amb": ["casa"], "curto": "o solar", "tracos": ["coberto", "habitado"], "som": ["o estalo das tábuas secas", "o vaivém das criadas pela escada", "o vento batendo nas venezianas"], "cheiro": ["sal grudado na madeira", "cera de vela", "café coado"], "luz": ["a claridade azulada das janelas altas", "o brilho dos lampiões de óleo"], "tato": ["a esteira áspera sob os pés", "o ar abafado dos corredores"] }, { "nome": "pátio das conchas", "amb": ["jardim"], "curto": "o pátio", "tracos": ["aberto", "natural"], "som": ["a água pingando da bica", "as gaivotas brigando no telhado"], "cheiro": ["maresia", "jasmim do muro"], "luz": ["o reflexo do tanque", "a sombra da amendoeira"], "tato": ["as conchas estalando sob as sandálias", "a brisa salgada da manhã"] }, { "nome": "farol abandonado", "amb": ["ruina"], "curto": "o farol", "tracos": ["coberto", "desaba"], "som": ["o mar batendo lá embaixo", "uma corrente de ferro rangendo"], "cheiro": ["ferrugem", "algas apodrecidas"], "luz": ["frestas de luz na escada em caracol", "o escuro da sala da lente"], "tato": ["o corrimão descascado", "o frio que subia das pedras"] }, { "nome": "mangue", "amb": ["mato"], "curto": "o mangue", "tracos": ["aberto", "natural"], "som": ["os caranguejos estalando na lama", "o silêncio de pássaros que fugiram"], "cheiro": ["lama quente", "folha molhada"], "luz": ["manchas de sol entre as raízes", "a névoa baixa sobre a água"], "tato": ["a lama puxando os pés", "o ar úmido e parado"] }, { "nome": "escola das marés", "amb": ["escola"], "curto": "a escola", "tracos": ["coberto", "habitado"], "som": ["o eco de golpes no galpão", "conversas abafadas no claustro"], "cheiro": ["papel úmido de cartas náuticas", "suor de treino"], "luz": ["a luz branca das claraboias", "lampiões antigos"], "tato": ["o piso liso do galpão", "o corrimão gasto"] }, { "nome": "porto velho", "amb": ["rua"], "curto": "o porto", "tracos": ["aberto", "habitado"], "som": ["sinos de barco", "o pregão dos peixeiros"], "cheiro": ["peixe frito", "piche quente"], "luz": ["os lampiões das tavernas", "o farolete de um barco chegando"], "tato": ["a garoa fina no rosto", "o calor que subia do cais"] }, { "nome": "galeria submersa", "amb": ["ruina"], "curto": "a galeria", "tracos": ["coberto", "desaba"], "som": ["ecos que voltavam errados", "água pingando nas poças"], "cheiro": ["limo", "ar parado"], "luz": ["a lanterna tremendo", "escuridão absoluta adiante"], "tato": ["as paredes frias e escorregadias", "a água fria pelos tornozelos"] }, { "nome": "praia de treino", "amb": ["campo"], "curto": "a praia de treino", "tracos": ["aberto"], "som": ["o estalo de remo contra remo", "respiração ofegante"], "cheiro": ["areia molhada", "sal"], "luz": ["o sol do meio-dia", "sombras curtas"], "tato": ["a areia batida", "o calor subindo do chão"] }], "poderes": { "tecnicas": { "G": [{ "nome": "a Calmaria", "tipo": "defesa", "custo": 8, "efeito": "tudo que vinha na direção dele perdia o embalo, como barco em mar parado, até parar a um palmo", "sistema": "maré interior" }, { "nome": "o Repuxo", "tipo": "ataque", "custo": 14, "efeito": "a água do ar se torcia e puxava tudo para um ponto", "sistema": "maré interior" }, { "nome": "a Arrebentação", "tipo": "ataque", "custo": 18, "efeito": "uma onda invisível estourava e jogava longe o que estivesse na frente", "sistema": "maré interior" }, { "nome": "os Olhos de Sal", "tipo": "percepcao", "custo": 4, "efeito": "cada fio de maré ao redor ficava visível, como correnteza desenhada no ar", "sistema": "maré interior" }], "A": [{ "nome": "um afogado chamado de volta", "tipo": "ataque", "custo": 10, "efeito": "uma forma encharcada subiu da sombra dele e avançou", "sistema": "maré interior" }, { "nome": "um cardume de assombrações", "tipo": "ataque", "custo": 14, "efeito": "dezenas de vultos molhados encheram o ar", "sistema": "maré interior" }], "A2": [{ "nome": "um arpão sem maré", "tipo": "ataque", "custo": 0, "efeito": "o golpe veio rápido demais para olhos comuns", "sistema": "força física" }, { "nome": "um ataque pelas costas", "tipo": "ataque", "custo": 0, "efeito": "ele surgiu atrás, sem deixar rastro de maré", "sistema": "força física" }], "inimigo": [{ "nome": "mãos de lodo", "tipo": "ataque", "custo": 0, "efeito": "mãos de lodo agarraram o ar onde ele estava um segundo antes", "sistema": "maré interior" }, { "nome": "um lamento de afogado", "tipo": "ataque", "custo": 0, "efeito": "um gemido grave fez o chão tremer", "sistema": "maré interior" }] }, "inimigoGenerico": ["a assombração", "o afogado", "a criatura"] }, "faccoes": [{ "id": "casa-valadares", "nome": "casa Valadares", "tipo": "família", "membros": ["G", "X"], "objetivo": "manter o poder da casa através do herdeiro" }, { "id": "escola", "nome": "escola das marés", "tipo": "escola", "membros": ["M", "B", "B2"], "objetivo": "formar navegantes" }, { "id": "devotos", "nome": "devotos do pregador", "tipo": "seita", "membros": ["A"], "objetivo": "mudar o mundo dos navegantes" }], "cronologia": { "plano": null, "misterio": { "id": "mandante", "pergunta": "quem pagou o assassino", "verdade": "X", "textoVerdade": "o mandante era o conselheiro Anselmo", "pistas": [["uma marca de mão queimada na pedra do templo", "alguém sem energia amaldiçoada esteve ali, e isso só um homem conseguia"], ["um recibo de casa de penhores com um nome falso", "o assassino tinha recebido adiantado, em dinheiro vivo"], ["um selo de cera com o brasão de um ramo do próprio clã", "o dinheiro tinha saído de dentro da família"], ["uma carta queimada pela metade, com a caligrafia de um ancião", "só três pessoas na mansão escreviam daquele jeito"], ["o livro de contas do conselho, com uma retirada sem explicação", "o mandante era o ancião Kiyoshi"]] } }, "regras": { "energia": { "tipo": "maré interior", "tags": ["interior", "finita", "água"] }, "magia": { "tipo": "técnicas herdadas", "tags": ["herdada", "técnica"] }, "fisica": { "tipo": "terrestre", "tags": ["gravidade", "espaço contínuo"] }, "biologia": { "tipo": "humana", "tags": ["humanos", "assombrações"] }, "tecnologia": { "tipo": "vela e óleo", "tags": ["barcos", "lampiões"] }, "cosmologia": { "tipo": "ilhas cercadas de névoa", "tags": ["fendas"] }, "dimensoes": { "tipo": "três dimensões", "tags": [] }, "cronologia": { "tipo": "linear", "tags": ["marés", "estações"] } }, "eventos-canonicos": [{ "id": "despertar-olhos", "cap": 2, "cena": "percepcao", "descricao": "o herdeiro enxerga a maré pelos Olhos de Sal", "obrigatorio": true }, { "id": "primeiro-afogado", "cap": 4, "cena": "luta", "descricao": "a primeira assombração cruza o caminho dele", "obrigatorio": false }], "entidades": [{ "id": "amuleto", "nome": "amuleto de búzio partido", "tipo": "objeto", "propriedades": ["assombrado"], "origem": "farol abandonado", "funcao": "pista" }, { "id": "livro-contas", "nome": "livro de contas do conselho", "tipo": "objeto", "propriedades": ["segredo"], "origem": "solar dos Valadares", "funcao": "revelação" }], "vocabulario": { "familia": "Valadares", "termos": { "clã Gojo": { "t": "casa Valadares", "g0": "m", "g": "f" }, "herdeiro dos Gojo": { "t": "herdeiro dos Valadares" }, "dos Gojo": { "t": "dos Valadares" }, "os Gojo": { "t": "os Valadares" }, "um Gojo": { "t": "um Valadares" }, "Satoru Gojo": { "t": "Tomé Valadares" }, "Gojo": { "t": "Tomé" }, "Satoru": { "t": "Tomezinho" }, "Yaga": { "t": "Bento" }, "Shoko": { "t": "Iara" }, "Megumi": { "t": "Caio" }, "Geto": { "t": "Severo" }, "Toji": { "t": "Brás" }, "Kiyoshi": { "t": "Anselmo" }, "Infinito": { "t": "Calmaria", "g0": "m", "g": "f" }, "Azul": { "t": "Repuxo" }, "Vermelho": { "t": "Arrebentação", "g0": "m", "g": "f" }, "Seis Olhos": { "t": "Olhos de Sal" }, "energia amaldiçoada": { "t": "maré interior" }, "amaldiçoada": { "t": "assombrada" }, "amaldiçoado": { "t": "assombrado" }, "amaldiçoadas": { "t": "assombradas" }, "amaldiçoados": { "t": "assombrados" }, "maldição": { "t": "assombração" }, "maldições": { "t": "assombrações" }, "maldiçõezinhas": { "t": "assombraçõezinhas" }, "feiticeiros": { "t": "navegantes" }, "feiticeiro": { "t": "navegante" }, "feiticeira": { "t": "navegante" }, "colégio jujutsu": { "t": "escola das marés", "g0": "m", "g": "f" }, "jujutsu": { "t": "das marés" }, "colégio": { "t": "escola", "g0": "m", "g": "f" }, "clãs": { "t": "casas", "g0": "m", "g": "f" }, "clã": { "t": "casa", "g0": "m", "g": "f" }, "mansão do clã Gojo": { "t": "solar dos Valadares", "g0": "f", "g": "m" }, "mansão": { "t": "solar", "g0": "f", "g": "m" }, "templo abandonado": { "t": "farol abandonado" }, "templo": { "t": "farol" }, "túnel abandonado": { "t": "galeria submersa", "g0": "m", "g": "f" }, "túnel": { "t": "galeria", "g0": "m", "g": "f" }, "floresta de bambu": { "t": "mangue", "g0": "f", "g": "m" }, "bambus": { "t": "juncos" }, "bambu": { "t": "junco" }, "jardim de pedras": { "t": "pátio das conchas" }, "cidade baixa": { "t": "porto velho", "g0": "f", "g": "m" }, "campo de treino": { "t": "praia de treino", "g0": "m", "g": "f" }, "tatame": { "t": "esteira", "g0": "m", "g": "f" }, "tatames": { "t": "esteiras", "g0": "m", "g": "f" }, "biombos": { "t": "anteparos" }, "biombo": { "t": "anteparo" }, "incenso": { "t": "cera", "g0": "m", "g": "f" }, "kimono": { "t": "camisolão" }, "lanternas": { "t": "lampiões", "g0": "f", "g": "m" }, "lanterna": { "t": "lampião", "g0": "f", "g": "m" }, "talismãs": { "t": "amuletos" }, "talismã": { "t": "amuleto" }, "cerejeiras": { "t": "amendoeiras" }, "cerejeira": { "t": "amendoeira" }, "sensei": { "t": "mestre" }, "anciãos": { "t": "conselheiros" }, "ancião": { "t": "conselheiro" }, "monge": { "t": "pregador" }, "shikigami": { "t": "afogado servo" }, "ninja": { "t": "espião" }, "incensos": { "t": "tocos de vela" }, "kimonos": { "t": "camisolões" } }, "figurantes": { "casa": ["uma criada", "um guarda da casa", "a cozinheira velha", "um mensageiro", "uma arrumadeira nova", "o despenseiro"], "jardim": ["o jardineiro", "uma lavadeira", "um aprendiz de jardineiro", "uma criada apressada"], "ruina": ["alguém", "um vulto de capa"], "mato": ["um catador de caranguejo", "um pescador", "uma velha com um samburá"], "escola": ["um aluno mais velho", "uma professora", "o porteiro", "uma aluna distraída"], "rua": ["um peixeiro", "uma mulher de xale", "um carroceiro", "um velho de boné", "um grupo de grumetes"], "campo": ["um aprendiz", "um instrutor", "um aluno cansado"] }, "lugaresPorCena": { "interior": ["solar dos Valadares", "pátio das conchas"], "treino": ["praia de treino", "pátio das conchas"], "luta": ["farol abandonado", "mangue", "galeria submersa", "porto velho"], "investigacao": ["farol abandonado", "galeria submersa", "porto velho", "mangue"], "politica": ["solar dos Valadares"], "segredo": ["solar dos Valadares"], "cura": ["escola das marés", "solar dos Valadares"], "viagem": ["mangue", "porto velho", "pátio das conchas"], "pausa": ["solar dos Valadares", "pátio das conchas", "escola das marés"], "conversa": ["pátio das conchas", "escola das marés", "solar dos Valadares"], "percepcao": ["pátio das conchas", "solar dos Valadares"] }, "nomes": { "silabas": ["ma", "ri", "na", "be", "to", "ca", "la", "da", "ri", "jo", "ce", "li", "ta", "ve", "ro", "sa"], "finais": ["ão", "o", "a", "ina", "eu", "ias"], "estilo": "lusitano costeiro" } } }, "jujutsu": { "manifesto": { "id": "jujutsu", "nome": "Mundo Jujutsu", "versao": "1.0.0", "formato": 1, "enredo": "piloto", "energia": "energia amaldiçoada", "idioma": "pt-BR", "descricao": "Piloto: a alma de alguém de outra vida acorda no corpo de Satoru Gojo aos 5 anos. Nomes e termos de poder são referências; as frases são originais.", "autor": "Motor narrativo" }, "personagens": [{ "id": "G", "nome": "Gojo", "genero": "m", "papel": "protagonista", "excecoes": [{ "id": "seis-olhos", "permite": ["perceber", "ler"], "contra": ["escuro"], "porque": "os Seis Olhos não precisavam de luz" }], "apelidos": ["Satoru", "o garoto de cabelos brancos", "o herdeiro dos Gojo"], "tracos": ["debochado", "curioso", "protetor"], "metas": ["ficar mais forte", "esconder quem ele é", "proteger quem gosta", "fundar algo seu"], "voz": "debochado", "protegido": true }, { "id": "M", "nome": "Yaga", "genero": "m", "papel": "mentor", "apelidos": ["o professor", "o diretor do colégio"], "tracos": ["severo", "justo"], "metas": ["formar feiticeiros"], "voz": "severo", "protegido": true }, { "id": "B", "nome": "Shoko", "genero": "f", "papel": "aliado", "apelidos": ["a curandeira"], "tracos": ["calma", "irônica"], "metas": ["curar quem chega ferido"], "voz": "seco", "protegido": true }, { "id": "B2", "nome": "Megumi", "genero": "m", "papel": "aliado", "apelidos": ["o menino das sombras"], "tracos": ["sério", "leal"], "metas": ["proteger a irmã"], "voz": "seco", "protegido": true }, { "id": "A", "nome": "Geto", "genero": "m", "papel": "antagonista", "apelidos": ["o monge"], "tracos": ["calmo", "manipulador"], "metas": ["mudar o mundo dos feiticeiros", "atrair Gojo para o seu lado"], "voz": "calmo", "protegido": true }, { "id": "A2", "nome": "Toji", "genero": "m", "papel": "antagonista", "apelidos": ["o assassino sem energia"], "tracos": ["frio", "pragmático"], "metas": ["cumprir o contrato"], "voz": "frio", "protegido": true }, { "id": "X", "nome": "Kiyoshi", "genero": "m", "papel": "figurante", "apelidos": ["o velho ancião"], "tracos": ["desconfiado", "ambicioso"], "metas": ["controlar o herdeiro"], "voz": "formal" }], "lugares": [{ "nome": "mansão do clã Gojo", "amb": ["casa"], "curto": "a mansão", "tracos": ["coberto", "habitado"], "som": ["o rangido do assoalho antigo", "passos apressados de serventes", "o vento nos biombos de papel"], "cheiro": ["incenso queimado", "madeira encerada", "chá verde"], "luz": ["a luz pálida das lanternas", "o sol filtrado pelo papel das portas"], "tato": ["o tatame frio sob os pés", "o ar parado dos corredores"] }, { "nome": "jardim de pedras", "amb": ["jardim"], "curto": "o jardim", "tracos": ["aberto", "natural"], "som": ["a água correndo no bambu", "o canto de cigarras"], "cheiro": ["terra molhada", "musgo"], "luz": ["o reflexo do lago", "a sombra das cerejeiras"], "tato": ["o cascalho sob as sandálias", "a brisa fria da manhã"] }, { "nome": "templo abandonado", "amb": ["ruina"], "curto": "o templo", "tracos": ["coberto", "desaba"], "som": ["o gotejar de uma goteira", "um sino rachado balançando"], "cheiro": ["mofo", "cinzas velhas"], "luz": ["frestas de luz entre as tábuas", "a escuridão do altar"], "tato": ["a poeira grossa nos degraus", "o frio que vinha do chão"] }, { "nome": "floresta de bambu", "amb": ["mato"], "curto": "a floresta", "tracos": ["aberto", "natural"], "som": ["o bambu estalando com o vento", "o silêncio de pássaros que fugiram"], "cheiro": ["folhas úmidas", "resina"], "luz": ["faixas de luz verde", "a névoa entre os troncos"], "tato": ["o chão macio de folhas", "o ar úmido"] }, { "nome": "colégio jujutsu", "amb": ["escola"], "curto": "o colégio", "tracos": ["coberto", "habitado"], "som": ["o eco de golpes no ginásio", "conversas abafadas nos corredores"], "cheiro": ["poeira de livros", "suor de treino"], "luz": ["a luz branca das janelas altas", "lâmpadas antigas"], "tato": ["o piso liso do ginásio", "o corrimão gasto"] }, { "nome": "cidade baixa", "amb": ["rua"], "curto": "a cidade baixa", "tracos": ["aberto", "habitado"], "som": ["buzinas distantes", "o zumbido dos letreiros"], "cheiro": ["asfalto molhado", "comida de rua"], "luz": ["letreiros coloridos", "faróis cortando a chuva"], "tato": ["a chuva fina no rosto", "o vapor quente dos bueiros"] }, { "nome": "túnel abandonado", "amb": ["ruina"], "curto": "o túnel", "tracos": ["coberto", "desaba"], "som": ["ecos que voltavam errados", "água pingando em trilhos"], "cheiro": ["ferrugem", "ar parado"], "luz": ["a lanterna tremendo", "escuridão absoluta adiante"], "tato": ["as paredes frias e úmidas", "o chão irregular"] }, { "nome": "campo de treino", "amb": ["campo"], "curto": "o campo de treino", "tracos": ["aberto"], "som": ["o estalo de madeira contra madeira", "respiração ofegante"], "cheiro": ["grama cortada", "poeira"], "luz": ["o sol do meio-dia", "sombras curtas"], "tato": ["a terra batida", "o calor subindo do chão"] }], "poderes": { "tecnicas": { "G": [{ "nome": "o Infinito", "tipo": "defesa", "custo": 8, "efeito": "tudo que se aproximava ficava mais lento, até parar a um palmo dele", "sistema": "energia amaldiçoada" }, { "nome": "o Azul", "tipo": "ataque", "custo": 14, "efeito": "o espaço se dobrava e puxava tudo para um ponto", "sistema": "energia amaldiçoada" }, { "nome": "o Vermelho", "tipo": "ataque", "custo": 18, "efeito": "uma força de repulsão arremessava o que estivesse na frente", "sistema": "energia amaldiçoada" }, { "nome": "os Seis Olhos", "tipo": "percepcao", "custo": 4, "efeito": "cada fio de energia ao redor ficava visível, como um mapa vivo", "sistema": "energia amaldiçoada" }], "A": [{ "nome": "uma maldição invocada", "tipo": "ataque", "custo": 10, "efeito": "uma criatura saiu da sombra dele e avançou", "sistema": "energia amaldiçoada" }, { "nome": "um enxame de maldições menores", "tipo": "ataque", "custo": 14, "efeito": "dezenas de formas escuras encheram o ar", "sistema": "energia amaldiçoada" }], "A2": [{ "nome": "uma lâmina amaldiçoada", "tipo": "ataque", "custo": 0, "efeito": "o golpe veio rápido demais para os olhos comuns", "sistema": "energia amaldiçoada" }, { "nome": "um ataque pelas costas", "tipo": "ataque", "custo": 0, "efeito": "ele surgiu atrás, sem deixar rastro de energia", "sistema": "energia amaldiçoada" }], "inimigo": [{ "nome": "garras escuras", "tipo": "ataque", "custo": 0, "efeito": "garras rasgaram o ar onde ele estava um segundo antes", "sistema": "energia amaldiçoada" }, { "nome": "um grito amaldiçoado", "tipo": "ataque", "custo": 0, "efeito": "um som estridente fez o chão vibrar", "sistema": "energia amaldiçoada" }] }, "inimigoGenerico": ["a maldição", "o espírito amaldiçoado", "a criatura"] }, "faccoes": [{ "id": "cla-gojo", "nome": "clã Gojo", "tipo": "família", "membros": ["G", "X"], "objetivo": "manter o poder do clã através do herdeiro" }, { "id": "colegio", "nome": "colégio jujutsu", "tipo": "escola", "membros": ["M", "B", "B2"], "objetivo": "formar feiticeiros" }, { "id": "seguidores-geto", "nome": "seguidores do monge", "tipo": "seita", "membros": ["A"], "objetivo": "mudar o mundo dos feiticeiros" }], "cronologia": { "plano": [{ "titulo": "O menino que acordou duas vezes", "central": "despertar", "cenas": ["interior", "conversa", "percepcao", "pausa", "politica", "interior", "conversa", "investigacao", "interior"] }, { "titulo": "Seis Olhos", "central": "percepcao", "cenas": ["conversa", "percepcao", "treino", "interior", "pausa", "investigacao", "percepcao", "conversa", "interior"] }, { "titulo": "A distância que não acaba", "central": "treino", "cenas": ["viagem", "treino", "conversa", "treino", "pausa", "treino", "interior", "conversa", "treino"] }, { "titulo": "A primeira maldição", "central": "luta", "contra": "inimigo", "cenas": ["investigacao", "viagem", "investigacao", "luta", "cura", "conversa", "interior", "pausa", "interior"] }, { "titulo": "O conselho dos anciãos", "central": "politica", "cenas": ["politica", "interior", "conversa", "politica", "pausa", "segredo", "interior", "conversa", "politica"] }, { "titulo": "Sombras novas", "central": "alianca", "com": "B2", "cenas": ["viagem", "conversa", "investigacao", "conversa", "treino", "pausa", "conversa", "interior", "alianca"] }, { "titulo": "O contrato", "central": "ameaca", "contra": "A2", "cenas": ["politica", "investigacao", "ameaca", "interior", "treino", "conversa", "pausa", "investigacao", "ameaca"] }, { "titulo": "O homem sem energia", "central": "luta", "contra": "A2", "cenas": ["viagem", "investigacao", "luta", "interior", "luta", "cura", "interior", "conversa", "interior"] }, { "titulo": "Depois da queda", "central": "cura", "cenas": ["cura", "interior", "conversa", "pausa", "treino", "conversa", "interior", "treino", "conversa"] }, { "titulo": "A proposta do monge", "central": "proposta", "contra": "A", "cenas": ["viagem", "conversa", "proposta", "interior", "conversa", "pausa", "interior", "decisao", "portal"] }], "misterio": { "id": "mandante", "pergunta": "quem pagou o assassino", "verdade": "X", "textoVerdade": "o mandante era o ancião Kiyoshi", "pistas": [["uma marca de mão queimada na pedra do templo", "alguém sem energia amaldiçoada esteve ali, e isso só um homem conseguia"], ["um recibo de casa de penhores com um nome falso", "o assassino tinha recebido adiantado, em dinheiro vivo"], ["um selo de cera com o brasão de um ramo do próprio clã", "o dinheiro tinha saído de dentro da família"], ["uma carta queimada pela metade, com a caligrafia de um ancião", "só três pessoas na mansão escreviam daquele jeito"], ["o livro de contas do conselho, com uma retirada sem explicação", "o mandante era o ancião Kiyoshi"]] } }, "regras": { "energia": { "tipo": "energia amaldiçoada", "tags": ["interior", "emocional", "finita"] }, "magia": { "tipo": "técnicas inatas", "tags": ["herdada", "técnica"] }, "fisica": { "tipo": "terrestre", "tags": ["gravidade", "espaço contínuo"] }, "biologia": { "tipo": "humana", "tags": ["humanos", "maldições"] }, "tecnologia": { "tipo": "contemporânea", "tags": ["eletricidade", "cidade"] }, "cosmologia": { "tipo": "um mundo com fendas", "tags": ["fendas"] }, "dimensoes": { "tipo": "três dimensões", "tags": [] }, "cronologia": { "tipo": "linear", "tags": ["dias", "estações"] } }, "eventos-canonicos": [{ "id": "despertar-seis-olhos", "cap": 2, "cena": "percepcao", "descricao": "o herdeiro percebe o mundo pelos Seis Olhos", "obrigatorio": true }, { "id": "primeira-maldicao", "cap": 4, "cena": "luta", "descricao": "a primeira maldição atravessa o caminho dele", "obrigatorio": false }, { "id": "primeira-fenda", "cap": 10, "cena": "portal", "descricao": "uma fenda no ar mostra que existe algo além deste mundo", "obrigatorio": false }], "entidades": [{ "id": "talisma", "nome": "talismã partido", "tipo": "objeto", "propriedades": ["amaldiçoado"], "origem": "templo abandonado", "funcao": "pista" }, { "id": "livro-contas", "nome": "livro de contas do conselho", "tipo": "objeto", "propriedades": ["segredo"], "origem": "mansão do clã Gojo", "funcao": "revelação" }], "vocabulario": { "familia": "Gojo", "termos": {}, "figurantes": { "casa": ["uma serva", "um guarda do clã", "a velha cozinheira", "um mensageiro", "uma criada nova", "o mordomo"], "jardim": ["o jardineiro", "uma criada", "um aprendiz de jardineiro", "uma serva apressada"], "ruina": ["alguém", "uma figura encapuzada"], "mato": ["um lenhador", "um caçador", "uma velha com um cesto"], "escola": ["um aluno mais velho", "uma professora", "o zelador", "uma aluna distraída"], "rua": ["um vendedor de rua", "uma mulher de guarda-chuva", "um ciclista", "um velho de chapéu", "um grupo de estudantes"], "campo": ["um aprendiz", "um instrutor", "um aluno cansado"] }, "lugaresPorCena": { "interior": ["mansão do clã Gojo", "jardim de pedras"], "treino": ["campo de treino", "jardim de pedras"], "luta": ["templo abandonado", "floresta de bambu", "túnel abandonado", "cidade baixa"], "investigacao": ["templo abandonado", "túnel abandonado", "cidade baixa", "floresta de bambu"], "politica": ["mansão do clã Gojo"], "segredo": ["mansão do clã Gojo"], "cura": ["colégio jujutsu", "mansão do clã Gojo"], "viagem": ["floresta de bambu", "cidade baixa", "jardim de pedras"], "pausa": ["mansão do clã Gojo", "jardim de pedras", "colégio jujutsu"], "conversa": ["jardim de pedras", "colégio jujutsu", "mansão do clã Gojo"], "percepcao": ["jardim de pedras", "mansão do clã Gojo"] }, "nomes": { "silabas": ["sa", "to", "ru", "ki", "yo", "shi", "me", "gu", "mi", "ha", "na", "ko", "ta", "ka", "ri", "su"], "finais": ["ru", "ko", "shi", "to", "mi", "ya"], "estilo": "japonês" } } } };
 
@@ -18782,7 +18940,7 @@ N11.extincao 0.5: sumir desaparecer
     }
     return out;
   }
-  function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo = 30, pesos = PESOS_RELEVANCIA } = {}) {
+  function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo = 30, pesos = PESOS_RELEVANCIA, frio = null } = {}) {
     const eps = [];
     const porDono = /* @__PURE__ */ new Map();
     const df = /* @__PURE__ */ new Map();
@@ -18794,6 +18952,25 @@ N11.extincao 0.5: sumir desaparecer
     const blocos = /* @__PURE__ */ new Map();
     const pendentesDe = /* @__PURE__ */ new Map();
     const TAM_BLOCO = 64;
+    const QUENTES = /* @__PURE__ */ new Set(["dono", "idx", "pos", "cap", "importancia", "emo", "revisoes", "pendente", "len", "lugar", "com", "frio"]);
+    let frioAte = 0;
+    const completo = (e) => e.frio && frio ? { ...frio.ler("ep", e.idx), ...e } : e;
+    function esfriar(ateCap) {
+      if (!frio) return 0;
+      let n = 0;
+      for (; frioAte < eps.length && eps[frioAte].cap <= ateCap; frioAte++) {
+        const e = eps[frioAte];
+        const fria = {};
+        for (const k of Object.keys(e)) if (!QUENTES.has(k)) {
+          fria[k] = e[k];
+          delete e[k];
+        }
+        frio.gravar("ep", e.idx, fria);
+        e.frio = true;
+        n++;
+      }
+      return n;
+    }
     const numAcc = (e) => 0.35 + 0.4 * e.importancia + 0.3 * e.emo + 0.1 * e.revisoes;
     function gravar(dono, ep) {
       const i = eps.length;
@@ -18893,17 +19070,17 @@ N11.extincao 0.5: sumir desaparecer
         if (k >= 0) topo.splice(k, 1, x);
         else if (topo.length < limite) topo.push(x);
       }
-      return topo.sort(melhor);
+      return topo.sort(melhor).map((x) => x.ep.frio ? { ...x, ep: completo(x.ep) } : x);
     }
     function lembrancaPara(dono, contexto) {
       const r = recuperar(dono, { ...contexto, minIdade: 3 }, { limite: 8, pesos: PESOS_LEMBRANCA }).filter((x) => !lembrados.has(x.ep.idx) && x.ep.importancia >= 0.45 && x.comp.sim >= 0.2);
       if (!r.length || r[0].R < 0.35) return null;
-      const e = r[0].ep;
+      const e = eps[r[0].ep.idx];
       lembrados.add(e.idx);
       e.revisoes++;
       const B = blocos.get(e.dono)?.[Math.floor(e.pos / TAM_BLOCO)];
       if (B) B.acc = Math.max(B.acc, numAcc(e));
-      return { ...e, relevancia: r[0].R, porque: r[0].comp };
+      return { ...completo(e), relevancia: r[0].R, porque: r[0].comp };
     }
     function consolidar(cap6) {
       if (!nucleo) return null;
@@ -18994,7 +19171,7 @@ N11.extincao 0.5: sumir desaparecer
         episodica: { total: meus.length, acessiveis: meus.filter((e) => !arquivado(e, cap6)).length, arquivados: meus.filter((e) => arquivado(e, cap6)).length, poucoAcessiveis: meus.filter((e) => acessibilidade(e, cap6) < 0.2).length },
         semantica: conhecimento(persId),
         procedural,
-        emocional: meus.filter((e) => e.emo >= 0.75).slice(-10).map((e) => ({ cap: e.cap, oque: e.oque, resultado: e.resultado, emocao: e.emocao })),
+        emocional: meus.filter((e) => e.emo >= 0.75).slice(-10).map(completo).map((e) => ({ cap: e.cap, oque: e.oque, resultado: e.resultado, emocao: e.emocao })),
         relacional,
         prospectiva: nucleo ? nucleo.consultas.objetivosAtivos(id) : [],
         narrativa: extras.narrativa || null,
@@ -19021,6 +19198,8 @@ N11.extincao 0.5: sumir desaparecer
       get resumos() {
         return resumos;
       },
+      esfriar,
+      episodio: (i) => eps[i] ? completo(eps[i]) : null,
       compactar(ateCap) {
         let n = 0;
         while (n < resumos.length - 12 && resumos[n].cap <= ateCap) n++;
@@ -19038,6 +19217,8 @@ N11.extincao 0.5: sumir desaparecer
       lidosAgg = x;
     }], resumosFora: [() => resumosFora, (x) => {
       resumosFora = x;
+    }], frioAte: [() => frioAte, (x) => {
+      frioAte = x;
     }] });
   }
   var VERSAO_SALVO = 1;
@@ -19817,7 +19998,7 @@ N11.extincao 0.5: sumir desaparecer
   var VALIDACAO = { "embaralhar": { "total": 0.875, "antigo": 0 }, "concordancia": { "total": 1, "antigo": 0 }, "duplicar": { "total": 1, "antigo": 1 }, "semResposta": { "total": 1, "antigo": 0.833 }, "inchar": { "total": 1, "antigo": 1 }, "vocabularioRaro": { "total": 0.792, "antigo": 0 } };
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.5.0";
+  var VERSAO_CHECKPOINT = "4.6.0";
   var POS_RX = /(^|[^\p{L}])(sorri\p{L}*|riu|ria|riam|rindo|risada\p{L}*|alegr\p{L}*|feliz\p{L}*|content\p{L}*|aliviad\p{L}*|achou graça|quase riu|satisfeit\p{L}*|animad\p{L}*)(?![\p{L}])/iu;
   var NEG_RX = /(^|[^\p{L}])(chor\p{L}*|lágrima\p{L}*|desesper\p{L}*|trist\p{L}*|apavor\p{L}*|angústia|amargur\p{L}*)(?![\p{L}])/iu;
   var DOR_FERIDO = ["O ombro ainda latejava a cada movimento mais brusco.", "O ferimento repuxava quando ele esquecia e esticava o braço.", "Cada passo lembrava a luta: o corpo ainda não tinha perdoado.", "Doía para respirar fundo, e ele respirava raso de propósito.", "O curativo estava úmido de novo; ele fingiu não perceber."];
@@ -19946,7 +20127,8 @@ N11.extincao 0.5: sumir desaparecer
       Object.assign(P2.G, { nome: v.nome, genero: v.genero, apelidos: v.apelidos, voz: v.voz, tracos: v.tracos, excecoes: v.excecoes, ferido: VIAJ.ferimentos.ferido, energia: VIAJ.ferimentos.energia, saber: new Set(VIAJ.conhecimentos), inventario: VIAJ.inventario, ausentes: VIAJ.ausentes, objetivosAnteriores: VIAJ.objetivos, memoriasAnteriores: VIAJ.memorias, viajante: true });
     }
     const NUC = criarNucleo({ universo: U.nome, personagens: P2 });
-    const MEM = criarMemoria({ nucleo: NUC });
+    const FRIO = opcoes.frio || (LIM.historicoEmMemoria ? criarFrio() : null);
+    const MEM = criarMemoria({ nucleo: NUC, frio: FRIO });
     const SIMULADOS = LIM.agentesDetalhados >= 99 ? null : ["A", "A2", "X", "M", "B", "B2", ...Object.keys(P2)].filter((k, i, a) => k !== "G" && P2[k] && a.indexOf(k) === i).slice(0, LIM.agentesDetalhados);
     const AG = criarAgentes({ P: P2, nucleo: NUC, semente: `${opcoes.semente ?? ""}|${U.nome}`, simulados: SIMULADOS, fatorPlanejamento: LIM.fatorPlanejamento });
     if (VIAJ?.personalidade && AG.A.G) {
@@ -20322,7 +20504,7 @@ N11.extincao 0.5: sumir desaparecer
         LING.colocacoes[k] = (LING.colocacoes[k] || 0) + 1;
       }
     });
-    const MW = criarMundo({ U, rnd: RNG("mundo"), NOMES: null, nomesDe: nomesDoAmbiente, P: P2, genero: opcoes.genero || U.genero || "realista", ...opcoes.experimento?.capInv ? { capInv: opcoes.experimento.capInv } : {}, ...opcoes.experimento?.limiteCap ? { limiteCap: opcoes.experimento.limiteCap } : {} });
+    const MW = criarMundo({ frio: FRIO, U, rnd: RNG("mundo"), NOMES: null, nomesDe: nomesDoAmbiente, P: P2, genero: opcoes.genero || U.genero || "realista", ...opcoes.experimento?.capInv ? { capInv: opcoes.experimento.capInv } : {}, ...opcoes.experimento?.limiteCap ? { limiteCap: opcoes.experimento.limiteCap } : {} });
     const EXP = opcoes.experimento || {};
     sitRef = MW.sit;
     const REL2 = criarRelogio({ semRetrocesso: !opcoes.experimento?.semCritica });
@@ -20423,7 +20605,7 @@ N11.extincao 0.5: sumir desaparecer
       }],
       ...Object.fromEntries(Object.entries(RNGS).map(([k, r]) => ["rng:" + k, escalarRng(r)]))
     });
-    const SISTEMAS = { NUC, MEM, AG, NI, GC, CAS, E: E2, AF, MOT, OB, SG, DISC, DLG, DIV, FOC, G: G2, MW, REL: REL2, RD, MT, ...APR ? { APR } : {}, OBRA: ESTADO_OBRA };
+    const SISTEMAS = { NUC, MEM, AG, NI, GC, CAS, E: E2, AF, MOT, OB, SG, DISC, DLG, DIV, FOC, G: G2, MW, REL: REL2, RD, MT, ...APR ? { APR } : {}, ...FRIO ? { FRIO } : {}, OBRA: ESTADO_OBRA };
     const CKA = Math.max(0, Math.floor(Number(opcoes.checkpointACada) || 0));
     const CTRL = opcoes.controle || null;
     const CKP = !(CKA || opcoes.retomar || CTRL) ? null : criarCheckpointer({ sistemas: SISTEMAS, estaticos: dadosDoMotor(), classes: { Objetivos }, versao: VERSAO_CHECKPOINT, referencias: { classe: resolver }, fabricas: { ...FAB, ...E2.FABRICAS, ...SG.FABRICAS, ...AG.FABRICAS, ...NI.FABRICAS } });
@@ -20449,6 +20631,7 @@ N11.extincao 0.5: sumir desaparecer
         OBS.relacoesPaginadas = (OBS.relacoesPaginadas || 0) + rels.length;
         arquivarPagina("relacoes", pad(ate), { ateCapitulo: ate, relacoes: rels });
       }
+      OBS.episodiosNoFrio = (OBS.episodiosNoFrio || 0) + MEM.esfriar(ate);
       const tObj = E2.O.compactarLog(ate, objLidos);
       const rsm = MEM.compactar(ate);
       if (tObj.length || rsm.length) arquivarPagina("objetivos", pad(ate), { ateCapitulo: ate, transicoes: tObj, resumos: rsm });
@@ -20458,6 +20641,7 @@ N11.extincao 0.5: sumir desaparecer
       const mws = MW.compactar(ate);
       const afs = AF.compactar(ate);
       if (ags.acoes.length || ags.aprendizados.length || ags.relacoes.length || mws.length || afs.length) arquivarPagina("personagens", pad(ate), { ateCapitulo: ate, ...ags, memoriasDoMundo: mws, emocoes: afs });
+      OBS.memoriasNoFrio = (OBS.memoriasNoFrio || 0) + MW.esfriar(ate);
       const ctr = NI.compactar(ate);
       const cvs = DLG.compactar(ate);
       if (ctr.length || cvs.length) arquivarPagina("cenas", pad(ate), { ateCapitulo: ate, contratos: ctr, conversas: cvs });
@@ -21166,8 +21350,8 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       };
       const falar0 = (id, ato0, com, forcado = false) => tentar2(() => {
         if (!EXP.semLinguagem && com && P2[com] && !DLG.atual) DLG.abrir({ participantes: [id, com], assunto: ctx.topico, lugar: local.nome, cap: c + 1 });
-        const dec = EXP.semLinguagem ? null : forcado ? { ato: DO_ANTIGO[ato0] || ato0 } : DLG.decidir(id, com, ato0);
-        const ato22 = dec?.ato || null;
+        const dec2 = EXP.semLinguagem ? null : forcado ? { ato: DO_ANTIGO[ato0] || ato0 } : DLG.decidir(id, com, ato0);
+        const ato22 = dec2?.ato || null;
         const ato = ato22 ? PELA_PROSA[ato22] || ato22 : ATO[ato0] || ato0;
         if (!ctx.topico || ctx.linhasTopico++ > 4 + Math.floor(rnd() * 4)) {
           ctx.topico = G2.assunto(ctx.tema || "amizade");
@@ -22001,7 +22185,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         if ((c + 1) % 25 === 0 && typeof process !== "undefined" && process.memoryUsage) OBS.memoriaMB.push({ cap: c + 1, heapMB: Math.round(process.memoryUsage().heapUsed / 1e6) });
         if (LIM.snapshotACada && (c + 1) % LIM.snapshotACada === 0 && (opcoes.aoSnapshot || ARM)) {
           OBS.snapshots++;
-          const salvoLeve = { tipo: "motor-narrativo/obra", versaoSalvo: VERSAO_SALVO, versaoMotor: VERSAO_CHECKPOINT, salvoEm: null, leve: true, opcoes: JSON.parse(JSON.stringify(Object.fromEntries(Object.entries(opcoes).filter(([k, v]) => typeof v !== "function" && !["armazenamento", "modeloLinguagem", "retomar", "controle", "_ecoCheckpoint"].includes(k) && !(v && typeof v === "object" && typeof v.pontuar === "function"))))), capitulosPlanejados: nCap, capitulosGerados: c + 1, hashes: [...HASHES], capitulos: [] };
+          const salvoLeve = { tipo: "motor-narrativo/obra", versaoSalvo: VERSAO_SALVO, versaoMotor: VERSAO_CHECKPOINT, salvoEm: null, leve: true, opcoes: JSON.parse(JSON.stringify(Object.fromEntries(Object.entries(opcoes).filter(([k, v]) => typeof v !== "function" && !["armazenamento", "modeloLinguagem", "retomar", "controle", "_ecoCheckpoint", "frio"].includes(k) && !(v && typeof v === "object" && typeof v.pontuar === "function"))))), capitulosPlanejados: nCap, capitulosGerados: c + 1, hashes: [...HASHES], capitulos: [] };
           opcoes.aoSnapshot?.(salvoLeve);
           if (ARM) {
             gravarArm("salvos", pad(c + 1), salvoLeve);
@@ -22132,7 +22316,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
     const criatividade = { figurantesNomeados: CRIA ? CRIA.gerados.map(({ nome, genero, oficio, funcao, origem, regras }) => ({ nome, genero, oficio, funcao, origem, regras })) : null, ideias: compor({ P: P2, U, rnd: gerador(String(opcoes.semente ?? "obra") + "|ideias"), n: 3 }) };
     const aprendizado = APR ? { versao: APR.versao, construcoesRejeitadas: APR.rejeitadas, regras: APR.regras, ...APR.stats } : null;
     const totMs = OBS.porCapitulo.reduce((x, y) => x + y.ms, 0);
-    const observabilidade = { limites: LIM, tempoTotalMs: totMs, msPorCapitulo: +(totMs / Math.max(1, OBS.porCapitulo.length)).toFixed(0), fases: OBS.fases, porCapitulo: OBS.porCapitulo.slice(-200), memoriaMB: OBS.memoriaMB, rejeicoesPorMotivo: OBS.motivos, rejeitadasAmostra: OBS.rejeitadas, orcamentoEstourado: OBS.orcamentoEstourado, vazamentos: OBS.vazamentos ? { ...OBS.vazamentos, emissoes: emissoesEmTentativa } : null, capitulosArquivados: OBS.arquivados, snapshots: OBS.snapshots, hashes: HASHES, eventos: NUC.totalEventos() };
+    const observabilidade = { limites: LIM, tempoTotalMs: totMs, msPorCapitulo: +(totMs / Math.max(1, OBS.porCapitulo.length)).toFixed(0), fases: OBS.fases, porCapitulo: OBS.porCapitulo.slice(-200), memoriaMB: OBS.memoriaMB, rejeicoesPorMotivo: OBS.motivos, rejeitadasAmostra: OBS.rejeitadas, orcamentoEstourado: OBS.orcamentoEstourado, vazamentos: OBS.vazamentos ? { ...OBS.vazamentos, emissoes: emissoesEmTentativa } : null, capitulosArquivados: OBS.arquivados, snapshots: OBS.snapshots, hashes: HASHES, eventos: NUC.totalEventos(), ...JANELA_MEM ? { janelaMemoria: JANELA_MEM, paginas: OBS.paginas || 0, eventosPaginados: OBS.eventosPaginados || 0, relacoesPaginadas: OBS.relacoesPaginadas || 0, episodiosNoFrio: OBS.episodiosNoFrio || 0, memoriasNoFrio: OBS.memoriasNoFrio || 0, frio: FRIO?.estatisticas() || null } : {}, ...OBS.retomadaEm != null ? { retomadaEm: OBS.retomadaEm } : {}, checkpoints: OBS.checkpoints || 0 };
     const multiverso = VIAJ ? { viajante: VIAJ.identidade.nome, origem: VIAJ.origem.nome, destino: U.nome, relatorio: VIAJ.relatorio } : null;
     const canone = { ...avaliarCanone(U.eventosCanonicos, capitulos, { nivel: NIVEL_CANONE }), inseridosNoPlano: CANONE_PLANO.inseridos };
     const saida = { universo: U.nome, universoId: U.id, versaoPacote: U.versao, multiverso, canone, aprendizado, criatividade, observabilidade, nucleo, memoria, agentes, narrativa, linguagem, critica, rede, metas, capitulos, registro, estado, objetivos, afeto, mundo: mundo2, narrador, arco, continuidade, personagens: aliases, palavras: capitulos.reduce((s, c) => s + c.palavras, 0) };
@@ -24871,10 +25055,26 @@ function ligarFase8(o) {
 }
 /* geração em segundo plano: o mesmo motor num Web Worker; o texto sai igual ao da página (mesma semente) */
 let workerObra = null;
+/* v4.6 · BUG-031: no Worker, uma obra com janela de memória guarda o passado raramente lido num arquivo do OPFS com
+   acesso síncrono (o armazenamento frio) e as páginas no IndexedDB; no fim, o arquivo temporário é apagado */
+const TRABALHO_OBRA = async function trabalhoObra(op) {
+  var M = MotorNarrativo, h = null, dir = null, nome = null;
+  try {
+    if (op.limites && op.limites.historicoEmMemoria && self.navigator && navigator.storage && navigator.storage.getDirectory) {
+      try { dir = await navigator.storage.getDirectory(); nome = 'frio-' + Date.now() + '.bin'; var fh = await dir.getFileHandle(nome, { create: true }); h = await fh.createSyncAccessHandle(); op.frio = M.criarFrio(M.baseOPFS(h)); } catch (x) { h = null; }
+      try { op.armazenamento = M.armazenamentoIndexedDB('motor-narrativo-paginas'); } catch (x) {}
+    }
+    var it = M.gerarObra(op), r, n = 0; while (!(r = it.next()).done) { n++; postMessage({ progresso: n }); }
+    var frio = op.frio ? op.frio.estatisticas() : null;
+    postMessage({ fim: JSON.parse(JSON.stringify(r.value, function (k, v) { return v instanceof Set ? Array.from(v) : v instanceof Map ? Array.from(v) : v; })), frio: frio });
+  } catch (x) { postMessage({ erro: String((x && x.message) || x) }); }
+  finally { if (h) { try { h.close(); await dir.removeEntry(nome); } catch (x) {} } }
+};
+window.__trabalhoObra = TRABALHO_OBRA; // para o teste do site
 function gerarNoWorker(op, N) {
-  try { workerObra ||= new Worker(URL.createObjectURL(new Blob([$('motor').textContent + '\nself.onmessage=function(e){var op=e.data.op;try{var it=MotorNarrativo.gerarObra(op),r,n=0;while(!(r=it.next()).done){n++;postMessage({progresso:n})}postMessage({fim:JSON.parse(JSON.stringify(r.value,function(k,v){return v instanceof Set?Array.from(v):v instanceof Map?Array.from(v):v}))})}catch(x){postMessage({erro:String(x&&x.message||x)})}}'], { type: 'text/javascript' }))); } catch (e) { return false; }
+  try { workerObra ||= new Worker(URL.createObjectURL(new Blob([$('motor').textContent + '\n' + TRABALHO_OBRA.toString() + '\nself.onmessage=function(e){trabalhoObra(e.data.op)}'], { type: 'text/javascript' }))); } catch (e) { return false; }
   const t0 = performance.now(); $('obGo').disabled = true;
-  workerObra.onmessage = (e) => { const d = e.data; if (d.progresso) { $('obProg').textContent = `Escrevendo em segundo plano… capítulo ${d.progresso} de ${N} (a página continua livre)`; return; } $('obGo').disabled = false; if (d.erro) { $('obProg').textContent = 'Erro: ' + d.erro; return; } montarObra(d.fim, Math.round(performance.now() - t0)); guardarObra(d.fim); window.__obraWorker = d.fim; };
+  workerObra.onmessage = (e) => { const d = e.data; if (d.progresso) { $('obProg').textContent = `Escrevendo em segundo plano… capítulo ${d.progresso} de ${N} (a página continua livre)`; return; } $('obGo').disabled = false; if (d.erro) { $('obProg').textContent = 'Erro: ' + d.erro; return; } montarObra(d.fim, Math.round(performance.now() - t0)); guardarObra(d.fim); window.__obraWorker = d.fim; window.__frioWorker = d.frio; };
   workerObra.postMessage({ op }); return true;
 }
 function painelCritica(o) {
