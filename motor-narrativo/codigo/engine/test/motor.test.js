@@ -1307,8 +1307,8 @@ describe('v3.0 · núcleo semântico (Fase 2)', async () => {
     N.emitir('pegar', { agente: 'B', objeto: { lugar: 'casa', nome: 'chave' } }, { transacional: true });
     expect(N.pendenteViolado()).toBeFalsy(); N.confirmar(); // posse de outro: aviso registrado, não rejeição
     expect(N.violacoes.some((v) => v.falhas.includes('livre_ou_dono'))).toBe(true);
-    N.emitir('mover', { agente: 'B', local: 'escola' }); // inferência: Shoko deixou a chave para trás
-    expect(N.consultas.quemPossui('chave')).toEqual([]);
+    N.emitir('mover', { agente: 'B', local: 'escola' }); // v6 · BUG-007: o que ela carrega vai junto
+    expect(N.consultas.quemPossui('chave')[0].dono).toBe('Shoko'); const ch = Object.keys(N.estado.posse)[0]; expect(N.estado.lugarDe[ch]).toBe(N.estado.local[N.pers('B')]);
     N.emitir('mentir', { agente: 'B', paciente: 'G', fato: 'o clã sabia', falso: 'ninguém sabia' });
     expect(N.estado.cre['ninguém sabia']).toHaveLength(1);
     N.emitir('desmentir', { paciente: 'G', fato: 'o clã sabia', falso: 'ninguém sabia' });

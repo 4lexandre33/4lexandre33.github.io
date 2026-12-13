@@ -309,7 +309,9 @@ export function* gerarObra(opcoes = {}) {
   const alvoPalavras = Math.max(1000, Math.min(12000, Number(opcoes.palavras) || 5000));
   const plano = JSON.parse(JSON.stringify(opcoes.plano || U.plano || PILOTO_JUJUTSU));
   const NIVEL_CANONE = opcoes.fidelidadeCanonica ?? 0.5; const CANONE_PLANO = aplicarCanoneAoPlano(plano, U.eventosCanonicos, NIVEL_CANONE); // v4.0 · seção 63
-  const nCap = Math.max(1, Math.min(1000, Number(opcoes.capitulos) || plano.length));
+  // v6 · BUG-016: sem teto arbitrário de 1.000; número inteiro, finito, de 1 a 10 milhões (obras longas pedem limites de memória)
+  if (opcoes.capitulos != null && !(Number.isInteger(Number(opcoes.capitulos)) && Number(opcoes.capitulos) >= 1 && Number(opcoes.capitulos) <= 1e7)) throw new Error(`capítulos inválido: ${opcoes.capitulos} (inteiro de 1 a 10.000.000)`);
+  const nCap = Number(opcoes.capitulos) || plano.length;
   // diretor: estende o plano em arcos quando a obra passa do piloto
   const rndD = gerador(String(opcoes.semente ?? 'obra') + '|diretor');
   const ARCO = [
@@ -454,6 +456,26 @@ export function* gerarObra(opcoes = {}) {
     contar: () => { const o = { ...cont.criticos }; for (const [k, v] of Object.entries(CRIT.barradas)) o['barrada:' + k] = v; if (APR) { o['aprendizado:construção'] = APR.stats.rejeitadasConstrucao; o['aprendizado:família'] = APR.stats.rejeitadasBandit; } return o; },
     rejeitar(t, meta, c0) { const c1 = OBS.contar(); const m = Object.keys(c1).filter((k) => (c1[k] || 0) > (c0[k] || 0)); const motivo = m.length ? m.join(', ') : OBS.ultimo || 'outro filtro (peso da função, comportamento)'; OBS.ultimo = null; OBS.motivos[motivo] = (OBS.motivos[motivo] || 0) + 1; if (OBS.rejeitadas.length < 60 || Math.random() < 0) OBS.rejeitadas.push({ cap: OBS.cap, texto: String(t || '').slice(0, 160), tipo: meta.tipo, quem: meta.quem, motivo }); else if ((OBS.nRej = (OBS.nRej || 0) + 1) % 25 === 0) OBS.rejeitadas[60 + (OBS.nRej / 25) % 20 | 0] = { cap: OBS.cap, texto: String(t || '').slice(0, 160), tipo: meta.tipo, quem: meta.quem, motivo }; } };
   const HASHES = [];
+  // v4.0 · desfecho: o último capítulo fecha cada fio pelo estado real do mundo (texto próprio, variantes por estado)
+  const desfechoFinal = () => {
+    const m = E.mundo; const g = P.G.nome; const T = []; const ali = [...(m.aliados || [])].map((x) => P[x]?.nome).filter(Boolean);
+    const imp = E.O.lista.find((x) => x.chave === 'imperio');
+    T.push(`Anos depois, quando alguém perguntava como tudo tinha começado, ${g} contava a história de um menino que acordou duas vezes, e quase ninguém acreditava na primeira parte.`);
+    T.push(m.exposto ? `${P.X.nome} nunca mais sentou no conselho. O livro de contas ficou guardado numa gaveta que ${g} não abria, mas sabia onde estava.` : `${P.X.nome} continuou no conselho, sorrindo demais, e ${g} aprendeu a conviver com isso de olhos abertos.`);
+    T.push({ derrotado: `O assassino sem energia não voltou. Do encontro final restou uma cicatriz pequena e o costume de olhar para trás nas escadas.`, tregua: `${P.A2.nome} cumpriu a trégua do jeito dele: sumiu, e de vez em quando chegava um bilhete sem assinatura avisando de algum perigo.`, convertido: `${P.A2.nome} passou a andar por perto, sem explicar por quê, e ninguém mais tentou cobrar a cabeça do herdeiro.` }[m.toji] || `A caçada nunca terminou de verdade; ${g} só aprendeu a não viver em função dela.`);
+    T.push(m.getoContido ? `${P.A.nome} ficou preso à própria derrota, e as maldições dele não voltaram à cidade.` : m.geto?.rompeu ? `${P.A.nome} seguiu o caminho que escolheu, longe, e os dois nunca mais se falaram como amigos.` : `${P.A.nome} ainda mandava recados de tempos em tempos, e ${g} ainda respondia que não.`);
+    if (ali.length > 1) T.push(`${ali.join(', ').replace(/, ([^,]*)$/, ' e $1')} ficaram. Nem sempre concordavam com ele, mas apareciam quando importava.`);
+    else if (ali.length) T.push(`${ali[0]} ficou. Os dois nem sempre concordavam, mas ${ali[0]} aparecia quando importava.`);
+    else T.push(`${P.B2.nome} e ${P.B.nome} continuaram por perto, cada um do seu jeito, mesmo sem nunca terem prometido nada.`);
+    const dom = E.O.lista.filter((x) => /^dom/.test(x.chave || '') && x.estado === 'concluido').map((x) => x.chave);
+    T.push(dom.includes('domInfinito') ? `O Infinito já não tremia. O que antes exigia contas desesperadas virou hábito, como respirar.` : `O Infinito ainda pedia esforço nos dias ruins, e ${g} tinha parado de achar isso uma vergonha.`);
+    T.push(m.passagem ? `A fenda tinha sido atravessada uma vez, e ${g} sabia que existia mais coisa além deste mundo. Guardou a certeza como quem guarda uma chave.` : `A fenda no ar continuou abrindo e fechando nas noites de lua fraca. ${g} ainda não tinha atravessado, e não tinha pressa.`);
+    const L = SG?.resumo?.()?.livros || []; const ganhos = L.filter((x) => x.ganhou).length; const perdas = L.filter((x) => x.ganhou === false).length; const NUMX = ['nenhum', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez']; const nx = (k) => NUMX[k] || String(k);
+    if (L.length) T.push(`Dos inimigos que vieram depois, ${ganhos === 1 ? 'um foi vencido' : nx(ganhos) + ' foram vencidos'}${perdas ? ` e ${perdas === 1 ? 'um deixou' : nx(perdas) + ' deixaram'} marcas que não saíram` : ''}. Cada um ensinou alguma coisa que ninguém tinha pedido para aprender.`);
+    T.push(imp?.estado === 'concluido' ? `O lugar onde ninguém era peça de ninguém existia. Era menor do que ele tinha sonhado, e mais barulhento, e era dele.` : `O lugar onde ninguém seria peça de ninguém ainda não existia. Mas já tinha nome, tinha gente disposta, e tinha começado.`);
+    T.push(`Naquela noite, ${g} subiu ao telhado da mansão, olhou a cidade lá embaixo e, pela primeira vez em muito tempo, não fez plano nenhum.`);
+    return T;
+  };
   const SEGREDOS = [{ texto: 'o mandante era o ancião Kiyoshi', revelado: () => !!NI.misterios.find((m) => m.id === 'mandante')?.revelacaoFinal }];
   const RE_NOMES = new RegExp('^(' + [...new Set(['Gojo', 'Yaga', 'Shoko', 'Megumi', 'Geto', 'Toji', 'Kiyoshi', 'Satoru', 'O Infinito', 'O Azul', 'Os Seis', ...U.elenco.flatMap((x) => [x.nome, ...(x.apelidos || []).filter((a) => /^\p{Lu}/u.test(a))]), ...Object.values(U.tecnicas).flat().map((t) => t.nome.charAt(0).toUpperCase() + t.nome.slice(1))])].map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'u');
   // v4.0 · aprendizado por feedback: correções, construções rejeitadas e famílias mal avaliadas (com evidência humana)
@@ -532,8 +554,10 @@ export function* gerarObra(opcoes = {}) {
   const ATO = { provocar: 'provocar', perguntar: 'perguntar', prometer: 'prometer', brincar: 'comentar', confortar: 'responder', agradecer: 'responder', ordenar: 'avisar', avisar: 'avisar', revelar: 'comentar', recusar: 'recusar', ameacar: 'avisar' };
   let local = U.lugares[0];
   for (let c = 0; c < nCap; c++) {
-    OBS.t0Cap = Date.now(); OBS.cap = c + 1; const idxEvCap = NUC.eventos.length; let tFase = OBS.t0Cap; const marcar = (f) => { const n = Date.now(); OBS.fases[f] += n - tFase; tFase = n; };
+    OBS.t0Cap = Date.now(); OBS.cap = c + 1; const idxEvCap = NUC.totalEventos(); let tFase = OBS.t0Cap; const marcar = (f) => { const n = Date.now(); OBS.fases[f] += n - tFase; tFase = n; };
     const pc = planejar(c);
+    // v6 · BUG-017: cada cena tem um custo mínimo de texto; com meta curta, o capítulo fica com menos cenas (a central e as primeiras)
+    if (alvoPalavras / pc.cenas.length < 230 && pc.cenas.length > 3) { const k = Math.max(3, Math.floor(alvoPalavras / 230)); const ci = pc.cenas.indexOf(pc.central); const manter = new Set(pc.cenas.map((_, i) => i).filter((i) => i < k - (ci >= k ? 1 : 0)).concat(ci >= 0 ? [ci] : [])); pc.cenas = pc.cenas.filter((_, i) => manter.has(i)); }
     // Fase 4: o mundo anda antes do capítulo; quem o plano do capítulo traz é simulado em detalhe
     { const js = JSON.stringify(pc); AG.simular(c + 1, { relevantes: Object.keys(P).filter((id) => id !== 'G' && js.includes(`"${id}"`)) }); }
     if (!EXP.semNarrativa) CAS.aplicar(c + 1); else CAS.observar(c + 1);
@@ -640,7 +664,7 @@ export function* gerarObra(opcoes = {}) {
       if (meta.tipo === 'fala' && ultimaFala && criticoDialogo(`${ultimaFala}\n${t}`).some((o) => o.codigo === 'DIAL-ECO')) { cont.criticos['DIAL-ECO'] = (cont.criticos['DIAL-ECO'] || 0) + 1; return null; }
       return t;
     };
-    const frase = (t, meta = {}, frouxo = false) => { OBS.ultimo = null; const c0 = OBS.contar(); const viol = !EXP.semNucleo && !meta.central && NUC.pendenteViolado(); if (viol) cont.criticos['PRE-CONDICAO'] = (cont.criticos['PRE-CONDICAO'] || 0) + 1; const t2 = viol ? null : criticar0(t, meta); if (t2 === null) { if (!EXP.semTransacao && MW.desfazerCandidato) MW.desfazerCandidato(); NUC.descartar(); OBS.ultimo = viol ? 'pré-condição pendente' : !t ? 'gerador sem candidato' : 'crítico local da frase'; OBS.rejeitar(t, meta, c0); return false; } t = t2; const ok = frase0(t, meta, frouxo); if (ok && meta.tipo === 'fala') ultimaFala = t; if (!EXP.semTransacao && MW.confirmarCandidato) (ok ? MW.confirmarCandidato() : MW.desfazerCandidato()); const n0 = NUC.eventos.length; ok ? NUC.confirmar() : NUC.descartar(); if (ok) { const nv = NUC.eventos.length > n0 ? NUC.eventos.slice(n0, n0 + 6).map((e) => e.id) : null; if (nv && frases.length) frases[frases.length - 1].ev = nv; } else OBS.rejeitar(t, meta, c0); return ok; };
+    const frase = (t, meta = {}, frouxo = false) => { OBS.ultimo = null; const c0 = OBS.contar(); const viol = !EXP.semNucleo && !meta.central && NUC.pendenteViolado(); if (viol) cont.criticos['PRE-CONDICAO'] = (cont.criticos['PRE-CONDICAO'] || 0) + 1; const t2 = viol ? null : criticar0(t, meta); if (t2 === null) { if (!EXP.semTransacao && MW.desfazerCandidato) MW.desfazerCandidato(); NUC.descartar(); OBS.ultimo = viol ? 'pré-condição pendente' : !t ? 'gerador sem candidato' : 'crítico local da frase'; OBS.rejeitar(t, meta, c0); return false; } t = t2; const ok = frase0(t, meta, frouxo); if (ok && meta.tipo === 'fala') ultimaFala = t; if (!EXP.semTransacao && MW.confirmarCandidato) (ok ? MW.confirmarCandidato() : MW.desfazerCandidato()); const n0 = NUC.totalEventos(); ok ? NUC.confirmar() : NUC.descartar(); if (ok) { const nv = NUC.totalEventos() > n0 ? NUC.eventosDesde(n0, n0 + 6).map((e) => e.id) : null; if (nv && frases.length) frases[frases.length - 1].ev = nv; } else OBS.rejeitar(t, meta, c0); return ok; };
     const rej0 = (m) => { OBS.ultimo = m; return false; };
     const frase0 = (t, meta = {}, frouxo = false) => {
       if (!t) return rej0('gerador sem candidato');
@@ -1013,7 +1037,7 @@ export function* gerarObra(opcoes = {}) {
     };
     // Fase 5: contrato de cena (estado inicial → transformação realizada)
     const MUNDO_EVT = new Set(['ferir', 'curar', 'morrer', 'abrir', 'fechar', 'acender', 'apagar', 'consequencia', 'interferir', 'mover']); // pegar e largar objetos não contam como mudança do mundo
-    let idxMundo = NUC.eventos.length, nMundo = 0; const contarMundo = () => { for (; idxMundo < NUC.eventos.length; idxMundo++) if (MUNDO_EVT.has(NUC.eventos[idxMundo].tipo)) nMundo++; return nMundo; };
+    let idxMundo = NUC.totalEventos(), nMundo = 0; const contarMundo = () => { for (; idxMundo < NUC.totalEventos(); idxMundo++) if (MUNDO_EVT.has(NUC.eventos[idxMundo].tipo)) nMundo++; return nMundo; };
     const estadoNarr = (outro) => ({ eventosMundo: contarMundo(), ferido: !!P.G.ferido, energia: P.G.energia, relacao: outro && P[outro] ? JSON.stringify([P.G.rel[outro], P[outro].rel?.G]) : '', conhecimento: P.G.saber.size, pistas: E.mundo.pistas || 0, valencia: AF.valencia('G'), objetivosFechados: E.O.lista.filter((g) => ['concluido', 'frustrado', 'cumprido', 'abandonado'].includes(g.estado)).length, objetivosAbertos: E.O.abertos().length, questoes: RD.questoes.length, interiores: frases.filter((f) => f.tipo === 'interior').length });
     let contratoAtual = null; let feridoAoAbrir = P.G.ferido; let pistasAoAbrir = E.mundo.pistas || 0;
     const fecharContratoAtual = () => { if (contratoAtual) { NI.fecharContrato(contratoAtual, estadoNarr(contratoAtual.participantes.find((x) => x !== 'G'))); contratoAtual = null; } };
@@ -1183,14 +1207,15 @@ export function* gerarObra(opcoes = {}) {
     // S4: prenúncio — o gerador sabe que o próximo capítulo tem confronto e deixa um aviso
     const proxLuta = pc.saga ? SG.proximoPasso?.()?.op === 'enfrentar' : plano[c + 1]?.central === 'luta';
     if (proxLuta && c + 1 < nCap && rnd() < 0.7 && !EXP.semPrenuncio) { if (frase(escolher(['Alguma coisa no ar dizia que a calma não ia durar.', 'Ele dormiu mal, com a sensação de que o dia seguinte ia cobrar caro.', 'Lá fora, tudo parecia quieto demais.', 'Naquela noite, até o silêncio parecia esperar alguma coisa.'], 'pren'), { tipo: 'interior', quem: 'G', funcao: 'expor', fonte: 'prenúncio do próximo capítulo' }, true)) (cont.prenuncios++, NI.preparar({ tipo: 'profecia', chave: 'pren:' + (c + 1), origem: `prenúncio no cap. ${c + 1}`, descricao: 'confronto anunciado', relevancia: 0.6, janela: [c + 2, c + 2], recuperacao: () => (capitulos[c + 1] ? (capitulos[c + 1].plano.includes('luta') ? 'paga' : 'quebrada') : false) })); }
+    if (opcoes.fechar && c === nCap - 1) { frases.push({ texto: '◇◇◇', tipo: 'quebra', funcao: 'estruturar', cena: 'desfecho' }); for (const t of desfechoFinal()) frases.push({ texto: t, tipo: 'desfecho', quem: 'G', funcao: 'expor', fonte: 'desfecho da obra', pov: 'G', central: true }); } // v4.0 · história completa
     if (frases[0]?.tipo === 'quebra') frases.shift();
-    let titulo = `Capítulo ${c + 1} — ${pc.titulo}`;
+    let titulo = `Capítulo ${c + 1} — ${opcoes.fechar && c === nCap - 1 ? 'O que ficou' : pc.titulo}`;
     if (VOC.ativo) { titulo = VOC.adaptar(titulo); for (const f of frases) if (!f.semVoc) f.texto = VOC.adaptar(f.texto); } // v4.0: vocabulário do universo
     let texto = [titulo, '', ...paragrafos(frases)].join('\n');
     marcar('escrita');
     { // Fase 7: críticos do capítulo, revisão em passagens e pontuação multidimensional
       GC.atualizar();
-      const estCrit = { causal: GC.doCapitulo(c + 1), eventosCap: NUC.eventos.slice(idxEvCap).filter((e) => e.instante.cap === c + 1), misterios: NI.misterios.map((m) => ({ pergunta: m.pergunta, revelacaoFinal: m.revelacaoFinal, textoVerdade: m.id === 'mandante' ? VOC.adaptar(SEGREDOS[0].texto) : null })), tracos: Object.fromEntries(Object.keys(AG.A).map((k) => [k, AG.A[k].tracos])), contratosCap: NI.contratos.filter((x) => x.cap === c + 1), mortosAntes: mortosNoInicio, controle: null, narrador: NARRADOR, ausentesSemReparo: (cont.falasDeAusentesSemReparo || 0) - ausentes0, pendenciasVencidas: RD.vencidas(c + 1).length, abandonadas: [...NI.preps.values()].filter((x) => x.estado === 'abandonada' && x.resolvida === c + 1).length, misteriosInconsistentes: NI.misterios.filter((m) => m.revelacaoFinal?.cap === c + 1 && m.consistente === false).length };
+      const estCrit = { causal: GC.doCapitulo(c + 1), eventosCap: NUC.eventosDesde(idxEvCap).filter((e) => e.instante.cap === c + 1), misterios: NI.misterios.map((m) => ({ pergunta: m.pergunta, revelacaoFinal: m.revelacaoFinal, textoVerdade: m.id === 'mandante' ? VOC.adaptar(SEGREDOS[0].texto) : null })), tracos: Object.fromEntries(Object.keys(AG.A).map((k) => [k, AG.A[k].tracos])), contratosCap: NI.contratos.filter((x) => x.cap === c + 1), mortosAntes: mortosNoInicio, controle: null, narrador: NARRADOR, ausentesSemReparo: (cont.falasDeAusentesSemReparo || 0) - ausentes0, pendenciasVencidas: RD.vencidas(c + 1).length, abandonadas: [...NI.preps.values()].filter((x) => x.estado === 'abandonada' && x.resolvida === c + 1).length, misteriosInconsistentes: NI.misterios.filter((m) => m.revelacaoFinal?.cap === c + 1 && m.consistente === false).length };
       const montar = (fs) => [titulo, '', ...paragrafos(fs)].join('\n');
       const capC = { numero: c + 1, titulo, plano: pc.cenas, frases, texto };
       let pont;
@@ -1212,14 +1237,14 @@ export function* gerarObra(opcoes = {}) {
     sincObjetivos(E.O); MEM.consolidar(c + 1); // Fase 3: consolidação estruturada do capítulo (índice para os eventos)
     { // Fase 5: ritmo medido, promessas no registro de preparações, estado do leitor, revisão das janelas
       const cc = capitulos[capitulos.length - 1];
-      NI.medir(cc, { eventos: NUC.eventos.slice(idxEvCap).filter((e) => e.instante.cap === c + 1), questoesAbertas: RD.questoes.filter((q) => !q.desfecho).length, questoesFechadas: RD.questoes.filter((q) => q.fechou === c + 1).length, novos: frases.filter((f) => f.tipo === 'exposicao').length });
+      NI.medir(cc, { eventos: NUC.eventosDesde(idxEvCap).filter((e) => e.instante.cap === c + 1), questoesAbertas: RD.questoes.filter((q) => !q.desfecho).length, questoesFechadas: RD.questoes.filter((q) => q.fechou === c + 1).length, novos: frases.filter((f) => f.tipo === 'exposicao').length });
       for (const g of E.O.lista) if (g.tipo === 'promessa' && !NI.preps.has('prom:' + g.id)) NI.preparar({ tipo: 'promessa', chave: 'prom:' + g.id, origem: `promessa a ${g.paraNome || g.para}`, descricao: g.descricao, relevancia: 0.7, janela: [g.criadoEm, (g.prazo ?? g.criadoEm + 4) + 1], resolucoes: ['cumprida', 'quebrada'], demanda: 'conversa', outro: g.para, recuperacao: () => (['concluido', 'cumprido'].includes(g.estado) ? 'cumprida' : ['frustrado', 'quebrada', 'abandonado'].includes(g.estado) ? 'quebrada' : false) });
       for (const f of frases) NI.lerFrase(f, c + 1);
       NI.leitor.expectativas = new Set([...NI.preps.values()].filter((x) => x.estado === 'aberta').map((x) => x.chave));
       NI.revisarPreparacoes(c + 1); GC.atualizar();
     }
     marcar('fecho');
-    { const ult = capitulos[capitulos.length - 1]; HASHES.push(hashTexto(ult.texto)); OBS.porCapitulo.push({ cap: c + 1, ms: Date.now() - OBS.t0Cap, palavras: ult.palavras, eventos: NUC.eventos.length - idxEvCap });
+    { const ult = capitulos[capitulos.length - 1]; HASHES.push(hashTexto(ult.texto)); OBS.porCapitulo.push({ cap: c + 1, ms: Date.now() - OBS.t0Cap, palavras: ult.palavras, eventos: NUC.totalEventos() - idxEvCap });
       if ((c + 1) % 25 === 0 && typeof process !== 'undefined' && process.memoryUsage) OBS.memoriaMB.push({ cap: c + 1, heapMB: Math.round(process.memoryUsage().heapUsed / 1e6) });
       if (LIM.snapshotACada && (c + 1) % LIM.snapshotACada === 0 && opcoes.aoSnapshot) { OBS.snapshots++; opcoes.aoSnapshot({ tipo: 'motor-narrativo/obra', versaoSalvo: VERSAO_SALVO, versaoMotor: '4.0.0', salvoEm: null, leve: true, opcoes: Object.fromEntries(Object.entries(opcoes).filter(([, v]) => typeof v !== 'function' && !(v && typeof v === 'object' && typeof v.pontuar === 'function'))), capitulosPlanejados: nCap, capitulosGerados: c + 1, hashes: [...HASHES], capitulos: [] }); } }
     yield capitulos[capitulos.length - 1];
@@ -1294,7 +1319,7 @@ export function* gerarObra(opcoes = {}) {
   const criatividade = { figurantesNomeados: CRIA ? CRIA.gerados.map(({ nome, genero, oficio, funcao, origem, regras }) => ({ nome, genero, oficio, funcao, origem, regras })) : null, ideias: compor({ P, U, rnd: gerador(String(opcoes.semente ?? 'obra') + '|ideias'), n: 3 }) };
   const aprendizado = APR ? { versao: APR.versao, construcoesRejeitadas: APR.rejeitadas, regras: APR.regras, ...APR.stats } : null;
   const totMs = OBS.porCapitulo.reduce((x, y) => x + y.ms, 0);
-  const observabilidade = { limites: LIM, tempoTotalMs: totMs, msPorCapitulo: +(totMs / Math.max(1, OBS.porCapitulo.length)).toFixed(0), fases: OBS.fases, porCapitulo: OBS.porCapitulo.slice(-200), memoriaMB: OBS.memoriaMB, rejeicoesPorMotivo: OBS.motivos, rejeitadasAmostra: OBS.rejeitadas, orcamentoEstourado: OBS.orcamentoEstourado, capitulosArquivados: OBS.arquivados, snapshots: OBS.snapshots, hashes: HASHES, eventos: NUC.eventos.length };
+  const observabilidade = { limites: LIM, tempoTotalMs: totMs, msPorCapitulo: +(totMs / Math.max(1, OBS.porCapitulo.length)).toFixed(0), fases: OBS.fases, porCapitulo: OBS.porCapitulo.slice(-200), memoriaMB: OBS.memoriaMB, rejeicoesPorMotivo: OBS.motivos, rejeitadasAmostra: OBS.rejeitadas, orcamentoEstourado: OBS.orcamentoEstourado, capitulosArquivados: OBS.arquivados, snapshots: OBS.snapshots, hashes: HASHES, eventos: NUC.totalEventos() };
   const multiverso = VIAJ ? { viajante: VIAJ.identidade.nome, origem: VIAJ.origem.nome, destino: U.nome, relatorio: VIAJ.relatorio } : null;
   const canone = { ...avaliarCanone(U.eventosCanonicos, capitulos, { nivel: NIVEL_CANONE }), inseridosNoPlano: CANONE_PLANO.inseridos };
   const saida = { universo: U.nome, universoId: U.id, versaoPacote: U.versao, multiverso, canone, aprendizado, criatividade, observabilidade, nucleo, memoria, agentes, narrativa, linguagem, critica, rede, metas, capitulos, registro, estado, objetivos, afeto, mundo, narrador, arco, continuidade, personagens: aliases, palavras: capitulos.reduce((s, c) => s + c.palavras, 0) };

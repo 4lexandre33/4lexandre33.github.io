@@ -1,0 +1,379 @@
+flowchart TD
+  classDef ok fill:#cdeccd,stroke:#3a3;
+  classDef imp fill:#e6f0ff,stroke:#36c;
+  classDef and fill:#fff3cd,stroke:#c90;
+  classDef pen fill:#eee,stroke:#999;
+  classDef blq fill:#fdd,stroke:#c33;
+  P00_A["P00-A<br/>Inventário completo dos módulos"]:::ok
+  P00_B["P00-B<br/>Grafo de tarefas, requisitos e rastreabilidade"]:::ok
+  P00_C["P00-C<br/>Linha de base e benchmarks reproduzidos"]:::ok
+  P00_D["P00-D<br/>Reprodução dos defeitos BUG-001…036"]:::ok
+  P01_A["P01-A<br/>Núcleo autoritativo: evento inválido não confirm"]:::ok
+  P01_B["P01-B<br/>Transações: projeção temporária, rollback de eve"]:::imp
+  P01_C["P01-C<br/>Identidade de entidades separada de nome e lugar"]:::imp
+  P01_D["P01-D<br/>Inventário e propriedade (transporte, posse, pro"]:::imp
+  P01_E["P01-E<br/>Histórico imutável encapsulado; reconstrução = e"]:::imp
+  P01_F["P01-F<br/>Integridade epistemológica (revelar a A não muda"]:::imp
+  P01_G["P01-G<br/>Regressões críticas BUG-001…019 com testes"]:::imp
+  P02_A["P02-A<br/>Abstração de armazenamento"]:::pen
+  P02_B["P02-B<br/>Banco persistente (IndexedDB/OPFS/SQLite/arquivo"]:::pen
+  P02_C["P02-C<br/>Índices (entidade, tempo, causal, pendências)"]:::pen
+  P02_D["P02-D<br/>Checkpoints reais com estado e RNG"]:::pen
+  P02_E["P02-E<br/>Paginação e salvamento de obras paginadas"]:::pen
+  P02_F["P02-F<br/>Recuperação eficiente (Top-K, sem ordenar tudo)"]:::pen
+  P02_G["P02-G<br/>Geração incremental sem limite de 1.000 capítulo"]:::pen
+  P03_A["P03-A<br/>Contratos semânticos (proposição, frame, evento)"]:::pen
+  P03_B["P03-B<br/>DSL de ações com operadores declarativos"]:::pen
+  P03_C["P03-C<br/>Estado autoritativo unificado (P, MW, NUC, AG, E"]:::pen
+  P03_D["P03-D<br/>Simulação universal do mundo"]:::pen
+  P03_E["P03-E<br/>Espaço e tempo (hierarquia, rotas, calendário)"]:::pen
+  P03_F["P03-F<br/>Inferência com justificativa e manutenção de ver"]:::pen
+  P03_G["P03-G<br/>Inversão do fluxo: evento antes da frase"]:::pen
+  P04_A["P04-A<br/>Memória hierárquica (15 camadas, contratos)"]:::pen
+  P04_B["P04-B<br/>Recuperação associativa híbrida (léxica, semânti"]:::pen
+  P04_C["P04-C<br/>Consolidação em níveis (cena → obra)"]:::pen
+  P04_D["P04-D<br/>Epistemologia completa (fonte, evidência, confia"]:::pen
+  P04_E["P04-E<br/>Memória do leitor"]:::pen
+  P05_A["P05-A<br/>BDI universal incluindo o protagonista"]:::pen
+  P05_B["P05-B<br/>GOAP sobre estado semântico real"]:::pen
+  P05_C["P05-C<br/>Psicologia multicamadas e conflitos internos"]:::pen
+  P05_D["P05-D<br/>Emoções multitemporais (OCC/Scherer)"]:::pen
+  P05_E["P05-E<br/>Teoria da mente configurável"]:::pen
+  P05_F["P05-F<br/>Relacionamentos com causa rastreável"]:::pen
+  P05_G["P05-G<br/>Agentes coletivos"]:::pen
+  P05_H["P05-H<br/>Simulação fora de cena com agendamento"]:::pen
+  P05_I["P05-I<br/>Progressão universal de habilidades"]:::pen
+  P06_A["P06-A<br/>HTN hierárquico com horizonte móvel"]:::pen
+  P06_B["P06-B<br/>Intenção autoral × intenção do personagem (IPOCL"]:::pen
+  P06_C["P06-C<br/>Grafo causal completo"]:::pen
+  P06_D["P06-D<br/>Consequências em cascata"]:::pen
+  P06_E["P06-E<br/>Replanejamento autônomo"]:::pen
+  P06_F["P06-F<br/>Contratos de cena e beats"]:::pen
+  P07_A["P07-A<br/>Arcos hierárquicos e fractais"]:::pen
+  P07_B["P07-B<br/>Diretor multidimensional (28 dimensões)"]:::pen
+  P07_C["P07-C<br/>Controle adaptativo de ritmo (substitui a curva "]:::pen
+  P07_D["P07-D<br/>Suspense, curiosidade e surpresa informacionais"]:::pen
+  P07_E["P07-E<br/>Mistérios e perguntas narrativas persistentes"]:::pen
+  P07_F["P07-F<br/>Preparação e pagamento com memória persistente"]:::pen
+  P07_G["P07-G<br/>Temas, motivos e símbolos"]:::pen
+  P08_A["P08-A<br/>Separação fábula × discurso"]:::pen
+  P08_B["P08-B<br/>Planejamento discursivo"]:::pen
+  P08_C["P08-C<br/>Dramatização, plausibilidade pragmática e retóri"]:::pen
+  P08_D["P08-D<br/>Focalização real (1ª pessoa, não confiável…)"]:::pen
+  P08_E["P08-E<br/>Informação do leitor"]:::pen
+  P09_A["P09-A<br/>Frames semânticos"]:::pen
+  P09_B["P09-B<br/>Gramática composicional como caminho principal"]:::pen
+  P09_C["P09-C<br/>Morfologia, léxico e desambiguação"]:::pen
+  P09_D["P09-D<br/>Modelos estatísticos não neurais"]:::pen
+  P09_E["P09-E<br/>Correferência (Centering)"]:::pen
+  P09_F["P09-F<br/>Estilo literário configurável"]:::pen
+  P09_G["P09-G<br/>Diversidade semântica multinível"]:::pen
+  P10_A["P10-A<br/>Conversação proposicional"]:::pen
+  P10_B["P10-B<br/>Atos de fala com conteúdo"]:::pen
+  P10_C["P10-C<br/>Pragmática e subtexto"]:::pen
+  P10_D["P10-D<br/>Voz individual adaptativa"]:::pen
+  P11_A["P11-A<br/>Críticos estruturados com semântica"]:::pen
+  P11_B["P11-B<br/>Cobertura: válido/inválido/desconhecido/não apli"]:::pen
+  P11_C["P11-C<br/>Avaliação multiobjetivo lexicográfica"]:::pen
+  P11_D["P11-D<br/>Reescrita dramática e estrutural"]:::pen
+  P11_E["P11-E<br/>Revisão transacional (confirmar após validar)"]:::pen
+  P11_F["P11-F<br/>Calibração revista (não só estragos)"]:::pen
+  P12_A["P12-A<br/>Composição de situações integrada"]:::pen
+  P12_B["P12-B<br/>Operadores criativos"]:::pen
+  P12_C["P12-C<br/>Conceitos novos integrados à ontologia"]:::pen
+  P12_D["P12-D<br/>Probabilidades adaptativas (softmax estável)"]:::pen
+  P13_A["P13-A<br/>Eliminar dependência do piloto"]:::pen
+  P13_B["P13-B<br/>Pacotes independentes e composição"]:::pen
+  P13_C["P13-C<br/>Importação de premissas"]:::pen
+  P13_D["P13-D<br/>Multiverso completo (inventário e objetivos infl"]:::pen
+  P13_E["P13-E<br/>Cânone e divergências com recálculo"]:::pen
+  KB_A["KB-A<br/>Auditoria das bases existentes"]:::pen
+  KB_B["KB-B<br/>Recursos linguísticos"]:::pen
+  KB_C["KB-C<br/>Recursos semânticos"]:::pen
+  KB_D["KB-D<br/>Bibliotecas narratológicas"]:::pen
+  KB_E["KB-E<br/>Pipeline de conhecimento"]:::pen
+  P14_A["P14-A<br/>Aprendizado estatístico"]:::pen
+  P14_B["P14-B<br/>Preferências e feedback"]:::pen
+  P14_C["P14-C<br/>Versionamento e congelamento de parâmetros"]:::pen
+  P15_A["P15-A<br/>Refatoração arquitetural de obra.js"]:::pen
+  P15_B["P15-B<br/>Auditoria matemática (NaN, overflow, spreads)"]:::imp
+  P15_C["P15-C<br/>Determinismo e RNG por subsistema e decisão"]:::pen
+  P15_D["P15-D<br/>Controle combinatório adaptativo"]:::pen
+  P15_E["P15-E<br/>Paralelismo determinístico"]:::pen
+  P15_F["P15-F<br/>Observabilidade completa"]:::pen
+  P16_A["P16-A<br/>Testes adversariais e de propriedades (invariant"]:::pen
+  P16_B["P16-B<br/>Testes linguísticos (corpus)"]:::pen
+  P16_C["P16-C<br/>Testes narratológicos"]:::pen
+  P16_D["P16-D<br/>Testes de persistência e corrupção"]:::pen
+  P16_E["P16-E<br/>Testes de escala progressivos"]:::pen
+  P16_F["P16-F<br/>Teste de memória longínqua"]:::pen
+  P16_G["P16-G<br/>Testes multiversais"]:::pen
+  P16_H["P16-H<br/>Benchmark literário integral"]:::pen
+  P16_I["P16-I<br/>Validação de 100 mil+ capítulos"]:::pen
+  P17_A["P17-A<br/>Auditoria de integração e ablação"]:::pen
+  P17_B["P17-B<br/>Verificação de cobertura"]:::pen
+  P17_C["P17-C<br/>Correção de pendências finais"]:::pen
+  P17_D["P17-D<br/>Relatório final"]:::pen
+  P01_BUG_001["P01-BUG-001<br/>Corrigir BUG-001: Personagem morto tenta se move"]:::ok
+  P01_BUG_002["P01-BUG-002<br/>Corrigir BUG-002: Personagem morto tenta abrir p"]:::ok
+  P01_BUG_003["P01-BUG-003<br/>Corrigir BUG-003: Morrer e mover na mesma transa"]:::ok
+  P01_BUG_004["P01-BUG-004<br/>Corrigir BUG-004: Ferir e curar na mesma transaç"]:::ok
+  P01_BUG_005["P01-BUG-005<br/>Corrigir BUG-005: Criar entidade e descartar can"]:::ok
+  P01_BUG_006["P01-BUG-006<br/>Corrigir BUG-006: Dois objetos iguais no mesmo l"]:::ok
+  P01_BUG_007["P01-BUG-007<br/>Corrigir BUG-007: Transportar objeto entre lugar"]:::ok
+  P01_BUG_008["P01-BUG-008<br/>Corrigir BUG-008: Revelar verdade somente para A"]:::ok
+  P01_BUG_009["P01-BUG-009<br/>Corrigir BUG-009: Evento desconhecido aceito"]:::ok
+  P01_BUG_010["P01-BUG-010<br/>Corrigir BUG-010: Modificar histórico externamen"]:::ok
+  P01_BUG_011["P01-BUG-011<br/>Corrigir BUG-011: Promessa antiga pendente não r"]:::ok
+  P01_BUG_012["P01-BUG-012<br/>Corrigir BUG-012: Recuperar entre 150 mil episód"]:::ok
+  P01_BUG_013["P01-BUG-013<br/>Corrigir BUG-013: Salvamento inconsistente consi"]:::ok
+  P01_BUG_014["P01-BUG-014<br/>Corrigir BUG-014: Salvar obra paginada"]:::ok
+  P01_BUG_015["P01-BUG-015<br/>Corrigir BUG-015: Limites inteiros recebem fraçõ"]:::ok
+  P01_BUG_016["P01-BUG-016<br/>Corrigir BUG-016: Limite de 1.000 capítulos"]:::ok
+  P01_BUG_017["P01-BUG-017<br/>Corrigir BUG-017: Meta de palavras com excesso"]:::ok
+  P01_BUG_018["P01-BUG-018<br/>Corrigir BUG-018: Antônimos de entidades diferen"]:::ok
+  P01_BUG_019["P01-BUG-019<br/>Corrigir BUG-019: Contradição sem metadados com "]:::ok
+  P01_BUG_020["P01-BUG-020<br/>Corrigir BUG-020: Revisão textual após confirmaç"]:::pen
+  P01_BUG_021["P01-BUG-021<br/>Corrigir BUG-021: Vazamento epistemológico por p"]:::pen
+  P01_BUG_022["P01-BUG-022<br/>Corrigir BUG-022: Inventário multiversal não inf"]:::pen
+  P01_BUG_023["P01-BUG-023<br/>Corrigir BUG-023: Protagonista fora da autoridad"]:::pen
+  P01_BUG_024["P01-BUG-024<br/>Corrigir BUG-024: Universos dependentes do pilot"]:::pen
+  P01_BUG_025["P01-BUG-025<br/>Corrigir BUG-025: Descrições e ações sem finalid"]:::pen
+  P01_BUG_026["P01-BUG-026<br/>Corrigir BUG-026: Diálogos sem correspondência p"]:::pen
+  P01_BUG_027["P01-BUG-027<br/>Corrigir BUG-027: Retórica de importância sem ac"]:::pen
+  P01_BUG_028["P01-BUG-028<br/>Corrigir BUG-028: Saturação de padrões ao longo "]:::pen
+  P01_BUG_029["P01-BUG-029<br/>Corrigir BUG-029: Recuperação e ordenação integr"]:::imp
+  P01_BUG_030["P01-BUG-030<br/>Corrigir BUG-030: Retomada por regeneração integ"]:::pen
+  P01_BUG_031["P01-BUG-031<br/>Corrigir BUG-031: Crescimento contínuo do heap"]:::pen
+  P01_BUG_032["P01-BUG-032<br/>Corrigir BUG-032: Múltiplas representações mutáv"]:::pen
+  P01_BUG_033["P01-BUG-033<br/>Corrigir BUG-033: Ritmo global periódico"]:::pen
+  P01_BUG_034["P01-BUG-034<br/>Corrigir BUG-034: Avaliadores superficiais e mal"]:::pen
+  P01_BUG_035["P01-BUG-035<br/>Corrigir BUG-035: Gramática composicional com co"]:::pen
+  P01_BUG_036["P01-BUG-036<br/>Corrigir BUG-036: Evento criado depois da frase"]:::pen
+  P00_A --> P00_B
+  P00_A --> P00_C
+  P00_C --> P00_D
+  P00_D --> P01_A
+  P01_BUG_001 --> P01_A
+  P01_BUG_002 --> P01_A
+  P01_BUG_009 --> P01_A
+  P01_A --> P01_B
+  P01_BUG_003 --> P01_B
+  P01_BUG_004 --> P01_B
+  P01_BUG_005 --> P01_B
+  P01_A --> P01_C
+  P01_BUG_006 --> P01_C
+  P01_B --> P01_D
+  P01_C --> P01_D
+  P01_BUG_007 --> P01_D
+  P01_B --> P01_E
+  P01_BUG_010 --> P01_E
+  P01_B --> P01_F
+  P01_C --> P01_F
+  P01_BUG_008 --> P01_F
+  P01_A --> P01_G
+  P01_B --> P01_G
+  P01_C --> P01_G
+  P01_D --> P01_G
+  P01_E --> P01_G
+  P01_F --> P01_G
+  P01_E --> P02_A
+  P02_A --> P02_B
+  P01_BUG_031 --> P02_B
+  P02_B --> P02_C
+  P02_B --> P02_D
+  P01_BUG_013 --> P02_D
+  P01_BUG_030 --> P02_D
+  P02_D --> P02_E
+  P01_BUG_014 --> P02_E
+  P02_C --> P02_F
+  P01_BUG_012 --> P02_F
+  P01_BUG_029 --> P02_F
+  P02_E --> P02_G
+  P01_BUG_016 --> P02_G
+  P01_A --> P03_A
+  P03_A --> P03_B
+  P01_E --> P03_C
+  P03_A --> P03_C
+  P01_BUG_032 --> P03_C
+  P03_B --> P03_D
+  P03_D --> P03_E
+  P03_A --> P03_F
+  P03_D --> P03_F
+  P03_C --> P03_G
+  P03_D --> P03_G
+  P03_E --> P03_G
+  P03_F --> P03_G
+  P01_BUG_036 --> P03_G
+  P02_B --> P04_A
+  P03_C --> P04_A
+  P02_F --> P04_B
+  P03_F --> P04_B
+  P01_BUG_011 --> P04_B
+  P04_A --> P04_C
+  P01_F --> P04_D
+  P04_A --> P04_D
+  P01_BUG_021 --> P04_D
+  P04_C --> P04_E
+  P04_D --> P05_A
+  P01_BUG_023 --> P05_A
+  P03_B --> P05_B
+  P05_A --> P05_B
+  P05_A --> P05_C
+  P05_C --> P05_D
+  P04_D --> P05_E
+  P05_C --> P05_E
+  P05_D --> P05_F
+  P05_E --> P05_F
+  P05_A --> P05_G
+  P05_G --> P05_H
+  P05_B --> P05_I
+  P05_B --> P06_A
+  P05_B --> P06_B
+  P06_A --> P06_B
+  P03_F --> P06_C
+  P06_C --> P06_D
+  P06_A --> P06_E
+  P06_D --> P06_E
+  P06_E --> P06_F
+  P01_BUG_017 --> P06_F
+  P06_A --> P07_A
+  P07_A --> P07_B
+  P07_B --> P07_C
+  P01_BUG_033 --> P07_C
+  P04_E --> P07_D
+  P07_B --> P07_D
+  P06_C --> P07_E
+  P07_A --> P07_E
+  P04_B --> P07_F
+  P07_E --> P07_F
+  P07_A --> P07_G
+  P03_G --> P08_A
+  P08_A --> P08_B
+  P06_F --> P08_C
+  P08_B --> P08_C
+  P01_BUG_025 --> P08_C
+  P01_BUG_027 --> P08_C
+  P04_D --> P08_D
+  P08_B --> P08_D
+  P04_E --> P08_E
+  P08_B --> P08_E
+  P03_A --> P09_A
+  P09_A --> P09_B
+  P01_BUG_035 --> P09_B
+  P09_B --> P09_C
+  P09_C --> P09_D
+  P08_B --> P09_E
+  P09_B --> P09_E
+  P09_B --> P09_F
+  P09_D --> P09_F
+  P03_A --> P09_G
+  P09_F --> P09_G
+  P01_BUG_028 --> P09_G
+  P04_D --> P10_A
+  P09_A --> P10_A
+  P01_BUG_026 --> P10_A
+  P10_A --> P10_B
+  P05_E --> P10_C
+  P10_B --> P10_C
+  P05_C --> P10_D
+  P09_F --> P10_D
+  P03_G --> P11_A
+  P01_BUG_018 --> P11_A
+  P11_A --> P11_B
+  P01_BUG_019 --> P11_B
+  P11_B --> P11_C
+  P08_C --> P11_D
+  P10_C --> P11_D
+  P01_B --> P11_E
+  P11_D --> P11_E
+  P01_BUG_020 --> P11_E
+  P11_C --> P11_F
+  P01_BUG_034 --> P11_F
+  P06_F --> P12_A
+  P12_A --> P12_B
+  P03_D --> P12_C
+  P12_B --> P12_C
+  P12_B --> P12_D
+  P03_G --> P13_A
+  P06_A --> P13_A
+  P01_BUG_024 --> P13_A
+  P13_A --> P13_B
+  P13_B --> P13_C
+  P04_A --> P13_D
+  P13_B --> P13_D
+  P01_BUG_022 --> P13_D
+  P06_C --> P13_E
+  P13_D --> P13_E
+  P00_A --> KB_A
+  KB_A --> KB_B
+  P09_A --> KB_B
+  KB_A --> KB_C
+  P03_A --> KB_C
+  KB_A --> KB_D
+  P07_A --> KB_D
+  KB_B --> KB_E
+  KB_C --> KB_E
+  KB_D --> KB_E
+  P11_C --> P14_A
+  P14_A --> P14_B
+  P14_B --> P14_C
+  P01_B --> P15_C
+  P06_A --> P15_D
+  P01_BUG_015 --> P15_D
+  P15_C --> P15_E
+  P15_D --> P15_E
+  P09_F --> P16_B
+  P07_G --> P16_C
+  P02_G --> P16_D
+  P02_G --> P16_E
+  P15_D --> P16_E
+  P04_C --> P16_F
+  P13_E --> P16_G
+  P11_F --> P16_H
+  P13_E --> P16_H
+  P16_D --> P16_I
+  P16_E --> P16_I
+  P16_F --> P16_I
+  P16_G --> P16_I
+  P16_H --> P17_A
+  P16_I --> P17_A
+  P17_A --> P17_B
+  P17_B --> P17_C
+  P17_C --> P17_D
+  P00_D --> P01_BUG_001
+  P00_D --> P01_BUG_002
+  P00_D --> P01_BUG_003
+  P00_D --> P01_BUG_004
+  P00_D --> P01_BUG_005
+  P00_D --> P01_BUG_006
+  P00_D --> P01_BUG_007
+  P00_D --> P01_BUG_008
+  P00_D --> P01_BUG_009
+  P00_D --> P01_BUG_010
+  P00_D --> P01_BUG_011
+  P00_D --> P01_BUG_012
+  P00_D --> P01_BUG_013
+  P00_D --> P01_BUG_014
+  P00_D --> P01_BUG_015
+  P00_D --> P01_BUG_016
+  P00_D --> P01_BUG_017
+  P00_D --> P01_BUG_018
+  P00_D --> P01_BUG_019
+  P00_D --> P01_BUG_020
+  P00_D --> P01_BUG_021
+  P00_D --> P01_BUG_022
+  P00_D --> P01_BUG_023
+  P00_D --> P01_BUG_024
+  P00_D --> P01_BUG_025
+  P00_D --> P01_BUG_026
+  P00_D --> P01_BUG_027
+  P00_D --> P01_BUG_028
+  P00_D --> P01_BUG_029
+  P00_D --> P01_BUG_030
+  P00_D --> P01_BUG_031
+  P00_D --> P01_BUG_032
+  P00_D --> P01_BUG_033
+  P00_D --> P01_BUG_034
+  P00_D --> P01_BUG_035
+  P00_D --> P01_BUG_036

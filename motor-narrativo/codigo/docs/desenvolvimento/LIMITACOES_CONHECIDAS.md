@@ -1,0 +1,57 @@
+# Limitações conhecidas (v4.0.0)
+
+- **O avaliador ainda é automático.** A nota nova pune os erros que os críticos sabem achar (concordância predicativa, diálogo sem resposta ou em eco, elemento repetido, acúmulo de orações). Não mede relevância de cena, coerência psicológica nem qualidade literária. Não houve avaliação humana cega.
+- **Crítico de concordância:** cobre sujeito com artigo + nome (+ locução com preposição) + verbo de ligação + adjetivo biforme conhecido. Concordância em outras posições não é verificada.
+- **Diálogo:** a pergunta recebe resposta, recusa ou desvio, mas a resposta ainda sai do banco de falas por ato. Ela não responde ao conteúdo da pergunta. Há 0,35 pergunta sem resposta por mil palavras, vindas de caminhos sem destinatário.
+- **Transação:** cobre o que a prosa mexe no mundo (instância, número, adjetivo, atributo, estado, dono). Mudanças de enredo feitas fora da frase (relações, objetivos) não passam pelo diário.
+- **Tamanho dos capítulos:** com meta baixa (1.000 palavras), as cenas mínimas passam do alvo (1.700–2.400 palavras).
+- **Jujutsu ainda está no núcleo** (`enredo.js`, `obra.js`, `universos.js`…).
+- **`obra.js` continua grande.**
+- **Memória (v3.1):**
+  - A recuperação é lexical (BM25 sobre termos), não semântica: sinônimos não se encontram.
+  - A lembrança narrada aparece no máximo duas vezes por cena, e só para o protagonista.
+  - A memória discursiva (o que o leitor já sabe) é registrada, mas ainda não decide o que narrar.
+  - A retomada refaz a obra desde o capítulo 1, conferindo os hashes, em vez de restaurar um estado salvo. É exata, mas custa o tempo dos capítulos já feitos. Um salvo feito com outra versão do motor é recusado se o texto mudou.
+  - A melhora de qualidade medida é nula: empate dentro do ruído.
+- **Agentes (v3.2):**
+  - O protagonista não planeja com GOAP: as escolhas dele seguem o enredo. Ele aprende, sente necessidades e tem relações e crenças.
+  - Os estados do GOAP são abstratos (informação sobre o protagonista, aliados, armadilha…), não o mundo físico do núcleo.
+  - A teoria da mente muda custos de ação, mas ainda não escolhe o que um personagem diz.
+  - Não há facções nem organizações como agentes coletivos.
+  - Dilemas são raros (2 em 30 capítulos) e quase nunca chegam ao texto.
+  - Os modelos de frase de fora de cena são poucos (8) e fixos.
+  - Salvos da v3.1 não se retomam na v3.2, porque o texto mudou e a conferência dos hashes recusa.
+  - A melhora de qualidade medida é nula: empate dentro do ruído.
+- **Inteligência narrativa (v3.3):**
+  - O plano hierárquico só entra fora do roteiro escrito (do capítulo 11 em diante) e fora da saga.
+  - O beat existe só como contrato de cena, não como unidade que gera texto.
+  - A curva de ritmo é a mesma para todo gênero.
+  - Ainda há capítulos que terminam numa cena tensa (136 de 320).
+  - O grafo causal infere condições por regras simples (lugar, objeto, mentira, ferimento) e informação explicativa por palavras em comum.
+  - São 11 regras de cascata, escritas para este universo.
+  - O mistério do mandante usa as pistas fixas do enredo; não há geração de mistérios novos.
+  - Salvos da v3.2 não se retomam na v3.3 (o texto mudou).
+- **Motor universal (v4.0):**
+  - Todo pacote usa o esqueleto de enredo do piloto (`"enredo": "piloto"`): os mesmos sete papéis, a mesma trama, com outras palavras, lugares e poderes. Um enredo genérico, que monte a trama a partir das regras e facções do pacote, ainda não existe.
+  - O vocabulário troca termos com concordância só nas palavras vizinhas; um adjetivo predicativo longe do termo ("o clã, que era antigo") não muda de gênero. Os pacotes devem preferir termos de mesmo gênero e número.
+  - Ilhas de Sal tem 3 pontos a menos no avaliador novo que o piloto (84,9 × 87,9), principalmente por trechos repetidos de 3 palavras; no multidimensional empata (92,95 × 93,10).
+  - Multiverso: o inventário do viajante vai para o relatório, mas os objetos não aparecem nas cenas; os objetivos anteriores ficam registrados e o enredo do destino cria os seus.
+  - Paginação tira da RAM só o texto e as frases dos capítulos antigos (cerca de 5%); eventos, memória e agentes continuam crescendo 1,1 MB por capítulo. Mil capítulos no navegador ainda pesam perto de 1 GB.
+  - Orçamento de tempo por capítulo (`msPorCapitulo`) troca reprodutibilidade por tempo: com ele ligado, a obra depende da velocidade da máquina.
+  - O aprendizado não vê a nota interna como verdade; por isso, seguir o leitor pode baixar a nota (rejeitar "como quem" baixou 0,4).
+  - Figurantes com nome e seleção entre candidatos ficaram opcionais porque baixaram a nota no A/B.
+- **Crítica e autorrevisão (v3.5):**
+  - A revisão corrige, corta e insere frases curtas; não reescreve cena nem parágrafo inteiro.
+  - Vários críticos (psicológico, epistemológico, espacial, canônico) dependem de dados que o piloto quase não produz e quase não disparam; zero violação obrigatória em 80 capítulos também quer dizer que a geração já evita a maioria delas.
+  - A calibração usa seis estragos sintéticos e 16 capítulos; não há julgamento humano. Embaralhar ainda melhora a naturalidade e a diversidade isoladas (só coesão e diálogos percebem); a nota total percebe porque os pesos calibrados dão mais peso a coesão e causalidade.
+  - A seleção entre candidatos piorou a diversidade e está desligada.
+  - O repetidor lexical ainda conta palavras de tópico legítimas (cerca de 20 por capítulo).
+- **Linguagem (v3.4):**
+  - A gramática composicional gera só parte das ações; o resto ainda sai dos moldes da prosa (agora filtrados pelo discurso, pela correferência e pela diversidade).
+  - Não há narrador em primeira pessoa nem narrador não confiável.
+  - Os estilos literários configuráveis da seção 44 não foram feitos.
+  - O modelo de linguagem deixa a escolha mais típica e baixa a nota (−0,4), por isso é opcional.
+  - A tabela de colocações tem só os parceiros mais fortes de cada verbo; quase tudo cai em "inédita" e é julgado pelo sentido.
+  - O pensamento indireto só recua verbos que a morfologia reconhece.
+  - O filtro de diversidade e a camada de discurso não mudam a nota; mudam as próprias medidas.
+- As fases 7 e 8 da especificação não foram feitas (ver `ROADMAP.md`).

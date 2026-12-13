@@ -9,6 +9,7 @@
  *
  * Mesma ficha + mesma semente = mesmo texto. Nada é sorteado fora da semente.
  */
+import { maxDe } from './matematica.js';
 import { PRIMITIVAS, nomePapel } from './camadas-dados.js';
 
 // ───────────────────────── semente ─────────────────────────
@@ -207,7 +208,7 @@ function pontuar(enredo, w) {
   const erro = t.reduce((s, v, i) => s + (v - Math.max(0, alvo[i])) ** 2, 0) / n;
   const variedade = new Set(enredo.map((b) => b.split('.')[0])).size / 11;
   const repet = enredo.filter((b, i) => i && b === enredo[i - 1]).length;
-  const climax = t.indexOf(Math.max(...t)) / (n - 1);
+  const climax = t.indexOf(maxDe(t, 0)) / (n - 1);
   return 1 - erro * 2 + variedade * 0.5 - repet * 0.3 - Math.abs(climax - 0.75) * 0.6 - (w.Q.length ? 0.5 : 0);
 }
 /**

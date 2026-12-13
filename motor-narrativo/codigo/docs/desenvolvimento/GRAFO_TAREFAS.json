@@ -1,0 +1,3322 @@
+{
+ "versao": 1,
+ "gerado": "2026-12-13T17:38:42.096Z",
+ "estados": [
+  "pendente",
+  "pronta",
+  "em_implementacao",
+  "implementada",
+  "integrada",
+  "em_validacao",
+  "validada",
+  "concluida",
+  "bloqueada",
+  "falhou",
+  "requer_correcao",
+  "requer_migracao",
+  "requer_integracao",
+  "regressao_detectada",
+  "reaberta"
+ ],
+ "tarefas": [
+  {
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/grafo-tarefas.test.js › inventário dos módulos gera totais",
+     "data": "2026-12-13"
+    }
+   ],
+   "id": "P00-A",
+   "fase": "P00",
+   "titulo": "Inventário completo dos módulos",
+   "categoria": "auditoria",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [],
+   "arquivosAfetados": [
+    "tools/desenvolvimento/inventario.mjs"
+   ],
+   "requisitos": [
+    "REQ-SEC-011",
+    "REQ-SEC-012"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/grafo-tarefas.test.js › grafo sem ciclos",
+     "data": "2026-12-13"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/grafo-tarefas.test.js › cobertura documental de 100% das seções",
+     "data": "2026-12-13"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/grafo-tarefas.test.js › a ferramenta recusa concluir",
+     "data": "2026-12-13"
+    }
+   ],
+   "id": "P00-B",
+   "fase": "P00",
+   "titulo": "Grafo de tarefas, requisitos e rastreabilidade",
+   "categoria": "gestao",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "inexistente",
+   "dependencias": [
+    "P00-A"
+   ],
+   "arquivosAfetados": [
+    "tools/desenvolvimento/"
+   ],
+   "requisitos": [
+    "REQ-SEC-004",
+    "REQ-SEC-005",
+    "REQ-SEC-006",
+    "REQ-SEC-007",
+    "REQ-SEC-008",
+    "REQ-SEC-009",
+    "REQ-SEC-010",
+    "REQ-SEC-137",
+    "REQ-SEC-141",
+    "REQ-SEC-142"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/regressao/linha-de-base.test.js › determinismo em execuções isoladas",
+     "data": "2026-12-13"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/regressao/linha-de-base.test.js › isolamento entre obras intercaladas",
+     "data": "2026-12-13"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/regressao/linha-de-base.test.js › modo leve produz o mesmo texto",
+     "data": "2026-12-13"
+    }
+   ],
+   "id": "P00-C",
+   "fase": "P00",
+   "titulo": "Linha de base e benchmarks reproduzidos",
+   "categoria": "auditoria",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P00-A"
+   ],
+   "arquivosAfetados": [
+    "tools/benchmark.mjs"
+   ],
+   "requisitos": [
+    "REQ-SEC-013"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4.test.js › BUG-001",
+     "data": "2026-12-13"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-036",
+     "data": "2026-12-13"
+    }
+   ],
+   "id": "P00-D",
+   "fase": "P00",
+   "titulo": "Reprodução dos defeitos BUG-001…036",
+   "categoria": "auditoria",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "inexistente",
+   "dependencias": [
+    "P00-C"
+   ],
+   "arquivosAfetados": [
+    "tests/adversariais/defeitos-v4.test.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-014"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4.test.js › exceção declarativa do universo",
+     "data": "2026-12-13"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4.test.js › tentativa fracassada é acontecimento",
+     "data": "2026-12-13"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4.test.js › BUG-009",
+     "data": "2026-12-13"
+    }
+   ],
+   "id": "P01-A",
+   "fase": "P01",
+   "titulo": "Núcleo autoritativo: evento inválido não confirma; operadores registrados",
+   "categoria": "nucleo_semantico",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "nao_autoritativo",
+   "dependencias": [
+    "P00-D",
+    "P01-BUG-001",
+    "P01-BUG-002",
+    "P01-BUG-009"
+   ],
+   "arquivosAfetados": [
+    "engine/src/nucleo.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-015",
+    "REQ-INV-04"
+   ],
+   "subtarefas": [
+    "P01-BUG-001",
+    "P01-BUG-002",
+    "P01-BUG-009"
+   ]
+  },
+  {
+   "estado": "integrada",
+   "evidencias": [],
+   "id": "P01-B",
+   "fase": "P01",
+   "titulo": "Transações: projeção temporária, rollback de eventos e entidades",
+   "categoria": "nucleo_semantico",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "incorreto",
+   "dependencias": [
+    "P01-A",
+    "P01-BUG-003",
+    "P01-BUG-004",
+    "P01-BUG-005"
+   ],
+   "arquivosAfetados": [
+    "engine/src/nucleo.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-016",
+    "REQ-INV-01"
+   ],
+   "subtarefas": [
+    "P01-BUG-003",
+    "P01-BUG-004",
+    "P01-BUG-005"
+   ]
+  },
+  {
+   "estado": "integrada",
+   "evidencias": [],
+   "id": "P01-C",
+   "fase": "P01",
+   "titulo": "Identidade de entidades separada de nome e lugar",
+   "categoria": "nucleo_semantico",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "incorreto",
+   "dependencias": [
+    "P01-A",
+    "P01-BUG-006"
+   ],
+   "arquivosAfetados": [
+    "engine/src/nucleo.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-018",
+    "REQ-INV-02",
+    "REQ-INV-13"
+   ],
+   "subtarefas": [
+    "P01-BUG-006"
+   ]
+  },
+  {
+   "estado": "integrada",
+   "evidencias": [],
+   "id": "P01-D",
+   "fase": "P01",
+   "titulo": "Inventário e propriedade (transporte, posse, propriedade, recipientes)",
+   "categoria": "nucleo_semantico",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "incorreto",
+   "dependencias": [
+    "P01-B",
+    "P01-C",
+    "P01-BUG-007"
+   ],
+   "arquivosAfetados": [
+    "engine/src/nucleo.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-019",
+    "REQ-INV-03",
+    "REQ-INV-15"
+   ],
+   "subtarefas": [
+    "P01-BUG-007"
+   ]
+  },
+  {
+   "estado": "validada",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4.test.js › BUG-010",
+     "data": "2026-12-13"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4.test.js › projeção é somente leitura de fora",
+     "data": "2026-12-13"
+    }
+   ],
+   "id": "P01-E",
+   "fase": "P01",
+   "titulo": "Histórico imutável encapsulado; reconstrução = estado",
+   "categoria": "nucleo_semantico",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "incorreto",
+   "dependencias": [
+    "P01-B",
+    "P01-BUG-010"
+   ],
+   "arquivosAfetados": [
+    "engine/src/nucleo.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-017",
+    "REQ-INV-06"
+   ],
+   "subtarefas": [
+    "P01-BUG-010"
+   ]
+  },
+  {
+   "estado": "integrada",
+   "evidencias": [],
+   "id": "P01-F",
+   "fase": "P01",
+   "titulo": "Integridade epistemológica (revelar a A não muda B)",
+   "categoria": "epistemologia",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "incorreto",
+   "dependencias": [
+    "P01-B",
+    "P01-C",
+    "P01-BUG-008"
+   ],
+   "arquivosAfetados": [
+    "engine/src/nucleo.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-020",
+    "REQ-INV-14"
+   ],
+   "subtarefas": [
+    "P01-BUG-008"
+   ]
+  },
+  {
+   "estado": "em_validacao",
+   "evidencias": [],
+   "id": "P01-G",
+   "fase": "P01",
+   "titulo": "Regressões críticas BUG-001…019 com testes",
+   "categoria": "qualidade",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "inexistente",
+   "dependencias": [
+    "P01-A",
+    "P01-B",
+    "P01-C",
+    "P01-D",
+    "P01-E",
+    "P01-F"
+   ],
+   "arquivosAfetados": [
+    "tests/adversariais/"
+   ],
+   "requisitos": [
+    "REQ-SEC-014"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P02-A",
+   "fase": "P02",
+   "titulo": "Abstração de armazenamento",
+   "categoria": "persistencia",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "inexistente",
+   "dependencias": [
+    "P01-E"
+   ],
+   "arquivosAfetados": [],
+   "requisitos": [
+    "REQ-SEC-021",
+    "REQ-SEC-024"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P02-B",
+   "fase": "P02",
+   "titulo": "Banco persistente (IndexedDB/OPFS/SQLite/arquivo)",
+   "categoria": "persistencia",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P02-A",
+    "P01-BUG-031"
+   ],
+   "arquivosAfetados": [
+    "site/index.template.html"
+   ],
+   "requisitos": [
+    "REQ-SEC-024"
+   ],
+   "subtarefas": [
+    "P01-BUG-031"
+   ]
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P02-C",
+   "fase": "P02",
+   "titulo": "Índices (entidade, tempo, causal, pendências)",
+   "categoria": "escala",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P02-B"
+   ],
+   "arquivosAfetados": [],
+   "requisitos": [
+    "REQ-SEC-025"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P02-D",
+   "fase": "P02",
+   "titulo": "Checkpoints reais com estado e RNG",
+   "categoria": "persistencia",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "superficial",
+   "dependencias": [
+    "P02-B",
+    "P01-BUG-013",
+    "P01-BUG-030"
+   ],
+   "arquivosAfetados": [
+    "engine/src/memoria.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-027",
+    "REQ-INV-07"
+   ],
+   "subtarefas": [
+    "P01-BUG-013",
+    "P01-BUG-030"
+   ]
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P02-E",
+   "fase": "P02",
+   "titulo": "Paginação e salvamento de obras paginadas",
+   "categoria": "persistencia",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "incorreto",
+   "dependencias": [
+    "P02-D",
+    "P01-BUG-014"
+   ],
+   "arquivosAfetados": [
+    "engine/src/obra.js",
+    "engine/src/memoria.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-028",
+    "REQ-INV-08"
+   ],
+   "subtarefas": [
+    "P01-BUG-014"
+   ]
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P02-F",
+   "fase": "P02",
+   "titulo": "Recuperação eficiente (Top-K, sem ordenar tudo)",
+   "categoria": "escala",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "nao_escalavel",
+   "dependencias": [
+    "P02-C",
+    "P01-BUG-012",
+    "P01-BUG-029"
+   ],
+   "arquivosAfetados": [
+    "engine/src/memoria.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-026"
+   ],
+   "subtarefas": [
+    "P01-BUG-012",
+    "P01-BUG-029"
+   ]
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P02-G",
+   "fase": "P02",
+   "titulo": "Geração incremental sem limite de 1.000 capítulos",
+   "categoria": "escala",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P02-E",
+    "P01-BUG-016"
+   ],
+   "arquivosAfetados": [
+    "engine/src/obra.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-023"
+   ],
+   "subtarefas": [
+    "P01-BUG-016"
+   ]
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P03-A",
+   "fase": "P03",
+   "titulo": "Contratos semânticos (proposição, frame, evento)",
+   "categoria": "semantica",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P01-A"
+   ],
+   "arquivosAfetados": [],
+   "requisitos": [
+    "REQ-SEC-031"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P03-B",
+   "fase": "P03",
+   "titulo": "DSL de ações com operadores declarativos",
+   "categoria": "semantica",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P03-A"
+   ],
+   "arquivosAfetados": [
+    "engine/src/nucleo.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-033"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P03-C",
+   "fase": "P03",
+   "titulo": "Estado autoritativo unificado (P, MW, NUC, AG, E, AF, MEM, NI)",
+   "categoria": "arquitetura",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "nao_autoritativo",
+   "dependencias": [
+    "P01-E",
+    "P03-A",
+    "P01-BUG-032"
+   ],
+   "arquivosAfetados": [
+    "engine/src/obra.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-030",
+    "REQ-SEC-032"
+   ],
+   "subtarefas": [
+    "P01-BUG-032"
+   ]
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P03-D",
+   "fase": "P03",
+   "titulo": "Simulação universal do mundo",
+   "categoria": "simulacao",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P03-B"
+   ],
+   "arquivosAfetados": [
+    "engine/src/mundo.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-034"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P03-E",
+   "fase": "P03",
+   "titulo": "Espaço e tempo (hierarquia, rotas, calendário)",
+   "categoria": "simulacao",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P03-D"
+   ],
+   "arquivosAfetados": [
+    "engine/src/tempo.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-035"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P03-F",
+   "fase": "P03",
+   "titulo": "Inferência com justificativa e manutenção de verdade",
+   "categoria": "inferencia",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "superficial",
+   "dependencias": [
+    "P03-A",
+    "P03-D"
+   ],
+   "arquivosAfetados": [],
+   "requisitos": [
+    "REQ-SEC-036"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P03-G",
+   "fase": "P03",
+   "titulo": "Inversão do fluxo: evento antes da frase",
+   "categoria": "arquitetura",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P03-C",
+    "P03-D",
+    "P03-E",
+    "P03-F",
+    "P01-BUG-036"
+   ],
+   "arquivosAfetados": [
+    "engine/src/obra.js",
+    "engine/src/prosa.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-029"
+   ],
+   "subtarefas": [
+    "P01-BUG-036"
+   ]
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P04-A",
+   "fase": "P04",
+   "titulo": "Memória hierárquica (15 camadas, contratos)",
+   "categoria": "memoria",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P02-B",
+    "P03-C"
+   ],
+   "arquivosAfetados": [
+    "engine/src/memoria.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-037",
+    "REQ-SEC-038",
+    "REQ-SEC-042"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P04-B",
+   "fase": "P04",
+   "titulo": "Recuperação associativa híbrida (léxica, semântica, causal)",
+   "categoria": "memoria",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P02-F",
+    "P03-F",
+    "P01-BUG-011"
+   ],
+   "arquivosAfetados": [
+    "engine/src/memoria.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-039",
+    "REQ-SEC-040",
+    "REQ-INV-11"
+   ],
+   "subtarefas": [
+    "P01-BUG-011"
+   ]
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P04-C",
+   "fase": "P04",
+   "titulo": "Consolidação em níveis (cena → obra)",
+   "categoria": "memoria",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P04-A"
+   ],
+   "arquivosAfetados": [
+    "engine/src/memoria.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-041"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P04-D",
+   "fase": "P04",
+   "titulo": "Epistemologia completa (fonte, evidência, confiança)",
+   "categoria": "epistemologia",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P01-F",
+    "P04-A",
+    "P01-BUG-021"
+   ],
+   "arquivosAfetados": [
+    "engine/src/agentes.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-043",
+    "REQ-INV-05"
+   ],
+   "subtarefas": [
+    "P01-BUG-021"
+   ]
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P04-E",
+   "fase": "P04",
+   "titulo": "Memória do leitor",
+   "categoria": "memoria",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P04-C"
+   ],
+   "arquivosAfetados": [
+    "engine/src/narrativa.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-079"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P05-A",
+   "fase": "P05",
+   "titulo": "BDI universal incluindo o protagonista",
+   "categoria": "agentes",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P04-D",
+    "P01-BUG-023"
+   ],
+   "arquivosAfetados": [
+    "engine/src/agentes.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-044"
+   ],
+   "subtarefas": [
+    "P01-BUG-023"
+   ]
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P05-B",
+   "fase": "P05",
+   "titulo": "GOAP sobre estado semântico real",
+   "categoria": "agentes",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P03-B",
+    "P05-A"
+   ],
+   "arquivosAfetados": [
+    "engine/src/agentes.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-045"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P05-C",
+   "fase": "P05",
+   "titulo": "Psicologia multicamadas e conflitos internos",
+   "categoria": "agentes",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P05-A"
+   ],
+   "arquivosAfetados": [
+    "engine/src/agentes.js",
+    "engine/src/motivos.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-047",
+    "REQ-SEC-048"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P05-D",
+   "fase": "P05",
+   "titulo": "Emoções multitemporais (OCC/Scherer)",
+   "categoria": "agentes",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P05-C"
+   ],
+   "arquivosAfetados": [
+    "engine/src/afeto.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-049"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P05-E",
+   "fase": "P05",
+   "titulo": "Teoria da mente configurável",
+   "categoria": "agentes",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P04-D",
+    "P05-C"
+   ],
+   "arquivosAfetados": [
+    "engine/src/agentes.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-050"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P05-F",
+   "fase": "P05",
+   "titulo": "Relacionamentos com causa rastreável",
+   "categoria": "agentes",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P05-D",
+    "P05-E"
+   ],
+   "arquivosAfetados": [
+    "engine/src/agentes.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-051"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P05-G",
+   "fase": "P05",
+   "titulo": "Agentes coletivos",
+   "categoria": "agentes",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "inexistente",
+   "dependencias": [
+    "P05-A"
+   ],
+   "arquivosAfetados": [],
+   "requisitos": [
+    "REQ-SEC-052"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P05-H",
+   "fase": "P05",
+   "titulo": "Simulação fora de cena com agendamento",
+   "categoria": "agentes",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P05-G"
+   ],
+   "arquivosAfetados": [
+    "engine/src/agentes.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-053"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P05-I",
+   "fase": "P05",
+   "titulo": "Progressão universal de habilidades",
+   "categoria": "agentes",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "superficial",
+   "dependencias": [
+    "P05-B"
+   ],
+   "arquivosAfetados": [
+    "engine/src/enredo.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-054"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P06-A",
+   "fase": "P06",
+   "titulo": "HTN hierárquico com horizonte móvel",
+   "categoria": "planejamento",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P05-B"
+   ],
+   "arquivosAfetados": [
+    "engine/src/narrativa.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-055",
+    "REQ-SEC-056"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P06-B",
+   "fase": "P06",
+   "titulo": "Intenção autoral × intenção do personagem (IPOCL)",
+   "categoria": "planejamento",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "inexistente",
+   "dependencias": [
+    "P05-B",
+    "P06-A"
+   ],
+   "arquivosAfetados": [],
+   "requisitos": [
+    "REQ-SEC-046"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P06-C",
+   "fase": "P06",
+   "titulo": "Grafo causal completo",
+   "categoria": "causalidade",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P03-F"
+   ],
+   "arquivosAfetados": [
+    "engine/src/causal.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-057"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P06-D",
+   "fase": "P06",
+   "titulo": "Consequências em cascata",
+   "categoria": "causalidade",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P06-C"
+   ],
+   "arquivosAfetados": [
+    "engine/src/causal.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-058"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P06-E",
+   "fase": "P06",
+   "titulo": "Replanejamento autônomo",
+   "categoria": "planejamento",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P06-A",
+    "P06-D"
+   ],
+   "arquivosAfetados": [
+    "engine/src/narrativa.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-059",
+    "REQ-INV-18"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P06-F",
+   "fase": "P06",
+   "titulo": "Contratos de cena e beats",
+   "categoria": "planejamento",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P06-E",
+    "P01-BUG-017"
+   ],
+   "arquivosAfetados": [
+    "engine/src/narrativa.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-060"
+   ],
+   "subtarefas": [
+    "P01-BUG-017"
+   ]
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P07-A",
+   "fase": "P07",
+   "titulo": "Arcos hierárquicos e fractais",
+   "categoria": "narratologia",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P06-A"
+   ],
+   "arquivosAfetados": [
+    "engine/src/saga.js",
+    "engine/src/arcos.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-062",
+    "REQ-SEC-063"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P07-B",
+   "fase": "P07",
+   "titulo": "Diretor multidimensional (28 dimensões)",
+   "categoria": "narratologia",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P07-A"
+   ],
+   "arquivosAfetados": [
+    "engine/src/narrativa.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-064",
+    "REQ-SEC-068"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P07-C",
+   "fase": "P07",
+   "titulo": "Controle adaptativo de ritmo (substitui a curva global)",
+   "categoria": "narratologia",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "incorreto",
+   "dependencias": [
+    "P07-B",
+    "P01-BUG-033"
+   ],
+   "arquivosAfetados": [
+    "engine/src/narrativa.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-061",
+    "REQ-SEC-065"
+   ],
+   "subtarefas": [
+    "P01-BUG-033"
+   ]
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P07-D",
+   "fase": "P07",
+   "titulo": "Suspense, curiosidade e surpresa informacionais",
+   "categoria": "narratologia",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "inexistente",
+   "dependencias": [
+    "P04-E",
+    "P07-B"
+   ],
+   "arquivosAfetados": [],
+   "requisitos": [
+    "REQ-SEC-066"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P07-E",
+   "fase": "P07",
+   "titulo": "Mistérios e perguntas narrativas persistentes",
+   "categoria": "narratologia",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P06-C",
+    "P07-A"
+   ],
+   "arquivosAfetados": [
+    "engine/src/narrativa.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-067",
+    "REQ-SEC-069"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P07-F",
+   "fase": "P07",
+   "titulo": "Preparação e pagamento com memória persistente",
+   "categoria": "narratologia",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P04-B",
+    "P07-E"
+   ],
+   "arquivosAfetados": [
+    "engine/src/narrativa.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-070"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P07-G",
+   "fase": "P07",
+   "titulo": "Temas, motivos e símbolos",
+   "categoria": "narratologia",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "superficial",
+   "dependencias": [
+    "P07-A"
+   ],
+   "arquivosAfetados": [],
+   "requisitos": [
+    "REQ-SEC-071"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P08-A",
+   "fase": "P08",
+   "titulo": "Separação fábula × discurso",
+   "categoria": "discurso",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P03-G"
+   ],
+   "arquivosAfetados": [
+    "engine/src/discurso.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-073"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P08-B",
+   "fase": "P08",
+   "titulo": "Planejamento discursivo",
+   "categoria": "discurso",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P08-A"
+   ],
+   "arquivosAfetados": [
+    "engine/src/discurso.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-074"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P08-C",
+   "fase": "P08",
+   "titulo": "Dramatização, plausibilidade pragmática e retórica fundamentada",
+   "categoria": "discurso",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "inexistente",
+   "dependencias": [
+    "P06-F",
+    "P08-B",
+    "P01-BUG-025",
+    "P01-BUG-027"
+   ],
+   "arquivosAfetados": [],
+   "requisitos": [
+    "REQ-SEC-075",
+    "REQ-SEC-076",
+    "REQ-SEC-077",
+    "REQ-SEC-078"
+   ],
+   "subtarefas": [
+    "P01-BUG-025",
+    "P01-BUG-027"
+   ]
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P08-D",
+   "fase": "P08",
+   "titulo": "Focalização real (1ª pessoa, não confiável…)",
+   "categoria": "discurso",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P04-D",
+    "P08-B"
+   ],
+   "arquivosAfetados": [
+    "engine/src/focalizacao.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-080"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P08-E",
+   "fase": "P08",
+   "titulo": "Informação do leitor",
+   "categoria": "discurso",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P04-E",
+    "P08-B"
+   ],
+   "arquivosAfetados": [
+    "engine/src/narrativa.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-079"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P09-A",
+   "fase": "P09",
+   "titulo": "Frames semânticos",
+   "categoria": "linguistica",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "superficial",
+   "dependencias": [
+    "P03-A"
+   ],
+   "arquivosAfetados": [
+    "engine/src/sintaxe.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-083"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P09-B",
+   "fase": "P09",
+   "titulo": "Gramática composicional como caminho principal",
+   "categoria": "linguistica",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P09-A",
+    "P01-BUG-035"
+   ],
+   "arquivosAfetados": [
+    "engine/src/sintaxe.js",
+    "engine/src/prosa.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-081"
+   ],
+   "subtarefas": [
+    "P01-BUG-035"
+   ]
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P09-C",
+   "fase": "P09",
+   "titulo": "Morfologia, léxico e desambiguação",
+   "categoria": "linguistica",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P09-B"
+   ],
+   "arquivosAfetados": [
+    "engine/src/morfologia.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-082",
+    "REQ-SEC-084",
+    "REQ-SEC-085"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P09-D",
+   "fase": "P09",
+   "titulo": "Modelos estatísticos não neurais",
+   "categoria": "linguistica",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P09-C"
+   ],
+   "arquivosAfetados": [
+    "engine/src/semantica.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-086"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P09-E",
+   "fase": "P09",
+   "titulo": "Correferência (Centering)",
+   "categoria": "linguistica",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P08-B",
+    "P09-B"
+   ],
+   "arquivosAfetados": [
+    "engine/src/discurso.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-087"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P09-F",
+   "fase": "P09",
+   "titulo": "Estilo literário configurável",
+   "categoria": "linguistica",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "superficial",
+   "dependencias": [
+    "P09-B",
+    "P09-D"
+   ],
+   "arquivosAfetados": [],
+   "requisitos": [
+    "REQ-SEC-088"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P09-G",
+   "fase": "P09",
+   "titulo": "Diversidade semântica multinível",
+   "categoria": "linguistica",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P03-A",
+    "P09-F",
+    "P01-BUG-028"
+   ],
+   "arquivosAfetados": [
+    "engine/src/semantica.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-089",
+    "REQ-SEC-103"
+   ],
+   "subtarefas": [
+    "P01-BUG-028"
+   ]
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P10-A",
+   "fase": "P10",
+   "titulo": "Conversação proposicional",
+   "categoria": "dialogo",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "superficial",
+   "dependencias": [
+    "P04-D",
+    "P09-A",
+    "P01-BUG-026"
+   ],
+   "arquivosAfetados": [
+    "engine/src/dialogo.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-090",
+    "REQ-SEC-091"
+   ],
+   "subtarefas": [
+    "P01-BUG-026"
+   ]
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P10-B",
+   "fase": "P10",
+   "titulo": "Atos de fala com conteúdo",
+   "categoria": "dialogo",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P10-A"
+   ],
+   "arquivosAfetados": [
+    "engine/src/dialogo.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-092"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P10-C",
+   "fase": "P10",
+   "titulo": "Pragmática e subtexto",
+   "categoria": "dialogo",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P05-E",
+    "P10-B"
+   ],
+   "arquivosAfetados": [
+    "engine/src/dialogo.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-093"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P10-D",
+   "fase": "P10",
+   "titulo": "Voz individual adaptativa",
+   "categoria": "dialogo",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P05-C",
+    "P09-F"
+   ],
+   "arquivosAfetados": [
+    "engine/src/dialogo.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-094"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P11-A",
+   "fase": "P11",
+   "titulo": "Críticos estruturados com semântica",
+   "categoria": "critica",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P03-G",
+    "P01-BUG-018"
+   ],
+   "arquivosAfetados": [
+    "engine/src/criticas.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-095",
+    "REQ-SEC-097",
+    "REQ-INV-09"
+   ],
+   "subtarefas": [
+    "P01-BUG-018"
+   ]
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P11-B",
+   "fase": "P11",
+   "titulo": "Cobertura: válido/inválido/desconhecido/não aplicável",
+   "categoria": "critica",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "inexistente",
+   "dependencias": [
+    "P11-A",
+    "P01-BUG-019"
+   ],
+   "arquivosAfetados": [
+    "engine/src/pontuacao.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-096",
+    "REQ-INV-16"
+   ],
+   "subtarefas": [
+    "P01-BUG-019"
+   ]
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P11-C",
+   "fase": "P11",
+   "titulo": "Avaliação multiobjetivo lexicográfica",
+   "categoria": "critica",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P11-B"
+   ],
+   "arquivosAfetados": [
+    "engine/src/pontuacao.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-098",
+    "REQ-SEC-100"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P11-D",
+   "fase": "P11",
+   "titulo": "Reescrita dramática e estrutural",
+   "categoria": "revisao",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "superficial",
+   "dependencias": [
+    "P08-C",
+    "P10-C"
+   ],
+   "arquivosAfetados": [
+    "engine/src/revisao.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-101"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P11-E",
+   "fase": "P11",
+   "titulo": "Revisão transacional (confirmar após validar)",
+   "categoria": "revisao",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "incorreto",
+   "dependencias": [
+    "P01-B",
+    "P11-D",
+    "P01-BUG-020"
+   ],
+   "arquivosAfetados": [
+    "engine/src/obra.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-102",
+    "REQ-INV-10"
+   ],
+   "subtarefas": [
+    "P01-BUG-020"
+   ]
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P11-F",
+   "fase": "P11",
+   "titulo": "Calibração revista (não só estragos)",
+   "categoria": "critica",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "insuficiente",
+   "dependencias": [
+    "P11-C",
+    "P01-BUG-034"
+   ],
+   "arquivosAfetados": [
+    "engine/src/pontuacao.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-099"
+   ],
+   "subtarefas": [
+    "P01-BUG-034"
+   ]
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P12-A",
+   "fase": "P12",
+   "titulo": "Composição de situações integrada",
+   "categoria": "criatividade",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "nao_integrado",
+   "dependencias": [
+    "P06-F"
+   ],
+   "arquivosAfetados": [
+    "engine/src/criatividade.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-103",
+    "REQ-SEC-104"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P12-B",
+   "fase": "P12",
+   "titulo": "Operadores criativos",
+   "categoria": "criatividade",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "superficial",
+   "dependencias": [
+    "P12-A"
+   ],
+   "arquivosAfetados": [
+    "engine/src/criatividade.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-105"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P12-C",
+   "fase": "P12",
+   "titulo": "Conceitos novos integrados à ontologia",
+   "categoria": "criatividade",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P03-D",
+    "P12-B"
+   ],
+   "arquivosAfetados": [
+    "engine/src/criatividade.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-106"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P12-D",
+   "fase": "P12",
+   "titulo": "Probabilidades adaptativas (softmax estável)",
+   "categoria": "criatividade",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "inexistente",
+   "dependencias": [
+    "P12-B"
+   ],
+   "arquivosAfetados": [],
+   "requisitos": [
+    "REQ-SEC-107"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P13-A",
+   "fase": "P13",
+   "titulo": "Eliminar dependência do piloto",
+   "categoria": "universalizacao",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "incorreto",
+   "dependencias": [
+    "P03-G",
+    "P06-A",
+    "P01-BUG-024"
+   ],
+   "arquivosAfetados": [
+    "engine/src/pacotes.js",
+    "engine/src/enredo.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-108"
+   ],
+   "subtarefas": [
+    "P01-BUG-024"
+   ]
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P13-B",
+   "fase": "P13",
+   "titulo": "Pacotes independentes e composição",
+   "categoria": "universalizacao",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P13-A"
+   ],
+   "arquivosAfetados": [
+    "engine/src/pacotes.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-109"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P13-C",
+   "fase": "P13",
+   "titulo": "Importação de premissas",
+   "categoria": "universalizacao",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "inexistente",
+   "dependencias": [
+    "P13-B"
+   ],
+   "arquivosAfetados": [],
+   "requisitos": [
+    "REQ-SEC-110"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P13-D",
+   "fase": "P13",
+   "titulo": "Multiverso completo (inventário e objetivos influenciam)",
+   "categoria": "universalizacao",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P04-A",
+    "P13-B",
+    "P01-BUG-022"
+   ],
+   "arquivosAfetados": [
+    "engine/src/multiverso.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-111"
+   ],
+   "subtarefas": [
+    "P01-BUG-022"
+   ]
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P13-E",
+   "fase": "P13",
+   "titulo": "Cânone e divergências com recálculo",
+   "categoria": "universalizacao",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P06-C",
+    "P13-D"
+   ],
+   "arquivosAfetados": [
+    "engine/src/multiverso.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-112",
+    "REQ-INV-12"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "KB-A",
+   "fase": "KB",
+   "titulo": "Auditoria das bases existentes",
+   "categoria": "conhecimento",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "inexistente",
+   "dependencias": [
+    "P00-A"
+   ],
+   "arquivosAfetados": [
+    "lexico/"
+   ],
+   "requisitos": [
+    "REQ-SEC-113"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "KB-B",
+   "fase": "KB",
+   "titulo": "Recursos linguísticos",
+   "categoria": "conhecimento",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "KB-A",
+    "P09-A"
+   ],
+   "arquivosAfetados": [
+    "lexico/"
+   ],
+   "requisitos": [
+    "REQ-SEC-113",
+    "REQ-SEC-114"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "KB-C",
+   "fase": "KB",
+   "titulo": "Recursos semânticos",
+   "categoria": "conhecimento",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "KB-A",
+    "P03-A"
+   ],
+   "arquivosAfetados": [
+    "lexico/relacoes.txt"
+   ],
+   "requisitos": [
+    "REQ-SEC-114"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "KB-D",
+   "fase": "KB",
+   "titulo": "Bibliotecas narratológicas",
+   "categoria": "conhecimento",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "KB-A",
+    "P07-A"
+   ],
+   "arquivosAfetados": [
+    "engine/src/catalogos/"
+   ],
+   "requisitos": [
+    "REQ-SEC-115"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "KB-E",
+   "fase": "KB",
+   "titulo": "Pipeline de conhecimento",
+   "categoria": "conhecimento",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "KB-B",
+    "KB-C",
+    "KB-D"
+   ],
+   "arquivosAfetados": [
+    "tools/"
+   ],
+   "requisitos": [
+    "REQ-SEC-116"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P14-A",
+   "fase": "P14",
+   "titulo": "Aprendizado estatístico",
+   "categoria": "aprendizado",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P11-C"
+   ],
+   "arquivosAfetados": [
+    "engine/src/aprendizado.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-117"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P14-B",
+   "fase": "P14",
+   "titulo": "Preferências e feedback",
+   "categoria": "aprendizado",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P14-A"
+   ],
+   "arquivosAfetados": [
+    "engine/src/aprendizado.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-117"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P14-C",
+   "fase": "P14",
+   "titulo": "Versionamento e congelamento de parâmetros",
+   "categoria": "aprendizado",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P14-B"
+   ],
+   "arquivosAfetados": [
+    "engine/src/aprendizado.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-118"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P15-A",
+   "fase": "P15",
+   "titulo": "Refatoração arquitetural de obra.js",
+   "categoria": "engenharia",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "insuficiente",
+   "dependencias": [],
+   "arquivosAfetados": [
+    "engine/src/obra.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-119",
+    "REQ-SEC-120",
+    "REQ-SEC-139"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "implementada",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/propriedades/matematica.test.js › softmax soma 1",
+     "data": "2026-12-13"
+    }
+   ],
+   "id": "P15-B",
+   "fase": "P15",
+   "titulo": "Auditoria matemática (NaN, overflow, spreads)",
+   "categoria": "matematica",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "inexistente",
+   "dependencias": [],
+   "arquivosAfetados": [],
+   "requisitos": [
+    "REQ-SEC-121"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P15-C",
+   "fase": "P15",
+   "titulo": "Determinismo e RNG por subsistema e decisão",
+   "categoria": "engenharia",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P01-B"
+   ],
+   "arquivosAfetados": [
+    "engine/src/obra.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-122",
+    "REQ-INV-17"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P15-D",
+   "fase": "P15",
+   "titulo": "Controle combinatório adaptativo",
+   "categoria": "engenharia",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P06-A",
+    "P01-BUG-015"
+   ],
+   "arquivosAfetados": [
+    "engine/src/limites.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-123"
+   ],
+   "subtarefas": [
+    "P01-BUG-015"
+   ]
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P15-E",
+   "fase": "P15",
+   "titulo": "Paralelismo determinístico",
+   "categoria": "engenharia",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P15-C",
+    "P15-D"
+   ],
+   "arquivosAfetados": [
+    "tools/paralelo.mjs"
+   ],
+   "requisitos": [
+    "REQ-SEC-124"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P15-F",
+   "fase": "P15",
+   "titulo": "Observabilidade completa",
+   "categoria": "engenharia",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [],
+   "arquivosAfetados": [
+    "engine/src/observabilidade.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-125"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P16-A",
+   "fase": "P16",
+   "titulo": "Testes adversariais e de propriedades (invariantes)",
+   "categoria": "testes",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [],
+   "arquivosAfetados": [
+    "tests/"
+   ],
+   "requisitos": [
+    "REQ-SEC-126",
+    "REQ-SEC-127",
+    "REQ-INV-01",
+    "REQ-INV-02",
+    "REQ-INV-03",
+    "REQ-INV-04",
+    "REQ-INV-05",
+    "REQ-INV-06",
+    "REQ-INV-07",
+    "REQ-INV-08",
+    "REQ-INV-09",
+    "REQ-INV-10",
+    "REQ-INV-11",
+    "REQ-INV-12",
+    "REQ-INV-13",
+    "REQ-INV-14",
+    "REQ-INV-15",
+    "REQ-INV-16",
+    "REQ-INV-17",
+    "REQ-INV-18"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P16-B",
+   "fase": "P16",
+   "titulo": "Testes linguísticos (corpus)",
+   "categoria": "testes",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P09-F"
+   ],
+   "arquivosAfetados": [],
+   "requisitos": [
+    "REQ-SEC-131"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P16-C",
+   "fase": "P16",
+   "titulo": "Testes narratológicos",
+   "categoria": "testes",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P07-G"
+   ],
+   "arquivosAfetados": [],
+   "requisitos": [
+    "REQ-SEC-072",
+    "REQ-SEC-130",
+    "REQ-SEC-140"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P16-D",
+   "fase": "P16",
+   "titulo": "Testes de persistência e corrupção",
+   "categoria": "testes",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P02-G"
+   ],
+   "arquivosAfetados": [],
+   "requisitos": [
+    "REQ-SEC-027"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P16-E",
+   "fase": "P16",
+   "titulo": "Testes de escala progressivos",
+   "categoria": "testes",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P02-G",
+    "P15-D"
+   ],
+   "arquivosAfetados": [],
+   "requisitos": [
+    "REQ-SEC-021",
+    "REQ-SEC-022",
+    "REQ-SEC-128"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P16-F",
+   "fase": "P16",
+   "titulo": "Teste de memória longínqua",
+   "categoria": "testes",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "inexistente",
+   "dependencias": [
+    "P04-C"
+   ],
+   "arquivosAfetados": [],
+   "requisitos": [
+    "REQ-SEC-129"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P16-G",
+   "fase": "P16",
+   "titulo": "Testes multiversais",
+   "categoria": "testes",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P13-E"
+   ],
+   "arquivosAfetados": [],
+   "requisitos": [
+    "REQ-SEC-111"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P16-H",
+   "fase": "P16",
+   "titulo": "Benchmark literário integral",
+   "categoria": "testes",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "insuficiente",
+   "dependencias": [
+    "P11-F",
+    "P13-E"
+   ],
+   "arquivosAfetados": [
+    "tools/benchmark.mjs"
+   ],
+   "requisitos": [
+    "REQ-SEC-132",
+    "REQ-SEC-133"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P16-I",
+   "fase": "P16",
+   "titulo": "Validação de 100 mil+ capítulos",
+   "categoria": "testes",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "inexistente",
+   "dependencias": [
+    "P16-D",
+    "P16-E",
+    "P16-F",
+    "P16-G"
+   ],
+   "arquivosAfetados": [],
+   "requisitos": [
+    "REQ-SEC-128"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P17-A",
+   "fase": "P17",
+   "titulo": "Auditoria de integração e ablação",
+   "categoria": "auditoria",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "inexistente",
+   "dependencias": [
+    "P16-H",
+    "P16-I"
+   ],
+   "arquivosAfetados": [],
+   "requisitos": [
+    "REQ-SEC-134",
+    "REQ-SEC-135"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P17-B",
+   "fase": "P17",
+   "titulo": "Verificação de cobertura",
+   "categoria": "auditoria",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "inexistente",
+   "dependencias": [
+    "P17-A"
+   ],
+   "arquivosAfetados": [],
+   "requisitos": [
+    "REQ-SEC-136"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P17-C",
+   "fase": "P17",
+   "titulo": "Correção de pendências finais",
+   "categoria": "auditoria",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "inexistente",
+   "dependencias": [
+    "P17-B"
+   ],
+   "arquivosAfetados": [],
+   "requisitos": [
+    "REQ-SEC-136"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P17-D",
+   "fase": "P17",
+   "titulo": "Relatório final",
+   "categoria": "auditoria",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "inexistente",
+   "dependencias": [
+    "P17-C"
+   ],
+   "arquivosAfetados": [],
+   "requisitos": [
+    "REQ-SEC-138",
+    "REQ-SEC-143"
+   ],
+   "subtarefas": []
+  },
+  {
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4.test.js › BUG-001",
+     "data": "2026-12-13"
+    }
+   ],
+   "id": "P01-BUG-001",
+   "fase": "P01",
+   "titulo": "Corrigir BUG-001: Personagem morto tenta se mover",
+   "categoria": "defeito",
+   "tipo": "correcao",
+   "dependencias": [
+    "P00-D"
+   ],
+   "pai": "P01-A",
+   "requisitos": [
+    "REQ-BUG-001"
+   ],
+   "testesObrigatorios": [
+    "tests/adversariais/defeitos-v4.test.js › BUG-001"
+   ],
+   "arquivosAfetados": []
+  },
+  {
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4.test.js › BUG-002",
+     "data": "2026-12-13"
+    }
+   ],
+   "id": "P01-BUG-002",
+   "fase": "P01",
+   "titulo": "Corrigir BUG-002: Personagem morto tenta abrir porta",
+   "categoria": "defeito",
+   "tipo": "correcao",
+   "dependencias": [
+    "P00-D"
+   ],
+   "pai": "P01-A",
+   "requisitos": [
+    "REQ-BUG-002"
+   ],
+   "testesObrigatorios": [
+    "tests/adversariais/defeitos-v4.test.js › BUG-002"
+   ],
+   "arquivosAfetados": []
+  },
+  {
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4.test.js › BUG-003",
+     "data": "2026-12-13"
+    }
+   ],
+   "id": "P01-BUG-003",
+   "fase": "P01",
+   "titulo": "Corrigir BUG-003: Morrer e mover na mesma transação",
+   "categoria": "defeito",
+   "tipo": "correcao",
+   "dependencias": [
+    "P00-D"
+   ],
+   "pai": "P01-B",
+   "requisitos": [
+    "REQ-BUG-003"
+   ],
+   "testesObrigatorios": [
+    "tests/adversariais/defeitos-v4.test.js › BUG-003"
+   ],
+   "arquivosAfetados": []
+  },
+  {
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4.test.js › BUG-004",
+     "data": "2026-12-13"
+    }
+   ],
+   "id": "P01-BUG-004",
+   "fase": "P01",
+   "titulo": "Corrigir BUG-004: Ferir e curar na mesma transação",
+   "categoria": "defeito",
+   "tipo": "correcao",
+   "dependencias": [
+    "P00-D"
+   ],
+   "pai": "P01-B",
+   "requisitos": [
+    "REQ-BUG-004"
+   ],
+   "testesObrigatorios": [
+    "tests/adversariais/defeitos-v4.test.js › BUG-004"
+   ],
+   "arquivosAfetados": []
+  },
+  {
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4.test.js › BUG-005",
+     "data": "2026-12-13"
+    }
+   ],
+   "id": "P01-BUG-005",
+   "fase": "P01",
+   "titulo": "Corrigir BUG-005: Criar entidade e descartar candidato",
+   "categoria": "defeito",
+   "tipo": "correcao",
+   "dependencias": [
+    "P00-D"
+   ],
+   "pai": "P01-B",
+   "requisitos": [
+    "REQ-BUG-005"
+   ],
+   "testesObrigatorios": [
+    "tests/adversariais/defeitos-v4.test.js › BUG-005"
+   ],
+   "arquivosAfetados": []
+  },
+  {
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4.test.js › BUG-006",
+     "data": "2026-12-13"
+    }
+   ],
+   "id": "P01-BUG-006",
+   "fase": "P01",
+   "titulo": "Corrigir BUG-006: Dois objetos iguais no mesmo lugar",
+   "categoria": "defeito",
+   "tipo": "correcao",
+   "dependencias": [
+    "P00-D"
+   ],
+   "pai": "P01-C",
+   "requisitos": [
+    "REQ-BUG-006"
+   ],
+   "testesObrigatorios": [
+    "tests/adversariais/defeitos-v4.test.js › BUG-006"
+   ],
+   "arquivosAfetados": []
+  },
+  {
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4.test.js › BUG-007",
+     "data": "2026-12-13"
+    }
+   ],
+   "id": "P01-BUG-007",
+   "fase": "P01",
+   "titulo": "Corrigir BUG-007: Transportar objeto entre lugares",
+   "categoria": "defeito",
+   "tipo": "correcao",
+   "dependencias": [
+    "P00-D"
+   ],
+   "pai": "P01-D",
+   "requisitos": [
+    "REQ-BUG-007"
+   ],
+   "testesObrigatorios": [
+    "tests/adversariais/defeitos-v4.test.js › BUG-007"
+   ],
+   "arquivosAfetados": []
+  },
+  {
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4.test.js › BUG-008",
+     "data": "2026-12-13"
+    }
+   ],
+   "id": "P01-BUG-008",
+   "fase": "P01",
+   "titulo": "Corrigir BUG-008: Revelar verdade somente para A",
+   "categoria": "defeito",
+   "tipo": "correcao",
+   "dependencias": [
+    "P00-D"
+   ],
+   "pai": "P01-F",
+   "requisitos": [
+    "REQ-BUG-008"
+   ],
+   "testesObrigatorios": [
+    "tests/adversariais/defeitos-v4.test.js › BUG-008"
+   ],
+   "arquivosAfetados": []
+  },
+  {
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4.test.js › BUG-009",
+     "data": "2026-12-13"
+    }
+   ],
+   "id": "P01-BUG-009",
+   "fase": "P01",
+   "titulo": "Corrigir BUG-009: Evento desconhecido aceito",
+   "categoria": "defeito",
+   "tipo": "correcao",
+   "dependencias": [
+    "P00-D"
+   ],
+   "pai": "P01-A",
+   "requisitos": [
+    "REQ-BUG-009"
+   ],
+   "testesObrigatorios": [
+    "tests/adversariais/defeitos-v4.test.js › BUG-009"
+   ],
+   "arquivosAfetados": []
+  },
+  {
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4.test.js › BUG-010",
+     "data": "2026-12-13"
+    }
+   ],
+   "id": "P01-BUG-010",
+   "fase": "P01",
+   "titulo": "Corrigir BUG-010: Modificar histórico externamente",
+   "categoria": "defeito",
+   "tipo": "correcao",
+   "dependencias": [
+    "P00-D"
+   ],
+   "pai": "P01-E",
+   "requisitos": [
+    "REQ-BUG-010"
+   ],
+   "testesObrigatorios": [
+    "tests/adversariais/defeitos-v4.test.js › BUG-010"
+   ],
+   "arquivosAfetados": []
+  },
+  {
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4.test.js › BUG-011",
+     "data": "2026-12-13"
+    }
+   ],
+   "id": "P01-BUG-011",
+   "fase": "P01",
+   "titulo": "Corrigir BUG-011: Promessa antiga pendente não recuperada",
+   "categoria": "defeito",
+   "tipo": "correcao",
+   "dependencias": [
+    "P00-D"
+   ],
+   "pai": "P04-B",
+   "requisitos": [
+    "REQ-BUG-011"
+   ],
+   "testesObrigatorios": [
+    "tests/adversariais/defeitos-v4.test.js › BUG-011"
+   ],
+   "arquivosAfetados": []
+  },
+  {
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4.test.js › BUG-012",
+     "data": "2026-12-13"
+    }
+   ],
+   "id": "P01-BUG-012",
+   "fase": "P01",
+   "titulo": "Corrigir BUG-012: Recuperar entre 150 mil episódios",
+   "categoria": "defeito",
+   "tipo": "correcao",
+   "dependencias": [
+    "P00-D"
+   ],
+   "pai": "P02-F",
+   "requisitos": [
+    "REQ-BUG-012"
+   ],
+   "testesObrigatorios": [
+    "tests/adversariais/defeitos-v4.test.js › BUG-012"
+   ],
+   "arquivosAfetados": []
+  },
+  {
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4.test.js › BUG-013",
+     "data": "2026-12-13"
+    }
+   ],
+   "id": "P01-BUG-013",
+   "fase": "P01",
+   "titulo": "Corrigir BUG-013: Salvamento inconsistente considerado válido",
+   "categoria": "defeito",
+   "tipo": "correcao",
+   "dependencias": [
+    "P00-D"
+   ],
+   "pai": "P02-D",
+   "requisitos": [
+    "REQ-BUG-013"
+   ],
+   "testesObrigatorios": [
+    "tests/adversariais/defeitos-v4.test.js › BUG-013"
+   ],
+   "arquivosAfetados": []
+  },
+  {
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4.test.js › BUG-014",
+     "data": "2026-12-13"
+    }
+   ],
+   "id": "P01-BUG-014",
+   "fase": "P01",
+   "titulo": "Corrigir BUG-014: Salvar obra paginada",
+   "categoria": "defeito",
+   "tipo": "correcao",
+   "dependencias": [
+    "P00-D"
+   ],
+   "pai": "P02-E",
+   "requisitos": [
+    "REQ-BUG-014"
+   ],
+   "testesObrigatorios": [
+    "tests/adversariais/defeitos-v4.test.js › BUG-014"
+   ],
+   "arquivosAfetados": []
+  },
+  {
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4.test.js › BUG-015",
+     "data": "2026-12-13"
+    }
+   ],
+   "id": "P01-BUG-015",
+   "fase": "P01",
+   "titulo": "Corrigir BUG-015: Limites inteiros recebem frações",
+   "categoria": "defeito",
+   "tipo": "correcao",
+   "dependencias": [
+    "P00-D"
+   ],
+   "pai": "P15-D",
+   "requisitos": [
+    "REQ-BUG-015"
+   ],
+   "testesObrigatorios": [
+    "tests/adversariais/defeitos-v4.test.js › BUG-015"
+   ],
+   "arquivosAfetados": []
+  },
+  {
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4.test.js › BUG-016",
+     "data": "2026-12-13"
+    }
+   ],
+   "id": "P01-BUG-016",
+   "fase": "P01",
+   "titulo": "Corrigir BUG-016: Limite de 1.000 capítulos",
+   "categoria": "defeito",
+   "tipo": "correcao",
+   "dependencias": [
+    "P00-D"
+   ],
+   "pai": "P02-G",
+   "requisitos": [
+    "REQ-BUG-016"
+   ],
+   "testesObrigatorios": [
+    "tests/adversariais/defeitos-v4.test.js › BUG-016"
+   ],
+   "arquivosAfetados": []
+  },
+  {
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4.test.js › BUG-017",
+     "data": "2026-12-13"
+    }
+   ],
+   "id": "P01-BUG-017",
+   "fase": "P01",
+   "titulo": "Corrigir BUG-017: Meta de palavras com excesso",
+   "categoria": "defeito",
+   "tipo": "correcao",
+   "dependencias": [
+    "P00-D"
+   ],
+   "pai": "P06-F",
+   "requisitos": [
+    "REQ-BUG-017"
+   ],
+   "testesObrigatorios": [
+    "tests/adversariais/defeitos-v4.test.js › BUG-017"
+   ],
+   "arquivosAfetados": []
+  },
+  {
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4.test.js › BUG-018",
+     "data": "2026-12-13"
+    }
+   ],
+   "id": "P01-BUG-018",
+   "fase": "P01",
+   "titulo": "Corrigir BUG-018: Antônimos de entidades diferentes",
+   "categoria": "defeito",
+   "tipo": "correcao",
+   "dependencias": [
+    "P00-D"
+   ],
+   "pai": "P11-A",
+   "requisitos": [
+    "REQ-BUG-018"
+   ],
+   "testesObrigatorios": [
+    "tests/adversariais/defeitos-v4.test.js › BUG-018"
+   ],
+   "arquivosAfetados": []
+  },
+  {
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4.test.js › BUG-019",
+     "data": "2026-12-13"
+    }
+   ],
+   "id": "P01-BUG-019",
+   "fase": "P01",
+   "titulo": "Corrigir BUG-019: Contradição sem metadados com nota máxima",
+   "categoria": "defeito",
+   "tipo": "correcao",
+   "dependencias": [
+    "P00-D"
+   ],
+   "pai": "P11-B",
+   "requisitos": [
+    "REQ-BUG-019"
+   ],
+   "testesObrigatorios": [
+    "tests/adversariais/defeitos-v4.test.js › BUG-019"
+   ],
+   "arquivosAfetados": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P01-BUG-020",
+   "fase": "P01",
+   "titulo": "Corrigir BUG-020: Revisão textual após confirmação de eventos",
+   "categoria": "defeito",
+   "tipo": "correcao",
+   "dependencias": [
+    "P00-D"
+   ],
+   "pai": "P11-E",
+   "requisitos": [
+    "REQ-BUG-020"
+   ],
+   "testesObrigatorios": [
+    "tests/adversariais/defeitos-v4.test.js › BUG-020"
+   ],
+   "arquivosAfetados": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P01-BUG-021",
+   "fase": "P01",
+   "titulo": "Corrigir BUG-021: Vazamento epistemológico por presença",
+   "categoria": "defeito",
+   "tipo": "correcao",
+   "dependencias": [
+    "P00-D"
+   ],
+   "pai": "P04-D",
+   "requisitos": [
+    "REQ-BUG-021"
+   ],
+   "testesObrigatorios": [
+    "tests/adversariais/defeitos-v4.test.js › BUG-021"
+   ],
+   "arquivosAfetados": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P01-BUG-022",
+   "fase": "P01",
+   "titulo": "Corrigir BUG-022: Inventário multiversal não influencia geração",
+   "categoria": "defeito",
+   "tipo": "correcao",
+   "dependencias": [
+    "P00-D"
+   ],
+   "pai": "P13-D",
+   "requisitos": [
+    "REQ-BUG-022"
+   ],
+   "testesObrigatorios": [
+    "tests/adversariais/defeitos-v4.test.js › BUG-022"
+   ],
+   "arquivosAfetados": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P01-BUG-023",
+   "fase": "P01",
+   "titulo": "Corrigir BUG-023: Protagonista fora da autoridade do GOAP",
+   "categoria": "defeito",
+   "tipo": "correcao",
+   "dependencias": [
+    "P00-D"
+   ],
+   "pai": "P05-A",
+   "requisitos": [
+    "REQ-BUG-023"
+   ],
+   "testesObrigatorios": [
+    "tests/adversariais/defeitos-v4.test.js › BUG-023"
+   ],
+   "arquivosAfetados": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P01-BUG-024",
+   "fase": "P01",
+   "titulo": "Corrigir BUG-024: Universos dependentes do piloto",
+   "categoria": "defeito",
+   "tipo": "correcao",
+   "dependencias": [
+    "P00-D"
+   ],
+   "pai": "P13-A",
+   "requisitos": [
+    "REQ-BUG-024"
+   ],
+   "testesObrigatorios": [
+    "tests/adversariais/defeitos-v4.test.js › BUG-024"
+   ],
+   "arquivosAfetados": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P01-BUG-025",
+   "fase": "P01",
+   "titulo": "Corrigir BUG-025: Descrições e ações sem finalidade",
+   "categoria": "defeito",
+   "tipo": "correcao",
+   "dependencias": [
+    "P00-D"
+   ],
+   "pai": "P08-C",
+   "requisitos": [
+    "REQ-BUG-025"
+   ],
+   "testesObrigatorios": [
+    "tests/adversariais/defeitos-v4.test.js › BUG-025"
+   ],
+   "arquivosAfetados": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P01-BUG-026",
+   "fase": "P01",
+   "titulo": "Corrigir BUG-026: Diálogos sem correspondência proposicional",
+   "categoria": "defeito",
+   "tipo": "correcao",
+   "dependencias": [
+    "P00-D"
+   ],
+   "pai": "P10-A",
+   "requisitos": [
+    "REQ-BUG-026"
+   ],
+   "testesObrigatorios": [
+    "tests/adversariais/defeitos-v4.test.js › BUG-026"
+   ],
+   "arquivosAfetados": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P01-BUG-027",
+   "fase": "P01",
+   "titulo": "Corrigir BUG-027: Retórica de importância sem acontecimento",
+   "categoria": "defeito",
+   "tipo": "correcao",
+   "dependencias": [
+    "P00-D"
+   ],
+   "pai": "P08-C",
+   "requisitos": [
+    "REQ-BUG-027"
+   ],
+   "testesObrigatorios": [
+    "tests/adversariais/defeitos-v4.test.js › BUG-027"
+   ],
+   "arquivosAfetados": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P01-BUG-028",
+   "fase": "P01",
+   "titulo": "Corrigir BUG-028: Saturação de padrões ao longo dos capítulos",
+   "categoria": "defeito",
+   "tipo": "correcao",
+   "dependencias": [
+    "P00-D"
+   ],
+   "pai": "P09-G",
+   "requisitos": [
+    "REQ-BUG-028"
+   ],
+   "testesObrigatorios": [
+    "tests/adversariais/defeitos-v4.test.js › BUG-028"
+   ],
+   "arquivosAfetados": []
+  },
+  {
+   "estado": "implementada",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-029",
+     "data": "2026-12-13"
+    }
+   ],
+   "id": "P01-BUG-029",
+   "fase": "P01",
+   "titulo": "Corrigir BUG-029: Recuperação e ordenação integral de episódios",
+   "categoria": "defeito",
+   "tipo": "correcao",
+   "dependencias": [
+    "P00-D"
+   ],
+   "pai": "P02-F",
+   "requisitos": [
+    "REQ-BUG-029"
+   ],
+   "testesObrigatorios": [
+    "tests/adversariais/defeitos-v4.test.js › BUG-029"
+   ],
+   "arquivosAfetados": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P01-BUG-030",
+   "fase": "P01",
+   "titulo": "Corrigir BUG-030: Retomada por regeneração integral",
+   "categoria": "defeito",
+   "tipo": "correcao",
+   "dependencias": [
+    "P00-D"
+   ],
+   "pai": "P02-D",
+   "requisitos": [
+    "REQ-BUG-030"
+   ],
+   "testesObrigatorios": [
+    "tests/adversariais/defeitos-v4.test.js › BUG-030"
+   ],
+   "arquivosAfetados": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P01-BUG-031",
+   "fase": "P01",
+   "titulo": "Corrigir BUG-031: Crescimento contínuo do heap",
+   "categoria": "defeito",
+   "tipo": "correcao",
+   "dependencias": [
+    "P00-D"
+   ],
+   "pai": "P02-B",
+   "requisitos": [
+    "REQ-BUG-031"
+   ],
+   "testesObrigatorios": [
+    "tests/adversariais/defeitos-v4.test.js › BUG-031"
+   ],
+   "arquivosAfetados": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P01-BUG-032",
+   "fase": "P01",
+   "titulo": "Corrigir BUG-032: Múltiplas representações mutáveis do mundo",
+   "categoria": "defeito",
+   "tipo": "correcao",
+   "dependencias": [
+    "P00-D"
+   ],
+   "pai": "P03-C",
+   "requisitos": [
+    "REQ-BUG-032"
+   ],
+   "testesObrigatorios": [
+    "tests/adversariais/defeitos-v4.test.js › BUG-032"
+   ],
+   "arquivosAfetados": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P01-BUG-033",
+   "fase": "P01",
+   "titulo": "Corrigir BUG-033: Ritmo global periódico",
+   "categoria": "defeito",
+   "tipo": "correcao",
+   "dependencias": [
+    "P00-D"
+   ],
+   "pai": "P07-C",
+   "requisitos": [
+    "REQ-BUG-033"
+   ],
+   "testesObrigatorios": [
+    "tests/adversariais/defeitos-v4.test.js › BUG-033"
+   ],
+   "arquivosAfetados": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P01-BUG-034",
+   "fase": "P01",
+   "titulo": "Corrigir BUG-034: Avaliadores superficiais e mal calibrados",
+   "categoria": "defeito",
+   "tipo": "correcao",
+   "dependencias": [
+    "P00-D"
+   ],
+   "pai": "P11-F",
+   "requisitos": [
+    "REQ-BUG-034"
+   ],
+   "testesObrigatorios": [
+    "tests/adversariais/defeitos-v4.test.js › BUG-034"
+   ],
+   "arquivosAfetados": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P01-BUG-035",
+   "fase": "P01",
+   "titulo": "Corrigir BUG-035: Gramática composicional com cobertura parcial",
+   "categoria": "defeito",
+   "tipo": "correcao",
+   "dependencias": [
+    "P00-D"
+   ],
+   "pai": "P09-B",
+   "requisitos": [
+    "REQ-BUG-035"
+   ],
+   "testesObrigatorios": [
+    "tests/adversariais/defeitos-v4.test.js › BUG-035"
+   ],
+   "arquivosAfetados": []
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P01-BUG-036",
+   "fase": "P01",
+   "titulo": "Corrigir BUG-036: Evento criado depois da frase",
+   "categoria": "defeito",
+   "tipo": "correcao",
+   "dependencias": [
+    "P00-D"
+   ],
+   "pai": "P03-G",
+   "requisitos": [
+    "REQ-BUG-036"
+   ],
+   "testesObrigatorios": [
+    "tests/adversariais/defeitos-v4.test.js › BUG-036"
+   ],
+   "arquivosAfetados": []
+  }
+ ]
+}

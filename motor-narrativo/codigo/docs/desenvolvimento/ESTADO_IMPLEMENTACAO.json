@@ -1,0 +1,113 @@
+{
+ "gerado": "2026-12-13T18:02:00.063Z",
+ "requisitos": 194,
+ "requisitosSatisfeitos": 33,
+ "progressoPorRequisitos": 17,
+ "tarefas": 146,
+ "concluidas": 24,
+ "porEstado": {
+  "concluida": 24,
+  "integrada": 4,
+  "validada": 1,
+  "em_validacao": 1,
+  "pendente": 114,
+  "implementada": 2
+ },
+ "porFase": {
+  "P00": {
+   "total": 4,
+   "concluidas": 4,
+   "avancadas": 4
+  },
+  "P01": {
+   "total": 43,
+   "concluidas": 20,
+   "avancadas": 27
+  },
+  "P02": {
+   "total": 7,
+   "concluidas": 0,
+   "avancadas": 0
+  },
+  "P03": {
+   "total": 7,
+   "concluidas": 0,
+   "avancadas": 0
+  },
+  "P04": {
+   "total": 5,
+   "concluidas": 0,
+   "avancadas": 0
+  },
+  "P05": {
+   "total": 9,
+   "concluidas": 0,
+   "avancadas": 0
+  },
+  "P06": {
+   "total": 6,
+   "concluidas": 0,
+   "avancadas": 0
+  },
+  "P07": {
+   "total": 7,
+   "concluidas": 0,
+   "avancadas": 0
+  },
+  "P08": {
+   "total": 5,
+   "concluidas": 0,
+   "avancadas": 0
+  },
+  "P09": {
+   "total": 7,
+   "concluidas": 0,
+   "avancadas": 0
+  },
+  "P10": {
+   "total": 4,
+   "concluidas": 0,
+   "avancadas": 0
+  },
+  "P11": {
+   "total": 6,
+   "concluidas": 0,
+   "avancadas": 0
+  },
+  "P12": {
+   "total": 4,
+   "concluidas": 0,
+   "avancadas": 0
+  },
+  "P13": {
+   "total": 5,
+   "concluidas": 0,
+   "avancadas": 0
+  },
+  "KB": {
+   "total": 5,
+   "concluidas": 0,
+   "avancadas": 0
+  },
+  "P14": {
+   "total": 3,
+   "concluidas": 0,
+   "avancadas": 0
+  },
+  "P15": {
+   "total": 6,
+   "concluidas": 0,
+   "avancadas": 1
+  },
+  "P16": {
+   "total": 9,
+   "concluidas": 0,
+   "avancadas": 0
+  },
+  "P17": {
+   "total": 4,
+   "concluidas": 0,
+   "avancadas": 0
+  }
+ }
+}

@@ -35,6 +35,10 @@ export function pontuarCapitulo(cap, { est = {}, ocorrencias = null, pesos = PES
   // causal: fração de acontecimentos importantes do capítulo com causa no grafo
   { const c = est.causal || {}; const base = c.significativosNoCap ? 100 * (1 - (c.semCausaNoCap || 0) / c.significativosNoCap) : 85; nova('causal', base, c.significativosNoCap ? `${c.significativosNoCap - (c.semCausaNoCap || 0)} de ${c.significativosNoCap} acontecimentos com causa` : 'sem dados do grafo: base 85'); }
   nova('continuidade', 100, 'parte de 100 e perde por contradição de tempo, lugar, posse, cânone e conhecimento');
+  { // v6 · BUG-019 / seção 96: ausência de evidência não é validação — sem metadados, a dimensão é parcialmente desconhecida
+    const fontes = { mortosAntes: !!est.mortosAntes, eventosCap: !!est.eventosCap, contratosCap: !!est.contratosCap, misterios: !!est.misterios };
+    const cob = Object.values(fontes).filter(Boolean).length / 4; D.continuidade.cobertura = cob;
+    if (cob < 1) { const teto0 = 100 - 20 * (1 - cob); if (D.continuidade.nota > teto0) D.continuidade.nota = teto0; mot('continuidade', `cobertura ${Math.round(cob * 100)}%: sem dados de ${Object.entries(fontes).filter(([, v]) => !v).map(([k]) => k).join(', ')} (o resto é desconhecido, não válido)`); } }
   // personagens: falas com ato e emoções atribuídas a quem existe
   { const comAto = F.filter((f) => f.tipo === 'fala' && f.ato).length, falas = F.filter((f) => f.tipo === 'fala').length; nova('personagens', 85 + (falas ? 15 * comAto / falas : 7.5), falas ? `${comAto} de ${falas} falas com intenção (ato de fala) definida` : 'capítulo sem falas'); }
   // naturalidade: as medidas de faixa humana (sem críticos)

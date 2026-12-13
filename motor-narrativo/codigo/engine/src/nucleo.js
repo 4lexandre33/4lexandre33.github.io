@@ -30,10 +30,10 @@ export const ACOES = {
   mover: { pre: [{ tipo: 'vivo', sujeito: '$agente' }], efe: [{ tipo: 'esta_em', sujeito: '$agente', objeto: '$local' }] },
   pegar: { pre: [{ tipo: 'vivo', sujeito: '$agente' }, { tipo: 'livre_ou_dono', sujeito: '$agente', objeto: '$objeto' }], efe: [{ tipo: 'dono', sujeito: '$objeto', objeto: '$agente', valor: '$local' }] },
   largar: { pre: [{ tipo: 'vivo', sujeito: '$agente' }], efe: [{ tipo: 'dono', sujeito: '$objeto', objeto: null }] },
-  acender: { pre: [], efe: [{ tipo: 'estado', sujeito: '$objeto', objeto: 'aceso', valor: true }] },
-  apagar: { pre: [], efe: [{ tipo: 'estado', sujeito: '$objeto', objeto: 'aceso', valor: false }] },
-  abrir: { pre: [], efe: [{ tipo: 'estado', sujeito: '$objeto', objeto: 'aberto', valor: true }] },
-  fechar: { pre: [], efe: [{ tipo: 'estado', sujeito: '$objeto', objeto: 'aberto', valor: false }] },
+  acender: { pre: [{ tipo: 'vivo', sujeito: '$agente' }], efe: [{ tipo: 'estado', sujeito: '$objeto', objeto: 'aceso', valor: true }] },
+  apagar: { pre: [{ tipo: 'vivo', sujeito: '$agente' }], efe: [{ tipo: 'estado', sujeito: '$objeto', objeto: 'aceso', valor: false }] },
+  abrir: { pre: [{ tipo: 'vivo', sujeito: '$agente' }], efe: [{ tipo: 'estado', sujeito: '$objeto', objeto: 'aberto', valor: true }] },
+  fechar: { pre: [{ tipo: 'vivo', sujeito: '$agente' }], efe: [{ tipo: 'estado', sujeito: '$objeto', objeto: 'aberto', valor: false }] },
   resolver_cena: { pre: [{ tipo: 'vivo', sujeito: '$agente' }], efe: [{ tipo: 'tentou', sujeito: '$agente', objeto: '$objetivo', valor: '$resultado' }] },
   ferir: { pre: [{ tipo: 'vivo', sujeito: '$paciente' }], efe: [{ tipo: 'fisico', sujeito: '$paciente', objeto: 'ferido', valor: true }] },
   curar: { pre: [{ tipo: 'ferido', sujeito: '$paciente' }], efe: [{ tipo: 'fisico', sujeito: '$paciente', objeto: 'ferido', valor: false }] },
@@ -48,7 +48,11 @@ export const ACOES = {
   aposta: { pre: [], efe: [] },
   interferir: { pre: [{ tipo: 'vivo', sujeito: '$agente' }], efe: [] },
   pressao: { pre: [], efe: [] },
+  agir_fora_de_cena: { pre: [{ tipo: 'vivo', sujeito: '$agente' }], efe: [] },
 };
+/** Tipos de condição que o núcleo sabe checar; um operador registrado só pode usar estes. */
+export const CONDICOES = new Set(['vivo', 'ferido', 'livre_ou_dono']);
+export const EFEITOS = new Set(['esta_em', 'dono', 'estado', 'fisico', 'sabe', 'cre', 'refuta', 'relacao', 'objetivo', 'tentou']);
 
 const congelar = (o) => { if (o && typeof o === 'object' && !Object.isFrozen(o)) { Object.freeze(o); for (const v of Object.values(o)) congelar(v); } return o; };
 const projVazia = () => ({ lugarDe: {}, posse: {}, local: {}, fisico: {}, saber: {}, cre: {}, refutado: {}, rel: {}, objetivos: {}, estado: {}, tentativas: 0 });
@@ -58,7 +62,7 @@ export function aplicarEvento(E, ev) {
   for (const f of ev.efeitos) {
     const s = f.sujeito, o = f.objeto;
     switch (f.tipo) {
-      case 'esta_em': { const antes = E.local[s]; E.local[s] = o; if (antes && antes !== o) for (const [k, v] of Object.entries(E.posse)) if (v === s && E.lugarDe[k] === antes) delete E.posse[k]; break; } // inferência: o que ficou no lugar que ele deixou não está mais com ele
+      case 'esta_em': { const antes = E.local[s]; E.local[s] = o; if (antes !== o) for (const [k, v] of Object.entries(E.posse)) if (v === s) E.lugarDe[k] = o; break; } // v6 · BUG-007: o que ele carrega vai junto
       case 'dono': if (o == null) delete E.posse[s]; else { E.posse[s] = o; if (f.valor) E.lugarDe[s] = f.valor; } break;
       case 'estado': (E.estado[s] ||= {})[o] = f.valor; break;
       case 'fisico': (E.fisico[s] ||= { vivo: true, ferido: false })[o] = f.valor; if (o === 'vivo' && f.valor === false) for (const [k, v] of Object.entries(E.posse)) if (v === s) delete E.posse[k]; break; // inferência: quem morre deixa de possuir
@@ -76,7 +80,9 @@ export function aplicarEvento(E, ev) {
 }
 
 /** Cria o núcleo de uma obra. */
-export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot = 250 } = {}) {
+/** Estados de uma ação (seção 15). O histórico só guarda confirmadas e tentativas fracassadas; o resto fica em `rejeitados`. */
+export const ESTADOS_ACAO = ['proposta', 'candidata', 'validada', 'executada_temporariamente', 'confirmada', 'rejeitada', 'tentada', 'fracassada', 'interrompida', 'cancelada'];
+export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot = 250, excecoes = [] } = {}) {
   const entidades = new Map(); // id → entidade
   const porChave = new Map(); // chave externa → id
   let nEnt = 0, nEv = 0, nRel = 0;
@@ -85,26 +91,44 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
   let E = projVazia(); // projeção atual
   const snapshots = [{ seq: 0, E: structuredClone(E) }];
   const relacoes = []; const idxS = new Map(), idxP = new Map(), idxO = new Map(); const abertaPor = new Map();
-  const violacoes = [];
+  const DURAS = new Set(['vivo', 'ferido']);
+  const violacoes = []; const rejeitados = []; // tentativas recusadas pela autoridade do núcleo (não entram no histórico)
+  const ops = new Map(Object.entries(ACOES)); // operadores conhecidos desta obra (BUG-009)
+  let entTx = []; // entidades criadas pela transação aberta (BUG-005: descartar apaga)
+  const LEITURA = { set() { throw new TypeError('histórico do núcleo é somente leitura'); }, deleteProperty() { throw new TypeError('histórico do núcleo é somente leitura'); }, defineProperty() { throw new TypeError('histórico do núcleo é somente leitura'); } };
   let instanteAtual = { cap: 0, cena: 0, dia: 0, m: 0 };
+  const RO = new WeakMap(); const somenteLeitura = (o) => { if (!o || typeof o !== 'object') return o; let p = RO.get(o); if (!p) { p = new Proxy(o, { ...LEITURA, get: (t, k) => somenteLeitura(t[k]) }); RO.set(o, p); } return p; };
+  const logRO = new Proxy(log, LEITURA); const relRO = new Proxy(relacoes, LEITURA); // BUG-010: ninguém de fora altera o histórico
 
   /** Seção 10: ID estável para uma chave externa (personagem 'G', lugar, objeto num lugar…). */
   function entidade(chave, dados = {}) {
     if (porChave.has(chave)) { const id = porChave.get(chave); if (dados.nome) Object.assign(entidades.get(id), dados); return id; }
     const id = 'ent_' + String(++nEnt).padStart(5, '0');
+    if (pend.length || emitindoTx) entTx.push(id);
     entidades.set(id, { id, chave, classe: dados.classe || chave.split(':')[0], nome: dados.nome || chave.split(':').slice(1).join(':'), apelidos: dados.apelidos || [], universo: dados.universo || universo, prototipo: dados.prototipo || null, criadoEm: { ...instanteAtual } });
     porChave.set(chave, id); return id;
   }
+  let emitindoTx = false;
+  // v6 · exceções declarativas do universo: { condicao: 'vivo', marca: 'morto-vivo', porque } — a entidade com a marca
+  // fica dispensada daquela pré-condição; o evento registra a exceção usada (rastreável)
+  const EXC = [...excecoes]; const excecaoPara = (cond, s) => EXC.find((x) => x.condicao === cond && (entidades.get(s)?.marcas || []).includes(x.marca)) || null;
+  function marcar(id, marca) { const e = entidades.get(id); if (!e) throw new Error(`entidade inexistente: ${id}`); e.marcas = [...new Set([...(e.marcas || []), marca])]; }
+  function registrarExcecao(x) { if (!CONDICOES.has(x?.condicao) || !x.marca) throw new Error('exceção precisa de condicao conhecida e marca'); EXC.push(x); }
+  /** BUG-006: entidade nova sempre com ID novo, mesmo com nome e lugar iguais a outra (identidade ≠ nome ≠ lugar). */
+  function criarEntidade(dados = {}) { const id = entidade(`inst:${nEnt + 1}`, { ...dados, nome: dados.nome || 'entidade' }); const e = entidades.get(id); if (dados.lugar) { e.lugarInicial = dados.lugar; e.local = entidade('lugar:' + dados.lugar, { classe: 'lugar', nome: dados.lugar }); } return id; }
   for (const [k, p] of Object.entries(personagens)) entidade('pers:' + k, { classe: 'personagem', nome: p.nome, apelidos: p.apelidos || [] });
   const pers = (k) => (k == null ? null : porChave.get('pers:' + k) || entidade('pers:' + k, { classe: 'personagem', nome: personagens[k]?.nome || k }));
 
   const resolver = (v, papeis) => (typeof v === 'string' && v[0] === '$' ? papeis[v.slice(1)] ?? null : v);
+  // v6 · transação: as ações da mesma transação enxergam os efeitos das anteriores (projeção temporária só das chaves lidas)
+  function fisicoTx(s) { let f = E.fisico[s] ? { ...E.fisico[s] } : { vivo: true, ferido: false }; for (const ev of pend) for (const x of ev.efeitos) if (x.tipo === 'fisico' && x.sujeito === s) f[x.objeto] = x.valor; return f; }
+  function posseTx(o) { let d = E.posse[o]; for (const ev of pend) for (const x of ev.efeitos) { if (x.tipo === 'dono' && x.sujeito === o) d = x.objeto == null ? undefined : x.objeto; if (x.tipo === 'fisico' && x.objeto === 'vivo' && x.valor === false && d === x.sujeito) d = undefined; } return d; }
   function checar(c, papeis) {
     const s = resolver(c.sujeito, papeis), o = resolver(c.objeto, papeis);
     switch (c.tipo) {
-      case 'vivo': return !s || E.fisico[s]?.vivo !== false;
-      case 'ferido': return !!E.fisico[s]?.ferido;
-      case 'livre_ou_dono': return !E.posse[o] || E.posse[o] === s;
+      case 'vivo': return !s || fisicoTx(s).vivo !== false || !!excecaoPara('vivo', s);
+      case 'ferido': return !!fisicoTx(s).ferido;
+      case 'livre_ou_dono': { const d = posseTx(o); return !d || d === s; }
       default: return true;
     }
   }
@@ -119,11 +143,11 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
       const conhecidoPor = f.tipo === 'sabe' ? [f.sujeito] : f.tipo === 'cre' ? [f.sujeito] : [...new Set([ev.papeis.agente, ...(ev.testemunhas || [])].filter(Boolean))];
       const r = { id: 'rel_' + String(++nRel).padStart(6, '0'), s: f.sujeito, p, o, origem: ev.id, inicio: ev.instante, fim: null, confianca: f.tipo === 'cre' ? 0.6 : 1, conhecidoPor };
       relacoes.push(r); indexar(r); if (FUNCIONAIS.has(f.tipo)) abertaPor.set(chaveF, relacoes.length - 1);
-      if (f.tipo === 'refuta') for (const id of idxO.get(String(f.objeto)) || []) { const x = relacoes[Number(id.slice(4)) - 1]; if (x.p === 'cre') { x.confianca = 0; x.fim = ev.instante; } } // revisão de crença
+      if (f.tipo === 'refuta') for (const id of idxO.get(String(f.objeto)) || []) { const x = relacoes[Number(id.slice(4)) - 1]; if (x.p === 'cre' && x.s === f.sujeito && !x.fim) { x.confianca = 0; x.fim = ev.instante; } } // v6 · BUG-008: só quem recebeu o desmentido // revisão de crença
     }
   }
   function confirmarEvento(ev) {
-    ev.id = 'ev_' + String(++nEv).padStart(6, '0'); ev.seq = nEv; // ID e sequência só no histórico confirmado: sem buracos
+    ev.id = 'ev_' + String(++nEv).padStart(6, '0'); ev.seq = nEv; ev.estadoAcao ||= 'confirmada'; // ID e sequência só no histórico confirmado: sem buracos
     if (ev.violacoes) violacoes.push({ evento: ev.id, tipo: ev.tipo, falhas: ev.violacoes, instante: ev.instante });
     log.push(congelar(ev)); aplicarEvento(E, ev); grafo(ev);
     if (log.length % intervaloSnapshot === 0) snapshots.push({ seq: ev.seq, E: structuredClone(E) });
@@ -133,27 +157,44 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
    * Registra um acontecimento. papeis: { agente, paciente, objeto, local, fato, falso, objetivo, resultado, delta… } com
    * chaves externas ('G', nome do lugar…) — o núcleo troca por IDs. transacional: espera a frase ser aceita.
    */
-  function emitir(tipo, papeis0 = {}, { causas = [], testemunhas = [], intencao = null, fonte = null, transacional = false, campo = null } = {}) {
-    const regra = ACOES[tipo] || { pre: [], efe: [] };
-    const papeis = {};
+  function emitir(tipo, papeis0 = {}, opcoesEv = {}) {
+    const { causas = [], testemunhas = [], intencao = null, fonte = null, transacional = false, campo = null } = opcoesEv;
+    const regra = ops.get(tipo);
+    if (!regra) throw new Error(`evento desconhecido: "${tipo}". Registre o operador com registrarAcao(tipo, { pre, efe }) antes de emitir.`);
+    const papeis = {}; emitindoTx = transacional;
     for (const [k, v] of Object.entries(papeis0)) {
       if (v == null) continue;
-      papeis[k] = ['agente', 'paciente'].includes(k) ? pers(v) : k === 'local' ? entidade('lugar:' + v, { classe: 'lugar', nome: v }) : k === 'objeto' && typeof v === 'object' ? (papeis.local = entidade('lugar:' + v.lugar, { classe: 'lugar', nome: v.lugar }), entidade(`obj:${v.lugar}#${v.nome}`, { classe: 'objeto', nome: v.nome, prototipo: v.nome })) : k === 'objetivo' && typeof v === 'object' ? entidade('obj_' + v.id, { classe: 'objetivo', nome: v.descricao, tipoObjetivo: v.tipo || 'objetivo', dono: v.dono ? pers(v.dono) : null }) : v;
+      papeis[k] = typeof v === 'string' && v.startsWith('ent_') && entidades.has(v) ? v : ['agente', 'paciente'].includes(k) ? pers(v) : k === 'local' ? entidade('lugar:' + v, { classe: 'lugar', nome: v }) : k === 'objeto' && typeof v === 'object' ? (papeis.local = entidade('lugar:' + v.lugar, { classe: 'lugar', nome: v.lugar }), entidade(`obj:${v.lugar}#${v.nome}`, { classe: 'objeto', nome: v.nome, prototipo: v.nome })) : k === 'objetivo' && typeof v === 'object' ? entidade('obj_' + v.id, { classe: 'objetivo', nome: v.descricao, tipoObjetivo: v.tipo || 'objetivo', dono: v.dono ? pers(v.dono) : null }) : v;
     }
     const ev = { id: null, seq: null, tipo, agente: papeis.agente || null, papeis, local: papeis.local || E.local[papeis.agente] || null, instante: { ...instanteAtual },
       precondicoes: regra.pre.map((c) => ({ ...c, sujeito: resolver(c.sujeito, papeis), objeto: resolver(c.objeto, papeis) })),
       efeitos: regra.efe.map((c) => ({ ...c, sujeito: resolver(c.sujeito, papeis), objeto: resolver(c.objeto, papeis), valor: resolver(c.valor, papeis), ...(campo ? { campo } : {}) })),
       causas: causas.filter(Boolean), testemunhas: testemunhas.map(pers).filter(Boolean), intencao, fonte };
+    if (papeis.objeto && entidades.get(papeis.objeto)?.local && !papeis.local) { papeis.local = entidades.get(papeis.objeto).local; ev.local ||= papeis.local; }
     const falhas = regra.pre.filter((c) => !checar(c, papeis)).map((c) => c.tipo);
+    const usadas = regra.pre.filter((c) => c.tipo === 'vivo').map((c) => resolver(c.sujeito, papeis)).filter((x) => x && fisicoTx(x).vivo === false).map((x) => excecaoPara('vivo', x)).filter(Boolean);
+    if (usadas.length) ev.excecoes = usadas.map((x) => ({ condicao: x.condicao, marca: x.marca, porque: x.porque || null }));
+    emitindoTx = false;
+    // tentativa (seção 15): a ação acontece como tentativa; se falhar, os efeitos de fracasso substituem os de sucesso
+    if (opcoesEv.tentativa) { ev.estadoAcao = opcoesEv.fracassou || falhas.length ? 'fracassada' : 'tentada'; if (ev.estadoAcao === 'fracassada') { ev.efeitos = (regra.falha || []).map((c) => ({ ...c, sujeito: resolver(c.sujeito, papeis), objeto: resolver(c.objeto, papeis), valor: resolver(c.valor, papeis) })); delete ev.violacoes; if (transacional) { pend.push(ev); return null; } confirmarEvento(ev); return ev.id; } }
     if (falhas.length) ev.violacoes = falhas;
     if (transacional) { pend.push(ev); return null; }
+    // v6 · P01-A: o núcleo é a autoridade — evento que viola restrição obrigatória não entra no histórico (vira tentativa recusada)
+    if (falhas.some((f) => DURAS.has(f))) { rejeitados.push({ tipo, papeis, instante: ev.instante, falhas, estadoAcao: 'rejeitada' }); violacoes.push({ evento: null, tipo, falhas, instante: ev.instante, recusado: true }); return null; }
     confirmarEvento(ev); return ev.id;
   }
-  const confirmar = () => { for (const ev of pend) confirmarEvento(ev); pend = []; };
-  const descartar = () => { pend = []; };
+  const confirmar = () => { for (const ev of pend) { if (ev.violacoes?.some((f) => DURAS.has(f))) { rejeitados.push({ tipo: ev.tipo, papeis: ev.papeis, instante: ev.instante, falhas: ev.violacoes }); continue; } confirmarEvento(ev); } pend = []; entTx = []; };
+  const descartar = () => { pend = []; for (let k = entTx.length - 1; k >= 0; k--) { const id = entTx[k]; const e = entidades.get(id); if (!e) continue; entidades.delete(id); porChave.delete(e.chave); if (Number(id.slice(4)) === nEnt) nEnt--; } entTx = []; };
+  /** Registra um operador novo (validado): pré-condições e efeitos só com tipos que o núcleo conhece. */
+  function registrarAcao(tipo, regra) {
+    if (!/^[a-z_]{2,40}$/.test(tipo)) throw new Error(`nome de operador inválido: ${tipo}`);
+    for (const c of regra?.pre || []) if (!CONDICOES.has(c.tipo)) throw new Error(`condição desconhecida em ${tipo}: ${c.tipo}`);
+    for (const e of regra?.efe || []) if (!EFEITOS.has(e.tipo)) throw new Error(`efeito desconhecido em ${tipo}: ${e.tipo}`);
+    for (const e of regra?.falha || []) if (!EFEITOS.has(e.tipo)) throw new Error(`efeito de fracasso desconhecido em ${tipo}: ${e.tipo}`);
+    ops.set(tipo, { pre: regra.pre || [], efe: regra.efe || [], falha: regra.falha || [] }); return tipo;
+  }
   /** Restrição obrigatória (49): a frase candidata produziu evento que viola pré-condição? */
   // restrição obrigatória: morto não age, curar quem não está ferido; posse de outro fica como aviso (a cena já controla a posse local)
-  const DURAS = new Set(['vivo', 'ferido']);
   const pendenteViolado = () => pend.find((ev) => ev.violacoes?.some((v) => DURAS.has(v))) || null;
 
   /** Seção 8: reconstrói a projeção até uma sequência, a partir do snapshot anterior. */
@@ -179,8 +220,9 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
   };
 
   return {
-    entidadePorId: (id) => entidades.get(id), pendenteViolado, entidade, pers, emitir, confirmar, descartar, reconstruir, consultas,
-    get estado() { return E; }, get eventos() { return log; }, get relacoes() { return relacoes; }, get violacoes() { return violacoes; },
+    entidadePorId: (id) => entidades.get(id), pendenteViolado, entidade, criarEntidade, registrarAcao, registrarExcecao, marcar, operadores: () => [...ops.keys()], get rejeitados() { return rejeitados; }, pers, emitir, confirmar, descartar, reconstruir, consultas,
+    totalEventos: () => log.length, eventosDesde: (i) => log.slice(i), // leitura rápida sem passar pelo proxy (cópia rasa de eventos congelados)
+    get estado() { return somenteLeitura(E); }, get estadoInterno() { return E; }, get eventos() { return logRO; }, get relacoes() { return relRO; }, get violacoes() { return violacoes; },
     definirInstante(i) { instanteAtual = { ...instanteAtual, ...i }; },
     ultimo: () => log[log.length - 1]?.id || null,
     exportar() {

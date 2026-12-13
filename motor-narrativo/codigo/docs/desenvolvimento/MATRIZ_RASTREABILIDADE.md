@@ -1,0 +1,200 @@
+# Matriz de rastreabilidade
+
+Requisito → tarefas → estado → evidências. Gerada do grafo.
+
+| Requisito | Título | Tarefas | Estados | Satisfeito | Evidências |
+|---|---|---|---|---|---|
+| REQ-SEC-004 | CRIAÇÃO OBRIGATÓRIA DE UM GRAFO COMPLETO DE TAREFAS | P00-B | concluida | sim | tests/integracao/grafo-tarefas.test.js › grafo sem ciclos; tests/integracao/grafo-tarefas.test.js › cobertura documental de 100% das seções; tests/integracao/grafo-tarefas.test.js › a ferramenta recusa concluir |
+| REQ-SEC-005 | ESTRUTURA DE ARQUIVOS DO GRAFO | P00-B | concluida | sim | tests/integracao/grafo-tarefas.test.js › grafo sem ciclos; tests/integracao/grafo-tarefas.test.js › cobertura documental de 100% das seções; tests/integracao/grafo-tarefas.test.js › a ferramenta recusa concluir |
+| REQ-SEC-006 | ESTRUTURA OBRIGATÓRIA DE CADA TAREFA | P00-B | concluida | sim | tests/integracao/grafo-tarefas.test.js › grafo sem ciclos; tests/integracao/grafo-tarefas.test.js › cobertura documental de 100% das seções; tests/integracao/grafo-tarefas.test.js › a ferramenta recusa concluir |
+| REQ-SEC-007 | ESTADOS DAS TAREFAS | P00-B | concluida | sim | tests/integracao/grafo-tarefas.test.js › grafo sem ciclos; tests/integracao/grafo-tarefas.test.js › cobertura documental de 100% das seções; tests/integracao/grafo-tarefas.test.js › a ferramenta recusa concluir |
+| REQ-SEC-008 | MATRIZ DE RASTREABILIDADE | P00-B | concluida | sim | tests/integracao/grafo-tarefas.test.js › grafo sem ciclos; tests/integracao/grafo-tarefas.test.js › cobertura documental de 100% das seções; tests/integracao/grafo-tarefas.test.js › a ferramenta recusa concluir |
+| REQ-SEC-009 | VISUALIZAÇÃO DO GRAFO | P00-B | concluida | sim | tests/integracao/grafo-tarefas.test.js › grafo sem ciclos; tests/integracao/grafo-tarefas.test.js › cobertura documental de 100% das seções; tests/integracao/grafo-tarefas.test.js › a ferramenta recusa concluir |
+| REQ-SEC-010 | PROCESSO DE EXECUÇÃO AUTÔNOMA | P00-B | concluida | sim | tests/integracao/grafo-tarefas.test.js › grafo sem ciclos; tests/integracao/grafo-tarefas.test.js › cobertura documental de 100% das seções; tests/integracao/grafo-tarefas.test.js › a ferramenta recusa concluir |
+| REQ-SEC-011 | INVENTÁRIO DO PROJETO | P00-A | concluida | sim | tests/integracao/grafo-tarefas.test.js › inventário dos módulos gera totais |
+| REQ-SEC-012 | MÓDULOS QUE DEVEM SER AUDITADOS | P00-A | concluida | sim | tests/integracao/grafo-tarefas.test.js › inventário dos módulos gera totais |
+| REQ-SEC-013 | REPRODUÇÃO DOS RESULTADOS DA AUDITORIA ANTERIOR | P00-C | concluida | sim | tests/regressao/linha-de-base.test.js › determinismo em execuções isoladas; tests/regressao/linha-de-base.test.js › isolamento entre obras intercaladas; tests/regressao/linha-de-base.test.js › modo leve produz o mesmo texto |
+| REQ-SEC-014 | INVENTÁRIO OBRIGATÓRIO DOS DEFEITOS REPRODUZIDOS | P01-G, P00-D | em_validacao, concluida | não | tests/adversariais/defeitos-v4.test.js › BUG-001; tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-036 |
+| REQ-SEC-015 | NÚCLEO SEMÂNTICO AUTORITATIVO | P01-A | concluida | sim | tests/adversariais/defeitos-v4.test.js › exceção declarativa do universo; tests/adversariais/defeitos-v4.test.js › tentativa fracassada é acontecimento; tests/adversariais/defeitos-v4.test.js › BUG-009 |
+| REQ-SEC-016 | TRANSAÇÕES REALMENTE ATÔMICAS | P01-B | integrada | não | — |
+| REQ-SEC-017 | HISTÓRICO IMUTÁVEL | P01-E | validada | não | tests/adversariais/defeitos-v4.test.js › BUG-010; tests/adversariais/defeitos-v4.test.js › projeção é somente leitura de fora |
+| REQ-SEC-018 | IDENTIDADE ÚNICA DE ENTIDADES | P01-C | integrada | não | — |
+| REQ-SEC-019 | INVENTÁRIO E PROPRIEDADE | P01-D | integrada | não | — |
+| REQ-SEC-020 | EPISTEMOLOGIA CONSISTENTE | P01-F | integrada | não | — |
+| REQ-SEC-021 | META DE ESCALA EXTREMA | P02-A, P16-E | pendente, pendente | não | — |
+| REQ-SEC-022 | RESULTADOS DO TESTE DE ESCALA ANTERIOR | P16-E | pendente | não | — |
+| REQ-SEC-023 | REMOÇÃO DO LIMITE DE 1.000 CAPÍTULOS | P02-G | pendente | não | — |
+| REQ-SEC-024 | ARQUITETURA DE ARMAZENAMENTO HIERÁRQUICO | P02-A, P02-B | pendente, pendente | não | — |
+| REQ-SEC-025 | COMPLEXIDADE ALGORÍTMICA | P02-C | pendente | não | — |
+| REQ-SEC-026 | CORREÇÃO DA FALHA DE 150 MIL EPISÓDIOS | P02-F | pendente | não | — |
+| REQ-SEC-027 | CHECKPOINTS REAIS | P02-D, P16-D | pendente, pendente | não | — |
+| REQ-SEC-028 | CORREÇÃO DO SALVAMENTO DE OBRAS PAGINADAS | P02-E | pendente | não | — |
+| REQ-SEC-029 | TRANSFORMAÇÃO ARQUITETURAL CENTRAL | P03-G | pendente | não | — |
+| REQ-SEC-030 | CINCO SISTEMAS COOPERATIVOS | P03-C | pendente | não | — |
+| REQ-SEC-031 | REPRESENTAÇÃO SEMÂNTICA UNIVERSAL | P03-A | pendente | não | — |
+| REQ-SEC-032 | UNIFICAÇÃO DAS FONTES DE VERDADE | P03-C | pendente | não | — |
+| REQ-SEC-033 | LINGUAGEM UNIVERSAL DE AÇÕES | P03-B | pendente | não | — |
+| REQ-SEC-034 | SIMULAÇÃO UNIVERSAL DO MUNDO | P03-D | pendente | não | — |
+| REQ-SEC-035 | SISTEMA ESPACIAL E TEMPORAL | P03-E | pendente | não | — |
+| REQ-SEC-036 | MOTOR DE INFERÊNCIA | P03-F | pendente | não | — |
+| REQ-SEC-037 | MEMÓRIA HIERÁRQUICA INTEGRAL | P04-A | pendente | não | — |
+| REQ-SEC-038 | SEPARAÇÃO MATEMÁTICA DAS PROPRIEDADES DA MEMÓRIA | P04-A | pendente | não | — |
+| REQ-SEC-039 | RECUPERAÇÃO SEMÂNTICA E ASSOCIATIVA | P04-B | pendente | não | — |
+| REQ-SEC-040 | RECUPERAÇÃO POR RELEVÂNCIA | P04-B | pendente | não | — |
+| REQ-SEC-041 | CONSOLIDAÇÃO AUTOMÁTICA | P04-C | pendente | não | — |
+| REQ-SEC-042 | REGISTROS DE CONTINUIDADE ABSOLUTA | P04-A | pendente | não | — |
+| REQ-SEC-043 | SISTEMA EPISTEMOLÓGICO COMPLETO | P04-D | pendente | não | — |
+| REQ-SEC-044 | AUTORIDADE REAL DOS AGENTES BDI | P05-A | pendente | não | — |
+| REQ-SEC-045 | GOAP UNIVERSAL | P05-B | pendente | não | — |
+| REQ-SEC-046 | SEPARAÇÃO ENTRE INTENÇÃO AUTORAL E INTENÇÃO DO PERSONAGEM | P06-B | pendente | não | — |
+| REQ-SEC-047 | PSICOLOGIA COMPUTACIONAL MULTICAMADAS | P05-C | pendente | não | — |
+| REQ-SEC-048 | CONFLITOS INTERNOS | P05-C | pendente | não | — |
+| REQ-SEC-049 | SISTEMA EMOCIONAL MULTITEMPORAL | P05-D | pendente | não | — |
+| REQ-SEC-050 | TEORIA DA MENTE | P05-E | pendente | não | — |
+| REQ-SEC-051 | RELACIONAMENTOS PROFUNDOS | P05-F | pendente | não | — |
+| REQ-SEC-052 | AGENTES COLETIVOS | P05-G | pendente | não | — |
+| REQ-SEC-053 | SIMULAÇÃO FORA DE CENA | P05-H | pendente | não | — |
+| REQ-SEC-054 | SISTEMA UNIVERSAL DE PROGRESSÃO | P05-I | pendente | não | — |
+| REQ-SEC-055 | PLANEJAMENTO HIERÁRQUICO | P06-A | pendente | não | — |
+| REQ-SEC-056 | ALGORITMOS DE BUSCA E PLANEJAMENTO | P06-A | pendente | não | — |
+| REQ-SEC-057 | GRAFO CAUSAL COMPLETO | P06-C | pendente | não | — |
+| REQ-SEC-058 | CONSEQUÊNCIAS EM CASCATA | P06-D | pendente | não | — |
+| REQ-SEC-059 | REPLANEJAMENTO AUTÔNOMO | P06-E | pendente | não | — |
+| REQ-SEC-060 | CENAS FUNCIONAIS | P06-F | pendente | não | — |
+| REQ-SEC-061 | REMOÇÃO DA CURVA GLOBAL SIMPLISTA DE RITMO | P07-C | pendente | não | — |
+| REQ-SEC-062 | ARCOS NARRATIVOS HIERÁRQUICOS E FRACTAIS | P07-A | pendente | não | — |
+| REQ-SEC-063 | CICLO DE VIDA DOS ARCOS | P07-A | pendente | não | — |
+| REQ-SEC-064 | DIRETOR NARRATIVO MULTIDIMENSIONAL | P07-B | pendente | não | — |
+| REQ-SEC-065 | CONTROLADOR ADAPTATIVO DE RITMO | P07-C | pendente | não | — |
+| REQ-SEC-066 | SUSPENSE, CURIOSIDADE E SURPRESA | P07-D | pendente | não | — |
+| REQ-SEC-067 | PERGUNTAS NARRATIVAS PERSISTENTES | P07-E | pendente | não | — |
+| REQ-SEC-068 | OPERADORES NARRATOLÓGICOS ESPECIALIZADOS | P07-B | pendente | não | — |
+| REQ-SEC-069 | MISTÉRIOS, SEGREDOS E REVELAÇÕES | P07-E | pendente | não | — |
+| REQ-SEC-070 | PREPARAÇÃO E PAGAMENTO | P07-F | pendente | não | — |
+| REQ-SEC-071 | TEMAS, MOTIVOS E SIMBOLISMOS | P07-G | pendente | não | — |
+| REQ-SEC-072 | FUNDAMENTAÇÃO NARRATOLÓGICA OBRIGATÓRIA | P16-C | pendente | não | — |
+| REQ-SEC-073 | SEPARAÇÃO ENTRE FÁBULA E DISCURSO | P08-A | pendente | não | — |
+| REQ-SEC-074 | PLANEJAMENTO DISCURSIVO | P08-B | pendente | não | — |
+| REQ-SEC-075 | DRAMATIZAÇÃO | P08-C | pendente | não | — |
+| REQ-SEC-076 | PLAUSIBILIDADE PRAGMÁTICA | P08-C | pendente | não | — |
+| REQ-SEC-077 | INTENSIDADE RETÓRICA FUNDAMENTADA | P08-C | pendente | não | — |
+| REQ-SEC-078 | DESCRIÇÃO CONTEXTUAL | P08-C | pendente | não | — |
+| REQ-SEC-079 | CONTROLE DE INFORMAÇÃO DO LEITOR | P08-E, P04-E | pendente, pendente | não | — |
+| REQ-SEC-080 | FOCALIZAÇÃO REAL | P08-D | pendente | não | — |
+| REQ-SEC-081 | GRAMÁTICA COMPOSICIONAL COMO CAMINHO PRINCIPAL | P09-B | pendente | não | — |
+| REQ-SEC-082 | MORFOLOGIA E SINTAXE DO PORTUGUÊS | P09-C | pendente | não | — |
+| REQ-SEC-083 | FRAMES SEMÂNTICOS | P09-A | pendente | não | — |
+| REQ-SEC-084 | DESAMBIGUAÇÃO DE SENTIDOS | P09-C | pendente | não | — |
+| REQ-SEC-085 | LÉXICO COMBINATÓRIO | P09-C | pendente | não | — |
+| REQ-SEC-086 | MODELOS ESTATÍSTICOS NÃO NEURAIS | P09-D | pendente | não | — |
+| REQ-SEC-087 | CORREFERÊNCIA | P09-E | pendente | não | — |
+| REQ-SEC-088 | ESTILO LITERÁRIO | P09-F | pendente | não | — |
+| REQ-SEC-089 | DIVERSIDADE SEMÂNTICA | P09-G | pendente | não | — |
+| REQ-SEC-090 | CORREÇÃO DO PROBLEMA CONVERSACIONAL | P10-A | pendente | não | — |
+| REQ-SEC-091 | GERENCIADOR PROPOSICIONAL DE CONVERSAS | P10-A | pendente | não | — |
+| REQ-SEC-092 | ATOS DE FALA | P10-B | pendente | não | — |
+| REQ-SEC-093 | SUBTEXTO E PRAGMÁTICA | P10-C | pendente | não | — |
+| REQ-SEC-094 | VOZ INDIVIDUAL | P10-D | pendente | não | — |
+| REQ-SEC-095 | REFORMULAÇÃO DOS CRÍTICOS | P11-A | pendente | não | — |
+| REQ-SEC-096 | AUSÊNCIA DE EVIDÊNCIA NÃO É VALIDAÇÃO | P11-B | pendente | não | — |
+| REQ-SEC-097 | CRÍTICOS ESPECIALIZADOS COMPLETOS | P11-A | pendente | não | — |
+| REQ-SEC-098 | RESTRIÇÕES OBRIGATÓRIAS E PREFERÊNCIAS | P11-C | pendente | não | — |
+| REQ-SEC-099 | REVISÃO DA CALIBRAÇÃO MATEMÁTICA | P11-F | pendente | não | — |
+| REQ-SEC-100 | AVALIAÇÃO MULTIOBJETIVO | P11-C | pendente | não | — |
+| REQ-SEC-101 | REESCRITA REAL EM MÚLTIPLOS NÍVEIS | P11-D | pendente | não | — |
+| REQ-SEC-102 | CONFIRMAÇÃO APÓS VALIDAÇÃO | P11-E | pendente | não | — |
+| REQ-SEC-103 | SATURAÇÃO NARRATIVA IDENTIFICADA | P12-A, P09-G | pendente, pendente | não | — |
+| REQ-SEC-104 | COMPOSIÇÃO DE SITUAÇÕES | P12-A | pendente | não | — |
+| REQ-SEC-105 | OPERADORES DE CRIATIVIDADE | P12-B | pendente | não | — |
+| REQ-SEC-106 | GERAÇÃO DE CONCEITOS NOVOS | P12-C | pendente | não | — |
+| REQ-SEC-107 | EXPLORAÇÃO PROBABILÍSTICA CONTROLADA | P12-D | pendente | não | — |
+| REQ-SEC-108 | ELIMINAÇÃO DA DEPENDÊNCIA DO PILOTO | P13-A | pendente | não | — |
+| REQ-SEC-109 | PACOTES INDEPENDENTES | P13-B | pendente | não | — |
+| REQ-SEC-110 | GERAÇÃO A PARTIR DE INFORMAÇÕES PRÉ-ESTABELECIDAS | P13-C | pendente | não | — |
+| REQ-SEC-111 | MULTIVERSO COMPLETO | P13-D, P16-G | pendente, pendente | não | — |
+| REQ-SEC-112 | CÂNONE E DIVERGÊNCIAS | P13-E | pendente | não | — |
+| REQ-SEC-113 | EXPANSÃO LINGUÍSTICA | KB-B, KB-A | pendente, pendente | não | — |
+| REQ-SEC-114 | RECURSOS EXTERNOS CANDIDATOS | KB-B, KB-C | pendente, pendente | não | — |
+| REQ-SEC-115 | BIBLIOTECAS NARRATOLÓGICAS PRÓPRIAS | KB-D | pendente | não | — |
+| REQ-SEC-116 | PIPELINE DE CONSTRUÇÃO DE CONHECIMENTO | KB-E | pendente | não | — |
+| REQ-SEC-117 | APRENDIZADO ESTATÍSTICO | P14-A, P14-B | pendente, pendente | não | — |
+| REQ-SEC-118 | SEPARAÇÃO DO APRENDIZADO | P14-C | pendente | não | — |
+| REQ-SEC-119 | REFATORAÇÃO DE OBRA.JS | P15-A | pendente | não | — |
+| REQ-SEC-120 | CONTRATOS E TIPAGEM | P15-A | pendente | não | — |
+| REQ-SEC-121 | AUDITORIA MATEMÁTICA COMPLETA | P15-B | implementada | não | tests/propriedades/matematica.test.js › softmax soma 1 |
+| REQ-SEC-122 | DETERMINISMO E RNG | P15-C | pendente | não | — |
+| REQ-SEC-123 | CONTROLE DE EXPLOSÃO COMBINATÓRIA | P15-D | pendente | não | — |
+| REQ-SEC-124 | PARALELISMO | P15-E | pendente | não | — |
+| REQ-SEC-125 | OBSERVABILIDADE COMPLETA | P15-F | pendente | não | — |
+| REQ-SEC-126 | ESTRATÉGIA COMPLETA DE TESTES | P16-A | pendente | não | — |
+| REQ-SEC-127 | INVARIANTES OBRIGATÓRIAS | P16-A | pendente | não | — |
+| REQ-SEC-128 | TESTES DE ESCALA | P16-E, P16-I | pendente, pendente | não | — |
+| REQ-SEC-129 | TESTE DE MEMÓRIA LONGÍNQUA | P16-F | pendente | não | — |
+| REQ-SEC-130 | TESTES DE ARCOS E DRAMATURGIA | P16-C | pendente | não | — |
+| REQ-SEC-131 | TESTES LINGUÍSTICOS | P16-B | pendente | não | — |
+| REQ-SEC-132 | BENCHMARK DE QUALIDADE LITERÁRIA | P16-H | pendente | não | — |
+| REQ-SEC-133 | BENCHMARKS HISTÓRICOS | P16-H | pendente | não | — |
+| REQ-SEC-134 | AUDITORIA DE INTEGRAÇÃO | P17-A | pendente | não | — |
+| REQ-SEC-135 | REMOÇÃO DE IMPLEMENTAÇÕES SUPERFICIAIS | P17-A | pendente | não | — |
+| REQ-SEC-136 | CRITÉRIOS FINAIS DE ACEITAÇÃO | P17-B, P17-C | pendente, pendente | não | — |
+| REQ-SEC-137 | IDENTIFICADORES E DEPENDÊNCIAS INICIAIS | P00-B | concluida | sim | tests/integracao/grafo-tarefas.test.js › grafo sem ciclos; tests/integracao/grafo-tarefas.test.js › cobertura documental de 100% das seções; tests/integracao/grafo-tarefas.test.js › a ferramenta recusa concluir |
+| REQ-SEC-138 | MODELO FUNCIONAL DE UM ESCRITOR ARTIFICIAL | P17-D | pendente | não | — |
+| REQ-SEC-139 | ARQUITETURA FINAL | P15-A | pendente | não | — |
+| REQ-SEC-140 | EXEMPLO DE COMPORTAMENTO ESPERADO | P16-C | pendente | não | — |
+| REQ-SEC-141 | seção 141 | P00-B | concluida | sim | tests/integracao/grafo-tarefas.test.js › grafo sem ciclos; tests/integracao/grafo-tarefas.test.js › cobertura documental de 100% das seções; tests/integracao/grafo-tarefas.test.js › a ferramenta recusa concluir |
+| REQ-SEC-142 | RELATÓRIO DE CADA INCREMENTO | P00-B | concluida | sim | tests/integracao/grafo-tarefas.test.js › grafo sem ciclos; tests/integracao/grafo-tarefas.test.js › cobertura documental de 100% das seções; tests/integracao/grafo-tarefas.test.js › a ferramenta recusa concluir |
+| REQ-SEC-143 | OBJETIVO DEFINITIVO | P17-D | pendente | não | — |
+| REQ-BUG-001 | Personagem morto tenta se mover | P01-BUG-001 | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-001 |
+| REQ-BUG-002 | Personagem morto tenta abrir porta | P01-BUG-002 | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-002 |
+| REQ-BUG-003 | Morrer e mover na mesma transação | P01-BUG-003 | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-003 |
+| REQ-BUG-004 | Ferir e curar na mesma transação | P01-BUG-004 | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-004 |
+| REQ-BUG-005 | Criar entidade e descartar candidato | P01-BUG-005 | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-005 |
+| REQ-BUG-006 | Dois objetos iguais no mesmo lugar | P01-BUG-006 | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-006 |
+| REQ-BUG-007 | Transportar objeto entre lugares | P01-BUG-007 | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-007 |
+| REQ-BUG-008 | Revelar verdade somente para A | P01-BUG-008 | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-008 |
+| REQ-BUG-009 | Evento desconhecido aceito | P01-BUG-009 | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-009 |
+| REQ-BUG-010 | Modificar histórico externamente | P01-BUG-010 | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-010 |
+| REQ-BUG-011 | Promessa antiga pendente não recuperada | P01-BUG-011 | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-011 |
+| REQ-BUG-012 | Recuperar entre 150 mil episódios | P01-BUG-012 | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-012 |
+| REQ-BUG-013 | Salvamento inconsistente considerado válido | P01-BUG-013 | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-013 |
+| REQ-BUG-014 | Salvar obra paginada | P01-BUG-014 | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-014 |
+| REQ-BUG-015 | Limites inteiros recebem frações | P01-BUG-015 | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-015 |
+| REQ-BUG-016 | Limite de 1.000 capítulos | P01-BUG-016 | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-016 |
+| REQ-BUG-017 | Meta de palavras com excesso | P01-BUG-017 | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-017 |
+| REQ-BUG-018 | Antônimos de entidades diferentes | P01-BUG-018 | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-018 |
+| REQ-BUG-019 | Contradição sem metadados com nota máxima | P01-BUG-019 | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-019 |
+| REQ-BUG-020 | Revisão textual após confirmação de eventos | P01-BUG-020 | pendente | não | — |
+| REQ-BUG-021 | Vazamento epistemológico por presença | P01-BUG-021 | pendente | não | — |
+| REQ-BUG-022 | Inventário multiversal não influencia geração | P01-BUG-022 | pendente | não | — |
+| REQ-BUG-023 | Protagonista fora da autoridade do GOAP | P01-BUG-023 | pendente | não | — |
+| REQ-BUG-024 | Universos dependentes do piloto | P01-BUG-024 | pendente | não | — |
+| REQ-BUG-025 | Descrições e ações sem finalidade | P01-BUG-025 | pendente | não | — |
+| REQ-BUG-026 | Diálogos sem correspondência proposicional | P01-BUG-026 | pendente | não | — |
+| REQ-BUG-027 | Retórica de importância sem acontecimento | P01-BUG-027 | pendente | não | — |
+| REQ-BUG-028 | Saturação de padrões ao longo dos capítulos | P01-BUG-028 | pendente | não | — |
+| REQ-BUG-029 | Recuperação e ordenação integral de episódios | P01-BUG-029 | implementada | não | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-029 |
+| REQ-BUG-030 | Retomada por regeneração integral | P01-BUG-030 | pendente | não | — |
+| REQ-BUG-031 | Crescimento contínuo do heap | P01-BUG-031 | pendente | não | — |
+| REQ-BUG-032 | Múltiplas representações mutáveis do mundo | P01-BUG-032 | pendente | não | — |
+| REQ-BUG-033 | Ritmo global periódico | P01-BUG-033 | pendente | não | — |
+| REQ-BUG-034 | Avaliadores superficiais e mal calibrados | P01-BUG-034 | pendente | não | — |
+| REQ-BUG-035 | Gramática composicional com cobertura parcial | P01-BUG-035 | pendente | não | — |
+| REQ-BUG-036 | Evento criado depois da frase | P01-BUG-036 | pendente | não | — |
+| REQ-INV-01 | Evento rejeitado não modifica o estado confirmado | P01-B, P16-A | integrada, pendente | não | — |
+| REQ-INV-02 | Entidade possui identidade estável | P01-C, P16-A | integrada, pendente | não | — |
+| REQ-INV-03 | Entidade destruída não reaparece sem causa | P01-D, P16-A | integrada, pendente | não | — |
+| REQ-INV-04 | Ação exige pré-condições satisfeitas | P01-A, P16-A | concluida, pendente | não | tests/adversariais/defeitos-v4.test.js › exceção declarativa do universo; tests/adversariais/defeitos-v4.test.js › tentativa fracassada é acontecimento; tests/adversariais/defeitos-v4.test.js › BUG-009 |
+| REQ-INV-05 | Personagens não usam conhecimento não adquirido | P04-D, P16-A | pendente, pendente | não | — |
+| REQ-INV-06 | Histórico reconstrói o estado autoritativo | P01-E, P16-A | validada, pendente | não | tests/adversariais/defeitos-v4.test.js › BUG-010; tests/adversariais/defeitos-v4.test.js › projeção é somente leitura de fora |
+| REQ-INV-07 | Retomada preserva estado e sorteios | P02-D, P16-A | pendente, pendente | não | — |
+| REQ-INV-08 | Modo leve preserva significado | P02-E, P16-A | pendente, pendente | não | — |
+| REQ-INV-09 | Texto não contradiz os acontecimentos | P11-A, P16-A | pendente, pendente | não | — |
+| REQ-INV-10 | Revisão semântica atualiza dependências | P11-E, P16-A | pendente, pendente | não | — |
+| REQ-INV-11 | Promessas não desaparecem por envelhecimento | P04-B, P16-A | pendente, pendente | não | — |
+| REQ-INV-12 | Divergências canônicas alteram dependentes | P13-E, P16-A | pendente, pendente | não | — |
+| REQ-INV-13 | Entidades não confundidas por nomes iguais | P01-C, P16-A | integrada, pendente | não | — |
+| REQ-INV-14 | Crenças falsas não alteram a verdade | P01-F, P16-A | integrada, pendente | não | — |
+| REQ-INV-15 | Objetos transportados mantêm relações | P01-D, P16-A | integrada, pendente | não | — |
+| REQ-INV-16 | Informação desconhecida não recebe validação máxima | P11-B, P16-A | pendente, pendente | não | — |
+| REQ-INV-17 | Alteração linguística não corrompe o mundo | P15-C, P16-A | pendente, pendente | não | — |
+| REQ-INV-18 | Planos impossíveis são rejeitados ou recalculados | P06-E, P16-A | pendente, pendente | não | — |

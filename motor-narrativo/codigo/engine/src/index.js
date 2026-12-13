@@ -739,6 +739,7 @@ export { criarRede, operacaoDe } from './rede.js';
 export { carregarCombinacoes, combinacoesCarregadas, estatisticasCombinacoes, descarregarCombinacoes, combinacoesDe, explicarCombinacao, sugerir as sugerirCombinacao, plausibilidade, papelTematico, nomeRelacao } from './combinacoes.js';
 export { criarMetas, pesoObjetivo, papelDeOposicao, PAPEIS_OPOSICAO, DURABILIDADE } from './metas.js';
 export { criarNucleo, aplicarEvento, ACOES, consultarNucleo } from './nucleo.js';
+export { topK } from './memoria.js';
 export { criarMemoria, PESOS_RELEVANCIA, PESOS_LEMBRANCA, salvarObra, validarSalvo, retomarObra, hashTexto, VERSAO_SALVO } from './memoria.js';
 export { criarAgentes, planejarGOAP, personalidadeDe, ACOES_AGENTE, TRACOS, NECESSIDADES, DIMENSOES } from './agentes.js';
 export { criarNarrativa, buscarOrdem, pontuarSequencia, alvoTensao, PRECEDE, TENSAO_CENA, TENSAO_ARCO, DIMENSOES_RITMO, TRANSFORMA } from './narrativa.js';
@@ -762,3 +763,4 @@ export { configVazia, registrarAvaliacoes, registrarCorrecoes, registrarCriticas
 export { compor, analogia, novidade, validarSituacao, gerarNome, gerarPersonagem, gerarLugar, gerarObjeto, resumir as resumirSituacao, PECAS } from './criatividade.js';
 export { LIMITES_PADRAO, validarLimites, criarLRU } from './limites.js';
 export { rastrear } from './observabilidade.js';
+export { maxDe, minDe, normalizar, softmax, sortear } from './matematica.js';

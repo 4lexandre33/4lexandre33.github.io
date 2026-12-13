@@ -81,7 +81,7 @@ export function criarSaga({ P, E, AF, MOT, OB, rnd, esc, nCap, opcoes = {} }) {
     const aliadoId = rnd() < 0.5 ? esc(['B2', 'B', 'M'].filter((x) => P[x]), 'aliadoParalelo') : gerarPersonagem('aliado');
     const motAl = motivoPara(aliadoId);
     const conflito = CATALOGOS.conflitos.sortear(() => true, rnd);
-    const L = { n, inicio: cap, fim: Math.min(nCap, cap + tam - 1), titulo: `Livro ${n} — ${cap1(conflito.nome)}`, conflito: conflito.texto, situacao: conflito.situacao, pergunta: `Será que ${P.G.nome} vai conseguir ${central.texto}?`, central, oponente, motOp, aliado: aliadoId, motAl, arcos: 0, fechado: false };
+    const L = { n, inicio: cap, fim: opcoes.fechar && nCap - (cap + tam - 1) < 10 ? nCap : Math.min(nCap, cap + tam - 1), titulo: `Livro ${n} — ${cap1(conflito.nome)}`, conflito: conflito.texto, situacao: conflito.situacao, pergunta: `Será que ${P.G.nome} vai conseguir ${central.texto}?`, central, oponente, motOp, aliado: aliadoId, motAl, arcos: 0, fechado: false };
     L.g = E.criar({ chave: 'livro' + n, dono: 'G', escala: 'longo', desejo: central.desejo, descricao: central.texto, condicao: (w) => !!w.saga['livroFeito' + n], impossivel: (w) => !!w.saga['livroPerdido' + n], prioridade: 8, valor: 9 }, cap, `começo do livro ${n}`);
     L.gOp = E.criar({ chave: 'livroOp' + n, dono: oponente, escala: 'longo', descricao: motOp.texto, condicao: (w) => (w.saga.prog['op' + n] || 0) >= 6, impossivel: (w) => !!w.saga['livroFeito' + n], prioridade: 7, valor: 8, oponentes: ['G'] }, cap, 'ambição antiga');
     const pa = passosDe(motAl); paralela = { id: aliadoId, mt: motAl, ...pa, k: 0, falhas: 0, livro: n };
@@ -195,7 +195,7 @@ export function criarSaga({ P, E, AF, MOT, OB, rnd, esc, nCap, opcoes = {} }) {
     return { resultado: res, textos: T };
   }
   function fecharArco(cap) {
-    if (livro.arcos >= 4 || cap >= livro.fim - 2) {
+    if (opcoes.fechar && livro.fim >= nCap - 7 ? cap >= nCap : (livro.arcos >= 4 || cap >= livro.fim - 2)) { // v4.0 · fechar: o último livro vai até o último capítulo
       // fecho do livro: o confronto final decide (L7)
       const ganhou = (m.saga.prog['op' + livro.n] || 0) < 6 || rnd() < 0.6;
       if (ganhou) m.saga['livroFeito' + livro.n] = true; else m.saga['livroPerdido' + livro.n] = true;

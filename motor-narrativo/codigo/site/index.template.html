@@ -317,7 +317,7 @@ button.chip[aria-pressed=true]{background:var(--acc);color:var(--bg)}
       <p class="mut">Escreve capítulos de milhares de palavras a partir do banco do universo, sem IA: o diretor planeja cada capítulo, os personagens agem com energia, ferimentos, saber e relações, e o texto é montado frase a frase sem repetir. Depois, o próprio leitor relê cada capítulo e confere a continuidade.</p>
       <div class="manip">
         <label>Universo <select id="obUni"><option value="jujutsu">Jujutsu (piloto)</option></select></label>
-        <label title="Os 10 primeiros seguem o plano do piloto; depois, o diretor monta arcos como jogadas de Propp (dano, ardil, aliado, passagem entre reinos)">Capítulos <input id="obCap" type="number" min="1" max="1000" value="10" style="width:70px"></label>
+        <label title="Os 10 primeiros seguem o plano do piloto; depois, o diretor monta arcos como jogadas de Propp (dano, ardil, aliado, passagem entre reinos)">Capítulos <input id="obCap" type="number" min="1" max="10000000" step="1" value="10" style="width:70px"></label>
         <label>Palavras por capítulo <input id="obPal" type="number" min="1000" max="12000" step="500" value="5000" style="width:80px"></label>
         <label>Semente <input id="obSem" value="gojo" style="width:80px"></label>
         <label title="Restrição do autor: o protagonista não se fere nas lutas"><input id="obProt" type="checkbox"> Gojo não se fere</label>
@@ -1297,7 +1297,7 @@ function escreverLongaHist(ficha) {
 /* ---------- obra longa (v1.6) ---------- */
 let ultimaObra = null;
 function escreverObraTela() {
-  const N = Math.max(1, Math.min(1000, Number($('obCap').value) || 10));
+  const N = Math.max(1, Math.min(10000000, Math.floor(Number($('obCap').value)) || 10)); // v4.1 · BUG-016: sem teto de 1.000
   const op = { universo: $('obUni').value, capitulos: N, palavras: Number($('obPal').value) || 5000, semente: $('obSem').value, protegidos: $('obProt').checked ? ['G'] : [], decisoes: { toji: $('obToji').value }, arco: $('obArco').value || undefined, funcoes: $('obFun').value ? JSON.parse($('obFun').value) : undefined, narrador: $('obNarr').value, genero: $('obGen').value };
   $('obOut').innerHTML = '<p class="mut" id="obProg">Planejando a obra…</p>';
   $('obGo').disabled = true;

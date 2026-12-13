@@ -12,6 +12,7 @@
  *   ler    — a curva de sentimento de qualquer texto (por janelas), suavizada por transformada de cosseno (como no
  *            Syuzhet), normalizada e comparada às seis formas por correlação.
  */
+import { minDe, maxDe } from './matematica.js';
 
 export const FORMAS = {
   ascensao: { nome: 'Ascensão', descricao: 'da má à boa sorte', f: (t) => -Math.cos(Math.PI * t) },
@@ -44,7 +45,7 @@ export function suavizarDCT(v, k = 3, m = 100) {
   const out = []; for (let x = 0; x < m; x++) { const pos = (x / (m - 1)) * N - 0.5; let s = 0; for (let j = 0; j < C.length; j++) s += C[j] * Math.cos(Math.PI * j * (pos + 0.5) / N); out.push(s); }
   return out;
 }
-const normalizar = (v) => { const mn = Math.min(...v), mx = Math.max(...v); return mx - mn < 1e-9 ? v.map(() => 0) : v.map((x) => ((x - mn) / (mx - mn)) * 2 - 1); };
+const normalizar = (v) => { const mn = minDe(v, 0), mx = maxDe(v, 0); return mx - mn < 1e-9 ? v.map(() => 0) : v.map((x) => ((x - mn) / (mx - mn)) * 2 - 1); };
 function correlacao(a, b) { const n = a.length; const ma = a.reduce((s, x) => s + x, 0) / n, mb = b.reduce((s, x) => s + x, 0) / n; let num = 0, da = 0, db = 0; for (let i = 0; i < n; i++) { num += (a[i] - ma) * (b[i] - mb); da += (a[i] - ma) ** 2; db += (b[i] - mb) ** 2; } return da && db ? num / Math.sqrt(da * db) : 0; }
 const amostrarForma = (k, m = 100) => Array.from({ length: m }, (_, i) => FORMAS[k].f(i / (m - 1)));
 

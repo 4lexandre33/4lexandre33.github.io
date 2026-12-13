@@ -13,6 +13,7 @@
  *
  * Funções puras; o estado (o que já foi visto, nomes usados) vem de quem chama.
  */
+import { maxDe } from './matematica.js';
 const VOGAL = /[aeiouáéíóúâêôãõ]/i;
 export const PECAS = {
   acoes: {
@@ -52,7 +53,7 @@ export function validarSituacao(s, { P = {}, U = {}, historico = [] } = {}) {
 export function novidade(s, historico, ctx = {}) {
   if (validarSituacao(s, { ...ctx, historico }).length) return 0;
   if (!historico.length) return 1;
-  return +(1 - Math.max(...historico.map((h) => jaccard(assinaturaSit(h), assinaturaSit(s))))).toFixed(3);
+  return +(1 - maxDe(historico.map((h) => jaccard(assinaturaSit(h), assinaturaSit(s))), 0)).toFixed(3);
 }
 
 /** Compõe até `n` situações válidas e novas (amostra combinações e guarda as melhores pela novidade). */

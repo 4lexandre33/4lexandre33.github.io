@@ -24,6 +24,7 @@ export function validarLimites(pedidos = {}) {
   for (const [k, v] of Object.entries(pedidos || {})) {
     if (!(k in LIMITES_PADRAO)) { erros.push(`limite desconhecido: ${k} (conhecidos: ${Object.keys(LIMITES_PADRAO).join(', ')})`); continue; }
     const [a, b] = FAIXAS[k]; if (typeof v !== 'number' || !Number.isFinite(v) || v < a || v > b) { erros.push(`${k} deve ser um número entre ${a} e ${b} (recebido: ${v})`); continue; }
+    if (k !== 'fatorPlanejamento' && !Number.isInteger(v)) { erros.push(`${k} deve ser inteiro (recebido: ${v})`); continue; } // v6 · BUG-015
     limites[k] = v;
   }
   return { limites, erros };

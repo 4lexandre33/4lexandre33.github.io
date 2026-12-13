@@ -1,0 +1,8 @@
+{
+  "fonte": "reprodução da auditoria independente (seção 13 da especificação mestra)",
+  "opcoes": { "capitulos": 2, "semente": "auditoria", "palavras": 1000 },
+  "palavrasPorCapitulo": [2056, 1822],
+  "notaTextual": [97.4, 96.6],
+  "determinismo": "sim", "isolamentoEntreObras": "sim", "modoLeveIgual": "sim", "segundoUniverso": "sim",
+  "observacao": "Os números do capítulo 1 batem com a auditoria (2.056 palavras, nota 97,4). A meta de 1.000 palavras foi ultrapassada em 82–106% (BUG-017)."
+}

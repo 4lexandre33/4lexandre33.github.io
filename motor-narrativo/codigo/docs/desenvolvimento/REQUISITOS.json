@@ -1,0 +1,1781 @@
+{
+ "versao": 1,
+ "requisitos": [
+  {
+   "id": "REQ-SEC-004",
+   "origem": "seção 4",
+   "titulo": "CRIAÇÃO OBRIGATÓRIA DE UM GRAFO COMPLETO DE TAREFAS",
+   "tarefas": [
+    "P00-B"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-005",
+   "origem": "seção 5",
+   "titulo": "ESTRUTURA DE ARQUIVOS DO GRAFO",
+   "tarefas": [
+    "P00-B"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-006",
+   "origem": "seção 6",
+   "titulo": "ESTRUTURA OBRIGATÓRIA DE CADA TAREFA",
+   "tarefas": [
+    "P00-B"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-007",
+   "origem": "seção 7",
+   "titulo": "ESTADOS DAS TAREFAS",
+   "tarefas": [
+    "P00-B"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-008",
+   "origem": "seção 8",
+   "titulo": "MATRIZ DE RASTREABILIDADE",
+   "tarefas": [
+    "P00-B"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-009",
+   "origem": "seção 9",
+   "titulo": "VISUALIZAÇÃO DO GRAFO",
+   "tarefas": [
+    "P00-B"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-010",
+   "origem": "seção 10",
+   "titulo": "PROCESSO DE EXECUÇÃO AUTÔNOMA",
+   "tarefas": [
+    "P00-B"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-011",
+   "origem": "seção 11",
+   "titulo": "INVENTÁRIO DO PROJETO",
+   "tarefas": [
+    "P00-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-012",
+   "origem": "seção 12",
+   "titulo": "MÓDULOS QUE DEVEM SER AUDITADOS",
+   "tarefas": [
+    "P00-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-013",
+   "origem": "seção 13",
+   "titulo": "REPRODUÇÃO DOS RESULTADOS DA AUDITORIA ANTERIOR",
+   "tarefas": [
+    "P00-C"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-014",
+   "origem": "seção 14",
+   "titulo": "INVENTÁRIO OBRIGATÓRIO DOS DEFEITOS REPRODUZIDOS",
+   "tarefas": [
+    "P01-G",
+    "P00-D"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-015",
+   "origem": "seção 15",
+   "titulo": "NÚCLEO SEMÂNTICO AUTORITATIVO",
+   "tarefas": [
+    "P01-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-016",
+   "origem": "seção 16",
+   "titulo": "TRANSAÇÕES REALMENTE ATÔMICAS",
+   "tarefas": [
+    "P01-B"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-017",
+   "origem": "seção 17",
+   "titulo": "HISTÓRICO IMUTÁVEL",
+   "tarefas": [
+    "P01-E"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-018",
+   "origem": "seção 18",
+   "titulo": "IDENTIDADE ÚNICA DE ENTIDADES",
+   "tarefas": [
+    "P01-C"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-019",
+   "origem": "seção 19",
+   "titulo": "INVENTÁRIO E PROPRIEDADE",
+   "tarefas": [
+    "P01-D"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-020",
+   "origem": "seção 20",
+   "titulo": "EPISTEMOLOGIA CONSISTENTE",
+   "tarefas": [
+    "P01-F"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-021",
+   "origem": "seção 21",
+   "titulo": "META DE ESCALA EXTREMA",
+   "tarefas": [
+    "P02-A",
+    "P16-E"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-022",
+   "origem": "seção 22",
+   "titulo": "RESULTADOS DO TESTE DE ESCALA ANTERIOR",
+   "tarefas": [
+    "P16-E"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-023",
+   "origem": "seção 23",
+   "titulo": "REMOÇÃO DO LIMITE DE 1.000 CAPÍTULOS",
+   "tarefas": [
+    "P02-G"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-024",
+   "origem": "seção 24",
+   "titulo": "ARQUITETURA DE ARMAZENAMENTO HIERÁRQUICO",
+   "tarefas": [
+    "P02-A",
+    "P02-B"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-025",
+   "origem": "seção 25",
+   "titulo": "COMPLEXIDADE ALGORÍTMICA",
+   "tarefas": [
+    "P02-C"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-026",
+   "origem": "seção 26",
+   "titulo": "CORREÇÃO DA FALHA DE 150 MIL EPISÓDIOS",
+   "tarefas": [
+    "P02-F"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-027",
+   "origem": "seção 27",
+   "titulo": "CHECKPOINTS REAIS",
+   "tarefas": [
+    "P02-D",
+    "P16-D"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-028",
+   "origem": "seção 28",
+   "titulo": "CORREÇÃO DO SALVAMENTO DE OBRAS PAGINADAS",
+   "tarefas": [
+    "P02-E"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-029",
+   "origem": "seção 29",
+   "titulo": "TRANSFORMAÇÃO ARQUITETURAL CENTRAL",
+   "tarefas": [
+    "P03-G"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-030",
+   "origem": "seção 30",
+   "titulo": "CINCO SISTEMAS COOPERATIVOS",
+   "tarefas": [
+    "P03-C"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-031",
+   "origem": "seção 31",
+   "titulo": "REPRESENTAÇÃO SEMÂNTICA UNIVERSAL",
+   "tarefas": [
+    "P03-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-032",
+   "origem": "seção 32",
+   "titulo": "UNIFICAÇÃO DAS FONTES DE VERDADE",
+   "tarefas": [
+    "P03-C"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-033",
+   "origem": "seção 33",
+   "titulo": "LINGUAGEM UNIVERSAL DE AÇÕES",
+   "tarefas": [
+    "P03-B"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-034",
+   "origem": "seção 34",
+   "titulo": "SIMULAÇÃO UNIVERSAL DO MUNDO",
+   "tarefas": [
+    "P03-D"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-035",
+   "origem": "seção 35",
+   "titulo": "SISTEMA ESPACIAL E TEMPORAL",
+   "tarefas": [
+    "P03-E"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-036",
+   "origem": "seção 36",
+   "titulo": "MOTOR DE INFERÊNCIA",
+   "tarefas": [
+    "P03-F"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-037",
+   "origem": "seção 37",
+   "titulo": "MEMÓRIA HIERÁRQUICA INTEGRAL",
+   "tarefas": [
+    "P04-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-038",
+   "origem": "seção 38",
+   "titulo": "SEPARAÇÃO MATEMÁTICA DAS PROPRIEDADES DA MEMÓRIA",
+   "tarefas": [
+    "P04-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-039",
+   "origem": "seção 39",
+   "titulo": "RECUPERAÇÃO SEMÂNTICA E ASSOCIATIVA",
+   "tarefas": [
+    "P04-B"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-040",
+   "origem": "seção 40",
+   "titulo": "RECUPERAÇÃO POR RELEVÂNCIA",
+   "tarefas": [
+    "P04-B"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-041",
+   "origem": "seção 41",
+   "titulo": "CONSOLIDAÇÃO AUTOMÁTICA",
+   "tarefas": [
+    "P04-C"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-042",
+   "origem": "seção 42",
+   "titulo": "REGISTROS DE CONTINUIDADE ABSOLUTA",
+   "tarefas": [
+    "P04-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-043",
+   "origem": "seção 43",
+   "titulo": "SISTEMA EPISTEMOLÓGICO COMPLETO",
+   "tarefas": [
+    "P04-D"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-044",
+   "origem": "seção 44",
+   "titulo": "AUTORIDADE REAL DOS AGENTES BDI",
+   "tarefas": [
+    "P05-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-045",
+   "origem": "seção 45",
+   "titulo": "GOAP UNIVERSAL",
+   "tarefas": [
+    "P05-B"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-046",
+   "origem": "seção 46",
+   "titulo": "SEPARAÇÃO ENTRE INTENÇÃO AUTORAL E INTENÇÃO DO PERSONAGEM",
+   "tarefas": [
+    "P06-B"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-047",
+   "origem": "seção 47",
+   "titulo": "PSICOLOGIA COMPUTACIONAL MULTICAMADAS",
+   "tarefas": [
+    "P05-C"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-048",
+   "origem": "seção 48",
+   "titulo": "CONFLITOS INTERNOS",
+   "tarefas": [
+    "P05-C"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-049",
+   "origem": "seção 49",
+   "titulo": "SISTEMA EMOCIONAL MULTITEMPORAL",
+   "tarefas": [
+    "P05-D"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-050",
+   "origem": "seção 50",
+   "titulo": "TEORIA DA MENTE",
+   "tarefas": [
+    "P05-E"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-051",
+   "origem": "seção 51",
+   "titulo": "RELACIONAMENTOS PROFUNDOS",
+   "tarefas": [
+    "P05-F"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-052",
+   "origem": "seção 52",
+   "titulo": "AGENTES COLETIVOS",
+   "tarefas": [
+    "P05-G"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-053",
+   "origem": "seção 53",
+   "titulo": "SIMULAÇÃO FORA DE CENA",
+   "tarefas": [
+    "P05-H"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-054",
+   "origem": "seção 54",
+   "titulo": "SISTEMA UNIVERSAL DE PROGRESSÃO",
+   "tarefas": [
+    "P05-I"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-055",
+   "origem": "seção 55",
+   "titulo": "PLANEJAMENTO HIERÁRQUICO",
+   "tarefas": [
+    "P06-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-056",
+   "origem": "seção 56",
+   "titulo": "ALGORITMOS DE BUSCA E PLANEJAMENTO",
+   "tarefas": [
+    "P06-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-057",
+   "origem": "seção 57",
+   "titulo": "GRAFO CAUSAL COMPLETO",
+   "tarefas": [
+    "P06-C"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-058",
+   "origem": "seção 58",
+   "titulo": "CONSEQUÊNCIAS EM CASCATA",
+   "tarefas": [
+    "P06-D"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-059",
+   "origem": "seção 59",
+   "titulo": "REPLANEJAMENTO AUTÔNOMO",
+   "tarefas": [
+    "P06-E"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-060",
+   "origem": "seção 60",
+   "titulo": "CENAS FUNCIONAIS",
+   "tarefas": [
+    "P06-F"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-061",
+   "origem": "seção 61",
+   "titulo": "REMOÇÃO DA CURVA GLOBAL SIMPLISTA DE RITMO",
+   "tarefas": [
+    "P07-C"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-062",
+   "origem": "seção 62",
+   "titulo": "ARCOS NARRATIVOS HIERÁRQUICOS E FRACTAIS",
+   "tarefas": [
+    "P07-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-063",
+   "origem": "seção 63",
+   "titulo": "CICLO DE VIDA DOS ARCOS",
+   "tarefas": [
+    "P07-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-064",
+   "origem": "seção 64",
+   "titulo": "DIRETOR NARRATIVO MULTIDIMENSIONAL",
+   "tarefas": [
+    "P07-B"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-065",
+   "origem": "seção 65",
+   "titulo": "CONTROLADOR ADAPTATIVO DE RITMO",
+   "tarefas": [
+    "P07-C"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-066",
+   "origem": "seção 66",
+   "titulo": "SUSPENSE, CURIOSIDADE E SURPRESA",
+   "tarefas": [
+    "P07-D"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-067",
+   "origem": "seção 67",
+   "titulo": "PERGUNTAS NARRATIVAS PERSISTENTES",
+   "tarefas": [
+    "P07-E"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-068",
+   "origem": "seção 68",
+   "titulo": "OPERADORES NARRATOLÓGICOS ESPECIALIZADOS",
+   "tarefas": [
+    "P07-B"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-069",
+   "origem": "seção 69",
+   "titulo": "MISTÉRIOS, SEGREDOS E REVELAÇÕES",
+   "tarefas": [
+    "P07-E"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-070",
+   "origem": "seção 70",
+   "titulo": "PREPARAÇÃO E PAGAMENTO",
+   "tarefas": [
+    "P07-F"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-071",
+   "origem": "seção 71",
+   "titulo": "TEMAS, MOTIVOS E SIMBOLISMOS",
+   "tarefas": [
+    "P07-G"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-072",
+   "origem": "seção 72",
+   "titulo": "FUNDAMENTAÇÃO NARRATOLÓGICA OBRIGATÓRIA",
+   "tarefas": [
+    "P16-C"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-073",
+   "origem": "seção 73",
+   "titulo": "SEPARAÇÃO ENTRE FÁBULA E DISCURSO",
+   "tarefas": [
+    "P08-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-074",
+   "origem": "seção 74",
+   "titulo": "PLANEJAMENTO DISCURSIVO",
+   "tarefas": [
+    "P08-B"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-075",
+   "origem": "seção 75",
+   "titulo": "DRAMATIZAÇÃO",
+   "tarefas": [
+    "P08-C"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-076",
+   "origem": "seção 76",
+   "titulo": "PLAUSIBILIDADE PRAGMÁTICA",
+   "tarefas": [
+    "P08-C"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-077",
+   "origem": "seção 77",
+   "titulo": "INTENSIDADE RETÓRICA FUNDAMENTADA",
+   "tarefas": [
+    "P08-C"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-078",
+   "origem": "seção 78",
+   "titulo": "DESCRIÇÃO CONTEXTUAL",
+   "tarefas": [
+    "P08-C"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-079",
+   "origem": "seção 79",
+   "titulo": "CONTROLE DE INFORMAÇÃO DO LEITOR",
+   "tarefas": [
+    "P08-E",
+    "P04-E"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-080",
+   "origem": "seção 80",
+   "titulo": "FOCALIZAÇÃO REAL",
+   "tarefas": [
+    "P08-D"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-081",
+   "origem": "seção 81",
+   "titulo": "GRAMÁTICA COMPOSICIONAL COMO CAMINHO PRINCIPAL",
+   "tarefas": [
+    "P09-B"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-082",
+   "origem": "seção 82",
+   "titulo": "MORFOLOGIA E SINTAXE DO PORTUGUÊS",
+   "tarefas": [
+    "P09-C"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-083",
+   "origem": "seção 83",
+   "titulo": "FRAMES SEMÂNTICOS",
+   "tarefas": [
+    "P09-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-084",
+   "origem": "seção 84",
+   "titulo": "DESAMBIGUAÇÃO DE SENTIDOS",
+   "tarefas": [
+    "P09-C"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-085",
+   "origem": "seção 85",
+   "titulo": "LÉXICO COMBINATÓRIO",
+   "tarefas": [
+    "P09-C"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-086",
+   "origem": "seção 86",
+   "titulo": "MODELOS ESTATÍSTICOS NÃO NEURAIS",
+   "tarefas": [
+    "P09-D"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-087",
+   "origem": "seção 87",
+   "titulo": "CORREFERÊNCIA",
+   "tarefas": [
+    "P09-E"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-088",
+   "origem": "seção 88",
+   "titulo": "ESTILO LITERÁRIO",
+   "tarefas": [
+    "P09-F"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-089",
+   "origem": "seção 89",
+   "titulo": "DIVERSIDADE SEMÂNTICA",
+   "tarefas": [
+    "P09-G"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-090",
+   "origem": "seção 90",
+   "titulo": "CORREÇÃO DO PROBLEMA CONVERSACIONAL",
+   "tarefas": [
+    "P10-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-091",
+   "origem": "seção 91",
+   "titulo": "GERENCIADOR PROPOSICIONAL DE CONVERSAS",
+   "tarefas": [
+    "P10-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-092",
+   "origem": "seção 92",
+   "titulo": "ATOS DE FALA",
+   "tarefas": [
+    "P10-B"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-093",
+   "origem": "seção 93",
+   "titulo": "SUBTEXTO E PRAGMÁTICA",
+   "tarefas": [
+    "P10-C"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-094",
+   "origem": "seção 94",
+   "titulo": "VOZ INDIVIDUAL",
+   "tarefas": [
+    "P10-D"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-095",
+   "origem": "seção 95",
+   "titulo": "REFORMULAÇÃO DOS CRÍTICOS",
+   "tarefas": [
+    "P11-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-096",
+   "origem": "seção 96",
+   "titulo": "AUSÊNCIA DE EVIDÊNCIA NÃO É VALIDAÇÃO",
+   "tarefas": [
+    "P11-B"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-097",
+   "origem": "seção 97",
+   "titulo": "CRÍTICOS ESPECIALIZADOS COMPLETOS",
+   "tarefas": [
+    "P11-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-098",
+   "origem": "seção 98",
+   "titulo": "RESTRIÇÕES OBRIGATÓRIAS E PREFERÊNCIAS",
+   "tarefas": [
+    "P11-C"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-099",
+   "origem": "seção 99",
+   "titulo": "REVISÃO DA CALIBRAÇÃO MATEMÁTICA",
+   "tarefas": [
+    "P11-F"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-100",
+   "origem": "seção 100",
+   "titulo": "AVALIAÇÃO MULTIOBJETIVO",
+   "tarefas": [
+    "P11-C"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-101",
+   "origem": "seção 101",
+   "titulo": "REESCRITA REAL EM MÚLTIPLOS NÍVEIS",
+   "tarefas": [
+    "P11-D"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-102",
+   "origem": "seção 102",
+   "titulo": "CONFIRMAÇÃO APÓS VALIDAÇÃO",
+   "tarefas": [
+    "P11-E"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-103",
+   "origem": "seção 103",
+   "titulo": "SATURAÇÃO NARRATIVA IDENTIFICADA",
+   "tarefas": [
+    "P12-A",
+    "P09-G"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-104",
+   "origem": "seção 104",
+   "titulo": "COMPOSIÇÃO DE SITUAÇÕES",
+   "tarefas": [
+    "P12-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-105",
+   "origem": "seção 105",
+   "titulo": "OPERADORES DE CRIATIVIDADE",
+   "tarefas": [
+    "P12-B"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-106",
+   "origem": "seção 106",
+   "titulo": "GERAÇÃO DE CONCEITOS NOVOS",
+   "tarefas": [
+    "P12-C"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-107",
+   "origem": "seção 107",
+   "titulo": "EXPLORAÇÃO PROBABILÍSTICA CONTROLADA",
+   "tarefas": [
+    "P12-D"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-108",
+   "origem": "seção 108",
+   "titulo": "ELIMINAÇÃO DA DEPENDÊNCIA DO PILOTO",
+   "tarefas": [
+    "P13-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-109",
+   "origem": "seção 109",
+   "titulo": "PACOTES INDEPENDENTES",
+   "tarefas": [
+    "P13-B"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-110",
+   "origem": "seção 110",
+   "titulo": "GERAÇÃO A PARTIR DE INFORMAÇÕES PRÉ-ESTABELECIDAS",
+   "tarefas": [
+    "P13-C"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-111",
+   "origem": "seção 111",
+   "titulo": "MULTIVERSO COMPLETO",
+   "tarefas": [
+    "P13-D",
+    "P16-G"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-112",
+   "origem": "seção 112",
+   "titulo": "CÂNONE E DIVERGÊNCIAS",
+   "tarefas": [
+    "P13-E"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-113",
+   "origem": "seção 113",
+   "titulo": "EXPANSÃO LINGUÍSTICA",
+   "tarefas": [
+    "KB-B",
+    "KB-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-114",
+   "origem": "seção 114",
+   "titulo": "RECURSOS EXTERNOS CANDIDATOS",
+   "tarefas": [
+    "KB-B",
+    "KB-C"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-115",
+   "origem": "seção 115",
+   "titulo": "BIBLIOTECAS NARRATOLÓGICAS PRÓPRIAS",
+   "tarefas": [
+    "KB-D"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-116",
+   "origem": "seção 116",
+   "titulo": "PIPELINE DE CONSTRUÇÃO DE CONHECIMENTO",
+   "tarefas": [
+    "KB-E"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-117",
+   "origem": "seção 117",
+   "titulo": "APRENDIZADO ESTATÍSTICO",
+   "tarefas": [
+    "P14-A",
+    "P14-B"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-118",
+   "origem": "seção 118",
+   "titulo": "SEPARAÇÃO DO APRENDIZADO",
+   "tarefas": [
+    "P14-C"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-119",
+   "origem": "seção 119",
+   "titulo": "REFATORAÇÃO DE OBRA.JS",
+   "tarefas": [
+    "P15-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-120",
+   "origem": "seção 120",
+   "titulo": "CONTRATOS E TIPAGEM",
+   "tarefas": [
+    "P15-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-121",
+   "origem": "seção 121",
+   "titulo": "AUDITORIA MATEMÁTICA COMPLETA",
+   "tarefas": [
+    "P15-B"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-122",
+   "origem": "seção 122",
+   "titulo": "DETERMINISMO E RNG",
+   "tarefas": [
+    "P15-C"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-123",
+   "origem": "seção 123",
+   "titulo": "CONTROLE DE EXPLOSÃO COMBINATÓRIA",
+   "tarefas": [
+    "P15-D"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-124",
+   "origem": "seção 124",
+   "titulo": "PARALELISMO",
+   "tarefas": [
+    "P15-E"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-125",
+   "origem": "seção 125",
+   "titulo": "OBSERVABILIDADE COMPLETA",
+   "tarefas": [
+    "P15-F"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-126",
+   "origem": "seção 126",
+   "titulo": "ESTRATÉGIA COMPLETA DE TESTES",
+   "tarefas": [
+    "P16-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-127",
+   "origem": "seção 127",
+   "titulo": "INVARIANTES OBRIGATÓRIAS",
+   "tarefas": [
+    "P16-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-128",
+   "origem": "seção 128",
+   "titulo": "TESTES DE ESCALA",
+   "tarefas": [
+    "P16-E",
+    "P16-I"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-129",
+   "origem": "seção 129",
+   "titulo": "TESTE DE MEMÓRIA LONGÍNQUA",
+   "tarefas": [
+    "P16-F"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-130",
+   "origem": "seção 130",
+   "titulo": "TESTES DE ARCOS E DRAMATURGIA",
+   "tarefas": [
+    "P16-C"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-131",
+   "origem": "seção 131",
+   "titulo": "TESTES LINGUÍSTICOS",
+   "tarefas": [
+    "P16-B"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-132",
+   "origem": "seção 132",
+   "titulo": "BENCHMARK DE QUALIDADE LITERÁRIA",
+   "tarefas": [
+    "P16-H"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-133",
+   "origem": "seção 133",
+   "titulo": "BENCHMARKS HISTÓRICOS",
+   "tarefas": [
+    "P16-H"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-134",
+   "origem": "seção 134",
+   "titulo": "AUDITORIA DE INTEGRAÇÃO",
+   "tarefas": [
+    "P17-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-135",
+   "origem": "seção 135",
+   "titulo": "REMOÇÃO DE IMPLEMENTAÇÕES SUPERFICIAIS",
+   "tarefas": [
+    "P17-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-136",
+   "origem": "seção 136",
+   "titulo": "CRITÉRIOS FINAIS DE ACEITAÇÃO",
+   "tarefas": [
+    "P17-B",
+    "P17-C"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-137",
+   "origem": "seção 137",
+   "titulo": "IDENTIFICADORES E DEPENDÊNCIAS INICIAIS",
+   "tarefas": [
+    "P00-B"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-138",
+   "origem": "seção 138",
+   "titulo": "MODELO FUNCIONAL DE UM ESCRITOR ARTIFICIAL",
+   "tarefas": [
+    "P17-D"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-139",
+   "origem": "seção 139",
+   "titulo": "ARQUITETURA FINAL",
+   "tarefas": [
+    "P15-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-140",
+   "origem": "seção 140",
+   "titulo": "EXEMPLO DE COMPORTAMENTO ESPERADO",
+   "tarefas": [
+    "P16-C"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-141",
+   "origem": "seção 141",
+   "titulo": "seção 141",
+   "tarefas": [
+    "P00-B"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-142",
+   "origem": "seção 142",
+   "titulo": "RELATÓRIO DE CADA INCREMENTO",
+   "tarefas": [
+    "P00-B"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-143",
+   "origem": "seção 143",
+   "titulo": "OBJETIVO DEFINITIVO",
+   "tarefas": [
+    "P17-D"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BUG-001",
+   "origem": "seção 14",
+   "titulo": "Personagem morto tenta se mover",
+   "tarefas": [
+    "P01-BUG-001"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BUG-002",
+   "origem": "seção 14",
+   "titulo": "Personagem morto tenta abrir porta",
+   "tarefas": [
+    "P01-BUG-002"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BUG-003",
+   "origem": "seção 14",
+   "titulo": "Morrer e mover na mesma transação",
+   "tarefas": [
+    "P01-BUG-003"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BUG-004",
+   "origem": "seção 14",
+   "titulo": "Ferir e curar na mesma transação",
+   "tarefas": [
+    "P01-BUG-004"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BUG-005",
+   "origem": "seção 14",
+   "titulo": "Criar entidade e descartar candidato",
+   "tarefas": [
+    "P01-BUG-005"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BUG-006",
+   "origem": "seção 14",
+   "titulo": "Dois objetos iguais no mesmo lugar",
+   "tarefas": [
+    "P01-BUG-006"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BUG-007",
+   "origem": "seção 14",
+   "titulo": "Transportar objeto entre lugares",
+   "tarefas": [
+    "P01-BUG-007"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BUG-008",
+   "origem": "seção 14",
+   "titulo": "Revelar verdade somente para A",
+   "tarefas": [
+    "P01-BUG-008"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BUG-009",
+   "origem": "seção 14",
+   "titulo": "Evento desconhecido aceito",
+   "tarefas": [
+    "P01-BUG-009"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BUG-010",
+   "origem": "seção 14",
+   "titulo": "Modificar histórico externamente",
+   "tarefas": [
+    "P01-BUG-010"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BUG-011",
+   "origem": "seção 14",
+   "titulo": "Promessa antiga pendente não recuperada",
+   "tarefas": [
+    "P01-BUG-011"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BUG-012",
+   "origem": "seção 14",
+   "titulo": "Recuperar entre 150 mil episódios",
+   "tarefas": [
+    "P01-BUG-012"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BUG-013",
+   "origem": "seção 14",
+   "titulo": "Salvamento inconsistente considerado válido",
+   "tarefas": [
+    "P01-BUG-013"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BUG-014",
+   "origem": "seção 14",
+   "titulo": "Salvar obra paginada",
+   "tarefas": [
+    "P01-BUG-014"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BUG-015",
+   "origem": "seção 14",
+   "titulo": "Limites inteiros recebem frações",
+   "tarefas": [
+    "P01-BUG-015"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BUG-016",
+   "origem": "seção 14",
+   "titulo": "Limite de 1.000 capítulos",
+   "tarefas": [
+    "P01-BUG-016"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BUG-017",
+   "origem": "seção 14",
+   "titulo": "Meta de palavras com excesso",
+   "tarefas": [
+    "P01-BUG-017"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BUG-018",
+   "origem": "seção 14",
+   "titulo": "Antônimos de entidades diferentes",
+   "tarefas": [
+    "P01-BUG-018"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BUG-019",
+   "origem": "seção 14",
+   "titulo": "Contradição sem metadados com nota máxima",
+   "tarefas": [
+    "P01-BUG-019"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BUG-020",
+   "origem": "seção 14",
+   "titulo": "Revisão textual após confirmação de eventos",
+   "tarefas": [
+    "P01-BUG-020"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BUG-021",
+   "origem": "seção 14",
+   "titulo": "Vazamento epistemológico por presença",
+   "tarefas": [
+    "P01-BUG-021"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BUG-022",
+   "origem": "seção 14",
+   "titulo": "Inventário multiversal não influencia geração",
+   "tarefas": [
+    "P01-BUG-022"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BUG-023",
+   "origem": "seção 14",
+   "titulo": "Protagonista fora da autoridade do GOAP",
+   "tarefas": [
+    "P01-BUG-023"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BUG-024",
+   "origem": "seção 14",
+   "titulo": "Universos dependentes do piloto",
+   "tarefas": [
+    "P01-BUG-024"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BUG-025",
+   "origem": "seção 14",
+   "titulo": "Descrições e ações sem finalidade",
+   "tarefas": [
+    "P01-BUG-025"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BUG-026",
+   "origem": "seção 14",
+   "titulo": "Diálogos sem correspondência proposicional",
+   "tarefas": [
+    "P01-BUG-026"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BUG-027",
+   "origem": "seção 14",
+   "titulo": "Retórica de importância sem acontecimento",
+   "tarefas": [
+    "P01-BUG-027"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BUG-028",
+   "origem": "seção 14",
+   "titulo": "Saturação de padrões ao longo dos capítulos",
+   "tarefas": [
+    "P01-BUG-028"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BUG-029",
+   "origem": "seção 14",
+   "titulo": "Recuperação e ordenação integral de episódios",
+   "tarefas": [
+    "P01-BUG-029"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BUG-030",
+   "origem": "seção 14",
+   "titulo": "Retomada por regeneração integral",
+   "tarefas": [
+    "P01-BUG-030"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BUG-031",
+   "origem": "seção 14",
+   "titulo": "Crescimento contínuo do heap",
+   "tarefas": [
+    "P01-BUG-031"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BUG-032",
+   "origem": "seção 14",
+   "titulo": "Múltiplas representações mutáveis do mundo",
+   "tarefas": [
+    "P01-BUG-032"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BUG-033",
+   "origem": "seção 14",
+   "titulo": "Ritmo global periódico",
+   "tarefas": [
+    "P01-BUG-033"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BUG-034",
+   "origem": "seção 14",
+   "titulo": "Avaliadores superficiais e mal calibrados",
+   "tarefas": [
+    "P01-BUG-034"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BUG-035",
+   "origem": "seção 14",
+   "titulo": "Gramática composicional com cobertura parcial",
+   "tarefas": [
+    "P01-BUG-035"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BUG-036",
+   "origem": "seção 14",
+   "titulo": "Evento criado depois da frase",
+   "tarefas": [
+    "P01-BUG-036"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-INV-01",
+   "origem": "seção 127",
+   "titulo": "Evento rejeitado não modifica o estado confirmado",
+   "tarefas": [
+    "P01-B",
+    "P16-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-INV-02",
+   "origem": "seção 127",
+   "titulo": "Entidade possui identidade estável",
+   "tarefas": [
+    "P01-C",
+    "P16-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-INV-03",
+   "origem": "seção 127",
+   "titulo": "Entidade destruída não reaparece sem causa",
+   "tarefas": [
+    "P01-D",
+    "P16-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-INV-04",
+   "origem": "seção 127",
+   "titulo": "Ação exige pré-condições satisfeitas",
+   "tarefas": [
+    "P01-A",
+    "P16-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-INV-05",
+   "origem": "seção 127",
+   "titulo": "Personagens não usam conhecimento não adquirido",
+   "tarefas": [
+    "P04-D",
+    "P16-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-INV-06",
+   "origem": "seção 127",
+   "titulo": "Histórico reconstrói o estado autoritativo",
+   "tarefas": [
+    "P01-E",
+    "P16-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-INV-07",
+   "origem": "seção 127",
+   "titulo": "Retomada preserva estado e sorteios",
+   "tarefas": [
+    "P02-D",
+    "P16-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-INV-08",
+   "origem": "seção 127",
+   "titulo": "Modo leve preserva significado",
+   "tarefas": [
+    "P02-E",
+    "P16-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-INV-09",
+   "origem": "seção 127",
+   "titulo": "Texto não contradiz os acontecimentos",
+   "tarefas": [
+    "P11-A",
+    "P16-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-INV-10",
+   "origem": "seção 127",
+   "titulo": "Revisão semântica atualiza dependências",
+   "tarefas": [
+    "P11-E",
+    "P16-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-INV-11",
+   "origem": "seção 127",
+   "titulo": "Promessas não desaparecem por envelhecimento",
+   "tarefas": [
+    "P04-B",
+    "P16-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-INV-12",
+   "origem": "seção 127",
+   "titulo": "Divergências canônicas alteram dependentes",
+   "tarefas": [
+    "P13-E",
+    "P16-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-INV-13",
+   "origem": "seção 127",
+   "titulo": "Entidades não confundidas por nomes iguais",
+   "tarefas": [
+    "P01-C",
+    "P16-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-INV-14",
+   "origem": "seção 127",
+   "titulo": "Crenças falsas não alteram a verdade",
+   "tarefas": [
+    "P01-F",
+    "P16-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-INV-15",
+   "origem": "seção 127",
+   "titulo": "Objetos transportados mantêm relações",
+   "tarefas": [
+    "P01-D",
+    "P16-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-INV-16",
+   "origem": "seção 127",
+   "titulo": "Informação desconhecida não recebe validação máxima",
+   "tarefas": [
+    "P11-B",
+    "P16-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-INV-17",
+   "origem": "seção 127",
+   "titulo": "Alteração linguística não corrompe o mundo",
+   "tarefas": [
+    "P15-C",
+    "P16-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-INV-18",
+   "origem": "seção 127",
+   "titulo": "Planos impossíveis são rejeitados ou recalculados",
+   "tarefas": [
+    "P06-E",
+    "P16-A"
+   ],
+   "obrigatorio": true
+  }
+ ]
+}

@@ -1,0 +1,1381 @@
+{
+ "gerado": "2026-12-13T18:00:21.302Z",
+ "totais": {
+  "modulos": 74,
+  "linhas": 17509,
+  "kb": 1419,
+  "obraKB": 173.7,
+  "naGeracao": 44,
+  "foraDaGeracao": [
+   "analiseobra.js",
+   "biblioteca.js",
+   "camadas.js",
+   "casar.js",
+   "catalogo.js",
+   "classes.js",
+   "combinacoes.js",
+   "conjugar.js",
+   "continuidade.js",
+   "correferencia.js",
+   "detectores/index.js",
+   "emocoes.js",
+   "entidades.js",
+   "estrutura.js",
+   "eventos.js",
+   "index.js",
+   "intencoes.js",
+   "leitorseres.js",
+   "lexico-grande.js",
+   "lexico.js",
+   "observabilidade.js",
+   "personagens.js",
+   "preprocessar.js",
+   "re.js",
+   "registro.js",
+   "schema.js",
+   "segmentar.js",
+   "sentido.js",
+   "sugestoes.js",
+   "taxonomia3.js"
+  ]
+ },
+ "modulos": {
+  "afeto.js": {
+   "linhas": 329,
+   "kb": 23.8,
+   "exportacoes": 7,
+   "imports": [],
+   "importadoPor": [
+    "index.js",
+    "obra.js"
+   ],
+   "responsabilidade": "Afeto — emoção, humor e temperamento de cada personagem (Parte 23, faixa 159).",
+   "mencoesTeste": 2,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "agentes.js": {
+   "linhas": 490,
+   "kb": 41.6,
+   "exportacoes": 7,
+   "imports": [
+    "motivos.js"
+   ],
+   "importadoPor": [
+    "dialogo.js",
+    "index.js",
+    "obra.js"
+   ],
+   "responsabilidade": "Fase 4 · agentes (seções 19–26 da especificação v4).",
+   "mencoesTeste": 6,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "analiseobra.js": {
+   "linhas": 160,
+   "kb": 10,
+   "exportacoes": 4,
+   "imports": [
+    "qualidade.js"
+   ],
+   "importadoPor": [
+    "index.js",
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v1.7 · Análise da obra (forma + narratologia).",
+   "mencoesTeste": 3,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "aprendizado.js": {
+   "linhas": 136,
+   "kb": 10.7,
+   "exportacoes": 14,
+   "imports": [],
+   "importadoPor": [
+    "index.js",
+    "obra.js"
+   ],
+   "responsabilidade": "Motor narrativo — v4.0 · Aprendizado por feedback (Fase 8, seção 52).",
+   "mencoesTeste": 8,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "arcos.js": {
+   "linhas": 77,
+   "kb": 6.4,
+   "exportacoes": 7,
+   "imports": [],
+   "importadoPor": [
+    "index.js",
+    "obra.js"
+   ],
+   "responsabilidade": "Motor narrativo — v2.1 · As seis formas de arco emocional.",
+   "mencoesTeste": 3,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "biblioteca.js": {
+   "linhas": 475,
+   "kb": 32.9,
+   "exportacoes": 2,
+   "imports": [],
+   "importadoPor": [
+    "casar.js",
+    "classes.js",
+    "index.js"
+   ],
+   "responsabilidade": "L1–L9 · Biblioteca de palavras por função e subtipo.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "camadas-dados.js": {
+   "linhas": 436,
+   "kb": 38.6,
+   "exportacoes": 30,
+   "imports": [],
+   "importadoPor": [
+    "camadas.js",
+    "escritor.js",
+    "estrutura.js",
+    "sentido.js"
+   ],
+   "responsabilidade": "Norma C · tabelas das 5 camadas da narrativa.",
+   "mencoesTeste": 3,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "camadas.js": {
+   "linhas": 1519,
+   "kb": 105.4,
+   "exportacoes": 12,
+   "imports": [
+    "conjugar.js",
+    "sentido.js",
+    "preprocessar.js",
+    "re.js",
+    "lexico-grande.js",
+    "camadas-dados.js"
+   ],
+   "importadoPor": [
+    "index.js",
+    "index.js"
+   ],
+   "responsabilidade": "Norma C · reconhecimento das 5 camadas da narrativa.",
+   "mencoesTeste": 5,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "casar.js": {
+   "linhas": 158,
+   "kb": 6.2,
+   "exportacoes": 4,
+   "imports": [
+    "lexico-grande.js",
+    "biblioteca.js",
+    "conjugar.js"
+   ],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Casa uma frase com a biblioteca: palavras, formas verbais e locuções de várias palavras.",
+   "mencoesTeste": 2,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "catalogo.js": {
+   "linhas": 166,
+   "kb": 15.5,
+   "exportacoes": 4,
+   "imports": [],
+   "importadoPor": [
+    "classes.js",
+    "entidades.js",
+    "index.js",
+    "personagens.js"
+   ],
+   "responsabilidade": "Catálogo do mundo narrativo: o que existe na história, por categoria e subtipo.",
+   "mencoesTeste": 1,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "catalogos/esquema.js": {
+   "linhas": 83,
+   "kb": 5,
+   "exportacoes": 2,
+   "imports": [
+    "catalogos/vocab.js"
+   ],
+   "importadoPor": [
+    "catalogos/index.js"
+   ],
+   "responsabilidade": "Motor de catálogos por esquema (Parte 24, faixa 167).",
+   "mencoesTeste": 1,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "catalogos/index.js": {
+   "linhas": 260,
+   "kb": 33.2,
+   "exportacoes": 10,
+   "imports": [
+    "catalogos/esquema.js",
+    "catalogos/vocab.js",
+    "catalogos/motivos.js"
+   ],
+   "importadoPor": [
+    "index.js",
+    "obra.js",
+    "saga.js"
+   ],
+   "responsabilidade": "Catálogos do abstrato ao concreto (Parte 24, faixas 167–173). Todos os esquemas foram escritos para o motor.",
+   "mencoesTeste": 3,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "catalogos/vocab.js": {
+   "linhas": 97,
+   "kb": 11.7,
+   "exportacoes": 4,
+   "imports": [],
+   "importadoPor": [
+    "catalogos/esquema.js",
+    "catalogos/index.js"
+   ],
+   "responsabilidade": "Vocabulário curado dos catálogos (Parte 24, C4–C7). Escrito para o motor: palavras comuns, com gênero e número,",
+   "mencoesTeste": 1,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "causal.js": {
+   "linhas": 151,
+   "kb": 12.7,
+   "exportacoes": 2,
+   "imports": [],
+   "importadoPor": [
+    "index.js",
+    "obra.js"
+   ],
+   "responsabilidade": "Fase 5 · grafo causal e consequências em cascata (seções 30 e 31 da especificação v4).",
+   "mencoesTeste": 2,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "classes.js": {
+   "linhas": 188,
+   "kb": 13.9,
+   "exportacoes": 3,
+   "imports": [
+    "biblioteca.js",
+    "catalogo.js",
+    "conjugar.js",
+    "preprocessar.js",
+    "lexico-grande.js"
+   ],
+   "importadoPor": [
+    "entidades.js",
+    "index.js",
+    "sugestoes.js"
+   ],
+   "responsabilidade": "Classes de palavras e papel semântico de cada palavra na narração.",
+   "mencoesTeste": 1,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "combinacoes.js": {
+   "linhas": 220,
+   "kb": 19.7,
+   "exportacoes": 10,
+   "imports": [
+    "lexico-grande.js"
+   ],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Parte 29 · léxico combinatório: com quem cada palavra se combina.",
+   "mencoesTeste": 6,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "conjugar.js": {
+   "linhas": 94,
+   "kb": 6.5,
+   "exportacoes": 3,
+   "imports": [],
+   "importadoPor": [
+    "camadas.js",
+    "casar.js",
+    "classes.js",
+    "eventos.js",
+    "lexico-grande.js"
+   ],
+   "responsabilidade": "L3 · Conjugador simples do português (o suficiente para reconhecer verbos na narração).",
+   "mencoesTeste": 1,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "continuidade.js": {
+   "linhas": 281,
+   "kb": 19.3,
+   "exportacoes": 5,
+   "imports": [],
+   "importadoPor": [
+    "index.js",
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v1.5 · Continuidade: o mundo da história como entidades com componentes (modelo ECS).",
+   "mencoesTeste": 2,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "correferencia.js": {
+   "linhas": 57,
+   "kb": 3.6,
+   "exportacoes": 2,
+   "imports": [],
+   "importadoPor": [
+    "index.js",
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v1.6 · Correferência: quem é \"ele\", \"ela\", \"o albino\", \"a ladra\".",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "criatividade.js": {
+   "linhas": 129,
+   "kb": 9.8,
+   "exportacoes": 10,
+   "imports": [],
+   "importadoPor": [
+    "index.js",
+    "obra.js"
+   ],
+   "responsabilidade": "Motor narrativo — v4.0 · Criatividade combinatória e conteúdo novo (Fase 8, seções 55 e 56).",
+   "mencoesTeste": 4,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "criticas.js": {
+   "linhas": 137,
+   "kb": 21.3,
+   "exportacoes": 4,
+   "imports": [
+    "criticos.js",
+    "qualidade.js",
+    "morfologia.js",
+    "semantica.js",
+    "discurso.js",
+    "narrativa.js",
+    "semantica.js"
+   ],
+   "importadoPor": [
+    "index.js",
+    "obra.js",
+    "observabilidade.js",
+    "pontuacao.js",
+    "revisao.js"
+   ],
+   "responsabilidade": "Fase 7 · os 24 críticos especializados (seção 48) e a separação entre restrição obrigatória e preferência (seção 49).",
+   "mencoesTeste": 3,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "criticos.js": {
+   "linhas": 102,
+   "kb": 8.1,
+   "exportacoes": 5,
+   "imports": [
+    "prosa.js"
+   ],
+   "importadoPor": [
+    "criticas.js",
+    "obra.js",
+    "qualidade.js"
+   ],
+   "responsabilidade": "v2.6 · críticos especializados (seção 48 da especificação), primeira leva.",
+   "mencoesTeste": 2,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "dados/calibracao.js": {
+   "linhas": 8,
+   "kb": 2,
+   "exportacoes": 5,
+   "imports": [],
+   "importadoPor": [
+    "index.js",
+    "obra.js"
+   ],
+   "responsabilidade": "",
+   "mencoesTeste": 3,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "dados/colocacoes.js": {
+   "linhas": 6,
+   "kb": 32.2,
+   "exportacoes": 3,
+   "imports": [],
+   "importadoPor": [
+    "semantica.js"
+   ],
+   "responsabilidade": "",
+   "mencoesTeste": 0,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "dados/pacotes.js": {
+   "linhas": 3,
+   "kb": 23.5,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "index.js",
+    "universos.js"
+   ],
+   "responsabilidade": "",
+   "mencoesTeste": 1,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "detectores/index.js": {
+   "linhas": 235,
+   "kb": 11.8,
+   "exportacoes": 9,
+   "imports": [
+    "detectores/re.js",
+    "detectores/registro.js",
+    "detectores/lexico.js"
+   ],
+   "importadoPor": [
+    "index.js",
+    "index.js"
+   ],
+   "responsabilidade": "T8–T15 · Os 8 detectores, um por função do narrador.",
+   "mencoesTeste": 8,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "dialogo.js": {
+   "linhas": 200,
+   "kb": 20.4,
+   "exportacoes": 6,
+   "imports": [
+    "prosa.js",
+    "agentes.js"
+   ],
+   "importadoPor": [
+    "index.js",
+    "obra.js"
+   ],
+   "responsabilidade": "Fase 6 · diálogos com estado, voz individual e subtexto (seções 41, 42 e 43).",
+   "mencoesTeste": 3,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "discurso.js": {
+   "linhas": 144,
+   "kb": 10.9,
+   "exportacoes": 8,
+   "imports": [
+    "morfologia.js"
+   ],
+   "importadoPor": [
+    "criticas.js",
+    "index.js",
+    "obra.js"
+   ],
+   "responsabilidade": "Fase 6 · planejador de discurso e correferência (seções 37 e 40).",
+   "mencoesTeste": 3,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "emocoes.js": {
+   "linhas": 167,
+   "kb": 13.5,
+   "exportacoes": 2,
+   "imports": [],
+   "importadoPor": [
+    "index.js",
+    "index.js"
+   ],
+   "responsabilidade": "Leitor de emoções, motivos, gatilhos, oposição, obstáculos e necessidade em QUALQUER texto (Parte 23, faixa 161).",
+   "mencoesTeste": 2,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "enredo.js": {
+   "linhas": 354,
+   "kb": 36,
+   "exportacoes": 2,
+   "imports": [
+    "objetivos.js"
+   ],
+   "importadoPor": [
+    "index.js",
+    "obra.js",
+    "obra.js"
+   ],
+   "responsabilidade": "Motor narrativo — v1.8 · Enredo por objetivos (piloto Jujutsu).",
+   "mencoesTeste": 0,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "entidades.js": {
+   "linhas": 219,
+   "kb": 10.5,
+   "exportacoes": 1,
+   "imports": [
+    "lexico-grande.js",
+    "catalogo.js",
+    "lexico.js",
+    "classes.js"
+   ],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Reconhece o mundo da história: personagens (com e sem nome), criaturas, lugares, objetos,",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "escritor.js": {
+   "linhas": 815,
+   "kb": 60.7,
+   "exportacoes": 18,
+   "imports": [
+    "camadas-dados.js"
+   ],
+   "importadoPor": [
+    "index.js",
+    "obra.js",
+    "sentido.js"
+   ],
+   "responsabilidade": "Escritor determinístico: da ficha à história.",
+   "mencoesTeste": 12,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "estrutura.js": {
+   "linhas": 294,
+   "kb": 18.5,
+   "exportacoes": 2,
+   "imports": [
+    "camadas-dados.js"
+   ],
+   "importadoPor": [
+    "index.js",
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v1.4 · Estrutura em níveis: arco ⊃ ato ⊃ sequência ⊃ cena ⊃ beat.",
+   "mencoesTeste": 2,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "eventos.js": {
+   "linhas": 509,
+   "kb": 29.3,
+   "exportacoes": 3,
+   "imports": [
+    "conjugar.js",
+    "preprocessar.js",
+    "re.js",
+    "lexico-grande.js"
+   ],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "E1–E9 · Acontecimentos (eventos) da história.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "focalizacao.js": {
+   "linhas": 39,
+   "kb": 3.2,
+   "exportacoes": 1,
+   "imports": [
+    "morfologia.js"
+   ],
+   "importadoPor": [
+    "index.js",
+    "obra.js"
+   ],
+   "responsabilidade": "Fase 6 · ponto de vista de verdade (seção 45): o focalizador decide o que pode ser narrado, e o pensamento do",
+   "mencoesTeste": 1,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "index.js": {
+   "linhas": 766,
+   "kb": 40.8,
+   "exportacoes": 8,
+   "imports": [
+    "intencoes.js",
+    "emocoes.js",
+    "schema.js",
+    "segmentar.js",
+    "preprocessar.js",
+    "personagens.js",
+    "casar.js",
+    "entidades.js",
+    "classes.js",
+    "catalogo.js",
+    "biblioteca.js",
+    "re.js",
+    "sugestoes.js",
+    "taxonomia3.js",
+    "eventos.js",
+    "lexico-grande.js",
+    "registro.js",
+    "detectores/index.js",
+    "schema.js",
+    "camadas.js",
+    "sentido.js",
+    "escritor.js",
+    "estrutura.js",
+    "continuidade.js",
+    "correferencia.js",
+    "correferencia.js",
+    "obra.js",
+    "universos.js",
+    "continuidade.js",
+    "estrutura.js",
+    "camadas.js",
+    "segmentar.js",
+    "registro.js",
+    "detectores/index.js",
+    "lexico.js",
+    "preprocessar.js",
+    "qualidade.js",
+    "analiseobra.js",
+    "intencoes.js",
+    "emocoes.js",
+    "afeto.js",
+    "motivos.js",
+    "obstaculos.js",
+    "analiseobra.js",
+    "catalogos/index.js",
+    "saga.js",
+    "mundo.js",
+    "seres.js",
+    "leitorseres.js",
+    "tempo.js",
+    "seres.js",
+    "mundo.js",
+    "arcos.js",
+    "objetivos.js",
+    "enredo.js",
+    "obra.js",
+    "rede.js",
+    "combinacoes.js",
+    "metas.js",
+    "nucleo.js",
+    "memoria.js",
+    "memoria.js",
+    "agentes.js",
+    "narrativa.js",
+    "causal.js",
+    "morfologia.js",
+    "sintaxe.js",
+    "discurso.js",
+    "dialogo.js",
+    "semantica.js",
+    "focalizacao.js",
+    "criticas.js",
+    "pontuacao.js",
+    "revisao.js",
+    "dados/calibracao.js",
+    "pacotes.js",
+    "dados/pacotes.js",
+    "multiverso.js",
+    "aprendizado.js",
+    "criatividade.js",
+    "limites.js",
+    "observabilidade.js"
+   ],
+   "importadoPor": [],
+   "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
+   "mencoesTeste": 5,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "intencoes.js": {
+   "linhas": 67,
+   "kb": 4.5,
+   "exportacoes": 1,
+   "imports": [
+    "qualidade.js"
+   ],
+   "importadoPor": [
+    "index.js",
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v1.8 · Leitor de intenções (objetivos em qualquer texto).",
+   "mencoesTeste": 1,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "leitorseres.js": {
+   "linhas": 57,
+   "kb": 4.9,
+   "exportacoes": 1,
+   "imports": [
+    "prosa.js",
+    "seres.js"
+   ],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v2.2 · Leitor de comportamentos (Parte 26): confere num texto qualquer se cada coisa faz o que a",
+   "mencoesTeste": 1,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "lexico-grande.js": {
+   "linhas": 675,
+   "kb": 35.5,
+   "exportacoes": 27,
+   "imports": [
+    "conjugar.js"
+   ],
+   "importadoPor": [
+    "camadas.js",
+    "casar.js",
+    "classes.js",
+    "combinacoes.js",
+    "entidades.js",
+    "eventos.js",
+    "index.js",
+    "sentido.js",
+    "sentido.js",
+    "sugestoes.js"
+   ],
+   "responsabilidade": "Léxico grande: mais de 300 mil verbetes do português com classe gramatical e categoria de sentido.",
+   "mencoesTeste": 12,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "lexico.js": {
+   "linhas": 159,
+   "kb": 9.6,
+   "exportacoes": 24,
+   "imports": [
+    "re.js"
+   ],
+   "importadoPor": [
+    "entidades.js",
+    "index.js",
+    "personagens.js",
+    "preprocessar.js",
+    "segmentar.js",
+    "sugestoes.js"
+   ],
+   "responsabilidade": "Listas de palavras usadas pelas heurísticas (português do Brasil).",
+   "mencoesTeste": 1,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "limites.js": {
+   "linhas": 42,
+   "kb": 2.9,
+   "exportacoes": 3,
+   "imports": [],
+   "importadoPor": [
+    "index.js",
+    "obra.js"
+   ],
+   "responsabilidade": "Motor narrativo — v4.0 · Controle de explosão combinatória e de orçamento (Fase 8, seções 67 e 68).",
+   "mencoesTeste": 1,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "memoria.js": {
+   "linhas": 211,
+   "kb": 16,
+   "exportacoes": 9,
+   "imports": [],
+   "importadoPor": [
+    "index.js",
+    "index.js",
+    "obra.js",
+    "obra.js"
+   ],
+   "responsabilidade": "Fase 3 da especificação v4 · memória hierárquica, recuperação por relevância, consolidação, epistemologia e",
+   "mencoesTeste": 5,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "metas.js": {
+   "linhas": 90,
+   "kb": 7,
+   "exportacoes": 5,
+   "imports": [],
+   "importadoPor": [
+    "index.js",
+    "obra.js"
+   ],
+   "responsabilidade": "Parte 29 · objetivos com peso, aposta e urgência; oposição com papéis e objetivos próprios; ponto de vista.",
+   "mencoesTeste": 3,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "morfologia.js": {
+   "linhas": 231,
+   "kb": 18.8,
+   "exportacoes": 13,
+   "imports": [],
+   "importadoPor": [
+    "criticas.js",
+    "discurso.js",
+    "focalizacao.js",
+    "index.js",
+    "obra.js",
+    "pacotes.js",
+    "semantica.js",
+    "sintaxe.js"
+   ],
+   "responsabilidade": "Fase 6 · morfologia do português do Brasil (seção 36: verbos irregulares e particularidades do PB).",
+   "mencoesTeste": 8,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "motivos.js": {
+   "linhas": 138,
+   "kb": 12.3,
+   "exportacoes": 4,
+   "imports": [],
+   "importadoPor": [
+    "agentes.js",
+    "index.js",
+    "obra.js",
+    "saga.js"
+   ],
+   "responsabilidade": "Motivos — do abstrato ao concreto (Parte 23, faixas 153–155).",
+   "mencoesTeste": 1,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "multiverso.js": {
+   "linhas": 130,
+   "kb": 10.5,
+   "exportacoes": 7,
+   "imports": [
+    "pacotes.js"
+   ],
+   "importadoPor": [
+    "index.js",
+    "obra.js"
+   ],
+   "responsabilidade": "Motor narrativo — v4.0 · Multiverso e fidelidade canônica (Fase 8, seções 62 e 63).",
+   "mencoesTeste": 5,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "mundo.js": {
+   "linhas": 469,
+   "kb": 40.5,
+   "exportacoes": 14,
+   "imports": [
+    "seres.js"
+   ],
+   "importadoPor": [
+    "index.js",
+    "index.js",
+    "obra.js"
+   ],
+   "responsabilidade": "Motor narrativo — v2.1 · O mundo como banco de dados (Parte 25).",
+   "mencoesTeste": 3,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "narrativa.js": {
+   "linhas": 274,
+   "kb": 23.1,
+   "exportacoes": 9,
+   "imports": [],
+   "importadoPor": [
+    "criticas.js",
+    "index.js",
+    "obra.js"
+   ],
+   "responsabilidade": "Fase 5 · inteligência narrativa (seções 27, 29, 32–35 e 57 da especificação v4).",
+   "mencoesTeste": 5,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "nucleo.js": {
+   "linhas": 252,
+   "kb": 25.6,
+   "exportacoes": 7,
+   "imports": [],
+   "importadoPor": [
+    "index.js",
+    "obra.js"
+   ],
+   "responsabilidade": "Fase 2 da especificação v4 · núcleo semântico.",
+   "mencoesTeste": 3,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "objetivos.js": {
+   "linhas": 118,
+   "kb": 7.1,
+   "exportacoes": 5,
+   "imports": [],
+   "importadoPor": [
+    "enredo.js",
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v1.8 · Objetivos (o que cada um quer, precisa, prometeu) e o ciclo de vida deles.",
+   "mencoesTeste": 1,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "obra.js": {
+   "linhas": 1363,
+   "kb": 173.7,
+   "exportacoes": 5,
+   "imports": [
+    "escritor.js",
+    "universos.js",
+    "pacotes.js",
+    "aprendizado.js",
+    "limites.js",
+    "memoria.js",
+    "criatividade.js",
+    "multiverso.js",
+    "enredo.js",
+    "mundo.js",
+    "rede.js",
+    "metas.js",
+    "criticos.js",
+    "nucleo.js",
+    "memoria.js",
+    "agentes.js",
+    "narrativa.js",
+    "causal.js",
+    "enredo.js",
+    "discurso.js",
+    "dialogo.js",
+    "semantica.js",
+    "focalizacao.js",
+    "morfologia.js",
+    "sintaxe.js",
+    "revisao.js",
+    "pontuacao.js",
+    "criticas.js",
+    "dados/calibracao.js",
+    "semantica.js",
+    "prosa.js",
+    "seres.js",
+    "tempo.js",
+    "arcos.js",
+    "prosa.js",
+    "afeto.js",
+    "motivos.js",
+    "obstaculos.js",
+    "saga.js",
+    "catalogos/index.js"
+   ],
+   "importadoPor": [
+    "index.js",
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v1.6 · A obra: capítulos longos escritos pelo próprio algoritmo (sem IA na prosa).",
+   "mencoesTeste": 4,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "observabilidade.js": {
+   "linhas": 26,
+   "kb": 2.7,
+   "exportacoes": 1,
+   "imports": [
+    "criticas.js"
+   ],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v4.0 · Rastreio de uma frase (Fase 8, seção 70).",
+   "mencoesTeste": 1,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "obstaculos.js": {
+   "linhas": 118,
+   "kb": 12,
+   "exportacoes": 5,
+   "imports": [],
+   "importadoPor": [
+    "index.js",
+    "obra.js"
+   ],
+   "responsabilidade": "Obstáculos passivos, oposição ativa e gatilhos (Parte 23, faixas 156–158).",
+   "mencoesTeste": 2,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "pacotes.js": {
+   "linhas": 161,
+   "kb": 14.7,
+   "exportacoes": 11,
+   "imports": [
+    "morfologia.js"
+   ],
+   "importadoPor": [
+    "index.js",
+    "multiverso.js",
+    "obra.js",
+    "universos.js"
+   ],
+   "responsabilidade": "Motor narrativo — v4.0 · Pacotes de universo (Fase 8, seção 61).",
+   "mencoesTeste": 3,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "personagens.js": {
+   "linhas": 185,
+   "kb": 11.8,
+   "exportacoes": 1,
+   "imports": [
+    "lexico.js",
+    "preprocessar.js",
+    "catalogo.js"
+   ],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Identificação de personagens.",
+   "mencoesTeste": 1,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "pontuacao.js": {
+   "linhas": 111,
+   "kb": 12.7,
+   "exportacoes": 5,
+   "imports": [
+    "qualidade.js",
+    "criticas.js",
+    "semantica.js"
+   ],
+   "importadoPor": [
+    "index.js",
+    "obra.js",
+    "revisao.js"
+   ],
+   "responsabilidade": "Fase 7 · pontuação multidimensional (seção 50), restrições obrigatórias (49) e calibração das métricas.",
+   "mencoesTeste": 3,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "preprocessar.js": {
+   "linhas": 112,
+   "kb": 4.3,
+   "exportacoes": 6,
+   "imports": [
+    "lexico.js"
+   ],
+   "importadoPor": [
+    "camadas.js",
+    "classes.js",
+    "eventos.js",
+    "index.js",
+    "index.js",
+    "personagens.js"
+   ],
+   "responsabilidade": "T6 · Pré-processamento: palavras, tempos verbais e personagens.",
+   "mencoesTeste": 4,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "prosa.js": {
+   "linhas": 900,
+   "kb": 60.9,
+   "exportacoes": 27,
+   "imports": [
+    "seres.js"
+   ],
+   "importadoPor": [
+    "criticos.js",
+    "dialogo.js",
+    "leitorseres.js",
+    "obra.js",
+    "obra.js"
+   ],
+   "responsabilidade": "Motor narrativo — v1.7 · Gramática de frase (prosa composicional).",
+   "mencoesTeste": 5,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "qualidade.js": {
+   "linhas": 179,
+   "kb": 9.2,
+   "exportacoes": 8,
+   "imports": [
+    "criticos.js"
+   ],
+   "importadoPor": [
+    "analiseobra.js",
+    "criticas.js",
+    "index.js",
+    "intencoes.js",
+    "pontuacao.js"
+   ],
+   "responsabilidade": "Qualidade do texto (v1.7): medidas objetivas comparadas a uma faixa de prosa humana.",
+   "mencoesTeste": 4,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "re.js": {
+   "linhas": 12,
+   "kb": 0.4,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "camadas.js",
+    "eventos.js",
+    "index.js",
+    "lexico.js",
+    "segmentar.js"
+   ],
+   "responsabilidade": "\\b do JavaScript só reconhece letras ASCII: \"atrás\\b\" ou \"\\bé\" falham.",
+   "mencoesTeste": 1,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "rede.js": {
+   "linhas": 178,
+   "kb": 12.5,
+   "exportacoes": 2,
+   "imports": [],
+   "importadoPor": [
+    "index.js",
+    "obra.js"
+   ],
+   "responsabilidade": "Parte 28 · a rede: a camada 1 (operações narrativas) dentro do gerador.",
+   "mencoesTeste": 2,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "registro.js": {
+   "linhas": 62,
+   "kb": 1.7,
+   "exportacoes": 3,
+   "imports": [],
+   "importadoPor": [
+    "index.js",
+    "index.js"
+   ],
+   "responsabilidade": "T7 · Registro de detectores.",
+   "mencoesTeste": 1,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "revisao.js": {
+   "linhas": 84,
+   "kb": 8.1,
+   "exportacoes": 3,
+   "imports": [
+    "criticas.js",
+    "pontuacao.js"
+   ],
+   "importadoPor": [
+    "index.js",
+    "obra.js"
+   ],
+   "responsabilidade": "Fase 7 · autorrevisão em várias passagens (seção 51), reescrita controlada e seleção de candidatos (seção 47).",
+   "mencoesTeste": 3,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "saga.js": {
+   "linhas": 233,
+   "kb": 20.3,
+   "exportacoes": 1,
+   "imports": [
+    "catalogos/index.js",
+    "motivos.js"
+   ],
+   "importadoPor": [
+    "index.js",
+    "obra.js"
+   ],
+   "responsabilidade": "Saga — motivos decidem o enredo em obras longas (Parte 24, faixas 174–176).",
+   "mencoesTeste": 0,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "schema.js": {
+   "linhas": 82,
+   "kb": 2.5,
+   "exportacoes": 4,
+   "imports": [],
+   "importadoPor": [
+    "index.js",
+    "index.js"
+   ],
+   "responsabilidade": "T1 · Esquema de saída do motor.",
+   "mencoesTeste": 2,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "segmentar.js": {
+   "linhas": 187,
+   "kb": 6.3,
+   "exportacoes": 3,
+   "imports": [
+    "re.js",
+    "lexico.js"
+   ],
+   "importadoPor": [
+    "index.js",
+    "index.js"
+   ],
+   "responsabilidade": "T5 · Divide o texto em parágrafos e frases, guardando as posições no texto original.",
+   "mencoesTeste": 2,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "semantica.js": {
+   "linhas": 113,
+   "kb": 8.9,
+   "exportacoes": 6,
+   "imports": [
+    "morfologia.js",
+    "dados/colocacoes.js"
+   ],
+   "importadoPor": [
+    "criticas.js",
+    "criticas.js",
+    "index.js",
+    "obra.js",
+    "obra.js",
+    "pontuacao.js"
+   ],
+   "responsabilidade": "Fase 6 · diversidade semântica, léxico combinatório na seleção e modelo de linguagem não neural (seções 38, 39, 46).",
+   "mencoesTeste": 5,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "sentido.js": {
+   "linhas": 126,
+   "kb": 6.5,
+   "exportacoes": 3,
+   "imports": [
+    "escritor.js",
+    "camadas-dados.js",
+    "lexico-grande.js",
+    "lexico-grande.js"
+   ],
+   "importadoPor": [
+    "camadas.js",
+    "index.js"
+   ],
+   "responsabilidade": "Leitor por protótipos: entende o sentido de uma frase comparando-a com frases-exemplo rotuladas.",
+   "mencoesTeste": 1,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "seres.js": {
+   "linhas": 250,
+   "kb": 22.8,
+   "exportacoes": 23,
+   "imports": [],
+   "importadoPor": [
+    "index.js",
+    "index.js",
+    "leitorseres.js",
+    "mundo.js",
+    "obra.js",
+    "prosa.js"
+   ],
+   "responsabilidade": "Motor narrativo — v2.2 · Seres e coisas: atributos, comportamentos, herança e polimorfismo (Parte 26).",
+   "mencoesTeste": 13,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "sintaxe.js": {
+   "linhas": 112,
+   "kb": 8.7,
+   "exportacoes": 11,
+   "imports": [
+    "morfologia.js"
+   ],
+   "importadoPor": [
+    "index.js",
+    "obra.js"
+   ],
+   "responsabilidade": "Fase 6 · gramática composicional (seção 36): a frase sai de estruturas com traços, não de um molde fechado.",
+   "mencoesTeste": 6,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "sugestoes.js": {
+   "linhas": 321,
+   "kb": 19,
+   "exportacoes": 3,
+   "imports": [
+    "lexico.js",
+    "classes.js",
+    "lexico-grande.js",
+    "taxonomia3.js"
+   ],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Sugestões durante a escrita, por regra (sem IA, instantâneas).",
+   "mencoesTeste": 1,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "taxonomia3.js": {
+   "linhas": 90,
+   "kb": 5.7,
+   "exportacoes": 5,
+   "imports": [],
+   "importadoPor": [
+    "index.js",
+    "sugestoes.js"
+   ],
+   "responsabilidade": "Terceiro nível da taxonomia: subtipos dos subtipos.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "tempo.js": {
+   "linhas": 58,
+   "kb": 4.4,
+   "exportacoes": 5,
+   "imports": [],
+   "importadoPor": [
+    "index.js",
+    "obra.js"
+   ],
+   "responsabilidade": "Motor narrativo — v2.3 · Relógio da história e distâncias (Parte 27, T1–T6, P1).",
+   "mencoesTeste": 1,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "universos.js": {
+   "linhas": 29,
+   "kb": 1.8,
+   "exportacoes": 2,
+   "imports": [
+    "dados/pacotes.js",
+    "pacotes.js"
+   ],
+   "importadoPor": [
+    "index.js",
+    "obra.js"
+   ],
+   "responsabilidade": "Motor narrativo — v1.6 · Bancos por universo (dados).",
+   "mencoesTeste": 2,
+   "naGeracao": true,
+   "exposto": true
+  }
+ }
+}

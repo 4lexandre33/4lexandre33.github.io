@@ -1,0 +1,2196 @@
+[
+ {
+  "requisito": "REQ-SEC-004",
+  "titulo": "CRIAÇÃO OBRIGATÓRIA DE UM GRAFO COMPLETO DE TAREFAS",
+  "tarefas": [
+   "P00-B"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-005",
+  "titulo": "ESTRUTURA DE ARQUIVOS DO GRAFO",
+  "tarefas": [
+   "P00-B"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-006",
+  "titulo": "ESTRUTURA OBRIGATÓRIA DE CADA TAREFA",
+  "tarefas": [
+   "P00-B"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-007",
+  "titulo": "ESTADOS DAS TAREFAS",
+  "tarefas": [
+   "P00-B"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-008",
+  "titulo": "MATRIZ DE RASTREABILIDADE",
+  "tarefas": [
+   "P00-B"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-009",
+  "titulo": "VISUALIZAÇÃO DO GRAFO",
+  "tarefas": [
+   "P00-B"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-010",
+  "titulo": "PROCESSO DE EXECUÇÃO AUTÔNOMA",
+  "tarefas": [
+   "P00-B"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-011",
+  "titulo": "INVENTÁRIO DO PROJETO",
+  "tarefas": [
+   "P00-A"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-012",
+  "titulo": "MÓDULOS QUE DEVEM SER AUDITADOS",
+  "tarefas": [
+   "P00-A"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-013",
+  "titulo": "REPRODUÇÃO DOS RESULTADOS DA AUDITORIA ANTERIOR",
+  "tarefas": [
+   "P00-C"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-014",
+  "titulo": "INVENTÁRIO OBRIGATÓRIO DOS DEFEITOS REPRODUZIDOS",
+  "tarefas": [
+   "P01-G",
+   "P00-D"
+  ],
+  "estados": [
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-015",
+  "titulo": "NÚCLEO SEMÂNTICO AUTORITATIVO",
+  "tarefas": [
+   "P01-A"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-016",
+  "titulo": "TRANSAÇÕES REALMENTE ATÔMICAS",
+  "tarefas": [
+   "P01-B"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-017",
+  "titulo": "HISTÓRICO IMUTÁVEL",
+  "tarefas": [
+   "P01-E"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-018",
+  "titulo": "IDENTIDADE ÚNICA DE ENTIDADES",
+  "tarefas": [
+   "P01-C"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-019",
+  "titulo": "INVENTÁRIO E PROPRIEDADE",
+  "tarefas": [
+   "P01-D"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-020",
+  "titulo": "EPISTEMOLOGIA CONSISTENTE",
+  "tarefas": [
+   "P01-F"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-021",
+  "titulo": "META DE ESCALA EXTREMA",
+  "tarefas": [
+   "P02-A",
+   "P16-E"
+  ],
+  "estados": [
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-022",
+  "titulo": "RESULTADOS DO TESTE DE ESCALA ANTERIOR",
+  "tarefas": [
+   "P16-E"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-023",
+  "titulo": "REMOÇÃO DO LIMITE DE 1.000 CAPÍTULOS",
+  "tarefas": [
+   "P02-G"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-024",
+  "titulo": "ARQUITETURA DE ARMAZENAMENTO HIERÁRQUICO",
+  "tarefas": [
+   "P02-A",
+   "P02-B"
+  ],
+  "estados": [
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-025",
+  "titulo": "COMPLEXIDADE ALGORÍTMICA",
+  "tarefas": [
+   "P02-C"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-026",
+  "titulo": "CORREÇÃO DA FALHA DE 150 MIL EPISÓDIOS",
+  "tarefas": [
+   "P02-F"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-027",
+  "titulo": "CHECKPOINTS REAIS",
+  "tarefas": [
+   "P02-D",
+   "P16-D"
+  ],
+  "estados": [
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-028",
+  "titulo": "CORREÇÃO DO SALVAMENTO DE OBRAS PAGINADAS",
+  "tarefas": [
+   "P02-E"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-029",
+  "titulo": "TRANSFORMAÇÃO ARQUITETURAL CENTRAL",
+  "tarefas": [
+   "P03-G"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-030",
+  "titulo": "CINCO SISTEMAS COOPERATIVOS",
+  "tarefas": [
+   "P03-C"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-031",
+  "titulo": "REPRESENTAÇÃO SEMÂNTICA UNIVERSAL",
+  "tarefas": [
+   "P03-A"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-032",
+  "titulo": "UNIFICAÇÃO DAS FONTES DE VERDADE",
+  "tarefas": [
+   "P03-C"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-033",
+  "titulo": "LINGUAGEM UNIVERSAL DE AÇÕES",
+  "tarefas": [
+   "P03-B"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-034",
+  "titulo": "SIMULAÇÃO UNIVERSAL DO MUNDO",
+  "tarefas": [
+   "P03-D"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-035",
+  "titulo": "SISTEMA ESPACIAL E TEMPORAL",
+  "tarefas": [
+   "P03-E"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-036",
+  "titulo": "MOTOR DE INFERÊNCIA",
+  "tarefas": [
+   "P03-F"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-037",
+  "titulo": "MEMÓRIA HIERÁRQUICA INTEGRAL",
+  "tarefas": [
+   "P04-A"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-038",
+  "titulo": "SEPARAÇÃO MATEMÁTICA DAS PROPRIEDADES DA MEMÓRIA",
+  "tarefas": [
+   "P04-A"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-039",
+  "titulo": "RECUPERAÇÃO SEMÂNTICA E ASSOCIATIVA",
+  "tarefas": [
+   "P04-B"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-040",
+  "titulo": "RECUPERAÇÃO POR RELEVÂNCIA",
+  "tarefas": [
+   "P04-B"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-041",
+  "titulo": "CONSOLIDAÇÃO AUTOMÁTICA",
+  "tarefas": [
+   "P04-C"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-042",
+  "titulo": "REGISTROS DE CONTINUIDADE ABSOLUTA",
+  "tarefas": [
+   "P04-A"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-043",
+  "titulo": "SISTEMA EPISTEMOLÓGICO COMPLETO",
+  "tarefas": [
+   "P04-D"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-044",
+  "titulo": "AUTORIDADE REAL DOS AGENTES BDI",
+  "tarefas": [
+   "P05-A"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-045",
+  "titulo": "GOAP UNIVERSAL",
+  "tarefas": [
+   "P05-B"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-046",
+  "titulo": "SEPARAÇÃO ENTRE INTENÇÃO AUTORAL E INTENÇÃO DO PERSONAGEM",
+  "tarefas": [
+   "P06-B"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-047",
+  "titulo": "PSICOLOGIA COMPUTACIONAL MULTICAMADAS",
+  "tarefas": [
+   "P05-C"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-048",
+  "titulo": "CONFLITOS INTERNOS",
+  "tarefas": [
+   "P05-C"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-049",
+  "titulo": "SISTEMA EMOCIONAL MULTITEMPORAL",
+  "tarefas": [
+   "P05-D"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-050",
+  "titulo": "TEORIA DA MENTE",
+  "tarefas": [
+   "P05-E"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-051",
+  "titulo": "RELACIONAMENTOS PROFUNDOS",
+  "tarefas": [
+   "P05-F"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-052",
+  "titulo": "AGENTES COLETIVOS",
+  "tarefas": [
+   "P05-G"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-053",
+  "titulo": "SIMULAÇÃO FORA DE CENA",
+  "tarefas": [
+   "P05-H"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-054",
+  "titulo": "SISTEMA UNIVERSAL DE PROGRESSÃO",
+  "tarefas": [
+   "P05-I"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-055",
+  "titulo": "PLANEJAMENTO HIERÁRQUICO",
+  "tarefas": [
+   "P06-A"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-056",
+  "titulo": "ALGORITMOS DE BUSCA E PLANEJAMENTO",
+  "tarefas": [
+   "P06-A"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-057",
+  "titulo": "GRAFO CAUSAL COMPLETO",
+  "tarefas": [
+   "P06-C"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-058",
+  "titulo": "CONSEQUÊNCIAS EM CASCATA",
+  "tarefas": [
+   "P06-D"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-059",
+  "titulo": "REPLANEJAMENTO AUTÔNOMO",
+  "tarefas": [
+   "P06-E"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-060",
+  "titulo": "CENAS FUNCIONAIS",
+  "tarefas": [
+   "P06-F"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-061",
+  "titulo": "REMOÇÃO DA CURVA GLOBAL SIMPLISTA DE RITMO",
+  "tarefas": [
+   "P07-C"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-062",
+  "titulo": "ARCOS NARRATIVOS HIERÁRQUICOS E FRACTAIS",
+  "tarefas": [
+   "P07-A"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-063",
+  "titulo": "CICLO DE VIDA DOS ARCOS",
+  "tarefas": [
+   "P07-A"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-064",
+  "titulo": "DIRETOR NARRATIVO MULTIDIMENSIONAL",
+  "tarefas": [
+   "P07-B"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-065",
+  "titulo": "CONTROLADOR ADAPTATIVO DE RITMO",
+  "tarefas": [
+   "P07-C"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-066",
+  "titulo": "SUSPENSE, CURIOSIDADE E SURPRESA",
+  "tarefas": [
+   "P07-D"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-067",
+  "titulo": "PERGUNTAS NARRATIVAS PERSISTENTES",
+  "tarefas": [
+   "P07-E"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-068",
+  "titulo": "OPERADORES NARRATOLÓGICOS ESPECIALIZADOS",
+  "tarefas": [
+   "P07-B"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-069",
+  "titulo": "MISTÉRIOS, SEGREDOS E REVELAÇÕES",
+  "tarefas": [
+   "P07-E"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-070",
+  "titulo": "PREPARAÇÃO E PAGAMENTO",
+  "tarefas": [
+   "P07-F"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-071",
+  "titulo": "TEMAS, MOTIVOS E SIMBOLISMOS",
+  "tarefas": [
+   "P07-G"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-072",
+  "titulo": "FUNDAMENTAÇÃO NARRATOLÓGICA OBRIGATÓRIA",
+  "tarefas": [
+   "P16-C"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-073",
+  "titulo": "SEPARAÇÃO ENTRE FÁBULA E DISCURSO",
+  "tarefas": [
+   "P08-A"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-074",
+  "titulo": "PLANEJAMENTO DISCURSIVO",
+  "tarefas": [
+   "P08-B"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-075",
+  "titulo": "DRAMATIZAÇÃO",
+  "tarefas": [
+   "P08-C"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-076",
+  "titulo": "PLAUSIBILIDADE PRAGMÁTICA",
+  "tarefas": [
+   "P08-C"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-077",
+  "titulo": "INTENSIDADE RETÓRICA FUNDAMENTADA",
+  "tarefas": [
+   "P08-C"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-078",
+  "titulo": "DESCRIÇÃO CONTEXTUAL",
+  "tarefas": [
+   "P08-C"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-079",
+  "titulo": "CONTROLE DE INFORMAÇÃO DO LEITOR",
+  "tarefas": [
+   "P08-E",
+   "P04-E"
+  ],
+  "estados": [
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-080",
+  "titulo": "FOCALIZAÇÃO REAL",
+  "tarefas": [
+   "P08-D"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-081",
+  "titulo": "GRAMÁTICA COMPOSICIONAL COMO CAMINHO PRINCIPAL",
+  "tarefas": [
+   "P09-B"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-082",
+  "titulo": "MORFOLOGIA E SINTAXE DO PORTUGUÊS",
+  "tarefas": [
+   "P09-C"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-083",
+  "titulo": "FRAMES SEMÂNTICOS",
+  "tarefas": [
+   "P09-A"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-084",
+  "titulo": "DESAMBIGUAÇÃO DE SENTIDOS",
+  "tarefas": [
+   "P09-C"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-085",
+  "titulo": "LÉXICO COMBINATÓRIO",
+  "tarefas": [
+   "P09-C"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-086",
+  "titulo": "MODELOS ESTATÍSTICOS NÃO NEURAIS",
+  "tarefas": [
+   "P09-D"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-087",
+  "titulo": "CORREFERÊNCIA",
+  "tarefas": [
+   "P09-E"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-088",
+  "titulo": "ESTILO LITERÁRIO",
+  "tarefas": [
+   "P09-F"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-089",
+  "titulo": "DIVERSIDADE SEMÂNTICA",
+  "tarefas": [
+   "P09-G"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-090",
+  "titulo": "CORREÇÃO DO PROBLEMA CONVERSACIONAL",
+  "tarefas": [
+   "P10-A"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-091",
+  "titulo": "GERENCIADOR PROPOSICIONAL DE CONVERSAS",
+  "tarefas": [
+   "P10-A"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-092",
+  "titulo": "ATOS DE FALA",
+  "tarefas": [
+   "P10-B"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-093",
+  "titulo": "SUBTEXTO E PRAGMÁTICA",
+  "tarefas": [
+   "P10-C"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-094",
+  "titulo": "VOZ INDIVIDUAL",
+  "tarefas": [
+   "P10-D"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-095",
+  "titulo": "REFORMULAÇÃO DOS CRÍTICOS",
+  "tarefas": [
+   "P11-A"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-096",
+  "titulo": "AUSÊNCIA DE EVIDÊNCIA NÃO É VALIDAÇÃO",
+  "tarefas": [
+   "P11-B"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-097",
+  "titulo": "CRÍTICOS ESPECIALIZADOS COMPLETOS",
+  "tarefas": [
+   "P11-A"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-098",
+  "titulo": "RESTRIÇÕES OBRIGATÓRIAS E PREFERÊNCIAS",
+  "tarefas": [
+   "P11-C"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-099",
+  "titulo": "REVISÃO DA CALIBRAÇÃO MATEMÁTICA",
+  "tarefas": [
+   "P11-F"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-100",
+  "titulo": "AVALIAÇÃO MULTIOBJETIVO",
+  "tarefas": [
+   "P11-C"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-101",
+  "titulo": "REESCRITA REAL EM MÚLTIPLOS NÍVEIS",
+  "tarefas": [
+   "P11-D"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-102",
+  "titulo": "CONFIRMAÇÃO APÓS VALIDAÇÃO",
+  "tarefas": [
+   "P11-E"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-103",
+  "titulo": "SATURAÇÃO NARRATIVA IDENTIFICADA",
+  "tarefas": [
+   "P12-A",
+   "P09-G"
+  ],
+  "estados": [
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-104",
+  "titulo": "COMPOSIÇÃO DE SITUAÇÕES",
+  "tarefas": [
+   "P12-A"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-105",
+  "titulo": "OPERADORES DE CRIATIVIDADE",
+  "tarefas": [
+   "P12-B"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-106",
+  "titulo": "GERAÇÃO DE CONCEITOS NOVOS",
+  "tarefas": [
+   "P12-C"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-107",
+  "titulo": "EXPLORAÇÃO PROBABILÍSTICA CONTROLADA",
+  "tarefas": [
+   "P12-D"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-108",
+  "titulo": "ELIMINAÇÃO DA DEPENDÊNCIA DO PILOTO",
+  "tarefas": [
+   "P13-A"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-109",
+  "titulo": "PACOTES INDEPENDENTES",
+  "tarefas": [
+   "P13-B"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-110",
+  "titulo": "GERAÇÃO A PARTIR DE INFORMAÇÕES PRÉ-ESTABELECIDAS",
+  "tarefas": [
+   "P13-C"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-111",
+  "titulo": "MULTIVERSO COMPLETO",
+  "tarefas": [
+   "P13-D",
+   "P16-G"
+  ],
+  "estados": [
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-112",
+  "titulo": "CÂNONE E DIVERGÊNCIAS",
+  "tarefas": [
+   "P13-E"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-113",
+  "titulo": "EXPANSÃO LINGUÍSTICA",
+  "tarefas": [
+   "KB-B",
+   "KB-A"
+  ],
+  "estados": [
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-114",
+  "titulo": "RECURSOS EXTERNOS CANDIDATOS",
+  "tarefas": [
+   "KB-B",
+   "KB-C"
+  ],
+  "estados": [
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-115",
+  "titulo": "BIBLIOTECAS NARRATOLÓGICAS PRÓPRIAS",
+  "tarefas": [
+   "KB-D"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-116",
+  "titulo": "PIPELINE DE CONSTRUÇÃO DE CONHECIMENTO",
+  "tarefas": [
+   "KB-E"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-117",
+  "titulo": "APRENDIZADO ESTATÍSTICO",
+  "tarefas": [
+   "P14-A",
+   "P14-B"
+  ],
+  "estados": [
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-118",
+  "titulo": "SEPARAÇÃO DO APRENDIZADO",
+  "tarefas": [
+   "P14-C"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-119",
+  "titulo": "REFATORAÇÃO DE OBRA.JS",
+  "tarefas": [
+   "P15-A"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-120",
+  "titulo": "CONTRATOS E TIPAGEM",
+  "tarefas": [
+   "P15-A"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-121",
+  "titulo": "AUDITORIA MATEMÁTICA COMPLETA",
+  "tarefas": [
+   "P15-B"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-122",
+  "titulo": "DETERMINISMO E RNG",
+  "tarefas": [
+   "P15-C"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-123",
+  "titulo": "CONTROLE DE EXPLOSÃO COMBINATÓRIA",
+  "tarefas": [
+   "P15-D"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-124",
+  "titulo": "PARALELISMO",
+  "tarefas": [
+   "P15-E"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-125",
+  "titulo": "OBSERVABILIDADE COMPLETA",
+  "tarefas": [
+   "P15-F"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-126",
+  "titulo": "ESTRATÉGIA COMPLETA DE TESTES",
+  "tarefas": [
+   "P16-A"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-127",
+  "titulo": "INVARIANTES OBRIGATÓRIAS",
+  "tarefas": [
+   "P16-A"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-128",
+  "titulo": "TESTES DE ESCALA",
+  "tarefas": [
+   "P16-E",
+   "P16-I"
+  ],
+  "estados": [
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-129",
+  "titulo": "TESTE DE MEMÓRIA LONGÍNQUA",
+  "tarefas": [
+   "P16-F"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-130",
+  "titulo": "TESTES DE ARCOS E DRAMATURGIA",
+  "tarefas": [
+   "P16-C"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-131",
+  "titulo": "TESTES LINGUÍSTICOS",
+  "tarefas": [
+   "P16-B"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-132",
+  "titulo": "BENCHMARK DE QUALIDADE LITERÁRIA",
+  "tarefas": [
+   "P16-H"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-133",
+  "titulo": "BENCHMARKS HISTÓRICOS",
+  "tarefas": [
+   "P16-H"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-134",
+  "titulo": "AUDITORIA DE INTEGRAÇÃO",
+  "tarefas": [
+   "P17-A"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-135",
+  "titulo": "REMOÇÃO DE IMPLEMENTAÇÕES SUPERFICIAIS",
+  "tarefas": [
+   "P17-A"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-136",
+  "titulo": "CRITÉRIOS FINAIS DE ACEITAÇÃO",
+  "tarefas": [
+   "P17-B",
+   "P17-C"
+  ],
+  "estados": [
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-137",
+  "titulo": "IDENTIFICADORES E DEPENDÊNCIAS INICIAIS",
+  "tarefas": [
+   "P00-B"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-138",
+  "titulo": "MODELO FUNCIONAL DE UM ESCRITOR ARTIFICIAL",
+  "tarefas": [
+   "P17-D"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-139",
+  "titulo": "ARQUITETURA FINAL",
+  "tarefas": [
+   "P15-A"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-140",
+  "titulo": "EXEMPLO DE COMPORTAMENTO ESPERADO",
+  "tarefas": [
+   "P16-C"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-141",
+  "titulo": "seção 141",
+  "tarefas": [
+   "P00-B"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-142",
+  "titulo": "RELATÓRIO DE CADA INCREMENTO",
+  "tarefas": [
+   "P00-B"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-143",
+  "titulo": "OBJETIVO DEFINITIVO",
+  "tarefas": [
+   "P17-D"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BUG-001",
+  "titulo": "Personagem morto tenta se mover",
+  "tarefas": [
+   "P01-BUG-001"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BUG-002",
+  "titulo": "Personagem morto tenta abrir porta",
+  "tarefas": [
+   "P01-BUG-002"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BUG-003",
+  "titulo": "Morrer e mover na mesma transação",
+  "tarefas": [
+   "P01-BUG-003"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BUG-004",
+  "titulo": "Ferir e curar na mesma transação",
+  "tarefas": [
+   "P01-BUG-004"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BUG-005",
+  "titulo": "Criar entidade e descartar candidato",
+  "tarefas": [
+   "P01-BUG-005"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BUG-006",
+  "titulo": "Dois objetos iguais no mesmo lugar",
+  "tarefas": [
+   "P01-BUG-006"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BUG-007",
+  "titulo": "Transportar objeto entre lugares",
+  "tarefas": [
+   "P01-BUG-007"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BUG-008",
+  "titulo": "Revelar verdade somente para A",
+  "tarefas": [
+   "P01-BUG-008"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BUG-009",
+  "titulo": "Evento desconhecido aceito",
+  "tarefas": [
+   "P01-BUG-009"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BUG-010",
+  "titulo": "Modificar histórico externamente",
+  "tarefas": [
+   "P01-BUG-010"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BUG-011",
+  "titulo": "Promessa antiga pendente não recuperada",
+  "tarefas": [
+   "P01-BUG-011"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BUG-012",
+  "titulo": "Recuperar entre 150 mil episódios",
+  "tarefas": [
+   "P01-BUG-012"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BUG-013",
+  "titulo": "Salvamento inconsistente considerado válido",
+  "tarefas": [
+   "P01-BUG-013"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BUG-014",
+  "titulo": "Salvar obra paginada",
+  "tarefas": [
+   "P01-BUG-014"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BUG-015",
+  "titulo": "Limites inteiros recebem frações",
+  "tarefas": [
+   "P01-BUG-015"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BUG-016",
+  "titulo": "Limite de 1.000 capítulos",
+  "tarefas": [
+   "P01-BUG-016"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BUG-017",
+  "titulo": "Meta de palavras com excesso",
+  "tarefas": [
+   "P01-BUG-017"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BUG-018",
+  "titulo": "Antônimos de entidades diferentes",
+  "tarefas": [
+   "P01-BUG-018"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BUG-019",
+  "titulo": "Contradição sem metadados com nota máxima",
+  "tarefas": [
+   "P01-BUG-019"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BUG-020",
+  "titulo": "Revisão textual após confirmação de eventos",
+  "tarefas": [
+   "P01-BUG-020"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BUG-021",
+  "titulo": "Vazamento epistemológico por presença",
+  "tarefas": [
+   "P01-BUG-021"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BUG-022",
+  "titulo": "Inventário multiversal não influencia geração",
+  "tarefas": [
+   "P01-BUG-022"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BUG-023",
+  "titulo": "Protagonista fora da autoridade do GOAP",
+  "tarefas": [
+   "P01-BUG-023"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BUG-024",
+  "titulo": "Universos dependentes do piloto",
+  "tarefas": [
+   "P01-BUG-024"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BUG-025",
+  "titulo": "Descrições e ações sem finalidade",
+  "tarefas": [
+   "P01-BUG-025"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BUG-026",
+  "titulo": "Diálogos sem correspondência proposicional",
+  "tarefas": [
+   "P01-BUG-026"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BUG-027",
+  "titulo": "Retórica de importância sem acontecimento",
+  "tarefas": [
+   "P01-BUG-027"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BUG-028",
+  "titulo": "Saturação de padrões ao longo dos capítulos",
+  "tarefas": [
+   "P01-BUG-028"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BUG-029",
+  "titulo": "Recuperação e ordenação integral de episódios",
+  "tarefas": [
+   "P01-BUG-029"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BUG-030",
+  "titulo": "Retomada por regeneração integral",
+  "tarefas": [
+   "P01-BUG-030"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BUG-031",
+  "titulo": "Crescimento contínuo do heap",
+  "tarefas": [
+   "P01-BUG-031"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BUG-032",
+  "titulo": "Múltiplas representações mutáveis do mundo",
+  "tarefas": [
+   "P01-BUG-032"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BUG-033",
+  "titulo": "Ritmo global periódico",
+  "tarefas": [
+   "P01-BUG-033"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BUG-034",
+  "titulo": "Avaliadores superficiais e mal calibrados",
+  "tarefas": [
+   "P01-BUG-034"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BUG-035",
+  "titulo": "Gramática composicional com cobertura parcial",
+  "tarefas": [
+   "P01-BUG-035"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BUG-036",
+  "titulo": "Evento criado depois da frase",
+  "tarefas": [
+   "P01-BUG-036"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-INV-01",
+  "titulo": "Evento rejeitado não modifica o estado confirmado",
+  "tarefas": [
+   "P01-B",
+   "P16-A"
+  ],
+  "estados": [
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-INV-02",
+  "titulo": "Entidade possui identidade estável",
+  "tarefas": [
+   "P01-C",
+   "P16-A"
+  ],
+  "estados": [
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-INV-03",
+  "titulo": "Entidade destruída não reaparece sem causa",
+  "tarefas": [
+   "P01-D",
+   "P16-A"
+  ],
+  "estados": [
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-INV-04",
+  "titulo": "Ação exige pré-condições satisfeitas",
+  "tarefas": [
+   "P01-A",
+   "P16-A"
+  ],
+  "estados": [
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-INV-05",
+  "titulo": "Personagens não usam conhecimento não adquirido",
+  "tarefas": [
+   "P04-D",
+   "P16-A"
+  ],
+  "estados": [
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-INV-06",
+  "titulo": "Histórico reconstrói o estado autoritativo",
+  "tarefas": [
+   "P01-E",
+   "P16-A"
+  ],
+  "estados": [
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-INV-07",
+  "titulo": "Retomada preserva estado e sorteios",
+  "tarefas": [
+   "P02-D",
+   "P16-A"
+  ],
+  "estados": [
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-INV-08",
+  "titulo": "Modo leve preserva significado",
+  "tarefas": [
+   "P02-E",
+   "P16-A"
+  ],
+  "estados": [
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-INV-09",
+  "titulo": "Texto não contradiz os acontecimentos",
+  "tarefas": [
+   "P11-A",
+   "P16-A"
+  ],
+  "estados": [
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-INV-10",
+  "titulo": "Revisão semântica atualiza dependências",
+  "tarefas": [
+   "P11-E",
+   "P16-A"
+  ],
+  "estados": [
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-INV-11",
+  "titulo": "Promessas não desaparecem por envelhecimento",
+  "tarefas": [
+   "P04-B",
+   "P16-A"
+  ],
+  "estados": [
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-INV-12",
+  "titulo": "Divergências canônicas alteram dependentes",
+  "tarefas": [
+   "P13-E",
+   "P16-A"
+  ],
+  "estados": [
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-INV-13",
+  "titulo": "Entidades não confundidas por nomes iguais",
+  "tarefas": [
+   "P01-C",
+   "P16-A"
+  ],
+  "estados": [
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-INV-14",
+  "titulo": "Crenças falsas não alteram a verdade",
+  "tarefas": [
+   "P01-F",
+   "P16-A"
+  ],
+  "estados": [
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-INV-15",
+  "titulo": "Objetos transportados mantêm relações",
+  "tarefas": [
+   "P01-D",
+   "P16-A"
+  ],
+  "estados": [
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-INV-16",
+  "titulo": "Informação desconhecida não recebe validação máxima",
+  "tarefas": [
+   "P11-B",
+   "P16-A"
+  ],
+  "estados": [
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-INV-17",
+  "titulo": "Alteração linguística não corrompe o mundo",
+  "tarefas": [
+   "P15-C",
+   "P16-A"
+  ],
+  "estados": [
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-INV-18",
+  "titulo": "Planos impossíveis são rejeitados ou recalculados",
+  "tarefas": [
+   "P06-E",
+   "P16-A"
+  ],
+  "estados": [
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ }
+]

@@ -22,6 +22,8 @@ const VAZIAS = new Set('a o as os um uma de da do das dos em na no nas nos por p
 const termos = (t) => (String(t || '').toLowerCase().match(/[\p{L}]{3,}/gu) || []).filter((w) => !VAZIAS.has(w));
 const RESULT_EMO = { sim: 0.4, simMas: 0.5, nao: 0.6, naoEPior: 0.9 };
 
+/** Os k melhores de uma lista sem ordenar a lista inteira (O(n·k), k pequeno). */
+export function topK(lista, k, cmp) { const out = []; for (const x of lista) { if (out.length < k) { out.push(x); out.sort(cmp); } else if (cmp(x, out[out.length - 1]) < 0) { out[out.length - 1] = x; out.sort(cmp); } } return out; }
 export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo = 30, pesos = PESOS_RELEVANCIA } = {}) {
   const eps = []; // episódios de todos (cada um com dono): nunca removidos
   const porDono = new Map(); // id → índices em eps
@@ -40,7 +42,7 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
     for (const w of new Set(ts)) df.set(w, (df.get(w) || 0) + 1); somaLen += ts.length;
     return e;
   }
-  const arquivado = (e, cap) => cap - e.cap >= idadeArquivo && e.importancia < 0.5 && e.emo < 0.6;
+  const arquivado = (e, cap) => !e.pendente && cap - e.cap >= idadeArquivo && e.importancia < 0.5 && e.emo < 0.6; // v6 · BUG-011: pendência não envelhece
   /** Acessibilidade psicológica: cai com a idade, sobe com importância, emoção e revisões (o fato no mundo não muda). */
   const acessibilidade = (e, cap) => Math.min(1, (0.35 + 0.4 * e.importancia + 0.3 * e.emo + 0.1 * e.revisoes) / (1 + Math.max(0, cap - e.cap) / 60));
 
@@ -59,15 +61,20 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
     const cap = contexto.cap ?? trabalho.cap;
     const qt = termos([contexto.texto, contexto.objetivo, contexto.lugar, ...(contexto.presentes || [])].filter(Boolean).join(' '));
     const cand = (porDono.get(dono) || []).map((i) => eps[i]).filter((e) => cap - e.cap >= (contexto.minIdade ?? 0) && (contexto.incluirArquivados || !arquivado(e, cap)));
-    const sims = cand.map((e) => bm25(qt, e)); const maxS = Math.max(1e-9, ...sims);
+    const sims = cand.map((e) => bm25(qt, e)); let maxS = 1e-9; for (const v of sims) if (v > maxS) maxS = v; // v6 · BUG-012: sem espalhar 150 mil argumentos
     const r = cand.map((e, j) => {
       const ctx = (e.lugar && e.lugar === contexto.lugar ? 0.5 : 0) + ((e.com || []).some((x) => (contexto.presentes || []).includes(x)) ? 0.5 : 0);
       const rec = 1 / (1 + Math.max(0, cap - e.cap) / 10);
       const comp = { sim: sims[j] / maxS, imp: e.importancia, emo: e.emo, ctx, rec, pend: e.pendente ? 1 : 0 };
       const R = Object.entries(pesosR).reduce((s, [k, w]) => s + w * comp[k], 0) * (0.5 + 0.5 * acessibilidade(e, cap));
       return { ep: e, R: +R.toFixed(4), comp };
-    }).sort((x, y) => y.R - x.R || x.ep.idx - y.ep.idx);
-    return r.slice(0, limite);
+    });
+    // v6 · BUG-029: Top-K parcial (sem ordenar todos); BUG-011: canal obrigatório de pendências (promessas, prazos) independente do ranking
+    const melhor = (x, y) => y.R - x.R || x.ep.idx - y.ep.idx;
+    const topo = topK(r, limite, melhor);
+    const pend = topK(r.filter((x) => x.ep.pendente), Math.max(1, Math.ceil(limite / 3)), melhor);
+    for (const x of pend) if (!topo.includes(x)) { const k = topo.length >= limite ? topo.findLastIndex((y) => !y.ep.pendente) : -1; if (k >= 0) topo.splice(k, 1, x); else if (topo.length < limite) topo.push(x); }
+    return topo.sort(melhor);
   }
 
   /** Lembrança para a cena atual: o episódio mais relevante (com 3+ capítulos de idade), uma vez cada. */
@@ -158,7 +165,8 @@ export function salvarObra(obra, opcoes, { versaoMotor = '' } = {}) {
   return {
     tipo: 'motor-narrativo/obra', versaoSalvo: VERSAO_SALVO, versaoMotor, salvoEm: null,
     opcoes: { ...opcoes }, capitulosPlanejados: opcoes.capitulos, capitulosGerados: caps.length,
-    hashes: caps.map((c) => hashTexto(c.texto)), capitulos: caps.map((c) => ({ titulo: c.titulo, texto: c.texto, palavras: c.palavras })),
+    // v6 · BUG-014: capítulo arquivado (fora da RAM) guarda o hash dele, nunca o de um texto vazio
+    hashes: caps.map((c, i) => (c.arquivado ? c.hash || obra.observabilidade?.hashes?.[i] : hashTexto(c.texto))), capitulos: caps.map((c) => (c.arquivado ? { titulo: c.titulo, texto: null, palavras: c.palavras, arquivado: true, resumo: c.resumo || '' } : { titulo: c.titulo, texto: c.texto, palavras: c.palavras })),
     nucleo: obra.nucleoAPI ? { eventos: obra.nucleoAPI.eventos.map((e) => ({ ...e })), resumo: obra.nucleo } : obra.nucleo || null,
     memoria: obra.memoria || null,
   };
@@ -169,7 +177,18 @@ export function validarSalvo(s) {
   if (!s || s.tipo !== 'motor-narrativo/obra') erros.push('não é uma obra salva do motor');
   else {
     if (s.versaoSalvo > VERSAO_SALVO) erros.push(`versão do salvo (${s.versaoSalvo}) mais nova que a do motor (${VERSAO_SALVO})`);
-    (s.capitulos || []).forEach((c, i) => { if (hashTexto(c.texto) !== s.hashes[i]) erros.push(`capítulo ${i + 1} alterado ou corrompido`); });
+    // v6 · BUG-013: estrutura coerente — números válidos, um hash por capítulo gerado, capítulos não passam do gerado
+    const n = s.capitulosGerados;
+    if (!Number.isInteger(s.versaoSalvo) || s.versaoSalvo < 1) erros.push('versão do salvo inválida');
+    if (!s.opcoes || typeof s.opcoes !== 'object') erros.push('salvo sem configuração da obra');
+    if (!Number.isInteger(n) || n < 0) erros.push(`capitulosGerados inválido: ${n}`);
+    else {
+      if (!Array.isArray(s.hashes) || s.hashes.length !== n) erros.push(`esperava ${n} hashes, há ${s.hashes?.length ?? 0}`);
+      if ((s.capitulos || []).length > n) erros.push('há mais capítulos que o número gerado');
+      if (s.capitulosPlanejados != null && Number.isInteger(s.capitulosPlanejados) && n > s.capitulosPlanejados) erros.push('gerados acima do planejado');
+    }
+    for (const h of s.hashes || []) if (!/^[0-9a-f]{8}$/.test(String(h))) { erros.push(`hash malformado: ${h}`); break; }
+    (s.capitulos || []).forEach((c, i) => { if (c.arquivado) { if (!s.hashes?.[i]) erros.push(`capítulo ${i + 1} arquivado sem hash`); return; } if (hashTexto(c.texto) !== s.hashes[i]) erros.push(`capítulo ${i + 1} alterado ou corrompido`); });
   }
   return { ok: !erros.length, erros };
 }

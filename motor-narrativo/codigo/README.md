@@ -690,6 +690,13 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.1 · Correções do núcleo (especificação mestra v6, incremento 1)
+
+- O núcleo semântico virou autoridade: um acontecimento impossível (morto que anda, cura de quem não está ferido) não entra na história; operador desconhecido dá erro claro; exceções do universo (um morto-vivo que anda) são declaradas e ficam registradas.
+- Numa mesma jogada, cada ação enxerga o efeito da anterior; o que um personagem carrega vai com ele; desmentir para um não muda a crença do outro; o histórico não pode ser alterado por fora.
+- Promessas e prazos não somem da memória com o tempo; recuperar entre 150 mil lembranças não trava; obras paginadas salvam e retomam; sem teto de 1.000 capítulos.
+- O grafo de tarefas da especificação v6 está em `docs/desenvolvimento/`.
+
 ## v4.0 · Motor universal (Fase 8 da especificação v4)
 
 - **Universos em pacote.** O conteúdo de cada universo mora em `universos/<id>/` (dez arquivos JSON). O motor confere o pacote e diz exatamente o que falta. Dá para carregar um pacote seu no site.

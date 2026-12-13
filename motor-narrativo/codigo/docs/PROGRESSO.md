@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-13 · v4.1.0 · Especificação mestra v6, incremento 1 (auditoria, grafo de tarefas, defeitos críticos)
+
+Detalhes, evidências e estado de cada tarefa em `docs/desenvolvimento/` (grafo de 146 tarefas, 194 requisitos). Concluídos: P00 inteira e as correções BUG-001 a BUG-019, cada uma com teste; o núcleo passou a recusar eventos inválidos e desconhecidos, e as transações enxergam os próprios efeitos. O texto do piloto saiu idêntico ao da v4.0. Progresso por requisitos satisfeitos: 17% (33 de 194).
+
 ## 2026-12-13 · v4.0.0 · Fase 8 (motor universal)
 
 **Arquivos**

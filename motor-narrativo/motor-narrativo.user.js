@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      4.0.0
+// @version      4.1.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -851,7 +851,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.0.0";
+  var VERSAO = "4.1.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -8766,7 +8766,7 @@ N11.extincao 0.5: sumir desaparecer
       return { id: `${nome}:${i}`, catalogo: nome, esquema: e.id, generico: e.gen, texto, papeis: Object.fromEntries(Object.entries(valores).map(([k, v]) => [k, v.w])), valores, ...ext, ...e.meta };
     }
     const amostrar = (n, rnd = Math.random) => Array.from({ length: n }, () => item(Math.floor(rnd() * total)));
-    function sortear(filtro, rnd = Math.random, { uniforme = true } = {}) {
+    function sortear2(filtro, rnd = Math.random, { uniforme = true } = {}) {
       const ok = prep.map((p, k) => [p, k]).filter(([p]) => !filtro || filtro(p.meta || {}, p));
       if (!ok.length) return null;
       if (uniforme) {
@@ -8790,7 +8790,7 @@ N11.extincao 0.5: sumir desaparecer
       }
       return { total, genericos: prep.length, por };
     }
-    return { nome, total, item, amostrar, sortear, esquemasDe, contar, genericos: prep.length };
+    return { nome, total, item, amostrar, sortear: sortear2, esquemasDe, contar, genericos: prep.length };
   }
 
   // engine/src/catalogos/index.js

@@ -10,6 +10,7 @@
  *  - Propp: funções do conto presentes no capítulo.
  * Para a obra: repetição entre capítulos, variedade de capítulos, curva de tensão e sequência de funções.
  */
+import { minDe } from './matematica.js';
 import { avaliarQualidade, palavras as tokens } from './qualidade.js';
 
 const TENSAO = { luta: 5, ameaca: 4, proposta: 3, segredo: 3, politica: 3, investigacao: 3, portal: 4, decisao: 3, treino: 2, percepcao: 2, viagem: 2, conversa: 1, cura: 1, pausa: 0, interior: 1, alianca: 2 };
@@ -140,7 +141,7 @@ export function analisarObra(obra) {
       capitulos: caps.length,
       palavras: obra.palavras,
       notaMedia: media((c) => c.nota),
-      notaMinima: Math.min(...caps.map((c) => c.nota)),
+      notaMinima: minDe(caps.map((c) => c.nota), 0),
       capitulosAbaixoDe80: caps.filter((c) => c.nota < 80).length,
       nucleosPorCapitulo: media((c) => c.barthes.nucleos),
       sumariosPorCapitulo: media((c) => c.genette.sumario),
