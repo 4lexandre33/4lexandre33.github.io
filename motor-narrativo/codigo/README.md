@@ -690,6 +690,16 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v3.5 · Crítica e autorrevisão (Fase 7 da especificação v4)
+
+- **24 críticos.** Cada problema encontrado diz o que é, onde está, por que importa, como corrigir e quanto pesa.
+- **Erros que não se negociam.** Personagem morto agindo, tempo voltando, segredo revelado antes da hora, erro de gênero e número: a nota não passa de 60. Na geração, os dois primeiros são barrados.
+- **Nota em 9 dimensões,** cada uma com os motivos. Texto mais longo não dilui erro, e palavra rebuscada não ganha ponto.
+- **Revisão em passagens.** Antes de fechar o capítulo, o motor corrige a gramática, corta repetições, troca pronome ambíguo pelo nome e dá resposta a pergunta esquecida. Cada edição é conferida e desfeita se piorar.
+- **Calibração.** A nota foi testada contra textos estragados de propósito (embaralhado, com erro de concordância, duplicado, inchado, rebuscado) e nunca prefere o estragado. O avaliador antigo preferia o texto embaralhado e o rebuscado.
+- **Resultado:** erros de gramática por mil palavras de 0,345 para 0,007, perguntas respondidas de 93% para 99%, nota de 87,3 para 87,9.
+- No site, o painel "Crítica e revisão" mostra as dimensões com os motivos e critica um trecho seu.
+
 ## v3.4 · Linguagem (Fase 6 da especificação v4)
 
 - **Conversa com estado.** As falas saem de um gerenciador de conversa com 22 atos de fala. Uma pergunta é respondida, recusada, desviada ou interrompida (92% respondidas, antes 76%). Acusação, ordem, consolo e ameaça têm resposta e consequência.

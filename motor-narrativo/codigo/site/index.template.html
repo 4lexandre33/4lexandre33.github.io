@@ -1363,6 +1363,7 @@ function montarObra(o, ms) {
       ${o.afeto?.saga?.livros?.length ? `<details open><summary><b>Saga</b> — livros, dilemas, oponentes e tramas paralelas</summary>${painelSaga(o)}</details>` : ''}
       ${o.arco?.desfechos ? `<details${o.arco.alvo ? ' open' : ''}><summary><b>Arco emocional</b> — ${o.arco.alvo ? 'pedido: ' + esc(M.FORMAS[o.arco.alvo].nome) + ' · ' : ''}lido no texto: ${esc(o.arco.texto.nome || '—')}</summary>${painelArco(o)}</details>` : ''}
       ${o.narrador ? `<details><summary><b>Funções do narrador</b> — representar, interiorizar, expor e as demais</summary>${painelFuncoes(o)}</details>` : ''}
+      ${o.critica ? `<details><summary><b>Crítica e revisão</b> — 24 críticos, nota em 9 dimensões com motivos, restrições obrigatórias, revisão em passagens, calibração</summary>${painelCritica(o)}</details>` : ''}
       ${o.linguagem ? `<details><summary><b>Linguagem</b> — diálogo com estado e voz de cada personagem, conectivos pela relação, correferência, repetição de sentido, colocações, ponto de vista</summary>${painelLinguagem(o)}</details>` : ''}
       ${o.narrativa ? `<details><summary><b>Inteligência narrativa</b> — ritmo, plano de cada capítulo (HTN), contratos de cena, preparação e pagamento, mistérios, causas e consequências</summary>${painelNarrativa(o)}</details>` : ''}
       ${o.agentes ? `<details><summary><b>Agentes</b> — o que cada personagem quer, planeja, sente que precisa, crê que os outros sabem, e o que fez fora de cena</summary>${painelAgentes(o)}</details>` : ''}
@@ -1584,6 +1585,21 @@ function painelRede(o) {
     <details><summary>Pendências ainda abertas</summary><ul style="font-size:12px;padding-left:18px">${Q.emAberto.map((x) => `<li>cap. ${x.cap}: ${esc(x.pergunta)}</li>`).join('') || '<li>—</li>'}</ul></details>`;
 }
 /** Fase 6: linguagem — diálogos, voz, discurso, correferência, diversidade semântica, colocações, focalização. */
+function painelCritica(o) {
+  const C = o.critica, N = M.NOMES_DIMENSAO || {}; const lst = (obj) => Object.entries(obj || {}).filter(([, v]) => v).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${esc(k)} ${v}`).join(', ') || '—';
+  const mot = C.motivosUltimo || {};
+  const dims = Object.entries(C.dimensoesMedias).map(([d, v]) => `<tr><td>${esc(N[d] || d)}</td><td style="text-align:right">${v}</td><td style="text-align:right" class="mut">${C.pesos[d]}</td><td style="font-size:11px">${(mot[d] || []).map(esc).join('; ')}</td></tr>`).join('');
+  const A = M.AUC_CALIBRACAO || {}; const auc = Object.entries(A).map(([e, x]) => `<tr><td>${esc(e)}</td><td style="text-align:right">${x.totalCalibrado ?? '—'}</td><td style="text-align:right" class="mut">${x.antigo}</td></tr>`).join('');
+  const R = C.revisao;
+  return `<p style="font-size:12px">Nota média ${C.notaMedia} (antes da revisão ${C.notaAntesDaRevisao}) · capítulos com teto por restrição obrigatória: ${C.capitulosComTeto} · calibração ${esc(C.versaoCalibracao)}</p>
+    <table style="font-size:12px;border-collapse:collapse"><tr><th align="left">dimensão</th><th>nota</th><th>peso</th><th align="left">motivos (último capítulo)</th></tr>${dims}</table>
+    <p style="font-size:12px;margin-top:6px">Revisão: ${R.rodadas} rodadas, convergiu em ${R.convergiu} capítulos, ${R.palavrasRemovidas} palavras cortadas · edições por passagem: ${lst(R.edicoes)} · por motivo: ${lst(R.porCodigo)}</p>
+    <p style="font-size:12px">Barradas na geração (restrições obrigatórias): ${lst(C.barradasNaGeracao)} · ocorrências por crítico: ${lst(C.ocorrenciasPorCritico)}</p>
+    <p style="font-size:12px">Seleção entre candidatos: ${C.candidatos.ligada ? `ligada, ${C.candidatos.media} por decisão` : 'desligada (no teste A/B não melhorou)'}</p>
+    <details style="margin-top:6px"><summary style="font-size:12px">Calibração: quanto a nota distingue o texto original do estragado (AUC; 0,5 = acaso)</summary><table style="font-size:12px"><tr><th align="left">estrago</th><th>nota nova</th><th>avaliador antigo</th></tr>${auc}</table></details>
+    <form id="crForm" style="margin-top:6px;font-size:12px">Criticar um trecho seu: <input id="crQ" style="width:60%" placeholder="A espada era pesado. As portas estava fechadas."> <button>criticar</button></form><pre id="crR" style="font-size:12px;white-space:pre-wrap"></pre>`;
+}
+document.addEventListener('submit', (ev) => { if (ev.target.id !== 'crForm') return; ev.preventDefault(); const t = document.getElementById('crQ').value || ''; const fs = t.split(/(?<=[.!?])\s+/).filter(Boolean).map((x) => ({ texto: x, tipo: /^—/.test(x) ? 'fala' : 'descricao' })); const cap = { frases: fs, texto: t }; const ocs = M.criticarCapitulo(cap, {}); const p = M.pontuarCapitulo(cap, { ocorrencias: ocs, pesos: M.PESOS_CALIBRADOS || M.PESOS_INICIAIS }); document.getElementById('crR').textContent = `nota ${p.total}${p.duras ? ` (teto ${p.teto}: ${p.motivoTeto})` : ''}\n` + (ocs.map((o) => `${o.codigo} [${o.severidade}] ${o.motivo}${o.correcao ? ' → ' + o.correcao : ''}`).join('\n') || 'nenhuma ocorrência'); });
 function painelLinguagem(o) {
   const L = o.linguagem, d = L.dialogo, D = L.discurso; const lst = (obj) => Object.entries(obj || {}).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${esc(k)} ${v}`).join(', ') || '—';
   const perfis = Object.entries(d.perfis).map(([n, p]) => `<tr><td><b>${esc(n)}</b></td><td>${p.formalidade}</td><td>${esc(p.argumentacao)}</td><td>${esc(p.sobPressao)}</td><td>${p.ironia > 0.5 ? 'sim' : '—'}</td><td>${p.expressoes.map(esc).join(' · ')}</td></tr>`).join('');

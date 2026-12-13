@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      3.4.0
+// @version      3.5.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -851,7 +851,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "3.4.0";
+  var VERSAO = "3.5.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -10114,7 +10114,7 @@ canvas{display:block;cursor:crosshair}
         botao.disabled = false;
       }
     }
-    function selecionar(i, rolar = false) {
+    function selecionar2(i, rolar = false) {
       for (const s of doc.querySelectorAll(".mn-frase.mn-sel")) s.classList.remove("mn-sel");
       for (const s of raiz3.querySelectorAll(".mn-frase.mn-sel")) s.classList.remove("mn-sel");
       estado.selecionada = i;
@@ -10158,7 +10158,7 @@ canvas{display:block;cursor:crosshair}
       const alvo = e.composedPath ? e.composedPath().find((n) => n.classList?.contains?.("mn-frase")) : e.target.closest?.(".mn-frase");
       if (!alvo || !estado.resultado) return;
       alternarPainel(true);
-      selecionar(Number(alvo.dataset.i));
+      selecionar2(Number(alvo.dataset.i));
     };
     doc.addEventListener("mouseover", aoPassar);
     doc.addEventListener("click", aoClicar);
@@ -10261,7 +10261,7 @@ canvas{display:block;cursor:crosshair}
       canvas.addEventListener("click", (e) => {
         const rect = canvas.getBoundingClientRect();
         const i = Math.floor((e.clientX - rect.left) / refsPartitura.larg);
-        if (i >= 0 && i < r.frases.length) selecionar(i, true);
+        if (i >= 0 && i < r.frases.length) selecionar2(i, true);
       });
       canvas.addEventListener("mousemove", (e) => {
         const rect = canvas.getBoundingClientRect();
@@ -10437,7 +10437,7 @@ canvas{display:block;cursor:crosshair}
           interiorizado: mente.value.trim() || null,
           modo: modo.value ? Number(modo.value) : null
         });
-        selecionar(i);
+        selecionar2(i);
       } }, "Salvar correção");
       refDetalhe.append(
         h("h2", {}, `Frase ${i + 1} de ${r.frases.length}${f.corrigida ? " · corrigida" : ""}`),
@@ -10459,8 +10459,8 @@ canvas{display:block;cursor:crosshair}
           h(
             "div",
             { class: "linha", style: { marginTop: "6px" } },
-            h("button", { class: "botao", type: "button", disabled: i === 0, onclick: () => selecionar(i - 1, true) }, "← anterior"),
-            h("button", { class: "botao", type: "button", disabled: i === r.frases.length - 1, onclick: () => selecionar(i + 1, true) }, "próxima →")
+            h("button", { class: "botao", type: "button", disabled: i === 0, onclick: () => selecionar2(i - 1, true) }, "← anterior"),
+            h("button", { class: "botao", type: "button", disabled: i === r.frases.length - 1, onclick: () => selecionar2(i + 1, true) }, "próxima →")
           )
         )
       );
@@ -10527,7 +10527,7 @@ canvas{display:block;cursor:crosshair}
       modal.hidden = false;
     }
     win.addEventListener("resize", () => desenharPartitura());
-    const api = { executar: executar2, exportar, limpar, selecionar, definirModo, alternarPainel, estado, raiz: raiz3 };
+    const api = { executar: executar2, exportar, limpar, selecionar: selecionar2, definirModo, alternarPainel, estado, raiz: raiz3 };
     if (estado.config.autoAnalisar) {
       const alvos = encontrarAlvos(doc, win.location, estado.config);
       if (alvos.leitura.length) {

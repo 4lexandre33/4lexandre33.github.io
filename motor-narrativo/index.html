@@ -440,6 +440,7 @@ var MotorNarrativo = (() => {
     ANACRONISMOS: () => ANACRONISMOS,
     ATMOSFERAS: () => ATMOSFERAS,
     ATOS_FALA: () => ATOS,
+    AUC_CALIBRACAO: () => AUC,
     BANCO: () => BANCO,
     BEATS: () => BEATS,
     BIBLIOTECA: () => BIBLIOTECA,
@@ -450,14 +451,17 @@ var MotorNarrativo = (() => {
     CLASSES_OBSTACULO: () => CLASSES3,
     COMPONENTES: () => COMPONENTES,
     CONECTIVOS: () => CONECTIVOS,
+    CRITICOS: () => CRITICOS,
     DESEJOS: () => DESEJOS,
     DETECTORES: () => DETECTORES,
+    DIMENSAO_DO_CRITICO: () => DIMENSAO_DO_CRITICO,
     DIMENSOES: () => DIMENSOES,
     DIMENSOES_RITMO: () => DIMENSOES_RITMO,
     DISCURSO: () => DISCURSO,
     DURABILIDADE: () => DURABILIDADE,
     EMOCOES: () => EMOCOES3,
     ESTADOS: () => ESTADOS2,
+    ESTRAGOS: () => ESTRAGOS,
     EVENTOS: () => EVENTOS,
     EXIGE: () => EXIGE,
     FAIXA_HUMANA: () => FAIXA_HUMANA,
@@ -475,6 +479,7 @@ var MotorNarrativo = (() => {
     MOMENTOS: () => MOMENTOS,
     NATUREZA: () => NATUREZA,
     NECESSIDADES: () => NECESSIDADES,
+    NOMES_DIMENSAO: () => NOMES_DIMENSAO,
     NOMES_FORMAS: () => NOMES_FORMAS,
     NOMES_REL: () => NOMES_REL,
     OBSTACULOS: () => OBSTACULOS,
@@ -485,7 +490,10 @@ var MotorNarrativo = (() => {
     PAPEIS: () => PAPEIS,
     PAPEIS_OPOSICAO: () => PAPEIS_OPOSICAO,
     PARES: () => PARES,
+    PASSOS_REVISAO: () => PASSOS,
     PERFIS: () => PERFIS,
+    PESOS_CALIBRADOS: () => PESOS_CALIBRADOS,
+    PESOS_INICIAIS: () => PESOS_INICIAIS,
     PESOS_LEMBRANCA: () => PESOS_LEMBRANCA,
     PESOS_RELEVANCIA: () => PESOS_RELEVANCIA,
     PILOTO_JUJUTSU: () => PILOTO_JUJUTSU,
@@ -514,7 +522,9 @@ var MotorNarrativo = (() => {
     TRACOS_OBJETO: () => TRACOS_OBJETO,
     TRANSFORMA: () => TRANSFORMA,
     UNIVERSOS: () => UNIVERSOS,
+    VALIDACAO_CALIBRACAO: () => VALIDACAO,
     VERSAO: () => VERSAO,
+    VERSAO_CALIBRACAO: () => VERSAO_CALIBRACAO,
     VERSAO_SALVO: () => VERSAO_SALVO,
     VINCULOS: () => VINCULOS,
     acharExcecao: () => acharExcecao,
@@ -546,6 +556,7 @@ var MotorNarrativo = (() => {
     calcularCamadas: () => calcularCamadas,
     calcularEstatisticas: () => estatisticas,
     calcularTransicoes: () => calcularTransicoes,
+    calibrar: () => calibrar,
     calibrarLimiares: () => calibrarLimiares,
     carregarAfixos: () => carregarAfixos,
     carregarCombinacoes: () => carregarCombinacoes,
@@ -591,6 +602,7 @@ var MotorNarrativo = (() => {
     criarRegistro: () => criarRegistro,
     criarRelogio: () => criarRelogio,
     criarSaga: () => criarSaga,
+    criticarCapitulo: () => criticarCapitulo,
     descarregarCombinacoes: () => descarregarCombinacoes,
     descreverEvento: () => descreverEvento,
     detectarEstrutura: () => detectarEstrutura,
@@ -656,6 +668,7 @@ var MotorNarrativo = (() => {
     plural: () => plural3,
     pode: () => pode,
     pontuar: () => pontuar,
+    pontuarCapitulo: () => pontuarCapitulo,
     pontuarSequencia: () => pontuarSequencia,
     problemasDeForma: () => problemasDeForma,
     promptParaIA: () => promptParaIA,
@@ -672,10 +685,13 @@ var MotorNarrativo = (() => {
     repeticaoSemantica: () => repeticaoSemantica,
     resolver: () => resolver,
     resolverCorreferencia: () => resolverCorreferencia,
+    resumirCriticas: () => resumirCriticas,
     resumoDosCatalogos: () => resumoDosCatalogos,
     retomarObra: () => retomarObra,
+    revisarCapitulo: () => revisarCapitulo,
     salvarObra: () => salvarObra,
     segmentar: () => segmentar,
+    selecionar: () => selecionar,
     sinonimosFlexionados: () => sinonimosFlexionados,
     sorteAlvo: () => sorteAlvo,
     suavizarDCT: () => suavizarDCT,
@@ -2439,7 +2455,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "3.4.0";
+  var VERSAO = "3.5.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -5660,11 +5676,11 @@ pousar|pardal libélula corvo vespa
     return { opcoes: ["som", "cheiro", "textura", "temperatura"].map((k) => EXEMPLOS_SENTIDOS[k][0]).concat(EXEMPLOS_SENTIDOS.cheiro[1], EXEMPLOS_SENTIDOS.som[1]) };
   }
   function sugerir(r) {
-    const fr = r.frases;
+    const fr2 = r.frases;
     const out = [];
     const add2 = (s) => out.push(s);
     const narr = (f) => f && f.tipo === "narracao";
-    fr.forEach((f, i) => {
+    fr2.forEach((f, i) => {
       if (!narr(f)) return;
       const t2 = f.texto;
       const mF = t2.match(FILTRO);
@@ -5701,7 +5717,7 @@ pousar|pardal libélula corvo vespa
         });
       }
       const emo = (f.termos || []).find((x) => x.chave === "interiorizar.emocao" && MOSTRAR_EMOCAO[x.termo]);
-      const temCorpo = [fr[i - 1], f, fr[i + 1]].some((x) => x && (x.termos || []).some((y) => y.chave === "representar.gesto" || y.chave === "interiorizar.corpo"));
+      const temCorpo = [fr2[i - 1], f, fr2[i + 1]].some((x) => x && (x.termos || []).some((y) => y.chave === "representar.gesto" || y.chave === "interiorizar.corpo"));
       if (emo && !temCorpo && /\b(sentiu|sentia|estava|ficou|com)\b/i.test(t2)) {
         add2({
           i,
@@ -5741,7 +5757,7 @@ pousar|pardal libélula corvo vespa
         });
       }
       const pron = (t2.match(/^(Ele|Ela)\b/) || [])[1];
-      const ant = fr[i - 1];
+      const ant = fr2[i - 1];
       if (pron && narr(ant) && r.elenco) {
         const g = pron === "Ele" ? "m" : "f";
         const nomes = r.elenco.filter((p) => p.genero === g && new RegExp(`\\b${p.nome.split(" ")[0]}\\b`).test(ant.texto));
@@ -5757,7 +5773,7 @@ pousar|pardal libélula corvo vespa
       }
     });
     let seq = [];
-    fr.forEach((f, i) => {
+    fr2.forEach((f, i) => {
       if (f.tipo !== "dialogo") {
         seq = [];
         return;
@@ -5774,7 +5790,7 @@ pousar|pardal libélula corvo vespa
       });
     });
     for (const c of r.cenas || []) {
-      const sc = fr.slice(c.inicio, c.fim + 1).filter(narr);
+      const sc = fr2.slice(c.inicio, c.fim + 1).filter(narr);
       if (sc.length < 4) continue;
       const temSub = (fn, subs) => sc.some((f) => f.funcoes[fn].ativo && subs.includes(f.funcoes[fn].subtipo));
       const abre2 = sc.slice(0, 3);
@@ -5814,7 +5830,7 @@ pousar|pardal libélula corvo vespa
       });
     }
     const visto = /* @__PURE__ */ new Map();
-    fr.forEach((f, i) => {
+    fr2.forEach((f, i) => {
       if (!narr(f)) return;
       for (const w of new Set((f.texto.toLowerCase().match(/[a-zà-ÿ]{5,}/g) || []).filter((w2) => !STOP.has(w2)))) {
         const arr = (visto.get(w) || []).filter((j) => i - j <= 2);
@@ -5823,7 +5839,7 @@ pousar|pardal libélula corvo vespa
         if (arr.length === 3 && !r.personagens.some((p) => p.toLowerCase() === w)) {
           const ops = sinonimosFlexionados(w, 6);
           const iUlt = arr[arr.length - 1];
-          const orig = (fr[iUlt].texto.match(new RegExp(`(?<![\\p{L}])${w}(?![\\p{L}])`, "iu")) || [])[0];
+          const orig = (fr2[iUlt].texto.match(new RegExp(`(?<![\\p{L}])${w}(?![\\p{L}])`, "iu")) || [])[0];
           add2({
             i: arr[0],
             regra: "repeticao",
@@ -5831,14 +5847,14 @@ pousar|pardal libélula corvo vespa
             titulo: `"${w}" em 3 frases seguidas`,
             detalhe: "Troque uma das ocorrências ou reescreva para não repetir." + (ops.length ? " Sinônimos com a mesma flexão: " + ops.join(", ") + "." : ""),
             ...ops.length ? { opcoes: ops, palavra: orig, iTroca: iUlt } : {},
-            ...ops.length && orig ? { troca: { de: fr[iUlt].texto, para: trocarComConcordancia(fr[iUlt].texto, orig, ops[0]) || fr[iUlt].texto.replace(orig, casarCaixa(orig, ops[0])) }, iTroca: iUlt } : {}
+            ...ops.length && orig ? { troca: { de: fr2[iUlt].texto, para: trocarComConcordancia(fr2[iUlt].texto, orig, ops[0]) || fr2[iUlt].texto.replace(orig, casarCaixa(orig, ops[0])) }, iTroca: iUlt } : {}
           });
         }
       }
     });
     if (relacoesCarregadas()) {
       let feitas = 0;
-      fr.forEach((f, i) => {
+      fr2.forEach((f, i) => {
         if (!narr(f) || feitas >= 12) return;
         const toks = [...f.texto.matchAll(/[\p{L}]+(?:-[\p{L}]+)*/gu)];
         for (let k = 0; k < toks.length && feitas < 12; k++) {
@@ -5887,7 +5903,7 @@ pousar|pardal libélula corvo vespa
     }
     if (relacoesCarregadas()) {
       const nomesMap = new Map((r.personagens || []).map((p) => [p.toLowerCase(), p]));
-      const tempos = fr.map((f) => {
+      const tempos = fr2.map((f) => {
         if (!narr(f) || f.funcoes.interiorizar.ativo || f.funcoes.expor.ativo && f.funcoes.expor.subtipo === "regra_mundo") return null;
         let pas = 0, pre = 0;
         for (const x of anatomia(f.texto, nomesMap)) {
@@ -5930,7 +5946,7 @@ pousar|pardal libélula corvo vespa
         }
         corrida = [];
       };
-      fr.forEach((f) => {
+      fr2.forEach((f) => {
         if (!narr(f)) {
           fecha2();
           return;
@@ -5955,7 +5971,7 @@ pousar|pardal libélula corvo vespa
       }
       for (const e of ev.eventos) {
         if (!e.nucleo || !["vida", "comunicacao", "conflito"].includes(e.tipo) || !["morte", "revelacao", "ferimento", "vitoria"].includes(e.subtipo)) continue;
-        const depois = fr.slice(e.frase + 1, e.frase + 4);
+        const depois = fr2.slice(e.frase + 1, e.frase + 4);
         if (depois.length && !depois.some((f) => f.funcoes.interiorizar.ativo || f.tipo === "dialogo")) add2({
           i: e.frase,
           regra: "sem-reacao",
@@ -12661,13 +12677,13 @@ N11.extincao 0.5: sumir desaparecer
     function indexar2(r) {
       for (const [idx, k] of [[idxS, r.s], [idxP, r.p], [idxO, String(r.o)]]) (idx.get(k) || idx.set(k, []).get(k)).push(r.id);
     }
-    const FUNCIONAIS = /* @__PURE__ */ new Set(["esta_em", "dono", "estado", "fisico", "objetivo"]);
+    const FUNCIONAIS2 = /* @__PURE__ */ new Set(["esta_em", "dono", "estado", "fisico", "objetivo"]);
     function grafo(ev) {
       for (const f of ev.efeitos) {
         const p = f.tipo === "estado" || f.tipo === "fisico" ? `${f.tipo}.${f.objeto}` : f.tipo;
         const o = f.tipo === "estado" || f.tipo === "fisico" ? f.valor : f.objeto;
         const chaveF = f.sujeito + "|" + p;
-        if (FUNCIONAIS.has(f.tipo) && abertaPor.has(chaveF)) {
+        if (FUNCIONAIS2.has(f.tipo) && abertaPor.has(chaveF)) {
           const ant = relacoes[abertaPor.get(chaveF)];
           ant.fim = ev.instante;
         }
@@ -12675,7 +12691,7 @@ N11.extincao 0.5: sumir desaparecer
         const r = { id: "rel_" + String(++nRel).padStart(6, "0"), s: f.sujeito, p, o, origem: ev.id, inicio: ev.instante, fim: null, confianca: f.tipo === "cre" ? 0.6 : 1, conhecidoPor };
         relacoes.push(r);
         indexar2(r);
-        if (FUNCIONAIS.has(f.tipo)) abertaPor.set(chaveF, relacoes.length - 1);
+        if (FUNCIONAIS2.has(f.tipo)) abertaPor.set(chaveF, relacoes.length - 1);
         if (f.tipo === "refuta") for (const id of idxO.get(String(f.objeto)) || []) {
           const x = relacoes[Number(id.slice(4)) - 1];
           if (x.p === "cre") {
@@ -12732,8 +12748,8 @@ N11.extincao 0.5: sumir desaparecer
     const descartar = () => {
       pend = [];
     };
-    const DURAS = /* @__PURE__ */ new Set(["vivo", "ferido"]);
-    const pendenteViolado = () => pend.find((ev) => ev.violacoes?.some((v) => DURAS.has(v))) || null;
+    const DURAS2 = /* @__PURE__ */ new Set(["vivo", "ferido"]);
+    const pendenteViolado = () => pend.find((ev) => ev.violacoes?.some((v) => DURAS2.has(v))) || null;
     function reconstruir(ateSeq = Infinity) {
       const snap = [...snapshots].reverse().find((s) => s.seq <= ateSeq) || snapshots[0];
       const R2 = structuredClone(snap.E);
@@ -14433,7 +14449,14 @@ N11.extincao 0.5: sumir desaparecer
       const porTipo = arestas.reduce((m, a) => (m[a.tipo] = (m[a.tipo] || 0) + 1, m), {});
       return { arestas: arestas.length, porTipo, correlacoes: correlacoes.length, coincidencias: coincidencias.length, exemplosCoincidencia: coincidencias.slice(0, 5), significativos: sig.length, significativosSemCausa: semCausa.length, exemplosSemCausa: semCausa.slice(0, 6).map((e) => ({ id: e.id, tipo: e.tipo, cap: e.instante.cap, intencao: e.intencao })), causasSuspeitas: suspeitas.length, exemplosSuspeitas: suspeitas.slice(0, 5) };
     }
-    return { atualizar, porQue, caminho, exportar, arestas, coincidencias, correlacoes };
+    function doCapitulo(cap6) {
+      atualizar();
+      const sig = [...porId.values()].filter((e) => e.instante.cap === cap6 && SIGNIFICATIVOS.has(e.tipo));
+      const sem = sig.filter((e) => !(entrada.get(e.id) || []).some((a) => POR_QUE.has(a.tipo))).length;
+      const sus = suspeitas.filter((x) => porId.get(x.para)?.instante.cap === cap6).length;
+      return { significativosNoCap: sig.length, semCausaNoCap: sem, suspeitasNoCap: sus };
+    }
+    return { atualizar, porQue, caminho, exportar, doCapitulo, arestas, coincidencias, correlacoes };
   }
   function criarCascata({ nucleo, regras, ctx, rnd, profundidadeMax = 3, porGatilho = 3, porCapitulo = 8, janelaDedup = 3 }) {
     let lidos = 0;
@@ -15413,6 +15436,7 @@ N11.extincao 0.5: sumir desaparecer
       novoCapitulo() {
         recentes.length = 0;
       },
+      contem: (a) => recentes.includes(a),
       stats
     };
   }
@@ -15582,10 +15606,10 @@ N11.extincao 0.5: sumir desaparecer
   }
   var idxPessoa = (tr) => (tr.n === "pl" ? 3 : 0) + (tr.p || 3) - 1;
   function SV({ lema, tempo = "perfeito", compl = {}, predicativo = null, adjuntos = [], neg = false, aux = null }) {
-    const fr = VALENCIA[lema.replace(/-se$/, "")] || { obj: true };
-    for (const k of Object.keys(compl)) if (k !== "obj" && !(k in fr)) throw new Error(`regência: "${lema}" não pede complemento de ${k}`);
+    const fr2 = VALENCIA[lema.replace(/-se$/, "")] || { obj: true };
+    for (const k of Object.keys(compl)) if (k !== "obj" && !(k in fr2)) throw new Error(`regência: "${lema}" não pede complemento de ${k}`);
     return { cat: "SV", lema, tempo, realizar(tr) {
-      const pron = fr.pronominal && !/-se$/.test(lema) ? `${lema}-se` : lema;
+      const pron = fr2.pronominal && !/-se$/.test(lema) ? `${lema}-se` : lema;
       let v;
       if (aux) {
         v = `${conjugar2(aux, tempo, idxPessoa(tr))} ${conjugar2(lema, aux === "ter" ? "particípio" : "infinitivo")}`;
@@ -15594,7 +15618,7 @@ N11.extincao 0.5: sumir desaparecer
       for (const [papel, x] of Object.entries(compl)) {
         if (x == null) continue;
         const t2 = typeof x === "string" ? x : x.texto();
-        partes2.push(papel === "obj" || fr[papel] === true ? t2 : contrairPrep(fr[papel], t2));
+        partes2.push(papel === "obj" || fr2[papel] === true ? t2 : contrairPrep(fr2[papel], t2));
       }
       if (predicativo) partes2.push(concordarAdj(predicativo, tr.g, tr.n === "pl"));
       for (const a of adjuntos) partes2.push(a);
@@ -15654,6 +15678,514 @@ N11.extincao 0.5: sumir desaparecer
     return x;
   }
 
+  // engine/src/criticas.js
+  var CRITICOS = ["gramatical", "morfologico", "sintatico", "semantico", "causal", "temporal", "espacial", "epistemologico", "psicologico", "emocional", "narrativo", "estilistico", "canonico", "discursivo", "lexical", "repeticao", "dialogos", "relevancia", "informacao", "continuidade", "perspectiva", "planejamento", "pendencias", "transicoes"];
+  var DIMENSAO_DO_CRITICO = { gramatical: "naturalidade", morfologico: "naturalidade", sintatico: "naturalidade", lexical: "naturalidade", semantico: "coesao", discursivo: "coesao", transicoes: "coesao", causal: "causal", planejamento: "causal", temporal: "continuidade", espacial: "continuidade", continuidade: "continuidade", canonico: "continuidade", epistemologico: "continuidade", psicologico: "personagens", emocional: "personagens", perspectiva: "personagens", dialogos: "dialogos", narrativo: "relevancia", relevancia: "relevancia", informacao: "relevancia", pendencias: "relevancia", repeticao: "diversidade", estilistico: "diversidade" };
+  var DURAS = /* @__PURE__ */ new Set(["CANON-MORTO", "TEMP-RETROCESSO", "EPIST-REVELACAO-PRECOCE", "ESP-PRECONDICAO", "GRAM-GENERO", "GRAM-NUMERO", "PERSP-INTERIOR-ALHEIO", "CANON-TECNICA"]);
+  var IMPACTO = { grave: 3, media: 1, leve: 0.25 };
+  var oc = (critico, codigo, severidade, frase, evidencia, motivo, extra = {}) => ({ codigo, critico, severidade, evidencia: String(evidencia || "").slice(0, 160), afetados: extra.afetados || [], motivo, correcao: extra.correcao ?? null, impacto: IMPACTO[severidade], rejeitar: !!extra.rejeitar || DURAS.has(codigo), confianca: extra.confianca ?? 0.7, dura: DURAS.has(codigo), dimensao: DIMENSAO_DO_CRITICO[critico], frase: frase ?? null });
+  var fr = (frases) => frases.map((f, i) => ({ ...f, i })).filter((f) => f.tipo !== "quebra" && f.tipo !== "titulo");
+  var OPOSTOS3 = [["aceso", "apagado"], ["aceso", "apagada"], ["acesa", "apagada"], ["aberto", "fechado"], ["aberta", "fechada"], ["cheio", "vazio"], ["cheia", "vazia"], ["seco", "molhado"], ["seca", "molhada"], ["quente", "frio"], ["silêncio", "barulho"]];
+  var IRREG_PERF = { fazer: "fez", dizer: "disse", trazer: "trouxe", poder: "pôde", querer: "quis", saber: "soube", pôr: "pôs", ver: "viu", vir: "veio", ter: "teve", estar: "esteve", ser: "foi", ir: "foi", dar: "deu", caber: "coube" };
+  var NOITE = /\b(noite|madrugada|luar|lua cheia|estrelas)\b/i;
+  var DIA_SOL = /\bsol (batia|entrava|queimava|do meio-dia|forte)\b/i;
+  function criticarCapitulo(cap6, est = {}) {
+    const F = fr(cap6.frases || []);
+    const texto = cap6.texto || F.map((f) => f.texto).join(" ");
+    const out = [];
+    for (const f of F) for (const o of criticoConcordancia(f.texto)) out.push(oc("gramatical", o.codigo, o.severidade, f.i, o.evidencia, o.motivo, { correcao: o.correcao, confianca: o.confianca }));
+    for (const e of errosDeForma(texto)) out.push(oc("gramatical", "GRAM-FORMA", "leve", null, e.exemplo, `${e.nome} (${e.n}×)`, { confianca: 0.8 }));
+    for (const f of F) for (const w of f.texto.toLowerCase().match(/[\p{L}]+/gu) || []) {
+      const l = lematizar(w);
+      if (l?.adivinhado && IRREG_PERF[l.lema] && l.tempo === "perfeito" && w !== IRREG_PERF[l.lema]) out.push(oc("morfologico", "MORF-IRREGULAR", "grave", f.i, w, `"${l.lema}" é irregular: o perfeito é "${IRREG_PERF[l.lema]}"`, { correcao: IRREG_PERF[l.lema], confianca: 0.85 }));
+    }
+    for (const f of F) {
+      const m = f.texto.match(/\b(o|a|de|em|que|e|para|com)\s+\1\b/i);
+      if (m) out.push(oc("sintatico", "SINT-DOBRADA", "media", f.i, m[0], "palavra funcional repetida em sequência", { correcao: m[1] }));
+      if (/[,;]\s*(e|mas|ou|que)\s*[.!?]$/.test(f.texto)) out.push(oc("sintatico", "SINT-PENDURADA", "media", f.i, f.texto.slice(-30), "conjunção sem a oração que ela anuncia"));
+      const ws = f.texto.match(/[\p{L}]+/gu) || [];
+      if (ws.length > 14 && f.tipo !== "fala" && !ws.some((w) => lematizar(w.toLowerCase())?.pessoa != null || /(ava|avam|ia|iam|ou|eu|iu|aram|eram|iram|ia|ão|á|é|ê)$/.test(w))) out.push(oc("sintatico", "SINT-SEM-VERBO", "leve", f.i, f.texto, "frase longa sem verbo reconhecível", { confianca: 0.4 }));
+    }
+    for (const f of F) {
+      const t2 = f.texto.toLowerCase();
+      for (const [a, b] of OPOSTOS3) if (new RegExp(`\\b${a}\\b`).test(t2) && new RegExp(`\\b${b}\\b`).test(t2) && !/\b(mas|ainda|antes|depois|agora|já|não|metade|quase)\b/.test(t2)) out.push(oc("semantico", "SEM-CONTRADICAO", "media", f.i, f.texto, `"${a}" e "${b}" na mesma frase sem mudança no meio`, { confianca: 0.5 }));
+    }
+    if (est.causal) {
+      const c = est.causal;
+      if (c.semCausaNoCap) out.push(oc("causal", "CAUSAL-SEM-CAUSA", "media", null, `${c.semCausaNoCap} acontecimento(s)`, "acontecimento importante sem causa nem motivação no grafo", { confianca: 0.6 }));
+      if (c.suspeitasNoCap) out.push(oc("causal", "CAUSAL-SUSPEITA", "media", null, `${c.suspeitasNoCap}`, "causa declarada entre agentes que não podiam saber um do outro", { confianca: 0.6 }));
+    }
+    if (est.eventosCap) {
+      const porCena = /* @__PURE__ */ new Map();
+      for (const e of est.eventosCap) {
+        if (!(e.instante.cena >= 0)) continue;
+        const t0 = e.instante.dia * 1440 + (e.instante.m || 0);
+        const x = porCena.get(e.instante.cena);
+        if (!x || t0 < x.t) porCena.set(e.instante.cena, { t: t0, id: e.id });
+      }
+      let ult = null;
+      for (const [, x] of [...porCena].sort((a, b) => a[0] - b[0])) {
+        if (ult != null && x.t < ult) out.push(oc("temporal", "TEMP-RETROCESSO", "grave", null, x.id, "cena posterior começa num instante anterior ao da cena anterior", { afetados: [x.id] }));
+        ult = Math.max(ult ?? x.t, x.t);
+      }
+    }
+    for (const f of F) if (DIA_SOL.test(f.texto) && NOITE.test(f.texto)) out.push(oc("temporal", "TEMP-LUZ", "media", f.i, f.texto, "sol forte e noite na mesma frase"));
+    for (const e of est.eventosCap || []) for (const v of e.violacoes || []) if (v === "livre_ou_dono") out.push(oc("continuidade", "CONT-POSSE", "leve", null, e.id, "objeto pego enquanto estava com outro dono", { afetados: [e.papeis?.objeto], confianca: 0.5, rejeitar: false }));
+    else out.push(oc("espacial", "ESP-PRECONDICAO", "grave", null, e.id, `pré-condição "${v}" violada`, { afetados: [e.id] }));
+    for (const m of est.misterios || []) if (m.revelacaoFinal ? m.revelacaoFinal.cap > cap6.numero : true) {
+      for (const f of F) if (f.tipo !== "fala" && m.textoVerdade && f.texto.includes(m.textoVerdade)) out.push(oc("epistemologico", "EPIST-REVELACAO-PRECOCE", "grave", f.i, f.texto, `a verdade de "${m.pergunta}" aparece antes da revelação`));
+    }
+    if (est.tracos) {
+      for (const f of F) if (f.tipo === "fala" && f.ato && est.tracos[f.quem]) {
+        const t2 = est.tracos[f.quem];
+        if (f.ato === "mentir" && t2.honestidade > 0.72) out.push(oc("psicologico", "PSI-MENTIRA-HONESTA", "media", f.i, f.texto, "personagem muito honesto mentindo sem motivo registrado", { afetados: [f.quem] }));
+        if (f.ato === "consolar" && t2.empatia < 0.22) out.push(oc("psicologico", "PSI-CONSOLO-FRIO", "media", f.i, f.texto, "personagem sem empatia consolando", { afetados: [f.quem] }));
+        if (f.ato === "ameacar" && t2.agressividade < 0.2) out.push(oc("psicologico", "PSI-AMEACA-MANSA", "media", f.i, f.texto, "personagem pouco agressivo ameaçando", { afetados: [f.quem] }));
+      }
+    }
+    for (let k = 0; k < F.length; k++) {
+      const a = F[k];
+      if (a.tipo !== "emocao" || a.valencia == null) continue;
+      const j = F.slice(k + 1, k + 3).find((b) => b.tipo === "emocao" && b.quem === a.quem && b.valencia != null);
+      if (j && Math.sign(j.valencia) !== Math.sign(a.valencia) && Math.abs(j.valencia - a.valencia) > 1 && !F.slice(k + 1, F.indexOf(j)).some((x) => ["nucleo", "obstaculo", "interferencia", "consequencia", "fala"].includes(x.tipo))) out.push(oc("emocional", "EMO-SALTO", "media", j.i, j.texto, `${a.emocao} → ${j.emocao} sem nada acontecer entre as duas`, { afetados: [a.quem] }));
+    }
+    if (!F.some((f) => f.tipo === "nucleo")) out.push(oc("narrativo", "NARR-SEM-DESFECHO", "media", null, cap6.titulo || "", "capítulo sem nenhum desfecho (núcleo)"));
+    if (est.contratosCap) {
+      const mortas = est.contratosCap.filter((c) => c.morta).length;
+      if (mortas) out.push(oc("narrativo", "NARR-CENA-MORTA", "leve", null, `${mortas} cena(s)`, "cena que não mudou nada (mundo, relação, conhecimento, emoção, objetivo)", { confianca: 0.6 }));
+    }
+    {
+      let run = 1;
+      for (let k = 1; k < F.length; k++) {
+        const a = (F[k - 1].texto.match(/\S+/g) || []).length, b = (F[k].texto.match(/\S+/g) || []).length;
+        run = Math.abs(a - b) <= 2 && F[k].tipo !== "fala" ? run + 1 : 1;
+        if (run === 6) out.push(oc("estilistico", "ESTI-MONOTONIA", "leve", F[k].i, F[k].texto, "seis frases seguidas do mesmo tamanho", { confianca: 0.6 }));
+      }
+    }
+    for (let k = 2; k < F.length; k++) {
+      const w = (x) => (x.texto.match(/^[\p{L}]+/u) || [""])[0];
+      if (w(F[k]) && w(F[k]) === w(F[k - 1]) && w(F[k]) === w(F[k - 2]) && !/^(—|Ele|Ela)$/.test(w(F[k])) && F[k].tipo !== "fala") out.push(oc("estilistico", "ESTI-COMECO", "leve", F[k].i, F[k].texto, `três frases seguidas começando com "${w(F[k])}"`));
+    }
+    {
+      const mente = (texto.match(/\b\p{L}+mente\b/gu) || []).length, pal = (texto.match(/\S+/g) || []).length;
+      if (pal && mente / pal > 0.012) out.push(oc("estilistico", "ESTI-MENTE", "leve", null, `${mente} em ${pal} palavras`, "advérbios em -mente demais"));
+    }
+    for (const f of F) if (f.quem && est.mortosAntes?.has(f.quem) && ["acao", "fala"].includes(f.tipo) && !f.paralela) out.push(oc("canonico", "CANON-MORTO", "grave", f.i, f.texto, "personagem morto age ou fala", { afetados: [f.quem] }));
+    if (est.controle) {
+      for (const f of F) for (const [tec, nivel] of Object.entries(est.controle)) if (nivel === 0 && f.quem === "G" && new RegExp(`\\b(usou|disparou|lançou) o ${tec}\\b`).test(f.texto)) out.push(oc("canonico", "CANON-TECNICA", "grave", f.i, f.texto, `"${tec}" usado antes de ser dominado`));
+    }
+    for (let k = 1; k < F.length; k++) {
+      const v = validarConectivo(F[k].texto, F[k - 1], F[k], F.slice(Math.max(0, k - 4), k));
+      if (v.retirado) out.push(oc("discursivo", "DISC-CONECTIVO", "leve", F[k].i, F[k].texto, `"${v.conectivo}" pede ${v.relacao ? "outra relação que não " + v.relacao : "uma relação que não existe"}`, { correcao: v.texto }));
+    }
+    for (const f of F) {
+      const m = /^(\p{Lu}\p{Ll}+) [^;]+; enquanto isso, (\p{Lu}\p{Ll}+)/u.exec(f.texto);
+      if (m && m[1] === m[2]) out.push(oc("discursivo", "DISC-SIMULTANEO", "media", f.i, f.texto, '"enquanto isso" ligando o mesmo sujeito'));
+    }
+    {
+      const janela = [];
+      const comuns = /^(enquanto|ninguém|alguém|alguma|algum|parecia|depois|sempre|ainda|porque|aquilo|naquela|naquele|corredor|devagar|pequeno|pequena)$/;
+      for (const f of F) {
+        const ws = (f.texto.match(/[\p{L}]{8,}/gu) || []).filter((w) => /^\p{Ll}/u.test(w));
+        for (const w of ws) {
+          if (janela.filter((x) => x === w).length >= 2 && !comuns.test(w) && !/(mente|ção|dade|ções)$/.test(w)) out.push(oc("lexical", "LEX-REPETIDA", "leve", f.i, w, `"${w}" pela terceira vez em poucas frases`, { confianca: 0.6 }));
+          janela.push(w);
+        }
+        while (janela.length > 25) janela.shift();
+      }
+    }
+    {
+      const vist = /* @__PURE__ */ new Set();
+      const jan = [];
+      for (const f of F) {
+        if (vist.has(f.texto) && f.tipo !== "fala") out.push(oc("repeticao", "REP-IDENTICA", "media", f.i, f.texto, "frase idêntica no mesmo capítulo"));
+        vist.add(f.texto);
+        const a = assinatura(f.texto, f);
+        if (a && jan.includes(a) && f.tipo !== "fala") out.push(oc("repeticao", "REP-SENTIDO", "leve", f.i, f.texto, "o mesmo sentido em frases próximas", { confianca: 0.6 }));
+        if (a) {
+          jan.push(a);
+          if (jan.length > 6) jan.shift();
+        }
+      }
+    }
+    const linhas = texto;
+    for (const o of criticoDialogo(linhas)) out.push(oc("dialogos", o.codigo, o.severidade, null, o.evidencia, o.motivo, { confianca: o.confianca }));
+    {
+      let run = 0, quem = null;
+      for (const f of F) {
+        if (f.tipo === "fala") {
+          run = f.quem === quem ? run + 1 : 1;
+          quem = f.quem;
+          if (run === 4) out.push(oc("dialogos", "DIAL-MONOLOGO", "leve", f.i, f.texto, "quatro falas seguidas do mesmo personagem"));
+        } else if (f.tipo !== "acao") {
+          run = 0;
+          quem = null;
+        }
+      }
+    }
+    {
+      const tags = F.filter((f) => f.tipo === "fala").map((f) => (/—\s*([\p{Ll} ]+?)\s+\p{Lu}/u.exec(f.texto.split(" — ").slice(1).join(" — ") ? " — " + f.texto.split(" — ").slice(1).join(" — ") : "") || [])[1]);
+      for (let k = 2; k < tags.length; k++) if (tags[k] && tags[k] === tags[k - 1] && tags[k] === tags[k - 2] && tags[k] !== "disse") out.push(oc("dialogos", "DIAL-TAG", "leve", null, tags[k], `"${tags[k]}" três vezes seguidas`));
+    }
+    {
+      let run = 0;
+      for (const f of F) {
+        run = ["descricao", "ambiente", "sumario"].includes(f.tipo) ? run + 1 : 0;
+        if (run === 6) out.push(oc("relevancia", "RELEV-ENCHIMENTO", "media", f.i, f.texto, "seis frases seguidas de descrição sem ação, fala ou acontecimento"));
+      }
+    }
+    {
+      const ex = /* @__PURE__ */ new Map();
+      for (const f of F) if (f.tipo === "exposicao" && f.fonte) {
+        if (ex.has(f.fonte)) out.push(oc("informacao", "INFO-REEXPOSICAO", "media", f.i, f.texto, `"${f.fonte}" exposto de novo no mesmo capítulo`));
+        ex.set(f.fonte, f.i);
+      }
+    }
+    if (est.misteriosInconsistentes) out.push(oc("informacao", "INFO-REVELACAO-SEM-PISTA", "grave", null, `${est.misteriosInconsistentes}`, "revelação sem as pistas antes"));
+    if (est.ausentesSemReparo) out.push(oc("continuidade", "CONT-AUSENTE", "media", null, `${est.ausentesSemReparo}`, "fala de personagem ausente sem chegada narrada"));
+    if (est.narrador !== "onisciente") {
+      for (const f of F) if (f.quem && f.quem !== "G" && !f.paralela && (f.tipo === "emocao" && ["nomeada", "corpo"].includes(f.modo) || f.tipo === "interior")) out.push(oc("perspectiva", "PERSP-INTERIOR-ALHEIO", "grave", f.i, f.texto, "o narrador limitado contou o que outro personagem sente por dentro", { afetados: [f.quem] }));
+    }
+    {
+      const pl = cap6.plano || [];
+      for (let k = 0; k < pl.length; k++) for (const [a, b] of PRECEDE) if (pl[k] === b && pl.includes(a) && !pl.slice(0, k).includes(a)) out.push(oc("planejamento", "PLAN-PRECEDENCIA", "leve", null, `${b} antes de ${a}`, "cena fora da ordem causal", { confianca: 0.5 }));
+    }
+    if (est.pendenciasVencidas) out.push(oc("pendencias", "PEND-VENCIDA", "leve", null, `${est.pendenciasVencidas}`, "pendência passou do prazo sem resolução nem abandono narrado"));
+    if (est.abandonadas) out.push(oc("pendencias", "PEND-ABANDONADA", "media", null, `${est.abandonadas}`, "preparação relevante abandonada"));
+    {
+      const FF = cap6.frases || [];
+      FF.forEach((f, k) => {
+        const q = FF[k - 1], n = FF[k + 1];
+        if (f.cena && k > 0 && q && q.tipo !== "quebra" && q.tipo !== "titulo" && !(q.tipo === "transicao")) out.push(oc("transicoes", "TRANS-ORDEM", "leve", k, f.texto, "abertura de cena no meio de outra cena, sem quebra", { confianca: 0.5 }));
+        if (f.tipo === "fala" && q?.tipo !== "fala" && n?.tipo !== "fala" && !/\?/.test(f.texto)) out.push(oc("dialogos", "DIAL-FALA-SOLTA", "leve", k, f.texto, "fala isolada, sem troca antes nem depois", { confianca: 0.4 }));
+      });
+    }
+    {
+      const DET3 = { o: "m", a: "f", um: "m", uma: "f", do: "m", da: "f", no: "m", na: "f", pelo: "m", pela: "f", ao: "m", "à": "f" };
+      const re = /\b(o|a|um|uma|do|da|no|na|pelo|pela|ao|à) (\p{Ll}{3,})\b/gu;
+      const cont = /* @__PURE__ */ new Map();
+      const visto = [];
+      for (const f of F) {
+        if (f.tipo === "fala") continue;
+        for (const m of f.texto.matchAll(re)) {
+          const n = m[2];
+          if (/(ndo|ar|er|ir|ou|eu|iu|ava|ia|mente)$/.test(n) || /^(não|mais|menos|cada|qual|tal|ponto|partir|fim|respeito|pé|cavalo|sós|esmo|gente|ser|toa|vez|meio)$/.test(n)) continue;
+          const g = DET3[m[1]];
+          const c = cont.get(n) || { m: 0, f: 0 };
+          c[g]++;
+          cont.set(n, c);
+          visto.push([f.i, n, g, m[0]]);
+        }
+      }
+      for (const [i, n, g, ev] of visto) {
+        if (/^(a|à) /.test(ev)) continue;
+        const c = cont.get(n);
+        const out0 = g === "m" ? "f" : "m";
+        if (c[out0] >= 3 && c[g] === 1) out.push(oc("gramatical", "GRAM-GENERO", "grave", i, ev, `"${n}" aparece ${c[out0]} vezes com o outro gênero no capítulo`, { correcao: ev.replace(/^\S+/, (d) => Object.keys(DET3).find((k) => DET3[k] === out0 && k[0] === d[0] && k.length === d.length) || d), confianca: 0.75 }));
+      }
+    }
+    for (let k = 1; k < (cap6.frases || []).length; k++) {
+      const q = cap6.frases[k - 1], f = cap6.frases[k];
+      if (q.tipo === "quebra" && f && /^(Ele|Ela)\b/.test(f.texto)) out.push(oc("transicoes", "TRANS-PRONOME", "media", k, f.texto, "cena começa com pronome: o leitor não sabe de quem", { correcao: "nome" }));
+    }
+    return out;
+  }
+  function resumirCriticas(ocs, palavras4 = 1) {
+    const porCodigo = {}, porCritico = Object.fromEntries(CRITICOS.map((c) => [c, 0]));
+    for (const o of ocs) {
+      porCodigo[o.codigo] = (porCodigo[o.codigo] || 0) + 1;
+      porCritico[o.critico] = (porCritico[o.critico] || 0) + 1;
+    }
+    return { total: ocs.length, porCodigo, porCritico, duras: ocs.filter((o) => o.dura).length, graves: ocs.filter((o) => o.severidade === "grave").length, impactoPorMil: +(1e3 * ocs.reduce((a, o) => a + o.impacto, 0) / Math.max(1, palavras4)).toFixed(2), exemplos: ocs.filter((o) => o.severidade !== "leve").slice(0, 10) };
+  }
+
+  // engine/src/pontuacao.js
+  var PESOS_INICIAIS = { causal: 18, continuidade: 17, personagens: 15, naturalidade: 15, coesao: 10, dialogos: 8, relevancia: 7, emocional: 5, diversidade: 5 };
+  var NOMES_DIMENSAO = { causal: "coerência causal", continuidade: "continuidade e consistência", personagens: "personagens e motivações", naturalidade: "naturalidade linguística", coesao: "coesão textual", dialogos: "qualidade dos diálogos", relevancia: "relevância narrativa", emocional: "impacto emocional", diversidade: "diversidade" };
+  var lim2 = (x) => Math.max(0, Math.min(100, x));
+  var FUNCIONAIS = /* @__PURE__ */ new Set(["nucleo", "obstaculo", "fala", "interferencia", "consequencia", "orientacao", "pista", "aposta", "sequela", "pendencia", "exposicao", "incidente", "memoria"]);
+  function pontuarCapitulo(cap6, { est = {}, ocorrencias = null, pesos = PESOS_INICIAIS } = {}) {
+    const ocs = ocorrencias || criticarCapitulo(cap6, est);
+    const F = (cap6.frases || []).filter((f) => f.tipo !== "quebra");
+    const texto = cap6.texto || F.map((f) => f.texto).join(" ");
+    const m = medirTexto(texto);
+    const pal = Math.max(1, m.palavras);
+    const pena = (dim) => {
+      const os = ocs.filter((o) => o.dimensao === dim);
+      const p = os.reduce((a, o) => a + o.impacto, 0) * 1e3 / pal;
+      return { p, os };
+    };
+    const D2 = {};
+    const mot = (d, s) => D2[d].motivos.push(s);
+    const nova = (d, base2, motivo) => {
+      D2[d] = { nota: base2, motivos: [motivo] };
+      const { p, os } = pena(d);
+      if (p) {
+        const q = Math.min(60, p * 8);
+        D2[d].nota -= q;
+        mot(d, `${os.length} ocorrência(s) dos críticos (${[...new Set(os.map((o) => o.codigo))].slice(0, 4).join(", ")}): −${q.toFixed(1)}`);
+      }
+      D2[d].nota = +lim2(D2[d].nota).toFixed(1);
+    };
+    {
+      const c = est.causal || {};
+      const base2 = c.significativosNoCap ? 100 * (1 - (c.semCausaNoCap || 0) / c.significativosNoCap) : 85;
+      nova("causal", base2, c.significativosNoCap ? `${c.significativosNoCap - (c.semCausaNoCap || 0)} de ${c.significativosNoCap} acontecimentos com causa` : "sem dados do grafo: base 85");
+    }
+    nova("continuidade", 100, "parte de 100 e perde por contradição de tempo, lugar, posse, cânone e conhecimento");
+    {
+      const comAto = F.filter((f) => f.tipo === "fala" && f.ato).length, falas = F.filter((f) => f.tipo === "fala").length;
+      nova("personagens", 85 + (falas ? 15 * comAto / falas : 7.5), falas ? `${comAto} de ${falas} falas com intenção (ato de fala) definida` : "capítulo sem falas");
+    }
+    {
+      const q = avaliarQualidade(texto, { semCriticos: true });
+      nova("naturalidade", q.base, `medidas contra a faixa de prosa humana: ${q.base}`);
+    }
+    {
+      const j = F.filter((f) => f.juncao).length;
+      const ecoOk = m.eco <= FAIXA_HUMANA.eco[1] ? 100 : Math.max(40, 100 - (m.eco - FAIXA_HUMANA.eco[1]) * 15);
+      nova("coesao", ecoOk, `eco entre frases vizinhas ${m.eco?.toFixed?.(2) ?? m.eco} (faixa ${FAIXA_HUMANA.eco.join("–")})${j ? `; ${j} junções com relação` : ""}`);
+    }
+    {
+      const falas = F.filter((f) => f.tipo === "fala");
+      let perg = 0, resp = 0;
+      for (let k = 0; k < F.length; k++) if (F[k].tipo === "fala" && /\?(\s*—|$)/.test(F[k].texto)) {
+        perg++;
+        if (F.slice(k + 1, k + 4).some((g) => g.tipo === "fala" && g.quem !== F[k].quem || /desvio|pergunta|respond/.test((g.fonte || "") + g.texto))) resp++;
+      }
+      const atos = new Set(falas.map((f) => f.ato).filter(Boolean)).size;
+      nova("dialogos", falas.length ? 55 + 30 * (perg ? resp / perg : 1) + Math.min(15, atos * 1.5) : 75, falas.length ? `${resp} de ${perg} perguntas respondidas; ${atos} atos de fala diferentes` : "capítulo sem diálogo: neutro (75)");
+    }
+    {
+      const fun = F.filter((f) => FUNCIONAIS.has(f.tipo)).length;
+      const fr2 = fun / Math.max(1, F.length);
+      nova("relevancia", 60 + Math.min(40, fr2 * 160), `${(100 * fr2).toFixed(0)}% das frases com função narrativa (desfecho, obstáculo, fala, consequência…)`);
+    }
+    {
+      const em = F.filter((f) => f.tipo === "emocao" || f.emocao);
+      const dens = em.length / Math.max(1, F.length);
+      const vals = em.map((f) => f.valencia).filter((v) => v != null);
+      const amp = vals.length ? Math.max(...vals) - Math.min(...vals) : 0;
+      const base2 = (dens >= 0.03 && dens <= 0.15 ? 70 : dens < 0.03 ? 40 + dens * 1e3 : Math.max(40, 70 - (dens - 0.15) * 200)) + Math.min(30, amp * 15);
+      nova("emocional", base2, `${(100 * dens).toFixed(1)}% de frases de emoção; amplitude de valência ${amp.toFixed(2)}`);
+    }
+    {
+      const r = repeticaoSemantica(cap6.frases || []);
+      const mt = m.mattr >= FAIXA_HUMANA.mattr[0] ? 100 : Math.max(50, 100 - (FAIXA_HUMANA.mattr[0] - m.mattr) * 600);
+      nova("diversidade", mt - Math.min(30, r.porMil * 2), `variedade ${m.mattr?.toFixed?.(3)} (sem bônus acima da faixa ${FAIXA_HUMANA.mattr.join("–")}); repetição de sentido ${r.porMil}‰`);
+    }
+    const somaP = Object.values(pesos).reduce((a, x) => a + x, 0);
+    let total = Object.entries(pesos).reduce((a, [d, w]) => a + w * (D2[d]?.nota ?? 0), 0) / somaP;
+    const duras = ocs.filter((o) => o.dura);
+    const teto = duras.length ? Math.max(30, 60 - 5 * (duras.length - 1)) : 100;
+    total = Math.min(total, teto);
+    return { total: +total.toFixed(1), teto, duras: duras.length, motivoTeto: duras.length ? `restrição obrigatória violada (${[...new Set(duras.map((o) => o.codigo))].join(", ")}): teto ${teto}` : null, dimensoes: D2, pesos, ocorrencias: ocs };
+  }
+  var ESTRAGOS = {
+    embaralhar: (F, rnd) => {
+      const a = [...F];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(rnd() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    },
+    concordancia: (F, rnd) => F.map((f) => f.tipo !== "fala" && rnd() < 0.15 ? { ...f, texto: f.texto.replace(/\b(o|a) (\p{Ll}{4,}(?:o|a|e|em|ão|z|r|l))\b/u, (m0, d, n) => `${d === "o" ? "a" : "o"} ${n}`).replace(/\b(A|O) (\p{Ll}+) (ficava|estava|era|parecia) (\p{Ll}+?)(o|a)\b/u, (m0, art2, n, v, adj, g) => `${art2} ${n} ${v} ${adj}${g === "o" ? "a" : "o"}`).replace(/\b(os|as) (\p{Ll}+s) (ficava|estava|era)\b/u, "$1 $2 $3") } : f),
+    duplicar: (F, rnd) => F.flatMap((f) => f.tipo !== "fala" && f.tipo !== "quebra" && rnd() < 0.12 ? [f, { ...f }] : [f]),
+    semResposta: (F) => F.filter((f, i) => !(f.tipo === "fala" && F[i - 1]?.tipo === "fala" && /\?(\s*—|$)/.test(F[i - 1].texto))),
+    inchar: (F) => [...F, ...F.filter((f) => f.tipo === "descricao" || f.tipo === "acao").slice(0, 40).map((f) => ({ ...f }))],
+    vocabularioRaro: (F, rnd) => {
+      const raras = ["inefável", "umbráculo", "pervicaz", "cerúleo", "nefelibata", "idiossincrático", "quimérico", "perene", "lânguido", "efêmero"];
+      return F.map((f) => rnd() < 0.3 ? { ...f, texto: f.texto.replace(/\b(\p{Ll}{5,})\b/u, () => raras[Math.floor(rnd() * raras.length)]) } : f);
+    }
+  };
+  var montarTexto = (F) => F.map((f) => f.texto).join(" ");
+  function calibrar(caps, { rnd = Math.random, pesos = PESOS_INICIAIS, est = () => ({}), busca = 3e3 } = {}) {
+    const D2 = Object.keys(pesos);
+    const dims = [...D2, "total", "antigo"];
+    const ganhos = {};
+    const n = {};
+    const pares = {};
+    for (const [nome, estragar] of Object.entries(ESTRAGOS)) {
+      ganhos[nome] = Object.fromEntries(dims.map((d) => [d, 0]));
+      n[nome] = 0;
+      pares[nome] = [];
+      for (const c of caps) {
+        const orig = pontuarCapitulo(c, { est: est(c), pesos });
+        const F2 = estragar(c.frases, rnd);
+        const c2 = { ...c, frases: F2, texto: montarTexto(F2) };
+        const ruim = pontuarCapitulo(c2, { est: est(c), pesos });
+        const ant = [avaliarQualidade(c.texto).nota, avaliarQualidade(c2.texto).nota];
+        n[nome]++;
+        pares[nome].push([D2.map((d) => orig.dimensoes[d].nota), D2.map((d) => ruim.dimensoes[d].nota), orig.teto, ruim.teto]);
+        for (const d of D2) ganhos[nome][d] += orig.dimensoes[d].nota > ruim.dimensoes[d].nota ? 1 : orig.dimensoes[d].nota === ruim.dimensoes[d].nota ? 0.5 : 0;
+        ganhos[nome].total += orig.total > ruim.total ? 1 : orig.total === ruim.total ? 0.5 : 0;
+        ganhos[nome].antigo += ant[0] > ant[1] ? 1 : ant[0] === ant[1] ? 0.5 : 0;
+      }
+    }
+    const auc = Object.fromEntries(Object.entries(ganhos).map(([e, g]) => [e, Object.fromEntries(Object.entries(g).map(([d, v]) => [d, +(v / n[e]).toFixed(3)]))]));
+    const disc = Object.fromEntries(D2.map((d) => [d, Object.values(auc).reduce((a, x) => a + (x[d] - 0.5), 0) / Object.keys(auc).length]));
+    const somaP = D2.reduce((a, d) => a + pesos[d], 0);
+    const aucDe = (w) => {
+      const sw2 = w.reduce((a, x) => a + x, 0);
+      const r = {};
+      for (const [e, ps] of Object.entries(pares)) {
+        let g = 0;
+        for (const [o, b, to, tb] of ps) {
+          const so = Math.min(to, o.reduce((a, x, k) => a + x * w[k], 0) / sw2), sb = Math.min(tb, b.reduce((a, x, k) => a + x * w[k], 0) / sw2);
+          g += so > sb + 1e-9 ? 1 : Math.abs(so - sb) <= 1e-9 ? 0.5 : 0;
+        }
+        r[e] = g / ps.length;
+      }
+      return r;
+    };
+    const objetivo = (w) => {
+      const a = Object.values(aucDe(w));
+      const dist = D2.reduce((s, d, k) => s + Math.abs(Math.log(w[k] / pesos[d])), 0) / D2.length;
+      return Math.min(...a) + 0.25 * a.reduce((x, y) => x + y, 0) / a.length - 0.02 * dist;
+    };
+    let melhor = D2.map((d) => pesos[d]);
+    let vMelhor = objetivo(melhor);
+    const inicial = { auc: aucDe(melhor), objetivo: vMelhor };
+    for (let it = 0; it < busca; it++) {
+      const base2 = it % 3 === 0 ? D2.map((d) => pesos[d]) : melhor;
+      const w = base2.map((x, k) => Math.min(3 * pesos[D2[k]], Math.max(pesos[D2[k]] / 3, x * Math.exp((rnd() - 0.5) * (it < busca / 2 ? 1.6 : 0.6)))));
+      const v = objetivo(w);
+      if (v > vMelhor) {
+        vMelhor = v;
+        melhor = w;
+      }
+    }
+    const sw = melhor.reduce((a, x) => a + x, 0);
+    const pesosCalibrados = Object.fromEntries(D2.map((d, k) => [d, +(melhor[k] * somaP / sw).toFixed(2)]));
+    const aucCal = aucDe(D2.map((d) => pesosCalibrados[d]));
+    for (const e of Object.keys(auc)) auc[e].totalCalibrado = +aucCal[e].toFixed(3);
+    return { auc, discriminacao: disc, pesosCalibrados, objetivo: { inicial: +inicial.objetivo.toFixed(3), calibrado: +vMelhor.toFixed(3) } };
+  }
+
+  // engine/src/revisao.js
+  var COM_EVENTO = /* @__PURE__ */ new Set(["nucleo", "consequencia", "interferencia", "pista", "obstaculo", "aposta", "pendencia", "orientacao", "exposicao", "memoria", "incidente", "quebra", "titulo"]);
+  var DESVIOS = ["A pergunta ficou no ar.", "Ninguém respondeu.", "A pergunta ficou sem resposta.", "O silêncio respondeu pela outra parte.", "Não houve resposta, só um gesto vago."];
+  var PASSOS = ["estrutura semântica", "regras do mundo", "agentes", "causalidade", "continuidade", "discurso", "realização", "gramática", "correferência", "redundâncias", "transições", "naturalidade", "diálogos", "reavaliação", "versão final"];
+  function revisarCapitulo(cap6, { est = {}, montar, P: P2 = {}, maxRodadas = 3, orcamentoRemocao = 0.015 } = {}) {
+    let frases = cap6.frases.map((f) => ({ ...f }));
+    const palavras4 = (fs) => fs.reduce((a, f) => a + (f.texto.match(/\S+/g) || []).length, 0);
+    const pal0 = palavras4(frases);
+    let removidas = 0;
+    const avaliar2 = (fs) => {
+      const c = { ...cap6, frases: fs, texto: montar(fs) };
+      const ocs = criticarCapitulo(c, est);
+      return { p: pontuarCapitulo(c, { est, ocorrencias: ocs }), ocs };
+    };
+    let atual = avaliar2(frases);
+    const antes = atual.p;
+    const edicoes = [];
+    const validacoes = {};
+    const porPasso = { "estrutura semântica": ["narrativo", "relevancia"], "regras do mundo": ["canonico", "espacial"], agentes: ["psicologico", "emocional"], causalidade: ["causal", "planejamento"], continuidade: ["continuidade", "temporal", "epistemologico"], discurso: ["discursivo", "transicoes", "perspectiva"] };
+    for (const [passo, crs] of Object.entries(porPasso)) validacoes[passo] = atual.ocs.filter((o) => crs.includes(o.critico)).map((o) => o.codigo);
+    let rodadas = 0, convergiu = false;
+    while (rodadas < maxRodadas) {
+      rodadas++;
+      const ed = [];
+      const novo = frases.map((f) => ({ ...f }));
+      const remover = /* @__PURE__ */ new Set();
+      const inserir = [];
+      for (const o of atual.ocs) {
+        const k = o.frase;
+        const f = k != null ? novo[k] : null;
+        if (f && o.correcao && ["GRAM-GENERO", "GRAM-NUMERO", "MORF-IRREGULAR"].includes(o.codigo) && f.texto.includes(o.evidencia.split(" ").length > 1 ? o.evidencia : o.evidencia)) {
+          const depois = o.codigo === "MORF-IRREGULAR" ? f.texto.replace(new RegExp(`\\b${o.evidencia}\\b`), o.correcao) : f.texto.replace(o.evidencia, o.correcao);
+          if (depois !== f.texto) {
+            ed.push({ passo: "gramática", op: "corrigir", frase: k, antes: f.texto, depois, codigo: o.codigo });
+            f.texto = depois;
+          }
+        }
+        if (f && o.codigo === "SINT-DOBRADA") {
+          const depois = f.texto.replace(new RegExp(`\\b(${o.correcao})\\s+\\1\\b`, "i"), "$1");
+          if (depois !== f.texto) {
+            ed.push({ passo: "gramática", op: "corrigir", frase: k, antes: f.texto, depois, codigo: o.codigo });
+            f.texto = depois;
+          }
+        }
+        if (f && o.codigo === "TRANS-PRONOME" && f.quem && P2[f.quem]) {
+          const depois = f.texto.replace(/^(Ele|Ela)\b/, P2[f.quem].nome);
+          if (depois !== f.texto) {
+            ed.push({ passo: "correferência", op: "substituir", frase: k, antes: f.texto, depois, codigo: o.codigo });
+            f.texto = depois;
+          }
+        }
+        if (f && ["REP-IDENTICA", "REP-SENTIDO"].includes(o.codigo) && !COM_EVENTO.has(f.tipo) && !f.evento && f.tipo !== "fala" && !remover.has(k)) {
+          const w = (f.texto.match(/\S+/g) || []).length;
+          if ((removidas + w) / pal0 <= orcamentoRemocao) {
+            remover.add(k);
+            removidas += w;
+            ed.push({ passo: "redundâncias", op: "remover", frase: k, antes: f.texto, depois: null, codigo: o.codigo });
+          }
+        }
+        if (f && o.codigo === "DISC-CONECTIVO" && o.correcao && o.correcao !== f.texto) {
+          ed.push({ passo: "transições", op: "substituir", frase: k, antes: f.texto, depois: o.correcao, codigo: o.codigo });
+          f.texto = o.correcao;
+        }
+      }
+      for (let k = 0; k < novo.length; k++) {
+        const f = novo[k];
+        if (f.tipo !== "fala" || !/\?(\s*—|$)/.test(f.texto) || /\b(né|não é|hein|certo)\?/.test(f.texto)) continue;
+        const prox = novo.slice(k + 1, k + 3).filter((g) => !remover.has(novo.indexOf(g)));
+        const ok = prox.some((g) => g.tipo === "fala" && g.quem !== f.quem) || /pergunta|respond|desvi|gesto vago|silêncio/.test((prox[0]?.texto || "").split(/[.!?]/)[0]);
+        if (!ok) {
+          const t2 = DESVIOS[(k + cap6.numero) % DESVIOS.length];
+          inserir.push([k, { texto: t2, tipo: "acao", quem: null, funcao: "representar", fonte: "revisão: desvio de pergunta", revisao: true }]);
+          ed.push({ passo: "diálogos", op: "inserir", frase: k + 1, antes: null, depois: t2, codigo: "DIAL-SEM-RESPOSTA" });
+        }
+      }
+      if (!ed.length) {
+        convergiu = true;
+        rodadas--;
+        break;
+      }
+      let fs = novo.filter((_, k) => !remover.has(k));
+      for (const [k, nf] of inserir.sort((a, b) => b[0] - a[0])) {
+        const pos = fs.indexOf(novo[k]);
+        if (pos >= 0) fs.splice(pos + 1, 0, nf);
+      }
+      const tent = avaliar2(fs);
+      if (tent.p.total + 1e-9 < atual.p.total || tent.p.duras > atual.p.duras) {
+        edicoes.push(...ed.map((e) => ({ ...e, revertida: true })));
+        convergiu = true;
+        break;
+      }
+      const ganho = tent.p.total - atual.p.total;
+      frases = fs;
+      atual = tent;
+      edicoes.push(...ed.map((e) => ({ ...e, rodada: rodadas })));
+      if (ganho < 0.05) {
+        convergiu = true;
+        break;
+      }
+    }
+    const texto = montar(frases);
+    return { frases, texto, edicoes, rodadas, antes: { total: antes.total, duras: antes.duras }, depois: { total: atual.p.total, duras: atual.p.duras }, pontuacao: atual.p, criticas: resumirCriticas(atual.ocs, palavras4(frases)), validacoes, convergiu, palavrasRemovidas: removidas };
+  }
+  function selecionar(gerar, avaliar2, { complexidade = 0.3, min = 2, max = 8 } = {}) {
+    const n = Math.max(min, Math.min(max, Math.round(min + complexidade * (max - min))));
+    const cands = [];
+    for (let i = 0; i < n; i++) {
+      const t2 = gerar();
+      if (t2 && !cands.includes(t2)) cands.push(t2);
+    }
+    if (!cands.length) return { melhor: null, gerados: 0, notas: [] };
+    const notas = cands.map((t2) => avaliar2(t2));
+    let b = 0;
+    for (let i = 1; i < cands.length; i++) if (notas[i] > notas[b]) b = i;
+    return { melhor: cands[b], nota: notas[b], gerados: cands.length, notas };
+  }
+
+  // engine/src/dados/calibracao.js
+  var VERSAO_CALIBRACAO = "v1 · 16 capítulos · sementes p,gojo,s5,s6";
+  var PESOS_CALIBRADOS = { "causal": 19.37, "continuidade": 13.71, "personagens": 13.54, "naturalidade": 5.43, "coesao": 22.4, "dialogos": 2.28, "relevancia": 14.44, "emocional": 4.74, "diversidade": 4.1 };
+  var AUC = { "embaralhar": { "causal": 0.5, "continuidade": 0.5, "personagens": 0.531, "naturalidade": 0, "coesao": 1, "dialogos": 1, "relevancia": 0.5, "emocional": 0.5, "diversidade": 0.063, "total": 0.688, "antigo": 0, "totalCalibrado": 0.875 }, "concordancia": { "causal": 0.5, "continuidade": 0.5, "personagens": 0.5, "naturalidade": 1, "coesao": 0.5, "dialogos": 0.406, "relevancia": 0.5, "emocional": 0.5, "diversidade": 0.063, "total": 1, "antigo": 0.094, "totalCalibrado": 1 }, "duplicar": { "causal": 0.375, "continuidade": 0.5, "personagens": 0.5, "naturalidade": 1, "coesao": 1, "dialogos": 0.063, "relevancia": 0.844, "emocional": 0.375, "diversidade": 1, "total": 1, "antigo": 1, "totalCalibrado": 1 }, "semResposta": { "causal": 0.5, "continuidade": 0.5, "personagens": 0.563, "naturalidade": 0.75, "coesao": 0.875, "dialogos": 0.969, "relevancia": 0.875, "emocional": 0, "diversidade": 0.719, "total": 0.906, "antigo": 0.594, "totalCalibrado": 1 }, "inchar": { "causal": 0.375, "continuidade": 0.5, "personagens": 0.5, "naturalidade": 1, "coesao": 0.063, "dialogos": 0, "relevancia": 0.938, "emocional": 1, "diversidade": 1, "total": 1, "antigo": 1, "totalCalibrado": 1 }, "vocabularioRaro": { "causal": 0.5, "continuidade": 0.5, "personagens": 0.5, "naturalidade": 0.438, "coesao": 0.5, "dialogos": 0.406, "relevancia": 0.5, "emocional": 0.5, "diversidade": 0.875, "total": 0.469, "antigo": 0, "totalCalibrado": 0.813 } };
+  var VALIDACAO = { "embaralhar": { "total": 0.875, "antigo": 0 }, "concordancia": { "total": 1, "antigo": 0 }, "duplicar": { "total": 1, "antigo": 1 }, "semResposta": { "total": 1, "antigo": 0.833 }, "inchar": { "total": 1, "antigo": 1 }, "vocabularioRaro": { "total": 0.792, "antigo": 0 } };
+
   // engine/src/tempo.js
   var MOMENTOS = {
     "Na manhã seguinte": { m: 3, dias: 1 },
@@ -15678,8 +16210,8 @@ N11.extincao 0.5: sumir desaparecer
   var ITER_DIAS = { "Nos dias seguintes": 2, "Durante aquela semana": 5, "Pelas manhãs": 2, "Por quase um mês": 26, "Naquele inverno": 40, "Ao longo dos dias": 2, "Por várias tardes seguidas": 3, "Enquanto a estação mudava": 30 };
   var ESTACOES = ["primavera", "verão", "outono", "inverno"];
   var horaDe = (m) => m <= 1 ? "noite" : m <= 4 ? "manha" : m <= 7 ? "tarde" : "noite";
-  function criarRelogio({ dia = 1, m = 2, diaDoAno = 80 } = {}) {
-    const r = { dia, m, diaDoAno, saltos: 0, corrigidas: 0, historico: [] };
+  function criarRelogio({ dia = 1, m = 2, diaDoAno = 80, semRetrocesso = false } = {}) {
+    const r = { dia, m, diaDoAno, saltos: 0, corrigidas: 0, retrocessosEvitados: 0, historico: [] };
     r.estacao = () => ESTACOES[Math.floor((r.diaDoAno + r.dia) % 365 / 91.25) % 4];
     r.hora = () => horaDe(r.m);
     r.cabe = (q) => {
@@ -15697,7 +16229,14 @@ N11.extincao 0.5: sumir desaparecer
         r.m = x.m ?? 3;
         r.saltos++;
       } else if (x.rel != null) r.m = Math.min(10, r.m + x.rel);
-      else r.m = x.m;
+      else {
+        if (semRetrocesso && x.m < r.m) {
+          r.dia++;
+          r.saltos++;
+          r.retrocessosEvitados++;
+        }
+        r.m = x.m;
+      }
       r.historico.push({ cap: cap6, q, dia: r.dia, m: r.m });
       if (r.historico.length > 300) r.historico.shift();
     };
@@ -17057,10 +17596,10 @@ N11.extincao 0.5: sumir desaparecer
       E2.O.tentativa(g, res2, cap6);
       const S = P2.G.nome;
       const T2 = [];
-      const lim2 = (t2) => t2.replace(/conseguiu conseguir /g, "conseguiu ").replace(/conseguisse conseguir /g, "conseguisse ");
+      const lim3 = (t2) => t2.replace(/conseguiu conseguir /g, "conseguiu ").replace(/conseguisse conseguir /g, "conseguisse ");
       if (g.central) {
         const D2 = DESFECHO_DA_OPERACAO[g.op] || DESFECHO_DA_OPERACAO._;
-        T2.push(lim2(esc2(D2[res2] || DESFECHO_DA_OPERACAO._[res2], "des" + g.op + res2).replace("{S}", S).replace("{X}", g.descricao)));
+        T2.push(lim3(esc2(D2[res2] || DESFECHO_DA_OPERACAO._[res2], "des" + g.op + res2).replace("{S}", S).replace("{X}", g.descricao)));
         const chave3 = "arco" + livro.n + "." + arco.n;
         if (res2 === "sim" || res2 === "simMas") {
           m.saga.prog[chave3] = (m.saga.prog[chave3] || 0) + 1;
@@ -17080,7 +17619,7 @@ N11.extincao 0.5: sumir desaparecer
           fecharArco(cap6);
         }
       } else {
-        T2.push(lim2(esc2(DESFECHO_DA_OPERACAO._[res2], "desApoio" + res2).replace("{S}", S).replace("{X}", g.descricao)));
+        T2.push(lim3(esc2(DESFECHO_DA_OPERACAO._[res2], "desApoio" + res2).replace("{S}", S).replace("{X}", g.descricao)));
         if (outro && P2[outro]) {
           const r = (_a = P2[outro].rel).G || (_a.G = { afeto: 0, confianca: 0, medo: 0, respeito: 0, rivalidade: 0 });
           const d = res2 === "sim" ? 1 : res2 === "naoEPior" ? -1 : 0;
@@ -17490,6 +18029,10 @@ N11.extincao 0.5: sumir desaparecer
     const DIV = criarDiversidade({ janela: 8 });
     const FOC = criarFocalizacao({ narrador: opcoes.narrador === "onisciente" ? "onisciente" : "limitado", focalizador: "G", distancia: opcoes.distanciaNarrativa ?? 0.4, rnd: gerador(String(opcoes.semente ?? "obra") + "|focal"), nomesFocal: [P2.G.nome, ...P2.G.apelidos || []] });
     const LING = { colocacoes: {}, sintaxe: 0, sintaxeTentativas: 0 };
+    const CRIT = { barradas: {}, capitulos: [], candidatos: { decisoes: 0, gerados: 0 }, revisao: { edicoes: {}, rodadas: 0, revertidas: 0, convergiu: 0, palavrasRemovidas: 0, porCodigo: {} } };
+    const SEGREDOS2 = [{ texto: "o mandante era o ancião Kiyoshi", revelado: () => !!NI.misterios.find((m) => m.id === "mandante")?.revelacaoFinal }];
+    const SELECAO = !!opcoes.selecaoCandidatos;
+    const PESOS_CRIT = opcoes.pesosCritica || PESOS_CALIBRADOS || PESOS_INICIAIS;
     const G2 = criarProsa(rnd, escolher2, {
       sentimento: () => AF.sentimentoAtual("G"),
       corpo: () => AF.corpoAtual("G"),
@@ -17503,7 +18046,7 @@ N11.extincao 0.5: sumir desaparecer
     const MW = criarMundo({ U, rnd: gerador(String(opcoes.semente ?? "obra") + "|mundo"), NOMES: null, nomesDe: nomesDoAmbiente, P: P2, genero: opcoes.genero || U.genero || "realista", ...opcoes.experimento?.capInv ? { capInv: opcoes.experimento.capInv } : {}, ...opcoes.experimento?.limiteCap ? { limiteCap: opcoes.experimento.limiteCap } : {} });
     const EXP = opcoes.experimento || {};
     sitRef = MW.sit;
-    const REL2 = criarRelogio();
+    const REL2 = criarRelogio({ semRetrocesso: !opcoes.experimento?.semCritica });
     const NARRADOR = opcoes.narrador === "onisciente" ? "onisciente" : "limitado";
     const RD = criarRede({ rnd });
     const resumoFrases = [];
@@ -17590,6 +18133,8 @@ N11.extincao 0.5: sumir desaparecer
       else CAS.observar(c + 1);
       garantirMisterio();
       const noticiasCap = /* @__PURE__ */ new Set();
+      const mortosNoInicio = new Set(Object.keys(P2).filter((k) => P2[k].vivo === false));
+      const ausentes0 = cont.falasDeAusentesSemReparo || 0;
       if (!EXP.semLinguagem) {
         DISC.novoCapitulo();
         DIV.novoCapitulo();
@@ -17730,6 +18275,16 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         if (!t2) return false;
         t2 = cap5(contrair4(t2.replace(/\s+/g, " ").replace(/\s([,.;:!?])/g, "$1").replace(/,\./g, ".").replace(/\.\./g, ".").trim()));
         if (!t2) return false;
+        if (!EXP.semCritica && !meta2.central && meta2.tipo !== "nucleo") {
+          if (meta2.quem && P2[meta2.quem]?.vivo === false && ["acao", "fala"].includes(meta2.tipo) && !meta2.paralela) {
+            CRIT.barradas["CANON-MORTO"] = (CRIT.barradas["CANON-MORTO"] || 0) + 1;
+            return false;
+          }
+          if (meta2.tipo !== "fala" && SEGREDOS2.some((sg) => !sg.revelado() && t2.includes(sg.texto))) {
+            CRIT.barradas["EPIST-REVELACAO-PRECOCE"] = (CRIT.barradas["EPIST-REVELACAO-PRECOCE"] || 0) + 1;
+            return false;
+          }
+        }
         if (!EXP.semLinguagem) {
           if (!FOC.pode(meta2)) return false;
           if (meta2.tipo === "interior" && meta2.quem === "G" && !meta2.pensamento && !meta2.paralela) {
@@ -18016,6 +18571,28 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       }, 4);
       const sentir = () => tentar2(() => {
         if (longa() && composta(G2.descrever(local.amb, pparte()), G2.descrever(local.amb, pparte()), "descricao", void 0, muitoLonga() ? G2.descrever(local.amb, pparte()) : null)) return true;
+        if (SELECAO && !EXP.semCritica && !EXP.semSelecaoDescricao) {
+          const alvoTam = faixaAlvo ? (faixaAlvo[0] + faixaAlvo[1]) / 2 : 14;
+          const sel = selecionar(() => G2.descrever(local.amb, pctx()), (t2) => {
+            const w = toks(t2);
+            let sc = 0;
+            const a = assinatura(t2, { tipo: "descricao" });
+            if (a && DIV.contem(a)) sc -= 3;
+            for (let i = 0; i + 3 <= w.length; i++) sc -= 0.5 * (vistos3.get(w.slice(i, i + 3).join(" ")) || 0);
+            sc -= comecos.get(w.slice(0, 2).join(" ")) || 0;
+            sc -= Math.abs(w.length - alvoTam) / 6;
+            return sc;
+          }, { complexidade: longa() ? 0.5 : 0.2, min: 2, max: 6 });
+          if (sel.gerados) {
+            CRIT.candidatos.decisoes++;
+            CRIT.candidatos.gerados += sel.gerados;
+          }
+          if (sel.melhor && sel.nota < -2.5) {
+            CRIT.candidatos.descartadas = (CRIT.candidatos.descartadas || 0) + 1;
+            return false;
+          }
+          return sel.melhor ? frase(sel.melhor, { tipo: "descricao" }) : false;
+        }
         return frase(G2.descrever(local.amb, pctx()), { tipo: "descricao" });
       });
       const pensar = (tema) => tentar2(() => {
@@ -18086,7 +18663,24 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
           ctx.novaTroca = false;
         }
         const fato = ctx.fatoAtual;
-        let linha = ato22 && !PELA_PROSA[ato22] ? LM ? LM.melhor([0, 1, 2].map(() => DLG.realizar(ato22, ctx.topico))) : DLG.realizar(ato22, ctx.topico) : G2.fala(P2[id].voz, ctx.tema || "amizade", { aceita: (t2) => checar(t2, false, true), amb: local.amb, topico: ctx.topico, topicoObj: fato, com: com && P2[com] ? P2[com].nome : null }, ato);
+        const avaliarFala = (t2) => {
+          const a = (ultimaFala || "").toLowerCase().match(/[\p{L}]+/gu) || [];
+          const b = t2.toLowerCase();
+          let sc = 0;
+          for (let i = 0; i + 3 <= a.length; i++) if (b.includes(a.slice(i, i + 3).join(" "))) sc -= 3;
+          sc += Math.min(2, Math.abs((t2.match(/\S+/g) || []).length - a.length) / 6);
+          return sc;
+        };
+        const realizarSel = () => {
+          if (!SELECAO || EXP.semCritica || EXP.semSelecaoFala) return DLG.realizar(ato22, ctx.topico);
+          const sel = selecionar(() => DLG.realizar(ato22, ctx.topico), LM ? (t2) => avaliarFala(t2) + LM.pontuar(t2) : avaliarFala, { complexidade: 0.3, min: 2, max: 4 });
+          if (sel.gerados) {
+            CRIT.candidatos.decisoes++;
+            CRIT.candidatos.gerados += sel.gerados;
+          }
+          return sel.melhor;
+        };
+        let linha = ato22 && !PELA_PROSA[ato22] ? realizarSel() : G2.fala(P2[id].voz, ctx.tema || "amizade", { aceita: (t2) => checar(t2, false, true), amb: local.amb, topico: ctx.topico, topicoObj: fato, com: com && P2[com] ? P2[com].nome : null }, ato);
         let subtexto = null;
         if (ato22 && linha) {
           const vz = DLG.vozear(linha, ato22, id, com);
@@ -18827,7 +19421,33 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       }
       if (frases[0]?.tipo === "quebra") frases.shift();
       const titulo = `Capítulo ${c + 1} — ${pc.titulo}`;
-      const texto = [titulo, "", ...paragrafos2(frases)].join("\n");
+      let texto = [titulo, "", ...paragrafos2(frases)].join("\n");
+      {
+        GC.atualizar();
+        const estCrit = { causal: GC.doCapitulo(c + 1), eventosCap: NUC.eventos.filter((e) => e.instante.cap === c + 1), misterios: NI.misterios.map((m) => ({ pergunta: m.pergunta, revelacaoFinal: m.revelacaoFinal, textoVerdade: m.id === "mandante" ? SEGREDOS2[0].texto : null })), tracos: Object.fromEntries(Object.keys(AG.A).map((k) => [k, AG.A[k].tracos])), contratosCap: NI.contratos.filter((x) => x.cap === c + 1), mortosAntes: mortosNoInicio, controle: null, narrador: NARRADOR, ausentesSemReparo: (cont.falasDeAusentesSemReparo || 0) - ausentes0, pendenciasVencidas: RD.vencidas(c + 1).length, abandonadas: [...NI.preps.values()].filter((x) => x.estado === "abandonada" && x.resolvida === c + 1).length, misteriosInconsistentes: NI.misterios.filter((m) => m.revelacaoFinal?.cap === c + 1 && m.consistente === false).length };
+        const montar = (fs) => [titulo, "", ...paragrafos2(fs)].join("\n");
+        const capC = { numero: c + 1, titulo, plano: pc.cenas, frases, texto };
+        let pont;
+        if (!EXP.semCritica && !EXP.semRevisao) {
+          const rv = revisarCapitulo(capC, { est: estCrit, montar, P: P2 });
+          frases.splice(0, frases.length, ...rv.frases);
+          texto = rv.texto;
+          palavras4 = frases.reduce((a, f) => a + (f.tipo === "quebra" ? 0 : contar(f.texto)), 0);
+          for (const e of rv.edicoes) {
+            const k = e.revertida ? "revertidas" : e.passo;
+            CRIT.revisao.edicoes[k] = (CRIT.revisao.edicoes[k] || 0) + 1;
+            if (!e.revertida) CRIT.revisao.porCodigo[e.codigo] = (CRIT.revisao.porCodigo[e.codigo] || 0) + 1;
+          }
+          CRIT.revisao.rodadas += rv.rodadas;
+          if (rv.convergiu) CRIT.revisao.convergiu++;
+          CRIT.revisao.palavrasRemovidas += rv.palavrasRemovidas;
+          pont = pontuarCapitulo({ ...capC, frases, texto }, { est: estCrit, pesos: PESOS_CRIT });
+          CRIT.capitulos.push({ cap: c + 1, total: pont.total, antes: rv.antes.total, duras: pont.duras, teto: pont.teto, motivoTeto: pont.motivoTeto, dimensoes: Object.fromEntries(Object.entries(pont.dimensoes).map(([d, v]) => [d, v.nota])), motivos: Object.fromEntries(Object.entries(pont.dimensoes).map(([d, v]) => [d, v.motivos])), criticas: resumirCriticas(pont.ocorrencias, palavras4), edicoes: rv.edicoes.length });
+        } else {
+          pont = pontuarCapitulo(capC, { est: estCrit, pesos: PESOS_CRIT });
+          CRIT.capitulos.push({ cap: c + 1, total: pont.total, antes: pont.total, duras: pont.duras, teto: pont.teto, dimensoes: Object.fromEntries(Object.entries(pont.dimensoes).map(([d, v]) => [d, v.nota])), criticas: resumirCriticas(pont.ocorrencias, palavras4), edicoes: 0 });
+        }
+      }
       if (c % 10 === 9) {
         for (const [t2, cc] of usadas) if (c - cc >= JANELA) usadas.delete(t2);
       }
@@ -18933,8 +19553,16 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
     const memoria = { ...MEM.exportar(), camadasDoProtagonista: MEM.camadas("G", { narrativa: { perguntasAbertas: rede.questoes.emAberto.length, pendencias: rede.questoes.emAberto.slice(0, 8) }, discursiva: { leitorJaSabe: (mundo2.leitorSabe || []).length ?? null } }), resumos: MEM.resumos.slice(-12) };
     const agentes = AG.exportar();
     const narrativa = { ...NI.exportar(), causal: GC.exportar(), cascata: CAS.exportar() };
+    const media0 = (k) => +(CRIT.capitulos.reduce((a, x) => a + x[k], 0) / Math.max(1, CRIT.capitulos.length)).toFixed(2);
+    const critica = { versaoCalibracao: VERSAO_CALIBRACAO, pesos: PESOS_CRIT, pesosIniciais: PESOS_INICIAIS, notaMedia: media0("total"), notaAntesDaRevisao: media0("antes"), dimensoesMedias: Object.fromEntries(Object.keys(PESOS_INICIAIS).map((d) => [d, +(CRIT.capitulos.reduce((a, x) => a + x.dimensoes[d], 0) / Math.max(1, CRIT.capitulos.length)).toFixed(1)])), capitulosComTeto: CRIT.capitulos.filter((x) => x.teto < 100).length, ocorrenciasPorCritico: CRIT.capitulos.reduce((m, x) => {
+      for (const [k, v] of Object.entries(x.criticas.porCritico)) m[k] = (m[k] || 0) + v;
+      return m;
+    }, {}), ocorrenciasPorCodigo: CRIT.capitulos.reduce((m, x) => {
+      for (const [k, v] of Object.entries(x.criticas.porCodigo)) m[k] = (m[k] || 0) + v;
+      return m;
+    }, {}), barradasNaGeracao: { ...CRIT.barradas, "TEMP-RETROCESSO": REL2.retrocessosEvitados }, revisao: CRIT.revisao, candidatos: { ...CRIT.candidatos, ligada: SELECAO, media: +(CRIT.candidatos.gerados / Math.max(1, CRIT.candidatos.decisoes)).toFixed(2) }, porCapitulo: CRIT.capitulos.slice(-40).map(({ motivos, ...x }) => ({ ...x, criticas: { total: x.criticas.total, duras: x.criticas.duras, impactoPorMil: x.criticas.impactoPorMil } })), motivosUltimo: CRIT.capitulos[CRIT.capitulos.length - 1]?.motivos || null };
     const linguagem = { discurso: DISC.stats, dialogo: DLG.exportar(), diversidade: DIV.stats, repeticaoSemantica: repeticaoSemantica(capitulos.flatMap((cc) => cc.frases)), colocacoes: LING.colocacoes, frasesPelaGramatica: LING.sintaxe, tentativasPelaGramatica: LING.sintaxeTentativas, focalizacao: FOC.stats, narrador: FOC.narrador, distanciaNarrativa: FOC.distancia, modeloDeLinguagem: LM ? LM.tamanho() : null };
-    const saida = { universo: U.nome, nucleo, memoria, agentes, narrativa, linguagem, rede, metas, capitulos, registro, estado, objetivos, afeto, mundo: mundo2, narrador, arco, continuidade, personagens: aliases, palavras: capitulos.reduce((s, c) => s + c.palavras, 0) };
+    const saida = { universo: U.nome, nucleo, memoria, agentes, narrativa, linguagem, critica, rede, metas, capitulos, registro, estado, objetivos, afeto, mundo: mundo2, narrador, arco, continuidade, personagens: aliases, palavras: capitulos.reduce((s, c) => s + c.palavras, 0) };
     Object.defineProperty(saida, "nucleoAPI", { value: NUC, enumerable: false });
     Object.defineProperty(saida, "memoriaAPI", { value: MEM, enumerable: false });
     Object.defineProperty(saida, "agentesAPI", { value: AG, enumerable: false });
@@ -18966,11 +19594,11 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
     return out;
   }
   function medirCapitulo(cap0) {
-    const fr = cap0.frases.filter((f) => f.tipo !== "quebra").map((f) => f.texto);
-    const tam = fr.map(contar);
+    const fr2 = cap0.frases.filter((f) => f.tipo !== "quebra").map((f) => f.texto);
+    const tam = fr2.map(contar);
     const media = tam.reduce((s, x) => s + x, 0) / Math.max(1, tam.length);
     const desvio = Math.sqrt(tam.reduce((s, x) => s + (x - media) ** 2, 0) / Math.max(1, tam.length));
-    const pal = fr.join(" ").toLowerCase().match(/[\p{L}]+/gu) || [];
+    const pal = fr2.join(" ").toLowerCase().match(/[\p{L}]+/gu) || [];
     const g4 = /* @__PURE__ */ new Map();
     for (let i = 0; i + 3 < pal.length; i++) {
       const k = pal.slice(i, i + 4).join(" ");
@@ -18979,20 +19607,20 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
     const rep4 = [...g4.values()].filter((v) => v > 1).reduce((s, v) => s + v - 1, 0) / Math.max(1, pal.length - 3);
     const tipos = {};
     for (const f of cap0.frases) if (f.tipo !== "quebra") tipos[f.tipo] = (tipos[f.tipo] || 0) + 1;
-    return { palavras: cap0.palavras, frases: fr.length, distintas: new Set(fr).size, mediaPalavrasPorFrase: Math.round(media * 10) / 10, variacaoTamanho: Math.round(desvio * 10) / 10, repeticao4gramas: Math.round(rep4 * 1e3) / 10, tipos };
+    return { palavras: cap0.palavras, frases: fr2.length, distintas: new Set(fr2).size, mediaPalavrasPorFrase: Math.round(media * 10) / 10, variacaoTamanho: Math.round(desvio * 10) / 10, repeticao4gramas: Math.round(rep4 * 1e3) / 10, tipos };
   }
 
   // engine/src/analiseobra.js
   var TENSAO = { luta: 5, ameaca: 4, proposta: 3, segredo: 3, politica: 3, investigacao: 3, portal: 4, decisao: 3, treino: 2, percepcao: 2, viagem: 2, conversa: 1, cura: 1, pausa: 0, interior: 1, alianca: 2 };
   function analisarCapitulo(cap6) {
     const q = avaliarQualidade(cap6.texto);
-    const fr = cap6.frases.filter((f) => f.tipo !== "quebra");
-    const conta2 = (t2) => fr.filter((f) => f.tipo === t2).length;
+    const fr2 = cap6.frases.filter((f) => f.tipo !== "quebra");
+    const conta2 = (t2) => fr2.filter((f) => f.tipo === t2).length;
     const cenas2 = cap6.frases.filter((f) => f.tipo === "quebra").length + 1;
-    const n = fr.length || 1;
-    const analepses = fr.filter((f) => /outra vida|Antes, a vida|Quando era adulto|costumava/.test(f.texto)).length;
-    const marcasTempo = fr.filter((f) => f.tipo === "transicao" || f.tipo === "sumario").length;
-    const nucleos = conta2("nucleo") + fr.filter((f) => f.central && f.tipo !== "nucleo").length;
+    const n = fr2.length || 1;
+    const analepses = fr2.filter((f) => /outra vida|Antes, a vida|Quando era adulto|costumava/.test(f.texto)).length;
+    const marcasTempo = fr2.filter((f) => f.tipo === "transicao" || f.tipo === "sumario").length;
+    const nucleos = conta2("nucleo") + fr2.filter((f) => f.central && f.tipo !== "nucleo").length;
     return {
       numero: cap6.numero,
       titulo: cap6.titulo,
@@ -19083,7 +19711,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
     };
   }
   function medidasDeSentido(obra) {
-    const fr = obra.capitulos.flatMap((c) => c.frases.filter((f) => f.tipo !== "quebra"));
+    const fr2 = obra.capitulos.flatMap((c) => c.frases.filter((f) => f.tipo !== "quebra"));
     const ob = obra.objetivos;
     if (!ob) return null;
     const naoCurtos = ob.lista.filter((g) => g.escala !== "curto" || g.tipo === "promessa");
@@ -19099,7 +19727,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
     const resultados = {};
     for (const g of curtos) for (const t2 of g.tentativas || []) resultados[t2.resultado] = (resultados[t2.resultado] || 0) + 1;
     return {
-      M1_frasesComObjetivo: +(100 * fr.filter((f) => f.objetivo).length / Math.max(1, fr.length)).toFixed(1),
+      M1_frasesComObjetivo: +(100 * fr2.filter((f) => f.objetivo).length / Math.max(1, fr2.length)).toFixed(1),
       M2_objetivos: { total: naoCurtos.length, fechados: fechados.length, abertos: naoCurtos.length - fechados.length - esquecidos.length, esquecidos: esquecidos.length, porEstado: naoCurtos.reduce((a, g) => (a[g.estado] = (a[g.estado] || 0) + 1, a), {}) },
       M3_nucleosRepetidos: { nucleos: nucleos.length, repetidos, pct: +(100 * repetidos / Math.max(1, nucleos.length)).toFixed(1) },
       M4_cenasComConflito: +(100 * comConflito / Math.max(1, curtos.length)).toFixed(1),
@@ -20073,18 +20701,18 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
     const out = [];
     let ini = 0;
     const fechar = (fim) => {
-      const fr = frases.slice(ini, fim).filter((f) => f.tipo === "narracao" || f.tipo === "dialogo");
-      if (!fr.length) return;
-      const mentes = new Set(fr.map((f) => f.funcoes.interiorizar.quem).filter(Boolean));
-      const focos = new Set(fr.filter((f) => f.tipo === "narracao").map((f) => f.funcoes.focalizar.quem).filter(Boolean));
-      const marcas = fr.filter((f) => f.funcoes.focalizar.ativo).length;
+      const fr2 = frases.slice(ini, fim).filter((f) => f.tipo === "narracao" || f.tipo === "dialogo");
+      if (!fr2.length) return;
+      const mentes = new Set(fr2.map((f) => f.funcoes.interiorizar.quem).filter(Boolean));
+      const focos = new Set(fr2.filter((f) => f.tipo === "narracao").map((f) => f.funcoes.focalizar.quem).filter(Boolean));
+      const marcas = fr2.filter((f) => f.funcoes.focalizar.ativo).length;
       let regime;
       if (mentes.size >= 2) regime = "zero";
       else if (focos.size >= 2) regime = "interna variável";
       else if (!mentes.size && !marcas) regime = "externa";
       else regime = "interna fixa";
       const cont = {};
-      for (const f of fr) for (const c of f.narrativa || []) cont[c] = (cont[c] || 0) + 1;
+      for (const f of fr2) for (const c of f.narrativa || []) cont[c] = (cont[c] || 0) + 1;
       const top = (prefixo) => Object.entries(cont).filter(([k]) => k.startsWith(prefixo)).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ chave: k, nome: nome3(k), vezes: v }));
       const pontos = ATMOSFERAS.map((a) => ({ nome: a.nome, p: a.sinais.reduce((s, x) => s + Object.entries(cont).filter(([k]) => k.endsWith("." + x)).reduce((t2, [, v]) => t2 + v, 0), 0) })).sort((a, b) => b.p - a.p);
       const perfil = {
@@ -20094,7 +20722,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         juizo: top("avaliar.juizo."),
         atmosfera: pontos[0] && pontos[0].p >= 2 ? pontos[0].nome : null
       };
-      out.push({ inicio: fr[0].indice, fim: fr[fr.length - 1].indice, regime, focalizadores: [...focos], mentes: [...mentes], perfil });
+      out.push({ inicio: fr2[0].indice, fim: fr2[fr2.length - 1].indice, regime, focalizadores: [...focos], mentes: [...mentes], perfil });
     };
     frases.forEach((f, i) => {
       if (f.tipo === "quebra") {
@@ -21059,6 +21687,7 @@ function montarObra(o, ms) {
       ${o.afeto?.saga?.livros?.length ? `<details open><summary><b>Saga</b> — livros, dilemas, oponentes e tramas paralelas</summary>${painelSaga(o)}</details>` : ''}
       ${o.arco?.desfechos ? `<details${o.arco.alvo ? ' open' : ''}><summary><b>Arco emocional</b> — ${o.arco.alvo ? 'pedido: ' + esc(M.FORMAS[o.arco.alvo].nome) + ' · ' : ''}lido no texto: ${esc(o.arco.texto.nome || '—')}</summary>${painelArco(o)}</details>` : ''}
       ${o.narrador ? `<details><summary><b>Funções do narrador</b> — representar, interiorizar, expor e as demais</summary>${painelFuncoes(o)}</details>` : ''}
+      ${o.critica ? `<details><summary><b>Crítica e revisão</b> — 24 críticos, nota em 9 dimensões com motivos, restrições obrigatórias, revisão em passagens, calibração</summary>${painelCritica(o)}</details>` : ''}
       ${o.linguagem ? `<details><summary><b>Linguagem</b> — diálogo com estado e voz de cada personagem, conectivos pela relação, correferência, repetição de sentido, colocações, ponto de vista</summary>${painelLinguagem(o)}</details>` : ''}
       ${o.narrativa ? `<details><summary><b>Inteligência narrativa</b> — ritmo, plano de cada capítulo (HTN), contratos de cena, preparação e pagamento, mistérios, causas e consequências</summary>${painelNarrativa(o)}</details>` : ''}
       ${o.agentes ? `<details><summary><b>Agentes</b> — o que cada personagem quer, planeja, sente que precisa, crê que os outros sabem, e o que fez fora de cena</summary>${painelAgentes(o)}</details>` : ''}
@@ -21280,6 +21909,21 @@ function painelRede(o) {
     <details><summary>Pendências ainda abertas</summary><ul style="font-size:12px;padding-left:18px">${Q.emAberto.map((x) => `<li>cap. ${x.cap}: ${esc(x.pergunta)}</li>`).join('') || '<li>—</li>'}</ul></details>`;
 }
 /** Fase 6: linguagem — diálogos, voz, discurso, correferência, diversidade semântica, colocações, focalização. */
+function painelCritica(o) {
+  const C = o.critica, N = M.NOMES_DIMENSAO || {}; const lst = (obj) => Object.entries(obj || {}).filter(([, v]) => v).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${esc(k)} ${v}`).join(', ') || '—';
+  const mot = C.motivosUltimo || {};
+  const dims = Object.entries(C.dimensoesMedias).map(([d, v]) => `<tr><td>${esc(N[d] || d)}</td><td style="text-align:right">${v}</td><td style="text-align:right" class="mut">${C.pesos[d]}</td><td style="font-size:11px">${(mot[d] || []).map(esc).join('; ')}</td></tr>`).join('');
+  const A = M.AUC_CALIBRACAO || {}; const auc = Object.entries(A).map(([e, x]) => `<tr><td>${esc(e)}</td><td style="text-align:right">${x.totalCalibrado ?? '—'}</td><td style="text-align:right" class="mut">${x.antigo}</td></tr>`).join('');
+  const R = C.revisao;
+  return `<p style="font-size:12px">Nota média ${C.notaMedia} (antes da revisão ${C.notaAntesDaRevisao}) · capítulos com teto por restrição obrigatória: ${C.capitulosComTeto} · calibração ${esc(C.versaoCalibracao)}</p>
+    <table style="font-size:12px;border-collapse:collapse"><tr><th align="left">dimensão</th><th>nota</th><th>peso</th><th align="left">motivos (último capítulo)</th></tr>${dims}</table>
+    <p style="font-size:12px;margin-top:6px">Revisão: ${R.rodadas} rodadas, convergiu em ${R.convergiu} capítulos, ${R.palavrasRemovidas} palavras cortadas · edições por passagem: ${lst(R.edicoes)} · por motivo: ${lst(R.porCodigo)}</p>
+    <p style="font-size:12px">Barradas na geração (restrições obrigatórias): ${lst(C.barradasNaGeracao)} · ocorrências por crítico: ${lst(C.ocorrenciasPorCritico)}</p>
+    <p style="font-size:12px">Seleção entre candidatos: ${C.candidatos.ligada ? `ligada, ${C.candidatos.media} por decisão` : 'desligada (no teste A/B não melhorou)'}</p>
+    <details style="margin-top:6px"><summary style="font-size:12px">Calibração: quanto a nota distingue o texto original do estragado (AUC; 0,5 = acaso)</summary><table style="font-size:12px"><tr><th align="left">estrago</th><th>nota nova</th><th>avaliador antigo</th></tr>${auc}</table></details>
+    <form id="crForm" style="margin-top:6px;font-size:12px">Criticar um trecho seu: <input id="crQ" style="width:60%" placeholder="A espada era pesado. As portas estava fechadas."> <button>criticar</button></form><pre id="crR" style="font-size:12px;white-space:pre-wrap"></pre>`;
+}
+document.addEventListener('submit', (ev) => { if (ev.target.id !== 'crForm') return; ev.preventDefault(); const t = document.getElementById('crQ').value || ''; const fs = t.split(/(?<=[.!?])\s+/).filter(Boolean).map((x) => ({ texto: x, tipo: /^—/.test(x) ? 'fala' : 'descricao' })); const cap = { frases: fs, texto: t }; const ocs = M.criticarCapitulo(cap, {}); const p = M.pontuarCapitulo(cap, { ocorrencias: ocs, pesos: M.PESOS_CALIBRADOS || M.PESOS_INICIAIS }); document.getElementById('crR').textContent = `nota ${p.total}${p.duras ? ` (teto ${p.teto}: ${p.motivoTeto})` : ''}\n` + (ocs.map((o) => `${o.codigo} [${o.severidade}] ${o.motivo}${o.correcao ? ' → ' + o.correcao : ''}`).join('\n') || 'nenhuma ocorrência'); });
 function painelLinguagem(o) {
   const L = o.linguagem, d = L.dialogo, D = L.discurso; const lst = (obj) => Object.entries(obj || {}).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${esc(k)} ${v}`).join(', ') || '—';
   const perfis = Object.entries(d.perfis).map(([n, p]) => `<tr><td><b>${esc(n)}</b></td><td>${p.formalidade}</td><td>${esc(p.argumentacao)}</td><td>${esc(p.sobPressao)}</td><td>${p.ironia > 0.5 ? 'sim' : '—'}</td><td>${p.expressoes.map(esc).join(' · ')}</td></tr>`).join('');
