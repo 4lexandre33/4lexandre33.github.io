@@ -248,6 +248,11 @@ console.log('v4.3 checkpoint:', await p5.evaluate(async () => { const M = window
   const s = await salvarNoNavegador({ capitulos: [c1] }, op, CK); const s2 = (await IDB.listar()).find((x) => x.id === s.id); const t = performance.now(); const resto = [...M.retomarObra(s2, M.gerarObra)]; const ms = Math.round(performance.now() - t);
   const ref = M.escreverObra(op).capitulos.map((c) => M.hashTexto(c.texto)); const ok = resto.length === 2 && resto.every((c, i) => M.hashTexto(c.texto) === ref[i + 1]);
   return `parou=${fim.done} ck=${s2.checkpoint?.meta.capitulo} (${(JSON.stringify(s2.checkpoint).length / 1e6).toFixed(2)} MB no IndexedDB) retomada=${resto.map((c) => c.numero)} ${ok ? 'IDÊNTICA' : 'DIFERENTE'} ${ms} ms`; }));
+console.log('v4.4 janela de memória:', await p5.evaluate(async () => { const M = window.MotorNarrativo; const op = { capitulos: 8, semente: 's44', palavras: 900, leve: true };
+  const ref = M.escreverObra(op); const A = M.armazenamentoIndexedDB('teste-v44-' + Date.now()); const o = M.escreverObra({ ...op, limites: { historicoEmMemoria: 2 }, armazenamento: A }); await o.persistir();
+  const ig = o.capitulos.every((c, i) => c.hash ? c.hash === M.hashTexto(ref.capitulos[i].texto) : M.hashTexto(c.texto) === M.hashTexto(ref.capitulos[i].texto));
+  const h = await A.listar('historico'); const pg = await A.get('historico', h[0]); const cap = await A.lerCapitulo?.(1);
+  return `textos ${ig ? 'idênticos' : 'DIFERENTES'} · páginas de histórico no IndexedDB ${h.length} (1ª com ${pg?.eventos?.length} eventos) · eventos na memória ${o.nucleo.eventosEmMemoria}/${o.nucleo.eventos} · capítulo 1 lido de volta ${(await o.lerCapitulo(1))?.texto?.length > 100}`; }));
 console.log('nota do capítulo:', await p5.evaluate(() => document.getElementById('obQual').querySelector('summary')?.textContent));
 await p5.evaluate(() => document.getElementById('obAnalise').click());
 await p5.waitForFunction(() => document.querySelector('#obAnaliseOut table'), { timeout: 120000 });

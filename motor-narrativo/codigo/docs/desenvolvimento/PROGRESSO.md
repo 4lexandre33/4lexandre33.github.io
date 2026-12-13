@@ -2,7 +2,47 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
-## Incremento 3 · 2026-12-13 · v4.3.0 · Checkpoint completo (BUG-030, P02-D) e janela do histórico (P02-B parcial)
+## Incremento 4 · 2026-12-13 · v4.4.0 · Janela de memória em todos os subsistemas (BUG-031, P02-B)
+
+**Tarefas:** P02-B integrada com a janela de memória completa; BUG-031 em implementação — o crescimento caiu cerca de 70%, mas ainda é linear, então o defeito continua aberto (`it.fails` que mede o checkpoint).
+
+**Método:** medi quanto cada estrutura cresce por capítulo (tamanho no checkpoint entre os capítulos 40 e 120, modo leve) e, para cada uma, quem a lê. O que a geração só consulta no capítulo corrente ou em capítulos recentes sai da memória com a janela; o que só o resumo final usa vira acumulado; o resto fica. O critério é que o texto e o resumo da obra saiam idênticos com e sem janela.
+
+**O que sai da memória com `limites.historicoEmMemoria`** (e vai para o armazenamento, coleções `historico`, `relacoes`, `cenas`, `capitulos`, `registro`, `objetivos`, ou para `arquivarHistorico`):
+- Núcleo: eventos (desde a v4.3); relações encerradas e as permanentes (saber, tentar, vínculo) — ficam as funcionais abertas e as crenças abertas, as únicas que a geração altera. As relações viraram um Map por número (antes, posição no array).
+- Grafo causal: eventos, arestas, entradas e saídas, cenas, correlações, coincidências e suspeitas dos capítulos antigos; o resumo final soma o que saiu. Uma causa citada além da janela é contada (`causasAlemDaJanela`); a janela efetiva nunca é menor que o maior atraso das regras de cascata + 3 (hoje 5), e a contagem ficou 0 em todos os testes.
+- Capítulos: texto para o armazenamento; na memória fica o plano, os desfechos, o valor emocional e a contagem de frases com evento (o que a obra e o resumo ainda usam).
+- Crítica por capítulo, contratos de cena, conversas encerradas, resumos da memória, transições de objetivos já lidas, registro de mudanças: viram acumulados ou saem (ficam os últimos que o resumo mostra).
+
+**Mudanças que valem sempre (sem janela), com saída idêntica à v4.2:**
+- O resumo de frases (tipo, operação, função de cada frase da obra) virou contagens.
+- O conhecimento, a memória procedural e relacional e a memória de curto prazo de cada personagem são agregados conforme os eventos chegam (antes, cada consulta varria a obra inteira).
+- O grafo causal indexa os eventos por capítulo; o arquivamento de capítulos não varre mais a obra a cada capítulo.
+- Os assuntos de conversa (listas novas a cada fala) não guardam contagem de uso: era memória que nunca seria consultada.
+
+**Verificação:**
+- Texto e resumo da obra idênticos à v4.2 sem janela (3 obras de texto e 2 de resumo completo comparados).
+- Com janela: texto idêntico e resumo idêntico (fora listas de história e o exemplo "onde estava no capítulo 1") em 6 configurações: 60 capítulos (jujutsu), 50 (ilhas-de-sal), saga de 40, final fechado, figurantes nomeados e 24 capítulos de 1.500 palavras.
+- Retomada por checkpoint continua idêntica em todas as configurações, com e sem janela.
+
+**Números (modo leve, semente fixa):**
+
+| Medida | v4.3 sem janela | v4.3 janela 10 | v4.4 janela 6 (efetiva) |
+|---|---:|---:|---:|
+| Estado no checkpoint, crescimento por capítulo | 77,5 KB | 77,5 KB | 19,8 KB |
+| Checkpoint no capítulo 120 | — | — | 3,5 MB |
+| Heap, crescimento por capítulo (100 → 200) | 0,13 MB | 0,11 MB | 0,04 MB |
+| Heap no capítulo 200 | 43 MB | 40 MB | 28 MB |
+
+**O que ainda cresce (e por quê não saiu):** memória episódica (2,1 KB/cap; é a memória de longo prazo que a recuperação consulta — precisa de índice paginado, P02-F), objetivos (1,5 KB/cap; consultados por chave e por id em vários pontos), contagens de uso de moldes de frase (1,4 KB/cap; frases que podem voltar), entidades do núcleo e instâncias (2,2 KB/cap), memórias do mundo, histórico de relações dos agentes, afeto. A 100 mil capítulos isso ainda daria alguns GB: BUG-031 continua aberto.
+
+**Defeito encontrado e corrigido no caminho:** o armazenamento IndexedDB (v4.2) travava para sempre quando várias coleções novas eram gravadas ao mesmo tempo (atualizações de versão simultâneas). Abrir e criar coleções agora passa por uma fila. O teste do site grava a obra com janela no IndexedDB e lê o capítulo 1 de volta.
+
+**Testes:** 274 passando, 13 falhas esperadas. Site: janela de memória no IndexedDB verificada; texto idêntico à v4.3 em 12/12 obras (tempo 9,9 s × 10,0 s).
+
+**Limites:** com a janela, consultas sobre o passado (onde alguém estava no capítulo 1, histórico de uma pessoa, busca nos resumos de capítulos antigos) veem só a janela; o passado está no armazenamento, ainda sem leitura de volta pelas consultas. O registro de mudanças e o log de objetivos no resultado da obra trazem só a janela.
+
+ 2026-12-13 · v4.3.0 · Checkpoint completo (BUG-030, P02-D) e janela do histórico (P02-B parcial)
 
 **Tarefas:** P01-BUG-030 **concluída**; P02-D validada (fecha quando P02-B fechar); P15-C implementada (geradores aleatórios nomeados por subsistema, com estado exportável); P02-B continua integrada, agora com a janela do histórico do núcleo; BUG-031 em implementação (continua aberto como `it.fails`, com critério real).
 

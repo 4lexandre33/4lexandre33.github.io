@@ -90,8 +90,8 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
 
   /** Consolidação (15): resumo estruturado de um capítulo a partir do histórico do núcleo. */
   function consolidar(cap) {
-    if (!nucleo) return null;
-    const evs = nucleo.eventos.filter((ev) => ev.instante.cap === cap);
+    if (!nucleo) return null; absorver();
+    const evs = nucleo.eventosDoCapitulo ? nucleo.eventosDoCapitulo(cap) : nucleo.eventos.filter((ev) => ev.instante.cap === cap);
     const nome = (id) => nucleo.entidadePorId(id)?.nome || id;
     const chave = evs.filter((ev) => ['resolver_cena', 'consequencia', 'ferir', 'curar', 'mentir', 'desmentir', 'interferir', 'morrer'].includes(ev.tipo) || (ev.tipo === 'objetivo' && ['concluido', 'frustrado', 'abandonado'].includes(ev.papeis.estado)));
     const rels = {}; for (const ev of evs.filter((e) => e.tipo === 'mudar_relacao')) { const k = `${nome(ev.papeis.agente)} → ${nome(ev.papeis.paciente)}`; rels[k] = (rels[k] || 0) + Number(ev.papeis.delta || 0); }
@@ -113,28 +113,39 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
   }
 
   /** Epistemologia (17): o que um personagem sabe, crê ou teve refutado, com fonte, método, confiança e data. */
-  function conhecimento(persId) {
-    if (!nucleo) return [];
-    const id = nucleo.pers(persId); const nome = (x) => nucleo.entidadePorId(x)?.nome || x;
-    const out = new Map();
-    for (const ev of nucleo.eventos) {
-      if (ev.tipo === 'saber' && ev.papeis.agente === id) { const m = ev.intencao || 'soube'; out.set(ev.papeis.fato, { fato: ev.papeis.fato, estado: 'sabe', metodo: /viu/.test(m) ? 'testemunhou' : /de /.test(m) ? 'ouviu de alguém' : m, fonte: (m.match(/de (.+)$/) || [])[1] || null, confianca: /viu/.test(m) ? 1 : 0.85, desde: ev.instante.cap, evento: ev.id }); }
-      if (ev.tipo === 'mentir' && ev.papeis.paciente === id) out.set(ev.papeis.falso, { fato: ev.papeis.falso, estado: 'crê (falso)', metodo: 'ouviu', fonte: nome(ev.papeis.agente), confianca: 0.6, desde: ev.instante.cap, evento: ev.id });
-      if (ev.tipo === 'desmentir' && ev.papeis.paciente === id) { const x = out.get(ev.papeis.falso); if (x) Object.assign(x, { estado: 'refutado', confianca: 0, refutadoEm: ev.instante.cap }); out.set(ev.papeis.fato, { fato: ev.papeis.fato, estado: 'sabe', metodo: 'descobriu', fonte: null, confianca: 1, desde: ev.instante.cap, evento: ev.id }); }
+  // v4.4 · BUG-031: o que cada personagem sabe, faz e sente é agregado à medida que os eventos chegam (o histórico
+  // pode sair da memória; antes, cada consulta percorria a obra inteira)
+  const AGG = new Map(); let lidosAgg = 0; let resumosFora = 0;
+  const aggDe = (x) => AGG.get(x) || AGG.set(x, { con: new Map(), proc: {}, rel: {}, curto: [] }).get(x);
+  function absorver() {
+    if (!nucleo) return; const evs = nucleo.eventos; const nome = (x) => nucleo.entidadePorId(x)?.nome || x;
+    for (; lidosAgg < evs.length; lidosAgg++) {
+      const ev = evs[lidosAgg]; if (!ev) throw new Error('memória: evento saiu da memória antes de ser agregado');
+      if (ev.tipo === 'saber' && ev.papeis.agente) { const m = ev.intencao || 'soube'; aggDe(ev.papeis.agente).con.set(ev.papeis.fato, { fato: ev.papeis.fato, estado: 'sabe', metodo: /viu/.test(m) ? 'testemunhou' : /de /.test(m) ? 'ouviu de alguém' : m, fonte: (m.match(/de (.+)$/) || [])[1] || null, confianca: /viu/.test(m) ? 1 : 0.85, desde: ev.instante.cap, evento: ev.id }); }
+      if (ev.tipo === 'mentir' && ev.papeis.paciente) aggDe(ev.papeis.paciente).con.set(ev.papeis.falso, { fato: ev.papeis.falso, estado: 'crê (falso)', metodo: 'ouviu', fonte: nome(ev.papeis.agente), confianca: 0.6, desde: ev.instante.cap, evento: ev.id });
+      if (ev.tipo === 'desmentir' && ev.papeis.paciente) { const out = aggDe(ev.papeis.paciente).con; const x = out.get(ev.papeis.falso); if (x) Object.assign(x, { estado: 'refutado', confianca: 0, refutadoEm: ev.instante.cap }); out.set(ev.papeis.fato, { fato: ev.papeis.fato, estado: 'sabe', metodo: 'descobriu', fonte: null, confianca: 1, desde: ev.instante.cap, evento: ev.id }); }
+      for (const id of new Set([ev.agente, ev.papeis.paciente, ...(ev.testemunhas || [])])) {
+        if (!id) continue; const g = aggDe(id); g.curto.push({ id: ev.id, tipo: ev.tipo, cap: ev.instante.cap }); if (g.curto.length > 8) g.curto.shift();
+        if (ev.tipo === 'resolver_cena' && ev.agente === id && /sim/.test(ev.papeis.resultado)) { const o = nome(ev.papeis.objetivo); const k = (o.match(/infinito|vermelho|azul|seis olhos|técnica|truque|energia|luta|moeda/i) || ['outras práticas'])[0].toLowerCase(); g.proc[k] = (g.proc[k] || 0) + 1; }
+        if (ev.tipo === 'mudar_relacao' && ev.agente === id) { const k = nome(ev.papeis.paciente); g.rel[k] = (g.rel[k] || 0) + Number(ev.papeis.delta || 0); }
+      }
     }
-    return [...out.values()];
+  }
+  /** Epistemologia (17): o que um personagem sabe, crê ou teve refutado, com fonte, método, confiança e data. */
+  function conhecimento(persId) {
+    if (!nucleo) return []; absorver();
+    return [...(AGG.get(nucleo.pers(persId))?.con.values() || [])];
   }
 
   /** As camadas de memória de um personagem (13), num instante. */
   function camadas(persId, extras = {}) {
     const cap = trabalho.cap; const meus = (porDono.get(persId) || []).map((i) => eps[i]);
     const id = nucleo?.pers(persId); const nome = (x) => nucleo?.entidadePorId(x)?.nome || x;
-    const meusEv = nucleo ? nucleo.eventos.filter((ev) => ev.agente === id || ev.papeis.paciente === id || ev.testemunhas?.includes(id)) : [];
-    const procedural = {}; for (const ev of meusEv) if (ev.tipo === 'resolver_cena' && ev.agente === id && /sim/.test(ev.papeis.resultado)) { const o = nome(ev.papeis.objetivo); const k = (o.match(/infinito|vermelho|azul|seis olhos|técnica|truque|energia|luta|moeda/i) || ['outras práticas'])[0].toLowerCase(); procedural[k] = (procedural[k] || 0) + 1; }
-    const relacional = {}; for (const ev of meusEv) if (ev.tipo === 'mudar_relacao' && ev.agente === id) { const k = nome(ev.papeis.paciente); relacional[k] = (relacional[k] || 0) + Number(ev.papeis.delta || 0); }
+    absorver(); const g = (id && AGG.get(id)) || { proc: {}, rel: {}, curto: [] };
+    const procedural = { ...g.proc }; const relacional = { ...g.rel };
     return {
       trabalho: { ...trabalho },
-      curtoPrazo: meusEv.slice(-8).map((ev) => ({ id: ev.id, tipo: ev.tipo, cap: ev.instante.cap })),
+      curtoPrazo: g.curto.map((x) => ({ ...x })),
       episodica: { total: meus.length, acessiveis: meus.filter((e) => !arquivado(e, cap)).length, arquivados: meus.filter((e) => arquivado(e, cap)).length, poucoAcessiveis: meus.filter((e) => acessibilidade(e, cap) < 0.2).length },
       semantica: conhecimento(persId),
       procedural,
@@ -151,8 +162,10 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
     gravar, recuperar, lembrancaPara, consolidar, buscarResumos, conhecimento, camadas, acessibilidade, arquivado,
     definirTrabalho(t) { Object.assign(trabalho, t); },
     get episodios() { return eps; }, get resumos() { return resumos; },
-    exportar() { const cap = trabalho.cap; return { episodios: eps.length, porPersonagem: Object.fromEntries([...porDono.entries()].map(([k, v]) => [k, v.length])), arquivados: eps.filter((e) => arquivado(e, cap)).length, lembrancas: lembrados.size, lembrancasAntigas: [...lembrados].filter((i) => cap - eps[i].cap >= 10).length, resumos: resumos.length, pesos }; },
-  }, { eps, porDono, df, resumos, trabalho, lembrados }, { somaLen: [() => somaLen, (x) => { somaLen = x; }] });
+    compactar(ateCap) { let n = 0; while (n < resumos.length - 12 && resumos[n].cap <= ateCap) n++; // os 12 últimos ficam (o resumo da obra os mostra)
+      resumosFora += n; return resumos.splice(0, n); }, // v4.4 · BUG-031
+    exportar() { const cap = trabalho.cap; return { episodios: eps.length, porPersonagem: Object.fromEntries([...porDono.entries()].map(([k, v]) => [k, v.length])), arquivados: eps.filter((e) => arquivado(e, cap)).length, lembrancas: lembrados.size, lembrancasAntigas: [...lembrados].filter((i) => cap - eps[i].cap >= 10).length, resumos: resumosFora + resumos.length, pesos }; },
+  }, { eps, porDono, df, resumos, trabalho, lembrados, AGG }, { somaLen: [() => somaLen, (x) => { somaLen = x; }], lidosAgg: [() => lidosAgg, (x) => { lidosAgg = x; }], resumosFora: [() => resumosFora, (x) => { resumosFora = x; }] });
 }
 
 // ───────── persistência (18) ─────────

@@ -254,6 +254,13 @@ export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6 } =
   /** Quanto tempo o leitor está sem ver algo: acima de 6 capítulos, a volta pede uma frase de contexto. */
   const precisaContexto = (chave, cap) => { const v = leitor.ultimoVisto.get(chave); return v != null && cap - v > 6; };
 
+  /** v4.4 · BUG-031: contratos de cenas de capítulos ≤ ateCap saem da memória; o resumo guarda as contagens. */
+  const CF = { total: 0, cumpridos: 0, mortas: 0, porTransformacao: {} };
+  function compactar(ateCap) {
+    let k = 0; const saem = [];
+    for (const c of contratos) { if (c.cap <= ateCap && c !== contratos[contratos.length - 1]) { saem.push(c); CF.total++; if (c.cumprido) CF.cumpridos++; if (c.morta) CF.mortas++; for (const x of c.transformacaoRealizada || []) CF.porTransformacao[x] = (CF.porTransformacao[x] || 0) + 1; } else contratos[k++] = c; }
+    contratos.length = k; return saem;
+  }
   function exportar() {
     const ps = [...preps.values()]; const porEstado = ps.reduce((m, p) => ((m[p.estado] = (m[p.estado] || 0) + 1), m), {});
     const cs = contratos;
@@ -263,7 +270,7 @@ export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6 } =
       planos: planos.slice(-30).map((p) => ({ cap: p.cap, arco: p.arco, metodo: p.metodo, cenas: p.cenas, original: p.original, pontuacao: p.pontuacao, motivos: p.motivos, alternativas: p.alternativas.map((a) => ({ metodo: a.metodo, cenas: a.seq, pontuacao: a.s })) })),
       metodos: planos.reduce((m, p) => ((m[p.metodo] = (m[p.metodo] || 0) + 1), m), {}), violacoesNoPlano: planos.reduce((a, p) => a + p.motivos.filter((x) => / antes de /.test(x)).length, 0),
       replanejamentos: replanejamentos.slice(-20), nReplanejamentos: replanejamentos.length,
-      contratos: { total: cs.length, cumpridos: cs.filter((c) => c.cumprido).length, mortas: cs.filter((c) => c.morta).length, porTransformacao: cs.flatMap((c) => c.transformacaoRealizada || []).reduce((m, x) => ((m[x] = (m[x] || 0) + 1), m), {}), ultimos: cs.slice(-6) },
+      contratos: { total: CF.total + cs.length, cumpridos: CF.cumpridos + cs.filter((c) => c.cumprido).length, mortas: CF.mortas + cs.filter((c) => c.morta).length, porTransformacao: cs.flatMap((c) => c.transformacaoRealizada || []).reduce((m, x) => ((m[x] = (m[x] || 0) + 1), m), { ...CF.porTransformacao }), ultimos: cs.slice(-6) },
       preparacoes: { total: ps.length, porEstado, abandonadas: ps.filter((p) => p.estado === 'abandonada').map((p) => ({ id: p.id, tipo: p.tipo, descricao: p.descricao, janela: p.janela })), lista: ps.slice(-25).map(({ recuperacao, ...p }) => p) },
       misterios: misterios.map(({ implica, condicao, ...m }) => m),
       leitor: { apresentados: leitor.apresentados.size, sugeridos: leitor.sugeridos.length, ocultados: [...leitor.ocultados], pistas: leitor.pistas.length, expectativas: leitor.expectativas.size, perguntasAbertas: [...leitor.perguntas], revelacoes: leitor.revelacoes, contextualizados: leitor.contextualizados },
@@ -271,5 +278,5 @@ export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6 } =
     };
   }
 
-  return exporEstado({ FABRICAS, medir, viesArco, uniformidade, planejarCapitulo, replanejar, demandar, demandas, abrirContrato, fecharContrato, preparar, pagar, revisarPreparacoes, devidas, preps, criarMisterio, pista, evidencia, revelar, linhaDeHipotese, misterios, leitor, lerFrase, precisaContexto, exportar, ritmo, planos, contratos }, { ritmo, planos, replanejamentos, contratos, preps, misterios, leitor, demandas }, { prepSeq: [() => prepSeq, (x) => { prepSeq = x; }] });
+  return exporEstado({ compactar, FABRICAS, medir, viesArco, uniformidade, planejarCapitulo, replanejar, demandar, demandas, abrirContrato, fecharContrato, preparar, pagar, revisarPreparacoes, devidas, preps, criarMisterio, pista, evidencia, revelar, linhaDeHipotese, misterios, leitor, lerFrase, precisaContexto, exportar, ritmo, planos, contratos }, { ritmo, planos, replanejamentos, contratos, preps, misterios, leitor, demandas, CF }, { prepSeq: [() => prepSeq, (x) => { prepSeq = x; }] });
 }

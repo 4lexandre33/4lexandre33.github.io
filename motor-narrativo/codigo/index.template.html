@@ -1302,12 +1302,12 @@ function escreverObraTela() {
   $('obOut').innerHTML = '<p class="mut" id="obProg">Planejando a obra…</p>';
   $('obGo').disabled = true;
   // capítulo a capítulo: a página não trava, e dá para ver o progresso
-  if (N > 300) op.leve = true;
+  if (N > 300) { op.leve = true; op.limites = { ...(op.limites || {}), historicoEmMemoria: 20 }; } // v4.4: obra longa — o passado vai para o IndexedDB
   op.distanciaNarrativa = Number($('obDist')?.value || 0.4);
   if ($('obLM')?.checked) { op.usarModelo = true; $('obOut').innerHTML = '<p class="mut" id="obProg">Carregando o modelo de linguagem (4 MB)…</p>'; carregarModeloSite().then(() => rodarGerador((x) => gerarComModelo({ ...op, ...x }), op, N, [])); return; }
   // v4.0: pacote carregado, limites, cânone, aprendizado, conteúdo novo, seleção, segundo plano
   const uni = $('obUni').value; if (uni.startsWith('pacote:')) { op.pacote = PACOTES_EXTRA[uni.slice(7)]; delete op.universo; }
-  const lim = lerLimites(); if (Object.keys(lim).length) op.limites = lim;
+  const lim = lerLimites(); if (Object.keys(lim).length) op.limites = { ...(op.limites || {}), ...lim };
   op.fidelidadeCanonica = Number($('obCanone')?.value ?? 0.5);
   if ($('obApr')?.checked) op.aprendizado = aprGlobal();
   if ($('obNomes')?.checked) op.figurantesNomeados = true;
@@ -1336,7 +1336,9 @@ async function salvarNoNavegador(obraParcial, op, checkpoint = null) {
 function rodarGerador(fazer, op, N, caps, jaFeitos = 0) {
   // v4.3: o pedido de parada vai ao motor (controle); ele termina o capítulo em curso, grava o checkpoint e para
   const CTL = { checkpoint: false, parar: false }; let CK = null;
-  const it = fazer({ controle: CTL, aoCheckpoint: (c) => { CK = c; } });
+  // v4.4: com janela de memória, as páginas do passado vão para o IndexedDB do navegador (não entram no salvo)
+  const arm = op.limites?.historicoEmMemoria ? M.armazenamentoIndexedDB('motor-narrativo-paginas') : null;
+  const it = fazer({ controle: CTL, aoCheckpoint: (c) => { CK = c; }, ...(arm ? { armazenamento: arm } : {}) });
   let feitos = jaFeitos; const t0 = performance.now(); let parar = false;
   $('obGo').disabled = true; $('obParar').disabled = false; $('obParar').onclick = () => { parar = true; };
   const passo = () => {
@@ -1622,7 +1624,7 @@ function opcoesUniverso() {
 }
 function montarLimites() {
   const box = $('obLimites'); if (!box) return;
-  const nomes = { larguraFeixe: 'largura da busca de cenas', fatorPlanejamento: 'fôlego do planejamento dos agentes', agentesDetalhados: 'agentes simulados com detalhe', cascataProfundidade: 'profundidade das consequências', cascataPorCapitulo: 'consequências por capítulo', rodadasRevisao: 'rodadas de revisão', candidatos: 'candidatos por decisão', msPorCapitulo: 'tempo máximo por capítulo (ms; 0 = sem)', capitulosEmMemoria: 'capítulos na memória (0 = todos)', snapshotACada: 'salvar a cada N capítulos (0 = não)' };
+  const nomes = { larguraFeixe: 'largura da busca de cenas', fatorPlanejamento: 'fôlego do planejamento dos agentes', agentesDetalhados: 'agentes simulados com detalhe', cascataProfundidade: 'profundidade das consequências', cascataPorCapitulo: 'consequências por capítulo', rodadasRevisao: 'rodadas de revisão', candidatos: 'candidatos por decisão', msPorCapitulo: 'tempo máximo por capítulo (ms; 0 = sem)', capitulosEmMemoria: 'capítulos na memória (0 = todos)', snapshotACada: 'salvar a cada N capítulos (0 = não)', historicoEmMemoria: 'capítulos do passado na memória (0 = todos; o resto vai para o navegador)' };
   box.innerHTML = Object.entries(M.LIMITES_PADRAO).map(([k, v]) => `<label title="${esc(k)}">${esc(nomes[k] || k)} <input data-lim="${esc(k)}" type="number" value="${v}" step="${k === 'fatorPlanejamento' ? 0.1 : 1}" style="width:80px"></label>`).join('');
 }
 function lerLimites() { const out = {}; for (const i of document.querySelectorAll('#obLimites input[data-lim]')) { const v = Number(i.value); if (Number.isFinite(v) && v !== M.LIMITES_PADRAO[i.dataset.lim]) out[i.dataset.lim] = v; } return out; }

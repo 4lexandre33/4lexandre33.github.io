@@ -61,12 +61,14 @@ export function classificarCurva(valores, { k = 4 } = {}) {
  * Arco emocional de um texto ou de uma lista de capítulos: sentimento por janela → forma.
  * @param entrada string (divide em janelas de mesmo tamanho) ou array de textos (um valor por item)
  */
+/** Valor emocional de um trecho (−1 a 1): positivas menos negativas sobre o total. */
+export function valorEmocional(x) { const { p, n } = valencia(x); return (p - n) / Math.max(1, p + n); }
 export function arcoEmocional(entrada, { janelas = 40 } = {}) {
   let partes;
   if (Array.isArray(entrada)) partes = entrada;
   else { const pal = String(entrada).split(/\s+/); const t = Math.max(30, Math.ceil(pal.length / janelas)); partes = []; for (let i = 0; i < pal.length; i += t) partes.push(pal.slice(i, i + t).join(' ')); }
   if (partes.length < 4) return { forma: null, motivo: 'texto curto demais para uma curva (precisa de pelo menos 4 janelas)' };
-  const valores = partes.map((x) => { const { p, n } = valencia(x); return (p - n) / Math.max(1, p + n); });
+  const valores = partes.map((x) => (typeof x === 'number' ? x : valorEmocional(x))); // v4.4: número = valor já calculado (capítulo fora da memória)
   return { ...classificarCurva(valores), janelas: partes.length, bruto: valores.map((x) => +x.toFixed(3)) };
 }
 /** Arco pela verdade do gerador: média dos desfechos de cada capítulo (sim +1 … não e pior −1). */

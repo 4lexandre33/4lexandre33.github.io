@@ -1,10 +1,10 @@
 {
- "gerado": "2026-12-13T20:54:24.487Z",
+ "gerado": "2026-12-13T22:30:38.256Z",
  "totais": {
   "modulos": 78,
-  "linhas": 18013,
-  "kb": 1473,
-  "obraKB": 183.9,
+  "linhas": 18093,
+  "kb": 1484,
+  "obraKB": 188.4,
   "naGeracao": 47,
   "foraDaGeracao": [
    "analiseobra.js",
@@ -111,9 +111,9 @@
    "exposto": true
   },
   "arcos.js": {
-   "linhas": 78,
-   "kb": 6.4,
-   "exportacoes": 7,
+   "linhas": 80,
+   "kb": 6.6,
+   "exportacoes": 8,
    "imports": [
     "matematica.js"
    ],
@@ -128,8 +128,8 @@
    "exposto": true
   },
   "armazenamento.js": {
-   "linhas": 95,
-   "kb": 9.3,
+   "linhas": 99,
+   "kb": 9.6,
    "exportacoes": 4,
    "imports": [],
    "importadoPor": [
@@ -275,8 +275,8 @@
    "exposto": true
   },
   "causal.js": {
-   "linhas": 154,
-   "kb": 13.9,
+   "linhas": 170,
+   "kb": 15.7,
    "exportacoes": 2,
    "imports": [
     "serializacao.js"
@@ -493,8 +493,8 @@
    "exposto": true
   },
   "dialogo.js": {
-   "linhas": 205,
-   "kb": 21.3,
+   "linhas": 208,
+   "kb": 21.8,
    "exportacoes": 6,
    "imports": [
     "prosa.js",
@@ -900,8 +900,8 @@
    "exposto": true
   },
   "memoria.js": {
-   "linhas": 223,
-   "kb": 17,
+   "linhas": 236,
+   "kb": 18.3,
    "exportacoes": 9,
    "imports": [
     "serializacao.js"
@@ -1011,8 +1011,8 @@
    "exposto": true
   },
   "narrativa.js": {
-   "linhas": 276,
-   "kb": 23.5,
+   "linhas": 283,
+   "kb": 24.2,
    "exportacoes": 9,
    "imports": [
     "serializacao.js"
@@ -1029,8 +1029,8 @@
    "exposto": true
   },
   "nucleo.js": {
-   "linhas": 318,
-   "kb": 35.7,
+   "linhas": 328,
+   "kb": 36.9,
    "exportacoes": 8,
    "imports": [
     "serializacao.js"
@@ -1047,8 +1047,8 @@
    "exposto": true
   },
   "objetivos.js": {
-   "linhas": 118,
-   "kb": 7.1,
+   "linhas": 120,
+   "kb": 7.5,
    "exportacoes": 5,
    "imports": [],
    "importadoPor": [
@@ -1063,8 +1063,8 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 1420,
-   "kb": 183.9,
+   "linhas": 1442,
+   "kb": 188.4,
    "exportacoes": 6,
    "imports": [
     "escritor.js",
@@ -1285,8 +1285,8 @@
    "exposto": true
   },
   "rede.js": {
-   "linhas": 179,
-   "kb": 12.7,
+   "linhas": 180,
+   "kb": 12.8,
    "exportacoes": 2,
    "imports": [
     "serializacao.js"

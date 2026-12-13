@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-13 · v4.4.0 · Especificação mestra v6, incremento 4 (janela de memória)
+
+Com `limites.historicoEmMemoria`, o passado sai da memória em todos os subsistemas que a geração não consulta mais (histórico, relações, grafo causal, capítulos, crítica, contratos, conversas, resumos, transições de objetivos), e o texto e o resumo da obra saem iguais. O estado cresce cerca de 70% menos por capítulo. No site, obras com mais de 300 capítulos usam a janela e guardam o passado no IndexedDB. Sem janela, texto e resumo idênticos à v4.2.
+
 ## 2026-12-13 · v4.3.0 · Especificação mestra v6, incremento 3 (checkpoint completo)
 
 Retomar uma obra não refaz mais os capítulos já escritos: o motor grava o estado de todos os subsistemas (núcleo, memória, agentes, enredo, saga, diálogo, prosa, mundo, geradores aleatórios) e continua dele, com o mesmo texto que sairia sem parar. O botão parar do site guarda esse estado no navegador. Janela opcional do histórico do núcleo (`limites.historicoEmMemoria`). Texto idêntico à v4.2. Detalhes em `docs/desenvolvimento/PROGRESSO.md`.

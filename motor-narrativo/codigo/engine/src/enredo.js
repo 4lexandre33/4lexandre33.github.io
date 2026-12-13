@@ -351,7 +351,7 @@ export function criarEnredo(P, rnd, escolher, opcoes = {}) {
   }
   // antagonistas só falam do que é deles (Toji: o contrato; Geto: a proposta; Kiyoshi: o clã e a desconfiança)
   const DE = { A2: ['contrato'], A: ['proposta do Geto', 'fenda no ar'], X: ['desconfiança do ancião', 'contrato', 'última pista'] };
-  function falaDeFato(quem) { let L = assuntos(); if (DE[quem]) L = L.filter((x) => DE[quem].includes(x[1])); return L.length ? escolher(L, 'assuntoVivo') : null; }
+  function falaDeFato(quem) { let L = assuntos(); if (DE[quem]) L = L.filter((x) => DE[quem].includes(x[1])); return L.length ? escolher(L, 'assuntoVivo', { efemero: true }) : null; } // os assuntos são listas novas a cada fala
 
   /** Narra as transições pendentes (concluído, suspenso, alterado…) e limpa a fila. */
   function narrarPendentes() {

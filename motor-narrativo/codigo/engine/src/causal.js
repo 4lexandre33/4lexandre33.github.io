@@ -29,13 +29,14 @@ export function criarGrafoCausal(nucleo) {
   const ultimoMover = new Map(); const ultimoPegar = new Map(); const ultimaFerida = new Map(); const mentiras = new Map(); const ativouObjetivo = new Map();
   const ativouPorNome = new Map(); const ultimaCena = new Map(); const tentativaOk = new Map(); const saberes = []; const porCena = new Map(); const foraDeCena = new Map(); const cenasG = new Map();
   const ligar = (de, para, tipo, base) => { if (!de || !para || de === para) return; const a = { de, para, tipo, base }; arestas.push(a); (entrada.get(para) || entrada.set(para, []).get(para)).push(a); (saida.get(de) || saida.set(de, []).get(de)).push(a); };
+  const FORA = { sig: 0, semCausa: 0, exemplosSemCausa: [], arestas: 0, porTipo: {}, correlacoes: 0, coincidencias: 0, exemplosCoincidencia: [], suspeitas: 0, exemplosSuspeitas: [], ultimoSeq: 0, causasAlemDaJanela: 0 }; // v4.4: o que já saiu da memória
   const porId = new Map(); const idsCap = new Map(); // v4.3: índice por capítulo (doCapitulo sem varrer a obra)
   function atualizar() {
     const evs = nucleo.eventos;
     for (; lidos < evs.length; lidos++) {
       const e = evs[lidos]; porId.set(e.id, e); (idsCap.get(e.instante.cap) || idsCap.set(e.instante.cap, []).get(e.instante.cap)).push(e.id); const p = e.papeis || {}; const k = `${e.instante.cap}:${e.instante.cena}`;
       for (const c of e.causas || []) {
-        const ec = porId.get(c);
+        const ec = porId.get(c); if (!ec && Number(String(c).slice(3)) <= FORA.ultimoSeq) FORA.causasAlemDaJanela++;
         ligar(c, e.id, e.tipo === 'consequencia' ? 'consequencia' : 'causa', 'declarada');
         // causa declarada entre agentes diferentes que não estiveram juntos nem souberam um do outro
         if (ec && ec.agente && e.agente && ec.agente !== e.agente && ec.instante.cap !== e.instante.cap && !(ec.testemunhas || []).includes(e.agente)) suspeitas.push({ de: c, para: e.id, motivo: 'causa declarada sem caminho de conhecimento' });
@@ -85,8 +86,8 @@ export function criarGrafoCausal(nucleo) {
     atualizar();
     const sig = [...porId.values()].filter((e) => SIGNIFICATIVOS.has(e.tipo));
     const semCausa = sig.filter((e) => !(entrada.get(e.id) || []).some((a) => POR_QUE.has(a.tipo)));
-    const porTipo = arestas.reduce((m, a) => ((m[a.tipo] = (m[a.tipo] || 0) + 1), m), {});
-    return { arestas: arestas.length, porTipo, correlacoes: correlacoes.length, coincidencias: coincidencias.length, exemplosCoincidencia: coincidencias.slice(0, 5), significativos: sig.length, significativosSemCausa: semCausa.length, exemplosSemCausa: semCausa.slice(0, 6).map((e) => ({ id: e.id, tipo: e.tipo, cap: e.instante.cap, intencao: e.intencao })), causasSuspeitas: suspeitas.length, exemplosSuspeitas: suspeitas.slice(0, 5) };
+    const porTipo = arestas.reduce((m, a) => ((m[a.tipo] = (m[a.tipo] || 0) + 1), m), { ...FORA.porTipo });
+    return { arestas: FORA.arestas + arestas.length, porTipo, correlacoes: FORA.correlacoes + correlacoes.length, coincidencias: FORA.coincidencias + coincidencias.length, exemplosCoincidencia: [...FORA.exemplosCoincidencia, ...coincidencias].slice(0, 5), significativos: FORA.sig + sig.length, significativosSemCausa: FORA.semCausa + semCausa.length, exemplosSemCausa: [...FORA.exemplosSemCausa, ...semCausa.map((e) => ({ id: e.id, tipo: e.tipo, cap: e.instante.cap, intencao: e.intencao }))].slice(0, 6), causasSuspeitas: FORA.suspeitas + suspeitas.length, exemplosSuspeitas: [...FORA.exemplosSuspeitas, ...suspeitas].slice(0, 5), ...(FORA.ultimoSeq ? { causasAlemDaJanela: FORA.causasAlemDaJanela } : {}) };
   }
   /** Contagens de um capítulo (para os críticos): acontecimentos importantes, quantos sem causa, causas suspeitas. */
   function doCapitulo(cap) {
@@ -95,9 +96,24 @@ export function criarGrafoCausal(nucleo) {
     const sus = suspeitas.filter((x) => porId.get(x.para)?.instante.cap === cap).length;
     return { significativosNoCap: sig.length, semCausaNoCap: sem, suspeitasNoCap: sus };
   }
-  /** v4.3 · BUG-031: eventos paginados para fora do núcleo viram um resumo (o que o grafo consulta de causas antigas). */
-  function esquecer(evs) { atualizar(); for (const e of evs) porCena.delete(`${e.instante.cap}:${e.instante.cena}`); /* cena encerrada: só a cena do evento corrente é consultada */ for (const e of evs) if (porId.get(e.id) === e) porId.set(e.id, { id: e.id, tipo: e.tipo, agente: e.agente, intencao: e.intencao ?? null, instante: { cap: e.instante.cap, cena: e.instante.cena }, testemunhas: e.testemunhas, resumido: true }); }
-  return exporEstado({ esquecer, atualizar, porQue, caminho, exportar, doCapitulo, arestas, coincidencias, correlacoes }, { arestas, entrada, saida, correlacoes, coincidencias, suspeitas, ultimoMover, ultimoPegar, ultimaFerida, mentiras, ativouObjetivo, ativouPorNome, ultimaCena, tentativaOk, saberes, porCena, foraDeCena, cenasG, porId, idsCap }, { lidos: [() => lidos, (x) => { lidos = x; }] });
+  /** v4.4 · BUG-031: eventos paginados para fora do núcleo saem do grafo. O que gera texto só consulta o capítulo
+   * corrente e causas recentes (as regras de cascata atrasam no máximo alguns capítulos); o resumo final soma o que saiu.
+   * Uma causa citada além da janela é contada em `causasAlemDaJanela` (deve ficar 0: a obra exige janela maior). */
+  function esquecer(evs) {
+    atualizar(); if (!evs.length) return; const ids = new Set(evs.map((e) => e.id)); const caps = new Set();
+    for (const e of evs) {
+      caps.add(e.instante.cap); porCena.delete(`${e.instante.cap}:${e.instante.cena}`);
+      if (SIGNIFICATIVOS.has(e.tipo)) { FORA.sig++; if (!(entrada.get(e.id) || []).some((a) => POR_QUE.has(a.tipo))) { FORA.semCausa++; if (FORA.exemplosSemCausa.length < 6) FORA.exemplosSemCausa.push({ id: e.id, tipo: e.tipo, cap: e.instante.cap, intencao: e.intencao }); } }
+      porId.delete(e.id); entrada.delete(e.id); saida.delete(e.id); FORA.ultimoSeq = Math.max(FORA.ultimoSeq, Number(e.id.slice(3)));
+    }
+    for (const c of caps) { idsCap.delete(c); cenasG.delete(c); foraDeCena.delete(c); }
+    const filtrar = (lista, sai, conta) => { let k = 0; for (const x of lista) { if (sai(x)) conta(x); else lista[k++] = x; } lista.length = k; };
+    filtrar(arestas, (a) => ids.has(a.para), (a) => { FORA.arestas++; FORA.porTipo[a.tipo] = (FORA.porTipo[a.tipo] || 0) + 1; });
+    filtrar(correlacoes, (x) => ids.has(x.b), () => { FORA.correlacoes++; });
+    filtrar(coincidencias, (x) => ids.has(x.cena), (x) => { if (FORA.exemplosCoincidencia.length < 5) FORA.exemplosCoincidencia.push(x); FORA.coincidencias++; });
+    filtrar(suspeitas, (x) => ids.has(x.para), (x) => { if (FORA.exemplosSuspeitas.length < 5) FORA.exemplosSuspeitas.push(x); FORA.suspeitas++; });
+  }
+  return exporEstado({ esquecer, atualizar, porQue, caminho, exportar, doCapitulo, arestas, coincidencias, correlacoes }, { arestas, entrada, saida, correlacoes, coincidencias, suspeitas, ultimoMover, ultimoPegar, ultimaFerida, mentiras, ativouObjetivo, ativouPorNome, ultimaCena, tentativaOk, saberes, porCena, foraDeCena, cenasG, porId, idsCap, FORA }, { lidos: [() => lidos, (x) => { lidos = x; }] });
 }
 
 /**

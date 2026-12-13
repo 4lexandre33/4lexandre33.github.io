@@ -63,8 +63,12 @@ export function armazenamentoIndexedDB(nomeBanco = 'motor-narrativo', idb = glob
     rq.onerror = () => erro(rq.error);
   });
   const garantir = async (cs) => { if (!db) await abrir(); const falta = cs.filter((c) => !stores.has(c)); if (falta.length) { db.close(); await abrir(falta); } };
+  // v4.4 · abrir e criar coleções em fila: escritas simultâneas em coleções novas pediam várias atualizações de versão ao
+  // mesmo tempo e uma ficava bloqueada para sempre (a obra com janela de memória grava em várias coleções de uma vez)
+  let fila = Promise.resolve();
+  const emFila = (f) => { const p = fila.then(f); fila = p.catch(() => {}); return p; };
   const req = (r) => new Promise((ok, erro) => { r.onsuccess = () => ok(r.result); r.onerror = () => erro(r.error?.name === 'QuotaExceededError' ? new SemEspaco(r.error.message) : r.error); });
-  const tx = async (cs, modo) => { await garantir(cs); return db.transaction(cs, modo); };
+  const tx = (cs, modo) => emFila(async () => { await garantir(cs); return db.transaction(cs, modo); });
   const pedirPersistencia = async () => { try { return !!(await navigator.storage?.persist?.()); } catch { return false; } };
   return {
     tipo: 'indexeddb', pedirPersistencia,

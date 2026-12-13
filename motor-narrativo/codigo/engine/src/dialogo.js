@@ -91,6 +91,9 @@ export function criarDialogo({ P, rnd, AG = null, AF = null, rel = () => ({}) })
     for (const a of participantes) for (const b of participantes) if (a !== b) { atual.relacao[`${a}>${b}`] = { ...(rel(a, b) || {}) }; atual.oculto[a] = (AG?.tom?.[a]?.naoSabe?.[b] ? [...AG.tom[a].naoSabe[b]] : []); }
     conversas.push(atual); return atual;
   }
+  /** v4.4 · BUG-031: conversas encerradas em capítulos ≤ ateCap saem da memória (o resumo guarda as contagens). */
+  const DF = { conversas: 0, perguntasSemResposta: 0 };
+  function compactar(ateCap) { let k = 0; const saem = []; for (const c of conversas) { if (c !== atual && c.encerrada && c.cap != null && c.cap <= ateCap) { saem.push(c); DF.conversas++; DF.perguntasSemResposta += c.pendentes.length; } else conversas[k++] = c; } conversas.length = k; return saem; }
   function fechar() { if (atual && !atual.encerrada) { atual.encerrada = true; } atual = null; }
   const emocao = (id) => (AF ? { val: AF.valencia(id), dom: AF.dominante(id, 0) } : { val: 0, dom: null });
 
@@ -194,11 +197,11 @@ export function criarDialogo({ P, rnd, AG = null, AF = null, rel = () => ({}) })
   }
   const dicendi = (ato) => (DICENDI[ato] ? pick(DICENDI[ato]) : null);
   function exportar() {
-    return { conversas: conversas.length, encerradas: stats.encerradas, atos: stats.atos, atosDistintos: Object.keys(stats.atos).length, pares: stats.pares, perguntasSemResposta: conversas.reduce((s, c) => s + c.pendentes.length, 0), subtexto: stats.subtexto, subtextoPercebido: stats.percebido, expressoesRecorrentes: stats.expressoes, tratamentos: stats.tratamentos, hesitacoes: stats.hesitacoes, falasSobPressao: stats.pressao, consequencias: stats.consequencias, perfis: Object.fromEntries(Object.keys(perfis).map((k) => [P[k]?.nome || k, perfis[k]])), ultimas: conversas.slice(-3).map((c) => ({ participantes: c.participantes.map((x) => P[x]?.nome), assunto: c.assunto?.[1] || null, secundarios: c.secundarios.map((x) => x[1]), turnos: c.turnos, historico: c.historico.slice(-6), pendentes: c.pendentes.length, encerrada: c.encerrada })) };
+    return { conversas: DF.conversas + conversas.length, encerradas: stats.encerradas, atos: stats.atos, atosDistintos: Object.keys(stats.atos).length, pares: stats.pares, perguntasSemResposta: conversas.reduce((s, c) => s + c.pendentes.length, DF.perguntasSemResposta), subtexto: stats.subtexto, subtextoPercebido: stats.percebido, expressoesRecorrentes: stats.expressoes, tratamentos: stats.tratamentos, hesitacoes: stats.hesitacoes, falasSobPressao: stats.pressao, consequencias: stats.consequencias, perfis: Object.fromEntries(Object.keys(perfis).map((k) => [P[k]?.nome || k, perfis[k]])), ultimas: conversas.slice(-3).map((c) => ({ participantes: c.participantes.map((x) => P[x]?.nome), assunto: c.assunto?.[1] || null, secundarios: c.secundarios.map((x) => x[1]), turnos: c.turnos, historico: c.historico.slice(-6), pendentes: c.pendentes.length, encerrada: c.encerrada })) };
   }
   // v4.2 · P01-B: instantâneo e restauração da conversa para desfazer o que um candidato recusado mudou
   const copia = (c) => (c ? Object.fromEntries(Object.entries(c).map(([k, v]) => [k, Array.isArray(v) ? v.map((x) => (x && typeof x === 'object' && !Array.isArray(x) ? { ...x } : x)) : v && typeof v === 'object' && Object.getPrototypeOf(v) === Object.prototype ? { ...v } : v])) : null);
   const instantaneo = () => ({ atual, copia: copia(atual), n: conversas.length });
   const restaurar = (x) => { conversas.length = x.n; atual = x.atual; if (atual && x.copia) { for (const k of Object.keys(atual)) if (!(k in x.copia)) delete atual[k]; Object.assign(atual, x.copia); } };
-  return exporEstado({ abrir, fechar, instantaneo, restaurar, get atual() { return atual; }, decidir, realizar, vozear, subtexto, registrar, consequencias, dicendi, perfil, tratamento, exportar, stats, ATOS }, { perfis, usoExpr, usoMolde, conversas, stats }, { linhas: [() => linhas, (x) => { linhas = x; }], atual: [() => atual, (x) => { atual = x; }] });
+  return exporEstado({ compactar, abrir, fechar, instantaneo, restaurar, get atual() { return atual; }, decidir, realizar, vozear, subtexto, registrar, consequencias, dicendi, perfil, tratamento, exportar, stats, ATOS }, { perfis, usoExpr, usoMolde, conversas, stats, DF }, { linhas: [() => linhas, (x) => { linhas = x; }], atual: [() => atual, (x) => { atual = x; }] });
 }

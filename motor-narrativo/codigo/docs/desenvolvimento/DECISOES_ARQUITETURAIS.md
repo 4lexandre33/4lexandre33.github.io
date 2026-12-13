@@ -17,3 +17,6 @@
 15. **Dados do motor por identidade** (`estaticos.js`): tabelas e léxicos não entram no checkpoint; só o caminho. Classes de seres resolvidas são marcadas por nome (`REF`).
 16. **Janela do histórico só com destino**: sem armazenamento ou `arquivarHistorico`, o histórico fica inteiro na RAM — paginar para lugar nenhum apagaria a história. Janela mínima 2 (os leitores incrementais leem no capítulo seguinte).
 17. **Parada pelo motor** (`controle: { checkpoint, parar }`): o gerador termina o capítulo em curso, grava o checkpoint no início do próximo e para; antes, o site fechava o gerador e só podia salvar hashes.
+18. **Compactar pelo padrão de leitura, não por tamanho**: cada estrutura sai da memória só se a geração não a lê mais; o que só o resumo usa vira acumulado. O teste é o texto e o resumo idênticos com e sem janela — nada de "esquecer" com mudança de comportamento sem A/B.
+19. **Janela efetiva ≥ maior atraso de cascata + 3**: consequências citam causas alguns capítulos depois; um contador denuncia qualquer causa citada além da janela.
+20. **Estruturas que mudam de comportamento ao serem limitadas ficam** (memória episódica, contagem de moldes, objetivos encerrados): limitá-las exige A/B de qualidade e fica para quando houver índice paginado com leitura de volta.

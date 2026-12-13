@@ -12,6 +12,7 @@
   - A lembrança narrada aparece no máximo duas vezes por cena, e só para o protagonista.
   - A memória discursiva (o que o leitor já sabe) é registrada, mas ainda não decide o que narrar.
   - v4.3: com checkpoint (salvo pelo botão parar ou por `checkpointACada`), a retomada segue do estado salvo sem refazer nada. Salvos sem checkpoint (antigos) ainda refazem a obra conferindo os hashes. O checkpoint é completo, não incremental, e cresce com a obra (≈ 0,1 MB por capítulo); só vale para a mesma versão do motor.
+  - v4.4: com `limites.historicoEmMemoria`, o passado sai da memória e o estado cresce cerca de 70% menos (≈ 20 KB por capítulo no checkpoint, 0,04 MB de heap). Ainda cresce: memória episódica, objetivos, contagem de moldes, entidades. Consultas sobre o passado veem só a janela (o resto está no armazenamento, sem leitura de volta).
   - A melhora de qualidade medida é nula: empate dentro do ruído.
 - **Agentes (v3.2):**
   - O protagonista não planeja com GOAP: as escolhas dele seguem o enredo. Ele aprende, sente necessidades e tem relações e crenças.

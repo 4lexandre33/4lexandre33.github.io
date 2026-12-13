@@ -155,9 +155,10 @@ export function criarRede({ rnd, prazoPendencia = 5 }) {
     vantagem(lado, s, a, cap) { vantagens.push({ cap, lado }); return cap1(pick(VANT[lado])(s, a)); },
     reacao(s, cap, oque) { reacoes.push({ cap, oque }); return cap1(pick(REACAO)(s)); },
     exportar(frases) {
-      const porOperacao = {}, matriz = {};
+      let porOperacao = {}, matriz = {};
       let comOp = 0, total = 0;
-      for (const f of frases) {
+      if (!Array.isArray(frases)) ({ porOperacao, matriz, comOp, total } = frases); // v4.4: contagens já agregadas pela obra
+      else for (const f of frases) {
         if (f.tipo === 'quebra') continue; total++;
         const op = f.op; if (!op) continue; comOp++;
         const n = op.split('.')[0]; porOperacao[n] = (porOperacao[n] || 0) + 1;

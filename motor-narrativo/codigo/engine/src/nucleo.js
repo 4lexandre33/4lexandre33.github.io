@@ -109,11 +109,13 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
   const porChave = new Map(); // chave externa → id
   let nEnt = 0, nEv = 0, nRel = 0;
   const log = []; // eventos confirmados (imutáveis) — v4.3: só a janela em memória; log[0] é o evento absoluto nº baseLog
+  let abertasFora = 0; // v4.4: relações permanentes (abertas) que já saíram da memória
   const MAX_SNAP = 4; const contaTipo = {}; let baseLog = 0; // eventos já paginados para fora da memória (BUG-031)
   let pend = []; // eventos da frase candidata
   let E = projVazia(); // projeção atual
   const snapshots = [{ seq: 0, E: structuredClone(E) }];
-  const relacoes = []; const idxS = new Map(), idxP = new Map(), idxO = new Map(); const abertaPor = new Map();
+  const relacoes = new Map(); // v4.4 · BUG-031: nº da relação → relação (as encerradas há muito saem da memória)
+  const idxS = new Map(), idxP = new Map(), idxO = new Map(); const abertaPor = new Map();
   const DURAS = new Set(['vivo', 'ferido', 'existe', 'portador', 'cabe']); // impossibilidades físicas (posse alheia continua aviso)
   const violacoes = []; const rejeitados = []; // tentativas recusadas pela autoridade do núcleo (não entram no histórico)
   const ops = new Map(Object.entries(ACOES)); // operadores conhecidos desta obra (BUG-009)
@@ -126,7 +128,7 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
   // v4.3 · visão do histórico com índice ABSOLUTO (o leitor incremental continua de onde parou mesmo com páginas fora da
   // memória); métodos de array (filter, find, iteração) percorrem só a janela em memória
   const logJanela = new Proxy(log, LEITURA);
-  const logRO = new Proxy(log, { ...LEITURA, get: (t, k) => { if (k === 'length') return baseLog + t.length; if (typeof k === 'string' && /^\d+$/.test(k)) { const i = Number(k) - baseLog; return i >= 0 ? t[i] : undefined; } const v = t[k]; return typeof v === 'function' ? v.bind(logJanela) : v; } }); const relRO = new Proxy(relacoes, LEITURA); // BUG-010: ninguém de fora altera o histórico
+  const logRO = new Proxy(log, { ...LEITURA, get: (t, k) => { if (k === 'length') return baseLog + t.length; if (typeof k === 'string' && /^\d+$/.test(k)) { const i = Number(k) - baseLog; return i >= 0 ? t[i] : undefined; } const v = t[k]; return typeof v === 'function' ? v.bind(logJanela) : v; } }); // BUG-010: ninguém de fora altera o histórico
 
   /** Seção 10: ID estável para uma chave externa (personagem 'G', lugar, objeto num lugar…). */
   function entidade(chave, dados = {}) {
@@ -151,7 +153,7 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
   if (_restaurar) { const R = _restaurar; for (const e of R.entidades) entidades.set(e.id, e); for (const [k, id] of R.chaves) porChave.set(k, id); ({ nEnt, nEv, nRel } = R.contadores); baseLog = R.baseLog || 0; instanteAtual = { ...R.instante };
     if (R.contaTipo) Object.assign(contaTipo, R.contaTipo); else for (const ev of R.log) contaTipo[ev.tipo] = (contaTipo[ev.tipo] || 0) + 1;
     for (const ev of R.log) { log.push(congelar(ev)); evPorId.set(ev.id, ev); (idxCap.get(ev.instante.cap) || idxCap.set(ev.instante.cap, []).get(ev.instante.cap)).push(ev.seq - 1); for (const v of new Set([ev.agente, ...Object.values(ev.papeis)])) if (typeof v === 'string' && v.startsWith('ent_')) (idxEnt.get(v) || idxEnt.set(v, []).get(v)).push(ev.seq - 1); }
-    for (const r of R.relacoes) { relacoes.push(r); indexar(r); } for (const [k, v] of R.abertaPor) abertaPor.set(k, v); violacoes.push(...R.violacoes); rejeitados.push(...R.rejeitados); E = R.E; snapshots.length = 0; snapshots.push(...R.snapshots); for (const [k, v] of R.operadores) ops.set(k, v); }
+    for (const r of R.relacoes) { relacoes.set(Number(r.id.slice(4)), r); indexar(r); } for (const [k, v] of R.abertaPor) abertaPor.set(k, v); violacoes.push(...R.violacoes); rejeitados.push(...R.rejeitados); E = R.E; snapshots.length = 0; snapshots.push(...R.snapshots); for (const [k, v] of R.operadores) ops.set(k, v); }
   for (const [k, p] of Object.entries(personagens)) entidade('pers:' + k, { classe: 'personagem', nome: p.nome, apelidos: p.apelidos || [] });
   const pers = (k) => (k == null ? null : porChave.get('pers:' + k) || entidade('pers:' + k, { classe: 'personagem', nome: personagens[k]?.nome || k }));
 
@@ -179,11 +181,11 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
       const p = f.tipo === 'estado' || f.tipo === 'fisico' ? `${f.tipo}.${f.objeto}` : f.tipo;
       const o = f.tipo === 'estado' || f.tipo === 'fisico' ? f.valor : f.objeto;
       const chaveF = f.sujeito + '|' + p;
-      if (FUNCIONAIS.has(f.tipo) && abertaPor.has(chaveF)) { const ant = relacoes[abertaPor.get(chaveF)]; ant.fim = ev.instante; }
+      if (FUNCIONAIS.has(f.tipo) && abertaPor.has(chaveF)) { const ant = relacoes.get(abertaPor.get(chaveF) + 1); ant.fim = ev.instante; }
       const conhecidoPor = f.tipo === 'sabe' ? [f.sujeito] : f.tipo === 'cre' ? [f.sujeito] : [...new Set([ev.papeis.agente, ...(ev.testemunhas || [])].filter(Boolean))];
       const r = { id: 'rel_' + String(++nRel).padStart(6, '0'), s: f.sujeito, p, o, origem: ev.id, inicio: ev.instante, fim: null, confianca: f.tipo === 'cre' ? 0.6 : 1, conhecidoPor };
-      relacoes.push(r); indexar(r); if (FUNCIONAIS.has(f.tipo)) abertaPor.set(chaveF, relacoes.length - 1);
-      if (f.tipo === 'refuta') for (const id of idxO.get(String(f.objeto)) || []) { const x = relacoes[Number(id.slice(4)) - 1]; if (x.p === 'cre' && x.s === f.sujeito && !x.fim) { x.confianca = 0; x.fim = ev.instante; } } // v6 · BUG-008: só quem recebeu o desmentido // revisão de crença
+      relacoes.set(nRel, r); indexar(r); if (FUNCIONAIS.has(f.tipo)) abertaPor.set(chaveF, nRel - 1);
+      if (f.tipo === 'refuta') for (const id of idxO.get(String(f.objeto)) || []) { const x = relacoes.get(Number(id.slice(4))); if (x && x.p === 'cre' && x.s === f.sujeito && !x.fim) { x.confianca = 0; x.fim = ev.instante; } } // v6 · BUG-008: só quem recebeu o desmentido // revisão de crença
     }
   }
   function confirmarEvento(ev) {
@@ -251,9 +253,17 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
     for (const [k, l] of idxEnt) { let i = 0; while (i < l.length && l[i] < baseLog) i++; if (i === l.length) idxEnt.delete(k); else if (i) l.splice(0, i); }
     return saem;
   }
+  /** v4.4 · BUG-031: saem da memória as relações encerradas em capítulos ≤ ateCap e as permanentes (saber, tentar, vínculo)
+   * começadas até lá — só consultas de história as liam; ficam as funcionais abertas (podem ser encerradas) e as crenças
+   * abertas (podem ser desmentidas). Devolve as que saíram, para quem as arquiva. */
+  function paginarRelacoes(ateCap) {
+    const saem = []; for (const [n, r] of relacoes) if (r.fim ? r.fim.cap <= ateCap : (r.inicio.cap <= ateCap && r.p !== 'cre' && !FUNCIONAIS.has(r.p.split('.')[0]))) { relacoes.delete(n); saem.push(r); if (!r.fim) abertasFora++; }
+    if (saem.length) { const fora = new Set(saem.map((r) => r.id)); for (const idx of [idxS, idxP, idxO]) for (const [k, l] of idx) { const f = l.filter((id) => !fora.has(id)); if (!f.length) idx.delete(k); else if (f.length !== l.length) idx.set(k, f); } }
+    return saem;
+  }
   function exportarEstado() {
     if (pend.length) throw new Error('checkpoint com transação aberta: confirme ou descarte antes');
-    const corpo = { versaoSchema: 1, universo, contadores: { nEnt, nEv, nRel }, baseLog, contaTipo, instante: instanteAtual, entidades: [...entidades.values()], chaves: [...porChave.entries()], log, relacoes, abertaPor: [...abertaPor.entries()], violacoes, rejeitados, E, snapshots: snapshots.slice(-2), excecoes: EXC, operadores: [...ops.entries()].filter(([k]) => !ACOES[k]) };
+    const corpo = { versaoSchema: 1, universo, contadores: { nEnt, nEv, nRel }, baseLog, contaTipo, instante: instanteAtual, entidades: [...entidades.values()], chaves: [...porChave.entries()], log, relacoes: [...relacoes.values()], abertaPor: [...abertaPor.entries()], violacoes, rejeitados, E, snapshots: snapshots.slice(-2), excecoes: EXC, operadores: [...ops.entries()].filter(([k]) => !ACOES[k]) };
     const json = JSON.stringify(corpo); return { ...JSON.parse(json), hash: hashEstado(json) };
   }
   /** Seção 8: reconstrói a projeção até uma sequência, a partir do snapshot anterior. */
@@ -271,7 +281,7 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
   const consultas = {
     quemPossui: (obj) => acharEnt(obj, 'objeto').filter((e) => E.posse[e.id]).map((e) => ({ objeto: e.nome, onde: e.lugarInicial || (e.chave.startsWith('obj:') ? e.chave.split(':')[1].split('#')[0] : nomeDe(E.lugarDe[e.id])), dono: nomeDe(E.posse[e.id]) })),
     quemSabe: (fato) => Object.entries(E.saber).filter(([f]) => f.toLowerCase().includes(String(fato).toLowerCase())).map(([f, q]) => ({ fato: f, sabem: q.map(nomeDe), creemNaMentira: (E.cre[f] || []).map(nomeDe) })),
-    ondeEstava: (pessoa, cap) => { const id = acharEnt(pessoa, 'personagem')[0]?.id; if (!id) return null; let onde = null; for (const r of relacoes) if (r.s === id && r.p === 'esta_em' && r.inicio.cap <= cap) onde = r; return onde ? { pessoa: nomeDe(id), lugar: nomeDe(onde.o), desde: onde.inicio } : null; },
+    ondeEstava: (pessoa, cap) => { const id = acharEnt(pessoa, 'personagem')[0]?.id; if (!id) return null; let onde = null; for (const r of relacoes.values()) if (r.s === id && r.p === 'esta_em' && r.inicio.cap <= cap) onde = r; return onde ? { pessoa: nomeDe(id), lugar: nomeDe(onde.o), desde: onde.inicio } : null; },
     porQue: (evId, prof = 4) => { const cad = []; let fila = [evId]; const visto = new Set(); while (fila.length && cad.length < 20 && prof-- > 0) { const prox = []; for (const id of fila) { if (visto.has(id)) continue; visto.add(id); const ev = evPorId.get(id) || log.find((x) => x.id === id); if (!ev) continue; cad.push({ id: ev.id, tipo: ev.tipo, cap: ev.instante.cap, intencao: ev.intencao, fonte: ev.fonte }); prox.push(...ev.causas); } fila = prox; } return cad; },
     promessasPendentes: () => Object.entries(E.objetivos).filter(([id, est]) => !['concluido', 'frustrado', 'abandonado', 'cancelado', 'cumprido'].includes(est) && entidades.get(id)?.tipoObjetivo === 'promessa').map(([id]) => nomeDe(id)),
     objetivosAtivos: (dono = null) => Object.entries(E.objetivos).filter(([id, est]) => !['concluido', 'frustrado', 'abandonado', 'cancelado', 'cumprido'].includes(est) && (!dono || entidades.get(id)?.dono === dono)).map(([id]) => ({ objetivo: nomeDe(id), tipo: entidades.get(id)?.tipoObjetivo })),
@@ -283,18 +293,18 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
     entidadePorId: (id) => entidades.get(id), pendenteViolado, entidade, criarEntidade, registrarAcao, registrarExcecao, marcar, operadores: () => [...ops.keys()], get rejeitados() { return rejeitados; }, pers, emitir, confirmar, descartar, reconstruir, consultas,
     eventoPorId: (id) => evPorId.get(id) || null, eventosDoCapitulo: (cap) => (idxCap.get(cap) || []).map((i) => log[i - baseLog]), eventosDaEntidade: (id, limite = Infinity) => { const l = idxEnt.get(id) || []; return l.slice(Math.max(0, l.length - limite)).map((i) => log[i - baseLog]).filter(Boolean); },
     exportarEstado, 
-    totalEventos: () => baseLog + log.length, eventosDesde: (i) => log.slice(Math.max(0, i - baseLog)), primeiroEmMemoria: () => baseLog, paginar, // leitura rápida sem passar pelo proxy (cópia rasa de eventos congelados)
-    get estado() { return somenteLeitura(E); }, get estadoInterno() { return E; }, get eventos() { return logRO; }, get eventosEmMemoria() { return logJanela; }, get relacoes() { return relRO; }, get violacoes() { return violacoes; },
+    totalEventos: () => baseLog + log.length, eventosDesde: (i) => log.slice(Math.max(0, i - baseLog)), primeiroEmMemoria: () => baseLog, paginar, paginarRelacoes, // leitura rápida sem passar pelo proxy (cópia rasa de eventos congelados)
+    get estado() { return somenteLeitura(E); }, get estadoInterno() { return E; }, get eventos() { return logRO; }, get eventosEmMemoria() { return logJanela; }, get relacoes() { return Object.freeze([...relacoes.values()]); }, get violacoes() { return violacoes; },
     definirInstante(i) { instanteAtual = { ...instanteAtual, ...i }; },
     ultimo: () => log[log.length - 1]?.id || null,
     exportar() {
       const porTipo = { ...contaTipo };
       const porClasse = {}; for (const e of entidades.values()) porClasse[e.classe] = (porClasse[e.classe] || 0) + 1;
-      return { entidades: entidades.size, porClasse, eventos: baseLog + log.length, eventosEmMemoria: log.length, porTipo, relacoes: relacoes.length, relacoesAbertas: relacoes.filter((r) => !r.fim).length, snapshots: snapshots.length, violacoes: violacoes.length, violacoesPorTipo: violacoes.reduce((a, v) => { for (const f of v.falhas) a[f] = (a[f] || 0) + 1; return a; }, {}), exemplosViolacao: violacoes.slice(0, 8),
+      return { entidades: entidades.size, porClasse, eventos: baseLog + log.length, eventosEmMemoria: log.length, porTipo, relacoes: nRel, relacoesEmMemoria: relacoes.size, relacoesAbertas: abertasFora + [...relacoes.values()].filter((r) => !r.fim).length, snapshots: snapshots.length, violacoes: violacoes.length, violacoesPorTipo: violacoes.reduce((a, v) => { for (const f of v.falhas) a[f] = (a[f] || 0) + 1; return a; }, {}), exemplosViolacao: violacoes.slice(0, 8),
         ultimosEventos: log.slice(-25).map((ev) => ({ id: ev.id, tipo: ev.tipo, cap: ev.instante.cap, agente: nomeDe(ev.agente), papeis: Object.fromEntries(Object.entries(ev.papeis).map(([k, v]) => [k, typeof v === 'string' && v.startsWith('ent_') ? nomeDe(v) : v])), causas: ev.causas, intencao: ev.intencao })) };
     },
   }, { entidades, porChave, log, contaTipo, snapshots, relacoes, idxS, idxP, idxO, abertaPor, violacoes, rejeitados, ops, EXC, idxCap, idxEnt, evPorId, porInstancia }, {
-    baseLog: [() => baseLog, (x) => { baseLog = x; }], nEnt: [() => nEnt, (x) => { nEnt = x; }], nEv: [() => nEv, (x) => { nEv = x; }], nRel: [() => nRel, (x) => { nRel = x; }],
+    baseLog: [() => baseLog, (x) => { baseLog = x; }], abertasFora: [() => abertasFora, (x) => { abertasFora = x; }], nEnt: [() => nEnt, (x) => { nEnt = x; }], nEv: [() => nEv, (x) => { nEv = x; }], nRel: [() => nRel, (x) => { nRel = x; }],
     pend: [() => { if (pend.length) throw new Error('checkpoint com transação aberta no núcleo'); return 0; }, () => { pend = []; }],
     E: [() => E, (x) => { E = x; }], instanteAtual: [() => instanteAtual, (x) => { instanteAtual = x; }], entTx: [() => entTx, (x) => { entTx = x; }],
     emitindoTx: [() => emitindoTx, (x) => { emitindoTx = x; }], congelado: [() => 0, () => { for (const ev of log) congelar(ev); }] });

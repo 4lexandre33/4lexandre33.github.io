@@ -25,13 +25,21 @@ describe('defeitos arquiteturais v4.0', () => {
     const tam = {}; for (const _ of M.gerarObra({ capitulos: 13, semente: 'b31b', palavras: 800, leve: true, limites: { historicoEmMemoria: 2 }, arquivarHistorico: () => {}, checkpointACada: 6, aoCheckpoint: (c) => { tam[c.meta.capitulo] = JSON.stringify(c).length; } }));
     expect(tam[12] / tam[6]).toBeLessThan(1.25); // ainda crescem: relações temporais, resumo do grafo causal, capítulos, contratos, conversas…
   }, 240000);
-  it('P02-B parcial: histórico do núcleo paginado — memória do histórico limitada pela janela, texto idêntico', () => {
-    const op = { capitulos: 12, semente: 'b31', palavras: 900, leve: true };
+  it('P02-B parcial: janela de memória — histórico, relações, grafo causal, capítulos, crítica e contratos saem da RAM; obra e resumo idênticos', () => {
+    const op = { capitulos: 16, semente: 'b31', palavras: 900, leve: true };
     const corre = (o) => { const it = M.gerarObra(o); const hs = []; let r; while (!(r = it.next()).done) hs.push(M.hashTexto(r.value.texto)); return { hs, fim: r.value }; };
     const a = corre(op); const paginas = []; const b = corre({ ...op, limites: { historicoEmMemoria: 2 }, arquivarHistorico: (p) => paginas.push(p) });
     expect(b.hs).toEqual(a.hs); // a janela não muda a obra
-    expect(paginas.length).toBe(10); expect(b.fim.nucleo.eventos).toBe(a.fim.nucleo.eventos); // total contado inclui o paginado
-    expect(b.fim.nucleo.eventosEmMemoria).toBeLessThan(a.fim.nucleo.eventos / 3);
+    const evs = paginas.filter((p) => p.colecao === 'historico'); expect(evs.length).toBe(16 - 5); // janela efetiva: maior atraso de cascata (2) + 3
+    expect(paginas.some((p) => p.colecao === 'relacoes') && paginas.some((p) => p.colecao === 'cenas')).toBe(true);
+    expect(b.fim.narrativa.causal.causasAlemDaJanela).toBe(0);
+    expect(b.fim.nucleo.eventos).toBe(a.fim.nucleo.eventos); expect(b.fim.nucleo.eventosEmMemoria).toBeLessThan(a.fim.nucleo.eventos / 2);
+    expect(b.fim.nucleo.relacoesEmMemoria).toBeLessThan(a.fim.nucleo.relacoesEmMemoria / 2);
+    // o resumo da obra é o mesmo (fora o que é lista de história: registro, log de objetivos, exemplos de consulta ao passado)
+    for (const k of ['critica', 'rede', 'narrador', 'arco', 'metas']) expect(JSON.stringify(b.fim[k])).toBe(JSON.stringify(a.fim[k]));
+    expect(JSON.stringify(b.fim.narrativa.causal)).toBe(JSON.stringify({ ...a.fim.narrativa.causal, causasAlemDaJanela: 0 }));
+    expect(b.fim.narrativa.contratos).toEqual(a.fim.narrativa.contratos); expect(b.fim.linguagem.dialogo).toEqual(a.fim.linguagem.dialogo);
+    expect(b.fim.capitulos.filter((c) => c.compacto).length).toBe(16 - 5);
     expect(M.validarLimites({ historicoEmMemoria: 1 }).erros.length).toBe(1);
   }, 240000);
   it.fails('BUG-032 uma só fonte autoritativa do mundo', () => { expect(obra.nucleo?.fonteUnica).toBe(true); });

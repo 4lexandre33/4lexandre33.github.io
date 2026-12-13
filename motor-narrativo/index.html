@@ -2821,7 +2821,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.3.0";
+  var VERSAO = "4.4.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -11175,6 +11175,15 @@ N11.extincao 0.5: sumir desaparecer
       this.lista = [];
       this.log = [];
       this.seq = 0;
+      this.baseLog = 0;
+    }
+    // v4.4: log[0] é a transição absoluta nº baseLog
+    /** v4.4 · BUG-031: tira da memória as transições já lidas (índice absoluto < lidas) de capítulos ≤ ateCap. */
+    compactarLog(ateCap, lidas) {
+      let n = 0;
+      while (n < this.log.length && this.baseLog + n < lidas && this.log[n].cap <= ateCap) n++;
+      this.baseLog += n;
+      return this.log.splice(0, n);
     }
     /**
      * Cria um objetivo.
@@ -12603,7 +12612,7 @@ N11.extincao 0.5: sumir desaparecer
     function falaDeFato(quem) {
       let L3 = assuntos();
       if (DE[quem]) L3 = L3.filter((x) => DE[quem].includes(x[1]));
-      return L3.length ? escolher2(L3, "assuntoVivo") : null;
+      return L3.length ? escolher2(L3, "assuntoVivo", { efemero: true }) : null;
     }
     function narrarPendentes() {
       const out = [];
@@ -15025,6 +15034,20 @@ N11.extincao 0.5: sumir desaparecer
       conversas.push(atual);
       return atual;
     }
+    const DF = { conversas: 0, perguntasSemResposta: 0 };
+    function compactar(ateCap) {
+      let k = 0;
+      const saem = [];
+      for (const c of conversas) {
+        if (c !== atual && c.encerrada && c.cap != null && c.cap <= ateCap) {
+          saem.push(c);
+          DF.conversas++;
+          DF.perguntasSemResposta += c.pendentes.length;
+        } else conversas[k++] = c;
+      }
+      conversas.length = k;
+      return saem;
+    }
     function fechar() {
       if (atual && !atual.encerrada) {
         atual.encerrada = true;
@@ -15217,7 +15240,7 @@ N11.extincao 0.5: sumir desaparecer
     }
     const dicendi = (ato) => DICENDI[ato] ? pick(DICENDI[ato]) : null;
     function exportar() {
-      return { conversas: conversas.length, encerradas: stats.encerradas, atos: stats.atos, atosDistintos: Object.keys(stats.atos).length, pares: stats.pares, perguntasSemResposta: conversas.reduce((s, c) => s + c.pendentes.length, 0), subtexto: stats.subtexto, subtextoPercebido: stats.percebido, expressoesRecorrentes: stats.expressoes, tratamentos: stats.tratamentos, hesitacoes: stats.hesitacoes, falasSobPressao: stats.pressao, consequencias: stats.consequencias, perfis: Object.fromEntries(Object.keys(perfis).map((k) => [P2[k]?.nome || k, perfis[k]])), ultimas: conversas.slice(-3).map((c) => ({ participantes: c.participantes.map((x) => P2[x]?.nome), assunto: c.assunto?.[1] || null, secundarios: c.secundarios.map((x) => x[1]), turnos: c.turnos, historico: c.historico.slice(-6), pendentes: c.pendentes.length, encerrada: c.encerrada })) };
+      return { conversas: DF.conversas + conversas.length, encerradas: stats.encerradas, atos: stats.atos, atosDistintos: Object.keys(stats.atos).length, pares: stats.pares, perguntasSemResposta: conversas.reduce((s, c) => s + c.pendentes.length, DF.perguntasSemResposta), subtexto: stats.subtexto, subtextoPercebido: stats.percebido, expressoesRecorrentes: stats.expressoes, tratamentos: stats.tratamentos, hesitacoes: stats.hesitacoes, falasSobPressao: stats.pressao, consequencias: stats.consequencias, perfis: Object.fromEntries(Object.keys(perfis).map((k) => [P2[k]?.nome || k, perfis[k]])), ultimas: conversas.slice(-3).map((c) => ({ participantes: c.participantes.map((x) => P2[x]?.nome), assunto: c.assunto?.[1] || null, secundarios: c.secundarios.map((x) => x[1]), turnos: c.turnos, historico: c.historico.slice(-6), pendentes: c.pendentes.length, encerrada: c.encerrada })) };
     }
     const copia = (c) => c ? Object.fromEntries(Object.entries(c).map(([k, v]) => [k, Array.isArray(v) ? v.map((x) => x && typeof x === "object" && !Array.isArray(x) ? { ...x } : x) : v && typeof v === "object" && Object.getPrototypeOf(v) === Object.prototype ? { ...v } : v])) : null;
     const instantaneo = () => ({ atual, copia: copia(atual), n: conversas.length });
@@ -15229,9 +15252,9 @@ N11.extincao 0.5: sumir desaparecer
         Object.assign(atual, x.copia);
       }
     };
-    return exporEstado({ abrir, fechar, instantaneo, restaurar, get atual() {
+    return exporEstado({ compactar, abrir, fechar, instantaneo, restaurar, get atual() {
       return atual;
-    }, decidir, realizar: realizar3, vozear, subtexto, registrar, consequencias, dicendi, perfil, tratamento, exportar, stats, ATOS }, { perfis, usoExpr, usoMolde, conversas, stats }, { linhas: [() => linhas, (x) => {
+    }, decidir, realizar: realizar3, vozear, subtexto, registrar, consequencias, dicendi, perfil, tratamento, exportar, stats, ATOS }, { perfis, usoExpr, usoMolde, conversas, stats, DF }, { linhas: [() => linhas, (x) => {
       linhas = x;
     }], atual: [() => atual, (x) => {
       atual = x;
@@ -16034,6 +16057,22 @@ N11.extincao 0.5: sumir desaparecer
       const v = leitor.ultimoVisto.get(chave3);
       return v != null && cap6 - v > 6;
     };
+    const CF = { total: 0, cumpridos: 0, mortas: 0, porTransformacao: {} };
+    function compactar(ateCap) {
+      let k = 0;
+      const saem = [];
+      for (const c of contratos) {
+        if (c.cap <= ateCap && c !== contratos[contratos.length - 1]) {
+          saem.push(c);
+          CF.total++;
+          if (c.cumprido) CF.cumpridos++;
+          if (c.morta) CF.mortas++;
+          for (const x of c.transformacaoRealizada || []) CF.porTransformacao[x] = (CF.porTransformacao[x] || 0) + 1;
+        } else contratos[k++] = c;
+      }
+      contratos.length = k;
+      return saem;
+    }
     function exportar() {
       const ps = [...preps.values()];
       const porEstado = ps.reduce((m, p) => (m[p.estado] = (m[p.estado] || 0) + 1, m), {});
@@ -16048,14 +16087,14 @@ N11.extincao 0.5: sumir desaparecer
         violacoesNoPlano: planos.reduce((a, p) => a + p.motivos.filter((x) => / antes de /.test(x)).length, 0),
         replanejamentos: replanejamentos.slice(-20),
         nReplanejamentos: replanejamentos.length,
-        contratos: { total: cs.length, cumpridos: cs.filter((c) => c.cumprido).length, mortas: cs.filter((c) => c.morta).length, porTransformacao: cs.flatMap((c) => c.transformacaoRealizada || []).reduce((m, x) => (m[x] = (m[x] || 0) + 1, m), {}), ultimos: cs.slice(-6) },
+        contratos: { total: CF.total + cs.length, cumpridos: CF.cumpridos + cs.filter((c) => c.cumprido).length, mortas: CF.mortas + cs.filter((c) => c.morta).length, porTransformacao: cs.flatMap((c) => c.transformacaoRealizada || []).reduce((m, x) => (m[x] = (m[x] || 0) + 1, m), { ...CF.porTransformacao }), ultimos: cs.slice(-6) },
         preparacoes: { total: ps.length, porEstado, abandonadas: ps.filter((p) => p.estado === "abandonada").map((p) => ({ id: p.id, tipo: p.tipo, descricao: p.descricao, janela: p.janela })), lista: ps.slice(-25).map(({ recuperacao, ...p }) => p) },
         misterios: misterios.map(({ implica, condicao, ...m }) => m),
         leitor: { apresentados: leitor.apresentados.size, sugeridos: leitor.sugeridos.length, ocultados: [...leitor.ocultados], pistas: leitor.pistas.length, expectativas: leitor.expectativas.size, perguntasAbertas: [...leitor.perguntas], revelacoes: leitor.revelacoes, contextualizados: leitor.contextualizados },
         demandas: demandas.slice(-20)
       };
     }
-    return exporEstado({ FABRICAS, medir, viesArco, uniformidade, planejarCapitulo, replanejar, demandar, demandas, abrirContrato, fecharContrato, preparar: preparar2, pagar, revisarPreparacoes, devidas, preps, criarMisterio, pista, evidencia, revelar, linhaDeHipotese, misterios, leitor, lerFrase, precisaContexto, exportar, ritmo, planos, contratos }, { ritmo, planos, replanejamentos, contratos, preps, misterios, leitor, demandas }, { prepSeq: [() => prepSeq, (x) => {
+    return exporEstado({ compactar, FABRICAS, medir, viesArco, uniformidade, planejarCapitulo, replanejar, demandar, demandas, abrirContrato, fecharContrato, preparar: preparar2, pagar, revisarPreparacoes, devidas, preps, criarMisterio, pista, evidencia, revelar, linhaDeHipotese, misterios, leitor, lerFrase, precisaContexto, exportar, ritmo, planos, contratos }, { ritmo, planos, replanejamentos, contratos, preps, misterios, leitor, demandas, CF }, { prepSeq: [() => prepSeq, (x) => {
       prepSeq = x;
     }] });
   }
@@ -16096,6 +16135,7 @@ N11.extincao 0.5: sumir desaparecer
       (entrada.get(para) || entrada.set(para, []).get(para)).push(a);
       (saida.get(de) || saida.set(de, []).get(de)).push(a);
     };
+    const FORA = { sig: 0, semCausa: 0, exemplosSemCausa: [], arestas: 0, porTipo: {}, correlacoes: 0, coincidencias: 0, exemplosCoincidencia: [], suspeitas: 0, exemplosSuspeitas: [], ultimoSeq: 0, causasAlemDaJanela: 0 };
     const porId = /* @__PURE__ */ new Map();
     const idsCap = /* @__PURE__ */ new Map();
     function atualizar() {
@@ -16108,6 +16148,7 @@ N11.extincao 0.5: sumir desaparecer
         const k = `${e.instante.cap}:${e.instante.cena}`;
         for (const c of e.causas || []) {
           const ec = porId.get(c);
+          if (!ec && Number(String(c).slice(3)) <= FORA.ultimoSeq) FORA.causasAlemDaJanela++;
           ligar(c, e.id, e.tipo === "consequencia" ? "consequencia" : "causa", "declarada");
           if (ec && ec.agente && e.agente && ec.agente !== e.agente && ec.instante.cap !== e.instante.cap && !(ec.testemunhas || []).includes(e.agente)) suspeitas.push({ de: c, para: e.id, motivo: "causa declarada sem caminho de conhecimento" });
         }
@@ -16190,8 +16231,8 @@ N11.extincao 0.5: sumir desaparecer
       atualizar();
       const sig = [...porId.values()].filter((e) => SIGNIFICATIVOS.has(e.tipo));
       const semCausa = sig.filter((e) => !(entrada.get(e.id) || []).some((a) => POR_QUE.has(a.tipo)));
-      const porTipo = arestas.reduce((m, a) => (m[a.tipo] = (m[a.tipo] || 0) + 1, m), {});
-      return { arestas: arestas.length, porTipo, correlacoes: correlacoes.length, coincidencias: coincidencias.length, exemplosCoincidencia: coincidencias.slice(0, 5), significativos: sig.length, significativosSemCausa: semCausa.length, exemplosSemCausa: semCausa.slice(0, 6).map((e) => ({ id: e.id, tipo: e.tipo, cap: e.instante.cap, intencao: e.intencao })), causasSuspeitas: suspeitas.length, exemplosSuspeitas: suspeitas.slice(0, 5) };
+      const porTipo = arestas.reduce((m, a) => (m[a.tipo] = (m[a.tipo] || 0) + 1, m), { ...FORA.porTipo });
+      return { arestas: FORA.arestas + arestas.length, porTipo, correlacoes: FORA.correlacoes + correlacoes.length, coincidencias: FORA.coincidencias + coincidencias.length, exemplosCoincidencia: [...FORA.exemplosCoincidencia, ...coincidencias].slice(0, 5), significativos: FORA.sig + sig.length, significativosSemCausa: FORA.semCausa + semCausa.length, exemplosSemCausa: [...FORA.exemplosSemCausa, ...semCausa.map((e) => ({ id: e.id, tipo: e.tipo, cap: e.instante.cap, intencao: e.intencao }))].slice(0, 6), causasSuspeitas: FORA.suspeitas + suspeitas.length, exemplosSuspeitas: [...FORA.exemplosSuspeitas, ...suspeitas].slice(0, 5), ...FORA.ultimoSeq ? { causasAlemDaJanela: FORA.causasAlemDaJanela } : {} };
     }
     function doCapitulo(cap6) {
       atualizar();
@@ -16202,10 +16243,54 @@ N11.extincao 0.5: sumir desaparecer
     }
     function esquecer(evs) {
       atualizar();
-      for (const e of evs) porCena.delete(`${e.instante.cap}:${e.instante.cena}`);
-      for (const e of evs) if (porId.get(e.id) === e) porId.set(e.id, { id: e.id, tipo: e.tipo, agente: e.agente, intencao: e.intencao ?? null, instante: { cap: e.instante.cap, cena: e.instante.cena }, testemunhas: e.testemunhas, resumido: true });
+      if (!evs.length) return;
+      const ids = new Set(evs.map((e) => e.id));
+      const caps = /* @__PURE__ */ new Set();
+      for (const e of evs) {
+        caps.add(e.instante.cap);
+        porCena.delete(`${e.instante.cap}:${e.instante.cena}`);
+        if (SIGNIFICATIVOS.has(e.tipo)) {
+          FORA.sig++;
+          if (!(entrada.get(e.id) || []).some((a) => POR_QUE.has(a.tipo))) {
+            FORA.semCausa++;
+            if (FORA.exemplosSemCausa.length < 6) FORA.exemplosSemCausa.push({ id: e.id, tipo: e.tipo, cap: e.instante.cap, intencao: e.intencao });
+          }
+        }
+        porId.delete(e.id);
+        entrada.delete(e.id);
+        saida.delete(e.id);
+        FORA.ultimoSeq = Math.max(FORA.ultimoSeq, Number(e.id.slice(3)));
+      }
+      for (const c of caps) {
+        idsCap.delete(c);
+        cenasG.delete(c);
+        foraDeCena.delete(c);
+      }
+      const filtrar = (lista5, sai, conta2) => {
+        let k = 0;
+        for (const x of lista5) {
+          if (sai(x)) conta2(x);
+          else lista5[k++] = x;
+        }
+        lista5.length = k;
+      };
+      filtrar(arestas, (a) => ids.has(a.para), (a) => {
+        FORA.arestas++;
+        FORA.porTipo[a.tipo] = (FORA.porTipo[a.tipo] || 0) + 1;
+      });
+      filtrar(correlacoes, (x) => ids.has(x.b), () => {
+        FORA.correlacoes++;
+      });
+      filtrar(coincidencias, (x) => ids.has(x.cena), (x) => {
+        if (FORA.exemplosCoincidencia.length < 5) FORA.exemplosCoincidencia.push(x);
+        FORA.coincidencias++;
+      });
+      filtrar(suspeitas, (x) => ids.has(x.para), (x) => {
+        if (FORA.exemplosSuspeitas.length < 5) FORA.exemplosSuspeitas.push(x);
+        FORA.suspeitas++;
+      });
     }
-    return exporEstado({ esquecer, atualizar, porQue, caminho, exportar, doCapitulo, arestas, coincidencias, correlacoes }, { arestas, entrada, saida, correlacoes, coincidencias, suspeitas, ultimoMover, ultimoPegar, ultimaFerida, mentiras, ativouObjetivo, ativouPorNome, ultimaCena, tentativaOk, saberes, porCena, foraDeCena, cenasG, porId, idsCap }, { lidos: [() => lidos, (x) => {
+    return exporEstado({ esquecer, atualizar, porQue, caminho, exportar, doCapitulo, arestas, coincidencias, correlacoes }, { arestas, entrada, saida, correlacoes, coincidencias, suspeitas, ultimoMover, ultimoPegar, ultimaFerida, mentiras, ativouObjetivo, ativouPorNome, ultimaCena, tentativaOk, saberes, porCena, foraDeCena, cenasG, porId, idsCap, FORA }, { lidos: [() => lidos, (x) => {
       lidos = x;
     }] });
   }
@@ -16481,9 +16566,10 @@ N11.extincao 0.5: sumir desaparecer
         return cap15(pick(REACAO)(s));
       },
       exportar(frases) {
-        const porOperacao = {}, matriz = {};
+        let porOperacao = {}, matriz = {};
         let comOp = 0, total = 0;
-        for (const f of frases) {
+        if (!Array.isArray(frases)) ({ porOperacao, matriz, comOp, total } = frases);
+        else for (const f of frases) {
           if (f.tipo === "quebra") continue;
           total++;
           const op = f.op;
@@ -16735,7 +16821,8 @@ N11.extincao 0.5: sumir desaparecer
     arcoEmocional: () => arcoEmocional,
     classificarCurva: () => classificarCurva,
     sorteAlvo: () => sorteAlvo,
-    suavizarDCT: () => suavizarDCT
+    suavizarDCT: () => suavizarDCT,
+    valorEmocional: () => valorEmocional
   });
   var FORMAS2 = {
     ascensao: { nome: "Ascensão", descricao: "da má à boa sorte", f: (t2) => -Math.cos(Math.PI * t2) },
@@ -16810,6 +16897,10 @@ N11.extincao 0.5: sumir desaparecer
     const clara = corr[forma] >= 0.5;
     return { forma, nome: FORMAS2[forma].nome, descricao: FORMAS2[forma].descricao, correlacao: corr[forma], clara, confianca: corr[forma] >= 0.8 ? "alta" : corr[forma] >= 0.5 ? "média" : "baixa (a curva não se parece bem com nenhuma das seis)", correlacoes: corr, curva: suave.filter((_, i) => i % 5 === 0).map((x) => +x.toFixed(3)) };
   }
+  function valorEmocional(x) {
+    const { p, n } = valencia(x);
+    return (p - n) / Math.max(1, p + n);
+  }
   function arcoEmocional(entrada, { janelas = 40 } = {}) {
     let partes2;
     if (Array.isArray(entrada)) partes2 = entrada;
@@ -16820,10 +16911,7 @@ N11.extincao 0.5: sumir desaparecer
       for (let i = 0; i < pal.length; i += t2) partes2.push(pal.slice(i, i + t2).join(" "));
     }
     if (partes2.length < 4) return { forma: null, motivo: "texto curto demais para uma curva (precisa de pelo menos 4 janelas)" };
-    const valores = partes2.map((x) => {
-      const { p, n } = valencia(x);
-      return (p - n) / Math.max(1, p + n);
-    });
+    const valores = partes2.map((x) => typeof x === "number" ? x : valorEmocional(x));
     return { ...classificarCurva(valores), janelas: partes2.length, bruto: valores.map((x) => +x.toFixed(3)) };
   }
   function arcoDosDesfechos(obra) {
@@ -17270,13 +17358,14 @@ N11.extincao 0.5: sumir desaparecer
     const porChave = /* @__PURE__ */ new Map();
     let nEnt = 0, nEv = 0, nRel = 0;
     const log = [];
+    let abertasFora = 0;
     const MAX_SNAP = 4;
     const contaTipo = {};
     let baseLog = 0;
     let pend = [];
     let E2 = projVazia();
     const snapshots = [{ seq: 0, E: structuredClone(E2) }];
-    const relacoes = [];
+    const relacoes = /* @__PURE__ */ new Map();
     const idxS = /* @__PURE__ */ new Map(), idxP = /* @__PURE__ */ new Map(), idxO = /* @__PURE__ */ new Map();
     const abertaPor = /* @__PURE__ */ new Map();
     const DURAS2 = /* @__PURE__ */ new Set(["vivo", "ferido", "existe", "portador", "cabe"]);
@@ -17313,7 +17402,6 @@ N11.extincao 0.5: sumir desaparecer
       const v = t2[k];
       return typeof v === "function" ? v.bind(logJanela) : v;
     } });
-    const relRO = new Proxy(relacoes, LEITURA);
     function entidade(chave3, dados = {}) {
       if (porChave.has(chave3)) {
         const id2 = porChave.get(chave3);
@@ -17372,7 +17460,7 @@ N11.extincao 0.5: sumir desaparecer
         for (const v of /* @__PURE__ */ new Set([ev.agente, ...Object.values(ev.papeis)])) if (typeof v === "string" && v.startsWith("ent_")) (idxEnt.get(v) || idxEnt.set(v, []).get(v)).push(ev.seq - 1);
       }
       for (const r of R2.relacoes) {
-        relacoes.push(r);
+        relacoes.set(Number(r.id.slice(4)), r);
         indexar2(r);
       }
       for (const [k, v] of R2.abertaPor) abertaPor.set(k, v);
@@ -17441,17 +17529,17 @@ N11.extincao 0.5: sumir desaparecer
         const o = f.tipo === "estado" || f.tipo === "fisico" ? f.valor : f.objeto;
         const chaveF = f.sujeito + "|" + p;
         if (FUNCIONAIS2.has(f.tipo) && abertaPor.has(chaveF)) {
-          const ant = relacoes[abertaPor.get(chaveF)];
+          const ant = relacoes.get(abertaPor.get(chaveF) + 1);
           ant.fim = ev.instante;
         }
         const conhecidoPor = f.tipo === "sabe" ? [f.sujeito] : f.tipo === "cre" ? [f.sujeito] : [...new Set([ev.papeis.agente, ...ev.testemunhas || []].filter(Boolean))];
         const r = { id: "rel_" + String(++nRel).padStart(6, "0"), s: f.sujeito, p, o, origem: ev.id, inicio: ev.instante, fim: null, confianca: f.tipo === "cre" ? 0.6 : 1, conhecidoPor };
-        relacoes.push(r);
+        relacoes.set(nRel, r);
         indexar2(r);
-        if (FUNCIONAIS2.has(f.tipo)) abertaPor.set(chaveF, relacoes.length - 1);
+        if (FUNCIONAIS2.has(f.tipo)) abertaPor.set(chaveF, nRel - 1);
         if (f.tipo === "refuta") for (const id of idxO.get(String(f.objeto)) || []) {
-          const x = relacoes[Number(id.slice(4)) - 1];
-          if (x.p === "cre" && x.s === f.sujeito && !x.fim) {
+          const x = relacoes.get(Number(id.slice(4)));
+          if (x && x.p === "cre" && x.s === f.sujeito && !x.fim) {
             x.confianca = 0;
             x.fim = ev.instante;
           }
@@ -17586,9 +17674,26 @@ N11.extincao 0.5: sumir desaparecer
       }
       return saem;
     }
+    function paginarRelacoes(ateCap) {
+      const saem = [];
+      for (const [n, r] of relacoes) if (r.fim ? r.fim.cap <= ateCap : r.inicio.cap <= ateCap && r.p !== "cre" && !FUNCIONAIS2.has(r.p.split(".")[0])) {
+        relacoes.delete(n);
+        saem.push(r);
+        if (!r.fim) abertasFora++;
+      }
+      if (saem.length) {
+        const fora = new Set(saem.map((r) => r.id));
+        for (const idx of [idxS, idxP, idxO]) for (const [k, l] of idx) {
+          const f = l.filter((id) => !fora.has(id));
+          if (!f.length) idx.delete(k);
+          else if (f.length !== l.length) idx.set(k, f);
+        }
+      }
+      return saem;
+    }
     function exportarEstado() {
       if (pend.length) throw new Error("checkpoint com transação aberta: confirme ou descarte antes");
-      const corpo = { versaoSchema: 1, universo, contadores: { nEnt, nEv, nRel }, baseLog, contaTipo, instante: instanteAtual, entidades: [...entidades.values()], chaves: [...porChave.entries()], log, relacoes, abertaPor: [...abertaPor.entries()], violacoes, rejeitados, E: E2, snapshots: snapshots.slice(-2), excecoes: EXC, operadores: [...ops.entries()].filter(([k]) => !ACOES[k]) };
+      const corpo = { versaoSchema: 1, universo, contadores: { nEnt, nEv, nRel }, baseLog, contaTipo, instante: instanteAtual, entidades: [...entidades.values()], chaves: [...porChave.entries()], log, relacoes: [...relacoes.values()], abertaPor: [...abertaPor.entries()], violacoes, rejeitados, E: E2, snapshots: snapshots.slice(-2), excecoes: EXC, operadores: [...ops.entries()].filter(([k]) => !ACOES[k]) };
       const json = JSON.stringify(corpo);
       return { ...JSON.parse(json), hash: hashEstado(json) };
     }
@@ -17611,7 +17716,7 @@ N11.extincao 0.5: sumir desaparecer
         const id = acharEnt(pessoa, "personagem")[0]?.id;
         if (!id) return null;
         let onde2 = null;
-        for (const r of relacoes) if (r.s === id && r.p === "esta_em" && r.inicio.cap <= cap6) onde2 = r;
+        for (const r of relacoes.values()) if (r.s === id && r.p === "esta_em" && r.inicio.cap <= cap6) onde2 = r;
         return onde2 ? { pessoa: nomeDe(id), lugar: nomeDe(onde2.o), desde: onde2.inicio } : null;
       },
       porQue: (evId, prof = 4) => {
@@ -17669,6 +17774,7 @@ N11.extincao 0.5: sumir desaparecer
       eventosDesde: (i) => log.slice(Math.max(0, i - baseLog)),
       primeiroEmMemoria: () => baseLog,
       paginar,
+      paginarRelacoes,
       // leitura rápida sem passar pelo proxy (cópia rasa de eventos congelados)
       get estado() {
         return somenteLeitura(E2);
@@ -17683,7 +17789,7 @@ N11.extincao 0.5: sumir desaparecer
         return logJanela;
       },
       get relacoes() {
-        return relRO;
+        return Object.freeze([...relacoes.values()]);
       },
       get violacoes() {
         return violacoes;
@@ -17702,8 +17808,9 @@ N11.extincao 0.5: sumir desaparecer
           eventos: baseLog + log.length,
           eventosEmMemoria: log.length,
           porTipo,
-          relacoes: relacoes.length,
-          relacoesAbertas: relacoes.filter((r) => !r.fim).length,
+          relacoes: nRel,
+          relacoesEmMemoria: relacoes.size,
+          relacoesAbertas: abertasFora + [...relacoes.values()].filter((r) => !r.fim).length,
           snapshots: snapshots.length,
           violacoes: violacoes.length,
           violacoesPorTipo: violacoes.reduce((a, v) => {
@@ -17717,6 +17824,9 @@ N11.extincao 0.5: sumir desaparecer
     }, { entidades, porChave, log, contaTipo, snapshots, relacoes, idxS, idxP, idxO, abertaPor, violacoes, rejeitados, ops, EXC, idxCap, idxEnt, evPorId, porInstancia }, {
       baseLog: [() => baseLog, (x) => {
         baseLog = x;
+      }],
+      abertasFora: [() => abertasFora, (x) => {
+        abertasFora = x;
       }],
       nEnt: [() => nEnt, (x) => {
         nEnt = x;
@@ -18611,7 +18721,8 @@ N11.extincao 0.5: sumir desaparecer
     }
     function consolidar(cap6) {
       if (!nucleo) return null;
-      const evs = nucleo.eventos.filter((ev) => ev.instante.cap === cap6);
+      absorver();
+      const evs = nucleo.eventosDoCapitulo ? nucleo.eventosDoCapitulo(cap6) : nucleo.eventos.filter((ev) => ev.instante.cap === cap6);
       const nome = (id) => nucleo.entidadePorId(id)?.nome || id;
       const chave3 = evs.filter((ev) => ["resolver_cena", "consequencia", "ferir", "curar", "mentir", "desmentir", "interferir", "morrer"].includes(ev.tipo) || ev.tipo === "objetivo" && ["concluido", "frustrado", "abandonado"].includes(ev.papeis.estado));
       const rels = {};
@@ -18638,45 +18749,62 @@ N11.extincao 0.5: sumir desaparecer
       const qt = termos(texto);
       return resumos.map((r) => ({ cap: r.cap, n: qt.filter((w) => r.termos.includes(w)).length, eventos: r.chave })).filter((x) => x.n).sort((a, b2) => b2.n - a.n || a.cap - b2.cap).slice(0, limite);
     }
-    function conhecimento(persId) {
-      if (!nucleo) return [];
-      const id = nucleo.pers(persId);
+    const AGG = /* @__PURE__ */ new Map();
+    let lidosAgg = 0;
+    let resumosFora = 0;
+    const aggDe = (x) => AGG.get(x) || AGG.set(x, { con: /* @__PURE__ */ new Map(), proc: {}, rel: {}, curto: [] }).get(x);
+    function absorver() {
+      if (!nucleo) return;
+      const evs = nucleo.eventos;
       const nome = (x) => nucleo.entidadePorId(x)?.nome || x;
-      const out = /* @__PURE__ */ new Map();
-      for (const ev of nucleo.eventos) {
-        if (ev.tipo === "saber" && ev.papeis.agente === id) {
+      for (; lidosAgg < evs.length; lidosAgg++) {
+        const ev = evs[lidosAgg];
+        if (!ev) throw new Error("memória: evento saiu da memória antes de ser agregado");
+        if (ev.tipo === "saber" && ev.papeis.agente) {
           const m = ev.intencao || "soube";
-          out.set(ev.papeis.fato, { fato: ev.papeis.fato, estado: "sabe", metodo: /viu/.test(m) ? "testemunhou" : /de /.test(m) ? "ouviu de alguém" : m, fonte: (m.match(/de (.+)$/) || [])[1] || null, confianca: /viu/.test(m) ? 1 : 0.85, desde: ev.instante.cap, evento: ev.id });
+          aggDe(ev.papeis.agente).con.set(ev.papeis.fato, { fato: ev.papeis.fato, estado: "sabe", metodo: /viu/.test(m) ? "testemunhou" : /de /.test(m) ? "ouviu de alguém" : m, fonte: (m.match(/de (.+)$/) || [])[1] || null, confianca: /viu/.test(m) ? 1 : 0.85, desde: ev.instante.cap, evento: ev.id });
         }
-        if (ev.tipo === "mentir" && ev.papeis.paciente === id) out.set(ev.papeis.falso, { fato: ev.papeis.falso, estado: "crê (falso)", metodo: "ouviu", fonte: nome(ev.papeis.agente), confianca: 0.6, desde: ev.instante.cap, evento: ev.id });
-        if (ev.tipo === "desmentir" && ev.papeis.paciente === id) {
+        if (ev.tipo === "mentir" && ev.papeis.paciente) aggDe(ev.papeis.paciente).con.set(ev.papeis.falso, { fato: ev.papeis.falso, estado: "crê (falso)", metodo: "ouviu", fonte: nome(ev.papeis.agente), confianca: 0.6, desde: ev.instante.cap, evento: ev.id });
+        if (ev.tipo === "desmentir" && ev.papeis.paciente) {
+          const out = aggDe(ev.papeis.paciente).con;
           const x = out.get(ev.papeis.falso);
           if (x) Object.assign(x, { estado: "refutado", confianca: 0, refutadoEm: ev.instante.cap });
           out.set(ev.papeis.fato, { fato: ev.papeis.fato, estado: "sabe", metodo: "descobriu", fonte: null, confianca: 1, desde: ev.instante.cap, evento: ev.id });
         }
+        for (const id of /* @__PURE__ */ new Set([ev.agente, ev.papeis.paciente, ...ev.testemunhas || []])) {
+          if (!id) continue;
+          const g = aggDe(id);
+          g.curto.push({ id: ev.id, tipo: ev.tipo, cap: ev.instante.cap });
+          if (g.curto.length > 8) g.curto.shift();
+          if (ev.tipo === "resolver_cena" && ev.agente === id && /sim/.test(ev.papeis.resultado)) {
+            const o = nome(ev.papeis.objetivo);
+            const k = (o.match(/infinito|vermelho|azul|seis olhos|técnica|truque|energia|luta|moeda/i) || ["outras práticas"])[0].toLowerCase();
+            g.proc[k] = (g.proc[k] || 0) + 1;
+          }
+          if (ev.tipo === "mudar_relacao" && ev.agente === id) {
+            const k = nome(ev.papeis.paciente);
+            g.rel[k] = (g.rel[k] || 0) + Number(ev.papeis.delta || 0);
+          }
+        }
       }
-      return [...out.values()];
+    }
+    function conhecimento(persId) {
+      if (!nucleo) return [];
+      absorver();
+      return [...AGG.get(nucleo.pers(persId))?.con.values() || []];
     }
     function camadas(persId, extras = {}) {
       const cap6 = trabalho.cap;
       const meus = (porDono.get(persId) || []).map((i) => eps[i]);
       const id = nucleo?.pers(persId);
       const nome = (x) => nucleo?.entidadePorId(x)?.nome || x;
-      const meusEv = nucleo ? nucleo.eventos.filter((ev) => ev.agente === id || ev.papeis.paciente === id || ev.testemunhas?.includes(id)) : [];
-      const procedural = {};
-      for (const ev of meusEv) if (ev.tipo === "resolver_cena" && ev.agente === id && /sim/.test(ev.papeis.resultado)) {
-        const o = nome(ev.papeis.objetivo);
-        const k = (o.match(/infinito|vermelho|azul|seis olhos|técnica|truque|energia|luta|moeda/i) || ["outras práticas"])[0].toLowerCase();
-        procedural[k] = (procedural[k] || 0) + 1;
-      }
-      const relacional = {};
-      for (const ev of meusEv) if (ev.tipo === "mudar_relacao" && ev.agente === id) {
-        const k = nome(ev.papeis.paciente);
-        relacional[k] = (relacional[k] || 0) + Number(ev.papeis.delta || 0);
-      }
+      absorver();
+      const g = id && AGG.get(id) || { proc: {}, rel: {}, curto: [] };
+      const procedural = { ...g.proc };
+      const relacional = { ...g.rel };
       return {
         trabalho: { ...trabalho },
-        curtoPrazo: meusEv.slice(-8).map((ev) => ({ id: ev.id, tipo: ev.tipo, cap: ev.instante.cap })),
+        curtoPrazo: g.curto.map((x) => ({ ...x })),
         episodica: { total: meus.length, acessiveis: meus.filter((e) => !arquivado(e, cap6)).length, arquivados: meus.filter((e) => arquivado(e, cap6)).length, poucoAcessiveis: meus.filter((e) => acessibilidade(e, cap6) < 0.2).length },
         semantica: conhecimento(persId),
         procedural,
@@ -18707,12 +18835,23 @@ N11.extincao 0.5: sumir desaparecer
       get resumos() {
         return resumos;
       },
+      compactar(ateCap) {
+        let n = 0;
+        while (n < resumos.length - 12 && resumos[n].cap <= ateCap) n++;
+        resumosFora += n;
+        return resumos.splice(0, n);
+      },
+      // v4.4 · BUG-031
       exportar() {
         const cap6 = trabalho.cap;
-        return { episodios: eps.length, porPersonagem: Object.fromEntries([...porDono.entries()].map(([k, v]) => [k, v.length])), arquivados: eps.filter((e) => arquivado(e, cap6)).length, lembrancas: lembrados.size, lembrancasAntigas: [...lembrados].filter((i) => cap6 - eps[i].cap >= 10).length, resumos: resumos.length, pesos };
+        return { episodios: eps.length, porPersonagem: Object.fromEntries([...porDono.entries()].map(([k, v]) => [k, v.length])), arquivados: eps.filter((e) => arquivado(e, cap6)).length, lembrancas: lembrados.size, lembrancasAntigas: [...lembrados].filter((i) => cap6 - eps[i].cap >= 10).length, resumos: resumosFora + resumos.length, pesos };
       }
-    }, { eps, porDono, df, resumos, trabalho, lembrados }, { somaLen: [() => somaLen, (x) => {
+    }, { eps, porDono, df, resumos, trabalho, lembrados, AGG }, { somaLen: [() => somaLen, (x) => {
       somaLen = x;
+    }], lidosAgg: [() => lidosAgg, (x) => {
+      lidosAgg = x;
+    }], resumosFora: [() => resumosFora, (x) => {
+      resumosFora = x;
     }] });
   }
   var VERSAO_SALVO = 1;
@@ -19492,7 +19631,7 @@ N11.extincao 0.5: sumir desaparecer
   var VALIDACAO = { "embaralhar": { "total": 0.875, "antigo": 0 }, "concordancia": { "total": 1, "antigo": 0 }, "duplicar": { "total": 1, "antigo": 1 }, "semResposta": { "total": 1, "antigo": 0.833 }, "inchar": { "total": 1, "antigo": 1 }, "vocabularioRaro": { "total": 0.792, "antigo": 0 } };
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.3.0";
+  var VERSAO_CHECKPOINT = "4.4.0";
   var POS_RX = /(^|[^\p{L}])(sorri\p{L}*|riu|ria|riam|rindo|risada\p{L}*|alegr\p{L}*|feliz\p{L}*|content\p{L}*|aliviad\p{L}*|achou graça|quase riu|satisfeit\p{L}*|animad\p{L}*)(?![\p{L}])/iu;
   var NEG_RX = /(^|[^\p{L}])(chor\p{L}*|lágrima\p{L}*|desesper\p{L}*|trist\p{L}*|apavor\p{L}*|angústia|amargur\p{L}*)(?![\p{L}])/iu;
   var DOR_FERIDO = ["O ombro ainda latejava a cada movimento mais brusco.", "O ferimento repuxava quando ele esquecia e esticava o braço.", "Cada passo lembrava a luta: o corpo ainda não tinha perdoado.", "Doía para respirar fundo, e ele respirava raso de propósito.", "O curativo estava úmido de novo; ele fingiu não perceber."];
@@ -19567,6 +19706,7 @@ N11.extincao 0.5: sumir desaparecer
     return r.value;
   }
   function* gerarObra(opcoes = {}) {
+    var _a;
     opcoes = { ...opcoes };
     const U0 = opcoes.pacote ? carregarPacote(opcoes.pacote) : UNIVERSOS[opcoes.universo || "jujutsu"];
     if (!U0) throw new Error(`universo desconhecido: "${opcoes.universo}". Disponíveis: ${Object.keys(UNIVERSOS).join(", ")} (ou passe opcoes.pacote)`);
@@ -19645,14 +19785,14 @@ N11.extincao 0.5: sumir desaparecer
     let objLidos = 0;
     const sincObjetivos = (O3) => {
       if (!O3?.log) return;
-      for (; objLidos < O3.log.length; objLidos++) {
-        const x = O3.log[objLidos];
+      for (; objLidos < (O3.baseLog || 0) + O3.log.length; objLidos++) {
+        const x = O3.log[objLidos - (O3.baseLog || 0)];
         emitir("objetivo", { agente: x.dono, objetivo: { id: x.id, descricao: x.descricao, tipo: x.tipo, dono: x.dono }, estado: x.para }, { intencao: x.causa || null });
       }
     };
     const rel = (a, b) => {
-      var _a;
-      return (_a = P2[a].rel)[b] || (_a[b] = { afeto: 0, confianca: 0, medo: 0, respeito: 0, rivalidade: 0 });
+      var _a2;
+      return (_a2 = P2[a].rel)[b] || (_a2[b] = { afeto: 0, confianca: 0, medo: 0, respeito: 0, rivalidade: 0 });
     };
     const mudarRel = (a, b, campo, d, cap0, causa) => {
       emitir("mudar_relacao", { agente: a, paciente: b, delta: d }, { campo, intencao: causa });
@@ -19677,9 +19817,11 @@ N11.extincao 0.5: sumir desaparecer
       if ((d <= -2 || antes > -2 && r[campo] <= -2) && ["afeto", "confianca", "respeito"].includes(campo) && (a === "G" || b === "G") && agenda.length < 40) agenda.push({ dia: REL2.dia + 3 + Math.floor(rnd() * 6), quem: a === "G" ? b : a, motivo: causa, desde: cap0 });
     };
     const registro = [];
+    const REGISTRO_VIAJANTE = [];
+    const DO_VIAJANTE = (r) => r.componente === "conhecimento" || r.componente === "objetivo da cena";
     let sitRef = null;
     opcoes.vies = () => (FORMA ? 0.4 * sorteAlvo(FORMA, capAtual, nCap) : 0) + (sitRef?.bonusDesfecho || 0);
-    const E2 = criarEnredo(P2, rnd, (l, k) => escolher2(l, k), opcoes);
+    const E2 = criarEnredo(P2, rnd, (l, k, o) => escolher2(l, k, o), opcoes);
     let capAtual = 1;
     const AF = criarAfeto(P2, rnd, (l, k) => escolher2(l, k), (a, b, campo, d, causa) => mudarRel(a, b, campo, d, capAtual, causa));
     const MOT = criarMotivos(P2, rnd, (l, k) => escolher2(l, k), (id) => E2.O.lista.find((g) => g.id === id));
@@ -19733,7 +19875,7 @@ N11.extincao 0.5: sumir desaparecer
     const usadas = /* @__PURE__ */ new Map();
     const JANELA = 12;
     const usoMolde = /* @__PURE__ */ new Map();
-    const escolher2 = (lst, chave3) => {
+    const escolher2 = (lst, chave3, { efemero = false } = {}) => {
       let m = usoMolde.get(chave3);
       if (!m) usoMolde.set(chave3, m = /* @__PURE__ */ new Map());
       if (!lst.length) return void 0;
@@ -19748,7 +19890,7 @@ N11.extincao 0.5: sumir desaparecer
           if (n === 0) break;
         }
       }
-      m.set(melhor, nMelhor + 1);
+      if (!efemero) m.set(melhor, nMelhor + 1);
       return melhor;
     };
     const idDeEnt = (ent) => Object.keys(P2).find((k) => NUC.pers(k) === ent) || null;
@@ -19885,6 +20027,7 @@ N11.extincao 0.5: sumir desaparecer
     const nomeSuspeito = (s) => s === "ramo" ? "alguém de um ramo rival da família" : P2[s]?.nome || s;
     for (const tc of ["Azul", "Vermelho"]) if ((E2.mundo.controle?.[tc] ?? 1) === 0) NI.preparar({ tipo: "habilidade", chave: "tec:" + tc, origem: "técnica do clã", descricao: tc, relevancia: 0.6, janela: [1, nCap], demanda: "treino", recuperacao: fabricar(FAB, "recTecnica", tc) });
     const capitulos = [];
+    let arquivadosAte = 0, compactadosAte = 0;
     registrarLemas([.../* @__PURE__ */ new Set([...VERBOS.map((v) => v.inf), ...GESTOS.map((g) => g.inf), "olhar", "observar", "fitar", "encarar", "pegar", "segurar", "largar", "soltar", "andar", "caminhar", "sentar", "encostar", "suspirar", "sorrir", "pensar", "lembrar", "esperar", "tocar", "abrir", "fechar", "acender", "apagar", "virar", "girar", "falar", "perguntar", "responder", "parar", "ficar", "chegar", "entrar", "voltar", "levantar", "baixar", "falhar", "acabar", "mudar", "durar", "pesar", "doer", "ajudar", "cansar", "demorar", "parecer", "precisar"])]);
     const SEM_LING = !!opcoes.experimento?.semLinguagem;
     const LM = SEM_LING ? null : opcoes.modeloLinguagem || null;
@@ -19893,7 +20036,7 @@ N11.extincao 0.5: sumir desaparecer
     const DIV = criarDiversidade({ janela: 8 });
     const FOC = criarFocalizacao({ narrador: opcoes.narrador === "onisciente" ? "onisciente" : "limitado", focalizador: "G", distancia: opcoes.distanciaNarrativa ?? 0.4, rnd: RNG("focal"), nomesFocal: [P2.G.nome, ...P2.G.apelidos || []] });
     const LING = { colocacoes: {}, sintaxe: 0, sintaxeTentativas: 0 };
-    const CRIT = { barradas: {}, capitulos: [], candidatos: { decisoes: 0, gerados: 0 }, revisao: { edicoes: {}, rodadas: 0, revertidas: 0, convergiu: 0, palavrasRemovidas: 0, porCodigo: {} } };
+    const CRIT = { fora: { n: 0, total: 0, antes: 0, comTeto: 0, dimensoes: {}, porCritico: {}, porCodigo: {} }, barradas: {}, capitulos: [], candidatos: { decisoes: 0, gerados: 0 }, revisao: { edicoes: {}, rodadas: 0, revertidas: 0, convergiu: 0, palavrasRemovidas: 0, porCodigo: {} } };
     const OBS = {
       t0Cap: 0,
       fases: { plano: 0, escrita: 0, revisao: 0, fecho: 0 },
@@ -19999,7 +20142,7 @@ N11.extincao 0.5: sumir desaparecer
     const REL2 = criarRelogio({ semRetrocesso: !opcoes.experimento?.semCritica });
     const NARRADOR = opcoes.narrador === "onisciente" ? "onisciente" : "limitado";
     const RD = criarRede({ rnd });
-    const resumoFrases = [];
+    const resumoFrases = { funcoes: {}, nF: 0, total: 0, comOp: 0, porOperacao: {}, matriz: {} };
     const MT = criarMetas({ rnd });
     const cont = { criticos: {}, chegadasNarradas: 0, falasDeAusentesSemReparo: 0, curasPeloTempo: 0, prenuncios: 0, cobrancas: [], mentiras: [], ironias: 0, exposicoesFocalizadas: 0, excecoesNarradas: 0, comoSoube: {} };
     const agenda = [];
@@ -20065,7 +20208,7 @@ N11.extincao 0.5: sumir desaparecer
     const DICENDI2 = { comentar: ["disse", "comentou", "murmurou", "observou", "falou"], perguntar: ["perguntou", "quis saber", "arriscou"], provocar: ["provocou", "zombou", "alfinetou"], avisar: ["avisou", "advertiu", "disse baixo"], recusar: ["respondeu", "retrucou", "encerrou"], prometer: ["prometeu", "garantiu", "disse"], responder: ["respondeu", "devolveu", "admitiu", "concordou"] };
     const ATO = { provocar: "provocar", perguntar: "perguntar", prometer: "prometer", brincar: "comentar", confortar: "responder", agradecer: "responder", ordenar: "avisar", avisar: "avisar", revelar: "comentar", recusar: "recusar", ameacar: "avisar" };
     let local = U.lugares[0];
-    const ESTADO_OBRA = exporEstado({}, { P: P2, U, plano, ARCO, ARCO_POR_TIPO, capitulos, registro, emissoesEmTentativa, DIARIO, saberes, escolhasPelaCrenca, ultimoPorPai, pensadosObra, adaptacoes, ultimosArcos, titulosUsados, usadas, usoMolde, vistoCap, LING, CRIT, OBS, HASHES, resumoFrases, cont, agenda, protegidos, PESO, SEGREDOS: SEGREDOS2, REGRAS_CASCATA, ...CRIA ? { CRIA } : {} }, {
+    const ESTADO_OBRA = exporEstado({}, { P: P2, U, plano, ARCO, ARCO_POR_TIPO, capitulos, registro, REGISTRO_VIAJANTE, emissoesEmTentativa, DIARIO, saberes, escolhasPelaCrenca, ultimoPorPai, pensadosObra, adaptacoes, ultimosArcos, titulosUsados, usadas, usoMolde, vistoCap, LING, CRIT, OBS, HASHES, resumoFrases, cont, agenda, protegidos, PESO, SEGREDOS: SEGREDOS2, REGRAS_CASCATA, ...CRIA ? { CRIA } : {} }, {
       dentroDeTentativa: [() => {
         if (dentroDeTentativa) throw new Error("checkpoint dentro de um candidato");
         return 0;
@@ -20086,6 +20229,12 @@ N11.extincao 0.5: sumir desaparecer
       local: [() => local, (x) => {
         local = x;
       }],
+      arquivadosAte: [() => arquivadosAte, (x) => {
+        arquivadosAte = x;
+      }],
+      compactadosAte: [() => compactadosAte, (x) => {
+        compactadosAte = x;
+      }],
       ...Object.fromEntries(Object.entries(RNGS).map(([k, r]) => ["rng:" + k, escalarRng(r)]))
     });
     const SISTEMAS = { NUC, MEM, AG, NI, GC, CAS, E: E2, AF, MOT, OB, SG, DISC, DLG, DIV, FOC, G: G2, MW, REL: REL2, RD, MT, ...APR ? { APR } : {}, OBRA: ESTADO_OBRA };
@@ -20093,6 +20242,72 @@ N11.extincao 0.5: sumir desaparecer
     const CTRL = opcoes.controle || null;
     const CKP = !(CKA || opcoes.retomar || CTRL) ? null : criarCheckpointer({ sistemas: SISTEMAS, estaticos: dadosDoMotor(), classes: { Objetivos }, versao: VERSAO_CHECKPOINT, referencias: { classe: resolver }, fabricas: { ...FAB, ...E2.FABRICAS, ...SG.FABRICAS, ...AG.FABRICAS, ...NI.FABRICAS } });
     const checkpoint = (c) => CKP.exportar({ capitulo: c, capitulosPlanejados: nCap, semente: opcoes.semente ?? null, hashes: [...HASHES] });
+    const JANELA_MEM = LIM.historicoEmMemoria && (ARM || opcoes.arquivarHistorico) ? Math.max(LIM.historicoEmMemoria, 3 + Math.max(0, ...REGRAS_CASCATA.map((r) => r.atraso || 0))) : 0;
+    const arquivarPagina = (colecao, chave3, pagina) => {
+      const pg = JSON.parse(JSON.stringify(pagina));
+      gravarArm(colecao, chave3, pg);
+      opcoes.arquivarHistorico?.({ colecao, chave: chave3, ...pg });
+      OBS.paginas = (OBS.paginas || 0) + 1;
+    };
+    function compactarAte(ate) {
+      const saem = NUC.paginar(ate);
+      if (saem.length) {
+        GC.esquecer(saem);
+        OBS.eventosPaginados = (OBS.eventosPaginados || 0) + saem.length;
+        const pags = /* @__PURE__ */ new Map();
+        for (const ev of saem) (pags.get(ev.instante.cap) || pags.set(ev.instante.cap, []).get(ev.instante.cap)).push(ev);
+        for (const [cp, evs] of pags) arquivarPagina("historico", pad(cp), { capitulo: cp, eventos: evs });
+      }
+      const rels = NUC.paginarRelacoes(ate);
+      if (rels.length) {
+        OBS.relacoesPaginadas = (OBS.relacoesPaginadas || 0) + rels.length;
+        arquivarPagina("relacoes", pad(ate), { ateCapitulo: ate, relacoes: rels });
+      }
+      const tObj = E2.O.compactarLog(ate, objLidos);
+      const rsm = MEM.compactar(ate);
+      if (tObj.length || rsm.length) arquivarPagina("objetivos", pad(ate), { ateCapitulo: ate, transicoes: tObj, resumos: rsm });
+      const ctr = NI.compactar(ate);
+      const cvs = DLG.compactar(ate);
+      if (ctr.length || cvs.length) arquivarPagina("cenas", pad(ate), { ateCapitulo: ate, contratos: ctr, conversas: cvs });
+      for (; compactadosAte < capitulos.length && capitulos[compactadosAte].numero <= ate; compactadosAte++) {
+        const k = compactadosAte;
+        const x = capitulos[k];
+        const ve = valorEmocional(x.texto);
+        if (!x.arquivado) {
+          opcoes.arquivar?.({ numero: x.numero, titulo: x.titulo, texto: x.texto, frases: x.frases, palavras: x.palavras });
+          gravarArm("capitulos", pad(x.numero), { numero: x.numero, titulo: x.titulo, texto: x.texto, frases: x.frases, palavras: x.palavras, hash: HASHES[k] });
+          x.hash = HASHES[k];
+          x.resumo = x.texto.slice(x.titulo.length + 1, x.titulo.length + 241).trim();
+          x.texto = "";
+          x.arquivado = true;
+          OBS.arquivados++;
+        }
+        x.valorEmocional = ve;
+        x.frasesComEvento = x.frases.filter((f) => f.evento).length;
+        x.frases = x.frases.filter((f) => f.tipo === "nucleo" && f.resultado).map((f) => ({ tipo: f.tipo, resultado: f.resultado }));
+        x.compacto = true;
+      }
+      let nc = 0;
+      while (nc < CRIT.capitulos.length - 40 && CRIT.capitulos[nc].cap <= ate) nc++;
+      for (const x of CRIT.capitulos.splice(0, nc)) {
+        const F = CRIT.fora;
+        F.n++;
+        F.total += x.total;
+        F.antes += x.antes;
+        if (x.teto < 100) F.comTeto++;
+        for (const [d, v] of Object.entries(x.dimensoes)) F.dimensoes[d] = (F.dimensoes[d] || 0) + v;
+        for (const [k, v] of Object.entries(x.criticas.porCritico)) F.porCritico[k] = (F.porCritico[k] || 0) + v;
+        for (const [k, v] of Object.entries(x.criticas.porCodigo)) F.porCodigo[k] = (F.porCodigo[k] || 0) + v;
+      }
+      let nr = 0;
+      while (nr < registro.length && registro[nr].capitulo <= ate) nr++;
+      if (nr) {
+        const velhos = registro.splice(0, nr);
+        arquivarPagina("registro", pad(ate), { ateCapitulo: ate, registro: velhos });
+        REGISTRO_VIAJANTE.push(...velhos.filter(DO_VIAJANTE));
+        REGISTRO_VIAJANTE.splice(0, Math.max(0, REGISTRO_VIAJANTE.length - 12));
+      }
+    }
     let C0 = 0;
     if (opcoes.retomar) {
       const meta = CKP.restaurar(opcoes.retomar);
@@ -20102,12 +20317,12 @@ N11.extincao 0.5: sumir desaparecer
     }
     for (let c = C0; c < nCap; c++) {
       let garantirMisterio = function() {
-        var _a;
+        var _a2;
         if (NI.misterios.some((m) => m.id === "mandante") || !(E2.O.lista.some((g) => g.chave === "mandante") || (E2.mundo.pistas || 0) > 0)) return;
         NI.criarMisterio({ id: "mandante", pergunta: "quem pagou o assassino", verdade: "X", pistas: PISTAS, suspeitos: ["X", "A", "ramo"], envolvidos: ["A2", "X"], conhecedores: ["X", "A2"], implica: fabricar(FAB, "implicaMandante") });
         NI.leitor.perguntas.add("quem pagou o assassino");
         NI.leitor.ocultados.add("mandante");
-        for (const q of ["X", "A2"]) if (AG.tom[q]) ((_a = AG.tom[q].naoSabe).G || (_a.G = /* @__PURE__ */ new Set())).add(PISTAS[PISTAS.length - 1][1]);
+        for (const q of ["X", "A2"]) if (AG.tom[q]) ((_a2 = AG.tom[q].naoSabe).G || (_a2.G = /* @__PURE__ */ new Set())).add(PISTAS[PISTAS.length - 1][1]);
       };
       if (CTRL?.checkpoint && c > C0) {
         CTRL.checkpoint = false;
@@ -20581,11 +20796,11 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       };
       const sabe = (id, f) => id === "G" || ["A2", "A", "X"].includes(id) || !!saberes[f[1]]?.has(id);
       const ensinar = (id, nome, como = "ouviu") => {
-        var _a;
+        var _a2;
         emitir("saber", { agente: id, fato: nome }, { intencao: como });
         const tinha = saberes[nome]?.has(id);
         (saberes[nome] || (saberes[nome] = /* @__PURE__ */ new Set())).add(id);
-        const k = (_a = cont.comoSoube)[nome] || (_a[nome] = {});
+        const k = (_a2 = cont.comoSoube)[nome] || (_a2[nome] = {});
         const n = P2[id]?.nome || id;
         const novo = !k[n];
         if (novo) k[n] = { como, dia: REL2.dia, cap: c + 1 };
@@ -21118,7 +21333,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         narrarObjetivos();
       }
       const continuidadeDoDia = () => {
-        var _a;
+        var _a2;
         if (!EXP.semMetas && c >= 1) {
           const sorte = rnd() < 0.35;
           const real = EXP.semAgentes ? null : AG.interferenciaPara(c + 1);
@@ -21161,7 +21376,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         for (const q of RD.vencidas(c + 1).slice(0, 1)) if (frase(RD.textoAbandono(ref("G"), q), { tipo: "pendencia", quem: "G", papel: "abandono", funcao: "expor" }, "medio")) RD.fechar(q, "abandonada", c + 1);
         else RD.fechar(q, "abandonada", c + 1);
         if (P2.G.ferido) {
-          (_a = P2.G).feridoDesde ?? (_a.feridoDesde = REL2.dia);
+          (_a2 = P2.G).feridoDesde ?? (_a2.feridoDesde = REL2.dia);
           if (REL2.dia - P2.G.feridoDesde >= 5 && !EXP.semRelogio) {
             P2.G.ferido = false;
             P2.G.feridoDesde = null;
@@ -21603,7 +21818,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         }
       }
       yield capitulos[capitulos.length - 1];
-      if (LIM.capitulosEmMemoria) for (let k = 0; k < capitulos.length - LIM.capitulosEmMemoria; k++) {
+      if (LIM.capitulosEmMemoria) for (let k = arquivadosAte; k < capitulos.length - LIM.capitulosEmMemoria; k++, arquivadosAte = k) {
         const x = capitulos[k];
         if (x.arquivado) continue;
         opcoes.arquivar?.({ numero: x.numero, titulo: x.titulo, texto: x.texto, frases: x.frases, palavras: x.palavras });
@@ -21615,25 +21830,24 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         x.arquivado = true;
         OBS.arquivados++;
       }
-      for (const f of capitulos[capitulos.length - 1].frases) resumoFrases.push({ tipo: f.tipo, op: f.op, funcao: f.funcao || funcaoDe(f) });
+      for (const f of capitulos[capitulos.length - 1].frases) {
+        const R2 = resumoFrases;
+        const fn = f.funcao || funcaoDe(f);
+        R2.funcoes[fn] = (R2.funcoes[fn] || 0) + 1;
+        R2.nF++;
+        if (f.tipo === "quebra") continue;
+        R2.total++;
+        if (!f.op) continue;
+        R2.comOp++;
+        const n = f.op.split(".")[0];
+        R2.porOperacao[n] = (R2.porOperacao[n] || 0) + 1;
+        ((_a = R2.matriz)[n] || (_a[n] = {}))[fn || "—"] = (R2.matriz[n][fn || "—"] || 0) + 1;
+      }
       if (opcoes.leve) {
         const cc = capitulos[capitulos.length - 1];
         cc.frases = cc.frases.filter((f) => f.tipo === "nucleo").map((f) => ({ tipo: f.tipo, texto: f.texto, resultado: f.resultado, ...f.paralela ? { paralela: true } : {} }));
       }
-      if (LIM.historicoEmMemoria && (ARM || opcoes.arquivarHistorico) && c + 1 - LIM.historicoEmMemoria >= 1) {
-        const saem = NUC.paginar(c + 1 - LIM.historicoEmMemoria);
-        if (saem.length) {
-          GC.esquecer(saem);
-          OBS.eventosPaginados = (OBS.eventosPaginados || 0) + saem.length;
-          const pags = /* @__PURE__ */ new Map();
-          for (const ev of saem) (pags.get(ev.instante.cap) || pags.set(ev.instante.cap, []).get(ev.instante.cap)).push(ev);
-          for (const [cp, evs] of pags) {
-            const pg = evs.map((ev) => JSON.parse(JSON.stringify(ev)));
-            gravarArm("historico", pad(cp), pg);
-            opcoes.arquivarHistorico?.({ capitulo: cp, eventos: pg });
-          }
-        }
-      }
+      if (JANELA_MEM && c + 1 - JANELA_MEM >= 1) compactarAte(c + 1 - JANELA_MEM);
     }
     const estado = Object.values(P2).map((p) => ({ nome: p.nome, energia: p.energia, ferido: p.ferido, vivo: p.vivo, saber: [...p.saber], relacoes: p.rel }));
     const aliases = U.elenco.map((p) => [p.nome, ...p.apelidos || []].join("|"));
@@ -21672,15 +21886,10 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       const R2 = resolver(k);
       return [k, { animado: R2.animado, linhagem: R2.linhagem, comportamentos: Object.fromEntries(Object.entries(R2.comportamentos).map(([n, b]) => [n, { verbos: b.verbos, de: R2.origem[n] }])), bloqueios: [...new Set(R2.bloqueios.map((b) => b.porque))], atributos: Object.keys(R2.atributos) }];
     }));
-    const funcoes = {};
-    let nF = 0;
-    for (const f of resumoFrases) {
-      const fn = f.funcao;
-      funcoes[fn] = (funcoes[fn] || 0) + 1;
-      nF++;
-    }
+    const funcoes = resumoFrases.funcoes;
+    const nF = resumoFrases.nF;
     const narrador = { pesos: PESO, proporcao: Object.fromEntries(Object.entries(funcoes).map(([k, v]) => [k, +(100 * v / Math.max(1, nF)).toFixed(1)])) };
-    const arco = capitulos.length >= 4 ? { alvo: FORMA, desfechos: arcoDosDesfechos({ capitulos }), texto: arcoEmocional(capitulos.map((x) => x.texto)) } : { alvo: FORMA };
+    const arco = capitulos.length >= 4 ? { alvo: FORMA, desfechos: arcoDosDesfechos({ capitulos }), texto: arcoEmocional(capitulos.map((x) => x.compacto ? x.valorEmocional : x.texto)) } : { alvo: FORMA };
     G2.definirMundo(null);
     const continuidade = {
       relogio: REL2.exportar(),
@@ -21710,22 +21919,24 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       const obj0 = Object.keys(Es.posse)[0];
       const ultCons = [...NUC.eventos].reverse().find((ev) => ev.tipo === "consequencia");
       x.exemplos = { quemSabe: fato0 ? C2.quemSabe(fato0.slice(0, 30)) : [], objetosComDono: Object.keys(Es.posse).slice(0, 6).map((id) => C2.quemPossui(NUC.entidadePorId?.(id)?.nome || "")[0]).filter(Boolean), objetivosAtivosDeGojo: C2.objetivosAtivos(NUC.pers("G")), porQueUltimaConsequencia: ultCons ? C2.porQue(ultCons.id) : [], promessasPendentes: C2.promessasPendentes(), ondeEstavaGojoNoCap1: C2.ondeEstava(P2.G.nome, 1) };
-      x.frasesComEvento = capitulos.reduce((n, cp) => n + cp.frases.filter((f) => f.evento).length, 0);
+      x.frasesComEvento = capitulos.reduce((n, cp) => n + (cp.compacto ? cp.frasesComEvento : cp.frases.filter((f) => f.evento).length), 0);
       return x;
     })();
     const metas = { ...MT.exportar(P2), maisPesados: E2.O.lista.filter((g) => g.dono === "G").map((g) => ({ descricao: g.descricao, escala: g.escala, estado: g.estado, prazo: g.prazo ?? null, aposta: g.aposta || null, peso: pesoObjetivo(g, nCap) })).sort((a, b) => b.peso - a.peso).slice(0, 12) };
     const memoria = { ...MEM.exportar(), camadasDoProtagonista: MEM.camadas("G", { narrativa: { perguntasAbertas: rede.questoes.emAberto.length, pendencias: rede.questoes.emAberto.slice(0, 8) }, discursiva: { leitorJaSabe: (mundo2.leitorSabe || []).length ?? null } }), resumos: MEM.resumos.slice(-12) };
     const agentes = AG.exportar();
     const narrativa = { ...NI.exportar(), causal: GC.exportar(), cascata: CAS.exportar() };
-    const media0 = (k) => +(CRIT.capitulos.reduce((a, x) => a + x[k], 0) / Math.max(1, CRIT.capitulos.length)).toFixed(2);
-    const critica = { versaoCalibracao: VERSAO_CALIBRACAO, pesos: PESOS_CRIT, pesosIniciais: PESOS_INICIAIS, notaMedia: media0("total"), notaAntesDaRevisao: media0("antes"), dimensoesMedias: Object.fromEntries(Object.keys(PESOS_INICIAIS).map((d) => [d, +(CRIT.capitulos.reduce((a, x) => a + x.dimensoes[d], 0) / Math.max(1, CRIT.capitulos.length)).toFixed(1)])), capitulosComTeto: CRIT.capitulos.filter((x) => x.teto < 100).length, ocorrenciasPorCritico: CRIT.capitulos.reduce((m, x) => {
+    const CF0 = CRIT.fora;
+    const nCrit = CF0.n + CRIT.capitulos.length;
+    const media0 = (k) => +(CRIT.capitulos.reduce((a, x) => a + x[k], CF0[k]) / Math.max(1, nCrit)).toFixed(2);
+    const critica = { versaoCalibracao: VERSAO_CALIBRACAO, pesos: PESOS_CRIT, pesosIniciais: PESOS_INICIAIS, notaMedia: media0("total"), notaAntesDaRevisao: media0("antes"), dimensoesMedias: Object.fromEntries(Object.keys(PESOS_INICIAIS).map((d) => [d, +(CRIT.capitulos.reduce((a, x) => a + x.dimensoes[d], CF0.dimensoes[d] || 0) / Math.max(1, nCrit)).toFixed(1)])), capitulosComTeto: CF0.comTeto + CRIT.capitulos.filter((x) => x.teto < 100).length, ocorrenciasPorCritico: CRIT.capitulos.reduce((m, x) => {
       for (const [k, v] of Object.entries(x.criticas.porCritico)) m[k] = (m[k] || 0) + v;
       return m;
-    }, {}), ocorrenciasPorCodigo: CRIT.capitulos.reduce((m, x) => {
+    }, { ...CF0.porCritico }), ocorrenciasPorCodigo: CRIT.capitulos.reduce((m, x) => {
       for (const [k, v] of Object.entries(x.criticas.porCodigo)) m[k] = (m[k] || 0) + v;
       return m;
-    }, {}), barradasNaGeracao: { ...CRIT.barradas, "TEMP-RETROCESSO": REL2.retrocessosEvitados }, revisao: CRIT.revisao, candidatos: { ...CRIT.candidatos, ligada: SELECAO, media: +(CRIT.candidatos.gerados / Math.max(1, CRIT.candidatos.decisoes)).toFixed(2) }, porCapitulo: CRIT.capitulos.slice(-40).map(({ motivos, ...x }) => ({ ...x, criticas: { total: x.criticas.total, duras: x.criticas.duras, impactoPorMil: x.criticas.impactoPorMil } })), motivosUltimo: CRIT.capitulos[CRIT.capitulos.length - 1]?.motivos || null };
-    const linguagem = { discurso: DISC.stats, dialogo: DLG.exportar(), diversidade: DIV.stats, repeticaoSemantica: repeticaoSemantica(capitulos.flatMap((cc) => cc.frases)), colocacoes: LING.colocacoes, frasesPelaGramatica: LING.sintaxe, tentativasPelaGramatica: LING.sintaxeTentativas, focalizacao: FOC.stats, narrador: FOC.narrador, distanciaNarrativa: FOC.distancia, modeloDeLinguagem: LM ? LM.tamanho() : null };
+    }, { ...CF0.porCodigo }), barradasNaGeracao: { ...CRIT.barradas, "TEMP-RETROCESSO": REL2.retrocessosEvitados }, revisao: CRIT.revisao, candidatos: { ...CRIT.candidatos, ligada: SELECAO, media: +(CRIT.candidatos.gerados / Math.max(1, CRIT.candidatos.decisoes)).toFixed(2) }, porCapitulo: CRIT.capitulos.slice(-40).map(({ motivos, ...x }) => ({ ...x, criticas: { total: x.criticas.total, duras: x.criticas.duras, impactoPorMil: x.criticas.impactoPorMil } })), motivosUltimo: CRIT.capitulos[CRIT.capitulos.length - 1]?.motivos || null };
+    const linguagem = { discurso: DISC.stats, dialogo: DLG.exportar(), diversidade: DIV.stats, repeticaoSemantica: repeticaoSemantica(capitulos.flatMap((cc) => cc.compacto ? [] : cc.frases)), colocacoes: LING.colocacoes, frasesPelaGramatica: LING.sintaxe, tentativasPelaGramatica: LING.sintaxeTentativas, focalizacao: FOC.stats, narrador: FOC.narrador, distanciaNarrativa: FOC.distancia, modeloDeLinguagem: LM ? LM.tamanho() : null };
     const criatividade = { figurantesNomeados: CRIA ? CRIA.gerados.map(({ nome, genero, oficio, funcao, origem, regras }) => ({ nome, genero, oficio, funcao, origem, regras })) : null, ideias: compor({ P: P2, U, rnd: gerador(String(opcoes.semente ?? "obra") + "|ideias"), n: 3 }) };
     const aprendizado = APR ? { versao: APR.versao, construcoesRejeitadas: APR.rejeitadas, regras: APR.regras, ...APR.stats } : null;
     const totMs = OBS.porCapitulo.reduce((x, y) => x + y.ms, 0);
@@ -21749,7 +21960,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       await Promise.all(ESCRITAS);
       return ARM.get("capitulos", pad(n));
     }, enumerable: false });
-    Object.defineProperty(saida, "viajante", { value: () => exportarViajante({ P: P2, AG, E: E2, NUC, U, capitulos, registro }), enumerable: false });
+    Object.defineProperty(saida, "viajante", { value: () => exportarViajante({ P: P2, AG, E: E2, NUC, U, capitulos, registro: [...REGISTRO_VIAJANTE, ...registro] }), enumerable: false });
     Object.defineProperty(saida, "narrativaAPI", { value: { NI, GC, CAS }, enumerable: false });
     return saida;
   }
@@ -22534,14 +22745,21 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         await abrir(falta);
       }
     };
+    let fila = Promise.resolve();
+    const emFila = (f) => {
+      const p = fila.then(f);
+      fila = p.catch(() => {
+      });
+      return p;
+    };
     const req = (r) => new Promise((ok, erro) => {
       r.onsuccess = () => ok(r.result);
       r.onerror = () => erro(r.error?.name === "QuotaExceededError" ? new SemEspaco(r.error.message) : r.error);
     });
-    const tx = async (cs, modo) => {
+    const tx = (cs, modo) => emFila(async () => {
       await garantir(cs);
       return db.transaction(cs, modo);
-    };
+    });
     const pedirPersistencia = async () => {
       try {
         return !!await navigator.storage?.persist?.();
@@ -24084,12 +24302,12 @@ function escreverObraTela() {
   $('obOut').innerHTML = '<p class="mut" id="obProg">Planejando a obra…</p>';
   $('obGo').disabled = true;
   // capítulo a capítulo: a página não trava, e dá para ver o progresso
-  if (N > 300) op.leve = true;
+  if (N > 300) { op.leve = true; op.limites = { ...(op.limites || {}), historicoEmMemoria: 20 }; } // v4.4: obra longa — o passado vai para o IndexedDB
   op.distanciaNarrativa = Number($('obDist')?.value || 0.4);
   if ($('obLM')?.checked) { op.usarModelo = true; $('obOut').innerHTML = '<p class="mut" id="obProg">Carregando o modelo de linguagem (4 MB)…</p>'; carregarModeloSite().then(() => rodarGerador((x) => gerarComModelo({ ...op, ...x }), op, N, [])); return; }
   // v4.0: pacote carregado, limites, cânone, aprendizado, conteúdo novo, seleção, segundo plano
   const uni = $('obUni').value; if (uni.startsWith('pacote:')) { op.pacote = PACOTES_EXTRA[uni.slice(7)]; delete op.universo; }
-  const lim = lerLimites(); if (Object.keys(lim).length) op.limites = lim;
+  const lim = lerLimites(); if (Object.keys(lim).length) op.limites = { ...(op.limites || {}), ...lim };
   op.fidelidadeCanonica = Number($('obCanone')?.value ?? 0.5);
   if ($('obApr')?.checked) op.aprendizado = aprGlobal();
   if ($('obNomes')?.checked) op.figurantesNomeados = true;
@@ -24118,7 +24336,9 @@ async function salvarNoNavegador(obraParcial, op, checkpoint = null) {
 function rodarGerador(fazer, op, N, caps, jaFeitos = 0) {
   // v4.3: o pedido de parada vai ao motor (controle); ele termina o capítulo em curso, grava o checkpoint e para
   const CTL = { checkpoint: false, parar: false }; let CK = null;
-  const it = fazer({ controle: CTL, aoCheckpoint: (c) => { CK = c; } });
+  // v4.4: com janela de memória, as páginas do passado vão para o IndexedDB do navegador (não entram no salvo)
+  const arm = op.limites?.historicoEmMemoria ? M.armazenamentoIndexedDB('motor-narrativo-paginas') : null;
+  const it = fazer({ controle: CTL, aoCheckpoint: (c) => { CK = c; }, ...(arm ? { armazenamento: arm } : {}) });
   let feitos = jaFeitos; const t0 = performance.now(); let parar = false;
   $('obGo').disabled = true; $('obParar').disabled = false; $('obParar').onclick = () => { parar = true; };
   const passo = () => {
@@ -24404,7 +24624,7 @@ function opcoesUniverso() {
 }
 function montarLimites() {
   const box = $('obLimites'); if (!box) return;
-  const nomes = { larguraFeixe: 'largura da busca de cenas', fatorPlanejamento: 'fôlego do planejamento dos agentes', agentesDetalhados: 'agentes simulados com detalhe', cascataProfundidade: 'profundidade das consequências', cascataPorCapitulo: 'consequências por capítulo', rodadasRevisao: 'rodadas de revisão', candidatos: 'candidatos por decisão', msPorCapitulo: 'tempo máximo por capítulo (ms; 0 = sem)', capitulosEmMemoria: 'capítulos na memória (0 = todos)', snapshotACada: 'salvar a cada N capítulos (0 = não)' };
+  const nomes = { larguraFeixe: 'largura da busca de cenas', fatorPlanejamento: 'fôlego do planejamento dos agentes', agentesDetalhados: 'agentes simulados com detalhe', cascataProfundidade: 'profundidade das consequências', cascataPorCapitulo: 'consequências por capítulo', rodadasRevisao: 'rodadas de revisão', candidatos: 'candidatos por decisão', msPorCapitulo: 'tempo máximo por capítulo (ms; 0 = sem)', capitulosEmMemoria: 'capítulos na memória (0 = todos)', snapshotACada: 'salvar a cada N capítulos (0 = não)', historicoEmMemoria: 'capítulos do passado na memória (0 = todos; o resto vai para o navegador)' };
   box.innerHTML = Object.entries(M.LIMITES_PADRAO).map(([k, v]) => `<label title="${esc(k)}">${esc(nomes[k] || k)} <input data-lim="${esc(k)}" type="number" value="${v}" step="${k === 'fatorPlanejamento' ? 0.1 : 1}" style="width:80px"></label>`).join('');
 }
 function lerLimites() { const out = {}; for (const i of document.querySelectorAll('#obLimites input[data-lim]')) { const v = Number(i.value); if (Number.isFinite(v) && v !== M.LIMITES_PADRAO[i.dataset.lim]) out[i.dataset.lim] = v; } return out; }

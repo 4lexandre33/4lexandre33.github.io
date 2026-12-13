@@ -174,7 +174,7 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-BUG-028 | Saturação de padrões ao longo dos capítulos | P01-BUG-028 | pendente | não | — |
 | REQ-BUG-029 | Recuperação e ordenação integral de episódios | P01-BUG-029 | implementada | não | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-029 |
 | REQ-BUG-030 | Retomada por regeneração integral | P01-BUG-030 | concluida | sim | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-030 retomada sem regenerar capítulos anteriores; tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores; tests/persistencia/checkpoint.test.js › retomarObra usa o checkpoint do salvo; checkpoint que não bate com o salvo é recusado |
-| REQ-BUG-031 | Crescimento contínuo do heap | P01-BUG-031 | em_implementacao | não | tests/adversariais/defeitos-v4-arquiteturais.test.js › P02-B parcial: histórico do núcleo paginado — memória do histórico limitada pela janela, texto idêntico |
+| REQ-BUG-031 | Crescimento contínuo do heap | P01-BUG-031 | em_implementacao | não | tests/adversariais/defeitos-v4-arquiteturais.test.js › P02-B parcial: janela de memória — histórico, relações, grafo causal, capítulos, crítica e contratos saem da RAM; obra e resumo idênticos |
 | REQ-BUG-032 | Múltiplas representações mutáveis do mundo | P01-BUG-032 | pendente | não | — |
 | REQ-BUG-033 | Ritmo global periódico | P01-BUG-033 | pendente | não | — |
 | REQ-BUG-034 | Avaliadores superficiais e mal calibrados | P01-BUG-034 | pendente | não | — |

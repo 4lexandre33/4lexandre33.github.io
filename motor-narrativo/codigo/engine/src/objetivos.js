@@ -23,7 +23,9 @@ export const FINAIS = new Set(['concluido', 'frustrado', 'abandonado', 'impossiv
 export const RESULTADOS = { sim: 'sim', nao: 'não', simMas: 'sim, mas', naoEPior: 'não, e pior' };
 
 export class Objetivos {
-  constructor() { this.lista = []; this.log = []; this.seq = 0; }
+  constructor() { this.lista = []; this.log = []; this.seq = 0; this.baseLog = 0; } // v4.4: log[0] é a transição absoluta nº baseLog
+  /** v4.4 · BUG-031: tira da memória as transições já lidas (índice absoluto < lidas) de capítulos ≤ ateCap. */
+  compactarLog(ateCap, lidas) { let n = 0; while (n < this.log.length && this.baseLog + n < lidas && this.log[n].cap <= ateCap) n++; this.baseLog += n; return this.log.splice(0, n); }
 
   /**
    * Cria um objetivo.
