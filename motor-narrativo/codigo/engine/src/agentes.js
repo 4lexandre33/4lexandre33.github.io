@@ -95,6 +95,7 @@ export const ACOES_AGENTE = {
   cuidar_irma: { pre: {}, efe: { irma_segura: true }, custo: 2, dur: 1, risco: 0.05, prob: 0.7, tags: ['cuidado'], necessidade: 'emocional', visivel: true },
   atender_feridos: { pre: {}, efe: { feridos_atendidos: 1 }, custo: 1.5, dur: 1, risco: 0.05, prob: 0.85, tags: ['cuidado'], necessidade: 'existencial', visivel: true },
   estudar: { pre: {}, efe: { saber: 1 }, custo: 2, dur: 1, risco: 0, prob: 0.8, tags: ['estudo'], necessidade: 'intelectual', visivel: true },
+  apagar_rastros: { pre: {}, efe: { rastros_apagados: true }, custo: 1.5, dur: 1, risco: 0.2, prob: 0.7, tags: ['engano'], desonesta: true },
   conviver: { pre: {}, efe: { convivio: true }, custo: 1.5, dur: 1, risco: 0.05, prob: 0.85, tags: ['social'], necessidade: 'social', visivel: true },
 };
 // o que cada meta do elenco quer como estado (predicado do GOAP); a descrição casa por expressão

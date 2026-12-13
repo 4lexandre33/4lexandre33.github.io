@@ -690,6 +690,21 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v3.3 · Inteligência narrativa (Fase 5 da especificação v4)
+
+- **Ritmo.** Um diretor mede o ritmo de cada capítulo (14 dimensões) e puxa o arco seguinte para a curva da obra, sem repetir o mesmo padrão.
+- **Ordem das cenas.** Fora do roteiro escrito, a ordem sai de um plano hierárquico com busca em feixe: ameaça antes da luta, cura depois dela, decisão no fim, clímax no meio. Ela é refeita se algo muda no meio do capítulo.
+- **Contrato de cena.** Cada cena diz o que pretende transformar, e o motor confere se transformou.
+- **Nada fica esquecido.** Promessas, pistas, personagens apresentados, prenúncios e segredos têm prazo. Quando vão vencer, viram cena; se não der, viram uma lembrança no texto.
+- **Mistérios.** Um mistério só se revela depois das pistas, e as suspeitas erradas do protagonista também aparecem.
+- **Causas e consequências.**
+  - O grafo causal separa causa, motivação, condição, consequência e explicação de simples correlação e coincidência.
+  - As consequências se propagam em cascata, com limite (exemplo: o poder foi visto → alguém passa a investigar → o oponente se adapta).
+- **Onde ver:**
+  - painel **Inteligência narrativa** no site, com a pergunta "por quê?";
+  - na API: `obra.narrativa` e `obra.narrativaAPI`;
+  - `criarNarrativa`, `buscarOrdem`, `criarGrafoCausal`, `criarCascata`.
+
 ## v3.2 · Agentes (Fase 4 da especificação v4)
 
 - **Cada personagem tem vida própria.** Tem personalidade (18 traços), necessidades (8 tipos), objetivos e um plano achado por busca (GOAP com A*). Entre um capítulo e outro, o mundo anda fora de cena.

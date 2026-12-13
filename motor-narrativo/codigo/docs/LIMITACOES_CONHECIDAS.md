@@ -1,4 +1,4 @@
-# Limitações conhecidas (v3.2.0)
+# Limitações conhecidas (v3.3.0)
 
 - **O avaliador ainda é automático.** A nota nova pune os erros que os críticos sabem achar (concordância predicativa, diálogo sem resposta ou em eco, elemento repetido, acúmulo de orações). Não mede relevância de cena, coerência psicológica nem qualidade literária. Não houve avaliação humana cega.
 - **Crítico de concordância:** cobre sujeito com artigo + nome (+ locução com preposição) + verbo de ligação + adjetivo biforme conhecido. Concordância em outras posições não é verificada.
@@ -22,4 +22,13 @@
   - Os modelos de frase de fora de cena são poucos (8) e fixos.
   - Salvos da v3.1 não se retomam na v3.2, porque o texto mudou e a conferência dos hashes recusa.
   - A melhora de qualidade medida é nula: empate dentro do ruído.
-- As fases 5 a 8 da especificação não foram feitas (ver `ROADMAP.md`).
+- **Inteligência narrativa (v3.3):**
+  - O plano hierárquico só entra fora do roteiro escrito (do capítulo 11 em diante) e fora da saga.
+  - O beat existe só como contrato de cena, não como unidade que gera texto.
+  - A curva de ritmo é a mesma para todo gênero.
+  - Ainda há capítulos que terminam numa cena tensa (136 de 320).
+  - O grafo causal infere condições por regras simples (lugar, objeto, mentira, ferimento) e informação explicativa por palavras em comum.
+  - São 11 regras de cascata, escritas para este universo.
+  - O mistério do mandante usa as pistas fixas do enredo; não há geração de mistérios novos.
+  - Salvos da v3.2 não se retomam na v3.3 (o texto mudou).
+- As fases 6 a 8 da especificação não foram feitas (ver `ROADMAP.md`).

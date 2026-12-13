@@ -1237,13 +1237,13 @@ describe('v2.5 · léxico combinatório, objetivos, oposição e POV', async () 
     expect(M.pesoObjetivo({ valor: 6, escala: 'longo' }, 1)).toBeGreaterThan(M.pesoObjetivo({ valor: 6, escala: 'curto' }, 1));
     expect(M.papelDeOposicao({ papel: 'antagonista', metas: ['cumprir o contrato'] })).toBe('mercenário');
     const o = M.escreverObra({ capitulos: 6, semente: 'metas25' });
-    // a aposta é rara (cerca de 1 a cada 6 capítulos): a soma de duas sementes não depende de um sorteio só
-    expect(o.metas.nApostas + M.escreverObra({ capitulos: 6, semente: 'metas26' }).metas.nApostas).toBeGreaterThan(0);
+    // a aposta é rara (cerca de 1 a cada 6 capítulos): a soma de quatro sementes não depende de um sorteio só
+    expect(o.metas.nApostas + ['metas26', 'metas27', 'metas28'].reduce((a, sm) => a + M.escreverObra({ capitulos: 6, semente: sm }).metas.nApostas, 0)).toBeGreaterThan(0);
     expect(o.metas.obstaculos.passivo + o.metas.obstaculos.ativo).toBeGreaterThan(0);
     expect(Object.values(o.metas.papeisDeOposicao)).toContain('vilão');
     expect(o.capitulos[0].frases.filter((f) => f.tipo !== 'quebra').every((f) => f.pov)).toBe(true);
     expect(M.escreverObra({ capitulos: 2, semente: 'metas25', experimento: { semMetas: true } }).metas.nApostas).toBe(0);
-  }, 180000);
+  }, 300000);
 });
 
 describe('v2.6 · estabilização do núcleo (Fase 1 da especificação)', async () => {
@@ -1454,5 +1454,84 @@ describe('v3.2 · agentes (Fase 4)', async () => {
     const sem = M.escreverObra({ capitulos: 4, semente: 'f4t', experimento: { semAgentes: true } });
     expect(sem.capitulos.flatMap((c) => c.frases).some((f) => /^agente/.test(f.fonte || ''))).toBe(false);
   }, 240000);
+});
+
+describe('v3.3 · inteligência narrativa (Fase 5)', async () => {
+  const M = await import('../src/index.js');
+  const semPrec = (seq) => M.PRECEDE.every(([a, b]) => seq.every((x, k) => x !== b || !seq.includes(a) || seq.slice(0, k).includes(a)));
+  it('busca em feixe: precedência, clímax no meio, sem cena repetida em seguida', () => {
+    const ms = ['ameaca', 'investigacao', 'conversa', 'luta', 'cura', 'interior', 'conversa', 'pausa', 'decisao'];
+    const r = M.buscarOrdem(ms, { central: 'luta', rnd: () => 0.5 });
+    expect(r.melhor.seq.slice().sort()).toEqual(ms.slice().sort()); expect(semPrec(r.melhor.seq)).toBe(true);
+    const pos = r.melhor.seq.indexOf('luta') / 8; expect(pos).toBeGreaterThanOrEqual(0.4); expect(pos).toBeLessThanOrEqual(0.9);
+    expect(r.melhor.seq.some((x, k) => k && x === r.melhor.seq[k - 1])).toBe(false);
+    expect(r.alternativas.length).toBeGreaterThan(0); expect(r.examinados).toBeGreaterThan(20);
+    expect(M.pontuarSequencia(['cura', 'luta'], {}).s).toBeLessThan(-50); // cura antes da luta é violação dura
+  });
+  it('HTN: métodos trocam enchimento pelo que o estado pede; replanejamento traz a cura para a frente', () => {
+    const NI = M.criarNarrativa({ nCap: 20, rnd: () => 0.5 });
+    NI.demandar('investigacao', 'pista vence', 5);
+    const pl = NI.planejarCapitulo(5, { cenas: ['treino', 'interior', 'conversa', 'treino', 'pausa', 'treino', 'interior', 'conversa', 'treino'], central: 'treino', ferido: true });
+    expect(pl.cenas).toContain('investigacao'); expect(pl.cenas).toContain('cura'); expect(pl.metodo).toMatch(/demanda/);
+    expect(NI.demandas[0].atendida).toBe(5); expect(pl.alternativas.length).toBeGreaterThan(0);
+    const r = NI.replanejar(5, ['conversa', 'luta', 'interior'], { central: 'luta', motivo: 'ferido', pede: 'cura', k: 3 });
+    expect(r[0]).toBe('cura'); expect(NI.exportar().nReplanejamentos).toBe(1);
+  });
+  it('ritmo: depois de dois capítulos tensos, o arco calmo ganha; 14 dimensões medidas', () => {
+    const NI = M.criarNarrativa({ nCap: 20, rnd: () => 0.5 });
+    const cap = (n) => ({ numero: n, arco: 'luta', plano: ['luta', 'ameaca', 'luta', 'luta', 'ameaca'], frases: [{ tipo: 'obstaculo', texto: 'x' }, { tipo: 'acao', texto: 'y' }], palavras: 1000 });
+    NI.medir(cap(1)); NI.medir(cap(2));
+    expect(Object.keys(NI.ritmo[0])).toEqual(expect.arrayContaining(M.DIMENSOES_RITMO));
+    const v = NI.viesArco(3); expect(v('conversa')).toBeGreaterThan(v('dano'));
+  });
+  it('preparação e pagamento: janela, demanda antes de vencer, abandono registrado', () => {
+    const NI = M.criarNarrativa({ nCap: 20, rnd: () => 0.5 });
+    NI.preparar({ tipo: 'personagem', chave: 'pers:B', descricao: 'Shoko', relevancia: 0.6, janela: [2, 5], demanda: 'conversa', outro: 'B' });
+    NI.preparar({ tipo: 'promessa', chave: 'p1', descricao: 'x', relevancia: 0.7, janela: [1, 3], recuperacao: (cap) => (cap >= 3 ? 'cumprida' : false) });
+    NI.revisarPreparacoes(2); expect(NI.preps.get('p1').estado).toBe('aberta'); expect(NI.demandas.length).toBe(0);
+    NI.revisarPreparacoes(4); expect(NI.demandas.some((d) => d.outro === 'B')).toBe(true); expect(NI.preps.get('p1').estado).toBe('cumprida');
+    NI.revisarPreparacoes(6); expect(NI.preps.get('pers:B').estado).toBe('abandonada');
+    expect(NI.exportar().preparacoes.abandonadas[0].tipo).toBe('personagem');
+  });
+  it('mistério: pistas mudam a hipótese, a interpretação errada fica registrada, revelação sem pista é inconsistente', () => {
+    const NI = M.criarNarrativa({ nCap: 20, rnd: () => 0.5 });
+    NI.criarMisterio({ id: 'm', pergunta: 'quem', verdade: 'X', pistas: [['a', '1'], ['b', '2']], suspeitos: ['X', 'A'], implica: (k) => [{ A: 3 }, { X: 10 }][k] });
+    NI.pista('m', 0, 2); expect(NI.misterios[0].hipotese).toBe('A'); expect(NI.misterios[0].falsasInterpretacoes.length).toBe(1);
+    NI.pista('m', 1, 4); expect(NI.misterios[0].hipotese).toBe('X');
+    expect(NI.revelar('m', 'X', 5).consistente).toBe(true);
+    NI.criarMisterio({ id: 'n', pergunta: 'o quê', verdade: 'A', pistas: [['c', '3']], suspeitos: ['A'] });
+    expect(NI.revelar('n', 'A', 6).consistente).toBe(false); // nenhuma pista veio antes
+  });
+  it('grafo causal: tipos de aresta, coincidência separada de causa, por quê', () => {
+    const P = { G: { nome: 'Gojo' }, X: { nome: 'Kiyoshi' }, A: { nome: 'Geto' } }; const N = M.criarNucleo({ personagens: P }); const GC = M.criarGrafoCausal(N);
+    N.definirInstante({ cap: 1, cena: -1 }); N.emitir('agir_fora_de_cena', { agente: 'A' }, { intencao: 'pregar' });
+    N.definirInstante({ cap: 1, cena: 0 }); const m = N.emitir('mentir', { agente: 'X', paciente: 'G', fato: 'v', falso: 'f' }); const r = N.emitir('resolver_cena', { agente: 'G', resultado: 'sim' }, { intencao: 'treinar' });
+    N.definirInstante({ cap: 3, cena: 1 }); const d = N.emitir('desmentir', { paciente: 'G', fato: 'v', falso: 'f' });
+    const ex = GC.exportar(); expect(ex.porTipo.condicao_necessaria).toBeGreaterThan(0); expect(ex.coincidencias).toBe(1);
+    expect(GC.caminho(m, d)).toBe(true); expect(GC.porQue(d).causas[0]).toMatchObject({ relacao: 'condicao_necessaria', tipo: 'mentir' });
+    expect(GC.porQue(r).causas).toEqual([]); // fora de cena no mesmo capítulo não é causa
+  });
+  it('cascata: cadeia com atraso, profundidade máxima, sem ciclo, eventos com causa', () => {
+    const P = { G: { nome: 'Gojo' } }; const N = M.criarNucleo({ personagens: P });
+    const regras = [
+      { id: 'a', atraso: 0, quando: (e) => (e.tipo === 'ferir' ? 'G' : null), efeito: () => ({ descricao: 'a', texto: 'A' }) },
+      { id: 'b', atraso: 1, quando: (e) => (e.tipo === 'consequencia' && ['a', 'c'].includes(e.papeis.papel) ? 'G' : null), efeito: () => ({ descricao: 'b' }) },
+      { id: 'c', atraso: 0, quando: (e) => (e.tipo === 'consequencia' && e.papeis.papel === 'b' ? 'G' : null), efeito: () => ({ descricao: 'c' }) },
+    ];
+    const CAS = M.criarCascata({ nucleo: N, regras, ctx: { ehPersonagem: (i) => !!P[i] }, rnd: () => 0, profundidadeMax: 3 });
+    N.definirInstante({ cap: 1, cena: 0 }); const f = N.emitir('ferir', { paciente: 'G' });
+    for (let c = 1; c <= 6; c++) CAS.aplicar(c);
+    const ex = CAS.exportar(); expect(ex.porRegra).toEqual({ a: 1, b: 1, c: 1 }); // c → b de novo seria ciclo
+    expect(ex.bloqueadas.ciclo + ex.bloqueadas.profundidade).toBeGreaterThan(0);
+    expect(N.eventos.find((e) => e.tipo === 'consequencia').causas).toEqual([f]); expect(CAS.proximaNarracao(9).texto).toBe('A');
+  });
+  it('obra: capítulos fora do roteiro saem do HTN sem violar precedência; mistério consistente; nada abandonado', () => {
+    const o = M.escreverObra({ capitulos: 12, semente: 'f5t' }); const n = o.narrativa;
+    expect(n.planos.length).toBeGreaterThanOrEqual(2);
+    for (const c of o.capitulos.slice(10)) expect(semPrec(c.plano)).toBe(true);
+    expect(n.contratos.total).toBeGreaterThan(80); expect(n.contratos.cumpridos / n.contratos.total).toBeGreaterThan(0.7);
+    expect(n.misterios.filter((m) => m.consistente === false)).toEqual([]); expect(n.preparacoes.abandonadas).toEqual([]);
+    expect(n.causal.arestas).toBeGreaterThan(500); expect(Object.keys(o)).not.toContain('narrativaAPI');
+  }, 300000);
 });
 

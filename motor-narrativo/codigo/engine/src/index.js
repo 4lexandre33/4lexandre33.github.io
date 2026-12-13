@@ -741,3 +741,5 @@ export { criarMetas, pesoObjetivo, papelDeOposicao, PAPEIS_OPOSICAO, DURABILIDAD
 export { criarNucleo, aplicarEvento, ACOES, consultarNucleo } from './nucleo.js';
 export { criarMemoria, PESOS_RELEVANCIA, PESOS_LEMBRANCA, salvarObra, validarSalvo, retomarObra, hashTexto, VERSAO_SALVO } from './memoria.js';
 export { criarAgentes, planejarGOAP, personalidadeDe, ACOES_AGENTE, TRACOS, NECESSIDADES, DIMENSOES } from './agentes.js';
+export { criarNarrativa, buscarOrdem, pontuarSequencia, alvoTensao, PRECEDE, TENSAO_CENA, TENSAO_ARCO, DIMENSOES_RITMO, TRANSFORMA } from './narrativa.js';
+export { criarGrafoCausal, criarCascata } from './causal.js';

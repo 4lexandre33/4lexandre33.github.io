@@ -1,5 +1,71 @@
 # Progresso
 
+## 2026-12-12 · v3.3.0 · Fase 5 (inteligência narrativa)
+
+**Arquivos**
+- Novos: `engine/src/narrativa.js` (ritmo, HTN e busca em feixe, contratos de cena, preparação e pagamento, mistérios, estado do leitor) e `engine/src/causal.js` (grafo causal e cascata).
+- Modificados:
+  - `obra.js`: plano de capítulo, replanejamento, contratos, registro de preparações, mistério do mandante e das mentiras, regras de cascata, ritmo.
+  - `enredo.js`: viés de ritmo na escolha do arco; `PISTAS` exportado.
+  - `agentes.js`: ação "apagar rastros".
+  - `index.js`, site (painel "Inteligência narrativa", com "por quê?"), testes e `tools/testar-site.mjs`.
+
+**Implementado e ligado ao gerador**
+- **Diretor de ritmo.**
+  - Mede 14 dimensões por capítulo: tensão, suspense, ação, descanso, exposição, mistério, emoção, revelação, expectativa, frustração, satisfação, resolução, novidade e densidade.
+  - Compara a tensão com uma curva-alvo da obra, que sobe com picos a cada 3 capítulos e um vale depois.
+  - Puxa a escolha do arco seguinte para a curva e penaliza o mesmo padrão (arco + avanço ou falha) três vezes seguidas.
+- **Planejamento hierárquico (HTN):** obra → arco (enredo/saga) → capítulo → cena → beat (o contrato da cena).
+  - Métodos de decomposição do capítulo: o do arco; os que trocam uma cena de enchimento pelo que o estado pede (tratamento, investigação, política, encontro com um personagem, treino); e "respiro" depois de dois capítulos acima do alvo.
+  - Busca em feixe (largura 6) escolhe a ordem com restrições duras de precedência (ameaça e investigação antes da luta, luta antes da cura, proposta e segredo antes da decisão, viagem antes da investigação).
+  - Também pesam: clímax entre 40% e 90% do capítulo, curva de tensão interna, nada repetido em seguida, final com respiro e decisão tarde.
+  - Ficam registradas as alternativas avaliadas e a pontuação de cada uma.
+  - Os 10 capítulos do roteiro escrito ficam como estão: o plano entra a partir do 11.
+- **Replanejamento:** se o protagonista sai ferido de uma cena, as cenas que faltam são replanejadas com a cura na frente.
+- **Contrato de cena** com estado inicial, local, instante, participantes, focalizador, objetivo, conflito, informação disponível e revelável, transformação pretendida, consequências possíveis e encerramento. Ao fim, a transformação realizada (mundo, estado, relação, conhecimento, emoção, objetivo, expectativa, tema) é comparada com a pretendida. Uma cena não precisa de conflito se transforma relação ou emoção.
+- **Preparação e pagamento.**
+  - Cada item tem ID, origem, relevância, condição de recuperação, resoluções possíveis, janela e estado.
+  - Fontes: promessas, pistas, personagens apresentados, prenúncios, segredos (mentiras) e técnicas.
+  - Quando a janela vai vencer, o item vira demanda para o plano do capítulo (por exemplo, uma conversa com o personagem esquecido). No limite, vira uma frase que o reconhece.
+  - Abandono inadvertido fica registrado; foram 0 nas medições.
+- **Mistérios.**
+  - O do mandante: verdade (Kiyoshi), 5 pistas verdadeiras, suspeitos (Kiyoshi, Geto, um ramo rival), evidências ambíguas vindas das interferências reais dos agentes e hipótese do protagonista, com as interpretações erradas registradas e às vezes narradas.
+  - Cada mentira vira um mistério: uma pista ("uma coisa não fechava…") precisa vir antes da revelação, e a revelação espera por ela.
+  - A consistência é conferida: verdade = fato e todas as pistas antes.
+- **Estado do leitor:** fatos apresentados, sugestões, o que está oculto, pistas vistas, expectativas, perguntas abertas, revelações. Um personagem que volta depois de mais de 6 capítulos ganha uma frase de contexto.
+- **Grafo causal tipado** sobre o histórico do núcleo.
+  - Tipos de aresta: causa, motivação (inclusive pelo nome do objetivo), condição necessária, condição suficiente, consequência e informação explicativa.
+  - Correlação (mesma cena) e coincidência (ação fora de cena no mesmo capítulo) ficam separadas e não contam como causa.
+  - Também acusa causa declarada entre agentes sem caminho de conhecimento.
+  - Consulta "por quê?" no site.
+- **Consequências em cascata.**
+  - 11 regras (tratamento, reputação, pressão do conselho, poder visto, investigação do oponente, adaptação, desconfiança, ressentimento, gratidão, novo objetivo de apagar rastros, mandante descoberto).
+  - Cada consequência vira evento no núcleo com a causa e pode disparar outra.
+  - Limites: profundidade 3, 3 por gatilho, 8 por capítulo, deduplicação por regra e alvo em 3 capítulos, e nenhuma regra repete na própria linhagem.
+
+**Medidas** (A/B, 20 capítulos × 16 sementes = 320 capítulos, mesmo avaliador; o caminho antigo fica em `experimento.semNarrativa`)
+
+| Medida | Sem | Com |
+|---|---|---|
+| Nota nova (média) | 83,62 | 83,94 |
+| Nota nova, só capítulos 11–20 (onde o plano entra) | 83,80 | 84,39 |
+| Avaliador antigo | 86,84 | 86,75 (−0,09, dentro do ruído) |
+| Capítulos abaixo de 80 | 49 | 32 |
+| Precedência violada | 204 | 16 (as que restam: cura depois de ferimento no treino, antes de uma luta) |
+| Mesma cena em seguida | 91 | 24 |
+| Fim de capítulo sem respiro | 150 | 136 |
+| Mistérios revelados sem pista antes (8 primeiras sementes) | 13 | 1 (a pista que veio antes do mistério existir; corrigido, 0 na semente do caso) |
+| Preparações abandonadas | 0 | 0 |
+
+- A distância média até a curva-alvo quase não mudou (0,22 nos dois casos). A variação da tensão entre capítulos ficou parecida (0,06 nos dois casos).
+- Em 30 capítulos (semente p):
+  - 27 consequências em cascata (15 diretas, 6 de nível 2, 6 de nível 3) e 13 duplicatas bloqueadas;
+  - acontecimentos importantes sem causa: 16 de 480;
+  - 4 mistérios, todos consistentes;
+  - contratos de cena cumpridos: 242 de 270 (3 cenas sem transformação).
+- Tempo: cerca de 8% a 13% a mais, conforme a rodada.
+- Testes: 191 (8 novos). Um teste de metas dependia de um sorteio raro e passou a somar quatro sementes.
+
 ## 2026-12-12 · v3.2.0 · Fase 4 (agentes)
 
 **Arquivos**

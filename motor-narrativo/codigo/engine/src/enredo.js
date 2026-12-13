@@ -15,7 +15,7 @@ import { Objetivos, narrarTransicao, FINAIS } from './objetivos.js';
 
 const NUM = ['zero', 'uma', 'duas', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez', 'onze', 'doze'];
 // pistas em cadeia: cada uma leva à próxima; a quinta revela o mandante
-const PISTAS = [
+export const PISTAS = [
   ['uma marca de mão queimada na pedra do templo', 'alguém sem energia amaldiçoada esteve ali, e isso só um homem conseguia'],
   ['um recibo de casa de penhores com um nome falso', 'o assassino tinha recebido adiantado, em dinheiro vivo'],
   ['um selo de cera com o brasão de um ramo do próprio clã', 'o dinheiro tinha saído de dentro da família'],
@@ -292,10 +292,11 @@ export function criarEnredo(P, rnd, escolher, opcoes = {}) {
   }
 
   /** Diretor: tipo de arco do próximo capítulo pelo objetivo mais urgente (D4), sem repetir os 2 últimos. */
+  let viesRitmo = null; // Fase 5: o diretor de ritmo puxa a escolha do arco para a curva-alvo
   function arcoUrgente(ultimos) {
     const cand = [];
     // variedade: arcos repetidos nos últimos capítulos perdem prioridade (os 2 últimos ficam de fora)
-    const add = (tipo, u) => { if (!ultimos.slice(-2).includes(tipo)) cand.push([tipo, u - 1.5 * ultimos.filter((x) => x === tipo).length]); };
+    const add = (tipo, u) => { if (!ultimos.slice(-2).includes(tipo)) cand.push([tipo, u - 1.5 * ultimos.filter((x) => x === tipo).length + (viesRitmo ? viesRitmo(tipo) : 0)]); };
     const ab = O.abertos((g) => g.dono === 'G' && g.escala !== 'curto');
     for (const g of ab) {
       const u = O.urgencia(g, m.cap);
@@ -348,5 +349,5 @@ export function criarEnredo(P, rnd, escolher, opcoes = {}) {
   function alvoAliado() { const g = O.abertos((x) => x.chave?.startsWith('aliado'))[0]; return g ? g.chave.slice(6) : ALIADOS.find((x) => !m.aliados.has(x)) || 'B2'; }
   function inicializar() { garantirMedios(1); transicoes.length = 0; }
 
-  return { nomes, criar, registrar: (...ts) => { for (const t of ts) if (t) transicoes.push(t); }, O, mundo: m, foco, alvoAliado, iniciarCena, resolverCena, prometer, inicioCapitulo, decidir, sequela, arcoUrgente, assuntos, falaDeFato, narrarPendentes, criarLongo, garantirMedios, inicializar, necessidade, rel };
+  return { nomes, criar, registrar: (...ts) => { for (const t of ts) if (t) transicoes.push(t); }, O, mundo: m, foco, alvoAliado, iniciarCena, resolverCena, prometer, inicioCapitulo, decidir, sequela, arcoUrgente, definirViesRitmo: (f) => { viesRitmo = f; }, assuntos, falaDeFato, narrarPendentes, criarLongo, garantirMedios, inicializar, necessidade, rel };
 }

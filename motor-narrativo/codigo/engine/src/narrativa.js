@@ -1,0 +1,273 @@
+/**
+ * Fase 5 · inteligência narrativa (seções 27, 29, 32–35 e 57 da especificação v4).
+ *
+ * - Diretor de ritmo: mede 14 dimensões de cada capítulo (tensão, suspense, ação, descanso, exposição, mistério,
+ *   emoção, revelações, expectativa, frustração, satisfação, resolução, novidade, densidade) e compara com uma
+ *   curva-alvo da obra (sobe com oscilações de tentativa e falha). Puxa a escolha do próximo arco para longe do ritmo
+ *   uniforme e da repetição do mesmo padrão de conflito e desfecho.
+ * - Planejamento hierárquico (HTN): obra → arco (enredo/saga) → capítulo → cena → beat. O capítulo se decompõe por
+ *   métodos (o do arco, mais métodos que trocam cenas de enchimento por cenas que o estado pede: tratamento, investigação,
+ *   política, respiro) e a ordem das cenas sai de uma busca em feixe (beam search) com restrições de precedência
+ *   (ameaça antes da luta, luta antes da cura, proposta antes da decisão…), curva de tensão com clímax no centro do
+ *   capítulo e variedade. Quando o mundo muda no meio do capítulo, as cenas que faltam são replanejadas.
+ * - Contrato de cena: estado inicial, local, instante, participantes, focalizador, objetivo, conflito, informação
+ *   disponível e revelável, transformação pretendida, consequências possíveis, encerramento; ao fim, a transformação
+ *   realizada é comparada com a pretendida.
+ * - Preparação e pagamento: registro com ID, origem, relevância, condição de recuperação, dependências, resoluções
+ *   possíveis, janela flexível e estado; o que vence vira demanda de cena ou, no limite, um reconhecimento no texto.
+ * - Mistérios: verdade oculta, pistas verdadeiras, evidências ambíguas, interpretações erradas, envolvidos, quem sabe,
+ *   suspeitos e hipóteses do protagonista; a revelação só vale se as pistas vieram antes.
+ * - Estado de informação do leitor: o que já foi apresentado, sugerido, ocultado, as pistas, expectativas, perguntas
+ *   abertas, revelações e o que precisa de contexto ao voltar.
+ *
+ * Sem estado de módulo. Os sorteios usam o gerador do diretor da obra (o mesmo que antes embaralhava as cenas).
+ */
+
+export const DIMENSOES_RITMO = ['tensao', 'suspense', 'acao', 'descanso', 'exposicao', 'misterio', 'emocao', 'revelacao', 'expectativa', 'frustracao', 'satisfacao', 'resolucao', 'novidade', 'densidade'];
+// tensão típica de cada tipo de cena e de cada arco (0–1)
+export const TENSAO_CENA = { luta: 0.95, ameaca: 0.8, decisao: 0.65, politica: 0.6, segredo: 0.6, contencao: 0.75, investigacao: 0.55, proposta: 0.55, treino: 0.45, percepcao: 0.4, alianca: 0.4, paralela: 0.4, viagem: 0.3, conversa: 0.3, cura: 0.25, interior: 0.2, pausa: 0.1, reino: 0.6, despertar: 0.2 };
+export const TENSAO_ARCO = { luta: 0.85, dano: 0.95, contencao: 0.8, politica: 0.6, ardil: 0.6, reino: 0.65, investigacao: 0.5, treino: 0.4, aliado: 0.35, conversa: 0.2 };
+// precedência: toda cena B do capítulo precisa de uma A antes, se houver A no capítulo
+export const PRECEDE = [['ameaca', 'luta'], ['investigacao', 'luta'], ['luta', 'cura'], ['proposta', 'segredo'], ['proposta', 'decisao'], ['segredo', 'decisao'], ['politica', 'decisao'], ['viagem', 'investigacao'], ['viagem', 'alianca']];
+const FINAIS = new Set(['interior', 'decisao', 'pausa', 'conversa', 'cura']);
+const ENCHIMENTO = ['pausa', 'interior', 'conversa'];
+// o que cada tipo de cena pretende transformar (seção 35: nem toda cena precisa de conflito explosivo)
+export const TRANSFORMA = { treino: ['estado', 'objetivo'], luta: ['mundo', 'estado', 'objetivo'], investigacao: ['conhecimento', 'objetivo'], percepcao: ['conhecimento'], conversa: ['relacao', 'emocao', 'conhecimento'], pausa: ['emocao', 'relacao'], interior: ['emocao', 'tema'], politica: ['relacao', 'mundo', 'objetivo'], segredo: ['conhecimento', 'relacao'], decisao: ['objetivo', 'expectativa'], cura: ['estado', 'relacao'], viagem: ['mundo', 'expectativa'], alianca: ['relacao', 'objetivo'], proposta: ['relacao', 'expectativa'], ameaca: ['expectativa', 'emocao'], paralela: ['mundo'], contencao: ['mundo', 'objetivo'], reino: ['mundo', 'conhecimento'] };
+
+const t = (tipo) => TENSAO_CENA[tipo] ?? 0.35;
+
+/** Curva-alvo de tensão da obra: sobe da abertura ao fim, com picos a cada 3 capítulos e vale logo depois (tentativa e falha). */
+export function alvoTensao(cap, nCap) {
+  const x = nCap > 1 ? (cap - 1) / (nCap - 1) : 0.5;
+  const ciclo = [0.0, 0.12, 0.22, -0.18][(cap - 1) % 4];
+  return Math.max(0.1, Math.min(0.95, 0.32 + 0.38 * x + ciclo + (x > 0.9 ? 0.15 : 0)));
+}
+
+/** Pontua uma sequência de cenas (quanto maior, melhor). Usada inteira e por prefixo na busca em feixe. */
+export function pontuarSequencia(seq, { central = null, n = seq.length, restantes = [], cap1 = false } = {}) {
+  let s = 0; const motivos = [];
+  // restrições duras: precedência e posição
+  for (let k = 0; k < seq.length; k++) {
+    for (const [a, b] of PRECEDE) if (seq[k] === b) { const temA = seq.includes(a) || restantes.includes(a); if (temA && !seq.slice(0, k).includes(a)) { s -= 100; motivos.push(`${b} antes de ${a}`); } }
+  }
+  if (seq.length === n) {
+    if (!FINAIS.has(seq[n - 1])) { s -= 3; motivos.push('fim sem respiro'); }
+    const iv = seq.indexOf('viagem'); if (iv > 0) s -= 0.8 * iv;
+    const id = seq.indexOf('decisao'); if (id >= 0 && id < n * 0.55) { s -= 4; motivos.push('decisão cedo demais'); }
+    if (!cap1 && seq[0] === 'interior') s -= 1;
+  }
+  // clímax: a primeira cena central fica entre 45% e 85% do capítulo
+  const pc = central ? seq.indexOf(central) : -1; const pico = pc >= 0 ? pc / Math.max(1, n - 1) : 0.65;
+  if (pc >= 0 && (pico < 0.4 || pico > 0.9)) { s -= 3; motivos.push('clímax fora do lugar'); }
+  // curva de tensão do capítulo: sobe até o clímax e desce
+  for (let k = 0; k < seq.length; k++) {
+    const x = k / Math.max(1, n - 1); const alvo = x <= pico ? 0.25 + 0.65 * (x / Math.max(0.01, pico)) : 0.9 - 0.6 * ((x - pico) / Math.max(0.01, 1 - pico));
+    s -= 1.2 * Math.abs(t(seq[k]) - alvo);
+    if (k && seq[k] === seq[k - 1]) s -= 1.2;
+    if (k && t(seq[k]) > 0.74 && t(seq[k - 1]) > 0.74) s -= 0.8;
+  }
+  return { s: +s.toFixed(3), motivos };
+}
+
+/** Busca em feixe sobre a ordem de um multiconjunto de cenas. */
+export function buscarOrdem(multiset, { central = null, largura = 6, rnd = Math.random, cap1 = false, ruido = 0.04 } = {}) {
+  const n = multiset.length; let feixe = [{ seq: [], resto: [...multiset], s: 0 }]; let examinados = 0;
+  for (let k = 0; k < n; k++) {
+    const prox = [];
+    for (const b of feixe) for (const tipo of [...new Set(b.resto)].sort()) {
+      const resto = [...b.resto]; resto.splice(resto.indexOf(tipo), 1); const seq = [...b.seq, tipo];
+      const { s } = pontuarSequencia(seq, { central, n, restantes: resto, cap1 }); examinados++;
+      prox.push({ seq, resto, s: s + (rnd() - 0.5) * ruido });
+    }
+    prox.sort((a, b) => b.s - a.s); feixe = prox.slice(0, largura);
+  }
+  const fim = feixe.map((b) => ({ seq: b.seq, ...pontuarSequencia(b.seq, { central, n, cap1 }) })).sort((a, b) => b.s - a.s);
+  return { melhor: fim[0], alternativas: fim.slice(1, 3), examinados };
+}
+
+export function criarNarrativa({ nCap, rnd, genero = 'realista' } = {}) {
+  const ritmo = []; // medidas por capítulo
+  const planos = []; const replanejamentos = []; const contratos = []; const preps = new Map(); const misterios = []; let prepSeq = 0;
+  const leitor = { apresentados: new Set(), sugeridos: [], ocultados: new Set(), pistas: [], expectativas: new Set(), perguntas: new Set(), revelacoes: [], contextualizados: 0, ultimoVisto: new Map() };
+  const demandas = []; // { tipo: cena pedida, motivo, ate: cap, outro? }
+
+  // ───────── diretor de ritmo ─────────
+  function medir(capObj, { eventos = [], questoesAbertas = 0, questoesFechadas = 0, novos = 0 } = {}) {
+    const F = (capObj.frases || []).filter((f) => f.tipo !== 'quebra'); const n = Math.max(1, F.length);
+    const conta = (fn) => F.filter(fn).length / n; const evt = (tp) => eventos.filter((e) => e.tipo === tp);
+    const res = evt('resolver_cena').map((e) => e.papeis?.resultado);
+    const plano = capObj.plano || [];
+    const v = {
+      tensao: +(plano.reduce((a, x) => a + t(x), 0) / Math.max(1, plano.length) * 0.6 + conta((f) => ['obstaculo', 'interferencia', 'aposta', 'pressao'].includes(f.tipo) || f.oposicao) * 4).toFixed(3),
+      suspense: +Math.min(1, questoesAbertas / 8).toFixed(3), acao: +conta((f) => f.tipo === 'acao').toFixed(3), descanso: +(plano.filter((x) => ['pausa', 'interior', 'cura'].includes(x)).length / Math.max(1, plano.length)).toFixed(3),
+      exposicao: +conta((f) => f.tipo === 'exposicao').toFixed(3), misterio: +Math.min(1, conta((f) => /pista|segredo|mist/.test(f.fonte || '') || f.tipo === 'pista') * 10 + (plano.includes('investigacao') ? 0.3 : 0)).toFixed(3),
+      emocao: +conta((f) => f.tipo === 'interior' || f.tipo === 'sentimento' || f.corpo).toFixed(3), revelacao: evt('desmentir').length + capObj.frases.filter((f) => /revela/.test(f.fonte || '')).length,
+      expectativa: +conta((f) => f.objetivo || f.tipo === 'pressao' || /prenúncio|promessa/.test(f.fonte || '')).toFixed(3),
+      frustracao: res.filter((r) => r === 'nao' || r === 'naoEPior').length / Math.max(1, res.length), satisfacao: res.filter((r) => r === 'sim').length / Math.max(1, res.length),
+      resolucao: +Math.min(1, questoesFechadas / 6).toFixed(3), novidade: +Math.min(1, novos / 6).toFixed(3), densidade: +(eventos.length / Math.max(1, (capObj.palavras || 1) / 1000)).toFixed(2),
+    };
+    v.tensao = +Math.min(1, v.tensao).toFixed(3); v.frustracao = +v.frustracao.toFixed(2); v.satisfacao = +v.satisfacao.toFixed(2);
+    const padrao = `${capObj.arco || '—'}:${v.frustracao > v.satisfacao ? 'falha' : 'avanço'}`;
+    ritmo.push({ cap: capObj.numero, ...v, alvo: +alvoTensao(capObj.numero, nCap).toFixed(3), arco: capObj.arco || null, padrao });
+    return v;
+  }
+  /** Viés para a escolha do arco do capítulo `cap`: aproxima da curva-alvo e foge do mesmo padrão repetido. */
+  function viesArco(cap) {
+    const alvo = alvoTensao(cap, nCap); const ult = ritmo.slice(-2);
+    const media = ult.length ? ult.reduce((a, x) => a + x.tensao, 0) / ult.length : alvo;
+    const quer = Math.max(0.1, Math.min(0.95, alvo + (alvo - media) * 0.5)); // compensa o que ficou abaixo ou acima
+    const pad = ult.map((x) => x.padrao);
+    return (tipo) => {
+      const ta = TENSAO_ARCO[tipo] ?? 0.4; let b = -3 * Math.abs(ta - quer);
+      if (pad.length === 2 && pad[0] === pad[1] && pad[0].startsWith(tipo + ':')) b -= 1.5;
+      return +b.toFixed(3);
+    };
+  }
+  function uniformidade() { // desvio padrão da tensão medida (ritmo uniforme = baixo)
+    if (ritmo.length < 2) return null; const m = ritmo.reduce((a, x) => a + x.tensao, 0) / ritmo.length;
+    return +Math.sqrt(ritmo.reduce((a, x) => a + (x.tensao - m) ** 2, 0) / ritmo.length).toFixed(3);
+  }
+
+  // ───────── HTN: capítulo → cenas (métodos + busca em feixe) ─────────
+  /**
+   * Decompõe a tarefa "capítulo" do arco em cenas. Métodos: o do arco e os que trocam uma cena de enchimento pelo que
+   * o estado pede (demanda de tratamento, de investigação, de política, de encontro, ou de respiro depois de capítulos tensos).
+   */
+  function planejarCapitulo(cap, { cenas, central = null, arco = null, ferido = false, saga = false } = {}) {
+    const metodos = [{ nome: 'do arco', ms: [...cenas] }];
+    const trocar = (ms, nova) => { const out = [...ms]; for (const e of ENCHIMENTO) { const i = out.lastIndexOf(e); if (i >= 0 && out.filter((x) => x === e).length > 1) { out[i] = nova; return out; } } return null; };
+    const dem = demandas.filter((d) => d.ate >= cap && !d.atendida);
+    const pede = new Set(dem.map((d) => d.tipo)); if (ferido) pede.add('cura');
+    for (const tp of pede) if (!cenas.includes(tp)) { const ms = trocar(cenas, tp); if (ms) metodos.push({ nome: `demanda: ${tp}`, ms, demanda: tp }); }
+    if (pede.size > 1) { let ms = [...cenas]; const feitas = []; for (const tp of pede) if (!ms.includes(tp)) { const m2 = trocar(ms, tp); if (m2) { ms = m2; feitas.push(tp); } } if (feitas.length > 1) metodos.push({ nome: `demandas: ${feitas.join(', ')}`, ms, demanda: feitas }); }
+    const ult = ritmo.slice(-2); const quente = ult.length === 2 && ult.every((x) => x.tensao > alvoTensao(x.cap, nCap) + 0.08);
+    if (quente) { const i = cenas.findIndex((x, j) => t(x) > 0.7 && x !== central && cenas.indexOf(x) !== j); if (i >= 0) { const ms = [...cenas]; ms[i] = 'pausa'; metodos.push({ nome: 'respiro', ms }); } }
+    let melhor = null; const avaliados = [];
+    for (const m of metodos) {
+      const r = buscarOrdem(m.ms, { central, rnd, cap1: cap === 1 });
+      // demanda atendida vale ponto (o plano serve ao estado); respiro só vale se o ritmo pede
+      const bonus = (m.demanda ? 2 * [].concat(m.demanda).length : 0) + (m.nome === 'respiro' ? 1.5 : 0);
+      const s = +(r.melhor.s + bonus).toFixed(3);
+      avaliados.push({ metodo: m.nome, seq: r.melhor.seq, s, motivos: r.melhor.motivos, examinados: r.examinados });
+      if (!melhor || s > melhor.s) melhor = { ...m, seq: r.melhor.seq, s, r };
+    }
+    for (const d of dem) if (melhor.seq.includes(d.tipo)) d.atendida = cap;
+    const plano = { cap, arco, central, saga, metodo: melhor.nome, cenas: melhor.seq, pontuacao: melhor.s, motivos: melhor.r.melhor.motivos, alternativas: avaliados.filter((a) => a.metodo !== melhor.nome || a.seq.join() !== melhor.seq.join()).slice(0, 3), original: [...cenas] };
+    planos.push(plano); return plano;
+  }
+  /** Replaneja as cenas que faltam quando o mundo muda no meio do capítulo (ex.: ferido na luta → a cura vem antes). */
+  function replanejar(cap, restantes, { central = null, motivo, pede = null, k } = {}) {
+    let ms = [...restantes];
+    if (pede && !ms.includes(pede)) { const i = ms.findIndex((x) => ENCHIMENTO.includes(x)); if (i >= 0) ms[i] = pede; else ms.push(pede); }
+    const r = buscarOrdem(ms, { central: ms.includes(central) ? central : null, rnd, ruido: 0 });
+    let seq = r.melhor.seq; if (pede) { seq = [pede, ...seq.filter((x, i) => i !== seq.indexOf(pede))]; }
+    replanejamentos.push({ cap, aposCena: k, motivo, antes: restantes, depois: seq }); return seq;
+  }
+  function demandar(tipo, motivo, ate, extra = {}) { if (!demandas.some((d) => d.tipo === tipo && !d.atendida && d.ate >= ate - 1)) demandas.push({ tipo, motivo, ate, ...extra }); }
+
+  // ───────── contratos de cena ─────────
+  function abrirContrato(cap, k, tipo, { estado, local, instante, participantes, objetivo, conflito, disponiveis = [], revelaveis = [], encerramento }) {
+    const c = { cap, cena: k, tipo, estadoInicial: estado, local, instante, participantes, focalizador: 'G', objetivo: objetivo || null, conflito: conflito || null, informacoesDisponiveis: disponiveis, revelaveis, transformacaoPretendida: TRANSFORMA[tipo] || ['emocao'], consequenciasPossiveis: objetivo ? ['sim', 'simMas', 'nao', 'naoEPior'] : [], encerramento: encerramento || (objetivo ? 'desfecho do objetivo' : 'extensão da cena') };
+    contratos.push(c); return c;
+  }
+  function fecharContrato(c, estado) {
+    const a = c.estadoInicial, b = estado; const real = [];
+    if (b.eventosMundo > a.eventosMundo) real.push('mundo');
+    if (b.ferido !== a.ferido || Math.abs((b.energia ?? 0) - (a.energia ?? 0)) >= 10) real.push('estado');
+    if (b.relacao !== a.relacao) real.push('relacao');
+    if (b.conhecimento > a.conhecimento || b.pistas > a.pistas) real.push('conhecimento');
+    if (Math.abs((b.valencia ?? 0) - (a.valencia ?? 0)) >= 0.12) real.push('emocao');
+    if (b.objetivosFechados > a.objetivosFechados || b.objetivosAbertos !== a.objetivosAbertos) real.push('objetivo');
+    if (b.questoes > a.questoes) real.push('expectativa');
+    if (b.interiores > a.interiores) real.push('tema');
+    c.transformacaoRealizada = real; c.cumprido = c.transformacaoPretendida.some((x) => real.includes(x)); c.morta = real.length === 0;
+    return c;
+  }
+
+  // ───────── preparação e pagamento ─────────
+  function preparar({ tipo, origem, chave, relevancia = 0.5, janela, resolucoes = ['paga'], dependencias = [], recuperacao = null, descricao, demanda = null, outro = null }) {
+    if (preps.has(chave)) return preps.get(chave);
+    const p = { id: `prep_${String(++prepSeq).padStart(4, '0')}`, tipo, origem, chave, descricao, relevancia, janela, resolucoes, dependencias, recuperacao, estado: 'aberta', demanda, outro, criada: janela[0] };
+    preps.set(chave, p); return p;
+  }
+  function pagar(chave, cap, como = 'paga', detalhe = null) { const p = preps.get(chave); if (p && p.estado === 'aberta') { p.estado = como; p.resolvida = cap; p.detalhe = detalhe; return p; } return null; }
+  /** Fim de capítulo: vence o que passou da janela; o que vence no próximo capítulo vira demanda de cena. */
+  function revisarPreparacoes(cap) {
+    for (const p of preps.values()) {
+      if (p.estado !== 'aberta') continue;
+      if (p.recuperacao) { const r = p.recuperacao(cap); if (r) { p.estado = r === true ? 'paga' : r; p.resolvida = cap; continue; } }
+      if (cap > p.janela[1]) { p.estado = p.relevancia >= 0.5 ? 'abandonada' : 'expirada'; p.resolvida = cap; continue; }
+      if (p.demanda && p.janela[1] - cap <= 1 && p.relevancia >= 0.5) demandar(p.demanda, `preparação ${p.id} (${p.tipo}) vence`, p.janela[1], { prep: p.chave, outro: p.outro });
+    }
+  }
+  const devidas = (cap) => [...preps.values()].filter((p) => p.estado === 'aberta' && p.relevancia >= 0.5 && p.janela[1] <= cap);
+
+  // ───────── mistérios ─────────
+  function criarMisterio({ id, pergunta, verdade, pistas, suspeitos, envolvidos = [], conhecedores = [], implica = () => ({}), condicao }) {
+    const m = { id, pergunta, verdade, pistasVerdadeiras: pistas.map((p) => ({ texto: p[0], implica: p[1], narrada: null })), evidenciasAmbiguas: [], falsasInterpretacoes: [], envolvidos, conhecedores, suspeitos: Object.fromEntries(suspeitos.map((s) => [s, 1])), hipotese: null, condicao, revelacoesIntermediarias: [], revelacaoFinal: null, consequencias: [], implica, consistente: null, hipoteseNarrada: null };
+    misterios.push(m); return m;
+  }
+  function normalizar(m) { const tot = Object.values(m.suspeitos).reduce((a, x) => a + x, 0) || 1; for (const k of Object.keys(m.suspeitos)) m.suspeitos[k] = +(m.suspeitos[k] / tot).toFixed(3); }
+  function hipotese(m, cap) {
+    normalizar(m); const [top] = Object.entries(m.suspeitos).sort((a, b) => b[1] - a[1]);
+    if (top && top[0] !== m.hipotese) { m.hipotese = top[0]; if (top[0] !== m.verdade) m.falsasInterpretacoes.push({ cap, suspeito: top[0], peso: top[1] }); }
+    return m.hipotese;
+  }
+  function pista(mId, k, cap) {
+    const m = misterios.find((x) => x.id === mId); if (!m || !m.pistasVerdadeiras[k] || m.pistasVerdadeiras[k].narrada) return;
+    const p = m.pistasVerdadeiras[k]; p.narrada = cap; leitor.pistas.push({ cap, misterio: mId, texto: p.texto }); leitor.sugeridos.push({ cap, texto: p.implica });
+    for (const [s, f] of Object.entries(m.implica(k) || {})) if (s in m.suspeitos) m.suspeitos[s] *= f;
+    m.revelacoesIntermediarias.push({ cap, texto: p.implica });
+    hipotese(m, cap);
+  }
+  function evidencia(mId, suspeito, fator, cap, texto) {
+    const m = misterios.find((x) => x.id === mId); if (!m || m.revelacaoFinal || !(suspeito in m.suspeitos)) return;
+    m.suspeitos[suspeito] *= fator; m.evidenciasAmbiguas.push({ cap, suspeito, texto }); hipotese(m, cap);
+  }
+  /** Revelação: só é consistente se a verdade for a dos fatos e todas as pistas verdadeiras vieram antes. */
+  function revelar(mId, revelado, cap) {
+    const m = misterios.find((x) => x.id === mId); if (!m || m.revelacaoFinal) return null;
+    const faltam = m.pistasVerdadeiras.filter((p) => !p.narrada || p.narrada > cap).length;
+    m.revelacaoFinal = { cap, revelado }; m.consistente = revelado === m.verdade && faltam === 0; m.pistasFaltando = faltam;
+    leitor.revelacoes.push({ cap, misterio: mId, verdade: revelado }); leitor.ocultados.delete(mId); leitor.perguntas.delete(m.pergunta);
+    return m;
+  }
+  /** Uma linha interior quando a suspeita do protagonista muda (a interpretação errada também é narrada). */
+  function linhaDeHipotese(cap, nomeDe) {
+    for (const m of misterios) {
+      if (m.revelacaoFinal || !m.hipotese || m.hipotese === m.hipoteseNarrada || Object.keys(m.suspeitos).length < 2) continue;
+      const peso = m.suspeitos[m.hipotese]; if (peso < 0.45) continue;
+      const quem = nomeDe(m.hipotese); const texto = m.hipotese === m.verdade ? `As peças começavam a apontar para ${quem}, e ele não gostava do desenho que se formava.` : `Por enquanto, ele desconfiava de ${quem}; as peças pareciam encaixar, ainda que nem todas.`;
+      return { texto, confirmar: () => { m.hipoteseNarrada = m.hipotese; m.narradaEm = cap; } };
+    }
+    return null;
+  }
+
+  // ───────── leitor ─────────
+  function lerFrase(f, cap) {
+    if (f.tipo === 'exposicao' && f.fonte) leitor.apresentados.add(f.fonte);
+    if (f.tipo === 'pista' || /pista/.test(f.fonte || '')) leitor.pistas.push({ cap, texto: f.texto.slice(0, 80) });
+    if (f.quem) leitor.ultimoVisto.set(f.quem, cap);
+  }
+  /** Quanto tempo o leitor está sem ver algo: acima de 6 capítulos, a volta pede uma frase de contexto. */
+  const precisaContexto = (chave, cap) => { const v = leitor.ultimoVisto.get(chave); return v != null && cap - v > 6; };
+
+  function exportar() {
+    const ps = [...preps.values()]; const porEstado = ps.reduce((m, p) => ((m[p.estado] = (m[p.estado] || 0) + 1), m), {});
+    const cs = contratos;
+    return {
+      ritmo: ritmo.slice(-60), uniformidadeTensao: uniformidade(), distanciaAlvo: ritmo.length ? +(ritmo.reduce((a, x) => a + Math.abs(x.tensao - x.alvo), 0) / ritmo.length).toFixed(3) : null,
+      padroesRepetidos: ritmo.filter((x, i) => i > 1 && x.padrao === ritmo[i - 1].padrao && x.padrao === ritmo[i - 2].padrao).length,
+      planos: planos.slice(-30).map((p) => ({ cap: p.cap, arco: p.arco, metodo: p.metodo, cenas: p.cenas, original: p.original, pontuacao: p.pontuacao, motivos: p.motivos, alternativas: p.alternativas.map((a) => ({ metodo: a.metodo, cenas: a.seq, pontuacao: a.s })) })),
+      metodos: planos.reduce((m, p) => ((m[p.metodo] = (m[p.metodo] || 0) + 1), m), {}), violacoesNoPlano: planos.reduce((a, p) => a + p.motivos.filter((x) => / antes de /.test(x)).length, 0),
+      replanejamentos: replanejamentos.slice(-20), nReplanejamentos: replanejamentos.length,
+      contratos: { total: cs.length, cumpridos: cs.filter((c) => c.cumprido).length, mortas: cs.filter((c) => c.morta).length, porTransformacao: cs.flatMap((c) => c.transformacaoRealizada || []).reduce((m, x) => ((m[x] = (m[x] || 0) + 1), m), {}), ultimos: cs.slice(-6) },
+      preparacoes: { total: ps.length, porEstado, abandonadas: ps.filter((p) => p.estado === 'abandonada').map((p) => ({ id: p.id, tipo: p.tipo, descricao: p.descricao, janela: p.janela })), lista: ps.slice(-25).map(({ recuperacao, ...p }) => p) },
+      misterios: misterios.map(({ implica, condicao, ...m }) => m),
+      leitor: { apresentados: leitor.apresentados.size, sugeridos: leitor.sugeridos.length, ocultados: [...leitor.ocultados], pistas: leitor.pistas.length, expectativas: leitor.expectativas.size, perguntasAbertas: [...leitor.perguntas], revelacoes: leitor.revelacoes, contextualizados: leitor.contextualizados },
+      demandas: demandas.slice(-20),
+    };
+  }
+
+  return { medir, viesArco, uniformidade, planejarCapitulo, replanejar, demandar, demandas, abrirContrato, fecharContrato, preparar, pagar, revisarPreparacoes, devidas, preps, criarMisterio, pista, evidencia, revelar, linhaDeHipotese, misterios, leitor, lerFrase, precisaContexto, exportar, ritmo, planos, contratos };
+}
