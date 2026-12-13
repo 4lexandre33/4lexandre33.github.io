@@ -51,8 +51,8 @@ Gerado de `GRAFO_TAREFAS.json` (146 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P01-BUG-027 | Corrigir BUG-027: Retórica de importância sem acontecimento | — | pendente | P00-D | — |
 | P01-BUG-028 | Corrigir BUG-028: Saturação de padrões ao longo dos capítulos | — | pendente | P00-D | — |
 | P01-BUG-029 | Corrigir BUG-029: Recuperação e ordenação integral de episódios | — | implementada | P00-D | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-029 |
-| P01-BUG-030 | Corrigir BUG-030: Retomada por regeneração integral | — | pendente | P00-D | — |
-| P01-BUG-031 | Corrigir BUG-031: Crescimento contínuo do heap | — | pendente | P00-D | — |
+| P01-BUG-030 | Corrigir BUG-030: Retomada por regeneração integral | — | concluida | P00-D | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-030 retomada sem regenerar capítulos anteriores; tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores; tests/persistencia/checkpoint.test.js › retomarObra usa o checkpoint do salvo; checkpoint que não bate com o salvo é recusado |
+| P01-BUG-031 | Corrigir BUG-031: Crescimento contínuo do heap | — | em_implementacao | P00-D | tests/adversariais/defeitos-v4-arquiteturais.test.js › P02-B parcial: histórico do núcleo paginado — memória do histórico limitada pela janela, texto idêntico |
 | P01-BUG-032 | Corrigir BUG-032: Múltiplas representações mutáveis do mundo | — | pendente | P00-D | — |
 | P01-BUG-033 | Corrigir BUG-033: Ritmo global periódico | — | pendente | P00-D | — |
 | P01-BUG-034 | Corrigir BUG-034: Avaliadores superficiais e mal calibrados | — | pendente | P00-D | — |
@@ -64,9 +64,9 @@ Gerado de `GRAFO_TAREFAS.json` (146 tarefas). Diagrama completo em `GRAFO_TAREFA
 | ID | Tarefa | Auditoria v4.0 | Estado | Depende de | Evidências |
 |---|---|---|---|---|---|
 | P02-A | Abstração de armazenamento | inexistente | concluida | P01-E | tests/persistencia/armazenamento.test.js › adaptador de memória cumpre o contrato; tests/persistencia/armazenamento.test.js › adaptador de arquivos cumpre o contrato; tests/persistencia/armazenamento.test.js › lote interrompido é recuperado |
-| P02-B | Banco persistente (IndexedDB/OPFS/SQLite/arquivo) | parcial | integrada | P02-A, P01-BUG-031 | tests/persistencia/armazenamento.test.js › obra persiste capítulos arquivados e checkpoints |
+| P02-B | Banco persistente (IndexedDB/OPFS/SQLite/arquivo) | parcial | integrada | P02-A, P01-BUG-031 | tests/persistencia/armazenamento.test.js › obra persiste capítulos arquivados e checkpoints; tests/adversariais/defeitos-v4-arquiteturais.test.js › P02-B parcial: histórico do núcleo paginado — memória do histórico limitada pela janela, texto idêntico |
 | P02-C | Índices (entidade, tempo, causal, pendências) | parcial | validada | P02-B | tests/persistencia/armazenamento.test.js › índices por capítulo e entidade batem com a varredura |
-| P02-D | Checkpoints reais com estado e RNG | superficial | implementada | P02-B, P01-BUG-013, P01-BUG-030 | tests/persistencia/armazenamento.test.js › checkpoint restaura sem reprocessar |
+| P02-D | Checkpoints reais com estado e RNG | superficial | validada | P02-B, P01-BUG-013, P01-BUG-030 | tests/persistencia/armazenamento.test.js › checkpoint restaura sem reprocessar; tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores; tests/persistencia/checkpoint.test.js › checkpointer recusa formato, versão e hash errados; tests/persistencia/checkpoint.test.js › janela de histórico + checkpoint: retomada continua idêntica; tests/persistencia/checkpoint.test.js › checkpoint de obra com outro número de capítulos é recusado |
 | P02-E | Paginação e salvamento de obras paginadas | incorreto | validada | P02-D, P01-BUG-014 | tests/adversariais/defeitos-v4.test.js › BUG-014; tests/persistencia/armazenamento.test.js › obra persiste capítulos arquivados e checkpoints |
 | P02-F | Recuperação eficiente (Top-K, sem ordenar tudo) | nao_escalavel | pendente | P02-C, P01-BUG-012, P01-BUG-029 | — |
 | P02-G | Geração incremental sem limite de 1.000 capítulos | parcial | pendente | P02-E, P01-BUG-016 | — |
@@ -215,7 +215,7 @@ Gerado de `GRAFO_TAREFAS.json` (146 tarefas). Diagrama completo em `GRAFO_TAREFA
 |---|---|---|---|---|---|
 | P15-A | Refatoração arquitetural de obra.js | insuficiente | pendente | — | — |
 | P15-B | Auditoria matemática (NaN, overflow, spreads) | inexistente | implementada | — | tests/propriedades/matematica.test.js › softmax soma 1; tests/propriedades/matematica.test.js › máximo e mínimo de 1 milhão |
-| P15-C | Determinismo e RNG por subsistema e decisão | parcial | pendente | P01-B | — |
+| P15-C | Determinismo e RNG por subsistema e decisão | parcial | implementada | P01-B | tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores |
 | P15-D | Controle combinatório adaptativo | parcial | pendente | P06-A, P01-BUG-015 | — |
 | P15-E | Paralelismo determinístico | parcial | pendente | P15-C, P15-D | — |
 | P15-F | Observabilidade completa | parcial | pendente | — | — |

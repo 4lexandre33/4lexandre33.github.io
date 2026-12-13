@@ -7,6 +7,7 @@
  * ação feita em segredo fora de cena também não. Narrador onisciente deixa passar.
  */
 import { lematizar, conjugar } from './morfologia.js';
+import { exporEstado, escalarRng } from './serializacao.js';
 
 const INTERNOS = new Set(['nomeada', 'corpo']);
 export function criarFocalizacao({ narrador = 'limitado', focalizador = 'G', distancia = 0.4, rnd, nomesFocal = [] }) {
@@ -34,5 +35,5 @@ export function criarFocalizacao({ narrador = 'limitado', focalizador = 'G', dis
     if (x < pDir + pInd) { const r = recuar(corpo.charAt(0).toLowerCase() + corpo.slice(1)); if (r) { stats.pensamentos.indireto++; return { texto: `Ele pensou que ${r}.`, modo: 'indireto' }; } }
     stats.pensamentos.livre++; return { texto, modo: 'livre' };
   }
-  return { pode, pensamento, recuar, stats, narrador, distancia };
+  return exporEstado({ pode, pensamento, recuar, stats, narrador, distancia }, { stats }, {});
 }

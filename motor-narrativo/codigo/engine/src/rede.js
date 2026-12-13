@@ -13,6 +13,7 @@
  */
 
 /** Operação (camada 1) e papel (camada 2) de uma frase do gerador, pelo que ela faz na cena. */
+import { exporEstado, escalarRng } from './serializacao.js';
 export function operacaoDe(meta = {}, texto = '') {
   if (meta.op) return meta.op;
   // o texto da frase corrige o tipo quando diz uma escolha ou uma alternativa de forma explícita
@@ -127,7 +128,7 @@ export function criarRede({ rnd, prazoPendencia = 5 }) {
   const vantagens = [];
   const reacoes = [];
   let id = 0;
-  return {
+  return exporEstado({
     questoes, selecoes, consequencias, vantagens, reacoes,
     /** R2 · toda cena com objetivo abre uma pergunta */
     abrir(cap, cena, pergunta, origem = 'objetivo') { const q = { id: ++id, cap, cena, pergunta, origem, desfecho: null, fechou: null }; questoes.push(q); return q; },
@@ -173,5 +174,5 @@ export function criarRede({ rnd, prazoPendencia = 5 }) {
         porCapitulo: [...new Set(questoes.map((q) => q.cap))].sort((x, y) => x - y).map((cap) => ({ cap, abertas: questoes.filter((q) => q.cap === cap).length, fechadasNoCap: questoes.filter((q) => q.fechou === cap).length, pendentesAoFim: questoes.filter((q) => q.origem === 'pendência' && q.cap <= cap && (!q.fechou || q.fechou > cap)).length })),
       };
     },
-  };
+  }, { questoes, selecoes, consequencias, vantagens, reacoes }, { id: [() => id, (x) => { id = x; }] });
 }

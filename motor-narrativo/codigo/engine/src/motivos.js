@@ -9,6 +9,7 @@
  */
 
 /** Os 16 desejos básicos, com a camada (Maslow) e passos concretos típicos (motivo → objetivos). */
+import { exporEstado, escalarRng } from './serializacao.js';
 export const DESEJOS = {
   poder: { nome: 'poder', camada: 'estima', passos: ['ganhar influência', 'tomar decisões pelos outros', 'controlar quem atrapalha'] },
   independencia: { nome: 'independência', camada: 'realizacao', passos: ['decidir sozinho', 'quebrar uma regra imposta', 'sair de baixo de quem manda'] },
@@ -133,5 +134,5 @@ export function criarMotivos(P, rnd, esc, buscar = () => null) {
   /** Ler o outro pela ferida dele (teoria da mente com base no perfil). */
   function lerFerida(o, S, nomeO) { const p = perfil(o); if (!p) return null; return esc([`${S} desconfiou que ${nomeO} acreditava, lá no fundo, que ${p.mentira}.`, `Havia alguma coisa em ${nomeO} que ${S} começava a entender: ${p.ferida}.`], 'lerF'); }
   const resumo = () => ({ perfis: Object.fromEntries(Object.entries(PERFIS).map(([k, p]) => [k, { desejos: p.desejos, ser: Object.values(p.ser), padroes: p.padroes, ferida: p.ferida, mentira: p.mentira, necessidade: p.necessidade, arco: p.arco, crencaFinal: crenca[k] }])) });
-  return { registrarPerfil, perfil, cadeia, serDe, pesoDe, dilema, crencaMuda, crenca: (id) => crenca[id], escolhaPelaCrenca, revelacao, lerFerida, resumo };
+  return exporEstado({ registrarPerfil, perfil, cadeia, serDe, pesoDe, dilema, crencaMuda, crenca: (id) => crenca[id], escolhaPelaCrenca, revelacao, lerFerida, resumo }, { crenca, extras }, {});
 }

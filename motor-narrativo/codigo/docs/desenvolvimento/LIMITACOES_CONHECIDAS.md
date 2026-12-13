@@ -11,7 +11,7 @@
   - A recuperação é lexical (BM25 sobre termos), não semântica: sinônimos não se encontram.
   - A lembrança narrada aparece no máximo duas vezes por cena, e só para o protagonista.
   - A memória discursiva (o que o leitor já sabe) é registrada, mas ainda não decide o que narrar.
-  - A retomada refaz a obra desde o capítulo 1, conferindo os hashes, em vez de restaurar um estado salvo. É exata, mas custa o tempo dos capítulos já feitos. Um salvo feito com outra versão do motor é recusado se o texto mudou.
+  - v4.3: com checkpoint (salvo pelo botão parar ou por `checkpointACada`), a retomada segue do estado salvo sem refazer nada. Salvos sem checkpoint (antigos) ainda refazem a obra conferindo os hashes. O checkpoint é completo, não incremental, e cresce com a obra (≈ 0,1 MB por capítulo); só vale para a mesma versão do motor.
   - A melhora de qualidade medida é nula: empate dentro do ruído.
 - **Agentes (v3.2):**
   - O protagonista não planeja com GOAP: as escolhas dele seguem o enredo. Ele aprende, sente necessidades e tem relações e crenças.

@@ -22,6 +22,7 @@
  * mexer nos sorteios da prosa.
  */
 import { PERFIS } from './motivos.js';
+import { exporEstado, escalarRng, fabricar } from './serializacao.js';
 
 export const TRACOS = ['ambicao', 'curiosidade', 'impulsividade', 'prudencia', 'empatia', 'agressividade', 'honestidade', 'lealdade', 'orgulho', 'disciplina', 'autocontrole', 'inteligencia', 'criatividade', 'risco', 'adaptabilidade', 'sociabilidade', 'paciencia', 'competitividade'];
 export const NECESSIDADES = ['fisica', 'psicologica', 'emocional', 'social', 'material', 'intelectual', 'existencial', 'estrategica'];
@@ -152,7 +153,7 @@ export function planejarGOAP(estado, objetivo, acoes, custoDe, { maxExpansoes = 
   return res;
 }
 
-const rndDe = (semente) => { let h = 0x811c9dc5; for (const ch of String(semente)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 0x01000193) >>> 0; } let a = h || 1; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+const rndDe = (semente) => { let h = 0x811c9dc5; for (const ch of String(semente)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 0x01000193) >>> 0; } let a = h || 1; const r = () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; Object.defineProperty(r, 'estadoRng', { get: () => a, set: (x) => { a = x >>> 0; } }); return r; };
 
 /** Fala de um agente que o texto pode usar quando o aliado aparece (o mundo andou enquanto o protagonista não via). */
 const FORA_DE_CENA = {
@@ -168,6 +169,14 @@ const FORA_DE_CENA = {
 
 export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, simulados = null, fatorPlanejamento = 1 } = {}) {
   const rnd = rndDe(semente + '|agentes');
+  const FABRICAS = { // v4.3 · funções guardadas no estado, recriadas pelo nome na retomada
+    agConfirmarInterferencia: (x, cap) => () => { // o protagonista percebeu: agora ele sabe, e a relação muda
+      x.narradoEm = cap; (tom[x.agente].sabe.G ||= new Set()).add('interferencia:' + x.agente); tom[x.agente].naoSabe.G?.delete('interferencia:' + x.agente);
+      mudarRelacao('G', x.agente, 'hostilidade', 1.5, `percebeu a interferência (${x.acao.replace(/_/g, ' ')})`, cap); mudarRelacao('G', x.agente, 'confianca', -1, 'interferência', cap);
+      if (nucleo) nucleo.emitir('saber', { agente: 'G', fato: 'interferência de ' + nomeDe(x.agente) }, { intencao: 'percebeu', fonte: 'agentes' });
+    },
+    agNarrado: (id, f) => () => { A[id].narrados.add(f); },
+  };
   const ids = Object.keys(P);
   const A = {}; // estado dos agentes
   const R = {}; // relações: R[a][b] = { dim: valor }
@@ -423,11 +432,7 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, 
   function interferenciaPara(cap) {
     const i = filaG.findIndex((x) => x.chega <= cap && P[x.agente]?.vivo !== false); if (i < 0) return null;
     const x = filaG.splice(i, 1)[0];
-    return { ...x, confirmar: () => { // o protagonista percebeu: agora ele sabe, e a relação muda
-      x.narradoEm = cap; (tom[x.agente].sabe.G ||= new Set()).add('interferencia:' + x.agente); tom[x.agente].naoSabe.G?.delete('interferencia:' + x.agente);
-      mudarRelacao('G', x.agente, 'hostilidade', 1.5, `percebeu a interferência (${x.acao.replace(/_/g, ' ')})`, cap); mudarRelacao('G', x.agente, 'confianca', -1, 'interferência', cap);
-      if (nucleo) nucleo.emitir('saber', { agente: 'G', fato: 'interferência de ' + nomeDe(x.agente) }, { intencao: 'percebeu', fonte: 'agentes' });
-    } };
+    return { ...x, confirmar: fabricar(FABRICAS, 'agConfirmarInterferencia', x, cap) }; // v4.3: função nomeada (pode voltar à fila e entrar no checkpoint)
   }
   /** Devolve à fila uma interferência que não chegou ao texto neste capítulo (volta para a frente da fila). */
   function devolver(x) { if (x && !x.narradoEm) filaG.unshift(x); }
@@ -437,7 +442,7 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, 
     const d = dilemas.find((x) => x.agente === id && !x.narrado && cap - x.cap <= 3);
     if (d) return { texto: d.hesitou ? `${ag.nome} parecia ${P[id].genero === 'f' ? 'dividida' : 'dividido'} entre ${d.opcoes[0]} e ${d.opcoes[1]}, sem decidir nenhum dos dois.` : `${ag.nome} tinha escolhido ${d.escolha}, e dava para ver o que isso custara: ${d.sacrificio} ficou para depois.`, tipo: 'dilema', confirmar: () => { d.narrado = cap; } };
     const f = ag.foraDeCena.filter((x) => !ag.narrados.has(x) && cap - x.cap <= 2 && FORA_DE_CENA[x.acao]).at(-1);
-    if (f) return { texto: FORA_DE_CENA[f.acao](ag.nome, P[id].genero === 'f'), tipo: 'fora de cena', confirmar: () => { ag.narrados.add(f); } };
+    if (f) return { texto: FORA_DE_CENA[f.acao](ag.nome, P[id].genero === 'f'), tipo: 'fora de cena', confirmar: fabricar(FABRICAS, 'agNarrado', id, f) };
     return null;
   }
   /** Diálogo (seção 20): como este personagem tende a lidar com uma pergunta do outro. */
@@ -485,5 +490,5 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, 
     };
   }
 
-  return { A, R, tom, ToM, simular, perceber, interferenciaPara, devolver, noticiaDe, tendenciaResposta, deEnredo, mudarRelacao, custoPara, probPara, planejar: (id, pred) => planejarGOAP(A[id].estado, pred, ACOES_AGENTE, custoPara(id), { cache: cacheGOAP, cacheChave: assinatura(id) }), exportar, historicoRel, dilemas, aprendizados, acoes: acoesLog };
+  return exporEstado({ FABRICAS, A, R, tom, ToM, simular, perceber, interferenciaPara, devolver, noticiaDe, tendenciaResposta, deEnredo, mudarRelacao, custoPara, probPara, planejar: (id, pred) => planejarGOAP(A[id].estado, pred, ACOES_AGENTE, custoPara(id), { cache: cacheGOAP, cacheChave: assinatura(id) }), exportar, historicoRel, dilemas, aprendizados, acoes: acoesLog }, { A, R, historicoRel, tom, agenda, filaG, dilemas, aprendizados, acoesLog, cacheGOAP, presenca, idDe }, { lidos: [() => lidos, (x) => { lidos = x; }], rnd: escalarRng(rnd) });
 }

@@ -10,6 +10,7 @@
  */
 
 // ───────────────────────── conjugação (3ª pessoa) ─────────────────────────
+import { exporEstado, escalarRng } from './serializacao.js';
 const IRREG = {
   ver: ['viu', 'via', 'vendo', 'viram', 'viam', 'visto'],
   fazer: ['fez', 'fazia', 'fazendo', 'fizeram', 'faziam', 'feito'],
@@ -893,7 +894,7 @@ export function criarProsa(rnd, escolher, hooks = {}) {
     return null;
   }
 
-  return { sn, vp, gesto, ambiente, som, cheiro, luz, descrever, agir, pensar, fala, assunto, nomesDe, achar, definirPosse, definirMundo };
+  return exporEstado({ sn, vp, gesto, ambiente, som, cheiro, luz, descrever, agir, pensar, fala, assunto, nomesDe, achar, definirPosse, definirMundo }, { POSSE, MUNDO }, {});
 }
 function onde(amb) { return amb.some((a) => ['casa', 'escola', 'ruina'].includes(a)) ? ONDE_DENTRO : ONDE_FORA; }
 const cap1 = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);

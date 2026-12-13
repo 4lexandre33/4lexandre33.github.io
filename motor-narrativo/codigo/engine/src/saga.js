@@ -13,6 +13,7 @@
  */
 import { CATALOGOS, PLANOS, CENA_DA_OPERACAO, DESFECHO_DA_OPERACAO, VOCAB, realizar } from './catalogos/index.js';
 import { DESEJOS } from './motivos.js';
+import { exporEstado, escalarRng, fabricar } from './serializacao.js';
 
 const cap1 = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const SER_DO_DESEJO = { familia: 'proteger os seus', vinganca: 'ver a justiça feita', poder: 'ter voz sobre o próprio destino', independencia: 'ser livre', curiosidade: 'entender o mundo', aceitacao: 'pertencer a algum lugar', ordem: 'pôr ordem no caos', poupanca: 'nunca mais passar necessidade', honra: 'ser digno do próprio nome', idealismo: 'deixar o mundo mais justo', contato: 'não estar sozinho', status: 'ser lembrado', romance: 'amar e ser amado', comer: 'sobreviver', exercicio: 'ser forte', tranquilidade: 'viver em paz' };
@@ -23,6 +24,8 @@ const SOBRENOMES = ['Mizuno', 'Kagari', 'Tsukishiro', 'Hayama', 'Kurosawa', 'Ama
 
 export function criarSaga({ P, E, AF, MOT, OB, rnd, esc, nCap, opcoes = {} }) {
   const m = E.mundo; m.saga = { prog: {}, livro: 0 };
+  const FABRICAS = { sagaNunca: () => () => false, sagaFlag: (k) => (w) => !!w.saga[k], sagaProg: (k, n) => (w) => (w.saga.prog[k] || 0) >= n }; // v4.3
+  const cf = (nome, ...a) => fabricar(FABRICAS, nome, ...a);
   const livros = []; const decisoes = []; const acoesOponente = []; const arcosDosOutros = []; const gerados = [];
   let seq = 0; let livro = null; let arco = null; let paralela = null;
   const nomeUsado = new Set(Object.values(P).map((p) => p.nome));
@@ -82,10 +85,10 @@ export function criarSaga({ P, E, AF, MOT, OB, rnd, esc, nCap, opcoes = {} }) {
     const motAl = motivoPara(aliadoId);
     const conflito = CATALOGOS.conflitos.sortear(() => true, rnd);
     const L = { n, inicio: cap, fim: opcoes.fechar && nCap - (cap + tam - 1) < 10 ? nCap : Math.min(nCap, cap + tam - 1), titulo: `Livro ${n} — ${cap1(conflito.nome)}`, conflito: conflito.texto, situacao: conflito.situacao, pergunta: `Será que ${P.G.nome} vai conseguir ${central.texto}?`, central, oponente, motOp, aliado: aliadoId, motAl, arcos: 0, fechado: false };
-    L.g = E.criar({ chave: 'livro' + n, dono: 'G', escala: 'longo', desejo: central.desejo, descricao: central.texto, condicao: (w) => !!w.saga['livroFeito' + n], impossivel: (w) => !!w.saga['livroPerdido' + n], prioridade: 8, valor: 9 }, cap, `começo do livro ${n}`);
-    L.gOp = E.criar({ chave: 'livroOp' + n, dono: oponente, escala: 'longo', descricao: motOp.texto, condicao: (w) => (w.saga.prog['op' + n] || 0) >= 6, impossivel: (w) => !!w.saga['livroFeito' + n], prioridade: 7, valor: 8, oponentes: ['G'] }, cap, 'ambição antiga');
+    L.g = E.criar({ chave: 'livro' + n, dono: 'G', escala: 'longo', desejo: central.desejo, descricao: central.texto, condicao: cf('sagaFlag', 'livroFeito' + n), impossivel: cf('sagaFlag', 'livroPerdido' + n), prioridade: 8, valor: 9 }, cap, `começo do livro ${n}`);
+    L.gOp = E.criar({ chave: 'livroOp' + n, dono: oponente, escala: 'longo', descricao: motOp.texto, condicao: cf('sagaProg', 'op' + n, 6), impossivel: cf('sagaFlag', 'livroFeito' + n), prioridade: 7, valor: 8, oponentes: ['G'] }, cap, 'ambição antiga');
     const pa = passosDe(motAl); paralela = { id: aliadoId, mt: motAl, ...pa, k: 0, falhas: 0, livro: n };
-    paralela.g = E.criar({ chave: 'paralela' + n, dono: aliadoId, escala: 'medio', descricao: motAl.texto, condicao: (w) => (w.saga.prog['par' + n] || 0) >= pa.passos.length, prioridade: 6, valor: 7 }, cap, 'o que cada um carrega');
+    paralela.g = E.criar({ chave: 'paralela' + n, dono: aliadoId, escala: 'medio', descricao: motAl.texto, condicao: cf('sagaProg', 'par' + n, pa.passos.length), prioridade: 6, valor: 7 }, cap, 'o que cada um carrega');
     m.saga.livro = n; livros.push(L); livro = L; arco = null;
     return L;
   }
@@ -102,13 +105,13 @@ export function criarSaga({ P, E, AF, MOT, OB, rnd, esc, nCap, opcoes = {} }) {
       esc1 = forcado === 'b' ? b : forcado === 'a' ? a : (peso(a) >= peso(b) ? a : b); perde = esc1 === a ? b : a;
       texto = esc([`Ou ${a.texto}, ou ${b.texto}: não dava para as duas coisas, e ele sabia.`, `De um lado, ${a.texto}; do outro, ${b.texto}. Escolher uma era abrir mão da outra.`], 'dilemaSaga');
       decisoes.push({ cap, livro: livro.n, opcoes: [a.texto, b.texto], escolhida: esc1.texto, perdida: perde.texto, desejos: [a.desejo, b.desejo], motivo: `pesou mais o desejo de ${DESEJOS[esc1.desejo]?.nome || esc1.desejo}` });
-      const gp = E.criar({ dono: 'G', escala: 'medio', descricao: perde.texto, condicao: () => false, prioridade: 4, valor: 5 }, cap, 'o outro caminho');
+      const gp = E.criar({ dono: 'G', escala: 'medio', descricao: perde.texto, condicao: cf('sagaNunca'), prioridade: 4, valor: 5 }, cap, 'o outro caminho');
       E.O.transicao(gp, 'abandonado', cap, 'escolheu o outro caminho'); E.registrar(E.O.log[E.O.log.length - 1]);
       AF.sentir({ quem: 'G', desej: -0.4, importancia: perde.peso, causador: 'self', justo: -0.2, cap, causa: perde.texto });
     }
     const pa = passosDe(esc1);
     arco = { mt: esc1, ...pa, k: 0, falhas: 0, n: ++livro.arcos, livro: livro.n, dilema: texto };
-    arco.g = E.criar({ dono: 'G', escala: 'medio', desejo: esc1.desejo, descricao: esc1.texto, pai: livro.g.id, paiDesc: livro.g.descricao, condicao: (w) => (w.saga.prog['arco' + livro.n + '.' + arco.n] || 0) >= pa.passos.length, prazo: esc1.prazo?.caps ? cap + esc1.prazo.caps * 2 : undefined, prioridade: 7, valor: 7 }, cap, texto ? 'a escolha feita' : 'a pergunta do livro');
+    arco.g = E.criar({ dono: 'G', escala: 'medio', desejo: esc1.desejo, descricao: esc1.texto, pai: livro.g.id, paiDesc: livro.g.descricao, condicao: cf('sagaProg', 'arco' + livro.n + '.' + arco.n, pa.passos.length), prazo: esc1.prazo?.caps ? cap + esc1.prazo.caps * 2 : undefined, prioridade: 7, valor: 7 }, cap, texto ? 'a escolha feita' : 'a pergunta do livro');
     return arco;
   }
 
@@ -168,7 +171,7 @@ export function criarSaga({ P, E, AF, MOT, OB, rnd, esc, nCap, opcoes = {} }) {
     else if (tipo === 'cura') descricao = 'se recuperar a tempo';
     else if (tipo === 'politica') descricao = 'convencer ' + realizar('{grupo}', { grupo: VOCAB.grupo[Math.floor(rnd() * VOCAB.grupo.length)] }) + ' a não atrapalhar';
     else return { g: null };
-    const g = E.O.criar({ dono: 'G', escala: 'curto', valor: 3, prioridade: 3, condicao: () => false, descricao, pai: arco.g.id, paiDesc: arco.mt.texto }, cap, `cena de ${tipo}`);
+    const g = E.O.criar({ dono: 'G', escala: 'curto', valor: 3, prioridade: 3, condicao: cf('sagaNunca'), descricao, pai: arco.g.id, paiDesc: arco.mt.texto }, cap, `cena de ${tipo}`);
     g.central = central; g.op = central ? passo.op : null;
     return { g, orientacao: esc([`${P.G.nome} tinha um motivo para estar ali: ${descricao}.`, `Naquela hora, só uma coisa importava: ${descricao}.`, `O plano daquele dia era simples, pelo menos no papel: ${descricao}.`], 'orSaga') };
   }
@@ -228,5 +231,5 @@ export function criarSaga({ P, E, AF, MOT, OB, rnd, esc, nCap, opcoes = {} }) {
     };
   }
   const proximoPasso = () => (arco && !arco.fechado ? arco.passos[Math.min(arco.k, arco.passos.length - 1)] : null);
-  return { proximoPasso, ativa, planejarCapitulo, abertura, iniciarCena, resolverCena, resolverParalela, companhia, resumo, get livro() { return livro; }, get arco() { return arco; }, get paralela() { return paralela; } };
+  return exporEstado({ FABRICAS, proximoPasso, ativa, planejarCapitulo, abertura, iniciarCena, resolverCena, resolverParalela, companhia, resumo, get livro() { return livro; }, get arco() { return arco; }, get paralela() { return paralela; } }, { livros, decisoes, acoesOponente, arcosDosOutros, gerados, nomeUsado }, { seq: [() => seq, (x) => { seq = x; }], livro: [() => livro, (x) => { livro = x; }], arco: [() => arco, (x) => { arco = x; }], paralela: [() => paralela, (x) => { paralela = x; }], primeira: [() => primeira, (x) => { primeira = x; }] });
 }

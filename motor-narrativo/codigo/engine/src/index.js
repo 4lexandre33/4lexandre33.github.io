@@ -766,3 +766,5 @@ export { rastrear } from './observabilidade.js';
 export { maxDe, minDe, normalizar, softmax, sortear } from './matematica.js';
 export { restaurarNucleo, ESTADOS_ACAO, CONDICOES as CONDICOES_NUCLEO, EFEITOS as EFEITOS_NUCLEO } from './nucleo.js';
 export { armazenamentoMemoria, armazenamentoArquivos, armazenamentoIndexedDB, criarCacheLRU, SemEspaco } from './armazenamento.js';
+export { codificar, decodificar, criarCheckpointer, mapaDeIdentidade, fabricar, exporEstado, FORMATO_CHECKPOINT } from './serializacao.js';
+export { VERSAO_CHECKPOINT } from './obra.js';

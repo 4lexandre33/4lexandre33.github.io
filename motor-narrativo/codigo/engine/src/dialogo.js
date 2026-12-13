@@ -13,6 +13,7 @@
  */
 import { ASSUNTOS } from './prosa.js';
 import { personalidadeDe } from './agentes.js';
+import { exporEstado, escalarRng } from './serializacao.js';
 
 export const ATOS = ['perguntar', 'responder', 'informar', 'solicitar', 'ordenar', 'prometer', 'concordar', 'discordar', 'recusar', 'negociar', 'acusar', 'justificar', 'corrigir', 'mentir', 'provocar', 'consolar', 'ameacar', 'persuadir', 'admitir', 'desviar', 'interromper', 'encerrar'];
 // o que a cena pedia (vocabulário antigo) → ato
@@ -199,5 +200,5 @@ export function criarDialogo({ P, rnd, AG = null, AF = null, rel = () => ({}) })
   const copia = (c) => (c ? Object.fromEntries(Object.entries(c).map(([k, v]) => [k, Array.isArray(v) ? v.map((x) => (x && typeof x === 'object' && !Array.isArray(x) ? { ...x } : x)) : v && typeof v === 'object' && Object.getPrototypeOf(v) === Object.prototype ? { ...v } : v])) : null);
   const instantaneo = () => ({ atual, copia: copia(atual), n: conversas.length });
   const restaurar = (x) => { conversas.length = x.n; atual = x.atual; if (atual && x.copia) { for (const k of Object.keys(atual)) if (!(k in x.copia)) delete atual[k]; Object.assign(atual, x.copia); } };
-  return { abrir, fechar, instantaneo, restaurar, get atual() { return atual; }, decidir, realizar, vozear, subtexto, registrar, consequencias, dicendi, perfil, tratamento, exportar, stats, ATOS };
+  return exporEstado({ abrir, fechar, instantaneo, restaurar, get atual() { return atual; }, decidir, realizar, vozear, subtexto, registrar, consequencias, dicendi, perfil, tratamento, exportar, stats, ATOS }, { perfis, usoExpr, usoMolde, conversas, stats }, { linhas: [() => linhas, (x) => { linhas = x; }], atual: [() => atual, (x) => { atual = x; }] });
 }

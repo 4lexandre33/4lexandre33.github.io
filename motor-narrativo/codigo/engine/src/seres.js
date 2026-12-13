@@ -1,3 +1,4 @@
+import { REF } from './serializacao.js';
 /**
  * Motor narrativo — v2.2 · Seres e coisas: atributos, comportamentos, herança e polimorfismo (Parte 26).
  *
@@ -95,6 +96,7 @@ export function resolver(c) {
     for (const n of d.remove || []) { delete r.comportamentos[n]; delete r.origem[n]; }
     r.bloqueios.push(...(d.bloqueios || []));
   }
+  Object.defineProperty(r, REF, { value: 'classe:' + c }); // v4.3: no checkpoint, gravado só pelo nome
   cache.set(c, r); return r;
 }
 /** Universos novos estendem a árvore (ex.: { sereia: { pai: 'pessoa', comportamentos: { nadar: … }, remove: ['correr'] } }). */

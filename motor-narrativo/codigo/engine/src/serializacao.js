@@ -1,0 +1,152 @@
+/**
+ * Motor narrativo — v4.3 · Serialização de grafos de estado (P02-D, BUG-030).
+ *
+ * codificar(raiz, { pinos, classes }) → JSON com:
+ *  - referências compartilhadas e ciclos preservados ({ $r: n }, cada objeto uma vez);
+ *  - Map, Set, Date, undefined, NaN, ±Infinity, -0;
+ *  - instâncias de classes registradas ({ $c: nome } → protótipo restaurado);
+ *  - funções nomeadas por `fabricar(nome, ...args)` ({ $f: nome, a: args }) — a função é recriada pela fábrica;
+ *    função sem nome é erro, com o caminho até ela (nada é perdido em silêncio);
+ *  - pinos: objetos vivos que o código guarda por referência (o elenco, os dados do universo, os contêineres internos
+ *    de cada subsistema). Pino estático ({ $p: nome }) não é gravado: é o mesmo objeto do pacote. Pino mutável
+ *    ({ $p: nome, v: conteúdo }) é preenchido NO LUGAR na restauração, para que quem guarda a referência continue
+ *    vendo o estado restaurado.
+ */
+const MARCA = Symbol('fabricada');
+/** Objeto de dados do motor (tabela resolvida, catálogo) gravado só pelo nome: `objeto[REF] = 'tipo:chave'`; na restauração,
+ * `referencias[tipo](chave)` devolve o mesmo objeto. */
+export const REF = Symbol.for('motor-narrativo.ref');
+/** Cria uma função serializável: a fábrica `nome` é chamada com `args` para gerar a função (na criação e na restauração). */
+export function fabricar(fabricas, nome, ...args) { const f = fabricas[nome]; if (!f) throw new Error(`fábrica de função desconhecida: ${nome}`); const fn = f(...args); fn[MARCA] = { nome, args }; return fn; }
+
+export function codificar(raiz, { pinos = new Map(), estaticos = new Map(), classes = {} } = {}) {
+  const ids = new Map(); let n = 0; const nomeClasse = new Map(Object.entries(classes).map(([k, C]) => [C.prototype, k]));
+  const cod = (v, caminho) => {
+    if (v === undefined) return { $u: 1 };
+    if (typeof v === 'number') { if (Number.isNaN(v)) return { $n: 'NaN' }; if (!Number.isFinite(v)) return { $n: v > 0 ? 'Inf' : '-Inf' }; if (Object.is(v, -0)) return { $n: '-0' }; return v; }
+    if (v === null || typeof v !== 'object' && typeof v !== 'function') { if (typeof v === 'bigint' || typeof v === 'symbol') throw new Error(`valor não serializável (${typeof v}) em ${caminho}`); return v; }
+    if (typeof v === 'function') { const m = v[MARCA]; if (m) return { $f: m.nome, a: m.args.map((x, i) => cod(x, caminho + '.a' + i)) }; return { $k: caminho }; }
+    if (estaticos.has(v)) return { $p: estaticos.get(v) };
+    if (v[REF]) return { $e: v[REF] };
+    if (ids.has(v)) return { $r: ids.get(v) };
+    const id = ++n; ids.set(v, id);
+    const pino = pinos.get(v);
+    if (pino && Object.isFrozen(v) && !(v instanceof Map) && !(v instanceof Set)) return { $id: id, $p: pino }; // congelado: imutável, basta a identidade
+    let corpo;
+    if (v instanceof Map) corpo = { $m: [...v].map(([k, x], i) => [cod(k, caminho + '.k' + i), cod(x, caminho + '.' + String(k).slice(0, 20))]) };
+    else if (v instanceof Set) corpo = { $s: [...v].map((x, i) => cod(x, caminho + '[' + i + ']')) };
+    else if (v instanceof Date) corpo = { $d: v.getTime() };
+    else if (Array.isArray(v)) corpo = { $a: v.map((x, i) => cod(x, caminho + '[' + i + ']')) };
+    else {
+      const proto = Object.getPrototypeOf(v); let classe = null;
+      if (proto !== Object.prototype && proto !== null) { classe = nomeClasse.get(proto); if (!classe) throw new Error(`instância de classe não registrada em ${caminho}: ${proto?.constructor?.name}`); }
+      const o = {}; for (const k of Object.keys(v)) o[k] = cod(v[k], caminho + '.' + k);
+      corpo = classe ? { $c: classe, o } : { $o: o };
+    }
+    return { $id: id, ...(pino ? { $p: pino } : {}), ...corpo };
+  };
+  return cod(raiz, '$');
+}
+
+export function decodificar(dado, { pinos = new Map(), estaticos = new Map(), classes = {}, fabricas = {}, referencias = {} } = {}) {
+  // pinos/estaticos aqui: nome → objeto vivo
+  const porId = new Map();
+  // função viva ($k): mantém a função que já existe na mesma posição do estado recém-criado (o subsistema a recriou com a
+  // mesma configuração); a posição antiga é seguida também dentro de objetos novos (fonte = valor anterior naquele lugar)
+  const ehObj = (x) => x && typeof x === 'object';
+  const preencher = (alvo, corpo, dec, fonte) => {
+    if (corpo.$m) { const velho = fonte instanceof Map ? new Map(fonte) : new Map(); alvo.clear(); for (const [k, x] of corpo.$m) { const kk = dec(k); alvo.set(kk, dec(x, velho.get(kk))); } }
+    else if (corpo.$s) { alvo.clear(); for (const x of corpo.$s) alvo.add(dec(x)); }
+    else if (corpo.$a) { const velho = Array.isArray(fonte) ? [...fonte] : []; alvo.length = 0; corpo.$a.forEach((x, i) => alvo.push(dec(x, velho[i]))); }
+    else { const o = corpo.$o || corpo.o; const velho = ehObj(fonte) ? { ...fonte } : {}; for (const k of Object.keys(alvo)) if (!(k in o)) delete alvo[k]; for (const [k, x] of Object.entries(o)) alvo[k] = dec(x, velho[k]); }
+  };
+  const dec = (v, atual) => {
+    if (v === null || typeof v !== 'object') return v;
+    if (v.$k) { if (typeof atual !== 'function') throw new Error(`função viva sem correspondente na restauração: ${v.$k}`); return atual; }
+    if (v.$u) return undefined;
+    if (v.$e) { const i = v.$e.indexOf(':'); const f = referencias[v.$e.slice(0, i)]; if (!f) throw new Error(`referência de dados sem resolvedor: ${v.$e}`); const o = f(v.$e.slice(i + 1)); if (!o) throw new Error(`referência de dados não encontrada: ${v.$e}`); return o; }
+    if (v.$n) return { NaN: NaN, Inf: Infinity, '-Inf': -Infinity, '-0': -0 }[v.$n];
+    if (v.$f) { const f = fabricas[v.$f]; if (!f) throw new Error(`fábrica de função desconhecida na restauração: ${v.$f}`); const args = v.a.map(dec); const fn = f(...args); fn[MARCA] = { nome: v.$f, args }; return fn; }
+    if (v.$r) { if (!porId.has(v.$r)) throw new Error(`referência adiante não suportada: ${v.$r}`); return porId.get(v.$r); }
+    if (v.$p && v.$id == null) { if (!estaticos.has(v.$p)) throw new Error(`pino estático ausente na restauração: ${v.$p}`); return estaticos.get(v.$p); }
+    let alvo;
+    if (v.$p) { alvo = pinos.get(v.$p); if (!alvo) throw new Error(`pino ausente na restauração: ${v.$p}`); }
+    else if (v.$m) alvo = new Map(); else if (v.$s) alvo = new Set(); else if (v.$d != null) alvo = new Date(v.$d); else if (v.$a) alvo = [];
+    else if (v.$c) { const C = classes[v.$c]; if (!C) throw new Error(`classe não registrada: ${v.$c}`); alvo = Object.create(C.prototype); }
+    else alvo = {};
+    porId.set(v.$id, alvo);
+    if (v.$p && !v.$m && !v.$s && !v.$a && !v.$o && !v.$c) return alvo; // pino congelado: só identidade
+    if (v.$d == null) preencher(alvo, v, dec, v.$p ? alvo : atual);
+    return alvo;
+  };
+  return dec(dado);
+}
+
+/** Expõe o estado interno de um subsistema (fechamento) para o checkpoint: contêineres por referência (pinos, preenchidos
+ * no lugar) e escalares por leitura/escrita. Não enumerável: não aparece em exportações nem em JSON. */
+export function exporEstado(alvo, pinos, escalares = {}) {
+  Object.defineProperty(alvo, '_estado', { enumerable: false, value: () => ({ pinos,
+    ler: () => Object.fromEntries(Object.entries(escalares).map(([k, [g]]) => [k, g()])),
+    escrever: (v) => { for (const [k, [, s]] of Object.entries(escalares)) if (k in v) s(v[k]); } }) });
+  return alvo;
+}
+/** Escalar de gerador aleatório: [ler, escrever] do estado interno. */
+export const escalarRng = (r) => [() => r.estadoRng, (x) => { r.estadoRng = x; }];
+
+/** Percorre um objeto estático (dados do universo) e registra cada objeto/array por caminho, para virar pino estático. */
+export function registrarEstaticos(raiz, prefixo, mapa = new Map()) {
+  const visto = new Set();
+  const andar = (v, c) => { if (!v || typeof v !== 'object' || visto.has(v)) return; visto.add(v); if (!mapa.has(v)) mapa.set(v, c); if (Array.isArray(v)) v.forEach((x, i) => andar(x, c + '[' + i + ']')); else if (Object.getPrototypeOf(v) === Object.prototype) for (const k of Object.keys(v)) andar(v[k], c + '.' + k); };
+  andar(raiz, prefixo); return mapa;
+}
+
+const fnv = (t) => { let h = 0x811c9dc5; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, '0'); };
+/** Mapa de identidade de tudo o que existe na criação: cada objeto alcançável pelos contêineres dos subsistemas ganha um
+ * caminho estável (a mesma configuração constrói o mesmo grafo). No checkpoint, esses objetos são gravados como pinos;
+ * na retomada, o motor é construído de novo e cada um é preenchido no lugar — quem guardou a referência na criação
+ * (fechamentos, índices, listas de outro subsistema) continua vendo o mesmo objeto, agora com o estado restaurado. */
+export function mapaDeIdentidade(raizes, pular = null) {
+  const porObj = new Map();
+  const fila = Object.entries(raizes).map(([k, v]) => [v, k]);
+  while (fila.length) {
+    const [v, c] = fila.shift();
+    if (!v || typeof v !== 'object' || porObj.has(v) || v[REF] || pular?.has(v)) continue;
+    porObj.set(v, c);
+    if (v instanceof Map) { let i = 0; for (const [k, x] of v) { fila.push([k, `${c}<k${i}>`]); fila.push([x, `${c}<${typeof k === 'object' ? '#' + i : String(k).slice(0, 40)}>`]); i++; } }
+    else if (v instanceof Set) { let i = 0; for (const x of v) fila.push([x, `${c}{${i++}}`]); }
+    else if (Array.isArray(v)) v.forEach((x, i) => fila.push([x, `${c}[${i}]`]));
+    else if (!(v instanceof Date) && !(v instanceof RegExp) && !ArrayBuffer.isView(v)) for (const k of Object.keys(v)) fila.push([v[k], `${c}.${k}`]);
+  }
+  return porObj;
+}
+export const FORMATO_CHECKPOINT = 'motor-narrativo/checkpoint';
+/**
+ * Checkpoint completo de um conjunto de subsistemas que expõem `_estado()` (P02-D, BUG-030).
+ * criarCheckpointer({ sistemas, classes, versao }) deve ser chamado logo depois de construir tudo (antes de rodar);
+ * exportar(meta) → { formato, versao, meta, hash, dados } (JSON puro); restaurar(ck) preenche o estado no lugar.
+ */
+export function criarCheckpointer({ sistemas, classes = {}, versao = '', referencias = {}, fabricas = {}, estaticos = {} }) {
+  const est = Object.fromEntries(Object.entries(sistemas).map(([k, s]) => { const e = s?._estado?.(); if (!e) throw new Error(`subsistema sem _estado(): ${k}`); return [k, e]; }));
+  const raizes = {}; for (const [k, e] of Object.entries(est)) for (const [p, o] of Object.entries(e.pinos)) raizes[`${k}.${p}`] = o;
+  const fixos = mapaDeIdentidade(Object.fromEntries(Object.entries(estaticos).map(([k, ns]) => [k, Object.fromEntries(Object.keys(ns).map((x) => [x, ns[x]]))])));
+  const identidade = mapaDeIdentidade(raizes, fixos);
+  const RX = /[^\w.<>{}#\[\]:|-]/g;
+  return {
+    tamanhoIdentidade: identidade.size, tamanhoFixos: fixos.size,
+    exportar(meta = {}) {
+      const raiz = Object.fromEntries(Object.entries(est).map(([k, e]) => [k, { p: e.pinos, e: e.ler() }]));
+      const dados = codificar(raiz, { pinos: identidade, estaticos: fixos, classes });
+      const json = JSON.stringify(dados);
+      return { formato: FORMATO_CHECKPOINT, versao, meta, hash: fnv(json), dados: JSON.parse(json) };
+    },
+    restaurar(ck) {
+      if (!ck || ck.formato !== FORMATO_CHECKPOINT) throw new Error('checkpoint inválido: formato desconhecido');
+      if (ck.versao !== versao) throw new Error(`checkpoint de outra versão do motor (${ck.versao}; este é ${versao})`);
+      if (fnv(JSON.stringify(ck.dados)) !== ck.hash) throw new Error('checkpoint corrompido (hash não confere)');
+      const porNome = new Map([...identidade].map(([o, n]) => [n, o])); const fixosPorNome = new Map([...fixos].map(([o, n]) => [n, o]));
+      const raiz = decodificar(ck.dados, { pinos: porNome, estaticos: fixosPorNome, classes, referencias, fabricas });
+      for (const [k, e] of Object.entries(est)) { if (!raiz[k]) throw new Error(`checkpoint sem o subsistema ${k}`); e.escrever(raiz[k].e); }
+      return ck.meta;
+    },
+  };
+}

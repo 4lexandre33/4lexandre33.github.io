@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      4.2.0
+// @version      4.3.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -851,7 +851,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.2.0";
+  var VERSAO = "4.3.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -5696,6 +5696,9 @@ N11.extincao 0.5: sumir desaparecer
       return ((t ^ t >>> 14) >>> 0) / 4294967296;
     };
     r.escolher = (lst) => lst[Math.floor(r() * lst.length)];
+    Object.defineProperty(r, "estadoRng", { get: () => h2, set: (x) => {
+      h2 = x | 0;
+    } });
     r.embaralhar = (lst) => {
       const a = [...lst];
       for (let i = a.length - 1; i > 0; i--) {
@@ -8103,512 +8106,6 @@ N11.extincao 0.5: sumir desaparecer
     return { mapa: Object.fromEntries(mapa), ligacoes: unicas };
   }
 
-  // engine/src/dados/pacotes.js
-  var PACOTES = { "ilhas-de-sal": { "manifesto": { "id": "ilhas-de-sal", "nome": "Ilhas de Sal", "versao": "1.0.0", "formato": 1, "enredo": "piloto", "energia": "maré interior", "idioma": "pt-BR", "descricao": "Universo original de teste. Um arquipélago onde algumas famílias carregam a maré dentro do corpo e os afogados voltam como assombrações. A alma de alguém de outra vida acorda no corpo de Tomé, herdeiro da casa Valadares, aos 5 anos.", "autor": "Motor narrativo" }, "personagens": [{ "id": "G", "nome": "Tomé", "genero": "m", "papel": "protagonista", "excecoes": [{ "id": "olhos-de-sal", "permite": ["perceber", "ler"], "contra": ["escuro"], "porque": "os Olhos de Sal enxergavam a maré nas coisas, com luz ou sem ela" }], "apelidos": ["Tomezinho", "o menino de olhos cinzentos", "o herdeiro dos Valadares"], "tracos": ["debochado", "curioso", "protetor"], "metas": ["ficar mais forte", "esconder quem ele é", "proteger quem gosta", "fundar algo seu"], "voz": "debochado", "protegido": true }, { "id": "M", "nome": "Bento", "genero": "m", "papel": "mentor", "apelidos": ["o mestre de quilha", "o diretor da escola"], "tracos": ["severo", "justo"], "metas": ["formar navegantes"], "voz": "severo", "protegido": true }, { "id": "B", "nome": "Iara", "genero": "f", "papel": "aliado", "apelidos": ["a benzedeira"], "tracos": ["calma", "irônica"], "metas": ["curar quem chega ferido"], "voz": "seco", "protegido": true }, { "id": "B2", "nome": "Caio", "genero": "m", "papel": "aliado", "apelidos": ["o menino da névoa"], "tracos": ["sério", "leal"], "metas": ["proteger a irmã"], "voz": "seco", "protegido": true }, { "id": "A", "nome": "Severo", "genero": "m", "papel": "antagonista", "apelidos": ["o pregador"], "tracos": ["calmo", "manipulador"], "metas": ["mudar o mundo dos navegantes", "atrair Tomé para o seu lado"], "voz": "calmo", "protegido": true }, { "id": "A2", "nome": "Brás", "genero": "m", "papel": "antagonista", "apelidos": ["o matador sem maré"], "tracos": ["frio", "pragmático"], "metas": ["cumprir o contrato"], "voz": "frio", "protegido": true }, { "id": "X", "nome": "Anselmo", "genero": "m", "papel": "figurante", "apelidos": ["o velho conselheiro"], "tracos": ["desconfiado", "ambicioso"], "metas": ["controlar o herdeiro"], "voz": "formal" }], "lugares": [{ "nome": "solar dos Valadares", "amb": ["casa"], "curto": "o solar", "tracos": ["coberto", "habitado"], "som": ["o estalo das tábuas secas", "o vaivém das criadas pela escada", "o vento batendo nas venezianas"], "cheiro": ["sal grudado na madeira", "cera de vela", "café coado"], "luz": ["a claridade azulada das janelas altas", "o brilho dos lampiões de óleo"], "tato": ["a esteira áspera sob os pés", "o ar abafado dos corredores"] }, { "nome": "pátio das conchas", "amb": ["jardim"], "curto": "o pátio", "tracos": ["aberto", "natural"], "som": ["a água pingando da bica", "as gaivotas brigando no telhado"], "cheiro": ["maresia", "jasmim do muro"], "luz": ["o reflexo do tanque", "a sombra da amendoeira"], "tato": ["as conchas estalando sob as sandálias", "a brisa salgada da manhã"] }, { "nome": "farol abandonado", "amb": ["ruina"], "curto": "o farol", "tracos": ["coberto", "desaba"], "som": ["o mar batendo lá embaixo", "uma corrente de ferro rangendo"], "cheiro": ["ferrugem", "algas apodrecidas"], "luz": ["frestas de luz na escada em caracol", "o escuro da sala da lente"], "tato": ["o corrimão descascado", "o frio que subia das pedras"] }, { "nome": "mangue", "amb": ["mato"], "curto": "o mangue", "tracos": ["aberto", "natural"], "som": ["os caranguejos estalando na lama", "o silêncio de pássaros que fugiram"], "cheiro": ["lama quente", "folha molhada"], "luz": ["manchas de sol entre as raízes", "a névoa baixa sobre a água"], "tato": ["a lama puxando os pés", "o ar úmido e parado"] }, { "nome": "escola das marés", "amb": ["escola"], "curto": "a escola", "tracos": ["coberto", "habitado"], "som": ["o eco de golpes no galpão", "conversas abafadas no claustro"], "cheiro": ["papel úmido de cartas náuticas", "suor de treino"], "luz": ["a luz branca das claraboias", "lampiões antigos"], "tato": ["o piso liso do galpão", "o corrimão gasto"] }, { "nome": "porto velho", "amb": ["rua"], "curto": "o porto", "tracos": ["aberto", "habitado"], "som": ["sinos de barco", "o pregão dos peixeiros"], "cheiro": ["peixe frito", "piche quente"], "luz": ["os lampiões das tavernas", "o farolete de um barco chegando"], "tato": ["a garoa fina no rosto", "o calor que subia do cais"] }, { "nome": "galeria submersa", "amb": ["ruina"], "curto": "a galeria", "tracos": ["coberto", "desaba"], "som": ["ecos que voltavam errados", "água pingando nas poças"], "cheiro": ["limo", "ar parado"], "luz": ["a lanterna tremendo", "escuridão absoluta adiante"], "tato": ["as paredes frias e escorregadias", "a água fria pelos tornozelos"] }, { "nome": "praia de treino", "amb": ["campo"], "curto": "a praia de treino", "tracos": ["aberto"], "som": ["o estalo de remo contra remo", "respiração ofegante"], "cheiro": ["areia molhada", "sal"], "luz": ["o sol do meio-dia", "sombras curtas"], "tato": ["a areia batida", "o calor subindo do chão"] }], "poderes": { "tecnicas": { "G": [{ "nome": "a Calmaria", "tipo": "defesa", "custo": 8, "efeito": "tudo que vinha na direção dele perdia o embalo, como barco em mar parado, até parar a um palmo", "sistema": "maré interior" }, { "nome": "o Repuxo", "tipo": "ataque", "custo": 14, "efeito": "a água do ar se torcia e puxava tudo para um ponto", "sistema": "maré interior" }, { "nome": "a Arrebentação", "tipo": "ataque", "custo": 18, "efeito": "uma onda invisível estourava e jogava longe o que estivesse na frente", "sistema": "maré interior" }, { "nome": "os Olhos de Sal", "tipo": "percepcao", "custo": 4, "efeito": "cada fio de maré ao redor ficava visível, como correnteza desenhada no ar", "sistema": "maré interior" }], "A": [{ "nome": "um afogado chamado de volta", "tipo": "ataque", "custo": 10, "efeito": "uma forma encharcada subiu da sombra dele e avançou", "sistema": "maré interior" }, { "nome": "um cardume de assombrações", "tipo": "ataque", "custo": 14, "efeito": "dezenas de vultos molhados encheram o ar", "sistema": "maré interior" }], "A2": [{ "nome": "um arpão sem maré", "tipo": "ataque", "custo": 0, "efeito": "o golpe veio rápido demais para olhos comuns", "sistema": "força física" }, { "nome": "um ataque pelas costas", "tipo": "ataque", "custo": 0, "efeito": "ele surgiu atrás, sem deixar rastro de maré", "sistema": "força física" }], "inimigo": [{ "nome": "mãos de lodo", "tipo": "ataque", "custo": 0, "efeito": "mãos de lodo agarraram o ar onde ele estava um segundo antes", "sistema": "maré interior" }, { "nome": "um lamento de afogado", "tipo": "ataque", "custo": 0, "efeito": "um gemido grave fez o chão tremer", "sistema": "maré interior" }] }, "inimigoGenerico": ["a assombração", "o afogado", "a criatura"] }, "faccoes": [{ "id": "casa-valadares", "nome": "casa Valadares", "tipo": "família", "membros": ["G", "X"], "objetivo": "manter o poder da casa através do herdeiro" }, { "id": "escola", "nome": "escola das marés", "tipo": "escola", "membros": ["M", "B", "B2"], "objetivo": "formar navegantes" }, { "id": "devotos", "nome": "devotos do pregador", "tipo": "seita", "membros": ["A"], "objetivo": "mudar o mundo dos navegantes" }], "cronologia": { "plano": null, "misterio": { "id": "mandante", "pergunta": "quem pagou o assassino", "verdade": "X", "textoVerdade": "o mandante era o conselheiro Anselmo", "pistas": [["uma marca de mão queimada na pedra do templo", "alguém sem energia amaldiçoada esteve ali, e isso só um homem conseguia"], ["um recibo de casa de penhores com um nome falso", "o assassino tinha recebido adiantado, em dinheiro vivo"], ["um selo de cera com o brasão de um ramo do próprio clã", "o dinheiro tinha saído de dentro da família"], ["uma carta queimada pela metade, com a caligrafia de um ancião", "só três pessoas na mansão escreviam daquele jeito"], ["o livro de contas do conselho, com uma retirada sem explicação", "o mandante era o ancião Kiyoshi"]] } }, "regras": { "energia": { "tipo": "maré interior", "tags": ["interior", "finita", "água"] }, "magia": { "tipo": "técnicas herdadas", "tags": ["herdada", "técnica"] }, "fisica": { "tipo": "terrestre", "tags": ["gravidade", "espaço contínuo"] }, "biologia": { "tipo": "humana", "tags": ["humanos", "assombrações"] }, "tecnologia": { "tipo": "vela e óleo", "tags": ["barcos", "lampiões"] }, "cosmologia": { "tipo": "ilhas cercadas de névoa", "tags": ["fendas"] }, "dimensoes": { "tipo": "três dimensões", "tags": [] }, "cronologia": { "tipo": "linear", "tags": ["marés", "estações"] } }, "eventos-canonicos": [{ "id": "despertar-olhos", "cap": 2, "cena": "percepcao", "descricao": "o herdeiro enxerga a maré pelos Olhos de Sal", "obrigatorio": true }, { "id": "primeiro-afogado", "cap": 4, "cena": "luta", "descricao": "a primeira assombração cruza o caminho dele", "obrigatorio": false }], "entidades": [{ "id": "amuleto", "nome": "amuleto de búzio partido", "tipo": "objeto", "propriedades": ["assombrado"], "origem": "farol abandonado", "funcao": "pista" }, { "id": "livro-contas", "nome": "livro de contas do conselho", "tipo": "objeto", "propriedades": ["segredo"], "origem": "solar dos Valadares", "funcao": "revelação" }], "vocabulario": { "familia": "Valadares", "termos": { "clã Gojo": { "t": "casa Valadares", "g0": "m", "g": "f" }, "herdeiro dos Gojo": { "t": "herdeiro dos Valadares" }, "dos Gojo": { "t": "dos Valadares" }, "os Gojo": { "t": "os Valadares" }, "um Gojo": { "t": "um Valadares" }, "Satoru Gojo": { "t": "Tomé Valadares" }, "Gojo": { "t": "Tomé" }, "Satoru": { "t": "Tomezinho" }, "Yaga": { "t": "Bento" }, "Shoko": { "t": "Iara" }, "Megumi": { "t": "Caio" }, "Geto": { "t": "Severo" }, "Toji": { "t": "Brás" }, "Kiyoshi": { "t": "Anselmo" }, "Infinito": { "t": "Calmaria", "g0": "m", "g": "f" }, "Azul": { "t": "Repuxo" }, "Vermelho": { "t": "Arrebentação", "g0": "m", "g": "f" }, "Seis Olhos": { "t": "Olhos de Sal" }, "energia amaldiçoada": { "t": "maré interior" }, "amaldiçoada": { "t": "assombrada" }, "amaldiçoado": { "t": "assombrado" }, "amaldiçoadas": { "t": "assombradas" }, "amaldiçoados": { "t": "assombrados" }, "maldição": { "t": "assombração" }, "maldições": { "t": "assombrações" }, "maldiçõezinhas": { "t": "assombraçõezinhas" }, "feiticeiros": { "t": "navegantes" }, "feiticeiro": { "t": "navegante" }, "feiticeira": { "t": "navegante" }, "colégio jujutsu": { "t": "escola das marés", "g0": "m", "g": "f" }, "jujutsu": { "t": "das marés" }, "colégio": { "t": "escola", "g0": "m", "g": "f" }, "clãs": { "t": "casas", "g0": "m", "g": "f" }, "clã": { "t": "casa", "g0": "m", "g": "f" }, "mansão do clã Gojo": { "t": "solar dos Valadares", "g0": "f", "g": "m" }, "mansão": { "t": "solar", "g0": "f", "g": "m" }, "templo abandonado": { "t": "farol abandonado" }, "templo": { "t": "farol" }, "túnel abandonado": { "t": "galeria submersa", "g0": "m", "g": "f" }, "túnel": { "t": "galeria", "g0": "m", "g": "f" }, "floresta de bambu": { "t": "mangue", "g0": "f", "g": "m" }, "bambus": { "t": "juncos" }, "bambu": { "t": "junco" }, "jardim de pedras": { "t": "pátio das conchas" }, "cidade baixa": { "t": "porto velho", "g0": "f", "g": "m" }, "campo de treino": { "t": "praia de treino", "g0": "m", "g": "f" }, "tatame": { "t": "esteira", "g0": "m", "g": "f" }, "tatames": { "t": "esteiras", "g0": "m", "g": "f" }, "biombos": { "t": "anteparos" }, "biombo": { "t": "anteparo" }, "incenso": { "t": "cera", "g0": "m", "g": "f" }, "kimono": { "t": "camisolão" }, "lanternas": { "t": "lampiões", "g0": "f", "g": "m" }, "lanterna": { "t": "lampião", "g0": "f", "g": "m" }, "talismãs": { "t": "amuletos" }, "talismã": { "t": "amuleto" }, "cerejeiras": { "t": "amendoeiras" }, "cerejeira": { "t": "amendoeira" }, "sensei": { "t": "mestre" }, "anciãos": { "t": "conselheiros" }, "ancião": { "t": "conselheiro" }, "monge": { "t": "pregador" }, "shikigami": { "t": "afogado servo" }, "ninja": { "t": "espião" }, "incensos": { "t": "tocos de vela" }, "kimonos": { "t": "camisolões" } }, "figurantes": { "casa": ["uma criada", "um guarda da casa", "a cozinheira velha", "um mensageiro", "uma arrumadeira nova", "o despenseiro"], "jardim": ["o jardineiro", "uma lavadeira", "um aprendiz de jardineiro", "uma criada apressada"], "ruina": ["alguém", "um vulto de capa"], "mato": ["um catador de caranguejo", "um pescador", "uma velha com um samburá"], "escola": ["um aluno mais velho", "uma professora", "o porteiro", "uma aluna distraída"], "rua": ["um peixeiro", "uma mulher de xale", "um carroceiro", "um velho de boné", "um grupo de grumetes"], "campo": ["um aprendiz", "um instrutor", "um aluno cansado"] }, "lugaresPorCena": { "interior": ["solar dos Valadares", "pátio das conchas"], "treino": ["praia de treino", "pátio das conchas"], "luta": ["farol abandonado", "mangue", "galeria submersa", "porto velho"], "investigacao": ["farol abandonado", "galeria submersa", "porto velho", "mangue"], "politica": ["solar dos Valadares"], "segredo": ["solar dos Valadares"], "cura": ["escola das marés", "solar dos Valadares"], "viagem": ["mangue", "porto velho", "pátio das conchas"], "pausa": ["solar dos Valadares", "pátio das conchas", "escola das marés"], "conversa": ["pátio das conchas", "escola das marés", "solar dos Valadares"], "percepcao": ["pátio das conchas", "solar dos Valadares"] }, "nomes": { "silabas": ["ma", "ri", "na", "be", "to", "ca", "la", "da", "ri", "jo", "ce", "li", "ta", "ve", "ro", "sa"], "finais": ["ão", "o", "a", "ina", "eu", "ias"], "estilo": "lusitano costeiro" } } }, "jujutsu": { "manifesto": { "id": "jujutsu", "nome": "Mundo Jujutsu", "versao": "1.0.0", "formato": 1, "enredo": "piloto", "energia": "energia amaldiçoada", "idioma": "pt-BR", "descricao": "Piloto: a alma de alguém de outra vida acorda no corpo de Satoru Gojo aos 5 anos. Nomes e termos de poder são referências; as frases são originais.", "autor": "Motor narrativo" }, "personagens": [{ "id": "G", "nome": "Gojo", "genero": "m", "papel": "protagonista", "excecoes": [{ "id": "seis-olhos", "permite": ["perceber", "ler"], "contra": ["escuro"], "porque": "os Seis Olhos não precisavam de luz" }], "apelidos": ["Satoru", "o garoto de cabelos brancos", "o herdeiro dos Gojo"], "tracos": ["debochado", "curioso", "protetor"], "metas": ["ficar mais forte", "esconder quem ele é", "proteger quem gosta", "fundar algo seu"], "voz": "debochado", "protegido": true }, { "id": "M", "nome": "Yaga", "genero": "m", "papel": "mentor", "apelidos": ["o professor", "o diretor do colégio"], "tracos": ["severo", "justo"], "metas": ["formar feiticeiros"], "voz": "severo", "protegido": true }, { "id": "B", "nome": "Shoko", "genero": "f", "papel": "aliado", "apelidos": ["a curandeira"], "tracos": ["calma", "irônica"], "metas": ["curar quem chega ferido"], "voz": "seco", "protegido": true }, { "id": "B2", "nome": "Megumi", "genero": "m", "papel": "aliado", "apelidos": ["o menino das sombras"], "tracos": ["sério", "leal"], "metas": ["proteger a irmã"], "voz": "seco", "protegido": true }, { "id": "A", "nome": "Geto", "genero": "m", "papel": "antagonista", "apelidos": ["o monge"], "tracos": ["calmo", "manipulador"], "metas": ["mudar o mundo dos feiticeiros", "atrair Gojo para o seu lado"], "voz": "calmo", "protegido": true }, { "id": "A2", "nome": "Toji", "genero": "m", "papel": "antagonista", "apelidos": ["o assassino sem energia"], "tracos": ["frio", "pragmático"], "metas": ["cumprir o contrato"], "voz": "frio", "protegido": true }, { "id": "X", "nome": "Kiyoshi", "genero": "m", "papel": "figurante", "apelidos": ["o velho ancião"], "tracos": ["desconfiado", "ambicioso"], "metas": ["controlar o herdeiro"], "voz": "formal" }], "lugares": [{ "nome": "mansão do clã Gojo", "amb": ["casa"], "curto": "a mansão", "tracos": ["coberto", "habitado"], "som": ["o rangido do assoalho antigo", "passos apressados de serventes", "o vento nos biombos de papel"], "cheiro": ["incenso queimado", "madeira encerada", "chá verde"], "luz": ["a luz pálida das lanternas", "o sol filtrado pelo papel das portas"], "tato": ["o tatame frio sob os pés", "o ar parado dos corredores"] }, { "nome": "jardim de pedras", "amb": ["jardim"], "curto": "o jardim", "tracos": ["aberto", "natural"], "som": ["a água correndo no bambu", "o canto de cigarras"], "cheiro": ["terra molhada", "musgo"], "luz": ["o reflexo do lago", "a sombra das cerejeiras"], "tato": ["o cascalho sob as sandálias", "a brisa fria da manhã"] }, { "nome": "templo abandonado", "amb": ["ruina"], "curto": "o templo", "tracos": ["coberto", "desaba"], "som": ["o gotejar de uma goteira", "um sino rachado balançando"], "cheiro": ["mofo", "cinzas velhas"], "luz": ["frestas de luz entre as tábuas", "a escuridão do altar"], "tato": ["a poeira grossa nos degraus", "o frio que vinha do chão"] }, { "nome": "floresta de bambu", "amb": ["mato"], "curto": "a floresta", "tracos": ["aberto", "natural"], "som": ["o bambu estalando com o vento", "o silêncio de pássaros que fugiram"], "cheiro": ["folhas úmidas", "resina"], "luz": ["faixas de luz verde", "a névoa entre os troncos"], "tato": ["o chão macio de folhas", "o ar úmido"] }, { "nome": "colégio jujutsu", "amb": ["escola"], "curto": "o colégio", "tracos": ["coberto", "habitado"], "som": ["o eco de golpes no ginásio", "conversas abafadas nos corredores"], "cheiro": ["poeira de livros", "suor de treino"], "luz": ["a luz branca das janelas altas", "lâmpadas antigas"], "tato": ["o piso liso do ginásio", "o corrimão gasto"] }, { "nome": "cidade baixa", "amb": ["rua"], "curto": "a cidade baixa", "tracos": ["aberto", "habitado"], "som": ["buzinas distantes", "o zumbido dos letreiros"], "cheiro": ["asfalto molhado", "comida de rua"], "luz": ["letreiros coloridos", "faróis cortando a chuva"], "tato": ["a chuva fina no rosto", "o vapor quente dos bueiros"] }, { "nome": "túnel abandonado", "amb": ["ruina"], "curto": "o túnel", "tracos": ["coberto", "desaba"], "som": ["ecos que voltavam errados", "água pingando em trilhos"], "cheiro": ["ferrugem", "ar parado"], "luz": ["a lanterna tremendo", "escuridão absoluta adiante"], "tato": ["as paredes frias e úmidas", "o chão irregular"] }, { "nome": "campo de treino", "amb": ["campo"], "curto": "o campo de treino", "tracos": ["aberto"], "som": ["o estalo de madeira contra madeira", "respiração ofegante"], "cheiro": ["grama cortada", "poeira"], "luz": ["o sol do meio-dia", "sombras curtas"], "tato": ["a terra batida", "o calor subindo do chão"] }], "poderes": { "tecnicas": { "G": [{ "nome": "o Infinito", "tipo": "defesa", "custo": 8, "efeito": "tudo que se aproximava ficava mais lento, até parar a um palmo dele", "sistema": "energia amaldiçoada" }, { "nome": "o Azul", "tipo": "ataque", "custo": 14, "efeito": "o espaço se dobrava e puxava tudo para um ponto", "sistema": "energia amaldiçoada" }, { "nome": "o Vermelho", "tipo": "ataque", "custo": 18, "efeito": "uma força de repulsão arremessava o que estivesse na frente", "sistema": "energia amaldiçoada" }, { "nome": "os Seis Olhos", "tipo": "percepcao", "custo": 4, "efeito": "cada fio de energia ao redor ficava visível, como um mapa vivo", "sistema": "energia amaldiçoada" }], "A": [{ "nome": "uma maldição invocada", "tipo": "ataque", "custo": 10, "efeito": "uma criatura saiu da sombra dele e avançou", "sistema": "energia amaldiçoada" }, { "nome": "um enxame de maldições menores", "tipo": "ataque", "custo": 14, "efeito": "dezenas de formas escuras encheram o ar", "sistema": "energia amaldiçoada" }], "A2": [{ "nome": "uma lâmina amaldiçoada", "tipo": "ataque", "custo": 0, "efeito": "o golpe veio rápido demais para os olhos comuns", "sistema": "energia amaldiçoada" }, { "nome": "um ataque pelas costas", "tipo": "ataque", "custo": 0, "efeito": "ele surgiu atrás, sem deixar rastro de energia", "sistema": "energia amaldiçoada" }], "inimigo": [{ "nome": "garras escuras", "tipo": "ataque", "custo": 0, "efeito": "garras rasgaram o ar onde ele estava um segundo antes", "sistema": "energia amaldiçoada" }, { "nome": "um grito amaldiçoado", "tipo": "ataque", "custo": 0, "efeito": "um som estridente fez o chão vibrar", "sistema": "energia amaldiçoada" }] }, "inimigoGenerico": ["a maldição", "o espírito amaldiçoado", "a criatura"] }, "faccoes": [{ "id": "cla-gojo", "nome": "clã Gojo", "tipo": "família", "membros": ["G", "X"], "objetivo": "manter o poder do clã através do herdeiro" }, { "id": "colegio", "nome": "colégio jujutsu", "tipo": "escola", "membros": ["M", "B", "B2"], "objetivo": "formar feiticeiros" }, { "id": "seguidores-geto", "nome": "seguidores do monge", "tipo": "seita", "membros": ["A"], "objetivo": "mudar o mundo dos feiticeiros" }], "cronologia": { "plano": [{ "titulo": "O menino que acordou duas vezes", "central": "despertar", "cenas": ["interior", "conversa", "percepcao", "pausa", "politica", "interior", "conversa", "investigacao", "interior"] }, { "titulo": "Seis Olhos", "central": "percepcao", "cenas": ["conversa", "percepcao", "treino", "interior", "pausa", "investigacao", "percepcao", "conversa", "interior"] }, { "titulo": "A distância que não acaba", "central": "treino", "cenas": ["viagem", "treino", "conversa", "treino", "pausa", "treino", "interior", "conversa", "treino"] }, { "titulo": "A primeira maldição", "central": "luta", "contra": "inimigo", "cenas": ["investigacao", "viagem", "investigacao", "luta", "cura", "conversa", "interior", "pausa", "interior"] }, { "titulo": "O conselho dos anciãos", "central": "politica", "cenas": ["politica", "interior", "conversa", "politica", "pausa", "segredo", "interior", "conversa", "politica"] }, { "titulo": "Sombras novas", "central": "alianca", "com": "B2", "cenas": ["viagem", "conversa", "investigacao", "conversa", "treino", "pausa", "conversa", "interior", "alianca"] }, { "titulo": "O contrato", "central": "ameaca", "contra": "A2", "cenas": ["politica", "investigacao", "ameaca", "interior", "treino", "conversa", "pausa", "investigacao", "ameaca"] }, { "titulo": "O homem sem energia", "central": "luta", "contra": "A2", "cenas": ["viagem", "investigacao", "luta", "interior", "luta", "cura", "interior", "conversa", "interior"] }, { "titulo": "Depois da queda", "central": "cura", "cenas": ["cura", "interior", "conversa", "pausa", "treino", "conversa", "interior", "treino", "conversa"] }, { "titulo": "A proposta do monge", "central": "proposta", "contra": "A", "cenas": ["viagem", "conversa", "proposta", "interior", "conversa", "pausa", "interior", "decisao", "portal"] }], "misterio": { "id": "mandante", "pergunta": "quem pagou o assassino", "verdade": "X", "textoVerdade": "o mandante era o ancião Kiyoshi", "pistas": [["uma marca de mão queimada na pedra do templo", "alguém sem energia amaldiçoada esteve ali, e isso só um homem conseguia"], ["um recibo de casa de penhores com um nome falso", "o assassino tinha recebido adiantado, em dinheiro vivo"], ["um selo de cera com o brasão de um ramo do próprio clã", "o dinheiro tinha saído de dentro da família"], ["uma carta queimada pela metade, com a caligrafia de um ancião", "só três pessoas na mansão escreviam daquele jeito"], ["o livro de contas do conselho, com uma retirada sem explicação", "o mandante era o ancião Kiyoshi"]] } }, "regras": { "energia": { "tipo": "energia amaldiçoada", "tags": ["interior", "emocional", "finita"] }, "magia": { "tipo": "técnicas inatas", "tags": ["herdada", "técnica"] }, "fisica": { "tipo": "terrestre", "tags": ["gravidade", "espaço contínuo"] }, "biologia": { "tipo": "humana", "tags": ["humanos", "maldições"] }, "tecnologia": { "tipo": "contemporânea", "tags": ["eletricidade", "cidade"] }, "cosmologia": { "tipo": "um mundo com fendas", "tags": ["fendas"] }, "dimensoes": { "tipo": "três dimensões", "tags": [] }, "cronologia": { "tipo": "linear", "tags": ["dias", "estações"] } }, "eventos-canonicos": [{ "id": "despertar-seis-olhos", "cap": 2, "cena": "percepcao", "descricao": "o herdeiro percebe o mundo pelos Seis Olhos", "obrigatorio": true }, { "id": "primeira-maldicao", "cap": 4, "cena": "luta", "descricao": "a primeira maldição atravessa o caminho dele", "obrigatorio": false }, { "id": "primeira-fenda", "cap": 10, "cena": "portal", "descricao": "uma fenda no ar mostra que existe algo além deste mundo", "obrigatorio": false }], "entidades": [{ "id": "talisma", "nome": "talismã partido", "tipo": "objeto", "propriedades": ["amaldiçoado"], "origem": "templo abandonado", "funcao": "pista" }, { "id": "livro-contas", "nome": "livro de contas do conselho", "tipo": "objeto", "propriedades": ["segredo"], "origem": "mansão do clã Gojo", "funcao": "revelação" }], "vocabulario": { "familia": "Gojo", "termos": {}, "figurantes": { "casa": ["uma serva", "um guarda do clã", "a velha cozinheira", "um mensageiro", "uma criada nova", "o mordomo"], "jardim": ["o jardineiro", "uma criada", "um aprendiz de jardineiro", "uma serva apressada"], "ruina": ["alguém", "uma figura encapuzada"], "mato": ["um lenhador", "um caçador", "uma velha com um cesto"], "escola": ["um aluno mais velho", "uma professora", "o zelador", "uma aluna distraída"], "rua": ["um vendedor de rua", "uma mulher de guarda-chuva", "um ciclista", "um velho de chapéu", "um grupo de estudantes"], "campo": ["um aprendiz", "um instrutor", "um aluno cansado"] }, "lugaresPorCena": { "interior": ["mansão do clã Gojo", "jardim de pedras"], "treino": ["campo de treino", "jardim de pedras"], "luta": ["templo abandonado", "floresta de bambu", "túnel abandonado", "cidade baixa"], "investigacao": ["templo abandonado", "túnel abandonado", "cidade baixa", "floresta de bambu"], "politica": ["mansão do clã Gojo"], "segredo": ["mansão do clã Gojo"], "cura": ["colégio jujutsu", "mansão do clã Gojo"], "viagem": ["floresta de bambu", "cidade baixa", "jardim de pedras"], "pausa": ["mansão do clã Gojo", "jardim de pedras", "colégio jujutsu"], "conversa": ["jardim de pedras", "colégio jujutsu", "mansão do clã Gojo"], "percepcao": ["jardim de pedras", "mansão do clã Gojo"] }, "nomes": { "silabas": ["sa", "to", "ru", "ki", "yo", "shi", "me", "gu", "mi", "ha", "na", "ko", "ta", "ka", "ri", "su"], "finais": ["ru", "ko", "shi", "to", "mi", "ya"], "estilo": "japonês" } } } };
-
-  // engine/src/morfologia.js
-  var SUF = {
-    ar: { presente: "o as a amos ais am", perfeito: "ei aste ou amos astes aram", imperfeito: "ava avas ava ávamos áveis avam" },
-    er: { presente: "o es e emos eis em", perfeito: "i este eu emos estes eram", imperfeito: "ia ias ia íamos íeis iam" },
-    ir: { presente: "o es e imos is em", perfeito: "i iste iu imos istes iram", imperfeito: "ia ias ia íamos íeis iam" }
-  };
-  var IRR = {
-    ser: { presente: "sou és é somos sois são", perfeito: "fui foste foi fomos fostes foram", imperfeito: "era eras era éramos éreis eram", subjPres: "seja sejas seja sejamos sejais sejam", part: "sido", ger: "sendo", imper: "- sê seja sejamos sede sejam" },
-    estar: { presente: "estou estás está estamos estais estão", perfeito: "estive estiveste esteve estivemos estivestes estiveram", subjPres: "esteja estejas esteja estejamos estejais estejam" },
-    ter: { presente: "tenho tens tem temos tendes têm", perfeito: "tive tiveste teve tivemos tivestes tiveram", imperfeito: "tinha tinhas tinha tínhamos tínheis tinham" },
-    haver: { presente: "hei hás há havemos haveis hão", perfeito: "houve houveste houve houvemos houvestes houveram", subjPres: "haja hajas haja hajamos hajais hajam" },
-    ir: { presente: "vou vais vai vamos ides vão", perfeito: "fui foste foi fomos fostes foram", subjPres: "vá vás vá vamos vades vão", imper: "- vai vá vamos ide vão" },
-    vir: { presente: "venho vens vem vimos vindes vêm", perfeito: "vim vieste veio viemos viestes vieram", imperfeito: "vinha vinhas vinha vínhamos vínheis vinham", part: "vindo", ger: "vindo" },
-    fazer: { presente: "faço fazes faz fazemos fazeis fazem", perfeito: "fiz fizeste fez fizemos fizestes fizeram", fut: "far", part: "feito" },
-    dizer: { presente: "digo dizes diz dizemos dizeis dizem", perfeito: "disse disseste disse dissemos dissestes disseram", fut: "dir", part: "dito" },
-    trazer: { presente: "trago trazes traz trazemos trazeis trazem", perfeito: "trouxe trouxeste trouxe trouxemos trouxestes trouxeram", fut: "trar" },
-    poder: { presente: "posso podes pode podemos podeis podem", perfeito: "pude pudeste pôde pudemos pudestes puderam" },
-    querer: { presente: "quero queres quer queremos quereis querem", perfeito: "quis quiseste quis quisemos quisestes quiseram", subjPres: "queira queiras queira queiramos queirais queiram" },
-    saber: { presente: "sei sabes sabe sabemos sabeis sabem", perfeito: "soube soubeste soube soubemos soubestes souberam", subjPres: "saiba saibas saiba saibamos saibais saibam" },
-    caber: { presente: "caibo cabes cabe cabemos cabeis cabem", perfeito: "coube coubeste coube coubemos coubestes couberam" },
-    "pôr": { presente: "ponho pões põe pomos pondes põem", perfeito: "pus puseste pôs pusemos pusestes puseram", imperfeito: "punha punhas punha púnhamos púnheis punham", part: "posto", ger: "pondo", fut: "por" },
-    ver: { presente: "vejo vês vê vemos vedes veem", perfeito: "vi viste viu vimos vistes viram", part: "visto" },
-    dar: { presente: "dou dás dá damos dais dão", perfeito: "dei deste deu demos destes deram", subjPres: "dê dês dê demos deis deem" },
-    ler: { presente: "leio lês lê lemos ledes leem", perfeito: "li leste leu lemos lestes leram" },
-    crer: { presente: "creio crês crê cremos credes creem", perfeito: "cri creste creu cremos crestes creram" },
-    rir: { presente: "rio ris ri rimos rides riem", perfeito: "ri riste riu rimos ristes riram" },
-    sorrir: { presente: "sorrio sorris sorri sorrimos sorrides sorriem", perfeito: "sorri sorriste sorriu sorrimos sorristes sorriram" },
-    sair: { presente: "saio sais sai saímos saís saem", perfeito: "saí saíste saiu saímos saístes saíram", imperfeito: "saía saías saía saíamos saíeis saíam", part: "saído" },
-    cair: { presente: "caio cais cai caímos caís caem", perfeito: "caí caíste caiu caímos caístes caíram", imperfeito: "caía caías caía caíamos caíeis caíam", part: "caído" },
-    trair: { presente: "traio trais trai traímos traís traem", perfeito: "traí traíste traiu traímos traístes traíram", imperfeito: "traía traías traía traíamos traíeis traíam", part: "traído" },
-    ouvir: { presente: "ouço ouves ouve ouvimos ouvis ouvem" },
-    pedir: { presente: "peço pedes pede pedimos pedis pedem" },
-    medir: { presente: "meço medes mede medimos medis medem" },
-    perder: { presente: "perco perdes perde perdemos perdeis perdem" },
-    valer: { presente: "valho vales vale valemos valeis valem" },
-    dormir: { presente: "durmo dormes dorme dormimos dormis dormem" },
-    sentir: { presente: "sinto sentes sente sentimos sentis sentem" },
-    mentir: { presente: "minto mentes mente mentimos mentis mentem" },
-    seguir: { presente: "sigo segues segue seguimos seguis seguem" },
-    conseguir: { presente: "consigo consegues consegue conseguimos conseguis conseguem" },
-    vestir: { presente: "visto vestes veste vestimos vestis vestem" },
-    servir: { presente: "sirvo serves serve servimos servis servem" },
-    preferir: { presente: "prefiro preferes prefere preferimos preferis preferem" },
-    repetir: { presente: "repito repetes repete repetimos repetis repetem" },
-    subir: { presente: "subo sobes sobe subimos subis sobem" },
-    fugir: { presente: "fujo foges foge fugimos fugis fogem" },
-    cobrir: { presente: "cubro cobres cobre cobrimos cobris cobrem", part: "coberto" },
-    abrir: { part: "aberto" },
-    escrever: { part: "escrito" },
-    morrer: { part: "morto" },
-    ganhar: { part: "ganho" },
-    gastar: { part: "gasto" },
-    pagar: { part: "pago" },
-    aceitar: { part: "aceito" },
-    entregar: { part: "entregue" },
-    prender: { part: "preso" },
-    acender: { part: "aceso" },
-    matar: { part: "morto" },
-    odiar: { presente: "odeio odeias odeia odiamos odiais odeiam" },
-    passear: { presente: "passeio passeias passeia passeamos passeais passeiam" },
-    construir: { presente: "construo constróis constrói construímos construís constroem" },
-    destruir: { presente: "destruo destróis destrói destruímos destruís destroem" },
-    "atribuir": { presente: "atribuo atribuis atribui atribuímos atribuís atribuem", perfeito: "atribuí atribuíste atribuiu atribuímos atribuístes atribuíram" }
-  };
-  var PREFIXADOS = [["ter", ["manter", "deter", "conter", "obter", "reter", "entreter", "abster"]], ["pôr", ["propor", "compor", "dispor", "expor", "impor", "opor", "repor", "supor"]], ["ver", ["prever", "rever"]], ["fazer", ["desfazer", "refazer", "satisfazer"]], ["vir", ["convir", "intervir", "provir"]], ["dizer", ["contradizer", "desdizer"]]];
-  for (const [base, ds] of PREFIXADOS) for (const d of ds) {
-    const pre = d.slice(0, d.length - (base === "pôr" ? 3 : base.length));
-    IRR[d] = Object.fromEntries(Object.entries(IRR[base]).map(([k, v]) => [k, v.split(" ").map((w) => pre + w).join(" ")]));
-    if (base === "ter" || base === "vir") IRR[d].presente = IRR[d].presente.split(" ").map((w, i) => i === 1 ? w.replace(/ens$/, "éns") : i === 2 ? w.replace(/em$/, "ém") : w).join(" ");
-  }
-  var tipoConj = (lema) => lema === "pôr" || /por$/.test(lema) && IRR[lema] ? "er" : lema.slice(-2);
-  var raiz2 = (lema) => lema.slice(0, -2);
-  function grafia(r, suf, conj) {
-    if (conj === "ar" && /^[eé]/.test(suf)) return r.replace(/c$/, "qu").replace(/g$/, "gu").replace(/ç$/, "c");
-    if (conj !== "ar" && /^[oaá]/.test(suf)) return r.replace(/gu$/, "g").replace(/c$/, "ç").replace(/g$/, "j");
-    return r;
-  }
-  var seis = (s) => s.split(" ");
-  function formaSimples(lema, tempo, p) {
-    const irr = IRR[lema];
-    const conj = tipoConj(lema);
-    if (!irr && !SUF[conj]) return null;
-    const r = raiz2(lema === "pôr" ? "por" : lema);
-    const futBase = irr?.fut || (lema === "pôr" ? "por" : lema);
-    if (tempo === "infinitivo") return lema;
-    if (tempo === "gerúndio") return irr?.ger || (lema === "pôr" ? "pondo" : r + { ar: "ando", er: "endo", ir: "indo" }[conj]);
-    if (tempo === "particípio") return irr?.part || r + (conj === "ar" ? "ado" : "ido");
-    if (["presente", "perfeito", "imperfeito"].includes(tempo)) {
-      if (irr?.[tempo]) return seis(irr[tempo])[p];
-      const s = seis(SUF[conj][tempo])[p];
-      return grafia(r, s, conj) + s;
-    }
-    if (tempo === "futuro" || tempo === "futuro do pretérito") {
-      return futBase + (tempo === "futuro" ? seis("ei ás á emos eis ão") : seis("ia ias ia íamos íeis iam"))[p];
-    }
-    if (tempo === "subjuntivo presente") {
-      if (irr?.subjPres) return seis(irr.subjPres)[p];
-      const eu = formaSimples(lema, "presente", 0);
-      if (!eu) return null;
-      const st = eu.replace(/o$/, "");
-      const s = seis(conj === "ar" ? "e es e emos eis em" : "a as a amos ais am")[p];
-      return (conj === "ar" ? grafia(st, s, conj) : st) + s;
-    }
-    if (["subjuntivo imperfeito", "subjuntivo futuro", "mais-que-perfeito"].includes(tempo)) {
-      const eles = formaSimples(lema, "perfeito", 5);
-      if (!eles) return null;
-      const st = eles.replace(/ram$/, "");
-      const forte = !!IRR[lema]?.perfeito;
-      const acento = (s0) => s0.replace(/a$/, "á").replace(/e$/, forte ? "é" : "ê").replace(/i$/, "í").replace(/o$/, "ô");
-      if (tempo === "subjuntivo imperfeito") return (p === 3 || p === 4 ? acento(st) : st) + seis("sse sses sse ssemos sseis ssem")[p];
-      if (tempo === "subjuntivo futuro") return st + seis("r res r rmos rdes rem")[p];
-      return (p === 3 || p === 4 ? acento(st) : st) + seis("ra ras ra ramos reis ram")[p];
-    }
-    if (tempo === "imperativo") {
-      if (irr?.imper) return seis(irr.imper)[p];
-      if (p === 1) return formaSimples(lema, "presente", 1).replace(/s$/, "");
-      if (p === 4) return lema.replace(/r$/, "i");
-      return formaSimples(lema, "subjuntivo presente", p);
-    }
-    if (tempo === "infinitivo pessoal") return lema + ["", "es", "", "mos", "des", "em"][p];
-    return null;
-  }
-  var INDICE = null;
-  function indexar(lema) {
-    INDICE || (INDICE = /* @__PURE__ */ new Map());
-    for (const t of ["presente", "perfeito", "imperfeito", "mais-que-perfeito", "futuro do pretérito", "subjuntivo presente", "subjuntivo imperfeito", "gerúndio", "particípio"]) {
-      const ps = ["gerúndio", "particípio"].includes(t) ? [null] : [2, 5, 0, 3, 1];
-      for (const p of ps) {
-        const f = formaSimples(lema, t, p ?? 2);
-        if (f && !INDICE.has(f)) INDICE.set(f, { lema, tempo: t, pessoa: p });
-      }
-    }
-    if (!INDICE.has(lema)) INDICE.set(lema, { lema, tempo: "infinitivo", pessoa: null });
-  }
-  for (const l of Object.keys(IRR)) indexar(l);
-
-  // engine/src/pacotes.js
-  var VERSAO_FORMATO_PACOTE = 1;
-  var PAPEIS_PILOTO = { G: ["protagonista", "m"], M: ["mentor", "m"], B: ["aliado", "f"], B2: ["aliado", "m"], A: ["antagonista", "m"], A2: ["antagonista", "m"], X: ["figurante", "m"] };
-  var AMBIENTES = ["casa", "jardim", "ruina", "mato", "escola", "rua", "campo"];
-  var TIPOS_CENA_LUGAR = ["interior", "treino", "luta", "investigacao", "politica", "segredo", "cura", "viagem", "pausa", "conversa", "percepcao"];
-  var EIXOS_REGRAS = ["energia", "magia", "fisica", "biologia", "tecnologia", "cosmologia", "dimensoes", "cronologia"];
-  var ehTexto = (x) => typeof x === "string" && x.trim().length > 0;
-  var listaDeTextos = (x, min = 1) => Array.isArray(x) && x.length >= min && x.every(ehTexto);
-  function validarPacote(p) {
-    const E2 = [];
-    const err = (arquivo, caminho, mensagem) => E2.push({ arquivo, caminho, mensagem });
-    if (!p || typeof p !== "object") return [{ arquivo: "-", caminho: "-", mensagem: "o pacote precisa ser um objeto com um campo por arquivo (manifesto, personagens, lugares…)" }];
-    for (const a of ["manifesto", "personagens", "lugares", "poderes", "regras", "vocabulario"]) if (p[a] == null) err(a + ".json", "-", `arquivo obrigatório ausente: ${a}.json`);
-    const m = p.manifesto || {};
-    if (!/^[a-z0-9-]{2,40}$/.test(m.id || "")) err("manifesto.json", "id", 'id obrigatório: letras minúsculas, números e hífen (ex.: "jujutsu")');
-    if (!ehTexto(m.nome)) err("manifesto.json", "nome", "nome obrigatório (como o universo aparece para o leitor)");
-    if (!/^\d+\.\d+\.\d+$/.test(m.versao || "")) err("manifesto.json", "versao", "versão no formato 1.0.0");
-    if (m.formato !== VERSAO_FORMATO_PACOTE) err("manifesto.json", "formato", `formato de pacote esperado: ${VERSAO_FORMATO_PACOTE}`);
-    if (!["piloto"].includes(m.enredo)) err("manifesto.json", "enredo", 'enredo suportado nesta versão: "piloto" (esqueleto do piloto com o vocabulário do pacote)');
-    if (!ehTexto(m.energia)) err("manifesto.json", "energia", 'nome da energia do universo (ex.: "energia amaldiçoada", "mana")');
-    const elenco = Array.isArray(p.personagens) ? p.personagens : [];
-    if (!Array.isArray(p.personagens)) err("personagens.json", "-", "personagens.json deve ser uma lista");
-    const ids = /* @__PURE__ */ new Set();
-    elenco.forEach((x, i) => {
-      const c = `[${i}]`;
-      if (!ehTexto(x.id)) err("personagens.json", c + ".id", "cada personagem precisa de id");
-      else if (ids.has(x.id)) err("personagens.json", c + ".id", `id repetido: ${x.id}`);
-      else ids.add(x.id);
-      if (!ehTexto(x.nome)) err("personagens.json", c + ".nome", "cada personagem precisa de nome");
-      if (!["m", "f"].includes(x.genero)) err("personagens.json", c + ".genero", 'gênero "m" ou "f"');
-      if (!ehTexto(x.papel)) err("personagens.json", c + ".papel", "papel obrigatório (protagonista, mentor, aliado, antagonista, figurante)");
-      if (!listaDeTextos(x.tracos)) err("personagens.json", c + ".tracos", "pelo menos um traço");
-      if (!listaDeTextos(x.metas)) err("personagens.json", c + ".metas", "pelo menos uma meta");
-      if (!ehTexto(x.voz)) err("personagens.json", c + ".voz", "voz obrigatória (debochado, severo, seco, calmo, frio, formal…)");
-    });
-    if (m.enredo === "piloto") for (const [id, [papel, g]] of Object.entries(PAPEIS_PILOTO)) {
-      const x = elenco.find((y) => y.id === id);
-      if (!x) err("personagens.json", id, `o enredo "piloto" precisa do papel ${id} (${papel}, gênero ${g})`);
-      else {
-        if (x.papel !== papel) err("personagens.json", id + ".papel", `no enredo "piloto", ${id} é ${papel}`);
-        if (x.genero !== g) err("personagens.json", id + ".genero", `no enredo "piloto", ${id} tem gênero ${g} (as falas e pronomes do esqueleto dependem disso)`);
-      }
-    }
-    const lugares = Array.isArray(p.lugares) ? p.lugares : [];
-    if (lugares.length < 3) err("lugares.json", "-", "pelo menos 3 lugares");
-    const nomesL = /* @__PURE__ */ new Set();
-    lugares.forEach((l, i) => {
-      const c = `[${i}]`;
-      if (!ehTexto(l.nome)) err("lugares.json", c + ".nome", "lugar sem nome");
-      nomesL.add(l.nome);
-      if (!Array.isArray(l.amb) || !l.amb.length || l.amb.some((a) => !AMBIENTES.includes(a))) err("lugares.json", c + ".amb", `ambiente entre: ${AMBIENTES.join(", ")}`);
-      for (const k of ["som", "cheiro", "luz", "tato"]) if (!listaDeTextos(l[k])) err("lugares.json", `${c}.${k}`, `lugar "${l.nome}" sem ${k} (lista de frases curtas)`);
-    });
-    for (const a of AMBIENTES) if (!lugares.some((l) => l.amb?.includes(a)) && m.enredo === "piloto") err("lugares.json", "-", `o enredo "piloto" usa um lugar de ambiente "${a}"`);
-    const pod = p.poderes || {};
-    if (!pod.tecnicas || typeof pod.tecnicas !== "object") err("poderes.json", "tecnicas", 'tecnicas: objeto com uma lista por id de personagem (e "inimigo")');
-    else for (const [k, ts] of Object.entries(pod.tecnicas)) (ts || []).forEach((t, i) => {
-      if (!ehTexto(t.nome) || !ehTexto(t.efeito) || !["ataque", "defesa", "percepcao", "cura", "movimento"].includes(t.tipo) || typeof t.custo !== "number") err("poderes.json", `tecnicas.${k}[${i}]`, "técnica precisa de nome, tipo (ataque, defesa, percepcao, cura, movimento), custo numérico e efeito");
-      if (t.sistema && !ehTexto(t.sistema)) err("poderes.json", `tecnicas.${k}[${i}].sistema`, "sistema deve ser texto");
-    });
-    if (m.enredo === "piloto" && pod.tecnicas) {
-      const g = pod.tecnicas.G || [];
-      for (const t of ["defesa", "percepcao"]) if (!g.some((x) => x.tipo === t)) err("poderes.json", "tecnicas.G", `o enredo "piloto" precisa de uma técnica de ${t} do protagonista`);
-      if (!(pod.tecnicas.inimigo || []).length) err("poderes.json", "tecnicas.inimigo", "técnicas do inimigo genérico");
-    }
-    if (!listaDeTextos(pod.inimigoGenerico)) err("poderes.json", "inimigoGenerico", 'lista de nomes do inimigo genérico ("a criatura"…)');
-    const r = p.regras || {};
-    for (const e of EIXOS_REGRAS) if (r[e] == null) err("regras.json", e, `regra ausente: ${e} (objeto com "tipo" e, se quiser, "tags")`);
-    else if (!ehTexto(r[e].tipo)) err("regras.json", e + ".tipo", `regras.${e}.tipo deve ser texto (ex.: "energia interior")`);
-    const v = p.vocabulario || {};
-    if (v.termos && typeof v.termos !== "object") err("vocabulario.json", "termos", 'termos: objeto termo-do-piloto → { "t": termo, "g": "m"|"f" }');
-    for (const [k, x] of Object.entries(v.termos || {})) if (!ehTexto(x?.t) || x.g && !["m", "f"].includes(x.g)) err("vocabulario.json", `termos["${k}"]`, 'cada termo precisa de "t" (texto) e, se mudar o gênero, "g"');
-    if (!v.figurantes || AMBIENTES.some((a) => !listaDeTextos(v.figurantes[a]))) err("vocabulario.json", "figurantes", `figurantes por ambiente (${AMBIENTES.join(", ")})`);
-    if (!v.lugaresPorCena) err("vocabulario.json", "lugaresPorCena", `lugares por tipo de cena (${TIPOS_CENA_LUGAR.join(", ")})`);
-    else for (const t of TIPOS_CENA_LUGAR) {
-      const l = v.lugaresPorCena[t];
-      if (!listaDeTextos(l)) err("vocabulario.json", `lugaresPorCena.${t}`, `lista de lugares para cenas de ${t}`);
-      else for (const n of l) if (!nomesL.has(n)) err("vocabulario.json", `lugaresPorCena.${t}`, `lugar "${n}" não existe em lugares.json`);
-    }
-    if (v.nomes && (!listaDeTextos(v.nomes.silabas, 6) || !listaDeTextos(v.nomes.finais, 2))) err("vocabulario.json", "nomes", "nomes: { silabas: [≥6], finais: [≥2] } para gerar nomes no estilo do universo");
-    (p["eventos-canonicos"] || []).forEach((e, i) => {
-      if (!ehTexto(e.id) || !Number.isInteger(e.cap) || !ehTexto(e.descricao) || !ehTexto(e.cena)) err("eventos-canonicos.json", `[${i}]`, "evento canônico precisa de id, cap (inteiro), cena (tipo de cena) e descricao");
-    });
-    const cr = p.cronologia || {};
-    if (cr.plano && (!Array.isArray(cr.plano) || cr.plano.some((x) => !ehTexto(x.titulo) || !Array.isArray(x.cenas)))) err("cronologia.json", "plano", "plano: lista de capítulos com titulo e cenas");
-    return E2;
-  }
-  var PacoteInvalido = class extends Error {
-    constructor(id, erros) {
-      super(`pacote "${id}" inválido:
-` + erros.map((e) => `  · ${e.arquivo} › ${e.caminho}: ${e.mensagem}`).join("\n"));
-      this.erros = erros;
-    }
-  };
-  function carregarPacote(p) {
-    const erros = validarPacote(p);
-    if (erros.length) throw new PacoteInvalido(p?.manifesto?.id || "?", erros);
-    const m = p.manifesto, v = p.vocabulario;
-    return {
-      id: m.id,
-      nome: m.nome,
-      versao: m.versao,
-      enredo: m.enredo,
-      energia: m.energia,
-      descricao: m.descricao || "",
-      inimigoGenerico: p.poderes.inimigoGenerico,
-      tecnicas: p.poderes.tecnicas,
-      lugares: p.lugares,
-      elenco: p.personagens,
-      figurantes: v.figurantes,
-      lugaresPorCena: v.lugaresPorCena,
-      termos: v.termos || {},
-      familia: v.familia || null,
-      nomesGerador: v.nomes || null,
-      regras: p.regras,
-      faccoes: p.faccoes || [],
-      entidades: p.entidades || [],
-      eventosCanonicos: p["eventos-canonicos"] || [],
-      plano: p.cronologia?.plano || null,
-      misterio: p.cronologia?.misterio || null,
-      origem: p
-    };
-  }
-  var DET_M2F = { o: "a", os: "as", um: "uma", uns: "umas", do: "da", dos: "das", no: "na", nos: "nas", ao: "à", aos: "às", pelo: "pela", pelos: "pelas", num: "numa", dum: "duma", este: "esta", estes: "estas", esse: "essa", esses: "essas", aquele: "aquela", aqueles: "aquelas", deste: "desta", desse: "dessa", daquele: "daquela", neste: "nesta", nesse: "nessa", naquele: "naquela", seu: "sua", seus: "suas", meu: "minha", meus: "minhas", teu: "tua", nosso: "nossa", nossos: "nossas", todo: "toda", todos: "todas", outro: "outra", outros: "outras", algum: "alguma", nenhum: "nenhuma", próprio: "própria", mesmo: "mesma", velho: "velha", novo: "nova", antigo: "antiga", primeiro: "primeira", último: "última", pequeno: "pequena", único: "única", cujo: "cuja", qualquer: "qualquer" };
-  var DET_F2M = Object.fromEntries(Object.entries(DET_M2F).map(([a, b]) => [b, a]));
-
-  // engine/src/universos.js
-  var UNIVERSOS = Object.fromEntries(Object.entries(PACOTES).sort(([a], [b]) => a === "jujutsu" ? -1 : b === "jujutsu" ? 1 : a.localeCompare(b)).map(([id, p]) => [id, carregarPacote(p)]));
-
-  // engine/src/aprendizado.js
-  var VAZIAS3 = new Set("a o as os um uma de da do das dos em na no nas nos e que se ele ela eles elas por para com sem mas foi era".split(" "));
-
-  // engine/src/memoria.js
-  var PESOS_RELEVANCIA = { sim: 0.3, imp: 0.2, emo: 0.15, ctx: 0.15, rec: 0.1, pend: 0.1 };
-  var PESOS_LEMBRANCA = Object.freeze({ ...PESOS_RELEVANCIA, sim: PESOS_RELEVANCIA.sim + PESOS_RELEVANCIA.rec, rec: 0 });
-  var VAZIAS4 = new Set("a o as os um uma de da do das dos em na no nas nos por pela pelo para com sem e ou que se mais ao à seu sua".split(" "));
-
-  // engine/src/motivos.js
-  var DESEJOS = {
-    poder: { nome: "poder", camada: "estima", passos: ["ganhar influência", "tomar decisões pelos outros", "controlar quem atrapalha"] },
-    independencia: { nome: "independência", camada: "realizacao", passos: ["decidir sozinho", "quebrar uma regra imposta", "sair de baixo de quem manda"] },
-    curiosidade: { nome: "curiosidade", camada: "realizacao", passos: ["investigar o que não entende", "perguntar a quem sabe", "testar uma ideia"] },
-    aceitacao: { nome: "aceitação", camada: "pertencimento", passos: ["ser aprovado", "evitar a crítica", "agradar quem importa"] },
-    ordem: { nome: "ordem", camada: "seguranca", passos: ["seguir a regra", "manter as coisas no lugar", "planejar antes de agir"] },
-    poupanca: { nome: "poupar e juntar", camada: "seguranca", passos: ["juntar recursos", "cobrar o que é devido", "não desperdiçar"] },
-    honra: { nome: "honra", camada: "estima", passos: ["cumprir a palavra", "defender o nome", "pagar uma dívida"] },
-    idealismo: { nome: "idealismo", camada: "realizacao", passos: ["mudar o que é injusto", "convencer os outros", "sacrificar-se por uma causa"] },
-    contato: { nome: "contato social", camada: "pertencimento", passos: ["fazer amigos", "passar tempo junto", "não ficar sozinho"] },
-    familia: { nome: "família", camada: "pertencimento", passos: ["proteger os seus", "cuidar de quem depende dele", "reunir quem se separou"] },
-    status: { nome: "status", camada: "estima", passos: ["ser reconhecido", "subir de posição", "mostrar o que vale"] },
-    vinganca: { nome: "vingança", camada: "estima", passos: ["descobrir quem fez", "encontrar", "confrontar", "fazer pagar"] },
-    romance: { nome: "romance", camada: "pertencimento", passos: ["aproximar-se", "declarar-se", "ficar junto"] },
-    comer: { nome: "comer", camada: "sobrevivencia", passos: ["conseguir comida", "dividir a mesa"] },
-    exercicio: { nome: "exercício físico", camada: "sobrevivencia", passos: ["treinar o corpo", "superar o próprio limite"] },
-    tranquilidade: { nome: "tranquilidade", camada: "seguranca", passos: ["evitar o perigo", "fugir do conflito", "achar um lugar seguro"] }
-  };
-
-  // engine/src/discurso.js
-  var CONECTIVOS = {
-    mas: ["contraste", "concessao"],
-    "porém": ["contraste", "concessao"],
-    "no entanto": ["contraste", "concessao"],
-    entretanto: ["contraste", "concessao"],
-    contudo: ["contraste", "concessao"],
-    "só que": ["contraste"],
-    "mesmo assim": ["concessao"],
-    "ainda assim": ["concessao"],
-    "apesar disso": ["concessao"],
-    "por isso": ["consequencia"],
-    portanto: ["consequencia", "resolucao"],
-    "com isso": ["consequencia", "resolucao"],
-    "por causa disso": ["consequencia"],
-    "daí": ["consequencia"],
-    porque: ["causa", "explicacao", "justificativa"],
-    pois: ["causa", "explicacao", "justificativa"],
-    afinal: ["justificativa", "explicacao"],
-    "por exemplo": ["exemplificacao"],
-    "ou seja": ["explicacao", "elaboracao"],
-    "de fato": ["evidencia", "elaboracao"],
-    "além disso": ["elaboracao"],
-    "aliás": ["elaboracao"],
-    "por fim": ["resolucao"],
-    enfim: ["resolucao"],
-    "no fim": ["resolucao"],
-    "enquanto isso": ["sequencia"],
-    "ao mesmo tempo": ["sequencia"]
-  };
-  var RE_CON = new RegExp(`^(${Object.keys(CONECTIVOS).sort((a, b) => b.length - a.length).join("|")})\\b,?\\s*`, "i");
-
-  // engine/src/semantica.js
-  var CLASSE_VERBO = {};
-  var grupo = (c, ws) => {
-    for (const w of ws.split(" ")) CLASSE_VERBO[w] = c;
-  };
-  grupo("olhar", "olhar observar fitar encarar espiar mirar contemplar vigiar examinar estudar");
-  grupo("pegar", "pegar segurar apanhar agarrar erguer recolher levantar tomar");
-  grupo("largar", "largar soltar devolver pousar deixar abandonar");
-  grupo("deslocar", "andar caminhar atravessar seguir ir voltar avançar contornar percorrer");
-  grupo("apoiar", "sentar encostar apoiar recostar");
-  grupo("respirar", "suspirar respirar bufar");
-  grupo("rir", "rir sorrir gargalhar");
-  grupo("pensar", "pensar lembrar imaginar refletir recordar");
-  grupo("esperar", "esperar aguardar");
-  grupo("tocar", "tocar alisar roçar acariciar apertar");
-  grupo("limpar", "limpar esfregar varrer espanar polir");
-  grupo("arrumar", "arrumar endireitar ajeitar organizar dobrar");
-  grupo("girar", "girar virar rodar revirar");
-  grupo("ouvir", "ouvir escutar");
-  var CLASSE_NOME = {};
-  for (const [c, ws] of Object.entries({ janela: "janela vidraça", porta: "porta portão", vela: "vela lamparina lanterna", livro: "livro caderno diário", copo: "copo xícara caneca", chao: "chão piso assoalho" })) for (const w of ws.split(" ")) CLASSE_NOME[w] = c;
-  var VAZIAS5 = new Set("o a os as um uma uns umas de do da dos das em no na nos nas para pra com por pelo pela ao à e que se ele ela sua seu suas seus lhe mais muito pouco bem mal só já não sem até sobre entre como quando onde".split(" "));
-
-  // engine/src/arcos.js
-  var FORMAS2 = {
-    ascensao: { nome: "Ascensão", descricao: "da má à boa sorte", f: (t) => -Math.cos(Math.PI * t) },
-    declinio: { nome: "Declínio", descricao: "da boa à má sorte (tragédia)", f: (t) => Math.cos(Math.PI * t) },
-    icaro: { nome: "Ícaro", descricao: "sobe e depois cai", f: (t) => -Math.cos(2 * Math.PI * t) },
-    edipo: { nome: "Édipo", descricao: "cai, sobe e cai de novo", f: (t) => Math.cos(3 * Math.PI * t) },
-    cinderela: { nome: "Cinderela", descricao: "sobe, cai e sobe", f: (t) => -Math.cos(3 * Math.PI * t) },
-    homemNoBuraco: { nome: "Homem no buraco", descricao: "cai e depois sobe", f: (t) => Math.cos(2 * Math.PI * t) }
-  };
-  var NOMES_FORMAS = Object.keys(FORMAS2);
-
-  // engine/src/afeto.js
-  var EMOCOES3 = {
-    alegria: { nome: "alegria", fam: "evento", pad: [0.8, 0.5, 0.4], adj: "contente" },
-    tristeza: { nome: "tristeza", fam: "evento", pad: [-0.7, -0.3, -0.4], adj: "triste" },
-    esperanca: { nome: "esperança", fam: "evento", pad: [0.5, 0.2, 0.1], adj: "esperançoso" },
-    medo: { nome: "medo", fam: "evento", pad: [-0.7, 0.7, -0.6], adj: "com medo" },
-    alivio: { nome: "alívio", fam: "evento", pad: [0.6, -0.4, 0.2], adj: "aliviado" },
-    decepcao: { nome: "decepção", fam: "evento", pad: [-0.6, -0.2, -0.3], adj: "decepcionado" },
-    frustracao: { nome: "frustração", fam: "evento", pad: [-0.5, 0.5, 0.1], adj: "frustrado" },
-    surpresa: { nome: "surpresa", fam: "evento", pad: [0.1, 0.8, 0], adj: "surpreso" },
-    determinacao: { nome: "teimosia", fam: "evento", pad: [0.2, 0.6, 0.6], adj: "decidido" },
-    orgulho: { nome: "orgulho", fam: "agente", pad: [0.6, 0.4, 0.6], adj: "orgulhoso" },
-    vergonha: { nome: "vergonha", fam: "agente", pad: [-0.6, 0.4, -0.6], adj: "envergonhado" },
-    culpa: { nome: "culpa", fam: "agente", pad: [-0.6, 0.2, -0.4], adj: "culpado" },
-    admiracao: { nome: "admiração", fam: "agente", pad: [0.5, 0.3, -0.1], adj: "admirado" },
-    reprovacao: { nome: "desaprovação", fam: "agente", pad: [-0.4, 0.3, 0.3], adj: "contrariado" },
-    gratidao: { nome: "gratidão", fam: "agente", pad: [0.6, 0.2, 0.1], adj: "grato" },
-    raiva: { nome: "raiva", fam: "agente", pad: [-0.6, 0.8, 0.5], adj: "furioso" },
-    alegrarPor: { nome: "alegria pelo outro", fam: "outros", pad: [0.5, 0.3, 0.2], adj: "feliz pelo outro" },
-    pena: { nome: "pena", fam: "outros", pad: [-0.4, -0.1, 0.1], adj: "com pena" },
-    inveja: { nome: "inveja", fam: "outros", pad: [-0.5, 0.3, -0.2], adj: "com inveja" },
-    afeto: { nome: "carinho", fam: "objeto", pad: [0.6, 0.1, 0.2], adj: "tocado" },
-    aversao: { nome: "aversão", fam: "objeto", pad: [-0.5, 0.2, 0.3], adj: "enojado" }
-  };
-  var POSITIVAS = new Set(Object.keys(EMOCOES3).filter((k) => EMOCOES3[k].pad[0] > 0.15));
-  var NEGATIVAS = new Set(Object.keys(EMOCOES3).filter((k) => EMOCOES3[k].pad[0] < -0.15));
-  var PENSAMENTOS = {
-    ruminar: [
-      "A tentativa de {D} voltava inteira na cabeça de {S}, sempre parando no mesmo erro.",
-      "{S} não parava de pensar em como tinha deixado escapar a chance de {D}.",
-      "Faltou pouco para {D}, e era justamente esse pouco que não deixava {S} dormir.",
-      "{S} repassou a cena inteira na cabeça, procurando o momento exato em que tinha errado.",
-      "Por mais que tentasse, {S} não parava de voltar ao instante em que tudo tinha desandado.",
-      "{S} contou de novo, um por um, os erros daquela tarde, como quem confere uma conta.",
-      "A cena voltava inteira toda vez que {S} fechava os olhos, sempre parando no mesmo ponto.",
-      "{S} tentou pensar em outra coisa e acabou, de novo, no mesmo lugar: o erro.",
-      "Tinha alguma coisa que ele não tinha visto, e {S} revirou a memória atrás dela."
-    ],
-    contrafactual: [
-      "Se tivesse ido com mais calma, talvez tivesse conseguido {D}, pensou {S}.",
-      "Com um pouco mais de cuidado, dava para {D}; {S} tinha certeza disso agora.",
-      "Se tivesse sido mais paciente, talvez tivesse dado certo, pensou {S}.",
-      "E se tivesse esperado um segundo a mais? A pergunta não largava {S}.",
-      "Havia um jeito melhor de ter feito aquilo, e {S} só conseguia enxergar agora, tarde demais.",
-      "Bastava uma escolha diferente, uma só, pensou {S}, e o dia teria outro fim.",
-      "Bastava ter prestado atenção no lugar certo, {S} disse a si mesmo, e a culpa pesou de novo."
-    ],
-    planejar: [
-      "{S} começou a pensar no que ainda faltava para {D} de vez.",
-      "Para {D} de novo, e melhor, {S} já sabia o que mudar.",
-      "Agora que tinha conseguido {D}, {S} olhava para o passo seguinte.",
-      "Da próxima vez ia ser diferente: {S} já sabia por onde começar.",
-      "{S} guardou o que tinha funcionado, peça por peça, para usar de novo.",
-      "Agora que sabia o caminho, {S} já desenhava o próximo passo de cabeça.",
-      "O que tinha dado certo hoje podia dar certo amanhã também, se {S} não se distraísse.",
-      "{S} fez uma lista mental do que ainda faltava, curta e possível.",
-      "Ainda com o coração acelerado, {S} começou a pensar no passo seguinte."
-    ],
-    avaliar: [
-      "{S} tinha chegado perto de {D}; perto, mas não lá.",
-      "Conseguir {D} pela metade ainda era conseguir, avaliou {S}, sem muito entusiasmo.",
-      "Não tinha sido uma vitória limpa, avaliou {S}, mas era alguma coisa.",
-      "{S} pesou o que tinha ganhado e o que tinha custado, e a conta quase fechou.",
-      "Valeu a pena? {S} achou que sim, mas não teria apostado muito nisso.",
-      "Metade do caminho, pensou {S}. Só metade, mas a metade certa."
-    ],
-    duvidar: [
-      "Será que ia mesmo conseguir {D}? A dúvida acompanhou {S} pelo resto do dia.",
-      "E se não fosse capaz, no fim das contas? A pergunta voltou, mais baixa, e ficou.",
-      "{S} se perguntou, pela primeira vez, se estava mesmo no caminho certo.",
-      "Talvez os anciãos tivessem razão sobre ele, {S} pensou, e odiou o pensamento.",
-      "Uma dúvida pequena tinha entrado, e {S} sabia que dúvidas pequenas crescem."
-    ],
-    culparSe: [
-      "Se não tinha conseguido {D}, a culpa era dele, e {S} sabia.",
-      "A culpa era dele, e {S} sabia disso melhor do que ninguém.",
-      "{S} não precisava que ninguém dissesse: tinha sido ele.",
-      "Não adiantava procurar outro culpado; {S} sabia exatamente onde tinha falhado."
-    ],
-    serAmeacado: [
-      "Se não conseguia nem isso, como ia {X}?",
-      "Cada tropeço daquele tamanho deixava mais longe a ideia de {X}.",
-      "Era para {X} que ele fazia tudo aquilo, e hoje a distância tinha aumentado."
-    ],
-    serReforcado: [
-      "Era um passo pequeno, mas na direção certa: {X} parecia um pouco menos impossível.",
-      "Pela primeira vez em dias, {X} pareceu uma coisa que alguém como ele podia fazer.",
-      "No fundo, era por isso: {X}. E hoje tinha chegado um pouco mais perto."
-    ],
-    lerOutro: [
-      "{S} tentou adivinhar o que {O} queria de verdade, por trás das palavras.",
-      "Pelo jeito como {O} tinha olhado, {S} desconfiou que havia mais coisa ali.",
-      "{S} ficou pensando no que {O} não tinha dito."
-    ]
-  };
-  var TIPOS_PENSAMENTO = Object.keys(PENSAMENTOS);
-
-  // engine/src/obstaculos.js
-  var O = (classe, forca, texto, vence, falha, revela) => ({ classe, forca, ativo: classe.startsWith("A"), texto, vence, falha, revela });
-  var OBSTACULOS = {
-    treino: [
-      O("P4", 2, "O cansaço chegou antes da técnica: as mãos já não obedeciam direito.", { superar: "insistiu mais uma vez, e depois outra, até o corpo ceder primeiro", aceitar: "parou, respirou e recomeçou mais devagar" }, "o cansaço ganhou dessa vez", "teimosia"),
-      O("P3", 2, "A técnica tinha um limite que ninguém explicava: passava de certo ponto e se desfazia.", { contornar: "mudou o jeito de segurar a energia, em vez de forçar mais", aceitar: "trabalhou dentro do limite e o empurrou só um pouco" }, "o limite continuou onde estava", "inteligência"),
-      O("P4", 2, "O medo de errar diante do professor travava cada movimento.", { superar: "fingiu que ninguém olhava e fez assim mesmo", aceitar: "errou na frente de todos e continuou" }, "o medo segurou as mãos dele", "orgulho"),
-      O("A3", 2, "Yaga proibiu o exercício mais perigoso, para o próprio bem dele.", { contornar: "treinou a parte permitida até ela virar a proibida", superar: "provou que aguentava, e Yaga cedeu um palmo" }, "a proibição ficou de pé", "respeito")
-    ],
-    investigacao: [
-      O("P1", 2, "A porta do arquivo estava trancada, e a chave ficava com o conselho.", { contornar: "entrou pela janela dos fundos, que ninguém lembrava de fechar", superar: "esperou a troca dos guardas e passou" }, "a porta continuou fechada", "ousadia"),
-      O("P5", 2, "Os registros tinham páginas arrancadas, justo nos anos que importavam.", { contornar: "achou a mesma informação nas contas da cozinha", superar: "reconstruiu as datas pelas marcas que sobraram" }, "as páginas que faltavam levaram a resposta", "paciência"),
-      O("P5", 3, "Todo mundo que sabia de alguma coisa tinha motivo para mentir.", { contornar: "comparou as mentiras e achou o ponto em que elas não batiam", superar: "pressionou o mais fraco até ele falar" }, "as mentiras se sustentaram", "astúcia"),
-      O("A4", 2, "O clã vigiava cada passo do herdeiro fora do horário.", { contornar: "usou a hora do banho dos guardas", superar: "saiu à vista de todos, como se tivesse permissão" }, "os vigias o mandaram de volta", "audácia")
-    ],
-    percepcao: [O("P6", 1, "Um barulho no corredor quebrou a concentração bem na hora.", { superar: "fechou os olhos e voltou a procurar o fio da energia" }, "a concentração não voltou", "foco")],
-    conversa: [
-      O("P4", 2, "As palavras certas não vinham: falar do que sentia nunca tinha sido fácil.", { superar: "disse do jeito torto mesmo", contornar: "falou de outra coisa até chegar onde queria" }, "a conversa ficou na superfície", "vulnerabilidade"),
-      O("A3", 2, "O outro não queria falar daquilo, e deixou isso bem claro.", { contornar: "esperou o silêncio fazer o trabalho", superar: "insistiu com cuidado" }, "a conversa não foi adiante", "paciência")
-    ],
-    pausa: [O("P2", 1, "Não havia tempo: alguém sempre chamava antes de a conversa engrenar.", { contornar: "arrumou um canto onde ninguém procurava" }, "chamaram antes da hora", "cuidado")],
-    alianca: [
-      O("P4", 2, "A desconfiança era dos dois lados, e nenhum queria ceder primeiro.", { superar: "cedeu primeiro", contornar: "propôs uma tarefa pequena, para testar" }, "cada um voltou para o seu lado", "confiança"),
-      O("A4", 2, "O clã não aprovava amizades fora da família.", { contornar: "encontrou o outro longe da casa", superar: "disse ao conselho que a escolha era dele" }, "o clã cortou o encontro", "independência")
-    ],
-    politica: [
-      O("A4", 3, "O conselho já tinha decidido antes de ouvi-lo; a reunião era só formalidade.", { contornar: "falou com cada ancião separado, antes da votação", superar: "levantou a voz na sala e obrigou todos a ouvir" }, "o conselho votou como planejado", "coragem"),
-      O("P3", 3, "A tradição dizia que um herdeiro daquela idade não tinha voz.", { contornar: "usou uma regra mais antiga ainda", superar: "quebrou a tradição diante de todos" }, "a tradição falou mais alto", "rebeldia")
-    ],
-    segredo: [O("P5", 2, "Guardar o segredo exigia mentir para quem ele gostava.", { aceitar: "mentiu, e o gosto ruim ficou", contornar: "contou só a metade verdadeira" }, "o segredo escapou", "lealdade")],
-    proposta: [O("A1", 2, "Geto sabia exatamente o que dizer, e cada palavra fazia sentido.", { superar: "segurou a recusa mesmo sem ter resposta melhor", contornar: "mudou de assunto antes de ceder" }, "a ideia ficou plantada", "convicção")],
-    ameaca: [O("A1", 2, "A ameaça vinha de alguém que tinha poder para cumpri-la.", { superar: "não abaixou os olhos", contornar: "deixou o outro acreditar que tinha vencido" }, "a ameaça fez efeito", "firmeza")],
-    luta: [
-      O("A1", 3, "O inimigo era mais rápido do que qualquer coisa que ele já tinha visto.", { superar: "aguentou até achar o ritmo do outro", contornar: "mudou o terreno para onde a velocidade não ajudava" }, "a velocidade do outro decidiu", "coragem"),
-      O("P1", 2, "O lugar era estreito demais para usar a técnica sem derrubar tudo.", { contornar: "atraiu o inimigo para o pátio", aceitar: "lutou pequeno, sem a técnica grande" }, "o espaço apertado o prendeu", "controle")
-    ],
-    portal: [
-      O("P3", 3, "A fenda não obedecia a regra nenhuma conhecida.", { contornar: "observou até achar um padrão nas aberturas", superar: "forçou os Seis Olhos até doer" }, "a fenda fechou sem explicação", "curiosidade"),
-      O("P2", 2, "Faltava energia para manter a passagem aberta mais que um instante.", { contornar: "dividiu o esforço com os outros", superar: "gastou tudo o que tinha" }, "a energia acabou antes", "sacrifício")
-    ],
-    viagem: [
-      O("P1", 2, "A chuva transformou a estrada num rio de lama.", { superar: "seguiu a pé, com a água pela canela", contornar: "cortou caminho pelo morro" }, "a estrada os fez voltar", "persistência"),
-      O("P2", 1, "O dinheiro não dava para a passagem de todos.", { contornar: "trocou um favor pela viagem", aceitar: "dividiu a viagem em duas levas" }, "alguém ficou para trás", "generosidade")
-    ],
-    cura: [O("P4", 2, "Ele não queria admitir o quanto estava machucado.", { superar: "deixou Shoko ver o ferimento inteiro", aceitar: "admitiu, a contragosto" }, "o ferimento piorou escondido", "orgulho")]
-  };
-
   // engine/src/catalogos/vocab.js
   var L2 = (s) => s.trim().split(/\s*;\s*/).filter(Boolean).map((x) => {
     const [w, g, n] = x.split("|");
@@ -8793,6 +8290,26 @@ N11.extincao 0.5: sumir desaparecer
     return { nome, total, item, amostrar, sortear: sortear2, esquemasDe, contar, genericos: prep.length };
   }
 
+  // engine/src/motivos.js
+  var DESEJOS = {
+    poder: { nome: "poder", camada: "estima", passos: ["ganhar influência", "tomar decisões pelos outros", "controlar quem atrapalha"] },
+    independencia: { nome: "independência", camada: "realizacao", passos: ["decidir sozinho", "quebrar uma regra imposta", "sair de baixo de quem manda"] },
+    curiosidade: { nome: "curiosidade", camada: "realizacao", passos: ["investigar o que não entende", "perguntar a quem sabe", "testar uma ideia"] },
+    aceitacao: { nome: "aceitação", camada: "pertencimento", passos: ["ser aprovado", "evitar a crítica", "agradar quem importa"] },
+    ordem: { nome: "ordem", camada: "seguranca", passos: ["seguir a regra", "manter as coisas no lugar", "planejar antes de agir"] },
+    poupanca: { nome: "poupar e juntar", camada: "seguranca", passos: ["juntar recursos", "cobrar o que é devido", "não desperdiçar"] },
+    honra: { nome: "honra", camada: "estima", passos: ["cumprir a palavra", "defender o nome", "pagar uma dívida"] },
+    idealismo: { nome: "idealismo", camada: "realizacao", passos: ["mudar o que é injusto", "convencer os outros", "sacrificar-se por uma causa"] },
+    contato: { nome: "contato social", camada: "pertencimento", passos: ["fazer amigos", "passar tempo junto", "não ficar sozinho"] },
+    familia: { nome: "família", camada: "pertencimento", passos: ["proteger os seus", "cuidar de quem depende dele", "reunir quem se separou"] },
+    status: { nome: "status", camada: "estima", passos: ["ser reconhecido", "subir de posição", "mostrar o que vale"] },
+    vinganca: { nome: "vingança", camada: "estima", passos: ["descobrir quem fez", "encontrar", "confrontar", "fazer pagar"] },
+    romance: { nome: "romance", camada: "pertencimento", passos: ["aproximar-se", "declarar-se", "ficar junto"] },
+    comer: { nome: "comer", camada: "sobrevivencia", passos: ["conseguir comida", "dividir a mesa"] },
+    exercicio: { nome: "exercício físico", camada: "sobrevivencia", passos: ["treinar o corpo", "superar o próprio limite"] },
+    tranquilidade: { nome: "tranquilidade", camada: "seguranca", passos: ["evitar o perigo", "fugir do conflito", "achar um lugar seguro"] }
+  };
+
   // engine/src/catalogos/index.js
   var M = (desejo, orientacao, tipo, dominio, plano, sucesso, fracasso, opostos, lista5) => lista5.map(([gen, alvo], k) => ({ id: `${desejo}.${orientacao}.${k}`, gen, meta: { desejo, camada: DESEJOS[desejo]?.camada, orientacao, tipo, dominio, plano: Array.isArray(plano) ? plano[k] : plano, sucesso, fracasso, opostos, alvo } }));
   var MOTIVOS2 = [
@@ -8965,47 +8482,47 @@ N11.extincao 0.5: sumir desaparecer
   };
   var CENA_DA_OPERACAO = { descobrir: "investigacao", deslocar: "viagem", obter: "segredo", convencer: "conversa", negociar: "alianca", enfrentar: "luta", preparar: "treino", esconder: "segredo", revelar: "politica", cuidar: "cura", reunir: "alianca", decidir: "decisao" };
   var OPERACOES = Object.keys(CENA_DA_OPERACAO);
-  var O2 = (classe, forca, vencer, gen) => ({ id: `${classe}.${gen.slice(0, 18)}`, gen, meta: { classe, ativo: classe.startsWith("A"), forca, vencer } });
-  var OBSTACULOS2 = [
-    O2("P1", 2, ["contornar", "superar"], "o caminho até {lugar} estava bloqueado por {um:fenomeno}"),
-    O2("P1", 3, ["superar", "aceitar"], "{lugar} ficava do outro lado {de:lugarDificil}"),
-    O2("P1", 2, ["contornar", "superar"], "a entrada {de:lugarGuarda} estava trancada por dentro"),
-    O2("P1", 2, ["contornar", "aceitar"], "{um:fenomeno} fechou as estradas que levavam {a:lugarGrande}"),
-    O2("P2", 2, ["contornar", "aceitar"], "faltava dinheiro para pagar {a:pessoa}"),
-    O2("P2", 2, ["contornar", "superar"], "era preciso {um:posse}, e não havia nenhum à mão"),
-    O2("P2", 1, ["contornar", "aceitar"], "ninguém {em:lugarGrande} ajudava sem receber antes"),
-    O2("P2", 3, ["superar", "aceitar"], "o tempo era curto: {fenomeno} chegaria antes"),
-    O2("P3", 3, ["contornar", "superar"], "a lei {de:grupo} proibia entrar {em:lugarGuarda}"),
-    O2("P3", 2, ["contornar", "aceitar"], "a tradição dizia que só {pessoaPoder} podia decidir aquilo"),
-    O2("P3", 2, ["superar", "aceitar"], "um juramento antigo {a:grupo} impedia o passo seguinte"),
-    O2("P4", 2, ["superar", "aceitar"], "o medo {de:ameaca} voltava toda noite"),
-    O2("P4", 2, ["superar", "aceitar"], "a culpa pelo que tinha acontecido {em:lugar} ainda pesava"),
-    O2("P4", 2, ["superar", "contornar"], "era difícil confiar em qualquer pessoa {de:grupo}"),
-    O2("P4", 1, ["aceitar", "superar"], "o corpo ainda não tinha se recuperado depois {de:fenomeno}"),
-    O2("P5", 2, ["contornar", "superar"], "ninguém sabia onde estava {posse}"),
-    O2("P5", 2, ["contornar", "superar"], "as únicas pistas tinham se perdido {em:fenomeno}"),
-    O2("P5", 2, ["contornar", "superar"], "{pessoa} mentia sobre o que tinha visto {em:lugar}"),
-    O2("P6", 1, ["aceitar", "contornar"], "{um:fenomeno} chegou sem aviso"),
-    O2("P6", 1, ["contornar", "aceitar"], "um mal-entendido {com:pessoa} atrasou tudo"),
-    O2("A1", 3, ["superar", "contornar"], "{ameaca} esperava {em:lugar}"),
-    O2("A1", 3, ["superar", "contornar"], "{pessoa} queria o mesmo e tinha chegado primeiro"),
-    O2("A2", 2, ["superar", "contornar"], "{laco} queria a mesma coisa e não ia ceder"),
-    O2("A3", 2, ["contornar", "superar"], "{parente} proibiu, com medo de perdê-lo"),
-    O2("A3", 2, ["superar", "contornar"], "{laco} achou a ideia perigosa demais e tentou impedir"),
-    O2("A4", 2, ["contornar", "superar"], "{grupo} ~grupo:vigiava|vigiavam~ cada passo"),
-    O2("A4", 2, ["contornar", "aceitar"], "{grupo} ~grupo:exigiu|exigiram~ uma permissão que levaria meses"),
-    O2("P1", 2, ["contornar", "superar"], "para chegar {a:lugarGuarda} era preciso passar {por:lugarDificil}"),
-    O2("P2", 2, ["contornar", "superar"], "{pessoa} {em:lugarGrande} só ajudava em troca {de:posseValiosa}"),
-    O2("P2", 2, ["aceitar", "contornar"], "a única pessoa que sabia o caminho era {pessoa}, e {pessoa2} vigiava cada passo dela"),
-    O2("P3", 2, ["contornar", "superar"], "o costume {de:lugarGrande} não deixava estrangeiros entrarem {em:lugarGuarda}"),
-    O2("P4", 2, ["superar", "aceitar"], "a lembrança {de:parente} voltava toda vez que via {um:posse}"),
-    O2("P5", 2, ["contornar", "superar"], "o mapa que levava {a:lugarGuarda} tinha se perdido {em:lugar}"),
-    O2("P5", 2, ["contornar", "superar"], "{pessoa} sabia a verdade, mas tinha medo {de:ameaca}"),
-    O2("P6", 1, ["aceitar", "contornar"], "{pessoa} o reconheceu {em:lugar} na pior hora"),
-    O2("A1", 3, ["superar", "contornar"], "{ameaca} tinha cercado {lugar}"),
-    O2("A1", 3, ["superar", "contornar"], "{pessoa} pagou {a:grupo} para impedir a passagem"),
-    O2("A3", 2, ["contornar", "superar"], "{parente} escondeu {posse} para que ele desistisse"),
-    O2("A4", 3, ["contornar", "superar"], "{grupo} ~grupo:fechou|fecharam~ {lugar} até segunda ordem")
+  var O = (classe, forca, vencer, gen) => ({ id: `${classe}.${gen.slice(0, 18)}`, gen, meta: { classe, ativo: classe.startsWith("A"), forca, vencer } });
+  var OBSTACULOS = [
+    O("P1", 2, ["contornar", "superar"], "o caminho até {lugar} estava bloqueado por {um:fenomeno}"),
+    O("P1", 3, ["superar", "aceitar"], "{lugar} ficava do outro lado {de:lugarDificil}"),
+    O("P1", 2, ["contornar", "superar"], "a entrada {de:lugarGuarda} estava trancada por dentro"),
+    O("P1", 2, ["contornar", "aceitar"], "{um:fenomeno} fechou as estradas que levavam {a:lugarGrande}"),
+    O("P2", 2, ["contornar", "aceitar"], "faltava dinheiro para pagar {a:pessoa}"),
+    O("P2", 2, ["contornar", "superar"], "era preciso {um:posse}, e não havia nenhum à mão"),
+    O("P2", 1, ["contornar", "aceitar"], "ninguém {em:lugarGrande} ajudava sem receber antes"),
+    O("P2", 3, ["superar", "aceitar"], "o tempo era curto: {fenomeno} chegaria antes"),
+    O("P3", 3, ["contornar", "superar"], "a lei {de:grupo} proibia entrar {em:lugarGuarda}"),
+    O("P3", 2, ["contornar", "aceitar"], "a tradição dizia que só {pessoaPoder} podia decidir aquilo"),
+    O("P3", 2, ["superar", "aceitar"], "um juramento antigo {a:grupo} impedia o passo seguinte"),
+    O("P4", 2, ["superar", "aceitar"], "o medo {de:ameaca} voltava toda noite"),
+    O("P4", 2, ["superar", "aceitar"], "a culpa pelo que tinha acontecido {em:lugar} ainda pesava"),
+    O("P4", 2, ["superar", "contornar"], "era difícil confiar em qualquer pessoa {de:grupo}"),
+    O("P4", 1, ["aceitar", "superar"], "o corpo ainda não tinha se recuperado depois {de:fenomeno}"),
+    O("P5", 2, ["contornar", "superar"], "ninguém sabia onde estava {posse}"),
+    O("P5", 2, ["contornar", "superar"], "as únicas pistas tinham se perdido {em:fenomeno}"),
+    O("P5", 2, ["contornar", "superar"], "{pessoa} mentia sobre o que tinha visto {em:lugar}"),
+    O("P6", 1, ["aceitar", "contornar"], "{um:fenomeno} chegou sem aviso"),
+    O("P6", 1, ["contornar", "aceitar"], "um mal-entendido {com:pessoa} atrasou tudo"),
+    O("A1", 3, ["superar", "contornar"], "{ameaca} esperava {em:lugar}"),
+    O("A1", 3, ["superar", "contornar"], "{pessoa} queria o mesmo e tinha chegado primeiro"),
+    O("A2", 2, ["superar", "contornar"], "{laco} queria a mesma coisa e não ia ceder"),
+    O("A3", 2, ["contornar", "superar"], "{parente} proibiu, com medo de perdê-lo"),
+    O("A3", 2, ["superar", "contornar"], "{laco} achou a ideia perigosa demais e tentou impedir"),
+    O("A4", 2, ["contornar", "superar"], "{grupo} ~grupo:vigiava|vigiavam~ cada passo"),
+    O("A4", 2, ["contornar", "aceitar"], "{grupo} ~grupo:exigiu|exigiram~ uma permissão que levaria meses"),
+    O("P1", 2, ["contornar", "superar"], "para chegar {a:lugarGuarda} era preciso passar {por:lugarDificil}"),
+    O("P2", 2, ["contornar", "superar"], "{pessoa} {em:lugarGrande} só ajudava em troca {de:posseValiosa}"),
+    O("P2", 2, ["aceitar", "contornar"], "a única pessoa que sabia o caminho era {pessoa}, e {pessoa2} vigiava cada passo dela"),
+    O("P3", 2, ["contornar", "superar"], "o costume {de:lugarGrande} não deixava estrangeiros entrarem {em:lugarGuarda}"),
+    O("P4", 2, ["superar", "aceitar"], "a lembrança {de:parente} voltava toda vez que via {um:posse}"),
+    O("P5", 2, ["contornar", "superar"], "o mapa que levava {a:lugarGuarda} tinha se perdido {em:lugar}"),
+    O("P5", 2, ["contornar", "superar"], "{pessoa} sabia a verdade, mas tinha medo {de:ameaca}"),
+    O("P6", 1, ["aceitar", "contornar"], "{pessoa} o reconheceu {em:lugar} na pior hora"),
+    O("A1", 3, ["superar", "contornar"], "{ameaca} tinha cercado {lugar}"),
+    O("A1", 3, ["superar", "contornar"], "{pessoa} pagou {a:grupo} para impedir a passagem"),
+    O("A3", 2, ["contornar", "superar"], "{parente} escondeu {posse} para que ele desistisse"),
+    O("A4", 3, ["contornar", "superar"], "{grupo} ~grupo:fechou|fecharam~ {lugar} até segunda ordem")
   ];
   var C = (n, nome, gen, nivel) => ({ id: `polti${n}`, gen, meta: { situacao: n, nome, nivel } });
   var CONFLITOS = [
@@ -9101,7 +8618,7 @@ N11.extincao 0.5: sumir desaparecer
   var FERIDAS = [["perdeu {parente} {em:fenomeno}", "nada do que se ama dura"], ["foi traído {por:laco}", "confiar é dar a faca para o outro"], ["cresceu {em:lugar} sem ninguém por perto", "é mais seguro não precisar de ninguém"], ["foi humilhado diante {de:grupo}", "só o poder protege da vergonha"], ["viu {lugarGrande} cair sem poder fazer nada", "quem é fraco não tem direito a nada"], ["foi expulso {de:grupo}", "nunca vai pertencer a lugar nenhum"], ["carregou a culpa pela morte {de:parente}", "não merece ser feliz"], ["foi abandonado por {parente}", "quem ama sempre vai embora"]].map(([gen, mentira], k) => ({ id: "fer" + k, gen, meta: { mentira } }));
   var CATALOGOS = {
     motivos: criarCatalogo("motivo", MOTIVOS2, { extras: [{ nome: "prazo", valores: PRAZOS }] }),
-    obstaculos: criarCatalogo("obstaculo", OBSTACULOS2),
+    obstaculos: criarCatalogo("obstaculo", OBSTACULOS),
     conflitos: criarCatalogo("conflito", CONFLITOS),
     expressoes: criarCatalogo("expressao", EXPRESSOES2, { listas: LISTAS_EMO }),
     dilemas: criarCatalogo("dilema", DILEMAS),
@@ -9110,6 +8627,492 @@ N11.extincao 0.5: sumir desaparecer
     compromissos: criarCatalogo("compromisso", COMPROMISSOS),
     feridas: criarCatalogo("ferida", FERIDAS)
   };
+
+  // engine/src/afeto.js
+  var EMOCOES3 = {
+    alegria: { nome: "alegria", fam: "evento", pad: [0.8, 0.5, 0.4], adj: "contente" },
+    tristeza: { nome: "tristeza", fam: "evento", pad: [-0.7, -0.3, -0.4], adj: "triste" },
+    esperanca: { nome: "esperança", fam: "evento", pad: [0.5, 0.2, 0.1], adj: "esperançoso" },
+    medo: { nome: "medo", fam: "evento", pad: [-0.7, 0.7, -0.6], adj: "com medo" },
+    alivio: { nome: "alívio", fam: "evento", pad: [0.6, -0.4, 0.2], adj: "aliviado" },
+    decepcao: { nome: "decepção", fam: "evento", pad: [-0.6, -0.2, -0.3], adj: "decepcionado" },
+    frustracao: { nome: "frustração", fam: "evento", pad: [-0.5, 0.5, 0.1], adj: "frustrado" },
+    surpresa: { nome: "surpresa", fam: "evento", pad: [0.1, 0.8, 0], adj: "surpreso" },
+    determinacao: { nome: "teimosia", fam: "evento", pad: [0.2, 0.6, 0.6], adj: "decidido" },
+    orgulho: { nome: "orgulho", fam: "agente", pad: [0.6, 0.4, 0.6], adj: "orgulhoso" },
+    vergonha: { nome: "vergonha", fam: "agente", pad: [-0.6, 0.4, -0.6], adj: "envergonhado" },
+    culpa: { nome: "culpa", fam: "agente", pad: [-0.6, 0.2, -0.4], adj: "culpado" },
+    admiracao: { nome: "admiração", fam: "agente", pad: [0.5, 0.3, -0.1], adj: "admirado" },
+    reprovacao: { nome: "desaprovação", fam: "agente", pad: [-0.4, 0.3, 0.3], adj: "contrariado" },
+    gratidao: { nome: "gratidão", fam: "agente", pad: [0.6, 0.2, 0.1], adj: "grato" },
+    raiva: { nome: "raiva", fam: "agente", pad: [-0.6, 0.8, 0.5], adj: "furioso" },
+    alegrarPor: { nome: "alegria pelo outro", fam: "outros", pad: [0.5, 0.3, 0.2], adj: "feliz pelo outro" },
+    pena: { nome: "pena", fam: "outros", pad: [-0.4, -0.1, 0.1], adj: "com pena" },
+    inveja: { nome: "inveja", fam: "outros", pad: [-0.5, 0.3, -0.2], adj: "com inveja" },
+    afeto: { nome: "carinho", fam: "objeto", pad: [0.6, 0.1, 0.2], adj: "tocado" },
+    aversao: { nome: "aversão", fam: "objeto", pad: [-0.5, 0.2, 0.3], adj: "enojado" }
+  };
+  var POSITIVAS = new Set(Object.keys(EMOCOES3).filter((k) => EMOCOES3[k].pad[0] > 0.15));
+  var NEGATIVAS = new Set(Object.keys(EMOCOES3).filter((k) => EMOCOES3[k].pad[0] < -0.15));
+  var PENSAMENTOS = {
+    ruminar: [
+      "A tentativa de {D} voltava inteira na cabeça de {S}, sempre parando no mesmo erro.",
+      "{S} não parava de pensar em como tinha deixado escapar a chance de {D}.",
+      "Faltou pouco para {D}, e era justamente esse pouco que não deixava {S} dormir.",
+      "{S} repassou a cena inteira na cabeça, procurando o momento exato em que tinha errado.",
+      "Por mais que tentasse, {S} não parava de voltar ao instante em que tudo tinha desandado.",
+      "{S} contou de novo, um por um, os erros daquela tarde, como quem confere uma conta.",
+      "A cena voltava inteira toda vez que {S} fechava os olhos, sempre parando no mesmo ponto.",
+      "{S} tentou pensar em outra coisa e acabou, de novo, no mesmo lugar: o erro.",
+      "Tinha alguma coisa que ele não tinha visto, e {S} revirou a memória atrás dela."
+    ],
+    contrafactual: [
+      "Se tivesse ido com mais calma, talvez tivesse conseguido {D}, pensou {S}.",
+      "Com um pouco mais de cuidado, dava para {D}; {S} tinha certeza disso agora.",
+      "Se tivesse sido mais paciente, talvez tivesse dado certo, pensou {S}.",
+      "E se tivesse esperado um segundo a mais? A pergunta não largava {S}.",
+      "Havia um jeito melhor de ter feito aquilo, e {S} só conseguia enxergar agora, tarde demais.",
+      "Bastava uma escolha diferente, uma só, pensou {S}, e o dia teria outro fim.",
+      "Bastava ter prestado atenção no lugar certo, {S} disse a si mesmo, e a culpa pesou de novo."
+    ],
+    planejar: [
+      "{S} começou a pensar no que ainda faltava para {D} de vez.",
+      "Para {D} de novo, e melhor, {S} já sabia o que mudar.",
+      "Agora que tinha conseguido {D}, {S} olhava para o passo seguinte.",
+      "Da próxima vez ia ser diferente: {S} já sabia por onde começar.",
+      "{S} guardou o que tinha funcionado, peça por peça, para usar de novo.",
+      "Agora que sabia o caminho, {S} já desenhava o próximo passo de cabeça.",
+      "O que tinha dado certo hoje podia dar certo amanhã também, se {S} não se distraísse.",
+      "{S} fez uma lista mental do que ainda faltava, curta e possível.",
+      "Ainda com o coração acelerado, {S} começou a pensar no passo seguinte."
+    ],
+    avaliar: [
+      "{S} tinha chegado perto de {D}; perto, mas não lá.",
+      "Conseguir {D} pela metade ainda era conseguir, avaliou {S}, sem muito entusiasmo.",
+      "Não tinha sido uma vitória limpa, avaliou {S}, mas era alguma coisa.",
+      "{S} pesou o que tinha ganhado e o que tinha custado, e a conta quase fechou.",
+      "Valeu a pena? {S} achou que sim, mas não teria apostado muito nisso.",
+      "Metade do caminho, pensou {S}. Só metade, mas a metade certa."
+    ],
+    duvidar: [
+      "Será que ia mesmo conseguir {D}? A dúvida acompanhou {S} pelo resto do dia.",
+      "E se não fosse capaz, no fim das contas? A pergunta voltou, mais baixa, e ficou.",
+      "{S} se perguntou, pela primeira vez, se estava mesmo no caminho certo.",
+      "Talvez os anciãos tivessem razão sobre ele, {S} pensou, e odiou o pensamento.",
+      "Uma dúvida pequena tinha entrado, e {S} sabia que dúvidas pequenas crescem."
+    ],
+    culparSe: [
+      "Se não tinha conseguido {D}, a culpa era dele, e {S} sabia.",
+      "A culpa era dele, e {S} sabia disso melhor do que ninguém.",
+      "{S} não precisava que ninguém dissesse: tinha sido ele.",
+      "Não adiantava procurar outro culpado; {S} sabia exatamente onde tinha falhado."
+    ],
+    serAmeacado: [
+      "Se não conseguia nem isso, como ia {X}?",
+      "Cada tropeço daquele tamanho deixava mais longe a ideia de {X}.",
+      "Era para {X} que ele fazia tudo aquilo, e hoje a distância tinha aumentado."
+    ],
+    serReforcado: [
+      "Era um passo pequeno, mas na direção certa: {X} parecia um pouco menos impossível.",
+      "Pela primeira vez em dias, {X} pareceu uma coisa que alguém como ele podia fazer.",
+      "No fundo, era por isso: {X}. E hoje tinha chegado um pouco mais perto."
+    ],
+    lerOutro: [
+      "{S} tentou adivinhar o que {O} queria de verdade, por trás das palavras.",
+      "Pelo jeito como {O} tinha olhado, {S} desconfiou que havia mais coisa ali.",
+      "{S} ficou pensando no que {O} não tinha dito."
+    ]
+  };
+  var TIPOS_PENSAMENTO = Object.keys(PENSAMENTOS);
+
+  // engine/src/obstaculos.js
+  var O2 = (classe, forca, texto, vence, falha, revela) => ({ classe, forca, ativo: classe.startsWith("A"), texto, vence, falha, revela });
+  var OBSTACULOS2 = {
+    treino: [
+      O2("P4", 2, "O cansaço chegou antes da técnica: as mãos já não obedeciam direito.", { superar: "insistiu mais uma vez, e depois outra, até o corpo ceder primeiro", aceitar: "parou, respirou e recomeçou mais devagar" }, "o cansaço ganhou dessa vez", "teimosia"),
+      O2("P3", 2, "A técnica tinha um limite que ninguém explicava: passava de certo ponto e se desfazia.", { contornar: "mudou o jeito de segurar a energia, em vez de forçar mais", aceitar: "trabalhou dentro do limite e o empurrou só um pouco" }, "o limite continuou onde estava", "inteligência"),
+      O2("P4", 2, "O medo de errar diante do professor travava cada movimento.", { superar: "fingiu que ninguém olhava e fez assim mesmo", aceitar: "errou na frente de todos e continuou" }, "o medo segurou as mãos dele", "orgulho"),
+      O2("A3", 2, "Yaga proibiu o exercício mais perigoso, para o próprio bem dele.", { contornar: "treinou a parte permitida até ela virar a proibida", superar: "provou que aguentava, e Yaga cedeu um palmo" }, "a proibição ficou de pé", "respeito")
+    ],
+    investigacao: [
+      O2("P1", 2, "A porta do arquivo estava trancada, e a chave ficava com o conselho.", { contornar: "entrou pela janela dos fundos, que ninguém lembrava de fechar", superar: "esperou a troca dos guardas e passou" }, "a porta continuou fechada", "ousadia"),
+      O2("P5", 2, "Os registros tinham páginas arrancadas, justo nos anos que importavam.", { contornar: "achou a mesma informação nas contas da cozinha", superar: "reconstruiu as datas pelas marcas que sobraram" }, "as páginas que faltavam levaram a resposta", "paciência"),
+      O2("P5", 3, "Todo mundo que sabia de alguma coisa tinha motivo para mentir.", { contornar: "comparou as mentiras e achou o ponto em que elas não batiam", superar: "pressionou o mais fraco até ele falar" }, "as mentiras se sustentaram", "astúcia"),
+      O2("A4", 2, "O clã vigiava cada passo do herdeiro fora do horário.", { contornar: "usou a hora do banho dos guardas", superar: "saiu à vista de todos, como se tivesse permissão" }, "os vigias o mandaram de volta", "audácia")
+    ],
+    percepcao: [O2("P6", 1, "Um barulho no corredor quebrou a concentração bem na hora.", { superar: "fechou os olhos e voltou a procurar o fio da energia" }, "a concentração não voltou", "foco")],
+    conversa: [
+      O2("P4", 2, "As palavras certas não vinham: falar do que sentia nunca tinha sido fácil.", { superar: "disse do jeito torto mesmo", contornar: "falou de outra coisa até chegar onde queria" }, "a conversa ficou na superfície", "vulnerabilidade"),
+      O2("A3", 2, "O outro não queria falar daquilo, e deixou isso bem claro.", { contornar: "esperou o silêncio fazer o trabalho", superar: "insistiu com cuidado" }, "a conversa não foi adiante", "paciência")
+    ],
+    pausa: [O2("P2", 1, "Não havia tempo: alguém sempre chamava antes de a conversa engrenar.", { contornar: "arrumou um canto onde ninguém procurava" }, "chamaram antes da hora", "cuidado")],
+    alianca: [
+      O2("P4", 2, "A desconfiança era dos dois lados, e nenhum queria ceder primeiro.", { superar: "cedeu primeiro", contornar: "propôs uma tarefa pequena, para testar" }, "cada um voltou para o seu lado", "confiança"),
+      O2("A4", 2, "O clã não aprovava amizades fora da família.", { contornar: "encontrou o outro longe da casa", superar: "disse ao conselho que a escolha era dele" }, "o clã cortou o encontro", "independência")
+    ],
+    politica: [
+      O2("A4", 3, "O conselho já tinha decidido antes de ouvi-lo; a reunião era só formalidade.", { contornar: "falou com cada ancião separado, antes da votação", superar: "levantou a voz na sala e obrigou todos a ouvir" }, "o conselho votou como planejado", "coragem"),
+      O2("P3", 3, "A tradição dizia que um herdeiro daquela idade não tinha voz.", { contornar: "usou uma regra mais antiga ainda", superar: "quebrou a tradição diante de todos" }, "a tradição falou mais alto", "rebeldia")
+    ],
+    segredo: [O2("P5", 2, "Guardar o segredo exigia mentir para quem ele gostava.", { aceitar: "mentiu, e o gosto ruim ficou", contornar: "contou só a metade verdadeira" }, "o segredo escapou", "lealdade")],
+    proposta: [O2("A1", 2, "Geto sabia exatamente o que dizer, e cada palavra fazia sentido.", { superar: "segurou a recusa mesmo sem ter resposta melhor", contornar: "mudou de assunto antes de ceder" }, "a ideia ficou plantada", "convicção")],
+    ameaca: [O2("A1", 2, "A ameaça vinha de alguém que tinha poder para cumpri-la.", { superar: "não abaixou os olhos", contornar: "deixou o outro acreditar que tinha vencido" }, "a ameaça fez efeito", "firmeza")],
+    luta: [
+      O2("A1", 3, "O inimigo era mais rápido do que qualquer coisa que ele já tinha visto.", { superar: "aguentou até achar o ritmo do outro", contornar: "mudou o terreno para onde a velocidade não ajudava" }, "a velocidade do outro decidiu", "coragem"),
+      O2("P1", 2, "O lugar era estreito demais para usar a técnica sem derrubar tudo.", { contornar: "atraiu o inimigo para o pátio", aceitar: "lutou pequeno, sem a técnica grande" }, "o espaço apertado o prendeu", "controle")
+    ],
+    portal: [
+      O2("P3", 3, "A fenda não obedecia a regra nenhuma conhecida.", { contornar: "observou até achar um padrão nas aberturas", superar: "forçou os Seis Olhos até doer" }, "a fenda fechou sem explicação", "curiosidade"),
+      O2("P2", 2, "Faltava energia para manter a passagem aberta mais que um instante.", { contornar: "dividiu o esforço com os outros", superar: "gastou tudo o que tinha" }, "a energia acabou antes", "sacrifício")
+    ],
+    viagem: [
+      O2("P1", 2, "A chuva transformou a estrada num rio de lama.", { superar: "seguiu a pé, com a água pela canela", contornar: "cortou caminho pelo morro" }, "a estrada os fez voltar", "persistência"),
+      O2("P2", 1, "O dinheiro não dava para a passagem de todos.", { contornar: "trocou um favor pela viagem", aceitar: "dividiu a viagem em duas levas" }, "alguém ficou para trás", "generosidade")
+    ],
+    cura: [O2("P4", 2, "Ele não queria admitir o quanto estava machucado.", { superar: "deixou Shoko ver o ferimento inteiro", aceitar: "admitiu, a contragosto" }, "o ferimento piorou escondido", "orgulho")]
+  };
+
+  // engine/src/morfologia.js
+  var SUF = {
+    ar: { presente: "o as a amos ais am", perfeito: "ei aste ou amos astes aram", imperfeito: "ava avas ava ávamos áveis avam" },
+    er: { presente: "o es e emos eis em", perfeito: "i este eu emos estes eram", imperfeito: "ia ias ia íamos íeis iam" },
+    ir: { presente: "o es e imos is em", perfeito: "i iste iu imos istes iram", imperfeito: "ia ias ia íamos íeis iam" }
+  };
+  var IRR = {
+    ser: { presente: "sou és é somos sois são", perfeito: "fui foste foi fomos fostes foram", imperfeito: "era eras era éramos éreis eram", subjPres: "seja sejas seja sejamos sejais sejam", part: "sido", ger: "sendo", imper: "- sê seja sejamos sede sejam" },
+    estar: { presente: "estou estás está estamos estais estão", perfeito: "estive estiveste esteve estivemos estivestes estiveram", subjPres: "esteja estejas esteja estejamos estejais estejam" },
+    ter: { presente: "tenho tens tem temos tendes têm", perfeito: "tive tiveste teve tivemos tivestes tiveram", imperfeito: "tinha tinhas tinha tínhamos tínheis tinham" },
+    haver: { presente: "hei hás há havemos haveis hão", perfeito: "houve houveste houve houvemos houvestes houveram", subjPres: "haja hajas haja hajamos hajais hajam" },
+    ir: { presente: "vou vais vai vamos ides vão", perfeito: "fui foste foi fomos fostes foram", subjPres: "vá vás vá vamos vades vão", imper: "- vai vá vamos ide vão" },
+    vir: { presente: "venho vens vem vimos vindes vêm", perfeito: "vim vieste veio viemos viestes vieram", imperfeito: "vinha vinhas vinha vínhamos vínheis vinham", part: "vindo", ger: "vindo" },
+    fazer: { presente: "faço fazes faz fazemos fazeis fazem", perfeito: "fiz fizeste fez fizemos fizestes fizeram", fut: "far", part: "feito" },
+    dizer: { presente: "digo dizes diz dizemos dizeis dizem", perfeito: "disse disseste disse dissemos dissestes disseram", fut: "dir", part: "dito" },
+    trazer: { presente: "trago trazes traz trazemos trazeis trazem", perfeito: "trouxe trouxeste trouxe trouxemos trouxestes trouxeram", fut: "trar" },
+    poder: { presente: "posso podes pode podemos podeis podem", perfeito: "pude pudeste pôde pudemos pudestes puderam" },
+    querer: { presente: "quero queres quer queremos quereis querem", perfeito: "quis quiseste quis quisemos quisestes quiseram", subjPres: "queira queiras queira queiramos queirais queiram" },
+    saber: { presente: "sei sabes sabe sabemos sabeis sabem", perfeito: "soube soubeste soube soubemos soubestes souberam", subjPres: "saiba saibas saiba saibamos saibais saibam" },
+    caber: { presente: "caibo cabes cabe cabemos cabeis cabem", perfeito: "coube coubeste coube coubemos coubestes couberam" },
+    "pôr": { presente: "ponho pões põe pomos pondes põem", perfeito: "pus puseste pôs pusemos pusestes puseram", imperfeito: "punha punhas punha púnhamos púnheis punham", part: "posto", ger: "pondo", fut: "por" },
+    ver: { presente: "vejo vês vê vemos vedes veem", perfeito: "vi viste viu vimos vistes viram", part: "visto" },
+    dar: { presente: "dou dás dá damos dais dão", perfeito: "dei deste deu demos destes deram", subjPres: "dê dês dê demos deis deem" },
+    ler: { presente: "leio lês lê lemos ledes leem", perfeito: "li leste leu lemos lestes leram" },
+    crer: { presente: "creio crês crê cremos credes creem", perfeito: "cri creste creu cremos crestes creram" },
+    rir: { presente: "rio ris ri rimos rides riem", perfeito: "ri riste riu rimos ristes riram" },
+    sorrir: { presente: "sorrio sorris sorri sorrimos sorrides sorriem", perfeito: "sorri sorriste sorriu sorrimos sorristes sorriram" },
+    sair: { presente: "saio sais sai saímos saís saem", perfeito: "saí saíste saiu saímos saístes saíram", imperfeito: "saía saías saía saíamos saíeis saíam", part: "saído" },
+    cair: { presente: "caio cais cai caímos caís caem", perfeito: "caí caíste caiu caímos caístes caíram", imperfeito: "caía caías caía caíamos caíeis caíam", part: "caído" },
+    trair: { presente: "traio trais trai traímos traís traem", perfeito: "traí traíste traiu traímos traístes traíram", imperfeito: "traía traías traía traíamos traíeis traíam", part: "traído" },
+    ouvir: { presente: "ouço ouves ouve ouvimos ouvis ouvem" },
+    pedir: { presente: "peço pedes pede pedimos pedis pedem" },
+    medir: { presente: "meço medes mede medimos medis medem" },
+    perder: { presente: "perco perdes perde perdemos perdeis perdem" },
+    valer: { presente: "valho vales vale valemos valeis valem" },
+    dormir: { presente: "durmo dormes dorme dormimos dormis dormem" },
+    sentir: { presente: "sinto sentes sente sentimos sentis sentem" },
+    mentir: { presente: "minto mentes mente mentimos mentis mentem" },
+    seguir: { presente: "sigo segues segue seguimos seguis seguem" },
+    conseguir: { presente: "consigo consegues consegue conseguimos conseguis conseguem" },
+    vestir: { presente: "visto vestes veste vestimos vestis vestem" },
+    servir: { presente: "sirvo serves serve servimos servis servem" },
+    preferir: { presente: "prefiro preferes prefere preferimos preferis preferem" },
+    repetir: { presente: "repito repetes repete repetimos repetis repetem" },
+    subir: { presente: "subo sobes sobe subimos subis sobem" },
+    fugir: { presente: "fujo foges foge fugimos fugis fogem" },
+    cobrir: { presente: "cubro cobres cobre cobrimos cobris cobrem", part: "coberto" },
+    abrir: { part: "aberto" },
+    escrever: { part: "escrito" },
+    morrer: { part: "morto" },
+    ganhar: { part: "ganho" },
+    gastar: { part: "gasto" },
+    pagar: { part: "pago" },
+    aceitar: { part: "aceito" },
+    entregar: { part: "entregue" },
+    prender: { part: "preso" },
+    acender: { part: "aceso" },
+    matar: { part: "morto" },
+    odiar: { presente: "odeio odeias odeia odiamos odiais odeiam" },
+    passear: { presente: "passeio passeias passeia passeamos passeais passeiam" },
+    construir: { presente: "construo constróis constrói construímos construís constroem" },
+    destruir: { presente: "destruo destróis destrói destruímos destruís destroem" },
+    "atribuir": { presente: "atribuo atribuis atribui atribuímos atribuís atribuem", perfeito: "atribuí atribuíste atribuiu atribuímos atribuístes atribuíram" }
+  };
+  var PREFIXADOS = [["ter", ["manter", "deter", "conter", "obter", "reter", "entreter", "abster"]], ["pôr", ["propor", "compor", "dispor", "expor", "impor", "opor", "repor", "supor"]], ["ver", ["prever", "rever"]], ["fazer", ["desfazer", "refazer", "satisfazer"]], ["vir", ["convir", "intervir", "provir"]], ["dizer", ["contradizer", "desdizer"]]];
+  for (const [base, ds] of PREFIXADOS) for (const d of ds) {
+    const pre = d.slice(0, d.length - (base === "pôr" ? 3 : base.length));
+    IRR[d] = Object.fromEntries(Object.entries(IRR[base]).map(([k, v]) => [k, v.split(" ").map((w) => pre + w).join(" ")]));
+    if (base === "ter" || base === "vir") IRR[d].presente = IRR[d].presente.split(" ").map((w, i) => i === 1 ? w.replace(/ens$/, "éns") : i === 2 ? w.replace(/em$/, "ém") : w).join(" ");
+  }
+  var tipoConj = (lema) => lema === "pôr" || /por$/.test(lema) && IRR[lema] ? "er" : lema.slice(-2);
+  var raiz2 = (lema) => lema.slice(0, -2);
+  function grafia(r, suf, conj) {
+    if (conj === "ar" && /^[eé]/.test(suf)) return r.replace(/c$/, "qu").replace(/g$/, "gu").replace(/ç$/, "c");
+    if (conj !== "ar" && /^[oaá]/.test(suf)) return r.replace(/gu$/, "g").replace(/c$/, "ç").replace(/g$/, "j");
+    return r;
+  }
+  var seis = (s) => s.split(" ");
+  function formaSimples(lema, tempo, p) {
+    const irr = IRR[lema];
+    const conj = tipoConj(lema);
+    if (!irr && !SUF[conj]) return null;
+    const r = raiz2(lema === "pôr" ? "por" : lema);
+    const futBase = irr?.fut || (lema === "pôr" ? "por" : lema);
+    if (tempo === "infinitivo") return lema;
+    if (tempo === "gerúndio") return irr?.ger || (lema === "pôr" ? "pondo" : r + { ar: "ando", er: "endo", ir: "indo" }[conj]);
+    if (tempo === "particípio") return irr?.part || r + (conj === "ar" ? "ado" : "ido");
+    if (["presente", "perfeito", "imperfeito"].includes(tempo)) {
+      if (irr?.[tempo]) return seis(irr[tempo])[p];
+      const s = seis(SUF[conj][tempo])[p];
+      return grafia(r, s, conj) + s;
+    }
+    if (tempo === "futuro" || tempo === "futuro do pretérito") {
+      return futBase + (tempo === "futuro" ? seis("ei ás á emos eis ão") : seis("ia ias ia íamos íeis iam"))[p];
+    }
+    if (tempo === "subjuntivo presente") {
+      if (irr?.subjPres) return seis(irr.subjPres)[p];
+      const eu = formaSimples(lema, "presente", 0);
+      if (!eu) return null;
+      const st = eu.replace(/o$/, "");
+      const s = seis(conj === "ar" ? "e es e emos eis em" : "a as a amos ais am")[p];
+      return (conj === "ar" ? grafia(st, s, conj) : st) + s;
+    }
+    if (["subjuntivo imperfeito", "subjuntivo futuro", "mais-que-perfeito"].includes(tempo)) {
+      const eles = formaSimples(lema, "perfeito", 5);
+      if (!eles) return null;
+      const st = eles.replace(/ram$/, "");
+      const forte = !!IRR[lema]?.perfeito;
+      const acento = (s0) => s0.replace(/a$/, "á").replace(/e$/, forte ? "é" : "ê").replace(/i$/, "í").replace(/o$/, "ô");
+      if (tempo === "subjuntivo imperfeito") return (p === 3 || p === 4 ? acento(st) : st) + seis("sse sses sse ssemos sseis ssem")[p];
+      if (tempo === "subjuntivo futuro") return st + seis("r res r rmos rdes rem")[p];
+      return (p === 3 || p === 4 ? acento(st) : st) + seis("ra ras ra ramos reis ram")[p];
+    }
+    if (tempo === "imperativo") {
+      if (irr?.imper) return seis(irr.imper)[p];
+      if (p === 1) return formaSimples(lema, "presente", 1).replace(/s$/, "");
+      if (p === 4) return lema.replace(/r$/, "i");
+      return formaSimples(lema, "subjuntivo presente", p);
+    }
+    if (tempo === "infinitivo pessoal") return lema + ["", "es", "", "mos", "des", "em"][p];
+    return null;
+  }
+  var INDICE = null;
+  function indexar(lema) {
+    INDICE || (INDICE = /* @__PURE__ */ new Map());
+    for (const t of ["presente", "perfeito", "imperfeito", "mais-que-perfeito", "futuro do pretérito", "subjuntivo presente", "subjuntivo imperfeito", "gerúndio", "particípio"]) {
+      const ps = ["gerúndio", "particípio"].includes(t) ? [null] : [2, 5, 0, 3, 1];
+      for (const p of ps) {
+        const f = formaSimples(lema, t, p ?? 2);
+        if (f && !INDICE.has(f)) INDICE.set(f, { lema, tempo: t, pessoa: p });
+      }
+    }
+    if (!INDICE.has(lema)) INDICE.set(lema, { lema, tempo: "infinitivo", pessoa: null });
+  }
+  for (const l of Object.keys(IRR)) indexar(l);
+
+  // engine/src/discurso.js
+  var CONECTIVOS = {
+    mas: ["contraste", "concessao"],
+    "porém": ["contraste", "concessao"],
+    "no entanto": ["contraste", "concessao"],
+    entretanto: ["contraste", "concessao"],
+    contudo: ["contraste", "concessao"],
+    "só que": ["contraste"],
+    "mesmo assim": ["concessao"],
+    "ainda assim": ["concessao"],
+    "apesar disso": ["concessao"],
+    "por isso": ["consequencia"],
+    portanto: ["consequencia", "resolucao"],
+    "com isso": ["consequencia", "resolucao"],
+    "por causa disso": ["consequencia"],
+    "daí": ["consequencia"],
+    porque: ["causa", "explicacao", "justificativa"],
+    pois: ["causa", "explicacao", "justificativa"],
+    afinal: ["justificativa", "explicacao"],
+    "por exemplo": ["exemplificacao"],
+    "ou seja": ["explicacao", "elaboracao"],
+    "de fato": ["evidencia", "elaboracao"],
+    "além disso": ["elaboracao"],
+    "aliás": ["elaboracao"],
+    "por fim": ["resolucao"],
+    enfim: ["resolucao"],
+    "no fim": ["resolucao"],
+    "enquanto isso": ["sequencia"],
+    "ao mesmo tempo": ["sequencia"]
+  };
+  var RE_CON = new RegExp(`^(${Object.keys(CONECTIVOS).sort((a, b) => b.length - a.length).join("|")})\\b,?\\s*`, "i");
+
+  // engine/src/arcos.js
+  var FORMAS2 = {
+    ascensao: { nome: "Ascensão", descricao: "da má à boa sorte", f: (t) => -Math.cos(Math.PI * t) },
+    declinio: { nome: "Declínio", descricao: "da boa à má sorte (tragédia)", f: (t) => Math.cos(Math.PI * t) },
+    icaro: { nome: "Ícaro", descricao: "sobe e depois cai", f: (t) => -Math.cos(2 * Math.PI * t) },
+    edipo: { nome: "Édipo", descricao: "cai, sobe e cai de novo", f: (t) => Math.cos(3 * Math.PI * t) },
+    cinderela: { nome: "Cinderela", descricao: "sobe, cai e sobe", f: (t) => -Math.cos(3 * Math.PI * t) },
+    homemNoBuraco: { nome: "Homem no buraco", descricao: "cai e depois sobe", f: (t) => Math.cos(2 * Math.PI * t) }
+  };
+  var NOMES_FORMAS = Object.keys(FORMAS2);
+
+  // engine/src/semantica.js
+  var CLASSE_VERBO = {};
+  var grupo = (c, ws) => {
+    for (const w of ws.split(" ")) CLASSE_VERBO[w] = c;
+  };
+  grupo("olhar", "olhar observar fitar encarar espiar mirar contemplar vigiar examinar estudar");
+  grupo("pegar", "pegar segurar apanhar agarrar erguer recolher levantar tomar");
+  grupo("largar", "largar soltar devolver pousar deixar abandonar");
+  grupo("deslocar", "andar caminhar atravessar seguir ir voltar avançar contornar percorrer");
+  grupo("apoiar", "sentar encostar apoiar recostar");
+  grupo("respirar", "suspirar respirar bufar");
+  grupo("rir", "rir sorrir gargalhar");
+  grupo("pensar", "pensar lembrar imaginar refletir recordar");
+  grupo("esperar", "esperar aguardar");
+  grupo("tocar", "tocar alisar roçar acariciar apertar");
+  grupo("limpar", "limpar esfregar varrer espanar polir");
+  grupo("arrumar", "arrumar endireitar ajeitar organizar dobrar");
+  grupo("girar", "girar virar rodar revirar");
+  grupo("ouvir", "ouvir escutar");
+  var CLASSE_NOME = {};
+  for (const [c, ws] of Object.entries({ janela: "janela vidraça", porta: "porta portão", vela: "vela lamparina lanterna", livro: "livro caderno diário", copo: "copo xícara caneca", chao: "chão piso assoalho" })) for (const w of ws.split(" ")) CLASSE_NOME[w] = c;
+  var VAZIAS3 = new Set("o a os as um uma uns umas de do da dos das em no na nos nas para pra com por pelo pela ao à e que se ele ela sua seu suas seus lhe mais muito pouco bem mal só já não sem até sobre entre como quando onde".split(" "));
+
+  // engine/src/pacotes.js
+  var VERSAO_FORMATO_PACOTE = 1;
+  var PAPEIS_PILOTO = { G: ["protagonista", "m"], M: ["mentor", "m"], B: ["aliado", "f"], B2: ["aliado", "m"], A: ["antagonista", "m"], A2: ["antagonista", "m"], X: ["figurante", "m"] };
+  var AMBIENTES = ["casa", "jardim", "ruina", "mato", "escola", "rua", "campo"];
+  var TIPOS_CENA_LUGAR = ["interior", "treino", "luta", "investigacao", "politica", "segredo", "cura", "viagem", "pausa", "conversa", "percepcao"];
+  var EIXOS_REGRAS = ["energia", "magia", "fisica", "biologia", "tecnologia", "cosmologia", "dimensoes", "cronologia"];
+  var ehTexto = (x) => typeof x === "string" && x.trim().length > 0;
+  var listaDeTextos = (x, min = 1) => Array.isArray(x) && x.length >= min && x.every(ehTexto);
+  function validarPacote(p) {
+    const E2 = [];
+    const err = (arquivo, caminho, mensagem) => E2.push({ arquivo, caminho, mensagem });
+    if (!p || typeof p !== "object") return [{ arquivo: "-", caminho: "-", mensagem: "o pacote precisa ser um objeto com um campo por arquivo (manifesto, personagens, lugares…)" }];
+    for (const a of ["manifesto", "personagens", "lugares", "poderes", "regras", "vocabulario"]) if (p[a] == null) err(a + ".json", "-", `arquivo obrigatório ausente: ${a}.json`);
+    const m = p.manifesto || {};
+    if (!/^[a-z0-9-]{2,40}$/.test(m.id || "")) err("manifesto.json", "id", 'id obrigatório: letras minúsculas, números e hífen (ex.: "jujutsu")');
+    if (!ehTexto(m.nome)) err("manifesto.json", "nome", "nome obrigatório (como o universo aparece para o leitor)");
+    if (!/^\d+\.\d+\.\d+$/.test(m.versao || "")) err("manifesto.json", "versao", "versão no formato 1.0.0");
+    if (m.formato !== VERSAO_FORMATO_PACOTE) err("manifesto.json", "formato", `formato de pacote esperado: ${VERSAO_FORMATO_PACOTE}`);
+    if (!["piloto"].includes(m.enredo)) err("manifesto.json", "enredo", 'enredo suportado nesta versão: "piloto" (esqueleto do piloto com o vocabulário do pacote)');
+    if (!ehTexto(m.energia)) err("manifesto.json", "energia", 'nome da energia do universo (ex.: "energia amaldiçoada", "mana")');
+    const elenco = Array.isArray(p.personagens) ? p.personagens : [];
+    if (!Array.isArray(p.personagens)) err("personagens.json", "-", "personagens.json deve ser uma lista");
+    const ids = /* @__PURE__ */ new Set();
+    elenco.forEach((x, i) => {
+      const c = `[${i}]`;
+      if (!ehTexto(x.id)) err("personagens.json", c + ".id", "cada personagem precisa de id");
+      else if (ids.has(x.id)) err("personagens.json", c + ".id", `id repetido: ${x.id}`);
+      else ids.add(x.id);
+      if (!ehTexto(x.nome)) err("personagens.json", c + ".nome", "cada personagem precisa de nome");
+      if (!["m", "f"].includes(x.genero)) err("personagens.json", c + ".genero", 'gênero "m" ou "f"');
+      if (!ehTexto(x.papel)) err("personagens.json", c + ".papel", "papel obrigatório (protagonista, mentor, aliado, antagonista, figurante)");
+      if (!listaDeTextos(x.tracos)) err("personagens.json", c + ".tracos", "pelo menos um traço");
+      if (!listaDeTextos(x.metas)) err("personagens.json", c + ".metas", "pelo menos uma meta");
+      if (!ehTexto(x.voz)) err("personagens.json", c + ".voz", "voz obrigatória (debochado, severo, seco, calmo, frio, formal…)");
+    });
+    if (m.enredo === "piloto") for (const [id, [papel, g]] of Object.entries(PAPEIS_PILOTO)) {
+      const x = elenco.find((y) => y.id === id);
+      if (!x) err("personagens.json", id, `o enredo "piloto" precisa do papel ${id} (${papel}, gênero ${g})`);
+      else {
+        if (x.papel !== papel) err("personagens.json", id + ".papel", `no enredo "piloto", ${id} é ${papel}`);
+        if (x.genero !== g) err("personagens.json", id + ".genero", `no enredo "piloto", ${id} tem gênero ${g} (as falas e pronomes do esqueleto dependem disso)`);
+      }
+    }
+    const lugares = Array.isArray(p.lugares) ? p.lugares : [];
+    if (lugares.length < 3) err("lugares.json", "-", "pelo menos 3 lugares");
+    const nomesL = /* @__PURE__ */ new Set();
+    lugares.forEach((l, i) => {
+      const c = `[${i}]`;
+      if (!ehTexto(l.nome)) err("lugares.json", c + ".nome", "lugar sem nome");
+      nomesL.add(l.nome);
+      if (!Array.isArray(l.amb) || !l.amb.length || l.amb.some((a) => !AMBIENTES.includes(a))) err("lugares.json", c + ".amb", `ambiente entre: ${AMBIENTES.join(", ")}`);
+      for (const k of ["som", "cheiro", "luz", "tato"]) if (!listaDeTextos(l[k])) err("lugares.json", `${c}.${k}`, `lugar "${l.nome}" sem ${k} (lista de frases curtas)`);
+    });
+    for (const a of AMBIENTES) if (!lugares.some((l) => l.amb?.includes(a)) && m.enredo === "piloto") err("lugares.json", "-", `o enredo "piloto" usa um lugar de ambiente "${a}"`);
+    const pod = p.poderes || {};
+    if (!pod.tecnicas || typeof pod.tecnicas !== "object") err("poderes.json", "tecnicas", 'tecnicas: objeto com uma lista por id de personagem (e "inimigo")');
+    else for (const [k, ts] of Object.entries(pod.tecnicas)) (ts || []).forEach((t, i) => {
+      if (!ehTexto(t.nome) || !ehTexto(t.efeito) || !["ataque", "defesa", "percepcao", "cura", "movimento"].includes(t.tipo) || typeof t.custo !== "number") err("poderes.json", `tecnicas.${k}[${i}]`, "técnica precisa de nome, tipo (ataque, defesa, percepcao, cura, movimento), custo numérico e efeito");
+      if (t.sistema && !ehTexto(t.sistema)) err("poderes.json", `tecnicas.${k}[${i}].sistema`, "sistema deve ser texto");
+    });
+    if (m.enredo === "piloto" && pod.tecnicas) {
+      const g = pod.tecnicas.G || [];
+      for (const t of ["defesa", "percepcao"]) if (!g.some((x) => x.tipo === t)) err("poderes.json", "tecnicas.G", `o enredo "piloto" precisa de uma técnica de ${t} do protagonista`);
+      if (!(pod.tecnicas.inimigo || []).length) err("poderes.json", "tecnicas.inimigo", "técnicas do inimigo genérico");
+    }
+    if (!listaDeTextos(pod.inimigoGenerico)) err("poderes.json", "inimigoGenerico", 'lista de nomes do inimigo genérico ("a criatura"…)');
+    const r = p.regras || {};
+    for (const e of EIXOS_REGRAS) if (r[e] == null) err("regras.json", e, `regra ausente: ${e} (objeto com "tipo" e, se quiser, "tags")`);
+    else if (!ehTexto(r[e].tipo)) err("regras.json", e + ".tipo", `regras.${e}.tipo deve ser texto (ex.: "energia interior")`);
+    const v = p.vocabulario || {};
+    if (v.termos && typeof v.termos !== "object") err("vocabulario.json", "termos", 'termos: objeto termo-do-piloto → { "t": termo, "g": "m"|"f" }');
+    for (const [k, x] of Object.entries(v.termos || {})) if (!ehTexto(x?.t) || x.g && !["m", "f"].includes(x.g)) err("vocabulario.json", `termos["${k}"]`, 'cada termo precisa de "t" (texto) e, se mudar o gênero, "g"');
+    if (!v.figurantes || AMBIENTES.some((a) => !listaDeTextos(v.figurantes[a]))) err("vocabulario.json", "figurantes", `figurantes por ambiente (${AMBIENTES.join(", ")})`);
+    if (!v.lugaresPorCena) err("vocabulario.json", "lugaresPorCena", `lugares por tipo de cena (${TIPOS_CENA_LUGAR.join(", ")})`);
+    else for (const t of TIPOS_CENA_LUGAR) {
+      const l = v.lugaresPorCena[t];
+      if (!listaDeTextos(l)) err("vocabulario.json", `lugaresPorCena.${t}`, `lista de lugares para cenas de ${t}`);
+      else for (const n of l) if (!nomesL.has(n)) err("vocabulario.json", `lugaresPorCena.${t}`, `lugar "${n}" não existe em lugares.json`);
+    }
+    if (v.nomes && (!listaDeTextos(v.nomes.silabas, 6) || !listaDeTextos(v.nomes.finais, 2))) err("vocabulario.json", "nomes", "nomes: { silabas: [≥6], finais: [≥2] } para gerar nomes no estilo do universo");
+    (p["eventos-canonicos"] || []).forEach((e, i) => {
+      if (!ehTexto(e.id) || !Number.isInteger(e.cap) || !ehTexto(e.descricao) || !ehTexto(e.cena)) err("eventos-canonicos.json", `[${i}]`, "evento canônico precisa de id, cap (inteiro), cena (tipo de cena) e descricao");
+    });
+    const cr = p.cronologia || {};
+    if (cr.plano && (!Array.isArray(cr.plano) || cr.plano.some((x) => !ehTexto(x.titulo) || !Array.isArray(x.cenas)))) err("cronologia.json", "plano", "plano: lista de capítulos com titulo e cenas");
+    return E2;
+  }
+  var PacoteInvalido = class extends Error {
+    constructor(id, erros) {
+      super(`pacote "${id}" inválido:
+` + erros.map((e) => `  · ${e.arquivo} › ${e.caminho}: ${e.mensagem}`).join("\n"));
+      this.erros = erros;
+    }
+  };
+  function carregarPacote(p) {
+    const erros = validarPacote(p);
+    if (erros.length) throw new PacoteInvalido(p?.manifesto?.id || "?", erros);
+    const m = p.manifesto, v = p.vocabulario;
+    return {
+      id: m.id,
+      nome: m.nome,
+      versao: m.versao,
+      enredo: m.enredo,
+      energia: m.energia,
+      descricao: m.descricao || "",
+      inimigoGenerico: p.poderes.inimigoGenerico,
+      tecnicas: p.poderes.tecnicas,
+      lugares: p.lugares,
+      elenco: p.personagens,
+      figurantes: v.figurantes,
+      lugaresPorCena: v.lugaresPorCena,
+      termos: v.termos || {},
+      familia: v.familia || null,
+      nomesGerador: v.nomes || null,
+      regras: p.regras,
+      faccoes: p.faccoes || [],
+      entidades: p.entidades || [],
+      eventosCanonicos: p["eventos-canonicos"] || [],
+      plano: p.cronologia?.plano || null,
+      misterio: p.cronologia?.misterio || null,
+      origem: p
+    };
+  }
+  var DET_M2F = { o: "a", os: "as", um: "uma", uns: "umas", do: "da", dos: "das", no: "na", nos: "nas", ao: "à", aos: "às", pelo: "pela", pelos: "pelas", num: "numa", dum: "duma", este: "esta", estes: "estas", esse: "essa", esses: "essas", aquele: "aquela", aqueles: "aquelas", deste: "desta", desse: "dessa", daquele: "daquela", neste: "nesta", nesse: "nessa", naquele: "naquela", seu: "sua", seus: "suas", meu: "minha", meus: "minhas", teu: "tua", nosso: "nossa", nossos: "nossas", todo: "toda", todos: "todas", outro: "outra", outros: "outras", algum: "alguma", nenhum: "nenhuma", próprio: "própria", mesmo: "mesma", velho: "velha", novo: "nova", antigo: "antiga", primeiro: "primeira", último: "última", pequeno: "pequena", único: "única", cujo: "cuja", qualquer: "qualquer" };
+  var DET_F2M = Object.fromEntries(Object.entries(DET_M2F).map(([a, b]) => [b, a]));
+
+  // engine/src/dados/pacotes.js
+  var PACOTES = { "ilhas-de-sal": { "manifesto": { "id": "ilhas-de-sal", "nome": "Ilhas de Sal", "versao": "1.0.0", "formato": 1, "enredo": "piloto", "energia": "maré interior", "idioma": "pt-BR", "descricao": "Universo original de teste. Um arquipélago onde algumas famílias carregam a maré dentro do corpo e os afogados voltam como assombrações. A alma de alguém de outra vida acorda no corpo de Tomé, herdeiro da casa Valadares, aos 5 anos.", "autor": "Motor narrativo" }, "personagens": [{ "id": "G", "nome": "Tomé", "genero": "m", "papel": "protagonista", "excecoes": [{ "id": "olhos-de-sal", "permite": ["perceber", "ler"], "contra": ["escuro"], "porque": "os Olhos de Sal enxergavam a maré nas coisas, com luz ou sem ela" }], "apelidos": ["Tomezinho", "o menino de olhos cinzentos", "o herdeiro dos Valadares"], "tracos": ["debochado", "curioso", "protetor"], "metas": ["ficar mais forte", "esconder quem ele é", "proteger quem gosta", "fundar algo seu"], "voz": "debochado", "protegido": true }, { "id": "M", "nome": "Bento", "genero": "m", "papel": "mentor", "apelidos": ["o mestre de quilha", "o diretor da escola"], "tracos": ["severo", "justo"], "metas": ["formar navegantes"], "voz": "severo", "protegido": true }, { "id": "B", "nome": "Iara", "genero": "f", "papel": "aliado", "apelidos": ["a benzedeira"], "tracos": ["calma", "irônica"], "metas": ["curar quem chega ferido"], "voz": "seco", "protegido": true }, { "id": "B2", "nome": "Caio", "genero": "m", "papel": "aliado", "apelidos": ["o menino da névoa"], "tracos": ["sério", "leal"], "metas": ["proteger a irmã"], "voz": "seco", "protegido": true }, { "id": "A", "nome": "Severo", "genero": "m", "papel": "antagonista", "apelidos": ["o pregador"], "tracos": ["calmo", "manipulador"], "metas": ["mudar o mundo dos navegantes", "atrair Tomé para o seu lado"], "voz": "calmo", "protegido": true }, { "id": "A2", "nome": "Brás", "genero": "m", "papel": "antagonista", "apelidos": ["o matador sem maré"], "tracos": ["frio", "pragmático"], "metas": ["cumprir o contrato"], "voz": "frio", "protegido": true }, { "id": "X", "nome": "Anselmo", "genero": "m", "papel": "figurante", "apelidos": ["o velho conselheiro"], "tracos": ["desconfiado", "ambicioso"], "metas": ["controlar o herdeiro"], "voz": "formal" }], "lugares": [{ "nome": "solar dos Valadares", "amb": ["casa"], "curto": "o solar", "tracos": ["coberto", "habitado"], "som": ["o estalo das tábuas secas", "o vaivém das criadas pela escada", "o vento batendo nas venezianas"], "cheiro": ["sal grudado na madeira", "cera de vela", "café coado"], "luz": ["a claridade azulada das janelas altas", "o brilho dos lampiões de óleo"], "tato": ["a esteira áspera sob os pés", "o ar abafado dos corredores"] }, { "nome": "pátio das conchas", "amb": ["jardim"], "curto": "o pátio", "tracos": ["aberto", "natural"], "som": ["a água pingando da bica", "as gaivotas brigando no telhado"], "cheiro": ["maresia", "jasmim do muro"], "luz": ["o reflexo do tanque", "a sombra da amendoeira"], "tato": ["as conchas estalando sob as sandálias", "a brisa salgada da manhã"] }, { "nome": "farol abandonado", "amb": ["ruina"], "curto": "o farol", "tracos": ["coberto", "desaba"], "som": ["o mar batendo lá embaixo", "uma corrente de ferro rangendo"], "cheiro": ["ferrugem", "algas apodrecidas"], "luz": ["frestas de luz na escada em caracol", "o escuro da sala da lente"], "tato": ["o corrimão descascado", "o frio que subia das pedras"] }, { "nome": "mangue", "amb": ["mato"], "curto": "o mangue", "tracos": ["aberto", "natural"], "som": ["os caranguejos estalando na lama", "o silêncio de pássaros que fugiram"], "cheiro": ["lama quente", "folha molhada"], "luz": ["manchas de sol entre as raízes", "a névoa baixa sobre a água"], "tato": ["a lama puxando os pés", "o ar úmido e parado"] }, { "nome": "escola das marés", "amb": ["escola"], "curto": "a escola", "tracos": ["coberto", "habitado"], "som": ["o eco de golpes no galpão", "conversas abafadas no claustro"], "cheiro": ["papel úmido de cartas náuticas", "suor de treino"], "luz": ["a luz branca das claraboias", "lampiões antigos"], "tato": ["o piso liso do galpão", "o corrimão gasto"] }, { "nome": "porto velho", "amb": ["rua"], "curto": "o porto", "tracos": ["aberto", "habitado"], "som": ["sinos de barco", "o pregão dos peixeiros"], "cheiro": ["peixe frito", "piche quente"], "luz": ["os lampiões das tavernas", "o farolete de um barco chegando"], "tato": ["a garoa fina no rosto", "o calor que subia do cais"] }, { "nome": "galeria submersa", "amb": ["ruina"], "curto": "a galeria", "tracos": ["coberto", "desaba"], "som": ["ecos que voltavam errados", "água pingando nas poças"], "cheiro": ["limo", "ar parado"], "luz": ["a lanterna tremendo", "escuridão absoluta adiante"], "tato": ["as paredes frias e escorregadias", "a água fria pelos tornozelos"] }, { "nome": "praia de treino", "amb": ["campo"], "curto": "a praia de treino", "tracos": ["aberto"], "som": ["o estalo de remo contra remo", "respiração ofegante"], "cheiro": ["areia molhada", "sal"], "luz": ["o sol do meio-dia", "sombras curtas"], "tato": ["a areia batida", "o calor subindo do chão"] }], "poderes": { "tecnicas": { "G": [{ "nome": "a Calmaria", "tipo": "defesa", "custo": 8, "efeito": "tudo que vinha na direção dele perdia o embalo, como barco em mar parado, até parar a um palmo", "sistema": "maré interior" }, { "nome": "o Repuxo", "tipo": "ataque", "custo": 14, "efeito": "a água do ar se torcia e puxava tudo para um ponto", "sistema": "maré interior" }, { "nome": "a Arrebentação", "tipo": "ataque", "custo": 18, "efeito": "uma onda invisível estourava e jogava longe o que estivesse na frente", "sistema": "maré interior" }, { "nome": "os Olhos de Sal", "tipo": "percepcao", "custo": 4, "efeito": "cada fio de maré ao redor ficava visível, como correnteza desenhada no ar", "sistema": "maré interior" }], "A": [{ "nome": "um afogado chamado de volta", "tipo": "ataque", "custo": 10, "efeito": "uma forma encharcada subiu da sombra dele e avançou", "sistema": "maré interior" }, { "nome": "um cardume de assombrações", "tipo": "ataque", "custo": 14, "efeito": "dezenas de vultos molhados encheram o ar", "sistema": "maré interior" }], "A2": [{ "nome": "um arpão sem maré", "tipo": "ataque", "custo": 0, "efeito": "o golpe veio rápido demais para olhos comuns", "sistema": "força física" }, { "nome": "um ataque pelas costas", "tipo": "ataque", "custo": 0, "efeito": "ele surgiu atrás, sem deixar rastro de maré", "sistema": "força física" }], "inimigo": [{ "nome": "mãos de lodo", "tipo": "ataque", "custo": 0, "efeito": "mãos de lodo agarraram o ar onde ele estava um segundo antes", "sistema": "maré interior" }, { "nome": "um lamento de afogado", "tipo": "ataque", "custo": 0, "efeito": "um gemido grave fez o chão tremer", "sistema": "maré interior" }] }, "inimigoGenerico": ["a assombração", "o afogado", "a criatura"] }, "faccoes": [{ "id": "casa-valadares", "nome": "casa Valadares", "tipo": "família", "membros": ["G", "X"], "objetivo": "manter o poder da casa através do herdeiro" }, { "id": "escola", "nome": "escola das marés", "tipo": "escola", "membros": ["M", "B", "B2"], "objetivo": "formar navegantes" }, { "id": "devotos", "nome": "devotos do pregador", "tipo": "seita", "membros": ["A"], "objetivo": "mudar o mundo dos navegantes" }], "cronologia": { "plano": null, "misterio": { "id": "mandante", "pergunta": "quem pagou o assassino", "verdade": "X", "textoVerdade": "o mandante era o conselheiro Anselmo", "pistas": [["uma marca de mão queimada na pedra do templo", "alguém sem energia amaldiçoada esteve ali, e isso só um homem conseguia"], ["um recibo de casa de penhores com um nome falso", "o assassino tinha recebido adiantado, em dinheiro vivo"], ["um selo de cera com o brasão de um ramo do próprio clã", "o dinheiro tinha saído de dentro da família"], ["uma carta queimada pela metade, com a caligrafia de um ancião", "só três pessoas na mansão escreviam daquele jeito"], ["o livro de contas do conselho, com uma retirada sem explicação", "o mandante era o ancião Kiyoshi"]] } }, "regras": { "energia": { "tipo": "maré interior", "tags": ["interior", "finita", "água"] }, "magia": { "tipo": "técnicas herdadas", "tags": ["herdada", "técnica"] }, "fisica": { "tipo": "terrestre", "tags": ["gravidade", "espaço contínuo"] }, "biologia": { "tipo": "humana", "tags": ["humanos", "assombrações"] }, "tecnologia": { "tipo": "vela e óleo", "tags": ["barcos", "lampiões"] }, "cosmologia": { "tipo": "ilhas cercadas de névoa", "tags": ["fendas"] }, "dimensoes": { "tipo": "três dimensões", "tags": [] }, "cronologia": { "tipo": "linear", "tags": ["marés", "estações"] } }, "eventos-canonicos": [{ "id": "despertar-olhos", "cap": 2, "cena": "percepcao", "descricao": "o herdeiro enxerga a maré pelos Olhos de Sal", "obrigatorio": true }, { "id": "primeiro-afogado", "cap": 4, "cena": "luta", "descricao": "a primeira assombração cruza o caminho dele", "obrigatorio": false }], "entidades": [{ "id": "amuleto", "nome": "amuleto de búzio partido", "tipo": "objeto", "propriedades": ["assombrado"], "origem": "farol abandonado", "funcao": "pista" }, { "id": "livro-contas", "nome": "livro de contas do conselho", "tipo": "objeto", "propriedades": ["segredo"], "origem": "solar dos Valadares", "funcao": "revelação" }], "vocabulario": { "familia": "Valadares", "termos": { "clã Gojo": { "t": "casa Valadares", "g0": "m", "g": "f" }, "herdeiro dos Gojo": { "t": "herdeiro dos Valadares" }, "dos Gojo": { "t": "dos Valadares" }, "os Gojo": { "t": "os Valadares" }, "um Gojo": { "t": "um Valadares" }, "Satoru Gojo": { "t": "Tomé Valadares" }, "Gojo": { "t": "Tomé" }, "Satoru": { "t": "Tomezinho" }, "Yaga": { "t": "Bento" }, "Shoko": { "t": "Iara" }, "Megumi": { "t": "Caio" }, "Geto": { "t": "Severo" }, "Toji": { "t": "Brás" }, "Kiyoshi": { "t": "Anselmo" }, "Infinito": { "t": "Calmaria", "g0": "m", "g": "f" }, "Azul": { "t": "Repuxo" }, "Vermelho": { "t": "Arrebentação", "g0": "m", "g": "f" }, "Seis Olhos": { "t": "Olhos de Sal" }, "energia amaldiçoada": { "t": "maré interior" }, "amaldiçoada": { "t": "assombrada" }, "amaldiçoado": { "t": "assombrado" }, "amaldiçoadas": { "t": "assombradas" }, "amaldiçoados": { "t": "assombrados" }, "maldição": { "t": "assombração" }, "maldições": { "t": "assombrações" }, "maldiçõezinhas": { "t": "assombraçõezinhas" }, "feiticeiros": { "t": "navegantes" }, "feiticeiro": { "t": "navegante" }, "feiticeira": { "t": "navegante" }, "colégio jujutsu": { "t": "escola das marés", "g0": "m", "g": "f" }, "jujutsu": { "t": "das marés" }, "colégio": { "t": "escola", "g0": "m", "g": "f" }, "clãs": { "t": "casas", "g0": "m", "g": "f" }, "clã": { "t": "casa", "g0": "m", "g": "f" }, "mansão do clã Gojo": { "t": "solar dos Valadares", "g0": "f", "g": "m" }, "mansão": { "t": "solar", "g0": "f", "g": "m" }, "templo abandonado": { "t": "farol abandonado" }, "templo": { "t": "farol" }, "túnel abandonado": { "t": "galeria submersa", "g0": "m", "g": "f" }, "túnel": { "t": "galeria", "g0": "m", "g": "f" }, "floresta de bambu": { "t": "mangue", "g0": "f", "g": "m" }, "bambus": { "t": "juncos" }, "bambu": { "t": "junco" }, "jardim de pedras": { "t": "pátio das conchas" }, "cidade baixa": { "t": "porto velho", "g0": "f", "g": "m" }, "campo de treino": { "t": "praia de treino", "g0": "m", "g": "f" }, "tatame": { "t": "esteira", "g0": "m", "g": "f" }, "tatames": { "t": "esteiras", "g0": "m", "g": "f" }, "biombos": { "t": "anteparos" }, "biombo": { "t": "anteparo" }, "incenso": { "t": "cera", "g0": "m", "g": "f" }, "kimono": { "t": "camisolão" }, "lanternas": { "t": "lampiões", "g0": "f", "g": "m" }, "lanterna": { "t": "lampião", "g0": "f", "g": "m" }, "talismãs": { "t": "amuletos" }, "talismã": { "t": "amuleto" }, "cerejeiras": { "t": "amendoeiras" }, "cerejeira": { "t": "amendoeira" }, "sensei": { "t": "mestre" }, "anciãos": { "t": "conselheiros" }, "ancião": { "t": "conselheiro" }, "monge": { "t": "pregador" }, "shikigami": { "t": "afogado servo" }, "ninja": { "t": "espião" }, "incensos": { "t": "tocos de vela" }, "kimonos": { "t": "camisolões" } }, "figurantes": { "casa": ["uma criada", "um guarda da casa", "a cozinheira velha", "um mensageiro", "uma arrumadeira nova", "o despenseiro"], "jardim": ["o jardineiro", "uma lavadeira", "um aprendiz de jardineiro", "uma criada apressada"], "ruina": ["alguém", "um vulto de capa"], "mato": ["um catador de caranguejo", "um pescador", "uma velha com um samburá"], "escola": ["um aluno mais velho", "uma professora", "o porteiro", "uma aluna distraída"], "rua": ["um peixeiro", "uma mulher de xale", "um carroceiro", "um velho de boné", "um grupo de grumetes"], "campo": ["um aprendiz", "um instrutor", "um aluno cansado"] }, "lugaresPorCena": { "interior": ["solar dos Valadares", "pátio das conchas"], "treino": ["praia de treino", "pátio das conchas"], "luta": ["farol abandonado", "mangue", "galeria submersa", "porto velho"], "investigacao": ["farol abandonado", "galeria submersa", "porto velho", "mangue"], "politica": ["solar dos Valadares"], "segredo": ["solar dos Valadares"], "cura": ["escola das marés", "solar dos Valadares"], "viagem": ["mangue", "porto velho", "pátio das conchas"], "pausa": ["solar dos Valadares", "pátio das conchas", "escola das marés"], "conversa": ["pátio das conchas", "escola das marés", "solar dos Valadares"], "percepcao": ["pátio das conchas", "solar dos Valadares"] }, "nomes": { "silabas": ["ma", "ri", "na", "be", "to", "ca", "la", "da", "ri", "jo", "ce", "li", "ta", "ve", "ro", "sa"], "finais": ["ão", "o", "a", "ina", "eu", "ias"], "estilo": "lusitano costeiro" } } }, "jujutsu": { "manifesto": { "id": "jujutsu", "nome": "Mundo Jujutsu", "versao": "1.0.0", "formato": 1, "enredo": "piloto", "energia": "energia amaldiçoada", "idioma": "pt-BR", "descricao": "Piloto: a alma de alguém de outra vida acorda no corpo de Satoru Gojo aos 5 anos. Nomes e termos de poder são referências; as frases são originais.", "autor": "Motor narrativo" }, "personagens": [{ "id": "G", "nome": "Gojo", "genero": "m", "papel": "protagonista", "excecoes": [{ "id": "seis-olhos", "permite": ["perceber", "ler"], "contra": ["escuro"], "porque": "os Seis Olhos não precisavam de luz" }], "apelidos": ["Satoru", "o garoto de cabelos brancos", "o herdeiro dos Gojo"], "tracos": ["debochado", "curioso", "protetor"], "metas": ["ficar mais forte", "esconder quem ele é", "proteger quem gosta", "fundar algo seu"], "voz": "debochado", "protegido": true }, { "id": "M", "nome": "Yaga", "genero": "m", "papel": "mentor", "apelidos": ["o professor", "o diretor do colégio"], "tracos": ["severo", "justo"], "metas": ["formar feiticeiros"], "voz": "severo", "protegido": true }, { "id": "B", "nome": "Shoko", "genero": "f", "papel": "aliado", "apelidos": ["a curandeira"], "tracos": ["calma", "irônica"], "metas": ["curar quem chega ferido"], "voz": "seco", "protegido": true }, { "id": "B2", "nome": "Megumi", "genero": "m", "papel": "aliado", "apelidos": ["o menino das sombras"], "tracos": ["sério", "leal"], "metas": ["proteger a irmã"], "voz": "seco", "protegido": true }, { "id": "A", "nome": "Geto", "genero": "m", "papel": "antagonista", "apelidos": ["o monge"], "tracos": ["calmo", "manipulador"], "metas": ["mudar o mundo dos feiticeiros", "atrair Gojo para o seu lado"], "voz": "calmo", "protegido": true }, { "id": "A2", "nome": "Toji", "genero": "m", "papel": "antagonista", "apelidos": ["o assassino sem energia"], "tracos": ["frio", "pragmático"], "metas": ["cumprir o contrato"], "voz": "frio", "protegido": true }, { "id": "X", "nome": "Kiyoshi", "genero": "m", "papel": "figurante", "apelidos": ["o velho ancião"], "tracos": ["desconfiado", "ambicioso"], "metas": ["controlar o herdeiro"], "voz": "formal" }], "lugares": [{ "nome": "mansão do clã Gojo", "amb": ["casa"], "curto": "a mansão", "tracos": ["coberto", "habitado"], "som": ["o rangido do assoalho antigo", "passos apressados de serventes", "o vento nos biombos de papel"], "cheiro": ["incenso queimado", "madeira encerada", "chá verde"], "luz": ["a luz pálida das lanternas", "o sol filtrado pelo papel das portas"], "tato": ["o tatame frio sob os pés", "o ar parado dos corredores"] }, { "nome": "jardim de pedras", "amb": ["jardim"], "curto": "o jardim", "tracos": ["aberto", "natural"], "som": ["a água correndo no bambu", "o canto de cigarras"], "cheiro": ["terra molhada", "musgo"], "luz": ["o reflexo do lago", "a sombra das cerejeiras"], "tato": ["o cascalho sob as sandálias", "a brisa fria da manhã"] }, { "nome": "templo abandonado", "amb": ["ruina"], "curto": "o templo", "tracos": ["coberto", "desaba"], "som": ["o gotejar de uma goteira", "um sino rachado balançando"], "cheiro": ["mofo", "cinzas velhas"], "luz": ["frestas de luz entre as tábuas", "a escuridão do altar"], "tato": ["a poeira grossa nos degraus", "o frio que vinha do chão"] }, { "nome": "floresta de bambu", "amb": ["mato"], "curto": "a floresta", "tracos": ["aberto", "natural"], "som": ["o bambu estalando com o vento", "o silêncio de pássaros que fugiram"], "cheiro": ["folhas úmidas", "resina"], "luz": ["faixas de luz verde", "a névoa entre os troncos"], "tato": ["o chão macio de folhas", "o ar úmido"] }, { "nome": "colégio jujutsu", "amb": ["escola"], "curto": "o colégio", "tracos": ["coberto", "habitado"], "som": ["o eco de golpes no ginásio", "conversas abafadas nos corredores"], "cheiro": ["poeira de livros", "suor de treino"], "luz": ["a luz branca das janelas altas", "lâmpadas antigas"], "tato": ["o piso liso do ginásio", "o corrimão gasto"] }, { "nome": "cidade baixa", "amb": ["rua"], "curto": "a cidade baixa", "tracos": ["aberto", "habitado"], "som": ["buzinas distantes", "o zumbido dos letreiros"], "cheiro": ["asfalto molhado", "comida de rua"], "luz": ["letreiros coloridos", "faróis cortando a chuva"], "tato": ["a chuva fina no rosto", "o vapor quente dos bueiros"] }, { "nome": "túnel abandonado", "amb": ["ruina"], "curto": "o túnel", "tracos": ["coberto", "desaba"], "som": ["ecos que voltavam errados", "água pingando em trilhos"], "cheiro": ["ferrugem", "ar parado"], "luz": ["a lanterna tremendo", "escuridão absoluta adiante"], "tato": ["as paredes frias e úmidas", "o chão irregular"] }, { "nome": "campo de treino", "amb": ["campo"], "curto": "o campo de treino", "tracos": ["aberto"], "som": ["o estalo de madeira contra madeira", "respiração ofegante"], "cheiro": ["grama cortada", "poeira"], "luz": ["o sol do meio-dia", "sombras curtas"], "tato": ["a terra batida", "o calor subindo do chão"] }], "poderes": { "tecnicas": { "G": [{ "nome": "o Infinito", "tipo": "defesa", "custo": 8, "efeito": "tudo que se aproximava ficava mais lento, até parar a um palmo dele", "sistema": "energia amaldiçoada" }, { "nome": "o Azul", "tipo": "ataque", "custo": 14, "efeito": "o espaço se dobrava e puxava tudo para um ponto", "sistema": "energia amaldiçoada" }, { "nome": "o Vermelho", "tipo": "ataque", "custo": 18, "efeito": "uma força de repulsão arremessava o que estivesse na frente", "sistema": "energia amaldiçoada" }, { "nome": "os Seis Olhos", "tipo": "percepcao", "custo": 4, "efeito": "cada fio de energia ao redor ficava visível, como um mapa vivo", "sistema": "energia amaldiçoada" }], "A": [{ "nome": "uma maldição invocada", "tipo": "ataque", "custo": 10, "efeito": "uma criatura saiu da sombra dele e avançou", "sistema": "energia amaldiçoada" }, { "nome": "um enxame de maldições menores", "tipo": "ataque", "custo": 14, "efeito": "dezenas de formas escuras encheram o ar", "sistema": "energia amaldiçoada" }], "A2": [{ "nome": "uma lâmina amaldiçoada", "tipo": "ataque", "custo": 0, "efeito": "o golpe veio rápido demais para os olhos comuns", "sistema": "energia amaldiçoada" }, { "nome": "um ataque pelas costas", "tipo": "ataque", "custo": 0, "efeito": "ele surgiu atrás, sem deixar rastro de energia", "sistema": "energia amaldiçoada" }], "inimigo": [{ "nome": "garras escuras", "tipo": "ataque", "custo": 0, "efeito": "garras rasgaram o ar onde ele estava um segundo antes", "sistema": "energia amaldiçoada" }, { "nome": "um grito amaldiçoado", "tipo": "ataque", "custo": 0, "efeito": "um som estridente fez o chão vibrar", "sistema": "energia amaldiçoada" }] }, "inimigoGenerico": ["a maldição", "o espírito amaldiçoado", "a criatura"] }, "faccoes": [{ "id": "cla-gojo", "nome": "clã Gojo", "tipo": "família", "membros": ["G", "X"], "objetivo": "manter o poder do clã através do herdeiro" }, { "id": "colegio", "nome": "colégio jujutsu", "tipo": "escola", "membros": ["M", "B", "B2"], "objetivo": "formar feiticeiros" }, { "id": "seguidores-geto", "nome": "seguidores do monge", "tipo": "seita", "membros": ["A"], "objetivo": "mudar o mundo dos feiticeiros" }], "cronologia": { "plano": [{ "titulo": "O menino que acordou duas vezes", "central": "despertar", "cenas": ["interior", "conversa", "percepcao", "pausa", "politica", "interior", "conversa", "investigacao", "interior"] }, { "titulo": "Seis Olhos", "central": "percepcao", "cenas": ["conversa", "percepcao", "treino", "interior", "pausa", "investigacao", "percepcao", "conversa", "interior"] }, { "titulo": "A distância que não acaba", "central": "treino", "cenas": ["viagem", "treino", "conversa", "treino", "pausa", "treino", "interior", "conversa", "treino"] }, { "titulo": "A primeira maldição", "central": "luta", "contra": "inimigo", "cenas": ["investigacao", "viagem", "investigacao", "luta", "cura", "conversa", "interior", "pausa", "interior"] }, { "titulo": "O conselho dos anciãos", "central": "politica", "cenas": ["politica", "interior", "conversa", "politica", "pausa", "segredo", "interior", "conversa", "politica"] }, { "titulo": "Sombras novas", "central": "alianca", "com": "B2", "cenas": ["viagem", "conversa", "investigacao", "conversa", "treino", "pausa", "conversa", "interior", "alianca"] }, { "titulo": "O contrato", "central": "ameaca", "contra": "A2", "cenas": ["politica", "investigacao", "ameaca", "interior", "treino", "conversa", "pausa", "investigacao", "ameaca"] }, { "titulo": "O homem sem energia", "central": "luta", "contra": "A2", "cenas": ["viagem", "investigacao", "luta", "interior", "luta", "cura", "interior", "conversa", "interior"] }, { "titulo": "Depois da queda", "central": "cura", "cenas": ["cura", "interior", "conversa", "pausa", "treino", "conversa", "interior", "treino", "conversa"] }, { "titulo": "A proposta do monge", "central": "proposta", "contra": "A", "cenas": ["viagem", "conversa", "proposta", "interior", "conversa", "pausa", "interior", "decisao", "portal"] }], "misterio": { "id": "mandante", "pergunta": "quem pagou o assassino", "verdade": "X", "textoVerdade": "o mandante era o ancião Kiyoshi", "pistas": [["uma marca de mão queimada na pedra do templo", "alguém sem energia amaldiçoada esteve ali, e isso só um homem conseguia"], ["um recibo de casa de penhores com um nome falso", "o assassino tinha recebido adiantado, em dinheiro vivo"], ["um selo de cera com o brasão de um ramo do próprio clã", "o dinheiro tinha saído de dentro da família"], ["uma carta queimada pela metade, com a caligrafia de um ancião", "só três pessoas na mansão escreviam daquele jeito"], ["o livro de contas do conselho, com uma retirada sem explicação", "o mandante era o ancião Kiyoshi"]] } }, "regras": { "energia": { "tipo": "energia amaldiçoada", "tags": ["interior", "emocional", "finita"] }, "magia": { "tipo": "técnicas inatas", "tags": ["herdada", "técnica"] }, "fisica": { "tipo": "terrestre", "tags": ["gravidade", "espaço contínuo"] }, "biologia": { "tipo": "humana", "tags": ["humanos", "maldições"] }, "tecnologia": { "tipo": "contemporânea", "tags": ["eletricidade", "cidade"] }, "cosmologia": { "tipo": "um mundo com fendas", "tags": ["fendas"] }, "dimensoes": { "tipo": "três dimensões", "tags": [] }, "cronologia": { "tipo": "linear", "tags": ["dias", "estações"] } }, "eventos-canonicos": [{ "id": "despertar-seis-olhos", "cap": 2, "cena": "percepcao", "descricao": "o herdeiro percebe o mundo pelos Seis Olhos", "obrigatorio": true }, { "id": "primeira-maldicao", "cap": 4, "cena": "luta", "descricao": "a primeira maldição atravessa o caminho dele", "obrigatorio": false }, { "id": "primeira-fenda", "cap": 10, "cena": "portal", "descricao": "uma fenda no ar mostra que existe algo além deste mundo", "obrigatorio": false }], "entidades": [{ "id": "talisma", "nome": "talismã partido", "tipo": "objeto", "propriedades": ["amaldiçoado"], "origem": "templo abandonado", "funcao": "pista" }, { "id": "livro-contas", "nome": "livro de contas do conselho", "tipo": "objeto", "propriedades": ["segredo"], "origem": "mansão do clã Gojo", "funcao": "revelação" }], "vocabulario": { "familia": "Gojo", "termos": {}, "figurantes": { "casa": ["uma serva", "um guarda do clã", "a velha cozinheira", "um mensageiro", "uma criada nova", "o mordomo"], "jardim": ["o jardineiro", "uma criada", "um aprendiz de jardineiro", "uma serva apressada"], "ruina": ["alguém", "uma figura encapuzada"], "mato": ["um lenhador", "um caçador", "uma velha com um cesto"], "escola": ["um aluno mais velho", "uma professora", "o zelador", "uma aluna distraída"], "rua": ["um vendedor de rua", "uma mulher de guarda-chuva", "um ciclista", "um velho de chapéu", "um grupo de estudantes"], "campo": ["um aprendiz", "um instrutor", "um aluno cansado"] }, "lugaresPorCena": { "interior": ["mansão do clã Gojo", "jardim de pedras"], "treino": ["campo de treino", "jardim de pedras"], "luta": ["templo abandonado", "floresta de bambu", "túnel abandonado", "cidade baixa"], "investigacao": ["templo abandonado", "túnel abandonado", "cidade baixa", "floresta de bambu"], "politica": ["mansão do clã Gojo"], "segredo": ["mansão do clã Gojo"], "cura": ["colégio jujutsu", "mansão do clã Gojo"], "viagem": ["floresta de bambu", "cidade baixa", "jardim de pedras"], "pausa": ["mansão do clã Gojo", "jardim de pedras", "colégio jujutsu"], "conversa": ["jardim de pedras", "colégio jujutsu", "mansão do clã Gojo"], "percepcao": ["jardim de pedras", "mansão do clã Gojo"] }, "nomes": { "silabas": ["sa", "to", "ru", "ki", "yo", "shi", "me", "gu", "mi", "ha", "na", "ko", "ta", "ka", "ri", "su"], "finais": ["ru", "ko", "shi", "to", "mi", "ya"], "estilo": "japonês" } } } };
+
+  // engine/src/universos.js
+  var UNIVERSOS = Object.fromEntries(Object.entries(PACOTES).sort(([a], [b]) => a === "jujutsu" ? -1 : b === "jujutsu" ? 1 : a.localeCompare(b)).map(([id, p]) => [id, carregarPacote(p)]));
+
+  // engine/src/aprendizado.js
+  var VAZIAS4 = new Set("a o as os um uma de da do das dos em na no nas nos e que se ele ela eles elas por para com sem mas foi era".split(" "));
+
+  // engine/src/memoria.js
+  var PESOS_RELEVANCIA = { sim: 0.3, imp: 0.2, emo: 0.15, ctx: 0.15, rec: 0.1, pend: 0.1 };
+  var PESOS_LEMBRANCA = Object.freeze({ ...PESOS_RELEVANCIA, sim: PESOS_RELEVANCIA.sim + PESOS_RELEVANCIA.rec, rec: 0 });
+  var VAZIAS5 = new Set("a o as os um uma de da do das dos em na no nas nos por pela pelo para com sem e ou que se mais ao à seu sua".split(" "));
 
   // engine/src/obra.js
   var VAZIAS22 = new Set("a o as os um uma uns umas de da do das dos em na no nas nos por pela pelo para com sem e ou mas que se como quando onde porque já não nem mais muito tão também só ainda então ele ela eles elas seu sua dele dela isso isto aquilo esse essa este esta aquele aquela era foi ser estava tinha havia é são ao aos à às num numa".split(" "));

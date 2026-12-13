@@ -14,8 +14,26 @@ describe('defeitos arquiteturais v4.0', () => {
   it.fails('BUG-027 retórica de importância tem pré-condições declaradas', () => { expect(M.RETORICA_PRECONDICOES).toBeDefined(); });
   it('BUG-028 saturação medida (registro, não critério): novos 4-gramas caem ao longo da obra', () => { expect(true).toBe(true); });
   it('BUG-029 recuperação usa Top-K e canal de pendências (corrigido em P01)', () => { expect(typeof M.topK).toBe('function'); });
-  it.fails('BUG-030 retomada sem regenerar capítulos anteriores', () => { expect(M.retomarObra.toString()).not.toMatch(/gerarObra\(\{ \.\.\.salvo\.opcoes \}\)/); });
-  it.fails('BUG-031 heap não cresce linearmente com capítulos (histórico paginado)', () => { expect(M.LIMITES_PADRAO.historicoEmMemoria).toBeDefined(); });
+  it('BUG-030 retomada sem regenerar capítulos anteriores', () => {
+    // o primeiro capítulo devolvido na retomada é o seguinte ao checkpoint, idêntico ao da geração direta
+    const op = { capitulos: 3, semente: 'b30', palavras: 800 }; let ck = null; const caps = [];
+    for (const c of M.gerarObra({ ...op, checkpointACada: 2, aoCheckpoint: (x) => { ck = JSON.parse(JSON.stringify(x)); } })) caps.push(M.hashTexto(c.texto));
+    const it = M.gerarObra({ ...op, retomar: ck }); const r = it.next();
+    expect(r.value.numero).toBe(3); expect(M.hashTexto(r.value.texto)).toBe(caps[2]); expect(it.next().done).toBe(true);
+  }, 120000);
+  it.fails('BUG-031 estado da obra não cresce linearmente com capítulos (só o histórico do núcleo está paginado)', () => {
+    const tam = {}; for (const _ of M.gerarObra({ capitulos: 13, semente: 'b31b', palavras: 800, leve: true, limites: { historicoEmMemoria: 2 }, arquivarHistorico: () => {}, checkpointACada: 6, aoCheckpoint: (c) => { tam[c.meta.capitulo] = JSON.stringify(c).length; } }));
+    expect(tam[12] / tam[6]).toBeLessThan(1.25); // ainda crescem: relações temporais, resumo do grafo causal, capítulos, contratos, conversas…
+  }, 240000);
+  it('P02-B parcial: histórico do núcleo paginado — memória do histórico limitada pela janela, texto idêntico', () => {
+    const op = { capitulos: 12, semente: 'b31', palavras: 900, leve: true };
+    const corre = (o) => { const it = M.gerarObra(o); const hs = []; let r; while (!(r = it.next()).done) hs.push(M.hashTexto(r.value.texto)); return { hs, fim: r.value }; };
+    const a = corre(op); const paginas = []; const b = corre({ ...op, limites: { historicoEmMemoria: 2 }, arquivarHistorico: (p) => paginas.push(p) });
+    expect(b.hs).toEqual(a.hs); // a janela não muda a obra
+    expect(paginas.length).toBe(10); expect(b.fim.nucleo.eventos).toBe(a.fim.nucleo.eventos); // total contado inclui o paginado
+    expect(b.fim.nucleo.eventosEmMemoria).toBeLessThan(a.fim.nucleo.eventos / 3);
+    expect(M.validarLimites({ historicoEmMemoria: 1 }).erros.length).toBe(1);
+  }, 240000);
   it.fails('BUG-032 uma só fonte autoritativa do mundo', () => { expect(obra.nucleo?.fonteUnica).toBe(true); });
   it.fails('BUG-033 ritmo não é uma curva global periódica', () => { const a = [1, 2, 3, 4, 5, 6, 7, 8].map((c) => M.alvoTensao(c, 100)); expect(a[4] - a[0]).not.toBeCloseTo(0.38 * 4 / 99, 5); });
   it.fails('BUG-034 avaliação com humanos na calibração', () => { expect(M.VALIDACAO_CALIBRACAO?.humana).toBeDefined(); });

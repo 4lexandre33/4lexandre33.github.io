@@ -481,6 +481,11 @@
      "tipo": "teste",
      "ref": "tests/persistencia/armazenamento.test.js › obra persiste capítulos arquivados e checkpoints",
      "data": "2026-12-13"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › P02-B parcial: histórico do núcleo paginado — memória do histórico limitada pela janela, texto idêntico",
+     "data": "2026-12-13"
     }
    ],
    "id": "P02-B",
@@ -528,11 +533,31 @@
    "subtarefas": []
   },
   {
-   "estado": "implementada",
+   "estado": "validada",
    "evidencias": [
     {
      "tipo": "teste",
      "ref": "tests/persistencia/armazenamento.test.js › checkpoint restaura sem reprocessar",
+     "data": "2026-12-13"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores",
+     "data": "2026-12-13"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/persistencia/checkpoint.test.js › checkpointer recusa formato, versão e hash errados",
+     "data": "2026-12-13"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/persistencia/checkpoint.test.js › janela de histórico + checkpoint: retomada continua idêntica",
+     "data": "2026-12-13"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/persistencia/checkpoint.test.js › checkpoint de obra com outro número de capítulos é recusado",
      "data": "2026-12-13"
     }
    ],
@@ -2253,8 +2278,14 @@
    "subtarefas": []
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "implementada",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores",
+     "data": "2026-12-13"
+    }
+   ],
    "id": "P15-C",
    "fase": "P15",
    "titulo": "Determinismo e RNG por subsistema e decisão",
@@ -3310,8 +3341,24 @@
    "arquivosAfetados": []
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-030 retomada sem regenerar capítulos anteriores",
+     "data": "2026-12-13"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores",
+     "data": "2026-12-13"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/persistencia/checkpoint.test.js › retomarObra usa o checkpoint do salvo; checkpoint que não bate com o salvo é recusado",
+     "data": "2026-12-13"
+    }
+   ],
    "id": "P01-BUG-030",
    "fase": "P01",
    "titulo": "Corrigir BUG-030: Retomada por regeneração integral",
@@ -3330,8 +3377,14 @@
    "arquivosAfetados": []
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "em_implementacao",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › P02-B parcial: histórico do núcleo paginado — memória do histórico limitada pela janela, texto idêntico",
+     "data": "2026-12-13"
+    }
+   ],
    "id": "P01-BUG-031",
    "fase": "P01",
    "titulo": "Corrigir BUG-031: Crescimento contínuo do heap",

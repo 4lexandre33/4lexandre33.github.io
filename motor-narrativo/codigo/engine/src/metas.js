@@ -10,6 +10,7 @@
  *  PV  quem pode ser ponto de vista e o que cada cena focaliza
  */
 
+import { exporEstado, escalarRng } from './serializacao.js';
 export const DURABILIDADE = { curto: 1, medio: 2, longo: 3 };
 /** OB1 · peso de um objetivo para decidir o que pesa mais agora. */
 export function pesoObjetivo(g, cap, urgencia = 0) {
@@ -63,7 +64,7 @@ const TIPO_INTERF = { 'vilão': ['capanga', 'boato', 'armadilha'], tenente: ['ar
 export function criarMetas({ rnd }) {
   const pick = (l) => l[Math.floor(rnd() * l.length)];
   const apostas = [], pressoes = [], interferencias = [], obstaculos = { passivo: 0, ativo: 0, comDono: 0 }, pov = {};
-  return {
+  return exporEstado({
     apostas, pressoes, interferencias, obstaculos, pov,
     aposta(tipo, sujeito, g, cap) { const a = pick(APOSTA[tipo] || APOSTA._); return { texto: pick(MOLDE_APOSTA)(a, sujeito).replace(/^./, (x) => x.toUpperCase()), registrar: () => { if (g) g.aposta ||= a; apostas.push({ cap, tipo, aposta: a, objetivo: g?.descricao }); } }; },
     pressao(g, cap) { const n = Math.max(0, (g.prazo ?? cap) - cap); return { texto: pick(MOLDE_PRESSAO)(g.descricao, n), registrar: () => pressoes.push({ cap, objetivo: g.descricao, prazo: g.prazo }) }; },
@@ -85,5 +86,5 @@ export function criarMetas({ rnd }) {
       const papeis = Object.fromEntries(Object.entries(P).map(([id, p]) => [p.nome, papelDeOposicao(p)]).filter(([, x]) => x));
       return { apostas: apostas.slice(-30), nApostas: apostas.length, pressoes: pressoes.slice(-20), nPressoes: pressoes.length, interferencias: interferencias.slice(-30), nInterferencias: interferencias.length, obstaculos, papeisDeOposicao: papeis, pov };
     },
-  };
+  }, { apostas, pressoes, interferencias, obstaculos, pov }, {});
 }

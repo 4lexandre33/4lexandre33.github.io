@@ -12,6 +12,8 @@
  * Todo texto aqui foi escrito para o motor.
  */
 import { Objetivos, narrarTransicao, FINAIS } from './objetivos.js';
+import { fabricar } from './serializacao.js';
+import { exporEstado, escalarRng } from './serializacao.js';
 
 const NUM = ['zero', 'uma', 'duas', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez', 'onze', 'doze'];
 // pistas em cadeia: cada uma leva à próxima; a quinta revela o mandante
@@ -28,6 +30,23 @@ const ALIADOS = ['B2', 'B', 'M'];
 
 export function criarEnredo(P, rnd, escolher, opcoes = {}) {
   const O = new Objetivos();
+  // v4.3 · condições de objetivo nomeadas (fábrica + argumentos): entram no checkpoint e são recriadas na retomada
+  const FABRICAS = {
+    nunca: () => () => false,
+    verdade: (k) => (w) => !!w[k],
+    minimo: (k, n) => (w) => w[k] >= n,
+    imposicoes: (n) => (w) => w.imposicoes >= n,
+    expostoOuTojiFora: () => (w) => w.exposto || w.toji !== 'ativo',
+    getoRompeu: () => (w) => w.geto.rompeu,
+    confiar: () => (w) => w.aliados.size >= 2 && ALIADOS.filter((x) => rel('G', x).confianca >= 7).length >= 3,
+    controle: (t) => (w) => w.controle[t] >= ALVO_TEC,
+    tojiFora: () => (w) => w.toji !== 'ativo',
+    pistas: () => (w) => w.pistas >= PISTAS.length,
+    aliado: (x) => (w) => w.aliados.has(x),
+    imperio: () => (w) => w.aliados.size >= 3 && w.passagem && w.exposto && (w.getoContido || !w.geto.rompeu),
+    promessa: (desc) => (w) => w.promessasCumpridas.has(desc),
+  };
+  const cf = (nome, ...a) => fabricar(FABRICAS, nome, ...a);
   const nomes = Object.fromEntries(Object.entries(P).map(([k, p]) => [k, p.nome]));
   const destinoToji = opcoes.decisoes?.toji || 'derrota';
   // ritmo: obras longas espaçam os avanços (40 capítulos = 1; 120 = 3)
@@ -44,10 +63,10 @@ export function criarEnredo(P, rnd, escolher, opcoes = {}) {
   const criar = (o, cap, causa) => { const g = O.criar(o, cap, causa); transicoes.push(O.log[O.log.length - 1]); return g; };
 
   // ── objetivos fixos dos antagonistas e a necessidade do protagonista (nascem no capítulo 1, sem narração)
-  O.criar({ chave: 'contrato', dono: 'A2', escala: 'medio', tipo: 'ameaca', descricao: 'cumprir o contrato e matar o herdeiro dos Gojo', condicao: () => false, impossivel: (w) => w.exposto || w.toji !== 'ativo', prioridade: 8, valor: 9 }, 1, 'contrato aceito antes da história');
-  O.criar({ chave: 'controlarHerdeiro', dono: 'X', escala: 'longo', descricao: 'controlar o herdeiro e, com ele, o clã', condicao: (w) => w.imposicoes >= 10, impossivel: (w) => w.exposto, prioridade: 7, valor: 9 }, 1, 'ambição antiga');
-  O.criar({ chave: 'recrutar', dono: 'A', escala: 'longo', descricao: 'trazer Gojo para o lado dele', condicao: () => false, impossivel: (w) => w.geto.rompeu, prioridade: 6, valor: 8, checarAutor: false }, 1, 'plano próprio');
-  const necessidade = O.criar({ chave: 'confiar', dono: 'G', escala: 'longo', tipo: 'necessidade', descricao: 'aprender a confiar em alguém de novo', condicao: (w) => w.aliados.size >= 2 && ALIADOS.filter((x) => rel('G', x).confianca >= 7).length >= 3, prioridade: 4, valor: 10 }, 1, 'falha interna: na outra vida, ninguém o esperava em casa');
+  O.criar({ chave: 'contrato', dono: 'A2', escala: 'medio', tipo: 'ameaca', descricao: 'cumprir o contrato e matar o herdeiro dos Gojo', condicao: cf('nunca'), impossivel: cf('expostoOuTojiFora'), prioridade: 8, valor: 9 }, 1, 'contrato aceito antes da história');
+  O.criar({ chave: 'controlarHerdeiro', dono: 'X', escala: 'longo', descricao: 'controlar o herdeiro e, com ele, o clã', condicao: cf('imposicoes', 10), impossivel: cf('verdade', 'exposto'), prioridade: 7, valor: 9 }, 1, 'ambição antiga');
+  O.criar({ chave: 'recrutar', dono: 'A', escala: 'longo', descricao: 'trazer Gojo para o lado dele', condicao: cf('nunca'), impossivel: cf('getoRompeu'), prioridade: 6, valor: 8, checarAutor: false }, 1, 'plano próprio');
+  const necessidade = O.criar({ chave: 'confiar', dono: 'G', escala: 'longo', tipo: 'necessidade', descricao: 'aprender a confiar em alguém de novo', condicao: cf('confiar'), prioridade: 4, valor: 10 }, 1, 'falha interna: na outra vida, ninguém o esperava em casa');
 
   const ALVO_TEC = 8;
   const tecAtual = () => TECNICAS.find((t) => m.controle[t] < ALVO_TEC);
@@ -56,23 +75,23 @@ export function criarEnredo(P, rnd, escolher, opcoes = {}) {
   const garantirMedios = (cap, gatilho = null) => {
     // dominar técnicas, uma de cada vez (escalada)
     const t = tecAtual();
-    if (t && !O.porChave('dom' + t)) criar({ chave: 'dom' + t, dono: 'G', escala: 'medio', descricao: `dominar o ${t}`, condicao: (w) => w.controle[t] >= ALVO_TEC, prioridade: 5, valor: 7, semAbandono: true }, cap, t === 'Infinito' ? 'o poder ainda escapava' : `o ${TECNICAS[TECNICAS.indexOf(t) - 1]} já obedecia`);
-    if (m.tojiEncontros > 0 && m.toji === 'ativo' && !O.existeChave('toji')) criar({ chave: 'toji', dono: 'G', escala: 'medio', descricao: 'sobreviver ao assassino contratado e acabar com a caçada', condicao: (w) => w.toji !== 'ativo', prioridade: 9, valor: 9, oponentes: ['A2'], semAbandono: true }, cap, 'o primeiro encontro com aquele homem');
-    if (m.tojiEncontros > 0 && !O.existeChave('mandante')) criar({ chave: 'mandante', dono: 'G', escala: 'medio', descricao: 'descobrir quem pagou o assassino', condicao: (w) => w.pistas >= PISTAS.length, prioridade: 8, valor: 8, semAbandono: true }, cap, 'alguém tinha pago por aquilo');
-    for (const x of ALIADOS) if (rel('G', x).afeto >= 2 && !O.existeChave('aliado' + x) && O.abertos((g) => g.chave?.startsWith('aliado')).length < 1) criar({ chave: 'aliado' + x, dono: 'G', escala: 'medio', descricao: `conquistar a confiança de ${nomes[x]}`, condicao: (w) => w.aliados.has(x), prioridade: 5, valor: 7, aliados: [x] }, cap, `${nomes[x]} já não era um estranho`);
-    if (m.fenda > 0 && !O.existeChave('fenda')) criar({ chave: 'fenda', dono: 'G', escala: 'medio', descricao: 'entender o que era a fenda no ar', condicao: (w) => w.fenda >= 4, prioridade: 6, valor: 8, semAbandono: true }, cap, 'a fenda tinha aparecido de novo');
+    if (t && !O.porChave('dom' + t)) criar({ chave: 'dom' + t, dono: 'G', escala: 'medio', descricao: `dominar o ${t}`, condicao: cf('controle', t), prioridade: 5, valor: 7, semAbandono: true }, cap, t === 'Infinito' ? 'o poder ainda escapava' : `o ${TECNICAS[TECNICAS.indexOf(t) - 1]} já obedecia`);
+    if (m.tojiEncontros > 0 && m.toji === 'ativo' && !O.existeChave('toji')) criar({ chave: 'toji', dono: 'G', escala: 'medio', descricao: 'sobreviver ao assassino contratado e acabar com a caçada', condicao: cf('tojiFora'), prioridade: 9, valor: 9, oponentes: ['A2'], semAbandono: true }, cap, 'o primeiro encontro com aquele homem');
+    if (m.tojiEncontros > 0 && !O.existeChave('mandante')) criar({ chave: 'mandante', dono: 'G', escala: 'medio', descricao: 'descobrir quem pagou o assassino', condicao: cf('pistas'), prioridade: 8, valor: 8, semAbandono: true }, cap, 'alguém tinha pago por aquilo');
+    for (const x of ALIADOS) if (rel('G', x).afeto >= 2 && !O.existeChave('aliado' + x) && O.abertos((g) => g.chave?.startsWith('aliado')).length < 1) criar({ chave: 'aliado' + x, dono: 'G', escala: 'medio', descricao: `conquistar a confiança de ${nomes[x]}`, condicao: cf('aliado', x), prioridade: 5, valor: 7, aliados: [x] }, cap, `${nomes[x]} já não era um estranho`);
+    if (m.fenda > 0 && !O.existeChave('fenda')) criar({ chave: 'fenda', dono: 'G', escala: 'medio', descricao: 'entender o que era a fenda no ar', condicao: cf('minimo', 'fenda', 4), prioridade: 6, valor: 8, semAbandono: true }, cap, 'a fenda tinha aparecido de novo');
     // proteger a cidade: sempre há uma onda de maldições a conter (com escalada)
-    if (cap > 8 && !O.porChave('maldicoes')) { const k = ++m.ondaMaldicoes; const alvo = m.maldicoes + 2 + k; criar({ chave: 'maldicoes', dono: 'G', escala: 'medio', descricao: k === 1 ? 'limpar as maldições que surgiam na cidade' : `conter a ${['', '', 'segunda', 'terceira', 'quarta', 'quinta', 'sexta', 'sétima', 'oitava'][Math.min(8, k)] || 'nova'} onda de maldições`, condicao: (w) => w.maldicoes >= alvo, prioridade: 4 + Math.min(4, k), valor: 6, semAbandono: true }, cap, k === 1 ? 'as maldições estavam mais ousadas' : 'outra onda começou'); }
+    if (cap > 8 && !O.porChave('maldicoes')) { const k = ++m.ondaMaldicoes; const alvo = m.maldicoes + 2 + k; criar({ chave: 'maldicoes', dono: 'G', escala: 'medio', descricao: k === 1 ? 'limpar as maldições que surgiam na cidade' : `conter a ${['', '', 'segunda', 'terceira', 'quarta', 'quinta', 'sexta', 'sétima', 'oitava'][Math.min(8, k)] || 'nova'} onda de maldições`, condicao: cf('minimo', 'maldicoes', alvo), prioridade: 4 + Math.min(4, k), valor: 6, semAbandono: true }, cap, k === 1 ? 'as maldições estavam mais ousadas' : 'outra onda começou'); }
     // mentor: depois de conquistar Megumi, ensinar o que aprendeu (o arco de confiança se paga)
-    if (O.lista.some((g) => g.chave === 'aliadoB2' && g.estado === 'concluido') && m.controle.Infinito >= ALVO_TEC && !O.existeChave('mentor')) criar({ chave: 'mentor', dono: 'G', escala: 'medio', descricao: 'ensinar Megumi a não lutar sozinho', condicao: (w) => w.megumi >= 4, prioridade: 5, valor: 8, semAbandono: true }, cap, 'alguém tinha feito isso por ele');
+    if (O.lista.some((g) => g.chave === 'aliadoB2' && g.estado === 'concluido') && m.controle.Infinito >= ALVO_TEC && !O.existeChave('mentor')) criar({ chave: 'mentor', dono: 'G', escala: 'medio', descricao: 'ensinar Megumi a não lutar sozinho', condicao: cf('minimo', 'megumi', 4), prioridade: 5, valor: 8, semAbandono: true }, cap, 'alguém tinha feito isso por ele');
     // depois da travessia: preparar os aliados para atravessar juntos
-    if (m.passagem && m.aliados.size >= 2 && !O.existeChave('preparo')) criar({ chave: 'preparo', dono: 'G', escala: 'medio', descricao: 'preparar os aliados para atravessar juntos', condicao: (w) => w.preparo >= 4, prioridade: 6, valor: 9, semAbandono: true }, cap, 'sozinho, a travessia não bastava');
-    if (O.lista.some((g) => g.chave === 'fenda' && g.estado === 'concluido') && !O.existeChave('atravessar')) criar({ chave: 'atravessar', dono: 'G', escala: 'medio', descricao: 'atravessar a fenda e voltar vivo', semAbandono: true, condicao: (w) => w.passagem, pre: (w) => w.controle.Infinito >= ALVO_TEC, motivoPre: 'sem o Infinito firme, atravessar seria suicídio', prioridade: 7, valor: 10 }, cap, 'entender já não bastava');
+    if (m.passagem && m.aliados.size >= 2 && !O.existeChave('preparo')) criar({ chave: 'preparo', dono: 'G', escala: 'medio', descricao: 'preparar os aliados para atravessar juntos', condicao: cf('minimo', 'preparo', 4), prioridade: 6, valor: 9, semAbandono: true }, cap, 'sozinho, a travessia não bastava');
+    if (O.lista.some((g) => g.chave === 'fenda' && g.estado === 'concluido') && !O.existeChave('atravessar')) criar({ chave: 'atravessar', dono: 'G', escala: 'medio', descricao: 'atravessar a fenda e voltar vivo', semAbandono: true, condicao: cf('verdade', 'passagem'), pre: cf('controle', 'Infinito'), motivoPre: 'sem o Infinito firme, atravessar seria suicídio', prioridade: 7, valor: 10 }, cap, 'entender já não bastava');
   };
   const criarLongo = (cap) => {
     if (m.longoCriado) return null;
     m.longoCriado = true;
-    return criar({ chave: 'imperio', dono: 'G', escala: 'longo', descricao: 'construir um lugar onde ninguém seja peça de ninguém', condicao: (w) => w.aliados.size >= 3 && w.passagem && w.exposto && (w.getoContido || !w.geto.rompeu), prioridade: 6, valor: 10 }, cap, 'cansado de ser peça do clã');
+    return criar({ chave: 'imperio', dono: 'G', escala: 'longo', descricao: 'construir um lugar onde ninguém seja peça de ninguém', condicao: cf('imperio'), prioridade: 6, valor: 10 }, cap, 'cansado de ser peça do clã');
   };
 
   // ── objetivo curto da cena (com pai) e seu desfecho
@@ -106,7 +125,7 @@ export function criarEnredo(P, rnd, escolher, opcoes = {}) {
     const f = CURTOS[tipo];
     const d = f && f(outro, contra);
     if (!d) return { g: null };
-    const g = O.criar({ dono: 'G', escala: 'curto', valor: 3, prioridade: 3, condicao: () => false, ...d, pai: d.pai?.id || null, paiDesc: d.pai?.descricao || null }, cap, `cena de ${tipo}`);
+    const g = O.criar({ dono: 'G', escala: 'curto', valor: 3, prioridade: 3, condicao: cf('nunca'), ...d, pai: d.pai?.id || null, paiDesc: d.pai?.descricao || null }, cap, `cena de ${tipo}`);
     const orientacao = escolher([`${nomes.G} tinha um motivo para estar ali: ${g.descricao}.`, `O plano daquele dia era simples, pelo menos no papel: ${g.descricao}.`, `Naquela hora, só uma coisa importava: ${g.descricao}.`, `${nomes.G} queria ${g.descricao}${d.pai ? ', um passo a mais para ' + d.pai.descricao : ''}.`], 'orient');
     return { g, orientacao };
   }
@@ -243,12 +262,12 @@ export function criarEnredo(P, rnd, escolher, opcoes = {}) {
     reg(O.atualizar(m, cap, `${tipo}`));
     // alterações (informação nova muda o objetivo): mandante descoberto → expor
     const md = O.lista.find((x) => x.chave === 'mandante' && x.estado === 'concluido');
-    if (md && !O.existeChave('expor')) { const n = criar({ chave: 'expor', dono: 'G', escala: 'medio', descricao: 'expor o ancião Kiyoshi diante do conselho', condicao: (w) => w.exposto, prioridade: 9, valor: 9, oponentes: ['X'], semAbandono: true }, cap, 'o mandante tinha nome'); n.substitui = md.id; }
-    if (O.lista.some((x) => x.chave === 'imperio' && x.estado === 'concluido') && !O.existeChave('imperio2')) criar({ chave: 'imperio2', dono: 'G', escala: 'longo', descricao: 'levar esse lugar para outros mundos', condicao: () => false, prioridade: 6, valor: 10 }, cap, 'o primeiro lugar estava de pé');
+    if (md && !O.existeChave('expor')) { const n = criar({ chave: 'expor', dono: 'G', escala: 'medio', descricao: 'expor o ancião Kiyoshi diante do conselho', condicao: cf('verdade', 'exposto'), prioridade: 9, valor: 9, oponentes: ['X'], semAbandono: true }, cap, 'o mandante tinha nome'); n.substitui = md.id; }
+    if (O.lista.some((x) => x.chave === 'imperio' && x.estado === 'concluido') && !O.existeChave('imperio2')) criar({ chave: 'imperio2', dono: 'G', escala: 'longo', descricao: 'levar esse lugar para outros mundos', condicao: cf('nunca'), prioridade: 6, valor: 10 }, cap, 'o primeiro lugar estava de pé');
     const kx = O.lista.find((x) => x.chave === 'controlarHerdeiro' && x.estado === 'concluido');
-    if (kx && !O.existeChave('liberdade')) criar({ chave: 'liberdade', dono: 'G', escala: 'medio', descricao: 'recuperar a liberdade diante do conselho', condicao: (w) => w.exposto, prioridade: 9, valor: 9, oponentes: ['X'], semAbandono: true }, cap, 'o conselho tinha conseguido o que queria');
+    if (kx && !O.existeChave('liberdade')) criar({ chave: 'liberdade', dono: 'G', escala: 'medio', descricao: 'recuperar a liberdade diante do conselho', condicao: cf('verdade', 'exposto'), prioridade: 9, valor: 9, oponentes: ['X'], semAbandono: true }, cap, 'o conselho tinha conseguido o que queria');
     // Geto rompeu: o rival passa a ter um objetivo oposto, e o herói, um objetivo de impedir
-    if (m.geto.rompeu && !O.existeChave('getoOposto')) { criar({ chave: 'getoOposto', dono: 'A', escala: 'longo', descricao: 'provar, à força, que estava certo sobre o mundo', condicao: (w) => w.getoVenceu, impossivel: (w) => w.getoContido, prioridade: 7, valor: 9 }, cap, 'a terceira recusa'); criar({ chave: 'conterGeto', dono: 'G', escala: 'medio', descricao: 'impedir que Geto machuque alguém', condicao: (w) => w.getoContido, prioridade: 7, valor: 9, oponentes: ['A'], semAbandono: true }, cap, 'o amigo virou ameaça'); }
+    if (m.geto.rompeu && !O.existeChave('getoOposto')) { criar({ chave: 'getoOposto', dono: 'A', escala: 'longo', descricao: 'provar, à força, que estava certo sobre o mundo', condicao: cf('verdade', 'getoVenceu'), impossivel: cf('verdade', 'getoContido'), prioridade: 7, valor: 9 }, cap, 'a terceira recusa'); criar({ chave: 'conterGeto', dono: 'G', escala: 'medio', descricao: 'impedir que Geto machuque alguém', condicao: cf('verdade', 'getoContido'), prioridade: 7, valor: 9, oponentes: ['A'], semAbandono: true }, cap, 'o amigo virou ameaça'); }
     garantirMedios(cap);
     return { resultado: res, textos: T };
   }
@@ -259,7 +278,7 @@ export function criarEnredo(P, rnd, escolher, opcoes = {}) {
     marca('promessa');
     // v2.6 · 4.3: a quem se prometeu fica num campo próprio e entra na frase com regência ("prometeu a Yaga não usar…"), não entre parênteses
     const desc = escolher(PROMESSAS[o], 'prom' + o);
-    return criar({ tipo: 'promessa', dono: 'G', para: o, paraNome: nomes[o], escala: 'curto', descricao: desc, condicao: (w) => w.promessasCumpridas.has(desc), prazo: cap + 2 + Math.floor(rnd() * 3), prioridade: 6, valor: 5 }, cap, 'dito em voz alta, diante de testemunha');
+    return criar({ tipo: 'promessa', dono: 'G', para: o, paraNome: nomes[o], escala: 'curto', descricao: desc, condicao: cf('promessa', desc), prazo: cap + 2 + Math.floor(rnd() * 3), prioridade: 6, valor: 5 }, cap, 'dito em voz alta, diante de testemunha');
   }
   /** No começo de cada capítulo: promessas podem ser cumpridas; as vencidas são cobradas. */
   function inicioCapitulo(cap) {
@@ -349,5 +368,5 @@ export function criarEnredo(P, rnd, escolher, opcoes = {}) {
   function alvoAliado() { const g = O.abertos((x) => x.chave?.startsWith('aliado'))[0]; return g ? g.chave.slice(6) : ALIADOS.find((x) => !m.aliados.has(x)) || 'B2'; }
   function inicializar() { garantirMedios(1); transicoes.length = 0; }
 
-  return { nomes, criar, registrar: (...ts) => { for (const t of ts) if (t) transicoes.push(t); }, O, mundo: m, foco, alvoAliado, iniciarCena, resolverCena, prometer, inicioCapitulo, decidir, sequela, arcoUrgente, definirViesRitmo: (f) => { viesRitmo = f; }, assuntos, falaDeFato, narrarPendentes, criarLongo, garantirMedios, inicializar, necessidade, rel };
+  return exporEstado({ FABRICAS, nomes, criar, registrar: (...ts) => { for (const t of ts) if (t) transicoes.push(t); }, O, mundo: m, foco, alvoAliado, iniciarCena, resolverCena, prometer, inicioCapitulo, decidir, sequela, arcoUrgente, definirViesRitmo: (f) => { viesRitmo = f; }, assuntos, falaDeFato, narrarPendentes, criarLongo, garantirMedios, inicializar, necessidade, rel }, { O, m, transicoes, necessidade }, { viesRitmo: [() => viesRitmo, (x) => { viesRitmo = x; }] });
 }

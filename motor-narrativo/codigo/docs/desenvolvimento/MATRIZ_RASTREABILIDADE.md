@@ -27,7 +27,7 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-024 | ARQUITETURA DE ARMAZENAMENTO HIERÁRQUICO | P02-A, P02-B | concluida, integrada | não | tests/persistencia/armazenamento.test.js › adaptador de memória cumpre o contrato; tests/persistencia/armazenamento.test.js › adaptador de arquivos cumpre o contrato; tests/persistencia/armazenamento.test.js › lote interrompido é recuperado |
 | REQ-SEC-025 | COMPLEXIDADE ALGORÍTMICA | P02-C | validada | não | tests/persistencia/armazenamento.test.js › índices por capítulo e entidade batem com a varredura |
 | REQ-SEC-026 | CORREÇÃO DA FALHA DE 150 MIL EPISÓDIOS | P02-F | pendente | não | — |
-| REQ-SEC-027 | CHECKPOINTS REAIS | P02-D, P16-D | implementada, pendente | não | tests/persistencia/armazenamento.test.js › checkpoint restaura sem reprocessar |
+| REQ-SEC-027 | CHECKPOINTS REAIS | P02-D, P16-D | validada, pendente | não | tests/persistencia/armazenamento.test.js › checkpoint restaura sem reprocessar; tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores; tests/persistencia/checkpoint.test.js › checkpointer recusa formato, versão e hash errados |
 | REQ-SEC-028 | CORREÇÃO DO SALVAMENTO DE OBRAS PAGINADAS | P02-E | validada | não | tests/adversariais/defeitos-v4.test.js › BUG-014; tests/persistencia/armazenamento.test.js › obra persiste capítulos arquivados e checkpoints |
 | REQ-SEC-029 | TRANSFORMAÇÃO ARQUITETURAL CENTRAL | P03-G | pendente | não | — |
 | REQ-SEC-030 | CINCO SISTEMAS COOPERATIVOS | P03-C | pendente | não | — |
@@ -122,7 +122,7 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-119 | REFATORAÇÃO DE OBRA.JS | P15-A | pendente | não | — |
 | REQ-SEC-120 | CONTRATOS E TIPAGEM | P15-A | pendente | não | — |
 | REQ-SEC-121 | AUDITORIA MATEMÁTICA COMPLETA | P15-B | implementada | não | tests/propriedades/matematica.test.js › softmax soma 1; tests/propriedades/matematica.test.js › máximo e mínimo de 1 milhão |
-| REQ-SEC-122 | DETERMINISMO E RNG | P15-C | pendente | não | — |
+| REQ-SEC-122 | DETERMINISMO E RNG | P15-C | implementada | não | tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores |
 | REQ-SEC-123 | CONTROLE DE EXPLOSÃO COMBINATÓRIA | P15-D | pendente | não | — |
 | REQ-SEC-124 | PARALELISMO | P15-E | pendente | não | — |
 | REQ-SEC-125 | OBSERVABILIDADE COMPLETA | P15-F | pendente | não | — |
@@ -173,8 +173,8 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-BUG-027 | Retórica de importância sem acontecimento | P01-BUG-027 | pendente | não | — |
 | REQ-BUG-028 | Saturação de padrões ao longo dos capítulos | P01-BUG-028 | pendente | não | — |
 | REQ-BUG-029 | Recuperação e ordenação integral de episódios | P01-BUG-029 | implementada | não | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-029 |
-| REQ-BUG-030 | Retomada por regeneração integral | P01-BUG-030 | pendente | não | — |
-| REQ-BUG-031 | Crescimento contínuo do heap | P01-BUG-031 | pendente | não | — |
+| REQ-BUG-030 | Retomada por regeneração integral | P01-BUG-030 | concluida | sim | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-030 retomada sem regenerar capítulos anteriores; tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores; tests/persistencia/checkpoint.test.js › retomarObra usa o checkpoint do salvo; checkpoint que não bate com o salvo é recusado |
+| REQ-BUG-031 | Crescimento contínuo do heap | P01-BUG-031 | em_implementacao | não | tests/adversariais/defeitos-v4-arquiteturais.test.js › P02-B parcial: histórico do núcleo paginado — memória do histórico limitada pela janela, texto idêntico |
 | REQ-BUG-032 | Múltiplas representações mutáveis do mundo | P01-BUG-032 | pendente | não | — |
 | REQ-BUG-033 | Ritmo global periódico | P01-BUG-033 | pendente | não | — |
 | REQ-BUG-034 | Avaliadores superficiais e mal calibrados | P01-BUG-034 | pendente | não | — |
@@ -186,7 +186,7 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-INV-04 | Ação exige pré-condições satisfeitas | P01-A, P16-A | concluida, pendente | não | tests/adversariais/defeitos-v4.test.js › exceção declarativa do universo; tests/adversariais/defeitos-v4.test.js › tentativa fracassada é acontecimento; tests/adversariais/defeitos-v4.test.js › BUG-009 |
 | REQ-INV-05 | Personagens não usam conhecimento não adquirido | P04-D, P16-A | pendente, pendente | não | — |
 | REQ-INV-06 | Histórico reconstrói o estado autoritativo | P01-E, P16-A | concluida, pendente | não | tests/adversariais/defeitos-v4.test.js › BUG-010; tests/adversariais/defeitos-v4.test.js › projeção é somente leitura de fora |
-| REQ-INV-07 | Retomada preserva estado e sorteios | P02-D, P16-A | implementada, pendente | não | tests/persistencia/armazenamento.test.js › checkpoint restaura sem reprocessar |
+| REQ-INV-07 | Retomada preserva estado e sorteios | P02-D, P16-A | validada, pendente | não | tests/persistencia/armazenamento.test.js › checkpoint restaura sem reprocessar; tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores; tests/persistencia/checkpoint.test.js › checkpointer recusa formato, versão e hash errados |
 | REQ-INV-08 | Modo leve preserva significado | P02-E, P16-A | validada, pendente | não | tests/adversariais/defeitos-v4.test.js › BUG-014; tests/persistencia/armazenamento.test.js › obra persiste capítulos arquivados e checkpoints |
 | REQ-INV-09 | Texto não contradiz os acontecimentos | P11-A, P16-A | pendente, pendente | não | — |
 | REQ-INV-10 | Revisão semântica atualiza dependências | P11-E, P16-A | pendente, pendente | não | — |
@@ -196,5 +196,5 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-INV-14 | Crenças falsas não alteram a verdade | P01-F, P16-A | concluida, pendente | não | tests/adversariais/defeitos-v4.test.js › BUG-008; tests/adversariais/defeitos-v4.test.js › BUG-021 presença não é percepção |
 | REQ-INV-15 | Objetos transportados mantêm relações | P01-D, P16-A | concluida, pendente | não | tests/adversariais/defeitos-v4.test.js › BUG-007; tests/adversariais/defeitos-v4.test.js › recipiente carregado leva o conteúdo; tests/adversariais/defeitos-v4.test.js › emprestar muda a posse e preserva a propriedade |
 | REQ-INV-16 | Informação desconhecida não recebe validação máxima | P11-B, P16-A | pendente, pendente | não | — |
-| REQ-INV-17 | Alteração linguística não corrompe o mundo | P15-C, P16-A | pendente, pendente | não | — |
+| REQ-INV-17 | Alteração linguística não corrompe o mundo | P15-C, P16-A | implementada, pendente | não | tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores |
 | REQ-INV-18 | Planos impossíveis são rejeitados ou recalculados | P06-E, P16-A | pendente, pendente | não | — |

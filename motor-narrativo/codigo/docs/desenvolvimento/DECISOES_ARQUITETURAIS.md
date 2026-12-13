@@ -13,4 +13,7 @@
 11. **Restrições físicas duras**: existe, portador e cabe passam a recusar o evento; posse alheia continua aviso (o enredo usa tomada de posse).
 12. **Armazenamento**: IndexedDB no navegador e arquivos no Node, com cache LRU; OPFS e SQLite WASM avaliados e não adotados agora (sem ganho de função sobre IndexedDB para chave-valor; custo de dependência e tamanho).
 13. **Checkpoint em camadas**: começa pelo núcleo (autoritativo e serializável); os demais subsistemas da obra (agentes, memória, narrativa, enredo, prosa) ainda vivem em closures e precisam de exportar/restaurar próprios para eliminar a retomada por regeneração (BUG-030).
-
+14. **Checkpoint por preenchimento no lugar** em vez de reescrever cada subsistema como dados puros: cada um expõe seus contêineres; a retomada reconstrói o motor e preenche os mesmos objetos. Custa pouco código por subsistema e não muda o comportamento (texto idêntico), mas exige que funções guardadas no estado tenham nome (fábricas). Alternativa descartada: estado declarativo completo (refatoração de todos os módulos; fica como direção para P03).
+15. **Dados do motor por identidade** (`estaticos.js`): tabelas e léxicos não entram no checkpoint; só o caminho. Classes de seres resolvidas são marcadas por nome (`REF`).
+16. **Janela do histórico só com destino**: sem armazenamento ou `arquivarHistorico`, o histórico fica inteiro na RAM — paginar para lugar nenhum apagaria a história. Janela mínima 2 (os leitores incrementais leem no capítulo seguinte).
+17. **Parada pelo motor** (`controle: { checkpoint, parar }`): o gerador termina o capítulo em curso, grava o checkpoint no início do próximo e para; antes, o site fechava o gerador e só podia salvar hashes.

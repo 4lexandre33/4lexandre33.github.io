@@ -23,6 +23,7 @@
  * Sem estado de módulo. Os sorteios usam o gerador do diretor da obra (o mesmo que antes embaralhava as cenas).
  */
 
+import { exporEstado, escalarRng, fabricar } from './serializacao.js';
 export const DIMENSOES_RITMO = ['tensao', 'suspense', 'acao', 'descanso', 'exposicao', 'misterio', 'emocao', 'revelacao', 'expectativa', 'frustracao', 'satisfacao', 'resolucao', 'novidade', 'densidade'];
 // tensão típica de cada tipo de cena e de cada arco (0–1)
 export const TENSAO_CENA = { luta: 0.95, ameaca: 0.8, decisao: 0.65, politica: 0.6, segredo: 0.6, contencao: 0.75, investigacao: 0.55, proposta: 0.55, treino: 0.45, percepcao: 0.4, alianca: 0.4, paralela: 0.4, viagem: 0.3, conversa: 0.3, cura: 0.25, interior: 0.2, pausa: 0.1, reino: 0.6, despertar: 0.2 };
@@ -86,6 +87,11 @@ export function buscarOrdem(multiset, { central = null, largura = 6, rnd = Math.
 }
 
 export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6 } = {}) {
+  const FABRICAS = { niSemImplicacao: () => () => ({}), niVies: (quer, pad) => (tipo) => {
+      const ta = TENSAO_ARCO[tipo] ?? 0.4; let b = -3 * Math.abs(ta - quer);
+      if (pad.length === 2 && pad[0] === pad[1] && pad[0].startsWith(tipo + ':')) b -= 1.5;
+      return +b.toFixed(3);
+    } };
   const ritmo = []; // medidas por capítulo
   const planos = []; const replanejamentos = []; const contratos = []; const preps = new Map(); const misterios = []; let prepSeq = 0;
   const leitor = { apresentados: new Set(), sugeridos: [], ocultados: new Set(), pistas: [], expectativas: new Set(), perguntas: new Set(), revelacoes: [], contextualizados: 0, ultimoVisto: new Map() };
@@ -117,11 +123,7 @@ export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6 } =
     const media = ult.length ? ult.reduce((a, x) => a + x.tensao, 0) / ult.length : alvo;
     const quer = Math.max(0.1, Math.min(0.95, alvo + (alvo - media) * 0.5)); // compensa o que ficou abaixo ou acima
     const pad = ult.map((x) => x.padrao);
-    return (tipo) => {
-      const ta = TENSAO_ARCO[tipo] ?? 0.4; let b = -3 * Math.abs(ta - quer);
-      if (pad.length === 2 && pad[0] === pad[1] && pad[0].startsWith(tipo + ':')) b -= 1.5;
-      return +b.toFixed(3);
-    };
+    return fabricar(FABRICAS, 'niVies', quer, pad); // v4.3: função nomeada (entra no checkpoint)
   }
   function uniformidade() { // desvio padrão da tensão medida (ritmo uniforme = baixo)
     if (ritmo.length < 2) return null; const m = ritmo.reduce((a, x) => a + x.tensao, 0) / ritmo.length;
@@ -203,7 +205,7 @@ export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6 } =
   const devidas = (cap) => [...preps.values()].filter((p) => p.estado === 'aberta' && p.relevancia >= 0.5 && p.janela[1] <= cap);
 
   // ───────── mistérios ─────────
-  function criarMisterio({ id, pergunta, verdade, pistas, suspeitos, envolvidos = [], conhecedores = [], implica = () => ({}), condicao }) {
+  function criarMisterio({ id, pergunta, verdade, pistas, suspeitos, envolvidos = [], conhecedores = [], implica = fabricar(FABRICAS, 'niSemImplicacao'), condicao }) {
     const m = { id, pergunta, verdade, pistasVerdadeiras: pistas.map((p) => ({ texto: p[0], implica: p[1], narrada: null })), evidenciasAmbiguas: [], falsasInterpretacoes: [], envolvidos, conhecedores, suspeitos: Object.fromEntries(suspeitos.map((s) => [s, 1])), hipotese: null, condicao, revelacoesIntermediarias: [], revelacaoFinal: null, consequencias: [], implica, consistente: null, hipoteseNarrada: null };
     misterios.push(m); return m;
   }
@@ -269,5 +271,5 @@ export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6 } =
     };
   }
 
-  return { medir, viesArco, uniformidade, planejarCapitulo, replanejar, demandar, demandas, abrirContrato, fecharContrato, preparar, pagar, revisarPreparacoes, devidas, preps, criarMisterio, pista, evidencia, revelar, linhaDeHipotese, misterios, leitor, lerFrase, precisaContexto, exportar, ritmo, planos, contratos };
+  return exporEstado({ FABRICAS, medir, viesArco, uniformidade, planejarCapitulo, replanejar, demandar, demandas, abrirContrato, fecharContrato, preparar, pagar, revisarPreparacoes, devidas, preps, criarMisterio, pista, evidencia, revelar, linhaDeHipotese, misterios, leitor, lerFrase, precisaContexto, exportar, ritmo, planos, contratos }, { ritmo, planos, replanejamentos, contratos, preps, misterios, leitor, demandas }, { prepSeq: [() => prepSeq, (x) => { prepSeq = x; }] });
 }

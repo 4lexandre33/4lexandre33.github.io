@@ -19,6 +19,7 @@
  */
 
 import { usarExcecao, GENEROS, realizar as realizarSer, animar, classeDe, pode as podeSer, afetar, executar, resolver, acesa as acesaSer, VERBO_COMPORTAMENTO } from './seres.js';
+import { exporEstado } from './serializacao.js';
 
 // ───────────────────────── M0 · M2 ontologia ─────────────────────────
 export const ONTOLOGIA = {
@@ -439,7 +440,7 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
       orcamentoExcecoes: { limite: W2.orcamento.limite },
     };
   }
-  return { definirAoEfeito: (fn) => { aoEfeito = fn; }, registrarDesfazer, confirmarCandidato, desfazerCandidato, W2, pessoa, condicao, registrarExcecao, ambientePode, pessoaPode, acesa, exp: null, espiar: (n) => L0()?.inv.get(n.s) || null, sabe: (k) => leitorSabe.has(k), sit, lugares, entrar, aceitaNome, inst, permite, aplicar, possiveis, efeitoVerbo, disponiveis, acontecer, relogio, lembrar, lembrancaPara, ficha, expor, onde, exportar, situacao, contagem, avancarHora };
+  return exporEstado({ definirAoEfeito: (fn) => { aoEfeito = fn; }, registrarDesfazer, confirmarCandidato, desfazerCandidato, W2, pessoa, condicao, registrarExcecao, ambientePode, pessoaPode, acesa, exp: null, espiar: (n) => L0()?.inv.get(n.s) || null, sabe: (k) => leitorSabe.has(k), sit, lugares, entrar, aceitaNome, inst, permite, aplicar, possiveis, efeitoVerbo, disponiveis, acontecer, relogio, lembrar, lembrancaPara, ficha, expor, onde, exportar, situacao, contagem, avancarHora }, { lugares, sit, linha, liberados, memorias, leitorSabe, contagem, JRN, pessoas, vistosBloq, W2, W, recentes, pendentesCadeia, plantados, liberadoPor, acasoPorCap }, { chegando: [() => chegando, (x) => { chegando = x; }] });
 }
 
 /** Consultas sobre um mundo exportado (B1): onde está X? quem sabe? o que dá para fazer? */

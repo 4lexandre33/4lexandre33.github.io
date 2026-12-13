@@ -17,6 +17,7 @@
  *
  * Funções puras sobre objetos JSON (nada de estado de módulo).
  */
+import { exporEstado, escalarRng } from './serializacao.js';
 export const FORMATO_APRENDIZADO = 1;
 const PALAVRA = /[\p{L}]+/gu;
 const VAZIAS = new Set('a o as os um uma de da do das dos em na no nas nos e que se ele ela eles elas por para com sem mas foi era'.split(' '));
@@ -131,5 +132,5 @@ export function criarAplicador(cfg, { rnd = Math.random, nomes = [], reparar = f
     if (br && br.humano >= 3 && amostraBeta(br.a, br.b, rnd) < 0.25) { st.rejeitadasBandit++; return { ok: false, texto, motivo: `família ${bracoDe(meta)} mal avaliada` }; }
     return { ok: true, texto };
   }
-  return { filtrar, stats: st, rejeitadas: [...rej], regras: regras.map(({ re, ...r }) => r), versao: cfg.versao };
+  return exporEstado({ filtrar, stats: st, rejeitadas: [...rej], regras: regras.map(({ re, ...r }) => r), versao: cfg.versao }, { st }, {});
 }

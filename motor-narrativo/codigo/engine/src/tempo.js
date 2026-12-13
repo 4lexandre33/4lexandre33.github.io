@@ -44,6 +44,7 @@ export function criarRelogio({ dia = 1, m = 2, diaDoAno = 80, semRetrocesso = fa
   /** Entre capítulos: dorme-se, e o dia vira (às vezes mais de um). */
   r.novoCapitulo = (rnd) => { r.dia += 1 + (rnd() < 0.25 ? 1 : 0); r.m = 0; };
   r.exportar = () => ({ dia: r.dia, momento: r.m, hora: r.hora(), estacao: r.estacao(), saltosDeDia: r.saltos, transicoesCorrigidas: r.corrigidas });
+  Object.defineProperty(r, '_estado', { enumerable: false, value: () => ({ pinos: { r }, ler: () => ({}), escrever: () => {} }) });
   return r;
 }
 

@@ -18,6 +18,7 @@
  * capítulo, deduplicação por regra e alvo numa janela, e nenhuma regra se repete na própria linhagem (sem ciclos).
  */
 
+import { exporEstado, escalarRng } from './serializacao.js';
 const POR_QUE = new Set(['causa', 'motivacao', 'condicao_necessaria', 'condicao_suficiente', 'consequencia', 'explicativa']);
 const SIGNIFICATIVOS = new Set(['resolver_cena', 'ferir', 'morrer', 'interferir', 'desmentir', 'curar', 'escolher', 'consequencia']);
 const palavras = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').split(/[^a-z]+/).filter((w) => w.length >= 5);
@@ -28,11 +29,11 @@ export function criarGrafoCausal(nucleo) {
   const ultimoMover = new Map(); const ultimoPegar = new Map(); const ultimaFerida = new Map(); const mentiras = new Map(); const ativouObjetivo = new Map();
   const ativouPorNome = new Map(); const ultimaCena = new Map(); const tentativaOk = new Map(); const saberes = []; const porCena = new Map(); const foraDeCena = new Map(); const cenasG = new Map();
   const ligar = (de, para, tipo, base) => { if (!de || !para || de === para) return; const a = { de, para, tipo, base }; arestas.push(a); (entrada.get(para) || entrada.set(para, []).get(para)).push(a); (saida.get(de) || saida.set(de, []).get(de)).push(a); };
-  const porId = new Map();
+  const porId = new Map(); const idsCap = new Map(); // v4.3: índice por capítulo (doCapitulo sem varrer a obra)
   function atualizar() {
     const evs = nucleo.eventos;
     for (; lidos < evs.length; lidos++) {
-      const e = evs[lidos]; porId.set(e.id, e); const p = e.papeis || {}; const k = `${e.instante.cap}:${e.instante.cena}`;
+      const e = evs[lidos]; porId.set(e.id, e); (idsCap.get(e.instante.cap) || idsCap.set(e.instante.cap, []).get(e.instante.cap)).push(e.id); const p = e.papeis || {}; const k = `${e.instante.cap}:${e.instante.cena}`;
       for (const c of e.causas || []) {
         const ec = porId.get(c);
         ligar(c, e.id, e.tipo === 'consequencia' ? 'consequencia' : 'causa', 'declarada');
@@ -89,12 +90,14 @@ export function criarGrafoCausal(nucleo) {
   }
   /** Contagens de um capítulo (para os críticos): acontecimentos importantes, quantos sem causa, causas suspeitas. */
   function doCapitulo(cap) {
-    atualizar(); const sig = [...porId.values()].filter((e) => e.instante.cap === cap && SIGNIFICATIVOS.has(e.tipo));
+    atualizar(); const sig = (idsCap.get(cap) || []).map((id) => porId.get(id)).filter((e) => SIGNIFICATIVOS.has(e.tipo));
     const sem = sig.filter((e) => !(entrada.get(e.id) || []).some((a) => POR_QUE.has(a.tipo))).length;
     const sus = suspeitas.filter((x) => porId.get(x.para)?.instante.cap === cap).length;
     return { significativosNoCap: sig.length, semCausaNoCap: sem, suspeitasNoCap: sus };
   }
-  return { atualizar, porQue, caminho, exportar, doCapitulo, arestas, coincidencias, correlacoes };
+  /** v4.3 · BUG-031: eventos paginados para fora do núcleo viram um resumo (o que o grafo consulta de causas antigas). */
+  function esquecer(evs) { atualizar(); for (const e of evs) porCena.delete(`${e.instante.cap}:${e.instante.cena}`); /* cena encerrada: só a cena do evento corrente é consultada */ for (const e of evs) if (porId.get(e.id) === e) porId.set(e.id, { id: e.id, tipo: e.tipo, agente: e.agente, intencao: e.intencao ?? null, instante: { cap: e.instante.cap, cena: e.instante.cena }, testemunhas: e.testemunhas, resumido: true }); }
+  return exporEstado({ esquecer, atualizar, porQue, caminho, exportar, doCapitulo, arestas, coincidencias, correlacoes }, { arestas, entrada, saida, correlacoes, coincidencias, suspeitas, ultimoMover, ultimoPegar, ultimaFerida, mentiras, ativouObjetivo, ativouPorNome, ultimaCena, tentativaOk, saberes, porCena, foraDeCena, cenasG, porId, idsCap }, { lidos: [() => lidos, (x) => { lidos = x; }] });
 }
 
 /**
@@ -146,5 +149,5 @@ export function criarCascata({ nucleo, regras, ctx, rnd, profundidadeMax = 3, po
     const porRegra = aplicadas.reduce((m, a) => ((m[a.regra] = (m[a.regra] || 0) + 1), m), {});
     return { aplicadas: aplicadas.length, porRegra, porProfundidade: aplicadas.reduce((m, a) => ((m[a.prof] = (m[a.prof] || 0) + 1), m), {}), bloqueadas, pendentes: pendentes.length, ultimas: aplicadas.slice(-15) };
   }
-  return { observar, aplicar, proximaNarracao, exportar, aplicadas, pendentes, bloqueadas };
+  return exporEstado({ observar, aplicar, proximaNarracao, exportar, aplicadas, pendentes, bloqueadas }, { pendentes, aplicadas, bloqueadas, narrar, linhagem, dedup }, { lidos: [() => lidos, (x) => { lidos = x; }] });
 }

@@ -9,6 +9,7 @@
  * Textos escritos para o motor.
  */
 
+import { exporEstado, escalarRng } from './serializacao.js';
 export const CLASSES = {
   P1: 'físico', P2: 'recursos', P3: 'regras', P4: 'interno', P5: 'informação', P6: 'acaso',
   A1: 'antagonista', A2: 'rival', A3: 'oposição por cuidado', A4: 'instituição',
@@ -113,5 +114,5 @@ export function criarObstaculos(rnd, esc) {
     const V = { contornar: 'achou outro jeito de passar', superar: 'insistiu até passar', aceitar: 'aceitou o limite e seguiu com o que tinha' };
     return { classe: it.classe, forca: it.forca, ativo: it.ativo, texto: it.texto.charAt(0).toUpperCase() + it.texto.slice(1) + '.', vence: Object.fromEntries(it.vencer.map((k) => [k, V[k]])), falha: esc(['o obstáculo venceu dessa vez', 'não houve jeito de passar', 'o caminho continuou fechado'], 'falhaCat'), revela: '', tipo, contra: null, id: it.id };
   }
-  return { doCatalogo, graus, para, resolver, adaptar, grau, gatilho, resumo, usados, lista: gatilhos };
+  return exporEstado({ doCatalogo, graus, para, resolver, adaptar, grau, gatilho, resumo, usados, lista: gatilhos }, { usados, graus, gatilhos }, {});
 }

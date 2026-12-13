@@ -243,6 +243,11 @@ const salvoInfo = await p5.evaluate(async () => { const M = window.MotorNarrativ
   const s = await salvarNoNavegador({ capitulos: caps }, op); const lista = await IDB.listar(); window.__ultimaObra = null; retomarSalvo(lista.find((x) => x.id === s.id)); return `salvos=${lista.length} válido=${M.validarSalvo(s).ok}`; });
 await p5.waitForFunction(() => (window.__ultimaObra && window.__ultimaObra.capitulos.length === 3) || /Erro|inválid/.test(document.getElementById('obProg')?.textContent || ''), { timeout: 600000, polling: 1000 });
 console.log('v3.1 salvar/retomar:', salvoInfo, await p5.evaluate(() => { const inteira = window.MotorNarrativo.escreverObra({ capitulos: 3, semente: 's31' }); const u = window.__ultimaObra; if (!u) return 'FALHOU: ' + document.getElementById('obProg').textContent; return inteira.capitulos.every((c, i) => c.texto === u.capitulos[i].texto) ? 'retomada: 3 capítulos idênticos à geração contínua' : 'retomada DIFERENTE da geração contínua'; }));
+console.log('v4.3 checkpoint:', await p5.evaluate(async () => { const M = window.MotorNarrativo; const op = { capitulos: 3, semente: 's43' }; const CTL = { checkpoint: false, parar: false }; let CK = null;
+  const it = M.gerarObra({ ...op, controle: CTL, aoCheckpoint: (c) => { CK = c; } }); const c1 = it.next().value; CTL.checkpoint = CTL.parar = true; const fim = it.next();
+  const s = await salvarNoNavegador({ capitulos: [c1] }, op, CK); const s2 = (await IDB.listar()).find((x) => x.id === s.id); const t = performance.now(); const resto = [...M.retomarObra(s2, M.gerarObra)]; const ms = Math.round(performance.now() - t);
+  const ref = M.escreverObra(op).capitulos.map((c) => M.hashTexto(c.texto)); const ok = resto.length === 2 && resto.every((c, i) => M.hashTexto(c.texto) === ref[i + 1]);
+  return `parou=${fim.done} ck=${s2.checkpoint?.meta.capitulo} (${(JSON.stringify(s2.checkpoint).length / 1e6).toFixed(2)} MB no IndexedDB) retomada=${resto.map((c) => c.numero)} ${ok ? 'IDÊNTICA' : 'DIFERENTE'} ${ms} ms`; }));
 console.log('nota do capítulo:', await p5.evaluate(() => document.getElementById('obQual').querySelector('summary')?.textContent));
 await p5.evaluate(() => document.getElementById('obAnalise').click());
 await p5.waitForFunction(() => document.querySelector('#obAnaliseOut table'), { timeout: 120000 });

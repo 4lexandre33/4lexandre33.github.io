@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-13 · v4.3.0 · Especificação mestra v6, incremento 3 (checkpoint completo)
+
+Retomar uma obra não refaz mais os capítulos já escritos: o motor grava o estado de todos os subsistemas (núcleo, memória, agentes, enredo, saga, diálogo, prosa, mundo, geradores aleatórios) e continua dele, com o mesmo texto que sairia sem parar. O botão parar do site guarda esse estado no navegador. Janela opcional do histórico do núcleo (`limites.historicoEmMemoria`). Texto idêntico à v4.2. Detalhes em `docs/desenvolvimento/PROGRESSO.md`.
+
 ## 2026-12-13 · v4.2.0 · Especificação mestra v6, incremento 2 (transações completas, armazenamento)
 
 Fase P01 fechada: candidatos recusados não deixam mais nenhuma marca nos subsistemas auditados; identidade por instância; inventário com propriedade, contenção e destruição; testemunha só sabe o que pôde perceber. P02 iniciada: armazenamento em memória, arquivos e IndexedDB, índices do núcleo e checkpoint do núcleo. Detalhes em `docs/desenvolvimento/PROGRESSO.md`.

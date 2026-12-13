@@ -16,6 +16,7 @@
  */
 
 /** Catálogo das emoções: valência, ativação e domínio (espaço PAD), família OCC e o que cada uma faz. */
+import { exporEstado, escalarRng } from './serializacao.js';
 export const EMOCOES = {
   alegria: { nome: 'alegria', fam: 'evento', pad: [0.8, 0.5, 0.4], adj: 'contente' },
   tristeza: { nome: 'tristeza', fam: 'evento', pad: [-0.7, -0.3, -0.4], adj: 'triste' },
@@ -318,7 +319,7 @@ export function criarAfeto(P, rnd, esc, mudarRel = () => {}, { antagonistas = ['
     for (const p of Object.values(por)) p.curva = Object.entries(p.curva).map(([c, vs]) => [+c, +(vs.reduce((a, b) => a + b, 0) / vs.length).toFixed(2)]);
     return { log, porPersonagem: por, humorFinal: Object.fromEntries(Object.entries(st).map(([k, s]) => [k, s.humor])) };
   }
-  return { avaliar, sentir, decair, dominante, humor, valencia, frase, eco, pensamento, tipoDePensamento, sentimentoAtual, corpoAtual, resumo, estado, temperamento: tmp };
+  return exporEstado({ avaliar, sentir, decair, dominante, humor, valencia, frase, eco, pensamento, tipoDePensamento, sentimentoAtual, corpoAtual, resumo, estado, temperamento: tmp }, { st, log }, {});
 }
 
 /** Artigo definido para os nomes de emoção do catálogo. */

@@ -16,6 +16,7 @@
  * Persistência (18): salvarObra / retomarObra — retomada por repetição determinística verificada por hash.
  */
 
+import { exporEstado, escalarRng } from './serializacao.js';
 export const PESOS_RELEVANCIA = { sim: 0.30, imp: 0.20, emo: 0.15, ctx: 0.15, rec: 0.10, pend: 0.10 };
 export const PESOS_LEMBRANCA = Object.freeze({ ...PESOS_RELEVANCIA, sim: PESOS_RELEVANCIA.sim + PESOS_RELEVANCIA.rec, rec: 0 });
 const VAZIAS = new Set('a o as os um uma de da do das dos em na no nas nos por pela pelo para com sem e ou que se mais ao à seu sua'.split(' '));
@@ -146,12 +147,12 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
     };
   }
 
-  return {
+  return exporEstado({
     gravar, recuperar, lembrancaPara, consolidar, buscarResumos, conhecimento, camadas, acessibilidade, arquivado,
     definirTrabalho(t) { Object.assign(trabalho, t); },
     get episodios() { return eps; }, get resumos() { return resumos; },
     exportar() { const cap = trabalho.cap; return { episodios: eps.length, porPersonagem: Object.fromEntries([...porDono.entries()].map(([k, v]) => [k, v.length])), arquivados: eps.filter((e) => arquivado(e, cap)).length, lembrancas: lembrados.size, lembrancasAntigas: [...lembrados].filter((i) => cap - eps[i].cap >= 10).length, resumos: resumos.length, pesos }; },
-  };
+  }, { eps, porDono, df, resumos, trabalho, lembrados }, { somaLen: [() => somaLen, (x) => { somaLen = x; }] });
 }
 
 // ───────── persistência (18) ─────────
@@ -160,7 +161,7 @@ export const VERSAO_SALVO = 1;
 export function hashTexto(t) { let h = 0x811c9dc5; const s = String(t); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, '0'); }
 
 /** Salva uma obra (inteira ou interrompida): configuração, textos, hashes, histórico do núcleo e resumos. */
-export function salvarObra(obra, opcoes, { versaoMotor = '' } = {}) {
+export function salvarObra(obra, opcoes, { versaoMotor = '', checkpoint = null } = {}) {
   const caps = obra.capitulos || [];
   return {
     tipo: 'motor-narrativo/obra', versaoSalvo: VERSAO_SALVO, versaoMotor, salvoEm: null,
@@ -169,6 +170,7 @@ export function salvarObra(obra, opcoes, { versaoMotor = '' } = {}) {
     hashes: caps.map((c, i) => (c.arquivado ? c.hash || obra.observabilidade?.hashes?.[i] : hashTexto(c.texto))), capitulos: caps.map((c) => (c.arquivado ? { titulo: c.titulo, texto: null, palavras: c.palavras, arquivado: true, resumo: c.resumo || '' } : { titulo: c.titulo, texto: c.texto, palavras: c.palavras })),
     nucleo: obra.nucleoAPI ? { eventos: obra.nucleoAPI.eventos.map((e) => ({ ...e })), resumo: obra.nucleo } : obra.nucleo || null,
     memoria: obra.memoria || null,
+    ...(checkpoint ? { checkpoint } : {}), // v4.3 · P02-D: estado completo — a retomada segue daqui sem regenerar
   };
 }
 /** Confere a integridade de um salvo (estrutura e hashes dos textos). */
@@ -197,9 +199,19 @@ export function validarSalvo(s) {
  * do salvo e continua até o total planejado. Se um hash não bate (motor ou dados de outra versão), para com erro claro.
  * @param gerarObra o gerador da obra (de obra.js)
  */
-export function* retomarObra(salvo, gerarObra) {
+export function* retomarObra(salvo, gerarObra, extra = {}) {
   const v = validarSalvo(salvo); if (!v.ok) throw new Error('salvo inválido: ' + v.erros.join('; '));
-  const it = gerarObra({ ...salvo.opcoes });
+  // v4.3 · BUG-030: com checkpoint completo, o motor restaura todos os subsistemas e segue do capítulo salvo — nada é
+  // regenerado. Sem checkpoint (salvos antigos), refaz os capítulos já gerados e confere cada um pelo hash.
+  if (salvo.checkpoint) {
+    const k = salvo.checkpoint.meta?.capitulo;
+    if (k !== salvo.capitulosGerados) throw new Error(`checkpoint do capítulo ${k}, mas o salvo tem ${salvo.capitulosGerados} gerados`);
+    if ((salvo.checkpoint.meta.hashes || []).some((h, i) => h !== salvo.hashes[i])) throw new Error('checkpoint não corresponde aos capítulos salvos (hashes diferentes)');
+    const it = gerarObra({ ...salvo.opcoes, ...extra, retomar: salvo.checkpoint }); let r;
+    while (!(r = it.next()).done) yield r.value;
+    return r.value;
+  }
+  const it = gerarObra({ ...salvo.opcoes, ...extra });
   let i = 0, r;
   while (!(r = it.next()).done) {
     if (i < salvo.capitulosGerados) { if (hashTexto(r.value.texto) !== salvo.hashes[i]) throw new Error(`retomada não reproduz o capítulo ${i + 1}: o motor ou os dados mudaram desde que a obra foi salva`); }

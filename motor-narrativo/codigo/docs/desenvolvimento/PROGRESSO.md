@@ -2,7 +2,36 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
-## Incremento 2 · 2026-12-13 · v4.2.0 · P01 fechada, P02 iniciada (armazenamento, índices, checkpoint do núcleo)
+## Incremento 3 · 2026-12-13 · v4.3.0 · Checkpoint completo (BUG-030, P02-D) e janela do histórico (P02-B parcial)
+
+**Tarefas:** P01-BUG-030 **concluída**; P02-D validada (fecha quando P02-B fechar); P15-C implementada (geradores aleatórios nomeados por subsistema, com estado exportável); P02-B continua integrada, agora com a janela do histórico do núcleo; BUG-031 em implementação (continua aberto como `it.fails`, com critério real).
+
+**Arquivos adicionados:** `engine/src/serializacao.js` (codificador de grafos de estado, pinos, fábricas de funções, checkpointer), `engine/src/estaticos.js` (dados do motor referenciados por identidade), `tests/persistencia/checkpoint.test.js`.
+**Arquivos modificados:** `obra.js`, `nucleo.js`, `memoria.js`, `limites.js`, `escritor.js`, `seres.js` e todos os subsistemas com estado (`agentes`, `narrativa`, `causal`, `enredo`, `afeto`, `motivos`, `obstaculos`, `saga`, `discurso`, `dialogo`, `semantica`, `focalizacao`, `tempo`, `rede`, `metas`, `prosa`, `mundo`, `aprendizado`), site e teste do site.
+
+**Como funciona o checkpoint:**
+- Cada subsistema expõe `_estado()` (não enumerável): os contêineres que guarda no fechamento (pinos) e os escalares (`let`) por leitura/escrita. Os geradores aleatórios expõem o estado interno.
+- Na criação da obra, tudo o que é alcançável pelos contêineres recebe um caminho estável. No checkpoint, esses objetos são gravados com o caminho; na retomada, o motor é construído de novo com a mesma configuração e cada um é **preenchido no lugar** — fechamentos e índices que guardaram a referência continuam válidos. Referências compartilhadas, ciclos, Map/Set, `-0`, `NaN`, `undefined` são preservados.
+- Dados do motor (tabelas, léxicos, classes de seres) entram só pelo caminho e voltam como o mesmo objeto, para que contagens com chave de objeto continuem achando a chave.
+- Funções criadas durante a obra (condições de objetivo, recuperação de promessas, vieses de arco, confirmação de interferências) passaram a ser **nomeadas** (fábrica + argumentos) e são recriadas na retomada. Função sem nome num objeto novo é erro com o caminho dela — nada se perde em silêncio. Um varredor procurou essas funções em 4 configurações (40, 30, 25 e 30 capítulos, checkpoint a cada 5).
+- O checkpoint tem formato, versão do motor e hash; formato, versão, hash ou número de capítulos diferentes são recusados.
+- `retomarObra(salvo)` usa `salvo.checkpoint` quando existe (sem regenerar nada); salvos antigos continuam retomando por regeneração com conferência de hashes.
+- Site: o botão parar pede ao motor um checkpoint (opção `controle`) e o salvo no IndexedDB leva o estado completo; "Retomar" segue dele.
+
+**Janela do histórico (BUG-031, parcial):** `limites.historicoEmMemoria = N` tira da RAM os eventos do núcleo dos capítulos anteriores aos N últimos (para o armazenamento, coleção `historico`, ou `arquivarHistorico`). Leitores incrementais usam índice absoluto; o grafo causal guarda um resumo dos eventos antigos e indexa por capítulo; snapshots do núcleo limitados a 4 (antes cresciam sem limite). Sem destino para as páginas, nada é paginado.
+
+**Verificação:**
+- Retomada idêntica à geração direta (hash de cada capítulo restante): sementes ck, s1, gojo, z, longa (5 a 30 capítulos, checkpoint no meio) e as configurações ilhas-de-sal, figurantes nomeados, leve, fechar, saga (30 capítulos, checkpoint no 17), narrador onisciente, capítulos em memória limitados; saída final da obra idêntica (fora a observabilidade).
+- Texto idêntico à v4.2 em 12/12 obras (6 sementes × 2 universos, 8 capítulos); tempo 14,0 s × 14,4 s. Como o texto é o mesmo, as notas de todos os avaliadores são as mesmas: este incremento não melhora nem piora a prosa.
+- Janela ligada: texto idêntico (40 capítulos; 2.151 de 2.317 eventos fora da RAM).
+- 200 capítulos (modo leve): checkpoint no cap. 150 = 16,1 MB (13,5 MB com janela 10); retomar e escrever 1 capítulo ≈ 0,6 s, contra refazer 150 capítulos (≈ 13 s).
+
+**Custos e limites, honestamente:**
+- A memória ainda cresce linearmente: 0,13 MB/capítulo sem janela, 0,11 MB/capítulo com janela 10 (heap medido a cada 50 capítulos). O histórico do núcleo não era o maior consumidor. Os maiores no checkpoint de 150 capítulos com janela: relações temporais do núcleo (1,6 MB), resumo do grafo causal (1,6 MB), capítulos (1,1 MB), resumo de frases (0,8 MB), contagem de moldes (0,75 MB), contratos, objetivos e conversas (≈ 0,5 MB cada). BUG-031 segue aberto com teste que mede o crescimento do checkpoint.
+- O checkpoint é completo (não incremental): cresce com a obra. Checkpoint incremental (só o que mudou) fica para P02-G.
+- Consultas sobre o histórico inteiro (`historico`, `dependentesDe`, contagem de eventos por agente) passam a ver só a janela quando ela está ligada; o total de eventos por tipo continua exato.
+
+ 2026-12-13 · v4.2.0 · P01 fechada, P02 iniciada (armazenamento, índices, checkpoint do núcleo)
 
 **Concluídas:** P01-B, P01-C, P01-D, P01-E, P01-F, P01-G, BUG-021, P02-A. **Validadas (falta dependência):** P02-C, P02-E. **Integrada:** P02-B. **Implementada:** P02-D (só o núcleo).
 

@@ -13,6 +13,7 @@
  */
 import { lematizar } from './morfologia.js';
 import { COLOCACOES, SENTIDO_OBJETO, SENTIDO_NOME } from './dados/colocacoes.js';
+import { exporEstado, escalarRng } from './serializacao.js';
 
 // classes de verbos e de objetos (grupos de sinônimos escritos para o motor)
 const CLASSE_VERBO = {};
@@ -90,7 +91,7 @@ export function criarModeloNgramas() {
 /** Diversidade: barra repetição de sentido numa janela; registra o que barrou. */
 export function criarDiversidade({ janela = 8 } = {}) {
   const recentes = []; const stats = { verificadas: 0, barradas: 0, intencionais: 0, porClasse: {} };
-  return {
+  return exporEstado({
     verificar(texto, meta) {
       stats.verificadas++; const a = assinatura(texto, meta); if (!a) return true;
       if (meta.motivo || meta.paralelismo || meta.enfase) { stats.intencionais++; return true; }
@@ -101,7 +102,7 @@ export function criarDiversidade({ janela = 8 } = {}) {
     novoCapitulo() { recentes.length = 0; },
     contem: (a) => recentes.includes(a),
     stats,
-  };
+  }, { recentes, stats }, {});
 }
 
 /** Repetição de sentido num texto pronto (para medir antes × depois): pares de frases vizinhas (até 6) com a mesma assinatura. */

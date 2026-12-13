@@ -690,6 +690,13 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.3 · Parar e continuar sem refazer (especificação mestra v6, incremento 3)
+
+- Ao parar uma obra no site, o estado inteiro do motor fica salvo no navegador; "Retomar" continua do capítulo seguinte, sem reescrever os anteriores, e o texto sai igual ao que sairia sem parar.
+- Em código: `gerarObra({ ..., checkpointACada: N, aoCheckpoint })` e `gerarObra({ ..., retomar: checkpoint })`; `salvarObra(obra, opcoes, { checkpoint })` e `retomarObra(salvo, gerarObra)`.
+- Opcional: `limites.historicoEmMemoria` tira da memória o histórico de capítulos antigos (vai para o armazenamento).
+- O texto das obras é idêntico ao da v4.2.
+
 ## v4.2 · Transações completas e armazenamento (especificação mestra v6, incremento 2)
 
 - Uma frase candidata recusada não deixa marca em nada: nem no contexto da prosa, nem no que os personagens sabem ou sentem, nem nas conversas.

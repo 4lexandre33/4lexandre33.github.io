@@ -24,6 +24,8 @@ export function gerador(semente) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
   r.escolher = (lst) => lst[Math.floor(r() * lst.length)];
+  // v4.3 · P15-C/BUG-030: estado do gerador exportável (retomada sem regenerar continua a mesma sequência)
+  Object.defineProperty(r, 'estadoRng', { get: () => h, set: (x) => { h = x | 0; } });
   r.embaralhar = (lst) => { const a = [...lst]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   return r;
 }

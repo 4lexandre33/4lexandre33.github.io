@@ -11,6 +11,7 @@
  * mesmo gênero na frase anterior, apelido controlado (não serve só para evitar repetir o nome).
  */
 import { lematizar } from './morfologia.js';
+import { exporEstado, escalarRng } from './serializacao.js';
 
 export const RELACOES = ['causa', 'consequencia', 'contraste', 'concessao', 'condicao', 'explicacao', 'elaboracao', 'exemplificacao', 'comparacao', 'sequencia', 'motivacao', 'evidencia', 'justificativa', 'preparacao', 'transicao', 'resolucao'];
 // conectivo no começo da frase → relações que ele expressa
@@ -124,7 +125,7 @@ export function criarDiscurso({ P, rnd }) {
   const re = PESSOAS_RE(P);
   const stats = { conectivosRetirados: {}, conectivosMantidos: {}, juncoes: {}, relacoes: {}, correferencia: {} };
   const estado = { apelidoEm: new Map(), ultimaElipse: null, i: 0, semente: rnd };
-  return {
+  return exporEstado({
     re, stats, estado,
     novoCapitulo() { estado.apelidoEm.clear(); estado.ultimaElipse = null; estado.i = 0; },
     /** Antes de aceitar a frase: conectivo e referência. Devolve o texto final. */
@@ -139,5 +140,5 @@ export function criarDiscurso({ P, rnd }) {
     },
     aceitou() { estado.i++; },
     juntar(a, b, op) { const j = juntar(a, b, { P, re, ...op }); if (j) stats.juncoes[j.juncao] = (stats.juncoes[j.juncao] || 0) + 1; return j; },
-  };
+  }, { stats, estado }, {});
 }
