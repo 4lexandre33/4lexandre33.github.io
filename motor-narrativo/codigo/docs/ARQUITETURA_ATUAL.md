@@ -20,6 +20,12 @@ Fluxo principal: `gerarObra(opcoes)` em `engine/src/obra.js`. É um gerador que 
 | `agentes.js` (v3.2) | Agentes BDI: personalidade, necessidades, dilemas, teoria da mente, relações em 18 dimensões, GOAP (A*), aprendizado, simulação fora de cena | Por obra (`criarAgentes`), com gerador próprio derivado da semente |
 | `narrativa.js` (v3.3) | Diretor de ritmo, HTN + busca em feixe do capítulo, replanejamento, contratos de cena, preparação e pagamento, mistérios, estado do leitor | Por obra (`criarNarrativa`), sorteios do gerador do diretor |
 | `causal.js` (v3.3) | Grafo causal tipado sobre o núcleo e motor de consequências em cascata com limites | Por obra (`criarGrafoCausal`, `criarCascata`) |
+| `morfologia.js` (v3.4) | Conjugação completa do PB, irregulares, grafia, plural, feminino, contrações, lematização | Funções puras (índice de lemas preenchido por quem chama) |
+| `sintaxe.js` (v3.4) | Sintagmas com traços, unificação, valência e regência, coordenação com elipse, subordinação com modo | Funções puras |
+| `discurso.js` (v3.4) | Relações RST, conectivo e junção pela relação, correferência | Por obra (`criarDiscurso`) |
+| `dialogo.js` (v3.4) | Gerenciador de conversa, 22 atos, pares adjacentes, voz individual, subtexto | Por obra (`criarDialogo`) |
+| `semantica.js` (v3.4) | Assinatura semântica e diversidade, colocações, modelo de trigramas com Kneser-Ney | Por obra (`criarDiversidade`, `criarModeloNgramas`) |
+| `focalizacao.js` (v3.4) | Ponto de vista e formas do pensamento | Por obra (`criarFocalizacao`) |
 | `criticos.js` (novo) | Concordância, diálogo, descrição: ocorrências estruturadas | Sem estado; tabelas imutáveis |
 | `qualidade.js` | Medidas contra a faixa humana + críticos + teto por erro grave | Sem estado |
 | `combinacoes.js` | Léxico combinatório | Cache imutável depois de carregado |

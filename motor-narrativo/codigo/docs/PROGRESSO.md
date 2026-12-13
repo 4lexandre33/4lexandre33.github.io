@@ -1,5 +1,81 @@
 # Progresso
 
+## 2026-12-12 · v3.4.0 · Fase 6 (linguagem)
+
+**Arquivos**
+- Novos:
+  - `engine/src/morfologia.js`, `sintaxe.js`, `discurso.js`, `dialogo.js`, `semantica.js`, `focalizacao.js`;
+  - `engine/src/dados/colocacoes.js` (gerado);
+  - `tools/construir-colocacoes.mjs` e `tools/construir-ngramas.mjs`;
+  - `lexico/ngramas.txt` e `site/ngramas.txt` (só contagens).
+- Modificados:
+  - `obra.js`: camada de linguagem na aceitação da frase, falas pelo gerenciador de conversa, junção pela relação, ação montada pela gramática;
+  - `prosa.js`: gancho de colocação e partes estruturadas do sintagma verbal;
+  - `index.js`, site (painel "Linguagem", conjugador, distância narrativa, modelo de linguagem opcional e treinável), testes, `tools/testar-site.mjs`, `tools/build-site.mjs`.
+
+**Implementado e ligado ao gerador**
+- **Morfologia do PB.**
+  - Todos os tempos simples do indicativo e do subjuntivo, imperativo, infinitivo pessoal, gerúndio e particípio, nas 6 pessoas.
+  - Derivação clássica: subjuntivo presente pela 1ª pessoa do presente; imperfeito e futuro do subjuntivo e mais-que-perfeito pela 3ª do plural do perfeito, com é em perfeitos fortes e ê nos regulares de -er; futuro com far-, dir-, trar-.
+  - Grafia: fiquei, cheguei, comecei, conheço, protejo, sigo.
+  - Cerca de 60 irregulares, mais derivados por prefixo (manter, propor, prever, desfazer…).
+  - Pronominais com próclise ("me sentei").
+  - Nomes: plural (inclusive -ão), feminino de adjetivos, artigos, contrações.
+  - Lematização reversa e troca de pessoa.
+- **Gramática composicional.** Sintagmas nominal, verbal, preposicional e oração, com traços de gênero, número e pessoa unificados (falha de unificação é erro, não texto).
+  - Frames de valência e regência para cerca de 50 verbos; complemento fora do frame é erro.
+  - Coordenação com elipse do sujeito.
+  - Subordinação com o modo que a conjunção pede: concessiva no passado → subjuntivo imperfeito; final com o mesmo sujeito → "para" + infinitivo.
+  - Na geração, parte das ações de frase longa sai da gramática: coordenação com elipse ou subordinada temporal anteposta.
+- **Planejador de discurso** com 16 relações (RST).
+  - A relação entre frases vizinhas é inferida do que cada uma é.
+  - Um conectivo no começo da frase que pede uma relação inexistente é retirado ("Por fim" sem fechamento, contraste depois de quebra de cena).
+  - A junção da frase composta sai da relação: mesmo sujeito → elipse; sujeitos diferentes → simultaneidade; mesmo lugar → elaboração. "Lá fora" só entra se a segunda parte fala de algo de fora.
+- **Correferência:**
+  - sujeito oculto quando o tópico continua (no máximo uma vez a cada 3 frases);
+  - pronome trocado pelo nome quando a frase anterior tem outro personagem do mesmo gênero;
+  - apelido repetido em menos de 10 frases trocado por pronome (se seguro) ou pelo nome.
+- **Diálogo com estado.**
+  - A conversa guarda participantes, assunto e assuntos secundários, perguntas pendentes, respostas, objetivos, conhecimento oculto (da teoria da mente), relação, lugar, histórico e condição de encerramento.
+  - 22 atos de fala com pares adjacentes: pergunta → resposta, recusa, desvio, mentira ou interrupção; acusação → justificativa, admissão ou discordância; ordem → acordo, recusa ou negociação.
+  - Consequências por ato em informação (quem ouve passa a saber), emoção e relação.
+  - A fala só é registrada se entra no texto.
+- **Voz individual**, derivada da personalidade (Fase 4) e dos traços: formalidade, extensão, ironia, humor, até 3 expressões recorrentes com intervalo mínimo de 14 falas (sem caricatura), tratamento por interlocutor ("jovem mestre", "ancião Kiyoshi"), hesitação, agressividade, estilo de argumentar e comportamento sob pressão (fecha, hesita ou ataca).
+- **Subtexto:** emoção negativa escondida por quem tem autocontrole vira um gesto que trai, e o focalizador percebe.
+- **Diversidade semântica.**
+  - Assinatura por classe de verbo e de objeto, com sinônimos agrupados: "olhou a janela" = "observou a vidraça".
+  - Repetição de sentido em 8 frases é barrada, salvo motivo, ênfase ou paralelismo marcados.
+- **Léxico combinatório na seleção.**
+  - Números verificados no arquivo: 18.205 lemas e 269.702 pares.
+  - Uma tabela compacta para os 90 verbos da prosa: 78 com objetos observados (511 pares, só os mais fortes de cada relação, como o arquivo guarda) mais a distribuição de sentidos dos objetos.
+  - Classes de combinação: observada, rara, inédita plausível, inédita e improvável. Nada é proibido só por faltar no corpus.
+- **Modelo de linguagem não neural:** trigramas com Kneser-Ney interpolado, a partir de contagens de 4,45 milhões de palavras (UD do português + Machado de Assis), com treino incremental por um texto do usuário. Ele é opcional; veja as medidas.
+- **Ponto de vista:**
+  - no narrador limitado, emoção nomeada e sensação de corpo de quem não é o focalizador não entram;
+  - o pensamento do focalizador sai como indireto livre, direto ("…, pensou ele") ou indireto ("Ele pensou que…", com o verbo recuado pela morfologia), pesado pela distância narrativa.
+
+**Medidas** (A/B, 10 capítulos × 8 sementes; o caminho antigo fica em `experimento.semLinguagem`)
+
+| Medida | Sem | Com |
+|---|---|---|
+| Nota nova | 83,42 | **87,32** |
+| Avaliador antigo | 87,35 | **88,37** |
+| Capítulos abaixo de 80 | 15 de 80 | **0** |
+| Repetição de sentido (por mil frases) | 7,0 | **2,5** |
+| "Enquanto isso" sem dois sujeitos | 570 | 0 |
+| "Lá fora" | 290 | 226 |
+| "Por fim" e "enfim" | 23 | 1 |
+| Perguntas respondidas | 76% | 92% |
+| Atos de fala diferentes | 7 | 20–21 |
+| Apelidos por mil palavras | 2,27 | 2,15 |
+
+- O que mais subiu no avaliador antigo: variação do tamanho das frases (79,8 → 87,9), trigramas repetidos (24,8 → 27,6) e palavras mais frequentes (82,8 → 84,9).
+- No crítico, as perguntas sem resposta caíram de 0,34 para 0,06 por mil palavras.
+- Ablação (4 sementes): sem o filtro de diversidade a nota fica em 87,39; sem a camada de discurso, em 87,43; com tudo, em 87,45. Essas duas partes não mexem na nota; mexem nas próprias medidas (repetição de sentido 5,5 → 2,1; "por fim" 16 → 1). O ganho de nota vem do diálogo e da junção pela relação.
+- Modelo de linguagem ligado (4 sementes × 6 capítulos): fluência das frases escolhidas −7,22 → −7,12 (log-probabilidade por palavra, um pouco melhor), mas nota nova 87,23 → 86,78 e avaliador antigo 88,50 → 88,12. Ele escolhe a variante mais típica e repete mais. Por isso fica desligado por padrão, como opção experimental no site.
+- Tempo: sem diferença medível (cerca de 14 s por 10 capítulos nos dois casos).
+- Testes: 198 (7 novos). O teste de metas que dependia de aposta sorteada passou a conferir o mecanismo diretamente.
+
 ## 2026-12-12 · v3.3.0 · Fase 5 (inteligência narrativa)
 
 **Arquivos**

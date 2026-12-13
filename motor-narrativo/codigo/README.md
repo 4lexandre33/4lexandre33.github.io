@@ -690,6 +690,18 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v3.4 · Linguagem (Fase 6 da especificação v4)
+
+- **Conversa com estado.** As falas saem de um gerenciador de conversa com 22 atos de fala. Uma pergunta é respondida, recusada, desviada ou interrompida (92% respondidas, antes 76%). Acusação, ordem, consolo e ameaça têm resposta e consequência.
+- **Voz própria.** Cada personagem tem formalidade, forma de tratar cada interlocutor, jeito de argumentar, reação sob pressão e expressões recorrentes com intervalo. Quem esconde o que sente se trai num gesto.
+- **Conectivos com motivo.** Um conectivo só entra quando a relação entre as frases existe. Frases com o mesmo sujeito se juntam com elipse ("Gojo pegou a xícara e olhou para a janela").
+- **Referências.** Sujeito oculto quando o assunto continua, nome no lugar de pronome ambíguo, apelido sem excesso.
+- **Repetição de sentido.** Repetir o mesmo sentido em frases próximas é barrado, mesmo com outras palavras.
+- **Gramática e morfologia.** Morfologia completa do português do Brasil (com conjugador no site) e uma gramática com traços que monta parte das ações.
+- **Ponto de vista.** Só entra o que o focalizador pode saber, e o pensamento dele aparece em três formas.
+- **Resultado:** nota média de 83,4 para 87,3 e nenhum capítulo abaixo de 80 (antes 15 de 80).
+- **Opcional:** um modelo de linguagem de trigramas (contagens de corpora do português), treinável com um texto seu. É experimental: nas medições, baixou a nota.
+
 ## v3.3 · Inteligência narrativa (Fase 5 da especificação v4)
 
 - **Ritmo.** Um diretor mede o ritmo de cada capítulo (14 dimensões) e puxa o arco seguinte para a curva da obra, sem repetir o mesmo padrão.

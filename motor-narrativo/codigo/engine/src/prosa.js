@@ -708,7 +708,7 @@ export function criarProsa(rnd, escolher, hooks = {}) {
       // objetos da cena (props) primeiro: a cena tem coisas que voltam
       const daCena = props ? cand.filter((n) => props.includes(n.s)) : [];
       if (props && !daCena.length && k < 6) continue;
-      const n = daCena.length && chance(0.8) ? um(daCena, 'prop') : um(cand, 'obj' + v.inf);
+      const n = daCena.length && chance(0.8) ? um(daCena, 'prop') : um(hooks.ordenarObjetos ? hooks.ordenarObjetos(v.inf, cand) : cand, 'obj' + v.inf); hooks.escolheuObjeto?.(v.inf, n);
       const i = I(n, n.cl.includes('peq') ? chance(0.15) : chance(0.1));
       const pl = i ? i.pl : (n.cl.includes('peq') ? chance(0.15) : chance(0.1));
       const obj = sn(n, { def: chance(0.75), pl, i });
@@ -716,7 +716,7 @@ export function criarProsa(rnd, escolher, hooks = {}) {
       if (donos && quem) { const antes = donos[n.s]; if (PEGA.has(v.inf)) donos[n.s] = quem; else if (SOLTA.has(v.inf)) delete donos[n.s]; MUNDO.W?.registrarDesfazer?.(() => { if (antes === undefined) delete donos[n.s]; else donos[n.s] = antes; }); }
       if (i && MUNDO.W) MUNDO.W.efeitoVerbo(v.inf, i, quem);
       const resto = v.restos ? um(v.restos, 'resto' + v.inf) : v.resto;
-      return { texto: `${v.se ? 'se ' : ''}${verbo} ${obj}${resto ? ' ' + resto : ''}`, nome: n, verbo: v.inf };
+      return { texto: `${v.se ? 'se ' : ''}${verbo} ${obj}${resto ? ' ' + resto : ''}`, nome: n, verbo: v.inf, partes: { inf: v.inf, meio: v.meio, se: v.se, obj, resto } };
     }
     return null;
   }

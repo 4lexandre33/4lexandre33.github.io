@@ -1,4 +1,4 @@
-# Limitações conhecidas (v3.3.0)
+# Limitações conhecidas (v3.4.0)
 
 - **O avaliador ainda é automático.** A nota nova pune os erros que os críticos sabem achar (concordância predicativa, diálogo sem resposta ou em eco, elemento repetido, acúmulo de orações). Não mede relevância de cena, coerência psicológica nem qualidade literária. Não houve avaliação humana cega.
 - **Crítico de concordância:** cobre sujeito com artigo + nome (+ locução com preposição) + verbo de ligação + adjetivo biforme conhecido. Concordância em outras posições não é verificada.
@@ -31,4 +31,12 @@
   - São 11 regras de cascata, escritas para este universo.
   - O mistério do mandante usa as pistas fixas do enredo; não há geração de mistérios novos.
   - Salvos da v3.2 não se retomam na v3.3 (o texto mudou).
-- As fases 6 a 8 da especificação não foram feitas (ver `ROADMAP.md`).
+- **Linguagem (v3.4):**
+  - A gramática composicional gera só parte das ações; o resto ainda sai dos moldes da prosa (agora filtrados pelo discurso, pela correferência e pela diversidade).
+  - Não há narrador em primeira pessoa nem narrador não confiável.
+  - Os estilos literários configuráveis da seção 44 não foram feitos.
+  - O modelo de linguagem deixa a escolha mais típica e baixa a nota (−0,4), por isso é opcional.
+  - A tabela de colocações tem só os parceiros mais fortes de cada verbo; quase tudo cai em "inédita" e é julgado pelo sentido.
+  - O pensamento indireto só recua verbos que a morfologia reconhece.
+  - O filtro de diversidade e a camada de discurso não mudam a nota; mudam as próprias medidas.
+- As fases 7 e 8 da especificação não foram feitas (ver `ROADMAP.md`).

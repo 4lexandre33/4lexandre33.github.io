@@ -1,0 +1,38 @@
+/**
+ * Fase 6 · ponto de vista de verdade (seção 45): o focalizador decide o que pode ser narrado, e o pensamento do
+ * focalizador sai em três formas — discurso indireto livre (sem marca), pensamento direto ("…, pensou ele",
+ * no presente) e pensamento indireto ("Pensou que…", com o verbo recuado para o imperfeito pela morfologia).
+ * A distância narrativa (0 = colada no personagem, 1 = distante) pesa entre as formas.
+ * Narrador limitado: emoção nomeada ou sensação de corpo de quem não é o focalizador não entra (só o que se vê);
+ * ação feita em segredo fora de cena também não. Narrador onisciente deixa passar.
+ */
+import { lematizar, conjugar } from './morfologia.js';
+
+const INTERNOS = new Set(['nomeada', 'corpo']);
+export function criarFocalizacao({ narrador = 'limitado', focalizador = 'G', distancia = 0.4, rnd, nomesFocal = [] }) {
+  const stats = { barradas: 0, porModo: {}, pensamentos: { livre: 0, direto: 0, indireto: 0 } };
+  const refFocal = new RegExp(`\\b(${['ele', 'ela', 'dele', 'dela', 'nele', 'nela', 'lhe', ...nomesFocal].join('|')})\\b`, 'i');
+  /** A frase respeita o ponto de vista? */
+  function pode(meta) {
+    if (narrador !== 'limitado' || meta.paralela || !meta.quem || meta.quem === focalizador) return true;
+    if (meta.tipo === 'emocao' && INTERNOS.has(meta.modo)) { stats.barradas++; stats.porModo[meta.modo] = (stats.porModo[meta.modo] || 0) + 1; return false; }
+    if ((meta.tipo === 'interior' || meta.tipo === 'pensamento') && !meta.mostrada) { stats.barradas++; stats.porModo.pensamento = (stats.porModo.pensamento || 0) + 1; return false; }
+    return true;
+  }
+  /** Recua o tempo de uma oração do presente para o imperfeito (para o pensamento indireto). */
+  function recuar(oracao) {
+    let mudou = false;
+    const t = oracao.replace(/[\p{L}]+/gu, (w) => { const l = lematizar(w); if (l && l.tempo === 'presente' && l.pessoa === 2 && !mudou) { mudou = true; const f = conjugar(l.lema, 'imperfeito', 2); return /^\p{Lu}/u.test(w) ? f.charAt(0).toUpperCase() + f.slice(1) : f; } return w; });
+    return mudou ? t : null;
+  }
+  /** Forma do pensamento do focalizador. texto: uma oração no presente, sem referência ao próprio focalizador. */
+  function pensamento(texto, quem) {
+    if (quem !== focalizador || !/^[^;:—?!.]+\.$/.test(texto) || refFocal.test(texto) || /pensou|a si mesmo|se perguntou|lembr/.test(texto) || /,\s*\p{Ll}+(,[^,]*)?\.$/u.test(texto) && /,\s*(achou|admitiu|reconheceu|repetiu|concluiu|murmurou|calculou|decidiu|notou|percebeu|desconfiou|sabia|supôs|imaginou|insistiu|teimou)\b/.test(texto) || texto.split(' ').length > 22) { stats.pensamentos.livre++; return { texto, modo: 'livre' }; }
+    const x = rnd(); const pDir = 0.22 * (1 - distancia), pInd = 0.22 * distancia + 0.08;
+    const corpo = texto.replace(/\.$/, '');
+    if (x < pDir) { stats.pensamentos.direto++; return { texto: `${corpo}, pensou ele.`, modo: 'direto' }; }
+    if (x < pDir + pInd) { const r = recuar(corpo.charAt(0).toLowerCase() + corpo.slice(1)); if (r) { stats.pensamentos.indireto++; return { texto: `Ele pensou que ${r}.`, modo: 'indireto' }; } }
+    stats.pensamentos.livre++; return { texto, modo: 'livre' };
+  }
+  return { pode, pensamento, recuar, stats, narrador, distancia };
+}

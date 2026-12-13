@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      3.3.0
+// @version      3.4.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -851,7 +851,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "3.3.0";
+  var VERSAO = "3.4.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -1729,14 +1729,14 @@ pousar|pardal libélula corvo vespa
       if (!m) out = [l];
       else if (m[2] === "or") out = IRREGULARES["pôr"].split(" ").map((f) => m[1].slice(0, -1) + f.replace("pôr", "por"));
       else {
-        const [, raiz2, t] = m;
-        out = SUFIXOS[t].map((s) => raiz2 + s);
+        const [, raiz3, t] = m;
+        out = SUFIXOS[t].map((s) => raiz3 + s);
         if (t === "ar") {
-          if (raiz2.endsWith("c")) out.push(raiz2.slice(0, -1) + "quei");
-          if (raiz2.endsWith("g")) out.push(raiz2 + "uei");
-          if (raiz2.endsWith("ç")) out.push(raiz2.slice(0, -1) + "cei");
+          if (raiz3.endsWith("c")) out.push(raiz3.slice(0, -1) + "quei");
+          if (raiz3.endsWith("g")) out.push(raiz3 + "uei");
+          if (raiz3.endsWith("ç")) out.push(raiz3.slice(0, -1) + "cei");
         }
-        if ((t === "er" || t === "ir") && /[gc]$/.test(raiz2)) out.push(raiz2.slice(0, -1) + (raiz2.endsWith("g") ? "jo" : "ço"));
+        if ((t === "er" || t === "ir") && /[gc]$/.test(raiz3)) out.push(raiz3.slice(0, -1) + (raiz3.endsWith("g") ? "jo" : "ço"));
       }
     }
     const set2 = new Set(out.filter(Boolean));
@@ -2174,7 +2174,7 @@ pousar|pardal libélula corvo vespa
     }
     const m = String(lema).match(/^(.*)(ar|er|ir)$/);
     if (!m) return null;
-    const [, raiz2, conj] = m;
+    const [, raiz3, conj] = m;
     const raizes = (st) => [st, st.replace(/qu$/, "c"), st.replace(/gu$/, "g"), st.replace(/c$/, "ç"), st.replace(/ç$/, "c"), st.replace(/j$/, "g")];
     for (const [tempo, s] of Object.entries(TEMPOS[conj])) {
       const lista5 = s.split(" ");
@@ -2182,7 +2182,7 @@ pousar|pardal libélula corvo vespa
       for (const i of ordem) {
         const suf = lista5[i];
         if (!f.endsWith(suf)) continue;
-        if (raizes(f.slice(0, f.length - suf.length)).includes(raiz2)) return { tempo, pessoa: lista5.length === 6 ? lista5[0] === lista5[2] && i === 2 ? "1ª ou 3ª do singular" : PESSOAS[i] : null, i };
+        if (raizes(f.slice(0, f.length - suf.length)).includes(raiz3)) return { tempo, pessoa: lista5.length === 6 ? lista5[0] === lista5[2] && i === 2 ? "1ª ou 3ª do singular" : PESSOAS[i] : null, i };
       }
     }
     if (/(ada|ados|adas|ida|idos|idas)$/.test(f)) return { tempo: "particípio", pessoa: null };
@@ -2198,11 +2198,11 @@ pousar|pardal libélula corvo vespa
       return k >= 0 ? lista6[k] : null;
     }
     if (!m) return null;
-    const [, raiz2, conj] = m;
+    const [, raiz3, conj] = m;
     const lista5 = (TEMPOS[conj][tempo] || "").split(" ");
     if (!lista5[0]) return null;
     const suf = lista5.length === 6 ? lista5[i] : lista5[0];
-    let r = raiz2;
+    let r = raiz3;
     if (conj === "ar" && /^[eé]/.test(suf)) r = r.replace(/c$/, "qu").replace(/g$/, "gu").replace(/ç$/, "c");
     if (conj !== "ar" && /^[oa]/.test(suf)) r = r.replace(/c$/, "ç").replace(/g$/, "j");
     return r + suf;
@@ -2289,8 +2289,8 @@ pousar|pardal libélula corvo vespa
     let m = w.match(RE_MESO);
     if (m) {
       const [, st2, clus2, fim] = m;
-      const raiz2 = /^l[oa]s?$/.test(clus2) ? tira(st2) + "r" : st2;
-      const r = verboDe(raiz2 + fim);
+      const raiz3 = /^l[oa]s?$/.test(clus2) ? tira(st2) + "r" : st2;
+      const r = verboDe(raiz3 + fim);
       if (r) return { ...r, flexao: "conjugado com pronome", traços: { ...r.traços || {}, pronome: clus2, funcaoPronome: FUNCAO_PRON(clus2), colocacao: "mesóclise" } };
     }
     m = w.match(RE_ENCL);
@@ -6926,8 +6926,8 @@ N11.extincao 0.5: sumir desaparecer
       if (f.tipo === "narracao") {
         const pm = f.texto.match(/\b(foi|foram)\s+(\p{L}+?)(ad[oa]s?|id[oa]s?)\b/u);
         if (pm && !info.eventos.some((e) => f.texto.indexOf(e.verbo) >= pm.index)) {
-          const raiz2 = pm[2];
-          const lema = pm[3].startsWith("a") ? raiz2 + "ar" : LEMAS.has(raiz2 + "ir") || /(ir|uir)$/.test(raiz2 + "ir") && !LEMAS.has(raiz2 + "er") ? raiz2 + "ir" : raiz2 + "er";
+          const raiz3 = pm[2];
+          const lema = pm[3].startsWith("a") ? raiz3 + "ar" : LEMAS.has(raiz3 + "ir") || /(ir|uir)$/.test(raiz3 + "ir") && !LEMAS.has(raiz3 + "er") ? raiz3 + "ir" : raiz3 + "er";
           const quem = sujeitoTexto(f.texto) || info.menc[0]?.nome || null;
           const por = f.texto.slice(pm.index).match(/\bpel[oa]s?\s+([\p{L}'-]+)/u);
           const sit = {
@@ -8127,6 +8127,197 @@ N11.extincao 0.5: sumir desaparecer
     exercicio: { nome: "exercício físico", camada: "sobrevivencia", passos: ["treinar o corpo", "superar o próprio limite"] },
     tranquilidade: { nome: "tranquilidade", camada: "seguranca", passos: ["evitar o perigo", "fugir do conflito", "achar um lugar seguro"] }
   };
+
+  // engine/src/morfologia.js
+  var SUF = {
+    ar: { presente: "o as a amos ais am", perfeito: "ei aste ou amos astes aram", imperfeito: "ava avas ava ávamos áveis avam" },
+    er: { presente: "o es e emos eis em", perfeito: "i este eu emos estes eram", imperfeito: "ia ias ia íamos íeis iam" },
+    ir: { presente: "o es e imos is em", perfeito: "i iste iu imos istes iram", imperfeito: "ia ias ia íamos íeis iam" }
+  };
+  var IRR = {
+    ser: { presente: "sou és é somos sois são", perfeito: "fui foste foi fomos fostes foram", imperfeito: "era eras era éramos éreis eram", subjPres: "seja sejas seja sejamos sejais sejam", part: "sido", ger: "sendo", imper: "- sê seja sejamos sede sejam" },
+    estar: { presente: "estou estás está estamos estais estão", perfeito: "estive estiveste esteve estivemos estivestes estiveram", subjPres: "esteja estejas esteja estejamos estejais estejam" },
+    ter: { presente: "tenho tens tem temos tendes têm", perfeito: "tive tiveste teve tivemos tivestes tiveram", imperfeito: "tinha tinhas tinha tínhamos tínheis tinham" },
+    haver: { presente: "hei hás há havemos haveis hão", perfeito: "houve houveste houve houvemos houvestes houveram", subjPres: "haja hajas haja hajamos hajais hajam" },
+    ir: { presente: "vou vais vai vamos ides vão", perfeito: "fui foste foi fomos fostes foram", subjPres: "vá vás vá vamos vades vão", imper: "- vai vá vamos ide vão" },
+    vir: { presente: "venho vens vem vimos vindes vêm", perfeito: "vim vieste veio viemos viestes vieram", imperfeito: "vinha vinhas vinha vínhamos vínheis vinham", part: "vindo", ger: "vindo" },
+    fazer: { presente: "faço fazes faz fazemos fazeis fazem", perfeito: "fiz fizeste fez fizemos fizestes fizeram", fut: "far", part: "feito" },
+    dizer: { presente: "digo dizes diz dizemos dizeis dizem", perfeito: "disse disseste disse dissemos dissestes disseram", fut: "dir", part: "dito" },
+    trazer: { presente: "trago trazes traz trazemos trazeis trazem", perfeito: "trouxe trouxeste trouxe trouxemos trouxestes trouxeram", fut: "trar" },
+    poder: { presente: "posso podes pode podemos podeis podem", perfeito: "pude pudeste pôde pudemos pudestes puderam" },
+    querer: { presente: "quero queres quer queremos quereis querem", perfeito: "quis quiseste quis quisemos quisestes quiseram", subjPres: "queira queiras queira queiramos queirais queiram" },
+    saber: { presente: "sei sabes sabe sabemos sabeis sabem", perfeito: "soube soubeste soube soubemos soubestes souberam", subjPres: "saiba saibas saiba saibamos saibais saibam" },
+    caber: { presente: "caibo cabes cabe cabemos cabeis cabem", perfeito: "coube coubeste coube coubemos coubestes couberam" },
+    "pôr": { presente: "ponho pões põe pomos pondes põem", perfeito: "pus puseste pôs pusemos pusestes puseram", imperfeito: "punha punhas punha púnhamos púnheis punham", part: "posto", ger: "pondo", fut: "por" },
+    ver: { presente: "vejo vês vê vemos vedes veem", perfeito: "vi viste viu vimos vistes viram", part: "visto" },
+    dar: { presente: "dou dás dá damos dais dão", perfeito: "dei deste deu demos destes deram", subjPres: "dê dês dê demos deis deem" },
+    ler: { presente: "leio lês lê lemos ledes leem", perfeito: "li leste leu lemos lestes leram" },
+    crer: { presente: "creio crês crê cremos credes creem", perfeito: "cri creste creu cremos crestes creram" },
+    rir: { presente: "rio ris ri rimos rides riem", perfeito: "ri riste riu rimos ristes riram" },
+    sorrir: { presente: "sorrio sorris sorri sorrimos sorrides sorriem", perfeito: "sorri sorriste sorriu sorrimos sorristes sorriram" },
+    sair: { presente: "saio sais sai saímos saís saem", perfeito: "saí saíste saiu saímos saístes saíram", imperfeito: "saía saías saía saíamos saíeis saíam", part: "saído" },
+    cair: { presente: "caio cais cai caímos caís caem", perfeito: "caí caíste caiu caímos caístes caíram", imperfeito: "caía caías caía caíamos caíeis caíam", part: "caído" },
+    trair: { presente: "traio trais trai traímos traís traem", perfeito: "traí traíste traiu traímos traístes traíram", imperfeito: "traía traías traía traíamos traíeis traíam", part: "traído" },
+    ouvir: { presente: "ouço ouves ouve ouvimos ouvis ouvem" },
+    pedir: { presente: "peço pedes pede pedimos pedis pedem" },
+    medir: { presente: "meço medes mede medimos medis medem" },
+    perder: { presente: "perco perdes perde perdemos perdeis perdem" },
+    valer: { presente: "valho vales vale valemos valeis valem" },
+    dormir: { presente: "durmo dormes dorme dormimos dormis dormem" },
+    sentir: { presente: "sinto sentes sente sentimos sentis sentem" },
+    mentir: { presente: "minto mentes mente mentimos mentis mentem" },
+    seguir: { presente: "sigo segues segue seguimos seguis seguem" },
+    conseguir: { presente: "consigo consegues consegue conseguimos conseguis conseguem" },
+    vestir: { presente: "visto vestes veste vestimos vestis vestem" },
+    servir: { presente: "sirvo serves serve servimos servis servem" },
+    preferir: { presente: "prefiro preferes prefere preferimos preferis preferem" },
+    repetir: { presente: "repito repetes repete repetimos repetis repetem" },
+    subir: { presente: "subo sobes sobe subimos subis sobem" },
+    fugir: { presente: "fujo foges foge fugimos fugis fogem" },
+    cobrir: { presente: "cubro cobres cobre cobrimos cobris cobrem", part: "coberto" },
+    abrir: { part: "aberto" },
+    escrever: { part: "escrito" },
+    morrer: { part: "morto" },
+    ganhar: { part: "ganho" },
+    gastar: { part: "gasto" },
+    pagar: { part: "pago" },
+    aceitar: { part: "aceito" },
+    entregar: { part: "entregue" },
+    prender: { part: "preso" },
+    acender: { part: "aceso" },
+    matar: { part: "morto" },
+    odiar: { presente: "odeio odeias odeia odiamos odiais odeiam" },
+    passear: { presente: "passeio passeias passeia passeamos passeais passeiam" },
+    construir: { presente: "construo constróis constrói construímos construís constroem" },
+    destruir: { presente: "destruo destróis destrói destruímos destruís destroem" },
+    "atribuir": { presente: "atribuo atribuis atribui atribuímos atribuís atribuem", perfeito: "atribuí atribuíste atribuiu atribuímos atribuístes atribuíram" }
+  };
+  var PREFIXADOS = [["ter", ["manter", "deter", "conter", "obter", "reter", "entreter", "abster"]], ["pôr", ["propor", "compor", "dispor", "expor", "impor", "opor", "repor", "supor"]], ["ver", ["prever", "rever"]], ["fazer", ["desfazer", "refazer", "satisfazer"]], ["vir", ["convir", "intervir", "provir"]], ["dizer", ["contradizer", "desdizer"]]];
+  for (const [base, ds] of PREFIXADOS) for (const d of ds) {
+    const pre = d.slice(0, d.length - (base === "pôr" ? 3 : base.length));
+    IRR[d] = Object.fromEntries(Object.entries(IRR[base]).map(([k, v]) => [k, v.split(" ").map((w) => pre + w).join(" ")]));
+    if (base === "ter" || base === "vir") IRR[d].presente = IRR[d].presente.split(" ").map((w, i) => i === 1 ? w.replace(/ens$/, "éns") : i === 2 ? w.replace(/em$/, "ém") : w).join(" ");
+  }
+  var tipoConj = (lema) => lema === "pôr" || /por$/.test(lema) && IRR[lema] ? "er" : lema.slice(-2);
+  var raiz2 = (lema) => lema.slice(0, -2);
+  function grafia(r, suf, conj) {
+    if (conj === "ar" && /^[eé]/.test(suf)) return r.replace(/c$/, "qu").replace(/g$/, "gu").replace(/ç$/, "c");
+    if (conj !== "ar" && /^[oaá]/.test(suf)) return r.replace(/gu$/, "g").replace(/c$/, "ç").replace(/g$/, "j");
+    return r;
+  }
+  var seis = (s) => s.split(" ");
+  function formaSimples(lema, tempo, p) {
+    const irr = IRR[lema];
+    const conj = tipoConj(lema);
+    if (!irr && !SUF[conj]) return null;
+    const r = raiz2(lema === "pôr" ? "por" : lema);
+    const futBase = irr?.fut || (lema === "pôr" ? "por" : lema);
+    if (tempo === "infinitivo") return lema;
+    if (tempo === "gerúndio") return irr?.ger || (lema === "pôr" ? "pondo" : r + { ar: "ando", er: "endo", ir: "indo" }[conj]);
+    if (tempo === "particípio") return irr?.part || r + (conj === "ar" ? "ado" : "ido");
+    if (["presente", "perfeito", "imperfeito"].includes(tempo)) {
+      if (irr?.[tempo]) return seis(irr[tempo])[p];
+      const s = seis(SUF[conj][tempo])[p];
+      return grafia(r, s, conj) + s;
+    }
+    if (tempo === "futuro" || tempo === "futuro do pretérito") {
+      return futBase + (tempo === "futuro" ? seis("ei ás á emos eis ão") : seis("ia ias ia íamos íeis iam"))[p];
+    }
+    if (tempo === "subjuntivo presente") {
+      if (irr?.subjPres) return seis(irr.subjPres)[p];
+      const eu = formaSimples(lema, "presente", 0);
+      if (!eu) return null;
+      const st = eu.replace(/o$/, "");
+      const s = seis(conj === "ar" ? "e es e emos eis em" : "a as a amos ais am")[p];
+      return (conj === "ar" ? grafia(st, s, conj) : st) + s;
+    }
+    if (["subjuntivo imperfeito", "subjuntivo futuro", "mais-que-perfeito"].includes(tempo)) {
+      const eles = formaSimples(lema, "perfeito", 5);
+      if (!eles) return null;
+      const st = eles.replace(/ram$/, "");
+      const forte = !!IRR[lema]?.perfeito;
+      const acento = (s0) => s0.replace(/a$/, "á").replace(/e$/, forte ? "é" : "ê").replace(/i$/, "í").replace(/o$/, "ô");
+      if (tempo === "subjuntivo imperfeito") return (p === 3 || p === 4 ? acento(st) : st) + seis("sse sses sse ssemos sseis ssem")[p];
+      if (tempo === "subjuntivo futuro") return st + seis("r res r rmos rdes rem")[p];
+      return (p === 3 || p === 4 ? acento(st) : st) + seis("ra ras ra ramos reis ram")[p];
+    }
+    if (tempo === "imperativo") {
+      if (irr?.imper) return seis(irr.imper)[p];
+      if (p === 1) return formaSimples(lema, "presente", 1).replace(/s$/, "");
+      if (p === 4) return lema.replace(/r$/, "i");
+      return formaSimples(lema, "subjuntivo presente", p);
+    }
+    if (tempo === "infinitivo pessoal") return lema + ["", "es", "", "mos", "des", "em"][p];
+    return null;
+  }
+  var INDICE = null;
+  function indexar(lema) {
+    INDICE || (INDICE = /* @__PURE__ */ new Map());
+    for (const t of ["presente", "perfeito", "imperfeito", "mais-que-perfeito", "futuro do pretérito", "subjuntivo presente", "subjuntivo imperfeito", "gerúndio", "particípio"]) {
+      const ps = ["gerúndio", "particípio"].includes(t) ? [null] : [2, 5, 0, 3, 1];
+      for (const p of ps) {
+        const f = formaSimples(lema, t, p ?? 2);
+        if (f && !INDICE.has(f)) INDICE.set(f, { lema, tempo: t, pessoa: p });
+      }
+    }
+    if (!INDICE.has(lema)) INDICE.set(lema, { lema, tempo: "infinitivo", pessoa: null });
+  }
+  for (const l of Object.keys(IRR)) indexar(l);
+
+  // engine/src/discurso.js
+  var CONECTIVOS = {
+    mas: ["contraste", "concessao"],
+    "porém": ["contraste", "concessao"],
+    "no entanto": ["contraste", "concessao"],
+    entretanto: ["contraste", "concessao"],
+    contudo: ["contraste", "concessao"],
+    "só que": ["contraste"],
+    "mesmo assim": ["concessao"],
+    "ainda assim": ["concessao"],
+    "apesar disso": ["concessao"],
+    "por isso": ["consequencia"],
+    portanto: ["consequencia", "resolucao"],
+    "com isso": ["consequencia", "resolucao"],
+    "por causa disso": ["consequencia"],
+    "daí": ["consequencia"],
+    porque: ["causa", "explicacao", "justificativa"],
+    pois: ["causa", "explicacao", "justificativa"],
+    afinal: ["justificativa", "explicacao"],
+    "por exemplo": ["exemplificacao"],
+    "ou seja": ["explicacao", "elaboracao"],
+    "de fato": ["evidencia", "elaboracao"],
+    "além disso": ["elaboracao"],
+    "aliás": ["elaboracao"],
+    "por fim": ["resolucao"],
+    enfim: ["resolucao"],
+    "no fim": ["resolucao"],
+    "enquanto isso": ["sequencia"],
+    "ao mesmo tempo": ["sequencia"]
+  };
+  var RE_CON = new RegExp(`^(${Object.keys(CONECTIVOS).sort((a, b) => b.length - a.length).join("|")})\\b,?\\s*`, "i");
+
+  // engine/src/semantica.js
+  var CLASSE_VERBO = {};
+  var grupo = (c, ws) => {
+    for (const w of ws.split(" ")) CLASSE_VERBO[w] = c;
+  };
+  grupo("olhar", "olhar observar fitar encarar espiar mirar contemplar vigiar examinar estudar");
+  grupo("pegar", "pegar segurar apanhar agarrar erguer recolher levantar tomar");
+  grupo("largar", "largar soltar devolver pousar deixar abandonar");
+  grupo("deslocar", "andar caminhar atravessar seguir ir voltar avançar contornar percorrer");
+  grupo("apoiar", "sentar encostar apoiar recostar");
+  grupo("respirar", "suspirar respirar bufar");
+  grupo("rir", "rir sorrir gargalhar");
+  grupo("pensar", "pensar lembrar imaginar refletir recordar");
+  grupo("esperar", "esperar aguardar");
+  grupo("tocar", "tocar alisar roçar acariciar apertar");
+  grupo("limpar", "limpar esfregar varrer espanar polir");
+  grupo("arrumar", "arrumar endireitar ajeitar organizar dobrar");
+  grupo("girar", "girar virar rodar revirar");
+  grupo("ouvir", "ouvir escutar");
+  var CLASSE_NOME = {};
+  for (const [c, ws] of Object.entries({ janela: "janela vidraça", porta: "porta portão", vela: "vela lamparina lanterna", livro: "livro caderno diário", copo: "copo xícara caneca", chao: "chão piso assoalho" })) for (const w of ws.split(" ")) CLASSE_NOME[w] = c;
+  var VAZIAS4 = new Set("o a os as um uma uns umas de do da dos das em no na nos nas para pra com por pelo pela ao à e que se ele ela sua seu suas seus lhe mais muito pouco bem mal só já não sem até sobre entre como quando onde".split(" "));
 
   // engine/src/arcos.js
   var FORMAS2 = {
@@ -9448,7 +9639,7 @@ N11.extincao 0.5: sumir desaparecer
   var BLOCOS = /* @__PURE__ */ new Set(["P", "DIV", "BR", "H1", "H2", "H3", "H4", "H5", "H6", "LI", "UL", "OL", "BLOCKQUOTE", "HR", "SECTION", "ARTICLE", "PRE", "TABLE", "TR", "CENTER"]);
   var PULAR = /* @__PURE__ */ new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEXTAREA", "BUTTON", "SELECT", "SVG"]);
   var ITALICOS = /* @__PURE__ */ new Set(["EM", "I", "CITE"]);
-  function textoDoElemento(raiz2, ignorar = "") {
+  function textoDoElemento(raiz3, ignorar = "") {
     const pedacos = [];
     const italicos = [];
     let texto = "";
@@ -9475,7 +9666,7 @@ N11.extincao 0.5: sumir desaparecer
       if (ITALICOS.has(no.tagName) && texto.length > ini) italicos.push([ini, texto.length]);
       if (bloco) quebra();
     };
-    visitar(raiz2);
+    visitar(raiz3);
     return { texto, pedacos, italicos };
   }
   function envolverFrases(mapa, frases, doc = mapa.pedacos[0]?.no.ownerDocument) {
@@ -9509,9 +9700,9 @@ N11.extincao 0.5: sumir desaparecer
     }
     return porIndice;
   }
-  function desembrulhar(raiz2) {
+  function desembrulhar(raiz3) {
     const pais = /* @__PURE__ */ new Set();
-    for (const span of raiz2.querySelectorAll("span.mn-frase")) {
+    for (const span of raiz3.querySelectorAll("span.mn-frase")) {
       pais.add(span.parentNode);
       span.replaceWith(span.ownerDocument.createTextNode(span.textContent));
     }
@@ -9749,10 +9940,10 @@ canvas{display:block;cursor:crosshair}
     (doc.head || doc.documentElement).appendChild(estiloPagina);
     const host = h("div", { class: "mn-ui", id: "mn-host" });
     doc.documentElement.appendChild(host);
-    const raiz2 = host.attachShadow({ mode: "open" });
-    raiz2.append(h("style", {}, CSS_PAINEL + "\n" + cssDosGrifos()));
+    const raiz3 = host.attachShadow({ mode: "open" });
+    raiz3.append(h("style", {}, CSS_PAINEL + "\n" + cssDosGrifos()));
     const app = h("div", { class: "raiz" });
-    raiz2.append(app);
+    raiz3.append(app);
     const lancador = h("button", { class: "lancador", type: "button", onclick: () => alternarPainel(true) }, "◐ Analisar narração");
     const dica = h("div", { class: "dica", hidden: true });
     const corpo = h("div", { class: "corpo" });
@@ -9846,7 +10037,7 @@ canvas{display:block;cursor:crosshair}
     function definirModo(m) {
       estado.modoGrifo = m;
       seletorModo.value = m;
-      const alvos = [doc.documentElement, raiz2.querySelector(".previa")].filter(Boolean);
+      const alvos = [doc.documentElement, raiz3.querySelector(".previa")].filter(Boolean);
       for (const el of alvos) {
         el.classList.remove(...[...el.classList].filter((c) => c.startsWith("mn-modo-")));
         if (estado.resultado) el.classList.add(`mn-modo-${m}`);
@@ -9925,9 +10116,9 @@ canvas{display:block;cursor:crosshair}
     }
     function selecionar(i, rolar = false) {
       for (const s of doc.querySelectorAll(".mn-frase.mn-sel")) s.classList.remove("mn-sel");
-      for (const s of raiz2.querySelectorAll(".mn-frase.mn-sel")) s.classList.remove("mn-sel");
+      for (const s of raiz3.querySelectorAll(".mn-frase.mn-sel")) s.classList.remove("mn-sel");
       estado.selecionada = i;
-      const spans = estado.modo === "leitura" ? estado.spans.get(i) || [] : [...raiz2.querySelectorAll(`.previa .mn-frase[data-i="${i}"]`)];
+      const spans = estado.modo === "leitura" ? estado.spans.get(i) || [] : [...raiz3.querySelectorAll(`.previa .mn-frase[data-i="${i}"]`)];
       spans.forEach((s) => s.classList.add("mn-sel"));
       if (rolar && spans[0]) spans[0].scrollIntoView({ block: "center", behavior: "smooth" });
       desenharDetalhe();
@@ -9971,8 +10162,8 @@ canvas{display:block;cursor:crosshair}
     };
     doc.addEventListener("mouseover", aoPassar);
     doc.addEventListener("click", aoClicar);
-    raiz2.addEventListener("mouseover", aoPassar);
-    raiz2.addEventListener("click", aoClicar);
+    raiz3.addEventListener("mouseover", aoPassar);
+    raiz3.addEventListener("click", aoClicar);
     function alternarPainel(abrir) {
       painel.hidden = !abrir;
       lancador.hidden = abrir;
@@ -10336,7 +10527,7 @@ canvas{display:block;cursor:crosshair}
       modal.hidden = false;
     }
     win.addEventListener("resize", () => desenharPartitura());
-    const api = { executar: executar2, exportar, limpar, selecionar, definirModo, alternarPainel, estado, raiz: raiz2 };
+    const api = { executar: executar2, exportar, limpar, selecionar, definirModo, alternarPainel, estado, raiz: raiz3 };
     if (estado.config.autoAnalisar) {
       const alvos = encontrarAlvos(doc, win.location, estado.config);
       if (alvos.leitura.length) {

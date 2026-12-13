@@ -743,3 +743,9 @@ export { criarMemoria, PESOS_RELEVANCIA, PESOS_LEMBRANCA, salvarObra, validarSal
 export { criarAgentes, planejarGOAP, personalidadeDe, ACOES_AGENTE, TRACOS, NECESSIDADES, DIMENSOES } from './agentes.js';
 export { criarNarrativa, buscarOrdem, pontuarSequencia, alvoTensao, PRECEDE, TENSAO_CENA, TENSAO_ARCO, DIMENSOES_RITMO, TRANSFORMA } from './narrativa.js';
 export { criarGrafoCausal, criarCascata } from './causal.js';
+export { conjugar as conjugarPB, conjAntigo, plural, feminino, concordarAdj, contrairPrep, artigo as artigoPB, lematizar, trocarPessoa, registrarLemas, TEMPOS_VERBAIS } from './morfologia.js';
+export * as SX from './sintaxe.js';
+export { criarDiscurso, validarConectivo, relacaoEntre, juntar, refinarReferencia, RELACOES, CONECTIVOS } from './discurso.js';
+export { criarDialogo, perfilVoz, ATOS as ATOS_FALA, PARES } from './dialogo.js';
+export { assinatura, colocacao, ordenarPorColocacao, criarModeloNgramas, criarDiversidade, repeticaoSemantica } from './semantica.js';
+export { criarFocalizacao } from './focalizacao.js';

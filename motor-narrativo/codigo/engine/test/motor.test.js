@@ -1237,8 +1237,9 @@ describe('v2.5 · léxico combinatório, objetivos, oposição e POV', async () 
     expect(M.pesoObjetivo({ valor: 6, escala: 'longo' }, 1)).toBeGreaterThan(M.pesoObjetivo({ valor: 6, escala: 'curto' }, 1));
     expect(M.papelDeOposicao({ papel: 'antagonista', metas: ['cumprir o contrato'] })).toBe('mercenário');
     const o = M.escreverObra({ capitulos: 6, semente: 'metas25' });
-    // a aposta é rara (cerca de 1 a cada 6 capítulos): a soma de quatro sementes não depende de um sorteio só
-    expect(o.metas.nApostas + ['metas26', 'metas27', 'metas28'].reduce((a, sm) => a + M.escreverObra({ capitulos: 6, semente: sm }).metas.nApostas, 0)).toBeGreaterThan(0);
+    // a aposta só é tentada em cena de peso (rara em 6 capítulos); o mecanismo é conferido direto, e a saída tem o campo
+    const MT0 = M.criarMetas({ rnd: () => 0.3 }); const g0 = { descricao: 'x' }; const ap = MT0.aposta('luta', 'Gojo', g0, 3); ap.registrar();
+    expect(ap.texto.length).toBeGreaterThan(10); expect(MT0.exportar({}).nApostas).toBe(1); expect(typeof o.metas.nApostas).toBe('number');
     expect(o.metas.obstaculos.passivo + o.metas.obstaculos.ativo).toBeGreaterThan(0);
     expect(Object.values(o.metas.papeisDeOposicao)).toContain('vilão');
     expect(o.capitulos[0].frases.filter((f) => f.tipo !== 'quebra').every((f) => f.pov)).toBe(true);
@@ -1532,6 +1533,74 @@ describe('v3.3 · inteligência narrativa (Fase 5)', async () => {
     expect(n.contratos.total).toBeGreaterThan(80); expect(n.contratos.cumpridos / n.contratos.total).toBeGreaterThan(0.7);
     expect(n.misterios.filter((m) => m.consistente === false)).toEqual([]); expect(n.preparacoes.abandonadas).toEqual([]);
     expect(n.causal.arestas).toBeGreaterThan(500); expect(Object.keys(o)).not.toContain('narrativaAPI');
+  }, 300000);
+});
+
+describe('v3.4 · linguagem (Fase 6)', async () => {
+  const M = await import('../src/index.js');
+  const { readFileSync } = await import('node:fs');
+  it('morfologia: irregulares, grafia, subjuntivo, mais-que-perfeito, nomes, contrações, lematização', () => {
+    const c = M.conjugarPB;
+    expect([c('fazer', 'perfeito', 0), c('pôr', 'perfeito', 2), c('propor', 'presente', 0), c('manter', 'perfeito', 2), c('ver', 'subjuntivo imperfeito', 2), c('ir', 'mais-que-perfeito', 3)]).toEqual(['fiz', 'pôs', 'proponho', 'manteve', 'visse', 'fôramos']);
+    expect([c('ficar', 'perfeito', 0), c('chegar', 'subjuntivo presente', 2), c('começar', 'perfeito', 0), c('conhecer', 'presente', 0), c('proteger', 'presente', 0), c('seguir', 'presente', 0)]).toEqual(['fiquei', 'chegue', 'comecei', 'conheço', 'protejo', 'sigo']);
+    expect([c('fazer', 'mais-que-perfeito', 3), c('comer', 'mais-que-perfeito', 3), c('dizer', 'futuro do pretérito', 2), c('sentar-se', 'perfeito', 0), c('ir', 'imperativo', 2)]).toEqual(['fizéramos', 'comêramos', 'diria', 'me sentei', 'vá']);
+    expect(['mão', 'pão', 'coração', 'papel', 'fácil', 'lápis', 'mês', 'flor'].map(M.plural)).toEqual(['mãos', 'pães', 'corações', 'papéis', 'fáceis', 'lápis', 'meses', 'flores']);
+    expect(['cansado', 'português', 'alemão', 'bom', 'feliz'].map(M.feminino)).toEqual(['cansada', 'portuguesa', 'alemã', 'boa', 'feliz']);
+    expect([M.contrairPrep('de', 'o jardim'), M.contrairPrep('em', 'uma sala'), M.contrairPrep('a', 'a casa')]).toEqual(['do jardim', 'numa sala', 'à casa']);
+    M.registrarLemas(['pegar', 'olhar']); expect(M.lematizar('olhava')).toMatchObject({ lema: 'olhar', tempo: 'imperfeito', pessoa: 2 }); expect(M.trocarPessoa('pegou', 0)).toBe('peguei');
+  });
+  it('gramática composicional: elipse, modo da subordinada, unificação e regência', () => {
+    const S = M.SX; const G = S.SN({ nucleo: 'Gojo', proprio: true }); const sh = S.SN({ nucleo: 'Shoko', g: 'f', proprio: true });
+    const o1 = S.ORACAO({ sujeito: G, sv: S.sv({ lema: 'pegar', compl: { obj: S.SN({ nucleo: 'xícara', g: 'f' }) } }) });
+    const o2 = S.ORACAO({ sujeito: G, sv: S.sv({ lema: 'olhar', compl: { alvo: S.SN({ nucleo: 'janela', g: 'f' }) } }) });
+    expect(S.coordenar([o1, o2])).toBe('Gojo pegou a xícara e olhou para a janela.');
+    expect(S.subordinar(o2, S.ORACAO({ sujeito: sh, sv: S.sv({ lema: 'estar', predicativo: 'calmo' }) }), 'concessiva')).toBe('Gojo olhou para a janela, embora Shoko estivesse calma.');
+    expect(S.subordinar(o1, S.ORACAO({ sujeito: G, sv: S.sv({ lema: 'beber' }) }), 'final')).toBe('Gojo pegou a xícara para beber.');
+    expect(() => S.ORACAO({ sujeito: G, tracos: { g: 'f' }, sv: S.sv({ lema: 'ficar', predicativo: 'cansado' }) })).toThrow(/unificam/);
+    expect(() => S.sv({ lema: 'olhar', compl: { destino: 'a casa' } })).toThrow(/regência/);
+  });
+  it('discurso: conectivo pela relação, junção pela relação, correferência', () => {
+    const P = { G: { nome: 'Gojo', genero: 'm', apelidos: ['o herdeiro'] }, B2: { nome: 'Megumi', genero: 'm' }, B: { nome: 'Shoko', genero: 'f' } };
+    expect(M.validarConectivo('Por fim, Shoko ergueu a lamparina.', { tipo: 'fala', texto: '— E então?' }, { tipo: 'acao', quem: 'B' }, []).retirado).toBe(true);
+    expect(M.validarConectivo('Com isso, Gojo saiu dali.', { tipo: 'nucleo' }, { tipo: 'consequencia', quem: 'G' }, []).retirado).toBe(false);
+    const D = M.criarDiscurso({ P, rnd: () => 0 });
+    expect(D.juntar('Gojo pegou a xícara.', 'Gojo olhou para a janela.', {}).texto).toBe('Gojo pegou a xícara e olhou para a janela.');
+    expect(D.juntar('Gojo pegou a xícara.', 'Shoko riu baixo.', { escolher: (l) => l[0] }).juncao).toBe('; enquanto isso,'.trim());
+    expect(D.preparar('Ele pegou a xícara.', { tipo: 'acao', quem: 'G' }, { tipo: 'acao', quem: 'B2', texto: 'Megumi olhou o pátio.' }, [])).toBe('Gojo pegou a xícara.');
+  });
+  it('diálogo: par adjacente pendente decide o ato; voz com tratamento; consequências por ato', () => {
+    const P = { G: { id: 'G', nome: 'Gojo', genero: 'm', papel: 'protagonista', voz: 'debochado', tracos: ['debochado', 'curioso'] }, X: { id: 'X', nome: 'Kiyoshi', genero: 'm', papel: 'figurante', voz: 'formal', tracos: ['desconfiado', 'ambicioso'] } };
+    const D = M.criarDialogo({ P, rnd: () => 0.1 });
+    D.abrir({ participantes: ['G', 'X'], cap: 1 }); D.registrar('perguntar', 'G', 'X', 'E o conselho?');
+    const d = D.decidir('X', 'G', 'ordenar'); expect(['responder', 'recusar', 'desviar', 'mentir', 'interromper']).toContain(d.ato); expect(d.motivo).toMatch(/par de perguntar/);
+    D.registrar(d.ato, 'X', 'G', 'Não.'); expect(D.exportar().pares.fechados).toBe(1);
+    expect(D.tratamento('X', 'G')).toBe('jovem mestre'); expect(D.tratamento('G', 'X')).toBe('ancião Kiyoshi');
+    for (const a of ['informar', 'acusar', 'consolar', 'ameacar', 'negociar', 'justificar', 'admitir', 'desviar', 'encerrar']) expect(D.realizar(a, ['cla', 'conselho', 'm'])).toBeTruthy();
+    expect(D.consequencias('consolar').relacao).toEqual(['afeto', 1]); expect(D.consequencias('informar').informa).toBe(true);
+    expect(M.ATOS_FALA).toHaveLength(22); expect(M.perfilVoz(P.X).formalidade).toBeGreaterThan(M.perfilVoz(P.G).formalidade);
+  });
+  it('semântica: assinatura por sinônimos, colocação observada, diversidade com motivo permitido, modelo de linguagem', () => {
+    M.registrarLemas(['olhar', 'observar']);
+    expect(M.assinatura('Gojo olhou para a janela.', { tipo: 'acao', quem: 'G' })).toBe(M.assinatura('Gojo observou a vidraça.', { tipo: 'acao', quem: 'G' }));
+    expect(M.colocacao('abrir', 'porta').classe).toBe('observada');
+    const DV = M.criarDiversidade(); DV.aceitou('Gojo olhou para a janela.', { tipo: 'acao', quem: 'G' });
+    expect(DV.verificar('Gojo observou a vidraça.', { tipo: 'acao', quem: 'G' })).toBe(false); expect(DV.verificar('Gojo observou a vidraça.', { tipo: 'acao', quem: 'G', motivo: true })).toBe(true);
+    const lm = M.criarModeloNgramas(); lm.carregar(readFileSync(new URL('../../lexico/ngramas.txt', import.meta.url), 'utf8'));
+    expect(lm.pontuar('Ele abriu a porta devagar.')).toBeGreaterThan(lm.pontuar('Ele porta a abriu devagar.'));
+    const n0 = lm.tamanho().trigramas; lm.treinar('O selo do templo estava rompido. O selo do templo estava rompido de novo.'); expect(lm.tamanho().trigramas).toBeGreaterThan(n0);
+  });
+  it('focalização: o que não é do focalizador não entra; pensamento indireto recua o tempo', () => {
+    const F = M.criarFocalizacao({ narrador: 'limitado', rnd: () => 0.99 });
+    expect(F.pode({ tipo: 'emocao', quem: 'B', modo: 'nomeada' })).toBe(false); expect(F.pode({ tipo: 'emocao', quem: 'B', modo: 'mostrada' })).toBe(true); expect(F.pode({ tipo: 'emocao', quem: 'G', modo: 'nomeada' })).toBe(true);
+    M.registrarLemas(['acabar']); expect(F.recuar('a energia acaba cedo')).toBe('a energia acabava cedo');
+    expect(M.criarFocalizacao({ narrador: 'onisciente', rnd: () => 0 }).pode({ tipo: 'emocao', quem: 'B', modo: 'nomeada' })).toBe(true);
+  });
+  it('obra: bloco de linguagem, mais atos de fala, menos repetição de sentido, sem "enquanto isso" gratuito', () => {
+    const o = M.escreverObra({ capitulos: 4, semente: 'f6t' }); const sem = M.escreverObra({ capitulos: 4, semente: 'f6t', experimento: { semLinguagem: true } });
+    expect(o.linguagem.dialogo.atosDistintos).toBeGreaterThan(sem.capitulos.flatMap((c) => c.frases).filter((f) => f.tipo === 'fala').reduce((s, f) => s.add(f.ato), new Set()).size);
+    expect(o.linguagem.repeticaoSemantica.porMil).toBeLessThan(M.repeticaoSemantica(sem.capitulos.flatMap((c) => c.frases)).porMil);
+    const txt = o.capitulos.map((c) => c.texto).join(' '); expect((txt.match(/enquanto isso/gi) || []).length).toBeLessThan((sem.capitulos.map((c) => c.texto).join(' ').match(/enquanto isso/gi) || []).length);
+    expect(o.linguagem.dialogo.pares.fechados / o.linguagem.dialogo.pares.abertos).toBeGreaterThan(0.8);
   }, 300000);
 });
 

@@ -1,0 +1,199 @@
+/**
+ * Fase 6 · diálogos com estado, voz individual e subtexto (seções 41, 42 e 43).
+ *
+ * Gerenciador de conversa: participantes, assunto principal e secundários, perguntas pendentes, respostas,
+ * objetivos e intenções, conhecimento compartilhado e oculto, emoção, relação, lugar, histórico recente e condições
+ * de encerramento. 22 atos de fala, pares adjacentes (pergunta → resposta, recusa, desvio, mentira ou interrupção;
+ * acusação → justificativa, admissão ou discordância; ordem → acordo, recusa ou negociação; ameaça → recusa ou recuo…)
+ * e consequências de cada fala (informação, emoção, relação).
+ * Voz: formalidade, extensão, ironia, humor, expressões recorrentes com intervalo (sem caricatura), formas de
+ * tratamento por interlocutor, hesitação, agressividade, estilo de argumentar e comportamento sob pressão — tudo a
+ * partir da personalidade (Fase 4), dos traços do elenco e da relação com quem ouve.
+ * Subtexto: o que se diz, o que se quer, o que se esconde, a emoção sentida e a mostrada, e se o outro percebe.
+ */
+import { ASSUNTOS } from './prosa.js';
+import { personalidadeDe } from './agentes.js';
+
+export const ATOS = ['perguntar', 'responder', 'informar', 'solicitar', 'ordenar', 'prometer', 'concordar', 'discordar', 'recusar', 'negociar', 'acusar', 'justificar', 'corrigir', 'mentir', 'provocar', 'consolar', 'ameacar', 'persuadir', 'admitir', 'desviar', 'interromper', 'encerrar'];
+// o que a cena pedia (vocabulário antigo) → ato
+export const DO_ANTIGO = { provocar: 'provocar', perguntar: 'perguntar', prometer: 'prometer', brincar: 'brincar', confortar: 'consolar', agradecer: 'agradecer', ordenar: 'ordenar', avisar: 'avisar', revelar: 'informar', recusar: 'recusar', ameacar: 'ameacar', responder: 'responder', comentar: 'comentar' };
+// atos que a prosa antiga já realiza bem (gramática testada): usam G.fala
+export const PELA_PROSA = { perguntar: 'perguntar', responder: 'responder', recusar: 'recusar', prometer: 'prometer', provocar: 'provocar', avisar: 'avisar', comentar: 'comentar', brincar: 'comentar' };
+// pares adjacentes: o que um ato pede de volta (ordem = preferência antes da personalidade)
+export const PARES = {
+  perguntar: ['responder', 'recusar', 'desviar', 'mentir', 'interromper'], acusar: ['justificar', 'admitir', 'discordar'], ordenar: ['concordar', 'recusar', 'negociar'],
+  solicitar: ['concordar', 'recusar', 'negociar'], ameacar: ['recusar', 'concordar', 'desviar'], persuadir: ['discordar', 'concordar', 'negociar'], provocar: ['provocar', 'desviar', 'encerrar'],
+  consolar: ['admitir', 'desviar', 'concordar'], informar: ['perguntar', 'concordar', 'corrigir'], prometer: ['concordar', 'discordar'], negociar: ['concordar', 'recusar'], mentir: ['concordar', 'perguntar'],
+};
+const DICENDI = {
+  informar: ['contou', 'explicou', 'disse'], solicitar: ['pediu', 'disse'], ordenar: ['ordenou', 'mandou'], concordar: ['concordou', 'disse'], discordar: ['discordou', 'rebateu'], negociar: ['propôs', 'ofereceu'],
+  acusar: ['acusou', 'disse, seco'], justificar: ['se justificou', 'respondeu'], corrigir: ['corrigiu'], mentir: ['garantiu', 'disse'], consolar: ['disse baixo', 'falou, mais manso'], ameacar: ['ameaçou', 'disse, sem levantar a voz'],
+  persuadir: ['insistiu', 'argumentou'], admitir: ['admitiu', 'confessou'], desviar: ['desconversou', 'disse'], interromper: ['cortou', 'interrompeu'], encerrar: ['encerrou', 'disse'], agradecer: ['agradeceu', 'disse'],
+};
+// realizações próprias (as que a prosa não tinha). {O}/{o}: o assunto; {pr}: o que se diz dele; {de_o}/{em_o}/{sobre_o}: com contração
+const MOLDES = {
+  informar: ['{O} {pr}; achei que você devia saber.', 'Fiquei sabendo que {o} {pr}.', 'Só para você saber: {o} {pr}.', 'Ninguém te contou ainda, mas {o} {pr}.'],
+  solicitar: ['Preciso que você veja {o} comigo.', 'Você me ajuda com {o}?', 'Dá para cuidar {de_o} hoje?', 'Queria pedir uma coisa: olha {o} por mim.'],
+  ordenar: ['Cuide {de_o}. Agora.', 'Quero {o} resolvido antes do anoitecer.', 'Você vai tratar {de_o} e não vai discutir.', 'Resolva {o}. Hoje.'],
+  concordar: ['Tem razão.', 'Justo.', 'Faz sentido.', 'Concordo, e não gosto de concordar.', 'Está certo.', 'Pode ser.', 'Não vou discutir.', 'É, é isso.', 'Combinado.'],
+  discordar: ['Não é bem assim.', 'Discordo.', 'Você está olhando {o} pelo lado errado.', 'Não concordo, e você sabe por quê.'],
+  negociar: ['Faço isso, mas quero algo em troca.', 'Se eu cuidar {de_o}, você me deixa em paz amanhã.', 'Metade agora, metade depois. É o que eu ofereço.', 'Tudo bem, mas do meu jeito.'],
+  acusar: ['Foi você que mexeu {em_o}, não foi?', 'Você sabia {de_o} e não disse nada.', 'Não adianta fingir: {o} tem a sua marca.', 'Você esconde alguma coisa {sobre_o}.'],
+  justificar: ['Eu tinha os meus motivos.', 'Não havia outro jeito.', 'Fiz o que precisava ser feito.', 'Se eu tivesse contado, teria sido pior.'],
+  corrigir: ['Não foi assim: {o} {pr}.', 'Você ouviu errado. {O} {pr}.', 'Quase. Na verdade, {o} {pr}.'],
+  mentir: ['Não sei de nada {sobre_o}.', 'Está tudo em ordem, pode ficar tranquilo.', 'Nunca ouvi falar disso.', 'Isso já foi resolvido faz tempo.'],
+  consolar: ['Ei. Não foi culpa sua.', 'Vai passar. Não hoje, mas vai.', 'Você fez o que dava para fazer.', 'Senta um pouco. Ninguém vai cobrar nada agora.'],
+  ameacar: ['Se continuar com isso, vai se arrepender.', 'Da próxima vez, não vou avisar.', 'Mexa {em_o} de novo e a conversa vai ser outra.', 'Eu não costumo repetir.'],
+  persuadir: ['Pense bem: {o} {pr}, e só você pode mudar isso.', 'Você sabe que eu tenho razão.', 'Ninguém mais vai te oferecer isso.', 'Olhe em volta e me diga que estou errado.'],
+  admitir: ['Está bem. Eu sabia.', 'Você tem razão; eu devia ter dito antes.', 'Admito: {o} {pr}.', 'Certo. Errei.'],
+  desviar: ['Depois a gente fala disso.', 'Você não veio aqui para isso.', 'Engraçado você perguntar isso agora.', 'Não é hora.', 'Pergunta outra coisa.', 'Isso não é da sua conta.', 'Você acha mesmo que vou responder?', 'Hoje não.'],
+  interromper: ['Espera.', 'Não, escuta.', 'Para. Deixa eu falar.', 'Um momento.'],
+  encerrar: ['Chega por hoje.', 'Já falamos demais.', 'Depois continuamos.', 'É isso. Não tenho mais nada a dizer.', 'Por agora, basta.', 'Deixa para outra hora.', 'Vou indo. A gente se vê.', 'Já disse o que tinha para dizer.', 'Não vou ficar repetindo.', 'Fica para amanhã.'],
+  agradecer: ['Obrigado. De verdade.', 'Eu não esqueço isso.', 'Valeu. Fico te devendo.'],
+};
+const contraiDe = (o) => o.replace(/^o /, 'do ').replace(/^a /, 'da ').replace(/^os /, 'dos ').replace(/^as /, 'das ');
+const contraiEm = (o) => o.replace(/^o /, 'no ').replace(/^a /, 'na ').replace(/^os /, 'nos ').replace(/^as /, 'nas ');
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+// expressões recorrentes por tipo de voz (cada personagem fica com até 3, e não as repete antes de 14 falas)
+const EXPRESSOES = { debochado: ['Relaxa.', 'Fala sério.', 'Que drama.', 'Confia.'], severo: ['Sem desculpas.', 'De novo.', 'Concentre-se.'], formal: ['Com todo o respeito.', 'Convém lembrar.', 'Naturalmente.'], frio: ['Tanto faz.', 'Não importa.', 'Trabalho é trabalho.'], calmo: ['Calma.', 'Tudo tem seu tempo.', 'Pense nisso.'], seco: ['Hm.', 'Certo.', 'Que seja.'], ironica: ['Que surpresa.', 'Claro, claro.', 'Ótimo plano.'] };
+const FORMAL_BASE = { formal: 0.9, severo: 0.7, frio: 0.55, calmo: 0.6, seco: 0.45, debochado: 0.15 };
+const TITULO = { X: 'ancião', M: 'mestre' };
+
+/** Perfil linguístico de um personagem (seção 42), derivado da personalidade e dos traços. */
+export function perfilVoz(p, tr = personalidadeDe(p)) {
+  const irono = (p.tracos || []).some((x) => /irônic|debochad/.test(x));
+  const base = FORMAL_BASE[p.voz] ?? 0.5;
+  const tipo = irono && p.voz !== 'debochado' ? 'ironica' : p.voz || 'seco';
+  const exprs = (EXPRESSOES[tipo] || EXPRESSOES.seco).slice(0, 3);
+  return {
+    formalidade: +Math.max(0, Math.min(1, base + 0.15 * (tr.disciplina - 0.5) - 0.1 * (tr.impulsividade - 0.5))).toFixed(2),
+    extensao: +(0.3 + 0.5 * tr.sociabilidade + 0.2 * tr.inteligencia).toFixed(2), complexidade: +tr.inteligencia.toFixed(2), objetividade: +(1 - 0.5 * tr.sociabilidade).toFixed(2),
+    ironia: irono ? 0.75 : 0.15, humor: +(p.voz === 'debochado' ? 0.8 : 0.2 + 0.3 * tr.sociabilidade).toFixed(2), expressoes: exprs,
+    hesitacao: +(0.4 * tr.prudencia + 0.3 * (1 - tr.risco) - 0.3 * tr.orgulho).toFixed(2), agressividade: +tr.agressividade.toFixed(2),
+    argumentacao: tr.honestidade < 0.3 ? 'manipulador' : ['mentor', 'figurante'].includes(p.papel) || tr.orgulho > 0.7 ? 'autoridade' : tr.inteligencia > 0.62 ? 'racional' : tr.empatia > 0.6 ? 'emocional' : 'direto',
+    sobPressao: tr.autocontrole > 0.62 ? 'fecha' : tr.agressividade > 0.6 ? 'ataca' : 'hesita',
+  };
+}
+const PREF_ARG = { racional: 'Pense: ', autoridade: 'Porque eu digo, e basta: ', emocional: 'Eu me importo, por isso digo: ', manipulador: 'Ninguém mais vai te dizer isso: ', direto: '' };
+
+export function criarDialogo({ P, rnd, AG = null, AF = null, rel = () => ({}) }) {
+  const perfis = {}; const tr = (id) => AG?.A?.[id]?.tracos || personalidadeDe(P[id]);
+  const perfil = (id) => (perfis[id] ||= perfilVoz(P[id], tr(id)));
+  const usoExpr = new Map(); const usoMolde = new Map(); let linhas = 0;
+  const conversas = []; let atual = null;
+  const stats = { atos: {}, pares: { abertos: 0, fechados: 0, porResposta: {} }, subtexto: 0, percebido: 0, expressoes: 0, tratamentos: {}, hesitacoes: 0, pressao: 0, encerradas: 0, consequencias: { informacao: 0, emocao: 0, relacao: 0 } };
+  const pick = (l) => l[Math.floor(rnd() * l.length)];
+
+  function abrir({ participantes, assunto = null, lugar = null, objetivos = {}, cap }) {
+    atual = { participantes, assunto, secundarios: [], pendentes: [], respostas: [], objetivos, intencoes: {}, compartilhado: [], oculto: {}, emocao: {}, relacao: {}, lugar, historico: [], cap, turnos: 0, encerrada: false };
+    for (const a of participantes) for (const b of participantes) if (a !== b) { atual.relacao[`${a}>${b}`] = { ...(rel(a, b) || {}) }; atual.oculto[a] = (AG?.tom?.[a]?.naoSabe?.[b] ? [...AG.tom[a].naoSabe[b]] : []); }
+    conversas.push(atual); return atual;
+  }
+  function fechar() { if (atual && !atual.encerrada) { atual.encerrada = true; } atual = null; }
+  const emocao = (id) => (AF ? { val: AF.valencia(id), dom: AF.dominante(id, 0) } : { val: 0, dom: null });
+
+  /** Decide o ato de fala: par adjacente pendente primeiro; depois a intenção da cena, filtrada pela situação. */
+  function decidir(fal, ouv, pedido) {
+    const c = atual; const t = tr(fal); const r = c?.relacao[`${fal}>${ouv}`] || rel(fal, ouv) || {};
+    const ultimo = c?.historico[c.historico.length - 1];
+    const pend = c?.pendentes.find((q) => q.para === fal);
+    if (pend || (ultimo && ultimo.de === ouv && PARES[ultimo.ato])) {
+      const pede = pend ? 'perguntar' : ultimo.ato; let ops = PARES[pede];
+      const peso = (a) => ({
+        responder: 1 + t.sociabilidade, recusar: (t.sociabilidade < 0.35 ? 1.4 : 0.3) + ((r.hostilidade || 0) > 3 ? 1 : 0), desviar: t.honestidade < 0.35 ? 1.2 : 0.25, mentir: t.honestidade < 0.3 && (c?.oculto[fal]?.length || 0) > 0 ? 1.2 : 0, interromper: t.impulsividade > 0.65 ? 0.5 : 0.05,
+        justificar: 0.8 + t.orgulho, admitir: t.honestidade > 0.6 ? 1.2 : 0.2, discordar: 0.5 + t.orgulho * 0.8, concordar: 0.5 + (r.respeito || 0) * 0.15 + (r.medo || 0) * 0.2 + t.empatia * 0.3, negociar: t.inteligencia > 0.6 ? 0.8 : 0.3,
+        provocar: (r.rivalidade || 0) * 0.3 + (perfil(fal).ironia > 0.5 ? 0.9 : 0.2), encerrar: t.autocontrole > 0.6 ? 0.5 : 0.2, ameacar: t.agressividade > 0.6 ? 0.8 : 0.05, corrigir: 0.4, perguntar: 0.4 + t.curiosidade * 0.6,
+      }[a] ?? 0.3);
+      ops = ops.filter((a) => peso(a) > 0); let tot = ops.reduce((s, a) => s + peso(a), 0), x = rnd() * tot;
+      for (const a of ops) { x -= peso(a); if (x <= 0) return { ato: a, motivo: `par de ${pede}`, pend }; }
+      return { ato: ops[0], motivo: `par de ${pede}`, pend };
+    }
+    let ato = DO_ANTIGO[pedido] || pedido || 'comentar';
+    // a situação ajusta a intenção: consolo só se o outro está mal; acusação e ameaça precisam de hostilidade; persuasão vem de objetivo
+    const eo = emocao(ouv);
+    if (ato === 'consolar' && eo.val > -0.1) ato = 'comentar';
+    if (ato === 'comentar' && eo.val < -0.35 && t.empatia > 0.55) ato = 'consolar';
+    if (ato === 'comentar' && (r.hostilidade || 0) > 4 && t.agressividade > 0.5) ato = rnd() < 0.5 ? 'acusar' : 'ameacar';
+    if (ato === 'comentar' && AG?.A?.[fal]?.intencao?.plano?.includes('aproximar_G') && ouv === 'G') ato = 'persuadir';
+    if (ato === 'informar' && !(c?.oculto[fal]?.length)) ato = 'comentar';
+    if (c && !c.encerrada && !c.pediuFim && c.turnos >= 8 && rnd() < 0.35) { ato = 'encerrar'; c.pediuFim = true; }
+    return { ato, motivo: ato === (DO_ANTIGO[pedido] || pedido) ? 'intenção da cena' : 'ajuste pela situação' };
+  }
+
+  /** Realiza um ato próprio (não coberto pela prosa) com o assunto da conversa. */
+  function realizar(ato, topico) {
+    const lst = MOLDES[ato]; if (!lst) return null;
+    const [tema, n, g] = topico || []; const ent = n ? (ASSUNTOS[tema] || []).find((x) => x[1] === n) : null;
+    const o = n ? `${g === 'f' ? 'a' : 'o'} ${n}` : 'isso'; const pr = ent ? pick(ent[2]) : null;
+    const usaveis = lst.filter((m) => (!/\{pr\}/.test(m) || pr) && (!/\{[oO]|_o\}/.test(m) || n));
+    const pool = usaveis.length ? usaveis : lst.filter((x) => !/\{/.test(x)); const menor = Math.min(...pool.map((x) => usoMolde.get(x) || 0)); const m = pick(pool.filter((x) => (usoMolde.get(x) || 0) === menor)); usoMolde.set(m, (usoMolde.get(m) || 0) + 1);
+    if (!m) return null;
+    return m.replace('{O}', cap(o)).replace('{o}', o).replace('{pr}', pr || '').replace('{de_o}', contraiDe(o)).replace('{em_o}', contraiEm(o)).replace('{sobre_o}', 'sobre ' + o);
+  }
+
+  /** Forma de tratamento de quem fala para quem ouve (posição, intimidade, formalidade). */
+  function tratamento(fal, ouv) {
+    const pf = perfil(fal); const r = rel(fal, ouv) || {}; const ro = rel(ouv, fal) || {};
+    if (TITULO[ouv] && (pf.formalidade > 0.4 || fal === 'G')) return `${TITULO[ouv]} ${P[ouv].nome}`;
+    if (fal === 'X' && ouv === 'G') return pf.formalidade > 0.6 ? 'jovem mestre' : 'herdeiro';
+    if ((ro.autoridade || 0) < 0 && (r.autoridade || 0) > 2) return P[ouv].nome;
+    if ((r.afeto || 0) > 4 && P[ouv].apelidos?.length && pf.formalidade < 0.4) return P[ouv].nome;
+    return P[ouv].nome;
+  }
+
+  /** Aplica a voz: tratamento, expressão recorrente (com intervalo), hesitação, pressão, ironia, argumentação, agressividade. */
+  function vozear(linha, ato, fal, ouv) {
+    const pf = perfil(fal); linhas++; let t = linha; const marcas = [];
+    const em = emocao(fal); const pressao = !!(em.dom && em.dom.i > 0.85 && rnd() < 0.5);
+    if (pressao) { stats.pressao++; if (pf.sobPressao === 'fecha') { t = t.split(/(?<=[.!?])\s/)[0]; marcas.push('fecha sob pressão'); } else if (pf.sobPressao === 'hesita' && !/^Eu…/.test(t) && ['responder', 'admitir', 'justificar', 'solicitar', 'desviar', 'concordar'].includes(ato)) { t = `Eu… ${t.charAt(0).toLowerCase()}${t.slice(1)}`; marcas.push('hesita'); stats.hesitacoes++; } else if (['recusar', 'discordar', 'ordenar'].includes(ato)) { t = t.replace(/[.!]?$/, '. E não me faça repetir.'); marcas.push('ataca sob pressão'); } }
+    else if (pf.hesitacao > 0.45 && ['responder', 'admitir', 'justificar', 'solicitar'].includes(ato) && rnd() < 0.15) { t = `Eu… ${t.charAt(0).toLowerCase()}${t.slice(1)}`; marcas.push('hesita'); stats.hesitacoes++; }
+    if (ato === 'persuadir' || ato === 'justificar') { const pa = PREF_ARG[pf.argumentacao]; if (pa && rnd() < 0.5) { t = pa + t.charAt(0).toLowerCase() + t.slice(1); marcas.push('argumenta: ' + pf.argumentacao); } }
+    if (pf.ironia > 0.5 && ['concordar', 'comentar', 'responder'].includes(ato) && rnd() < 0.25) { t = t.replace(/[.!]?$/, '. Que novidade.'); marcas.push('ironia'); }
+    if (pf.formalidade > 0.7) t = t.replace(/\btá\b/g, 'está').replace(/\bpra\b/g, 'para').replace(/\bné\?/g, 'não é?');
+    // expressão recorrente: no máximo uma a cada 14 falas do mesmo personagem
+    const ult = usoExpr.get(fal) ?? -99; if (linhas - ult >= 14 && rnd() < 0.18 && !pressao) { const ex = pick(pf.expressoes); if (!t.includes(ex)) { t = /\?$/.test(t) ? `${ex} ${t}` : `${t} ${ex}`; usoExpr.set(fal, linhas); stats.expressoes++; marcas.push('expressão recorrente'); } }
+    // tratamento (vocativo) quando a fala se dirige ao outro
+    if (['ordenar', 'solicitar', 'consolar', 'acusar', 'ameacar', 'persuadir'].includes(ato) && rnd() < 0.35 && ouv && P[ouv]) { const tt = tratamento(fal, ouv); t = t.replace(/([.?!])$/, `, ${tt}$1`); stats.tratamentos[tt] = (stats.tratamentos[tt] || 0) + 1; marcas.push('tratamento'); }
+    return { texto: t, marcas };
+  }
+
+  /** Subtexto: emoção forte e negativa escondida por quem tem autocontrole → gesto que trai; o outro percebe se tem empatia. */
+  function subtexto(ato, fal, ouv) {
+    const em = emocao(fal); const t = tr(fal);
+    if (!em.dom || !['medo', 'raiva', 'tristeza', 'vergonha', 'culpa', 'frustracao', 'decepcao'].includes(em.dom.e) || em.dom.i < 0.35 || t.autocontrole < 0.5 || !['concordar', 'responder', 'desviar', 'encerrar', 'mentir', 'comentar'].includes(ato)) return null;
+    stats.subtexto++;
+    const percebe = ouv && tr(ouv).empatia > 0.6 || (ouv === 'G'); if (percebe) stats.percebido++;
+    return { literal: ato, intencao: 'esconder', emocaoVerdadeira: em.dom.e, emocaoMostrada: 'calma', percebido: !!percebe, gesto: pick(['sem tirar os olhos do chão', 'com a voz firme demais', 'apertando as mãos uma na outra', 'sem olhar para ninguém', 'rápido demais']) };
+  }
+
+  /** Registra a fala: pares adjacentes, consequências (aplicadas por quem chama via callbacks). */
+  function registrar(ato, fal, ouv, texto, extra = {}) {
+    stats.atos[ato] = (stats.atos[ato] || 0) + 1;
+    const c = atual; if (!c) return;
+    c.turnos++; c.historico.push({ ato, de: fal, para: ouv, texto: texto.slice(0, 80) }); if (c.historico.length > 12) c.historico.shift();
+    const pend = c.pendentes.findIndex((q) => q.para === fal);
+    if (pend >= 0 && ['responder', 'recusar', 'desviar', 'mentir', 'interromper', 'admitir'].includes(ato)) { const q = c.pendentes.splice(pend, 1)[0]; stats.pares.fechados++; stats.pares.porResposta[ato] = (stats.pares.porResposta[ato] || 0) + 1; c.respostas.push({ pergunta: q.texto, resposta: ato }); }
+    if (ato === 'perguntar' || /\?$/.test(texto)) { c.pendentes.push({ de: fal, para: ouv, texto: texto.slice(0, 80) }); stats.pares.abertos++; }
+    if (ato === 'encerrar') { c.encerrada = true; stats.encerradas++; }
+    if (extra.topico && !c.secundarios.some((x) => x[1] === extra.topico[1]) && c.assunto?.[1] !== extra.topico[1]) c.secundarios.push(extra.topico);
+  }
+  /** Consequências da fala, por ato: o que muda na informação, na emoção e na relação. */
+  function consequencias(ato) {
+    const out = { relacao: null, emocao: null, informa: false };
+    if (['informar', 'admitir', 'corrigir', 'responder'].includes(ato)) out.informa = true;
+    if (ato === 'consolar') { out.emocao = 0.3; out.relacao = ['afeto', 1]; }
+    if (ato === 'acusar') { out.emocao = -0.3; out.relacao = ['confianca', -1]; }
+    if (ato === 'ameacar') { out.emocao = -0.4; out.relacao = ['medo', 1]; }
+    if (ato === 'concordar') out.relacao = ['afeto', 0.5];
+    if (ato === 'recusar' || ato === 'discordar') out.relacao = ['confianca', -0.5];
+    if (ato === 'agradecer') out.relacao = ['afeto', 1];
+    if (out.informa) stats.consequencias.informacao++; if (out.emocao) stats.consequencias.emocao++; if (out.relacao) stats.consequencias.relacao++;
+    return out;
+  }
+  const dicendi = (ato) => (DICENDI[ato] ? pick(DICENDI[ato]) : null);
+  function exportar() {
+    return { conversas: conversas.length, encerradas: stats.encerradas, atos: stats.atos, atosDistintos: Object.keys(stats.atos).length, pares: stats.pares, perguntasSemResposta: conversas.reduce((s, c) => s + c.pendentes.length, 0), subtexto: stats.subtexto, subtextoPercebido: stats.percebido, expressoesRecorrentes: stats.expressoes, tratamentos: stats.tratamentos, hesitacoes: stats.hesitacoes, falasSobPressao: stats.pressao, consequencias: stats.consequencias, perfis: Object.fromEntries(Object.keys(perfis).map((k) => [P[k]?.nome || k, perfis[k]])), ultimas: conversas.slice(-3).map((c) => ({ participantes: c.participantes.map((x) => P[x]?.nome), assunto: c.assunto?.[1] || null, secundarios: c.secundarios.map((x) => x[1]), turnos: c.turnos, historico: c.historico.slice(-6), pendentes: c.pendentes.length, encerrada: c.encerrada })) };
+  }
+  return { abrir, fechar, get atual() { return atual; }, decidir, realizar, vozear, subtexto, registrar, consequencias, dicendi, perfil, tratamento, exportar, stats, ATOS };
+}

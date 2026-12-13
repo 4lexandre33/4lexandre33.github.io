@@ -324,6 +324,8 @@ button.chip[aria-pressed=true]{background:var(--acc);color:var(--bg)}
         <label title="As seis formas de arco emocional (Jockers; Reagan e colegas): a sorte de cada capítulo puxa os desfechos">Arco <select id="obArco"><option value="">livre</option><option value="ascensao">Ascensão (má → boa sorte)</option><option value="declinio">Declínio (tragédia)</option><option value="icaro">Ícaro (sobe e cai)</option><option value="edipo">Édipo (cai, sobe, cai)</option><option value="cinderela">Cinderela (sobe, cai, sobe)</option><option value="homemNoBuraco">Homem no buraco (cai e sobe)</option></select></label>
         <label title="Funções do narrador: a mistura de representar, interiorizar, descrever e expor">Narrador <select id="obFun"><option value="">equilibrado</option><option value='{"representar":1.6,"interiorizar":0.6}'>mais ação (representar)</option><option value='{"interiorizar":1.8,"representar":0.6}'>mais interior (interiorizar)</option><option value='{"descrever":1.8,"expor":2}'>mais descrição e exposição</option></select></label>
         <label title="Narrador limitado conta só o que Gojo sabe; onisciente pode mostrar ao leitor o que o personagem ainda não sabe (ironia dramática)">Narrador <select id="obNarr"><option value="limitado">limitado (Gojo)</option><option value="onisciente">onisciente</option></select></label>
+        <label title="Distância narrativa: colada no personagem (mais pensamento direto e indireto livre) ou distante (mais pensamento indireto)">Distância <select id="obDist"><option value="0.4">média</option><option value="0.1">colada no personagem</option><option value="0.8">distante</option></select></label>
+        <label title="Modelo de linguagem de trigramas (contagens de corpora do português, 4 MB): escolhe entre realizações alternativas. Experimental: nas medições, deixou a escolha mais típica e baixou a nota em 0,4."><input type="checkbox" id="obLM"> modelo de linguagem (experimental)</label>
         <label title="O gênero muda as exceções às regras (fábula: animais falam; terror: os mortos não descansam)">Gênero <select id="obGen"><option value="realista">realista</option><option value="fantasia">fantasia</option><option value="fabula">fábula</option><option value="terror">terror</option><option value="ficcao">ficção científica</option></select></label>
         <label title="Escolha do autor: como termina o arco do assassino contratado">Destino de Toji <select id="obToji"><option value="derrota">derrota</option><option value="tregua">trégua</option><option value="conversao">vira aliado</option></select></label>
         <button class="bt" type="button" id="obGo">Escrever a obra</button>
@@ -1289,8 +1291,14 @@ function escreverObraTela() {
   $('obGo').disabled = true;
   // capítulo a capítulo: a página não trava, e dá para ver o progresso
   if (N > 300) op.leve = true;
+  op.distanciaNarrativa = Number($('obDist')?.value || 0.4);
+  if ($('obLM')?.checked) { op.usarModelo = true; $('obOut').innerHTML = '<p class="mut" id="obProg">Carregando o modelo de linguagem (4 MB)…</p>'; carregarModeloSite().then(() => rodarGerador(gerarComModelo(op), op, N, [])); return; }
   rodarGerador(M.gerarObra(op), op, N, []);
 }
+/* Fase 6: modelo de linguagem opcional (trigramas, Kneser-Ney), carregado sob demanda e treinável com um texto do usuário */
+let LMsite = null, lmPromessa = null;
+function carregarModeloSite() { return (lmPromessa ||= baixar('ngramas.txt', '#ngramas-motor-narrativo').then((t) => { LMsite = M.criarModeloNgramas(); if (t) LMsite.carregar(t); return LMsite; })); }
+const gerarComModelo = (o) => M.gerarObra(o.usarModelo && LMsite ? { ...o, modeloLinguagem: LMsite } : o);
 /* Fase 3 · persistência: uma obra parada vira um salvo (configuração + textos + hashes + histórico) e pode ser retomada;
    a retomada refaz a obra com a mesma semente, confere os hashes e continua até o fim planejado */
 const IDB = {
@@ -1323,7 +1331,8 @@ function rodarGerador(it, op, N, caps, jaFeitos = 0) {
 function retomarSalvo(s) {
   const v = M.validarSalvo(s); if (!v.ok) { alert('Obra salva inválida: ' + v.erros.join('; ')); return; }
   $('obOut').innerHTML = `<p class="mut" id="obProg">Retomando: refazendo os ${s.capitulosGerados} capítulos salvos (conferindo os hashes) e continuando até o ${s.capitulosPlanejados}…</p>`;
-  rodarGerador(M.retomarObra(s, M.gerarObra), s.opcoes, s.capitulosPlanejados, [...s.capitulos], s.capitulosGerados);
+  const ir = () => rodarGerador(M.retomarObra(s, gerarComModelo), s.opcoes, s.capitulosPlanejados, [...s.capitulos], s.capitulosGerados);
+  if (s.opcoes.usarModelo) carregarModeloSite().then(ir); else ir();
 }
 Object.assign(window, { IDB, salvarNoNavegador, retomarSalvo }); // este trecho fica dentro de um bloco: expõe para o console e os testes
 $('obSalvas').addEventListener('click', async () => {
@@ -1354,6 +1363,7 @@ function montarObra(o, ms) {
       ${o.afeto?.saga?.livros?.length ? `<details open><summary><b>Saga</b> — livros, dilemas, oponentes e tramas paralelas</summary>${painelSaga(o)}</details>` : ''}
       ${o.arco?.desfechos ? `<details${o.arco.alvo ? ' open' : ''}><summary><b>Arco emocional</b> — ${o.arco.alvo ? 'pedido: ' + esc(M.FORMAS[o.arco.alvo].nome) + ' · ' : ''}lido no texto: ${esc(o.arco.texto.nome || '—')}</summary>${painelArco(o)}</details>` : ''}
       ${o.narrador ? `<details><summary><b>Funções do narrador</b> — representar, interiorizar, expor e as demais</summary>${painelFuncoes(o)}</details>` : ''}
+      ${o.linguagem ? `<details><summary><b>Linguagem</b> — diálogo com estado e voz de cada personagem, conectivos pela relação, correferência, repetição de sentido, colocações, ponto de vista</summary>${painelLinguagem(o)}</details>` : ''}
       ${o.narrativa ? `<details><summary><b>Inteligência narrativa</b> — ritmo, plano de cada capítulo (HTN), contratos de cena, preparação e pagamento, mistérios, causas e consequências</summary>${painelNarrativa(o)}</details>` : ''}
       ${o.agentes ? `<details><summary><b>Agentes</b> — o que cada personagem quer, planeja, sente que precisa, crê que os outros sabem, e o que fez fora de cena</summary>${painelAgentes(o)}</details>` : ''}
       ${o.memoria ? `<details><summary><b>Memória</b> — camadas do protagonista, lembranças por relevância, resumos por capítulo e o que cada um sabe</summary>${painelMemoria(o)}</details>` : ''}
@@ -1573,6 +1583,21 @@ function painelRede(o) {
     <details><summary>Perguntas por capítulo</summary><ul style="font-size:12px;padding-left:18px">${cap}</ul></details>
     <details><summary>Pendências ainda abertas</summary><ul style="font-size:12px;padding-left:18px">${Q.emAberto.map((x) => `<li>cap. ${x.cap}: ${esc(x.pergunta)}</li>`).join('') || '<li>—</li>'}</ul></details>`;
 }
+/** Fase 6: linguagem — diálogos, voz, discurso, correferência, diversidade semântica, colocações, focalização. */
+function painelLinguagem(o) {
+  const L = o.linguagem, d = L.dialogo, D = L.discurso; const lst = (obj) => Object.entries(obj || {}).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${esc(k)} ${v}`).join(', ') || '—';
+  const perfis = Object.entries(d.perfis).map(([n, p]) => `<tr><td><b>${esc(n)}</b></td><td>${p.formalidade}</td><td>${esc(p.argumentacao)}</td><td>${esc(p.sobPressao)}</td><td>${p.ironia > 0.5 ? 'sim' : '—'}</td><td>${p.expressoes.map(esc).join(' · ')}</td></tr>`).join('');
+  return `<p class="mut" style="font-size:13px">As falas saem de um gerenciador de conversa: uma pergunta pede resposta, recusa, desvio ou interrupção; uma acusação pede justificativa ou admissão; uma ordem, acordo, recusa ou negociação. Cada personagem tem voz própria (formalidade, forma de tratar o outro, jeito de argumentar, o que faz sob pressão). Conectivos só entram quando a relação entre as frases existe; a frase composta junta com elipse quando o sujeito é o mesmo; repetir o mesmo sentido em frases próximas é barrado.</p>
+    <p style="font-size:13px"><b>${d.atosDistintos}</b> atos de fala diferentes (${lst(d.atos)}) · perguntas: ${d.pares.abertos}, fechadas ${d.pares.fechados} (${lst(d.pares.porResposta)}) · subtexto: ${d.subtexto} (percebido ${d.subtextoPercebido}) · expressões recorrentes: ${d.expressoesRecorrentes} · tratamentos: ${lst(d.tratamentos)}</p>
+    <div style="overflow-x:auto"><table style="font-size:12px"><tr><th>Voz</th><th>Formalidade</th><th>Argumenta</th><th>Sob pressão</th><th>Ironia</th><th>Expressões (com intervalo)</th></tr>${perfis}</table></div>
+    <p style="font-size:12px">Conectivos retirados por falta de relação: ${lst(D.conectivosRetirados)} · mantidos: ${lst(D.conectivosMantidos)} · junções: ${lst(D.juncoes)} · correferência: ${lst(D.correferencia)}</p>
+    <p style="font-size:12px">Repetição de sentido no texto: ${L.repeticaoSemantica.porMil} por mil frases (barradas na geração: ${L.diversidade.barradas}) · objetos escolhidos pela colocação: ${lst(L.colocacoes)} · frases montadas pela gramática: ${L.frasesPelaGramatica} · ponto de vista: narrador ${esc(L.narrador)}, ${L.focalizacao.barradas} frases barradas por sair do focalizador; pensamento ${lst(L.focalizacao.pensamentos)}${L.modeloDeLinguagem ? ` · modelo de linguagem: ${L.modeloDeLinguagem.trigramas} trigramas` : ''}</p>
+    <form id="cjForm" style="display:flex;gap:6px;margin-top:6px"><input id="cjQ" placeholder="conjugar um verbo: fazer, pôr, ficar, sentar-se…" style="flex:1"><button>Conjugar</button></form><div id="cjR" style="font-size:12px;overflow-x:auto"></div>
+    <p style="font-size:12px;margin-top:6px">Treinar o modelo de linguagem com um texto seu (.txt; fica só neste navegador): <input type="file" id="lmArq" accept=".txt,text/plain"> <span id="lmR" class="mut"></span></p>`;
+}
+document.addEventListener('submit', (ev) => { if (ev.target?.id !== 'cjForm') return; ev.preventDefault(); const v = $('cjQ').value.trim().toLowerCase(); if (!v) return; const T = ['presente', 'perfeito', 'imperfeito', 'mais-que-perfeito', 'futuro', 'futuro do pretérito', 'subjuntivo presente', 'subjuntivo imperfeito', 'subjuntivo futuro']; const P6 = ['eu', 'tu', 'ele/você', 'nós', 'vós', 'eles/vocês'];
+  $('cjR').innerHTML = `<table><tr><th></th>${T.map((t) => `<th>${esc(t)}</th>`).join('')}</tr>${P6.map((p, i) => `<tr><td>${p}</td>${T.map((t) => `<td>${esc(M.conjugarPB(v, t, i) || '—')}</td>`).join('')}</tr>`).join('')}</table><p class="mut">gerúndio ${esc(M.conjugarPB(v, 'gerúndio') || '—')} · particípio ${esc(M.conjugarPB(v, 'particípio') || '—')}</p>`; });
+document.addEventListener('change', async (ev) => { if (ev.target?.id !== 'lmArq') return; const f = ev.target.files[0]; if (!f) return; $('lmR').textContent = 'carregando o modelo…'; await carregarModeloSite(); const n = LMsite.treinar(await f.text()); $('lmR').textContent = `${n} frases aprendidas; marque “modelo de linguagem” para usá-lo na próxima obra.`; });
 /** Fase 5: inteligência narrativa — ritmo, HTN, contratos, preparações, mistérios, grafo causal e cascata. */
 function painelNarrativa(o) {
   const n = o.narrativa; window.__obraNarrativa = o.narrativaAPI || null;

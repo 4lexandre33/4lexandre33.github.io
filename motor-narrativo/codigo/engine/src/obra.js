@@ -26,6 +26,13 @@ import { criarAgentes } from './agentes.js';
 import { criarNarrativa } from './narrativa.js';
 import { criarGrafoCausal, criarCascata } from './causal.js';
 import { PISTAS } from './enredo.js';
+import { criarDiscurso } from './discurso.js';
+import { criarDialogo, DO_ANTIGO, PELA_PROSA } from './dialogo.js';
+import { criarDiversidade, ordenarPorColocacao, colocacao, repeticaoSemantica } from './semantica.js';
+import { criarFocalizacao } from './focalizacao.js';
+import { registrarLemas, contrairPrep } from './morfologia.js';
+import * as SX from './sintaxe.js';
+import { VERBOS as VERBOS_PROSA, GESTOS as GESTOS_PROSA } from './prosa.js';
 import { resolver as resolverClasse } from './seres.js';
 import { criarRelogio, distancia, MOMENTOS } from './tempo.js';
 import { sorteAlvo, arcoEmocional, arcoDosDesfechos, FORMAS } from './arcos.js';
@@ -411,7 +418,17 @@ export function* gerarObra(opcoes = {}) {
   const nomeSuspeito = (s) => (s === 'ramo' ? 'alguém de um ramo rival da família' : P[s]?.nome || s);
   for (const tc of ['Azul', 'Vermelho']) if ((E.mundo.controle?.[tc] ?? 1) === 0) NI.preparar({ tipo: 'habilidade', chave: 'tec:' + tc, origem: 'técnica do clã', descricao: tc, relevancia: 0.6, janela: [1, nCap], demanda: 'treino', recuperacao: () => (E.mundo.controle[tc] >= 1 ? 'paga' : false) });
   const capitulos = [];
-  const G = criarProsa(rnd, escolher, { sentimento: () => AF.sentimentoAtual('G'), corpo: () => AF.corpoAtual('G'), humor: () => AF.valencia('G') });
+  // Fase 6: linguagem — discurso e correferência, diálogo com estado e voz, diversidade semântica, colocações, focalização
+  registrarLemas([...new Set([...VERBOS_PROSA.map((v) => v.inf), ...GESTOS_PROSA.map((g) => g.inf), 'olhar', 'observar', 'fitar', 'encarar', 'pegar', 'segurar', 'largar', 'soltar', 'andar', 'caminhar', 'sentar', 'encostar', 'suspirar', 'sorrir', 'pensar', 'lembrar', 'esperar', 'tocar', 'abrir', 'fechar', 'acender', 'apagar', 'virar', 'girar', 'falar', 'perguntar', 'responder', 'parar', 'ficar', 'chegar', 'entrar', 'voltar', 'levantar', 'baixar', 'falhar', 'acabar', 'mudar', 'durar', 'pesar', 'doer', 'ajudar', 'cansar', 'demorar', 'parecer', 'precisar'])]);
+  const SEM_LING = !!opcoes.experimento?.semLinguagem;
+  const LM = SEM_LING ? null : opcoes.modeloLinguagem || null;
+  const DISC = criarDiscurso({ P, rnd: gerador(String(opcoes.semente ?? 'obra') + '|discurso') });
+  const DLG = criarDialogo({ P, rnd: gerador(String(opcoes.semente ?? 'obra') + '|dialogo'), AG, AF, rel: (a, b) => P[a]?.rel?.[b], lm: LM });
+  const DIV = criarDiversidade({ janela: 8 });
+  const FOC = criarFocalizacao({ narrador: opcoes.narrador === 'onisciente' ? 'onisciente' : 'limitado', focalizador: 'G', distancia: opcoes.distanciaNarrativa ?? 0.4, rnd: gerador(String(opcoes.semente ?? 'obra') + '|focal'), nomesFocal: [P.G.nome, ...(P.G.apelidos || [])] });
+  const LING = { colocacoes: {}, sintaxe: 0, sintaxeTentativas: 0 };
+  const G = criarProsa(rnd, escolher, { sentimento: () => AF.sentimentoAtual('G'), corpo: () => AF.corpoAtual('G'), humor: () => AF.valencia('G'),
+    ordenarObjetos: SEM_LING ? null : (v, cand) => ordenarPorColocacao(v, cand), escolheuObjeto: (v, n) => { const k = colocacao(v, n.s).classe; LING.colocacoes[k] = (LING.colocacoes[k] || 0) + 1; } });
   // Parte 25: o mundo como banco de dados — inventário persistente, requisitos, eventos, memória, exposição
   const MW = criarMundo({ U, rnd: gerador(String(opcoes.semente ?? 'obra') + '|mundo'), NOMES: null, nomesDe: nomesDoAmbiente, P, genero: opcoes.genero || U.genero || 'realista', ...(opcoes.experimento?.capInv ? { capInv: opcoes.experimento.capInv } : {}), ...(opcoes.experimento?.limiteCap ? { limiteCap: opcoes.experimento.limiteCap } : {}) });
   const EXP = opcoes.experimento || {};
@@ -482,6 +499,7 @@ export function* gerarObra(opcoes = {}) {
       for (const q of ['X', 'A2']) if (AG.tom[q]) (AG.tom[q].naoSabe.G ||= new Set()).add(PISTAS[PISTAS.length - 1][1]);
     }
     const noticiasCap = new Set();
+    if (!EXP.semLinguagem) { DISC.novoCapitulo(); DIV.novoCapitulo(); }
     capAtual = c + 1;
     if (c === 0) E.inicializar(); else E.inicioCapitulo(c + 1);
     if (c > 0) REL.novoCapitulo(rnd); sincronizarHora(); MW.sit.cap = c + 1;
@@ -535,6 +553,10 @@ export function* gerarObra(opcoes = {}) {
     const composta = (a, b, tipo, quem, c3 = null, extra = {}) => {
       if (c3 && b && !/[?!]$/.test(c3) && !/[?!]$/.test(b)) b = b.replace(/\.$/, '') + escolher([', e ', '; ', ' — '], 'con3') + minus(c3);
       if (!a || !b || /[?!]$/.test(a) || /[?!]$/.test(b) || /^(Ele esperou|Nada aconteceu|Silêncio|Ninguém veio|Só isso|Ainda não|Quase|Bom|Pronto|Paciência)\./.test(a + b)) return false;
+      if (!EXP.semLinguagem) { const fora = local.amb.some((x) => ['jardim', 'mato', 'campo', 'rua'].includes(x));
+        const pontua = (x) => LM.pontuar(a.replace(/\.$/, '') + x + minus(b));
+        const j = DISC.juntar(a, b, { foraDisponivel: fora, escolher: (l) => (LM ? l.reduce((m, x) => (pontua(x) > pontua(m) ? x : m), l[0]) : escolher(l, 'conDisc' + tipo)) });
+        return j ? frase(j.texto, { tipo, quem, juncao: j.relacao, ...extra }) : false; }
       const con = escolher(['; ', ' — ', ', e ', '. Lá fora, ', '; enquanto isso, ', '. Do lado de fora, ', '; perto dali, '], 'con' + tipo);
       const b2 = con === '. Lá fora, ' ? minus(b) : minus(b);
       const fora = con === '. Lá fora, ' || con === '. Do lado de fora, ';
@@ -575,6 +597,12 @@ export function* gerarObra(opcoes = {}) {
       if (!t) return false;
       t = cap(contrair(t.replace(/\s+/g, ' ').replace(/\s([,.;:!?])/g, '$1').replace(/,\./g, '.').replace(/\.\./g, '.').trim()));
       if (!t) return false;
+      if (!EXP.semLinguagem) { // Fase 6: ponto de vista, forma do pensamento, conectivo pela relação, correferência, repetição de sentido
+        if (!FOC.pode(meta)) return false;
+        if (meta.tipo === 'interior' && meta.quem === 'G' && !meta.pensamento && !meta.paralela) { const pz = FOC.pensamento(t, 'G'); if (pz.modo !== 'livre') { t = pz.texto; meta = { ...meta, pensamentoModo: pz.modo }; } }
+        if (!EXP.semDiscursoF6) t = DISC.preparar(t, meta, frases[frases.length - 1], frases.slice(-4));
+        if (!EXP.semDiversidade && !DIV.verificar(t, meta)) return false;
+      }
       if (usadas.has(t) && c - usadas.get(t) < JANELA) return false;
       // T5: um pensamento com causa nunca se repete na obra (o mesmo molde com outro nome também conta)
       const tN = meta.pensamento ? t.replace(NOMES_RX, 'S') : null;
@@ -623,13 +651,29 @@ export function* gerarObra(opcoes = {}) {
       comecos.set(ini, (comecos.get(ini) || 0) + 1); recentes.push(ini);
       somaTam += w.length; nTam++;
       frases.push({ texto: t, ...meta });
+      if (!EXP.semLinguagem) { DISC.aceitou(); DIV.aceitou(t, meta);
+        if (meta.dlg) { const { ato: a22, id: i0, com: c0, linha: l0 } = meta.dlg; DLG.registrar(a22, i0, c0, l0, { topico: ctx.topico }); const cq = DLG.consequencias(a22); if (cq.relacao && c0 && P[c0]) mudarRel(c0, i0, cq.relacao[0], cq.relacao[1], c + 1, 'fala: ' + a22); if (cq.emocao && c0 && P[c0]) AF.sentir({ quem: c0, desej: cq.emocao, importancia: 0.35, causador: i0, cap: c + 1, causa: 'o que ' + P[i0].nome + ' disse' }); delete frases[frases.length - 1].dlg; } }
       antConteudo = new Set(frases.slice(-2).flatMap((f) => toks(f.texto)).filter((x) => x.length > 3 && !VAZIAS2.has(x)));
       palavras += contar(t);
       return true;
     };
     const tentar = (fazer, n = 9) => { const longo = faixaAlvo && faixaAlvo[0] >= 17; for (let k = 0; k < n; k++) { const snap = ctx.donos ? { ...ctx.donos } : null; if (fazer()) return true; if (snap) { for (const x of Object.keys(ctx.donos)) delete ctx.donos[x]; Object.assign(ctx.donos, snap); } if (k === 4) (longo ? reforcarLonga() : sortearFaixa()); if (k === 7) sortearFaixa(); } return false; };
     // ── unidades de texto
+    // Fase 6: ação montada pela gramática (sintagmas com traços → coordenação com elipse ou subordinada temporal)
+    const agirComposto = (id) => {
+      LING.sintaxeTentativas++;
+      const p = P[id]; const s0 = ref(id); const v1 = G.vp(local.amb, 'pp', null, ctx.props); if (!v1?.partes) return null;
+      const sujeito = /^(ele|ela)$/i.test(s0) ? SX.PRON(3, { g: p.genero }) : SX.SN({ nucleo: s0, g: p.genero, proprio: true });
+      const svDe = (pt) => { let obj = pt.obj, meio = pt.meio || ''; const mp = /^(.*?)\s*\b(de|em|a|por)$/.exec(meio); if (mp) { obj = contrairPrep(mp[2], obj); meio = mp[1]; } return SX.sv({ lema: pt.se ? pt.inf + '-se' : pt.inf, compl: { obj: [meio, obj].filter(Boolean).join(' ') }, adjuntos: pt.resto ? [pt.resto] : [] }); };
+      try {
+        const o1 = SX.ORACAO({ sujeito, sv: svDe(v1.partes) });
+        if (rnd() < 0.55) { const v2 = G.vp(local.amb, 'pp', null, ctx.props); if (!v2?.partes || v2.nome === v1.nome) return null; return SX.coordenar([o1, SX.ORACAO({ sujeito, sv: svDe(v2.partes) })]); }
+        const a2 = G.ambiente(local.amb, 'pp'); if (!a2) return null;
+        return SX.subordinar(o1, { texto: () => a2, sujeito: null, sv: { tempo: 'perfeito' }, tr: {} }, 'temporal', { antes: true });
+      } catch { return null; }
+    };
     const acao = (id, opts = {}) => tentar(() => {
+      if (!EXP.semLinguagem && !opts.classes && longa() && rnd() < 0.3) { const tc = agirComposto(id); if (tc && frase(tc, { tipo: 'acao', quem: id, sintaxe: true })) { LING.sintaxe++; return true; } }
       const s = ref(id);
       if (longa()) { const a = G.agir(s, local.amb, pparte(), opts); const b = rnd() < 0.6 ? G.descrever(local.amb, pparte()) : (id === 'G' ? G.pensar('ele', TEMA_PROP2[ctx.tema] || ctx.tema || 'futuro', pparte()) : G.agir(P[id].genero === 'f' ? 'ela' : 'ele', local.amb, pparte(), opts)); const c3 = muitoLonga() ? (rnd() < 0.5 ? G.descrever(local.amb, pparte()) : G.agir(P[id].genero === 'f' ? 'ela' : 'ele', local.amb, pparte(), opts)) : null; if (composta(a, b, 'acao', id, c3)) return true; }
       return frase(G.agir(s, local.amb, pctx(), opts), { tipo: 'acao', quem: id });
@@ -712,19 +756,27 @@ export function* gerarObra(opcoes = {}) {
       if (EXP.semParesAdjacentes || !para || !P[para] || para === de || para === 'inimigo' || P[para].vivo === false) { cont.perguntasSemDestino = (cont.perguntasSemDestino || 0) + 1; return; }
       // Fase 4: a personalidade decide o primeiro movimento (quem é fechado recusa, quem é pouco honesto desvia)
       const tend = EXP.semAgentes ? 'responder' : AG.tendenciaResposta(para, de); cont.tendencias = cont.tendencias || {}; cont.tendencias[tend] = (cont.tendencias[tend] || 0) + 1;
-      if (tend !== 'desviar' && (tend === 'recusar' ? falar0(para, 'recusar', de) || falar0(para, 'responder', de) : falar0(para, 'responder', de) || falar0(para, 'recusar', de))) { cont.paresAdjacentes = (cont.paresAdjacentes || 0) + 1; return; }
+      if (!EXP.semLinguagem) { const d = DLG.decidir(para, de, 'responder'); const alvo = ['responder', 'recusar', 'desviar', 'mentir', 'interromper', 'admitir'].includes(d.ato) ? d.ato : 'responder'; if (falar0(para, alvo, de, true) || falar0(para, 'responder', de, true)) { cont.paresAdjacentes = (cont.paresAdjacentes || 0) + 1; return; } }
+      else if (tend !== 'desviar' && (tend === 'recusar' ? falar0(para, 'recusar', de) || falar0(para, 'responder', de) : falar0(para, 'responder', de) || falar0(para, 'recusar', de))) { cont.paresAdjacentes = (cont.paresAdjacentes || 0) + 1; return; }
       if (frase(`${P[para].nome} ${escolher(['não respondeu de imediato e desviou os olhos', 'deixou a pergunta no ar por um instante', 'fingiu não ter ouvido a pergunta', 'respondeu só com um gesto vago'], 'desvio')}.`, { tipo: 'acao', quem: para, funcao: 'representar', fonte: 'desvio de pergunta' }, true)) cont.paresAdjacentes = (cont.paresAdjacentes || 0) + 1;
     };
     const falar = (id, ato0, com) => { const ok = falar0(id, ato0, com); if (ok && (ato0 === 'perguntar' || /\?\s*(—|$)/.test(ultimaFala || ''))) responderPergunta(id, com); if (ok && ato0 === 'revelar' && com === 'G' && !EXP.semRede && rnd() < 0.5) frase(RD.reacao(ref('G'), c + 1, 'o que ' + P[id].nome + ' revelou'), { tipo: 'interior', quem: 'G', reacao: true, funcao: 'interiorizar' }, 'medio'); return ok; };
-    const falar0 = (id, ato0, com) => tentar(() => {
-      const ato = ATO[ato0] || ato0;
+    const falar0 = (id, ato0, com, forcado = false) => tentar(() => {
+      // Fase 6: o gerenciador de conversa decide o ato (par adjacente, situação) e a voz realiza a fala
+      if (!EXP.semLinguagem && com && P[com] && !DLG.atual) DLG.abrir({ participantes: [id, com], assunto: ctx.topico, lugar: local.nome, cap: c + 1 });
+      const dec = EXP.semLinguagem ? null : forcado ? { ato: DO_ANTIGO[ato0] || ato0 } : DLG.decidir(id, com, ato0);
+      const ato22 = dec?.ato || null;
+      const ato = ato22 ? (PELA_PROSA[ato22] || ato22) : ATO[ato0] || ato0;
       if (!ctx.topico || ctx.linhasTopico++ > 4 + Math.floor(rnd() * 4)) { ctx.topico = G.assunto(ctx.tema || 'amizade'); ctx.linhasTopico = 0; }
       // o mesmo fato vale para a troca inteira (pergunta → resposta → réplica): só muda quando começa uma troca nova
       const prevF = frases[frases.length - 1];
       const trocaEmCurso = prevF?.tipo === 'fala' && prevF.quem !== id && !ctx.novaTroca;
       if (!trocaEmCurso || (['A2', 'A', 'X'].includes(id) && ctx.fatoAtual && E.falaDeFato(id)?.[1] !== ctx.fatoAtual[1]) || (ctx.fatoAtual && !sabe(id, ctx.fatoAtual))) { ctx.fatoAtual = rnd() < 0.6 ? fatoPara(id) : null; ctx.novaTroca = false; }
       const fato = ctx.fatoAtual;
-      const linha = G.fala(P[id].voz, ctx.tema || 'amizade', { aceita: (t) => checar(t, false, true), amb: local.amb, topico: ctx.topico, topicoObj: fato, com: com && P[com] ? P[com].nome : null }, ato);
+      let linha = ato22 && !PELA_PROSA[ato22] ? (LM ? LM.melhor([0, 1, 2].map(() => DLG.realizar(ato22, ctx.topico))) : DLG.realizar(ato22, ctx.topico)) : G.fala(P[id].voz, ctx.tema || 'amizade', { aceita: (t) => checar(t, false, true), amb: local.amb, topico: ctx.topico, topicoObj: fato, com: com && P[com] ? P[com].nome : null }, ato);
+      let subtexto = null;
+      if (ato22 && linha) { const vz = DLG.vozear(linha, ato22, id, com); linha = vz.texto; subtexto = DLG.subtexto(ato22, id, com); }
+      const dlg = ato22 ? { ato: ato22, id, com, linha } : null; // registrado só se a fala entrar no texto (frase0)
       ctx.falaComFato = !!fato;
       if (fato && com && linha) ensinar(com, fato[1], 'ouviu de ' + P[id].nome); // quem ouve passa a saber (K3)
       if (!linha) return false;
@@ -733,18 +785,19 @@ export function* gerarObra(opcoes = {}) {
       const prev = frases[frases.length - 1];
       const r0 = rnd();
       ctx.ultimo = id; ctx.penultimoOutros = [id];
-      if (prev?.tipo === 'fala' && prev.quem === com && ctx.falaAnterior === id && r0 < 0.4) { return frase(`— ${linha}`, { tipo: 'fala', quem: id, ato, objetivo: ctx.falaComFato }); }
+      if (prev?.tipo === 'fala' && prev.quem === com && ctx.falaAnterior === id && r0 < 0.4) { return frase(`— ${linha}`, { tipo: 'fala', quem: id, ato: ato22 || ato, objetivo: ctx.falaComFato, dlg }); }
       ctx.falaAnterior = id;
-      const dic = escolher(DICENDI2[ato] || ['disse'], 'dic' + ato);
-      if (r0 < 0.45) return frase(`— ${semPonto} — ${dic} ${nome}.`, { tipo: 'fala', quem: id, ato, objetivo: ctx.falaComFato });
-      if (r0 < 0.62) { const g = G.vp(local.amb, 'ger', null, ctx.props); return g && frase(`— ${semPonto} — ${dic} ${nome}, ${g.texto}.`, { tipo: 'fala', quem: id, ato, objetivo: ctx.falaComFato }); }
+      let dic = (ato22 && DLG.dicendi(ato22)) || escolher(DICENDI2[ato] || ['disse'], 'dic' + ato);
+      if (subtexto) dic += ', ' + subtexto.gesto;
+      if (r0 < 0.45) return frase(`— ${semPonto} — ${dic} ${nome}.`, { tipo: 'fala', quem: id, ato: ato22 || ato, objetivo: ctx.falaComFato, dlg });
+      if (r0 < 0.62) { const g = G.vp(local.amb, 'ger', null, ctx.props); return g && frase(`— ${semPonto} — ${dic} ${nome}, ${g.texto}.`, { tipo: 'fala', quem: id, ato: ato22 || ato, objetivo: ctx.falaComFato, dlg }); }
       // gesto antes, fala depois (atribuição pela ação)
       const ok = frase(G.agir(nome, local.amb, pctx()) || `${nome} ${G.gesto('pp')}.`, { tipo: 'acao', quem: id });
       if (!ok) return false;
-      return frase(`— ${linha}`, { tipo: 'fala', quem: id, ato, objetivo: ctx.falaComFato }, true) || true;
+      return frase(`— ${linha}`, { tipo: 'fala', quem: id, ato: ato22 || ato, objetivo: ctx.falaComFato, dlg }, true) || true;
     });
     const abrirCena = (k, lugar, tipo) => {
-      ctx.ultimo = null;
+      ctx.ultimo = null; if (!EXP.semLinguagem) DLG.fechar();
       const novoLugar = lugar.nome !== local.nome;
       const anterior = local;
       local = lugar;
@@ -793,7 +846,8 @@ export function* gerarObra(opcoes = {}) {
       return false;
     };
     const encher = (passo, limite = 90) => { let n = 0, falhas = 0; while (palavras < meta && n++ < limite && falhas < 12) { const antes = palavras; passo(n); extrasDeFuncao(); falhas = palavras === antes ? falhas + 1 : 0; } };
-    const conversa = (a, b, atosA, atosB) => encher(() => { ctx.emConversa = true; ctx.novaTroca = rnd() < 0.5 || !ctx.fatoAtual; falar(a, escolher(atosA, 'ca' + a), b); if (rnd() < 0.5) acao(b); falar(b, escolher(atosB, 'cb' + b), a); ctx.emConversa = false; if (rnd() < 0.3) pensar(escolher(['identidade', 'meta'], 'tc')); if (rnd() < 0.25) sentir(); });
+    const conversa = (a, b, atosA, atosB) => { if (!EXP.semLinguagem) { DLG.fechar(); DLG.abrir({ participantes: [a, b], assunto: ctx.topico, lugar: local.nome, cap: c + 1 }); } return conversa0(a, b, atosA, atosB); };
+    const conversa0 = (a, b, atosA, atosB) => encher(() => { if (!EXP.semLinguagem && DLG.atual?.encerrada) { acao(rnd() < 0.5 ? a : b); if (rnd() < 0.4) pensar(escolher(['identidade', 'meta'], 'tc')); return; } ctx.emConversa = true; ctx.novaTroca = rnd() < 0.5 || !ctx.fatoAtual; falar(a, escolher(atosA, 'ca' + a), b); if (rnd() < 0.5) acao(b); falar(b, escolher(atosB, 'cb' + b), a); ctx.emConversa = false; if (rnd() < 0.3) pensar(escolher(['identidade', 'meta'], 'tc')); if (rnd() < 0.25) sentir(); });
     const CENA = {
       interior: () => { const temas = c === 0 ? ['despertar', 'identidade', 'meta'] : ['meta', 'identidade', 'poder', 'medo', 'determinacao']; encher(() => { pensar(escolher(temas, 'tema' + c)); if (rnd() < 0.5) acao('G'); if (rnd() < 0.35) sentir(); if (rnd() < 0.25) figurante(); }); },
       conversa: (o) => { conversa('G', o, ['perguntar', 'brincar', 'provocar', 'confortar', 'prometer'], ['responder', 'comentar', 'perguntar', 'avisar']); if (!ctx.prometeu && rnd() < 0.3) { ctx.prometeu = true; E.prometer(o, c + 1); narrarObjetivos(); } },
@@ -975,7 +1029,7 @@ export function* gerarObra(opcoes = {}) {
         let sozinho = false;
         if (ctx.outro && ['treino', 'luta', 'investigacao', 'viagem', 'segredo'].includes(tipo) && (MOT.crenca('G') ?? 0) >= 6 && rnd() < 0.3) { sozinho = true; const t = MOT.escolhaPelaCrenca('G', ref('G')); if (t) frase(t, { tipo: 'interior', quem: 'G', crenca: MOT.crenca('G'), escolha: 'sozinho' }, 'medio'); escolhasPelaCrenca.push({ cap: c + 1, tipo, crenca: MOT.crenca('G') }); }
         // OB4: a aposta é dita antes da tentativa
-        if (!EXP.semMetas && (ehCentral || contra || pesoObjetivo(ini.g.pai || ini.g, c + 1) >= 14) && rnd() < 0.45) { const ap = MT.aposta(tipo, ref('G'), ini.g, c + 1); if (frase(ap.texto, { tipo: 'aposta', quem: 'G', funcao: 'interiorizar' }, 'medio')) { ap.registrar(); ctx.evAposta = emitir('aposta', { agente: 'G' }, { intencao: ini.g.descricao }); } }
+        if (!EXP.semMetas && (ehCentral || contra || pesoObjetivo(ini.g.pai || ini.g, c + 1) >= 14) && rnd() < 0.45) { const ap = MT.aposta(tipo, ref('G'), ini.g, c + 1); cont.apostasTentadas = (cont.apostasTentadas || 0) + 1; if (frase(ap.texto, { tipo: 'aposta', quem: 'G', funcao: 'interiorizar' }, 'medio')) { ap.registrar(); ctx.evAposta = emitir('aposta', { agente: 'G' }, { intencao: ini.g.descricao }); } }
         // G5: seleção visível — as duas vias, e a que fica para trás
         if (qCena && tipo !== 'decisao' && rnd() < 0.75) for (let t2 = 0; t2 < 3; t2++) { const s = RD.selecao(tipo, ref('G'), { sozinho, cap: c + 1 }); if (frase(s.texto, { tipo: 'selecao', quem: 'G', funcao: 'interiorizar' }, 'medio')) { s.registrar(); ctx.descartada = s.descartada; ctx.evSelecao = emitir('escolher', { agente: 'G', escolhida: s.escolhida, descartada: s.descartada }, { intencao: ini.g.descricao }); break; } }
         const r0bonus = MW.sit.bonusDesfecho || 0;
@@ -1147,7 +1201,8 @@ export function* gerarObra(opcoes = {}) {
   const memoria = { ...MEM.exportar(), camadasDoProtagonista: MEM.camadas('G', { narrativa: { perguntasAbertas: rede.questoes.emAberto.length, pendencias: rede.questoes.emAberto.slice(0, 8) }, discursiva: { leitorJaSabe: (mundo.leitorSabe || []).length ?? null } }), resumos: MEM.resumos.slice(-12) };
   const agentes = AG.exportar();
   const narrativa = { ...NI.exportar(), causal: GC.exportar(), cascata: CAS.exportar() };
-  const saida = { universo: U.nome, nucleo, memoria, agentes, narrativa, rede, metas, capitulos, registro, estado, objetivos, afeto, mundo, narrador, arco, continuidade, personagens: aliases, palavras: capitulos.reduce((s, c) => s + c.palavras, 0) };
+  const linguagem = { discurso: DISC.stats, dialogo: DLG.exportar(), diversidade: DIV.stats, repeticaoSemantica: repeticaoSemantica(capitulos.flatMap((cc) => cc.frases)), colocacoes: LING.colocacoes, frasesPelaGramatica: LING.sintaxe, tentativasPelaGramatica: LING.sintaxeTentativas, focalizacao: FOC.stats, narrador: FOC.narrador, distanciaNarrativa: FOC.distancia, modeloDeLinguagem: LM ? LM.tamanho() : null };
+  const saida = { universo: U.nome, nucleo, memoria, agentes, narrativa, linguagem, rede, metas, capitulos, registro, estado, objetivos, afeto, mundo, narrador, arco, continuidade, personagens: aliases, palavras: capitulos.reduce((s, c) => s + c.palavras, 0) };
   Object.defineProperty(saida, 'nucleoAPI', { value: NUC, enumerable: false });
   Object.defineProperty(saida, 'memoriaAPI', { value: MEM, enumerable: false });
   Object.defineProperty(saida, 'agentesAPI', { value: AG, enumerable: false });
