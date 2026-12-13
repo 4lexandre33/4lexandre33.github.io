@@ -749,3 +749,8 @@ export { criarDiscurso, validarConectivo, relacaoEntre, juntar, refinarReferenci
 export { criarDialogo, perfilVoz, ATOS as ATOS_FALA, PARES } from './dialogo.js';
 export { assinatura, colocacao, ordenarPorColocacao, criarModeloNgramas, criarDiversidade, repeticaoSemantica } from './semantica.js';
 export { criarFocalizacao } from './focalizacao.js';
+// Fase 7 · crítica e autorrevisão (3.5)
+export { criticarCapitulo, resumirCriticas, CRITICOS, DIMENSAO_DO_CRITICO } from './criticas.js';
+export { pontuarCapitulo, calibrar, PESOS_INICIAIS, NOMES_DIMENSAO, ESTRAGOS } from './pontuacao.js';
+export { revisarCapitulo, selecionar, PASSOS as PASSOS_REVISAO } from './revisao.js';
+export { PESOS_CALIBRADOS, AUC as AUC_CALIBRACAO, VERSAO_CALIBRACAO, VALIDACAO as VALIDACAO_CALIBRACAO } from './dados/calibracao.js';

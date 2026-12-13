@@ -32,6 +32,11 @@ import { criarDiversidade, ordenarPorColocacao, colocacao, repeticaoSemantica } 
 import { criarFocalizacao } from './focalizacao.js';
 import { registrarLemas, contrairPrep } from './morfologia.js';
 import * as SX from './sintaxe.js';
+import { revisarCapitulo, selecionar } from './revisao.js';
+import { pontuarCapitulo, PESOS_INICIAIS } from './pontuacao.js';
+import { resumirCriticas } from './criticas.js';
+import { PESOS_CALIBRADOS, VERSAO_CALIBRACAO } from './dados/calibracao.js';
+import { assinatura as assinaturaSem } from './semantica.js';
 import { VERBOS as VERBOS_PROSA, GESTOS as GESTOS_PROSA } from './prosa.js';
 import { resolver as resolverClasse } from './seres.js';
 import { criarRelogio, distancia, MOMENTOS } from './tempo.js';
@@ -427,6 +432,11 @@ export function* gerarObra(opcoes = {}) {
   const DIV = criarDiversidade({ janela: 8 });
   const FOC = criarFocalizacao({ narrador: opcoes.narrador === 'onisciente' ? 'onisciente' : 'limitado', focalizador: 'G', distancia: opcoes.distanciaNarrativa ?? 0.4, rnd: gerador(String(opcoes.semente ?? 'obra') + '|focal'), nomesFocal: [P.G.nome, ...(P.G.apelidos || [])] });
   const LING = { colocacoes: {}, sintaxe: 0, sintaxeTentativas: 0 };
+  // Fase 7: crítica e autorrevisão
+  const CRIT = { barradas: {}, capitulos: [], candidatos: { decisoes: 0, gerados: 0 }, revisao: { edicoes: {}, rodadas: 0, revertidas: 0, convergiu: 0, palavrasRemovidas: 0, porCodigo: {} } };
+  const SEGREDOS = [{ texto: 'o mandante era o ancião Kiyoshi', revelado: () => !!NI.misterios.find((m) => m.id === 'mandante')?.revelacaoFinal }];
+  const SELECAO = !!opcoes.selecaoCandidatos; // seleção entre candidatos: medida no A/B e deixada opcional
+  const PESOS_CRIT = opcoes.pesosCritica || PESOS_CALIBRADOS || PESOS_INICIAIS;
   const G = criarProsa(rnd, escolher, { sentimento: () => AF.sentimentoAtual('G'), corpo: () => AF.corpoAtual('G'), humor: () => AF.valencia('G'),
     ordenarObjetos: SEM_LING ? null : (v, cand) => ordenarPorColocacao(v, cand), escolheuObjeto: (v, n) => { const k = colocacao(v, n.s).classe; LING.colocacoes[k] = (LING.colocacoes[k] || 0) + 1; } });
   // Parte 25: o mundo como banco de dados — inventário persistente, requisitos, eventos, memória, exposição
@@ -434,7 +444,7 @@ export function* gerarObra(opcoes = {}) {
   const EXP = opcoes.experimento || {};
   sitRef = MW.sit;
   // Parte 27: relógio da história, presença, consequências agendadas, mentiras, prenúncios
-  const REL = criarRelogio();
+  const REL = criarRelogio({ semRetrocesso: !opcoes.experimento?.semCritica }); // Fase 7: hora do dia que voltaria atrás vira o dia seguinte
   const NARRADOR = opcoes.narrador === 'onisciente' ? 'onisciente' : 'limitado';
   const RD = criarRede({ rnd });
   const resumoFrases = []; // v2.6: tipo, operação e função de cada frase (sobrevive ao modo leve)
@@ -499,6 +509,7 @@ export function* gerarObra(opcoes = {}) {
       for (const q of ['X', 'A2']) if (AG.tom[q]) (AG.tom[q].naoSabe.G ||= new Set()).add(PISTAS[PISTAS.length - 1][1]);
     }
     const noticiasCap = new Set();
+    const mortosNoInicio = new Set(Object.keys(P).filter((k) => P[k].vivo === false)); const ausentes0 = cont.falasDeAusentesSemReparo || 0;
     if (!EXP.semLinguagem) { DISC.novoCapitulo(); DIV.novoCapitulo(); }
     capAtual = c + 1;
     if (c === 0) E.inicializar(); else E.inicioCapitulo(c + 1);
@@ -597,6 +608,10 @@ export function* gerarObra(opcoes = {}) {
       if (!t) return false;
       t = cap(contrair(t.replace(/\s+/g, ' ').replace(/\s([,.;:!?])/g, '$1').replace(/,\./g, '.').replace(/\.\./g, '.').trim()));
       if (!t) return false;
+      if (!EXP.semCritica && !meta.central && meta.tipo !== 'nucleo') { // Fase 7: restrições obrigatórias na geração
+        if (meta.quem && P[meta.quem]?.vivo === false && ['acao', 'fala'].includes(meta.tipo) && !meta.paralela) { CRIT.barradas['CANON-MORTO'] = (CRIT.barradas['CANON-MORTO'] || 0) + 1; return false; }
+        if (meta.tipo !== 'fala' && SEGREDOS.some((sg) => !sg.revelado() && t.includes(sg.texto))) { CRIT.barradas['EPIST-REVELACAO-PRECOCE'] = (CRIT.barradas['EPIST-REVELACAO-PRECOCE'] || 0) + 1; return false; }
+      }
       if (!EXP.semLinguagem) { // Fase 6: ponto de vista, forma do pensamento, conectivo pela relação, correferência, repetição de sentido
         if (!FOC.pode(meta)) return false;
         if (meta.tipo === 'interior' && meta.quem === 'G' && !meta.pensamento && !meta.paralela) { const pz = FOC.pensamento(t, 'G'); if (pz.modo !== 'livre') { t = pz.texto; meta = { ...meta, pensamentoModo: pz.modo }; } }
@@ -733,6 +748,13 @@ export function* gerarObra(opcoes = {}) {
     const figurante = () => tentar(() => { const f = escolher(FIGURANTES[local.amb[0]] || ['alguém'], 'fig' + local.amb[0]); G.definirPosse(ctx.donos, f); ctx.ultimo = null; return frase(G.agir(f, local.amb, pctx()), { tipo: 'acao', quem: 'figurante' }); }, 4);
     const sentir = () => tentar(() => {
       if (longa() && composta(G.descrever(local.amb, pparte()), G.descrever(local.amb, pparte()), 'descricao', undefined, muitoLonga() ? G.descrever(local.amb, pparte()) : null)) return true;
+      if (SELECAO && !EXP.semCritica && !EXP.semSelecaoDescricao) { // Fase 7 (opcional, desligada por padrão: no A/B não melhorou): alguns candidatos, escolhido primeiro pelo sentido (assinatura nova), depois pela forma
+        const alvoTam = faixaAlvo ? (faixaAlvo[0] + faixaAlvo[1]) / 2 : 14;
+        const sel = selecionar(() => G.descrever(local.amb, pctx()), (t) => { const w = toks(t); let sc = 0; const a = assinaturaSem(t, { tipo: 'descricao' }); if (a && DIV.contem(a)) sc -= 3; for (let i = 0; i + 3 <= w.length; i++) sc -= 0.5 * (vistos3.get(w.slice(i, i + 3).join(' ')) || 0); sc -= (comecos.get(w.slice(0, 2).join(' ')) || 0); sc -= Math.abs(w.length - alvoTam) / 6; return sc; }, { complexidade: longa() ? 0.5 : 0.2, min: 2, max: 6 });
+        if (sel.gerados) { CRIT.candidatos.decisoes++; CRIT.candidatos.gerados += sel.gerados; }
+        if (sel.melhor && sel.nota < -2.5) { CRIT.candidatos.descartadas = (CRIT.candidatos.descartadas || 0) + 1; return false; } // nenhum candidato acrescenta: melhor não descrever
+        return sel.melhor ? frase(sel.melhor, { tipo: 'descricao' }) : false;
+      }
       return frase(G.descrever(local.amb, pctx()), { tipo: 'descricao' });
     });
     const pensar = (tema) => tentar(() => {
@@ -773,7 +795,9 @@ export function* gerarObra(opcoes = {}) {
       const trocaEmCurso = prevF?.tipo === 'fala' && prevF.quem !== id && !ctx.novaTroca;
       if (!trocaEmCurso || (['A2', 'A', 'X'].includes(id) && ctx.fatoAtual && E.falaDeFato(id)?.[1] !== ctx.fatoAtual[1]) || (ctx.fatoAtual && !sabe(id, ctx.fatoAtual))) { ctx.fatoAtual = rnd() < 0.6 ? fatoPara(id) : null; ctx.novaTroca = false; }
       const fato = ctx.fatoAtual;
-      let linha = ato22 && !PELA_PROSA[ato22] ? (LM ? LM.melhor([0, 1, 2].map(() => DLG.realizar(ato22, ctx.topico))) : DLG.realizar(ato22, ctx.topico)) : G.fala(P[id].voz, ctx.tema || 'amizade', { aceita: (t) => checar(t, false, true), amb: local.amb, topico: ctx.topico, topicoObj: fato, com: com && P[com] ? P[com].nome : null }, ato);
+      const avaliarFala = (t) => { const a = (ultimaFala || '').toLowerCase().match(/[\p{L}]+/gu) || []; const b = t.toLowerCase(); let sc = 0; for (let i = 0; i + 3 <= a.length; i++) if (b.includes(a.slice(i, i + 3).join(' '))) sc -= 3; sc += Math.min(2, Math.abs((t.match(/\S+/g) || []).length - a.length) / 6); return sc; };
+      const realizarSel = () => { if (!SELECAO || EXP.semCritica || EXP.semSelecaoFala) return DLG.realizar(ato22, ctx.topico); const sel = selecionar(() => DLG.realizar(ato22, ctx.topico), LM ? (t) => avaliarFala(t) + LM.pontuar(t) : avaliarFala, { complexidade: 0.3, min: 2, max: 4 }); if (sel.gerados) { CRIT.candidatos.decisoes++; CRIT.candidatos.gerados += sel.gerados; } return sel.melhor; };
+      let linha = ato22 && !PELA_PROSA[ato22] ? realizarSel() : G.fala(P[id].voz, ctx.tema || 'amizade', { aceita: (t) => checar(t, false, true), amb: local.amb, topico: ctx.topico, topicoObj: fato, com: com && P[com] ? P[com].nome : null }, ato);
       let subtexto = null;
       if (ato22 && linha) { const vz = DLG.vozear(linha, ato22, id, com); linha = vz.texto; subtexto = DLG.subtexto(ato22, id, com); }
       const dlg = ato22 ? { ato: ato22, id, com, linha } : null; // registrado só se a fala entrar no texto (frase0)
@@ -1122,7 +1146,22 @@ export function* gerarObra(opcoes = {}) {
     if (proxLuta && c + 1 < nCap && rnd() < 0.7 && !EXP.semPrenuncio) { if (frase(escolher(['Alguma coisa no ar dizia que a calma não ia durar.', 'Ele dormiu mal, com a sensação de que o dia seguinte ia cobrar caro.', 'Lá fora, tudo parecia quieto demais.', 'Naquela noite, até o silêncio parecia esperar alguma coisa.'], 'pren'), { tipo: 'interior', quem: 'G', funcao: 'expor', fonte: 'prenúncio do próximo capítulo' }, true)) (cont.prenuncios++, NI.preparar({ tipo: 'profecia', chave: 'pren:' + (c + 1), origem: `prenúncio no cap. ${c + 1}`, descricao: 'confronto anunciado', relevancia: 0.6, janela: [c + 2, c + 2], recuperacao: () => (capitulos[c + 1] ? (capitulos[c + 1].plano.includes('luta') ? 'paga' : 'quebrada') : false) })); }
     if (frases[0]?.tipo === 'quebra') frases.shift();
     const titulo = `Capítulo ${c + 1} — ${pc.titulo}`;
-    const texto = [titulo, '', ...paragrafos(frases)].join('\n');
+    let texto = [titulo, '', ...paragrafos(frases)].join('\n');
+    { // Fase 7: críticos do capítulo, revisão em passagens e pontuação multidimensional
+      GC.atualizar();
+      const estCrit = { causal: GC.doCapitulo(c + 1), eventosCap: NUC.eventos.filter((e) => e.instante.cap === c + 1), misterios: NI.misterios.map((m) => ({ pergunta: m.pergunta, revelacaoFinal: m.revelacaoFinal, textoVerdade: m.id === 'mandante' ? SEGREDOS[0].texto : null })), tracos: Object.fromEntries(Object.keys(AG.A).map((k) => [k, AG.A[k].tracos])), contratosCap: NI.contratos.filter((x) => x.cap === c + 1), mortosAntes: mortosNoInicio, controle: null, narrador: NARRADOR, ausentesSemReparo: (cont.falasDeAusentesSemReparo || 0) - ausentes0, pendenciasVencidas: RD.vencidas(c + 1).length, abandonadas: [...NI.preps.values()].filter((x) => x.estado === 'abandonada' && x.resolvida === c + 1).length, misteriosInconsistentes: NI.misterios.filter((m) => m.revelacaoFinal?.cap === c + 1 && m.consistente === false).length };
+      const montar = (fs) => [titulo, '', ...paragrafos(fs)].join('\n');
+      const capC = { numero: c + 1, titulo, plano: pc.cenas, frases, texto };
+      let pont;
+      if (!EXP.semCritica && !EXP.semRevisao) {
+        const rv = revisarCapitulo(capC, { est: estCrit, montar, P });
+        frases.splice(0, frases.length, ...rv.frases); texto = rv.texto; palavras = frases.reduce((a, f) => a + (f.tipo === 'quebra' ? 0 : contar(f.texto)), 0);
+        for (const e of rv.edicoes) { const k = e.revertida ? 'revertidas' : e.passo; CRIT.revisao.edicoes[k] = (CRIT.revisao.edicoes[k] || 0) + 1; if (!e.revertida) CRIT.revisao.porCodigo[e.codigo] = (CRIT.revisao.porCodigo[e.codigo] || 0) + 1; }
+        CRIT.revisao.rodadas += rv.rodadas; if (rv.convergiu) CRIT.revisao.convergiu++; CRIT.revisao.palavrasRemovidas += rv.palavrasRemovidas;
+        pont = pontuarCapitulo({ ...capC, frases, texto }, { est: estCrit, pesos: PESOS_CRIT });
+        CRIT.capitulos.push({ cap: c + 1, total: pont.total, antes: rv.antes.total, duras: pont.duras, teto: pont.teto, motivoTeto: pont.motivoTeto, dimensoes: Object.fromEntries(Object.entries(pont.dimensoes).map(([d, v]) => [d, v.nota])), motivos: Object.fromEntries(Object.entries(pont.dimensoes).map(([d, v]) => [d, v.motivos])), criticas: resumirCriticas(pont.ocorrencias, palavras), edicoes: rv.edicoes.length });
+      } else { pont = pontuarCapitulo(capC, { est: estCrit, pesos: PESOS_CRIT }); CRIT.capitulos.push({ cap: c + 1, total: pont.total, antes: pont.total, duras: pont.duras, teto: pont.teto, dimensoes: Object.fromEntries(Object.entries(pont.dimensoes).map(([d, v]) => [d, v.nota])), criticas: resumirCriticas(pont.ocorrencias, palavras), edicoes: 0 }); }
+    }
     // Z2: memória limitada — frases mais velhas que a janela saem do mapa (não podem mais ser barradas mesmo)
     if (c % 10 === 9) for (const [t, cc] of usadas) if (c - cc >= JANELA) usadas.delete(t);
     const necessidade = +(['B2', 'B', 'M'].reduce((a0, x) => a0 + (P.G.rel[x]?.confianca || 0), 0) / 3).toFixed(2);
@@ -1201,8 +1240,10 @@ export function* gerarObra(opcoes = {}) {
   const memoria = { ...MEM.exportar(), camadasDoProtagonista: MEM.camadas('G', { narrativa: { perguntasAbertas: rede.questoes.emAberto.length, pendencias: rede.questoes.emAberto.slice(0, 8) }, discursiva: { leitorJaSabe: (mundo.leitorSabe || []).length ?? null } }), resumos: MEM.resumos.slice(-12) };
   const agentes = AG.exportar();
   const narrativa = { ...NI.exportar(), causal: GC.exportar(), cascata: CAS.exportar() };
+  const media0 = (k) => +(CRIT.capitulos.reduce((a, x) => a + x[k], 0) / Math.max(1, CRIT.capitulos.length)).toFixed(2);
+  const critica = { versaoCalibracao: VERSAO_CALIBRACAO, pesos: PESOS_CRIT, pesosIniciais: PESOS_INICIAIS, notaMedia: media0('total'), notaAntesDaRevisao: media0('antes'), dimensoesMedias: Object.fromEntries(Object.keys(PESOS_INICIAIS).map((d) => [d, +(CRIT.capitulos.reduce((a, x) => a + x.dimensoes[d], 0) / Math.max(1, CRIT.capitulos.length)).toFixed(1)])), capitulosComTeto: CRIT.capitulos.filter((x) => x.teto < 100).length, ocorrenciasPorCritico: CRIT.capitulos.reduce((m, x) => { for (const [k, v] of Object.entries(x.criticas.porCritico)) m[k] = (m[k] || 0) + v; return m; }, {}), ocorrenciasPorCodigo: CRIT.capitulos.reduce((m, x) => { for (const [k, v] of Object.entries(x.criticas.porCodigo)) m[k] = (m[k] || 0) + v; return m; }, {}), barradasNaGeracao: { ...CRIT.barradas, 'TEMP-RETROCESSO': REL.retrocessosEvitados }, revisao: CRIT.revisao, candidatos: { ...CRIT.candidatos, ligada: SELECAO, media: +(CRIT.candidatos.gerados / Math.max(1, CRIT.candidatos.decisoes)).toFixed(2) }, porCapitulo: CRIT.capitulos.slice(-40).map(({ motivos, ...x }) => ({ ...x, criticas: { total: x.criticas.total, duras: x.criticas.duras, impactoPorMil: x.criticas.impactoPorMil } })), motivosUltimo: CRIT.capitulos[CRIT.capitulos.length - 1]?.motivos || null };
   const linguagem = { discurso: DISC.stats, dialogo: DLG.exportar(), diversidade: DIV.stats, repeticaoSemantica: repeticaoSemantica(capitulos.flatMap((cc) => cc.frases)), colocacoes: LING.colocacoes, frasesPelaGramatica: LING.sintaxe, tentativasPelaGramatica: LING.sintaxeTentativas, focalizacao: FOC.stats, narrador: FOC.narrador, distanciaNarrativa: FOC.distancia, modeloDeLinguagem: LM ? LM.tamanho() : null };
-  const saida = { universo: U.nome, nucleo, memoria, agentes, narrativa, linguagem, rede, metas, capitulos, registro, estado, objetivos, afeto, mundo, narrador, arco, continuidade, personagens: aliases, palavras: capitulos.reduce((s, c) => s + c.palavras, 0) };
+  const saida = { universo: U.nome, nucleo, memoria, agentes, narrativa, linguagem, critica, rede, metas, capitulos, registro, estado, objetivos, afeto, mundo, narrador, arco, continuidade, personagens: aliases, palavras: capitulos.reduce((s, c) => s + c.palavras, 0) };
   Object.defineProperty(saida, 'nucleoAPI', { value: NUC, enumerable: false });
   Object.defineProperty(saida, 'memoriaAPI', { value: MEM, enumerable: false });
   Object.defineProperty(saida, 'agentesAPI', { value: AG, enumerable: false });
@@ -1211,7 +1252,7 @@ export function* gerarObra(opcoes = {}) {
 }
 
 /** Agrupa as frases em parágrafos: fala sozinha, ações e descrições em blocos de até 4. */
-function paragrafos(frases) {
+export function paragrafos(frases) {
   const out = [];
   let atual = [];
   const fechar = () => { if (atual.length) out.push(atual.join(' '), ''); atual = []; };

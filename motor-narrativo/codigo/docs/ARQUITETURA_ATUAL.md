@@ -26,6 +26,10 @@ Fluxo principal: `gerarObra(opcoes)` em `engine/src/obra.js`. É um gerador que 
 | `dialogo.js` (v3.4) | Gerenciador de conversa, 22 atos, pares adjacentes, voz individual, subtexto | Por obra (`criarDialogo`) |
 | `semantica.js` (v3.4) | Assinatura semântica e diversidade, colocações, modelo de trigramas com Kneser-Ney | Por obra (`criarDiversidade`, `criarModeloNgramas`) |
 | `focalizacao.js` (v3.4) | Ponto de vista e formas do pensamento | Por obra (`criarFocalizacao`) |
+| `criticas.js` (v3.5) | 24 críticos com ocorrências estruturadas, restrições obrigatórias | Funções puras (recebem o estado do capítulo) |
+| `pontuacao.js` (v3.5) | Nota em 9 dimensões com motivos e teto, estragos, calibração | Funções puras |
+| `revisao.js` (v3.5) | Revisão em 15 passagens com reavaliação e reversão; seleção entre candidatos | Funções puras (por capítulo) |
+| `dados/calibracao.js` (v3.5) | Pesos calibrados, AUCs e validação (gerado por `tools/calibrar.mjs`) | Constante |
 | `criticos.js` (novo) | Concordância, diálogo, descrição: ocorrências estruturadas | Sem estado; tabelas imutáveis |
 | `qualidade.js` | Medidas contra a faixa humana + críticos + teto por erro grave | Sem estado |
 | `combinacoes.js` | Léxico combinatório | Cache imutável depois de carregado |

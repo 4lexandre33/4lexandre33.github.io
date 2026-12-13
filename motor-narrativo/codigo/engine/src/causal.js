@@ -87,7 +87,14 @@ export function criarGrafoCausal(nucleo) {
     const porTipo = arestas.reduce((m, a) => ((m[a.tipo] = (m[a.tipo] || 0) + 1), m), {});
     return { arestas: arestas.length, porTipo, correlacoes: correlacoes.length, coincidencias: coincidencias.length, exemplosCoincidencia: coincidencias.slice(0, 5), significativos: sig.length, significativosSemCausa: semCausa.length, exemplosSemCausa: semCausa.slice(0, 6).map((e) => ({ id: e.id, tipo: e.tipo, cap: e.instante.cap, intencao: e.intencao })), causasSuspeitas: suspeitas.length, exemplosSuspeitas: suspeitas.slice(0, 5) };
   }
-  return { atualizar, porQue, caminho, exportar, arestas, coincidencias, correlacoes };
+  /** Contagens de um capítulo (para os críticos): acontecimentos importantes, quantos sem causa, causas suspeitas. */
+  function doCapitulo(cap) {
+    atualizar(); const sig = [...porId.values()].filter((e) => e.instante.cap === cap && SIGNIFICATIVOS.has(e.tipo));
+    const sem = sig.filter((e) => !(entrada.get(e.id) || []).some((a) => POR_QUE.has(a.tipo))).length;
+    const sus = suspeitas.filter((x) => porId.get(x.para)?.instante.cap === cap).length;
+    return { significativosNoCap: sig.length, semCausaNoCap: sem, suspeitasNoCap: sus };
+  }
+  return { atualizar, porQue, caminho, exportar, doCapitulo, arestas, coincidencias, correlacoes };
 }
 
 /**

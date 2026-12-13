@@ -99,6 +99,7 @@ export function criarDiversidade({ janela = 8 } = {}) {
     },
     aceitou(texto, meta) { const a = assinatura(texto, meta); if (a) { recentes.push(a); if (recentes.length > janela) recentes.shift(); } },
     novoCapitulo() { recentes.length = 0; },
+    contem: (a) => recentes.includes(a),
     stats,
   };
 }

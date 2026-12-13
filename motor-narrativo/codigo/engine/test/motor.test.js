@@ -1596,7 +1596,8 @@ describe('v3.4 · linguagem (Fase 6)', async () => {
     expect(M.criarFocalizacao({ narrador: 'onisciente', rnd: () => 0 }).pode({ tipo: 'emocao', quem: 'B', modo: 'nomeada' })).toBe(true);
   });
   it('obra: bloco de linguagem, mais atos de fala, menos repetição de sentido, sem "enquanto isso" gratuito', () => {
-    const o = M.escreverObra({ capitulos: 4, semente: 'f6t' }); const sem = M.escreverObra({ capitulos: 4, semente: 'f6t', experimento: { semLinguagem: true } });
+    const F7 = { semRevisao: true, semCritica: true }; // isola a Fase 6 (a revisão da Fase 7 também corta repetição)
+    const o = M.escreverObra({ capitulos: 4, semente: 'f6t', experimento: F7 }); const sem = M.escreverObra({ capitulos: 4, semente: 'f6t', experimento: { ...F7, semLinguagem: true } });
     expect(o.linguagem.dialogo.atosDistintos).toBeGreaterThan(sem.capitulos.flatMap((c) => c.frases).filter((f) => f.tipo === 'fala').reduce((s, f) => s.add(f.ato), new Set()).size);
     expect(o.linguagem.repeticaoSemantica.porMil).toBeLessThan(M.repeticaoSemantica(sem.capitulos.flatMap((c) => c.frases)).porMil);
     const txt = o.capitulos.map((c) => c.texto).join(' '); expect((txt.match(/enquanto isso/gi) || []).length).toBeLessThan((sem.capitulos.map((c) => c.texto).join(' ').match(/enquanto isso/gi) || []).length);
@@ -1604,3 +1605,54 @@ describe('v3.4 · linguagem (Fase 6)', async () => {
   }, 300000);
 });
 
+
+describe('v3.5 · crítica e autorrevisão (Fase 7)', async () => {
+  const M7 = await import('../src/index.js');
+  const cap = (frases) => ({ numero: 1, titulo: 'T', frases, texto: frases.map((f) => f.texto).join('\n') });
+  it('24 críticos, cada ocorrência estruturada (código, evidência, motivo, correção, impacto, confiança, dimensão)', () => {
+    expect(M7.CRITICOS.length).toBe(24);
+    for (const c of M7.CRITICOS) expect(M7.DIMENSAO_DO_CRITICO[c]).toBeTruthy();
+    const ocs = M7.criticarCapitulo(cap([{ texto: 'A espada era pesado.', tipo: 'descricao' }, { texto: 'as portas estava fechadas.', tipo: 'descricao' }]), {});
+    const g = ocs.find((o) => o.codigo === 'GRAM-GENERO'); expect(g).toBeTruthy();
+    for (const k of ['codigo', 'critico', 'severidade', 'evidencia', 'motivo', 'impacto', 'confianca', 'dimensao', 'dura', 'rejeitar']) expect(g).toHaveProperty(k);
+    expect(ocs.some((o) => o.codigo === 'GRAM-NUMERO')).toBe(true);
+  });
+  it('restrição obrigatória põe teto na nota (preferências só descontam)', () => {
+    const ok = M7.pontuarCapitulo(cap([{ texto: 'A porta ficava aberta.', tipo: 'descricao' }]), {});
+    const ruim = M7.pontuarCapitulo(cap([{ texto: 'A porta ficava aberto.', tipo: 'descricao' }]), {});
+    expect(ruim.duras).toBeGreaterThan(0); expect(ruim.total).toBeLessThanOrEqual(ruim.teto); expect(ruim.teto).toBeLessThanOrEqual(60); expect(ok.teto).toBe(100);
+    for (const d of Object.keys(M7.PESOS_INICIAIS)) expect(ruim.dimensoes[d].motivos.length).toBeGreaterThan(0);
+  });
+  it('ordem do tempo pela cena: evento transacional confirmado depois não conta como retrocesso', () => {
+    const ev = [{ id: 'a', instante: { cena: 1, dia: 1, m: 6 } }, { id: 'b', instante: { cena: 0, dia: 1, m: 3 } }, { id: 'c', instante: { cena: 2, dia: 1, m: 7 } }];
+    expect(M7.criticarCapitulo(cap([{ texto: 'x.', tipo: 'acao' }]), { eventosCap: ev }).some((o) => o.codigo === 'TEMP-RETROCESSO')).toBe(false);
+    const ev2 = [...ev, { id: 'd', instante: { cena: 3, dia: 1, m: 2 } }];
+    expect(M7.criticarCapitulo(cap([{ texto: 'x.', tipo: 'acao' }]), { eventosCap: ev2 }).some((o) => o.codigo === 'TEMP-RETROCESSO')).toBe(true);
+  });
+  it('revisão corrige gramática e reverte edição que piora', () => {
+    const fs = [{ texto: 'Gojo entrou na sala.', tipo: 'acao', quem: 'G' }, { texto: 'A espada era pesado.', tipo: 'descricao' }, { texto: 'Gojo sentou.', tipo: 'acao', quem: 'G' }];
+    const r = M7.revisarCapitulo(cap(fs), { est: {}, montar: (f) => f.map((x) => x.texto).join('\n') });
+    expect(r.texto).toContain('pesada'); expect(r.depois.total).toBeGreaterThanOrEqual(r.antes.total);
+    expect(r.edicoes.filter((e) => !e.revertida).every((e) => e.codigo && e.passo)).toBe(true);
+    expect(M7.PASSOS_REVISAO.length).toBe(15);
+  });
+  it('seleção de candidatos escolhe o melhor e adapta o número à complexidade', () => {
+    let i = 0; const r = M7.selecionar(() => ['ruim', 'bom', 'médio'][i++ % 3], (t) => ({ ruim: 0, bom: 2, médio: 1 })[t], { complexidade: 0, min: 3, max: 6 });
+    expect(r.melhor).toBe('bom'); expect(r.gerados).toBe(3);
+    let n = 0; M7.selecionar(() => `c${n++}`, () => 0, { complexidade: 1, min: 2, max: 6 }); expect(n).toBe(6);
+  });
+  it('calibração: pesos versionados e nenhum estrago ganha nota com os pesos calibrados (fora da amostra também)', () => {
+    expect(M7.VERSAO_CALIBRACAO).toMatch(/^v1/);
+    for (const [e, x] of Object.entries(M7.AUC_CALIBRACAO)) expect(x.totalCalibrado, e).toBeGreaterThan(0.5);
+    for (const [e, x] of Object.entries(M7.VALIDACAO_CALIBRACAO)) expect(x.total, e).toBeGreaterThan(0.5);
+    expect(M7.AUC_CALIBRACAO.inchar.totalCalibrado).toBeGreaterThan(0.8); expect(M7.AUC_CALIBRACAO.vocabularioRaro.totalCalibrado).toBeGreaterThan(0.6);
+  });
+  it('obra: bloco crítica com revisão, dimensões e sem violação dura; experimento semRevisao mantém o caminho antigo', () => {
+    const o = M7.escreverObra({ capitulos: 2, semente: 'f7' });
+    expect(o.critica.porCapitulo.length).toBe(2); expect(o.critica.notaMedia).toBeGreaterThanOrEqual(o.critica.notaAntesDaRevisao - 0.01);
+    expect(o.critica.capitulosComTeto).toBe(0); expect(Object.keys(o.critica.dimensoesMedias).length).toBe(9);
+    expect(o.critica.revisao.rodadas).toBeGreaterThan(0);
+    const s = M7.escreverObra({ capitulos: 2, semente: 'f7', experimento: { semRevisao: true, semCritica: true } });
+    expect(s.critica.revisao.rodadas).toBe(0);
+  }, 300000);
+});

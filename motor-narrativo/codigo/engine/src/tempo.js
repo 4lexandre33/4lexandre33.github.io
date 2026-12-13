@@ -18,14 +18,14 @@ export const ITER_DIAS = { 'Nos dias seguintes': 2, 'Durante aquela semana': 5, 
 const ESTACOES = ['primavera', 'verão', 'outono', 'inverno'];
 export const horaDe = (m) => (m <= 1 ? 'noite' : m <= 4 ? 'manha' : m <= 7 ? 'tarde' : 'noite');
 
-export function criarRelogio({ dia = 1, m = 2, diaDoAno = 80 } = {}) {
-  const r = { dia, m, diaDoAno, saltos: 0, corrigidas: 0, historico: [] };
+export function criarRelogio({ dia = 1, m = 2, diaDoAno = 80, semRetrocesso = false } = {}) {
+  const r = { dia, m, diaDoAno, saltos: 0, corrigidas: 0, retrocessosEvitados: 0, historico: [] };
   r.estacao = () => ESTACOES[Math.floor(((r.diaDoAno + r.dia) % 365) / 91.25) % 4];
   r.hora = () => horaDe(r.m);
   /** A expressão cabe no relógio agora? */
   r.cabe = (q) => { const x = MOMENTOS[q]; if (!x) return true; if (x.dias > 0) return true; if (x.rel != null) return r.m + x.rel <= 10; return x.m >= r.m; };
   /** Aplica a expressão (avança dia e momento). */
-  r.aplicar = (q, cap) => { const x = MOMENTOS[q]; if (!x) return; if (x.dias > 0) { r.dia += x.dias; r.m = x.m ?? 3; r.saltos++; } else if (x.rel != null) r.m = Math.min(10, r.m + x.rel); else r.m = x.m; r.historico.push({ cap, q, dia: r.dia, m: r.m }); if (r.historico.length > 300) r.historico.shift(); };
+  r.aplicar = (q, cap) => { const x = MOMENTOS[q]; if (!x) return; if (x.dias > 0) { r.dia += x.dias; r.m = x.m ?? 3; r.saltos++; } else if (x.rel != null) r.m = Math.min(10, r.m + x.rel); else { if (semRetrocesso && x.m < r.m) { r.dia++; r.saltos++; r.retrocessosEvitados++; } r.m = x.m; } r.historico.push({ cap, q, dia: r.dia, m: r.m }); if (r.historico.length > 300) r.historico.shift(); };
   /** Escolhe, entre as expressões, uma que caiba (prefere o mesmo dia); conta quando precisou corrigir. */
   r.escolher = (lista, escolher, chave, rnd = Math.random) => {
     // um capítulo costuma caber em poucos dias: enquanto o dia não acabou, prefere continuar nele

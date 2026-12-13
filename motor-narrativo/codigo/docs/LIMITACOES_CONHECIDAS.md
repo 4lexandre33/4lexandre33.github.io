@@ -1,4 +1,4 @@
-# Limitações conhecidas (v3.4.0)
+# Limitações conhecidas (v3.5.0)
 
 - **O avaliador ainda é automático.** A nota nova pune os erros que os críticos sabem achar (concordância predicativa, diálogo sem resposta ou em eco, elemento repetido, acúmulo de orações). Não mede relevância de cena, coerência psicológica nem qualidade literária. Não houve avaliação humana cega.
 - **Crítico de concordância:** cobre sujeito com artigo + nome (+ locução com preposição) + verbo de ligação + adjetivo biforme conhecido. Concordância em outras posições não é verificada.
@@ -31,6 +31,12 @@
   - São 11 regras de cascata, escritas para este universo.
   - O mistério do mandante usa as pistas fixas do enredo; não há geração de mistérios novos.
   - Salvos da v3.2 não se retomam na v3.3 (o texto mudou).
+- **Crítica e autorrevisão (v3.5):**
+  - A revisão corrige, corta e insere frases curtas; não reescreve cena nem parágrafo inteiro.
+  - Vários críticos (psicológico, epistemológico, espacial, canônico) dependem de dados que o piloto quase não produz e quase não disparam; zero violação obrigatória em 80 capítulos também quer dizer que a geração já evita a maioria delas.
+  - A calibração usa seis estragos sintéticos e 16 capítulos; não há julgamento humano. Embaralhar ainda melhora a naturalidade e a diversidade isoladas (só coesão e diálogos percebem); a nota total percebe porque os pesos calibrados dão mais peso a coesão e causalidade.
+  - A seleção entre candidatos piorou a diversidade e está desligada.
+  - O repetidor lexical ainda conta palavras de tópico legítimas (cerca de 20 por capítulo).
 - **Linguagem (v3.4):**
   - A gramática composicional gera só parte das ações; o resto ainda sai dos moldes da prosa (agora filtrados pelo discurso, pela correferência e pela diversidade).
   - Não há narrador em primeira pessoa nem narrador não confiável.

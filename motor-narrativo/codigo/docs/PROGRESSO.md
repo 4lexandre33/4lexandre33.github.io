@@ -1,5 +1,50 @@
 # Progresso
 
+## 2026-12-13 · v3.5.0 · Fase 7 (crítica e autorrevisão)
+
+**Arquivos**
+- Novos: `engine/src/criticas.js` (24 críticos), `pontuacao.js` (nota em 9 dimensões, estragos, calibração), `revisao.js` (15 passagens, seleção de candidatos), `engine/src/dados/calibracao.js` (gerado), `tools/calibrar.mjs`, `tools/benchmark.mjs`, `docs/benchmarks/v3.4.json` e `v3.5.json`.
+- Modificados: `obra.js` (restrições obrigatórias na geração, revisão antes de fechar o capítulo, bloco `critica`), `causal.js` (`doCapitulo`), `semantica.js` (`contem`), `tempo.js` (relógio sem retrocesso), `index.js`, site (painel "Crítica e revisão" com crítica de trecho), testes, `tools/testar-site.mjs`.
+
+**Implementado e ligado ao gerador**
+- **24 críticos especializados** (gramatical, morfológico, sintático, semântico, causal, temporal, espacial, epistemológico, psicológico, emocional, narrativo, estilístico, canônico, discursivo, lexical, repetição, diálogos, relevância, informação, continuidade, perspectiva, planejamento, pendências, transições). Cada ocorrência sai estruturada: código, crítico, severidade, evidência, afetados, motivo, correção sugerida, impacto, confiança, se é restrição obrigatória e a dimensão em que pesa.
+- **Obrigatórias × preferências.** Nove códigos são restrições obrigatórias (personagem morto agindo, tempo voltando, revelação antes da hora, pré-condição espacial, gênero e número, interior de outro personagem num ponto de vista limitado, técnica fora do cânone). Uma violação põe teto na nota (60, menos 5 por violação a mais); preferências só descontam. Na geração, morto agindo e verdade de mistério antes da revelação são barrados, e a hora do dia que voltaria atrás vira o dia seguinte.
+- **Nota em 9 dimensões** (causal, continuidade, personagens, naturalidade, coesão, diálogos, relevância, emoção, diversidade), cada uma com os motivos registrados. Contra trapaça: texto longo não dilui erro e diversidade acima da faixa humana não ganha ponto.
+- **Revisão em passagens.** 15 passos, no máximo 3 rodadas por capítulo, convergência quando o ganho fica abaixo de 0,05. Corrige gramática, troca pronome que abre cena pelo nome, corta repetição (orçamento de 1,5% das palavras), corrige conectivo, insere desvio depois de pergunta sem resposta. Cada edição é reavaliada e desfeita se a nota cair ou se surgir violação obrigatória.
+- **Seleção entre candidatos** (número adaptado à complexidade, sentido antes da forma). Está implementada mas **desligada por padrão** (`selecaoCandidatos: true` liga): no A/B, a diversidade caiu de 84,2 para 82,4 e a repetição de sentido subiu de 1,87 para 2,83‰.
+- **Calibração.** Seis estragos (embaralhar, concordância, duplicar, tirar respostas, inchar, vocabulário raro) medem quanto cada dimensão distingue o original do estragado (AUC). Os pesos saem de uma busca em torno da hipótese inicial que maximiza o pior AUC, com validação em outras sementes.
+- **Benchmarks** versionados em `docs/benchmarks/`.
+
+**Correções no caminho**
+- Crítico temporal comparava eventos na ordem de confirmação: um evento transacional confirmado na cena seguinte parecia tempo voltando. Agora compara pelo começo de cada cena.
+- Crítico de gênero acusava "a não ser": "a" também é preposição, então serve de indício e nunca de acusação; palavras gramaticais ficam fora.
+- Primeira versão do repetidor lexical contava palavras de tópico numa janela de 60 frases (261 ocorrências em 4 capítulos); janela de 25 frases e lista de palavras comuns.
+- O teste da Fase 6 passou a isolar a Fase 6 (sem revisão), porque a revisão também corta repetição.
+
+**Testes:** 205 (7 novos no bloco v3.5). Site: verificação v3.5 (painel e crítica de trecho).
+
+**A/B** (mesmo avaliador nos dois braços; 10 capítulos × 8 sementes; antes = `semRevisao` + `semCritica`):
+
+| Medida | Antes | Depois |
+|---|---|---|
+| Nota nova | 87,32 | 87,94 |
+| Avaliador antigo | 88,37 | 88,41 |
+| Multidimensional, pesos iniciais | 90,66 | 91,33 |
+| Multidimensional, pesos calibrados | 92,79 | 93,06 |
+| Naturalidade | 77,94 | 80,69 |
+| Diálogos | 87,27 | 89,47 |
+| Diversidade | 82,81 | 84,16 |
+| Relevância | 97,03 | 97,01 |
+| Emoção | 83,16 | 83,10 |
+| Erros gramaticais e sintáticos por mil palavras | 0,345 | 0,007 |
+| Perguntas respondidas | 957/1033 | 1027/1033 |
+| Repetição de sentido (‰) | 2,49 | 1,87 |
+| Violações obrigatórias | 0 | 0 |
+
+Relevância e emoção ficaram empatadas (diferença menor que 0,1). Tempo: cerca de 15 s por 10 capítulos nos dois braços.
+
+**Calibração** (AUC; 0,5 = acaso). Com os pesos calibrados, nas 16 amostras de calibração / nas 12 de validação: embaralhar 0,875 / 0,875; concordância 1 / 1; duplicar 1 / 1; tirar respostas 1 / 1; inchar 1 / 1; vocabulário raro 0,813 / 0,792. O avaliador antigo: 0 / 0 em embaralhar, 0,094 / 0 em concordância e 0 / 0 em vocabulário raro.
+
 ## 2026-12-12 · v3.4.0 · Fase 6 (linguagem)
 
 **Arquivos**

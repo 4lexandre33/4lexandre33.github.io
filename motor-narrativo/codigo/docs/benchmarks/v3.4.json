@@ -1,0 +1,49 @@
+{
+  "rotulo": "v3.4",
+  "versaoMotor": "3.5.0",
+  "data": "2026-12-13",
+  "sementes": [
+    "p",
+    "gojo",
+    "auditoria",
+    "s4"
+  ],
+  "capitulosPorSemente": 10,
+  "experimento": {
+    "semRevisao": true,
+    "semCritica": true
+  },
+  "calibracao": "v1 · 16 capítulos · sementes p,gojo,s5,s6",
+  "notaNova": 87.45,
+  "notaAvaliadorAntigo": 88.35,
+  "multidimensionalPesosIniciais": 90.74,
+  "multidimensionalPesosCalibrados": 92.9,
+  "capitulosAbaixoDe80": 0,
+  "dimensoes": {
+    "causal": 84.96,
+    "continuidade": 100,
+    "personagens": 99.97,
+    "naturalidade": 77.96,
+    "coesao": 96.28,
+    "dialogos": 87.27,
+    "relevancia": 97.29,
+    "emocional": 83.29,
+    "diversidade": 83.64
+  },
+  "criticasPorMilPalavras": 11.7,
+  "gramaticaisPorMilPalavras": 0.354,
+  "violacoesDuras": 0,
+  "ocorrenciasPorCritico": {
+    "estilistico": 76,
+    "lexical": 801,
+    "dialogos": 1124,
+    "transicoes": 356,
+    "sintatico": 73,
+    "repeticao": 7,
+    "planejamento": 4,
+    "gramatical": 1,
+    "semantico": 2
+  },
+  "palavras": 208819,
+  "msPor10Capitulos": 29416
+}
