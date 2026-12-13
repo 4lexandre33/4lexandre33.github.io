@@ -246,7 +246,7 @@ export function criarAfeto(P, rnd, esc, mudarRel = () => {}, { antagonistas = ['
       }
     }
     const dom = novas.sort((a, b) => b.i - a.i)[0] || null;
-    if (dom) { const reg = { cap: ev.cap, quem: ev.quem, emocao: dom.e, intensidade: dom.i, causa: ev.causa || '', alvo: dom.alvo, todas: novas.map((x) => x.e) }; s.historico.push(reg); log.push(reg); }
+    if (dom) { const reg = { cap: ev.cap, quem: ev.quem, emocao: dom.e, intensidade: dom.i, causa: ev.causa || '', alvo: dom.alvo, todas: novas.map((x) => x.e) }; s.historico.push(reg); if (s.historico.length > 40) s.historico.splice(0, s.historico.length - 20); log.push(reg); } // v4.5: o histórico por personagem não é lido por ninguém: fica só o recente
     return dom ? { ...dom, todas: novas } : null;
   }
 
@@ -313,13 +313,17 @@ export function criarAfeto(P, rnd, esc, mudarRel = () => {}, { antagonistas = ['
   const sentimentoAtual = (id) => { const d = dominante(id, 1.5); return d ? EMOCOES[d.e].nome : null; };
   const corpoAtual = (id) => { const d = dominante(id, 1.5); return d ? esc(CORPO[d.e], 'corpoAt' + d.e) : null; };
 
+  // v4.5 · BUG-031: o log de capítulos ≤ ateCap vira contagem e curva por capítulo (o que o resumo calcula dele)
+  const LF = { por: {} };
+  const somar = (por, r) => { const p = (por[r.quem] ||= { contagem: {}, curva: {} }); p.contagem[r.emocao] = (p.contagem[r.emocao] || 0) + 1; const v = EMOCOES[r.emocao].pad[0] * r.intensidade; (p.curva[r.cap] ||= []).push(v); };
+  function compactar(ateCap) { let n = 0; while (n < log.length && log[n].cap <= ateCap) n++; const saem = log.splice(0, n); for (const r of saem) somar(LF.por, r); return saem; }
   function resumo() {
-    const por = {};
+    const por = structuredClone(LF.por);
     for (const r of log) { const p = (por[r.quem] ||= { contagem: {}, curva: {} }); p.contagem[r.emocao] = (p.contagem[r.emocao] || 0) + 1; const v = EMOCOES[r.emocao].pad[0] * r.intensidade; (p.curva[r.cap] ||= []).push(v); }
     for (const p of Object.values(por)) p.curva = Object.entries(p.curva).map(([c, vs]) => [+c, +(vs.reduce((a, b) => a + b, 0) / vs.length).toFixed(2)]);
     return { log, porPersonagem: por, humorFinal: Object.fromEntries(Object.entries(st).map(([k, s]) => [k, s.humor])) };
   }
-  return exporEstado({ avaliar, sentir, decair, dominante, humor, valencia, frase, eco, pensamento, tipoDePensamento, sentimentoAtual, corpoAtual, resumo, estado, temperamento: tmp }, { st, log }, {});
+  return exporEstado({ compactar, avaliar, sentir, decair, dominante, humor, valencia, frase, eco, pensamento, tipoDePensamento, sentimentoAtual, corpoAtual, resumo, estado, temperamento: tmp }, { st, log, LF }, {});
 }
 
 /** Artigo definido para os nomes de emoção do catálogo. */

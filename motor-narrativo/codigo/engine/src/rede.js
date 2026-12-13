@@ -123,6 +123,9 @@ const cap1 = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 export function criarRede({ rnd, prazoPendencia = 5 }) {
   const pick = (l) => l[Math.floor(rnd() * l.length)];
   const questoes = [];
+  // v4.5 · BUG-031: perguntas fechadas até ateCap saem da memória; o relatório usa as contagens (por capítulo e no total)
+  const QF = { obj: 0, objFechadas: 0, pend: 0, pendResolvidas: 0, pendAbandonadas: 0, porCap: {}, nSelecoes: 0, nConsequencias: 0 };
+  const pc = (c) => (QF.porCap[c] ||= { abertas: 0, fechadasNoCap: 0, entra: 0, sai: 0 });
   const selecoes = [];
   const consequencias = [];
   const vantagens = [];
@@ -130,6 +133,14 @@ export function criarRede({ rnd, prazoPendencia = 5 }) {
   let id = 0;
   return exporEstado({
     questoes, selecoes, consequencias, vantagens, reacoes,
+    totalQuestoes: () => QF.obj + QF.pend + questoes.length, // inclui as que já saíram da memória
+    compactar(ateCap) {
+      const saem = []; let k = 0;
+      for (const q of questoes) { if (q.desfecho && q.fechou != null && q.fechou <= ateCap) { saem.push(q); if (q.origem === 'objetivo') { QF.obj++; QF.objFechadas++; } if (q.origem === 'pendência') { QF.pend++; if (q.desfecho === 'resolvida') QF.pendResolvidas++; if (q.desfecho === 'abandonada') QF.pendAbandonadas++; pc(q.cap).entra++; pc(q.fechou).sai++; } pc(q.cap).abertas++; pc(q.fechou).fechadasNoCap++; } else questoes[k++] = q; }
+      questoes.length = k;
+      const corta = (l, chave) => { const n = Math.max(0, l.length - 40); let m = 0; while (m < n && l[m].cap <= ateCap) m++; QF[chave] += m; return l.splice(0, m); };
+      return { questoes: saem, selecoes: corta(selecoes, 'nSelecoes'), consequencias: corta(consequencias, 'nConsequencias') };
+    },
     /** R2 · toda cena com objetivo abre uma pergunta */
     abrir(cap, cena, pergunta, origem = 'objetivo') { const q = { id: ++id, cap, cena, pergunta, origem, desfecho: null, fechou: null }; questoes.push(q); return q; },
     fechar(q, desfecho, cap) { if (q && !q.desfecho) { q.desfecho = desfecho; q.fechou = cap; } },
@@ -155,6 +166,10 @@ export function criarRede({ rnd, prazoPendencia = 5 }) {
     vantagem(lado, s, a, cap) { vantagens.push({ cap, lado }); return cap1(pick(VANT[lado])(s, a)); },
     reacao(s, cap, oque) { reacoes.push({ cap, oque }); return cap1(pick(REACAO)(s)); },
     exportar(frases) {
+      // as que saíram contam pelo acumulado (pendente ao fim do capítulo c: abriu em ≤ c e fechou depois de c)
+      const porCapitulo = () => { const caps = [...new Set([...questoes.map((q) => q.cap), ...Object.keys(QF.porCap).map(Number).filter((c) => QF.porCap[c].abertas)])].sort((x, y) => x - y);
+        const fora = Object.entries(QF.porCap).map(([c, v]) => [+c, v]).sort((a, b) => a[0] - b[0]);
+        let pf = 0, j = 0; return caps.map((cap) => { for (; j < fora.length && fora[j][0] <= cap; j++) pf += fora[j][1].entra - fora[j][1].sai; return { cap, abertas: (QF.porCap[cap]?.abertas || 0) + questoes.filter((q) => q.cap === cap).length, fechadasNoCap: (QF.porCap[cap]?.fechadasNoCap || 0) + questoes.filter((q) => q.fechou === cap).length, pendentesAoFim: pf + questoes.filter((q) => q.origem === 'pendência' && q.cap <= cap && (!q.fechou || q.fechou > cap)).length }; }); };
       let porOperacao = {}, matriz = {};
       let comOp = 0, total = 0;
       if (!Array.isArray(frases)) ({ porOperacao, matriz, comOp, total } = frases); // v4.4: contagens já agregadas pela obra
@@ -167,13 +182,13 @@ export function criarRede({ rnd, prazoPendencia = 5 }) {
       const obj = questoes.filter((q) => q.origem === 'objetivo'), pend = questoes.filter((q) => q.origem === 'pendência');
       return {
         frasesComOperacao: comOp, frases: total, porOperacao, matriz,
-        questoes: { abertas: obj.length, fechadas: obj.filter((q) => q.desfecho).length, pendencias: pend.length, pendenciasResolvidas: pend.filter((q) => q.desfecho === 'resolvida').length, pendenciasAbandonadas: pend.filter((q) => q.desfecho === 'abandonada').length, emAberto: pend.filter((q) => !q.desfecho).map((q) => ({ cap: q.cap, pergunta: q.pergunta })) },
-        selecoes: selecoes.slice(-40), nSelecoes: selecoes.length,
-        consequencias: consequencias.slice(-40), nConsequencias: consequencias.length,
+        questoes: { abertas: QF.obj + obj.length, fechadas: QF.objFechadas + obj.filter((q) => q.desfecho).length, pendencias: QF.pend + pend.length, pendenciasResolvidas: QF.pendResolvidas + pend.filter((q) => q.desfecho === 'resolvida').length, pendenciasAbandonadas: QF.pendAbandonadas + pend.filter((q) => q.desfecho === 'abandonada').length, emAberto: pend.filter((q) => !q.desfecho).map((q) => ({ cap: q.cap, pergunta: q.pergunta })) },
+        selecoes: selecoes.slice(-40), nSelecoes: QF.nSelecoes + selecoes.length,
+        consequencias: consequencias.slice(-40), nConsequencias: QF.nConsequencias + consequencias.length,
         vantagens: vantagens.length, reacoes: reacoes.length,
         // S5: o estado das perguntas no fim de cada capítulo
-        porCapitulo: [...new Set(questoes.map((q) => q.cap))].sort((x, y) => x - y).map((cap) => ({ cap, abertas: questoes.filter((q) => q.cap === cap).length, fechadasNoCap: questoes.filter((q) => q.fechou === cap).length, pendentesAoFim: questoes.filter((q) => q.origem === 'pendência' && q.cap <= cap && (!q.fechou || q.fechou > cap)).length })),
+        porCapitulo: porCapitulo(),
       };
     },
-  }, { questoes, selecoes, consequencias, vantagens, reacoes }, { id: [() => id, (x) => { id = x; }] });
+  }, { questoes, selecoes, consequencias, vantagens, reacoes, QF }, { id: [() => id, (x) => { id = x; }] });
 }

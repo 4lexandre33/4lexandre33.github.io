@@ -690,6 +690,11 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.5 · Memória consultada por índice (especificação mestra v6, incremento 5)
+
+- A memória de cada personagem tem índice: a consulta olha só o que pode entrar entre os melhores; o resultado é o mesmo, mais rápido (até 4,6 vezes entre 120 mil episódios) e com menos memória.
+- Com a janela de memória, mais coisas antigas saem da RAM (agentes, emoções, perguntas da história); a obra sai igual.
+
 ## v4.4 · Obras longas com menos memória (especificação mestra v6, incremento 4)
 
 - `limites.historicoEmMemoria: N` (com `armazenamento` ou `arquivarHistorico`): o que é de capítulos antigos sai da memória e vai para o armazenamento; a obra sai igual. O estado cresce cerca de 70% menos por capítulo.

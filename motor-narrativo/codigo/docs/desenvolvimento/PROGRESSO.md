@@ -2,7 +2,24 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
-## Incremento 4 · 2026-12-13 · v4.4.0 · Janela de memória em todos os subsistemas (BUG-031, P02-B)
+## Incremento 5 · 2026-12-13 · v4.5.0 · Recuperação por índice (P02-F) e mais memória fora da RAM (BUG-031)
+
+**Tarefas:** P01-BUG-029 **concluída** (Top-K agora com índice invertido); P02-F validada (fecha quando P02-C fechar, que depende de P02-B e do BUG-031); BUG-031 continua em implementação.
+
+**Recuperação de memória (P02-F):**
+- Índice invertido por personagem (termo → episódio → frequência): a similaridade é calculada só para quem tem termo em comum com a consulta; o episódio não guarda mais a lista de termos.
+- Os episódios de cada personagem ficam em blocos de 64 com os máximos de importância, emoção, pendência e acessibilidade. Um bloco cuja cota superior não alcança o K-ésimo atual (com margem para o arredondamento e o desempate pelo mais antigo) é pulado sem ser pontuado. Pendências entram sempre (canal obrigatório).
+- Teste de propriedade: 6 sementes × 60 consultas com pesos, filtros, idade mínima, arquivados e revisões variados — o Top-K é idêntico ao da varredura completa, inclusive as notas.
+- 120 mil episódios: 8,7 ms por consulta só com termo (varredura: 39,9 ms); em consultas mistas, 22,7 ms × 39,1 ms da v4.4, com 24% menos memória (48 × 63 MB).
+- A obra sai idêntica à v4.4 (texto e resumo).
+
+**Mais estruturas fora da RAM com a janela:** registros de ações, aprendizados e mudanças de relação dos agentes (contagens + os últimos que o relatório mostra); memórias do mundo que não podem mais virar lembrança (pouco importantes ou já lembradas); log de emoções (contagem e curva por capítulo); perguntas narrativas fechadas, seleções e consequências (contagens por capítulo, inclusive "pendentes ao fim de cada capítulo"); tentativas de objetivos encerrados sem o texto. O histórico de emoções por personagem, que ninguém lia, ficou limitado aos recentes.
+
+**Números (modo leve, janela efetiva 6):** estado no checkpoint 19,8 → 17,4 KB por capítulo (77,5 na v4.3); heap no capítulo 200: 28 MB com janela × 43 MB sem.
+
+**Por que o BUG-031 não fecha:** o que ainda cresce é memória que a geração consulta de forma síncrona e imprevisível — episódios (1,5 KB/cap), objetivos (1,4), contagem de moldes (1,4), entidades e instâncias do núcleo (2,2), relações abertas, memórias importantes do mundo. Tirar isso da RAM sem mudar o texto exige leitura síncrona do armazenamento: no Node dá (arquivos), no navegador só dentro de um Worker com OPFS (acesso síncrono). Essa é a próxima frente, junto com o critério do teste do BUG-031.
+
+ 2026-12-13 · v4.4.0 · Janela de memória em todos os subsistemas (BUG-031, P02-B)
 
 **Tarefas:** P02-B integrada com a janela de memória completa; BUG-031 em implementação — o crescimento caiu cerca de 70%, mas ainda é linear, então o defeito continua aberto (`it.fails` que mede o checkpoint).
 

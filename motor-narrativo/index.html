@@ -2821,7 +2821,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.4.0";
+  var VERSAO = "4.5.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -11179,11 +11179,32 @@ N11.extincao 0.5: sumir desaparecer
     }
     // v4.4: log[0] é a transição absoluta nº baseLog
     /** v4.4 · BUG-031: tira da memória as transições já lidas (índice absoluto < lidas) de capítulos ≤ ateCap. */
+    /** Objetivo pelo id: a lista está em ordem de criação (o1, o2…), então a busca é binária. */
+    porId(id) {
+      const n = Number(String(id).slice(1));
+      let a = 0, b = this.lista.length - 1;
+      while (a <= b) {
+        const m = a + b >> 1;
+        const v = Number(this.lista[m].id.slice(1));
+        if (v === n) return this.lista[m];
+        if (v < n) a = m + 1;
+        else b = m - 1;
+      }
+      return this.lista.find((x) => x.id === id) || null;
+    }
     compactarLog(ateCap, lidas) {
       let n = 0;
       while (n < this.log.length && this.baseLog + n < lidas && this.log[n].cap <= ateCap) n++;
       this.baseLog += n;
-      return this.log.splice(0, n);
+      const saem = this.log.splice(0, n);
+      for (const t2 of saem) if (FINAIS.has(t2.para)) {
+        const g = this.porId(t2.id);
+        if (g && FINAIS.has(g.estado) && !g.compacto) {
+          g.tentativas = g.tentativas.map(({ texto, ...x }) => x);
+          g.compacto = true;
+        }
+      }
+      return saem;
     }
     /**
      * Cria um objetivo.
@@ -12000,6 +12021,22 @@ N11.extincao 0.5: sumir desaparecer
     function lembrar(id, ep) {
       (memorias[id] || (memorias[id] = [])).push({ ...ep, lugar: ep.lugar ?? sit.lugar, cap: ep.cap ?? sit.cap });
     }
+    const memoriasFora = {};
+    function compactar(ateCap) {
+      const saem = [];
+      for (const [id, m] of Object.entries(memorias)) {
+        const corte = m.length - 60;
+        let k = 0;
+        m.forEach((e, i) => {
+          if (i < corte && e.cap <= ateCap && (e.lembrado || !(e.importancia >= 0.6))) {
+            saem.push({ id, ...e });
+            memoriasFora[id] = (memoriasFora[id] || 0) + 1;
+          } else m[k++] = e;
+        });
+        m.length = k;
+      }
+      return saem;
+    }
     function lembrancaPara(id, cap6) {
       const m = memorias[id];
       if (!m) return null;
@@ -12036,7 +12073,7 @@ N11.extincao 0.5: sumir desaparecer
         linhaDoTempo: linha,
         memorias: Object.fromEntries(Object.entries(memorias).map(([id, m]) => [P2[id]?.nome || id, m.slice(-60)])),
         // exportação mostra os 60 últimos; o total fica em memoriasTotal
-        memoriasTotal: Object.fromEntries(Object.entries(memorias).map(([id, m]) => [P2[id]?.nome || id, m.length])),
+        memoriasTotal: Object.fromEntries(Object.entries(memorias).map(([id, m]) => [P2[id]?.nome || id, (memoriasFora[id] || 0) + m.length])),
         leitorSabe: [...leitorSabe],
         contagem,
         eventosLiberados: [...liberados],
@@ -12045,9 +12082,9 @@ N11.extincao 0.5: sumir desaparecer
         orcamentoExcecoes: { limite: W2.orcamento.limite }
       };
     }
-    return exporEstado({ definirAoEfeito: (fn) => {
+    return exporEstado({ compactar, definirAoEfeito: (fn) => {
       aoEfeito = fn;
-    }, registrarDesfazer, confirmarCandidato, desfazerCandidato, W2, pessoa, condicao, registrarExcecao, ambientePode, pessoaPode, acesa: acesa2, exp: null, espiar: (n) => L0()?.inv.get(n.s) || null, sabe: (k) => leitorSabe.has(k), sit, lugares, entrar, aceitaNome, inst, permite, aplicar, possiveis, efeitoVerbo, disponiveis, acontecer, relogio, lembrar, lembrancaPara, ficha, expor: expor2, onde: onde2, exportar, situacao, contagem, avancarHora }, { lugares, sit, linha, liberados, memorias, leitorSabe, contagem, JRN, pessoas, vistosBloq, W2, W, recentes, pendentesCadeia, plantados, liberadoPor, acasoPorCap }, { chegando: [() => chegando, (x) => {
+    }, registrarDesfazer, confirmarCandidato, desfazerCandidato, W2, pessoa, condicao, registrarExcecao, ambientePode, pessoaPode, acesa: acesa2, exp: null, espiar: (n) => L0()?.inv.get(n.s) || null, sabe: (k) => leitorSabe.has(k), sit, lugares, entrar, aceitaNome, inst, permite, aplicar, possiveis, efeitoVerbo, disponiveis, acontecer, relogio, lembrar, lembrancaPara, ficha, expor: expor2, onde: onde2, exportar, situacao, contagem, avancarHora }, { lugares, sit, linha, liberados, memorias, memoriasFora, leitorSabe, contagem, JRN, pessoas, vistosBloq, W2, W, recentes, pendentesCadeia, plantados, liberadoPor, acasoPorCap }, { chegando: [() => chegando, (x) => {
       chegando = x;
     }] });
   }
@@ -13989,6 +14026,7 @@ N11.extincao 0.5: sumir desaparecer
       if (dom) {
         const reg = { cap: ev.cap, quem: ev.quem, emocao: dom.e, intensidade: dom.i, causa: ev.causa || "", alvo: dom.alvo, todas: novas.map((x) => x.e) };
         s.historico.push(reg);
+        if (s.historico.length > 40) s.historico.splice(0, s.historico.length - 20);
         log.push(reg);
       }
       return dom ? { ...dom, todas: novas } : null;
@@ -14074,9 +14112,24 @@ N11.extincao 0.5: sumir desaparecer
       const d = dominante(id, 1.5);
       return d ? esc2(CORPO[d.e], "corpoAt" + d.e) : null;
     };
+    const LF = { por: {} };
+    const somar = (por, r) => {
+      var _a, _b, _c;
+      const p = por[_a = r.quem] || (por[_a] = { contagem: {}, curva: {} });
+      p.contagem[r.emocao] = (p.contagem[r.emocao] || 0) + 1;
+      const v = EMOCOES3[r.emocao].pad[0] * r.intensidade;
+      ((_b = p.curva)[_c = r.cap] || (_b[_c] = [])).push(v);
+    };
+    function compactar(ateCap) {
+      let n = 0;
+      while (n < log.length && log[n].cap <= ateCap) n++;
+      const saem = log.splice(0, n);
+      for (const r of saem) somar(LF.por, r);
+      return saem;
+    }
     function resumo() {
       var _a, _b, _c;
-      const por = {};
+      const por = structuredClone(LF.por);
       for (const r of log) {
         const p = por[_a = r.quem] || (por[_a] = { contagem: {}, curva: {} });
         p.contagem[r.emocao] = (p.contagem[r.emocao] || 0) + 1;
@@ -14086,7 +14139,7 @@ N11.extincao 0.5: sumir desaparecer
       for (const p of Object.values(por)) p.curva = Object.entries(p.curva).map(([c, vs]) => [+c, +(vs.reduce((a, b) => a + b, 0) / vs.length).toFixed(2)]);
       return { log, porPersonagem: por, humorFinal: Object.fromEntries(Object.entries(st).map(([k, s]) => [k, s.humor])) };
     }
-    return exporEstado({ avaliar: avaliar2, sentir, decair, dominante, humor, valencia: valencia2, frase, eco, pensamento, tipoDePensamento, sentimentoAtual, corpoAtual, resumo, estado, temperamento: tmp }, { st, log }, {});
+    return exporEstado({ compactar, avaliar: avaliar2, sentir, decair, dominante, humor, valencia: valencia2, frase, eco, pensamento, tipoDePensamento, sentimentoAtual, corpoAtual, resumo, estado, temperamento: tmp }, { st, log, LF }, {});
   }
   function artigo2(nome) {
     const fem = /(ção|são|dão|dade|eza|ança|ença|ia|ura|a)$/.test(nome.split(" ")[0]) && !/^(medo|alívio|orgulho|carinho|ódio)/.test(nome);
@@ -14469,6 +14522,31 @@ N11.extincao 0.5: sumir desaparecer
     const dilemas = [];
     const aprendizados = [];
     const acoesLog = [];
+    const AF0 = { acoes: 0, acoesPorTipo: {}, sucesso: 0, porNivel: {}, aprendizadosPorTipo: {}, mudancas: 0 };
+    function compactar(ateCap) {
+      const conta2 = (m, k) => {
+        m[k] = (m[k] || 0) + 1;
+      };
+      const cortar = (l, manter, f) => {
+        let n = 0;
+        while (n < l.length - manter && l[n].cap <= ateCap) n++;
+        const saem = l.splice(0, n);
+        for (const x of saem) f(x);
+        return saem;
+      };
+      return {
+        acoes: cortar(acoesLog, 20, (x) => {
+          AF0.acoes++;
+          conta2(AF0.acoesPorTipo, x.acao);
+          conta2(AF0.porNivel, x.lod);
+          if (x.sucesso) AF0.sucesso++;
+        }),
+        aprendizados: cortar(aprendizados, 30, (x) => conta2(AF0.aprendizadosPorTipo, x.tipo)),
+        relacoes: cortar(historicoRel, 15, () => {
+          AF0.mudancas++;
+        })
+      };
+    }
     const cacheGOAP = /* @__PURE__ */ new Map();
     let lidos = 0;
     const presenca = /* @__PURE__ */ new Map();
@@ -14907,25 +14985,30 @@ N11.extincao 0.5: sumir desaparecer
         creQueNaoSabem: Object.fromEntries(Object.entries(tom[x.id].naoSabe).map(([b, s]) => [nomeDe(b), [...s]]))
       }));
       const porTipo = (l, k) => l.reduce((m, x) => (m[x[k]] = (m[x[k]] || 0) + 1, m), {});
+      const soma = (a, b) => {
+        const o = { ...a };
+        for (const [k, v] of Object.entries(b)) o[k] = (o[k] || 0) + v;
+        return o;
+      };
       return {
         agentes: ag,
-        acoes: acoesLog.length,
-        acoesPorTipo: porTipo(acoesLog, "acao"),
-        sucessoAcoes: +(acoesLog.filter((x) => x.sucesso).length / Math.max(1, acoesLog.length)).toFixed(2),
-        porNivel: porTipo(acoesLog, "lod"),
+        acoes: AF0.acoes + acoesLog.length,
+        acoesPorTipo: soma(AF0.acoesPorTipo, porTipo(acoesLog, "acao")),
+        sucessoAcoes: +((AF0.sucesso + acoesLog.filter((x) => x.sucesso).length) / Math.max(1, AF0.acoes + acoesLog.length)).toFixed(2),
+        porNivel: soma(AF0.porNivel, porTipo(acoesLog, "lod")),
         ultimasAcoes: acoesLog.slice(-20),
         dilemas: dilemas.slice(-15),
         nDilemas: dilemas.length,
         aprendizados: aprendizados.slice(-30),
-        aprendizadosPorTipo: porTipo(aprendizados, "tipo"),
-        mudancasDeRelacao: historicoRel.length,
+        aprendizadosPorTipo: soma(AF0.aprendizadosPorTipo, porTipo(aprendizados, "tipo")),
+        mudancasDeRelacao: AF0.mudancas + historicoRel.length,
         ultimasRelacoes: historicoRel.slice(-15),
         contraProtagonista: { emFila: filaG.length, agendadas: agenda.length },
         crencasFalsasDe2aOrdem: ToM.falsas().slice(0, 12),
         suspeitas: Object.entries(tom).flatMap(([a, m]) => m.suspeita.map((s) => ({ quem: nomeDe(a), suspeita: `${nomeDe(s.de)} engana ${nomeDe(s.engana)}`, cap: s.cap }))).slice(0, 12)
       };
     }
-    return exporEstado({ FABRICAS, A, R: R2, tom, ToM, simular: simular2, perceber, interferenciaPara, devolver, noticiaDe, tendenciaResposta, deEnredo, mudarRelacao, custoPara, probPara, planejar: (id, pred) => planejarGOAP(A[id].estado, pred, ACOES_AGENTE, custoPara(id), { cache: cacheGOAP, cacheChave: assinatura2(id) }), exportar, historicoRel, dilemas, aprendizados, acoes: acoesLog }, { A, R: R2, historicoRel, tom, agenda, filaG, dilemas, aprendizados, acoesLog, cacheGOAP, presenca, idDe }, { lidos: [() => lidos, (x) => {
+    return exporEstado({ compactar, FABRICAS, A, R: R2, tom, ToM, simular: simular2, perceber, interferenciaPara, devolver, noticiaDe, tendenciaResposta, deEnredo, mudarRelacao, custoPara, probPara, planejar: (id, pred) => planejarGOAP(A[id].estado, pred, ACOES_AGENTE, custoPara(id), { cache: cacheGOAP, cacheChave: assinatura2(id) }), exportar, historicoRel, dilemas, aprendizados, acoes: acoesLog }, { A, R: R2, historicoRel, AF0, tom, agenda, filaG, dilemas, aprendizados, acoesLog, cacheGOAP, presenca, idDe }, { lidos: [() => lidos, (x) => {
       lidos = x;
     }], rnd: escalarRng(rnd) });
   }
@@ -16508,6 +16591,11 @@ N11.extincao 0.5: sumir desaparecer
   function criarRede({ rnd, prazoPendencia = 5 }) {
     const pick = (l) => l[Math.floor(rnd() * l.length)];
     const questoes = [];
+    const QF = { obj: 0, objFechadas: 0, pend: 0, pendResolvidas: 0, pendAbandonadas: 0, porCap: {}, nSelecoes: 0, nConsequencias: 0 };
+    const pc = (c) => {
+      var _a;
+      return (_a = QF.porCap)[c] || (_a[c] = { abertas: 0, fechadasNoCap: 0, entra: 0, sai: 0 });
+    };
     const selecoes = [];
     const consequencias = [];
     const vantagens = [];
@@ -16519,6 +16607,39 @@ N11.extincao 0.5: sumir desaparecer
       consequencias,
       vantagens,
       reacoes,
+      totalQuestoes: () => QF.obj + QF.pend + questoes.length,
+      // inclui as que já saíram da memória
+      compactar(ateCap) {
+        const saem = [];
+        let k = 0;
+        for (const q of questoes) {
+          if (q.desfecho && q.fechou != null && q.fechou <= ateCap) {
+            saem.push(q);
+            if (q.origem === "objetivo") {
+              QF.obj++;
+              QF.objFechadas++;
+            }
+            if (q.origem === "pendência") {
+              QF.pend++;
+              if (q.desfecho === "resolvida") QF.pendResolvidas++;
+              if (q.desfecho === "abandonada") QF.pendAbandonadas++;
+              pc(q.cap).entra++;
+              pc(q.fechou).sai++;
+            }
+            pc(q.cap).abertas++;
+            pc(q.fechou).fechadasNoCap++;
+          } else questoes[k++] = q;
+        }
+        questoes.length = k;
+        const corta = (l, chave3) => {
+          const n = Math.max(0, l.length - 40);
+          let m = 0;
+          while (m < n && l[m].cap <= ateCap) m++;
+          QF[chave3] += m;
+          return l.splice(0, m);
+        };
+        return { questoes: saem, selecoes: corta(selecoes, "nSelecoes"), consequencias: corta(consequencias, "nConsequencias") };
+      },
       /** R2 · toda cena com objetivo abre uma pergunta */
       abrir(cap6, cena, pergunta, origem = "objetivo") {
         const q = { id: ++id, cap: cap6, cena, pergunta, origem, desfecho: null, fechou: null };
@@ -16566,6 +16687,15 @@ N11.extincao 0.5: sumir desaparecer
         return cap15(pick(REACAO)(s));
       },
       exportar(frases) {
+        const porCapitulo = () => {
+          const caps = [.../* @__PURE__ */ new Set([...questoes.map((q) => q.cap), ...Object.keys(QF.porCap).map(Number).filter((c) => QF.porCap[c].abertas)])].sort((x, y) => x - y);
+          const fora = Object.entries(QF.porCap).map(([c, v]) => [+c, v]).sort((a, b) => a[0] - b[0]);
+          let pf = 0, j = 0;
+          return caps.map((cap6) => {
+            for (; j < fora.length && fora[j][0] <= cap6; j++) pf += fora[j][1].entra - fora[j][1].sai;
+            return { cap: cap6, abertas: (QF.porCap[cap6]?.abertas || 0) + questoes.filter((q) => q.cap === cap6).length, fechadasNoCap: (QF.porCap[cap6]?.fechadasNoCap || 0) + questoes.filter((q) => q.fechou === cap6).length, pendentesAoFim: pf + questoes.filter((q) => q.origem === "pendência" && q.cap <= cap6 && (!q.fechou || q.fechou > cap6)).length };
+          });
+        };
         let porOperacao = {}, matriz = {};
         let comOp = 0, total = 0;
         if (!Array.isArray(frases)) ({ porOperacao, matriz, comOp, total } = frases);
@@ -16585,18 +16715,18 @@ N11.extincao 0.5: sumir desaparecer
           frases: total,
           porOperacao,
           matriz,
-          questoes: { abertas: obj.length, fechadas: obj.filter((q) => q.desfecho).length, pendencias: pend.length, pendenciasResolvidas: pend.filter((q) => q.desfecho === "resolvida").length, pendenciasAbandonadas: pend.filter((q) => q.desfecho === "abandonada").length, emAberto: pend.filter((q) => !q.desfecho).map((q) => ({ cap: q.cap, pergunta: q.pergunta })) },
+          questoes: { abertas: QF.obj + obj.length, fechadas: QF.objFechadas + obj.filter((q) => q.desfecho).length, pendencias: QF.pend + pend.length, pendenciasResolvidas: QF.pendResolvidas + pend.filter((q) => q.desfecho === "resolvida").length, pendenciasAbandonadas: QF.pendAbandonadas + pend.filter((q) => q.desfecho === "abandonada").length, emAberto: pend.filter((q) => !q.desfecho).map((q) => ({ cap: q.cap, pergunta: q.pergunta })) },
           selecoes: selecoes.slice(-40),
-          nSelecoes: selecoes.length,
+          nSelecoes: QF.nSelecoes + selecoes.length,
           consequencias: consequencias.slice(-40),
-          nConsequencias: consequencias.length,
+          nConsequencias: QF.nConsequencias + consequencias.length,
           vantagens: vantagens.length,
           reacoes: reacoes.length,
           // S5: o estado das perguntas no fim de cada capítulo
-          porCapitulo: [...new Set(questoes.map((q) => q.cap))].sort((x, y) => x - y).map((cap6) => ({ cap: cap6, abertas: questoes.filter((q) => q.cap === cap6).length, fechadasNoCap: questoes.filter((q) => q.fechou === cap6).length, pendentesAoFim: questoes.filter((q) => q.origem === "pendência" && q.cap <= cap6 && (!q.fechou || q.fechou > cap6)).length }))
+          porCapitulo: porCapitulo()
         };
       }
-    }, { questoes, selecoes, consequencias, vantagens, reacoes }, { id: [() => id, (x) => {
+    }, { questoes, selecoes, consequencias, vantagens, reacoes, QF }, { id: [() => id, (x) => {
       id = x;
     }] });
   }
@@ -18660,26 +18790,44 @@ N11.extincao 0.5: sumir desaparecer
     const resumos = [];
     const trabalho = { cap: 0, cena: null, lugar: null, presentes: [], objetivo: null, tema: null };
     const lembrados = /* @__PURE__ */ new Set();
+    const indice5 = /* @__PURE__ */ new Map();
+    const blocos = /* @__PURE__ */ new Map();
+    const pendentesDe = /* @__PURE__ */ new Map();
+    const TAM_BLOCO = 64;
+    const numAcc = (e) => 0.35 + 0.4 * e.importancia + 0.3 * e.emo + 0.1 * e.revisoes;
     function gravar(dono, ep) {
       const i = eps.length;
       const txt = [ep.oque, ep.resultado, ep.lugar, ...ep.com || [], ep.emocao, ep.tema].filter(Boolean).join(" ");
       const ts = termos(txt);
-      const e = { ...ep, dono, idx: i, termos: ts, len: ts.length, emo: ep.emo ?? RESULT_EMO[ep.resultado] ?? 0.3, importancia: ep.importancia ?? 0.4, revisoes: 0, pendente: !!ep.pendente };
+      const lista5 = porDono.get(dono) || porDono.set(dono, []).get(dono);
+      const e = { ...ep, dono, idx: i, pos: lista5.length, len: ts.length, emo: ep.emo ?? RESULT_EMO[ep.resultado] ?? 0.3, importancia: ep.importancia ?? 0.4, revisoes: 0, pendente: !!ep.pendente };
       eps.push(e);
-      (porDono.get(dono) || porDono.set(dono, []).get(dono)).push(i);
+      lista5.push(i);
+      const ix = indice5.get(dono) || indice5.set(dono, /* @__PURE__ */ new Map()).get(dono);
+      for (const w of ts) {
+        const pw = ix.get(w) || ix.set(w, /* @__PURE__ */ new Map()).get(w);
+        pw.set(i, (pw.get(i) || 0) + 1);
+      }
+      const bl = blocos.get(dono) || blocos.set(dono, []).get(dono);
+      if (e.pos % TAM_BLOCO === 0) bl.push({ imp: -Infinity, emo: -Infinity, pend: 0, acc: -Infinity, capMax: -Infinity });
+      const B = bl[bl.length - 1];
+      B.imp = Math.max(B.imp, e.importancia);
+      B.emo = Math.max(B.emo, e.emo);
+      B.pend = Math.max(B.pend, e.pendente ? 1 : 0);
+      B.acc = Math.max(B.acc, numAcc(e));
+      B.capMax = Math.max(B.capMax, e.cap ?? -Infinity);
+      if (e.pendente) (pendentesDe.get(dono) || pendentesDe.set(dono, []).get(dono)).push(i);
       for (const w of new Set(ts)) df.set(w, (df.get(w) || 0) + 1);
       somaLen += ts.length;
       return e;
     }
     const arquivado = (e, cap6) => !e.pendente && cap6 - e.cap >= idadeArquivo && e.importancia < 0.5 && e.emo < 0.6;
     const acessibilidade = (e, cap6) => Math.min(1, (0.35 + 0.4 * e.importancia + 0.3 * e.emo + 0.1 * e.revisoes) / (1 + Math.max(0, cap6 - e.cap) / 60));
-    function bm25(qt, e) {
+    function bm25(qt, e, ix = indice5.get(e.dono)) {
       const N = eps.length || 1, avg = somaLen / N || 1;
       let s = 0;
-      const tf = /* @__PURE__ */ new Map();
-      for (const w of e.termos) tf.set(w, (tf.get(w) || 0) + 1);
       for (const w of qt) {
-        const f = tf.get(w);
+        const f = ix?.get(w)?.get(e.idx);
         if (!f) continue;
         const n = df.get(w) || 0;
         const idf = Math.log(1 + (N - n + 0.5) / (n + 0.5));
@@ -18687,21 +18835,57 @@ N11.extincao 0.5: sumir desaparecer
       }
       return s;
     }
-    function recuperar(dono, contexto = {}, { limite = 5, pesos: pesosR = pesos } = {}) {
+    function recuperar(dono, contexto = {}, { limite = 5, pesos: pesosR = pesos, varredura = false } = {}) {
       const cap6 = contexto.cap ?? trabalho.cap;
       const qt = termos([contexto.texto, contexto.objetivo, contexto.lugar, ...contexto.presentes || []].filter(Boolean).join(" "));
-      const cand = (porDono.get(dono) || []).map((i) => eps[i]).filter((e) => cap6 - e.cap >= (contexto.minIdade ?? 0) && (contexto.incluirArquivados || !arquivado(e, cap6)));
-      const sims = cand.map((e) => bm25(qt, e));
-      let maxS = 1e-9;
-      for (const v of sims) if (v > maxS) maxS = v;
-      const r = cand.map((e, j) => {
+      const passa = (e) => cap6 - e.cap >= (contexto.minIdade ?? 0) && (contexto.incluirArquivados || !arquivado(e, cap6));
+      const pontuar3 = (e, sim, maxS2) => {
         const ctx = (e.lugar && e.lugar === contexto.lugar ? 0.5 : 0) + ((e.com || []).some((x) => (contexto.presentes || []).includes(x)) ? 0.5 : 0);
         const rec = 1 / (1 + Math.max(0, cap6 - e.cap) / 10);
-        const comp = { sim: sims[j] / maxS, imp: e.importancia, emo: e.emo, ctx, rec, pend: e.pendente ? 1 : 0 };
+        const comp = { sim: sim / maxS2, imp: e.importancia, emo: e.emo, ctx, rec, pend: e.pendente ? 1 : 0 };
         const R2 = Object.entries(pesosR).reduce((s, [k, w]) => s + w * comp[k], 0) * (0.5 + 0.5 * acessibilidade(e, cap6));
         return { ep: e, R: +R2.toFixed(4), comp };
-      });
+      };
+      const ix = indice5.get(dono);
+      const comTermo = /* @__PURE__ */ new Set();
+      if (ix) for (const w of qt) for (const i of ix.get(w)?.keys() || []) comTermo.add(i);
+      const sims = /* @__PURE__ */ new Map();
+      let maxS = 1e-9;
+      for (const i of comTermo) {
+        const e = eps[i];
+        if (!passa(e)) continue;
+        const v = bm25(qt, e, ix);
+        sims.set(i, v);
+        if (v > maxS) maxS = v;
+      }
+      const r = [];
+      const visto = /* @__PURE__ */ new Set();
+      const add2 = (i) => {
+        if (visto.has(i)) return;
+        visto.add(i);
+        const e = eps[i];
+        if (!passa(e)) return;
+        r.push(pontuar3(e, sims.get(i) || 0, maxS));
+      };
+      for (const i of sims.keys()) add2(i);
+      for (const i of pendentesDe.get(dono) || []) add2(i);
+      const lista5 = porDono.get(dono) || [];
+      const bl = blocos.get(dono) || [];
+      const podePodar = !varredura && Object.values(pesosR).every((w) => w >= 0);
       const melhor = (x, y) => y.R - x.R || x.ep.idx - y.ep.idx;
+      let topoParcial = topK(r, limite, melhor);
+      for (let b2 = bl.length - 1; b2 >= 0; b2--) {
+        const B = bl[b2];
+        if (podePodar && topoParcial.length >= limite) {
+          const idade = Math.max(0, cap6 - B.capMax);
+          const acc = Math.min(1, B.acc / (1 + idade / 60));
+          const cota = ((pesosR.imp || 0) * B.imp + (pesosR.emo || 0) * B.emo + (pesosR.ctx || 0) * 1 + (pesosR.rec || 0) / (1 + idade / 10) + (pesosR.pend || 0) * B.pend) * (0.5 + 0.5 * acc);
+          if (cota + 1e-3 < topoParcial[topoParcial.length - 1].R) continue;
+        }
+        const novos = r.length;
+        for (let p = Math.min(lista5.length, (b2 + 1) * TAM_BLOCO) - 1; p >= b2 * TAM_BLOCO; p--) add2(lista5[p]);
+        if (r.length > novos) topoParcial = topK([...topoParcial, ...r.slice(novos)], limite, melhor);
+      }
       const topo = topK(r, limite, melhor);
       const pend = topK(r.filter((x) => x.ep.pendente), Math.max(1, Math.ceil(limite / 3)), melhor);
       for (const x of pend) if (!topo.includes(x)) {
@@ -18717,6 +18901,8 @@ N11.extincao 0.5: sumir desaparecer
       const e = r[0].ep;
       lembrados.add(e.idx);
       e.revisoes++;
+      const B = blocos.get(e.dono)?.[Math.floor(e.pos / TAM_BLOCO)];
+      if (B) B.acc = Math.max(B.acc, numAcc(e));
       return { ...e, relevancia: r[0].R, porque: r[0].comp };
     }
     function consolidar(cap6) {
@@ -18846,7 +19032,7 @@ N11.extincao 0.5: sumir desaparecer
         const cap6 = trabalho.cap;
         return { episodios: eps.length, porPersonagem: Object.fromEntries([...porDono.entries()].map(([k, v]) => [k, v.length])), arquivados: eps.filter((e) => arquivado(e, cap6)).length, lembrancas: lembrados.size, lembrancasAntigas: [...lembrados].filter((i) => cap6 - eps[i].cap >= 10).length, resumos: resumosFora + resumos.length, pesos };
       }
-    }, { eps, porDono, df, resumos, trabalho, lembrados, AGG }, { somaLen: [() => somaLen, (x) => {
+    }, { eps, porDono, df, resumos, trabalho, lembrados, AGG, indice: indice5, blocos, pendentesDe }, { somaLen: [() => somaLen, (x) => {
       somaLen = x;
     }], lidosAgg: [() => lidosAgg, (x) => {
       lidosAgg = x;
@@ -19631,7 +19817,7 @@ N11.extincao 0.5: sumir desaparecer
   var VALIDACAO = { "embaralhar": { "total": 0.875, "antigo": 0 }, "concordancia": { "total": 1, "antigo": 0 }, "duplicar": { "total": 1, "antigo": 1 }, "semResposta": { "total": 1, "antigo": 0.833 }, "inchar": { "total": 1, "antigo": 1 }, "vocabularioRaro": { "total": 0.792, "antigo": 0 } };
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.4.0";
+  var VERSAO_CHECKPOINT = "4.5.0";
   var POS_RX = /(^|[^\p{L}])(sorri\p{L}*|riu|ria|riam|rindo|risada\p{L}*|alegr\p{L}*|feliz\p{L}*|content\p{L}*|aliviad\p{L}*|achou graça|quase riu|satisfeit\p{L}*|animad\p{L}*)(?![\p{L}])/iu;
   var NEG_RX = /(^|[^\p{L}])(chor\p{L}*|lágrima\p{L}*|desesper\p{L}*|trist\p{L}*|apavor\p{L}*|angústia|amargur\p{L}*)(?![\p{L}])/iu;
   var DOR_FERIDO = ["O ombro ainda latejava a cada movimento mais brusco.", "O ferimento repuxava quando ele esquecia e esticava o braço.", "Cada passo lembrava a luta: o corpo ainda não tinha perdoado.", "Doía para respirar fundo, e ele respirava raso de propósito.", "O curativo estava úmido de novo; ele fingiu não perceber."];
@@ -20266,6 +20452,12 @@ N11.extincao 0.5: sumir desaparecer
       const tObj = E2.O.compactarLog(ate, objLidos);
       const rsm = MEM.compactar(ate);
       if (tObj.length || rsm.length) arquivarPagina("objetivos", pad(ate), { ateCapitulo: ate, transicoes: tObj, resumos: rsm });
+      const rds = RD.compactar(ate);
+      if (rds.questoes.length || rds.selecoes.length || rds.consequencias.length) arquivarPagina("rede", pad(ate), { ateCapitulo: ate, ...rds });
+      const ags = AG.compactar(ate);
+      const mws = MW.compactar(ate);
+      const afs = AF.compactar(ate);
+      if (ags.acoes.length || ags.aprendizados.length || ags.relacoes.length || mws.length || afs.length) arquivarPagina("personagens", pad(ate), { ateCapitulo: ate, ...ags, memoriasDoMundo: mws, emocoes: afs });
       const ctr = NI.compactar(ate);
       const cvs = DLG.compactar(ate);
       if (ctr.length || cvs.length) arquivarPagina("cenas", pad(ate), { ateCapitulo: ate, contratos: ctr, conversas: cvs });
@@ -21441,7 +21633,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         for (; idxMundo < NUC.totalEventos(); idxMundo++) if (MUNDO_EVT.has(NUC.eventos[idxMundo].tipo)) nMundo++;
         return nMundo;
       };
-      const estadoNarr = (outro) => ({ eventosMundo: contarMundo(), ferido: !!P2.G.ferido, energia: P2.G.energia, relacao: outro && P2[outro] ? JSON.stringify([P2.G.rel[outro], P2[outro].rel?.G]) : "", conhecimento: P2.G.saber.size, pistas: E2.mundo.pistas || 0, valencia: AF.valencia("G"), objetivosFechados: E2.O.lista.filter((g) => ["concluido", "frustrado", "cumprido", "abandonado"].includes(g.estado)).length, objetivosAbertos: E2.O.abertos().length, questoes: RD.questoes.length, interiores: frases.filter((f) => f.tipo === "interior").length });
+      const estadoNarr = (outro) => ({ eventosMundo: contarMundo(), ferido: !!P2.G.ferido, energia: P2.G.energia, relacao: outro && P2[outro] ? JSON.stringify([P2.G.rel[outro], P2[outro].rel?.G]) : "", conhecimento: P2.G.saber.size, pistas: E2.mundo.pistas || 0, valencia: AF.valencia("G"), objetivosFechados: E2.O.lista.filter((g) => ["concluido", "frustrado", "cumprido", "abandonado"].includes(g.estado)).length, objetivosAbertos: E2.O.abertos().length, questoes: RD.totalQuestoes(), interiores: frases.filter((f) => f.tipo === "interior").length });
       let contratoAtual = null;
       let feridoAoAbrir = P2.G.ferido;
       let pistasAoAbrir = E2.mundo.pistas || 0;

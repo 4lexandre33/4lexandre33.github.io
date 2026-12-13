@@ -407,6 +407,14 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
   // ── MN · memória episódica e ficha mental
   function lembrar(id, ep) { (memorias[id] ||= []).push({ ...ep, lugar: ep.lugar ?? sit.lugar, cap: ep.cap ?? sit.cap }); } // v3.1: nada é cortado (antes: acima de 400 ficavam só os 300 mais importantes); a memória hierárquica arquiva em vez de apagar
   /** Lembrança disparada pelo lugar ou por quem está presente (F4). Só episódios importantes e antigos, cada um uma vez. */
+  // v4.5 · BUG-031: sai o que de capítulos ≤ ateCap não pode mais virar lembrança (pouco importante ou já lembrado) e
+  // não está entre os 60 últimos que o relatório mostra; a ordem dos que ficam não muda
+  const memoriasFora = {};
+  function compactar(ateCap) {
+    const saem = [];
+    for (const [id, m] of Object.entries(memorias)) { const corte = m.length - 60; let k = 0; m.forEach((e, i) => { if (i < corte && e.cap <= ateCap && (e.lembrado || !(e.importancia >= 0.6))) { saem.push({ id, ...e }); memoriasFora[id] = (memoriasFora[id] || 0) + 1; } else m[k++] = e; }); m.length = k; }
+    return saem;
+  }
   function lembrancaPara(id, cap) {
     const m = memorias[id]; if (!m) return null;
     const c = m.filter((e) => !e.lembrado && cap - e.cap >= 3 && e.importancia >= 0.6 && (e.lugar === sit.lugar || (e.com || []).some((x) => sit.presentes.includes(x) && x !== id)));
@@ -431,7 +439,7 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
       lugares: [...lugares.values()].map((x) => ({ nome: x.nome, visitas: x.visitas, aberto: x.aberto, inventario: [...x.inv.values()].map((i) => ({ nome: i.pl ? i.n.p : i.s, singular: i.s, tipos: i.tipos, atributo: i.adjs?.join(', ') || null, zona: i.zona, dono: i.dono ? P[i.dono]?.nome || i.dono : null, estado: Object.fromEntries(Object.entries(i.estado).filter(([, v]) => v !== undefined)), classe: i.classe, linhagem: i.R?.linhagem, atributos: i.attr ? Object.fromEntries(Object.entries(i.attr).map(([k, v]) => [k, Math.round(v)])) : null, historico: i.historico?.slice(-6), comportamentos: i.R ? Object.keys(i.R.comportamentos) : [], citado: i.vezes, proporciona: Object.keys(affordancesDe(i.n)).slice(0, 8) })) })),
       linhaDoTempo: linha,
       memorias: Object.fromEntries(Object.entries(memorias).map(([id, m]) => [P[id]?.nome || id, m.slice(-60)])), // exportação mostra os 60 últimos; o total fica em memoriasTotal
-      memoriasTotal: Object.fromEntries(Object.entries(memorias).map(([id, m]) => [P[id]?.nome || id, m.length])),
+      memoriasTotal: Object.fromEntries(Object.entries(memorias).map(([id, m]) => [P[id]?.nome || id, (memoriasFora[id] || 0) + m.length])),
       leitorSabe: [...leitorSabe],
       contagem,
       eventosLiberados: [...liberados],
@@ -440,7 +448,7 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
       orcamentoExcecoes: { limite: W2.orcamento.limite },
     };
   }
-  return exporEstado({ definirAoEfeito: (fn) => { aoEfeito = fn; }, registrarDesfazer, confirmarCandidato, desfazerCandidato, W2, pessoa, condicao, registrarExcecao, ambientePode, pessoaPode, acesa, exp: null, espiar: (n) => L0()?.inv.get(n.s) || null, sabe: (k) => leitorSabe.has(k), sit, lugares, entrar, aceitaNome, inst, permite, aplicar, possiveis, efeitoVerbo, disponiveis, acontecer, relogio, lembrar, lembrancaPara, ficha, expor, onde, exportar, situacao, contagem, avancarHora }, { lugares, sit, linha, liberados, memorias, leitorSabe, contagem, JRN, pessoas, vistosBloq, W2, W, recentes, pendentesCadeia, plantados, liberadoPor, acasoPorCap }, { chegando: [() => chegando, (x) => { chegando = x; }] });
+  return exporEstado({ compactar, definirAoEfeito: (fn) => { aoEfeito = fn; }, registrarDesfazer, confirmarCandidato, desfazerCandidato, W2, pessoa, condicao, registrarExcecao, ambientePode, pessoaPode, acesa, exp: null, espiar: (n) => L0()?.inv.get(n.s) || null, sabe: (k) => leitorSabe.has(k), sit, lugares, entrar, aceitaNome, inst, permite, aplicar, possiveis, efeitoVerbo, disponiveis, acontecer, relogio, lembrar, lembrancaPara, ficha, expor, onde, exportar, situacao, contagem, avancarHora }, { lugares, sit, linha, liberados, memorias, memoriasFora, leitorSabe, contagem, JRN, pessoas, vistosBloq, W2, W, recentes, pendentesCadeia, plantados, liberadoPor, acasoPorCap }, { chegando: [() => chegando, (x) => { chegando = x; }] });
 }
 
 /** Consultas sobre um mundo exportado (B1): onde está X? quem sabe? o que dá para fazer? */

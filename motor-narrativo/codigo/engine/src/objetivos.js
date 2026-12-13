@@ -25,7 +25,14 @@ export const RESULTADOS = { sim: 'sim', nao: 'não', simMas: 'sim, mas', naoEPio
 export class Objetivos {
   constructor() { this.lista = []; this.log = []; this.seq = 0; this.baseLog = 0; } // v4.4: log[0] é a transição absoluta nº baseLog
   /** v4.4 · BUG-031: tira da memória as transições já lidas (índice absoluto < lidas) de capítulos ≤ ateCap. */
-  compactarLog(ateCap, lidas) { let n = 0; while (n < this.log.length && this.baseLog + n < lidas && this.log[n].cap <= ateCap) n++; this.baseLog += n; return this.log.splice(0, n); }
+  /** Objetivo pelo id: a lista está em ordem de criação (o1, o2…), então a busca é binária. */
+  porId(id) { const n = Number(String(id).slice(1)); let a = 0, b = this.lista.length - 1; while (a <= b) { const m = (a + b) >> 1; const v = Number(this.lista[m].id.slice(1)); if (v === n) return this.lista[m]; if (v < n) a = m + 1; else b = m - 1; } return this.lista.find((x) => x.id === id) || null; }
+  compactarLog(ateCap, lidas) {
+    let n = 0; while (n < this.log.length && this.baseLog + n < lidas && this.log[n].cap <= ateCap) n++; this.baseLog += n; const saem = this.log.splice(0, n);
+    // objetivo encerrado: as tentativas ficam sem o texto (ninguém mais o lê; o capítulo arquivado tem)
+    for (const t of saem) if (FINAIS.has(t.para)) { const g = this.porId(t.id); if (g && FINAIS.has(g.estado) && !g.compacto) { g.tentativas = g.tentativas.map(({ texto, ...x }) => x); g.compacto = true; } }
+    return saem;
+  }
 
   /**
    * Cria um objetivo.

@@ -16,7 +16,7 @@ import { gerador } from './escritor.js';
 import { exporEstado, escalarRng, criarCheckpointer, fabricar } from './serializacao.js';
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
-export const VERSAO_CHECKPOINT = '4.4.0';
+export const VERSAO_CHECKPOINT = '4.5.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario } from './pacotes.js';
 import { criarAplicador } from './aprendizado.js';
@@ -598,6 +598,8 @@ export function* gerarObra(opcoes = {}) {
       for (const [cp, evs] of pags) arquivarPagina('historico', pad(cp), { capitulo: cp, eventos: evs }); }
     const rels = NUC.paginarRelacoes(ate); if (rels.length) { OBS.relacoesPaginadas = (OBS.relacoesPaginadas || 0) + rels.length; arquivarPagina('relacoes', pad(ate), { ateCapitulo: ate, relacoes: rels }); }
     const tObj = E.O.compactarLog(ate, objLidos); const rsm = MEM.compactar(ate); if (tObj.length || rsm.length) arquivarPagina('objetivos', pad(ate), { ateCapitulo: ate, transicoes: tObj, resumos: rsm });
+    const rds = RD.compactar(ate); if (rds.questoes.length || rds.selecoes.length || rds.consequencias.length) arquivarPagina('rede', pad(ate), { ateCapitulo: ate, ...rds });
+    const ags = AG.compactar(ate); const mws = MW.compactar(ate); const afs = AF.compactar(ate); if (ags.acoes.length || ags.aprendizados.length || ags.relacoes.length || mws.length || afs.length) arquivarPagina('personagens', pad(ate), { ateCapitulo: ate, ...ags, memoriasDoMundo: mws, emocoes: afs });
     const ctr = NI.compactar(ate); const cvs = DLG.compactar(ate); if (ctr.length || cvs.length) arquivarPagina('cenas', pad(ate), { ateCapitulo: ate, contratos: ctr, conversas: cvs });
     // capítulos: o texto vai para o armazenamento; na memória fica o que a obra ainda consulta (plano, desfechos, contagens)
     for (; compactadosAte < capitulos.length && capitulos[compactadosAte].numero <= ate; compactadosAte++) {
@@ -1111,7 +1113,7 @@ export function* gerarObra(opcoes = {}) {
     // Fase 5: contrato de cena (estado inicial → transformação realizada)
     const MUNDO_EVT = new Set(['ferir', 'curar', 'morrer', 'abrir', 'fechar', 'acender', 'apagar', 'consequencia', 'interferir', 'mover']); // pegar e largar objetos não contam como mudança do mundo
     let idxMundo = NUC.totalEventos(), nMundo = 0; const contarMundo = () => { for (; idxMundo < NUC.totalEventos(); idxMundo++) if (MUNDO_EVT.has(NUC.eventos[idxMundo].tipo)) nMundo++; return nMundo; };
-    const estadoNarr = (outro) => ({ eventosMundo: contarMundo(), ferido: !!P.G.ferido, energia: P.G.energia, relacao: outro && P[outro] ? JSON.stringify([P.G.rel[outro], P[outro].rel?.G]) : '', conhecimento: P.G.saber.size, pistas: E.mundo.pistas || 0, valencia: AF.valencia('G'), objetivosFechados: E.O.lista.filter((g) => ['concluido', 'frustrado', 'cumprido', 'abandonado'].includes(g.estado)).length, objetivosAbertos: E.O.abertos().length, questoes: RD.questoes.length, interiores: frases.filter((f) => f.tipo === 'interior').length });
+    const estadoNarr = (outro) => ({ eventosMundo: contarMundo(), ferido: !!P.G.ferido, energia: P.G.energia, relacao: outro && P[outro] ? JSON.stringify([P.G.rel[outro], P[outro].rel?.G]) : '', conhecimento: P.G.saber.size, pistas: E.mundo.pistas || 0, valencia: AF.valencia('G'), objetivosFechados: E.O.lista.filter((g) => ['concluido', 'frustrado', 'cumprido', 'abandonado'].includes(g.estado)).length, objetivosAbertos: E.O.abertos().length, questoes: RD.totalQuestoes(), interiores: frases.filter((f) => f.tipo === 'interior').length });
     let contratoAtual = null; let feridoAoAbrir = P.G.ferido; let pistasAoAbrir = E.mundo.pistas || 0;
     const fecharContratoAtual = () => { if (contratoAtual) { NI.fecharContrato(contratoAtual, estadoNarr(contratoAtual.participantes.find((x) => x !== 'G'))); contratoAtual = null; } };
     let centralFeita = false; let pressaoFeita = false;

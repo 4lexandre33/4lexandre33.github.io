@@ -32,14 +32,27 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
   const resumos = []; // consolidação por capítulo
   const trabalho = { cap: 0, cena: null, lugar: null, presentes: [], objetivo: null, tema: null };
   const lembrados = new Set();
+  // v4.5 · P02-F: índice invertido por dono (termo → episódio → frequência) e blocos com cotas superiores por dono —
+  // a recuperação pontua só quem tem termo em comum e os blocos que ainda podem entrar no Top-K; o resultado é o mesmo
+  // da varredura completa (conferido por teste de propriedade). O episódio não guarda mais a lista de termos.
+  const indice = new Map(); // dono → Map(termo → Map(idx → frequência))
+  const blocos = new Map(); // dono → [{ ini, imp, emo, pend, acc, capMax }] (máximos de cada bloco de TAM_BLOCO episódios)
+  const pendentesDe = new Map(); // dono → idx dos episódios pendentes (o canal obrigatório pontua todos)
+  const TAM_BLOCO = 64;
+  const numAcc = (e) => 0.35 + 0.4 * e.importancia + 0.3 * e.emo + 0.1 * e.revisoes;
 
   /** Grava um episódio na memória de quem viveu (e de quem estava junto). */
   function gravar(dono, ep) {
     const i = eps.length;
     const txt = [ep.oque, ep.resultado, ep.lugar, ...(ep.com || []), ep.emocao, ep.tema].filter(Boolean).join(' ');
     const ts = termos(txt);
-    const e = { ...ep, dono, idx: i, termos: ts, len: ts.length, emo: ep.emo ?? RESULT_EMO[ep.resultado] ?? 0.3, importancia: ep.importancia ?? 0.4, revisoes: 0, pendente: !!ep.pendente };
-    eps.push(e); (porDono.get(dono) || porDono.set(dono, []).get(dono)).push(i);
+    const lista = porDono.get(dono) || porDono.set(dono, []).get(dono);
+    const e = { ...ep, dono, idx: i, pos: lista.length, len: ts.length, emo: ep.emo ?? RESULT_EMO[ep.resultado] ?? 0.3, importancia: ep.importancia ?? 0.4, revisoes: 0, pendente: !!ep.pendente };
+    eps.push(e); lista.push(i);
+    const ix = indice.get(dono) || indice.set(dono, new Map()).get(dono); for (const w of ts) { const pw = ix.get(w) || ix.set(w, new Map()).get(w); pw.set(i, (pw.get(i) || 0) + 1); }
+    const bl = blocos.get(dono) || blocos.set(dono, []).get(dono); if (e.pos % TAM_BLOCO === 0) bl.push({ imp: -Infinity, emo: -Infinity, pend: 0, acc: -Infinity, capMax: -Infinity });
+    const B = bl[bl.length - 1]; B.imp = Math.max(B.imp, e.importancia); B.emo = Math.max(B.emo, e.emo); B.pend = Math.max(B.pend, e.pendente ? 1 : 0); B.acc = Math.max(B.acc, numAcc(e)); B.capMax = Math.max(B.capMax, e.cap ?? -Infinity);
+    if (e.pendente) (pendentesDe.get(dono) || pendentesDe.set(dono, []).get(dono)).push(i);
     for (const w of new Set(ts)) df.set(w, (df.get(w) || 0) + 1); somaLen += ts.length;
     return e;
   }
@@ -47,10 +60,9 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
   /** Acessibilidade psicológica: cai com a idade, sobe com importância, emoção e revisões (o fato no mundo não muda). */
   const acessibilidade = (e, cap) => Math.min(1, (0.35 + 0.4 * e.importancia + 0.3 * e.emo + 0.1 * e.revisoes) / (1 + Math.max(0, cap - e.cap) / 60));
 
-  function bm25(qt, e) {
+  function bm25(qt, e, ix = indice.get(e.dono)) {
     const N = eps.length || 1, avg = somaLen / N || 1; let s = 0;
-    const tf = new Map(); for (const w of e.termos) tf.set(w, (tf.get(w) || 0) + 1);
-    for (const w of qt) { const f = tf.get(w); if (!f) continue; const n = df.get(w) || 0; const idf = Math.log(1 + (N - n + 0.5) / (n + 0.5)); s += idf * ((f * (k1 + 1)) / (f + k1 * (1 - b + (b * e.len) / avg))); }
+    for (const w of qt) { const f = ix?.get(w)?.get(e.idx); if (!f) continue; const n = df.get(w) || 0; const idf = Math.log(1 + (N - n + 0.5) / (n + 0.5)); s += idf * ((f * (k1 + 1)) / (f + k1 * (1 - b + (b * e.len) / avg))); }
     return s;
   }
 
@@ -58,20 +70,42 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
    * Recupera os episódios mais relevantes de um personagem para um contexto.
    * contexto: { texto, lugar, presentes, cap, objetivo, minIdade, incluirArquivados }
    */
-  function recuperar(dono, contexto = {}, { limite = 5, pesos: pesosR = pesos } = {}) {
+  function recuperar(dono, contexto = {}, { limite = 5, pesos: pesosR = pesos, varredura = false } = {}) { // varredura: sem poda (referência dos testes)
     const cap = contexto.cap ?? trabalho.cap;
     const qt = termos([contexto.texto, contexto.objetivo, contexto.lugar, ...(contexto.presentes || [])].filter(Boolean).join(' '));
-    const cand = (porDono.get(dono) || []).map((i) => eps[i]).filter((e) => cap - e.cap >= (contexto.minIdade ?? 0) && (contexto.incluirArquivados || !arquivado(e, cap)));
-    const sims = cand.map((e) => bm25(qt, e)); let maxS = 1e-9; for (const v of sims) if (v > maxS) maxS = v; // v6 · BUG-012: sem espalhar 150 mil argumentos
-    const r = cand.map((e, j) => {
+    const passa = (e) => cap - e.cap >= (contexto.minIdade ?? 0) && (contexto.incluirArquivados || !arquivado(e, cap));
+    const pontuar = (e, sim, maxS) => {
       const ctx = (e.lugar && e.lugar === contexto.lugar ? 0.5 : 0) + ((e.com || []).some((x) => (contexto.presentes || []).includes(x)) ? 0.5 : 0);
       const rec = 1 / (1 + Math.max(0, cap - e.cap) / 10);
-      const comp = { sim: sims[j] / maxS, imp: e.importancia, emo: e.emo, ctx, rec, pend: e.pendente ? 1 : 0 };
+      const comp = { sim: sim / maxS, imp: e.importancia, emo: e.emo, ctx, rec, pend: e.pendente ? 1 : 0 };
       const R = Object.entries(pesosR).reduce((s, [k, w]) => s + w * comp[k], 0) * (0.5 + 0.5 * acessibilidade(e, cap));
       return { ep: e, R: +R.toFixed(4), comp };
-    });
-    // v6 · BUG-029: Top-K parcial (sem ordenar todos); BUG-011: canal obrigatório de pendências (promessas, prazos) independente do ranking
+    };
+    // 1) quem tem termo em comum com a consulta: similaridade exata (e o máximo que normaliza)
+    const ix = indice.get(dono); const comTermo = new Set();
+    if (ix) for (const w of qt) for (const i of ix.get(w)?.keys() || []) comTermo.add(i);
+    const sims = new Map(); let maxS = 1e-9; // v6 · BUG-012: sem espalhar 150 mil argumentos
+    for (const i of comTermo) { const e = eps[i]; if (!passa(e)) continue; const v = bm25(qt, e, ix); sims.set(i, v); if (v > maxS) maxS = v; }
+    const r = []; const visto = new Set();
+    const add = (i) => { if (visto.has(i)) return; visto.add(i); const e = eps[i]; if (!passa(e)) return; r.push(pontuar(e, sims.get(i) || 0, maxS)); };
+    for (const i of sims.keys()) add(i);
+    for (const i of pendentesDe.get(dono) || []) add(i); // canal obrigatório: todos os pendentes entram
+    // 2) os demais, do mais novo ao mais velho, por bloco: pula o bloco cuja cota superior não alcança o K-ésimo atual
+    const lista = porDono.get(dono) || []; const bl = blocos.get(dono) || [];
+    const podePodar = !varredura && Object.values(pesosR).every((w) => w >= 0);
     const melhor = (x, y) => y.R - x.R || x.ep.idx - y.ep.idx;
+    let topoParcial = topK(r, limite, melhor);
+    for (let b = bl.length - 1; b >= 0; b--) {
+      const B = bl[b];
+      if (podePodar && topoParcial.length >= limite) {
+        const idade = Math.max(0, cap - B.capMax); const acc = Math.min(1, B.acc / (1 + idade / 60));
+        const cota = ((pesosR.imp || 0) * B.imp + (pesosR.emo || 0) * B.emo + (pesosR.ctx || 0) * 1 + (pesosR.rec || 0) / (1 + idade / 10) + (pesosR.pend || 0) * B.pend) * (0.5 + 0.5 * acc);
+        if (cota + 1e-3 < topoParcial[topoParcial.length - 1].R) continue;
+      }
+      const novos = r.length; for (let p = Math.min(lista.length, (b + 1) * TAM_BLOCO) - 1; p >= b * TAM_BLOCO; p--) add(lista[p]);
+      if (r.length > novos) topoParcial = topK([...topoParcial, ...r.slice(novos)], limite, melhor);
+    }
+    // v6 · BUG-029: Top-K parcial (sem ordenar todos); BUG-011: canal obrigatório de pendências (promessas, prazos) independente do ranking
     const topo = topK(r, limite, melhor);
     const pend = topK(r.filter((x) => x.ep.pendente), Math.max(1, Math.ceil(limite / 3)), melhor);
     for (const x of pend) if (!topo.includes(x)) { const k = topo.length >= limite ? topo.findLastIndex((y) => !y.ep.pendente) : -1; if (k >= 0) topo.splice(k, 1, x); else if (topo.length < limite) topo.push(x); }
@@ -84,7 +118,7 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
     // não conta aqui (o peso dela vai para a similaridade); para consultas do personagem, vale a fórmula padrão
     const r = recuperar(dono, { ...contexto, minIdade: 3 }, { limite: 8, pesos: PESOS_LEMBRANCA }).filter((x) => !lembrados.has(x.ep.idx) && x.ep.importancia >= 0.45 && x.comp.sim >= 0.2);
     if (!r.length || r[0].R < 0.35) return null;
-    const e = r[0].ep; lembrados.add(e.idx); e.revisoes++;
+    const e = r[0].ep; lembrados.add(e.idx); e.revisoes++; const B = blocos.get(e.dono)?.[Math.floor(e.pos / TAM_BLOCO)]; if (B) B.acc = Math.max(B.acc, numAcc(e)); // a revisão aumenta a cota do bloco
     return { ...e, relevancia: r[0].R, porque: r[0].comp };
   }
 
@@ -165,7 +199,7 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
     compactar(ateCap) { let n = 0; while (n < resumos.length - 12 && resumos[n].cap <= ateCap) n++; // os 12 últimos ficam (o resumo da obra os mostra)
       resumosFora += n; return resumos.splice(0, n); }, // v4.4 · BUG-031
     exportar() { const cap = trabalho.cap; return { episodios: eps.length, porPersonagem: Object.fromEntries([...porDono.entries()].map(([k, v]) => [k, v.length])), arquivados: eps.filter((e) => arquivado(e, cap)).length, lembrancas: lembrados.size, lembrancasAntigas: [...lembrados].filter((i) => cap - eps[i].cap >= 10).length, resumos: resumosFora + resumos.length, pesos }; },
-  }, { eps, porDono, df, resumos, trabalho, lembrados, AGG }, { somaLen: [() => somaLen, (x) => { somaLen = x; }], lidosAgg: [() => lidosAgg, (x) => { lidosAgg = x; }], resumosFora: [() => resumosFora, (x) => { resumosFora = x; }] });
+  }, { eps, porDono, df, resumos, trabalho, lembrados, AGG, indice, blocos, pendentesDe }, { somaLen: [() => somaLen, (x) => { somaLen = x; }], lidosAgg: [() => lidosAgg, (x) => { lidosAgg = x; }], resumosFora: [() => resumosFora, (x) => { resumosFora = x; }] });
 }
 
 // ───────── persistência (18) ─────────

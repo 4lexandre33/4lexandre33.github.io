@@ -185,6 +185,17 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, 
   const agenda = []; // ações longas e consequências adiadas
   const filaG = []; // ações que atingem o protagonista e ainda não chegaram ao texto
   const dilemas = []; const aprendizados = []; const acoesLog = [];
+  // v4.5 · BUG-031: registros só do relatório — o que é de capítulos ≤ ateCap vira contagem (ficam os últimos que o relatório mostra)
+  const AF0 = { acoes: 0, acoesPorTipo: {}, sucesso: 0, porNivel: {}, aprendizadosPorTipo: {}, mudancas: 0 };
+  function compactar(ateCap) {
+    const conta = (m, k) => { m[k] = (m[k] || 0) + 1; };
+    const cortar = (l, manter, f) => { let n = 0; while (n < l.length - manter && l[n].cap <= ateCap) n++; const saem = l.splice(0, n); for (const x of saem) f(x); return saem; };
+    return {
+      acoes: cortar(acoesLog, 20, (x) => { AF0.acoes++; conta(AF0.acoesPorTipo, x.acao); conta(AF0.porNivel, x.lod); if (x.sucesso) AF0.sucesso++; }),
+      aprendizados: cortar(aprendizados, 30, (x) => conta(AF0.aprendizadosPorTipo, x.tipo)),
+      relacoes: cortar(historicoRel, 15, () => { AF0.mudancas++; }),
+    };
+  }
   const cacheGOAP = new Map();
   let lidos = 0; const presenca = new Map(); // cap:cena → Set(ids)
   const nucId = (x) => (nucleo ? nucleo.pers(x) : x);
@@ -482,13 +493,14 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, 
       creQueNaoSabem: Object.fromEntries(Object.entries(tom[x.id].naoSabe).map(([b, s]) => [nomeDe(b), [...s]])),
     }));
     const porTipo = (l, k) => l.reduce((m, x) => ((m[x[k]] = (m[x[k]] || 0) + 1), m), {});
+    const soma = (a, b) => { const o = { ...a }; for (const [k, v] of Object.entries(b)) o[k] = (o[k] || 0) + v; return o; };
     return {
-      agentes: ag, acoes: acoesLog.length, acoesPorTipo: porTipo(acoesLog, 'acao'), sucessoAcoes: +(acoesLog.filter((x) => x.sucesso).length / Math.max(1, acoesLog.length)).toFixed(2),
-      porNivel: porTipo(acoesLog, 'lod'), ultimasAcoes: acoesLog.slice(-20), dilemas: dilemas.slice(-15), nDilemas: dilemas.length,
-      aprendizados: aprendizados.slice(-30), aprendizadosPorTipo: porTipo(aprendizados, 'tipo'), mudancasDeRelacao: historicoRel.length, ultimasRelacoes: historicoRel.slice(-15),
+      agentes: ag, acoes: AF0.acoes + acoesLog.length, acoesPorTipo: soma(AF0.acoesPorTipo, porTipo(acoesLog, 'acao')), sucessoAcoes: +((AF0.sucesso + acoesLog.filter((x) => x.sucesso).length) / Math.max(1, AF0.acoes + acoesLog.length)).toFixed(2),
+      porNivel: soma(AF0.porNivel, porTipo(acoesLog, 'lod')), ultimasAcoes: acoesLog.slice(-20), dilemas: dilemas.slice(-15), nDilemas: dilemas.length,
+      aprendizados: aprendizados.slice(-30), aprendizadosPorTipo: soma(AF0.aprendizadosPorTipo, porTipo(aprendizados, 'tipo')), mudancasDeRelacao: AF0.mudancas + historicoRel.length, ultimasRelacoes: historicoRel.slice(-15),
       contraProtagonista: { emFila: filaG.length, agendadas: agenda.length }, crencasFalsasDe2aOrdem: ToM.falsas().slice(0, 12), suspeitas: Object.entries(tom).flatMap(([a, m]) => m.suspeita.map((s) => ({ quem: nomeDe(a), suspeita: `${nomeDe(s.de)} engana ${nomeDe(s.engana)}`, cap: s.cap }))).slice(0, 12),
     };
   }
 
-  return exporEstado({ FABRICAS, A, R, tom, ToM, simular, perceber, interferenciaPara, devolver, noticiaDe, tendenciaResposta, deEnredo, mudarRelacao, custoPara, probPara, planejar: (id, pred) => planejarGOAP(A[id].estado, pred, ACOES_AGENTE, custoPara(id), { cache: cacheGOAP, cacheChave: assinatura(id) }), exportar, historicoRel, dilemas, aprendizados, acoes: acoesLog }, { A, R, historicoRel, tom, agenda, filaG, dilemas, aprendizados, acoesLog, cacheGOAP, presenca, idDe }, { lidos: [() => lidos, (x) => { lidos = x; }], rnd: escalarRng(rnd) });
+  return exporEstado({ compactar, FABRICAS, A, R, tom, ToM, simular, perceber, interferenciaPara, devolver, noticiaDe, tendenciaResposta, deEnredo, mudarRelacao, custoPara, probPara, planejar: (id, pred) => planejarGOAP(A[id].estado, pred, ACOES_AGENTE, custoPara(id), { cache: cacheGOAP, cacheChave: assinatura(id) }), exportar, historicoRel, dilemas, aprendizados, acoes: acoesLog }, { A, R, historicoRel, AF0, tom, agenda, filaG, dilemas, aprendizados, acoesLog, cacheGOAP, presenca, idDe }, { lidos: [() => lidos, (x) => { lidos = x; }], rnd: escalarRng(rnd) });
 }

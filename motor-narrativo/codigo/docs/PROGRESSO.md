@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-13 · v4.5.0 · Especificação mestra v6, incremento 5 (recuperação por índice)
+
+A memória dos personagens passou a ser consultada por índice invertido e blocos com cota superior: o resultado é exatamente o da varredura (teste de propriedade), mais rápido e com menos memória. Mais registros saem da RAM com a janela (agentes, emoções, perguntas narrativas, memórias do mundo). Obra idêntica à v4.4.
+
 ## 2026-12-13 · v4.4.0 · Especificação mestra v6, incremento 4 (janela de memória)
 
 Com `limites.historicoEmMemoria`, o passado sai da memória em todos os subsistemas que a geração não consulta mais (histórico, relações, grafo causal, capítulos, crítica, contratos, conversas, resumos, transições de objetivos), e o texto e o resumo da obra saem iguais. O estado cresce cerca de 70% menos por capítulo. No site, obras com mais de 300 capítulos usam a janela e guardam o passado no IndexedDB. Sem janela, texto e resumo idênticos à v4.2.
