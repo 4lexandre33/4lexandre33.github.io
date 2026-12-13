@@ -1,0 +1,55 @@
+{
+  "energia": {
+    "tipo": "energia amaldiçoada",
+    "tags": [
+      "interior",
+      "emocional",
+      "finita"
+    ]
+  },
+  "magia": {
+    "tipo": "técnicas inatas",
+    "tags": [
+      "herdada",
+      "técnica"
+    ]
+  },
+  "fisica": {
+    "tipo": "terrestre",
+    "tags": [
+      "gravidade",
+      "espaço contínuo"
+    ]
+  },
+  "biologia": {
+    "tipo": "humana",
+    "tags": [
+      "humanos",
+      "maldições"
+    ]
+  },
+  "tecnologia": {
+    "tipo": "contemporânea",
+    "tags": [
+      "eletricidade",
+      "cidade"
+    ]
+  },
+  "cosmologia": {
+    "tipo": "um mundo com fendas",
+    "tags": [
+      "fendas"
+    ]
+  },
+  "dimensoes": {
+    "tipo": "três dimensões",
+    "tags": []
+  },
+  "cronologia": {
+    "tipo": "linear",
+    "tags": [
+      "dias",
+      "estações"
+    ]
+  }
+}

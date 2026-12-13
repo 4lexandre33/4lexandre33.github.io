@@ -1,4 +1,4 @@
-# Limitações conhecidas (v3.5.0)
+# Limitações conhecidas (v4.0.0)
 
 - **O avaliador ainda é automático.** A nota nova pune os erros que os críticos sabem achar (concordância predicativa, diálogo sem resposta ou em eco, elemento repetido, acúmulo de orações). Não mede relevância de cena, coerência psicológica nem qualidade literária. Não houve avaliação humana cega.
 - **Crítico de concordância:** cobre sujeito com artigo + nome (+ locução com preposição) + verbo de ligação + adjetivo biforme conhecido. Concordância em outras posições não é verificada.
@@ -31,6 +31,15 @@
   - São 11 regras de cascata, escritas para este universo.
   - O mistério do mandante usa as pistas fixas do enredo; não há geração de mistérios novos.
   - Salvos da v3.2 não se retomam na v3.3 (o texto mudou).
+- **Motor universal (v4.0):**
+  - Todo pacote usa o esqueleto de enredo do piloto (`"enredo": "piloto"`): os mesmos sete papéis, a mesma trama, com outras palavras, lugares e poderes. Um enredo genérico, que monte a trama a partir das regras e facções do pacote, ainda não existe.
+  - O vocabulário troca termos com concordância só nas palavras vizinhas; um adjetivo predicativo longe do termo ("o clã, que era antigo") não muda de gênero. Os pacotes devem preferir termos de mesmo gênero e número.
+  - Ilhas de Sal tem 3 pontos a menos no avaliador novo que o piloto (84,9 × 87,9), principalmente por trechos repetidos de 3 palavras; no multidimensional empata (92,95 × 93,10).
+  - Multiverso: o inventário do viajante vai para o relatório, mas os objetos não aparecem nas cenas; os objetivos anteriores ficam registrados e o enredo do destino cria os seus.
+  - Paginação tira da RAM só o texto e as frases dos capítulos antigos (cerca de 5%); eventos, memória e agentes continuam crescendo 1,1 MB por capítulo. Mil capítulos no navegador ainda pesam perto de 1 GB.
+  - Orçamento de tempo por capítulo (`msPorCapitulo`) troca reprodutibilidade por tempo: com ele ligado, a obra depende da velocidade da máquina.
+  - O aprendizado não vê a nota interna como verdade; por isso, seguir o leitor pode baixar a nota (rejeitar "como quem" baixou 0,4).
+  - Figurantes com nome e seleção entre candidatos ficaram opcionais porque baixaram a nota no A/B.
 - **Crítica e autorrevisão (v3.5):**
   - A revisão corrige, corta e insere frases curtas; não reescreve cena nem parágrafo inteiro.
   - Vários críticos (psicológico, epistemológico, espacial, canônico) dependem de dados que o piloto quase não produz e quase não disparam; zero violação obrigatória em 80 capítulos também quer dizer que a geração já evita a maioria delas.

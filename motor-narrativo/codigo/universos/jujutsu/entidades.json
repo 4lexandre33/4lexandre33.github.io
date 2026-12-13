@@ -1,0 +1,22 @@
+[
+  {
+    "id": "talisma",
+    "nome": "talismã partido",
+    "tipo": "objeto",
+    "propriedades": [
+      "amaldiçoado"
+    ],
+    "origem": "templo abandonado",
+    "funcao": "pista"
+  },
+  {
+    "id": "livro-contas",
+    "nome": "livro de contas do conselho",
+    "tipo": "objeto",
+    "propriedades": [
+      "segredo"
+    ],
+    "origem": "mansão do clã Gojo",
+    "funcao": "revelação"
+  }
+]

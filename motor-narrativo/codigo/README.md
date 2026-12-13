@@ -690,6 +690,16 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.0 · Motor universal (Fase 8 da especificação v4)
+
+- **Universos em pacote.** O conteúdo de cada universo mora em `universos/<id>/` (dez arquivos JSON). O motor confere o pacote e diz exatamente o que falta. Dá para carregar um pacote seu no site.
+- **Um segundo universo, original:** Ilhas de Sal. O piloto continua saindo igual, palavra por palavra.
+- **Multiverso.** O protagonista atravessa para outro universo levando quem é, o que sabe, o que sente e os poderes. Cada poder passa pelas regras do mundo novo: funciona, enfraquece, muda ou não funciona, e o texto conta isso.
+- **Cânone.** Os eventos canônicos do pacote são conferidos; dá para pedir mais ou menos fidelidade.
+- **Aprende com você.** Marque frases com 👍 ou 👎 e corrija trechos. Com evidência suficiente, o motor deixa de usar a construção de que você não gosta e aplica as suas correções. A nota interna dele não ensina nada sozinha.
+- **Ideias.** Combinações novas de quem, o quê, onde e com que obstáculo, sempre dentro das regras do mundo.
+- **Obras longas e transparentes.** Limites configuráveis, capítulos antigos fora da memória, salvamento periódico, geração em segundo plano, tempo por fase, por que cada frase candidata foi recusada e o rastreio de qualquer frase até o acontecimento e a causa.
+
 ## v3.5 · Crítica e autorrevisão (Fase 7 da especificação v4)
 
 - **24 críticos.** Cada problema encontrado diz o que é, onde está, por que importa, como corrigir e quanto pesa.

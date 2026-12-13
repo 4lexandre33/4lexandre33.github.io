@@ -1,0 +1,23 @@
+{
+  "tecnicas": {
+    "G": [
+      { "nome": "a Calmaria", "tipo": "defesa", "custo": 8, "efeito": "tudo que vinha na direção dele perdia o embalo, como barco em mar parado, até parar a um palmo", "sistema": "maré interior" },
+      { "nome": "o Repuxo", "tipo": "ataque", "custo": 14, "efeito": "a água do ar se torcia e puxava tudo para um ponto", "sistema": "maré interior" },
+      { "nome": "a Arrebentação", "tipo": "ataque", "custo": 18, "efeito": "uma onda invisível estourava e jogava longe o que estivesse na frente", "sistema": "maré interior" },
+      { "nome": "os Olhos de Sal", "tipo": "percepcao", "custo": 4, "efeito": "cada fio de maré ao redor ficava visível, como correnteza desenhada no ar", "sistema": "maré interior" }
+    ],
+    "A": [
+      { "nome": "um afogado chamado de volta", "tipo": "ataque", "custo": 10, "efeito": "uma forma encharcada subiu da sombra dele e avançou", "sistema": "maré interior" },
+      { "nome": "um cardume de assombrações", "tipo": "ataque", "custo": 14, "efeito": "dezenas de vultos molhados encheram o ar", "sistema": "maré interior" }
+    ],
+    "A2": [
+      { "nome": "um arpão sem maré", "tipo": "ataque", "custo": 0, "efeito": "o golpe veio rápido demais para olhos comuns", "sistema": "força física" },
+      { "nome": "um ataque pelas costas", "tipo": "ataque", "custo": 0, "efeito": "ele surgiu atrás, sem deixar rastro de maré", "sistema": "força física" }
+    ],
+    "inimigo": [
+      { "nome": "mãos de lodo", "tipo": "ataque", "custo": 0, "efeito": "mãos de lodo agarraram o ar onde ele estava um segundo antes", "sistema": "maré interior" },
+      { "nome": "um lamento de afogado", "tipo": "ataque", "custo": 0, "efeito": "um gemido grave fez o chão tremer", "sistema": "maré interior" }
+    ]
+  },
+  "inimigoGenerico": ["a assombração", "o afogado", "a criatura"]
+}

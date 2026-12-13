@@ -1,0 +1,148 @@
+[
+  {
+    "id": "G",
+    "nome": "Gojo",
+    "genero": "m",
+    "papel": "protagonista",
+    "excecoes": [
+      {
+        "id": "seis-olhos",
+        "permite": [
+          "perceber",
+          "ler"
+        ],
+        "contra": [
+          "escuro"
+        ],
+        "porque": "os Seis Olhos não precisavam de luz"
+      }
+    ],
+    "apelidos": [
+      "Satoru",
+      "o garoto de cabelos brancos",
+      "o herdeiro dos Gojo"
+    ],
+    "tracos": [
+      "debochado",
+      "curioso",
+      "protetor"
+    ],
+    "metas": [
+      "ficar mais forte",
+      "esconder quem ele é",
+      "proteger quem gosta",
+      "fundar algo seu"
+    ],
+    "voz": "debochado",
+    "protegido": true
+  },
+  {
+    "id": "M",
+    "nome": "Yaga",
+    "genero": "m",
+    "papel": "mentor",
+    "apelidos": [
+      "o professor",
+      "o diretor do colégio"
+    ],
+    "tracos": [
+      "severo",
+      "justo"
+    ],
+    "metas": [
+      "formar feiticeiros"
+    ],
+    "voz": "severo",
+    "protegido": true
+  },
+  {
+    "id": "B",
+    "nome": "Shoko",
+    "genero": "f",
+    "papel": "aliado",
+    "apelidos": [
+      "a curandeira"
+    ],
+    "tracos": [
+      "calma",
+      "irônica"
+    ],
+    "metas": [
+      "curar quem chega ferido"
+    ],
+    "voz": "seco",
+    "protegido": true
+  },
+  {
+    "id": "B2",
+    "nome": "Megumi",
+    "genero": "m",
+    "papel": "aliado",
+    "apelidos": [
+      "o menino das sombras"
+    ],
+    "tracos": [
+      "sério",
+      "leal"
+    ],
+    "metas": [
+      "proteger a irmã"
+    ],
+    "voz": "seco",
+    "protegido": true
+  },
+  {
+    "id": "A",
+    "nome": "Geto",
+    "genero": "m",
+    "papel": "antagonista",
+    "apelidos": [
+      "o monge"
+    ],
+    "tracos": [
+      "calmo",
+      "manipulador"
+    ],
+    "metas": [
+      "mudar o mundo dos feiticeiros",
+      "atrair Gojo para o seu lado"
+    ],
+    "voz": "calmo",
+    "protegido": true
+  },
+  {
+    "id": "A2",
+    "nome": "Toji",
+    "genero": "m",
+    "papel": "antagonista",
+    "apelidos": [
+      "o assassino sem energia"
+    ],
+    "tracos": [
+      "frio",
+      "pragmático"
+    ],
+    "metas": [
+      "cumprir o contrato"
+    ],
+    "voz": "frio",
+    "protegido": true
+  },
+  {
+    "id": "X",
+    "nome": "Kiyoshi",
+    "genero": "m",
+    "papel": "figurante",
+    "apelidos": [
+      "o velho ancião"
+    ],
+    "tracos": [
+      "desconfiado",
+      "ambicioso"
+    ],
+    "metas": [
+      "controlar o herdeiro"
+    ],
+    "voz": "formal"
+  }
+]

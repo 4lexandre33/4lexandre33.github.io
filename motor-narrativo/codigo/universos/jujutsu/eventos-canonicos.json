@@ -1,0 +1,23 @@
+[
+  {
+    "id": "despertar-seis-olhos",
+    "cap": 2,
+    "cena": "percepcao",
+    "descricao": "o herdeiro percebe o mundo pelos Seis Olhos",
+    "obrigatorio": true
+  },
+  {
+    "id": "primeira-maldicao",
+    "cap": 4,
+    "cena": "luta",
+    "descricao": "a primeira maldição atravessa o caminho dele",
+    "obrigatorio": false
+  },
+  {
+    "id": "primeira-fenda",
+    "cap": 10,
+    "cena": "portal",
+    "descricao": "uma fenda no ar mostra que existe algo além deste mundo",
+    "obrigatorio": false
+  }
+]

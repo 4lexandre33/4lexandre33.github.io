@@ -1,0 +1,5 @@
+[
+  { "id": "casa-valadares", "nome": "casa Valadares", "tipo": "família", "membros": ["G", "X"], "objetivo": "manter o poder da casa através do herdeiro" },
+  { "id": "escola", "nome": "escola das marés", "tipo": "escola", "membros": ["M", "B", "B2"], "objetivo": "formar navegantes" },
+  { "id": "devotos", "nome": "devotos do pregador", "tipo": "seita", "membros": ["A"], "objetivo": "mudar o mundo dos navegantes" }
+]

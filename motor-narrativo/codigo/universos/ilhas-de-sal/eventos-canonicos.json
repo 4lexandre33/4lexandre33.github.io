@@ -1,0 +1,4 @@
+[
+  { "id": "despertar-olhos", "cap": 2, "cena": "percepcao", "descricao": "o herdeiro enxerga a maré pelos Olhos de Sal", "obrigatorio": true },
+  { "id": "primeiro-afogado", "cap": 4, "cena": "luta", "descricao": "a primeira assombração cruza o caminho dele", "obrigatorio": false }
+]

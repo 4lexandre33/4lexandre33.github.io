@@ -1,0 +1,31 @@
+{
+  "plano": null,
+  "misterio": {
+    "id": "mandante",
+    "pergunta": "quem pagou o assassino",
+    "verdade": "X",
+    "textoVerdade": "o mandante era o conselheiro Anselmo",
+    "pistas": [
+      [
+        "uma marca de mão queimada na pedra do templo",
+        "alguém sem energia amaldiçoada esteve ali, e isso só um homem conseguia"
+      ],
+      [
+        "um recibo de casa de penhores com um nome falso",
+        "o assassino tinha recebido adiantado, em dinheiro vivo"
+      ],
+      [
+        "um selo de cera com o brasão de um ramo do próprio clã",
+        "o dinheiro tinha saído de dentro da família"
+      ],
+      [
+        "uma carta queimada pela metade, com a caligrafia de um ancião",
+        "só três pessoas na mansão escreviam daquele jeito"
+      ],
+      [
+        "o livro de contas do conselho, com uma retirada sem explicação",
+        "o mandante era o ancião Kiyoshi"
+      ]
+    ]
+  }
+}

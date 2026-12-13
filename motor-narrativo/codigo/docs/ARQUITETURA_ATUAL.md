@@ -30,6 +30,13 @@ Fluxo principal: `gerarObra(opcoes)` em `engine/src/obra.js`. É um gerador que 
 | `pontuacao.js` (v3.5) | Nota em 9 dimensões com motivos e teto, estragos, calibração | Funções puras |
 | `revisao.js` (v3.5) | Revisão em 15 passagens com reavaliação e reversão; seleção entre candidatos | Funções puras (por capítulo) |
 | `dados/calibracao.js` (v3.5) | Pesos calibrados, AUCs e validação (gerado por `tools/calibrar.mjs`) | Constante |
+| `pacotes.js` (v4.0) | Formato, validação e carregamento de pacotes de universo; vocabulário com concordância | Funções puras (vocabulário por obra) |
+| `dados/pacotes.js` (v4.0) | Pacotes embutidos (gerado de `universos/<id>/*.json` por `tools/construir-pacotes.mjs`) | Constante |
+| `multiverso.js` (v4.0) | Viajante entre universos, compatibilidade por eixo, adaptação de técnicas, fidelidade canônica | Funções puras |
+| `aprendizado.js` (v4.0) | Avaliações, correções, bandit, camadas global e obra, aplicador | Funções puras sobre JSON versionado |
+| `criatividade.js` (v4.0) | Composição validada, analogia, novidade, nomes e conteúdo procedural | Funções puras |
+| `limites.js` (v4.0) | Limites e orçamento, LRU | Constante e fábrica |
+| `observabilidade.js` (v4.0) | Rastreio de uma frase até evento, agente, causas, realização e críticos | Função pura sobre a obra |
 | `criticos.js` (novo) | Concordância, diálogo, descrição: ocorrências estruturadas | Sem estado; tabelas imutáveis |
 | `qualidade.js` | Medidas contra a faixa humana + críticos + teto por erro grave | Sem estado |
 | `combinacoes.js` | Léxico combinatório | Cache imutável depois de carregado |

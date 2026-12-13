@@ -1656,3 +1656,80 @@ describe('v3.5 · crítica e autorrevisão (Fase 7)', async () => {
     expect(s.critica.revisao.rodadas).toBe(0);
   }, 300000);
 });
+
+describe('v4.0 · motor universal (Fase 8)', async () => {
+  const M8 = await import('../src/index.js');
+  it('pacotes: os dois embutidos são válidos; pacote quebrado dá mensagens claras com arquivo e caminho', () => {
+    for (const [id, p] of Object.entries(M8.PACOTES)) expect(M8.validarPacote(p), id).toEqual([]);
+    const ruim = structuredClone(M8.PACOTES.jujutsu); ruim.personagens[0].genero = 'x'; delete ruim.regras.fisica; ruim.vocabulario.lugaresPorCena.luta = ['lugar que não existe'];
+    const e = M8.validarPacote(ruim);
+    expect(e.some((x) => x.arquivo === 'personagens.json' && /gênero/.test(x.mensagem))).toBe(true);
+    expect(e.some((x) => x.arquivo === 'regras.json' && x.caminho === 'fisica')).toBe(true);
+    expect(e.some((x) => /não existe em lugares.json/.test(x.mensagem))).toBe(true);
+    expect(() => M8.carregarPacote(ruim)).toThrow(/inválido/);
+  });
+  it('vocabulário troca termos com concordância de gênero', () => {
+    const V = M8.criarVocabulario({ termos: { clã: { t: 'casa', g0: 'm', g: 'f' }, Infinito: { t: 'Calmaria', g0: 'm', g: 'f' }, Gojo: { t: 'Tomé' } } });
+    expect(V.adaptar('O clã inteiro sabia do Infinito de Gojo.')).toBe('A casa inteira sabia da Calmaria de Tomé.');
+    expect(V.adaptar('Ninguém deste clã viu o próprio clã ruir.')).toBe('Ninguém desta casa viu a própria casa ruir.');
+  });
+  it('outro universo escreve sem vazar termos do piloto; o piloto sai igual com ou sem pacote explícito', () => {
+    const o = M8.escreverObra({ capitulos: 2, semente: 'u40', universo: 'ilhas-de-sal' });
+    expect(o.capitulos.map((c) => c.texto).join(' ')).not.toMatch(/Gojo|Yaga|Kiyoshi|\bclã|maldiç|amaldiçoad|Infinito|Seis Olhos|mansão|tatame/);
+    const a = M8.escreverObra({ capitulos: 1, semente: 'u40' }); const b = M8.escreverObra({ capitulos: 1, semente: 'u40', pacote: M8.PACOTES.jujutsu });
+    expect(b.capitulos[0].texto).toBe(a.capitulos[0].texto);
+  }, 300000);
+  it('multiverso: o viajante leva identidade, saber e relações; poderes passam pelas regras de compatibilidade', () => {
+    const o1 = M8.escreverObra({ capitulos: 2, semente: 'mv40' }); const v = o1.viajante();
+    expect(v.identidade.nome).toBe('Gojo'); expect(v.habilidades.length).toBe(4);
+    const va = M8.adaptarViajante(v, M8.UNIVERSOS['ilhas-de-sal']);
+    expect(va.relatorio.habilidades.every((h) => ['funciona', 'enfraquecida', 'convertida', 'bloqueada'].includes(h.estado) && h.motivo)).toBe(true);
+    const bloq = M8.adaptarTecnica({ nome: 'x', tipo: 'ataque', custo: 5, efeito: 'y', sistema: 'chakra' }, { regras: { energia: { tipo: 'chakra', tags: ['vital'] } } }, { nome: 'Z', regras: { energia: { tipo: 'mana', tags: ['arcana'] } } });
+    expect(bloq.estado).toBe('bloqueada');
+    const o2 = M8.escreverObra({ capitulos: 1, semente: 'mv41', universo: 'ilhas-de-sal', viajante: va });
+    expect(o2.capitulos[0].texto).toMatch(/Gojo atravessou a fenda/); expect(o2.capitulos[0].texto).not.toMatch(/Tomé/);
+    expect(o2.multiverso.viajante).toBe('Gojo');
+  }, 300000);
+  it('cânone: fidelidade alta põe o evento obrigatório no plano; o relatório separa aconteceu, adiado e não aconteceu', () => {
+    const plano = [{ titulo: 'a', cenas: ['treino'] }, { titulo: 'b', cenas: ['treino', 'pausa'] }];
+    const r = M8.aplicarCanoneAoPlano(plano, [{ id: 'e', cap: 2, cena: 'percepcao', obrigatorio: true, descricao: 'd' }], 0.9);
+    expect(r.inseridos).toBe(1); expect(plano[1].cenas).toContain('percepcao');
+    const c = M8.avaliarCanone([{ id: 'e', cap: 1, cena: 'luta', descricao: 'd' }], [{ numero: 1, plano: ['treino'] }, { numero: 2, plano: ['luta'] }]);
+    expect(c.eventos[0].estado).toBe('adiado'); expect(c.divergencias).toBe(1);
+  });
+  it('aprendizado: só evidência humana rejeita construção; correção confirmada vira regra; versão sobe', () => {
+    let c = M8.configVazia('obra');
+    const neg = ['Ele bateu na mesa como quem treina.', 'Ela olhou como quem sabe.', 'Ele riu como quem perdeu.', 'Ela saiu como quem foge.'].map((t) => ({ texto: t, tipo: 'acao', nota: -1 }));
+    const pos = ['Ele bateu na mesa.', 'Ela olhou pela janela.', 'O vento soprava.'].map((t) => ({ texto: t, tipo: 'acao', nota: 1 }));
+    c = M8.registrarAvaliacoes(c, [...neg, ...pos]);
+    expect(M8.construcoesRejeitadas(c).map((x) => x.bigrama)).toEqual(['como quem']);
+    c = M8.registrarCorrecoes(c, [{ antes: 'De repente, ele riu.', depois: 'De súbito, ele riu.', confirmada: true }]);
+    expect(M8.regrasValidas(c).length).toBe(1); expect(c.versao).toBe(2);
+    const sóCriticos = M8.registrarCriticas(M8.configVazia(), Array.from({ length: 50 }, () => ({ codigo: 'LEX-REPETIDA', frase: 0 })), [{ texto: 'x como quem y', tipo: 'acao' }]);
+    expect(M8.construcoesRejeitadas(sóCriticos)).toEqual([]);
+    const A = M8.criarAplicador(c); expect(A.filtrar('Ele olhou como quem sabe.', { tipo: 'acao' }).ok).toBe(false); expect(A.filtrar('De repente, choveu.', {}).texto).toBe('De súbito, choveu.');
+    const g = M8.promover(M8.configVazia('global'), c); expect(M8.regrasValidas(g).length).toBe(1);
+  });
+  it('criatividade: composição respeita as regras do mundo e novidade de situação inválida é zero', () => {
+    const P = { G: { nome: 'G', papel: 'protagonista', vivo: true }, A: { nome: 'A', papel: 'antagonista', vivo: true }, D: { nome: 'D', papel: 'aliado', vivo: false } };
+    const U = { lugares: [{ nome: 'casa', amb: ['casa'] }, { nome: 'campo', amb: ['campo'] }], tecnicas: { G: [{ tipo: 'defesa' }] } };
+    const r = M8.compor({ P, U, rnd: (() => { let a = 3; return () => { a = (a * 16807) % 2147483647; return a / 2147483647; }; })(), n: 3 });
+    for (const s of r.situacoes) expect(M8.validarSituacao(s, { P, U })).toEqual([]);
+    expect(r.situacoes.every((s) => s.agente !== 'D' && s.alvo !== 'D')).toBe(true);
+    expect(M8.novidade({ agente: 'D', acao: 'treinar', amb: 'campo', obstaculo: 'x', consequencia: 'y' }, [], { P, U })).toBe(0);
+    const nome = M8.gerarNome({ silabas: ['ma', 'ri', 'na', 'be', 'to', 'ca'], finais: ['o', 'a'] }, { rnd: () => 0.3, ehPalavra: (w) => w === 'naco' });
+    expect(nome).toMatch(/^\p{Lu}\p{Ll}+$/u);
+  });
+  it('limites, paginação, salvamento leve e rastreio; texto igual com limites padrão', () => {
+    expect(M8.validarLimites({ larguraFeixe: 0 }).erros.length).toBe(1); expect(M8.validarLimites({ foo: 1 }).erros[0]).toMatch(/desconhecido/);
+    const snaps = [], arq = [];
+    const o = M8.escreverObra({ capitulos: 3, semente: 'l40', limites: { capitulosEmMemoria: 1, snapshotACada: 2 }, aoSnapshot: (s) => snaps.push(s), arquivar: (c) => arq.push(c.numero) });
+    const ref = M8.escreverObra({ capitulos: 3, semente: 'l40' });
+    expect(o.observabilidade.hashes).toEqual(ref.observabilidade.hashes);
+    expect(arq).toEqual([1, 2]); expect(o.capitulos[0].arquivado).toBe(true); expect(snaps.length).toBe(1);
+    const it2 = M8.retomarObra(snaps[0], M8.gerarObra); let r, n = 0; while (!(r = it2.next()).done) n++; expect(n).toBe(1);
+    const i = ref.capitulos[1].frases.findIndex((f) => f.ev && f.quem);
+    const t = M8.rastrear(ref, 2, i); expect(t.eventos.length).toBeGreaterThan(0); expect(t.agente).toBeTruthy(); expect(t.realizacao.tipo).toBeTruthy();
+    expect(Object.keys(ref.observabilidade.rejeicoesPorMotivo).length).toBeGreaterThan(2);
+  }, 400000);
+});

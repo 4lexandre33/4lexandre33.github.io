@@ -1,0 +1,87 @@
+{
+  "tecnicas": {
+    "G": [
+      {
+        "nome": "o Infinito",
+        "tipo": "defesa",
+        "custo": 8,
+        "efeito": "tudo que se aproximava ficava mais lento, até parar a um palmo dele",
+        "sistema": "energia amaldiçoada"
+      },
+      {
+        "nome": "o Azul",
+        "tipo": "ataque",
+        "custo": 14,
+        "efeito": "o espaço se dobrava e puxava tudo para um ponto",
+        "sistema": "energia amaldiçoada"
+      },
+      {
+        "nome": "o Vermelho",
+        "tipo": "ataque",
+        "custo": 18,
+        "efeito": "uma força de repulsão arremessava o que estivesse na frente",
+        "sistema": "energia amaldiçoada"
+      },
+      {
+        "nome": "os Seis Olhos",
+        "tipo": "percepcao",
+        "custo": 4,
+        "efeito": "cada fio de energia ao redor ficava visível, como um mapa vivo",
+        "sistema": "energia amaldiçoada"
+      }
+    ],
+    "A": [
+      {
+        "nome": "uma maldição invocada",
+        "tipo": "ataque",
+        "custo": 10,
+        "efeito": "uma criatura saiu da sombra dele e avançou",
+        "sistema": "energia amaldiçoada"
+      },
+      {
+        "nome": "um enxame de maldições menores",
+        "tipo": "ataque",
+        "custo": 14,
+        "efeito": "dezenas de formas escuras encheram o ar",
+        "sistema": "energia amaldiçoada"
+      }
+    ],
+    "A2": [
+      {
+        "nome": "uma lâmina amaldiçoada",
+        "tipo": "ataque",
+        "custo": 0,
+        "efeito": "o golpe veio rápido demais para os olhos comuns",
+        "sistema": "energia amaldiçoada"
+      },
+      {
+        "nome": "um ataque pelas costas",
+        "tipo": "ataque",
+        "custo": 0,
+        "efeito": "ele surgiu atrás, sem deixar rastro de energia",
+        "sistema": "energia amaldiçoada"
+      }
+    ],
+    "inimigo": [
+      {
+        "nome": "garras escuras",
+        "tipo": "ataque",
+        "custo": 0,
+        "efeito": "garras rasgaram o ar onde ele estava um segundo antes",
+        "sistema": "energia amaldiçoada"
+      },
+      {
+        "nome": "um grito amaldiçoado",
+        "tipo": "ataque",
+        "custo": 0,
+        "efeito": "um som estridente fez o chão vibrar",
+        "sistema": "energia amaldiçoada"
+      }
+    ]
+  },
+  "inimigoGenerico": [
+    "a maldição",
+    "o espírito amaldiçoado",
+    "a criatura"
+  ]
+}

@@ -1,0 +1,9 @@
+[
+  { "id": "G", "nome": "Tomé", "genero": "m", "papel": "protagonista", "excecoes": [{ "id": "olhos-de-sal", "permite": ["perceber", "ler"], "contra": ["escuro"], "porque": "os Olhos de Sal enxergavam a maré nas coisas, com luz ou sem ela" }], "apelidos": ["Tomezinho", "o menino de olhos cinzentos", "o herdeiro dos Valadares"], "tracos": ["debochado", "curioso", "protetor"], "metas": ["ficar mais forte", "esconder quem ele é", "proteger quem gosta", "fundar algo seu"], "voz": "debochado", "protegido": true },
+  { "id": "M", "nome": "Bento", "genero": "m", "papel": "mentor", "apelidos": ["o mestre de quilha", "o diretor da escola"], "tracos": ["severo", "justo"], "metas": ["formar navegantes"], "voz": "severo", "protegido": true },
+  { "id": "B", "nome": "Iara", "genero": "f", "papel": "aliado", "apelidos": ["a benzedeira"], "tracos": ["calma", "irônica"], "metas": ["curar quem chega ferido"], "voz": "seco", "protegido": true },
+  { "id": "B2", "nome": "Caio", "genero": "m", "papel": "aliado", "apelidos": ["o menino da névoa"], "tracos": ["sério", "leal"], "metas": ["proteger a irmã"], "voz": "seco", "protegido": true },
+  { "id": "A", "nome": "Severo", "genero": "m", "papel": "antagonista", "apelidos": ["o pregador"], "tracos": ["calmo", "manipulador"], "metas": ["mudar o mundo dos navegantes", "atrair Tomé para o seu lado"], "voz": "calmo", "protegido": true },
+  { "id": "A2", "nome": "Brás", "genero": "m", "papel": "antagonista", "apelidos": ["o matador sem maré"], "tracos": ["frio", "pragmático"], "metas": ["cumprir o contrato"], "voz": "frio", "protegido": true },
+  { "id": "X", "nome": "Anselmo", "genero": "m", "papel": "figurante", "apelidos": ["o velho conselheiro"], "tracos": ["desconfiado", "ambicioso"], "metas": ["controlar o herdeiro"], "voz": "formal" }
+]

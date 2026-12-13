@@ -328,6 +328,18 @@ button.chip[aria-pressed=true]{background:var(--acc);color:var(--bg)}
         <label title="Modelo de linguagem de trigramas (contagens de corpora do português, 4 MB): escolhe entre realizações alternativas. Experimental: nas medições, deixou a escolha mais típica e baixou a nota em 0,4."><input type="checkbox" id="obLM"> modelo de linguagem (experimental)</label>
         <label title="O gênero muda as exceções às regras (fábula: animais falam; terror: os mortos não descansam)">Gênero <select id="obGen"><option value="realista">realista</option><option value="fantasia">fantasia</option><option value="fabula">fábula</option><option value="terror">terror</option><option value="ficcao">ficção científica</option></select></label>
         <label title="Escolha do autor: como termina o arco do assassino contratado">Destino de Toji <select id="obToji"><option value="derrota">derrota</option><option value="tregua">trégua</option><option value="conversao">vira aliado</option></select></label>
+        <details id="obAvancado" style="flex-basis:100%;margin:6px 0"><summary><b>Configuração avançada</b> — universo em pacote, limites, cânone, aprendizado, segundo plano</summary>
+          <div class="manip" style="margin-top:6px">
+            <label class="bt" style="cursor:pointer" title="Um arquivo JSON com um campo por arquivo do pacote (manifesto, personagens, lugares, poderes, regras, vocabulario…)">Carregar pacote de universo (.json)<input type="file" id="obPacote" accept=".json,application/json" hidden></label>
+            <label title="0 = o enredo do motor decide; 0,5 = eventos canônicos obrigatórios entram no capítulo previsto; 0,9 = todos">Fidelidade ao cânone <select id="obCanone"><option value="0.5">média</option><option value="0">livre</option><option value="0.9">alta</option></select></label>
+            <label title="Usa as avaliações e correções que você deu (aba Aprendizado da obra)"><input type="checkbox" id="obApr"> usar o que aprendi</label>
+            <label title="Figurante que volta pela terceira vez ganha nome no estilo do universo. Opcional: no teste A/B baixou a nota (87,94 → 87,69)"><input type="checkbox" id="obNomes"> figurantes com nome</label>
+            <label title="Gera vários candidatos e escolhe pelo sentido. Opcional: no teste A/B piorou a diversidade"><input type="checkbox" id="obSelCand"> seleção entre candidatos</label>
+            <label title="Gera num Web Worker: a página não trava. O texto sai igual (mesma semente); os painéis que consultam a obra em memória (por quê?, memória, rastrear) ficam indisponíveis"><input type="checkbox" id="obWorker"> gerar em segundo plano</label>
+          </div>
+          <div class="manip" style="margin-top:4px" id="obLimites"></div>
+          <p class="mut" id="obPacoteMsg" style="margin:4px 0 0"></p>
+        </details>
         <button class="bt" type="button" id="obGo">Escrever a obra</button>
         <button class="bt" type="button" id="obParar" disabled>Parar</button>
         <button class="bt" type="button" id="obUltima">Abrir a última obra guardada</button>
@@ -1293,6 +1305,14 @@ function escreverObraTela() {
   if (N > 300) op.leve = true;
   op.distanciaNarrativa = Number($('obDist')?.value || 0.4);
   if ($('obLM')?.checked) { op.usarModelo = true; $('obOut').innerHTML = '<p class="mut" id="obProg">Carregando o modelo de linguagem (4 MB)…</p>'; carregarModeloSite().then(() => rodarGerador(gerarComModelo(op), op, N, [])); return; }
+  // v4.0: pacote carregado, limites, cânone, aprendizado, conteúdo novo, seleção, segundo plano
+  const uni = $('obUni').value; if (uni.startsWith('pacote:')) { op.pacote = PACOTES_EXTRA[uni.slice(7)]; delete op.universo; }
+  const lim = lerLimites(); if (Object.keys(lim).length) op.limites = lim;
+  op.fidelidadeCanonica = Number($('obCanone')?.value ?? 0.5);
+  if ($('obApr')?.checked) op.aprendizado = aprGlobal();
+  if ($('obNomes')?.checked) op.figurantesNomeados = true;
+  if ($('obSelCand')?.checked) op.selecaoCandidatos = true;
+  if ($('obWorker')?.checked && gerarNoWorker(op, N)) return;
   rodarGerador(M.gerarObra(op), op, N, []);
 }
 /* Fase 6: modelo de linguagem opcional (trigramas, Kneser-Ney), carregado sob demanda e treinável com um texto do usuário */
@@ -1363,6 +1383,9 @@ function montarObra(o, ms) {
       ${o.afeto?.saga?.livros?.length ? `<details open><summary><b>Saga</b> — livros, dilemas, oponentes e tramas paralelas</summary>${painelSaga(o)}</details>` : ''}
       ${o.arco?.desfechos ? `<details${o.arco.alvo ? ' open' : ''}><summary><b>Arco emocional</b> — ${o.arco.alvo ? 'pedido: ' + esc(M.FORMAS[o.arco.alvo].nome) + ' · ' : ''}lido no texto: ${esc(o.arco.texto.nome || '—')}</summary>${painelArco(o)}</details>` : ''}
       ${o.narrador ? `<details><summary><b>Funções do narrador</b> — representar, interiorizar, expor e as demais</summary>${painelFuncoes(o)}</details>` : ''}
+      ${o.observabilidade ? `<details><summary><b>Observabilidade</b> — tempo por fase, rejeições com motivo, memória, rastrear uma frase</summary>${painelObservabilidade(o)}</details>` : ''}
+      ${o.canone || o.multiverso ? `<details><summary><b>Universo, multiverso e cânone</b> — pacote, viagem entre universos, eventos canônicos, ideias</summary>${painelUniverso(o)}</details>` : ''}
+      <details><summary><b>Aprendizado</b> — avalie frases e corrija; a próxima obra usa o que você ensinou</summary>${painelAprendizado(o)}</details>
       ${o.critica ? `<details><summary><b>Crítica e revisão</b> — 24 críticos, nota em 9 dimensões com motivos, restrições obrigatórias, revisão em passagens, calibração</summary>${painelCritica(o)}</details>` : ''}
       ${o.linguagem ? `<details><summary><b>Linguagem</b> — diálogo com estado e voz de cada personagem, conectivos pela relação, correferência, repetição de sentido, colocações, ponto de vista</summary>${painelLinguagem(o)}</details>` : ''}
       ${o.narrativa ? `<details><summary><b>Inteligência narrativa</b> — ritmo, plano de cada capítulo (HTN), contratos de cena, preparação e pagamento, mistérios, causas e consequências</summary>${painelNarrativa(o)}</details>` : ''}
@@ -1440,7 +1463,7 @@ function montarObra(o, ms) {
       a0.download = `obra-${$('obSem').value || 'semente'}.md`;
       document.body.appendChild(a0); a0.click(); a0.remove();
     });
-    mostrar();
+    mostrar(); try { ligarFase8(o); } catch (e) { console.warn('fase 8', e); } // v4.0
   }
 }
 /** Painel de objetivos: por dono e escala, com estado e histórico (quer × precisa × prometeu). */
@@ -1585,6 +1608,76 @@ function painelRede(o) {
     <details><summary>Pendências ainda abertas</summary><ul style="font-size:12px;padding-left:18px">${Q.emAberto.map((x) => `<li>cap. ${x.cap}: ${esc(x.pergunta)}</li>`).join('') || '<li>—</li>'}</ul></details>`;
 }
 /** Fase 6: linguagem — diálogos, voz, discurso, correferência, diversidade semântica, colocações, focalização. */
+/* ---------- v4.0 · Fase 8: universo em pacote, limites, multiverso, aprendizado, observabilidade ---------- */
+const PACOTES_EXTRA = {};
+function opcoesUniverso() {
+  const sel = $('obUni'); if (!sel) return; const atual = sel.value;
+  sel.innerHTML = Object.entries(M.UNIVERSOS).map(([id, u]) => `<option value="${esc(id)}">${esc(u.nome)}${id === 'jujutsu' ? ' (piloto)' : ''}</option>`).join('') + Object.entries(PACOTES_EXTRA).map(([id, p]) => `<option value="pacote:${esc(id)}">${esc(p.manifesto.nome)} (carregado)</option>`).join('');
+  if ([...sel.options].some((o) => o.value === atual)) sel.value = atual;
+}
+function montarLimites() {
+  const box = $('obLimites'); if (!box) return;
+  const nomes = { larguraFeixe: 'largura da busca de cenas', fatorPlanejamento: 'fôlego do planejamento dos agentes', agentesDetalhados: 'agentes simulados com detalhe', cascataProfundidade: 'profundidade das consequências', cascataPorCapitulo: 'consequências por capítulo', rodadasRevisao: 'rodadas de revisão', candidatos: 'candidatos por decisão', msPorCapitulo: 'tempo máximo por capítulo (ms; 0 = sem)', capitulosEmMemoria: 'capítulos na memória (0 = todos)', snapshotACada: 'salvar a cada N capítulos (0 = não)' };
+  box.innerHTML = Object.entries(M.LIMITES_PADRAO).map(([k, v]) => `<label title="${esc(k)}">${esc(nomes[k] || k)} <input data-lim="${esc(k)}" type="number" value="${v}" step="${k === 'fatorPlanejamento' ? 0.1 : 1}" style="width:80px"></label>`).join('');
+}
+function lerLimites() { const out = {}; for (const i of document.querySelectorAll('#obLimites input[data-lim]')) { const v = Number(i.value); if (Number.isFinite(v) && v !== M.LIMITES_PADRAO[i.dataset.lim]) out[i.dataset.lim] = v; } return out; }
+function carregarPacoteArquivo(arq) {
+  const r = new FileReader(); r.onload = () => { let p; try { p = JSON.parse(r.result); } catch (e) { $('obPacoteMsg').textContent = 'O arquivo não é JSON válido: ' + e.message; return; }
+    const erros = M.validarPacote(p); if (erros.length) { $('obPacoteMsg').innerHTML = `<b>Pacote inválido</b> (${erros.length} problema${erros.length > 1 ? 's' : ''}):<br>` + erros.slice(0, 30).map((e) => `· ${esc(e.arquivo)} › ${esc(e.caminho)}: ${esc(e.mensagem)}`).join('<br>'); return; }
+    PACOTES_EXTRA[p.manifesto.id] = p; opcoesUniverso(); $('obUni').value = 'pacote:' + p.manifesto.id; $('obPacoteMsg').textContent = `Pacote "${p.manifesto.nome}" ${p.manifesto.versao} carregado e válido.`; };
+  r.readAsText(arq);
+}
+const APR_LS = 'mesa-narrador:aprendizado';
+function aprGlobal() { const c = lerLS(APR_LS, null); return c && c.formato === M.FORMATO_APRENDIZADO ? c : M.configVazia('global'); }
+function aprSalvar(c) { try { localStorage.setItem(APR_LS, JSON.stringify(c)); } catch {} }
+function painelAprendizado(o) {
+  const c = aprGlobal(); const rej = M.construcoesRejeitadas(c); const regras = M.regrasValidas(c);
+  const ult = o.capitulos?.[o.capitulos.length - 1]; const fs = (ult?.frases || []).map((f, i) => ({ f, i })).filter((x) => x.f.tipo !== 'quebra').filter((x, k, a) => k % Math.max(1, Math.floor(a.length / 12)) === 0).slice(0, 12);
+  return `<p style="font-size:12px">Versão ${esc(String(c.versao))} · ${c.avaliacoes} avaliações · construções rejeitadas: ${rej.length ? rej.map((x) => `<code>${esc(x.bigrama)}</code>`).join(', ') : 'nenhuma ainda (precisa de evidência: ≥ 3 rejeições)'} · regras de correção: ${regras.length ? regras.map((r) => `<code>${esc(r.de)} → ${esc(r.para)}</code>`).join(', ') : 'nenhuma ainda'}</p>
+    <p class="mut" style="font-size:12px">A nota interna do motor não ensina nada aqui: só o que você avalia e corrige. Uma correção vale depois de confirmada ou repetida.</p>
+    <div id="aprLista">${fs.map(({ f, i }) => `<div class="aprF" data-i="${i}" style="font-size:12px;margin:4px 0"><button class="bt" data-n="1" type="button">👍</button> <button class="bt" data-n="-1" type="button">👎</button> <button class="bt" data-ed="1" type="button">corrigir</button> ${esc(f.texto)}</div>`).join('')}</div>
+    <div class="manip" style="margin-top:6px"><button class="bt" type="button" id="aprExp">Exportar o que aprendi (.json)</button><label class="bt" style="cursor:pointer">Importar<input type="file" id="aprImp" accept=".json" hidden></label><button class="bt" type="button" id="aprZerar">Esquecer tudo</button></div><p id="aprMsg" class="mut" style="font-size:12px"></p>`;
+}
+function ligarAprendizado(o) {
+  const lista = $('aprLista'); if (!lista) return; const ult = o.capitulos[o.capitulos.length - 1]; const nomes = Object.values(o.personagens || {}).flat().filter((x) => typeof x === 'string');
+  lista.addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (!b) return; const div = b.closest('.aprF'); const f = ult.frases[Number(div.dataset.i)]; let c = aprGlobal();
+    if (b.dataset.n) { c = M.registrarAvaliacoes(c, [{ ...f, nota: Number(b.dataset.n) }], { nomes }); div.style.opacity = 0.5; $('aprMsg').textContent = 'Avaliação guardada (versão ' + c.versao + ').'; }
+    else { const novo = prompt('Como a frase deveria ser?', f.texto); if (!novo || novo === f.texto) return; c = M.registrarCorrecoes(c, [{ antes: f.texto, depois: novo, confirmada: confirm('Aplicar esta troca sempre que aparecer?') }]); $('aprMsg').textContent = 'Correção guardada (versão ' + c.versao + ').'; }
+    aprSalvar(c); });
+  $('aprExp').onclick = () => baixarArquivo('aprendizado-motor-narrativo.json', JSON.stringify(aprGlobal(), null, 2));
+  $('aprImp').onchange = (e) => { const r = new FileReader(); r.onload = () => { try { const c = JSON.parse(r.result); if (c.formato !== M.FORMATO_APRENDIZADO) throw new Error('formato diferente'); aprSalvar(c); $('aprMsg').textContent = 'Importado (versão ' + c.versao + ').'; } catch (x) { $('aprMsg').textContent = 'Arquivo inválido: ' + x.message; } }; r.readAsText(e.target.files[0]); };
+  $('aprZerar').onclick = () => { if (confirm('Esquecer todas as avaliações e correções?')) { aprSalvar(M.configVazia('global')); $('aprMsg').textContent = 'Esquecido.'; } };
+}
+function baixarArquivo(nome, txt) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'application/json' })); a.download = nome; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+function painelUniverso(o) {
+  const C = o.canone; const MV = o.multiverso; const I = o.criatividade?.ideias;
+  const can = C ? `<p style="font-size:12px">Universo <b>${esc(o.universo)}</b>${o.versaoPacote ? ' · pacote ' + esc(o.versaoPacote) : ''} · fidelidade ao cânone ${C.nivel} · ${C.aconteceu} evento(s) canônico(s) no capítulo previsto, ${C.divergencias} divergência(s), ${C.inseridosNoPlano} inserido(s) no plano</p><ul style="font-size:12px">${C.eventos.map((e) => `<li>${esc(e.descricao)} (cap. ${e.cap}${e.obrigatorio ? ', obrigatório' : ''}): <b>${esc(e.estado)}</b>${e.quando && e.quando !== e.cap ? ' no cap. ' + e.quando : ''}</li>`).join('')}</ul>` : '';
+  const mv = MV ? `<p style="font-size:12px"><b>${esc(MV.viajante)}</b> veio de ${esc(MV.origem)}. Compatibilidade média ${MV.relatorio.compatibilidade.media}: ${Object.entries(MV.relatorio.compatibilidade.eixos).map(([k, v]) => `${esc(k)} ${v}`).join(', ')}.</p><ul style="font-size:12px">${MV.relatorio.habilidades.map((h) => `<li>${esc(h.nome)}: <b>${esc(h.estado)}</b> — ${esc(h.motivo)}</li>`).join('')}</ul>` : '';
+  const op = Object.entries(M.UNIVERSOS).filter(([id]) => id !== o.universoId).map(([id, u]) => `<option value="${esc(id)}">${esc(u.nome)}</option>`).join('');
+  const atr = op ? `<div class="manip" style="font-size:12px">Continuar a história noutro universo: <select id="mvDest">${op}</select> <input id="mvCap" type="number" min="1" max="200" value="3" style="width:60px"> capítulos <button class="bt" type="button" id="mvIr"${o.viajante ? '' : ' disabled title="precisa da obra gerada nesta página"'}>Atravessar</button></div>` : '';
+  const ide = I ? `<p style="font-size:12px;margin-top:6px"><b>Ideias</b> (combinações novas que respeitam as regras do mundo; ${I.invalidas} combinações recusadas):</p><ul style="font-size:12px">${I.situacoes.map((x) => `<li>${esc(x.resumo)} — ${esc(x.lugar || '')} <span class="mut">(novidade ${x.novidade})</span></li>`).join('')}</ul>` : '';
+  return can + mv + atr + ide;
+}
+function painelObservabilidade(o) {
+  const O = o.observabilidade; const lst = (obj) => Object.entries(obj || {}).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${esc(k)} ${v}`).join(' · ');
+  return `<p style="font-size:12px">${O.msPorCapitulo} ms por capítulo · fases (ms): ${lst(O.fases)} · ${O.eventos} eventos no núcleo · ${O.capitulosArquivados} capítulos arquivados · ${O.snapshots} salvamentos · orçamento estourado em ${O.orcamentoEstourado}${O.memoriaMB.length ? ' · memória: ' + O.memoriaMB.map((m) => m.cap + ':' + m.heapMB + ' MB').join(', ') : ''}</p>
+    <p style="font-size:12px"><b>Candidatos recusados por motivo:</b> ${lst(O.rejeicoesPorMotivo)}</p>
+    <details><summary style="font-size:12px">Amostra de recusados</summary><ul style="font-size:12px">${O.rejeitadasAmostra.slice(0, 30).map((r) => `<li>cap. ${r.cap} · ${esc(r.motivo)}: ${esc(r.texto)}</li>`).join('')}</ul></details>
+    <form id="rtForm" style="font-size:12px;margin-top:6px">Rastrear a frase nº <input id="rtI" type="number" min="0" value="10" style="width:60px"> do capítulo <input id="rtC" type="number" min="1" value="${o.capitulos.length}" style="width:60px"> <button class="bt">rastrear</button></form><pre id="rtR" style="font-size:11px;white-space:pre-wrap;max-height:320px;overflow:auto"></pre>`;
+}
+function ligarFase8(o) {
+  ligarAprendizado(o);
+  const f = $('rtForm'); if (f) f.onsubmit = (ev) => { ev.preventDefault(); if (!o.nucleoAPI) { $('rtR').textContent = 'Rastrear precisa da obra gerada nesta página (não em segundo plano nem importada).'; return; } const r = M.rastrear(o, Number($('rtC').value), Number($('rtI').value)); $('rtR').textContent = r.erro || [`“${r.texto}”`, `realização: ${Object.entries(r.realizacao).filter(([, v]) => v).map(([k, v]) => k + ' ' + v).join(', ')}`, r.agente ? `agente: ${r.agente.nome}${r.agente.objetivos.length ? ' · objetivos: ' + r.agente.objetivos.join('; ') : ''}` : 'agente: —', ...r.eventos.map((e) => `acontecimento ${e.id}: ${e.proposicao} (cap. ${e.instante.cap}, cena ${e.instante.cena})`), ...r.causas.map((c) => `por quê ${c.evento}: ${(c.porQue?.causas || []).map((x) => `${x.relacao} ← ${x.tipo}${x.intencao ? ' (' + x.intencao + ')' : ''}`).join('; ') || 'sem causa registrada'}`), r.criticos.length ? 'críticos: ' + r.criticos.map((c) => `${c.codigo} ${c.motivo}`).join('; ') : 'críticos: nada apontado'].join('\n'); };
+  const ir = $('mvIr'); if (ir && o.viajante) ir.onclick = () => { const va = M.adaptarViajante(o.viajante(), M.UNIVERSOS[$('mvDest').value]); const N = Number($('mvCap').value) || 3; const op = { universo: $('mvDest').value, capitulos: N, semente: ($('obSem').value || 'obra') + '|viagem', viajante: va }; $('obOut').innerHTML = '<p class="mut" id="obProg">Atravessando…</p>'; rodarGerador(M.gerarObra(op), op, N, []); };
+}
+/* geração em segundo plano: o mesmo motor num Web Worker; o texto sai igual ao da página (mesma semente) */
+let workerObra = null;
+function gerarNoWorker(op, N) {
+  try { workerObra ||= new Worker(URL.createObjectURL(new Blob([$('motor').textContent + '\nself.onmessage=function(e){var op=e.data.op;try{var it=MotorNarrativo.gerarObra(op),r,n=0;while(!(r=it.next()).done){n++;postMessage({progresso:n})}postMessage({fim:JSON.parse(JSON.stringify(r.value,function(k,v){return v instanceof Set?Array.from(v):v instanceof Map?Array.from(v):v}))})}catch(x){postMessage({erro:String(x&&x.message||x)})}}'], { type: 'text/javascript' }))); } catch (e) { return false; }
+  const t0 = performance.now(); $('obGo').disabled = true;
+  workerObra.onmessage = (e) => { const d = e.data; if (d.progresso) { $('obProg').textContent = `Escrevendo em segundo plano… capítulo ${d.progresso} de ${N} (a página continua livre)`; return; } $('obGo').disabled = false; if (d.erro) { $('obProg').textContent = 'Erro: ' + d.erro; return; } montarObra(d.fim, Math.round(performance.now() - t0)); guardarObra(d.fim); window.__obraWorker = d.fim; };
+  workerObra.postMessage({ op }); return true;
+}
 function painelCritica(o) {
   const C = o.critica, N = M.NOMES_DIMENSAO || {}; const lst = (obj) => Object.entries(obj || {}).filter(([, v]) => v).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${esc(k)} ${v}`).join(', ') || '—';
   const mot = C.motivosUltimo || {};
@@ -1757,6 +1850,7 @@ $('qualGo')?.addEventListener('click', () => {
   $('qualOut').innerHTML = (t.trim().split(/\s+/).length < 300 ? '<p class="mut">Use pelo menos 300 palavras para a nota de forma: as medidas são estáveis a partir de trechos longos (a faixa humana foi medida em trechos de 5.000).</p>' : painelQualidade(M.avaliarQualidade(t))) + intencoes + emocoes + arcoTxt + compTxt;
 });
 $('obGo').addEventListener('click', escreverObraTela);
+try { opcoesUniverso(); montarLimites(); $('obPacote').addEventListener('change', (e) => e.target.files[0] && carregarPacoteArquivo(e.target.files[0])); } catch (e) { console.warn('fase 8 init', e); }
 $('escGo').addEventListener('click', escreverHist);
 $('escOutra').addEventListener('click', () => { $('escSem').value = String((Number($('escSem').value) || 0) + 1); escreverHist(); });
 {

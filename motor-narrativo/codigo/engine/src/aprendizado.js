@@ -1,0 +1,135 @@
+/**
+ * Motor narrativo — v4.0 · Aprendizado por feedback (Fase 8, seção 52).
+ *
+ * Sem rede neural: contagens, atualização bayesiana (Beta), Thompson sampling e memória de correções.
+ *
+ *  - Avaliações humanas de frases (+1 / −1) atualizam, por bigrama de palavras, quantas vezes ele apareceu em frase
+ *    rejeitada e em frase aprovada. Um bigrama vira construção rejeitada quando a evidência humana é clara
+ *    (≥ 3 rejeições, ao menos 3× mais rejeições que aprovações e P(ruim) > 0,8 com Beta(1,1)).
+ *  - Cada família de frase (tipo + fonte) é um braço de bandit Beta-Bernoulli: frases aprovadas e rejeitadas mexem
+ *    no braço; na geração, uma amostra de Thompson (semente fixa) abaixo de 0,25 descarta a frase dessa família.
+ *  - Correções humanas (frase antes → depois) viram regras de troca de trecho. Uma regra vale quando foi confirmada
+ *    ou quando a mesma troca apareceu duas vezes.
+ *  - Os críticos internos entram só como sinal secundário: contam erros recorrentes e dão peso pequeno aos braços,
+ *    mas nunca rejeitam construção nem criam regra sozinhos (a nota interna não pode ensinar a si mesma).
+ *  - Duas camadas: global (vale para todas as obras) e da obra. `promover` leva da obra para o global só o que tem
+ *    evidência humana suficiente. Toda configuração tem versão e data; a obra registra qual versão usou.
+ *
+ * Funções puras sobre objetos JSON (nada de estado de módulo).
+ */
+export const FORMATO_APRENDIZADO = 1;
+const PALAVRA = /[\p{L}]+/gu;
+const VAZIAS = new Set('a o as os um uma de da do das dos em na no nas nos e que se ele ela eles elas por para com sem mas foi era'.split(' '));
+
+export function configVazia(escopo = 'global') { return { formato: FORMATO_APRENDIZADO, escopo, versao: 0, atualizadoEm: null, bigramas: {}, totais: { ruim: 0, bom: 0 }, bracos: {}, correcoes: [], avaliacoes: 0, errosRecorrentes: {}, preferencias: {} }; }
+
+/** Bigramas de uma frase (sem nomes próprios, minúsculo, sem pares só de palavras vazias). */
+export function bigramas(texto, nomes = []) {
+  const ns = new Set(nomes.map((x) => x.toLowerCase()));
+  const w = (texto.match(PALAVRA) || []).map((x) => x.toLowerCase()).map((x) => (ns.has(x) ? '{n}' : x));
+  const out = new Set(); for (let i = 0; i + 1 < w.length; i++) if (!(VAZIAS.has(w[i]) && VAZIAS.has(w[i + 1])) && w[i] !== '{n}' && w[i + 1] !== '{n}') out.add(w[i] + ' ' + w[i + 1]);
+  return [...out];
+}
+export const bracoDe = (f) => `${f.tipo || '?'}|${(f.fonte || 'livre').replace(/\s*\(.*$/, '').slice(0, 40)}`;
+const versionar = (c) => ({ ...c, versao: (c.versao || 0) + 1, atualizadoEm: new Date().toISOString() });
+
+/** Registra avaliações humanas: [{ texto, tipo, fonte, nota: +1 | −1 }]. Devolve uma nova configuração. */
+export function registrarAvaliacoes(cfg0, avaliacoes, { nomes = [] } = {}) {
+  const c = structuredClone(cfg0);
+  for (const a of avaliacoes) {
+    const ruim = a.nota < 0; c.avaliacoes++; c.totais ||= { ruim: 0, bom: 0 }; if (ruim) c.totais.ruim++; else c.totais.bom++;
+    for (const b of bigramas(a.texto, nomes)) { const x = (c.bigramas[b] ||= { ruim: 0, bom: 0 }); if (ruim) x.ruim++; else x.bom++; }
+    const k = bracoDe(a); const br = (c.bracos[k] ||= { a: 1, b: 1, humano: 0 }); if (ruim) br.b += 1; else br.a += 1; br.humano++;
+  }
+  return versionar(c);
+}
+
+/** Diferença de palavras entre duas versões de uma frase: o trecho trocado (primeiro e último ponto em que diferem). */
+export function trechoTrocado(antes, depois) {
+  const A = antes.split(/(\s+)/), B = depois.split(/(\s+)/); let i = 0; while (i < A.length && i < B.length && A[i] === B[i]) i++;
+  let ja = A.length - 1, jb = B.length - 1; while (ja >= i && jb >= i && A[ja] === B[jb]) { ja--; jb--; }
+  const de = A.slice(i, ja + 1).join('').trim(), para = B.slice(i, jb + 1).join('').trim();
+  return de || para ? { de, para } : null;
+}
+
+/** Registra correções humanas [{ antes, depois, confirmada? }]. Trechos longos (> 6 palavras) ficam só como exemplo. */
+export function registrarCorrecoes(cfg0, correcoes) {
+  const c = structuredClone(cfg0);
+  for (const x of correcoes) {
+    const t = trechoTrocado(x.antes, x.depois); if (!t || !t.de) continue;
+    const curto = t.de.split(/\s+/).length <= 6;
+    const r = c.correcoes.find((y) => y.de.toLowerCase() === t.de.toLowerCase() && y.para === t.para);
+    if (r) { r.n++; r.confirmada ||= !!x.confirmada; } else c.correcoes.push({ de: t.de, para: t.para, n: 1, confirmada: !!x.confirmada, regra: curto, exemplo: x.antes.slice(0, 120) });
+  }
+  return versionar(c);
+}
+
+/** Sinal secundário dos críticos: só conta erros recorrentes; mexe pouco nos braços (peso 0,1) e nunca rejeita nada. */
+export function registrarCriticas(cfg0, ocorrencias, frases = []) {
+  const c = structuredClone(cfg0);
+  for (const o of ocorrencias) { c.errosRecorrentes[o.codigo] = (c.errosRecorrentes[o.codigo] || 0) + 1; const f = frases[o.frase]; if (f) { const br = (c.bracos[bracoDe(f)] ||= { a: 1, b: 1, humano: 0 }); br.b += 0.1; } }
+  return c;
+}
+
+/** Junta global + obra (a obra soma evidência à global; correções da obra valem primeiro). */
+export function mesclar(global = configVazia('global'), obra = configVazia('obra')) {
+  const c = configVazia('mesclado'); c.versao = `${global.versao || 0}+${obra.versao || 0}`; c.avaliacoes = (global.avaliacoes || 0) + (obra.avaliacoes || 0);
+  for (const src of [global, obra]) {
+    for (const [k, v] of Object.entries(src.bigramas || {})) { const x = (c.bigramas[k] ||= { ruim: 0, bom: 0 }); x.ruim += v.ruim; x.bom += v.bom; }
+    for (const [k, v] of Object.entries(src.bracos || {})) { const x = (c.bracos[k] ||= { a: 1, b: 1, humano: 0 }); x.a += v.a - 1; x.b += v.b - 1; x.humano += v.humano || 0; }
+    for (const [k, v] of Object.entries(src.errosRecorrentes || {})) c.errosRecorrentes[k] = (c.errosRecorrentes[k] || 0) + v;
+    Object.assign(c.preferencias, src.preferencias || {});
+  }
+  c.totais = { ruim: (global.totais?.ruim || 0) + (obra.totais?.ruim || 0), bom: (global.totais?.bom || 0) + (obra.totais?.bom || 0) };
+  c.correcoes = [...(obra.correcoes || []), ...(global.correcoes || []).filter((g) => !(obra.correcoes || []).some((o) => o.de === g.de))];
+  return c;
+}
+
+/** Leva da obra para o global só o que tem evidência humana: bigramas com ≥ 2 avaliações, braços com ≥ 2, regras válidas. */
+export function promover(global0, obra) {
+  const g = structuredClone(global0 || configVazia('global'));
+  for (const [k, v] of Object.entries(obra.bigramas || {})) if (v.ruim + v.bom >= 2) { const x = (g.bigramas[k] ||= { ruim: 0, bom: 0 }); x.ruim += v.ruim; x.bom += v.bom; }
+  for (const [k, v] of Object.entries(obra.bracos || {})) if ((v.humano || 0) >= 2) { const x = (g.bracos[k] ||= { a: 1, b: 1, humano: 0 }); x.a += v.a - 1; x.b += v.b - 1; x.humano += v.humano; }
+  for (const r of obra.correcoes || []) if (r.regra && (r.confirmada || r.n >= 2) && !g.correcoes.some((y) => y.de === r.de && y.para === r.para)) g.correcoes.push({ ...r });
+  g.avaliacoes += obra.avaliacoes || 0; g.totais = { ruim: (g.totais?.ruim || 0) + (obra.totais?.ruim || 0), bom: (g.totais?.bom || 0) + (obra.totais?.bom || 0) };
+  return versionar(g);
+}
+
+/** Construções que a evidência humana rejeita. */
+export function construcoesRejeitadas(cfg) {
+  // além da proporção, a construção tem de ser característica das rejeições: aparecer em ≥ 20% das frases rejeitadas
+  // (um bigrama comum que caiu por acaso em três frases ruins não basta)
+  const T = cfg.totais || { ruim: 0, bom: 0 };
+  return Object.entries(cfg.bigramas || {}).filter(([, v]) => v.ruim >= 3 && v.ruim >= 3 * (v.bom + 1) - 2 && (v.ruim + 1) / (v.ruim + v.bom + 2) > 0.8 && v.ruim >= 0.2 * T.ruim && v.ruim / Math.max(1, T.ruim) >= 5 * ((v.bom + 1) / (T.bom + 2))).map(([k, v]) => ({ bigrama: k, ...v, pRuim: +((v.ruim + 1) / (v.ruim + v.bom + 2)).toFixed(2) }));
+}
+export const regrasValidas = (cfg) => (cfg.correcoes || []).filter((r) => r.regra && (r.confirmada || r.n >= 2));
+
+// amostra Beta por Gamma (Marsaglia-Tsang), determinística com o rnd dado
+function gama(k, rnd) { if (k < 1) return gama(k + 1, rnd) * Math.pow(rnd() || 1e-9, 1 / k); const d = k - 1 / 3, c = 1 / Math.sqrt(9 * d); for (;;) { let x, v; do { const u1 = rnd() || 1e-9, u2 = rnd(); x = Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2); v = 1 + c * x; } while (v <= 0); v = v * v * v; const u = rnd() || 1e-9; if (Math.log(u) < 0.5 * x * x + d - d * v + d * Math.log(v)) return d * v; } }
+export function amostraBeta(a, b, rnd) { const x = gama(a, rnd), y = gama(b, rnd); return x / (x + y); }
+
+/**
+ * Aplicador para uma obra: `filtrar(texto, meta)` → { ok, texto, motivo }. Corrige pelas regras válidas, rejeita frase
+ * com construção rejeitada e descarta famílias que o bandit dá como ruins (com evidência humana ≥ 3).
+ */
+export function criarAplicador(cfg, { rnd = Math.random, nomes = [], reparar = false } = {}) {
+  const rej = new Set(construcoesRejeitadas(cfg).map((x) => x.bigrama));
+  const regras = regrasValidas(cfg).map((r) => ({ ...r, re: new RegExp(`(?<![\\p{L}])${r.de.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}])`, 'giu') }));
+  const st = { corrigidas: 0, rejeitadasConstrucao: 0, rejeitadasBandit: 0, porBigrama: {}, porRegra: {} };
+  function filtrar(t, meta = {}) {
+    let texto = t;
+    for (const r of regras) { const n = texto.replace(r.re, (m) => (/^\p{Lu}/u.test(m) ? r.para.charAt(0).toUpperCase() + r.para.slice(1) : r.para)); if (n !== texto) { st.corrigidas++; st.porRegra[r.de] = (st.porRegra[r.de] || 0) + 1; texto = n.replace(/\s{2,}/g, ' ').replace(/\s([,.;!?])/g, '$1'); } }
+    if (meta.central || meta.tipo === 'quebra') return { ok: true, texto };
+    if (rej.size) for (const b of bigramas(texto, nomes)) if (rej.has(b)) {
+      st.porBigrama[b] = (st.porBigrama[b] || 0) + 1;
+      // reparo opcional (no A/B, descartar a frase pesou menos na nota que cortar a oração): corta a oração que começa na construção (até a próxima pontuação), se sobrar frase
+      const re = new RegExp(`[,;—]?\\s*(?<![\\p{L}])${b.replace(' ', '\\s+')}(?![\\p{L}])[^,;.!?—]*`, 'iu'); const cortado = texto.replace(re, '').replace(/\s+([,.;!?])/g, '$1').replace(/,\s*\./g, '.').trim();
+      if (reparar && cortado !== texto && (cortado.match(PALAVRA) || []).length >= 4 && !bigramas(cortado, nomes).some((x) => rej.has(x))) { st.reparadas = (st.reparadas || 0) + 1; texto = (/[.!?…]$/.test(cortado) ? cortado : cortado + '.').replace(/(\p{L})—/gu, '$1 —'); break; }
+      st.rejeitadasConstrucao++; return { ok: false, texto, motivo: `construção rejeitada: "${b}"` };
+    }
+    const br = cfg.bracos?.[bracoDe(meta)];
+    if (br && br.humano >= 3 && amostraBeta(br.a, br.b, rnd) < 0.25) { st.rejeitadasBandit++; return { ok: false, texto, motivo: `família ${bracoDe(meta)} mal avaliada` }; }
+    return { ok: true, texto };
+  }
+  return { filtrar, stats: st, rejeitadas: [...rej], regras: regras.map(({ re, ...r }) => r), versao: cfg.versao };
+}

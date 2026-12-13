@@ -1,0 +1,4 @@
+[
+  { "id": "amuleto", "nome": "amuleto de búzio partido", "tipo": "objeto", "propriedades": ["assombrado"], "origem": "farol abandonado", "funcao": "pista" },
+  { "id": "livro-contas", "nome": "livro de contas do conselho", "tipo": "objeto", "propriedades": ["segredo"], "origem": "solar dos Valadares", "funcao": "revelação" }
+]

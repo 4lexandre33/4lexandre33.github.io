@@ -1,0 +1,127 @@
+{
+  "familia": "Gojo",
+  "termos": {},
+  "figurantes": {
+    "casa": [
+      "uma serva",
+      "um guarda do clã",
+      "a velha cozinheira",
+      "um mensageiro",
+      "uma criada nova",
+      "o mordomo"
+    ],
+    "jardim": [
+      "o jardineiro",
+      "uma criada",
+      "um aprendiz de jardineiro",
+      "uma serva apressada"
+    ],
+    "ruina": [
+      "alguém",
+      "uma figura encapuzada"
+    ],
+    "mato": [
+      "um lenhador",
+      "um caçador",
+      "uma velha com um cesto"
+    ],
+    "escola": [
+      "um aluno mais velho",
+      "uma professora",
+      "o zelador",
+      "uma aluna distraída"
+    ],
+    "rua": [
+      "um vendedor de rua",
+      "uma mulher de guarda-chuva",
+      "um ciclista",
+      "um velho de chapéu",
+      "um grupo de estudantes"
+    ],
+    "campo": [
+      "um aprendiz",
+      "um instrutor",
+      "um aluno cansado"
+    ]
+  },
+  "lugaresPorCena": {
+    "interior": [
+      "mansão do clã Gojo",
+      "jardim de pedras"
+    ],
+    "treino": [
+      "campo de treino",
+      "jardim de pedras"
+    ],
+    "luta": [
+      "templo abandonado",
+      "floresta de bambu",
+      "túnel abandonado",
+      "cidade baixa"
+    ],
+    "investigacao": [
+      "templo abandonado",
+      "túnel abandonado",
+      "cidade baixa",
+      "floresta de bambu"
+    ],
+    "politica": [
+      "mansão do clã Gojo"
+    ],
+    "segredo": [
+      "mansão do clã Gojo"
+    ],
+    "cura": [
+      "colégio jujutsu",
+      "mansão do clã Gojo"
+    ],
+    "viagem": [
+      "floresta de bambu",
+      "cidade baixa",
+      "jardim de pedras"
+    ],
+    "pausa": [
+      "mansão do clã Gojo",
+      "jardim de pedras",
+      "colégio jujutsu"
+    ],
+    "conversa": [
+      "jardim de pedras",
+      "colégio jujutsu",
+      "mansão do clã Gojo"
+    ],
+    "percepcao": [
+      "jardim de pedras",
+      "mansão do clã Gojo"
+    ]
+  },
+  "nomes": {
+    "silabas": [
+      "sa",
+      "to",
+      "ru",
+      "ki",
+      "yo",
+      "shi",
+      "me",
+      "gu",
+      "mi",
+      "ha",
+      "na",
+      "ko",
+      "ta",
+      "ka",
+      "ri",
+      "su"
+    ],
+    "finais": [
+      "ru",
+      "ko",
+      "shi",
+      "to",
+      "mi",
+      "ya"
+    ],
+    "estilo": "japonês"
+  }
+}

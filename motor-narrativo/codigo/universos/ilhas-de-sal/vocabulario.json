@@ -1,0 +1,364 @@
+{
+  "familia": "Valadares",
+  "termos": {
+    "clã Gojo": {
+      "t": "casa Valadares",
+      "g0": "m",
+      "g": "f"
+    },
+    "herdeiro dos Gojo": {
+      "t": "herdeiro dos Valadares"
+    },
+    "dos Gojo": {
+      "t": "dos Valadares"
+    },
+    "os Gojo": {
+      "t": "os Valadares"
+    },
+    "um Gojo": {
+      "t": "um Valadares"
+    },
+    "Satoru Gojo": {
+      "t": "Tomé Valadares"
+    },
+    "Gojo": {
+      "t": "Tomé"
+    },
+    "Satoru": {
+      "t": "Tomezinho"
+    },
+    "Yaga": {
+      "t": "Bento"
+    },
+    "Shoko": {
+      "t": "Iara"
+    },
+    "Megumi": {
+      "t": "Caio"
+    },
+    "Geto": {
+      "t": "Severo"
+    },
+    "Toji": {
+      "t": "Brás"
+    },
+    "Kiyoshi": {
+      "t": "Anselmo"
+    },
+    "Infinito": {
+      "t": "Calmaria",
+      "g0": "m",
+      "g": "f"
+    },
+    "Azul": {
+      "t": "Repuxo"
+    },
+    "Vermelho": {
+      "t": "Arrebentação",
+      "g0": "m",
+      "g": "f"
+    },
+    "Seis Olhos": {
+      "t": "Olhos de Sal"
+    },
+    "energia amaldiçoada": {
+      "t": "maré interior"
+    },
+    "amaldiçoada": {
+      "t": "assombrada"
+    },
+    "amaldiçoado": {
+      "t": "assombrado"
+    },
+    "amaldiçoadas": {
+      "t": "assombradas"
+    },
+    "amaldiçoados": {
+      "t": "assombrados"
+    },
+    "maldição": {
+      "t": "assombração"
+    },
+    "maldições": {
+      "t": "assombrações"
+    },
+    "maldiçõezinhas": {
+      "t": "assombraçõezinhas"
+    },
+    "feiticeiros": {
+      "t": "navegantes"
+    },
+    "feiticeiro": {
+      "t": "navegante"
+    },
+    "feiticeira": {
+      "t": "navegante"
+    },
+    "colégio jujutsu": {
+      "t": "escola das marés",
+      "g0": "m",
+      "g": "f"
+    },
+    "jujutsu": {
+      "t": "das marés"
+    },
+    "colégio": {
+      "t": "escola",
+      "g0": "m",
+      "g": "f"
+    },
+    "clãs": {
+      "t": "casas",
+      "g0": "m",
+      "g": "f"
+    },
+    "clã": {
+      "t": "casa",
+      "g0": "m",
+      "g": "f"
+    },
+    "mansão do clã Gojo": {
+      "t": "solar dos Valadares",
+      "g0": "f",
+      "g": "m"
+    },
+    "mansão": {
+      "t": "solar",
+      "g0": "f",
+      "g": "m"
+    },
+    "templo abandonado": {
+      "t": "farol abandonado"
+    },
+    "templo": {
+      "t": "farol"
+    },
+    "túnel abandonado": {
+      "t": "galeria submersa",
+      "g0": "m",
+      "g": "f"
+    },
+    "túnel": {
+      "t": "galeria",
+      "g0": "m",
+      "g": "f"
+    },
+    "floresta de bambu": {
+      "t": "mangue",
+      "g0": "f",
+      "g": "m"
+    },
+    "bambus": {
+      "t": "juncos"
+    },
+    "bambu": {
+      "t": "junco"
+    },
+    "jardim de pedras": {
+      "t": "pátio das conchas"
+    },
+    "cidade baixa": {
+      "t": "porto velho",
+      "g0": "f",
+      "g": "m"
+    },
+    "campo de treino": {
+      "t": "praia de treino",
+      "g0": "m",
+      "g": "f"
+    },
+    "tatame": {
+      "t": "esteira",
+      "g0": "m",
+      "g": "f"
+    },
+    "tatames": {
+      "t": "esteiras",
+      "g0": "m",
+      "g": "f"
+    },
+    "biombos": {
+      "t": "anteparos"
+    },
+    "biombo": {
+      "t": "anteparo"
+    },
+    "incenso": {
+      "t": "cera",
+      "g0": "m",
+      "g": "f"
+    },
+    "kimono": {
+      "t": "camisolão"
+    },
+    "lanternas": {
+      "t": "lampiões",
+      "g0": "f",
+      "g": "m"
+    },
+    "lanterna": {
+      "t": "lampião",
+      "g0": "f",
+      "g": "m"
+    },
+    "talismãs": {
+      "t": "amuletos"
+    },
+    "talismã": {
+      "t": "amuleto"
+    },
+    "cerejeiras": {
+      "t": "amendoeiras"
+    },
+    "cerejeira": {
+      "t": "amendoeira"
+    },
+    "sensei": {
+      "t": "mestre"
+    },
+    "anciãos": {
+      "t": "conselheiros"
+    },
+    "ancião": {
+      "t": "conselheiro"
+    },
+    "monge": {
+      "t": "pregador"
+    },
+    "shikigami": {
+      "t": "afogado servo"
+    },
+    "ninja": {
+      "t": "espião"
+    },
+    "incensos": {
+      "t": "tocos de vela"
+    },
+    "kimonos": {
+      "t": "camisolões"
+    }
+  },
+  "figurantes": {
+    "casa": [
+      "uma criada",
+      "um guarda da casa",
+      "a cozinheira velha",
+      "um mensageiro",
+      "uma arrumadeira nova",
+      "o despenseiro"
+    ],
+    "jardim": [
+      "o jardineiro",
+      "uma lavadeira",
+      "um aprendiz de jardineiro",
+      "uma criada apressada"
+    ],
+    "ruina": [
+      "alguém",
+      "um vulto de capa"
+    ],
+    "mato": [
+      "um catador de caranguejo",
+      "um pescador",
+      "uma velha com um samburá"
+    ],
+    "escola": [
+      "um aluno mais velho",
+      "uma professora",
+      "o porteiro",
+      "uma aluna distraída"
+    ],
+    "rua": [
+      "um peixeiro",
+      "uma mulher de xale",
+      "um carroceiro",
+      "um velho de boné",
+      "um grupo de grumetes"
+    ],
+    "campo": [
+      "um aprendiz",
+      "um instrutor",
+      "um aluno cansado"
+    ]
+  },
+  "lugaresPorCena": {
+    "interior": [
+      "solar dos Valadares",
+      "pátio das conchas"
+    ],
+    "treino": [
+      "praia de treino",
+      "pátio das conchas"
+    ],
+    "luta": [
+      "farol abandonado",
+      "mangue",
+      "galeria submersa",
+      "porto velho"
+    ],
+    "investigacao": [
+      "farol abandonado",
+      "galeria submersa",
+      "porto velho",
+      "mangue"
+    ],
+    "politica": [
+      "solar dos Valadares"
+    ],
+    "segredo": [
+      "solar dos Valadares"
+    ],
+    "cura": [
+      "escola das marés",
+      "solar dos Valadares"
+    ],
+    "viagem": [
+      "mangue",
+      "porto velho",
+      "pátio das conchas"
+    ],
+    "pausa": [
+      "solar dos Valadares",
+      "pátio das conchas",
+      "escola das marés"
+    ],
+    "conversa": [
+      "pátio das conchas",
+      "escola das marés",
+      "solar dos Valadares"
+    ],
+    "percepcao": [
+      "pátio das conchas",
+      "solar dos Valadares"
+    ]
+  },
+  "nomes": {
+    "silabas": [
+      "ma",
+      "ri",
+      "na",
+      "be",
+      "to",
+      "ca",
+      "la",
+      "da",
+      "ri",
+      "jo",
+      "ce",
+      "li",
+      "ta",
+      "ve",
+      "ro",
+      "sa"
+    ],
+    "finais": [
+      "ão",
+      "o",
+      "a",
+      "ina",
+      "eu",
+      "ias"
+    ],
+    "estilo": "lusitano costeiro"
+  }
+}

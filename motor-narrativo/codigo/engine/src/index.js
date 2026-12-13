@@ -754,3 +754,11 @@ export { criticarCapitulo, resumirCriticas, CRITICOS, DIMENSAO_DO_CRITICO } from
 export { pontuarCapitulo, calibrar, PESOS_INICIAIS, NOMES_DIMENSAO, ESTRAGOS } from './pontuacao.js';
 export { revisarCapitulo, selecionar, PASSOS as PASSOS_REVISAO } from './revisao.js';
 export { PESOS_CALIBRADOS, AUC as AUC_CALIBRACAO, VERSAO_CALIBRACAO, VALIDACAO as VALIDACAO_CALIBRACAO } from './dados/calibracao.js';
+// Fase 8 · motor universal (4.0)
+export { validarPacote, carregarPacote, criarVocabulario, termosDoUniverso, PacoteInvalido, PAPEIS_PILOTO, ARQUIVOS_PACOTE, EIXOS_REGRAS, AMBIENTES, VERSAO_FORMATO_PACOTE } from './pacotes.js';
+export { PACOTES } from './dados/pacotes.js';
+export { compatibilidade, adaptarTecnica, exportarViajante, adaptarViajante, frasesDeChegada, avaliarCanone, aplicarCanoneAoPlano } from './multiverso.js';
+export { configVazia, registrarAvaliacoes, registrarCorrecoes, registrarCriticas, mesclar, promover, construcoesRejeitadas, regrasValidas, criarAplicador, bigramas, bracoDe, trechoTrocado, amostraBeta, FORMATO_APRENDIZADO } from './aprendizado.js';
+export { compor, analogia, novidade, validarSituacao, gerarNome, gerarPersonagem, gerarLugar, gerarObjeto, resumir as resumirSituacao, PECAS } from './criatividade.js';
+export { LIMITES_PADRAO, validarLimites, criarLRU } from './limites.js';
+export { rastrear } from './observabilidade.js';

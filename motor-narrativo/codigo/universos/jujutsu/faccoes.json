@@ -1,0 +1,32 @@
+[
+  {
+    "id": "cla-gojo",
+    "nome": "clã Gojo",
+    "tipo": "família",
+    "membros": [
+      "G",
+      "X"
+    ],
+    "objetivo": "manter o poder do clã através do herdeiro"
+  },
+  {
+    "id": "colegio",
+    "nome": "colégio jujutsu",
+    "tipo": "escola",
+    "membros": [
+      "M",
+      "B",
+      "B2"
+    ],
+    "objetivo": "formar feiticeiros"
+  },
+  {
+    "id": "seguidores-geto",
+    "nome": "seguidores do monge",
+    "tipo": "seita",
+    "membros": [
+      "A"
+    ],
+    "objetivo": "mudar o mundo dos feiticeiros"
+  }
+]

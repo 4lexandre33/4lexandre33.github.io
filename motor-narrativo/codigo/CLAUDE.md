@@ -6,3 +6,4 @@
 - Nada de estado mutável no nível do módulo: o estado de uma obra vive dentro de `gerarObra`/`criarProsa`/`criarMundo`.
 - Frase candidata: o que ela mexe no mundo passa por `registrarDesfazer`. Ao ser aceita, confirma; ao ser rejeitada, desfaz.
 - O texto dos bancos e catálogos é escrito com palavras próprias. Dados de corpora entram só como contagens.
+- Conteúdo de universo mora em `universos/<id>/*.json`; depois de editar, rode `npm run pacotes` (gera `engine/src/dados/pacotes.js`). O piloto deve continuar saindo igual (compare os hashes de `observabilidade.hashes`).

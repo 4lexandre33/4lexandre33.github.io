@@ -166,7 +166,7 @@ const FORA_DE_CENA = {
   conviver: (n) => `${n} vinha de um almoço com gente do colégio, de humor melhor que o de costume.`,
 };
 
-export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, simulados = null } = {}) {
+export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, simulados = null, fatorPlanejamento = 1 } = {}) {
   const rnd = rndDe(semente + '|agentes');
   const ids = Object.keys(P);
   const A = {}; // estado dos agentes
@@ -346,7 +346,7 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, 
     const o = escolher(id, cap); if (!o) return null;
     let it = ag.intencao;
     if (!it || it.objetivo !== o.id || !it.plano?.length || !satisfaz(ag.estado, ACOES_AGENTE[it.plano[0]].pre)) {
-      const lim0 = Math.round(120 + 400 * (1 - ag.tracos.impulsividade) * (0.5 + ag.tracos.inteligencia)); // impulsivo planeja menos fundo
+      const lim0 = Math.round((120 + 400 * (1 - ag.tracos.impulsividade) * (0.5 + ag.tracos.inteligencia)) * fatorPlanejamento); // impulsivo planeja menos fundo
       const r = planejarGOAP(ag.estado, o.pred, ACOES_AGENTE, custoPara(id), { maxExpansoes: lim0, cache: cacheGOAP, cacheChave: assinatura(id) + ':' + lim0 });
       if (!r.plano) { o.falhas++; ag.intencao = null; return null; }
       const replan = !!it && it.objetivo === o.id;

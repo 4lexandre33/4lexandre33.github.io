@@ -1,0 +1,129 @@
+/**
+ * Motor narrativo — v4.0 · Multiverso e fidelidade canônica (Fase 8, seções 62 e 63).
+ *
+ * Um personagem atravessa de um universo para outro levando identidade, memórias, personalidade, inventário,
+ * conhecimentos, habilidades, ferimentos, objetivos e relações. O que ele leva passa por regras de compatibilidade
+ * entre os dois universos (energia, magia, física, biologia, tecnologia, cosmologia, dimensões, cronologia) e por
+ * adaptadores declarativos do pacote de destino. Nenhuma habilidade funciona no destino só porque funcionava na origem:
+ * cada uma sai com um estado (funciona, enfraquecida, convertida, bloqueada) e o motivo.
+ *
+ * Fidelidade canônica: o pacote lista eventos canônicos; a obra registra quais aconteceram no capítulo previsto, quais
+ * foram alterados pelo protagonista, quais deixaram de acontecer, e o nível de fidelidade decide se os obrigatórios
+ * entram no plano.
+ *
+ * Funções puras (o estado vive na obra).
+ */
+import { EIXOS_REGRAS } from './pacotes.js';
+
+const tags = (r) => new Set([r?.tipo, ...(r?.tags || [])].filter(Boolean).map((x) => String(x).toLowerCase()));
+const jaccard = (a, b) => { const A = tags(a), B = tags(b); if (!A.size && !B.size) return 1; let i = 0; for (const x of A) if (B.has(x)) i++; return i / (A.size + B.size - i); };
+
+/** Compatibilidade por eixo (0 a 1) entre as regras de dois universos. Mesmo tipo = 1. */
+export function compatibilidade(origem, destino) {
+  const eixos = {};
+  for (const e of EIXOS_REGRAS) { const a = origem.regras?.[e], b = destino.regras?.[e]; eixos[e] = a?.tipo && a.tipo === b?.tipo ? 1 : +jaccard(a, b).toFixed(2); }
+  const media = +(Object.values(eixos).reduce((s, x) => s + x, 0) / EIXOS_REGRAS.length).toFixed(2);
+  return { eixos, media };
+}
+
+/**
+ * Adapta uma técnica ao universo de destino. Ordem: adaptador declarado no destino (por sistema ou por nome) →
+ * sistema igual ao do destino (funciona) → sistema que não usa energia ("força física": funciona) → energias que
+ * compartilham alguma característica (enfraquecida: custo × 1,5) → bloqueada.
+ */
+export function adaptarTecnica(t, origem, destino) {
+  const sistema = t.sistema || origem.regras?.energia?.tipo || origem.energia;
+  const ad = (destino.adaptadores || []).find((a) => (a.nome && a.nome === t.nome) || (a.sistema && a.sistema === sistema));
+  if (ad) {
+    if (ad.estado === 'bloqueada') return { ...t, estado: 'bloqueada', motivo: ad.motivo || `${sistema} não existe aqui`, funciona: false };
+    return { ...t, custo: Math.round(t.custo * (ad.fator ?? 1)), sistema: ad.para || destino.regras.energia.tipo, estado: ad.estado || 'convertida', motivo: ad.motivo || `${sistema} vira ${ad.para || destino.regras.energia.tipo}`, funciona: true };
+  }
+  if (sistema === destino.regras?.energia?.tipo) return { ...t, estado: 'funciona', motivo: 'mesmo sistema de energia', funciona: true };
+  if (/força física|sem energia/.test(sistema)) return { ...t, estado: 'funciona', motivo: 'não depende de energia', funciona: true };
+  const comum = [...tags(origem.regras?.energia)].filter((x) => tags(destino.regras?.energia).has(x) && x !== destino.regras?.energia?.tipo?.toLowerCase());
+  if (comum.length) return { ...t, custo: Math.round(t.custo * 1.5), sistema: destino.regras.energia.tipo, estado: 'enfraquecida', motivo: `${sistema} e ${destino.regras.energia.tipo} só têm em comum: ${comum.join(', ')}`, funciona: true };
+  return { ...t, estado: 'bloqueada', motivo: `${sistema} não tem equivalente em ${destino.nome}`, funciona: false };
+}
+
+/** Exporta o protagonista de uma obra terminada para viajar (estado completo, com nomes do universo de origem). */
+export function exportarViajante({ P, AG, E, NUC, U, capitulos = [], registro = [], id = 'G' }) {
+  const p = P[id]; const est = NUC?.estado || { posse: {} };
+  const inventario = Object.entries(est.posse || {}).filter(([, dono]) => dono === p.nome || dono === id || NUC?.entidadePorId?.(dono)?.nome === p.nome).map(([obj]) => NUC?.entidadePorId?.(obj)?.nome || obj).filter((x) => x && !/^\w+_\d+$/.test(x)).slice(0, 12);
+  const R = AG?.R?.[id] || {};
+  const relacoes = Object.entries(R).filter(([o]) => P[o]).map(([o, r]) => ({ id: o, nome: P[o].nome, papel: P[o].papel, afeto: r.afeto ?? 0, confianca: r.confianca ?? 0, rivalidade: r.rivalidade ?? 0 })).filter((r) => Math.abs(r.afeto) + Math.abs(r.confianca) + Math.abs(r.rivalidade) > 0.5).sort((a, b) => Math.abs(b.afeto) + Math.abs(b.confianca) - Math.abs(a.afeto) - Math.abs(a.confianca));
+  const memorias = [
+    ...registro.filter((r) => r.componente === 'conhecimento' || r.componente === 'objetivo da cena').slice(-12).map((r) => ({ capitulo: r.capitulo, texto: typeof r.depois === 'string' ? r.depois : JSON.stringify(r.depois), causa: r.causa })),
+    ...capitulos.slice(-5).map((c) => ({ capitulo: c.numero, texto: `capítulo "${c.titulo}"`, causa: 'lembrança do capítulo' })),
+  ];
+  return {
+    formato: 1, origem: { id: U.id, nome: U.nome, regras: U.regras, energia: U.energia },
+    identidade: { id, nome: p.nome, genero: p.genero, apelidos: p.apelidos || [], voz: p.voz, tracos: p.tracos || [], excecoes: p.excecoes || [] },
+    personalidade: AG?.A?.[id] ? { ...AG.A[id].tracos } : null,
+    conhecimentos: [...(p.saber || [])], inventario, ferimentos: { ferido: !!p.ferido, energia: p.energia ?? 100 },
+    habilidades: (U.tecnicas?.[id] || []).map((t) => ({ ...t, sistema: t.sistema || U.regras?.energia?.tipo })), controle: { ...(E?.mundo?.controle || {}) },
+    objetivos: (E?.O?.lista || []).filter((g) => g.dono === id && !['concluido', 'abandonado', 'impossivel'].includes(g.estado)).map((g) => ({ chave: g.chave, descricao: g.descricao, escala: g.escala, estado: g.estado })),
+    relacoes, memorias, capitulosVividos: capitulos.length,
+  };
+}
+
+/**
+ * Prepara a chegada: adapta habilidades, marca itens que dependem de tecnologia ausente, transforma relações em
+ * relações com ausentes (memória) e devolve o relatório do que mudou e por quê.
+ */
+export function adaptarViajante(v, destino) {
+  const origem = v.origem; const comp = compatibilidade(origem, destino);
+  const habilidades = v.habilidades.map((t) => adaptarTecnica(t, origem, destino));
+  const tecnologiaFalta = [...tags(origem.regras?.tecnologia)].filter((x) => !tags(destino.regras?.tecnologia).has(x));
+  const inventario = v.inventario.map((nome) => ({ nome, funciona: !(tecnologiaFalta.includes('eletricidade') && /(celular|telefone|lanterna elétrica|rádio|relógio digital)/i.test(nome)) }));
+  const ausentes = v.relacoes.map((r) => ({ ...r, ausente: true, universo: origem.nome }));
+  const relatorio = {
+    origem: origem.nome, destino: destino.nome, compatibilidade: comp,
+    habilidades: habilidades.map((t) => ({ nome: t.nome, estado: t.estado, motivo: t.motivo, custo: t.custo })),
+    inventario, tecnologiaAusente: tecnologiaFalta,
+    preservado: { identidade: v.identidade.nome, personalidade: !!v.personalidade, conhecimentos: v.conhecimentos.length, memorias: v.memorias.length, objetivos: v.objetivos.length, relacoes: v.relacoes.length, ferido: v.ferimentos.ferido },
+  };
+  return { ...v, habilidades, inventario, ausentes, destino: { id: destino.id, nome: destino.nome }, relatorio };
+}
+
+/** Frases de chegada: a travessia e o que mudou no corpo e nos poderes (texto próprio, sem depender do pacote). */
+export function frasesDeChegada(va, nomeEnergia) {
+  const n = va.identidade.nome; const out = [`${n} atravessou a fenda e caiu num mundo que não era o dele: ${va.destino.nome}.`];
+  const lista = (xs) => { const ns = xs.map((h) => h.nome); return ns.length > 1 ? ns.slice(0, -1).join(', ') + ' e ' + ns[ns.length - 1] : ns[0]; };
+  const cap1 = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+  const por = (e) => va.habilidades.filter((h) => h.estado === e);
+  const bl = por('bloqueada'), fr = por('enfraquecida'), cv = por('convertida');
+  if (bl.length) out.push(`${cap1(lista(bl))} não ${bl.length > 1 ? 'responderam' : 'respondeu'}: ali não havia nada de que ${bl.length > 1 ? 'eles pudessem' : 'aquilo pudesse'} se alimentar.`);
+  if (fr.length) out.push(`${cap1(lista(fr))} ainda ${fr.length > 1 ? 'funcionavam' : 'funcionava'}, mas pela metade, e ${fr.length > 1 ? 'cobravam' : 'cobrava'} mais caro: a ${nomeEnergia} daquele lugar não era a mesma coisa.`);
+  if (cv.length) out.push(`${cap1(lista(cv))} ${cv.length > 1 ? 'funcionaram' : 'funcionou'}, mas ${cv.length > 1 ? 'puxavam' : 'puxava'} outra coisa por dentro: ${cv[0].motivo}.`);
+  if (va.ferimentos.ferido) out.push('O ferimento tinha vindo junto; doía igual nos dois mundos.');
+  const a = va.ausentes.filter((r) => r.afeto > 0).slice(0, 2).map((r) => r.nome);
+  if (a.length) out.push(`${a.join(' e ')} ${a.length > 1 ? 'tinham' : 'tinha'} ficado do outro lado.`);
+  return out;
+}
+
+/** Fidelidade canônica: quais eventos canônicos do pacote aconteceram, mudaram ou deixaram de acontecer. */
+export function avaliarCanone(eventosCanonicos, capitulos, { nivel = 0.5 } = {}) {
+  const out = [];
+  for (const ev of eventosCanonicos || []) {
+    const cap = capitulos.find((c) => c.numero === ev.cap);
+    if (!cap) { out.push({ id: ev.id, estado: 'futuro', cap: ev.cap, descricao: ev.descricao }); continue; }
+    const cenas = cap.plano || cap.cenas || [];
+    const naHora = cenas.includes(ev.cena); const depois = capitulos.find((c) => c.numero > ev.cap && (c.plano || c.cenas || []).includes(ev.cena));
+    const antes = capitulos.find((c) => c.numero < ev.cap && (c.plano || c.cenas || []).includes(ev.cena));
+    out.push({ id: ev.id, cap: ev.cap, descricao: ev.descricao, obrigatorio: !!ev.obrigatorio, estado: naHora ? 'aconteceu' : antes ? 'antecipado' : depois ? 'adiado' : 'nao-aconteceu', quando: naHora ? ev.cap : (antes || depois)?.numero ?? null });
+  }
+  const conta = (e) => out.filter((x) => x.estado === e).length;
+  return { nivel, eventos: out, aconteceu: conta('aconteceu'), divergencias: out.filter((x) => !['aconteceu', 'futuro'].includes(x.estado)).length, fidelidade: out.length ? +(conta('aconteceu') / Math.max(1, out.filter((x) => x.estado !== 'futuro').length)).toFixed(2) : 1 };
+}
+
+/** Com fidelidade alta, os eventos obrigatórios entram no plano no capítulo previsto (sem apagar outras cenas). */
+export function aplicarCanoneAoPlano(plano, eventosCanonicos, nivel = 0.5) {
+  if (nivel < 0.5) return { plano, inseridos: 0 };
+  let n = 0;
+  for (const ev of eventosCanonicos || []) {
+    if (!(ev.obrigatorio || nivel >= 0.9)) continue;
+    const pc = plano[ev.cap - 1]; if (!pc || pc.cenas.includes(ev.cena)) continue;
+    pc.cenas = [...pc.cenas.slice(0, Math.floor(pc.cenas.length / 2)), ev.cena, ...pc.cenas.slice(Math.floor(pc.cenas.length / 2))]; pc.canone = [...(pc.canone || []), ev.id]; n++;
+  }
+  return { plano, inseridos: n };
+}

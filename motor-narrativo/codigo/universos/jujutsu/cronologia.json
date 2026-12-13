@@ -1,0 +1,187 @@
+{
+  "plano": [
+    {
+      "titulo": "O menino que acordou duas vezes",
+      "central": "despertar",
+      "cenas": [
+        "interior",
+        "conversa",
+        "percepcao",
+        "pausa",
+        "politica",
+        "interior",
+        "conversa",
+        "investigacao",
+        "interior"
+      ]
+    },
+    {
+      "titulo": "Seis Olhos",
+      "central": "percepcao",
+      "cenas": [
+        "conversa",
+        "percepcao",
+        "treino",
+        "interior",
+        "pausa",
+        "investigacao",
+        "percepcao",
+        "conversa",
+        "interior"
+      ]
+    },
+    {
+      "titulo": "A distância que não acaba",
+      "central": "treino",
+      "cenas": [
+        "viagem",
+        "treino",
+        "conversa",
+        "treino",
+        "pausa",
+        "treino",
+        "interior",
+        "conversa",
+        "treino"
+      ]
+    },
+    {
+      "titulo": "A primeira maldição",
+      "central": "luta",
+      "contra": "inimigo",
+      "cenas": [
+        "investigacao",
+        "viagem",
+        "investigacao",
+        "luta",
+        "cura",
+        "conversa",
+        "interior",
+        "pausa",
+        "interior"
+      ]
+    },
+    {
+      "titulo": "O conselho dos anciãos",
+      "central": "politica",
+      "cenas": [
+        "politica",
+        "interior",
+        "conversa",
+        "politica",
+        "pausa",
+        "segredo",
+        "interior",
+        "conversa",
+        "politica"
+      ]
+    },
+    {
+      "titulo": "Sombras novas",
+      "central": "alianca",
+      "com": "B2",
+      "cenas": [
+        "viagem",
+        "conversa",
+        "investigacao",
+        "conversa",
+        "treino",
+        "pausa",
+        "conversa",
+        "interior",
+        "alianca"
+      ]
+    },
+    {
+      "titulo": "O contrato",
+      "central": "ameaca",
+      "contra": "A2",
+      "cenas": [
+        "politica",
+        "investigacao",
+        "ameaca",
+        "interior",
+        "treino",
+        "conversa",
+        "pausa",
+        "investigacao",
+        "ameaca"
+      ]
+    },
+    {
+      "titulo": "O homem sem energia",
+      "central": "luta",
+      "contra": "A2",
+      "cenas": [
+        "viagem",
+        "investigacao",
+        "luta",
+        "interior",
+        "luta",
+        "cura",
+        "interior",
+        "conversa",
+        "interior"
+      ]
+    },
+    {
+      "titulo": "Depois da queda",
+      "central": "cura",
+      "cenas": [
+        "cura",
+        "interior",
+        "conversa",
+        "pausa",
+        "treino",
+        "conversa",
+        "interior",
+        "treino",
+        "conversa"
+      ]
+    },
+    {
+      "titulo": "A proposta do monge",
+      "central": "proposta",
+      "contra": "A",
+      "cenas": [
+        "viagem",
+        "conversa",
+        "proposta",
+        "interior",
+        "conversa",
+        "pausa",
+        "interior",
+        "decisao",
+        "portal"
+      ]
+    }
+  ],
+  "misterio": {
+    "id": "mandante",
+    "pergunta": "quem pagou o assassino",
+    "verdade": "X",
+    "textoVerdade": "o mandante era o ancião Kiyoshi",
+    "pistas": [
+      [
+        "uma marca de mão queimada na pedra do templo",
+        "alguém sem energia amaldiçoada esteve ali, e isso só um homem conseguia"
+      ],
+      [
+        "um recibo de casa de penhores com um nome falso",
+        "o assassino tinha recebido adiantado, em dinheiro vivo"
+      ],
+      [
+        "um selo de cera com o brasão de um ramo do próprio clã",
+        "o dinheiro tinha saído de dentro da família"
+      ],
+      [
+        "uma carta queimada pela metade, com a caligrafia de um ancião",
+        "só três pessoas na mansão escreviam daquele jeito"
+      ],
+      [
+        "o livro de contas do conselho, com uma retirada sem explicação",
+        "o mandante era o ancião Kiyoshi"
+      ]
+    ]
+  }
+}

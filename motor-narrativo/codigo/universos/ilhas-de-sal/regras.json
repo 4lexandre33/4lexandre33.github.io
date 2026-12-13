@@ -1,0 +1,10 @@
+{
+  "energia": { "tipo": "maré interior", "tags": ["interior", "finita", "água"] },
+  "magia": { "tipo": "técnicas herdadas", "tags": ["herdada", "técnica"] },
+  "fisica": { "tipo": "terrestre", "tags": ["gravidade", "espaço contínuo"] },
+  "biologia": { "tipo": "humana", "tags": ["humanos", "assombrações"] },
+  "tecnologia": { "tipo": "vela e óleo", "tags": ["barcos", "lampiões"] },
+  "cosmologia": { "tipo": "ilhas cercadas de névoa", "tags": ["fendas"] },
+  "dimensoes": { "tipo": "três dimensões", "tags": [] },
+  "cronologia": { "tipo": "linear", "tags": ["marés", "estações"] }
+}

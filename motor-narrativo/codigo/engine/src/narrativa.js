@@ -85,7 +85,7 @@ export function buscarOrdem(multiset, { central = null, largura = 6, rnd = Math.
   return { melhor: fim[0], alternativas: fim.slice(1, 3), examinados };
 }
 
-export function criarNarrativa({ nCap, rnd, genero = 'realista' } = {}) {
+export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6 } = {}) {
   const ritmo = []; // medidas por capítulo
   const planos = []; const replanejamentos = []; const contratos = []; const preps = new Map(); const misterios = []; let prepSeq = 0;
   const leitor = { apresentados: new Set(), sugeridos: [], ocultados: new Set(), pistas: [], expectativas: new Set(), perguntas: new Set(), revelacoes: [], contextualizados: 0, ultimoVisto: new Map() };
@@ -144,7 +144,7 @@ export function criarNarrativa({ nCap, rnd, genero = 'realista' } = {}) {
     if (quente) { const i = cenas.findIndex((x, j) => t(x) > 0.7 && x !== central && cenas.indexOf(x) !== j); if (i >= 0) { const ms = [...cenas]; ms[i] = 'pausa'; metodos.push({ nome: 'respiro', ms }); } }
     let melhor = null; const avaliados = [];
     for (const m of metodos) {
-      const r = buscarOrdem(m.ms, { central, rnd, cap1: cap === 1 });
+      const r = buscarOrdem(m.ms, { central, rnd, cap1: cap === 1, largura });
       // demanda atendida vale ponto (o plano serve ao estado); respiro só vale se o ritmo pede
       const bonus = (m.demanda ? 2 * [].concat(m.demanda).length : 0) + (m.nome === 'respiro' ? 1.5 : 0);
       const s = +(r.melhor.s + bonus).toFixed(3);
@@ -159,7 +159,7 @@ export function criarNarrativa({ nCap, rnd, genero = 'realista' } = {}) {
   function replanejar(cap, restantes, { central = null, motivo, pede = null, k } = {}) {
     let ms = [...restantes];
     if (pede && !ms.includes(pede)) { const i = ms.findIndex((x) => ENCHIMENTO.includes(x)); if (i >= 0) ms[i] = pede; else ms.push(pede); }
-    const r = buscarOrdem(ms, { central: ms.includes(central) ? central : null, rnd, ruido: 0 });
+    const r = buscarOrdem(ms, { central: ms.includes(central) ? central : null, rnd, ruido: 0, largura });
     let seq = r.melhor.seq; if (pede) { seq = [pede, ...seq.filter((x, i) => i !== seq.indexOf(pede))]; }
     replanejamentos.push({ cap, aposCena: k, motivo, antes: restantes, depois: seq }); return seq;
   }

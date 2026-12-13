@@ -1,5 +1,43 @@
 # Progresso
 
+## 2026-12-13 · v4.0.0 · Fase 8 (motor universal)
+
+**Arquivos**
+- Novos:
+  - `engine/src/pacotes.js` (formato, validação, carregamento, vocabulário com concordância), `multiverso.js`, `aprendizado.js`, `criatividade.js`, `limites.js`, `observabilidade.js`;
+  - `universos/jujutsu/*.json` e `universos/ilhas-de-sal/*.json` (dez arquivos cada), `engine/src/dados/pacotes.js` (gerado);
+  - `tools/construir-pacotes.mjs`, `tools/paralelo.mjs`, `docs/benchmarks/v4.0.json`.
+- Modificados: `obra.js` (universo vindo do pacote, vocabulário, viajante, cânone, aprendizado, limites, paginação, salvamentos leves, rastreio, motivos de recusa, tempo por fase), `universos.js` (índice dos pacotes), `narrativa.js` (largura do feixe), `agentes.js` (fôlego do planejamento), `index.js`, site (configuração avançada e três painéis), testes, `tools/testar-site.mjs`, `package.json`.
+
+**Implementado**
+- **Pacotes de universo.** Conteúdo separado do motor em dez arquivos JSON por universo (manifesto, personagens, lugares, poderes, facções, cronologia, regras, eventos canônicos, entidades, vocabulário). `validarPacote` devolve cada problema com arquivo, caminho e o que falta; pacote inválido não carrega. O site aceita pacote enviado pelo usuário. O piloto virou pacote e sai **idêntico** ao da v3.5 (hash de todos os capítulos conferido).
+- **Segundo universo, original:** Ilhas de Sal (arquipélago, maré interior, assombrações de afogados), escrito do zero. Ele reaproveita o esqueleto de enredo do piloto por analogia estrutural declarada: o vocabulário diz como cada termo do piloto se diz no universo, e o adaptador ajusta artigo, contração, possessivo, "próprio", "todo" e o adjetivo vizinho quando o gênero muda ("o clã inteiro" → "a casa inteira"). Vazamento de termos do piloto: 0,04 por mil palavras (6 em 32 capítulos, antes de corrigir um plural; depois, 0 nos testes).
+- **Multiverso.** O protagonista exporta identidade, personalidade, saber, inventário, ferimentos, habilidades, controle das técnicas, objetivos, relações e memórias. Na chegada, cada técnica passa pelas regras de compatibilidade (oito eixos) e pelos adaptadores declarados no destino e sai como "funciona", "enfraquecida", "convertida" ou "bloqueada", com o motivo. Sem defesa ou percepção, sobram reflexos e atenção (técnicas de reserva). O nome e os poderes do viajante não são traduzidos pelo vocabulário do destino; quem ficou para trás aparece em lembranças.
+- **Fidelidade canônica.** Os eventos canônicos do pacote são conferidos capítulo a capítulo (aconteceu, antecipado, adiado, não aconteceu). Com fidelidade média, os obrigatórios entram no capítulo previsto; com alta, todos.
+- **Aprendizado por feedback.** Avaliações humanas por bigrama (Beta, com exigência de evidência), famílias de frase como braços de bandit (Thompson, semente fixa), correções humanas viram regras (confirmadas ou repetidas), duas camadas (global e obra, com promoção só do que tem evidência humana), versão e data em toda configuração. Os críticos internos só contam erros recorrentes: não rejeitam construção nem criam regra.
+- **Criatividade combinatória.** Composição de situações (quem, ação, alvo, lugar, obstáculo, consequência) validada contra as regras do mundo, analogia estrutural, novidade que vale zero para situação inválida, geração de nomes pelas sílabas do pacote (fonotática, palavra comum, nome repetido), personagens, lugares e objetos com identidade, propriedades, origem, relações e função. A obra traz três ideias por geração.
+- **Limites e orçamento** num só lugar (largura do feixe, fôlego do GOAP, agentes simulados com detalhe, profundidade e volume da cascata, rodadas de revisão, candidatos, tempo por capítulo, capítulos na memória, salvamento periódico), com validação. Os padrões são os valores de antes: a obra sai igual.
+- **Obras extensas.** Paginação dos capítulos antigos (vão para `arquivar` e saem da RAM), salvamento leve a cada N capítulos (configuração + hashes) que `retomarObra` aceita, eventos do capítulo por índice em vez de varrer o histórico inteiro.
+- **Paralelismo.** `tools/paralelo.mjs` gera várias obras com worker_threads; o resultado é ordenado pela semente e conferido com o serial. No site, a obra pode ser gerada num Web Worker (a página não trava); o texto é idêntico ao da página.
+- **Observabilidade.** Tempo por fase, memória, candidatos recusados com o motivo (o filtro que recusou), amostra dos recusados, hashes, e `rastrear(obra, capítulo, frase)`: realização, agente e objetivos, acontecimentos com proposição legível, causas pelo grafo causal e críticos.
+- **Site:** configuração avançada (pacote, limites, cânone, aprendizado, opções experimentais, segundo plano) e painéis Observabilidade, Universo/multiverso/cânone (com "atravessar para outro universo") e Aprendizado (👍/👎, corrigir, exportar e importar).
+
+**Correções no caminho**
+- Os nomes usados para mascarar personagens no aprendizado incluíam palavras dos apelidos ("de", "o"), e um bigrama como "de leve" nunca era reconhecido. Agora só entram palavras com maiúscula.
+- A primeira regra de rejeição de construções baniu 22 bigramas comuns ("um lugar", "não tem") que caíram por acaso em frases rejeitadas. Agora a construção precisa aparecer em pelo menos 20% das rejeitadas e ser bem mais frequente nelas que nas aprovadas.
+- Um id de campo novo no site (`obSel`) colidiu com o seletor de capítulos e quebrou a exibição; renomeado.
+- A lista de universos passou a ter dois itens e o primeiro deixou de ser o piloto; o piloto voltou a vir primeiro.
+
+**A/B** (mesmo avaliador)
+- Caminho padrão: os hashes dos capítulos são iguais aos da v3.5, e o benchmark é o mesmo (nota 87,84, antigo 88,36, multidimensional 93,16, zero violações obrigatórias). O tempo medido caiu de 30,4 para 16,3 s por 10 capítulos, mas a medida da v3.5 rodou em paralelo com outro processo: não é ganho do motor.
+- Opções que não melhoraram e ficaram desligadas: figurantes com nome (nota 87,94 → 87,69, naturalidade −0,9).
+- Aprendizado com leitor simulado (não gosta de "como quem"; troca "de repente" por "de súbito"; 215 avaliações e 3 correções numa obra de treino, testado noutras 4 sementes): "como quem" 2,38 → 0 por mil palavras, "de repente" 157 → 0, só uma construção rejeitada. A correção sozinha subiu a nota (88,11 vs 87,99); a rejeição de "como quem" baixou (87,61): o avaliador interno gosta dessa construção e o leitor não. O aprendizado segue o leitor; é a separação que a seção 52 pede.
+- Ilhas de Sal × piloto, 8 capítulos × 6 sementes: multidimensional 92,95 × 93,10; avaliador novo 84,89 × 87,94 (mais trechos de 3 palavras repetidos); gramática 0,024 × 0,008 por mil.
+- Paralelismo: 4 obras de 3 capítulos com 2 workers, 11,3 s × 15,5 s em série (1,37×), resultados idênticos.
+- Memória: 1,1 MB por capítulo; com só 5 capítulos na memória, 128 MB × 134 MB em 100 capítulos. O texto dos capítulos pesa pouco; o que cresce é o histórico semântico (eventos, memória, agentes), que ainda não é paginado. Tempo por capítulo estável (1,6 a 2,0 s do 1º ao 200º).
+
+**Testes:** 213 (8 novos no bloco v4.0). Site: verificações v4.0 (universos, pacote inválido, vazamento, painéis, rastreio, Web Worker idêntico).
+
 ## 2026-12-13 · v3.5.0 · Fase 7 (crítica e autorrevisão)
 
 **Arquivos**
