@@ -690,6 +690,13 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.2 · Transações completas e armazenamento (especificação mestra v6, incremento 2)
+
+- Uma frase candidata recusada não deixa marca em nada: nem no contexto da prosa, nem no que os personagens sabem ou sentem, nem nas conversas.
+- Objetos têm identidade própria; dá para guardar coisas dentro de outras, emprestar, devolver e destruir, e o que foi destruído não volta.
+- Quem está presente não lê pensamento: só sabe o que dava para perceber.
+- A obra pode gravar capítulos e salvamentos em arquivos (Node) ou no IndexedDB (navegador).
+
 ## v4.1 · Correções do núcleo (especificação mestra v6, incremento 1)
 
 - O núcleo semântico virou autoridade: um acontecimento impossível (morto que anda, cura de quem não está ferido) não entra na história; operador desconhecido dá erro claro; exceções do universo (um morto-vivo que anda) são declaradas e ficam registradas.

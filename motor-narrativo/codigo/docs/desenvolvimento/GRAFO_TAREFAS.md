@@ -16,12 +16,12 @@ Gerado de `GRAFO_TAREFAS.json` (146 tarefas). Diagrama completo em `GRAFO_TAREFA
 | ID | Tarefa | Auditoria v4.0 | Estado | Depende de | Evidências |
 |---|---|---|---|---|---|
 | P01-A | Núcleo autoritativo: evento inválido não confirma; operadores registrados | nao_autoritativo | concluida | P00-D, P01-BUG-001, P01-BUG-002, P01-BUG-009 | tests/adversariais/defeitos-v4.test.js › exceção declarativa do universo; tests/adversariais/defeitos-v4.test.js › tentativa fracassada é acontecimento; tests/adversariais/defeitos-v4.test.js › BUG-009 |
-| P01-B | Transações: projeção temporária, rollback de eventos e entidades | incorreto | integrada | P01-A, P01-BUG-003, P01-BUG-004, P01-BUG-005 | — |
-| P01-C | Identidade de entidades separada de nome e lugar | incorreto | integrada | P01-A, P01-BUG-006 | — |
-| P01-D | Inventário e propriedade (transporte, posse, propriedade, recipientes) | incorreto | integrada | P01-B, P01-C, P01-BUG-007 | — |
-| P01-E | Histórico imutável encapsulado; reconstrução = estado | incorreto | validada | P01-B, P01-BUG-010 | tests/adversariais/defeitos-v4.test.js › BUG-010; tests/adversariais/defeitos-v4.test.js › projeção é somente leitura de fora |
-| P01-F | Integridade epistemológica (revelar a A não muda B) | incorreto | integrada | P01-B, P01-C, P01-BUG-008 | — |
-| P01-G | Regressões críticas BUG-001…019 com testes | inexistente | em_validacao | P01-A, P01-B, P01-C, P01-D, P01-E, P01-F | — |
+| P01-B | Transações: projeção temporária, rollback de eventos e entidades | incorreto | concluida | P01-A, P01-BUG-003, P01-BUG-004, P01-BUG-005 | tests/adversariais/defeitos-v4.test.js › candidato recusado não deixa marca em nenhum subsistema auditado; tests/adversariais/defeitos-v4.test.js › BUG-003; tests/adversariais/defeitos-v4.test.js › BUG-004; tests/adversariais/defeitos-v4.test.js › BUG-005 |
+| P01-C | Identidade de entidades separada de nome e lugar | incorreto | concluida | P01-A, P01-BUG-006 | tests/adversariais/defeitos-v4.test.js › BUG-006; tests/adversariais/defeitos-v4.test.js › identidade na geração vem da instância do mundo |
+| P01-D | Inventário e propriedade (transporte, posse, propriedade, recipientes) | incorreto | concluida | P01-B, P01-C, P01-BUG-007 | tests/adversariais/defeitos-v4.test.js › BUG-007; tests/adversariais/defeitos-v4.test.js › recipiente carregado leva o conteúdo; tests/adversariais/defeitos-v4.test.js › emprestar muda a posse e preserva a propriedade; tests/adversariais/defeitos-v4.test.js › objeto destruído não reaparece |
+| P01-E | Histórico imutável encapsulado; reconstrução = estado | incorreto | concluida | P01-B, P01-BUG-010 | tests/adversariais/defeitos-v4.test.js › BUG-010; tests/adversariais/defeitos-v4.test.js › projeção é somente leitura de fora |
+| P01-F | Integridade epistemológica (revelar a A não muda B) | incorreto | concluida | P01-B, P01-C, P01-BUG-008 | tests/adversariais/defeitos-v4.test.js › BUG-008; tests/adversariais/defeitos-v4.test.js › BUG-021 presença não é percepção |
+| P01-G | Regressões críticas BUG-001…019 com testes | inexistente | concluida | P01-A, P01-B, P01-C, P01-D, P01-E, P01-F | tests/adversariais/defeitos-v4.test.js › BUG-019; tests/regressao/linha-de-base.test.js › determinismo em execuções isoladas |
 | P01-BUG-001 | Corrigir BUG-001: Personagem morto tenta se mover | — | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-001 |
 | P01-BUG-002 | Corrigir BUG-002: Personagem morto tenta abrir porta | — | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-002 |
 | P01-BUG-003 | Corrigir BUG-003: Morrer e mover na mesma transação | — | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-003 |
@@ -42,7 +42,7 @@ Gerado de `GRAFO_TAREFAS.json` (146 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P01-BUG-018 | Corrigir BUG-018: Antônimos de entidades diferentes | — | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-018 |
 | P01-BUG-019 | Corrigir BUG-019: Contradição sem metadados com nota máxima | — | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-019 |
 | P01-BUG-020 | Corrigir BUG-020: Revisão textual após confirmação de eventos | — | pendente | P00-D | — |
-| P01-BUG-021 | Corrigir BUG-021: Vazamento epistemológico por presença | — | pendente | P00-D | — |
+| P01-BUG-021 | Corrigir BUG-021: Vazamento epistemológico por presença | — | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-021 presença não é percepção |
 | P01-BUG-022 | Corrigir BUG-022: Inventário multiversal não influencia geração | — | pendente | P00-D | — |
 | P01-BUG-023 | Corrigir BUG-023: Protagonista fora da autoridade do GOAP | — | pendente | P00-D | — |
 | P01-BUG-024 | Corrigir BUG-024: Universos dependentes do piloto | — | pendente | P00-D | — |
@@ -63,11 +63,11 @@ Gerado de `GRAFO_TAREFAS.json` (146 tarefas). Diagrama completo em `GRAFO_TAREFA
 
 | ID | Tarefa | Auditoria v4.0 | Estado | Depende de | Evidências |
 |---|---|---|---|---|---|
-| P02-A | Abstração de armazenamento | inexistente | pendente | P01-E | — |
-| P02-B | Banco persistente (IndexedDB/OPFS/SQLite/arquivo) | parcial | pendente | P02-A, P01-BUG-031 | — |
-| P02-C | Índices (entidade, tempo, causal, pendências) | parcial | pendente | P02-B | — |
-| P02-D | Checkpoints reais com estado e RNG | superficial | pendente | P02-B, P01-BUG-013, P01-BUG-030 | — |
-| P02-E | Paginação e salvamento de obras paginadas | incorreto | pendente | P02-D, P01-BUG-014 | — |
+| P02-A | Abstração de armazenamento | inexistente | concluida | P01-E | tests/persistencia/armazenamento.test.js › adaptador de memória cumpre o contrato; tests/persistencia/armazenamento.test.js › adaptador de arquivos cumpre o contrato; tests/persistencia/armazenamento.test.js › lote interrompido é recuperado |
+| P02-B | Banco persistente (IndexedDB/OPFS/SQLite/arquivo) | parcial | integrada | P02-A, P01-BUG-031 | tests/persistencia/armazenamento.test.js › obra persiste capítulos arquivados e checkpoints |
+| P02-C | Índices (entidade, tempo, causal, pendências) | parcial | validada | P02-B | tests/persistencia/armazenamento.test.js › índices por capítulo e entidade batem com a varredura |
+| P02-D | Checkpoints reais com estado e RNG | superficial | implementada | P02-B, P01-BUG-013, P01-BUG-030 | tests/persistencia/armazenamento.test.js › checkpoint restaura sem reprocessar |
+| P02-E | Paginação e salvamento de obras paginadas | incorreto | validada | P02-D, P01-BUG-014 | tests/adversariais/defeitos-v4.test.js › BUG-014; tests/persistencia/armazenamento.test.js › obra persiste capítulos arquivados e checkpoints |
 | P02-F | Recuperação eficiente (Top-K, sem ordenar tudo) | nao_escalavel | pendente | P02-C, P01-BUG-012, P01-BUG-029 | — |
 | P02-G | Geração incremental sem limite de 1.000 capítulos | parcial | pendente | P02-E, P01-BUG-016 | — |
 
@@ -214,7 +214,7 @@ Gerado de `GRAFO_TAREFAS.json` (146 tarefas). Diagrama completo em `GRAFO_TAREFA
 | ID | Tarefa | Auditoria v4.0 | Estado | Depende de | Evidências |
 |---|---|---|---|---|---|
 | P15-A | Refatoração arquitetural de obra.js | insuficiente | pendente | — | — |
-| P15-B | Auditoria matemática (NaN, overflow, spreads) | inexistente | implementada | — | tests/propriedades/matematica.test.js › softmax soma 1 |
+| P15-B | Auditoria matemática (NaN, overflow, spreads) | inexistente | implementada | — | tests/propriedades/matematica.test.js › softmax soma 1; tests/propriedades/matematica.test.js › máximo e mínimo de 1 milhão |
 | P15-C | Determinismo e RNG por subsistema e decisão | parcial | pendente | P01-B | — |
 | P15-D | Controle combinatório adaptativo | parcial | pendente | P06-A, P01-BUG-015 | — |
 | P15-E | Paralelismo determinístico | parcial | pendente | P15-C, P15-D | — |

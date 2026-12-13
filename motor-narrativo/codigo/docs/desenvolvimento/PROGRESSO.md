@@ -2,6 +2,23 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 2 · 2026-12-13 · v4.2.0 · P01 fechada, P02 iniciada (armazenamento, índices, checkpoint do núcleo)
+
+**Concluídas:** P01-B, P01-C, P01-D, P01-E, P01-F, P01-G, BUG-021, P02-A. **Validadas (falta dependência):** P02-C, P02-E. **Integrada:** P02-B. **Implementada:** P02-D (só o núcleo).
+
+**Transações em todos os subsistemas (P01-B).** Nova auditoria de transação (`auditarTransacoes`) compara a pegada de cada subsistema antes e depois de cada candidato recusado. Antes da correção: o contexto da prosa mudava em 82% dos candidatos recusados, o núcleo recebia eventos definitivos de candidatos (conhecimento e relações) e o diálogo mudava de estado. Agora: zero vazamentos em prosa, personagens, enredo, afeto, agentes, núcleo (eventos e entidades), diálogo e mundo. Mecanismos: cópia e restauração do contexto da prosa; diário do candidato (desfaz conhecimento, relações nos agentes, registro); emissões feitas dentro de um candidato viram transacionais; instantâneo e restauração da conversa. Decisão registrada: o avanço de tópico depois de um candidato recusado é escolha do discurso (não repetir o tópico que falhou), não vazamento — restaurá-lo baixou a relevância de 97,1 para 95,2.
+**Identidade (P01-C).** Na geração, o objeto do núcleo nasce da instância do mundo, não do par lugar+nome.
+**Inventário (P01-D).** Propriedade legal × posse física × contenção (com capacidade) × equipamento × destruição; recipiente carregado leva o conteúdo; emprestar e devolver; objeto destruído não pode ser pego. Impossibilidades físicas (existe, portador, cabe) são restrições obrigatórias.
+**Percepção (P01-F, BUG-021).** Testemunha não aprende o que não é observável (um saber íntimo) nem se está morta.
+**Armazenamento (P02-A/B).** Interface única com três adaptadores: memória, arquivos (escrita atômica por arquivo temporário e rename, lote com diário recuperado na abertura) e IndexedDB (verificado no navegador), mais cache LRU. A obra grava capítulos arquivados e salvamentos no adaptador (`opcoes.armazenamento`, `persistir()`, `lerCapitulo(n)`). Decisão: OPFS e SQLite WASM não foram adotados; IndexedDB cobre o navegador e arquivos cobrem o Node.
+**Índices (P02-C).** Eventos por capítulo, por entidade e por id no núcleo; a obra deixou de varrer o histórico por capítulo.
+**Checkpoint do núcleo (P02-D, parcial).** Estado completo do núcleo com hash; restaurar não reprocessa e continua igual; corrupção e transação aberta são recusadas. A obra ainda retoma regenerando (BUG-030): os outros subsistemas não têm checkpoint.
+**Correção encontrada no caminho:** frase inserida pela revisão saía sem ponto de vista (defeito da v3.5, exposto pela mudança).
+
+**A/B (mesmo avaliador, 8 capítulos × 6 sementes, duas amostras):** avaliador novo 87,94 → 87,81 e 88,39 → 88,18; antigo 88,48 → 88,31 e 88,77 → 88,77; multidimensional 90,37 → 90,31 e 90,31 → 90,29; diálogos +0,6 nas duas; emoção +0,3 e +0,95; diversidade 83,16 → 83,21 e 84,27 → 83,44; erros gramaticais por mil 0,008 → 0,004 e 0 → 0,008. É o custo medido de fechar os vazamentos (candidatos recusados antes deixavam variação acidental); diálogos e emoção melhoraram.
+
+**Testes:** 264 passando, 14 falhas esperadas (defeitos arquiteturais abertos). Site: IndexedDB verificado.
+
 ## Incremento 1 · 2026-12-13 · v4.1.0 · P00 completa, P01 (defeitos críticos do núcleo)
 
 **Tarefas concluídas:** P00-A, P00-B, P00-C, P00-D, P01-A e as correções BUG-001 a BUG-019 (todas com teste).

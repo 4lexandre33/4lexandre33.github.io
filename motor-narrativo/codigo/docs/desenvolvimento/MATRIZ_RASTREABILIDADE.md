@@ -14,21 +14,21 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-011 | INVENTÁRIO DO PROJETO | P00-A | concluida | sim | tests/integracao/grafo-tarefas.test.js › inventário dos módulos gera totais |
 | REQ-SEC-012 | MÓDULOS QUE DEVEM SER AUDITADOS | P00-A | concluida | sim | tests/integracao/grafo-tarefas.test.js › inventário dos módulos gera totais |
 | REQ-SEC-013 | REPRODUÇÃO DOS RESULTADOS DA AUDITORIA ANTERIOR | P00-C | concluida | sim | tests/regressao/linha-de-base.test.js › determinismo em execuções isoladas; tests/regressao/linha-de-base.test.js › isolamento entre obras intercaladas; tests/regressao/linha-de-base.test.js › modo leve produz o mesmo texto |
-| REQ-SEC-014 | INVENTÁRIO OBRIGATÓRIO DOS DEFEITOS REPRODUZIDOS | P01-G, P00-D | em_validacao, concluida | não | tests/adversariais/defeitos-v4.test.js › BUG-001; tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-036 |
+| REQ-SEC-014 | INVENTÁRIO OBRIGATÓRIO DOS DEFEITOS REPRODUZIDOS | P01-G, P00-D | concluida, concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-019; tests/regressao/linha-de-base.test.js › determinismo em execuções isoladas; tests/adversariais/defeitos-v4.test.js › BUG-001 |
 | REQ-SEC-015 | NÚCLEO SEMÂNTICO AUTORITATIVO | P01-A | concluida | sim | tests/adversariais/defeitos-v4.test.js › exceção declarativa do universo; tests/adversariais/defeitos-v4.test.js › tentativa fracassada é acontecimento; tests/adversariais/defeitos-v4.test.js › BUG-009 |
-| REQ-SEC-016 | TRANSAÇÕES REALMENTE ATÔMICAS | P01-B | integrada | não | — |
-| REQ-SEC-017 | HISTÓRICO IMUTÁVEL | P01-E | validada | não | tests/adversariais/defeitos-v4.test.js › BUG-010; tests/adversariais/defeitos-v4.test.js › projeção é somente leitura de fora |
-| REQ-SEC-018 | IDENTIDADE ÚNICA DE ENTIDADES | P01-C | integrada | não | — |
-| REQ-SEC-019 | INVENTÁRIO E PROPRIEDADE | P01-D | integrada | não | — |
-| REQ-SEC-020 | EPISTEMOLOGIA CONSISTENTE | P01-F | integrada | não | — |
-| REQ-SEC-021 | META DE ESCALA EXTREMA | P02-A, P16-E | pendente, pendente | não | — |
+| REQ-SEC-016 | TRANSAÇÕES REALMENTE ATÔMICAS | P01-B | concluida | sim | tests/adversariais/defeitos-v4.test.js › candidato recusado não deixa marca em nenhum subsistema auditado; tests/adversariais/defeitos-v4.test.js › BUG-003; tests/adversariais/defeitos-v4.test.js › BUG-004 |
+| REQ-SEC-017 | HISTÓRICO IMUTÁVEL | P01-E | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-010; tests/adversariais/defeitos-v4.test.js › projeção é somente leitura de fora |
+| REQ-SEC-018 | IDENTIDADE ÚNICA DE ENTIDADES | P01-C | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-006; tests/adversariais/defeitos-v4.test.js › identidade na geração vem da instância do mundo |
+| REQ-SEC-019 | INVENTÁRIO E PROPRIEDADE | P01-D | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-007; tests/adversariais/defeitos-v4.test.js › recipiente carregado leva o conteúdo; tests/adversariais/defeitos-v4.test.js › emprestar muda a posse e preserva a propriedade |
+| REQ-SEC-020 | EPISTEMOLOGIA CONSISTENTE | P01-F | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-008; tests/adversariais/defeitos-v4.test.js › BUG-021 presença não é percepção |
+| REQ-SEC-021 | META DE ESCALA EXTREMA | P02-A, P16-E | concluida, pendente | não | tests/persistencia/armazenamento.test.js › adaptador de memória cumpre o contrato; tests/persistencia/armazenamento.test.js › adaptador de arquivos cumpre o contrato; tests/persistencia/armazenamento.test.js › lote interrompido é recuperado |
 | REQ-SEC-022 | RESULTADOS DO TESTE DE ESCALA ANTERIOR | P16-E | pendente | não | — |
 | REQ-SEC-023 | REMOÇÃO DO LIMITE DE 1.000 CAPÍTULOS | P02-G | pendente | não | — |
-| REQ-SEC-024 | ARQUITETURA DE ARMAZENAMENTO HIERÁRQUICO | P02-A, P02-B | pendente, pendente | não | — |
-| REQ-SEC-025 | COMPLEXIDADE ALGORÍTMICA | P02-C | pendente | não | — |
+| REQ-SEC-024 | ARQUITETURA DE ARMAZENAMENTO HIERÁRQUICO | P02-A, P02-B | concluida, integrada | não | tests/persistencia/armazenamento.test.js › adaptador de memória cumpre o contrato; tests/persistencia/armazenamento.test.js › adaptador de arquivos cumpre o contrato; tests/persistencia/armazenamento.test.js › lote interrompido é recuperado |
+| REQ-SEC-025 | COMPLEXIDADE ALGORÍTMICA | P02-C | validada | não | tests/persistencia/armazenamento.test.js › índices por capítulo e entidade batem com a varredura |
 | REQ-SEC-026 | CORREÇÃO DA FALHA DE 150 MIL EPISÓDIOS | P02-F | pendente | não | — |
-| REQ-SEC-027 | CHECKPOINTS REAIS | P02-D, P16-D | pendente, pendente | não | — |
-| REQ-SEC-028 | CORREÇÃO DO SALVAMENTO DE OBRAS PAGINADAS | P02-E | pendente | não | — |
+| REQ-SEC-027 | CHECKPOINTS REAIS | P02-D, P16-D | implementada, pendente | não | tests/persistencia/armazenamento.test.js › checkpoint restaura sem reprocessar |
+| REQ-SEC-028 | CORREÇÃO DO SALVAMENTO DE OBRAS PAGINADAS | P02-E | validada | não | tests/adversariais/defeitos-v4.test.js › BUG-014; tests/persistencia/armazenamento.test.js › obra persiste capítulos arquivados e checkpoints |
 | REQ-SEC-029 | TRANSFORMAÇÃO ARQUITETURAL CENTRAL | P03-G | pendente | não | — |
 | REQ-SEC-030 | CINCO SISTEMAS COOPERATIVOS | P03-C | pendente | não | — |
 | REQ-SEC-031 | REPRESENTAÇÃO SEMÂNTICA UNIVERSAL | P03-A | pendente | não | — |
@@ -121,7 +121,7 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-118 | SEPARAÇÃO DO APRENDIZADO | P14-C | pendente | não | — |
 | REQ-SEC-119 | REFATORAÇÃO DE OBRA.JS | P15-A | pendente | não | — |
 | REQ-SEC-120 | CONTRATOS E TIPAGEM | P15-A | pendente | não | — |
-| REQ-SEC-121 | AUDITORIA MATEMÁTICA COMPLETA | P15-B | implementada | não | tests/propriedades/matematica.test.js › softmax soma 1 |
+| REQ-SEC-121 | AUDITORIA MATEMÁTICA COMPLETA | P15-B | implementada | não | tests/propriedades/matematica.test.js › softmax soma 1; tests/propriedades/matematica.test.js › máximo e mínimo de 1 milhão |
 | REQ-SEC-122 | DETERMINISMO E RNG | P15-C | pendente | não | — |
 | REQ-SEC-123 | CONTROLE DE EXPLOSÃO COMBINATÓRIA | P15-D | pendente | não | — |
 | REQ-SEC-124 | PARALELISMO | P15-E | pendente | não | — |
@@ -164,7 +164,7 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-BUG-018 | Antônimos de entidades diferentes | P01-BUG-018 | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-018 |
 | REQ-BUG-019 | Contradição sem metadados com nota máxima | P01-BUG-019 | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-019 |
 | REQ-BUG-020 | Revisão textual após confirmação de eventos | P01-BUG-020 | pendente | não | — |
-| REQ-BUG-021 | Vazamento epistemológico por presença | P01-BUG-021 | pendente | não | — |
+| REQ-BUG-021 | Vazamento epistemológico por presença | P01-BUG-021 | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-021 presença não é percepção |
 | REQ-BUG-022 | Inventário multiversal não influencia geração | P01-BUG-022 | pendente | não | — |
 | REQ-BUG-023 | Protagonista fora da autoridade do GOAP | P01-BUG-023 | pendente | não | — |
 | REQ-BUG-024 | Universos dependentes do piloto | P01-BUG-024 | pendente | não | — |
@@ -180,21 +180,21 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-BUG-034 | Avaliadores superficiais e mal calibrados | P01-BUG-034 | pendente | não | — |
 | REQ-BUG-035 | Gramática composicional com cobertura parcial | P01-BUG-035 | pendente | não | — |
 | REQ-BUG-036 | Evento criado depois da frase | P01-BUG-036 | pendente | não | — |
-| REQ-INV-01 | Evento rejeitado não modifica o estado confirmado | P01-B, P16-A | integrada, pendente | não | — |
-| REQ-INV-02 | Entidade possui identidade estável | P01-C, P16-A | integrada, pendente | não | — |
-| REQ-INV-03 | Entidade destruída não reaparece sem causa | P01-D, P16-A | integrada, pendente | não | — |
+| REQ-INV-01 | Evento rejeitado não modifica o estado confirmado | P01-B, P16-A | concluida, pendente | não | tests/adversariais/defeitos-v4.test.js › candidato recusado não deixa marca em nenhum subsistema auditado; tests/adversariais/defeitos-v4.test.js › BUG-003; tests/adversariais/defeitos-v4.test.js › BUG-004 |
+| REQ-INV-02 | Entidade possui identidade estável | P01-C, P16-A | concluida, pendente | não | tests/adversariais/defeitos-v4.test.js › BUG-006; tests/adversariais/defeitos-v4.test.js › identidade na geração vem da instância do mundo |
+| REQ-INV-03 | Entidade destruída não reaparece sem causa | P01-D, P16-A | concluida, pendente | não | tests/adversariais/defeitos-v4.test.js › BUG-007; tests/adversariais/defeitos-v4.test.js › recipiente carregado leva o conteúdo; tests/adversariais/defeitos-v4.test.js › emprestar muda a posse e preserva a propriedade |
 | REQ-INV-04 | Ação exige pré-condições satisfeitas | P01-A, P16-A | concluida, pendente | não | tests/adversariais/defeitos-v4.test.js › exceção declarativa do universo; tests/adversariais/defeitos-v4.test.js › tentativa fracassada é acontecimento; tests/adversariais/defeitos-v4.test.js › BUG-009 |
 | REQ-INV-05 | Personagens não usam conhecimento não adquirido | P04-D, P16-A | pendente, pendente | não | — |
-| REQ-INV-06 | Histórico reconstrói o estado autoritativo | P01-E, P16-A | validada, pendente | não | tests/adversariais/defeitos-v4.test.js › BUG-010; tests/adversariais/defeitos-v4.test.js › projeção é somente leitura de fora |
-| REQ-INV-07 | Retomada preserva estado e sorteios | P02-D, P16-A | pendente, pendente | não | — |
-| REQ-INV-08 | Modo leve preserva significado | P02-E, P16-A | pendente, pendente | não | — |
+| REQ-INV-06 | Histórico reconstrói o estado autoritativo | P01-E, P16-A | concluida, pendente | não | tests/adversariais/defeitos-v4.test.js › BUG-010; tests/adversariais/defeitos-v4.test.js › projeção é somente leitura de fora |
+| REQ-INV-07 | Retomada preserva estado e sorteios | P02-D, P16-A | implementada, pendente | não | tests/persistencia/armazenamento.test.js › checkpoint restaura sem reprocessar |
+| REQ-INV-08 | Modo leve preserva significado | P02-E, P16-A | validada, pendente | não | tests/adversariais/defeitos-v4.test.js › BUG-014; tests/persistencia/armazenamento.test.js › obra persiste capítulos arquivados e checkpoints |
 | REQ-INV-09 | Texto não contradiz os acontecimentos | P11-A, P16-A | pendente, pendente | não | — |
 | REQ-INV-10 | Revisão semântica atualiza dependências | P11-E, P16-A | pendente, pendente | não | — |
 | REQ-INV-11 | Promessas não desaparecem por envelhecimento | P04-B, P16-A | pendente, pendente | não | — |
 | REQ-INV-12 | Divergências canônicas alteram dependentes | P13-E, P16-A | pendente, pendente | não | — |
-| REQ-INV-13 | Entidades não confundidas por nomes iguais | P01-C, P16-A | integrada, pendente | não | — |
-| REQ-INV-14 | Crenças falsas não alteram a verdade | P01-F, P16-A | integrada, pendente | não | — |
-| REQ-INV-15 | Objetos transportados mantêm relações | P01-D, P16-A | integrada, pendente | não | — |
+| REQ-INV-13 | Entidades não confundidas por nomes iguais | P01-C, P16-A | concluida, pendente | não | tests/adversariais/defeitos-v4.test.js › BUG-006; tests/adversariais/defeitos-v4.test.js › identidade na geração vem da instância do mundo |
+| REQ-INV-14 | Crenças falsas não alteram a verdade | P01-F, P16-A | concluida, pendente | não | tests/adversariais/defeitos-v4.test.js › BUG-008; tests/adversariais/defeitos-v4.test.js › BUG-021 presença não é percepção |
+| REQ-INV-15 | Objetos transportados mantêm relações | P01-D, P16-A | concluida, pendente | não | tests/adversariais/defeitos-v4.test.js › BUG-007; tests/adversariais/defeitos-v4.test.js › recipiente carregado leva o conteúdo; tests/adversariais/defeitos-v4.test.js › emprestar muda a posse e preserva a propriedade |
 | REQ-INV-16 | Informação desconhecida não recebe validação máxima | P11-B, P16-A | pendente, pendente | não | — |
 | REQ-INV-17 | Alteração linguística não corrompe o mundo | P15-C, P16-A | pendente, pendente | não | — |
 | REQ-INV-18 | Planos impossíveis são rejeitados ou recalculados | P06-E, P16-A | pendente, pendente | não | — |

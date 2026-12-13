@@ -1,13 +1,14 @@
 {
- "gerado": "2026-12-13T18:00:21.302Z",
+ "gerado": "2026-12-13T18:44:26.599Z",
  "totais": {
-  "modulos": 74,
-  "linhas": 17509,
-  "kb": 1419,
-  "obraKB": 173.7,
-  "naGeracao": 44,
+  "modulos": 76,
+  "linhas": 17696,
+  "kb": 1445,
+  "obraKB": 179.9,
+  "naGeracao": 45,
   "foraDaGeracao": [
    "analiseobra.js",
+   "armazenamento.js",
    "biblioteca.js",
    "camadas.js",
    "casar.js",
@@ -72,10 +73,11 @@
    "exposto": true
   },
   "analiseobra.js": {
-   "linhas": 160,
-   "kb": 10,
+   "linhas": 161,
+   "kb": 10.1,
    "exportacoes": 4,
    "imports": [
+    "matematica.js",
     "qualidade.js"
    ],
    "importadoPor": [
@@ -102,10 +104,12 @@
    "exposto": true
   },
   "arcos.js": {
-   "linhas": 77,
+   "linhas": 78,
    "kb": 6.4,
    "exportacoes": 7,
-   "imports": [],
+   "imports": [
+    "matematica.js"
+   ],
    "importadoPor": [
     "index.js",
     "obra.js"
@@ -113,6 +117,19 @@
    "responsabilidade": "Motor narrativo — v2.1 · As seis formas de arco emocional.",
    "mencoesTeste": 3,
    "naGeracao": true,
+   "exposto": true
+  },
+  "armazenamento.js": {
+   "linhas": 95,
+   "kb": 9.3,
+   "exportacoes": 4,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v4.2 · Armazenamento hierárquico (P02-A/P02-B, seção 24).",
+   "mencoesTeste": 0,
+   "naGeracao": false,
    "exposto": true
   },
   "biblioteca.js": {
@@ -344,10 +361,12 @@
    "exposto": true
   },
   "criatividade.js": {
-   "linhas": 129,
+   "linhas": 130,
    "kb": 9.8,
    "exportacoes": 10,
-   "imports": [],
+   "imports": [
+    "matematica.js"
+   ],
    "importadoPor": [
     "index.js",
     "obra.js"
@@ -459,8 +478,8 @@
    "exposto": true
   },
   "dialogo.js": {
-   "linhas": 200,
-   "kb": 20.4,
+   "linhas": 204,
+   "kb": 21,
    "exportacoes": 6,
    "imports": [
     "prosa.js",
@@ -542,10 +561,11 @@
    "exposto": true
   },
   "escritor.js": {
-   "linhas": 815,
+   "linhas": 816,
    "kb": 60.7,
    "exportacoes": 18,
    "imports": [
+    "matematica.js",
     "camadas-dados.js"
    ],
    "importadoPor": [
@@ -609,8 +629,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 766,
-   "kb": 40.8,
+   "linhas": 769,
+   "kb": 41.2,
    "exportacoes": 8,
    "imports": [
     "intencoes.js",
@@ -694,7 +714,10 @@
     "aprendizado.js",
     "criatividade.js",
     "limites.js",
-    "observabilidade.js"
+    "observabilidade.js",
+    "matematica.js",
+    "nucleo.js",
+    "armazenamento.js"
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
@@ -788,6 +811,23 @@
     "obra.js"
    ],
    "responsabilidade": "Motor narrativo — v4.0 · Controle de explosão combinatória e de orçamento (Fase 8, seções 67 e 68).",
+   "mencoesTeste": 1,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "matematica.js": {
+   "linhas": 19,
+   "kb": 1.8,
+   "exportacoes": 5,
+   "imports": [],
+   "importadoPor": [
+    "analiseobra.js",
+    "arcos.js",
+    "criatividade.js",
+    "escritor.js",
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v4.1 · utilidades numéricas seguras (P15-B, seção 121).",
    "mencoesTeste": 1,
    "naGeracao": true,
    "exposto": true
@@ -907,11 +947,12 @@
    "exposto": true
   },
   "nucleo.js": {
-   "linhas": 252,
-   "kb": 25.6,
-   "exportacoes": 7,
+   "linhas": 296,
+   "kb": 32.7,
+   "exportacoes": 8,
    "imports": [],
    "importadoPor": [
+    "index.js",
     "index.js",
     "obra.js"
    ],
@@ -935,8 +976,8 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 1363,
-   "kb": 173.7,
+   "linhas": 1381,
+   "kb": 179.9,
    "exportacoes": 5,
    "imports": [
     "escritor.js",
@@ -1177,7 +1218,7 @@
   },
   "revisao.js": {
    "linhas": 84,
-   "kb": 8.1,
+   "kb": 8.2,
    "exportacoes": 3,
    "imports": [
     "criticas.js",

@@ -764,3 +764,5 @@ export { compor, analogia, novidade, validarSituacao, gerarNome, gerarPersonagem
 export { LIMITES_PADRAO, validarLimites, criarLRU } from './limites.js';
 export { rastrear } from './observabilidade.js';
 export { maxDe, minDe, normalizar, softmax, sortear } from './matematica.js';
+export { restaurarNucleo, ESTADOS_ACAO, CONDICOES as CONDICOES_NUCLEO, EFEITOS as EFEITOS_NUCLEO } from './nucleo.js';
+export { armazenamentoMemoria, armazenamentoArquivos, armazenamentoIndexedDB, criarCacheLRU, SemEspaco } from './armazenamento.js';

@@ -10,3 +10,5 @@
 | `engine/test/motor.test.js` | suíte histórica (v1 a v4.0) |
 
 Evidências por tarefa ficam em `GRAFO_TAREFAS.json` (campo `evidencias`), conferidas por `verificar-evidencias.mjs`.
+| `tests/persistencia/armazenamento.test.js` | contrato dos adaptadores (memória, arquivos), recuperação de lote interrompido, LRU, índices do núcleo, checkpoint do núcleo, persistência e leitura de capítulos arquivados |
+

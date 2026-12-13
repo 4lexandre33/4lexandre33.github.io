@@ -195,5 +195,9 @@ export function criarDialogo({ P, rnd, AG = null, AF = null, rel = () => ({}) })
   function exportar() {
     return { conversas: conversas.length, encerradas: stats.encerradas, atos: stats.atos, atosDistintos: Object.keys(stats.atos).length, pares: stats.pares, perguntasSemResposta: conversas.reduce((s, c) => s + c.pendentes.length, 0), subtexto: stats.subtexto, subtextoPercebido: stats.percebido, expressoesRecorrentes: stats.expressoes, tratamentos: stats.tratamentos, hesitacoes: stats.hesitacoes, falasSobPressao: stats.pressao, consequencias: stats.consequencias, perfis: Object.fromEntries(Object.keys(perfis).map((k) => [P[k]?.nome || k, perfis[k]])), ultimas: conversas.slice(-3).map((c) => ({ participantes: c.participantes.map((x) => P[x]?.nome), assunto: c.assunto?.[1] || null, secundarios: c.secundarios.map((x) => x[1]), turnos: c.turnos, historico: c.historico.slice(-6), pendentes: c.pendentes.length, encerrada: c.encerrada })) };
   }
-  return { abrir, fechar, get atual() { return atual; }, decidir, realizar, vozear, subtexto, registrar, consequencias, dicendi, perfil, tratamento, exportar, stats, ATOS };
+  // v4.2 · P01-B: instantâneo e restauração da conversa para desfazer o que um candidato recusado mudou
+  const copia = (c) => (c ? Object.fromEntries(Object.entries(c).map(([k, v]) => [k, Array.isArray(v) ? v.map((x) => (x && typeof x === 'object' && !Array.isArray(x) ? { ...x } : x)) : v && typeof v === 'object' && Object.getPrototypeOf(v) === Object.prototype ? { ...v } : v])) : null);
+  const instantaneo = () => ({ atual, copia: copia(atual), n: conversas.length });
+  const restaurar = (x) => { conversas.length = x.n; atual = x.atual; if (atual && x.copia) { for (const k of Object.keys(atual)) if (!(k in x.copia)) delete atual[k]; Object.assign(atual, x.copia); } };
+  return { abrir, fechar, instantaneo, restaurar, get atual() { return atual; }, decidir, realizar, vozear, subtexto, registrar, consequencias, dicendi, perfil, tratamento, exportar, stats, ATOS };
 }

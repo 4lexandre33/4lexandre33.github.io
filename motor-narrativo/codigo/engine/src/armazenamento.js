@@ -1,0 +1,94 @@
+/**
+ * Motor narrativo — v4.2 · Armazenamento hierárquico (P02-A/P02-B, seção 24).
+ *
+ * Uma interface só, independente do ambiente, com coleções (capítulos, eventos, checkpoints, índices…):
+ *   get(colecao, chave) · put(colecao, chave, valor) · del(colecao, chave) · listar(colecao, { de, ate, prefixo })
+ *   lote(ops) — várias escritas atômicas (todas ou nenhuma) · estatisticas() · fechar()
+ * Todos os métodos devolvem Promise (IndexedDB é assíncrono); o adaptador de memória responde na hora.
+ *
+ * Adaptadores: memória (testes e cache), arquivos (Node: um arquivo por chave, escrita atômica por arquivo temporário +
+ * rename, lote com diário de recuperação), IndexedDB (navegador, transação única por lote, tratamento de cota).
+ * criarCacheLRU embrulha qualquer adaptador com um cache de leitura limitado (camada de cache de trabalho).
+ */
+const validarNome = (x, o) => { if (typeof x !== 'string' || !/^[\w.:@-]{1,200}$/.test(x)) throw new Error(`${o} inválido: ${JSON.stringify(x)} (letras, números, _ . : @ -)`); };
+export class SemEspaco extends Error { constructor(det) { super('sem espaço de armazenamento (cota do navegador ou disco cheio): ' + det); this.codigo = 'SEM_ESPACO'; } }
+
+/** Adaptador em memória. */
+export function armazenamentoMemoria() {
+  const C = new Map(); let escritas = 0, leituras = 0;
+  const col = (c) => C.get(c) || C.set(c, new Map()).get(c);
+  const clone = (v) => (v === undefined ? undefined : structuredClone(v));
+  return {
+    tipo: 'memoria',
+    async get(c, k) { validarNome(c, 'coleção'); leituras++; return clone(col(c).get(String(k))); },
+    async put(c, k, v) { validarNome(c, 'coleção'); escritas++; col(c).set(String(k), clone(v)); },
+    async del(c, k) { col(c).delete(String(k)); },
+    async listar(c, { de = null, ate = null, prefixo = null } = {}) { return [...col(c).keys()].filter((k) => (!prefixo || k.startsWith(prefixo)) && (de == null || k >= de) && (ate == null || k <= ate)).sort(); },
+    async lote(ops) { const bak = ops.map((o) => [o.colecao, String(o.chave), col(o.colecao).get(String(o.chave))]); try { for (const o of ops) { validarNome(o.colecao, 'coleção'); if (o.tipo === 'del') col(o.colecao).delete(String(o.chave)); else col(o.colecao).set(String(o.chave), clone(o.valor)); escritas++; } } catch (e) { for (const [c, k, v] of bak) v === undefined ? col(c).delete(k) : col(c).set(k, v); throw e; } },
+    async estatisticas() { let n = 0; for (const m of C.values()) n += m.size; return { tipo: 'memoria', colecoes: C.size, registros: n, escritas, leituras }; },
+    async fechar() {},
+  };
+}
+
+/** Adaptador de arquivos (Node). Chave → arquivo JSON; escrita atômica (tmp + rename); lote com diário. */
+export async function armazenamentoArquivos(dir) {
+  const modNode = (m) => import(['node', m].join(':')); // nome montado: o pacote do navegador não tenta embutir módulos do Node
+  const fs = await modNode('fs/promises'); const path = await modNode('path');
+  await fs.mkdir(dir, { recursive: true });
+  const nomeArq = (c, k) => path.join(dir, c, encodeURIComponent(String(k)) + '.json');
+  const escreverAtomico = async (arq, txt) => { await fs.mkdir(path.dirname(arq), { recursive: true }); const tmp = arq + '.tmp-' + process.pid + '-' + Math.random().toString(36).slice(2); try { await fs.writeFile(tmp, txt); await fs.rename(tmp, arq); } catch (e) { await fs.rm(tmp, { force: true }); if (e.code === 'ENOSPC') throw new SemEspaco(e.message); throw e; } };
+  // recuperação: um lote interrompido deixa um diário; ao abrir, o diário é reaplicado (as escritas são idempotentes)
+  const diario = path.join(dir, '_diario.json');
+  try { const ops = JSON.parse(await fs.readFile(diario, 'utf8')); for (const o of ops) { if (o.tipo === 'del') await fs.rm(nomeArq(o.colecao, o.chave), { force: true }); else await escreverAtomico(nomeArq(o.colecao, o.chave), JSON.stringify(o.valor)); } await fs.rm(diario, { force: true }); } catch (e) { if (e.code !== 'ENOENT') throw e; }
+  return {
+    tipo: 'arquivos', dir,
+    async get(c, k) { validarNome(c, 'coleção'); try { return JSON.parse(await fs.readFile(nomeArq(c, k), 'utf8')); } catch (e) { if (e.code === 'ENOENT') return undefined; throw e; } },
+    async put(c, k, v) { validarNome(c, 'coleção'); await escreverAtomico(nomeArq(c, k), JSON.stringify(v)); },
+    async del(c, k) { await fs.rm(nomeArq(c, k), { force: true }); },
+    async listar(c, { de = null, ate = null, prefixo = null } = {}) { let fs0; try { fs0 = await fs.readdir(path.join(dir, c)); } catch { return []; } return fs0.filter((f) => f.endsWith('.json')).map((f) => decodeURIComponent(f.slice(0, -5))).filter((k) => (!prefixo || k.startsWith(prefixo)) && (de == null || k >= de) && (ate == null || k <= ate)).sort(); },
+    async lote(ops) { for (const o of ops) validarNome(o.colecao, 'coleção'); await escreverAtomico(diario, JSON.stringify(ops)); for (const o of ops) { if (o.tipo === 'del') await fs.rm(nomeArq(o.colecao, o.chave), { force: true }); else await escreverAtomico(nomeArq(o.colecao, o.chave), JSON.stringify(o.valor)); } await fs.rm(diario, { force: true }); },
+    async estatisticas() { let n = 0, bytes = 0; for (const c of await fs.readdir(dir).catch(() => [])) { if (c.startsWith('_')) continue; for (const f of await fs.readdir(path.join(dir, c)).catch(() => [])) { n++; bytes += (await fs.stat(path.join(dir, c, f))).size; } } return { tipo: 'arquivos', registros: n, bytes }; },
+    async fechar() {},
+  };
+}
+
+/** Adaptador IndexedDB (navegador). Uma object store por coleção, criada sob demanda (nova versão do banco). */
+export function armazenamentoIndexedDB(nomeBanco = 'motor-narrativo', idb = globalThis.indexedDB) {
+  if (!idb) throw new Error('IndexedDB indisponível neste ambiente');
+  let db = null, versao = 0; const stores = new Set();
+  const abrir = (garantir = null) => new Promise((ok, erro) => {
+    const rq = garantir ? idb.open(nomeBanco, versao + 1) : idb.open(nomeBanco);
+    rq.onupgradeneeded = () => { const d = rq.result; for (const c of garantir || []) if (!d.objectStoreNames.contains(c)) d.createObjectStore(c); };
+    rq.onsuccess = () => { db = rq.result; versao = db.version; for (const s of db.objectStoreNames) stores.add(s); db.onversionchange = () => db.close(); ok(db); };
+    rq.onerror = () => erro(rq.error);
+  });
+  const garantir = async (cs) => { if (!db) await abrir(); const falta = cs.filter((c) => !stores.has(c)); if (falta.length) { db.close(); await abrir(falta); } };
+  const req = (r) => new Promise((ok, erro) => { r.onsuccess = () => ok(r.result); r.onerror = () => erro(r.error?.name === 'QuotaExceededError' ? new SemEspaco(r.error.message) : r.error); });
+  const tx = async (cs, modo) => { await garantir(cs); return db.transaction(cs, modo); };
+  const pedirPersistencia = async () => { try { return !!(await navigator.storage?.persist?.()); } catch { return false; } };
+  return {
+    tipo: 'indexeddb', pedirPersistencia,
+    async get(c, k) { validarNome(c, 'coleção'); return req((await tx([c], 'readonly')).objectStore(c).get(String(k))); },
+    async put(c, k, v) { validarNome(c, 'coleção'); return req((await tx([c], 'readwrite')).objectStore(c).put(v, String(k))); },
+    async del(c, k) { return req((await tx([c], 'readwrite')).objectStore(c).delete(String(k))); },
+    async listar(c, { de = null, ate = null, prefixo = null } = {}) { const ks = (await req((await tx([c], 'readonly')).objectStore(c).getAllKeys())).map(String); return ks.filter((k) => (!prefixo || k.startsWith(prefixo)) && (de == null || k >= de) && (ate == null || k <= ate)).sort(); },
+    async lote(ops) { const cs = [...new Set(ops.map((o) => o.colecao))]; cs.forEach((c) => validarNome(c, 'coleção')); const t = await tx(cs, 'readwrite'); for (const o of ops) o.tipo === 'del' ? t.objectStore(o.colecao).delete(String(o.chave)) : t.objectStore(o.colecao).put(o.valor, String(o.chave)); return new Promise((ok, erro) => { t.oncomplete = () => ok(); t.onerror = () => erro(t.error?.name === 'QuotaExceededError' ? new SemEspaco(t.error.message) : t.error); t.onabort = () => erro(t.error || new Error('lote abortado')); }); },
+    async estatisticas() { let quota = null; try { quota = await navigator.storage?.estimate?.(); } catch {} return { tipo: 'indexeddb', colecoes: stores.size, usado: quota?.usage ?? null, cota: quota?.quota ?? null }; },
+    async fechar() { db?.close(); },
+  };
+}
+
+/** Cache LRU de leitura sobre um adaptador (escritas passam direto e atualizam o cache). */
+export function criarCacheLRU(base, max = 64) {
+  const m = new Map(); let acertos = 0, falhas = 0;
+  const chave = (c, k) => c + '\u0000' + k;
+  const guardar = (ck, v) => { m.delete(ck); m.set(ck, v); while (m.size > max) m.delete(m.keys().next().value); };
+  return {
+    ...base, tipo: base.tipo + '+lru',
+    async get(c, k) { const ck = chave(c, k); if (m.has(ck)) { acertos++; const v = m.get(ck); guardar(ck, v); return structuredClone(v); } falhas++; const v = await base.get(c, k); if (v !== undefined) guardar(ck, v); return v; },
+    async put(c, k, v) { await base.put(c, k, v); guardar(chave(c, k), structuredClone(v)); },
+    async del(c, k) { await base.del(c, k); m.delete(chave(c, k)); },
+    async lote(ops) { await base.lote(ops); for (const o of ops) o.tipo === 'del' ? m.delete(chave(o.colecao, o.chave)) : guardar(chave(o.colecao, String(o.chave)), structuredClone(o.valor)); },
+    async estatisticas() { return { ...(await base.estatisticas()), cache: { tamanho: m.size, max, acertos, falhas } }; },
+  };
+}

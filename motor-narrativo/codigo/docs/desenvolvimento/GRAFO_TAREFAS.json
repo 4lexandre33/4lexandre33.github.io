@@ -201,8 +201,29 @@
    ]
   },
   {
-   "estado": "integrada",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4.test.js › candidato recusado não deixa marca em nenhum subsistema auditado",
+     "data": "2026-12-13"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4.test.js › BUG-003",
+     "data": "2026-12-13"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4.test.js › BUG-004",
+     "data": "2026-12-13"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4.test.js › BUG-005",
+     "data": "2026-12-13"
+    }
+   ],
    "id": "P01-B",
    "fase": "P01",
    "titulo": "Transações: projeção temporária, rollback de eventos e entidades",
@@ -229,8 +250,19 @@
    ]
   },
   {
-   "estado": "integrada",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4.test.js › BUG-006",
+     "data": "2026-12-13"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4.test.js › identidade na geração vem da instância do mundo",
+     "data": "2026-12-13"
+    }
+   ],
    "id": "P01-C",
    "fase": "P01",
    "titulo": "Identidade de entidades separada de nome e lugar",
@@ -254,8 +286,29 @@
    ]
   },
   {
-   "estado": "integrada",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4.test.js › BUG-007",
+     "data": "2026-12-13"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4.test.js › recipiente carregado leva o conteúdo",
+     "data": "2026-12-13"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4.test.js › emprestar muda a posse e preserva a propriedade",
+     "data": "2026-12-13"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4.test.js › objeto destruído não reaparece",
+     "data": "2026-12-13"
+    }
+   ],
    "id": "P01-D",
    "fase": "P01",
    "titulo": "Inventário e propriedade (transporte, posse, propriedade, recipientes)",
@@ -280,7 +333,7 @@
    ]
   },
   {
-   "estado": "validada",
+   "estado": "concluida",
    "evidencias": [
     {
      "tipo": "teste",
@@ -315,8 +368,19 @@
    ]
   },
   {
-   "estado": "integrada",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4.test.js › BUG-008",
+     "data": "2026-12-13"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4.test.js › BUG-021 presença não é percepção",
+     "data": "2026-12-13"
+    }
+   ],
    "id": "P01-F",
    "fase": "P01",
    "titulo": "Integridade epistemológica (revelar a A não muda B)",
@@ -340,8 +404,19 @@
    ]
   },
   {
-   "estado": "em_validacao",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4.test.js › BUG-019",
+     "data": "2026-12-13"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/regressao/linha-de-base.test.js › determinismo em execuções isoladas",
+     "data": "2026-12-13"
+    }
+   ],
    "id": "P01-G",
    "fase": "P01",
    "titulo": "Regressões críticas BUG-001…019 com testes",
@@ -365,8 +440,24 @@
    "subtarefas": []
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/persistencia/armazenamento.test.js › adaptador de memória cumpre o contrato",
+     "data": "2026-12-13"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/persistencia/armazenamento.test.js › adaptador de arquivos cumpre o contrato",
+     "data": "2026-12-13"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/persistencia/armazenamento.test.js › lote interrompido é recuperado",
+     "data": "2026-12-13"
+    }
+   ],
    "id": "P02-A",
    "fase": "P02",
    "titulo": "Abstração de armazenamento",
@@ -384,8 +475,14 @@
    "subtarefas": []
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "integrada",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/persistencia/armazenamento.test.js › obra persiste capítulos arquivados e checkpoints",
+     "data": "2026-12-13"
+    }
+   ],
    "id": "P02-B",
    "fase": "P02",
    "titulo": "Banco persistente (IndexedDB/OPFS/SQLite/arquivo)",
@@ -407,8 +504,14 @@
    ]
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "validada",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/persistencia/armazenamento.test.js › índices por capítulo e entidade batem com a varredura",
+     "data": "2026-12-13"
+    }
+   ],
    "id": "P02-C",
    "fase": "P02",
    "titulo": "Índices (entidade, tempo, causal, pendências)",
@@ -425,8 +528,14 @@
    "subtarefas": []
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "implementada",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/persistencia/armazenamento.test.js › checkpoint restaura sem reprocessar",
+     "data": "2026-12-13"
+    }
+   ],
    "id": "P02-D",
    "fase": "P02",
    "titulo": "Checkpoints reais com estado e RNG",
@@ -451,8 +560,19 @@
    ]
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "validada",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4.test.js › BUG-014",
+     "data": "2026-12-13"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/persistencia/armazenamento.test.js › obra persiste capítulos arquivados e checkpoints",
+     "data": "2026-12-13"
+    }
+   ],
    "id": "P02-E",
    "fase": "P02",
    "titulo": "Paginação e salvamento de obras paginadas",
@@ -2112,6 +2232,11 @@
      "tipo": "teste",
      "ref": "tests/propriedades/matematica.test.js › softmax soma 1",
      "data": "2026-12-13"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/propriedades/matematica.test.js › máximo e mínimo de 1 milhão",
+     "data": "2026-12-13"
     }
    ],
    "id": "P15-B",
@@ -2993,8 +3118,14 @@
    "arquivosAfetados": []
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4.test.js › BUG-021 presença não é percepção",
+     "data": "2026-12-13"
+    }
+   ],
    "id": "P01-BUG-021",
    "fase": "P01",
    "titulo": "Corrigir BUG-021: Vazamento epistemológico por presença",
