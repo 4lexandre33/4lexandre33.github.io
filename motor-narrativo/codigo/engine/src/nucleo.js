@@ -75,9 +75,9 @@ export function aplicarEvento(E, ev) {
       case 'esta_em': { const antes = E.local[s]; E.local[s] = o; if (antes !== o) { for (const [k, v] of Object.entries(E.posse)) if (v === s) E.lugarDe[k] = o; let mudou = true; while (mudou) { mudou = false; for (const [k, r] of Object.entries(E.contido || {})) if (E.lugarDe[r] === o && E.lugarDe[k] !== o && (E.posse[r] === s || E.contido[r])) { E.lugarDe[k] = o; mudou = true; } } } break; }
       case 'contido': if (o == null) delete E.contido[s]; else { E.contido[s] = o; delete E.posse[s]; if (E.lugarDe[o]) E.lugarDe[s] = E.lugarDe[o]; } break;
       case 'proprietario': E.prop[s] = o; break;
-      case 'devolve': if (E.prop[s]) E.posse[s] = E.prop[s]; else delete E.posse[s]; break;
+      case 'devolve': if (E.prop[s]) { E.posse[s] = E.prop[s]; if (E.local[E.prop[s]]) E.lugarDe[s] = E.local[E.prop[s]]; } else delete E.posse[s]; break;
       case 'destruido': (E.estado[s] ||= {}).destruido = true; delete E.posse[s]; delete E.contido[s]; for (const [k, r] of Object.entries(E.contido)) if (r === s) delete E.contido[k]; break; // v6 · BUG-007: o que ele carrega vai junto
-      case 'dono': if (o == null) delete E.posse[s]; else { E.posse[s] = o; if (f.valor) E.lugarDe[s] = f.valor; } break;
+      case 'dono': if (o == null) delete E.posse[s]; else { E.posse[s] = o; delete E.contido[s]; if (f.valor) E.lugarDe[s] = f.valor; else if (E.local[o]) E.lugarDe[s] = E.local[o]; for (const [k, r] of Object.entries(E.contido)) if (r === s && E.lugarDe[s]) E.lugarDe[k] = E.lugarDe[s]; } break; /* v4.17 · P16-A inv. 15: coisa pega sem lugar explícito acompanha o lugar do dono (e o que está dentro dela) */
       case 'estado': (E.estado[s] ||= {})[o] = f.valor; break;
       // v4.10 · P03-D-02: o corpo no tempo — fome e sono sobem com as horas; ferimento grave cura um grau por dia de repouso
       case 'tempo_corpo': { const x = (E.estado[s] ||= {}); const h = Number(f.valor) || 0; if (!f.rotina) { x.fome = (Number(x.fome) || 0) + h; x.sono = (Number(x.sono) || 0) + h; } /* rotina: comeu e dormiu como de costume (simulação agregada fora de cena) */
@@ -180,7 +180,7 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
       case 'livre_ou_dono': { const d = posseTx(o); return !d || d === s; }
       case 'existe': return !s || !destruidoTx(s);
       case 'portador': return posseTx(o) === s;
-      case 'cabe': { const cap = entidades.get(o)?.capacidade; if (cap == null) return true; let n = 0; for (const [, r] of Object.entries(E.contido)) if (r === o) n++; for (const ev of pend) for (const x of ev.efeitos) if (x.tipo === 'contido' && x.objeto === o) n++; return n < cap; }
+      case 'cabe': { /* v4.17 · P16-A inv. 15: nada cabe dentro de si mesmo nem dentro do que está dentro dele */ for (let r = o, k = 0; r != null && k < 64; r = E.contido[r], k++) if (r === s) return false; const cap = entidades.get(o)?.capacidade; if (cap == null) return true; let n = 0; for (const [, r] of Object.entries(E.contido)) if (r === o) n++; for (const ev of pend) for (const x of ev.efeitos) if (x.tipo === 'contido' && x.objeto === o) n++; return n < cap; }
       // v4.8 · P03-B: condições declarativas da linguagem de ações (brandas: viram violação registrada, não recusa)
       case 'estado_igual': return estadoTx(s)[o] === c.valor;
       case 'lei': return false; // v4.10 · P03-D-06: o universo proíbe o operador (a lei vem do pacote)

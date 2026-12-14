@@ -2,6 +2,23 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 17 · 2026-12-14 · v4.17.0 · P16-A: as 18 invariantes da seção 127 como testes de propriedade, e fuzzing da linguagem de ações
+
+**Invariantes (P16-A-01).** `tests/propriedades/invariantes.test.js` codifica as 18 invariantes obrigatórias. As do núcleo são conferidas a cada passo de sequências aleatórias (5 sementes × 80–150 ações de 21 operadores; a cada passo, transações descartadas, histórico reconstruído, posse, recipientes, conhecimento, crenças, identidade); as da obra (retomada, modo leve, texto × acontecimentos) rodam numa obra gerada. **16 passam; 2 ficam como `it.fails`** porque dependem do que ainda não existe: a 10 (revisão semântica antes de confirmar) é o BUG-020, e a 12 (divergência canônica que altera dependentes) é a P13-E.
+
+**Fuzzing (P16-A-02).** 6 sementes × 400 ações sorteadas entre **todos** os 70 operadores com papéis aleatórios: nenhuma exceção, nenhum recipiente dentro de si, posse e conteúdo sempre no mesmo lugar do dono/recipiente, identidade estável e histórico que reconstrói o estado. Numa semente, 261 ações deram certo e 139 fracassaram, cobrindo 60 operadores diferentes com sucesso.
+
+**Defeitos achados e corrigidos pelos testes** (núcleo):
+- coisa pega sem lugar explícito (`pegar_coisa`, `entregar`, `devolve`) não ganhava o lugar do dono — ficava sem lugar ou com o lugar antigo até o dono se mover;
+- pegar uma coisa não a tirava do recipiente (ficava ao mesmo tempo na mão e dentro do baú);
+- um recipiente podia ser guardado dentro de si mesmo, ou dentro do que está dentro dele (`cabe` agora recusa ciclos).
+
+A obra sai idêntica (hash 81986a65…), então o A/B é igual por construção.
+
+**Experimento da busca (BUG-031-09).** `experimento.consultaSemContexto` (consulta da memória sem lugar e presentes) foi medido com o mesmo avaliador: misto (amostra a +0,16/+0,13/−0,06; b +0,13/+0,10/0; c −0,14/−0,09/−0,06). Não adotado; fica como opção desligada.
+
+**Verificação:** 343 testes passando, 14 falhas esperadas.
+
 ## Incremento 16 · 2026-12-14 · v4.16.0 · BUG-031-09: escala fixa na busca da memória (adotada) e poda de blocos frios (medida e revertida)
 
 **Escala fixa (adotada).** A similaridade de cada lembrança era dividida pela melhor nota da consulta — então a nota de um episódio dependia de todos os outros. Agora é `s / (c · teto da consulta)`, limitada a 1, onde o teto é a soma dos idf × (k1+1) dos termos da consulta e c = 0,062 (a razão típica máximo/teto medida em 56 consultas do protagonista). Cada episódio passa a ter nota própria. A/B com o mesmo avaliador, três amostras: nota nova 95,27→95,29, 95,95→96,05 e 95,73→95,85; avaliador antigo e multidimensional também sobem levemente; 15 de 36 obras mudaram. `experimento.normalizacaoMaximo` volta à regra antiga.

@@ -50,4 +50,4 @@
 47. **O que resta do BUG-031 é conteúdo**: depois de tirar o que é derivado ou final, o que cresce são fatos ainda utilizáveis; a solução é paginar por lugar e por pessoa (carregar ao voltar à cena), não esquecer.
 48. **Escala fixa na similaridade** (v4.16): a nota de um episódio não pode depender dos outros episódios, senão nenhum bloco pode ser avaliado sem ler todos. c = 0,062 calibrado pela razão máximo/teto observada.
 49. **Poda só com teto que descarta de fato**: um teto exato que quase nunca descarta custa mais do que não podar (leituras e regravações no frio). Medir a taxa de descarte antes de adotar.
-
+50. **Invariante que ainda não pode valer fica escrita como `it.fails`** (v4.17): cada uma das 18 invariantes tem teste; as que dependem de partes não construídas falham de forma esperada e apontam a tarefa que as destrava, em vez de serem omitidas ou forçadas.

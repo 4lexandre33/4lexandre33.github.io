@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.16.0';
+export const VERSAO_CHECKPOINT = '4.17.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario } from './pacotes.js';
 import { criarAplicador } from './aprendizado.js';
@@ -357,7 +357,7 @@ export function* gerarObra(opcoes = {}) {
   // v4.6 · BUG-031: armazenamento frio síncrono (opcoes.frio: criarFrio(baseArquivo(...)) no Node, baseOPFS no Worker);
   // com janela de memória e sem frio dado, um frio em memória mantém o mesmo comportamento (sem economia)
   const FRIO = opcoes.frio || (LIM.historicoEmMemoria ? criarFrio() : null);
-  const MEM = criarMemoria({ nucleo: NUC, frio: FRIO, normalizacaoFixa: opcoes.experimento?.normalizacaoMaximo ? null : (opcoes.experimento?.normalizacaoFixa ?? 0.062) }); // v4.16 · BUG-031-09: escala fixa por padrão (A/B: melhor nas 3 amostras) // Fase 3: memória hierárquica sobre o histórico do núcleo
+  const MEM = criarMemoria({ nucleo: NUC, frio: FRIO, normalizacaoFixa: opcoes.experimento?.normalizacaoMaximo ? null : (opcoes.experimento?.normalizacaoFixa ?? 0.062), consultaSemContexto: !!opcoes.experimento?.consultaSemContexto }); // v4.16 · BUG-031-09: escala fixa por padrão (A/B: melhor nas 3 amostras) // Fase 3: memória hierárquica sobre o histórico do núcleo
   // Fase 4: agentes BDI (necessidades, personalidade, GOAP, teoria da mente, relações em 18 dimensões, simulação fora de cena)
   const SIMULADOS = LIM.agentesDetalhados >= 99 ? null : ['A', 'A2', 'X', 'M', 'B', 'B2', ...Object.keys(P)].filter((k, i, a) => k !== 'G' && P[k] && a.indexOf(k) === i).slice(0, LIM.agentesDetalhados);
   const AG = criarAgentes({ P, nucleo: NUC, semente: `${opcoes.semente ?? ''}|${U.nome}`, simulados: SIMULADOS, fatorPlanejamento: LIM.fatorPlanejamento, limiteCacheGOAP: opcoes.experimento?.limiteCacheGOAP ?? 512 });

@@ -2858,7 +2858,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.16.0";
+  var VERSAO = "4.17.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -11272,8 +11272,10 @@ N11.extincao 0.5: sumir desaparecer
           E2.prop[s] = o;
           break;
         case "devolve":
-          if (E2.prop[s]) E2.posse[s] = E2.prop[s];
-          else delete E2.posse[s];
+          if (E2.prop[s]) {
+            E2.posse[s] = E2.prop[s];
+            if (E2.local[E2.prop[s]]) E2.lugarDe[s] = E2.local[E2.prop[s]];
+          } else delete E2.posse[s];
           break;
         case "destruido":
           ((_a = E2.estado)[s] || (_a[s] = {})).destruido = true;
@@ -11286,9 +11288,13 @@ N11.extincao 0.5: sumir desaparecer
           if (o == null) delete E2.posse[s];
           else {
             E2.posse[s] = o;
+            delete E2.contido[s];
             if (f.valor) E2.lugarDe[s] = f.valor;
+            else if (E2.local[o]) E2.lugarDe[s] = E2.local[o];
+            for (const [k, r] of Object.entries(E2.contido)) if (r === s && E2.lugarDe[s]) E2.lugarDe[k] = E2.lugarDe[s];
           }
           break;
+        /* v4.17 · P16-A inv. 15: coisa pega sem lugar explícito acompanha o lugar do dono (e o que está dentro dela) */
         case "estado":
           ((_b = E2.estado)[s] || (_b[s] = {}))[o] = f.valor;
           break;
@@ -11537,6 +11543,7 @@ N11.extincao 0.5: sumir desaparecer
         case "portador":
           return posseTx(o) === s;
         case "cabe": {
+          for (let r = o, k = 0; r != null && k < 64; r = E2.contido[r], k++) if (r === s) return false;
           const cap6 = entidades.get(o)?.capacidade;
           if (cap6 == null) return true;
           let n = 0;
@@ -19644,7 +19651,7 @@ N11.extincao 0.5: sumir desaparecer
     }
     return out;
   }
-  function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo = 30, pesos = PESOS_RELEVANCIA, frio = null, normalizacaoFixa = null } = {}) {
+  function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo = 30, pesos = PESOS_RELEVANCIA, frio = null, normalizacaoFixa = null, consultaSemContexto = false } = {}) {
     const eps = [];
     const porDono = /* @__PURE__ */ new Map();
     const df = /* @__PURE__ */ new Map();
@@ -19791,7 +19798,7 @@ N11.extincao 0.5: sumir desaparecer
     function recuperar(dono2, contexto = {}, { limite = 5, pesos: pesosR = pesos, varredura = false } = {}) {
       consultar(dono2);
       const cap6 = contexto.cap ?? trabalho.cap;
-      const qt = termos([contexto.texto, contexto.objetivo, contexto.lugar, ...contexto.presentes || []].filter(Boolean).join(" "));
+      const qt = termos((consultaSemContexto ? [contexto.texto, contexto.objetivo] : [contexto.texto, contexto.objetivo, contexto.lugar, ...contexto.presentes || []]).filter(Boolean).join(" "));
       const passa = (e) => cap6 - e.cap >= (contexto.minIdade ?? 0) && (contexto.incluirArquivados || !arquivado(e, cap6));
       const pontuar3 = (e, sim, maxS2) => {
         const ctx = (e.lugar && e.lugar === contexto.lugar ? 0.5 : 0) + ((e.com || []).some((x) => (contexto.presentes || []).includes(x)) ? 0.5 : 0);
@@ -20800,7 +20807,7 @@ N11.extincao 0.5: sumir desaparecer
   var VALIDACAO = { "embaralhar": { "total": 0.875, "antigo": 0 }, "concordancia": { "total": 1, "antigo": 0 }, "duplicar": { "total": 1, "antigo": 1 }, "semResposta": { "total": 1, "antigo": 0.833 }, "inchar": { "total": 1, "antigo": 1 }, "vocabularioRaro": { "total": 0.792, "antigo": 0 } };
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.16.0";
+  var VERSAO_CHECKPOINT = "4.17.0";
   var POS_RX = /(^|[^\p{L}])(sorri\p{L}*|riu|ria|riam|rindo|risada\p{L}*|alegr\p{L}*|feliz\p{L}*|content\p{L}*|aliviad\p{L}*|achou graça|quase riu|satisfeit\p{L}*|animad\p{L}*)(?![\p{L}])/iu;
   var NEG_RX = /(^|[^\p{L}])(chor\p{L}*|lágrima\p{L}*|desesper\p{L}*|trist\p{L}*|apavor\p{L}*|angústia|amargur\p{L}*)(?![\p{L}])/iu;
   var DOR_FERIDO = ["O ombro ainda latejava a cada movimento mais brusco.", "O ferimento repuxava quando ele esquecia e esticava o braço.", "Cada passo lembrava a luta: o corpo ainda não tinha perdoado.", "Doía para respirar fundo, e ele respirava raso de propósito.", "O curativo estava úmido de novo; ele fingiu não perceber."];
@@ -20930,7 +20937,7 @@ N11.extincao 0.5: sumir desaparecer
     }
     const NUC = criarNucleo({ universo: U.nome, personagens: P3 });
     const FRIO = opcoes.frio || (LIM.historicoEmMemoria ? criarFrio() : null);
-    const MEM = criarMemoria({ nucleo: NUC, frio: FRIO, normalizacaoFixa: opcoes.experimento?.normalizacaoMaximo ? null : opcoes.experimento?.normalizacaoFixa ?? 0.062 });
+    const MEM = criarMemoria({ nucleo: NUC, frio: FRIO, normalizacaoFixa: opcoes.experimento?.normalizacaoMaximo ? null : opcoes.experimento?.normalizacaoFixa ?? 0.062, consultaSemContexto: !!opcoes.experimento?.consultaSemContexto });
     const SIMULADOS = LIM.agentesDetalhados >= 99 ? null : ["A", "A2", "X", "M", "B", "B2", ...Object.keys(P3)].filter((k, i, a) => k !== "G" && P3[k] && a.indexOf(k) === i).slice(0, LIM.agentesDetalhados);
     const AG2 = criarAgentes({ P: P3, nucleo: NUC, semente: `${opcoes.semente ?? ""}|${U.nome}`, simulados: SIMULADOS, fatorPlanejamento: LIM.fatorPlanejamento, limiteCacheGOAP: opcoes.experimento?.limiteCacheGOAP ?? 512 });
     if (VIAJ?.personalidade && AG2.A.G) {

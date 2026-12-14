@@ -7,7 +7,7 @@ Gerada por `tools/desenvolvimento/inventario.mjs` e `gerar-relatorios.mjs`.
 | Indicador | Auditoria anterior | Agora |
 |---|---:|---:|
 | Módulos JavaScript | — | 82 |
-| Linhas dos módulos | 16.650 | 18.982 |
+| Linhas dos módulos | 16.650 | 18.983 |
 | Tamanho de obra.js | 175 KB | 204.8 KB |
 | Módulos no caminho da geração (alcançáveis de obra.js) | — | 49 |
 
@@ -28,10 +28,10 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | mundo.js | 504 | 44.5 | 14 | 4 | sim | Motor narrativo — v2.1 · O mundo como banco de dados (Parte 25). |
 | biblioteca.js | 475 | 32.9 | 2 | 3 | não | L1–L9 · Biblioteca de palavras por função e subtipo. |
 | camadas-dados.js | 436 | 38.6 | 30 | 4 | sim | Norma C · tabelas das 5 camadas da narrativa. |
-| nucleo.js | 378 | 45.7 | 8 | 7 | sim | Fase 2 da especificação v4 · núcleo semântico. |
+| nucleo.js | 378 | 46.2 | 8 | 7 | sim | Fase 2 da especificação v4 · núcleo semântico. |
 | enredo.js | 373 | 37 | 2 | 4 | sim | Motor narrativo — v1.8 · Enredo por objetivos (piloto Jujutsu). |
 | afeto.js | 334 | 24.6 | 7 | 3 | sim | Afeto — emoção, humor e temperamento de cada personagem (Parte 23, faixa 159). |
-| memoria.js | 329 | 27.5 | 9 | 4 | sim | Fase 3 da especificação v4 · memória hierárquica, recuperação por relevância, consolidação, epistemologia e |
+| memoria.js | 330 | 27.7 | 9 | 4 | sim | Fase 3 da especificação v4 · memória hierárquica, recuperação por relevância, consolidação, epistemologia e |
 | sugestoes.js | 321 | 19 | 3 | 1 | não | Sugestões durante a escrita, por regra (sem IA, instantâneas). |
 | estrutura.js | 294 | 18.5 | 2 | 2 | não | Motor narrativo — v1.4 · Estrutura em níveis: arco ⊃ ato ⊃ sequência ⊃ cena ⊃ beat. |
 | narrativa.js | 286 | 24.9 | 9 | 4 | sim | Fase 5 · inteligência narrativa (seções 27, 29, 32–35 e 57 da especificação v4). |
@@ -201,7 +201,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | P15-D | Controle combinatório adaptativo | parcial | pendente |
 | P15-E | Paralelismo determinístico | parcial | pendente |
 | P15-F | Observabilidade completa | parcial | pendente |
-| P16-A | Testes adversariais e de propriedades (invariantes) | parcial | pendente |
+| P16-A | Testes adversariais e de propriedades (invariantes) | parcial | concluida |
 | P16-B | Testes linguísticos (corpus) | parcial | pendente |
 | P16-C | Testes narratológicos | parcial | pendente |
 | P16-D | Testes de persistência e corrupção | parcial | pendente |

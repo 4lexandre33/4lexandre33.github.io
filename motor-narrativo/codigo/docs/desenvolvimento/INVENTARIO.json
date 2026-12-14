@@ -1,8 +1,8 @@
 {
- "gerado": "2026-12-14T18:59:26.919Z",
+ "gerado": "2026-12-14T20:39:20.119Z",
  "totais": {
   "modulos": 82,
-  "linhas": 18982,
+  "linhas": 18983,
   "kb": 1592,
   "obraKB": 204.8,
   "naGeracao": 49,
@@ -966,8 +966,8 @@
    "exposto": true
   },
   "memoria.js": {
-   "linhas": 329,
-   "kb": 27.5,
+   "linhas": 330,
+   "kb": 27.7,
    "exportacoes": 9,
    "imports": [
     "serializacao.js"
@@ -1097,7 +1097,7 @@
   },
   "nucleo.js": {
    "linhas": 378,
-   "kb": 45.7,
+   "kb": 46.2,
    "exportacoes": 8,
    "imports": [
     "serializacao.js"

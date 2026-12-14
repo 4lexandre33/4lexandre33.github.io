@@ -427,7 +427,7 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 
 | ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
 |---|---|---|---|---|---|---|
-| P16-A | Testes adversariais e de propriedades (invariantes) | P1 | 7 | pendente | P16-A-01, P16-A-02 | — |
+| P16-A | Testes adversariais e de propriedades (invariantes) | P1 | 7 | concluida | P16-A-01, P16-A-02 | tests/propriedades/invariantes.test.js › 2 · entidade possui identidade estável; tests/propriedades/invariantes.test.js › sequências aleatórias de TODOS os operadores nunca quebram as invariantes 1, 2, 6 e 15 nem lançam erro |
 | P16-B | Testes linguísticos (corpus) | P1 | 3 | pendente | P09-F, P16-B-01 | — |
 | P16-C | Testes narratológicos | P1 | 3 | pendente | P07-G, P16-C-01 | — |
 | P16-D | Testes de persistência e corrupção | P1 | 3 | pendente | P02-G, P16-D-01 | — |
@@ -436,8 +436,8 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P16-G | Testes multiversais | P1 | 3 | pendente | P13-E, P16-G-01 | — |
 | P16-H | Benchmark literário integral | P1 | 3 | pendente | P11-F, P13-E, P16-H-01 | — |
 | P16-I | Validação de 100 mil+ capítulos | P1 | 5 | pendente | P16-D, P16-E, P16-F, P16-G, P16-I-01 | — |
-| P16-A-01 | as 18 invariantes da seção 127 em testes de propriedade | P1 | 4 | pendente | — | — |
-| P16-A-02 | fuzzing do núcleo e da linguagem de ações | P1 | 3 | pendente | P16-A-01 | — |
+| P16-A-01 | as 18 invariantes da seção 127 em testes de propriedade | P1 | 4 | concluida | — | tests/propriedades/invariantes.test.js › 1 · evento rejeitado não modifica o estado confirmado; tests/propriedades/invariantes.test.js › 6 · o histórico reconstrói o estado autoritativo; tests/propriedades/invariantes.test.js › 15 · objetos transportados mantêm relações apropriadas; tests/propriedades/invariantes.test.js › 18 · planos impossíveis são rejeitados ou recalculados |
+| P16-A-02 | fuzzing do núcleo e da linguagem de ações | P1 | 3 | concluida | P16-A-01 | tests/propriedades/invariantes.test.js › sequências aleatórias de TODOS os operadores nunca quebram as invariantes 1, 2, 6 e 15 nem lançam erro |
 | P16-B-01 | corpus de casos linguísticos difíceis | P1 | 3 | pendente | P09-F | — |
 | P16-C-01 | testes de arco, clímax e pagamento | P1 | 3 | pendente | P07-G | — |
 | P16-D-01 | corrupção e recuperação de salvos e frio | P1 | 3 | pendente | P02-G | — |
@@ -1410,16 +1410,6 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
   - aceita quando: painel mostra estado e rejeições de um capítulo
   - teste: `tests/integracao/observabilidade.test.js › inspetor de mundo, agentes e candidatos no site`
   - depende de: P15-F-01
-
-## P16-A · Testes adversariais e de propriedades (invariantes)
-
-- **P16-A-01** as 18 invariantes da seção 127 em testes de propriedade _(pendente, P1, complexidade 4)_
-  - aceita quando: cada invariante com gerador de casos
-  - teste: `tests/propriedades/invariantes.test.js › as 18 invariantes da seção 127 em testes de propriedade`
-- **P16-A-02** fuzzing do núcleo e da linguagem de ações _(pendente, P1, complexidade 3)_
-  - aceita quando: sequências aleatórias de operadores nunca violam invariantes
-  - teste: `tests/propriedades/invariantes.test.js › fuzzing do núcleo e da linguagem de ações`
-  - depende de: P16-A-01
 
 ## P16-B · Testes linguísticos (corpus)
 

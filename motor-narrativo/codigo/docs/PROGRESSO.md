@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-14 · v4.17.0 · Especificação mestra v6, incremento 17 (invariantes)
+
+As 18 regras que o motor nunca pode quebrar (seção 127) viraram testes que sorteiam milhares de ações e conferem cada regra a cada passo; 16 passam e 2 aguardam partes ainda não construídas. Os testes acharam três erros de posse e recipientes no núcleo, já corrigidos. A obra sai igual.
+
 ## 2026-12-14 · v4.16.0 · Especificação mestra v6, incremento 16 (busca da memória)
 
 A nota de cada lembrança deixou de depender das outras lembranças da mesma busca; o A/B melhorou levemente nas três amostras. A tentativa de deixar a memória antiga do protagonista no armazenamento frio foi medida e desfeita: do jeito que a busca é feita hoje, quase toda lembrança antiga ainda pode ser escolhida.

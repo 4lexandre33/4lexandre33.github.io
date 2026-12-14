@@ -690,6 +690,11 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.17 · Invariantes testadas por propriedades (especificação mestra v6, incremento 17)
+
+- As 18 invariantes da seção 127 são conferidas em sequências aleatórias de ações (`tests/propriedades/invariantes.test.js`), com fuzzing de todos os operadores.
+- Corrigido: coisa pega acompanha o lugar do dono; pegar tira a coisa do recipiente; nada pode ser guardado dentro de si mesmo.
+
 ## v4.16 · Busca da memória com escala fixa (especificação mestra v6, incremento 16)
 
 - A similaridade de cada lembrança usa uma escala da própria consulta, não a melhor nota entre as lembranças (`experimento.normalizacaoMaximo` volta à regra antiga).
