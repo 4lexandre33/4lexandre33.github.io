@@ -25,7 +25,7 @@ const RESULT_EMO = { sim: 0.4, simMas: 0.5, nao: 0.6, naoEPior: 0.9 };
 
 /** Os k melhores de uma lista sem ordenar a lista inteira (O(n·k), k pequeno). */
 export function topK(lista, k, cmp) { const out = []; for (const x of lista) { if (out.length < k) { out.push(x); out.sort(cmp); } else if (cmp(x, out[out.length - 1]) < 0) { out[out.length - 1] = x; out.sort(cmp); } } return out; }
-export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo = 30, pesos = PESOS_RELEVANCIA, frio = null } = {}) {
+export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo = 30, pesos = PESOS_RELEVANCIA, frio = null, normalizacaoFixa = null } = {}) {
   const eps = []; // episódios de todos (cada um com dono): nunca removidos
   const porDono = new Map(); // id → índices em eps
   const df = new Map(); let somaLen = 0; // BM25 por dono seria mais fiel; global é suficiente e determinístico
@@ -127,13 +127,18 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
     const pontuar = (e, sim, maxS) => {
       const ctx = (e.lugar && e.lugar === contexto.lugar ? 0.5 : 0) + ((e.com || []).some((x) => (contexto.presentes || []).includes(x)) ? 0.5 : 0);
       const rec = 1 / (1 + Math.max(0, cap - e.cap) / 10);
-      const comp = { sim: sim / maxS, imp: e.importancia, emo: e.emo, ctx, rec, pend: e.pendente ? 1 : 0 };
+      const comp = { sim: escalaFixa ? Math.min(1, sim / escalaFixa) : sim / maxS, imp: e.importancia, emo: e.emo, ctx, rec, pend: e.pendente ? 1 : 0 };
       const R = Object.entries(pesosR).reduce((s, [k, w]) => s + w * comp[k], 0) * (0.5 + 0.5 * acessibilidade(e, cap));
       return { ep: e, R: +R.toFixed(4), comp };
     };
     // 1) quem tem termo em comum com a consulta: similaridade exata (e o máximo que normaliza)
     const ix = indice.get(dono); const comTermo = new Set();
     if (ix) for (const w of qt) for (const i of ix.get(w)?.keys() || []) comTermo.add(i);
+    // v4.16 · BUG-031-09: com normalizacaoFixa = c, a similaridade é s / (c · teto da consulta), limitada a 1 — o teto só
+    // depende da consulta e das estatísticas globais (não dos outros episódios), então cada episódio tem nota própria e um
+    // bloco antigo pode ser pulado pela cota sem ser lido. c calibrado pela razão típica máximo/teto (≈ 0,062 no piloto).
+    const tetoConsulta = () => { const N = eps.length || 1; let ub = 0; for (const w of new Set(qt)) { const n = df.get(w) || 0; ub += Math.log(1 + (N - n + 0.5) / (n + 0.5)) * (k1 + 1); } return ub; };
+    const escalaFixa = normalizacaoFixa ? Math.max(1e-9, normalizacaoFixa * tetoConsulta()) : null;
     const sims = new Map(); let maxS = 1e-9; // v6 · BUG-012: sem espalhar 150 mil argumentos
     for (const i of comTermo) { const e = eps[i]; if (!passa(e)) continue; const v = bm25(qt, e, ix); sims.set(i, v); if (v > maxS) maxS = v; }
     if (contexto.incluirArquivados) for (const i of porDono.get(dono) || []) { const e = eps[i]; if (!e.arq || !passa(e)) continue; // arquivados: termos recalculados do frio

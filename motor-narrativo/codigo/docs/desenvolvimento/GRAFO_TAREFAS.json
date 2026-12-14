@@ -14541,8 +14541,14 @@
    "notas": "v4.15: lembranças do mundo que só a exportação lê saem (0,64 → 0,34 a 100 caps, 0,23 a 300); episódios de quem não é consultado há 10 capítulos vão em segmentos para o frio e voltam na primeira consulta (índice 0,59 → 0,27). Falta o protagonista, consultado a cada cena: busca exata sobre toda a história exige o índice inteiro — ver BUG-031-09."
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "implementada",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/escala/memoria-por-capitulo.test.js › recuperação do protagonista com normalização fixa e blocos frios podados pela cota",
+     "data": "2026-12-14"
+    }
+   ],
    "id": "P01-BUG-031-09",
    "fase": "P01",
    "titulo": "recuperação do protagonista com normalização fixa e blocos frios podados pela cota",
@@ -14572,7 +14578,8 @@
    ],
    "migracao": null,
    "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
-   "estimativaComplexidade": 5
+   "estimativaComplexidade": 5,
+   "notas": "v4.16: escala fixa adotada (s / (0,062 · teto da consulta), limitada a 1; A/B melhor nas 3 amostras). A poda de blocos frios foi implementada, medida e revertida: a consulta da lembrança inclui o lugar e os nomes dos presentes, que aparecem em quase todo episódio, então nenhum teto exato descarta blocos (92 de 95 blocos voltavam do frio, com 1 MB de regravação). Próximo passo possível: tirar lugar e pessoas do texto da consulta (já contam no componente de contexto) — muda a escolha, precisa de A/B."
   }
  ]
 }

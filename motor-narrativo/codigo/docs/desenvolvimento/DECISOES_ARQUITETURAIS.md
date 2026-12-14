@@ -48,4 +48,6 @@
 45. **Final é final**: objetivo em estado final não muda mais, então tudo o que só servia para acompanhá-lo (relação aberta, projeção, ficha da entidade) pode sair da RAM; fica a chave → id para não quebrar a identidade.
 46. **Estatuto propaga o mais fraco** (v4.13): uma conclusão nunca é mais certa que a premissa menos certa; e nada concluído é "fato confirmado" — só o que o núcleo registrou.
 47. **O que resta do BUG-031 é conteúdo**: depois de tirar o que é derivado ou final, o que cresce são fatos ainda utilizáveis; a solução é paginar por lugar e por pessoa (carregar ao voltar à cena), não esquecer.
+48. **Escala fixa na similaridade** (v4.16): a nota de um episódio não pode depender dos outros episódios, senão nenhum bloco pode ser avaliado sem ler todos. c = 0,062 calibrado pela razão máximo/teto observada.
+49. **Poda só com teto que descarta de fato**: um teto exato que quase nunca descarta custa mais do que não podar (leituras e regravações no frio). Medir a taxa de descarte antes de adotar.
 

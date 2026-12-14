@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.16 · Busca da memória com escala fixa (especificação mestra v6, incremento 16)
+
+- A similaridade de cada lembrança usa uma escala da própria consulta, não a melhor nota entre as lembranças (`experimento.normalizacaoMaximo` volta à regra antiga).
+
 ## v4.15 · Memória dos personagens fora da RAM (especificação mestra v6, incremento 15)
 
 - As memórias de personagens que a história não consulta há algum tempo ficam no armazenamento frio e voltam na primeira consulta.

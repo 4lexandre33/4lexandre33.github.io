@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-14 · v4.16.0 · Especificação mestra v6, incremento 16 (busca da memória)
+
+A nota de cada lembrança deixou de depender das outras lembranças da mesma busca; o A/B melhorou levemente nas três amostras. A tentativa de deixar a memória antiga do protagonista no armazenamento frio foi medida e desfeita: do jeito que a busca é feita hoje, quase toda lembrança antiga ainda pode ser escolhida.
+
 ## 2026-12-14 · v4.15.0 · Especificação mestra v6, incremento 15 (memória dos personagens)
 
 As memórias de quem não é consultado na geração vão para o armazenamento frio e voltam quando alguém pergunta por elas; as lembranças do mundo que só a exportação usa deixam de ficar para sempre. O estado por capítulo caiu para 7,05 KB (era 15,3 na v4.11). A obra sai igual.

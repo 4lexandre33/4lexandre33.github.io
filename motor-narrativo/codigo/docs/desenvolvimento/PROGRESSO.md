@@ -2,6 +2,16 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 16 · 2026-12-14 · v4.16.0 · BUG-031-09: escala fixa na busca da memória (adotada) e poda de blocos frios (medida e revertida)
+
+**Escala fixa (adotada).** A similaridade de cada lembrança era dividida pela melhor nota da consulta — então a nota de um episódio dependia de todos os outros. Agora é `s / (c · teto da consulta)`, limitada a 1, onde o teto é a soma dos idf × (k1+1) dos termos da consulta e c = 0,062 (a razão típica máximo/teto medida em 56 consultas do protagonista). Cada episódio passa a ter nota própria. A/B com o mesmo avaliador, três amostras: nota nova 95,27→95,29, 95,95→96,05 e 95,73→95,85; avaliador antigo e multidimensional também sobem levemente; 15 de 36 obras mudaram. `experimento.normalizacaoMaximo` volta à regra antiga.
+
+**Poda de blocos frios (revertida).** Com a escala fixa, um bloco antigo de episódios poderia ficar no frio e ser pulado pela cota sem ser lido. Implementei (blocos de 64 episódios no frio, cota com o teto da similaridade, filtro de Bloom de 512 bits por bloco com os termos, lugares e companhias) e medi: em 100 capítulos, 92 dos 95 blocos esfriados voltaram do frio, com 1 MB de regravação. Motivo: a consulta da lembrança inclui o lugar e os nomes dos presentes, que aparecem em quase todo episódio, então nenhum teto exato descarta um bloco. Revertido; o caminho possível é tirar lugar e pessoas do texto da consulta (eles já contam no componente de contexto), o que muda a escolha e precisa de A/B.
+
+**Medição:** o crescimento por capítulo entre dois pontos de checkpoint (40 e 99) varia de 4,7 a 8,1 KB conforme a semente e a história — a diferença entre as duas regras de busca ficou dentro dessa variação. Fica para depois medir pela inclinação (regressão sobre vários pontos), que é menos sensível às estruturas que crescem em dente de serra.
+
+**Verificação:** retomada idêntica nas 7 configurações e com janela; textos idênticos com e sem janela; 326 testes passando, 12 falhas esperadas.
+
 ## Incremento 15 · 2026-12-14 · v4.15.0 · BUG-031: memória dos personagens e do mundo (7,8 → 7,05 KB/cap)
 
 - **Lembranças do mundo** (`MW.memorias`): no modo padrão a lembrança narrada vem da memória episódica; as lembranças do mundo só servem à exportação (as 60 últimas e o total). As importantes antigas, que ficavam para sempre esperando uma escolha que nunca acontece, saem: 0,64 → 0,34 KB/cap (0,23 em 300 capítulos). O modo antigo (`experimento.memoriaAntiga`) mantém tudo.

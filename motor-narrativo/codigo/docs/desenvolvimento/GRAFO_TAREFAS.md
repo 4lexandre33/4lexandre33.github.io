@@ -68,7 +68,7 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P01-BUG-031-06 | crescimento total abaixo de 3 KB por capítulo | P0 | 2 | pendente | P00-D, P01-BUG-031-01, P01-BUG-031-02, P01-BUG-031-03, P01-BUG-031-04, P01-BUG-031-05, P01-BUG-031-07, P01-BUG-031-08, P01-BUG-031-09 | — |
 | P01-BUG-031-07 | inventário de lugares fora de cena no frio, carregado ao voltar | P0 | 5 | pendente | P00-D | — |
 | P01-BUG-031-08 | lembranças e episódios importantes com índice por lugar e pessoa no frio | P0 | 5 | implementada | P00-D | tests/escala/memoria-por-capitulo.test.js › lembranças e episódios importantes com índice por lugar e pessoa no frio |
-| P01-BUG-031-09 | recuperação do protagonista com normalização fixa e blocos frios podados pela cota | P0 | 5 | pendente | P00-D | — |
+| P01-BUG-031-09 | recuperação do protagonista com normalização fixa e blocos frios podados pela cota | P0 | 5 | implementada | P00-D | tests/escala/memoria-por-capitulo.test.js › recuperação do protagonista com normalização fixa e blocos frios podados pela cota |
 
 ## P02
 

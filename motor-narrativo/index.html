@@ -2858,7 +2858,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.15.0";
+  var VERSAO = "4.16.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -19644,7 +19644,7 @@ N11.extincao 0.5: sumir desaparecer
     }
     return out;
   }
-  function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo = 30, pesos = PESOS_RELEVANCIA, frio = null } = {}) {
+  function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo = 30, pesos = PESOS_RELEVANCIA, frio = null, normalizacaoFixa = null } = {}) {
     const eps = [];
     const porDono = /* @__PURE__ */ new Map();
     const df = /* @__PURE__ */ new Map();
@@ -19796,13 +19796,23 @@ N11.extincao 0.5: sumir desaparecer
       const pontuar3 = (e, sim, maxS2) => {
         const ctx = (e.lugar && e.lugar === contexto.lugar ? 0.5 : 0) + ((e.com || []).some((x) => (contexto.presentes || []).includes(x)) ? 0.5 : 0);
         const rec = 1 / (1 + Math.max(0, cap6 - e.cap) / 10);
-        const comp = { sim: sim / maxS2, imp: e.importancia, emo: e.emo, ctx, rec, pend: e.pendente ? 1 : 0 };
+        const comp = { sim: escalaFixa ? Math.min(1, sim / escalaFixa) : sim / maxS2, imp: e.importancia, emo: e.emo, ctx, rec, pend: e.pendente ? 1 : 0 };
         const R2 = Object.entries(pesosR).reduce((s, [k, w]) => s + w * comp[k], 0) * (0.5 + 0.5 * acessibilidade(e, cap6));
         return { ep: e, R: +R2.toFixed(4), comp };
       };
       const ix = indice5.get(dono2);
       const comTermo = /* @__PURE__ */ new Set();
       if (ix) for (const w of qt) for (const i of ix.get(w)?.keys() || []) comTermo.add(i);
+      const tetoConsulta = () => {
+        const N = eps.length || 1;
+        let ub = 0;
+        for (const w of new Set(qt)) {
+          const n = df.get(w) || 0;
+          ub += Math.log(1 + (N - n + 0.5) / (n + 0.5)) * (k1 + 1);
+        }
+        return ub;
+      };
+      const escalaFixa = normalizacaoFixa ? Math.max(1e-9, normalizacaoFixa * tetoConsulta()) : null;
       const sims = /* @__PURE__ */ new Map();
       let maxS = 1e-9;
       for (const i of comTermo) {
@@ -20790,7 +20800,7 @@ N11.extincao 0.5: sumir desaparecer
   var VALIDACAO = { "embaralhar": { "total": 0.875, "antigo": 0 }, "concordancia": { "total": 1, "antigo": 0 }, "duplicar": { "total": 1, "antigo": 1 }, "semResposta": { "total": 1, "antigo": 0.833 }, "inchar": { "total": 1, "antigo": 1 }, "vocabularioRaro": { "total": 0.792, "antigo": 0 } };
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.15.0";
+  var VERSAO_CHECKPOINT = "4.16.0";
   var POS_RX = /(^|[^\p{L}])(sorri\p{L}*|riu|ria|riam|rindo|risada\p{L}*|alegr\p{L}*|feliz\p{L}*|content\p{L}*|aliviad\p{L}*|achou graça|quase riu|satisfeit\p{L}*|animad\p{L}*)(?![\p{L}])/iu;
   var NEG_RX = /(^|[^\p{L}])(chor\p{L}*|lágrima\p{L}*|desesper\p{L}*|trist\p{L}*|apavor\p{L}*|angústia|amargur\p{L}*)(?![\p{L}])/iu;
   var DOR_FERIDO = ["O ombro ainda latejava a cada movimento mais brusco.", "O ferimento repuxava quando ele esquecia e esticava o braço.", "Cada passo lembrava a luta: o corpo ainda não tinha perdoado.", "Doía para respirar fundo, e ele respirava raso de propósito.", "O curativo estava úmido de novo; ele fingiu não perceber."];
@@ -20920,7 +20930,7 @@ N11.extincao 0.5: sumir desaparecer
     }
     const NUC = criarNucleo({ universo: U.nome, personagens: P3 });
     const FRIO = opcoes.frio || (LIM.historicoEmMemoria ? criarFrio() : null);
-    const MEM = criarMemoria({ nucleo: NUC, frio: FRIO });
+    const MEM = criarMemoria({ nucleo: NUC, frio: FRIO, normalizacaoFixa: opcoes.experimento?.normalizacaoMaximo ? null : opcoes.experimento?.normalizacaoFixa ?? 0.062 });
     const SIMULADOS = LIM.agentesDetalhados >= 99 ? null : ["A", "A2", "X", "M", "B", "B2", ...Object.keys(P3)].filter((k, i, a) => k !== "G" && P3[k] && a.indexOf(k) === i).slice(0, LIM.agentesDetalhados);
     const AG2 = criarAgentes({ P: P3, nucleo: NUC, semente: `${opcoes.semente ?? ""}|${U.nome}`, simulados: SIMULADOS, fatorPlanejamento: LIM.fatorPlanejamento, limiteCacheGOAP: opcoes.experimento?.limiteCacheGOAP ?? 512 });
     if (VIAJ?.personalidade && AG2.A.G) {
