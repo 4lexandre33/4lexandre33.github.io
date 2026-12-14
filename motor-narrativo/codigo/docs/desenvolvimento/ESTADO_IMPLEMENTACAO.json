@@ -1,16 +1,16 @@
 {
- "gerado": "2026-12-14T01:24:42.995Z",
+ "gerado": "2026-12-14T12:04:00.584Z",
  "requisitos": 194,
- "requisitosSatisfeitos": 44,
- "progressoPorRequisitos": 22.7,
- "tarefas": 146,
- "concluidas": 36,
+ "requisitosSatisfeitos": 45,
+ "progressoPorRequisitos": 23.2,
+ "tarefas": 352,
+ "concluidas": 40,
  "porEstado": {
-  "concluida": 36,
+  "concluida": 40,
   "integrada": 1,
   "validada": 4,
-  "pendente": 101,
-  "implementada": 3,
+  "pendente": 304,
+  "implementada": 2,
   "em_implementacao": 1
  },
  "porFase": {
@@ -25,87 +25,87 @@
    "avancadas": 30
   },
   "P02": {
-   "total": 7,
+   "total": 22,
    "concluidas": 1,
    "avancadas": 6
   },
   "P03": {
-   "total": 7,
-   "concluidas": 1,
-   "avancadas": 2
+   "total": 36,
+   "concluidas": 5,
+   "avancadas": 5
   },
   "P04": {
-   "total": 5,
+   "total": 25,
    "concluidas": 0,
    "avancadas": 0
   },
   "P05": {
-   "total": 9,
+   "total": 37,
    "concluidas": 0,
    "avancadas": 0
   },
   "P06": {
-   "total": 6,
+   "total": 20,
    "concluidas": 0,
    "avancadas": 0
   },
   "P07": {
-   "total": 7,
+   "total": 22,
    "concluidas": 0,
    "avancadas": 0
   },
   "P08": {
-   "total": 5,
+   "total": 16,
    "concluidas": 0,
    "avancadas": 0
   },
   "P09": {
-   "total": 7,
+   "total": 21,
    "concluidas": 0,
    "avancadas": 0
   },
   "P10": {
-   "total": 4,
+   "total": 12,
    "concluidas": 0,
    "avancadas": 0
   },
   "P11": {
-   "total": 6,
+   "total": 16,
    "concluidas": 0,
    "avancadas": 0
   },
   "P12": {
-   "total": 4,
+   "total": 8,
    "concluidas": 0,
    "avancadas": 0
   },
   "P13": {
-   "total": 5,
+   "total": 13,
    "concluidas": 0,
    "avancadas": 0
   },
   "KB": {
-   "total": 5,
+   "total": 10,
    "concluidas": 0,
    "avancadas": 0
   },
   "P14": {
-   "total": 3,
+   "total": 6,
    "concluidas": 0,
    "avancadas": 0
   },
   "P15": {
-   "total": 6,
+   "total": 14,
    "concluidas": 0,
    "avancadas": 2
   },
   "P16": {
-   "total": 9,
+   "total": 19,
    "concluidas": 0,
    "avancadas": 0
   },
   "P17": {
-   "total": 4,
+   "total": 8,
    "concluidas": 0,
    "avancadas": 0
   }

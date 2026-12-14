@@ -14,10 +14,11 @@
  */
 import { gerador } from './escritor.js';
 import { exporEstado, escalarRng, criarCheckpointer, fabricar } from './serializacao.js';
+import { verboDoMundo, executar as executarAcao } from './acoes.js';
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.8.0';
+export const VERSAO_CHECKPOINT = '4.9.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario } from './pacotes.js';
 import { criarAplicador } from './aprendizado.js';
@@ -576,8 +577,8 @@ export function* gerarObra(opcoes = {}) {
   MW.exp = EXP;
   if (!EXP.semInventario) G.definirMundo(MW);
   // Fase 2: efeito de verbo da prosa → evento pendente no núcleo (confirmado só se a frase for aceita)
-  const VERBO_EVENTO = [[/^acender/, 'acender'], [/^apagar/, 'apagar'], [/^abrir/, 'abrir'], [/^fechar/, 'fechar'], [/^(pegar|segurar|guardar|recolher|esconder|erguer)/, 'pegar'], [/^(largar|devolver|chutar|espalhar)/, 'largar']];
-  MW.definirAoEfeito?.((inf, i, quem, lugar) => { const t = VERBO_EVENTO.find(([rx]) => rx.test(inf))?.[1]; if (!t || !lugar) return; const id = Object.keys(P).find((k) => P[k].nome === quem) || quem; emitir(t, { agente: id, objeto: { lugar, nome: i.s, instancia: i } }, { transacional: true, fonte: inf }); return EXP.semNucleo ? true : !NUC.ultimoPendenteRecusado(); }); // v4.2 · P01-C: a instância do mundo é a identidade
+  const NUC_ACOES = { emitir, previa: (...a) => NUC.previa(...a), eventoPorId: (x) => NUC.eventoPorId(x), ultimoPendenteRecusado: () => NUC.ultimoPendenteRecusado() }; // o mundo executa pela obra (transação de candidato, auditoria)
+  MW.definirAoEfeito?.((inf, i, quem, lugar) => { const op = verboDoMundo(inf); if (!op || !lugar) return; const id = Object.keys(P).find((k) => P[k].nome === quem) || quem; /* v4.9 · P03-D-01: o verbo da prosa é executado pela linguagem de ações (operador declarado), em transação */ const r = executarAcao(NUC_ACOES, op.mundo.evento, { agente: id, objeto: { lugar, nome: i.s, instancia: i } }, { tentativa: false, intencao: null, causas: [], emissao: { transacional: true, fonte: inf } }); return EXP.semNucleo ? true : r.ok; }); // v4.2 · P01-C: a instância do mundo é a identidade
   const fem = (w, g) => (g !== 'f' ? w : w.replace(/or$/, 'ora').replace(/o$/, 'a'));
   /** F3: exposição de um personagem (só o que a ficha tem; uma vez na obra). */
   const exposicaoDe = (id) => {

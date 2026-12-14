@@ -9,5 +9,13 @@ for (const t of G.tarefas) for (const d of t.dependencias) m += `  ${id(d)} --> 
 writeFileSync(D + 'GRAFO_TAREFAS.mmd', m);
 const fases = [...new Set(G.tarefas.map((t) => t.fase))];
 let md = `# Grafo de tarefas\n\nGerado de \`GRAFO_TAREFAS.json\` (${G.tarefas.length} tarefas). Diagrama completo em \`GRAFO_TAREFAS.mmd\`. Estados: ${G.estados.join(', ')}.\n`;
-for (const f of fases) { md += `\n## ${f}\n\n| ID | Tarefa | Auditoria v4.0 | Estado | Depende de | Evidências |\n|---|---|---|---|---|---|\n`; for (const t of G.tarefas.filter((x) => x.fase === f)) md += `| ${t.id} | ${t.titulo} | ${t.classificacaoAuditoria || '—'} | ${t.estado} | ${t.dependencias.join(', ') || '—'} | ${(t.evidencias || []).map((e) => e.ref).join('; ') || '—'} |\n`; }
+const porTipo = (tp) => G.tarefas.filter((t) => t.tipo === tp).length;
+md += `\n${porTipo('macrotarefa')} macrotarefas, ${porTipo('subtarefa')} subtarefas e ${porTipo('correcao')} correções de defeito. Cada tarefa tem descrição, prioridade, requisitos, dependências, invariantes, critérios de aceitação, testes obrigatórios, riscos, migração, rollback e complexidade (seção 6); o detalhe das subtarefas abertas está no fim deste arquivo.\n`;
+for (const f of fases) { md += `\n## ${f}\n\n| ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |\n|---|---|---|---|---|---|---|\n`; for (const t of G.tarefas.filter((x) => x.fase === f)) md += `| ${t.id} | ${t.titulo} | ${t.prioridade || '—'} | ${t.estimativaComplexidade ?? '—'} | ${t.estado} | ${t.dependencias.join(', ') || '—'} | ${(t.evidencias || []).map((e) => e.ref).join('; ') || '—'} |\n`; }
+md += `\n# Detalhe das subtarefas abertas\n`;
+for (const macro of G.tarefas.filter((t) => t.tipo === 'macrotarefa' && t.estado !== 'concluida')) {
+  const subs = G.tarefas.filter((t) => t.pai === macro.id && t.tipo === 'subtarefa'); if (!subs.length) continue;
+  md += `\n## ${macro.id} · ${macro.titulo}\n\n`;
+  for (const t of subs) md += `- **${t.id}** ${t.titulo} _(${t.estado}, ${t.prioridade}, complexidade ${t.estimativaComplexidade})_\n  - aceita quando: ${t.criteriosAceitacao.join('; ')}\n  - teste: \`${t.testesObrigatorios[0]}\`${t.dependencias.length ? `\n  - depende de: ${t.dependencias.join(', ')}` : ''}\n`;
+}
 writeFileSync(D + 'GRAFO_TAREFAS.md', md); console.log('ok');

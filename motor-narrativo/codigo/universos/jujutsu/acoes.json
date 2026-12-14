@@ -1,0 +1,71 @@
+{
+ "operadores": [
+  {
+   "id": "expandir_dominio",
+   "familia": "poder",
+   "categoria": "especializado",
+   "papeis": {
+    "agente": {
+     "tipos": [
+      "personagem"
+     ],
+     "obrigatorio": true
+    },
+    "tema": {
+     "tipos": [
+      "texto"
+     ],
+     "obrigatorio": true
+    }
+   },
+   "pre": [
+    {
+     "tipo": "vivo",
+     "sujeito": "$agente"
+    },
+    {
+     "tipo": "nao_ferido",
+     "sujeito": "$agente"
+    },
+    {
+     "tipo": "minimo",
+     "sujeito": "$agente",
+     "objeto": "dominio",
+     "valor": 8
+    }
+   ],
+   "efe": [
+    {
+     "tipo": "estado",
+     "sujeito": "$agente",
+     "objeto": "dominio_expandido",
+     "valor": "$tema"
+    }
+   ],
+   "falha": [
+    {
+     "tipo": "fisico",
+     "sujeito": "$agente",
+     "objeto": "ferido",
+     "valor": true
+    }
+   ],
+   "custo": {
+    "energia": 60
+   },
+   "risco": 0.35,
+   "probabilidade": 0.65,
+   "realizacoes": [
+    "{agente} juntou as mãos e expandiu o domínio: {tema}."
+   ]
+  }
+ ],
+ "realizacoes": {
+  "ativar": [
+   "{agente} fez a energia amaldiçoada correr e ativou {tema}."
+  ],
+  "canalizar": [
+   "{agente} concentrou a energia amaldiçoada nas mãos: {tema}."
+  ]
+ }
+}

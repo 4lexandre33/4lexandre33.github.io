@@ -6,9 +6,25 @@
    "P00-B"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/grafo-tarefas.test.js › grafo sem ciclos",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/grafo-tarefas.test.js › cobertura documental de 100% das seções",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/grafo-tarefas.test.js › a ferramenta recusa concluir",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-005",
@@ -17,9 +33,25 @@
    "P00-B"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/grafo-tarefas.test.js › grafo sem ciclos",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/grafo-tarefas.test.js › cobertura documental de 100% das seções",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/grafo-tarefas.test.js › a ferramenta recusa concluir",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-006",
@@ -28,9 +60,25 @@
    "P00-B"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/grafo-tarefas.test.js › grafo sem ciclos",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/grafo-tarefas.test.js › cobertura documental de 100% das seções",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/grafo-tarefas.test.js › a ferramenta recusa concluir",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-007",
@@ -39,9 +87,25 @@
    "P00-B"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/grafo-tarefas.test.js › grafo sem ciclos",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/grafo-tarefas.test.js › cobertura documental de 100% das seções",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/grafo-tarefas.test.js › a ferramenta recusa concluir",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-008",
@@ -50,9 +114,25 @@
    "P00-B"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/grafo-tarefas.test.js › grafo sem ciclos",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/grafo-tarefas.test.js › cobertura documental de 100% das seções",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/grafo-tarefas.test.js › a ferramenta recusa concluir",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-009",
@@ -61,9 +141,25 @@
    "P00-B"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/grafo-tarefas.test.js › grafo sem ciclos",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/grafo-tarefas.test.js › cobertura documental de 100% das seções",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/grafo-tarefas.test.js › a ferramenta recusa concluir",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-010",
@@ -72,9 +168,25 @@
    "P00-B"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/grafo-tarefas.test.js › grafo sem ciclos",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/grafo-tarefas.test.js › cobertura documental de 100% das seções",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/grafo-tarefas.test.js › a ferramenta recusa concluir",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-011",
@@ -83,9 +195,15 @@
    "P00-A"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/grafo-tarefas.test.js › inventário dos módulos gera totais",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-012",
@@ -94,9 +212,15 @@
    "P00-A"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/grafo-tarefas.test.js › inventário dos módulos gera totais",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-013",
@@ -105,9 +229,25 @@
    "P00-C"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/regressao/linha-de-base.test.js › determinismo em execuções isoladas",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/regressao/linha-de-base.test.js › isolamento entre obras intercaladas",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/regressao/linha-de-base.test.js › modo leve produz o mesmo texto",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-014",
@@ -117,10 +257,31 @@
    "P00-D"
   ],
   "estados": [
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-019",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/regressao/linha-de-base.test.js › determinismo em execuções isoladas",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-001",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-036",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-015",
@@ -129,9 +290,25 @@
    "P01-A"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › exceção declarativa do universo",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › tentativa fracassada é acontecimento",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-009",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-016",
@@ -140,9 +317,30 @@
    "P01-B"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › candidato recusado não deixa marca em nenhum subsistema auditado",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-003",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-004",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-005",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-017",
@@ -151,9 +349,20 @@
    "P01-E"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-010",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › projeção é somente leitura de fora",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-018",
@@ -162,9 +371,20 @@
    "P01-C"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-006",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › identidade na geração vem da instância do mundo",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-019",
@@ -173,9 +393,30 @@
    "P01-D"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-007",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › recipiente carregado leva o conteúdo",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › emprestar muda a posse e preserva a propriedade",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › objeto destruído não reaparece",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-020",
@@ -184,9 +425,20 @@
    "P01-F"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-008",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-021 presença não é percepção",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-021",
@@ -196,10 +448,26 @@
    "P16-E"
   ],
   "estados": [
-   "pendente",
+   "concluida",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/persistencia/armazenamento.test.js › adaptador de memória cumpre o contrato",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/persistencia/armazenamento.test.js › adaptador de arquivos cumpre o contrato",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/persistencia/armazenamento.test.js › lote interrompido é recuperado",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-022",
@@ -231,10 +499,46 @@
    "P02-B"
   ],
   "estados": [
-   "pendente",
-   "pendente"
+   "concluida",
+   "integrada"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/persistencia/armazenamento.test.js › adaptador de memória cumpre o contrato",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/persistencia/armazenamento.test.js › adaptador de arquivos cumpre o contrato",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/persistencia/armazenamento.test.js › lote interrompido é recuperado",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/persistencia/armazenamento.test.js › obra persiste capítulos arquivados e checkpoints",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › P02-B parcial: janela de memória — histórico, relações, grafo causal, capítulos, crítica e contratos saem da RAM; obra e resumo idênticos",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/persistencia/frio.test.js › grava, lê, regrava e apaga; o checkpoint corta o arquivo e o índice volta ao instante salvo",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/persistencia/frio.test.js › obra com janela e frio em arquivo: texto idêntico, episódios e memórias antigas fora da RAM, retomada idêntica com o mesmo arquivo",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-025",
@@ -243,9 +547,15 @@
    "P02-C"
   ],
   "estados": [
-   "pendente"
+   "validada"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/persistencia/armazenamento.test.js › índices por capítulo e entidade batem com a varredura",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-026",
@@ -254,9 +564,20 @@
    "P02-F"
   ],
   "estados": [
-   "pendente"
+   "validada"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/recuperacao.test.js › dá exatamente o mesmo Top-K da varredura completa (sementes, pesos, filtros e revisões variados)",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/recuperacao.test.js › com muitos episódios, pontua uma fração pequena e responde mais rápido que a varredura",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-027",
@@ -266,10 +587,36 @@
    "P16-D"
   ],
   "estados": [
-   "pendente",
+   "validada",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/persistencia/armazenamento.test.js › checkpoint restaura sem reprocessar",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/persistencia/checkpoint.test.js › checkpointer recusa formato, versão e hash errados",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/persistencia/checkpoint.test.js › janela de histórico + checkpoint: retomada continua idêntica",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/persistencia/checkpoint.test.js › checkpoint de obra com outro número de capítulos é recusado",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-028",
@@ -278,9 +625,20 @@
    "P02-E"
   ],
   "estados": [
-   "pendente"
+   "validada"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-014",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/persistencia/armazenamento.test.js › obra persiste capítulos arquivados e checkpoints",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-029",
@@ -311,9 +669,25 @@
    "P03-A"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/contratos.test.js › todo o histórico de uma obra cumpre o contrato (eventos, entidades, proposições, ordem causal)",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/contratos.test.js › evento e entidade fora do contrato são apontados",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/contratos.test.js › saber, mentir e desmentir viram proposições com modalidade e confiança",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-032",
@@ -333,9 +707,20 @@
    "P03-B"
   ],
   "estados": [
-   "pendente"
+   "implementada"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/acoes.test.js › todo operador declara todos os campos da seção 33 e passa no validador",
+    "data": "2026-12-14"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/acoes.test.js › planejamento encadeia operadores sem sequência programada à mão",
+    "data": "2026-12-14"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-034",
@@ -1313,9 +1698,20 @@
    "P15-B"
   ],
   "estados": [
-   "pendente"
+   "implementada"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/matematica.test.js › softmax soma 1",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/matematica.test.js › máximo e mínimo de 1 milhão",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-122",
@@ -1324,9 +1720,15 @@
    "P15-C"
   ],
   "estados": [
-   "pendente"
+   "implementada"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-123",
@@ -1493,9 +1895,25 @@
    "P00-B"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/grafo-tarefas.test.js › grafo sem ciclos",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/grafo-tarefas.test.js › cobertura documental de 100% das seções",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/grafo-tarefas.test.js › a ferramenta recusa concluir",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-138",
@@ -1537,9 +1955,25 @@
    "P00-B"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/grafo-tarefas.test.js › grafo sem ciclos",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/grafo-tarefas.test.js › cobertura documental de 100% das seções",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/grafo-tarefas.test.js › a ferramenta recusa concluir",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-142",
@@ -1548,9 +1982,25 @@
    "P00-B"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/grafo-tarefas.test.js › grafo sem ciclos",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/grafo-tarefas.test.js › cobertura documental de 100% das seções",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/grafo-tarefas.test.js › a ferramenta recusa concluir",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-143",
@@ -1570,9 +2020,15 @@
    "P01-BUG-001"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-001",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-BUG-002",
@@ -1581,9 +2037,15 @@
    "P01-BUG-002"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-002",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-BUG-003",
@@ -1592,9 +2054,15 @@
    "P01-BUG-003"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-003",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-BUG-004",
@@ -1603,9 +2071,15 @@
    "P01-BUG-004"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-004",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-BUG-005",
@@ -1614,9 +2088,15 @@
    "P01-BUG-005"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-005",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-BUG-006",
@@ -1625,9 +2105,15 @@
    "P01-BUG-006"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-006",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-BUG-007",
@@ -1636,9 +2122,15 @@
    "P01-BUG-007"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-007",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-BUG-008",
@@ -1647,9 +2139,15 @@
    "P01-BUG-008"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-008",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-BUG-009",
@@ -1658,9 +2156,15 @@
    "P01-BUG-009"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-009",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-BUG-010",
@@ -1669,9 +2173,15 @@
    "P01-BUG-010"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-010",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-BUG-011",
@@ -1680,9 +2190,15 @@
    "P01-BUG-011"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-011",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-BUG-012",
@@ -1691,9 +2207,15 @@
    "P01-BUG-012"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-012",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-BUG-013",
@@ -1702,9 +2224,15 @@
    "P01-BUG-013"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-013",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-BUG-014",
@@ -1713,9 +2241,15 @@
    "P01-BUG-014"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-014",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-BUG-015",
@@ -1724,9 +2258,15 @@
    "P01-BUG-015"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-015",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-BUG-016",
@@ -1735,9 +2275,15 @@
    "P01-BUG-016"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-016",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-BUG-017",
@@ -1746,9 +2292,15 @@
    "P01-BUG-017"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-017",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-BUG-018",
@@ -1757,9 +2309,15 @@
    "P01-BUG-018"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-018",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-BUG-019",
@@ -1768,9 +2326,15 @@
    "P01-BUG-019"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-019",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-BUG-020",
@@ -1790,9 +2354,15 @@
    "P01-BUG-021"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-021 presença não é percepção",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-BUG-022",
@@ -1878,9 +2448,25 @@
    "P01-BUG-029"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-029",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/recuperacao.test.js › dá exatamente o mesmo Top-K da varredura completa (sementes, pesos, filtros e revisões variados)",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/recuperacao.test.js › com muitos episódios, pontua uma fração pequena e responde mais rápido que a varredura",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-BUG-030",
@@ -1889,9 +2475,25 @@
    "P01-BUG-030"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-030 retomada sem regenerar capítulos anteriores",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/persistencia/checkpoint.test.js › retomarObra usa o checkpoint do salvo; checkpoint que não bate com o salvo é recusado",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-BUG-031",
@@ -1900,9 +2502,20 @@
    "P01-BUG-031"
   ],
   "estados": [
-   "pendente"
+   "em_implementacao"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › P02-B parcial: janela de memória — histórico, relações, grafo causal, capítulos, crítica e contratos saem da RAM; obra e resumo idênticos",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/persistencia/frio.test.js › obra com janela e frio em arquivo: texto idêntico, episódios e memórias antigas fora da RAM, retomada idêntica com o mesmo arquivo",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-BUG-032",
@@ -1911,9 +2524,30 @@
    "P01-BUG-032"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/contratos.test.js › estado físico e relações dos personagens não divergem do núcleo (vistas, não cópias)",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/contratos.test.js › posse: o mundo lê o núcleo, e mesmo o modo antigo (campo do mundo) não diverge depois da correção da identidade",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-032 uma só fonte autoritativa do mundo (físico, relações, posse e local conferidos contra o núcleo)",
+    "data": "2026-12-14"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/contratos.test.js › descartar uma transação não faz uma instância do mundo herdar a entidade de outra",
+    "data": "2026-12-14"
+   }
+  ]
  },
  {
   "requisito": "REQ-BUG-033",
@@ -1967,10 +2601,31 @@
    "P16-A"
   ],
   "estados": [
-   "pendente",
+   "concluida",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › candidato recusado não deixa marca em nenhum subsistema auditado",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-003",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-004",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-005",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-INV-02",
@@ -1980,10 +2635,21 @@
    "P16-A"
   ],
   "estados": [
-   "pendente",
+   "concluida",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-006",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › identidade na geração vem da instância do mundo",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-INV-03",
@@ -1993,10 +2659,31 @@
    "P16-A"
   ],
   "estados": [
-   "pendente",
+   "concluida",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-007",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › recipiente carregado leva o conteúdo",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › emprestar muda a posse e preserva a propriedade",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › objeto destruído não reaparece",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-INV-04",
@@ -2006,10 +2693,26 @@
    "P16-A"
   ],
   "estados": [
-   "pendente",
+   "concluida",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › exceção declarativa do universo",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › tentativa fracassada é acontecimento",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-009",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-INV-05",
@@ -2032,10 +2735,21 @@
    "P16-A"
   ],
   "estados": [
-   "pendente",
+   "concluida",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-010",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › projeção é somente leitura de fora",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-INV-07",
@@ -2045,10 +2759,36 @@
    "P16-A"
   ],
   "estados": [
-   "pendente",
+   "validada",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/persistencia/armazenamento.test.js › checkpoint restaura sem reprocessar",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/persistencia/checkpoint.test.js › checkpointer recusa formato, versão e hash errados",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/persistencia/checkpoint.test.js › janela de histórico + checkpoint: retomada continua idêntica",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/persistencia/checkpoint.test.js › checkpoint de obra com outro número de capítulos é recusado",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-INV-08",
@@ -2058,10 +2798,21 @@
    "P16-A"
   ],
   "estados": [
-   "pendente",
+   "validada",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-014",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/persistencia/armazenamento.test.js › obra persiste capítulos arquivados e checkpoints",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-INV-09",
@@ -2123,10 +2874,21 @@
    "P16-A"
   ],
   "estados": [
-   "pendente",
+   "concluida",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-006",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › identidade na geração vem da instância do mundo",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-INV-14",
@@ -2136,10 +2898,21 @@
    "P16-A"
   ],
   "estados": [
-   "pendente",
+   "concluida",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-008",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-021 presença não é percepção",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-INV-15",
@@ -2149,10 +2922,31 @@
    "P16-A"
   ],
   "estados": [
-   "pendente",
+   "concluida",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-007",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › recipiente carregado leva o conteúdo",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › emprestar muda a posse e preserva a propriedade",
+    "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › objeto destruído não reaparece",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-INV-16",
@@ -2175,10 +2969,16 @@
    "P16-A"
   ],
   "estados": [
-   "pendente",
+   "implementada",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores",
+    "data": "2026-12-13"
+   }
+  ]
  },
  {
   "requisito": "REQ-INV-18",

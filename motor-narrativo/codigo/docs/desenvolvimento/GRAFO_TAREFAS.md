@@ -1,244 +1,1554 @@
 # Grafo de tarefas
 
-Gerado de `GRAFO_TAREFAS.json` (146 tarefas). Diagrama completo em `GRAFO_TAREFAS.mmd`. Estados: pendente, pronta, em_implementacao, implementada, integrada, em_validacao, validada, concluida, bloqueada, falhou, requer_correcao, requer_migracao, requer_integracao, regressao_detectada, reaberta.
+Gerado de `GRAFO_TAREFAS.json` (352 tarefas). Diagrama completo em `GRAFO_TAREFAS.mmd`. Estados: pendente, pronta, em_implementacao, implementada, integrada, em_validacao, validada, concluida, bloqueada, falhou, requer_correcao, requer_migracao, requer_integracao, regressao_detectada, reaberta.
+
+110 macrotarefas, 206 subtarefas e 36 correções de defeito. Cada tarefa tem descrição, prioridade, requisitos, dependências, invariantes, critérios de aceitação, testes obrigatórios, riscos, migração, rollback e complexidade (seção 6); o detalhe das subtarefas abertas está no fim deste arquivo.
 
 ## P00
 
-| ID | Tarefa | Auditoria v4.0 | Estado | Depende de | Evidências |
-|---|---|---|---|---|---|
-| P00-A | Inventário completo dos módulos | parcial | concluida | — | tests/integracao/grafo-tarefas.test.js › inventário dos módulos gera totais |
-| P00-B | Grafo de tarefas, requisitos e rastreabilidade | inexistente | concluida | P00-A | tests/integracao/grafo-tarefas.test.js › grafo sem ciclos; tests/integracao/grafo-tarefas.test.js › cobertura documental de 100% das seções; tests/integracao/grafo-tarefas.test.js › a ferramenta recusa concluir |
-| P00-C | Linha de base e benchmarks reproduzidos | parcial | concluida | P00-A | tests/regressao/linha-de-base.test.js › determinismo em execuções isoladas; tests/regressao/linha-de-base.test.js › isolamento entre obras intercaladas; tests/regressao/linha-de-base.test.js › modo leve produz o mesmo texto |
-| P00-D | Reprodução dos defeitos BUG-001…036 | inexistente | concluida | P00-C | tests/adversariais/defeitos-v4.test.js › BUG-001; tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-036 |
+| ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
+|---|---|---|---|---|---|---|
+| P00-A | Inventário completo dos módulos | P0 | 3 | concluida | — | tests/integracao/grafo-tarefas.test.js › inventário dos módulos gera totais |
+| P00-B | Grafo de tarefas, requisitos e rastreabilidade | P0 | 3 | concluida | P00-A | tests/integracao/grafo-tarefas.test.js › grafo sem ciclos; tests/integracao/grafo-tarefas.test.js › cobertura documental de 100% das seções; tests/integracao/grafo-tarefas.test.js › a ferramenta recusa concluir |
+| P00-C | Linha de base e benchmarks reproduzidos | P0 | 3 | concluida | P00-A | tests/regressao/linha-de-base.test.js › determinismo em execuções isoladas; tests/regressao/linha-de-base.test.js › isolamento entre obras intercaladas; tests/regressao/linha-de-base.test.js › modo leve produz o mesmo texto |
+| P00-D | Reprodução dos defeitos BUG-001…036 | P0 | 3 | concluida | P00-C | tests/adversariais/defeitos-v4.test.js › BUG-001; tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-036 |
 
 ## P01
 
-| ID | Tarefa | Auditoria v4.0 | Estado | Depende de | Evidências |
-|---|---|---|---|---|---|
-| P01-A | Núcleo autoritativo: evento inválido não confirma; operadores registrados | nao_autoritativo | concluida | P00-D, P01-BUG-001, P01-BUG-002, P01-BUG-009 | tests/adversariais/defeitos-v4.test.js › exceção declarativa do universo; tests/adversariais/defeitos-v4.test.js › tentativa fracassada é acontecimento; tests/adversariais/defeitos-v4.test.js › BUG-009 |
-| P01-B | Transações: projeção temporária, rollback de eventos e entidades | incorreto | concluida | P01-A, P01-BUG-003, P01-BUG-004, P01-BUG-005 | tests/adversariais/defeitos-v4.test.js › candidato recusado não deixa marca em nenhum subsistema auditado; tests/adversariais/defeitos-v4.test.js › BUG-003; tests/adversariais/defeitos-v4.test.js › BUG-004; tests/adversariais/defeitos-v4.test.js › BUG-005 |
-| P01-C | Identidade de entidades separada de nome e lugar | incorreto | concluida | P01-A, P01-BUG-006 | tests/adversariais/defeitos-v4.test.js › BUG-006; tests/adversariais/defeitos-v4.test.js › identidade na geração vem da instância do mundo |
-| P01-D | Inventário e propriedade (transporte, posse, propriedade, recipientes) | incorreto | concluida | P01-B, P01-C, P01-BUG-007 | tests/adversariais/defeitos-v4.test.js › BUG-007; tests/adversariais/defeitos-v4.test.js › recipiente carregado leva o conteúdo; tests/adversariais/defeitos-v4.test.js › emprestar muda a posse e preserva a propriedade; tests/adversariais/defeitos-v4.test.js › objeto destruído não reaparece |
-| P01-E | Histórico imutável encapsulado; reconstrução = estado | incorreto | concluida | P01-B, P01-BUG-010 | tests/adversariais/defeitos-v4.test.js › BUG-010; tests/adversariais/defeitos-v4.test.js › projeção é somente leitura de fora |
-| P01-F | Integridade epistemológica (revelar a A não muda B) | incorreto | concluida | P01-B, P01-C, P01-BUG-008 | tests/adversariais/defeitos-v4.test.js › BUG-008; tests/adversariais/defeitos-v4.test.js › BUG-021 presença não é percepção |
-| P01-G | Regressões críticas BUG-001…019 com testes | inexistente | concluida | P01-A, P01-B, P01-C, P01-D, P01-E, P01-F | tests/adversariais/defeitos-v4.test.js › BUG-019; tests/regressao/linha-de-base.test.js › determinismo em execuções isoladas |
-| P01-BUG-001 | Corrigir BUG-001: Personagem morto tenta se mover | — | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-001 |
-| P01-BUG-002 | Corrigir BUG-002: Personagem morto tenta abrir porta | — | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-002 |
-| P01-BUG-003 | Corrigir BUG-003: Morrer e mover na mesma transação | — | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-003 |
-| P01-BUG-004 | Corrigir BUG-004: Ferir e curar na mesma transação | — | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-004 |
-| P01-BUG-005 | Corrigir BUG-005: Criar entidade e descartar candidato | — | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-005 |
-| P01-BUG-006 | Corrigir BUG-006: Dois objetos iguais no mesmo lugar | — | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-006 |
-| P01-BUG-007 | Corrigir BUG-007: Transportar objeto entre lugares | — | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-007 |
-| P01-BUG-008 | Corrigir BUG-008: Revelar verdade somente para A | — | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-008 |
-| P01-BUG-009 | Corrigir BUG-009: Evento desconhecido aceito | — | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-009 |
-| P01-BUG-010 | Corrigir BUG-010: Modificar histórico externamente | — | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-010 |
-| P01-BUG-011 | Corrigir BUG-011: Promessa antiga pendente não recuperada | — | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-011 |
-| P01-BUG-012 | Corrigir BUG-012: Recuperar entre 150 mil episódios | — | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-012 |
-| P01-BUG-013 | Corrigir BUG-013: Salvamento inconsistente considerado válido | — | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-013 |
-| P01-BUG-014 | Corrigir BUG-014: Salvar obra paginada | — | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-014 |
-| P01-BUG-015 | Corrigir BUG-015: Limites inteiros recebem frações | — | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-015 |
-| P01-BUG-016 | Corrigir BUG-016: Limite de 1.000 capítulos | — | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-016 |
-| P01-BUG-017 | Corrigir BUG-017: Meta de palavras com excesso | — | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-017 |
-| P01-BUG-018 | Corrigir BUG-018: Antônimos de entidades diferentes | — | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-018 |
-| P01-BUG-019 | Corrigir BUG-019: Contradição sem metadados com nota máxima | — | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-019 |
-| P01-BUG-020 | Corrigir BUG-020: Revisão textual após confirmação de eventos | — | pendente | P00-D | — |
-| P01-BUG-021 | Corrigir BUG-021: Vazamento epistemológico por presença | — | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-021 presença não é percepção |
-| P01-BUG-022 | Corrigir BUG-022: Inventário multiversal não influencia geração | — | pendente | P00-D | — |
-| P01-BUG-023 | Corrigir BUG-023: Protagonista fora da autoridade do GOAP | — | pendente | P00-D | — |
-| P01-BUG-024 | Corrigir BUG-024: Universos dependentes do piloto | — | pendente | P00-D | — |
-| P01-BUG-025 | Corrigir BUG-025: Descrições e ações sem finalidade | — | pendente | P00-D | — |
-| P01-BUG-026 | Corrigir BUG-026: Diálogos sem correspondência proposicional | — | pendente | P00-D | — |
-| P01-BUG-027 | Corrigir BUG-027: Retórica de importância sem acontecimento | — | pendente | P00-D | — |
-| P01-BUG-028 | Corrigir BUG-028: Saturação de padrões ao longo dos capítulos | — | pendente | P00-D | — |
-| P01-BUG-029 | Corrigir BUG-029: Recuperação e ordenação integral de episódios | — | concluida | P00-D | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-029; tests/propriedades/recuperacao.test.js › dá exatamente o mesmo Top-K da varredura completa (sementes, pesos, filtros e revisões variados); tests/propriedades/recuperacao.test.js › com muitos episódios, pontua uma fração pequena e responde mais rápido que a varredura |
-| P01-BUG-030 | Corrigir BUG-030: Retomada por regeneração integral | — | concluida | P00-D | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-030 retomada sem regenerar capítulos anteriores; tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores; tests/persistencia/checkpoint.test.js › retomarObra usa o checkpoint do salvo; checkpoint que não bate com o salvo é recusado |
-| P01-BUG-031 | Corrigir BUG-031: Crescimento contínuo do heap | — | em_implementacao | P00-D | tests/adversariais/defeitos-v4-arquiteturais.test.js › P02-B parcial: janela de memória — histórico, relações, grafo causal, capítulos, crítica e contratos saem da RAM; obra e resumo idênticos; tests/persistencia/frio.test.js › obra com janela e frio em arquivo: texto idêntico, episódios e memórias antigas fora da RAM, retomada idêntica com o mesmo arquivo |
-| P01-BUG-032 | Corrigir BUG-032: Múltiplas representações mutáveis do mundo | — | concluida | P00-D | tests/integracao/contratos.test.js › estado físico e relações dos personagens não divergem do núcleo (vistas, não cópias); tests/integracao/contratos.test.js › posse: o mundo lê o núcleo, e mesmo o modo antigo (campo do mundo) não diverge depois da correção da identidade; tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-032 uma só fonte autoritativa do mundo (físico, relações, posse e local conferidos contra o núcleo); tests/integracao/contratos.test.js › descartar uma transação não faz uma instância do mundo herdar a entidade de outra |
-| P01-BUG-033 | Corrigir BUG-033: Ritmo global periódico | — | pendente | P00-D | — |
-| P01-BUG-034 | Corrigir BUG-034: Avaliadores superficiais e mal calibrados | — | pendente | P00-D | — |
-| P01-BUG-035 | Corrigir BUG-035: Gramática composicional com cobertura parcial | — | pendente | P00-D | — |
-| P01-BUG-036 | Corrigir BUG-036: Evento criado depois da frase | — | pendente | P00-D | — |
+| ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
+|---|---|---|---|---|---|---|
+| P01-A | Núcleo autoritativo: evento inválido não confirma; operadores registrados | P0 | 6 | concluida | P00-D, P01-BUG-001, P01-BUG-002, P01-BUG-009 | tests/adversariais/defeitos-v4.test.js › exceção declarativa do universo; tests/adversariais/defeitos-v4.test.js › tentativa fracassada é acontecimento; tests/adversariais/defeitos-v4.test.js › BUG-009 |
+| P01-B | Transações: projeção temporária, rollback de eventos e entidades | P0 | 6 | concluida | P01-A, P01-BUG-003, P01-BUG-004, P01-BUG-005 | tests/adversariais/defeitos-v4.test.js › candidato recusado não deixa marca em nenhum subsistema auditado; tests/adversariais/defeitos-v4.test.js › BUG-003; tests/adversariais/defeitos-v4.test.js › BUG-004; tests/adversariais/defeitos-v4.test.js › BUG-005 |
+| P01-C | Identidade de entidades separada de nome e lugar | P0 | 2 | concluida | P01-A, P01-BUG-006 | tests/adversariais/defeitos-v4.test.js › BUG-006; tests/adversariais/defeitos-v4.test.js › identidade na geração vem da instância do mundo |
+| P01-D | Inventário e propriedade (transporte, posse, propriedade, recipientes) | P0 | 2 | concluida | P01-B, P01-C, P01-BUG-007 | tests/adversariais/defeitos-v4.test.js › BUG-007; tests/adversariais/defeitos-v4.test.js › recipiente carregado leva o conteúdo; tests/adversariais/defeitos-v4.test.js › emprestar muda a posse e preserva a propriedade; tests/adversariais/defeitos-v4.test.js › objeto destruído não reaparece |
+| P01-E | Histórico imutável encapsulado; reconstrução = estado | P0 | 2 | concluida | P01-B, P01-BUG-010 | tests/adversariais/defeitos-v4.test.js › BUG-010; tests/adversariais/defeitos-v4.test.js › projeção é somente leitura de fora |
+| P01-F | Integridade epistemológica (revelar a A não muda B) | P0 | 2 | concluida | P01-B, P01-C, P01-BUG-008 | tests/adversariais/defeitos-v4.test.js › BUG-008; tests/adversariais/defeitos-v4.test.js › BUG-021 presença não é percepção |
+| P01-G | Regressões críticas BUG-001…019 com testes | P0 | 3 | concluida | P01-A, P01-B, P01-C, P01-D, P01-E, P01-F | tests/adversariais/defeitos-v4.test.js › BUG-019; tests/regressao/linha-de-base.test.js › determinismo em execuções isoladas |
+| P01-BUG-001 | Corrigir BUG-001: Personagem morto tenta se mover | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-001 |
+| P01-BUG-002 | Corrigir BUG-002: Personagem morto tenta abrir porta | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-002 |
+| P01-BUG-003 | Corrigir BUG-003: Morrer e mover na mesma transação | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-003 |
+| P01-BUG-004 | Corrigir BUG-004: Ferir e curar na mesma transação | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-004 |
+| P01-BUG-005 | Corrigir BUG-005: Criar entidade e descartar candidato | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-005 |
+| P01-BUG-006 | Corrigir BUG-006: Dois objetos iguais no mesmo lugar | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-006 |
+| P01-BUG-007 | Corrigir BUG-007: Transportar objeto entre lugares | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-007 |
+| P01-BUG-008 | Corrigir BUG-008: Revelar verdade somente para A | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-008 |
+| P01-BUG-009 | Corrigir BUG-009: Evento desconhecido aceito | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-009 |
+| P01-BUG-010 | Corrigir BUG-010: Modificar histórico externamente | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-010 |
+| P01-BUG-011 | Corrigir BUG-011: Promessa antiga pendente não recuperada | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-011 |
+| P01-BUG-012 | Corrigir BUG-012: Recuperar entre 150 mil episódios | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-012 |
+| P01-BUG-013 | Corrigir BUG-013: Salvamento inconsistente considerado válido | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-013 |
+| P01-BUG-014 | Corrigir BUG-014: Salvar obra paginada | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-014 |
+| P01-BUG-015 | Corrigir BUG-015: Limites inteiros recebem frações | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-015 |
+| P01-BUG-016 | Corrigir BUG-016: Limite de 1.000 capítulos | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-016 |
+| P01-BUG-017 | Corrigir BUG-017: Meta de palavras com excesso | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-017 |
+| P01-BUG-018 | Corrigir BUG-018: Antônimos de entidades diferentes | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-018 |
+| P01-BUG-019 | Corrigir BUG-019: Contradição sem metadados com nota máxima | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-019 |
+| P01-BUG-020 | Corrigir BUG-020: Revisão textual após confirmação de eventos | P0 | 3 | pendente | P00-D | — |
+| P01-BUG-021 | Corrigir BUG-021: Vazamento epistemológico por presença | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-021 presença não é percepção |
+| P01-BUG-022 | Corrigir BUG-022: Inventário multiversal não influencia geração | P0 | 3 | pendente | P00-D | — |
+| P01-BUG-023 | Corrigir BUG-023: Protagonista fora da autoridade do GOAP | P0 | 3 | pendente | P00-D | — |
+| P01-BUG-024 | Corrigir BUG-024: Universos dependentes do piloto | P0 | 3 | pendente | P00-D | — |
+| P01-BUG-025 | Corrigir BUG-025: Descrições e ações sem finalidade | P0 | 3 | pendente | P00-D | — |
+| P01-BUG-026 | Corrigir BUG-026: Diálogos sem correspondência proposicional | P0 | 3 | pendente | P00-D | — |
+| P01-BUG-027 | Corrigir BUG-027: Retórica de importância sem acontecimento | P0 | 3 | pendente | P00-D | — |
+| P01-BUG-028 | Corrigir BUG-028: Saturação de padrões ao longo dos capítulos | P0 | 3 | pendente | P00-D | — |
+| P01-BUG-029 | Corrigir BUG-029: Recuperação e ordenação integral de episódios | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-029; tests/propriedades/recuperacao.test.js › dá exatamente o mesmo Top-K da varredura completa (sementes, pesos, filtros e revisões variados); tests/propriedades/recuperacao.test.js › com muitos episódios, pontua uma fração pequena e responde mais rápido que a varredura |
+| P01-BUG-030 | Corrigir BUG-030: Retomada por regeneração integral | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-030 retomada sem regenerar capítulos anteriores; tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores; tests/persistencia/checkpoint.test.js › retomarObra usa o checkpoint do salvo; checkpoint que não bate com o salvo é recusado |
+| P01-BUG-031 | Corrigir BUG-031: Crescimento contínuo do heap | P0 | 3 | em_implementacao | P00-D | tests/adversariais/defeitos-v4-arquiteturais.test.js › P02-B parcial: janela de memória — histórico, relações, grafo causal, capítulos, crítica e contratos saem da RAM; obra e resumo idênticos; tests/persistencia/frio.test.js › obra com janela e frio em arquivo: texto idêntico, episódios e memórias antigas fora da RAM, retomada idêntica com o mesmo arquivo |
+| P01-BUG-032 | Corrigir BUG-032: Múltiplas representações mutáveis do mundo | P0 | 3 | concluida | P00-D | tests/integracao/contratos.test.js › estado físico e relações dos personagens não divergem do núcleo (vistas, não cópias); tests/integracao/contratos.test.js › posse: o mundo lê o núcleo, e mesmo o modo antigo (campo do mundo) não diverge depois da correção da identidade; tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-032 uma só fonte autoritativa do mundo (físico, relações, posse e local conferidos contra o núcleo); tests/integracao/contratos.test.js › descartar uma transação não faz uma instância do mundo herdar a entidade de outra |
+| P01-BUG-033 | Corrigir BUG-033: Ritmo global periódico | P0 | 3 | pendente | P00-D | — |
+| P01-BUG-034 | Corrigir BUG-034: Avaliadores superficiais e mal calibrados | P0 | 3 | pendente | P00-D | — |
+| P01-BUG-035 | Corrigir BUG-035: Gramática composicional com cobertura parcial | P0 | 3 | pendente | P00-D | — |
+| P01-BUG-036 | Corrigir BUG-036: Evento criado depois da frase | P0 | 3 | pendente | P00-D | — |
 
 ## P02
 
-| ID | Tarefa | Auditoria v4.0 | Estado | Depende de | Evidências |
-|---|---|---|---|---|---|
-| P02-A | Abstração de armazenamento | inexistente | concluida | P01-E | tests/persistencia/armazenamento.test.js › adaptador de memória cumpre o contrato; tests/persistencia/armazenamento.test.js › adaptador de arquivos cumpre o contrato; tests/persistencia/armazenamento.test.js › lote interrompido é recuperado |
-| P02-B | Banco persistente (IndexedDB/OPFS/SQLite/arquivo) | parcial | integrada | P02-A, P01-BUG-031 | tests/persistencia/armazenamento.test.js › obra persiste capítulos arquivados e checkpoints; tests/adversariais/defeitos-v4-arquiteturais.test.js › P02-B parcial: janela de memória — histórico, relações, grafo causal, capítulos, crítica e contratos saem da RAM; obra e resumo idênticos; tests/persistencia/frio.test.js › grava, lê, regrava e apaga; o checkpoint corta o arquivo e o índice volta ao instante salvo; tests/persistencia/frio.test.js › obra com janela e frio em arquivo: texto idêntico, episódios e memórias antigas fora da RAM, retomada idêntica com o mesmo arquivo |
-| P02-C | Índices (entidade, tempo, causal, pendências) | parcial | validada | P02-B | tests/persistencia/armazenamento.test.js › índices por capítulo e entidade batem com a varredura |
-| P02-D | Checkpoints reais com estado e RNG | superficial | validada | P02-B, P01-BUG-013, P01-BUG-030 | tests/persistencia/armazenamento.test.js › checkpoint restaura sem reprocessar; tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores; tests/persistencia/checkpoint.test.js › checkpointer recusa formato, versão e hash errados; tests/persistencia/checkpoint.test.js › janela de histórico + checkpoint: retomada continua idêntica; tests/persistencia/checkpoint.test.js › checkpoint de obra com outro número de capítulos é recusado |
-| P02-E | Paginação e salvamento de obras paginadas | incorreto | validada | P02-D, P01-BUG-014 | tests/adversariais/defeitos-v4.test.js › BUG-014; tests/persistencia/armazenamento.test.js › obra persiste capítulos arquivados e checkpoints |
-| P02-F | Recuperação eficiente (Top-K, sem ordenar tudo) | nao_escalavel | validada | P02-C, P01-BUG-012, P01-BUG-029 | tests/propriedades/recuperacao.test.js › dá exatamente o mesmo Top-K da varredura completa (sementes, pesos, filtros e revisões variados); tests/propriedades/recuperacao.test.js › com muitos episódios, pontua uma fração pequena e responde mais rápido que a varredura |
-| P02-G | Geração incremental sem limite de 1.000 capítulos | parcial | pendente | P02-E, P01-BUG-016 | — |
+| ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
+|---|---|---|---|---|---|---|
+| P02-A | Abstração de armazenamento | P0 | 3 | concluida | P01-E | tests/persistencia/armazenamento.test.js › adaptador de memória cumpre o contrato; tests/persistencia/armazenamento.test.js › adaptador de arquivos cumpre o contrato; tests/persistencia/armazenamento.test.js › lote interrompido é recuperado |
+| P02-B | Banco persistente (IndexedDB/OPFS/SQLite/arquivo) | P0 | 10 | integrada | P02-A, P01-BUG-031, P02-B-01, P02-B-02, P02-B-03 | tests/persistencia/armazenamento.test.js › obra persiste capítulos arquivados e checkpoints; tests/adversariais/defeitos-v4-arquiteturais.test.js › P02-B parcial: janela de memória — histórico, relações, grafo causal, capítulos, crítica e contratos saem da RAM; obra e resumo idênticos; tests/persistencia/frio.test.js › grava, lê, regrava e apaga; o checkpoint corta o arquivo e o índice volta ao instante salvo; tests/persistencia/frio.test.js › obra com janela e frio em arquivo: texto idêntico, episódios e memórias antigas fora da RAM, retomada idêntica com o mesmo arquivo |
+| P02-C | Índices (entidade, tempo, causal, pendências) | P0 | 10 | validada | P02-B, P02-C-01, P02-C-02, P02-C-03, P02-C-04 | tests/persistencia/armazenamento.test.js › índices por capítulo e entidade batem com a varredura |
+| P02-D | Checkpoints reais com estado e RNG | P0 | 9 | validada | P02-B, P01-BUG-013, P01-BUG-030, P02-D-01, P02-D-02, P02-D-03 | tests/persistencia/armazenamento.test.js › checkpoint restaura sem reprocessar; tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores; tests/persistencia/checkpoint.test.js › checkpointer recusa formato, versão e hash errados; tests/persistencia/checkpoint.test.js › janela de histórico + checkpoint: retomada continua idêntica; tests/persistencia/checkpoint.test.js › checkpoint de obra com outro número de capítulos é recusado |
+| P02-E | Paginação e salvamento de obras paginadas | P0 | 7 | validada | P02-D, P01-BUG-014, P02-E-01, P02-E-02 | tests/adversariais/defeitos-v4.test.js › BUG-014; tests/persistencia/armazenamento.test.js › obra persiste capítulos arquivados e checkpoints |
+| P02-F | Recuperação eficiente (Top-K, sem ordenar tudo) | P0 | 7 | validada | P02-C, P01-BUG-012, P01-BUG-029, P02-F-01 | tests/propriedades/recuperacao.test.js › dá exatamente o mesmo Top-K da varredura completa (sementes, pesos, filtros e revisões variados); tests/propriedades/recuperacao.test.js › com muitos episódios, pontua uma fração pequena e responde mais rápido que a varredura |
+| P02-G | Geração incremental sem limite de 1.000 capítulos | P0 | 10 | pendente | P02-E, P01-BUG-016, P02-G-01, P02-G-02 | — |
+| P02-B-01 | frio em arquivo sobrevive a reinício do processo | P0 | 3 | pendente | P02-A | — |
+| P02-B-02 | base SQLite WASM avaliada com números | P0 | 2 | pendente | P02-A | — |
+| P02-B-03 | site grava o checkpoint em OPFS quando disponível e em IndexedDB senão | P0 | 3 | pendente | P02-A, P02-B-01 | — |
+| P02-C-01 | índice persistente por entidade consultado sem carregar o histórico | P0 | 3 | pendente | P02-B | — |
+| P02-C-02 | índice temporal (capítulo, instante) persistente | P0 | 2 | pendente | P02-B | — |
+| P02-C-03 | índice causal persistente (causa → efeitos) | P0 | 3 | pendente | P02-B | — |
+| P02-C-04 | índice de pendências (promessas, prazos, segredos) nunca paginado | P0 | 2 | pendente | P02-B | — |
+| P02-D-01 | checkpoint inclui o estado de todos os RNG por subsistema | P0 | 2 | pendente | P02-B, P15-C-01 | — |
+| P02-D-02 | checkpoint versionado com migração ou recusa explícita | P0 | 2 | pendente | P02-B | — |
+| P02-D-03 | checkpoint corrompido detectado pelo hash | P0 | 1 | pendente | P02-B | — |
+| P02-E-01 | obra paginada salva e retomada sem regenerar capítulos antigos | P0 | 3 | pendente | P02-D | — |
+| P02-E-02 | exportação do texto completo lê páginas do armazenamento | P0 | 2 | pendente | P02-D | — |
+| P02-F-01 | recuperação Top-K com índice em armazenamento paginado | P0 | 3 | pendente | P02-C | — |
+| P02-G-01 | geração de 10.000 capítulos em modo semântico sem estouro de memória | P0 | 5 | pendente | P02-E, P01-BUG-031 | — |
+| P02-G-02 | geração retomável em lotes (parar a cada N e continuar) | P0 | 3 | pendente | P02-E, P02-G-01 | — |
 
 ## P03
 
-| ID | Tarefa | Auditoria v4.0 | Estado | Depende de | Evidências |
-|---|---|---|---|---|---|
-| P03-A | Contratos semânticos (proposição, frame, evento) | parcial | concluida | P01-A | tests/integracao/contratos.test.js › todo o histórico de uma obra cumpre o contrato (eventos, entidades, proposições, ordem causal); tests/integracao/contratos.test.js › evento e entidade fora do contrato são apontados; tests/integracao/contratos.test.js › saber, mentir e desmentir viram proposições com modalidade e confiança |
-| P03-B | DSL de ações com operadores declarativos | parcial | implementada | P03-A | tests/integracao/acoes.test.js › todo operador declara todos os campos da seção 33 e passa no validador; tests/integracao/acoes.test.js › planejamento encadeia operadores sem sequência programada à mão |
-| P03-C | Estado autoritativo unificado (P, MW, NUC, AG, E, AF, MEM, NI) | nao_autoritativo | pendente | P01-E, P03-A, P01-BUG-032 | — |
-| P03-D | Simulação universal do mundo | parcial | pendente | P03-B | — |
-| P03-E | Espaço e tempo (hierarquia, rotas, calendário) | parcial | pendente | P03-D | — |
-| P03-F | Inferência com justificativa e manutenção de verdade | superficial | pendente | P03-A, P03-D | — |
-| P03-G | Inversão do fluxo: evento antes da frase | parcial | pendente | P03-C, P03-D, P03-E, P03-F, P01-BUG-036 | — |
+| ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
+|---|---|---|---|---|---|---|
+| P03-A | Contratos semânticos (proposição, frame, evento) | P0 | 3 | concluida | P01-A | tests/integracao/contratos.test.js › todo o histórico de uma obra cumpre o contrato (eventos, entidades, proposições, ordem causal); tests/integracao/contratos.test.js › evento e entidade fora do contrato são apontados; tests/integracao/contratos.test.js › saber, mentir e desmentir viram proposições com modalidade e confiança |
+| P03-B | DSL de ações com operadores declarativos | P0 | 5 | concluida | P03-A, P03-B-01, P03-B-02 | tests/integracao/acoes.test.js › todo operador declara todos os campos da seção 33 e passa no validador; tests/integracao/acoes.test.js › planejamento encadeia operadores sem sequência programada à mão; tests/integracao/acoes.test.js › verbos do mundo declarados como operadores da linguagem |
+| P03-C | Estado autoritativo unificado (P, MW, NUC, AG, E, AF, MEM, NI) | P0 | 16 | pendente | P01-E, P03-A, P01-BUG-032, P03-C-01, P03-C-02, P03-C-03, P03-C-04, P03-C-05 | — |
+| P03-D | Simulação universal do mundo | P0 | 23 | pendente | P03-B, P03-D-01, P03-D-02, P03-D-03, P03-D-04, P03-D-05, P03-D-06 | — |
+| P03-E | Espaço e tempo (hierarquia, rotas, calendário) | P0 | 20 | pendente | P03-D, P03-E-01, P03-E-02, P03-E-03, P03-E-04, P03-E-05, P03-E-06, P03-E-07 | — |
+| P03-F | Inferência com justificativa e manutenção de verdade | P0 | 13 | pendente | P03-A, P03-D, P03-F-01, P03-F-02, P03-F-03, P03-F-04, P03-F-05 | — |
+| P03-G | Inversão do fluxo: evento antes da frase | P0 | 17 | pendente | P03-C, P03-D, P03-E, P03-F, P01-BUG-036, P03-G-01, P03-G-02, P03-G-03, P03-G-04 | — |
+| P03-B-01 | verbos do mundo declarados como operadores da linguagem | P0 | 3 | concluida | P03-A | tests/integracao/acoes.test.js › verbos do mundo declarados como operadores da linguagem |
+| P03-B-02 | operadores de universo carregados dos pacotes | P0 | 2 | concluida | P03-A, P03-B-01 | tests/integracao/acoes.test.js › operadores de universo carregados dos pacotes; tests/integracao/acoes.test.js › o especializado só existe no universo que o declara |
+| P03-C-01 | conhecimento dos personagens conferido contra o núcleo | P0 | 3 | pendente | P01-E, P03-A | — |
+| P03-C-02 | estado das coisas (aceso, aberto, atributos) como vista do núcleo | P0 | 3 | pendente | P01-E, P03-A, P03-C-01 | — |
+| P03-C-03 | energia dos personagens no núcleo | P0 | 2 | pendente | P01-E, P03-A, P03-C-02 | — |
+| P03-C-04 | objetivos do enredo como entidades do núcleo com identidade estável | P0 | 4 | pendente | P01-E, P03-A, P03-C-03 | — |
+| P03-C-05 | mapa de fontes atualizado e sem duplicado não medido | P0 | 2 | pendente | P01-E, P03-A, P03-C-04 | — |
+| P03-D-01 | mundo executa os verbos pela linguagem de ações | P0 | 5 | concluida | P03-B, P03-B-01 | tests/integracao/simulacao.test.js › mundo executa os verbos pela linguagem de ações |
+| P03-D-02 | regras de corpo: ferimento, cura no tempo, fome e sono | P0 | 4 | pendente | P03-B | — |
+| P03-D-03 | regras de recursos e economia abstrata | P0 | 3 | pendente | P03-B | — |
+| P03-D-04 | sistemas de poder declarativos por universo | P0 | 4 | pendente | P03-B | — |
+| P03-D-05 | níveis de detalhe da simulação | P0 | 4 | pendente | P03-B, P03-D-02, P03-D-03 | — |
+| P03-D-06 | cosmologia e dimensões (regras por universo) | P0 | 3 | pendente | P03-B, P03-D-04 | — |
+| P03-E-01 | hierarquia espacial (universo → cômodo) no núcleo | P0 | 3 | pendente | P03-D | — |
+| P03-E-02 | conexões, rotas e tempo de viagem | P0 | 3 | pendente | P03-D, P03-E-01 | — |
+| P03-E-03 | calendário e relógio por universo com tempo absoluto | P0 | 3 | pendente | P03-D, P03-E-01 | — |
+| P03-E-04 | percepção espacial: visibilidade e alcance auditivo | P0 | 3 | pendente | P03-D, P03-E-01, P03-E-02 | — |
+| P03-E-05 | prazos, compromissos e efeitos temporários | P0 | 2 | pendente | P03-D, P03-E-03 | — |
+| P03-E-06 | custo e duração dos operadores consumidos pelo tempo e pela energia | P0 | 3 | pendente | P03-D, P03-E-03 | — |
+| P03-E-07 | tempo da história separado do tempo do discurso | P0 | 3 | pendente | P03-D, P03-E-03 | — |
+| P03-F-01 | regras de produção com encadeamento para frente | P0 | 3 | pendente | P03-A, P03-D | — |
+| P03-F-02 | encadeamento para trás para perguntas | P0 | 3 | pendente | P03-A, P03-D | — |
+| P03-F-03 | justificativa, premissas e dependências em cada inferência | P0 | 2 | pendente | P03-A, P03-D, P03-F-01 | — |
+| P03-F-04 | manutenção de verdade: retirar premissa retira conclusões | P0 | 3 | pendente | P03-A, P03-D, P03-F-03 | — |
+| P03-F-05 | distinção fato confirmado, inferência, hipótese e possibilidade | P0 | 2 | pendente | P03-A, P03-D, P03-F-03 | — |
+| P03-G-01 | cena planejada como eventos antes de qualquer frase | P0 | 5 | pendente | P03-C, P03-D, P03-E, P03-F | — |
+| P03-G-02 | realização textual a partir dos eventos planejados | P0 | 5 | pendente | P03-C, P03-D, P03-E, P03-F, P03-G-01 | — |
+| P03-G-03 | verificação de correspondência texto × eventos | P0 | 3 | pendente | P03-C, P03-D, P03-E, P03-F, P03-G-02 | — |
+| P03-G-04 | A/B da inversão contra o fluxo atual | P0 | 2 | pendente | P03-C, P03-D, P03-E, P03-F, P03-G-03 | — |
 
 ## P04
 
-| ID | Tarefa | Auditoria v4.0 | Estado | Depende de | Evidências |
-|---|---|---|---|---|---|
-| P04-A | Memória hierárquica (15 camadas, contratos) | parcial | pendente | P02-B, P03-C | — |
-| P04-B | Recuperação associativa híbrida (léxica, semântica, causal) | parcial | pendente | P02-F, P03-F, P01-BUG-011 | — |
-| P04-C | Consolidação em níveis (cena → obra) | parcial | pendente | P04-A | — |
-| P04-D | Epistemologia completa (fonte, evidência, confiança) | parcial | pendente | P01-F, P04-A, P01-BUG-021 | — |
-| P04-E | Memória do leitor | parcial | pendente | P04-C | — |
+| ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
+|---|---|---|---|---|---|---|
+| P04-A | Memória hierárquica (15 camadas, contratos) | P1 | 12 | pendente | P02-B, P03-C, P04-A-01, P04-A-02, P04-A-03, P04-A-04, P04-A-05 | — |
+| P04-B | Recuperação associativa híbrida (léxica, semântica, causal) | P1 | 16 | pendente | P02-F, P03-F, P01-BUG-011, P04-B-01, P04-B-02, P04-B-03, P04-B-04, P04-B-05 | — |
+| P04-C | Consolidação em níveis (cena → obra) | P1 | 8 | pendente | P04-A, P04-C-01, P04-C-02, P04-C-03 | — |
+| P04-D | Epistemologia completa (fonte, evidência, confiança) | P1 | 13 | pendente | P01-F, P04-A, P01-BUG-021, P04-D-01, P04-D-02, P04-D-03, P04-D-04 | — |
+| P04-E | Memória do leitor | P1 | 8 | pendente | P04-C, P04-E-01, P04-E-02, P04-E-03 | — |
+| P04-A-01 | contrato de cada uma das 15 camadas de memória | P1 | 2 | pendente | P02-B, P03-C | — |
+| P04-A-02 | memória de trabalho e curto prazo separadas da episódica | P1 | 3 | pendente | P02-B, P03-C, P04-A-01 | — |
+| P04-A-03 | memória prospectiva (intenções futuras) | P1 | 3 | pendente | P02-B, P03-C | — |
+| P04-A-04 | memória procedural (como fazer) | P1 | 2 | pendente | P02-B, P03-C | — |
+| P04-A-05 | esquecimento psicológico sem apagar a realidade | P1 | 2 | pendente | P02-B, P03-C | — |
+| P04-B-01 | expansão por sinônimos e hiperônimos do OpenWordNet-PT | P1 | 3 | pendente | P02-F, P03-F | — |
+| P04-B-02 | recuperação por entidade, predicado e papel temático | P1 | 3 | pendente | P02-F, P03-F | — |
+| P04-B-03 | propagação de ativação no grafo causal | P1 | 3 | pendente | P02-F, P03-F | — |
+| P04-B-04 | fusão híbrida calibrada | P1 | 3 | pendente | P02-F, P03-F, P04-B-01, P04-B-02, P04-B-03 | — |
+| P04-B-05 | canais obrigatórios: compromissos, prazos, promessas, segredos | P1 | 2 | pendente | P02-F, P03-F | — |
+| P04-C-01 | resumo estruturado por cena e capítulo | P1 | 3 | pendente | P04-A | — |
+| P04-C-02 | consolidação em arco, saga e obra | P1 | 3 | pendente | P04-A, P04-C-01 | — |
+| P04-C-03 | resumo não substitui fato necessário à continuidade | P1 | 2 | pendente | P04-A, P04-C-02 | — |
+| P04-D-01 | informação com fonte, evidência, confiança, data e método | P1 | 2 | pendente | P01-F, P04-A | — |
+| P04-D-02 | crença, suspeita, hipótese, rumor e mentira distintos | P1 | 3 | pendente | P01-F, P04-A, P04-D-01 | — |
+| P04-D-03 | revisão de crença com histórico | P1 | 3 | pendente | P01-F, P04-A, P04-D-02 | — |
+| P04-D-04 | personagem não usa o que não sabe | P1 | 3 | pendente | P01-F, P04-A, P04-D-01 | — |
+| P04-E-01 | modelo do leitor: fatos conhecidos, sugeridos, pistas e perguntas | P1 | 3 | pendente | P04-C | — |
+| P04-E-02 | repetição de informação sem finalidade detectada | P1 | 2 | pendente | P04-C, P04-E-01 | — |
+| P04-E-03 | informação esquecível e recontextualização | P1 | 3 | pendente | P04-C, P04-E-02 | — |
 
 ## P05
 
-| ID | Tarefa | Auditoria v4.0 | Estado | Depende de | Evidências |
-|---|---|---|---|---|---|
-| P05-A | BDI universal incluindo o protagonista | parcial | pendente | P04-D, P01-BUG-023 | — |
-| P05-B | GOAP sobre estado semântico real | parcial | pendente | P03-B, P05-A | — |
-| P05-C | Psicologia multicamadas e conflitos internos | parcial | pendente | P05-A | — |
-| P05-D | Emoções multitemporais (OCC/Scherer) | parcial | pendente | P05-C | — |
-| P05-E | Teoria da mente configurável | parcial | pendente | P04-D, P05-C | — |
-| P05-F | Relacionamentos com causa rastreável | parcial | pendente | P05-D, P05-E | — |
-| P05-G | Agentes coletivos | inexistente | pendente | P05-A | — |
-| P05-H | Simulação fora de cena com agendamento | parcial | pendente | P05-G | — |
-| P05-I | Progressão universal de habilidades | superficial | pendente | P05-B | — |
+| ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
+|---|---|---|---|---|---|---|
+| P05-A | BDI universal incluindo o protagonista | P1 | 13 | pendente | P04-D, P01-BUG-023, P05-A-01, P05-A-02, P05-A-03 | — |
+| P05-B | GOAP sobre estado semântico real | P1 | 12 | pendente | P03-B, P05-A, P05-B-01, P05-B-02, P05-B-03, P05-B-04 | — |
+| P05-C | Psicologia multicamadas e conflitos internos | P1 | 9 | pendente | P05-A, P05-C-01, P05-C-02, P05-C-03 | — |
+| P05-D | Emoções multitemporais (OCC/Scherer) | P1 | 8 | pendente | P05-C, P05-D-01, P05-D-02, P05-D-03 | — |
+| P05-E | Teoria da mente configurável | P1 | 8 | pendente | P04-D, P05-C, P05-E-01, P05-E-02, P05-E-03 | — |
+| P05-F | Relacionamentos com causa rastreável | P1 | 7 | pendente | P05-D, P05-E, P05-F-01, P05-F-02, P05-F-03 | — |
+| P05-G | Agentes coletivos | P1 | 10 | pendente | P05-A, P05-G-01, P05-G-02, P05-G-03 | — |
+| P05-H | Simulação fora de cena com agendamento | P1 | 8 | pendente | P05-G, P05-H-01, P05-H-02, P05-H-03 | — |
+| P05-I | Progressão universal de habilidades | P1 | 8 | pendente | P05-B, P05-I-01, P05-I-02, P05-I-03 | — |
+| P05-A-01 | ciclo BDI completo por agente | P1 | 4 | pendente | P04-D | — |
+| P05-A-02 | protagonista sob o mesmo ciclo | P1 | 5 | pendente | P04-D, P01-BUG-023 | — |
+| P05-A-03 | intenção persistente com compromisso e abandono justificado | P1 | 2 | pendente | P04-D, P05-A-02 | — |
+| P05-B-01 | GOAP sobre os operadores da linguagem de ações | P1 | 4 | pendente | P03-B, P05-A | — |
+| P05-B-02 | A* com heurística admissível, memoização e poda | P1 | 3 | pendente | P03-B, P05-A, P05-B-01 | — |
+| P05-B-03 | metas concorrentes e planos interrompidos | P1 | 3 | pendente | P03-B, P05-A, P05-B-02 | — |
+| P05-B-04 | planos não escritos como sequência | P1 | 2 | pendente | P03-B, P05-A, P05-B-03 | — |
+| P05-C-01 | camadas psicológicas separadas (temperamento a vieses) | P1 | 3 | pendente | P05-A | — |
+| P05-C-02 | traços influenciam decisão, fala e estratégia | P1 | 3 | pendente | P05-A, P05-C-01 | — |
+| P05-C-03 | conflitos internos e dilemas com resolução registrada | P1 | 3 | pendente | P05-A, P05-C-02 | — |
+| P05-D-01 | quatro escalas emocionais (emoção, humor, estado, personalidade) | P1 | 3 | pendente | P05-C | — |
+| P05-D-02 | avaliação OCC com expectativa, controle e responsabilidade | P1 | 3 | pendente | P05-C, P05-D-01 | — |
+| P05-D-03 | regulação emocional por personagem | P1 | 2 | pendente | P05-C, P05-D-02 | — |
+| P05-E-01 | crenças de segunda ordem com profundidade configurável | P1 | 3 | pendente | P04-D, P05-C | — |
+| P05-E-02 | teoria da mente escolhe o que dizer | P1 | 3 | pendente | P04-D, P05-C, P05-E-01 | — |
+| P05-E-03 | crença falsa sobre crença alheia | P1 | 2 | pendente | P04-D, P05-C, P05-E-02 | — |
+| P05-F-01 | dimensões relacionais completas (afeto a reputação) | P1 | 3 | pendente | P05-D, P05-E | — |
+| P05-F-02 | percepção da relação diferente da realidade | P1 | 2 | pendente | P05-D, P05-E, P05-F-01 | — |
+| P05-F-03 | eventos transformadores e evolução gradual | P1 | 2 | pendente | P05-D, P05-E, P05-F-02 | — |
+| P05-G-01 | agente coletivo com liderança, membros e hierarquia | P1 | 4 | pendente | P05-A | — |
+| P05-G-02 | recursos, territórios e reputação do coletivo | P1 | 3 | pendente | P05-A, P05-G-01 | — |
+| P05-G-03 | divergência interna e troca de liderança | P1 | 3 | pendente | P05-A, P05-G-02 | — |
+| P05-H-01 | fila de acontecimentos agendados fora de cena | P1 | 3 | pendente | P05-G | — |
+| P05-H-02 | simulação agregada de populações | P1 | 3 | pendente | P05-G, P05-H-01 | — |
+| P05-H-03 | reativação coerente de entidades | P1 | 2 | pendente | P05-G, P05-H-02 | — |
+| P05-I-01 | cadeia de aquisição rastreável por habilidade | P1 | 3 | pendente | P05-B | — |
+| P05-I-02 | ensino, prática, esquecimento e transferência | P1 | 3 | pendente | P05-B, P05-I-01 | — |
+| P05-I-03 | progressão econômica, social e política | P1 | 2 | pendente | P05-B, P05-I-02 | — |
 
 ## P06
 
-| ID | Tarefa | Auditoria v4.0 | Estado | Depende de | Evidências |
-|---|---|---|---|---|---|
-| P06-A | HTN hierárquico com horizonte móvel | parcial | pendente | P05-B | — |
-| P06-B | Intenção autoral × intenção do personagem (IPOCL) | inexistente | pendente | P05-B, P06-A | — |
-| P06-C | Grafo causal completo | parcial | pendente | P03-F | — |
-| P06-D | Consequências em cascata | parcial | pendente | P06-C | — |
-| P06-E | Replanejamento autônomo | parcial | pendente | P06-A, P06-D | — |
-| P06-F | Contratos de cena e beats | parcial | pendente | P06-E, P01-BUG-017 | — |
+| ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
+|---|---|---|---|---|---|---|
+| P06-A | HTN hierárquico com horizonte móvel | P1 | 10 | pendente | P05-B, P06-A-01, P06-A-02, P06-A-03 | — |
+| P06-B | Intenção autoral × intenção do personagem (IPOCL) | P1 | 7 | pendente | P05-B, P06-A, P06-B-01, P06-B-02 | — |
+| P06-C | Grafo causal completo | P1 | 6 | pendente | P03-F, P06-C-01, P06-C-02 | — |
+| P06-D | Consequências em cascata | P1 | 6 | pendente | P06-C, P06-D-01, P06-D-02 | — |
+| P06-E | Replanejamento autônomo | P1 | 5 | pendente | P06-A, P06-D, P06-E-01, P06-E-02 | — |
+| P06-F | Contratos de cena e beats | P1 | 10 | pendente | P06-E, P01-BUG-017, P06-F-01, P06-F-02, P06-F-03 | — |
+| P06-A-01 | níveis obra → beat com objetivos, restrições e conclusão | P1 | 3 | pendente | P05-B | — |
+| P06-A-02 | refinamento progressivo com horizonte móvel | P1 | 4 | pendente | P05-B, P06-A-01 | — |
+| P06-A-03 | métodos HTN alternativos por tarefa narrativa | P1 | 3 | pendente | P05-B, P06-A-02 | — |
+| P06-B-01 | intenção do autor separada da do personagem | P1 | 4 | pendente | P05-B, P06-A | — |
+| P06-B-02 | quadros de intenção (IPOCL) com justificativa de ação voluntária | P1 | 3 | pendente | P05-B, P06-A, P06-B-01 | — |
+| P06-C-01 | tipos de ligação causal (causa, motivação, condição, correlação…) | P1 | 3 | pendente | P03-F | — |
+| P06-C-02 | as sete perguntas de um acontecimento respondíveis | P1 | 3 | pendente | P03-F, P06-C-01 | — |
+| P06-D-01 | propagação de consequências em várias dimensões | P1 | 3 | pendente | P06-C | — |
+| P06-D-02 | deduplicação, prioridade, atraso e cancelamento | P1 | 3 | pendente | P06-C, P06-D-01 | — |
+| P06-E-01 | gatilhos de replanejamento (morte, fracasso, recurso, descoberta…) | P1 | 3 | pendente | P06-A, P06-D | — |
+| P06-E-02 | plano com pré-condição falsa nunca é executado | P1 | 2 | pendente | P06-A, P06-D, P06-E-01 | — |
+| P06-F-01 | contrato de cena completo (seção 60) | P1 | 2 | pendente | P06-E | — |
+| P06-F-02 | funções de cena (estabelecer, complicar, revelar, descansar…) | P1 | 3 | pendente | P06-E, P06-F-01 | — |
+| P06-F-03 | beats como unidade que gera texto | P1 | 3 | pendente | P06-E, P06-F-02 | — |
 
 ## P07
 
-| ID | Tarefa | Auditoria v4.0 | Estado | Depende de | Evidências |
-|---|---|---|---|---|---|
-| P07-A | Arcos hierárquicos e fractais | parcial | pendente | P06-A | — |
-| P07-B | Diretor multidimensional (28 dimensões) | parcial | pendente | P07-A | — |
-| P07-C | Controle adaptativo de ritmo (substitui a curva global) | incorreto | pendente | P07-B, P01-BUG-033 | — |
-| P07-D | Suspense, curiosidade e surpresa informacionais | inexistente | pendente | P04-E, P07-B | — |
-| P07-E | Mistérios e perguntas narrativas persistentes | parcial | pendente | P06-C, P07-A | — |
-| P07-F | Preparação e pagamento com memória persistente | parcial | pendente | P04-B, P07-E | — |
-| P07-G | Temas, motivos e símbolos | superficial | pendente | P07-A | — |
+| ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
+|---|---|---|---|---|---|---|
+| P07-A | Arcos hierárquicos e fractais | P1 | 8 | pendente | P06-A, P07-A-01, P07-A-02, P07-A-03 | — |
+| P07-B | Diretor multidimensional (28 dimensões) | P1 | 7 | pendente | P07-A, P07-B-01, P07-B-02 | — |
+| P07-C | Controle adaptativo de ritmo (substitui a curva global) | P1 | 8 | pendente | P07-B, P01-BUG-033, P07-C-01, P07-C-02 | — |
+| P07-D | Suspense, curiosidade e surpresa informacionais | P1 | 5 | pendente | P04-E, P07-B, P07-D-01, P07-D-02 | — |
+| P07-E | Mistérios e perguntas narrativas persistentes | P1 | 6 | pendente | P06-C, P07-A, P07-E-01, P07-E-02 | — |
+| P07-F | Preparação e pagamento com memória persistente | P1 | 5 | pendente | P04-B, P07-E, P07-F-01, P07-F-02 | — |
+| P07-G | Temas, motivos e símbolos | P1 | 6 | pendente | P07-A, P07-G-01, P07-G-02 | — |
+| P07-A-01 | arcos de vários tipos e escalas simultâneos | P1 | 3 | pendente | P06-A | — |
+| P07-A-02 | ciclo de vida por condições (não por capítulo fixo) | P1 | 3 | pendente | P06-A, P07-A-01 | — |
+| P07-A-03 | arcos adormecidos e retomados | P1 | 2 | pendente | P06-A, P07-A-02 | — |
+| P07-B-01 | 28 dimensões medidas por nível narrativo | P1 | 4 | pendente | P07-A | — |
+| P07-B-02 | metas por arco, gênero e cena | P1 | 3 | pendente | P07-A, P07-B-01 | — |
+| P07-C-01 | controle por erro (alvo − observado) com suavização e histerese | P1 | 4 | pendente | P07-B, P01-BUG-033 | — |
+| P07-C-02 | memória de saturação e descanso | P1 | 2 | pendente | P07-B, P07-C-01 | — |
+| P07-D-01 | suspense, curiosidade e surpresa como medidas separadas | P1 | 3 | pendente | P04-E, P07-B | — |
+| P07-D-02 | improbabilidade sem plausibilidade não é recompensada | P1 | 2 | pendente | P04-E, P07-B, P07-D-01 | — |
+| P07-E-01 | perguntas narrativas com todos os campos da seção 67 | P1 | 3 | pendente | P06-C, P07-A | — |
+| P07-E-02 | mistério com verdade oculta, pistas e falsas pistas justificáveis | P1 | 3 | pendente | P06-C, P07-A, P07-E-01 | — |
+| P07-F-01 | preparações persistentes consultadas na memória | P1 | 3 | pendente | P04-B, P07-E | — |
+| P07-F-02 | janela narrativa e alternativas de resolução | P1 | 2 | pendente | P04-B, P07-E, P07-F-01 | — |
+| P07-G-01 | tema principal e motivos influenciam escolhas | P1 | 3 | pendente | P07-A | — |
+| P07-G-02 | paralelismos e contrastes entre arcos | P1 | 3 | pendente | P07-A, P07-G-01 | — |
 
 ## P08
 
-| ID | Tarefa | Auditoria v4.0 | Estado | Depende de | Evidências |
-|---|---|---|---|---|---|
-| P08-A | Separação fábula × discurso | parcial | pendente | P03-G | — |
-| P08-B | Planejamento discursivo | parcial | pendente | P08-A | — |
-| P08-C | Dramatização, plausibilidade pragmática e retórica fundamentada | inexistente | pendente | P06-F, P08-B, P01-BUG-025, P01-BUG-027 | — |
-| P08-D | Focalização real (1ª pessoa, não confiável…) | parcial | pendente | P04-D, P08-B | — |
-| P08-E | Informação do leitor | parcial | pendente | P04-E, P08-B | — |
+| ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
+|---|---|---|---|---|---|---|
+| P08-A | Separação fábula × discurso | P1 | 6 | pendente | P03-G, P08-A-01, P08-A-02 | — |
+| P08-B | Planejamento discursivo | P1 | 6 | pendente | P08-A, P08-B-01, P08-B-02 | — |
+| P08-C | Dramatização, plausibilidade pragmática e retórica fundamentada | P1 | 16 | pendente | P06-F, P08-B, P01-BUG-025, P01-BUG-027, P08-C-01, P08-C-02, P08-C-03, P08-C-04 | — |
+| P08-D | Focalização real (1ª pessoa, não confiável…) | P1 | 6 | pendente | P04-D, P08-B, P08-D-01, P08-D-02 | — |
+| P08-E | Informação do leitor | P1 | 3 | pendente | P04-E, P08-B, P08-E-01 | — |
+| P08-A-01 | ordem, duração e frequência separadas da fábula | P1 | 3 | pendente | P03-G | — |
+| P08-A-02 | narrar o mesmo acontecimento por duas perspectivas | P1 | 3 | pendente | P03-G, P08-A-01 | — |
+| P08-B-01 | relações retóricas decidem os conectivos | P1 | 3 | pendente | P08-A | — |
+| P08-B-02 | progressão temática e informação conhecida/nova | P1 | 3 | pendente | P08-A, P08-B-01 | — |
+| P08-C-01 | decisão mostrar/resumir/omitir por importância | P1 | 3 | pendente | P06-F, P08-B | — |
+| P08-C-02 | dramatização intenção → fala → reação → mudança | P1 | 4 | pendente | P06-F, P08-B, P08-C-01 | — |
+| P08-C-03 | plausibilidade pragmática das ações | P1 | 3 | pendente | P06-F, P08-B, P01-BUG-025 | — |
+| P08-C-04 | intensidade retórica com pré-condição | P1 | 2 | pendente | P06-F, P08-B, P01-BUG-027 | — |
+| P08-D-01 | primeira pessoa e terceira limitada restringem o que é dito | P1 | 3 | pendente | P04-D, P08-B | — |
+| P08-D-02 | narrador não confiável com distância controlada | P1 | 3 | pendente | P04-D, P08-B, P08-D-01 | — |
+| P08-E-01 | controle do que o leitor sabe decide revelações | P1 | 3 | pendente | P04-E, P08-B | — |
 
 ## P09
 
-| ID | Tarefa | Auditoria v4.0 | Estado | Depende de | Evidências |
-|---|---|---|---|---|---|
-| P09-A | Frames semânticos | superficial | pendente | P03-A | — |
-| P09-B | Gramática composicional como caminho principal | parcial | pendente | P09-A, P01-BUG-035 | — |
-| P09-C | Morfologia, léxico e desambiguação | parcial | pendente | P09-B | — |
-| P09-D | Modelos estatísticos não neurais | parcial | pendente | P09-C | — |
-| P09-E | Correferência (Centering) | parcial | pendente | P08-B, P09-B | — |
-| P09-F | Estilo literário configurável | superficial | pendente | P09-B, P09-D | — |
-| P09-G | Diversidade semântica multinível | parcial | pendente | P03-A, P09-F, P01-BUG-028 | — |
+| ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
+|---|---|---|---|---|---|---|
+| P09-A | Frames semânticos | P2 | 6 | pendente | P03-A, P09-A-01, P09-A-02 | — |
+| P09-B | Gramática composicional como caminho principal | P2 | 14 | pendente | P09-A, P01-BUG-035, P09-B-01, P09-B-02, P09-B-03 | — |
+| P09-C | Morfologia, léxico e desambiguação | P2 | 6 | pendente | P09-B, P09-C-01, P09-C-02 | — |
+| P09-D | Modelos estatísticos não neurais | P2 | 6 | pendente | P09-C, P09-D-01, P09-D-02 | — |
+| P09-E | Correferência (Centering) | P2 | 3 | pendente | P08-B, P09-B, P09-E-01 | — |
+| P09-F | Estilo literário configurável | P2 | 5 | pendente | P09-B, P09-D, P09-F-01, P09-F-02 | — |
+| P09-G | Diversidade semântica multinível | P2 | 7 | pendente | P03-A, P09-F, P01-BUG-028, P09-G-01, P09-G-02 | — |
+| P09-A-01 | biblioteca de frames com papéis tipados e construções | P2 | 4 | pendente | P03-A | — |
+| P09-A-02 | herança e composição de frames | P2 | 2 | pendente | P03-A, P09-A-01 | — |
+| P09-B-01 | realização intenção → frame → sintaxe → morfologia | P2 | 5 | pendente | P09-A | — |
+| P09-B-02 | subordinação, coordenação, elipse e voz passiva | P2 | 4 | pendente | P09-A, P09-B-01 | — |
+| P09-B-03 | moldes só como fallback controlado | P2 | 3 | pendente | P09-A, P09-B-02 | — |
+| P09-C-01 | concordância e regência estruturais (não por regex) | P2 | 3 | pendente | P09-B | — |
+| P09-C-02 | desambiguação de sentidos com identificadores | P2 | 3 | pendente | P09-B, P09-C-01 | — |
+| P09-D-01 | n-gramas com Kneser-Ney para escolher realizações | P2 | 3 | pendente | P09-C | — |
+| P09-D-02 | gramática ponderada (PCFG) para escolher estruturas | P2 | 3 | pendente | P09-C, P09-D-01 | — |
+| P09-E-01 | Centering: escolha de pronome, nome ou sujeito oculto | P2 | 3 | pendente | P08-B, P09-B | — |
+| P09-F-01 | perfis de estilo por gênero com parâmetros | P2 | 3 | pendente | P09-B, P09-D | — |
+| P09-F-02 | estilo como preferência, não cota | P2 | 2 | pendente | P09-B, P09-D, P09-F-01 | — |
+| P09-G-01 | repetição semântica por nível (ação, cena, conflito, arco) | P2 | 3 | pendente | P03-A, P09-F | — |
+| P09-G-02 | recuperar a perda de diversidade da v4.8 | P2 | 2 | pendente | P03-A, P09-F | — |
 
 ## P10
 
-| ID | Tarefa | Auditoria v4.0 | Estado | Depende de | Evidências |
-|---|---|---|---|---|---|
-| P10-A | Conversação proposicional | superficial | pendente | P04-D, P09-A, P01-BUG-026 | — |
-| P10-B | Atos de fala com conteúdo | parcial | pendente | P10-A | — |
-| P10-C | Pragmática e subtexto | parcial | pendente | P05-E, P10-B | — |
-| P10-D | Voz individual adaptativa | parcial | pendente | P05-C, P09-F | — |
+| ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
+|---|---|---|---|---|---|---|
+| P10-A | Conversação proposicional | P2 | 9 | pendente | P04-D, P09-A, P01-BUG-026, P10-A-01, P10-A-02 | — |
+| P10-B | Atos de fala com conteúdo | P2 | 6 | pendente | P10-A, P10-B-01, P10-B-02 | — |
+| P10-C | Pragmática e subtexto | P2 | 5 | pendente | P05-E, P10-B, P10-C-01, P10-C-02 | — |
+| P10-D | Voz individual adaptativa | P2 | 6 | pendente | P05-C, P09-F, P10-D-01, P10-D-02 | — |
+| P10-A-01 | estado de conversa com proposições e questões abertas | P2 | 3 | pendente | P04-D, P09-A | — |
+| P10-A-02 | resposta sobre o conteúdo perguntado | P2 | 4 | pendente | P04-D, P09-A, P01-BUG-026 | — |
+| P10-B-01 | 26 atos de fala com conteúdo, intenção e efeitos | P2 | 4 | pendente | P10-A | — |
+| P10-B-02 | pares adjacentes e reparação conversacional | P2 | 2 | pendente | P10-A, P10-B-01 | — |
+| P10-C-01 | literal × intenção × emoção demonstrada | P2 | 3 | pendente | P05-E, P10-B | — |
+| P10-C-02 | silêncio e comunicação não verbal com significado | P2 | 2 | pendente | P05-E, P10-B, P10-C-01 | — |
+| P10-D-01 | perfil linguístico por personagem | P2 | 3 | pendente | P05-C, P09-F | — |
+| P10-D-02 | voz se adapta a interlocutor e emoção | P2 | 3 | pendente | P05-C, P09-F, P10-D-01 | — |
 
 ## P11
 
-| ID | Tarefa | Auditoria v4.0 | Estado | Depende de | Evidências |
-|---|---|---|---|---|---|
-| P11-A | Críticos estruturados com semântica | parcial | pendente | P03-G, P01-BUG-018 | — |
-| P11-B | Cobertura: válido/inválido/desconhecido/não aplicável | inexistente | pendente | P11-A, P01-BUG-019 | — |
-| P11-C | Avaliação multiobjetivo lexicográfica | parcial | pendente | P11-B | — |
-| P11-D | Reescrita dramática e estrutural | superficial | pendente | P08-C, P10-C | — |
-| P11-E | Revisão transacional (confirmar após validar) | incorreto | pendente | P01-B, P11-D, P01-BUG-020 | — |
-| P11-F | Calibração revista (não só estragos) | insuficiente | pendente | P11-C, P01-BUG-034 | — |
+| ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
+|---|---|---|---|---|---|---|
+| P11-A | Críticos estruturados com semântica | P1 | 8 | pendente | P03-G, P01-BUG-018, P11-A-01, P11-A-02 | — |
+| P11-B | Cobertura: válido/inválido/desconhecido/não aplicável | P1 | 4 | pendente | P11-A, P01-BUG-019, P11-B-01 | — |
+| P11-C | Avaliação multiobjetivo lexicográfica | P1 | 5 | pendente | P11-B, P11-C-01, P11-C-02 | — |
+| P11-D | Reescrita dramática e estrutural | P1 | 7 | pendente | P08-C, P10-C, P11-D-01, P11-D-02 | — |
+| P11-E | Revisão transacional (confirmar após validar) | P1 | 7 | pendente | P01-B, P11-D, P01-BUG-020, P11-E-01, P11-E-02 | — |
+| P11-F | Calibração revista (não só estragos) | P1 | 5 | pendente | P11-C, P01-BUG-034, P11-F-01 | — |
+| P11-A-01 | críticos devolvem evidência estruturada (seção 97) | P1 | 3 | pendente | P03-G | — |
+| P11-A-02 | críticos semânticos sem regex de superfície | P1 | 3 | pendente | P03-G, P11-A-01 | — |
+| P11-B-01 | válido/inválido/desconhecido/não aplicável em todos os críticos | P1 | 2 | pendente | P11-A | — |
+| P11-C-01 | seleção lexicográfica: restrições antes de preferências | P1 | 3 | pendente | P11-B | — |
+| P11-C-02 | fronteira de Pareto entre candidatos válidos | P1 | 2 | pendente | P11-B, P11-C-01 | — |
+| P11-D-01 | revisão discursiva (ordem, foco, transições) | P1 | 3 | pendente | P08-C, P10-C | — |
+| P11-D-02 | revisão dramática e estrutural com replanejamento | P1 | 4 | pendente | P08-C, P10-C, P11-D-01 | — |
+| P11-E-01 | confirmação só depois da revisão | P1 | 3 | pendente | P01-B, P11-D, P01-BUG-020 | — |
+| P11-E-02 | limite de revisão sem aceitar contradição | P1 | 2 | pendente | P01-B, P11-D, P11-E-01 | — |
+| P11-F-01 | calibração com textos reais, não só estragos | P1 | 3 | pendente | P11-C | — |
 
 ## P12
 
-| ID | Tarefa | Auditoria v4.0 | Estado | Depende de | Evidências |
-|---|---|---|---|---|---|
-| P12-A | Composição de situações integrada | nao_integrado | pendente | P06-F | — |
-| P12-B | Operadores criativos | superficial | pendente | P12-A | — |
-| P12-C | Conceitos novos integrados à ontologia | parcial | pendente | P03-D, P12-B | — |
-| P12-D | Probabilidades adaptativas (softmax estável) | inexistente | pendente | P12-B | — |
+| ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
+|---|---|---|---|---|---|---|
+| P12-A | Composição de situações integrada | P2 | 3 | pendente | P06-F, P12-A-01 | — |
+| P12-B | Operadores criativos | P2 | 4 | pendente | P12-A, P12-B-01 | — |
+| P12-C | Conceitos novos integrados à ontologia | P2 | 3 | pendente | P03-D, P12-B, P12-C-01 | — |
+| P12-D | Probabilidades adaptativas (softmax estável) | P2 | 2 | pendente | P12-B, P12-D-01 | — |
+| P12-A-01 | situação = agentes + objetivos + recursos + restrições + conflito | P2 | 3 | pendente | P06-F | — |
+| P12-B-01 | 15 operadores criativos sobre estruturas semânticas | P2 | 4 | pendente | P12-A | — |
+| P12-C-01 | conceito novo integrado à ontologia e à memória | P2 | 3 | pendente | P03-D, P12-B | — |
+| P12-D-01 | softmax estável com temperatura e invalidez zerada | P2 | 2 | pendente | P12-B | — |
 
 ## P13
 
-| ID | Tarefa | Auditoria v4.0 | Estado | Depende de | Evidências |
-|---|---|---|---|---|---|
-| P13-A | Eliminar dependência do piloto | incorreto | pendente | P03-G, P06-A, P01-BUG-024 | — |
-| P13-B | Pacotes independentes e composição | parcial | pendente | P13-A | — |
-| P13-C | Importação de premissas | inexistente | pendente | P13-B | — |
-| P13-D | Multiverso completo (inventário e objetivos influenciam) | parcial | pendente | P04-A, P13-B, P01-BUG-022 | — |
-| P13-E | Cânone e divergências com recálculo | parcial | pendente | P06-C, P13-D | — |
+| ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
+|---|---|---|---|---|---|---|
+| P13-A | Eliminar dependência do piloto | P1 | 11 | pendente | P03-G, P06-A, P01-BUG-024, P13-A-01, P13-A-02 | — |
+| P13-B | Pacotes independentes e composição | P1 | 3 | pendente | P13-A, P13-B-01 | — |
+| P13-C | Importação de premissas | P1 | 6 | pendente | P13-B, P13-C-01, P13-C-02 | — |
+| P13-D | Multiverso completo (inventário e objetivos influenciam) | P1 | 8 | pendente | P04-A, P13-B, P01-BUG-022, P13-D-01, P13-D-02 | — |
+| P13-E | Cânone e divergências com recálculo | P1 | 4 | pendente | P06-C, P13-D, P13-E-01 | — |
+| P13-A-01 | elenco livre (sem papéis G/M/B/A obrigatórios) | P1 | 5 | pendente | P03-G, P06-A, P01-BUG-024 | — |
+| P13-A-02 | enredo genérico sem nomes do piloto no núcleo | P1 | 4 | pendente | P03-G, P06-A, P13-A-01 | — |
+| P13-B-01 | pastas generos/, premissas/, sistemas/ e estilos/ | P1 | 3 | pendente | P13-A | — |
+| P13-C-01 | importação de premissa em JSON validada | P1 | 3 | pendente | P13-B | — |
+| P13-C-02 | texto livre interpretado dentro da cobertura | P1 | 3 | pendente | P13-B, P13-C-01 | — |
+| P13-D-01 | inventário e objetivos importados influenciam cenas | P1 | 3 | pendente | P04-A, P13-B, P01-BUG-022 | — |
+| P13-D-02 | compatibilidade e conversão entre universos | P1 | 3 | pendente | P04-A, P13-B, P13-D-01 | — |
+| P13-E-01 | eventos canônicos com dependências | P1 | 4 | pendente | P06-C, P13-D, P01-BUG-028 | — |
 
 ## KB
 
-| ID | Tarefa | Auditoria v4.0 | Estado | Depende de | Evidências |
-|---|---|---|---|---|---|
-| KB-A | Auditoria das bases existentes | inexistente | pendente | P00-A | — |
-| KB-B | Recursos linguísticos | parcial | pendente | KB-A, P09-A | — |
-| KB-C | Recursos semânticos | parcial | pendente | KB-A, P03-A | — |
-| KB-D | Bibliotecas narratológicas | parcial | pendente | KB-A, P07-A | — |
-| KB-E | Pipeline de conhecimento | parcial | pendente | KB-B, KB-C, KB-D | — |
+| ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
+|---|---|---|---|---|---|---|
+| KB-A | Auditoria das bases existentes | P2 | 2 | pendente | P00-A, KB-A-01 | — |
+| KB-B | Recursos linguísticos | P2 | 3 | pendente | KB-A, P09-A, KB-B-01 | — |
+| KB-C | Recursos semânticos | P2 | 3 | pendente | KB-A, P03-A, KB-C-01 | — |
+| KB-D | Bibliotecas narratológicas | P2 | 3 | pendente | KB-A, P07-A, KB-D-01 | — |
+| KB-E | Pipeline de conhecimento | P2 | 3 | pendente | KB-B, KB-C, KB-D, KB-E-01 | — |
+| KB-A-01 | inventário das bases com origem, licença e cobertura | P2 | 2 | pendente | P00-A | — |
+| KB-B-01 | valência e frames verbais a partir das bases existentes | P2 | 3 | pendente | KB-A, P09-A | — |
+| KB-C-01 | relações conceituais integradas à recuperação e à desambiguação | P2 | 3 | pendente | KB-A, P03-A | — |
+| KB-D-01 | bibliotecas de situações, conflitos e dilemas com pré-condições | P2 | 3 | pendente | KB-A, P07-A | — |
+| KB-E-01 | pipeline importar → validar → deduplicar → indexar → versionar | P2 | 3 | pendente | KB-B, KB-C, KB-D | — |
 
 ## P14
 
-| ID | Tarefa | Auditoria v4.0 | Estado | Depende de | Evidências |
-|---|---|---|---|---|---|
-| P14-A | Aprendizado estatístico | parcial | pendente | P11-C | — |
-| P14-B | Preferências e feedback | parcial | pendente | P14-A | — |
-| P14-C | Versionamento e congelamento de parâmetros | parcial | pendente | P14-B | — |
+| ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
+|---|---|---|---|---|---|---|
+| P14-A | Aprendizado estatístico | P2 | 3 | pendente | P11-C, P14-A-01 | — |
+| P14-B | Preferências e feedback | P2 | 2 | pendente | P14-A, P14-B-01 | — |
+| P14-C | Versionamento e congelamento de parâmetros | P2 | 2 | pendente | P14-B, P14-C-01 | — |
+| P14-A-01 | bandits e atualização bayesiana de estratégias | P2 | 3 | pendente | P11-C | — |
+| P14-B-01 | aprendizado separado por obra, estilo, personagem e usuário | P2 | 2 | pendente | P14-A | — |
+| P14-C-01 | parâmetros versionados e congeláveis | P2 | 2 | pendente | P14-B | — |
 
 ## P15
 
-| ID | Tarefa | Auditoria v4.0 | Estado | Depende de | Evidências |
-|---|---|---|---|---|---|
-| P15-A | Refatoração arquitetural de obra.js | insuficiente | pendente | — | — |
-| P15-B | Auditoria matemática (NaN, overflow, spreads) | inexistente | implementada | — | tests/propriedades/matematica.test.js › softmax soma 1; tests/propriedades/matematica.test.js › máximo e mínimo de 1 milhão |
-| P15-C | Determinismo e RNG por subsistema e decisão | parcial | implementada | P01-B | tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores |
-| P15-D | Controle combinatório adaptativo | parcial | pendente | P06-A, P01-BUG-015 | — |
-| P15-E | Paralelismo determinístico | parcial | pendente | P15-C, P15-D | — |
-| P15-F | Observabilidade completa | parcial | pendente | — | — |
+| ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
+|---|---|---|---|---|---|---|
+| P15-A | Refatoração arquitetural de obra.js | P1 | 8 | pendente | P15-A-01, P15-A-02 | — |
+| P15-B | Auditoria matemática (NaN, overflow, spreads) | P1 | 3 | implementada | P15-B-01 | tests/propriedades/matematica.test.js › softmax soma 1; tests/propriedades/matematica.test.js › máximo e mínimo de 1 milhão |
+| P15-C | Determinismo e RNG por subsistema e decisão | P1 | 4 | implementada | P01-B, P15-C-01 | tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores |
+| P15-D | Controle combinatório adaptativo | P1 | 5 | pendente | P06-A, P01-BUG-015, P15-D-01 | — |
+| P15-E | Paralelismo determinístico | P1 | 3 | pendente | P15-C, P15-D, P15-E-01 | — |
+| P15-F | Observabilidade completa | P1 | 6 | pendente | P15-F-01, P15-F-02 | — |
+| P15-A-01 | obra.js dividido por responsabilidade com contratos | P1 | 5 | pendente | — | — |
+| P15-A-02 | tipos formais (seção 120) em JSDoc com validação | P1 | 3 | pendente | P15-A-01 | — |
+| P15-B-01 | auditoria de todas as fórmulas listadas na seção 121 | P1 | 3 | pendente | — | — |
+| P15-C-01 | RNG separado por subsistema com semente derivada da decisão | P1 | 4 | pendente | P01-B | — |
+| P15-D-01 | orçamentos adaptativos por subsistema com comportamento seguro | P1 | 3 | pendente | P06-A | — |
+| P15-E-01 | avaliação de candidatos em workers determinística | P1 | 3 | pendente | P15-C, P15-D | — |
+| P15-F-01 | rastreio frase → sintaxe → evento → intenção → arco | P1 | 3 | pendente | — | — |
+| P15-F-02 | inspetor de mundo, agentes e candidatos no site | P1 | 3 | pendente | P15-F-01 | — |
 
 ## P16
 
-| ID | Tarefa | Auditoria v4.0 | Estado | Depende de | Evidências |
-|---|---|---|---|---|---|
-| P16-A | Testes adversariais e de propriedades (invariantes) | parcial | pendente | — | — |
-| P16-B | Testes linguísticos (corpus) | parcial | pendente | P09-F | — |
-| P16-C | Testes narratológicos | parcial | pendente | P07-G | — |
-| P16-D | Testes de persistência e corrupção | parcial | pendente | P02-G | — |
-| P16-E | Testes de escala progressivos | parcial | pendente | P02-G, P15-D | — |
-| P16-F | Teste de memória longínqua | inexistente | pendente | P04-C | — |
-| P16-G | Testes multiversais | parcial | pendente | P13-E | — |
-| P16-H | Benchmark literário integral | insuficiente | pendente | P11-F, P13-E | — |
-| P16-I | Validação de 100 mil+ capítulos | inexistente | pendente | P16-D, P16-E, P16-F, P16-G | — |
+| ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
+|---|---|---|---|---|---|---|
+| P16-A | Testes adversariais e de propriedades (invariantes) | P1 | 7 | pendente | P16-A-01, P16-A-02 | — |
+| P16-B | Testes linguísticos (corpus) | P1 | 3 | pendente | P09-F, P16-B-01 | — |
+| P16-C | Testes narratológicos | P1 | 3 | pendente | P07-G, P16-C-01 | — |
+| P16-D | Testes de persistência e corrupção | P1 | 3 | pendente | P02-G, P16-D-01 | — |
+| P16-E | Testes de escala progressivos | P1 | 4 | pendente | P02-G, P15-D, P16-E-01 | — |
+| P16-F | Teste de memória longínqua | P1 | 4 | pendente | P04-C, P16-F-01 | — |
+| P16-G | Testes multiversais | P1 | 3 | pendente | P13-E, P16-G-01 | — |
+| P16-H | Benchmark literário integral | P1 | 3 | pendente | P11-F, P13-E, P16-H-01 | — |
+| P16-I | Validação de 100 mil+ capítulos | P1 | 5 | pendente | P16-D, P16-E, P16-F, P16-G, P16-I-01 | — |
+| P16-A-01 | as 18 invariantes da seção 127 em testes de propriedade | P1 | 4 | pendente | — | — |
+| P16-A-02 | fuzzing do núcleo e da linguagem de ações | P1 | 3 | pendente | P16-A-01 | — |
+| P16-B-01 | corpus de casos linguísticos difíceis | P1 | 3 | pendente | P09-F | — |
+| P16-C-01 | testes de arco, clímax e pagamento | P1 | 3 | pendente | P07-G | — |
+| P16-D-01 | corrupção e recuperação de salvos e frio | P1 | 3 | pendente | P02-G | — |
+| P16-E-01 | escala 10 → 100.000 capítulos em modo semântico | P1 | 4 | pendente | P02-G, P15-D | — |
+| P16-F-01 | cenário da seção 129 (promessa no cap. 1 paga no 50.000) | P1 | 4 | pendente | P04-C | — |
+| P16-G-01 | viagens com preservação de estado (seção 111) | P1 | 3 | pendente | P13-E | — |
+| P16-H-01 | benchmark literário com prosa humana de referência | P1 | 3 | pendente | P11-F, P13-E | — |
+| P16-I-01 | 100.000+ capítulos com amostragem integral | P1 | 5 | pendente | P16-D, P16-E, P16-F, P16-G | — |
 
 ## P17
 
-| ID | Tarefa | Auditoria v4.0 | Estado | Depende de | Evidências |
-|---|---|---|---|---|---|
-| P17-A | Auditoria de integração e ablação | inexistente | pendente | P16-H, P16-I | — |
-| P17-B | Verificação de cobertura | inexistente | pendente | P17-A | — |
-| P17-C | Correção de pendências finais | inexistente | pendente | P17-B | — |
-| P17-D | Relatório final | inexistente | pendente | P17-C | — |
+| ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
+|---|---|---|---|---|---|---|
+| P17-A | Auditoria de integração e ablação | P0 | 4 | pendente | P16-H, P16-I, P17-A-01 | — |
+| P17-B | Verificação de cobertura | P0 | 2 | pendente | P17-A, P17-B-01 | — |
+| P17-C | Correção de pendências finais | P0 | 2 | pendente | P17-B, P17-C-01 | — |
+| P17-D | Relatório final | P0 | 2 | pendente | P17-C, P17-D-01 | — |
+| P17-A-01 | ablação de cada subsistema mostra influência real | P0 | 4 | pendente | P16-H, P16-I | — |
+| P17-B-01 | cobertura de 100% dos requisitos com evidência | P0 | 2 | pendente | P17-A | — |
+| P17-C-01 | pendências finais corrigidas ou registradas | P0 | 2 | pendente | P17-B | — |
+| P17-D-01 | relatório final com números reproduzíveis | P0 | 2 | pendente | P17-C | — |
+
+# Detalhe das subtarefas abertas
+
+## P02-B · Banco persistente (IndexedDB/OPFS/SQLite/arquivo)
+
+- **P02-B-01** frio em arquivo sobrevive a reinício do processo _(pendente, P0, complexidade 3)_
+  - aceita quando: obra parada, processo encerrado e retomada com o mesmo arquivo dá texto idêntico; arquivo truncado é detectado e recusado com mensagem clara
+  - teste: `tests/persistencia/armazenamento.test.js › frio em arquivo sobrevive a reinício do processo`
+  - depende de: P02-A
+- **P02-B-02** base SQLite WASM avaliada com números _(pendente, P0, complexidade 2)_
+  - aceita quando: tabela comparando escrita/leitura/tamanho com IndexedDB e arquivo; decisão registrada em DECISOES
+  - teste: `tests/persistencia/armazenamento.test.js › base SQLite WASM avaliada com números`
+  - depende de: P02-A
+- **P02-B-03** site grava o checkpoint em OPFS quando disponível e em IndexedDB senão _(pendente, P0, complexidade 3)_
+  - aceita quando: teste do site: parar, recarregar e retomar com cada base; mesma obra nas duas
+  - teste: `tests/persistencia/armazenamento.test.js › site grava o checkpoint em OPFS quando disponível e em IndexedDB senão`
+  - depende de: P02-A, P02-B-01
+
+## P02-C · Índices (entidade, tempo, causal, pendências)
+
+- **P02-C-01** índice persistente por entidade consultado sem carregar o histórico _(pendente, P0, complexidade 3)_
+  - aceita quando: eventosDaEntidade de capítulo paginado devolve o mesmo que a obra sem janela; leitura proporcional ao resultado
+  - teste: `tests/persistencia/indices.test.js › índice persistente por entidade consultado sem carregar o histórico`
+  - depende de: P02-B
+- **P02-C-02** índice temporal (capítulo, instante) persistente _(pendente, P0, complexidade 2)_
+  - aceita quando: consulta por intervalo de capítulos paginados igual à da obra inteira
+  - teste: `tests/persistencia/indices.test.js › índice temporal (capítulo, instante) persistente`
+  - depende de: P02-B
+- **P02-C-03** índice causal persistente (causa → efeitos) _(pendente, P0, complexidade 3)_
+  - aceita quando: efeitos de um evento paginado recuperados sem varrer o histórico; igual à reconstrução
+  - teste: `tests/persistencia/indices.test.js › índice causal persistente (causa → efeitos)`
+  - depende de: P02-B
+- **P02-C-04** índice de pendências (promessas, prazos, segredos) nunca paginado _(pendente, P0, complexidade 2)_
+  - aceita quando: pendência de capítulo 1 aparece no canal obrigatório no capítulo 1.000 com janela de 6
+  - teste: `tests/persistencia/indices.test.js › índice de pendências (promessas, prazos, segredos) nunca paginado`
+  - depende de: P02-B
+
+## P02-D · Checkpoints reais com estado e RNG
+
+- **P02-D-01** checkpoint inclui o estado de todos os RNG por subsistema _(pendente, P0, complexidade 2)_
+  - aceita quando: retomada em 10 pontos aleatórios dá hash idêntico ao da obra contínua
+  - teste: `tests/persistencia/checkpoint.test.js › checkpoint inclui o estado de todos os RNG por subsistema`
+  - depende de: P02-B, P15-C-01
+- **P02-D-02** checkpoint versionado com migração ou recusa explícita _(pendente, P0, complexidade 2)_
+  - aceita quando: checkpoint de versão anterior: migra ou recusa com mensagem; nunca carrega estado inconsistente
+  - teste: `tests/persistencia/checkpoint.test.js › checkpoint versionado com migração ou recusa explícita`
+  - depende de: P02-B
+- **P02-D-03** checkpoint corrompido detectado pelo hash _(pendente, P0, complexidade 1)_
+  - aceita quando: um byte alterado → recusa; sem exceção não tratada
+  - teste: `tests/persistencia/checkpoint.test.js › checkpoint corrompido detectado pelo hash`
+  - depende de: P02-B
+
+## P02-E · Paginação e salvamento de obras paginadas
+
+- **P02-E-01** obra paginada salva e retomada sem regenerar capítulos antigos _(pendente, P0, complexidade 3)_
+  - aceita quando: salvo de obra com 300 caps e janela 6 retoma do 301; texto do 301 igual ao contínuo
+  - teste: `tests/persistencia/paginacao.test.js › obra paginada salva e retomada sem regenerar capítulos antigos`
+  - depende de: P02-D
+- **P02-E-02** exportação do texto completo lê páginas do armazenamento _(pendente, P0, complexidade 2)_
+  - aceita quando: exportar obra paginada devolve todos os capítulos em ordem; sem manter tudo na RAM ao mesmo tempo
+  - teste: `tests/persistencia/paginacao.test.js › exportação do texto completo lê páginas do armazenamento`
+  - depende de: P02-D
+
+## P02-F · Recuperação eficiente (Top-K, sem ordenar tudo)
+
+- **P02-F-01** recuperação Top-K com índice em armazenamento paginado _(pendente, P0, complexidade 3)_
+  - aceita quando: resultado igual à varredura com episódios no frio; leituras ≤ K + blocos visitados
+  - teste: `tests/persistencia/recuperacao.test.js › recuperação Top-K com índice em armazenamento paginado`
+  - depende de: P02-C
+
+## P02-G · Geração incremental sem limite de 1.000 capítulos
+
+- **P02-G-01** geração de 10.000 capítulos em modo semântico sem estouro de memória _(pendente, P0, complexidade 5)_
+  - aceita quando: heap estável (crescimento < 5 MB por 1.000 caps depois do aquecimento); registro do maior teste feito
+  - teste: `tests/escala/incremental.test.js › geração de 10.000 capítulos em modo semântico sem estouro de memória`
+  - depende de: P02-E, P01-BUG-031
+- **P02-G-02** geração retomável em lotes (parar a cada N e continuar) _(pendente, P0, complexidade 3)_
+  - aceita quando: 10 lotes de 1.000 = obra contínua (hash dos resumos); sem regeneração
+  - teste: `tests/escala/incremental.test.js › geração retomável em lotes (parar a cada N e continuar)`
+  - depende de: P02-E, P02-G-01
+
+## P03-C · Estado autoritativo unificado (P, MW, NUC, AG, E, AF, MEM, NI)
+
+- **P03-C-01** conhecimento dos personagens conferido contra o núcleo _(pendente, P0, complexidade 3)_
+  - aceita quando: auditarFontes mede P.saber × núcleo × teoria da mente; divergência explicada ou 0
+  - teste: `tests/integracao/estado-unificado.test.js › conhecimento dos personagens conferido contra o núcleo`
+  - depende de: P01-E, P03-A
+- **P03-C-02** estado das coisas (aceso, aberto, atributos) como vista do núcleo _(pendente, P0, complexidade 3)_
+  - aceita quando: divergência 0 na auditoria; A/B não piora
+  - teste: `tests/integracao/estado-unificado.test.js › estado das coisas (aceso, aberto, atributos) como vista do núcleo`
+  - depende de: P01-E, P03-A, P03-C-01
+- **P03-C-03** energia dos personagens no núcleo _(pendente, P0, complexidade 2)_
+  - aceita quando: energia lida do núcleo e alterada só por eventos; checkpoint igual
+  - teste: `tests/integracao/estado-unificado.test.js › energia dos personagens no núcleo`
+  - depende de: P01-E, P03-A, P03-C-02
+- **P03-C-04** objetivos do enredo como entidades do núcleo com identidade estável _(pendente, P0, complexidade 4)_
+  - aceita quando: objetivo referenciado por id em todos os módulos; encerrado pode sair da RAM sem quebrar referência
+  - teste: `tests/integracao/estado-unificado.test.js › objetivos do enredo como entidades do núcleo com identidade estável`
+  - depende de: P01-E, P03-A, P03-C-03
+- **P03-C-05** mapa de fontes atualizado e sem duplicado não medido _(pendente, P0, complexidade 2)_
+  - aceita quando: AUDITORIA_ESTADO.md sem linha "não medido"; teste adversarial do BUG-032 cobre todos os fatos
+  - teste: `tests/integracao/estado-unificado.test.js › mapa de fontes atualizado e sem duplicado não medido`
+  - depende de: P01-E, P03-A, P03-C-04
+
+## P03-D · Simulação universal do mundo
+
+- **P03-D-01** mundo executa os verbos pela linguagem de ações _(concluida, P0, complexidade 5)_
+  - aceita quando: mundo.js chama executarAcao em vez de efeitos próprios; A/B com o mesmo avaliador não piora
+  - teste: `tests/integracao/simulacao.test.js › mundo executa os verbos pela linguagem de ações`
+  - depende de: P03-B, P03-B-01
+- **P03-D-02** regras de corpo: ferimento, cura no tempo, fome e sono _(pendente, P0, complexidade 4)_
+  - aceita quando: ferimento tem gravidade e cura por dias; fome e sono sobem com o tempo e mudam ações possíveis
+  - teste: `tests/integracao/simulacao.test.js › regras de corpo: ferimento, cura no tempo, fome e sono`
+  - depende de: P03-B
+- **P03-D-03** regras de recursos e economia abstrata _(pendente, P0, complexidade 3)_
+  - aceita quando: dinheiro e bens por entidade, trocas só por operadores; soma conservada em compra/venda
+  - teste: `tests/integracao/simulacao.test.js › regras de recursos e economia abstrata`
+  - depende de: P03-B
+- **P03-D-04** sistemas de poder declarativos por universo _(pendente, P0, complexidade 4)_
+  - aceita quando: energia amaldiçoada (jujutsu) e o sistema de ilhas-de-sal como regras de pacote; custo, limite e falha
+  - teste: `tests/integracao/simulacao.test.js › sistemas de poder declarativos por universo`
+  - depende de: P03-B
+- **P03-D-05** níveis de detalhe da simulação _(pendente, P0, complexidade 4)_
+  - aceita quando: entidade fora de cena simulada em nível agregado; ao reentrar em cena o estado detalhado é coerente com o agregado
+  - teste: `tests/integracao/simulacao.test.js › níveis de detalhe da simulação`
+  - depende de: P03-B, P03-D-02, P03-D-03
+- **P03-D-06** cosmologia e dimensões (regras por universo) _(pendente, P0, complexidade 3)_
+  - aceita quando: universo declara leis (gravidade, magia, tecnologia) e o validador recusa ação que as viola
+  - teste: `tests/integracao/simulacao.test.js › cosmologia e dimensões (regras por universo)`
+  - depende de: P03-B, P03-D-04
+
+## P03-E · Espaço e tempo (hierarquia, rotas, calendário)
+
+- **P03-E-01** hierarquia espacial (universo → cômodo) no núcleo _(pendente, P0, complexidade 3)_
+  - aceita quando: lugar tem pai; estar no cômodo implica estar no edifício e na cidade
+  - teste: `tests/integracao/espaco-tempo.test.js › hierarquia espacial (universo → cômodo) no núcleo`
+  - depende de: P03-D
+- **P03-E-02** conexões, rotas e tempo de viagem _(pendente, P0, complexidade 3)_
+  - aceita quando: caminho mínimo entre lugares; viagem consome o tempo da rota e o meio de transporte muda a duração
+  - teste: `tests/integracao/espaco-tempo.test.js › conexões, rotas e tempo de viagem`
+  - depende de: P03-D, P03-E-01
+- **P03-E-03** calendário e relógio por universo com tempo absoluto _(pendente, P0, complexidade 3)_
+  - aceita quando: instante absoluto conversível em data do calendário; taxas temporais diferentes entre universos
+  - teste: `tests/integracao/espaco-tempo.test.js › calendário e relógio por universo com tempo absoluto`
+  - depende de: P03-D, P03-E-01
+- **P03-E-04** percepção espacial: visibilidade e alcance auditivo _(pendente, P0, complexidade 3)_
+  - aceita quando: testemunha só quem está ao alcance; porta fechada bloqueia visão
+  - teste: `tests/integracao/espaco-tempo.test.js › percepção espacial: visibilidade e alcance auditivo`
+  - depende de: P03-D, P03-E-01, P03-E-02
+- **P03-E-05** prazos, compromissos e efeitos temporários _(pendente, P0, complexidade 2)_
+  - aceita quando: efeito expira no instante certo; prazo vencido gera evento
+  - teste: `tests/integracao/espaco-tempo.test.js › prazos, compromissos e efeitos temporários`
+  - depende de: P03-D, P03-E-03
+- **P03-E-06** custo e duração dos operadores consumidos pelo tempo e pela energia _(pendente, P0, complexidade 3)_
+  - aceita quando: executar operador com duração avança o relógio da cena; energia do agente cai pelo custo
+  - teste: `tests/integracao/espaco-tempo.test.js › custo e duração dos operadores consumidos pelo tempo e pela energia`
+  - depende de: P03-D, P03-E-03
+- **P03-E-07** tempo da história separado do tempo do discurso _(pendente, P0, complexidade 3)_
+  - aceita quando: flashback e elipse não mudam o instante da fábula; ordem narrativa ≠ ordem cronológica nos metadados
+  - teste: `tests/integracao/espaco-tempo.test.js › tempo da história separado do tempo do discurso`
+  - depende de: P03-D, P03-E-03
+
+## P03-F · Inferência com justificativa e manutenção de verdade
+
+- **P03-F-01** regras de produção com encadeamento para frente _(pendente, P0, complexidade 3)_
+  - aceita quando: fato novo dispara regras até o ponto fixo; limite de iterações e detecção de ciclo
+  - teste: `tests/integracao/inferencia.test.js › regras de produção com encadeamento para frente`
+  - depende de: P03-A, P03-D
+- **P03-F-02** encadeamento para trás para perguntas _(pendente, P0, complexidade 3)_
+  - aceita quando: "quem pode saber X?" respondido com a cadeia de justificativas
+  - teste: `tests/integracao/inferencia.test.js › encadeamento para trás para perguntas`
+  - depende de: P03-A, P03-D
+- **P03-F-03** justificativa, premissas e dependências em cada inferência _(pendente, P0, complexidade 2)_
+  - aceita quando: toda conclusão tem premissas consultáveis; conclusão sem premissa é recusada
+  - teste: `tests/integracao/inferencia.test.js › justificativa, premissas e dependências em cada inferência`
+  - depende de: P03-A, P03-D, P03-F-01
+- **P03-F-04** manutenção de verdade: retirar premissa retira conclusões _(pendente, P0, complexidade 3)_
+  - aceita quando: desmentir uma premissa derruba as conclusões dependentes e só elas
+  - teste: `tests/integracao/inferencia.test.js › manutenção de verdade: retirar premissa retira conclusões`
+  - depende de: P03-A, P03-D, P03-F-03
+- **P03-F-05** distinção fato confirmado, inferência, hipótese e possibilidade _(pendente, P0, complexidade 2)_
+  - aceita quando: cada proposição tem estatuto; crítico não trata hipótese como fato
+  - teste: `tests/integracao/inferencia.test.js › distinção fato confirmado, inferência, hipótese e possibilidade`
+  - depende de: P03-A, P03-D, P03-F-03
+
+## P03-G · Inversão do fluxo: evento antes da frase
+
+- **P03-G-01** cena planejada como eventos antes de qualquer frase _(pendente, P0, complexidade 5)_
+  - aceita quando: plano de cena = lista de eventos validados pelo núcleo; nenhuma frase gera evento novo
+  - teste: `tests/integracao/fluxo-invertido.test.js › cena planejada como eventos antes de qualquer frase`
+  - depende de: P03-C, P03-D, P03-E, P03-F
+- **P03-G-02** realização textual a partir dos eventos planejados _(pendente, P0, complexidade 5)_
+  - aceita quando: cada frase aponta o evento que realiza; eventos sem frase marcados como elípticos
+  - teste: `tests/integracao/fluxo-invertido.test.js › realização textual a partir dos eventos planejados`
+  - depende de: P03-C, P03-D, P03-E, P03-F, P03-G-01
+- **P03-G-03** verificação de correspondência texto × eventos _(pendente, P0, complexidade 3)_
+  - aceita quando: texto que contradiz evento é rejeitado; relatório de cobertura por cena
+  - teste: `tests/integracao/fluxo-invertido.test.js › verificação de correspondência texto × eventos`
+  - depende de: P03-C, P03-D, P03-E, P03-F, P03-G-02
+- **P03-G-04** A/B da inversão contra o fluxo atual _(pendente, P0, complexidade 2)_
+  - aceita quando: nota nova e multidimensional não pioram; custos registrados
+  - teste: `tests/integracao/fluxo-invertido.test.js › A/B da inversão contra o fluxo atual`
+  - depende de: P03-C, P03-D, P03-E, P03-F, P03-G-03
+
+## P04-A · Memória hierárquica (15 camadas, contratos)
+
+- **P04-A-01** contrato de cada uma das 15 camadas de memória _(pendente, P1, complexidade 2)_
+  - aceita quando: cada camada declara função, retenção, recuperação e contrato; validador recusa camada incompleta
+  - teste: `tests/integracao/memoria-camadas.test.js › contrato de cada uma das 15 camadas de memória`
+  - depende de: P02-B, P03-C
+- **P04-A-02** memória de trabalho e curto prazo separadas da episódica _(pendente, P1, complexidade 3)_
+  - aceita quando: capacidade limitada da memória de trabalho; decaimento próprio
+  - teste: `tests/integracao/memoria-camadas.test.js › memória de trabalho e curto prazo separadas da episódica`
+  - depende de: P02-B, P03-C, P04-A-01
+- **P04-A-03** memória prospectiva (intenções futuras) _(pendente, P1, complexidade 3)_
+  - aceita quando: intenção com gatilho dispara no contexto certo; não envelhece antes do prazo
+  - teste: `tests/integracao/memoria-camadas.test.js › memória prospectiva (intenções futuras)`
+  - depende de: P02-B, P03-C
+- **P04-A-04** memória procedural (como fazer) _(pendente, P1, complexidade 2)_
+  - aceita quando: habilidade praticada reduz custo do operador; esquecimento lento
+  - teste: `tests/integracao/memoria-camadas.test.js › memória procedural (como fazer)`
+  - depende de: P02-B, P03-C
+- **P04-A-05** esquecimento psicológico sem apagar a realidade _(pendente, P1, complexidade 2)_
+  - aceita quando: personagem esquece, núcleo e registros de continuidade mantêm o fato
+  - teste: `tests/integracao/memoria-camadas.test.js › esquecimento psicológico sem apagar a realidade`
+  - depende de: P02-B, P03-C
+
+## P04-B · Recuperação associativa híbrida (léxica, semântica, causal)
+
+- **P04-B-01** expansão por sinônimos e hiperônimos do OpenWordNet-PT _(pendente, P1, complexidade 3)_
+  - aceita quando: consulta "arma" recupera episódio com "espada"; profundidade e orçamento limitados
+  - teste: `tests/integracao/recuperacao-hibrida.test.js › expansão por sinônimos e hiperônimos do OpenWordNet-PT`
+  - depende de: P02-F, P03-F
+- **P04-B-02** recuperação por entidade, predicado e papel temático _(pendente, P1, complexidade 3)_
+  - aceita quando: consulta estruturada (quem deu o quê a quem) recupera sem palavra em comum
+  - teste: `tests/integracao/recuperacao-hibrida.test.js › recuperação por entidade, predicado e papel temático`
+  - depende de: P02-F, P03-F
+- **P04-B-03** propagação de ativação no grafo causal _(pendente, P1, complexidade 3)_
+  - aceita quando: causa distante de um evento recuperado entra no conjunto; limite de passos
+  - teste: `tests/integracao/recuperacao-hibrida.test.js › propagação de ativação no grafo causal`
+  - depende de: P02-F, P03-F
+- **P04-B-04** fusão híbrida calibrada _(pendente, P1, complexidade 3)_
+  - aceita quando: pesos normalizados e calibrados com consultas rotuladas; MRR melhor que só léxico
+  - teste: `tests/integracao/recuperacao-hibrida.test.js › fusão híbrida calibrada`
+  - depende de: P02-F, P03-F, P04-B-01, P04-B-02, P04-B-03
+- **P04-B-05** canais obrigatórios: compromissos, prazos, promessas, segredos _(pendente, P1, complexidade 2)_
+  - aceita quando: nunca dependem do ranking; aparecem mesmo com nota lexical zero
+  - teste: `tests/integracao/recuperacao-hibrida.test.js › canais obrigatórios: compromissos, prazos, promessas, segredos`
+  - depende de: P02-F, P03-F
+
+## P04-C · Consolidação em níveis (cena → obra)
+
+- **P04-C-01** resumo estruturado por cena e capítulo _(pendente, P1, complexidade 3)_
+  - aceita quando: acontecimentos, mudanças, conhecimentos e pendências com referência aos eventos
+  - teste: `tests/integracao/consolidacao.test.js › resumo estruturado por cena e capítulo`
+  - depende de: P04-A
+- **P04-C-02** consolidação em arco, saga e obra _(pendente, P1, complexidade 3)_
+  - aceita quando: resumo de nível acima construído dos de baixo; referências preservadas
+  - teste: `tests/integracao/consolidacao.test.js › consolidação em arco, saga e obra`
+  - depende de: P04-A, P04-C-01
+- **P04-C-03** resumo não substitui fato necessário à continuidade _(pendente, P1, complexidade 2)_
+  - aceita quando: apagar episódios consolidados não muda consultas de continuidade
+  - teste: `tests/integracao/consolidacao.test.js › resumo não substitui fato necessário à continuidade`
+  - depende de: P04-A, P04-C-02
+
+## P04-D · Epistemologia completa (fonte, evidência, confiança)
+
+- **P04-D-01** informação com fonte, evidência, confiança, data e método _(pendente, P1, complexidade 2)_
+  - aceita quando: cada saber do núcleo tem os campos; validador do contrato
+  - teste: `tests/integracao/epistemologia.test.js › informação com fonte, evidência, confiança, data e método`
+  - depende de: P01-F, P04-A
+- **P04-D-02** crença, suspeita, hipótese, rumor e mentira distintos _(pendente, P1, complexidade 3)_
+  - aceita quando: rumor propagado perde confiança; mentira não muda a verdade
+  - teste: `tests/integracao/epistemologia.test.js › crença, suspeita, hipótese, rumor e mentira distintos`
+  - depende de: P01-F, P04-A, P04-D-01
+- **P04-D-03** revisão de crença com histórico _(pendente, P1, complexidade 3)_
+  - aceita quando: evidência contrária reduz confiança e registra a revisão
+  - teste: `tests/integracao/epistemologia.test.js › revisão de crença com histórico`
+  - depende de: P01-F, P04-A, P04-D-02
+- **P04-D-04** personagem não usa o que não sabe _(pendente, P1, complexidade 3)_
+  - aceita quando: crítico epistemológico acusa fala com conhecimento não adquirido; invariante em teste de propriedade
+  - teste: `tests/integracao/epistemologia.test.js › personagem não usa o que não sabe`
+  - depende de: P01-F, P04-A, P04-D-01
+
+## P04-E · Memória do leitor
+
+- **P04-E-01** modelo do leitor: fatos conhecidos, sugeridos, pistas e perguntas _(pendente, P1, complexidade 3)_
+  - aceita quando: cada informação narrada registra o que o leitor passou a saber
+  - teste: `tests/integracao/memoria-leitor.test.js › modelo do leitor: fatos conhecidos, sugeridos, pistas e perguntas`
+  - depende de: P04-C
+- **P04-E-02** repetição de informação sem finalidade detectada _(pendente, P1, complexidade 2)_
+  - aceita quando: reexplicar fato já narrado sem função é penalizado
+  - teste: `tests/integracao/memoria-leitor.test.js › repetição de informação sem finalidade detectada`
+  - depende de: P04-C, P04-E-01
+- **P04-E-03** informação esquecível e recontextualização _(pendente, P1, complexidade 3)_
+  - aceita quando: fato de 300 capítulos atrás é relembrado antes de ser usado
+  - teste: `tests/integracao/memoria-leitor.test.js › informação esquecível e recontextualização`
+  - depende de: P04-C, P04-E-02
+
+## P05-A · BDI universal incluindo o protagonista
+
+- **P05-A-01** ciclo BDI completo por agente _(pendente, P1, complexidade 4)_
+  - aceita quando: perceber → crenças → desejos → intenções → plano → ação → observação; cada passo registrado
+  - teste: `tests/integracao/bdi.test.js › ciclo BDI completo por agente`
+  - depende de: P04-D
+- **P05-A-02** protagonista sob o mesmo ciclo _(pendente, P1, complexidade 5)_
+  - aceita quando: escolhas do protagonista saem do BDI, com o enredo como pressão e não roteiro; A/B não piora
+  - teste: `tests/integracao/bdi.test.js › protagonista sob o mesmo ciclo`
+  - depende de: P04-D, P01-BUG-023
+- **P05-A-03** intenção persistente com compromisso e abandono justificado _(pendente, P1, complexidade 2)_
+  - aceita quando: intenção só é abandonada por razão registrada
+  - teste: `tests/integracao/bdi.test.js › intenção persistente com compromisso e abandono justificado`
+  - depende de: P04-D, P05-A-02
+
+## P05-B · GOAP sobre estado semântico real
+
+- **P05-B-01** GOAP sobre os operadores da linguagem de ações _(pendente, P1, complexidade 4)_
+  - aceita quando: planos com operadores declarativos e estado do núcleo; sem variáveis do piloto
+  - teste: `tests/integracao/goap.test.js › GOAP sobre os operadores da linguagem de ações`
+  - depende de: P03-B, P05-A
+- **P05-B-02** A* com heurística admissível, memoização e poda _(pendente, P1, complexidade 3)_
+  - aceita quando: plano ótimo em custo nos casos de teste; limite de nós respeitado
+  - teste: `tests/integracao/goap.test.js › A* com heurística admissível, memoização e poda`
+  - depende de: P03-B, P05-A, P05-B-01
+- **P05-B-03** metas concorrentes e planos interrompidos _(pendente, P1, complexidade 3)_
+  - aceita quando: meta mais urgente interrompe plano e o retoma depois
+  - teste: `tests/integracao/goap.test.js › metas concorrentes e planos interrompidos`
+  - depende de: P03-B, P05-A, P05-B-02
+- **P05-B-04** planos não escritos como sequência _(pendente, P1, complexidade 2)_
+  - aceita quando: agente acha cadeia de 4+ operadores nunca escrita no código
+  - teste: `tests/integracao/goap.test.js › planos não escritos como sequência`
+  - depende de: P03-B, P05-A, P05-B-03
+
+## P05-C · Psicologia multicamadas e conflitos internos
+
+- **P05-C-01** camadas psicológicas separadas (temperamento a vieses) _(pendente, P1, complexidade 3)_
+  - aceita quando: cada camada tem estado próprio e muda em escala de tempo própria
+  - teste: `tests/integracao/psicologia.test.js › camadas psicológicas separadas (temperamento a vieses)`
+  - depende de: P05-A
+- **P05-C-02** traços influenciam decisão, fala e estratégia _(pendente, P1, complexidade 3)_
+  - aceita quando: mesmo cenário com traços diferentes → decisões diferentes, explicadas
+  - teste: `tests/integracao/psicologia.test.js › traços influenciam decisão, fala e estratégia`
+  - depende de: P05-A, P05-C-01
+- **P05-C-03** conflitos internos e dilemas com resolução registrada _(pendente, P1, complexidade 3)_
+  - aceita quando: valores incompatíveis geram hesitação ou sacrifício; crítico psicológico usa o contexto
+  - teste: `tests/integracao/psicologia.test.js › conflitos internos e dilemas com resolução registrada`
+  - depende de: P05-A, P05-C-02
+
+## P05-D · Emoções multitemporais (OCC/Scherer)
+
+- **P05-D-01** quatro escalas emocionais (emoção, humor, estado, personalidade) _(pendente, P1, complexidade 3)_
+  - aceita quando: intensidade, decaimento e persistência por escala; transformação lenta da personalidade
+  - teste: `tests/integracao/emocoes.test.js › quatro escalas emocionais (emoção, humor, estado, personalidade)`
+  - depende de: P05-C
+- **P05-D-02** avaliação OCC com expectativa, controle e responsabilidade _(pendente, P1, complexidade 3)_
+  - aceita quando: mesmo evento → emoções diferentes conforme expectativa e culpa atribuída
+  - teste: `tests/integracao/emocoes.test.js › avaliação OCC com expectativa, controle e responsabilidade`
+  - depende de: P05-C, P05-D-01
+- **P05-D-03** regulação emocional por personagem _(pendente, P1, complexidade 2)_
+  - aceita quando: personagem com autocontrole alto reprime e acumula tensão
+  - teste: `tests/integracao/emocoes.test.js › regulação emocional por personagem`
+  - depende de: P05-C, P05-D-02
+
+## P05-E · Teoria da mente configurável
+
+- **P05-E-01** crenças de segunda ordem com profundidade configurável _(pendente, P1, complexidade 3)_
+  - aceita quando: A acredita que B acredita X; profundidade 2 por padrão, custo limitado
+  - teste: `tests/integracao/teoria-mente.test.js › crenças de segunda ordem com profundidade configurável`
+  - depende de: P04-D, P05-C
+- **P05-E-02** teoria da mente escolhe o que dizer _(pendente, P1, complexidade 3)_
+  - aceita quando: personagem oculta o que acha que o outro não sabe; mente quando lhe convém
+  - teste: `tests/integracao/teoria-mente.test.js › teoria da mente escolhe o que dizer`
+  - depende de: P04-D, P05-C, P05-E-01
+- **P05-E-03** crença falsa sobre crença alheia _(pendente, P1, complexidade 2)_
+  - aceita quando: erro de teoria da mente gera mal-entendido narrável
+  - teste: `tests/integracao/teoria-mente.test.js › crença falsa sobre crença alheia`
+  - depende de: P04-D, P05-C, P05-E-02
+
+## P05-F · Relacionamentos com causa rastreável
+
+- **P05-F-01** dimensões relacionais completas (afeto a reputação) _(pendente, P1, complexidade 3)_
+  - aceita quando: 19 dimensões direcionais; cada mudança com causa
+  - teste: `tests/integracao/relacoes.test.js › dimensões relacionais completas (afeto a reputação)`
+  - depende de: P05-D, P05-E
+- **P05-F-02** percepção da relação diferente da realidade _(pendente, P1, complexidade 2)_
+  - aceita quando: A acha que B confia nele; B não confia; ambos registrados
+  - teste: `tests/integracao/relacoes.test.js › percepção da relação diferente da realidade`
+  - depende de: P05-D, P05-E, P05-F-01
+- **P05-F-03** eventos transformadores e evolução gradual _(pendente, P1, complexidade 2)_
+  - aceita quando: traição muda confiança de uma vez; convivência muda devagar
+  - teste: `tests/integracao/relacoes.test.js › eventos transformadores e evolução gradual`
+  - depende de: P05-D, P05-E, P05-F-02
+
+## P05-G · Agentes coletivos
+
+- **P05-G-01** agente coletivo com liderança, membros e hierarquia _(pendente, P1, complexidade 4)_
+  - aceita quando: organização decide por regra própria (líder, voto, conselho)
+  - teste: `tests/integracao/coletivos.test.js › agente coletivo com liderança, membros e hierarquia`
+  - depende de: P05-A
+- **P05-G-02** recursos, territórios e reputação do coletivo _(pendente, P1, complexidade 3)_
+  - aceita quando: operadores de organização mudam esses estados; soma coerente com membros
+  - teste: `tests/integracao/coletivos.test.js › recursos, territórios e reputação do coletivo`
+  - depende de: P05-A, P05-G-01
+- **P05-G-03** divergência interna e troca de liderança _(pendente, P1, complexidade 3)_
+  - aceita quando: facção interna pode derrubar o líder com causa registrada
+  - teste: `tests/integracao/coletivos.test.js › divergência interna e troca de liderança`
+  - depende de: P05-A, P05-G-02
+
+## P05-H · Simulação fora de cena com agendamento
+
+- **P05-H-01** fila de acontecimentos agendados fora de cena _(pendente, P1, complexidade 3)_
+  - aceita quando: evento agendado acontece no instante certo sem o protagonista
+  - teste: `tests/integracao/fora-de-cena.test.js › fila de acontecimentos agendados fora de cena`
+  - depende de: P05-G
+- **P05-H-02** simulação agregada de populações _(pendente, P1, complexidade 3)_
+  - aceita quando: custo constante por capítulo independentemente da população
+  - teste: `tests/integracao/fora-de-cena.test.js › simulação agregada de populações`
+  - depende de: P05-G, P05-H-01
+- **P05-H-03** reativação coerente de entidades _(pendente, P1, complexidade 2)_
+  - aceita quando: ao voltar à cena, a entidade mostra o que aconteceu enquanto esteve fora
+  - teste: `tests/integracao/fora-de-cena.test.js › reativação coerente de entidades`
+  - depende de: P05-G, P05-H-02
+
+## P05-I · Progressão universal de habilidades
+
+- **P05-I-01** cadeia de aquisição rastreável por habilidade _(pendente, P1, complexidade 3)_
+  - aceita quando: cada nível de domínio aponta os eventos que o causaram
+  - teste: `tests/integracao/progressao.test.js › cadeia de aquisição rastreável por habilidade`
+  - depende de: P05-B
+- **P05-I-02** ensino, prática, esquecimento e transferência _(pendente, P1, complexidade 3)_
+  - aceita quando: sem prática o domínio cai; ensino transfere parte
+  - teste: `tests/integracao/progressao.test.js › ensino, prática, esquecimento e transferência`
+  - depende de: P05-B, P05-I-01
+- **P05-I-03** progressão econômica, social e política _(pendente, P1, complexidade 2)_
+  - aceita quando: riqueza, posto e influência mudam só por eventos
+  - teste: `tests/integracao/progressao.test.js › progressão econômica, social e política`
+  - depende de: P05-B, P05-I-02
+
+## P06-A · HTN hierárquico com horizonte móvel
+
+- **P06-A-01** níveis obra → beat com objetivos, restrições e conclusão _(pendente, P1, complexidade 3)_
+  - aceita quando: cada nível tem contrato; validador
+  - teste: `tests/integracao/htn.test.js › níveis obra → beat com objetivos, restrições e conclusão`
+  - depende de: P05-B
+- **P06-A-02** refinamento progressivo com horizonte móvel _(pendente, P1, complexidade 4)_
+  - aceita quando: só os próximos N capítulos ficam detalhados; custo constante por capítulo
+  - teste: `tests/integracao/htn.test.js › refinamento progressivo com horizonte móvel`
+  - depende de: P05-B, P06-A-01
+- **P06-A-03** métodos HTN alternativos por tarefa narrativa _(pendente, P1, complexidade 3)_
+  - aceita quando: falha de um método escolhe outro; registro do porquê
+  - teste: `tests/integracao/htn.test.js › métodos HTN alternativos por tarefa narrativa`
+  - depende de: P05-B, P06-A-02
+
+## P06-B · Intenção autoral × intenção do personagem (IPOCL)
+
+- **P06-B-01** intenção do autor separada da do personagem _(pendente, P1, complexidade 4)_
+  - aceita quando: acontecimento desejado pelo autor só ocorre se algum agente tiver motivo; senão replaneja
+  - teste: `tests/integracao/ipocl.test.js › intenção do autor separada da do personagem`
+  - depende de: P05-B, P06-A
+- **P06-B-02** quadros de intenção (IPOCL) com justificativa de ação voluntária _(pendente, P1, complexidade 3)_
+  - aceita quando: toda ação voluntária aponta a intenção do agente que a explica
+  - teste: `tests/integracao/ipocl.test.js › quadros de intenção (IPOCL) com justificativa de ação voluntária`
+  - depende de: P05-B, P06-A, P06-B-01
+
+## P06-C · Grafo causal completo
+
+- **P06-C-01** tipos de ligação causal (causa, motivação, condição, correlação…) _(pendente, P1, complexidade 3)_
+  - aceita quando: cada aresta tipada; coincidência não vira causa
+  - teste: `tests/integracao/grafo-causal.test.js › tipos de ligação causal (causa, motivação, condição, correlação…)`
+  - depende de: P03-F
+- **P06-C-02** as sete perguntas de um acontecimento respondíveis _(pendente, P1, complexidade 3)_
+  - aceita quando: por quê, quem, condições, objetivo, mudança, efeitos e consequências por consulta
+  - teste: `tests/integracao/grafo-causal.test.js › as sete perguntas de um acontecimento respondíveis`
+  - depende de: P03-F, P06-C-01
+
+## P06-D · Consequências em cascata
+
+- **P06-D-01** propagação de consequências em várias dimensões _(pendente, P1, complexidade 3)_
+  - aceita quando: uma ação gera efeitos físicos, sociais e informacionais encadeados
+  - teste: `tests/integracao/cascata.test.js › propagação de consequências em várias dimensões`
+  - depende de: P06-C
+- **P06-D-02** deduplicação, prioridade, atraso e cancelamento _(pendente, P1, complexidade 3)_
+  - aceita quando: consequência cancelada quando a causa é desfeita; sem ciclo infinito
+  - teste: `tests/integracao/cascata.test.js › deduplicação, prioridade, atraso e cancelamento`
+  - depende de: P06-C, P06-D-01
+
+## P06-E · Replanejamento autônomo
+
+- **P06-E-01** gatilhos de replanejamento (morte, fracasso, recurso, descoberta…) _(pendente, P1, complexidade 3)_
+  - aceita quando: cada gatilho da seção 59 replaneja em teste próprio
+  - teste: `tests/integracao/replanejamento.test.js › gatilhos de replanejamento (morte, fracasso, recurso, descoberta…)`
+  - depende de: P06-A, P06-D
+- **P06-E-02** plano com pré-condição falsa nunca é executado _(pendente, P1, complexidade 2)_
+  - aceita quando: invariante "planos impossíveis são rejeitados ou recalculados" em teste de propriedade
+  - teste: `tests/integracao/replanejamento.test.js › plano com pré-condição falsa nunca é executado`
+  - depende de: P06-A, P06-D, P06-E-01
+
+## P06-F · Contratos de cena e beats
+
+- **P06-F-01** contrato de cena completo (seção 60) _(pendente, P1, complexidade 2)_
+  - aceita quando: todos os campos; validador recusa cena sem função
+  - teste: `tests/integracao/cenas.test.js › contrato de cena completo (seção 60)`
+  - depende de: P06-E
+- **P06-F-02** funções de cena (estabelecer, complicar, revelar, descansar…) _(pendente, P1, complexidade 3)_
+  - aceita quando: a função escolhe beats diferentes; cena contemplativa válida sem transformação física
+  - teste: `tests/integracao/cenas.test.js › funções de cena (estabelecer, complicar, revelar, descansar…)`
+  - depende de: P06-E, P06-F-01
+- **P06-F-03** beats como unidade que gera texto _(pendente, P1, complexidade 3)_
+  - aceita quando: cada beat realiza ao menos um evento ou um movimento de discurso
+  - teste: `tests/integracao/cenas.test.js › beats como unidade que gera texto`
+  - depende de: P06-E, P06-F-02
+
+## P07-A · Arcos hierárquicos e fractais
+
+- **P07-A-01** arcos de vários tipos e escalas simultâneos _(pendente, P1, complexidade 3)_
+  - aceita quando: arcos pessoal, relacional, investigativo e político ativos ao mesmo tempo; identidade e estado
+  - teste: `tests/narratologia/arcos.test.js › arcos de vários tipos e escalas simultâneos`
+  - depende de: P06-A
+- **P07-A-02** ciclo de vida por condições (não por capítulo fixo) _(pendente, P1, complexidade 3)_
+  - aceita quando: transição de fase do arco só quando a condição narrativa vale
+  - teste: `tests/narratologia/arcos.test.js › ciclo de vida por condições (não por capítulo fixo)`
+  - depende de: P06-A, P07-A-01
+- **P07-A-03** arcos adormecidos e retomados _(pendente, P1, complexidade 2)_
+  - aceita quando: arco pausado volta com as perguntas e o estado preservados
+  - teste: `tests/narratologia/arcos.test.js › arcos adormecidos e retomados`
+  - depende de: P06-A, P07-A-02
+
+## P07-B · Diretor multidimensional (28 dimensões)
+
+- **P07-B-01** 28 dimensões medidas por nível narrativo _(pendente, P1, complexidade 4)_
+  - aceita quando: cada dimensão calculada de eventos e discurso, não de contagem de categoria
+  - teste: `tests/narratologia/diretor.test.js › 28 dimensões medidas por nível narrativo`
+  - depende de: P07-A
+- **P07-B-02** metas por arco, gênero e cena _(pendente, P1, complexidade 3)_
+  - aceita quando: diretor compara observado × alvo em cada nível
+  - teste: `tests/narratologia/diretor.test.js › metas por arco, gênero e cena`
+  - depende de: P07-A, P07-B-01
+
+## P07-C · Controle adaptativo de ritmo (substitui a curva global)
+
+- **P07-C-01** controle por erro (alvo − observado) com suavização e histerese _(pendente, P1, complexidade 4)_
+  - aceita quando: tensão segue o alvo do arco sem oscilar; sem a curva global como autoridade
+  - teste: `tests/narratologia/ritmo.test.js › controle por erro (alvo − observado) com suavização e histerese`
+  - depende de: P07-B, P01-BUG-033
+- **P07-C-02** memória de saturação e descanso _(pendente, P1, complexidade 2)_
+  - aceita quando: após clímax, o diretor escolhe descompressão
+  - teste: `tests/narratologia/ritmo.test.js › memória de saturação e descanso`
+  - depende de: P07-B, P07-C-01
+
+## P07-D · Suspense, curiosidade e surpresa informacionais
+
+- **P07-D-01** suspense, curiosidade e surpresa como medidas separadas _(pendente, P1, complexidade 3)_
+  - aceita quando: surpresa = −log2 P(e|contexto) do modelo do leitor; entropia das perguntas abertas
+  - teste: `tests/narratologia/suspense.test.js › suspense, curiosidade e surpresa como medidas separadas`
+  - depende de: P04-E, P07-B
+- **P07-D-02** improbabilidade sem plausibilidade não é recompensada _(pendente, P1, complexidade 2)_
+  - aceita quando: evento absurdo tem surpresa alta e plausibilidade baixa → rejeitado
+  - teste: `tests/narratologia/suspense.test.js › improbabilidade sem plausibilidade não é recompensada`
+  - depende de: P04-E, P07-B, P07-D-01
+
+## P07-E · Mistérios e perguntas narrativas persistentes
+
+- **P07-E-01** perguntas narrativas com todos os campos da seção 67 _(pendente, P1, complexidade 3)_
+  - aceita quando: idade, última progressão e condições de resolução; pergunta sem progresso por muito tempo é escalada ou resolvida
+  - teste: `tests/narratologia/misterios.test.js › perguntas narrativas com todos os campos da seção 67`
+  - depende de: P06-C, P07-A
+- **P07-E-02** mistério com verdade oculta, pistas e falsas pistas justificáveis _(pendente, P1, complexidade 3)_
+  - aceita quando: revelação só depois de pistas suficientes; falsa pista tem explicação
+  - teste: `tests/narratologia/misterios.test.js › mistério com verdade oculta, pistas e falsas pistas justificáveis`
+  - depende de: P06-C, P07-A, P07-E-01
+
+## P07-F · Preparação e pagamento com memória persistente
+
+- **P07-F-01** preparações persistentes consultadas na memória _(pendente, P1, complexidade 3)_
+  - aceita quando: pagamento de preparação de 1.000 capítulos atrás com janela de memória
+  - teste: `tests/narratologia/preparacao.test.js › preparações persistentes consultadas na memória`
+  - depende de: P04-B, P07-E
+- **P07-F-02** janela narrativa e alternativas de resolução _(pendente, P1, complexidade 2)_
+  - aceita quando: preparação expira ou é paga; nunca some calada
+  - teste: `tests/narratologia/preparacao.test.js › janela narrativa e alternativas de resolução`
+  - depende de: P04-B, P07-E, P07-F-01
+
+## P07-G · Temas, motivos e símbolos
+
+- **P07-G-01** tema principal e motivos influenciam escolhas _(pendente, P1, complexidade 3)_
+  - aceita quando: candidato alinhado ao tema ganha peso; sem menção forçada
+  - teste: `tests/narratologia/temas.test.js › tema principal e motivos influenciam escolhas`
+  - depende de: P07-A
+- **P07-G-02** paralelismos e contrastes entre arcos _(pendente, P1, complexidade 3)_
+  - aceita quando: detecção de paralelo estrutural entre dois arcos
+  - teste: `tests/narratologia/temas.test.js › paralelismos e contrastes entre arcos`
+  - depende de: P07-A, P07-G-01
+
+## P08-A · Separação fábula × discurso
+
+- **P08-A-01** ordem, duração e frequência separadas da fábula _(pendente, P1, complexidade 3)_
+  - aceita quando: mesmos eventos narrados em ordem e duração diferentes sem mudar a história
+  - teste: `tests/integracao/fabula-discurso.test.js › ordem, duração e frequência separadas da fábula`
+  - depende de: P03-G
+- **P08-A-02** narrar o mesmo acontecimento por duas perspectivas _(pendente, P1, complexidade 3)_
+  - aceita quando: duas versões, mesma fábula, focalizações diferentes
+  - teste: `tests/integracao/fabula-discurso.test.js › narrar o mesmo acontecimento por duas perspectivas`
+  - depende de: P03-G, P08-A-01
+
+## P08-B · Planejamento discursivo
+
+- **P08-B-01** relações retóricas decidem os conectivos _(pendente, P1, complexidade 3)_
+  - aceita quando: conectivo sai da relação (causa → "porque"); contraste sem relação é erro
+  - teste: `tests/integracao/plano-discursivo.test.js › relações retóricas decidem os conectivos`
+  - depende de: P08-A
+- **P08-B-02** progressão temática e informação conhecida/nova _(pendente, P1, complexidade 3)_
+  - aceita quando: frase começa pelo conhecido; transições de cena explícitas
+  - teste: `tests/integracao/plano-discursivo.test.js › progressão temática e informação conhecida/nova`
+  - depende de: P08-A, P08-B-01
+
+## P08-C · Dramatização, plausibilidade pragmática e retórica fundamentada
+
+- **P08-C-01** decisão mostrar/resumir/omitir por importância _(pendente, P1, complexidade 3)_
+  - aceita quando: acontecimento importante dramatizado; trivial resumido
+  - teste: `tests/integracao/dramatizacao.test.js › decisão mostrar/resumir/omitir por importância`
+  - depende de: P06-F, P08-B
+- **P08-C-02** dramatização intenção → fala → reação → mudança _(pendente, P1, complexidade 4)_
+  - aceita quando: a ofensa de Yaga vira cena com fala e reação; relação muda com causa
+  - teste: `tests/integracao/dramatizacao.test.js › dramatização intenção → fala → reação → mudança`
+  - depende de: P06-F, P08-B, P08-C-01
+- **P08-C-03** plausibilidade pragmática das ações _(pendente, P1, complexidade 3)_
+  - aceita quando: ações sem finalidade ou fora de contexto rejeitadas (casos da seção 76)
+  - teste: `tests/integracao/dramatizacao.test.js › plausibilidade pragmática das ações`
+  - depende de: P06-F, P08-B, P01-BUG-025
+- **P08-C-04** intensidade retórica com pré-condição _(pendente, P1, complexidade 2)_
+  - aceita quando: "pela primeira vez" exige verificação histórica; "então tudo mudou" exige transformação
+  - teste: `tests/integracao/dramatizacao.test.js › intensidade retórica com pré-condição`
+  - depende de: P06-F, P08-B, P01-BUG-027
+
+## P08-D · Focalização real (1ª pessoa, não confiável…)
+
+- **P08-D-01** primeira pessoa e terceira limitada restringem o que é dito _(pendente, P1, complexidade 3)_
+  - aceita quando: narrador limitado não revela o que o focalizador não sabe
+  - teste: `tests/integracao/focalizacao.test.js › primeira pessoa e terceira limitada restringem o que é dito`
+  - depende de: P04-D, P08-B
+- **P08-D-02** narrador não confiável com distância controlada _(pendente, P1, complexidade 3)_
+  - aceita quando: afirmação falsa do narrador marcada como crença dele no modelo do leitor
+  - teste: `tests/integracao/focalizacao.test.js › narrador não confiável com distância controlada`
+  - depende de: P04-D, P08-B, P08-D-01
+
+## P08-E · Informação do leitor
+
+- **P08-E-01** controle do que o leitor sabe decide revelações _(pendente, P1, complexidade 3)_
+  - aceita quando: segredo só é narrado quando o plano de revelação permite
+  - teste: `tests/integracao/informacao-leitor.test.js › controle do que o leitor sabe decide revelações`
+  - depende de: P04-E, P08-B
+
+## P09-A · Frames semânticos
+
+- **P09-A-01** biblioteca de frames com papéis tipados e construções _(pendente, P2, complexidade 4)_
+  - aceita quando: frame transferência da seção 83 e ao menos 100 frames; validador
+  - teste: `tests/linguistica/frames.test.js › biblioteca de frames com papéis tipados e construções`
+  - depende de: P03-A
+- **P09-A-02** herança e composição de frames _(pendente, P2, complexidade 2)_
+  - aceita quando: frame especializado herda papéis; composto combina dois
+  - teste: `tests/linguistica/frames.test.js › herança e composição de frames`
+  - depende de: P03-A, P09-A-01
+
+## P09-B · Gramática composicional como caminho principal
+
+- **P09-B-01** realização intenção → frame → sintaxe → morfologia _(pendente, P2, complexidade 5)_
+  - aceita quando: frase gerada pela gramática para os operadores da linguagem de ações
+  - teste: `tests/linguistica/gramatica.test.js › realização intenção → frame → sintaxe → morfologia`
+  - depende de: P09-A
+- **P09-B-02** subordinação, coordenação, elipse e voz passiva _(pendente, P2, complexidade 4)_
+  - aceita quando: cada construção gerada corretamente em teste próprio
+  - teste: `tests/linguistica/gramatica.test.js › subordinação, coordenação, elipse e voz passiva`
+  - depende de: P09-A, P09-B-01
+- **P09-B-03** moldes só como fallback controlado _(pendente, P2, complexidade 3)_
+  - aceita quando: proporção de frases por gramática medida e crescente; molde não decide fato
+  - teste: `tests/linguistica/gramatica.test.js › moldes só como fallback controlado`
+  - depende de: P09-A, P09-B-02
+
+## P09-C · Morfologia, léxico e desambiguação
+
+- **P09-C-01** concordância e regência estruturais (não por regex) _(pendente, P2, complexidade 3)_
+  - aceita quando: acordo de gênero e número feito na árvore; corpus de casos difíceis
+  - teste: `tests/linguistica/morfologia.test.js › concordância e regência estruturais (não por regex)`
+  - depende de: P09-B
+- **P09-C-02** desambiguação de sentidos com identificadores _(pendente, P2, complexidade 3)_
+  - aceita quando: banco/manga com sentido escolhido pelo contexto
+  - teste: `tests/linguistica/morfologia.test.js › desambiguação de sentidos com identificadores`
+  - depende de: P09-B, P09-C-01
+
+## P09-D · Modelos estatísticos não neurais
+
+- **P09-D-01** n-gramas com Kneser-Ney para escolher realizações _(pendente, P2, complexidade 3)_
+  - aceita quando: perplexidade menor que o modelo atual no corpus de validação
+  - teste: `tests/linguistica/estatistica.test.js › n-gramas com Kneser-Ney para escolher realizações`
+  - depende de: P09-C
+- **P09-D-02** gramática ponderada (PCFG) para escolher estruturas _(pendente, P2, complexidade 3)_
+  - aceita quando: escolha de estrutura pesa probabilidade; sem gerar palavras soltas
+  - teste: `tests/linguistica/estatistica.test.js › gramática ponderada (PCFG) para escolher estruturas`
+  - depende de: P09-C, P09-D-01
+
+## P09-E · Correferência (Centering)
+
+- **P09-E-01** Centering: escolha de pronome, nome ou sujeito oculto _(pendente, P2, complexidade 3)_
+  - aceita quando: referência ambígua evitada; epítetos repetidos penalizados
+  - teste: `tests/linguistica/correferencia.test.js › Centering: escolha de pronome, nome ou sujeito oculto`
+  - depende de: P08-B, P09-B
+
+## P09-F · Estilo literário configurável
+
+- **P09-F-01** perfis de estilo por gênero com parâmetros _(pendente, P2, complexidade 3)_
+  - aceita quando: aventura × contemplativo diferem em tamanho de frase, diálogo e descrição medidos
+  - teste: `tests/linguistica/estilo.test.js › perfis de estilo por gênero com parâmetros`
+  - depende de: P09-B, P09-D
+- **P09-F-02** estilo como preferência, não cota _(pendente, P2, complexidade 2)_
+  - aceita quando: perfil não força preencher categoria sem função
+  - teste: `tests/linguistica/estilo.test.js › estilo como preferência, não cota`
+  - depende de: P09-B, P09-D, P09-F-01
+
+## P09-G · Diversidade semântica multinível
+
+- **P09-G-01** repetição semântica por nível (ação, cena, conflito, arco) _(pendente, P2, complexidade 3)_
+  - aceita quando: assinaturas e hashes estruturais por nível; repetição intencional marcada não é penalizada
+  - teste: `tests/linguistica/diversidade.test.js › repetição semântica por nível (ação, cena, conflito, arco)`
+  - depende de: P03-A, P09-F
+- **P09-G-02** recuperar a perda de diversidade da v4.8 _(pendente, P2, complexidade 2)_
+  - aceita quando: diversidade ≥ v4.7 no A/B sem reverter a correção de identidade
+  - teste: `tests/linguistica/diversidade.test.js › recuperar a perda de diversidade da v4.8`
+  - depende de: P03-A, P09-F
+
+## P10-A · Conversação proposicional
+
+- **P10-A-01** estado de conversa com proposições e questões abertas _(pendente, P2, complexidade 3)_
+  - aceita quando: conversa guarda assunto, perguntas e respostas anteriores
+  - teste: `tests/integracao/conversa.test.js › estado de conversa com proposições e questões abertas`
+  - depende de: P04-D, P09-A
+- **P10-A-02** resposta sobre o conteúdo perguntado _(pendente, P2, complexidade 4)_
+  - aceita quando: pergunta de lugar recebe lugar, recusa, mentira coerente ou pedido de esclarecimento
+  - teste: `tests/integracao/conversa.test.js › resposta sobre o conteúdo perguntado`
+  - depende de: P04-D, P09-A, P01-BUG-026
+
+## P10-B · Atos de fala com conteúdo
+
+- **P10-B-01** 26 atos de fala com conteúdo, intenção e efeitos _(pendente, P2, complexidade 4)_
+  - aceita quando: cada ato muda estado (promessa cria compromisso, ameaça cria medo)
+  - teste: `tests/integracao/atos-fala.test.js › 26 atos de fala com conteúdo, intenção e efeitos`
+  - depende de: P10-A
+- **P10-B-02** pares adjacentes e reparação conversacional _(pendente, P2, complexidade 2)_
+  - aceita quando: mal-entendido gera pedido de esclarecimento
+  - teste: `tests/integracao/atos-fala.test.js › pares adjacentes e reparação conversacional`
+  - depende de: P10-A, P10-B-01
+
+## P10-C · Pragmática e subtexto
+
+- **P10-C-01** literal × intenção × emoção demonstrada _(pendente, P2, complexidade 3)_
+  - aceita quando: evasiva e ironia geradas pela teoria da mente
+  - teste: `tests/integracao/subtexto.test.js › literal × intenção × emoção demonstrada`
+  - depende de: P05-E, P10-B
+- **P10-C-02** silêncio e comunicação não verbal com significado _(pendente, P2, complexidade 2)_
+  - aceita quando: silêncio registrado como ato com efeito
+  - teste: `tests/integracao/subtexto.test.js › silêncio e comunicação não verbal com significado`
+  - depende de: P05-E, P10-B, P10-C-01
+
+## P10-D · Voz individual adaptativa
+
+- **P10-D-01** perfil linguístico por personagem _(pendente, P2, complexidade 3)_
+  - aceita quando: formalidade, vocabulário e extensão medidos e distintos
+  - teste: `tests/integracao/voz.test.js › perfil linguístico por personagem`
+  - depende de: P05-C, P09-F
+- **P10-D-02** voz se adapta a interlocutor e emoção _(pendente, P2, complexidade 3)_
+  - aceita quando: mesmo personagem fala diferente com superior e com amigo; sem bordão repetido
+  - teste: `tests/integracao/voz.test.js › voz se adapta a interlocutor e emoção`
+  - depende de: P05-C, P09-F, P10-D-01
+
+## P11-A · Críticos estruturados com semântica
+
+- **P11-A-01** críticos devolvem evidência estruturada (seção 97) _(pendente, P1, complexidade 3)_
+  - aceita quando: código, severidade, entidade, evento, trecho, confiança, cobertura
+  - teste: `tests/integracao/criticos.test.js › críticos devolvem evidência estruturada (seção 97)`
+  - depende de: P03-G
+- **P11-A-02** críticos semânticos sem regex de superfície _(pendente, P1, complexidade 3)_
+  - aceita quando: falso positivo da folha seca/terra molhada não ocorre; escopo por entidade
+  - teste: `tests/integracao/criticos.test.js › críticos semânticos sem regex de superfície`
+  - depende de: P03-G, P11-A-01
+
+## P11-B · Cobertura: válido/inválido/desconhecido/não aplicável
+
+- **P11-B-01** válido/inválido/desconhecido/não aplicável em todos os críticos _(pendente, P1, complexidade 2)_
+  - aceita quando: sem dados → desconhecido, nunca nota máxima
+  - teste: `tests/integracao/cobertura.test.js › válido/inválido/desconhecido/não aplicável em todos os críticos`
+  - depende de: P11-A
+
+## P11-C · Avaliação multiobjetivo lexicográfica
+
+- **P11-C-01** seleção lexicográfica: restrições antes de preferências _(pendente, P1, complexidade 3)_
+  - aceita quando: estilo excelente não compensa contradição grave
+  - teste: `tests/integracao/multiobjetivo.test.js › seleção lexicográfica: restrições antes de preferências`
+  - depende de: P11-B
+- **P11-C-02** fronteira de Pareto entre candidatos válidos _(pendente, P1, complexidade 2)_
+  - aceita quando: candidato dominado nunca escolhido
+  - teste: `tests/integracao/multiobjetivo.test.js › fronteira de Pareto entre candidatos válidos`
+  - depende de: P11-B, P11-C-01
+
+## P11-D · Reescrita dramática e estrutural
+
+- **P11-D-01** revisão discursiva (ordem, foco, transições) _(pendente, P1, complexidade 3)_
+  - aceita quando: parágrafo reordenado melhora coesão medida
+  - teste: `tests/integracao/reescrita.test.js › revisão discursiva (ordem, foco, transições)`
+  - depende de: P08-C, P10-C
+- **P11-D-02** revisão dramática e estrutural com replanejamento _(pendente, P1, complexidade 4)_
+  - aceita quando: editor rejeita cena e pede novo plano
+  - teste: `tests/integracao/reescrita.test.js › revisão dramática e estrutural com replanejamento`
+  - depende de: P08-C, P10-C, P11-D-01
+
+## P11-E · Revisão transacional (confirmar após validar)
+
+- **P11-E-01** confirmação só depois da revisão _(pendente, P1, complexidade 3)_
+  - aceita quando: eventos confirmados apenas após validar o texto revisado
+  - teste: `tests/integracao/confirmar-apos-validar.test.js › confirmação só depois da revisão`
+  - depende de: P01-B, P11-D, P01-BUG-020
+- **P11-E-02** limite de revisão sem aceitar contradição _(pendente, P1, complexidade 2)_
+  - aceita quando: fim do orçamento com contradição → replaneja, não confirma
+  - teste: `tests/integracao/confirmar-apos-validar.test.js › limite de revisão sem aceitar contradição`
+  - depende de: P01-B, P11-D, P11-E-01
+
+## P11-F · Calibração revista (não só estragos)
+
+- **P11-F-01** calibração com textos reais, não só estragos _(pendente, P1, complexidade 3)_
+  - aceita quando: conjunto de validação com prosa humana; pesos de naturalidade e diálogo revistos
+  - teste: `tests/integracao/calibracao.test.js › calibração com textos reais, não só estragos`
+  - depende de: P11-C
+
+## P12-A · Composição de situações integrada
+
+- **P12-A-01** situação = agentes + objetivos + recursos + restrições + conflito _(pendente, P2, complexidade 3)_
+  - aceita quando: situação composta gera cena válida; sem sequência pronta
+  - teste: `tests/integracao/situacoes.test.js › situação = agentes + objetivos + recursos + restrições + conflito`
+  - depende de: P06-F
+
+## P12-B · Operadores criativos
+
+- **P12-B-01** 15 operadores criativos sobre estruturas semânticas _(pendente, P2, complexidade 4)_
+  - aceita quando: inversão, analogia e transferência estrutural geram situações novas e válidas
+  - teste: `tests/integracao/operadores-criativos.test.js › 15 operadores criativos sobre estruturas semânticas`
+  - depende de: P12-A
+
+## P12-C · Conceitos novos integrados à ontologia
+
+- **P12-C-01** conceito novo integrado à ontologia e à memória _(pendente, P2, complexidade 3)_
+  - aceita quando: técnica nova tem regras, limites e entra no grafo; esquema declarativo
+  - teste: `tests/integracao/conceitos.test.js › conceito novo integrado à ontologia e à memória`
+  - depende de: P03-D, P12-B
+
+## P12-D · Probabilidades adaptativas (softmax estável)
+
+- **P12-D-01** softmax estável com temperatura e invalidez zerada _(pendente, P2, complexidade 2)_
+  - aceita quando: NaN, infinito e negativos tratados; inválido com probabilidade 0
+  - teste: `tests/integracao/exploracao.test.js › softmax estável com temperatura e invalidez zerada`
+  - depende de: P12-B
+
+## P13-A · Eliminar dependência do piloto
+
+- **P13-A-01** elenco livre (sem papéis G/M/B/A obrigatórios) _(pendente, P1, complexidade 5)_
+  - aceita quando: universo com duas protagonistas e sem mentor gera obra válida
+  - teste: `tests/integracao/sem-piloto.test.js › elenco livre (sem papéis G/M/B/A obrigatórios)`
+  - depende de: P03-G, P06-A, P01-BUG-024
+- **P13-A-02** enredo genérico sem nomes do piloto no núcleo _(pendente, P1, complexidade 4)_
+  - aceita quando: grep sem "jujutsu"/"Gojo" em enredo.js e obra.js
+  - teste: `tests/integracao/sem-piloto.test.js › enredo genérico sem nomes do piloto no núcleo`
+  - depende de: P03-G, P06-A, P13-A-01
+
+## P13-B · Pacotes independentes e composição
+
+- **P13-B-01** pastas generos/, premissas/, sistemas/ e estilos/ _(pendente, P1, complexidade 3)_
+  - aceita quando: composição declarativa de universo + gênero + premissa + sistema
+  - teste: `tests/integracao/pacotes.test.js › pastas generos/, premissas/, sistemas/ e estilos/`
+  - depende de: P13-A
+
+## P13-C · Importação de premissas
+
+- **P13-C-01** importação de premissa em JSON validada _(pendente, P1, complexidade 3)_
+  - aceita quando: campos desconhecidos apontados; obra gerada a partir da premissa
+  - teste: `tests/integracao/premissas.test.js › importação de premissa em JSON validada`
+  - depende de: P13-B
+- **P13-C-02** texto livre interpretado dentro da cobertura _(pendente, P1, complexidade 3)_
+  - aceita quando: o que não foi entendido é listado, não inventado
+  - teste: `tests/integracao/premissas.test.js › texto livre interpretado dentro da cobertura`
+  - depende de: P13-B, P13-C-01
+
+## P13-D · Multiverso completo (inventário e objetivos influenciam)
+
+- **P13-D-01** inventário e objetivos importados influenciam cenas _(pendente, P1, complexidade 3)_
+  - aceita quando: item trazido de outro universo é usado em decisão
+  - teste: `tests/integracao/multiverso.test.js › inventário e objetivos importados influenciam cenas`
+  - depende de: P04-A, P13-B, P01-BUG-022
+- **P13-D-02** compatibilidade e conversão entre universos _(pendente, P1, complexidade 3)_
+  - aceita quando: recurso incompatível convertido ou bloqueado com regra
+  - teste: `tests/integracao/multiverso.test.js › compatibilidade e conversão entre universos`
+  - depende de: P04-A, P13-B, P13-D-01
+
+## P13-E · Cânone e divergências com recálculo
+
+- **P13-E-01** eventos canônicos com dependências _(pendente, P1, complexidade 4)_
+  - aceita quando: alterar evento canônico recalcula dependentes; grau de fidelidade configurável
+  - teste: `tests/integracao/canone.test.js › eventos canônicos com dependências`
+  - depende de: P06-C, P13-D, P01-BUG-028
+
+## KB-A · Auditoria das bases existentes
+
+- **KB-A-01** inventário das bases com origem, licença e cobertura _(pendente, P2, complexidade 2)_
+  - aceita quando: cada arquivo de lexico/ com origem, licença, tamanho e uso no motor
+  - teste: `tests/integracao/bases.test.js › inventário das bases com origem, licença e cobertura`
+  - depende de: P00-A
+
+## KB-B · Recursos linguísticos
+
+- **KB-B-01** valência e frames verbais a partir das bases existentes _(pendente, P2, complexidade 3)_
+  - aceita quando: verbos mais usados com valência e regência
+  - teste: `tests/integracao/bases.test.js › valência e frames verbais a partir das bases existentes`
+  - depende de: KB-A, P09-A
+
+## KB-C · Recursos semânticos
+
+- **KB-C-01** relações conceituais integradas à recuperação e à desambiguação _(pendente, P2, complexidade 3)_
+  - aceita quando: cobertura medida por conceito usado na geração
+  - teste: `tests/integracao/bases.test.js › relações conceituais integradas à recuperação e à desambiguação`
+  - depende de: KB-A, P03-A
+
+## KB-D · Bibliotecas narratológicas
+
+- **KB-D-01** bibliotecas de situações, conflitos e dilemas com pré-condições _(pendente, P2, complexidade 3)_
+  - aceita quando: entradas com parâmetros, efeitos e função narrativa; não são frases prontas
+  - teste: `tests/integracao/bases.test.js › bibliotecas de situações, conflitos e dilemas com pré-condições`
+  - depende de: KB-A, P07-A
+
+## KB-E · Pipeline de conhecimento
+
+- **KB-E-01** pipeline importar → validar → deduplicar → indexar → versionar _(pendente, P2, complexidade 3)_
+  - aceita quando: reconstrução das bases reproduzível com hash
+  - teste: `tests/integracao/bases.test.js › pipeline importar → validar → deduplicar → indexar → versionar`
+  - depende de: KB-B, KB-C, KB-D
+
+## P14-A · Aprendizado estatístico
+
+- **P14-A-01** bandits e atualização bayesiana de estratégias _(pendente, P2, complexidade 3)_
+  - aceita quando: estratégia melhor medida ganha frequência; exploração limitada
+  - teste: `tests/integracao/aprendizado.test.js › bandits e atualização bayesiana de estratégias`
+  - depende de: P11-C
+
+## P14-B · Preferências e feedback
+
+- **P14-B-01** aprendizado separado por obra, estilo, personagem e usuário _(pendente, P2, complexidade 2)_
+  - aceita quando: preferência do usuário não contamina o global
+  - teste: `tests/integracao/aprendizado.test.js › aprendizado separado por obra, estilo, personagem e usuário`
+  - depende de: P14-A
+
+## P14-C · Versionamento e congelamento de parâmetros
+
+- **P14-C-01** parâmetros versionados e congeláveis _(pendente, P2, complexidade 2)_
+  - aceita quando: versão congelada reproduz obra antiga byte a byte
+  - teste: `tests/integracao/aprendizado.test.js › parâmetros versionados e congeláveis`
+  - depende de: P14-B
+
+## P15-A · Refatoração arquitetural de obra.js
+
+- **P15-A-01** obra.js dividido por responsabilidade com contratos _(pendente, P1, complexidade 5)_
+  - aceita quando: nenhum arquivo do motor acima de 60 KB; módulos conversam por contratos
+  - teste: `tests/integracao/arquitetura.test.js › obra.js dividido por responsabilidade com contratos`
+- **P15-A-02** tipos formais (seção 120) em JSDoc com validação _(pendente, P1, complexidade 3)_
+  - aceita quando: WorldState, NarrativeEvent, ScenePlan… validados em tempo de teste
+  - teste: `tests/integracao/arquitetura.test.js › tipos formais (seção 120) em JSDoc com validação`
+  - depende de: P15-A-01
+
+## P15-B · Auditoria matemática (NaN, overflow, spreads)
+
+- **P15-B-01** auditoria de todas as fórmulas listadas na seção 121 _(pendente, P1, complexidade 3)_
+  - aceita quando: cada fórmula documentada com hipóteses; testes de extremos
+  - teste: `tests/propriedades/matematica.test.js › auditoria de todas as fórmulas listadas na seção 121`
+
+## P15-C · Determinismo e RNG por subsistema e decisão
+
+- **P15-C-01** RNG separado por subsistema com semente derivada da decisão _(pendente, P1, complexidade 4)_
+  - aceita quando: mudança só linguística não muda eventos; hash dos eventos igual
+  - teste: `tests/regressao/determinismo.test.js › RNG separado por subsistema com semente derivada da decisão`
+  - depende de: P01-B
+
+## P15-D · Controle combinatório adaptativo
+
+- **P15-D-01** orçamentos adaptativos por subsistema com comportamento seguro _(pendente, P1, complexidade 3)_
+  - aceita quando: orçamento estourado degrada com registro, nunca trava ou corrompe
+  - teste: `tests/escala/combinatoria.test.js › orçamentos adaptativos por subsistema com comportamento seguro`
+  - depende de: P06-A
+
+## P15-E · Paralelismo determinístico
+
+- **P15-E-01** avaliação de candidatos em workers determinística _(pendente, P1, complexidade 3)_
+  - aceita quando: resultado igual com 1 e N workers; desempate determinístico
+  - teste: `tests/escala/paralelismo.test.js › avaliação de candidatos em workers determinística`
+  - depende de: P15-C, P15-D
+
+## P15-F · Observabilidade completa
+
+- **P15-F-01** rastreio frase → sintaxe → evento → intenção → arco _(pendente, P1, complexidade 3)_
+  - aceita quando: qualquer frase leva à decisão que a gerou
+  - teste: `tests/integracao/observabilidade.test.js › rastreio frase → sintaxe → evento → intenção → arco`
+- **P15-F-02** inspetor de mundo, agentes e candidatos no site _(pendente, P1, complexidade 3)_
+  - aceita quando: painel mostra estado e rejeições de um capítulo
+  - teste: `tests/integracao/observabilidade.test.js › inspetor de mundo, agentes e candidatos no site`
+  - depende de: P15-F-01
+
+## P16-A · Testes adversariais e de propriedades (invariantes)
+
+- **P16-A-01** as 18 invariantes da seção 127 em testes de propriedade _(pendente, P1, complexidade 4)_
+  - aceita quando: cada invariante com gerador de casos
+  - teste: `tests/propriedades/invariantes.test.js › as 18 invariantes da seção 127 em testes de propriedade`
+- **P16-A-02** fuzzing do núcleo e da linguagem de ações _(pendente, P1, complexidade 3)_
+  - aceita quando: sequências aleatórias de operadores nunca violam invariantes
+  - teste: `tests/propriedades/invariantes.test.js › fuzzing do núcleo e da linguagem de ações`
+  - depende de: P16-A-01
+
+## P16-B · Testes linguísticos (corpus)
+
+- **P16-B-01** corpus de casos linguísticos difíceis _(pendente, P1, complexidade 3)_
+  - aceita quando: concordância, regência, crase e colocação com casos rotulados
+  - teste: `tests/linguistica/corpus.test.js › corpus de casos linguísticos difíceis`
+  - depende de: P09-F
+
+## P16-C · Testes narratológicos
+
+- **P16-C-01** testes de arco, clímax e pagamento _(pendente, P1, complexidade 3)_
+  - aceita quando: casos da seção 130 automatizados
+  - teste: `tests/narratologia/dramaturgia.test.js › testes de arco, clímax e pagamento`
+  - depende de: P07-G
+
+## P16-D · Testes de persistência e corrupção
+
+- **P16-D-01** corrupção e recuperação de salvos e frio _(pendente, P1, complexidade 3)_
+  - aceita quando: arquivo truncado, hash errado e versão errada tratados
+  - teste: `tests/persistencia/corrupcao.test.js › corrupção e recuperação de salvos e frio`
+  - depende de: P02-G
+
+## P16-E · Testes de escala progressivos
+
+- **P16-E-01** escala 10 → 100.000 capítulos em modo semântico _(pendente, P1, complexidade 4)_
+  - aceita quando: tabela de tempo e memória por escala; maior teste registrado
+  - teste: `tests/escala/progressivo.test.js › escala 10 → 100.000 capítulos em modo semântico`
+  - depende de: P02-G, P15-D
+
+## P16-F · Teste de memória longínqua
+
+- **P16-F-01** cenário da seção 129 (promessa no cap. 1 paga no 50.000) _(pendente, P1, complexidade 4)_
+  - aceita quando: decisão no fim depende dos fatos antigos; verificado
+  - teste: `tests/longa-duracao/memoria-longinqua.test.js › cenário da seção 129 (promessa no cap. 1 paga no 50.000)`
+  - depende de: P04-C
+
+## P16-G · Testes multiversais
+
+- **P16-G-01** viagens com preservação de estado (seção 111) _(pendente, P1, complexidade 3)_
+  - aceita quando: identidade, inventário, ferimentos e promessas preservados após 10 viagens
+  - teste: `tests/integracao/multiverso.test.js › viagens com preservação de estado (seção 111)`
+  - depende de: P13-E
+
+## P16-H · Benchmark literário integral
+
+- **P16-H-01** benchmark literário com prosa humana de referência _(pendente, P1, complexidade 3)_
+  - aceita quando: faixas humanas por medida; relatório comparativo por versão
+  - teste: `tests/regressao/benchmark-literario.test.js › benchmark literário com prosa humana de referência`
+  - depende de: P11-F, P13-E
+
+## P16-I · Validação de 100 mil+ capítulos
+
+- **P16-I-01** 100.000+ capítulos com amostragem integral _(pendente, P1, complexidade 5)_
+  - aceita quando: semântico completo + capítulos amostrados realizados por inteiro; impedimentos registrados
+  - teste: `tests/longa-duracao/cem-mil.test.js › 100.000+ capítulos com amostragem integral`
+  - depende de: P16-D, P16-E, P16-F, P16-G
+
+## P17-A · Auditoria de integração e ablação
+
+- **P17-A-01** ablação de cada subsistema mostra influência real _(pendente, P0, complexidade 4)_
+  - aceita quando: desligar subsistema muda a medida que ele deveria mudar
+  - teste: `tests/integracao/ablacao.test.js › ablação de cada subsistema mostra influência real`
+  - depende de: P16-H, P16-I
+
+## P17-B · Verificação de cobertura
+
+- **P17-B-01** cobertura de 100% dos requisitos com evidência _(pendente, P0, complexidade 2)_
+  - aceita quando: verificar-conclusao sem pendência
+  - teste: `tests/integracao/grafo-tarefas.test.js › cobertura de 100% dos requisitos com evidência`
+  - depende de: P17-A
+
+## P17-C · Correção de pendências finais
+
+- **P17-C-01** pendências finais corrigidas ou registradas _(pendente, P0, complexidade 2)_
+  - aceita quando: BLOQUEIOS.md e LIMITACOES sem item sem dono
+  - teste: `tests/integracao/grafo-tarefas.test.js › pendências finais corrigidas ou registradas`
+  - depende de: P17-B
+
+## P17-D · Relatório final
+
+- **P17-D-01** relatório final com números reproduzíveis _(pendente, P0, complexidade 2)_
+  - aceita quando: RELATORIO_FINAL.md com comandos que reproduzem cada número
+  - teste: `tests/integracao/grafo-tarefas.test.js › relatório final com números reproduzíveis`
+  - depende de: P17-C

@@ -1,6 +1,7 @@
 /** P00-B · gera REQUISITOS.json, GRAFO_TAREFAS.json e MATRIZ_RASTREABILIDADE.json, preservando estados e evidências. */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { MACRO, BUGS, SECOES, INVARIANTES, INV_TAREFA } from './definicao-grafo.mjs';
+import { DECOMPOSICAO, PRIORIDADE } from './decomposicao.mjs';
 const D = new URL('../../docs/desenvolvimento/', import.meta.url).pathname;
 const espec = readFileSync(D + 'ESPECIFICACAO_MESTRA.md', 'utf8');
 const titulos = Object.fromEntries([...espec.matchAll(/^## (\d+)\. (.+)$/gm)].map((m) => [+m[1], m[2].trim()]));
@@ -14,8 +15,40 @@ const tarefas = [];
 const base = (id, extra) => { const a = ant.get(id); return { estado: 'pendente', evidencias: [], ...extra, ...(a ? { estado: a.estado, evidencias: a.evidencias, notas: a.notas } : {}) }; };
 for (const [id, titulo, deps, categoria, classificacao, arquivos] of MACRO) tarefas.push(base(id, { id, fase: id.split('-')[0], titulo, categoria, tipo: 'macrotarefa', classificacaoAuditoria: classificacao, dependencias: deps, arquivosAfetados: arquivos, requisitos: req.filter((r) => r.tarefas.includes(id)).map((r) => r.id), subtarefas: BUGS.filter((b) => b[2] === id).map((b) => 'P01-' + b[0]) }));
 for (const [id, d, dono] of BUGS) tarefas.push(base('P01-' + id, { id: 'P01-' + id, fase: 'P01', titulo: `Corrigir ${id}: ${d}`, categoria: 'defeito', tipo: 'correcao', dependencias: ['P00-D'], pai: dono, requisitos: ['REQ-' + id], testesObrigatorios: [`tests/adversariais/defeitos-v4.test.js › ${id}`], arquivosAfetados: [] }));
-// o pai só conclui depois das correções que lhe pertencem (dependência real)
+// seção 6/137: macrotarefas abertas decompostas em subtarefas verificáveis (decomposicao.mjs); o pai depende delas
+const invDe = (id) => INVARIANTES.filter((_, i) => INV_TAREFA[i] === id);
+const TOCA_TEXTO = /^(P0[3-9]|P1[0-3])/; const PERSISTE = /^(P02|P16-D|P14-C)/;
+for (const macro of tarefas.filter((t) => t.tipo === 'macrotarefa')) {
+  const dec = DECOMPOSICAO[macro.id]; macro.prioridade ||= PRIORIDADE[macro.fase] || 'P1'; macro.invariantes = invDe(macro.id);
+  macro.descricao ||= `${macro.titulo} — requisitos: ${macro.requisitos.map((r) => req.find((x) => x.id === r)?.titulo || r).join('; ')}`;
+  if (!dec || macro.estado === 'concluida') continue;
+  const externas = [...macro.dependencias]; const ids = dec.itens.map((_, i) => `${macro.id}-${String(i + 1).padStart(2, '0')}`);
+  dec.itens.forEach(([titulo, crit, cx, deps], i) => {
+    const locais = deps === undefined ? (i ? [ids[i - 1]] : []) : deps.map((d) => (typeof d === 'number' ? ids[d - 1] : d));
+    const texto = TOCA_TEXTO.test(macro.id); const persiste = PERSISTE.test(macro.id);
+    tarefas.push(base(ids[i], { id: ids[i], fase: macro.fase, titulo, descricao: `${macro.titulo}: ${titulo}.`, categoria: macro.categoria, tipo: 'subtarefa', prioridade: macro.prioridade, pai: macro.id,
+      requisitos: macro.requisitos, dependencias: [...new Set([...externas, ...locais])], arquivosAfetados: macro.arquivosAfetados, subtarefas: [], invariantes: invDe(macro.id),
+      criteriosAceitacao: crit.split(' | '), testesObrigatorios: [`${dec.teste} › ${titulo}`],
+      riscos: [texto ? 'muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)' : 'regressão de desempenho ou de memória: medir antes e depois'],
+      migracao: persiste ? 'formato persistido muda: subir VERSAO_CHECKPOINT e recusar ou migrar o antigo com mensagem clara' : null,
+      rollback: texto ? 'atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem' : 'reverter o commit; dados persistidos antigos continuam legíveis',
+      estimativaComplexidade: cx }));
+  });
+  macro.subtarefas = [...new Set([...macro.subtarefas, ...ids])];
+}
+// o pai só conclui depois das correções e subtarefas que lhe pertencem (dependência real)
 for (const t of tarefas) if (t.tipo === 'macrotarefa') for (const s of t.subtarefas) if (!t.dependencias.includes(s)) t.dependencias = [...t.dependencias, s];
+// seção 6: todos os campos obrigatórios em toda tarefa (macro e correção herdam das partes)
+const porIdT = new Map(tarefas.map((t) => [t.id, t]));
+for (const t of tarefas) {
+  const partes = (t.subtarefas || []).map((s) => porIdT.get(s)).filter(Boolean);
+  t.prioridade ||= t.tipo === 'correcao' ? 'P0' : PRIORIDADE[t.fase] || 'P1';
+  t.descricao ||= t.titulo; t.subtarefas ||= []; t.invariantes ||= [];
+  t.criteriosAceitacao ||= t.tipo === 'correcao' ? [`o teste adversarial de ${t.id.slice(4)} deixa de ser it.fails e passa`, 'A/B não piora quando o texto muda'] : partes.length ? ['todas as subtarefas concluídas com evidência', 'requisitos da tarefa satisfeitos'] : ['requisitos da tarefa satisfeitos com teste'];
+  t.testesObrigatorios ||= partes.flatMap((p) => p.testesObrigatorios || []);
+  t.riscos ||= [...new Set(partes.flatMap((p) => p.riscos || []))]; t.migracao ??= partes.find((p) => p.migracao)?.migracao ?? null; t.rollback ??= partes.find((p) => p.rollback)?.rollback ?? 'reverter o commit';
+  t.estimativaComplexidade ??= partes.length ? partes.reduce((a, p) => a + (p.estimativaComplexidade || 2), 0) : 3;
+}
 // requisito → tarefa da correção também é coberto
 const G = { versao: 1, gerado: new Date().toISOString(), estados: ['pendente', 'pronta', 'em_implementacao', 'implementada', 'integrada', 'em_validacao', 'validada', 'concluida', 'bloqueada', 'falhou', 'requer_correcao', 'requer_migracao', 'requer_integracao', 'regressao_detectada', 'reaberta'], tarefas };
 writeFileSync(D + 'REQUISITOS.json', JSON.stringify({ versao: 1, requisitos: req }, null, 1));

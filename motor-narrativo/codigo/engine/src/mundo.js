@@ -20,6 +20,7 @@
 
 import { usarExcecao, GENEROS, realizar as realizarSer, animar, classeDe, pode as podeSer, afetar, executar, resolver, acesa as acesaSer, VERBO_COMPORTAMENTO } from './seres.js';
 import { exporEstado } from './serializacao.js';
+import { verboDoMundo } from './acoes.js';
 
 // ───────────────────────── M0 · M2 ontologia ─────────────────────────
 export const ONTOLOGIA = {
@@ -345,9 +346,10 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
     { const a0 = i.estado.aceso, b0 = i.estado.aberto, d0 = i.dono; registrarDesfazer(() => { i.estado.aceso = a0; i.estado.aberto = b0; if (!posseDe) i.dono = d0; }); }
     // v4.7 · BUG-032: o núcleo é a autoridade — se ele recusou o acontecimento (restrição obrigatória), o mundo não muda
     if (aoEfeito?.(inf, i, quem, L0()?.nome) === false) return;
-    if (/^acender/.test(inf)) i.estado.aceso = true; else if (/^apagar/.test(inf)) i.estado.aceso = false;
-    else if (/^abrir/.test(inf)) i.estado.aberto = true; else if (/^fechar/.test(inf)) i.estado.aberto = false;
-    else if (!posseDe && /^(pegar|segurar|guardar|recolher|esconder|erguer)/.test(inf)) i.dono = quem; else if (!posseDe && /^(largar|devolver|chutar|espalhar)/.test(inf)) i.dono = null; // com núcleo, o evento emitido acima já é a mudança
+    // v4.9 · P03-B-01: o efeito vem do operador declarado na linguagem de ações (acoes.js), não de uma tabela própria
+    const op = verboDoMundo(inf); if (!op) return;
+    if (op.mundo.estado) Object.assign(i.estado, op.mundo.estado);
+    else if (!posseDe && 'posse' in op.mundo) i.dono = op.mundo.posse === 'agente' ? quem : null; // com núcleo, o evento emitido acima já é a mudança
   }
 
   // ── EV · eventos disponíveis, cadeias e relógios

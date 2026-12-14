@@ -1,13 +1,12 @@
 {
- "gerado": "2026-12-14T01:20:15.829Z",
+ "gerado": "2026-12-14T12:03:24.419Z",
  "totais": {
   "modulos": 81,
-  "linhas": 18663,
-  "kb": 1547,
-  "obraKB": 197.9,
-  "naGeracao": 48,
+  "linhas": 18690,
+  "kb": 1552,
+  "obraKB": 198.1,
+  "naGeracao": 49,
   "foraDaGeracao": [
-   "acoes.js",
    "analiseobra.js",
    "armazenamento.js",
    "biblioteca.js",
@@ -44,18 +43,21 @@
  },
  "modulos": {
   "acoes.js": {
-   "linhas": 198,
-   "kb": 26,
-   "exportacoes": 8,
+   "linhas": 219,
+   "kb": 28.6,
+   "exportacoes": 11,
    "imports": [
     "nucleo.js"
    ],
    "importadoPor": [
-    "index.js"
+    "index.js",
+    "mundo.js",
+    "obra.js",
+    "pacotes.js"
    ],
    "responsabilidade": "Motor narrativo — v4.8 · Linguagem universal de ações (P03-B, seção 33 da especificação mestra).",
    "mencoesTeste": 4,
-   "naGeracao": false,
+   "naGeracao": true,
    "exposto": true
   },
   "afeto.js": {
@@ -494,7 +496,7 @@
   },
   "dados/pacotes.js": {
    "linhas": 3,
-   "kb": 23.5,
+   "kb": 25.1,
    "exportacoes": 1,
    "imports": [],
    "importadoPor": [
@@ -1041,12 +1043,13 @@
    "exposto": true
   },
   "mundo.js": {
-   "linhas": 489,
+   "linhas": 491,
    "kb": 42.7,
    "exportacoes": 14,
    "imports": [
     "seres.js",
-    "serializacao.js"
+    "serializacao.js",
+    "acoes.js"
    ],
    "importadoPor": [
     "estaticos.js",
@@ -1114,12 +1117,13 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 1507,
-   "kb": 197.9,
+   "linhas": 1508,
+   "kb": 198.1,
    "exportacoes": 6,
    "imports": [
     "escritor.js",
     "serializacao.js",
+    "acoes.js",
     "objetivos.js",
     "estaticos.js",
     "frio.js",
@@ -1206,11 +1210,12 @@
    "exposto": true
   },
   "pacotes.js": {
-   "linhas": 161,
-   "kb": 14.7,
+   "linhas": 164,
+   "kb": 15.4,
    "exportacoes": 11,
    "imports": [
-    "morfologia.js"
+    "morfologia.js",
+    "acoes.js"
    ],
    "importadoPor": [
     "index.js",

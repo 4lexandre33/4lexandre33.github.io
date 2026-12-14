@@ -690,6 +690,12 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.9 · Grafo de tarefas completo e mundo pela linguagem de ações (especificação mestra v6, incremento 9)
+
+- `docs/desenvolvimento/GRAFO_TAREFAS.html`: o plano inteiro (352 tarefas) numa página, com filtros, tarefas prontas, caminho crítico e o detalhe de cada uma.
+- Acender, abrir, pegar e largar na prosa agora passam pela linguagem de ações; o texto sai igual.
+- `universos/<id>/acoes.json`: um universo pode declarar operadores especializados e frases próprias para os genéricos (`realizarAcao('ativar', nomes, { pacote })`).
+
 ## v4.8 · Posse no núcleo e linguagem universal de ações (especificação mestra v6, incremento 8)
 
 - Quem carrega o quê agora também vem do núcleo. Foi corrigido um defeito em que, depois de uma frase descartada, um objeto podia assumir a identidade de outro.

@@ -57,9 +57,9 @@
   - O filtro de diversidade e a camada de discurso não mudam a nota; mudam as próprias medidas.
 - As fases 7 e 8 da especificação não foram feitas (ver `ROADMAP.md`).
 - **v4.8:**
-  - A linguagem universal de ações (`acoes.js`) existe e é testada, mas a geração das obras ainda usa os verbos próprios do mundo (`mundo.js`). Ligar uma à outra muda o texto e depende de P03-D.
+  - A linguagem universal de ações (`acoes.js`) é usada pela geração só nos verbos que a prosa aplica às coisas (v4.9). Os eventos do mundo (`EVENTOS` de `mundo.js`: chuva, achar escondido, objeto sumiu…) ainda têm pré-condições e efeitos em código, e os operadores de economia, sociedade e poder ainda não são escolhidos pela trama (P03-D-02 a 06).
   - Os operadores novos de economia, sociedade, organização e poder usam atributos numéricos genéricos (`dinheiro`, `influencia`, `carga`, `dominio`) no estado das entidades; não há ainda um modelo econômico ou social por trás.
   - O planejador por busca é exato e de profundidade pequena (padrão 4, limite de 20 mil expansões): serve para cadeias curtas, não para planos de capítulo.
   - Regressão conhecida: diversidade −0,37 em média no A/B, causada pela correção de identidade (um capítulo de *ilhas-de-sal* passou a repetir um sentido dentro da janela de 6 frases).
   - Conhecimento (`P.saber` × núcleo × teoria da mente) e estado das coisas (aceso/aberto) ainda não são conferidos contra o núcleo. O BUG-031 (memória que cresce ≈ 0,05 MB por capítulo) continua aberto.
-
+- **v4.9:** o grafo tem 352 tarefas, mas as subtarefas das fases P09 a P17 são uma primeira decomposição: devem ser divididas de novo quando a fase começar, à medida que o código real mostrar o tamanho de cada parte.

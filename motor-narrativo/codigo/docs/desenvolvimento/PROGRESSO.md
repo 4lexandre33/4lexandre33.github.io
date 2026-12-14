@@ -2,6 +2,20 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 9 · 2026-12-14 · v4.9.0 · Grafo de tarefas completo, P03-B concluída e o mundo agindo pela linguagem de ações
+
+**Grafo completo (seções 4, 6 e 137):** as macrotarefas abertas foram decompostas em subtarefas pequenas e verificáveis — de 146 para **352 tarefas** (110 macrotarefas, 206 subtarefas, 36 correções). Toda tarefa tem descrição, prioridade, requisitos, dependências, invariantes, critérios de aceitação, testes obrigatórios, riscos, migração, rollback e complexidade. A decomposição mora em `tools/desenvolvimento/decomposicao.mjs`; `construir-grafo.mjs` gera o grafo preservando estados e evidências, e a macrotarefa só conclui quando as subtarefas concluem. Macrotarefas já concluídas não foram decompostas. Novos artefatos: `GRAFO_TAREFAS.html` (página interativa: filtros, prontas, caminho crítico, vizinhança de dependências e todos os campos) e o detalhe das subtarefas abertas no fim de `GRAFO_TAREFAS.md`. Validação: 0 erros, 0 avisos, 0 ciclos, 0 evidências ausentes, cobertura documental de 100%.
+
+**P03-B concluída:**
+- P03-B-01: os verbos que a prosa aplica às coisas (acender, apagar, abrir, fechar, pegar e sinônimos, largar e sinônimos) viraram operadores da linguagem, com o evento do núcleo e a mudança na instância declarados (`mundo`). As duas tabelas próprias que existiam (a regex de efeitos em `mundo.js` e `VERBO_EVENTO` em `obra.js`) foram removidas: os dois leem o operador.
+- P03-B-02: cada universo declara operadores e realizações próprias em `universos/<id>/acoes.json` (jujutsu: `expandir_dominio` e frases de energia amaldiçoada; ilhas-de-sal: `chamar_mare` e frases de maré interior). O pacote é validado pelo mesmo validador da linguagem (efeito desconhecido, papel não declarado, id que colide com operador genérico, realização de operador inexistente). O operador especializado saiu do código genérico.
+
+**P03-D-01 concluída:** o verbo da prosa é executado pela linguagem de ações (`executarAcao`), em transação do candidato e com a auditoria da obra; o veto do núcleo continua valendo. `executar` ganhou `tentativa: false` (restrição dura recusa, em vez de virar fracasso) e emissão transacional.
+
+**Regressão:** texto idêntico ao da v4.8 (hash das obras e A/B: 0/12 obras mudaram; nota nova 95,27, antiga 96,41, multidimensional 90,65 nos dois lados). Retomada por checkpoint idêntica em 4 configurações e com janela de memória. 297 testes passando, 12 falhas esperadas.
+
+**Progresso:** 40 de 352 tarefas concluídas; 45 de 194 requisitos satisfeitos (23,2%). Prontas agora: 26 (ver `listar-tarefas-prontas.mjs`). Caminho crítico: 47 tarefas, começando por P03-C (estado unificado).
+
 ## Incremento 8 · 2026-12-13 · v4.8.0 · BUG-032 fechado (posse) e linguagem universal de ações (P03-B)
 
 **Tarefas:** P01-BUG-032 **concluída** (físico, relações, posse e local conferidos contra o núcleo, 0 divergências; o teste adversarial deixou de ser `it.fails`); P03-B **implementada** (a linguagem existe, está validada e testada, mas a geração das obras ainda não passa por ela — isso é P03-D).

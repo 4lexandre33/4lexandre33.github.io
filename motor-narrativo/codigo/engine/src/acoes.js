@@ -48,6 +48,14 @@ export const OPERADORES = [
   op('carregar', 'manipulacao', { papeis: { objeto: P(['objeto']), destino: P(['lugar']) }, pre: [vivo(), temObj(), naoFerido()], efe: [em('agente', 'destino')], custo: { energia: 8 }, realizacoes: ['{agente} carregou {objeto} até {destino}.'] }),
   op('guardar_coisa', 'manipulacao', { papeis: { objeto: P(['objeto']), recipiente: P(['objeto']) }, pre: [vivo(), existe(), existe('recipiente'), { tipo: 'cabe', sujeito: '$objeto', objeto: '$recipiente' }], efe: [{ tipo: 'contido', sujeito: '$objeto', objeto: '$recipiente' }], realizacoes: ['{agente} guardou {objeto} dentro de {recipiente}.'] }),
   op('quebrar', 'manipulacao', { papeis: { objeto: P(['objeto']) }, pre: [vivo(), existe()], efe: [{ tipo: 'destruido', sujeito: '$objeto' }], risco: 0.05, consequencias: ['o dono pode cobrar'], realizacoes: ['{agente} quebrou {objeto}.', '{objeto} se partiu nas mãos de {agente}.'] }),
+  // ── verbos que a prosa aplica às coisas do mundo (P03-B-01): `mundo` diz quais infinitivos realizam o operador, qual
+  // evento o núcleo recebe e o que muda na instância — mundo.js e obra.js leem daqui (antes eram tabelas próprias)
+  op('acender', 'manipulacao', { papeis: { objeto: P(['objeto']) }, pre: [vivo()], efe: [estado('objeto', 'aceso', true)], mundo: { verbos: ['acender'], evento: 'acender', estado: { aceso: true } }, realizacoes: ['{agente} acendeu {objeto}.'] }),
+  op('apagar', 'manipulacao', { papeis: { objeto: P(['objeto']) }, pre: [vivo()], efe: [estado('objeto', 'aceso', false)], mundo: { verbos: ['apagar'], evento: 'apagar', estado: { aceso: false } }, realizacoes: ['{agente} apagou {objeto}.'] }),
+  op('abrir', 'manipulacao', { papeis: { objeto: P(['objeto']) }, pre: [vivo()], efe: [estado('objeto', 'aberto', true)], mundo: { verbos: ['abrir'], evento: 'abrir', estado: { aberto: true } }, realizacoes: ['{agente} abriu {objeto}.'] }),
+  op('fechar', 'manipulacao', { papeis: { objeto: P(['objeto']) }, pre: [vivo()], efe: [estado('objeto', 'aberto', false)], mundo: { verbos: ['fechar'], evento: 'fechar', estado: { aberto: false } }, realizacoes: ['{agente} fechou {objeto}.'] }),
+  op('pegar', 'manipulacao', { papeis: { objeto: P(['objeto']) }, pre: [vivo(), existe(), livre()], efe: [dono('objeto', 'agente')], mundo: { verbos: ['pegar', 'segurar', 'guardar', 'recolher', 'esconder', 'erguer'], evento: 'pegar', posse: 'agente' }, realizacoes: ['{agente} pegou {objeto}.'] }),
+  op('largar', 'manipulacao', { papeis: { objeto: P(['objeto']) }, pre: [vivo()], efe: [dono('objeto', null)], mundo: { verbos: ['largar', 'devolver', 'chutar', 'espalhar'], evento: 'largar', posse: null }, realizacoes: ['{agente} largou {objeto}.'] }),
   // ── percepção
   op('observar', 'percepcao', { papeis: { tema: P(['personagem', 'objeto', 'lugar']), fato: P(['texto'], false) }, pre: [vivo()], efe: [aprende('agente', 'fato')], observavel: 'oculto', realizacoes: ['{agente} observou {tema} com atenção.', '{agente} reparou em {tema}.'] }),
   op('ouvir', 'percepcao', { papeis: { fato: P(['texto']) }, pre: [vivo()], efe: [aprende('agente', 'fato')], observavel: 'oculto', realizacoes: ['{agente} ouviu que {fato}.'] }),
@@ -83,7 +91,7 @@ export const OPERADORES = [
   op('nomear', 'sociedade', { papeis: { paciente: P(['personagem']), tema: P(['texto']) }, pre: [vivo()], efe: [estado('paciente', 'cargo', '$tema')], realizacoes: ['{agente} nomeou {paciente} {tema}.'] }),
   op('promover', 'sociedade', { papeis: { paciente: P(['personagem']) }, pre: [vivo()], efe: [soma('paciente', 'posto', 1)], realizacoes: ['{agente} promoveu {paciente}.'] }),
   // ── poder (genérico; cada universo especializa)
-  op('ativar', 'poder', { papeis: { tema: P(['texto']) }, pre: [vivo(), minimo('agente', 'dominio', 1)], efe: [estado('agente', 'ativo', '$tema')], custo: { energia: 10 }, risco: 0.1, probabilidade: 0.9, realizacoes: ['{agente} ativou {tema}.'], universos: { jujutsu: { realizacoes: ['{agente} fez a energia amaldiçoada correr e ativou {tema}.'] } } }),
+  op('ativar', 'poder', { papeis: { tema: P(['texto']) }, pre: [vivo(), minimo('agente', 'dominio', 1)], efe: [estado('agente', 'ativo', '$tema')], custo: { energia: 10 }, risco: 0.1, probabilidade: 0.9, realizacoes: ['{agente} ativou {tema}.'] }),
   op('canalizar', 'poder', { papeis: { tema: P(['texto']) }, pre: [vivo(), naoFerido()], efe: [soma('agente', 'carga', 1)], custo: { energia: 15 }, realizacoes: ['{agente} canalizou {tema}.'] }),
   op('absorver', 'poder', { papeis: { tema: P(['texto']) }, pre: [vivo()], efe: [soma('agente', 'carga', 2)], risco: 0.25, probabilidade: 0.7, falha: [{ tipo: 'fisico', sujeito: '$agente', objeto: 'ferido', valor: true }], realizacoes: ['{agente} absorveu {tema}.'] }),
   op('neutralizar', 'poder', { papeis: { paciente: P(['personagem']), tema: P(['texto']) }, pre: [vivo(), junto(), minimo('agente', 'carga', 1)], efe: [estado('paciente', 'neutralizado', true), soma('agente', 'carga', -1)], probabilidade: 0.6, realizacoes: ['{agente} neutralizou {tema} de {paciente}.'] }),
@@ -108,8 +116,6 @@ export const OPERADORES = [
   op('descobrir', 'conhecimento', { papeis: { fato: P(['texto']) }, pre: [vivo()], efe: [aprende('agente', 'fato')], realizacoes: ['{agente} descobriu que {fato}.'] }),
   op('compreender', 'conhecimento', { papeis: { fato: P(['texto']) }, pre: [vivo(), sabe('agente', 'fato')], efe: [estado('agente', 'compreendeu', '$fato')], observavel: 'oculto', realizacoes: ['Só então {agente} entendeu o que significava {fato}.'] }),
   op('transmitir', 'conhecimento', { papeis: { paciente: P(['personagem']), fato: P(['texto']) }, pre: [vivo(), sabe('agente', 'fato'), junto()], efe: [aprende('paciente', 'fato')], realizacoes: ['{agente} contou a {paciente} que {fato}.'] }),
-  // ── especializado (universo): só existe onde o universo o declara
-  op('expandir_dominio', 'poder', { categoria: 'especializado', papeis: { tema: P(['texto']) }, pre: [vivo(), naoFerido(), minimo('agente', 'dominio', 8)], efe: [estado('agente', 'dominio_expandido', '$tema')], custo: { energia: 60 }, risco: 0.35, probabilidade: 0.65, falha: [{ tipo: 'fisico', sujeito: '$agente', objeto: 'ferido', valor: true }], universos: { jujutsu: { realizacoes: ['{agente} juntou as mãos e expandiu o domínio: {tema}.'] } }, soUniversos: ['jujutsu'], realizacoes: ['{agente} expandiu o domínio: {tema}.'] }),
 ];
 
 const CAMPOS = ['id', 'familia', 'categoria', 'papeis', 'pre', 'efe', 'falha', 'duracao', 'custo', 'recursos', 'risco', 'probabilidade', 'consequencias', 'interrupcao', 'observavel', 'universos', 'realizacoes'];
@@ -127,42 +133,57 @@ export function validarOperador(o) {
   if (!Array.isArray(o.realizacoes) || !o.realizacoes.length) e.push(`${o.id}: sem realização linguística`);
   for (const t of o.realizacoes || []) for (const m of t.match(/\{[^}]+\}/g) || []) { const k = m.slice(1, -1).trim().split(' ').pop(); if (!o.papeis[k]) e.push(`${o.id}: realização usa papel ${k} não declarado`); }
   if (o.categoria === 'composto' && !(o.passos || []).length) e.push(`${o.id}: composto sem passos`);
+  if (o.mundo && (!Array.isArray(o.mundo.verbos) || !o.mundo.verbos.length || !o.mundo.evento)) e.push(`${o.id}: mundo precisa de verbos e evento`);
+  if (!/^[a-z_]{2,40}$/.test(o.id || '')) e.push(`${o.id}: id inválido (letras minúsculas e _)`);
   return e;
 }
 
 /** Registra os operadores no núcleo (os do universo e os genéricos). Devolve os ids registrados. */
-export function instalarAcoes(nucleo, { universo = null } = {}) {
-  const ids = [];
-  for (const o of OPERADORES) { if (o.soUniversos && !o.soUniversos.includes(universo)) continue; if (nucleo.operadores().includes(o.id)) continue; nucleo.registrarAcao(o.id, { pre: o.pre, efe: o.efe, falha: o.falha, observavel: o.observavel }); ids.push(o.id); }
+export function instalarAcoes(nucleo, { pacote = null } = {}) {
+  const ids = []; const extras = acoesDoPacote(pacote).operadores;
+  for (const o of [...OPERADORES, ...extras]) { if (nucleo.operadores().includes(o.id)) continue; nucleo.registrarAcao(o.id, { pre: o.pre, efe: o.efe, falha: o.falha, observavel: o.observavel }); ids.push(o.id); }
   return ids;
 }
-export const operador = (id) => OPERADORES.find((o) => o.id === id) || null;
+export const operador = (id, extras = []) => extras.find((o) => o.id === id) || OPERADORES.find((o) => o.id === id) || null;
+/** Operador escrito em JSON (pacote de universo): campos ausentes recebem os padrões; depois passa por validarOperador. */
+export const operadorDeDados = (o) => op(o.id, o.familia, o);
+/** Operadores e realizações declarados por um pacote (`acoes.json`): { operadores: [...], realizacoes: { id: [...] } }. */
+export function acoesDoPacote(pacote) {
+  const a = pacote?.acoes; if (!a) return { operadores: [], realizacoes: {} };
+  return { operadores: (a.operadores || []).map(operadorDeDados), realizacoes: a.realizacoes || {} };
+}
+/** Verbo da prosa → operador do mundo (o primeiro cujo infinitivo começa o verbo, na ordem declarada). */
+const VERBOS_MUNDO = OPERADORES.filter((o) => o.mundo).map((o) => [new RegExp(`^(${o.mundo.verbos.join('|')})`), o]);
+export const verboDoMundo = (inf) => VERBOS_MUNDO.find(([rx]) => rx.test(inf))?.[1] || null;
 
 /**
  * Executa um operador no núcleo. Composto: executa os passos (os marcados `seNecessario` só se a pré-condição do passo
  * seguinte falharia) e depois o próprio operador. sorte (0–1): comparado à probabilidade — abaixo dela, sucesso; acima,
  * os efeitos de fracasso (tentativa fracassada, que fica no histórico). Devolve { ok, eventos }.
  */
-export function executar(nucleo, id, papeis, { sorte = 0, causas = [], intencao = null } = {}) {
-  const o = operador(id); if (!o) throw new Error(`operador desconhecido: ${id}`);
+export function executar(nucleo, id, papeis, { sorte = 0, causas = [], intencao, pacote = null, tentativa = true, emissao = {} } = {}) {
+  const o = operador(id, acoesDoPacote(pacote).operadores); if (!o) throw new Error(`operador desconhecido: ${id}`);
   const eventos = [];
   for (const p of o.passos || []) {
     const pp = Object.fromEntries(Object.entries(p.papeis).map(([k, v]) => [k, papeis[v]])); pp.agente = papeis.agente;
     if (p.seNecessario) { const prox = o.passos[o.passos.indexOf(p) + 1]; const alvo = prox ? prox.op : id; const pp2 = prox ? { ...Object.fromEntries(Object.entries(prox.papeis).map(([k, v]) => [k, papeis[v]])), agente: papeis.agente } : papeis; if (!(nucleo.previa(alvo, pp2) || []).length) continue; } // só se o passo seguinte falharia sem ele
-    const r = executar(nucleo, p.op, pp, { sorte, causas, intencao }); eventos.push(...r.eventos); if (!r.ok) return { ok: false, eventos };
+    const r = executar(nucleo, p.op, pp, { sorte, causas, intencao, pacote, tentativa, emissao }); eventos.push(...r.eventos); if (!r.ok) return { ok: false, eventos };
   }
   if (o.categoria === 'composto') return { ok: true, eventos };
   const fracassou = sorte > o.probabilidade;
-  const ev = nucleo.emitir(id, papeis, { causas: [...causas, ...eventos].filter(Boolean), intencao: intencao || id, tentativa: true, fracassou }); // toda ação da linguagem é tentativa: condição que falha vira fracasso registrado
+  // toda ação da linguagem é tentativa por padrão: condição que falha vira fracasso registrado. O mundo usa tentativa:false
+  // (verbo da prosa: restrição dura recusa o evento) e emissão transacional (só confirma se a frase for aceita)
+  const ev = nucleo.emitir(id, papeis, { causas: [...causas, ...eventos].filter(Boolean), intencao: intencao === undefined ? id : intencao, ...(tentativa ? { tentativa: true, fracassou } : {}), ...emissao });
+  if (emissao.transacional) return { ok: !nucleo.ultimoPendenteRecusado?.(), eventos, pendente: true };
   if (ev) eventos.push(ev);
   const e = ev ? nucleo.eventoPorId(ev) : null;
   return { ok: !!ev && e?.estadoAcao !== 'fracassada', eventos };
 }
 
 /** Frase para um evento do operador, com os nomes dos papéis (a mesma representação, realizações diferentes). */
-export function realizar(id, nomes, { universo = null, variante = 0 } = {}) {
-  const o = operador(id); if (!o) return null;
-  const lista = o.universos?.[universo]?.realizacoes || o.realizacoes;
+export function realizar(id, nomes, { pacote = null, variante = 0 } = {}) {
+  const A = acoesDoPacote(pacote); const o = operador(id, A.operadores); if (!o) return null;
+  const lista = A.realizacoes[id] || o.realizacoes;
   const t = lista[variante % lista.length];
   const f = t.replace(/\{([^}]+)\}/g, (_, k) => { const ps = k.trim().split(' '); const papel = ps.pop(); const v = nomes[papel]; if (v == null) return ''; return ps.length ? ` ${ps.join(' ')} ${v}` : v; });
   return f.charAt(0).toUpperCase() + f.slice(1);

@@ -33,7 +33,7 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-030 | CINCO SISTEMAS COOPERATIVOS | P03-C | pendente | não | — |
 | REQ-SEC-031 | REPRESENTAÇÃO SEMÂNTICA UNIVERSAL | P03-A | concluida | sim | tests/integracao/contratos.test.js › todo o histórico de uma obra cumpre o contrato (eventos, entidades, proposições, ordem causal); tests/integracao/contratos.test.js › evento e entidade fora do contrato são apontados; tests/integracao/contratos.test.js › saber, mentir e desmentir viram proposições com modalidade e confiança |
 | REQ-SEC-032 | UNIFICAÇÃO DAS FONTES DE VERDADE | P03-C | pendente | não | — |
-| REQ-SEC-033 | LINGUAGEM UNIVERSAL DE AÇÕES | P03-B | implementada | não | tests/integracao/acoes.test.js › todo operador declara todos os campos da seção 33 e passa no validador; tests/integracao/acoes.test.js › planejamento encadeia operadores sem sequência programada à mão |
+| REQ-SEC-033 | LINGUAGEM UNIVERSAL DE AÇÕES | P03-B | concluida | sim | tests/integracao/acoes.test.js › todo operador declara todos os campos da seção 33 e passa no validador; tests/integracao/acoes.test.js › planejamento encadeia operadores sem sequência programada à mão; tests/integracao/acoes.test.js › verbos do mundo declarados como operadores da linguagem |
 | REQ-SEC-034 | SIMULAÇÃO UNIVERSAL DO MUNDO | P03-D | pendente | não | — |
 | REQ-SEC-035 | SISTEMA ESPACIAL E TEMPORAL | P03-E | pendente | não | — |
 | REQ-SEC-036 | MOTOR DE INFERÊNCIA | P03-F | pendente | não | — |

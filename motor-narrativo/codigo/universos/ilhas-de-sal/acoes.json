@@ -1,0 +1,73 @@
+{
+ "operadores": [
+  {
+   "id": "chamar_mare",
+   "familia": "poder",
+   "categoria": "especializado",
+   "papeis": {
+    "agente": {
+     "tipos": [
+      "personagem"
+     ],
+     "obrigatorio": true
+    },
+    "tema": {
+     "tipos": [
+      "texto"
+     ],
+     "obrigatorio": true
+    }
+   },
+   "pre": [
+    {
+     "tipo": "vivo",
+     "sujeito": "$agente"
+    },
+    {
+     "tipo": "minimo",
+     "sujeito": "$agente",
+     "objeto": "carga",
+     "valor": 1
+    }
+   ],
+   "efe": [
+    {
+     "tipo": "estado",
+     "sujeito": "$agente",
+     "objeto": "mare_chamada",
+     "valor": "$tema"
+    },
+    {
+     "tipo": "incrementa",
+     "sujeito": "$agente",
+     "objeto": "carga",
+     "valor": -1
+    }
+   ],
+   "falha": [
+    {
+     "tipo": "incrementa",
+     "sujeito": "$agente",
+     "objeto": "cansaco",
+     "valor": 1
+    }
+   ],
+   "custo": {
+    "energia": 25
+   },
+   "risco": 0.2,
+   "probabilidade": 0.75,
+   "realizacoes": [
+    "{agente} chamou a maré de dentro do peito: {tema}."
+   ]
+  }
+ ],
+ "realizacoes": {
+  "ativar": [
+   "{agente} deixou a maré interior subir e ativou {tema}."
+  ],
+  "canalizar": [
+   "{agente} juntou a maré nas palmas: {tema}."
+  ]
+ }
+}
