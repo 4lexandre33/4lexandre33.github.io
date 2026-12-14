@@ -6242,7 +6242,7 @@
     "tests/adversariais/defeitos-v4.test.js › BUG-031"
    ],
    "arquivosAfetados": [],
-   "notas": "v4.12: 15,3 → 10,9 KB por capítulo (checkpoint, sem o conteúdo do frio; 100 caps, janela 6). Restam: episódios e índice da memória (≈1,6), memórias do mundo (0,64), instâncias do mundo (≈1,4 contando porInstancia e G.MUNDO).",
+   "notas": "v4.14: 15,3 → 7,8 KB por capítulo (100 caps) e 13,6 → 7,5 (300 caps), sem o conteúdo do frio, obra idêntica. Restam: episódios e índice da memória (≈1,6), lembranças do mundo (0,64), índice do frio (0,66), contagem de moldes (0,29 a longo prazo) e o conteúdo do mundo, que satura com o número de coisas (porInstancia + G.MUNDO: 0,7 aos 300 caps).",
    "prioridade": "P0",
    "invariantes": [],
    "descricao": "Corrigir BUG-031: Crescimento contínuo do heap — requisitos: Crescimento contínuo do heap",
@@ -14419,7 +14419,7 @@
    "migracao": null,
    "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": "v4.12: título/resumo/Propp dos capítulos antigos no frio (0,70 → 0,30), ritmo com as 60 últimas medidas + somas (0,30 → 0,10), comportamentos barrados só da cena atual (0,38 → 0), objetivos encerrados sem chave fora da lista (0,54 → 0). Falta MW.memorias (0,64)."
+   "notas": "v4.12–4.14: capítulos antigos no frio (0,70 → 0,30), ritmo (0,30 → 0,10), barrados (0,38 → 0), objetivos encerrados (0,54 → 0), frases recentes podadas a cada capítulo (0,88 → 0), obstáculos e gatilhos no frio (0,37 → 0), ações fora de cena antigas dos agentes (0,46 → 0,11), arestas de saída de eventos esquecidos (0,38 → 0), histórico das coisas só com o que é exportado (G.MUNDO 1,16 → 0,58). Falta: MW.memorias (0,64) e OBRA.plano (0,22)."
   },
   {
    "estado": "pendente",

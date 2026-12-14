@@ -1281,7 +1281,11 @@ var MotorNarrativo = (() => {
     const depois = clamp(antes + delta, a.min, a.max);
     if (depois === antes) return null;
     e.attr[atributo] = depois;
-    if (e.historico.length < 60) e.historico.push({ cap: cap6, atributo, antes: Math.round(antes), depois: Math.round(depois), causa });
+    if ((e.nHistorico ?? e.historico.length) < 60) {
+      e.nHistorico = (e.nHistorico ?? e.historico.length) + 1;
+      e.historico.push({ cap: cap6, atributo, antes: Math.round(antes), depois: Math.round(depois), causa });
+      if (e.historico.length > 6) e.historico.shift();
+    }
     return { antes, depois };
   }
   function pode(e, comportamento, W) {
@@ -2854,7 +2858,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.13.0";
+  var VERSAO = "4.14.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -15541,6 +15545,7 @@ N11.extincao 0.5: sumir desaparecer
     const usados = [];
     const graus = {};
     const gatilhos = [];
+    const FORA = { chaves: [], n: 0, ativos: 0, passivos: 0, vencidos: 0, porClasse: {}, gatilhos: 0, porGatilho: {}, internos: 0 };
     function para(tipo, contra) {
       const L3 = OBSTACULOS2[tipo];
       if (!L3) return null;
@@ -15573,22 +15578,55 @@ N11.extincao 0.5: sumir desaparecer
       return esc2(g.frases, "gat" + tipo).replace("{O}", vars.O || "alguém");
     }
     function resumo() {
-      const porClasse = {};
-      let ativos = 0, passivos = 0, vencidos = 0;
+      const porClasse = { ...FORA.porClasse };
+      let ativos = FORA.ativos, passivos = FORA.passivos, vencidos = FORA.vencidos;
       for (const u2 of usados) {
         porClasse[u2.nome] = (porClasse[u2.nome] || 0) + 1;
         u2.ativo ? ativos++ : passivos++;
         if (u2.venceu) vencidos++;
       }
-      const porGatilho = {};
+      const porGatilho = { ...FORA.porGatilho };
       for (const g of gatilhos) porGatilho[g.tipo] = (porGatilho[g.tipo] || 0) + 1;
-      return { obstaculos: usados.length, ativos, passivos, vencidos, porClasse, graus: Object.fromEntries(Object.entries(graus).map(([k, v]) => [k, GRAUS[Math.min(GRAUS.length - 1, v)]])), gatilhos: gatilhos.length, porGatilho, internos: gatilhos.filter((g) => g.origem === "interno").length };
+      return { obstaculos: FORA.n + usados.length, ativos, passivos, vencidos, porClasse, graus: Object.fromEntries(Object.entries(graus).map(([k, v]) => [k, GRAUS[Math.min(GRAUS.length - 1, v)]])), gatilhos: FORA.gatilhos + gatilhos.length, porGatilho, internos: FORA.internos + gatilhos.filter((g) => g.origem === "interno").length };
     }
+    function compactar(ateCap, frio) {
+      if (!frio) return 0;
+      let a = 0;
+      while (a < usados.length && usados[a].cap <= ateCap) a++;
+      let b = 0;
+      while (b < gatilhos.length && gatilhos[b].cap <= ateCap) b++;
+      if (!a && !b) return 0;
+      const u2 = usados.splice(0, a), g = gatilhos.splice(0, b);
+      for (const x of u2) {
+        FORA.n++;
+        FORA.porClasse[x.nome] = (FORA.porClasse[x.nome] || 0) + 1;
+        x.ativo ? FORA.ativos++ : FORA.passivos++;
+        if (x.venceu) FORA.vencidos++;
+      }
+      for (const x of g) {
+        FORA.gatilhos++;
+        FORA.porGatilho[x.tipo] = (FORA.porGatilho[x.tipo] || 0) + 1;
+        if (x.origem === "interno") FORA.internos++;
+      }
+      const k = String(ateCap);
+      frio.gravar("obst", k, { u: u2, g });
+      FORA.chaves.push(k);
+      return a + b;
+    }
+    const todos = (frio) => {
+      const u2 = [], g = [];
+      for (const k of FORA.chaves) {
+        const x = frio.ler("obst", k);
+        u2.push(...x.u);
+        g.push(...x.g);
+      }
+      return { usados: [...u2, ...usados], gatilhos: [...g, ...gatilhos] };
+    };
     function doCatalogo(it, tipo) {
       const V = { contornar: "achou outro jeito de passar", superar: "insistiu até passar", aceitar: "aceitou o limite e seguiu com o que tinha" };
       return { classe: it.classe, forca: it.forca, ativo: it.ativo, texto: it.texto.charAt(0).toUpperCase() + it.texto.slice(1) + ".", vence: Object.fromEntries(it.vencer.map((k) => [k, V[k]])), falha: esc2(["o obstáculo venceu dessa vez", "não houve jeito de passar", "o caminho continuou fechado"], "falhaCat"), revela: "", tipo, contra: null, id: it.id };
     }
-    return exporEstado({ doCatalogo, graus, para, resolver: resolver2, adaptar, grau, gatilho, resumo, usados, lista: gatilhos }, { usados, graus, gatilhos }, {});
+    return exporEstado({ doCatalogo, graus, para, resolver: resolver2, adaptar, grau, gatilho, resumo, usados, lista: gatilhos, compactar, todos }, { usados, graus, gatilhos, FORA }, {});
   }
 
   // engine/src/dialogo.js
@@ -15804,7 +15842,7 @@ N11.extincao 0.5: sumir desaparecer
     estudar: (n) => `${n} tinha passado horas debruçado sobre registros antigos.`,
     conviver: (n) => `${n} vinha de um almoço com gente do colégio, de humor melhor que o de costume.`
   };
-  function criarAgentes({ P: P3, nucleo = null, semente = "", perfis = PERFIS, simulados = null, fatorPlanejamento = 1 } = {}) {
+  function criarAgentes({ P: P3, nucleo = null, semente = "", perfis = PERFIS, simulados = null, fatorPlanejamento = 1, limiteCacheGOAP = 512 } = {}) {
     const rnd = rndDe(semente + "|agentes");
     const FABRICAS = {
       // v4.3 · funções guardadas no estado, recriadas pelo nome na retomada
@@ -15843,6 +15881,11 @@ N11.extincao 0.5: sumir desaparecer
         for (const x of saem) f(x);
         return saem;
       };
+      for (const ag of Object.values(A)) {
+        let n = 0;
+        while (n < ag.foraDeCena.length && ag.foraDeCena[n].cap <= ateCap) n++;
+        for (const x of ag.foraDeCena.splice(0, n)) ag.narrados.delete(x);
+      }
       return {
         acoes: cortar(acoesLog, 20, (x) => {
           AF0.acoes++;
@@ -15857,6 +15900,7 @@ N11.extincao 0.5: sumir desaparecer
       };
     }
     const cacheGOAP = /* @__PURE__ */ new Map();
+    const LIMITE_CACHE_GOAP = limiteCacheGOAP;
     let lidos = 0;
     const presenca = /* @__PURE__ */ new Map();
     const nucId = (x) => nucleo ? nucleo.pers(x) : x;
@@ -16102,6 +16146,7 @@ N11.extincao 0.5: sumir desaparecer
       let it = ag.intencao;
       if (!it || it.objetivo !== o.id || !it.plano?.length || !satisfaz(ag.estado, ACOES_AGENTE[it.plano[0]].pre)) {
         const lim0 = Math.round((120 + 400 * (1 - ag.tracos.impulsividade) * (0.5 + ag.tracos.inteligencia)) * fatorPlanejamento);
+        if (cacheGOAP.size > LIMITE_CACHE_GOAP) cacheGOAP.clear();
         const r = planejarGOAP(ag.estado, o.pred, ACOES_AGENTE, custoPara(id), { maxExpansoes: lim0, cache: cacheGOAP, cacheChave: assinatura2(id) + ":" + lim0 });
         if (!r.plano) {
           o.falhas++;
@@ -17665,6 +17710,13 @@ N11.extincao 0.5: sumir desaparecer
             FORA.semCausa++;
             if (FORA.exemplosSemCausa.length < 6) FORA.exemplosSemCausa.push({ id: e.id, tipo: e.tipo, cap: e.instante.cap, intencao: e.intencao });
           }
+        }
+        for (const a of entrada.get(e.id) || []) {
+          const l = saida.get(a.de);
+          if (!l) continue;
+          const k = l.indexOf(a);
+          if (k >= 0) l.splice(k, 1);
+          if (!l.length) saida.delete(a.de);
         }
         porId.delete(e.id);
         entrada.delete(e.id);
@@ -20679,7 +20731,7 @@ N11.extincao 0.5: sumir desaparecer
   var VALIDACAO = { "embaralhar": { "total": 0.875, "antigo": 0 }, "concordancia": { "total": 1, "antigo": 0 }, "duplicar": { "total": 1, "antigo": 1 }, "semResposta": { "total": 1, "antigo": 0.833 }, "inchar": { "total": 1, "antigo": 1 }, "vocabularioRaro": { "total": 0.792, "antigo": 0 } };
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.13.0";
+  var VERSAO_CHECKPOINT = "4.14.0";
   var POS_RX = /(^|[^\p{L}])(sorri\p{L}*|riu|ria|riam|rindo|risada\p{L}*|alegr\p{L}*|feliz\p{L}*|content\p{L}*|aliviad\p{L}*|achou graça|quase riu|satisfeit\p{L}*|animad\p{L}*)(?![\p{L}])/iu;
   var NEG_RX = /(^|[^\p{L}])(chor\p{L}*|lágrima\p{L}*|desesper\p{L}*|trist\p{L}*|apavor\p{L}*|angústia|amargur\p{L}*)(?![\p{L}])/iu;
   var DOR_FERIDO = ["O ombro ainda latejava a cada movimento mais brusco.", "O ferimento repuxava quando ele esquecia e esticava o braço.", "Cada passo lembrava a luta: o corpo ainda não tinha perdoado.", "Doía para respirar fundo, e ele respirava raso de propósito.", "O curativo estava úmido de novo; ele fingiu não perceber."];
@@ -20811,7 +20863,7 @@ N11.extincao 0.5: sumir desaparecer
     const FRIO = opcoes.frio || (LIM.historicoEmMemoria ? criarFrio() : null);
     const MEM = criarMemoria({ nucleo: NUC, frio: FRIO });
     const SIMULADOS = LIM.agentesDetalhados >= 99 ? null : ["A", "A2", "X", "M", "B", "B2", ...Object.keys(P3)].filter((k, i, a) => k !== "G" && P3[k] && a.indexOf(k) === i).slice(0, LIM.agentesDetalhados);
-    const AG2 = criarAgentes({ P: P3, nucleo: NUC, semente: `${opcoes.semente ?? ""}|${U.nome}`, simulados: SIMULADOS, fatorPlanejamento: LIM.fatorPlanejamento });
+    const AG2 = criarAgentes({ P: P3, nucleo: NUC, semente: `${opcoes.semente ?? ""}|${U.nome}`, simulados: SIMULADOS, fatorPlanejamento: LIM.fatorPlanejamento, limiteCacheGOAP: opcoes.experimento?.limiteCacheGOAP ?? 512 });
     if (VIAJ?.personalidade && AG2.A.G) {
       Object.assign(AG2.A.G.tracos, VIAJ.personalidade);
       Object.assign(AG2.A.G.tracosBase, VIAJ.personalidade);
@@ -21555,6 +21607,7 @@ N11.extincao 0.5: sumir desaparecer
         arquivarPagina("relacoes", pad(ate), { ateCapitulo: ate, relacoes: rels });
       }
       OBS.episodiosNoFrio = (OBS.episodiosNoFrio || 0) + MEM.esfriar(ate);
+      if (!EXP.obstaculosQuentes) OB.compactar(ate, FRIO);
       const tObj = E2.O.compactarLog(ate, objLidos);
       if (!opcoes.experimento?.objetivosQuentes) E2.O.esfriar(FRIO, ate);
       const rsm = MEM.compactar(ate);
@@ -23106,9 +23159,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         }
       }
       marcar("revisao");
-      if (c % 10 === 9) {
-        for (const [t2, cc] of usadas) if (c - cc >= JANELA) usadas.delete(t2);
-      }
+      for (const [t2, cc] of usadas) if (c - cc >= JANELA) usadas.delete(t2);
       const necessidade = +(["B2", "B", "M"].reduce((a0, x) => a0 + (P3.G.rel[x]?.confianca || 0), 0) / 3).toFixed(2);
       capitulos.push({ necessidade, arco: pc.arco || null, numero: c + 1, titulo, plano: pc.cenas, central: pc.central, propp: [...new Set(pc.cenas.map((t2) => PROPP[t2]).filter(Boolean))], frases, palavras: palavras4, texto });
       sincObjetivos(E2.O);
@@ -23174,6 +23225,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
     const estado2 = Object.values(P3).map((p) => ({ nome: p.nome, energia: p.energia, ferido: p.ferido, vivo: p.vivo, saber: [...p.saber], relacoes: p.rel }));
     const aliases = U.elenco.map((p) => [p.nome, ...p.apelidos || []].join("|"));
     const OLC = E2.O.todos(FRIO);
+    const OBT = FRIO ? OB.todos(FRIO) : { usados: OB.usados, gatilhos: OB.lista };
     const objetivos = {
       lista: OLC.map(({ condicao, impossivel, pre, frio: _f, compacto: _c, ...g }) => ({ ...g, dono: P3[g.dono]?.nome || g.dono, para: g.para ? P3[g.para]?.nome : void 0 })),
       log: E2.O.log.map((t2) => ({ ...t2, dono: P3[t2.dono]?.nome || t2.dono })),
@@ -23188,8 +23240,8 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       motivos: Object.fromEntries(Object.entries(MOT.resumo().perfis).map(([k, v]) => [nomeDe(k), v])),
       cadeias,
       obstaculos: OB.resumo(),
-      obstaculosLista: OB.usados,
-      gatilhos: OB.lista,
+      obstaculosLista: OBT.usados,
+      gatilhos: OBT.gatilhos,
       saga: SG.resumo(),
       escolhasPelaCrenca,
       catalogos: null,

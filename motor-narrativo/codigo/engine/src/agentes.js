@@ -167,7 +167,7 @@ const FORA_DE_CENA = {
   conviver: (n) => `${n} vinha de um almoço com gente do colégio, de humor melhor que o de costume.`,
 };
 
-export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, simulados = null, fatorPlanejamento = 1 } = {}) {
+export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, simulados = null, fatorPlanejamento = 1, limiteCacheGOAP = 512 } = {}) {
   const rnd = rndDe(semente + '|agentes');
   const FABRICAS = { // v4.3 · funções guardadas no estado, recriadas pelo nome na retomada
     agConfirmarInterferencia: (x, cap) => () => { // o protagonista percebeu: agora ele sabe, e a relação muda
@@ -190,13 +190,15 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, 
   function compactar(ateCap) {
     const conta = (m, k) => { m[k] = (m[k] || 0) + 1; };
     const cortar = (l, manter, f) => { let n = 0; while (n < l.length - manter && l[n].cap <= ateCap) n++; const saem = l.splice(0, n); for (const x of saem) f(x); return saem; };
+    // v4.14 · BUG-031: o que o agente fez fora de cena só pode ser narrado até 2 capítulos depois — o resto sai (e a marca de narrado junto)
+    for (const ag of Object.values(A)) { let n = 0; while (n < ag.foraDeCena.length && ag.foraDeCena[n].cap <= ateCap) n++; for (const x of ag.foraDeCena.splice(0, n)) ag.narrados.delete(x); }
     return {
       acoes: cortar(acoesLog, 20, (x) => { AF0.acoes++; conta(AF0.acoesPorTipo, x.acao); conta(AF0.porNivel, x.lod); if (x.sucesso) AF0.sucesso++; }),
       aprendizados: cortar(aprendizados, 30, (x) => conta(AF0.aprendizadosPorTipo, x.tipo)),
       relacoes: cortar(historicoRel, 15, () => { AF0.mudancas++; }),
     };
   }
-  const cacheGOAP = new Map();
+  const cacheGOAP = new Map(); const LIMITE_CACHE_GOAP = limiteCacheGOAP;
   let lidos = 0; const presenca = new Map(); // cap:cena → Set(ids)
   const nucId = (x) => (nucleo ? nucleo.pers(x) : x);
   const idDe = new Map(ids.map((i) => [nucId(i), i]));
@@ -367,6 +369,7 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, 
     let it = ag.intencao;
     if (!it || it.objetivo !== o.id || !it.plano?.length || !satisfaz(ag.estado, ACOES_AGENTE[it.plano[0]].pre)) {
       const lim0 = Math.round((120 + 400 * (1 - ag.tracos.impulsividade) * (0.5 + ag.tracos.inteligencia)) * fatorPlanejamento); // impulsivo planeja menos fundo
+      if (cacheGOAP.size > LIMITE_CACHE_GOAP) cacheGOAP.clear(); // v4.14 · BUG-031: cache de função pura (a chave tem estado, meta e custos) — limpar não muda o plano
       const r = planejarGOAP(ag.estado, o.pred, ACOES_AGENTE, custoPara(id), { maxExpansoes: lim0, cache: cacheGOAP, cacheChave: assinatura(id) + ':' + lim0 });
       if (!r.plano) { o.falhas++; ag.intencao = null; return null; }
       const replan = !!it && it.objetivo === o.id;

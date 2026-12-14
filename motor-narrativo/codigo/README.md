@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.14 · Metade da memória por capítulo (especificação mestra v6, incremento 14)
+
+- Obras longas guardam cerca de metade do estado por capítulo em relação à v4.11; o texto sai igual.
+
 ## v4.13 · Motor de inferência (especificação mestra v6, incremento 13)
 
 - `criarInferencia({ regras })`: `afirmar`, `inferir` (para frente), `provar` (para trás, com a prova), `retirar` (derruba o que dependia), `justificativa`. `fatosDoNucleo(obra.nucleoAPI)` traz o estado da obra.

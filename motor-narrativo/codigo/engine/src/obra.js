@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.13.0';
+export const VERSAO_CHECKPOINT = '4.14.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario } from './pacotes.js';
 import { criarAplicador } from './aprendizado.js';
@@ -360,7 +360,7 @@ export function* gerarObra(opcoes = {}) {
   const MEM = criarMemoria({ nucleo: NUC, frio: FRIO }); // Fase 3: memória hierárquica sobre o histórico do núcleo
   // Fase 4: agentes BDI (necessidades, personalidade, GOAP, teoria da mente, relações em 18 dimensões, simulação fora de cena)
   const SIMULADOS = LIM.agentesDetalhados >= 99 ? null : ['A', 'A2', 'X', 'M', 'B', 'B2', ...Object.keys(P)].filter((k, i, a) => k !== 'G' && P[k] && a.indexOf(k) === i).slice(0, LIM.agentesDetalhados);
-  const AG = criarAgentes({ P, nucleo: NUC, semente: `${opcoes.semente ?? ''}|${U.nome}`, simulados: SIMULADOS, fatorPlanejamento: LIM.fatorPlanejamento });
+  const AG = criarAgentes({ P, nucleo: NUC, semente: `${opcoes.semente ?? ''}|${U.nome}`, simulados: SIMULADOS, fatorPlanejamento: LIM.fatorPlanejamento, limiteCacheGOAP: opcoes.experimento?.limiteCacheGOAP ?? 512 });
   if (VIAJ?.personalidade && AG.A.G) { Object.assign(AG.A.G.tracos, VIAJ.personalidade); Object.assign(AG.A.G.tracosBase, VIAJ.personalidade); }
   // Fase 5: inteligência narrativa (ritmo, HTN + busca em feixe, contratos de cena, preparação e pagamento, mistérios, leitor)
   const NI = criarNarrativa({ nCap, rnd: rndD, genero: opcoes.genero || U.genero || 'realista', largura: LIM.larguraFeixe });
@@ -686,6 +686,7 @@ export function* gerarObra(opcoes = {}) {
       for (const [cp, evs] of pags) arquivarPagina('historico', pad(cp), { capitulo: cp, eventos: evs }); }
     const rels = NUC.paginarRelacoes(ate); if (rels.length) { OBS.relacoesPaginadas = (OBS.relacoesPaginadas || 0) + rels.length; arquivarPagina('relacoes', pad(ate), { ateCapitulo: ate, relacoes: rels }); }
     OBS.episodiosNoFrio = (OBS.episodiosNoFrio || 0) + MEM.esfriar(ate);
+    if (!EXP.obstaculosQuentes) OB.compactar(ate, FRIO); // v4.14 · BUG-031
     const tObj = E.O.compactarLog(ate, objLidos); if (!opcoes.experimento?.objetivosQuentes) E.O.esfriar(FRIO, ate); /* v4.10 · P03-C-04 */ const rsm = MEM.compactar(ate); if (tObj.length || rsm.length) arquivarPagina('objetivos', pad(ate), { ateCapitulo: ate, transicoes: tObj, resumos: rsm });
     const rds = RD.compactar(ate); if (rds.questoes.length || rds.selecoes.length || rds.consequencias.length) arquivarPagina('rede', pad(ate), { ateCapitulo: ate, ...rds });
     const ags = AG.compactar(ate); const mws = MW.compactar(ate); const afs = AF.compactar(ate); if (ags.acoes.length || ags.aprendizados.length || ags.relacoes.length || mws.length || afs.length) arquivarPagina('personagens', pad(ate), { ateCapitulo: ate, ...ags, memoriasDoMundo: mws, emocoes: afs });
@@ -1403,7 +1404,7 @@ export function* gerarObra(opcoes = {}) {
     }
     marcar('revisao');
     // Z2: memória limitada — frases mais velhas que a janela saem do mapa (não podem mais ser barradas mesmo)
-    if (c % 10 === 9) for (const [t, cc] of usadas) if (c - cc >= JANELA) usadas.delete(t);
+    for (const [t, cc] of usadas) if (c - cc >= JANELA) usadas.delete(t);
     const necessidade = +(['B2', 'B', 'M'].reduce((a0, x) => a0 + (P.G.rel[x]?.confianca || 0), 0) / 3).toFixed(2);
     capitulos.push({ necessidade, arco: pc.arco || null, numero: c + 1, titulo, plano: pc.cenas, central: pc.central, propp: [...new Set(pc.cenas.map((t) => PROPP[t]).filter(Boolean))], frases, palavras, texto });
     sincObjetivos(E.O); MEM.consolidar(c + 1); // Fase 3: consolidação estruturada do capítulo (índice para os eventos)
@@ -1432,7 +1433,7 @@ export function* gerarObra(opcoes = {}) {
   }
   const estado = Object.values(P).map((p) => ({ nome: p.nome, energia: p.energia, ferido: p.ferido, vivo: p.vivo, saber: [...p.saber], relacoes: p.rel }));
   const aliases = U.elenco.map((p) => [p.nome, ...(p.apelidos || [])].join('|'));
-  const OLC = E.O.todos(FRIO); // v4.10 · P03-C-04: o resumo lê o objetivo inteiro (do frio, se esfriou)
+  const OLC = E.O.todos(FRIO); const OBT = FRIO ? OB.todos(FRIO) : { usados: OB.usados, gatilhos: OB.lista }; // v4.14: obstáculos de volta do frio // v4.10 · P03-C-04: o resumo lê o objetivo inteiro (do frio, se esfriou)
   const objetivos = {
     lista: OLC.map(({ condicao, impossivel, pre, frio: _f, compacto: _c, ...g }) => ({ ...g, dono: P[g.dono]?.nome || g.dono, para: g.para ? P[g.para]?.nome : undefined })),
     log: E.O.log.map((t) => ({ ...t, dono: P[t.dono]?.nome || t.dono })),
@@ -1446,7 +1447,7 @@ export function* gerarObra(opcoes = {}) {
   const afeto = {
     emocoes: { log: afR.log.map((r) => ({ ...r, quem: nomeDe(r.quem), alvo: r.alvo ? nomeDe(r.alvo) : null })), porPersonagem: Object.fromEntries(Object.entries(afR.porPersonagem).map(([k, v]) => [nomeDe(k), v])), humorFinal: Object.fromEntries(Object.entries(afR.humorFinal).map(([k, v]) => [nomeDe(k), v])) },
     motivos: Object.fromEntries(Object.entries(MOT.resumo().perfis).map(([k, v]) => [nomeDe(k), v])),
-    cadeias, obstaculos: OB.resumo(), obstaculosLista: OB.usados, gatilhos: OB.lista,
+    cadeias, obstaculos: OB.resumo(), obstaculosLista: OBT.usados, gatilhos: OBT.gatilhos,
     saga: SG.resumo(), escolhasPelaCrenca, catalogos: null,
     conhecimento: { fatos: Object.fromEntries(Object.entries(saberes).map(([f, ids]) => [f, [...ids].map(nomeDe)])), falasBarradas: barradosK3 },
   };

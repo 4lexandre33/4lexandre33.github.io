@@ -83,7 +83,7 @@ export const GATILHOS = {
 };
 
 export function criarObstaculos(rnd, esc) {
-  const usados = []; const graus = {}; const gatilhos = [];
+  const usados = []; const graus = {}; const gatilhos = []; const FORA = { chaves: [], n: 0, ativos: 0, passivos: 0, vencidos: 0, porClasse: {}, gatilhos: 0, porGatilho: {}, internos: 0 }; // v4.14 · BUG-031: o que já foi para o frio
   /** Escolhe um obstáculo para a cena (por tipo; oposição ativa quando há oponente). */
   function para(tipo, contra) {
     const L = OBSTACULOS[tipo]; if (!L) return null;
@@ -104,15 +104,24 @@ export function criarObstaculos(rnd, esc) {
   const grau = (id) => GRAUS[Math.min(GRAUS.length - 1, graus[id] || 0)];
   function gatilho(tipo, cap, cena, vars = {}) { const g = GATILHOS[tipo]; if (!g) return null; gatilhos.push({ cap, cena, tipo, origem: g.origem }); return esc(g.frases, 'gat' + tipo).replace('{O}', vars.O || 'alguém'); }
   function resumo() {
-    const porClasse = {}; let ativos = 0, passivos = 0, vencidos = 0;
+    const porClasse = { ...FORA.porClasse }; let ativos = FORA.ativos, passivos = FORA.passivos, vencidos = FORA.vencidos;
     for (const u of usados) { porClasse[u.nome] = (porClasse[u.nome] || 0) + 1; u.ativo ? ativos++ : passivos++; if (u.venceu) vencidos++; }
-    const porGatilho = {}; for (const g of gatilhos) porGatilho[g.tipo] = (porGatilho[g.tipo] || 0) + 1;
-    return { obstaculos: usados.length, ativos, passivos, vencidos, porClasse, graus: Object.fromEntries(Object.entries(graus).map(([k, v]) => [k, GRAUS[Math.min(GRAUS.length - 1, v)]])), gatilhos: gatilhos.length, porGatilho, internos: gatilhos.filter((g) => g.origem === 'interno').length };
+    const porGatilho = { ...FORA.porGatilho }; for (const g of gatilhos) porGatilho[g.tipo] = (porGatilho[g.tipo] || 0) + 1;
+    return { obstaculos: FORA.n + usados.length, ativos, passivos, vencidos, porClasse, graus: Object.fromEntries(Object.entries(graus).map(([k, v]) => [k, GRAUS[Math.min(GRAUS.length - 1, v)]])), gatilhos: FORA.gatilhos + gatilhos.length, porGatilho, internos: FORA.internos + gatilhos.filter((g) => g.origem === 'interno').length };
   }
+  /** v4.14 · BUG-031: obstáculos e gatilhos de capítulos ≤ ateCap vão para o frio (o resumo fica pelas somas; a lista volta por todos()). */
+  function compactar(ateCap, frio) {
+    if (!frio) return 0; let a = 0; while (a < usados.length && usados[a].cap <= ateCap) a++; let b = 0; while (b < gatilhos.length && gatilhos[b].cap <= ateCap) b++;
+    if (!a && !b) return 0; const u = usados.splice(0, a), g = gatilhos.splice(0, b);
+    for (const x of u) { FORA.n++; FORA.porClasse[x.nome] = (FORA.porClasse[x.nome] || 0) + 1; x.ativo ? FORA.ativos++ : FORA.passivos++; if (x.venceu) FORA.vencidos++; }
+    for (const x of g) { FORA.gatilhos++; FORA.porGatilho[x.tipo] = (FORA.porGatilho[x.tipo] || 0) + 1; if (x.origem === 'interno') FORA.internos++; }
+    const k = String(ateCap); frio.gravar('obst', k, { u, g }); FORA.chaves.push(k); return a + b;
+  }
+  const todos = (frio) => { const u = [], g = []; for (const k of FORA.chaves) { const x = frio.ler('obst', k); u.push(...x.u); g.push(...x.g); } return { usados: [...u, ...usados], gatilhos: [...g, ...gatilhos] }; };
   /** Obstáculo do catálogo grande (Parte 24): ficha com classe, força e modos de vencer. */
   function doCatalogo(it, tipo) {
     const V = { contornar: 'achou outro jeito de passar', superar: 'insistiu até passar', aceitar: 'aceitou o limite e seguiu com o que tinha' };
     return { classe: it.classe, forca: it.forca, ativo: it.ativo, texto: it.texto.charAt(0).toUpperCase() + it.texto.slice(1) + '.', vence: Object.fromEntries(it.vencer.map((k) => [k, V[k]])), falha: esc(['o obstáculo venceu dessa vez', 'não houve jeito de passar', 'o caminho continuou fechado'], 'falhaCat'), revela: '', tipo, contra: null, id: it.id };
   }
-  return exporEstado({ doCatalogo, graus, para, resolver, adaptar, grau, gatilho, resumo, usados, lista: gatilhos }, { usados, graus, gatilhos }, {});
+  return exporEstado({ doCatalogo, graus, para, resolver, adaptar, grau, gatilho, resumo, usados, lista: gatilhos, compactar, todos }, { usados, graus, gatilhos, FORA }, {});
 }

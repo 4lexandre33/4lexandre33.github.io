@@ -144,7 +144,8 @@ export function afetar(e, atributo, delta, causa, cap) {
   const antes = e.attr[atributo]; const depois = clamp(antes + delta, a.min, a.max);
   if (depois === antes) return null;
   e.attr[atributo] = depois;
-  if (e.historico.length < 60) e.historico.push({ cap, atributo, antes: Math.round(antes), depois: Math.round(depois), causa });
+  // v4.14 · BUG-031: o histórico registra as 60 primeiras mudanças, mas só as 6 últimas delas são lidas (exportação) — guarda essas 6 e conta
+  if ((e.nHistorico ?? e.historico.length) < 60) { e.nHistorico = (e.nHistorico ?? e.historico.length) + 1; e.historico.push({ cap, atributo, antes: Math.round(antes), depois: Math.round(depois), causa }); if (e.historico.length > 6) e.historico.shift(); }
   return { antes, depois };
 }
 /**

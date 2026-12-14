@@ -2,6 +2,21 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 14 · 2026-12-14 · v4.14.0 · BUG-031: estado por capítulo 15,3 → 7,8 KB (−49%), obra idêntica
+
+Seguindo o caminho crítico. Cada mudança abaixo tira da RAM algo que a geração não lê mais, ou guarda só a parte lida; o texto, os resumos e a retomada continuam idênticos (verificado com e sem janela de memória, em 7 configurações de checkpoint, saga e Ilhas de Sal; A/B 0/12).
+
+| Estrutura (KB por capítulo, 100 caps, janela 6) | v4.13 | v4.14 | Por quê |
+|---|---|---|---|
+| Histórico de mudanças de cada coisa do mundo (G.MUNDO/porInstancia) | 1,16 + 0,95 | 0,58 + 0,72 | guardava as 60 primeiras mudanças, mas só as 6 últimas delas são lidas (exportação): guarda essas 6 e conta o resto |
+| Frases recentes (`usadas`) | 0,88 | 0 | a regra "não repetir em 12 capítulos" ignora as mais velhas; a poda passou a ser a cada capítulo (era a cada 10) |
+| Obstáculos e gatilhos usados | 0,37 | 0 | vão para o frio por capítulo; o resumo soma e a lista volta inteira no fim |
+| Ações fora de cena dos agentes | 0,46 | 0,11 | só podem ser narradas até 2 capítulos depois: as antigas saem (com a marca de narrada) |
+| Arestas de saída do grafo causal | 0,38 | 0 | ao esquecer um evento, a aresta continuava na lista de saída da causa (que às vezes não é evento e nunca é esquecida) |
+| Cache do planejador GOAP | crescia | ≤ 512 | é função pura (a chave tem estado, meta e custos): limpar não muda o plano — conferido com limite 4 |
+
+Total: 10,9 (v4.12) → 7,8 KB por capítulo; em 300 capítulos, 13,6 (v4.11) → 7,5. O que resta: episódios e índice da memória (≈ 1,6), lembranças do mundo (0,64), índice do armazenamento frio (0,66), contagem de moldes (0,29 a longo prazo), conteúdo do mundo (satura com o número de coisas) e várias estruturas pequenas. A meta do BUG-031-06 (< 3 KB) ainda não foi atingida.
+
 ## Incremento 13 · 2026-12-14 · v4.13.0 · BUG-031 (episódios), bases de conhecimento (KB-A) e motor de inferência (P03-F)
 
 **BUG-031 (caminho crítico).**

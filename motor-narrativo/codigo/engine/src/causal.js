@@ -104,6 +104,7 @@ export function criarGrafoCausal(nucleo) {
     for (const e of evs) {
       caps.add(e.instante.cap); porCena.delete(`${e.instante.cap}:${e.instante.cena}`);
       if (SIGNIFICATIVOS.has(e.tipo)) { FORA.sig++; if (!(entrada.get(e.id) || []).some((a) => POR_QUE.has(a.tipo))) { FORA.semCausa++; if (FORA.exemplosSemCausa.length < 6) FORA.exemplosSemCausa.push({ id: e.id, tipo: e.tipo, cap: e.instante.cap, intencao: e.intencao }); } }
+      for (const a of entrada.get(e.id) || []) { const l = saida.get(a.de); if (!l) continue; const k = l.indexOf(a); if (k >= 0) l.splice(k, 1); if (!l.length) saida.delete(a.de); } // v4.14 · BUG-031: a aresta sai também da lista de saída da causa (que pode não ser um evento e nunca ser esquecida)
       porId.delete(e.id); entrada.delete(e.id); saida.delete(e.id); FORA.ultimoSeq = Math.max(FORA.ultimoSeq, Number(e.id.slice(3)));
     }
     for (const c of caps) { idsCap.delete(c); cenasG.delete(c); foraDeCena.delete(c); }

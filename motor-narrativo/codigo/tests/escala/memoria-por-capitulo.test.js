@@ -19,8 +19,8 @@ describe('BUG-031: memória por capítulo', () => {
   it('relações temporais fechadas saem da RAM', () => { expect(kb('NUC.relacoes')).toBeLessThan(0.2); expect(kb('NUC.snapshots', 'NUC.violacoes', 'NUC.rejeitados')).toBeLessThan(0.1); /* v4.11: 0,73 + 0,60 */ });
   it('entidades do núcleo de coisas fora de cena vão para o frio', () => { expect(kb('NUC.entidades')).toBeLessThan(0.45); /* v4.11: 1,28; meta 0,3 com porInstancia (0,95, ainda não reduzido) */ });
   it('contagem de uso de moldes com janela e decaimento calibrado', () => { expect(kb('OBRA.usoMolde')).toBeLessThan(1.0); /* v4.11: 1,45; meta: limitado (precisa de A/B) */ });
-  it('crescimento total (sem o conteúdo do frio) caiu em relação à v4.11 (15,3 KB/cap)', () => { const t = Object.entries(cresc).filter(([k]) => !k.startsWith('FRIO.')).reduce((a, [, v]) => a + v, 0); expect(t).toBeLessThan(11.5); });
-  it('metadados de capítulos, memórias do mundo e planos arquivados', () => { expect(kb('OBRA.capitulos')).toBeLessThan(0.45); expect(kb('NI.ritmo')).toBeLessThan(0.15); /* enche até 60 e para */ expect(kb('MW.vistosBloq')).toBeLessThan(0.05); expect(kb('E.O')).toBeLessThan(0.3); });
+  it('crescimento total (sem o conteúdo do frio) caiu em relação à v4.11 (15,3 KB/cap)', () => { const t = Object.entries(cresc).filter(([k]) => !k.startsWith('FRIO.')).reduce((a, [, v]) => a + v, 0); expect(t).toBeLessThan(8.5); /* v4.12: 10,9; v4.14: 7,8 */ });
+  it('metadados de capítulos, memórias do mundo e planos arquivados', () => { expect(kb('OBRA.capitulos')).toBeLessThan(0.45); expect(kb('NI.ritmo')).toBeLessThan(0.15); /* enche até 60 e para */ expect(kb('MW.vistosBloq')).toBeLessThan(0.05); expect(kb('E.O')).toBeLessThan(0.3); expect(kb('OBRA.usadas')).toBeLessThan(0.05); expect(kb('OB.usados', 'OB.gatilhos')).toBeLessThan(0.05); expect(kb('AG.A')).toBeLessThan(0.2); expect(kb('GC.saida')).toBeLessThan(0.05); /* v4.14: frases recentes podadas a cada capítulo, obstáculos no frio, ações fora de cena antigas, arestas de saída de eventos esquecidos */ });
 });
 
 import { criarMemoria } from '../../engine/src/memoria.js';
