@@ -18,10 +18,10 @@ for (const [id, d, dono] of BUGS) tarefas.push(base('P01-' + id, { id: 'P01-' + 
 // seção 6/137: macrotarefas abertas decompostas em subtarefas verificáveis (decomposicao.mjs); o pai depende delas
 const invDe = (id) => INVARIANTES.filter((_, i) => INV_TAREFA[i] === id);
 const TOCA_TEXTO = /^(P0[3-9]|P1[0-3])/; const PERSISTE = /^(P02|P16-D|P14-C)/;
-for (const macro of tarefas.filter((t) => t.tipo === 'macrotarefa')) {
+for (const macro of tarefas.filter((t) => t.tipo === 'macrotarefa' || (t.tipo === 'correcao' && DECOMPOSICAO[t.id]))) { // correções grandes também se decompõem
   const dec = DECOMPOSICAO[macro.id]; macro.prioridade ||= PRIORIDADE[macro.fase] || 'P1'; macro.invariantes = invDe(macro.id);
   macro.descricao ||= `${macro.titulo} — requisitos: ${macro.requisitos.map((r) => req.find((x) => x.id === r)?.titulo || r).join('; ')}`;
-  if (!dec || macro.estado === 'concluida') continue;
+  if (!dec || (macro.estado === 'concluida' && !ant.has(macro.id + '-01'))) continue; // concluída sem subtarefas registradas não se decompõe; com elas, mantém (histórico e evidências)
   const externas = [...macro.dependencias]; const ids = dec.itens.map((_, i) => `${macro.id}-${String(i + 1).padStart(2, '0')}`);
   dec.itens.forEach(([titulo, crit, cx, deps], i) => {
     const locais = deps === undefined ? (i ? [ids[i - 1]] : []) : deps.map((d) => (typeof d === 'number' ? ids[d - 1] : d));
@@ -34,10 +34,10 @@ for (const macro of tarefas.filter((t) => t.tipo === 'macrotarefa')) {
       rollback: texto ? 'atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem' : 'reverter o commit; dados persistidos antigos continuam legíveis',
       estimativaComplexidade: cx }));
   });
-  macro.subtarefas = [...new Set([...macro.subtarefas, ...ids])];
+  macro.subtarefas = [...new Set([...(macro.subtarefas || []), ...ids])];
 }
 // o pai só conclui depois das correções e subtarefas que lhe pertencem (dependência real)
-for (const t of tarefas) if (t.tipo === 'macrotarefa') for (const s of t.subtarefas) if (!t.dependencias.includes(s)) t.dependencias = [...t.dependencias, s];
+for (const t of tarefas) if (t.subtarefas?.length) for (const s of t.subtarefas) if (!t.dependencias.includes(s)) t.dependencias = [...t.dependencias, s];
 // seção 6: todos os campos obrigatórios em toda tarefa (macro e correção herdam das partes)
 const porIdT = new Map(tarefas.map((t) => [t.id, t]));
 for (const t of tarefas) {

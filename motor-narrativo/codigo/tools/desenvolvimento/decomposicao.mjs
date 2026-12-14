@@ -38,6 +38,16 @@ export const DECOMPOSICAO = {
     ['geração de 10.000 capítulos em modo semântico sem estouro de memória', 'heap estável (crescimento < 5 MB por 1.000 caps depois do aquecimento) | registro do maior teste feito', 5, ['P01-BUG-031']],
     ['geração retomável em lotes (parar a cada N e continuar)', '10 lotes de 1.000 = obra contínua (hash dos resumos) | sem regeneração', 3],
   ] },
+  // ── correção grande decomposta (v4.10): o que ainda cresce por capítulo, medido no checkpoint (151 caps, janela 6:
+  // 16,8 KB/cap no total). Cada item tira uma estrutura da RAM sem mudar a obra (texto idêntico com e sem janela).
+  'P01-BUG-031': { teste: 'tests/escala/memoria-por-capitulo.test.js', itens: [
+    ['entidades do núcleo de coisas fora de cena vão para o frio', 'NUC.entidades + porInstancia crescem menos de 0,3 KB/cap | consulta por id continua achando', 3, []],
+    ['relações temporais fechadas saem da RAM', 'NUC.relacoes cresce menos de 0,2 KB/cap | consultas de história iguais', 3, []],
+    ['contagem de uso de moldes com janela e decaimento calibrado', 'OBRA.usoMolde limitado | A/B com o mesmo avaliador não piora', 4, []],
+    ['memória episódica: campos quentes mínimos e índice paginado', 'MEM.eps + MEM.indice crescem menos de 0,5 KB/cap | recuperação igual à varredura', 4, []],
+    ['metadados de capítulos, memórias do mundo e planos arquivados', 'OBRA.capitulos, MW.memorias, OBRA.plano e NI.ritmo limitados | resumo final igual', 3, []],
+    ['crescimento total abaixo de 3 KB por capítulo', 'teste de 300 capítulos: (ck[300] − ck[150]) / 150 < 3 KB | registro por estrutura', 2, [1, 2, 3, 4, 5]],
+  ] },
   // ── P03: núcleo semântico universal
   'P03-B': { teste: 'tests/integracao/acoes.test.js', itens: [
     ['verbos do mundo declarados como operadores da linguagem', 'cada verbo de mundo.js (pegar, largar, acender…) tem operador com os mesmos efeitos | texto idêntico ao usar a declaração', 3],

@@ -136,5 +136,28 @@
   "recurso": "energia",
   "maximo": 100,
   "descricao": "cada técnica gasta o próprio custo do recurso; sem recurso suficiente a tentativa fracassa com o efeito de fracasso do sistema"
- }
+ },
+ "leis": [
+  {
+   "id": "morte_definitiva",
+   "descricao": "quem morre não volta: nenhuma técnica desfaz a morte",
+   "proibe": [
+    "ressuscitar"
+   ]
+  },
+  {
+   "id": "dominio_exige_reserva",
+   "descricao": "expandir o domínio exige reserva de energia",
+   "exige": {
+    "expandir_dominio": [
+     {
+      "tipo": "minimo",
+      "sujeito": "$agente",
+      "objeto": "energia",
+      "valor": 60
+     }
+    ]
+   }
+  }
+ ]
 }

@@ -59,14 +59,18 @@ export function criarFrio(base = baseMemoria()) {
   const indice = new Map(); // `${col}\u0000${chave}` → [posição, tamanho]
   const st = { gravados: 0, lidos: 0, perdido: 0 };
   const k = (c, ch) => c + '\u0000' + ch;
+  // v4.10 · P02-B-01: impressão digital do conteúdo (FNV-1a incremental) — a retomada confere que o arquivo é o mesmo
+  const somar = (h, b) => { for (let i = 0; i < b.length; i++) { h ^= b[i]; h = Math.imul(h, 16777619) >>> 0; } return h; };
+  const hashAte = (t) => { let h = 2166136261, p = 0; while (p < t) { const n = Math.min(1 << 20, t - p); h = somar(h, base.ler(p, n)); p += n; } return h; };
+  let digital = base.tamanho() ? hashAte(base.tamanho()) : 2166136261;
   return {
     base,
-    gravar(c, ch, v) { const b = cod.encode(JSON.stringify(v)); const p = base.anexar(b); const kk = k(c, ch); const velho = indice.get(kk); if (velho) st.perdido += velho[1]; indice.set(kk, [p, b.length]); st.gravados++; },
+    gravar(c, ch, v) { const b = cod.encode(JSON.stringify(v)); const p = base.anexar(b); digital = somar(digital, b); const kk = k(c, ch); const velho = indice.get(kk); if (velho) st.perdido += velho[1]; indice.set(kk, [p, b.length]); st.gravados++; },
     ler(c, ch) { const x = indice.get(k(c, ch)); if (!x) return undefined; st.lidos++; return JSON.parse(dec.decode(base.ler(x[0], x[1]))); },
     tem: (c, ch) => indice.has(k(c, ch)),
     apagar(c, ch) { const kk = k(c, ch); const x = indice.get(kk); if (x) { st.perdido += x[1]; indice.delete(kk); } },
     estatisticas: () => ({ tipo: base.tipo, registros: indice.size, bytes: base.tamanho(), ...st }),
     /** Para o checkpoint: o índice e o tamanho do arquivo naquele instante. */
-    _estado: () => ({ pinos: { indice, st }, ler: () => ({ tamanho: base.tamanho(), ...(base.exportarTexto ? { texto: base.exportarTexto() } : {}) }), escrever: (e) => { if (e.texto != null && base.importarTexto) base.importarTexto(e.texto); else base.cortar(e.tamanho); } }),
+    _estado: () => ({ pinos: { indice, st }, ler: () => ({ tamanho: base.tamanho(), digital, ...(base.exportarTexto ? { texto: base.exportarTexto() } : {}) }), escrever: (e) => { if (e.texto != null && base.importarTexto) base.importarTexto(e.texto); else { base.cortar(e.tamanho); if (e.digital != null && hashAte(e.tamanho) !== e.digital) throw new Error('frio: o arquivo não é o mesmo do checkpoint (o conteúdo mudou)'); } digital = e.digital ?? hashAte(base.tamanho()); } }),
   };
 }

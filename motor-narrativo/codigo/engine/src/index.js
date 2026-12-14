@@ -739,7 +739,7 @@ export { criarRede, operacaoDe } from './rede.js';
 export { carregarCombinacoes, combinacoesCarregadas, estatisticasCombinacoes, descarregarCombinacoes, combinacoesDe, explicarCombinacao, sugerir as sugerirCombinacao, plausibilidade, papelTematico, nomeRelacao } from './combinacoes.js';
 export { criarMetas, pesoObjetivo, papelDeOposicao, PAPEIS_OPOSICAO, DURABILIDADE } from './metas.js';
 export { criarNucleo, aplicarEvento, ACOES, consultarNucleo } from './nucleo.js';
-export { OPERADORES, FAMILIAS as FAMILIAS_ACAO, validarOperador, instalarAcoes, operador, executar as executarAcao, realizar as realizarAcao, planejar as planejarAcoes, verboDoMundo, acoesDoPacote } from './acoes.js'; // v4.8 · P03-B: linguagem universal de ações
+export { OPERADORES, FAMILIAS as FAMILIAS_ACAO, validarOperador, instalarAcoes, operador, executar as executarAcao, realizar as realizarAcao, planejar as planejarAcoes, verboDoMundo, acoesDoPacote, reentrarEmCena } from './acoes.js'; // v4.8 · P03-B: linguagem universal de ações
 export { topK } from './memoria.js';
 export { criarMemoria, PESOS_RELEVANCIA, PESOS_LEMBRANCA, salvarObra, validarSalvo, retomarObra, hashTexto, VERSAO_SALVO } from './memoria.js';
 export { criarAgentes, planejarGOAP, personalidadeDe, ACOES_AGENTE, TRACOS, NECESSIDADES, DIMENSOES } from './agentes.js';

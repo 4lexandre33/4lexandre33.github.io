@@ -40,9 +40,12 @@ Medição: `gerarObra({ ..., auditarFontes: true })` confere, ao fim de cada cap
 
 ## O que mudou na v4.10
 
-- Conhecimento (ficha), estado das coisas e energia passaram a ser vistas do núcleo; K3 conferido. Nenhuma linha "não medido" restante na tabela.
+- Conhecimento (ficha), estado das coisas e energia passaram a ser vistas do núcleo; K3 conferido. Todas as linhas da tabela têm medida ou classe (derivado, autoritativo de outro domínio).
+
+## Objetivos (v4.10)
+
+- Objetivo = entidade `obj_<id>` no núcleo; a saga guarda ids. Encerrado e compactado vai para o frio (fica na RAM só o que a geração consulta) e volta inteiro no resumo. 40 caps com janela 6: obra idêntica.
 
 ## O que falta
 
-- Objetivos encerrados ainda ficam na RAM (P03-C-04).
 - A inversão do fluxo (o evento antes da frase, P03-G) continua pendente.

@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-14 · v4.11.0 · Especificação mestra v6, incremento 11 (estado unificado e mundo concluídos; persistência entre processos)
+
+Objetivos encerrados saem da memória; quem volta à cena recebe o tempo que passou fora; cada universo tem leis que o núcleo faz valer; a verdade do mistério é um pagamento registrado. Uma obra parada pode continuar em outro processo com o mesmo arquivo, e o site guarda o estado no OPFS ou no IndexedDB. O texto das obras não mudou.
+
 ## 2026-12-14 · v4.10.0 · Especificação mestra v6, incremento 10 (estado unificado e regras do mundo)
 
 O que cada personagem sabe, o estado das coisas (aceso, aberto) e a energia passaram a ter uma fonte só, o núcleo. A ficha de conhecimento antes nunca chegava a ele. As técnicas de combate gastam energia pelo sistema de poder declarado em cada universo. O núcleo ganhou regras de corpo (fome, sono, ferimento que cura com os dias) e uma economia em que o dinheiro se conserva; a trama ainda não usa essas duas. O texto das obras não mudou.

@@ -1,6 +1,7 @@
 // v4.10 · P03-C — estado autoritativo unificado: o que vive em mais de um lugar é vista do núcleo
 import { describe, it, expect } from 'vitest';
 import * as M from '../../engine/src/index.js';
+import { readFileSync } from 'node:fs';
 import { gerarObra } from '../../engine/src/obra.js';
 import { hashTexto } from '../../engine/src/memoria.js';
 
@@ -39,4 +40,26 @@ describe('estado unificado (P03-C)', () => {
     const hr = []; for (const cap of gerarObra({ ...op, retomar: ck })) hr.push(hashTexto(cap.texto));
     expect(hr).toEqual(hs.slice(K));
   }, 240000);
+});
+
+describe('estado unificado (P03-C) — objetivos e mapa de fontes', () => {
+  it('objetivos do enredo como entidades do núcleo com identidade estável', () => {
+    const corre = (o) => { const it = gerarObra(o); const hs = []; let r; while (!(r = it.next()).done) hs.push(hashTexto(r.value.texto)); return { hs, fim: r.value }; };
+    const op = { capitulos: 40, semente: 'ofr', palavras: 900, leve: true };
+    const a = corre(op), b = corre({ ...op, limites: { historicoEmMemoria: 6 }, arquivarHistorico: () => {} });
+    expect(b.hs).toEqual(a.hs); // encerrados fora da RAM: a obra não muda
+    const N = b.fim.objetivos.lista.length; expect(N).toBe(a.fim.objetivos.lista.length);
+    // o resumo continua com o objetivo inteiro (lido do frio); só o texto das tentativas antigas sai (já era assim)
+    const sem = (l) => l.map(({ tentativas, ...g }) => g); expect(sem(b.fim.objetivos.lista)).toEqual(sem(a.fim.objetivos.lista));
+    expect(b.fim.observabilidade.frio.registros).toBeGreaterThan(0);
+    // identidade: cada objetivo é entidade do núcleo pelo id (obj_<id>), e a saga guarda ids
+    const ids = new Set(b.fim.objetivos.lista.map((g) => g.id)); expect(ids.size).toBe(N);
+    const saga = readFileSync(new URL('../../engine/src/saga.js', import.meta.url), 'utf8'); expect(saga).not.toMatch(/\.g = E\.criar/); expect(saga).toMatch(/gId = E\.criar/);
+  }, 240000);
+  it('mapa de fontes atualizado e sem duplicado não medido', () => {
+    const doc = readFileSync(new URL('../../docs/desenvolvimento/AUDITORIA_ESTADO.md', import.meta.url), 'utf8');
+    expect(doc).not.toMatch(/não medido/);
+    const t = readFileSync(new URL('../adversariais/defeitos-v4-arquiteturais.test.js', import.meta.url), 'utf8');
+    for (const k of ['fisico', 'posse', 'local', 'relacao', 'saber', 'fichas', 'coisas']) expect(t).toContain(`'${k}'`);
+  });
 });

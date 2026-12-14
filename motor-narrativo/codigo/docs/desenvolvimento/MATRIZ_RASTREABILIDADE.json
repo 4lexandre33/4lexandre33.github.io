@@ -707,7 +707,7 @@
    "P03-B"
   ],
   "estados": [
-   "implementada"
+   "concluida"
   ],
   "evidencias": [
    {
@@ -718,6 +718,11 @@
    {
     "tipo": "teste",
     "ref": "tests/integracao/acoes.test.js › planejamento encadeia operadores sem sequência programada à mão",
+    "data": "2026-12-14"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/acoes.test.js › verbos do mundo declarados como operadores da linguagem",
     "data": "2026-12-14"
    }
   ]

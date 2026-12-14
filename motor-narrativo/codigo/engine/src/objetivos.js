@@ -20,6 +20,8 @@ export const ESTADOS = {
   cumpridoPorOutro: 'cumprido por outro', substituido: 'substituído',
 };
 export const FINAIS = new Set(['concluido', 'frustrado', 'abandonado', 'impossivel', 'cumpridoPorOutro', 'substituido', 'alterado']);
+/** Campos que a geração consulta em objetivos encerrados (o resto pode ir para o frio). */
+export const QUENTES_OBJ = new Set(['id', 'chave', 'estado', 'dono', 'tipo', 'escala', 'descricao', 'pai', 'para', 'paraNome', 'criadoEm', 'atualizadoEm', 'viraram', 'substitui', 'compacto', 'frio']);
 export const RESULTADOS = { sim: 'sim', nao: 'não', simMas: 'sim, mas', naoEPior: 'não, e pior' };
 
 export class Objetivos {
@@ -46,6 +48,21 @@ export class Objetivos {
     this.log.push({ cap, id: g.id, dono: g.dono, descricao: g.descricao, escala: g.escala, tipo: g.tipo, paraNome: g.paraNome, de: null, para: 'ativo', causa });
     return g;
   }
+  /**
+   * v4.10 · P03-C-04/BUG-031: objetivo encerrado e já compactado sai da RAM — fica só o que as consultas da geração leem
+   * (id, chave, estado, dono, tipo, escala, descrição, pai…); o resto (tentativas, custos, apostas…) vai para o frio e
+   * volta inteiro por `completo(g)`. A identidade não muda: quem guarda o id continua achando o objetivo por porId.
+   */
+  esfriar(frio, ateCap) {
+    let n = 0; if (!frio) return n;
+    for (const g of this.lista) {
+      if (g.frio || !g.compacto || !FINAIS.has(g.estado) || (g.atualizadoEm ?? g.criadoEm) > ateCap) continue;
+      const frioDe = {}; for (const k of Object.keys(g)) if (!QUENTES_OBJ.has(k)) { frioDe[k] = g[k]; delete g[k]; }
+      frio.gravar('obj', g.id, frioDe); g.frio = true; n++;
+    }
+    return n;
+  }
+  completo(g, frio) { return g?.frio && frio ? { ...frio.ler('obj', g.id), ...g } : g; }
   porChave(chave) { return this.lista.find((g) => g.chave === chave && !FINAIS.has(g.estado)); }
   existeChave(chave) { return this.lista.some((g) => g.chave === chave); }
   abertos(filtro = () => true) { return this.lista.filter((g) => !FINAIS.has(g.estado) && filtro(g)); }

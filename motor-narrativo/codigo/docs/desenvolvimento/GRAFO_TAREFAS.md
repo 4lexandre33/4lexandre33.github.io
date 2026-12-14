@@ -1,8 +1,8 @@
 # Grafo de tarefas
 
-Gerado de `GRAFO_TAREFAS.json` (352 tarefas). Diagrama completo em `GRAFO_TAREFAS.mmd`. Estados: pendente, pronta, em_implementacao, implementada, integrada, em_validacao, validada, concluida, bloqueada, falhou, requer_correcao, requer_migracao, requer_integracao, regressao_detectada, reaberta.
+Gerado de `GRAFO_TAREFAS.json` (358 tarefas). Diagrama completo em `GRAFO_TAREFAS.mmd`. Estados: pendente, pronta, em_implementacao, implementada, integrada, em_validacao, validada, concluida, bloqueada, falhou, requer_correcao, requer_migracao, requer_integracao, regressao_detectada, reaberta.
 
-110 macrotarefas, 206 subtarefas e 36 correções de defeito. Cada tarefa tem descrição, prioridade, requisitos, dependências, invariantes, critérios de aceitação, testes obrigatórios, riscos, migração, rollback e complexidade (seção 6); o detalhe das subtarefas abertas está no fim deste arquivo.
+110 macrotarefas, 212 subtarefas e 36 correções de defeito. Cada tarefa tem descrição, prioridade, requisitos, dependências, invariantes, critérios de aceitação, testes obrigatórios, riscos, migração, rollback e complexidade (seção 6); o detalhe das subtarefas abertas está no fim deste arquivo.
 
 ## P00
 
@@ -54,12 +54,18 @@ Gerado de `GRAFO_TAREFAS.json` (352 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P01-BUG-028 | Corrigir BUG-028: Saturação de padrões ao longo dos capítulos | P0 | 3 | pendente | P00-D | — |
 | P01-BUG-029 | Corrigir BUG-029: Recuperação e ordenação integral de episódios | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-029; tests/propriedades/recuperacao.test.js › dá exatamente o mesmo Top-K da varredura completa (sementes, pesos, filtros e revisões variados); tests/propriedades/recuperacao.test.js › com muitos episódios, pontua uma fração pequena e responde mais rápido que a varredura |
 | P01-BUG-030 | Corrigir BUG-030: Retomada por regeneração integral | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-030 retomada sem regenerar capítulos anteriores; tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores; tests/persistencia/checkpoint.test.js › retomarObra usa o checkpoint do salvo; checkpoint que não bate com o salvo é recusado |
-| P01-BUG-031 | Corrigir BUG-031: Crescimento contínuo do heap | P0 | 3 | em_implementacao | P00-D | tests/adversariais/defeitos-v4-arquiteturais.test.js › P02-B parcial: janela de memória — histórico, relações, grafo causal, capítulos, crítica e contratos saem da RAM; obra e resumo idênticos; tests/persistencia/frio.test.js › obra com janela e frio em arquivo: texto idêntico, episódios e memórias antigas fora da RAM, retomada idêntica com o mesmo arquivo |
-| P01-BUG-032 | Corrigir BUG-032: Múltiplas representações mutáveis do mundo | P0 | 3 | concluida | P00-D | tests/integracao/contratos.test.js › estado físico e relações dos personagens não divergem do núcleo (vistas, não cópias); tests/integracao/contratos.test.js › posse: o mundo lê o núcleo, e mesmo o modo antigo (campo do mundo) não diverge depois da correção da identidade; tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-032 uma só fonte autoritativa do mundo (físico, relações, posse e local conferidos contra o núcleo); tests/integracao/contratos.test.js › descartar uma transação não faz uma instância do mundo herdar a entidade de outra |
+| P01-BUG-031 | Corrigir BUG-031: Crescimento contínuo do heap | P0 | 19 | em_implementacao | P00-D, P01-BUG-031-01, P01-BUG-031-02, P01-BUG-031-03, P01-BUG-031-04, P01-BUG-031-05, P01-BUG-031-06 | tests/adversariais/defeitos-v4-arquiteturais.test.js › P02-B parcial: janela de memória — histórico, relações, grafo causal, capítulos, crítica e contratos saem da RAM; obra e resumo idênticos; tests/persistencia/frio.test.js › obra com janela e frio em arquivo: texto idêntico, episódios e memórias antigas fora da RAM, retomada idêntica com o mesmo arquivo |
+| P01-BUG-032 | Corrigir BUG-032: Múltiplas representações mutáveis do mundo | P0 | 3 | concluida | P00-D | tests/integracao/contratos.test.js › estado físico e relações dos personagens não divergem do núcleo (vistas, não cópias); tests/integracao/contratos.test.js › posse: o mundo lê o núcleo, e mesmo o modo antigo (campo do mundo) não diverge depois da correção da identidade; tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-032 uma só fonte autoritativa do mundo (físico, relações, posse, local, conhecimento e coisas conferidos contra o núcleo); tests/integracao/contratos.test.js › descartar uma transação não faz uma instância do mundo herdar a entidade de outra |
 | P01-BUG-033 | Corrigir BUG-033: Ritmo global periódico | P0 | 3 | pendente | P00-D | — |
 | P01-BUG-034 | Corrigir BUG-034: Avaliadores superficiais e mal calibrados | P0 | 3 | pendente | P00-D | — |
 | P01-BUG-035 | Corrigir BUG-035: Gramática composicional com cobertura parcial | P0 | 3 | pendente | P00-D | — |
 | P01-BUG-036 | Corrigir BUG-036: Evento criado depois da frase | P0 | 3 | pendente | P00-D | — |
+| P01-BUG-031-01 | entidades do núcleo de coisas fora de cena vão para o frio | P0 | 3 | pendente | P00-D | — |
+| P01-BUG-031-02 | relações temporais fechadas saem da RAM | P0 | 3 | pendente | P00-D | — |
+| P01-BUG-031-03 | contagem de uso de moldes com janela e decaimento calibrado | P0 | 4 | pendente | P00-D | — |
+| P01-BUG-031-04 | memória episódica: campos quentes mínimos e índice paginado | P0 | 4 | pendente | P00-D | — |
+| P01-BUG-031-05 | metadados de capítulos, memórias do mundo e planos arquivados | P0 | 3 | pendente | P00-D | — |
+| P01-BUG-031-06 | crescimento total abaixo de 3 KB por capítulo | P0 | 2 | pendente | P00-D, P01-BUG-031-01, P01-BUG-031-02, P01-BUG-031-03, P01-BUG-031-04, P01-BUG-031-05 | — |
 
 ## P02
 
@@ -72,9 +78,9 @@ Gerado de `GRAFO_TAREFAS.json` (352 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P02-E | Paginação e salvamento de obras paginadas | P0 | 7 | validada | P02-D, P01-BUG-014, P02-E-01, P02-E-02 | tests/adversariais/defeitos-v4.test.js › BUG-014; tests/persistencia/armazenamento.test.js › obra persiste capítulos arquivados e checkpoints |
 | P02-F | Recuperação eficiente (Top-K, sem ordenar tudo) | P0 | 7 | validada | P02-C, P01-BUG-012, P01-BUG-029, P02-F-01 | tests/propriedades/recuperacao.test.js › dá exatamente o mesmo Top-K da varredura completa (sementes, pesos, filtros e revisões variados); tests/propriedades/recuperacao.test.js › com muitos episódios, pontua uma fração pequena e responde mais rápido que a varredura |
 | P02-G | Geração incremental sem limite de 1.000 capítulos | P0 | 10 | pendente | P02-E, P01-BUG-016, P02-G-01, P02-G-02 | — |
-| P02-B-01 | frio em arquivo sobrevive a reinício do processo | P0 | 3 | pendente | P02-A | — |
-| P02-B-02 | base SQLite WASM avaliada com números | P0 | 2 | pendente | P02-A | — |
-| P02-B-03 | site grava o checkpoint em OPFS quando disponível e em IndexedDB senão | P0 | 3 | pendente | P02-A, P02-B-01 | — |
+| P02-B-01 | frio em arquivo sobrevive a reinício do processo | P0 | 3 | concluida | P02-A | tests/persistencia/frio-processos.test.js › frio em arquivo sobrevive a reinício do processo |
+| P02-B-02 | base SQLite WASM avaliada com números | P0 | 2 | concluida | P02-A | tests/persistencia/frio-processos.test.js › base SQLite WASM avaliada com números |
+| P02-B-03 | site grava o checkpoint em OPFS quando disponível e em IndexedDB senão | P0 | 3 | concluida | P02-A, P02-B-01 | tools/testar-site.mjs › v4.10 checkpoint |
 | P02-C-01 | índice persistente por entidade consultado sem carregar o histórico | P0 | 3 | pendente | P02-B | — |
 | P02-C-02 | índice temporal (capítulo, instante) persistente | P0 | 2 | pendente | P02-B | — |
 | P02-C-03 | índice causal persistente (causa → efeitos) | P0 | 3 | pendente | P02-B | — |
@@ -94,8 +100,8 @@ Gerado de `GRAFO_TAREFAS.json` (352 tarefas). Diagrama completo em `GRAFO_TAREFA
 |---|---|---|---|---|---|---|
 | P03-A | Contratos semânticos (proposição, frame, evento) | P0 | 3 | concluida | P01-A | tests/integracao/contratos.test.js › todo o histórico de uma obra cumpre o contrato (eventos, entidades, proposições, ordem causal); tests/integracao/contratos.test.js › evento e entidade fora do contrato são apontados; tests/integracao/contratos.test.js › saber, mentir e desmentir viram proposições com modalidade e confiança |
 | P03-B | DSL de ações com operadores declarativos | P0 | 5 | concluida | P03-A, P03-B-01, P03-B-02 | tests/integracao/acoes.test.js › todo operador declara todos os campos da seção 33 e passa no validador; tests/integracao/acoes.test.js › planejamento encadeia operadores sem sequência programada à mão; tests/integracao/acoes.test.js › verbos do mundo declarados como operadores da linguagem |
-| P03-C | Estado autoritativo unificado (P, MW, NUC, AG, E, AF, MEM, NI) | P0 | 16 | pendente | P01-E, P03-A, P01-BUG-032, P03-C-01, P03-C-02, P03-C-03, P03-C-04, P03-C-05 | — |
-| P03-D | Simulação universal do mundo | P0 | 23 | pendente | P03-B, P03-D-01, P03-D-02, P03-D-03, P03-D-04, P03-D-05, P03-D-06 | — |
+| P03-C | Estado autoritativo unificado (P, MW, NUC, AG, E, AF, MEM, NI) | P0 | 16 | concluida | P01-E, P03-A, P01-BUG-032, P03-C-01, P03-C-02, P03-C-03, P03-C-04, P03-C-05 | tests/integracao/estado-unificado.test.js › conhecimento dos personagens conferido contra o núcleo |
+| P03-D | Simulação universal do mundo | P0 | 23 | concluida | P03-B, P03-D-01, P03-D-02, P03-D-03, P03-D-04, P03-D-05, P03-D-06 | tests/integracao/simulacao.test.js › mundo executa os verbos pela linguagem de ações; tests/integracao/simulacao.test.js › sistemas de poder declarativos por universo; tests/integracao/simulacao.test.js › cosmologia e dimensões (regras por universo) |
 | P03-E | Espaço e tempo (hierarquia, rotas, calendário) | P0 | 20 | pendente | P03-D, P03-E-01, P03-E-02, P03-E-03, P03-E-04, P03-E-05, P03-E-06, P03-E-07 | — |
 | P03-F | Inferência com justificativa e manutenção de verdade | P0 | 13 | pendente | P03-A, P03-D, P03-F-01, P03-F-02, P03-F-03, P03-F-04, P03-F-05 | — |
 | P03-G | Inversão do fluxo: evento antes da frase | P0 | 17 | pendente | P03-C, P03-D, P03-E, P03-F, P01-BUG-036, P03-G-01, P03-G-02, P03-G-03, P03-G-04 | — |
@@ -104,14 +110,14 @@ Gerado de `GRAFO_TAREFAS.json` (352 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P03-C-01 | conhecimento dos personagens conferido contra o núcleo | P0 | 3 | concluida | P01-E, P03-A | tests/integracao/estado-unificado.test.js › conhecimento dos personagens conferido contra o núcleo |
 | P03-C-02 | estado das coisas (aceso, aberto, atributos) como vista do núcleo | P0 | 3 | concluida | P01-E, P03-A, P03-C-01 | tests/integracao/estado-unificado.test.js › estado das coisas (aceso, aberto, atributos) como vista do núcleo |
 | P03-C-03 | energia dos personagens no núcleo | P0 | 2 | concluida | P01-E, P03-A, P03-C-02 | tests/integracao/estado-unificado.test.js › energia dos personagens no núcleo |
-| P03-C-04 | objetivos do enredo como entidades do núcleo com identidade estável | P0 | 4 | em_implementacao | P01-E, P03-A, P03-C-03 | — |
-| P03-C-05 | mapa de fontes atualizado e sem duplicado não medido | P0 | 2 | pendente | P01-E, P03-A, P03-C-04 | — |
+| P03-C-04 | objetivos do enredo como entidades do núcleo com identidade estável | P0 | 4 | concluida | P01-E, P03-A, P03-C-03 | tests/integracao/estado-unificado.test.js › objetivos do enredo como entidades do núcleo com identidade estável |
+| P03-C-05 | mapa de fontes atualizado e sem duplicado não medido | P0 | 2 | concluida | P01-E, P03-A, P03-C-04 | tests/integracao/estado-unificado.test.js › mapa de fontes atualizado e sem duplicado não medido; tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-032 uma só fonte autoritativa do mundo (físico, relações, posse, local, conhecimento e coisas conferidos contra o núcleo) |
 | P03-D-01 | mundo executa os verbos pela linguagem de ações | P0 | 5 | concluida | P03-B, P03-B-01 | tests/integracao/simulacao.test.js › mundo executa os verbos pela linguagem de ações |
-| P03-D-02 | regras de corpo: ferimento, cura no tempo, fome e sono | P0 | 4 | implementada | P03-B | tests/integracao/simulacao.test.js › regras de corpo: ferimento, cura no tempo, fome e sono |
-| P03-D-03 | regras de recursos e economia abstrata | P0 | 3 | implementada | P03-B | tests/integracao/simulacao.test.js › regras de recursos e economia abstrata |
+| P03-D-02 | regras de corpo: ferimento, cura no tempo, fome e sono | P0 | 4 | concluida | P03-B | tests/integracao/simulacao.test.js › regras de corpo: ferimento, cura no tempo, fome e sono |
+| P03-D-03 | regras de recursos e economia abstrata | P0 | 3 | concluida | P03-B | tests/integracao/simulacao.test.js › regras de recursos e economia abstrata |
 | P03-D-04 | sistemas de poder declarativos por universo | P0 | 4 | concluida | P03-B | tests/integracao/simulacao.test.js › sistemas de poder declarativos por universo |
-| P03-D-05 | níveis de detalhe da simulação | P0 | 4 | pendente | P03-B, P03-D-02, P03-D-03 | — |
-| P03-D-06 | cosmologia e dimensões (regras por universo) | P0 | 3 | pendente | P03-B, P03-D-04 | — |
+| P03-D-05 | níveis de detalhe da simulação | P0 | 4 | concluida | P03-B, P03-D-02, P03-D-03 | tests/integracao/simulacao.test.js › níveis de detalhe da simulação |
+| P03-D-06 | cosmologia e dimensões (regras por universo) | P0 | 3 | concluida | P03-B, P03-D-04 | tests/integracao/simulacao.test.js › cosmologia e dimensões (regras por universo) |
 | P03-E-01 | hierarquia espacial (universo → cômodo) no núcleo | P0 | 3 | pendente | P03-D | — |
 | P03-E-02 | conexões, rotas e tempo de viagem | P0 | 3 | pendente | P03-D, P03-E-01 | — |
 | P03-E-03 | calendário e relógio por universo com tempo absoluto | P0 | 3 | pendente | P03-D, P03-E-01 | — |
@@ -455,15 +461,15 @@ Gerado de `GRAFO_TAREFAS.json` (352 tarefas). Diagrama completo em `GRAFO_TAREFA
 
 ## P02-B · Banco persistente (IndexedDB/OPFS/SQLite/arquivo)
 
-- **P02-B-01** frio em arquivo sobrevive a reinício do processo _(pendente, P0, complexidade 3)_
+- **P02-B-01** frio em arquivo sobrevive a reinício do processo _(concluida, P0, complexidade 3)_
   - aceita quando: obra parada, processo encerrado e retomada com o mesmo arquivo dá texto idêntico; arquivo truncado é detectado e recusado com mensagem clara
   - teste: `tests/persistencia/armazenamento.test.js › frio em arquivo sobrevive a reinício do processo`
   - depende de: P02-A
-- **P02-B-02** base SQLite WASM avaliada com números _(pendente, P0, complexidade 2)_
+- **P02-B-02** base SQLite WASM avaliada com números _(concluida, P0, complexidade 2)_
   - aceita quando: tabela comparando escrita/leitura/tamanho com IndexedDB e arquivo; decisão registrada em DECISOES
   - teste: `tests/persistencia/armazenamento.test.js › base SQLite WASM avaliada com números`
   - depende de: P02-A
-- **P02-B-03** site grava o checkpoint em OPFS quando disponível e em IndexedDB senão _(pendente, P0, complexidade 3)_
+- **P02-B-03** site grava o checkpoint em OPFS quando disponível e em IndexedDB senão _(concluida, P0, complexidade 3)_
   - aceita quando: teste do site: parar, recarregar e retomar com cada base; mesma obra nas duas
   - teste: `tests/persistencia/armazenamento.test.js › site grava o checkpoint em OPFS quando disponível e em IndexedDB senão`
   - depende de: P02-A, P02-B-01
@@ -530,56 +536,6 @@ Gerado de `GRAFO_TAREFAS.json` (352 tarefas). Diagrama completo em `GRAFO_TAREFA
   - aceita quando: 10 lotes de 1.000 = obra contínua (hash dos resumos); sem regeneração
   - teste: `tests/escala/incremental.test.js › geração retomável em lotes (parar a cada N e continuar)`
   - depende de: P02-E, P02-G-01
-
-## P03-C · Estado autoritativo unificado (P, MW, NUC, AG, E, AF, MEM, NI)
-
-- **P03-C-01** conhecimento dos personagens conferido contra o núcleo _(concluida, P0, complexidade 3)_
-  - aceita quando: auditarFontes mede P.saber × núcleo × teoria da mente; divergência explicada ou 0
-  - teste: `tests/integracao/estado-unificado.test.js › conhecimento dos personagens conferido contra o núcleo`
-  - depende de: P01-E, P03-A
-- **P03-C-02** estado das coisas (aceso, aberto, atributos) como vista do núcleo _(concluida, P0, complexidade 3)_
-  - aceita quando: divergência 0 na auditoria; A/B não piora
-  - teste: `tests/integracao/estado-unificado.test.js › estado das coisas (aceso, aberto, atributos) como vista do núcleo`
-  - depende de: P01-E, P03-A, P03-C-01
-- **P03-C-03** energia dos personagens no núcleo _(concluida, P0, complexidade 2)_
-  - aceita quando: energia lida do núcleo e alterada só por eventos; checkpoint igual
-  - teste: `tests/integracao/estado-unificado.test.js › energia dos personagens no núcleo`
-  - depende de: P01-E, P03-A, P03-C-02
-- **P03-C-04** objetivos do enredo como entidades do núcleo com identidade estável _(em_implementacao, P0, complexidade 4)_
-  - aceita quando: objetivo referenciado por id em todos os módulos; encerrado pode sair da RAM sem quebrar referência
-  - teste: `tests/integracao/estado-unificado.test.js › objetivos do enredo como entidades do núcleo com identidade estável`
-  - depende de: P01-E, P03-A, P03-C-03
-- **P03-C-05** mapa de fontes atualizado e sem duplicado não medido _(pendente, P0, complexidade 2)_
-  - aceita quando: AUDITORIA_ESTADO.md sem linha "não medido"; teste adversarial do BUG-032 cobre todos os fatos
-  - teste: `tests/integracao/estado-unificado.test.js › mapa de fontes atualizado e sem duplicado não medido`
-  - depende de: P01-E, P03-A, P03-C-04
-
-## P03-D · Simulação universal do mundo
-
-- **P03-D-01** mundo executa os verbos pela linguagem de ações _(concluida, P0, complexidade 5)_
-  - aceita quando: mundo.js chama executarAcao em vez de efeitos próprios; A/B com o mesmo avaliador não piora
-  - teste: `tests/integracao/simulacao.test.js › mundo executa os verbos pela linguagem de ações`
-  - depende de: P03-B, P03-B-01
-- **P03-D-02** regras de corpo: ferimento, cura no tempo, fome e sono _(implementada, P0, complexidade 4)_
-  - aceita quando: ferimento tem gravidade e cura por dias; fome e sono sobem com o tempo e mudam ações possíveis
-  - teste: `tests/integracao/simulacao.test.js › regras de corpo: ferimento, cura no tempo, fome e sono`
-  - depende de: P03-B
-- **P03-D-03** regras de recursos e economia abstrata _(implementada, P0, complexidade 3)_
-  - aceita quando: dinheiro e bens por entidade, trocas só por operadores; soma conservada em compra/venda
-  - teste: `tests/integracao/simulacao.test.js › regras de recursos e economia abstrata`
-  - depende de: P03-B
-- **P03-D-04** sistemas de poder declarativos por universo _(concluida, P0, complexidade 4)_
-  - aceita quando: energia amaldiçoada (jujutsu) e o sistema de ilhas-de-sal como regras de pacote; custo, limite e falha
-  - teste: `tests/integracao/simulacao.test.js › sistemas de poder declarativos por universo`
-  - depende de: P03-B
-- **P03-D-05** níveis de detalhe da simulação _(pendente, P0, complexidade 4)_
-  - aceita quando: entidade fora de cena simulada em nível agregado; ao reentrar em cena o estado detalhado é coerente com o agregado
-  - teste: `tests/integracao/simulacao.test.js › níveis de detalhe da simulação`
-  - depende de: P03-B, P03-D-02, P03-D-03
-- **P03-D-06** cosmologia e dimensões (regras por universo) _(pendente, P0, complexidade 3)_
-  - aceita quando: universo declara leis (gravidade, magia, tecnologia) e o validador recusa ação que as viola
-  - teste: `tests/integracao/simulacao.test.js › cosmologia e dimensões (regras por universo)`
-  - depende de: P03-B, P03-D-04
 
 ## P03-E · Espaço e tempo (hierarquia, rotas, calendário)
 

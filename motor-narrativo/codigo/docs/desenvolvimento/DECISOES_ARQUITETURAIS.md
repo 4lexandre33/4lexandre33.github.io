@@ -41,3 +41,5 @@
 39. **Estado inicial é acontecimento**: a energia de partida entra no histórico, para que reconstruir o histórico dê o estado (P01-E) também para a energia.
 40. **Sistema de poder em dados**: custo, limite e fracasso das técnicas são do universo (acoes.json), e o mínimo de recurso pode vir de um papel (`$custo`).
 
+41. **SQLite WASM avaliado e não adotado** (v4.10, P02-B-02): números em `docs/benchmarks/armazenamento-sqlite-wasm.md`. O sql.js mantém o banco inteiro na RAM (anula o objetivo do BUG-031); a variante com OPFS exige COOP/COEP, que o GitHub Pages não envia. O frio só de acréscimo é 7× mais rápido na escrita e 5× na leitura e já é síncrono.
+42. **Impressão digital do frio**: o checkpoint guarda o tamanho e um FNV-1a incremental do conteúdo; a retomada recusa arquivo truncado ou trocado com mensagem clara.

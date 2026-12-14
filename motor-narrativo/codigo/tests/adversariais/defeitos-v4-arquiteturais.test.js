@@ -42,10 +42,10 @@ describe('defeitos arquiteturais v4.0', () => {
     expect(b.fim.capitulos.filter((c) => c.compacto).length).toBe(16 - 5);
     expect(M.validarLimites({ historicoEmMemoria: 1 }).erros.length).toBe(1);
   }, 240000);
-  it('BUG-032 uma só fonte autoritativa do mundo (físico, relações, posse e local conferidos contra o núcleo)', () => {
+  it('BUG-032 uma só fonte autoritativa do mundo (físico, relações, posse, local, conhecimento e coisas conferidos contra o núcleo)', () => {
     // físico, relações e posse são vistas do núcleo; a auditoria confere cada fato a cada capítulo
     const it = M.gerarObra({ capitulos: 10, semente: 'b32', palavras: 900, leve: true, auditarFontes: true }); let r; while (!(r = it.next()).done);
-    const F = r.value.observabilidade.fontes; for (const k of ['fisico', 'posse', 'local', 'relacao']) { expect(F[k].verificados).toBeGreaterThan(0); expect(F[k].divergentes).toBe(0); }
+    const F = r.value.observabilidade.fontes; for (const k of ['fisico', 'posse', 'local', 'relacao', 'saber', 'fichas', 'coisas']) { expect(F[k].verificados, k).toBeGreaterThan(0); expect(F[k].divergentes, k).toBe(0); } // v4.10: conhecimento e estado das coisas também
   }, 120000);
   it.fails('BUG-033 ritmo não é uma curva global periódica', () => { const a = [1, 2, 3, 4, 5, 6, 7, 8].map((c) => M.alvoTensao(c, 100)); expect(a[4] - a[0]).not.toBeCloseTo(0.38 * 4 / 99, 5); });
   it.fails('BUG-034 avaliação com humanos na calibração', () => { expect(M.VALIDACAO_CALIBRACAO?.humana).toBeDefined(); });

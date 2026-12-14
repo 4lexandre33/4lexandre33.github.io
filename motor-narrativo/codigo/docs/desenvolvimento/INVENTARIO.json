@@ -1,10 +1,10 @@
 {
- "gerado": "2026-12-14T12:49:26.100Z",
+ "gerado": "2026-12-14T13:49:53.268Z",
  "totais": {
   "modulos": 81,
-  "linhas": 18747,
-  "kb": 1564,
-  "obraKB": 202.2,
+  "linhas": 18792,
+  "kb": 1570,
+  "obraKB": 203.3,
   "naGeracao": 49,
   "foraDaGeracao": [
    "analiseobra.js",
@@ -43,9 +43,9 @@
  },
  "modulos": {
   "acoes.js": {
-   "linhas": 226,
-   "kb": 30.3,
-   "exportacoes": 11,
+   "linhas": 243,
+   "kb": 32.1,
+   "exportacoes": 12,
    "imports": [
     "nucleo.js"
    ],
@@ -496,7 +496,7 @@
   },
   "dados/pacotes.js": {
    "linhas": 3,
-   "kb": 26.8,
+   "kb": 27.4,
    "exportacoes": 1,
    "imports": [],
    "importadoPor": [
@@ -728,8 +728,8 @@
    "exposto": true
   },
   "frio.js": {
-   "linhas": 73,
-   "kb": 4.5,
+   "linhas": 77,
+   "kb": 5.2,
    "exportacoes": 3,
    "imports": [],
    "importadoPor": [
@@ -1081,8 +1081,8 @@
    "exposto": true
   },
   "nucleo.js": {
-   "linhas": 367,
-   "kb": 43.3,
+   "linhas": 368,
+   "kb": 43.6,
    "exportacoes": 8,
    "imports": [
     "serializacao.js"
@@ -1093,7 +1093,8 @@
     "estaticos.js",
     "index.js",
     "index.js",
-    "obra.js"
+    "obra.js",
+    "pacotes.js"
    ],
    "responsabilidade": "Fase 2 da especificação v4 · núcleo semântico.",
    "mencoesTeste": 3,
@@ -1101,9 +1102,9 @@
    "exposto": true
   },
   "objetivos.js": {
-   "linhas": 127,
-   "kb": 8.3,
-   "exportacoes": 5,
+   "linhas": 144,
+   "kb": 9.5,
+   "exportacoes": 6,
    "imports": [],
    "importadoPor": [
     "enredo.js",
@@ -1117,8 +1118,8 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 1533,
-   "kb": 202.2,
+   "linhas": 1538,
+   "kb": 203.3,
    "exportacoes": 6,
    "imports": [
     "escritor.js",
@@ -1210,12 +1211,13 @@
    "exposto": true
   },
   "pacotes.js": {
-   "linhas": 164,
-   "kb": 15.6,
+   "linhas": 165,
+   "kb": 16.3,
    "exportacoes": 11,
    "imports": [
     "morfologia.js",
-    "acoes.js"
+    "acoes.js",
+    "nucleo.js"
    ],
    "importadoPor": [
     "index.js",

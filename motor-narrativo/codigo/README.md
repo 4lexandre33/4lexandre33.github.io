@@ -690,6 +690,12 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.11 · Leis do universo, tempo fora de cena e retomada entre sessões (especificação mestra v6, incremento 11)
+
+- `universos/<id>/acoes.json` aceita `leis`: proibir uma ação (ninguém ressuscita) ou exigir condições para ela; o núcleo recusa o que a lei proíbe.
+- Quem volta à cena recebe o tempo que passou longe (comeu, dormiu, o ferimento sarou com os dias).
+- Parar uma obra e continuar em outro processo (Node) ou depois de recarregar a página (site) dá o mesmo texto; um arquivo de estado trocado ou cortado é recusado.
+
 ## v4.10 · Uma fonte só para o que cada um sabe, as coisas e a energia (especificação mestra v6, incremento 10)
 
 - O que o personagem sabe, se uma luz está acesa ou uma caixa aberta e quanta energia resta agora vêm do núcleo; antes havia cópias que podiam discordar.

@@ -138,5 +138,28 @@
   "recurso": "energia",
   "maximo": 100,
   "descricao": "cada técnica gasta o próprio custo do recurso; sem recurso suficiente a tentativa fracassa com o efeito de fracasso do sistema"
- }
+ },
+ "leis": [
+  {
+   "id": "afogados_voltam_assombracoes",
+   "descricao": "os afogados voltam como assombrações, não como gente: ninguém devolve a vida",
+   "proibe": [
+    "ressuscitar"
+   ]
+  },
+  {
+   "id": "mare_cansa",
+   "descricao": "quem está esgotado não chama a maré",
+   "exige": {
+    "tecnica_mare": [
+     {
+      "tipo": "maximo",
+      "sujeito": "$agente",
+      "objeto": "cansaco",
+      "valor": 3
+     }
+    ]
+   }
+  }
+ ]
 }

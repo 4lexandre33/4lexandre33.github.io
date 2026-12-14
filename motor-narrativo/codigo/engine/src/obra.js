@@ -14,11 +14,11 @@
  */
 import { gerador } from './escritor.js';
 import { exporEstado, escalarRng, criarCheckpointer, fabricar } from './serializacao.js';
-import { verboDoMundo, executar as executarAcao, instalarAcoes } from './acoes.js';
+import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena } from './acoes.js';
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.10.0';
+export const VERSAO_CHECKPOINT = '4.11.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario } from './pacotes.js';
 import { criarAplicador } from './aprendizado.js';
@@ -683,7 +683,7 @@ export function* gerarObra(opcoes = {}) {
       for (const [cp, evs] of pags) arquivarPagina('historico', pad(cp), { capitulo: cp, eventos: evs }); }
     const rels = NUC.paginarRelacoes(ate); if (rels.length) { OBS.relacoesPaginadas = (OBS.relacoesPaginadas || 0) + rels.length; arquivarPagina('relacoes', pad(ate), { ateCapitulo: ate, relacoes: rels }); }
     OBS.episodiosNoFrio = (OBS.episodiosNoFrio || 0) + MEM.esfriar(ate);
-    const tObj = E.O.compactarLog(ate, objLidos); const rsm = MEM.compactar(ate); if (tObj.length || rsm.length) arquivarPagina('objetivos', pad(ate), { ateCapitulo: ate, transicoes: tObj, resumos: rsm });
+    const tObj = E.O.compactarLog(ate, objLidos); if (!opcoes.experimento?.objetivosQuentes) E.O.esfriar(FRIO, ate); /* v4.10 · P03-C-04 */ const rsm = MEM.compactar(ate); if (tObj.length || rsm.length) arquivarPagina('objetivos', pad(ate), { ateCapitulo: ate, transicoes: tObj, resumos: rsm });
     const rds = RD.compactar(ate); if (rds.questoes.length || rds.selecoes.length || rds.consequencias.length) arquivarPagina('rede', pad(ate), { ateCapitulo: ate, ...rds });
     const ags = AG.compactar(ate); const mws = MW.compactar(ate); const afs = AF.compactar(ate); if (ags.acoes.length || ags.aprendizados.length || ags.relacoes.length || mws.length || afs.length) arquivarPagina('personagens', pad(ate), { ateCapitulo: ate, ...ags, memoriasDoMundo: mws, emocoes: afs });
     OBS.memoriasNoFrio = (OBS.memoriasNoFrio || 0) + MW.esfriar(ate); // depois de compactar: só as que ainda podem virar lembrança
@@ -717,6 +717,9 @@ export function* gerarObra(opcoes = {}) {
     function garantirMisterio() { if (NI.misterios.some((m) => m.id === 'mandante') || !(E.O.lista.some((g) => g.chave === 'mandante') || (E.mundo.pistas || 0) > 0)) return; // o mistério nasce com a pergunta (ou com a primeira pista)
       NI.criarMisterio({ id: 'mandante', pergunta: 'quem pagou o assassino', verdade: 'X', pistas: PISTAS, suspeitos: ['X', 'A', 'ramo'], envolvidos: ['A2', 'X'], conhecedores: ['X', 'A2'], implica: fabricar(FAB, 'implicaMandante') });
       NI.leitor.perguntas.add('quem pagou o assassino'); NI.leitor.ocultados.add('mandante');
+      // v4.10 · P03-D-03: a verdade do mistério também é fato econômico no núcleo — o mandante tinha com que pagar e contratou o
+      // assassino (oculto: só os dois sabem). Dinheiro se conserva; "quem pagou" passa a ter resposta consultável no núcleo.
+      if (!EXP.semNucleo && !EXP.semEconomia && P.X && P.A2) { const ex = NUC.entidade('pers:X'); if (NUC.estadoDe('X', 'dinheiro') === undefined) NUC.emitir('mudar_estado', { objeto: ex, atributo: 'dinheiro', valor: 100 }, { fonte: 'enredo', intencao: 'a fortuna do mandante' }); executarAcao(NUC, 'contratar', { agente: 'X', paciente: 'A2', tema: 'o serviço contra o herdeiro', preco: 60 }, { tentativa: false, intencao: 'pagar o assassino', emissao: { testemunhas: [] } }); }
       for (const q of ['X', 'A2']) if (AG.tom[q]) (AG.tom[q].naoSabe.G ||= new Set()).add(PISTAS[PISTAS.length - 1][1]);
     }
     const noticiasCap = new Set();
@@ -1242,6 +1245,7 @@ export function* gerarObra(opcoes = {}) {
       // P3: quem a própria cena traz (o treino tem o mestre; a luta, o inimigo; a política, o ancião)
       const INTR = { treino: ['M'], politica: ['X'], segredo: ['X'], proposta: ['A'], ameaca: [pc.contra && pc.contra !== 'inimigo' ? pc.contra : 'A2'], luta: [contra], cura: ['B'], alianca: [pc.com || 'B2'] }[tipo] || [];
       MW.sit.presentes = ['G', ...(ctx.outro ? [ctx.outro] : []), ...INTR.filter((x) => x && P[x])];
+      if (!EXP.semNucleo && !EXP.semNivelDetalhe) for (const id of MW.sit.presentes) if (P[id] && P[id].vivo !== false) reentrarEmCena(NUC, id, REL.dia); // v4.10 · P03-D-05
       if (k === 0) continuidadeDoDia();
       // F3: expor quem entra pela primeira vez (uma vez na obra, só quando a cena pede)
       const expos = !!(ctx.outro && P[ctx.outro] && MW.expor('pessoa:' + ctx.outro)); if (expos) frase(exposicaoDe(ctx.outro), { tipo: 'exposicao', quem: ctx.outro, funcao: 'expor', fonte: 'ficha de ' + P[ctx.outro].nome }, true);
@@ -1423,14 +1427,15 @@ export function* gerarObra(opcoes = {}) {
   }
   const estado = Object.values(P).map((p) => ({ nome: p.nome, energia: p.energia, ferido: p.ferido, vivo: p.vivo, saber: [...p.saber], relacoes: p.rel }));
   const aliases = U.elenco.map((p) => [p.nome, ...(p.apelidos || [])].join('|'));
+  const OLC = E.O.lista.map((g) => E.O.completo(g, FRIO)); // v4.10 · P03-C-04: o resumo lê o objetivo inteiro (do frio, se esfriou)
   const objetivos = {
-    lista: E.O.lista.map(({ condicao, impossivel, pre, ...g }) => ({ ...g, dono: P[g.dono]?.nome || g.dono, para: g.para ? P[g.para]?.nome : undefined })),
+    lista: OLC.map(({ condicao, impossivel, pre, frio: _f, compacto: _c, ...g }) => ({ ...g, dono: P[g.dono]?.nome || g.dono, para: g.para ? P[g.para]?.nome : undefined })),
     log: E.O.log.map((t) => ({ ...t, dono: P[t.dono]?.nome || t.dono })),
     mundo: { ...E.mundo, aliados: [...E.mundo.aliados].map((x) => P[x]?.nome), promessasCumpridas: [...E.mundo.promessasCumpridas] },
     necessidade: Array.from({ length: capitulos.length }, (_, i) => capitulos[i].necessidade),
   };
   // Parte 23: o coração da obra — emoções por personagem, motivos e hierarquia, obstáculos, gatilhos, conhecimento
-  const cadeias = E.O.lista.filter((g) => g.dono === 'G' && g.escala !== 'curto').map((g) => ({ descricao: g.descricao, estado: g.estado, escala: g.escala, cadeia: MOT.cadeia(g).map((n) => `${n.nivel}: ${n.descricao}`) }));
+  const cadeias = OLC.filter((g) => g.dono === 'G' && g.escala !== 'curto').map((g) => ({ descricao: g.descricao, estado: g.estado, escala: g.escala, cadeia: MOT.cadeia(g).map((n) => `${n.nivel}: ${n.descricao}`) }));
   const nomeDe = (id) => P[id]?.nome || id;
   const afR = AF.resumo();
   const afeto = {
@@ -1476,7 +1481,7 @@ export function* gerarObra(opcoes = {}) {
     x.frasesComEvento = capitulos.reduce((n, cp) => n + (cp.compacto ? cp.frasesComEvento : cp.frases.filter((f) => f.evento).length), 0);
     return x;
   })();
-  const metas = { ...MT.exportar(P), maisPesados: E.O.lista.filter((g) => g.dono === 'G').map((g) => ({ descricao: g.descricao, escala: g.escala, estado: g.estado, prazo: g.prazo ?? null, aposta: g.aposta || null, peso: pesoObjetivo(g, nCap) })).sort((a, b) => b.peso - a.peso).slice(0, 12) };
+  const metas = { ...MT.exportar(P), maisPesados: OLC.filter((g) => g.dono === 'G').map((g) => ({ descricao: g.descricao, escala: g.escala, estado: g.estado, prazo: g.prazo ?? null, aposta: g.aposta || null, peso: pesoObjetivo(g, nCap) })).sort((a, b) => b.peso - a.peso).slice(0, 12) };
   const memoria = { ...MEM.exportar(), camadasDoProtagonista: MEM.camadas('G', { narrativa: { perguntasAbertas: rede.questoes.emAberto.length, pendencias: rede.questoes.emAberto.slice(0, 8) }, discursiva: { leitorJaSabe: (mundo.leitorSabe || []).length ?? null } }), resumos: MEM.resumos.slice(-12) };
   const agentes = AG.exportar();
   const narrativa = { ...NI.exportar(), causal: GC.exportar(), cascata: CAS.exportar() };

@@ -2,6 +2,30 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 11 · 2026-12-14 · v4.11.0 · P03-C e P03-D concluídas, persistência entre processos (P02-B)
+
+Seguindo o grafo pelo caminho crítico. Todas as mudanças mantêm o texto das obras idêntico ao da v4.10 (A/B em duas amostras: 0/12 obras mudaram).
+
+**P03-C concluída (estado unificado):**
+- P03-C-04 · objetivos: objetivo encerrado e compactado vai para o frio; na RAM fica só o que a geração consulta (id, chave, estado, dono, tipo, escala, descrição, pai…). O resumo final lê o objetivo inteiro de volta. 60 capítulos com janela 6: 150 de 167 objetivos fora da RAM, obra idêntica. A saga passou a guardar ids.
+- P03-C-05 · mapa de fontes: nenhuma estrutura sem medida ou classe em `AUDITORIA_ESTADO.md`; o teste adversarial do BUG-032 confere físico, relações, posse, local, conhecimento e coisas.
+
+**P03-D concluída (simulação do mundo):**
+- P03-D-05 · nível de detalhe: quem volta à cena recebe de uma vez o tempo que passou fora (`viver_fora_de_cena`: rotina de comer e dormir, ferimento grave curando pelos dias), e o estado agregado é igual ao da simulação detalhada dia a dia (teste). Isso também liga as regras de corpo (P03-D-02) à obra.
+- P03-D-06 · cosmologia: cada universo declara leis em `acoes.json` — proibir um operador (em Jujutsu e nas Ilhas de Sal, ninguém ressuscita) ou exigir condições (domínio só com reserva de energia; quem está esgotado não chama a maré). Lei violada é restrição dura: o núcleo recusa.
+- P03-D-03 · economia ligada à trama: a verdade do mistério ("quem pagou o assassino") virou um contrato pago no núcleo, oculto, com dinheiro conservado — a pergunta passa a ter resposta consultável.
+
+**P02-B (persistência):** subtarefas concluídas; a macrotarefa espera o BUG-031.
+- P02-B-01: o frio em arquivo sobrevive ao fim do processo — parar num processo e continuar em outro dá o mesmo texto da obra feita de uma vez. O checkpoint ganhou a impressão digital do arquivo (FNV-1a incremental): arquivo truncado ou trocado é recusado com mensagem clara (testado com processos de verdade).
+- P02-B-02: SQLite WASM avaliado com números (`docs/benchmarks/armazenamento-sqlite-wasm.md`) e não adotado: guarda o banco inteiro na RAM; o frio é 7× mais rápido na escrita e 5× na leitura.
+- P02-B-03: no site, o checkpoint vai para um arquivo do OPFS quando o navegador tem e para o IndexedDB quando não; o teste do site para, recarrega a página e retoma com cada base — retomada idêntica nas duas.
+
+**Grafo:** o BUG-031 (agora no caminho crítico) foi decomposto em 6 subtarefas pelas estruturas que mais crescem, medidas no checkpoint (16,8 KB por capítulo no total, 151 capítulos com janela 6). Correções grandes também podem ser decompostas. Um defeito do construtor do grafo apareceu no caminho (regenerar apagava as subtarefas de macrotarefas já concluídas); corrigido, com teste que confere que toda subtarefa listada existe e que toda tarefa tem os campos da seção 6.
+
+**Defeitos pegos pelas verificações e corrigidos antes de publicar:** papel temático `dia` fora do vocabulário dos contratos (agora um teste confere todo papel de todo operador); comentário de linha engolindo código no script de teste entre processos; o teste de retomada do site rodando no meio da sequência (passou para o fim, depois de recarregar).
+
+**Progresso:** 55 de 358 tarefas concluídas; 48 de 194 requisitos satisfeitos (24,7%).
+
 ## Incremento 10 · 2026-12-14 · v4.10.0 · Aplicação do grafo: estado unificado (P03-C) e regras do mundo (P03-D)
 
 Seguindo o caminho crítico do grafo.

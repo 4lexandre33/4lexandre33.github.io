@@ -24,8 +24,8 @@ flowchart TD
   P02_G["P02-G<br/>Geração incremental sem limite de 1.000 capítulo"]:::pen
   P03_A["P03-A<br/>Contratos semânticos (proposição, frame, evento)"]:::ok
   P03_B["P03-B<br/>DSL de ações com operadores declarativos"]:::ok
-  P03_C["P03-C<br/>Estado autoritativo unificado (P, MW, NUC, AG, E"]:::pen
-  P03_D["P03-D<br/>Simulação universal do mundo"]:::pen
+  P03_C["P03-C<br/>Estado autoritativo unificado (P, MW, NUC, AG, E"]:::ok
+  P03_D["P03-D<br/>Simulação universal do mundo"]:::ok
   P03_E["P03-E<br/>Espaço e tempo (hierarquia, rotas, calendário)"]:::pen
   P03_F["P03-F<br/>Inferência com justificativa e manutenção de ver"]:::pen
   P03_G["P03-G<br/>Inversão do fluxo: evento antes da frase"]:::pen
@@ -150,9 +150,9 @@ flowchart TD
   P01_BUG_034["P01-BUG-034<br/>Corrigir BUG-034: Avaliadores superficiais e mal"]:::pen
   P01_BUG_035["P01-BUG-035<br/>Corrigir BUG-035: Gramática composicional com co"]:::pen
   P01_BUG_036["P01-BUG-036<br/>Corrigir BUG-036: Evento criado depois da frase"]:::pen
-  P02_B_01["P02-B-01<br/>frio em arquivo sobrevive a reinício do processo"]:::pen
-  P02_B_02["P02-B-02<br/>base SQLite WASM avaliada com números"]:::pen
-  P02_B_03["P02-B-03<br/>site grava o checkpoint em OPFS quando disponíve"]:::pen
+  P02_B_01["P02-B-01<br/>frio em arquivo sobrevive a reinício do processo"]:::ok
+  P02_B_02["P02-B-02<br/>base SQLite WASM avaliada com números"]:::ok
+  P02_B_03["P02-B-03<br/>site grava o checkpoint em OPFS quando disponíve"]:::ok
   P02_C_01["P02-C-01<br/>índice persistente por entidade consultado sem c"]:::pen
   P02_C_02["P02-C-02<br/>índice temporal (capítulo, instante) persistente"]:::pen
   P02_C_03["P02-C-03<br/>índice causal persistente (causa → efeitos)"]:::pen
@@ -170,14 +170,14 @@ flowchart TD
   P03_C_01["P03-C-01<br/>conhecimento dos personagens conferido contra o "]:::ok
   P03_C_02["P03-C-02<br/>estado das coisas (aceso, aberto, atributos) com"]:::ok
   P03_C_03["P03-C-03<br/>energia dos personagens no núcleo"]:::ok
-  P03_C_04["P03-C-04<br/>objetivos do enredo como entidades do núcleo com"]:::and
-  P03_C_05["P03-C-05<br/>mapa de fontes atualizado e sem duplicado não me"]:::pen
+  P03_C_04["P03-C-04<br/>objetivos do enredo como entidades do núcleo com"]:::ok
+  P03_C_05["P03-C-05<br/>mapa de fontes atualizado e sem duplicado não me"]:::ok
   P03_D_01["P03-D-01<br/>mundo executa os verbos pela linguagem de ações"]:::ok
-  P03_D_02["P03-D-02<br/>regras de corpo: ferimento, cura no tempo, fome "]:::imp
-  P03_D_03["P03-D-03<br/>regras de recursos e economia abstrata"]:::imp
+  P03_D_02["P03-D-02<br/>regras de corpo: ferimento, cura no tempo, fome "]:::ok
+  P03_D_03["P03-D-03<br/>regras de recursos e economia abstrata"]:::ok
   P03_D_04["P03-D-04<br/>sistemas de poder declarativos por universo"]:::ok
-  P03_D_05["P03-D-05<br/>níveis de detalhe da simulação"]:::pen
-  P03_D_06["P03-D-06<br/>cosmologia e dimensões (regras por universo)"]:::pen
+  P03_D_05["P03-D-05<br/>níveis de detalhe da simulação"]:::ok
+  P03_D_06["P03-D-06<br/>cosmologia e dimensões (regras por universo)"]:::ok
   P03_E_01["P03-E-01<br/>hierarquia espacial (universo → cômodo) no núcle"]:::pen
   P03_E_02["P03-E-02<br/>conexões, rotas e tempo de viagem"]:::pen
   P03_E_03["P03-E-03<br/>calendário e relógio por universo com tempo abso"]:::pen
@@ -356,6 +356,12 @@ flowchart TD
   P17_B_01["P17-B-01<br/>cobertura de 100% dos requisitos com evidência"]:::pen
   P17_C_01["P17-C-01<br/>pendências finais corrigidas ou registradas"]:::pen
   P17_D_01["P17-D-01<br/>relatório final com números reproduzíveis"]:::pen
+  P01_BUG_031_01["P01-BUG-031-01<br/>entidades do núcleo de coisas fora de cena vão p"]:::pen
+  P01_BUG_031_02["P01-BUG-031-02<br/>relações temporais fechadas saem da RAM"]:::pen
+  P01_BUG_031_03["P01-BUG-031-03<br/>contagem de uso de moldes com janela e decaiment"]:::pen
+  P01_BUG_031_04["P01-BUG-031-04<br/>memória episódica: campos quentes mínimos e índi"]:::pen
+  P01_BUG_031_05["P01-BUG-031-05<br/>metadados de capítulos, memórias do mundo e plan"]:::pen
+  P01_BUG_031_06["P01-BUG-031-06<br/>crescimento total abaixo de 3 KB por capítulo"]:::pen
   P00_A --> P00_B
   P00_A --> P00_C
   P00_C --> P00_D
@@ -784,6 +790,12 @@ flowchart TD
   P00_D --> P01_BUG_029
   P00_D --> P01_BUG_030
   P00_D --> P01_BUG_031
+  P01_BUG_031_01 --> P01_BUG_031
+  P01_BUG_031_02 --> P01_BUG_031
+  P01_BUG_031_03 --> P01_BUG_031
+  P01_BUG_031_04 --> P01_BUG_031
+  P01_BUG_031_05 --> P01_BUG_031
+  P01_BUG_031_06 --> P01_BUG_031
   P00_D --> P01_BUG_032
   P00_D --> P01_BUG_033
   P00_D --> P01_BUG_034
@@ -1187,3 +1199,14 @@ flowchart TD
   P17_A --> P17_B_01
   P17_B --> P17_C_01
   P17_C --> P17_D_01
+  P00_D --> P01_BUG_031_01
+  P00_D --> P01_BUG_031_02
+  P00_D --> P01_BUG_031_03
+  P00_D --> P01_BUG_031_04
+  P00_D --> P01_BUG_031_05
+  P00_D --> P01_BUG_031_06
+  P01_BUG_031_01 --> P01_BUG_031_06
+  P01_BUG_031_02 --> P01_BUG_031_06
+  P01_BUG_031_03 --> P01_BUG_031_06
+  P01_BUG_031_04 --> P01_BUG_031_06
+  P01_BUG_031_05 --> P01_BUG_031_06

@@ -1328,11 +1328,24 @@ const IDB = {
   async listar() { const db = await IDB.abrir(); return new Promise((ok, erro) => { const rq = db.transaction('obras').objectStore('obras').getAll(); rq.onsuccess = () => ok(rq.result || []); rq.onerror = () => erro(rq.error); }); },
   async apagar(id) { const db = await IDB.abrir(); return new Promise((ok) => { const tx = db.transaction('obras', 'readwrite'); tx.objectStore('obras').delete(id); tx.oncomplete = () => ok(); }); },
 };
+/* v4.10 · P02-B-03: o checkpoint (o maior pedaço do salvo) vai para um arquivo do OPFS quando o navegador tem; o resto do
+   salvo fica no IndexedDB com a marca `checkpointEm: 'opfs'`. Sem OPFS (ou se ele falhar), tudo vai para o IndexedDB. */
+const CKOPFS = {
+  disponivel: () => !!(navigator.storage && navigator.storage.getDirectory) && !window.__semOPFS,
+  async pasta() { return (await navigator.storage.getDirectory()).getDirectoryHandle('motor-narrativo-checkpoints', { create: true }); },
+  async gravar(id, ck) { const f = await (await CKOPFS.pasta()).getFileHandle(id + '.json', { create: true }); const w = await f.createWritable(); await w.write(JSON.stringify(ck)); await w.close(); },
+  async ler(id) { const f = await (await CKOPFS.pasta()).getFileHandle(id + '.json'); return JSON.parse(await (await f.getFile()).text()); },
+  async apagar(id) { try { await (await CKOPFS.pasta()).removeEntry(id + '.json'); } catch { /* já não existe */ } },
+};
 async function salvarNoNavegador(obraParcial, op, checkpoint = null) {
   const s = M.salvarObra(obraParcial, op, { versaoMotor: M.VERSAO || '', checkpoint }); s.id = `${op.semente || 'obra'}-${op.capitulos}-${Date.now()}`; s.salvoEm = new Date().toISOString(); s.nucleo = null; // o histórico se refaz na retomada
-  try { await IDB.salvar(s); } catch (e) { console.warn('IndexedDB indisponível', e); }
+  let guardar = s;
+  if (s.checkpoint && CKOPFS.disponivel()) { try { await CKOPFS.gravar(s.id, s.checkpoint); guardar = { ...s, checkpoint: null, checkpointEm: 'opfs' }; } catch (e) { console.warn('OPFS indisponível; o checkpoint vai para o IndexedDB', e); } }
+  try { await IDB.salvar(guardar); } catch (e) { console.warn('IndexedDB indisponível', e); }
   return s;
 }
+/** Salvo como estava antes de guardar: o checkpoint volta do OPFS quando foi para lá. */
+async function completarSalvo(s) { if (s.checkpointEm !== 'opfs' || s.checkpoint) return s; try { return { ...s, checkpoint: await CKOPFS.ler(s.id), checkpointEm: undefined }; } catch (e) { console.warn('checkpoint do OPFS não encontrado; a retomada refaz a obra', e); return { ...s, checkpointEm: undefined }; } }
 function rodarGerador(fazer, op, N, caps, jaFeitos = 0) {
   // v4.3: o pedido de parada vai ao motor (controle); ele termina o capítulo em curso, grava o checkpoint e para
   const CTL = { checkpoint: false, parar: false }; let CK = null;
@@ -1355,21 +1368,22 @@ function rodarGerador(fazer, op, N, caps, jaFeitos = 0) {
   };
   setTimeout(passo, 20);
 }
-function retomarSalvo(s) {
+async function retomarSalvo(s0) {
+  const s = await completarSalvo(s0);
   const v = M.validarSalvo(s); if (!v.ok) { alert('Obra salva inválida: ' + v.erros.join('; ')); return; }
   $('obOut').innerHTML = s.checkpoint ? `<p class="mut" id="obProg">Retomando do capítulo ${s.capitulosGerados} (estado completo salvo) até o ${s.capitulosPlanejados}…</p>` : `<p class="mut" id="obProg">Retomando: refazendo os ${s.capitulosGerados} capítulos salvos (conferindo os hashes) e continuando até o ${s.capitulosPlanejados}…</p>`;
   const ir = () => rodarGerador((x) => M.retomarObra(s, gerarComModelo, x), s.opcoes, s.capitulosPlanejados, [...s.capitulos], s.capitulosGerados);
   if (s.opcoes.usarModelo) carregarModeloSite().then(ir); else ir();
 }
-Object.assign(window, { IDB, salvarNoNavegador, retomarSalvo }); // este trecho fica dentro de um bloco: expõe para o console e os testes
+Object.assign(window, { IDB, CKOPFS, salvarNoNavegador, retomarSalvo, completarSalvo }); // este trecho fica dentro de um bloco: expõe para o console e os testes
 $('obSalvas').addEventListener('click', async () => {
   let l = []; try { l = await IDB.listar(); } catch { /* sem IndexedDB */ }
   l.sort((a, b) => String(b.salvoEm).localeCompare(String(a.salvoEm)));
   $('obOut').innerHTML = l.length ? `<h3>Obras salvas</h3><ul style="padding-left:18px">${l.map((s) => `<li>${esc(s.opcoes.semente || '—')} · ${s.capitulosGerados} de ${s.capitulosPlanejados} capítulos · ${esc(s.salvoEm || '')} <button class="bt" data-ret="${esc(s.id)}">${s.capitulosGerados < s.capitulosPlanejados ? 'Retomar' : 'Refazer e abrir'}</button> <button class="bt" data-exp="${esc(s.id)}">Exportar JSON</button> <button class="bt" data-del="${esc(s.id)}">Apagar</button></li>`).join('')}</ul>` : '<p class="mut">Nenhuma obra salva neste navegador.</p>';
   $('obOut').onclick = async (ev) => { const b = ev.target.closest('button'); if (!b) return; const s = l.find((x) => x.id === (b.dataset.ret || b.dataset.exp || b.dataset.del)); if (!s) return;
     if (b.dataset.ret) retomarSalvo(s);
-    if (b.dataset.exp) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(s)], { type: 'application/json' })); a.download = `obra-${s.opcoes.semente || 'motor'}.json`; a.click(); }
-    if (b.dataset.del) { await IDB.apagar(s.id); $('obSalvas').click(); } };
+    if (b.dataset.exp) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(await completarSalvo(s))], { type: 'application/json' })); a.download = `obra-${s.opcoes.semente || 'motor'}.json`; a.click(); }
+    if (b.dataset.del) { await IDB.apagar(s.id); if (s.checkpointEm === 'opfs') await CKOPFS.apagar(s.id); $('obSalvas').click(); } };
 });
 $('obImport').addEventListener('change', async (ev) => { const f = ev.target.files[0]; if (!f) return; try { const s = JSON.parse(await f.text()); const v = M.validarSalvo(s); if (!v.ok) { alert('Arquivo inválido: ' + v.erros.join('; ')); return; } s.id ||= `importada-${Date.now()}`; await IDB.salvar(s).catch(() => {}); retomarSalvo(s); } catch (e) { alert('Não consegui ler o arquivo: ' + e.message); } });
 function montarObra(o, ms) {

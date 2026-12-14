@@ -45,6 +45,9 @@ export const OPERADORES = [
   op('alcancar', 'movimento', { papeis: { paciente: P(['personagem']) }, pre: [vivo(), vivo('paciente')], efe: [estado('agente', 'alcancou', '$paciente')], probabilidade: 0.7, realizacoes: ['{agente} alcançou {paciente}.'] }),
   // ── corpo (v4.10 · P03-D-02): o tempo passa no corpo; comer e dormir zeram fome e sono; ferimento tem gravidade
   op('passar_tempo', 'movimento', { papeis: { horas: P(['numero']) }, pre: [], efe: [{ tipo: 'tempo_corpo', sujeito: '$agente', valor: '$horas' }], observavel: 'oculto', realizacoes: ['As horas passaram para {agente}.'] }),
+  // v4.10 · P03-D-05: nível de detalhe — fora de cena o personagem vive em nível agregado (rotina: come e dorme); ao voltar
+  // à cena recebe de uma vez o que passou (ferimento grave cura pelos dias), coerente com a simulação detalhada
+  op('viver_fora_de_cena', 'movimento', { papeis: { horas: P(['numero']), dia: P(['numero']) }, pre: [], efe: [{ tipo: 'tempo_corpo', sujeito: '$agente', valor: '$horas', rotina: true }, estado('agente', 'vistoDia', '$dia')], observavel: 'oculto', realizacoes: ['O tempo passou para {agente} longe dali.'] }),
   op('comer', 'producao', { papeis: { objeto: P(['objeto', 'texto'], false) }, pre: [vivo()], efe: [estado('agente', 'fome', 0)], realizacoes: ['{agente} comeu.', '{agente} matou a fome.'] }),
   op('dormir', 'emocao', { papeis: {}, pre: [vivo()], efe: [estado('agente', 'sono', 0)], duracao: { min: 6, max: 9, unidade: 'hora' }, realizacoes: ['{agente} dormiu.', '{agente} caiu no sono.'] }),
   op('ferir_gravemente', 'manipulacao', { papeis: { paciente: P(['personagem']), grau: P(['numero']) }, pre: [vivo(), vivo('paciente')], efe: [{ tipo: 'fisico', sujeito: '$paciente', objeto: 'ferido', valor: true }, estado('paciente', 'gravidade', '$grau')], realizacoes: ['{agente} feriu {paciente}.'] }),
@@ -119,6 +122,7 @@ export const OPERADORES = [
   op('administrar', 'organizacao', { papeis: { tema: P(['texto']) }, pre: [vivo()], efe: [soma('agente', 'influencia', 1)], realizacoes: ['{agente} administrou {tema}.'] }),
   op('expandir', 'organizacao', { papeis: { tema: P(['texto']) }, pre: [vivo(), minimo('agente', 'influencia', 2)], efe: [soma('agente', 'influencia', 2)], risco: 0.2, probabilidade: 0.7, realizacoes: ['{agente} expandiu {tema}.'] }),
   op('dissolver', 'organizacao', { papeis: { tema: P(['texto']) }, pre: [vivo()], efe: [estado('agente', 'dissolveu', '$tema')], realizacoes: ['{agente} dissolveu {tema}.'] }),
+  op('ressuscitar', 'poder', { categoria: 'parametrizado', papeis: { paciente: P(['personagem']) }, pre: [vivo()], efe: [{ tipo: 'fisico', sujeito: '$paciente', objeto: 'vivo', valor: true }], risco: 0.5, probabilidade: 0.3, realizacoes: ['{agente} trouxe {paciente} de volta.'] }),
   // ── conhecimento
   op('descobrir', 'conhecimento', { papeis: { fato: P(['texto']) }, pre: [vivo()], efe: [aprende('agente', 'fato')], realizacoes: ['{agente} descobriu que {fato}.'] }),
   op('compreender', 'conhecimento', { papeis: { fato: P(['texto']) }, pre: [vivo(), sabe('agente', 'fato')], efe: [estado('agente', 'compreendeu', '$fato')], observavel: 'oculto', realizacoes: ['Só então {agente} entendeu o que significava {fato}.'] }),
@@ -147,8 +151,10 @@ export function validarOperador(o) {
 
 /** Registra os operadores no núcleo (os do universo e os genéricos). Devolve os ids registrados. */
 export function instalarAcoes(nucleo, { pacote = null } = {}) {
-  const ids = []; const extras = acoesDoPacote(pacote).operadores;
-  for (const o of [...OPERADORES, ...extras]) { if (nucleo.operadores().includes(o.id)) continue; nucleo.registrarAcao(o.id, { pre: o.pre, efe: o.efe, falha: o.falha, observavel: o.observavel }); ids.push(o.id); }
+  const ids = []; const { operadores: extras, leis } = acoesDoPacote(pacote);
+  // v4.10 · P03-D-06: as leis do universo (cosmologia) entram nas pré-condições — proibido vira condição 'lei' (recusa dura)
+  const preDe = (o) => [...o.pre, ...leis.filter((l) => (l.proibe || []).includes(o.id)).map((l) => ({ tipo: 'lei', sujeito: '$agente', objeto: l.id })), ...leis.flatMap((l) => l.exige?.[o.id] || [])];
+  for (const o of [...OPERADORES, ...extras]) { if (nucleo.operadores().includes(o.id)) continue; nucleo.registrarAcao(o.id, { pre: preDe(o), efe: o.efe, falha: o.falha, observavel: o.observavel }); ids.push(o.id); }
   return ids;
 }
 export const operador = (id, extras = []) => extras.find((o) => o.id === id) || OPERADORES.find((o) => o.id === id) || null;
@@ -156,8 +162,8 @@ export const operador = (id, extras = []) => extras.find((o) => o.id === id) || 
 export const operadorDeDados = (o) => op(o.id, o.familia, o);
 /** Operadores e realizações declarados por um pacote (`acoes.json`): { operadores: [...], realizacoes: { id: [...] } }. */
 export function acoesDoPacote(pacote) {
-  const a = pacote?.acoes; if (!a) return { operadores: [], realizacoes: {} };
-  return { operadores: (a.operadores || []).map(operadorDeDados), realizacoes: a.realizacoes || {} };
+  const a = pacote?.acoes; if (!a) return { operadores: [], realizacoes: {}, leis: [] };
+  return { operadores: (a.operadores || []).map(operadorDeDados), realizacoes: a.realizacoes || {}, leis: a.leis || [] };
 }
 /** Verbo da prosa → operador do mundo (o primeiro cujo infinitivo começa o verbo, na ordem declarada). */
 const VERBOS_MUNDO = OPERADORES.filter((o) => o.mundo).map((o) => [new RegExp(`^(${o.mundo.verbos.join('|')})`), o]);
@@ -185,6 +191,17 @@ export function executar(nucleo, id, papeis, { sorte = 0, causas = [], intencao,
   if (ev) eventos.push(ev);
   const e = ev ? nucleo.eventoPorId(ev) : null;
   return { ok: !!ev && e?.estadoAcao !== 'fracassada', eventos };
+}
+
+/**
+ * v4.10 · P03-D-05: quem entra em cena recebe o tempo que viveu fora dela, numa emissão só (nível agregado). Devolve as
+ * horas aplicadas (0 se já estava em cena naquele dia ou se é a primeira vez que aparece — então só marca o dia).
+ */
+export function reentrarEmCena(nucleo, id, dia) {
+  const visto = nucleo.estadoDe(id, 'vistoDia');
+  if (visto === undefined) { nucleo.emitir('viver_fora_de_cena', { agente: id, horas: 0, dia }, { fonte: 'simulacao', intencao: 'entrou na história' }); return 0; }
+  const dias = dia - visto; if (dias <= 0) return 0;
+  nucleo.emitir('viver_fora_de_cena', { agente: id, horas: dias * 24, dia }, { fonte: 'simulacao', intencao: 'voltou à cena' }); return dias * 24;
 }
 
 /** Frase para um evento do operador, com os nomes dos papéis (a mesma representação, realizações diferentes). */

@@ -77,4 +77,10 @@ describe('linguagem universal de ações (P03-B)', () => {
     const plano = M.planejarAcoes(E, (X) => (Number(X.estado[a]?.dominio) || 0) >= 1 && X.posse.espada === a, { candidatos: { agente: [a], objeto: ['espada'], tema: ['esgrima'], destino: ['L:arena'] }, profundidade: 3 });
     expect(plano.map((p) => p.op).sort()).toEqual(['estudar', 'pegar_coisa']);
   });
+  it('todo papel declarado por operador está no vocabulário de papéis temáticos dos contratos', async () => {
+    const { PAPEIS_TEMATICOS } = await import('../../engine/src/contratos.js');
+    const todos = [...M.OPERADORES, ...Object.values(PACOTES).flatMap((p) => M.acoesDoPacote(p).operadores)];
+    const faltam = [...new Set(todos.flatMap((o) => Object.keys(o.papeis)))].filter((p) => !PAPEIS_TEMATICOS.has(p));
+    expect(faltam).toEqual([]);
+  });
 });

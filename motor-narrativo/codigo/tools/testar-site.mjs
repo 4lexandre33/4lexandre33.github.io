@@ -245,9 +245,9 @@ await p5.waitForFunction(() => (window.__ultimaObra && window.__ultimaObra.capit
 console.log('v3.1 salvar/retomar:', salvoInfo, await p5.evaluate(() => { const inteira = window.MotorNarrativo.escreverObra({ capitulos: 3, semente: 's31' }); const u = window.__ultimaObra; if (!u) return 'FALHOU: ' + document.getElementById('obProg').textContent; return inteira.capitulos.every((c, i) => c.texto === u.capitulos[i].texto) ? 'retomada: 3 capítulos idênticos à geração contínua' : 'retomada DIFERENTE da geração contínua'; }));
 console.log('v4.3 checkpoint:', await p5.evaluate(async () => { const M = window.MotorNarrativo; const op = { capitulos: 3, semente: 's43' }; const CTL = { checkpoint: false, parar: false }; let CK = null;
   const it = M.gerarObra({ ...op, controle: CTL, aoCheckpoint: (c) => { CK = c; } }); const c1 = it.next().value; CTL.checkpoint = CTL.parar = true; const fim = it.next();
-  const s = await salvarNoNavegador({ capitulos: [c1] }, op, CK); const s2 = (await IDB.listar()).find((x) => x.id === s.id); const t = performance.now(); const resto = [...M.retomarObra(s2, M.gerarObra)]; const ms = Math.round(performance.now() - t);
+  const s = await salvarNoNavegador({ capitulos: [c1] }, op, CK); const s2 = await completarSalvo((await IDB.listar()).find((x) => x.id === s.id)); const t = performance.now(); const resto = [...M.retomarObra(s2, M.gerarObra)]; const ms = Math.round(performance.now() - t);
   const ref = M.escreverObra(op).capitulos.map((c) => M.hashTexto(c.texto)); const ok = resto.length === 2 && resto.every((c, i) => M.hashTexto(c.texto) === ref[i + 1]);
-  return `parou=${fim.done} ck=${s2.checkpoint?.meta.capitulo} (${(JSON.stringify(s2.checkpoint).length / 1e6).toFixed(2)} MB no IndexedDB) retomada=${resto.map((c) => c.numero)} ${ok ? 'IDÊNTICA' : 'DIFERENTE'} ${ms} ms`; }));
+  return `parou=${fim.done} ck=${s2.checkpoint?.meta.capitulo} (${(JSON.stringify(s2.checkpoint).length / 1e6).toFixed(2)} MB) retomada=${resto.map((c) => c.numero)} ${ok ? 'IDÊNTICA' : 'DIFERENTE'} ${ms} ms`; }));
 console.log('v4.4 janela de memória:', await p5.evaluate(async () => { const M = window.MotorNarrativo; const op = { capitulos: 8, semente: 's44', palavras: 900, leve: true };
   const ref = M.escreverObra(op); const A = M.armazenamentoIndexedDB('teste-v44-' + Date.now()); const o = M.escreverObra({ ...op, limites: { historicoEmMemoria: 2 }, armazenamento: A }); await o.persistir();
   const ig = o.capitulos.every((c, i) => c.hash ? c.hash === M.hashTexto(ref.capitulos[i].texto) : M.hashTexto(c.texto) === M.hashTexto(ref.capitulos[i].texto));
@@ -271,6 +271,15 @@ console.log('obra no editor:', await p5.evaluate(() => document.getElementById('
 await p5.evaluate(() => document.getElementById('qualGo').click());
 console.log('intenções no editor:', await p5.evaluate(() => [...document.querySelectorAll('#qualOut summary')].map((x) => x.textContent).join(' | ').slice(0, 200)));
 console.log('qualidade do editor:', await p5.evaluate(() => document.getElementById('qualOut').textContent.replace(/\s+/g, ' ').slice(0, 160)));
+// v4.10 · P02-B-03: checkpoint no OPFS (quando há) e no IndexedDB (sem OPFS); parar, recarregar a página e retomar com cada base
+{ const ids = {};
+  for (const base of ['opfs', 'indexeddb']) ids[base] = await p5.evaluate(async (base) => { window.__semOPFS = base !== 'opfs'; const M = window.MotorNarrativo; const op = { capitulos: 3, semente: 's410' }; const CTL = { checkpoint: false, parar: false }; let CK = null;
+    const it = M.gerarObra({ ...op, controle: CTL, aoCheckpoint: (c) => { CK = c; } }); const c1 = it.next().value; CTL.checkpoint = CTL.parar = true; it.next(); const s = await salvarNoNavegador({ capitulos: [c1] }, op, CK); return s.id; }, base);
+  await p5.reload({ waitUntil: 'domcontentloaded' }); await p5.waitForFunction(() => window.MotorNarrativo && window.completarSalvo, { timeout: 120000 });
+  for (const base of ['opfs', 'indexeddb']) console.log(`v4.10 checkpoint (${base}) depois de recarregar:`, await p5.evaluate(async (id) => { const M = window.MotorNarrativo; const bruto = (await IDB.listar()).find((x) => x.id === id); if (!bruto) return 'SALVO NÃO ENCONTRADO';
+    const onde = bruto.checkpointEm === 'opfs' ? 'OPFS' : bruto.checkpoint ? 'IndexedDB' : 'NENHUM'; const s = await completarSalvo(bruto); const resto = [...M.retomarObra(s, M.gerarObra)];
+    const ref = M.escreverObra({ capitulos: 3, semente: 's410' }).capitulos.map((c) => M.hashTexto(c.texto)); const ok = resto.length === 2 && resto.every((c, i) => M.hashTexto(c.texto) === ref[i + 1]);
+    return `checkpoint em ${onde} · retomada ${ok ? 'IDÊNTICA' : 'DIFERENTE'} à obra contínua`; }, ids[base])); }
 srv.close();
 console.log('erros:', erros);
 await b.close();
