@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.14.0';
+export const VERSAO_CHECKPOINT = '4.15.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario } from './pacotes.js';
 import { criarAplicador } from './aprendizado.js';
@@ -581,7 +581,7 @@ export function* gerarObra(opcoes = {}) {
   const G = criarProsa(rnd, escolher, { sentimento: () => AF.sentimentoAtual('G'), corpo: () => AF.corpoAtual('G'), humor: () => AF.valencia('G'),
     ordenarObjetos: SEM_LING ? null : (v, cand) => ordenarPorColocacao(v, cand), escolheuObjeto: (v, n) => { const k = colocacao(v, n.s).classe; LING.colocacoes[k] = (LING.colocacoes[k] || 0) + 1; } });
   // Parte 25: o mundo como banco de dados — inventário persistente, requisitos, eventos, memória, exposição
-  const MW = criarMundo({ posseDe: opcoes.experimento?.posseAntiga || opcoes.experimento?.semNucleo ? null : (i) => NUC.posseDeInstancia(i), /* v4.8 · BUG-032: a posse é do núcleo */ frio: FRIO, U, rnd: RNG('mundo'), NOMES: null, nomesDe: nomesDoAmbiente, P, genero: opcoes.genero || U.genero || 'realista', ...(opcoes.experimento?.capInv ? { capInv: opcoes.experimento.capInv } : {}), ...(opcoes.experimento?.limiteCap ? { limiteCap: opcoes.experimento.limiteCap } : {}) });
+  const MW = criarMundo({ lembrancasDoMundo: !!opcoes.experimento?.memoriaAntiga, posseDe: opcoes.experimento?.posseAntiga || opcoes.experimento?.semNucleo ? null : (i) => NUC.posseDeInstancia(i), /* v4.8 · BUG-032: a posse é do núcleo */ frio: FRIO, U, rnd: RNG('mundo'), NOMES: null, nomesDe: nomesDoAmbiente, P, genero: opcoes.genero || U.genero || 'realista', ...(opcoes.experimento?.capInv ? { capInv: opcoes.experimento.capInv } : {}), ...(opcoes.experimento?.limiteCap ? { limiteCap: opcoes.experimento.limiteCap } : {}) });
   const EXP = opcoes.experimento || {};
   sitRef = MW.sit;
   // Parte 27: relógio da história, presença, consequências agendadas, mentiras, prenúncios

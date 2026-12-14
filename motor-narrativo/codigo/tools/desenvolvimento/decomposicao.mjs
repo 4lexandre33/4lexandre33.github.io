@@ -46,11 +46,12 @@ export const DECOMPOSICAO = {
     ['contagem de uso de moldes com janela e decaimento calibrado', 'OBRA.usoMolde limitado | A/B com o mesmo avaliador não piora', 4, []],
     ['memória episódica: campos quentes mínimos e índice paginado', 'MEM.eps + MEM.indice crescem menos de 0,5 KB/cap | recuperação igual à varredura', 4, []],
     ['metadados de capítulos, memórias do mundo e planos arquivados', 'OBRA.capitulos, MW.memorias, OBRA.plano e NI.ritmo limitados | resumo final igual', 3, []],
-    ['crescimento total abaixo de 3 KB por capítulo', 'teste de 300 capítulos: (ck[300] − ck[150]) / 150 < 3 KB | registro por estrutura', 2, [1, 2, 3, 4, 5, 7, 8]],
+    ['crescimento total abaixo de 3 KB por capítulo', 'teste de 300 capítulos: (ck[300] − ck[150]) / 150 < 3 KB | registro por estrutura', 2, [1, 2, 3, 4, 5, 7, 8, 9]],
     // v4.13: o que resta é o conteúdo do mundo (coisas citadas, lembranças importantes, episódios relevantes) — fatos, não lixo;
     // para limitar a RAM ele precisa ser paginado por lugar/pessoa e carregado quando volta à cena
     ['inventário de lugares fora de cena no frio, carregado ao voltar', 'coisas de lugares não visitados há N capítulos fora da RAM | ao voltar, as mesmas instâncias (mesma identidade no núcleo) e a obra idêntica', 5, []],
     ['lembranças e episódios importantes com índice por lugar e pessoa no frio', 'MW.memorias e MEM.eps/indice crescem menos de 0,3 KB/cap | lembrança escolhida igual à de antes', 5, []],
+    ['recuperação do protagonista com normalização fixa e blocos frios podados pela cota', 'similaridade normalizada sem depender do máximo da consulta (A/B com o mesmo avaliador não piora) | blocos antigos ficam no frio e só são lidos quando a cota pode entrar no Top-K', 5, []],
   ] },
   // ── P03: núcleo semântico universal
   'P03-B': { teste: 'tests/integracao/acoes.test.js', itens: [

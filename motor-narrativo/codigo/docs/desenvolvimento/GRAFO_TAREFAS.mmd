@@ -363,7 +363,8 @@ flowchart TD
   P01_BUG_031_05["P01-BUG-031-05<br/>metadados de capítulos, memórias do mundo e plan"]:::imp
   P01_BUG_031_06["P01-BUG-031-06<br/>crescimento total abaixo de 3 KB por capítulo"]:::pen
   P01_BUG_031_07["P01-BUG-031-07<br/>inventário de lugares fora de cena no frio, carr"]:::pen
-  P01_BUG_031_08["P01-BUG-031-08<br/>lembranças e episódios importantes com índice po"]:::pen
+  P01_BUG_031_08["P01-BUG-031-08<br/>lembranças e episódios importantes com índice po"]:::imp
+  P01_BUG_031_09["P01-BUG-031-09<br/>recuperação do protagonista com normalização fix"]:::pen
   P00_A --> P00_B
   P00_A --> P00_C
   P00_C --> P00_D
@@ -800,6 +801,7 @@ flowchart TD
   P01_BUG_031_06 --> P01_BUG_031
   P01_BUG_031_07 --> P01_BUG_031
   P01_BUG_031_08 --> P01_BUG_031
+  P01_BUG_031_09 --> P01_BUG_031
   P00_D --> P01_BUG_032
   P00_D --> P01_BUG_033
   P00_D --> P01_BUG_034
@@ -1216,5 +1218,7 @@ flowchart TD
   P01_BUG_031_05 --> P01_BUG_031_06
   P01_BUG_031_07 --> P01_BUG_031_06
   P01_BUG_031_08 --> P01_BUG_031_06
+  P01_BUG_031_09 --> P01_BUG_031_06
   P00_D --> P01_BUG_031_07
   P00_D --> P01_BUG_031_08
+  P00_D --> P01_BUG_031_09

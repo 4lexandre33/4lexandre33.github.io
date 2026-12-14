@@ -2,6 +2,15 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 15 · 2026-12-14 · v4.15.0 · BUG-031: memória dos personagens e do mundo (7,8 → 7,05 KB/cap)
+
+- **Lembranças do mundo** (`MW.memorias`): no modo padrão a lembrança narrada vem da memória episódica; as lembranças do mundo só servem à exportação (as 60 últimas e o total). As importantes antigas, que ficavam para sempre esperando uma escolha que nunca acontece, saem: 0,64 → 0,34 KB/cap (0,23 em 300 capítulos). O modo antigo (`experimento.memoriaAntiga`) mantém tudo.
+- **Episódios de quem não é consultado**: na geração, só a memória do protagonista é consultada (a lembrança de cada cena). Os episódios dos outros personagens, depois de 10 capítulos sem consulta, vão em segmentos para o frio junto com as entradas do índice; fica um esqueleto. A primeira consulta àquele personagem (resumo final, painel, API) traz tudo de volta, e o resultado é o mesmo (teste: consultas depois da segmentação idênticas às de uma memória que nunca saiu da RAM). Índice: 0,59 → 0,27 KB/cap.
+
+Total sem o conteúdo do frio: 7,8 → **7,05 KB/cap** (100 caps) e 7,5 → **6,55** (300 caps); v4.11 era 15,3 e 13,6. Memória, agentes, personagens e mundo exportados são iguais com e sem janela (60 caps); retomada idêntica nas 7 configurações; A/B 0/12.
+
+**Limite encontrado:** a memória do protagonista é consultada a cada cena, e a busca é exata sobre toda a história — a nota de similaridade é dividida pelo máximo da consulta, que depende de todos os episódios com termo em comum. Com essa regra, o índice inteiro precisa estar acessível. Tirar isso da RAM exige mudar a normalização para uma escala fixa (aí blocos antigos podem ser pulados pela cota sem serem lidos), o que muda a escolha das lembranças e precisa de A/B: nova subtarefa BUG-031-09.
+
 ## Incremento 14 · 2026-12-14 · v4.14.0 · BUG-031: estado por capítulo 15,3 → 7,8 KB (−49%), obra idêntica
 
 Seguindo o caminho crítico. Cada mudança abaixo tira da RAM algo que a geração não lê mais, ou guarda só a parte lida; o texto, os resumos e a retomada continuam idênticos (verificado com e sem janela de memória, em 7 configurações de checkpoint, saga e Ilhas de Sal; A/B 0/12).

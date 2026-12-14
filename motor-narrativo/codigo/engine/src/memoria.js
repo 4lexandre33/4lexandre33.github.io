@@ -50,18 +50,43 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
   // invertido) para o frio; fica um esqueleto com o que decide "arquivado" e as contas de acessibilidade. Consultas com
   // incluirArquivados leem o frio e recalculam a frequência dos termos (o mesmo resultado de antes, mais devagar).
   let arqPtr = 0;
+  // v4.15 · BUG-031-08: dono que ninguém consulta há tempo (na geração, só o protagonista é consultado) tem os episódios
+  // antigos e as entradas do índice movidos em segmentos para o frio; fica um esqueleto por episódio. A primeira consulta
+  // a esse dono traz tudo de volta (hidratar) — o resultado é o mesmo, porque os episódios voltam exatamente como eram.
+  const SEG = { porDono: new Map(), seq: 0, consultadoEm: new Map() }; const OCIOSO = 10;
+  function hidratar(dono) {
+    const ks = SEG.porDono.get(dono); if (!ks?.length || !frio) return; const ix = indice.get(dono) || indice.set(dono, new Map()).get(dono);
+    for (const k of ks) { const g = frio.ler('seg', k); for (const e of g.eps) eps[e.idx] = e; for (const [w, ps] of g.post) { const pw = ix.get(w) || ix.set(w, new Map()).get(w); for (const [i, f] of ps) pw.set(i, f); } frio.apagar('seg', k); }
+    // a ordem de inserção das listas do índice muda (os antigos entram depois): reordena por idx para a soma ser igual
+    for (const [w, pw] of ix) if (pw.size > 1) ix.set(w, new Map([...pw].sort((a, b) => a[0] - b[0])));
+    SEG.porDono.delete(dono);
+  }
+  const consultar = (dono) => { SEG.consultadoEm.set(dono, trabalho.cap); hidratar(dono); };
+  function segmentar(ateCap) {
+    if (!frio) return 0; let n = 0;
+    for (const [dono, lista] of porDono) {
+      if (trabalho.cap - (SEG.consultadoEm.get(dono) ?? -Infinity) < OCIOSO) continue;
+      const sai = lista.filter((i) => !eps[i].seg && eps[i].cap <= ateCap && !eps[i].arq); if (!sai.length) continue;
+      const ix = indice.get(dono); const post = new Map(); const g = { eps: [], post: [] };
+      for (const i of sai) { const e = eps[i]; const full = completo(e); for (const w of new Set(termos(textoDe(full)))) { const pw = ix?.get(w); const f = pw?.get(i); if (f == null) continue; (post.get(w) || post.set(w, []).get(w)).push([i, f]); pw.delete(i); if (!pw.size) ix.delete(w); } g.eps.push(e); }
+      g.post = [...post]; const k = dono + '#' + ++SEG.seq; frio.gravar('seg', k, g); (SEG.porDono.get(dono) || SEG.porDono.set(dono, []).get(dono)).push(k);
+      for (const e of g.eps) eps[e.idx] = { dono: e.dono, idx: e.idx, pos: e.pos, cap: e.cap, importancia: e.importancia, emo: e.emo, revisoes: e.revisoes, pendente: e.pendente, len: e.len, seg: k };
+      n += sai.length;
+    }
+    return n;
+  }
   const arquivavel = (e) => !e.pendente && e.importancia < 0.5 && e.emo < 0.6;
   function esfriar(ateCap) {
     if (!frio) return 0; let n = 0;
     for (; frioAte < eps.length && eps[frioAte].cap <= ateCap; frioAte++) { const e = eps[frioAte]; const fria = {}; for (const k of Object.keys(e)) if (!QUENTES.has(k)) { fria[k] = e[k]; delete e[k]; } frio.gravar('ep', e.idx, fria); e.frio = true; n++; }
     const limite = trabalho.cap - idadeArquivo;
     for (; arqPtr < frioAte && eps[arqPtr].cap <= limite; arqPtr++) {
-      const e = eps[arqPtr]; if (e.arq || !arquivavel(e)) continue;
+      const e = eps[arqPtr]; if (e.arq || e.seg || !arquivavel(e)) continue;
       const full = completo(e); const ix = indice.get(e.dono);
       for (const w of new Set(termos(textoDe(full)))) { const pw = ix?.get(w); if (!pw) continue; pw.delete(e.idx); if (!pw.size) ix.delete(w); }
       frio.gravar('epa', e.idx, full); eps[arqPtr] = { dono: e.dono, idx: e.idx, pos: e.pos, cap: e.cap, importancia: e.importancia, emo: e.emo, revisoes: e.revisoes, pendente: false, len: e.len, arq: true };
     }
-    return n;
+    return n + segmentar(ateCap);
   }
   const numAcc = (e) => 0.35 + 0.4 * e.importancia + 0.3 * e.emo + 0.1 * e.revisoes;
 
@@ -95,6 +120,7 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
    * contexto: { texto, lugar, presentes, cap, objetivo, minIdade, incluirArquivados }
    */
   function recuperar(dono, contexto = {}, { limite = 5, pesos: pesosR = pesos, varredura = false } = {}) { // varredura: sem poda (referência dos testes)
+    consultar(dono);
     const cap = contexto.cap ?? trabalho.cap;
     const qt = termos([contexto.texto, contexto.objetivo, contexto.lugar, ...(contexto.presentes || [])].filter(Boolean).join(' '));
     const passa = (e) => cap - e.cap >= (contexto.minIdade ?? 0) && (contexto.incluirArquivados || !arquivado(e, cap));
@@ -199,6 +225,7 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
 
   /** As camadas de memória de um personagem (13), num instante. */
   function camadas(persId, extras = {}) {
+    consultar(persId);
     const cap = trabalho.cap; const meus = (porDono.get(persId) || []).map((i) => eps[i]);
     const id = nucleo?.pers(persId); const nome = (x) => nucleo?.entidadePorId(x)?.nome || x;
     absorver(); const g = (id && AGG.get(id)) || { proc: {}, rel: {}, curto: [] };
@@ -222,11 +249,11 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
     gravar, recuperar, lembrancaPara, consolidar, buscarResumos, conhecimento, camadas, acessibilidade, arquivado,
     definirTrabalho(t) { Object.assign(trabalho, t); },
     get episodios() { return eps; }, get resumos() { return resumos; },
-    esfriar, episodio: (i) => (eps[i] ? completo(eps[i]) : null),
+    esfriar, episodio: (i) => { if (eps[i]?.seg) hidratar(eps[i].dono); return eps[i] ? completo(eps[i]) : null; },
     compactar(ateCap) { let n = 0; while (n < resumos.length - 12 && resumos[n].cap <= ateCap) n++; // os 12 últimos ficam (o resumo da obra os mostra)
       resumosFora += n; return resumos.splice(0, n); }, // v4.4 · BUG-031
     exportar() { const cap = trabalho.cap; return { episodios: eps.length, porPersonagem: Object.fromEntries([...porDono.entries()].map(([k, v]) => [k, v.length])), arquivados: eps.filter((e) => arquivado(e, cap)).length, lembrancas: lembrados.size, lembrancasAntigas: [...lembrados].filter((i) => cap - eps[i].cap >= 10).length, resumos: resumosFora + resumos.length, pesos }; },
-  }, { eps, porDono, df, resumos, trabalho, lembrados, AGG, indice, blocos, pendentesDe }, { somaLen: [() => somaLen, (x) => { somaLen = x; }], lidosAgg: [() => lidosAgg, (x) => { lidosAgg = x; }], resumosFora: [() => resumosFora, (x) => { resumosFora = x; }], frioAte: [() => frioAte, (x) => { frioAte = x; }] });
+  }, { eps, porDono, df, resumos, trabalho, lembrados, AGG, indice, blocos, pendentesDe, SEG }, { somaLen: [() => somaLen, (x) => { somaLen = x; }], lidosAgg: [() => lidosAgg, (x) => { lidosAgg = x; }], resumosFora: [() => resumosFora, (x) => { resumosFora = x; }], frioAte: [() => frioAte, (x) => { frioAte = x; }] });
 }
 
 // ───────── persistência (18) ─────────

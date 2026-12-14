@@ -188,7 +188,7 @@ export function funcaoDe(f) {
 /**
  * @param U universo (lugares, elenco) · @param rnd · @param NOMES nomes da prosa · @param nomesDe (amb, cls) → nomes
  */
-export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 14, limiteCap = 999, genero = 'realista', orcamentoExcecoes = 3, frio = null, posseDe = null }) {
+export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 14, limiteCap = 999, genero = 'realista', orcamentoExcecoes = 3, frio = null, posseDe = null, lembrancasDoMundo = true }) {
   // v4.7 · BUG-032: com núcleo, quem carrega uma coisa é o que o núcleo diz (posseDe); sem ele, o campo da instância
   const donoDe = (i) => (posseDe ? posseDe(i) : i.dono);
   const lugares = new Map(); // nome → {nome, amb, tracos, inv: Map(s → inst), visitas, zonas}
@@ -438,7 +438,7 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
   }
   function compactar(ateCap) {
     const saem = [];
-    for (const [id, m] of Object.entries(memorias)) { const corte = m.length - 60; let k = 0; m.forEach((e, i) => { if (i < corte && e.cap <= ateCap && (e.lembrado || !(e.importancia >= 0.6))) { saem.push({ id, ...memCompleta(e) }); memoriasFora[id] = (memoriasFora[id] || 0) + 1; } else m[k++] = e; }); m.length = k; }
+    for (const [id, m] of Object.entries(memorias)) { const corte = m.length - 60; let k = 0; m.forEach((e, i) => { if (i < corte && e.cap <= ateCap && (e.lembrado || !(e.importancia >= 0.6) || !lembrancasDoMundo)) { /* v4.15 · BUG-031-08: sem as lembranças do mundo (o padrão usa a memória episódica), as importantes também saem */ saem.push({ id, ...memCompleta(e) }); memoriasFora[id] = (memoriasFora[id] || 0) + 1; } else m[k++] = e; }); m.length = k; }
     return saem;
   }
   function lembrancaPara(id, cap) {

@@ -2858,7 +2858,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.14.0";
+  var VERSAO = "4.15.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -12896,7 +12896,7 @@ N11.extincao 0.5: sumir desaparecer
         return f.paralela ? "focalizar" : "representar";
     }
   }
-  function criarMundo({ U, rnd, NOMES: NOMES2, nomesDe, P: P3, capInv = 999, inicial = 14, limiteCap = 999, genero = "realista", orcamentoExcecoes = 3, frio = null, posseDe = null }) {
+  function criarMundo({ U, rnd, NOMES: NOMES2, nomesDe, P: P3, capInv = 999, inicial = 14, limiteCap = 999, genero = "realista", orcamentoExcecoes = 3, frio = null, posseDe = null, lembrancasDoMundo = true }) {
     const donoDe = (i) => posseDe ? posseDe(i) : i.dono;
     const lugares = /* @__PURE__ */ new Map();
     const sit = { lugar: null, hora: "manha", clima: "seco", cap: 0, tipoCena: null, presentes: ["G"], pistas: [], aberto: false };
@@ -13333,7 +13333,7 @@ N11.extincao 0.5: sumir desaparecer
         const corte = m.length - 60;
         let k = 0;
         m.forEach((e, i) => {
-          if (i < corte && e.cap <= ateCap && (e.lembrado || !(e.importancia >= 0.6))) {
+          if (i < corte && e.cap <= ateCap && (e.lembrado || !(e.importancia >= 0.6) || !lembrancasDoMundo)) {
             saem.push({ id, ...memCompleta(e) });
             memoriasFora[id] = (memoriasFora[id] || 0) + 1;
           } else m[k++] = e;
@@ -19661,6 +19661,60 @@ N11.extincao 0.5: sumir desaparecer
     const completo = (e) => e.arq && frio ? frio.ler("epa", e.idx) : e.frio && frio ? { ...frio.ler("ep", e.idx), ...e } : e;
     const textoDe = (ep) => [ep.oque, ep.resultado, ep.lugar, ...ep.com || [], ep.emocao, ep.tema].filter(Boolean).join(" ");
     let arqPtr = 0;
+    const SEG = { porDono: /* @__PURE__ */ new Map(), seq: 0, consultadoEm: /* @__PURE__ */ new Map() };
+    const OCIOSO = 10;
+    function hidratar(dono2) {
+      const ks = SEG.porDono.get(dono2);
+      if (!ks?.length || !frio) return;
+      const ix = indice5.get(dono2) || indice5.set(dono2, /* @__PURE__ */ new Map()).get(dono2);
+      for (const k of ks) {
+        const g = frio.ler("seg", k);
+        for (const e of g.eps) eps[e.idx] = e;
+        for (const [w, ps] of g.post) {
+          const pw = ix.get(w) || ix.set(w, /* @__PURE__ */ new Map()).get(w);
+          for (const [i, f] of ps) pw.set(i, f);
+        }
+        frio.apagar("seg", k);
+      }
+      for (const [w, pw] of ix) if (pw.size > 1) ix.set(w, new Map([...pw].sort((a, b2) => a[0] - b2[0])));
+      SEG.porDono.delete(dono2);
+    }
+    const consultar = (dono2) => {
+      SEG.consultadoEm.set(dono2, trabalho.cap);
+      hidratar(dono2);
+    };
+    function segmentar2(ateCap) {
+      if (!frio) return 0;
+      let n = 0;
+      for (const [dono2, lista5] of porDono) {
+        if (trabalho.cap - (SEG.consultadoEm.get(dono2) ?? -Infinity) < OCIOSO) continue;
+        const sai = lista5.filter((i) => !eps[i].seg && eps[i].cap <= ateCap && !eps[i].arq);
+        if (!sai.length) continue;
+        const ix = indice5.get(dono2);
+        const post = /* @__PURE__ */ new Map();
+        const g = { eps: [], post: [] };
+        for (const i of sai) {
+          const e = eps[i];
+          const full = completo(e);
+          for (const w of new Set(termos(textoDe(full)))) {
+            const pw = ix?.get(w);
+            const f = pw?.get(i);
+            if (f == null) continue;
+            (post.get(w) || post.set(w, []).get(w)).push([i, f]);
+            pw.delete(i);
+            if (!pw.size) ix.delete(w);
+          }
+          g.eps.push(e);
+        }
+        g.post = [...post];
+        const k = dono2 + "#" + ++SEG.seq;
+        frio.gravar("seg", k, g);
+        (SEG.porDono.get(dono2) || SEG.porDono.set(dono2, []).get(dono2)).push(k);
+        for (const e of g.eps) eps[e.idx] = { dono: e.dono, idx: e.idx, pos: e.pos, cap: e.cap, importancia: e.importancia, emo: e.emo, revisoes: e.revisoes, pendente: e.pendente, len: e.len, seg: k };
+        n += sai.length;
+      }
+      return n;
+    }
     const arquivavel = (e) => !e.pendente && e.importancia < 0.5 && e.emo < 0.6;
     function esfriar(ateCap) {
       if (!frio) return 0;
@@ -19679,7 +19733,7 @@ N11.extincao 0.5: sumir desaparecer
       const limite = trabalho.cap - idadeArquivo;
       for (; arqPtr < frioAte && eps[arqPtr].cap <= limite; arqPtr++) {
         const e = eps[arqPtr];
-        if (e.arq || !arquivavel(e)) continue;
+        if (e.arq || e.seg || !arquivavel(e)) continue;
         const full = completo(e);
         const ix = indice5.get(e.dono);
         for (const w of new Set(termos(textoDe(full)))) {
@@ -19691,7 +19745,7 @@ N11.extincao 0.5: sumir desaparecer
         frio.gravar("epa", e.idx, full);
         eps[arqPtr] = { dono: e.dono, idx: e.idx, pos: e.pos, cap: e.cap, importancia: e.importancia, emo: e.emo, revisoes: e.revisoes, pendente: false, len: e.len, arq: true };
       }
-      return n;
+      return n + segmentar2(ateCap);
     }
     const numAcc = (e) => 0.35 + 0.4 * e.importancia + 0.3 * e.emo + 0.1 * e.revisoes;
     function gravar(dono2, ep) {
@@ -19735,6 +19789,7 @@ N11.extincao 0.5: sumir desaparecer
       return s;
     }
     function recuperar(dono2, contexto = {}, { limite = 5, pesos: pesosR = pesos, varredura = false } = {}) {
+      consultar(dono2);
       const cap6 = contexto.cap ?? trabalho.cap;
       const qt = termos([contexto.texto, contexto.objetivo, contexto.lugar, ...contexto.presentes || []].filter(Boolean).join(" "));
       const passa = (e) => cap6 - e.cap >= (contexto.minIdade ?? 0) && (contexto.incluirArquivados || !arquivado(e, cap6));
@@ -19890,6 +19945,7 @@ N11.extincao 0.5: sumir desaparecer
       return [...AGG.get(nucleo.pers(persId))?.con.values() || []];
     }
     function camadas(persId, extras = {}) {
+      consultar(persId);
       const cap6 = trabalho.cap;
       const meus = (porDono.get(persId) || []).map((i) => eps[i]);
       const id = nucleo?.pers(persId);
@@ -19932,7 +19988,10 @@ N11.extincao 0.5: sumir desaparecer
         return resumos;
       },
       esfriar,
-      episodio: (i) => eps[i] ? completo(eps[i]) : null,
+      episodio: (i) => {
+        if (eps[i]?.seg) hidratar(eps[i].dono);
+        return eps[i] ? completo(eps[i]) : null;
+      },
       compactar(ateCap) {
         let n = 0;
         while (n < resumos.length - 12 && resumos[n].cap <= ateCap) n++;
@@ -19944,7 +20003,7 @@ N11.extincao 0.5: sumir desaparecer
         const cap6 = trabalho.cap;
         return { episodios: eps.length, porPersonagem: Object.fromEntries([...porDono.entries()].map(([k, v]) => [k, v.length])), arquivados: eps.filter((e) => arquivado(e, cap6)).length, lembrancas: lembrados.size, lembrancasAntigas: [...lembrados].filter((i) => cap6 - eps[i].cap >= 10).length, resumos: resumosFora + resumos.length, pesos };
       }
-    }, { eps, porDono, df, resumos, trabalho, lembrados, AGG, indice: indice5, blocos, pendentesDe }, { somaLen: [() => somaLen, (x) => {
+    }, { eps, porDono, df, resumos, trabalho, lembrados, AGG, indice: indice5, blocos, pendentesDe, SEG }, { somaLen: [() => somaLen, (x) => {
       somaLen = x;
     }], lidosAgg: [() => lidosAgg, (x) => {
       lidosAgg = x;
@@ -20731,7 +20790,7 @@ N11.extincao 0.5: sumir desaparecer
   var VALIDACAO = { "embaralhar": { "total": 0.875, "antigo": 0 }, "concordancia": { "total": 1, "antigo": 0 }, "duplicar": { "total": 1, "antigo": 1 }, "semResposta": { "total": 1, "antigo": 0.833 }, "inchar": { "total": 1, "antigo": 1 }, "vocabularioRaro": { "total": 0.792, "antigo": 0 } };
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.14.0";
+  var VERSAO_CHECKPOINT = "4.15.0";
   var POS_RX = /(^|[^\p{L}])(sorri\p{L}*|riu|ria|riam|rindo|risada\p{L}*|alegr\p{L}*|feliz\p{L}*|content\p{L}*|aliviad\p{L}*|achou graça|quase riu|satisfeit\p{L}*|animad\p{L}*)(?![\p{L}])/iu;
   var NEG_RX = /(^|[^\p{L}])(chor\p{L}*|lágrima\p{L}*|desesper\p{L}*|trist\p{L}*|apavor\p{L}*|angústia|amargur\p{L}*)(?![\p{L}])/iu;
   var DOR_FERIDO = ["O ombro ainda latejava a cada movimento mais brusco.", "O ferimento repuxava quando ele esquecia e esticava o braço.", "Cada passo lembrava a luta: o corpo ainda não tinha perdoado.", "Doía para respirar fundo, e ele respirava raso de propósito.", "O curativo estava úmido de novo; ele fingiu não perceber."];
@@ -21372,6 +21431,7 @@ N11.extincao 0.5: sumir desaparecer
       }
     });
     const MW = criarMundo({
+      lembrancasDoMundo: !!opcoes.experimento?.memoriaAntiga,
       posseDe: opcoes.experimento?.posseAntiga || opcoes.experimento?.semNucleo ? null : (i) => NUC.posseDeInstancia(i),
       /* v4.8 · BUG-032: a posse é do núcleo */
       frio: FRIO,

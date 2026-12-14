@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-14 · v4.15.0 · Especificação mestra v6, incremento 15 (memória dos personagens)
+
+As memórias de quem não é consultado na geração vão para o armazenamento frio e voltam quando alguém pergunta por elas; as lembranças do mundo que só a exportação usa deixam de ficar para sempre. O estado por capítulo caiu para 7,05 KB (era 15,3 na v4.11). A obra sai igual.
+
 ## 2026-12-14 · v4.14.0 · Especificação mestra v6, incremento 14 (metade da memória por capítulo)
 
 Em obras longas, o estado guardado por capítulo caiu para metade do que era na v4.11 (15,3 → 7,8 KB). Foram tiradas da memória coisas que a obra não consulta mais: históricos que só a exportação lê, frases fora da janela de repetição, registros de obstáculos, ações antigas dos agentes, arestas de eventos esquecidos. A obra sai igual.

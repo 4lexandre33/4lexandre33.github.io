@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-14T15:44:08.238Z",
+ "gerado": "2026-12-14T17:04:33.423Z",
  "estados": [
   "pendente",
   "pronta",
@@ -6232,7 +6232,8 @@
     "P01-BUG-031-05",
     "P01-BUG-031-06",
     "P01-BUG-031-07",
-    "P01-BUG-031-08"
+    "P01-BUG-031-08",
+    "P01-BUG-031-09"
    ],
    "pai": "P02-B",
    "requisitos": [
@@ -6242,7 +6243,7 @@
     "tests/adversariais/defeitos-v4.test.js › BUG-031"
    ],
    "arquivosAfetados": [],
-   "notas": "v4.14: 15,3 → 7,8 KB por capítulo (100 caps) e 13,6 → 7,5 (300 caps), sem o conteúdo do frio, obra idêntica. Restam: episódios e índice da memória (≈1,6), lembranças do mundo (0,64), índice do frio (0,66), contagem de moldes (0,29 a longo prazo) e o conteúdo do mundo, que satura com o número de coisas (porInstancia + G.MUNDO: 0,7 aos 300 caps).",
+   "notas": "v4.15: 15,3 → 7,05 KB por capítulo (100 caps) e 13,6 → 6,55 (300 caps), sem o conteúdo do frio, obra idêntica. O que resta depende de mudar a regra de busca do protagonista (BUG-031-09, com A/B) e de várias estruturas pequenas.",
    "prioridade": "P0",
    "invariantes": [],
    "descricao": "Corrigir BUG-031: Crescimento contínuo do heap — requisitos: Crescimento contínuo do heap",
@@ -6254,7 +6255,8 @@
     "P01-BUG-031-05",
     "P01-BUG-031-06",
     "P01-BUG-031-07",
-    "P01-BUG-031-08"
+    "P01-BUG-031-08",
+    "P01-BUG-031-09"
    ],
    "criteriosAceitacao": [
     "o teste adversarial de BUG-031 deixa de ser it.fails e passa",
@@ -6265,7 +6267,7 @@
    ],
    "migracao": null,
    "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
-   "estimativaComplexidade": 29
+   "estimativaComplexidade": 34
   },
   {
    "estado": "concluida",
@@ -14443,7 +14445,8 @@
     "P01-BUG-031-04",
     "P01-BUG-031-05",
     "P01-BUG-031-07",
-    "P01-BUG-031-08"
+    "P01-BUG-031-08",
+    "P01-BUG-031-09"
    ],
    "arquivosAfetados": [],
    "subtarefas": [],
@@ -14497,8 +14500,14 @@
    "estimativaComplexidade": 5
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "implementada",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/escala/memoria-por-capitulo.test.js › lembranças e episódios importantes com índice por lugar e pessoa no frio",
+     "data": "2026-12-14"
+    }
+   ],
    "id": "P01-BUG-031-08",
    "fase": "P01",
    "titulo": "lembranças e episódios importantes com índice por lugar e pessoa no frio",
@@ -14522,6 +14531,41 @@
    ],
    "testesObrigatorios": [
     "tests/escala/memoria-por-capitulo.test.js › lembranças e episódios importantes com índice por lugar e pessoa no frio"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 5,
+   "notas": "v4.15: lembranças do mundo que só a exportação lê saem (0,64 → 0,34 a 100 caps, 0,23 a 300); episódios de quem não é consultado há 10 capítulos vão em segmentos para o frio e voltam na primeira consulta (índice 0,59 → 0,27). Falta o protagonista, consultado a cada cena: busca exata sobre toda a história exige o índice inteiro — ver BUG-031-09."
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P01-BUG-031-09",
+   "fase": "P01",
+   "titulo": "recuperação do protagonista com normalização fixa e blocos frios podados pela cota",
+   "descricao": "Corrigir BUG-031: Crescimento contínuo do heap: recuperação do protagonista com normalização fixa e blocos frios podados pela cota.",
+   "categoria": "defeito",
+   "tipo": "subtarefa",
+   "prioridade": "P0",
+   "pai": "P01-BUG-031",
+   "requisitos": [
+    "REQ-BUG-031"
+   ],
+   "dependencias": [
+    "P00-D"
+   ],
+   "arquivosAfetados": [],
+   "subtarefas": [],
+   "invariantes": [],
+   "criteriosAceitacao": [
+    "similaridade normalizada sem depender do máximo da consulta (A/B com o mesmo avaliador não piora)",
+    "blocos antigos ficam no frio e só são lidos quando a cota pode entrar no Top-K"
+   ],
+   "testesObrigatorios": [
+    "tests/escala/memoria-por-capitulo.test.js › recuperação do protagonista com normalização fixa e blocos frios podados pela cota"
    ],
    "riscos": [
     "regressão de desempenho ou de memória: medir antes e depois"

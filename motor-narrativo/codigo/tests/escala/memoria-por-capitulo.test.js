@@ -32,10 +32,17 @@ describe('BUG-031-04: episódios arquivados saem inteiros para o frio', () => {
       for (let c = 1; c <= 80; c++) { M.definirTrabalho({ cap: c }); for (let k = 0; k < 6; k++) M.gravar(['G', 'B'][k % 2], { cap: c, oque: `${pal[Math.floor(r() * 10)]} e ${pal[Math.floor(r() * 10)]}`, resultado: r() < 0.5 ? 'sim' : 'nao', lugar: pal[k], importancia: r() < 0.7 ? 0.3 : 0.8, emo: r() < 0.7 ? 0.2 : 0.9, pendente: r() < 0.05 }); if (frio) M.esfriar(c - 2); }
       return M; };
     const quente = montar(null), fria = montar(criarFrio());
-    const arq = fria.episodios.filter((e) => e.arq).length; expect(arq).toBeGreaterThan(50);
+    const arq = fria.episodios.filter((e) => e.arq || e.seg).length; expect(arq).toBeGreaterThan(50); // arquivados ou em segmento (dono ocioso)
     const ix = (m) => JSON.stringify([...m._estado().pinos.indice].map(([d, t]) => [d, [...t].map(([w, p]) => [w, [...p]])])).length; const tamQ = JSON.stringify(quente.episodios).length + ix(quente), tamF = JSON.stringify(fria.episodios).length + ix(fria);
     expect(tamF).toBeLessThan(tamQ * 0.8); // medido: −23% neste cenário (episódios + índice)
     for (const ctx of [{ texto: 'espada templo' }, { texto: 'corvo segredo', lugar: 'rio' }, { texto: 'chuva', incluirArquivados: true }, { texto: 'pacto ponte mestre', incluirArquivados: true }])
       for (const d of ['G', 'B']) { const a = quente.recuperar(d, { cap: 80, ...ctx }, { limite: 6 }), b = fria.recuperar(d, { cap: 80, ...ctx }, { limite: 6 }); expect(b.map((x) => [x.ep.idx, x.R])).toEqual(a.map((x) => [x.ep.idx, x.R])); expect(b.map((x) => x.ep.oque)).toEqual(a.map((x) => x.ep.oque)); }
+  });
+});
+
+describe('BUG-031-08: lembranças e episódios de quem não é consultado', () => {
+  it('lembranças e episódios importantes com índice por lugar e pessoa no frio', () => {
+    expect(kb('MW.memorias')).toBeLessThan(0.45); // v4.14: 0,64 — no padrão, as lembranças do mundo só servem à exportação (as 60 últimas)
+    expect(kb('MEM.indice')).toBeLessThan(0.35); // v4.14: 0,59 — os donos não consultados vão em segmentos para o frio e voltam na primeira consulta
   });
 });

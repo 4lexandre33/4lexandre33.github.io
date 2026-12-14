@@ -1639,9 +1639,15 @@
   ],
   "estados": [
    "pendente",
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/bases.test.js › inventário das bases com origem, licença e cobertura",
+    "data": "2026-12-14"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-114",

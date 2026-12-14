@@ -1,8 +1,8 @@
 # Grafo de tarefas
 
-Gerado de `GRAFO_TAREFAS.json` (360 tarefas). Diagrama completo em `GRAFO_TAREFAS.mmd`. Estados: pendente, pronta, em_implementacao, implementada, integrada, em_validacao, validada, concluida, bloqueada, falhou, requer_correcao, requer_migracao, requer_integracao, regressao_detectada, reaberta.
+Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFAS.mmd`. Estados: pendente, pronta, em_implementacao, implementada, integrada, em_validacao, validada, concluida, bloqueada, falhou, requer_correcao, requer_migracao, requer_integracao, regressao_detectada, reaberta.
 
-110 macrotarefas, 214 subtarefas e 36 correções de defeito. Cada tarefa tem descrição, prioridade, requisitos, dependências, invariantes, critérios de aceitação, testes obrigatórios, riscos, migração, rollback e complexidade (seção 6); o detalhe das subtarefas abertas está no fim deste arquivo.
+110 macrotarefas, 215 subtarefas e 36 correções de defeito. Cada tarefa tem descrição, prioridade, requisitos, dependências, invariantes, critérios de aceitação, testes obrigatórios, riscos, migração, rollback e complexidade (seção 6); o detalhe das subtarefas abertas está no fim deste arquivo.
 
 ## P00
 
@@ -54,7 +54,7 @@ Gerado de `GRAFO_TAREFAS.json` (360 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P01-BUG-028 | Corrigir BUG-028: Saturação de padrões ao longo dos capítulos | P0 | 3 | pendente | P00-D | — |
 | P01-BUG-029 | Corrigir BUG-029: Recuperação e ordenação integral de episódios | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-029; tests/propriedades/recuperacao.test.js › dá exatamente o mesmo Top-K da varredura completa (sementes, pesos, filtros e revisões variados); tests/propriedades/recuperacao.test.js › com muitos episódios, pontua uma fração pequena e responde mais rápido que a varredura |
 | P01-BUG-030 | Corrigir BUG-030: Retomada por regeneração integral | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-030 retomada sem regenerar capítulos anteriores; tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores; tests/persistencia/checkpoint.test.js › retomarObra usa o checkpoint do salvo; checkpoint que não bate com o salvo é recusado |
-| P01-BUG-031 | Corrigir BUG-031: Crescimento contínuo do heap | P0 | 29 | em_implementacao | P00-D, P01-BUG-031-01, P01-BUG-031-02, P01-BUG-031-03, P01-BUG-031-04, P01-BUG-031-05, P01-BUG-031-06, P01-BUG-031-07, P01-BUG-031-08 | tests/adversariais/defeitos-v4-arquiteturais.test.js › P02-B parcial: janela de memória — histórico, relações, grafo causal, capítulos, crítica e contratos saem da RAM; obra e resumo idênticos; tests/persistencia/frio.test.js › obra com janela e frio em arquivo: texto idêntico, episódios e memórias antigas fora da RAM, retomada idêntica com o mesmo arquivo |
+| P01-BUG-031 | Corrigir BUG-031: Crescimento contínuo do heap | P0 | 34 | em_implementacao | P00-D, P01-BUG-031-01, P01-BUG-031-02, P01-BUG-031-03, P01-BUG-031-04, P01-BUG-031-05, P01-BUG-031-06, P01-BUG-031-07, P01-BUG-031-08, P01-BUG-031-09 | tests/adversariais/defeitos-v4-arquiteturais.test.js › P02-B parcial: janela de memória — histórico, relações, grafo causal, capítulos, crítica e contratos saem da RAM; obra e resumo idênticos; tests/persistencia/frio.test.js › obra com janela e frio em arquivo: texto idêntico, episódios e memórias antigas fora da RAM, retomada idêntica com o mesmo arquivo |
 | P01-BUG-032 | Corrigir BUG-032: Múltiplas representações mutáveis do mundo | P0 | 3 | concluida | P00-D | tests/integracao/contratos.test.js › estado físico e relações dos personagens não divergem do núcleo (vistas, não cópias); tests/integracao/contratos.test.js › posse: o mundo lê o núcleo, e mesmo o modo antigo (campo do mundo) não diverge depois da correção da identidade; tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-032 uma só fonte autoritativa do mundo (físico, relações, posse, local, conhecimento e coisas conferidos contra o núcleo); tests/integracao/contratos.test.js › descartar uma transação não faz uma instância do mundo herdar a entidade de outra |
 | P01-BUG-033 | Corrigir BUG-033: Ritmo global periódico | P0 | 3 | pendente | P00-D | — |
 | P01-BUG-034 | Corrigir BUG-034: Avaliadores superficiais e mal calibrados | P0 | 3 | pendente | P00-D | — |
@@ -65,9 +65,10 @@ Gerado de `GRAFO_TAREFAS.json` (360 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P01-BUG-031-03 | contagem de uso de moldes com janela e decaimento calibrado | P0 | 4 | implementada | P00-D | tests/escala/memoria-por-capitulo.test.js › contagem de uso de moldes com janela e decaimento calibrado |
 | P01-BUG-031-04 | memória episódica: campos quentes mínimos e índice paginado | P0 | 4 | implementada | P00-D | tests/escala/memoria-por-capitulo.test.js › memória episódica: campos quentes mínimos e índice paginado |
 | P01-BUG-031-05 | metadados de capítulos, memórias do mundo e planos arquivados | P0 | 3 | implementada | P00-D | tests/escala/memoria-por-capitulo.test.js › metadados de capítulos, memórias do mundo e planos arquivados |
-| P01-BUG-031-06 | crescimento total abaixo de 3 KB por capítulo | P0 | 2 | pendente | P00-D, P01-BUG-031-01, P01-BUG-031-02, P01-BUG-031-03, P01-BUG-031-04, P01-BUG-031-05, P01-BUG-031-07, P01-BUG-031-08 | — |
+| P01-BUG-031-06 | crescimento total abaixo de 3 KB por capítulo | P0 | 2 | pendente | P00-D, P01-BUG-031-01, P01-BUG-031-02, P01-BUG-031-03, P01-BUG-031-04, P01-BUG-031-05, P01-BUG-031-07, P01-BUG-031-08, P01-BUG-031-09 | — |
 | P01-BUG-031-07 | inventário de lugares fora de cena no frio, carregado ao voltar | P0 | 5 | pendente | P00-D | — |
-| P01-BUG-031-08 | lembranças e episódios importantes com índice por lugar e pessoa no frio | P0 | 5 | pendente | P00-D | — |
+| P01-BUG-031-08 | lembranças e episódios importantes com índice por lugar e pessoa no frio | P0 | 5 | implementada | P00-D | tests/escala/memoria-por-capitulo.test.js › lembranças e episódios importantes com índice por lugar e pessoa no frio |
+| P01-BUG-031-09 | recuperação do protagonista com normalização fixa e blocos frios podados pela cota | P0 | 5 | pendente | P00-D | — |
 
 ## P02
 
