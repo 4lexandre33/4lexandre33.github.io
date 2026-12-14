@@ -690,6 +690,12 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.10 · Uma fonte só para o que cada um sabe, as coisas e a energia (especificação mestra v6, incremento 10)
+
+- O que o personagem sabe, se uma luz está acesa ou uma caixa aberta e quanta energia resta agora vêm do núcleo; antes havia cópias que podiam discordar.
+- Cada universo declara seu sistema de poder em `acoes.json` (recurso, custo, limite e o que acontece quando falha); o combate usa esse sistema.
+- Regras novas no núcleo, prontas para a trama usar: fome, sono, ferimento que cura com os dias, compra e venda com dinheiro que se conserva.
+
 ## v4.9 · Grafo de tarefas completo e mundo pela linguagem de ações (especificação mestra v6, incremento 9)
 
 - `docs/desenvolvimento/GRAFO_TAREFAS.html`: o plano inteiro (352 tarefas) numa página, com filtros, tarefas prontas, caminho crítico e o detalhe de cada uma.

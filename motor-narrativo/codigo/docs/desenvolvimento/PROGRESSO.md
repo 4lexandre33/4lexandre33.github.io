@@ -2,6 +2,26 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 10 · 2026-12-14 · v4.10.0 · Aplicação do grafo: estado unificado (P03-C) e regras do mundo (P03-D)
+
+Seguindo o caminho crítico do grafo.
+
+**Concluídas (com teste):**
+- **P03-C-01 · conhecimento:** `auditarFontes` passou a conferir quem sabe cada fato (K3) e a ficha de cada personagem contra o núcleo. K3 já batia (0 divergências em 3.147 conferências). A ficha (`P[id].saber`) **nunca chegava ao núcleo** (100% divergente: "Gojo sabe dos Seis Olhos" só na ficha). Agora ela é vista do núcleo — `saber.add` emite o acontecimento `saber`; divergência 0.
+- **P03-C-02 · estado das coisas:** aceso e aberto viraram vistas. Para a coisa que o núcleo conhece, ler consulta o núcleo e escrever emite `mudar_estado` (o novo operador sem agente para mudanças do próprio mundo: luz que falha, virada do capítulo); para as outras fica a cópia local. Primeira versão vazava 2 eventos por candidato recusado (o desfazer do mundo reescrevia a coisa) — o auditor de transações pegou; corrigido (escrever só emite quando o valor efetivo muda e só para a coisa que o núcleo acompanha). A retomada também quebrou na primeira versão (a reinstalação da vista apagava a cópia local vinda do checkpoint) — o teste de checkpoint pegou; corrigido.
+- **P03-C-03 · energia:** mora no núcleo; o estado inicial é acontecimento (por isso o histórico ganhou a página do capítulo 0).
+- **P03-D-04 · sistemas de poder por universo:** `acoes.json` declara o sistema (recurso, máximo, operador). As técnicas de combate gastam energia pelo operador do sistema do universo (`tecnica_amaldicoada`, `tecnica_mare`): custo, limite (mínimo de energia vindo do papel `$custo`) e fracasso próprio de cada universo (ferimento em Jujutsu, cansaço nas Ilhas de Sal).
+
+**Implementadas, ainda não usadas pela geração:**
+- **P03-D-02 · corpo:** efeito `tempo_corpo` (fome e sono sobem com as horas; ferimento com gravidade cura um grau por dia), condição `maximo`, operadores `passar_tempo`, `comer`, `dormir`, `ferir_gravemente`; praticar e viajar exigem não estar exausto nem faminto.
+- **P03-D-03 · economia:** comprar, vender, emprestar e contratar com preço e soma conservada (teste de propriedade com 300 trocas aleatórias); sem dinheiro a troca fracassa em vez de ficar negativa. A geração ainda não usa trocas.
+
+**Em implementação:** P03-C-04 (objetivos) — a saga guarda ids em vez de objetos, e o objetivo encerrado perde as condições (funções) ao ser compactado; falta tirar o encerrado da RAM (ligado ao BUG-031).
+
+**Regressão:** texto idêntico ao da v4.9 (A/B: 0/12 obras mudaram; hash do piloto e da saga iguais). Retomada idêntica nas 7 configurações e com janela. 302 testes passando, 12 falhas esperadas. O auditor de transações continua em 0 vazamentos.
+
+**Progresso:** 44 de 352 tarefas concluídas (de 40); requisitos satisfeitos 45 de 194 (23,2%) — nenhum requisito novo fechou porque cada um depende da macrotarefa inteira (P03-C e P03-D ainda abertas).
+
 ## Incremento 9 · 2026-12-14 · v4.9.0 · Grafo de tarefas completo, P03-B concluída e o mundo agindo pela linguagem de ações
 
 **Grafo completo (seções 4, 6 e 137):** as macrotarefas abertas foram decompostas em subtarefas pequenas e verificáveis — de 146 para **352 tarefas** (110 macrotarefas, 206 subtarefas, 36 correções). Toda tarefa tem descrição, prioridade, requisitos, dependências, invariantes, critérios de aceitação, testes obrigatórios, riscos, migração, rollback e complexidade. A decomposição mora em `tools/desenvolvimento/decomposicao.mjs`; `construir-grafo.mjs` gera o grafo preservando estados e evidências, e a macrotarefa só conclui quando as subtarefas concluem. Macrotarefas já concluídas não foram decompostas. Novos artefatos: `GRAFO_TAREFAS.html` (página interativa: filtros, prontas, caminho crítico, vizinhança de dependências e todos os campos) e o detalhe das subtarefas abertas no fim de `GRAFO_TAREFAS.md`. Validação: 0 erros, 0 avisos, 0 ciclos, 0 evidências ausentes, cobertura documental de 100%.

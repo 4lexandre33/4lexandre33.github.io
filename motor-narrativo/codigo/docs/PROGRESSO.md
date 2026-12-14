@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-14 · v4.10.0 · Especificação mestra v6, incremento 10 (estado unificado e regras do mundo)
+
+O que cada personagem sabe, o estado das coisas (aceso, aberto) e a energia passaram a ter uma fonte só, o núcleo. A ficha de conhecimento antes nunca chegava a ele. As técnicas de combate gastam energia pelo sistema de poder declarado em cada universo. O núcleo ganhou regras de corpo (fome, sono, ferimento que cura com os dias) e uma economia em que o dinheiro se conserva; a trama ainda não usa essas duas. O texto das obras não mudou.
+
 ## 2026-12-14 · v4.9.0 · Especificação mestra v6, incremento 9 (grafo completo e mundo pela linguagem de ações)
 
 O grafo de tarefas foi completado: 352 tarefas, com cada macrotarefa aberta dividida em subtarefas verificáveis e todos os campos pedidos, e uma página interativa para navegar. Os verbos que a prosa aplica às coisas passaram a ser operadores da linguagem de ações, executados por ela; cada universo pode declarar operadores e frases próprios. O texto das obras não mudou.

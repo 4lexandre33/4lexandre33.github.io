@@ -7039,8 +7039,14 @@
    "estimativaComplexidade": 2
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/estado-unificado.test.js › conhecimento dos personagens conferido contra o núcleo",
+     "data": "2026-12-14"
+    }
+   ],
    "id": "P03-C-01",
    "fase": "P03",
    "titulo": "conhecimento dos personagens conferido contra o núcleo",
@@ -7077,8 +7083,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/estado-unificado.test.js › estado das coisas (aceso, aberto, atributos) como vista do núcleo",
+     "data": "2026-12-14"
+    }
+   ],
    "id": "P03-C-02",
    "fase": "P03",
    "titulo": "estado das coisas (aceso, aberto, atributos) como vista do núcleo",
@@ -7116,8 +7128,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/estado-unificado.test.js › energia dos personagens no núcleo",
+     "data": "2026-12-14"
+    }
+   ],
    "id": "P03-C-03",
    "fase": "P03",
    "titulo": "energia dos personagens no núcleo",
@@ -7155,7 +7173,7 @@
    "estimativaComplexidade": 2
   },
   {
-   "estado": "pendente",
+   "estado": "em_implementacao",
    "evidencias": [],
    "id": "P03-C-04",
    "fase": "P03",
@@ -7191,7 +7209,8 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 4
+   "estimativaComplexidade": 4,
+   "notas": "v4.10: a saga guarda ids (não objetos) dos objetivos; objetivo encerrado e compactado perde as condições (funções). Falta tirar o encerrado da RAM (cópia mínima + frio) — ligado ao BUG-031."
   },
   {
    "estado": "pendente",
@@ -7276,8 +7295,14 @@
    "estimativaComplexidade": 5
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "implementada",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/simulacao.test.js › regras de corpo: ferimento, cura no tempo, fome e sono",
+     "data": "2026-12-14"
+    }
+   ],
    "id": "P03-D-02",
    "fase": "P03",
    "titulo": "regras de corpo: ferimento, cura no tempo, fome e sono",
@@ -7309,11 +7334,18 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 4
+   "estimativaComplexidade": 4,
+   "notas": "v4.10: regras no núcleo e na linguagem (tempo_corpo, gravidade, comer, dormir, maximo). A geração ainda não passa o tempo do corpo nem consulta fome e sono."
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "implementada",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/simulacao.test.js › regras de recursos e economia abstrata",
+     "data": "2026-12-14"
+    }
+   ],
    "id": "P03-D-03",
    "fase": "P03",
    "titulo": "regras de recursos e economia abstrata",
@@ -7345,11 +7377,18 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 3
+   "estimativaComplexidade": 3,
+   "notas": "v4.10: economia conservativa com preço em comprar/vender/emprestar/contratar (teste de propriedade). A trama ainda não usa trocas."
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/simulacao.test.js › sistemas de poder declarativos por universo",
+     "data": "2026-12-14"
+    }
+   ],
    "id": "P03-D-04",
    "fase": "P03",
    "titulo": "sistemas de poder declarativos por universo",
@@ -7381,7 +7420,8 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 4
+   "estimativaComplexidade": 4,
+   "notas": "v4.10: sistema de poder em universos/<id>/acoes.json; as técnicas de combate gastam energia pelo operador do sistema do universo."
   },
   {
    "estado": "pendente",

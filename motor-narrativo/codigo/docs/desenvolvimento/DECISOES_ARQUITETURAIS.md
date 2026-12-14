@@ -36,4 +36,8 @@
 34. **Concluída não se decompõe**: decompor uma macrotarefa já concluída criaria dependências abertas para algo provado; o trabalho futuro sobre o mesmo tema entra como subtarefa da macro seguinte.
 35. **O verbo da prosa é um operador** (v4.9): a declaração do operador diz quais infinitivos o realizam, qual evento o núcleo recebe e o que muda na coisa. Uma fonte só para "o que acender faz".
 36. **Operadores de universo em dados**: o pacote traz operadores especializados e realizações próprias; o código genérico não conhece nenhum universo.
+37. **Vista com cópia local só para o que o núcleo não conhece** (v4.10): uma coisa do mundo só passa a ter entidade no núcleo quando algum acontecimento a envolve. Antes disso, aceso/aberto ficam na cópia local; depois, o núcleo é a fonte e a cópia não é mais escrita.
+38. **Mudança do próprio mundo fora da transação**: a luz que falha e a virada do capítulo nunca foram desfeitas com o candidato; para não mudar o texto, viram acontecimentos diretos no núcleo (`mudar_estado`), não transacionais. Verbo da prosa continua transacional.
+39. **Estado inicial é acontecimento**: a energia de partida entra no histórico, para que reconstruir o histórico dê o estado (P01-E) também para a energia.
+40. **Sistema de poder em dados**: custo, limite e fracasso das técnicas são do universo (acoes.json), e o mínimo de recurso pode vir de um papel (`$custo`).
 

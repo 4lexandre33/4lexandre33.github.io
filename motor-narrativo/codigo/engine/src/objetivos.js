@@ -30,7 +30,7 @@ export class Objetivos {
   compactarLog(ateCap, lidas) {
     let n = 0; while (n < this.log.length && this.baseLog + n < lidas && this.log[n].cap <= ateCap) n++; this.baseLog += n; const saem = this.log.splice(0, n);
     // objetivo encerrado: as tentativas ficam sem o texto (ninguém mais o lê; o capítulo arquivado tem)
-    for (const t of saem) if (FINAIS.has(t.para)) { const g = this.porId(t.id); if (g && FINAIS.has(g.estado) && !g.compacto) { g.tentativas = g.tentativas.map(({ texto, ...x }) => x); g.compacto = true; } }
+    for (const t of saem) if (FINAIS.has(t.para)) { const g = this.porId(t.id); if (g && FINAIS.has(g.estado) && !g.compacto) { g.tentativas = g.tentativas.map(({ texto, ...x }) => x); /* v4.10 · P03-C-04: encerrado não é mais reavaliado — as condições (funções) saem da RAM e do checkpoint */ delete g.condicao; delete g.impossivel; delete g.pre; g.compacto = true; } }
     return saem;
   }
 

@@ -30,7 +30,7 @@ describe('defeitos arquiteturais v4.0', () => {
     const corre = (o) => { const it = M.gerarObra(o); const hs = []; let r; while (!(r = it.next()).done) hs.push(M.hashTexto(r.value.texto)); return { hs, fim: r.value }; };
     const a = corre(op); const paginas = []; const b = corre({ ...op, limites: { historicoEmMemoria: 2 }, arquivarHistorico: (p) => paginas.push(p) });
     expect(b.hs).toEqual(a.hs); // a janela não muda a obra
-    const evs = paginas.filter((p) => p.colecao === 'historico'); expect(evs.length).toBe(16 - 5); // janela efetiva: maior atraso de cascata (2) + 3
+    const evs = paginas.filter((p) => p.colecao === 'historico'); expect(evs.length).toBe(16 - 5 + 1); // janela efetiva: maior atraso de cascata (2) + 3; +1: a página do capítulo 0 (v4.10: o estado inicial — energia — é acontecimento no núcleo)
     expect(paginas.some((p) => p.colecao === 'relacoes') && paginas.some((p) => p.colecao === 'cenas')).toBe(true);
     expect(b.fim.narrativa.causal.causasAlemDaJanela).toBe(0);
     expect(b.fim.nucleo.eventos).toBe(a.fim.nucleo.eventos); expect(b.fim.nucleo.eventosEmMemoria).toBeLessThan(a.fim.nucleo.eventos / 2);

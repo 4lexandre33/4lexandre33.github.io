@@ -60,6 +60,68 @@
    "realizacoes": [
     "{agente} chamou a maré de dentro do peito: {tema}."
    ]
+  },
+  {
+   "id": "tecnica_mare",
+   "familia": "poder",
+   "categoria": "especializado",
+   "papeis": {
+    "agente": {
+     "tipos": [
+      "personagem"
+     ],
+     "obrigatorio": true
+    },
+    "tema": {
+     "tipos": [
+      "texto"
+     ],
+     "obrigatorio": true
+    },
+    "custo": {
+     "tipos": [
+      "numero"
+     ],
+     "obrigatorio": true
+    }
+   },
+   "pre": [
+    {
+     "tipo": "vivo",
+     "sujeito": "$agente"
+    },
+    {
+     "tipo": "minimo",
+     "sujeito": "$agente",
+     "objeto": "energia",
+     "valor": "$custo"
+    }
+   ],
+   "efe": [
+    {
+     "tipo": "incrementa",
+     "sujeito": "$agente",
+     "objeto": "energia",
+     "valor": "$custo",
+     "fator": -1
+    }
+   ],
+   "falha": [
+    {
+     "tipo": "incrementa",
+     "sujeito": "$agente",
+     "objeto": "cansaco",
+     "valor": 1
+    }
+   ],
+   "custo": {
+    "energia": "variável ($custo)"
+   },
+   "risco": 0.1,
+   "probabilidade": 1,
+   "realizacoes": [
+    "{agente} usou {tema}."
+   ]
   }
  ],
  "realizacoes": {
@@ -69,5 +131,12 @@
   "canalizar": [
    "{agente} juntou a maré nas palmas: {tema}."
   ]
+ },
+ "sistema": {
+  "nome": "maré interior",
+  "operador": "tecnica_mare",
+  "recurso": "energia",
+  "maximo": 100,
+  "descricao": "cada técnica gasta o próprio custo do recurso; sem recurso suficiente a tentativa fracassa com o efeito de fracasso do sistema"
  }
 }

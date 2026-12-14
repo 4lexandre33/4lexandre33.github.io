@@ -101,15 +101,15 @@ Gerado de `GRAFO_TAREFAS.json` (352 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P03-G | Inversão do fluxo: evento antes da frase | P0 | 17 | pendente | P03-C, P03-D, P03-E, P03-F, P01-BUG-036, P03-G-01, P03-G-02, P03-G-03, P03-G-04 | — |
 | P03-B-01 | verbos do mundo declarados como operadores da linguagem | P0 | 3 | concluida | P03-A | tests/integracao/acoes.test.js › verbos do mundo declarados como operadores da linguagem |
 | P03-B-02 | operadores de universo carregados dos pacotes | P0 | 2 | concluida | P03-A, P03-B-01 | tests/integracao/acoes.test.js › operadores de universo carregados dos pacotes; tests/integracao/acoes.test.js › o especializado só existe no universo que o declara |
-| P03-C-01 | conhecimento dos personagens conferido contra o núcleo | P0 | 3 | pendente | P01-E, P03-A | — |
-| P03-C-02 | estado das coisas (aceso, aberto, atributos) como vista do núcleo | P0 | 3 | pendente | P01-E, P03-A, P03-C-01 | — |
-| P03-C-03 | energia dos personagens no núcleo | P0 | 2 | pendente | P01-E, P03-A, P03-C-02 | — |
-| P03-C-04 | objetivos do enredo como entidades do núcleo com identidade estável | P0 | 4 | pendente | P01-E, P03-A, P03-C-03 | — |
+| P03-C-01 | conhecimento dos personagens conferido contra o núcleo | P0 | 3 | concluida | P01-E, P03-A | tests/integracao/estado-unificado.test.js › conhecimento dos personagens conferido contra o núcleo |
+| P03-C-02 | estado das coisas (aceso, aberto, atributos) como vista do núcleo | P0 | 3 | concluida | P01-E, P03-A, P03-C-01 | tests/integracao/estado-unificado.test.js › estado das coisas (aceso, aberto, atributos) como vista do núcleo |
+| P03-C-03 | energia dos personagens no núcleo | P0 | 2 | concluida | P01-E, P03-A, P03-C-02 | tests/integracao/estado-unificado.test.js › energia dos personagens no núcleo |
+| P03-C-04 | objetivos do enredo como entidades do núcleo com identidade estável | P0 | 4 | em_implementacao | P01-E, P03-A, P03-C-03 | — |
 | P03-C-05 | mapa de fontes atualizado e sem duplicado não medido | P0 | 2 | pendente | P01-E, P03-A, P03-C-04 | — |
 | P03-D-01 | mundo executa os verbos pela linguagem de ações | P0 | 5 | concluida | P03-B, P03-B-01 | tests/integracao/simulacao.test.js › mundo executa os verbos pela linguagem de ações |
-| P03-D-02 | regras de corpo: ferimento, cura no tempo, fome e sono | P0 | 4 | pendente | P03-B | — |
-| P03-D-03 | regras de recursos e economia abstrata | P0 | 3 | pendente | P03-B | — |
-| P03-D-04 | sistemas de poder declarativos por universo | P0 | 4 | pendente | P03-B | — |
+| P03-D-02 | regras de corpo: ferimento, cura no tempo, fome e sono | P0 | 4 | implementada | P03-B | tests/integracao/simulacao.test.js › regras de corpo: ferimento, cura no tempo, fome e sono |
+| P03-D-03 | regras de recursos e economia abstrata | P0 | 3 | implementada | P03-B | tests/integracao/simulacao.test.js › regras de recursos e economia abstrata |
+| P03-D-04 | sistemas de poder declarativos por universo | P0 | 4 | concluida | P03-B | tests/integracao/simulacao.test.js › sistemas de poder declarativos por universo |
 | P03-D-05 | níveis de detalhe da simulação | P0 | 4 | pendente | P03-B, P03-D-02, P03-D-03 | — |
 | P03-D-06 | cosmologia e dimensões (regras por universo) | P0 | 3 | pendente | P03-B, P03-D-04 | — |
 | P03-E-01 | hierarquia espacial (universo → cômodo) no núcleo | P0 | 3 | pendente | P03-D | — |
@@ -533,19 +533,19 @@ Gerado de `GRAFO_TAREFAS.json` (352 tarefas). Diagrama completo em `GRAFO_TAREFA
 
 ## P03-C · Estado autoritativo unificado (P, MW, NUC, AG, E, AF, MEM, NI)
 
-- **P03-C-01** conhecimento dos personagens conferido contra o núcleo _(pendente, P0, complexidade 3)_
+- **P03-C-01** conhecimento dos personagens conferido contra o núcleo _(concluida, P0, complexidade 3)_
   - aceita quando: auditarFontes mede P.saber × núcleo × teoria da mente; divergência explicada ou 0
   - teste: `tests/integracao/estado-unificado.test.js › conhecimento dos personagens conferido contra o núcleo`
   - depende de: P01-E, P03-A
-- **P03-C-02** estado das coisas (aceso, aberto, atributos) como vista do núcleo _(pendente, P0, complexidade 3)_
+- **P03-C-02** estado das coisas (aceso, aberto, atributos) como vista do núcleo _(concluida, P0, complexidade 3)_
   - aceita quando: divergência 0 na auditoria; A/B não piora
   - teste: `tests/integracao/estado-unificado.test.js › estado das coisas (aceso, aberto, atributos) como vista do núcleo`
   - depende de: P01-E, P03-A, P03-C-01
-- **P03-C-03** energia dos personagens no núcleo _(pendente, P0, complexidade 2)_
+- **P03-C-03** energia dos personagens no núcleo _(concluida, P0, complexidade 2)_
   - aceita quando: energia lida do núcleo e alterada só por eventos; checkpoint igual
   - teste: `tests/integracao/estado-unificado.test.js › energia dos personagens no núcleo`
   - depende de: P01-E, P03-A, P03-C-02
-- **P03-C-04** objetivos do enredo como entidades do núcleo com identidade estável _(pendente, P0, complexidade 4)_
+- **P03-C-04** objetivos do enredo como entidades do núcleo com identidade estável _(em_implementacao, P0, complexidade 4)_
   - aceita quando: objetivo referenciado por id em todos os módulos; encerrado pode sair da RAM sem quebrar referência
   - teste: `tests/integracao/estado-unificado.test.js › objetivos do enredo como entidades do núcleo com identidade estável`
   - depende de: P01-E, P03-A, P03-C-03
@@ -560,15 +560,15 @@ Gerado de `GRAFO_TAREFAS.json` (352 tarefas). Diagrama completo em `GRAFO_TAREFA
   - aceita quando: mundo.js chama executarAcao em vez de efeitos próprios; A/B com o mesmo avaliador não piora
   - teste: `tests/integracao/simulacao.test.js › mundo executa os verbos pela linguagem de ações`
   - depende de: P03-B, P03-B-01
-- **P03-D-02** regras de corpo: ferimento, cura no tempo, fome e sono _(pendente, P0, complexidade 4)_
+- **P03-D-02** regras de corpo: ferimento, cura no tempo, fome e sono _(implementada, P0, complexidade 4)_
   - aceita quando: ferimento tem gravidade e cura por dias; fome e sono sobem com o tempo e mudam ações possíveis
   - teste: `tests/integracao/simulacao.test.js › regras de corpo: ferimento, cura no tempo, fome e sono`
   - depende de: P03-B
-- **P03-D-03** regras de recursos e economia abstrata _(pendente, P0, complexidade 3)_
+- **P03-D-03** regras de recursos e economia abstrata _(implementada, P0, complexidade 3)_
   - aceita quando: dinheiro e bens por entidade, trocas só por operadores; soma conservada em compra/venda
   - teste: `tests/integracao/simulacao.test.js › regras de recursos e economia abstrata`
   - depende de: P03-B
-- **P03-D-04** sistemas de poder declarativos por universo _(pendente, P0, complexidade 4)_
+- **P03-D-04** sistemas de poder declarativos por universo _(concluida, P0, complexidade 4)_
   - aceita quando: energia amaldiçoada (jujutsu) e o sistema de ilhas-de-sal como regras de pacote; custo, limite e falha
   - teste: `tests/integracao/simulacao.test.js › sistemas de poder declarativos por universo`
   - depende de: P03-B

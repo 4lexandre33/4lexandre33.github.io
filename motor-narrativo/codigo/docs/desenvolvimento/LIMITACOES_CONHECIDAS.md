@@ -63,3 +63,4 @@
   - Regressão conhecida: diversidade −0,37 em média no A/B, causada pela correção de identidade (um capítulo de *ilhas-de-sal* passou a repetir um sentido dentro da janela de 6 frases).
   - Conhecimento (`P.saber` × núcleo × teoria da mente) e estado das coisas (aceso/aberto) ainda não são conferidos contra o núcleo. O BUG-031 (memória que cresce ≈ 0,05 MB por capítulo) continua aberto.
 - **v4.9:** o grafo tem 352 tarefas, mas as subtarefas das fases P09 a P17 são uma primeira decomposição: devem ser divididas de novo quando a fase começar, à medida que o código real mostrar o tamanho de cada parte.
+- **v4.10:** fome, sono, gravidade de ferimento e economia existem no núcleo e na linguagem de ações, mas a geração ainda não passa o tempo do corpo nem faz trocas (P03-D-02/03 implementadas, não integradas). Objetivos encerrados continuam na RAM (P03-C-04).

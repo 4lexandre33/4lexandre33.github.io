@@ -6,7 +6,7 @@ const { G, R, porId } = carregar();
 const req = Object.fromEntries(R.map((r) => [r.id, r.titulo]));
 const pr = new Set(prontas(porId).map((t) => t.id));
 let cc = []; try { cc = caminhoCritico(porId)?.c || caminhoCritico(porId) || []; } catch { cc = []; }
-const campos = ['id', 'fase', 'titulo', 'descricao', 'categoria', 'tipo', 'prioridade', 'estado', 'pai', 'dependencias', 'subtarefas', 'requisitos', 'invariantes', 'criteriosAceitacao', 'testesObrigatorios', 'evidencias', 'riscos', 'migracao', 'rollback', 'estimativaComplexidade', 'arquivosAfetados', 'classificacaoAuditoria'];
+const campos = ['id', 'fase', 'titulo', 'descricao', 'categoria', 'tipo', 'prioridade', 'estado', 'pai', 'dependencias', 'subtarefas', 'requisitos', 'invariantes', 'criteriosAceitacao', 'testesObrigatorios', 'evidencias', 'riscos', 'migracao', 'rollback', 'estimativaComplexidade', 'arquivosAfetados', 'classificacaoAuditoria', 'notas'];
 const T = G.tarefas.map((t) => Object.fromEntries(campos.filter((c) => t[c] !== undefined).map((c) => [c, t[c]])));
 const satisf = R.filter((r) => r.tarefas.every((x) => FEITOS.has(porId.get(x)?.estado))).length;
 const dados = { gerado: new Date().toISOString().slice(0, 10), tarefas: T, req, prontas: [...pr], critico: Array.isArray(cc) ? cc : [], requisitos: R.length, satisfeitos: satisf };
@@ -74,7 +74,7 @@ function viz(t){const esq=(t.dependencias||[]).slice(0,14),dir=(dependentes.get(
 function detalhe(id){const t=P.get(id);if(!t)return;sel=id;const d=$('#det');
  const st=document.createElement('i');d.innerHTML='<div class="id">'+t.id+' · '+t.tipo+(t.pai?' de <span class="lk" data-id="'+t.pai+'">'+t.pai+'</span>':'')+'</div><h2>'+esc(t.titulo)+'</h2>'
  +'<div class="meta"><span class="tag"><i class="dot st-'+t.estado+'" style="display:inline-block"></i> '+t.estado.replace(/_/g,' ')+'</span><span class="tag">prioridade '+(t.prioridade||'—')+'</span><span class="tag">complexidade '+(t.estimativaComplexidade??'—')+'</span>'+(t.classificacaoAuditoria?'<span class="tag">auditoria: '+t.classificacaoAuditoria+'</span>':'')+(PR.has(t.id)?'<span class="tag pr">pronta</span>':'')+(CC.has(t.id)?'<span class="tag cc">caminho crítico</span>':'')+'</div>'
- +(t.descricao&&t.descricao!==t.titulo?'<p>'+esc(t.descricao)+'</p>':'')
+ +(t.descricao&&t.descricao!==t.titulo?'<p>'+esc(t.descricao)+'</p>':'')+(t.notas?'<p style="border-left:3px solid var(--and);padding-left:10px"><b>Situação:</b> '+esc(t.notas)+'</p>':'')
  +'<h3>Dependências e quem depende desta</h3>'+viz(t)
  +bloco('Critérios de aceitação',t.criteriosAceitacao)+'<h3>Testes obrigatórios</h3>'+((t.testesObrigatorios||[]).length?'<ul>'+t.testesObrigatorios.slice(0,12).map(x=>'<li><code>'+esc(x)+'</code></li>').join('')+(t.testesObrigatorios.length>12?'<li>… mais '+(t.testesObrigatorios.length-12)+'</li>':'')+'</ul>':'<div class="sub">—</div>')
  +'<h3>Evidências registradas</h3>'+((t.evidencias||[]).length?'<ul>'+t.evidencias.map(e=>'<li><code>'+esc(e.ref||e)+'</code></li>').join('')+'</ul>':'<div class="sub">nenhuma ainda</div>')

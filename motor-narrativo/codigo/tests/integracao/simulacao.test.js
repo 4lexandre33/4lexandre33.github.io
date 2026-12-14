@@ -2,6 +2,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import * as M from '../../engine/src/index.js';
+import { PACOTES } from '../../engine/src/dados/pacotes.js';
 
 describe('simulação universal do mundo (P03-D)', () => {
   it('mundo executa os verbos pela linguagem de ações', () => {
@@ -16,5 +17,50 @@ describe('simulação universal do mundo (P03-D)', () => {
     for (const e of deVerbo) expect(e.tipo).toBe(M.verboDoMundo(e.fonte).mundo.evento);
     // e o estado da instância no núcleo bate com o que o operador declara (acender → aceso)
     for (const e of deVerbo.filter((x) => M.verboDoMundo(x.fonte).mundo.estado)) { const [k, v] = Object.entries(M.verboDoMundo(e.fonte).mundo.estado)[0]; expect(e.efeitos.some((f) => f.objeto === k && f.valor === v)).toBe(true); }
+  }, 120000);
+  it('regras de corpo: ferimento, cura no tempo, fome e sono', () => {
+    const N = M.criarNucleo({ personagens: { A: { nome: 'Ana' }, B: { nome: 'Bia' } } }); M.instalarAcoes(N);
+    const a = N.entidade('pers:A'), b = N.entidade('pers:B');
+    // ferimento com gravidade cura um grau por dia
+    M.executarAcao(N, 'ferir_gravemente', { agente: 'A', paciente: 'B', grau: 2 }); expect(N.fisicoDe(b).ferido).toBe(true);
+    M.executarAcao(N, 'passar_tempo', { agente: 'B', horas: 24 }); expect(N.estadoDe('B', 'gravidade')).toBe(1); expect(N.fisicoDe(b).ferido).toBe(true);
+    M.executarAcao(N, 'passar_tempo', { agente: 'B', horas: 24 }); expect(N.estadoDe('B', 'gravidade')).toBe(0); expect(N.fisicoDe(b).ferido).toBe(false);
+    // fome e sono sobem com o tempo e bloqueiam esforço; comer e dormir devolvem a possibilidade
+    M.executarAcao(N, 'passar_tempo', { agente: 'A', horas: 22 }); expect(N.estadoDe('A', 'sono')).toBe(22);
+    const r = M.executarAcao(N, 'praticar', { agente: 'A', tema: 'esgrima' }); expect(r.ok).toBe(false); expect(N.previa('praticar', { agente: 'A', tema: 'x' })).toContain('maximo');
+    M.executarAcao(N, 'dormir', { agente: 'A' }); expect(N.previa('praticar', { agente: 'A', tema: 'x' })).toEqual([]);
+    expect(M.executarAcao(N, 'praticar', { agente: 'A', tema: 'esgrima' }).ok).toBe(true);
+    expect(a).toBeTruthy();
+  });
+  it('regras de recursos e economia abstrata', () => {
+    // soma de dinheiro conservada em qualquer sequência de trocas (teste de propriedade com sementes fixas)
+    let x = 12345; const rnd = () => ((x = (x * 1103515245 + 12345) % 2 ** 31) / 2 ** 31);
+    const ids = ['A', 'B', 'C']; const N = M.criarNucleo({ personagens: Object.fromEntries(ids.map((i) => [i, { nome: i }])) }); M.instalarAcoes(N);
+    for (const i of ids) N.emitir('mudar_estado', { objeto: N.entidade('pers:' + i), atributo: 'dinheiro', valor: 10 });
+    const total = () => ids.reduce((t, i) => t + (N.estadoDe(i, 'dinheiro') || 0), 0); const t0 = total();
+    for (let k = 0; k < 300; k++) {
+      const [ag, pa] = [ids[Math.floor(rnd() * 3)], ids[Math.floor(rnd() * 3)]]; if (ag === pa) continue; const preco = 1 + Math.floor(rnd() * 5); const obj = 'coisa' + Math.floor(rnd() * 4);
+      const op = ['comprar', 'vender', 'emprestar_dinheiro', 'contratar'][Math.floor(rnd() * 4)];
+      if (op === 'vender' && N.consultas.quemPossui) M.executarAcao(N, 'pegar_coisa', { agente: ag, objeto: obj });
+      M.executarAcao(N, op, { agente: ag, paciente: pa, objeto: obj, preco, tema: 'trabalho' });
+      expect(total()).toBe(t0);
+      for (const i of ids) expect(N.estadoDe(i, 'dinheiro')).toBeGreaterThanOrEqual(0); // sem dinheiro, a compra fracassa em vez de ficar negativa
+    }
+  });
+  it('sistemas de poder declarativos por universo', () => {
+    // cada pacote declara o sistema (recurso, máximo, operador) e o operador com custo, limite e fracasso
+    for (const [u, op] of [['jujutsu', 'tecnica_amaldicoada'], ['ilhas-de-sal', 'tecnica_mare']]) {
+      const pac = PACOTES[u]; expect(pac.acoes.sistema.operador).toBe(op); expect(M.validarPacote(pac)).toEqual([]);
+      const N = M.criarNucleo({ personagens: { G: { nome: 'G' } } }); M.instalarAcoes(N, { pacote: pac });
+      N.emitir('mudar_estado', { objeto: N.entidade('pers:G'), atributo: 'energia', valor: 20 });
+      expect(M.executarAcao(N, op, { agente: 'G', tema: 't', custo: 14 }, { pacote: pac }).ok).toBe(true); expect(N.estadoDe('G', 'energia')).toBe(6);
+      const r = M.executarAcao(N, op, { agente: 'G', tema: 't', custo: 14 }, { pacote: pac }); expect(r.ok).toBe(false); // limite: sem energia, fracassa
+      expect(N.estadoDe('G', 'energia')).toBe(6); // o fracasso não gasta; aplica o efeito de fracasso do sistema
+      if (u === 'jujutsu') expect(N.fisicoDe(N.entidade('pers:G')).ferido).toBe(true); else expect(N.estadoDe('G', 'cansaco')).toBe(1);
+    }
+    // na obra, a técnica usada em combate passa pelo operador do sistema do universo e a energia do núcleo cai pelo custo
+    const o = M.escreverObra({ capitulos: 14, semente: 'luta', universo: 'ilhas-de-sal', palavras: 1200 }); const N = o.nucleoAPI;
+    const ev = N.eventos.filter((e) => e.tipo === 'tecnica_mare'); expect(ev.length).toBeGreaterThan(0);
+    const tecs = PACOTES['ilhas-de-sal'].poderes.tecnicas.G; for (const e of ev) expect(e.papeis.custo).toBe(tecs.find((t) => t.nome === e.papeis.tema).custo);
   }, 120000);
 });

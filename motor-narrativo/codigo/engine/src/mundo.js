@@ -220,7 +220,7 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
       const tipos = tiposDe(n);
       i = { s: n.s, n, tipos, pl: !!pl, adjs: [], estado: { aceso: undefined, aberto: tipos.includes('coisa.recipiente') ? false : undefined }, zona: ZONAS[Math.floor(rnd() * ZONAS.length)], dono: null, vezes: 0, desde: sit.cap };
       animar(i, classeDe(n)); if (Lx.aberto) i.aoArLivre = true;
-      Lx.inv.set(n.s, i); contagem.instancias++;
+      vistaCoisa(i); Lx.inv.set(n.s, i); contagem.instancias++;
     }
     return i;
   }
@@ -339,6 +339,19 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
       }
     }
     return r;
+  }
+  // v4.10 · P03-C-02: aceso/aberto de uma coisa são vistas — lê o núcleo quando ele conhece a coisa; senão o valor local
+  // (`_aceso`, `_aberto`). Escrever numa coisa que o núcleo conhece emite o acontecimento (fora da transação: as mudanças do
+  // próprio mundo, como a luz que falha, nunca foram desfeitas com o candidato).
+  let estadoNucleo = null, aoEstado = null, conhecida = null;
+  const CAMPOS_VISTA = ['aceso', 'aberto'];
+  function vistaCoisa(i) {
+    const est = i?.estado; if (!est || Object.getOwnPropertyDescriptor(est, 'aceso')?.get) return;
+    for (const k of CAMPOS_VISTA) { if (!(('_' + k) in est)) { const v0 = est[k]; est['_' + k] = v0; } delete est[k]; /* na retomada, a cópia local já veio do checkpoint */
+      Object.defineProperty(est, k, { enumerable: true, configurable: true,
+        get: () => { const n = estadoNucleo?.(i, k); return n === undefined ? est['_' + k] : n === null ? undefined : n; },
+        // coisa que o núcleo acompanha: escrever é emitir (se muda o valor efetivo); a cópia local fica só para as que ele não conhece
+        set: (v) => { if (!estadoNucleo || !conhecida?.(i)) { est['_' + k] = v; return; } const n = estadoNucleo(i, k); const atual = n === undefined ? est['_' + k] : n === null ? undefined : n; if (atual !== v) aoEstado?.(i, k, v); } }); }
   }
   /** Efeito de um verbo da prosa sobre a instância (acender/apagar/abrir/fechar/quebrar/pegar/largar). */
   function efeitoVerbo(inf, i, quem) {
@@ -461,7 +474,7 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
       orcamentoExcecoes: { limite: W2.orcamento.limite },
     };
   }
-  return exporEstado({ compactar, esfriar, definirAoEfeito: (fn) => { aoEfeito = fn; }, registrarDesfazer, confirmarCandidato, desfazerCandidato, W2, pessoa, condicao, registrarExcecao, ambientePode, pessoaPode, acesa, exp: null, espiar: (n) => L0()?.inv.get(n.s) || null, sabe: (k) => leitorSabe.has(k), sit, lugares, entrar, aceitaNome, inst, permite, aplicar, possiveis, efeitoVerbo, disponiveis, acontecer, relogio, lembrar, lembrancaPara, ficha, expor, onde, exportar, situacao, contagem, avancarHora }, { lugares, sit, linha, liberados, memorias, memoriasFora, MQ, leitorSabe, contagem, JRN, pessoas, vistosBloq, W2, W, recentes, pendentesCadeia, plantados, liberadoPor, acasoPorCap }, { chegando: [() => chegando, (x) => { chegando = x; }], memSeq: [() => memSeq, (x) => { memSeq = x; }] });
+  return exporEstado({ compactar, esfriar, definirAoEfeito: (fn) => { aoEfeito = fn; }, definirEstadoNucleo: (ler, escrever, conhece) => { estadoNucleo = ler; aoEstado = escrever; conhecida = conhece; }, registrarDesfazer, confirmarCandidato, desfazerCandidato, W2, pessoa, condicao, registrarExcecao, ambientePode, pessoaPode, acesa, exp: null, espiar: (n) => L0()?.inv.get(n.s) || null, sabe: (k) => leitorSabe.has(k), sit, lugares, entrar, aceitaNome, inst, permite, aplicar, possiveis, efeitoVerbo, disponiveis, acontecer, relogio, lembrar, lembrancaPara, ficha, expor, onde, exportar, situacao, contagem, avancarHora }, { lugares, sit, linha, liberados, memorias, memoriasFora, MQ, leitorSabe, contagem, JRN, pessoas, vistosBloq, W2, W, recentes, pendentesCadeia, plantados, liberadoPor, acasoPorCap }, { chegando: [() => chegando, (x) => { chegando = x; }], memSeq: [() => memSeq, (x) => { memSeq = x; }], vistas: [() => 1, () => { for (const L of lugares.values()) for (const i of L.inv.values()) vistaCoisa(i); }] });
 }
 
 /** Consultas sobre um mundo exportado (B1): onde está X? quem sabe? o que dá para fazer? */

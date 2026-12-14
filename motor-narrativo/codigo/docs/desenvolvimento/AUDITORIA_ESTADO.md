@@ -1,10 +1,10 @@
-# Auditoria das fontes de verdade (seção 32) — v4.8
+# Auditoria das fontes de verdade (seção 32) — v4.10
 
 Classificação de cada estrutura que guarda estado de uma obra. **Autoritativo**: a verdade; ninguém mais pode contradizê-lo. **Projeção**: derivada do histórico, reconstruível. **Vista**: lê a fonte autoritativa na hora (não guarda cópia). **Índice/cache**: acelera consultas, reconstruível. **Duplicado**: a mesma informação mantida por conta própria em outro lugar (risco de contradição). **Derivado**: outra grandeza, calculada a partir dos acontecimentos (não é o mesmo fato). **Temporário**: vale dentro de um capítulo ou candidato.
 
 Medição: `gerarObra({ ..., auditarFontes: true })` confere, ao fim de cada capítulo, cada fato que ainda vive em mais de um lugar contra o núcleo (`observabilidade.fontes`).
 
-| Estrutura | O que guarda | Classe (v4.8) | Divergência medida (40 caps, 2 obras) |
+| Estrutura | O que guarda | Classe (v4.10) | Divergência medida (40 caps, 2 obras) |
 |---|---|---|---|
 | NUC histórico (`log`, eventos confirmados) | acontecimentos | **autoritativo** | — |
 | NUC projeção `E` (posse, local, físico, saber, crença, relação, objetivos) | estado do mundo | projeção do histórico (reconstruível: `reconstruir`) | — |
@@ -13,9 +13,11 @@ Medição: `gerarObra({ ..., auditarFontes: true })` confere, ao fim de cada cap
 | `P[a].rel[b]` (afeto, confiança, medo, respeito, rivalidade) | relação na trama | **vista** do núcleo (era duplicado) | antes: 566 de 1.995 valores (28%); agora 0 |
 | Mundo: dono de cada instância | quem carrega | **vista** do núcleo (`posseDe`; era duplicado). O campo antigo `i.dono` só com `experimento.posseAntiga` | v4.7: 5–13%; causa: identidade de entidade reusada após descarte. v4.8: 0 nas duas formas |
 | Mundo: local da cena (`MW.sit.lugar`) × local de G no núcleo | onde a cena acontece | duplicado sincronizado (mover emitido na troca de cena) | 0 |
-| Mundo: aceso/aberto/atributos das instâncias | estado das coisas | duplicado (o núcleo registra os eventos, o mundo guarda o estado) | não medido |
-| `P[id].energia` | fôlego | autoritativo fora do núcleo (o núcleo não tem energia) | — |
-| `P[id].saber` × NUC `saber` × agentes `tom` | conhecimento | duplicado com semânticas diferentes (o que o personagem diz saber, o que o núcleo registrou, o que os outros acham que ele sabe) | não medido |
+| Mundo: aceso/aberto das instâncias | estado das coisas | **vista** do núcleo para as coisas que ele conhece; cópia local só para as outras | 0 em 735 conferências (2 obras de 40 caps) |
+| `P[id].energia` | fôlego | **vista** do núcleo (estado inicial e cada mudança são acontecimentos; técnica = operador do sistema de poder) | 0 por construção |
+| `P[id].saber` (ficha) | conhecimento | **vista** do núcleo (era cópia que nunca chegava ao núcleo: 100% divergente) | 0 |
+| K3 `saberes` (quem sabe cada fato) | conhecimento | índice conferido com o núcleo | 0 em 3.147 conferências |
+| Agentes `tom` (o que um acha que o outro sabe) | teoria da mente | **derivado** — é crença sobre crença, não o mesmo fato | — |
 | Agentes `AG.R` (relações com temperamento) | sentimento do agente | **derivado** dos mesmos acontecimentos (multiplicador de temperamento) — não é o mesmo fato que `P.rel` | — |
 | Enredo `E.mundo` (controle, pistas, flags) | progresso da trama | autoritativo da trama (não há fato do núcleo equivalente) | — |
 | Enredo `E.O` (objetivos) | metas | autoritativo; o núcleo recebe as transições como eventos (`objetivo`) | — |
@@ -36,7 +38,11 @@ Medição: `gerarObra({ ..., auditarFontes: true })` confere, ao fim de cada cap
 - Identidade: o núcleo confere entidade → instância além de instância → entidade e limpa os dois mapas no descarte. Era a causa da divergência de posse.
 - Posse: o mundo lê o dono no núcleo (`posseDeInstancia`); escrever o dono é emitir o acontecimento. A auditoria em modo padrão conta escritas no campo antigo (0).
 
+## O que mudou na v4.10
+
+- Conhecimento (ficha), estado das coisas e energia passaram a ser vistas do núcleo; K3 conferido. Nenhuma linha "não medido" restante na tabela.
+
 ## O que falta
 
-- Conhecimento (`P.saber` × núcleo × teoria da mente) e estado das coisas (aceso/aberto) ainda não são medidos.
+- Objetivos encerrados ainda ficam na RAM (P03-C-04).
 - A inversão do fluxo (o evento antes da frase, P03-G) continua pendente.

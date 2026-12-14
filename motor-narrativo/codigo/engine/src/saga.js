@@ -85,10 +85,10 @@ export function criarSaga({ P, E, AF, MOT, OB, rnd, esc, nCap, opcoes = {} }) {
     const motAl = motivoPara(aliadoId);
     const conflito = CATALOGOS.conflitos.sortear(() => true, rnd);
     const L = { n, inicio: cap, fim: opcoes.fechar && nCap - (cap + tam - 1) < 10 ? nCap : Math.min(nCap, cap + tam - 1), titulo: `Livro ${n} — ${cap1(conflito.nome)}`, conflito: conflito.texto, situacao: conflito.situacao, pergunta: `Será que ${P.G.nome} vai conseguir ${central.texto}?`, central, oponente, motOp, aliado: aliadoId, motAl, arcos: 0, fechado: false };
-    L.g = E.criar({ chave: 'livro' + n, dono: 'G', escala: 'longo', desejo: central.desejo, descricao: central.texto, condicao: cf('sagaFlag', 'livroFeito' + n), impossivel: cf('sagaFlag', 'livroPerdido' + n), prioridade: 8, valor: 9 }, cap, `começo do livro ${n}`);
-    L.gOp = E.criar({ chave: 'livroOp' + n, dono: oponente, escala: 'longo', descricao: motOp.texto, condicao: cf('sagaProg', 'op' + n, 6), impossivel: cf('sagaFlag', 'livroFeito' + n), prioridade: 7, valor: 8, oponentes: ['G'] }, cap, 'ambição antiga');
+    L.gId = E.criar({ chave: 'livro' + n, dono: 'G', escala: 'longo', desejo: central.desejo, descricao: central.texto, condicao: cf('sagaFlag', 'livroFeito' + n), impossivel: cf('sagaFlag', 'livroPerdido' + n), prioridade: 8, valor: 9 }, cap, `começo do livro ${n}`)?.id;
+    L.gOpId = E.criar({ chave: 'livroOp' + n, dono: oponente, escala: 'longo', descricao: motOp.texto, condicao: cf('sagaProg', 'op' + n, 6), impossivel: cf('sagaFlag', 'livroFeito' + n), prioridade: 7, valor: 8, oponentes: ['G'] }, cap, 'ambição antiga')?.id;
     const pa = passosDe(motAl); paralela = { id: aliadoId, mt: motAl, ...pa, k: 0, falhas: 0, livro: n };
-    paralela.g = E.criar({ chave: 'paralela' + n, dono: aliadoId, escala: 'medio', descricao: motAl.texto, condicao: cf('sagaProg', 'par' + n, pa.passos.length), prioridade: 6, valor: 7 }, cap, 'o que cada um carrega');
+    paralela.gId = E.criar({ chave: 'paralela' + n, dono: aliadoId, escala: 'medio', descricao: motAl.texto, condicao: cf('sagaProg', 'par' + n, pa.passos.length), prioridade: 6, valor: 7 }, cap, 'o que cada um carrega')?.id;
     m.saga.livro = n; livros.push(L); livro = L; arco = null;
     return L;
   }
@@ -111,7 +111,7 @@ export function criarSaga({ P, E, AF, MOT, OB, rnd, esc, nCap, opcoes = {} }) {
     }
     const pa = passosDe(esc1);
     arco = { mt: esc1, ...pa, k: 0, falhas: 0, n: ++livro.arcos, livro: livro.n, dilema: texto };
-    arco.g = E.criar({ dono: 'G', escala: 'medio', desejo: esc1.desejo, descricao: esc1.texto, pai: livro.g.id, paiDesc: livro.g.descricao, condicao: cf('sagaProg', 'arco' + livro.n + '.' + arco.n, pa.passos.length), prazo: esc1.prazo?.caps ? cap + esc1.prazo.caps * 2 : undefined, prioridade: 7, valor: 7 }, cap, texto ? 'a escolha feita' : 'a pergunta do livro');
+    arco.gId = E.criar({ dono: 'G', escala: 'medio', desejo: esc1.desejo, descricao: esc1.texto, pai: livro.gId, paiDesc: E.O.porId(livro.gId).descricao, condicao: cf('sagaProg', 'arco' + livro.n + '.' + arco.n, pa.passos.length), prazo: esc1.prazo?.caps ? cap + esc1.prazo.caps * 2 : undefined, prioridade: 7, valor: 7 }, cap, texto ? 'a escolha feita' : 'a pergunta do livro')?.id;
     return arco;
   }
 
@@ -171,7 +171,7 @@ export function criarSaga({ P, E, AF, MOT, OB, rnd, esc, nCap, opcoes = {} }) {
     else if (tipo === 'cura') descricao = 'se recuperar a tempo';
     else if (tipo === 'politica') descricao = 'convencer ' + realizar('{grupo}', { grupo: VOCAB.grupo[Math.floor(rnd() * VOCAB.grupo.length)] }) + ' a não atrapalhar';
     else return { g: null };
-    const g = E.O.criar({ dono: 'G', escala: 'curto', valor: 3, prioridade: 3, condicao: cf('sagaNunca'), descricao, pai: arco.g.id, paiDesc: arco.mt.texto }, cap, `cena de ${tipo}`);
+    const g = E.O.criar({ dono: 'G', escala: 'curto', valor: 3, prioridade: 3, condicao: cf('sagaNunca'), descricao, pai: arco.gId, paiDesc: arco.mt.texto }, cap, `cena de ${tipo}`);
     g.central = central; g.op = central ? passo.op : null;
     return { g, orientacao: esc([`${P.G.nome} tinha um motivo para estar ali: ${descricao}.`, `Naquela hora, só uma coisa importava: ${descricao}.`, `O plano daquele dia era simples, pelo menos no papel: ${descricao}.`], 'orSaga') };
   }
@@ -187,7 +187,7 @@ export function criarSaga({ P, E, AF, MOT, OB, rnd, esc, nCap, opcoes = {} }) {
       T.push(lim(esc(D[res] || DESFECHO_DA_OPERACAO._[res], 'des' + g.op + res).replace('{S}', S).replace('{X}', g.descricao)));
       const chave = 'arco' + livro.n + '.' + arco.n;
       if (res === 'sim' || res === 'simMas') { m.saga.prog[chave] = (m.saga.prog[chave] || 0) + 1; arco.k++; if (g.op === 'enfrentar' && livro.oponente) OB.adaptar(livro.oponente); }
-      else if (++arco.falhas >= 4) { E.O.transicao(arco.g, 'frustrado', cap, 'falhou vezes demais'); E.registrar(E.O.log[E.O.log.length - 1]); arco.fechado = true; }
+      else if (++arco.falhas >= 4) { E.O.transicao(E.O.porId(arco.gId), 'frustrado', cap, 'falhou vezes demais'); E.registrar(E.O.log[E.O.log.length - 1]); arco.fechado = true; }
       if (res === 'naoEPior' && g.op === 'enfrentar' && !P.G.ferido) { P.G.ferido = true; T.push('Saiu dali ferido, e o corpo ia cobrar a conta por dias.'); }
       if (arco.k >= arco.passos.length) { arco.fechado = true; fecharArco(cap); }
     } else {
@@ -215,7 +215,7 @@ export function criarSaga({ P, E, AF, MOT, OB, rnd, esc, nCap, opcoes = {} }) {
     const res = sorteio(0.4, 0.25, 0.2);
     const D = DESFECHO_DA_OPERACAO[passo.op] || DESFECHO_DA_OPERACAO._;
     const T = [`Longe de ${P.G.nome}, ${nome} cuidava da própria história: queria ${p.mt.texto}.`, esc(D[res] || DESFECHO_DA_OPERACAO._[res], 'desPar' + res).replace('{S}', nome).replace('{X}', passo.x).replace(/conseguiu conseguir /g, 'conseguiu ')];
-    if (res === 'sim' || res === 'simMas') { m.saga.prog['par' + p.livro] = (m.saga.prog['par' + p.livro] || 0) + 1; p.k++; } else if (++p.falhas >= 4) { E.O.transicao(p.g, 'frustrado', cap, 'falhou vezes demais'); E.registrar(E.O.log[E.O.log.length - 1]); p.fechado = true; }
+    if (res === 'sim' || res === 'simMas') { m.saga.prog['par' + p.livro] = (m.saga.prog['par' + p.livro] || 0) + 1; p.k++; } else if (++p.falhas >= 4) { E.O.transicao(E.O.porId(p.gId), 'frustrado', cap, 'falhou vezes demais'); E.registrar(E.O.log[E.O.log.length - 1]); p.fechado = true; }
     if (p.k >= p.passos.length) p.fechado = true;
     // R6: o arco do aliado — conseguir com ajuda desafia a crença dele
     const pf = MOT.perfil(id); if (pf && (res === 'sim')) { const f = MOT.crencaMuda(id, -1); if (f === 0 && !p.revelado) { p.revelado = true; T.push(MOT.revelacao(id, nome)); arcosDosOutros.push({ cap, quem: nome, arco: pf.arco, crenca: 0 }); } }

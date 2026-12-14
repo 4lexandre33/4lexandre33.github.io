@@ -50,6 +50,7 @@ export const ACOES = {
   interferir: { pre: [{ tipo: 'vivo', sujeito: '$agente' }], efe: [] },
   pressao: { pre: [], efe: [] },
   agir_fora_de_cena: { pre: [{ tipo: 'vivo', sujeito: '$agente' }], efe: [] },
+  mudar_estado: { pre: [], efe: [{ tipo: 'estado', sujeito: '$objeto', objeto: '$atributo', valor: '$valor' }] }, // v4.10 · P03-C-02: o mundo muda uma coisa sem agente (luz que falha, virada do capítulo); null = padrão
   // v4.2 · P01-D: inventário — propriedade legal × posse física × contenção × equipamento × destruição
   guardar: { pre: [{ tipo: 'vivo', sujeito: '$agente' }, { tipo: 'existe', sujeito: '$objeto' }, { tipo: 'existe', sujeito: '$recipiente' }, { tipo: 'cabe', sujeito: '$objeto', objeto: '$recipiente' }], efe: [{ tipo: 'contido', sujeito: '$objeto', objeto: '$recipiente' }] },
   retirar: { pre: [{ tipo: 'vivo', sujeito: '$agente' }, { tipo: 'existe', sujeito: '$objeto' }], efe: [{ tipo: 'contido', sujeito: '$objeto', objeto: null }, { tipo: 'dono', sujeito: '$objeto', objeto: '$agente' }] },
@@ -60,8 +61,8 @@ export const ACOES = {
   destruir: { pre: [{ tipo: 'existe', sujeito: '$objeto' }], efe: [{ tipo: 'destruido', sujeito: '$objeto' }] },
 };
 /** Tipos de condição que o núcleo sabe checar; um operador registrado só pode usar estes. */
-export const CONDICOES = new Set(['vivo', 'ferido', 'livre_ou_dono', 'existe', 'cabe', 'portador', 'estado_igual', 'minimo', 'sabe', 'no_lugar', 'nao_ferido']); // v4.8 · P03-B: condições declarativas
-export const EFEITOS = new Set(['esta_em', 'dono', 'estado', 'fisico', 'sabe', 'cre', 'refuta', 'relacao', 'objetivo', 'tentou', 'contido', 'proprietario', 'devolve', 'destruido', 'incrementa']);
+export const CONDICOES = new Set(['vivo', 'ferido', 'livre_ou_dono', 'existe', 'cabe', 'portador', 'estado_igual', 'minimo', 'sabe', 'no_lugar', 'nao_ferido', 'maximo']); // v4.8 · P03-B: condições declarativas (v4.10: maximo)
+export const EFEITOS = new Set(['esta_em', 'dono', 'estado', 'fisico', 'sabe', 'cre', 'refuta', 'relacao', 'objetivo', 'tentou', 'contido', 'proprietario', 'devolve', 'destruido', 'incrementa', 'tempo_corpo']);
 
 const congelar = (o) => { if (o && typeof o === 'object' && !Object.isFrozen(o)) { Object.freeze(o); for (const v of Object.values(o)) congelar(v); } return o; };
 const projVazia = () => ({ lugarDe: {}, posse: {}, prop: {}, contido: {}, local: {}, fisico: {}, saber: {}, cre: {}, refutado: {}, rel: {}, objetivos: {}, estado: {}, tentativas: 0 });
@@ -78,7 +79,10 @@ export function aplicarEvento(E, ev) {
       case 'destruido': (E.estado[s] ||= {}).destruido = true; delete E.posse[s]; delete E.contido[s]; for (const [k, r] of Object.entries(E.contido)) if (r === s) delete E.contido[k]; break; // v6 · BUG-007: o que ele carrega vai junto
       case 'dono': if (o == null) delete E.posse[s]; else { E.posse[s] = o; if (f.valor) E.lugarDe[s] = f.valor; } break;
       case 'estado': (E.estado[s] ||= {})[o] = f.valor; break;
-      case 'incrementa': { const x = (E.estado[s] ||= {}); x[o] = (Number(x[o]) || 0) + (Number(f.valor) || 0); break; } // v4.8 · P03-B: atributo numérico (domínio, recurso, reputação)
+      // v4.10 · P03-D-02: o corpo no tempo — fome e sono sobem com as horas; ferimento grave cura um grau por dia de repouso
+      case 'tempo_corpo': { const x = (E.estado[s] ||= {}); const h = Number(f.valor) || 0; x.fome = (Number(x.fome) || 0) + h; x.sono = (Number(x.sono) || 0) + h;
+        if (x.gravidade > 0) { x.recuperacao = (Number(x.recuperacao) || 0) + h; while (x.recuperacao >= 24 && x.gravidade > 0) { x.recuperacao -= 24; x.gravidade--; } if (x.gravidade === 0) { delete x.recuperacao; if (E.fisico[s]?.ferido) E.fisico[s].ferido = false; } } break; }
+      case 'incrementa': { const x = (E.estado[s] ||= {}); x[o] = (Number(x[o]) || 0) + (Number(f.valor) || 0) * (f.fator ?? 1); break; } // v4.8 · P03-B: atributo numérico (domínio, recurso, reputação)
       case 'fisico': (E.fisico[s] ||= { vivo: true, ferido: false })[o] = f.valor; if (o === 'vivo' && f.valor === false) for (const [k, v] of Object.entries(E.posse)) if (v === s) delete E.posse[k]; break; // inferência: quem morre deixa de possuir
       case 'sabe': (E.saber[o] ||= []).includes(s) || E.saber[o].push(s); break;
       case 'cre': (E.cre[o] ||= []).includes(s) || E.cre[o].push(s); break;
@@ -179,14 +183,15 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
       case 'cabe': { const cap = entidades.get(o)?.capacidade; if (cap == null) return true; let n = 0; for (const [, r] of Object.entries(E.contido)) if (r === o) n++; for (const ev of pend) for (const x of ev.efeitos) if (x.tipo === 'contido' && x.objeto === o) n++; return n < cap; }
       // v4.8 · P03-B: condições declarativas da linguagem de ações (brandas: viram violação registrada, não recusa)
       case 'estado_igual': return estadoTx(s)[o] === c.valor;
-      case 'minimo': return (Number(estadoTx(s)[o]) || 0) >= Number(c.valor);
+      case 'maximo': return (Number(estadoTx(s)[o]) || 0) <= Number(resolver(c.valor, papeis)); // v4.10 · P03-D-02: fome, sono… abaixo do limite
+      case 'minimo': return (Number(estadoTx(s)[o]) || 0) >= Number(resolver(c.valor, papeis)); // v4.10: o mínimo pode vir de um papel ($custo)
       case 'sabe': return !!(E.saber[o] || []).includes(s) || pend.some((ev) => ev.efeitos.some((x) => x.tipo === 'sabe' && x.sujeito === s && x.objeto === o));
       case 'no_lugar': { const ls = localTx(s); const lo = entidades.get(o)?.classe === 'lugar' ? o : (localTx(o) || E.lugarDe[o]); return !ls || !lo || ls === lo; }
       case 'nao_ferido': return !fisicoTx(s).ferido;
       default: return true;
     }
   }
-  function estadoTx(s) { const x = { ...(E.estado[s] || {}) }; for (const ev of pend) for (const f of ev.efeitos) if (f.sujeito === s) { if (f.tipo === 'estado') x[f.objeto] = f.valor; if (f.tipo === 'incrementa') x[f.objeto] = (Number(x[f.objeto]) || 0) + (Number(f.valor) || 0); } return x; }
+  function estadoTx(s) { const x = { ...(E.estado[s] || {}) }; for (const ev of pend) for (const f of ev.efeitos) if (f.sujeito === s) { if (f.tipo === 'estado') x[f.objeto] = f.valor; if (f.tipo === 'incrementa') x[f.objeto] = (Number(x[f.objeto]) || 0) + (Number(f.valor) || 0) * (f.fator ?? 1); } return x; }
   function localTx(s) { let l = E.local[s]; for (const ev of pend) for (const f of ev.efeitos) if (f.tipo === 'esta_em' && f.sujeito === s) l = f.objeto; return l; }
   function indexar(r) { for (const [idx, k] of [[idxS, r.s], [idxP, r.p], [idxO, String(r.o)]]) (idx.get(k) || idx.set(k, []).get(k)).push(r.id); }
   const FUNCIONAIS = new Set(['esta_em', 'dono', 'estado', 'fisico', 'objetivo']);
@@ -315,6 +320,13 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
     entidadePorId: (id) => entidades.get(id), pendenteViolado, ultimoPendenteRecusado,
     // v4.7 · BUG-032: estado físico de uma pessoa (vivo, ferido) como o núcleo o vê agora, contando a transação aberta
     fisicoDe: (k) => fisicoTx(typeof k === 'string' && k.startsWith('ent_') ? k : pers(k)),
+    // v4.10 · P03-C-02: estado de uma coisa do mundo (pela instância), com a transação aberta; undefined se o núcleo não sabe
+    estadoDeInstancia: (inst, k) => { const e = porInstancia.get(inst); if (!e || instDe.get(e) !== inst || !entidades.has(e)) return undefined; const x = estadoTx(e); return k in x ? x[k] : undefined; },
+    entidadeDeInstancia: (inst) => { const e = porInstancia.get(inst); return e && instDe.get(e) === inst && entidades.has(e) ? e : null; },
+    estadoDe: (k, attr) => { const e = typeof k === 'string' && k.startsWith('ent_') ? k : porChave.get('pers:' + k); if (!e) return undefined; const x = estadoTx(e); return attr in x ? x[attr] : undefined; }, // v4.10 · P03-C-03: atributo de estado (energia…) sem criar entidade
+    // v4.10 · P03-C-01: conhecimento de um personagem, com a transação aberta; ler não cria entidade
+    sabe: (k, fato) => { const e = typeof k === 'string' && k.startsWith('ent_') ? k : porChave.get('pers:' + k); if (!e) return false; return (E.saber[fato] || []).includes(e) || pend.some((ev) => ev.efeitos.some((x) => x.tipo === 'sabe' && x.sujeito === e && x.objeto === fato)); },
+    fatosDe: (k) => { const e = typeof k === 'string' && k.startsWith('ent_') ? k : porChave.get('pers:' + k); if (!e) return []; const r = Object.keys(E.saber).filter((f) => E.saber[f].includes(e)); for (const ev of pend) for (const x of ev.efeitos) if (x.tipo === 'sabe' && x.sujeito === e && !r.includes(x.objeto)) r.push(x.objeto); return r; },
     // v4.7 · BUG-032: quem carrega a instância do mundo, pelo nome (como o mundo a conhece); sem entidade, ninguém
     posseDeInstancia: (inst) => { const ent = porInstancia.get(inst); if (!ent) return null; const d = posseTx(ent); return d ? entidades.get(d)?.nome ?? null : null; }, /* pelo nome, como o mundo o registrava */
     relacaoDe: (a, b, campo) => { const ea = porChave.get('pers:' + a), eb = porChave.get('pers:' + b); return ea && eb ? relTx(ea, eb, campo) : 0; }, /* ler não cria entidade */ entidade, criarEntidade, registrarAcao, registrarExcecao, marcar, operadores: () => [...ops.keys()], get rejeitados() { return rejeitados; }, pers, emitir, confirmar, descartar, reconstruir, consultas,

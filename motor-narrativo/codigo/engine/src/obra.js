@@ -14,11 +14,11 @@
  */
 import { gerador } from './escritor.js';
 import { exporEstado, escalarRng, criarCheckpointer, fabricar } from './serializacao.js';
-import { verboDoMundo, executar as executarAcao } from './acoes.js';
+import { verboDoMundo, executar as executarAcao, instalarAcoes } from './acoes.js';
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.9.0';
+export const VERSAO_CHECKPOINT = '4.10.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario } from './pacotes.js';
 import { criarAplicador } from './aprendizado.js';
@@ -403,8 +403,25 @@ export function* gerarObra(opcoes = {}) {
       Object.defineProperty(p, 'ferido', { enumerable: true, configurable: true, get: () => !!NUC.fisicoDe(id).ferido, set: (x) => { if (!!x !== !!NUC.fisicoDe(id).ferido) emitir(x ? 'ferir' : 'curar', { paciente: id }, { causas: CAUSA_FISICA?.causas || [], intencao: CAUSA_FISICA?.intencao || (x ? 'ficou ferido' : 'sarou'), fonte: 'personagem' }); } });
       Object.defineProperty(p, 'vivo', { enumerable: true, configurable: true, get: () => NUC.fisicoDe(id).vivo !== false, set: (x) => { if (x === false && NUC.fisicoDe(id).vivo !== false) emitir('morrer', { paciente: id }, { causas: CAUSA_FISICA?.causas || [], intencao: CAUSA_FISICA?.intencao || 'morreu', fonte: 'personagem' }); else if (x !== false && NUC.fisicoDe(id).vivo === false) throw new Error(`${id} está morto no núcleo: não volta por atribuição`); } });
       if (f0) p.ferido = true; if (!v0) p.vivo = false;
+      // v4.10 · P03-C-03: energia também mora no núcleo; mudar é um acontecimento direto (como antes, não é desfeito com o candidato)
+      if (!EXP.energiaAntiga) { const e0 = p.energia; delete p.energia; NUC.emitir('mudar_estado', { objeto: NUC.entidade('pers:' + id), atributo: 'energia', valor: e0 }, { fonte: 'personagem', intencao: 'energia inicial' }); Object.defineProperty(p, 'energia', { enumerable: true, configurable: true, get: () => NUC.estadoDe(id, 'energia') ?? e0, set: (x) => { if (x !== (NUC.estadoDe(id, 'energia') ?? e0)) NUC.emitir('mudar_estado', { objeto: NUC.entidade('pers:' + id), atributo: 'energia', valor: x }, { fonte: 'personagem', intencao: 'energia' }); } }); }
+      // v4.10 · P03-C-01: a ficha de conhecimento também é vista do núcleo — saber.add emite o acontecimento 'saber'
+      if (!EXP.saberAntigo) { const s0 = [...(p.saber || [])]; delete p.saber; const vista = vistaSaber(id); Object.defineProperty(p, 'saber', { enumerable: true, configurable: true, get: () => vista, set: () => { throw new Error('saber é uma vista do núcleo'); } });
+      for (const f of s0) vista.add(f); }
     }
   };
+  // v4.10 · P03-D-04: técnica usada = operador do sistema de poder do pacote (custo, limite e fracasso declarados em acoes.json)
+  const SIS_PODER = U.origem?.acoes?.sistema || null;
+  if (!opcoes.experimento?.semNucleo) instalarAcoes(NUC, { pacote: U.origem });
+  const gastarTecnica = (id, t) => { if (opcoes.experimento?.semNucleo || opcoes.experimento?.energiaAntiga || !SIS_PODER) { P[id].energia -= t.custo; return; } executarAcao(NUC, SIS_PODER.operador, { agente: id, tema: t.nome, custo: t.custo }, { tentativa: false, pacote: U.origem, intencao: 'usar ' + t.nome }); };
+  /** Vista do conhecimento de um personagem no núcleo, com a interface de Set que o resto do código usa. */
+  const vistaSaber = (id) => ({
+    has: (f) => NUC.sabe(id, f),
+    add(f) { if (!NUC.sabe(id, f)) emitir('saber', { agente: id, fato: f }, { intencao: 'ficha', fonte: 'personagem' }); return this; },
+    get size() { return NUC.fatosDe(id).length; },
+    [Symbol.iterator]: () => NUC.fatosDe(id)[Symbol.iterator](),
+    forEach: (fn) => NUC.fatosDe(id).forEach((f) => fn(f, f)),
+  });
   const emitir = (...a) => { if (dentroDeTentativa && !a[2]?.transacional) { if (opcoes.auditarTransacoes) emissoesEmTentativa[a[0]] = (emissoesEmTentativa[a[0]] || 0) + 1; if (!EXP.semTransacaoProsa) a[2] = { ...(a[2] || {}), transacional: true }; } return EXP.semNucleo ? null : NUC.emitir(...a); };
   let objLidos = 0; // objetivos: toda transição do registro de objetivos vira evento (promessas, metas, ameaças)
   const sincObjetivos = (O) => { if (!O?.log) return; for (; objLidos < (O.baseLog || 0) + O.log.length; objLidos++) { const x = O.log[objLidos - (O.baseLog || 0)]; emitir('objetivo', { agente: x.dono, objetivo: { id: x.id, descricao: x.descricao, tipo: x.tipo, dono: x.dono }, estado: x.para }, { intencao: x.causa || null }); } };
@@ -578,6 +595,9 @@ export function* gerarObra(opcoes = {}) {
   if (!EXP.semInventario) G.definirMundo(MW);
   // Fase 2: efeito de verbo da prosa → evento pendente no núcleo (confirmado só se a frase for aceita)
   const NUC_ACOES = { emitir, previa: (...a) => NUC.previa(...a), eventoPorId: (x) => NUC.eventoPorId(x), ultimoPendenteRecusado: () => NUC.ultimoPendenteRecusado() }; // o mundo executa pela obra (transação de candidato, auditoria)
+  // v4.10 · P03-C-02: o mundo lê aceso/aberto das coisas no núcleo e, quando muda uma coisa que o núcleo conhece, emite o
+  // acontecimento direto no núcleo (fora da transação: essas mudanças do mundo nunca foram desfeitas com o candidato)
+  if (!EXP.semNucleo && !EXP.coisasAntigas) MW.definirEstadoNucleo?.((i, k) => NUC.estadoDeInstancia(i, k), (i, k, v) => { const ent = NUC.entidadeDeInstancia(i); if (ent) NUC.emitir('mudar_estado', { objeto: ent, atributo: k, valor: v === undefined ? null : v }, { fonte: 'mundo', intencao: 'o mundo mudou' }); }, (i) => !!NUC.entidadeDeInstancia(i));
   MW.definirAoEfeito?.((inf, i, quem, lugar) => { const op = verboDoMundo(inf); if (!op || !lugar) return; const id = Object.keys(P).find((k) => P[k].nome === quem) || quem; /* v4.9 · P03-D-01: o verbo da prosa é executado pela linguagem de ações (operador declarado), em transação */ const r = executarAcao(NUC_ACOES, op.mundo.evento, { agente: id, objeto: { lugar, nome: i.s, instancia: i } }, { tentativa: false, intencao: null, causas: [], emissao: { transacional: true, fonte: inf } }); return EXP.semNucleo ? true : r.ok; }); // v4.2 · P01-C: a instância do mundo é a identidade
   const fem = (w, g) => (g !== 'f' ? w : w.replace(/or$/, 'ora').replace(/o$/, 'a'));
   /** F3: exposição de um personagem (só o que a ficha tem; uma vez na obra). */
@@ -621,7 +641,7 @@ export function* gerarObra(opcoes = {}) {
   fonteFisica(); fonteRelacoes(); // v4.7 · BUG-032: daqui em diante, ferido/vivo e as relações vêm do núcleo
   // v4.7 · BUG-032: auditoria das fontes de verdade (opcoes.auditarFontes): ao fim de cada capítulo, confere os fatos que
   // ainda vivem em mais de um lugar contra o núcleo e conta as divergências (o que diverge é uma realidade contraditória)
-  const FONTES = { fisico: { verificados: 0, divergentes: 0 }, posse: { verificados: 0, divergentes: 0 }, local: { verificados: 0, divergentes: 0 }, relacao: { verificados: 0, divergentes: 0, maiorDiferenca: 0 }, exemplos: [] };
+  const FONTES = { fisico: { verificados: 0, divergentes: 0 }, posse: { verificados: 0, divergentes: 0 }, local: { verificados: 0, divergentes: 0 }, relacao: { verificados: 0, divergentes: 0, maiorDiferenca: 0 }, saber: { verificados: 0, divergentes: 0 }, fichas: { verificados: 0, divergentes: 0 }, coisas: { verificados: 0, divergentes: 0 }, energia: { verificados: 0, divergentes: 0 }, exemplos: [] };
   function auditarFontes(cap) {
     if (EXP.semNucleo) return; const EN = NUC.estadoInterno; const PC = NUC._estado().pinos.porChave; const entP = (k) => PC.get('pers:' + k) || null; /* sem criar entidade: a auditoria não mexe no estado */ const ex = (t) => { if (FONTES.exemplos.length < 20) FONTES.exemplos.push(`cap ${cap}: ${t}`); };
     for (const id of Object.keys(P)) { const ent = entP(id); const f = EN.fisico[ent] || { vivo: true, ferido: false }; FONTES.fisico.verificados++; if (!!f.ferido !== !!P[id].ferido || (f.vivo !== false) !== (P[id].vivo !== false)) { FONTES.fisico.divergentes++; ex(`${id} físico`); } }
@@ -634,6 +654,11 @@ export function* gerarObra(opcoes = {}) {
       if (dn !== dm) { FONTES.posse.divergentes++; ex(`posse de ${i.s}: mundo ${i.dono || '—'} × núcleo ${NUC.entidadePorId(dn)?.nome || '—'}`); } }
     if (MW.sit.lugar) { FONTES.local.verificados++; const ln = NUC.entidadePorId(EN.local[entP('G')])?.nome || null; if (ln !== (MW.sit.lugar.nome || MW.sit.lugar)) { FONTES.local.divergentes++; ex(`lugar de G: mundo ${MW.sit.lugar.nome || MW.sit.lugar} × núcleo ${ln}`); } }
     for (const a of Object.keys(P)) for (const [b, r] of Object.entries(P[a].rel || {})) for (const [campo, v] of Object.entries(r)) { if (!P[b]) continue; FONTES.relacao.verificados++; const vn = EN.rel[entP(a) + '|' + entP(b) + '|' + campo] || 0; const d = Math.abs(vn - v); if (d > 1e-6) { FONTES.relacao.divergentes++; FONTES.relacao.maiorDiferenca = Math.max(FONTES.relacao.maiorDiferenca, +d.toFixed(2)); ex(`relação ${a}→${b} ${campo}: personagens ${v} × núcleo ${+vn.toFixed(2)}`); } }
+    // v4.10 · P03-C-02: estado das coisas (aceso, aberto) da instância × núcleo, para as instâncias que o núcleo conhece
+    for (const L of MW._estado().pinos.lugares.values()) for (const i of L.inv.values()) { const ent = porInst.get(i); if (!ent) continue; for (const k of ['aceso', 'aberto']) { const vn = EN.estado[ent]?.[k]; const vm = i.estado[k]; /* o que o mundo lê */ if (vn === undefined) continue; FONTES.coisas.verificados++; if ((vn === null ? undefined : vn) !== vm) { FONTES.coisas.divergentes++; ex(`coisa: ${i.s}.${k} mundo ${vm} × núcleo ${vn}`); } } }
+    // v4.10 · P03-C-01: conhecimento — K3 (`saberes`: quem sabe cada fato) e a ficha (`P[id].saber`) conferidos com o saber do núcleo
+    for (const [fato, ids] of Object.entries(saberes)) for (const id of ids) { FONTES.saber.verificados++; if (!(EN.saber[fato] || []).includes(entP(id))) { FONTES.saber.divergentes++; ex(`saber: ${id} sabe "${fato}" na trama, não no núcleo`); } }
+    for (const id of Object.keys(P)) for (const f of P[id].saber) { FONTES.fichas.verificados++; if (!(EN.saber[f] || []).includes(entP(id))) { FONTES.fichas.divergentes++; ex(`ficha: ${id} sabe "${f}" só na ficha`); } }
   }
   let local = U.lugares[0];
   // v4.3 · P02-D/BUG-030: checkpoint completo — todos os subsistemas, o estado da obra e os geradores aleatórios.
@@ -1104,7 +1129,7 @@ export function* gerarObra(opcoes = {}) {
           const inf = tecG[0];
           if (P.G.energia > 30 && !(aId === 'A2' && rnd() < 0.45)) {
             tentar(() => frase(`${escolher(['O golpe', 'O ataque', 'A investida', 'O impacto', 'A garra', 'O punho'], 'ga')} ${escolher(['parou a um palmo', 'perdeu a força no ar', 'desacelerou até quase parar', 'ficou preso no vazio', 'se desfez no meio do caminho'], 'gb')} ${escolher(['diante dele', 'antes de tocá-lo', 'sem chegar perto', 'como se batesse em vidro', 'contra o Infinito'], 'gc')}.`, { tipo: 'acao', quem: 'G' }), 4);
-            P.G.energia -= inf.custo;
+            gastarTecnica('G', inf);
           } else {
             acao('G');
           }
@@ -1113,7 +1138,7 @@ export function* gerarObra(opcoes = {}) {
           if (P.G.energia >= tg.custo) {
             const alvos = G.nomesDe(local.amb, ['fixo', 'nat', 'peq']);
             tentar(() => { const n = escolher(alvos, 'alvo'); const f = n.g === 'f'; const efeito = tg.nome.includes('Azul') ? escolher([`arrancou ${G.sn(n, { adj: 0 })} do chão`, `puxou ${G.sn(n, { adj: 0 })} para um ponto no ar`, `dobrou o espaço e arrastou ${G.sn(n, { adj: 0 })}`, `fez ${G.sn(n, { adj: 0 })} girar em direção ao inimigo`], 'efA') : escolher([`jogou ${G.sn(n, { adj: 0 })} longe`, `partiu ${G.sn(n, { adj: 0 })} ao meio`, `abriu um buraco ${contrair('em ' + G.sn(n, { adj: 0 }))}`, `empurrou tudo, até ${G.sn(n, { adj: 0 })}, para trás`], 'efV'); return frase(`${cap(ref('G') || 'ele')} ${escolher(['usou', 'soltou', 'lançou', 'respondeu com', 'devolveu com'], 'tv')} ${tg.nome}, e a força ${efeito}.`, { tipo: 'acao', quem: 'G' }); }, 5);
-            P.G.energia -= tg.custo; hpA -= aId === 'A2' && rnd() < 0.5 ? 0 : 1;
+            gastarTecnica('G', tg); hpA -= aId === 'A2' && rnd() < 0.5 ? 0 : 1;
           } else if (!avisouCansaco) { avisouCansaco = true; frase(`A energia de ${P.G.nome} estava quase no fim; ${escolher(['o Infinito tremeu como vidro trincado', 'a vista escureceu nas bordas', 'os dedos já não obedeciam'], 'fad')}.`, { tipo: 'acao', quem: 'G' }, true); }
           else { acao('G'); hpA -= rnd() < 0.5 ? 1 : 0; }
           // L2: a vantagem muda de lado e o texto diz quando
