@@ -1,10 +1,10 @@
 {
- "gerado": "2026-12-14T20:39:20.119Z",
+ "gerado": "2026-12-14T21:42:27.032Z",
  "totais": {
   "modulos": 82,
-  "linhas": 18983,
-  "kb": 1592,
-  "obraKB": 204.8,
+  "linhas": 19038,
+  "kb": 1602,
+  "obraKB": 205.8,
   "naGeracao": 49,
   "foraDaGeracao": [
    "analiseobra.js",
@@ -79,8 +79,8 @@
    "exposto": true
   },
   "agentes.js": {
-   "linhas": 510,
-   "kb": 43.9,
+   "linhas": 511,
+   "kb": 44.1,
    "exportacoes": 7,
    "imports": [
     "motivos.js",
@@ -295,8 +295,8 @@
    "exposto": true
   },
   "causal.js": {
-   "linhas": 171,
-   "kb": 16,
+   "linhas": 173,
+   "kb": 16.8,
    "exportacoes": 2,
    "imports": [
     "serializacao.js"
@@ -729,8 +729,8 @@
    "exposto": true
   },
   "frio.js": {
-   "linhas": 77,
-   "kb": 5.2,
+   "linhas": 95,
+   "kb": 8.1,
    "exportacoes": 3,
    "imports": [],
    "importadoPor": [
@@ -1058,8 +1058,8 @@
    "exposto": true
   },
   "mundo.js": {
-   "linhas": 504,
-   "kb": 44.5,
+   "linhas": 507,
+   "kb": 44.9,
    "exportacoes": 14,
    "imports": [
     "seres.js",
@@ -1078,8 +1078,8 @@
    "exposto": true
   },
   "narrativa.js": {
-   "linhas": 286,
-   "kb": 24.9,
+   "linhas": 287,
+   "kb": 25.3,
    "exportacoes": 9,
    "imports": [
     "serializacao.js"
@@ -1096,8 +1096,8 @@
    "exposto": true
   },
   "nucleo.js": {
-   "linhas": 378,
-   "kb": 46.2,
+   "linhas": 379,
+   "kb": 46.4,
    "exportacoes": 8,
    "imports": [
     "serializacao.js"
@@ -1133,8 +1133,8 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 1545,
-   "kb": 204.8,
+   "linhas": 1553,
+   "kb": 205.8,
    "exportacoes": 6,
    "imports": [
     "escritor.js",
@@ -1407,8 +1407,8 @@
    "exposto": true
   },
   "saga.js": {
-   "linhas": 236,
-   "kb": 21,
+   "linhas": 238,
+   "kb": 21.5,
    "exportacoes": 1,
    "imports": [
     "catalogos/index.js",
@@ -1520,8 +1520,8 @@
    "exposto": true
   },
   "serializacao.js": {
-   "linhas": 153,
-   "kb": 11.9,
+   "linhas": 172,
+   "kb": 14.9,
    "exportacoes": 10,
    "imports": [],
    "importadoPor": [

@@ -60,3 +60,48 @@ describe('BUG-031-09: escala fixa na similaridade', () => {
     for (const x of montar(0.062, true).recuperar('G', { texto: 'ponte de pedra', cap: 10 })) expect(x.comp.sim).toBeLessThanOrEqual(1);
   });
 });
+
+// v4.18 · BUG-031-06 — o critério da tarefa: (ck[300] − ck[150]) / 150 < 3 KB, com o frio em arquivo (o conteúdo frio
+// não entra no checkpoint) e registro por estrutura
+describe('BUG-031-06: crescimento total abaixo de 3 KB por capítulo (300 capítulos)', () => {
+  const C1 = 150, C2 = 300; let total = {}, por = {}, ent = null;
+  beforeAll(async () => {
+    const { criarFrio, baseArquivo } = await import('../../engine/src/frio.js'); const { mkdtempSync, rmSync } = await import('node:fs'); const { tmpdir } = await import('node:os'); const { join } = await import('node:path');
+    const dir = mkdtempSync(join(tmpdir(), 'b31-06-')); try {
+      const frio = criarFrio(await baseArquivo(join(dir, 'obra.frio')));
+      const it = gerarObra({ capitulos: C2 + 1, semente: 'custo', palavras: 1000, leve: true, frio, limites: { historicoEmMemoria: 6 }, arquivarHistorico: () => {}, checkpointACada: C1, aoCheckpoint: (ck) => {
+        const c = ck.meta.capitulo; if (c !== C1 && c !== C2) return; total[c] = JSON.stringify(ck).length; const m = {};
+        for (const [k, v] of Object.entries(ck.dados.$o)) for (const [pk, pv] of Object.entries(v.$o.p.$o)) m[k + '.' + pk] = JSON.stringify(pv).length; por[c] = m;
+      } });
+      let r; while (!(r = it.next()).done); ent = r.value;
+    } finally { rmSync(dir, { recursive: true, force: true }); }
+  }, 600000);
+  const d = (k) => ((por[C2][k] || 0) - (por[C1][k] || 0)) / (C2 - C1) / 1000;
+  it('(ck[300] − ck[150]) / 150 < 3 KB, com o registro por estrutura', () => {
+    const g = (total[C2] - total[C1]) / (C2 - C1) / 1000; expect(g).toBeLessThan(3); // v4.11: ~13; v4.17: ~6,5; v4.18: 2,90
+    const reg = Object.keys(por[C2]).map((k) => [k, d(k)]).sort((a, b) => b[1] - a[1]); expect(reg.length).toBeGreaterThan(50);
+    expect(reg[0][1]).toBeLessThan(0.5); // nenhuma estrutura sozinha passa de meio KB por capítulo
+  });
+  it('BUG-031-01: entidades + porInstancia do núcleo crescem menos de 0,3 KB/cap e a entidade arquivada continua achável pelo id', () => {
+    expect(d('NUC.entidades') + d('NUC.porInstancia')).toBeLessThan(0.3);
+    expect(ent.nucleo).toBeTruthy();
+  });
+  it('BUG-031-01: com frio, o objetivo encerrado sai da RAM do núcleo e continua achável pelo id', async () => {
+    const M = await import('../../engine/src/index.js'); const { criarFrio } = await import('../../engine/src/frio.js'); const F = criarFrio();
+    const N = M.criarNucleo({ personagens: { A: { nome: 'A' } }, frio: F }); const o = N.entidade('obj:treinar', { nome: 'treinar o Azul', classe: 'objetivo' });
+    N.emitir('objetivo', { objetivo: o, estado: 'ativo' }); N.emitir('objetivo', { objetivo: o, estado: 'concluido' }); N.paginarRelacoes(99);
+    expect(N._estado().pinos.entidades.has(o)).toBe(false); expect(N._estado().pinos.entidadesFora.size).toBe(0);
+    expect(N.entidadePorId(o)).toEqual({ id: o, nome: 'treinar o Azul', classe: 'objetivo', arquivada: true });
+  });
+  it('BUG-031-03: contagem de uso de moldes limitada (gerações de 50 capítulos): não cresce entre 150 e 300', () => {
+    expect(d('OBRA.usoMolde') + d('OBRA.usoMoldeVelho')).toBeLessThan(0.1);
+  });
+});
+
+describe('v4.18 · retomada depois da troca de geração dos moldes e com o índice do frio em segmentos', () => {
+  it('checkpoint no capítulo 120 retoma idêntico', () => {
+    const K = 120, op = { capitulos: K + 6, semente: 'ret', palavras: 900, leve: true, limites: { historicoEmMemoria: 6 }, arquivarHistorico: () => {} };
+    const hs = []; let ck = null; for (const c of gerarObra({ ...op, checkpointACada: K, aoCheckpoint: (x) => { if (x.meta.capitulo === K) ck = JSON.parse(JSON.stringify(x)); } })) hs.push(hashTexto(c.texto));
+    const hr = []; for (const c of gerarObra({ ...op, retomar: ck })) hr.push(hashTexto(c.texto)); expect(hr).toEqual(hs.slice(K));
+  }, 600000);
+});

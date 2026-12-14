@@ -4643,9 +4643,7 @@
       "migracao": null,
       "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
       "estimativaComplexidade": 7,
-      "notas": [
-        "v4.17: as 18 invariantes estão codificadas; 16 passam e 2 ficam como it.fails ligadas ao que falta (10 → P01-BUG-020, 12 → P13-E). Os testes acharam e corrigiram 3 defeitos do núcleo: coisa pega sem lugar explícito não acompanhava o dono; pegar não tirava a coisa do recipiente; recipiente podia ser guardado dentro de si mesmo."
-      ]
+      "notas": "v4.17: as 18 invariantes estão codificadas; 16 passam e 2 ficam como it.fails ligadas ao que falta (10 → P01-BUG-020, 12 → P13-E). Os testes acharam e corrigiram 3 defeitos do núcleo: coisa pega sem lugar explícito não acompanhava o dono; pegar não tirava a coisa do recipiente; recipiente podia ser guardado dentro de si mesmo."
     },
     {
       "estado": "pendente",
@@ -6257,7 +6255,7 @@
         "tests/adversariais/defeitos-v4.test.js › BUG-031"
       ],
       "arquivosAfetados": [],
-      "notas": "v4.15: 15,3 → 7,05 KB por capítulo (100 caps) e 13,6 → 6,55 (300 caps), sem o conteúdo do frio, obra idêntica. O que resta depende de mudar a regra de busca do protagonista (BUG-031-09, com A/B) e de várias estruturas pequenas.",
+      "notas": "v4.15: 15,3 → 7,05 KB por capítulo (100 caps) e 13,6 → 6,55 (300 caps), sem o conteúdo do frio, obra idêntica. O que resta depende de mudar a regra de busca do protagonista (BUG-031-09, com A/B) e de várias estruturas pequenas. v4.18: critério de crescimento da BUG-031-06 atingido (2,90 KB/cap). O teste adversarial antigo (razão entre os checkpoints 6 e 12 < 1,25) continua it.fails: mede o começo da obra, quando o elenco, os lugares e os objetivos ainda estão sendo criados (1,30; 1,27 sem o conteúdo frio).",
       "prioridade": "P0",
       "invariantes": [],
       "descricao": "Corrigir BUG-031: Crescimento contínuo do heap — requisitos: Crescimento contínuo do heap",
@@ -14261,11 +14259,21 @@
       "estimativaComplexidade": 2
     },
     {
-      "estado": "implementada",
+      "estado": "concluida",
       "evidencias": [
         {
           "tipo": "teste",
           "ref": "tests/escala/memoria-por-capitulo.test.js › entidades do núcleo de coisas fora de cena vão para o frio",
+          "data": "2026-12-14"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/escala/memoria-por-capitulo.test.js › BUG-031-01: entidades + porInstancia do núcleo crescem menos de 0,3 KB/cap e a entidade arquivada continua achável pelo id",
+          "data": "2026-12-14"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/escala/memoria-por-capitulo.test.js › BUG-031-01: com frio, o objetivo encerrado sai da RAM do núcleo e continua achável pelo id",
           "data": "2026-12-14"
         }
       ],
@@ -14299,7 +14307,7 @@
       "migracao": null,
       "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
       "estimativaComplexidade": 3,
-      "notas": "v4.12: objetivos encerrados saem do núcleo (entidade, relação aberta e projeção); NUC.entidades 1,28 → 0,35 KB/cap. Falta porInstancia (0,95 KB/cap) — no checkpoint ela carrega as instâncias novas do mundo, então o que cresce de fato são as coisas do mundo."
+      "notas": "v4.12: objetivos encerrados saem do núcleo (entidade, relação aberta e projeção); NUC.entidades 1,28 → 0,35 KB/cap. Falta porInstancia (0,95 KB/cap) — no checkpoint ela carrega as instâncias novas do mundo, então o que cresce de fato são as coisas do mundo. v4.18: com frio, o nome das entidades arquivadas (objetivos encerrados) vai para o frio; entidades + porInstancia crescem 0,29 KB/cap entre 150 e 300."
     },
     {
       "estado": "concluida",
@@ -14342,11 +14350,21 @@
       "estimativaComplexidade": 3
     },
     {
-      "estado": "implementada",
+      "estado": "concluida",
       "evidencias": [
         {
           "tipo": "teste",
           "ref": "tests/escala/memoria-por-capitulo.test.js › contagem de uso de moldes com janela e decaimento calibrado",
+          "data": "2026-12-14"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/escala/memoria-por-capitulo.test.js › BUG-031-03: contagem de uso de moldes limitada (gerações de 50 capítulos): não cresce entre 150 e 300",
+          "data": "2026-12-14"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/escala/memoria-por-capitulo.test.js › checkpoint no capítulo 120 retoma idêntico",
           "data": "2026-12-14"
         }
       ],
@@ -14380,7 +14398,7 @@
       "migracao": null,
       "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
       "estimativaComplexidade": 4,
-      "notas": "v4.12: frase longa conta pela impressão digital (52 bits), não pelo texto; 1,45 → 0,87 KB/cap com a mesma escolha. Falta limitar (muda a escolha; precisa de A/B)."
+      "notas": "v4.12: frase longa conta pela impressão digital (52 bits), não pelo texto; 1,45 → 0,87 KB/cap com a mesma escolha. Falta limitar (muda a escolha; precisa de A/B). v4.18: contagem por gerações de 50 capítulos (a velha é consultada quando o item não foi usado na atual; o que não volta em duas gerações é esquecido). A/B de 150 capítulos com o mesmo avaliador (capítulos 101–150, 6 obras): nova 94,82 → 94,89, antiga 96,59 → 96,62, frases repetidas 7,81 → 7,57 %, 4-gramas distintos 61,09 → 61,08. Com gerações de 20 a nota nova caía 0,20 — não adotado."
     },
     {
       "estado": "implementada",
@@ -14462,11 +14480,27 @@
       "migracao": null,
       "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
       "estimativaComplexidade": 3,
-      "notas": "v4.12–4.14: capítulos antigos no frio (0,70 → 0,30), ritmo (0,30 → 0,10), barrados (0,38 → 0), objetivos encerrados (0,54 → 0), frases recentes podadas a cada capítulo (0,88 → 0), obstáculos e gatilhos no frio (0,37 → 0), ações fora de cena antigas dos agentes (0,46 → 0,11), arestas de saída de eventos esquecidos (0,38 → 0), histórico das coisas só com o que é exportado (G.MUNDO 1,16 → 0,58). Falta: MW.memorias (0,64) e OBRA.plano (0,22)."
+      "notas": "v4.12–4.14: capítulos antigos no frio (0,70 → 0,30), ritmo (0,30 → 0,10), barrados (0,38 → 0), objetivos encerrados (0,54 → 0), frases recentes podadas a cada capítulo (0,88 → 0), obstáculos e gatilhos no frio (0,37 → 0), ações fora de cena antigas dos agentes (0,46 → 0,11), arestas de saída de eventos esquecidos (0,38 → 0), histórico das coisas só com o que é exportado (G.MUNDO 1,16 → 0,58). Falta: MW.memorias (0,64) e OBRA.plano (0,22). v4.18: plano de capítulos passados sai (0,21 → 0); linha do tempo do mundo em blocos no frio; livros encerrados da saga e preparações resolvidas antigas ficam só com o que a exportação mostra. Falta OBRA.capitulos (0,16 KB/cap)."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "implementada",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/escala/memoria-por-capitulo.test.js › (ck[300] − ck[150]) / 150 < 3 KB, com o registro por estrutura",
+          "data": "2026-12-14"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/persistencia/frio.test.js › índice em segmentos com filtro de Bloom: regravar, apagar, ausentes e restauração no meio",
+          "data": "2026-12-14"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/persistencia/frio.test.js › codificador: só objeto compartilhado ganha $id; listas e mapas de objetos simples viram tabela; a volta é idêntica",
+          "data": "2026-12-14"
+        }
+      ],
       "id": "P01-BUG-031-06",
       "fase": "P01",
       "titulo": "crescimento total abaixo de 3 KB por capítulo",
@@ -14504,7 +14538,8 @@
       ],
       "migracao": null,
       "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
-      "estimativaComplexidade": 2
+      "estimativaComplexidade": 2,
+      "notas": "v4.18: critério atingido — (ck[300] − ck[150]) / 150 = 2,90 KB/cap (semente custo) e 2,45 (outra), com o frio em arquivo; inclinação por regressão 150→300 = 2,98. Veio de: codificador do checkpoint em duas passagens (só objeto compartilhado ganha $id; listas e mapas de objetos simples viram tabela), índice do frio paginado em segmentos com filtro de Bloom (0,57 → ~0), gerações na contagem de moldes, e logs que só a exportação lê (plano passado, linha do tempo, livros encerrados, preparações resolvidas, cascata, cenas passadas). Fica implementada, não concluída: depende de BUG-031-04/05/07/08/09, ainda abertas. Margem pequena na semente custo."
     },
     {
       "estado": "pendente",
@@ -14620,10 +14655,7 @@
       "migracao": null,
       "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
       "estimativaComplexidade": 5,
-      "notas": [
-        "v4.16: escala fixa adotada (s / (0,062 · teto da consulta), limitada a 1; A/B melhor nas 3 amostras). A poda de blocos frios foi implementada, medida e revertida: a consulta da lembrança inclui o lugar e os nomes dos presentes, que aparecem em quase todo episódio, então nenhum teto exato descarta blocos (92 de 95 blocos voltavam do frio, com 1 MB de regravação). Próximo passo possível: tirar lugar e pessoas do texto da consulta (já contam no componente de contexto) — muda a escolha, precisa de A/B.",
-        "v4.17: experimento consultaSemContexto (tirar lugar e presentes da consulta BM25) avaliado por A/B com o mesmo avaliador — misto (a +0.16/+0.13/−0.06, b +0.13/+0.10/0, c −0.14/−0.09/−0.06); não adotado, fica como opção desligada."
-      ]
+      "notas": "v4.16: escala fixa adotada (s / (0,062 · teto da consulta), limitada a 1; A/B melhor nas 3 amostras). A poda de blocos frios foi implementada, medida e revertida: a consulta da lembrança inclui o lugar e os nomes dos presentes, que aparecem em quase todo episódio, então nenhum teto exato descarta blocos (92 de 95 blocos voltavam do frio, com 1 MB de regravação). Próximo passo possível: tirar lugar e pessoas do texto da consulta (já contam no componente de contexto) — muda a escolha, precisa de A/B. v4.17: experimento consultaSemContexto (tirar lugar e presentes da consulta BM25) avaliado por A/B com o mesmo avaliador — misto (a +0.16/+0.13/−0.06, b +0.13/+0.10/0, c −0.14/−0.09/−0.06); não adotado, fica como opção desligada."
     }
   ]
 }

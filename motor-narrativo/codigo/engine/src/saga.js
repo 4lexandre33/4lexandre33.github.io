@@ -89,6 +89,8 @@ export function criarSaga({ P, E, AF, MOT, OB, rnd, esc, nCap, opcoes = {} }) {
     L.gOpId = E.criar({ chave: 'livroOp' + n, dono: oponente, escala: 'longo', descricao: motOp.texto, condicao: cf('sagaProg', 'op' + n, 6), impossivel: cf('sagaFlag', 'livroFeito' + n), prioridade: 7, valor: 8, oponentes: ['G'] }, cap, 'ambição antiga')?.id;
     const pa = passosDe(motAl); paralela = { id: aliadoId, mt: motAl, ...pa, k: 0, falhas: 0, livro: n };
     paralela.gId = E.criar({ chave: 'paralela' + n, dono: aliadoId, escala: 'medio', descricao: motAl.texto, condicao: cf('sagaProg', 'par' + n, pa.passos.length), prioridade: 6, valor: 7 }, cap, 'o que cada um carrega')?.id;
+    // v4.18 · BUG-031: livro encerrado fica só com o que o resumo mostra (o resto não é mais lido)
+    if (!opcoes.experimento?.livrosQuentes) for (let i = 0; i < livros.length; i++) { const l = livros[i]; if (l.enxuto) continue; livros[i] = { enxuto: true, n: l.n, titulo: l.titulo, inicio: l.inicio, fim: l.fim, fechadoEm: l.fechadoEm, conflito: l.conflito, pergunta: l.pergunta, oponente: l.oponente, motOp: l.motOp ? { texto: l.motOp.texto } : undefined, aliado: l.aliado, motAl: l.motAl ? { texto: l.motAl.texto } : undefined, arcos: l.arcos, ganhou: l.ganhou }; }
     m.saga.livro = n; livros.push(L); livro = L; arco = null;
     return L;
   }

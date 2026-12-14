@@ -109,7 +109,7 @@ export function restaurarNucleo(ck, opcoes = {}) {
   const c = structuredClone(corpo); // o checkpoint de quem chamou não é congelado nem compartilhado
   return criarNucleo({ universo: c.universo, personagens: {}, excecoes: c.excecoes, ...opcoes, _restaurar: c });
 }
-export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot = 250, excecoes = [], _restaurar = null } = {}) {
+export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot = 250, excecoes = [], _restaurar = null, frio = null } = {}) {
   const entidades = new Map(); // id → entidade
   const porChave = new Map(); // chave externa → id
   let nEnt = 0, nEv = 0, nRel = 0;
@@ -295,7 +295,7 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
     const saem = []; for (const [n, r] of relacoes) if (r.fim ? r.fim.cap <= ateCap : (r.inicio.cap <= ateCap && r.p !== 'cre' && !FUNCIONAIS.has(r.p.split('.')[0]))) { relacoes.delete(n); saem.push(r); if (!r.fim) abertasFora++; }
     // v4.12 · BUG-031-01: objetivo em estado final não muda mais — a relação aberta, a entrada da projeção e a ficha da entidade
     // saem da RAM (vão na página); fica só a chave → id, para quem citar o objetivo de novo achar a mesma identidade
-    if (!pend.length) for (const [n, r] of relacoes) if (r.p === 'objetivo' && !r.fim && OBJ_FINAIS.has(r.o) && r.inicio.cap <= ateCap) { relacoes.delete(n); saem.push(r); abertasFora++; abertaPor.delete(r.s + '|objetivo'); const e = entidades.get(r.s); if (e) { entidadesFora.set(r.s, e.nome); entidades.delete(r.s); } delete E.objetivos[r.s]; }
+    if (!pend.length) for (const [n, r] of relacoes) if (r.p === 'objetivo' && !r.fim && OBJ_FINAIS.has(r.o) && r.inicio.cap <= ateCap) { relacoes.delete(n); saem.push(r); abertasFora++; abertaPor.delete(r.s + '|objetivo'); const e = entidades.get(r.s); if (e) { if (frio) frio.gravar('entfora', r.s, e.nome); else entidadesFora.set(r.s, e.nome); entidades.delete(r.s); } delete E.objetivos[r.s]; }
     if (saem.length) { const fora = new Set(saem.map((r) => r.id)); for (const idx of [idxS, idxP, idxO]) for (const [k, l] of idx) { const f = l.filter((id) => !fora.has(id)); if (!f.length) idx.delete(k); else if (f.length !== l.length) idx.set(k, f); } }
     return saem;
   }
@@ -314,7 +314,8 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
   }
 
   // ───────── consultas ─────────
-  const nomeDe = (id) => entidades.get(id)?.nome || entidadesFora.get(id) || id;
+  const foraNome = (id) => entidadesFora.get(id) ?? (frio ? frio.ler('entfora', id) : undefined); // v4.18 · BUG-031-01: com frio, o nome das entidades arquivadas fica nele
+  const nomeDe = (id) => entidades.get(id)?.nome || foraNome(id) || id;
   const acharEnt = (txt, classe) => { const t = String(txt).toLowerCase(); return [...entidades.values()].filter((e) => (!classe || e.classe === classe) && (e.nome.toLowerCase().includes(t) || e.apelidos.some((a) => a.toLowerCase().includes(t)))); };
   const consultas = {
     quemPossui: (obj) => acharEnt(obj, 'objeto').filter((e) => E.posse[e.id]).map((e) => ({ objeto: e.nome, onde: e.lugarInicial || (e.chave.startsWith('obj:') ? e.chave.split(':')[1].split('#')[0] : nomeDe(E.lugarDe[e.id])), dono: nomeDe(E.posse[e.id]) })),
@@ -328,7 +329,7 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
   };
 
   return exporEstado({
-    entidadePorId: (id) => entidades.get(id) || (entidadesFora.has(id) ? { id, nome: entidadesFora.get(id), classe: 'objetivo', arquivada: true } : undefined), pendenteViolado, ultimoPendenteRecusado,
+    entidadePorId: (id) => { if (entidades.has(id)) return entidades.get(id); const n = foraNome(id); return n != null ? { id, nome: n, classe: 'objetivo', arquivada: true } : undefined; }, pendenteViolado, ultimoPendenteRecusado,
     // v4.7 · BUG-032: estado físico de uma pessoa (vivo, ferido) como o núcleo o vê agora, contando a transação aberta
     fisicoDe: (k) => fisicoTx(typeof k === 'string' && k.startsWith('ent_') ? k : pers(k)),
     // v4.10 · P03-C-02: estado de uma coisa do mundo (pela instância), com a transação aberta; undefined se o núcleo não sabe

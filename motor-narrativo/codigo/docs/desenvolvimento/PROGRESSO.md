@@ -2,6 +2,20 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 18 · 2026-12-14 · v4.18.0 · BUG-031-06: crescimento abaixo de 3 KB por capítulo (6,5 → 2,9)
+
+**Critério da tarefa atingido:** (ck[300] − ck[150]) / 150, com o frio em arquivo, = **2,90 KB/cap** (semente custo) e **2,45** (outra); a inclinação por regressão de 150 a 300 caiu de 6,54 para 2,98. A obra até o capítulo 100 é idêntica à da v4.17, e os resumos também (narrativa, causal, mundo, estado, agentes, objetivos, rede, núcleo, crítica, memória, metas, arco — conferidos em 130 capítulos); a retomada no capítulo 120 é idêntica.
+
+O que mudou, do maior ao menor efeito:
+- **Codificador do checkpoint** em duas passagens: só objeto compartilhado ganha `$id` (antes, todos); listas e mapas de objetos simples viram tabela (`$t` com os esquemas de chaves, linhas só com valores). Lê o formato antigo. 5,25 → 3,65.
+- **Índice do frio paginado**: passa de 1.024 entradas → vira um segmento gravado no próprio arquivo; na memória fica só o descritor com um filtro de Bloom (8 bits por chave). Busca do quente aos segmentos mais novos; regravar e apagar continuam valendo. 0,57 → ~0 KB/cap.
+- **Contagem de uso de moldes por gerações de 50 capítulos** (BUG-031-03): o item não usado em duas gerações conta de novo como novo. Muda o texto depois do capítulo 100; A/B de 150 capítulos (capítulos 101–150, 6 obras, mesmo avaliador): nota nova 94,82 → 94,89, antiga 96,59 → 96,62, frases repetidas 7,81 → 7,57 %, 4-gramas distintos 61,09 → 61,08. Gerações de 20 capítulos baixavam a nota nova em 0,20 e não foram adotadas.
+- **Logs que só a exportação lê**: plano de capítulos passados; linha do tempo do mundo em blocos no frio; livros encerrados da saga e preparações resolvidas antigas só com os campos exportados; cascata guarda contagens e as últimas 15; presença e última cena de capítulos passados; linhagem de eventos já observados; ativação de objetivos encerrados; nomes das entidades arquivadas do núcleo no frio (BUG-031-01).
+
+**Não concluído:** a BUG-031-06 fica *implementada* porque depende de 031-04/05/07/08/09, ainda abertas (memória episódica do protagonista 0,32 + 0,24 KB/cap; metadados de capítulos 0,16; inventário de lugares). O teste adversarial antigo da BUG-031 (razão entre os checkpoints 6 e 12) continua falhando: mede o começo da obra, quando quase tudo ainda está sendo criado. A margem na semente custo é pequena (2,90).
+
+**Verificação:** 351 testes passando, 14 falhas esperadas.
+
 ## Incremento 17 · 2026-12-14 · v4.17.0 · P16-A: as 18 invariantes da seção 127 como testes de propriedade, e fuzzing da linguagem de ações
 
 **Invariantes (P16-A-01).** `tests/propriedades/invariantes.test.js` codifica as 18 invariantes obrigatórias. As do núcleo são conferidas a cada passo de sequências aleatórias (5 sementes × 80–150 ações de 21 operadores; a cada passo, transações descartadas, histórico reconstruído, posse, recipientes, conhecimento, crenças, identidade); as da obra (retomada, modo leve, texto × acontecimentos) rodam numa obra gerada. **16 passam; 2 ficam como `it.fails`** porque dependem do que ainda não existe: a 10 (revisão semântica antes de confirmar) é o BUG-020, e a 12 (divergência canônica que altera dependentes) é a P13-E.

@@ -260,6 +260,7 @@ export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6 } =
   const CF = { total: 0, cumpridos: 0, mortas: 0, porTransformacao: {} };
   function compactar(ateCap) {
     { let r = 0; while (ritmo.length - r > 60 && ritmo[r].cap <= ateCap) r++; if (r) ritmo.splice(0, r); } // v4.12 · BUG-031-05
+    { /* v4.18 · BUG-031: preparação resolvida há tempo e fora das 40 últimas fica só com o que a exportação mostra */ let i = 0; const n = preps.size; for (const [ch, p] of preps) { if (i++ >= n - 40) break; if (p.enxuta || p.estado === 'aberta' || !(p.resolvida <= ateCap)) continue; preps.set(ch, { enxuta: true, id: p.id, tipo: p.tipo, chave: p.chave, descricao: p.descricao, janela: p.janela, estado: p.estado, resolvida: p.resolvida }); } }
     let k = 0; const saem = [];
     for (const c of contratos) { if (c.cap <= ateCap && c !== contratos[contratos.length - 1]) { saem.push(c); CF.total++; if (c.cumprido) CF.cumpridos++; if (c.morta) CF.mortas++; for (const x of c.transformacaoRealizada || []) CF.porTransformacao[x] = (CF.porTransformacao[x] || 0) + 1; } else contratos[k++] = c; }
     contratos.length = k; return saem;

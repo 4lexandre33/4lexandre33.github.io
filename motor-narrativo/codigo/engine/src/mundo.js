@@ -194,6 +194,7 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
   const lugares = new Map(); // nome → {nome, amb, tracos, inv: Map(s → inst), visitas, zonas}
   const sit = { lugar: null, hora: 'manha', clima: 'seco', cap: 0, tipoCena: null, presentes: ['G'], pistas: [], aberto: false };
   const linha = []; // EV6: linha do tempo causal
+  const LINF = { blocos: 0 }; // v4.18 · BUG-031: blocos antigos da linha do tempo no frio (só a exportação os lê)
   const liberados = new Set(EVENTOS.filter((e) => !EVENTOS.some((x) => x.libera.includes(e.id)) || ['chegada', 'mensagem', 'achar-escondido', 'luz-falha', 'quebra', 'chuva-chega', 'animal-aparece', 'objeto-sumiu'].includes(e.id)).map((e) => e.id));
   const memorias = {}; // MN2: id → [{cap, lugar, com, oque, resultado, emocao, importancia}]
   const leitorSabe = new Set(); // F3: o que o leitor já sabe (fatos expostos)
@@ -433,6 +434,8 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
   const memCompleta = (e) => (e?.fk != null && frio ? { ...frio.ler('mem', e.fk), ...e } : e);
   function esfriar(ateCap) {
     if (!frio) return 0; let n = 0;
+    let nl = 0; while (nl < linha.length && linha[nl].cap <= ateCap) nl++;
+    if (nl >= 32) { frio.gravar('linha', ++LINF.blocos, linha.splice(0, nl)); n++; }
     for (const m of Object.values(memorias)) for (let i = 0; i < m.length - 60; i++) { const e = m[i]; if (e.fk != null || e.cap > ateCap) continue; const fria = {}; for (const k of Object.keys(e)) if (!MQ.has(k)) { fria[k] = e[k]; delete e[k]; } e.fk = ++memSeq; frio.gravar('mem', e.fk, fria); n++; }
     return n;
   }
@@ -463,7 +466,7 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
     return {
       situacao: { lugar: sit.lugar, hora: sit.hora, clima: sit.clima, pistasAbertas: sit.pistas.map((p) => p.p) },
       lugares: [...lugares.values()].map((x) => ({ nome: x.nome, visitas: x.visitas, aberto: x.aberto, inventario: [...x.inv.values()].map((i) => ({ nome: i.pl ? i.n.p : i.s, singular: i.s, tipos: i.tipos, atributo: i.adjs?.join(', ') || null, zona: i.zona, dono: donoDe(i) ? P[donoDe(i)]?.nome || donoDe(i) : null, estado: Object.fromEntries(Object.entries(i.estado).filter(([, v]) => v !== undefined)), classe: i.classe, linhagem: i.R?.linhagem, atributos: i.attr ? Object.fromEntries(Object.entries(i.attr).map(([k, v]) => [k, Math.round(v)])) : null, historico: i.historico?.slice(-6), comportamentos: i.R ? Object.keys(i.R.comportamentos) : [], citado: i.vezes, proporciona: Object.keys(affordancesDe(i.n)).slice(0, 8) })) })),
-      linhaDoTempo: linha,
+      linhaDoTempo: LINF.blocos && frio ? [...Array.from({ length: LINF.blocos }, (_, i) => frio.ler('linha', i + 1)).flat(), ...linha] : linha,
       memorias: Object.fromEntries(Object.entries(memorias).map(([id, m]) => [P[id]?.nome || id, m.slice(-60)])), // exportação mostra os 60 últimos; o total fica em memoriasTotal
       memoriasTotal: Object.fromEntries(Object.entries(memorias).map(([id, m]) => [P[id]?.nome || id, (memoriasFora[id] || 0) + m.length])),
       leitorSabe: [...leitorSabe],
@@ -474,7 +477,7 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
       orcamentoExcecoes: { limite: W2.orcamento.limite },
     };
   }
-  return exporEstado({ compactar, esfriar, definirAoEfeito: (fn) => { aoEfeito = fn; }, definirEstadoNucleo: (ler, escrever, conhece) => { estadoNucleo = ler; aoEstado = escrever; conhecida = conhece; }, registrarDesfazer, confirmarCandidato, desfazerCandidato, W2, pessoa, condicao, registrarExcecao, ambientePode, pessoaPode, acesa, exp: null, espiar: (n) => L0()?.inv.get(n.s) || null, sabe: (k) => leitorSabe.has(k), sit, lugares, entrar, aceitaNome, inst, permite, aplicar, possiveis, efeitoVerbo, disponiveis, acontecer, relogio, lembrar, lembrancaPara, ficha, expor, onde, exportar, situacao, contagem, avancarHora }, { lugares, sit, linha, liberados, memorias, memoriasFora, MQ, leitorSabe, contagem, JRN, pessoas, vistosBloq, W2, W, recentes, pendentesCadeia, plantados, liberadoPor, acasoPorCap }, { chegando: [() => chegando, (x) => { chegando = x; }], memSeq: [() => memSeq, (x) => { memSeq = x; }], vistas: [() => 1, () => { for (const L of lugares.values()) for (const i of L.inv.values()) vistaCoisa(i); }] });
+  return exporEstado({ compactar, esfriar, definirAoEfeito: (fn) => { aoEfeito = fn; }, definirEstadoNucleo: (ler, escrever, conhece) => { estadoNucleo = ler; aoEstado = escrever; conhecida = conhece; }, registrarDesfazer, confirmarCandidato, desfazerCandidato, W2, pessoa, condicao, registrarExcecao, ambientePode, pessoaPode, acesa, exp: null, espiar: (n) => L0()?.inv.get(n.s) || null, sabe: (k) => leitorSabe.has(k), sit, lugares, entrar, aceitaNome, inst, permite, aplicar, possiveis, efeitoVerbo, disponiveis, acontecer, relogio, lembrar, lembrancaPara, ficha, expor, onde, exportar, situacao, contagem, avancarHora }, { lugares, sit, linha, LINF, liberados, memorias, memoriasFora, MQ, leitorSabe, contagem, JRN, pessoas, vistosBloq, W2, W, recentes, pendentesCadeia, plantados, liberadoPor, acasoPorCap }, { chegando: [() => chegando, (x) => { chegando = x; }], memSeq: [() => memSeq, (x) => { memSeq = x; }], vistas: [() => 1, () => { for (const L of lugares.values()) for (const i of L.inv.values()) vistaCoisa(i); }] });
 }
 
 /** Consultas sobre um mundo exportado (B1): onde está X? quem sabe? o que dá para fazer? */

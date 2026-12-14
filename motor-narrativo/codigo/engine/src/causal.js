@@ -23,7 +23,8 @@ const POR_QUE = new Set(['causa', 'motivacao', 'condicao_necessaria', 'condicao_
 const SIGNIFICATIVOS = new Set(['resolver_cena', 'ferir', 'morrer', 'interferir', 'desmentir', 'curar', 'escolher', 'consequencia']);
 const palavras = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').split(/[^a-z]+/).filter((w) => w.length >= 5);
 
-export function criarGrafoCausal(nucleo) {
+const FINAIS_OBJ = new Set(['concluido', 'frustrado', 'abandonado', 'impossivel', 'cumpridoPorOutro', 'substituido', 'alterado', 'cancelado', 'cumprido']);
+export function criarGrafoCausal(nucleo, { semPoda = false } = {}) {
   const arestas = []; const entrada = new Map(); const saida = new Map(); let lidos = 0;
   const correlacoes = []; const coincidencias = []; const suspeitas = [];
   const ultimoMover = new Map(); const ultimoPegar = new Map(); const ultimaFerida = new Map(); const mentiras = new Map(); const ativouObjetivo = new Map();
@@ -42,11 +43,12 @@ export function criarGrafoCausal(nucleo) {
         if (ec && ec.agente && e.agente && ec.agente !== e.agente && ec.instante.cap !== e.instante.cap && !(ec.testemunhas || []).includes(e.agente)) suspeitas.push({ de: c, para: e.id, motivo: 'causa declarada sem caminho de conhecimento' });
       }
       if (p.objetivo && e.tipo === 'objetivo' && ['ativo', 'aberto'].includes(p.estado) && !ativouObjetivo.has(p.objetivo)) ativouObjetivo.set(p.objetivo, e.id);
+      else if (p.objetivo && e.tipo === 'objetivo' && FINAIS_OBJ.has(p.estado) && !semPoda) ativouObjetivo.delete(p.objetivo); // v4.18 · BUG-031: objetivo encerrado não motiva mais nada
       if (e.tipo === 'objetivo' && ['ativo', 'aberto'].includes(p.estado)) { const nm = nucleo.entidadePorId?.(p.objetivo)?.nome; if (nm && !ativouPorNome.has(nm)) ativouPorNome.set(nm, e.id); }
       if (!p.objetivo && e.tipo !== 'objetivo' && e.intencao && ativouPorNome.has(e.intencao)) ligar(ativouPorNome.get(e.intencao), e.id, 'motivacao', 'objetivo pelo nome');
       if (p.objetivo && e.tipo !== 'objetivo' && ativouObjetivo.has(p.objetivo)) ligar(ativouObjetivo.get(p.objetivo), e.id, 'motivacao', 'objetivo');
       if (e.tipo === 'objetivo' && ['concluido', 'cumprido'].includes(p.estado)) { const r = [...(entrada.get(e.id) || [])]; const tent = tentativaOk.get(p.objetivo); if (tent && !r.length) ligar(tent, e.id, 'condicao_suficiente', 'tentativa bem-sucedida'); }
-      if (e.tipo === 'resolver_cena') { ultimaCena.set(k, e.id); if (['sim', 'simMas'].includes(p.resultado) && p.objetivo) tentativaOk.set(p.objetivo, e.id); }
+      if (e.tipo === 'resolver_cena') { for (const kk of ultimaCena.keys()) { if (+kk.slice(0, kk.indexOf(':')) >= e.instante.cap - 2) break; ultimaCena.delete(kk); } /* v4.18 · BUG-031: só a cena do evento é lida */ ultimaCena.set(k, e.id); if (['sim', 'simMas'].includes(p.resultado) && p.objetivo) tentativaOk.set(p.objetivo, e.id); }
       if (e.tipo === 'mover' && e.agente) ultimoMover.set(e.agente, e.id);
       if (e.tipo === 'pegar' && e.agente) { if (ultimoMover.has(e.agente)) ligar(ultimoMover.get(e.agente), e.id, 'condicao_necessaria', 'estar no lugar'); ultimoPegar.set(p.objeto, e.id); }
       if (e.tipo === 'largar' && ultimoPegar.has(p.objeto)) ligar(ultimoPegar.get(p.objeto), e.id, 'condicao_necessaria', 'ter o objeto');
@@ -123,13 +125,13 @@ export function criarGrafoCausal(nucleo) {
  * 'consequencia' no núcleo, com a causa e o papel = id da regra, e passam de novo pelas regras (profundidade + 1).
  */
 export function criarCascata({ nucleo, regras, ctx, rnd, profundidadeMax = 3, porGatilho = 3, porCapitulo = 8, janelaDedup = 3 }) {
-  let lidos = 0; const pendentes = []; const aplicadas = []; const bloqueadas = { profundidade: 0, duplicada: 0, ciclo: 0, limite: 0 }; const narrar = [];
+  let lidos = 0; const pendentes = []; const aplicadas = []; const APC = { n: 0, porRegra: {}, porProf: {} }; const bloqueadas = { profundidade: 0, duplicada: 0, ciclo: 0, limite: 0 }; const narrar = [];
   const linhagem = new Map(); // evento → { prof, regras: Set }
   const dedup = new Map(); // regra|alvo → cap
   function observar(cap) {
     const evs = nucleo.eventos;
     for (; lidos < evs.length; lidos++) {
-      const e = evs[lidos]; const lin = linhagem.get(e.id) || { prof: 0, regras: new Set() }; let n = 0;
+      const e = evs[lidos]; const lin = linhagem.get(e.id) || { prof: 0, regras: new Set() }; linhagem.delete(e.id); let n = 0; // v4.18 · BUG-031: a linhagem só é lida quando o evento é observado
       for (const r of regras) {
         let alvo; try { alvo = r.quando(e, ctx); } catch { alvo = null; } if (alvo == null || alvo === false) continue;
         if (lin.prof >= profundidadeMax) { bloqueadas.profundidade++; continue; }
@@ -155,7 +157,7 @@ export function criarCascata({ nucleo, regras, ctx, rnd, profundidadeMax = 3, po
         const evId = nucleo.emitir('consequencia', { agente: r.agente ?? (ctx.ehPersonagem?.(p.alvo) ? p.alvo : null), papel: p.regra.id }, { intencao: r.descricao || p.regra.descricao || p.regra.id, causas: [p.gatilho], fonte: 'cascata' });
         const ev = evId ? { id: evId } : null;
         if (ev) linhagem.set(ev.id, { prof: p.prof, regras: p.regras });
-        aplicadas.push({ cap, regra: p.regra.id, descricao: r.descricao || p.regra.descricao, alvo: p.alvo, prof: p.prof, gatilho: p.gatilho, evento: ev?.id || null, adiada: cap - p.desde });
+        aplicadas.push({ cap, regra: p.regra.id, descricao: r.descricao || p.regra.descricao, alvo: p.alvo, prof: p.prof, gatilho: p.gatilho, evento: ev?.id || null, adiada: cap - p.desde }); APC.n++; APC.porRegra[p.regra.id] = (APC.porRegra[p.regra.id] || 0) + 1; APC.porProf[p.prof] = (APC.porProf[p.prof] || 0) + 1; if (aplicadas.length > 40) aplicadas.splice(0, aplicadas.length - 15); // v4.18 · BUG-031: contagens + as últimas
         if (r.texto) narrar.push({ cap, texto: r.texto, regra: p.regra.id, evento: ev?.id || null });
       }
       observar(cap);
@@ -163,8 +165,8 @@ export function criarCascata({ nucleo, regras, ctx, rnd, profundidadeMax = 3, po
   }
   const proximaNarracao = (cap) => { const i = narrar.findIndex((x) => x.cap <= cap); return i < 0 ? null : narrar.splice(i, 1)[0]; };
   function exportar() {
-    const porRegra = aplicadas.reduce((m, a) => ((m[a.regra] = (m[a.regra] || 0) + 1), m), {});
-    return { aplicadas: aplicadas.length, porRegra, porProfundidade: aplicadas.reduce((m, a) => ((m[a.prof] = (m[a.prof] || 0) + 1), m), {}), bloqueadas, pendentes: pendentes.length, ultimas: aplicadas.slice(-15) };
+    const porRegra = { ...APC.porRegra };
+    return { aplicadas: APC.n, porRegra, porProfundidade: { ...APC.porProf }, bloqueadas, pendentes: pendentes.length, ultimas: aplicadas.slice(-15) };
   }
-  return exporEstado({ observar, aplicar, proximaNarracao, exportar, aplicadas, pendentes, bloqueadas }, { pendentes, aplicadas, bloqueadas, narrar, linhagem, dedup }, { lidos: [() => lidos, (x) => { lidos = x; }] });
+  return exporEstado({ observar, aplicar, proximaNarracao, exportar, aplicadas, pendentes, bloqueadas }, { pendentes, aplicadas, APC, bloqueadas, narrar, linhagem, dedup }, { lidos: [() => lidos, (x) => { lidos = x; }] });
 }

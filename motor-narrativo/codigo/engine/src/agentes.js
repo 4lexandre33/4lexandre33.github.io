@@ -278,6 +278,7 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, 
     const evs = nucleo.eventos;
     for (; lidos < evs.length; lidos++) {
       const ev = evs[lidos]; const k = `${ev.instante.cap}:${ev.instante.cena}`;
+      for (const kk of presenca.keys()) { if (+kk.slice(0, kk.indexOf(':')) >= ev.instante.cap - 2) break; presenca.delete(kk); } // v4.18 · BUG-031: só a cena do evento é lida; cenas de capítulos passados saem
       const ag = idDe.get(ev.papeis.agente); const pa = idDe.get(ev.papeis.paciente);
       if (ev.tipo === 'resolver_cena' || ev.tipo === 'mover') { const s = presenca.get(k) || new Set(); if (ag) s.add(ag); for (const w of ev.testemunhas || []) { const i = idDe.get(w); if (i) s.add(i); } presenca.set(k, s); }
       if (ev.tipo === 'resolver_cena') for (const w of ev.testemunhas || []) { const i = idDe.get(w); if (i) A[i].ultimoContato = ev.instante.cap; }

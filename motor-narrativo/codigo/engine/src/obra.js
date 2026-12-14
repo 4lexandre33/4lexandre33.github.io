@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.17.0';
+export const VERSAO_CHECKPOINT = '4.18.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario } from './pacotes.js';
 import { criarAplicador } from './aprendizado.js';
@@ -353,10 +353,10 @@ export function* gerarObra(opcoes = {}) {
   for (const p of U.elenco) P[p.id] = { ...p, energia: 100, ferido: false, vivo: true, saber: new Set(), rel: {} };
   if (VIAJ) { const v = VIAJ.identidade; Object.assign(P.G, { nome: v.nome, genero: v.genero, apelidos: v.apelidos, voz: v.voz, tracos: v.tracos, excecoes: v.excecoes, ferido: VIAJ.ferimentos.ferido, energia: VIAJ.ferimentos.energia, saber: new Set(VIAJ.conhecimentos), inventario: VIAJ.inventario, ausentes: VIAJ.ausentes, objetivosAnteriores: VIAJ.objetivos, memoriasAnteriores: VIAJ.memorias, viajante: true }); }
   // Fase 2: núcleo semântico — IDs, histórico de eventos imutável, projeção, grafo, regras (não usa o gerador aleatório)
-  const NUC = criarNucleo({ universo: U.nome, personagens: P });
   // v4.6 · BUG-031: armazenamento frio síncrono (opcoes.frio: criarFrio(baseArquivo(...)) no Node, baseOPFS no Worker);
   // com janela de memória e sem frio dado, um frio em memória mantém o mesmo comportamento (sem economia)
   const FRIO = opcoes.frio || (LIM.historicoEmMemoria ? criarFrio() : null);
+  const NUC = criarNucleo({ universo: U.nome, personagens: P, frio: opcoes.experimento?.entidadesForaQuentes ? null : FRIO });
   const MEM = criarMemoria({ nucleo: NUC, frio: FRIO, normalizacaoFixa: opcoes.experimento?.normalizacaoMaximo ? null : (opcoes.experimento?.normalizacaoFixa ?? 0.062), consultaSemContexto: !!opcoes.experimento?.consultaSemContexto }); // v4.16 · BUG-031-09: escala fixa por padrão (A/B: melhor nas 3 amostras) // Fase 3: memória hierárquica sobre o histórico do núcleo
   // Fase 4: agentes BDI (necessidades, personalidade, GOAP, teoria da mente, relações em 18 dimensões, simulação fora de cena)
   const SIMULADOS = LIM.agentesDetalhados >= 99 ? null : ['A', 'A2', 'X', 'M', 'B', 'B2', ...Object.keys(P)].filter((k, i, a) => k !== 'G' && P[k] && a.indexOf(k) === i).slice(0, LIM.agentesDetalhados);
@@ -364,7 +364,7 @@ export function* gerarObra(opcoes = {}) {
   if (VIAJ?.personalidade && AG.A.G) { Object.assign(AG.A.G.tracos, VIAJ.personalidade); Object.assign(AG.A.G.tracosBase, VIAJ.personalidade); }
   // Fase 5: inteligência narrativa (ritmo, HTN + busca em feixe, contratos de cena, preparação e pagamento, mistérios, leitor)
   const NI = criarNarrativa({ nCap, rnd: rndD, genero: opcoes.genero || U.genero || 'realista', largura: LIM.larguraFeixe });
-  const GC = criarGrafoCausal(NUC); // grafo causal tipado sobre o histórico do núcleo
+  const GC = criarGrafoCausal(NUC, { semPoda: !!opcoes.experimento?.causalCompleto }); // grafo causal tipado sobre o histórico do núcleo
   let dentroDeTentativa = 0; const emissoesEmTentativa = {}; const DIARIO = []; // diário do candidato: desfaz o que ele mudou fora do núcleo
   const anotar = (fn) => { if (dentroDeTentativa && !EXP.semTransacaoProsa) DIARIO.push(fn); }; // v4.2 · P01-B: rastreia emissão definitiva feita por candidato
   // v4.7 · BUG-032: "ferido" e "vivo" de cada personagem têm uma fonte só, o núcleo. Ler consulta a projeção (com a
@@ -474,7 +474,12 @@ export function* gerarObra(opcoes = {}) {
   };
   const usadas = new Map(); // frase → capítulo em que apareceu por último
   const JANELA = 12; // a mesma frase não volta antes de 12 capítulos
+  const GERACAO_MOLDE = 50;
   const usoMolde = new Map();
+  // v4.18 · BUG-031-03: contagem por gerações — a cada GERACAO_MOLDE capítulos a geração atual vira a velha e a velha some;
+  // um item conta pelo valor da geração atual ou, se não foi usado nela, pelo da velha. O que não volta em 2 gerações é esquecido
+  // (conta de novo como nunca usado). experimento.usoMoldeEterno volta à contagem da obra inteira.
+  const usoMoldeVelho = new Map();
   // v4.12 · BUG-031-03: frase longa (gerada, quase sempre única) conta pela impressão digital, não pelo texto inteiro — a
   // escolha é a mesma (só difere numa colisão de 52 bits); a memória por item cai de ~80 bytes para um número
   const chaveMolde = (x) => { if (typeof x !== 'string' || x.length <= 24) return x; let h1 = 0x811c9dc5, h2 = 0x01000193; for (let i = 0; i < x.length; i++) { const c = x.charCodeAt(i); h1 = Math.imul(h1 ^ c, 16777619) >>> 0; h2 = Math.imul(h2 ^ c, 2246822519) >>> 0; } return (h1 * 1048576 + (h2 & 0xfffff)) ; };
@@ -485,7 +490,8 @@ export function* gerarObra(opcoes = {}) {
     if (!lst.length) return undefined;
     let melhor = null, nMelhor = Infinity;
     const t = Math.min(lst.length, 5);
-    for (let i = 0; i < t; i++) { const x = lst[Math.floor(rnd() * lst.length)]; const n = m.get(chaveMolde(x)) || 0; if (n < nMelhor) { melhor = x; nMelhor = n; if (n === 0) break; } }
+    const mv = usoMoldeVelho.get(chave);
+    for (let i = 0; i < t; i++) { const x = lst[Math.floor(rnd() * lst.length)]; const kx = chaveMolde(x); const n = m.get(kx) ?? mv?.get(kx) ?? 0; if (n < nMelhor) { melhor = x; nMelhor = n; if (n === 0) break; } }
     if (!efemero) m.set(chaveMolde(melhor), nMelhor + 1);
     return melhor;
   };
@@ -666,7 +672,7 @@ export function* gerarObra(opcoes = {}) {
   let local = U.lugares[0];
   // v4.3 · P02-D/BUG-030: checkpoint completo — todos os subsistemas, o estado da obra e os geradores aleatórios.
   // A retomada constrói o motor de novo com a mesma configuração, preenche o estado no lugar e segue do capítulo salvo.
-  const ESTADO_OBRA = exporEstado({}, { relPares, relExtras, P, U, plano, ARCO, ARCO_POR_TIPO, capitulos, registro, REGISTRO_VIAJANTE, emissoesEmTentativa, DIARIO, saberes, escolhasPelaCrenca, ultimoPorPai, pensadosObra, adaptacoes, ultimosArcos, titulosUsados, usadas, usoMolde, vistoCap, LING, CRIT, OBS, HASHES, resumoFrases, cont, agenda, protegidos, PESO, SEGREDOS, REGRAS_CASCATA, ...(CRIA ? { CRIA } : {}) }, {
+  const ESTADO_OBRA = exporEstado({}, { relPares, relExtras, P, U, plano, ARCO, ARCO_POR_TIPO, capitulos, registro, REGISTRO_VIAJANTE, emissoesEmTentativa, DIARIO, saberes, escolhasPelaCrenca, ultimoPorPai, pensadosObra, adaptacoes, ultimosArcos, titulosUsados, usadas, usoMolde, usoMoldeVelho, vistoCap, LING, CRIT, OBS, HASHES, resumoFrases, cont, agenda, protegidos, PESO, SEGREDOS, REGRAS_CASCATA, ...(CRIA ? { CRIA } : {}) }, {
     dentroDeTentativa: [() => { if (dentroDeTentativa) throw new Error('checkpoint dentro de um candidato'); return 0; }, () => {}],
     objLidos: [() => objLidos, (x) => { objLidos = x; }], sitRef: [() => sitRef, (x) => { sitRef = x; }], capAtual: [() => capAtual, (x) => { capAtual = x; }],
     barradosK3: [() => barradosK3, (x) => { barradosK3 = x; }], local: [() => local, (x) => { local = x; }], arquivadosAte: [() => arquivadosAte, (x) => { arquivadosAte = x; }], compactadosAte: [() => compactadosAte, (x) => { compactadosAte = x; }],
@@ -1405,6 +1411,8 @@ export function* gerarObra(opcoes = {}) {
     marcar('revisao');
     // Z2: memória limitada — frases mais velhas que a janela saem do mapa (não podem mais ser barradas mesmo)
     for (const [t, cc] of usadas) if (c - cc >= JANELA) usadas.delete(t);
+    if (!EXP.planoQuente && c >= 2) plano[c - 2] = null; // v4.18 · BUG-031-05: o plano de capítulos passados não é mais lido (o capítulo guarda as cenas)
+    if (!EXP.usoMoldeEterno && (c + 1) % (EXP.geracaoMolde ?? GERACAO_MOLDE) === 0) { usoMoldeVelho.clear(); for (const [k, v] of usoMolde) usoMoldeVelho.set(k, v); usoMolde.clear(); }
     const necessidade = +(['B2', 'B', 'M'].reduce((a0, x) => a0 + (P.G.rel[x]?.confianca || 0), 0) / 3).toFixed(2);
     capitulos.push({ necessidade, arco: pc.arco || null, numero: c + 1, titulo, plano: pc.cenas, central: pc.central, propp: [...new Set(pc.cenas.map((t) => PROPP[t]).filter(Boolean))], frases, palavras, texto });
     sincObjetivos(E.O); MEM.consolidar(c + 1); // Fase 3: consolidação estruturada do capítulo (índice para os eventos)

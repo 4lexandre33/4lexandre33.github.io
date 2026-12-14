@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-14 · v4.18.0 · Especificação mestra v6, incremento 18 (memória por capítulo abaixo de 3 KB)
+
+Em obras longas, o estado salvo cresce 2,9 KB por capítulo entre o 150º e o 300º (era 6,5 na v4.17 e 13 na v4.11). O salvamento ficou mais compacto, o índice do armazenamento frio passou a ser paginado e registros que só servem à exportação saíram da memória. Até o capítulo 100 a obra sai igual; depois, a contagem de moldes "esquece" o que não volta em 100 capítulos, sem piorar a qualidade medida.
+
 ## 2026-12-14 · v4.17.0 · Especificação mestra v6, incremento 17 (invariantes)
 
 As 18 regras que o motor nunca pode quebrar (seção 127) viraram testes que sorteiam milhares de ações e conferem cada regra a cada passo; 16 passam e 2 aguardam partes ainda não construídas. Os testes acharam três erros de posse e recipientes no núcleo, já corrigidos. A obra sai igual.

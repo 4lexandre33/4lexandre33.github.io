@@ -690,6 +690,12 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.18 · Crescimento abaixo de 3 KB por capítulo (especificação mestra v6, incremento 18)
+
+- Checkpoint mais compacto (identidade só para objetos compartilhados; listas de objetos em tabela) e índice do frio paginado com filtro de Bloom.
+- Contagem de uso de moldes por gerações de 50 capítulos (`experimento.usoMoldeEterno` volta à contagem da obra inteira).
+- Registros que só a exportação lê deixam a memória; a obra até o capítulo 100 e os resumos são idênticos.
+
 ## v4.17 · Invariantes testadas por propriedades (especificação mestra v6, incremento 17)
 
 - As 18 invariantes da seção 127 são conferidas em sequências aleatórias de ações (`tests/propriedades/invariantes.test.js`), com fuzzing de todos os operadores.
