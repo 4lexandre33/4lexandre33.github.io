@@ -6255,7 +6255,7 @@
         "tests/adversariais/defeitos-v4.test.js › BUG-031"
       ],
       "arquivosAfetados": [],
-      "notas": "v4.15: 15,3 → 7,05 KB por capítulo (100 caps) e 13,6 → 6,55 (300 caps), sem o conteúdo do frio, obra idêntica. O que resta depende de mudar a regra de busca do protagonista (BUG-031-09, com A/B) e de várias estruturas pequenas. v4.18: critério de crescimento da BUG-031-06 atingido (2,90 KB/cap). O teste adversarial antigo (razão entre os checkpoints 6 e 12 < 1,25) continua it.fails: mede o começo da obra, quando o elenco, os lugares e os objetivos ainda estão sendo criados (1,30; 1,27 sem o conteúdo frio).",
+      "notas": "v4.15: 15,3 → 7,05 KB por capítulo (100 caps) e 13,6 → 6,55 (300 caps), sem o conteúdo do frio, obra idêntica. O que resta depende de mudar a regra de busca do protagonista (BUG-031-09, com A/B) e de várias estruturas pequenas. v4.18: critério de crescimento da BUG-031-06 atingido (2,90 KB/cap). O teste adversarial antigo (razão entre os checkpoints 6 e 12 < 1,25) continua it.fails: mede o começo da obra, quando o elenco, os lugares e os objetivos ainda estão sendo criados (1,30; 1,27 sem o conteúdo frio). v4.19: teste adversarial antigo 1,30 → 1,27 (limite 1,25) — mede o aquecimento do começo da obra.",
       "prioridade": "P0",
       "invariantes": [],
       "descricao": "Corrigir BUG-031: Crescimento contínuo do heap — requisitos: Crescimento contínuo do heap",
@@ -14401,11 +14401,16 @@
       "notas": "v4.12: frase longa conta pela impressão digital (52 bits), não pelo texto; 1,45 → 0,87 KB/cap com a mesma escolha. Falta limitar (muda a escolha; precisa de A/B). v4.18: contagem por gerações de 50 capítulos (a velha é consultada quando o item não foi usado na atual; o que não volta em duas gerações é esquecido). A/B de 150 capítulos com o mesmo avaliador (capítulos 101–150, 6 obras): nova 94,82 → 94,89, antiga 96,59 → 96,62, frases repetidas 7,81 → 7,57 %, 4-gramas distintos 61,09 → 61,08. Com gerações de 20 a nota nova caía 0,20 — não adotado."
     },
     {
-      "estado": "implementada",
+      "estado": "concluida",
       "evidencias": [
         {
           "tipo": "teste",
           "ref": "tests/escala/memoria-por-capitulo.test.js › memória episódica: campos quentes mínimos e índice paginado",
+          "data": "2026-12-14"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/escala/memoria-por-capitulo.test.js › BUG-031-04: episódios e índice da memória crescem menos de 0,5 KB/cap (sem contar a tabela de textos repetidos do checkpoint)",
           "data": "2026-12-14"
         }
       ],
@@ -14439,14 +14444,19 @@
       "migracao": null,
       "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
       "estimativaComplexidade": 4,
-      "notas": "v4.13: episódio arquivado (velho, sem pendência, pouco importante e pouco emocional) sai inteiro para o frio com as entradas do índice; recuperação exata (inclusive com incluirArquivados, que recalcula do frio). −23% num cenário sintético; nas obras do piloto quase nenhum episódio fica \"arquivado\" (importância/emoção altas), então a meta de 0,5 KB/cap depende de BUG-031-08."
+      "notas": "v4.13: episódio arquivado (velho, sem pendência, pouco importante e pouco emocional) sai inteiro para o frio com as entradas do índice; recuperação exata (inclusive com incluirArquivados, que recalcula do frio). −23% num cenário sintético; nas obras do piloto quase nenhum episódio fica \"arquivado\" (importância/emoção altas), então a meta de 0,5 KB/cap depende de BUG-031-08. v4.19: 150 → 300, episódios 0,28 + índice 0,09 = 0,37 KB/cap (índice em lista plana de diferenças; textos repetidos na tabela do checkpoint, que cresce 0,11 KB/cap à parte). Recuperação idêntica (obra e memória exportada iguais em 150 capítulos)."
     },
     {
-      "estado": "implementada",
+      "estado": "concluida",
       "evidencias": [
         {
           "tipo": "teste",
           "ref": "tests/escala/memoria-por-capitulo.test.js › metadados de capítulos, memórias do mundo e planos arquivados",
+          "data": "2026-12-14"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/escala/memoria-por-capitulo.test.js › BUG-031-05: capítulos, plano, ritmo e lembranças do mundo limitados",
           "data": "2026-12-14"
         }
       ],
@@ -14480,7 +14490,7 @@
       "migracao": null,
       "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
       "estimativaComplexidade": 3,
-      "notas": "v4.12–4.14: capítulos antigos no frio (0,70 → 0,30), ritmo (0,30 → 0,10), barrados (0,38 → 0), objetivos encerrados (0,54 → 0), frases recentes podadas a cada capítulo (0,88 → 0), obstáculos e gatilhos no frio (0,37 → 0), ações fora de cena antigas dos agentes (0,46 → 0,11), arestas de saída de eventos esquecidos (0,38 → 0), histórico das coisas só com o que é exportado (G.MUNDO 1,16 → 0,58). Falta: MW.memorias (0,64) e OBRA.plano (0,22). v4.18: plano de capítulos passados sai (0,21 → 0); linha do tempo do mundo em blocos no frio; livros encerrados da saga e preparações resolvidas antigas ficam só com o que a exportação mostra. Falta OBRA.capitulos (0,16 KB/cap)."
+      "notas": "v4.12–4.14: capítulos antigos no frio (0,70 → 0,30), ritmo (0,30 → 0,10), barrados (0,38 → 0), objetivos encerrados (0,54 → 0), frases recentes podadas a cada capítulo (0,88 → 0), obstáculos e gatilhos no frio (0,37 → 0), ações fora de cena antigas dos agentes (0,46 → 0,11), arestas de saída de eventos esquecidos (0,38 → 0), histórico das coisas só com o que é exportado (G.MUNDO 1,16 → 0,58). Falta: MW.memorias (0,64) e OBRA.plano (0,22). v4.18: plano de capítulos passados sai (0,21 → 0); linha do tempo do mundo em blocos no frio; livros encerrados da saga e preparações resolvidas antigas ficam só com o que a exportação mostra. Falta OBRA.capitulos (0,16 KB/cap). v4.19: capítulos compactados vão inteiros para o frio (esqueleto com o número); capítulos, plano e ritmo < 0,02 KB/cap; resumo final idêntico."
     },
     {
       "estado": "implementada",
@@ -14539,7 +14549,7 @@
       "migracao": null,
       "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
       "estimativaComplexidade": 2,
-      "notas": "v4.18: critério atingido — (ck[300] − ck[150]) / 150 = 2,90 KB/cap (semente custo) e 2,45 (outra), com o frio em arquivo; inclinação por regressão 150→300 = 2,98. Veio de: codificador do checkpoint em duas passagens (só objeto compartilhado ganha $id; listas e mapas de objetos simples viram tabela), índice do frio paginado em segmentos com filtro de Bloom (0,57 → ~0), gerações na contagem de moldes, e logs que só a exportação lê (plano passado, linha do tempo, livros encerrados, preparações resolvidas, cascata, cenas passadas). Fica implementada, não concluída: depende de BUG-031-04/05/07/08/09, ainda abertas. Margem pequena na semente custo."
+      "notas": "v4.18: critério atingido — (ck[300] − ck[150]) / 150 = 2,90 KB/cap (semente custo) e 2,45 (outra), com o frio em arquivo; inclinação por regressão 150→300 = 2,98. Veio de: codificador do checkpoint em duas passagens (só objeto compartilhado ganha $id; listas e mapas de objetos simples viram tabela), índice do frio paginado em segmentos com filtro de Bloom (0,57 → ~0), gerações na contagem de moldes, e logs que só a exportação lê (plano passado, linha do tempo, livros encerrados, preparações resolvidas, cascata, cenas passadas). Fica implementada, não concluída: depende de BUG-031-04/05/07/08/09, ainda abertas. Margem pequena na semente custo. v4.19: 2,51 KB/cap (custo) e 2,16 (outra). Continua implementada: dependem ainda BUG-031-07 e BUG-031-09."
     },
     {
       "estado": "pendente",
@@ -14573,14 +14583,20 @@
       ],
       "migracao": null,
       "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
-      "estimativaComplexidade": 5
+      "estimativaComplexidade": 5,
+      "notas": "v4.19: avaliado, não feito. Só 8 lugares, visitados o tempo todo; o crescimento (0,18 KB/cap) é de coisas novas acumuladas nos inventários. As instâncias são chaves por identidade de objeto no núcleo (porInstancia): tirá-las da RAM exige uma chave estável por instância antes."
     },
     {
-      "estado": "implementada",
+      "estado": "concluida",
       "evidencias": [
         {
           "tipo": "teste",
           "ref": "tests/escala/memoria-por-capitulo.test.js › lembranças e episódios importantes com índice por lugar e pessoa no frio",
+          "data": "2026-12-14"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/escala/memoria-por-capitulo.test.js › BUG-031-08: lembranças do mundo, episódios e índice, cada um abaixo de 0,3 KB/cap",
           "data": "2026-12-14"
         }
       ],
@@ -14614,7 +14630,7 @@
       "migracao": null,
       "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
       "estimativaComplexidade": 5,
-      "notas": "v4.15: lembranças do mundo que só a exportação lê saem (0,64 → 0,34 a 100 caps, 0,23 a 300); episódios de quem não é consultado há 10 capítulos vão em segmentos para o frio e voltam na primeira consulta (índice 0,59 → 0,27). Falta o protagonista, consultado a cada cena: busca exata sobre toda a história exige o índice inteiro — ver BUG-031-09."
+      "notas": "v4.15: lembranças do mundo que só a exportação lê saem (0,64 → 0,34 a 100 caps, 0,23 a 300); episódios de quem não é consultado há 10 capítulos vão em segmentos para o frio e voltam na primeira consulta (índice 0,59 → 0,27). Falta o protagonista, consultado a cada cena: busca exata sobre toda a história exige o índice inteiro — ver BUG-031-09. v4.19: lembranças do mundo 0,05, episódios 0,28, índice 0,09 KB/cap; lembrança escolhida igual (obra idêntica)."
     },
     {
       "estado": "implementada",

@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-14 · v4.19.0 · Especificação mestra v6, incremento 19 (memória dos personagens e capítulos)
+
+O estado salvo cresce 2,5 KB por capítulo em obras longas (era 2,9 na v4.18). Textos que se repetem passam a ser gravados uma vez só, o índice da memória dos personagens ficou menor e os capítulos antigos inteiros vão para o armazenamento frio. A obra e todos os resumos saem iguais.
+
 ## 2026-12-14 · v4.18.0 · Especificação mestra v6, incremento 18 (memória por capítulo abaixo de 3 KB)
 
 Em obras longas, o estado salvo cresce 2,9 KB por capítulo entre o 150º e o 300º (era 6,5 na v4.17 e 13 na v4.11). O salvamento ficou mais compacto, o índice do armazenamento frio passou a ser paginado e registros que só servem à exportação saíram da memória. Até o capítulo 100 a obra sai igual; depois, a contagem de moldes "esquece" o que não volta em 100 capítulos, sem piorar a qualidade medida.

@@ -24,7 +24,10 @@ export function codificar(raiz, { pinos = new Map(), estaticos = new Map(), clas
   // (ou pino) ganha `$id`. Lista de objetos simples com as mesmas chaves vira tabela ({ $t: chaves, $l: linhas }), sem
   // repetir o nome das chaves em cada item. O decodificador continua lendo o formato antigo.
   const vezes = new Map(); const temAcessor = (o) => Object.keys(o).some((k) => Object.getOwnPropertyDescriptor(o, k)?.get);
+  // v4.19: texto repetido (8+ caracteres, 2+ vezes) vai uma vez para a tabela `$S` da raiz; no lugar fica '§' + índice em base 36
+  const textos = new Map();
   const contar = (v) => {
+    if (typeof v === 'string') { if (v.length >= 8) textos.set(v, (textos.get(v) || 0) + 1); return; }
     if (v === null || typeof v !== 'object' && typeof v !== 'function') return;
     if (typeof v === 'function') { const m = v[MARCA]; if (m) for (const x of m.args) contar(x); return; }
     if (estaticos.has(v) || v[REF]) return;
@@ -34,6 +37,7 @@ export function codificar(raiz, { pinos = new Map(), estaticos = new Map(), clas
     else if (Array.isArray(v)) { for (const x of v) contar(x); } else for (const k of Object.keys(v)) { if (Object.getOwnPropertyDescriptor(v, k)?.get) continue; contar(v[k]); }
   };
   contar(raiz);
+  const tabS = []; const idxS = new Map(); for (const [t, q] of textos) if (q > 1) { idxS.set(t, tabS.length); tabS.push(t); }
   const simples = (x) => x && typeof x === 'object' && Object.getPrototypeOf(x) === Object.prototype && vezes.get(x) === 1 && !pinos.has(x) && !estaticos.has(x) && !x[REF] && !temAcessor(x);
   // tabela: cada linha começa pelo número do esquema (a lista de chaves, na ordem original do objeto)
   const tabela = (v) => { if (v.length < 3) return null; const esq = [], porSig = new Map(); const ix = []; for (const x of v) { if (!simples(x)) return null; const ks = Object.keys(x); const sig = ks.join('\u0000'); let i = porSig.get(sig); if (i == null) { i = esq.length; esq.push(ks); porSig.set(sig, i); if (esq.length > Math.max(4, v.length / 4)) return null; } ix.push(i); } return { esq, ix }; };
@@ -41,6 +45,7 @@ export function codificar(raiz, { pinos = new Map(), estaticos = new Map(), clas
   const cod = (v, caminho) => {
     if (v === undefined) return { $u: 1 };
     if (typeof v === 'number') { if (Number.isNaN(v)) return { $n: 'NaN' }; if (!Number.isFinite(v)) return { $n: v > 0 ? 'Inf' : '-Inf' }; if (Object.is(v, -0)) return { $n: '-0' }; return v; }
+    if (typeof v === 'string') { const i = idxS.get(v); if (i != null) return '§' + i.toString(36); return v[0] === '§' && tabS.length ? { $str: v } : v; }
     if (v === null || typeof v !== 'object' && typeof v !== 'function') { if (typeof v === 'bigint' || typeof v === 'symbol') throw new Error(`valor não serializável (${typeof v}) em ${caminho}`); return v; }
     if (typeof v === 'function') { const m = v[MARCA]; if (m) return { $f: m.nome, a: m.args.map((x, i) => cod(x, caminho + '.a' + i)) }; return { $k: caminho }; }
     if (estaticos.has(v)) return { $p: estaticos.get(v) };
@@ -50,6 +55,9 @@ export function codificar(raiz, { pinos = new Map(), estaticos = new Map(), clas
     const id = pino || vezes.get(v) > 1 ? ++n : null; if (id) ids.set(v, id);
     if (pino && Object.isFrozen(v) && !(v instanceof Map) && !(v instanceof Set)) return { $id: id, $p: pino }; // congelado: imutável, basta a identidade
     let corpo;
+    // v4.19: mapa de inteiros → inteiros (postings, contagens) em lista plana; chaves crescentes viram diferenças; com todos os valores 1, só as chaves
+    const mapaInt = (m) => { if (m.size < 4) return null; let ant = -Infinity, cresc = true, uns = true; for (const [k, x] of m) { if (!Number.isSafeInteger(k) || !Number.isSafeInteger(x) || Object.is(k, -0) || Object.is(x, -0)) return null; if (k <= ant) cresc = false; ant = k; if (x !== 1) uns = false; } if (!cresc) return null; const l = []; let a0 = 0; for (const [k, x] of m) { l.push(k - a0); a0 = k; if (!uns) l.push(x); } return uns ? { $M1: l } : { $Mi: l }; };
+    if (v instanceof Map && mapaInt(v)) corpo = mapaInt(v); else
     if (v instanceof Map) { const vs = [...v.values()]; const tb = tabela(vs); corpo = tb ? { $t: tb.esq, $L: [...v].map(([k, x], i) => [cod(k, caminho + '.k' + i), tb.ix[i], ...tb.esq[tb.ix[i]].map((c) => cod(x[c], caminho + '.' + String(k).slice(0, 20) + '.' + c))]) } : { $m: [...v].map(([k, x], i) => [cod(k, caminho + '.k' + i), cod(x, caminho + '.' + String(k).slice(0, 20))]) }; }
     else if (v instanceof Set) corpo = { $s: [...v].map((x, i) => cod(x, caminho + '[' + i + ']')) };
     else if (v instanceof Date) corpo = { $d: v.getTime() };
@@ -62,7 +70,8 @@ export function codificar(raiz, { pinos = new Map(), estaticos = new Map(), clas
     }
     return { ...(id ? { $id: id } : {}), ...(pino ? { $p: pino } : {}), ...corpo };
   };
-  return cod(raiz, '$');
+  const r = cod(raiz, '$'); if (tabS.length && r && typeof r === 'object' && !Array.isArray(r)) r.$S = tabS; else if (tabS.length) throw new Error('tabela de textos sem raiz-objeto');
+  return r;
 }
 
 export function decodificar(dado, { pinos = new Map(), estaticos = new Map(), classes = {}, fabricas = {}, referencias = {} } = {}) {
@@ -72,15 +81,19 @@ export function decodificar(dado, { pinos = new Map(), estaticos = new Map(), cl
   // mesma configuração); a posição antiga é seguida também dentro de objetos novos (fonte = valor anterior naquele lugar)
   const ehObj = (x) => x && typeof x === 'object';
   const preencher = (alvo, corpo, dec, fonte) => {
-    if (corpo.$L) { const velho = fonte instanceof Map ? new Map(fonte) : new Map(); alvo.clear(); for (const l of corpo.$L) { const kk = dec(l[0]); const vo = ehObj(velho.get(kk)) ? velho.get(kk) : {}; const o = {}; corpo.$t[l[1]].forEach((c, j) => { o[c] = dec(l[j + 2], vo[c]); }); alvo.set(kk, o); } }
+    if (corpo.$M1 || corpo.$Mi) { alvo.clear(); const l = corpo.$M1 || corpo.$Mi, um = !!corpo.$M1; let k = 0; for (let i = 0; i < l.length; i += um ? 1 : 2) { k += l[i]; alvo.set(k, um ? 1 : l[i + 1]); } }
+    else if (corpo.$L) { const velho = fonte instanceof Map ? new Map(fonte) : new Map(); alvo.clear(); for (const l of corpo.$L) { const kk = dec(l[0]); const vo = ehObj(velho.get(kk)) ? velho.get(kk) : {}; const o = {}; corpo.$t[l[1]].forEach((c, j) => { o[c] = dec(l[j + 2], vo[c]); }); alvo.set(kk, o); } }
     else if (corpo.$m) { const velho = fonte instanceof Map ? new Map(fonte) : new Map(); alvo.clear(); for (const [k, x] of corpo.$m) { const kk = dec(k); alvo.set(kk, dec(x, velho.get(kk))); } }
     else if (corpo.$s) { alvo.clear(); for (const x of corpo.$s) alvo.add(dec(x)); }
     else if (corpo.$a) { const velho = Array.isArray(fonte) ? [...fonte] : []; alvo.length = 0; corpo.$a.forEach((x, i) => alvo.push(dec(x, velho[i]))); }
     else if (corpo.$t) { const velho = Array.isArray(fonte) ? [...fonte] : []; alvo.length = 0; corpo.$l.forEach((l, i) => { const o = {}; const vo = ehObj(velho[i]) ? velho[i] : {}; corpo.$t[l[0]].forEach((k, j) => { o[k] = dec(l[j + 1], vo[k]); }); alvo.push(o); }); }
     else { const o = corpo.$o || corpo.o; const velho = ehObj(fonte) ? { ...fonte } : {}; const acessor = (k) => !!Object.getOwnPropertyDescriptor(alvo, k)?.get; for (const k of Object.keys(alvo)) if (!(k in o) && !acessor(k)) delete alvo[k]; for (const [k, x] of Object.entries(o)) if (!acessor(k)) alvo[k] = dec(x, velho[k]); }
   };
+  const tabS = dado && typeof dado === 'object' ? dado.$S : null;
   const dec = (v, atual) => {
+    if (typeof v === 'string') return tabS && v[0] === '§' ? tabS[parseInt(v.slice(1), 36)] : v;
     if (v === null || typeof v !== 'object') return v;
+    if (v.$str != null) return v.$str;
     if (v.$k) { if (typeof atual !== 'function') throw new Error(`função viva sem correspondente na restauração: ${v.$k}`); return atual; }
     if (v.$u) return undefined;
     if (v.$e) { const i = v.$e.indexOf(':'); const f = referencias[v.$e.slice(0, i)]; if (!f) throw new Error(`referência de dados sem resolvedor: ${v.$e}`); const o = f(v.$e.slice(i + 1)); if (!o) throw new Error(`referência de dados não encontrada: ${v.$e}`); return o; }
@@ -90,11 +103,11 @@ export function decodificar(dado, { pinos = new Map(), estaticos = new Map(), cl
     if (v.$p && v.$id == null) { if (!estaticos.has(v.$p)) throw new Error(`pino estático ausente na restauração: ${v.$p}`); return estaticos.get(v.$p); }
     let alvo;
     if (v.$p) { alvo = pinos.get(v.$p); if (!alvo) throw new Error(`pino ausente na restauração: ${v.$p}`); }
-    else if (v.$m || v.$L) alvo = new Map(); else if (v.$s) alvo = new Set(); else if (v.$d != null) alvo = new Date(v.$d); else if (v.$a || v.$t) alvo = [];
+    else if (v.$m || v.$L || v.$M1 || v.$Mi) alvo = new Map(); else if (v.$s) alvo = new Set(); else if (v.$d != null) alvo = new Date(v.$d); else if (v.$a || v.$t) alvo = [];
     else if (v.$c) { const C = classes[v.$c]; if (!C) throw new Error(`classe não registrada: ${v.$c}`); alvo = Object.create(C.prototype); }
     else alvo = {};
     if (v.$id != null) porId.set(v.$id, alvo);
-    if (v.$p && !v.$m && !v.$L && !v.$s && !v.$a && !v.$t && !v.$o && !v.$c) return alvo; // pino congelado: só identidade
+    if (v.$p && !v.$m && !v.$L && !v.$M1 && !v.$Mi && !v.$s && !v.$a && !v.$t && !v.$o && !v.$c) return alvo; // pino congelado: só identidade
     if (v.$d == null) preencher(alvo, v, dec, v.$p ? alvo : atual);
     return alvo;
   };

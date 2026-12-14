@@ -93,6 +93,15 @@ describe('BUG-031-06: crescimento total abaixo de 3 KB por capítulo (300 capít
     expect(N._estado().pinos.entidades.has(o)).toBe(false); expect(N._estado().pinos.entidadesFora.size).toBe(0);
     expect(N.entidadePorId(o)).toEqual({ id: o, nome: 'treinar o Azul', classe: 'objetivo', arquivada: true });
   });
+  it('BUG-031-04: episódios e índice da memória crescem menos de 0,5 KB/cap (sem contar a tabela de textos repetidos do checkpoint)', () => {
+    expect(d('MEM.eps') + d('MEM.indice')).toBeLessThan(0.5);
+  });
+  it('BUG-031-08: lembranças do mundo, episódios e índice, cada um abaixo de 0,3 KB/cap', () => {
+    for (const k of ['MW.memorias', 'MEM.eps', 'MEM.indice']) expect(d(k), k).toBeLessThan(0.3);
+  });
+  it('BUG-031-05: capítulos, plano, ritmo e lembranças do mundo limitados', () => {
+    expect(d('OBRA.capitulos')).toBeLessThan(0.05); expect(d('OBRA.plano')).toBeLessThan(0.01); expect(d('NI.ritmo')).toBeLessThan(0.01); expect(d('MW.memorias')).toBeLessThan(0.1);
+  });
   it('BUG-031-03: contagem de uso de moldes limitada (gerações de 50 capítulos): não cresce entre 150 e 300', () => {
     expect(d('OBRA.usoMolde') + d('OBRA.usoMoldeVelho')).toBeLessThan(0.1);
   });

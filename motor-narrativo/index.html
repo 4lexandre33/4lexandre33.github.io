@@ -879,7 +879,12 @@ var MotorNarrativo = (() => {
   function codificar(raiz3, { pinos = /* @__PURE__ */ new Map(), estaticos = /* @__PURE__ */ new Map(), classes = {} } = {}) {
     const vezes = /* @__PURE__ */ new Map();
     const temAcessor = (o) => Object.keys(o).some((k) => Object.getOwnPropertyDescriptor(o, k)?.get);
+    const textos = /* @__PURE__ */ new Map();
     const contar2 = (v) => {
+      if (typeof v === "string") {
+        if (v.length >= 8) textos.set(v, (textos.get(v) || 0) + 1);
+        return;
+      }
       if (v === null || typeof v !== "object" && typeof v !== "function") return;
       if (typeof v === "function") {
         const m = v[MARCA];
@@ -910,6 +915,12 @@ var MotorNarrativo = (() => {
       }
     };
     contar2(raiz3);
+    const tabS = [];
+    const idxS = /* @__PURE__ */ new Map();
+    for (const [t2, q] of textos) if (q > 1) {
+      idxS.set(t2, tabS.length);
+      tabS.push(t2);
+    }
     const simples = (x) => x && typeof x === "object" && Object.getPrototypeOf(x) === Object.prototype && vezes.get(x) === 1 && !pinos.has(x) && !estaticos.has(x) && !x[REF] && !temAcessor(x);
     const tabela = (v) => {
       if (v.length < 3) return null;
@@ -941,6 +952,11 @@ var MotorNarrativo = (() => {
         if (Object.is(v, -0)) return { $n: "-0" };
         return v;
       }
+      if (typeof v === "string") {
+        const i = idxS.get(v);
+        if (i != null) return "§" + i.toString(36);
+        return v[0] === "§" && tabS.length ? { $str: v } : v;
+      }
       if (v === null || typeof v !== "object" && typeof v !== "function") {
         if (typeof v === "bigint" || typeof v === "symbol") throw new Error(`valor não serializável (${typeof v}) em ${caminho}`);
         return v;
@@ -958,7 +974,27 @@ var MotorNarrativo = (() => {
       if (id) ids.set(v, id);
       if (pino && Object.isFrozen(v) && !(v instanceof Map) && !(v instanceof Set)) return { $id: id, $p: pino };
       let corpo;
-      if (v instanceof Map) {
+      const mapaInt = (m) => {
+        if (m.size < 4) return null;
+        let ant = -Infinity, cresc = true, uns = true;
+        for (const [k, x] of m) {
+          if (!Number.isSafeInteger(k) || !Number.isSafeInteger(x) || Object.is(k, -0) || Object.is(x, -0)) return null;
+          if (k <= ant) cresc = false;
+          ant = k;
+          if (x !== 1) uns = false;
+        }
+        if (!cresc) return null;
+        const l = [];
+        let a0 = 0;
+        for (const [k, x] of m) {
+          l.push(k - a0);
+          a0 = k;
+          if (!uns) l.push(x);
+        }
+        return uns ? { $M1: l } : { $Mi: l };
+      };
+      if (v instanceof Map && mapaInt(v)) corpo = mapaInt(v);
+      else if (v instanceof Map) {
         const vs = [...v.values()];
         const tb = tabela(vs);
         corpo = tb ? { $t: tb.esq, $L: [...v].map(([k, x], i) => [cod2(k, caminho + ".k" + i), tb.ix[i], ...tb.esq[tb.ix[i]].map((c) => cod2(x[c], caminho + "." + String(k).slice(0, 20) + "." + c))]) } : { $m: [...v].map(([k, x], i) => [cod2(k, caminho + ".k" + i), cod2(x, caminho + "." + String(k).slice(0, 20))]) };
@@ -983,13 +1019,24 @@ var MotorNarrativo = (() => {
       }
       return { ...id ? { $id: id } : {}, ...pino ? { $p: pino } : {}, ...corpo };
     };
-    return cod2(raiz3, "$");
+    const r = cod2(raiz3, "$");
+    if (tabS.length && r && typeof r === "object" && !Array.isArray(r)) r.$S = tabS;
+    else if (tabS.length) throw new Error("tabela de textos sem raiz-objeto");
+    return r;
   }
   function decodificar(dado, { pinos = /* @__PURE__ */ new Map(), estaticos = /* @__PURE__ */ new Map(), classes = {}, fabricas = {}, referencias = {} } = {}) {
     const porId = /* @__PURE__ */ new Map();
     const ehObj = (x) => x && typeof x === "object";
     const preencher2 = (alvo, corpo, dec3, fonte) => {
-      if (corpo.$L) {
+      if (corpo.$M1 || corpo.$Mi) {
+        alvo.clear();
+        const l = corpo.$M1 || corpo.$Mi, um = !!corpo.$M1;
+        let k = 0;
+        for (let i = 0; i < l.length; i += um ? 1 : 2) {
+          k += l[i];
+          alvo.set(k, um ? 1 : l[i + 1]);
+        }
+      } else if (corpo.$L) {
         const velho = fonte instanceof Map ? new Map(fonte) : /* @__PURE__ */ new Map();
         alvo.clear();
         for (const l of corpo.$L) {
@@ -1034,8 +1081,11 @@ var MotorNarrativo = (() => {
         for (const [k, x] of Object.entries(o)) if (!acessor(k)) alvo[k] = dec3(x, velho[k]);
       }
     };
+    const tabS = dado && typeof dado === "object" ? dado.$S : null;
     const dec2 = (v, atual) => {
+      if (typeof v === "string") return tabS && v[0] === "§" ? tabS[parseInt(v.slice(1), 36)] : v;
       if (v === null || typeof v !== "object") return v;
+      if (v.$str != null) return v.$str;
       if (v.$k) {
         if (typeof atual !== "function") throw new Error(`função viva sem correspondente na restauração: ${v.$k}`);
         return atual;
@@ -1070,7 +1120,7 @@ var MotorNarrativo = (() => {
       if (v.$p) {
         alvo = pinos.get(v.$p);
         if (!alvo) throw new Error(`pino ausente na restauração: ${v.$p}`);
-      } else if (v.$m || v.$L) alvo = /* @__PURE__ */ new Map();
+      } else if (v.$m || v.$L || v.$M1 || v.$Mi) alvo = /* @__PURE__ */ new Map();
       else if (v.$s) alvo = /* @__PURE__ */ new Set();
       else if (v.$d != null) alvo = new Date(v.$d);
       else if (v.$a || v.$t) alvo = [];
@@ -1080,7 +1130,7 @@ var MotorNarrativo = (() => {
         alvo = Object.create(C2.prototype);
       } else alvo = {};
       if (v.$id != null) porId.set(v.$id, alvo);
-      if (v.$p && !v.$m && !v.$L && !v.$s && !v.$a && !v.$t && !v.$o && !v.$c) return alvo;
+      if (v.$p && !v.$m && !v.$L && !v.$M1 && !v.$Mi && !v.$s && !v.$a && !v.$t && !v.$o && !v.$c) return alvo;
       if (v.$d == null) preencher2(alvo, v, dec2, v.$p ? alvo : atual);
       return alvo;
     };
@@ -2939,7 +2989,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.18.0";
+  var VERSAO = "4.19.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -21007,7 +21057,7 @@ N11.extincao 0.5: sumir desaparecer
   var VALIDACAO = { "embaralhar": { "total": 0.875, "antigo": 0 }, "concordancia": { "total": 1, "antigo": 0 }, "duplicar": { "total": 1, "antigo": 1 }, "semResposta": { "total": 1, "antigo": 0.833 }, "inchar": { "total": 1, "antigo": 1 }, "vocabularioRaro": { "total": 0.792, "antigo": 0 } };
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.18.0";
+  var VERSAO_CHECKPOINT = "4.19.0";
   var POS_RX = /(^|[^\p{L}])(sorri\p{L}*|riu|ria|riam|rindo|risada\p{L}*|alegr\p{L}*|feliz\p{L}*|content\p{L}*|aliviad\p{L}*|achou graça|quase riu|satisfeit\p{L}*|animad\p{L}*)(?![\p{L}])/iu;
   var NEG_RX = /(^|[^\p{L}])(chor\p{L}*|lágrima\p{L}*|desesper\p{L}*|trist\p{L}*|apavor\p{L}*|angústia|amargur\p{L}*)(?![\p{L}])/iu;
   var DOR_FERIDO = ["O ombro ainda latejava a cada movimento mais brusco.", "O ferimento repuxava quando ele esquecia e esticava o braço.", "Cada passo lembrava a luta: o corpo ainda não tinha perdoado.", "Doía para respirar fundo, e ele respirava raso de propósito.", "O curativo estava úmido de novo; ele fingiu não perceber."];
@@ -21104,7 +21154,7 @@ N11.extincao 0.5: sumir desaparecer
       implicaMandante: () => (k) => [{}, {}, { A: 0.3, X: 1.6, ramo: 1.8 }, { X: 2.2, ramo: 0.8 }, { X: 6, ramo: 0.2, A: 0.2 }][k],
       recMandante: () => () => NI.misterios.find((m) => m.id === "mandante")?.revelacaoFinal ? "paga" : false,
       recRetorno: (id0, c0) => () => (vistoCap.get(id0) ?? 0) > c0 ? "retornou" : false,
-      recPrenuncio: (c) => () => capitulos[c + 1] ? capitulos[c + 1].plano.includes("luta") ? "paga" : "quebrada" : false,
+      recPrenuncio: (c) => () => capitulos[c + 1] ? capCompleto(c + 1).plano.includes("luta") ? "paga" : "quebrada" : false,
       recPromessa: (g) => () => ["concluido", "cumprido"].includes(g.estado) ? "cumprida" : ["frustrado", "quebrada", "abandonado"].includes(g.estado) ? "quebrada" : false
     };
     const alvoPalavras = Math.max(1e3, Math.min(12e3, Number(opcoes.palavras) || 5e3));
@@ -21541,6 +21591,7 @@ N11.extincao 0.5: sumir desaparecer
     const vistoCap = /* @__PURE__ */ new Map();
     const nomeSuspeito = (s) => s === "ramo" ? "alguém de um ramo rival da família" : P3[s]?.nome || s;
     for (const tc of ["Azul", "Vermelho"]) if ((E2.mundo.controle?.[tc] ?? 1) === 0) NI.preparar({ tipo: "habilidade", chave: "tec:" + tc, origem: "técnica do clã", descricao: tc, relevancia: 0.6, janela: [1, nCap], demanda: "treino", recuperacao: fabricar(FAB, "recTecnica", tc) });
+    const capCompleto = (i) => capitulos[i]?.frioQ ? FRIO.ler("capq", capitulos[i].numero) : capitulos[i];
     const capitulos = [];
     let arquivadosAte = 0, compactadosAte = 0;
     registrarLemas([.../* @__PURE__ */ new Set([...VERBOS.map((v) => v.inf), ...GESTOS.map((g) => g.inf), "olhar", "observar", "fitar", "encarar", "pegar", "segurar", "largar", "soltar", "andar", "caminhar", "sentar", "encostar", "suspirar", "sorrir", "pensar", "lembrar", "esperar", "tocar", "abrir", "fechar", "acender", "apagar", "virar", "girar", "falar", "perguntar", "responder", "parar", "ficar", "chegar", "entrar", "voltar", "levantar", "baixar", "falhar", "acabar", "mudar", "durar", "pesar", "doer", "ajudar", "cansar", "demorar", "parecer", "precisar"])]);
@@ -21928,6 +21979,10 @@ N11.extincao 0.5: sumir desaparecer
           delete x.central;
           x.frioCap = true;
         }
+        if (FRIO && !EXP.capitulosQuentes && !x.frioQ) {
+          FRIO.gravar("capq", x.numero, x);
+          capitulos[k] = { numero: x.numero, arquivado: true, frioQ: true };
+        }
       }
       let nc = 0;
       while (nc < CRIT.capitulos.length - 40 && CRIT.capitulos[nc].cap <= ate) nc++;
@@ -22195,7 +22250,8 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
           if (!EXP.semDiscursoF6) t2 = DISC.preparar(t2, meta2, frases[frases.length - 1], frases.slice(-4));
           if (!EXP.semDiversidade && !DIV.verificar(t2, meta2)) return rej0("repetição de sentido");
         }
-        if (usadas.has(t2) && c - usadas.get(t2) < JANELA) return rej0("frase idêntica recente");
+        const kU = EXP.usadasTexto ? t2 : chaveMolde(t2);
+        if (usadas.has(kU) && c - usadas.get(kU) < JANELA) return rej0("frase idêntica recente");
         const tN = meta2.pensamento ? t2.replace(NOMES_RX, "S") : null;
         if (tN && pensadosObra.has(tN)) return rej0("pensamento já usado na obra");
         if (!meta2.emocao && ["acao", "interior", "descricao", "sumario", "transicao"].includes(meta2.tipo) && (!meta2.quem || meta2.quem === "G")) {
@@ -22254,7 +22310,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         }
         meta2.pov = meta2.paralela && meta2.quem ? meta2.quem : "G";
         MT.focaliza(meta2.pov);
-        usadas.set(t2, c);
+        usadas.set(kU, c);
         if (tN) pensadosObra.add(tN);
         const w = toks(t2);
         for (let i = 0; i + 4 <= w.length; i++) vistos4.add(w.slice(i, i + 4).join(" "));
@@ -23509,6 +23565,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       }
       if (JANELA_MEM && c + 1 - JANELA_MEM >= 1) compactarAte(c + 1 - JANELA_MEM);
     }
+    for (let i = 0; i < capitulos.length; i++) if (capitulos[i].frioQ) capitulos[i] = FRIO.ler("capq", capitulos[i].numero);
     const estado2 = Object.values(P3).map((p) => ({ nome: p.nome, energia: p.energia, ferido: p.ferido, vivo: p.vivo, saber: [...p.saber], relacoes: p.rel }));
     const aliases = U.elenco.map((p) => [p.nome, ...p.apelidos || []].join("|"));
     const OLC = E2.O.todos(FRIO);

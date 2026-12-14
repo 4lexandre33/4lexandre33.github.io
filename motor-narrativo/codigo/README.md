@@ -690,6 +690,11 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.19 · Checkpoint com tabela de textos e capítulos no frio (especificação mestra v6, incremento 19)
+
+- Textos repetidos gravados uma vez no checkpoint; listas de ocorrência do índice da memória em formato compacto.
+- Capítulos já compactados vão inteiros para o armazenamento frio e voltam no resumo final.
+
 ## v4.18 · Crescimento abaixo de 3 KB por capítulo (especificação mestra v6, incremento 18)
 
 - Checkpoint mais compacto (identidade só para objetos compartilhados; listas de objetos em tabela) e índice do frio paginado com filtro de Bloom.

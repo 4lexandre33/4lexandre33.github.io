@@ -2,6 +2,22 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 19 · 2026-12-14 · v4.19.0 · BUG-031-04/05/08: memória dos episódios, capítulos e texto repetido no checkpoint (2,90 → 2,51 KB/cap)
+
+**Critério da BUG-031-06** agora com folga: (ck[300] − ck[150]) / 150 = **2,51 KB/cap** (custo) e **2,16** (outra), frio em arquivo. Obra, resumos (capítulos, narrativa, arco, cânone, linguagem, crítica, estado, objetivos, memória, mundo, agentes, rede, núcleo, metas) e retomada (capítulo 130) idênticos à v4.18 em 150 capítulos.
+
+- **Tabela de textos repetidos no checkpoint**: texto de 8+ caracteres que aparece mais de uma vez vai uma vez para `$S` na raiz; no lugar fica `§` + índice. Lugar, nome, intenção e catálogos deixam de se repetir em cada episódio e registro.
+- **Mapas de inteiros** (listas de ocorrência do índice da memória, contagens) gravados como lista plana de diferenças; com todos os valores 1, só as chaves. Índice da memória: 0,23 → 0,09 KB/cap.
+- **Capítulos compactados inteiros no frio** (BUG-031-05): na memória fica um esqueleto com o número; o resumo final e a verificação de prenúncio leem do frio. 0,16 → ~0.
+- **Frases recentes pela impressão digital** (52 bits), não pelo texto: o mapa da janela de 12 capítulos encolhe sem mudar a escolha.
+
+Por estrutura, 150 → 300 (sem contar a tabela de textos, que cresce 0,11 KB/cap): episódios 0,28, índice 0,09, lembranças do mundo 0,05, capítulos/plano/ritmo < 0,02.
+
+**Fica aberto:**
+- BUG-031-07 (inventário dos lugares no frio): só há 8 lugares e eles são visitados o tempo todo; o crescimento (0,18 KB/cap) é de coisas novas que se acumulam nos inventários, e as instâncias são chaves por identidade de objeto no núcleo (`porInstancia`) — tirá-las da RAM exige chave estável por instância.
+- BUG-031-09 (blocos frios do protagonista): a poda continua sem descartar blocos (ver v4.16).
+- O teste adversarial antigo da BUG-031 (checkpoint 12 / checkpoint 6 < 1,25) foi de 1,30 para 1,27; mede o aquecimento do começo da obra (frases da janela de 12 capítulos, lugares e coisas sendo criados, conteúdo do frio em memória), não o crescimento contínuo.
+
 ## Incremento 18 · 2026-12-14 · v4.18.0 · BUG-031-06: crescimento abaixo de 3 KB por capítulo (6,5 → 2,9)
 
 **Critério da tarefa atingido:** (ck[300] − ck[150]) / 150, com o frio em arquivo, = **2,90 KB/cap** (semente custo) e **2,45** (outra); a inclinação por regressão de 150 a 300 caiu de 6,54 para 2,98. A obra até o capítulo 100 é idêntica à da v4.17, e os resumos também (narrativa, causal, mundo, estado, agentes, objetivos, rede, núcleo, crítica, memória, metas, arco — conferidos em 130 capítulos); a retomada no capítulo 120 é idêntica.

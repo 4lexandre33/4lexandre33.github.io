@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.18.0';
+export const VERSAO_CHECKPOINT = '4.19.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario } from './pacotes.js';
 import { criarAplicador } from './aprendizado.js';
@@ -320,7 +320,7 @@ export function* gerarObra(opcoes = {}) {
     implicaMandante: () => (k) => [{}, {}, { A: 0.3, X: 1.6, ramo: 1.8 }, { X: 2.2, ramo: 0.8 }, { X: 6, ramo: 0.2, A: 0.2 }][k],
     recMandante: () => () => (NI.misterios.find((m) => m.id === 'mandante')?.revelacaoFinal ? 'paga' : false),
     recRetorno: (id0, c0) => () => ((vistoCap.get(id0) ?? 0) > c0 ? 'retornou' : false),
-    recPrenuncio: (c) => () => (capitulos[c + 1] ? (capitulos[c + 1].plano.includes('luta') ? 'paga' : 'quebrada') : false),
+    recPrenuncio: (c) => () => (capitulos[c + 1] ? (capCompleto(c + 1).plano.includes('luta') ? 'paga' : 'quebrada') : false),
     recPromessa: (g) => () => (['concluido', 'cumprido'].includes(g.estado) ? 'cumprida' : ['frustrado', 'quebrada', 'abandonado'].includes(g.estado) ? 'quebrada' : false),
   };
   const alvoPalavras = Math.max(1000, Math.min(12000, Number(opcoes.palavras) || 5000));
@@ -526,6 +526,7 @@ export function* gerarObra(opcoes = {}) {
   const vistoCap = new Map(); // em que capítulo cada personagem esteve em cena por último
   const nomeSuspeito = (s) => (s === 'ramo' ? 'alguém de um ramo rival da família' : P[s]?.nome || s);
   for (const tc of ['Azul', 'Vermelho']) if ((E.mundo.controle?.[tc] ?? 1) === 0) NI.preparar({ tipo: 'habilidade', chave: 'tec:' + tc, origem: 'técnica do clã', descricao: tc, relevancia: 0.6, janela: [1, nCap], demanda: 'treino', recuperacao: fabricar(FAB, 'recTecnica', tc) });
+  const capCompleto = (i) => (capitulos[i]?.frioQ ? FRIO.ler('capq', capitulos[i].numero) : capitulos[i]); // v4.19
   const capitulos = []; let arquivadosAte = 0, compactadosAte = 0; // v4.4: os capítulos antes deste índice já foram arquivados (sem varrer a obra a cada capítulo)
   // Fase 6: linguagem — discurso e correferência, diálogo com estado e voz, diversidade semântica, colocações, focalização
   registrarLemas([...new Set([...VERBOS_PROSA.map((v) => v.inf), ...GESTOS_PROSA.map((g) => g.inf), 'olhar', 'observar', 'fitar', 'encarar', 'pegar', 'segurar', 'largar', 'soltar', 'andar', 'caminhar', 'sentar', 'encostar', 'suspirar', 'sorrir', 'pensar', 'lembrar', 'esperar', 'tocar', 'abrir', 'fechar', 'acender', 'apagar', 'virar', 'girar', 'falar', 'perguntar', 'responder', 'parar', 'ficar', 'chegar', 'entrar', 'voltar', 'levantar', 'baixar', 'falhar', 'acabar', 'mudar', 'durar', 'pesar', 'doer', 'ajudar', 'cansar', 'demorar', 'parecer', 'precisar'])]);
@@ -705,6 +706,8 @@ export function* gerarObra(opcoes = {}) {
       x.valorEmocional = ve; x.frasesComEvento = x.frases.filter((f) => f.evento).length; x.frases = x.frases.filter((f) => f.tipo === 'nucleo' && f.resultado).map((f) => ({ tipo: f.tipo, resultado: f.resultado })); x.compacto = true;
       // v4.12 · BUG-031-05: o que só o resumo final lê (título, resumo, funções de Propp, cena central) vai para o frio
       if (FRIO && !EXP.capitulosQuentes && !x.frioCap) { FRIO.gravar('cap', x.numero, { titulo: x.titulo, resumo: x.resumo, propp: x.propp, central: x.central }); delete x.titulo; delete x.resumo; delete x.propp; delete x.central; x.frioCap = true; }
+      // v4.19 · BUG-031-05: o resto do capítulo compactado (plano, desfechos, contagens) também vai para o frio; fica um esqueleto com o número
+      if (FRIO && !EXP.capitulosQuentes && !x.frioQ) { FRIO.gravar('capq', x.numero, x); capitulos[k] = { numero: x.numero, arquivado: true, frioQ: true }; }
     }
     // crítica por capítulo: soma no acumulado; registro de mudanças: fica o que a travessia de universo ainda usa
     let nc = 0; while (nc < CRIT.capitulos.length - 40 && CRIT.capitulos[nc].cap <= ate) nc++; // os 40 últimos ficam (o resumo os mostra)
@@ -848,7 +851,8 @@ export function* gerarObra(opcoes = {}) {
         if (!EXP.semDiscursoF6) t = DISC.preparar(t, meta, frases[frases.length - 1], frases.slice(-4));
         if (!EXP.semDiversidade && !DIV.verificar(t, meta)) return rej0('repetição de sentido');
       }
-      if (usadas.has(t) && c - usadas.get(t) < JANELA) return rej0('frase idêntica recente');
+      const kU = EXP.usadasTexto ? t : chaveMolde(t); // v4.19 · BUG-031: a frase recente é lembrada pela impressão digital (52 bits), não pelo texto
+      if (usadas.has(kU) && c - usadas.get(kU) < JANELA) return rej0('frase idêntica recente');
       // T5: um pensamento com causa nunca se repete na obra (o mesmo molde com outro nome também conta)
       const tN = meta.pensamento ? t.replace(NOMES_RX, 'S') : null;
       if (tN && pensadosObra.has(tN)) return rej0('pensamento já usado na obra');
@@ -886,7 +890,7 @@ export function* gerarObra(opcoes = {}) {
       meta = { ...meta, funcao: fn };
       { const op = operacaoDe(meta, t); if (op) meta.op = op; }
       meta.pov = meta.paralela && meta.quem ? meta.quem : 'G'; MT.focaliza(meta.pov); // PV1: quem conduz a frase // R1: o átomo comum leva a operação da camada 1
-      usadas.set(t, c);
+      usadas.set(kU, c);
       if (tN) pensadosObra.add(tN);
       const w = toks(t);
       for (let i = 0; i + 4 <= w.length; i++) vistos4.add(w.slice(i, i + 4).join(' '));
@@ -1439,6 +1443,7 @@ export function* gerarObra(opcoes = {}) {
     // armazenamento (ou para `arquivarHistorico`); cada subsistema guarda só o que a geração ainda consulta e os totais
     if (JANELA_MEM && c + 1 - JANELA_MEM >= 1) compactarAte(c + 1 - JANELA_MEM);
   }
+  for (let i = 0; i < capitulos.length; i++) if (capitulos[i].frioQ) capitulos[i] = FRIO.ler('capq', capitulos[i].numero); // v4.19 · BUG-031-05: o resumo final lê os capítulos inteiros
   const estado = Object.values(P).map((p) => ({ nome: p.nome, energia: p.energia, ferido: p.ferido, vivo: p.vivo, saber: [...p.saber], relacoes: p.rel }));
   const aliases = U.elenco.map((p) => [p.nome, ...(p.apelidos || [])].join('|'));
   const OLC = E.O.todos(FRIO); const OBT = FRIO ? OB.todos(FRIO) : { usados: OB.usados, gatilhos: OB.lista }; // v4.14: obstáculos de volta do frio // v4.10 · P03-C-04: o resumo lê o objetivo inteiro (do frio, se esfriou)
