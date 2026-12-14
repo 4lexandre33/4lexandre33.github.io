@@ -92,7 +92,8 @@ export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6 } =
       if (pad.length === 2 && pad[0] === pad[1] && pad[0].startsWith(tipo + ':')) b -= 1.5;
       return +b.toFixed(3);
     } };
-  const ritmo = []; // medidas por capítulo
+  const ritmo = []; // medidas por capítulo (v4.12 · BUG-031: com janela, ficam as 60 últimas; RT acumula a obra inteira)
+  const RT = { n: 0, somaT: 0, somaT2: 0, somaDist: 0, repetidos: 0 };
   const planos = []; const replanejamentos = []; const contratos = []; const preps = new Map(); const misterios = []; let prepSeq = 0;
   const leitor = { apresentados: new Set(), sugeridos: [], ocultados: new Set(), pistas: [], expectativas: new Set(), perguntas: new Set(), revelacoes: [], contextualizados: 0, ultimoVisto: new Map() };
   const demandas = []; // { tipo: cena pedida, motivo, ate: cap, outro? }
@@ -115,6 +116,7 @@ export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6 } =
     v.tensao = +Math.min(1, v.tensao).toFixed(3); v.frustracao = +v.frustracao.toFixed(2); v.satisfacao = +v.satisfacao.toFixed(2);
     const padrao = `${capObj.arco || '—'}:${v.frustracao > v.satisfacao ? 'falha' : 'avanço'}`;
     ritmo.push({ cap: capObj.numero, ...v, alvo: +alvoTensao(capObj.numero, nCap).toFixed(3), arco: capObj.arco || null, padrao });
+    { const x = ritmo[ritmo.length - 1], a = ritmo[ritmo.length - 2], b = ritmo[ritmo.length - 3]; RT.n++; RT.somaT += x.tensao; RT.somaT2 += x.tensao * x.tensao; RT.somaDist += Math.abs(x.tensao - x.alvo); if (a && b && x.padrao === a.padrao && x.padrao === b.padrao) RT.repetidos++; }
     return v;
   }
   /** Viés para a escolha do arco do capítulo `cap`: aproxima da curva-alvo e foge do mesmo padrão repetido. */
@@ -126,8 +128,8 @@ export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6 } =
     return fabricar(FABRICAS, 'niVies', quer, pad); // v4.3: função nomeada (entra no checkpoint)
   }
   function uniformidade() { // desvio padrão da tensão medida (ritmo uniforme = baixo)
-    if (ritmo.length < 2) return null; const m = ritmo.reduce((a, x) => a + x.tensao, 0) / ritmo.length;
-    return +Math.sqrt(ritmo.reduce((a, x) => a + (x.tensao - m) ** 2, 0) / ritmo.length).toFixed(3);
+    if (RT.n < 2) return null; if (RT.n === ritmo.length) { const m = ritmo.reduce((a, x) => a + x.tensao, 0) / ritmo.length; return +Math.sqrt(ritmo.reduce((a, x) => a + (x.tensao - m) ** 2, 0) / ritmo.length).toFixed(3); }
+    const m = RT.somaT / RT.n; return +Math.sqrt(Math.max(0, RT.somaT2 / RT.n - m * m)).toFixed(3); // parte da obra já saiu da RAM: pelas somas
   }
 
   // ───────── HTN: capítulo → cenas (métodos + busca em feixe) ─────────
@@ -257,6 +259,7 @@ export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6 } =
   /** v4.4 · BUG-031: contratos de cenas de capítulos ≤ ateCap saem da memória; o resumo guarda as contagens. */
   const CF = { total: 0, cumpridos: 0, mortas: 0, porTransformacao: {} };
   function compactar(ateCap) {
+    { let r = 0; while (ritmo.length - r > 60 && ritmo[r].cap <= ateCap) r++; if (r) ritmo.splice(0, r); } // v4.12 · BUG-031-05
     let k = 0; const saem = [];
     for (const c of contratos) { if (c.cap <= ateCap && c !== contratos[contratos.length - 1]) { saem.push(c); CF.total++; if (c.cumprido) CF.cumpridos++; if (c.morta) CF.mortas++; for (const x of c.transformacaoRealizada || []) CF.porTransformacao[x] = (CF.porTransformacao[x] || 0) + 1; } else contratos[k++] = c; }
     contratos.length = k; return saem;
@@ -265,8 +268,8 @@ export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6 } =
     const ps = [...preps.values()]; const porEstado = ps.reduce((m, p) => ((m[p.estado] = (m[p.estado] || 0) + 1), m), {});
     const cs = contratos;
     return {
-      ritmo: ritmo.slice(-60), uniformidadeTensao: uniformidade(), distanciaAlvo: ritmo.length ? +(ritmo.reduce((a, x) => a + Math.abs(x.tensao - x.alvo), 0) / ritmo.length).toFixed(3) : null,
-      padroesRepetidos: ritmo.filter((x, i) => i > 1 && x.padrao === ritmo[i - 1].padrao && x.padrao === ritmo[i - 2].padrao).length,
+      ritmo: ritmo.slice(-60), uniformidadeTensao: uniformidade(), distanciaAlvo: RT.n ? +((RT.n === ritmo.length ? ritmo.reduce((a, x) => a + Math.abs(x.tensao - x.alvo), 0) : RT.somaDist) / RT.n).toFixed(3) : null,
+      padroesRepetidos: RT.repetidos,
       planos: planos.slice(-30).map((p) => ({ cap: p.cap, arco: p.arco, metodo: p.metodo, cenas: p.cenas, original: p.original, pontuacao: p.pontuacao, motivos: p.motivos, alternativas: p.alternativas.map((a) => ({ metodo: a.metodo, cenas: a.seq, pontuacao: a.s })) })),
       metodos: planos.reduce((m, p) => ((m[p.metodo] = (m[p.metodo] || 0) + 1), m), {}), violacoesNoPlano: planos.reduce((a, p) => a + p.motivos.filter((x) => / antes de /.test(x)).length, 0),
       replanejamentos: replanejamentos.slice(-20), nReplanejamentos: replanejamentos.length,
@@ -278,5 +281,5 @@ export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6 } =
     };
   }
 
-  return exporEstado({ compactar, FABRICAS, medir, viesArco, uniformidade, planejarCapitulo, replanejar, demandar, demandas, abrirContrato, fecharContrato, preparar, pagar, revisarPreparacoes, devidas, preps, criarMisterio, pista, evidencia, revelar, linhaDeHipotese, misterios, leitor, lerFrase, precisaContexto, exportar, ritmo, planos, contratos }, { ritmo, planos, replanejamentos, contratos, preps, misterios, leitor, demandas, CF }, { prepSeq: [() => prepSeq, (x) => { prepSeq = x; }] });
+  return exporEstado({ compactar, FABRICAS, medir, viesArco, uniformidade, planejarCapitulo, replanejar, demandar, demandas, abrirContrato, fecharContrato, preparar, pagar, revisarPreparacoes, devidas, preps, criarMisterio, pista, evidencia, revelar, linhaDeHipotese, misterios, leitor, lerFrase, precisaContexto, exportar, ritmo, planos, contratos }, { ritmo, planos, replanejamentos, contratos, preps, misterios, leitor, demandas, CF, RT }, { prepSeq: [() => prepSeq, (x) => { prepSeq = x; }] });
 }

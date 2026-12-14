@@ -25,7 +25,7 @@ export const QUENTES_OBJ = new Set(['id', 'chave', 'estado', 'dono', 'tipo', 'es
 export const RESULTADOS = { sim: 'sim', nao: 'não', simMas: 'sim, mas', naoEPior: 'não, e pior' };
 
 export class Objetivos {
-  constructor() { this.lista = []; this.log = []; this.seq = 0; this.baseLog = 0; } // v4.4: log[0] é a transição absoluta nº baseLog
+  constructor() { this.lista = []; this.log = []; this.seq = 0; this.baseLog = 0; this.foraPorEstado = {}; } // v4.12: foraPorEstado = encerrados que saíram da lista // v4.4: log[0] é a transição absoluta nº baseLog
   /** v4.4 · BUG-031: tira da memória as transições já lidas (índice absoluto < lidas) de capítulos ≤ ateCap. */
   /** Objetivo pelo id: a lista está em ordem de criação (o1, o2…), então a busca é binária. */
   porId(id) { const n = Number(String(id).slice(1)); let a = 0, b = this.lista.length - 1; while (a <= b) { const m = (a + b) >> 1; const v = Number(this.lista[m].id.slice(1)); if (v === n) return this.lista[m]; if (v < n) a = m + 1; else b = m - 1; } return this.lista.find((x) => x.id === id) || null; }
@@ -54,15 +54,22 @@ export class Objetivos {
    * volta inteiro por `completo(g)`. A identidade não muda: quem guarda o id continua achando o objetivo por porId.
    */
   esfriar(frio, ateCap) {
-    let n = 0; if (!frio) return n;
+    let n = 0; if (!frio) return n; const fica = [];
     for (const g of this.lista) {
-      if (g.frio || !g.compacto || !FINAIS.has(g.estado) || (g.atualizadoEm ?? g.criadoEm) > ateCap) continue;
-      const frioDe = {}; for (const k of Object.keys(g)) if (!QUENTES_OBJ.has(k)) { frioDe[k] = g[k]; delete g[k]; }
-      frio.gravar('obj', g.id, frioDe); g.frio = true; n++;
+      if (!g.compacto || !FINAIS.has(g.estado) || (g.atualizadoEm ?? g.criadoEm) > ateCap) { fica.push(g); continue; }
+      // v4.12 · BUG-031: sem chave, ninguém procura o encerrado pelo nome — sai inteiro da lista (volta por porId e no resumo)
+      if (!g.chave) { frio.gravar('obj', g.id, { ...g, frio: undefined, inteiro: true }); (this.foraPorEstado ||= {})[g.estado] = (this.foraPorEstado[g.estado] || 0) + 1; n++; continue; }
+      if (!g.frio) { const frioDe = {}; for (const k of Object.keys(g)) if (!QUENTES_OBJ.has(k)) { frioDe[k] = g[k]; delete g[k]; } frio.gravar('obj', g.id, frioDe); g.frio = true; n++; }
+      fica.push(g);
     }
+    if (fica.length !== this.lista.length) this.lista.splice(0, this.lista.length, ...fica);
     return n;
   }
-  completo(g, frio) { return g?.frio && frio ? { ...frio.ler('obj', g.id), ...g } : g; }
+  completo(g, frio) { if (!g?.frio || !frio) return g; const x = frio.ler('obj', g.id); return x?.inteiro ? (({ inteiro, frio: _f, ...y }) => y)(x) : { ...x, ...g }; }
+  /** Todos os objetivos da obra em ordem (inclusive os que saíram da lista), inteiros — para o resumo final. */
+  todos(frio) { const r = []; const naLista = new Map(this.lista.map((g) => [g.id, g])); for (let k = 1; k <= this.seq; k++) { const id = 'o' + k; const g = naLista.get(id); if (g) r.push(this.completo(g, frio)); else { const x = frio?.ler('obj', id); if (x) { const { inteiro, frio: _f, ...y } = x; r.push(y); } } } return r; }
+  /** Quantos objetivos estão (ou terminaram) em cada um destes estados, contando os que já saíram da lista. */
+  contarEstados(estados) { let n = 0; for (const g of this.lista) if (estados.includes(g.estado)) n++; for (const e of estados) n += this.foraPorEstado?.[e] || 0; return n; }
   porChave(chave) { return this.lista.find((g) => g.chave === chave && !FINAIS.has(g.estado)); }
   existeChave(chave) { return this.lista.some((g) => g.chave === chave); }
   abertos(filtro = () => true) { return this.lista.filter((g) => !FINAIS.has(g.estado) && filtro(g)); }
@@ -117,7 +124,8 @@ export class Objetivos {
   resumo() {
     const por = {};
     for (const g of this.lista) por[g.estado] = (por[g.estado] || 0) + 1;
-    return { total: this.lista.length, porEstado: por, abertos: this.abertos().length };
+    let fora = 0; for (const [e, n] of Object.entries(this.foraPorEstado || {})) { por[e] = (por[e] || 0) + n; fora += n; } // v4.12: os que saíram da lista
+    return { total: this.lista.length + fora, porEstado: por, abertos: this.abertos().length };
   }
 }
 

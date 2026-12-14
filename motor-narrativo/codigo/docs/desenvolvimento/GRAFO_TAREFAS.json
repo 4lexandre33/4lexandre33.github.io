@@ -6255,7 +6255,7 @@
    "migracao": null,
    "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
    "estimativaComplexidade": 19,
-   "notas": "v4.10: decomposto pelas estruturas que mais crescem (medido: 16,8 KB por capítulo no checkpoint, 151 caps com janela 6)."
+   "notas": "v4.12: 15,3 → 10,9 KB por capítulo (checkpoint, sem o conteúdo do frio; 100 caps, janela 6). Restam: episódios e índice da memória (≈1,6), memórias do mundo (0,64), instâncias do mundo (≈1,4 contando porInstancia e G.MUNDO)."
   },
   {
    "estado": "concluida",
@@ -14171,8 +14171,14 @@
    "estimativaComplexidade": 2
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "implementada",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/escala/memoria-por-capitulo.test.js › entidades do núcleo de coisas fora de cena vão para o frio",
+     "data": "2026-12-14"
+    }
+   ],
    "id": "P01-BUG-031-01",
    "fase": "P01",
    "titulo": "entidades do núcleo de coisas fora de cena vão para o frio",
@@ -14202,11 +14208,18 @@
    ],
    "migracao": null,
    "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
-   "estimativaComplexidade": 3
+   "estimativaComplexidade": 3,
+   "notas": "v4.12: objetivos encerrados saem do núcleo (entidade, relação aberta e projeção); NUC.entidades 1,28 → 0,35 KB/cap. Falta porInstancia (0,95 KB/cap) — no checkpoint ela carrega as instâncias novas do mundo, então o que cresce de fato são as coisas do mundo."
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/escala/memoria-por-capitulo.test.js › relações temporais fechadas saem da RAM",
+     "data": "2026-12-14"
+    }
+   ],
    "id": "P01-BUG-031-02",
    "fase": "P01",
    "titulo": "relações temporais fechadas saem da RAM",
@@ -14239,8 +14252,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "implementada",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/escala/memoria-por-capitulo.test.js › contagem de uso de moldes com janela e decaimento calibrado",
+     "data": "2026-12-14"
+    }
+   ],
    "id": "P01-BUG-031-03",
    "fase": "P01",
    "titulo": "contagem de uso de moldes com janela e decaimento calibrado",
@@ -14270,7 +14289,8 @@
    ],
    "migracao": null,
    "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
-   "estimativaComplexidade": 4
+   "estimativaComplexidade": 4,
+   "notas": "v4.12: frase longa conta pela impressão digital (52 bits), não pelo texto; 1,45 → 0,87 KB/cap com a mesma escolha. Falta limitar (muda a escolha; precisa de A/B)."
   },
   {
    "estado": "pendente",
@@ -14307,8 +14327,14 @@
    "estimativaComplexidade": 4
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "implementada",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/escala/memoria-por-capitulo.test.js › metadados de capítulos, memórias do mundo e planos arquivados",
+     "data": "2026-12-14"
+    }
+   ],
    "id": "P01-BUG-031-05",
    "fase": "P01",
    "titulo": "metadados de capítulos, memórias do mundo e planos arquivados",
@@ -14338,7 +14364,8 @@
    ],
    "migracao": null,
    "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
-   "estimativaComplexidade": 3
+   "estimativaComplexidade": 3,
+   "notas": "v4.12: título/resumo/Propp dos capítulos antigos no frio (0,70 → 0,30), ritmo com as 60 últimas medidas + somas (0,30 → 0,10), comportamentos barrados só da cena atual (0,38 → 0), objetivos encerrados sem chave fora da lista (0,54 → 0). Falta MW.memorias (0,64)."
   },
   {
    "estado": "pendente",

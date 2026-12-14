@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.11.0';
+export const VERSAO_CHECKPOINT = '4.12.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario } from './pacotes.js';
 import { criarAplicador } from './aprendizado.js';
@@ -475,6 +475,9 @@ export function* gerarObra(opcoes = {}) {
   const usadas = new Map(); // frase → capítulo em que apareceu por último
   const JANELA = 12; // a mesma frase não volta antes de 12 capítulos
   const usoMolde = new Map();
+  // v4.12 · BUG-031-03: frase longa (gerada, quase sempre única) conta pela impressão digital, não pelo texto inteiro — a
+  // escolha é a mesma (só difere numa colisão de 52 bits); a memória por item cai de ~80 bytes para um número
+  const chaveMolde = (x) => { if (typeof x !== 'string' || x.length <= 24) return x; let h1 = 0x811c9dc5, h2 = 0x01000193; for (let i = 0; i < x.length; i++) { const c = x.charCodeAt(i); h1 = Math.imul(h1 ^ c, 16777619) >>> 0; h2 = Math.imul(h2 ^ c, 2246822519) >>> 0; } return (h1 * 1048576 + (h2 & 0xfffff)) ; };
   /** Escolhe de uma lista evitando o que já foi usado (memória da obra inteira). */
   const escolher = (lst, chave, { efemero = false } = {}) => { // v4.4: efemero = itens recriados a cada chamada (nunca reencontrados): a contagem não é guardada
     // contagem de uso por chave e por item (memória da obra); escolhe por torneio: sorteia algumas opções e fica com a menos usada
@@ -482,8 +485,8 @@ export function* gerarObra(opcoes = {}) {
     if (!lst.length) return undefined;
     let melhor = null, nMelhor = Infinity;
     const t = Math.min(lst.length, 5);
-    for (let i = 0; i < t; i++) { const x = lst[Math.floor(rnd() * lst.length)]; const n = m.get(x) || 0; if (n < nMelhor) { melhor = x; nMelhor = n; if (n === 0) break; } }
-    if (!efemero) m.set(melhor, nMelhor + 1);
+    for (let i = 0; i < t; i++) { const x = lst[Math.floor(rnd() * lst.length)]; const n = m.get(chaveMolde(x)) || 0; if (n < nMelhor) { melhor = x; nMelhor = n; if (n === 0) break; } }
+    if (!efemero) m.set(chaveMolde(melhor), nMelhor + 1);
     return melhor;
   };
 
@@ -693,6 +696,8 @@ export function* gerarObra(opcoes = {}) {
       const k = compactadosAte; const x = capitulos[k]; const ve = valorEmocional(x.texto);
       if (!x.arquivado) { opcoes.arquivar?.({ numero: x.numero, titulo: x.titulo, texto: x.texto, frases: x.frases, palavras: x.palavras }); gravarArm('capitulos', pad(x.numero), { numero: x.numero, titulo: x.titulo, texto: x.texto, frases: x.frases, palavras: x.palavras, hash: HASHES[k] }); x.hash = HASHES[k]; x.resumo = x.texto.slice(x.titulo.length + 1, x.titulo.length + 241).trim(); x.texto = ''; x.arquivado = true; OBS.arquivados++; }
       x.valorEmocional = ve; x.frasesComEvento = x.frases.filter((f) => f.evento).length; x.frases = x.frases.filter((f) => f.tipo === 'nucleo' && f.resultado).map((f) => ({ tipo: f.tipo, resultado: f.resultado })); x.compacto = true;
+      // v4.12 · BUG-031-05: o que só o resumo final lê (título, resumo, funções de Propp, cena central) vai para o frio
+      if (FRIO && !EXP.capitulosQuentes && !x.frioCap) { FRIO.gravar('cap', x.numero, { titulo: x.titulo, resumo: x.resumo, propp: x.propp, central: x.central }); delete x.titulo; delete x.resumo; delete x.propp; delete x.central; x.frioCap = true; }
     }
     // crítica por capítulo: soma no acumulado; registro de mudanças: fica o que a travessia de universo ainda usa
     let nc = 0; while (nc < CRIT.capitulos.length - 40 && CRIT.capitulos[nc].cap <= ate) nc++; // os 40 últimos ficam (o resumo os mostra)
@@ -1203,7 +1208,7 @@ export function* gerarObra(opcoes = {}) {
     // Fase 5: contrato de cena (estado inicial → transformação realizada)
     const MUNDO_EVT = new Set(['ferir', 'curar', 'morrer', 'abrir', 'fechar', 'acender', 'apagar', 'consequencia', 'interferir', 'mover']); // pegar e largar objetos não contam como mudança do mundo
     let idxMundo = NUC.totalEventos(), nMundo = 0; const contarMundo = () => { for (; idxMundo < NUC.totalEventos(); idxMundo++) if (MUNDO_EVT.has(NUC.eventos[idxMundo].tipo)) nMundo++; return nMundo; };
-    const estadoNarr = (outro) => ({ eventosMundo: contarMundo(), ferido: !!P.G.ferido, energia: P.G.energia, relacao: outro && P[outro] ? JSON.stringify([P.G.rel[outro], P[outro].rel?.G]) : '', conhecimento: P.G.saber.size, pistas: E.mundo.pistas || 0, valencia: AF.valencia('G'), objetivosFechados: E.O.lista.filter((g) => ['concluido', 'frustrado', 'cumprido', 'abandonado'].includes(g.estado)).length, objetivosAbertos: E.O.abertos().length, questoes: RD.totalQuestoes(), interiores: frases.filter((f) => f.tipo === 'interior').length });
+    const estadoNarr = (outro) => ({ eventosMundo: contarMundo(), ferido: !!P.G.ferido, energia: P.G.energia, relacao: outro && P[outro] ? JSON.stringify([P.G.rel[outro], P[outro].rel?.G]) : '', conhecimento: P.G.saber.size, pistas: E.mundo.pistas || 0, valencia: AF.valencia('G'), objetivosFechados: E.O.contarEstados(['concluido', 'frustrado', 'cumprido', 'abandonado']), objetivosAbertos: E.O.abertos().length, questoes: RD.totalQuestoes(), interiores: frases.filter((f) => f.tipo === 'interior').length });
     let contratoAtual = null; let feridoAoAbrir = P.G.ferido; let pistasAoAbrir = E.mundo.pistas || 0;
     const fecharContratoAtual = () => { if (contratoAtual) { NI.fecharContrato(contratoAtual, estadoNarr(contratoAtual.participantes.find((x) => x !== 'G'))); contratoAtual = null; } };
     let centralFeita = false; let pressaoFeita = false;
@@ -1427,7 +1432,7 @@ export function* gerarObra(opcoes = {}) {
   }
   const estado = Object.values(P).map((p) => ({ nome: p.nome, energia: p.energia, ferido: p.ferido, vivo: p.vivo, saber: [...p.saber], relacoes: p.rel }));
   const aliases = U.elenco.map((p) => [p.nome, ...(p.apelidos || [])].join('|'));
-  const OLC = E.O.lista.map((g) => E.O.completo(g, FRIO)); // v4.10 · P03-C-04: o resumo lê o objetivo inteiro (do frio, se esfriou)
+  const OLC = E.O.todos(FRIO); // v4.10 · P03-C-04: o resumo lê o objetivo inteiro (do frio, se esfriou)
   const objetivos = {
     lista: OLC.map(({ condicao, impossivel, pre, frio: _f, compacto: _c, ...g }) => ({ ...g, dono: P[g.dono]?.nome || g.dono, para: g.para ? P[g.para]?.nome : undefined })),
     log: E.O.log.map((t) => ({ ...t, dono: P[t.dono]?.nome || t.dono })),
@@ -1495,6 +1500,7 @@ export function* gerarObra(opcoes = {}) {
   const observabilidade = { limites: LIM, tempoTotalMs: totMs, msPorCapitulo: +(totMs / Math.max(1, OBS.porCapitulo.length)).toFixed(0), fases: OBS.fases, porCapitulo: OBS.porCapitulo.slice(-200), memoriaMB: OBS.memoriaMB, rejeicoesPorMotivo: OBS.motivos, rejeitadasAmostra: OBS.rejeitadas, orcamentoEstourado: OBS.orcamentoEstourado, vazamentos: OBS.vazamentos ? { ...OBS.vazamentos, emissoes: emissoesEmTentativa } : null, capitulosArquivados: OBS.arquivados, snapshots: OBS.snapshots, hashes: HASHES, eventos: NUC.totalEventos(), ...(JANELA_MEM ? { janelaMemoria: JANELA_MEM, paginas: OBS.paginas || 0, eventosPaginados: OBS.eventosPaginados || 0, relacoesPaginadas: OBS.relacoesPaginadas || 0, episodiosNoFrio: OBS.episodiosNoFrio || 0, memoriasNoFrio: OBS.memoriasNoFrio || 0, frio: FRIO?.estatisticas() || null } : {}), ...(OBS.retomadaEm != null ? { retomadaEm: OBS.retomadaEm } : {}), checkpoints: OBS.checkpoints || 0, ...(opcoes.auditarFontes ? { fontes: FONTES } : {}) };
   const multiverso = VIAJ ? { viajante: VIAJ.identidade.nome, origem: VIAJ.origem.nome, destino: U.nome, relatorio: VIAJ.relatorio } : null;
   const canone = { ...avaliarCanone(U.eventosCanonicos, capitulos, { nivel: NIVEL_CANONE }), inseridosNoPlano: CANONE_PLANO.inseridos };
+  for (const x of capitulos) if (x.frioCap) { Object.assign(x, FRIO.ler('cap', x.numero)); delete x.frioCap; } // v4.12: o resumo final volta inteiro
   const saida = { universo: U.nome, universoId: U.id, versaoPacote: U.versao, multiverso, canone, aprendizado, criatividade, observabilidade, nucleo, memoria, agentes, narrativa, linguagem, critica, rede, metas, capitulos, registro, estado, objetivos, afeto, mundo, narrador, arco, continuidade, personagens: aliases, palavras: capitulos.reduce((s, c) => s + c.palavras, 0) };
   Object.defineProperty(saida, 'nucleoAPI', { value: NUC, enumerable: false });
   Object.defineProperty(saida, 'memoriaAPI', { value: MEM, enumerable: false });

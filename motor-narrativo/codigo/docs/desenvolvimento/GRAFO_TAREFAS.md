@@ -60,11 +60,11 @@ Gerado de `GRAFO_TAREFAS.json` (358 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P01-BUG-034 | Corrigir BUG-034: Avaliadores superficiais e mal calibrados | P0 | 3 | pendente | P00-D | — |
 | P01-BUG-035 | Corrigir BUG-035: Gramática composicional com cobertura parcial | P0 | 3 | pendente | P00-D | — |
 | P01-BUG-036 | Corrigir BUG-036: Evento criado depois da frase | P0 | 3 | pendente | P00-D | — |
-| P01-BUG-031-01 | entidades do núcleo de coisas fora de cena vão para o frio | P0 | 3 | pendente | P00-D | — |
-| P01-BUG-031-02 | relações temporais fechadas saem da RAM | P0 | 3 | pendente | P00-D | — |
-| P01-BUG-031-03 | contagem de uso de moldes com janela e decaimento calibrado | P0 | 4 | pendente | P00-D | — |
+| P01-BUG-031-01 | entidades do núcleo de coisas fora de cena vão para o frio | P0 | 3 | implementada | P00-D | tests/escala/memoria-por-capitulo.test.js › entidades do núcleo de coisas fora de cena vão para o frio |
+| P01-BUG-031-02 | relações temporais fechadas saem da RAM | P0 | 3 | concluida | P00-D | tests/escala/memoria-por-capitulo.test.js › relações temporais fechadas saem da RAM |
+| P01-BUG-031-03 | contagem de uso de moldes com janela e decaimento calibrado | P0 | 4 | implementada | P00-D | tests/escala/memoria-por-capitulo.test.js › contagem de uso de moldes com janela e decaimento calibrado |
 | P01-BUG-031-04 | memória episódica: campos quentes mínimos e índice paginado | P0 | 4 | pendente | P00-D | — |
-| P01-BUG-031-05 | metadados de capítulos, memórias do mundo e planos arquivados | P0 | 3 | pendente | P00-D | — |
+| P01-BUG-031-05 | metadados de capítulos, memórias do mundo e planos arquivados | P0 | 3 | implementada | P00-D | tests/escala/memoria-por-capitulo.test.js › metadados de capítulos, memórias do mundo e planos arquivados |
 | P01-BUG-031-06 | crescimento total abaixo de 3 KB por capítulo | P0 | 2 | pendente | P00-D, P01-BUG-031-01, P01-BUG-031-02, P01-BUG-031-03, P01-BUG-031-04, P01-BUG-031-05 | — |
 
 ## P02

@@ -300,7 +300,7 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
     if (comp === 'tremer a chama' && !i.R.linhagem.includes('luz')) return true; // a flor treme; só a chama precisa estar acesa
     if (comp === 'emitir som' && i.classe === 'luz.eletrica') return podeSer(i, 'zumbir', W2).pode;
     if (comp !== 'mover' && comp !== 'emitir som' && !i.R.linhagem.includes('luz')) return true;
-    const r = podeSer(i, comp, W2); if (!r.pode) { const k = sit.cena + '|' + n.s + '|' + inf; if (!vistosBloq.has(k)) { vistosBloq.add(k); contagem.comportamentosBarrados++; contagem.barradosPorComportamento[r.porque] = (contagem.barradosPorComportamento[r.porque] || 0) + 1; } }
+    const r = podeSer(i, comp, W2); if (!r.pode) { const k = sit.cena + '|' + n.s + '|' + inf; if (vistosBloq.cena !== sit.cena) { vistosBloq.clear(); vistosBloq.cena = sit.cena; } /* v4.12 · BUG-031: a chave tem a cena — as de cenas passadas nunca mais casam */ if (!vistosBloq.has(k)) { vistosBloq.add(k); contagem.comportamentosBarrados++; contagem.barradosPorComportamento[r.porque] = (contagem.barradosPorComportamento[r.porque] || 0) + 1; } }
     return r.pode;
   }
   /** Um personagem pode fazer o que a frase diz? (ferido não corre nem pula; sem energia não luta; morto não fala) */

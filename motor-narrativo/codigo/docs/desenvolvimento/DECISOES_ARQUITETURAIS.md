@@ -43,3 +43,7 @@
 
 41. **SQLite WASM avaliado e não adotado** (v4.10, P02-B-02): números em `docs/benchmarks/armazenamento-sqlite-wasm.md`. O sql.js mantém o banco inteiro na RAM (anula o objetivo do BUG-031); a variante com OPFS exige COOP/COEP, que o GitHub Pages não envia. O frio só de acréscimo é 7× mais rápido na escrita e 5× na leitura e já é síncrono.
 42. **Impressão digital do frio**: o checkpoint guarda o tamanho e um FNV-1a incremental do conteúdo; a retomada recusa arquivo truncado ou trocado com mensagem clara.
+43. **Impressão digital no lugar do texto em contagens** (v4.12): a contagem de uso de moldes só compara igualdade; 52 bits tornam a colisão desprezível e a escolha fica a mesma.
+44. **Somas no lugar de listas para estatísticas do resumo** (v4.12): o ritmo guarda as 60 últimas medidas e acumula o que o resumo calcula sobre a obra inteira.
+45. **Final é final**: objetivo em estado final não muda mais, então tudo o que só servia para acompanhá-lo (relação aberta, projeção, ficha da entidade) pode sair da RAM; fica a chave → id para não quebrar a identidade.
+

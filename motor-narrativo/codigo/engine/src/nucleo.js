@@ -122,7 +122,7 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
   const relacoes = new Map(); // v4.4 · BUG-031: nº da relação → relação (as encerradas há muito saem da memória)
   const idxS = new Map(), idxP = new Map(), idxO = new Map(); const abertaPor = new Map();
   const DURAS = new Set(['vivo', 'ferido', 'existe', 'portador', 'cabe', 'lei']); // v4.10: lei do universo também é impossibilidade // impossibilidades físicas (posse alheia continua aviso)
-  const violacoes = []; const rejeitados = []; // tentativas recusadas pela autoridade do núcleo (não entram no histórico)
+  const violacoes = []; const rejeitados = []; const AUD = { violacoes: 0, rejeitados: 0, porTipo: {}, exemplos: [] }; const entidadesFora = new Map(); // id → nome das entidades arquivadas (objetivos encerrados) // v4.12 · BUG-031: o que já saiu da RAM (contagens e os primeiros exemplos) // tentativas recusadas pela autoridade do núcleo (não entram no histórico)
   const ops = new Map(Object.entries(ACOES)); // operadores conhecidos desta obra (BUG-009)
   let entTx = []; // entidades criadas pela transação aberta (BUG-005: descartar apaga)
   const LEITURA = { set() { throw new TypeError('histórico do núcleo é somente leitura'); }, deleteProperty() { throw new TypeError('histórico do núcleo é somente leitura'); }, defineProperty() { throw new TypeError('histórico do núcleo é somente leitura'); } };
@@ -274,7 +274,13 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
    * arquiva; índices por id/capítulo/entidade passam a cobrir só a janela. Nunca com transação aberta. */
   function paginar(ateCap) {
     if (pend.length) throw new Error('paginação com transação aberta');
+    // v4.12 · BUG-031-05: auditoria (violações e recusas) sai com o histórico — ficam as contagens e os 8 primeiros exemplos;
+    // snapshots anteriores à janela não servem mais à reconstrução (ela precisa do histórico desde o snapshot)
+    let v = 0; while (v < violacoes.length && violacoes[v].instante.cap <= ateCap) v++;
+    for (const x of violacoes.splice(0, v)) { AUD.violacoes++; for (const f of x.falhas) AUD.porTipo[f] = (AUD.porTipo[f] || 0) + 1; if (AUD.exemplos.length < 8) AUD.exemplos.push(x); }
+    let r = 0; while (r < rejeitados.length && rejeitados[r].instante.cap <= ateCap) r++; AUD.rejeitados += r; rejeitados.splice(0, r);
     let n = 0; while (n < log.length && log[n].instante.cap <= ateCap) n++;
+    if (n) { const limite = log[n - 1].seq; for (let k = snapshots.length - 1; k >= 1; k--) if (snapshots[k].seq < limite) snapshots.splice(k, 1); while (snapshots.length > 2) snapshots.splice(1, 1); } // com janela: o snapshot inicial e o último (cada um é uma cópia da projeção inteira)
     if (!n) return [];
     const saem = log.splice(0, n); baseLog += n;
     for (const ev of saem) { evPorId.delete(ev.id); idxCap.delete(ev.instante.cap); }
@@ -284,8 +290,12 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
   /** v4.4 · BUG-031: saem da memória as relações encerradas em capítulos ≤ ateCap e as permanentes (saber, tentar, vínculo)
    * começadas até lá — só consultas de história as liam; ficam as funcionais abertas (podem ser encerradas) e as crenças
    * abertas (podem ser desmentidas). Devolve as que saíram, para quem as arquiva. */
+  const OBJ_FINAIS = new Set(['concluido', 'frustrado', 'abandonado', 'impossivel', 'cumpridoPorOutro', 'substituido', 'alterado', 'cancelado', 'cumprido']);
   function paginarRelacoes(ateCap) {
     const saem = []; for (const [n, r] of relacoes) if (r.fim ? r.fim.cap <= ateCap : (r.inicio.cap <= ateCap && r.p !== 'cre' && !FUNCIONAIS.has(r.p.split('.')[0]))) { relacoes.delete(n); saem.push(r); if (!r.fim) abertasFora++; }
+    // v4.12 · BUG-031-01: objetivo em estado final não muda mais — a relação aberta, a entrada da projeção e a ficha da entidade
+    // saem da RAM (vão na página); fica só a chave → id, para quem citar o objetivo de novo achar a mesma identidade
+    if (!pend.length) for (const [n, r] of relacoes) if (r.p === 'objetivo' && !r.fim && OBJ_FINAIS.has(r.o) && r.inicio.cap <= ateCap) { relacoes.delete(n); saem.push(r); abertasFora++; abertaPor.delete(r.s + '|objetivo'); const e = entidades.get(r.s); if (e) { entidadesFora.set(r.s, e.nome); entidades.delete(r.s); } delete E.objetivos[r.s]; }
     if (saem.length) { const fora = new Set(saem.map((r) => r.id)); for (const idx of [idxS, idxP, idxO]) for (const [k, l] of idx) { const f = l.filter((id) => !fora.has(id)); if (!f.length) idx.delete(k); else if (f.length !== l.length) idx.set(k, f); } }
     return saem;
   }
@@ -304,7 +314,7 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
   }
 
   // ───────── consultas ─────────
-  const nomeDe = (id) => entidades.get(id)?.nome || id;
+  const nomeDe = (id) => entidades.get(id)?.nome || entidadesFora.get(id) || id;
   const acharEnt = (txt, classe) => { const t = String(txt).toLowerCase(); return [...entidades.values()].filter((e) => (!classe || e.classe === classe) && (e.nome.toLowerCase().includes(t) || e.apelidos.some((a) => a.toLowerCase().includes(t)))); };
   const consultas = {
     quemPossui: (obj) => acharEnt(obj, 'objeto').filter((e) => E.posse[e.id]).map((e) => ({ objeto: e.nome, onde: e.lugarInicial || (e.chave.startsWith('obj:') ? e.chave.split(':')[1].split('#')[0] : nomeDe(E.lugarDe[e.id])), dono: nomeDe(E.posse[e.id]) })),
@@ -318,7 +328,7 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
   };
 
   return exporEstado({
-    entidadePorId: (id) => entidades.get(id), pendenteViolado, ultimoPendenteRecusado,
+    entidadePorId: (id) => entidades.get(id) || (entidadesFora.has(id) ? { id, nome: entidadesFora.get(id), classe: 'objetivo', arquivada: true } : undefined), pendenteViolado, ultimoPendenteRecusado,
     // v4.7 · BUG-032: estado físico de uma pessoa (vivo, ferido) como o núcleo o vê agora, contando a transação aberta
     fisicoDe: (k) => fisicoTx(typeof k === 'string' && k.startsWith('ent_') ? k : pers(k)),
     // v4.10 · P03-C-02: estado de uma coisa do mundo (pela instância), com a transação aberta; undefined se o núcleo não sabe
@@ -340,10 +350,10 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
     exportar() {
       const porTipo = { ...contaTipo };
       const porClasse = {}; for (const e of entidades.values()) porClasse[e.classe] = (porClasse[e.classe] || 0) + 1;
-      return { entidades: entidades.size, porClasse, eventos: baseLog + log.length, eventosEmMemoria: log.length, porTipo, relacoes: nRel, relacoesEmMemoria: relacoes.size, relacoesAbertas: abertasFora + [...relacoes.values()].filter((r) => !r.fim).length, snapshots: snapshots.length, violacoes: violacoes.length, violacoesPorTipo: violacoes.reduce((a, v) => { for (const f of v.falhas) a[f] = (a[f] || 0) + 1; return a; }, {}), exemplosViolacao: violacoes.slice(0, 8),
+      return { entidades: entidades.size, porClasse, eventos: baseLog + log.length, eventosEmMemoria: log.length, porTipo, relacoes: nRel, relacoesEmMemoria: relacoes.size, relacoesAbertas: abertasFora + [...relacoes.values()].filter((r) => !r.fim).length, snapshots: snapshots.length, violacoes: AUD.violacoes + violacoes.length, violacoesPorTipo: violacoes.reduce((a, v) => { for (const f of v.falhas) a[f] = (a[f] || 0) + 1; return a; }, { ...AUD.porTipo }), exemplosViolacao: [...AUD.exemplos, ...violacoes].slice(0, 8),
         ultimosEventos: log.slice(-25).map((ev) => ({ id: ev.id, tipo: ev.tipo, cap: ev.instante.cap, agente: nomeDe(ev.agente), papeis: Object.fromEntries(Object.entries(ev.papeis).map(([k, v]) => [k, typeof v === 'string' && v.startsWith('ent_') ? nomeDe(v) : v])), causas: ev.causas, intencao: ev.intencao })) };
     },
-  }, { entidades, porChave, log, contaTipo, snapshots, relacoes, idxS, idxP, idxO, abertaPor, violacoes, rejeitados, ops, EXC, idxCap, idxEnt, evPorId, porInstancia, instDe }, {
+  }, { entidades, porChave, log, contaTipo, snapshots, relacoes, idxS, idxP, idxO, abertaPor, violacoes, rejeitados, AUD, entidadesFora, ops, EXC, idxCap, idxEnt, evPorId, porInstancia, instDe }, {
     baseLog: [() => baseLog, (x) => { baseLog = x; }], abertasFora: [() => abertasFora, (x) => { abertasFora = x; }], nEnt: [() => nEnt, (x) => { nEnt = x; }], nEv: [() => nEv, (x) => { nEv = x; }], nRel: [() => nRel, (x) => { nRel = x; }],
     pend: [() => { if (pend.length) throw new Error('checkpoint com transação aberta no núcleo'); return 0; }, () => { pend = []; }],
     E: [() => E, (x) => { E = x; }], instanteAtual: [() => instanteAtual, (x) => { instanteAtual = x; }], entTx: [() => entTx, (x) => { entTx = x; }],

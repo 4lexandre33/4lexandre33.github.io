@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-14 · v4.12.0 · Especificação mestra v6, incremento 12 (memória por capítulo)
+
+O estado guardado por capítulo caiu de 15,3 para 10,9 KB (−29%) em obras longas com janela de memória: objetivos encerrados, relações antigas, registros de auditoria, resumos de capítulos antigos e contagens de frases saem da memória ou ficam compactos. A obra sai igual. Ainda cresce; o grafo lista o que falta.
+
 ## 2026-12-14 · v4.11.0 · Especificação mestra v6, incremento 11 (estado unificado e mundo concluídos; persistência entre processos)
 
 Objetivos encerrados saem da memória; quem volta à cena recebe o tempo que passou fora; cada universo tem leis que o núcleo faz valer; a verdade do mistério é um pagamento registrado. Uma obra parada pode continuar em outro processo com o mesmo arquivo, e o site guarda o estado no OPFS ou no IndexedDB. O texto das obras não mudou.

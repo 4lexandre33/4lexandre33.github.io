@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.12 · Menos memória por capítulo (especificação mestra v6, incremento 12)
+
+- Em obras longas (com `limites.historicoEmMemoria`), o estado cresce 29% menos por capítulo; a obra sai igual.
+
 ## v4.11 · Leis do universo, tempo fora de cena e retomada entre sessões (especificação mestra v6, incremento 11)
 
 - `universos/<id>/acoes.json` aceita `leis`: proibir uma ação (ninguém ressuscita) ou exigir condições para ela; o núcleo recusa o que a lei proíbe.

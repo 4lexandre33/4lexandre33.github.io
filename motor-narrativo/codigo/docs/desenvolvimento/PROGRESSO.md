@@ -2,6 +2,27 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 12 · 2026-12-14 · v4.12.0 · BUG-031 (caminho crítico): estado por capítulo 15,3 → 10,9 KB
+
+O BUG-031 bloqueia o caminho crítico (P02-B → P04 → P05…). Medido no checkpoint, com janela de memória 6 e frio, entre os capítulos 40 e 99, sem contar o conteúdo do frio (que mora no arquivo): **v4.11: 15,3 KB por capítulo → v4.12: 10,9 KB (−29%)**. A obra continua idêntica com e sem janela, e a retomada também (7 configurações + janela); A/B contra a v4.11: 0/12 obras mudaram.
+
+| Estrutura | v4.11 | v4.12 | O que mudou |
+|---|---|---|---|
+| Relações temporais do núcleo | 0,73 | 0,04 | relação de objetivo encerrado é final: sai com a página |
+| Snapshots + violações + recusas | 0,60 | 0,07 | violações e recusas saem com o histórico (ficam as contagens e os 8 primeiros exemplos); com janela ficam só o snapshot inicial e o último |
+| Entidades do núcleo | 1,28 | 0,35 | objetivo encerrado: entidade, relação aberta e projeção saem (fica o nome, para quem o citar) |
+| Contagem de uso de moldes | 1,45 | 0,87 | frase longa conta pela impressão digital de 52 bits, não pelo texto (mesma escolha) |
+| Metadados de capítulos antigos | 0,70 | 0,30 | título, resumo, funções de Propp e cena central no frio; voltam no resumo final |
+| Medidas de ritmo | 0,30 | 0,10 | ficam as 60 últimas + somas (uniformidade, distância do alvo, padrões repetidos) |
+| Comportamentos barrados | 0,38 | 0 | a chave tem a cena: as de cenas passadas nunca mais casam |
+| Objetivos (lista) | 0,54 | 0 | encerrado sem chave sai inteiro da lista (volta no resumo); contagens por estado mantidas |
+
+**Grafo:** BUG-031-02 concluída; 01, 03 e 05 implementadas (metas ainda não atingidas, registradas na tarefa); 04 e 06 pendentes. O que mais cresce agora: episódios e índice da memória (≈ 1,6 KB/cap), as coisas novas do mundo (≈ 1,4, contando as instâncias que o checkpoint carrega pelo mapa do núcleo) e as memórias do mundo (0,64).
+
+**Defeitos pegos e corrigidos antes de publicar:** a contagem de objetivos fechados no contrato de cena e no resumo passou a contar os que saíram da lista (o teste da janela comparou os contratos e acusou); comentário de linha engolindo código no teste novo.
+
+**Teste novo:** `tests/escala/memoria-por-capitulo.test.js` mede o crescimento por estrutura em 100 capítulos e confere que a janela não muda a obra.
+
 ## Incremento 11 · 2026-12-14 · v4.11.0 · P03-C e P03-D concluídas, persistência entre processos (P02-B)
 
 Seguindo o grafo pelo caminho crítico. Todas as mudanças mantêm o texto das obras idêntico ao da v4.10 (A/B em duas amostras: 0/12 obras mudaram).
