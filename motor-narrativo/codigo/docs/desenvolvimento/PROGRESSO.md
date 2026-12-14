@@ -2,6 +2,18 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 13 · 2026-12-14 · v4.13.0 · BUG-031 (episódios), bases de conhecimento (KB-A) e motor de inferência (P03-F)
+
+**BUG-031 (caminho crítico).**
+- BUG-031-04 implementado: o episódio arquivado (velho, sem pendência, pouco importante e pouco emocional) — estado que não muda mais — sai inteiro para o frio, com as entradas dele no índice invertido; na RAM fica um esqueleto com o que decide "arquivado". A recuperação continua exata, inclusive a consulta com `incluirArquivados`, que lê o frio e recalcula os termos. Teste com 960 episódios: mesmos resultados e notas, −23% em episódios + índice.
+- Medido honestamente: nas obras do piloto quase nenhum episódio fica "arquivado" (importância e emoção altas), então o ganho lá é perto de zero. O que ainda cresce é o **conteúdo** do mundo — coisas citadas em cada lugar, lembranças importantes, episódios relevantes —, fatos que a geração ainda pode usar. Para limitar a RAM, eles precisam ser paginados por lugar e por pessoa e carregados quando voltam à cena: duas subtarefas novas no grafo (BUG-031-07 e 08).
+
+**KB-A concluída.** `tools/desenvolvimento/inventario-bases.mjs` gera `INVENTARIO_BASES.{json,md}`: cada base (léxico, afixos, relações, combinações, n-gramas, dados gerados, universos) com origem, licença, tamanho, linhas, cobertura declarada no cabeçalho e os módulos do motor que a usam. 11 bases, 24,8 MB, nenhuma sem origem, licença ou uso. Isso destrava KB-B, KB-C e KB-D.
+
+**P03-F (motor de inferência), 4 de 5 subtarefas concluídas.** `engine/src/inferencia.js`: fatos como triplas com estatuto (fato, inferência, hipótese, possibilidade); regras de produção como dados, com variáveis; encadeamento para frente até o ponto fixo (com limite de iterações); encadeamento para trás com a árvore de prova (ex.: "quem pode saber do segredo?"); justificativa com premissas em toda conclusão, e conclusão sem premissa é recusada; manutenção de verdade — retirar uma premissa retira, em cascata, só o que dependia dela (o que tem outra justificativa fica). O estatuto da conclusão é o mais fraco das premissas: hipótese nunca vira fato por inferência. `fatosDoNucleo` leva o estado do núcleo para o motor. Falta P03-F-05 por inteiro: o crítico de continuidade ainda não consulta o estatuto das proposições.
+
+**Regressão:** texto idêntico ao da v4.12 (A/B 0/12; retomada idêntica nas 7 configurações e com janela).
+
 ## Incremento 12 · 2026-12-14 · v4.12.0 · BUG-031 (caminho crítico): estado por capítulo 15,3 → 10,9 KB
 
 O BUG-031 bloqueia o caminho crítico (P02-B → P04 → P05…). Medido no checkpoint, com janela de memória 6 e frio, entre os capítulos 40 e 99, sem contar o conteúdo do frio (que mora no arquivo): **v4.11: 15,3 KB por capítulo → v4.12: 10,9 KB (−29%)**. A obra continua idêntica com e sem janela, e a retomada também (7 configurações + janela); A/B contra a v4.11: 0/12 obras mudaram.

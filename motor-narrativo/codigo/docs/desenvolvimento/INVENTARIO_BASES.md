@@ -1,0 +1,31 @@
+# Inventário das bases de conhecimento (KB-A)
+
+Gerado por `tools/desenvolvimento/inventario-bases.mjs` em 2026-12-14. Total: 24.8 MB.
+
+| Arquivo | Tamanho | Linhas | Origem | Licença | Função | Usada no motor por |
+|---|---|---|---|---|---|---|
+| `lexico/afixos.txt` | 588 KB | 27274 | VERO + dicionário de Portugal (UMinho) | LGPLv3/MPL e GPL/LGPL/MPL | regras de flexão e derivação (reconhecer e gerar formas) | engine/src/lexico-grande.js |
+| `lexico/combinacoes.txt` | 14.1 MB | 102901 | UD Portuguese (GSD, Porttinari, PetroGold, PUD, Bosque-Folha) + Machado de Assis (NLTK) — só contagens | CC BY-SA 4.0 / CC BY 4.0; domínio público | combinações sintáticas observadas (verbo-objeto, nome-adjetivo…) | engine/src/combinacoes.js |
+| `lexico/formas.txt` | 0 KB | 1 | gerado por tools/contar-formas.py | derivado das bases acima | total de formas reconhecidas (número) | **não usada pelo motor** |
+| `lexico/lexico.txt` | 3.7 MB | 332694 | VERO (Hunspell pt-BR) + dicionário de Portugal (UMinho) + OpenWordNet-PT | CC BY-SA 4.0 (combinação; verbetes também LGPLv3/MPL) | classe gramatical, sentido, lugar no catálogo do mundo, gênero | engine/src/lexico-grande.js |
+| `lexico/ngramas.txt` | 4.3 MB | 265201 | UD Portuguese + Machado de Assis — só contagens | CC BY-SA 4.0 / CC BY 4.0; domínio público | modelo de trigramas com Kneser-Ney (naturalidade, modelo opcional do site) | engine/src/semantica.js |
+| `lexico/relacoes.txt` | 2.1 MB | 70314 | OpenWordNet-PT + antônimos do WordNet de Princeton | CC BY-SA 4.0 / WordNet License | sinônimos, antônimos, hiperônimos, partes, causa (recuperação e desambiguação) | engine/src/lexico-grande.js |
+| `engine/src/dados/calibracao.js` | 2 KB | 7 | gerado por tools/calibrar.mjs (estragos sintéticos) | próprio | pesos calibrados do avaliador | engine/src/index.js, engine/src/obra.js |
+| `engine/src/dados/colocacoes.js` | 33 KB | 5 | gerado de lexico/combinacoes.txt por tools/construir-colocacoes.mjs | derivado (só contagens) | colocações verbo→objeto com logDice; sentido típico de objetos | engine/src/estaticos.js, engine/src/obra.js, engine/src/semantica.js |
+| `engine/src/dados/pacotes.js` | 28 KB | 2 | gerado de universos/<id>/*.json por tools/construir-pacotes.mjs | próprio (frases originais) | universos (elenco, lugares, poderes, regras, ações) | engine/src/index.js, engine/src/multiverso.js, engine/src/obra.js, engine/src/seres.js, engine/src/universos.js |
+| `universos/ilhas-de-sal/` | 19 KB | — | escrito para o motor | próprio | pacote de universo (11 arquivos: acoes, cronologia, entidades, eventos-canonicos, faccoes, lugares, manifesto, personagens, poderes, regras, vocabulario) | engine/src/dados/pacotes.js |
+| `universos/jujutsu/` | 20 KB | — | escrito para o motor | próprio | pacote de universo (11 arquivos: acoes, cronologia, entidades, eventos-canonicos, faccoes, lugares, manifesto, personagens, poderes, regras, vocabulario) | engine/src/dados/pacotes.js |
+
+## Cobertura declarada nos cabeçalhos
+
+- `lexico/afixos.txt`: afixos-motor-narrativo 2
+- `lexico/combinacoes.txt`: combinacoes-motor-narrativo 1 · ud_frases 77491 · ud_palavras 1571170 · machado_palavras 2339856 · lemas 18205 · pares 269702 · sentidos 135
+- `lexico/lexico.txt`: lexico-motor-narrativo 2 · formas 10731948 · formas_total 54225151
+- `lexico/ngramas.txt`: ngramas-motor-narrativo 1 · frases 274859 · palavras 4449362
+- `lexico/relacoes.txt`: relacoes-motor-narrativo 1 · palavras 35206
+- `universos/ilhas-de-sal/`: arquivos 11
+- `universos/jujutsu/`: arquivos 11
+
+## Pendências
+
+- nenhuma: toda base tem origem, licença e uso no motor

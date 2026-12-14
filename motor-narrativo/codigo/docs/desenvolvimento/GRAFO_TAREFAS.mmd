@@ -87,7 +87,7 @@ flowchart TD
   P13_C["P13-C<br/>Importação de premissas"]:::pen
   P13_D["P13-D<br/>Multiverso completo (inventário e objetivos infl"]:::pen
   P13_E["P13-E<br/>Cânone e divergências com recálculo"]:::pen
-  KB_A["KB-A<br/>Auditoria das bases existentes"]:::pen
+  KB_A["KB-A<br/>Auditoria das bases existentes"]:::ok
   KB_B["KB-B<br/>Recursos linguísticos"]:::pen
   KB_C["KB-C<br/>Recursos semânticos"]:::pen
   KB_D["KB-D<br/>Bibliotecas narratológicas"]:::pen
@@ -185,11 +185,11 @@ flowchart TD
   P03_E_05["P03-E-05<br/>prazos, compromissos e efeitos temporários"]:::pen
   P03_E_06["P03-E-06<br/>custo e duração dos operadores consumidos pelo t"]:::pen
   P03_E_07["P03-E-07<br/>tempo da história separado do tempo do discurso"]:::pen
-  P03_F_01["P03-F-01<br/>regras de produção com encadeamento para frente"]:::pen
-  P03_F_02["P03-F-02<br/>encadeamento para trás para perguntas"]:::pen
-  P03_F_03["P03-F-03<br/>justificativa, premissas e dependências em cada "]:::pen
-  P03_F_04["P03-F-04<br/>manutenção de verdade: retirar premissa retira c"]:::pen
-  P03_F_05["P03-F-05<br/>distinção fato confirmado, inferência, hipótese "]:::pen
+  P03_F_01["P03-F-01<br/>regras de produção com encadeamento para frente"]:::ok
+  P03_F_02["P03-F-02<br/>encadeamento para trás para perguntas"]:::ok
+  P03_F_03["P03-F-03<br/>justificativa, premissas e dependências em cada "]:::ok
+  P03_F_04["P03-F-04<br/>manutenção de verdade: retirar premissa retira c"]:::ok
+  P03_F_05["P03-F-05<br/>distinção fato confirmado, inferência, hipótese "]:::imp
   P03_G_01["P03-G-01<br/>cena planejada como eventos antes de qualquer fr"]:::pen
   P03_G_02["P03-G-02<br/>realização textual a partir dos eventos planejad"]:::pen
   P03_G_03["P03-G-03<br/>verificação de correspondência texto × eventos"]:::pen
@@ -326,7 +326,7 @@ flowchart TD
   P13_D_01["P13-D-01<br/>inventário e objetivos importados influenciam ce"]:::pen
   P13_D_02["P13-D-02<br/>compatibilidade e conversão entre universos"]:::pen
   P13_E_01["P13-E-01<br/>eventos canônicos com dependências"]:::pen
-  KB_A_01["KB-A-01<br/>inventário das bases com origem, licença e cober"]:::pen
+  KB_A_01["KB-A-01<br/>inventário das bases com origem, licença e cober"]:::ok
   KB_B_01["KB-B-01<br/>valência e frames verbais a partir das bases exi"]:::pen
   KB_C_01["KB-C-01<br/>relações conceituais integradas à recuperação e "]:::pen
   KB_D_01["KB-D-01<br/>bibliotecas de situações, conflitos e dilemas co"]:::pen
@@ -359,9 +359,11 @@ flowchart TD
   P01_BUG_031_01["P01-BUG-031-01<br/>entidades do núcleo de coisas fora de cena vão p"]:::imp
   P01_BUG_031_02["P01-BUG-031-02<br/>relações temporais fechadas saem da RAM"]:::ok
   P01_BUG_031_03["P01-BUG-031-03<br/>contagem de uso de moldes com janela e decaiment"]:::imp
-  P01_BUG_031_04["P01-BUG-031-04<br/>memória episódica: campos quentes mínimos e índi"]:::pen
+  P01_BUG_031_04["P01-BUG-031-04<br/>memória episódica: campos quentes mínimos e índi"]:::imp
   P01_BUG_031_05["P01-BUG-031-05<br/>metadados de capítulos, memórias do mundo e plan"]:::imp
   P01_BUG_031_06["P01-BUG-031-06<br/>crescimento total abaixo de 3 KB por capítulo"]:::pen
+  P01_BUG_031_07["P01-BUG-031-07<br/>inventário de lugares fora de cena no frio, carr"]:::pen
+  P01_BUG_031_08["P01-BUG-031-08<br/>lembranças e episódios importantes com índice po"]:::pen
   P00_A --> P00_B
   P00_A --> P00_C
   P00_C --> P00_D
@@ -796,6 +798,8 @@ flowchart TD
   P01_BUG_031_04 --> P01_BUG_031
   P01_BUG_031_05 --> P01_BUG_031
   P01_BUG_031_06 --> P01_BUG_031
+  P01_BUG_031_07 --> P01_BUG_031
+  P01_BUG_031_08 --> P01_BUG_031
   P00_D --> P01_BUG_032
   P00_D --> P01_BUG_033
   P00_D --> P01_BUG_034
@@ -1210,3 +1214,7 @@ flowchart TD
   P01_BUG_031_03 --> P01_BUG_031_06
   P01_BUG_031_04 --> P01_BUG_031_06
   P01_BUG_031_05 --> P01_BUG_031_06
+  P01_BUG_031_07 --> P01_BUG_031_06
+  P01_BUG_031_08 --> P01_BUG_031_06
+  P00_D --> P01_BUG_031_07
+  P00_D --> P01_BUG_031_08

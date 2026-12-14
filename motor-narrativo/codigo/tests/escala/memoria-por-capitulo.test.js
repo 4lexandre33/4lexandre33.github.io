@@ -22,3 +22,20 @@ describe('BUG-031: memória por capítulo', () => {
   it('crescimento total (sem o conteúdo do frio) caiu em relação à v4.11 (15,3 KB/cap)', () => { const t = Object.entries(cresc).filter(([k]) => !k.startsWith('FRIO.')).reduce((a, [, v]) => a + v, 0); expect(t).toBeLessThan(11.5); });
   it('metadados de capítulos, memórias do mundo e planos arquivados', () => { expect(kb('OBRA.capitulos')).toBeLessThan(0.45); expect(kb('NI.ritmo')).toBeLessThan(0.15); /* enche até 60 e para */ expect(kb('MW.vistosBloq')).toBeLessThan(0.05); expect(kb('E.O')).toBeLessThan(0.3); });
 });
+
+import { criarMemoria } from '../../engine/src/memoria.js';
+import { criarFrio } from '../../engine/src/frio.js';
+describe('BUG-031-04: episódios arquivados saem inteiros para o frio', () => {
+  it('memória episódica: campos quentes mínimos e índice paginado', () => {
+    const montar = (frio) => { const M = criarMemoria({ frio }); let x = 7; const r = () => ((x = (x * 48271) % 2147483647) / 2147483647);
+      const pal = ['espada', 'chuva', 'templo', 'mestre', 'rio', 'segredo', 'pacto', 'lanterna', 'ponte', 'corvo'];
+      for (let c = 1; c <= 80; c++) { M.definirTrabalho({ cap: c }); for (let k = 0; k < 6; k++) M.gravar(['G', 'B'][k % 2], { cap: c, oque: `${pal[Math.floor(r() * 10)]} e ${pal[Math.floor(r() * 10)]}`, resultado: r() < 0.5 ? 'sim' : 'nao', lugar: pal[k], importancia: r() < 0.7 ? 0.3 : 0.8, emo: r() < 0.7 ? 0.2 : 0.9, pendente: r() < 0.05 }); if (frio) M.esfriar(c - 2); }
+      return M; };
+    const quente = montar(null), fria = montar(criarFrio());
+    const arq = fria.episodios.filter((e) => e.arq).length; expect(arq).toBeGreaterThan(50);
+    const ix = (m) => JSON.stringify([...m._estado().pinos.indice].map(([d, t]) => [d, [...t].map(([w, p]) => [w, [...p]])])).length; const tamQ = JSON.stringify(quente.episodios).length + ix(quente), tamF = JSON.stringify(fria.episodios).length + ix(fria);
+    expect(tamF).toBeLessThan(tamQ * 0.8); // medido: −23% neste cenário (episódios + índice)
+    for (const ctx of [{ texto: 'espada templo' }, { texto: 'corvo segredo', lugar: 'rio' }, { texto: 'chuva', incluirArquivados: true }, { texto: 'pacto ponte mestre', incluirArquivados: true }])
+      for (const d of ['G', 'B']) { const a = quente.recuperar(d, { cap: 80, ...ctx }, { limite: 6 }), b = fria.recuperar(d, { cap: 80, ...ctx }, { limite: 6 }); expect(b.map((x) => [x.ep.idx, x.R])).toEqual(a.map((x) => [x.ep.idx, x.R])); expect(b.map((x) => x.ep.oque)).toEqual(a.map((x) => x.ep.oque)); }
+  });
+});

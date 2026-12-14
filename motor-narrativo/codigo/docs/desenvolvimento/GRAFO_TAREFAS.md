@@ -1,8 +1,8 @@
 # Grafo de tarefas
 
-Gerado de `GRAFO_TAREFAS.json` (358 tarefas). Diagrama completo em `GRAFO_TAREFAS.mmd`. Estados: pendente, pronta, em_implementacao, implementada, integrada, em_validacao, validada, concluida, bloqueada, falhou, requer_correcao, requer_migracao, requer_integracao, regressao_detectada, reaberta.
+Gerado de `GRAFO_TAREFAS.json` (360 tarefas). Diagrama completo em `GRAFO_TAREFAS.mmd`. Estados: pendente, pronta, em_implementacao, implementada, integrada, em_validacao, validada, concluida, bloqueada, falhou, requer_correcao, requer_migracao, requer_integracao, regressao_detectada, reaberta.
 
-110 macrotarefas, 212 subtarefas e 36 correções de defeito. Cada tarefa tem descrição, prioridade, requisitos, dependências, invariantes, critérios de aceitação, testes obrigatórios, riscos, migração, rollback e complexidade (seção 6); o detalhe das subtarefas abertas está no fim deste arquivo.
+110 macrotarefas, 214 subtarefas e 36 correções de defeito. Cada tarefa tem descrição, prioridade, requisitos, dependências, invariantes, critérios de aceitação, testes obrigatórios, riscos, migração, rollback e complexidade (seção 6); o detalhe das subtarefas abertas está no fim deste arquivo.
 
 ## P00
 
@@ -54,7 +54,7 @@ Gerado de `GRAFO_TAREFAS.json` (358 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P01-BUG-028 | Corrigir BUG-028: Saturação de padrões ao longo dos capítulos | P0 | 3 | pendente | P00-D | — |
 | P01-BUG-029 | Corrigir BUG-029: Recuperação e ordenação integral de episódios | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-029; tests/propriedades/recuperacao.test.js › dá exatamente o mesmo Top-K da varredura completa (sementes, pesos, filtros e revisões variados); tests/propriedades/recuperacao.test.js › com muitos episódios, pontua uma fração pequena e responde mais rápido que a varredura |
 | P01-BUG-030 | Corrigir BUG-030: Retomada por regeneração integral | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-030 retomada sem regenerar capítulos anteriores; tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores; tests/persistencia/checkpoint.test.js › retomarObra usa o checkpoint do salvo; checkpoint que não bate com o salvo é recusado |
-| P01-BUG-031 | Corrigir BUG-031: Crescimento contínuo do heap | P0 | 19 | em_implementacao | P00-D, P01-BUG-031-01, P01-BUG-031-02, P01-BUG-031-03, P01-BUG-031-04, P01-BUG-031-05, P01-BUG-031-06 | tests/adversariais/defeitos-v4-arquiteturais.test.js › P02-B parcial: janela de memória — histórico, relações, grafo causal, capítulos, crítica e contratos saem da RAM; obra e resumo idênticos; tests/persistencia/frio.test.js › obra com janela e frio em arquivo: texto idêntico, episódios e memórias antigas fora da RAM, retomada idêntica com o mesmo arquivo |
+| P01-BUG-031 | Corrigir BUG-031: Crescimento contínuo do heap | P0 | 29 | em_implementacao | P00-D, P01-BUG-031-01, P01-BUG-031-02, P01-BUG-031-03, P01-BUG-031-04, P01-BUG-031-05, P01-BUG-031-06, P01-BUG-031-07, P01-BUG-031-08 | tests/adversariais/defeitos-v4-arquiteturais.test.js › P02-B parcial: janela de memória — histórico, relações, grafo causal, capítulos, crítica e contratos saem da RAM; obra e resumo idênticos; tests/persistencia/frio.test.js › obra com janela e frio em arquivo: texto idêntico, episódios e memórias antigas fora da RAM, retomada idêntica com o mesmo arquivo |
 | P01-BUG-032 | Corrigir BUG-032: Múltiplas representações mutáveis do mundo | P0 | 3 | concluida | P00-D | tests/integracao/contratos.test.js › estado físico e relações dos personagens não divergem do núcleo (vistas, não cópias); tests/integracao/contratos.test.js › posse: o mundo lê o núcleo, e mesmo o modo antigo (campo do mundo) não diverge depois da correção da identidade; tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-032 uma só fonte autoritativa do mundo (físico, relações, posse, local, conhecimento e coisas conferidos contra o núcleo); tests/integracao/contratos.test.js › descartar uma transação não faz uma instância do mundo herdar a entidade de outra |
 | P01-BUG-033 | Corrigir BUG-033: Ritmo global periódico | P0 | 3 | pendente | P00-D | — |
 | P01-BUG-034 | Corrigir BUG-034: Avaliadores superficiais e mal calibrados | P0 | 3 | pendente | P00-D | — |
@@ -63,9 +63,11 @@ Gerado de `GRAFO_TAREFAS.json` (358 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P01-BUG-031-01 | entidades do núcleo de coisas fora de cena vão para o frio | P0 | 3 | implementada | P00-D | tests/escala/memoria-por-capitulo.test.js › entidades do núcleo de coisas fora de cena vão para o frio |
 | P01-BUG-031-02 | relações temporais fechadas saem da RAM | P0 | 3 | concluida | P00-D | tests/escala/memoria-por-capitulo.test.js › relações temporais fechadas saem da RAM |
 | P01-BUG-031-03 | contagem de uso de moldes com janela e decaimento calibrado | P0 | 4 | implementada | P00-D | tests/escala/memoria-por-capitulo.test.js › contagem de uso de moldes com janela e decaimento calibrado |
-| P01-BUG-031-04 | memória episódica: campos quentes mínimos e índice paginado | P0 | 4 | pendente | P00-D | — |
+| P01-BUG-031-04 | memória episódica: campos quentes mínimos e índice paginado | P0 | 4 | implementada | P00-D | tests/escala/memoria-por-capitulo.test.js › memória episódica: campos quentes mínimos e índice paginado |
 | P01-BUG-031-05 | metadados de capítulos, memórias do mundo e planos arquivados | P0 | 3 | implementada | P00-D | tests/escala/memoria-por-capitulo.test.js › metadados de capítulos, memórias do mundo e planos arquivados |
-| P01-BUG-031-06 | crescimento total abaixo de 3 KB por capítulo | P0 | 2 | pendente | P00-D, P01-BUG-031-01, P01-BUG-031-02, P01-BUG-031-03, P01-BUG-031-04, P01-BUG-031-05 | — |
+| P01-BUG-031-06 | crescimento total abaixo de 3 KB por capítulo | P0 | 2 | pendente | P00-D, P01-BUG-031-01, P01-BUG-031-02, P01-BUG-031-03, P01-BUG-031-04, P01-BUG-031-05, P01-BUG-031-07, P01-BUG-031-08 | — |
+| P01-BUG-031-07 | inventário de lugares fora de cena no frio, carregado ao voltar | P0 | 5 | pendente | P00-D | — |
+| P01-BUG-031-08 | lembranças e episódios importantes com índice por lugar e pessoa no frio | P0 | 5 | pendente | P00-D | — |
 
 ## P02
 
@@ -125,11 +127,11 @@ Gerado de `GRAFO_TAREFAS.json` (358 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P03-E-05 | prazos, compromissos e efeitos temporários | P0 | 2 | pendente | P03-D, P03-E-03 | — |
 | P03-E-06 | custo e duração dos operadores consumidos pelo tempo e pela energia | P0 | 3 | pendente | P03-D, P03-E-03 | — |
 | P03-E-07 | tempo da história separado do tempo do discurso | P0 | 3 | pendente | P03-D, P03-E-03 | — |
-| P03-F-01 | regras de produção com encadeamento para frente | P0 | 3 | pendente | P03-A, P03-D | — |
-| P03-F-02 | encadeamento para trás para perguntas | P0 | 3 | pendente | P03-A, P03-D | — |
-| P03-F-03 | justificativa, premissas e dependências em cada inferência | P0 | 2 | pendente | P03-A, P03-D, P03-F-01 | — |
-| P03-F-04 | manutenção de verdade: retirar premissa retira conclusões | P0 | 3 | pendente | P03-A, P03-D, P03-F-03 | — |
-| P03-F-05 | distinção fato confirmado, inferência, hipótese e possibilidade | P0 | 2 | pendente | P03-A, P03-D, P03-F-03 | — |
+| P03-F-01 | regras de produção com encadeamento para frente | P0 | 3 | concluida | P03-A, P03-D | tests/integracao/inferencia.test.js › regras de produção com encadeamento para frente |
+| P03-F-02 | encadeamento para trás para perguntas | P0 | 3 | concluida | P03-A, P03-D | tests/integracao/inferencia.test.js › encadeamento para trás para perguntas |
+| P03-F-03 | justificativa, premissas e dependências em cada inferência | P0 | 2 | concluida | P03-A, P03-D, P03-F-01 | tests/integracao/inferencia.test.js › justificativa, premissas e dependências em cada inferência |
+| P03-F-04 | manutenção de verdade: retirar premissa retira conclusões | P0 | 3 | concluida | P03-A, P03-D, P03-F-03 | tests/integracao/inferencia.test.js › manutenção de verdade: retirar premissa retira conclusões |
+| P03-F-05 | distinção fato confirmado, inferência, hipótese e possibilidade | P0 | 2 | implementada | P03-A, P03-D, P03-F-03 | tests/integracao/inferencia.test.js › distinção fato confirmado, inferência, hipótese e possibilidade |
 | P03-G-01 | cena planejada como eventos antes de qualquer frase | P0 | 5 | pendente | P03-C, P03-D, P03-E, P03-F | — |
 | P03-G-02 | realização textual a partir dos eventos planejados | P0 | 5 | pendente | P03-C, P03-D, P03-E, P03-F, P03-G-01 | — |
 | P03-G-03 | verificação de correspondência texto × eventos | P0 | 3 | pendente | P03-C, P03-D, P03-E, P03-F, P03-G-02 | — |
@@ -379,12 +381,12 @@ Gerado de `GRAFO_TAREFAS.json` (358 tarefas). Diagrama completo em `GRAFO_TAREFA
 
 | ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
 |---|---|---|---|---|---|---|
-| KB-A | Auditoria das bases existentes | P2 | 2 | pendente | P00-A, KB-A-01 | — |
+| KB-A | Auditoria das bases existentes | P2 | 2 | concluida | P00-A, KB-A-01 | tests/integracao/bases.test.js › inventário das bases com origem, licença e cobertura |
 | KB-B | Recursos linguísticos | P2 | 3 | pendente | KB-A, P09-A, KB-B-01 | — |
 | KB-C | Recursos semânticos | P2 | 3 | pendente | KB-A, P03-A, KB-C-01 | — |
 | KB-D | Bibliotecas narratológicas | P2 | 3 | pendente | KB-A, P07-A, KB-D-01 | — |
 | KB-E | Pipeline de conhecimento | P2 | 3 | pendente | KB-B, KB-C, KB-D, KB-E-01 | — |
-| KB-A-01 | inventário das bases com origem, licença e cobertura | P2 | 2 | pendente | P00-A | — |
+| KB-A-01 | inventário das bases com origem, licença e cobertura | P2 | 2 | concluida | P00-A | tests/integracao/bases.test.js › inventário das bases com origem, licença e cobertura |
 | KB-B-01 | valência e frames verbais a partir das bases existentes | P2 | 3 | pendente | KB-A, P09-A | — |
 | KB-C-01 | relações conceituais integradas à recuperação e à desambiguação | P2 | 3 | pendente | KB-A, P03-A | — |
 | KB-D-01 | bibliotecas de situações, conflitos e dilemas com pré-condições | P2 | 3 | pendente | KB-A, P07-A | — |
@@ -570,23 +572,23 @@ Gerado de `GRAFO_TAREFAS.json` (358 tarefas). Diagrama completo em `GRAFO_TAREFA
 
 ## P03-F · Inferência com justificativa e manutenção de verdade
 
-- **P03-F-01** regras de produção com encadeamento para frente _(pendente, P0, complexidade 3)_
+- **P03-F-01** regras de produção com encadeamento para frente _(concluida, P0, complexidade 3)_
   - aceita quando: fato novo dispara regras até o ponto fixo; limite de iterações e detecção de ciclo
   - teste: `tests/integracao/inferencia.test.js › regras de produção com encadeamento para frente`
   - depende de: P03-A, P03-D
-- **P03-F-02** encadeamento para trás para perguntas _(pendente, P0, complexidade 3)_
+- **P03-F-02** encadeamento para trás para perguntas _(concluida, P0, complexidade 3)_
   - aceita quando: "quem pode saber X?" respondido com a cadeia de justificativas
   - teste: `tests/integracao/inferencia.test.js › encadeamento para trás para perguntas`
   - depende de: P03-A, P03-D
-- **P03-F-03** justificativa, premissas e dependências em cada inferência _(pendente, P0, complexidade 2)_
+- **P03-F-03** justificativa, premissas e dependências em cada inferência _(concluida, P0, complexidade 2)_
   - aceita quando: toda conclusão tem premissas consultáveis; conclusão sem premissa é recusada
   - teste: `tests/integracao/inferencia.test.js › justificativa, premissas e dependências em cada inferência`
   - depende de: P03-A, P03-D, P03-F-01
-- **P03-F-04** manutenção de verdade: retirar premissa retira conclusões _(pendente, P0, complexidade 3)_
+- **P03-F-04** manutenção de verdade: retirar premissa retira conclusões _(concluida, P0, complexidade 3)_
   - aceita quando: desmentir uma premissa derruba as conclusões dependentes e só elas
   - teste: `tests/integracao/inferencia.test.js › manutenção de verdade: retirar premissa retira conclusões`
   - depende de: P03-A, P03-D, P03-F-03
-- **P03-F-05** distinção fato confirmado, inferência, hipótese e possibilidade _(pendente, P0, complexidade 2)_
+- **P03-F-05** distinção fato confirmado, inferência, hipótese e possibilidade _(implementada, P0, complexidade 2)_
   - aceita quando: cada proposição tem estatuto; crítico não trata hipótese como fato
   - teste: `tests/integracao/inferencia.test.js › distinção fato confirmado, inferência, hipótese e possibilidade`
   - depende de: P03-A, P03-D, P03-F-03
@@ -1311,13 +1313,6 @@ Gerado de `GRAFO_TAREFAS.json` (358 tarefas). Diagrama completo em `GRAFO_TAREFA
   - aceita quando: alterar evento canônico recalcula dependentes; grau de fidelidade configurável
   - teste: `tests/integracao/canone.test.js › eventos canônicos com dependências`
   - depende de: P06-C, P13-D, P01-BUG-028
-
-## KB-A · Auditoria das bases existentes
-
-- **KB-A-01** inventário das bases com origem, licença e cobertura _(pendente, P2, complexidade 2)_
-  - aceita quando: cada arquivo de lexico/ com origem, licença, tamanho e uso no motor
-  - teste: `tests/integracao/bases.test.js › inventário das bases com origem, licença e cobertura`
-  - depende de: P00-A
 
 ## KB-B · Recursos linguísticos
 

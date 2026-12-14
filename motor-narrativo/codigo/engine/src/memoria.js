@@ -43,10 +43,24 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
   // emoção, tema…) vai para o armazenamento frio e volta, por leitura síncrona, quando o episódio é devolvido
   const QUENTES = new Set(['dono', 'idx', 'pos', 'cap', 'importancia', 'emo', 'revisoes', 'pendente', 'len', 'lugar', 'com', 'frio']);
   let frioAte = 0;
-  const completo = (e) => (e.frio && frio ? { ...frio.ler('ep', e.idx), ...e } : e);
+  const completo = (e) => (e.arq && frio ? frio.ler('epa', e.idx) : e.frio && frio ? { ...frio.ler('ep', e.idx), ...e } : e);
+  const textoDe = (ep) => [ep.oque, ep.resultado, ep.lugar, ...(ep.com || []), ep.emocao, ep.tema].filter(Boolean).join(' ');
+  // v4.12 · BUG-031-04: episódio arquivado (velho, sem pendência, pouca importância e emoção) nunca entra numa recuperação
+  // comum — e esse estado é permanente, porque esses campos não mudam. Ele sai inteiro (e as entradas dele no índice
+  // invertido) para o frio; fica um esqueleto com o que decide "arquivado" e as contas de acessibilidade. Consultas com
+  // incluirArquivados leem o frio e recalculam a frequência dos termos (o mesmo resultado de antes, mais devagar).
+  let arqPtr = 0;
+  const arquivavel = (e) => !e.pendente && e.importancia < 0.5 && e.emo < 0.6;
   function esfriar(ateCap) {
     if (!frio) return 0; let n = 0;
     for (; frioAte < eps.length && eps[frioAte].cap <= ateCap; frioAte++) { const e = eps[frioAte]; const fria = {}; for (const k of Object.keys(e)) if (!QUENTES.has(k)) { fria[k] = e[k]; delete e[k]; } frio.gravar('ep', e.idx, fria); e.frio = true; n++; }
+    const limite = trabalho.cap - idadeArquivo;
+    for (; arqPtr < frioAte && eps[arqPtr].cap <= limite; arqPtr++) {
+      const e = eps[arqPtr]; if (e.arq || !arquivavel(e)) continue;
+      const full = completo(e); const ix = indice.get(e.dono);
+      for (const w of new Set(termos(textoDe(full)))) { const pw = ix?.get(w); if (!pw) continue; pw.delete(e.idx); if (!pw.size) ix.delete(w); }
+      frio.gravar('epa', e.idx, full); eps[arqPtr] = { dono: e.dono, idx: e.idx, pos: e.pos, cap: e.cap, importancia: e.importancia, emo: e.emo, revisoes: e.revisoes, pendente: false, len: e.len, arq: true };
+    }
     return n;
   }
   const numAcc = (e) => 0.35 + 0.4 * e.importancia + 0.3 * e.emo + 0.1 * e.revisoes;
@@ -96,6 +110,8 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
     if (ix) for (const w of qt) for (const i of ix.get(w)?.keys() || []) comTermo.add(i);
     const sims = new Map(); let maxS = 1e-9; // v6 · BUG-012: sem espalhar 150 mil argumentos
     for (const i of comTermo) { const e = eps[i]; if (!passa(e)) continue; const v = bm25(qt, e, ix); sims.set(i, v); if (v > maxS) maxS = v; }
+    if (contexto.incluirArquivados) for (const i of porDono.get(dono) || []) { const e = eps[i]; if (!e.arq || !passa(e)) continue; // arquivados: termos recalculados do frio
+      const fq = new Map(); for (const w of termos(textoDe(completo(e)))) fq.set(w, (fq.get(w) || 0) + 1); const v = bm25(qt, e, new Map([...fq].map(([w, f]) => [w, new Map([[i, f]])]))); if (v > 0) { sims.set(i, v); if (v > maxS) maxS = v; } }
     const r = []; const visto = new Set();
     const add = (i) => { if (visto.has(i)) return; visto.add(i); const e = eps[i]; if (!passa(e)) return; r.push(pontuar(e, sims.get(i) || 0, maxS)); };
     for (const i of sims.keys()) add(i);

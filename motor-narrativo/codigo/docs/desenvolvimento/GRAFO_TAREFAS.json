@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-14T13:40:29.426Z",
+ "gerado": "2026-12-14T15:44:08.238Z",
  "estados": [
   "pendente",
   "pronta",
@@ -691,6 +691,7 @@
     "P02-B-02",
     "P02-B-03"
    ],
+   "notas": "v4.10: subtarefas concluídas (frio entre processos com impressão digital; SQLite WASM avaliado; checkpoint do site no OPFS ou IndexedDB). Só conclui junto com o BUG-031 (memória que ainda cresce 16,8 KB/cap no checkpoint).",
    "prioridade": "P0",
    "invariantes": [],
    "descricao": "Banco persistente (IndexedDB/OPFS/SQLite/arquivo) — requisitos: ARQUITETURA DE ARMAZENAMENTO HIERÁRQUICO",
@@ -709,8 +710,7 @@
    ],
    "migracao": "formato persistido muda: subir VERSAO_CHECKPOINT e recusar ou migrar o antigo com mensagem clara",
    "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
-   "estimativaComplexidade": 10,
-   "notas": "v4.10: subtarefas concluídas (frio entre processos com impressão digital; SQLite WASM avaliado; checkpoint do site no OPFS ou IndexedDB). Só conclui junto com o BUG-031 (memória que ainda cresce 16,8 KB/cap no checkpoint)."
+   "estimativaComplexidade": 10
   },
   {
    "estado": "validada",
@@ -3989,8 +3989,14 @@
    "estimativaComplexidade": 4
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/bases.test.js › inventário das bases com origem, licença e cobertura",
+     "data": "2026-12-14"
+    }
+   ],
    "id": "KB-A",
    "fase": "KB",
    "titulo": "Auditoria das bases existentes",
@@ -6224,7 +6230,9 @@
     "P01-BUG-031-03",
     "P01-BUG-031-04",
     "P01-BUG-031-05",
-    "P01-BUG-031-06"
+    "P01-BUG-031-06",
+    "P01-BUG-031-07",
+    "P01-BUG-031-08"
    ],
    "pai": "P02-B",
    "requisitos": [
@@ -6234,6 +6242,7 @@
     "tests/adversariais/defeitos-v4.test.js › BUG-031"
    ],
    "arquivosAfetados": [],
+   "notas": "v4.12: 15,3 → 10,9 KB por capítulo (checkpoint, sem o conteúdo do frio; 100 caps, janela 6). Restam: episódios e índice da memória (≈1,6), memórias do mundo (0,64), instâncias do mundo (≈1,4 contando porInstancia e G.MUNDO).",
    "prioridade": "P0",
    "invariantes": [],
    "descricao": "Corrigir BUG-031: Crescimento contínuo do heap — requisitos: Crescimento contínuo do heap",
@@ -6243,7 +6252,9 @@
     "P01-BUG-031-03",
     "P01-BUG-031-04",
     "P01-BUG-031-05",
-    "P01-BUG-031-06"
+    "P01-BUG-031-06",
+    "P01-BUG-031-07",
+    "P01-BUG-031-08"
    ],
    "criteriosAceitacao": [
     "o teste adversarial de BUG-031 deixa de ser it.fails e passa",
@@ -6254,8 +6265,7 @@
    ],
    "migracao": null,
    "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
-   "estimativaComplexidade": 19,
-   "notas": "v4.12: 15,3 → 10,9 KB por capítulo (checkpoint, sem o conteúdo do frio; 100 caps, janela 6). Restam: episódios e índice da memória (≈1,6), memórias do mundo (0,64), instâncias do mundo (≈1,4 contando porInstancia e G.MUNDO)."
+   "estimativaComplexidade": 29
   },
   {
    "estado": "concluida",
@@ -7843,8 +7853,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/inferencia.test.js › regras de produção com encadeamento para frente",
+     "data": "2026-12-14"
+    }
+   ],
    "id": "P03-F-01",
    "fase": "P03",
    "titulo": "regras de produção com encadeamento para frente",
@@ -7878,8 +7894,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/inferencia.test.js › encadeamento para trás para perguntas",
+     "data": "2026-12-14"
+    }
+   ],
    "id": "P03-F-02",
    "fase": "P03",
    "titulo": "encadeamento para trás para perguntas",
@@ -7912,8 +7934,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/inferencia.test.js › justificativa, premissas e dependências em cada inferência",
+     "data": "2026-12-14"
+    }
+   ],
    "id": "P03-F-03",
    "fase": "P03",
    "titulo": "justificativa, premissas e dependências em cada inferência",
@@ -7948,8 +7976,14 @@
    "estimativaComplexidade": 2
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/inferencia.test.js › manutenção de verdade: retirar premissa retira conclusões",
+     "data": "2026-12-14"
+    }
+   ],
    "id": "P03-F-04",
    "fase": "P03",
    "titulo": "manutenção de verdade: retirar premissa retira conclusões",
@@ -7983,8 +8017,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "implementada",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/inferencia.test.js › distinção fato confirmado, inferência, hipótese e possibilidade",
+     "data": "2026-12-14"
+    }
+   ],
    "id": "P03-F-05",
    "fase": "P03",
    "titulo": "distinção fato confirmado, inferência, hipótese e possibilidade",
@@ -8016,7 +8056,8 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 2
+   "estimativaComplexidade": 2,
+   "notas": "v4.13: estatutos (fato, inferência, hipótese, possibilidade) e propagação do mais fraco funcionando; falta o crítico de continuidade consultar o motor de inferência (hoje ele não sabe o estatuto das proposições)."
   },
   {
    "estado": "pendente",
@@ -13078,8 +13119,14 @@
    "estimativaComplexidade": 4
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/bases.test.js › inventário das bases com origem, licença e cobertura",
+     "data": "2026-12-14"
+    }
+   ],
    "id": "KB-A-01",
    "fase": "KB",
    "titulo": "inventário das bases com origem, licença e cobertura",
@@ -14293,8 +14340,14 @@
    "notas": "v4.12: frase longa conta pela impressão digital (52 bits), não pelo texto; 1,45 → 0,87 KB/cap com a mesma escolha. Falta limitar (muda a escolha; precisa de A/B)."
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "implementada",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/escala/memoria-por-capitulo.test.js › memória episódica: campos quentes mínimos e índice paginado",
+     "data": "2026-12-14"
+    }
+   ],
    "id": "P01-BUG-031-04",
    "fase": "P01",
    "titulo": "memória episódica: campos quentes mínimos e índice paginado",
@@ -14324,7 +14377,8 @@
    ],
    "migracao": null,
    "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
-   "estimativaComplexidade": 4
+   "estimativaComplexidade": 4,
+   "notas": "v4.13: episódio arquivado (velho, sem pendência, pouco importante e pouco emocional) sai inteiro para o frio com as entradas do índice; recuperação exata (inclusive com incluirArquivados, que recalcula do frio). −23% num cenário sintético; nas obras do piloto quase nenhum episódio fica \"arquivado\" (importância/emoção altas), então a meta de 0,5 KB/cap depende de BUG-031-08."
   },
   {
    "estado": "implementada",
@@ -14387,7 +14441,9 @@
     "P01-BUG-031-02",
     "P01-BUG-031-03",
     "P01-BUG-031-04",
-    "P01-BUG-031-05"
+    "P01-BUG-031-05",
+    "P01-BUG-031-07",
+    "P01-BUG-031-08"
    ],
    "arquivosAfetados": [],
    "subtarefas": [],
@@ -14405,6 +14461,74 @@
    "migracao": null,
    "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
    "estimativaComplexidade": 2
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P01-BUG-031-07",
+   "fase": "P01",
+   "titulo": "inventário de lugares fora de cena no frio, carregado ao voltar",
+   "descricao": "Corrigir BUG-031: Crescimento contínuo do heap: inventário de lugares fora de cena no frio, carregado ao voltar.",
+   "categoria": "defeito",
+   "tipo": "subtarefa",
+   "prioridade": "P0",
+   "pai": "P01-BUG-031",
+   "requisitos": [
+    "REQ-BUG-031"
+   ],
+   "dependencias": [
+    "P00-D"
+   ],
+   "arquivosAfetados": [],
+   "subtarefas": [],
+   "invariantes": [],
+   "criteriosAceitacao": [
+    "coisas de lugares não visitados há N capítulos fora da RAM",
+    "ao voltar, as mesmas instâncias (mesma identidade no núcleo) e a obra idêntica"
+   ],
+   "testesObrigatorios": [
+    "tests/escala/memoria-por-capitulo.test.js › inventário de lugares fora de cena no frio, carregado ao voltar"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 5
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P01-BUG-031-08",
+   "fase": "P01",
+   "titulo": "lembranças e episódios importantes com índice por lugar e pessoa no frio",
+   "descricao": "Corrigir BUG-031: Crescimento contínuo do heap: lembranças e episódios importantes com índice por lugar e pessoa no frio.",
+   "categoria": "defeito",
+   "tipo": "subtarefa",
+   "prioridade": "P0",
+   "pai": "P01-BUG-031",
+   "requisitos": [
+    "REQ-BUG-031"
+   ],
+   "dependencias": [
+    "P00-D"
+   ],
+   "arquivosAfetados": [],
+   "subtarefas": [],
+   "invariantes": [],
+   "criteriosAceitacao": [
+    "MW.memorias e MEM.eps/indice crescem menos de 0,3 KB/cap",
+    "lembrança escolhida igual à de antes"
+   ],
+   "testesObrigatorios": [
+    "tests/escala/memoria-por-capitulo.test.js › lembranças e episódios importantes com índice por lugar e pessoa no frio"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 5
   }
  ]
 }

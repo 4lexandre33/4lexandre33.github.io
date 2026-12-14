@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-14 · v4.13.0 · Especificação mestra v6, incremento 13 (inferência e bases)
+
+Novo motor de inferência: conclusões com justificativa, perguntas respondidas com a cadeia de provas, e retirar um fato derruba só o que dependia dele; uma suspeita nunca vira fato. Inventário das bases de conhecimento com origem, licença e uso. Episódios antigos e irrelevantes saem inteiros da memória. O texto das obras não mudou.
+
 ## 2026-12-14 · v4.12.0 · Especificação mestra v6, incremento 12 (memória por capítulo)
 
 O estado guardado por capítulo caiu de 15,3 para 10,9 KB (−29%) em obras longas com janela de memória: objetivos encerrados, relações antigas, registros de auditoria, resumos de capítulos antigos e contagens de frases saem da memória ou ficam compactos. A obra sai igual. Ainda cresce; o grafo lista o que falta.

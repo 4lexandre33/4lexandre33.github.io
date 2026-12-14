@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-14T15:30:50.985Z",
+ "gerado": "2026-12-14T15:56:48.616Z",
  "totais": {
-  "modulos": 81,
-  "linhas": 18819,
-  "kb": 1576,
+  "modulos": 82,
+  "linhas": 18935,
+  "kb": 1585,
   "obraKB": 204.3,
   "naGeracao": 49,
   "foraDaGeracao": [
@@ -25,6 +25,7 @@
    "estrutura.js",
    "eventos.js",
    "index.js",
+   "inferencia.js",
    "intencoes.js",
    "leitorseres.js",
    "lexico-grande.js",
@@ -742,8 +743,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 774,
-   "kb": 41.9,
+   "linhas": 775,
+   "kb": 42,
    "exportacoes": 8,
    "imports": [
     "intencoes.js",
@@ -808,6 +809,7 @@
     "nucleo.js",
     "acoes.js",
     "memoria.js",
+    "inferencia.js",
     "memoria.js",
     "agentes.js",
     "narrativa.js",
@@ -840,6 +842,19 @@
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
    "mencoesTeste": 5,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "inferencia.js": {
+   "linhas": 99,
+   "kb": 7.7,
+   "exportacoes": 3,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v4.13 · Motor de inferência com justificativa (P03-F, seção 36 da especificação mestra).",
+   "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
   },
@@ -951,8 +966,8 @@
    "exposto": true
   },
   "memoria.js": {
-   "linhas": 281,
-   "kb": 22.6,
+   "linhas": 297,
+   "kb": 24.4,
    "exportacoes": 9,
    "imports": [
     "serializacao.js"

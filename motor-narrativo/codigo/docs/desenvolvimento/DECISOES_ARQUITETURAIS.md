@@ -46,4 +46,6 @@
 43. **Impressão digital no lugar do texto em contagens** (v4.12): a contagem de uso de moldes só compara igualdade; 52 bits tornam a colisão desprezível e a escolha fica a mesma.
 44. **Somas no lugar de listas para estatísticas do resumo** (v4.12): o ritmo guarda as 60 últimas medidas e acumula o que o resumo calcula sobre a obra inteira.
 45. **Final é final**: objetivo em estado final não muda mais, então tudo o que só servia para acompanhá-lo (relação aberta, projeção, ficha da entidade) pode sair da RAM; fica a chave → id para não quebrar a identidade.
+46. **Estatuto propaga o mais fraco** (v4.13): uma conclusão nunca é mais certa que a premissa menos certa; e nada concluído é "fato confirmado" — só o que o núcleo registrou.
+47. **O que resta do BUG-031 é conteúdo**: depois de tirar o que é derivado ou final, o que cresce são fatos ainda utilizáveis; a solução é paginar por lugar e por pessoa (carregar ao voltar à cena), não esquecer.
 

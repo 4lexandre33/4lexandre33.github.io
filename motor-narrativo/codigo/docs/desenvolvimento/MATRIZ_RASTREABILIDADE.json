@@ -658,9 +658,15 @@
    "P03-C"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/estado-unificado.test.js › conhecimento dos personagens conferido contra o núcleo",
+    "data": "2026-12-14"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-031",
@@ -696,9 +702,15 @@
    "P03-C"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/estado-unificado.test.js › conhecimento dos personagens conferido contra o núcleo",
+    "data": "2026-12-14"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-033",
@@ -734,9 +746,25 @@
    "P03-D"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/simulacao.test.js › mundo executa os verbos pela linguagem de ações",
+    "data": "2026-12-14"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/simulacao.test.js › sistemas de poder declarativos por universo",
+    "data": "2026-12-14"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/simulacao.test.js › cosmologia e dimensões (regras por universo)",
+    "data": "2026-12-14"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-035",
@@ -2544,7 +2572,7 @@
    },
    {
     "tipo": "teste",
-    "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-032 uma só fonte autoritativa do mundo (físico, relações, posse e local conferidos contra o núcleo)",
+    "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-032 uma só fonte autoritativa do mundo (físico, relações, posse, local, conhecimento e coisas conferidos contra o núcleo)",
     "data": "2026-12-14"
    },
    {

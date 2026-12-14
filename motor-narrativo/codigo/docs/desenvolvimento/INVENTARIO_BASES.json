@@ -1,0 +1,230 @@
+{
+ "gerado": "2026-12-14",
+ "bases": [
+  {
+   "arquivo": "lexico/afixos.txt",
+   "bytes": 588428,
+   "linhas": 27274,
+   "origem": "VERO + dicionário de Portugal (UMinho)",
+   "licenca": "LGPLv3/MPL e GPL/LGPL/MPL",
+   "fontesNoArquivo": "VERO (LGPLv3/MPL) e dicionário de Portugal da UMinho (GPL/LGPL/MPL); marcas de Portugal em U+E000",
+   "funcao": "regras de flexão e derivação (reconhecer e gerar formas)",
+   "cobertura": {
+    "afixos-motor-narrativo": "2"
+   },
+   "usadaPor": [
+    "engine/src/lexico-grande.js",
+    "tools/avaliar-camadas.mjs",
+    "tools/avaliar.mjs",
+    "tools/build-site.mjs",
+    "tools/build.mjs",
+    "tools/catalogo.mjs",
+    "tools/construir-combinacoes.mjs",
+    "tools/continuidade.mjs",
+    "tools/estresse.mjs",
+    "tools/estrutura-mao.mjs",
+    "tools/estrutura.mjs"
+   ],
+   "usadaNoMotor": true
+  },
+  {
+   "arquivo": "lexico/combinacoes.txt",
+   "bytes": 14074929,
+   "linhas": 102901,
+   "origem": "UD Portuguese (GSD, Porttinari, PetroGold, PUD, Bosque-Folha) + Machado de Assis (NLTK) — só contagens",
+   "licenca": "CC BY-SA 4.0 / CC BY 4.0; domínio público",
+   "fontesNoArquivo": "UD_Portuguese GSD+Porttinari+PetroGold+PUD+DANTEStocks (CC BY-SA 4.0 / CC BY 4.0), UD_Portuguese-Bosque só Folha (CC BY-SA 4.0), Machado de Assis (domínio público, NLTK). Só contagens.",
+   "funcao": "combinações sintáticas observadas (verbo-objeto, nome-adjetivo…)",
+   "cobertura": {
+    "combinacoes-motor-narrativo": "1",
+    "ud_frases": "77491",
+    "ud_palavras": "1571170",
+    "machado_palavras": "2339856",
+    "lemas": "18205",
+    "pares": "269702",
+    "sentidos": "135"
+   },
+   "usadaPor": [
+    "engine/src/combinacoes.js",
+    "tools/build-site.mjs",
+    "tools/construir-colocacoes.mjs",
+    "tools/construir-combinacoes.mjs"
+   ],
+   "usadaNoMotor": true
+  },
+  {
+   "arquivo": "lexico/formas.txt",
+   "bytes": 9,
+   "linhas": 1,
+   "origem": "gerado por tools/contar-formas.py",
+   "licenca": "derivado das bases acima",
+   "fontesNoArquivo": null,
+   "funcao": "total de formas reconhecidas (número)",
+   "cobertura": {},
+   "usadaPor": [],
+   "usadaNoMotor": false
+  },
+  {
+   "arquivo": "lexico/lexico.txt",
+   "bytes": 3667146,
+   "linhas": 332694,
+   "origem": "VERO (Hunspell pt-BR) + dicionário de Portugal (UMinho) + OpenWordNet-PT",
+   "licenca": "CC BY-SA 4.0 (combinação; verbetes também LGPLv3/MPL)",
+   "fontesNoArquivo": "VERO (LGPLv3/MPL) + OpenWordNet-PT (CC BY-SA 4.0)",
+   "funcao": "classe gramatical, sentido, lugar no catálogo do mundo, gênero",
+   "cobertura": {
+    "lexico-motor-narrativo": "2",
+    "formas": "10731948",
+    "formas_total": "54225151"
+   },
+   "usadaPor": [
+    "engine/src/lexico-grande.js",
+    "tools/avaliar-camadas.mjs",
+    "tools/avaliar.mjs",
+    "tools/build-site.mjs",
+    "tools/build.mjs",
+    "tools/catalogo.mjs",
+    "tools/construir-combinacoes.mjs",
+    "tools/continuidade.mjs",
+    "tools/estresse.mjs",
+    "tools/estrutura-mao.mjs",
+    "tools/estrutura.mjs",
+    "tools/gerar-palavras.mjs"
+   ],
+   "usadaNoMotor": true
+  },
+  {
+   "arquivo": "lexico/ngramas.txt",
+   "bytes": 4266516,
+   "linhas": 265201,
+   "origem": "UD Portuguese + Machado de Assis — só contagens",
+   "licenca": "CC BY-SA 4.0 / CC BY 4.0; domínio público",
+   "fontesNoArquivo": "UD_Portuguese GSD+Porttinari+PetroGold+PUD, Bosque só Folha (CC BY-SA 4.0 / CC BY 4.0); Machado de Assis (domínio público, NLTK). Só contagens.",
+   "funcao": "modelo de trigramas com Kneser-Ney (naturalidade, modelo opcional do site)",
+   "cobertura": {
+    "ngramas-motor-narrativo": "1",
+    "frases": "274859",
+    "palavras": "4449362"
+   },
+   "usadaPor": [
+    "engine/src/semantica.js",
+    "tools/build-site.mjs",
+    "tools/construir-ngramas.mjs"
+   ],
+   "usadaNoMotor": true
+  },
+  {
+   "arquivo": "lexico/relacoes.txt",
+   "bytes": 2083610,
+   "linhas": 70314,
+   "origem": "OpenWordNet-PT + antônimos do WordNet de Princeton",
+   "licenca": "CC BY-SA 4.0 / WordNet License",
+   "fontesNoArquivo": null,
+   "funcao": "sinônimos, antônimos, hiperônimos, partes, causa (recuperação e desambiguação)",
+   "cobertura": {
+    "relacoes-motor-narrativo": "1",
+    "palavras": "35206"
+   },
+   "usadaPor": [
+    "engine/src/lexico-grande.js",
+    "tools/avaliar-camadas.mjs",
+    "tools/avaliar.mjs",
+    "tools/build-site.mjs",
+    "tools/build.mjs",
+    "tools/catalogo.mjs",
+    "tools/continuidade.mjs",
+    "tools/estresse.mjs",
+    "tools/estrutura-mao.mjs",
+    "tools/estrutura.mjs"
+   ],
+   "usadaNoMotor": true
+  },
+  {
+   "arquivo": "engine/src/dados/calibracao.js",
+   "bytes": 2094,
+   "linhas": 7,
+   "origem": "gerado por tools/calibrar.mjs (estragos sintéticos)",
+   "licenca": "próprio",
+   "fontesNoArquivo": null,
+   "funcao": "pesos calibrados do avaliador",
+   "cobertura": {},
+   "usadaPor": [
+    "engine/src/index.js",
+    "engine/src/obra.js",
+    "tools/benchmark.mjs",
+    "tools/calibrar.mjs"
+   ],
+   "usadaNoMotor": true
+  },
+  {
+   "arquivo": "engine/src/dados/colocacoes.js",
+   "bytes": 33144,
+   "linhas": 5,
+   "origem": "gerado de lexico/combinacoes.txt por tools/construir-colocacoes.mjs",
+   "licenca": "derivado (só contagens)",
+   "fontesNoArquivo": null,
+   "funcao": "colocações verbo→objeto com logDice; sentido típico de objetos",
+   "cobertura": {},
+   "usadaPor": [
+    "engine/src/estaticos.js",
+    "engine/src/obra.js",
+    "engine/src/semantica.js",
+    "tools/construir-colocacoes.mjs"
+   ],
+   "usadaNoMotor": true
+  },
+  {
+   "arquivo": "engine/src/dados/pacotes.js",
+   "bytes": 28437,
+   "linhas": 2,
+   "origem": "gerado de universos/<id>/*.json por tools/construir-pacotes.mjs",
+   "licenca": "próprio (frases originais)",
+   "fontesNoArquivo": null,
+   "funcao": "universos (elenco, lugares, poderes, regras, ações)",
+   "cobertura": {},
+   "usadaPor": [
+    "engine/src/index.js",
+    "engine/src/multiverso.js",
+    "engine/src/obra.js",
+    "engine/src/seres.js",
+    "engine/src/universos.js",
+    "tools/construir-pacotes.mjs"
+   ],
+   "usadaNoMotor": true
+  },
+  {
+   "arquivo": "universos/ilhas-de-sal/",
+   "bytes": 18680,
+   "linhas": null,
+   "origem": "escrito para o motor",
+   "licenca": "próprio",
+   "fontesNoArquivo": null,
+   "funcao": "pacote de universo (11 arquivos: acoes, cronologia, entidades, eventos-canonicos, faccoes, lugares, manifesto, personagens, poderes, regras, vocabulario)",
+   "cobertura": {
+    "arquivos": 11
+   },
+   "usadaPor": [
+    "engine/src/dados/pacotes.js"
+   ],
+   "usadaNoMotor": true
+  },
+  {
+   "arquivo": "universos/jujutsu/",
+   "bytes": 20338,
+   "linhas": null,
+   "origem": "escrito para o motor",
+   "licenca": "próprio",
+   "fontesNoArquivo": null,
+   "funcao": "pacote de universo (11 arquivos: acoes, cronologia, entidades, eventos-canonicos, faccoes, lugares, manifesto, personagens, poderes, regras, vocabulario)",
+   "cobertura": {
+    "arquivos": 11
+   },
+   "usadaPor": [
+    "engine/src/dados/pacotes.js"
+   ],
+   "usadaNoMotor": true
+  }
+ ],
+ "totalBytes": 24783331,
+ "problemas": []
+}

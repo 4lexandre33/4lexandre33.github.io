@@ -741,6 +741,7 @@ export { criarMetas, pesoObjetivo, papelDeOposicao, PAPEIS_OPOSICAO, DURABILIDAD
 export { criarNucleo, aplicarEvento, ACOES, consultarNucleo } from './nucleo.js';
 export { OPERADORES, FAMILIAS as FAMILIAS_ACAO, validarOperador, instalarAcoes, operador, executar as executarAcao, realizar as realizarAcao, planejar as planejarAcoes, verboDoMundo, acoesDoPacote, reentrarEmCena } from './acoes.js'; // v4.8 · P03-B: linguagem universal de ações
 export { topK } from './memoria.js';
+export { criarInferencia, fatosDoNucleo, REGRAS_BASE } from './inferencia.js'; // v4.13 · P03-F
 export { criarMemoria, PESOS_RELEVANCIA, PESOS_LEMBRANCA, salvarObra, validarSalvo, retomarObra, hashTexto, VERSAO_SALVO } from './memoria.js';
 export { criarAgentes, planejarGOAP, personalidadeDe, ACOES_AGENTE, TRACOS, NECESSIDADES, DIMENSOES } from './agentes.js';
 export { criarNarrativa, buscarOrdem, pontuarSequencia, alvoTensao, PRECEDE, TENSAO_CENA, TENSAO_ARCO, DIMENSOES_RITMO, TRANSFORMA } from './narrativa.js';

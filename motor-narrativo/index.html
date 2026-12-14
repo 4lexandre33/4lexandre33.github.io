@@ -531,6 +531,7 @@ var MotorNarrativo = (() => {
     PRECEDENCIA: () => PRECEDENCIA,
     PRIMITIVAS: () => PRIMITIVAS,
     PacoteInvalido: () => PacoteInvalido,
+    REGRAS_BASE: () => REGRAS_BASE,
     RELACOES: () => RELACOES,
     RELOGIOS: () => RELOGIOS,
     REQUISITOS: () => REQUISITOS,
@@ -648,6 +649,7 @@ var MotorNarrativo = (() => {
     criarFocalizacao: () => criarFocalizacao,
     criarFrio: () => criarFrio,
     criarGrafoCausal: () => criarGrafoCausal,
+    criarInferencia: () => criarInferencia,
     criarLRU: () => criarLRU,
     criarMemoria: () => criarMemoria,
     criarMetas: () => criarMetas,
@@ -688,6 +690,7 @@ var MotorNarrativo = (() => {
     exportarViajante: () => exportarViajante,
     extrairEventos: () => extrairEventos,
     fabricar: () => fabricar,
+    fatosDoNucleo: () => fatosDoNucleo,
     feminino: () => feminino,
     flexionarComo: () => flexionarComo,
     fraseNumero: () => fraseNumero,
@@ -2313,7 +2316,7 @@ pousar|pardal libélula corvo vespa
       const [g, n] = um(ASSUNTOS[tema] || ASSUNTOS.amizade, "topico" + tema);
       return [tema in ASSUNTOS ? tema : "amizade", n, g];
     }
-    function tentarMoldes(moldes, chave3, ctx, cru = false) {
+    function tentarMoldes(moldes, chave4, ctx, cru = false) {
       const idx = moldes.map((_, i) => i);
       for (let i = idx.length - 1; i > 0; i--) {
         const j = Math.floor(rnd() * (i + 1));
@@ -2851,7 +2854,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.12.0";
+  var VERSAO = "4.13.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -3903,10 +3906,10 @@ pousar|pardal libélula corvo vespa
         s = s.slice(0, -1);
         inferidos++;
       }
-      const chave3 = classe === "P" ? w : w.toLowerCase();
+      const chave4 = classe === "P" ? w : w.toLowerCase();
       const ent = { c: classe, s, i: inf || void 0, f: fl || void 0, m: mu || void 0, g: gen || void 0, n: n3 || void 0, nf: n3f || void 0 };
-      const ja = lex.get(chave3);
-      if (!ja || classe === "V") lex.set(chave3, ent);
+      const ja = lex.get(chave4);
+      if (!ja || classe === "V") lex.set(chave4, ent);
       else if (fl && ja.f !== fl) ja.f = (ja.f || "") + fl;
       if (mu) comMundo++;
       porClasse[classe] = (porClasse[classe] || 0) + 1;
@@ -4332,24 +4335,24 @@ pousar|pardal libélula corvo vespa
   }
   function analisarPalavra(palavra) {
     if (!LEX || !palavra) return null;
-    const chave3 = String(palavra);
-    if (CACHE.has(chave3)) return CACHE.get(chave3);
+    const chave4 = String(palavra);
+    if (CACHE.has(chave4)) return CACHE.get(chave4);
     let r = null;
     if (SFX) {
-      if (/^[A-ZÀ-Ý]/.test(chave3) && LEX.get(chave3)?.c === "P") r = res(chave3, LEX.get(chave3), "nome");
+      if (/^[A-ZÀ-Ý]/.test(chave4) && LEX.get(chave4)?.c === "P") r = res(chave4, LEX.get(chave4), "nome");
       else {
-        const w = chave3.toLowerCase();
+        const w = chave4.toLowerCase();
         let as = analisesDaForma(w);
         if (w.includes("-") && (!as.length || as.every((x) => x.e.c !== "V" || x.flag === null || !CONJ.has(x.flag)))) {
           const rp = analisarComPronome(w);
           if (rp) {
-            CACHE.set(chave3, rp);
+            CACHE.set(chave4, rp);
             return rp;
           }
         } else if (w.includes("-") && as.length) {
           const rp = analisarComPronome(w);
           if (rp) {
-            CACHE.set(chave3, rp);
+            CACHE.set(chave4, rp);
             return rp;
           }
         }
@@ -4361,13 +4364,13 @@ pousar|pardal libélula corvo vespa
         }
       }
     }
-    if (!r) r = analisarHeuristico(chave3);
+    if (!r) r = analisarHeuristico(chave4);
     else if (r.classe === "verbo" && r.traços && /2ª/.test(r.traços.pessoa || "")) {
-      const h = analisarHeuristico(chave3);
+      const h = analisarHeuristico(chave4);
       if (h && h.classe !== "verbo") r = h;
     }
     if (CACHE.size > 5e4) CACHE.clear();
-    CACHE.set(chave3, r);
+    CACHE.set(chave4, r);
     return r;
   }
   var REL = null;
@@ -4426,7 +4429,7 @@ pousar|pardal libélula corvo vespa
     if (a.traços && a.traços.numero === "plural") w = pluralizar(w);
     return w;
   }
-  function palavrasDe(chave3, n = 12) {
+  function palavrasDe(chave32, n = 12) {
     if (!LEX) return [];
     if (!POR_N3) {
       POR_N3 = /* @__PURE__ */ new Map();
@@ -4435,7 +4438,7 @@ pousar|pardal libélula corvo vespa
         POR_N3.get(e.n).push(w);
       }
     }
-    const l = POR_N3.get(chave3) || [];
+    const l = POR_N3.get(chave32) || [];
     const out = [];
     const passo = Math.max(1, Math.floor(l.length / n));
     for (let k = 0; k < l.length && out.length < n; k += passo) out.push(l[k]);
@@ -5352,20 +5355,20 @@ pousar|pardal libélula corvo vespa
       mapa.get(k).push(v);
     };
     let nTermos = 0;
-    for (const [chave3, e] of Object.entries(BIBLIOTECA)) {
+    for (const [chave4, e] of Object.entries(BIBLIOTECA)) {
       const peso = e.peso ?? 1;
       for (const v of lista(e.v)) {
         nTermos++;
-        for (const f of formas(v)) add2(palavras4, f, { chave: chave3, peso, termo: v, verbo: true });
+        for (const f of formas(v)) add2(palavras4, f, { chave: chave4, peso, termo: v, verbo: true });
       }
       for (const p of lista(e.p)) {
         nTermos++;
-        add2(palavras4, p.toLowerCase(), { chave: chave3, peso: peso * 0.8, termo: p });
+        add2(palavras4, p.toLowerCase(), { chave: chave4, peso: peso * 0.8, termo: p });
       }
       for (const l of e.l || []) {
         nTermos++;
         const specs = l.trim().split(/\s+/).map(especificar);
-        const item = { chave: chave3, peso: Math.max(1, peso) * 1.2, specs, termo: l };
+        const item = { chave: chave4, peso: Math.max(1, peso) * 1.2, specs, termo: l };
         if (specs[0].qualquer) locucoesAbertas.push(item);
         else for (const f of specs[0].set) add2(locucoes, f, item);
       }
@@ -5398,9 +5401,9 @@ pousar|pardal libélula corvo vespa
     const porSub = {};
     const achados = [];
     const coberto = /* @__PURE__ */ new Set();
-    const somar = (chave3, peso, termo, tipo, pos) => {
-      porSub[chave3] = (porSub[chave3] || 0) + peso;
-      achados.push({ chave: chave3, termo, peso, tipo, pos });
+    const somar = (chave4, peso, termo, tipo, pos) => {
+      porSub[chave4] = (porSub[chave4] || 0) + peso;
+      achados.push({ chave: chave4, termo, peso, tipo, pos });
     };
     for (let i = 0; i < toks.length; i++) {
       const cands = [...idx.locucoes.get(toks[i].w) || [], ...toks[i].b !== toks[i].w ? idx.locucoes.get(toks[i].b) || [] : [], ...idx.locucoesAbertas];
@@ -5447,8 +5450,8 @@ pousar|pardal libélula corvo vespa
           return;
         }
         if (!a.sentido || a.inferido) return;
-        const chave3 = SENTIDO_PARA_FUNCAO[a.sentido];
-        if (chave3 && (a.codigo === "V" || a.sentido === "noun.feeling")) somar(chave3, 0.5, t2.w, "x", i);
+        const chave4 = SENTIDO_PARA_FUNCAO[a.sentido];
+        if (chave4 && (a.codigo === "V" || a.sentido === "noun.feeling")) somar(chave4, 0.5, t2.w, "x", i);
       });
     }
     for (const ex of extras) {
@@ -5462,8 +5465,8 @@ pousar|pardal libélula corvo vespa
     }
     return { porSub, achados, n3 };
   }
-  function alternativas(chave3, termo, n = 6) {
-    const e = BIBLIOTECA[chave3];
+  function alternativas(chave4, termo, n = 6) {
+    const e = BIBLIOTECA[chave4];
     if (!e) return [];
     const t2 = String(termo).toLowerCase();
     const pool = [
@@ -5966,9 +5969,9 @@ pousar|pardal libélula corvo vespa
     "avaliar.juizo": { positivo: "Juízo positivo", negativo: "Juízo negativo", belo: "Belo", feio: "Feio" },
     "expor.relacao": { parentesco: "Parentesco" }
   };
-  function nome3(chave3) {
-    if (!chave3) return "";
-    const p = chave3.split(".");
+  function nome3(chave4) {
+    if (!chave4) return "";
+    const p = chave4.split(".");
     const t2 = TAXONOMIA3[p[0] + "." + p[1]];
     return t2 && t2[p[2]] || p[2] || "";
   }
@@ -8585,11 +8588,11 @@ N11.extincao 0.5: sumir desaparecer
     const id = { ato: 0, seq: 0, cena: 0, beat: 0 };
     let destinoAnterior = null, objeto = ficha.objeto;
     const transicoes = [...TRANSICOES, ...MAIS_TRANSICOES];
-    const novo = (lst, chave3) => {
-      const l = lst.filter((x2) => !usados.has(chave3 + x2));
-      if (!l.length) for (const x2 of lst) usados.delete(chave3 + x2);
+    const novo = (lst, chave4) => {
+      const l = lst.filter((x2) => !usados.has(chave4 + x2));
+      if (!l.length) for (const x2 of lst) usados.delete(chave4 + x2);
       const x = rnd.escolher(l.length ? l : lst);
-      usados.add(chave3 + x);
+      usados.add(chave4 + x);
       return x;
     };
     const P0 = ficha.papel.P;
@@ -8834,13 +8837,13 @@ N11.extincao 0.5: sumir desaparecer
       const t2 = m.replace(/\{a:\w\}/g, "o").replace(/\{ele:\w\}/g, "ele").replace(/\{P\}/g, nomes[0]).replace(/\{A\}/g, nomes[1]).replace(/\{B\}/g, nomes[2]).replace(/\{M\}/g, nomes[3]).replace(/\{O\}/g, "o " + rnd.escolher(BANCO.objetos)).replace(/\{L2?\}/g, "a " + rnd.escolher(BANCO.lugares));
       return { t: t2, nomes };
     };
-    for (const [chave3, b] of Object.entries(BEATS)) for (const m of b.moldes) for (let k = 0; k < 3; k++) {
+    for (const [chave4, b] of Object.entries(BEATS)) for (const m of b.moldes) for (let k = 0; k < 3; k++) {
       const { t: t2, nomes } = preencherMascarado(m);
-      itens.push({ texto: t2, chave: chave3, mascarar: nomes });
+      itens.push({ texto: t2, chave: chave4, mascarar: nomes });
     }
-    for (const [chave3, lst] of Object.entries(MODELOS_PAPEL)) for (const m of lst) for (let k = 0; k < 2; k++) {
+    for (const [chave4, lst] of Object.entries(MODELOS_PAPEL)) for (const m of lst) for (let k = 0; k < 2; k++) {
       const { t: t2, nomes } = preencherMascarado(m);
-      itens.push({ texto: t2, chave: chave3, mascarar: nomes });
+      itens.push({ texto: t2, chave: chave4, mascarar: nomes });
     }
     for (const linha of VERBOS_OPERACAO.trim().split("\n")) {
       const m = linha.match(/^(N\d+)\.(\w+) [\d.]+: (.+)$/);
@@ -9459,9 +9462,9 @@ N11.extincao 0.5: sumir desaparecer
           if (e < -8) continue;
           const bonus = s === "∅" ? 0 : 0.8 * (TR[mem]?.[s] || 0);
           const m2 = s === "∅" ? mem : s;
-          const chave3 = `${s}|${m2}`;
+          const chave4 = `${s}|${m2}`;
           const total = v + e + bonus;
-          if (!nv.has(chave3) || nv.get(chave3).v < total) nv.set(chave3, { v: total, trilha: [...trilha, s] });
+          if (!nv.has(chave4) || nv.get(chave4).v < total) nv.set(chave4, { v: total, trilha: [...trilha, s] });
         }
       }
       V = new Map([...nv].sort((a, b) => b[1].v - a[1].v).slice(0, 40));
@@ -10468,12 +10471,12 @@ N11.extincao 0.5: sumir desaparecer
       O: comArtigo(perto(["objeto"]) || perto(["natureza"])) || "o objeto"
     };
   }
-  function sugerirInsercao(resultado, i, chave3) {
-    const [n] = chave3.split(".");
+  function sugerirInsercao(resultado, i, chave4) {
+    const [n] = chave4.split(".");
     const ctx = contextoDaCena(resultado, i);
-    const modelos = MODELOS_PAPEL[chave3] || [];
+    const modelos = MODELOS_PAPEL[chave4] || [];
     const preencher2 = (s) => contrair3(s.replace(/\{([ABLO])\}/g, (_, k) => ctx[k])).replace(/^(—\s)?(.)/, (m) => m.toUpperCase());
-    return { chave: chave3, n, papel: nomePapel(n, chave3.split(".")[1]), primitiva: PRIMITIVAS[n]?.nome, contexto: ctx, frases: modelos.map(preencher2) };
+    return { chave: chave4, n, papel: nomePapel(n, chave4.split(".")[1]), primitiva: PRIMITIVAS[n]?.nome, contexto: ctx, frases: modelos.map(preencher2) };
   }
   function inserirDepois(texto, resultado, i, nova) {
     const f = resultado.frases[i];
@@ -11416,16 +11419,16 @@ N11.extincao 0.5: sumir desaparecer
       const v = t2[k];
       return typeof v === "function" ? v.bind(logJanela) : v;
     } });
-    function entidade(chave3, dados = {}) {
-      if (porChave.has(chave3)) {
-        const id2 = porChave.get(chave3);
+    function entidade(chave4, dados = {}) {
+      if (porChave.has(chave4)) {
+        const id2 = porChave.get(chave4);
         if (dados.nome) Object.assign(entidades.get(id2), dados);
         return id2;
       }
       const id = "ent_" + String(++nEnt).padStart(5, "0");
       if (pend.length || emitindoTx) entTx.push(id);
-      entidades.set(id, { id, chave: chave3, classe: dados.classe || chave3.split(":")[0], nome: dados.nome || chave3.split(":").slice(1).join(":"), apelidos: dados.apelidos || [], universo: dados.universo || universo, prototipo: dados.prototipo || null, criadoEm: { ...instanteAtual } });
-      porChave.set(chave3, id);
+      entidades.set(id, { id, chave: chave4, classe: dados.classe || chave4.split(":")[0], nome: dados.nome || chave4.split(":").slice(1).join(":"), apelidos: dados.apelidos || [], universo: dados.universo || universo, prototipo: dados.prototipo || null, criadoEm: { ...instanteAtual } });
+      porChave.set(chave4, id);
       return id;
     }
     let emitindoTx = false;
@@ -12252,7 +12255,7 @@ N11.extincao 0.5: sumir desaparecer
     return f.charAt(0).toUpperCase() + f.slice(1);
   }
   function planejar2(E0, meta, { operadores = OPERADORES.filter((o) => o.categoria !== "composto"), candidatos: candidatos2 = {}, profundidade = 4, limite = 2e4 } = {}) {
-    const chave3 = (E2) => JSON.stringify([E2.local, E2.posse, E2.estado, E2.saber]);
+    const chave4 = (E2) => JSON.stringify([E2.local, E2.posse, E2.estado, E2.saber]);
     const combos = (o) => {
       const papeis = Object.keys(o.papeis).filter((k) => o.papeis[k].obrigatorio);
       let out = [{}];
@@ -12292,7 +12295,7 @@ N11.extincao 0.5: sumir desaparecer
       }
     };
     let fila = [{ E: E0, plano: [] }];
-    const visto = /* @__PURE__ */ new Set([chave3(E0)]);
+    const visto = /* @__PURE__ */ new Set([chave4(E0)]);
     let n = 0;
     for (let d = 0; d < profundidade && fila.length; d++) {
       const prox = [];
@@ -12301,7 +12304,7 @@ N11.extincao 0.5: sumir desaparecer
         if (!o.pre.every((c) => ok(E2, c, papeis))) continue;
         const E22 = structuredClone(E2);
         aplicarEvento(E22, { tipo: o.id, papeis, efeitos: o.efe.map((c) => ({ ...c, sujeito: res2(c.sujeito, papeis), objeto: res2(c.objeto, papeis), valor: res2(c.valor, papeis) })), testemunhas: [] });
-        const k = chave3(E22);
+        const k = chave4(E22);
         if (visto.has(k)) continue;
         visto.add(k);
         const p2 = [...plano, { op: o.id, papeis }];
@@ -12456,11 +12459,11 @@ N11.extincao 0.5: sumir desaparecer
       for (const e of estados) n += this.foraPorEstado?.[e] || 0;
       return n;
     }
-    porChave(chave3) {
-      return this.lista.find((g) => g.chave === chave3 && !FINAIS.has(g.estado));
+    porChave(chave4) {
+      return this.lista.find((g) => g.chave === chave4 && !FINAIS.has(g.estado));
     }
-    existeChave(chave3) {
-      return this.lista.some((g) => g.chave === chave3);
+    existeChave(chave4) {
+      return this.lista.some((g) => g.chave === chave4);
     }
     abertos(filtro = () => true) {
       return this.lista.filter((g) => !FINAIS.has(g.estado) && filtro(g));
@@ -12909,12 +12912,12 @@ N11.extincao 0.5: sumir desaparecer
         const n0 = Math.min(cands.length, inicial);
         for (let i = 0; i < n0; i++) {
           const k = Math.floor(rnd() * cands.length);
-          instanciar(x, cands.splice(k, 1)[0]);
+          instanciar2(x, cands.splice(k, 1)[0]);
         }
       }
       return x;
     }
-    function instanciar(Lx, n, pl = null) {
+    function instanciar2(Lx, n, pl = null) {
       let i = Lx.inv.get(n.s);
       if (!i) {
         const tipos = tiposDe(n);
@@ -12958,7 +12961,7 @@ N11.extincao 0.5: sumir desaparecer
       }
       if (Lx.visitas > 1 && Lx.inv.size < CAP_INV && rnd() < 0.3) {
         const c = nomesDe(L3.amb).filter((n) => !Lx.inv.has(n.s));
-        if (c.length) instanciar(Lx, c[Math.floor(rnd() * c.length)]);
+        if (c.length) instanciar2(Lx, c[Math.floor(rnd() * c.length)]);
       }
       return Lx;
     }
@@ -12998,7 +13001,7 @@ N11.extincao 0.5: sumir desaparecer
       const Lx = L0();
       if (!Lx) return null;
       const nova = !Lx.inv.has(n.s);
-      const i = Lx.inv.get(n.s) || instanciar(Lx, n, plPedido);
+      const i = Lx.inv.get(n.s) || instanciar2(Lx, n, plPedido);
       if (nova) registrarDesfazer(() => {
         if (Lx.inv.get(n.s) === i) Lx.inv.delete(n.s);
       });
@@ -13059,7 +13062,7 @@ N11.extincao 0.5: sumir desaparecer
     function ambientePode(n, inf) {
       const Lx = L0();
       if (!Lx) return true;
-      const i = Lx.inv.get(n.s) || instanciar(Lx, n);
+      const i = Lx.inv.get(n.s) || instanciar2(Lx, n);
       const comp = AMB_COMP[inf];
       if (!comp || !i.R) return !i.estado?.sumiu;
       if (comp === "tremer a chama" && !i.R.linhagem.includes("luz")) return true;
@@ -13350,9 +13353,9 @@ N11.extincao 0.5: sumir desaparecer
       for (const x of lugares.values()) for (const i of x.inv.values()) if (donoDe(i) === id) posses.push(i.s);
       return { tem: { posses, ...extra.tem }, deve: extra.deve || [], precisa: extra.precisa || null, quer: extra.quer || [], lembra: (memorias[id] || []).slice(-8).map((e) => `cap. ${e.cap}, ${e.lugar}: ${e.oque} (${e.resultado || "—"})`), crencas: extra.crencas || [] };
     }
-    function expor2(chave3) {
-      if (leitorSabe.has(chave3)) return false;
-      leitorSabe.add(chave3);
+    function expor2(chave4) {
+      if (leitorSabe.has(chave4)) return false;
+      leitorSabe.add(chave4);
       contagem.exposicoes++;
       return true;
     }
@@ -14189,10 +14192,10 @@ N11.extincao 0.5: sumir desaparecer
       return null;
     }
     const esquemasDe = (filtro = () => true) => prep.filter((p) => filtro(p.meta || {}, p)).map((p) => ({ id: p.id, gen: p.gen, n: p.n, meta: p.meta }));
-    function contar2(chave3) {
+    function contar2(chave4) {
       const por = {};
       for (const p of prep) {
-        const k = chave3 ? p.meta?.[chave3] ?? "—" : p.id;
+        const k = chave4 ? p.meta?.[chave4] ?? "—" : p.id;
         por[k] = (por[k] || 0) + p.n;
       }
       return { total, genericos: prep.length, por };
@@ -14321,9 +14324,9 @@ N11.extincao 0.5: sumir desaparecer
     recrutar: ["mundo", ["idealismo", "contato"]],
     provar: ["mundo", ["idealismo", "poder"]]
   };
-  var serveDe = (chave3) => {
-    if (!chave3) return null;
-    for (const [k, v] of Object.entries(SERVE)) if (chave3 === k || chave3.startsWith(k)) return v;
+  var serveDe = (chave4) => {
+    if (!chave4) return null;
+    for (const [k, v] of Object.entries(SERVE)) if (chave4 === k || chave4.startsWith(k)) return v;
     return null;
   };
   var SER_DO_DESEJO_G = { familia: "proteger", contato: "proteger", romance: "proteger", aceitacao: "proteger", ordem: "proteger", comer: "proteger", tranquilidade: "proteger", independencia: "livre", curiosidade: "livre", vinganca: "livre", idealismo: "livre", poupanca: "livre", poder: "forte", status: "forte", exercicio: "forte", honra: "forte" };
@@ -14971,9 +14974,9 @@ N11.extincao 0.5: sumir desaparecer
       if (g.central) {
         const D2 = DESFECHO_DA_OPERACAO[g.op] || DESFECHO_DA_OPERACAO._;
         T2.push(lim3(esc2(D2[res2] || DESFECHO_DA_OPERACAO._[res2], "des" + g.op + res2).replace("{S}", S).replace("{X}", g.descricao)));
-        const chave3 = "arco" + livro.n + "." + arco.n;
+        const chave4 = "arco" + livro.n + "." + arco.n;
         if (res2 === "sim" || res2 === "simMas") {
-          m.saga.prog[chave3] = (m.saga.prog[chave3] || 0) + 1;
+          m.saga.prog[chave4] = (m.saga.prog[chave4] || 0) + 1;
           arco.k++;
           if (g.op === "enfrentar" && livro.oponente) OB.adaptar(livro.oponente);
         } else if (++arco.falhas >= 4) {
@@ -17352,14 +17355,14 @@ N11.extincao 0.5: sumir desaparecer
       c.morta = real.length === 0;
       return c;
     }
-    function preparar2({ tipo, origem, chave: chave3, relevancia = 0.5, janela, resolucoes = ["paga"], dependencias = [], recuperacao = null, descricao, demanda = null, outro = null }) {
-      if (preps.has(chave3)) return preps.get(chave3);
-      const p = { id: `prep_${String(++prepSeq).padStart(4, "0")}`, tipo, origem, chave: chave3, descricao, relevancia, janela, resolucoes, dependencias, recuperacao, estado: "aberta", demanda, outro, criada: janela[0] };
-      preps.set(chave3, p);
+    function preparar2({ tipo, origem, chave: chave4, relevancia = 0.5, janela, resolucoes = ["paga"], dependencias = [], recuperacao = null, descricao, demanda = null, outro = null }) {
+      if (preps.has(chave4)) return preps.get(chave4);
+      const p = { id: `prep_${String(++prepSeq).padStart(4, "0")}`, tipo, origem, chave: chave4, descricao, relevancia, janela, resolucoes, dependencias, recuperacao, estado: "aberta", demanda, outro, criada: janela[0] };
+      preps.set(chave4, p);
       return p;
     }
-    function pagar(chave3, cap6, como = "paga", detalhe = null) {
-      const p = preps.get(chave3);
+    function pagar(chave4, cap6, como = "paga", detalhe = null) {
+      const p = preps.get(chave4);
       if (p && p.estado === "aberta") {
         p.estado = como;
         p.resolvida = cap6;
@@ -17455,8 +17458,8 @@ N11.extincao 0.5: sumir desaparecer
       if (f.tipo === "pista" || /pista/.test(f.fonte || "")) leitor.pistas.push({ cap: cap6, texto: f.texto.slice(0, 80) });
       if (f.quem) leitor.ultimoVisto.set(f.quem, cap6);
     }
-    const precisaContexto = (chave3, cap6) => {
-      const v = leitor.ultimoVisto.get(chave3);
+    const precisaContexto = (chave4, cap6) => {
+      const v = leitor.ultimoVisto.get(chave4);
       return v != null && cap6 - v > 6;
     };
     const CF = { total: 0, cumpridos: 0, mortas: 0, porTransformacao: {} };
@@ -17731,8 +17734,8 @@ N11.extincao 0.5: sumir desaparecer
             bloqueadas.ciclo++;
             continue;
           }
-          const chave3 = `${r.id}|${alvo}`;
-          if (dedup.has(chave3) && cap6 - dedup.get(chave3) < janelaDedup) {
+          const chave4 = `${r.id}|${alvo}`;
+          if (dedup.has(chave4) && cap6 - dedup.get(chave4) < janelaDedup) {
             bloqueadas.duplicada++;
             continue;
           }
@@ -17741,7 +17744,7 @@ N11.extincao 0.5: sumir desaparecer
             continue;
           }
           if (r.prob != null && rnd() >= r.prob) continue;
-          dedup.set(chave3, cap6);
+          dedup.set(chave4, cap6);
           pendentes.push({ regra: r, alvo, gatilho: e.id, prof: lin.prof + 1, regras: /* @__PURE__ */ new Set([...lin.regras, r.id]), em: cap6 + (r.atraso || 0), desde: cap6 });
         }
       }
@@ -17955,11 +17958,11 @@ N11.extincao 0.5: sumir desaparecer
           } else questoes[k++] = q;
         }
         questoes.length = k;
-        const corta = (l, chave3) => {
+        const corta = (l, chave4) => {
           const n = Math.max(0, l.length - 40);
           let m = 0;
           while (m < n && l[m].cap <= ateCap) m++;
-          QF[chave3] += m;
+          QF[chave4] += m;
           return l.splice(0, m);
         };
         return { questoes: saem, selecoes: corta(selecoes, "nSelecoes"), consequencias: corta(consequencias, "nConsequencias") };
@@ -18223,15 +18226,15 @@ N11.extincao 0.5: sumir desaparecer
       r.historico.push({ cap: cap6, q, dia: r.dia, m: r.m });
       if (r.historico.length > 300) r.historico.shift();
     };
-    r.escolher = (lista5, escolher2, chave3, rnd = Math.random) => {
+    r.escolher = (lista5, escolher2, chave4, rnd = Math.random) => {
       const mesmoDia = lista5.filter((q) => r.cabe(q) && !(MOMENTOS[q]?.dias > 0));
-      if (mesmoDia.length && r.m < 8 && rnd() < 0.8) return escolher2(mesmoDia, chave3 + "m");
-      const q0 = escolher2(lista5, chave3);
+      if (mesmoDia.length && r.m < 8 && rnd() < 0.8) return escolher2(mesmoDia, chave4 + "m");
+      const q0 = escolher2(lista5, chave4);
       if (r.cabe(q0)) return q0;
       r.corrigidas++;
       const mesmo = lista5.filter((q) => r.cabe(q) && !(MOMENTOS[q]?.dias > 0));
       const outro = lista5.filter((q) => MOMENTOS[q]?.dias > 0);
-      return mesmo.length && r.m < 9 ? escolher2(mesmo, chave3 + "c") : escolher2(outro, chave3 + "d");
+      return mesmo.length && r.m < 9 ? escolher2(mesmo, chave4 + "c") : escolher2(outro, chave4 + "d");
     };
     r.viajar = (dist) => {
       r.m += dist * 2;
@@ -19603,7 +19606,10 @@ N11.extincao 0.5: sumir desaparecer
     const TAM_BLOCO = 64;
     const QUENTES = /* @__PURE__ */ new Set(["dono", "idx", "pos", "cap", "importancia", "emo", "revisoes", "pendente", "len", "lugar", "com", "frio"]);
     let frioAte = 0;
-    const completo = (e) => e.frio && frio ? { ...frio.ler("ep", e.idx), ...e } : e;
+    const completo = (e) => e.arq && frio ? frio.ler("epa", e.idx) : e.frio && frio ? { ...frio.ler("ep", e.idx), ...e } : e;
+    const textoDe = (ep) => [ep.oque, ep.resultado, ep.lugar, ...ep.com || [], ep.emocao, ep.tema].filter(Boolean).join(" ");
+    let arqPtr = 0;
+    const arquivavel = (e) => !e.pendente && e.importancia < 0.5 && e.emo < 0.6;
     function esfriar(ateCap) {
       if (!frio) return 0;
       let n = 0;
@@ -19617,6 +19623,21 @@ N11.extincao 0.5: sumir desaparecer
         frio.gravar("ep", e.idx, fria);
         e.frio = true;
         n++;
+      }
+      const limite = trabalho.cap - idadeArquivo;
+      for (; arqPtr < frioAte && eps[arqPtr].cap <= limite; arqPtr++) {
+        const e = eps[arqPtr];
+        if (e.arq || !arquivavel(e)) continue;
+        const full = completo(e);
+        const ix = indice5.get(e.dono);
+        for (const w of new Set(termos(textoDe(full)))) {
+          const pw = ix?.get(w);
+          if (!pw) continue;
+          pw.delete(e.idx);
+          if (!pw.size) ix.delete(w);
+        }
+        frio.gravar("epa", e.idx, full);
+        eps[arqPtr] = { dono: e.dono, idx: e.idx, pos: e.pos, cap: e.cap, importancia: e.importancia, emo: e.emo, revisoes: e.revisoes, pendente: false, len: e.len, arq: true };
       }
       return n;
     }
@@ -19684,6 +19705,17 @@ N11.extincao 0.5: sumir desaparecer
         sims.set(i, v);
         if (v > maxS) maxS = v;
       }
+      if (contexto.incluirArquivados) for (const i of porDono.get(dono2) || []) {
+        const e = eps[i];
+        if (!e.arq || !passa(e)) continue;
+        const fq = /* @__PURE__ */ new Map();
+        for (const w of termos(textoDe(completo(e)))) fq.set(w, (fq.get(w) || 0) + 1);
+        const v = bm25(qt, e, new Map([...fq].map(([w, f]) => [w, /* @__PURE__ */ new Map([[i, f]])])));
+        if (v > 0) {
+          sims.set(i, v);
+          if (v > maxS) maxS = v;
+        }
+      }
       const r = [];
       const visto = /* @__PURE__ */ new Set();
       const add2 = (i) => {
@@ -19736,7 +19768,7 @@ N11.extincao 0.5: sumir desaparecer
       absorver();
       const evs = nucleo.eventosDoCapitulo ? nucleo.eventosDoCapitulo(cap6) : nucleo.eventos.filter((ev) => ev.instante.cap === cap6);
       const nome = (id) => nucleo.entidadePorId(id)?.nome || id;
-      const chave3 = evs.filter((ev) => ["resolver_cena", "consequencia", "ferir", "curar", "mentir", "desmentir", "interferir", "morrer"].includes(ev.tipo) || ev.tipo === "objetivo" && ["concluido", "frustrado", "abandonado"].includes(ev.papeis.estado));
+      const chave4 = evs.filter((ev) => ["resolver_cena", "consequencia", "ferir", "curar", "mentir", "desmentir", "interferir", "morrer"].includes(ev.tipo) || ev.tipo === "objetivo" && ["concluido", "frustrado", "abandonado"].includes(ev.papeis.estado));
       const rels = {};
       for (const ev of evs.filter((e) => e.tipo === "mudar_relacao")) {
         const k = `${nome(ev.papeis.agente)} → ${nome(ev.papeis.paciente)}`;
@@ -19745,7 +19777,7 @@ N11.extincao 0.5: sumir desaparecer
       const r = {
         cap: cap6,
         eventos: evs.length,
-        chave: chave3.map((ev) => ev.id),
+        chave: chave4.map((ev) => ev.id),
         desfechos: evs.filter((e) => e.tipo === "resolver_cena").map((e) => ({ objetivo: nome(e.papeis.objetivo), resultado: e.papeis.resultado, evento: e.id })),
         objetivos: evs.filter((e) => e.tipo === "objetivo").map((e) => ({ objetivo: nome(e.papeis.objetivo), estado: e.papeis.estado })),
         saberes: [...new Set(evs.filter((e) => e.tipo === "saber").map((e) => `${nome(e.papeis.agente)}: ${e.papeis.fato}`))].slice(0, 20),
@@ -20647,7 +20679,7 @@ N11.extincao 0.5: sumir desaparecer
   var VALIDACAO = { "embaralhar": { "total": 0.875, "antigo": 0 }, "concordancia": { "total": 1, "antigo": 0 }, "duplicar": { "total": 1, "antigo": 1 }, "semResposta": { "total": 1, "antigo": 0.833 }, "inchar": { "total": 1, "antigo": 1 }, "vocabularioRaro": { "total": 0.792, "antigo": 0 } };
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.12.0";
+  var VERSAO_CHECKPOINT = "4.13.0";
   var POS_RX = /(^|[^\p{L}])(sorri\p{L}*|riu|ria|riam|rindo|risada\p{L}*|alegr\p{L}*|feliz\p{L}*|content\p{L}*|aliviad\p{L}*|achou graça|quase riu|satisfeit\p{L}*|animad\p{L}*)(?![\p{L}])/iu;
   var NEG_RX = /(^|[^\p{L}])(chor\p{L}*|lágrima\p{L}*|desesper\p{L}*|trist\p{L}*|apavor\p{L}*|angústia|amargur\p{L}*)(?![\p{L}])/iu;
   var DOR_FERIDO = ["O ombro ainda latejava a cada movimento mais brusco.", "O ferimento repuxava quando ele esquecia e esticava o braço.", "Cada passo lembrava a luta: o corpo ainda não tinha perdoado.", "Doía para respirar fundo, e ele respirava raso de propósito.", "O curativo estava úmido de novo; ele fingiu não perceber."];
@@ -21026,9 +21058,9 @@ N11.extincao 0.5: sumir desaparecer
       }
       return h1 * 1048576 + (h2 & 1048575);
     };
-    const escolher2 = (lst, chave3, { efemero = false } = {}) => {
-      let m = usoMolde.get(chave3);
-      if (!m) usoMolde.set(chave3, m = /* @__PURE__ */ new Map());
+    const escolher2 = (lst, chave4, { efemero = false } = {}) => {
+      let m = usoMolde.get(chave4);
+      if (!m) usoMolde.set(chave4, m = /* @__PURE__ */ new Map());
       if (!lst.length) return void 0;
       let melhor = null, nMelhor = Infinity;
       const t2 = Math.min(lst.length, 5);
@@ -21502,10 +21534,10 @@ N11.extincao 0.5: sumir desaparecer
     const CKP = !(CKA || opcoes.retomar || CTRL) ? null : criarCheckpointer({ sistemas: SISTEMAS, estaticos: dadosDoMotor(), classes: { Objetivos }, versao: VERSAO_CHECKPOINT, referencias: { classe: resolver }, fabricas: { ...FAB, ...E2.FABRICAS, ...SG.FABRICAS, ...AG2.FABRICAS, ...NI.FABRICAS } });
     const checkpoint = (c) => CKP.exportar({ capitulo: c, capitulosPlanejados: nCap, semente: opcoes.semente ?? null, hashes: [...HASHES] });
     const JANELA_MEM = LIM.historicoEmMemoria && (ARM || opcoes.arquivarHistorico) ? Math.max(LIM.historicoEmMemoria, 3 + Math.max(0, ...REGRAS_CASCATA.map((r) => r.atraso || 0))) : 0;
-    const arquivarPagina = (colecao, chave3, pagina) => {
+    const arquivarPagina = (colecao, chave4, pagina) => {
       const pg = JSON.parse(JSON.stringify(pagina));
-      gravarArm(colecao, chave3, pg);
-      opcoes.arquivarHistorico?.({ colecao, chave: chave3, ...pg });
+      gravarArm(colecao, chave4, pg);
+      opcoes.arquivarHistorico?.({ colecao, chave: chave4, ...pg });
       OBS.paginas = (OBS.paginas || 0) + 1;
     };
     function compactarAte(ate) {
@@ -22054,9 +22086,9 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         }
         return frase(G2.agir(s, local.amb, pctx(), opts), { tipo: "acao", quem: id });
       });
-      const acaoLista = (id, lista5, chave3) => tentar2(() => {
+      const acaoLista = (id, lista5, chave4) => tentar2(() => {
         const s = ref(id);
-        const v = escolher2(lista5, chave3);
+        const v = escolher2(lista5, chave4);
         return frase(`${s} ${v}${rnd() < 0.4 ? ", " + escolher2(MODO, "modo2") : ""}.`, { tipo: "acao", quem: id });
       }, 3);
       const narrarObjetivos = () => {
@@ -23854,6 +23886,185 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
     return { pares, cobertura: pares.length ? +(julgados.length / pares.length).toFixed(2) : null, media: julgados.length ? +(julgados.reduce((s, p) => s + p.nota, 0) / julgados.length).toFixed(2) : null, estranhas: pares.filter((p) => p.nota < 0.35) };
   }
 
+  // engine/src/inferencia.js
+  var ORDEM = { fato: 3, inferencia: 2, hipotese: 1, possibilidade: 0 };
+  var fraco = (a, b) => ORDEM[a] <= ORDEM[b] ? a : b;
+  var chave3 = (t2) => `${t2.s}|${t2.p}|${t2.o}`;
+  var ehVar = (x) => typeof x === "string" && x.startsWith("?");
+  function unir2(padrao, tripla, lig) {
+    const r = { ...lig };
+    for (const k of ["s", "p", "o"]) {
+      const v = padrao[k];
+      if (ehVar(v)) {
+        if (v in r && r[v] !== tripla[k]) return null;
+        r[v] = tripla[k];
+      } else if (v !== tripla[k]) return null;
+    }
+    return r;
+  }
+  var val = (x, lig) => ehVar(x) && x in lig ? lig[x] : x;
+  var instanciar = (padrao, lig) => ({ s: val(padrao.s, lig), p: val(padrao.p, lig), o: val(padrao.o, lig) });
+  function criarInferencia({ regras = [], maxIteracoes = 50 } = {}) {
+    const fatos = /* @__PURE__ */ new Map();
+    let seq = 0;
+    const R2 = [...regras];
+    const log = { iteracoes: 0, conclusoes: 0, recusadas: 0, ciclosEvitados: 0 };
+    function afirmar(t2, estatuto = "fato", fonte = null) {
+      const k = chave3(t2);
+      const x = fatos.get(k);
+      if (x) {
+        if (!x.base) {
+          x.base = true;
+          x.estatuto = estatuto;
+          x.fonte = fonte;
+        }
+        return x;
+      }
+      const f = { id: "f" + ++seq, ...t2, estatuto, base: true, fonte, justificativas: [] };
+      fatos.set(k, f);
+      return f;
+    }
+    function concluir(t2, regra, premissas) {
+      if (!premissas.length) {
+        log.recusadas++;
+        return null;
+      }
+      const k = chave3(t2);
+      if (premissas.includes(k)) {
+        log.ciclosEvitados++;
+        return null;
+      }
+      const est = premissas.map((p) => fatos.get(p).estatuto).reduce(fraco, regra.estatuto || "inferencia");
+      const estF = est === "fato" ? "inferencia" : est;
+      const x = fatos.get(k);
+      if (x) {
+        if (x.justificativas.some((j) => j.regra === regra.id && j.premissas.join() === premissas.join())) return null;
+        x.justificativas.push({ regra: regra.id, premissas });
+        if (!x.base && ORDEM[estF] > ORDEM[x.estatuto]) x.estatuto = estF;
+        return null;
+      }
+      const f = { id: "f" + ++seq, ...t2, estatuto: estF, base: false, justificativas: [{ regra: regra.id, premissas }] };
+      fatos.set(k, f);
+      log.conclusoes++;
+      return f;
+    }
+    function inferir() {
+      const novas = [];
+      for (let it = 0; it < maxIteracoes; it++) {
+        log.iteracoes++;
+        let mudou = false;
+        for (const r of R2) for (const { lig, prem } of casar2(r.se)) {
+          const f = concluir(instanciar(r.entao, lig), r, prem);
+          if (f) {
+            novas.push(f);
+            mudou = true;
+          }
+        }
+        if (!mudou) return novas;
+      }
+      return novas;
+    }
+    function casar2(padroes, lig = {}, prem = [], i = 0) {
+      if (i === padroes.length) return [{ lig, prem }];
+      const out = [];
+      for (const [k, f] of fatos) {
+        const l = unir2(padroes[i], f, lig);
+        if (l) out.push(...casar2(padroes, l, [...prem, k], i + 1));
+      }
+      return out;
+    }
+    function provar(alvo, prof = 0, visitando = /* @__PURE__ */ new Set()) {
+      if (prof > 8) return [];
+      const provas = [];
+      for (const f of fatos.values()) {
+        const l = unir2(alvo, f, {});
+        if (l && f.base) provas.push({ tripla: { s: f.s, p: f.p, o: f.o }, estatuto: f.estatuto, base: true, lig: l });
+      }
+      for (const r of R2) {
+        const ligAlvo = {};
+        let ok = true;
+        for (const k of ["s", "p", "o"]) {
+          const v = r.entao[k], a = alvo[k];
+          if (ehVar(v)) {
+            if (!ehVar(a)) ligAlvo[v] = a;
+          } else if (!ehVar(a) && v !== a) ok = false;
+        }
+        if (!ok) continue;
+        const kv = r.id + JSON.stringify(ligAlvo);
+        if (visitando.has(kv)) continue;
+        visitando.add(kv);
+        let parciais = [{ lig: ligAlvo, sub: [] }];
+        for (const pad of r.se) {
+          const nov = [];
+          for (const pc of parciais) for (const pv of provar(instanciar(pad, pc.lig), prof + 1, visitando)) {
+            const l = unir2(pad, pv.tripla, pc.lig);
+            if (l) nov.push({ lig: l, sub: [...pc.sub, pv] });
+          }
+          parciais = nov;
+          if (!parciais.length) break;
+        }
+        visitando.delete(kv);
+        for (const pc of parciais) {
+          const t2 = instanciar(r.entao, pc.lig);
+          provas.push({ tripla: t2, estatuto: pc.sub.map((x) => x.estatuto).reduce(fraco, r.estatuto || "inferencia"), base: false, regra: r.id, premissas: pc.sub });
+        }
+      }
+      return provas;
+    }
+    function retirar(t2) {
+      const k = chave3(t2);
+      const f = fatos.get(k);
+      if (!f) return [];
+      if (f.justificativas.length) {
+        f.base = false;
+        f.fonte = null;
+        return [];
+      }
+      const fora = [k];
+      fatos.delete(k);
+      for (let mudou = true; mudou; ) {
+        mudou = false;
+        for (const [kk, x] of fatos) {
+          if (x.base) continue;
+          const antes = x.justificativas.length;
+          x.justificativas = x.justificativas.filter((j) => j.premissas.every((p) => fatos.has(p)));
+          if (!x.justificativas.length) {
+            fatos.delete(kk);
+            fora.push(kk);
+            mudou = true;
+          } else if (x.justificativas.length !== antes) mudou = true;
+        }
+      }
+      return fora;
+    }
+    const consultar = (padrao) => [...fatos.values()].filter((f) => unir2(padrao, f, {}));
+    const justificativa = (t2) => {
+      const f = fatos.get(chave3(t2));
+      if (!f) return null;
+      return { ...f, premissas: f.justificativas.map((j) => ({ regra: j.regra, de: j.premissas.map((p) => {
+        const x = fatos.get(p);
+        return x && { s: x.s, p: x.p, o: x.o, estatuto: x.estatuto };
+      }) })) };
+    };
+    return { afirmar, inferir, provar, retirar, consultar, justificativa, regras: R2, adicionarRegra: (r) => R2.push(r), get fatos() {
+      return [...fatos.values()];
+    }, log };
+  }
+  function fatosDoNucleo(nucleo) {
+    const E2 = nucleo.estadoInterno;
+    const nome = (id) => nucleo.entidadePorId(id)?.nome || id;
+    const out = [];
+    for (const [f, ids] of Object.entries(E2.saber)) for (const id of ids) out.push({ s: nome(id), p: "sabe", o: f });
+    for (const [obj, dono2] of Object.entries(E2.posse)) out.push({ s: nome(dono2), p: "tem", o: nome(obj) });
+    for (const [p, l] of Object.entries(E2.local)) out.push({ s: nome(p), p: "esta_em", o: nome(l) });
+    for (const [f, ids] of Object.entries(E2.cre)) for (const id of ids) out.push({ s: nome(id), p: "cre", o: f, estatuto: "hipotese" });
+    return out;
+  }
+  var REGRAS_BASE = [
+    { id: "mesmo_lugar", se: [{ s: "?a", p: "esta_em", o: "?l" }, { s: "?b", p: "esta_em", o: "?l" }], entao: { s: "?a", p: "pode_ver", o: "?b" }, estatuto: "possibilidade" },
+    { id: "pode_contar", se: [{ s: "?a", p: "sabe", o: "?f" }, { s: "?a", p: "pode_ver", o: "?b" }], entao: { s: "?b", p: "pode_saber", o: "?f" }, estatuto: "possibilidade" }
+  ];
+
   // engine/src/observabilidade.js
   function rastrear(obra, capitulo, i) {
     const cap6 = obra.capitulos?.[capitulo - 1];
@@ -24107,7 +24318,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
   function criarCacheLRU(base2, max = 64) {
     const m = /* @__PURE__ */ new Map();
     let acertos = 0, falhas = 0;
-    const chave3 = (c, k) => c + "\0" + k;
+    const chave4 = (c, k) => c + "\0" + k;
     const guardar = (ck, v) => {
       m.delete(ck);
       m.set(ck, v);
@@ -24117,7 +24328,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       ...base2,
       tipo: base2.tipo + "+lru",
       async get(c, k) {
-        const ck = chave3(c, k);
+        const ck = chave4(c, k);
         if (m.has(ck)) {
           acertos++;
           const v2 = m.get(ck);
@@ -24131,15 +24342,15 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       },
       async put(c, k, v) {
         await base2.put(c, k, v);
-        guardar(chave3(c, k), structuredClone(v));
+        guardar(chave4(c, k), structuredClone(v));
       },
       async del(c, k) {
         await base2.del(c, k);
-        m.delete(chave3(c, k));
+        m.delete(chave4(c, k));
       },
       async lote(ops) {
         await base2.lote(ops);
-        for (const o of ops) o.tipo === "del" ? m.delete(chave3(o.colecao, o.chave)) : guardar(chave3(o.colecao, String(o.chave)), structuredClone(o.valor));
+        for (const o of ops) o.tipo === "del" ? m.delete(chave4(o.colecao, o.chave)) : guardar(chave4(o.colecao, String(o.chave)), structuredClone(o.valor));
       },
       async estatisticas() {
         return { ...await base2.estatisticas(), cache: { tamanho: m.size, max, acertos, falhas } };

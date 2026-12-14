@@ -113,7 +113,7 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-110 | GERAÇÃO A PARTIR DE INFORMAÇÕES PRÉ-ESTABELECIDAS | P13-C | pendente | não | — |
 | REQ-SEC-111 | MULTIVERSO COMPLETO | P13-D, P16-G | pendente, pendente | não | — |
 | REQ-SEC-112 | CÂNONE E DIVERGÊNCIAS | P13-E | pendente | não | — |
-| REQ-SEC-113 | EXPANSÃO LINGUÍSTICA | KB-B, KB-A | pendente, pendente | não | — |
+| REQ-SEC-113 | EXPANSÃO LINGUÍSTICA | KB-B, KB-A | pendente, concluida | não | tests/integracao/bases.test.js › inventário das bases com origem, licença e cobertura |
 | REQ-SEC-114 | RECURSOS EXTERNOS CANDIDATOS | KB-B, KB-C | pendente, pendente | não | — |
 | REQ-SEC-115 | BIBLIOTECAS NARRATOLÓGICAS PRÓPRIAS | KB-D | pendente | não | — |
 | REQ-SEC-116 | PIPELINE DE CONSTRUÇÃO DE CONHECIMENTO | KB-E | pendente | não | — |
