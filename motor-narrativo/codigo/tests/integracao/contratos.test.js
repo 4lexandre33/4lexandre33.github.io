@@ -32,6 +32,13 @@ describe('contratos semânticos (P03-A)', () => {
 });
 
 describe('fontes de verdade (BUG-032)', () => {
+  it('descartar uma transação não faz uma instância do mundo herdar a entidade de outra', () => {
+    const N = M.criarNucleo({ personagens: { A: { nome: 'Ana' } } }); const inc = {}, man = {};
+    N.emitir('pegar', { agente: 'A', objeto: { lugar: 'sala', nome: 'manuscrito', instancia: man } }, { transacional: true }); N.descartar(); // a entidade do manuscrito volta o número
+    N.emitir('pegar', { agente: 'A', objeto: { lugar: 'sala', nome: 'incenso', instancia: inc } }); // o incenso reusa o número
+    N.emitir('largar', { agente: 'A', objeto: { lugar: 'sala', nome: 'manuscrito', instancia: man } });
+    expect(N.posseDeInstancia(inc)).toBe('Ana'); expect(N.posseDeInstancia(man)).toBe(null);
+  });
   it('estado físico e relações dos personagens não divergem do núcleo (vistas, não cópias)', () => {
     for (const op of [{ capitulos: 16, semente: 'fontes', palavras: 900, leve: true }, { capitulos: 12, semente: 'fontes2', palavras: 900, universo: 'ilhas-de-sal' }]) {
       const F = obra({ ...op, auditarFontes: true }).observabilidade.fontes;
@@ -40,8 +47,9 @@ describe('fontes de verdade (BUG-032)', () => {
       expect(F.local.divergentes).toBe(0);
     }
   }, 240000);
-  it('posse vista do núcleo (experimental) também não diverge', () => {
-    const F = obra({ capitulos: 10, semente: 'fontes3', palavras: 900, leve: true, auditarFontes: true, experimento: { posseDoNucleo: true } }).observabilidade.fontes;
+  it('posse: o mundo lê o núcleo, e mesmo o modo antigo (campo do mundo) não diverge depois da correção da identidade', () => {
+    const F0 = obra({ capitulos: 10, semente: 'fontes3', palavras: 900, leve: true, auditarFontes: true, experimento: { posseAntiga: true } }).observabilidade.fontes; expect(F0.posse.verificados).toBeGreaterThan(0); expect(F0.posse.divergentes).toBe(0);
+    const F = obra({ capitulos: 10, semente: 'fontes3', palavras: 900, leve: true, auditarFontes: true }).observabilidade.fontes;
     expect(F.posse.verificados).toBeGreaterThan(0); expect(F.posse.divergentes).toBe(0);
   }, 120000);
 });

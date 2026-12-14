@@ -724,8 +724,19 @@
    "subtarefas": []
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "implementada",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/acoes.test.js › todo operador declara todos os campos da seção 33 e passa no validador",
+     "data": "2026-12-14"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/acoes.test.js › planejamento encadeia operadores sem sequência programada à mão",
+     "data": "2026-12-14"
+    }
+   ],
    "id": "P03-B",
    "fase": "P03",
    "titulo": "DSL de ações com operadores declarativos",
@@ -3455,7 +3466,7 @@
    "arquivosAfetados": []
   },
   {
-   "estado": "em_implementacao",
+   "estado": "concluida",
    "evidencias": [
     {
      "tipo": "teste",
@@ -3464,8 +3475,18 @@
     },
     {
      "tipo": "teste",
-     "ref": "tests/integracao/contratos.test.js › posse vista do núcleo (experimental) também não diverge",
+     "ref": "tests/integracao/contratos.test.js › posse: o mundo lê o núcleo, e mesmo o modo antigo (campo do mundo) não diverge depois da correção da identidade",
      "data": "2026-12-13"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-032 uma só fonte autoritativa do mundo (físico, relações, posse e local conferidos contra o núcleo)",
+     "data": "2026-12-14"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/contratos.test.js › descartar uma transação não faz uma instância do mundo herdar a entidade de outra",
+     "data": "2026-12-14"
     }
    ],
    "id": "P01-BUG-032",

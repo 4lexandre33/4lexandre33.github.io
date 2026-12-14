@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-13 · v4.8.0 · Especificação mestra v6, incremento 8 (posse no núcleo e linguagem de ações)
+
+A posse também passou a ter uma fonte só. A causa da divergência era um defeito de identidade: depois de descartar uma frase candidata, um objeto podia herdar a ficha de outro (o incenso virava o manuscrito). Com isso corrigido, corpo, relações, posse e local conferem com o núcleo em 0 divergências. Também entrou a linguagem universal de ações: 59 operadores declarativos nas 15 famílias da especificação, com fracasso, custo, risco, realização em frase e planejamento por busca. Nota nova +0,12 e avaliador antigo +0,17 em média; diversidade −0,37 (custo da correção de identidade, registrado).
+
 ## 2026-12-13 · v4.7.0 · Especificação mestra v6, incremento 7 (contratos e fontes de verdade)
 
 Contratos semânticos para entidades, eventos e proposições, com validação da obra inteira (0 violações). Ferimentos, mortes e relações dos personagens passaram a ter uma fonte só, o núcleo — antes divergiam (Toji morto na trama e vivo no núcleo; 28% das relações). A posse ainda diverge e fica para o próximo passo.

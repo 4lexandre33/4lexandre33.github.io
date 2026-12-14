@@ -690,6 +690,12 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.8 · Posse no núcleo e linguagem universal de ações (especificação mestra v6, incremento 8)
+
+- Quem carrega o quê agora também vem do núcleo. Foi corrigido um defeito em que, depois de uma frase descartada, um objeto podia assumir a identidade de outro.
+- Foco narrativo: nomes terminados em acento ("Tomé") são reconhecidos, e o pensamento indireto não tira mais a maiúscula de nome próprio.
+- `instalarAcoes(nucleo)`, `executarAcao(nucleo, 'entregar', { agente, objeto, destinatario })`, `realizarAcao('viajar', { agente: 'Ana', destino: 'Lisboa' })` e `planejarAcoes(estado, meta, { candidatos })`: 59 operadores declarativos (movimento, manipulação, percepção, comunicação, cognição, aprendizado, produção, economia, sociedade, poder, investigação, emoção, relações, organização, conhecimento). A geração das obras ainda não usa essa linguagem; isso fica para a próxima etapa.
+
 ## v4.7 · Uma fonte de verdade para o corpo e as relações (especificação mestra v6, incremento 7)
 
 - Quem está ferido, quem morreu e como cada um se sente pelo outro agora vem de um lugar só, o núcleo; antes, a trama e o núcleo podiam discordar (um personagem morto na história ainda "vivo" para as regras).

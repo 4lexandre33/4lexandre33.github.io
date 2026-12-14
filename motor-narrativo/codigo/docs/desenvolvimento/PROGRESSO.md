@@ -2,6 +2,28 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 8 · 2026-12-13 · v4.8.0 · BUG-032 fechado (posse) e linguagem universal de ações (P03-B)
+
+**Tarefas:** P01-BUG-032 **concluída** (físico, relações, posse e local conferidos contra o núcleo, 0 divergências; o teste adversarial deixou de ser `it.fails`); P03-B **implementada** (a linguagem existe, está validada e testada, mas a geração das obras ainda não passa por ela — isso é P03-D).
+
+**A causa real da divergência de posse** (5–13% na v4.7) não era o mundo desfazer mudanças, como a v4.7 supôs: era identidade. Ao descartar uma transação, o núcleo devolve o número das entidades criadas pelo candidato; o mapa instância → entidade continuava apontando para o número devolvido, que logo era reusado por outra coisa. Assim "o incenso virava o manuscrito": pegar um mexia na posse do outro. Correção: mapa inverso entidade → instância (`instDe`), conferido em cada leitura e limpo no descarte. Com isso a divergência do modo antigo também cai a 0, e a vista do núcleo dá o mesmo texto que o modo antigo (12/12 obras) — por isso a posse vista do núcleo virou o **padrão** (`experimento.posseAntiga` volta ao campo do mundo, para comparação).
+
+**Foco narrativo (dois defeitos achados no A/B):** a referência ao personagem focal usava `\b`, que falha em nomes terminados em letra acentuada ("Tomé"), e o pensamento indireto rebaixava a maiúscula de nome próprio ("Ele pensou que tomé sentiu…"). Corrigidos com limites Unicode e conferência no léxico.
+
+**Linguagem universal de ações (`engine/src/acoes.js`, seção 33):** 59 operadores nas 15 famílias da especificação (movimento, manipulação, percepção, comunicação, cognição, aprendizado, produção, economia, sociedade, poder, investigação, emoção, relações, organização, conhecimento), nas quatro categorias (primitivo, composto, parametrizado, especializado). Cada um é um dado com todos os campos pedidos: papéis com tipos aceitos e obrigatoriedade, pré-condições, efeitos, efeitos de fracasso, duração, custo, recursos, risco, probabilidade, consequências, condições de interrupção, observabilidade, regras de universo e realizações linguísticas. `validarOperador` recusa campo ausente, condição ou efeito que o núcleo não conhece, papel usado e não declarado e composto sem passos. Funções: `instalarAcoes` (registra no núcleo; o especializado só no universo que o declara), `executarAcao` (composto executa só os passos necessários, conferidos por `previa` sem emitir nada; fracasso por pré-condição ou por sorte vira tentativa fracassada com os efeitos de fracasso), `realizarAcao` (frase a partir dos papéis, com variante de universo e papéis opcionais) e `planejarAcoes` (busca em largura sobre os operadores declarativos — a sequência sai das pré-condições e dos efeitos, sem ser programada). O núcleo ganhou condições declarativas (`estado_igual`, `minimo`, `sabe`, `no_lugar`, `nao_ferido`), o efeito `incrementa` (atributo numérico) e `previa(tipo, papéis)`. A extração da normalização de papéis foi conferida: obras com hash idêntico antes e depois.
+
+**A/B (mesmo avaliador, publicado v4.7 × v4.8, 8 capítulos × 6 sementes × 2 universos, três amostras):**
+
+| amostra | textos diferentes | nota nova | avaliador antigo | multidimensional | diversidade |
+|---|---|---|---|---|---|
+| a | 7/12 | 95,36 → 95,27 | 96,38 → 96,41 | 90,70 → 90,65 | 92,45 → 91,99 |
+| b | 6/12 | 95,90 → 95,95 | 96,74 → 96,89 | 90,72 → 90,77 | 93,35 → 92,95 |
+| c | 4/12 | 95,33 → 95,73 | 96,26 → 96,68 | 90,67 → 90,66 | 92,33 → 92,07 |
+
+Média: nota nova +0,12, avaliador antigo +0,17, multidimensional ≈ 0. **Custo:** diversidade −0,37 em média. Isolado: vem da correção de identidade (sem ela, o texto não muda); o caso maior é um capítulo de *ilhas-de-sal* em que uma frase repete o sentido de outra dentro da janela de 6 frases (1 repetição em 79 frases derruba aquele capítulo de 92 para 66). Aceito porque a correção conserta uma contradição real de continuidade (um objeto assumindo o lugar de outro); fica registrado como regressão conhecida em `LIMITACOES_CONHECIDAS.md`.
+
+**Verificação:** retomada por checkpoint idêntica em 4 configurações e com janela de memória; 294 testes passando, 12 falhas esperadas (uma a menos: BUG-032).
+
 ## Incremento 7 · 2026-12-13 · v4.7.0 · P03 iniciada: contratos semânticos (P03-A) e fontes de verdade (BUG-032)
 
 **Tarefas:** P03-A **concluída**; BUG-032 em implementação (físico e relações resolvidos; posse experimental); auditoria das fontes em `docs/desenvolvimento/AUDITORIA_ESTADO.md`.

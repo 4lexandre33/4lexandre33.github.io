@@ -1,12 +1,13 @@
 {
- "gerado": "2026-12-13T23:49:25.314Z",
+ "gerado": "2026-12-14T01:20:15.829Z",
  "totais": {
-  "modulos": 80,
-  "linhas": 18443,
-  "kb": 1517,
-  "obraKB": 197.7,
+  "modulos": 81,
+  "linhas": 18663,
+  "kb": 1547,
+  "obraKB": 197.9,
   "naGeracao": 48,
   "foraDaGeracao": [
+   "acoes.js",
    "analiseobra.js",
    "armazenamento.js",
    "biblioteca.js",
@@ -42,6 +43,21 @@
   ]
  },
  "modulos": {
+  "acoes.js": {
+   "linhas": 198,
+   "kb": 26,
+   "exportacoes": 8,
+   "imports": [
+    "nucleo.js"
+   ],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v4.8 · Linguagem universal de ações (P03-B, seção 33 da especificação mestra).",
+   "mencoesTeste": 4,
+   "naGeracao": false,
+   "exposto": true
+  },
   "afeto.js": {
    "linhas": 334,
    "kb": 24.6,
@@ -366,11 +382,13 @@
    "imports": [
     "nucleo.js"
    ],
-   "importadoPor": [],
+   "importadoPor": [
+    "index.js"
+   ],
    "responsabilidade": "Motor narrativo — v4.7 · Contratos semânticos (P03-A, seções 31 e 32 da especificação mestra).",
    "mencoesTeste": 0,
    "naGeracao": false,
-   "exposto": false
+   "exposto": true
   },
   "correferencia.js": {
    "linhas": 57,
@@ -690,8 +708,8 @@
    "exposto": true
   },
   "focalizacao.js": {
-   "linhas": 40,
-   "kb": 3.3,
+   "linhas": 41,
+   "kb": 3.6,
    "exportacoes": 1,
    "imports": [
     "morfologia.js",
@@ -722,8 +740,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 772,
-   "kb": 41.5,
+   "linhas": 774,
+   "kb": 41.9,
    "exportacoes": 8,
    "imports": [
     "intencoes.js",
@@ -786,6 +804,7 @@
     "combinacoes.js",
     "metas.js",
     "nucleo.js",
+    "acoes.js",
     "memoria.js",
     "memoria.js",
     "agentes.js",
@@ -813,7 +832,8 @@
     "armazenamento.js",
     "serializacao.js",
     "obra.js",
-    "frio.js"
+    "frio.js",
+    "contratos.js"
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
@@ -1058,13 +1078,14 @@
    "exposto": true
   },
   "nucleo.js": {
-   "linhas": 336,
-   "kb": 38.3,
+   "linhas": 355,
+   "kb": 40.8,
    "exportacoes": 8,
    "imports": [
     "serializacao.js"
    ],
    "importadoPor": [
+    "acoes.js",
     "contratos.js",
     "estaticos.js",
     "index.js",
@@ -1094,7 +1115,7 @@
   },
   "obra.js": {
    "linhas": 1507,
-   "kb": 197.7,
+   "kb": 197.9,
    "exportacoes": 6,
    "imports": [
     "escritor.js",

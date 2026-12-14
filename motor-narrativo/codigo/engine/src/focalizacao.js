@@ -12,7 +12,8 @@ import { exporEstado, escalarRng } from './serializacao.js';
 const INTERNOS = new Set(['nomeada', 'corpo']);
 export function criarFocalizacao({ narrador = 'limitado', focalizador = 'G', distancia = 0.4, rnd, nomesFocal = [] }) {
   const stats = { barradas: 0, porModo: {}, pensamentos: { livre: 0, direto: 0, indireto: 0 } };
-  const refFocal = new RegExp(`\\b(${['ele', 'ela', 'dele', 'dela', 'nele', 'nela', 'lhe', ...nomesFocal].join('|')})\\b`, 'i');
+  // v4.8: fronteira de palavra com letras acentuadas (\b não vê "Tomé" como palavra inteira; o pensamento falava do próprio focalizador)
+  const refFocal = new RegExp(`(?<![\\p{L}])(${['ele', 'ela', 'dele', 'dela', 'nele', 'nela', 'lhe', ...nomesFocal].join('|')})(?![\\p{L}])`, 'iu');
   /** A frase respeita o ponto de vista? */
   function pode(meta) {
     if (narrador !== 'limitado' || meta.paralela || !meta.quem || meta.quem === focalizador) return true;
@@ -32,7 +33,7 @@ export function criarFocalizacao({ narrador = 'limitado', focalizador = 'G', dis
     const x = rnd(); const pDir = 0.22 * (1 - distancia), pInd = 0.22 * distancia + 0.08;
     const corpo = texto.replace(/\.$/, '');
     if (x < pDir) { stats.pensamentos.direto++; return { texto: `${corpo}, pensou ele.`, modo: 'direto' }; }
-    if (x < pDir + pInd) { const r = recuar(corpo.charAt(0).toLowerCase() + corpo.slice(1)); if (r) { stats.pensamentos.indireto++; return { texto: `Ele pensou que ${r}.`, modo: 'indireto' }; } }
+    if (x < pDir + pInd) { const w0 = corpo.match(/^\p{L}+/u)?.[0] || ''; const comum = !w0 || !!lematizar(w0.toLowerCase()); const r = recuar(comum ? corpo.charAt(0).toLowerCase() + corpo.slice(1) : corpo); /* v4.8: nome próprio no começo continua com maiúscula */ if (r) { stats.pensamentos.indireto++; return { texto: `Ele pensou que ${r}.`, modo: 'indireto' }; } }
     stats.pensamentos.livre++; return { texto, modo: 'livre' };
   }
   return exporEstado({ pode, pensamento, recuar, stats, narrador, distancia }, { stats }, {});

@@ -1,17 +1,17 @@
-# Auditoria das fontes de verdade (seção 32) — v4.7
+# Auditoria das fontes de verdade (seção 32) — v4.8
 
 Classificação de cada estrutura que guarda estado de uma obra. **Autoritativo**: a verdade; ninguém mais pode contradizê-lo. **Projeção**: derivada do histórico, reconstruível. **Vista**: lê a fonte autoritativa na hora (não guarda cópia). **Índice/cache**: acelera consultas, reconstruível. **Duplicado**: a mesma informação mantida por conta própria em outro lugar (risco de contradição). **Derivado**: outra grandeza, calculada a partir dos acontecimentos (não é o mesmo fato). **Temporário**: vale dentro de um capítulo ou candidato.
 
 Medição: `gerarObra({ ..., auditarFontes: true })` confere, ao fim de cada capítulo, cada fato que ainda vive em mais de um lugar contra o núcleo (`observabilidade.fontes`).
 
-| Estrutura | O que guarda | Classe (v4.7) | Divergência medida (40 caps, 2 obras) |
+| Estrutura | O que guarda | Classe (v4.8) | Divergência medida (40 caps, 2 obras) |
 |---|---|---|---|
 | NUC histórico (`log`, eventos confirmados) | acontecimentos | **autoritativo** | — |
 | NUC projeção `E` (posse, local, físico, saber, crença, relação, objetivos) | estado do mundo | projeção do histórico (reconstruível: `reconstruir`) | — |
 | NUC relações temporais, índices por capítulo/entidade/id | consultas de história | índice | — |
 | `P[id].ferido`, `P[id].vivo` | estado físico | **vista** do núcleo (era duplicado) | antes: 33 e 46 fins de capítulo divergentes em 59; agora 0 por construção |
 | `P[a].rel[b]` (afeto, confiança, medo, respeito, rivalidade) | relação na trama | **vista** do núcleo (era duplicado) | antes: 566 de 1.995 valores (28%); agora 0 |
-| Mundo: dono de cada instância (`i.dono`) | quem carrega | **duplicado** (padrão); vista do núcleo só com `experimento.posseDoNucleo` | 209 de 3.926 e 496 de 3.961 (5–13%); com a vista, 0 — mas o A/B piorou (−0,3 na nota nova) |
+| Mundo: dono de cada instância | quem carrega | **vista** do núcleo (`posseDe`; era duplicado). O campo antigo `i.dono` só com `experimento.posseAntiga` | v4.7: 5–13%; causa: identidade de entidade reusada após descarte. v4.8: 0 nas duas formas |
 | Mundo: local da cena (`MW.sit.lugar`) × local de G no núcleo | onde a cena acontece | duplicado sincronizado (mover emitido na troca de cena) | 0 |
 | Mundo: aceso/aberto/atributos das instâncias | estado das coisas | duplicado (o núcleo registra os eventos, o mundo guarda o estado) | não medido |
 | `P[id].energia` | fôlego | autoritativo fora do núcleo (o núcleo não tem energia) | — |
@@ -31,8 +31,12 @@ Medição: `gerarObra({ ..., auditarFontes: true })` confere, ao fim de cada cap
 - As relações da trama passaram a ser escritas só como `mudar_relacao` com o valor novo; antes, várias mudanças (cenas resolvidas, promessas frustradas, a saga) não chegavam ao núcleo.
 - O mundo passou a obedecer ao veto do núcleo nos efeitos de verbo (pegar, largar, acender…): o que o núcleo recusa, o mundo não aplica.
 
+## O que mudou na v4.8
+
+- Identidade: o núcleo confere entidade → instância além de instância → entidade e limpa os dois mapas no descarte. Era a causa da divergência de posse.
+- Posse: o mundo lê o dono no núcleo (`posseDeInstancia`); escrever o dono é emitir o acontecimento. A auditoria em modo padrão conta escritas no campo antigo (0).
+
 ## O que falta
 
-- Posse: a causa das divergências é o mundo desfazer mudanças fora do par confirmar/descartar do núcleo. A vista do núcleo resolve (0 divergências), mas mudou o texto e piorou levemente o A/B (mais "objeto sumiu" e mais geradores sem candidato); fica experimental até um ajuste que não piore.
 - Conhecimento (`P.saber` × núcleo × teoria da mente) e estado das coisas (aceso/aberto) ainda não são medidos.
 - A inversão do fluxo (o evento antes da frase, P03-G) continua pendente.
