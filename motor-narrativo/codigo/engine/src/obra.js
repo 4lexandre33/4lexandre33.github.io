@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.21.0';
+export const VERSAO_CHECKPOINT = '4.22.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario } from './pacotes.js';
 import { criarAplicador } from './aprendizado.js';
@@ -413,7 +413,9 @@ export function* gerarObra(opcoes = {}) {
   // v4.10 · P03-D-04: técnica usada = operador do sistema de poder do pacote (custo, limite e fracasso declarados em acoes.json)
   const SIS_PODER = U.origem?.acoes?.sistema || null;
   if (!opcoes.experimento?.semNucleo) instalarAcoes(NUC, { pacote: U.origem });
-  const gastarTecnica = (id, t) => { if (opcoes.experimento?.semNucleo || opcoes.experimento?.energiaAntiga || !SIS_PODER) { P[id].energia -= t.custo; return; } executarAcao(NUC, SIS_PODER.operador, { agente: id, tema: t.nome, custo: t.custo }, { tentativa: false, pacote: U.origem, intencao: 'usar ' + t.nome }); };
+  // v4.22 · P04-A-04: a técnica praticada pode custar menos energia (domínio por técnica). A/B com o mesmo avaliador piorou (fator 0,5: nova −0,10; 0,2: multi −0,15) — fica em experimento.procedural
+  const custoTecnica = (id, t) => (!opcoes.experimento?.procedural || !SIS_PODER ? t.custo : Math.max(1, Math.round(t.custo * (1 - (opcoes.experimento?.fatorProcedural ?? 0.5) * MEM.dominio(id, SIS_PODER.operador + ':' + t.nome)))));
+  const gastarTecnica = (id, t) => { const custo = custoTecnica(id, t); if (opcoes.experimento?.semNucleo || opcoes.experimento?.energiaAntiga || !SIS_PODER) { P[id].energia -= custo; return; } executarAcao(NUC, SIS_PODER.operador, { agente: id, tema: t.nome, custo }, { tentativa: false, pacote: U.origem, intencao: 'usar ' + t.nome }); };
   /** Vista do conhecimento de um personagem no núcleo, com a interface de Set que o resto do código usa. */
   const vistaSaber = (id) => ({
     has: (f) => NUC.sabe(id, f),
@@ -1053,16 +1055,16 @@ export function* gerarObra(opcoes = {}) {
       const prev = frases[frases.length - 1];
       const r0 = rnd();
       ctx.ultimo = id; ctx.penultimoOutros = [id];
-      if (prev?.tipo === 'fala' && prev.quem === com && ctx.falaAnterior === id && r0 < 0.4) { return frase(`— ${linha}`, { tipo: 'fala', quem: id, ato: ato22 || ato, objetivo: ctx.falaComFato, dlg }); }
+      if (prev?.tipo === 'fala' && prev.quem === com && ctx.falaAnterior === id && r0 < 0.4) { return frase(`— ${linha}`, { tipo: 'fala', quem: id, ato: ato22 || ato, objetivo: ctx.falaComFato, fatoFala: fato?.[1] ?? null, dlg }); }
       ctx.falaAnterior = id;
       let dic = (ato22 && DLG.dicendi(ato22)) || escolher(DICENDI2[ato] || ['disse'], 'dic' + ato);
       if (subtexto) dic += ', ' + subtexto.gesto;
-      if (r0 < 0.45) return frase(`— ${semPonto} — ${dic} ${nome}.`, { tipo: 'fala', quem: id, ato: ato22 || ato, objetivo: ctx.falaComFato, dlg });
-      if (r0 < 0.62) { const g = G.vp(local.amb, 'ger', null, ctx.props); return g && frase(`— ${semPonto} — ${dic} ${nome}, ${g.texto}.`, { tipo: 'fala', quem: id, ato: ato22 || ato, objetivo: ctx.falaComFato, dlg }); }
+      if (r0 < 0.45) return frase(`— ${semPonto} — ${dic} ${nome}.`, { tipo: 'fala', quem: id, ato: ato22 || ato, objetivo: ctx.falaComFato, fatoFala: fato?.[1] ?? null, dlg });
+      if (r0 < 0.62) { const g = G.vp(local.amb, 'ger', null, ctx.props); return g && frase(`— ${semPonto} — ${dic} ${nome}, ${g.texto}.`, { tipo: 'fala', quem: id, ato: ato22 || ato, objetivo: ctx.falaComFato, fatoFala: fato?.[1] ?? null, dlg }); }
       // gesto antes, fala depois (atribuição pela ação)
       const ok = frase(G.agir(nome, local.amb, pctx()) || `${nome} ${G.gesto('pp')}.`, { tipo: 'acao', quem: id });
       if (!ok) return false;
-      return frase(`— ${linha}`, { tipo: 'fala', quem: id, ato: ato22 || ato, objetivo: ctx.falaComFato, dlg }, true) || true;
+      return frase(`— ${linha}`, { tipo: 'fala', quem: id, ato: ato22 || ato, objetivo: ctx.falaComFato, fatoFala: fato?.[1] ?? null, dlg }, true) || true;
     });
     const abrirCena = (k, lugar, tipo) => {
       ctx.ultimo = null; if (!EXP.semLinguagem) DLG.fechar();
@@ -1154,7 +1156,7 @@ export function* gerarObra(opcoes = {}) {
           }
           // resposta de Gojo: técnica com efeito no lugar
           const tg = escolher(tecG.slice(1), 'tgc');
-          if (P.G.energia >= tg.custo) {
+          if (P.G.energia >= custoTecnica('G', tg)) {
             const alvos = G.nomesDe(local.amb, ['fixo', 'nat', 'peq']);
             tentar(() => { const n = escolher(alvos, 'alvo'); const f = n.g === 'f'; const efeito = tg.nome.includes('Azul') ? escolher([`arrancou ${G.sn(n, { adj: 0 })} do chão`, `puxou ${G.sn(n, { adj: 0 })} para um ponto no ar`, `dobrou o espaço e arrastou ${G.sn(n, { adj: 0 })}`, `fez ${G.sn(n, { adj: 0 })} girar em direção ao inimigo`], 'efA') : escolher([`jogou ${G.sn(n, { adj: 0 })} longe`, `partiu ${G.sn(n, { adj: 0 })} ao meio`, `abriu um buraco ${contrair('em ' + G.sn(n, { adj: 0 }))}`, `empurrou tudo, até ${G.sn(n, { adj: 0 })}, para trás`], 'efV'); return frase(`${cap(ref('G') || 'ele')} ${escolher(['usou', 'soltou', 'lançou', 'respondeu com', 'devolveu com'], 'tv')} ${tg.nome}, e a força ${efeito}.`, { tipo: 'acao', quem: 'G' }); }, 5);
             gastarTecnica('G', tg); hpA -= aId === 'A2' && rnd() < 0.5 ? 0 : 1;
@@ -1273,7 +1275,7 @@ export function* gerarObra(opcoes = {}) {
         const nt = AG.noticiaDe(ctx.outro, c + 1); if (nt && frase(nt.texto, { tipo: 'acao', quem: ctx.outro, funcao: 'representar', fonte: 'agente: ' + nt.tipo }, 'medio')) { nt.confirmar(); noticiasCap.add(ctx.outro); } }
       if (MW.expor('lugar:' + lugar.nome) && rnd() < 0.8) frase(exposicaoLugar(lugar), { tipo: 'exposicao', funcao: 'expor', fonte: 'lugar ' + lugar.nome }, true);
       // F4: lembrança disparada pelo lugar ou por quem está ali (memória episódica)
-      if (tipo !== 'luta' && (ctx.lembrancas || 0) < 2 && rnd() < 0.4) { const gAtual = E.O.abertos((g) => g.dono === 'G').sort((a, b) => pesoObjetivo(b, c + 1) - pesoObjetivo(a, c + 1))[0]; const ep = EXP.memoriaAntiga ? MW.lembrancaPara('G', c + 1) : MEM.lembrancaPara('G', { texto: [tipo, ctx.tema, gAtual?.descricao].filter(Boolean).join(' '), lugar: local.nome, presentes: MW.sit.presentes, cap: c + 1 }); if (ep && ++ctx.lembrancas) frase(textoLembranca(ep, c + 1, EXP.memoriaAntiga ? '' : gAtual?.descricao), { tipo: 'memoria', quem: 'G', funcao: 'interiorizar', fonte: 'memória do cap. ' + ep.cap }, true); }
+      if (tipo !== 'luta' && (ctx.lembrancas || 0) < 2 && rnd() < 0.4) { const gAtual = E.O.abertos((g) => g.dono === 'G').sort((a, b) => pesoObjetivo(b, c + 1) - pesoObjetivo(a, c + 1))[0]; const intP = EXP.memoriaAntiga || !EXP.prospectiva ? null : MEM.intencoesPara('G', { lugar: local.nome, presentes: [ctx.outro].filter(Boolean), tema: tipo, cap: c + 1 })[0]; /* v4.22: a intenção que casa com a cena puxa a lembrança do que ficou pendente */ const ep = EXP.memoriaAntiga ? MW.lembrancaPara('G', c + 1) : MEM.lembrancaPara('G', { texto: [tipo, ctx.tema, intP?.oque ?? gAtual?.descricao].filter(Boolean).join(' '), lugar: local.nome, presentes: MW.sit.presentes, cap: c + 1 }); if (ep && intP) MEM.cumprirIntencao(intP.id); if (ep && ++ctx.lembrancas) frase(textoLembranca(ep, c + 1, EXP.memoriaAntiga ? '' : gAtual?.descricao), { tipo: 'memoria', quem: 'G', funcao: 'interiorizar', fonte: 'memória do cap. ' + ep.cap }, true); }
       if (gTipo) { const gt = OB.gatilho(gTipo, c + 1, tipo, { O: ctx.outro ? P[ctx.outro].nome : 'alguém' }); if (gt && rnd() < 0.3) frase(gt, { tipo: 'orientacao', quem: 'G', gatilho: gTipo }, 'medio'); }
       if (contra && adaptacoes[contra]) { frase(adaptacoes[contra], { tipo: 'orientacao', quem: contra, oposicao: true }, 'medio'); adaptacoes[contra] = null; }
       if (gTipo === 'ameaca' && contra && contra !== 'inimigo') AF.sentir({ quem: 'G', desej: -0.6, importancia: 0.7, prospectivo: true, controle: 0.4, cap: c + 1, causa: P[contra]?.nome });
@@ -1338,6 +1340,9 @@ export function* gerarObra(opcoes = {}) {
         // MN2: o episódio fica na memória de quem viveu (com lugar, companhia, emoção e importância)
         const epi = { oque: ini.g.descricao, resultado: r.resultado, com: ctx.outro ? [ctx.outro] : [], emocao: AF.dominante('G', 0)?.e || null, importancia: Math.min(1, Math.abs(DES) * 0.6 + (MOT.pesoDe(ini.g) || 0.3) * 0.6) };
         MW.lembrar('G', epi); if (ctx.outro && P[ctx.outro]) MW.lembrar(ctx.outro, { ...epi, com: ['G'] });
+        // v4.22 · P04-A-03 (experimento.prospectiva): o que deu errado vira intenção de voltar a isso quando a mesma situação se repetir.
+        // A/B com o mesmo avaliador: 8 capítulos neutro (24 obras: nova +0,04, multi −0,01); 40 capítulos, antiga −0,11 e frases repetidas +0,32 pp — não adotado
+        if (DES < 0 && EXP.prospectiva) MEM.pretender('G', ini.g.descricao, { tema: tipo, pessoa: ctx.outro || null, prazo: c + 1 + 20 });
         { const epM = { ...epi, cap: c + 1, lugar: local.nome, tema: tipo, evento: evNucleo, pendente: DES < 0 }; MEM.gravar('G', epM); if (ctx.outro && P[ctx.outro]) MEM.gravar(ctx.outro, { ...epM, com: ['G'] }); }
         if (dG && rnd() < 0.6) pensarComCausa(dG, r.resultado, ini.g);
         if (ctx.outro && P[ctx.outro] && rnd() < 0.5) reagir(ctx.outro, { sobre: 'G', desej: DES, importancia: 0.6, origem: 'outro' }, { modo: 'mostrada', chance: 0.6 });
@@ -1398,7 +1403,7 @@ export function* gerarObra(opcoes = {}) {
     marcar('escrita');
     { // Fase 7: críticos do capítulo, revisão em passagens e pontuação multidimensional
       GC.atualizar();
-      const estCrit = { causal: GC.doCapitulo(c + 1), eventosCap: NUC.eventosDoCapitulo(c + 1), misterios: NI.misterios.map((m) => ({ pergunta: m.pergunta, revelacaoFinal: m.revelacaoFinal, textoVerdade: m.id === 'mandante' ? VOC.adaptar(SEGREDOS[0].texto) : null })), tracos: Object.fromEntries(Object.keys(AG.A).map((k) => [k, AG.A[k].tracos])), contratosCap: NI.contratos.filter((x) => x.cap === c + 1), mortosAntes: mortosNoInicio, controle: null, narrador: NARRADOR, ausentesSemReparo: (cont.falasDeAusentesSemReparo || 0) - ausentes0, pendenciasVencidas: RD.vencidas(c + 1).length, abandonadas: [...NI.preps.values()].filter((x) => x.estado === 'abandonada' && x.resolvida === c + 1).length, misteriosInconsistentes: NI.misterios.filter((m) => m.revelacaoFinal?.cap === c + 1 && m.consistente === false).length };
+      const estCrit = { sabeFato: (quem, fato) => quem === 'G' || ['A2', 'A', 'X'].includes(quem) || !!saberes[fato]?.has(quem), causal: GC.doCapitulo(c + 1), eventosCap: NUC.eventosDoCapitulo(c + 1), misterios: NI.misterios.map((m) => ({ pergunta: m.pergunta, revelacaoFinal: m.revelacaoFinal, textoVerdade: m.id === 'mandante' ? VOC.adaptar(SEGREDOS[0].texto) : null })), tracos: Object.fromEntries(Object.keys(AG.A).map((k) => [k, AG.A[k].tracos])), contratosCap: NI.contratos.filter((x) => x.cap === c + 1), mortosAntes: mortosNoInicio, controle: null, narrador: NARRADOR, ausentesSemReparo: (cont.falasDeAusentesSemReparo || 0) - ausentes0, pendenciasVencidas: RD.vencidas(c + 1).length, abandonadas: [...NI.preps.values()].filter((x) => x.estado === 'abandonada' && x.resolvida === c + 1).length, misteriosInconsistentes: NI.misterios.filter((m) => m.revelacaoFinal?.cap === c + 1 && m.consistente === false).length };
       const montar = (fs) => [titulo, '', ...paragrafos(fs)].join('\n');
       const capC = { numero: c + 1, titulo, plano: pc.cenas, frases, texto };
       let pont;

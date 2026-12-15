@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-14 · v4.22.0 · Especificação mestra v6, incremento 22 (de onde vem o que cada um sabe)
+
+Todo conhecimento de um personagem agora tem origem: quem contou, o que mostrou, com que confiança, quando e como. Boatos perdem força ao passar de boca em boca; mentiras, suspeitas e hipóteses ficam registradas como tais e nunca mudam a verdade; uma prova contrária enfraquece a crença e fica no histórico. Um crítico novo acusa a fala de um personagem que usa algo que ele não tinha como saber. A obra sai igual.
+
 ## 2026-12-14 · v4.21.0 · Especificação mestra v6, incremento 21 (memória em 15 camadas)
 
 A correção do crescimento de memória (BUG-031) foi concluída. A memória dos personagens ganhou as 15 camadas da especificação, cada uma com regras declaradas e conferidas, entre elas foco de atenção, intenções para o futuro, habilidades praticadas e esquecimento que não apaga o que aconteceu. A obra sai igual; o uso dessas camadas para mudar as escolhas da história é o próximo passo.

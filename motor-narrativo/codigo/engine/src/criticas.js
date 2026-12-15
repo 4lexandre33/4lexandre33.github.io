@@ -65,6 +65,8 @@ export function criticarCapitulo(cap, est = {}) {
     else out.push(oc('espacial', 'ESP-PRECONDICAO', 'grave', null, e.id, `pré-condição "${v}" violada`, { afetados: [e.id] }));
   // 8 epistemológico — o narrador limitado não revela a verdade de um mistério antes da revelação
   for (const m of est.misterios || []) if (m.revelacaoFinal ? m.revelacaoFinal.cap > cap.numero : true) for (const f of F) if (f.tipo !== 'fala' && m.textoVerdade && f.texto.includes(m.textoVerdade)) out.push(oc('epistemologico', 'EPIST-REVELACAO-PRECOCE', 'grave', f.i, f.texto, `a verdade de "${m.pergunta}" aparece antes da revelação`));
+  // v4.22 · P04-D-04: personagem não usa o que não sabe — fala que se apoia num fato que o falante não adquiriu
+  if (est.sabeFato) for (const f of F) if (f.tipo === 'fala' && f.fatoFala && f.quem && !est.sabeFato(f.quem, f.fatoFala)) out.push(oc('epistemologico', 'EPIST-SABER-NAO-ADQUIRIDO', 'grave', f.i, f.texto, `${f.quem} fala de "${f.fatoFala}" sem ter como saber`, { afetados: [f.quem] }));
   // 9 psicológico — ato de fala que contradiz a personalidade, sem justificativa
   if (est.tracos) for (const f of F) if (f.tipo === 'fala' && f.ato && est.tracos[f.quem]) { const t = est.tracos[f.quem];
     if (f.ato === 'mentir' && t.honestidade > 0.72) out.push(oc('psicologico', 'PSI-MENTIRA-HONESTA', 'media', f.i, f.texto, 'personagem muito honesto mentindo sem motivo registrado', { afetados: [f.quem] }));

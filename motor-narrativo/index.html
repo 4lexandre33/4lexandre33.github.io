@@ -499,6 +499,7 @@ var MotorNarrativo = (() => {
     GRAUS: () => GRAUS,
     LIMITES_PADRAO: () => LIMITES_PADRAO,
     MAPA_SEMANTICO: () => MAPA_SEMANTICO,
+    METODOS_SABER: () => METODOS_SABER,
     MODALIDADES: () => MODALIDADES,
     MODELOS_PAPEL: () => MODELOS_PAPEL,
     MOMENTOS: () => MOMENTOS,
@@ -546,6 +547,7 @@ var MotorNarrativo = (() => {
     TEMPOS_VERBAIS: () => TEMPOS_VERBAIS,
     TENSAO_ARCO: () => TENSAO_ARCO,
     TENSAO_CENA: () => TENSAO_CENA,
+    TIPOS_CRENCA: () => TIPOS_CRENCA,
     TIPOS_EVENTO: () => TIPOS_EVENTO,
     TIPOS_PENSAMENTO: () => TIPOS_PENSAMENTO,
     TIPOS_SITUACAO: () => TIPOS_SITUACAO,
@@ -819,6 +821,7 @@ var MotorNarrativo = (() => {
     validarOperador: () => validarOperador,
     validarPacote: () => validarPacote,
     validarProposicao: () => validarProposicao,
+    validarSaber: () => validarSaber,
     validarSalvo: () => validarSalvo,
     validarSituacao: () => validarSituacao,
     validarUniverso: () => validarUniverso,
@@ -1016,12 +1019,17 @@ var MotorNarrativo = (() => {
           classe = nomeClasse.get(proto);
           if (!classe) throw new Error(`instância de classe não registrada em ${caminho}: ${proto?.constructor?.name}`);
         }
-        const o = {};
-        for (const k of Object.keys(v)) {
-          if (Object.getOwnPropertyDescriptor(v, k)?.get) continue;
-          o[k] = cod2(v[k], caminho + "." + k);
+        const ks0 = classe || temAcessor(v) || caminho === "$" ? null : Object.keys(v);
+        const tbO = ks0 && ks0.length >= 3 ? tabela(ks0.map((k) => v[k])) : null;
+        if (tbO) corpo = { $O: tbO.esq, $K: ks0.map((k, i) => [k, tbO.ix[i], ...tbO.esq[tbO.ix[i]].map((c) => cod2(v[k][c], caminho + "." + k + "." + c))]) };
+        else {
+          const o = {};
+          for (const k of Object.keys(v)) {
+            if (Object.getOwnPropertyDescriptor(v, k)?.get) continue;
+            o[k] = cod2(v[k], caminho + "." + k);
+          }
+          corpo = classe ? { $c: classe, o } : { $o: o };
         }
-        corpo = classe ? { $c: classe, o } : { $o: o };
       }
       return { ...id ? { $id: id } : {}, ...pino ? { $p: pino } : {}, ...corpo };
     };
@@ -1079,6 +1087,17 @@ var MotorNarrativo = (() => {
           });
           alvo.push(o);
         });
+      } else if (corpo.$K) {
+        const velho = ehObj(fonte) ? { ...fonte } : {};
+        for (const k of Object.keys(alvo)) delete alvo[k];
+        for (const l of corpo.$K) {
+          const vo = ehObj(velho[l[0]]) ? velho[l[0]] : {};
+          const x = {};
+          corpo.$O[l[1]].forEach((c, j) => {
+            x[c] = dec3(l[j + 2], vo[c]);
+          });
+          alvo[l[0]] = x;
+        }
       } else {
         const o = corpo.$o || corpo.o;
         const velho = ehObj(fonte) ? { ...fonte } : {};
@@ -1136,7 +1155,7 @@ var MotorNarrativo = (() => {
         alvo = Object.create(C2.prototype);
       } else alvo = {};
       if (v.$id != null) porId.set(v.$id, alvo);
-      if (v.$p && !v.$m && !v.$L && !v.$M1 && !v.$Mi && !v.$s && !v.$a && !v.$t && !v.$o && !v.$c) return alvo;
+      if (v.$p && !v.$m && !v.$L && !v.$M1 && !v.$Mi && !v.$s && !v.$a && !v.$t && !v.$o && !v.$K && !v.$c) return alvo;
       if (v.$d == null) preencher2(alvo, v, dec2, v.$p ? alvo : atual);
       return alvo;
     };
@@ -2995,7 +3014,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.21.0";
+  var VERSAO = "4.22.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -11327,10 +11346,15 @@ N11.extincao 0.5: sumir desaparecer
     CONDICOES: () => CONDICOES,
     EFEITOS: () => EFEITOS,
     ESTADOS_ACAO: () => ESTADOS_ACAO,
+    METODOS_SABER: () => METODOS_SABER,
+    TIPOS_CRENCA: () => TIPOS_CRENCA,
     aplicarEvento: () => aplicarEvento,
     consultarNucleo: () => consultarNucleo,
     criarNucleo: () => criarNucleo,
-    restaurarNucleo: () => restaurarNucleo
+    proveniencia: () => proveniencia,
+    registrarCrenca: () => registrarCrenca,
+    restaurarNucleo: () => restaurarNucleo,
+    validarSaber: () => validarSaber
   });
   var ACOES = {
     mover: { pre: [{ tipo: "vivo", sujeito: "$agente" }], efe: [{ tipo: "esta_em", sujeito: "$agente", objeto: "$local" }] },
@@ -11346,6 +11370,9 @@ N11.extincao 0.5: sumir desaparecer
     morrer: { pre: [{ tipo: "vivo", sujeito: "$paciente" }], efe: [{ tipo: "fisico", sujeito: "$paciente", objeto: "vivo", valor: false }] },
     saber: { observavel: "oculto", pre: [], efe: [{ tipo: "sabe", sujeito: "$agente", objeto: "$fato" }] },
     mentir: { pre: [{ tipo: "vivo", sujeito: "$agente" }], efe: [{ tipo: "cre", sujeito: "$paciente", objeto: "$falso", valor: "$fato" }] },
+    // v4.22 · P04-D-02/03: rumor (crença que chega de boca em boca, perdendo confiança) e evidência contrária (revisa a crença)
+    rumor: { observavel: "oculto", pre: [], efe: [{ tipo: "cre", sujeito: "$paciente", objeto: "$fato" }] },
+    evidencia_contraria: { observavel: "oculto", pre: [], efe: [{ tipo: "revisa", sujeito: "$paciente", objeto: "$fato", valor: "$peso" }] },
     desmentir: { pre: [], efe: [{ tipo: "refuta", sujeito: "$paciente", objeto: "$falso" }, { tipo: "sabe", sujeito: "$paciente", objeto: "$fato" }] },
     mudar_relacao: { pre: [], efe: [{ tipo: "relacao", sujeito: "$agente", objeto: "$paciente", valor: "$delta" }] },
     objetivo: { pre: [], efe: [{ tipo: "objetivo", sujeito: "$objetivo", objeto: "$estado" }] },
@@ -11367,7 +11394,7 @@ N11.extincao 0.5: sumir desaparecer
     destruir: { pre: [{ tipo: "existe", sujeito: "$objeto" }], efe: [{ tipo: "destruido", sujeito: "$objeto" }] }
   };
   var CONDICOES = /* @__PURE__ */ new Set(["vivo", "ferido", "livre_ou_dono", "existe", "cabe", "portador", "estado_igual", "minimo", "sabe", "no_lugar", "nao_ferido", "maximo", "lei"]);
-  var EFEITOS = /* @__PURE__ */ new Set(["esta_em", "dono", "estado", "fisico", "sabe", "cre", "refuta", "relacao", "objetivo", "tentou", "contido", "proprietario", "devolve", "destruido", "incrementa", "tempo_corpo"]);
+  var EFEITOS = /* @__PURE__ */ new Set(["esta_em", "dono", "estado", "fisico", "sabe", "cre", "revisa", "refuta", "relacao", "objetivo", "tentou", "contido", "proprietario", "devolve", "destruido", "incrementa", "tempo_corpo"]);
   var congelar = (o) => {
     if (o && typeof o === "object" && !Object.isFrozen(o)) {
       Object.freeze(o);
@@ -11375,7 +11402,66 @@ N11.extincao 0.5: sumir desaparecer
     }
     return o;
   };
-  var projVazia = () => ({ lugarDe: {}, posse: {}, prop: {}, contido: {}, local: {}, fisico: {}, saber: {}, cre: {}, refutado: {}, rel: {}, objetivos: {}, estado: {}, tentativas: 0 });
+  var METODOS_SABER = ["testemunhou", "ouviu de alguém", "descobriu", "deduziu", "leu", "soube"];
+  function proveniencia(E2, s, o, ev, forcado = null) {
+    const pp = ev.papeis || {};
+    const it = String(ev.intencao || "");
+    let metodo, fonte = null, confianca;
+    if (forcado) {
+      metodo = forcado;
+      confianca = 1;
+    } else if (["explicar", "transmitir", "ensinar", "contar", "avisar", "confessar"].includes(ev.tipo)) {
+      metodo = "ouviu de alguém";
+      fonte = pp.agente ?? null;
+      confianca = 0.85;
+    } else if (["descobrir", "investigar", "desmentir", "deduzir"].includes(ev.tipo)) {
+      metodo = ev.tipo === "deduzir" ? "deduziu" : "descobriu";
+      confianca = ev.tipo === "deduzir" ? 0.7 : 1;
+    } else if (/viu|testemunh/.test(it)) {
+      metodo = "testemunhou";
+      confianca = 1;
+    } else if (/\bde (.+)$/.test(it)) {
+      metodo = "ouviu de alguém";
+      fonte = it.match(/\bde (.+)$/)[1];
+      confianca = 0.85;
+    } else if (/leu|carta|livro|bilhete/.test(it)) {
+      metodo = "leu";
+      confianca = 0.9;
+    } else {
+      metodo = "soube";
+      confianca = 0.8;
+    }
+    if (pp.metodo) metodo = pp.metodo;
+    if (pp.fonte !== void 0) fonte = pp.fonte;
+    if (pp.confianca != null) confianca = Number(pp.confianca);
+    (E2.prov || (E2.prov = {}))[s + "|" + o] = { fonte, evidencia: pp.evidencia ?? ev.id ?? null, confianca, data: ev.instante?.cap ?? null, metodo };
+  }
+  var TIPOS_CRENCA = ["crenca", "suspeita", "hipotese", "rumor", "mentira"];
+  function registrarCrenca(E2, s, o, ev) {
+    const pp = ev.papeis || {};
+    const P3 = E2.provCre || (E2.provCre = {});
+    const tipo = pp.tipoCrenca || (ev.tipo === "mentir" ? "mentira" : ev.tipo === "suspeitar" ? "suspeita" : ev.tipo === "rumor" ? "rumor" : ["deduzir", "supor", "hipotese"].includes(ev.tipo) ? "hipotese" : "crenca");
+    let confianca = { crenca: 0.8, suspeita: 0.4, hipotese: 0.5, rumor: 0.5, mentira: 0.6 }[tipo];
+    if (tipo === "rumor") {
+      const a = pp.agente;
+      const base2 = a == null ? 0.6 : P3[a + "|" + o]?.confianca ?? (E2.saber[o]?.includes(a) ? E2.prov?.[a + "|" + o]?.confianca ?? 0.85 : 0.6);
+      confianca = +(base2 * 0.7).toFixed(4);
+    }
+    if (pp.confianca != null) confianca = Number(pp.confianca);
+    const velho = P3[s + "|" + o];
+    if (velho && velho.estado !== "abandonada" && velho.confianca >= confianca) return;
+    P3[s + "|" + o] = { tipo, fonte: pp.agente ?? null, evidencia: pp.evidencia ?? ev.id ?? null, confianca, data: ev.instante?.cap ?? null, estado: "ativa", ...velho?.revisoes ? { revisoes: velho.revisoes } : {} };
+  }
+  function validarSaber(r) {
+    const p = [];
+    if (!r || typeof r !== "object") return ["sem registro"];
+    for (const k of ["fonte", "evidencia", "confianca", "data", "metodo"]) if (!(k in r)) p.push("falta " + k);
+    if (!(typeof r.confianca === "number" && r.confianca >= 0 && r.confianca <= 1)) p.push("confiança fora de [0, 1]");
+    if (!METODOS_SABER.includes(r.metodo) && typeof r.metodo !== "string") p.push("método inválido");
+    if (r.evidencia == null) p.push("sem evidência");
+    return p;
+  }
+  var projVazia = () => ({ lugarDe: {}, posse: {}, prop: {}, contido: {}, local: {}, fisico: {}, saber: {}, prov: {}, cre: {}, provCre: {}, refutado: {}, rel: {}, objetivos: {}, estado: {}, tentativas: 0 });
   function aplicarEvento(E2, ev) {
     var _a, _b, _c, _d, _e, _f, _g, _h, _i;
     for (const f of ev.efeitos) {
@@ -11470,11 +11556,28 @@ N11.extincao 0.5: sumir desaparecer
           break;
         // inferência: quem morre deixa de possuir
         case "sabe":
-          ((_f = E2.saber)[o] || (_f[o] = [])).includes(s) || E2.saber[o].push(s);
+          if (!((_f = E2.saber)[o] || (_f[o] = [])).includes(s)) {
+            E2.saber[o].push(s);
+            proveniencia(E2, s, o, ev);
+          }
           break;
         case "cre":
           ((_g = E2.cre)[o] || (_g[o] = [])).includes(s) || E2.cre[o].push(s);
+          registrarCrenca(E2, s, o, ev);
           break;
+        case "revisa": {
+          const r = E2.provCre?.[s + "|" + o];
+          if (!r) break;
+          const peso = Math.max(0, Math.min(1, Number(f.valor) || 0.5));
+          const antes = r.confianca;
+          r.confianca = +(antes * (1 - peso)).toFixed(4);
+          (r.revisoes || (r.revisoes = [])).push({ data: ev.instante?.cap ?? null, evidencia: ev.papeis?.evidencia ?? ev.id ?? null, de: antes, para: r.confianca });
+          if (r.confianca < 0.2) {
+            r.estado = "abandonada";
+            if (E2.cre[o]) E2.cre[o] = E2.cre[o].filter((x) => x !== s);
+          }
+          break;
+        }
         case "refuta":
           E2.refutado[o] = true;
           if (E2.cre[o]) E2.cre[o] = E2.cre[o].filter((x) => x !== s);
@@ -11495,7 +11598,10 @@ N11.extincao 0.5: sumir desaparecer
       }
     }
     if (ev.papeis.fato && ev.testemunhas?.length && ev.tipo !== "mentir" && ev.observavel !== "oculto") {
-      for (const t2 of ev.testemunhas) if (E2.fisico[t2]?.vivo !== false) ((_h = E2.saber)[_i = ev.papeis.fato] || (_h[_i] = [])).includes(t2) || E2.saber[ev.papeis.fato].push(t2);
+      for (const t2 of ev.testemunhas) if (E2.fisico[t2]?.vivo !== false && !((_h = E2.saber)[_i = ev.papeis.fato] || (_h[_i] = [])).includes(t2)) {
+        E2.saber[ev.papeis.fato].push(t2);
+        proveniencia(E2, t2, ev.papeis.fato, ev, "testemunhou");
+      }
     }
     return E2;
   }
@@ -12038,6 +12144,20 @@ N11.extincao 0.5: sumir desaparecer
       },
       // v4.10 · P03-C-03: atributo de estado (energia…) sem criar entidade
       // v4.10 · P03-C-01: conhecimento de um personagem, com a transação aberta; ler não cria entidade
+      saberDe: (k, fato) => {
+        const e = typeof k === "string" && k.startsWith("ent_") ? k : porChave.get("pers:" + k);
+        if (!e || !(E2.saber[fato] || []).includes(e)) return null;
+        const r = E2.prov?.[e + "|" + fato];
+        return r ? { ...r } : null;
+      },
+      // v4.22 · P04-D-01
+      crencaDe: (k, fato) => {
+        const e = typeof k === "string" && k.startsWith("ent_") ? k : porChave.get("pers:" + k);
+        const r = e && E2.provCre?.[e + "|" + fato];
+        return r ? JSON.parse(JSON.stringify(r)) : null;
+      },
+      // v4.22 · P04-D-02
+      todosOsSaberes: () => Object.entries(E2.saber).flatMap(([f, ids]) => ids.map((id) => ({ quem: id, fato: f, ...E2.prov?.[id + "|" + f] || {} }))),
       sabe: (k, fato) => {
         const e = typeof k === "string" && k.startsWith("ent_") ? k : porChave.get("pers:" + k);
         if (!e) return false;
@@ -20416,7 +20536,7 @@ N11.extincao 0.5: sumir desaparecer
       if (n) g.curto.splice(0, n);
     };
     function absorver() {
-      var _a;
+      var _a, _b;
       if (!nucleo) return;
       const evs = nucleo.eventos;
       const nome = (x) => nucleo.entidadePorId(x)?.nome || x;
@@ -20451,6 +20571,11 @@ N11.extincao 0.5: sumir desaparecer
             const x = o[_a = ev.tipo] || (o[_a] = { n: 0, ultimo: 0 });
             x.n++;
             x.ultimo = ev.instante.cap ?? 0;
+            if (typeof ev.papeis?.tema === "string") {
+              const y = o[_b = ev.tipo + ":" + ev.papeis.tema] || (o[_b] = { n: 0, ultimo: 0 });
+              y.n++;
+              y.ultimo = x.ultimo;
+            }
           }
           if (ev.tipo === "mudar_relacao" && ev.agente === id) {
             const k = nome(ev.papeis.paciente);
@@ -20892,6 +21017,9 @@ N11.extincao 0.5: sumir desaparecer
     else out.push(oc("espacial", "ESP-PRECONDICAO", "grave", null, e.id, `pré-condição "${v}" violada`, { afetados: [e.id] }));
     for (const m of est.misterios || []) if (m.revelacaoFinal ? m.revelacaoFinal.cap > cap6.numero : true) {
       for (const f of F) if (f.tipo !== "fala" && m.textoVerdade && f.texto.includes(m.textoVerdade)) out.push(oc("epistemologico", "EPIST-REVELACAO-PRECOCE", "grave", f.i, f.texto, `a verdade de "${m.pergunta}" aparece antes da revelação`));
+    }
+    if (est.sabeFato) {
+      for (const f of F) if (f.tipo === "fala" && f.fatoFala && f.quem && !est.sabeFato(f.quem, f.fatoFala)) out.push(oc("epistemologico", "EPIST-SABER-NAO-ADQUIRIDO", "grave", f.i, f.texto, `${f.quem} fala de "${f.fatoFala}" sem ter como saber`, { afetados: [f.quem] }));
     }
     if (est.tracos) {
       for (const f of F) if (f.tipo === "fala" && f.ato && est.tracos[f.quem]) {
@@ -21364,7 +21492,7 @@ N11.extincao 0.5: sumir desaparecer
   var VALIDACAO = { "embaralhar": { "total": 0.875, "antigo": 0 }, "concordancia": { "total": 1, "antigo": 0 }, "duplicar": { "total": 1, "antigo": 1 }, "semResposta": { "total": 1, "antigo": 0.833 }, "inchar": { "total": 1, "antigo": 1 }, "vocabularioRaro": { "total": 0.792, "antigo": 0 } };
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.21.0";
+  var VERSAO_CHECKPOINT = "4.22.0";
   var POS_RX = /(^|[^\p{L}])(sorri\p{L}*|riu|ria|riam|rindo|risada\p{L}*|alegr\p{L}*|feliz\p{L}*|content\p{L}*|aliviad\p{L}*|achou graça|quase riu|satisfeit\p{L}*|animad\p{L}*)(?![\p{L}])/iu;
   var NEG_RX = /(^|[^\p{L}])(chor\p{L}*|lágrima\p{L}*|desesper\p{L}*|trist\p{L}*|apavor\p{L}*|angústia|amargur\p{L}*)(?![\p{L}])/iu;
   var DOR_FERIDO = ["O ombro ainda latejava a cada movimento mais brusco.", "O ferimento repuxava quando ele esquecia e esticava o braço.", "Cada passo lembrava a luta: o corpo ainda não tinha perdoado.", "Doía para respirar fundo, e ele respirava raso de propósito.", "O curativo estava úmido de novo; ele fingiu não perceber."];
@@ -21613,12 +21741,14 @@ N11.extincao 0.5: sumir desaparecer
     };
     const SIS_PODER = U.origem?.acoes?.sistema || null;
     if (!opcoes.experimento?.semNucleo) instalarAcoes(NUC, { pacote: U.origem });
+    const custoTecnica = (id, t2) => !opcoes.experimento?.procedural || !SIS_PODER ? t2.custo : Math.max(1, Math.round(t2.custo * (1 - (opcoes.experimento?.fatorProcedural ?? 0.5) * MEM.dominio(id, SIS_PODER.operador + ":" + t2.nome))));
     const gastarTecnica = (id, t2) => {
+      const custo = custoTecnica(id, t2);
       if (opcoes.experimento?.semNucleo || opcoes.experimento?.energiaAntiga || !SIS_PODER) {
-        P3[id].energia -= t2.custo;
+        P3[id].energia -= custo;
         return;
       }
-      executar2(NUC, SIS_PODER.operador, { agente: id, tema: t2.nome, custo: t2.custo }, { tentativa: false, pacote: U.origem, intencao: "usar " + t2.nome });
+      executar2(NUC, SIS_PODER.operador, { agente: id, tema: t2.nome, custo }, { tentativa: false, pacote: U.origem, intencao: "usar " + t2.nome });
     };
     const vistaSaber = (id) => ({
       has: (f) => NUC.sabe(id, f),
@@ -23040,19 +23170,19 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         ctx.ultimo = id;
         ctx.penultimoOutros = [id];
         if (prev?.tipo === "fala" && prev.quem === com && ctx.falaAnterior === id && r0 < 0.4) {
-          return frase(`— ${linha}`, { tipo: "fala", quem: id, ato: ato22 || ato, objetivo: ctx.falaComFato, dlg });
+          return frase(`— ${linha}`, { tipo: "fala", quem: id, ato: ato22 || ato, objetivo: ctx.falaComFato, fatoFala: fato?.[1] ?? null, dlg });
         }
         ctx.falaAnterior = id;
         let dic = ato22 && DLG.dicendi(ato22) || escolher2(DICENDI2[ato] || ["disse"], "dic" + ato);
         if (subtexto) dic += ", " + subtexto.gesto;
-        if (r0 < 0.45) return frase(`— ${semPonto} — ${dic} ${nome}.`, { tipo: "fala", quem: id, ato: ato22 || ato, objetivo: ctx.falaComFato, dlg });
+        if (r0 < 0.45) return frase(`— ${semPonto} — ${dic} ${nome}.`, { tipo: "fala", quem: id, ato: ato22 || ato, objetivo: ctx.falaComFato, fatoFala: fato?.[1] ?? null, dlg });
         if (r0 < 0.62) {
           const g = G2.vp(local.amb, "ger", null, ctx.props);
-          return g && frase(`— ${semPonto} — ${dic} ${nome}, ${g.texto}.`, { tipo: "fala", quem: id, ato: ato22 || ato, objetivo: ctx.falaComFato, dlg });
+          return g && frase(`— ${semPonto} — ${dic} ${nome}, ${g.texto}.`, { tipo: "fala", quem: id, ato: ato22 || ato, objetivo: ctx.falaComFato, fatoFala: fato?.[1] ?? null, dlg });
         }
         const ok = frase(G2.agir(nome, local.amb, pctx()) || `${nome} ${G2.gesto("pp")}.`, { tipo: "acao", quem: id });
         if (!ok) return false;
-        return frase(`— ${linha}`, { tipo: "fala", quem: id, ato: ato22 || ato, objetivo: ctx.falaComFato, dlg }, true) || true;
+        return frase(`— ${linha}`, { tipo: "fala", quem: id, ato: ato22 || ato, objetivo: ctx.falaComFato, fatoFala: fato?.[1] ?? null, dlg }, true) || true;
       });
       const abrirCena = (k, lugar, tipo) => {
         ctx.ultimo = null;
@@ -23313,7 +23443,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
               acao("G");
             }
             const tg = escolher2(tecG.slice(1), "tgc");
-            if (P3.G.energia >= tg.custo) {
+            if (P3.G.energia >= custoTecnica("G", tg)) {
               const alvos = G2.nomesDe(local.amb, ["fixo", "nat", "peq"]);
               tentar2(() => {
                 const n = escolher2(alvos, "alvo");
@@ -23568,7 +23698,9 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         if (MW.expor("lugar:" + lugar.nome) && rnd() < 0.8) frase(exposicaoLugar(lugar), { tipo: "exposicao", funcao: "expor", fonte: "lugar " + lugar.nome }, true);
         if (tipo !== "luta" && (ctx.lembrancas || 0) < 2 && rnd() < 0.4) {
           const gAtual = E2.O.abertos((g) => g.dono === "G").sort((a, b) => pesoObjetivo(b, c + 1) - pesoObjetivo(a, c + 1))[0];
-          const ep = EXP.memoriaAntiga ? MW.lembrancaPara("G", c + 1) : MEM.lembrancaPara("G", { texto: [tipo, ctx.tema, gAtual?.descricao].filter(Boolean).join(" "), lugar: local.nome, presentes: MW.sit.presentes, cap: c + 1 });
+          const intP = EXP.memoriaAntiga || !EXP.prospectiva ? null : MEM.intencoesPara("G", { lugar: local.nome, presentes: [ctx.outro].filter(Boolean), tema: tipo, cap: c + 1 })[0];
+          const ep = EXP.memoriaAntiga ? MW.lembrancaPara("G", c + 1) : MEM.lembrancaPara("G", { texto: [tipo, ctx.tema, intP?.oque ?? gAtual?.descricao].filter(Boolean).join(" "), lugar: local.nome, presentes: MW.sit.presentes, cap: c + 1 });
+          if (ep && intP) MEM.cumprirIntencao(intP.id);
           if (ep && ++ctx.lembrancas) frase(textoLembranca(ep, c + 1, EXP.memoriaAntiga ? "" : gAtual?.descricao), { tipo: "memoria", quem: "G", funcao: "interiorizar", fonte: "memória do cap. " + ep.cap }, true);
         }
         if (gTipo) {
@@ -23670,6 +23802,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
           const epi = { oque: ini.g.descricao, resultado: r.resultado, com: ctx.outro ? [ctx.outro] : [], emocao: AF.dominante("G", 0)?.e || null, importancia: Math.min(1, Math.abs(DES2) * 0.6 + (MOT.pesoDe(ini.g) || 0.3) * 0.6) };
           MW.lembrar("G", epi);
           if (ctx.outro && P3[ctx.outro]) MW.lembrar(ctx.outro, { ...epi, com: ["G"] });
+          if (DES2 < 0 && EXP.prospectiva) MEM.pretender("G", ini.g.descricao, { tema: tipo, pessoa: ctx.outro || null, prazo: c + 1 + 20 });
           {
             const epM = { ...epi, cap: c + 1, lugar: local.nome, tema: tipo, evento: evNucleo, pendente: DES2 < 0 };
             MEM.gravar("G", epM);
@@ -23777,7 +23910,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       marcar("escrita");
       {
         GC.atualizar();
-        const estCrit = { causal: GC.doCapitulo(c + 1), eventosCap: NUC.eventosDoCapitulo(c + 1), misterios: NI.misterios.map((m) => ({ pergunta: m.pergunta, revelacaoFinal: m.revelacaoFinal, textoVerdade: m.id === "mandante" ? VOC2.adaptar(SEGREDOS2[0].texto) : null })), tracos: Object.fromEntries(Object.keys(AG2.A).map((k) => [k, AG2.A[k].tracos])), contratosCap: NI.contratos.filter((x) => x.cap === c + 1), mortosAntes: mortosNoInicio, controle: null, narrador: NARRADOR, ausentesSemReparo: (cont.falasDeAusentesSemReparo || 0) - ausentes0, pendenciasVencidas: RD.vencidas(c + 1).length, abandonadas: [...NI.preps.values()].filter((x) => x.estado === "abandonada" && x.resolvida === c + 1).length, misteriosInconsistentes: NI.misterios.filter((m) => m.revelacaoFinal?.cap === c + 1 && m.consistente === false).length };
+        const estCrit = { sabeFato: (quem, fato) => quem === "G" || ["A2", "A", "X"].includes(quem) || !!saberes[fato]?.has(quem), causal: GC.doCapitulo(c + 1), eventosCap: NUC.eventosDoCapitulo(c + 1), misterios: NI.misterios.map((m) => ({ pergunta: m.pergunta, revelacaoFinal: m.revelacaoFinal, textoVerdade: m.id === "mandante" ? VOC2.adaptar(SEGREDOS2[0].texto) : null })), tracos: Object.fromEntries(Object.keys(AG2.A).map((k) => [k, AG2.A[k].tracos])), contratosCap: NI.contratos.filter((x) => x.cap === c + 1), mortosAntes: mortosNoInicio, controle: null, narrador: NARRADOR, ausentesSemReparo: (cont.falasDeAusentesSemReparo || 0) - ausentes0, pendenciasVencidas: RD.vencidas(c + 1).length, abandonadas: [...NI.preps.values()].filter((x) => x.estado === "abandonada" && x.resolvida === c + 1).length, misteriosInconsistentes: NI.misterios.filter((m) => m.revelacaoFinal?.cap === c + 1 && m.consistente === false).length };
         const montar = (fs) => [titulo, "", ...paragrafos2(fs)].join("\n");
         const capC = { numero: c + 1, titulo, plano: pc.cenas, frases, texto };
         let pont;

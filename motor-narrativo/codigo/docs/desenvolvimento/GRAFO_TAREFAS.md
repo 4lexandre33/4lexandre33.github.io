@@ -142,10 +142,10 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 
 | ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
 |---|---|---|---|---|---|---|
-| P04-A | Memória hierárquica (15 camadas, contratos) | P1 | 12 | implementada | P02-B, P03-C, P04-A-01, P04-A-02, P04-A-03, P04-A-04, P04-A-05 | tests/integracao/memoria-camadas.test.js › as 15 camadas da seção 37 declaram função, retenção, recuperação e contrato |
+| P04-A | Memória hierárquica (15 camadas, contratos) | P1 | 12 | concluida | P02-B, P03-C, P04-A-01, P04-A-02, P04-A-03, P04-A-04, P04-A-05 | tests/integracao/memoria-camadas.test.js › as 15 camadas da seção 37 declaram função, retenção, recuperação e contrato; tests/integracao/memoria-camadas.test.js › a saída real das camadas do protagonista numa obra segue a forma declarada |
 | P04-B | Recuperação associativa híbrida (léxica, semântica, causal) | P1 | 16 | pendente | P02-F, P03-F, P01-BUG-011, P04-B-01, P04-B-02, P04-B-03, P04-B-04, P04-B-05 | — |
 | P04-C | Consolidação em níveis (cena → obra) | P1 | 8 | pendente | P04-A, P04-C-01, P04-C-02, P04-C-03 | — |
-| P04-D | Epistemologia completa (fonte, evidência, confiança) | P1 | 13 | pendente | P01-F, P04-A, P01-BUG-021, P04-D-01, P04-D-02, P04-D-03, P04-D-04 | — |
+| P04-D | Epistemologia completa (fonte, evidência, confiança) | P1 | 13 | concluida | P01-F, P04-A, P01-BUG-021, P04-D-01, P04-D-02, P04-D-03, P04-D-04 | tests/integracao/epistemologia.test.js › numa obra, nenhuma fala usa fato que o falante não tem (e as falas com fato existem) |
 | P04-E | Memória do leitor | P1 | 8 | pendente | P04-C, P04-E-01, P04-E-02, P04-E-03 | — |
 | P04-A-01 | contrato de cada uma das 15 camadas de memória | P1 | 2 | concluida | P02-B, P03-C | tests/integracao/memoria-camadas.test.js › as 15 camadas da seção 37 declaram função, retenção, recuperação e contrato; tests/integracao/memoria-camadas.test.js › o validador recusa camada incompleta; tests/integracao/memoria-camadas.test.js › a saída real das camadas do protagonista numa obra segue a forma declarada |
 | P04-A-02 | memória de trabalho e curto prazo separadas da episódica | P1 | 3 | concluida | P02-B, P03-C, P04-A-01 | tests/integracao/memoria-camadas.test.js › a memória de trabalho tem capacidade limitada (4) e o menos ativo sai; tests/integracao/memoria-camadas.test.js › decaimento próprio: a ativação cai a cada cena e o item sai abaixo do piso, sem mexer nos episódios; tests/integracao/memoria-camadas.test.js › curto prazo: os últimos 8 eventos vividos, e o que tem mais de um capítulo sai |
@@ -160,10 +160,10 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P04-C-01 | resumo estruturado por cena e capítulo | P1 | 3 | pendente | P04-A | — |
 | P04-C-02 | consolidação em arco, saga e obra | P1 | 3 | pendente | P04-A, P04-C-01 | — |
 | P04-C-03 | resumo não substitui fato necessário à continuidade | P1 | 2 | pendente | P04-A, P04-C-02 | — |
-| P04-D-01 | informação com fonte, evidência, confiança, data e método | P1 | 2 | pendente | P01-F, P04-A | — |
-| P04-D-02 | crença, suspeita, hipótese, rumor e mentira distintos | P1 | 3 | pendente | P01-F, P04-A, P04-D-01 | — |
-| P04-D-03 | revisão de crença com histórico | P1 | 3 | pendente | P01-F, P04-A, P04-D-02 | — |
-| P04-D-04 | personagem não usa o que não sabe | P1 | 3 | pendente | P01-F, P04-A, P04-D-01 | — |
+| P04-D-01 | informação com fonte, evidência, confiança, data e método | P1 | 2 | concluida | P01-F, P04-A | tests/integracao/epistemologia.test.js › cada saber do núcleo tem os campos, com o método certo para cada origem; tests/integracao/epistemologia.test.js › numa obra, todo saber do núcleo passa no validador do contrato; tests/integracao/epistemologia.test.js › o validador recusa registro incompleto |
+| P04-D-02 | crença, suspeita, hipótese, rumor e mentira distintos | P1 | 3 | concluida | P01-F, P04-A, P04-D-01 | tests/integracao/epistemologia.test.js › rumor propagado perde confiança a cada boca; tests/integracao/epistemologia.test.js › mentira, suspeita e hipótese ficam registradas como tais e não mudam a verdade |
+| P04-D-03 | revisão de crença com histórico | P1 | 3 | concluida | P01-F, P04-A, P04-D-02 | tests/integracao/epistemologia.test.js › evidência contrária reduz a confiança e registra a revisão; abaixo de 0,2 a crença é abandonada |
+| P04-D-04 | personagem não usa o que não sabe | P1 | 3 | concluida | P01-F, P04-A, P04-D-01 | tests/integracao/epistemologia.test.js › o crítico epistemológico acusa fala apoiada em fato não adquirido, e só ela; tests/propriedades/invariantes.test.js › 5 · personagens não utilizam conhecimentos não adquiridos |
 | P04-E-01 | modelo do leitor: fatos conhecidos, sugeridos, pistas e perguntas | P1 | 3 | pendente | P04-C | — |
 | P04-E-02 | repetição de informação sem finalidade detectada | P1 | 2 | pendente | P04-C, P04-E-01 | — |
 | P04-E-03 | informação esquecível e recontextualização | P1 | 3 | pendente | P04-C, P04-E-02 | — |
@@ -598,29 +598,6 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
   - teste: `tests/integracao/fluxo-invertido.test.js › A/B da inversão contra o fluxo atual`
   - depende de: P03-C, P03-D, P03-E, P03-F, P03-G-03
 
-## P04-A · Memória hierárquica (15 camadas, contratos)
-
-- **P04-A-01** contrato de cada uma das 15 camadas de memória _(concluida, P1, complexidade 2)_
-  - aceita quando: cada camada declara função, retenção, recuperação e contrato; validador recusa camada incompleta
-  - teste: `tests/integracao/memoria-camadas.test.js › contrato de cada uma das 15 camadas de memória`
-  - depende de: P02-B, P03-C
-- **P04-A-02** memória de trabalho e curto prazo separadas da episódica _(concluida, P1, complexidade 3)_
-  - aceita quando: capacidade limitada da memória de trabalho; decaimento próprio
-  - teste: `tests/integracao/memoria-camadas.test.js › memória de trabalho e curto prazo separadas da episódica`
-  - depende de: P02-B, P03-C, P04-A-01
-- **P04-A-03** memória prospectiva (intenções futuras) _(concluida, P1, complexidade 3)_
-  - aceita quando: intenção com gatilho dispara no contexto certo; não envelhece antes do prazo
-  - teste: `tests/integracao/memoria-camadas.test.js › memória prospectiva (intenções futuras)`
-  - depende de: P02-B, P03-C
-- **P04-A-04** memória procedural (como fazer) _(concluida, P1, complexidade 2)_
-  - aceita quando: habilidade praticada reduz custo do operador; esquecimento lento
-  - teste: `tests/integracao/memoria-camadas.test.js › memória procedural (como fazer)`
-  - depende de: P02-B, P03-C
-- **P04-A-05** esquecimento psicológico sem apagar a realidade _(concluida, P1, complexidade 2)_
-  - aceita quando: personagem esquece, núcleo e registros de continuidade mantêm o fato
-  - teste: `tests/integracao/memoria-camadas.test.js › esquecimento psicológico sem apagar a realidade`
-  - depende de: P02-B, P03-C
-
 ## P04-B · Recuperação associativa híbrida (léxica, semântica, causal)
 
 - **P04-B-01** expansão por sinônimos e hiperônimos do OpenWordNet-PT _(pendente, P1, complexidade 3)_
@@ -658,25 +635,6 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
   - aceita quando: apagar episódios consolidados não muda consultas de continuidade
   - teste: `tests/integracao/consolidacao.test.js › resumo não substitui fato necessário à continuidade`
   - depende de: P04-A, P04-C-02
-
-## P04-D · Epistemologia completa (fonte, evidência, confiança)
-
-- **P04-D-01** informação com fonte, evidência, confiança, data e método _(pendente, P1, complexidade 2)_
-  - aceita quando: cada saber do núcleo tem os campos; validador do contrato
-  - teste: `tests/integracao/epistemologia.test.js › informação com fonte, evidência, confiança, data e método`
-  - depende de: P01-F, P04-A
-- **P04-D-02** crença, suspeita, hipótese, rumor e mentira distintos _(pendente, P1, complexidade 3)_
-  - aceita quando: rumor propagado perde confiança; mentira não muda a verdade
-  - teste: `tests/integracao/epistemologia.test.js › crença, suspeita, hipótese, rumor e mentira distintos`
-  - depende de: P01-F, P04-A, P04-D-01
-- **P04-D-03** revisão de crença com histórico _(pendente, P1, complexidade 3)_
-  - aceita quando: evidência contrária reduz confiança e registra a revisão
-  - teste: `tests/integracao/epistemologia.test.js › revisão de crença com histórico`
-  - depende de: P01-F, P04-A, P04-D-02
-- **P04-D-04** personagem não usa o que não sabe _(pendente, P1, complexidade 3)_
-  - aceita quando: crítico epistemológico acusa fala com conhecimento não adquirido; invariante em teste de propriedade
-  - teste: `tests/integracao/epistemologia.test.js › personagem não usa o que não sabe`
-  - depende de: P01-F, P04-A, P04-D-01
 
 ## P04-E · Memória do leitor
 

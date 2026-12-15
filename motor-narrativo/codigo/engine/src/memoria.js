@@ -266,7 +266,7 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
       for (const id of new Set([ev.agente, ev.papeis.paciente, ...(ev.testemunhas || [])])) {
         if (!id) continue; const g = aggDe(id); g.curto.push({ id: ev.id, tipo: ev.tipo, cap: ev.instante.cap }); if (g.curto.length > 8) g.curto.shift(); podarCurto(g); focar(id, 'ev:' + ev.id, ev.tipo, 1);
         if (ev.tipo === 'resolver_cena' && ev.agente === id && /sim/.test(ev.papeis.resultado)) { const o = nome(ev.papeis.objetivo); const k = (o.match(/infinito|vermelho|azul|seis olhos|técnica|truque|energia|luta|moeda/i) || ['outras práticas'])[0].toLowerCase(); g.proc[k] = (g.proc[k] || 0) + 1; }
-        if (ev.agente === id && ev.estadoAcao !== 'fracassada' && !/^(saber|mover|objetivo|resolver_cena|mudar_estado|mudar_relacao|tempo_corpo)$/.test(ev.tipo)) { const o = (g.op ||= {}); const x = (o[ev.tipo] ||= { n: 0, ultimo: 0 }); x.n++; x.ultimo = ev.instante.cap ?? 0; } // v4.21 · P04-A-04: prática por operador
+        if (ev.agente === id && ev.estadoAcao !== 'fracassada' && !/^(saber|mover|objetivo|resolver_cena|mudar_estado|mudar_relacao|tempo_corpo)$/.test(ev.tipo)) { const o = (g.op ||= {}); const x = (o[ev.tipo] ||= { n: 0, ultimo: 0 }); x.n++; x.ultimo = ev.instante.cap ?? 0; if (typeof ev.papeis?.tema === 'string') { const y = (o[ev.tipo + ':' + ev.papeis.tema] ||= { n: 0, ultimo: 0 }); y.n++; y.ultimo = x.ultimo; } } // v4.21 · P04-A-04: prática por operador
         if (ev.tipo === 'mudar_relacao' && ev.agente === id) { const k = nome(ev.papeis.paciente); g.rel[k] = (g.rel[k] || 0) + Number(ev.papeis.delta || 0); }
       }
     }

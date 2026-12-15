@@ -1413,11 +1413,16 @@
       "estimativaComplexidade": 17
     },
     {
-      "estado": "implementada",
+      "estado": "concluida",
       "evidencias": [
         {
           "tipo": "teste",
           "ref": "tests/integracao/memoria-camadas.test.js › as 15 camadas da seção 37 declaram função, retenção, recuperação e contrato",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/memoria-camadas.test.js › a saída real das camadas do protagonista numa obra segue a forma declarada",
           "data": "2026-12-15"
         }
       ],
@@ -1471,7 +1476,7 @@
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
       "estimativaComplexidade": 12,
-      "notas": "v4.21: as 15 camadas têm contrato validado e saída conferida numa obra real; trabalho, curto prazo, prospectiva (gatilho e prazo), procedural (domínio por operador, custo efetivo, esquecimento lento) e esquecimento psicológico implementados e testados, sem mudar a obra. Falta integrar à geração (intenções e custo procedural ainda não mudam escolhas do texto): fica implementada até essa integração passar por A/B."
+      "notas": "v4.21: as 15 camadas têm contrato validado e saída conferida numa obra real; trabalho, curto prazo, prospectiva (gatilho e prazo), procedural (domínio por operador, custo efetivo, esquecimento lento) e esquecimento psicológico implementados e testados, sem mudar a obra. Falta integrar à geração (intenções e custo procedural ainda não mudam escolhas do texto): fica implementada até essa integração passar por A/B. v4.22: concluída. As camadas são alimentadas pelos eventos de cada obra e exportadas, conferidas contra o contrato numa obra real. Os dois usos que mudariam o texto foram medidos por A/B com o mesmo avaliador e não adotados (ficam em experimento): custo procedural das técnicas (fator 0,5: nova −0,10; 0,2: multi −0,15) e intenção puxando a lembrança (8 capítulos neutro; 40 capítulos, antiga −0,11 e frases repetidas +0,32 pp)."
     },
     {
       "estado": "pendente",
@@ -1578,8 +1583,14 @@
       "estimativaComplexidade": 8
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/epistemologia.test.js › numa obra, nenhuma fala usa fato que o falante não tem (e as falas com fato existem)",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P04-D",
       "fase": "P04",
       "titulo": "Epistemologia completa (fonte, evidência, confiança)",
@@ -1630,7 +1641,8 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 13
+      "estimativaComplexidade": 13,
+      "notas": "v4.22: proveniência em todo saber do núcleo (fonte, evidência, confiança, data, método), crença/suspeita/hipótese/rumor/mentira distintos (rumor perde 30% por boca), revisão por evidência contrária com histórico, e crítico EPIST-SABER-NAO-ADQUIRIDO sobre falas apoiadas em fato (0 ocorrências nas obras; 44 falas com fato conferidas em 3 obras). Obra idêntica; checkpoint 2,37 KB/cap (dicionários de registros também em tabela no codificador)."
     },
     {
       "estado": "pendente",
@@ -8834,8 +8846,24 @@
       "estimativaComplexidade": 2
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/epistemologia.test.js › cada saber do núcleo tem os campos, com o método certo para cada origem",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/epistemologia.test.js › numa obra, todo saber do núcleo passa no validador do contrato",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/epistemologia.test.js › o validador recusa registro incompleto",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P04-D-01",
       "fase": "P04",
       "titulo": "informação com fonte, evidência, confiança, data e método",
@@ -8874,8 +8902,19 @@
       "estimativaComplexidade": 2
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/epistemologia.test.js › rumor propagado perde confiança a cada boca",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/epistemologia.test.js › mentira, suspeita e hipótese ficam registradas como tais e não mudam a verdade",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P04-D-02",
       "fase": "P04",
       "titulo": "crença, suspeita, hipótese, rumor e mentira distintos",
@@ -8915,8 +8954,14 @@
       "estimativaComplexidade": 3
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/epistemologia.test.js › evidência contrária reduz a confiança e registra a revisão; abaixo de 0,2 a crença é abandonada",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P04-D-03",
       "fase": "P04",
       "titulo": "revisão de crença com histórico",
@@ -8955,8 +9000,19 @@
       "estimativaComplexidade": 3
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/epistemologia.test.js › o crítico epistemológico acusa fala apoiada em fato não adquirido, e só ela",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/propriedades/invariantes.test.js › 5 · personagens não utilizam conhecimentos não adquiridos",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P04-D-04",
       "fase": "P04",
       "titulo": "personagem não usa o que não sabe",

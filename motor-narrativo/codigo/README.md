@@ -690,6 +690,11 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.22 · Epistemologia (especificação mestra v6, incremento 22)
+
+- `N.saberDe(quem, fato)` → { fonte, evidencia, confianca, data, metodo }; `N.crencaDe` → { tipo: crença | suspeita | hipótese | rumor | mentira, confiança, revisões }; eventos `rumor` e `evidencia_contraria`; `validarSaber`.
+- Crítico `EPIST-SABER-NAO-ADQUIRIDO`; experimentos `procedural` e `prospectiva` (medidos, não adotados).
+
 ## v4.21 · Memória em 15 camadas (especificação mestra v6, incremento 21)
 
 - `CAMADAS_MEMORIA`, `validarCamadas`, `conferirCamadas`: contrato de cada camada; `MEM.camadas()` devolve as 15.

@@ -58,3 +58,5 @@
 55. **Objeto de acessores no lugar do episódio frio** (v4.20): o resto da memória continua lendo `eps[i].campo`, e o acessor busca o bloco no frio. O checkpoint guarda só a forma do bloco e reinstala os acessores ao retomar.
 56. **Critério da BUG-031 trocado com o autor** (v4.21): o teste adversarial mede o crescimento contínuo (150 → 300) e não a razão 12/6, que media o aquecimento do começo da obra.
 57. **Camada de memória com estado declarado** (v4.21): cada contrato diz se a camada está implementada ou parcial e qual é a lacuna. Uma camada nova entra primeiro sem mudar a obra e só depois é integrada à geração, com A/B.
+58. **Proveniência e crença fazem parte do estado do núcleo** (v4.22): elas saem dos eventos, como o resto, então o histórico as reconstrói e a retomada as preserva; a verdade (`saber`) e as crenças (`cre`, `provCre`) nunca se misturam.
+59. **Camada concluída com uso não adotado** (v4.22): uma camada de memória que existe, é alimentada pela obra e cumpre o contrato está concluída. O uso dela para mudar o texto só é ligado por padrão quando o A/B melhora; senão fica em experimento, medido e registrado.

@@ -41,6 +41,9 @@ export const ACOES = {
   morrer: { pre: [{ tipo: 'vivo', sujeito: '$paciente' }], efe: [{ tipo: 'fisico', sujeito: '$paciente', objeto: 'vivo', valor: false }] },
   saber: { observavel: 'oculto', pre: [], efe: [{ tipo: 'sabe', sujeito: '$agente', objeto: '$fato' }] },
   mentir: { pre: [{ tipo: 'vivo', sujeito: '$agente' }], efe: [{ tipo: 'cre', sujeito: '$paciente', objeto: '$falso', valor: '$fato' }] },
+  // v4.22 · P04-D-02/03: rumor (crença que chega de boca em boca, perdendo confiança) e evidência contrária (revisa a crença)
+  rumor: { observavel: 'oculto', pre: [], efe: [{ tipo: 'cre', sujeito: '$paciente', objeto: '$fato' }] },
+  evidencia_contraria: { observavel: 'oculto', pre: [], efe: [{ tipo: 'revisa', sujeito: '$paciente', objeto: '$fato', valor: '$peso' }] },
   desmentir: { pre: [], efe: [{ tipo: 'refuta', sujeito: '$paciente', objeto: '$falso' }, { tipo: 'sabe', sujeito: '$paciente', objeto: '$fato' }] },
   mudar_relacao: { pre: [], efe: [{ tipo: 'relacao', sujeito: '$agente', objeto: '$paciente', valor: '$delta' }] },
   objetivo: { pre: [], efe: [{ tipo: 'objetivo', sujeito: '$objetivo', objeto: '$estado' }] },
@@ -62,10 +65,44 @@ export const ACOES = {
 };
 /** Tipos de condição que o núcleo sabe checar; um operador registrado só pode usar estes. */
 export const CONDICOES = new Set(['vivo', 'ferido', 'livre_ou_dono', 'existe', 'cabe', 'portador', 'estado_igual', 'minimo', 'sabe', 'no_lugar', 'nao_ferido', 'maximo', 'lei']); // v4.8 · P03-B: condições declarativas (v4.10: maximo)
-export const EFEITOS = new Set(['esta_em', 'dono', 'estado', 'fisico', 'sabe', 'cre', 'refuta', 'relacao', 'objetivo', 'tentou', 'contido', 'proprietario', 'devolve', 'destruido', 'incrementa', 'tempo_corpo']);
+export const EFEITOS = new Set(['esta_em', 'dono', 'estado', 'fisico', 'sabe', 'cre', 'revisa', 'refuta', 'relacao', 'objetivo', 'tentou', 'contido', 'proprietario', 'devolve', 'destruido', 'incrementa', 'tempo_corpo']);
 
 const congelar = (o) => { if (o && typeof o === 'object' && !Object.isFrozen(o)) { Object.freeze(o); for (const v of Object.values(o)) congelar(v); } return o; };
-const projVazia = () => ({ lugarDe: {}, posse: {}, prop: {}, contido: {}, local: {}, fisico: {}, saber: {}, cre: {}, refutado: {}, rel: {}, objetivos: {}, estado: {}, tentativas: 0 });
+// v4.22 · P04-D-01: todo saber do núcleo nasce com proveniência — fonte (quem contou; null = o próprio), evidência (o evento),
+// confiança, data (capítulo) e método. Papéis explícitos do evento (fonte, metodo, confianca, evidencia) têm precedência.
+export const METODOS_SABER = ['testemunhou', 'ouviu de alguém', 'descobriu', 'deduziu', 'leu', 'soube'];
+export function proveniencia(E, s, o, ev, forcado = null) {
+  const pp = ev.papeis || {}; const it = String(ev.intencao || ''); let metodo, fonte = null, confianca;
+  if (forcado) { metodo = forcado; confianca = 1; }
+  else if (['explicar', 'transmitir', 'ensinar', 'contar', 'avisar', 'confessar'].includes(ev.tipo)) { metodo = 'ouviu de alguém'; fonte = pp.agente ?? null; confianca = 0.85; }
+  else if (['descobrir', 'investigar', 'desmentir', 'deduzir'].includes(ev.tipo)) { metodo = ev.tipo === 'deduzir' ? 'deduziu' : 'descobriu'; confianca = ev.tipo === 'deduzir' ? 0.7 : 1; }
+  else if (/viu|testemunh/.test(it)) { metodo = 'testemunhou'; confianca = 1; }
+  else if (/\bde (.+)$/.test(it)) { metodo = 'ouviu de alguém'; fonte = it.match(/\bde (.+)$/)[1]; confianca = 0.85; }
+  else if (/leu|carta|livro|bilhete/.test(it)) { metodo = 'leu'; confianca = 0.9; }
+  else { metodo = 'soube'; confianca = 0.8; }
+  if (pp.metodo) metodo = pp.metodo; if (pp.fonte !== undefined) fonte = pp.fonte; if (pp.confianca != null) confianca = Number(pp.confianca);
+  (E.prov ||= {})[s + '|' + o] = { fonte, evidencia: pp.evidencia ?? ev.id ?? null, confianca, data: ev.instante?.cap ?? null, metodo };
+}
+// v4.22 · P04-D-02: crença, suspeita, hipótese, rumor e mentira são registros distintos — nenhum deles mexe em E.saber (a verdade)
+export const TIPOS_CRENCA = ['crenca', 'suspeita', 'hipotese', 'rumor', 'mentira'];
+export function registrarCrenca(E, s, o, ev) {
+  const pp = ev.papeis || {}; const P = (E.provCre ||= {}); const tipo = pp.tipoCrenca || (ev.tipo === 'mentir' ? 'mentira' : ev.tipo === 'suspeitar' ? 'suspeita' : ev.tipo === 'rumor' ? 'rumor' : ['deduzir', 'supor', 'hipotese'].includes(ev.tipo) ? 'hipotese' : 'crenca');
+  let confianca = { crenca: 0.8, suspeita: 0.4, hipotese: 0.5, rumor: 0.5, mentira: 0.6 }[tipo];
+  if (tipo === 'rumor') { const a = pp.agente; const base = a == null ? 0.6 : P[a + '|' + o]?.confianca ?? (E.saber[o]?.includes(a) ? E.prov?.[a + '|' + o]?.confianca ?? 0.85 : 0.6); confianca = +(base * 0.7).toFixed(4); } // cada boca a mais tira 30%
+  if (pp.confianca != null) confianca = Number(pp.confianca);
+  const velho = P[s + '|' + o]; if (velho && velho.estado !== 'abandonada' && velho.confianca >= confianca) return;
+  P[s + '|' + o] = { tipo, fonte: pp.agente ?? null, evidencia: pp.evidencia ?? ev.id ?? null, confianca, data: ev.instante?.cap ?? null, estado: 'ativa', ...(velho?.revisoes ? { revisoes: velho.revisoes } : {}) };
+}
+/** Problemas de um registro de saber (lista vazia = válido). */
+export function validarSaber(r) {
+  const p = []; if (!r || typeof r !== 'object') return ['sem registro'];
+  for (const k of ['fonte', 'evidencia', 'confianca', 'data', 'metodo']) if (!(k in r)) p.push('falta ' + k);
+  if (!(typeof r.confianca === 'number' && r.confianca >= 0 && r.confianca <= 1)) p.push('confiança fora de [0, 1]');
+  if (!METODOS_SABER.includes(r.metodo) && typeof r.metodo !== 'string') p.push('método inválido');
+  if (r.evidencia == null) p.push('sem evidência');
+  return p;
+}
+const projVazia = () => ({ lugarDe: {}, posse: {}, prop: {}, contido: {}, local: {}, fisico: {}, saber: {}, prov: {}, cre: {}, provCre: {}, refutado: {}, rel: {}, objetivos: {}, estado: {}, tentativas: 0 });
 
 /** Aplica os efeitos de um evento a uma projeção (função pura sobre a cópia que recebe). */
 export function aplicarEvento(E, ev) {
@@ -84,8 +121,11 @@ export function aplicarEvento(E, ev) {
         if (x.gravidade > 0) { x.recuperacao = (Number(x.recuperacao) || 0) + h; while (x.recuperacao >= 24 && x.gravidade > 0) { x.recuperacao -= 24; x.gravidade--; } if (x.gravidade === 0) { delete x.recuperacao; if (E.fisico[s]?.ferido) E.fisico[s].ferido = false; } } break; }
       case 'incrementa': { const x = (E.estado[s] ||= {}); x[o] = (Number(x[o]) || 0) + (Number(f.valor) || 0) * (f.fator ?? 1); break; } // v4.8 · P03-B: atributo numérico (domínio, recurso, reputação)
       case 'fisico': (E.fisico[s] ||= { vivo: true, ferido: false })[o] = f.valor; if (o === 'vivo' && f.valor === false) for (const [k, v] of Object.entries(E.posse)) if (v === s) delete E.posse[k]; break; // inferência: quem morre deixa de possuir
-      case 'sabe': (E.saber[o] ||= []).includes(s) || E.saber[o].push(s); break;
-      case 'cre': (E.cre[o] ||= []).includes(s) || E.cre[o].push(s); break;
+      case 'sabe': if (!(E.saber[o] ||= []).includes(s)) { E.saber[o].push(s); proveniencia(E, s, o, ev); } break;
+      case 'cre': (E.cre[o] ||= []).includes(s) || E.cre[o].push(s); registrarCrenca(E, s, o, ev); break;
+      case 'revisa': { const r = E.provCre?.[s + '|' + o]; if (!r) break; const peso = Math.max(0, Math.min(1, Number(f.valor) || 0.5)); const antes = r.confianca; r.confianca = +(antes * (1 - peso)).toFixed(4);
+        (r.revisoes ||= []).push({ data: ev.instante?.cap ?? null, evidencia: ev.papeis?.evidencia ?? ev.id ?? null, de: antes, para: r.confianca });
+        if (r.confianca < 0.2) { r.estado = 'abandonada'; if (E.cre[o]) E.cre[o] = E.cre[o].filter((x) => x !== s); } break; }
       case 'refuta': E.refutado[o] = true; if (E.cre[o]) E.cre[o] = E.cre[o].filter((x) => x !== s); break; // a crença que dependia da mentira cai
       case 'relacao': { const k = s + '|' + o + '|' + (f.campo || 'afeto'); E.rel[k] = ev.papeis?.valor != null ? Number(ev.papeis.valor) : (E.rel[k] || 0) + (Number(f.valor) || 0); break; } // v4.7: com 'valor', a relação passa a valer isso (a fonte única dos personagens)
       case 'objetivo': E.objetivos[s] = o; break;
@@ -94,7 +134,7 @@ export function aplicarEvento(E, ev) {
   }
   // inferência: testemunhas passam a saber do fato do evento
   // v4.2 · BUG-021: presença não é percepção — testemunha só aprende o que é observável (um saber íntimo não é) e se está viva
-  if (ev.papeis.fato && ev.testemunhas?.length && ev.tipo !== 'mentir' && ev.observavel !== 'oculto') for (const t of ev.testemunhas) if (E.fisico[t]?.vivo !== false) (E.saber[ev.papeis.fato] ||= []).includes(t) || E.saber[ev.papeis.fato].push(t);
+  if (ev.papeis.fato && ev.testemunhas?.length && ev.tipo !== 'mentir' && ev.observavel !== 'oculto') for (const t of ev.testemunhas) if (E.fisico[t]?.vivo !== false && !(E.saber[ev.papeis.fato] ||= []).includes(t)) { E.saber[ev.papeis.fato].push(t); proveniencia(E, t, ev.papeis.fato, ev, 'testemunhou'); }
   return E;
 }
 
@@ -337,6 +377,9 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
     entidadeDeInstancia: (inst) => { const e = porInstancia.get(inst); return e && instDe.get(e) === inst && entidades.has(e) ? e : null; },
     estadoDe: (k, attr) => { const e = typeof k === 'string' && k.startsWith('ent_') ? k : porChave.get('pers:' + k); if (!e) return undefined; const x = estadoTx(e); return attr in x ? x[attr] : undefined; }, // v4.10 · P03-C-03: atributo de estado (energia…) sem criar entidade
     // v4.10 · P03-C-01: conhecimento de um personagem, com a transação aberta; ler não cria entidade
+    saberDe: (k, fato) => { const e = typeof k === 'string' && k.startsWith('ent_') ? k : porChave.get('pers:' + k); if (!e || !(E.saber[fato] || []).includes(e)) return null; const r = E.prov?.[e + '|' + fato]; return r ? { ...r } : null; }, // v4.22 · P04-D-01
+    crencaDe: (k, fato) => { const e = typeof k === 'string' && k.startsWith('ent_') ? k : porChave.get('pers:' + k); const r = e && E.provCre?.[e + '|' + fato]; return r ? JSON.parse(JSON.stringify(r)) : null; }, // v4.22 · P04-D-02
+    todosOsSaberes: () => Object.entries(E.saber).flatMap(([f, ids]) => ids.map((id) => ({ quem: id, fato: f, ...(E.prov?.[id + '|' + f] || {}) }))),
     sabe: (k, fato) => { const e = typeof k === 'string' && k.startsWith('ent_') ? k : porChave.get('pers:' + k); if (!e) return false; return (E.saber[fato] || []).includes(e) || pend.some((ev) => ev.efeitos.some((x) => x.tipo === 'sabe' && x.sujeito === e && x.objeto === fato)); },
     fatosDe: (k) => { const e = typeof k === 'string' && k.startsWith('ent_') ? k : porChave.get('pers:' + k); if (!e) return []; const r = Object.keys(E.saber).filter((f) => E.saber[f].includes(e)); for (const ev of pend) for (const x of ev.efeitos) if (x.tipo === 'sabe' && x.sujeito === e && !r.includes(x.objeto)) r.push(x.objeto); return r; },
     // v4.7 · BUG-032: quem carrega a instância do mundo, pelo nome (como o mundo a conhece); sem entidade, ninguém

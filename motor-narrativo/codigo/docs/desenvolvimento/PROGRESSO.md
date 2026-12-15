@@ -2,6 +2,19 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 22 · 2026-12-14 · v4.22.0 · P04-A concluída (integração medida) e P04-D: epistemologia
+
+**P04-A · integração à geração, medida por A/B com o mesmo avaliador** (12 obras de 8 capítulos em 2 universos, mais 12 de outras sementes, mais 6 de 40 capítulos):
+- *Custo procedural das técnicas* (a técnica praticada custa menos energia): fator 0,5 → nova 95,29 → 95,19; fator 0,2 → multi 90,68 → 90,53. **Não adotado**; fica em `experimento.procedural`.
+- *Intenção que puxa a lembrança* (o que deu errado vira intenção de voltar àquilo quando a mesma situação se repete): em 8 capítulos, neutro (24 obras: nova +0,04, multi −0,01); em 40 capítulos, antiga 96,05 → 95,94 e frases repetidas 5,30 → 5,62 %. **Não adotado**; fica em `experimento.prospectiva`.
+- A P04-A fecha porque as 15 camadas existem, são alimentadas pelos eventos de cada obra, saem na exportação e são conferidas contra o contrato numa obra real; os usos que mudariam o texto estão prontos e medidos.
+
+**P04-D · epistemologia** (obra idêntica; checkpoint 2,37 KB/cap: a proveniência somou 0,12 e o codificador passou a pôr em tabela também os dicionários de registros simples, como `prov`, menos na raiz do checkpoint, que fica legível):
+- **Proveniência** (D-01): todo saber do núcleo nasce com fonte, evidência (o evento), confiança, data e método (testemunhou, ouviu de alguém, descobriu, deduziu, leu, soube). O método vem do tipo do evento e da intenção; papéis explícitos têm precedência. Faz parte do estado, então o histórico a reconstrói. `N.saberDe`, `N.todosOsSaberes`, `validarSaber`.
+- **Tipos de crença** (D-02): crença, suspeita, hipótese, rumor e mentira são registros distintos (`N.crencaDe`); nenhum vira saber. O rumor perde 30 % de confiança a cada boca (0,7 → 0,49).
+- **Revisão** (D-03): o evento `evidencia_contraria` reduz a confiança e registra a revisão (data, evidência, antes, depois); abaixo de 0,2 a crença é abandonada e o personagem deixa de crer.
+- **Quem fala só usa o que sabe** (D-04): as falas apoiadas num fato agora registram o fato (`fatoFala`), e o crítico `EPIST-SABER-NAO-ADQUIRIDO` acusa quando o falante não o tem. Em 3 obras, 44 falas com fato e nenhuma ocorrência; a invariante 5 continua nos testes de propriedade.
+
 ## Incremento 21 · 2026-12-14 · v4.21.0 · BUG-031 e P02-B concluídas; P04-A: as 15 camadas de memória com contrato
 
 **BUG-031 concluída.** Com a concordância do autor da especificação, o teste adversarial da macro passou a medir o defeito que ela descreve: o crescimento contínuo, (ck[300] − ck[150]) / 150 < 3 KB com o frio em arquivo. Antes media a razão entre os checkpoints 12 e 6, que reflete o aquecimento do começo da obra. Passa. Com isso, a **P02-B** (banco persistente) também está concluída, e o caminho crítico anda para a P04.

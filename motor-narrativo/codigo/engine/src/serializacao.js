@@ -66,8 +66,10 @@ export function codificar(raiz, { pinos = new Map(), estaticos = new Map(), clas
     else {
       const proto = Object.getPrototypeOf(v); let classe = null;
       if (proto !== Object.prototype && proto !== null) { classe = nomeClasse.get(proto); if (!classe) throw new Error(`instância de classe não registrada em ${caminho}: ${proto?.constructor?.name}`); }
-      const o = {}; for (const k of Object.keys(v)) { if (Object.getOwnPropertyDescriptor(v, k)?.get) continue; o[k] = cod(v[k], caminho + '.' + k); } // acessor = visão derivada de outra fonte: não entra
-      corpo = classe ? { $c: classe, o } : { $o: o };
+      const ks0 = classe || temAcessor(v) || caminho === '$' ? null : Object.keys(v); /* a raiz fica legível: dados.$o.<módulo> */ const tbO = ks0 && ks0.length >= 3 ? tabela(ks0.map((k) => v[k])) : null; // v4.22: objeto-dicionário de registros simples vira tabela
+      if (tbO) corpo = { $O: tbO.esq, $K: ks0.map((k, i) => [k, tbO.ix[i], ...tbO.esq[tbO.ix[i]].map((c) => cod(v[k][c], caminho + '.' + k + '.' + c))]) };
+      else { const o = {}; for (const k of Object.keys(v)) { if (Object.getOwnPropertyDescriptor(v, k)?.get) continue; o[k] = cod(v[k], caminho + '.' + k); } // acessor = visão derivada de outra fonte: não entra
+        corpo = classe ? { $c: classe, o } : { $o: o }; }
     }
     return { ...(id ? { $id: id } : {}), ...(pino ? { $p: pino } : {}), ...corpo };
   };
@@ -88,6 +90,7 @@ export function decodificar(dado, { pinos = new Map(), estaticos = new Map(), cl
     else if (corpo.$s) { alvo.clear(); for (const x of corpo.$s) alvo.add(dec(x)); }
     else if (corpo.$a) { const velho = Array.isArray(fonte) ? [...fonte] : []; alvo.length = 0; corpo.$a.forEach((x, i) => alvo.push(dec(x, velho[i]))); }
     else if (corpo.$t) { const velho = Array.isArray(fonte) ? [...fonte] : []; alvo.length = 0; corpo.$l.forEach((l, i) => { const o = {}; const vo = ehObj(velho[i]) ? velho[i] : {}; corpo.$t[l[0]].forEach((k, j) => { o[k] = dec(l[j + 1], vo[k]); }); alvo.push(o); }); }
+    else if (corpo.$K) { const velho = ehObj(fonte) ? { ...fonte } : {}; for (const k of Object.keys(alvo)) delete alvo[k]; for (const l of corpo.$K) { const vo = ehObj(velho[l[0]]) ? velho[l[0]] : {}; const x = {}; corpo.$O[l[1]].forEach((c, j) => { x[c] = dec(l[j + 2], vo[c]); }); alvo[l[0]] = x; } }
     else { const o = corpo.$o || corpo.o; const velho = ehObj(fonte) ? { ...fonte } : {}; const acessor = (k) => !!Object.getOwnPropertyDescriptor(alvo, k)?.get; for (const k of Object.keys(alvo)) if (!(k in o) && !acessor(k)) delete alvo[k]; for (const [k, x] of Object.entries(o)) if (!acessor(k)) alvo[k] = dec(x, velho[k]); }
   };
   const tabS = dado && typeof dado === 'object' ? dado.$S : null;
@@ -108,7 +111,7 @@ export function decodificar(dado, { pinos = new Map(), estaticos = new Map(), cl
     else if (v.$c) { const C = classes[v.$c]; if (!C) throw new Error(`classe não registrada: ${v.$c}`); alvo = Object.create(C.prototype); }
     else alvo = {};
     if (v.$id != null) porId.set(v.$id, alvo);
-    if (v.$p && !v.$m && !v.$L && !v.$M1 && !v.$Mi && !v.$s && !v.$a && !v.$t && !v.$o && !v.$c) return alvo; // pino congelado: só identidade
+    if (v.$p && !v.$m && !v.$L && !v.$M1 && !v.$Mi && !v.$s && !v.$a && !v.$t && !v.$o && !v.$K && !v.$c) return alvo; // pino congelado: só identidade
     if (v.$d == null) preencher(alvo, v, dec, v.$p ? alvo : atual);
     return alvo;
   };

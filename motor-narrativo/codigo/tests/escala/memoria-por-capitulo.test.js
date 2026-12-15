@@ -16,7 +16,7 @@ const kb = (...ks) => ks.reduce((a, k) => a + (cresc[k] || 0), 0);
 describe('BUG-031: memória por capítulo', () => {
   beforeAll(medir, 900000);
   it('a janela de memória não muda a obra', () => { expect(igual).toBe(true); });
-  it('relações temporais fechadas saem da RAM', () => { expect(kb('NUC.relacoes')).toBeLessThan(0.25); /* v4.11: 0,73; 0,12–0,21 conforme a história (a v4.16 mudou a escolha das lembranças) */ expect(kb('NUC.snapshots', 'NUC.violacoes', 'NUC.rejeitados')).toBeLessThan(0.1); /* v4.11: 0,73 + 0,60 */ });
+  it('relações temporais fechadas saem da RAM', () => { expect(kb('NUC.relacoes')).toBeLessThan(0.25); /* v4.11: 0,73; 0,12–0,21 conforme a história (a v4.16 mudou a escolha das lembranças) */ expect(kb('NUC.snapshots', 'NUC.violacoes', 'NUC.rejeitados')).toBeLessThan(0.12); /* v4.11: 0,73 + 0,60; v4.21: < 0,1; v4.22: 0,10 — a proveniência do saber e as crenças entraram no estado do núcleo (P04-D) e vão nos snapshots */ });
   it('entidades do núcleo de coisas fora de cena vão para o frio', () => { expect(kb('NUC.entidades')).toBeLessThan(0.45); /* v4.11: 1,28; meta 0,3 com porInstancia (0,95, ainda não reduzido) */ });
   it('contagem de uso de moldes com janela e decaimento calibrado', () => { expect(kb('OBRA.usoMolde')).toBeLessThan(1.0); /* v4.11: 1,45; meta: limitado (precisa de A/B) */ });
   it('crescimento total (sem o conteúdo do frio) caiu em relação à v4.11 (15,3 KB/cap)', () => { const t = Object.entries(cresc).filter(([k]) => !k.startsWith('FRIO.')).reduce((a, [, v]) => a + v, 0); expect(t).toBeLessThan(8.5); /* v4.12: 10,9; v4.14: 7,8 */ });
