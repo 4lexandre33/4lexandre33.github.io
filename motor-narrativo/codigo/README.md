@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.39 · Planejamento hierárquico (especificação mestra v6, incremento 39)
+
+- `criarPlanejadorHTN({ capitulos, horizonte, metodos, mundo })` → `capitulo(n)`, `avancar()`, `falhar(id, motivo)`, `detalhados()`, `registro`, `custo`; `validarPlanoHTN`, `NIVEIS_HTN`, `metodosHTN`.
+
 ## v4.38 · Frames semânticos (especificação mestra v6, incremento 38)
 
 - `BIBLIOTECA_FRAMES`, `resolverFrame`, `validarFrame`, `instanciarFrame`, `realizarFrame`, `frameDoVerbo`, `expandirVerbos`, `novaBiblioteca`, `listarFrames`, `TIPOS_DE_PAPEL`, `EFEITOS_SEMANTICOS`.

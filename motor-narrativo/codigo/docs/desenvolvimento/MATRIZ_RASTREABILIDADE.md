@@ -55,8 +55,8 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-052 | AGENTES COLETIVOS | P05-G | concluida | sim | tests/integracao/coletivos.test.js › agente coletivo com liderança, membros e hierarquia; tests/integracao/coletivos.test.js › recursos, territórios e reputação do coletivo; tests/integracao/coletivos.test.js › divergência interna e troca de liderança |
 | REQ-SEC-053 | SIMULAÇÃO FORA DE CENA | P05-H | pendente | não | — |
 | REQ-SEC-054 | SISTEMA UNIVERSAL DE PROGRESSÃO | P05-I | concluida | sim | tests/integracao/progressao.test.js › cadeia de aquisição rastreável por habilidade; tests/integracao/progressao.test.js › ensino, prática, esquecimento e transferência; tests/integracao/progressao.test.js › progressão econômica, social e política |
-| REQ-SEC-055 | PLANEJAMENTO HIERÁRQUICO | P06-A | pendente | não | — |
-| REQ-SEC-056 | ALGORITMOS DE BUSCA E PLANEJAMENTO | P06-A | pendente | não | — |
+| REQ-SEC-055 | PLANEJAMENTO HIERÁRQUICO | P06-A | concluida | sim | tests/integracao/htn.test.js › níveis obra → beat com objetivos, restrições e conclusão; tests/integracao/htn.test.js › refinamento progressivo com horizonte móvel; tests/integracao/htn.test.js › métodos HTN alternativos por tarefa narrativa |
+| REQ-SEC-056 | ALGORITMOS DE BUSCA E PLANEJAMENTO | P06-A | concluida | sim | tests/integracao/htn.test.js › níveis obra → beat com objetivos, restrições e conclusão; tests/integracao/htn.test.js › refinamento progressivo com horizonte móvel; tests/integracao/htn.test.js › métodos HTN alternativos por tarefa narrativa |
 | REQ-SEC-057 | GRAFO CAUSAL COMPLETO | P06-C | concluida | sim | tests/integracao/grafo-causal.test.js › tipos de ligação causal (causa, motivação, condição, correlação…); tests/integracao/grafo-causal.test.js › as sete perguntas de um acontecimento respondíveis |
 | REQ-SEC-058 | CONSEQUÊNCIAS EM CASCATA | P06-D | concluida | sim | tests/integracao/cascata.test.js › propagação de consequências em várias dimensões; tests/integracao/cascata.test.js › deduplicação, prioridade, atraso e cancelamento |
 | REQ-SEC-059 | REPLANEJAMENTO AUTÔNOMO | P06-E | pendente | não | — |

@@ -2252,8 +2252,24 @@
       "estimativaComplexidade": 8
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/htn.test.js › níveis obra → beat com objetivos, restrições e conclusão",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/htn.test.js › refinamento progressivo com horizonte móvel",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/htn.test.js › métodos HTN alternativos por tarefa narrativa",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P06-A",
       "fase": "P06",
       "titulo": "HTN hierárquico com horizonte móvel",
@@ -10783,8 +10799,14 @@
       "notas": "v4.34: ações pagar, receber_renda, mudar_posto, ganhar_influencia; o valor é a soma dos eventos (nucleo.progressaoDe(pers, atributo) lista cada mudança, atravessando a janela pelo índice); o estado é só leitura (atribuir direto lança). Na obra, a energia de cada personagem confere com os eventos que a mudaram."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/htn.test.js › níveis obra → beat com objetivos, restrições e conclusão",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P06-A-01",
       "fase": "P06",
       "titulo": "níveis obra → beat com objetivos, restrições e conclusão",
@@ -10817,11 +10839,18 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 3
+      "estimativaComplexidade": 3,
+      "notas": "v4.39: engine/src/htn-niveis.js — os 13 níveis da seção 55 (obra → acontecimento; a obra pode pular níveis de meio, mas o filho é sempre mais fundo). Cada nó tem contrato: objetivos, restrições (as da obra descem até o beat), dependências (irmão anterior), estado, condição de conclusão, alternativas (métodos possíveis), pai/filhos e orçamento. validarPlanoHTN pega orçamento estourado, dependência inexistente, contrato incompleto, nível invertido, estado desconhecido, faixa fora do pai e sobreposição."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/htn.test.js › refinamento progressivo com horizonte móvel",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P06-A-02",
       "fase": "P06",
       "titulo": "refinamento progressivo com horizonte móvel",
@@ -10855,11 +10884,18 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 4
+      "estimativaComplexidade": 4,
+      "notas": "v4.39: só o caminho até os capítulos do horizonte é decomposto; os N capítulos do horizonte descem até o acontecimento; o resto é esboço. avancar fecha o capítulo, recolhe a subárvore em resumo (e sobe: arco e saga recolhidos viram resumo; o passado não se replaneja) e detalha o próximo. 20 mil capítulos: 31–33 decomposições por capítulo, nós vivos estáveis (variação ≤ 40); 100 mil capítulos em ≈3 s. O nível obra cria as sagas de uma vez, como esboço (1.000 nós numa obra de 100 mil caps)."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/htn.test.js › métodos HTN alternativos por tarefa narrativa",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P06-A-03",
       "fase": "P06",
       "titulo": "métodos HTN alternativos por tarefa narrativa",
@@ -10893,7 +10929,8 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 3
+      "estimativaComplexidade": 3,
+      "notas": "v4.39: métodos por tarefa (nível + tipo) em ordem de preferência, com pré-condição sobre o mundo; recusa registrada com o motivo (ex.: arco de luta com o protagonista ferido e sem aliado → recuar, treinar e voltar). falhar(nó, motivo): o pai apaga a decomposição e tenta o próximo método (reavaliando as pré-condições), registro \"falhou na execução\" + \"escolhido depois de falhar: …\"; sem alternativa, estado falhou e \"sem método\". O planejador da obra (NI.planejarCapitulo, feixe) continua o mesmo; ligar este HTN à geração muda o texto e precisa de A/B."
     },
     {
       "estado": "pendente",

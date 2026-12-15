@@ -214,15 +214,15 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 
 | ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
 |---|---|---|---|---|---|---|
-| P06-A | HTN hierárquico com horizonte móvel | P1 | 10 | pendente | P05-B, P06-A-01, P06-A-02, P06-A-03 | — |
+| P06-A | HTN hierárquico com horizonte móvel | P1 | 10 | concluida | P05-B, P06-A-01, P06-A-02, P06-A-03 | tests/integracao/htn.test.js › níveis obra → beat com objetivos, restrições e conclusão; tests/integracao/htn.test.js › refinamento progressivo com horizonte móvel; tests/integracao/htn.test.js › métodos HTN alternativos por tarefa narrativa |
 | P06-B | Intenção autoral × intenção do personagem (IPOCL) | P1 | 7 | pendente | P05-B, P06-A, P06-B-01, P06-B-02 | — |
 | P06-C | Grafo causal completo | P1 | 6 | concluida | P03-F, P06-C-01, P06-C-02 | tests/integracao/grafo-causal.test.js › tipos de ligação causal (causa, motivação, condição, correlação…); tests/integracao/grafo-causal.test.js › as sete perguntas de um acontecimento respondíveis |
 | P06-D | Consequências em cascata | P1 | 6 | concluida | P06-C, P06-D-01, P06-D-02 | tests/integracao/cascata.test.js › propagação de consequências em várias dimensões; tests/integracao/cascata.test.js › deduplicação, prioridade, atraso e cancelamento |
 | P06-E | Replanejamento autônomo | P1 | 5 | pendente | P06-A, P06-D, P06-E-01, P06-E-02 | — |
 | P06-F | Contratos de cena e beats | P1 | 10 | pendente | P06-E, P01-BUG-017, P06-F-01, P06-F-02, P06-F-03 | — |
-| P06-A-01 | níveis obra → beat com objetivos, restrições e conclusão | P1 | 3 | pendente | P05-B | — |
-| P06-A-02 | refinamento progressivo com horizonte móvel | P1 | 4 | pendente | P05-B, P06-A-01 | — |
-| P06-A-03 | métodos HTN alternativos por tarefa narrativa | P1 | 3 | pendente | P05-B, P06-A-02 | — |
+| P06-A-01 | níveis obra → beat com objetivos, restrições e conclusão | P1 | 3 | concluida | P05-B | tests/integracao/htn.test.js › níveis obra → beat com objetivos, restrições e conclusão |
+| P06-A-02 | refinamento progressivo com horizonte móvel | P1 | 4 | concluida | P05-B, P06-A-01 | tests/integracao/htn.test.js › refinamento progressivo com horizonte móvel |
+| P06-A-03 | métodos HTN alternativos por tarefa narrativa | P1 | 3 | concluida | P05-B, P06-A-02 | tests/integracao/htn.test.js › métodos HTN alternativos por tarefa narrativa |
 | P06-B-01 | intenção do autor separada da do personagem | P1 | 4 | pendente | P05-B, P06-A | — |
 | P06-B-02 | quadros de intenção (IPOCL) com justificativa de ação voluntária | P1 | 3 | pendente | P05-B, P06-A, P06-B-01 | — |
 | P06-C-01 | tipos de ligação causal (causa, motivação, condição, correlação…) | P1 | 3 | concluida | P03-F | tests/integracao/grafo-causal.test.js › tipos de ligação causal (causa, motivação, condição, correlação…) |
@@ -577,21 +577,6 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
   - aceita quando: ao voltar à cena, a entidade mostra o que aconteceu enquanto esteve fora
   - teste: `tests/integracao/fora-de-cena.test.js › reativação coerente de entidades`
   - depende de: P05-G, P05-H-02
-
-## P06-A · HTN hierárquico com horizonte móvel
-
-- **P06-A-01** níveis obra → beat com objetivos, restrições e conclusão _(pendente, P1, complexidade 3)_
-  - aceita quando: cada nível tem contrato; validador
-  - teste: `tests/integracao/htn.test.js › níveis obra → beat com objetivos, restrições e conclusão`
-  - depende de: P05-B
-- **P06-A-02** refinamento progressivo com horizonte móvel _(pendente, P1, complexidade 4)_
-  - aceita quando: só os próximos N capítulos ficam detalhados; custo constante por capítulo
-  - teste: `tests/integracao/htn.test.js › refinamento progressivo com horizonte móvel`
-  - depende de: P05-B, P06-A-01
-- **P06-A-03** métodos HTN alternativos por tarefa narrativa _(pendente, P1, complexidade 3)_
-  - aceita quando: falha de um método escolhe outro; registro do porquê
-  - teste: `tests/integracao/htn.test.js › métodos HTN alternativos por tarefa narrativa`
-  - depende de: P05-B, P06-A-02
 
 ## P06-B · Intenção autoral × intenção do personagem (IPOCL)
 

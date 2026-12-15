@@ -2,6 +2,23 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 39 · 2026-12-15 · v4.39.0 · P06-A: planejamento hierárquico com horizonte móvel
+
+- **P06-A-01 — contrato por nível:** os 13 níveis da seção 55, da obra ao acontecimento (`engine/src/htn-niveis.js`).
+  - Cada nó tem objetivos, restrições, dependências, estado, condição de conclusão, alternativas, ligação com pai e filhos, e orçamento.
+  - As restrições da obra descem até o beat.
+  - O validador pega orçamento estourado, dependência que não existe, contrato incompleto, nível invertido e estado desconhecido.
+- **P06-A-02 — horizonte móvel:** só os N capítulos do horizonte descem até o acontecimento; o resto fica como esboço.
+  - Ao avançar, o capítulo fechado vira resumo, e depois o arco e a saga também. O passado não é replanejado.
+  - Em 20 mil capítulos, o custo ficou entre 31 e 33 decomposições por capítulo, e o número de nós vivos não cresceu.
+  - 100 mil capítulos levam cerca de 3 s.
+- **P06-A-03 — métodos alternativos:** cada tarefa tem métodos em ordem de preferência, com pré-condição, e o registro diz por que cada um foi recusado.
+  - Exemplo: num arco de luta com o protagonista ferido e sem aliado, o motor escolhe "recuar, treinar e voltar".
+  - Quando a execução falha, o pai refaz a decomposição com o próximo método e registra o motivo.
+  - Sem alternativa válida, a falha também fica registrada.
+
+**Limite:** a obra continua usando o planejador atual, com busca em feixe por capítulo. Ligar este HTN à geração muda o texto e precisa de A/B. O nível da obra cria todas as sagas de uma vez, como esboço: são 1.000 nós numa obra de 100 mil capítulos. A obra sai idêntica à da v4.38.
+
 ## Incremento 38 · 2026-12-15 · v4.38.0 · P09-A: frames semânticos
 
 - **P09-A-01:** `engine/src/frames.js` traz 15 frames abstratos e 133 concretos.

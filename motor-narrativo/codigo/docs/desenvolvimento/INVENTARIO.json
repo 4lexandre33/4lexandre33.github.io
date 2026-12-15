@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-15T20:21:43.138Z",
+ "gerado": "2026-12-15T20:46:31.993Z",
  "totais": {
-  "modulos": 92,
-  "linhas": 20877,
-  "kb": 1788,
+  "modulos": 93,
+  "linhas": 21024,
+  "kb": 1802,
   "obraKB": 220.2,
   "naGeracao": 53,
   "foraDaGeracao": [
@@ -25,6 +25,7 @@
    "estrutura.js",
    "eventos.js",
    "frames.js",
+   "htn-niveis.js",
    "index.js",
    "inferencia.js",
    "intencoes.js",
@@ -818,9 +819,22 @@
    "naGeracao": true,
    "exposto": true
   },
+  "htn-niveis.js": {
+   "linhas": 146,
+   "kb": 13.7,
+   "exportacoes": 5,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v4.39 · P06-A: planejamento hierárquico em níveis, com horizonte móvel (seção 55).",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "index.js": {
-   "linhas": 787,
-   "kb": 43.9,
+   "linhas": 788,
+   "kb": 44,
    "exportacoes": 9,
    "imports": [
     "intencoes.js",
@@ -893,6 +907,7 @@
     "consolidacao.js",
     "memoria-leitor.js",
     "coletivos.js",
+    "htn-niveis.js",
     "frames.js",
     "psicologia.js",
     "recuperacao-hibrida.js",

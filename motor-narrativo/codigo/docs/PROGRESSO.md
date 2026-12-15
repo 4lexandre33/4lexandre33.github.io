@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-15 · v4.39.0 · Especificação mestra v6, incremento 39 (planejamento em níveis)
+
+A obra agora pode ser planejada em níveis, da obra inteira até cada acontecimento: sagas, arcos, capítulos, cenas e beats, cada um com objetivos, restrições, orçamento e condição de conclusão. Só os próximos capítulos ficam detalhados; o passado vira resumo, então planejar 100 mil capítulos custa o mesmo por capítulo que planejar 100. Quando um plano não serve, por exemplo porque o herói está ferido para um confronto direto, o motor escolhe outro caminho e registra por quê.
+
 ## 2026-12-15 · v4.38.0 · Especificação mestra v6, incremento 38 (frames semânticos)
 
 O motor agora tem uma biblioteca de 148 frames semânticos, cada um descrevendo uma situação: quem faz, o quê, para quem, como o português diz isso e o que muda no mundo. Exemplos: entregar, roubar, prometer, fugir, perdoar e comprar. Frames especializados herdam dos gerais, e frames compostos juntam dois: comprar é pagar mais receber.
