@@ -690,6 +690,11 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.43 · Cenas com contrato (especificação mestra v6, incremento 43)
+
+- `criarContrato`, `validarContrato`, `contratoDoPlano`, `ehContemplativa`; `FUNCOES_CENA` (15), `FUNCAO_DO_TIPO`, `CAMPOS_CONTRATO`.
+- `planejarBeats`, `realizarCena` (cada beat é um evento do núcleo ou um movimento de discurso, e uma frase); `BEATS_CENA`.
+
 ## v4.42 · O mundo fora de cena (especificação mestra v6, incremento 42)
 
 - `criarForaDeCena(N, { protagonista })` → `agendar`, `cancelar`, `proximos`, `avancar`, `registro`.

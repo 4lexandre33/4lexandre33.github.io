@@ -60,7 +60,7 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-057 | GRAFO CAUSAL COMPLETO | P06-C | concluida | sim | tests/integracao/grafo-causal.test.js › tipos de ligação causal (causa, motivação, condição, correlação…); tests/integracao/grafo-causal.test.js › as sete perguntas de um acontecimento respondíveis |
 | REQ-SEC-058 | CONSEQUÊNCIAS EM CASCATA | P06-D | concluida | sim | tests/integracao/cascata.test.js › propagação de consequências em várias dimensões; tests/integracao/cascata.test.js › deduplicação, prioridade, atraso e cancelamento |
 | REQ-SEC-059 | REPLANEJAMENTO AUTÔNOMO | P06-E | concluida | sim | tests/integracao/replanejamento.test.js › gatilhos de replanejamento (morte, fracasso, recurso, descoberta…); tests/integracao/replanejamento.test.js › plano com pré-condição falsa nunca é executado |
-| REQ-SEC-060 | CENAS FUNCIONAIS | P06-F | pendente | não | — |
+| REQ-SEC-060 | CENAS FUNCIONAIS | P06-F | concluida | sim | tests/integracao/cenas.test.js › contrato de cena completo (seção 60) |
 | REQ-SEC-061 | REMOÇÃO DA CURVA GLOBAL SIMPLISTA DE RITMO | P07-C | pendente | não | — |
 | REQ-SEC-062 | ARCOS NARRATIVOS HIERÁRQUICOS E FRACTAIS | P07-A | pendente | não | — |
 | REQ-SEC-063 | CICLO DE VIDA DOS ARCOS | P07-A | pendente | não | — |

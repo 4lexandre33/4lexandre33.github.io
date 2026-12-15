@@ -219,7 +219,7 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P06-C | Grafo causal completo | P1 | 6 | concluida | P03-F, P06-C-01, P06-C-02 | tests/integracao/grafo-causal.test.js › tipos de ligação causal (causa, motivação, condição, correlação…); tests/integracao/grafo-causal.test.js › as sete perguntas de um acontecimento respondíveis |
 | P06-D | Consequências em cascata | P1 | 6 | concluida | P06-C, P06-D-01, P06-D-02 | tests/integracao/cascata.test.js › propagação de consequências em várias dimensões; tests/integracao/cascata.test.js › deduplicação, prioridade, atraso e cancelamento |
 | P06-E | Replanejamento autônomo | P1 | 5 | concluida | P06-A, P06-D, P06-E-01, P06-E-02 | tests/integracao/replanejamento.test.js › gatilhos de replanejamento (morte, fracasso, recurso, descoberta…); tests/integracao/replanejamento.test.js › plano com pré-condição falsa nunca é executado |
-| P06-F | Contratos de cena e beats | P1 | 10 | pendente | P06-E, P01-BUG-017, P06-F-01, P06-F-02, P06-F-03 | — |
+| P06-F | Contratos de cena e beats | P1 | 10 | concluida | P06-E, P01-BUG-017, P06-F-01, P06-F-02, P06-F-03 | tests/integracao/cenas.test.js › contrato de cena completo (seção 60) |
 | P06-A-01 | níveis obra → beat com objetivos, restrições e conclusão | P1 | 3 | concluida | P05-B | tests/integracao/htn.test.js › níveis obra → beat com objetivos, restrições e conclusão |
 | P06-A-02 | refinamento progressivo com horizonte móvel | P1 | 4 | concluida | P05-B, P06-A-01 | tests/integracao/htn.test.js › refinamento progressivo com horizonte móvel |
 | P06-A-03 | métodos HTN alternativos por tarefa narrativa | P1 | 3 | concluida | P05-B, P06-A-02 | tests/integracao/htn.test.js › métodos HTN alternativos por tarefa narrativa |
@@ -231,9 +231,9 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P06-D-02 | deduplicação, prioridade, atraso e cancelamento | P1 | 3 | concluida | P06-C, P06-D-01 | tests/integracao/cascata.test.js › deduplicação, prioridade, atraso e cancelamento |
 | P06-E-01 | gatilhos de replanejamento (morte, fracasso, recurso, descoberta…) | P1 | 3 | concluida | P06-A, P06-D | tests/integracao/replanejamento.test.js › gatilhos de replanejamento (morte, fracasso, recurso, descoberta…) |
 | P06-E-02 | plano com pré-condição falsa nunca é executado | P1 | 2 | concluida | P06-A, P06-D, P06-E-01 | tests/integracao/replanejamento.test.js › plano com pré-condição falsa nunca é executado; tests/propriedades/invariantes.test.js › 18 · planos impossíveis são rejeitados ou recalculados |
-| P06-F-01 | contrato de cena completo (seção 60) | P1 | 2 | pendente | P06-E | — |
-| P06-F-02 | funções de cena (estabelecer, complicar, revelar, descansar…) | P1 | 3 | pendente | P06-E, P06-F-01 | — |
-| P06-F-03 | beats como unidade que gera texto | P1 | 3 | pendente | P06-E, P06-F-02 | — |
+| P06-F-01 | contrato de cena completo (seção 60) | P1 | 2 | concluida | P06-E | tests/integracao/cenas.test.js › contrato de cena completo (seção 60) |
+| P06-F-02 | funções de cena (estabelecer, complicar, revelar, descansar…) | P1 | 3 | concluida | P06-E, P06-F-01 | tests/integracao/cenas.test.js › funções de cena (estabelecer, complicar, revelar, descansar…) |
+| P06-F-03 | beats como unidade que gera texto | P1 | 3 | concluida | P06-E, P06-F-02 | tests/integracao/cenas.test.js › beats como unidade que gera texto |
 
 ## P07
 
@@ -532,21 +532,6 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
   - aceita quando: traição muda confiança de uma vez; convivência muda devagar
   - teste: `tests/integracao/relacoes.test.js › eventos transformadores e evolução gradual`
   - depende de: P05-D, P05-E, P05-F-02
-
-## P06-F · Contratos de cena e beats
-
-- **P06-F-01** contrato de cena completo (seção 60) _(pendente, P1, complexidade 2)_
-  - aceita quando: todos os campos; validador recusa cena sem função
-  - teste: `tests/integracao/cenas.test.js › contrato de cena completo (seção 60)`
-  - depende de: P06-E
-- **P06-F-02** funções de cena (estabelecer, complicar, revelar, descansar…) _(pendente, P1, complexidade 3)_
-  - aceita quando: a função escolhe beats diferentes; cena contemplativa válida sem transformação física
-  - teste: `tests/integracao/cenas.test.js › funções de cena (estabelecer, complicar, revelar, descansar…)`
-  - depende de: P06-E, P06-F-01
-- **P06-F-03** beats como unidade que gera texto _(pendente, P1, complexidade 3)_
-  - aceita quando: cada beat realiza ao menos um evento ou um movimento de discurso
-  - teste: `tests/integracao/cenas.test.js › beats como unidade que gera texto`
-  - depende de: P06-E, P06-F-02
 
 ## P07-A · Arcos hierárquicos e fractais
 

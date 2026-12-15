@@ -458,11 +458,13 @@ var MotorNarrativo = (() => {
     AUC_CALIBRACAO: () => AUC,
     BANCO: () => BANCO,
     BEATS: () => BEATS,
+    BEATS_CENA: () => BEATS2,
     BIBLIOTECA: () => BIBLIOTECA,
     BIBLIOTECA_FRAMES: () => BIBLIOTECA_FRAMES,
     CAMADAS: () => CAMADAS,
     CAMADAS_MEMORIA: () => CAMADAS_MEMORIA,
     CAMADAS_PSIQUE: () => CAMADAS_PSIQUE,
+    CAMPOS_CONTRATO: () => CAMPOS_CONTRATO,
     CATALOGOS: () => CATALOGOS,
     CATEGORIAS: () => CATEGORIAS,
     CLASSES: () => CLASSES,
@@ -498,7 +500,9 @@ var MotorNarrativo = (() => {
     FORMAS: () => FORMAS2,
     FORMATO_APRENDIZADO: () => FORMATO_APRENDIZADO,
     FORMATO_CHECKPOINT: () => FORMATO_CHECKPOINT,
+    FUNCAO_DO_TIPO: () => FUNCAO_DO_TIPO,
     FUNCOES: () => FUNCOES,
+    FUNCOES_CENA: () => FUNCOES_CENA,
     FUNCOES_NARRADOR: () => FUNCOES_NARRADOR,
     GATILHOS: () => GATILHOS2,
     GATILHOS_REPLANEJAMENTO: () => GATILHOS3,
@@ -671,6 +675,7 @@ var MotorNarrativo = (() => {
     contextoDaCena: () => contextoDaCena,
     contradizEvento: () => contradiz,
     contrairPrep: () => contrairPrep,
+    contratoDoPlano: () => contratoDoPlano,
     criarAfeto: () => criarAfeto,
     criarAgentes: () => criarAgentes,
     criarAplicador: () => criarAplicador,
@@ -678,6 +683,7 @@ var MotorNarrativo = (() => {
     criarCalendario: () => criarCalendario,
     criarCascata: () => criarCascata,
     criarCheckpointer: () => criarCheckpointer,
+    criarContrato: () => criarContrato,
     criarDialogo: () => criarDialogo,
     criarDiscurso: () => criarDiscurso,
     criarDiversidade: () => criarDiversidade,
@@ -722,6 +728,7 @@ var MotorNarrativo = (() => {
     detectarEstrutura: () => detectarEstrutura,
     distancia: () => distancia,
     dominioEm: () => dominioEm,
+    ehContemplativa: () => ehContemplativa,
     ehFem: () => ehFem,
     errosDeForma: () => errosDeForma,
     escrever: () => escrever,
@@ -816,6 +823,7 @@ var MotorNarrativo = (() => {
     planejar: () => planejar,
     planejarAEstrela: () => planejarAEstrela,
     planejarAcoes: () => planejar2,
+    planejarBeats: () => planejarBeats,
     planejarGOAP: () => planejarGOAP,
     plausibilidade: () => plausibilidade,
     plural: () => plural3,
@@ -831,6 +839,7 @@ var MotorNarrativo = (() => {
     quadrosDeIntencao: () => quadrosDeIntencao,
     rastrear: () => rastrear2,
     realizarAcao: () => realizar2,
+    realizarCena: () => realizarCena,
     realizarComportamento: () => realizar,
     realizarFrame: () => realizar4,
     realizarIntencaoAutoral: () => realizarIntencaoAutoral,
@@ -890,6 +899,7 @@ var MotorNarrativo = (() => {
     validarCamada: () => validarCamada,
     validarCamadas: () => validarCamadas,
     validarConectivo: () => validarConectivo,
+    validarContrato: () => validarContrato,
     validarEntidade: () => validarEntidade,
     validarEvento: () => validarEvento,
     validarFrame: () => validarFrame,
@@ -3165,7 +3175,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.42.0";
+  var VERSAO = "4.43.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -9913,7 +9923,7 @@ N11.extincao 0.5: sumir desaparecer
     }
     return out;
   }
-  function discursoDa(f, sits, contexto) {
+  function discursoDa(f, sits, contexto2) {
     const fn = f.funcoes || {};
     const out = { ativas: [] };
     for (const nome of Object.keys(FUNCAO_PARA_D)) {
@@ -9954,7 +9964,7 @@ N11.extincao 0.5: sumir desaparecer
         sub2 = atoRelatado(f.texto);
         out.modo = rep.subtipo === "fala_livre" ? "indireto livre" : "indireto";
       }
-      out.enunciador = contexto.falante || null;
+      out.enunciador = contexto2.falante || null;
     } else if (/\b(conversaram|discutiram|falaram|negociaram|trocaram palavras)\b/i.test(f.texto) && !fn.interiorizar?.ativo) {
       d = "D5";
       sub2 = "D5.1";
@@ -9998,7 +10008,7 @@ N11.extincao 0.5: sumir desaparecer
     out.nome = DISCURSO[d].nome;
     out.subNome = sub2 ? DISCURSO[d.replace(/\..*/, "")]?.subs[sub2] || DISCURSO[sub2.slice(0, 2)]?.subs[sub2] : null;
     const foc = fn.focalizar || {};
-    out.foco = { quem: foc.quem || null, grau: contexto.grau };
+    out.foco = { quem: foc.quem || null, grau: contexto2.grau };
     const est = fn.estruturar || {};
     out.tempo = {
       ordem: sits.some((s) => s.ordem === "antes") || est.subtipo === "analepse" ? "analepse" : sits.some((s) => s.ordem === "depois") || est.subtipo === "prolepse" ? "prolepse" : "cronológica",
@@ -21399,22 +21409,22 @@ N11.extincao 0.5: sumir desaparecer
       }
       return s;
     }
-    function recuperar(dono2, contexto = {}, opc = {}) {
+    function recuperar(dono2, contexto2 = {}, opc = {}) {
       blqDaConsulta = /* @__PURE__ */ new Map();
       try {
-        return recuperar0(dono2, contexto, opc);
+        return recuperar0(dono2, contexto2, opc);
       } finally {
         blqDaConsulta = null;
       }
     }
-    function recuperar0(dono2, contexto = {}, { limite = 5, pesos: pesosR = pesos, varredura = false } = {}) {
+    function recuperar0(dono2, contexto2 = {}, { limite = 5, pesos: pesosR = pesos, varredura = false } = {}) {
       consultar(dono2);
       ESTB.ultimaConsulta.clear();
-      const cap6 = contexto.cap ?? trabalho.cap;
-      const qt = termos((consultaSemContexto ? [contexto.texto, contexto.objetivo] : [contexto.texto, contexto.objetivo, contexto.lugar, ...contexto.presentes || []]).filter(Boolean).join(" "));
-      const passa = (e) => cap6 - e.cap >= (contexto.minIdade ?? 0) && (contexto.incluirArquivados || !arquivado(e, cap6)) && (contexto.incluirEsquecidos || !esquecidos.has(e.idx));
+      const cap6 = contexto2.cap ?? trabalho.cap;
+      const qt = termos((consultaSemContexto ? [contexto2.texto, contexto2.objetivo] : [contexto2.texto, contexto2.objetivo, contexto2.lugar, ...contexto2.presentes || []]).filter(Boolean).join(" "));
+      const passa = (e) => cap6 - e.cap >= (contexto2.minIdade ?? 0) && (contexto2.incluirArquivados || !arquivado(e, cap6)) && (contexto2.incluirEsquecidos || !esquecidos.has(e.idx));
       const pontuar3 = (e, sim, maxS2) => {
-        const ctx = (e.lugar && e.lugar === contexto.lugar ? 0.5 : 0) + ((e.com || []).some((x) => (contexto.presentes || []).includes(x)) ? 0.5 : 0);
+        const ctx = (e.lugar && e.lugar === contexto2.lugar ? 0.5 : 0) + ((e.com || []).some((x) => (contexto2.presentes || []).includes(x)) ? 0.5 : 0);
         const rec = 1 / (1 + Math.max(0, cap6 - e.cap) / 10);
         const comp = { sim: escalaFixa ? Math.min(1, sim / escalaFixa) : sim / maxS2, imp: e.importancia, emo: e.emo, ctx, rec, pend: e.pendente ? 1 : 0 };
         const R2 = Object.entries(pesosR).reduce((s, [k, w]) => s + w * comp[k], 0) * (0.5 + 0.5 * acessibilidade(e, cap6));
@@ -21442,7 +21452,7 @@ N11.extincao 0.5: sumir desaparecer
         sims.set(i, v);
         if (v > maxS) maxS = v;
       }
-      if (contexto.incluirArquivados) for (const i of porDono.get(dono2) || []) {
+      if (contexto2.incluirArquivados) for (const i of porDono.get(dono2) || []) {
         const e = eps[i];
         if (!e.arq || !passa(e)) continue;
         const fq = /* @__PURE__ */ new Map();
@@ -21469,7 +21479,7 @@ N11.extincao 0.5: sumir desaparecer
       const podePodar = !varredura && Object.values(pesosR).every((w) => w >= 0);
       const melhor = (x, y) => y.R - x.R || x.ep.idx - y.ep.idx;
       let topoParcial = topK(r, limite, melhor);
-      const ctxMax = (contexto.lugar ? 0.5 : 0) + ((contexto.presentes || []).length ? 0.5 : 0);
+      const ctxMax = (contexto2.lugar ? 0.5 : 0) + ((contexto2.presentes || []).length ? 0.5 : 0);
       for (let b2 = bl.length - 1; b2 >= 0; b2--) {
         const B = bl[b2];
         if (podePodar && topoParcial.length >= limite) {
@@ -21495,8 +21505,8 @@ N11.extincao 0.5: sumir desaparecer
       for (const x of topo.slice(0, 2)) focar(idF, "ep:" + x.ep.idx, "lembranca", 0.6);
       return topo.sort(melhor).map((x) => x.ep.frio ? { ...x, ep: completo(x.ep) } : x);
     }
-    function lembrancaPara(dono2, contexto) {
-      const r = recuperar(dono2, { ...contexto, minIdade: 3 }, { limite: 8, pesos: PESOS_LEMBRANCA }).filter((x) => !lembrados.has(x.ep.idx) && x.ep.importancia >= 0.45 && x.comp.sim >= 0.2);
+    function lembrancaPara(dono2, contexto2) {
+      const r = recuperar(dono2, { ...contexto2, minIdade: 3 }, { limite: 8, pesos: PESOS_LEMBRANCA }).filter((x) => !lembrados.has(x.ep.idx) && x.ep.importancia >= 0.45 && x.comp.sim >= 0.2);
       if (!r.length || r[0].R < 0.35) return null;
       const e = eps[r[0].ep.idx];
       lembrados.add(e.idx);
@@ -22724,7 +22734,7 @@ N11.extincao 0.5: sumir desaparecer
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.42.0";
+  var VERSAO_CHECKPOINT = "4.43.0";
   var POS_RX = /(^|[^\p{L}])(sorri\p{L}*|riu|ria|riam|rindo|risada\p{L}*|alegr\p{L}*|feliz\p{L}*|content\p{L}*|aliviad\p{L}*|achou graça|quase riu|satisfeit\p{L}*|animad\p{L}*)(?![\p{L}])/iu;
   var NEG_RX = /(^|[^\p{L}])(chor\p{L}*|lágrima\p{L}*|desesper\p{L}*|trist\p{L}*|apavor\p{L}*|angústia|amargur\p{L}*)(?![\p{L}])/iu;
   var DOR_FERIDO = ["O ombro ainda latejava a cada movimento mais brusco.", "O ferimento repuxava quando ele esquecia e esticava o braço.", "Cada passo lembrava a luta: o corpo ainda não tinha perdoado.", "Doía para respirar fundo, e ele respirava raso de propósito.", "O curativo estava úmido de novo; ele fingiu não perceber."];
@@ -27011,6 +27021,196 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
     };
   }
 
+  // engine/src/cenas.js
+  var CAMPOS_CONTRATO = {
+    id: "string",
+    arco: "string",
+    subarco: "string",
+    objetivoNarrativo: "string",
+    participantes: "array",
+    focalizador: "string",
+    estadoInicial: "object",
+    conflitos: "array",
+    questoesAtivas: "array",
+    informacoesPermitidas: "array",
+    transformacoesPretendidas: "array",
+    consequenciasPossiveis: "array",
+    condicoesEncerramento: "array"
+  };
+  var FISICAS = /* @__PURE__ */ new Set(["mundo", "estado"]);
+  var FUNCOES_CENA = {
+    estabelecer: { descricao: "mostra o lugar, quem está ali e o que está em jogo", beats: ["situar", "chegar", "observar", "antecipar"], transforma: ["expectativa"] },
+    apresentar: { descricao: "traz alguém ou algo novo à história", beats: ["situar", "aproximar", "contextualizar"], transforma: ["relacao"] },
+    desenvolver: { descricao: "aprofunda uma relação ou uma linha já aberta", beats: ["interiorizar", "aproximar", "perguntar"], transforma: ["relacao", "emocao"] },
+    complicar: { descricao: "põe um obstáculo novo no caminho", beats: ["perguntar", "interferir", "afastar", "antecipar"], transforma: ["expectativa", "relacao"] },
+    investigar: { descricao: "procura uma resposta", beats: ["observar", "perguntar", "descobrir"], transforma: ["conhecimento"] },
+    descobrir: { descricao: "alguém passa a saber algo sozinho", beats: ["observar", "descobrir", "interiorizar"], transforma: ["conhecimento"] },
+    revelar: { descricao: "alguém conta o que outro não sabia", beats: ["perguntar", "revelar", "interiorizar"], transforma: ["conhecimento", "relacao"], exigeInformacao: true },
+    confrontar: { descricao: "duas vontades se chocam", beats: ["confrontar", "afastar", "decidir"], transforma: ["relacao", "objetivo"], exigeOutro: true },
+    transformar: { descricao: "alguém muda de rumo", beats: ["interiorizar", "decidir", "resolver"], transforma: ["objetivo", "emocao"] },
+    preparar: { descricao: "arma o que vai acontecer", beats: ["contextualizar", "decidir", "antecipar"], transforma: ["expectativa", "objetivo"] },
+    resolver: { descricao: "fecha uma questão aberta", beats: ["confrontar", "resolver", "interiorizar"], transforma: ["objetivo", "estado"] },
+    contextualizar: { descricao: "situa o leitor no mundo e no tempo", beats: ["situar", "contextualizar", "lembrar"], transforma: ["tema"], contemplativa: true },
+    recuperar: { descricao: "alguém se recompõe depois de um golpe", beats: ["situar", "lembrar", "aproximar", "interiorizar"], transforma: ["emocao", "relacao"], contemplativa: true },
+    descansar: { descricao: "respiro: o ritmo baixa e o leitor assenta", beats: ["situar", "observar", "lembrar", "interiorizar"], transforma: ["emocao"], contemplativa: true },
+    reorientar: { descricao: "alguém revê o caminho e escolhe outro", beats: ["lembrar", "perguntar", "decidir"], transforma: ["objetivo", "expectativa"] }
+  };
+  var FUNCAO_DO_TIPO = {
+    pausa: "descansar",
+    interior: "reorientar",
+    conversa: "desenvolver",
+    percepcao: "descobrir",
+    treino: "preparar",
+    investigacao: "investigar",
+    luta: "confrontar",
+    ameaca: "complicar",
+    decisao: "transformar",
+    politica: "complicar",
+    segredo: "revelar",
+    contencao: "confrontar",
+    proposta: "apresentar",
+    alianca: "desenvolver",
+    viagem: "estabelecer",
+    cura: "recuperar",
+    paralela: "contextualizar",
+    reino: "contextualizar",
+    despertar: "estabelecer"
+  };
+  var maiuscula2 = (t2) => t2.replace(/^(\p{Ll})/u, (m) => m.toUpperCase());
+  var nomeQ = (q) => String(q).replace(/[?.!]+$/, "");
+  var BEATS2 = {
+    chegar: { modo: "evento", acao: "mover", papeis: (c) => c.lugar && { agente: c.foc, local: c.lugar }, texto: (c) => `${c.F} chegou a ${c.lugar}.` },
+    descobrir: { modo: "evento", acao: "saber", papeis: (c) => c.info && { agente: c.foc, fato: c.info }, texto: (c) => `Foi ali que ${c.F} entendeu: ${c.info}.` },
+    revelar: { modo: "evento", acao: "contar", papeis: (c) => c.info && c.outro && { agente: c.outro, paciente: c.foc, fato: c.info }, texto: (c) => `${c.O} contou a ${c.F} que ${c.info}.` },
+    confrontar: { modo: "evento", acao: "pressao", papeis: (c) => c.outro && { agente: c.outro, paciente: c.foc }, texto: (c) => `${c.O} não recuou, e ${c.F} também não.` },
+    interferir: { modo: "evento", acao: "interferir", papeis: (c) => c.outro && { agente: c.outro, paciente: c.foc }, texto: (c) => `${c.O} se pôs no caminho de ${c.F}.` },
+    aproximar: { modo: "evento", acao: "mudar_relacao", papeis: (c) => c.outro && { agente: c.foc, paciente: c.outro, delta: 1 }, texto: (c) => `${c.F} e ${c.O} ficaram um pouco mais perto do que estavam.` },
+    afastar: { modo: "evento", acao: "mudar_relacao", papeis: (c) => c.outro && { agente: c.foc, paciente: c.outro, delta: -1 }, texto: (c) => `Alguma coisa entre ${c.F} e ${c.O} se fechou.` },
+    decidir: { modo: "evento", acao: "escolher", papeis: (c) => ({ agente: c.foc }), texto: (c) => `${c.F} decidiu${c.objetivo ? ": " + c.objetivo : ""}.` },
+    resolver: { modo: "evento", acao: "resolver_cena", papeis: (c) => ({ agente: c.foc, objetivo: c.objetivo || c.questao || "a questão", resultado: "resolvido" }), texto: (c) => `E assim ficou resolvido${c.questao ? " o que " + c.F + " queria saber" : ""}.` },
+    situar: { modo: "discurso", movimento: "descrever", texto: (c) => c.lugar ? `${c.lugar[0].toUpperCase() + c.lugar.slice(1)} estava como sempre.` : "O lugar estava em silêncio." },
+    observar: { modo: "discurso", movimento: "perceber", texto: (c) => `${c.F} reparou em tudo, devagar.` },
+    lembrar: { modo: "discurso", movimento: "lembrar", texto: (c) => `${c.F} se lembrou de como as coisas eram antes.` },
+    interiorizar: { modo: "discurso", movimento: "interiorizar", texto: (c) => c.questao ? `${c.F} ainda pensava nisso: ${nomeQ(c.questao)}.` : `${c.F} ficou um tempo com aquilo por dentro.` },
+    perguntar: { modo: "discurso", movimento: "perguntar", texto: (c) => c.questao ? `${nomeQ(c.questao)}?` : `${c.F} se perguntou o que vinha a seguir.` },
+    contextualizar: { modo: "discurso", movimento: "expor", texto: (c) => c.conflito ? `Havia ${c.conflito}, e todos ali sabiam disso.` : "O mundo seguia o seu passo." },
+    antecipar: { modo: "discurso", movimento: "prenunciar", texto: (c) => c.consequencia ? `Ninguém sabia ainda, mas logo viria ${c.consequencia}.` : "Alguma coisa estava para acontecer." }
+  };
+  function criarContrato(dados = {}) {
+    const c = { funcao: dados.funcao ?? null };
+    for (const [k, t2] of Object.entries(CAMPOS_CONTRATO)) c[k] = dados[k] ?? (t2 === "array" ? [] : t2 === "object" ? {} : "");
+    return c;
+  }
+  function validarContrato(c) {
+    const erros = [];
+    if (!c || typeof c !== "object") return ["contrato ausente"];
+    for (const [k, t2] of Object.entries(CAMPOS_CONTRATO)) {
+      if (!(k in c)) {
+        erros.push(`falta ${k}`);
+        continue;
+      }
+      const v = c[k];
+      const ok = t2 === "array" ? Array.isArray(v) : t2 === "object" ? v && typeof v === "object" && !Array.isArray(v) : typeof v === "string";
+      if (!ok) erros.push(`${k} deveria ser ${t2}`);
+    }
+    if (!c.funcao) erros.push("cena sem função");
+    else if (!FUNCOES_CENA[c.funcao]) erros.push(`função desconhecida: ${c.funcao}`);
+    if (typeof c.id === "string" && !c.id) erros.push("id vazio");
+    if (typeof c.objetivoNarrativo === "string" && !c.objetivoNarrativo) erros.push("objetivo narrativo vazio");
+    if (Array.isArray(c.participantes) && !c.participantes.length) erros.push("cena sem participantes");
+    if (Array.isArray(c.participantes) && c.focalizador && !c.participantes.includes(c.focalizador)) erros.push("focalizador fora dos participantes");
+    if (Array.isArray(c.condicoesEncerramento) && !c.condicoesEncerramento.length) erros.push("cena sem condição de encerramento");
+    const f = FUNCOES_CENA[c.funcao];
+    if (f && !f.contemplativa && Array.isArray(c.transformacoesPretendidas) && !c.transformacoesPretendidas.length) erros.push(`a função ${c.funcao} exige uma transformação pretendida`);
+    if (f?.exigeInformacao && Array.isArray(c.informacoesPermitidas) && !c.informacoesPermitidas.length) erros.push(`a função ${c.funcao} exige uma informação permitida`);
+    if (f?.exigeOutro && Array.isArray(c.participantes) && c.participantes.filter((p) => p !== c.focalizador).length < 1) erros.push(`a função ${c.funcao} exige outro participante`);
+    return erros;
+  }
+  var ehContemplativa = (c) => !!FUNCOES_CENA[c?.funcao]?.contemplativa && !(c.transformacoesPretendidas || []).some((t2) => FISICAS.has(t2));
+  function contratoDoPlano(tipo, { cap: cap6 = 1, indice: indice5 = 0, arco = "", subarco = "", participantes = ["protagonista"], focalizador = null, lugar = null, questoes = [], informacoes = [], conflitos = [] } = {}) {
+    const funcao = FUNCAO_DO_TIPO[tipo] ?? null;
+    const f = FUNCOES_CENA[funcao];
+    return criarContrato({
+      funcao,
+      id: `cap${cap6}-cena${indice5}`,
+      arco,
+      subarco,
+      objetivoNarrativo: f ? `${tipo}: ${f.descricao}` : "",
+      participantes,
+      focalizador: focalizador ?? participantes[0],
+      estadoInicial: lugar ? { lugar } : {},
+      conflitos,
+      questoesAtivas: questoes,
+      informacoesPermitidas: informacoes,
+      transformacoesPretendidas: f ? [...f.transforma] : [],
+      consequenciasPossiveis: [],
+      condicoesEncerramento: f ? [f.contemplativa ? "ritmo cumprido" : "transformação ocorrida"] : []
+    });
+  }
+  function contexto(c, N) {
+    const outro = c.participantes.find((p) => p !== c.focalizador) ?? null;
+    const nome = (k) => k == null ? null : N?.entidadePorId?.(N.acharEntidade(k))?.nome ?? k;
+    return {
+      foc: c.focalizador,
+      outro,
+      F: nome(c.focalizador),
+      O: nome(outro),
+      lugar: c.estadoInicial?.lugar ?? null,
+      info: c.informacoesPermitidas[0] ?? null,
+      questao: c.questoesAtivas[0] ?? null,
+      conflito: c.conflitos[0] ?? null,
+      consequencia: c.consequenciasPossiveis[0] ?? null,
+      objetivo: c.estadoInicial?.objetivo ?? null
+    };
+  }
+  function planejarBeats(c, N = null) {
+    const f = FUNCOES_CENA[c.funcao];
+    if (!f) return [];
+    const ctx = contexto(c, N);
+    return f.beats.map((b) => {
+      const B = BEATS2[b];
+      if (B.modo === "evento" && !B.papeis(ctx)) return { beat: "interiorizar", modo: "discurso", substitui: b, motivo: "faltam papéis" };
+      return { beat: b, modo: B.modo };
+    });
+  }
+  function realizarCena(c, N, { beats = null } = {}) {
+    const erros = validarContrato(c);
+    if (erros.length) return { ok: false, erros, beats: [], texto: "" };
+    const ctx = contexto(c, N);
+    const plano = beats ?? planejarBeats(c, N);
+    const saida = [];
+    const testemunhas = c.participantes.map((p) => N.pers(p));
+    for (const b0 of plano) {
+      let b = { ...b0 };
+      const B = BEATS2[b.beat];
+      if (B.modo === "evento") {
+        const papeis = B.papeis(ctx);
+        let ev = null;
+        if (papeis) {
+          const p = { ...papeis };
+          for (const k of ["agente", "paciente"]) if (p[k] != null) p[k] = N.pers(p[k]);
+          try {
+            ev = N.emitir(B.acao, p, { testemunhas, intencao: c.objetivoNarrativo, fonte: "cena " + c.id });
+          } catch {
+            ev = null;
+          }
+        }
+        if (ev) {
+          saida.push({ ...b, modo: "evento", evento: ev, texto: maiuscula2(B.texto(ctx)) });
+          continue;
+        }
+        b = { beat: "interiorizar", modo: "discurso", substitui: b.beat, motivo: papeis ? "o núcleo recusou" : "faltam papéis" };
+      }
+      const D2 = BEATS2[b.beat];
+      saida.push({ ...b, modo: "discurso", movimento: D2.movimento, texto: maiuscula2(D2.texto(ctx)) });
+    }
+    const tipos = new Set(saida.filter((x) => x.evento).map((x) => BEATS2[x.beat].acao));
+    const realizadas = [...new Set(saida.flatMap((x) => TRANSFORMA_DO_BEAT[x.beat] || []))];
+    const encerrada = ehContemplativa(c) || realizadas.some((t2) => c.transformacoesPretendidas.includes(t2));
+    return { ok: true, erros: [], funcao: c.funcao, beats: saida, texto: saida.map((x) => x.texto).join(" "), eventos: saida.filter((x) => x.evento).map((x) => x.evento), acoes: [...tipos], transformacoesRealizadas: realizadas, encerrada };
+  }
+  var TRANSFORMA_DO_BEAT = { chegar: ["mundo"], descobrir: ["conhecimento"], revelar: ["conhecimento", "relacao"], confrontar: ["relacao"], interferir: ["expectativa"], aproximar: ["relacao", "emocao"], afastar: ["relacao", "emocao"], decidir: ["objetivo", "expectativa"], resolver: ["objetivo", "estado"], antecipar: ["expectativa"], interiorizar: ["emocao"], contextualizar: ["tema"], lembrar: ["tema"] };
+
   // engine/src/ipocl.js
   var VOLUNTARIAS = /* @__PURE__ */ new Set(["pegar", "largar", "mover", "abrir", "fechar", "acender", "apagar", "ferir", "curar", "mentir", "desmentir", "interferir", "escolher", "guardar", "retirar", "emprestar", "devolver", "transferir_propriedade", "destruir", "mudar_relacao", "guardar_segredo", "praticar_habilidade", "ensinar_habilidade", "pagar", "contribuir", "formar_faccao", "derrubar_lider", "agir_fora_de_cena", "resolver_cena"]);
   function realizarIntencaoAutoral(N, desejo, { motivoDe, passosDeMotivacao = [] } = {}) {
@@ -27736,7 +27936,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       return registro;
     } };
   }
-  function decidir(psi, opcoes, cap6 = 0, contexto = {}) {
+  function decidir(psi, opcoes, cap6 = 0, contexto2 = {}) {
     const ut = opcoes.map((o) => {
       const contrib = [];
       for (const [t2, w] of Object.entries(o.tracos || {})) contrib.push([`traço ${t2}`, w * (psi.traco(t2, cap6) - 0.5) * 2]);
@@ -27746,7 +27946,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       if (o.perda) contrib.push(["viés aversão à perda", -o.perda * (1 + psi.ler("vieses", "aversaoPerda", cap6))]);
       if (o.ganho) contrib.push(["ganho", o.ganho * (0.5 + psi.traco("ambicao", cap6) / 2)]);
       if (o.manter) contrib.push(["viés status quo", psi.ler("vieses", "statusQuo", cap6) * 0.5]);
-      if (contexto.medo && o.enfrenta) contrib.push([`medo de ${contexto.medo}`, -psi.ler("medos", contexto.medo, cap6)]);
+      if (contexto2.medo && o.enfrenta) contrib.push([`medo de ${contexto2.medo}`, -psi.ler("medos", contexto2.medo, cap6)]);
       const u2 = contrib.reduce((s, [, x2]) => s + x2, 0);
       return { id: o.id, u: +u2.toFixed(4), contribuicoes: contrib.map(([k, x2]) => [k, +x2.toFixed(4)]).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])) };
     }).sort((a, b) => b.u - a.u || (a.id < b.id ? -1 : 1));
@@ -27762,14 +27962,14 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
     const registro = aspereza > 0.5 ? "ríspido" : rodeio > 0.55 ? "cauteloso" : em2 > 0.65 ? "acolhedor" : "direto";
     return { registro, aspereza, rodeio, extensao, porque: [["agressividade", ag], ["empatia", em2], ["prudência", pr], ["estresse", est]].map(([k, v]) => [k, +(+v).toFixed(3)]) };
   }
-  function estrategia(psi, cap6 = 0, contexto = {}) {
+  function estrategia(psi, cap6 = 0, contexto2 = {}) {
     return decidir(psi, [
       { id: "confrontar", tracos: { agressividade: 1, orgulho: 0.6, risco: 0.5 }, risco: 0.6, enfrenta: true },
       { id: "negociar", tracos: { sociabilidade: 0.8, empatia: 0.6, paciencia: 0.4 } },
       { id: "enganar", tracos: { criatividade: 0.6, ambicao: 0.5 }, valores: { honestidade: -1 } },
       { id: "esperar", tracos: { paciencia: 1, prudencia: 0.8 }, manter: true },
       { id: "recuar", tracos: { prudencia: 0.7, agressividade: -0.5 }, perda: 0.3 }
-    ], cap6, contexto);
+    ], cap6, contexto2);
   }
   function conflitoInterno(psi, { cap: cap6 = 0, opcoes, limiar = 0.15, motivacao = null }) {
     const d = decidir(psi, opcoes, cap6);
@@ -27788,12 +27988,12 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
     }
     return { tipo: "sem conflito", escolha: a[0], diferenca: dif, porque: d.porque };
   }
-  function criticoPsicologico(psi, acao, contexto = {}, cap6 = 0) {
+  function criticoPsicologico(psi, acao, contexto2 = {}, cap6 = 0) {
     const t2 = acao.contra?.traco;
     if (!t2) return { ok: true, motivo: "a ação não contraria traço" };
     const forca = Math.abs(psi.traco(t2, cap6) - 0.5) * 2;
     if (forca < 0.4) return { ok: true, motivo: `${t2} é um traço fraco nesta pessoa (${forca.toFixed(2)}): agir contra não é sair do personagem` };
-    const explicacao = [["motivação", contexto.motivacao || 0], ["emoção do momento", (contexto.emocao || 0) * (1 - psi.ler("autocontrole", "reserva", cap6) * 0.5)], ["pressão social", (contexto.pressao || 0) * psi.traco("sociabilidade", cap6)]].sort((a, b) => b[1] - a[1]);
+    const explicacao = [["motivação", contexto2.motivacao || 0], ["emoção do momento", (contexto2.emocao || 0) * (1 - psi.ler("autocontrole", "reserva", cap6) * 0.5)], ["pressão social", (contexto2.pressao || 0) * psi.traco("sociabilidade", cap6)]].sort((a, b) => b[1] - a[1]);
     const peso2 = explicacao[0][1] + explicacao.slice(1).reduce((s, x) => s + x[1] * 0.3, 0);
     if (peso2 >= forca * 0.8) return { ok: true, motivo: `contraria ${t2} (${forca.toFixed(2)}), explicado por ${explicacao[0][0]} (${explicacao[0][1].toFixed(2)})` };
     return { ok: false, codigo: "PSI-FORA-DO-PERSONAGEM", motivo: `contraria ${t2} (${forca.toFixed(2)}) sem motivo no contexto (maior: ${explicacao[0][0]} ${explicacao[0][1].toFixed(2)})` };

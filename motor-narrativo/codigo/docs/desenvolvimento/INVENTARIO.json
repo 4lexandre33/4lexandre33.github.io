@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-15T22:04:10.725Z",
+ "gerado": "2026-12-15T22:25:00.929Z",
  "totais": {
-  "modulos": 98,
-  "linhas": 21489,
-  "kb": 1840,
+  "modulos": 99,
+  "linhas": 21646,
+  "kb": 1854,
   "obraKB": 220.5,
   "naGeracao": 53,
   "foraDaGeracao": [
@@ -13,6 +13,7 @@
    "camadas.js",
    "casar.js",
    "catalogo.js",
+   "cenas.js",
    "classes.js",
    "combinacoes.js",
    "conjugar.js",
@@ -322,6 +323,19 @@
    "responsabilidade": "Fase 5 · grafo causal e consequências em cascata (seções 30 e 31 da especificação v4).",
    "mencoesTeste": 3,
    "naGeracao": true,
+   "exposto": true
+  },
+  "cenas.js": {
+   "linhas": 156,
+   "kb": 14.2,
+   "exportacoes": 10,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v4.43 · P06-F: cenas funcionais (seção 60) — contrato de cena, funções de cena e beats.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
    "exposto": true
   },
   "classes.js": {
@@ -864,8 +878,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 793,
-   "kb": 44.4,
+   "linhas": 794,
+   "kb": 44.6,
    "exportacoes": 9,
    "imports": [
     "intencoes.js",
@@ -942,6 +956,7 @@
     "teoria-mente.js",
     "emocoes-multitemporais.js",
     "fora-de-cena.js",
+    "cenas.js",
     "ipocl.js",
     "htn-niveis.js",
     "frames.js",

@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-15 · v4.43.0 · Especificação mestra v6, incremento 43 (cenas com contrato)
+
+Toda cena agora pode ter um contrato que diz para que ela serve: quem está nela, por quem a vemos, o que está em jogo, o que pode ser revelado e quando ela termina. São quinze funções possíveis, como estabelecer, complicar, revelar, confrontar e descansar. Cada função monta a cena com passos próprios, e cada passo vira uma frase e, quando cabe, um acontecimento real no mundo. Uma cena de descanso vale mesmo sem mudar nada no mundo. Uma cena sem função é recusada.
+
 ## 2026-12-15 · v4.42.0 · Especificação mestra v6, incremento 42 (o mundo fora de cena)
 
 O mundo agora pode seguir sem o protagonista. Dá para marcar acontecimentos para um capítulo futuro (uma emboscada, uma viagem, uma ronda que se repete), e eles acontecem no momento certo mesmo que ninguém esteja olhando. Cidades e impérios inteiros mudam como multidão, a custo fixo por capítulo: a fome empurra os fiéis para o descontentamento, e quando os rebeldes passam de um limite a sociedade entra em revolta. Quando alguém volta à cena, o motor diz o que aconteceu com ele enquanto esteve fora.

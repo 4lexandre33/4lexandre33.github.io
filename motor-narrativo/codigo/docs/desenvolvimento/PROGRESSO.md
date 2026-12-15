@@ -2,6 +2,28 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 43 · 2026-12-15 · v4.43.0 · P06-F (contratos de cena, funções e beats)
+
+- **P06-F-01 — contrato de cena:** `criarContrato` e `validarContrato` cobrem os treze campos da seção 60, mais a função da cena (`engine/src/cenas.js`).
+  - O validador recusa:
+    - cena sem função ou com função desconhecida;
+    - campo faltando ou de tipo errado;
+    - focalizador que não está entre os participantes;
+    - cena sem condição de encerramento;
+    - função que exige informação ou outro participante e não tem.
+  - Cena recusada não toca no núcleo.
+  - `FUNCAO_DO_TIPO` dá uma função a cada tipo de cena do plano. Os contratos montados com `contratoDoPlano` são válidos para todas as cenas de uma obra real de 2 capítulos.
+- **P06-F-02 — funções de cena:** as quinze funções da especificação, cada uma com a sua sequência de beats. Nenhuma sequência se repete.
+  - As cenas contemplativas (descansar, contextualizar, recuperar) são válidas sem transformação física. No teste, a cena de descanso não emite nenhum evento e não muda o personagem, mas encerra.
+  - A mesma cena, com uma função que exige transformação, é recusada.
+- **P06-F-03 — beats que geram texto:** em `realizarCena`, cada beat é um evento do núcleo ou um movimento de discurso, e cada um produz uma frase.
+  - O evento é emitido no instante da cena, com o objetivo narrativo como intenção.
+  - Exemplos de eventos: chegar, descobrir, revelar, confrontar, aproximar, decidir, resolver. Exemplos de movimentos de discurso: situar, observar, lembrar, interiorizar, perguntar, expor, prenunciar.
+  - Quando o núcleo recusa o evento, ou falta alguém para ele acontecer, o beat vira um movimento de discurso. Nunca fica vazio.
+  - Só se revela o que está em `informacoesPermitidas`.
+
+**Limite:** o escritor da obra não usa estes beats, e as frases deles são moldes curtos e neutros, para o contrato e os testes. Usá-los na obra muda o texto e precisa de A/B. A obra sai idêntica à da v4.42.
+
 ## Incremento 42 · 2026-12-15 · v4.42.0 · P05-H (simulação fora de cena com agendamento)
 
 - **P05-H-01 — fila agendada:** `criarForaDeCena(N, { protagonista })`. `agendar` põe um evento do núcleo numa fila de prioridade, ordenada por capítulo e pela ordem de chegada (`engine/src/fora-de-cena.js`).

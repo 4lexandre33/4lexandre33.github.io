@@ -2570,8 +2570,14 @@
       "estimativaComplexidade": 5
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/cenas.test.js › contrato de cena completo (seção 60)",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P06-F",
       "fase": "P06",
       "titulo": "Contratos de cena e beats",
@@ -2615,7 +2621,10 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 10
+      "estimativaComplexidade": 10,
+      "notas": [
+        "v4.43: módulo isolado; o escritor da obra não usa estes beats — usar muda o texto e exige A/B."
+      ]
     },
     {
       "estado": "pendente",
@@ -11419,8 +11428,14 @@
       "notas": "v4.40: antes de cada passo o executor pergunta ao núcleo (previa); passo com pré-condição falsa não é emitido — replaneja. Propriedade: 150 planos aleatórios com o mundo mexido entre passos: 592 passos emitidos, todos sem violação; 283 passos impossíveis recusados e replanejados."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/cenas.test.js › contrato de cena completo (seção 60)",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P06-F-01",
       "fase": "P06",
       "titulo": "contrato de cena completo (seção 60)",
@@ -11452,11 +11467,20 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 2
+      "estimativaComplexidade": 2,
+      "notas": [
+        "v4.43: engine/src/cenas.js — criarContrato/validarContrato com os 13 campos da seção 60 + função; recusa cena sem função, função desconhecida, campo faltando/tipo errado, focalizador de fora, sem encerramento; contratoDoPlano vale para todos os tipos de cena do plano de uma obra real."
+      ]
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/cenas.test.js › funções de cena (estabelecer, complicar, revelar, descansar…)",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P06-F-02",
       "fase": "P06",
       "titulo": "funções de cena (estabelecer, complicar, revelar, descansar…)",
@@ -11489,11 +11513,20 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 3
+      "estimativaComplexidade": 3,
+      "notas": [
+        "v4.43: 15 funções com sequências de beats distintas; contemplativas (descansar, contextualizar, recuperar) válidas sem transformação física; FUNCAO_DO_TIPO liga cada tipo de cena do plano a uma função."
+      ]
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/cenas.test.js › beats como unidade que gera texto",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P06-F-03",
       "fase": "P06",
       "titulo": "beats como unidade que gera texto",
@@ -11525,7 +11558,10 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 3
+      "estimativaComplexidade": 3,
+      "notas": [
+        "v4.43: realizarCena — cada beat é um evento no núcleo (instante da cena, intenção = objetivo narrativo) ou um movimento de discurso, e uma frase; evento recusado ou sem papéis vira movimento de discurso."
+      ]
     },
     {
       "estado": "pendente",
