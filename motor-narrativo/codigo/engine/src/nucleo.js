@@ -66,10 +66,17 @@ export const ACOES = {
   destruir: { pre: [{ tipo: 'existe', sujeito: '$objeto' }], efe: [{ tipo: 'destruido', sujeito: '$objeto' }] },
   // v4.27 · P02-C-04: segredo — quem guarda sabe; fica pendente enquanto só os guardiões sabem
   guardar_segredo: { observavel: 'oculto', pre: [], efe: [{ tipo: 'sabe', sujeito: '$agente', objeto: '$fato' }, { tipo: 'segredo', sujeito: '$agente', objeto: '$fato' }] },
+  // v4.34 · P05-I: progressão — habilidade (prática, ensino), dinheiro, posto e influência só mudam por evento
+  praticar_habilidade: { pre: [{ tipo: 'vivo', sujeito: '$agente' }], efe: [{ tipo: 'habilidade', sujeito: '$agente', objeto: '$habilidade', valor: '$intensidade' }] },
+  ensinar_habilidade: { pre: [{ tipo: 'vivo', sujeito: '$agente' }, { tipo: 'vivo', sujeito: '$paciente' }], efe: [{ tipo: 'ensino', sujeito: '$paciente', objeto: '$habilidade', valor: '$agente' }] },
+  pagar: { pre: [{ tipo: 'vivo', sujeito: '$agente' }], efe: [{ tipo: 'incrementa', sujeito: '$agente', objeto: 'dinheiro', valor: '$valor', fator: -1 }, { tipo: 'incrementa', sujeito: '$paciente', objeto: 'dinheiro', valor: '$valor' }] },
+  receber_renda: { pre: [], efe: [{ tipo: 'incrementa', sujeito: '$paciente', objeto: 'dinheiro', valor: '$valor' }] },
+  mudar_posto: { pre: [], efe: [{ tipo: 'estado', sujeito: '$paciente', objeto: 'posto', valor: '$posto' }] },
+  ganhar_influencia: { pre: [], efe: [{ tipo: 'incrementa', sujeito: '$paciente', objeto: 'influencia', valor: '$valor' }] },
 };
 /** Tipos de condição que o núcleo sabe checar; um operador registrado só pode usar estes. */
 export const CONDICOES = new Set(['vivo', 'ferido', 'livre_ou_dono', 'existe', 'cabe', 'portador', 'estado_igual', 'minimo', 'sabe', 'no_lugar', 'nao_ferido', 'maximo', 'lei']); // v4.8 · P03-B: condições declarativas (v4.10: maximo)
-export const EFEITOS = new Set(['esta_em', 'dono', 'estado', 'fisico', 'sabe', 'cre', 'revisa', 'refuta', 'relacao', 'objetivo', 'tentou', 'contido', 'proprietario', 'devolve', 'destruido', 'incrementa', 'tempo_corpo', 'et', 'segredo']);
+export const EFEITOS = new Set(['esta_em', 'dono', 'estado', 'fisico', 'sabe', 'cre', 'revisa', 'refuta', 'relacao', 'objetivo', 'tentou', 'contido', 'proprietario', 'devolve', 'destruido', 'incrementa', 'tempo_corpo', 'et', 'segredo', 'habilidade', 'ensino']);
 
 const congelar = (o) => { if (o && typeof o === 'object' && !Object.isFrozen(o)) { Object.freeze(o); for (const v of Object.values(o)) congelar(v); } return o; };
 // v4.22 · P04-D-01: todo saber do núcleo nasce com proveniência — fonte (quem contou; null = o próprio), evidência (o evento),
@@ -109,6 +116,27 @@ export function validarSaber(r) {
 const projVazia = () => ({ lugarDe: {}, posse: {}, prop: {}, contido: {}, local: {}, fisico: {}, saber: {}, prov: {}, cre: {}, provCre: {}, refutado: {}, rel: {}, objetivos: {}, estado: {}, tentativas: 0 });
 
 /** Aplica os efeitos de um evento a uma projeção (função pura sobre a cópia que recebe). */
+// v4.34 · P05-I: domínio de habilidade — pontos com níveis, esquecimento sem prática, ensino e transferência entre afins.
+export const NIVEIS_HABILIDADE = [[0, 'novato'], [1, 'aprendiz'], [3, 'competente'], [6, 'experiente'], [10, 'mestre']];
+export const FAMILIAS_HABILIDADE = { espada: 'lâmina', faca: 'lâmina', lança: 'haste', bastão: 'haste', arco: 'disparo', besta: 'disparo', infinito: 'técnica', azul: 'técnica', vermelho: 'técnica', cura: 'medicina', ervas: 'medicina' };
+const ENSINO = 0.3, TRANSFERENCIA = 0.25, CARENCIA = 3, QUEDA = 0.95;
+const nivelDe = (p) => { let n = NIVEIS_HABILIDADE[0][1]; for (const [m, nome] of NIVEIS_HABILIDADE) if (p >= m) n = nome; return n; };
+/** Domínio no capítulo `cap`, com o esquecimento aplicado (sem mudar o estado). */
+export function dominioEm(E, pers, hab, cap) {
+  const x = E.habilidades?.[pers]?.[hab]; if (!x) return { pontos: 0, nivel: nivelDe(0) };
+  const ocioso = Math.max(0, cap - x.ultimoCap - CARENCIA); const p = +(x.pontos * QUEDA ** ocioso).toFixed(3);
+  return { pontos: p, nivel: nivelDe(p) };
+}
+function ganharHabilidade(E, pers, hab, delta, ev, como, transfere = true) {
+  const cap = ev.instante?.cap ?? 0; const H = ((E.habilidades ||= {})[pers] ||= {});
+  const x = (H[hab] ||= { pontos: 0, ultimoCap: cap, niveis: [], fontes: [], eventos: 0 });
+  const antes = dominioEm(E, pers, hab, cap); // o esquecimento desde a última prática entra antes do ganho
+  if (antes.nivel !== nivelDe(x.pontos)) x.niveis.push({ nivel: antes.nivel, cap, evento: null, como: 'esquecimento' });
+  x.pontos = +(antes.pontos + delta).toFixed(3); x.ultimoCap = cap; x.eventos++;
+  x.fontes.push({ evento: ev.id ?? null, cap, delta: +(+delta).toFixed(3), como }); if (x.fontes.length > 24) x.fontes.shift();
+  const depois = nivelDe(x.pontos); if (depois !== antes.nivel) x.niveis.push({ nivel: depois, cap, evento: ev.id ?? null, como });
+  if (transfere && FAMILIAS_HABILIDADE[hab]) for (const [h2, fam] of Object.entries(FAMILIAS_HABILIDADE)) if (h2 !== hab && fam === FAMILIAS_HABILIDADE[hab] && H[h2]) ganharHabilidade(E, pers, h2, +(delta * TRANSFERENCIA).toFixed(3), ev, 'transferência de ' + hab, false);
+}
 export function aplicarEvento(E, ev) {
   for (const f of ev.efeitos) {
     const s = f.sujeito, o = f.objeto;
@@ -134,6 +162,8 @@ export function aplicarEvento(E, ev) {
       case 'refuta': E.refutado[o] = true; if (E.cre[o]) E.cre[o] = E.cre[o].filter((x) => x !== s); break; // a crença que dependia da mentira cai
       case 'relacao': { const k = s + '|' + o + '|' + (f.campo || 'afeto'); E.rel[k] = ev.papeis?.valor != null ? Number(ev.papeis.valor) : (E.rel[k] || 0) + (Number(f.valor) || 0); break; } // v4.7: com 'valor', a relação passa a valer isso (a fonte única dos personagens)
       case 'objetivo': E.objetivos[s] = o; break;
+      case 'habilidade': ganharHabilidade(E, s, o, Number(f.valor) || 1, ev, 'prática'); break;
+      case 'ensino': { const prof = f.valor; const dp = dominioEm(E, prof, o, ev.instante?.cap ?? 0).pontos; ganharHabilidade(E, s, o, +(dp * ENSINO).toFixed(3), ev, 'ensino de ' + prof); break; }
       case 'segredo': { const x = ((E.segredos ||= {})[o] ||= { guardioes: [], desde: ev.instante?.cap ?? null, evento: ev.id ?? null }); if (!x.guardioes.includes(s)) x.guardioes.push(s); break; }
       case 'tentou': E.tentativas++; break;
     }
@@ -385,6 +415,7 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
   // ───────── consultas ─────────
   const foraNome = (id) => entidadesFora.get(id) ?? (frio ? frio.ler('entfora', id) : undefined); // v4.18 · BUG-031-01: com frio, o nome das entidades arquivadas fica nele
   const nomeDe = (id) => entidades.get(id)?.nome || foraNome(id) || id;
+  const consultasHist = (id, limite = Infinity) => { const jan = (idxEnt.get(id) || []).map((i) => log[i - baseLog]).filter(Boolean); if (jan.length >= limite || !frio) return jan.slice(Math.max(0, jan.length - limite)); const ids = []; let cp = ultCapEnt.get(id); while (cp != null && ids.length + jan.length < limite) { const r = frio.ler('ient', id + '@' + cp); if (!r) break; ids.unshift(...r.ids); cp = r.ant; } const fora = ids.slice(Math.max(0, ids.length - (limite - jan.length))).map((x) => frio.ler('ev', x)); return [...fora, ...jan]; }; // v4.27 · P02-C-01 (usado também pela progressão)
   const C_pend = () => ({ promessas: Object.entries(E.objetivos).filter(([oid, est]) => !OBJ_FINAIS.has(est) && entidades.get(oid)?.tipoObjetivo === 'promessa').map(([oid, est]) => ({ id: oid, nome: nomeDe(oid), estado: est })),
       prazos: Object.entries(E.tempo?.prazos || {}).filter(([, x]) => x.estado === 'aberto').map(([pid, x]) => ({ id: pid, ...x })),
       segredos: Object.entries(E.segredos || {}).filter(([f, x]) => (E.saber[f] || []).every((q) => x.guardioes.includes(q))).map(([f, x]) => ({ fato: f, guardioes: x.guardioes.map(nomeDe), desde: x.desde })) }); // v4.27 · P02-C-04
@@ -407,6 +438,9 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
     // v4.10 · P03-C-02: estado de uma coisa do mundo (pela instância), com a transação aberta; undefined se o núcleo não sabe
     estadoDeInstancia: (inst, k) => { const e = porInstancia.get(inst); if (!e || instDe.get(e) !== inst || !entidades.has(e)) return undefined; const x = estadoTx(e); return k in x ? x[k] : undefined; },
     entidadeDeInstancia: (inst) => { const e = porInstancia.get(inst); return e && instDe.get(e) === inst && entidades.has(e) ? e : null; },
+    // v4.34 · P05-I: progressão
+    habilidade: (k, hab, cap = instanteAtual.cap ?? 0) => { const e = typeof k === 'string' && k.startsWith('ent_') ? k : porChave.get('pers:' + k); const x = e ? E.habilidades?.[e]?.[hab] : null; if (!x) return null; const d = dominioEm(E, e, hab, cap); return { ...d, niveis: x.niveis.map((n) => ({ ...n })), fontes: x.fontes.map((f) => ({ ...f })), praticadoEm: x.ultimoCap, eventos: x.eventos }; },
+    progressaoDe: (k, attr) => { const e = typeof k === 'string' && k.startsWith('ent_') ? k : porChave.get('pers:' + k); if (!e) return []; const out = []; for (const ev of consultasHist(e)) for (const f of ev.efeitos) if (f.sujeito === e && f.objeto === attr && ['incrementa', 'estado'].includes(f.tipo)) out.push({ evento: ev.id, tipo: ev.tipo, cap: ev.instante.cap, efeito: f.tipo, valor: f.tipo === 'incrementa' ? (Number(f.valor) || 0) * (f.fator ?? 1) : f.valor }); return out; },
     estadoDe: (k, attr) => { const e = typeof k === 'string' && k.startsWith('ent_') ? k : porChave.get('pers:' + k); if (!e) return undefined; const x = estadoTx(e); return attr in x ? x[attr] : undefined; }, // v4.10 · P03-C-03: atributo de estado (energia…) sem criar entidade
     // v4.10 · P03-C-01: conhecimento de um personagem, com a transação aberta; ler não cria entidade
     // v4.24 · P03-E: consultas de espaço e tempo (nomes de lugar ou IDs)
@@ -428,7 +462,7 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
     exportarEstado, 
     // v4.27 · P02-C: consultas que atravessam a janela (o paginado vem do frio pelo índice; sem frio, só a janela)
     buscarEvento: (id) => evPorId.get(id) || (frio ? frio.ler('ev', id) ?? null : null),
-    historicoDaEntidade: (id, limite = Infinity) => { const jan = (idxEnt.get(id) || []).map((i) => log[i - baseLog]).filter(Boolean); if (jan.length >= limite || !frio) return jan.slice(Math.max(0, jan.length - limite)); const ids = []; let cp = ultCapEnt.get(id); while (cp != null && ids.length + jan.length < limite) { const r = frio.ler('ient', id + '@' + cp); if (!r) break; ids.unshift(...r.ids); cp = r.ant; } const fora = ids.slice(Math.max(0, ids.length - (limite - jan.length))).map((x) => frio.ler('ev', x)); return [...fora, ...jan]; },
+    historicoDaEntidade: consultasHist,
     eventosEntre: (capA, capB) => { const out = []; for (let c = capA; c <= capB; c++) { if (idxCap.has(c)) { out.push(...idxCap.get(c).map((i) => log[i - baseLog])); continue; } const ids = frio?.ler('icap', String(c)); if (ids) out.push(...ids.map((x) => frio.ler('ev', x))); } return out; },
     efeitosDe: (id) => { const ids = [...(frio?.ler('icausa', id) || []), ...(idxCausa.get(id) || [])]; return ids.map((x) => evPorId.get(x) || frio?.ler('ev', x)).filter(Boolean); },
     pendencias: C_pend,

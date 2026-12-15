@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-15T16:44:06.769Z",
+ "gerado": "2026-12-15T17:29:12.604Z",
  "totais": {
   "modulos": 89,
-  "linhas": 20346,
-  "kb": 1736,
+  "linhas": 20380,
+  "kb": 1740,
   "obraKB": 220.2,
   "naGeracao": 52,
   "foraDaGeracao": [
@@ -1177,9 +1177,9 @@
    "exposto": true
   },
   "nucleo.js": {
-   "linhas": 473,
-   "kb": 58.9,
-   "exportacoes": 13,
+   "linhas": 507,
+   "kb": 63.4,
+   "exportacoes": 16,
    "imports": [
     "serializacao.js",
     "espaco-tempo.js"

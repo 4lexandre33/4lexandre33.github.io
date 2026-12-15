@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-15 · v4.34.0 · Especificação mestra v6, incremento 34 (progressão)
+
+Agora cada personagem tem um histórico de habilidades: o domínio sobe com a prática e com o ensino de alguém que sabe, se perde quando a pessoa deixa de praticar e ajuda um pouco em habilidades parecidas. Cada nível aponta o acontecimento que o fez subir. Dinheiro, posto e influência também só mudam por acontecimentos, e dá para ver cada mudança.
+
 ## 2026-12-15 · v4.33.0 · Especificação mestra v6, incremento 33 (memória do leitor)
 
 O motor agora acompanha o que o leitor já leu: o que sabe, o que só foi insinuado, as pistas e as perguntas. Ele aponta quando a história reexplica, sem motivo, algo que o leitor lembra bem. Também sabe quando um fato antigo precisa ser relembrado antes de voltar à cena. Por enquanto isso mede e aponta; usar na escolha das frases fica para depois de um A/B.

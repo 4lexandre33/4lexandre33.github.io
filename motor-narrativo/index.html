@@ -489,6 +489,7 @@ var MotorNarrativo = (() => {
     FAMILIAS: () => FAMILIAS2,
     FAMILIAS_ACAO: () => FAMILIAS3,
     FAMILIAS_EMOCAO: () => FAMILIAS,
+    FAMILIAS_HABILIDADE: () => FAMILIAS_HABILIDADE,
     FORMAS: () => FORMAS2,
     FORMATO_APRENDIZADO: () => FORMATO_APRENDIZADO,
     FORMATO_CHECKPOINT: () => FORMATO_CHECKPOINT,
@@ -508,6 +509,7 @@ var MotorNarrativo = (() => {
     MOMENTOS: () => MOMENTOS,
     NATUREZA: () => NATUREZA,
     NECESSIDADES: () => NECESSIDADES,
+    NIVEIS_HABILIDADE: () => NIVEIS_HABILIDADE,
     NOMES_DIMENSAO: () => NOMES_DIMENSAO,
     NOMES_FORMAS: () => NOMES_FORMAS,
     NOMES_REL: () => NOMES_REL,
@@ -693,6 +695,7 @@ var MotorNarrativo = (() => {
     descreverEvento: () => descreverEvento,
     detectarEstrutura: () => detectarEstrutura,
     distancia: () => distancia,
+    dominioEm: () => dominioEm,
     ehFem: () => ehFem,
     errosDeForma: () => errosDeForma,
     escrever: () => escrever,
@@ -3117,7 +3120,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.33.0";
+  var VERSAO = "4.34.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -11449,11 +11452,14 @@ N11.extincao 0.5: sumir desaparecer
     CONDICOES: () => CONDICOES,
     EFEITOS: () => EFEITOS,
     ESTADOS_ACAO: () => ESTADOS_ACAO,
+    FAMILIAS_HABILIDADE: () => FAMILIAS_HABILIDADE,
     METODOS_SABER: () => METODOS_SABER,
+    NIVEIS_HABILIDADE: () => NIVEIS_HABILIDADE,
     TIPOS_CRENCA: () => TIPOS_CRENCA,
     aplicarEvento: () => aplicarEvento,
     consultarNucleo: () => consultarNucleo,
     criarNucleo: () => criarNucleo,
+    dominioEm: () => dominioEm,
     proveniencia: () => proveniencia,
     registrarCrenca: () => registrarCrenca,
     restaurarNucleo: () => restaurarNucleo,
@@ -11696,10 +11702,17 @@ N11.extincao 0.5: sumir desaparecer
     equipar: { pre: [{ tipo: "vivo", sujeito: "$agente" }, { tipo: "portador", sujeito: "$agente", objeto: "$objeto" }], efe: [{ tipo: "estado", sujeito: "$objeto", objeto: "equipado", valor: true }] },
     destruir: { pre: [{ tipo: "existe", sujeito: "$objeto" }], efe: [{ tipo: "destruido", sujeito: "$objeto" }] },
     // v4.27 · P02-C-04: segredo — quem guarda sabe; fica pendente enquanto só os guardiões sabem
-    guardar_segredo: { observavel: "oculto", pre: [], efe: [{ tipo: "sabe", sujeito: "$agente", objeto: "$fato" }, { tipo: "segredo", sujeito: "$agente", objeto: "$fato" }] }
+    guardar_segredo: { observavel: "oculto", pre: [], efe: [{ tipo: "sabe", sujeito: "$agente", objeto: "$fato" }, { tipo: "segredo", sujeito: "$agente", objeto: "$fato" }] },
+    // v4.34 · P05-I: progressão — habilidade (prática, ensino), dinheiro, posto e influência só mudam por evento
+    praticar_habilidade: { pre: [{ tipo: "vivo", sujeito: "$agente" }], efe: [{ tipo: "habilidade", sujeito: "$agente", objeto: "$habilidade", valor: "$intensidade" }] },
+    ensinar_habilidade: { pre: [{ tipo: "vivo", sujeito: "$agente" }, { tipo: "vivo", sujeito: "$paciente" }], efe: [{ tipo: "ensino", sujeito: "$paciente", objeto: "$habilidade", valor: "$agente" }] },
+    pagar: { pre: [{ tipo: "vivo", sujeito: "$agente" }], efe: [{ tipo: "incrementa", sujeito: "$agente", objeto: "dinheiro", valor: "$valor", fator: -1 }, { tipo: "incrementa", sujeito: "$paciente", objeto: "dinheiro", valor: "$valor" }] },
+    receber_renda: { pre: [], efe: [{ tipo: "incrementa", sujeito: "$paciente", objeto: "dinheiro", valor: "$valor" }] },
+    mudar_posto: { pre: [], efe: [{ tipo: "estado", sujeito: "$paciente", objeto: "posto", valor: "$posto" }] },
+    ganhar_influencia: { pre: [], efe: [{ tipo: "incrementa", sujeito: "$paciente", objeto: "influencia", valor: "$valor" }] }
   };
   var CONDICOES = /* @__PURE__ */ new Set(["vivo", "ferido", "livre_ou_dono", "existe", "cabe", "portador", "estado_igual", "minimo", "sabe", "no_lugar", "nao_ferido", "maximo", "lei"]);
-  var EFEITOS = /* @__PURE__ */ new Set(["esta_em", "dono", "estado", "fisico", "sabe", "cre", "revisa", "refuta", "relacao", "objetivo", "tentou", "contido", "proprietario", "devolve", "destruido", "incrementa", "tempo_corpo", "et", "segredo"]);
+  var EFEITOS = /* @__PURE__ */ new Set(["esta_em", "dono", "estado", "fisico", "sabe", "cre", "revisa", "refuta", "relacao", "objetivo", "tentou", "contido", "proprietario", "devolve", "destruido", "incrementa", "tempo_corpo", "et", "segredo", "habilidade", "ensino"]);
   var congelar = (o) => {
     if (o && typeof o === "object" && !Object.isFrozen(o)) {
       Object.freeze(o);
@@ -11767,6 +11780,42 @@ N11.extincao 0.5: sumir desaparecer
     return p;
   }
   var projVazia = () => ({ lugarDe: {}, posse: {}, prop: {}, contido: {}, local: {}, fisico: {}, saber: {}, prov: {}, cre: {}, provCre: {}, refutado: {}, rel: {}, objetivos: {}, estado: {}, tentativas: 0 });
+  var NIVEIS_HABILIDADE = [[0, "novato"], [1, "aprendiz"], [3, "competente"], [6, "experiente"], [10, "mestre"]];
+  var FAMILIAS_HABILIDADE = { espada: "lâmina", faca: "lâmina", lança: "haste", bastão: "haste", arco: "disparo", besta: "disparo", infinito: "técnica", azul: "técnica", vermelho: "técnica", cura: "medicina", ervas: "medicina" };
+  var ENSINO = 0.3;
+  var TRANSFERENCIA = 0.25;
+  var CARENCIA = 3;
+  var QUEDA = 0.95;
+  var nivelDe = (p) => {
+    let n = NIVEIS_HABILIDADE[0][1];
+    for (const [m, nome] of NIVEIS_HABILIDADE) if (p >= m) n = nome;
+    return n;
+  };
+  function dominioEm(E2, pers, hab, cap6) {
+    const x = E2.habilidades?.[pers]?.[hab];
+    if (!x) return { pontos: 0, nivel: nivelDe(0) };
+    const ocioso = Math.max(0, cap6 - x.ultimoCap - CARENCIA);
+    const p = +(x.pontos * QUEDA ** ocioso).toFixed(3);
+    return { pontos: p, nivel: nivelDe(p) };
+  }
+  function ganharHabilidade(E2, pers, hab, delta, ev, como, transfere = true) {
+    var _a;
+    const cap6 = ev.instante?.cap ?? 0;
+    const H = (_a = E2.habilidades || (E2.habilidades = {}))[pers] || (_a[pers] = {});
+    const x = H[hab] || (H[hab] = { pontos: 0, ultimoCap: cap6, niveis: [], fontes: [], eventos: 0 });
+    const antes = dominioEm(E2, pers, hab, cap6);
+    if (antes.nivel !== nivelDe(x.pontos)) x.niveis.push({ nivel: antes.nivel, cap: cap6, evento: null, como: "esquecimento" });
+    x.pontos = +(antes.pontos + delta).toFixed(3);
+    x.ultimoCap = cap6;
+    x.eventos++;
+    x.fontes.push({ evento: ev.id ?? null, cap: cap6, delta: +(+delta).toFixed(3), como });
+    if (x.fontes.length > 24) x.fontes.shift();
+    const depois = nivelDe(x.pontos);
+    if (depois !== antes.nivel) x.niveis.push({ nivel: depois, cap: cap6, evento: ev.id ?? null, como });
+    if (transfere && FAMILIAS_HABILIDADE[hab]) {
+      for (const [h2, fam] of Object.entries(FAMILIAS_HABILIDADE)) if (h2 !== hab && fam === FAMILIAS_HABILIDADE[hab] && H[h2]) ganharHabilidade(E2, pers, h2, +(delta * TRANSFERENCIA).toFixed(3), ev, "transferência de " + hab, false);
+    }
+  }
   function aplicarEvento(E2, ev) {
     var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j;
     for (const f of ev.efeitos) {
@@ -11901,6 +11950,15 @@ N11.extincao 0.5: sumir desaparecer
         case "objetivo":
           E2.objetivos[s] = o;
           break;
+        case "habilidade":
+          ganharHabilidade(E2, s, o, Number(f.valor) || 1, ev, "prática");
+          break;
+        case "ensino": {
+          const prof = f.valor;
+          const dp = dominioEm(E2, prof, o, ev.instante?.cap ?? 0).pontos;
+          ganharHabilidade(E2, s, o, +(dp * ENSINO).toFixed(3), ev, "ensino de " + prof);
+          break;
+        }
         case "segredo": {
           const x = (_h = E2.segredos || (E2.segredos = {}))[o] || (_h[o] = { guardioes: [], desde: ev.instante?.cap ?? null, evento: ev.id ?? null });
           if (!x.guardioes.includes(s)) x.guardioes.push(s);
@@ -12430,6 +12488,20 @@ N11.extincao 0.5: sumir desaparecer
     }
     const foraNome = (id) => entidadesFora.get(id) ?? (frio ? frio.ler("entfora", id) : void 0);
     const nomeDe = (id) => entidades.get(id)?.nome || foraNome(id) || id;
+    const consultasHist = (id, limite = Infinity) => {
+      const jan = (idxEnt.get(id) || []).map((i) => log[i - baseLog]).filter(Boolean);
+      if (jan.length >= limite || !frio) return jan.slice(Math.max(0, jan.length - limite));
+      const ids = [];
+      let cp = ultCapEnt.get(id);
+      while (cp != null && ids.length + jan.length < limite) {
+        const r = frio.ler("ient", id + "@" + cp);
+        if (!r) break;
+        ids.unshift(...r.ids);
+        cp = r.ant;
+      }
+      const fora = ids.slice(Math.max(0, ids.length - (limite - jan.length))).map((x) => frio.ler("ev", x));
+      return [...fora, ...jan];
+    };
     const C_pend = () => ({
       promessas: Object.entries(E2.objetivos).filter(([oid, est]) => !OBJ_FINAIS.has(est) && entidades.get(oid)?.tipoObjetivo === "promessa").map(([oid, est]) => ({ id: oid, nome: nomeDe(oid), estado: est })),
       prazos: Object.entries(E2.tempo?.prazos || {}).filter(([, x]) => x.estado === "aberto").map(([pid, x]) => ({ id: pid, ...x })),
@@ -12495,6 +12567,21 @@ N11.extincao 0.5: sumir desaparecer
       entidadeDeInstancia: (inst) => {
         const e = porInstancia.get(inst);
         return e && instDe.get(e) === inst && entidades.has(e) ? e : null;
+      },
+      // v4.34 · P05-I: progressão
+      habilidade: (k, hab, cap6 = instanteAtual.cap ?? 0) => {
+        const e = typeof k === "string" && k.startsWith("ent_") ? k : porChave.get("pers:" + k);
+        const x = e ? E2.habilidades?.[e]?.[hab] : null;
+        if (!x) return null;
+        const d = dominioEm(E2, e, hab, cap6);
+        return { ...d, niveis: x.niveis.map((n) => ({ ...n })), fontes: x.fontes.map((f) => ({ ...f })), praticadoEm: x.ultimoCap, eventos: x.eventos };
+      },
+      progressaoDe: (k, attr) => {
+        const e = typeof k === "string" && k.startsWith("ent_") ? k : porChave.get("pers:" + k);
+        if (!e) return [];
+        const out = [];
+        for (const ev of consultasHist(e)) for (const f of ev.efeitos) if (f.sujeito === e && f.objeto === attr && ["incrementa", "estado"].includes(f.tipo)) out.push({ evento: ev.id, tipo: ev.tipo, cap: ev.instante.cap, efeito: f.tipo, valor: f.tipo === "incrementa" ? (Number(f.valor) || 0) * (f.fator ?? 1) : f.valor });
+        return out;
       },
       estadoDe: (k, attr) => {
         const e = typeof k === "string" && k.startsWith("ent_") ? k : porChave.get("pers:" + k);
@@ -12583,20 +12670,7 @@ N11.extincao 0.5: sumir desaparecer
       exportarEstado,
       // v4.27 · P02-C: consultas que atravessam a janela (o paginado vem do frio pelo índice; sem frio, só a janela)
       buscarEvento: (id) => evPorId.get(id) || (frio ? frio.ler("ev", id) ?? null : null),
-      historicoDaEntidade: (id, limite = Infinity) => {
-        const jan = (idxEnt.get(id) || []).map((i) => log[i - baseLog]).filter(Boolean);
-        if (jan.length >= limite || !frio) return jan.slice(Math.max(0, jan.length - limite));
-        const ids = [];
-        let cp = ultCapEnt.get(id);
-        while (cp != null && ids.length + jan.length < limite) {
-          const r = frio.ler("ient", id + "@" + cp);
-          if (!r) break;
-          ids.unshift(...r.ids);
-          cp = r.ant;
-        }
-        const fora = ids.slice(Math.max(0, ids.length - (limite - jan.length))).map((x) => frio.ler("ev", x));
-        return [...fora, ...jan];
-      },
+      historicoDaEntidade: consultasHist,
       eventosEntre: (capA, capB) => {
         const out = [];
         for (let c = capA; c <= capB; c++) {
@@ -22417,7 +22491,7 @@ N11.extincao 0.5: sumir desaparecer
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.33.0";
+  var VERSAO_CHECKPOINT = "4.34.0";
   var POS_RX = /(^|[^\p{L}])(sorri\p{L}*|riu|ria|riam|rindo|risada\p{L}*|alegr\p{L}*|feliz\p{L}*|content\p{L}*|aliviad\p{L}*|achou graça|quase riu|satisfeit\p{L}*|animad\p{L}*)(?![\p{L}])/iu;
   var NEG_RX = /(^|[^\p{L}])(chor\p{L}*|lágrima\p{L}*|desesper\p{L}*|trist\p{L}*|apavor\p{L}*|angústia|amargur\p{L}*)(?![\p{L}])/iu;
   var DOR_FERIDO = ["O ombro ainda latejava a cada movimento mais brusco.", "O ferimento repuxava quando ele esquecia e esticava o braço.", "Cada passo lembrava a luta: o corpo ainda não tinha perdoado.", "Doía para respirar fundo, e ele respirava raso de propósito.", "O curativo estava úmido de novo; ele fingiu não perceber."];
@@ -26606,7 +26680,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
 
   // engine/src/contratos.js
   var CLASSES_ENTIDADE = /* @__PURE__ */ new Set(["personagem", "lugar", "objeto", "objetivo", "fato", "grupo", "conceito"]);
-  var PAPEIS_TEMATICOS = /* @__PURE__ */ new Set(["dimensao", "agente", "paciente", "tema", "destinatario", "objeto", "recipiente", "local", "origem", "destino", "instrumento", "fato", "falso", "objetivo", "resultado", "estado", "delta", "valor", "papel", "campo", "alvo", "quem", "de", "para", "motivo", "descricao", "forca", "tipo", "escolhida", "descartada", "atributo", "custo", "preco", "horas", "grau", "evidencia", "recurso", "dia"]);
+  var PAPEIS_TEMATICOS = /* @__PURE__ */ new Set(["habilidade", "intensidade", "posto", "dimensao", "agente", "paciente", "tema", "destinatario", "objeto", "recipiente", "local", "origem", "destino", "instrumento", "fato", "falso", "objetivo", "resultado", "estado", "delta", "valor", "papel", "campo", "alvo", "quem", "de", "para", "motivo", "descricao", "forca", "tipo", "escolhida", "descartada", "atributo", "custo", "preco", "horas", "grau", "evidencia", "recurso", "dia"]);
   var MODALIDADES = /* @__PURE__ */ new Set(["fato", "crenca", "falso", "refutado", "possivel", "hipotese"]);
   var RX_ENT = /^ent_\d{5,}$/;
   var RX_EV = /^ev_\d{6,}$/;

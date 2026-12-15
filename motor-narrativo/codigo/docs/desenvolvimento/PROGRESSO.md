@@ -2,6 +2,23 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 34 · 2026-12-15 · v4.34.0 · P05-I: progressão universal
+
+- **P05-I-01:** a habilidade agora vive no núcleo e só muda por evento: praticar_habilidade e ensinar_habilidade.
+  - Níveis: novato, aprendiz, competente, experiente e mestre.
+  - Cada subida de nível aponta o evento que a causou.
+  - As fontes registram cada ganho e como ele veio. Refazer a obra só com os eventos dá o mesmo domínio.
+- **P05-I-02:**
+  - **Esquecimento:** depois de 3 capítulos sem praticar, o domínio cai 5% por capítulo.
+  - **Ensino:** quem aprende ganha 30% do domínio de quem ensina, e quem não sabe não ensina.
+  - **Transferência:** 25% do ganho vai para habilidades afins que a pessoa já tem (espada ajuda a faca, não o arco).
+- **P05-I-03:** dinheiro, posto e influência mudam pelas ações pagar, receber_renda, mudar_posto e ganhar_influencia.
+  - O valor de cada um é a soma dos eventos, listados por `progressaoDe`; a lista vem do histórico completo, inclusive dos capítulos que já saíram da memória.
+  - Atribuir um valor direto no estado lança erro.
+  - Na obra, a energia de cada personagem confere com os eventos que a mudaram.
+
+**Limite:** a obra ainda não emite prática nem ensino, e o domínio das técnicas do piloto continua no mundo da obra. Ligar isso muda o texto e precisa de A/B. A obra sai idêntica à da v4.33.
+
 ## Incremento 33 · 2026-12-15 · v4.33.0 · P04-E: memória do leitor
 
 - **P04-E-01:** `criarMemoriaDoLeitor` e `analisarLeitor(obra)` (`engine/src/memoria-leitor.js`) registram o que a narração contou ao leitor, separado do que os personagens sabem.

@@ -2159,8 +2159,24 @@
       "estimativaComplexidade": 8
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/progressao.test.js › cadeia de aquisição rastreável por habilidade",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/progressao.test.js › ensino, prática, esquecimento e transferência",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/progressao.test.js › progressão econômica, social e política",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P05-I",
       "fase": "P05",
       "titulo": "Progressão universal de habilidades",
@@ -10547,8 +10563,14 @@
       "estimativaComplexidade": 2
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/progressao.test.js › cadeia de aquisição rastreável por habilidade",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P05-I-01",
       "fase": "P05",
       "titulo": "cadeia de aquisição rastreável por habilidade",
@@ -10579,11 +10601,18 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 3
+      "estimativaComplexidade": 3,
+      "notas": "v4.34: habilidade no núcleo (E.habilidades), mudada só por evento (praticar_habilidade, ensinar_habilidade). Níveis novato/aprendiz/competente/experiente/mestre (0/1/3/6/10 pontos); cada subida aponta o evento que a fez; as fontes (últimas 24) listam evento, capítulo, ganho e como (prática, ensino, transferência). nucleo.habilidade(pers, hab, cap). Refazer só com os eventos dá o mesmo domínio."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/progressao.test.js › ensino, prática, esquecimento e transferência",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P05-I-02",
       "fase": "P05",
       "titulo": "ensino, prática, esquecimento e transferência",
@@ -10616,11 +10645,18 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 3
+      "estimativaComplexidade": 3,
+      "notas": "v4.34: esquecimento — depois de 3 capítulos sem prática, o domínio cai 5% por capítulo (aplicado na consulta; quando volta a praticar, a queda de nível é registrada); ensino — a aluna ganha 30% do domínio de quem ensina (quem não sabe não ensina), com a fonte dizendo quem ensinou; transferência — 25% do ganho vai às habilidades da mesma família que a pessoa já tem (espada → faca; não ao arco). A obra ainda não emite praticar_habilidade/ensinar_habilidade (o domínio das técnicas do piloto segue no mundo da obra); ligar muda o texto e precisa de A/B."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/progressao.test.js › progressão econômica, social e política",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P05-I-03",
       "fase": "P05",
       "titulo": "progressão econômica, social e política",
@@ -10652,7 +10688,8 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 2
+      "estimativaComplexidade": 2,
+      "notas": "v4.34: ações pagar, receber_renda, mudar_posto, ganhar_influencia; o valor é a soma dos eventos (nucleo.progressaoDe(pers, atributo) lista cada mudança, atravessando a janela pelo índice); o estado é só leitura (atribuir direto lança). Na obra, a energia de cada personagem confere com os eventos que a mudaram."
     },
     {
       "estado": "pendente",
