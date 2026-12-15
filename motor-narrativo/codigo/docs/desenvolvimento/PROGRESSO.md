@@ -11,8 +11,8 @@ O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` 
 
 **A/B (P03-G-04), mesmo avaliador:**
 - 8 capítulos, 48 obras: neutro — nova +0,005, antiga +0,05, multi 0,00. Por trinca de sementes a nova vai de −0,43 a +0,47, ou seja, o ruído é desse tamanho.
-- 40 capítulos (9–40, 12 obras): **pior** — nova −0,13, antiga −0,23, frases repetidas +0,24 pp, 4-gramas distintos −0,55 pp.
-- Variantes piores: verbo do plano fixo (nova −0,11 em 48 obras), plano novo a cada tentativa (−1,11 na trinca b), plano transacional confirmado só com a frase (nova −0,17, multi −0,16).
+- 40 capítulos (9–40, 12 obras): **pior** — nova −0,13, frases repetidas +0,24 pp, 4-gramas distintos −0,55 pp.
+- Variantes piores: verbo do plano fixo (nova −0,11 em 48 obras), plano novo a cada tentativa (nova −1,11 e multi −0,46 em uma trinca), plano transacional confirmado só com a frase (nova −0,17, multi −0,16).
 
 **Decisão:** não adotado. O padrão continua o fluxo com o evento de cena antes das frases (BUG-036, 95 % das frases com evento); a obra sai idêntica à v4.25. A P03-G fica aberta. A hipótese para a perda em obras longas: cada evento que fica elíptico é uma ação do mundo (pegar, largar) que o leitor não viu; as tentativas, presas ao mesmo plano, têm menos variedade; e a diversidade cai.
 

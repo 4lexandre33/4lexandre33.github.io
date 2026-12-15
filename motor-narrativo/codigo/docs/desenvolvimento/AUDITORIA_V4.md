@@ -6,10 +6,10 @@ Gerada por `tools/desenvolvimento/inventario.mjs` e `gerar-relatorios.mjs`.
 
 | Indicador | Auditoria anterior | Agora |
 |---|---:|---:|
-| Módulos JavaScript | — | 85 |
-| Linhas dos módulos | 16.650 | 19.703 |
-| Tamanho de obra.js | 175 KB | 209.5 KB |
-| Módulos no caminho da geração (alcançáveis de obra.js) | — | 50 |
+| Módulos JavaScript | — | 86 |
+| Linhas dos módulos | 16.650 | 19.830 |
+| Tamanho de obra.js | 175 KB | 215.5 KB |
+| Módulos no caminho da geração (alcançáveis de obra.js) | — | 51 |
 
 Módulos fora do caminho da geração (usados pela análise de texto do site, pela API ou sem uso): analiseobra.js, armazenamento.js, biblioteca.js, camadas.js, casar.js, catalogo.js, classes.js, combinacoes.js, conjugar.js, continuidade.js, contratos.js, correferencia.js, detectores/index.js, emocoes.js, entidades.js, estrutura.js, eventos.js, index.js, inferencia.js, intencoes.js, leitorseres.js, lexico-grande.js, lexico.js, memoria-contratos.js, observabilidade.js, personagens.js, planejador.js, preprocessar.js, re.js, registro.js, schema.js, segmentar.js, sentido.js, sugestoes.js, taxonomia3.js.
 
@@ -17,14 +17,14 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 
 | Módulo | Linhas | KB | Exportações | Importado por | Na geração | Responsabilidade declarada |
 |---|---:|---:|---:|---:|---|---|
-| obra.js | 1567 | 209.5 | 6 | 3 | sim | Motor narrativo — v1.6 · A obra: capítulos longos escritos pelo próprio algoritmo (sem IA na prosa). |
+| obra.js | 1619 | 215.5 | 6 | 3 | sim | Motor narrativo — v1.6 · A obra: capítulos longos escritos pelo próprio algoritmo (sem IA na prosa). |
 | camadas.js | 1519 | 105.4 | 12 | 2 | não | Norma C · reconhecimento das 5 camadas da narrativa. |
-| prosa.js | 901 | 61 | 27 | 6 | sim | Motor narrativo — v1.7 · Gramática de frase (prosa composicional). |
+| prosa.js | 915 | 62 | 29 | 6 | sim | Motor narrativo — v1.7 · Gramática de frase (prosa composicional). |
 | escritor.js | 818 | 60.9 | 18 | 3 | sim | Escritor determinístico: da ficha à história. |
-| index.js | 778 | 42.5 | 8 | 0 | não | T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional. |
+| index.js | 779 | 42.6 | 8 | 0 | não | T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional. |
 | lexico-grande.js | 675 | 35.5 | 27 | 10 | não | Léxico grande: mais de 300 mil verbetes do português com classe gramatical e categoria de sentido. |
 | agentes.js | 574 | 51.7 | 7 | 4 | sim | Fase 4 · agentes (seções 19–26 da especificação v4). |
-| mundo.js | 545 | 49.2 | 14 | 4 | sim | Motor narrativo — v2.1 · O mundo como banco de dados (Parte 25). |
+| mundo.js | 566 | 50.6 | 14 | 4 | sim | Motor narrativo — v2.1 · O mundo como banco de dados (Parte 25). |
 | eventos.js | 509 | 29.3 | 3 | 1 | não | E1–E9 · Acontecimentos (eventos) da história. |
 | biblioteca.js | 475 | 32.9 | 2 | 3 | não | L1–L9 · Biblioteca de palavras por função e subtipo. |
 | camadas-dados.js | 436 | 38.6 | 30 | 4 | sim | Norma C · tabelas das 5 camadas da narrativa. |
@@ -94,6 +94,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | leitorseres.js | 57 | 4.9 | 1 | 1 | não | Motor narrativo — v2.2 · Leitor de comportamentos (Parte 26): confere num texto qualquer se cada coisa faz o que a |
 | limites.js | 44 | 3.3 | 3 | 2 | sim | Motor narrativo — v4.0 · Controle de explosão combinatória e de orçamento (Fase 8, seções 67 e 68). |
 | focalizacao.js | 41 | 3.6 | 1 | 3 | sim | Fase 6 · ponto de vista de verdade (seção 45): o focalizador decide o que pode ser narrado, e o pensamento do |
+| correspondencia.js | 39 | 2.4 | 3 | 2 | sim | Motor narrativo — v4.26 · P03-G-03 · correspondência entre texto e eventos. |
 | estaticos.js | 38 | 1.9 | 1 | 1 | sim | Motor narrativo — v4.3 · Dados do motor (tabelas, catálogos, léxicos) que o estado de uma obra referencia por identidade. |
 | universos.js | 29 | 1.8 | 2 | 2 | sim | Motor narrativo — v1.6 · Bancos por universo (dados). |
 | observabilidade.js | 26 | 2.7 | 1 | 1 | não | Motor narrativo — v4.0 · Rastreio de uma frase (Fase 8, seção 70). |

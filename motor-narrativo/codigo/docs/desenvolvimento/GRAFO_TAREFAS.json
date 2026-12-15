@@ -8438,7 +8438,7 @@
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
       "estimativaComplexidade": 2,
-      "notas": "v4.26: A/B executado, com o mesmo avaliador. 8 capítulos, 48 obras (4 trincas de sementes × 2 universos): neutro — nova +0,005, antiga +0,05, multi 0,00 (por trinca a nova vai de −0,43 a +0,47). 40 capítulos (capítulos 9–40, 12 obras): pior — nova −0,13, antiga −0,23, frases repetidas +0,24 pp, 4-gramas distintos −0,55 pp. Variantes testadas e piores: sem variar o verbo do plano (nova −0,11 em 48 obras), plano novo a cada tentativa (nova −1,11), plano transacional confirmado com a frase (nova −0,17, multi −0,16). Critério não cumprido: a inversão fica em experimento e o padrão continua o fluxo com evento de cena (BUG-036)."
+      "notas": "v4.26: A/B executado, com o mesmo avaliador. 8 capítulos, 48 obras (4 trincas de sementes × 2 universos): neutro — nova +0,005, antiga +0,05, multi 0,00 (por trinca a nova vai de −0,43 a +0,47). 40 capítulos (capítulos 9–40, 12 obras): pior — nova −0,13, frases repetidas +0,24 pp, 4-gramas distintos −0,55 pp. Variantes testadas e piores: sem variar o verbo do plano (nova −0,11 em 48 obras), plano novo a cada tentativa (nova −1,11 e multi −0,46 em uma trinca), plano transacional confirmado com a frase (nova −0,17, multi −0,16). Critério não cumprido: a inversão fica em experimento e o padrão continua o fluxo com evento de cena (BUG-036)."
     },
     {
       "estado": "concluida",
