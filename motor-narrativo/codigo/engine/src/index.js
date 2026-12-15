@@ -750,6 +750,8 @@ export { resumirEventos, resumirCapitulo, consolidar, consolidarObra } from './c
 export { criarMemoriaDoLeitor, unidadesDaFrase, analisarLeitor } from './memoria-leitor.js';
 export { decidirColetivo, organizacao, apoioDaFaccao, PESO_POSTO, ACOES_COLETIVAS } from './coletivos.js';
 export { GATILHOS as GATILHOS_REPLANEJAMENTO, criarExecutorDePlano } from './replanejamento.js';
+export { criarTeoriaDaMente, mentiraDescoberta } from './teoria-mente.js';
+export { criarEmocional, avaliarOCC, MEIAS_VIDAS as MEIAS_VIDAS_EMOCIONAIS } from './emocoes-multitemporais.js';
 export { VOLUNTARIAS, realizarIntencaoAutoral, quadrosDeIntencao, acoesSemIntencao } from './ipocl.js';
 export { NIVEIS_HTN, ESTADOS_HTN, criarPlanejadorHTN, validarPlanoHTN, metodosPadrao as metodosHTN } from './htn-niveis.js';
 export { BIBLIOTECA_FRAMES, TIPOS_DE_PAPEL, EFEITOS_SEMANTICOS, tipoAceita, resolverFrame, validarFrame, instanciar as instanciarFrame, realizar as realizarFrame, expandirVerbos, frameDoVerbo, listarFrames, novaBiblioteca, perfeito3 } from './frames.js';

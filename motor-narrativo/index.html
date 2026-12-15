@@ -508,6 +508,7 @@ var MotorNarrativo = (() => {
     LIMITES_PADRAO: () => LIMITES_PADRAO,
     MAPA_SEMANTICO: () => MAPA_SEMANTICO,
     MARCAS_ESTATUTO: () => MARCAS_ESTATUTO,
+    MEIAS_VIDAS_EMOCIONAIS: () => MEIAS_VIDAS,
     MEIOS: () => MEIOS,
     METODOS_SABER: () => METODOS_SABER,
     MODALIDADES: () => MODALIDADES,
@@ -620,6 +621,7 @@ var MotorNarrativo = (() => {
     artigoPB: () => artigo3,
     assinatura: () => assinatura,
     avaliarCanone: () => avaliarCanone,
+    avaliarOCC: () => avaliarOCC,
     avaliarQualidade: () => avaliarQualidade,
     bancoDePrototipos: () => bancoDePrototipos,
     baseFrioArquivo: () => baseArquivo,
@@ -679,6 +681,7 @@ var MotorNarrativo = (() => {
     criarDialogo: () => criarDialogo,
     criarDiscurso: () => criarDiscurso,
     criarDiversidade: () => criarDiversidade,
+    criarEmocional: () => criarEmocional,
     criarEnredo: () => criarEnredo,
     criarExecutorDeMetas: () => criarExecutorDeMetas,
     criarExecutorDePlano: () => criarExecutorDePlano,
@@ -704,6 +707,7 @@ var MotorNarrativo = (() => {
     criarRelogio: () => criarRelogio,
     criarSaga: () => criarSaga,
     criarTempoDoDiscurso: () => criarTempoDoDiscurso,
+    criarTeoriaDaMente: () => criarTeoriaDaMente,
     criarVocabulario: () => criarVocabulario,
     criticarCapitulo: () => criticarCapitulo,
     criticoPsicologico: () => criticoPsicologico,
@@ -780,6 +784,7 @@ var MotorNarrativo = (() => {
     medirCapitulo: () => medirCapitulo,
     medirTexto: () => medirTexto,
     mencionaEvento: () => menciona,
+    mentiraDescoberta: () => mentiraDescoberta,
     mesclar: () => mesclar,
     metodosHTN: () => metodosPadrao,
     minDe: () => minDe,
@@ -3159,7 +3164,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.40.0";
+  var VERSAO = "4.41.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -11879,6 +11884,8 @@ N11.extincao 0.5: sumir desaparecer
     destruir: { pre: [{ tipo: "existe", sujeito: "$objeto" }], efe: [{ tipo: "destruido", sujeito: "$objeto" }] },
     // v4.27 · P02-C-04: segredo — quem guarda sabe; fica pendente enquanto só os guardiões sabem
     guardar_segredo: { observavel: "oculto", pre: [], efe: [{ tipo: "sabe", sujeito: "$agente", objeto: "$fato" }, { tipo: "segredo", sujeito: "$agente", objeto: "$fato" }] },
+    // v4.41 · P05-E: contar em voz alta — quem ouve passa a saber, e quem está junto também (testemunhas)
+    contar: { pre: [{ tipo: "vivo", sujeito: "$agente" }], efe: [{ tipo: "sabe", sujeito: "$agente", objeto: "$fato" }, { tipo: "sabe", sujeito: "$paciente", objeto: "$fato" }] },
     // v4.34 · P05-I: progressão — habilidade (prática, ensino), dinheiro, posto e influência só mudam por evento
     praticar_habilidade: { pre: [{ tipo: "vivo", sujeito: "$agente" }], efe: [{ tipo: "habilidade", sujeito: "$agente", objeto: "$habilidade", valor: "$intensidade" }] },
     ensinar_habilidade: { pre: [{ tipo: "vivo", sujeito: "$agente" }, { tipo: "vivo", sujeito: "$paciente" }], efe: [{ tipo: "ensino", sujeito: "$paciente", objeto: "$habilidade", valor: "$agente" }] },
@@ -22716,7 +22723,7 @@ N11.extincao 0.5: sumir desaparecer
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.40.0";
+  var VERSAO_CHECKPOINT = "4.41.0";
   var POS_RX = /(^|[^\p{L}])(sorri\p{L}*|riu|ria|riam|rindo|risada\p{L}*|alegr\p{L}*|feliz\p{L}*|content\p{L}*|aliviad\p{L}*|achou graça|quase riu|satisfeit\p{L}*|animad\p{L}*)(?![\p{L}])/iu;
   var NEG_RX = /(^|[^\p{L}])(chor\p{L}*|lágrima\p{L}*|desesper\p{L}*|trist\p{L}*|apavor\p{L}*|angústia|amargur\p{L}*)(?![\p{L}])/iu;
   var DOR_FERIDO = ["O ombro ainda latejava a cada movimento mais brusco.", "O ferimento repuxava quando ele esquecia e esticava o braço.", "Cada passo lembrava a luta: o corpo ainda não tinha perdoado.", "Doía para respirar fundo, e ele respirava raso de propósito.", "O curativo estava úmido de novo; ele fingiu não perceber."];
@@ -26528,6 +26535,200 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       return { ok: !!p, emitidos, registro, plano: p };
     }
     return { executar: executar3, observar, registro };
+  }
+
+  // engine/src/teoria-mente.js
+  function criarTeoriaDaMente(N, { profundidade = 2, limite = 5e4 } = {}) {
+    const crencas = /* @__PURE__ */ new Map();
+    let lidos = 0;
+    const custo = { guardadas: 0, descartadasPorProfundidade: 0, descartadasPorLimite: 0 };
+    const chave4 = (caminho, prop) => caminho.join(">") + "|" + prop;
+    const por = (k) => k == null ? null : N.acharEntidade(k) ?? k;
+    function guardar(caminho, prop, evento) {
+      if (caminho.length > profundidade) {
+        custo.descartadasPorProfundidade++;
+        return;
+      }
+      const k = chave4(caminho, prop);
+      if (crencas.has(k)) return;
+      if (crencas.size >= limite) {
+        custo.descartadasPorLimite++;
+        return;
+      }
+      crencas.set(k, { caminho: [...caminho], prop, evento });
+      custo.guardadas++;
+    }
+    function comum(grupo2, prop, evento) {
+      const g = [...new Set(grupo2)].filter(Boolean);
+      const andar = (caminho) => {
+        guardar(caminho, prop, evento);
+        if (caminho.length >= profundidade) return;
+        for (const o of g) if (o !== caminho[caminho.length - 1]) andar([...caminho, o]);
+      };
+      for (const a of g) andar([a]);
+    }
+    function atualizar() {
+      const evs = N.eventos;
+      for (; lidos < evs.length; lidos++) {
+        const e = evs[lidos];
+        const p = e.papeis || {};
+        const T2 = (e.testemunhas || []).filter((t2) => N.estado.fisico?.[t2]?.vivo !== false);
+        if (e.tipo === "saber" && p.fato) {
+          guardar([e.agente ?? p.agente], "sabe:" + p.fato, e.id);
+          continue;
+        }
+        if (e.tipo === "mentir" && p.falso) {
+          const a = e.agente, b = p.paciente;
+          guardar([b], "cre:" + p.falso, e.id);
+          guardar([a, b], "cre:" + p.falso, e.id);
+          guardar([a], "sabe:" + (p.fato ?? ""), e.id);
+          continue;
+        }
+        if (e.tipo === "contar" && p.fato) {
+          comum([e.agente, p.paciente, ...T2], "sabe:" + p.fato, e.id);
+          continue;
+        }
+        if (p.fato && e.observavel !== "oculto" && T2.length) comum(T2, "sabe:" + p.fato, e.id);
+      }
+    }
+    const tem = (caminho, prop) => {
+      atualizar();
+      return crencas.get(chave4(caminho.map(por), prop)) || null;
+    };
+    function cre(caminho, fato, falso = null) {
+      if (caminho.length > profundidade) return { valor: "fora da profundidade", profundidade };
+      const s = tem(caminho, "sabe:" + fato);
+      if (s) return { valor: "sabe", evento: s.evento };
+      if (falso) {
+        const c = tem(caminho, "cre:" + falso);
+        if (c) return { valor: "cre falso", evento: c.evento };
+      }
+      return { valor: "não sabe" };
+    }
+    function escolherFala(A, B, assuntos) {
+      return assuntos.map(({ fato, interesse = "revelar", falso = null }) => {
+        const bSabe = cre([A, B], fato).valor === "sabe";
+        const aSabe = cre([A], fato).valor === "sabe";
+        if (!aSabe) return { fato, acao: "nada a dizer", porque: `${nome(A)} não sabe disso` };
+        if (interesse === "esconder") return bSabe ? { fato, acao: "não adianta esconder", porque: `${nome(A)} acha que ${nome(B)} já sabe` } : { fato, acao: "ocultar", porque: `${nome(A)} acha que ${nome(B)} não sabe, e não lhe convém contar` };
+        if (interesse === "enganar") return bSabe ? { fato, acao: "calar", porque: `a mentira seria pega: ${nome(A)} acha que ${nome(B)} sabe a verdade` } : { fato, acao: "mentir", diz: falso, porque: `${nome(A)} acha que ${nome(B)} não sabe a verdade e lhe convém que creia em outra coisa` };
+        return bSabe ? { fato, acao: "não repetir", porque: `${nome(A)} acha que ${nome(B)} já sabe` } : { fato, acao: "contar", porque: `${nome(A)} acha que ${nome(B)} não sabe` };
+      });
+    }
+    const nome = (k) => N.entidadePorId(por(k))?.nome ?? k;
+    function malEntendidos(A, B, fatos) {
+      const out = [];
+      for (const f of fatos) {
+        const pensa = cre([A, B], f).valor;
+        const real = (N.estado.saber?.[f] || []).includes(por(B));
+        const ev = real ? N.eventos.find((e) => e.papeis?.fato === f && (e.agente === por(B) && e.tipo === "saber" || (e.testemunhas || []).includes(por(B)) || e.papeis?.paciente === por(B))) : null;
+        if (pensa !== "sabe" && real) out.push({ tipo: "acha que não sabe", fato: f, quem: nome(A), sobre: nome(B), verdade: `${nome(B)} sabe`, desde: ev?.id ?? null, narracao: `${nome(A)} agia como se ${nome(B)} não soubesse que ${f}; ${nome(B)} sabia desde o capítulo ${ev?.instante?.cap ?? "?"}.` });
+        if (pensa === "sabe" && !real) out.push({ tipo: "acha que sabe", fato: f, quem: nome(A), sobre: nome(B), verdade: `${nome(B)} não sabe`, narracao: `${nome(A)} achava que ${nome(B)} já sabia que ${f}, e não disse nada.` });
+      }
+      return out;
+    }
+    return { cre, escolherFala, malEntendidos, atualizar, custo, get tamanho() {
+      atualizar();
+      return crencas.size;
+    } };
+  }
+  function mentiraDescoberta(N, tom, A, B, fato, falso) {
+    const real = (N.estado.saber?.[fato] || []).includes(N.acharEntidade(B));
+    const ev = N.emitir("mentir", { agente: A, paciente: B, fato, falso }, { intencao: `fazer ${B} crer que ${falso}` });
+    if (!real) return { descoberta: false, evento: ev };
+    const desc = N.emitir("mudar_relacao", { agente: B, paciente: A, delta: -3 }, { intencao: `percebeu a mentira: já sabia que ${fato}`, causas: [ev] });
+    return { descoberta: true, evento: ev, reacao: desc, malEntendido: tom.malEntendidos(A, B, [fato])[0] || null };
+  }
+
+  // engine/src/emocoes-multitemporais.js
+  var MEIAS_VIDAS = { emocao: 0.5, humor: 4, estado: 20, personalidade: Infinity };
+  var POSITIVAS2 = /* @__PURE__ */ new Set(["alegria", "satisfacao", "alivio", "orgulho", "gratidao", "esperanca", "admiracao"]);
+  function criarEmocional({ autocontrole = 0.5, tolerancia = 1.5, personalidade = {} } = {}, { nome = "personagem" } = {}) {
+    const pers = { neuroticismo: 0.5, afabilidade: 0.5, abertura: 0.5, ...personalidade };
+    const emo = /* @__PURE__ */ new Map();
+    const humor = { valencia: { v: 0, t: 0 }, ativacao: { v: 0, t: 0 } };
+    const estado2 = { estresse: { v: 0, t: 0 }, tensao: { v: 0, t: 0 } };
+    const registro = [];
+    const repeticoes = /* @__PURE__ */ new Map();
+    const dec2 = (x, cap6, escala) => +(x.v * 0.5 ** (Math.max(0, cap6 - x.t) / MEIAS_VIDAS[escala])).toFixed(4);
+    const somar = (x, d, cap6, escala) => {
+      x.v = +(dec2(x, cap6, escala) + d).toFixed(4);
+      x.t = cap6;
+    };
+    function sentir(emocao, intensidade, cap6, motivo = null) {
+      const sens = 0.6 + pers.neuroticismo * 0.8;
+      const bruta = +(intensidade * sens).toFixed(4);
+      const neg = !POSITIVAS2.has(emocao);
+      const expressa = neg ? +(bruta * (1 - autocontrole * 0.8)).toFixed(4) : bruta;
+      const reprimida = +(bruta - expressa).toFixed(4);
+      const x = emo.get(emocao) || { v: 0, t: cap6 };
+      somar(x, expressa, cap6, "emocao");
+      emo.set(emocao, x);
+      somar(humor.valencia, (neg ? -1 : 1) * bruta * 0.5, cap6, "humor");
+      somar(humor.ativacao, bruta * 0.3, cap6, "humor");
+      if (neg) somar(estado2.estresse, bruta * 0.4, cap6, "estado");
+      let explosao = null;
+      if (reprimida > 0) {
+        somar(estado2.tensao, reprimida, cap6, "estado");
+        if (estado2.tensao.v > tolerancia) {
+          explosao = { cap: cap6, emocao, intensidade: +estado2.tensao.v.toFixed(3), motivo: motivo || "tensão acumulada" };
+          const y = emo.get(emocao);
+          somar(y, estado2.tensao.v, cap6, "emocao");
+          estado2.tensao.v = 0;
+          registro.push({ tipo: "explosão", ...explosao });
+        }
+      }
+      registro.push({ tipo: "emoção", cap: cap6, emocao, bruta, expressa, reprimida, motivo });
+      if (bruta >= 0.6) {
+        const n = (repeticoes.get(emocao) || 0) + 1;
+        repeticoes.set(emocao, n);
+        if (n % 5 === 0) {
+          const traco = neg ? "neuroticismo" : "afabilidade";
+          pers[traco] = +Math.min(1, pers[traco] + 0.02).toFixed(4);
+          registro.push({ tipo: "personalidade", cap: cap6, traco, para: pers[traco], motivo: `${emocao} forte ${n} vezes` });
+        }
+      }
+      return { expressa, reprimida, explosao };
+    }
+    const ler = (cap6) => ({
+      emocao: Object.fromEntries([...emo].map(([k, x]) => [k, dec2(x, cap6, "emocao")]).filter(([, v]) => v > 1e-3)),
+      humor: { valencia: dec2(humor.valencia, cap6, "humor"), ativacao: dec2(humor.ativacao, cap6, "humor") },
+      estado: { estresse: dec2(estado2.estresse, cap6, "estado"), tensao: dec2(estado2.tensao, cap6, "estado") },
+      personalidade: { ...pers }
+    });
+    return { sentir, ler, autocontrole, get registro() {
+      return registro;
+    }, nome };
+  }
+  function avaliarOCC(a) {
+    const d = a.desejabilidade ?? 0;
+    const esp2 = a.expectativa ?? 0.5;
+    const mag = Math.abs(d);
+    const out = [];
+    const pus = (e, i, p) => {
+      if (i > 0.02) out.push({ emocao: e, intensidade: +i.toFixed(3), porque: p });
+    };
+    if (a.futuro) {
+      pus(d > 0 ? "esperanca" : "medo", mag * esp2, `${d > 0 ? "pode" : "pode"} acontecer (expectativa ${esp2})`);
+      return out;
+    }
+    const surpresa = 1 - esp2;
+    if (d > 0) {
+      pus(esp2 >= 0.6 ? "satisfacao" : "alegria", mag * (0.5 + 0.5 * surpresa), esp2 >= 0.6 ? "veio o que se esperava" : "veio sem se esperar");
+      if (a.alivioDe) pus("alivio", mag * a.alivioDe, "o medo não se cumpriu");
+    } else if (d < 0) {
+      pus(esp2 >= 0.6 ? "medo_confirmado" : "choque", mag * (0.5 + 0.5 * surpresa), esp2 >= 0.6 ? "o que se temia aconteceu" : "veio sem aviso");
+      pus("tristeza", mag * 0.6, "perda");
+    }
+    const c = a.controle ?? 0.5;
+    if (a.responsavel === "outro") {
+      if (d < 0) pus(c >= 0.4 ? "raiva" : "magoa", mag * (c >= 0.4 ? c : 0.5), c >= 0.4 ? `${a.quem || "o outro"} podia ter evitado` : `${a.quem || "o outro"} não tinha como evitar`);
+      else pus("gratidao", mag * Math.max(0.3, c), `${a.quem || "o outro"} fez acontecer`);
+    } else if (a.responsavel === "eu") {
+      if (d < 0) pus(c >= 0.4 ? "culpa" : "vergonha", mag * Math.max(0.3, c), c >= 0.4 ? "podia ter evitado" : "falhou sem ter como");
+      else pus("orgulho", mag * Math.max(0.3, c), "fez acontecer");
+    } else if (a.responsavel === "acaso" && d < 0 && c < 0.3) pus("impotencia", mag * 0.5, "ninguém podia fazer nada");
+    return out.sort((x, y) => y.intensidade - x.intensidade);
   }
 
   // engine/src/ipocl.js

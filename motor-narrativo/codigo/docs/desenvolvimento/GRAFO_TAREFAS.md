@@ -175,8 +175,8 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P05-A | BDI universal incluindo o protagonista | P1 | 13 | concluida | P04-D, P01-BUG-023, P05-A-01, P05-A-02, P05-A-03 | tests/integracao/bdi.test.js › as escolhas do protagonista saem do BDI, com o enredo como pressão (e não roteiro) |
 | P05-B | GOAP sobre estado semântico real | P1 | 12 | concluida | P03-B, P05-A, P05-B-01, P05-B-02, P05-B-03, P05-B-04 | tests/integracao/planejador.test.js › o agente acha uma cadeia de 4+ operadores que não está escrita em lugar nenhum do código |
 | P05-C | Psicologia multicamadas e conflitos internos | P1 | 9 | concluida | P05-A, P05-C-01, P05-C-02, P05-C-03 | tests/integracao/psicologia.test.js › camadas psicológicas separadas (temperamento a vieses); tests/integracao/psicologia.test.js › traços influenciam decisão, fala e estratégia; tests/integracao/psicologia.test.js › conflitos internos e dilemas com resolução registrada |
-| P05-D | Emoções multitemporais (OCC/Scherer) | P1 | 8 | pendente | P05-C, P05-D-01, P05-D-02, P05-D-03 | — |
-| P05-E | Teoria da mente configurável | P1 | 8 | pendente | P04-D, P05-C, P05-E-01, P05-E-02, P05-E-03 | — |
+| P05-D | Emoções multitemporais (OCC/Scherer) | P1 | 8 | concluida | P05-C, P05-D-01, P05-D-02, P05-D-03 | tests/integracao/emocoes.test.js › quatro escalas emocionais (emoção, humor, estado, personalidade); tests/integracao/emocoes.test.js › avaliação OCC com expectativa, controle e responsabilidade; tests/integracao/emocoes.test.js › regulação emocional por personagem |
+| P05-E | Teoria da mente configurável | P1 | 8 | concluida | P04-D, P05-C, P05-E-01, P05-E-02, P05-E-03 | tests/integracao/teoria-mente.test.js › crenças de segunda ordem com profundidade configurável; tests/integracao/teoria-mente.test.js › teoria da mente escolhe o que dizer; tests/integracao/teoria-mente.test.js › crença falsa sobre crença alheia |
 | P05-F | Relacionamentos com causa rastreável | P1 | 7 | pendente | P05-D, P05-E, P05-F-01, P05-F-02, P05-F-03 | — |
 | P05-G | Agentes coletivos | P1 | 10 | concluida | P05-A, P05-G-01, P05-G-02, P05-G-03 | tests/integracao/coletivos.test.js › agente coletivo com liderança, membros e hierarquia; tests/integracao/coletivos.test.js › recursos, territórios e reputação do coletivo; tests/integracao/coletivos.test.js › divergência interna e troca de liderança |
 | P05-H | Simulação fora de cena com agendamento | P1 | 8 | pendente | P05-G, P05-H-01, P05-H-02, P05-H-03 | — |
@@ -191,12 +191,12 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P05-C-01 | camadas psicológicas separadas (temperamento a vieses) | P1 | 3 | concluida | P05-A | tests/integracao/psicologia.test.js › camadas psicológicas separadas (temperamento a vieses) |
 | P05-C-02 | traços influenciam decisão, fala e estratégia | P1 | 3 | concluida | P05-A, P05-C-01 | tests/integracao/psicologia.test.js › traços influenciam decisão, fala e estratégia |
 | P05-C-03 | conflitos internos e dilemas com resolução registrada | P1 | 3 | concluida | P05-A, P05-C-02 | tests/integracao/psicologia.test.js › conflitos internos e dilemas com resolução registrada |
-| P05-D-01 | quatro escalas emocionais (emoção, humor, estado, personalidade) | P1 | 3 | pendente | P05-C | — |
-| P05-D-02 | avaliação OCC com expectativa, controle e responsabilidade | P1 | 3 | pendente | P05-C, P05-D-01 | — |
-| P05-D-03 | regulação emocional por personagem | P1 | 2 | pendente | P05-C, P05-D-02 | — |
-| P05-E-01 | crenças de segunda ordem com profundidade configurável | P1 | 3 | pendente | P04-D, P05-C | — |
-| P05-E-02 | teoria da mente escolhe o que dizer | P1 | 3 | pendente | P04-D, P05-C, P05-E-01 | — |
-| P05-E-03 | crença falsa sobre crença alheia | P1 | 2 | pendente | P04-D, P05-C, P05-E-02 | — |
+| P05-D-01 | quatro escalas emocionais (emoção, humor, estado, personalidade) | P1 | 3 | concluida | P05-C | tests/integracao/emocoes.test.js › quatro escalas emocionais (emoção, humor, estado, personalidade) |
+| P05-D-02 | avaliação OCC com expectativa, controle e responsabilidade | P1 | 3 | concluida | P05-C, P05-D-01 | tests/integracao/emocoes.test.js › avaliação OCC com expectativa, controle e responsabilidade |
+| P05-D-03 | regulação emocional por personagem | P1 | 2 | concluida | P05-C, P05-D-02 | tests/integracao/emocoes.test.js › regulação emocional por personagem |
+| P05-E-01 | crenças de segunda ordem com profundidade configurável | P1 | 3 | concluida | P04-D, P05-C | tests/integracao/teoria-mente.test.js › crenças de segunda ordem com profundidade configurável |
+| P05-E-02 | teoria da mente escolhe o que dizer | P1 | 3 | concluida | P04-D, P05-C, P05-E-01 | tests/integracao/teoria-mente.test.js › teoria da mente escolhe o que dizer |
+| P05-E-03 | crença falsa sobre crença alheia | P1 | 2 | concluida | P04-D, P05-C, P05-E-02 | tests/integracao/teoria-mente.test.js › crença falsa sobre crença alheia |
 | P05-F-01 | dimensões relacionais completas (afeto a reputação) | P1 | 3 | pendente | P05-D, P05-E | — |
 | P05-F-02 | percepção da relação diferente da realidade | P1 | 2 | pendente | P05-D, P05-E, P05-F-01 | — |
 | P05-F-03 | eventos transformadores e evolução gradual | P1 | 2 | pendente | P05-D, P05-E, P05-F-02 | — |
@@ -517,36 +517,6 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
   - aceita quando: nota nova e multidimensional não pioram; custos registrados
   - teste: `tests/integracao/fluxo-invertido.test.js › A/B da inversão contra o fluxo atual`
   - depende de: P03-C, P03-D, P03-E, P03-F, P03-G-03
-
-## P05-D · Emoções multitemporais (OCC/Scherer)
-
-- **P05-D-01** quatro escalas emocionais (emoção, humor, estado, personalidade) _(pendente, P1, complexidade 3)_
-  - aceita quando: intensidade, decaimento e persistência por escala; transformação lenta da personalidade
-  - teste: `tests/integracao/emocoes.test.js › quatro escalas emocionais (emoção, humor, estado, personalidade)`
-  - depende de: P05-C
-- **P05-D-02** avaliação OCC com expectativa, controle e responsabilidade _(pendente, P1, complexidade 3)_
-  - aceita quando: mesmo evento → emoções diferentes conforme expectativa e culpa atribuída
-  - teste: `tests/integracao/emocoes.test.js › avaliação OCC com expectativa, controle e responsabilidade`
-  - depende de: P05-C, P05-D-01
-- **P05-D-03** regulação emocional por personagem _(pendente, P1, complexidade 2)_
-  - aceita quando: personagem com autocontrole alto reprime e acumula tensão
-  - teste: `tests/integracao/emocoes.test.js › regulação emocional por personagem`
-  - depende de: P05-C, P05-D-02
-
-## P05-E · Teoria da mente configurável
-
-- **P05-E-01** crenças de segunda ordem com profundidade configurável _(pendente, P1, complexidade 3)_
-  - aceita quando: A acredita que B acredita X; profundidade 2 por padrão, custo limitado
-  - teste: `tests/integracao/teoria-mente.test.js › crenças de segunda ordem com profundidade configurável`
-  - depende de: P04-D, P05-C
-- **P05-E-02** teoria da mente escolhe o que dizer _(pendente, P1, complexidade 3)_
-  - aceita quando: personagem oculta o que acha que o outro não sabe; mente quando lhe convém
-  - teste: `tests/integracao/teoria-mente.test.js › teoria da mente escolhe o que dizer`
-  - depende de: P04-D, P05-C, P05-E-01
-- **P05-E-03** crença falsa sobre crença alheia _(pendente, P1, complexidade 2)_
-  - aceita quando: erro de teoria da mente gera mal-entendido narrável
-  - teste: `tests/integracao/teoria-mente.test.js › crença falsa sobre crença alheia`
-  - depende de: P04-D, P05-C, P05-E-02
 
 ## P05-F · Relacionamentos com causa rastreável
 

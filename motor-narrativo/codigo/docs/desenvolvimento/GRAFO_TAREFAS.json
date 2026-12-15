@@ -1950,8 +1950,24 @@
       "estimativaComplexidade": 9
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/emocoes.test.js › quatro escalas emocionais (emoção, humor, estado, personalidade)",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/emocoes.test.js › avaliação OCC com expectativa, controle e responsabilidade",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/emocoes.test.js › regulação emocional por personagem",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P05-D",
       "fase": "P05",
       "titulo": "Emoções multitemporais (OCC/Scherer)",
@@ -1995,8 +2011,24 @@
       "estimativaComplexidade": 8
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/teoria-mente.test.js › crenças de segunda ordem com profundidade configurável",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/teoria-mente.test.js › teoria da mente escolhe o que dizer",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/teoria-mente.test.js › crença falsa sobre crença alheia",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P05-E",
       "fase": "P05",
       "titulo": "Teoria da mente configurável",
@@ -10129,8 +10161,14 @@
       "notas": "v4.37: conflitoInterno — valores opostos com diferença menor que o limiar viram dilema: quem é prudente hesita (estresse sobe); quem decide sacrifica o valor da opção perdida (dissonância sobe, arrependimento possível, registro com o motivo); motivação forte vence a hesitação. criticoPsicologico — agir contra um traço forte só é PSI-FORA-DO-PERSONAGEM quando nada no contexto explica (motivação, emoção sem autocontrole, pressão social); traço fraco nunca é."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/emocoes.test.js › quatro escalas emocionais (emoção, humor, estado, personalidade)",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P05-D-01",
       "fase": "P05",
       "titulo": "quatro escalas emocionais (emoção, humor, estado, personalidade)",
@@ -10162,11 +10200,18 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 3
+      "estimativaComplexidade": 3,
+      "notas": "v4.41: engine/src/emocoes-multitemporais.js — emoção (meia-vida 0,5 cap), humor (valência e ativação, 4), estado (estresse e tensão, 20) e personalidade (neuroticismo, afabilidade, abertura; não decai). Transformação lenta: a mesma emoção forte repetida 5 vezes move o temperamento em 0,02 (registrado)."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/emocoes.test.js › avaliação OCC com expectativa, controle e responsabilidade",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P05-D-02",
       "fase": "P05",
       "titulo": "avaliação OCC com expectativa, controle e responsabilidade",
@@ -10198,11 +10243,18 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 3
+      "estimativaComplexidade": 3,
+      "notas": "v4.41: avaliarOCC — inesperado → alegria/choque, esperado → satisfação/medo confirmado (o inesperado é mais intenso); responsável outro com controle → raiva, sem controle → mágoa; eu → culpa/vergonha ou orgulho; acaso sem controle → impotência; outro que ajudou → gratidão; futuro → esperança/medo pela expectativa."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/emocoes.test.js › regulação emocional por personagem",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P05-D-03",
       "fase": "P05",
       "titulo": "regulação emocional por personagem",
@@ -10234,11 +10286,18 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 2
+      "estimativaComplexidade": 2,
+      "notas": "v4.41: regulação — emoção negativa expressa × (1 − 0,8·autocontrole); o reprimido vira tensão no estado; passada a tolerância, a tensão estoura (explosão registrada) e zera. Quem expressa não acumula. Emoção positiva não é reprimida. A geração ainda usa o afeto da obra (AF); ligar este modelo muda o texto e precisa de A/B."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/teoria-mente.test.js › crenças de segunda ordem com profundidade configurável",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P05-E-01",
       "fase": "P05",
       "titulo": "crenças de segunda ordem com profundidade configurável",
@@ -10271,11 +10330,18 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 3
+      "estimativaComplexidade": 3,
+      "notas": "v4.41: engine/src/teoria-mente.js — crenças aninhadas a partir do histórico, só pelo que cada um viu ou ouviu: testemunhas de um fato visível passam a saber e a crer que os outros presentes sabem (até a profundidade); saber oculto, só o agente; contar (ação nova do núcleo): quem conta, quem ouve e quem estava junto; mentir: quem ouve crê no falso e quem mentiu crê que ele crê. Profundidade 2 por padrão (3ª ordem com profundidade 3); custo limitado (limite de crenças guardadas)."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/teoria-mente.test.js › teoria da mente escolhe o que dizer",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P05-E-02",
       "fase": "P05",
       "titulo": "teoria da mente escolhe o que dizer",
@@ -10309,11 +10375,18 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 3
+      "estimativaComplexidade": 3,
+      "notas": "v4.41: escolherFala(A, B, assuntos) decide pelo que A acha que B sabe (nunca pela verdade que A não vê): esconder → ocultar (ou \"não adianta\" se acha que B sabe); enganar → mentir se acha que B não sabe a verdade, calar se a mentira seria pega; revelar → contar ou não repetir; sem saber, nada a dizer. Depende do ouvinte."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/teoria-mente.test.js › crença falsa sobre crença alheia",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P05-E-03",
       "fase": "P05",
       "titulo": "crença falsa sobre crença alheia",
@@ -10346,7 +10419,8 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 2
+      "estimativaComplexidade": 2,
+      "notas": "v4.41: malEntendidos(A, B, fatos): A acha que B não sabe, mas B sabe (ou o contrário), com o evento em que B soube e uma frase narrável. mentiraDescoberta: Ana mente achando que Bia não sabe; Bia sabia — a relação cai, com a mentira como causa. A geração ainda usa a teoria da mente dos agentes (AG.ToM); ligar esta muda o texto e precisa de A/B."
     },
     {
       "estado": "pendente",

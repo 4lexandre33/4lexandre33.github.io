@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-15T21:05:01.719Z",
+ "gerado": "2026-12-15T21:41:30.436Z",
  "totais": {
-  "modulos": 95,
-  "linhas": 21150,
-  "kb": 1813,
+  "modulos": 97,
+  "linhas": 21315,
+  "kb": 1826,
   "obraKB": 220.5,
   "naGeracao": 53,
   "foraDaGeracao": [
@@ -20,6 +20,7 @@
    "contratos.js",
    "correferencia.js",
    "detectores/index.js",
+   "emocoes-multitemporais.js",
    "emocoes.js",
    "entidades.js",
    "estrutura.js",
@@ -48,7 +49,8 @@
    "segmentar.js",
    "sentido.js",
    "sugestoes.js",
-   "taxonomia3.js"
+   "taxonomia3.js",
+   "teoria-mente.js"
   ]
  },
  "modulos": {
@@ -617,6 +619,19 @@
    "naGeracao": true,
    "exposto": true
   },
+  "emocoes-multitemporais.js": {
+   "linhas": 68,
+   "kb": 5.9,
+   "exportacoes": 3,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v4.41 · P05-D: emoções em quatro escalas de tempo, avaliação OCC e regulação (seção 49).",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "emocoes.js": {
    "linhas": 167,
    "kb": 13.5,
@@ -835,8 +850,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 790,
-   "kb": 44.2,
+   "linhas": 792,
+   "kb": 44.4,
    "exportacoes": 9,
    "imports": [
     "intencoes.js",
@@ -910,6 +925,8 @@
     "memoria-leitor.js",
     "coletivos.js",
     "replanejamento.js",
+    "teoria-mente.js",
+    "emocoes-multitemporais.js",
     "ipocl.js",
     "htn-niveis.js",
     "frames.js",
@@ -1241,8 +1258,8 @@
    "exposto": true
   },
   "nucleo.js": {
-   "linhas": 510,
-   "kb": 63.8,
+   "linhas": 512,
+   "kb": 64.1,
    "exportacoes": 16,
    "imports": [
     "serializacao.js",
@@ -1820,6 +1837,19 @@
    "responsabilidade": "Motor narrativo — v2.3 · Relógio da história e distâncias (Parte 27, T1–T6, P1).",
    "mencoesTeste": 1,
    "naGeracao": true,
+   "exposto": true
+  },
+  "teoria-mente.js": {
+   "linhas": 93,
+   "kb": 7,
+   "exportacoes": 2,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v4.41 · P05-E: teoria da mente configurável (crenças sobre crenças, seção 50).",
+   "mencoesTeste": 0,
+   "naGeracao": false,
    "exposto": true
   },
   "universos.js": {

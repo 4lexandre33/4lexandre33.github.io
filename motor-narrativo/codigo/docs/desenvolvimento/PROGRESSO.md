@@ -2,6 +2,29 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 41 · 2026-12-15 · v4.41.0 · P05-E (teoria da mente) e P05-D (emoções multitemporais)
+
+- **P05-E-01 — crenças sobre crenças:** cada personagem acredita no que os outros sabem só pelo que ele mesmo viu ou ouviu (`engine/src/teoria-mente.js`).
+  - Funciona com fatos que todos veem, com segredos descobertos sozinho, com a ação nova `contar` e com mentiras.
+  - Por padrão vai até a 2ª ordem; com a profundidade 3, chega à 3ª. O número de crenças guardadas tem limite.
+- **P05-E-02 — o que dizer:** a escolha usa o que o personagem acha que o outro sabe, e não a verdade, que ele não tem como ver.
+  - Oculta o que acha que o outro não sabe.
+  - Mente quando lhe convém, mas cala se a mentira seria pega.
+  - Não repete o que o outro já sabe.
+  - Muda conforme quem escuta.
+- **P05-E-03 — mal-entendido:** quando A acha que B não sabe, mas B sabe, o motor registra o evento em que B soube e uma frase narrável.
+  - No teste, Ana mente, Bia já sabia, e a relação entre as duas cai, com a mentira como causa.
+- **P05-D-01 — quatro escalas:** emoção, humor, estado e personalidade, cada uma com intensidade, decaimento e persistência próprios (`engine/src/emocoes-multitemporais.js`).
+  - O temperamento muda devagar: a mesma emoção forte, repetida, move-o aos poucos, e cada mudança fica registrada.
+- **P05-D-02 — avaliação OCC:** o mesmo acontecimento gera emoções diferentes.
+  - **Pela expectativa:** o inesperado gera choque ou alegria, mais intensos que o esperado.
+  - **Pela responsabilidade e pelo controle:** raiva, mágoa, culpa, vergonha, orgulho, gratidão ou impotência.
+- **P05-D-03 — regulação:** quem tem muito autocontrole expressa menos e acumula a tensão.
+  - Passada a tolerância, a tensão estoura, e a explosão fica registrada.
+  - Quem expressa não acumula.
+
+**Limite:** a geração ainda usa a teoria da mente dos agentes e o afeto atuais. Ligar estes modelos muda o texto e precisa de A/B. A obra sai idêntica à da v4.40.
+
 ## Incremento 40 · 2026-12-15 · v4.40.0 · P06-E (replanejamento autônomo) e P06-B (intenção autoral × do personagem, IPOCL)
 
 - **P06-E-01 — os gatilhos:** o executor de plano (`engine/src/replanejamento.js`) olha o histórico entre um passo e outro e reconhece os dez gatilhos da seção 59. Cada gatilho tem um caso próprio no teste. Quando um dispara, o executor:
