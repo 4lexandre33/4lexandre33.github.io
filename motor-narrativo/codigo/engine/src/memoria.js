@@ -325,6 +325,8 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
       }
       return r;
     },
+    /** v4.31 · P04-B-05: compromissos abertos (com ou sem gatilho casando agora) — o canal obrigatório lê todos. */
+    intencoesAbertas(dono) { return [...intencoes.values()].filter((x) => x.dono === dono && x.estado === 'aberta').map((x) => ({ ...x })); },
     cumprirIntencao(id) { const x = intencoes.get(id); if (x && x.estado === 'aberta') x.estado = 'cumprida'; return !!x; },
     definirTrabalho(t) { const muda = (t.cena != null && t.cena !== trabalho.cena) || (t.cap != null && t.cap !== trabalho.cap); Object.assign(trabalho, t); if (muda) decairTrabalho(); },
     focar: (persId, chave, tipo, forca) => focar(nucleo?.pers(persId) ?? persId, chave, tipo, forca),

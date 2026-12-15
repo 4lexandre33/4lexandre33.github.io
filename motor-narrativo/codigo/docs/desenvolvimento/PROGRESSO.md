@@ -2,6 +2,19 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 31 · 2026-12-15 · v4.31.0 · P04-B: recuperação associativa híbrida
+
+`criarRecuperacaoHibrida({ memoria, nucleo, grafo })` (`engine/src/recuperacao-hibrida.js`) junta quatro canais com nota e um que não depende de nota:
+- **Léxico:** o BM25 da memória.
+- **Expansão (P04-B-01):** sinônimos, hipônimos e hiperônimos do OpenWordNet-PT, com profundidade e orçamento limitados. "arma" acha "espada" e "gato" acha "felino". Limite: a expansão só segue cada relação no sentido em que ela está gravada; "arma" não lista "faca" entre os hipônimos, então a busca por "arma" não chega a "faca".
+- **Estrutura (P04-B-02):** consulta por entidade, predicado e papel no núcleo. "Quem deu o quê a quem" acha o evento sem palavra em comum.
+- **Causal (P04-B-03):** a ativação se espalha pelas causas, caindo à metade a cada passo, com número de passos limitado. "machucou" traz a briga (1 passo) e a mentira que a provocou (2 passos).
+- **Obrigatórios (P04-B-05):** promessas, prazos e segredos abertos, episódios pendentes e compromissos abertos voltam sempre, fora do ranking.
+
+**Fusão (P04-B-04):** cada canal é dividido pelo seu máximo e somado com peso; `calibrarPesos` busca os pesos em grade por MRR. Em 6 consultas de teste separadas das de treino, o MRR foi 0,50 só com o léxico e 0,83 com o híbrido. A grade não melhorou os pesos iniciais, que já davam MRR 1 no treino.
+
+A geração continua usando a recuperação léxica. Ligar a híbrida às lembranças da prosa muda o texto e precisa de A/B. A obra sai idêntica à da v4.30.
+
 ## Incremento 30 · 2026-12-15 · v4.30.0 · P04-C: consolidação em níveis (cena → obra)
 
 - **P04-C-01 — cena e capítulo:** `obra.resumir(n)` monta o resumo a partir do histórico do núcleo (`engine/src/consolidacao.js`), em quatro partes:

@@ -1502,8 +1502,39 @@
       "notas": "v4.21: as 15 camadas têm contrato validado e saída conferida numa obra real; trabalho, curto prazo, prospectiva (gatilho e prazo), procedural (domínio por operador, custo efetivo, esquecimento lento) e esquecimento psicológico implementados e testados, sem mudar a obra. Falta integrar à geração (intenções e custo procedural ainda não mudam escolhas do texto): fica implementada até essa integração passar por A/B. v4.22: concluída. As camadas são alimentadas pelos eventos de cada obra e exportadas, conferidas contra o contrato numa obra real. Os dois usos que mudariam o texto foram medidos por A/B com o mesmo avaliador e não adotados (ficam em experimento): custo procedural das técnicas (fator 0,5: nova −0,10; 0,2: multi −0,15) e intenção puxando a lembrança (8 capítulos neutro; 40 capítulos, antiga −0,11 e frases repetidas +0,32 pp)."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/adversariais/defeitos-v4.test.js › BUG-011 promessa antiga pendente é recuperada mesmo velha",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/recuperacao-hibrida.test.js › expansão por sinônimos e hiperônimos do OpenWordNet-PT",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/recuperacao-hibrida.test.js › recuperação por entidade, predicado e papel temático",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/recuperacao-hibrida.test.js › propagação de ativação no grafo causal",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/recuperacao-hibrida.test.js › fusão híbrida calibrada",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/recuperacao-hibrida.test.js › canais obrigatórios: compromissos, prazos, promessas, segredos",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P04-B",
       "fase": "P04",
       "titulo": "Recuperação associativa híbrida (léxica, semântica, causal)",
@@ -8808,8 +8839,14 @@
       "estimativaComplexidade": 2
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/recuperacao-hibrida.test.js › expansão por sinônimos e hiperônimos do OpenWordNet-PT",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P04-B-01",
       "fase": "P04",
       "titulo": "expansão por sinônimos e hiperônimos do OpenWordNet-PT",
@@ -8846,11 +8883,18 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 3
+      "estimativaComplexidade": 3,
+      "notas": "v4.31: engine/src/recuperacao-hibrida.js — expansão por sinônimos (0,8), hipônimos (0,7) e hiperônimos (0,5) do relacoes.txt (OpenWordNet-PT), peso multiplicado a cada passo; profundidade e orçamento de termos limitados. \"arma\" acha o episódio com \"espada\" (hipônimo), \"gato\" acha \"felino\" (hiperônimo). Limite: só segue as relações no sentido em que estão gravadas — \"faca\" tem \"arma\" como hiperônimo, mas \"arma\" não lista \"faca\" entre os hipônimos, então a expansão de \"arma\" não chega a \"faca\"."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/recuperacao-hibrida.test.js › recuperação por entidade, predicado e papel temático",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P04-B-02",
       "fase": "P04",
       "titulo": "recuperação por entidade, predicado e papel temático",
@@ -8886,11 +8930,18 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 3
+      "estimativaComplexidade": 3,
+      "notas": "v4.31: consulta { entidade, predicado, papeis } direto no núcleo (historicoDaEntidade + papéis): \"quem deu o quê a quem\" acha o transferir_propriedade sem palavra em comum. Nova consulta do núcleo acharEntidade (procura sem criar)."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/recuperacao-hibrida.test.js › propagação de ativação no grafo causal",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P04-B-03",
       "fase": "P04",
       "titulo": "propagação de ativação no grafo causal",
@@ -8927,11 +8978,18 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 3
+      "estimativaComplexidade": 3,
+      "notas": "v4.31: a ativação dos eventos achados se espalha pelas arestas de \"por quê\" (correlação e coincidência fora), caindo pela metade a cada passo, até passos (padrão 3): \"machucou\" traz a briga (1 passo) e a mentira (2 passos); com passos 1 a mentira não entra."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/recuperacao-hibrida.test.js › fusão híbrida calibrada",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P04-B-04",
       "fase": "P04",
       "titulo": "fusão híbrida calibrada",
@@ -8971,11 +9029,18 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 3
+      "estimativaComplexidade": 3,
+      "notas": "v4.31: cada canal dividido pelo seu máximo e somado com peso; calibrarPesos busca em grade (léxico fixo em 1) por MRR em consultas rotuladas. No teste (6 de treino, 6 de teste separadas): a grade não superou os pesos iniciais (MRR de treino 1), que ficaram; MRR no teste: só léxico 0,50, híbrido 0,83."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/recuperacao-hibrida.test.js › canais obrigatórios: compromissos, prazos, promessas, segredos",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P04-B-05",
       "fase": "P04",
       "titulo": "canais obrigatórios: compromissos, prazos, promessas, segredos",
@@ -9012,7 +9077,8 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 2
+      "estimativaComplexidade": 2,
+      "notas": "v4.31: promessas, prazos e segredos abertos (núcleo), episódios pendentes e compromissos abertos (memória, nova intencoesAbertas) voltam sempre, à parte do ranking: com nota lexical zero o ranking vem vazio e os obrigatórios vêm inteiros. A geração continua usando a recuperação léxica da memória (ligar a híbrida às lembranças da prosa muda o texto e pede A/B)."
     },
     {
       "estado": "concluida",

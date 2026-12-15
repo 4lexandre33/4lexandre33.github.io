@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-15T15:26:50.827Z",
+ "gerado": "2026-12-15T15:52:17.417Z",
  "totais": {
-  "modulos": 87,
-  "linhas": 20098,
-  "kb": 1715,
+  "modulos": 88,
+  "linhas": 20241,
+  "kb": 1725,
   "obraKB": 220,
   "naGeracao": 52,
   "foraDaGeracao": [
@@ -36,6 +36,7 @@
    "planejador.js",
    "preprocessar.js",
    "re.js",
+   "recuperacao-hibrida.js",
    "registro.js",
    "schema.js",
    "segmentar.js",
@@ -788,8 +789,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 782,
-   "kb": 43,
+   "linhas": 783,
+   "kb": 43.1,
    "exportacoes": 9,
    "imports": [
     "intencoes.js",
@@ -860,6 +861,7 @@
     "narrativa.js",
     "causal.js",
     "consolidacao.js",
+    "recuperacao-hibrida.js",
     "morfologia.js",
     "sintaxe.js",
     "discurso.js",
@@ -955,6 +957,7 @@
     "entidades.js",
     "eventos.js",
     "index.js",
+    "recuperacao-hibrida.js",
     "sentido.js",
     "sentido.js",
     "sugestoes.js"
@@ -1029,8 +1032,8 @@
    "exposto": true
   },
   "memoria.js": {
-   "linhas": 418,
-   "kb": 38.6,
+   "linhas": 420,
+   "kb": 38.9,
    "exportacoes": 9,
    "imports": [
     "serializacao.js"
@@ -1159,8 +1162,8 @@
    "exposto": true
   },
   "nucleo.js": {
-   "linhas": 471,
-   "kb": 58.5,
+   "linhas": 473,
+   "kb": 58.9,
    "exportacoes": 13,
    "imports": [
     "serializacao.js",
@@ -1436,6 +1439,21 @@
    ],
    "responsabilidade": "\\b do JavaScript só reconhece letras ASCII: \"atrás\\b\" ou \"\\bé\" falham.",
    "mencoesTeste": 1,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "recuperacao-hibrida.js": {
+   "linhas": 138,
+   "kb": 9.4,
+   "exportacoes": 5,
+   "imports": [
+    "lexico-grande.js"
+   ],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v4.31 · P04-B: recuperação associativa híbrida (léxica, semântica, estrutural e causal).",
+   "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
   },

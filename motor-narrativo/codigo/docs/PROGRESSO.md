@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-15 · v4.31.0 · Especificação mestra v6, incremento 31 (recuperação híbrida)
+
+A memória da obra agora pode ser consultada de outras formas além da palavra exata: por sinônimos e palavras mais gerais ou mais específicas, por quem fez o quê a quem e pelas causas de um acontecimento. Promessas, prazos, segredos e compromissos sempre aparecem na resposta. Em consultas de teste, a resposta certa subiu no ranking: o MRR foi de 0,50 para 0,83.
+
 ## 2026-12-15 · v4.30.0 · Especificação mestra v6, incremento 30 (resumos em níveis)
 
 A obra agora se resume em níveis: cada cena e cada capítulo dizem o que aconteceu, o que mudou, quem ficou sabendo de quê e o que ficou pendente, sempre apontando o acontecimento original. Os arcos, os livros e a obra inteira são resumidos a partir desses resumos. Apagar as lembranças antigas não faz a história esquecer nenhum fato: a continuidade vem do registro dos acontecimentos.

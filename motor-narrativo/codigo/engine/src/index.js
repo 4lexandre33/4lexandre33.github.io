@@ -747,6 +747,7 @@ export { criarAgentes, planejarGOAP, personalidadeDe, ACOES_AGENTE, TRACOS, NECE
 export { criarNarrativa, buscarOrdem, pontuarSequencia, alvoTensao, PRECEDE, TENSAO_CENA, TENSAO_ARCO, DIMENSOES_RITMO, TRANSFORMA } from './narrativa.js';
 export { criarGrafoCausal, criarCascata, TIPOS_LIGACAO } from './causal.js';
 export { resumirEventos, resumirCapitulo, consolidar, consolidarObra } from './consolidacao.js';
+export { criarRecuperacaoHibrida, expandir as expandirConsulta, mrr as mrrRecuperacao, calibrarPesos, PESOS_HIBRIDOS } from './recuperacao-hibrida.js';
 export { conjugar as conjugarPB, conjAntigo, plural, feminino, concordarAdj, contrairPrep, artigo as artigoPB, lematizar, trocarPessoa, registrarLemas, TEMPOS_VERBAIS } from './morfologia.js';
 export * as SX from './sintaxe.js';
 export { criarDiscurso, validarConectivo, relacaoEntre, juntar, refinarReferencia, RELACOES, CONECTIVOS } from './discurso.js';

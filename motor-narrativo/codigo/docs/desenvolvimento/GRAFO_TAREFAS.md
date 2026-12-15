@@ -143,7 +143,7 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 | ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
 |---|---|---|---|---|---|---|
 | P04-A | Memória hierárquica (15 camadas, contratos) | P1 | 12 | concluida | P02-B, P03-C, P04-A-01, P04-A-02, P04-A-03, P04-A-04, P04-A-05 | tests/integracao/memoria-camadas.test.js › as 15 camadas da seção 37 declaram função, retenção, recuperação e contrato; tests/integracao/memoria-camadas.test.js › a saída real das camadas do protagonista numa obra segue a forma declarada |
-| P04-B | Recuperação associativa híbrida (léxica, semântica, causal) | P1 | 16 | pendente | P02-F, P03-F, P01-BUG-011, P04-B-01, P04-B-02, P04-B-03, P04-B-04, P04-B-05 | — |
+| P04-B | Recuperação associativa híbrida (léxica, semântica, causal) | P1 | 16 | concluida | P02-F, P03-F, P01-BUG-011, P04-B-01, P04-B-02, P04-B-03, P04-B-04, P04-B-05 | tests/adversariais/defeitos-v4.test.js › BUG-011 promessa antiga pendente é recuperada mesmo velha; tests/integracao/recuperacao-hibrida.test.js › expansão por sinônimos e hiperônimos do OpenWordNet-PT; tests/integracao/recuperacao-hibrida.test.js › recuperação por entidade, predicado e papel temático; tests/integracao/recuperacao-hibrida.test.js › propagação de ativação no grafo causal; tests/integracao/recuperacao-hibrida.test.js › fusão híbrida calibrada; tests/integracao/recuperacao-hibrida.test.js › canais obrigatórios: compromissos, prazos, promessas, segredos |
 | P04-C | Consolidação em níveis (cena → obra) | P1 | 8 | concluida | P04-A, P04-C-01, P04-C-02, P04-C-03 | tests/integracao/consolidacao.test.js › resumo estruturado por cena e capítulo; tests/integracao/consolidacao.test.js › consolidação em arco, saga e obra; tests/integracao/consolidacao.test.js › resumo não substitui fato necessário à continuidade |
 | P04-D | Epistemologia completa (fonte, evidência, confiança) | P1 | 13 | concluida | P01-F, P04-A, P01-BUG-021, P04-D-01, P04-D-02, P04-D-03, P04-D-04 | tests/integracao/epistemologia.test.js › numa obra, nenhuma fala usa fato que o falante não tem (e as falas com fato existem) |
 | P04-E | Memória do leitor | P1 | 8 | pendente | P04-C, P04-E-01, P04-E-02, P04-E-03 | — |
@@ -152,11 +152,11 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P04-A-03 | memória prospectiva (intenções futuras) | P1 | 3 | concluida | P02-B, P03-C | tests/integracao/memoria-camadas.test.js › a intenção com gatilho dispara só no contexto certo; tests/integracao/memoria-camadas.test.js › não envelhece antes do prazo e vence depois dele |
 | P04-A-04 | memória procedural (como fazer) | P1 | 2 | concluida | P02-B, P03-C | tests/integracao/memoria-camadas.test.js › a habilidade praticada reduz o custo do operador; tests/integracao/memoria-camadas.test.js › esquecimento lento: sem prática o domínio cai devagar (metade em 120 capítulos), nunca de uma vez |
 | P04-A-05 | esquecimento psicológico sem apagar a realidade | P1 | 2 | concluida | P02-B, P03-C | tests/integracao/memoria-camadas.test.js › o personagem esquece; o núcleo e os registros de continuidade mantêm o fato |
-| P04-B-01 | expansão por sinônimos e hiperônimos do OpenWordNet-PT | P1 | 3 | pendente | P02-F, P03-F | — |
-| P04-B-02 | recuperação por entidade, predicado e papel temático | P1 | 3 | pendente | P02-F, P03-F | — |
-| P04-B-03 | propagação de ativação no grafo causal | P1 | 3 | pendente | P02-F, P03-F | — |
-| P04-B-04 | fusão híbrida calibrada | P1 | 3 | pendente | P02-F, P03-F, P04-B-01, P04-B-02, P04-B-03 | — |
-| P04-B-05 | canais obrigatórios: compromissos, prazos, promessas, segredos | P1 | 2 | pendente | P02-F, P03-F | — |
+| P04-B-01 | expansão por sinônimos e hiperônimos do OpenWordNet-PT | P1 | 3 | concluida | P02-F, P03-F | tests/integracao/recuperacao-hibrida.test.js › expansão por sinônimos e hiperônimos do OpenWordNet-PT |
+| P04-B-02 | recuperação por entidade, predicado e papel temático | P1 | 3 | concluida | P02-F, P03-F | tests/integracao/recuperacao-hibrida.test.js › recuperação por entidade, predicado e papel temático |
+| P04-B-03 | propagação de ativação no grafo causal | P1 | 3 | concluida | P02-F, P03-F | tests/integracao/recuperacao-hibrida.test.js › propagação de ativação no grafo causal |
+| P04-B-04 | fusão híbrida calibrada | P1 | 3 | concluida | P02-F, P03-F, P04-B-01, P04-B-02, P04-B-03 | tests/integracao/recuperacao-hibrida.test.js › fusão híbrida calibrada |
+| P04-B-05 | canais obrigatórios: compromissos, prazos, promessas, segredos | P1 | 2 | concluida | P02-F, P03-F | tests/integracao/recuperacao-hibrida.test.js › canais obrigatórios: compromissos, prazos, promessas, segredos |
 | P04-C-01 | resumo estruturado por cena e capítulo | P1 | 3 | concluida | P04-A | tests/integracao/consolidacao.test.js › resumo estruturado por cena e capítulo |
 | P04-C-02 | consolidação em arco, saga e obra | P1 | 3 | concluida | P04-A, P04-C-01 | tests/integracao/consolidacao.test.js › consolidação em arco, saga e obra |
 | P04-C-03 | resumo não substitui fato necessário à continuidade | P1 | 2 | concluida | P04-A, P04-C-02 | tests/integracao/consolidacao.test.js › resumo não substitui fato necessário à continuidade |
@@ -517,29 +517,6 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
   - aceita quando: nota nova e multidimensional não pioram; custos registrados
   - teste: `tests/integracao/fluxo-invertido.test.js › A/B da inversão contra o fluxo atual`
   - depende de: P03-C, P03-D, P03-E, P03-F, P03-G-03
-
-## P04-B · Recuperação associativa híbrida (léxica, semântica, causal)
-
-- **P04-B-01** expansão por sinônimos e hiperônimos do OpenWordNet-PT _(pendente, P1, complexidade 3)_
-  - aceita quando: consulta "arma" recupera episódio com "espada"; profundidade e orçamento limitados
-  - teste: `tests/integracao/recuperacao-hibrida.test.js › expansão por sinônimos e hiperônimos do OpenWordNet-PT`
-  - depende de: P02-F, P03-F
-- **P04-B-02** recuperação por entidade, predicado e papel temático _(pendente, P1, complexidade 3)_
-  - aceita quando: consulta estruturada (quem deu o quê a quem) recupera sem palavra em comum
-  - teste: `tests/integracao/recuperacao-hibrida.test.js › recuperação por entidade, predicado e papel temático`
-  - depende de: P02-F, P03-F
-- **P04-B-03** propagação de ativação no grafo causal _(pendente, P1, complexidade 3)_
-  - aceita quando: causa distante de um evento recuperado entra no conjunto; limite de passos
-  - teste: `tests/integracao/recuperacao-hibrida.test.js › propagação de ativação no grafo causal`
-  - depende de: P02-F, P03-F
-- **P04-B-04** fusão híbrida calibrada _(pendente, P1, complexidade 3)_
-  - aceita quando: pesos normalizados e calibrados com consultas rotuladas; MRR melhor que só léxico
-  - teste: `tests/integracao/recuperacao-hibrida.test.js › fusão híbrida calibrada`
-  - depende de: P02-F, P03-F, P04-B-01, P04-B-02, P04-B-03
-- **P04-B-05** canais obrigatórios: compromissos, prazos, promessas, segredos _(pendente, P1, complexidade 2)_
-  - aceita quando: nunca dependem do ranking; aparecem mesmo com nota lexical zero
-  - teste: `tests/integracao/recuperacao-hibrida.test.js › canais obrigatórios: compromissos, prazos, promessas, segredos`
-  - depende de: P02-F, P03-F
 
 ## P04-E · Memória do leitor
 

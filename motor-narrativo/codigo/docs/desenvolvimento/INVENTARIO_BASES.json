@@ -127,6 +127,7 @@
    },
    "usadaPor": [
     "engine/src/lexico-grande.js",
+    "engine/src/recuperacao-hibrida.js",
     "tools/avaliar-camadas.mjs",
     "tools/avaliar.mjs",
     "tools/build-site.mjs",

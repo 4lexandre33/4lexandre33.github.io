@@ -433,6 +433,8 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
     efeitosDe: (id) => { const ids = [...(frio?.ler('icausa', id) || []), ...(idxCausa.get(id) || [])]; return ids.map((x) => evPorId.get(x) || frio?.ler('ev', x)).filter(Boolean); },
     pendencias: C_pend,
     indicesPersistentes: () => !!frio,
+    // v4.31 · P04-B-02: procura sem criar — chave de personagem, id ou nome exato
+    acharEntidade: (v) => { if (v == null) return null; const t = String(v); if (t.startsWith('ent_')) return entidades.has(t) ? t : null; const k = porChave.get('pers:' + t); if (k) return k; for (const e of entidades.values()) if (e.nome === t) return e.id; return null; }, capAtual: () => instanteAtual.cap ?? 0,
     // v4.29 · P15-F-02: retrato do mundo para o inspetor — cada personagem (lugar, vivo, ferido, o que carrega, estado) e as pendências
     retrato: (ids = null) => ({ instante: { ...instanteAtual }, personagens: (ids ? ids.map((k) => entidades.get(porChave.get('pers:' + k))).filter(Boolean) : [...entidades.values()].filter((e) => e.classe === 'personagem').slice(0, 24)).map((e) => ({ id: e.id, nome: e.nome, lugar: E.local[e.id] ? nomeDe(E.local[e.id]) : null, vivo: E.fisico[e.id]?.vivo !== false, ferido: !!E.fisico[e.id]?.ferido, carrega: Object.entries(E.posse).filter(([, d]) => d === e.id).map(([o]) => nomeDe(o)).slice(0, 8), estado: Object.fromEntries(Object.entries(E.estado[e.id] || {}).filter(([, v]) => typeof v !== 'object').slice(0, 8)) })),
       pendencias: (({ promessas, prazos, segredos }) => ({ promessas: promessas.map((x) => x.nome), prazos: prazos.map((x) => x.descricao || x.id), segredos: segredos.length }))(C_pend()), eventos: baseLog + log.length }),
