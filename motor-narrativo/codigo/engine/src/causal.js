@@ -168,14 +168,20 @@ export function criarGrafoCausal(nucleo, { semPoda = false } = {}) {
  * ctx: o que a obra expõe às regras (personagens, agentes, enredo…). As consequências aplicadas viram eventos
  * 'consequencia' no núcleo, com a causa e o papel = id da regra, e passam de novo pelas regras (profundidade + 1).
  */
+/** v4.32 · P06-D: dimensões de consequência (seção 58) e o que desfaz cada tipo de gatilho (P06-D-02). */
+export const DIMENSOES = ['fisica', 'emocional', 'psicologica', 'relacional', 'social', 'economica', 'politica', 'informacional', 'temporal', 'narrativa'];
+const DESFAZ = { ferir: [['curar', 'paciente']], mentir: [['desmentir', 'fato']], pegar: [['largar', 'objeto']], emprestar: [['devolver', 'objeto']], acender: [['apagar', 'objeto']], abrir: [['fechar', 'objeto']], guardar: [['retirar', 'objeto']], guardar_segredo: [['saber', 'fato']] };
+export const desfaz = (gat, e) => !!gat && (DESFAZ[gat.tipo] || []).some(([t, papel]) => e.tipo === t && e.papeis?.[papel] != null && e.papeis[papel] === gat.papeis?.[papel] && e.seq > gat.seq);
 export function criarCascata({ nucleo, regras, ctx, rnd, profundidadeMax = 3, porGatilho = 3, porCapitulo = 8, janelaDedup = 3 }) {
-  let lidos = 0; const pendentes = []; const aplicadas = []; const APC = { n: 0, porRegra: {}, porProf: {} }; const bloqueadas = { profundidade: 0, duplicada: 0, ciclo: 0, limite: 0 }; const narrar = [];
+  let lidos = 0; const pendentes = []; const aplicadas = []; const APC = { n: 0, porRegra: {}, porProf: {} }; const bloqueadas = { profundidade: 0, duplicada: 0, ciclo: 0, limite: 0, cancelada: 0 }; const narrar = []; const canceladas = []; const porDimensao = {};
   const linhagem = new Map(); // evento → { prof, regras: Set }
   const dedup = new Map(); // regra|alvo → cap
   function observar(cap) {
     const evs = nucleo.eventos;
     for (; lidos < evs.length; lidos++) {
       const e = evs[lidos]; const lin = linhagem.get(e.id) || { prof: 0, regras: new Set() }; linhagem.delete(e.id); let n = 0; // v4.18 · BUG-031: a linhagem só é lida quando o evento é observado
+      // v4.32 · P06-D-02: o evento desfaz o gatilho de uma consequência ainda pendente? (curar o ferido, desmentir a mentira…)
+      for (let i = pendentes.length - 1; i >= 0; i--) { const p = pendentes[i]; if (p.regra.cancelavel === false) continue; const g = p.gat || null; if (g && desfaz(g, e)) { pendentes.splice(i, 1); bloqueadas.cancelada++; canceladas.push({ regra: p.regra.id, alvo: p.alvo, gatilho: p.gatilho, desfeitoPor: e.id, cap, motivo: `${e.tipo} desfez ${g.tipo}` }); if (canceladas.length > 50) canceladas.shift(); } }
       for (const r of regras) {
         let alvo; try { alvo = r.quando(e, ctx); } catch { alvo = null; } if (alvo == null || alvo === false) continue;
         if (lin.prof >= profundidadeMax) { bloqueadas.profundidade++; continue; }
@@ -183,7 +189,7 @@ export function criarCascata({ nucleo, regras, ctx, rnd, profundidadeMax = 3, po
         const chave = `${r.id}|${alvo}`; if (dedup.has(chave) && cap - dedup.get(chave) < janelaDedup) { bloqueadas.duplicada++; continue; }
         if (++n > porGatilho) { bloqueadas.limite++; continue; }
         if (r.prob != null && rnd() >= r.prob) continue;
-        dedup.set(chave, cap); pendentes.push({ regra: r, alvo, gatilho: e.id, prof: lin.prof + 1, regras: new Set([...lin.regras, r.id]), em: cap + (r.atraso || 0), desde: cap });
+        dedup.set(chave, cap); pendentes.push({ regra: r, alvo, gatilho: e.id, gat: DESFAZ[e.tipo] ? { tipo: e.tipo, seq: e.seq, papeis: { ...e.papeis } } : null, prof: lin.prof + 1, regras: new Set([...lin.regras, r.id]), em: cap + (r.atraso || 0), desde: cap });
       }
     }
   }
@@ -191,14 +197,18 @@ export function criarCascata({ nucleo, regras, ctx, rnd, profundidadeMax = 3, po
   function aplicar(cap) {
     observar(cap); let n = 0;
     for (let guarda = 0; guarda < 4; guarda++) {
-      const vence = pendentes.filter((p) => p.em <= cap); if (!vence.length) break;
+      const vence = pendentes.filter((p) => p.em <= cap).map((p, i) => [p, i]).sort((a, b) => (b[0].regra.prioridade || 0) - (a[0].regra.prioridade || 0) || a[1] - b[1]).map(([p]) => p); if (!vence.length) break; // v4.32 · P06-D-02: prioridade (empate: ordem de chegada)
       for (const p of vence) {
         pendentes.splice(pendentes.indexOf(p), 1);
         if (n >= porCapitulo) { bloqueadas.limite++; continue; }
         let r = null; try { r = p.regra.efeito(ctx, p.alvo, p, cap) || {}; } catch (err) { r = { erro: String(err.message || err) }; }
         if (r.cancelar) continue;
         n++;
-        const evId = nucleo.emitir('consequencia', { agente: r.agente ?? (ctx.ehPersonagem?.(p.alvo) ? p.alvo : null), papel: p.regra.id }, { intencao: r.descricao || p.regra.descricao || p.regra.id, causas: [p.gatilho], fonte: 'cascata' });
+        const dim = r.dimensao || p.regra.dimensao || null;
+        const evId = nucleo.emitir('consequencia', { agente: r.agente ?? (ctx.ehPersonagem?.(p.alvo) ? p.alvo : null), papel: p.regra.id, ...(dim ? { dimensao: dim } : {}) }, { intencao: r.descricao || p.regra.descricao || p.regra.id, causas: [p.gatilho], fonte: 'cascata' });
+        // v4.32 · P06-D-01: a consequência muda o mundo em sua dimensão — eventos concretos (ferir, mudar_relacao, saber…) com a consequência como causa
+        if (evId && Array.isArray(r.emitir)) for (const x of r.emitir) { const id2 = nucleo.emitir(x.tipo, x.papeis || {}, { causas: [evId], fonte: 'cascata', intencao: x.intencao || r.descricao || p.regra.id, ...(x.testemunhas ? { testemunhas: x.testemunhas } : {}) }); if (id2) linhagem.set(id2, { prof: p.prof, regras: p.regras }); }
+        if (dim) porDimensao[dim] = (porDimensao[dim] || 0) + 1;
         const ev = evId ? { id: evId } : null;
         if (ev) linhagem.set(ev.id, { prof: p.prof, regras: p.regras });
         aplicadas.push({ cap, regra: p.regra.id, descricao: r.descricao || p.regra.descricao, alvo: p.alvo, prof: p.prof, gatilho: p.gatilho, evento: ev?.id || null, adiada: cap - p.desde }); APC.n++; APC.porRegra[p.regra.id] = (APC.porRegra[p.regra.id] || 0) + 1; APC.porProf[p.prof] = (APC.porProf[p.prof] || 0) + 1; if (aplicadas.length > 40) aplicadas.splice(0, aplicadas.length - 15); // v4.18 · BUG-031: contagens + as últimas
@@ -212,7 +222,7 @@ export function criarCascata({ nucleo, regras, ctx, rnd, profundidadeMax = 3, po
   const proximaNarracao = (cap) => { const i = narrar.findIndex((x) => x.cap <= cap); return i < 0 ? null : narrar.splice(i, 1)[0]; };
   function exportar() {
     const porRegra = { ...APC.porRegra };
-    return { aplicadas: APC.n, porRegra, porProfundidade: { ...APC.porProf }, bloqueadas, pendentes: pendentes.length, ultimas: aplicadas.slice(-15) };
+    return { aplicadas: APC.n, porRegra, porProfundidade: { ...APC.porProf }, bloqueadas, pendentes: pendentes.length, ultimas: aplicadas.slice(-15), porDimensao: { ...porDimensao }, canceladas: canceladas.slice(-10) };
   }
-  return exporEstado({ observar, aplicar, proximaNarracao, exportar, futurasDe, aplicadas, pendentes, bloqueadas }, { pendentes, aplicadas, APC, bloqueadas, narrar, linhagem, dedup }, { lidos: [() => lidos, (x) => { lidos = x; }] });
+  return exporEstado({ observar, aplicar, proximaNarracao, exportar, futurasDe, aplicadas, pendentes, bloqueadas }, { pendentes, aplicadas, APC, bloqueadas, narrar, linhagem, dedup, canceladas, porDimensao }, { lidos: [() => lidos, (x) => { lidos = x; }] });
 }

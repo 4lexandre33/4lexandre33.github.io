@@ -1,10 +1,10 @@
 {
- "gerado": "2026-12-15T15:52:17.417Z",
+ "gerado": "2026-12-15T16:27:53.914Z",
  "totais": {
   "modulos": 88,
-  "linhas": 20241,
-  "kb": 1725,
-  "obraKB": 220,
+  "linhas": 20251,
+  "kb": 1728,
+  "obraKB": 220.2,
   "naGeracao": 52,
   "foraDaGeracao": [
    "analiseobra.js",
@@ -299,9 +299,9 @@
    "exposto": true
   },
   "causal.js": {
-   "linhas": 219,
-   "kb": 22.8,
-   "exportacoes": 3,
+   "linhas": 229,
+   "kb": 25.1,
+   "exportacoes": 5,
    "imports": [
     "serializacao.js"
    ],
@@ -311,7 +311,7 @@
     "obra.js"
    ],
    "responsabilidade": "Fase 5 · grafo causal e consequências em cascata (seções 30 e 31 da especificação v4).",
-   "mencoesTeste": 2,
+   "mencoesTeste": 3,
    "naGeracao": true,
    "exposto": true
   },
@@ -790,7 +790,7 @@
   },
   "index.js": {
    "linhas": 783,
-   "kb": 43.1,
+   "kb": 43.2,
    "exportacoes": 9,
    "imports": [
     "intencoes.js",
@@ -1201,7 +1201,7 @@
   },
   "obra.js": {
    "linhas": 1643,
-   "kb": 220,
+   "kb": 220.2,
    "exportacoes": 6,
    "imports": [
     "escritor.js",

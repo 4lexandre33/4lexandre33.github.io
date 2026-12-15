@@ -6,12 +6,12 @@ Gerada por `tools/desenvolvimento/inventario.mjs` e `gerar-relatorios.mjs`.
 
 | Indicador | Auditoria anterior | Agora |
 |---|---:|---:|
-| Módulos JavaScript | — | 87 |
-| Linhas dos módulos | 16.650 | 20.098 |
+| Módulos JavaScript | — | 88 |
+| Linhas dos módulos | 16.650 | 20.241 |
 | Tamanho de obra.js | 175 KB | 220 KB |
 | Módulos no caminho da geração (alcançáveis de obra.js) | — | 52 |
 
-Módulos fora do caminho da geração (usados pela análise de texto do site, pela API ou sem uso): analiseobra.js, armazenamento.js, biblioteca.js, camadas.js, casar.js, catalogo.js, classes.js, combinacoes.js, conjugar.js, continuidade.js, contratos.js, correferencia.js, detectores/index.js, emocoes.js, entidades.js, estrutura.js, eventos.js, index.js, inferencia.js, intencoes.js, leitorseres.js, lexico-grande.js, lexico.js, memoria-contratos.js, observabilidade.js, personagens.js, planejador.js, preprocessar.js, re.js, registro.js, schema.js, segmentar.js, sentido.js, sugestoes.js, taxonomia3.js.
+Módulos fora do caminho da geração (usados pela análise de texto do site, pela API ou sem uso): analiseobra.js, armazenamento.js, biblioteca.js, camadas.js, casar.js, catalogo.js, classes.js, combinacoes.js, conjugar.js, continuidade.js, contratos.js, correferencia.js, detectores/index.js, emocoes.js, entidades.js, estrutura.js, eventos.js, index.js, inferencia.js, intencoes.js, leitorseres.js, lexico-grande.js, lexico.js, memoria-contratos.js, observabilidade.js, personagens.js, planejador.js, preprocessar.js, re.js, recuperacao-hibrida.js, registro.js, schema.js, segmentar.js, sentido.js, sugestoes.js, taxonomia3.js.
 
 ## Módulos
 
@@ -21,15 +21,15 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | camadas.js | 1519 | 105.4 | 12 | 2 | não | Norma C · reconhecimento das 5 camadas da narrativa. |
 | prosa.js | 915 | 62 | 29 | 6 | sim | Motor narrativo — v1.7 · Gramática de frase (prosa composicional). |
 | escritor.js | 818 | 60.9 | 18 | 3 | sim | Escritor determinístico: da ficha à história. |
-| index.js | 782 | 43 | 9 | 0 | não | T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional. |
-| lexico-grande.js | 675 | 35.5 | 27 | 10 | não | Léxico grande: mais de 300 mil verbetes do português com classe gramatical e categoria de sentido. |
+| index.js | 783 | 43.1 | 9 | 0 | não | T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional. |
+| lexico-grande.js | 675 | 35.5 | 27 | 11 | não | Léxico grande: mais de 300 mil verbetes do português com classe gramatical e categoria de sentido. |
 | agentes.js | 574 | 52 | 7 | 4 | sim | Fase 4 · agentes (seções 19–26 da especificação v4). |
 | mundo.js | 566 | 50.6 | 14 | 4 | sim | Motor narrativo — v2.1 · O mundo como banco de dados (Parte 25). |
 | eventos.js | 509 | 29.3 | 3 | 1 | não | E1–E9 · Acontecimentos (eventos) da história. |
 | biblioteca.js | 475 | 32.9 | 2 | 3 | não | L1–L9 · Biblioteca de palavras por função e subtipo. |
-| nucleo.js | 471 | 58.5 | 13 | 7 | sim | Fase 2 da especificação v4 · núcleo semântico. |
+| nucleo.js | 473 | 58.9 | 13 | 7 | sim | Fase 2 da especificação v4 · núcleo semântico. |
 | camadas-dados.js | 436 | 38.6 | 30 | 4 | sim | Norma C · tabelas das 5 camadas da narrativa. |
-| memoria.js | 418 | 38.6 | 9 | 4 | sim | Fase 3 da especificação v4 · memória hierárquica, recuperação por relevância, consolidação, epistemologia e |
+| memoria.js | 420 | 38.9 | 9 | 4 | sim | Fase 3 da especificação v4 · memória hierárquica, recuperação por relevância, consolidação, epistemologia e |
 | enredo.js | 374 | 37.2 | 2 | 4 | sim | Motor narrativo — v1.8 · Enredo por objetivos (piloto Jujutsu). |
 | afeto.js | 334 | 24.6 | 7 | 3 | sim | Afeto — emoção, humor e temperamento de cada personagem (Parte 23, faixa 159). |
 | sugestoes.js | 321 | 19 | 3 | 1 | não | Sugestões durante a escrita, por regra (sem IA, instantâneas). |
@@ -62,6 +62,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | objetivos.js | 152 | 11 | 6 | 4 | sim | Motor narrativo — v1.8 · Objetivos (o que cada um quer, precisa, prometeu) e o ciclo de vida deles. |
 | discurso.js | 145 | 11 | 8 | 4 | sim | Fase 6 · planejador de discurso e correferência (seções 37 e 40). |
 | motivos.js | 139 | 12.4 | 4 | 5 | sim | Motivos — do abstrato ao concreto (Parte 23, faixas 153–155). |
+| recuperacao-hibrida.js | 138 | 9.4 | 5 | 1 | não | Motor narrativo — v4.31 · P04-B: recuperação associativa híbrida (léxica, semântica, estrutural e causal). |
 | aprendizado.js | 137 | 10.7 | 14 | 2 | sim | Motor narrativo — v4.0 · Aprendizado por feedback (Fase 8, seção 52). |
 | criatividade.js | 130 | 9.8 | 10 | 3 | sim | Motor narrativo — v4.0 · Criatividade combinatória e conteúdo novo (Fase 8, seções 55 e 56). |
 | multiverso.js | 130 | 10.5 | 7 | 3 | sim | Motor narrativo — v4.0 · Multiverso e fidelidade canônica (Fase 8, seções 62 e 63). |
@@ -151,7 +152,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | P06-A | HTN hierárquico com horizonte móvel | parcial | pendente |
 | P06-B | Intenção autoral × intenção do personagem (IPOCL) | inexistente | pendente |
 | P06-C | Grafo causal completo | parcial | concluida |
-| P06-D | Consequências em cascata | parcial | pendente |
+| P06-D | Consequências em cascata | parcial | concluida |
 | P06-E | Replanejamento autônomo | parcial | pendente |
 | P06-F | Contratos de cena e beats | parcial | pendente |
 | P07-A | Arcos hierárquicos e fractais | parcial | pendente |

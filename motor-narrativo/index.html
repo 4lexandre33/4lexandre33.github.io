@@ -473,6 +473,7 @@ var MotorNarrativo = (() => {
     DETECTORES: () => DETECTORES,
     DIMENSAO_DO_CRITICO: () => DIMENSAO_DO_CRITICO,
     DIMENSOES: () => DIMENSOES,
+    DIMENSOES_CONSEQUENCIA: () => DIMENSOES2,
     DIMENSOES_RITMO: () => DIMENSOES_RITMO,
     DISCURSO: () => DISCURSO,
     DURABILIDADE: () => DURABILIDADE,
@@ -3113,7 +3114,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.31.0";
+  var VERSAO = "4.32.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -18587,9 +18588,11 @@ N11.extincao 0.5: sumir desaparecer
   // engine/src/causal.js
   var causal_exports = {};
   __export(causal_exports, {
+    DIMENSOES: () => DIMENSOES2,
     TIPOS_LIGACAO: () => TIPOS_LIGACAO,
     criarCascata: () => criarCascata,
-    criarGrafoCausal: () => criarGrafoCausal
+    criarGrafoCausal: () => criarGrafoCausal,
+    desfaz: () => desfaz
   });
   var POR_QUE = /* @__PURE__ */ new Set(["causa", "motivacao", "condicao_necessaria", "condicao_suficiente", "consequencia", "explicativa", "dependencia", "evidencia", "intencao"]);
   var TIPOS_LIGACAO = { causa: "por que", motivacao: "por que", condicao_necessaria: "por que", condicao_suficiente: "por que", consequencia: "por que", explicativa: "por que", dependencia: "por que", evidencia: "por que", intencao: "por que", correlacao: "não causal", coincidencia: "não causal", antecedencia: "não causal" };
@@ -18853,13 +18856,18 @@ N11.extincao 0.5: sumir desaparecer
       lidos = x;
     }] });
   }
+  var DIMENSOES2 = ["fisica", "emocional", "psicologica", "relacional", "social", "economica", "politica", "informacional", "temporal", "narrativa"];
+  var DESFAZ = { ferir: [["curar", "paciente"]], mentir: [["desmentir", "fato"]], pegar: [["largar", "objeto"]], emprestar: [["devolver", "objeto"]], acender: [["apagar", "objeto"]], abrir: [["fechar", "objeto"]], guardar: [["retirar", "objeto"]], guardar_segredo: [["saber", "fato"]] };
+  var desfaz = (gat, e) => !!gat && (DESFAZ[gat.tipo] || []).some(([t2, papel]) => e.tipo === t2 && e.papeis?.[papel] != null && e.papeis[papel] === gat.papeis?.[papel] && e.seq > gat.seq);
   function criarCascata({ nucleo, regras, ctx, rnd, profundidadeMax = 3, porGatilho = 3, porCapitulo = 8, janelaDedup = 3 }) {
     let lidos = 0;
     const pendentes = [];
     const aplicadas = [];
     const APC = { n: 0, porRegra: {}, porProf: {} };
-    const bloqueadas = { profundidade: 0, duplicada: 0, ciclo: 0, limite: 0 };
+    const bloqueadas = { profundidade: 0, duplicada: 0, ciclo: 0, limite: 0, cancelada: 0 };
     const narrar = [];
+    const canceladas = [];
+    const porDimensao = {};
     const linhagem2 = /* @__PURE__ */ new Map();
     const dedup = /* @__PURE__ */ new Map();
     function observar(cap6) {
@@ -18869,6 +18877,17 @@ N11.extincao 0.5: sumir desaparecer
         const lin = linhagem2.get(e.id) || { prof: 0, regras: /* @__PURE__ */ new Set() };
         linhagem2.delete(e.id);
         let n = 0;
+        for (let i = pendentes.length - 1; i >= 0; i--) {
+          const p = pendentes[i];
+          if (p.regra.cancelavel === false) continue;
+          const g = p.gat || null;
+          if (g && desfaz(g, e)) {
+            pendentes.splice(i, 1);
+            bloqueadas.cancelada++;
+            canceladas.push({ regra: p.regra.id, alvo: p.alvo, gatilho: p.gatilho, desfeitoPor: e.id, cap: cap6, motivo: `${e.tipo} desfez ${g.tipo}` });
+            if (canceladas.length > 50) canceladas.shift();
+          }
+        }
         for (const r of regras) {
           let alvo;
           try {
@@ -18896,7 +18915,7 @@ N11.extincao 0.5: sumir desaparecer
           }
           if (r.prob != null && rnd() >= r.prob) continue;
           dedup.set(chave4, cap6);
-          pendentes.push({ regra: r, alvo, gatilho: e.id, prof: lin.prof + 1, regras: /* @__PURE__ */ new Set([...lin.regras, r.id]), em: cap6 + (r.atraso || 0), desde: cap6 });
+          pendentes.push({ regra: r, alvo, gatilho: e.id, gat: DESFAZ[e.tipo] ? { tipo: e.tipo, seq: e.seq, papeis: { ...e.papeis } } : null, prof: lin.prof + 1, regras: /* @__PURE__ */ new Set([...lin.regras, r.id]), em: cap6 + (r.atraso || 0), desde: cap6 });
         }
       }
     }
@@ -18904,7 +18923,7 @@ N11.extincao 0.5: sumir desaparecer
       observar(cap6);
       let n = 0;
       for (let guarda = 0; guarda < 4; guarda++) {
-        const vence = pendentes.filter((p) => p.em <= cap6);
+        const vence = pendentes.filter((p) => p.em <= cap6).map((p, i) => [p, i]).sort((a, b) => (b[0].regra.prioridade || 0) - (a[0].regra.prioridade || 0) || a[1] - b[1]).map(([p]) => p);
         if (!vence.length) break;
         for (const p of vence) {
           pendentes.splice(pendentes.indexOf(p), 1);
@@ -18920,7 +18939,13 @@ N11.extincao 0.5: sumir desaparecer
           }
           if (r.cancelar) continue;
           n++;
-          const evId = nucleo.emitir("consequencia", { agente: r.agente ?? (ctx.ehPersonagem?.(p.alvo) ? p.alvo : null), papel: p.regra.id }, { intencao: r.descricao || p.regra.descricao || p.regra.id, causas: [p.gatilho], fonte: "cascata" });
+          const dim = r.dimensao || p.regra.dimensao || null;
+          const evId = nucleo.emitir("consequencia", { agente: r.agente ?? (ctx.ehPersonagem?.(p.alvo) ? p.alvo : null), papel: p.regra.id, ...dim ? { dimensao: dim } : {} }, { intencao: r.descricao || p.regra.descricao || p.regra.id, causas: [p.gatilho], fonte: "cascata" });
+          if (evId && Array.isArray(r.emitir)) for (const x of r.emitir) {
+            const id2 = nucleo.emitir(x.tipo, x.papeis || {}, { causas: [evId], fonte: "cascata", intencao: x.intencao || r.descricao || p.regra.id, ...x.testemunhas ? { testemunhas: x.testemunhas } : {} });
+            if (id2) linhagem2.set(id2, { prof: p.prof, regras: p.regras });
+          }
+          if (dim) porDimensao[dim] = (porDimensao[dim] || 0) + 1;
           const ev = evId ? { id: evId } : null;
           if (ev) linhagem2.set(ev.id, { prof: p.prof, regras: p.regras });
           aplicadas.push({ cap: cap6, regra: p.regra.id, descricao: r.descricao || p.regra.descricao, alvo: p.alvo, prof: p.prof, gatilho: p.gatilho, evento: ev?.id || null, adiada: cap6 - p.desde });
@@ -18953,9 +18978,9 @@ N11.extincao 0.5: sumir desaparecer
     };
     function exportar() {
       const porRegra = { ...APC.porRegra };
-      return { aplicadas: APC.n, porRegra, porProfundidade: { ...APC.porProf }, bloqueadas, pendentes: pendentes.length, ultimas: aplicadas.slice(-15) };
+      return { aplicadas: APC.n, porRegra, porProfundidade: { ...APC.porProf }, bloqueadas, pendentes: pendentes.length, ultimas: aplicadas.slice(-15), porDimensao: { ...porDimensao }, canceladas: canceladas.slice(-10) };
     }
-    return exporEstado({ observar, aplicar, proximaNarracao, exportar, futurasDe, aplicadas, pendentes, bloqueadas }, { pendentes, aplicadas, APC, bloqueadas, narrar, linhagem: linhagem2, dedup }, { lidos: [() => lidos, (x) => {
+    return exporEstado({ observar, aplicar, proximaNarracao, exportar, futurasDe, aplicadas, pendentes, bloqueadas }, { pendentes, aplicadas, APC, bloqueadas, narrar, linhagem: linhagem2, dedup, canceladas, porDimensao }, { lidos: [() => lidos, (x) => {
       lidos = x;
     }] });
   }
@@ -22389,7 +22414,7 @@ N11.extincao 0.5: sumir desaparecer
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.31.0";
+  var VERSAO_CHECKPOINT = "4.32.0";
   var POS_RX = /(^|[^\p{L}])(sorri\p{L}*|riu|ria|riam|rindo|risada\p{L}*|alegr\p{L}*|feliz\p{L}*|content\p{L}*|aliviad\p{L}*|achou graça|quase riu|satisfeit\p{L}*|animad\p{L}*)(?![\p{L}])/iu;
   var NEG_RX = /(^|[^\p{L}])(chor\p{L}*|lágrima\p{L}*|desesper\p{L}*|trist\p{L}*|apavor\p{L}*|angústia|amargur\p{L}*)(?![\p{L}])/iu;
   var DOR_FERIDO = ["O ombro ainda latejava a cada movimento mais brusco.", "O ferimento repuxava quando ele esquecia e esticava o braço.", "Cada passo lembrava a luta: o corpo ainda não tinha perdoado.", "Doía para respirar fundo, e ele respirava raso de propósito.", "O curativo estava úmido de novo; ele fingiu não perceber."];
@@ -22799,6 +22824,7 @@ N11.extincao 0.5: sumir desaparecer
     const REGRAS_CASCATA = [
       {
         id: "tratamento",
+        dimensao: "fisica",
         atraso: 0,
         quando: (e) => e.tipo === "resolver_cena" && e.papeis.resultado === "naoEPior" && idDeEnt(e.agente) === "G" && P3.G.ferido ? "G" : null,
         efeito: (x, alvo, p, cap6) => {
@@ -22809,6 +22835,7 @@ N11.extincao 0.5: sumir desaparecer
       },
       {
         id: "reputacao",
+        dimensao: "social",
         atraso: 1,
         quando: (e) => e.tipo === "interferir" && ["boato", "apoio"].includes(e.papeis.tipo) ? "G" : null,
         efeito: () => {
@@ -22818,6 +22845,7 @@ N11.extincao 0.5: sumir desaparecer
       },
       {
         id: "pressao_conselho",
+        dimensao: "politica",
         atraso: 1,
         quando: (e) => e.tipo === "consequencia" && e.papeis.papel === "reputacao" && (E2.mundo.reputacao || 0) <= -2 && P3.X && P3.X.vivo !== false ? "X" : null,
         efeito: (x, alvo, p, cap6) => {
@@ -22829,6 +22857,7 @@ N11.extincao 0.5: sumir desaparecer
       },
       {
         id: "poder_visto",
+        dimensao: "informacional",
         atraso: 0,
         quando: (e) => {
           if (e.tipo !== "resolver_cena" || idDeEnt(e.agente) !== "G" || !["sim", "simMas"].includes(e.papeis.resultado)) return null;
@@ -22842,6 +22871,7 @@ N11.extincao 0.5: sumir desaparecer
       },
       {
         id: "investigacao_oponente",
+        dimensao: "informacional",
         atraso: 2,
         quando: (e) => e.tipo === "consequencia" && e.papeis.papel === "poder_visto" ? idDeEnt(e.agente) : null,
         efeito: (x, alvo) => {
@@ -22852,6 +22882,7 @@ N11.extincao 0.5: sumir desaparecer
       },
       {
         id: "adaptacao",
+        dimensao: "psicologica",
         atraso: 1,
         quando: (e) => e.tipo === "consequencia" && e.papeis.papel === "investigacao_oponente" ? idDeEnt(e.agente) : null,
         efeito: (x, alvo) => {
@@ -22862,6 +22893,7 @@ N11.extincao 0.5: sumir desaparecer
       },
       {
         id: "desconfianca",
+        dimensao: "relacional",
         atraso: 1,
         quando: (e) => e.tipo === "desmentir" ? cont.mentiras.find((m) => m.verdade === e.papeis.fato)?.id || null : null,
         efeito: (x, alvo) => {
@@ -22872,6 +22904,7 @@ N11.extincao 0.5: sumir desaparecer
       },
       {
         id: "ressentimento",
+        dimensao: "emocional",
         atraso: 1,
         quando: (e) => {
           if (e.tipo !== "objetivo" || !["frustrado", "quebrada"].includes(e.papeis.estado)) return null;
@@ -22887,6 +22920,7 @@ N11.extincao 0.5: sumir desaparecer
       },
       {
         id: "gratidao",
+        dimensao: "relacional",
         atraso: 0,
         quando: (e) => {
           const i = e.tipo === "curar" && e.agente ? idDeEnt(e.agente) : null;
@@ -22899,6 +22933,7 @@ N11.extincao 0.5: sumir desaparecer
       },
       {
         id: "rastros",
+        dimensao: "informacional",
         atraso: 1,
         quando: (e) => {
           if (e.tipo !== "saber" || idDeEnt(e.agente) !== "G") return null;
@@ -22914,6 +22949,7 @@ N11.extincao 0.5: sumir desaparecer
       },
       {
         id: "mandante_descoberto",
+        dimensao: "narrativa",
         atraso: 0,
         quando: (e) => e.tipo === "objetivo" && ["concluido", "cumprido"].includes(e.papeis.estado) && /quem pagou o assassino/.test(NUC.entidadePorId(e.papeis.objetivo)?.nome || "") && P3.X ? "X" : null,
         efeito: () => {
@@ -26467,7 +26503,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
 
   // engine/src/contratos.js
   var CLASSES_ENTIDADE = /* @__PURE__ */ new Set(["personagem", "lugar", "objeto", "objetivo", "fato", "grupo", "conceito"]);
-  var PAPEIS_TEMATICOS = /* @__PURE__ */ new Set(["agente", "paciente", "tema", "destinatario", "objeto", "recipiente", "local", "origem", "destino", "instrumento", "fato", "falso", "objetivo", "resultado", "estado", "delta", "valor", "papel", "campo", "alvo", "quem", "de", "para", "motivo", "descricao", "forca", "tipo", "escolhida", "descartada", "atributo", "custo", "preco", "horas", "grau", "evidencia", "recurso", "dia"]);
+  var PAPEIS_TEMATICOS = /* @__PURE__ */ new Set(["dimensao", "agente", "paciente", "tema", "destinatario", "objeto", "recipiente", "local", "origem", "destino", "instrumento", "fato", "falso", "objetivo", "resultado", "estado", "delta", "valor", "papel", "campo", "alvo", "quem", "de", "para", "motivo", "descricao", "forca", "tipo", "escolhida", "descartada", "atributo", "custo", "preco", "horas", "grau", "evidencia", "recurso", "dia"]);
   var MODALIDADES = /* @__PURE__ */ new Set(["fato", "crenca", "falso", "refutado", "possivel", "hipotese"]);
   var RX_ENT = /^ent_\d{5,}$/;
   var RX_EV = /^ev_\d{6,}$/;

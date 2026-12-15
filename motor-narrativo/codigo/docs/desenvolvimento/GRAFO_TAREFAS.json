@@ -2328,8 +2328,19 @@
       "estimativaComplexidade": 6
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/cascata.test.js › propagação de consequências em várias dimensões",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/cascata.test.js › deduplicação, prioridade, atraso e cancelamento",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P06-D",
       "fase": "P06",
       "titulo": "Consequências em cascata",
@@ -10876,8 +10887,14 @@
       "notas": "v4.28: grafo.perguntas(id) e obra.perguntar(id): por quê, quem, condições, objetivo, mudança (efeitos no mundo), efeitos imediatos (inclui os paginados, pelo índice causal) e consequências futuras (cascata: aplicadas, agendadas e possíveis pelas regras). Obra de 6 caps: 39 acontecimentos importantes, 36 com causa, 39 com objetivo, 23 com efeitos, 2 com consequência futura."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/cascata.test.js › propagação de consequências em várias dimensões",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P06-D-01",
       "fase": "P06",
       "titulo": "propagação de consequências em várias dimensões",
@@ -10908,11 +10925,18 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 3
+      "estimativaComplexidade": 3,
+      "notas": "v4.32: regra de cascata com dimensão (as 10 da seção 58) e efeito que muda o mundo: emitir [{ tipo, papeis }] vira eventos concretos (ferir, mudar_relacao, saber, mudar_estado…) com a consequência como causa e a mesma linhagem (profundidade e ciclo valem para eles). Teste: uma explosão → ferimento (física) → culpa (relacional) e notícia (informacional) → reputação (social), o mundo muda nas quatro e o grafo causal liga a reputação à explosão. As 11 regras da obra ganharam dimensão (só rótulo: texto idêntico em 40 caps); exportar().porDimensao."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/cascata.test.js › deduplicação, prioridade, atraso e cancelamento",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P06-D-02",
       "fase": "P06",
       "titulo": "deduplicação, prioridade, atraso e cancelamento",
@@ -10945,7 +10969,8 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 3
+      "estimativaComplexidade": 3,
+      "notas": "v4.32: além da deduplicação, do atraso e do controle de ciclo que já existiam: prioridade (regra.prioridade; empate na ordem de chegada) quando passa do limite por capítulo; cancelamento quando um evento posterior desfaz o gatilho antes de a consequência vencer (curar ← ferir, desmentir ← mentir, largar ← pegar, devolver ← emprestar, apagar ← acender, fechar ← abrir, retirar ← guardar, saber ← guardar_segredo; mesmo paciente/objeto/fato), com registro (canceladas, motivo). regra.cancelavel = false desliga. Nas regras atuais da obra nenhum gatilho é desfazível, então nada é cancelado (0 em 3 obras de 40 caps)."
     },
     {
       "estado": "pendente",

@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-15 · v4.32.0 · Especificação mestra v6, incremento 32 (consequências em cascata)
+
+Uma ação agora pode ter consequências em várias dimensões que mudam o mundo de verdade e se encadeiam: um ferimento leva à culpa, a notícia se espalha e a reputação cai. Uma consequência que ainda não aconteceu é cancelada se a causa for desfeita antes, por exemplo quando o ferido é curado, e o motivo fica registrado.
+
 ## 2026-12-15 · v4.31.0 · Especificação mestra v6, incremento 31 (recuperação híbrida)
 
 A memória da obra agora pode ser consultada de outras formas além da palavra exata: por sinônimos e palavras mais gerais ou mais específicas, por quem fez o quê a quem e pelas causas de um acontecimento. Promessas, prazos, segredos e compromissos sempre aparecem na resposta. Em consultas de teste, a resposta certa subiu no ranking: o MRR foi de 0,50 para 0,83.

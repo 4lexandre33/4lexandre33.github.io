@@ -217,7 +217,7 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P06-A | HTN hierárquico com horizonte móvel | P1 | 10 | pendente | P05-B, P06-A-01, P06-A-02, P06-A-03 | — |
 | P06-B | Intenção autoral × intenção do personagem (IPOCL) | P1 | 7 | pendente | P05-B, P06-A, P06-B-01, P06-B-02 | — |
 | P06-C | Grafo causal completo | P1 | 6 | concluida | P03-F, P06-C-01, P06-C-02 | tests/integracao/grafo-causal.test.js › tipos de ligação causal (causa, motivação, condição, correlação…); tests/integracao/grafo-causal.test.js › as sete perguntas de um acontecimento respondíveis |
-| P06-D | Consequências em cascata | P1 | 6 | pendente | P06-C, P06-D-01, P06-D-02 | — |
+| P06-D | Consequências em cascata | P1 | 6 | concluida | P06-C, P06-D-01, P06-D-02 | tests/integracao/cascata.test.js › propagação de consequências em várias dimensões; tests/integracao/cascata.test.js › deduplicação, prioridade, atraso e cancelamento |
 | P06-E | Replanejamento autônomo | P1 | 5 | pendente | P06-A, P06-D, P06-E-01, P06-E-02 | — |
 | P06-F | Contratos de cena e beats | P1 | 10 | pendente | P06-E, P01-BUG-017, P06-F-01, P06-F-02, P06-F-03 | — |
 | P06-A-01 | níveis obra → beat com objetivos, restrições e conclusão | P1 | 3 | pendente | P05-B | — |
@@ -227,8 +227,8 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P06-B-02 | quadros de intenção (IPOCL) com justificativa de ação voluntária | P1 | 3 | pendente | P05-B, P06-A, P06-B-01 | — |
 | P06-C-01 | tipos de ligação causal (causa, motivação, condição, correlação…) | P1 | 3 | concluida | P03-F | tests/integracao/grafo-causal.test.js › tipos de ligação causal (causa, motivação, condição, correlação…) |
 | P06-C-02 | as sete perguntas de um acontecimento respondíveis | P1 | 3 | concluida | P03-F, P06-C-01 | tests/integracao/grafo-causal.test.js › as sete perguntas de um acontecimento respondíveis |
-| P06-D-01 | propagação de consequências em várias dimensões | P1 | 3 | pendente | P06-C | — |
-| P06-D-02 | deduplicação, prioridade, atraso e cancelamento | P1 | 3 | pendente | P06-C, P06-D-01 | — |
+| P06-D-01 | propagação de consequências em várias dimensões | P1 | 3 | concluida | P06-C | tests/integracao/cascata.test.js › propagação de consequências em várias dimensões |
+| P06-D-02 | deduplicação, prioridade, atraso e cancelamento | P1 | 3 | concluida | P06-C, P06-D-01 | tests/integracao/cascata.test.js › deduplicação, prioridade, atraso e cancelamento |
 | P06-E-01 | gatilhos de replanejamento (morte, fracasso, recurso, descoberta…) | P1 | 3 | pendente | P06-A, P06-D | — |
 | P06-E-02 | plano com pré-condição falsa nunca é executado | P1 | 2 | pendente | P06-A, P06-D, P06-E-01 | — |
 | P06-F-01 | contrato de cena completo (seção 60) | P1 | 2 | pendente | P06-E | — |
@@ -663,17 +663,6 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
   - aceita quando: toda ação voluntária aponta a intenção do agente que a explica
   - teste: `tests/integracao/ipocl.test.js › quadros de intenção (IPOCL) com justificativa de ação voluntária`
   - depende de: P05-B, P06-A, P06-B-01
-
-## P06-D · Consequências em cascata
-
-- **P06-D-01** propagação de consequências em várias dimensões _(pendente, P1, complexidade 3)_
-  - aceita quando: uma ação gera efeitos físicos, sociais e informacionais encadeados
-  - teste: `tests/integracao/cascata.test.js › propagação de consequências em várias dimensões`
-  - depende de: P06-C
-- **P06-D-02** deduplicação, prioridade, atraso e cancelamento _(pendente, P1, complexidade 3)_
-  - aceita quando: consequência cancelada quando a causa é desfeita; sem ciclo infinito
-  - teste: `tests/integracao/cascata.test.js › deduplicação, prioridade, atraso e cancelamento`
-  - depende de: P06-C, P06-D-01
 
 ## P06-E · Replanejamento autônomo
 

@@ -2,6 +2,15 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 32 · 2026-12-15 · v4.32.0 · P06-D: consequências em cascata
+
+- **P06-D-01 — várias dimensões, encadeadas:** cada regra de cascata tem uma dimensão, entre as dez da seção 58. A consequência pode mudar o mundo de verdade: `emitir` gera eventos concretos (ferir, mudar_relacao, saber, mudar_estado…) que têm a consequência como causa e herdam a mesma linhagem, então profundidade e ciclo continuam valendo. No teste, uma explosão leva ao ferimento (física), depois à culpa (relacional) e à notícia (informacional), e por fim à reputação (social). O mundo muda nas quatro dimensões, e o grafo causal liga a reputação à explosão. As 11 regras da obra ganharam dimensão só como rótulo, e o texto não muda. A contagem fica em `cascata.porDimensao`.
+- **P06-D-02:** deduplicação, atraso e controle de ciclo já existiam. Entram agora:
+  - **Prioridade:** quando passa do limite por capítulo, a regra de prioridade maior passa na frente; no empate, vale a ordem de chegada.
+  - **Cancelamento:** se um evento posterior desfaz o gatilho antes de a consequência vencer, ela é cancelada e o motivo fica registrado. Exemplos: curar desfaz ferir, desmentir desfaz mentir, devolver desfaz emprestar. Vale só para a mesma pessoa, o mesmo objeto ou o mesmo fato; curar outra pessoa não cancela nada.
+
+  Nas regras atuais da obra, nenhum gatilho pode ser desfeito, então nada é cancelado (0 cancelamentos em 3 obras de 40 capítulos) e o texto sai idêntico.
+
 ## Incremento 31 · 2026-12-15 · v4.31.0 · P04-B: recuperação associativa híbrida
 
 `criarRecuperacaoHibrida({ memoria, nucleo, grafo })` (`engine/src/recuperacao-hibrida.js`) junta quatro canais com nota e um que não depende de nota:

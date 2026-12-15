@@ -58,7 +58,7 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-055 | PLANEJAMENTO HIERÁRQUICO | P06-A | pendente | não | — |
 | REQ-SEC-056 | ALGORITMOS DE BUSCA E PLANEJAMENTO | P06-A | pendente | não | — |
 | REQ-SEC-057 | GRAFO CAUSAL COMPLETO | P06-C | concluida | sim | tests/integracao/grafo-causal.test.js › tipos de ligação causal (causa, motivação, condição, correlação…); tests/integracao/grafo-causal.test.js › as sete perguntas de um acontecimento respondíveis |
-| REQ-SEC-058 | CONSEQUÊNCIAS EM CASCATA | P06-D | pendente | não | — |
+| REQ-SEC-058 | CONSEQUÊNCIAS EM CASCATA | P06-D | concluida | sim | tests/integracao/cascata.test.js › propagação de consequências em várias dimensões; tests/integracao/cascata.test.js › deduplicação, prioridade, atraso e cancelamento |
 | REQ-SEC-059 | REPLANEJAMENTO AUTÔNOMO | P06-E | pendente | não | — |
 | REQ-SEC-060 | CENAS FUNCIONAIS | P06-F | pendente | não | — |
 | REQ-SEC-061 | REMOÇÃO DA CURVA GLOBAL SIMPLISTA DE RITMO | P07-C | pendente | não | — |
