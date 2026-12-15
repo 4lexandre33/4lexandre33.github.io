@@ -4,7 +4,7 @@ Quem importa quem (gerado do código).
 
 | Módulo | Importa | É importado por |
 |---|---|---|
-| acoes.js | nucleo.js | index.js, mundo.js, obra.js, pacotes.js |
+| acoes.js | nucleo.js | index.js, mundo.js, obra.js, pacotes.js, planejador.js |
 | afeto.js | serializacao.js | estaticos.js, index.js, obra.js |
 | agentes.js | motivos.js, serializacao.js | dialogo.js, estaticos.js, index.js, obra.js |
 | analiseobra.js | matematica.js, qualidade.js | index.js, index.js |
@@ -44,7 +44,7 @@ Quem importa quem (gerado do código).
 | eventos.js | conjugar.js, preprocessar.js, re.js, lexico-grande.js | index.js |
 | focalizacao.js | morfologia.js, serializacao.js | estaticos.js, index.js, obra.js |
 | frio.js | — | index.js, obra.js |
-| index.js | intencoes.js, emocoes.js, schema.js, segmentar.js, preprocessar.js, personagens.js, casar.js, entidades.js, classes.js, catalogo.js, biblioteca.js, re.js, sugestoes.js, taxonomia3.js, eventos.js, lexico-grande.js, registro.js, detectores/index.js, schema.js, camadas.js, sentido.js, escritor.js, estrutura.js, continuidade.js, correferencia.js, correferencia.js, obra.js, universos.js, continuidade.js, estrutura.js, camadas.js, segmentar.js, registro.js, detectores/index.js, lexico.js, preprocessar.js, qualidade.js, analiseobra.js, intencoes.js, emocoes.js, afeto.js, motivos.js, obstaculos.js, analiseobra.js, catalogos/index.js, saga.js, mundo.js, seres.js, leitorseres.js, tempo.js, seres.js, mundo.js, arcos.js, objetivos.js, enredo.js, obra.js, rede.js, combinacoes.js, metas.js, nucleo.js, acoes.js, memoria.js, inferencia.js, memoria.js, agentes.js, narrativa.js, causal.js, morfologia.js, sintaxe.js, discurso.js, dialogo.js, semantica.js, focalizacao.js, criticas.js, pontuacao.js, revisao.js, dados/calibracao.js, pacotes.js, dados/pacotes.js, multiverso.js, aprendizado.js, criatividade.js, limites.js, observabilidade.js, matematica.js, nucleo.js, armazenamento.js, serializacao.js, obra.js, frio.js, contratos.js, memoria-contratos.js | — |
+| index.js | intencoes.js, emocoes.js, schema.js, segmentar.js, preprocessar.js, personagens.js, casar.js, entidades.js, classes.js, catalogo.js, biblioteca.js, re.js, sugestoes.js, taxonomia3.js, eventos.js, lexico-grande.js, registro.js, detectores/index.js, schema.js, camadas.js, sentido.js, escritor.js, estrutura.js, continuidade.js, correferencia.js, correferencia.js, obra.js, universos.js, continuidade.js, estrutura.js, camadas.js, segmentar.js, registro.js, detectores/index.js, lexico.js, preprocessar.js, qualidade.js, analiseobra.js, intencoes.js, emocoes.js, afeto.js, motivos.js, obstaculos.js, analiseobra.js, catalogos/index.js, saga.js, mundo.js, seres.js, leitorseres.js, tempo.js, seres.js, mundo.js, arcos.js, objetivos.js, enredo.js, obra.js, rede.js, combinacoes.js, metas.js, nucleo.js, acoes.js, memoria.js, inferencia.js, memoria.js, agentes.js, narrativa.js, causal.js, morfologia.js, sintaxe.js, discurso.js, dialogo.js, semantica.js, focalizacao.js, criticas.js, pontuacao.js, revisao.js, dados/calibracao.js, pacotes.js, dados/pacotes.js, multiverso.js, aprendizado.js, criatividade.js, limites.js, observabilidade.js, matematica.js, nucleo.js, armazenamento.js, serializacao.js, obra.js, frio.js, contratos.js, memoria-contratos.js, planejador.js | — |
 | inferencia.js | — | index.js |
 | intencoes.js | qualidade.js | index.js, index.js |
 | leitorseres.js | prosa.js, seres.js | index.js |
@@ -67,6 +67,7 @@ Quem importa quem (gerado do código).
 | obstaculos.js | serializacao.js | estaticos.js, index.js, obra.js |
 | pacotes.js | morfologia.js, acoes.js, nucleo.js | index.js, multiverso.js, obra.js, universos.js |
 | personagens.js | lexico.js, preprocessar.js, catalogo.js | index.js |
+| planejador.js | acoes.js | index.js |
 | pontuacao.js | qualidade.js, criticas.js, semantica.js | index.js, obra.js, revisao.js |
 | preprocessar.js | lexico.js | camadas.js, classes.js, eventos.js, index.js, index.js, personagens.js |
 | prosa.js | serializacao.js, seres.js | criticos.js, dialogo.js, estaticos.js, leitorseres.js, obra.js, obra.js |

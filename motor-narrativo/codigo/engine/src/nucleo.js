@@ -1,4 +1,5 @@
 import { exporEstado } from './serializacao.js';
+import { aplicarEspacoTempo, ACOES_ESPACO_TEMPO, prazosVencidos, dentroDe as dentroDeET, rota as rotaET, perceptores as perceptoresET } from './espaco-tempo.js';
 /**
  * Fase 2 da especificação v4 · núcleo semântico.
  *
@@ -65,7 +66,7 @@ export const ACOES = {
 };
 /** Tipos de condição que o núcleo sabe checar; um operador registrado só pode usar estes. */
 export const CONDICOES = new Set(['vivo', 'ferido', 'livre_ou_dono', 'existe', 'cabe', 'portador', 'estado_igual', 'minimo', 'sabe', 'no_lugar', 'nao_ferido', 'maximo', 'lei']); // v4.8 · P03-B: condições declarativas (v4.10: maximo)
-export const EFEITOS = new Set(['esta_em', 'dono', 'estado', 'fisico', 'sabe', 'cre', 'revisa', 'refuta', 'relacao', 'objetivo', 'tentou', 'contido', 'proprietario', 'devolve', 'destruido', 'incrementa', 'tempo_corpo']);
+export const EFEITOS = new Set(['esta_em', 'dono', 'estado', 'fisico', 'sabe', 'cre', 'revisa', 'refuta', 'relacao', 'objetivo', 'tentou', 'contido', 'proprietario', 'devolve', 'destruido', 'incrementa', 'tempo_corpo', 'et']);
 
 const congelar = (o) => { if (o && typeof o === 'object' && !Object.isFrozen(o)) { Object.freeze(o); for (const v of Object.values(o)) congelar(v); } return o; };
 // v4.22 · P04-D-01: todo saber do núcleo nasce com proveniência — fonte (quem contou; null = o próprio), evidência (o evento),
@@ -119,6 +120,7 @@ export function aplicarEvento(E, ev) {
       // v4.10 · P03-D-02: o corpo no tempo — fome e sono sobem com as horas; ferimento grave cura um grau por dia de repouso
       case 'tempo_corpo': { const x = (E.estado[s] ||= {}); const h = Number(f.valor) || 0; if (!f.rotina) { x.fome = (Number(x.fome) || 0) + h; x.sono = (Number(x.sono) || 0) + h; } /* rotina: comeu e dormiu como de costume (simulação agregada fora de cena) */
         if (x.gravidade > 0) { x.recuperacao = (Number(x.recuperacao) || 0) + h; while (x.recuperacao >= 24 && x.gravidade > 0) { x.recuperacao -= 24; x.gravidade--; } if (x.gravidade === 0) { delete x.recuperacao; if (E.fisico[s]?.ferido) E.fisico[s].ferido = false; } } break; }
+      case 'et': aplicarEspacoTempo(E, o, ev.papeis || {}); break; // v4.24 · P03-E: espaço e tempo
       case 'incrementa': { const x = (E.estado[s] ||= {}); x[o] = (Number(x[o]) || 0) + (Number(f.valor) || 0) * (f.fator ?? 1); break; } // v4.8 · P03-B: atributo numérico (domínio, recurso, reputação)
       case 'fisico': (E.fisico[s] ||= { vivo: true, ferido: false })[o] = f.valor; if (o === 'vivo' && f.valor === false) for (const [k, v] of Object.entries(E.posse)) if (v === s) delete E.posse[k]; break; // inferência: quem morre deixa de possuir
       case 'sabe': if (!(E.saber[o] ||= []).includes(s)) { E.saber[o].push(s); proveniencia(E, s, o, ev); } break;
@@ -163,7 +165,7 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
   const idxS = new Map(), idxP = new Map(), idxO = new Map(); const abertaPor = new Map();
   const DURAS = new Set(['vivo', 'ferido', 'existe', 'portador', 'cabe', 'lei']); // v4.10: lei do universo também é impossibilidade // impossibilidades físicas (posse alheia continua aviso)
   const violacoes = []; const rejeitados = []; const AUD = { violacoes: 0, rejeitados: 0, porTipo: {}, exemplos: [] }; const entidadesFora = new Map(); // id → nome das entidades arquivadas (objetivos encerrados) // v4.12 · BUG-031: o que já saiu da RAM (contagens e os primeiros exemplos) // tentativas recusadas pela autoridade do núcleo (não entram no histórico)
-  const ops = new Map(Object.entries(ACOES)); // operadores conhecidos desta obra (BUG-009)
+  const ops = new Map(Object.entries({ ...ACOES, ...ACOES_ESPACO_TEMPO })); // operadores conhecidos desta obra (BUG-009); v4.24: espaço e tempo
   let entTx = []; // entidades criadas pela transação aberta (BUG-005: descartar apaga)
   const LEITURA = { set() { throw new TypeError('histórico do núcleo é somente leitura'); }, deleteProperty() { throw new TypeError('histórico do núcleo é somente leitura'); }, defineProperty() { throw new TypeError('histórico do núcleo é somente leitura'); } };
   let instanteAtual = { cap: 0, cena: 0, dia: 0, m: 0 };
@@ -269,7 +271,7 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
     const ev = { id: null, seq: null, tipo, agente: papeis.agente || null, papeis, local: papeis.local || E.local[papeis.agente] || null, instante: { ...instanteAtual },
       precondicoes: regra.pre.map((c) => ({ ...c, sujeito: resolver(c.sujeito, papeis), objeto: resolver(c.objeto, papeis) })),
       efeitos: regra.efe.map((c) => ({ ...c, sujeito: resolver(c.sujeito, papeis), objeto: resolver(c.objeto, papeis), valor: resolver(c.valor, papeis), ...(campo ? { campo } : {}) })),
-      causas: causas.filter(Boolean), testemunhas: testemunhas.map(pers).filter(Boolean), intencao, fonte, observavel: regra.observavel || 'visivel' };
+      causas: causas.filter(Boolean), testemunhas: testemunhas.map((t) => (typeof t === 'string' && t.startsWith('ent_') && entidades.has(t) ? t : pers(t))).filter(Boolean), /* v4.24: aceita IDs (a percepção devolve IDs) */ intencao, fonte, observavel: regra.observavel || 'visivel' };
     if (papeis.objeto && entidades.get(papeis.objeto)?.local && !papeis.local) { papeis.local = entidades.get(papeis.objeto).local; ev.local ||= papeis.local; }
     const falhas = regra.pre.filter((c) => !checar(c, papeis)).map((c) => c.tipo);
     const usadas = regra.pre.filter((c) => c.tipo === 'vivo').map((c) => resolver(c.sujeito, papeis)).filter((x) => x && fisicoTx(x).vivo === false).map((x) => excecaoPara('vivo', x)).filter(Boolean);
@@ -281,7 +283,9 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
     if (transacional) { pend.push(ev); return null; }
     // v6 · P01-A: o núcleo é a autoridade — evento que viola restrição obrigatória não entra no histórico (vira tentativa recusada)
     if (falhas.some((f) => DURAS.has(f))) { rejeitados.push({ tipo, papeis, instante: ev.instante, falhas, estadoAcao: 'rejeitada' }); violacoes.push({ evento: null, tipo, falhas, instante: ev.instante, recusado: true }); return null; }
-    confirmarEvento(ev); return ev.id;
+    confirmarEvento(ev);
+    if (ev.efeitos.some((f) => f.tipo === 'et' && f.objeto === 'avancar')) for (const id of prazosVencidos(E)) emitir('prazo_vencido', { prazo: id }, { fonte: 'relógio', causas: [ev.id] }); // v4.24 · P03-E-05
+    return ev.id;
   }
   const confirmar = () => { for (const ev of pend) { if (ev.violacoes?.some((f) => DURAS.has(f))) { rejeitados.push({ tipo: ev.tipo, papeis: ev.papeis, instante: ev.instante, falhas: ev.violacoes }); continue; } confirmarEvento(ev); } pend = []; entTx = []; };
   const desfazerEntidades = (ids) => { for (let k = ids.length - 1; k >= 0; k--) { const id = ids[k]; const e = entidades.get(id); if (!e) continue; const inst = instDe.get(id); if (inst !== undefined) { if (porInstancia.get(inst) === id) porInstancia.delete(inst); instDe.delete(id); } entidades.delete(id); porChave.delete(e.chave); if (Number(id.slice(4)) === nEnt) nEnt--; } };
@@ -290,7 +294,7 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
     const papeis = {};
     for (const [k, v] of Object.entries(papeis0)) {
       if (v == null) continue;
-      papeis[k] = typeof v === 'string' && v.startsWith('ent_') && entidades.has(v) ? v : ['agente', 'paciente', 'destinatario'].includes(k) ? pers(v) : ['local', 'destino', 'origem'].includes(k) ? entidade('lugar:' + v, { classe: 'lugar', nome: v }) : ['objeto', 'recipiente'].includes(k) && typeof v === 'object' && v.instancia ? (papeis.local = entidade('lugar:' + v.lugar, { classe: 'lugar', nome: v.lugar }), idDaInstancia(v)) : k === 'objeto' && typeof v === 'object' ? (papeis.local = entidade('lugar:' + v.lugar, { classe: 'lugar', nome: v.lugar }), entidade(`obj:${v.lugar}#${v.nome}`, { classe: 'objeto', nome: v.nome, prototipo: v.nome })) : k === 'objetivo' && typeof v === 'object' ? entidade('obj_' + v.id, { classe: 'objetivo', nome: v.descricao, tipoObjetivo: v.tipo || 'objetivo', dono: v.dono ? pers(v.dono) : null }) : v;
+      papeis[k] = typeof v === 'string' && v.startsWith('ent_') && entidades.has(v) ? v : ['agente', 'paciente', 'destinatario'].includes(k) ? pers(v) : ['local', 'destino', 'origem', 'pai'].includes(k) ? entidade('lugar:' + v, { classe: 'lugar', nome: v }) : ['objeto', 'recipiente'].includes(k) && typeof v === 'object' && v.instancia ? (papeis.local = entidade('lugar:' + v.lugar, { classe: 'lugar', nome: v.lugar }), idDaInstancia(v)) : k === 'objeto' && typeof v === 'object' ? (papeis.local = entidade('lugar:' + v.lugar, { classe: 'lugar', nome: v.lugar }), entidade(`obj:${v.lugar}#${v.nome}`, { classe: 'objeto', nome: v.nome, prototipo: v.nome })) : k === 'objetivo' && typeof v === 'object' ? entidade('obj_' + v.id, { classe: 'objetivo', nome: v.descricao, tipoObjetivo: v.tipo || 'objetivo', dono: v.dono ? pers(v.dono) : null }) : v;
     }
     return papeis;
   }
@@ -377,6 +381,13 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
     entidadeDeInstancia: (inst) => { const e = porInstancia.get(inst); return e && instDe.get(e) === inst && entidades.has(e) ? e : null; },
     estadoDe: (k, attr) => { const e = typeof k === 'string' && k.startsWith('ent_') ? k : porChave.get('pers:' + k); if (!e) return undefined; const x = estadoTx(e); return attr in x ? x[attr] : undefined; }, // v4.10 · P03-C-03: atributo de estado (energia…) sem criar entidade
     // v4.10 · P03-C-01: conhecimento de um personagem, com a transação aberta; ler não cria entidade
+    // v4.24 · P03-E: consultas de espaço e tempo (nomes de lugar ou IDs)
+    lugarId: (nome) => (typeof nome === 'string' && nome.startsWith('ent_') ? nome : porChave.get('lugar:' + nome)),
+    dentroDe: (quem, lugar) => { const q = typeof quem === 'string' && quem.startsWith('ent_') ? quem : porChave.get('pers:' + quem); const l = typeof lugar === 'string' && lugar.startsWith('ent_') ? lugar : porChave.get('lugar:' + lugar); return !!q && !!l && dentroDeET(E, q, l); },
+    rota: (de, para, op = {}) => { const a = porChave.get('lugar:' + de) ?? de, b = porChave.get('lugar:' + para) ?? para; const r = rotaET(E, a, b, op); return r && { ...r, caminho: r.caminho.map((x) => nomeDe(x)) }; },
+    perceptores: (lugar, op = {}) => perceptoresET(E, porChave.get('lugar:' + lugar) ?? lugar, op),
+    relogio: () => E.tempo?.relogio ?? 0,
+    prazo: (id) => (E.tempo?.prazos[id] ? { ...E.tempo.prazos[id] } : null),
     saberDe: (k, fato) => { const e = typeof k === 'string' && k.startsWith('ent_') ? k : porChave.get('pers:' + k); if (!e || !(E.saber[fato] || []).includes(e)) return null; const r = E.prov?.[e + '|' + fato]; return r ? { ...r } : null; }, // v4.22 · P04-D-01
     crencaDe: (k, fato) => { const e = typeof k === 'string' && k.startsWith('ent_') ? k : porChave.get('pers:' + k); const r = e && E.provCre?.[e + '|' + fato]; return r ? JSON.parse(JSON.stringify(r)) : null; }, // v4.22 · P04-D-02
     todosOsSaberes: () => Object.entries(E.saber).flatMap(([f, ids]) => ids.map((id) => ({ quem: id, fato: f, ...(E.prov?.[id + '|' + f] || {}) }))),

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      4.23.0
+// @version      4.24.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -851,7 +851,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.23.0";
+  var VERSAO = "4.24.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -8108,7 +8108,7 @@ N11.extincao 0.5: sumir desaparecer
 
   // engine/src/nucleo.js
   var CONDICOES = /* @__PURE__ */ new Set(["vivo", "ferido", "livre_ou_dono", "existe", "cabe", "portador", "estado_igual", "minimo", "sabe", "no_lugar", "nao_ferido", "maximo", "lei"]);
-  var EFEITOS = /* @__PURE__ */ new Set(["esta_em", "dono", "estado", "fisico", "sabe", "cre", "revisa", "refuta", "relacao", "objetivo", "tentou", "contido", "proprietario", "devolve", "destruido", "incrementa", "tempo_corpo"]);
+  var EFEITOS = /* @__PURE__ */ new Set(["esta_em", "dono", "estado", "fisico", "sabe", "cre", "revisa", "refuta", "relacao", "objetivo", "tentou", "contido", "proprietario", "devolve", "destruido", "incrementa", "tempo_corpo", "et"]);
 
   // engine/src/acoes.js
   var vivo = (p = "agente") => ({ tipo: "vivo", sujeito: "$" + p });

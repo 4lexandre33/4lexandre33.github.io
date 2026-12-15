@@ -690,6 +690,11 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.24 · Espaço e tempo no núcleo (especificação mestra v6, incremento 24)
+
+- Eventos `definir_lugar`, `conectar_lugares`, `definir_porta`, `avancar_tempo`, `efeito_temporario`, `definir_prazo`/`cumprir_prazo`/`prazo_vencido`, `gastar_energia`.
+- `N.dentroDe`, `N.rota`, `N.perceptores`, `N.relogio`, `N.prazo`; `criarCalendario`, `criarTempoDoDiscurso`; `executarAcao(..., { consumir: true, meio })`.
+
 ## v4.23 · O protagonista decide; BDI e A* (especificação mestra v6, incremento 23)
 
 - `AG.decidirArco`/`AG.deliberarCena`: o arco e a cena do protagonista passam pelo deliberador dos agentes (`experimento.diretorDecide` volta ao diretor sozinho; `experimento.pesoDeliberacao`).

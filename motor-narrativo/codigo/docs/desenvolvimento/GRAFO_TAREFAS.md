@@ -105,7 +105,7 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P03-B | DSL de ações com operadores declarativos | P0 | 5 | concluida | P03-A, P03-B-01, P03-B-02 | tests/integracao/acoes.test.js › todo operador declara todos os campos da seção 33 e passa no validador; tests/integracao/acoes.test.js › planejamento encadeia operadores sem sequência programada à mão; tests/integracao/acoes.test.js › verbos do mundo declarados como operadores da linguagem |
 | P03-C | Estado autoritativo unificado (P, MW, NUC, AG, E, AF, MEM, NI) | P0 | 16 | concluida | P01-E, P03-A, P01-BUG-032, P03-C-01, P03-C-02, P03-C-03, P03-C-04, P03-C-05 | tests/integracao/estado-unificado.test.js › conhecimento dos personagens conferido contra o núcleo |
 | P03-D | Simulação universal do mundo | P0 | 23 | concluida | P03-B, P03-D-01, P03-D-02, P03-D-03, P03-D-04, P03-D-05, P03-D-06 | tests/integracao/simulacao.test.js › mundo executa os verbos pela linguagem de ações; tests/integracao/simulacao.test.js › sistemas de poder declarativos por universo; tests/integracao/simulacao.test.js › cosmologia e dimensões (regras por universo) |
-| P03-E | Espaço e tempo (hierarquia, rotas, calendário) | P0 | 20 | pendente | P03-D, P03-E-01, P03-E-02, P03-E-03, P03-E-04, P03-E-05, P03-E-06, P03-E-07 | — |
+| P03-E | Espaço e tempo (hierarquia, rotas, calendário) | P0 | 20 | concluida | P03-D, P03-E-01, P03-E-02, P03-E-03, P03-E-04, P03-E-05, P03-E-06, P03-E-07 | tests/integracao/espaco-tempo.test.js › lugar tem pai; estar no cômodo é estar no edifício, na cidade, na região e no universo |
 | P03-F | Inferência com justificativa e manutenção de verdade | P0 | 13 | pendente | P03-A, P03-D, P03-F-01, P03-F-02, P03-F-03, P03-F-04, P03-F-05 | — |
 | P03-G | Inversão do fluxo: evento antes da frase | P0 | 17 | pendente | P03-C, P03-D, P03-E, P03-F, P01-BUG-036, P03-G-01, P03-G-02, P03-G-03, P03-G-04 | — |
 | P03-B-01 | verbos do mundo declarados como operadores da linguagem | P0 | 3 | concluida | P03-A | tests/integracao/acoes.test.js › verbos do mundo declarados como operadores da linguagem |
@@ -121,13 +121,13 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P03-D-04 | sistemas de poder declarativos por universo | P0 | 4 | concluida | P03-B | tests/integracao/simulacao.test.js › sistemas de poder declarativos por universo |
 | P03-D-05 | níveis de detalhe da simulação | P0 | 4 | concluida | P03-B, P03-D-02, P03-D-03 | tests/integracao/simulacao.test.js › níveis de detalhe da simulação |
 | P03-D-06 | cosmologia e dimensões (regras por universo) | P0 | 3 | concluida | P03-B, P03-D-04 | tests/integracao/simulacao.test.js › cosmologia e dimensões (regras por universo) |
-| P03-E-01 | hierarquia espacial (universo → cômodo) no núcleo | P0 | 3 | pendente | P03-D | — |
-| P03-E-02 | conexões, rotas e tempo de viagem | P0 | 3 | pendente | P03-D, P03-E-01 | — |
-| P03-E-03 | calendário e relógio por universo com tempo absoluto | P0 | 3 | pendente | P03-D, P03-E-01 | — |
-| P03-E-04 | percepção espacial: visibilidade e alcance auditivo | P0 | 3 | pendente | P03-D, P03-E-01, P03-E-02 | — |
-| P03-E-05 | prazos, compromissos e efeitos temporários | P0 | 2 | pendente | P03-D, P03-E-03 | — |
-| P03-E-06 | custo e duração dos operadores consumidos pelo tempo e pela energia | P0 | 3 | pendente | P03-D, P03-E-03 | — |
-| P03-E-07 | tempo da história separado do tempo do discurso | P0 | 3 | pendente | P03-D, P03-E-03 | — |
+| P03-E-01 | hierarquia espacial (universo → cômodo) no núcleo | P0 | 3 | concluida | P03-D | tests/integracao/espaco-tempo.test.js › lugar tem pai; estar no cômodo é estar no edifício, na cidade, na região e no universo |
+| P03-E-02 | conexões, rotas e tempo de viagem | P0 | 3 | concluida | P03-D, P03-E-01 | tests/integracao/espaco-tempo.test.js › caminho mínimo entre lugares; tests/integracao/espaco-tempo.test.js › a viagem consome o tempo da rota e o meio de transporte muda a duração |
+| P03-E-03 | calendário e relógio por universo com tempo absoluto | P0 | 3 | concluida | P03-D, P03-E-01 | tests/integracao/espaco-tempo.test.js › o instante absoluto vira data do calendário e volta; tests/integracao/espaco-tempo.test.js › universos com taxas temporais diferentes |
+| P03-E-04 | percepção espacial: visibilidade e alcance auditivo | P0 | 3 | concluida | P03-D, P03-E-01, P03-E-02 | tests/integracao/espaco-tempo.test.js › testemunha só quem está ao alcance; tests/integracao/espaco-tempo.test.js › porta fechada bloqueia a visão (e o som normal); aberta, quem está no corredor vê |
+| P03-E-05 | prazos, compromissos e efeitos temporários | P0 | 2 | concluida | P03-D, P03-E-03 | tests/integracao/espaco-tempo.test.js › o efeito expira no instante certo; tests/integracao/espaco-tempo.test.js › prazo vencido gera evento (e prazo cumprido não) |
+| P03-E-06 | custo e duração dos operadores consumidos pelo tempo e pela energia | P0 | 3 | concluida | P03-D, P03-E-03 | tests/integracao/espaco-tempo.test.js › executar operador com duração avança o relógio da cena, e a energia do agente cai pelo custo |
+| P03-E-07 | tempo da história separado do tempo do discurso | P0 | 3 | concluida | P03-D, P03-E-03 | tests/integracao/espaco-tempo.test.js › flashback e elipse não mudam o instante da fábula; a ordem narrativa difere da cronológica nos metadados |
 | P03-F-01 | regras de produção com encadeamento para frente | P0 | 3 | concluida | P03-A, P03-D | tests/integracao/inferencia.test.js › regras de produção com encadeamento para frente |
 | P03-F-02 | encadeamento para trás para perguntas | P0 | 3 | concluida | P03-A, P03-D | tests/integracao/inferencia.test.js › encadeamento para trás para perguntas |
 | P03-F-03 | justificativa, premissas e dependências em cada inferência | P0 | 2 | concluida | P03-A, P03-D, P03-F-01 | tests/integracao/inferencia.test.js › justificativa, premissas e dependências em cada inferência |
@@ -524,37 +524,6 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
   - aceita quando: 10 lotes de 1.000 = obra contínua (hash dos resumos); sem regeneração
   - teste: `tests/escala/incremental.test.js › geração retomável em lotes (parar a cada N e continuar)`
   - depende de: P02-E, P02-G-01
-
-## P03-E · Espaço e tempo (hierarquia, rotas, calendário)
-
-- **P03-E-01** hierarquia espacial (universo → cômodo) no núcleo _(pendente, P0, complexidade 3)_
-  - aceita quando: lugar tem pai; estar no cômodo implica estar no edifício e na cidade
-  - teste: `tests/integracao/espaco-tempo.test.js › hierarquia espacial (universo → cômodo) no núcleo`
-  - depende de: P03-D
-- **P03-E-02** conexões, rotas e tempo de viagem _(pendente, P0, complexidade 3)_
-  - aceita quando: caminho mínimo entre lugares; viagem consome o tempo da rota e o meio de transporte muda a duração
-  - teste: `tests/integracao/espaco-tempo.test.js › conexões, rotas e tempo de viagem`
-  - depende de: P03-D, P03-E-01
-- **P03-E-03** calendário e relógio por universo com tempo absoluto _(pendente, P0, complexidade 3)_
-  - aceita quando: instante absoluto conversível em data do calendário; taxas temporais diferentes entre universos
-  - teste: `tests/integracao/espaco-tempo.test.js › calendário e relógio por universo com tempo absoluto`
-  - depende de: P03-D, P03-E-01
-- **P03-E-04** percepção espacial: visibilidade e alcance auditivo _(pendente, P0, complexidade 3)_
-  - aceita quando: testemunha só quem está ao alcance; porta fechada bloqueia visão
-  - teste: `tests/integracao/espaco-tempo.test.js › percepção espacial: visibilidade e alcance auditivo`
-  - depende de: P03-D, P03-E-01, P03-E-02
-- **P03-E-05** prazos, compromissos e efeitos temporários _(pendente, P0, complexidade 2)_
-  - aceita quando: efeito expira no instante certo; prazo vencido gera evento
-  - teste: `tests/integracao/espaco-tempo.test.js › prazos, compromissos e efeitos temporários`
-  - depende de: P03-D, P03-E-03
-- **P03-E-06** custo e duração dos operadores consumidos pelo tempo e pela energia _(pendente, P0, complexidade 3)_
-  - aceita quando: executar operador com duração avança o relógio da cena; energia do agente cai pelo custo
-  - teste: `tests/integracao/espaco-tempo.test.js › custo e duração dos operadores consumidos pelo tempo e pela energia`
-  - depende de: P03-D, P03-E-03
-- **P03-E-07** tempo da história separado do tempo do discurso _(pendente, P0, complexidade 3)_
-  - aceita quando: flashback e elipse não mudam o instante da fábula; ordem narrativa ≠ ordem cronológica nos metadados
-  - teste: `tests/integracao/espaco-tempo.test.js › tempo da história separado do tempo do discurso`
-  - depende de: P03-D, P03-E-03
 
 ## P03-F · Inferência com justificativa e manutenção de verdade
 

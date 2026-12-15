@@ -499,6 +499,7 @@ var MotorNarrativo = (() => {
     GRAUS: () => GRAUS,
     LIMITES_PADRAO: () => LIMITES_PADRAO,
     MAPA_SEMANTICO: () => MAPA_SEMANTICO,
+    MEIOS: () => MEIOS,
     METODOS_SABER: () => METODOS_SABER,
     MODALIDADES: () => MODALIDADES,
     MODELOS_PAPEL: () => MODELOS_PAPEL,
@@ -549,6 +550,7 @@ var MotorNarrativo = (() => {
     TENSAO_CENA: () => TENSAO_CENA,
     TIPOS_CRENCA: () => TIPOS_CRENCA,
     TIPOS_EVENTO: () => TIPOS_EVENTO,
+    TIPOS_LUGAR: () => TIPOS_LUGAR,
     TIPOS_PENSAMENTO: () => TIPOS_PENSAMENTO,
     TIPOS_SITUACAO: () => TIPOS_SITUACAO,
     TOTAL_PAPEIS: () => TOTAL_PAPEIS,
@@ -644,6 +646,7 @@ var MotorNarrativo = (() => {
     criarAgentes: () => criarAgentes,
     criarAplicador: () => criarAplicador,
     criarCacheLRU: () => criarCacheLRU,
+    criarCalendario: () => criarCalendario,
     criarCascata: () => criarCascata,
     criarCheckpointer: () => criarCheckpointer,
     criarDialogo: () => criarDialogo,
@@ -668,10 +671,12 @@ var MotorNarrativo = (() => {
     criarRegistro: () => criarRegistro,
     criarRelogio: () => criarRelogio,
     criarSaga: () => criarSaga,
+    criarTempoDoDiscurso: () => criarTempoDoDiscurso,
     criarVocabulario: () => criarVocabulario,
     criticarCapitulo: () => criticarCapitulo,
     custoDoOperador: () => custoDoOperador,
     decodificar: () => decodificar,
+    dentroDe: () => dentroDe,
     descarregarCombinacoes: () => descarregarCombinacoes,
     descreverEvento: () => descreverEvento,
     detectarEstrutura: () => detectarEstrutura,
@@ -747,6 +752,7 @@ var MotorNarrativo = (() => {
     papelTematico: () => papelTematico,
     paraGabarito: () => paraGabarito,
     passarCena: () => passarCena,
+    perceptores: () => perceptores,
     perfilVoz: () => perfilVoz,
     personalidadeDe: () => personalidadeDe,
     pesoObjetivo: () => pesoObjetivo,
@@ -790,6 +796,7 @@ var MotorNarrativo = (() => {
     resumoDosCatalogos: () => resumoDosCatalogos,
     retomarObra: () => retomarObra,
     revisarCapitulo: () => revisarCapitulo,
+    rotaEntreLugares: () => rota,
     salvarObra: () => salvarObra,
     segmentar: () => segmentar,
     selecionar: () => selecionar,
@@ -3017,7 +3024,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.23.0";
+  var VERSAO = "4.24.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -4623,12 +4630,12 @@ pousar|pardal libélula corvo vespa
     let antes = texto.slice(0, ini);
     const gDe = generoDe(de), gPara = generoDe(para);
     if (gDe && gPara && gDe !== gPara) {
-      antes = antes.replace(/([\p{L}]+)(\s+)$/u, (t2, art2, esp) => {
+      antes = antes.replace(/([\p{L}]+)(\s+)$/u, (t2, art2, esp2) => {
         const low = art2.toLowerCase();
         const novo = GENERO_INV[low];
         if (!novo) return t2;
         const caixa = /^[A-ZÀ-Ý]/.test(art2) ? novo.charAt(0).toUpperCase() + novo.slice(1) : novo;
-        return caixa + esp;
+        return caixa + esp2;
       });
     }
     const casado = /^[A-ZÀ-Ý]/.test(de) ? para.charAt(0).toUpperCase() + para.slice(1) : para;
@@ -11359,6 +11366,204 @@ N11.extincao 0.5: sumir desaparecer
     restaurarNucleo: () => restaurarNucleo,
     validarSaber: () => validarSaber
   });
+
+  // engine/src/espaco-tempo.js
+  var TIPOS_LUGAR = ["universo", "regiao", "cidade", "edificio", "comodo", "lugar"];
+  var MEIOS = { a_pe: 1, cavalo: 0.35, carroca: 0.6, barco: 0.5, carro: 0.12, trem: 0.1, voo: 0.05 };
+  var esp = (E2) => E2.esp || (E2.esp = { pai: {}, tipo: {}, rotas: {}, portas: {} });
+  var tmp = (E2) => E2.tempo || (E2.tempo = { relogio: 0, temporarios: [], prazos: {} });
+  function aplicarEspacoTempo(E2, op2, p) {
+    var _a, _b, _c, _d, _e, _f;
+    switch (op2) {
+      case "lugar": {
+        const S = esp(E2);
+        if (p.pai) S.pai[p.local] = p.pai;
+        if (p.tipo) S.tipo[p.local] = p.tipo;
+        break;
+      }
+      case "conectar": {
+        const S = esp(E2);
+        const r = { minutos: Number(p.minutos) || 0, ...p.porta ? { porta: p.porta } : {} };
+        ((_a = S.rotas)[_b = p.origem] || (_a[_b] = {}))[p.destino] = r;
+        if (!p.maoUnica) ((_c = S.rotas)[_d = p.destino] || (_c[_d] = {}))[p.origem] = { ...r };
+        break;
+      }
+      case "porta":
+        esp(E2).portas[p.porta] = !!p.aberta;
+        break;
+      case "avancar": {
+        const T2 = tmp(E2);
+        T2.relogio += Number(p.minutos) || 0;
+        T2.temporarios = T2.temporarios.filter((x) => {
+          var _a2, _b2;
+          if (x.expira > T2.relogio) return true;
+          const e = (_a2 = E2.estado)[_b2 = x.s] || (_a2[_b2] = {});
+          if (e[x.atributo] === x.valor) {
+            if (x.anterior === void 0) delete e[x.atributo];
+            else e[x.atributo] = x.anterior;
+          }
+          return false;
+        });
+        break;
+      }
+      case "temporario": {
+        const T2 = tmp(E2);
+        const e = (_e = E2.estado)[_f = p.objeto] || (_e[_f] = {});
+        T2.temporarios.push({ s: p.objeto, atributo: p.atributo, valor: p.valor, anterior: e[p.atributo], expira: T2.relogio + (Number(p.minutos) || 0) });
+        e[p.atributo] = p.valor;
+        break;
+      }
+      case "prazo": {
+        const T2 = tmp(E2);
+        T2.prazos[p.prazo] = { vence: p.vence != null ? Number(p.vence) : T2.relogio + (Number(p.minutos) || 0), descricao: p.descricao || p.prazo, quem: p.agente || null, estado: "aberto" };
+        break;
+      }
+      case "prazo_vencido": {
+        const x = tmp(E2).prazos[p.prazo];
+        if (x && x.estado === "aberto") x.estado = "vencido";
+        break;
+      }
+      case "cumprir_prazo": {
+        const x = tmp(E2).prazos[p.prazo];
+        if (x && x.estado === "aberto") x.estado = "cumprido";
+        break;
+      }
+      default:
+        break;
+    }
+  }
+  var ACOES_ESPACO_TEMPO = {
+    definir_lugar: { observavel: "oculto", pre: [], efe: [{ tipo: "et", objeto: "lugar" }] },
+    conectar_lugares: { observavel: "oculto", pre: [], efe: [{ tipo: "et", objeto: "conectar" }] },
+    definir_porta: { pre: [], efe: [{ tipo: "et", objeto: "porta" }] },
+    avancar_tempo: { observavel: "oculto", pre: [], efe: [{ tipo: "et", objeto: "avancar" }] },
+    efeito_temporario: { pre: [], efe: [{ tipo: "et", objeto: "temporario" }] },
+    definir_prazo: { observavel: "oculto", pre: [], efe: [{ tipo: "et", objeto: "prazo" }] },
+    prazo_vencido: { pre: [], efe: [{ tipo: "et", objeto: "prazo_vencido" }] },
+    cumprir_prazo: { pre: [], efe: [{ tipo: "et", objeto: "cumprir_prazo" }] },
+    gastar_energia: { observavel: "oculto", pre: [], efe: [{ tipo: "incrementa", sujeito: "$agente", objeto: "energia", valor: "$custo", fator: -1 }] }
+  };
+  var prazosVencidos = (E2) => E2.tempo ? Object.entries(E2.tempo.prazos).filter(([, x]) => x.estado === "aberto" && x.vence <= E2.tempo.relogio).map(([id]) => id) : [];
+  function ancestrais(E2, lugar) {
+    const r = [];
+    const pai = E2.esp?.pai || {};
+    for (let x = pai[lugar], k = 0; x && k < 32; x = pai[x], k++) r.push(x);
+    return r;
+  }
+  function dentroDe(E2, quem, lugar) {
+    const l = E2.local[quem] ?? E2.lugarDe?.[quem];
+    return !!l && (l === lugar || ancestrais(E2, l).includes(lugar));
+  }
+  function rota(E2, de, para, { meio = "a_pe", meios = MEIOS } = {}) {
+    const R2 = E2.esp?.rotas || {};
+    const f = meios[meio] ?? 1;
+    const dist = /* @__PURE__ */ new Map([[de, 0]]);
+    const ant = /* @__PURE__ */ new Map();
+    const feitos = /* @__PURE__ */ new Set();
+    for (; ; ) {
+      let u2 = null, du = Infinity;
+      for (const [k, d] of dist) if (!feitos.has(k) && d < du) {
+        u2 = k;
+        du = d;
+      }
+      if (u2 == null) return null;
+      if (u2 === para) break;
+      feitos.add(u2);
+      for (const [v, r] of Object.entries(R2[u2] || {})) {
+        const nd = du + r.minutos * f;
+        if (nd < (dist.get(v) ?? Infinity)) {
+          dist.set(v, nd);
+          ant.set(v, u2);
+        }
+      }
+    }
+    const caminho = [para];
+    while (caminho[0] !== de) caminho.unshift(ant.get(caminho[0]));
+    return { caminho, minutos: +dist.get(para).toFixed(2), meio };
+  }
+  function perceptores(E2, lugar, { som = "normal", candidatos: candidatos2 = null } = {}) {
+    const S = E2.esp || { rotas: {}, portas: {} };
+    const veem = /* @__PURE__ */ new Set(), ouvem = /* @__PURE__ */ new Set();
+    const pessoas = candidatos2 || Object.keys(E2.local);
+    const viz = Object.entries(S.rotas[lugar] || {}).filter(([, r]) => r.minutos <= 1);
+    for (const q of pessoas) {
+      if (E2.fisico?.[q]?.vivo === false) continue;
+      const l = E2.local[q];
+      if (l === lugar) {
+        veem.add(q);
+        ouvem.add(q);
+        continue;
+      }
+      const r = viz.find(([v]) => v === l)?.[1];
+      if (!r) continue;
+      const aberta = !r.porta || S.portas[r.porta] === true;
+      if (aberta) {
+        veem.add(q);
+        ouvem.add(q);
+      } else if (som === "alto") ouvem.add(q);
+    }
+    return { veem: [...veem], ouvem: [...ouvem], testemunhas: [.../* @__PURE__ */ new Set([...veem, ...ouvem])] };
+  }
+  function criarCalendario({ inicio = { ano: 1, mes: 1, dia: 1 }, mesesDoAno = [30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30], nomesMeses = null, horasPorDia = 24, taxa = 1 } = {}) {
+    const minDia = horasPorDia * 60;
+    const diasAno = mesesDoAno.reduce((a, b) => a + b, 0);
+    const diaDoAno = (m, d) => mesesDoAno.slice(0, m - 1).reduce((a, b) => a + b, 0) + d - 1;
+    const base2 = ((inicio.ano - 1) * diasAno + diaDoAno(inicio.mes, inicio.dia)) * minDia;
+    function data(absoluto2) {
+      let t2 = base2 + Math.floor(absoluto2 * taxa);
+      const ano = Math.floor(t2 / (diasAno * minDia)) + 1;
+      t2 -= (ano - 1) * diasAno * minDia;
+      let dia = Math.floor(t2 / minDia);
+      t2 -= dia * minDia;
+      let mes = 1;
+      while (dia >= mesesDoAno[mes - 1]) {
+        dia -= mesesDoAno[mes - 1];
+        mes++;
+      }
+      const hora = Math.floor(t2 / 60), minuto = t2 % 60;
+      return { ano, mes, dia: dia + 1, hora, minuto, texto: `${dia + 1} de ${nomesMeses ? nomesMeses[mes - 1] : "mês " + mes} do ano ${ano}, ${String(hora).padStart(2, "0")}:${String(minuto).padStart(2, "0")}` };
+    }
+    function absoluto({ ano, mes, dia, hora = 0, minuto = 0 }) {
+      const local = ((ano - 1) * diasAno + diaDoAno(mes, dia)) * minDia + hora * 60 + minuto;
+      return (local - base2) / taxa;
+    }
+    return { data, absoluto, taxa, minutosPorDia: minDia, diasPorAno: diasAno };
+  }
+  function criarTempoDoDiscurso(N) {
+    const seg = [];
+    const instanteDe = (id) => {
+      const e = N.eventoPorId(id);
+      return e ? { seq: e.seq, cap: e.instante.cap, cena: e.instante.cena } : null;
+    };
+    return {
+      narrar(eventos, { modo = "cena", resumo = null } = {}) {
+        const ids = [].concat(eventos).filter(Boolean);
+        const fab = ids.map(instanteDe).filter(Boolean).sort((a, b) => a.seq - b.seq);
+        seg.push({ ordem: seg.length + 1, modo, eventos: ids, fabula: fab[0] || null, resumo });
+        return seg.at(-1);
+      },
+      elipse(resumo) {
+        seg.push({ ordem: seg.length + 1, modo: "elipse", eventos: [], fabula: null, resumo });
+        return seg.at(-1);
+      },
+      get segmentos() {
+        return seg.map((x) => ({ ...x }));
+      },
+      /** Pares em que a ordem do discurso difere da ordem cronológica (anacronias: flashback, antecipação). */
+      anacronias() {
+        const r = [];
+        let maior = null;
+        for (const s of seg) {
+          if (!s.fabula) continue;
+          if (maior && s.fabula.seq < maior.fabula.seq) r.push({ segmento: s.ordem, modo: s.modo, depoisDe: maior.ordem });
+          if (!maior || s.fabula.seq > maior.fabula.seq) maior = s;
+        }
+        return r;
+      }
+    };
+  }
+
+  // engine/src/nucleo.js
   var ACOES = {
     mover: { pre: [{ tipo: "vivo", sujeito: "$agente" }], efe: [{ tipo: "esta_em", sujeito: "$agente", objeto: "$local" }] },
     pegar: { pre: [{ tipo: "vivo", sujeito: "$agente" }, { tipo: "existe", sujeito: "$objeto" }, { tipo: "livre_ou_dono", sujeito: "$agente", objeto: "$objeto" }], efe: [{ tipo: "dono", sujeito: "$objeto", objeto: "$agente", valor: "$local" }] },
@@ -11397,7 +11602,7 @@ N11.extincao 0.5: sumir desaparecer
     destruir: { pre: [{ tipo: "existe", sujeito: "$objeto" }], efe: [{ tipo: "destruido", sujeito: "$objeto" }] }
   };
   var CONDICOES = /* @__PURE__ */ new Set(["vivo", "ferido", "livre_ou_dono", "existe", "cabe", "portador", "estado_igual", "minimo", "sabe", "no_lugar", "nao_ferido", "maximo", "lei"]);
-  var EFEITOS = /* @__PURE__ */ new Set(["esta_em", "dono", "estado", "fisico", "sabe", "cre", "revisa", "refuta", "relacao", "objetivo", "tentou", "contido", "proprietario", "devolve", "destruido", "incrementa", "tempo_corpo"]);
+  var EFEITOS = /* @__PURE__ */ new Set(["esta_em", "dono", "estado", "fisico", "sabe", "cre", "revisa", "refuta", "relacao", "objetivo", "tentou", "contido", "proprietario", "devolve", "destruido", "incrementa", "tempo_corpo", "et"]);
   var congelar = (o) => {
     if (o && typeof o === "object" && !Object.isFrozen(o)) {
       Object.freeze(o);
@@ -11545,6 +11750,10 @@ N11.extincao 0.5: sumir desaparecer
           }
           break;
         }
+        case "et":
+          aplicarEspacoTempo(E2, o, ev.papeis || {});
+          break;
+        // v4.24 · P03-E: espaço e tempo
         case "incrementa": {
           const x = (_d = E2.estado)[s] || (_d[s] = {});
           x[o] = (Number(x[o]) || 0) + (Number(f.valor) || 0) * (f.fator ?? 1);
@@ -11644,7 +11853,7 @@ N11.extincao 0.5: sumir desaparecer
     const rejeitados = [];
     const AUD = { violacoes: 0, rejeitados: 0, porTipo: {}, exemplos: [] };
     const entidadesFora = /* @__PURE__ */ new Map();
-    const ops = new Map(Object.entries(ACOES));
+    const ops = new Map(Object.entries({ ...ACOES, ...ACOES_ESPACO_TEMPO }));
     let entTx = [];
     const LEITURA = { set() {
       throw new TypeError("histórico do núcleo é somente leitura");
@@ -11896,7 +12105,8 @@ N11.extincao 0.5: sumir desaparecer
         precondicoes: regra.pre.map((c) => ({ ...c, sujeito: resolver2(c.sujeito, papeis), objeto: resolver2(c.objeto, papeis) })),
         efeitos: regra.efe.map((c) => ({ ...c, sujeito: resolver2(c.sujeito, papeis), objeto: resolver2(c.objeto, papeis), valor: resolver2(c.valor, papeis), ...campo ? { campo } : {} })),
         causas: causas.filter(Boolean),
-        testemunhas: testemunhas.map(pers).filter(Boolean),
+        testemunhas: testemunhas.map((t2) => typeof t2 === "string" && t2.startsWith("ent_") && entidades.has(t2) ? t2 : pers(t2)).filter(Boolean),
+        /* v4.24: aceita IDs (a percepção devolve IDs) */
         intencao,
         fonte,
         observavel: regra.observavel || "visivel"
@@ -11933,6 +12143,7 @@ N11.extincao 0.5: sumir desaparecer
         return null;
       }
       confirmarEvento(ev);
+      if (ev.efeitos.some((f) => f.tipo === "et" && f.objeto === "avancar")) for (const id of prazosVencidos(E2)) emitir("prazo_vencido", { prazo: id }, { fonte: "relógio", causas: [ev.id] });
       return ev.id;
     }
     const confirmar = () => {
@@ -11970,7 +12181,7 @@ N11.extincao 0.5: sumir desaparecer
       const papeis = {};
       for (const [k, v] of Object.entries(papeis0)) {
         if (v == null) continue;
-        papeis[k] = typeof v === "string" && v.startsWith("ent_") && entidades.has(v) ? v : ["agente", "paciente", "destinatario"].includes(k) ? pers(v) : ["local", "destino", "origem"].includes(k) ? entidade("lugar:" + v, { classe: "lugar", nome: v }) : ["objeto", "recipiente"].includes(k) && typeof v === "object" && v.instancia ? (papeis.local = entidade("lugar:" + v.lugar, { classe: "lugar", nome: v.lugar }), idDaInstancia(v)) : k === "objeto" && typeof v === "object" ? (papeis.local = entidade("lugar:" + v.lugar, { classe: "lugar", nome: v.lugar }), entidade(`obj:${v.lugar}#${v.nome}`, { classe: "objeto", nome: v.nome, prototipo: v.nome })) : k === "objetivo" && typeof v === "object" ? entidade("obj_" + v.id, { classe: "objetivo", nome: v.descricao, tipoObjetivo: v.tipo || "objetivo", dono: v.dono ? pers(v.dono) : null }) : v;
+        papeis[k] = typeof v === "string" && v.startsWith("ent_") && entidades.has(v) ? v : ["agente", "paciente", "destinatario"].includes(k) ? pers(v) : ["local", "destino", "origem", "pai"].includes(k) ? entidade("lugar:" + v, { classe: "lugar", nome: v }) : ["objeto", "recipiente"].includes(k) && typeof v === "object" && v.instancia ? (papeis.local = entidade("lugar:" + v.lugar, { classe: "lugar", nome: v.lugar }), idDaInstancia(v)) : k === "objeto" && typeof v === "object" ? (papeis.local = entidade("lugar:" + v.lugar, { classe: "lugar", nome: v.lugar }), entidade(`obj:${v.lugar}#${v.nome}`, { classe: "objeto", nome: v.nome, prototipo: v.nome })) : k === "objetivo" && typeof v === "object" ? entidade("obj_" + v.id, { classe: "objetivo", nome: v.descricao, tipoObjetivo: v.tipo || "objetivo", dono: v.dono ? pers(v.dono) : null }) : v;
       }
       return papeis;
     }
@@ -12147,6 +12358,21 @@ N11.extincao 0.5: sumir desaparecer
       },
       // v4.10 · P03-C-03: atributo de estado (energia…) sem criar entidade
       // v4.10 · P03-C-01: conhecimento de um personagem, com a transação aberta; ler não cria entidade
+      // v4.24 · P03-E: consultas de espaço e tempo (nomes de lugar ou IDs)
+      lugarId: (nome) => typeof nome === "string" && nome.startsWith("ent_") ? nome : porChave.get("lugar:" + nome),
+      dentroDe: (quem, lugar) => {
+        const q = typeof quem === "string" && quem.startsWith("ent_") ? quem : porChave.get("pers:" + quem);
+        const l = typeof lugar === "string" && lugar.startsWith("ent_") ? lugar : porChave.get("lugar:" + lugar);
+        return !!q && !!l && dentroDe(E2, q, l);
+      },
+      rota: (de, para, op2 = {}) => {
+        const a = porChave.get("lugar:" + de) ?? de, b = porChave.get("lugar:" + para) ?? para;
+        const r = rota(E2, a, b, op2);
+        return r && { ...r, caminho: r.caminho.map((x) => nomeDe(x)) };
+      },
+      perceptores: (lugar, op2 = {}) => perceptores(E2, porChave.get("lugar:" + lugar) ?? lugar, op2),
+      relogio: () => E2.tempo?.relogio ?? 0,
+      prazo: (id) => E2.tempo?.prazos[id] ? { ...E2.tempo.prazos[id] } : null,
       saberDe: (k, fato) => {
         const e = typeof k === "string" && k.startsWith("ent_") ? k : porChave.get("pers:" + k);
         if (!e || !(E2.saber[fato] || []).includes(e)) return null;
@@ -12480,7 +12706,7 @@ N11.extincao 0.5: sumir desaparecer
   }
   var VERBOS_MUNDO = OPERADORES.filter((o) => o.mundo).map((o) => [new RegExp(`^(${o.mundo.verbos.join("|")})`), o]);
   var verboDoMundo = (inf) => VERBOS_MUNDO.find(([rx]) => rx.test(inf))?.[1] || null;
-  function executar2(nucleo, id, papeis, { sorte = 0, causas = [], intencao, pacote = null, tentativa = true, emissao = {} } = {}) {
+  function executar2(nucleo, id, papeis, { sorte = 0, causas = [], intencao, pacote = null, tentativa = true, emissao = {}, consumir = false, meio = "a_pe" } = {}) {
     const o = operador(id, acoesDoPacote(pacote).operadores);
     if (!o) throw new Error(`operador desconhecido: ${id}`);
     const eventos = [];
@@ -12503,7 +12729,18 @@ N11.extincao 0.5: sumir desaparecer
     if (emissao.transacional) return { ok: !nucleo.ultimoPendenteRecusado?.(), eventos, pendente: true };
     if (ev) eventos.push(ev);
     const e = ev ? nucleo.eventoPorId(ev) : null;
-    return { ok: !!ev && e?.estadoAcao !== "fracassada", eventos };
+    const ok = !!ev && e?.estadoAcao !== "fracassada";
+    if (consumir && ev) {
+      let minutos = (Number(o.custo?.tempo) || 0) * 60;
+      if (["caminhar", "viajar"].includes(id) && papeis.destino) {
+        const origem = e.local, r = origem ? nucleo.rota(origem, nucleo.lugarId(papeis.destino) ?? papeis.destino, { meio }) : null;
+        if (r) minutos = r.minutos;
+      }
+      if (minutos > 0) eventos.push(nucleo.emitir("avancar_tempo", { minutos }, { causas: [ev], fonte: "duração de " + id }));
+      const energia = Number(o.custo?.energia) || 0;
+      if (energia > 0 && papeis.agente) eventos.push(nucleo.emitir("gastar_energia", { agente: papeis.agente, custo: energia }, { causas: [ev], fonte: "custo de " + id }));
+    }
+    return { ok, eventos };
   }
   function reentrarEmCena(nucleo, id, dia) {
     const visto = nucleo.estadoDe(id, "vistoDia");
@@ -12890,7 +13127,7 @@ N11.extincao 0.5: sumir desaparecer
     RELOGIOS: () => RELOGIOS,
     REQUISITOS: () => REQUISITOS,
     affordancesDe: () => affordancesDe,
-    ancestrais: () => ancestrais,
+    ancestrais: () => ancestrais2,
     consultarMundo: () => consultarMundo,
     criarMundo: () => criarMundo,
     funcaoDe: () => funcaoDe,
@@ -12926,7 +13163,7 @@ N11.extincao 0.5: sumir desaparecer
     "substancia.comida": { pai: "substancia", nome: "comida" },
     "substancia.agua": { pai: "substancia", nome: "água" }
   };
-  var ancestrais = (t2) => {
+  var ancestrais2 = (t2) => {
     const r = [];
     for (let x = t2; x; x = ONTOLOGIA2[x]?.pai) r.push(x);
     return r;
@@ -12976,7 +13213,7 @@ N11.extincao 0.5: sumir desaparecer
   };
   function affordancesDe(n) {
     const r = {};
-    for (const t2 of tiposDe(n)) for (const a of ancestrais(t2)) Object.assign(r, Object.fromEntries(Object.entries(AFFORDANCES[a] || {}).filter(([k]) => !(k in r))));
+    for (const t2 of tiposDe(n)) for (const a of ancestrais2(t2)) Object.assign(r, Object.fromEntries(Object.entries(AFFORDANCES[a] || {}).filter(([k]) => !(k in r))));
     return r;
   }
   var REQUISITOS = [
@@ -13645,7 +13882,7 @@ N11.extincao 0.5: sumir desaparecer
           if (e.pre(s, null)) r.push({ e, o: null });
           continue;
         }
-        for (const i of Lx.inv.values()) if (i.tipos.some((t2) => ancestrais(t2).includes(e.papel)) && e.pre(s, i, donoDe)) {
+        for (const i of Lx.inv.values()) if (i.tipos.some((t2) => ancestrais2(t2).includes(e.papel)) && e.pre(s, i, donoDe)) {
           r.push({ e, o: i });
         }
       }
@@ -15727,12 +15964,12 @@ N11.extincao 0.5: sumir desaparecer
   function criarAfeto(P3, rnd, esc2, mudarRel = () => {
   }, { antagonistas = ["A", "A2", "X"] } = {}) {
     const st = {};
-    const tmp = (id) => TEMPERAMENTO[id] || TEMP_PADRAO;
-    const estado2 = (id) => st[id] || (st[id] = { em: {}, humor: [...tmp(id).base], historico: [] });
+    const tmp2 = (id) => TEMPERAMENTO[id] || TEMP_PADRAO;
+    const estado2 = (id) => st[id] || (st[id] = { em: {}, humor: [...tmp2(id).base], historico: [] });
     const log = [];
     function avaliar2(ev) {
       const { quem } = ev;
-      const t2 = tmp(quem);
+      const t2 = tmp2(quem);
       const d = ev.desej ?? 0, imp = ev.importancia ?? 0.5, ines = ev.inesperado ?? 0.3, ctl = ev.controle ?? 0.5, jus = ev.justo ?? 0;
       const base2 = 10 * Math.abs(d) * (0.4 + 0.6 * imp) * (0.7 + 0.5 * ines) * t2.reatividade;
       const out = [];
@@ -15802,7 +16039,7 @@ N11.extincao 0.5: sumir desaparecer
           s.em[e] = +(s.em[e] * fator).toFixed(2);
           if (s.em[e] < 0.5) delete s.em[e];
         }
-        const b = tmp(id).base;
+        const b = tmp2(id).base;
         s.humor = s.humor.map((h, j) => +(h + (b[j] - h) * 0.15).toFixed(3));
       }
     }
@@ -15817,7 +16054,7 @@ N11.extincao 0.5: sumir desaparecer
     function frase(id, emo, S, { causa = null, modo = null, ponto = true } = {}) {
       const E2 = EMOCOES3[emo.e];
       if (!E2) return null;
-      const t2 = tmp(id);
+      const t2 = tmp2(id);
       const neg = NEGATIVAS.has(emo.e);
       const m = modo || (neg && t2.regulacao === "esconder" && rnd() < 0.35 ? "regulada" : esc2(["nomeada", "mostrada", "mostrada", "corpo", "tendencia"], "modoEmo"));
       const nome = E2.nome, int = intensPal(emo.i, esc2), corpo = esc2(CORPO[emo.e] || ["um aperto no peito"], "corpo" + emo.e), gesto = esc2(GESTO2[emo.e] || ["ficou quieto"], "gesto" + emo.e);
@@ -15903,7 +16140,7 @@ N11.extincao 0.5: sumir desaparecer
       for (const p of Object.values(por)) p.curva = Object.entries(p.curva).map(([c, vs]) => [+c, +(vs.reduce((a, b) => a + b, 0) / vs.length).toFixed(2)]);
       return { log, porPersonagem: por, humorFinal: Object.fromEntries(Object.entries(st).map(([k, s]) => [k, s.humor])) };
     }
-    return exporEstado({ compactar, avaliar: avaliar2, sentir, decair, dominante, humor, valencia: valencia2, frase, eco, pensamento, tipoDePensamento, sentimentoAtual, corpoAtual, resumo, estado: estado2, temperamento: tmp }, { st, log, LF }, {});
+    return exporEstado({ compactar, avaliar: avaliar2, sentir, decair, dominante, humor, valencia: valencia2, frase, eco, pensamento, tipoDePensamento, sentimentoAtual, corpoAtual, resumo, estado: estado2, temperamento: tmp2 }, { st, log, LF }, {});
   }
   function artigo2(nome) {
     const fem = /(ção|são|dão|dade|eza|ança|ença|ia|ura|a)$/.test(nome.split(" ")[0]) && !/^(medo|alívio|orgulho|carinho|ódio)/.test(nome);
@@ -21647,7 +21884,7 @@ N11.extincao 0.5: sumir desaparecer
   var VALIDACAO = { "embaralhar": { "total": 0.875, "antigo": 0 }, "concordancia": { "total": 1, "antigo": 0 }, "duplicar": { "total": 1, "antigo": 1 }, "semResposta": { "total": 1, "antigo": 0.833 }, "inchar": { "total": 1, "antigo": 1 }, "vocabularioRaro": { "total": 0.792, "antigo": 0 } };
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.23.0";
+  var VERSAO_CHECKPOINT = "4.24.0";
   var POS_RX = /(^|[^\p{L}])(sorri\p{L}*|riu|ria|riam|rindo|risada\p{L}*|alegr\p{L}*|feliz\p{L}*|content\p{L}*|aliviad\p{L}*|achou graça|quase riu|satisfeit\p{L}*|animad\p{L}*)(?![\p{L}])/iu;
   var NEG_RX = /(^|[^\p{L}])(chor\p{L}*|lágrima\p{L}*|desesper\p{L}*|trist\p{L}*|apavor\p{L}*|angústia|amargur\p{L}*)(?![\p{L}])/iu;
   var DOR_FERIDO = ["O ombro ainda latejava a cada movimento mais brusco.", "O ferimento repuxava quando ele esquecia e esticava o braço.", "Cada passo lembrava a luta: o corpo ainda não tinha perdoado.", "Doía para respirar fundo, e ele respirava raso de propósito.", "O curativo estava úmido de novo; ele fingiu não perceber."];
@@ -25148,12 +25385,12 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
     const nomeArq = (c, k) => path.join(dir, c, encodeURIComponent(String(k)) + ".json");
     const escreverAtomico = async (arq, txt) => {
       await fs.mkdir(path.dirname(arq), { recursive: true });
-      const tmp = arq + ".tmp-" + process.pid + "-" + Math.random().toString(36).slice(2);
+      const tmp2 = arq + ".tmp-" + process.pid + "-" + Math.random().toString(36).slice(2);
       try {
-        await fs.writeFile(tmp, txt);
-        await fs.rename(tmp, arq);
+        await fs.writeFile(tmp2, txt);
+        await fs.rename(tmp2, arq);
       } catch (e) {
-        await fs.rm(tmp, { force: true });
+        await fs.rm(tmp2, { force: true });
         if (e.code === "ENOSPC") throw new SemEspaco(e.message);
         throw e;
       }

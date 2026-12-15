@@ -1,11 +1,11 @@
 {
- "gerado": "2026-12-15T10:37:45.861Z",
+ "gerado": "2026-12-15T11:55:05.572Z",
  "totais": {
-  "modulos": 84,
-  "linhas": 19540,
-  "kb": 1657,
+  "modulos": 85,
+  "linhas": 19685,
+  "kb": 1669,
   "obraKB": 208.8,
-  "naGeracao": 49,
+  "naGeracao": 50,
   "foraDaGeracao": [
    "analiseobra.js",
    "armazenamento.js",
@@ -46,8 +46,8 @@
  },
  "modulos": {
   "acoes.js": {
-   "linhas": 261,
-   "kb": 34.4,
+   "linhas": 270,
+   "kb": 35.3,
    "exportacoes": 16,
    "imports": [
     "nucleo.js"
@@ -638,6 +638,20 @@
    "naGeracao": true,
    "exposto": true
   },
+  "espaco-tempo.js": {
+   "linhas": 124,
+   "kb": 9.5,
+   "exportacoes": 11,
+   "imports": [],
+   "importadoPor": [
+    "index.js",
+    "nucleo.js"
+   ],
+   "responsabilidade": "Motor narrativo — v4.24 · P03-E · espaço e tempo no núcleo.",
+   "mencoesTeste": 1,
+   "naGeracao": true,
+   "exposto": true
+  },
   "estaticos.js": {
    "linhas": 38,
    "kb": 1.9,
@@ -746,8 +760,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 777,
-   "kb": 42.3,
+   "linhas": 778,
+   "kb": 42.4,
    "exportacoes": 8,
    "imports": [
     "intencoes.js",
@@ -842,7 +856,8 @@
     "frio.js",
     "contratos.js",
     "memoria-contratos.js",
-    "planejador.js"
+    "planejador.js",
+    "espaco-tempo.js"
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
@@ -1114,11 +1129,12 @@
    "exposto": true
   },
   "nucleo.js": {
-   "linhas": 422,
-   "kb": 51.4,
+   "linhas": 433,
+   "kb": 52.9,
    "exportacoes": 13,
    "imports": [
-    "serializacao.js"
+    "serializacao.js",
+    "espaco-tempo.js"
    ],
    "importadoPor": [
     "acoes.js",

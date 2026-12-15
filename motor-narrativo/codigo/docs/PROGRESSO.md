@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-15 · v4.24.0 · Especificação mestra v6, incremento 24 (espaço e tempo)
+
+O motor agora sabe onde fica cada lugar dentro do outro (o cômodo dentro da casa, a casa dentro da cidade), quanto tempo se leva de um lugar a outro a pé ou a cavalo, que dia é em cada universo, quem consegue ver ou ouvir o que acontece atrás de uma porta, quando um prazo vence e quanto tempo e energia uma ação custa. Também distingue a ordem dos acontecimentos da ordem em que são contados (flashbacks). A obra sai igual; o uso disso na escrita vem com a inversão do fluxo (P03-G).
+
 ## 2026-12-15 · v4.23.0 · Especificação mestra v6, incremento 23 (o protagonista decide)
 
 O protagonista agora escolhe o rumo de cada capítulo como os outros personagens escolhem o deles: o enredo diz o que é urgente, e ele pesa isso com o próprio temperamento, o cansaço e a vontade de companhia. A qualidade medida subiu um pouco. Todo personagem tem o raciocínio registrado (o que percebeu, o que queria, o que decidiu e por quê mudou de ideia), e há um planejador novo que monta sozinho sequências de ações que ninguém escreveu.

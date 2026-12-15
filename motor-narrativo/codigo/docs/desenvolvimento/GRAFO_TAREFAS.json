@@ -1251,8 +1251,14 @@
       "estimativaComplexidade": 23
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/espaco-tempo.test.js › lugar tem pai; estar no cômodo é estar no edifício, na cidade, na região e no universo",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P03-E",
       "fase": "P03",
       "titulo": "Espaço e tempo (hierarquia, rotas, calendário)",
@@ -1305,7 +1311,8 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 20
+      "estimativaComplexidade": 20,
+      "notas": "v4.24: espaço e tempo no núcleo, por eventos (engine/src/espaco-tempo.js): hierarquia de lugares, rotas com tempo e meio de transporte, calendário por universo com taxa, percepção por cômodo e porta, efeitos temporários e prazos (prazo vencido vira evento), consumo de tempo e energia dos operadores (executarAcao com consumir), tempo do discurso separado da fábula. A obra ainda não usa nada disso (sai idêntica); ligar à geração é parte da P03-G."
     },
     {
       "estado": "pendente",
@@ -7678,8 +7685,14 @@
       "estimativaComplexidade": 3
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/espaco-tempo.test.js › lugar tem pai; estar no cômodo é estar no edifício, na cidade, na região e no universo",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P03-E-01",
       "fase": "P03",
       "titulo": "hierarquia espacial (universo → cômodo) no núcleo",
@@ -7714,8 +7727,19 @@
       "estimativaComplexidade": 3
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/espaco-tempo.test.js › caminho mínimo entre lugares",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/espaco-tempo.test.js › a viagem consome o tempo da rota e o meio de transporte muda a duração",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P03-E-02",
       "fase": "P03",
       "titulo": "conexões, rotas e tempo de viagem",
@@ -7751,8 +7775,19 @@
       "estimativaComplexidade": 3
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/espaco-tempo.test.js › o instante absoluto vira data do calendário e volta",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/espaco-tempo.test.js › universos com taxas temporais diferentes",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P03-E-03",
       "fase": "P03",
       "titulo": "calendário e relógio por universo com tempo absoluto",
@@ -7788,8 +7823,19 @@
       "estimativaComplexidade": 3
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/espaco-tempo.test.js › testemunha só quem está ao alcance",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/espaco-tempo.test.js › porta fechada bloqueia a visão (e o som normal); aberta, quem está no corredor vê",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P03-E-04",
       "fase": "P03",
       "titulo": "percepção espacial: visibilidade e alcance auditivo",
@@ -7826,8 +7872,19 @@
       "estimativaComplexidade": 3
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/espaco-tempo.test.js › o efeito expira no instante certo",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/espaco-tempo.test.js › prazo vencido gera evento (e prazo cumprido não)",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P03-E-05",
       "fase": "P03",
       "titulo": "prazos, compromissos e efeitos temporários",
@@ -7863,8 +7920,14 @@
       "estimativaComplexidade": 2
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/espaco-tempo.test.js › executar operador com duração avança o relógio da cena, e a energia do agente cai pelo custo",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P03-E-06",
       "fase": "P03",
       "titulo": "custo e duração dos operadores consumidos pelo tempo e pela energia",
@@ -7900,8 +7963,14 @@
       "estimativaComplexidade": 3
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/espaco-tempo.test.js › flashback e elipse não mudam o instante da fábula; a ordem narrativa difere da cronológica nos metadados",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P03-E-07",
       "fase": "P03",
       "titulo": "tempo da história separado do tempo do discurso",

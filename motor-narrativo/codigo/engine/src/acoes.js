@@ -174,7 +174,7 @@ export const verboDoMundo = (inf) => VERBOS_MUNDO.find(([rx]) => rx.test(inf))?.
  * seguinte falharia) e depois o próprio operador. sorte (0–1): comparado à probabilidade — abaixo dela, sucesso; acima,
  * os efeitos de fracasso (tentativa fracassada, que fica no histórico). Devolve { ok, eventos }.
  */
-export function executar(nucleo, id, papeis, { sorte = 0, causas = [], intencao, pacote = null, tentativa = true, emissao = {} } = {}) {
+export function executar(nucleo, id, papeis, { sorte = 0, causas = [], intencao, pacote = null, tentativa = true, emissao = {}, consumir = false, meio = 'a_pe' } = {}) {
   const o = operador(id, acoesDoPacote(pacote).operadores); if (!o) throw new Error(`operador desconhecido: ${id}`);
   const eventos = [];
   for (const p of o.passos || []) {
@@ -190,7 +190,16 @@ export function executar(nucleo, id, papeis, { sorte = 0, causas = [], intencao,
   if (emissao.transacional) return { ok: !nucleo.ultimoPendenteRecusado?.(), eventos, pendente: true };
   if (ev) eventos.push(ev);
   const e = ev ? nucleo.eventoPorId(ev) : null;
-  return { ok: !!ev && e?.estadoAcao !== 'fracassada', eventos };
+  const ok = !!ev && e?.estadoAcao !== 'fracassada';
+  // v4.24 · P03-E-06: quem pede consumo paga o operador: a duração avança o relógio (a viagem leva o tempo da rota, pelo
+  // meio de transporte) e a energia do agente cai pelo custo. Tentativa fracassada também gasta tempo e energia.
+  if (consumir && ev) {
+    let minutos = (Number(o.custo?.tempo) || 0) * 60;
+    if (['caminhar', 'viajar'].includes(id) && papeis.destino) { const origem = e.local, r = origem ? nucleo.rota(origem, nucleo.lugarId(papeis.destino) ?? papeis.destino, { meio }) : null; if (r) minutos = r.minutos; }
+    if (minutos > 0) eventos.push(nucleo.emitir('avancar_tempo', { minutos }, { causas: [ev], fonte: 'duração de ' + id }));
+    const energia = Number(o.custo?.energia) || 0; if (energia > 0 && papeis.agente) eventos.push(nucleo.emitir('gastar_energia', { agente: papeis.agente, custo: energia }, { causas: [ev], fonte: 'custo de ' + id }));
+  }
+  return { ok, eventos };
 }
 
 /**

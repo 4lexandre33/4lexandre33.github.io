@@ -2,6 +2,17 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 24 · 2026-12-15 · v4.24.0 · P03-E: espaço e tempo no núcleo
+
+Todo o espaço e o tempo entram por eventos, então o histórico os reconstrói. Ficam em dois campos do estado, criados só quando usados (`E.esp`, `E.tempo`; redutor em `engine/src/espaco-tempo.js`). A obra sai idêntica (texto, estado, núcleo e crítica iguais em 40 capítulos): ela ainda não usa nada disto, e ligar à geração faz parte da P03-G.
+- **E-01 · hierarquia:** `definir_lugar` com pai e tipo (universo → região → cidade → edifício → cômodo). `N.dentroDe(quem, lugar)`: estar na biblioteca é estar no Solar, em Porto Azul, no Vale e na Terra.
+- **E-02 · rotas:** `conectar_lugares` com minutos (e porta). `N.rota` dá o caminho mínimo (Dijkstra): biblioteca → corredor → mercado → Serra → mina, 291 min, e não o atalho de 600. O meio de transporte multiplica a duração (a pé 1; cavalo 0,35; carro 0,12…).
+- **E-03 · calendário:** `criarCalendario` converte o instante absoluto em data do universo e de volta (meses e horas por dia próprios). A taxa muda de universo para universo: 6 h absolutas = 60 h na fenda de dias de 20 h.
+- **E-04 · percepção:** `N.perceptores(lugar)` diz quem vê e quem ouve: o próprio cômodo e os vizinhos por passagem ou porta aberta. Porta fechada bloqueia a visão e o som normal; som alto passa. Quem está longe não testemunha. O núcleo agora aceita IDs como testemunhas.
+- **E-05 · prazos e efeitos temporários:** `efeito_temporario` volta ao valor anterior no minuto exato em que expira. `definir_prazo`: quando o relógio passa do prazo aberto, o núcleo emite `prazo_vencido`, causado pelo evento que passou o relógio; prazo cumprido não vence.
+- **E-06 · duração e custo:** `executarAcao(..., { consumir: true })` avança o relógio pela duração do operador (a viagem leva o tempo da rota pelo meio escolhido) e desconta a energia do agente. Sem `consumir`, nada muda (é como a obra chama hoje).
+- **E-07 · tempo do discurso:** `criarTempoDoDiscurso(N)` registra a ordem da narração (cena, flashback, elipse) sem mexer na fábula e aponta as anacronias.
+
 ## Incremento 23 · 2026-12-15 · v4.23.0 · BUG-023, P05-A (BDI universal) e P05-B (GOAP/A* sobre a linguagem de ações)
 
 **BUG-023 · o protagonista decide pelo deliberador dos agentes.** Depois do piloto, o diretor deixa de escolher sozinho o arco do capítulo: oferece os arcos possíveis com a urgência da história (a pressão do enredo), e o protagonista pesa cada um com os próprios traços (o traço que o arco pede) e necessidades (cansado ou ferido evita a luta; carente busca companhia). Ele confere com o GOAP que há caminho com as ações dele e registra o dilema quando dois arcos opostos quase empatam (`AG.decidirArco`). Cada cena vira intenção dele, com plano GOAP (`AG.deliberarCena`). O piloto não muda.
