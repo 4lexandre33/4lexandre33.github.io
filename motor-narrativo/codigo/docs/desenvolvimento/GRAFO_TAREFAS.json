@@ -1315,8 +1315,14 @@
       "notas": "v4.24: espaço e tempo no núcleo, por eventos (engine/src/espaco-tempo.js): hierarquia de lugares, rotas com tempo e meio de transporte, calendário por universo com taxa, percepção por cômodo e porta, efeitos temporários e prazos (prazo vencido vira evento), consumo de tempo e energia dos operadores (executarAcao com consumir), tempo do discurso separado da fábula. A obra ainda não usa nada disso (sai idêntica); ligar à geração é parte da P03-G."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/inferencia.test.js › morte afirmada como fato faz o crítico acusar quem volta a agir; morte suposta, não",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P03-F",
       "fase": "P03",
       "titulo": "Inferência com justificativa e manutenção de verdade",
@@ -6508,8 +6514,24 @@
       "estimativaComplexidade": 3
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-036 maioria das frases nasce de um evento",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/evento-antes-da-frase.test.js › o evento da cena é anterior às frases que o realizam (a cena foi planejada antes de ser escrita)",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/evento-antes-da-frase.test.js › quase toda frase aponta um evento do núcleo que existe",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P01-BUG-036",
       "fase": "P01",
       "titulo": "Corrigir BUG-036: Evento criado depois da frase",
@@ -6537,7 +6559,8 @@
       "riscos": [],
       "migracao": null,
       "rollback": "reverter o commit",
-      "estimativaComplexidade": 3
+      "estimativaComplexidade": 3,
+      "notas": "v4.25: cada cena é emitida como evento (iniciar_cena, sem efeito no mundo) antes da primeira frase; frase sem evento próprio aponta o evento da cena que realiza (o plano antes do desfecho, o resolver_cena depois). 95–96% das frases com evento (17% com evento próprio, o resto o da cena), contra 17% antes. Texto idêntico (A/B igual por construção); o grafo causal ganhou as arestas de motivação das cenas e o ritmo não conta o plano como acontecimento. A inversão completa (nenhuma frase gera evento novo) é a P03-G-01."
     },
     {
       "estado": "concluida",
@@ -8170,12 +8193,22 @@
       "estimativaComplexidade": 3
     },
     {
-      "estado": "implementada",
+      "estado": "concluida",
       "evidencias": [
         {
           "tipo": "teste",
           "ref": "tests/integracao/inferencia.test.js › distinção fato confirmado, inferência, hipótese e possibilidade",
           "data": "2026-12-14"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/inferencia.test.js › cada proposição da frase tem estatuto: fato, inferência, hipótese ou possibilidade",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/inferencia.test.js › o crítico consulta o motor de inferência: o estatuto da proposição nele vence o da frase",
+          "data": "2026-12-15"
         }
       ],
       "id": "P03-F-05",
@@ -8210,7 +8243,7 @@
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
       "estimativaComplexidade": 2,
-      "notas": "v4.13: estatutos (fato, inferência, hipótese, possibilidade) e propagação do mais fraco funcionando; falta o crítico de continuidade consultar o motor de inferência (hoje ele não sabe o estatuto das proposições)."
+      "notas": "v4.13: estatutos (fato, inferência, hipótese, possibilidade) e propagação do mais fraco funcionando; falta o crítico de continuidade consultar o motor de inferência (hoje ele não sabe o estatuto das proposições). v4.25: concluída — o crítico de continuidade lê o estatuto da proposição (do motor de inferência, quando ela está nele; senão da frase: modalizador, \"dizem que\", condicional) e só registra morte afirmada como fato."
     },
     {
       "estado": "pendente",

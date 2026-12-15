@@ -59,7 +59,7 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P01-BUG-033 | Corrigir BUG-033: Ritmo global periódico | P0 | 3 | pendente | P00-D | — |
 | P01-BUG-034 | Corrigir BUG-034: Avaliadores superficiais e mal calibrados | P0 | 3 | pendente | P00-D | — |
 | P01-BUG-035 | Corrigir BUG-035: Gramática composicional com cobertura parcial | P0 | 3 | pendente | P00-D | — |
-| P01-BUG-036 | Corrigir BUG-036: Evento criado depois da frase | P0 | 3 | pendente | P00-D | — |
+| P01-BUG-036 | Corrigir BUG-036: Evento criado depois da frase | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-036 maioria das frases nasce de um evento; tests/integracao/evento-antes-da-frase.test.js › o evento da cena é anterior às frases que o realizam (a cena foi planejada antes de ser escrita); tests/integracao/evento-antes-da-frase.test.js › quase toda frase aponta um evento do núcleo que existe |
 | P01-BUG-031-01 | entidades do núcleo de coisas fora de cena vão para o frio | P0 | 3 | concluida | P00-D | tests/escala/memoria-por-capitulo.test.js › entidades do núcleo de coisas fora de cena vão para o frio; tests/escala/memoria-por-capitulo.test.js › BUG-031-01: entidades + porInstancia do núcleo crescem menos de 0,3 KB/cap e a entidade arquivada continua achável pelo id; tests/escala/memoria-por-capitulo.test.js › BUG-031-01: com frio, o objetivo encerrado sai da RAM do núcleo e continua achável pelo id |
 | P01-BUG-031-02 | relações temporais fechadas saem da RAM | P0 | 3 | concluida | P00-D | tests/escala/memoria-por-capitulo.test.js › relações temporais fechadas saem da RAM |
 | P01-BUG-031-03 | contagem de uso de moldes com janela e decaimento calibrado | P0 | 4 | concluida | P00-D | tests/escala/memoria-por-capitulo.test.js › contagem de uso de moldes com janela e decaimento calibrado; tests/escala/memoria-por-capitulo.test.js › BUG-031-03: contagem de uso de moldes limitada (gerações de 50 capítulos): não cresce entre 150 e 300; tests/escala/memoria-por-capitulo.test.js › checkpoint no capítulo 120 retoma idêntico |
@@ -106,7 +106,7 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P03-C | Estado autoritativo unificado (P, MW, NUC, AG, E, AF, MEM, NI) | P0 | 16 | concluida | P01-E, P03-A, P01-BUG-032, P03-C-01, P03-C-02, P03-C-03, P03-C-04, P03-C-05 | tests/integracao/estado-unificado.test.js › conhecimento dos personagens conferido contra o núcleo |
 | P03-D | Simulação universal do mundo | P0 | 23 | concluida | P03-B, P03-D-01, P03-D-02, P03-D-03, P03-D-04, P03-D-05, P03-D-06 | tests/integracao/simulacao.test.js › mundo executa os verbos pela linguagem de ações; tests/integracao/simulacao.test.js › sistemas de poder declarativos por universo; tests/integracao/simulacao.test.js › cosmologia e dimensões (regras por universo) |
 | P03-E | Espaço e tempo (hierarquia, rotas, calendário) | P0 | 20 | concluida | P03-D, P03-E-01, P03-E-02, P03-E-03, P03-E-04, P03-E-05, P03-E-06, P03-E-07 | tests/integracao/espaco-tempo.test.js › lugar tem pai; estar no cômodo é estar no edifício, na cidade, na região e no universo |
-| P03-F | Inferência com justificativa e manutenção de verdade | P0 | 13 | pendente | P03-A, P03-D, P03-F-01, P03-F-02, P03-F-03, P03-F-04, P03-F-05 | — |
+| P03-F | Inferência com justificativa e manutenção de verdade | P0 | 13 | concluida | P03-A, P03-D, P03-F-01, P03-F-02, P03-F-03, P03-F-04, P03-F-05 | tests/integracao/inferencia.test.js › morte afirmada como fato faz o crítico acusar quem volta a agir; morte suposta, não |
 | P03-G | Inversão do fluxo: evento antes da frase | P0 | 17 | pendente | P03-C, P03-D, P03-E, P03-F, P01-BUG-036, P03-G-01, P03-G-02, P03-G-03, P03-G-04 | — |
 | P03-B-01 | verbos do mundo declarados como operadores da linguagem | P0 | 3 | concluida | P03-A | tests/integracao/acoes.test.js › verbos do mundo declarados como operadores da linguagem |
 | P03-B-02 | operadores de universo carregados dos pacotes | P0 | 2 | concluida | P03-A, P03-B-01 | tests/integracao/acoes.test.js › operadores de universo carregados dos pacotes; tests/integracao/acoes.test.js › o especializado só existe no universo que o declara |
@@ -132,7 +132,7 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P03-F-02 | encadeamento para trás para perguntas | P0 | 3 | concluida | P03-A, P03-D | tests/integracao/inferencia.test.js › encadeamento para trás para perguntas |
 | P03-F-03 | justificativa, premissas e dependências em cada inferência | P0 | 2 | concluida | P03-A, P03-D, P03-F-01 | tests/integracao/inferencia.test.js › justificativa, premissas e dependências em cada inferência |
 | P03-F-04 | manutenção de verdade: retirar premissa retira conclusões | P0 | 3 | concluida | P03-A, P03-D, P03-F-03 | tests/integracao/inferencia.test.js › manutenção de verdade: retirar premissa retira conclusões |
-| P03-F-05 | distinção fato confirmado, inferência, hipótese e possibilidade | P0 | 2 | implementada | P03-A, P03-D, P03-F-03 | tests/integracao/inferencia.test.js › distinção fato confirmado, inferência, hipótese e possibilidade |
+| P03-F-05 | distinção fato confirmado, inferência, hipótese e possibilidade | P0 | 2 | concluida | P03-A, P03-D, P03-F-03 | tests/integracao/inferencia.test.js › distinção fato confirmado, inferência, hipótese e possibilidade; tests/integracao/inferencia.test.js › cada proposição da frase tem estatuto: fato, inferência, hipótese ou possibilidade; tests/integracao/inferencia.test.js › o crítico consulta o motor de inferência: o estatuto da proposição nele vence o da frase |
 | P03-G-01 | cena planejada como eventos antes de qualquer frase | P0 | 5 | pendente | P03-C, P03-D, P03-E, P03-F | — |
 | P03-G-02 | realização textual a partir dos eventos planejados | P0 | 5 | pendente | P03-C, P03-D, P03-E, P03-F, P03-G-01 | — |
 | P03-G-03 | verificação de correspondência texto × eventos | P0 | 3 | pendente | P03-C, P03-D, P03-E, P03-F, P03-G-02 | — |
@@ -524,29 +524,6 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
   - aceita quando: 10 lotes de 1.000 = obra contínua (hash dos resumos); sem regeneração
   - teste: `tests/escala/incremental.test.js › geração retomável em lotes (parar a cada N e continuar)`
   - depende de: P02-E, P02-G-01
-
-## P03-F · Inferência com justificativa e manutenção de verdade
-
-- **P03-F-01** regras de produção com encadeamento para frente _(concluida, P0, complexidade 3)_
-  - aceita quando: fato novo dispara regras até o ponto fixo; limite de iterações e detecção de ciclo
-  - teste: `tests/integracao/inferencia.test.js › regras de produção com encadeamento para frente`
-  - depende de: P03-A, P03-D
-- **P03-F-02** encadeamento para trás para perguntas _(concluida, P0, complexidade 3)_
-  - aceita quando: "quem pode saber X?" respondido com a cadeia de justificativas
-  - teste: `tests/integracao/inferencia.test.js › encadeamento para trás para perguntas`
-  - depende de: P03-A, P03-D
-- **P03-F-03** justificativa, premissas e dependências em cada inferência _(concluida, P0, complexidade 2)_
-  - aceita quando: toda conclusão tem premissas consultáveis; conclusão sem premissa é recusada
-  - teste: `tests/integracao/inferencia.test.js › justificativa, premissas e dependências em cada inferência`
-  - depende de: P03-A, P03-D, P03-F-01
-- **P03-F-04** manutenção de verdade: retirar premissa retira conclusões _(concluida, P0, complexidade 3)_
-  - aceita quando: desmentir uma premissa derruba as conclusões dependentes e só elas
-  - teste: `tests/integracao/inferencia.test.js › manutenção de verdade: retirar premissa retira conclusões`
-  - depende de: P03-A, P03-D, P03-F-03
-- **P03-F-05** distinção fato confirmado, inferência, hipótese e possibilidade _(implementada, P0, complexidade 2)_
-  - aceita quando: cada proposição tem estatuto; crítico não trata hipótese como fato
-  - teste: `tests/integracao/inferencia.test.js › distinção fato confirmado, inferência, hipótese e possibilidade`
-  - depende de: P03-A, P03-D, P03-F-03
 
 ## P03-G · Inversão do fluxo: evento antes da frase
 

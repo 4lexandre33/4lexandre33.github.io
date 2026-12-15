@@ -43,6 +43,7 @@ export const ACOES = {
   saber: { observavel: 'oculto', pre: [], efe: [{ tipo: 'sabe', sujeito: '$agente', objeto: '$fato' }] },
   mentir: { pre: [{ tipo: 'vivo', sujeito: '$agente' }], efe: [{ tipo: 'cre', sujeito: '$paciente', objeto: '$falso', valor: '$fato' }] },
   // v4.22 · P04-D-02/03: rumor (crença que chega de boca em boca, perdendo confiança) e evidência contrária (revisa a crença)
+  iniciar_cena: { pre: [], efe: [] }, // v4.25 · BUG-036: a cena planejada, antes da primeira frase
   rumor: { observavel: 'oculto', pre: [], efe: [{ tipo: 'cre', sujeito: '$paciente', objeto: '$fato' }] },
   evidencia_contraria: { observavel: 'oculto', pre: [], efe: [{ tipo: 'revisa', sujeito: '$paciente', objeto: '$fato', valor: '$peso' }] },
   desmentir: { pre: [], efe: [{ tipo: 'refuta', sujeito: '$paciente', objeto: '$falso' }, { tipo: 'sabe', sujeito: '$paciente', objeto: '$fato' }] },

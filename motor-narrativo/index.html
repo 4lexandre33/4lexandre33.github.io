@@ -499,6 +499,7 @@ var MotorNarrativo = (() => {
     GRAUS: () => GRAUS,
     LIMITES_PADRAO: () => LIMITES_PADRAO,
     MAPA_SEMANTICO: () => MAPA_SEMANTICO,
+    MARCAS_ESTATUTO: () => MARCAS_ESTATUTO,
     MEIOS: () => MEIOS,
     METODOS_SABER: () => METODOS_SABER,
     MODALIDADES: () => MODALIDADES,
@@ -691,6 +692,7 @@ var MotorNarrativo = (() => {
     estatisticasCombinacoes: () => estatisticasCombinacoes,
     estatisticasLexico: () => estatisticasLexico,
     estatisticasRelacoes: () => estatisticasRelacoes,
+    estatutoDe: () => estatutoDe,
     estenderClasses: () => estenderClasses,
     excecaoNarrativa: () => excecaoNarrativa,
     executar: () => executar,
@@ -3024,7 +3026,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.24.0";
+  var VERSAO = "4.25.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -11579,6 +11581,8 @@ N11.extincao 0.5: sumir desaparecer
     saber: { observavel: "oculto", pre: [], efe: [{ tipo: "sabe", sujeito: "$agente", objeto: "$fato" }] },
     mentir: { pre: [{ tipo: "vivo", sujeito: "$agente" }], efe: [{ tipo: "cre", sujeito: "$paciente", objeto: "$falso", valor: "$fato" }] },
     // v4.22 · P04-D-02/03: rumor (crença que chega de boca em boca, perdendo confiança) e evidência contrária (revisa a crença)
+    iniciar_cena: { pre: [], efe: [] },
+    // v4.25 · BUG-036: a cena planejada, antes da primeira frase
     rumor: { observavel: "oculto", pre: [], efe: [{ tipo: "cre", sujeito: "$paciente", objeto: "$fato" }] },
     evidencia_contraria: { observavel: "oculto", pre: [], efe: [{ tipo: "revisa", sujeito: "$paciente", objeto: "$fato", valor: "$peso" }] },
     desmentir: { pre: [], efe: [{ tipo: "refuta", sujeito: "$paciente", objeto: "$falso" }, { tipo: "sabe", sujeito: "$paciente", objeto: "$fato" }] },
@@ -18067,7 +18071,8 @@ N11.extincao 0.5: sumir desaparecer
         satisfacao: res2.filter((r) => r === "sim").length / Math.max(1, res2.length),
         resolucao: +Math.min(1, questoesFechadas / 6).toFixed(3),
         novidade: +Math.min(1, novos / 6).toFixed(3),
-        densidade: +(eventos.length / Math.max(1, (capObj.palavras || 1) / 1e3)).toFixed(2)
+        densidade: +(eventos.filter((e) => e.tipo !== "iniciar_cena").length / Math.max(1, (capObj.palavras || 1) / 1e3)).toFixed(2)
+        /* v4.25: o evento de plano de cena não é acontecimento */
       };
       v.tensao = +Math.min(1, v.tensao).toFixed(3);
       v.frustracao = +v.frustracao.toFixed(2);
@@ -21348,6 +21353,20 @@ N11.extincao 0.5: sumir desaparecer
   }
 
   // engine/src/criticas.js
+  var MARCAS_ESTATUTO = [
+    [/\b(talvez|quem sabe|possivelmente|pode ter|poderia ter|podia ter|caso|se (?:\p{Ll}+ )?(?:tivesse|estivesse|fosse))\b/iu, "possibilidade"],
+    [/\b(provavelmente|parec(?:ia|eu|e)|suspeit\p{L}*|achava que|acreditava que|imaginou que|supôs|desconfiava|dizem que|diziam que|diz(?:ia)?-se|corria (?:o boato|a notícia) de que|teria|teriam|deve ter|devia ter)\b/iu, "hipotese"],
+    [/\b(portanto|logo|então concluiu|só podia|deduziu)\b/iu, "inferencia"]
+  ];
+  function estatutoDe(f, prop = null, est = {}) {
+    if (prop && est.estatutoDe) {
+      const e = est.estatutoDe(prop);
+      if (e) return e;
+    }
+    if (f.estatuto) return f.estatuto;
+    for (const [re, e] of MARCAS_ESTATUTO) if (re.test(f.texto || "")) return e;
+    return "fato";
+  }
   var CRITICOS = ["gramatical", "morfologico", "sintatico", "semantico", "causal", "temporal", "espacial", "epistemologico", "psicologico", "emocional", "narrativo", "estilistico", "canonico", "discursivo", "lexical", "repeticao", "dialogos", "relevancia", "informacao", "continuidade", "perspectiva", "planejamento", "pendencias", "transicoes"];
   var DIMENSAO_DO_CRITICO = { gramatical: "naturalidade", morfologico: "naturalidade", sintatico: "naturalidade", lexical: "naturalidade", semantico: "coesao", discursivo: "coesao", transicoes: "coesao", causal: "causal", planejamento: "causal", temporal: "continuidade", espacial: "continuidade", continuidade: "continuidade", canonico: "continuidade", epistemologico: "continuidade", psicologico: "personagens", emocional: "personagens", perspectiva: "personagens", dialogos: "dialogos", narrativo: "relevancia", relevancia: "relevancia", informacao: "relevancia", pendencias: "relevancia", repeticao: "diversidade", estilistico: "diversidade" };
   var DURAS = /* @__PURE__ */ new Set(["CONT-MORTO-TEXTO", "CANON-MORTO", "TEMP-RETROCESSO", "EPIST-REVELACAO-PRECOCE", "ESP-PRECONDICAO", "GRAM-GENERO", "GRAM-NUMERO", "PERSP-INTERIOR-ALHEIO", "CANON-TECNICA"]);
@@ -21454,7 +21473,7 @@ N11.extincao 0.5: sumir desaparecer
       for (const f of F) {
         const t2 = f.texto;
         for (const [n] of mortos) if (new RegExp(`(^|[.!?—]\\s*)${n}\\b(?!,? (que|cujo))`, "u").test(t2) && !VIVO_LEMBRA.test(t2) && !/^—/.test(t2)) out.push(oc("continuidade", "CONT-MORTO-TEXTO", "grave", f.i, t2, `${n} morreu antes no texto e aqui age`, { confianca: 0.7 }));
-        for (const m of t2.matchAll(/(\p{Lu}\p{Ll}+) (morreu|foi morto|foi morta|caiu morto|caiu morta|estava morto|estava morta)\b/gu)) mortos.set(m[1], f.i);
+        for (const m of t2.matchAll(/(\p{Lu}\p{Ll}+) (morreu|foi morto|foi morta|caiu morto|caiu morta|estava morto|estava morta)\b/gu)) if (estatutoDe(f, { s: m[1], p: "morreu" }, est) === "fato") mortos.set(m[1], f.i);
       }
     }
     for (const f of F) if (f.quem && est.mortosAntes?.has(f.quem) && ["acao", "fala"].includes(f.tipo) && !f.paralela) out.push(oc("canonico", "CANON-MORTO", "grave", f.i, f.texto, "personagem morto age ou fala", { afetados: [f.quem] }));
@@ -21884,7 +21903,7 @@ N11.extincao 0.5: sumir desaparecer
   var VALIDACAO = { "embaralhar": { "total": 0.875, "antigo": 0 }, "concordancia": { "total": 1, "antigo": 0 }, "duplicar": { "total": 1, "antigo": 1 }, "semResposta": { "total": 1, "antigo": 0.833 }, "inchar": { "total": 1, "antigo": 1 }, "vocabularioRaro": { "total": 0.792, "antigo": 0 } };
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.24.0";
+  var VERSAO_CHECKPOINT = "4.25.0";
   var POS_RX = /(^|[^\p{L}])(sorri\p{L}*|riu|ria|riam|rindo|risada\p{L}*|alegr\p{L}*|feliz\p{L}*|content\p{L}*|aliviad\p{L}*|achou graça|quase riu|satisfeit\p{L}*|animad\p{L}*)(?![\p{L}])/iu;
   var NEG_RX = /(^|[^\p{L}])(chor\p{L}*|lágrima\p{L}*|desesper\p{L}*|trist\p{L}*|apavor\p{L}*|angústia|amargur\p{L}*)(?![\p{L}])/iu;
   var DOR_FERIDO = ["O ombro ainda latejava a cada movimento mais brusco.", "O ferimento repuxava quando ele esquecia e esticava o braço.", "Cada passo lembrava a luta: o corpo ainda não tinha perdoado.", "Doía para respirar fundo, e ele respirava raso de propósito.", "O curativo estava úmido de novo; ele fingiu não perceber."];
@@ -23041,10 +23060,17 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         ok ? NUC.confirmar() : NUC.descartar();
         if (ok) {
           const nv = NUC.totalEventos() > n0 ? NUC.eventosDesde(n0, n0 + 6).map((e) => e.id) : null;
-          if (nv && frases.length) frases[frases.length - 1].ev = nv;
+          if (nv && frases.length) {
+            frases[frases.length - 1].ev = nv;
+            frases[frases.length - 1].evOrigem = "propria";
+          } else if (cenaEv && frases.length && !EXP.semEventoDeCena) {
+            frases[frases.length - 1].ev = [cenaEv];
+            frases[frases.length - 1].evOrigem = "cena";
+          }
         } else OBS.rejeitar(t2, meta2, c0);
         return ok;
       };
+      let cenaEv = null;
       const rej0 = (m) => {
         OBS.ultimo = m;
         return false;
@@ -24107,6 +24133,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         const ehCentral = pc.saga && tipo === pc.central && !centralFeita;
         if (ehCentral) centralFeita = true;
         const ini = pc.saga ? SG.iniciarCena(tipo, c + 1, ctx.outro, ehCentral) : E2.iniciarCena(tipo, c + 1, ctx.outro, contra);
+        if (!EXP.semEventoDeCena) cenaEv = NUC.emitir("iniciar_cena", { agente: "G", local: lugar.nome, paciente: ctx.outro && P3[ctx.outro] ? ctx.outro : void 0 }, { intencao: ini.g?.descricao || tipo, fonte: "plano de cena", testemunhas: (MW.sit?.presentes || []).filter((x) => P3[x]) });
         if (ini.g && !EXP.diretorDecide) AG2.deliberarCena("G", c + 1, tipo, ini.g.descricao);
         ctx.objCena = ini.g;
         const qCena = ini.g && !EXP.semRede ? RD.abrir(c + 1, tipo, ini.g.descricao) : null;
@@ -24157,6 +24184,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
           const r = pc.saga ? SG.resolverCena(tipo, ini.g, c + 1, sozinho ? null : ctx.outro, sozinho) : E2.resolverCena(tipo, ini.g, c + 1, sozinho ? null : ctx.outro, contra, protegidos);
           CAUSA_FISICA = null;
           const evNucleo = emitir("resolver_cena", { agente: "G", objetivo: ini.g, resultado: r.resultado, paciente: contra && contra !== "inimigo" ? contra : null }, { causas: [ctx.evSelecao, ctx.evAposta, ctx.evMover], testemunhas: MW.sit.presentes.filter((x) => x !== "G"), intencao: ini.g.descricao });
+          if (evNucleo && !EXP.semEventoDeCena) cenaEv = evNucleo;
           ctx.evSelecao = ctx.evAposta = null;
           if (r0bonus) MW.sit.bonusDesfecho = 0;
           if (sozinho && (r.resultado === "nao" || r.resultado === "naoEPior")) MOT.crencaMuda("G", -0.7);

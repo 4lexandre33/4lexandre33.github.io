@@ -2,6 +2,14 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 25 · 2026-12-15 · v4.25.0 · P03-F concluída (estatuto no crítico) e BUG-036 (evento antes da frase)
+
+**P03-F-05 · o crítico não trata hipótese como fato.** `estatutoDe(frase, proposição, est)` dá o estatuto: fato, inferência, hipótese ou possibilidade. Ele vem do motor de inferência quando a proposição está lá (`est.estatutoDe`); senão, da própria frase: o estatuto declarado, um modalizador ("talvez", "pode ter"), um relato ("diziam que", "achava que", "teria") ou uma conclusão ("só podia", "deduziu"). O crítico de continuidade só registra a morte afirmada como fato. "Diziam que Rui morreu" seguido de "Rui abriu a porta" não é mais acusado; "Rui morreu" seguido da mesma frase continua sendo. Uma morte concluída por inferência a partir de uma hipótese herda o estatuto de hipótese. Com isso a **P03-F** fica concluída. Obra idêntica.
+
+**BUG-036 · a cena existe como evento antes da primeira frase.** Cada cena é emitida no núcleo (`iniciar_cena`: agente, lugar, outro, intenção = objetivo da cena, testemunhas) antes de qualquer frase, sem efeito no mundo. A frase que não gera evento próprio aponta o evento que realiza: o plano da cena até o desfecho, o `resolver_cena` depois dele (`f.ev`, `f.evOrigem` = 'propria' | 'cena'). Frases com evento: 17 % → 95–96 %. Texto idêntico em 40 capítulos e retomada idêntica. O grafo causal ganhou as arestas de motivação das cenas, e a densidade do ritmo não conta o plano como acontecimento.
+
+**O que ainda não é a inversão completa (P03-G-01):** 17 % das frases ainda criam o próprio evento ao serem aceitas: pegar 31, saber 42, largar 17, mudar_relacao 7, abrir/fechar 4 (em 6 capítulos). Planejar esses eventos antes da frase muda o texto e vai precisar de A/B.
+
 ## Incremento 24 · 2026-12-15 · v4.24.0 · P03-E: espaço e tempo no núcleo
 
 Todo o espaço e o tempo entram por eventos, então o histórico os reconstrói. Ficam em dois campos do estado, criados só quando usados (`E.esp`, `E.tempo`; redutor em `engine/src/espaco-tempo.js`). A obra sai idêntica (texto, estado, núcleo e crítica iguais em 40 capítulos): ela ainda não usa nada disto, e ligar à geração faz parte da P03-G.

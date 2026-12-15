@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-15 · v4.25.0 · Especificação mestra v6, incremento 25 (o evento vem antes da frase)
+
+Cada cena agora existe no registro do mundo antes de ser escrita, e quase toda frase (95 %) aponta o acontecimento que ela conta. O revisor automático deixou de tratar boato e suposição como fato: "diziam que ele morreu" não impede o personagem de aparecer depois. A obra sai igual.
+
 ## 2026-12-15 · v4.24.0 · Especificação mestra v6, incremento 24 (espaço e tempo)
 
 O motor agora sabe onde fica cada lugar dentro do outro (o cômodo dentro da casa, a casa dentro da cidade), quanto tempo se leva de um lugar a outro a pé ou a cavalo, que dia é em cada universo, quem consegue ver ou ouvir o que acontece atrás de uma porta, quando um prazo vence e quanto tempo e energia uma ação custa. Também distingue a ordem dos acontecimentos da ordem em que são contados (flashbacks). A obra sai igual; o uso disso na escrita vem com a inversão do fluxo (P03-G).

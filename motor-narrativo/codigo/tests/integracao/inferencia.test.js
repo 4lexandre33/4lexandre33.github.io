@@ -57,3 +57,29 @@ describe('motor de inferência (P03-F)', () => {
     expect(fs.some((f) => f.p === 'sabe')).toBe(true); expect(H.fatos.filter((f) => f.p === 'pode_saber').every((f) => f.estatuto === 'possibilidade')).toBe(true);
   }, 120000);
 });
+
+describe('v4.25 · P03-F-05: o crítico não trata hipótese como fato', () => {
+  const cap = (txts) => { const frases = txts.map((texto, i) => ({ i, tipo: 'acao', texto })); return { numero: 1, frases, texto: txts.join(' ') }; };
+  const morto = (oc) => oc.filter((o) => JSON.stringify(o).includes('CONT-MORTO-TEXTO'));
+  it('cada proposição da frase tem estatuto: fato, inferência, hipótese ou possibilidade', () => {
+    expect(M.estatutoDe({ texto: 'Rui morreu na ponte.' })).toBe('fato');
+    expect(M.estatutoDe({ texto: 'Diziam que Rui morreu na ponte.' })).toBe('hipotese');
+    expect(M.estatutoDe({ texto: 'Talvez Rui tenha morrido na ponte.' })).toBe('possibilidade');
+    expect(M.estatutoDe({ texto: 'Só podia ser: Rui morreu na ponte.' })).toBe('inferencia');
+    expect(M.estatutoDe({ texto: 'Rui morreu.', estatuto: 'hipotese' })).toBe('hipotese'); // o estatuto da frase manda
+  });
+  it('morte afirmada como fato faz o crítico acusar quem volta a agir; morte suposta, não', () => {
+    expect(morto(M.criticarCapitulo(cap(['Rui morreu na ponte.', 'Rui abriu a porta do celeiro.']), {})).length).toBe(1);
+    expect(morto(M.criticarCapitulo(cap(['Diziam que Rui morreu na ponte.', 'Rui abriu a porta do celeiro.']), {})).length).toBe(0);
+    expect(morto(M.criticarCapitulo(cap(['Ana achava que Rui morreu na ponte.', 'Rui abriu a porta do celeiro.']), {})).length).toBe(0);
+  });
+  it('o crítico consulta o motor de inferência: o estatuto da proposição nele vence o da frase', () => {
+    const I = M.criarInferencia({ regras: [{ id: 'sangue', se: [{ s: '?x', p: 'sangue_na_ponte', o: true }], entao: { s: '?x', p: 'morreu', o: true } }] });
+    I.afirmar({ s: 'Rui', p: 'sangue_na_ponte', o: true }, 'hipotese'); I.inferir();
+    const estatutoDe = (pr) => I.justificativa({ s: pr.s, p: pr.p, o: true })?.estatuto ?? null;
+    expect(estatutoDe({ s: 'Rui', p: 'morreu' })).toBe('hipotese'); // a conclusão herda o estatuto mais fraco
+    expect(morto(M.criticarCapitulo(cap(['Rui morreu na ponte.', 'Rui abriu a porta do celeiro.']), { estatutoDe })).length).toBe(0);
+    I.afirmar({ s: 'Rui', p: 'morreu', o: true }, 'fato');
+    expect(morto(M.criticarCapitulo(cap(['Rui morreu na ponte.', 'Rui abriu a porta do celeiro.']), { estatutoDe })).length).toBe(1);
+  });
+});

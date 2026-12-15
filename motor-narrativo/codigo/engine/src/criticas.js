@@ -16,6 +16,18 @@ import { validarConectivo, relacaoEntre } from './discurso.js';
 import { PRECEDE } from './narrativa.js';
 import { colocacao } from './semantica.js';
 
+// v4.25 · P03-F-05: estatuto de uma proposição numa frase — fato, inferência, hipótese ou possibilidade
+export const MARCAS_ESTATUTO = [
+  [/\b(talvez|quem sabe|possivelmente|pode ter|poderia ter|podia ter|caso|se (?:\p{Ll}+ )?(?:tivesse|estivesse|fosse))\b/iu, 'possibilidade'],
+  [/\b(provavelmente|parec(?:ia|eu|e)|suspeit\p{L}*|achava que|acreditava que|imaginou que|supôs|desconfiava|dizem que|diziam que|diz(?:ia)?-se|corria (?:o boato|a notícia) de que|teria|teriam|deve ter|devia ter)\b/iu, 'hipotese'],
+  [/\b(portanto|logo|então concluiu|só podia|deduziu)\b/iu, 'inferencia'],
+];
+export function estatutoDe(f, prop = null, est = {}) {
+  if (prop && est.estatutoDe) { const e = est.estatutoDe(prop); if (e) return e; }
+  if (f.estatuto) return f.estatuto;
+  for (const [re, e] of MARCAS_ESTATUTO) if (re.test(f.texto || '')) return e;
+  return 'fato';
+}
 export const CRITICOS = ['gramatical', 'morfologico', 'sintatico', 'semantico', 'causal', 'temporal', 'espacial', 'epistemologico', 'psicologico', 'emocional', 'narrativo', 'estilistico', 'canonico', 'discursivo', 'lexical', 'repeticao', 'dialogos', 'relevancia', 'informacao', 'continuidade', 'perspectiva', 'planejamento', 'pendencias', 'transicoes'];
 // dimensão da pontuação (seção 50) a que cada crítico pesa
 export const DIMENSAO_DO_CRITICO = { gramatical: 'naturalidade', morfologico: 'naturalidade', sintatico: 'naturalidade', lexical: 'naturalidade', semantico: 'coesao', discursivo: 'coesao', transicoes: 'coesao', causal: 'causal', planejamento: 'causal', temporal: 'continuidade', espacial: 'continuidade', continuidade: 'continuidade', canonico: 'continuidade', epistemologico: 'continuidade', psicologico: 'personagens', emocional: 'personagens', perspectiva: 'personagens', dialogos: 'dialogos', narrativo: 'relevancia', relevancia: 'relevancia', informacao: 'relevancia', pendencias: 'relevancia', repeticao: 'diversidade', estilistico: 'diversidade' };
@@ -85,7 +97,9 @@ export function criticarCapitulo(cap, est = {}) {
   { // v6 · BUG-019: continuidade lida do próprio texto, sem depender de metadados — quem morreu não volta a agir
     const mortos = new Map(); const VIVO_LEMBRA = /\b(corpo|cad[áa]ver|t[úu]mulo|enterr|lembr|mem[óo]ria|fantasma|esp[íi]rito|sonh|velório|luto|morto)/i;
     for (const f of F) { const t = f.texto; for (const [n] of mortos) if (new RegExp(`(^|[.!?—]\\s*)${n}\\b(?!,? (que|cujo))`, 'u').test(t) && !VIVO_LEMBRA.test(t) && !/^—/.test(t)) out.push(oc('continuidade', 'CONT-MORTO-TEXTO', 'grave', f.i, t, `${n} morreu antes no texto e aqui age`, { confianca: 0.7 }));
-      for (const m of t.matchAll(/(\p{Lu}\p{Ll}+) (morreu|foi morto|foi morta|caiu morto|caiu morta|estava morto|estava morta)\b/gu)) mortos.set(m[1], f.i); }
+      // v4.25 · P03-F-05: só o que tem estatuto de fato registra a morte — hipótese, possibilidade ou boato não (o estatuto vem
+      // do motor de inferência quando a proposição está nele; senão, da frase: modalizador, "dizem que", condicional)
+      for (const m of t.matchAll(/(\p{Lu}\p{Ll}+) (morreu|foi morto|foi morta|caiu morto|caiu morta|estava morto|estava morta)\b/gu)) if (estatutoDe(f, { s: m[1], p: 'morreu' }, est) === 'fato') mortos.set(m[1], f.i); }
   }
   for (const f of F) if (f.quem && est.mortosAntes?.has(f.quem) && ['acao', 'fala'].includes(f.tipo) && !f.paralela) out.push(oc('canonico', 'CANON-MORTO', 'grave', f.i, f.texto, 'personagem morto age ou fala', { afetados: [f.quem] }));
   if (est.controle) for (const f of F) for (const [tec, nivel] of Object.entries(est.controle)) if (nivel === 0 && f.quem === 'G' && new RegExp(`\\b(usou|disparou|lançou) o ${tec}\\b`).test(f.texto)) out.push(oc('canonico', 'CANON-TECNICA', 'grave', f.i, f.texto, `"${tec}" usado antes de ser dominado`));

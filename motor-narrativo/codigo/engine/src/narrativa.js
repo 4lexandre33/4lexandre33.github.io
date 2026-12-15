@@ -111,7 +111,7 @@ export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6 } =
       emocao: +conta((f) => f.tipo === 'interior' || f.tipo === 'sentimento' || f.corpo).toFixed(3), revelacao: evt('desmentir').length + capObj.frases.filter((f) => /revela/.test(f.fonte || '')).length,
       expectativa: +conta((f) => f.objetivo || f.tipo === 'pressao' || /prenúncio|promessa/.test(f.fonte || '')).toFixed(3),
       frustracao: res.filter((r) => r === 'nao' || r === 'naoEPior').length / Math.max(1, res.length), satisfacao: res.filter((r) => r === 'sim').length / Math.max(1, res.length),
-      resolucao: +Math.min(1, questoesFechadas / 6).toFixed(3), novidade: +Math.min(1, novos / 6).toFixed(3), densidade: +(eventos.length / Math.max(1, (capObj.palavras || 1) / 1000)).toFixed(2),
+      resolucao: +Math.min(1, questoesFechadas / 6).toFixed(3), novidade: +Math.min(1, novos / 6).toFixed(3), densidade: +(eventos.filter((e) => e.tipo !== 'iniciar_cena').length / Math.max(1, (capObj.palavras || 1) / 1000)).toFixed(2), /* v4.25: o evento de plano de cena não é acontecimento */
     };
     v.tensao = +Math.min(1, v.tensao).toFixed(3); v.frustracao = +v.frustracao.toFixed(2); v.satisfacao = +v.satisfacao.toFixed(2);
     const padrao = `${capObj.arco || '—'}:${v.frustracao > v.satisfacao ? 'falha' : 'avanço'}`;

@@ -56,5 +56,5 @@ describe('defeitos arquiteturais v4.0', () => {
   it.fails('BUG-033 ritmo não é uma curva global periódica', () => { const a = [1, 2, 3, 4, 5, 6, 7, 8].map((c) => M.alvoTensao(c, 100)); expect(a[4] - a[0]).not.toBeCloseTo(0.38 * 4 / 99, 5); });
   it.fails('BUG-034 avaliação com humanos na calibração', () => { expect(M.VALIDACAO_CALIBRACAO?.humana).toBeDefined(); });
   it.fails('BUG-035 maioria das ações sai da gramática composicional', () => { const fs = obra.capitulos.flatMap((c) => c.frases).filter((f) => f.tipo === 'acao'); expect(fs.filter((f) => f.sintaxe).length / fs.length).toBeGreaterThan(0.5); });
-  it.fails('BUG-036 maioria das frases nasce de um evento', () => { const fs = obra.capitulos.flatMap((c) => c.frases).filter((f) => f.tipo !== 'quebra'); expect(fs.filter((f) => f.ev).length / fs.length).toBeGreaterThan(0.5); });
+  it('BUG-036 maioria das frases nasce de um evento', () => { const fs = obra.capitulos.flatMap((c) => c.frases).filter((f) => f.tipo !== 'quebra'); expect(fs.filter((f) => f.ev).length / fs.length).toBeGreaterThan(0.5); });
 });

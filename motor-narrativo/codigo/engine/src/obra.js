@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.24.0';
+export const VERSAO_CHECKPOINT = '4.25.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario } from './pacotes.js';
 import { criarAplicador } from './aprendizado.js';
@@ -836,7 +836,8 @@ export function* gerarObra(opcoes = {}) {
       if (meta.tipo === 'fala' && ultimaFala && criticoDialogo(`${ultimaFala}\n${t}`).some((o) => o.codigo === 'DIAL-ECO')) { cont.criticos['DIAL-ECO'] = (cont.criticos['DIAL-ECO'] || 0) + 1; return null; }
       return t;
     };
-    const frase = (t, meta = {}, frouxo = false) => { OBS.ultimo = null; const c0 = OBS.contar(); const viol = !EXP.semNucleo && !meta.central && NUC.pendenteViolado(); if (viol) cont.criticos['PRE-CONDICAO'] = (cont.criticos['PRE-CONDICAO'] || 0) + 1; const t2 = viol ? null : criticar0(t, meta); if (t2 === null) { if (!EXP.semTransacao && MW.desfazerCandidato) MW.desfazerCandidato(); NUC.descartar(); OBS.ultimo = viol ? 'pré-condição pendente' : !t ? 'gerador sem candidato' : 'crítico local da frase'; OBS.rejeitar(t, meta, c0); return false; } t = t2; const ok = frase0(t, meta, frouxo); if (ok && meta.tipo === 'fala') ultimaFala = t; if (!EXP.semTransacao && MW.confirmarCandidato) (ok ? MW.confirmarCandidato() : MW.desfazerCandidato()); const n0 = NUC.totalEventos(); ok ? NUC.confirmar() : NUC.descartar(); if (ok) { const nv = NUC.totalEventos() > n0 ? NUC.eventosDesde(n0, n0 + 6).map((e) => e.id) : null; if (nv && frases.length) frases[frases.length - 1].ev = nv; } else OBS.rejeitar(t, meta, c0); return ok; };
+    const frase = (t, meta = {}, frouxo = false) => { OBS.ultimo = null; const c0 = OBS.contar(); const viol = !EXP.semNucleo && !meta.central && NUC.pendenteViolado(); if (viol) cont.criticos['PRE-CONDICAO'] = (cont.criticos['PRE-CONDICAO'] || 0) + 1; const t2 = viol ? null : criticar0(t, meta); if (t2 === null) { if (!EXP.semTransacao && MW.desfazerCandidato) MW.desfazerCandidato(); NUC.descartar(); OBS.ultimo = viol ? 'pré-condição pendente' : !t ? 'gerador sem candidato' : 'crítico local da frase'; OBS.rejeitar(t, meta, c0); return false; } t = t2; const ok = frase0(t, meta, frouxo); if (ok && meta.tipo === 'fala') ultimaFala = t; if (!EXP.semTransacao && MW.confirmarCandidato) (ok ? MW.confirmarCandidato() : MW.desfazerCandidato()); const n0 = NUC.totalEventos(); ok ? NUC.confirmar() : NUC.descartar(); if (ok) { const nv = NUC.totalEventos() > n0 ? NUC.eventosDesde(n0, n0 + 6).map((e) => e.id) : null; if (nv && frases.length) { frases[frases.length - 1].ev = nv; frases[frases.length - 1].evOrigem = 'propria'; } else if (cenaEv && frases.length && !EXP.semEventoDeCena) { frases[frases.length - 1].ev = [cenaEv]; frases[frases.length - 1].evOrigem = 'cena'; } } else OBS.rejeitar(t, meta, c0); return ok; };
+    let cenaEv = null; // v4.25 · BUG-036: o evento da cena (planejado antes das frases) que a frase sem evento próprio realiza
     const rej0 = (m) => { OBS.ultimo = m; return false; };
     const frase0 = (t, meta = {}, frouxo = false) => {
       if (!t) return rej0('gerador sem candidato');
@@ -1281,6 +1282,7 @@ export function* gerarObra(opcoes = {}) {
       if (gTipo === 'ameaca' && contra && contra !== 'inimigo') AF.sentir({ quem: 'G', desej: -0.6, importancia: 0.7, prospectivo: true, controle: 0.4, cap: c + 1, causa: P[contra]?.nome });
       const ehCentral = pc.saga && tipo === pc.central && !centralFeita; if (ehCentral) centralFeita = true;
       const ini = pc.saga ? SG.iniciarCena(tipo, c + 1, ctx.outro, ehCentral) : E.iniciarCena(tipo, c + 1, ctx.outro, contra);
+      if (!EXP.semEventoDeCena) cenaEv = NUC.emitir('iniciar_cena', { agente: 'G', local: lugar.nome, paciente: ctx.outro && P[ctx.outro] ? ctx.outro : undefined }, { intencao: ini.g?.descricao || tipo, fonte: 'plano de cena', testemunhas: (MW.sit?.presentes || []).filter((x) => P[x]) }); // v4.25 · BUG-036: a cena existe como evento antes da primeira frase
       if (ini.g && !EXP.diretorDecide) AG.deliberarCena('G', c + 1, tipo, ini.g.descricao); // v4.23 · BUG-023
       ctx.objCena = ini.g;
       const qCena = ini.g && !EXP.semRede ? RD.abrir(c + 1, tipo, ini.g.descricao) : null; ctx.descartada = null;
@@ -1309,6 +1311,7 @@ export function* gerarObra(opcoes = {}) {
         const r = pc.saga ? SG.resolverCena(tipo, ini.g, c + 1, sozinho ? null : ctx.outro, sozinho) : E.resolverCena(tipo, ini.g, c + 1, sozinho ? null : ctx.outro, contra, protegidos);
         CAUSA_FISICA = null;
         const evNucleo = emitir('resolver_cena', { agente: 'G', objetivo: ini.g, resultado: r.resultado, paciente: contra && contra !== 'inimigo' ? contra : null }, { causas: [ctx.evSelecao, ctx.evAposta, ctx.evMover], testemunhas: MW.sit.presentes.filter((x) => x !== 'G'), intencao: ini.g.descricao });
+        if (evNucleo && !EXP.semEventoDeCena) cenaEv = evNucleo; // daqui em diante as frases realizam o desfecho
         // v4.7 · BUG-032: o ferimento já entrou no núcleo no momento em que aconteceu (antes, só aqui e às vezes nunca)
         ctx.evSelecao = ctx.evAposta = null;
         if (r0bonus) MW.sit.bonusDesfecho = 0;
