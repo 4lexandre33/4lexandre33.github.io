@@ -385,6 +385,9 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
   // ───────── consultas ─────────
   const foraNome = (id) => entidadesFora.get(id) ?? (frio ? frio.ler('entfora', id) : undefined); // v4.18 · BUG-031-01: com frio, o nome das entidades arquivadas fica nele
   const nomeDe = (id) => entidades.get(id)?.nome || foraNome(id) || id;
+  const C_pend = () => ({ promessas: Object.entries(E.objetivos).filter(([oid, est]) => !OBJ_FINAIS.has(est) && entidades.get(oid)?.tipoObjetivo === 'promessa').map(([oid, est]) => ({ id: oid, nome: nomeDe(oid), estado: est })),
+      prazos: Object.entries(E.tempo?.prazos || {}).filter(([, x]) => x.estado === 'aberto').map(([pid, x]) => ({ id: pid, ...x })),
+      segredos: Object.entries(E.segredos || {}).filter(([f, x]) => (E.saber[f] || []).every((q) => x.guardioes.includes(q))).map(([f, x]) => ({ fato: f, guardioes: x.guardioes.map(nomeDe), desde: x.desde })) }); // v4.27 · P02-C-04
   const acharEnt = (txt, classe) => { const t = String(txt).toLowerCase(); return [...entidades.values()].filter((e) => (!classe || e.classe === classe) && (e.nome.toLowerCase().includes(t) || e.apelidos.some((a) => a.toLowerCase().includes(t)))); };
   const consultas = {
     quemPossui: (obj) => acharEnt(obj, 'objeto').filter((e) => E.posse[e.id]).map((e) => ({ objeto: e.nome, onde: e.lugarInicial || (e.chave.startsWith('obj:') ? e.chave.split(':')[1].split('#')[0] : nomeDe(E.lugarDe[e.id])), dono: nomeDe(E.posse[e.id]) })),
@@ -428,10 +431,11 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
     historicoDaEntidade: (id, limite = Infinity) => { const jan = (idxEnt.get(id) || []).map((i) => log[i - baseLog]).filter(Boolean); if (jan.length >= limite || !frio) return jan.slice(Math.max(0, jan.length - limite)); const ids = []; let cp = ultCapEnt.get(id); while (cp != null && ids.length + jan.length < limite) { const r = frio.ler('ient', id + '@' + cp); if (!r) break; ids.unshift(...r.ids); cp = r.ant; } const fora = ids.slice(Math.max(0, ids.length - (limite - jan.length))).map((x) => frio.ler('ev', x)); return [...fora, ...jan]; },
     eventosEntre: (capA, capB) => { const out = []; for (let c = capA; c <= capB; c++) { if (idxCap.has(c)) { out.push(...idxCap.get(c).map((i) => log[i - baseLog])); continue; } const ids = frio?.ler('icap', String(c)); if (ids) out.push(...ids.map((x) => frio.ler('ev', x))); } return out; },
     efeitosDe: (id) => { const ids = [...(frio?.ler('icausa', id) || []), ...(idxCausa.get(id) || [])]; return ids.map((x) => evPorId.get(x) || frio?.ler('ev', x)).filter(Boolean); },
-    pendencias: () => ({ promessas: Object.entries(E.objetivos).filter(([oid, est]) => !OBJ_FINAIS.has(est) && entidades.get(oid)?.tipoObjetivo === 'promessa').map(([oid, est]) => ({ id: oid, nome: nomeDe(oid), estado: est })),
-      prazos: Object.entries(E.tempo?.prazos || {}).filter(([, x]) => x.estado === 'aberto').map(([pid, x]) => ({ id: pid, ...x })),
-      segredos: Object.entries(E.segredos || {}).filter(([f, x]) => (E.saber[f] || []).every((q) => x.guardioes.includes(q))).map(([f, x]) => ({ fato: f, guardioes: x.guardioes.map(nomeDe), desde: x.desde })) }),
+    pendencias: C_pend,
     indicesPersistentes: () => !!frio,
+    // v4.29 · P15-F-02: retrato do mundo para o inspetor — cada personagem (lugar, vivo, ferido, o que carrega, estado) e as pendências
+    retrato: (ids = null) => ({ instante: { ...instanteAtual }, personagens: (ids ? ids.map((k) => entidades.get(porChave.get('pers:' + k))).filter(Boolean) : [...entidades.values()].filter((e) => e.classe === 'personagem').slice(0, 24)).map((e) => ({ id: e.id, nome: e.nome, lugar: E.local[e.id] ? nomeDe(E.local[e.id]) : null, vivo: E.fisico[e.id]?.vivo !== false, ferido: !!E.fisico[e.id]?.ferido, carrega: Object.entries(E.posse).filter(([, d]) => d === e.id).map(([o]) => nomeDe(o)).slice(0, 8), estado: Object.fromEntries(Object.entries(E.estado[e.id] || {}).filter(([, v]) => typeof v !== 'object').slice(0, 8)) })),
+      pendencias: (({ promessas, prazos, segredos }) => ({ promessas: promessas.map((x) => x.nome), prazos: prazos.map((x) => x.descricao || x.id), segredos: segredos.length }))(C_pend()), eventos: baseLog + log.length }),
     totalEventos: () => baseLog + log.length, eventosDesde: (i) => log.slice(Math.max(0, i - baseLog)), primeiroEmMemoria: () => baseLog, paginar, paginarRelacoes, // leitura rápida sem passar pelo proxy (cópia rasa de eventos congelados)
     get estado() { return somenteLeitura(E); }, get estadoInterno() { return E; }, get eventos() { return logRO; }, get eventosEmMemoria() { return logJanela; }, get relacoes() { return Object.freeze([...relacoes.values()]); }, get violacoes() { return violacoes; },
     definirInstante(i) { instanteAtual = { ...instanteAtual, ...i }; },

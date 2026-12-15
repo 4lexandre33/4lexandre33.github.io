@@ -125,7 +125,7 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-122 | DETERMINISMO E RNG | P15-C | implementada | não | tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores |
 | REQ-SEC-123 | CONTROLE DE EXPLOSÃO COMBINATÓRIA | P15-D | pendente | não | — |
 | REQ-SEC-124 | PARALELISMO | P15-E | pendente | não | — |
-| REQ-SEC-125 | OBSERVABILIDADE COMPLETA | P15-F | pendente | não | — |
+| REQ-SEC-125 | OBSERVABILIDADE COMPLETA | P15-F | concluida | sim | tests/integracao/observabilidade.test.js › rastreio frase → sintaxe → evento → intenção → arco; tests/integracao/observabilidade.test.js › inspetor de mundo, agentes e candidatos no site |
 | REQ-SEC-126 | ESTRATÉGIA COMPLETA DE TESTES | P16-A | concluida | sim | tests/propriedades/invariantes.test.js › 2 · entidade possui identidade estável; tests/propriedades/invariantes.test.js › sequências aleatórias de TODOS os operadores nunca quebram as invariantes 1, 2, 6 e 15 nem lançam erro |
 | REQ-SEC-127 | INVARIANTES OBRIGATÓRIAS | P16-A | concluida | sim | tests/propriedades/invariantes.test.js › 2 · entidade possui identidade estável; tests/propriedades/invariantes.test.js › sequências aleatórias de TODOS os operadores nunca quebram as invariantes 1, 2, 6 e 15 nem lançam erro |
 | REQ-SEC-128 | TESTES DE ESCALA | P16-E, P16-I | pendente, pendente | não | — |

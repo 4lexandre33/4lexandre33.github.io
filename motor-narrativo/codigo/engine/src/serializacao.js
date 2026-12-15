@@ -208,7 +208,9 @@ export function criarCheckpointer({ sistemas, classes = {}, versao = '', referen
         const raiz = decodificarTudo(structuredClone(ck.dados));
         const falta = Object.keys(est).filter((k) => !raiz?.[k]); if (falta.length) { const e = new Error(`checkpoint sem o subsistema ${falta.join(', ')}`); e.motivo = 'corrompido'; throw e; }
         for (const [k, e] of Object.entries(est)) e.escrever(raiz[k].e); }
-      catch (erro) { const volta = decodificarTudo(JSON.parse(antes)); for (const [k, e] of Object.entries(est)) e.escrever(volta[k].e); erro.motivo ??= 'corrompido'; throw erro; }
+      catch (erro) { // o erro que sobe é o da restauração; se repor o estado anterior também falhar (ex.: o arquivo frio já foi cortado), isso vai junto na mensagem
+        try { const volta = decodificarTudo(JSON.parse(antes)); for (const [k, e] of Object.entries(est)) e.escrever(volta[k].e); } catch (e2) { erro.message += ` (o estado anterior não pôde ser reposto: ${e2.message})`; erro.naoReposto = true; }
+        erro.motivo ??= 'corrompido'; throw erro; }
       return ck.meta;
     },
   };

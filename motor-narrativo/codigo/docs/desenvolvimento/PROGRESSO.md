@@ -2,6 +2,29 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 29 · 2026-12-15 · v4.29.0 · P15-F: rastreio completo e inspetor por capítulo
+
+**P15-F-01 — rastreio:** `rastrear(obra, cap, i)` leva qualquer frase até a decisão que a gerou. A cadeia é:
+- **frase;**
+- **sintaxe:** função lida, núcleo verbal (verbo, lema, agente) e construção;
+- **evento;**
+- **intenção:** a do evento, a motivação e a intenção no grafo causal, e a do agente;
+- **cena:** tipo, objetivo e o evento que a abriu;
+- **arco:** tipo, título, cenas e a decisão — do protagonista, com as opções e utilidades, ou do plano do universo.
+
+A resposta também diz qual decisão está mais perto da frase: do agente, da cascata, da cena ou do arco. Numa obra de 6 capítulos sem plano fixo, as 522 frases têm a cadeia completa; 483 apontam evento próprio e as outras herdam a cena da frase vizinha. O plano do arco fica guardado por capítulo (com janela, no frio), e o rastreio funciona mesmo depois de o plano ser descartado.
+
+**P15-F-02 — inspetor:** "Observabilidade → Inspecionar o capítulo" mostra, para cada capítulo:
+- o mundo no fim dele: personagens ativos com lugar, estado e o que carregam, e as pendências;
+- o que cada agente pretendia: intenção, plano e ciclos BDI;
+- os candidatos: aceitos, recusados por motivo e até 8 exemplos.
+
+Os 12 últimos capítulos vão no JSON da obra, então o painel funciona também com obra importada ou feita em segundo plano; com janela, todos ficam no frio. O teste do site confere o painel.
+
+**Defeito da v4.27 corrigido:** quando a restauração falhava e repor o estado anterior também falhava (o arquivo frio já cortado), subia o erro da reposição, e o motivo real sumia. Agora sobe o motivo real, com a falha da reposição na mensagem. Apareceu porque agora o frio também recebe gravações depois do checkpoint.
+
+**Custo:** o texto é idêntico. A medida de dois pontos (150→300) deu 2,42 KB/cap contra 2,02 na v4.28, mas é ruído do índice quente do frio, que oscila até 1.024 entradas. Por regressão em 16 pontos e sem o índice quente, as duas versões crescem 2,07 KB/cap.
+
 ## Incremento 28 · 2026-12-15 · v4.28.0 · P06-C (grafo causal completo) e P02-F-01 (Top-K com memória no frio)
 
 **P06-C-01 — ligações tipadas (seção 57):** além dos tipos que já existiam (causa, motivação, condição necessária e suficiente, consequência, explicativa, correlação e coincidência), entram:

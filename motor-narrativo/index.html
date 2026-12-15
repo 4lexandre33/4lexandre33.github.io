@@ -777,7 +777,7 @@ var MotorNarrativo = (() => {
     promover: () => promover,
     promptParaIA: () => promptParaIA,
     proposicaoDe: () => proposicaoDe,
-    rastrear: () => rastrear,
+    rastrear: () => rastrear2,
     realizarAcao: () => realizar2,
     realizarComportamento: () => realizar,
     reconhecerMundo: () => reconhecerMundo,
@@ -1294,8 +1294,13 @@ var MotorNarrativo = (() => {
           }
           for (const [k, e] of Object.entries(est)) e.escrever(raiz3[k].e);
         } catch (erro) {
-          const volta = decodificarTudo(JSON.parse(antes));
-          for (const [k, e] of Object.entries(est)) e.escrever(volta[k].e);
+          try {
+            const volta = decodificarTudo(JSON.parse(antes));
+            for (const [k, e] of Object.entries(est)) e.escrever(volta[k].e);
+          } catch (e2) {
+            erro.message += ` (o estado anterior não pôde ser reposto: ${e2.message})`;
+            erro.naoReposto = true;
+          }
           erro.motivo ?? (erro.motivo = "corrompido");
           throw erro;
         }
@@ -3099,7 +3104,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.28.0";
+  var VERSAO = "4.29.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -12412,6 +12417,11 @@ N11.extincao 0.5: sumir desaparecer
     }
     const foraNome = (id) => entidadesFora.get(id) ?? (frio ? frio.ler("entfora", id) : void 0);
     const nomeDe = (id) => entidades.get(id)?.nome || foraNome(id) || id;
+    const C_pend = () => ({
+      promessas: Object.entries(E2.objetivos).filter(([oid, est]) => !OBJ_FINAIS.has(est) && entidades.get(oid)?.tipoObjetivo === "promessa").map(([oid, est]) => ({ id: oid, nome: nomeDe(oid), estado: est })),
+      prazos: Object.entries(E2.tempo?.prazos || {}).filter(([, x]) => x.estado === "aberto").map(([pid, x]) => ({ id: pid, ...x })),
+      segredos: Object.entries(E2.segredos || {}).filter(([f, x]) => (E2.saber[f] || []).every((q) => x.guardioes.includes(q))).map(([f, x]) => ({ fato: f, guardioes: x.guardioes.map(nomeDe), desde: x.desde }))
+    });
     const acharEnt = (txt, classe) => {
       const t2 = String(txt).toLowerCase();
       return [...entidades.values()].filter((e) => (!classe || e.classe === classe) && (e.nome.toLowerCase().includes(t2) || e.apelidos.some((a) => a.toLowerCase().includes(t2))));
@@ -12590,12 +12600,15 @@ N11.extincao 0.5: sumir desaparecer
         const ids = [...frio?.ler("icausa", id) || [], ...idxCausa.get(id) || []];
         return ids.map((x) => evPorId.get(x) || frio?.ler("ev", x)).filter(Boolean);
       },
-      pendencias: () => ({
-        promessas: Object.entries(E2.objetivos).filter(([oid, est]) => !OBJ_FINAIS.has(est) && entidades.get(oid)?.tipoObjetivo === "promessa").map(([oid, est]) => ({ id: oid, nome: nomeDe(oid), estado: est })),
-        prazos: Object.entries(E2.tempo?.prazos || {}).filter(([, x]) => x.estado === "aberto").map(([pid, x]) => ({ id: pid, ...x })),
-        segredos: Object.entries(E2.segredos || {}).filter(([f, x]) => (E2.saber[f] || []).every((q) => x.guardioes.includes(q))).map(([f, x]) => ({ fato: f, guardioes: x.guardioes.map(nomeDe), desde: x.desde }))
-      }),
+      pendencias: C_pend,
       indicesPersistentes: () => !!frio,
+      // v4.29 · P15-F-02: retrato do mundo para o inspetor — cada personagem (lugar, vivo, ferido, o que carrega, estado) e as pendências
+      retrato: (ids = null) => ({
+        instante: { ...instanteAtual },
+        personagens: (ids ? ids.map((k) => entidades.get(porChave.get("pers:" + k))).filter(Boolean) : [...entidades.values()].filter((e) => e.classe === "personagem").slice(0, 24)).map((e) => ({ id: e.id, nome: e.nome, lugar: E2.local[e.id] ? nomeDe(E2.local[e.id]) : null, vivo: E2.fisico[e.id]?.vivo !== false, ferido: !!E2.fisico[e.id]?.ferido, carrega: Object.entries(E2.posse).filter(([, d]) => d === e.id).map(([o]) => nomeDe(o)).slice(0, 8), estado: Object.fromEntries(Object.entries(E2.estado[e.id] || {}).filter(([, v]) => typeof v !== "object").slice(0, 8)) })),
+        pendencias: (({ promessas, prazos, segredos }) => ({ promessas: promessas.map((x) => x.nome), prazos: prazos.map((x) => x.descricao || x.id), segredos: segredos.length }))(C_pend()),
+        eventos: baseLog + log.length
+      }),
       totalEventos: () => baseLog + log.length,
       eventosDesde: (i) => log.slice(Math.max(0, i - baseLog)),
       primeiroEmMemoria: () => baseLog,
@@ -17346,7 +17359,10 @@ N11.extincao 0.5: sumir desaparecer
         suspeitas: Object.entries(tom).flatMap(([a, m]) => m.suspeita.map((s) => ({ quem: nomeDe(a), suspeita: `${nomeDe(s.de)} engana ${nomeDe(s.engana)}`, cap: s.cap }))).slice(0, 12)
       };
     }
-    return exporEstado({ compactar, FABRICAS, A, R: R2, tom, ToM, simular: simular2, perceber, interferenciaPara, devolver, noticiaDe, tendenciaResposta, deEnredo, mudarRelacao, custoPara, probPara, planejar: (id, pred) => planejarGOAP(A[id].estado, pred, ACOES_AGENTE, custoPara(id), { cache: cacheGOAP, cacheChave: assinatura2(id) }), exportar, decidirArco, deliberarCena, historicoRel, dilemas, aprendizados, acoes: acoesLog }, { A, R: R2, historicoRel, AF0, tom, agenda, filaG, dilemas, aprendizados, acoesLog, cacheGOAP, presenca, idDe, decisoesG, NDG, BDI }, { lidos: [() => lidos, (x) => {
+    return exporEstado({ ultimaDecisaoArco: () => {
+      const d = decisoesG[decisoesG.length - 1];
+      return d ? { cap: d.cap, escolha: d.escolha, urgente: d.urgente, mudou: d.mudou, opcoes: d.opcoes.map((x) => [...x]), plano: d.plano ? [...d.plano] : null, dilema: d.dilema } : null;
+    }, compactar, FABRICAS, A, R: R2, tom, ToM, simular: simular2, perceber, interferenciaPara, devolver, noticiaDe, tendenciaResposta, deEnredo, mudarRelacao, custoPara, probPara, planejar: (id, pred) => planejarGOAP(A[id].estado, pred, ACOES_AGENTE, custoPara(id), { cache: cacheGOAP, cacheChave: assinatura2(id) }), exportar, decidirArco, deliberarCena, historicoRel, dilemas, aprendizados, acoes: acoesLog }, { A, R: R2, historicoRel, AF0, tom, agenda, filaG, dilemas, aprendizados, acoesLog, cacheGOAP, presenca, idDe, decisoesG, NDG, BDI }, { lidos: [() => lidos, (x) => {
       lidos = x;
     }], rnd: escalarRng(rnd) });
   }
@@ -22233,7 +22249,7 @@ N11.extincao 0.5: sumir desaparecer
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.28.0";
+  var VERSAO_CHECKPOINT = "4.29.0";
   var POS_RX = /(^|[^\p{L}])(sorri\p{L}*|riu|ria|riam|rindo|risada\p{L}*|alegr\p{L}*|feliz\p{L}*|content\p{L}*|aliviad\p{L}*|achou graça|quase riu|satisfeit\p{L}*|animad\p{L}*)(?![\p{L}])/iu;
   var NEG_RX = /(^|[^\p{L}])(chor\p{L}*|lágrima\p{L}*|desesper\p{L}*|trist\p{L}*|apavor\p{L}*|angústia|amargur\p{L}*)(?![\p{L}])/iu;
   var DOR_FERIDO = ["O ombro ainda latejava a cada movimento mais brusco.", "O ferimento repuxava quando ele esquecia e esticava o braço.", "Cada passo lembrava a luta: o corpo ainda não tinha perdoado.", "Doía para respirar fundo, e ele respirava raso de propósito.", "O curativo estava úmido de novo; ele fingiu não perceber."];
@@ -22334,6 +22350,7 @@ N11.extincao 0.5: sumir desaparecer
       recPromessa: (g) => () => ["concluido", "cumprido"].includes(g.estado) ? "cumprida" : ["frustrado", "quebrada", "abandonado"].includes(g.estado) ? "quebrada" : false
     };
     const alvoPalavras = Math.max(1e3, Math.min(12e3, Number(opcoes.palavras) || 5e3));
+    const RASTRO = /* @__PURE__ */ new Map();
     const plano = JSON.parse(JSON.stringify(opcoes.plano || U.plano || PILOTO_JUJUTSU));
     const NIVEL_CANONE = opcoes.fidelidadeCanonica ?? 0.5;
     const CANONE_PLANO = aplicarCanoneAoPlano(plano, U.eventosCanonicos, NIVEL_CANONE);
@@ -22579,6 +22596,7 @@ N11.extincao 0.5: sumir desaparecer
         const tipo = E2.arcoUrgente(ultimosArcos, EXP.diretorDecide ? null : (cand) => AG2.decidirArco("G", c + 1, cand, { peso: EXP.pesoDeliberacao ?? 0.6 }));
         ultimosArcos.push(tipo);
         if (ultimosArcos.length > 6) ultimosArcos.shift();
+        const decisaoArco = EXP.diretorDecide ? { decisor: "diretor", escolha: tipo } : { decisor: "protagonista", ...AG2.ultimaDecisaoArco()?.cap === c + 1 ? AG2.ultimaDecisaoArco() : { escolha: tipo } };
         const a = ARCO_POR_TIPO[tipo] || ARCO[3];
         let cenas2 = [...a.cenas];
         if (EXP.semNarrativa) for (let i = cenas2.length - 1; i > 0; i--) {
@@ -22597,7 +22615,7 @@ N11.extincao 0.5: sumir desaparecer
         titulosUsados.add(titulo);
         const contra = tipo === "dano" ? E2.mundo.toji === "ativo" ? "A2" : "inimigo" : a.contra;
         const com = tipo === "aliado" ? E2.alvoAliado() : a.com;
-        plano[c] = { titulo, central: a.central, contra, com, cenas: cenas2, arco: tipo };
+        plano[c] = { titulo, central: a.central, contra, com, cenas: cenas2, arco: tipo, decisaoArco };
         for (const f of opcoes.fixos || []) if (f.capitulo === c + 1) Object.assign(plano[c], f);
       }
       return plano[c];
@@ -22783,6 +22801,8 @@ N11.extincao 0.5: sumir desaparecer
     const LING = { colocacoes: {}, sintaxe: 0, sintaxeTentativas: 0 };
     const CRIT = { fora: { n: 0, total: 0, antes: 0, comTeto: 0, dimensoes: {}, porCritico: {}, porCodigo: {} }, barradas: {}, capitulos: [], candidatos: { decisoes: 0, gerados: 0 }, revisao: { edicoes: {}, rodadas: 0, revertidas: 0, convergiu: 0, palavrasRemovidas: 0, porCodigo: {} } };
     const OBS = {
+      inspetor: [],
+      rejCap: null,
       t0Cap: 0,
       fases: { plano: 0, escrita: 0, revisao: 0, fecho: 0 },
       porCapitulo: [],
@@ -22806,6 +22826,12 @@ N11.extincao 0.5: sumir desaparecer
         const m = Object.keys(c1).filter((k) => (c1[k] || 0) > (c0[k] || 0));
         const motivo = m.length ? m.join(", ") : OBS.ultimo || "outro filtro (peso da função, comportamento)";
         OBS.ultimo = null;
+        if (OBS.rejCap) {
+          const R2 = OBS.rejCap;
+          R2.n++;
+          R2.porMotivo[motivo] = (R2.porMotivo[motivo] || 0) + 1;
+          if (R2.amostra.length < 8) R2.amostra.push({ texto: String(t2 || "").slice(0, 120), tipo: meta.tipo || null, quem: meta.quem || null, motivo });
+        }
         OBS.motivos[motivo] = (OBS.motivos[motivo] || 0) + 1;
         if (OBS.rejeitadas.length < 60 || Math.random() < 0) OBS.rejeitadas.push({ cap: OBS.cap, texto: String(t2 || "").slice(0, 160), tipo: meta.tipo, quem: meta.quem, motivo });
         else if ((OBS.nRej = (OBS.nRej || 0) + 1) % 25 === 0) OBS.rejeitadas[60 + OBS.nRej / 25 % 20 | 0] = { cap: OBS.cap, texto: String(t2 || "").slice(0, 160), tipo: meta.tipo, quem: meta.quem, motivo };
@@ -23064,7 +23090,7 @@ N11.extincao 0.5: sumir desaparecer
       }
     }
     let local = U.lugares[0];
-    const ESTADO_OBRA = exporEstado({}, { relPares, relExtras, P: P3, U, plano, ARCO, ARCO_POR_TIPO, capitulos, registro, REGISTRO_VIAJANTE, emissoesEmTentativa, DIARIO, saberes, escolhasPelaCrenca, ultimoPorPai, pensadosObra, adaptacoes, ultimosArcos, titulosUsados, usadas, usoMolde, usoMoldeVelho, vistoCap, LING, CRIT, OBS, HASHES, resumoFrases, cont, agenda, protegidos, PESO, SEGREDOS: SEGREDOS2, REGRAS_CASCATA, ...CRIA ? { CRIA } : {} }, {
+    const ESTADO_OBRA = exporEstado({}, { RASTRO, relPares, relExtras, P: P3, U, plano, ARCO, ARCO_POR_TIPO, capitulos, registro, REGISTRO_VIAJANTE, emissoesEmTentativa, DIARIO, saberes, escolhasPelaCrenca, ultimoPorPai, pensadosObra, adaptacoes, ultimosArcos, titulosUsados, usadas, usoMolde, usoMoldeVelho, vistoCap, LING, CRIT, OBS, HASHES, resumoFrases, cont, agenda, protegidos, PESO, SEGREDOS: SEGREDOS2, REGRAS_CASCATA, ...CRIA ? { CRIA } : {} }, {
       dentroDeTentativa: [() => {
         if (dentroDeTentativa) throw new Error("checkpoint dentro de um candidato");
         return 0;
@@ -23233,6 +23259,7 @@ N11.extincao 0.5: sumir desaparecer
       if (CTRL?.parar) return;
       OBS.t0Cap = Date.now();
       OBS.cap = c + 1;
+      OBS.rejCap = { n: 0, porMotivo: {}, amostra: [] };
       const idxEvCap = NUC.totalEventos();
       let tFase = OBS.t0Cap;
       const marcar = (f) => {
@@ -24829,6 +24856,16 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       }
       marcar("revisao");
       for (const [t2, cc] of usadas) if (c - cc >= JANELA) usadas.delete(t2);
+      {
+        const pc0 = plano[c];
+        if (pc0) RASTRO.set(c + 1, { arco: pc0.arco ?? null, titulo: pc0.titulo, central: pc0.central, cenas: [...capitulos[capitulos.length - 1]?.plano || pc0.cenas || []], decisao: pc0.decisaoArco || { decisor: "plano do universo (capítulo fixo ou da saga)" } });
+        if (FRIO && JANELA_MEM) {
+          for (const k of [...RASTRO.keys()]) if (k <= c + 1 - JANELA_MEM) {
+            FRIO.gravar("rastro", String(k), RASTRO.get(k));
+            RASTRO.delete(k);
+          }
+        }
+      }
       if (!EXP.planoQuente && c >= 2) plano[c - 2] = null;
       if (!EXP.usoMoldeEterno && (c + 1) % (EXP.geracaoMolde ?? GERACAO_MOLDE) === 0) {
         usoMoldeVelho.clear();
@@ -24850,6 +24887,25 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       }
       marcar("fecho");
       if (opcoes.auditarFontes) auditarFontes(c + 1);
+      {
+        const ult0 = capitulos[capitulos.length - 1];
+        const agiram = new Set(NUC.eventosDoCapitulo(c + 1).map((e) => String(NUC.entidadePorId(e.agente)?.chave || "").replace(/^pers:/, "")));
+        const ativosCap = Object.keys(P3).filter((id) => AG2.A[id] && (id === "G" || agiram.has(id) || (AG2.A[id].bdi || []).some((x) => x.cap === c + 1))).slice(0, 12);
+        const ins = {
+          cap: c + 1,
+          titulo: ult0.titulo,
+          mundo: NUC.retrato(ativosCap),
+          agentes: ativosCap.map((id) => {
+            const a = AG2.A[id];
+            return { id, nome: P3[id].nome, intencao: a.intencao?.descricao || null, plano: [...a.intencao?.plano || []].slice(0, 4), ciclos: (a.bdi || []).filter((x) => x.cap === c + 1).map((x) => ({ intencao: x.intencao || null, acao: x.acao || null, observacao: x.observacao || null })) };
+          }),
+          candidatos: { aceitas: (ult0.frases || []).length, recusadas: OBS.rejCap?.n || 0, porMotivo: { ...OBS.rejCap?.porMotivo || {} }, amostra: [...OBS.rejCap?.amostra || []] }
+        };
+        OBS.inspetor.push(ins);
+        if (FRIO && JANELA_MEM) FRIO.gravar("inspetor", String(c + 1), ins);
+        if (OBS.inspetor.length > 12) OBS.inspetor.shift();
+        OBS.rejCap = null;
+      }
       {
         const ult = capitulos[capitulos.length - 1];
         HASHES.push(hashTexto(ult.texto));
@@ -24995,7 +25051,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
     const criatividade = { figurantesNomeados: CRIA ? CRIA.gerados.map(({ nome, genero, oficio, funcao, origem, regras }) => ({ nome, genero, oficio, funcao, origem, regras })) : null, ideias: compor({ P: P3, U, rnd: gerador(String(opcoes.semente ?? "obra") + "|ideias"), n: 3 }) };
     const aprendizado = APR ? { versao: APR.versao, construcoesRejeitadas: APR.rejeitadas, regras: APR.regras, ...APR.stats } : null;
     const totMs = OBS.porCapitulo.reduce((x, y) => x + y.ms, 0);
-    const observabilidade = { limites: LIM, tempoTotalMs: totMs, msPorCapitulo: +(totMs / Math.max(1, OBS.porCapitulo.length)).toFixed(0), fases: OBS.fases, porCapitulo: OBS.porCapitulo.slice(-200), memoriaMB: OBS.memoriaMB, rejeicoesPorMotivo: OBS.motivos, rejeitadasAmostra: OBS.rejeitadas, orcamentoEstourado: OBS.orcamentoEstourado, vazamentos: OBS.vazamentos ? { ...OBS.vazamentos, emissoes: emissoesEmTentativa } : null, capitulosArquivados: OBS.arquivados, snapshots: OBS.snapshots, hashes: HASHES, eventos: NUC.totalEventos(), ...JANELA_MEM ? { janelaMemoria: JANELA_MEM, paginas: OBS.paginas || 0, eventosPaginados: OBS.eventosPaginados || 0, relacoesPaginadas: OBS.relacoesPaginadas || 0, episodiosNoFrio: OBS.episodiosNoFrio || 0, memoriasNoFrio: OBS.memoriasNoFrio || 0, frio: FRIO?.estatisticas() || null } : {}, ...OBS.retomadaEm != null ? { retomadaEm: OBS.retomadaEm } : {}, checkpoints: OBS.checkpoints || 0, ...opcoes.auditarFontes ? { fontes: FONTES } : {} };
+    const observabilidade = { limites: LIM, tempoTotalMs: totMs, msPorCapitulo: +(totMs / Math.max(1, OBS.porCapitulo.length)).toFixed(0), fases: OBS.fases, porCapitulo: OBS.porCapitulo.slice(-200), memoriaMB: OBS.memoriaMB, rejeicoesPorMotivo: OBS.motivos, rejeitadasAmostra: OBS.rejeitadas, inspetor: JSON.parse(JSON.stringify(OBS.inspetor)), orcamentoEstourado: OBS.orcamentoEstourado, vazamentos: OBS.vazamentos ? { ...OBS.vazamentos, emissoes: emissoesEmTentativa } : null, capitulosArquivados: OBS.arquivados, snapshots: OBS.snapshots, hashes: HASHES, eventos: NUC.totalEventos(), ...JANELA_MEM ? { janelaMemoria: JANELA_MEM, paginas: OBS.paginas || 0, eventosPaginados: OBS.eventosPaginados || 0, relacoesPaginadas: OBS.relacoesPaginadas || 0, episodiosNoFrio: OBS.episodiosNoFrio || 0, memoriasNoFrio: OBS.memoriasNoFrio || 0, frio: FRIO?.estatisticas() || null } : {}, ...OBS.retomadaEm != null ? { retomadaEm: OBS.retomadaEm } : {}, checkpoints: OBS.checkpoints || 0, ...opcoes.auditarFontes ? { fontes: FONTES } : {} };
     const multiverso = VIAJ ? { viajante: VIAJ.identidade.nome, origem: VIAJ.origem.nome, destino: U.nome, relatorio: VIAJ.relatorio } : null;
     const canone = { ...avaliarCanone(U.eventosCanonicos, capitulos, { nivel: NIVEL_CANONE }), inseridosNoPlano: CANONE_PLANO.inseridos };
     for (const x of capitulos) if (x.frioCap) {
@@ -25022,6 +25078,8 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       return ARM.get("capitulos", pad(n));
     }, enumerable: false });
     Object.defineProperty(saida, "viajante", { value: () => exportarViajante({ P: P3, AG: AG2, E: E2, NUC, U, capitulos, registro: [...REGISTRO_VIAJANTE, ...registro] }), enumerable: false });
+    Object.defineProperty(saida, "inspecionar", { value: (n) => OBS.inspetor.find((x) => x.cap === n) || (FRIO ? FRIO.ler("inspetor", String(n)) ?? null : null), enumerable: false });
+    Object.defineProperty(saida, "rastroDoCapitulo", { value: (n) => RASTRO.get(n) || (FRIO ? FRIO.ler("rastro", String(n)) ?? null : null), enumerable: false });
     Object.defineProperty(saida, "narrativaAPI", { value: { NI, GC, CAS }, enumerable: false });
     return saida;
   }
@@ -25800,7 +25858,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
   ];
 
   // engine/src/observabilidade.js
-  function rastrear(obra, capitulo, i) {
+  function rastrear(obra, capitulo, i, { analisar: analisar3 = null } = {}) {
     const cap6 = obra.capitulos?.[capitulo - 1];
     if (!cap6) return { erro: `capítulo ${capitulo} não existe` };
     if (cap6.arquivado) return { erro: `capítulo ${capitulo} foi arquivado (memória limitada); carregue o texto de volta para rastrear` };
@@ -25818,7 +25876,35 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
     const agente = f.quem ? { id: f.quem, nome: ag?.nome || f.quem, intencao: ag?.intencao ? ag.intencao.descricao || ag.intencao.chave || ag.intencao : null, objetivos: ag ? (ag.objetivos || []).slice(0, 3).map((o) => o.descricao || o.chave || String(o)) : [] } : null;
     const criticos = criticarCapitulo(cap6, {}).filter((o) => o.frase === i).map((o) => ({ codigo: o.codigo, critico: o.critico, severidade: o.severidade, motivo: o.motivo, correcao: o.correcao }));
     const realizacao = { tipo: f.tipo, funcao: f.funcao, fonte: f.fonte || null, operacao: f.op || null, juncao: f.juncao || null, sintaxe: f.sintaxe || null, ato: f.ato || null, pensamento: f.pensamento || f.pensamentoModo || null, pov: f.pov || null, gatilho: f.gatilho || null };
-    return { capitulo, i, texto: f.texto, realizacao, agente, eventos, causas, criticos, completo: !!NUC };
+    let sintaxe = null;
+    if (analisar3) {
+      try {
+        const a = analisar3(f.texto, { leve: true });
+        const sit = a?.camadas?.c4?.situacoes?.[0] || null;
+        const c5 = a?.camadas?.porFrase?.[0]?.c5 || null;
+        sintaxe = { construcao: f.op || null, funcaoLida: c5 ? { funcao: c5.nome, sub: c5.subNome } : null, nucleo: sit ? { tipo: sit.tipoNome, verbo: sit.verbo, lema: sit.lema, agente: sit.agente, alvo: sit.alvo, modo: sit.modo } : null };
+      } catch {
+        sintaxe = { construcao: f.op || null, funcaoLida: null, nucleo: null };
+      }
+    } else sintaxe = { construcao: f.op || null, funcaoLida: null, nucleo: null };
+    const evDe = (fr2) => (fr2?.ev || []).map((id) => porId.get(id) || NUC?.buscarEvento?.(id)).filter(Boolean);
+    let evCena = evDe(f)[0] || null;
+    let herdado = false;
+    for (let d = 1; !evCena && d < (cap6.frases?.length || 0); d++) {
+      evCena = evDe(cap6.frases[i + d])[0] || evDe(cap6.frases[i - d])[0] || null;
+      herdado = !!evCena;
+    }
+    const nCena = evCena?.instante?.cena ?? null;
+    const inicio = NUC && nCena != null ? NUC.eventos.find((e) => e.tipo === "iniciar_cena" && e.instante.cap === capitulo && e.instante.cena === nCena) || null : null;
+    const plano = obra.rastroDoCapitulo?.(capitulo) || null;
+    const cena = nCena == null ? null : { indice: nCena, tipo: plano?.cenas?.[nCena] ?? null, evento: inicio?.id || null, objetivo: inicio?.intencao || null, herdadaDaFraseVizinha: herdado };
+    const intencao = eventos.length ? { doEvento: eventos[0].intencao, motivacao: (NA?.GC?.ligacoes?.(eventos[0].id)?.entrada || []).filter((a) => ["motivacao", "intencao"].includes(a.tipo)).map((a) => ({ relacao: a.tipo, de: a.de, tipo: porId.get(a.de)?.tipo || null, intencao: porId.get(a.de)?.intencao || null })), doAgente: agente?.intencao || null } : cena ? { doEvento: null, motivacao: [], doAgente: agente?.intencao || null, daCena: cena.objetivo } : null;
+    const arco = plano ? { tipo: plano.arco ?? null, titulo: plano.titulo, central: plano.central, cenas: [...plano.cenas || []], decisao: plano.decisao || null } : null;
+    const e0 = eventos[0] ? porId.get(eventos[0].id) : null;
+    const escolha = intencao?.motivacao?.find((m) => m.relacao === "intencao");
+    const decisao = escolha ? { nivel: "agente", evento: escolha.de, descricao: escolha.intencao || "escolha do personagem" } : e0?.fonte === "cascata" ? { nivel: "cascata", evento: e0.id, descricao: e0.intencao, regra: e0.papeis?.papel || null } : cena?.evento ? { nivel: "cena", evento: cena.evento, descricao: cena.objetivo || cena.tipo } : arco?.decisao ? { nivel: "arco", descricao: `arco de ${arco.tipo}`, ...arco.decisao } : null;
+    const cadeia = { frase: { tipo: f.tipo, funcao: f.funcao }, sintaxe, evento: eventos.map((e) => e.id), intencao, cena, arco };
+    return { capitulo, i, texto: f.texto, realizacao, agente, eventos, causas, criticos, sintaxe, cena, intencao, arco, decisao, cadeia, completo: !!NUC };
   }
 
   // engine/src/armazenamento.js
@@ -27129,6 +27215,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
     fechar(frases.length);
     return out;
   }
+  var rastrear2 = (obra, capitulo, i) => rastrear(obra, capitulo, i, { analisar: analisar2 });
   return __toCommonJS(index_exports);
 })();
 
@@ -28393,11 +28480,26 @@ function painelObservabilidade(o) {
   return `<p style="font-size:12px">${O.msPorCapitulo} ms por capítulo · fases (ms): ${lst(O.fases)} · ${O.eventos} eventos no núcleo · ${O.capitulosArquivados} capítulos arquivados · ${O.snapshots} salvamentos · orçamento estourado em ${O.orcamentoEstourado}${O.memoriaMB.length ? ' · memória: ' + O.memoriaMB.map((m) => m.cap + ':' + m.heapMB + ' MB').join(', ') : ''}</p>
     <p style="font-size:12px"><b>Candidatos recusados por motivo:</b> ${lst(O.rejeicoesPorMotivo)}</p>
     <details><summary style="font-size:12px">Amostra de recusados</summary><ul style="font-size:12px">${O.rejeitadasAmostra.slice(0, 30).map((r) => `<li>cap. ${r.cap} · ${esc(r.motivo)}: ${esc(r.texto)}</li>`).join('')}</ul></details>
+    <form id="inForm" style="font-size:12px;margin-top:6px">Inspecionar o capítulo <input id="inC" type="number" min="1" value="${o.capitulos.length}" style="width:60px"> <button class="bt">inspecionar</button> <span class="mut">(mundo no fim do capítulo, agentes e candidatos recusados)</span></form><div id="inR" style="font-size:12px"></div>
     <form id="rtForm" style="font-size:12px;margin-top:6px">Rastrear a frase nº <input id="rtI" type="number" min="0" value="10" style="width:60px"> do capítulo <input id="rtC" type="number" min="1" value="${o.capitulos.length}" style="width:60px"> <button class="bt">rastrear</button></form><pre id="rtR" style="font-size:11px;white-space:pre-wrap;max-height:320px;overflow:auto"></pre>`;
+}
+/** v4.29 · P15-F-02: retrato de um capítulo — o mundo no fim dele, o que cada agente pretendia e os candidatos recusados com motivo. */
+function painelInspetor(x) {
+  const pe = x.mundo?.personagens || []; const C = x.candidatos || {};
+  const mot = Object.entries(C.porMotivo || {}).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${esc(k)} ${v}`).join(' · ') || '—';
+  return `<h4 style="margin:6px 0">${esc(x.titulo || 'Capítulo ' + x.cap)}</h4>
+    <p><b>Mundo no fim do capítulo</b> (${x.mundo?.eventos ?? '?'} eventos no núcleo)</p>
+    <table class="tb" id="inMundo"><tr><th>personagem</th><th>lugar</th><th>estado</th><th>carrega</th></tr>${pe.map((p) => `<tr><td>${esc(p.nome)}</td><td>${esc(p.lugar || '—')}</td><td>${p.vivo ? (p.ferido ? 'ferido' : 'bem') : 'morto'}${Object.keys(p.estado || {}).length ? ' · ' + esc(Object.entries(p.estado).map(([k, v]) => k + ' ' + v).join(', ')) : ''}</td><td>${esc((p.carrega || []).join(', ') || '—')}</td></tr>`).join('')}</table>
+    <p>Pendências: promessas ${esc((x.mundo?.pendencias?.promessas || []).join(', ') || '—')} · prazos ${esc((x.mundo?.pendencias?.prazos || []).join(', ') || '—')} · segredos ${x.mundo?.pendencias?.segredos ?? 0}</p>
+    <p><b>Agentes</b></p><ul id="inAgentes">${(x.agentes || []).filter((a) => a.intencao || a.ciclos?.length).map((a) => `<li>${esc(a.nome)}: ${esc(a.intencao || '—')}${a.plano?.length ? ' · plano ' + esc(a.plano.join(' → ')) : ''}${a.ciclos?.length ? '<br><span class="mut">' + a.ciclos.map((c) => esc((c.intencao || '') + ' → ' + (c.acao || '') + (c.observacao ? ' (' + c.observacao + ')' : ''))).join('<br>') + '</span>' : ''}</li>`).join('')}</ul>
+    <p><b>Candidatos</b>: ${C.aceitas ?? 0} frases aceitas · ${C.recusadas ?? 0} recusadas — ${mot}</p>
+    <ul id="inRecusas">${(C.amostra || []).map((r) => `<li>${esc(r.motivo)}: <i>${esc(r.texto)}</i></li>`).join('')}</ul>`;
 }
 function ligarFase8(o) {
   ligarAprendizado(o);
-  const f = $('rtForm'); if (f) f.onsubmit = (ev) => { ev.preventDefault(); if (!o.nucleoAPI) { $('rtR').textContent = 'Rastrear precisa da obra gerada nesta página (não em segundo plano nem importada).'; return; } const r = M.rastrear(o, Number($('rtC').value), Number($('rtI').value)); $('rtR').textContent = r.erro || [`“${r.texto}”`, `realização: ${Object.entries(r.realizacao).filter(([, v]) => v).map(([k, v]) => k + ' ' + v).join(', ')}`, r.agente ? `agente: ${r.agente.nome}${r.agente.objetivos.length ? ' · objetivos: ' + r.agente.objetivos.join('; ') : ''}` : 'agente: —', ...r.eventos.map((e) => `acontecimento ${e.id}: ${e.proposicao} (cap. ${e.instante.cap}, cena ${e.instante.cena})`), ...r.causas.map((c) => `por quê ${c.evento}: ${(c.porQue?.causas || []).map((x) => `${x.relacao} ← ${x.tipo}${x.intencao ? ' (' + x.intencao + ')' : ''}`).join('; ') || 'sem causa registrada'}`), r.criticos.length ? 'críticos: ' + r.criticos.map((c) => `${c.codigo} ${c.motivo}`).join('; ') : 'críticos: nada apontado'].join('\n'); };
+  /* v4.29 · P15-F-02: inspetor de um capítulo — com a obra desta página consulta tudo; com obra importada, os 12 últimos */
+  const fi = $('inForm'); if (fi) fi.onsubmit = (ev) => { ev.preventDefault(); const n = Number($('inC').value); const x = (o.inspecionar && o.inspecionar(n)) || (o.observabilidade?.inspetor || []).find((y) => y.cap === n); $('inR').innerHTML = x ? painelInspetor(x) : `<p class="mut">Sem retrato do capítulo ${n} (fora dos 12 últimos numa obra importada, ou capítulo inexistente).</p>`; };
+  const f = $('rtForm'); if (f) f.onsubmit = (ev) => { ev.preventDefault(); if (!o.nucleoAPI) { $('rtR').textContent = 'Rastrear precisa da obra gerada nesta página (não em segundo plano nem importada).'; return; } const r = M.rastrear(o, Number($('rtC').value), Number($('rtI').value)); $('rtR').textContent = r.erro || [`“${r.texto}”`, `realização: ${Object.entries(r.realizacao).filter(([, v]) => v).map(([k, v]) => k + ' ' + v).join(', ')}`, r.agente ? `agente: ${r.agente.nome}${r.agente.objetivos.length ? ' · objetivos: ' + r.agente.objetivos.join('; ') : ''}` : 'agente: —', ...r.eventos.map((e) => `acontecimento ${e.id}: ${e.proposicao} (cap. ${e.instante.cap}, cena ${e.instante.cena})`), r.sintaxe?.nucleo ? `sintaxe: ${r.sintaxe.funcaoLida ? r.sintaxe.funcaoLida.funcao + ' (' + r.sintaxe.funcaoLida.sub + ')' : ''} · núcleo ${r.sintaxe.nucleo.tipo} “${r.sintaxe.nucleo.verbo}” (${r.sintaxe.nucleo.lema})${r.sintaxe.nucleo.agente ? ', agente ' + r.sintaxe.nucleo.agente : ''}${r.sintaxe.construcao ? ' · construção ' + r.sintaxe.construcao : ''}` : 'sintaxe: —', r.cena ? `cena ${r.cena.indice + 1} (${r.cena.tipo || '?'}): ${r.cena.objetivo || '—'}` : 'cena: —', r.arco ? `arco: ${r.arco.tipo || 'do plano do universo'} — ${r.arco.titulo}${r.arco.decisao?.opcoes ? ' · decidido por ' + r.arco.decisao.decisor + ' entre ' + r.arco.decisao.opcoes.map((x) => x[0] + ' ' + x[1]).join(', ') : r.arco.decisao ? ' · ' + r.arco.decisao.decisor : ''}` : 'arco: —', r.decisao ? `decisão que gerou a frase: ${r.decisao.nivel} — ${r.decisao.descricao || ''}` : 'decisão: —', ...r.causas.map((c) => `por quê ${c.evento}: ${(c.porQue?.causas || []).map((x) => `${x.relacao} ← ${x.tipo}${x.intencao ? ' (' + x.intencao + ')' : ''}`).join('; ') || 'sem causa registrada'}`), r.criticos.length ? 'críticos: ' + r.criticos.map((c) => `${c.codigo} ${c.motivo}`).join('; ') : 'críticos: nada apontado'].join('\n'); };
   const ir = $('mvIr'); if (ir && o.viajante) ir.onclick = () => { const va = M.adaptarViajante(o.viajante(), M.UNIVERSOS[$('mvDest').value]); const N = Number($('mvCap').value) || 3; const op = { universo: $('mvDest').value, capitulos: N, semente: ($('obSem').value || 'obra') + '|viagem', viajante: va }; $('obOut').innerHTML = '<p class="mut" id="obProg">Atravessando…</p>'; rodarGerador((x) => M.gerarObra({ ...op, ...x }), op, N, []); };
 }
 /* geração em segundo plano: o mesmo motor num Web Worker; o texto sai igual ao da página (mesma semente) */

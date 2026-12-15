@@ -413,15 +413,15 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P15-C | Determinismo e RNG por subsistema e decisão | P1 | 4 | implementada | P01-B, P15-C-01 | tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores |
 | P15-D | Controle combinatório adaptativo | P1 | 5 | pendente | P06-A, P01-BUG-015, P15-D-01 | — |
 | P15-E | Paralelismo determinístico | P1 | 3 | pendente | P15-C, P15-D, P15-E-01 | — |
-| P15-F | Observabilidade completa | P1 | 6 | pendente | P15-F-01, P15-F-02 | — |
+| P15-F | Observabilidade completa | P1 | 6 | concluida | P15-F-01, P15-F-02 | tests/integracao/observabilidade.test.js › rastreio frase → sintaxe → evento → intenção → arco; tests/integracao/observabilidade.test.js › inspetor de mundo, agentes e candidatos no site |
 | P15-A-01 | obra.js dividido por responsabilidade com contratos | P1 | 5 | pendente | — | — |
 | P15-A-02 | tipos formais (seção 120) em JSDoc com validação | P1 | 3 | pendente | P15-A-01 | — |
 | P15-B-01 | auditoria de todas as fórmulas listadas na seção 121 | P1 | 3 | pendente | — | — |
 | P15-C-01 | RNG separado por subsistema com semente derivada da decisão | P1 | 4 | pendente | P01-B | — |
 | P15-D-01 | orçamentos adaptativos por subsistema com comportamento seguro | P1 | 3 | pendente | P06-A | — |
 | P15-E-01 | avaliação de candidatos em workers determinística | P1 | 3 | pendente | P15-C, P15-D | — |
-| P15-F-01 | rastreio frase → sintaxe → evento → intenção → arco | P1 | 3 | pendente | — | — |
-| P15-F-02 | inspetor de mundo, agentes e candidatos no site | P1 | 3 | pendente | P15-F-01 | — |
+| P15-F-01 | rastreio frase → sintaxe → evento → intenção → arco | P1 | 3 | concluida | — | tests/integracao/observabilidade.test.js › rastreio frase → sintaxe → evento → intenção → arco |
+| P15-F-02 | inspetor de mundo, agentes e candidatos no site | P1 | 3 | concluida | P15-F-01 | tests/integracao/observabilidade.test.js › inspetor de mundo, agentes e candidatos no site |
 
 ## P16
 
@@ -1218,16 +1218,6 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
   - aceita quando: resultado igual com 1 e N workers; desempate determinístico
   - teste: `tests/escala/paralelismo.test.js › avaliação de candidatos em workers determinística`
   - depende de: P15-C, P15-D
-
-## P15-F · Observabilidade completa
-
-- **P15-F-01** rastreio frase → sintaxe → evento → intenção → arco _(pendente, P1, complexidade 3)_
-  - aceita quando: qualquer frase leva à decisão que a gerou
-  - teste: `tests/integracao/observabilidade.test.js › rastreio frase → sintaxe → evento → intenção → arco`
-- **P15-F-02** inspetor de mundo, agentes e candidatos no site _(pendente, P1, complexidade 3)_
-  - aceita quando: painel mostra estado e rejeições de um capítulo
-  - teste: `tests/integracao/observabilidade.test.js › inspetor de mundo, agentes e candidatos no site`
-  - depende de: P15-F-01
 
 ## P16-B · Testes linguísticos (corpus)
 

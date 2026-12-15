@@ -764,7 +764,9 @@ export { compatibilidade, adaptarTecnica, exportarViajante, adaptarViajante, fra
 export { configVazia, registrarAvaliacoes, registrarCorrecoes, registrarCriticas, mesclar, promover, construcoesRejeitadas, regrasValidas, criarAplicador, bigramas, bracoDe, trechoTrocado, amostraBeta, FORMATO_APRENDIZADO } from './aprendizado.js';
 export { compor, analogia, novidade, validarSituacao, gerarNome, gerarPersonagem, gerarLugar, gerarObjeto, resumir as resumirSituacao, PECAS } from './criatividade.js';
 export { LIMITES_PADRAO, validarLimites, criarLRU } from './limites.js';
-export { rastrear } from './observabilidade.js';
+import { rastrear as rastrear0 } from './observabilidade.js';
+/** v4.29 · P15-F-01: rastreio com a análise sintática da frase (o analisador fica aqui para não haver ciclo de import). */
+export const rastrear = (obra, capitulo, i) => rastrear0(obra, capitulo, i, { analisar });
 export { maxDe, minDe, normalizar, softmax, sortear } from './matematica.js';
 export { restaurarNucleo, ESTADOS_ACAO, CONDICOES as CONDICOES_NUCLEO, EFEITOS as EFEITOS_NUCLEO } from './nucleo.js';
 export { armazenamentoMemoria, armazenamentoArquivos, armazenamentoIndexedDB, criarCacheLRU, SemEspaco } from './armazenamento.js';

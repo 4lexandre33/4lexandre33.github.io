@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.28.0';
+export const VERSAO_CHECKPOINT = '4.29.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario } from './pacotes.js';
 import { criarAplicador } from './aprendizado.js';
@@ -325,6 +325,7 @@ export function* gerarObra(opcoes = {}) {
     recPromessa: (g) => () => (['concluido', 'cumprido'].includes(g.estado) ? 'cumprida' : ['frustrado', 'quebrada', 'abandonado'].includes(g.estado) ? 'quebrada' : false),
   };
   const alvoPalavras = Math.max(1000, Math.min(12000, Number(opcoes.palavras) || 5000));
+  const RASTRO = new Map(); // v4.29 · P15-F-01: capítulo → { arco, título, cenas, decisão }
   const plano = JSON.parse(JSON.stringify(opcoes.plano || U.plano || PILOTO_JUJUTSU));
   const NIVEL_CANONE = opcoes.fidelidadeCanonica ?? 0.5; const CANONE_PLANO = aplicarCanoneAoPlano(plano, U.eventosCanonicos, NIVEL_CANONE); // v4.0 · seção 63
   // v6 · BUG-016: sem teto arbitrário de 1.000; número inteiro, finito, de 1 a 10 milhões (obras longas pedem limites de memória)
@@ -461,6 +462,7 @@ export function* gerarObra(opcoes = {}) {
       E.definirViesRitmo(EXP.semNarrativa ? null : NI.viesArco(c + 1));
       const tipo = E.arcoUrgente(ultimosArcos, EXP.diretorDecide ? null : (cand) => AG.decidirArco('G', c + 1, cand, { peso: EXP.pesoDeliberacao ?? 0.6 }));
       ultimosArcos.push(tipo); if (ultimosArcos.length > 6) ultimosArcos.shift();
+      const decisaoArco = EXP.diretorDecide ? { decisor: 'diretor', escolha: tipo } : { decisor: 'protagonista', ...(AG.ultimaDecisaoArco()?.cap === c + 1 ? AG.ultimaDecisaoArco() : { escolha: tipo }) }; // v4.29 · P15-F-01: a decisão que gerou o capítulo
       const a = ARCO_POR_TIPO[tipo] || ARCO[3];
       let cenas = [...a.cenas];
       // Fase 5: a ordem (e, quando o estado pede, a composição) das cenas sai do HTN com busca em feixe; o embaralhamento antigo fica no experimento
@@ -471,7 +473,7 @@ export function* gerarObra(opcoes = {}) {
       titulosUsados.add(titulo);
       const contra = tipo === 'dano' ? (E.mundo.toji === 'ativo' ? 'A2' : 'inimigo') : a.contra;
       const com = tipo === 'aliado' ? E.alvoAliado() : a.com;
-      plano[c] = { titulo, central: a.central, contra, com, cenas, arco: tipo };
+      plano[c] = { titulo, central: a.central, contra, com, cenas, arco: tipo, decisaoArco };
       for (const f of opcoes.fixos || []) if (f.capitulo === c + 1) Object.assign(plano[c], f);
     }
     return plano[c];
@@ -544,9 +546,9 @@ export function* gerarObra(opcoes = {}) {
   // Fase 7: crítica e autorrevisão
   const CRIT = { fora: { n: 0, total: 0, antes: 0, comTeto: 0, dimensoes: {}, porCritico: {}, porCodigo: {} }, barradas: {}, capitulos: [], candidatos: { decisoes: 0, gerados: 0 }, revisao: { edicoes: {}, rodadas: 0, revertidas: 0, convergiu: 0, palavrasRemovidas: 0, porCodigo: {} } };
   // v4.0 · observabilidade: tempo por fase, memória, candidatos rejeitados com o motivo (diferença dos contadores)
-  const OBS = { t0Cap: 0, fases: { plano: 0, escrita: 0, revisao: 0, fecho: 0 }, porCapitulo: [], memoriaMB: [], rejeitadas: [], motivos: {}, orcamentoEstourado: 0, arquivados: 0, snapshots: 0,
+  const OBS = { inspetor: [], rejCap: null, t0Cap: 0, fases: { plano: 0, escrita: 0, revisao: 0, fecho: 0 }, porCapitulo: [], memoriaMB: [], rejeitadas: [], motivos: {}, orcamentoEstourado: 0, arquivados: 0, snapshots: 0,
     contar: () => { const o = { ...cont.criticos }; for (const [k, v] of Object.entries(CRIT.barradas)) o['barrada:' + k] = v; if (APR) { o['aprendizado:construção'] = APR.stats.rejeitadasConstrucao; o['aprendizado:família'] = APR.stats.rejeitadasBandit; } return o; },
-    rejeitar(t, meta, c0) { const c1 = OBS.contar(); const m = Object.keys(c1).filter((k) => (c1[k] || 0) > (c0[k] || 0)); const motivo = m.length ? m.join(', ') : OBS.ultimo || 'outro filtro (peso da função, comportamento)'; OBS.ultimo = null; OBS.motivos[motivo] = (OBS.motivos[motivo] || 0) + 1; if (OBS.rejeitadas.length < 60 || Math.random() < 0) OBS.rejeitadas.push({ cap: OBS.cap, texto: String(t || '').slice(0, 160), tipo: meta.tipo, quem: meta.quem, motivo }); else if ((OBS.nRej = (OBS.nRej || 0) + 1) % 25 === 0) OBS.rejeitadas[60 + (OBS.nRej / 25) % 20 | 0] = { cap: OBS.cap, texto: String(t || '').slice(0, 160), tipo: meta.tipo, quem: meta.quem, motivo }; } };
+    rejeitar(t, meta, c0) { const c1 = OBS.contar(); const m = Object.keys(c1).filter((k) => (c1[k] || 0) > (c0[k] || 0)); const motivo = m.length ? m.join(', ') : OBS.ultimo || 'outro filtro (peso da função, comportamento)'; OBS.ultimo = null; if (OBS.rejCap) { const R = OBS.rejCap; R.n++; R.porMotivo[motivo] = (R.porMotivo[motivo] || 0) + 1; if (R.amostra.length < 8) R.amostra.push({ texto: String(t || '').slice(0, 120), tipo: meta.tipo || null, quem: meta.quem || null, motivo }); } /* v4.29 · P15-F-02: recusas do capítulo para o inspetor */ OBS.motivos[motivo] = (OBS.motivos[motivo] || 0) + 1; if (OBS.rejeitadas.length < 60 || Math.random() < 0) OBS.rejeitadas.push({ cap: OBS.cap, texto: String(t || '').slice(0, 160), tipo: meta.tipo, quem: meta.quem, motivo }); else if ((OBS.nRej = (OBS.nRej || 0) + 1) % 25 === 0) OBS.rejeitadas[60 + (OBS.nRej / 25) % 20 | 0] = { cap: OBS.cap, texto: String(t || '').slice(0, 160), tipo: meta.tipo, quem: meta.quem, motivo }; } };
   const HASHES = [];
   // v4.2 · P02-B: armazenamento persistente opcional — capítulos arquivados e salvamentos vão para o adaptador (memória,
   // arquivos ou IndexedDB); as escritas são assíncronas e ficam em ESCRITAS até persistir()
@@ -678,7 +680,7 @@ export function* gerarObra(opcoes = {}) {
   let local = U.lugares[0];
   // v4.3 · P02-D/BUG-030: checkpoint completo — todos os subsistemas, o estado da obra e os geradores aleatórios.
   // A retomada constrói o motor de novo com a mesma configuração, preenche o estado no lugar e segue do capítulo salvo.
-  const ESTADO_OBRA = exporEstado({}, { relPares, relExtras, P, U, plano, ARCO, ARCO_POR_TIPO, capitulos, registro, REGISTRO_VIAJANTE, emissoesEmTentativa, DIARIO, saberes, escolhasPelaCrenca, ultimoPorPai, pensadosObra, adaptacoes, ultimosArcos, titulosUsados, usadas, usoMolde, usoMoldeVelho, vistoCap, LING, CRIT, OBS, HASHES, resumoFrases, cont, agenda, protegidos, PESO, SEGREDOS, REGRAS_CASCATA, ...(CRIA ? { CRIA } : {}) }, {
+  const ESTADO_OBRA = exporEstado({}, { RASTRO, relPares, relExtras, P, U, plano, ARCO, ARCO_POR_TIPO, capitulos, registro, REGISTRO_VIAJANTE, emissoesEmTentativa, DIARIO, saberes, escolhasPelaCrenca, ultimoPorPai, pensadosObra, adaptacoes, ultimosArcos, titulosUsados, usadas, usoMolde, usoMoldeVelho, vistoCap, LING, CRIT, OBS, HASHES, resumoFrases, cont, agenda, protegidos, PESO, SEGREDOS, REGRAS_CASCATA, ...(CRIA ? { CRIA } : {}) }, {
     dentroDeTentativa: [() => { if (dentroDeTentativa) throw new Error('checkpoint dentro de um candidato'); return 0; }, () => {}],
     objLidos: [() => objLidos, (x) => { objLidos = x; }], sitRef: [() => sitRef, (x) => { sitRef = x; }], capAtual: [() => capAtual, (x) => { capAtual = x; }],
     barradosK3: [() => barradosK3, (x) => { barradosK3 = x; }], local: [() => local, (x) => { local = x; }], arquivadosAte: [() => arquivadosAte, (x) => { arquivadosAte = x; }], compactadosAte: [() => compactadosAte, (x) => { compactadosAte = x; }],
@@ -729,7 +731,7 @@ export function* gerarObra(opcoes = {}) {
     if (CTRL?.checkpoint && c > C0) { CTRL.checkpoint = false; const ck = checkpoint(c); OBS.checkpoints = (OBS.checkpoints || 0) + 1; opcoes.aoCheckpoint?.(ck); }
     else if (CKA && (c > C0 || opcoes._ecoCheckpoint) && c % CKA === 0) { const ck = checkpoint(c); OBS.checkpoints = (OBS.checkpoints || 0) + 1; opcoes.aoCheckpoint?.(ck); if (ARM) gravarArm('checkpoints', pad(c), ck); }
     if (CTRL?.parar) return; // parada a pedido, depois do checkpoint: o gerador termina sem montar a obra
-    OBS.t0Cap = Date.now(); OBS.cap = c + 1; const idxEvCap = NUC.totalEventos(); let tFase = OBS.t0Cap; const marcar = (f) => { const n = Date.now(); OBS.fases[f] += n - tFase; tFase = n; };
+    OBS.t0Cap = Date.now(); OBS.cap = c + 1; OBS.rejCap = { n: 0, porMotivo: {}, amostra: [] }; const idxEvCap = NUC.totalEventos(); let tFase = OBS.t0Cap; const marcar = (f) => { const n = Date.now(); OBS.fases[f] += n - tFase; tFase = n; };
     const pc = planejar(c);
     // v6 · BUG-017: cada cena tem um custo mínimo de texto; com meta curta, o capítulo fica com menos cenas (a central e as primeiras)
     if (alvoPalavras / pc.cenas.length < 260 && pc.cenas.length > 3) { const k = Math.max(3, Math.floor(alvoPalavras / 260)); const ci = pc.cenas.indexOf(pc.central); const manter = new Set(pc.cenas.map((_, i) => i).filter((i) => i < k - (ci >= k ? 1 : 0)).concat(ci >= 0 ? [ci] : [])); pc.cenas = pc.cenas.filter((_, i) => manter.has(i)); }
@@ -1479,6 +1481,9 @@ export function* gerarObra(opcoes = {}) {
     marcar('revisao');
     // Z2: memória limitada — frases mais velhas que a janela saem do mapa (não podem mais ser barradas mesmo)
     for (const [t, cc] of usadas) if (c - cc >= JANELA) usadas.delete(t);
+    { const pc0 = plano[c]; // v4.29 · P15-F-01: o que o rastreio precisa do plano (arco, cenas, decisão) fica por capítulo; com janela, o antigo vai para o frio
+      if (pc0) RASTRO.set(c + 1, { arco: pc0.arco ?? null, titulo: pc0.titulo, central: pc0.central, cenas: [...(capitulos[capitulos.length - 1]?.plano || pc0.cenas || [])], decisao: pc0.decisaoArco || { decisor: 'plano do universo (capítulo fixo ou da saga)' } });
+      if (FRIO && JANELA_MEM) for (const k of [...RASTRO.keys()]) if (k <= c + 1 - JANELA_MEM) { FRIO.gravar('rastro', String(k), RASTRO.get(k)); RASTRO.delete(k); } }
     if (!EXP.planoQuente && c >= 2) plano[c - 2] = null; // v4.18 · BUG-031-05: o plano de capítulos passados não é mais lido (o capítulo guarda as cenas)
     if (!EXP.usoMoldeEterno && (c + 1) % (EXP.geracaoMolde ?? GERACAO_MOLDE) === 0) { usoMoldeVelho.clear(); for (const [k, v] of usoMolde) usoMoldeVelho.set(k, v); usoMolde.clear(); }
     const necessidade = +(['B2', 'B', 'M'].reduce((a0, x) => a0 + (P.G.rel[x]?.confianca || 0), 0) / 3).toFixed(2);
@@ -1494,6 +1499,13 @@ export function* gerarObra(opcoes = {}) {
     }
     marcar('fecho');
     if (opcoes.auditarFontes) auditarFontes(c + 1);
+    { const ult0 = capitulos[capitulos.length - 1]; // v4.29 · P15-F-02
+      // só quem agiu ou pretendia algo neste capítulo (o elenco cresce com figurantes; o retrato não pode crescer junto)
+      const agiram = new Set(NUC.eventosDoCapitulo(c + 1).map((e) => String(NUC.entidadePorId(e.agente)?.chave || '').replace(/^pers:/, '')));
+      const ativosCap = Object.keys(P).filter((id) => AG.A[id] && (id === 'G' || agiram.has(id) || (AG.A[id].bdi || []).some((x) => x.cap === c + 1))).slice(0, 12); // retrato do capítulo para o inspetor (mundo no fim dele, agentes, candidatos)
+      const ins = { cap: c + 1, titulo: ult0.titulo, mundo: NUC.retrato(ativosCap), agentes: ativosCap.map((id) => { const a = AG.A[id]; return { id, nome: P[id].nome, intencao: a.intencao?.descricao || null, plano: [...(a.intencao?.plano || [])].slice(0, 4), ciclos: (a.bdi || []).filter((x) => x.cap === c + 1).map((x) => ({ intencao: x.intencao || null, acao: x.acao || null, observacao: x.observacao || null })) }; }),
+        candidatos: { aceitas: (ult0.frases || []).length, recusadas: OBS.rejCap?.n || 0, porMotivo: { ...(OBS.rejCap?.porMotivo || {}) }, amostra: [...(OBS.rejCap?.amostra || [])] } };
+      OBS.inspetor.push(ins); if (FRIO && JANELA_MEM) FRIO.gravar('inspetor', String(c + 1), ins); if (OBS.inspetor.length > 12) OBS.inspetor.shift(); OBS.rejCap = null; }
     { const ult = capitulos[capitulos.length - 1]; HASHES.push(hashTexto(ult.texto)); OBS.porCapitulo.push({ cap: c + 1, ms: Date.now() - OBS.t0Cap, palavras: ult.palavras, eventos: NUC.totalEventos() - idxEvCap });
       if ((c + 1) % 25 === 0 && typeof process !== 'undefined' && process.memoryUsage) OBS.memoriaMB.push({ cap: c + 1, heapMB: Math.round(process.memoryUsage().heapUsed / 1e6) });
       if (LIM.snapshotACada && (c + 1) % LIM.snapshotACada === 0 && (opcoes.aoSnapshot || ARM)) { OBS.snapshots++; const salvoLeve = ({ tipo: 'motor-narrativo/obra', versaoSalvo: VERSAO_SALVO, versaoMotor: VERSAO_CHECKPOINT, salvoEm: null, leve: true, opcoes: JSON.parse(JSON.stringify(Object.fromEntries(Object.entries(opcoes).filter(([k, v]) => typeof v !== 'function' && !['armazenamento', 'modeloLinguagem', 'retomar', 'controle', '_ecoCheckpoint', 'frio'].includes(k) && !(v && typeof v === 'object' && typeof v.pontuar === 'function'))))), capitulosPlanejados: nCap, capitulosGerados: c + 1, hashes: [...HASHES], capitulos: [] }); opcoes.aoSnapshot?.(salvoLeve); if (ARM) { gravarArm('salvos', pad(c + 1), salvoLeve); gravarArm('nucleo', pad(c + 1), NUC.exportarEstado()); } } }
@@ -1575,7 +1587,7 @@ export function* gerarObra(opcoes = {}) {
   const criatividade = { figurantesNomeados: CRIA ? CRIA.gerados.map(({ nome, genero, oficio, funcao, origem, regras }) => ({ nome, genero, oficio, funcao, origem, regras })) : null, ideias: compor({ P, U, rnd: gerador(String(opcoes.semente ?? 'obra') + '|ideias'), n: 3 }) };
   const aprendizado = APR ? { versao: APR.versao, construcoesRejeitadas: APR.rejeitadas, regras: APR.regras, ...APR.stats } : null;
   const totMs = OBS.porCapitulo.reduce((x, y) => x + y.ms, 0);
-  const observabilidade = { limites: LIM, tempoTotalMs: totMs, msPorCapitulo: +(totMs / Math.max(1, OBS.porCapitulo.length)).toFixed(0), fases: OBS.fases, porCapitulo: OBS.porCapitulo.slice(-200), memoriaMB: OBS.memoriaMB, rejeicoesPorMotivo: OBS.motivos, rejeitadasAmostra: OBS.rejeitadas, orcamentoEstourado: OBS.orcamentoEstourado, vazamentos: OBS.vazamentos ? { ...OBS.vazamentos, emissoes: emissoesEmTentativa } : null, capitulosArquivados: OBS.arquivados, snapshots: OBS.snapshots, hashes: HASHES, eventos: NUC.totalEventos(), ...(JANELA_MEM ? { janelaMemoria: JANELA_MEM, paginas: OBS.paginas || 0, eventosPaginados: OBS.eventosPaginados || 0, relacoesPaginadas: OBS.relacoesPaginadas || 0, episodiosNoFrio: OBS.episodiosNoFrio || 0, memoriasNoFrio: OBS.memoriasNoFrio || 0, frio: FRIO?.estatisticas() || null } : {}), ...(OBS.retomadaEm != null ? { retomadaEm: OBS.retomadaEm } : {}), checkpoints: OBS.checkpoints || 0, ...(opcoes.auditarFontes ? { fontes: FONTES } : {}) };
+  const observabilidade = { limites: LIM, tempoTotalMs: totMs, msPorCapitulo: +(totMs / Math.max(1, OBS.porCapitulo.length)).toFixed(0), fases: OBS.fases, porCapitulo: OBS.porCapitulo.slice(-200), memoriaMB: OBS.memoriaMB, rejeicoesPorMotivo: OBS.motivos, rejeitadasAmostra: OBS.rejeitadas, inspetor: JSON.parse(JSON.stringify(OBS.inspetor)), orcamentoEstourado: OBS.orcamentoEstourado, vazamentos: OBS.vazamentos ? { ...OBS.vazamentos, emissoes: emissoesEmTentativa } : null, capitulosArquivados: OBS.arquivados, snapshots: OBS.snapshots, hashes: HASHES, eventos: NUC.totalEventos(), ...(JANELA_MEM ? { janelaMemoria: JANELA_MEM, paginas: OBS.paginas || 0, eventosPaginados: OBS.eventosPaginados || 0, relacoesPaginadas: OBS.relacoesPaginadas || 0, episodiosNoFrio: OBS.episodiosNoFrio || 0, memoriasNoFrio: OBS.memoriasNoFrio || 0, frio: FRIO?.estatisticas() || null } : {}), ...(OBS.retomadaEm != null ? { retomadaEm: OBS.retomadaEm } : {}), checkpoints: OBS.checkpoints || 0, ...(opcoes.auditarFontes ? { fontes: FONTES } : {}) };
   const multiverso = VIAJ ? { viajante: VIAJ.identidade.nome, origem: VIAJ.origem.nome, destino: U.nome, relatorio: VIAJ.relatorio } : null;
   const canone = { ...avaliarCanone(U.eventosCanonicos, capitulos, { nivel: NIVEL_CANONE }), inseridosNoPlano: CANONE_PLANO.inseridos };
   for (const x of capitulos) if (x.frioCap) { Object.assign(x, FRIO.ler('cap', x.numero)); delete x.frioCap; } // v4.12: o resumo final volta inteiro
@@ -1589,6 +1601,8 @@ export function* gerarObra(opcoes = {}) {
   Object.defineProperty(saida, 'persistir', { value: async () => { await Promise.all(ESCRITAS); if (ARM) await ARM.put('obra', 'resumo', { universo: U.id, capitulos: capitulos.length, palavras: saida.palavras, hashes: HASHES }); return { escritas: ESCRITAS.length, erros: OBS.errosArmazenamento || 0, ultimoErro: OBS.ultimoErroArmazenamento || null }; }, enumerable: false });
   Object.defineProperty(saida, 'lerCapitulo', { value: async (n) => { const x = capitulos[n - 1]; if (!x) return null; if (!x.arquivado) return x; if (!ARM) throw new Error(`capítulo ${n} arquivado sem armazenamento: use opcoes.armazenamento ou o callback arquivar`); await Promise.all(ESCRITAS); return ARM.get('capitulos', pad(n)); }, enumerable: false });
   Object.defineProperty(saida, 'viajante', { value: () => exportarViajante({ P, AG, E, NUC, U, capitulos, registro: [...REGISTRO_VIAJANTE, ...registro] }), enumerable: false }); // v4.0: para atravessar a outro universo
+  Object.defineProperty(saida, 'inspecionar', { value: (n) => OBS.inspetor.find((x) => x.cap === n) || (FRIO ? FRIO.ler('inspetor', String(n)) ?? null : null), enumerable: false }); // v4.29 · P15-F-02
+  Object.defineProperty(saida, 'rastroDoCapitulo', { value: (n) => RASTRO.get(n) || (FRIO ? FRIO.ler('rastro', String(n)) ?? null : null), enumerable: false }); // v4.29 · P15-F-01
   Object.defineProperty(saida, 'narrativaAPI', { value: { NI, GC, CAS }, enumerable: false }); // consultas e reconstrução em memória (não vai para JSON)
   return saida;
 }

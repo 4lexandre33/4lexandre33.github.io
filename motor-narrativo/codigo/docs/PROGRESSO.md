@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-15 · v4.29.0 · Especificação mestra v6, incremento 29 (rastreio e inspetor)
+
+Qualquer frase da obra agora leva à decisão que a gerou: o que a frase diz, o acontecimento, a intenção, a cena e o arco que o protagonista escolheu entre as opções. No site, o painel de observabilidade ganhou um inspetor por capítulo: como o mundo ficou, o que cada personagem pretendia e quais frases o motor recusou, e por quê.
+
 ## 2026-12-15 · v4.28.0 · Especificação mestra v6, incremento 28 (grafo causal completo)
 
 Cada acontecimento importante agora responde às sete perguntas da especificação: por que aconteceu, quem provocou, o que permitiu, que objetivo havia, o que mudou, o que provocou na hora e o que ainda pode vir. As ligações têm tipo: dependência, evidência e intenção se juntam a causa, motivação e condição, e a coincidência continua sem contar como causa. A memória dos personagens consulta o que está no disco lendo cada bloco uma vez só.

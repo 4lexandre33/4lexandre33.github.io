@@ -4610,8 +4610,19 @@
       "estimativaComplexidade": 3
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/observabilidade.test.js › rastreio frase → sintaxe → evento → intenção → arco",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/observabilidade.test.js › inspetor de mundo, agentes e candidatos no site",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P15-F",
       "fase": "P15",
       "titulo": "Observabilidade completa",
@@ -14112,8 +14123,14 @@
       "estimativaComplexidade": 3
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/observabilidade.test.js › rastreio frase → sintaxe → evento → intenção → arco",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P15-F-01",
       "fase": "P15",
       "titulo": "rastreio frase → sintaxe → evento → intenção → arco",
@@ -14142,11 +14159,18 @@
       ],
       "migracao": null,
       "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
-      "estimativaComplexidade": 3
+      "estimativaComplexidade": 3,
+      "notas": "v4.29: rastrear(obra, cap, i) devolve a cadeia frase → sintaxe (função lida, núcleo verbal e construção) → evento → intenção (do evento, motivação e intenção no grafo causal, a do agente) → cena (tipo, objetivo, evento iniciar_cena) → arco (tipo, título, cenas e a decisão: protagonista com opções e utilidades, ou plano do universo) e a decisão mais próxima (agente, cascata, cena ou arco). Frase sem evento herda a cena da vizinha com evento (marcado). Obra de 6 caps sem plano fixo: 522 frases, todas com cadeia completa; 483 com evento; decisão por nível: cena 467, agente 55. O plano do arco fica por capítulo (com janela, no frio): o rastreio funciona depois de o plano ser descartado."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/observabilidade.test.js › inspetor de mundo, agentes e candidatos no site",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P15-F-02",
       "fase": "P15",
       "titulo": "inspetor de mundo, agentes e candidatos no site",
@@ -14177,7 +14201,8 @@
       ],
       "migracao": null,
       "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
-      "estimativaComplexidade": 3
+      "estimativaComplexidade": 3,
+      "notas": "v4.29: inspetor por capítulo — o mundo no fim dele (personagens ativos: lugar, vivo/ferido, o que carregam, estado; pendências), o que cada agente pretendia (intenção, plano, ciclos BDI do capítulo) e os candidatos (aceitas, recusadas por motivo, até 8 exemplos). Os 12 últimos ficam na memória e vão no JSON da obra (o site mostra também obra importada ou feita em segundo plano); com janela, todos ficam no frio. Painel no site (Observabilidade → Inspecionar o capítulo), conferido no teste do site. Checkpoint: crescimento sem o índice quente do frio igual ao da v4.28 (2,07 KB/cap, regressão 150→300); o índice quente oscila (até 1.024 entradas) e dá ruído na medida de dois pontos."
     },
     {
       "estado": "concluida",

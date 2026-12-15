@@ -1,10 +1,10 @@
 {
- "gerado": "2026-12-15T14:17:21.167Z",
+ "gerado": "2026-12-15T15:08:35.433Z",
  "totais": {
   "modulos": 86,
-  "linhas": 19957,
-  "kb": 1697,
-  "obraKB": 216.1,
+  "linhas": 20002,
+  "kb": 1705,
+  "obraKB": 219.2,
   "naGeracao": 51,
   "foraDaGeracao": [
    "analiseobra.js",
@@ -83,7 +83,7 @@
   },
   "agentes.js": {
    "linhas": 574,
-   "kb": 51.7,
+   "kb": 52,
    "exportacoes": 7,
    "imports": [
     "motivos.js",
@@ -774,9 +774,9 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 779,
-   "kb": 42.7,
-   "exportacoes": 8,
+   "linhas": 781,
+   "kb": 42.9,
+   "exportacoes": 9,
    "imports": [
     "intencoes.js",
     "emocoes.js",
@@ -876,7 +876,7 @@
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
-   "mencoesTeste": 5,
+   "mencoesTeste": 6,
    "naGeracao": false,
    "exposto": true
   },
@@ -1144,8 +1144,8 @@
    "exposto": true
   },
   "nucleo.js": {
-   "linhas": 467,
-   "kb": 57.5,
+   "linhas": 471,
+   "kb": 58.5,
    "exportacoes": 13,
    "imports": [
     "serializacao.js",
@@ -1182,8 +1182,8 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 1625,
-   "kb": 216.1,
+   "linhas": 1639,
+   "kb": 219.2,
    "exportacoes": 6,
    "imports": [
     "escritor.js",
@@ -1244,8 +1244,8 @@
    "exposto": true
   },
   "observabilidade.js": {
-   "linhas": 26,
-   "kb": 2.7,
+   "linhas": 49,
+   "kb": 5.7,
    "exportacoes": 1,
    "imports": [
     "criticas.js"
@@ -1585,8 +1585,8 @@
    "exposto": true
   },
   "serializacao.js": {
-   "linhas": 216,
-   "kb": 20,
+   "linhas": 218,
+   "kb": 20.3,
    "exportacoes": 12,
    "imports": [],
    "importadoPor": [
