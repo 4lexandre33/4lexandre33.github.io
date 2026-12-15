@@ -283,12 +283,12 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, 
       if (ev.tipo === 'resolver_cena' || ev.tipo === 'mover') { const s = presenca.get(k) || new Set(); if (ag) s.add(ag); for (const w of ev.testemunhas || []) { const i = idDe.get(w); if (i) s.add(i); } presenca.set(k, s); }
       if (ev.tipo === 'resolver_cena') for (const w of ev.testemunhas || []) { const i = idDe.get(w); if (i) A[i].ultimoContato = ev.instante.cap; }
       if (ev.tipo === 'saber' && ag) {
-        A[ag].crencas.set(ev.papeis.fato, { valor: true, fonte: ev.intencao || 'soube', confianca: 1, desde: ev.instante.cap, evento: ev.id });
+        A[ag].crencas.set(ev.papeis.fato, { valor: true, fonte: ev.intencao || 'soube', confianca: 1, desde: ev.instante.cap, evento: ev.id }); A[ag].percebidos = (A[ag].percebidos || 0) + 1;
         // 2 níveis: quem estava na mesma cena crê que este sabe; ele crê o mesmo dos outros que também souberam ali
         for (const w of presenca.get(k) || []) if (w !== ag && tom[w]) { (tom[w].sabe[ag] ||= new Set()).add(ev.papeis.fato); tom[w].naoSabe[ag]?.delete(ev.papeis.fato); }
       }
       if (ev.tipo === 'mentir' && ag && pa) {
-        A[pa].crencas.set(ev.papeis.falso, { valor: true, fonte: nomeDe(ag), confianca: 0.6, desde: ev.instante.cap, evento: ev.id });
+        A[pa].crencas.set(ev.papeis.falso, { valor: true, fonte: nomeDe(ag), confianca: 0.6, desde: ev.instante.cap, evento: ev.id }); A[pa].percebidos = (A[pa].percebidos || 0) + 1;
         (tom[ag].naoSabe[pa] ||= new Set()).add(ev.papeis.fato); // quem mente crê que o outro não sabe a verdade
         for (const w of presenca.get(k) || []) if (w !== ag && w !== pa && tom[w]) tom[w].suspeita.push({ de: ag, engana: pa, fato: ev.papeis.fato, cap: ev.instante.cap });
       }
@@ -298,7 +298,7 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, 
       }
       if (ev.tipo === 'objetivo' && ag && A[ag]) { // o enredo é a autoridade: o que ele encerra, o agente encerra
         const d = nucleo.entidadePorId(ev.papeis.objetivo)?.nome || ''; const o = A[ag].objetivos.find((x) => x.estado === 'ativo' && (d.includes(x.descricao) || x.descricao.includes(d)));
-        if (o && ['concluido', 'cumprido', 'frustrado', 'impossivel', 'abandonado', 'cancelado'].includes(ev.papeis.estado)) { o.estado = ev.papeis.estado; o.encerradoEm = ev.instante.cap; if (A[ag].intencao?.objetivo === o.id) A[ag].intencao = null; }
+        if (o && ['concluido', 'cumprido', 'frustrado', 'impossivel', 'abandonado', 'cancelado'].includes(ev.papeis.estado)) { o.estado = ev.papeis.estado; o.encerradoEm = ev.instante.cap; if (A[ag].intencao?.objetivo === o.id) trocarIntencao(ag, null, 'o enredo encerrou o objetivo (' + ev.papeis.estado + ')', ev.instante.cap); }
       }
       if (ev.tipo === 'resolver_cena' && ag === 'G') { // o protagonista aprende com o desfecho das próprias cenas
         const tag = ev.intencao && /treino|infinito|segurar|dominar/i.test(ev.intencao) ? 'treino' : ev.papeis.paciente ? 'luta' : 'social';
@@ -312,6 +312,15 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, 
   }
 
   // ───────── aprender (seção 25): nunca incremento automático; sempre a partir de um acontecimento ─────────
+  // v4.23 · P05-A-01/03: ciclo BDI registrado (perceber → crenças → desejos → intenções → plano → ação → observação) e
+  // toda troca ou abandono de intenção com a razão. Só os últimos ciclos e trocas de cada agente ficam; os totais ficam contados.
+  const BDI = { ciclos: 0, trocas: 0, porRazao: {} };
+  function registrarCiclo(id, c) { const ag = A[id]; const x = { ...c, perceber: ag.percebidos || 0, crencas: ag.crencas.size }; ag.percebidos = 0; (ag.bdi ||= []).push(x); if (ag.bdi.length > 5) ag.bdi.shift(); BDI.ciclos++; return x; }
+  function trocarIntencao(id, nova, razao, cap) {
+    const ag = A[id]; const velha = ag.intencao;
+    if (velha && (!nova || velha.objetivo !== nova.objetivo)) { (ag.trocasDeIntencao ||= []).push({ cap, de: velha.descricao, para: nova?.descricao ?? null, razao }); if (ag.trocasDeIntencao.length > 6) ag.trocasDeIntencao.shift(); BDI.trocas++; BDI.porRazao[razao] = (BDI.porRazao[razao] || 0) + 1; }
+    ag.intencao = nova; return nova;
+  }
   function aprender(id, tipo, texto, cap, extra = {}) { aprendizados.push({ cap, quem: nomeDe(id), tipo, texto, ...extra }); }
   function mudarTraco(id, k, d, causa, cap) { const t = tr(id); const antes = t[k]; t[k] = +lim(t[k] + d).toFixed(3); if (t[k] !== antes) A[id].evolucao.push({ cap, traco: k, de: antes, para: t[k], causa }); }
   function praticar(id, tag, sucesso, cap, oque = '') {
@@ -366,17 +375,18 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, 
   function passo(id, cap) {
     const ag = A[id];
     if (ag.ocupadoAte >= cap) return null;
-    const o = escolher(id, cap); if (!o) return null;
+    const desejos0 = candidatos(id).map((z) => [z.o.descricao, z.u]); // o que desejava antes de agir (para o registro)
+    const o = escolher(id, cap); if (!o) { registrarCiclo(id, { cap, desejos: candidatos(id).slice(0, 3).map((z) => [z.o.descricao, z.u]), intencao: null, plano: null, acao: null, observacao: candidatos(id).length ? 'hesitou' : 'nada a desejar' }); return null; }
     let it = ag.intencao;
     if (!it || it.objetivo !== o.id || !it.plano?.length || !satisfaz(ag.estado, ACOES_AGENTE[it.plano[0]].pre)) {
       const lim0 = Math.round((120 + 400 * (1 - ag.tracos.impulsividade) * (0.5 + ag.tracos.inteligencia)) * fatorPlanejamento); // impulsivo planeja menos fundo
       if (cacheGOAP.size > LIMITE_CACHE_GOAP) cacheGOAP.clear(); // v4.14 · BUG-031: cache de função pura (a chave tem estado, meta e custos) — limpar não muda o plano
       const r = planejarGOAP(ag.estado, o.pred, ACOES_AGENTE, custoPara(id), { maxExpansoes: lim0, cache: cacheGOAP, cacheChave: assinatura(id) + ':' + lim0 });
-      if (!r.plano) { o.falhas++; ag.intencao = null; return null; }
+      if (!r.plano) { o.falhas++; trocarIntencao(id, null, 'sem plano possível para o objetivo', cap); registrarCiclo(id, { cap, desejos: candidatos(id).slice(0, 3).map((z) => [z.o.descricao, z.u]), intencao: o.descricao, plano: null, acao: null, observacao: 'sem plano' }); return null; }
       const replan = !!it && it.objetivo === o.id;
-      it = ag.intencao = { objetivo: o.id, descricao: o.descricao, plano: [...r.plano], custo: r.custo, desde: cap, replanejamentos: (replan ? (it.replanejamentos || 0) + 1 : 0) };
+      it = trocarIntencao(id, { objetivo: o.id, descricao: o.descricao, plano: [...r.plano], custo: r.custo, desde: cap, replanejamentos: (replan ? (it.replanejamentos || 0) + 1 : 0) }, !ag.intencao ? 'nova intenção' : ag.intencao.objetivo === o.id ? 'replanejou' : !candidatos(id).some((z) => z.o.id === ag.intencao.objetivo) ? 'o objetivo anterior foi alcançado ou deixou de ser desejo' : 'objetivo novo vale claramente mais (compromisso vencido)', cap);
     }
-    const nome = it.plano[0]; const a = ACOES_AGENTE[nome];
+    const nome = it.plano[0]; const a = ACOES_AGENTE[nome]; const planoAntes = [...it.plano];
     const p = probPara(id, nome, a); const ok = rnd() < p;
     const e = (ag.estimativas[nome] ||= { s: 0, f: 0 }); ok ? e.s++ : e.f++;
     for (const tg of a.tags) praticar(id, tg, ok, cap, ok ? '' : nome);
@@ -399,10 +409,11 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, 
       const d = dilemas.find((x) => x.agente === id && x.objetivoEscolhido === o.id && !x.arrependido);
       if (d) { d.arrependido = cap; aprender(id, 'arrependimento', `arrependeu-se de ter escolhido ${o.descricao} em vez de ${d.sacrificio}`, cap); }
       const limite = 2 + Math.round(ag.tracos.disciplina * 3 + ag.tracos.paciencia * 2);
-      if (o.origem === 'meta' && o.falhas >= limite) { o.estado = 'abandonado'; o.encerradoEm = cap; ag.intencao = null; aprender(id, 'abandono', `desistiu de ${o.descricao} depois de ${o.falhas} falhas`, cap); mudarTraco(id, 'adaptabilidade', 0.03, 'desistiu e mudou de rumo', cap); }
+      if (o.origem === 'meta' && o.falhas >= limite) { o.estado = 'abandonado'; o.encerradoEm = cap; trocarIntencao(id, null, `desistiu depois de ${o.falhas} falhas (limite ${limite}, pela disciplina e paciência)`, cap); aprender(id, 'abandono', `desistiu de ${o.descricao} depois de ${o.falhas} falhas`, cap); mudarTraco(id, 'adaptabilidade', 0.03, 'desistiu e mudou de rumo', cap); }
     }
     if (a.dur > 1) ag.ocupadoAte = cap + a.dur - 1;
     const reg = { cap, agente: id, quem: ag.nome, acao: nome, objetivo: o.descricao, sucesso: ok, prob: +p.toFixed(2), lod: ag.lod };
+    registrarCiclo(id, { cap, desejos: desejos0.filter((d, i) => i < 3 || d[0] === o.descricao), intencao: o.descricao, plano: planoAntes, acao: nome, observacao: ok ? 'sucesso' : 'falha', esperado: +p.toFixed(2) });
     acoesLog.push(reg);
     if (ok && a.visivel) ag.foraDeCena.push(reg);
     if (ok && a.contraG) {
@@ -485,10 +496,60 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, 
     },
   };
 
+  // ───────── v4.23 · BUG-023: o protagonista decide pelo mesmo deliberador dos agentes ─────────
+  // O diretor oferece os arcos possíveis com a urgência da história; o protagonista pesa cada um pelos próprios traços e
+  // necessidades (as mesmas de qualquer agente), confere com o GOAP que há um caminho para o arco (com as ações dele) e
+  // registra o dilema quando dois arcos opostos valem quase o mesmo. A escolha volta para o diretor.
+  const ARCO_AGENTE = { // categoria (para dilemas e traços), o que o arco quer do estado do agente, traço que puxa
+    treino: ['treino', (e) => ({ forca: '>=' + ((e.forca || 0) + 1) }), 'disciplina'], reino: ['treino', (e) => ({ forca: '>=' + ((e.forca || 0) + 1) }), 'ambicao'],
+    investigacao: ['estudo', (e) => ({ saber: '>=' + ((e.saber || 0) + 1) }), 'curiosidade'],
+    luta: ['violencia', (e) => ({ forca: '>=' + ((e.forca || 0) + 1) }), 'agressividade'], dano: ['violencia', (e) => ({ forca: '>=' + ((e.forca || 0) + 1) }), 'agressividade'], contencao: ['violencia', (e) => ({ forca: '>=' + ((e.forca || 0) + 1) }), 'lealdade'],
+    conversa: ['social', () => ({ convivio: true }), 'sociabilidade'], aliado: ['social', () => ({ convivio: true }), 'empatia'],
+    politica: ['politica', () => ({ convivio: true }), 'inteligencia'], ardil: ['engano', () => ({ convivio: true }), 'criatividade'],
+  };
+  const decisoesG = []; const NDG = { n: 0, mudou: 0, dilemas: 0, cenas: 0, cenasSemCaminho: 0 };
+  function decidirArco(id, cap, cand, { peso = 0.6 } = {}) {
+    const ag = A[id]; if (!ag || !cand.length) return cand[0]?.[0] ?? null;
+    const t = ag.tracos; const nec = ag.necessidades;
+    const util = cand.map(([tipo, u], i) => {
+      const [cat, , traco] = ARCO_AGENTE[tipo] || ['social', () => ({}), 'adaptabilidade'];
+      let v = u + peso * ((t[traco] ?? 0.5) - 0.5) * 2; // o traço que o arco pede, centrado em 0,5
+      if (cat === 'violencia') v -= peso * Math.max(0, (nec.fisica ?? 0) - 0.55) * 2; // cansado/ferido evita a luta
+      if (cat === 'social') v += peso * Math.max(0, (nec.social ?? 0) - 0.55) * 2;
+      return { tipo, cat, u, v: +v.toFixed(3), ordem: i };
+    }).sort((a, b) => b.v - a.v || a.ordem - b.ordem);
+    let escolha = null;
+    for (const c of util) { // o arco precisa ter caminho com as ações do protagonista
+      const pred = (ARCO_AGENTE[c.tipo]?.[1] || (() => ({})))(ag.estado);
+      const r = planejarGOAP(ag.estado, pred, ACOES_AGENTE, custoPara(id), { maxExpansoes: 200, cache: cacheGOAP, cacheChave: assinatura(id) + ':arco:' + c.tipo });
+      if (r.plano) { escolha = { ...c, plano: r.plano }; break; }
+    }
+    escolha ||= util[0];
+    const [x, y] = util; let dilema = null;
+    if (y && x.v - y.v < 0.12 && opostos(x.cat, y.cat)) { dilema = { cap, agente: id, quem: ag.nome, opcoes: [x.tipo, y.tipo], categorias: [x.cat, y.cat], utilidades: [x.v, y.v], escolha: escolha.tipo, sacrificio: escolha.tipo === x.tipo ? y.tipo : x.tipo, hesitou: false, narrado: true, protagonista: true }; dilemas.push(dilema); }
+    NDG.n++; if (escolha.tipo !== cand[0][0]) NDG.mudou++; if (dilema) NDG.dilemas++; decisoesG.push({ cap, escolha: escolha.tipo, urgente: cand[0][0], mudou: escolha.tipo !== cand[0][0], opcoes: util.slice(0, 4).map((c) => [c.tipo, c.v]), plano: escolha.plano || null, dilema: !!dilema });
+    if (decisoesG.length > 20) decisoesG.shift();
+    trocarIntencao(id, { objetivo: 'arco:' + escolha.tipo, descricao: 'arco de ' + escolha.tipo, plano: [...(escolha.plano || [])], custo: 0, desde: cap, replanejamentos: 0 }, 'capítulo novo: o arco foi escolhido de novo', cap);
+    registrarCiclo(id, { cap, desejos: util.slice(0, 3).map((c) => [c.tipo, c.v]), intencao: 'arco de ' + escolha.tipo, plano: escolha.plano || null, acao: 'arco:' + escolha.tipo, observacao: 'pressão do enredo: ' + cand[0][0] + (dilema ? ' · dilema' : '') });
+    return escolha.tipo;
+  }
+
+  /** v4.23 · BUG-023: a cena que o protagonista vai viver passa pelo mesmo deliberador: o objetivo da cena vira intenção
+   * dele, com plano GOAP pelas ações dele (o registro diz quando não há caminho). Não muda a cena: só uma opção chega aqui. */
+  function deliberarCena(id, cap, tipo, descricao) {
+    const ag = A[id]; if (!ag) return null; const pred = (ARCO_AGENTE[tipo]?.[1] || (() => ({ convivio: true })))(ag.estado);
+    const r = planejarGOAP(ag.estado, pred, ACOES_AGENTE, custoPara(id), { maxExpansoes: 200, cache: cacheGOAP, cacheChave: assinatura(id) + ':cena:' + tipo });
+    NDG.n++; NDG.cenas++; if (!r.plano) NDG.cenasSemCaminho++;
+    trocarIntencao(id, { objetivo: 'cena:' + tipo, descricao: descricao || tipo, plano: [...(r.plano || [])], custo: r.custo ?? 0, desde: cap, replanejamentos: 0 }, 'a cena pediu um objetivo imediato', cap);
+    registrarCiclo(id, { cap, desejos: [[descricao || tipo, 1]], intencao: descricao || tipo, plano: r.plano || null, acao: 'cena:' + tipo, observacao: r.plano ? 'em curso' : 'sem caminho' });
+    return ag.intencao;
+  }
+
   function exportar() {
     const ag = Object.values(A).map((x) => ({
       id: x.id, nome: x.nome, papel: x.papel, lod: x.lod, tracos: x.tracos,
       tracosMudados: Object.fromEntries(TRACOS.filter((k) => x.tracos[k] !== x.tracosBase[k]).map((k) => [k, [x.tracosBase[k], x.tracos[k]]])),
+      ultimosCiclosBDI: (x.bdi || []).map((c) => ({ ...c })), trocasDeIntencao: (x.trocasDeIntencao || []).map((c) => ({ ...c })),
       necessidades: x.necessidades, estado: x.estado, intencao: x.intencao && { objetivo: x.intencao.descricao, plano: x.intencao.plano, custo: x.intencao.custo, desde: x.intencao.desde, replanejamentos: x.intencao.replanejamentos },
       objetivos: x.objetivos.map((o) => ({ descricao: o.descricao, estado: o.estado, falhas: o.falhas, encerradoEm: o.encerradoEm || null })),
       crencas: [...x.crencas].slice(-12).map(([f, c]) => ({ fato: f, ...c })), habilidades: x.habilidades, habitos: Object.keys(x.habitos), traumas: x.traumas, evolucao: x.evolucao.slice(-10),
@@ -500,11 +561,13 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, 
     const soma = (a, b) => { const o = { ...a }; for (const [k, v] of Object.entries(b)) o[k] = (o[k] || 0) + v; return o; };
     return {
       agentes: ag, acoes: AF0.acoes + acoesLog.length, acoesPorTipo: soma(AF0.acoesPorTipo, porTipo(acoesLog, 'acao')), sucessoAcoes: +((AF0.sucesso + acoesLog.filter((x) => x.sucesso).length) / Math.max(1, AF0.acoes + acoesLog.length)).toFixed(2),
+      bdi: { ciclos: BDI.ciclos, trocasDeIntencao: BDI.trocas, trocasPorRazao: { ...BDI.porRazao } },
+      decisoesDoProtagonista: NDG.n, decisoesDeCena: NDG.cenas, cenasSemCaminho: NDG.cenasSemCaminho, decisoesQueMudaramOArco: NDG.mudou, dilemasDoProtagonista: NDG.dilemas, ultimasDecisoesDoProtagonista: decisoesG.slice(-10),
       porNivel: soma(AF0.porNivel, porTipo(acoesLog, 'lod')), ultimasAcoes: acoesLog.slice(-20), dilemas: dilemas.slice(-15), nDilemas: dilemas.length,
       aprendizados: aprendizados.slice(-30), aprendizadosPorTipo: soma(AF0.aprendizadosPorTipo, porTipo(aprendizados, 'tipo')), mudancasDeRelacao: AF0.mudancas + historicoRel.length, ultimasRelacoes: historicoRel.slice(-15),
       contraProtagonista: { emFila: filaG.length, agendadas: agenda.length }, crencasFalsasDe2aOrdem: ToM.falsas().slice(0, 12), suspeitas: Object.entries(tom).flatMap(([a, m]) => m.suspeita.map((s) => ({ quem: nomeDe(a), suspeita: `${nomeDe(s.de)} engana ${nomeDe(s.engana)}`, cap: s.cap }))).slice(0, 12),
     };
   }
 
-  return exporEstado({ compactar, FABRICAS, A, R, tom, ToM, simular, perceber, interferenciaPara, devolver, noticiaDe, tendenciaResposta, deEnredo, mudarRelacao, custoPara, probPara, planejar: (id, pred) => planejarGOAP(A[id].estado, pred, ACOES_AGENTE, custoPara(id), { cache: cacheGOAP, cacheChave: assinatura(id) }), exportar, historicoRel, dilemas, aprendizados, acoes: acoesLog }, { A, R, historicoRel, AF0, tom, agenda, filaG, dilemas, aprendizados, acoesLog, cacheGOAP, presenca, idDe }, { lidos: [() => lidos, (x) => { lidos = x; }], rnd: escalarRng(rnd) });
+  return exporEstado({ compactar, FABRICAS, A, R, tom, ToM, simular, perceber, interferenciaPara, devolver, noticiaDe, tendenciaResposta, deEnredo, mudarRelacao, custoPara, probPara, planejar: (id, pred) => planejarGOAP(A[id].estado, pred, ACOES_AGENTE, custoPara(id), { cache: cacheGOAP, cacheChave: assinatura(id) }), exportar, decidirArco, deliberarCena, historicoRel, dilemas, aprendizados, acoes: acoesLog }, { A, R, historicoRel, AF0, tom, agenda, filaG, dilemas, aprendizados, acoesLog, cacheGOAP, presenca, idDe, decisoesG, NDG, BDI }, { lidos: [() => lidos, (x) => { lidos = x; }], rnd: escalarRng(rnd) });
 }

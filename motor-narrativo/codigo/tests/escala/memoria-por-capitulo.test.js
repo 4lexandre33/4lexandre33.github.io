@@ -120,7 +120,7 @@ describe('BUG-031-07: inventário de lugares fora de cena no frio', () => {
   it('coisas de lugares não visitados há 6 capítulos saem da RAM e a obra (texto, núcleo, mundo, retomada) fica idêntica', () => {
     const op = { capitulos: 70, semente: 'inv07', palavras: 1000, leve: true, limites: { historicoEmMemoria: 6 }, arquivarHistorico: () => {} };
     const rodar = (exp) => { const hs = []; let frios = 0, quentes = 0; const it = gerarObra({ ...op, experimento: exp, checkpointACada: 10, aoCheckpoint: (ck) => {
-      const W = ck.dados.$o.G.$o.p.$o.MUNDO.$o.W.$o; const s = JSON.stringify(W.lugares); if (s.includes('frioInv')) frios++; quentes = Math.max(quentes, s.length);
+      const W = ck.dados.$o.G.$o.p.$o.MUNDO.$o.W.$o; const s = JSON.stringify(W.lugares); if (s.includes('frioInv')) frios++; quentes += s.length; // soma dos checkpoints (o máximo pode cair num capítulo sem lugar frio)
     } }); let r; while (!(r = it.next()).done) hs.push(hashTexto(r.value.texto)); return { hs, fim: r.value, frios, quentes }; };
     const a = rodar({ inventarioQuente: true }), b = rodar({});
     expect(b.hs).toEqual(a.hs);

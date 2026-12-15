@@ -1690,8 +1690,14 @@
       "estimativaComplexidade": 8
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/bdi.test.js › as escolhas do protagonista saem do BDI, com o enredo como pressão (e não roteiro)",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P05-A",
       "fase": "P05",
       "titulo": "BDI universal incluindo o protagonista",
@@ -1735,11 +1741,18 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 13
+      "estimativaComplexidade": 13,
+      "notas": "v4.23: ciclo BDI registrado por agente (perceber, crenças, desejos, intenção, plano, ação, observação) e toda troca de intenção com a razão; o protagonista entra no mesmo ciclo (arco e cena). Obra idêntica à de BUG-023."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/planejador.test.js › o agente acha uma cadeia de 4+ operadores que não está escrita em lugar nenhum do código",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P05-B",
       "fase": "P05",
       "titulo": "GOAP sobre estado semântico real",
@@ -1784,7 +1797,8 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 12
+      "estimativaComplexidade": 12,
+      "notas": "v4.23: planejador A* (engine/src/planejador.js) sobre os operadores declarativos e o estado do núcleo: relevância por regressão, heurística admissível (máximo, entre as condições que faltam, do menor custo de quem as alcança), poda por melhor g, memoização e limite de nós; executor de metas concorrentes com suspensão e retomada. Exemplo achado: estudar → seguir → pegar_coisa → dar → ouvir → explicar (custo 11, 384 nós). Ainda não substitui o GOAP próprio dos agentes na obra (ações do agente são outro vocabulário)."
     },
     {
       "estado": "pendente",
@@ -5958,8 +5972,24 @@
       "estimativaComplexidade": 3
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-023 decisões do protagonista passam pelo planejador do agente",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/protagonista-deliberacao.test.js › numa obra, cada capítulo depois do piloto e cada cena passam pelo deliberador; a retomada é idêntica",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/protagonista-deliberacao.test.js › o arco escolhido segue a urgência, mas os traços do protagonista desempatam",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P01-BUG-023",
       "fase": "P01",
       "titulo": "Corrigir BUG-023: Protagonista fora da autoridade do GOAP",
@@ -5987,7 +6017,8 @@
       "riscos": [],
       "migracao": null,
       "rollback": "reverter o commit",
-      "estimativaComplexidade": 3
+      "estimativaComplexidade": 3,
+      "notas": "v4.23: o arco de cada capítulo depois do piloto sai de AG.decidirArco(\"G\"): o diretor oferece os arcos com a urgência da história e o protagonista pesa pelos próprios traços e necessidades, confere caminho com o GOAP e registra dilemas; cada cena vira intenção dele com plano GOAP (AG.deliberarCena). A/B de 40 capítulos, 12 obras, mesmo avaliador (capítulos 9–40): nova 94,99 → 95,09, antiga 96,03 → 96,26, frases repetidas 5,53 → 5,46 %, 4-gramas distintos 66,93 → 66,99 (peso 0,6; 0,3 e 1,0 piores). Piloto idêntico."
     },
     {
       "estado": "pendente",
@@ -9159,8 +9190,14 @@
       "estimativaComplexidade": 3
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/bdi.test.js › cada ciclo registra perceber → crenças → desejos → intenção → plano → ação → observação",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P05-A-01",
       "fase": "P05",
       "titulo": "ciclo BDI completo por agente",
@@ -9195,8 +9232,19 @@
       "estimativaComplexidade": 4
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/bdi.test.js › as escolhas do protagonista saem do BDI, com o enredo como pressão (e não roteiro)",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/protagonista-deliberacao.test.js › o arco escolhido segue a urgência, mas os traços do protagonista desempatam",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P05-A-02",
       "fase": "P05",
       "titulo": "protagonista sob o mesmo ciclo",
@@ -9232,8 +9280,19 @@
       "estimativaComplexidade": 5
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/bdi.test.js › nenhuma intenção é trocada ou abandonada sem razão registrada",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/bdi.test.js › o compromisso segura a intenção: só troca quando o novo objetivo vale claramente mais, e a desistência diz por quê",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P05-A-03",
       "fase": "P05",
       "titulo": "intenção persistente com compromisso e abandono justificado",
@@ -9268,8 +9327,19 @@
       "estimativaComplexidade": 2
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/planejador.test.js › planeja com operadores declarativos e o estado do núcleo, e o plano executa de verdade",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/planejador.test.js › sem variáveis do piloto: o planejador só importa a linguagem de ações",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P05-B-01",
       "fase": "P05",
       "titulo": "GOAP sobre os operadores da linguagem de ações",
@@ -9305,8 +9375,19 @@
       "estimativaComplexidade": 4
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/planejador.test.js › acha o plano de menor custo, não o de menos passos",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/planejador.test.js › respeita o limite de nós e memoiza a mesma pergunta",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P05-B-02",
       "fase": "P05",
       "titulo": "A* com heurística admissível, memoização e poda",
@@ -9343,8 +9424,14 @@
       "estimativaComplexidade": 3
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/planejador.test.js › a meta mais urgente interrompe o plano, e o plano interrompido é retomado depois",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P05-B-03",
       "fase": "P05",
       "titulo": "metas concorrentes e planos interrompidos",
@@ -9380,8 +9467,14 @@
       "estimativaComplexidade": 3
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/planejador.test.js › o agente acha uma cadeia de 4+ operadores que não está escrita em lugar nenhum do código",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P05-B-04",
       "fase": "P05",
       "titulo": "planos não escritos como sequência",

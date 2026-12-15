@@ -46,7 +46,7 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P01-BUG-020 | Corrigir BUG-020: Revisão textual após confirmação de eventos | P0 | 3 | pendente | P00-D | — |
 | P01-BUG-021 | Corrigir BUG-021: Vazamento epistemológico por presença | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-021 presença não é percepção |
 | P01-BUG-022 | Corrigir BUG-022: Inventário multiversal não influencia geração | P0 | 3 | pendente | P00-D | — |
-| P01-BUG-023 | Corrigir BUG-023: Protagonista fora da autoridade do GOAP | P0 | 3 | pendente | P00-D | — |
+| P01-BUG-023 | Corrigir BUG-023: Protagonista fora da autoridade do GOAP | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-023 decisões do protagonista passam pelo planejador do agente; tests/integracao/protagonista-deliberacao.test.js › numa obra, cada capítulo depois do piloto e cada cena passam pelo deliberador; a retomada é idêntica; tests/integracao/protagonista-deliberacao.test.js › o arco escolhido segue a urgência, mas os traços do protagonista desempatam |
 | P01-BUG-024 | Corrigir BUG-024: Universos dependentes do piloto | P0 | 3 | pendente | P00-D | — |
 | P01-BUG-025 | Corrigir BUG-025: Descrições e ações sem finalidade | P0 | 3 | pendente | P00-D | — |
 | P01-BUG-026 | Corrigir BUG-026: Diálogos sem correspondência proposicional | P0 | 3 | pendente | P00-D | — |
@@ -172,8 +172,8 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 
 | ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
 |---|---|---|---|---|---|---|
-| P05-A | BDI universal incluindo o protagonista | P1 | 13 | pendente | P04-D, P01-BUG-023, P05-A-01, P05-A-02, P05-A-03 | — |
-| P05-B | GOAP sobre estado semântico real | P1 | 12 | pendente | P03-B, P05-A, P05-B-01, P05-B-02, P05-B-03, P05-B-04 | — |
+| P05-A | BDI universal incluindo o protagonista | P1 | 13 | concluida | P04-D, P01-BUG-023, P05-A-01, P05-A-02, P05-A-03 | tests/integracao/bdi.test.js › as escolhas do protagonista saem do BDI, com o enredo como pressão (e não roteiro) |
+| P05-B | GOAP sobre estado semântico real | P1 | 12 | concluida | P03-B, P05-A, P05-B-01, P05-B-02, P05-B-03, P05-B-04 | tests/integracao/planejador.test.js › o agente acha uma cadeia de 4+ operadores que não está escrita em lugar nenhum do código |
 | P05-C | Psicologia multicamadas e conflitos internos | P1 | 9 | pendente | P05-A, P05-C-01, P05-C-02, P05-C-03 | — |
 | P05-D | Emoções multitemporais (OCC/Scherer) | P1 | 8 | pendente | P05-C, P05-D-01, P05-D-02, P05-D-03 | — |
 | P05-E | Teoria da mente configurável | P1 | 8 | pendente | P04-D, P05-C, P05-E-01, P05-E-02, P05-E-03 | — |
@@ -181,13 +181,13 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P05-G | Agentes coletivos | P1 | 10 | pendente | P05-A, P05-G-01, P05-G-02, P05-G-03 | — |
 | P05-H | Simulação fora de cena com agendamento | P1 | 8 | pendente | P05-G, P05-H-01, P05-H-02, P05-H-03 | — |
 | P05-I | Progressão universal de habilidades | P1 | 8 | pendente | P05-B, P05-I-01, P05-I-02, P05-I-03 | — |
-| P05-A-01 | ciclo BDI completo por agente | P1 | 4 | pendente | P04-D | — |
-| P05-A-02 | protagonista sob o mesmo ciclo | P1 | 5 | pendente | P04-D, P01-BUG-023 | — |
-| P05-A-03 | intenção persistente com compromisso e abandono justificado | P1 | 2 | pendente | P04-D, P05-A-02 | — |
-| P05-B-01 | GOAP sobre os operadores da linguagem de ações | P1 | 4 | pendente | P03-B, P05-A | — |
-| P05-B-02 | A* com heurística admissível, memoização e poda | P1 | 3 | pendente | P03-B, P05-A, P05-B-01 | — |
-| P05-B-03 | metas concorrentes e planos interrompidos | P1 | 3 | pendente | P03-B, P05-A, P05-B-02 | — |
-| P05-B-04 | planos não escritos como sequência | P1 | 2 | pendente | P03-B, P05-A, P05-B-03 | — |
+| P05-A-01 | ciclo BDI completo por agente | P1 | 4 | concluida | P04-D | tests/integracao/bdi.test.js › cada ciclo registra perceber → crenças → desejos → intenção → plano → ação → observação |
+| P05-A-02 | protagonista sob o mesmo ciclo | P1 | 5 | concluida | P04-D, P01-BUG-023 | tests/integracao/bdi.test.js › as escolhas do protagonista saem do BDI, com o enredo como pressão (e não roteiro); tests/integracao/protagonista-deliberacao.test.js › o arco escolhido segue a urgência, mas os traços do protagonista desempatam |
+| P05-A-03 | intenção persistente com compromisso e abandono justificado | P1 | 2 | concluida | P04-D, P05-A-02 | tests/integracao/bdi.test.js › nenhuma intenção é trocada ou abandonada sem razão registrada; tests/integracao/bdi.test.js › o compromisso segura a intenção: só troca quando o novo objetivo vale claramente mais, e a desistência diz por quê |
+| P05-B-01 | GOAP sobre os operadores da linguagem de ações | P1 | 4 | concluida | P03-B, P05-A | tests/integracao/planejador.test.js › planeja com operadores declarativos e o estado do núcleo, e o plano executa de verdade; tests/integracao/planejador.test.js › sem variáveis do piloto: o planejador só importa a linguagem de ações |
+| P05-B-02 | A* com heurística admissível, memoização e poda | P1 | 3 | concluida | P03-B, P05-A, P05-B-01 | tests/integracao/planejador.test.js › acha o plano de menor custo, não o de menos passos; tests/integracao/planejador.test.js › respeita o limite de nós e memoiza a mesma pergunta |
+| P05-B-03 | metas concorrentes e planos interrompidos | P1 | 3 | concluida | P03-B, P05-A, P05-B-02 | tests/integracao/planejador.test.js › a meta mais urgente interrompe o plano, e o plano interrompido é retomado depois |
+| P05-B-04 | planos não escritos como sequência | P1 | 2 | concluida | P03-B, P05-A, P05-B-03 | tests/integracao/planejador.test.js › o agente acha uma cadeia de 4+ operadores que não está escrita em lugar nenhum do código |
 | P05-C-01 | camadas psicológicas separadas (temperamento a vieses) | P1 | 3 | pendente | P05-A | — |
 | P05-C-02 | traços influenciam decisão, fala e estratégia | P1 | 3 | pendente | P05-A, P05-C-01 | — |
 | P05-C-03 | conflitos internos e dilemas com resolução registrada | P1 | 3 | pendente | P05-A, P05-C-02 | — |
@@ -650,40 +650,6 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
   - aceita quando: fato de 300 capítulos atrás é relembrado antes de ser usado
   - teste: `tests/integracao/memoria-leitor.test.js › informação esquecível e recontextualização`
   - depende de: P04-C, P04-E-02
-
-## P05-A · BDI universal incluindo o protagonista
-
-- **P05-A-01** ciclo BDI completo por agente _(pendente, P1, complexidade 4)_
-  - aceita quando: perceber → crenças → desejos → intenções → plano → ação → observação; cada passo registrado
-  - teste: `tests/integracao/bdi.test.js › ciclo BDI completo por agente`
-  - depende de: P04-D
-- **P05-A-02** protagonista sob o mesmo ciclo _(pendente, P1, complexidade 5)_
-  - aceita quando: escolhas do protagonista saem do BDI, com o enredo como pressão e não roteiro; A/B não piora
-  - teste: `tests/integracao/bdi.test.js › protagonista sob o mesmo ciclo`
-  - depende de: P04-D, P01-BUG-023
-- **P05-A-03** intenção persistente com compromisso e abandono justificado _(pendente, P1, complexidade 2)_
-  - aceita quando: intenção só é abandonada por razão registrada
-  - teste: `tests/integracao/bdi.test.js › intenção persistente com compromisso e abandono justificado`
-  - depende de: P04-D, P05-A-02
-
-## P05-B · GOAP sobre estado semântico real
-
-- **P05-B-01** GOAP sobre os operadores da linguagem de ações _(pendente, P1, complexidade 4)_
-  - aceita quando: planos com operadores declarativos e estado do núcleo; sem variáveis do piloto
-  - teste: `tests/integracao/goap.test.js › GOAP sobre os operadores da linguagem de ações`
-  - depende de: P03-B, P05-A
-- **P05-B-02** A* com heurística admissível, memoização e poda _(pendente, P1, complexidade 3)_
-  - aceita quando: plano ótimo em custo nos casos de teste; limite de nós respeitado
-  - teste: `tests/integracao/goap.test.js › A* com heurística admissível, memoização e poda`
-  - depende de: P03-B, P05-A, P05-B-01
-- **P05-B-03** metas concorrentes e planos interrompidos _(pendente, P1, complexidade 3)_
-  - aceita quando: meta mais urgente interrompe plano e o retoma depois
-  - teste: `tests/integracao/goap.test.js › metas concorrentes e planos interrompidos`
-  - depende de: P03-B, P05-A, P05-B-02
-- **P05-B-04** planos não escritos como sequência _(pendente, P1, complexidade 2)_
-  - aceita quando: agente acha cadeia de 4+ operadores nunca escrita no código
-  - teste: `tests/integracao/goap.test.js › planos não escritos como sequência`
-  - depende de: P03-B, P05-A, P05-B-03
 
 ## P05-C · Psicologia multicamadas e conflitos internos
 

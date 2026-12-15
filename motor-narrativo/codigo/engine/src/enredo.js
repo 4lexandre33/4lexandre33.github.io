@@ -312,7 +312,7 @@ export function criarEnredo(P, rnd, escolher, opcoes = {}) {
 
   /** Diretor: tipo de arco do próximo capítulo pelo objetivo mais urgente (D4), sem repetir os 2 últimos. */
   let viesRitmo = null; // Fase 5: o diretor de ritmo puxa a escolha do arco para a curva-alvo
-  function arcoUrgente(ultimos) {
+  function arcoUrgente(ultimos, decisor = null) {
     const cand = [];
     // variedade: arcos repetidos nos últimos capítulos perdem prioridade (os 2 últimos ficam de fora)
     const add = (tipo, u) => { if (!ultimos.slice(-2).includes(tipo)) cand.push([tipo, u - 1.5 * ultimos.filter((x) => x === tipo).length + (viesRitmo ? viesRitmo(tipo) : 0)]); };
@@ -334,6 +334,7 @@ export function criarEnredo(P, rnd, escolher, opcoes = {}) {
     add('conversa', 3);
     if (m.toji === 'ativo' && m.tojiEncontros === 0) add('dano', 7);
     cand.sort((a, b) => b[1] - a[1] + (rnd() - 0.5) * 2);
+    if (decisor && cand.length) return decisor(cand) || cand[0][0]; // v4.23 · BUG-023: quem decide é o protagonista (deliberador dos agentes)
     return cand[0]?.[0] || 'conversa';
   }
 

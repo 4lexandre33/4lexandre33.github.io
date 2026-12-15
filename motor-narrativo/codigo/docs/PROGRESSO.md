@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-15 · v4.23.0 · Especificação mestra v6, incremento 23 (o protagonista decide)
+
+O protagonista agora escolhe o rumo de cada capítulo como os outros personagens escolhem o deles: o enredo diz o que é urgente, e ele pesa isso com o próprio temperamento, o cansaço e a vontade de companhia. A qualidade medida subiu um pouco. Todo personagem tem o raciocínio registrado (o que percebeu, o que queria, o que decidiu e por quê mudou de ideia), e há um planejador novo que monta sozinho sequências de ações que ninguém escreveu.
+
 ## 2026-12-14 · v4.22.0 · Especificação mestra v6, incremento 22 (de onde vem o que cada um sabe)
 
 Todo conhecimento de um personagem agora tem origem: quem contou, o que mostrou, com que confiança, quando e como. Boatos perdem força ao passar de boca em boca; mentiras, suspeitas e hipóteses ficam registradas como tais e nunca mudam a verdade; uma prova contrária enfraquece a crença e fica no histórico. Um crítico novo acusa a fala de um personagem que usa algo que ele não tinha como saber. A obra sai igual.

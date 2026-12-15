@@ -690,6 +690,12 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.23 · O protagonista decide; BDI e A* (especificação mestra v6, incremento 23)
+
+- `AG.decidirArco`/`AG.deliberarCena`: o arco e a cena do protagonista passam pelo deliberador dos agentes (`experimento.diretorDecide` volta ao diretor sozinho; `experimento.pesoDeliberacao`).
+- `agentes.bdi`, `ultimosCiclosBDI`, `trocasDeIntencao` (com razão) na exportação.
+- `planejarAEstrela(estado, meta, { candidatos, custo, limiteNos, memo })` e `criarExecutorDeMetas`.
+
 ## v4.22 · Epistemologia (especificação mestra v6, incremento 22)
 
 - `N.saberDe(quem, fato)` → { fonte, evidencia, confianca, data, metodo }; `N.crencaDe` → { tipo: crença | suspeita | hipótese | rumor | mentira, confiança, revisões }; eventos `rumor` e `evidencia_contraria`; `validarSaber`.

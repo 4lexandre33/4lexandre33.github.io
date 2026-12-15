@@ -773,3 +773,4 @@ export { VERSAO_CHECKPOINT } from './obra.js';
 export { criarFrio, baseMemoria as baseFrioMemoria, baseArquivo as baseFrioArquivo, baseOPFS } from './frio.js';
 export { validarEvento, validarEntidade, validarHistorico, proposicaoDe, validarProposicao, CLASSES_ENTIDADE, PAPEIS_TEMATICOS, MODALIDADES } from './contratos.js';
 export { CAMADAS_MEMORIA, validarCamada, validarCamadas, conferirCamadas } from './memoria-contratos.js'; // v4.21 · P04-A-01
+export { planejarAEstrela, criarExecutorDeMetas, faltaDaMeta } from './planejador.js'; // v4.23 · P05-B

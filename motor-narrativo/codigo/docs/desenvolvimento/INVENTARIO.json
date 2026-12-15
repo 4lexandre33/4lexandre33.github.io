@@ -1,10 +1,10 @@
 {
- "gerado": "2026-12-15T02:16:30.101Z",
+ "gerado": "2026-12-15T10:37:45.861Z",
  "totais": {
-  "modulos": 83,
-  "linhas": 19353,
-  "kb": 1639,
-  "obraKB": 208.5,
+  "modulos": 84,
+  "linhas": 19540,
+  "kb": 1657,
+  "obraKB": 208.8,
   "naGeracao": 49,
   "foraDaGeracao": [
    "analiseobra.js",
@@ -33,6 +33,7 @@
    "memoria-contratos.js",
    "observabilidade.js",
    "personagens.js",
+   "planejador.js",
    "preprocessar.js",
    "re.js",
    "registro.js",
@@ -45,9 +46,9 @@
  },
  "modulos": {
   "acoes.js": {
-   "linhas": 249,
-   "kb": 32.5,
-   "exportacoes": 13,
+   "linhas": 261,
+   "kb": 34.4,
+   "exportacoes": 16,
    "imports": [
     "nucleo.js"
    ],
@@ -55,7 +56,8 @@
     "index.js",
     "mundo.js",
     "obra.js",
-    "pacotes.js"
+    "pacotes.js",
+    "planejador.js"
    ],
    "responsabilidade": "Motor narrativo — v4.8 · Linguagem universal de ações (P03-B, seção 33 da especificação mestra).",
    "mencoesTeste": 4,
@@ -80,8 +82,8 @@
    "exposto": true
   },
   "agentes.js": {
-   "linhas": 511,
-   "kb": 44.1,
+   "linhas": 574,
+   "kb": 51.7,
    "exportacoes": 7,
    "imports": [
     "motivos.js",
@@ -581,8 +583,8 @@
    "exposto": true
   },
   "enredo.js": {
-   "linhas": 373,
-   "kb": 37,
+   "linhas": 374,
+   "kb": 37.2,
    "exportacoes": 2,
    "imports": [
     "objetivos.js",
@@ -744,8 +746,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 776,
-   "kb": 42.2,
+   "linhas": 777,
+   "kb": 42.3,
    "exportacoes": 8,
    "imports": [
     "intencoes.js",
@@ -839,7 +841,8 @@
     "obra.js",
     "frio.js",
     "contratos.js",
-    "memoria-contratos.js"
+    "memoria-contratos.js",
+    "planejador.js"
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
@@ -1148,8 +1151,8 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 1563,
-   "kb": 208.5,
+   "linhas": 1564,
+   "kb": 208.8,
    "exportacoes": 6,
    "imports": [
     "escritor.js",
@@ -1273,6 +1276,21 @@
     "index.js"
    ],
    "responsabilidade": "Identificação de personagens.",
+   "mencoesTeste": 1,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "planejador.js": {
+   "linhas": 109,
+   "kb": 8.4,
+   "exportacoes": 5,
+   "imports": [
+    "acoes.js"
+   ],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v4.23 · P05-B · planejador A* sobre os operadores declarativos da linguagem de ações.",
    "mencoesTeste": 1,
    "naGeracao": false,
    "exposto": true

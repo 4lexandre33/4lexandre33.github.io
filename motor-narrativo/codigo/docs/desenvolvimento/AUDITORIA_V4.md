@@ -7,7 +7,7 @@ Gerada por `tools/desenvolvimento/inventario.mjs` e `gerar-relatorios.mjs`.
 | Indicador | Auditoria anterior | Agora |
 |---|---:|---:|
 | Módulos JavaScript | — | 83 |
-| Linhas dos módulos | 16.650 | 19.350 |
+| Linhas dos módulos | 16.650 | 19.353 |
 | Tamanho de obra.js | 175 KB | 208.5 KB |
 | Módulos no caminho da geração (alcançáveis de obra.js) | — | 49 |
 
@@ -46,9 +46,9 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | entidades.js | 219 | 10.5 | 1 | 1 | não | Reconhece o mundo da história: personagens (com e sem nome), criaturas, lugares, objetos, |
 | dialogo.js | 208 | 21.8 | 6 | 3 | sim | Fase 6 · diálogos com estado, voz individual e subtexto (seções 41, 42 e 43). |
 | rede.js | 195 | 14.7 | 2 | 3 | sim | Parte 28 · a rede: a camada 1 (operações narrativas) dentro do gerador. |
+| serializacao.js | 189 | 17.6 | 10 | 23 | sim | Motor narrativo — v4.3 · Serialização de grafos de estado (P02-D, BUG-030). |
 | classes.js | 188 | 13.9 | 3 | 3 | não | Classes de palavras e papel semântico de cada palavra na narração. |
 | segmentar.js | 187 | 6.3 | 3 | 2 | não | T5 · Divide o texto em parágrafos e frases, guardando as posições no texto original. |
-| serializacao.js | 186 | 16.9 | 10 | 23 | sim | Motor narrativo — v4.3 · Serialização de grafos de estado (P02-D, BUG-030). |
 | personagens.js | 185 | 11.8 | 1 | 1 | não | Identificação de personagens. |
 | qualidade.js | 179 | 9.2 | 8 | 5 | sim | Qualidade do texto (v1.7): medidas objetivas comparadas a uma faixa de prosa humana. |
 | causal.js | 173 | 16.8 | 2 | 3 | sim | Fase 5 · grafo causal e consequências em cascata (seções 30 e 31 da especificação v4). |
@@ -135,8 +135,8 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | P04-C | Consolidação em níveis (cena → obra) | parcial | pendente |
 | P04-D | Epistemologia completa (fonte, evidência, confiança) | parcial | concluida |
 | P04-E | Memória do leitor | parcial | pendente |
-| P05-A | BDI universal incluindo o protagonista | parcial | pendente |
-| P05-B | GOAP sobre estado semântico real | parcial | pendente |
+| P05-A | BDI universal incluindo o protagonista | parcial | concluida |
+| P05-B | GOAP sobre estado semântico real | parcial | concluida |
 | P05-C | Psicologia multicamadas e conflitos internos | parcial | pendente |
 | P05-D | Emoções multitemporais (OCC/Scherer) | parcial | pendente |
 | P05-E | Teoria da mente configurável | parcial | pendente |

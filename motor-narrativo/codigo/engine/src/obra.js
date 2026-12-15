@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.22.0';
+export const VERSAO_CHECKPOINT = '4.23.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario } from './pacotes.js';
 import { criarAplicador } from './aprendizado.js';
@@ -457,7 +457,7 @@ export function* gerarObra(opcoes = {}) {
     if (SG.ativa(c + 1) && (!plano[c] || (opcoes.sagaDesde != null && c + 1 >= opcoes.sagaDesde))) { plano[c] = SG.planejarCapitulo(c); let t0 = plano[c].titulo, k = 2; while (titulosUsados.has(plano[c].titulo)) plano[c].titulo = `${t0} (${k++})`; titulosUsados.add(plano[c].titulo); }
     if (!plano[c]) {
       E.definirViesRitmo(EXP.semNarrativa ? null : NI.viesArco(c + 1));
-      const tipo = E.arcoUrgente(ultimosArcos);
+      const tipo = E.arcoUrgente(ultimosArcos, EXP.diretorDecide ? null : (cand) => AG.decidirArco('G', c + 1, cand, { peso: EXP.pesoDeliberacao ?? 0.6 }));
       ultimosArcos.push(tipo); if (ultimosArcos.length > 6) ultimosArcos.shift();
       const a = ARCO_POR_TIPO[tipo] || ARCO[3];
       let cenas = [...a.cenas];
@@ -1281,6 +1281,7 @@ export function* gerarObra(opcoes = {}) {
       if (gTipo === 'ameaca' && contra && contra !== 'inimigo') AF.sentir({ quem: 'G', desej: -0.6, importancia: 0.7, prospectivo: true, controle: 0.4, cap: c + 1, causa: P[contra]?.nome });
       const ehCentral = pc.saga && tipo === pc.central && !centralFeita; if (ehCentral) centralFeita = true;
       const ini = pc.saga ? SG.iniciarCena(tipo, c + 1, ctx.outro, ehCentral) : E.iniciarCena(tipo, c + 1, ctx.outro, contra);
+      if (ini.g && !EXP.diretorDecide) AG.deliberarCena('G', c + 1, tipo, ini.g.descricao); // v4.23 · BUG-023
       ctx.objCena = ini.g;
       const qCena = ini.g && !EXP.semRede ? RD.abrir(c + 1, tipo, ini.g.descricao) : null; ctx.descartada = null;
       if (ini.orientacao) frase(ini.orientacao, { tipo: 'orientacao', quem: 'G', objetivo: true }, true);

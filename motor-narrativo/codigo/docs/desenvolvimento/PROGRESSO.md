@@ -2,6 +2,22 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 23 · 2026-12-15 · v4.23.0 · BUG-023, P05-A (BDI universal) e P05-B (GOAP/A* sobre a linguagem de ações)
+
+**BUG-023 · o protagonista decide pelo deliberador dos agentes.** Depois do piloto, o diretor deixa de escolher sozinho o arco do capítulo: oferece os arcos possíveis com a urgência da história (a pressão do enredo), e o protagonista pesa cada um com os próprios traços (o traço que o arco pede) e necessidades (cansado ou ferido evita a luta; carente busca companhia). Ele confere com o GOAP que há caminho com as ações dele e registra o dilema quando dois arcos opostos quase empatam (`AG.decidirArco`). Cada cena vira intenção dele, com plano GOAP (`AG.deliberarCena`). O piloto não muda.
+A/B de 40 capítulos com o mesmo avaliador (capítulos 9–40, 12 obras em 2 universos): nota nova 94,99 → 95,09, antiga 96,03 → 96,26, frases repetidas 5,53 → 5,46 %, 4-gramas distintos 66,93 → 66,99. O peso 0,6 foi o adotado; 0,3 e 1,0 ficaram piores. A primeira trinca de sementes sozinha dava −0,01 na nova e +0,12 pp de repetição; a segunda, +0,20 e −0,25 pp.
+
+**P05-A · BDI universal.** Cada passo de agente registra o ciclo perceber → crenças → desejos → intenção → plano → ação → observação (os últimos 5 por agente; 188 ciclos em 25 capítulos). Toda troca ou abandono de intenção tem razão: nova intenção, replanejou, o objetivo anterior foi alcançado, o novo vale claramente mais (compromisso vencido), desistiu depois de n falhas (limite pela disciplina e pela paciência), sem plano possível, o enredo encerrou o objetivo. O protagonista entra no mesmo ciclo. Obra idêntica à do BUG-023 (só registro).
+
+**P05-B · planejador A* sobre a linguagem de ações** (`engine/src/planejador.js`, que importa só `acoes.js`): estado do núcleo e operadores declarativos.
+- Relevância por regressão: só entram operadores que alcançam uma condição da meta ou uma pré-condição de outro relevante.
+- Heurística admissível: o maior, entre as condições que faltam, do menor custo de quem as alcança.
+- Poda por melhor custo, memoização e limite de nós.
+- Ótimo em custo: com a energia como custo, `estudar` ×2 (12); com custo por passo, `praticar` ×2.
+- `criarExecutorDeMetas`: a meta mais urgente suspende o plano em curso, que é retomado (ou replanejado) depois.
+- Achou sozinho a cadeia `estudar → seguir → pegar_coisa → dar → ouvir → explicar` (custo 11, 384 nós), que não está escrita em lugar nenhum.
+- **Limite:** o GOAP dos agentes na obra continua no vocabulário próprio deles (ACOES_AGENTE). Trocá-lo pelos operadores do núcleo é outro passo, que muda o texto e vai precisar de A/B.
+
 ## Incremento 22 · 2026-12-14 · v4.22.0 · P04-A concluída (integração medida) e P04-D: epistemologia
 
 **P04-A · integração à geração, medida por A/B com o mesmo avaliador** (12 obras de 8 capítulos em 2 universos, mais 12 de outras sementes, mais 6 de 40 capítulos):

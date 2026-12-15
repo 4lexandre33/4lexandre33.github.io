@@ -218,6 +218,18 @@ export function realizar(id, nomes, { pacote = null, variante = 0 } = {}) {
  * mais curta de operadores (com papéis tirados de `candidatos`) cujo estado final satisfaz `meta(E)`. Não executa nada.
  * candidatos: { agente: [...], destino: [...], objeto: [...], ... } (valores já como ids de entidade, como na projeção).
  */
+// v4.23 · P05-B: transições dos operadores, compartilhadas pelo planejador em largura (planejar) e pelo A* (planejador.js)
+const resPapel = (v, papeis) => (typeof v === 'string' && v[0] === '$' ? papeis[v.slice(1)] ?? null : v);
+/** A condição vale no estado E com estes papéis? (as mesmas condições das pré-condições dos operadores) */
+export function condicaoVale(E, c, papeis) {
+  const s = resPapel(c.sujeito, papeis), o = resPapel(c.objeto, papeis);
+  switch (c.tipo) { case 'vivo': return (E.fisico[s] || {}).vivo !== false; case 'nao_ferido': return !(E.fisico[s] || {}).ferido; case 'portador': return E.posse[o] === s; case 'livre_ou_dono': return !E.posse[o] || E.posse[o] === s; case 'existe': return !E.estado[s]?.destruido;
+    case 'minimo': return (Number(E.estado[s]?.[o]) || 0) >= Number(resPapel(c.valor, papeis)); case 'maximo': return (Number(E.estado[s]?.[o]) || 0) <= Number(resPapel(c.valor, papeis)); case 'estado_igual': return E.estado[s]?.[o] === resPapel(c.valor, papeis); case 'sabe': return (E.saber[o] || []).includes(s);
+    case 'no_lugar': { const ls = E.local[s], lo = E.local[o] || E.lugarDe[o] || o; return !ls || ls === lo; } case 'esta_em': return E.local[s] === o; default: return true; }
+}
+export function combinacoesDePapeis(o, candidatos) { const papeis = Object.keys(o.papeis).filter((k) => o.papeis[k].obrigatorio); let out = [{}]; for (const p of papeis) { const vs = candidatos[p] || []; if (!vs.length) return []; out = out.flatMap((x) => vs.map((v) => ({ ...x, [p]: v }))); } return out; }
+export function aplicarOperadorEmClone(E, o, papeis) { const E2 = structuredClone(E); aplicarEvento(E2, { tipo: o.id, papeis, efeitos: o.efe.map((c) => ({ ...c, sujeito: resPapel(c.sujeito, papeis), objeto: resPapel(c.objeto, papeis), valor: resPapel(c.valor, papeis) })), testemunhas: [] }); return E2; }
+
 export function planejar(E0, meta, { operadores = OPERADORES.filter((o) => o.categoria !== 'composto'), candidatos = {}, profundidade = 4, limite = 20000 } = {}) {
   const chave = (E) => JSON.stringify([E.local, E.posse, E.estado, E.saber]);
   const combos = (o) => { const papeis = Object.keys(o.papeis).filter((k) => o.papeis[k].obrigatorio); let out = [{}]; for (const p of papeis) { const vs = candidatos[p] || []; if (!vs.length) return []; out = out.flatMap((x) => vs.map((v) => ({ ...x, [p]: v }))); } return out; };

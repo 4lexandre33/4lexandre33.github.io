@@ -44,8 +44,8 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-041 | CONSOLIDAÇÃO AUTOMÁTICA | P04-C | pendente | não | — |
 | REQ-SEC-042 | REGISTROS DE CONTINUIDADE ABSOLUTA | P04-A | concluida | sim | tests/integracao/memoria-camadas.test.js › as 15 camadas da seção 37 declaram função, retenção, recuperação e contrato; tests/integracao/memoria-camadas.test.js › a saída real das camadas do protagonista numa obra segue a forma declarada |
 | REQ-SEC-043 | SISTEMA EPISTEMOLÓGICO COMPLETO | P04-D | concluida | sim | tests/integracao/epistemologia.test.js › numa obra, nenhuma fala usa fato que o falante não tem (e as falas com fato existem) |
-| REQ-SEC-044 | AUTORIDADE REAL DOS AGENTES BDI | P05-A | pendente | não | — |
-| REQ-SEC-045 | GOAP UNIVERSAL | P05-B | pendente | não | — |
+| REQ-SEC-044 | AUTORIDADE REAL DOS AGENTES BDI | P05-A | concluida | sim | tests/integracao/bdi.test.js › as escolhas do protagonista saem do BDI, com o enredo como pressão (e não roteiro) |
+| REQ-SEC-045 | GOAP UNIVERSAL | P05-B | concluida | sim | tests/integracao/planejador.test.js › o agente acha uma cadeia de 4+ operadores que não está escrita em lugar nenhum do código |
 | REQ-SEC-046 | SEPARAÇÃO ENTRE INTENÇÃO AUTORAL E INTENÇÃO DO PERSONAGEM | P06-B | pendente | não | — |
 | REQ-SEC-047 | PSICOLOGIA COMPUTACIONAL MULTICAMADAS | P05-C | pendente | não | — |
 | REQ-SEC-048 | CONFLITOS INTERNOS | P05-C | pendente | não | — |
@@ -166,7 +166,7 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-BUG-020 | Revisão textual após confirmação de eventos | P01-BUG-020 | pendente | não | — |
 | REQ-BUG-021 | Vazamento epistemológico por presença | P01-BUG-021 | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-021 presença não é percepção |
 | REQ-BUG-022 | Inventário multiversal não influencia geração | P01-BUG-022 | pendente | não | — |
-| REQ-BUG-023 | Protagonista fora da autoridade do GOAP | P01-BUG-023 | pendente | não | — |
+| REQ-BUG-023 | Protagonista fora da autoridade do GOAP | P01-BUG-023 | concluida | sim | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-023 decisões do protagonista passam pelo planejador do agente; tests/integracao/protagonista-deliberacao.test.js › numa obra, cada capítulo depois do piloto e cada cena passam pelo deliberador; a retomada é idêntica; tests/integracao/protagonista-deliberacao.test.js › o arco escolhido segue a urgência, mas os traços do protagonista desempatam |
 | REQ-BUG-024 | Universos dependentes do piloto | P01-BUG-024 | pendente | não | — |
 | REQ-BUG-025 | Descrições e ações sem finalidade | P01-BUG-025 | pendente | não | — |
 | REQ-BUG-026 | Diálogos sem correspondência proposicional | P01-BUG-026 | pendente | não | — |
