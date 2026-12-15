@@ -66,7 +66,8 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
   const BFR = new Map(); // `${dono}#${b}` → { sch: [listas de chaves], ix: [esquema de cada posição] }
   const cacheBlq = new Map(); // só desempenho
   const ESTB = { toques: 0, leituras: 0, ultimaConsulta: new Set() }; // só observação
-  const blq = (k) => { ESTB.toques++; ESTB.ultimaConsulta.add(k); let B = cacheBlq.get(k); if (!B) { ESTB.leituras++; B = frio.ler('blq', k); if (cacheBlq.size >= 8) cacheBlq.delete(cacheBlq.keys().next().value); cacheBlq.set(k, B); } return B; };
+  let blqDaConsulta = null; // v4.27 · P02-F-01: dentro de uma consulta, cada bloco frio é lido do arquivo uma vez só (o cache de 8 alternava)
+  const blq = (k) => { ESTB.toques++; ESTB.ultimaConsulta.add(k); let B = blqDaConsulta?.get(k) || cacheBlq.get(k); if (!B) { ESTB.leituras++; B = frio.ler('blq', k); if (cacheBlq.size >= 8) cacheBlq.delete(cacheBlq.keys().next().value); cacheBlq.set(k, B); } blqDaConsulta?.set(k, B); return B; };
   const instalarStub = (i, k, p, ord) => { const o = {}; for (const c of ord) Object.defineProperty(o, c, { enumerable: true, configurable: true, get: () => blq(k)[p][c], set: (v) => { const B = blq(k); B[p][c] = v; frio.gravar('blq', k, B); } }); eps[i] = o; };
   const temAcc = (e) => Object.keys(e).some((c) => Object.getOwnPropertyDescriptor(e, c).get);
   function congelarBlocos(ateCap) {
@@ -151,7 +152,8 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
    * Recupera os episódios mais relevantes de um personagem para um contexto.
    * contexto: { texto, lugar, presentes, cap, objetivo, minIdade, incluirArquivados }
    */
-  function recuperar(dono, contexto = {}, { limite = 5, pesos: pesosR = pesos, varredura = false } = {}) { // varredura: sem poda (referência dos testes)
+  function recuperar(dono, contexto = {}, opc = {}) { blqDaConsulta = new Map(); try { return recuperar0(dono, contexto, opc); } finally { blqDaConsulta = null; } }
+  function recuperar0(dono, contexto = {}, { limite = 5, pesos: pesosR = pesos, varredura = false } = {}) { // varredura: sem poda (referência dos testes)
     consultar(dono); ESTB.ultimaConsulta.clear();
     const cap = contexto.cap ?? trabalho.cap;
     // v4.17 · BUG-031-09: lugar e presentes já pesam no componente de contexto; com consultaSemContexto, não entram também nos termos

@@ -19,7 +19,13 @@
  */
 
 import { exporEstado, escalarRng } from './serializacao.js';
-const POR_QUE = new Set(['causa', 'motivacao', 'condicao_necessaria', 'condicao_suficiente', 'consequencia', 'explicativa']);
+const POR_QUE = new Set(['causa', 'motivacao', 'condicao_necessaria', 'condicao_suficiente', 'consequencia', 'explicativa', 'dependencia', 'evidencia', 'intencao']);
+/** v4.27 · P06-C-01: todos os tipos de ligação (seção 57). Os de "por quê" entram em porQue e caminho; correlação e
+ * coincidência ficam à parte; antecedência é a ordem do histórico (consulta `antecedentes`, sem aresta). */
+export const TIPOS_LIGACAO = { causa: 'por que', motivacao: 'por que', condicao_necessaria: 'por que', condicao_suficiente: 'por que', consequencia: 'por que', explicativa: 'por que', dependencia: 'por que', evidencia: 'por que', intencao: 'por que', correlacao: 'não causal', coincidencia: 'não causal', antecedencia: 'não causal' };
+// dependência: a ação desfaz ou usa o que outra fez com o mesmo objeto (retirar o que foi guardado, devolver o emprestado…)
+const DEPENDE = { retirar: ['guardar'], devolver: ['emprestar'], apagar: ['acender'], fechar: ['abrir'], equipar: ['pegar', 'retirar'], transferir_propriedade: ['pegar'] };
+const CONDICOES = new Set(['condicao_necessaria', 'condicao_suficiente', 'dependencia']);
 const SIGNIFICATIVOS = new Set(['resolver_cena', 'ferir', 'morrer', 'interferir', 'desmentir', 'curar', 'escolher', 'consequencia']);
 const palavras = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').split(/[^a-z]+/).filter((w) => w.length >= 5);
 
@@ -28,7 +34,7 @@ export function criarGrafoCausal(nucleo, { semPoda = false } = {}) {
   const arestas = []; const entrada = new Map(); const saida = new Map(); let lidos = 0;
   const correlacoes = []; const coincidencias = []; const suspeitas = [];
   const ultimoMover = new Map(); const ultimoPegar = new Map(); const ultimaFerida = new Map(); const mentiras = new Map(); const ativouObjetivo = new Map();
-  const ativouPorNome = new Map(); const ultimaCena = new Map(); const tentativaOk = new Map(); const saberes = []; const porCena = new Map(); const foraDeCena = new Map(); const cenasG = new Map();
+  const ultimoNoObjeto = new Map(); const decisao = new Map(); const ativouPorNome = new Map(); const ultimaCena = new Map(); const tentativaOk = new Map(); const saberes = []; const porCena = new Map(); const foraDeCena = new Map(); const cenasG = new Map();
   const ligar = (de, para, tipo, base) => { if (!de || !para || de === para) return; const a = { de, para, tipo, base }; arestas.push(a); (entrada.get(para) || entrada.set(para, []).get(para)).push(a); (saida.get(de) || saida.set(de, []).get(de)).push(a); };
   const FORA = { sig: 0, semCausa: 0, exemplosSemCausa: [], arestas: 0, porTipo: {}, correlacoes: 0, coincidencias: 0, exemplosCoincidencia: [], suspeitas: 0, exemplosSuspeitas: [], ultimoSeq: 0, causasAlemDaJanela: 0 }; // v4.4: o que já saiu da memória
   const porId = new Map(); const idsCap = new Map(); // v4.3: índice por capítulo (doCapitulo sem varrer a obra)
@@ -49,6 +55,13 @@ export function criarGrafoCausal(nucleo, { semPoda = false } = {}) {
       if (p.objetivo && e.tipo !== 'objetivo' && ativouObjetivo.has(p.objetivo)) ligar(ativouObjetivo.get(p.objetivo), e.id, 'motivacao', 'objetivo');
       if (e.tipo === 'objetivo' && ['concluido', 'cumprido'].includes(p.estado)) { const r = [...(entrada.get(e.id) || [])]; const tent = tentativaOk.get(p.objetivo); if (tent && !r.length) ligar(tent, e.id, 'condicao_suficiente', 'tentativa bem-sucedida'); }
       if (e.tipo === 'resolver_cena') { for (const kk of ultimaCena.keys()) { if (+kk.slice(0, kk.indexOf(':')) >= e.instante.cap - 2) break; ultimaCena.delete(kk); } /* v4.18 · BUG-031: só a cena do evento é lida */ ultimaCena.set(k, e.id); if (['sim', 'simMas'].includes(p.resultado) && p.objetivo) tentativaOk.set(p.objetivo, e.id); }
+      // v4.27 · P06-C-01: dependência (sobre o mesmo objeto), evidência (o evento citado como prova) e intenção (o agente
+      // escolheu na cena e agiu em seguida, na mesma cena)
+      if (p.objeto && DEPENDE[e.tipo]) { const u = ultimoNoObjeto.get(p.objeto); if (u && DEPENDE[e.tipo].includes(u.tipo)) ligar(u.id, e.id, 'dependencia', `${e.tipo} depende de ${u.tipo}`); }
+      if (p.objeto && (DEPENDE[e.tipo] || Object.values(DEPENDE).some((l) => l.includes(e.tipo)))) ultimoNoObjeto.set(p.objeto, { id: e.id, tipo: e.tipo });
+      if (typeof p.evidencia === 'string' && /^ev_\d+$/.test(p.evidencia)) ligar(p.evidencia, e.id, 'evidencia', 'evento citado como prova');
+      if (e.tipo === 'escolher' && e.agente) decisao.set(e.agente, { id: e.id, k });
+      else if (e.agente && SIGNIFICATIVOS.has(e.tipo) && decisao.get(e.agente)?.k === k) { ligar(decisao.get(e.agente).id, e.id, 'intencao', 'escolheu e agiu na mesma cena'); decisao.delete(e.agente); }
       if (e.tipo === 'mover' && e.agente) ultimoMover.set(e.agente, e.id);
       if (e.tipo === 'pegar' && e.agente) { if (ultimoMover.has(e.agente)) ligar(ultimoMover.get(e.agente), e.id, 'condicao_necessaria', 'estar no lugar'); ultimoPegar.set(p.objeto, e.id); }
       if (e.tipo === 'largar' && ultimoPegar.has(p.objeto)) ligar(ultimoPegar.get(p.objeto), e.id, 'condicao_necessaria', 'ter o objeto');
@@ -84,6 +97,37 @@ export function criarGrafoCausal(nucleo, { semPoda = false } = {}) {
     const rec = (x, d) => ({ id: x, tipo: porId.get(x)?.tipo, intencao: porId.get(x)?.intencao || null, cap: porId.get(x)?.instante.cap, causas: d <= 0 ? [] : (entrada.get(x) || []).filter((a) => POR_QUE.has(a.tipo)).slice(0, 4).map((a) => ({ relacao: a.tipo, base: a.base, ...rec(a.de, d - 1) })) });
     return rec(id, prof);
   }
+  /** v4.27 · antecedência: o que veio antes envolvendo as mesmas entidades, sem ser causa (ordem do histórico). */
+  function antecedentes(id, n = 5) {
+    atualizar(); const e = porId.get(id); if (!e) return [];
+    const ents = new Set([e.agente, ...Object.values(e.papeis || {})].filter((v) => typeof v === 'string' && v.startsWith('ent_')));
+    const out = []; for (const x of [...porId.values()].reverse()) { if (out.length >= n) break; if (x.seq >= e.seq || caminho(x.id, id)) continue; if ([x.agente, ...Object.values(x.papeis || {})].some((v) => ents.has(v))) out.push({ id: x.id, tipo: x.tipo, cap: x.instante.cap, relacao: 'antecedencia' }); }
+    return out;
+  }
+  /** Ligações de um evento por tipo: as que chegam (por que) e as que saem (o que ele provocou). */
+  const ligacoes = (id) => { atualizar(); return { entrada: (entrada.get(id) || []).map((a) => ({ ...a })), saida: (saida.get(id) || []).map((a) => ({ ...a })) }; };
+  /** v4.27 · P06-C-02: as sete perguntas de um acontecimento (seção 57). cascata (opcional) responde as consequências futuras. */
+  function perguntas(id, { cascata = null } = {}) {
+    atualizar(); const e = porId.get(id) || nucleo.buscarEvento?.(id); if (!e) return null;
+    const ent = (entrada.get(id) || []); const sai = (saida.get(id) || []);
+    const nome = (x) => (x == null ? null : nucleo.entidadePorId?.(x)?.nome ?? x);
+    const ev = (x) => { const y = porId.get(x) || nucleo.buscarEvento?.(x); return y ? { id: y.id, tipo: y.tipo, cap: y.instante.cap, intencao: y.intencao || null } : { id: x }; };
+    const quem = e.agente ? nome(e.agente) : e.fonte === 'cascata' ? 'consequência de ' + ((e.causas || []).map((c) => ev(c).tipo).join(', ') || 'outro acontecimento') : e.fonte || null;
+    const objetivo = e.papeis?.objetivo ? { id: e.papeis.objetivo, nome: nome(e.papeis.objetivo) } : ent.find((a) => a.tipo === 'motivacao') ? { via: ev(ent.find((a) => a.tipo === 'motivacao').de), intencao: e.intencao || null } : e.intencao ? { intencao: e.intencao } : null;
+    const efeitosImediatos = [...sai.filter((a) => POR_QUE.has(a.tipo)).map((a) => ({ relacao: a.tipo, ...ev(a.para) }))];
+    for (const x of nucleo.efeitosDe?.(id) || []) if (!efeitosImediatos.some((y) => y.id === x.id)) efeitosImediatos.push({ relacao: 'causa', ...ev(x.id) });
+    return {
+      evento: ev(id),
+      porQue: porQue(id),
+      quem,
+      condicoes: ent.filter((a) => CONDICOES.has(a.tipo)).map((a) => ({ relacao: a.tipo, base: a.base, ...ev(a.de) })),
+      objetivo,
+      mudanca: (e.efeitos || []).map((f) => ({ tipo: f.tipo, sujeito: nome(f.sujeito), objeto: typeof f.objeto === 'string' && f.objeto.startsWith('ent_') ? nome(f.objeto) : f.objeto, valor: f.valor ?? null })),
+      efeitos: efeitosImediatos,
+      consequencias: cascata ? cascata.futurasDe(id) : [],
+      naoCausais: { correlacoes: correlacoes.filter((x) => x.a === id || x.b === id).length, coincidencias: coincidencias.filter((x) => x.cena === id || x.foraDeCena === id).length },
+    };
+  }
   function exportar() {
     atualizar();
     const sig = [...porId.values()].filter((e) => SIGNIFICATIVOS.has(e.tipo));
@@ -116,7 +160,7 @@ export function criarGrafoCausal(nucleo, { semPoda = false } = {}) {
     filtrar(coincidencias, (x) => ids.has(x.cena), (x) => { if (FORA.exemplosCoincidencia.length < 5) FORA.exemplosCoincidencia.push(x); FORA.coincidencias++; });
     filtrar(suspeitas, (x) => ids.has(x.para), (x) => { if (FORA.exemplosSuspeitas.length < 5) FORA.exemplosSuspeitas.push(x); FORA.suspeitas++; });
   }
-  return exporEstado({ esquecer, atualizar, porQue, caminho, exportar, doCapitulo, arestas, coincidencias, correlacoes }, { arestas, entrada, saida, correlacoes, coincidencias, suspeitas, ultimoMover, ultimoPegar, ultimaFerida, mentiras, ativouObjetivo, ativouPorNome, ultimaCena, tentativaOk, saberes, porCena, foraDeCena, cenasG, porId, idsCap, FORA }, { lidos: [() => lidos, (x) => { lidos = x; }] });
+  return exporEstado({ esquecer, atualizar, porQue, caminho, exportar, doCapitulo, antecedentes, ligacoes, perguntas, arestas, coincidencias, correlacoes }, { arestas, entrada, saida, correlacoes, coincidencias, suspeitas, ultimoNoObjeto, decisao, ultimoMover, ultimoPegar, ultimaFerida, mentiras, ativouObjetivo, ativouPorNome, ultimaCena, tentativaOk, saberes, porCena, foraDeCena, cenasG, porId, idsCap, FORA }, { lidos: [() => lidos, (x) => { lidos = x; }] });
 }
 
 /**
@@ -163,10 +207,12 @@ export function criarCascata({ nucleo, regras, ctx, rnd, profundidadeMax = 3, po
       observar(cap);
     }
   }
+  /** v4.27 · P06-C-02: consequências futuras de um evento — agendadas (com o capítulo) e possíveis (regras que casam e ainda não agendaram). */
+  const futurasDe = (id) => { const ag = pendentes.filter((p) => p.gatilho === id).map((p) => ({ regra: p.regra.id, alvo: p.alvo, em: p.em, estado: 'agendada', descricao: p.regra.descricao || p.regra.id })); const ev = nucleo.buscarEvento?.(id) || nucleo.eventoPorId?.(id); const aplicadasDe = aplicadas.filter((a) => a.gatilho === id).map((a) => ({ regra: a.regra, alvo: a.alvo, em: a.cap, estado: 'aplicada', evento: a.evento, descricao: a.descricao })); return [...aplicadasDe, ...ag, ...(ev ? regras.filter((r) => !ag.some((x) => x.regra === r.id) && !aplicadasDe.some((x) => x.regra === r.id)).map((r) => { let alvo = null; try { alvo = r.quando(ev, ctx); } catch { alvo = null; } return alvo == null || alvo === false ? null : { regra: r.id, alvo, estado: 'possivel', prob: r.prob ?? 1, descricao: r.descricao || r.id }; }).filter(Boolean) : [])]; };
   const proximaNarracao = (cap) => { const i = narrar.findIndex((x) => x.cap <= cap); return i < 0 ? null : narrar.splice(i, 1)[0]; };
   function exportar() {
     const porRegra = { ...APC.porRegra };
     return { aplicadas: APC.n, porRegra, porProfundidade: { ...APC.porProf }, bloqueadas, pendentes: pendentes.length, ultimas: aplicadas.slice(-15) };
   }
-  return exporEstado({ observar, aplicar, proximaNarracao, exportar, aplicadas, pendentes, bloqueadas }, { pendentes, aplicadas, APC, bloqueadas, narrar, linhagem, dedup }, { lidos: [() => lidos, (x) => { lidos = x; }] });
+  return exporEstado({ observar, aplicar, proximaNarracao, exportar, futurasDe, aplicadas, pendentes, bloqueadas }, { pendentes, aplicadas, APC, bloqueadas, narrar, linhagem, dedup }, { lidos: [() => lidos, (x) => { lidos = x; }] });
 }

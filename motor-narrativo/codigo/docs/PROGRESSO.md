@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-15 · v4.28.0 · Especificação mestra v6, incremento 28 (grafo causal completo)
+
+Cada acontecimento importante agora responde às sete perguntas da especificação: por que aconteceu, quem provocou, o que permitiu, que objetivo havia, o que mudou, o que provocou na hora e o que ainda pode vir. As ligações têm tipo: dependência, evidência e intenção se juntam a causa, motivação e condição, e a coincidência continua sem contar como causa. A memória dos personagens consulta o que está no disco lendo cada bloco uma vez só.
+
 ## 2026-12-15 · v4.27.0 · Especificação mestra v6, incremento 27 (índices persistentes e checkpoint seguro)
 
 O que sai da memória nas obras longas continua consultável: tudo o que uma personagem fez, o que aconteceu entre dois capítulos, o que um evento causou. Promessas, prazos e segredos nunca saem. Uma obra salva no site por uma versão anterior agora é retomada (refazendo e conferindo), em vez de dar erro. Um checkpoint alterado é recusado sem deixar estado pela metade.

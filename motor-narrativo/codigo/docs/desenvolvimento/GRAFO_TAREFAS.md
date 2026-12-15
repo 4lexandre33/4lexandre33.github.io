@@ -79,7 +79,7 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P02-C | Índices (entidade, tempo, causal, pendências) | P0 | 10 | concluida | P02-B, P02-C-01, P02-C-02, P02-C-03, P02-C-04 | tests/persistencia/armazenamento.test.js › índices por capítulo e entidade batem com a varredura; tests/persistencia/indices.test.js › índice persistente por entidade consultado sem carregar o histórico |
 | P02-D | Checkpoints reais com estado e RNG | P0 | 9 | validada | P02-B, P01-BUG-013, P01-BUG-030, P02-D-01, P02-D-02, P02-D-03 | tests/persistencia/armazenamento.test.js › checkpoint restaura sem reprocessar; tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores; tests/persistencia/checkpoint.test.js › checkpointer recusa formato, versão e hash errados; tests/persistencia/checkpoint.test.js › janela de histórico + checkpoint: retomada continua idêntica; tests/persistencia/checkpoint.test.js › checkpoint de obra com outro número de capítulos é recusado |
 | P02-E | Paginação e salvamento de obras paginadas | P0 | 7 | validada | P02-D, P01-BUG-014, P02-E-01, P02-E-02 | tests/adversariais/defeitos-v4.test.js › BUG-014; tests/persistencia/armazenamento.test.js › obra persiste capítulos arquivados e checkpoints |
-| P02-F | Recuperação eficiente (Top-K, sem ordenar tudo) | P0 | 7 | validada | P02-C, P01-BUG-012, P01-BUG-029, P02-F-01 | tests/propriedades/recuperacao.test.js › dá exatamente o mesmo Top-K da varredura completa (sementes, pesos, filtros e revisões variados); tests/propriedades/recuperacao.test.js › com muitos episódios, pontua uma fração pequena e responde mais rápido que a varredura |
+| P02-F | Recuperação eficiente (Top-K, sem ordenar tudo) | P0 | 7 | concluida | P02-C, P01-BUG-012, P01-BUG-029, P02-F-01 | tests/propriedades/recuperacao.test.js › dá exatamente o mesmo Top-K da varredura completa (sementes, pesos, filtros e revisões variados); tests/propriedades/recuperacao.test.js › com muitos episódios, pontua uma fração pequena e responde mais rápido que a varredura; tests/persistencia/recuperacao.test.js › recuperação Top-K com índice em armazenamento paginado |
 | P02-G | Geração incremental sem limite de 1.000 capítulos | P0 | 10 | pendente | P02-E, P01-BUG-016, P02-G-01, P02-G-02 | — |
 | P02-B-01 | frio em arquivo sobrevive a reinício do processo | P0 | 3 | concluida | P02-A | tests/persistencia/frio-processos.test.js › frio em arquivo sobrevive a reinício do processo |
 | P02-B-02 | base SQLite WASM avaliada com números | P0 | 2 | concluida | P02-A | tests/persistencia/frio-processos.test.js › base SQLite WASM avaliada com números |
@@ -93,7 +93,7 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P02-D-03 | checkpoint corrompido detectado pelo hash | P0 | 1 | concluida | P02-B | tests/persistencia/checkpoint.test.js › checkpoint corrompido detectado pelo hash |
 | P02-E-01 | obra paginada salva e retomada sem regenerar capítulos antigos | P0 | 3 | pendente | P02-D | — |
 | P02-E-02 | exportação do texto completo lê páginas do armazenamento | P0 | 2 | pendente | P02-D | — |
-| P02-F-01 | recuperação Top-K com índice em armazenamento paginado | P0 | 3 | pendente | P02-C | — |
+| P02-F-01 | recuperação Top-K com índice em armazenamento paginado | P0 | 3 | concluida | P02-C | tests/persistencia/recuperacao.test.js › recuperação Top-K com índice em armazenamento paginado |
 | P02-G-01 | geração de 10.000 capítulos em modo semântico sem estouro de memória | P0 | 5 | pendente | P02-E, P01-BUG-031 | — |
 | P02-G-02 | geração retomável em lotes (parar a cada N e continuar) | P0 | 3 | pendente | P02-E, P02-G-01 | — |
 
@@ -216,7 +216,7 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 |---|---|---|---|---|---|---|
 | P06-A | HTN hierárquico com horizonte móvel | P1 | 10 | pendente | P05-B, P06-A-01, P06-A-02, P06-A-03 | — |
 | P06-B | Intenção autoral × intenção do personagem (IPOCL) | P1 | 7 | pendente | P05-B, P06-A, P06-B-01, P06-B-02 | — |
-| P06-C | Grafo causal completo | P1 | 6 | pendente | P03-F, P06-C-01, P06-C-02 | — |
+| P06-C | Grafo causal completo | P1 | 6 | concluida | P03-F, P06-C-01, P06-C-02 | tests/integracao/grafo-causal.test.js › tipos de ligação causal (causa, motivação, condição, correlação…); tests/integracao/grafo-causal.test.js › as sete perguntas de um acontecimento respondíveis |
 | P06-D | Consequências em cascata | P1 | 6 | pendente | P06-C, P06-D-01, P06-D-02 | — |
 | P06-E | Replanejamento autônomo | P1 | 5 | pendente | P06-A, P06-D, P06-E-01, P06-E-02 | — |
 | P06-F | Contratos de cena e beats | P1 | 10 | pendente | P06-E, P01-BUG-017, P06-F-01, P06-F-02, P06-F-03 | — |
@@ -225,8 +225,8 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P06-A-03 | métodos HTN alternativos por tarefa narrativa | P1 | 3 | pendente | P05-B, P06-A-02 | — |
 | P06-B-01 | intenção do autor separada da do personagem | P1 | 4 | pendente | P05-B, P06-A | — |
 | P06-B-02 | quadros de intenção (IPOCL) com justificativa de ação voluntária | P1 | 3 | pendente | P05-B, P06-A, P06-B-01 | — |
-| P06-C-01 | tipos de ligação causal (causa, motivação, condição, correlação…) | P1 | 3 | pendente | P03-F | — |
-| P06-C-02 | as sete perguntas de um acontecimento respondíveis | P1 | 3 | pendente | P03-F, P06-C-01 | — |
+| P06-C-01 | tipos de ligação causal (causa, motivação, condição, correlação…) | P1 | 3 | concluida | P03-F | tests/integracao/grafo-causal.test.js › tipos de ligação causal (causa, motivação, condição, correlação…) |
+| P06-C-02 | as sete perguntas de um acontecimento respondíveis | P1 | 3 | concluida | P03-F, P06-C-01 | tests/integracao/grafo-causal.test.js › as sete perguntas de um acontecimento respondíveis |
 | P06-D-01 | propagação de consequências em várias dimensões | P1 | 3 | pendente | P06-C | — |
 | P06-D-02 | deduplicação, prioridade, atraso e cancelamento | P1 | 3 | pendente | P06-C, P06-D-01 | — |
 | P06-E-01 | gatilhos de replanejamento (morte, fracasso, recurso, descoberta…) | P1 | 3 | pendente | P06-A, P06-D | — |
@@ -488,13 +488,6 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
   - teste: `tests/persistencia/paginacao.test.js › exportação do texto completo lê páginas do armazenamento`
   - depende de: P02-D
 
-## P02-F · Recuperação eficiente (Top-K, sem ordenar tudo)
-
-- **P02-F-01** recuperação Top-K com índice em armazenamento paginado _(pendente, P0, complexidade 3)_
-  - aceita quando: resultado igual à varredura com episódios no frio; leituras ≤ K + blocos visitados
-  - teste: `tests/persistencia/recuperacao.test.js › recuperação Top-K com índice em armazenamento paginado`
-  - depende de: P02-C
-
 ## P02-G · Geração incremental sem limite de 1.000 capítulos
 
 - **P02-G-01** geração de 10.000 capítulos em modo semântico sem estouro de memória _(pendente, P0, complexidade 5)_
@@ -708,17 +701,6 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
   - aceita quando: toda ação voluntária aponta a intenção do agente que a explica
   - teste: `tests/integracao/ipocl.test.js › quadros de intenção (IPOCL) com justificativa de ação voluntária`
   - depende de: P05-B, P06-A, P06-B-01
-
-## P06-C · Grafo causal completo
-
-- **P06-C-01** tipos de ligação causal (causa, motivação, condição, correlação…) _(pendente, P1, complexidade 3)_
-  - aceita quando: cada aresta tipada; coincidência não vira causa
-  - teste: `tests/integracao/grafo-causal.test.js › tipos de ligação causal (causa, motivação, condição, correlação…)`
-  - depende de: P03-F
-- **P06-C-02** as sete perguntas de um acontecimento respondíveis _(pendente, P1, complexidade 3)_
-  - aceita quando: por quê, quem, condições, objetivo, mudança, efeitos e consequências por consulta
-  - teste: `tests/integracao/grafo-causal.test.js › as sete perguntas de um acontecimento respondíveis`
-  - depende de: P03-F, P06-C-01
 
 ## P06-D · Consequências em cascata
 

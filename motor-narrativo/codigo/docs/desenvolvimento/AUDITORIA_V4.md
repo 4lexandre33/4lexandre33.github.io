@@ -7,8 +7,8 @@ Gerada por `tools/desenvolvimento/inventario.mjs` e `gerar-relatorios.mjs`.
 | Indicador | Auditoria anterior | Agora |
 |---|---:|---:|
 | Módulos JavaScript | — | 86 |
-| Linhas dos módulos | 16.650 | 19.830 |
-| Tamanho de obra.js | 175 KB | 215.5 KB |
+| Linhas dos módulos | 16.650 | 19.906 |
+| Tamanho de obra.js | 175 KB | 215.8 KB |
 | Módulos no caminho da geração (alcançáveis de obra.js) | — | 51 |
 
 Módulos fora do caminho da geração (usados pela análise de texto do site, pela API ou sem uso): analiseobra.js, armazenamento.js, biblioteca.js, camadas.js, casar.js, catalogo.js, classes.js, combinacoes.js, conjugar.js, continuidade.js, contratos.js, correferencia.js, detectores/index.js, emocoes.js, entidades.js, estrutura.js, eventos.js, index.js, inferencia.js, intencoes.js, leitorseres.js, lexico-grande.js, lexico.js, memoria-contratos.js, observabilidade.js, personagens.js, planejador.js, preprocessar.js, re.js, registro.js, schema.js, segmentar.js, sentido.js, sugestoes.js, taxonomia3.js.
@@ -17,7 +17,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 
 | Módulo | Linhas | KB | Exportações | Importado por | Na geração | Responsabilidade declarada |
 |---|---:|---:|---:|---:|---|---|
-| obra.js | 1619 | 215.5 | 6 | 3 | sim | Motor narrativo — v1.6 · A obra: capítulos longos escritos pelo próprio algoritmo (sem IA na prosa). |
+| obra.js | 1622 | 215.8 | 6 | 3 | sim | Motor narrativo — v1.6 · A obra: capítulos longos escritos pelo próprio algoritmo (sem IA na prosa). |
 | camadas.js | 1519 | 105.4 | 12 | 2 | não | Norma C · reconhecimento das 5 camadas da narrativa. |
 | prosa.js | 915 | 62 | 29 | 6 | sim | Motor narrativo — v1.7 · Gramática de frase (prosa composicional). |
 | escritor.js | 818 | 60.9 | 18 | 3 | sim | Escritor determinístico: da ficha à história. |
@@ -27,9 +27,9 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | mundo.js | 566 | 50.6 | 14 | 4 | sim | Motor narrativo — v2.1 · O mundo como banco de dados (Parte 25). |
 | eventos.js | 509 | 29.3 | 3 | 1 | não | E1–E9 · Acontecimentos (eventos) da história. |
 | biblioteca.js | 475 | 32.9 | 2 | 3 | não | L1–L9 · Biblioteca de palavras por função e subtipo. |
+| nucleo.js | 467 | 57.5 | 13 | 7 | sim | Fase 2 da especificação v4 · núcleo semântico. |
 | camadas-dados.js | 436 | 38.6 | 30 | 4 | sim | Norma C · tabelas das 5 camadas da narrativa. |
-| nucleo.js | 434 | 53 | 13 | 7 | sim | Fase 2 da especificação v4 · núcleo semântico. |
-| memoria.js | 401 | 36.8 | 9 | 4 | sim | Fase 3 da especificação v4 · memória hierárquica, recuperação por relevância, consolidação, epistemologia e |
+| memoria.js | 414 | 37.9 | 9 | 4 | sim | Fase 3 da especificação v4 · memória hierárquica, recuperação por relevância, consolidação, epistemologia e |
 | enredo.js | 374 | 37.2 | 2 | 4 | sim | Motor narrativo — v1.8 · Enredo por objetivos (piloto Jujutsu). |
 | afeto.js | 334 | 24.6 | 7 | 3 | sim | Afeto — emoção, humor e temperamento de cada personagem (Parte 23, faixa 159). |
 | sugestoes.js | 321 | 19 | 3 | 1 | não | Sugestões durante a escrita, por regra (sem IA, instantâneas). |
@@ -44,9 +44,9 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | morfologia.js | 231 | 18.8 | 13 | 9 | sim | Fase 6 · morfologia do português do Brasil (seção 36: verbos irregulares e particularidades do PB). |
 | combinacoes.js | 220 | 19.7 | 10 | 1 | não | Parte 29 · léxico combinatório: com quem cada palavra se combina. |
 | entidades.js | 219 | 10.5 | 1 | 1 | não | Reconhece o mundo da história: personagens (com e sem nome), criaturas, lugares, objetos, |
+| serializacao.js | 216 | 20 | 12 | 23 | sim | Motor narrativo — v4.3 · Serialização de grafos de estado (P02-D, BUG-030). |
 | dialogo.js | 208 | 21.8 | 6 | 3 | sim | Fase 6 · diálogos com estado, voz individual e subtexto (seções 41, 42 e 43). |
 | rede.js | 195 | 14.7 | 2 | 3 | sim | Parte 28 · a rede: a camada 1 (operações narrativas) dentro do gerador. |
-| serializacao.js | 189 | 17.6 | 10 | 23 | sim | Motor narrativo — v4.3 · Serialização de grafos de estado (P02-D, BUG-030). |
 | classes.js | 188 | 13.9 | 3 | 3 | não | Classes de palavras e papel semântico de cada palavra na narração. |
 | segmentar.js | 187 | 6.3 | 3 | 2 | não | T5 · Divide o texto em parágrafos e frases, guardando as posições no texto original. |
 | personagens.js | 185 | 11.8 | 1 | 1 | não | Identificação de personagens. |
@@ -124,7 +124,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | P02-C | Índices (entidade, tempo, causal, pendências) | parcial | concluida |
 | P02-D | Checkpoints reais com estado e RNG | superficial | validada |
 | P02-E | Paginação e salvamento de obras paginadas | incorreto | validada |
-| P02-F | Recuperação eficiente (Top-K, sem ordenar tudo) | nao_escalavel | validada |
+| P02-F | Recuperação eficiente (Top-K, sem ordenar tudo) | nao_escalavel | concluida |
 | P02-G | Geração incremental sem limite de 1.000 capítulos | parcial | pendente |
 | P03-A | Contratos semânticos (proposição, frame, evento) | parcial | concluida |
 | P03-B | DSL de ações com operadores declarativos | parcial | concluida |
@@ -149,7 +149,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | P05-I | Progressão universal de habilidades | superficial | pendente |
 | P06-A | HTN hierárquico com horizonte móvel | parcial | pendente |
 | P06-B | Intenção autoral × intenção do personagem (IPOCL) | inexistente | pendente |
-| P06-C | Grafo causal completo | parcial | pendente |
+| P06-C | Grafo causal completo | parcial | concluida |
 | P06-D | Consequências em cascata | parcial | pendente |
 | P06-E | Replanejamento autônomo | parcial | pendente |
 | P06-F | Contratos de cena e beats | parcial | pendente |

@@ -551,6 +551,7 @@ var MotorNarrativo = (() => {
     TENSAO_CENA: () => TENSAO_CENA,
     TIPOS_CRENCA: () => TIPOS_CRENCA,
     TIPOS_EVENTO: () => TIPOS_EVENTO,
+    TIPOS_LIGACAO: () => TIPOS_LIGACAO,
     TIPOS_LUGAR: () => TIPOS_LUGAR,
     TIPOS_PENSAMENTO: () => TIPOS_PENSAMENTO,
     TIPOS_SITUACAO: () => TIPOS_SITUACAO,
@@ -3098,7 +3099,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.27.0";
+  var VERSAO = "4.28.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -18550,10 +18551,14 @@ N11.extincao 0.5: sumir desaparecer
   // engine/src/causal.js
   var causal_exports = {};
   __export(causal_exports, {
+    TIPOS_LIGACAO: () => TIPOS_LIGACAO,
     criarCascata: () => criarCascata,
     criarGrafoCausal: () => criarGrafoCausal
   });
-  var POR_QUE = /* @__PURE__ */ new Set(["causa", "motivacao", "condicao_necessaria", "condicao_suficiente", "consequencia", "explicativa"]);
+  var POR_QUE = /* @__PURE__ */ new Set(["causa", "motivacao", "condicao_necessaria", "condicao_suficiente", "consequencia", "explicativa", "dependencia", "evidencia", "intencao"]);
+  var TIPOS_LIGACAO = { causa: "por que", motivacao: "por que", condicao_necessaria: "por que", condicao_suficiente: "por que", consequencia: "por que", explicativa: "por que", dependencia: "por que", evidencia: "por que", intencao: "por que", correlacao: "não causal", coincidencia: "não causal", antecedencia: "não causal" };
+  var DEPENDE = { retirar: ["guardar"], devolver: ["emprestar"], apagar: ["acender"], fechar: ["abrir"], equipar: ["pegar", "retirar"], transferir_propriedade: ["pegar"] };
+  var CONDICOES2 = /* @__PURE__ */ new Set(["condicao_necessaria", "condicao_suficiente", "dependencia"]);
   var SIGNIFICATIVOS = /* @__PURE__ */ new Set(["resolver_cena", "ferir", "morrer", "interferir", "desmentir", "curar", "escolher", "consequencia"]);
   var palavras3 = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").split(/[^a-z]+/).filter((w) => w.length >= 5);
   var FINAIS_OBJ = /* @__PURE__ */ new Set(["concluido", "frustrado", "abandonado", "impossivel", "cumpridoPorOutro", "substituido", "alterado", "cancelado", "cumprido"]);
@@ -18570,6 +18575,8 @@ N11.extincao 0.5: sumir desaparecer
     const ultimaFerida = /* @__PURE__ */ new Map();
     const mentiras = /* @__PURE__ */ new Map();
     const ativouObjetivo = /* @__PURE__ */ new Map();
+    const ultimoNoObjeto = /* @__PURE__ */ new Map();
+    const decisao = /* @__PURE__ */ new Map();
     const ativouPorNome = /* @__PURE__ */ new Map();
     const ultimaCena = /* @__PURE__ */ new Map();
     const tentativaOk = /* @__PURE__ */ new Map();
@@ -18621,6 +18628,17 @@ N11.extincao 0.5: sumir desaparecer
           }
           ultimaCena.set(k, e.id);
           if (["sim", "simMas"].includes(p.resultado) && p.objetivo) tentativaOk.set(p.objetivo, e.id);
+        }
+        if (p.objeto && DEPENDE[e.tipo]) {
+          const u2 = ultimoNoObjeto.get(p.objeto);
+          if (u2 && DEPENDE[e.tipo].includes(u2.tipo)) ligar(u2.id, e.id, "dependencia", `${e.tipo} depende de ${u2.tipo}`);
+        }
+        if (p.objeto && (DEPENDE[e.tipo] || Object.values(DEPENDE).some((l) => l.includes(e.tipo)))) ultimoNoObjeto.set(p.objeto, { id: e.id, tipo: e.tipo });
+        if (typeof p.evidencia === "string" && /^ev_\d+$/.test(p.evidencia)) ligar(p.evidencia, e.id, "evidencia", "evento citado como prova");
+        if (e.tipo === "escolher" && e.agente) decisao.set(e.agente, { id: e.id, k });
+        else if (e.agente && SIGNIFICATIVOS.has(e.tipo) && decisao.get(e.agente)?.k === k) {
+          ligar(decisao.get(e.agente).id, e.id, "intencao", "escolheu e agiu na mesma cena");
+          decisao.delete(e.agente);
         }
         if (e.tipo === "mover" && e.agente) ultimoMover.set(e.agente, e.id);
         if (e.tipo === "pegar" && e.agente) {
@@ -18680,6 +18698,50 @@ N11.extincao 0.5: sumir desaparecer
       if (!e) return null;
       const rec = (x, d) => ({ id: x, tipo: porId.get(x)?.tipo, intencao: porId.get(x)?.intencao || null, cap: porId.get(x)?.instante.cap, causas: d <= 0 ? [] : (entrada.get(x) || []).filter((a) => POR_QUE.has(a.tipo)).slice(0, 4).map((a) => ({ relacao: a.tipo, base: a.base, ...rec(a.de, d - 1) })) });
       return rec(id, prof);
+    }
+    function antecedentes(id, n = 5) {
+      atualizar();
+      const e = porId.get(id);
+      if (!e) return [];
+      const ents = new Set([e.agente, ...Object.values(e.papeis || {})].filter((v) => typeof v === "string" && v.startsWith("ent_")));
+      const out = [];
+      for (const x of [...porId.values()].reverse()) {
+        if (out.length >= n) break;
+        if (x.seq >= e.seq || caminho(x.id, id)) continue;
+        if ([x.agente, ...Object.values(x.papeis || {})].some((v) => ents.has(v))) out.push({ id: x.id, tipo: x.tipo, cap: x.instante.cap, relacao: "antecedencia" });
+      }
+      return out;
+    }
+    const ligacoes = (id) => {
+      atualizar();
+      return { entrada: (entrada.get(id) || []).map((a) => ({ ...a })), saida: (saida.get(id) || []).map((a) => ({ ...a })) };
+    };
+    function perguntas(id, { cascata = null } = {}) {
+      atualizar();
+      const e = porId.get(id) || nucleo.buscarEvento?.(id);
+      if (!e) return null;
+      const ent = entrada.get(id) || [];
+      const sai = saida.get(id) || [];
+      const nome = (x) => x == null ? null : nucleo.entidadePorId?.(x)?.nome ?? x;
+      const ev = (x) => {
+        const y = porId.get(x) || nucleo.buscarEvento?.(x);
+        return y ? { id: y.id, tipo: y.tipo, cap: y.instante.cap, intencao: y.intencao || null } : { id: x };
+      };
+      const quem = e.agente ? nome(e.agente) : e.fonte === "cascata" ? "consequência de " + ((e.causas || []).map((c) => ev(c).tipo).join(", ") || "outro acontecimento") : e.fonte || null;
+      const objetivo = e.papeis?.objetivo ? { id: e.papeis.objetivo, nome: nome(e.papeis.objetivo) } : ent.find((a) => a.tipo === "motivacao") ? { via: ev(ent.find((a) => a.tipo === "motivacao").de), intencao: e.intencao || null } : e.intencao ? { intencao: e.intencao } : null;
+      const efeitosImediatos = [...sai.filter((a) => POR_QUE.has(a.tipo)).map((a) => ({ relacao: a.tipo, ...ev(a.para) }))];
+      for (const x of nucleo.efeitosDe?.(id) || []) if (!efeitosImediatos.some((y) => y.id === x.id)) efeitosImediatos.push({ relacao: "causa", ...ev(x.id) });
+      return {
+        evento: ev(id),
+        porQue: porQue(id),
+        quem,
+        condicoes: ent.filter((a) => CONDICOES2.has(a.tipo)).map((a) => ({ relacao: a.tipo, base: a.base, ...ev(a.de) })),
+        objetivo,
+        mudanca: (e.efeitos || []).map((f) => ({ tipo: f.tipo, sujeito: nome(f.sujeito), objeto: typeof f.objeto === "string" && f.objeto.startsWith("ent_") ? nome(f.objeto) : f.objeto, valor: f.valor ?? null })),
+        efeitos: efeitosImediatos,
+        consequencias: cascata ? cascata.futurasDe(id) : [],
+        naoCausais: { correlacoes: correlacoes.filter((x) => x.a === id || x.b === id).length, coincidencias: coincidencias.filter((x) => x.cena === id || x.foraDeCena === id).length }
+      };
     }
     function exportar() {
       atualizar();
@@ -18751,7 +18813,7 @@ N11.extincao 0.5: sumir desaparecer
         FORA.suspeitas++;
       });
     }
-    return exporEstado({ esquecer, atualizar, porQue, caminho, exportar, doCapitulo, arestas, coincidencias, correlacoes }, { arestas, entrada, saida, correlacoes, coincidencias, suspeitas, ultimoMover, ultimoPegar, ultimaFerida, mentiras, ativouObjetivo, ativouPorNome, ultimaCena, tentativaOk, saberes, porCena, foraDeCena, cenasG, porId, idsCap, FORA }, { lidos: [() => lidos, (x) => {
+    return exporEstado({ esquecer, atualizar, porQue, caminho, exportar, doCapitulo, antecedentes, ligacoes, perguntas, arestas, coincidencias, correlacoes }, { arestas, entrada, saida, correlacoes, coincidencias, suspeitas, ultimoNoObjeto, decisao, ultimoMover, ultimoPegar, ultimaFerida, mentiras, ativouObjetivo, ativouPorNome, ultimaCena, tentativaOk, saberes, porCena, foraDeCena, cenasG, porId, idsCap, FORA }, { lidos: [() => lidos, (x) => {
       lidos = x;
     }] });
   }
@@ -18835,6 +18897,20 @@ N11.extincao 0.5: sumir desaparecer
         observar(cap6);
       }
     }
+    const futurasDe = (id) => {
+      const ag = pendentes.filter((p) => p.gatilho === id).map((p) => ({ regra: p.regra.id, alvo: p.alvo, em: p.em, estado: "agendada", descricao: p.regra.descricao || p.regra.id }));
+      const ev = nucleo.buscarEvento?.(id) || nucleo.eventoPorId?.(id);
+      const aplicadasDe = aplicadas.filter((a) => a.gatilho === id).map((a) => ({ regra: a.regra, alvo: a.alvo, em: a.cap, estado: "aplicada", evento: a.evento, descricao: a.descricao }));
+      return [...aplicadasDe, ...ag, ...ev ? regras.filter((r) => !ag.some((x) => x.regra === r.id) && !aplicadasDe.some((x) => x.regra === r.id)).map((r) => {
+        let alvo = null;
+        try {
+          alvo = r.quando(ev, ctx);
+        } catch {
+          alvo = null;
+        }
+        return alvo == null || alvo === false ? null : { regra: r.id, alvo, estado: "possivel", prob: r.prob ?? 1, descricao: r.descricao || r.id };
+      }).filter(Boolean) : []];
+    };
     const proximaNarracao = (cap6) => {
       const i = narrar.findIndex((x) => x.cap <= cap6);
       return i < 0 ? null : narrar.splice(i, 1)[0];
@@ -18843,7 +18919,7 @@ N11.extincao 0.5: sumir desaparecer
       const porRegra = { ...APC.porRegra };
       return { aplicadas: APC.n, porRegra, porProfundidade: { ...APC.porProf }, bloqueadas, pendentes: pendentes.length, ultimas: aplicadas.slice(-15) };
     }
-    return exporEstado({ observar, aplicar, proximaNarracao, exportar, aplicadas, pendentes, bloqueadas }, { pendentes, aplicadas, APC, bloqueadas, narrar, linhagem: linhagem2, dedup }, { lidos: [() => lidos, (x) => {
+    return exporEstado({ observar, aplicar, proximaNarracao, exportar, futurasDe, aplicadas, pendentes, bloqueadas }, { pendentes, aplicadas, APC, bloqueadas, narrar, linhagem: linhagem2, dedup }, { lidos: [() => lidos, (x) => {
       lidos = x;
     }] });
   }
@@ -20750,16 +20826,18 @@ N11.extincao 0.5: sumir desaparecer
     const BFR = /* @__PURE__ */ new Map();
     const cacheBlq = /* @__PURE__ */ new Map();
     const ESTB = { toques: 0, leituras: 0, ultimaConsulta: /* @__PURE__ */ new Set() };
+    let blqDaConsulta = null;
     const blq = (k) => {
       ESTB.toques++;
       ESTB.ultimaConsulta.add(k);
-      let B = cacheBlq.get(k);
+      let B = blqDaConsulta?.get(k) || cacheBlq.get(k);
       if (!B) {
         ESTB.leituras++;
         B = frio.ler("blq", k);
         if (cacheBlq.size >= 8) cacheBlq.delete(cacheBlq.keys().next().value);
         cacheBlq.set(k, B);
       }
+      blqDaConsulta?.set(k, B);
       return B;
     };
     const instalarStub = (i, k, p, ord) => {
@@ -20950,7 +21028,15 @@ N11.extincao 0.5: sumir desaparecer
       }
       return s;
     }
-    function recuperar(dono2, contexto = {}, { limite = 5, pesos: pesosR = pesos, varredura = false } = {}) {
+    function recuperar(dono2, contexto = {}, opc = {}) {
+      blqDaConsulta = /* @__PURE__ */ new Map();
+      try {
+        return recuperar0(dono2, contexto, opc);
+      } finally {
+        blqDaConsulta = null;
+      }
+    }
+    function recuperar0(dono2, contexto = {}, { limite = 5, pesos: pesosR = pesos, varredura = false } = {}) {
       consultar(dono2);
       ESTB.ultimaConsulta.clear();
       const cap6 = contexto.cap ?? trabalho.cap;
@@ -22147,7 +22233,7 @@ N11.extincao 0.5: sumir desaparecer
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.27.0";
+  var VERSAO_CHECKPOINT = "4.28.0";
   var POS_RX = /(^|[^\p{L}])(sorri\p{L}*|riu|ria|riam|rindo|risada\p{L}*|alegr\p{L}*|feliz\p{L}*|content\p{L}*|aliviad\p{L}*|achou graça|quase riu|satisfeit\p{L}*|animad\p{L}*)(?![\p{L}])/iu;
   var NEG_RX = /(^|[^\p{L}])(chor\p{L}*|lágrima\p{L}*|desesper\p{L}*|trist\p{L}*|apavor\p{L}*|angústia|amargur\p{L}*)(?![\p{L}])/iu;
   var DOR_FERIDO = ["O ombro ainda latejava a cada movimento mais brusco.", "O ferimento repuxava quando ele esquecia e esticava o braço.", "Cada passo lembrava a luta: o corpo ainda não tinha perdoado.", "Doía para respirar fundo, e ele respirava raso de propósito.", "O curativo estava úmido de novo; ele fingiu não perceber."];
@@ -24918,6 +25004,8 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
     }
     const saida = { universo: U.nome, universoId: U.id, versaoPacote: U.versao, multiverso, canone, aprendizado, criatividade, observabilidade, nucleo, memoria, agentes, narrativa, linguagem, critica, rede, metas, capitulos, registro, estado: estado2, objetivos, afeto, mundo: mundo2, narrador, arco, continuidade, personagens: aliases, palavras: capitulos.reduce((s, c) => s + c.palavras, 0) };
     Object.defineProperty(saida, "nucleoAPI", { value: NUC, enumerable: false });
+    Object.defineProperty(saida, "perguntar", { value: (id) => GC.perguntas(id, { cascata: CAS }), enumerable: false });
+    Object.defineProperty(saida, "grafoCausal", { value: GC, enumerable: false });
     Object.defineProperty(saida, "memoriaAPI", { value: MEM, enumerable: false });
     Object.defineProperty(saida, "agentesAPI", { value: AG2, enumerable: false });
     Object.defineProperty(saida, "persistir", { value: async () => {

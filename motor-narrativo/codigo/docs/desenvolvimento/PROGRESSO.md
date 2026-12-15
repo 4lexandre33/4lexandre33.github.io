@@ -2,6 +2,24 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 28 · 2026-12-15 · v4.28.0 · P06-C (grafo causal completo) e P02-F-01 (Top-K com memória no frio)
+
+**P06-C-01 — ligações tipadas (seção 57):** além dos tipos que já existiam (causa, motivação, condição necessária e suficiente, consequência, explicativa, correlação e coincidência), entram:
+- **dependência:** retirar ← guardar, devolver ← emprestar, apagar ← acender, fechar ← abrir, equipar ← pegar;
+- **evidência:** o evento citado como prova;
+- **intenção:** o personagem escolheu e agiu na mesma cena;
+- **antecedência:** é uma consulta sobre a ordem do histórico, sem aresta.
+
+Coincidência e correlação continuam fora do "por quê". Na obra de 40 capítulos, o grafo ganha 71 arestas de intenção e 3 de dependência; o texto e as críticas saem idênticos.
+
+**P06-C-02 — as sete perguntas:** `obra.perguntar(id)` (ou `grafo.perguntas(id, { cascata })`) responde por quê, quem, condições, objetivo, mudança, efeitos imediatos e consequências futuras. Os efeitos incluem os que já foram paginados, pelo índice causal da v4.27. As consequências futuras vêm da cascata: aplicadas, agendadas e possíveis pelas regras. Numa obra de 6 capítulos, de 39 acontecimentos importantes, 36 têm causa, 39 têm objetivo, 23 têm efeitos e 2 têm consequência futura.
+
+**P02-F-01 — Top-K com a memória no frio:**
+- **Resultado:** com campos frios, blocos frios e segmentos, a recuperação dá o mesmo Top-K que a varredura completa (3 sementes × 60 consultas).
+- **Leituras:** ficam ≤ K + blocos visitados.
+- **Defeito corrigido:** dentro de uma consulta, o cache de 8 blocos alternava, e o mesmo bloco chegava a ser lido 8 vezes (111 leituras para 13 blocos). Agora cada bloco é lido uma vez por consulta.
+- **Limite que fica:** a primeira consulta de um personagem que estava ocioso reidrata todos os segmentos dele.
+
 ## Incremento 27 · 2026-12-15 · v4.27.0 · P02-C (índices persistentes) e P02-D-02/03 (versão e integridade do checkpoint)
 
 O caminho crítico parou na P03-G-04: a inversão do fluxo não foi adotada. Este incremento fechou o que estava pronto e é pré-requisito de outras fases: a P02-C inteira (que libera a P02-F) e duas das três subtarefas da P02-D. A P02-D-01 depende da P15-C-01, RNG por subsistema, que muda o texto.

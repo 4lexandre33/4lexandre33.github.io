@@ -26,7 +26,7 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-023 | REMOÇÃO DO LIMITE DE 1.000 CAPÍTULOS | P02-G | pendente | não | — |
 | REQ-SEC-024 | ARQUITETURA DE ARMAZENAMENTO HIERÁRQUICO | P02-A, P02-B | concluida, concluida | sim | tests/persistencia/armazenamento.test.js › adaptador de memória cumpre o contrato; tests/persistencia/armazenamento.test.js › adaptador de arquivos cumpre o contrato; tests/persistencia/armazenamento.test.js › lote interrompido é recuperado |
 | REQ-SEC-025 | COMPLEXIDADE ALGORÍTMICA | P02-C | concluida | sim | tests/persistencia/armazenamento.test.js › índices por capítulo e entidade batem com a varredura; tests/persistencia/indices.test.js › índice persistente por entidade consultado sem carregar o histórico |
-| REQ-SEC-026 | CORREÇÃO DA FALHA DE 150 MIL EPISÓDIOS | P02-F | validada | não | tests/propriedades/recuperacao.test.js › dá exatamente o mesmo Top-K da varredura completa (sementes, pesos, filtros e revisões variados); tests/propriedades/recuperacao.test.js › com muitos episódios, pontua uma fração pequena e responde mais rápido que a varredura |
+| REQ-SEC-026 | CORREÇÃO DA FALHA DE 150 MIL EPISÓDIOS | P02-F | concluida | sim | tests/propriedades/recuperacao.test.js › dá exatamente o mesmo Top-K da varredura completa (sementes, pesos, filtros e revisões variados); tests/propriedades/recuperacao.test.js › com muitos episódios, pontua uma fração pequena e responde mais rápido que a varredura; tests/persistencia/recuperacao.test.js › recuperação Top-K com índice em armazenamento paginado |
 | REQ-SEC-027 | CHECKPOINTS REAIS | P02-D, P16-D | validada, pendente | não | tests/persistencia/armazenamento.test.js › checkpoint restaura sem reprocessar; tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores; tests/persistencia/checkpoint.test.js › checkpointer recusa formato, versão e hash errados |
 | REQ-SEC-028 | CORREÇÃO DO SALVAMENTO DE OBRAS PAGINADAS | P02-E | validada | não | tests/adversariais/defeitos-v4.test.js › BUG-014; tests/persistencia/armazenamento.test.js › obra persiste capítulos arquivados e checkpoints |
 | REQ-SEC-029 | TRANSFORMAÇÃO ARQUITETURAL CENTRAL | P03-G | pendente | não | — |
@@ -57,7 +57,7 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-054 | SISTEMA UNIVERSAL DE PROGRESSÃO | P05-I | pendente | não | — |
 | REQ-SEC-055 | PLANEJAMENTO HIERÁRQUICO | P06-A | pendente | não | — |
 | REQ-SEC-056 | ALGORITMOS DE BUSCA E PLANEJAMENTO | P06-A | pendente | não | — |
-| REQ-SEC-057 | GRAFO CAUSAL COMPLETO | P06-C | pendente | não | — |
+| REQ-SEC-057 | GRAFO CAUSAL COMPLETO | P06-C | concluida | sim | tests/integracao/grafo-causal.test.js › tipos de ligação causal (causa, motivação, condição, correlação…); tests/integracao/grafo-causal.test.js › as sete perguntas de um acontecimento respondíveis |
 | REQ-SEC-058 | CONSEQUÊNCIAS EM CASCATA | P06-D | pendente | não | — |
 | REQ-SEC-059 | REPLANEJAMENTO AUTÔNOMO | P06-E | pendente | não | — |
 | REQ-SEC-060 | CENAS FUNCIONAIS | P06-F | pendente | não | — |

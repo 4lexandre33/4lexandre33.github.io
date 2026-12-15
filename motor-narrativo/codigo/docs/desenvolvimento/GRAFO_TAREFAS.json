@@ -920,7 +920,7 @@
       "estimativaComplexidade": 7
     },
     {
-      "estado": "validada",
+      "estado": "concluida",
       "evidencias": [
         {
           "tipo": "teste",
@@ -931,6 +931,11 @@
           "tipo": "teste",
           "ref": "tests/propriedades/recuperacao.test.js › com muitos episódios, pontua uma fração pequena e responde mais rápido que a varredura",
           "data": "2026-12-13"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/persistencia/recuperacao.test.js › recuperação Top-K com índice em armazenamento paginado",
+          "data": "2026-12-15"
         }
       ],
       "id": "P02-F",
@@ -2223,8 +2228,19 @@
       "estimativaComplexidade": 7
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/grafo-causal.test.js › tipos de ligação causal (causa, motivação, condição, correlação…)",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/grafo-causal.test.js › as sete perguntas de um acontecimento respondíveis",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P06-C",
       "fase": "P06",
       "titulo": "Grafo causal completo",
@@ -7082,8 +7098,14 @@
       "estimativaComplexidade": 2
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/persistencia/recuperacao.test.js › recuperação Top-K com índice em armazenamento paginado",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P02-F-01",
       "fase": "P02",
       "titulo": "recuperação Top-K com índice em armazenamento paginado",
@@ -7115,7 +7137,8 @@
       ],
       "migracao": "formato persistido muda: subir VERSAO_CHECKPOINT e recusar ou migrar o antigo com mensagem clara",
       "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
-      "estimativaComplexidade": 3
+      "estimativaComplexidade": 3,
+      "notas": "v4.28: teste com campos frios, blocos frios e segmentos (3 sementes × 60 consultas): Top-K igual à varredura; leituras ≤ K + blocos visitados (blocos frios abertos + segmentos reidratados). Corrigido: dentro de uma consulta o cache de 8 blocos alternava e o mesmo bloco era lido até 8 vezes (111 leituras para 13 blocos); agora cada bloco é lido uma vez por consulta. Limite que fica: a primeira consulta de quem estava ocioso reidrata todos os segmentos dele (contados como blocos visitados)."
     },
     {
       "estado": "pendente",
@@ -10653,8 +10676,14 @@
       "estimativaComplexidade": 3
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/grafo-causal.test.js › tipos de ligação causal (causa, motivação, condição, correlação…)",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P06-C-01",
       "fase": "P06",
       "titulo": "tipos de ligação causal (causa, motivação, condição, correlação…)",
@@ -10686,11 +10715,18 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 3
+      "estimativaComplexidade": 3,
+      "notas": "v4.28: tipos novos além dos de v4 (causa, motivação, condições necessária e suficiente, consequência, explicativa, correlação, coincidência): dependência (retirar ← guardar, devolver ← emprestar, apagar ← acender, fechar ← abrir, equipar ← pegar), evidência (evento citado como prova), intenção (escolheu e agiu na mesma cena) e antecedência (consulta, sem aresta). Coincidência e correlação ficam fora de porQue e de caminho. Na obra (40 caps): +71 arestas de intenção e +3 de dependência; texto idêntico, críticas iguais."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/grafo-causal.test.js › as sete perguntas de um acontecimento respondíveis",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P06-C-02",
       "fase": "P06",
       "titulo": "as sete perguntas de um acontecimento respondíveis",
@@ -10722,7 +10758,8 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 3
+      "estimativaComplexidade": 3,
+      "notas": "v4.28: grafo.perguntas(id) e obra.perguntar(id): por quê, quem, condições, objetivo, mudança (efeitos no mundo), efeitos imediatos (inclui os paginados, pelo índice causal) e consequências futuras (cascata: aplicadas, agendadas e possíveis pelas regras). Obra de 6 caps: 39 acontecimentos importantes, 36 com causa, 39 com objetivo, 23 com efeitos, 2 com consequência futura."
     },
     {
       "estado": "pendente",
