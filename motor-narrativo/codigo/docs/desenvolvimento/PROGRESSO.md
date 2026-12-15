@@ -2,6 +2,24 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 36 · 2026-12-15 · v4.36.0 · P05-G: agentes coletivos
+
+- **P05-G-01:** a organização vive no núcleo e só muda por eventos (`engine/src/coletivos.js`).
+  - Tem um líder, membros com posto e peso, um conselho e uma regra de decisão própria: decide o líder, decide o voto ponderado ou decide o conselho, com o líder desempatando.
+  - Com as mesmas opiniões, as três regras dão resultados diferentes: "não" no voto (3 a 4), "não" pelo líder e "sim" pelo conselho (2 a 0).
+  - Cada decisão vira um evento com os votos, e refazer o histórico reconstrói a organização igual.
+- **P05-G-02:**
+  - **Recursos:** um membro só contribui se tiver saldo. O dinheiro sai dele e entra no caixa, e a soma de membros e caixa se conserva.
+  - **Gasto:** só se o caixa cobrir.
+  - **Território e reputação:** são ganhos e perdidos por eventos.
+  - **Recusas:** o núcleo recusa o que viola essas regras.
+- **P05-G-03:** membros formam uma facção, com motivo e causas, e derrubam o líder se tiverem mais da metade do peso, sem contar o próprio líder.
+  - Sem esse apoio, a tentativa é recusada e registrada.
+  - A troca de liderança guarda o motivo e as causas (a derrota que levou à facção).
+  - Depois da troca, quem desempata o conselho é a nova líder.
+
+**Limite:** a geração da obra ainda não usa esses operadores. Ligar isso muda o texto e precisa de A/B. A obra sai idêntica à da v4.35.
+
 ## Incremento 35 · 2026-12-15 · v4.35.0 · P16-F: memória longínqua (seção 129)
 
 **O cenário:** são 100.010 capítulos no núcleo, na memória e no frio, com janela de 6 capítulos. Não há prosa: nessa escala ela não cabe na suíte. Os marcos:

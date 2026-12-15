@@ -2071,8 +2071,24 @@
       "estimativaComplexidade": 7
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/coletivos.test.js › agente coletivo com liderança, membros e hierarquia",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/coletivos.test.js › recursos, territórios e reputação do coletivo",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/coletivos.test.js › divergência interna e troca de liderança",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P05-G",
       "fase": "P05",
       "titulo": "Agentes coletivos",
@@ -10360,8 +10376,14 @@
       "estimativaComplexidade": 2
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/coletivos.test.js › agente coletivo com liderança, membros e hierarquia",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P05-G-01",
       "fase": "P05",
       "titulo": "agente coletivo com liderança, membros e hierarquia",
@@ -10390,11 +10412,18 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 4
+      "estimativaComplexidade": 4,
+      "notas": "v4.36: engine/src/coletivos.js — organização no núcleo (E.orgs, só por evento): líder, membros com posto e peso (líder 2, conselheiro 1,5, membro 1), conselho e regra de decisão própria: líder, voto ponderado ou conselho (empate: o líder). decidirColetivo emite decisao_coletiva com os votos. Teste: as mesmas opiniões dão não (voto 3 × 4), não (líder) e sim (conselho 2 × 0); o histórico reconstrói a organização igual."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/coletivos.test.js › recursos, territórios e reputação do coletivo",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P05-G-02",
       "fase": "P05",
       "titulo": "recursos, territórios e reputação do coletivo",
@@ -10425,11 +10454,18 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 3
+      "estimativaComplexidade": 3,
+      "notas": "v4.36: contribuir (só membro e com saldo; tira do membro e põe no caixa: a soma membros + caixa se conserva), gastar_recurso (só com caixa), conquistar/perder território, reputação — tudo evento; o que viola é recusado pelo núcleo (condições duras membro, saldo, caixa)."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/coletivos.test.js › divergência interna e troca de liderança",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P05-G-03",
       "fase": "P05",
       "titulo": "divergência interna e troca de liderança",
@@ -10459,7 +10495,8 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 3
+      "estimativaComplexidade": 3,
+      "notas": "v4.36: formar_faccao (com motivo e causas), aderir_faccao, derrubar_lider — exige mais da metade do peso dos membros (sem contar o líder); sem isso, recusado e registrado. A troca guarda motivo e causas (a derrota que levou à facção) e quem decide o desempate passa a ser a nova líder. A geração da obra ainda não emite esses operadores; ligar muda o texto e precisa de A/B."
     },
     {
       "estado": "pendente",

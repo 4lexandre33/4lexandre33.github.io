@@ -1,4 +1,5 @@
 import { exporEstado } from './serializacao.js';
+import { aplicarColetivo, ACOES_COLETIVAS, checarColetivo } from './coletivos.js';
 import { aplicarEspacoTempo, ACOES_ESPACO_TEMPO, prazosVencidos, dentroDe as dentroDeET, rota as rotaET, perceptores as perceptoresET } from './espaco-tempo.js';
 /**
  * Fase 2 da especificação v4 · núcleo semântico.
@@ -75,8 +76,8 @@ export const ACOES = {
   ganhar_influencia: { pre: [], efe: [{ tipo: 'incrementa', sujeito: '$paciente', objeto: 'influencia', valor: '$valor' }] },
 };
 /** Tipos de condição que o núcleo sabe checar; um operador registrado só pode usar estes. */
-export const CONDICOES = new Set(['vivo', 'ferido', 'livre_ou_dono', 'existe', 'cabe', 'portador', 'estado_igual', 'minimo', 'sabe', 'no_lugar', 'nao_ferido', 'maximo', 'lei']); // v4.8 · P03-B: condições declarativas (v4.10: maximo)
-export const EFEITOS = new Set(['esta_em', 'dono', 'estado', 'fisico', 'sabe', 'cre', 'revisa', 'refuta', 'relacao', 'objetivo', 'tentou', 'contido', 'proprietario', 'devolve', 'destruido', 'incrementa', 'tempo_corpo', 'et', 'segredo', 'habilidade', 'ensino']);
+export const CONDICOES = new Set(['vivo', 'ferido', 'livre_ou_dono', 'existe', 'cabe', 'portador', 'estado_igual', 'minimo', 'sabe', 'no_lugar', 'nao_ferido', 'maximo', 'lei', 'membro', 'caixa', 'apoio_faccao', 'saldo']); // v4.8 · P03-B: condições declarativas (v4.10: maximo)
+export const EFEITOS = new Set(['esta_em', 'dono', 'estado', 'fisico', 'sabe', 'cre', 'revisa', 'refuta', 'relacao', 'objetivo', 'tentou', 'contido', 'proprietario', 'devolve', 'destruido', 'incrementa', 'tempo_corpo', 'et', 'segredo', 'habilidade', 'ensino', 'org']);
 
 const congelar = (o) => { if (o && typeof o === 'object' && !Object.isFrozen(o)) { Object.freeze(o); for (const v of Object.values(o)) congelar(v); } return o; };
 // v4.22 · P04-D-01: todo saber do núcleo nasce com proveniência — fonte (quem contou; null = o próprio), evidência (o evento),
@@ -151,7 +152,8 @@ export function aplicarEvento(E, ev) {
       // v4.10 · P03-D-02: o corpo no tempo — fome e sono sobem com as horas; ferimento grave cura um grau por dia de repouso
       case 'tempo_corpo': { const x = (E.estado[s] ||= {}); const h = Number(f.valor) || 0; if (!f.rotina) { x.fome = (Number(x.fome) || 0) + h; x.sono = (Number(x.sono) || 0) + h; } /* rotina: comeu e dormiu como de costume (simulação agregada fora de cena) */
         if (x.gravidade > 0) { x.recuperacao = (Number(x.recuperacao) || 0) + h; while (x.recuperacao >= 24 && x.gravidade > 0) { x.recuperacao -= 24; x.gravidade--; } if (x.gravidade === 0) { delete x.recuperacao; if (E.fisico[s]?.ferido) E.fisico[s].ferido = false; } } break; }
-      case 'et': aplicarEspacoTempo(E, o, ev.papeis || {}); break; // v4.24 · P03-E: espaço e tempo
+      case 'et': aplicarEspacoTempo(E, o, ev.papeis || {}); break;
+      case 'org': aplicarColetivo(E, o, ev.papeis || {}, ev); break; // v4.36 · P05-G // v4.24 · P03-E: espaço e tempo
       case 'incrementa': { const x = (E.estado[s] ||= {}); x[o] = (Number(x[o]) || 0) + (Number(f.valor) || 0) * (f.fator ?? 1); break; } // v4.8 · P03-B: atributo numérico (domínio, recurso, reputação)
       case 'fisico': (E.fisico[s] ||= { vivo: true, ferido: false })[o] = f.valor; if (o === 'vivo' && f.valor === false) for (const [k, v] of Object.entries(E.posse)) if (v === s) delete E.posse[k]; break; // inferência: quem morre deixa de possuir
       case 'sabe': if (!(E.saber[o] ||= []).includes(s)) { E.saber[o].push(s); proveniencia(E, s, o, ev); } break;
@@ -197,9 +199,9 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
   const snapshots = [{ seq: 0, E: structuredClone(E) }];
   const relacoes = new Map(); // v4.4 · BUG-031: nº da relação → relação (as encerradas há muito saem da memória)
   const idxS = new Map(), idxP = new Map(), idxO = new Map(); const abertaPor = new Map();
-  const DURAS = new Set(['vivo', 'ferido', 'existe', 'portador', 'cabe', 'lei']); // v4.10: lei do universo também é impossibilidade // impossibilidades físicas (posse alheia continua aviso)
+  const DURAS = new Set(['vivo', 'ferido', 'existe', 'portador', 'cabe', 'lei', 'membro', 'caixa', 'apoio_faccao', 'saldo']); // v4.36: coletivos // v4.10: lei do universo também é impossibilidade // impossibilidades físicas (posse alheia continua aviso)
   const violacoes = []; const rejeitados = []; const AUD = { violacoes: 0, rejeitados: 0, porTipo: {}, exemplos: [] }; const entidadesFora = new Map(); // id → nome das entidades arquivadas (objetivos encerrados) // v4.12 · BUG-031: o que já saiu da RAM (contagens e os primeiros exemplos) // tentativas recusadas pela autoridade do núcleo (não entram no histórico)
-  const ops = new Map(Object.entries({ ...ACOES, ...ACOES_ESPACO_TEMPO })); // operadores conhecidos desta obra (BUG-009); v4.24: espaço e tempo
+  const ops = new Map(Object.entries({ ...ACOES, ...ACOES_ESPACO_TEMPO, ...ACOES_COLETIVAS })); // operadores conhecidos desta obra (BUG-009); v4.24: espaço e tempo
   let entTx = []; // entidades criadas pela transação aberta (BUG-005: descartar apaga)
   const LEITURA = { set() { throw new TypeError('histórico do núcleo é somente leitura'); }, deleteProperty() { throw new TypeError('histórico do núcleo é somente leitura'); }, defineProperty() { throw new TypeError('histórico do núcleo é somente leitura'); } };
   let instanteAtual = { cap: 0, cena: 0, dia: 0, m: 0 };
@@ -265,6 +267,7 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
       case 'cabe': { /* v4.17 · P16-A inv. 15: nada cabe dentro de si mesmo nem dentro do que está dentro dele */ for (let r = o, k = 0; r != null && k < 64; r = E.contido[r], k++) if (r === s) return false; const cap = entidades.get(o)?.capacidade; if (cap == null) return true; let n = 0; for (const [, r] of Object.entries(E.contido)) if (r === o) n++; for (const ev of pend) for (const x of ev.efeitos) if (x.tipo === 'contido' && x.objeto === o) n++; return n < cap; }
       // v4.8 · P03-B: condições declarativas da linguagem de ações (brandas: viram violação registrada, não recusa)
       case 'estado_igual': return estadoTx(s)[o] === c.valor;
+      case 'membro': case 'caixa': case 'apoio_faccao': case 'saldo': return checarColetivo(E, c.tipo, s, o, resolver(c.valor, papeis)); // v4.36 · P05-G
       case 'lei': return false; // v4.10 · P03-D-06: o universo proíbe o operador (a lei vem do pacote)
       case 'maximo': return (Number(estadoTx(s)[o]) || 0) <= Number(resolver(c.valor, papeis)); // v4.10 · P03-D-02: fome, sono… abaixo do limite
       case 'minimo': return (Number(estadoTx(s)[o]) || 0) >= Number(resolver(c.valor, papeis)); // v4.10: o mínimo pode vir de um papel ($custo)

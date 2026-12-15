@@ -748,6 +748,7 @@ export { criarNarrativa, buscarOrdem, pontuarSequencia, alvoTensao, PRECEDE, TEN
 export { criarGrafoCausal, criarCascata, TIPOS_LIGACAO, DIMENSOES as DIMENSOES_CONSEQUENCIA } from './causal.js';
 export { resumirEventos, resumirCapitulo, consolidar, consolidarObra } from './consolidacao.js';
 export { criarMemoriaDoLeitor, unidadesDaFrase, analisarLeitor } from './memoria-leitor.js';
+export { decidirColetivo, organizacao, apoioDaFaccao, PESO_POSTO, ACOES_COLETIVAS } from './coletivos.js';
 export { criarRecuperacaoHibrida, expandir as expandirConsulta, mrr as mrrRecuperacao, calibrarPesos, PESOS_HIBRIDOS } from './recuperacao-hibrida.js';
 export { conjugar as conjugarPB, conjAntigo, plural, feminino, concordarAdj, contrairPrep, artigo as artigoPB, lematizar, trocarPessoa, registrarLemas, TEMPOS_VERBAIS } from './morfologia.js';
 export * as SX from './sintaxe.js';

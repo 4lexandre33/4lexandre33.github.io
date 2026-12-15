@@ -52,7 +52,7 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-049 | SISTEMA EMOCIONAL MULTITEMPORAL | P05-D | pendente | não | — |
 | REQ-SEC-050 | TEORIA DA MENTE | P05-E | pendente | não | — |
 | REQ-SEC-051 | RELACIONAMENTOS PROFUNDOS | P05-F | pendente | não | — |
-| REQ-SEC-052 | AGENTES COLETIVOS | P05-G | pendente | não | — |
+| REQ-SEC-052 | AGENTES COLETIVOS | P05-G | concluida | sim | tests/integracao/coletivos.test.js › agente coletivo com liderança, membros e hierarquia; tests/integracao/coletivos.test.js › recursos, territórios e reputação do coletivo; tests/integracao/coletivos.test.js › divergência interna e troca de liderança |
 | REQ-SEC-053 | SIMULAÇÃO FORA DE CENA | P05-H | pendente | não | — |
 | REQ-SEC-054 | SISTEMA UNIVERSAL DE PROGRESSÃO | P05-I | concluida | sim | tests/integracao/progressao.test.js › cadeia de aquisição rastreável por habilidade; tests/integracao/progressao.test.js › ensino, prática, esquecimento e transferência; tests/integracao/progressao.test.js › progressão econômica, social e política |
 | REQ-SEC-055 | PLANEJAMENTO HIERÁRQUICO | P06-A | pendente | não | — |

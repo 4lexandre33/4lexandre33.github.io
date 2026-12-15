@@ -13,7 +13,7 @@
 import { CONDICOES, EFEITOS, ESTADOS_ACAO } from './nucleo.js';
 
 export const CLASSES_ENTIDADE = new Set(['personagem', 'lugar', 'objeto', 'objetivo', 'fato', 'grupo', 'conceito']);
-export const PAPEIS_TEMATICOS = new Set(['habilidade', 'intensidade', 'posto', 'dimensao', 'agente', 'paciente', 'tema', 'destinatario', 'objeto', 'recipiente', 'local', 'origem', 'destino', 'instrumento', 'fato', 'falso', 'objetivo', 'resultado', 'estado', 'delta', 'valor', 'papel', 'campo', 'alvo', 'quem', 'de', 'para', 'motivo', 'descricao', 'forca', 'tipo', 'escolhida', 'descartada', 'atributo', 'custo', 'preco', 'horas', 'grau', 'evidencia', 'recurso', 'dia']); // v4.10: papéis da linguagem de ações
+export const PAPEIS_TEMATICOS = new Set(['organizacao', 'regra', 'proposta', 'habilidade', 'intensidade', 'posto', 'dimensao', 'agente', 'paciente', 'tema', 'destinatario', 'objeto', 'recipiente', 'local', 'origem', 'destino', 'instrumento', 'fato', 'falso', 'objetivo', 'resultado', 'estado', 'delta', 'valor', 'papel', 'campo', 'alvo', 'quem', 'de', 'para', 'motivo', 'descricao', 'forca', 'tipo', 'escolhida', 'descartada', 'atributo', 'custo', 'preco', 'horas', 'grau', 'evidencia', 'recurso', 'dia']); // v4.10: papéis da linguagem de ações
 export const MODALIDADES = new Set(['fato', 'crenca', 'falso', 'refutado', 'possivel', 'hipotese']);
 const RX_ENT = /^ent_\d{5,}$/; const RX_EV = /^ev_\d{6,}$/;
 

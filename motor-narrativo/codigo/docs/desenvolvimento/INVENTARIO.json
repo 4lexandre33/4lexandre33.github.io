@@ -1,11 +1,11 @@
 {
- "gerado": "2026-12-15T18:29:16.508Z",
+ "gerado": "2026-12-15T19:21:49.083Z",
  "totais": {
-  "modulos": 89,
-  "linhas": 20401,
-  "kb": 1742,
+  "modulos": 90,
+  "linhas": 20506,
+  "kb": 1751,
   "obraKB": 220.2,
-  "naGeracao": 52,
+  "naGeracao": 53,
   "foraDaGeracao": [
    "analiseobra.js",
    "armazenamento.js",
@@ -335,6 +335,20 @@
    "responsabilidade": "Classes de palavras e papel semântico de cada palavra na narração.",
    "mencoesTeste": 1,
    "naGeracao": false,
+   "exposto": true
+  },
+  "coletivos.js": {
+   "linhas": 101,
+   "kb": 8.5,
+   "exportacoes": 7,
+   "imports": [],
+   "importadoPor": [
+    "index.js",
+    "nucleo.js"
+   ],
+   "responsabilidade": "Motor narrativo — v4.36 · P05-G: agentes coletivos (organizações, clãs, conselhos, facções).",
+   "mencoesTeste": 0,
+   "naGeracao": true,
    "exposto": true
   },
   "combinacoes.js": {
@@ -790,8 +804,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 784,
-   "kb": 43.3,
+   "linhas": 785,
+   "kb": 43.4,
    "exportacoes": 9,
    "imports": [
     "intencoes.js",
@@ -863,6 +877,7 @@
     "causal.js",
     "consolidacao.js",
     "memoria-leitor.js",
+    "coletivos.js",
     "recuperacao-hibrida.js",
     "morfologia.js",
     "sintaxe.js",
@@ -1177,11 +1192,12 @@
    "exposto": true
   },
   "nucleo.js": {
-   "linhas": 507,
-   "kb": 63.4,
+   "linhas": 510,
+   "kb": 63.8,
    "exportacoes": 16,
    "imports": [
     "serializacao.js",
+    "coletivos.js",
     "espaco-tempo.js"
    ],
    "importadoPor": [

@@ -178,7 +178,7 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P05-D | Emoções multitemporais (OCC/Scherer) | P1 | 8 | pendente | P05-C, P05-D-01, P05-D-02, P05-D-03 | — |
 | P05-E | Teoria da mente configurável | P1 | 8 | pendente | P04-D, P05-C, P05-E-01, P05-E-02, P05-E-03 | — |
 | P05-F | Relacionamentos com causa rastreável | P1 | 7 | pendente | P05-D, P05-E, P05-F-01, P05-F-02, P05-F-03 | — |
-| P05-G | Agentes coletivos | P1 | 10 | pendente | P05-A, P05-G-01, P05-G-02, P05-G-03 | — |
+| P05-G | Agentes coletivos | P1 | 10 | concluida | P05-A, P05-G-01, P05-G-02, P05-G-03 | tests/integracao/coletivos.test.js › agente coletivo com liderança, membros e hierarquia; tests/integracao/coletivos.test.js › recursos, territórios e reputação do coletivo; tests/integracao/coletivos.test.js › divergência interna e troca de liderança |
 | P05-H | Simulação fora de cena com agendamento | P1 | 8 | pendente | P05-G, P05-H-01, P05-H-02, P05-H-03 | — |
 | P05-I | Progressão universal de habilidades | P1 | 8 | concluida | P05-B, P05-I-01, P05-I-02, P05-I-03 | tests/integracao/progressao.test.js › cadeia de aquisição rastreável por habilidade; tests/integracao/progressao.test.js › ensino, prática, esquecimento e transferência; tests/integracao/progressao.test.js › progressão econômica, social e política |
 | P05-A-01 | ciclo BDI completo por agente | P1 | 4 | concluida | P04-D | tests/integracao/bdi.test.js › cada ciclo registra perceber → crenças → desejos → intenção → plano → ação → observação |
@@ -200,9 +200,9 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P05-F-01 | dimensões relacionais completas (afeto a reputação) | P1 | 3 | pendente | P05-D, P05-E | — |
 | P05-F-02 | percepção da relação diferente da realidade | P1 | 2 | pendente | P05-D, P05-E, P05-F-01 | — |
 | P05-F-03 | eventos transformadores e evolução gradual | P1 | 2 | pendente | P05-D, P05-E, P05-F-02 | — |
-| P05-G-01 | agente coletivo com liderança, membros e hierarquia | P1 | 4 | pendente | P05-A | — |
-| P05-G-02 | recursos, territórios e reputação do coletivo | P1 | 3 | pendente | P05-A, P05-G-01 | — |
-| P05-G-03 | divergência interna e troca de liderança | P1 | 3 | pendente | P05-A, P05-G-02 | — |
+| P05-G-01 | agente coletivo com liderança, membros e hierarquia | P1 | 4 | concluida | P05-A | tests/integracao/coletivos.test.js › agente coletivo com liderança, membros e hierarquia |
+| P05-G-02 | recursos, territórios e reputação do coletivo | P1 | 3 | concluida | P05-A, P05-G-01 | tests/integracao/coletivos.test.js › recursos, territórios e reputação do coletivo |
+| P05-G-03 | divergência interna e troca de liderança | P1 | 3 | concluida | P05-A, P05-G-02 | tests/integracao/coletivos.test.js › divergência interna e troca de liderança |
 | P05-H-01 | fila de acontecimentos agendados fora de cena | P1 | 3 | pendente | P05-G | — |
 | P05-H-02 | simulação agregada de populações | P1 | 3 | pendente | P05-G, P05-H-01 | — |
 | P05-H-03 | reativação coerente de entidades | P1 | 2 | pendente | P05-G, P05-H-02 | — |
@@ -577,21 +577,6 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
   - aceita quando: traição muda confiança de uma vez; convivência muda devagar
   - teste: `tests/integracao/relacoes.test.js › eventos transformadores e evolução gradual`
   - depende de: P05-D, P05-E, P05-F-02
-
-## P05-G · Agentes coletivos
-
-- **P05-G-01** agente coletivo com liderança, membros e hierarquia _(pendente, P1, complexidade 4)_
-  - aceita quando: organização decide por regra própria (líder, voto, conselho)
-  - teste: `tests/integracao/coletivos.test.js › agente coletivo com liderança, membros e hierarquia`
-  - depende de: P05-A
-- **P05-G-02** recursos, territórios e reputação do coletivo _(pendente, P1, complexidade 3)_
-  - aceita quando: operadores de organização mudam esses estados; soma coerente com membros
-  - teste: `tests/integracao/coletivos.test.js › recursos, territórios e reputação do coletivo`
-  - depende de: P05-A, P05-G-01
-- **P05-G-03** divergência interna e troca de liderança _(pendente, P1, complexidade 3)_
-  - aceita quando: facção interna pode derrubar o líder com causa registrada
-  - teste: `tests/integracao/coletivos.test.js › divergência interna e troca de liderança`
-  - depende de: P05-A, P05-G-02
 
 ## P05-H · Simulação fora de cena com agendamento
 

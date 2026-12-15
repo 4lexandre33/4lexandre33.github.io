@@ -147,7 +147,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | P05-D | Emoções multitemporais (OCC/Scherer) | parcial | pendente |
 | P05-E | Teoria da mente configurável | parcial | pendente |
 | P05-F | Relacionamentos com causa rastreável | parcial | pendente |
-| P05-G | Agentes coletivos | inexistente | pendente |
+| P05-G | Agentes coletivos | inexistente | concluida |
 | P05-H | Simulação fora de cena com agendamento | parcial | pendente |
 | P05-I | Progressão universal de habilidades | superficial | concluida |
 | P06-A | HTN hierárquico com horizonte móvel | parcial | pendente |

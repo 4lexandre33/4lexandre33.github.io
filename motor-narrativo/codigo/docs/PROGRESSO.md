@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-15 · v4.36.0 · Especificação mestra v6, incremento 36 (agentes coletivos)
+
+Clãs, conselhos e organizações agora existem como agentes. Cada um tem líder, membros, hierarquia e um jeito próprio de decidir: pelo líder, por voto ou pelo conselho. Também têm caixa, territórios e reputação. Uma facção interna pode derrubar o líder se tiver apoio, e o motivo fica registrado.
+
 ## 2026-12-15 · v4.35.0 · Especificação mestra v6, incremento 35 (memória longínqua)
 
 O motor agora passa no teste de memória longínqua: uma promessa do capítulo 1 é lembrada e cumprida no 50.000, e uma decisão no 99.999 depende de um segredo descoberto no 500 e de uma habilidade perdida no 1.000. As consequências dessa decisão continuam valendo depois do 100.000. Para caber nisso, o arquivo de memória fria ficou bem mais rápido em obras enormes: 100 mil capítulos passaram de 200 para 14 segundos.

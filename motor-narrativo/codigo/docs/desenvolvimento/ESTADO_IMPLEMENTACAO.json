@@ -1,14 +1,14 @@
 {
- "gerado": "2026-12-15T18:31:18.315Z",
+ "gerado": "2026-12-15T19:10:00.301Z",
  "requisitos": 194,
- "requisitosSatisfeitos": 82,
- "progressoPorRequisitos": 42.3,
+ "requisitosSatisfeitos": 83,
+ "progressoPorRequisitos": 42.8,
  "tarefas": 361,
- "concluidas": 145,
+ "concluidas": 149,
  "porEstado": {
-  "concluida": 145,
+  "concluida": 149,
   "validada": 2,
-  "pendente": 208,
+  "pendente": 204,
   "implementada": 5,
   "em_implementacao": 1
  },
@@ -40,8 +40,8 @@
   },
   "P05": {
    "total": 37,
-   "concluidas": 13,
-   "avancadas": 13
+   "concluidas": 17,
+   "avancadas": 17
   },
   "P06": {
    "total": 20,

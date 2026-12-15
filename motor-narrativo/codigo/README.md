@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.36 · Agentes coletivos (especificação mestra v6, incremento 36)
+
+- Ações `fundar_organizacao`, `admitir_membro`, `nomear_conselheiro`, `deixar_organizacao`, `contribuir`, `gastar_recurso`, `conquistar_territorio`, `perder_territorio`, `reputacao_organizacao`, `formar_faccao`, `aderir_faccao`, `derrubar_lider`; `decidirColetivo`, `organizacao`, `apoioDaFaccao`.
+
 ## v4.35 · Memória longínqua (especificação mestra v6, incremento 35)
 
 - `tests/longa-duracao/memoria-longinqua.test.js`: o cenário da seção 129 em 100.010 capítulos.
