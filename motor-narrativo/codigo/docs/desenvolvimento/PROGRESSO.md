@@ -2,6 +2,19 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 21 · 2026-12-14 · v4.21.0 · BUG-031 e P02-B concluídas; P04-A: as 15 camadas de memória com contrato
+
+**BUG-031 concluída.** Com a concordância do autor da especificação, o teste adversarial da macro passou a medir o defeito que ela descreve: o crescimento contínuo, (ck[300] − ck[150]) / 150 < 3 KB com o frio em arquivo. Antes media a razão entre os checkpoints 12 e 6, que reflete o aquecimento do começo da obra. Passa. Com isso, a **P02-B** (banco persistente) também está concluída, e o caminho crítico anda para a P04.
+
+**P04-A · memória hierárquica (seção 37)** — sem mudar a obra (texto, resumos e retomada idênticos em 120 capítulos):
+- **Contratos das 15 camadas** (`engine/src/memoria-contratos.js`): para cada uma, função, retenção (política, capacidade, decaimento), recuperação (mecanismo, custo), contrato (fonte no motor, forma da saída, garantias) e um estado honesto. A camada autoral fica *parcial*: o plano do narrador está espalhado entre saga e preparações. O validador recusa camada incompleta, e `conferirCamadas` confere a saída real de `MEM.camadas()` numa obra; agora ela devolve as 15.
+- **Trabalho e curto prazo separados da episódica**: foco por personagem com capacidade 4, ativação que cai pela metade a cada cena e sai abaixo de 0,15. Recebe o que se viveu e o que se acabou de lembrar. O curto prazo guarda os 8 últimos eventos e sai com mais de um capítulo.
+- **Prospectiva**: intenção com gatilho (lugar, pessoa, tema) e prazo. Dispara só no contexto certo, não envelhece antes do prazo e vence depois.
+- **Procedural**: prática por operador; domínio n/(n+4) que cai devagar (metade em 120 capítulos); `custoDoOperador` reduz a energia até a metade.
+- **Esquecimento psicológico**: o personagem deixa de recuperar o episódio, mas o núcleo, o frio e a consulta explícita mantêm o fato.
+
+**Falta na P04-A:** integrar à geração (as intenções e o custo procedural ainda não mudam escolhas). Fica *implementada* até essa integração passar por A/B.
+
 ## Incremento 20 · 2026-12-14 · v4.20.0 · BUG-031-07 e BUG-031-09: inventários e blocos de memória no frio — todas as subtarefas da BUG-031 concluídas
 
 **Resultado:** (ck[300] − ck[150]) / 150 = **2,39 KB/cap** (custo) e **2,15** (outra). Obra, resumos e retomadas (capítulos 120, 130, 140) idênticos aos da v4.19 em 150 capítulos.

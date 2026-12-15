@@ -56,3 +56,5 @@
 53. **Critério por estrutura não conta a tabela de textos** (v4.19): com o texto repetido na tabela `$S` da raiz, cada estrutura fica menor do que ocupa de fato; o critério total (ck[300] − ck[150]) conta tudo, e a tabela é registrada à parte (0,11 KB/cap).
 54. **Só vai para o frio o que ninguém mais referencia** (v4.20): no inventário frio entram apenas coisas sem identidade no núcleo, sem dono e não plantadas. Assim não é preciso trocar as chaves por identidade de objeto do núcleo, e a volta não cria duplicatas.
 55. **Objeto de acessores no lugar do episódio frio** (v4.20): o resto da memória continua lendo `eps[i].campo`, e o acessor busca o bloco no frio. O checkpoint guarda só a forma do bloco e reinstala os acessores ao retomar.
+56. **Critério da BUG-031 trocado com o autor** (v4.21): o teste adversarial mede o crescimento contínuo (150 → 300) e não a razão 12/6, que media o aquecimento do começo da obra.
+57. **Camada de memória com estado declarado** (v4.21): cada contrato diz se a camada está implementada ou parcial e qual é a lacuna. Uma camada nova entra primeiro sem mudar a obra e só depois é integrada à geração, com A/B.

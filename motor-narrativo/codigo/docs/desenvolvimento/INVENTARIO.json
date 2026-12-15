@@ -1,10 +1,10 @@
 {
- "gerado": "2026-12-15T00:16:27.399Z",
+ "gerado": "2026-12-15T01:11:53.643Z",
  "totais": {
-  "modulos": 82,
-  "linhas": 19126,
-  "kb": 1613,
-  "obraKB": 206.7,
+  "modulos": 83,
+  "linhas": 19300,
+  "kb": 1631,
+  "obraKB": 207.1,
   "naGeracao": 49,
   "foraDaGeracao": [
    "analiseobra.js",
@@ -30,6 +30,7 @@
    "leitorseres.js",
    "lexico-grande.js",
    "lexico.js",
+   "memoria-contratos.js",
    "observabilidade.js",
    "personagens.js",
    "preprocessar.js",
@@ -44,9 +45,9 @@
  },
  "modulos": {
   "acoes.js": {
-   "linhas": 243,
-   "kb": 32.1,
-   "exportacoes": 12,
+   "linhas": 249,
+   "kb": 32.5,
+   "exportacoes": 13,
    "imports": [
     "nucleo.js"
    ],
@@ -743,8 +744,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 775,
-   "kb": 42,
+   "linhas": 776,
+   "kb": 42.1,
    "exportacoes": 8,
    "imports": [
     "intencoes.js",
@@ -837,7 +838,8 @@
     "serializacao.js",
     "obra.js",
     "frio.js",
-    "contratos.js"
+    "contratos.js",
+    "memoria-contratos.js"
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
@@ -965,9 +967,22 @@
    "naGeracao": true,
    "exposto": true
   },
+  "memoria-contratos.js": {
+   "linhas": 127,
+   "kb": 12.4,
+   "exportacoes": 5,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v4.21 · P04-A-01 · contratos das 15 camadas de memória (seção 37 da especificação mestra).",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "memoria.js": {
-   "linhas": 361,
-   "kb": 31.8,
+   "linhas": 401,
+   "kb": 36.7,
    "exportacoes": 9,
    "imports": [
     "serializacao.js"
@@ -1134,7 +1149,7 @@
   },
   "obra.js": {
    "linhas": 1558,
-   "kb": 206.7,
+   "kb": 207.1,
    "exportacoes": 6,
    "imports": [
     "escritor.js",

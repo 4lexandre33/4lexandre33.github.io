@@ -459,6 +459,7 @@ var MotorNarrativo = (() => {
     BEATS: () => BEATS,
     BIBLIOTECA: () => BIBLIOTECA,
     CAMADAS: () => CAMADAS,
+    CAMADAS_MEMORIA: () => CAMADAS_MEMORIA,
     CATALOGOS: () => CATALOGOS,
     CATEGORIAS: () => CATEGORIAS,
     CLASSES: () => CLASSES,
@@ -624,6 +625,7 @@ var MotorNarrativo = (() => {
     compatibilidade: () => compatibilidade,
     compor: () => compor,
     concordarAdj: () => concordarAdj,
+    conferirCamadas: () => conferirCamadas,
     configVazia: () => configVazia,
     conjAntigo: () => conjAntigo,
     conjugar: () => conjugar,
@@ -665,6 +667,7 @@ var MotorNarrativo = (() => {
     criarSaga: () => criarSaga,
     criarVocabulario: () => criarVocabulario,
     criticarCapitulo: () => criticarCapitulo,
+    custoDoOperador: () => custoDoOperador,
     decodificar: () => decodificar,
     descarregarCombinacoes: () => descarregarCombinacoes,
     descreverEvento: () => descreverEvento,
@@ -806,6 +809,8 @@ var MotorNarrativo = (() => {
     trocarComConcordancia: () => trocarComConcordancia,
     trocarPessoa: () => trocarPessoa,
     usarExcecao: () => usarExcecao,
+    validarCamada: () => validarCamada,
+    validarCamadas: () => validarCamadas,
     validarConectivo: () => validarConectivo,
     validarEntidade: () => validarEntidade,
     validarEvento: () => validarEvento,
@@ -2990,7 +2995,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.20.0";
+  var VERSAO = "4.21.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -3645,9 +3650,9 @@ pousar|pardal libélula corvo vespa
       if (!C2.has(nome)) C2.set(nome, { nome, apelidos: /* @__PURE__ */ new Set([nome]), pessoa: 0, lugar: 0, mencoes: 0, falas: 0, sujeito: 0, primeira: Infinity, g: { m: 0, f: 0 }, dado: false });
       return C2.get(nome);
     };
-    const ligar = (forma, nome) => {
-      apelido.set(forma.toLowerCase(), nome);
-      reg(nome).apelidos.add(forma);
+    const ligar = (forma2, nome) => {
+      apelido.set(forma2.toLowerCase(), nome);
+      reg(nome).apelidos.add(forma2);
     };
     for (const e of conhecidos) {
       const formas2 = String(e).split("|").map((s) => s.trim()).filter(Boolean);
@@ -4303,8 +4308,8 @@ pousar|pardal libélula corvo vespa
   var IRREG_POS = [["presente", 0], ["presente", 2], ["presente", 5], ["perfeito", 0], ["perfeito", 2], ["perfeito", 5], ["imperfeito", 2], ["imperfeito", 5], ["mais-que-perfeito", 2], ["futuro do pretérito", 2], ["futuro do pretérito", 5], ["gerúndio", null], ["particípio", null], ["infinitivo", null], ["subjuntivo imperfeito", 2]];
   var IRREG_POS14 = IRREG_POS.filter((_, j) => j !== 3);
   var posDe = (lista5) => lista5.length === 15 ? IRREG_POS : lista5.length === 14 ? IRREG_POS14 : null;
-  function tempoEPessoa(forma, lema) {
-    const f = String(forma).toLowerCase().replace(/-.*$/, "");
+  function tempoEPessoa(forma2, lema) {
+    const f = String(forma2).toLowerCase().replace(/-.*$/, "");
     if (f === lema) return { tempo: "infinitivo", pessoa: null };
     const irr = IRREGULARES[lema];
     if (irr) {
@@ -6172,7 +6177,7 @@ pousar|pardal libélula corvo vespa
   var STOP = new Set("a o as os um uma de do da dos das e que em no na nos nas para por com sem se não mas como ele ela eles elas seu sua seus suas lhe me te nos já mais muito foi era ser estar ao à é pelo pela isso este esta esse essa aquele aquela quando onde porque pois então ainda só também havia tinha estava".split(" "));
   var GENERICOS = new Set("andar ir vir olhar ver falar dizer pegar fazer colocar pôr ficar sair entrar comer beber rir chorar correr tocar segurar mexer abrir fechar bater cair levantar sentar mover dar ter usar".split(" "));
   var casarCaixa = (modelo, w) => /^[A-ZÀ-Ý]/.test(modelo) ? w.charAt(0).toUpperCase() + w.slice(1) : w;
-  function especificos(lema, forma, n) {
+  function especificos(lema, forma2, n) {
     const rel2 = relacoesDe(lema);
     if (!rel2) return [];
     const out = [];
@@ -6187,22 +6192,22 @@ pousar|pardal libélula corvo vespa
       if (x === lema || /\s/.test(x)) continue;
       const a = analisarPalavra(x);
       if (!a || a.classe !== "verbo" || GENERICOS.has(a.lema)) continue;
-      const f = flexionarComo(forma, x.replace(/-se$/, ""));
+      const f = flexionarComo(forma2, x.replace(/-se$/, ""));
       if (f && !out.includes(f)) out.push(f);
       if (out.length >= n) break;
     }
     return out;
   }
-  function sinonimosFlexionados(forma, n) {
+  function sinonimosFlexionados(forma2, n) {
     if (!relacoesCarregadas()) return [];
-    const a = analisarPalavra(forma);
-    const rel2 = relacoesDe(a ? a.lema : forma);
+    const a = analisarPalavra(forma2);
+    const rel2 = relacoesDe(a ? a.lema : forma2);
     if (!rel2) return [];
     const out = [];
     for (const x of [...rel2.S || [], ...rel2.V || []]) {
       if (/\s/.test(x) || x === (a && a.lema)) continue;
-      const f = flexionarComo(forma, x.replace(/-se$/, ""));
-      if (f && !out.includes(f) && f !== forma) out.push(f);
+      const f = flexionarComo(forma2, x.replace(/-se$/, ""));
+      if (f && !out.includes(f) && f !== forma2) out.push(f);
       if (out.length >= n) break;
     }
     return out;
@@ -6770,7 +6775,7 @@ pousar|pardal libélula corvo vespa
         }
         const aux = toks[k - 1] && /^(tinha|tinham|havia|haviam|tivera|houvera)$/.test(ant);
         const tempo = aux ? "mais_que_perfeito" : tempoDe(b);
-        const forma = /(ndo)$/.test(b) ? "gerundio" : /(ar|er|ir|or)$/.test(b) ? "infinitivo" : "finito";
+        const forma2 = /(ndo)$/.test(b) ? "gerundio" : /(ar|er|ir|or)$/.test(b) ? "infinitivo" : "finito";
         const janela = toks.slice(Math.max(0, k - 3), k).map((x) => x.w);
         let modo = "aconteceu";
         const ninguem = janela.some((x) => x === "ninguém" || x === "nada" || x === "nenhum" || x === "nenhuma");
@@ -6779,10 +6784,10 @@ pousar|pardal libélula corvo vespa
         else if (RE_IMINENTE.test(texto.slice(0, ini))) modo = "iminente";
         else if (janela.some((x) => INTENCAO2.has(x)) || RE_PARA.test(texto.slice(Math.max(0, ini - 12), ini))) modo = "planejado";
         else if (janela.some((x) => POSSIVEL.has(x)) || tempo === "futuro_pret" || /(asse|esse|isse|assem|essem|issem)$/.test(b) || RE_SE.test(texto.slice(0, ini).split(/[.;]/).pop())) modo = "possível";
-        if (forma === "infinitivo" && modo === "aconteceu") {
+        if (forma2 === "infinitivo" && modo === "aconteceu") {
           if (!janela.some((x) => COMECO.has(x))) modo = "planejado";
         }
-        if (forma === "gerundio" && modo === "aconteceu" && daFrase.length) continue;
+        if (forma2 === "gerundio" && modo === "aconteceu" && daFrase.length) continue;
         const frequencia = habito || janela.some((x) => HABITO_VERBO.has(x)) || tempo === "imperfeito" && RE_HABITO.test(texto) ? "habitual" : "singular";
         let ordem = "agora";
         if (tempo === "mais_que_perfeito" || antesTxt || dentroLembranca) ordem = "antes";
@@ -11291,10 +11296,10 @@ N11.extincao 0.5: sumir desaparecer
     (resultado.frases || []).forEach((f, i) => {
       if (f.tipo === "quebra" || f.tipo === "titulo") return;
       const t2 = f.texto;
-      for (const [forma, nome] of mapa) {
-        const re = new RegExp(`(^|[^\\p{L}])(${forma.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})(?![\\p{L}])`, "iu");
+      for (const [forma2, nome] of mapa) {
+        const re = new RegExp(`(^|[^\\p{L}])(${forma2.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})(?![\\p{L}])`, "iu");
         const m = t2.match(re);
-        if (m && !/^\p{Lu}/u.test(forma)) ligacoes.push({ frase: i, texto: m[2], refere: nome, motivo: "apelido declarado" });
+        if (m && !/^\p{Lu}/u.test(forma2)) ligacoes.push({ frase: i, texto: m[2], refere: nome, motivo: "apelido declarado" });
       }
       for (const m of t2.matchAll(/(?:^|[^\p{L}])([oOaA])\s+(\p{Ll}+)/gu)) {
         const nomeAg = m[2];
@@ -12463,6 +12468,12 @@ N11.extincao 0.5: sumir desaparecer
       fila = prox;
     }
     return null;
+  }
+  function custoDoOperador(id, dominio = 0) {
+    const o = operador(id);
+    if (!o) return null;
+    const d = Math.max(0, Math.min(1, dominio || 0));
+    return Object.fromEntries(Object.entries(o.custo || {}).map(([k, v]) => [k, k === "energia" ? Math.max(1, Math.round(v * (1 - 0.5 * d))) : v]));
   }
 
   // engine/src/objetivos.js
@@ -17225,8 +17236,8 @@ N11.extincao 0.5: sumir desaparecer
     if (!INDICE.has(lema)) INDICE.set(lema, { lema, tempo: "infinitivo", pessoa: null });
   }
   for (const l of Object.keys(IRR)) indexar(l);
-  function lematizar(forma) {
-    const f = String(forma || "").toLowerCase();
+  function lematizar(forma2) {
+    const f = String(forma2 || "").toLowerCase();
     if (CACHE_LEMA.has(f)) return CACHE_LEMA.get(f);
     let r = INDICE?.get(f) || null;
     if (!r) {
@@ -17241,8 +17252,8 @@ N11.extincao 0.5: sumir desaparecer
     CACHE_LEMA.set(f, r);
     return r;
   }
-  function trocarPessoa(forma, pessoa) {
-    const r = lematizar(forma);
+  function trocarPessoa(forma2, pessoa) {
+    const r = lematizar(forma2);
     if (!r || r.pessoa == null) return null;
     return formaSimples(r.lema, r.tempo, pessoa);
   }
@@ -18636,8 +18647,8 @@ N11.extincao 0.5: sumir desaparecer
     homemNoBuraco: { nome: "Homem no buraco", descricao: "cai e depois sobe", f: (t2) => Math.cos(2 * Math.PI * t2) }
   };
   var NOMES_FORMAS = Object.keys(FORMAS2);
-  function sorteAlvo(forma, c, n) {
-    const F = FORMAS2[forma];
+  function sorteAlvo(forma2, c, n) {
+    const F = FORMAS2[forma2];
     if (!F) return 0;
     const t2 = n <= 1 ? 0.5 : (c - 1) / (n - 1);
     return F.f(t2);
@@ -18696,9 +18707,9 @@ N11.extincao 0.5: sumir desaparecer
   function classificarCurva(valores, { k = 4 } = {}) {
     const suave = normalizar3(suavizarDCT(valores, k));
     const corr = Object.fromEntries(NOMES_FORMAS.map((f) => [f, +correlacao(suave, amostrarForma(f)).toFixed(3)]));
-    const forma = NOMES_FORMAS.reduce((a, b) => corr[b] > corr[a] ? b : a);
-    const clara = corr[forma] >= 0.5;
-    return { forma, nome: FORMAS2[forma].nome, descricao: FORMAS2[forma].descricao, correlacao: corr[forma], clara, confianca: corr[forma] >= 0.8 ? "alta" : corr[forma] >= 0.5 ? "média" : "baixa (a curva não se parece bem com nenhuma das seis)", correlacoes: corr, curva: suave.filter((_, i) => i % 5 === 0).map((x) => +x.toFixed(3)) };
+    const forma2 = NOMES_FORMAS.reduce((a, b) => corr[b] > corr[a] ? b : a);
+    const clara = corr[forma2] >= 0.5;
+    return { forma: forma2, nome: FORMAS2[forma2].nome, descricao: FORMAS2[forma2].descricao, correlacao: corr[forma2], clara, confianca: corr[forma2] >= 0.8 ? "alta" : corr[forma2] >= 0.5 ? "média" : "baixa (a curva não se parece bem com nenhuma das seis)", correlacoes: corr, curva: suave.filter((_, i) => i % 5 === 0).map((x) => +x.toFixed(3)) };
   }
   function valorEmocional(x) {
     const { p, n } = valencia(x);
@@ -20033,6 +20044,9 @@ N11.extincao 0.5: sumir desaparecer
     let arqPtr = 0;
     const SEG = { porDono: /* @__PURE__ */ new Map(), seq: 0, consultadoEm: /* @__PURE__ */ new Map() };
     const OCIOSO = 10;
+    const esquecidos = /* @__PURE__ */ new Set();
+    const intencoes = /* @__PURE__ */ new Map();
+    let seqInt = 0;
     const BFR = /* @__PURE__ */ new Map();
     const cacheBlq = /* @__PURE__ */ new Map();
     const ESTB = { toques: 0, leituras: 0, ultimaConsulta: /* @__PURE__ */ new Set() };
@@ -20241,7 +20255,7 @@ N11.extincao 0.5: sumir desaparecer
       ESTB.ultimaConsulta.clear();
       const cap6 = contexto.cap ?? trabalho.cap;
       const qt = termos((consultaSemContexto ? [contexto.texto, contexto.objetivo] : [contexto.texto, contexto.objetivo, contexto.lugar, ...contexto.presentes || []]).filter(Boolean).join(" "));
-      const passa = (e) => cap6 - e.cap >= (contexto.minIdade ?? 0) && (contexto.incluirArquivados || !arquivado(e, cap6));
+      const passa = (e) => cap6 - e.cap >= (contexto.minIdade ?? 0) && (contexto.incluirArquivados || !arquivado(e, cap6)) && (contexto.incluirEsquecidos || !esquecidos.has(e.idx));
       const pontuar3 = (e, sim, maxS2) => {
         const ctx = (e.lugar && e.lugar === contexto.lugar ? 0.5 : 0) + ((e.com || []).some((x) => (contexto.presentes || []).includes(x)) ? 0.5 : 0);
         const rec = 1 / (1 + Math.max(0, cap6 - e.cap) / 10);
@@ -20320,6 +20334,8 @@ N11.extincao 0.5: sumir desaparecer
         if (k >= 0) topo.splice(k, 1, x);
         else if (topo.length < limite) topo.push(x);
       }
+      const idF = nucleo?.pers(dono2) ?? dono2;
+      for (const x of topo.slice(0, 2)) focar(idF, "ep:" + x.ep.idx, "lembranca", 0.6);
       return topo.sort(melhor).map((x) => x.ep.frio ? { ...x, ep: completo(x.ep) } : x);
     }
     function lembrancaPara(dono2, contexto) {
@@ -20369,7 +20385,38 @@ N11.extincao 0.5: sumir desaparecer
     let lidosAgg = 0;
     let resumosFora = 0;
     const aggDe = (x) => AGG.get(x) || AGG.set(x, { con: /* @__PURE__ */ new Map(), proc: {}, rel: {}, curto: [] }).get(x);
+    const CAP_TRABALHO = 4, DECAI_TRABALHO = 0.5, PISO_TRABALHO = 0.15, CURTO_CAPS = 1;
+    const focar = (id, chave4, tipo, forca = 1) => {
+      if (!id) return;
+      const g = aggDe(id);
+      const mt = g.mt || (g.mt = []);
+      const x = mt.find((y) => y.chave === chave4);
+      if (x) {
+        x.ativacao = Math.min(1, +(x.ativacao + forca).toFixed(4));
+        return;
+      }
+      mt.push({ chave: chave4, tipo, ativacao: forca, desde: trabalho.cap });
+      if (mt.length > CAP_TRABALHO) {
+        let k = 0;
+        for (let j = 1; j < mt.length; j++) if (mt[j].ativacao < mt[k].ativacao) k = j;
+        mt.splice(k, 1);
+      }
+    };
+    const decairTrabalho = () => {
+      for (const g of AGG.values()) {
+        if (!g.mt) continue;
+        for (const x of g.mt) x.ativacao = +(x.ativacao * DECAI_TRABALHO).toFixed(4);
+        g.mt = g.mt.filter((x) => x.ativacao >= PISO_TRABALHO);
+      }
+    };
+    const podarCurto = (g) => {
+      const lim3 = trabalho.cap - CURTO_CAPS;
+      let n = 0;
+      while (n < g.curto.length && g.curto[n].cap < lim3) n++;
+      if (n) g.curto.splice(0, n);
+    };
     function absorver() {
+      var _a;
       if (!nucleo) return;
       const evs = nucleo.eventos;
       const nome = (x) => nucleo.entidadePorId(x)?.nome || x;
@@ -20392,10 +20439,18 @@ N11.extincao 0.5: sumir desaparecer
           const g = aggDe(id);
           g.curto.push({ id: ev.id, tipo: ev.tipo, cap: ev.instante.cap });
           if (g.curto.length > 8) g.curto.shift();
+          podarCurto(g);
+          focar(id, "ev:" + ev.id, ev.tipo, 1);
           if (ev.tipo === "resolver_cena" && ev.agente === id && /sim/.test(ev.papeis.resultado)) {
             const o = nome(ev.papeis.objetivo);
             const k = (o.match(/infinito|vermelho|azul|seis olhos|técnica|truque|energia|luta|moeda/i) || ["outras práticas"])[0].toLowerCase();
             g.proc[k] = (g.proc[k] || 0) + 1;
+          }
+          if (ev.agente === id && ev.estadoAcao !== "fracassada" && !/^(saber|mover|objetivo|resolver_cena|mudar_estado|mudar_relacao|tempo_corpo)$/.test(ev.tipo)) {
+            const o = g.op || (g.op = {});
+            const x = o[_a = ev.tipo] || (o[_a] = { n: 0, ultimo: 0 });
+            x.n++;
+            x.ultimo = ev.instante.cap ?? 0;
           }
           if (ev.tipo === "mudar_relacao" && ev.agente === id) {
             const k = nome(ev.papeis.paciente);
@@ -20420,17 +20475,23 @@ N11.extincao 0.5: sumir desaparecer
       const procedural = { ...g.proc };
       const relacional = { ...g.rel };
       return {
-        trabalho: { ...trabalho },
-        curtoPrazo: g.curto.map((x) => ({ ...x })),
+        // v4.21 · P04-A-01: as 15 camadas da seção 37, cada uma com contrato em memoria-contratos.js
+        trabalho: (g.mt || []).map((x) => ({ ...x })),
+        cena: { ...trabalho },
+        curtoPrazo: (podarCurto(g), g.curto.map((x) => ({ ...x }))),
+        recente: { total: meus.filter((e) => e.cap >= cap6 - 6).length, desde: cap6 - 6 },
         episodica: { total: meus.length, acessiveis: meus.filter((e) => !arquivado(e, cap6)).length, arquivados: meus.filter((e) => arquivado(e, cap6)).length, poucoAcessiveis: meus.filter((e) => acessibilidade(e, cap6) < 0.2).length },
         semantica: conhecimento(persId),
-        procedural,
+        procedural: { ...procedural, ...g.op ? { operadores: Object.fromEntries(Object.entries(g.op).map(([k, x]) => [k, { ...x }])) } : {} },
         emocional: meus.filter((e) => e.emo >= 0.75).slice(-10).map(completo).map((e) => ({ cap: e.cap, oque: e.oque, resultado: e.resultado, emocao: e.emocao })),
         relacional,
-        prospectiva: nucleo ? nucleo.consultas.objetivosAtivos(id) : [],
+        prospectiva: [...nucleo ? nucleo.consultas.objetivosAtivos(id) : [], ...[...intencoes.values()].filter((x) => x.dono === persId && x.estado === "aberta").map((x) => ({ ...x }))],
         narrativa: extras.narrativa || null,
         discursiva: extras.discursiva || null,
-        permanente: { eventos: nucleo ? nucleo.eventos.length : 0 }
+        leitor: extras.leitor || null,
+        historica: { eventos: nucleo ? nucleo.totalEventos?.() ?? nucleo.eventos.length : 0 },
+        autoral: extras.autoral || null,
+        permanente: { eventos: nucleo ? nucleo.totalEventos?.() ?? nucleo.eventos.length : 0 }
       };
     }
     return exporEstado({
@@ -20443,8 +20504,53 @@ N11.extincao 0.5: sumir desaparecer
       camadas,
       acessibilidade,
       arquivado,
+      /** v4.21 · P04-A-04: domínio de um operador pela prática, em [0, 1): n/(n+4), que cai devagar sem prática (metade em 120 capítulos). */
+      dominio(persId, opId, cap6 = trabalho.cap) {
+        absorver();
+        const x = AGG.get(nucleo?.pers(persId) ?? persId)?.op?.[opId];
+        if (!x) return 0;
+        return +(x.n / (x.n + 4) / (1 + Math.max(0, cap6 - x.ultimo) / 120)).toFixed(4);
+      },
+      esquecer(dono2, idx) {
+        if ((porDono.get(dono2) || []).includes(idx)) esquecidos.add(idx);
+      },
+      lembrarDeNovo(idx) {
+        esquecidos.delete(idx);
+      },
+      pretender(dono2, oque, { lugar = null, pessoa = null, tema = null, prazo = null } = {}) {
+        const id = "int" + ++seqInt;
+        intencoes.set(id, { id, dono: dono2, oque, gatilho: { lugar, pessoa, tema }, desde: trabalho.cap, prazo, estado: "aberta" });
+        return id;
+      },
+      intencoesPara(dono2, ctx = {}) {
+        const cap6 = ctx.cap ?? trabalho.cap;
+        const r = [];
+        for (const x of intencoes.values()) {
+          if (x.dono !== dono2 || x.estado !== "aberta") continue;
+          if (x.prazo != null && cap6 > x.prazo) {
+            x.estado = "vencida";
+            continue;
+          }
+          const g = x.gatilho;
+          const casa = (!g.lugar || g.lugar === (ctx.lugar ?? trabalho.lugar)) && (!g.pessoa || (ctx.presentes ?? trabalho.presentes ?? []).includes(g.pessoa)) && (!g.tema || g.tema === (ctx.tema ?? trabalho.tema));
+          if (casa) r.push({ ...x });
+        }
+        return r;
+      },
+      cumprirIntencao(id) {
+        const x = intencoes.get(id);
+        if (x && x.estado === "aberta") x.estado = "cumprida";
+        return !!x;
+      },
       definirTrabalho(t2) {
+        const muda = t2.cena != null && t2.cena !== trabalho.cena || t2.cap != null && t2.cap !== trabalho.cap;
         Object.assign(trabalho, t2);
+        if (muda) decairTrabalho();
+      },
+      focar: (persId, chave4, tipo, forca) => focar(nucleo?.pers(persId) ?? persId, chave4, tipo, forca),
+      emFoco: (persId) => {
+        absorver();
+        return (AGG.get(nucleo?.pers(persId) ?? persId)?.mt || []).map((x) => ({ ...x }));
       },
       get episodios() {
         return eps;
@@ -20469,7 +20575,9 @@ N11.extincao 0.5: sumir desaparecer
         const cap6 = trabalho.cap;
         return { episodios: eps.length, porPersonagem: Object.fromEntries([...porDono.entries()].map(([k, v]) => [k, v.length])), arquivados: eps.filter((e) => arquivado(e, cap6)).length, lembrancas: lembrados.size, lembrancasAntigas: [...lembrados].filter((i) => cap6 - eps[i].cap >= 10).length, resumos: resumosFora + resumos.length, pesos };
       }
-    }, { eps, porDono, df, resumos, trabalho, lembrados, AGG, indice: indice5, blocos, pendentesDe, SEG, BFR }, { blocosFrios: [() => BFR.size, () => reinstalarBlocos()], somaLen: [() => somaLen, (x) => {
+    }, { eps, porDono, df, resumos, trabalho, lembrados, AGG, indice: indice5, blocos, pendentesDe, SEG, BFR, esquecidos, intencoes }, { seqInt: [() => seqInt, (x) => {
+      seqInt = x;
+    }], blocosFrios: [() => BFR.size, () => reinstalarBlocos()], somaLen: [() => somaLen, (x) => {
       somaLen = x;
     }], lidosAgg: [() => lidosAgg, (x) => {
       lidosAgg = x;
@@ -21256,7 +21364,7 @@ N11.extincao 0.5: sumir desaparecer
   var VALIDACAO = { "embaralhar": { "total": 0.875, "antigo": 0 }, "concordancia": { "total": 1, "antigo": 0 }, "duplicar": { "total": 1, "antigo": 1 }, "semResposta": { "total": 1, "antigo": 0.833 }, "inchar": { "total": 1, "antigo": 1 }, "vocabularioRaro": { "total": 0.792, "antigo": 0 } };
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.20.0";
+  var VERSAO_CHECKPOINT = "4.21.0";
   var POS_RX = /(^|[^\p{L}])(sorri\p{L}*|riu|ria|riam|rindo|risada\p{L}*|alegr\p{L}*|feliz\p{L}*|content\p{L}*|aliviad\p{L}*|achou graça|quase riu|satisfeit\p{L}*|animad\p{L}*)(?![\p{L}])/iu;
   var NEG_RX = /(^|[^\p{L}])(chor\p{L}*|lágrima\p{L}*|desesper\p{L}*|trist\p{L}*|apavor\p{L}*|angústia|amargur\p{L}*)(?![\p{L}])/iu;
   var DOR_FERIDO = ["O ombro ainda latejava a cada movimento mais brusco.", "O ferimento repuxava quando ele esquecia e esticava o braço.", "Cada passo lembrava a luta: o corpo ainda não tinha perdoado.", "Doía para respirar fundo, e ele respirava raso de propósito.", "O curativo estava úmido de novo; ele fingiu não perceber."];
@@ -23842,7 +23950,11 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       return x;
     })();
     const metas = { ...MT.exportar(P3), maisPesados: OLC.filter((g) => g.dono === "G").map((g) => ({ descricao: g.descricao, escala: g.escala, estado: g.estado, prazo: g.prazo ?? null, aposta: g.aposta || null, peso: pesoObjetivo(g, nCap) })).sort((a, b) => b.peso - a.peso).slice(0, 12) };
-    const memoria = { ...MEM.exportar(), camadasDoProtagonista: MEM.camadas("G", { narrativa: { perguntasAbertas: rede.questoes.emAberto.length, pendencias: rede.questoes.emAberto.slice(0, 8) }, discursiva: { leitorJaSabe: (mundo2.leitorSabe || []).length ?? null } }), resumos: MEM.resumos.slice(-12) };
+    const memoria = { ...MEM.exportar(), camadasDoProtagonista: MEM.camadas("G", { narrativa: { perguntasAbertas: rede.questoes.emAberto.length, pendencias: rede.questoes.emAberto.slice(0, 8) }, discursiva: { leitorJaSabe: (mundo2.leitorSabe || []).length ?? null }, leitor: { expostos: (mundo2.leitorSabe || []).length }, autoral: (() => {
+      const sg = SG.resumo();
+      const ps = [...NI._estado().pinos.preps?.values() || []];
+      return { livros: sg.livros.length, livroAtual: SG.livro?.titulo ?? null, arcoAtual: SG.arco?.tipo ?? SG.arco?.id ?? null, preparacoesAbertas: ps.filter((p) => p.estado === "aberta").length, preparacoesPagas: ps.filter((p) => p.estado === "paga").length };
+    })() }), resumos: MEM.resumos.slice(-12) };
     const agentes = AG2.exportar();
     const narrativa = { ...NI.exportar(), causal: GC.exportar(), cascata: CAS.exportar() };
     const CF0 = CRIT.fora;
@@ -24329,7 +24441,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
     return { lema: (a?.lema || w).toLowerCase(), cls, forma: a?.codigo === "V" ? a.traços?.tempo || null : null, sentido: a ? a.mundo?.startsWith("lugar") ? "noun.location" : a.mundo?.startsWith("personagem") ? "noun.person" : a.sentido : null };
   }
   var nomeSentido = (s) => SENTIDOS_PT?.[s] || { "nome próprio": "nome próprio", O: "pronome", N: "substantivo", V: "verbo", A: "adjetivo", R: "advérbio", P: "nome próprio", D: "artigo", S: "preposição", U: "número", C: "conjunção" }[s] || s;
-  function combinacoesDe(palavra, { relacao = null, forma = null, limite = 12, classe = null } = {}) {
+  function combinacoesDe(palavra, { relacao = null, forma: forma2 = null, limite = 12, classe = null } = {}) {
     if (!CB) return null;
     const an = analisar(palavra);
     const classes = CC.get(an.lema) || [];
@@ -24358,7 +24470,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
     const diferencas = [];
     const tot = [...e.rel.values()].reduce((s, x) => s + x.tot, 0) || 1;
     for (const [f, m] of e.forma) {
-      if (forma && f !== forma) continue;
+      if (forma2 && f !== forma2) continue;
       const tf = [...m.values()].reduce((s, x) => s + x.tot, 0) || 1;
       porForma[f] = [...m.entries()].sort((a, b) => b[1].tot - a[1].tot).map(([r, x]) => ({ relacao: r, nome: nomeRelacao(r), total: x.tot, parceiros: x.itens.map((p) => p.b) }));
       for (const [r, x] of m) {
@@ -25046,6 +25158,192 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       for (const e of ents.values()) for (const x of validarEntidade(e)) if (erros.length < limite) erros.push(x);
     }
     return { eventos: evs.length, entidades: ents ? ents.size : null, proposicoes: nProp, erros, errosPorTipo: porTipo };
+  }
+
+  // engine/src/memoria-contratos.js
+  var forma = (tipo, campos = []) => ({ tipo, campos });
+  var CAMADAS_MEMORIA = [
+    {
+      id: "trabalho",
+      nome: "memória de trabalho",
+      estado: "implementada",
+      funcao: "o que está em foco agora para o personagem (eventos da cena, lembranças recém-recuperadas)",
+      retencao: { politica: "capacidade fixa; ativação cai a cada troca de cena e o item sai abaixo do piso; cheio, sai o menos ativo", capacidade: 4, decaimento: "ativação × 0,5 por cena; sai abaixo de 0,15" },
+      recuperacao: { mecanismo: "leitura direta do foco (MEM.emFoco)", custo: "O(capacidade)" },
+      contrato: { fonte: "memoria.js · focar/decairTrabalho (AGG.mt)", saida: forma("lista", ["chave", "tipo", "ativacao", "desde"]), garante: ["nunca mais que a capacidade", "ativação em (0, 1]", "independe da memória episódica (apagar episódios não mexe no foco)"] }
+    },
+    {
+      id: "curtoPrazo",
+      nome: "memória de curto prazo",
+      estado: "implementada",
+      funcao: "os últimos eventos vividos ou testemunhados, na ordem",
+      retencao: { politica: "os 8 últimos e só do capítulo atual e do anterior", capacidade: 8, decaimento: "sai com a idade (mais de 1 capítulo)" },
+      recuperacao: { mecanismo: "lista em ordem de chegada", custo: "O(8)" },
+      contrato: { fonte: "memoria.js · absorver (AGG.curto)", saida: forma("lista", ["id", "tipo", "cap"]), garante: ["no máximo 8", "ordem dos eventos do núcleo"] }
+    },
+    {
+      id: "recente",
+      nome: "memória recente",
+      estado: "implementada",
+      funcao: "episódios dos últimos capítulos, ainda vívidos e sempre acessíveis",
+      retencao: { politica: "episódios com idade até 6 capítulos ficam quentes (o frio começa depois)", capacidade: null, decaimento: "passa a episódica fria com a janela" },
+      recuperacao: { mecanismo: "os episódios do dono com cap ≥ atual − 6", custo: "O(recentes)" },
+      contrato: { fonte: "memoria.js · episódios ainda não esfriados", saida: forma("resumo", ["total", "desde"]), garante: ["conteúdo completo sem ler o frio"] }
+    },
+    {
+      id: "episodica",
+      nome: "memória episódica",
+      estado: "implementada",
+      funcao: "o que o personagem viveu, com lugar, pessoas, resultado e emoção",
+      retencao: { politica: "nunca removida; esfria (conteúdo no frio), arquiva (pouco importante e antiga) e congela em blocos", capacidade: null, decaimento: "acessibilidade A(t) = (0,35 + 0,4I + 0,3E + 0,1R) / (1 + Δt/60)" },
+      recuperacao: { mecanismo: "BM25 exato com índice invertido + contexto, importância, emoção, recência e pendência; poda por cota de bloco; canal obrigatório de pendências", custo: "candidatos com termo em comum + blocos cuja cota alcança o K-ésimo" },
+      contrato: { fonte: "memoria.js · gravar/recuperar/esfriar", saida: forma("resumo", ["total", "acessiveis", "arquivados", "poucoAcessiveis"]), garante: ["recuperação igual à varredura completa", "pendência não envelhece"] }
+    },
+    {
+      id: "semantica",
+      nome: "memória semântica",
+      estado: "implementada",
+      funcao: "o que o personagem sabe, crê ou teve refutado, com fonte, método, confiança e data",
+      retencao: { politica: "permanente; crença refutada fica marcada, não apagada", capacidade: null, decaimento: "nenhum (só refutação)" },
+      recuperacao: { mecanismo: "por fato (MEM.conhecimento)", custo: "O(fatos do personagem)" },
+      contrato: { fonte: "memoria.js · absorver (eventos saber/mentir/desmentir)", saida: forma("lista", ["fato", "estado", "metodo", "fonte", "confianca", "desde"]), garante: ["crença falsa não altera a verdade do núcleo"] }
+    },
+    {
+      id: "procedural",
+      nome: "memória procedural",
+      estado: "implementada",
+      funcao: "como fazer: práticas e operadores que o personagem domina",
+      retencao: { politica: "contagem por operador praticado (e por prática da cena), com o capítulo da última vez", capacidade: null, decaimento: "lento: domínio n/(n+4) dividido por (1 + Δt/120)" },
+      recuperacao: { mecanismo: "domínio por operador (MEM.dominio) → custo efetivo (custoDoOperador)", custo: "O(1)" },
+      contrato: { fonte: "memoria.js · absorver (ações bem-sucedidas do agente); acoes.js · custoDoOperador", saida: forma("mapa"), garante: ["prática reduz a energia do operador até a metade", "sem prática cai devagar, nunca zera de uma vez"] }
+    },
+    {
+      id: "emocional",
+      nome: "memória emocional",
+      estado: "implementada",
+      funcao: "os episódios mais marcantes (emoção alta), que colorem o humor e as escolhas",
+      retencao: { politica: "episódios com emoção ≥ 0,75 nunca são arquivados (o arquivamento exige emoção < 0,6)", capacidade: null, decaimento: "mais lento: a emoção entra na acessibilidade" },
+      recuperacao: { mecanismo: "filtro por emoção; peso emo na relevância", custo: "O(episódios do dono)" },
+      contrato: { fonte: "memoria.js · episódios com emo ≥ 0,75; afeto.js (humor)", saida: forma("lista", ["cap", "oque", "resultado", "emocao"]), garante: ["episódio marcante não é arquivado"] }
+    },
+    {
+      id: "relacional",
+      nome: "memória relacional",
+      estado: "implementada",
+      funcao: "o saldo das relações com cada pessoa, pelo que aconteceu entre eles",
+      retencao: { politica: "soma das mudanças de relação por pessoa", capacidade: null, decaimento: "nenhum" },
+      recuperacao: { mecanismo: "por pessoa", custo: "O(1)" },
+      contrato: { fonte: "memoria.js · absorver (mudar_relacao)", saida: forma("mapa"), garante: ["igual à soma dos eventos do núcleo"] }
+    },
+    {
+      id: "prospectiva",
+      nome: "memória prospectiva",
+      estado: "implementada",
+      funcao: "o que o personagem pretende fazer: objetivos ativos do núcleo e intenções com gatilho e prazo",
+      retencao: { politica: "intenção aberta até ser cumprida ou vencer o prazo; objetivo enquanto ativo", capacidade: null, decaimento: "não envelhece antes do prazo" },
+      recuperacao: { mecanismo: "intenções cujo gatilho (lugar, pessoa, tema) casa com o contexto (MEM.intencoesPara)", custo: "O(intenções abertas)" },
+      contrato: { fonte: "memoria.js · pretender/intencoesPara/cumprirIntencao; nucleo.js · objetivosAtivos", saida: forma("lista"), garante: ["dispara só no contexto do gatilho", "não vence antes do prazo", "objetivos vêm do núcleo"] }
+    },
+    {
+      id: "narrativa",
+      nome: "memória narrativa",
+      estado: "implementada",
+      funcao: "o que a história deixou em aberto: perguntas, pendências, promessas ao leitor",
+      retencao: { politica: "enquanto aberto; resolvido fica contado", capacidade: null, decaimento: "prazo da preparação (janela)" },
+      recuperacao: { mecanismo: "rede de questões e preparações (narrativa.js)", custo: "O(abertas)" },
+      contrato: { fonte: "narrativa.js · questões e preparações (extras.narrativa)", saida: forma("objeto"), garante: ["promessa não some por envelhecimento"] }
+    },
+    {
+      id: "discursiva",
+      nome: "memória discursiva",
+      estado: "implementada",
+      funcao: "o que já foi dito e como: tópicos, referentes e conversas em curso",
+      retencao: { politica: "histórico curto por conversa (12 turnos)", capacidade: 12, decaimento: "turnos antigos saem" },
+      recuperacao: { mecanismo: "última fala e tópico da conversa (dialogo.js, discurso.js)", custo: "O(1)" },
+      contrato: { fonte: "dialogo.js/discurso.js (extras.discursiva)", saida: forma("objeto"), garante: ["correferência resolvida pelo histórico recente"] }
+    },
+    {
+      id: "leitor",
+      nome: "memória do leitor",
+      estado: "implementada",
+      funcao: "o que o leitor já sabe (fatos expostos), para não repetir nem pressupor o que não foi mostrado",
+      retencao: { politica: "permanente: fato exposto uma vez fica sabido", capacidade: null, decaimento: "nenhum" },
+      recuperacao: { mecanismo: "conjunto de chaves expostas (mundo.js · expor)", custo: "O(1)" },
+      contrato: { fonte: "mundo.js · leitorSabe (extras.leitor)", saida: forma("resumo", ["expostos"]), garante: ["exposição não se repete"] }
+    },
+    {
+      id: "historica",
+      nome: "memória histórica",
+      estado: "implementada",
+      funcao: "o que de fato aconteceu no mundo, independentemente de quem lembra",
+      retencao: { politica: "permanente: log de eventos do núcleo (páginas antigas no arquivo)", capacidade: null, decaimento: "nenhum — esquecimento de personagem não a apaga" },
+      recuperacao: { mecanismo: "consultas do núcleo por entidade, tipo e instante; reconstrução do estado", custo: "índices do núcleo" },
+      contrato: { fonte: "nucleo.js · log e índices", saida: forma("resumo", ["eventos"]), garante: ["o histórico reconstrói o estado autoritativo"] }
+    },
+    {
+      id: "autoral",
+      nome: "memória autoral",
+      estado: "parcial",
+      lacuna: "o plano do narrador está espalhado (preparações, saga, arcos); falta uma vista única",
+      funcao: "o que o autor planejou e prometeu: arcos, livros da saga, preparações a pagar",
+      retencao: { politica: "enquanto a obra durar; o que já foi pago fica contado", capacidade: null, decaimento: "nenhum" },
+      recuperacao: { mecanismo: "saga.js (livro e arco atuais), narrativa.js (preparações)", custo: "O(1)" },
+      contrato: { fonte: "saga.js/narrativa.js (extras.autoral)", saida: forma("objeto"), garante: ["preparação aberta tem prazo"] }
+    },
+    {
+      id: "permanente",
+      nome: "memória permanente",
+      estado: "implementada",
+      funcao: "o que nunca se perde: o arquivo da obra (eventos, capítulos, frio)",
+      retencao: { politica: "tudo, em disco (frio em arquivo, OPFS ou IndexedDB)", capacidade: null, decaimento: "nenhum" },
+      recuperacao: { mecanismo: "leitura do frio por coleção e chave; checkpoint", custo: "índice paginado com filtro de Bloom" },
+      contrato: { fonte: "frio.js · núcleo (total de eventos)", saida: forma("resumo", ["eventos"]), garante: ["retomada idêntica", "impressão digital confere o arquivo"] }
+    }
+  ];
+  var ESTADOS_CAMADA = ["implementada", "parcial", "ausente"];
+  function validarCamada(c) {
+    const p = [];
+    const tem = (x) => typeof x === "string" && x.trim().length > 0;
+    if (!c || typeof c !== "object") return ["camada não é objeto"];
+    if (!tem(c.id)) p.push("sem id");
+    if (!tem(c.nome)) p.push("sem nome");
+    if (!tem(c.funcao)) p.push(`${c.id}: sem função`);
+    if (!ESTADOS_CAMADA.includes(c.estado)) p.push(`${c.id}: estado inválido`);
+    if (c.estado !== "implementada" && !tem(c.lacuna)) p.push(`${c.id}: camada ${c.estado} sem lacuna registrada`);
+    if (!c.retencao || !tem(c.retencao.politica) || !tem(c.retencao.decaimento) || !("capacidade" in c.retencao)) p.push(`${c.id}: retenção incompleta (política, capacidade, decaimento)`);
+    if (!c.recuperacao || !tem(c.recuperacao.mecanismo) || !tem(c.recuperacao.custo)) p.push(`${c.id}: recuperação incompleta (mecanismo, custo)`);
+    if (!c.contrato || !tem(c.contrato.fonte) || !c.contrato.saida?.tipo || !Array.isArray(c.contrato.garante) || !c.contrato.garante.length) p.push(`${c.id}: contrato incompleto (fonte, saída, garantias)`);
+    return p;
+  }
+  function validarCamadas(lista5 = CAMADAS_MEMORIA) {
+    const p = lista5.flatMap(validarCamada);
+    const ids = lista5.map((c) => c.id);
+    if (new Set(ids).size !== ids.length) p.push("camada repetida");
+    if (lista5.length !== 15) p.push(`são ${lista5.length} camadas, a especificação pede 15`);
+    return p;
+  }
+  function conferirCamadas(saida, lista5 = CAMADAS_MEMORIA) {
+    const p = [];
+    for (const c of lista5) {
+      if (!(c.id in saida)) {
+        p.push(`${c.id}: ausente da saída`);
+        continue;
+      }
+      const v = saida[c.id];
+      const f = c.contrato.saida;
+      if (v == null) {
+        if (c.estado === "implementada" && !["narrativa", "discursiva", "autoral", "leitor"].includes(c.id)) p.push(`${c.id}: vazia`);
+        continue;
+      }
+      if (f.tipo === "lista" && !Array.isArray(v)) p.push(`${c.id}: deveria ser lista`);
+      if ((f.tipo === "mapa" || f.tipo === "objeto" || f.tipo === "resumo") && (typeof v !== "object" || Array.isArray(v))) p.push(`${c.id}: deveria ser objeto`);
+      const itens = f.tipo === "lista" ? v : f.tipo === "resumo" ? [v] : [];
+      for (const x of itens) for (const k of f.campos) if (!(k in x)) {
+        p.push(`${c.id}: falta o campo ${k}`);
+        break;
+      }
+    }
+    return p;
   }
 
   // engine/src/index.js

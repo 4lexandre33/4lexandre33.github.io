@@ -240,3 +240,9 @@ export function planejar(E0, meta, { operadores = OPERADORES.filter((o) => o.cat
   }
   return null;
 }
+
+/** v4.21 · P04-A-04: custo efetivo de um operador para quem tem domínio d ∈ [0, 1) (memória procedural): a energia cai até a metade. */
+export function custoDoOperador(id, dominio = 0) {
+  const o = operador(id); if (!o) return null; const d = Math.max(0, Math.min(1, dominio || 0));
+  return Object.fromEntries(Object.entries(o.custo || {}).map(([k, v]) => [k, k === 'energia' ? Math.max(1, Math.round(v * (1 - 0.5 * d))) : v]));
+}

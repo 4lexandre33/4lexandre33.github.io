@@ -690,6 +690,11 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.21 · Memória em 15 camadas (especificação mestra v6, incremento 21)
+
+- `CAMADAS_MEMORIA`, `validarCamadas`, `conferirCamadas`: contrato de cada camada; `MEM.camadas()` devolve as 15.
+- `MEM.focar/emFoco` (trabalho), `MEM.pretender/intencoesPara/cumprirIntencao` (prospectiva), `MEM.dominio` + `custoDoOperador` (procedural), `MEM.esquecer` (esquecimento psicológico).
+
 ## v4.20 · Inventários e blocos de memória no frio (especificação mestra v6, incremento 20)
 
 - Lugar não visitado há 6 capítulos manda para o frio as coisas que ninguém mais referencia; ao voltar, o inventário é refeito na mesma ordem (`experimento.inventarioQuente` desliga).

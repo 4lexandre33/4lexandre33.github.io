@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-14 · v4.21.0 · Especificação mestra v6, incremento 21 (memória em 15 camadas)
+
+A correção do crescimento de memória (BUG-031) foi concluída. A memória dos personagens ganhou as 15 camadas da especificação, cada uma com regras declaradas e conferidas, entre elas foco de atenção, intenções para o futuro, habilidades praticadas e esquecimento que não apaga o que aconteceu. A obra sai igual; o uso dessas camadas para mudar as escolhas da história é o próximo passo.
+
 ## 2026-12-14 · v4.20.0 · Especificação mestra v6, incremento 20 (lugares e lembranças antigas no frio)
 
 As coisas de lugares por onde a história não passa há algum tempo, e os blocos antigos das lembranças do protagonista, agora ficam no armazenamento frio e voltam quando são necessários, na mesma ordem. O estado salvo cresce 2,4 KB por capítulo. A obra sai idêntica.

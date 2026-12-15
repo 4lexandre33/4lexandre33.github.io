@@ -54,7 +54,7 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P01-BUG-028 | Corrigir BUG-028: Saturação de padrões ao longo dos capítulos | P0 | 3 | pendente | P00-D | — |
 | P01-BUG-029 | Corrigir BUG-029: Recuperação e ordenação integral de episódios | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-029; tests/propriedades/recuperacao.test.js › dá exatamente o mesmo Top-K da varredura completa (sementes, pesos, filtros e revisões variados); tests/propriedades/recuperacao.test.js › com muitos episódios, pontua uma fração pequena e responde mais rápido que a varredura |
 | P01-BUG-030 | Corrigir BUG-030: Retomada por regeneração integral | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-030 retomada sem regenerar capítulos anteriores; tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores; tests/persistencia/checkpoint.test.js › retomarObra usa o checkpoint do salvo; checkpoint que não bate com o salvo é recusado |
-| P01-BUG-031 | Corrigir BUG-031: Crescimento contínuo do heap | P0 | 34 | implementada | P00-D, P01-BUG-031-01, P01-BUG-031-02, P01-BUG-031-03, P01-BUG-031-04, P01-BUG-031-05, P01-BUG-031-06, P01-BUG-031-07, P01-BUG-031-08, P01-BUG-031-09 | tests/adversariais/defeitos-v4-arquiteturais.test.js › P02-B parcial: janela de memória — histórico, relações, grafo causal, capítulos, crítica e contratos saem da RAM; obra e resumo idênticos; tests/persistencia/frio.test.js › obra com janela e frio em arquivo: texto idêntico, episódios e memórias antigas fora da RAM, retomada idêntica com o mesmo arquivo; tests/escala/memoria-por-capitulo.test.js › (ck[300] − ck[150]) / 150 < 3 KB, com o registro por estrutura |
+| P01-BUG-031 | Corrigir BUG-031: Crescimento contínuo do heap | P0 | 34 | concluida | P00-D, P01-BUG-031-01, P01-BUG-031-02, P01-BUG-031-03, P01-BUG-031-04, P01-BUG-031-05, P01-BUG-031-06, P01-BUG-031-07, P01-BUG-031-08, P01-BUG-031-09 | tests/adversariais/defeitos-v4-arquiteturais.test.js › P02-B parcial: janela de memória — histórico, relações, grafo causal, capítulos, crítica e contratos saem da RAM; obra e resumo idênticos; tests/persistencia/frio.test.js › obra com janela e frio em arquivo: texto idêntico, episódios e memórias antigas fora da RAM, retomada idêntica com o mesmo arquivo; tests/escala/memoria-por-capitulo.test.js › (ck[300] − ck[150]) / 150 < 3 KB, com o registro por estrutura; tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-031 estado da obra não cresce linearmente com capítulos: (ck[300] − ck[150]) / 150 < 3 KB, frio em arquivo |
 | P01-BUG-032 | Corrigir BUG-032: Múltiplas representações mutáveis do mundo | P0 | 3 | concluida | P00-D | tests/integracao/contratos.test.js › estado físico e relações dos personagens não divergem do núcleo (vistas, não cópias); tests/integracao/contratos.test.js › posse: o mundo lê o núcleo, e mesmo o modo antigo (campo do mundo) não diverge depois da correção da identidade; tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-032 uma só fonte autoritativa do mundo (físico, relações, posse, local, conhecimento e coisas conferidos contra o núcleo); tests/integracao/contratos.test.js › descartar uma transação não faz uma instância do mundo herdar a entidade de outra |
 | P01-BUG-033 | Corrigir BUG-033: Ritmo global periódico | P0 | 3 | pendente | P00-D | — |
 | P01-BUG-034 | Corrigir BUG-034: Avaliadores superficiais e mal calibrados | P0 | 3 | pendente | P00-D | — |
@@ -75,7 +75,7 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 | ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
 |---|---|---|---|---|---|---|
 | P02-A | Abstração de armazenamento | P0 | 3 | concluida | P01-E | tests/persistencia/armazenamento.test.js › adaptador de memória cumpre o contrato; tests/persistencia/armazenamento.test.js › adaptador de arquivos cumpre o contrato; tests/persistencia/armazenamento.test.js › lote interrompido é recuperado |
-| P02-B | Banco persistente (IndexedDB/OPFS/SQLite/arquivo) | P0 | 10 | integrada | P02-A, P01-BUG-031, P02-B-01, P02-B-02, P02-B-03 | tests/persistencia/armazenamento.test.js › obra persiste capítulos arquivados e checkpoints; tests/adversariais/defeitos-v4-arquiteturais.test.js › P02-B parcial: janela de memória — histórico, relações, grafo causal, capítulos, crítica e contratos saem da RAM; obra e resumo idênticos; tests/persistencia/frio.test.js › grava, lê, regrava e apaga; o checkpoint corta o arquivo e o índice volta ao instante salvo; tests/persistencia/frio.test.js › obra com janela e frio em arquivo: texto idêntico, episódios e memórias antigas fora da RAM, retomada idêntica com o mesmo arquivo |
+| P02-B | Banco persistente (IndexedDB/OPFS/SQLite/arquivo) | P0 | 10 | concluida | P02-A, P01-BUG-031, P02-B-01, P02-B-02, P02-B-03 | tests/persistencia/armazenamento.test.js › obra persiste capítulos arquivados e checkpoints; tests/adversariais/defeitos-v4-arquiteturais.test.js › P02-B parcial: janela de memória — histórico, relações, grafo causal, capítulos, crítica e contratos saem da RAM; obra e resumo idênticos; tests/persistencia/frio.test.js › grava, lê, regrava e apaga; o checkpoint corta o arquivo e o índice volta ao instante salvo; tests/persistencia/frio.test.js › obra com janela e frio em arquivo: texto idêntico, episódios e memórias antigas fora da RAM, retomada idêntica com o mesmo arquivo; tests/persistencia/frio-processos.test.js › frio em arquivo sobrevive a reinício do processo; tests/escala/memoria-por-capitulo.test.js › (ck[300] − ck[150]) / 150 < 3 KB, com o registro por estrutura |
 | P02-C | Índices (entidade, tempo, causal, pendências) | P0 | 10 | validada | P02-B, P02-C-01, P02-C-02, P02-C-03, P02-C-04 | tests/persistencia/armazenamento.test.js › índices por capítulo e entidade batem com a varredura |
 | P02-D | Checkpoints reais com estado e RNG | P0 | 9 | validada | P02-B, P01-BUG-013, P01-BUG-030, P02-D-01, P02-D-02, P02-D-03 | tests/persistencia/armazenamento.test.js › checkpoint restaura sem reprocessar; tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores; tests/persistencia/checkpoint.test.js › checkpointer recusa formato, versão e hash errados; tests/persistencia/checkpoint.test.js › janela de histórico + checkpoint: retomada continua idêntica; tests/persistencia/checkpoint.test.js › checkpoint de obra com outro número de capítulos é recusado |
 | P02-E | Paginação e salvamento de obras paginadas | P0 | 7 | validada | P02-D, P01-BUG-014, P02-E-01, P02-E-02 | tests/adversariais/defeitos-v4.test.js › BUG-014; tests/persistencia/armazenamento.test.js › obra persiste capítulos arquivados e checkpoints |
@@ -142,16 +142,16 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 
 | ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
 |---|---|---|---|---|---|---|
-| P04-A | Memória hierárquica (15 camadas, contratos) | P1 | 12 | pendente | P02-B, P03-C, P04-A-01, P04-A-02, P04-A-03, P04-A-04, P04-A-05 | — |
+| P04-A | Memória hierárquica (15 camadas, contratos) | P1 | 12 | implementada | P02-B, P03-C, P04-A-01, P04-A-02, P04-A-03, P04-A-04, P04-A-05 | tests/integracao/memoria-camadas.test.js › as 15 camadas da seção 37 declaram função, retenção, recuperação e contrato |
 | P04-B | Recuperação associativa híbrida (léxica, semântica, causal) | P1 | 16 | pendente | P02-F, P03-F, P01-BUG-011, P04-B-01, P04-B-02, P04-B-03, P04-B-04, P04-B-05 | — |
 | P04-C | Consolidação em níveis (cena → obra) | P1 | 8 | pendente | P04-A, P04-C-01, P04-C-02, P04-C-03 | — |
 | P04-D | Epistemologia completa (fonte, evidência, confiança) | P1 | 13 | pendente | P01-F, P04-A, P01-BUG-021, P04-D-01, P04-D-02, P04-D-03, P04-D-04 | — |
 | P04-E | Memória do leitor | P1 | 8 | pendente | P04-C, P04-E-01, P04-E-02, P04-E-03 | — |
-| P04-A-01 | contrato de cada uma das 15 camadas de memória | P1 | 2 | pendente | P02-B, P03-C | — |
-| P04-A-02 | memória de trabalho e curto prazo separadas da episódica | P1 | 3 | pendente | P02-B, P03-C, P04-A-01 | — |
-| P04-A-03 | memória prospectiva (intenções futuras) | P1 | 3 | pendente | P02-B, P03-C | — |
-| P04-A-04 | memória procedural (como fazer) | P1 | 2 | pendente | P02-B, P03-C | — |
-| P04-A-05 | esquecimento psicológico sem apagar a realidade | P1 | 2 | pendente | P02-B, P03-C | — |
+| P04-A-01 | contrato de cada uma das 15 camadas de memória | P1 | 2 | concluida | P02-B, P03-C | tests/integracao/memoria-camadas.test.js › as 15 camadas da seção 37 declaram função, retenção, recuperação e contrato; tests/integracao/memoria-camadas.test.js › o validador recusa camada incompleta; tests/integracao/memoria-camadas.test.js › a saída real das camadas do protagonista numa obra segue a forma declarada |
+| P04-A-02 | memória de trabalho e curto prazo separadas da episódica | P1 | 3 | concluida | P02-B, P03-C, P04-A-01 | tests/integracao/memoria-camadas.test.js › a memória de trabalho tem capacidade limitada (4) e o menos ativo sai; tests/integracao/memoria-camadas.test.js › decaimento próprio: a ativação cai a cada cena e o item sai abaixo do piso, sem mexer nos episódios; tests/integracao/memoria-camadas.test.js › curto prazo: os últimos 8 eventos vividos, e o que tem mais de um capítulo sai |
+| P04-A-03 | memória prospectiva (intenções futuras) | P1 | 3 | concluida | P02-B, P03-C | tests/integracao/memoria-camadas.test.js › a intenção com gatilho dispara só no contexto certo; tests/integracao/memoria-camadas.test.js › não envelhece antes do prazo e vence depois dele |
+| P04-A-04 | memória procedural (como fazer) | P1 | 2 | concluida | P02-B, P03-C | tests/integracao/memoria-camadas.test.js › a habilidade praticada reduz o custo do operador; tests/integracao/memoria-camadas.test.js › esquecimento lento: sem prática o domínio cai devagar (metade em 120 capítulos), nunca de uma vez |
+| P04-A-05 | esquecimento psicológico sem apagar a realidade | P1 | 2 | concluida | P02-B, P03-C | tests/integracao/memoria-camadas.test.js › o personagem esquece; o núcleo e os registros de continuidade mantêm o fato |
 | P04-B-01 | expansão por sinônimos e hiperônimos do OpenWordNet-PT | P1 | 3 | pendente | P02-F, P03-F | — |
 | P04-B-02 | recuperação por entidade, predicado e papel temático | P1 | 3 | pendente | P02-F, P03-F | — |
 | P04-B-03 | propagação de ativação no grafo causal | P1 | 3 | pendente | P02-F, P03-F | — |
@@ -462,21 +462,6 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 
 # Detalhe das subtarefas abertas
 
-## P02-B · Banco persistente (IndexedDB/OPFS/SQLite/arquivo)
-
-- **P02-B-01** frio em arquivo sobrevive a reinício do processo _(concluida, P0, complexidade 3)_
-  - aceita quando: obra parada, processo encerrado e retomada com o mesmo arquivo dá texto idêntico; arquivo truncado é detectado e recusado com mensagem clara
-  - teste: `tests/persistencia/armazenamento.test.js › frio em arquivo sobrevive a reinício do processo`
-  - depende de: P02-A
-- **P02-B-02** base SQLite WASM avaliada com números _(concluida, P0, complexidade 2)_
-  - aceita quando: tabela comparando escrita/leitura/tamanho com IndexedDB e arquivo; decisão registrada em DECISOES
-  - teste: `tests/persistencia/armazenamento.test.js › base SQLite WASM avaliada com números`
-  - depende de: P02-A
-- **P02-B-03** site grava o checkpoint em OPFS quando disponível e em IndexedDB senão _(concluida, P0, complexidade 3)_
-  - aceita quando: teste do site: parar, recarregar e retomar com cada base; mesma obra nas duas
-  - teste: `tests/persistencia/armazenamento.test.js › site grava o checkpoint em OPFS quando disponível e em IndexedDB senão`
-  - depende de: P02-A, P02-B-01
-
 ## P02-C · Índices (entidade, tempo, causal, pendências)
 
 - **P02-C-01** índice persistente por entidade consultado sem carregar o histórico _(pendente, P0, complexidade 3)_
@@ -615,23 +600,23 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 
 ## P04-A · Memória hierárquica (15 camadas, contratos)
 
-- **P04-A-01** contrato de cada uma das 15 camadas de memória _(pendente, P1, complexidade 2)_
+- **P04-A-01** contrato de cada uma das 15 camadas de memória _(concluida, P1, complexidade 2)_
   - aceita quando: cada camada declara função, retenção, recuperação e contrato; validador recusa camada incompleta
   - teste: `tests/integracao/memoria-camadas.test.js › contrato de cada uma das 15 camadas de memória`
   - depende de: P02-B, P03-C
-- **P04-A-02** memória de trabalho e curto prazo separadas da episódica _(pendente, P1, complexidade 3)_
+- **P04-A-02** memória de trabalho e curto prazo separadas da episódica _(concluida, P1, complexidade 3)_
   - aceita quando: capacidade limitada da memória de trabalho; decaimento próprio
   - teste: `tests/integracao/memoria-camadas.test.js › memória de trabalho e curto prazo separadas da episódica`
   - depende de: P02-B, P03-C, P04-A-01
-- **P04-A-03** memória prospectiva (intenções futuras) _(pendente, P1, complexidade 3)_
+- **P04-A-03** memória prospectiva (intenções futuras) _(concluida, P1, complexidade 3)_
   - aceita quando: intenção com gatilho dispara no contexto certo; não envelhece antes do prazo
   - teste: `tests/integracao/memoria-camadas.test.js › memória prospectiva (intenções futuras)`
   - depende de: P02-B, P03-C
-- **P04-A-04** memória procedural (como fazer) _(pendente, P1, complexidade 2)_
+- **P04-A-04** memória procedural (como fazer) _(concluida, P1, complexidade 2)_
   - aceita quando: habilidade praticada reduz custo do operador; esquecimento lento
   - teste: `tests/integracao/memoria-camadas.test.js › memória procedural (como fazer)`
   - depende de: P02-B, P03-C
-- **P04-A-05** esquecimento psicológico sem apagar a realidade _(pendente, P1, complexidade 2)_
+- **P04-A-05** esquecimento psicológico sem apagar a realidade _(concluida, P1, complexidade 2)_
   - aceita quando: personagem esquece, núcleo e registros de continuidade mantêm o fato
   - teste: `tests/integracao/memoria-camadas.test.js › esquecimento psicológico sem apagar a realidade`
   - depende de: P02-B, P03-C

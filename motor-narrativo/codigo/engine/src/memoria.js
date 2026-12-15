@@ -58,6 +58,11 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
   // passados pelo arquivamento e sem pendência vai inteiro para o frio; no lugar de cada episódio fica um objeto só com
   // acessores (na ordem original das chaves) que leem o bloco do frio quando alguém precisa — a recuperação só toca o bloco
   // se um termo da consulta aponta para ele ou se a cota do bloco pode entrar no Top-K. Escrita (revisões) vai direto ao frio.
+  // v4.21 · P04-A-05: esquecimento psicológico — o personagem deixa de recuperar o episódio; nada sai do núcleo nem do frio
+  const esquecidos = new Set();
+  // v4.21 · P04-A-03: memória prospectiva — intenção com gatilho (lugar, pessoa, tema) e prazo; dispara quando o contexto
+  // casa com o gatilho, não envelhece antes do prazo e sai ao ser cumprida ou ao vencer
+  const intencoes = new Map(); let seqInt = 0; // id → { id, dono, oque, gatilho, desde, prazo, estado }
   const BFR = new Map(); // `${dono}#${b}` → { sch: [listas de chaves], ix: [esquema de cada posição] }
   const cacheBlq = new Map(); // só desempenho
   const ESTB = { toques: 0, leituras: 0, ultimaConsulta: new Set() }; // só observação
@@ -151,7 +156,7 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
     const cap = contexto.cap ?? trabalho.cap;
     // v4.17 · BUG-031-09: lugar e presentes já pesam no componente de contexto; com consultaSemContexto, não entram também nos termos
     const qt = termos((consultaSemContexto ? [contexto.texto, contexto.objetivo] : [contexto.texto, contexto.objetivo, contexto.lugar, ...(contexto.presentes || [])]).filter(Boolean).join(' '));
-    const passa = (e) => cap - e.cap >= (contexto.minIdade ?? 0) && (contexto.incluirArquivados || !arquivado(e, cap));
+    const passa = (e) => cap - e.cap >= (contexto.minIdade ?? 0) && (contexto.incluirArquivados || !arquivado(e, cap)) && (contexto.incluirEsquecidos || !esquecidos.has(e.idx));
     const pontuar = (e, sim, maxS) => {
       const ctx = (e.lugar && e.lugar === contexto.lugar ? 0.5 : 0) + ((e.com || []).some((x) => (contexto.presentes || []).includes(x)) ? 0.5 : 0);
       const rec = 1 / (1 + Math.max(0, cap - e.cap) / 10);
@@ -198,6 +203,7 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
     const topo = topK(r, limite, melhor);
     const pend = topK(r.filter((x) => x.ep.pendente), Math.max(1, Math.ceil(limite / 3)), melhor);
     for (const x of pend) if (!topo.includes(x)) { const k = topo.length >= limite ? topo.findLastIndex((y) => !y.ep.pendente) : -1; if (k >= 0) topo.splice(k, 1, x); else if (topo.length < limite) topo.push(x); }
+    const idF = nucleo?.pers(dono) ?? dono; for (const x of topo.slice(0, 2)) focar(idF, 'ep:' + x.ep.idx, 'lembranca', 0.6); // o que se lembra entra em foco
     return topo.sort(melhor).map((x) => (x.ep.frio ? { ...x, ep: completo(x.ep) } : x)); // só o resultado volta do frio
   }
 
@@ -240,6 +246,16 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
   // pode sair da memória; antes, cada consulta percorria a obra inteira)
   const AGG = new Map(); let lidosAgg = 0; let resumosFora = 0;
   const aggDe = (x) => AGG.get(x) || AGG.set(x, { con: new Map(), proc: {}, rel: {}, curto: [] }).get(x);
+  // v4.21 · P04-A-02: memória de trabalho por personagem, separada da episódica — poucos itens em foco (CAP_TRABALHO), cada
+  // um com ativação que cai a cada troca de cena (DECAI_TRABALHO) e sai abaixo de PISO_TRABALHO; o que chega cheio empurra
+  // para fora o menos ativo. Curto prazo: os últimos eventos vividos (8), que saem também com a idade (CURTO_CAPS capítulos).
+  const CAP_TRABALHO = 4, DECAI_TRABALHO = 0.5, PISO_TRABALHO = 0.15, CURTO_CAPS = 1;
+  const focar = (id, chave, tipo, forca = 1) => { if (!id) return; const g = aggDe(id); const mt = (g.mt ||= []); const x = mt.find((y) => y.chave === chave);
+    if (x) { x.ativacao = Math.min(1, +(x.ativacao + forca).toFixed(4)); return; }
+    mt.push({ chave, tipo, ativacao: forca, desde: trabalho.cap });
+    if (mt.length > CAP_TRABALHO) { let k = 0; for (let j = 1; j < mt.length; j++) if (mt[j].ativacao < mt[k].ativacao) k = j; mt.splice(k, 1); } };
+  const decairTrabalho = () => { for (const g of AGG.values()) { if (!g.mt) continue; for (const x of g.mt) x.ativacao = +(x.ativacao * DECAI_TRABALHO).toFixed(4); g.mt = g.mt.filter((x) => x.ativacao >= PISO_TRABALHO); } };
+  const podarCurto = (g) => { const lim = trabalho.cap - CURTO_CAPS; let n = 0; while (n < g.curto.length && g.curto[n].cap < lim) n++; if (n) g.curto.splice(0, n); };
   function absorver() {
     if (!nucleo) return; const evs = nucleo.eventos; const nome = (x) => nucleo.entidadePorId(x)?.nome || x;
     for (; lidosAgg < evs.length; lidosAgg++) {
@@ -248,8 +264,9 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
       if (ev.tipo === 'mentir' && ev.papeis.paciente) aggDe(ev.papeis.paciente).con.set(ev.papeis.falso, { fato: ev.papeis.falso, estado: 'crê (falso)', metodo: 'ouviu', fonte: nome(ev.papeis.agente), confianca: 0.6, desde: ev.instante.cap, evento: ev.id });
       if (ev.tipo === 'desmentir' && ev.papeis.paciente) { const out = aggDe(ev.papeis.paciente).con; const x = out.get(ev.papeis.falso); if (x) Object.assign(x, { estado: 'refutado', confianca: 0, refutadoEm: ev.instante.cap }); out.set(ev.papeis.fato, { fato: ev.papeis.fato, estado: 'sabe', metodo: 'descobriu', fonte: null, confianca: 1, desde: ev.instante.cap, evento: ev.id }); }
       for (const id of new Set([ev.agente, ev.papeis.paciente, ...(ev.testemunhas || [])])) {
-        if (!id) continue; const g = aggDe(id); g.curto.push({ id: ev.id, tipo: ev.tipo, cap: ev.instante.cap }); if (g.curto.length > 8) g.curto.shift();
+        if (!id) continue; const g = aggDe(id); g.curto.push({ id: ev.id, tipo: ev.tipo, cap: ev.instante.cap }); if (g.curto.length > 8) g.curto.shift(); podarCurto(g); focar(id, 'ev:' + ev.id, ev.tipo, 1);
         if (ev.tipo === 'resolver_cena' && ev.agente === id && /sim/.test(ev.papeis.resultado)) { const o = nome(ev.papeis.objetivo); const k = (o.match(/infinito|vermelho|azul|seis olhos|técnica|truque|energia|luta|moeda/i) || ['outras práticas'])[0].toLowerCase(); g.proc[k] = (g.proc[k] || 0) + 1; }
+        if (ev.agente === id && ev.estadoAcao !== 'fracassada' && !/^(saber|mover|objetivo|resolver_cena|mudar_estado|mudar_relacao|tempo_corpo)$/.test(ev.tipo)) { const o = (g.op ||= {}); const x = (o[ev.tipo] ||= { n: 0, ultimo: 0 }); x.n++; x.ultimo = ev.instante.cap ?? 0; } // v4.21 · P04-A-04: prática por operador
         if (ev.tipo === 'mudar_relacao' && ev.agente === id) { const k = nome(ev.papeis.paciente); g.rel[k] = (g.rel[k] || 0) + Number(ev.papeis.delta || 0); }
       }
     }
@@ -260,7 +277,7 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
     return [...(AGG.get(nucleo.pers(persId))?.con.values() || [])];
   }
 
-  /** As camadas de memória de um personagem (13), num instante. */
+  /** As 15 camadas de memória de um personagem, num instante (contratos em memoria-contratos.js). */
   function camadas(persId, extras = {}) {
     consultar(persId);
     const cap = trabalho.cap; const meus = (porDono.get(persId) || []).map((i) => eps[i]);
@@ -268,29 +285,52 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
     absorver(); const g = (id && AGG.get(id)) || { proc: {}, rel: {}, curto: [] };
     const procedural = { ...g.proc }; const relacional = { ...g.rel };
     return {
-      trabalho: { ...trabalho },
-      curtoPrazo: g.curto.map((x) => ({ ...x })),
+      // v4.21 · P04-A-01: as 15 camadas da seção 37, cada uma com contrato em memoria-contratos.js
+      trabalho: (g.mt || []).map((x) => ({ ...x })), cena: { ...trabalho },
+      curtoPrazo: (podarCurto(g), g.curto.map((x) => ({ ...x }))),
+      recente: { total: meus.filter((e) => e.cap >= cap - 6).length, desde: cap - 6 },
       episodica: { total: meus.length, acessiveis: meus.filter((e) => !arquivado(e, cap)).length, arquivados: meus.filter((e) => arquivado(e, cap)).length, poucoAcessiveis: meus.filter((e) => acessibilidade(e, cap) < 0.2).length },
       semantica: conhecimento(persId),
-      procedural,
+      procedural: { ...procedural, ...(g.op ? { operadores: Object.fromEntries(Object.entries(g.op).map(([k, x]) => [k, { ...x }])) } : {}) },
       emocional: meus.filter((e) => e.emo >= 0.75).slice(-10).map(completo).map((e) => ({ cap: e.cap, oque: e.oque, resultado: e.resultado, emocao: e.emocao })),
       relacional,
-      prospectiva: nucleo ? nucleo.consultas.objetivosAtivos(id) : [],
+      prospectiva: [...(nucleo ? nucleo.consultas.objetivosAtivos(id) : []), ...[...intencoes.values()].filter((x) => x.dono === persId && x.estado === 'aberta').map((x) => ({ ...x }))],
       narrativa: extras.narrativa || null,
       discursiva: extras.discursiva || null,
-      permanente: { eventos: nucleo ? nucleo.eventos.length : 0 },
+      leitor: extras.leitor || null,
+      historica: { eventos: nucleo ? nucleo.totalEventos?.() ?? nucleo.eventos.length : 0 },
+      autoral: extras.autoral || null,
+      permanente: { eventos: nucleo ? nucleo.totalEventos?.() ?? nucleo.eventos.length : 0 },
     };
   }
 
   return exporEstado({
     gravar, recuperar, lembrancaPara, consolidar, buscarResumos, conhecimento, camadas, acessibilidade, arquivado,
-    definirTrabalho(t) { Object.assign(trabalho, t); },
+    /** v4.21 · P04-A-04: domínio de um operador pela prática, em [0, 1): n/(n+4), que cai devagar sem prática (metade em 120 capítulos). */
+    dominio(persId, opId, cap = trabalho.cap) { absorver(); const x = AGG.get(nucleo?.pers(persId) ?? persId)?.op?.[opId]; if (!x) return 0; return +((x.n / (x.n + 4)) / (1 + Math.max(0, cap - x.ultimo) / 120)).toFixed(4); },
+    esquecer(dono, idx) { if ((porDono.get(dono) || []).includes(idx)) esquecidos.add(idx); },
+    lembrarDeNovo(idx) { esquecidos.delete(idx); },
+    pretender(dono, oque, { lugar = null, pessoa = null, tema = null, prazo = null } = {}) { const id = 'int' + ++seqInt; intencoes.set(id, { id, dono, oque, gatilho: { lugar, pessoa, tema }, desde: trabalho.cap, prazo, estado: 'aberta' }); return id; },
+    intencoesPara(dono, ctx = {}) {
+      const cap = ctx.cap ?? trabalho.cap; const r = [];
+      for (const x of intencoes.values()) {
+        if (x.dono !== dono || x.estado !== 'aberta') continue;
+        if (x.prazo != null && cap > x.prazo) { x.estado = 'vencida'; continue; }
+        const g = x.gatilho; const casa = (!g.lugar || g.lugar === (ctx.lugar ?? trabalho.lugar)) && (!g.pessoa || (ctx.presentes ?? trabalho.presentes ?? []).includes(g.pessoa)) && (!g.tema || g.tema === (ctx.tema ?? trabalho.tema));
+        if (casa) r.push({ ...x });
+      }
+      return r;
+    },
+    cumprirIntencao(id) { const x = intencoes.get(id); if (x && x.estado === 'aberta') x.estado = 'cumprida'; return !!x; },
+    definirTrabalho(t) { const muda = (t.cena != null && t.cena !== trabalho.cena) || (t.cap != null && t.cap !== trabalho.cap); Object.assign(trabalho, t); if (muda) decairTrabalho(); },
+    focar: (persId, chave, tipo, forca) => focar(nucleo?.pers(persId) ?? persId, chave, tipo, forca),
+    emFoco: (persId) => { absorver(); return ((AGG.get(nucleo?.pers(persId) ?? persId)?.mt) || []).map((x) => ({ ...x })); },
     get episodios() { return eps; }, blocosFrios: () => ({ blocos: BFR.size, toques: ESTB.toques, leituras: ESTB.leituras, lidosNaUltimaConsulta: ESTB.ultimaConsulta.size }), get resumos() { return resumos; },
     esfriar, episodio: (i) => { if (eps[i]?.seg) hidratar(eps[i].dono); return eps[i] ? completo(eps[i]) : null; },
     compactar(ateCap) { let n = 0; while (n < resumos.length - 12 && resumos[n].cap <= ateCap) n++; // os 12 últimos ficam (o resumo da obra os mostra)
       resumosFora += n; return resumos.splice(0, n); }, // v4.4 · BUG-031
     exportar() { const cap = trabalho.cap; return { episodios: eps.length, porPersonagem: Object.fromEntries([...porDono.entries()].map(([k, v]) => [k, v.length])), arquivados: eps.filter((e) => arquivado(e, cap)).length, lembrancas: lembrados.size, lembrancasAntigas: [...lembrados].filter((i) => cap - eps[i].cap >= 10).length, resumos: resumosFora + resumos.length, pesos }; },
-  }, { eps, porDono, df, resumos, trabalho, lembrados, AGG, indice, blocos, pendentesDe, SEG, BFR }, { blocosFrios: [() => BFR.size, () => reinstalarBlocos()], somaLen: [() => somaLen, (x) => { somaLen = x; }], lidosAgg: [() => lidosAgg, (x) => { lidosAgg = x; }], resumosFora: [() => resumosFora, (x) => { resumosFora = x; }], frioAte: [() => frioAte, (x) => { frioAte = x; }] });
+  }, { eps, porDono, df, resumos, trabalho, lembrados, AGG, indice, blocos, pendentesDe, SEG, BFR, esquecidos, intencoes }, { seqInt: [() => seqInt, (x) => { seqInt = x; }], blocosFrios: [() => BFR.size, () => reinstalarBlocos()], somaLen: [() => somaLen, (x) => { somaLen = x; }], lidosAgg: [() => lidosAgg, (x) => { lidosAgg = x; }], resumosFora: [() => resumosFora, (x) => { resumosFora = x; }], frioAte: [() => frioAte, (x) => { frioAte = x; }] });
 }
 
 // ───────── persistência (18) ─────────

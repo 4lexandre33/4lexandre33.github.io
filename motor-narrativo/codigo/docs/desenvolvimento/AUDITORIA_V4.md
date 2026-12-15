@@ -116,7 +116,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | P01-F | Integridade epistemológica (revelar a A não muda B) | incorreto | concluida |
 | P01-G | Regressões críticas BUG-001…019 com testes | inexistente | concluida |
 | P02-A | Abstração de armazenamento | inexistente | concluida |
-| P02-B | Banco persistente (IndexedDB/OPFS/SQLite/arquivo) | parcial | integrada |
+| P02-B | Banco persistente (IndexedDB/OPFS/SQLite/arquivo) | parcial | concluida |
 | P02-C | Índices (entidade, tempo, causal, pendências) | parcial | validada |
 | P02-D | Checkpoints reais com estado e RNG | superficial | validada |
 | P02-E | Paginação e salvamento de obras paginadas | incorreto | validada |
@@ -129,7 +129,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | P03-E | Espaço e tempo (hierarquia, rotas, calendário) | parcial | pendente |
 | P03-F | Inferência com justificativa e manutenção de verdade | superficial | pendente |
 | P03-G | Inversão do fluxo: evento antes da frase | parcial | pendente |
-| P04-A | Memória hierárquica (15 camadas, contratos) | parcial | pendente |
+| P04-A | Memória hierárquica (15 camadas, contratos) | parcial | implementada |
 | P04-B | Recuperação associativa híbrida (léxica, semântica, causal) | parcial | pendente |
 | P04-C | Consolidação em níveis (cena → obra) | parcial | pendente |
 | P04-D | Epistemologia completa (fonte, evidência, confiança) | parcial | pendente |

@@ -739,7 +739,7 @@ export { criarRede, operacaoDe } from './rede.js';
 export { carregarCombinacoes, combinacoesCarregadas, estatisticasCombinacoes, descarregarCombinacoes, combinacoesDe, explicarCombinacao, sugerir as sugerirCombinacao, plausibilidade, papelTematico, nomeRelacao } from './combinacoes.js';
 export { criarMetas, pesoObjetivo, papelDeOposicao, PAPEIS_OPOSICAO, DURABILIDADE } from './metas.js';
 export { criarNucleo, aplicarEvento, ACOES, consultarNucleo } from './nucleo.js';
-export { OPERADORES, FAMILIAS as FAMILIAS_ACAO, validarOperador, instalarAcoes, operador, executar as executarAcao, realizar as realizarAcao, planejar as planejarAcoes, verboDoMundo, acoesDoPacote, reentrarEmCena } from './acoes.js'; // v4.8 · P03-B: linguagem universal de ações
+export { OPERADORES, FAMILIAS as FAMILIAS_ACAO, validarOperador, instalarAcoes, operador, executar as executarAcao, realizar as realizarAcao, planejar as planejarAcoes, verboDoMundo, acoesDoPacote, reentrarEmCena, custoDoOperador } from './acoes.js'; // v4.8 · P03-B: linguagem universal de ações
 export { topK } from './memoria.js';
 export { criarInferencia, fatosDoNucleo, REGRAS_BASE } from './inferencia.js'; // v4.13 · P03-F
 export { criarMemoria, PESOS_RELEVANCIA, PESOS_LEMBRANCA, salvarObra, validarSalvo, retomarObra, hashTexto, VERSAO_SALVO } from './memoria.js';
@@ -772,3 +772,4 @@ export { codificar, decodificar, criarCheckpointer, mapaDeIdentidade, fabricar, 
 export { VERSAO_CHECKPOINT } from './obra.js';
 export { criarFrio, baseMemoria as baseFrioMemoria, baseArquivo as baseFrioArquivo, baseOPFS } from './frio.js';
 export { validarEvento, validarEntidade, validarHistorico, proposicaoDe, validarProposicao, CLASSES_ENTIDADE, PAPEIS_TEMATICOS, MODALIDADES } from './contratos.js';
+export { CAMADAS_MEMORIA, validarCamada, validarCamadas, conferirCamadas } from './memoria-contratos.js'; // v4.21 · P04-A-01

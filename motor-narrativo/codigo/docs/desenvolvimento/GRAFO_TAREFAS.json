@@ -643,7 +643,7 @@
       "estimativaComplexidade": 3
     },
     {
-      "estado": "integrada",
+      "estado": "concluida",
       "evidencias": [
         {
           "tipo": "teste",
@@ -664,6 +664,16 @@
           "tipo": "teste",
           "ref": "tests/persistencia/frio.test.js › obra com janela e frio em arquivo: texto idêntico, episódios e memórias antigas fora da RAM, retomada idêntica com o mesmo arquivo",
           "data": "2026-12-13"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/persistencia/frio-processos.test.js › frio em arquivo sobrevive a reinício do processo",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/escala/memoria-por-capitulo.test.js › (ck[300] − ck[150]) / 150 < 3 KB, com o registro por estrutura",
+          "data": "2026-12-15"
         }
       ],
       "id": "P02-B",
@@ -691,7 +701,7 @@
         "P02-B-02",
         "P02-B-03"
       ],
-      "notas": "v4.10: subtarefas concluídas (frio entre processos com impressão digital; SQLite WASM avaliado; checkpoint do site no OPFS ou IndexedDB). Só conclui junto com o BUG-031 (memória que ainda cresce 16,8 KB/cap no checkpoint).",
+      "notas": "v4.10: subtarefas concluídas (frio entre processos com impressão digital; SQLite WASM avaliado; checkpoint do site no OPFS ou IndexedDB). Só conclui junto com o BUG-031 (memória que ainda cresce 16,8 KB/cap no checkpoint). v4.21: concluída com a BUG-031.",
       "prioridade": "P0",
       "invariantes": [],
       "descricao": "Banco persistente (IndexedDB/OPFS/SQLite/arquivo) — requisitos: ARQUITETURA DE ARMAZENAMENTO HIERÁRQUICO",
@@ -1403,8 +1413,14 @@
       "estimativaComplexidade": 17
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "implementada",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/memoria-camadas.test.js › as 15 camadas da seção 37 declaram função, retenção, recuperação e contrato",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P04-A",
       "fase": "P04",
       "titulo": "Memória hierárquica (15 camadas, contratos)",
@@ -1454,7 +1470,8 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 12
+      "estimativaComplexidade": 12,
+      "notas": "v4.21: as 15 camadas têm contrato validado e saída conferida numa obra real; trabalho, curto prazo, prospectiva (gatilho e prazo), procedural (domínio por operador, custo efetivo, esquecimento lento) e esquecimento psicológico implementados e testados, sem mudar a obra. Falta integrar à geração (intenções e custo procedural ainda não mudam escolhas do texto): fica implementada até essa integração passar por A/B."
     },
     {
       "estado": "pendente",
@@ -6217,7 +6234,7 @@
       "estimativaComplexidade": 3
     },
     {
-      "estado": "implementada",
+      "estado": "concluida",
       "evidencias": [
         {
           "tipo": "teste",
@@ -6232,6 +6249,11 @@
         {
           "tipo": "teste",
           "ref": "tests/escala/memoria-por-capitulo.test.js › (ck[300] − ck[150]) / 150 < 3 KB, com o registro por estrutura",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-031 estado da obra não cresce linearmente com capítulos: (ck[300] − ck[150]) / 150 < 3 KB, frio em arquivo",
           "data": "2026-12-15"
         }
       ],
@@ -6260,7 +6282,7 @@
         "tests/adversariais/defeitos-v4.test.js › BUG-031"
       ],
       "arquivosAfetados": [],
-      "notas": "v4.15: 15,3 → 7,05 KB por capítulo (100 caps) e 13,6 → 6,55 (300 caps), sem o conteúdo do frio, obra idêntica. O que resta depende de mudar a regra de busca do protagonista (BUG-031-09, com A/B) e de várias estruturas pequenas. v4.18: critério de crescimento da BUG-031-06 atingido (2,90 KB/cap). O teste adversarial antigo (razão entre os checkpoints 6 e 12 < 1,25) continua it.fails: mede o começo da obra, quando o elenco, os lugares e os objetivos ainda estão sendo criados (1,30; 1,27 sem o conteúdo frio). v4.19: teste adversarial antigo 1,30 → 1,27 (limite 1,25) — mede o aquecimento do começo da obra. v4.20: todas as subtarefas concluídas e o critério de longo prazo atingido (2,39 KB/cap). O teste adversarial antigo continua it.fails: checkpoint 12 / checkpoint 6 = 1,27 com o frio em memória dentro do checkpoint (1,22 sem ele). Esse teste mede o aquecimento do começo da obra (inventários dos lugares na primeira visita, primeira geração de moldes, elenco entrando no núcleo). Decisão pendente do autor da especificação: trocar o critério da macro pelo de 150 → 300 ou manter.",
+      "notas": "v4.15: 15,3 → 7,05 KB por capítulo (100 caps) e 13,6 → 6,55 (300 caps), sem o conteúdo do frio, obra idêntica. O que resta depende de mudar a regra de busca do protagonista (BUG-031-09, com A/B) e de várias estruturas pequenas. v4.18: critério de crescimento da BUG-031-06 atingido (2,90 KB/cap). O teste adversarial antigo (razão entre os checkpoints 6 e 12 < 1,25) continua it.fails: mede o começo da obra, quando o elenco, os lugares e os objetivos ainda estão sendo criados (1,30; 1,27 sem o conteúdo frio). v4.19: teste adversarial antigo 1,30 → 1,27 (limite 1,25) — mede o aquecimento do começo da obra. v4.20: todas as subtarefas concluídas e o critério de longo prazo atingido (2,39 KB/cap). O teste adversarial antigo continua it.fails: checkpoint 12 / checkpoint 6 = 1,27 com o frio em memória dentro do checkpoint (1,22 sem ele). Esse teste mede o aquecimento do começo da obra (inventários dos lugares na primeira visita, primeira geração de moldes, elenco entrando no núcleo). Decisão pendente do autor da especificação: trocar o critério da macro pelo de 150 → 300 ou manter. v4.21: critério da macro trocado com o autor da especificação (14/12): o teste adversarial passou a medir o crescimento de 150 a 300 capítulos com o frio em arquivo, em vez da razão entre os checkpoints 12 e 6 (que media o aquecimento do começo da obra). Passa.",
       "prioridade": "P0",
       "invariantes": [],
       "descricao": "Corrigir BUG-031: Crescimento contínuo do heap — requisitos: Crescimento contínuo do heap",
@@ -8242,8 +8264,24 @@
       "estimativaComplexidade": 2
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/memoria-camadas.test.js › as 15 camadas da seção 37 declaram função, retenção, recuperação e contrato",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/memoria-camadas.test.js › o validador recusa camada incompleta",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/memoria-camadas.test.js › a saída real das camadas do protagonista numa obra segue a forma declarada",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P04-A-01",
       "fase": "P04",
       "titulo": "contrato de cada uma das 15 camadas de memória",
@@ -8281,8 +8319,24 @@
       "estimativaComplexidade": 2
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/memoria-camadas.test.js › a memória de trabalho tem capacidade limitada (4) e o menos ativo sai",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/memoria-camadas.test.js › decaimento próprio: a ativação cai a cada cena e o item sai abaixo do piso, sem mexer nos episódios",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/memoria-camadas.test.js › curto prazo: os últimos 8 eventos vividos, e o que tem mais de um capítulo sai",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P04-A-02",
       "fase": "P04",
       "titulo": "memória de trabalho e curto prazo separadas da episódica",
@@ -8321,8 +8375,19 @@
       "estimativaComplexidade": 3
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/memoria-camadas.test.js › a intenção com gatilho dispara só no contexto certo",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/memoria-camadas.test.js › não envelhece antes do prazo e vence depois dele",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P04-A-03",
       "fase": "P04",
       "titulo": "memória prospectiva (intenções futuras)",
@@ -8360,8 +8425,19 @@
       "estimativaComplexidade": 3
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/memoria-camadas.test.js › a habilidade praticada reduz o custo do operador",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/memoria-camadas.test.js › esquecimento lento: sem prática o domínio cai devagar (metade em 120 capítulos), nunca de uma vez",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P04-A-04",
       "fase": "P04",
       "titulo": "memória procedural (como fazer)",
@@ -8399,8 +8475,14 @@
       "estimativaComplexidade": 2
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/memoria-camadas.test.js › o personagem esquece; o núcleo e os registros de continuidade mantêm o fato",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P04-A-05",
       "fase": "P04",
       "titulo": "esquecimento psicológico sem apagar a realidade",

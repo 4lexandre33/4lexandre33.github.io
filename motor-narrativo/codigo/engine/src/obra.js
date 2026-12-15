@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.20.0';
+export const VERSAO_CHECKPOINT = '4.21.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario } from './pacotes.js';
 import { criarAplicador } from './aprendizado.js';
@@ -1501,7 +1501,7 @@ export function* gerarObra(opcoes = {}) {
     return x;
   })();
   const metas = { ...MT.exportar(P), maisPesados: OLC.filter((g) => g.dono === 'G').map((g) => ({ descricao: g.descricao, escala: g.escala, estado: g.estado, prazo: g.prazo ?? null, aposta: g.aposta || null, peso: pesoObjetivo(g, nCap) })).sort((a, b) => b.peso - a.peso).slice(0, 12) };
-  const memoria = { ...MEM.exportar(), camadasDoProtagonista: MEM.camadas('G', { narrativa: { perguntasAbertas: rede.questoes.emAberto.length, pendencias: rede.questoes.emAberto.slice(0, 8) }, discursiva: { leitorJaSabe: (mundo.leitorSabe || []).length ?? null } }), resumos: MEM.resumos.slice(-12) };
+  const memoria = { ...MEM.exportar(), camadasDoProtagonista: MEM.camadas('G', { narrativa: { perguntasAbertas: rede.questoes.emAberto.length, pendencias: rede.questoes.emAberto.slice(0, 8) }, discursiva: { leitorJaSabe: (mundo.leitorSabe || []).length ?? null }, leitor: { expostos: (mundo.leitorSabe || []).length }, autoral: (() => { const sg = SG.resumo(); const ps = [...(NI._estado().pinos.preps?.values() || [])]; return { livros: sg.livros.length, livroAtual: SG.livro?.titulo ?? null, arcoAtual: SG.arco?.tipo ?? SG.arco?.id ?? null, preparacoesAbertas: ps.filter((p) => p.estado === 'aberta').length, preparacoesPagas: ps.filter((p) => p.estado === 'paga').length }; })() }), resumos: MEM.resumos.slice(-12) };
   const agentes = AG.exportar();
   const narrativa = { ...NI.exportar(), causal: GC.exportar(), cascata: CAS.exportar() };
   const CF0 = CRIT.fora; const nCrit = CF0.n + CRIT.capitulos.length; // v4.4: o acumulado dos capítulos que saíram da memória + os da janela

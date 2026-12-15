@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      4.20.0
+// @version      4.21.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -851,7 +851,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.20.0";
+  var VERSAO = "4.21.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -1506,9 +1506,9 @@ pousar|pardal libélula corvo vespa
       if (!C2.has(nome)) C2.set(nome, { nome, apelidos: /* @__PURE__ */ new Set([nome]), pessoa: 0, lugar: 0, mencoes: 0, falas: 0, sujeito: 0, primeira: Infinity, g: { m: 0, f: 0 }, dado: false });
       return C2.get(nome);
     };
-    const ligar = (forma, nome) => {
-      apelido.set(forma.toLowerCase(), nome);
-      reg(nome).apelidos.add(forma);
+    const ligar = (forma2, nome) => {
+      apelido.set(forma2.toLowerCase(), nome);
+      reg(nome).apelidos.add(forma2);
     };
     for (const e of conhecidos) {
       const formas2 = String(e).split("|").map((s) => s.trim()).filter(Boolean);
@@ -2156,8 +2156,8 @@ pousar|pardal libélula corvo vespa
   var IRREG_POS = [["presente", 0], ["presente", 2], ["presente", 5], ["perfeito", 0], ["perfeito", 2], ["perfeito", 5], ["imperfeito", 2], ["imperfeito", 5], ["mais-que-perfeito", 2], ["futuro do pretérito", 2], ["futuro do pretérito", 5], ["gerúndio", null], ["particípio", null], ["infinitivo", null], ["subjuntivo imperfeito", 2]];
   var IRREG_POS14 = IRREG_POS.filter((_, j) => j !== 3);
   var posDe = (lista5) => lista5.length === 15 ? IRREG_POS : lista5.length === 14 ? IRREG_POS14 : null;
-  function tempoEPessoa(forma, lema) {
-    const f = String(forma).toLowerCase().replace(/-.*$/, "");
+  function tempoEPessoa(forma2, lema) {
+    const f = String(forma2).toLowerCase().replace(/-.*$/, "");
     if (f === lema) return { tempo: "infinitivo", pessoa: null };
     const irr = IRREGULARES[lema];
     if (irr) {
@@ -3941,7 +3941,7 @@ pousar|pardal libélula corvo vespa
   var STOP = new Set("a o as os um uma de do da dos das e que em no na nos nas para por com sem se não mas como ele ela eles elas seu sua seus suas lhe me te nos já mais muito foi era ser estar ao à é pelo pela isso este esta esse essa aquele aquela quando onde porque pois então ainda só também havia tinha estava".split(" "));
   var GENERICOS = new Set("andar ir vir olhar ver falar dizer pegar fazer colocar pôr ficar sair entrar comer beber rir chorar correr tocar segurar mexer abrir fechar bater cair levantar sentar mover dar ter usar".split(" "));
   var casarCaixa = (modelo, w) => /^[A-ZÀ-Ý]/.test(modelo) ? w.charAt(0).toUpperCase() + w.slice(1) : w;
-  function especificos(lema, forma, n) {
+  function especificos(lema, forma2, n) {
     const rel2 = relacoesDe(lema);
     if (!rel2) return [];
     const out = [];
@@ -3956,22 +3956,22 @@ pousar|pardal libélula corvo vespa
       if (x === lema || /\s/.test(x)) continue;
       const a = analisarPalavra(x);
       if (!a || a.classe !== "verbo" || GENERICOS.has(a.lema)) continue;
-      const f = flexionarComo(forma, x.replace(/-se$/, ""));
+      const f = flexionarComo(forma2, x.replace(/-se$/, ""));
       if (f && !out.includes(f)) out.push(f);
       if (out.length >= n) break;
     }
     return out;
   }
-  function sinonimosFlexionados(forma, n) {
+  function sinonimosFlexionados(forma2, n) {
     if (!relacoesCarregadas()) return [];
-    const a = analisarPalavra(forma);
-    const rel2 = relacoesDe(a ? a.lema : forma);
+    const a = analisarPalavra(forma2);
+    const rel2 = relacoesDe(a ? a.lema : forma2);
     if (!rel2) return [];
     const out = [];
     for (const x of [...rel2.S || [], ...rel2.V || []]) {
       if (/\s/.test(x) || x === (a && a.lema)) continue;
-      const f = flexionarComo(forma, x.replace(/-se$/, ""));
-      if (f && !out.includes(f) && f !== forma) out.push(f);
+      const f = flexionarComo(forma2, x.replace(/-se$/, ""));
+      if (f && !out.includes(f) && f !== forma2) out.push(f);
       if (out.length >= n) break;
     }
     return out;
@@ -4539,7 +4539,7 @@ pousar|pardal libélula corvo vespa
         }
         const aux = toks[k - 1] && /^(tinha|tinham|havia|haviam|tivera|houvera)$/.test(ant);
         const tempo = aux ? "mais_que_perfeito" : tempoDe(b);
-        const forma = /(ndo)$/.test(b) ? "gerundio" : /(ar|er|ir|or)$/.test(b) ? "infinitivo" : "finito";
+        const forma2 = /(ndo)$/.test(b) ? "gerundio" : /(ar|er|ir|or)$/.test(b) ? "infinitivo" : "finito";
         const janela = toks.slice(Math.max(0, k - 3), k).map((x) => x.w);
         let modo = "aconteceu";
         const ninguem = janela.some((x) => x === "ninguém" || x === "nada" || x === "nenhum" || x === "nenhuma");
@@ -4548,10 +4548,10 @@ pousar|pardal libélula corvo vespa
         else if (RE_IMINENTE.test(texto.slice(0, ini))) modo = "iminente";
         else if (janela.some((x) => INTENCAO2.has(x)) || RE_PARA.test(texto.slice(Math.max(0, ini - 12), ini))) modo = "planejado";
         else if (janela.some((x) => POSSIVEL.has(x)) || tempo === "futuro_pret" || /(asse|esse|isse|assem|essem|issem)$/.test(b) || RE_SE.test(texto.slice(0, ini).split(/[.;]/).pop())) modo = "possível";
-        if (forma === "infinitivo" && modo === "aconteceu") {
+        if (forma2 === "infinitivo" && modo === "aconteceu") {
           if (!janela.some((x) => COMECO.has(x))) modo = "planejado";
         }
-        if (forma === "gerundio" && modo === "aconteceu" && daFrase.length) continue;
+        if (forma2 === "gerundio" && modo === "aconteceu" && daFrase.length) continue;
         const frequencia = habito || janela.some((x) => HABITO_VERBO.has(x)) || tempo === "imperfeito" && RE_HABITO.test(texto) ? "habitual" : "singular";
         let ordem = "agora";
         if (tempo === "mais_que_perfeito" || antesTxt || dentroLembranca) ordem = "antes";
@@ -8082,10 +8082,10 @@ N11.extincao 0.5: sumir desaparecer
     (resultado.frases || []).forEach((f, i) => {
       if (f.tipo === "quebra" || f.tipo === "titulo") return;
       const t = f.texto;
-      for (const [forma, nome] of mapa) {
-        const re = new RegExp(`(^|[^\\p{L}])(${forma.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})(?![\\p{L}])`, "iu");
+      for (const [forma2, nome] of mapa) {
+        const re = new RegExp(`(^|[^\\p{L}])(${forma2.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})(?![\\p{L}])`, "iu");
         const m = t.match(re);
-        if (m && !/^\p{Lu}/u.test(forma)) ligacoes.push({ frase: i, texto: m[2], refere: nome, motivo: "apelido declarado" });
+        if (m && !/^\p{Lu}/u.test(forma2)) ligacoes.push({ frase: i, texto: m[2], refere: nome, motivo: "apelido declarado" });
       }
       for (const m of t.matchAll(/(?:^|[^\p{L}])([oOaA])\s+(\p{Ll}+)/gu)) {
         const nomeAg = m[2];
@@ -9301,6 +9301,147 @@ N11.extincao 0.5: sumir desaparecer
   fx("O", "eu tu ele ela nós eles elas me te se lhe lhes nos mim ti si você vocês isso isto aquilo esse essa este esta aquele aquela meu minha seu sua nosso nossa quem algo alguém ninguém nada tudo");
   fx("C", "e ou mas porém contudo que porque pois quando enquanto embora nem portanto");
   fx("U", "dois duas três quatro cinco seis sete oito nove dez cem mil");
+
+  // engine/src/memoria-contratos.js
+  var forma = (tipo, campos = []) => ({ tipo, campos });
+  var CAMADAS_MEMORIA = [
+    {
+      id: "trabalho",
+      nome: "memória de trabalho",
+      estado: "implementada",
+      funcao: "o que está em foco agora para o personagem (eventos da cena, lembranças recém-recuperadas)",
+      retencao: { politica: "capacidade fixa; ativação cai a cada troca de cena e o item sai abaixo do piso; cheio, sai o menos ativo", capacidade: 4, decaimento: "ativação × 0,5 por cena; sai abaixo de 0,15" },
+      recuperacao: { mecanismo: "leitura direta do foco (MEM.emFoco)", custo: "O(capacidade)" },
+      contrato: { fonte: "memoria.js · focar/decairTrabalho (AGG.mt)", saida: forma("lista", ["chave", "tipo", "ativacao", "desde"]), garante: ["nunca mais que a capacidade", "ativação em (0, 1]", "independe da memória episódica (apagar episódios não mexe no foco)"] }
+    },
+    {
+      id: "curtoPrazo",
+      nome: "memória de curto prazo",
+      estado: "implementada",
+      funcao: "os últimos eventos vividos ou testemunhados, na ordem",
+      retencao: { politica: "os 8 últimos e só do capítulo atual e do anterior", capacidade: 8, decaimento: "sai com a idade (mais de 1 capítulo)" },
+      recuperacao: { mecanismo: "lista em ordem de chegada", custo: "O(8)" },
+      contrato: { fonte: "memoria.js · absorver (AGG.curto)", saida: forma("lista", ["id", "tipo", "cap"]), garante: ["no máximo 8", "ordem dos eventos do núcleo"] }
+    },
+    {
+      id: "recente",
+      nome: "memória recente",
+      estado: "implementada",
+      funcao: "episódios dos últimos capítulos, ainda vívidos e sempre acessíveis",
+      retencao: { politica: "episódios com idade até 6 capítulos ficam quentes (o frio começa depois)", capacidade: null, decaimento: "passa a episódica fria com a janela" },
+      recuperacao: { mecanismo: "os episódios do dono com cap ≥ atual − 6", custo: "O(recentes)" },
+      contrato: { fonte: "memoria.js · episódios ainda não esfriados", saida: forma("resumo", ["total", "desde"]), garante: ["conteúdo completo sem ler o frio"] }
+    },
+    {
+      id: "episodica",
+      nome: "memória episódica",
+      estado: "implementada",
+      funcao: "o que o personagem viveu, com lugar, pessoas, resultado e emoção",
+      retencao: { politica: "nunca removida; esfria (conteúdo no frio), arquiva (pouco importante e antiga) e congela em blocos", capacidade: null, decaimento: "acessibilidade A(t) = (0,35 + 0,4I + 0,3E + 0,1R) / (1 + Δt/60)" },
+      recuperacao: { mecanismo: "BM25 exato com índice invertido + contexto, importância, emoção, recência e pendência; poda por cota de bloco; canal obrigatório de pendências", custo: "candidatos com termo em comum + blocos cuja cota alcança o K-ésimo" },
+      contrato: { fonte: "memoria.js · gravar/recuperar/esfriar", saida: forma("resumo", ["total", "acessiveis", "arquivados", "poucoAcessiveis"]), garante: ["recuperação igual à varredura completa", "pendência não envelhece"] }
+    },
+    {
+      id: "semantica",
+      nome: "memória semântica",
+      estado: "implementada",
+      funcao: "o que o personagem sabe, crê ou teve refutado, com fonte, método, confiança e data",
+      retencao: { politica: "permanente; crença refutada fica marcada, não apagada", capacidade: null, decaimento: "nenhum (só refutação)" },
+      recuperacao: { mecanismo: "por fato (MEM.conhecimento)", custo: "O(fatos do personagem)" },
+      contrato: { fonte: "memoria.js · absorver (eventos saber/mentir/desmentir)", saida: forma("lista", ["fato", "estado", "metodo", "fonte", "confianca", "desde"]), garante: ["crença falsa não altera a verdade do núcleo"] }
+    },
+    {
+      id: "procedural",
+      nome: "memória procedural",
+      estado: "implementada",
+      funcao: "como fazer: práticas e operadores que o personagem domina",
+      retencao: { politica: "contagem por operador praticado (e por prática da cena), com o capítulo da última vez", capacidade: null, decaimento: "lento: domínio n/(n+4) dividido por (1 + Δt/120)" },
+      recuperacao: { mecanismo: "domínio por operador (MEM.dominio) → custo efetivo (custoDoOperador)", custo: "O(1)" },
+      contrato: { fonte: "memoria.js · absorver (ações bem-sucedidas do agente); acoes.js · custoDoOperador", saida: forma("mapa"), garante: ["prática reduz a energia do operador até a metade", "sem prática cai devagar, nunca zera de uma vez"] }
+    },
+    {
+      id: "emocional",
+      nome: "memória emocional",
+      estado: "implementada",
+      funcao: "os episódios mais marcantes (emoção alta), que colorem o humor e as escolhas",
+      retencao: { politica: "episódios com emoção ≥ 0,75 nunca são arquivados (o arquivamento exige emoção < 0,6)", capacidade: null, decaimento: "mais lento: a emoção entra na acessibilidade" },
+      recuperacao: { mecanismo: "filtro por emoção; peso emo na relevância", custo: "O(episódios do dono)" },
+      contrato: { fonte: "memoria.js · episódios com emo ≥ 0,75; afeto.js (humor)", saida: forma("lista", ["cap", "oque", "resultado", "emocao"]), garante: ["episódio marcante não é arquivado"] }
+    },
+    {
+      id: "relacional",
+      nome: "memória relacional",
+      estado: "implementada",
+      funcao: "o saldo das relações com cada pessoa, pelo que aconteceu entre eles",
+      retencao: { politica: "soma das mudanças de relação por pessoa", capacidade: null, decaimento: "nenhum" },
+      recuperacao: { mecanismo: "por pessoa", custo: "O(1)" },
+      contrato: { fonte: "memoria.js · absorver (mudar_relacao)", saida: forma("mapa"), garante: ["igual à soma dos eventos do núcleo"] }
+    },
+    {
+      id: "prospectiva",
+      nome: "memória prospectiva",
+      estado: "implementada",
+      funcao: "o que o personagem pretende fazer: objetivos ativos do núcleo e intenções com gatilho e prazo",
+      retencao: { politica: "intenção aberta até ser cumprida ou vencer o prazo; objetivo enquanto ativo", capacidade: null, decaimento: "não envelhece antes do prazo" },
+      recuperacao: { mecanismo: "intenções cujo gatilho (lugar, pessoa, tema) casa com o contexto (MEM.intencoesPara)", custo: "O(intenções abertas)" },
+      contrato: { fonte: "memoria.js · pretender/intencoesPara/cumprirIntencao; nucleo.js · objetivosAtivos", saida: forma("lista"), garante: ["dispara só no contexto do gatilho", "não vence antes do prazo", "objetivos vêm do núcleo"] }
+    },
+    {
+      id: "narrativa",
+      nome: "memória narrativa",
+      estado: "implementada",
+      funcao: "o que a história deixou em aberto: perguntas, pendências, promessas ao leitor",
+      retencao: { politica: "enquanto aberto; resolvido fica contado", capacidade: null, decaimento: "prazo da preparação (janela)" },
+      recuperacao: { mecanismo: "rede de questões e preparações (narrativa.js)", custo: "O(abertas)" },
+      contrato: { fonte: "narrativa.js · questões e preparações (extras.narrativa)", saida: forma("objeto"), garante: ["promessa não some por envelhecimento"] }
+    },
+    {
+      id: "discursiva",
+      nome: "memória discursiva",
+      estado: "implementada",
+      funcao: "o que já foi dito e como: tópicos, referentes e conversas em curso",
+      retencao: { politica: "histórico curto por conversa (12 turnos)", capacidade: 12, decaimento: "turnos antigos saem" },
+      recuperacao: { mecanismo: "última fala e tópico da conversa (dialogo.js, discurso.js)", custo: "O(1)" },
+      contrato: { fonte: "dialogo.js/discurso.js (extras.discursiva)", saida: forma("objeto"), garante: ["correferência resolvida pelo histórico recente"] }
+    },
+    {
+      id: "leitor",
+      nome: "memória do leitor",
+      estado: "implementada",
+      funcao: "o que o leitor já sabe (fatos expostos), para não repetir nem pressupor o que não foi mostrado",
+      retencao: { politica: "permanente: fato exposto uma vez fica sabido", capacidade: null, decaimento: "nenhum" },
+      recuperacao: { mecanismo: "conjunto de chaves expostas (mundo.js · expor)", custo: "O(1)" },
+      contrato: { fonte: "mundo.js · leitorSabe (extras.leitor)", saida: forma("resumo", ["expostos"]), garante: ["exposição não se repete"] }
+    },
+    {
+      id: "historica",
+      nome: "memória histórica",
+      estado: "implementada",
+      funcao: "o que de fato aconteceu no mundo, independentemente de quem lembra",
+      retencao: { politica: "permanente: log de eventos do núcleo (páginas antigas no arquivo)", capacidade: null, decaimento: "nenhum — esquecimento de personagem não a apaga" },
+      recuperacao: { mecanismo: "consultas do núcleo por entidade, tipo e instante; reconstrução do estado", custo: "índices do núcleo" },
+      contrato: { fonte: "nucleo.js · log e índices", saida: forma("resumo", ["eventos"]), garante: ["o histórico reconstrói o estado autoritativo"] }
+    },
+    {
+      id: "autoral",
+      nome: "memória autoral",
+      estado: "parcial",
+      lacuna: "o plano do narrador está espalhado (preparações, saga, arcos); falta uma vista única",
+      funcao: "o que o autor planejou e prometeu: arcos, livros da saga, preparações a pagar",
+      retencao: { politica: "enquanto a obra durar; o que já foi pago fica contado", capacidade: null, decaimento: "nenhum" },
+      recuperacao: { mecanismo: "saga.js (livro e arco atuais), narrativa.js (preparações)", custo: "O(1)" },
+      contrato: { fonte: "saga.js/narrativa.js (extras.autoral)", saida: forma("objeto"), garante: ["preparação aberta tem prazo"] }
+    },
+    {
+      id: "permanente",
+      nome: "memória permanente",
+      estado: "implementada",
+      funcao: "o que nunca se perde: o arquivo da obra (eventos, capítulos, frio)",
+      retencao: { politica: "tudo, em disco (frio em arquivo, OPFS ou IndexedDB)", capacidade: null, decaimento: "nenhum" },
+      recuperacao: { mecanismo: "leitura do frio por coleção e chave; checkpoint", custo: "índice paginado com filtro de Bloom" },
+      contrato: { fonte: "frio.js · núcleo (total de eventos)", saida: forma("resumo", ["eventos"]), garante: ["retomada idêntica", "impressão digital confere o arquivo"] }
+    }
+  ];
 
   // engine/src/index.js
   function registroPadrao() {

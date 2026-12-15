@@ -21,10 +21,16 @@ describe('defeitos arquiteturais v4.0', () => {
     const it = M.gerarObra({ ...op, retomar: ck }); const r = it.next();
     expect(r.value.numero).toBe(3); expect(M.hashTexto(r.value.texto)).toBe(caps[2]); expect(it.next().done).toBe(true);
   }, 120000);
-  it.fails('BUG-031 estado da obra não cresce linearmente com capítulos (só o histórico do núcleo está paginado)', () => {
-    const tam = {}; for (const _ of M.gerarObra({ capitulos: 13, semente: 'b31b', palavras: 800, leve: true, limites: { historicoEmMemoria: 2 }, arquivarHistorico: () => {}, checkpointACada: 6, aoCheckpoint: (c) => { tam[c.meta.capitulo] = JSON.stringify(c).length; } }));
-    expect(tam[12] / tam[6]).toBeLessThan(1.25); // ainda crescem: relações temporais, resumo do grafo causal, capítulos, contratos, conversas…
-  }, 240000);
+  // v4.21 · critério trocado com o autor da especificação: a razão entre os checkpoints 12 e 6 media o aquecimento do começo
+  // da obra (inventários na primeira visita, elenco entrando no núcleo); o defeito é o crescimento contínuo, medido de 150 a 300
+  it('BUG-031 estado da obra não cresce linearmente com capítulos: (ck[300] − ck[150]) / 150 < 3 KB, frio em arquivo', async () => {
+    const { criarFrio, baseArquivo } = await import('../../engine/src/frio.js'); const fs = await import('node:fs'); const os = await import('node:os'); const path = await import('node:path');
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'b31-')); const tam = {};
+    try { const frio = criarFrio(await baseArquivo(path.join(dir, 'obra.frio')));
+      for (const _ of M.gerarObra({ capitulos: 301, semente: 'b31b', palavras: 800, leve: true, frio, limites: { historicoEmMemoria: 6 }, arquivarHistorico: () => {}, checkpointACada: 150, aoCheckpoint: (c) => { tam[c.meta.capitulo] = JSON.stringify(c).length; } }));
+    } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+    expect((tam[300] - tam[150]) / 150 / 1000).toBeLessThan(3);
+  }, 900000);
   it('P02-B parcial: janela de memória — histórico, relações, grafo causal, capítulos, crítica e contratos saem da RAM; obra e resumo idênticos', () => {
     const op = { capitulos: 16, semente: 'b31', palavras: 900, leve: true };
     const corre = (o) => { const it = M.gerarObra(o); const hs = []; let r; while (!(r = it.next()).done) hs.push(M.hashTexto(r.value.texto)); return { hs, fim: r.value }; };
