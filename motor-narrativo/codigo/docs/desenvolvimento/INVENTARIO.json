@@ -1,10 +1,10 @@
 {
- "gerado": "2026-12-15T20:46:31.993Z",
+ "gerado": "2026-12-15T21:05:01.719Z",
  "totais": {
-  "modulos": 93,
-  "linhas": 21024,
-  "kb": 1802,
-  "obraKB": 220.2,
+  "modulos": 95,
+  "linhas": 21150,
+  "kb": 1813,
+  "obraKB": 220.5,
   "naGeracao": 53,
   "foraDaGeracao": [
    "analiseobra.js",
@@ -29,6 +29,7 @@
    "index.js",
    "inferencia.js",
    "intencoes.js",
+   "ipocl.js",
    "leitorseres.js",
    "lexico-grande.js",
    "lexico.js",
@@ -42,6 +43,7 @@
    "re.js",
    "recuperacao-hibrida.js",
    "registro.js",
+   "replanejamento.js",
    "schema.js",
    "segmentar.js",
    "sentido.js",
@@ -833,8 +835,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 788,
-   "kb": 44,
+   "linhas": 790,
+   "kb": 44.2,
    "exportacoes": 9,
    "imports": [
     "intencoes.js",
@@ -907,6 +909,8 @@
     "consolidacao.js",
     "memoria-leitor.js",
     "coletivos.js",
+    "replanejamento.js",
+    "ipocl.js",
     "htn-niveis.js",
     "frames.js",
     "psicologia.js",
@@ -972,6 +976,19 @@
    ],
    "responsabilidade": "Motor narrativo — v1.8 · Leitor de intenções (objetivos em qualquer texto).",
    "mencoesTeste": 1,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "ipocl.js": {
+   "linhas": 56,
+   "kb": 4.3,
+   "exportacoes": 4,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v4.40 · P06-B: intenção do autor × intenção do personagem (princípios do IPOCL, Riedl & Young).",
+   "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
   },
@@ -1263,8 +1280,8 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 1643,
-   "kb": 220.2,
+   "linhas": 1645,
+   "kb": 220.5,
    "exportacoes": 6,
    "imports": [
     "escritor.js",
@@ -1561,6 +1578,19 @@
    ],
    "responsabilidade": "T7 · Registro de detectores.",
    "mencoesTeste": 1,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "replanejamento.js": {
+   "linhas": 66,
+   "kb": 5.5,
+   "exportacoes": 2,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v4.40 · P06-E: replanejamento autônomo (seção 59).",
+   "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
   },

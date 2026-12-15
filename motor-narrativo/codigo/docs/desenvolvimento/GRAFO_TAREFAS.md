@@ -215,22 +215,22 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 | ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
 |---|---|---|---|---|---|---|
 | P06-A | HTN hierárquico com horizonte móvel | P1 | 10 | concluida | P05-B, P06-A-01, P06-A-02, P06-A-03 | tests/integracao/htn.test.js › níveis obra → beat com objetivos, restrições e conclusão; tests/integracao/htn.test.js › refinamento progressivo com horizonte móvel; tests/integracao/htn.test.js › métodos HTN alternativos por tarefa narrativa |
-| P06-B | Intenção autoral × intenção do personagem (IPOCL) | P1 | 7 | pendente | P05-B, P06-A, P06-B-01, P06-B-02 | — |
+| P06-B | Intenção autoral × intenção do personagem (IPOCL) | P1 | 7 | concluida | P05-B, P06-A, P06-B-01, P06-B-02 | tests/integracao/ipocl.test.js › intenção do autor separada da do personagem; tests/integracao/ipocl.test.js › quadros de intenção (IPOCL) com justificativa de ação voluntária |
 | P06-C | Grafo causal completo | P1 | 6 | concluida | P03-F, P06-C-01, P06-C-02 | tests/integracao/grafo-causal.test.js › tipos de ligação causal (causa, motivação, condição, correlação…); tests/integracao/grafo-causal.test.js › as sete perguntas de um acontecimento respondíveis |
 | P06-D | Consequências em cascata | P1 | 6 | concluida | P06-C, P06-D-01, P06-D-02 | tests/integracao/cascata.test.js › propagação de consequências em várias dimensões; tests/integracao/cascata.test.js › deduplicação, prioridade, atraso e cancelamento |
-| P06-E | Replanejamento autônomo | P1 | 5 | pendente | P06-A, P06-D, P06-E-01, P06-E-02 | — |
+| P06-E | Replanejamento autônomo | P1 | 5 | concluida | P06-A, P06-D, P06-E-01, P06-E-02 | tests/integracao/replanejamento.test.js › gatilhos de replanejamento (morte, fracasso, recurso, descoberta…); tests/integracao/replanejamento.test.js › plano com pré-condição falsa nunca é executado |
 | P06-F | Contratos de cena e beats | P1 | 10 | pendente | P06-E, P01-BUG-017, P06-F-01, P06-F-02, P06-F-03 | — |
 | P06-A-01 | níveis obra → beat com objetivos, restrições e conclusão | P1 | 3 | concluida | P05-B | tests/integracao/htn.test.js › níveis obra → beat com objetivos, restrições e conclusão |
 | P06-A-02 | refinamento progressivo com horizonte móvel | P1 | 4 | concluida | P05-B, P06-A-01 | tests/integracao/htn.test.js › refinamento progressivo com horizonte móvel |
 | P06-A-03 | métodos HTN alternativos por tarefa narrativa | P1 | 3 | concluida | P05-B, P06-A-02 | tests/integracao/htn.test.js › métodos HTN alternativos por tarefa narrativa |
-| P06-B-01 | intenção do autor separada da do personagem | P1 | 4 | pendente | P05-B, P06-A | — |
-| P06-B-02 | quadros de intenção (IPOCL) com justificativa de ação voluntária | P1 | 3 | pendente | P05-B, P06-A, P06-B-01 | — |
+| P06-B-01 | intenção do autor separada da do personagem | P1 | 4 | concluida | P05-B, P06-A | tests/integracao/ipocl.test.js › intenção do autor separada da do personagem |
+| P06-B-02 | quadros de intenção (IPOCL) com justificativa de ação voluntária | P1 | 3 | concluida | P05-B, P06-A, P06-B-01 | tests/integracao/ipocl.test.js › quadros de intenção (IPOCL) com justificativa de ação voluntária |
 | P06-C-01 | tipos de ligação causal (causa, motivação, condição, correlação…) | P1 | 3 | concluida | P03-F | tests/integracao/grafo-causal.test.js › tipos de ligação causal (causa, motivação, condição, correlação…) |
 | P06-C-02 | as sete perguntas de um acontecimento respondíveis | P1 | 3 | concluida | P03-F, P06-C-01 | tests/integracao/grafo-causal.test.js › as sete perguntas de um acontecimento respondíveis |
 | P06-D-01 | propagação de consequências em várias dimensões | P1 | 3 | concluida | P06-C | tests/integracao/cascata.test.js › propagação de consequências em várias dimensões |
 | P06-D-02 | deduplicação, prioridade, atraso e cancelamento | P1 | 3 | concluida | P06-C, P06-D-01 | tests/integracao/cascata.test.js › deduplicação, prioridade, atraso e cancelamento |
-| P06-E-01 | gatilhos de replanejamento (morte, fracasso, recurso, descoberta…) | P1 | 3 | pendente | P06-A, P06-D | — |
-| P06-E-02 | plano com pré-condição falsa nunca é executado | P1 | 2 | pendente | P06-A, P06-D, P06-E-01 | — |
+| P06-E-01 | gatilhos de replanejamento (morte, fracasso, recurso, descoberta…) | P1 | 3 | concluida | P06-A, P06-D | tests/integracao/replanejamento.test.js › gatilhos de replanejamento (morte, fracasso, recurso, descoberta…) |
+| P06-E-02 | plano com pré-condição falsa nunca é executado | P1 | 2 | concluida | P06-A, P06-D, P06-E-01 | tests/integracao/replanejamento.test.js › plano com pré-condição falsa nunca é executado; tests/propriedades/invariantes.test.js › 18 · planos impossíveis são rejeitados ou recalculados |
 | P06-F-01 | contrato de cena completo (seção 60) | P1 | 2 | pendente | P06-E | — |
 | P06-F-02 | funções de cena (estabelecer, complicar, revelar, descansar…) | P1 | 3 | pendente | P06-E, P06-F-01 | — |
 | P06-F-03 | beats como unidade que gera texto | P1 | 3 | pendente | P06-E, P06-F-02 | — |
@@ -577,28 +577,6 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
   - aceita quando: ao voltar à cena, a entidade mostra o que aconteceu enquanto esteve fora
   - teste: `tests/integracao/fora-de-cena.test.js › reativação coerente de entidades`
   - depende de: P05-G, P05-H-02
-
-## P06-B · Intenção autoral × intenção do personagem (IPOCL)
-
-- **P06-B-01** intenção do autor separada da do personagem _(pendente, P1, complexidade 4)_
-  - aceita quando: acontecimento desejado pelo autor só ocorre se algum agente tiver motivo; senão replaneja
-  - teste: `tests/integracao/ipocl.test.js › intenção do autor separada da do personagem`
-  - depende de: P05-B, P06-A
-- **P06-B-02** quadros de intenção (IPOCL) com justificativa de ação voluntária _(pendente, P1, complexidade 3)_
-  - aceita quando: toda ação voluntária aponta a intenção do agente que a explica
-  - teste: `tests/integracao/ipocl.test.js › quadros de intenção (IPOCL) com justificativa de ação voluntária`
-  - depende de: P05-B, P06-A, P06-B-01
-
-## P06-E · Replanejamento autônomo
-
-- **P06-E-01** gatilhos de replanejamento (morte, fracasso, recurso, descoberta…) _(pendente, P1, complexidade 3)_
-  - aceita quando: cada gatilho da seção 59 replaneja em teste próprio
-  - teste: `tests/integracao/replanejamento.test.js › gatilhos de replanejamento (morte, fracasso, recurso, descoberta…)`
-  - depende de: P06-A, P06-D
-- **P06-E-02** plano com pré-condição falsa nunca é executado _(pendente, P1, complexidade 2)_
-  - aceita quando: invariante "planos impossíveis são rejeitados ou recalculados" em teste de propriedade
-  - teste: `tests/integracao/replanejamento.test.js › plano com pré-condição falsa nunca é executado`
-  - depende de: P06-A, P06-D, P06-E-01
 
 ## P06-F · Contratos de cena e beats
 

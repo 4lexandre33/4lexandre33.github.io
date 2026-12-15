@@ -501,6 +501,7 @@ var MotorNarrativo = (() => {
     FUNCOES: () => FUNCOES,
     FUNCOES_NARRADOR: () => FUNCOES_NARRADOR,
     GATILHOS: () => GATILHOS2,
+    GATILHOS_REPLANEJAMENTO: () => GATILHOS3,
     GENEROS: () => GENEROS,
     GESTOS_POR_EMOCAO: () => GESTOS_POR_EMOCAO,
     GRAUS: () => GRAUS,
@@ -582,8 +583,10 @@ var MotorNarrativo = (() => {
     VERSAO_SALVO: () => VERSAO_SALVO,
     VIESES_COGNITIVOS: () => VIESES,
     VINCULOS: () => VINCULOS,
+    VOLUNTARIAS: () => VOLUNTARIAS,
     acharExcecao: () => acharExcecao,
     acoesDoPacote: () => acoesDoPacote,
+    acoesSemIntencao: () => acoesSemIntencao,
     adaptarTecnica: () => adaptarTecnica,
     adaptarViajante: () => adaptarViajante,
     adjetivoCabe: () => adjetivoCabe,
@@ -678,6 +681,7 @@ var MotorNarrativo = (() => {
     criarDiversidade: () => criarDiversidade,
     criarEnredo: () => criarEnredo,
     criarExecutorDeMetas: () => criarExecutorDeMetas,
+    criarExecutorDePlano: () => criarExecutorDePlano,
     criarFocalizacao: () => criarFocalizacao,
     criarFrio: () => criarFrio,
     criarGrafoCausal: () => criarGrafoCausal,
@@ -818,10 +822,12 @@ var MotorNarrativo = (() => {
     promptParaIA: () => promptParaIA,
     proposicaoDe: () => proposicaoDe,
     psiqueDoAgente: () => psiqueDoAgente,
+    quadrosDeIntencao: () => quadrosDeIntencao,
     rastrear: () => rastrear2,
     realizarAcao: () => realizar2,
     realizarComportamento: () => realizar,
     realizarFrame: () => realizar4,
+    realizarIntencaoAutoral: () => realizarIntencaoAutoral,
     reconhecerMundo: () => reconhecerMundo,
     reentrarEmCena: () => reentrarEmCena,
     refinarComIA: () => refinarComIA,
@@ -3153,7 +3159,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.39.0";
+  var VERSAO = "4.40.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -22710,7 +22716,7 @@ N11.extincao 0.5: sumir desaparecer
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.39.0";
+  var VERSAO_CHECKPOINT = "4.40.0";
   var POS_RX = /(^|[^\p{L}])(sorri\p{L}*|riu|ria|riam|rindo|risada\p{L}*|alegr\p{L}*|feliz\p{L}*|content\p{L}*|aliviad\p{L}*|achou graça|quase riu|satisfeit\p{L}*|animad\p{L}*)(?![\p{L}])/iu;
   var NEG_RX = /(^|[^\p{L}])(chor\p{L}*|lágrima\p{L}*|desesper\p{L}*|trist\p{L}*|apavor\p{L}*|angústia|amargur\p{L}*)(?![\p{L}])/iu;
   var DOR_FERIDO = ["O ombro ainda latejava a cada movimento mais brusco.", "O ferimento repuxava quando ele esquecia e esticava o braço.", "Cada passo lembrava a luta: o corpo ainda não tinha perdoado.", "Doía para respirar fundo, e ele respirava raso de propósito.", "O curativo estava úmido de novo; ele fingiu não perceber."];
@@ -22811,6 +22817,7 @@ N11.extincao 0.5: sumir desaparecer
       recPromessa: (g) => () => ["concluido", "cumprido"].includes(g.estado) ? "cumprida" : ["frustrado", "quebrada", "abandonado"].includes(g.estado) ? "quebrada" : false
     };
     const alvoPalavras = Math.max(1e3, Math.min(12e3, Number(opcoes.palavras) || 5e3));
+    const INT_CENA = { atual: null };
     const RASTRO = /* @__PURE__ */ new Map();
     const plano = JSON.parse(JSON.stringify(opcoes.plano || U.plano || PILOTO_JUJUTSU));
     const NIVEL_CANONE = opcoes.fidelidadeCanonica ?? 0.5;
@@ -23419,7 +23426,7 @@ N11.extincao 0.5: sumir desaparecer
       const op2 = verboDoMundo(inf);
       if (!op2 || !lugar) return;
       const id = Object.keys(P4).find((k) => P4[k].nome === quem) || quem;
-      const r = executar2(NUC_ACOES, op2.mundo.evento, { agente: id, objeto: { lugar, nome: i.s, instancia: i } }, { tentativa: false, intencao: null, causas: [], emissao: planejado ? { planejado: true, fonte: inf } : { transacional: true, fonte: inf } });
+      const r = executar2(NUC_ACOES, op2.mundo.evento, { agente: id, objeto: { lugar, nome: i.s, instancia: i } }, { tentativa: false, intencao: EXP.semIntencaoNaProsa ? null : INT_CENA.atual, causas: [], emissao: planejado ? { planejado: true, fonte: inf } : { transacional: true, fonte: inf } });
       return EXP.semNucleo ? true : r.ok;
     });
     const fem = (w, g) => g !== "f" ? w : w.replace(/or$/, "ora").replace(/o$/, "a");
@@ -23562,7 +23569,7 @@ N11.extincao 0.5: sumir desaparecer
       }
     }
     let local = U.lugares[0];
-    const ESTADO_OBRA = exporEstado({}, { RASTRO, relPares, relExtras, P: P4, U, plano, ARCO, ARCO_POR_TIPO, capitulos, registro, REGISTRO_VIAJANTE, emissoesEmTentativa, DIARIO, saberes, escolhasPelaCrenca, ultimoPorPai, pensadosObra, adaptacoes, ultimosArcos, titulosUsados, usadas, usoMolde, usoMoldeVelho, vistoCap, LING, CRIT, OBS, HASHES, resumoFrases, cont, agenda, protegidos, PESO: PESO2, SEGREDOS: SEGREDOS2, REGRAS_CASCATA, ...CRIA ? { CRIA } : {} }, {
+    const ESTADO_OBRA = exporEstado({}, { RASTRO, INT_CENA, relPares, relExtras, P: P4, U, plano, ARCO, ARCO_POR_TIPO, capitulos, registro, REGISTRO_VIAJANTE, emissoesEmTentativa, DIARIO, saberes, escolhasPelaCrenca, ultimoPorPai, pensadosObra, adaptacoes, ultimosArcos, titulosUsados, usadas, usoMolde, usoMoldeVelho, vistoCap, LING, CRIT, OBS, HASHES, resumoFrases, cont, agenda, protegidos, PESO: PESO2, SEGREDOS: SEGREDOS2, REGRAS_CASCATA, ...CRIA ? { CRIA } : {} }, {
       dentroDeTentativa: [() => {
         if (dentroDeTentativa) throw new Error("checkpoint dentro de um candidato");
         return 0;
@@ -25102,6 +25109,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         const ehCentral = pc.saga && tipo === pc.central && !centralFeita;
         if (ehCentral) centralFeita = true;
         const ini = pc.saga ? SG.iniciarCena(tipo, c + 1, ctx.outro, ehCentral) : E2.iniciarCena(tipo, c + 1, ctx.outro, contra);
+        if (!EXP.semEventoDeCena) INT_CENA.atual = ini.g?.descricao || tipo;
         if (!EXP.semEventoDeCena) cenaEv = NUC.emitir("iniciar_cena", { agente: "G", local: lugar.nome, paciente: ctx.outro && P4[ctx.outro] ? ctx.outro : void 0 }, { intencao: ini.g?.descricao || tipo, fonte: "plano de cena", testemunhas: (MW.sit?.presentes || []).filter((x) => P4[x]) });
         if (ini.g && !EXP.diretorDecide) AG2.deliberarCena("G", c + 1, tipo, ini.g.descricao);
         ctx.objCena = ini.g;
@@ -26437,6 +26445,135 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       porCapitulo.push({ cap: cap6, novos: nov, repeticoesSemFinalidade: sf, penalidade: +pen.toFixed(3) });
     });
     return { porCapitulo, frasesComInfo, unidadesRegistradas: registradas, repeticoes: { semFinalidade, comFinalidade }, penalidadeTotal: +porCapitulo.reduce((s, x) => s + x.penalidade, 0).toFixed(3), exemplos, estado: L3.estado(), memoria: L3 };
+  }
+
+  // engine/src/replanejamento.js
+  var GATILHOS3 = ["acao_fracassou", "agente_morreu", "objetivo_irrelevante", "recurso_desapareceu", "informacao_descoberta", "promessa_quebrada", "plano_impossivel", "consequencia_mudou_mundo", "oportunidade", "divergencia_canonica"];
+  var FINAIS_ALHEIOS = /* @__PURE__ */ new Set(["cumpridoPorOutro", "cancelado", "substituido", "abandonado", "impossivel", "alterado"]);
+  function criarExecutorDePlano({ nucleo: N, replanejar, maxReplanejamentos = 20 }) {
+    const registro = [];
+    let lidos = N.totalEventos();
+    const proprios = /* @__PURE__ */ new Set();
+    const canonFalhou = /* @__PURE__ */ new Set();
+    const id = (k) => k == null ? null : N.acharEntidade(k) ?? k;
+    function observar(plano) {
+      const novos = N.eventosDesde(lidos);
+      lidos = N.totalEventos();
+      const g = [];
+      const part = new Set((plano.participantes || [plano.agente]).map(id));
+      const rec = new Set((plano.recursos || []).map(id));
+      const ag = id(plano.agente);
+      for (const e of novos) {
+        const meu = proprios.has(e.id);
+        for (const f of e.efeitos || []) {
+          if (f.tipo === "fisico" && f.objeto === "vivo" && f.valor === false && part.has(f.sujeito)) g.push({ tipo: "agente_morreu", evento: e.id, motivo: `${N.entidadePorId(f.sujeito)?.nome} morreu` });
+          if (rec.has(f.sujeito) && (f.tipo === "destruido" || f.tipo === "dono" && f.objeto !== ag)) g.push({ tipo: "recurso_desapareceu", evento: e.id, motivo: `${N.entidadePorId(f.sujeito)?.nome ?? f.sujeito} ${f.tipo === "destruido" ? "foi destruído" : "mudou de dono"}` });
+          if (f.tipo === "sabe" && f.sujeito === ag && (plano.sensivelA || []).includes(f.objeto)) g.push({ tipo: "informacao_descoberta", evento: e.id, motivo: `soube: ${f.objeto}` });
+        }
+        if (e.tipo === "objetivo" && plano.objetivo && e.papeis.objetivo === id(plano.objetivo) && FINAIS_ALHEIOS.has(e.papeis.estado) && !meu) g.push({ tipo: "objetivo_irrelevante", evento: e.id, motivo: `o objetivo ficou ${e.papeis.estado}` });
+        if (e.tipo === "objetivo" && plano.promessa && e.papeis.objetivo === id(plano.promessa) && ["frustrado", "quebrada"].includes(e.papeis.estado)) g.push({ tipo: "promessa_quebrada", evento: e.id, motivo: "a promessa foi quebrada" });
+        if (e.fonte === "cascata" && !meu && [e.agente, ...Object.values(e.papeis || {}), ...(e.efeitos || []).map((f) => f.sujeito)].some((v) => part.has(v) || rec.has(v))) g.push({ tipo: "consequencia_mudou_mundo", evento: e.id, motivo: e.intencao || "uma consequência mudou o mundo do plano" });
+        for (const o of plano.oportunidades || []) if (!meu && o.quando(e, N)) g.push({ tipo: "oportunidade", evento: e.id, motivo: o.descricao || "surgiu uma oportunidade" });
+      }
+      for (const c of plano.canone || []) if (!canonFalhou.has(c.id) && !c.vale(N)) {
+        canonFalhou.add(c.id);
+        g.push({ tipo: "divergencia_canonica", evento: null, motivo: `o cânone dizia: ${c.descricao}` });
+      }
+      return g;
+    }
+    function trocar(plano, gatilho) {
+      const novo = replanejar(plano, gatilho, N);
+      registro.push({ ...gatilho, plano: plano.id, novoPlano: novo?.id ?? null });
+      if (novo) {
+        novo.feitos = 0;
+        novo.id ?? (novo.id = plano.id + "'");
+      }
+      return novo;
+    }
+    function executar3(plano, { antes = null } = {}) {
+      let p = { ...plano, feitos: 0 };
+      let n = 0;
+      const emitidos = [];
+      while (p && p.feitos < p.passos.length) {
+        if (antes) antes(p.feitos, p, N);
+        const gs = observar(p);
+        if (gs.length) {
+          if (++n > maxReplanejamentos) {
+            registro.push({ tipo: "limite", motivo: "replanejamentos demais" });
+            return { ok: false, emitidos, registro, plano: p };
+          }
+          p = trocar(p, gs[0]);
+          continue;
+        }
+        const passo = p.passos[p.feitos];
+        const pv = N.previa(passo.acao, passo.papeis);
+        if (pv?.length) {
+          if (++n > maxReplanejamentos) return { ok: false, emitidos, registro, plano: p };
+          p = trocar(p, { tipo: "plano_impossivel", evento: null, motivo: `${passo.acao}: pré-condição falsa (${pv.join(", ")})` });
+          continue;
+        }
+        const ev = N.emitir(passo.acao, passo.papeis, { intencao: passo.intencao || p.intencao || null, causas: passo.causas || [], tentativa: !!passo.tentativa, fracassou: !!passo.fracassou });
+        if (ev) {
+          proprios.add(ev);
+          emitidos.push(ev);
+          lidos = Math.max(lidos, N.totalEventos());
+        }
+        if (!ev || N.eventoPorId(ev)?.estadoAcao === "fracassada") {
+          if (++n > maxReplanejamentos) return { ok: false, emitidos, registro, plano: p };
+          p = trocar(p, { tipo: "acao_fracassou", evento: ev, motivo: `${passo.acao} fracassou` });
+          continue;
+        }
+        p.feitos++;
+      }
+      return { ok: !!p, emitidos, registro, plano: p };
+    }
+    return { executar: executar3, observar, registro };
+  }
+
+  // engine/src/ipocl.js
+  var VOLUNTARIAS = /* @__PURE__ */ new Set(["pegar", "largar", "mover", "abrir", "fechar", "acender", "apagar", "ferir", "curar", "mentir", "desmentir", "interferir", "escolher", "guardar", "retirar", "emprestar", "devolver", "transferir_propriedade", "destruir", "mudar_relacao", "guardar_segredo", "praticar_habilidade", "ensinar_habilidade", "pagar", "contribuir", "formar_faccao", "derrubar_lider", "agir_fora_de_cena", "resolver_cena"]);
+  function realizarIntencaoAutoral(N, desejo, { motivoDe, passosDeMotivacao = [] } = {}) {
+    const registro = [];
+    const tentar2 = () => {
+      const comMotivo = desejo.candidatos.map((k2) => ({ k: k2, m: motivoDe(N, k2, desejo) })).filter((x) => x.m).sort((a, b) => b.m.forca - a.m.forca);
+      if (!comMotivo.length) return null;
+      const { k, m } = comMotivo[0];
+      const papeis = Object.fromEntries(Object.entries(desejo.papeis).map(([p, v]) => [p, v === "?agente" ? k : v]));
+      const ev2 = N.emitir(desejo.acao, papeis, { intencao: m.objetivo, causas: [m.evento].filter(Boolean), fonte: "agente" });
+      registro.push({ passo: "realizou", agente: k, evento: ev2, motivo: m.objetivo, por: m.evento });
+      return ev2;
+    };
+    let ev = tentar2();
+    if (ev) return { ok: true, evento: ev, registro };
+    registro.push({ passo: "sem motivo", motivo: `nenhum de ${desejo.candidatos.join(", ")} tem motivo para ${desejo.descricao || desejo.acao}` });
+    for (const pm of passosDeMotivacao) {
+      const ids = [];
+      for (const x of pm.emitir) {
+        const e = N.emitir(x.tipo, x.papeis, x.opcoes || {});
+        if (e) ids.push(e);
+      }
+      registro.push({ passo: "motivação", descricao: pm.descricao, eventos: ids });
+      ev = tentar2();
+      if (ev) return { ok: true, evento: ev, registro };
+    }
+    registro.push({ passo: "desistiu", motivo: "nenhum passo de motivação deu motivo a alguém: o acontecimento não é forçado" });
+    return { ok: false, evento: null, registro };
+  }
+  function quadrosDeIntencao(N, { de = 1, ate = N.capAtual?.() ?? 1e9 } = {}) {
+    const evs = N.eventosEntre ? N.eventosEntre(de, ate) : N.eventos;
+    const quadros = /* @__PURE__ */ new Map();
+    for (const e of evs) {
+      if (!VOLUNTARIAS.has(e.tipo) || !e.agente) continue;
+      const k = e.agente + "|" + (e.intencao || "(sem intenção)");
+      let q = quadros.get(k);
+      if (!q) quadros.set(k, q = { agente: N.entidadePorId(e.agente)?.nome ?? e.agente, intencao: e.intencao || null, motivacao: [...e.causas || []], acoes: [] });
+      q.acoes.push(e.id);
+      for (const c of e.causas || []) if (!q.motivacao.includes(c)) q.motivacao.push(c);
+    }
+    return [...quadros.values()];
+  }
+  function acoesSemIntencao(N, opcoes) {
+    return quadrosDeIntencao(N, opcoes).filter((q) => !q.intencao && !q.motivacao.length).flatMap((q) => q.acoes);
   }
 
   // engine/src/htn-niveis.js

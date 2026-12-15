@@ -690,6 +690,12 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.40 · Replanejamento e IPOCL (especificação mestra v6, incremento 40)
+
+- `criarExecutorDePlano({ nucleo, replanejar })` → `executar(plano, { antes })`, `observar`, `registro`; `GATILHOS_REPLANEJAMENTO`.
+- `realizarIntencaoAutoral(N, desejo, { motivoDe, passosDeMotivacao })`, `quadrosDeIntencao`, `acoesSemIntencao`, `VOLUNTARIAS`.
+- As ações que a prosa faz acontecer levam a intenção da cena (`experimento.semIntencaoNaProsa` desliga).
+
 ## v4.39 · Planejamento hierárquico (especificação mestra v6, incremento 39)
 
 - `criarPlanejadorHTN({ capitulos, horizonte, metodos, mundo })` → `capitulo(n)`, `avancar()`, `falhar(id, motivo)`, `detalhados()`, `registro`, `custo`; `validarPlanoHTN`, `NIVEIS_HTN`, `metodosHTN`.

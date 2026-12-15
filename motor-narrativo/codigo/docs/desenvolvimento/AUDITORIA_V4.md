@@ -6,12 +6,12 @@ Gerada por `tools/desenvolvimento/inventario.mjs` e `gerar-relatorios.mjs`.
 
 | Indicador | Auditoria anterior | Agora |
 |---|---:|---:|
-| Módulos JavaScript | — | 92 |
-| Linhas dos módulos | 16.650 | 20.877 |
+| Módulos JavaScript | — | 93 |
+| Linhas dos módulos | 16.650 | 21.024 |
 | Tamanho de obra.js | 175 KB | 220.2 KB |
 | Módulos no caminho da geração (alcançáveis de obra.js) | — | 53 |
 
-Módulos fora do caminho da geração (usados pela análise de texto do site, pela API ou sem uso): analiseobra.js, armazenamento.js, biblioteca.js, camadas.js, casar.js, catalogo.js, classes.js, combinacoes.js, conjugar.js, continuidade.js, contratos.js, correferencia.js, detectores/index.js, emocoes.js, entidades.js, estrutura.js, eventos.js, frames.js, index.js, inferencia.js, intencoes.js, leitorseres.js, lexico-grande.js, lexico.js, memoria-contratos.js, memoria-leitor.js, observabilidade.js, personagens.js, planejador.js, preprocessar.js, psicologia.js, re.js, recuperacao-hibrida.js, registro.js, schema.js, segmentar.js, sentido.js, sugestoes.js, taxonomia3.js.
+Módulos fora do caminho da geração (usados pela análise de texto do site, pela API ou sem uso): analiseobra.js, armazenamento.js, biblioteca.js, camadas.js, casar.js, catalogo.js, classes.js, combinacoes.js, conjugar.js, continuidade.js, contratos.js, correferencia.js, detectores/index.js, emocoes.js, entidades.js, estrutura.js, eventos.js, frames.js, htn-niveis.js, index.js, inferencia.js, intencoes.js, leitorseres.js, lexico-grande.js, lexico.js, memoria-contratos.js, memoria-leitor.js, observabilidade.js, personagens.js, planejador.js, preprocessar.js, psicologia.js, re.js, recuperacao-hibrida.js, registro.js, schema.js, segmentar.js, sentido.js, sugestoes.js, taxonomia3.js.
 
 ## Módulos
 
@@ -21,7 +21,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | camadas.js | 1519 | 105.4 | 12 | 2 | não | Norma C · reconhecimento das 5 camadas da narrativa. |
 | prosa.js | 915 | 62 | 29 | 6 | sim | Motor narrativo — v1.7 · Gramática de frase (prosa composicional). |
 | escritor.js | 818 | 60.9 | 18 | 3 | sim | Escritor determinístico: da ficha à história. |
-| index.js | 787 | 43.9 | 9 | 0 | não | T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional. |
+| index.js | 788 | 44 | 9 | 0 | não | T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional. |
 | lexico-grande.js | 675 | 35.5 | 27 | 11 | não | Léxico grande: mais de 300 mil verbetes do português com classe gramatical e categoria de sentido. |
 | agentes.js | 574 | 52 | 7 | 4 | sim | Fase 4 · agentes (seções 19–26 da especificação v4). |
 | mundo.js | 566 | 50.6 | 14 | 4 | sim | Motor narrativo — v2.1 · O mundo como banco de dados (Parte 25). |
@@ -62,6 +62,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | casar.js | 158 | 6.2 | 4 | 1 | não | Casa uma frase com a biblioteca: palavras, formas verbais e locuções de várias palavras. |
 | criticas.js | 153 | 22.9 | 6 | 5 | sim | Fase 7 · os 24 críticos especializados (seção 48) e a separação entre restrição obrigatória e preferência (seção 49). |
 | objetivos.js | 152 | 11 | 6 | 4 | sim | Motor narrativo — v1.8 · Objetivos (o que cada um quer, precisa, prometeu) e o ciclo de vida deles. |
+| htn-niveis.js | 146 | 13.7 | 5 | 1 | não | Motor narrativo — v4.39 · P06-A: planejamento hierárquico em níveis, com horizonte móvel (seção 55). |
 | discurso.js | 145 | 11 | 8 | 4 | sim | Fase 6 · planejador de discurso e correferência (seções 37 e 40). |
 | motivos.js | 139 | 12.4 | 4 | 5 | sim | Motivos — do abstrato ao concreto (Parte 23, faixas 153–155). |
 | recuperacao-hibrida.js | 138 | 9.4 | 5 | 1 | não | Motor narrativo — v4.31 · P04-B: recuperação associativa híbrida (léxica, semântica, estrutural e causal). |
@@ -154,10 +155,10 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | P05-H | Simulação fora de cena com agendamento | parcial | pendente |
 | P05-I | Progressão universal de habilidades | superficial | concluida |
 | P06-A | HTN hierárquico com horizonte móvel | parcial | concluida |
-| P06-B | Intenção autoral × intenção do personagem (IPOCL) | inexistente | pendente |
+| P06-B | Intenção autoral × intenção do personagem (IPOCL) | inexistente | concluida |
 | P06-C | Grafo causal completo | parcial | concluida |
 | P06-D | Consequências em cascata | parcial | concluida |
-| P06-E | Replanejamento autônomo | parcial | pendente |
+| P06-E | Replanejamento autônomo | parcial | concluida |
 | P06-F | Contratos de cena e beats | parcial | pendente |
 | P07-A | Arcos hierárquicos e fractais | parcial | pendente |
 | P07-B | Diretor multidimensional (28 dimensões) | parcial | pendente |

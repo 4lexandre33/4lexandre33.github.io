@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.39.0';
+export const VERSAO_CHECKPOINT = '4.40.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario } from './pacotes.js';
 import { criarAplicador } from './aprendizado.js';
@@ -326,6 +326,7 @@ export function* gerarObra(opcoes = {}) {
     recPromessa: (g) => () => (['concluido', 'cumprido'].includes(g.estado) ? 'cumprida' : ['frustrado', 'quebrada', 'abandonado'].includes(g.estado) ? 'quebrada' : false),
   };
   const alvoPalavras = Math.max(1000, Math.min(12000, Number(opcoes.palavras) || 5000));
+  const INT_CENA = { atual: null }; // v4.40 · P06-B-02: intenção da cena em curso (vai para as ações que a prosa faz acontecer)
   const RASTRO = new Map(); // v4.29 · P15-F-01: capítulo → { arco, título, cenas, decisão }
   const plano = JSON.parse(JSON.stringify(opcoes.plano || U.plano || PILOTO_JUJUTSU));
   const NIVEL_CANONE = opcoes.fidelidadeCanonica ?? 0.5; const CANONE_PLANO = aplicarCanoneAoPlano(plano, U.eventosCanonicos, NIVEL_CANONE); // v4.0 · seção 63
@@ -616,7 +617,7 @@ export function* gerarObra(opcoes = {}) {
   // v4.10 · P03-C-02: o mundo lê aceso/aberto das coisas no núcleo e, quando muda uma coisa que o núcleo conhece, emite o
   // acontecimento direto no núcleo (fora da transação: essas mudanças do mundo nunca foram desfeitas com o candidato)
   if (!EXP.semNucleo && !EXP.coisasAntigas) MW.definirEstadoNucleo?.((i, k) => NUC.estadoDeInstancia(i, k), (i, k, v) => { const ent = NUC.entidadeDeInstancia(i); if (ent) NUC.emitir('mudar_estado', { objeto: ent, atributo: k, valor: v === undefined ? null : v }, { fonte: 'mundo', intencao: 'o mundo mudou' }); }, (i) => !!NUC.entidadeDeInstancia(i));
-  MW.definirAoEfeito?.((inf, i, quem, lugar, planejado = false) => { const op = verboDoMundo(inf); if (!op || !lugar) return; const id = Object.keys(P).find((k) => P[k].nome === quem) || quem; /* v4.9 · P03-D-01: o verbo da prosa é executado pela linguagem de ações (operador declarado), em transação */ const r = executarAcao(NUC_ACOES, op.mundo.evento, { agente: id, objeto: { lugar, nome: i.s, instancia: i } }, { tentativa: false, intencao: null, causas: [], emissao: planejado ? { planejado: true, fonte: inf } : { transacional: true, fonte: inf } }); return EXP.semNucleo ? true : r.ok; }); // v4.2 · P01-C: a instância do mundo é a identidade
+  MW.definirAoEfeito?.((inf, i, quem, lugar, planejado = false) => { const op = verboDoMundo(inf); if (!op || !lugar) return; const id = Object.keys(P).find((k) => P[k].nome === quem) || quem; /* v4.9 · P03-D-01: o verbo da prosa é executado pela linguagem de ações (operador declarado), em transação */ const r = executarAcao(NUC_ACOES, op.mundo.evento, { agente: id, objeto: { lugar, nome: i.s, instancia: i } }, { tentativa: false, intencao: EXP.semIntencaoNaProsa ? null : INT_CENA.atual, causas: [], emissao: planejado ? { planejado: true, fonte: inf } : { transacional: true, fonte: inf } }); return EXP.semNucleo ? true : r.ok; }); // v4.2 · P01-C: a instância do mundo é a identidade
   const fem = (w, g) => (g !== 'f' ? w : w.replace(/or$/, 'ora').replace(/o$/, 'a'));
   /** F3: exposição de um personagem (só o que a ficha tem; uma vez na obra). */
   const exposicaoDe = (id) => {
@@ -681,7 +682,7 @@ export function* gerarObra(opcoes = {}) {
   let local = U.lugares[0];
   // v4.3 · P02-D/BUG-030: checkpoint completo — todos os subsistemas, o estado da obra e os geradores aleatórios.
   // A retomada constrói o motor de novo com a mesma configuração, preenche o estado no lugar e segue do capítulo salvo.
-  const ESTADO_OBRA = exporEstado({}, { RASTRO, relPares, relExtras, P, U, plano, ARCO, ARCO_POR_TIPO, capitulos, registro, REGISTRO_VIAJANTE, emissoesEmTentativa, DIARIO, saberes, escolhasPelaCrenca, ultimoPorPai, pensadosObra, adaptacoes, ultimosArcos, titulosUsados, usadas, usoMolde, usoMoldeVelho, vistoCap, LING, CRIT, OBS, HASHES, resumoFrases, cont, agenda, protegidos, PESO, SEGREDOS, REGRAS_CASCATA, ...(CRIA ? { CRIA } : {}) }, {
+  const ESTADO_OBRA = exporEstado({}, { RASTRO, INT_CENA, relPares, relExtras, P, U, plano, ARCO, ARCO_POR_TIPO, capitulos, registro, REGISTRO_VIAJANTE, emissoesEmTentativa, DIARIO, saberes, escolhasPelaCrenca, ultimoPorPai, pensadosObra, adaptacoes, ultimosArcos, titulosUsados, usadas, usoMolde, usoMoldeVelho, vistoCap, LING, CRIT, OBS, HASHES, resumoFrases, cont, agenda, protegidos, PESO, SEGREDOS, REGRAS_CASCATA, ...(CRIA ? { CRIA } : {}) }, {
     dentroDeTentativa: [() => { if (dentroDeTentativa) throw new Error('checkpoint dentro de um candidato'); return 0; }, () => {}],
     objLidos: [() => objLidos, (x) => { objLidos = x; }], sitRef: [() => sitRef, (x) => { sitRef = x; }], capAtual: [() => capAtual, (x) => { capAtual = x; }],
     barradosK3: [() => barradosK3, (x) => { barradosK3 = x; }], local: [() => local, (x) => { local = x; }], arquivadosAte: [() => arquivadosAte, (x) => { arquivadosAte = x; }], compactadosAte: [() => compactadosAte, (x) => { compactadosAte = x; }],
@@ -1340,6 +1341,7 @@ export function* gerarObra(opcoes = {}) {
       if (gTipo === 'ameaca' && contra && contra !== 'inimigo') AF.sentir({ quem: 'G', desej: -0.6, importancia: 0.7, prospectivo: true, controle: 0.4, cap: c + 1, causa: P[contra]?.nome });
       const ehCentral = pc.saga && tipo === pc.central && !centralFeita; if (ehCentral) centralFeita = true;
       const ini = pc.saga ? SG.iniciarCena(tipo, c + 1, ctx.outro, ehCentral) : E.iniciarCena(tipo, c + 1, ctx.outro, contra);
+      if (!EXP.semEventoDeCena) INT_CENA.atual = ini.g?.descricao || tipo; // v4.40 · P06-B-02: as ações da prosa nesta cena têm a intenção da cena
       if (!EXP.semEventoDeCena) cenaEv = NUC.emitir('iniciar_cena', { agente: 'G', local: lugar.nome, paciente: ctx.outro && P[ctx.outro] ? ctx.outro : undefined }, { intencao: ini.g?.descricao || tipo, fonte: 'plano de cena', testemunhas: (MW.sit?.presentes || []).filter((x) => P[x]) }); // v4.25 · BUG-036: a cena existe como evento antes da primeira frase
       if (ini.g && !EXP.diretorDecide) AG.deliberarCena('G', c + 1, tipo, ini.g.descricao); // v4.23 · BUG-023
       ctx.objCena = ini.g;

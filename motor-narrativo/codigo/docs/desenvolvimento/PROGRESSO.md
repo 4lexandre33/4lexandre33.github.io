@@ -2,6 +2,21 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 40 · 2026-12-15 · v4.40.0 · P06-E (replanejamento autônomo) e P06-B (intenção autoral × do personagem, IPOCL)
+
+- **P06-E-01 — os gatilhos:** o executor de plano (`engine/src/replanejamento.js`) olha o histórico entre um passo e outro e reconhece os dez gatilhos da seção 59. Cada gatilho tem um caso próprio no teste. Quando um dispara, o executor:
+  - replaneja e registra gatilho, evento e motivo;
+  - executa o plano novo, sem insistir no antigo.
+- **P06-E-02 — passo impossível não acontece:** antes de cada passo, o executor pergunta ao núcleo se a pré-condição vale.
+  - Se não vale, o passo não é emitido e o plano é refeito.
+  - Num teste com 150 planos aleatórios e o mundo mexido entre os passos, os 592 passos emitidos estavam todos válidos, e os 283 impossíveis foram recusados e replanejados.
+- **P06-B-01 — o autor não força:** o que o autor quer só acontece pela mão de um personagem com motivo próprio (`engine/src/ipocl.js`).
+  - Se ninguém tem motivo, o motor tenta os acontecimentos que criariam um, depois que o personagem age, com o motivo ligado como causa.
+  - No teste: a descoberta leva ao ressentimento, e o ressentimento à traição. Sem motivo possível, a traição não acontece.
+- **P06-B-02 — toda ação tem intenção:** `quadrosDeIntencao` monta os quadros de intenção e `acoesSemIntencao` lista as ações voluntárias sem explicação.
+  - Na obra, 51 de 167 ações voluntárias não tinham intenção: pegar, largar e abrir, que a prosa faz acontecer.
+  - Agora elas recebem a intenção da cena em curso, e nenhuma fica sem. O texto continua idêntico em 40 capítulos, e a retomada também.
+
 ## Incremento 39 · 2026-12-15 · v4.39.0 · P06-A: planejamento hierárquico com horizonte móvel
 
 - **P06-A-01 — contrato por nível:** os 13 níveis da seção 55, da obra ao acontecimento (`engine/src/htn-niveis.js`).

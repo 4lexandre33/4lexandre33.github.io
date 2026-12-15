@@ -2314,8 +2314,19 @@
       "estimativaComplexidade": 10
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/ipocl.test.js › intenção do autor separada da do personagem",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/ipocl.test.js › quadros de intenção (IPOCL) com justificativa de ação voluntária",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P06-B",
       "fase": "P06",
       "titulo": "Intenção autoral × intenção do personagem (IPOCL)",
@@ -2461,8 +2472,19 @@
       "estimativaComplexidade": 6
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/replanejamento.test.js › gatilhos de replanejamento (morte, fracasso, recurso, descoberta…)",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/replanejamento.test.js › plano com pré-condição falsa nunca é executado",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P06-E",
       "fase": "P06",
       "titulo": "Replanejamento autônomo",
@@ -10933,8 +10955,14 @@
       "notas": "v4.39: métodos por tarefa (nível + tipo) em ordem de preferência, com pré-condição sobre o mundo; recusa registrada com o motivo (ex.: arco de luta com o protagonista ferido e sem aliado → recuar, treinar e voltar). falhar(nó, motivo): o pai apaga a decomposição e tenta o próximo método (reavaliando as pré-condições), registro \"falhou na execução\" + \"escolhido depois de falhar: …\"; sem alternativa, estado falhou e \"sem método\". O planejador da obra (NI.planejarCapitulo, feixe) continua o mesmo; ligar este HTN à geração muda o texto e precisa de A/B."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/ipocl.test.js › intenção do autor separada da do personagem",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P06-B-01",
       "fase": "P06",
       "titulo": "intenção do autor separada da do personagem",
@@ -10965,11 +10993,18 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 4
+      "estimativaComplexidade": 4,
+      "notas": "v4.40: engine/src/ipocl.js — realizarIntencaoAutoral: o desejo do autor só acontece por um agente com motivo próprio (motivoDe); sem ninguém, não força: tenta os passos de motivação oferecidos (acontecimentos que criam motivo), em ordem, e só então o agente age, com o motivo como causa; sem nenhum, desiste e registra. Teste: descoberta → ressentimento → traição, ligada no grafo causal; quem tem mais motivo é quem age."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/ipocl.test.js › quadros de intenção (IPOCL) com justificativa de ação voluntária",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P06-B-02",
       "fase": "P06",
       "titulo": "quadros de intenção (IPOCL) com justificativa de ação voluntária",
@@ -11000,7 +11035,8 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 3
+      "estimativaComplexidade": 3,
+      "notas": "v4.40: quadrosDeIntencao (agente, intenção, motivação, ações) e acoesSemIntencao (ações voluntárias sem intenção nem causa). Na obra, 51 de 167 ações voluntárias (pegar, largar, abrir que a prosa faz acontecer) não tinham intenção; agora levam a intenção da cena em curso (0 sem intenção). Texto idêntico em 40 caps e retomada idêntica (a intenção só vai para o evento)."
     },
     {
       "estado": "concluida",
@@ -11175,8 +11211,14 @@
       "notas": "v4.32: além da deduplicação, do atraso e do controle de ciclo que já existiam: prioridade (regra.prioridade; empate na ordem de chegada) quando passa do limite por capítulo; cancelamento quando um evento posterior desfaz o gatilho antes de a consequência vencer (curar ← ferir, desmentir ← mentir, largar ← pegar, devolver ← emprestar, apagar ← acender, fechar ← abrir, retirar ← guardar, saber ← guardar_segredo; mesmo paciente/objeto/fato), com registro (canceladas, motivo). regra.cancelavel = false desliga. Nas regras atuais da obra nenhum gatilho é desfazível, então nada é cancelado (0 em 3 obras de 40 caps)."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/replanejamento.test.js › gatilhos de replanejamento (morte, fracasso, recurso, descoberta…)",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P06-E-01",
       "fase": "P06",
       "titulo": "gatilhos de replanejamento (morte, fracasso, recurso, descoberta…)",
@@ -11211,11 +11253,23 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 3
+      "estimativaComplexidade": 3,
+      "notas": "v4.40: engine/src/replanejamento.js — executor de plano que olha o histórico entre um passo e outro e dispara os dez gatilhos da seção 59 (ação fracassou, agente morreu, objetivo perdeu relevância, recurso sumiu, informação descoberta, promessa quebrada, plano impossível, consequência mudou o mundo, oportunidade, divergência canônica); cada um tem caso próprio no teste: replaneja, registra gatilho/evento/motivo e executa o plano novo sem insistir no antigo; replanejar → null abandona."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/replanejamento.test.js › plano com pré-condição falsa nunca é executado",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/propriedades/invariantes.test.js › 18 · planos impossíveis são rejeitados ou recalculados",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P06-E-02",
       "fase": "P06",
       "titulo": "plano com pré-condição falsa nunca é executado",
@@ -11251,7 +11305,8 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 2
+      "estimativaComplexidade": 2,
+      "notas": "v4.40: antes de cada passo o executor pergunta ao núcleo (previa); passo com pré-condição falsa não é emitido — replaneja. Propriedade: 150 planos aleatórios com o mundo mexido entre passos: 592 passos emitidos, todos sem violação; 283 passos impossíveis recusados e replanejados."
     },
     {
       "estado": "pendente",
