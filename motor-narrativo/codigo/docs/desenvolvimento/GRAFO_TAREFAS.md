@@ -179,7 +179,7 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P05-E | Teoria da mente configurável | P1 | 8 | concluida | P04-D, P05-C, P05-E-01, P05-E-02, P05-E-03 | tests/integracao/teoria-mente.test.js › crenças de segunda ordem com profundidade configurável; tests/integracao/teoria-mente.test.js › teoria da mente escolhe o que dizer; tests/integracao/teoria-mente.test.js › crença falsa sobre crença alheia |
 | P05-F | Relacionamentos com causa rastreável | P1 | 7 | pendente | P05-D, P05-E, P05-F-01, P05-F-02, P05-F-03 | — |
 | P05-G | Agentes coletivos | P1 | 10 | concluida | P05-A, P05-G-01, P05-G-02, P05-G-03 | tests/integracao/coletivos.test.js › agente coletivo com liderança, membros e hierarquia; tests/integracao/coletivos.test.js › recursos, territórios e reputação do coletivo; tests/integracao/coletivos.test.js › divergência interna e troca de liderança |
-| P05-H | Simulação fora de cena com agendamento | P1 | 8 | pendente | P05-G, P05-H-01, P05-H-02, P05-H-03 | — |
+| P05-H | Simulação fora de cena com agendamento | P1 | 8 | concluida | P05-G, P05-H-01, P05-H-02, P05-H-03 | tests/integracao/fora-de-cena.test.js › fila de acontecimentos agendados fora de cena |
 | P05-I | Progressão universal de habilidades | P1 | 8 | concluida | P05-B, P05-I-01, P05-I-02, P05-I-03 | tests/integracao/progressao.test.js › cadeia de aquisição rastreável por habilidade; tests/integracao/progressao.test.js › ensino, prática, esquecimento e transferência; tests/integracao/progressao.test.js › progressão econômica, social e política |
 | P05-A-01 | ciclo BDI completo por agente | P1 | 4 | concluida | P04-D | tests/integracao/bdi.test.js › cada ciclo registra perceber → crenças → desejos → intenção → plano → ação → observação |
 | P05-A-02 | protagonista sob o mesmo ciclo | P1 | 5 | concluida | P04-D, P01-BUG-023 | tests/integracao/bdi.test.js › as escolhas do protagonista saem do BDI, com o enredo como pressão (e não roteiro); tests/integracao/protagonista-deliberacao.test.js › o arco escolhido segue a urgência, mas os traços do protagonista desempatam |
@@ -203,9 +203,9 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P05-G-01 | agente coletivo com liderança, membros e hierarquia | P1 | 4 | concluida | P05-A | tests/integracao/coletivos.test.js › agente coletivo com liderança, membros e hierarquia |
 | P05-G-02 | recursos, territórios e reputação do coletivo | P1 | 3 | concluida | P05-A, P05-G-01 | tests/integracao/coletivos.test.js › recursos, territórios e reputação do coletivo |
 | P05-G-03 | divergência interna e troca de liderança | P1 | 3 | concluida | P05-A, P05-G-02 | tests/integracao/coletivos.test.js › divergência interna e troca de liderança |
-| P05-H-01 | fila de acontecimentos agendados fora de cena | P1 | 3 | pendente | P05-G | — |
-| P05-H-02 | simulação agregada de populações | P1 | 3 | pendente | P05-G, P05-H-01 | — |
-| P05-H-03 | reativação coerente de entidades | P1 | 2 | pendente | P05-G, P05-H-02 | — |
+| P05-H-01 | fila de acontecimentos agendados fora de cena | P1 | 3 | concluida | P05-G | tests/integracao/fora-de-cena.test.js › fila de acontecimentos agendados fora de cena |
+| P05-H-02 | simulação agregada de populações | P1 | 3 | concluida | P05-G, P05-H-01 | tests/integracao/fora-de-cena.test.js › simulação agregada de populações |
+| P05-H-03 | reativação coerente de entidades | P1 | 2 | concluida | P05-G, P05-H-02 | tests/integracao/fora-de-cena.test.js › reativação coerente de entidades |
 | P05-I-01 | cadeia de aquisição rastreável por habilidade | P1 | 3 | concluida | P05-B | tests/integracao/progressao.test.js › cadeia de aquisição rastreável por habilidade |
 | P05-I-02 | ensino, prática, esquecimento e transferência | P1 | 3 | concluida | P05-B, P05-I-01 | tests/integracao/progressao.test.js › ensino, prática, esquecimento e transferência |
 | P05-I-03 | progressão econômica, social e política | P1 | 2 | concluida | P05-B, P05-I-02 | tests/integracao/progressao.test.js › progressão econômica, social e política |
@@ -532,21 +532,6 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
   - aceita quando: traição muda confiança de uma vez; convivência muda devagar
   - teste: `tests/integracao/relacoes.test.js › eventos transformadores e evolução gradual`
   - depende de: P05-D, P05-E, P05-F-02
-
-## P05-H · Simulação fora de cena com agendamento
-
-- **P05-H-01** fila de acontecimentos agendados fora de cena _(pendente, P1, complexidade 3)_
-  - aceita quando: evento agendado acontece no instante certo sem o protagonista
-  - teste: `tests/integracao/fora-de-cena.test.js › fila de acontecimentos agendados fora de cena`
-  - depende de: P05-G
-- **P05-H-02** simulação agregada de populações _(pendente, P1, complexidade 3)_
-  - aceita quando: custo constante por capítulo independentemente da população
-  - teste: `tests/integracao/fora-de-cena.test.js › simulação agregada de populações`
-  - depende de: P05-G, P05-H-01
-- **P05-H-03** reativação coerente de entidades _(pendente, P1, complexidade 2)_
-  - aceita quando: ao voltar à cena, a entidade mostra o que aconteceu enquanto esteve fora
-  - teste: `tests/integracao/fora-de-cena.test.js › reativação coerente de entidades`
-  - depende de: P05-G, P05-H-02
 
 ## P06-F · Contratos de cena e beats
 

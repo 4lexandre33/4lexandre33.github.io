@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-15 · v4.42.0 · Especificação mestra v6, incremento 42 (o mundo fora de cena)
+
+O mundo agora pode seguir sem o protagonista. Dá para marcar acontecimentos para um capítulo futuro (uma emboscada, uma viagem, uma ronda que se repete), e eles acontecem no momento certo mesmo que ninguém esteja olhando. Cidades e impérios inteiros mudam como multidão, a custo fixo por capítulo: a fome empurra os fiéis para o descontentamento, e quando os rebeldes passam de um limite a sociedade entra em revolta. Quando alguém volta à cena, o motor diz o que aconteceu com ele enquanto esteve fora.
+
 ## 2026-12-15 · v4.41.0 · Especificação mestra v6, incremento 41 (teoria da mente e emoções)
 
 Os personagens agora pensam no que os outros sabem: escondem, mentem quando convém, não repetem o que o outro já sabe e se enganam quando alguém soube de algo pelas costas deles. As emoções ganharam quatro ritmos: o que se sente agora, o humor dos dias, o estresse que se acumula e o temperamento que muda devagar. O mesmo acontecimento gera choque ou alegria conforme fosse esperado, e raiva, culpa ou mágoa conforme quem teve culpa. Quem se controla muito acumula tensão até explodir.

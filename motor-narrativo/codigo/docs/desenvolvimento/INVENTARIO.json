@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-15T21:41:30.436Z",
+ "gerado": "2026-12-15T22:04:10.725Z",
  "totais": {
-  "modulos": 97,
-  "linhas": 21315,
-  "kb": 1826,
+  "modulos": 98,
+  "linhas": 21489,
+  "kb": 1840,
   "obraKB": 220.5,
   "naGeracao": 53,
   "foraDaGeracao": [
@@ -25,6 +25,7 @@
    "entidades.js",
    "estrutura.js",
    "eventos.js",
+   "fora-de-cena.js",
    "frames.js",
    "htn-niveis.js",
    "index.js",
@@ -809,6 +810,19 @@
    "naGeracao": true,
    "exposto": true
   },
+  "fora-de-cena.js": {
+   "linhas": 173,
+   "kb": 13.7,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v4.42 · P05-H: simulação fora de cena com agendamento (seção 53).",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "frames.js": {
    "linhas": 206,
    "kb": 24,
@@ -850,7 +864,7 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 792,
+   "linhas": 793,
    "kb": 44.4,
    "exportacoes": 9,
    "imports": [
@@ -927,6 +941,7 @@
     "replanejamento.js",
     "teoria-mente.js",
     "emocoes-multitemporais.js",
+    "fora-de-cena.js",
     "ipocl.js",
     "htn-niveis.js",
     "frames.js",
@@ -1259,7 +1274,7 @@
   },
   "nucleo.js": {
    "linhas": 512,
-   "kb": 64.1,
+   "kb": 64.2,
    "exportacoes": 16,
    "imports": [
     "serializacao.js",

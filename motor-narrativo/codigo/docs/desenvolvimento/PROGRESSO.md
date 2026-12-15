@@ -2,6 +2,29 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 42 · 2026-12-15 · v4.42.0 · P05-H (simulação fora de cena com agendamento)
+
+- **P05-H-01 — fila agendada:** `criarForaDeCena(N, { protagonista })`. `agendar` põe um evento do núcleo numa fila de prioridade, ordenada por capítulo e pela ordem de chegada (`engine/src/fora-de-cena.js`).
+  - `avancar(ateCap)` emite cada evento no instante agendado (capítulo dele, cena −1), mesmo quando o avanço chega atrasado.
+  - Há repetição (`aCada`, `ate`) e cancelamento.
+  - O protagonista não age nem testemunha fora de cena.
+  - O que o núcleo recusa (por exemplo, ferir um morto) fica registrado com a falha.
+- **P05-H-02 — populações agregadas:** só contagens por grupo e taxas de passagem entre grupos.
+  - O custo por capítulo é grupos × (grupos − 1). No teste, é 12 operações tanto para 120 quanto para 30 milhões de habitantes.
+  - O total se conserva exatamente, porque os restos fracionários se acumulam por fluxo.
+  - Pressões temporárias (a fome, por exemplo) mudam uma taxa por alguns capítulos.
+  - Quando um grupo cruza um limiar, a sociedade se transforma: o motor emite `mudar_estado` na entidade dela, e a virada fica no núcleo.
+  - Determinístico.
+- **P05-H-03 — reativação coerente:** `sair` fotografa a entidade quando ela deixa a cena. `reativar` devolve:
+  - os eventos do histórico (também os do frio);
+  - as mudanças em lugar, vivo, ferido, posse e estado;
+  - as viradas das populações de que ela faz parte;
+  - frases curtas para narrar.
+- **Do agregado ao detalhe:** `individualizar` cria habitantes no núcleo, repartidos pela proporção do agregado (maiores restos), e `reagregar` os devolve no grupo em que estão agora. `coerencia` confere que agregado + individualizados = total.
+- **Núcleo:** `retrato` aceita também IDs de entidade (`ent_…`). Isso não muda o texto.
+
+**Limite:** a geração continua com a simulação por nível de detalhe de `agentes.js`. Ligar a fila e as populações à obra muda o texto e precisa de A/B. A obra sai idêntica à da v4.41.
+
 ## Incremento 41 · 2026-12-15 · v4.41.0 · P05-E (teoria da mente) e P05-D (emoções multitemporais)
 
 - **P05-E-01 — crenças sobre crenças:** cada personagem acredita no que os outros sabem só pelo que ele mesmo viu ou ouviu (`engine/src/teoria-mente.js`).

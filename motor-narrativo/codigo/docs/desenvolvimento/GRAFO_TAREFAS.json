@@ -2178,8 +2178,14 @@
       "estimativaComplexidade": 10
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/fora-de-cena.test.js › fila de acontecimentos agendados fora de cena",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P05-H",
       "fase": "P05",
       "titulo": "Simulação fora de cena com agendamento",
@@ -2220,7 +2226,10 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 8
+      "estimativaComplexidade": 8,
+      "notas": [
+        "v4.42: módulo isolado; a geração continua com a simulação por nível de detalhe de agentes.js — ligar muda o texto e exige A/B."
+      ]
     },
     {
       "estado": "concluida",
@@ -10659,8 +10668,14 @@
       "notas": "v4.36: formar_faccao (com motivo e causas), aderir_faccao, derrubar_lider — exige mais da metade do peso dos membros (sem contar o líder); sem isso, recusado e registrado. A troca guarda motivo e causas (a derrota que levou à facção) e quem decide o desempate passa a ser a nova líder. A geração da obra ainda não emite esses operadores; ligar muda o texto e precisa de A/B."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/fora-de-cena.test.js › fila de acontecimentos agendados fora de cena",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P05-H-01",
       "fase": "P05",
       "titulo": "fila de acontecimentos agendados fora de cena",
@@ -10691,11 +10706,20 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 3
+      "estimativaComplexidade": 3,
+      "notas": [
+        "v4.42: engine/src/fora-de-cena.js — fila de prioridade por capítulo; eventos emitidos no instante agendado (cena −1) mesmo com avanço atrasado; repetição, cancelamento; protagonista não age nem testemunha; recusas do núcleo registradas."
+      ]
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/fora-de-cena.test.js › simulação agregada de populações",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P05-H-02",
       "fase": "P05",
       "titulo": "simulação agregada de populações",
@@ -10727,11 +10751,20 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 3
+      "estimativaComplexidade": 3,
+      "notas": [
+        "v4.42: populações só com contagens por grupo e taxas (Markov); custo por capítulo = grupos×(grupos−1), igual para 120 e 30 milhões; total conservado; pressões temporárias; limiares emitem mudar_estado na sociedade."
+      ]
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/fora-de-cena.test.js › reativação coerente de entidades",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P05-H-03",
       "fase": "P05",
       "titulo": "reativação coerente de entidades",
@@ -10763,7 +10796,10 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 2
+      "estimativaComplexidade": 2,
+      "notas": [
+        "v4.42: sair/reativar devolvem eventos do histórico, mudanças (lugar, vivo, ferido, posse, estado), viradas das populações e frases; individualizar reparte pela proporção do agregado e reagregar devolve no grupo atual."
+      ]
     },
     {
       "estado": "concluida",

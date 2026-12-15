@@ -690,6 +690,12 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.42 · O mundo fora de cena (especificação mestra v6, incremento 42)
+
+- `criarForaDeCena(N, { protagonista })` → `agendar`, `cancelar`, `proximos`, `avancar`, `registro`.
+- Populações: `criarPopulacao`, `pressionar`, `populacao`, `individualizar`, `reagregar`, `coerencia`.
+- Reativação: `sair`, `reativar` (eventos, mudanças, viradas e frases).
+
 ## v4.41 · Teoria da mente e emoções (especificação mestra v6, incremento 41)
 
 - `criarTeoriaDaMente(N, { profundidade })` → `cre`, `escolherFala`, `malEntendidos`; `mentiraDescoberta`; ação `contar`.
