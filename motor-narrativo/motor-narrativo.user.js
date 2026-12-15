@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      4.37.0
+// @version      4.38.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -851,7 +851,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.37.0";
+  var VERSAO = "4.38.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -9301,6 +9301,179 @@ N11.extincao 0.5: sumir desaparecer
   fx("O", "eu tu ele ela nós eles elas me te se lhe lhes nos mim ti si você vocês isso isto aquilo esse essa este esta aquele aquela meu minha seu sua nosso nossa quem algo alguém ninguém nada tudo");
   fx("C", "e ou mas porém contudo que porque pois quando enquanto embora nem portanto");
   fx("U", "dois duas três quatro cinco seis sete oito nove dez cem mil");
+
+  // engine/src/frames.js
+  var P3 = (tipos, obrigatorio = true) => ({ obrigatorio, tipos: [].concat(tipos) });
+  var ABSTRATOS = {
+    evento_geral: { categoria: "acao", papeis: { agente: P3("agente_capaz") }, construcoes: ["agente + verbo"], efeitoSemantico: "nenhum" },
+    transferencia: { pai: "evento_geral", categoria: "acao", papeis: { agente: P3("agente_capaz"), tema: P3("entidade_transferivel"), destinatario: P3("entidade_receptora") }, construcoes: ["agente + verbo + tema + a + destinatario", "agente + pronome_indireto + verbo + tema"], efeitoSemantico: "transferir_posse" },
+    manipulacao: { pai: "evento_geral", categoria: "acao", papeis: { agente: P3("agente_capaz"), objeto: P3(["objeto", "parte_do_corpo"]), instrumento: P3("instrumento", false) }, construcoes: ["agente + verbo + objeto", "agente + verbo + objeto + com + instrumento"], efeitoSemantico: "mudar_estado" },
+    movimento: { pai: "evento_geral", categoria: "movimento", papeis: { agente: P3("agente_capaz"), destino: P3("lugar", false), origem: P3("lugar", false), caminho: P3("caminho", false) }, construcoes: ["agente + verbo", "agente + verbo + para + destino", "agente + verbo + de + origem", "agente + verbo + por + caminho"], efeitoSemantico: "mudar_lugar" },
+    percepcao: { pai: "evento_geral", categoria: "percepcao", papeis: { agente: P3("ser"), estimulo: P3("entidade") }, construcoes: ["agente + verbo + estimulo"], efeitoSemantico: "perceber" },
+    comunicacao: { pai: "evento_geral", categoria: "comunicacao", papeis: { agente: P3("ser"), mensagem: P3("informacao"), destinatario: P3("ser", false) }, construcoes: ["agente + verbo + mensagem", "agente + verbo + a + destinatario + que + mensagem", "agente + pronome_indireto + verbo + mensagem"], efeitoSemantico: "comunicar" },
+    cognicao: { pai: "evento_geral", categoria: "pensamento", papeis: { agente: P3("ser"), conteudo: P3(["informacao", "evento"]) }, construcoes: ["agente + verbo + conteudo", "agente + verbo + que + conteudo"], efeitoSemantico: "saber" },
+    emocao_frame: { pai: "evento_geral", categoria: "emocao", papeis: { agente: P3("ser"), estimulo: P3("entidade", false), emocao: P3("emocao", false) }, construcoes: ["agente + verbo", "agente + verbo + estimulo"], efeitoSemantico: "sentir" },
+    relacao_social: { pai: "evento_geral", categoria: "relacao", papeis: { agente: P3("ser"), paciente: P3(["ser", "grupo"]) }, construcoes: ["agente + verbo + paciente", "agente + se + verbo + com + paciente"], efeitoSemantico: "mudar_relacao" },
+    conflito: { pai: "evento_geral", categoria: "conflito", papeis: { agente: P3("agente_capaz"), paciente: P3(["ser", "objeto"]), instrumento: P3("instrumento", false) }, construcoes: ["agente + verbo + paciente", "agente + verbo + paciente + com + instrumento"], efeitoSemantico: "ferir" },
+    cuidado: { pai: "evento_geral", categoria: "acao", papeis: { agente: P3("agente_capaz"), paciente: P3("ser") }, construcoes: ["agente + verbo + paciente"], efeitoSemantico: "curar" },
+    mudanca_de_estado: { pai: "evento_geral", categoria: "mudanca", papeis: { agente: P3("agente_capaz", false), objeto: P3(["objeto", "lugar", "coisa"]) }, construcoes: ["agente + verbo + objeto", "objeto + se + verbo"], efeitoSemantico: "mudar_estado" },
+    criacao: { pai: "evento_geral", categoria: "acao", papeis: { agente: P3("agente_capaz"), produto: P3(["objeto", "informacao"]), material: P3("recurso", false) }, construcoes: ["agente + verbo + produto", "agente + verbo + produto + com + material"], efeitoSemantico: "criar" },
+    decisao: { pai: "evento_geral", categoria: "pensamento", papeis: { agente: P3("ser"), opcao: P3(["evento", "informacao"]) }, construcoes: ["agente + verbo + opcao", "agente + verbo + por + opcao"], efeitoSemantico: "decidir" },
+    aprendizado: { pai: "evento_geral", categoria: "acao", papeis: { agente: P3("ser"), conteudo: P3("informacao"), destinatario: P3("ser", false) }, construcoes: ["agente + verbo + conteudo", "agente + verbo + conteudo + a + destinatario"], efeitoSemantico: "praticar" }
+  };
+  var CONCRETOS = [
+    // transferência
+    ["entregar", "transferencia", "entregar|passar|repassar"],
+    ["dar", "transferencia", "dar|ofertar|presentear"],
+    ["devolver_f", "transferencia", "devolver|restituir", "transferir_posse"],
+    ["emprestar_f", "transferencia", "emprestar|ceder"],
+    ["vender", "transferencia", "vender|negociar", "transferir_posse", { papeis: { preco: P3("dinheiro", false) }, construcoes: ["agente + verbo + tema + a + destinatario + por + preco"] }],
+    ["pagar_f", "transferencia", "pagar|quitar|remunerar", "pagar", { papeis: { tema: P3("dinheiro") } }],
+    ["doar", "transferencia", "doar|legar"],
+    ["enviar", "transferencia", "enviar|mandar|despachar"],
+    ["roubar", "transferencia", "roubar|furtar|surrupiar", "transferir_posse", { papeis: { destinatario: P3("entidade_receptora", false), vitima: P3("ser", false) }, construcoes: ["agente + verbo + tema", "agente + verbo + tema + de + vitima"] }],
+    ["receber", "transferencia", "receber|ganhar|obter", "transferir_posse", { construcoes: ["destinatario + verbo + tema", "destinatario + verbo + tema + de + agente"] }],
+    // manipulação
+    ["pegar_f", "manipulacao", "pegar|apanhar|agarrar|segurar", "pegar"],
+    ["soltar_f", "manipulacao", "soltar|largar|deixar cair", "soltar"],
+    ["abrir_f", "manipulacao", "abrir|destrancar|escancarar", "abrir"],
+    ["fechar_f", "manipulacao", "fechar|trancar|cerrar", "fechar"],
+    ["acender_f", "manipulacao", "acender|iluminar|inflamar", "acender"],
+    ["apagar_f", "manipulacao", "apagar|extinguir|abafar", "apagar"],
+    ["guardar_f", "manipulacao", "guardar|esconder|ocultar", "guardar", { papeis: { recipiente: P3(["objeto", "lugar"], false) }, construcoes: ["agente + verbo + objeto + em + recipiente"] }],
+    ["quebrar", "manipulacao", "quebrar|partir|rachar|estilhaçar", "destruir"],
+    ["consertar", "manipulacao", "consertar|reparar|remendar", "mudar_estado"],
+    ["limpar", "manipulacao", "limpar|lavar|esfregar", "mudar_estado"],
+    ["empurrar", "manipulacao", "empurrar|arrastar|puxar", "mudar_estado"],
+    ["jogar", "manipulacao", "jogar|atirar|arremessar|lançar", "mudar_estado"],
+    ["cortar", "manipulacao", "cortar|fatiar|serrar", "mudar_estado"],
+    ["tocar_f", "manipulacao", "tocar|roçar|acariciar", "nenhum"],
+    ["vestir", "manipulacao", "vestir|calçar|pôr", "mudar_estado"],
+    ["amarrar", "manipulacao", "amarrar|prender|atar", "mudar_estado"],
+    // movimento
+    ["ir", "movimento", "ir|seguir|rumar"],
+    ["chegar", "movimento", "chegar|alcançar"],
+    ["sair", "movimento", "sair|partir|deixar"],
+    ["entrar", "movimento", "entrar|adentrar"],
+    ["correr", "movimento", "correr|disparar|galopar"],
+    ["fugir", "movimento", "fugir|escapar|evadir"],
+    ["voltar", "movimento", "voltar|regressar|retornar"],
+    ["subir", "movimento", "subir|escalar|galgar"],
+    ["descer", "movimento", "descer|baixar"],
+    ["atravessar", "movimento", "atravessar|cruzar|transpor"],
+    ["seguir_alguem", "movimento", "seguir|perseguir|rastrear", "mudar_lugar", { papeis: { alvo: P3("ser") }, construcoes: ["agente + verbo + alvo"] }],
+    ["nadar", "movimento", "nadar|mergulhar"],
+    ["voar", "movimento", "voar|planar"],
+    ["esconder_se", "movimento", "esconder-se|abrigar-se|ocultar-se"],
+    // percepção
+    ["ver", "percepcao", "ver|enxergar|avistar|notar"],
+    ["ouvir", "percepcao", "ouvir|escutar"],
+    ["cheirar", "percepcao", "cheirar|farejar"],
+    ["sentir_tato", "percepcao", "sentir|apalpar"],
+    ["provar", "percepcao", "provar|saborear"],
+    ["observar", "percepcao", "observar|vigiar|espreitar|espiar"],
+    ["reconhecer", "percepcao", "reconhecer|identificar"],
+    ["descobrir", "percepcao", "descobrir|encontrar|achar"],
+    // comunicação
+    ["dizer", "comunicacao", "dizer|falar|contar"],
+    ["perguntar", "comunicacao", "perguntar|indagar|questionar"],
+    ["responder", "comunicacao", "responder|retrucar|replicar"],
+    ["avisar", "comunicacao", "avisar|alertar|advertir"],
+    ["prometer_f", "comunicacao", "prometer|jurar|garantir", "prometer"],
+    ["mentir_f", "comunicacao", "mentir|enganar|iludir", "enganar"],
+    ["confessar", "comunicacao", "confessar|admitir|revelar", "revelar"],
+    ["ordenar", "comunicacao", "ordenar|mandar|exigir"],
+    ["pedir", "comunicacao", "pedir|solicitar|implorar|suplicar"],
+    ["ameacar", "comunicacao", "ameaçar|intimidar"],
+    ["convencer", "comunicacao", "convencer|persuadir"],
+    ["elogiar", "comunicacao", "elogiar|louvar"],
+    ["insultar", "comunicacao", "insultar|ofender|xingar", "mudar_relacao"],
+    ["gritar", "comunicacao", "gritar|berrar|bradar"],
+    ["sussurrar", "comunicacao", "sussurrar|murmurar|cochichar"],
+    ["negar", "comunicacao", "negar|desmentir"],
+    ["explicar", "comunicacao", "explicar|esclarecer"],
+    ["escrever", "comunicacao", "escrever|redigir|anotar"],
+    // cognição e decisão
+    ["saber_f", "cognicao", "saber|conhecer"],
+    ["lembrar", "cognicao", "lembrar|recordar|rememorar"],
+    ["esquecer", "cognicao", "esquecer|olvidar", "nenhum"],
+    ["pensar", "cognicao", "pensar|refletir|ponderar", "nenhum"],
+    ["crer", "cognicao", "crer|acreditar|supor", "crer"],
+    ["duvidar", "cognicao", "duvidar|desconfiar|suspeitar", "nenhum"],
+    ["entender", "cognicao", "entender|compreender|perceber"],
+    ["imaginar", "cognicao", "imaginar|sonhar|fantasiar", "nenhum"],
+    ["planejar", "cognicao", "planejar|tramar|arquitetar", "nenhum"],
+    ["calcular", "cognicao", "calcular|estimar|avaliar", "nenhum"],
+    ["decidir_f", "decisao", "decidir|resolver|determinar"],
+    ["escolher", "decisao", "escolher|optar|preferir"],
+    ["hesitar", "decisao", "hesitar|vacilar", "nenhum"],
+    ["desistir", "decisao", "desistir|renunciar|abandonar"],
+    // emoção
+    ["temer", "emocao_frame", "temer|recear"],
+    ["amar", "emocao_frame", "amar|adorar|querer"],
+    ["odiar", "emocao_frame", "odiar|detestar|abominar"],
+    ["alegrar_se", "emocao_frame", "alegrar-se|exultar"],
+    ["entristecer", "emocao_frame", "entristecer-se|lamentar"],
+    ["irritar_se", "emocao_frame", "irritar-se|enfurecer-se|zangar-se"],
+    ["envergonhar_se", "emocao_frame", "envergonhar-se|corar"],
+    ["invejar", "emocao_frame", "invejar|cobiçar"],
+    ["chorar", "emocao_frame", "chorar|soluçar|prantear"],
+    ["rir", "emocao_frame", "rir|gargalhar|sorrir"],
+    // relação
+    ["ajudar", "relacao_social", "ajudar|auxiliar|apoiar|socorrer"],
+    ["abracar", "relacao_social", "abraçar|envolver"],
+    ["beijar", "relacao_social", "beijar"],
+    ["perdoar", "relacao_social", "perdoar|desculpar"],
+    ["trair", "relacao_social", "trair|apunhalar pelas costas"],
+    ["confiar", "relacao_social", "confiar|fiar-se"],
+    ["proteger", "relacao_social", "proteger|defender|resguardar"],
+    ["abandonar_alguem", "relacao_social", "abandonar|largar"],
+    ["acompanhar", "relacao_social", "acompanhar|escoltar"],
+    ["obedecer", "relacao_social", "obedecer|acatar"],
+    ["desafiar", "relacao_social", "desafiar|provocar|afrontar"],
+    ["casar", "relacao_social", "casar|desposar"],
+    // conflito
+    ["atacar", "conflito", "atacar|investir|golpear"],
+    ["bater", "conflito", "bater|socar|esmurrar"],
+    ["ferir_f", "conflito", "ferir|machucar|lesionar"],
+    ["matar", "conflito", "matar|assassinar|eliminar", "matar"],
+    ["defender_se", "conflito", "defender-se|bloquear|aparar", "nenhum"],
+    ["esquivar", "conflito", "esquivar-se|desviar", "nenhum"],
+    ["prender_alguem", "conflito", "prender|capturar|aprisionar", "mudar_estado"],
+    ["envenenar", "conflito", "envenenar|intoxicar"],
+    // cuidado
+    ["curar_f", "cuidado", "curar|tratar|sarar"],
+    ["alimentar", "cuidado", "alimentar|nutrir", "mudar_estado"],
+    ["consolar", "cuidado", "consolar|confortar|acalmar", "mudar_relacao"],
+    ["cuidar", "cuidado", "cuidar|zelar|velar"],
+    // mudança de estado
+    ["quebrar_se", "mudanca_de_estado", "quebrar-se|partir-se", "destruir"],
+    ["incendiar", "mudanca_de_estado", "incendiar|queimar|arder"],
+    ["congelar", "mudanca_de_estado", "congelar|gelar"],
+    ["derreter", "mudanca_de_estado", "derreter|fundir"],
+    ["crescer", "mudanca_de_estado", "crescer|aumentar"],
+    ["murchar", "mudanca_de_estado", "murchar|secar|definhar"],
+    ["enferrujar", "mudanca_de_estado", "enferrujar|corroer"],
+    // criação e aprendizado
+    ["construir", "criacao", "construir|erguer|montar"],
+    ["forjar", "criacao", "forjar|moldar|fabricar"],
+    ["cozinhar", "criacao", "cozinhar|preparar|assar"],
+    ["desenhar", "criacao", "desenhar|pintar|esboçar"],
+    ["compor", "criacao", "compor|criar|inventar"],
+    ["estudar", "aprendizado", "estudar|pesquisar"],
+    ["treinar", "aprendizado", "treinar|praticar|exercitar"],
+    ["ensinar_f", "aprendizado", "ensinar|instruir|treinar", "ensinar", { papeis: { destinatario: P3("ser") } }]
+  ];
+  var COMPOSTOS = [
+    { frame: "comprar", compoe: [["pagar_f", { tema: "preco", destinatario: "vendedor" }], ["receber", { agente: "vendedor", destinatario: "agente" }]], verbos: ["comprar", "adquirir"], construcoes: ["agente + verbo + tema + de + vendedor", "agente + verbo + tema + de + vendedor + por + preco"] },
+    { frame: "trocar", compoe: [["entregar", {}], ["receber", { tema: "contrapartida", agente: "destinatario", destinatario: "agente" }]], verbos: ["trocar", "permutar", "barganhar"], construcoes: ["agente + verbo + tema + por + contrapartida + com + destinatario"] },
+    { frame: "sequestrar", compoe: [["prender_alguem", {}], ["ir", { agente: "agente" }]], verbos: ["sequestrar", "raptar"], construcoes: ["agente + verbo + paciente", "agente + verbo + paciente + para + destino"] },
+    { frame: "testemunhar", compoe: [["ver", { estimulo: "mensagem" }], ["dizer", {}]], verbos: ["testemunhar", "atestar"], construcoes: ["agente + verbo + mensagem + a + destinatario"] }
+  ];
+  var LIB = /* @__PURE__ */ new Map();
+  for (const [nome, f] of Object.entries(ABSTRATOS)) LIB.set(nome, { frame: nome, abstrato: true, verbos: [], ...f });
+  for (const [nome, pai, verbos, efeito, ajuste = {}] of CONCRETOS) LIB.set(nome, { frame: nome, pai, verbos: verbos.split("|"), ...efeito ? { efeitoSemantico: efeito } : {}, ...ajuste.papeis ? { papeis: ajuste.papeis } : {}, ...ajuste.construcoes ? { construcoes: ajuste.construcoes } : {} });
+  for (const c of COMPOSTOS) LIB.set(c.frame, { ...c });
 
   // engine/src/memoria-contratos.js
   var forma = (tipo, campos = []) => ({ tipo, campos });

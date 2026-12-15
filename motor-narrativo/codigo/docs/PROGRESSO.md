@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-15 · v4.38.0 · Especificação mestra v6, incremento 38 (frames semânticos)
+
+O motor agora tem uma biblioteca de 148 frames semânticos, cada um descrevendo uma situação: quem faz, o quê, para quem, como o português diz isso e o que muda no mundo. Exemplos: entregar, roubar, prometer, fugir, perdoar e comprar. Frames especializados herdam dos gerais, e frames compostos juntam dois: comprar é pagar mais receber.
+
 ## 2026-12-15 · v4.37.0 · Especificação mestra v6, incremento 37 (psicologia)
 
 Os personagens ganharam uma psicologia em camadas, cada uma no seu ritmo: emoções passam logo, o humor dura alguns capítulos, o estresse semanas, e traumas e traços quase não mudam. Traços e valores decidem como cada um age, fala e enfrenta um oponente, sempre com a explicação. Quando dois valores se chocam, o personagem hesita ou sacrifica um deles, e isso fica registrado. Agir contra o próprio jeito só é apontado como erro quando nada na situação explica.

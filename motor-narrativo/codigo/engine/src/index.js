@@ -749,6 +749,7 @@ export { criarGrafoCausal, criarCascata, TIPOS_LIGACAO, DIMENSOES as DIMENSOES_C
 export { resumirEventos, resumirCapitulo, consolidar, consolidarObra } from './consolidacao.js';
 export { criarMemoriaDoLeitor, unidadesDaFrase, analisarLeitor } from './memoria-leitor.js';
 export { decidirColetivo, organizacao, apoioDaFaccao, PESO_POSTO, ACOES_COLETIVAS } from './coletivos.js';
+export { BIBLIOTECA_FRAMES, TIPOS_DE_PAPEL, EFEITOS_SEMANTICOS, tipoAceita, resolverFrame, validarFrame, instanciar as instanciarFrame, realizar as realizarFrame, expandirVerbos, frameDoVerbo, listarFrames, novaBiblioteca, perfeito3 } from './frames.js';
 export { criarPsique, CAMADAS_PSIQUE, TRACOS_PSIQUE, VIESES as VIESES_COGNITIVOS, decidir as decidirPsique, estiloDeFala, estrategia as estrategiaPsique, conflitoInterno, criticoPsicologico, psiqueDoAgente } from './psicologia.js';
 export { criarRecuperacaoHibrida, expandir as expandirConsulta, mrr as mrrRecuperacao, calibrarPesos, PESOS_HIBRIDOS } from './recuperacao-hibrida.js';
 export { conjugar as conjugarPB, conjAntigo, plural, feminino, concordarAdj, contrairPrep, artigo as artigoPB, lematizar, trocarPessoa, registrarLemas, TEMPOS_VERBAIS } from './morfologia.js';

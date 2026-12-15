@@ -3066,8 +3066,19 @@
       "estimativaComplexidade": 3
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/linguistica/frames.test.js › biblioteca de frames com papéis tipados e construções",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/linguistica/frames.test.js › herança e composição de frames",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P09-A",
       "fase": "P09",
       "titulo": "Frames semânticos",
@@ -12272,8 +12283,14 @@
       "estimativaComplexidade": 3
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/linguistica/frames.test.js › biblioteca de frames com papéis tipados e construções",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P09-A-01",
       "fase": "P09",
       "titulo": "biblioteca de frames com papéis tipados e construções",
@@ -12305,11 +12322,18 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 4
+      "estimativaComplexidade": 4,
+      "notas": "v4.38: engine/src/frames.js — 15 frames abstratos (transferência da seção 83 tal qual, manipulação, movimento, percepção, comunicação, cognição, emoção, relação, conflito, cuidado, mudança de estado, criação, decisão, aprendizado) e 133 concretos (ação 40, comunicação 18, movimento 14, pensamento 14, relação 12, emoção 10, percepção 9, conflito 9, mudança 7), cada um com verbos, papéis tipados (hierarquia de tipos), construções e efeito semântico ligado à ação do núcleo. validarFrame (148 frames, 0 erros), instanciarFrame (tipos e obrigatórios), realizarFrame (perfeito, contrações), frameDoVerbo, expandirVerbos (sinônimos do relacoes.txt numa cópia da biblioteca). A geração da obra ainda não usa os frames (os moldes da prosa continuam); ligar muda o texto e precisa de A/B."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/linguistica/frames.test.js › herança e composição de frames",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P09-A-02",
       "fase": "P09",
       "titulo": "herança e composição de frames",
@@ -12342,7 +12366,8 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 2
+      "estimativaComplexidade": 2,
+      "notas": "v4.38: herança — o filho herda papéis (sobrescreve papel a papel, pode estreitar tipo ou tornar opcional), herda construções que ainda dizem os papéis obrigatórios dele e soma as próprias; linhagem registrada; ciclo recusado. Composição — compoe: [[frame, renomeação]] une papéis (comprar = pagar_f + receber: agente, tema, vendedor, preço) e soma efeitos (pagar + transferir_posse); compostos: comprar, trocar, sequestrar, testemunhar."
     },
     {
       "estado": "pendente",

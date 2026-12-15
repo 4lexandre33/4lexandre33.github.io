@@ -83,7 +83,7 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-080 | FOCALIZAÇÃO REAL | P08-D | pendente | não | — |
 | REQ-SEC-081 | GRAMÁTICA COMPOSICIONAL COMO CAMINHO PRINCIPAL | P09-B | pendente | não | — |
 | REQ-SEC-082 | MORFOLOGIA E SINTAXE DO PORTUGUÊS | P09-C | pendente | não | — |
-| REQ-SEC-083 | FRAMES SEMÂNTICOS | P09-A | pendente | não | — |
+| REQ-SEC-083 | FRAMES SEMÂNTICOS | P09-A | concluida | sim | tests/linguistica/frames.test.js › biblioteca de frames com papéis tipados e construções; tests/linguistica/frames.test.js › herança e composição de frames |
 | REQ-SEC-084 | DESAMBIGUAÇÃO DE SENTIDOS | P09-C | pendente | não | — |
 | REQ-SEC-085 | LÉXICO COMBINATÓRIO | P09-C | pendente | não | — |
 | REQ-SEC-086 | MODELOS ESTATÍSTICOS NÃO NEURAIS | P09-D | pendente | não | — |

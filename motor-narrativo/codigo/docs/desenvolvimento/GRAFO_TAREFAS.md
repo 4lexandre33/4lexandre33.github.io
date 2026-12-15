@@ -287,15 +287,15 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 
 | ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
 |---|---|---|---|---|---|---|
-| P09-A | Frames semânticos | P2 | 6 | pendente | P03-A, P09-A-01, P09-A-02 | — |
+| P09-A | Frames semânticos | P2 | 6 | concluida | P03-A, P09-A-01, P09-A-02 | tests/linguistica/frames.test.js › biblioteca de frames com papéis tipados e construções; tests/linguistica/frames.test.js › herança e composição de frames |
 | P09-B | Gramática composicional como caminho principal | P2 | 14 | pendente | P09-A, P01-BUG-035, P09-B-01, P09-B-02, P09-B-03 | — |
 | P09-C | Morfologia, léxico e desambiguação | P2 | 6 | pendente | P09-B, P09-C-01, P09-C-02 | — |
 | P09-D | Modelos estatísticos não neurais | P2 | 6 | pendente | P09-C, P09-D-01, P09-D-02 | — |
 | P09-E | Correferência (Centering) | P2 | 3 | pendente | P08-B, P09-B, P09-E-01 | — |
 | P09-F | Estilo literário configurável | P2 | 5 | pendente | P09-B, P09-D, P09-F-01, P09-F-02 | — |
 | P09-G | Diversidade semântica multinível | P2 | 7 | pendente | P03-A, P09-F, P01-BUG-028, P09-G-01, P09-G-02 | — |
-| P09-A-01 | biblioteca de frames com papéis tipados e construções | P2 | 4 | pendente | P03-A | — |
-| P09-A-02 | herança e composição de frames | P2 | 2 | pendente | P03-A, P09-A-01 | — |
+| P09-A-01 | biblioteca de frames com papéis tipados e construções | P2 | 4 | concluida | P03-A | tests/linguistica/frames.test.js › biblioteca de frames com papéis tipados e construções |
+| P09-A-02 | herança e composição de frames | P2 | 2 | concluida | P03-A, P09-A-01 | tests/linguistica/frames.test.js › herança e composição de frames |
 | P09-B-01 | realização intenção → frame → sintaxe → morfologia | P2 | 5 | pendente | P09-A | — |
 | P09-B-02 | subordinação, coordenação, elipse e voz passiva | P2 | 4 | pendente | P09-A, P09-B-01 | — |
 | P09-B-03 | moldes só como fallback controlado | P2 | 3 | pendente | P09-A, P09-B-02 | — |
@@ -769,17 +769,6 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
   - aceita quando: segredo só é narrado quando o plano de revelação permite
   - teste: `tests/integracao/informacao-leitor.test.js › controle do que o leitor sabe decide revelações`
   - depende de: P04-E, P08-B
-
-## P09-A · Frames semânticos
-
-- **P09-A-01** biblioteca de frames com papéis tipados e construções _(pendente, P2, complexidade 4)_
-  - aceita quando: frame transferência da seção 83 e ao menos 100 frames; validador
-  - teste: `tests/linguistica/frames.test.js › biblioteca de frames com papéis tipados e construções`
-  - depende de: P03-A
-- **P09-A-02** herança e composição de frames _(pendente, P2, complexidade 2)_
-  - aceita quando: frame especializado herda papéis; composto combina dois
-  - teste: `tests/linguistica/frames.test.js › herança e composição de frames`
-  - depende de: P03-A, P09-A-01
 
 ## P09-B · Gramática composicional como caminho principal
 

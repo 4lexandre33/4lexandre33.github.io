@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-15T19:56:36.615Z",
+ "gerado": "2026-12-15T20:21:43.138Z",
  "totais": {
-  "modulos": 91,
-  "linhas": 20670,
-  "kb": 1764,
+  "modulos": 92,
+  "linhas": 20877,
+  "kb": 1788,
   "obraKB": 220.2,
   "naGeracao": 53,
   "foraDaGeracao": [
@@ -24,6 +24,7 @@
    "entidades.js",
    "estrutura.js",
    "eventos.js",
+   "frames.js",
    "index.js",
    "inferencia.js",
    "intencoes.js",
@@ -790,6 +791,19 @@
    "naGeracao": true,
    "exposto": true
   },
+  "frames.js": {
+   "linhas": 206,
+   "kb": 24,
+   "exportacoes": 13,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v4.38 · P09-A: frames semânticos (seção 83).",
+   "mencoesTeste": 1,
+   "naGeracao": false,
+   "exposto": true
+  },
   "frio.js": {
    "linhas": 116,
    "kb": 10,
@@ -805,8 +819,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 786,
-   "kb": 43.6,
+   "linhas": 787,
+   "kb": 43.9,
    "exportacoes": 9,
    "imports": [
     "intencoes.js",
@@ -879,6 +893,7 @@
     "consolidacao.js",
     "memoria-leitor.js",
     "coletivos.js",
+    "frames.js",
     "psicologia.js",
     "recuperacao-hibrida.js",
     "morfologia.js",

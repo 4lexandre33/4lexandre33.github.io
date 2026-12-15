@@ -2,6 +2,21 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 38 · 2026-12-15 · v4.38.0 · P09-A: frames semânticos
+
+- **P09-A-01:** `engine/src/frames.js` traz 15 frames abstratos e 133 concretos.
+  - Entre os abstratos está a transferência da seção 83, tal como está lá.
+  - Por categoria, os concretos se dividem assim: ação 40, comunicação 18, movimento 14, pensamento 14, relação 12, emoção 10, percepção 9, conflito 9 e mudança 7.
+  - Cada frame tem verbos, papéis tipados (numa hierarquia de tipos), construções e um efeito semântico ligado à ação do núcleo.
+  - `validarFrame` não acusa erro em nenhum dos 148.
+  - `instanciarFrame` confere tipos e papéis obrigatórios; `realizarFrame` produz a frase, por exemplo "Ana entregou a carta ao irmão.".
+  - `expandirVerbos` acrescenta sinônimos do léxico numa cópia da biblioteca, sem mexer na compartilhada.
+- **P09-A-02:**
+  - **Herança:** o filho herda os papéis do pai e pode estreitar um tipo ou tornar um papel opcional. Também herda as construções que ainda dizem os papéis obrigatórios dele. A linhagem fica registrada, e herança em ciclo é recusada.
+  - **Composição:** comprar = pagar + receber, com os papéis renomeados e os efeitos somados. Há quatro frames compostos.
+
+**Limite:** a prosa ainda usa os moldes antigos, não os frames. Ligar os frames à geração muda o texto e precisa de A/B. A obra sai idêntica à da v4.37.
+
 ## Incremento 37 · 2026-12-15 · v4.37.0 · P05-C: psicologia multicamadas e conflitos internos
 
 - **P05-C-01:** as 19 camadas da seção 47, cada uma com estado próprio e o seu ritmo de mudança (`engine/src/psicologia.js`).
