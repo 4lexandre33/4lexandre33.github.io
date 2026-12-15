@@ -79,7 +79,7 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-076 | PLAUSIBILIDADE PRAGMÁTICA | P08-C | pendente | não | — |
 | REQ-SEC-077 | INTENSIDADE RETÓRICA FUNDAMENTADA | P08-C | pendente | não | — |
 | REQ-SEC-078 | DESCRIÇÃO CONTEXTUAL | P08-C | pendente | não | — |
-| REQ-SEC-079 | CONTROLE DE INFORMAÇÃO DO LEITOR | P08-E, P04-E | pendente, pendente | não | — |
+| REQ-SEC-079 | CONTROLE DE INFORMAÇÃO DO LEITOR | P08-E, P04-E | pendente, concluida | não | tests/integracao/memoria-leitor.test.js › modelo do leitor: fatos conhecidos, sugeridos, pistas e perguntas; tests/integracao/memoria-leitor.test.js › repetição de informação sem finalidade detectada; tests/integracao/memoria-leitor.test.js › informação esquecível e recontextualização |
 | REQ-SEC-080 | FOCALIZAÇÃO REAL | P08-D | pendente | não | — |
 | REQ-SEC-081 | GRAMÁTICA COMPOSICIONAL COMO CAMINHO PRINCIPAL | P09-B | pendente | não | — |
 | REQ-SEC-082 | MORFOLOGIA E SINTAXE DO PORTUGUÊS | P09-C | pendente | não | — |

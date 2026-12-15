@@ -7,8 +7,8 @@ Gerada por `tools/desenvolvimento/inventario.mjs` e `gerar-relatorios.mjs`.
 | Indicador | Auditoria anterior | Agora |
 |---|---:|---:|
 | Módulos JavaScript | — | 88 |
-| Linhas dos módulos | 16.650 | 20.241 |
-| Tamanho de obra.js | 175 KB | 220 KB |
+| Linhas dos módulos | 16.650 | 20.251 |
+| Tamanho de obra.js | 175 KB | 220.2 KB |
 | Módulos no caminho da geração (alcançáveis de obra.js) | — | 52 |
 
 Módulos fora do caminho da geração (usados pela análise de texto do site, pela API ou sem uso): analiseobra.js, armazenamento.js, biblioteca.js, camadas.js, casar.js, catalogo.js, classes.js, combinacoes.js, conjugar.js, continuidade.js, contratos.js, correferencia.js, detectores/index.js, emocoes.js, entidades.js, estrutura.js, eventos.js, index.js, inferencia.js, intencoes.js, leitorseres.js, lexico-grande.js, lexico.js, memoria-contratos.js, observabilidade.js, personagens.js, planejador.js, preprocessar.js, re.js, recuperacao-hibrida.js, registro.js, schema.js, segmentar.js, sentido.js, sugestoes.js, taxonomia3.js.
@@ -17,11 +17,11 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 
 | Módulo | Linhas | KB | Exportações | Importado por | Na geração | Responsabilidade declarada |
 |---|---:|---:|---:|---:|---|---|
-| obra.js | 1643 | 220 | 6 | 3 | sim | Motor narrativo — v1.6 · A obra: capítulos longos escritos pelo próprio algoritmo (sem IA na prosa). |
+| obra.js | 1643 | 220.2 | 6 | 3 | sim | Motor narrativo — v1.6 · A obra: capítulos longos escritos pelo próprio algoritmo (sem IA na prosa). |
 | camadas.js | 1519 | 105.4 | 12 | 2 | não | Norma C · reconhecimento das 5 camadas da narrativa. |
 | prosa.js | 915 | 62 | 29 | 6 | sim | Motor narrativo — v1.7 · Gramática de frase (prosa composicional). |
 | escritor.js | 818 | 60.9 | 18 | 3 | sim | Escritor determinístico: da ficha à história. |
-| index.js | 783 | 43.1 | 9 | 0 | não | T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional. |
+| index.js | 783 | 43.2 | 9 | 0 | não | T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional. |
 | lexico-grande.js | 675 | 35.5 | 27 | 11 | não | Léxico grande: mais de 300 mil verbetes do português com classe gramatical e categoria de sentido. |
 | agentes.js | 574 | 52 | 7 | 4 | sim | Fase 4 · agentes (seções 19–26 da especificação v4). |
 | mundo.js | 566 | 50.6 | 14 | 4 | sim | Motor narrativo — v2.1 · O mundo como banco de dados (Parte 25). |
@@ -42,8 +42,8 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | saga.js | 238 | 21.5 | 1 | 3 | sim | Saga — motivos decidem o enredo em obras longas (Parte 24, faixas 174–176). |
 | detectores/index.js | 235 | 11.8 | 9 | 2 | não | T8–T15 · Os 8 detectores, um por função do narrador. |
 | morfologia.js | 231 | 18.8 | 13 | 9 | sim | Fase 6 · morfologia do português do Brasil (seção 36: verbos irregulares e particularidades do PB). |
+| causal.js | 229 | 25.1 | 5 | 3 | sim | Fase 5 · grafo causal e consequências em cascata (seções 30 e 31 da especificação v4). |
 | combinacoes.js | 220 | 19.7 | 10 | 1 | não | Parte 29 · léxico combinatório: com quem cada palavra se combina. |
-| causal.js | 219 | 22.8 | 3 | 3 | sim | Fase 5 · grafo causal e consequências em cascata (seções 30 e 31 da especificação v4). |
 | entidades.js | 219 | 10.5 | 1 | 1 | não | Reconhece o mundo da história: personagens (com e sem nome), criaturas, lugares, objetos, |
 | serializacao.js | 218 | 20.3 | 12 | 23 | sim | Motor narrativo — v4.3 · Serialização de grafos de estado (P02-D, BUG-030). |
 | dialogo.js | 208 | 21.8 | 6 | 3 | sim | Fase 6 · diálogos com estado, voz individual e subtexto (seções 41, 42 e 43). |
@@ -139,7 +139,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | P04-B | Recuperação associativa híbrida (léxica, semântica, causal) | parcial | concluida |
 | P04-C | Consolidação em níveis (cena → obra) | parcial | concluida |
 | P04-D | Epistemologia completa (fonte, evidência, confiança) | parcial | concluida |
-| P04-E | Memória do leitor | parcial | pendente |
+| P04-E | Memória do leitor | parcial | concluida |
 | P05-A | BDI universal incluindo o protagonista | parcial | concluida |
 | P05-B | GOAP sobre estado semântico real | parcial | concluida |
 | P05-C | Psicologia multicamadas e conflitos internos | parcial | pendente |

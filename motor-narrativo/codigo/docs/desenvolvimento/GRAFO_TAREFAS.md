@@ -146,7 +146,7 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P04-B | Recuperação associativa híbrida (léxica, semântica, causal) | P1 | 16 | concluida | P02-F, P03-F, P01-BUG-011, P04-B-01, P04-B-02, P04-B-03, P04-B-04, P04-B-05 | tests/adversariais/defeitos-v4.test.js › BUG-011 promessa antiga pendente é recuperada mesmo velha; tests/integracao/recuperacao-hibrida.test.js › expansão por sinônimos e hiperônimos do OpenWordNet-PT; tests/integracao/recuperacao-hibrida.test.js › recuperação por entidade, predicado e papel temático; tests/integracao/recuperacao-hibrida.test.js › propagação de ativação no grafo causal; tests/integracao/recuperacao-hibrida.test.js › fusão híbrida calibrada; tests/integracao/recuperacao-hibrida.test.js › canais obrigatórios: compromissos, prazos, promessas, segredos |
 | P04-C | Consolidação em níveis (cena → obra) | P1 | 8 | concluida | P04-A, P04-C-01, P04-C-02, P04-C-03 | tests/integracao/consolidacao.test.js › resumo estruturado por cena e capítulo; tests/integracao/consolidacao.test.js › consolidação em arco, saga e obra; tests/integracao/consolidacao.test.js › resumo não substitui fato necessário à continuidade |
 | P04-D | Epistemologia completa (fonte, evidência, confiança) | P1 | 13 | concluida | P01-F, P04-A, P01-BUG-021, P04-D-01, P04-D-02, P04-D-03, P04-D-04 | tests/integracao/epistemologia.test.js › numa obra, nenhuma fala usa fato que o falante não tem (e as falas com fato existem) |
-| P04-E | Memória do leitor | P1 | 8 | pendente | P04-C, P04-E-01, P04-E-02, P04-E-03 | — |
+| P04-E | Memória do leitor | P1 | 8 | concluida | P04-C, P04-E-01, P04-E-02, P04-E-03 | tests/integracao/memoria-leitor.test.js › modelo do leitor: fatos conhecidos, sugeridos, pistas e perguntas; tests/integracao/memoria-leitor.test.js › repetição de informação sem finalidade detectada; tests/integracao/memoria-leitor.test.js › informação esquecível e recontextualização |
 | P04-A-01 | contrato de cada uma das 15 camadas de memória | P1 | 2 | concluida | P02-B, P03-C | tests/integracao/memoria-camadas.test.js › as 15 camadas da seção 37 declaram função, retenção, recuperação e contrato; tests/integracao/memoria-camadas.test.js › o validador recusa camada incompleta; tests/integracao/memoria-camadas.test.js › a saída real das camadas do protagonista numa obra segue a forma declarada |
 | P04-A-02 | memória de trabalho e curto prazo separadas da episódica | P1 | 3 | concluida | P02-B, P03-C, P04-A-01 | tests/integracao/memoria-camadas.test.js › a memória de trabalho tem capacidade limitada (4) e o menos ativo sai; tests/integracao/memoria-camadas.test.js › decaimento próprio: a ativação cai a cada cena e o item sai abaixo do piso, sem mexer nos episódios; tests/integracao/memoria-camadas.test.js › curto prazo: os últimos 8 eventos vividos, e o que tem mais de um capítulo sai |
 | P04-A-03 | memória prospectiva (intenções futuras) | P1 | 3 | concluida | P02-B, P03-C | tests/integracao/memoria-camadas.test.js › a intenção com gatilho dispara só no contexto certo; tests/integracao/memoria-camadas.test.js › não envelhece antes do prazo e vence depois dele |
@@ -164,9 +164,9 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P04-D-02 | crença, suspeita, hipótese, rumor e mentira distintos | P1 | 3 | concluida | P01-F, P04-A, P04-D-01 | tests/integracao/epistemologia.test.js › rumor propagado perde confiança a cada boca; tests/integracao/epistemologia.test.js › mentira, suspeita e hipótese ficam registradas como tais e não mudam a verdade |
 | P04-D-03 | revisão de crença com histórico | P1 | 3 | concluida | P01-F, P04-A, P04-D-02 | tests/integracao/epistemologia.test.js › evidência contrária reduz a confiança e registra a revisão; abaixo de 0,2 a crença é abandonada |
 | P04-D-04 | personagem não usa o que não sabe | P1 | 3 | concluida | P01-F, P04-A, P04-D-01 | tests/integracao/epistemologia.test.js › o crítico epistemológico acusa fala apoiada em fato não adquirido, e só ela; tests/propriedades/invariantes.test.js › 5 · personagens não utilizam conhecimentos não adquiridos |
-| P04-E-01 | modelo do leitor: fatos conhecidos, sugeridos, pistas e perguntas | P1 | 3 | pendente | P04-C | — |
-| P04-E-02 | repetição de informação sem finalidade detectada | P1 | 2 | pendente | P04-C, P04-E-01 | — |
-| P04-E-03 | informação esquecível e recontextualização | P1 | 3 | pendente | P04-C, P04-E-02 | — |
+| P04-E-01 | modelo do leitor: fatos conhecidos, sugeridos, pistas e perguntas | P1 | 3 | concluida | P04-C | tests/integracao/memoria-leitor.test.js › modelo do leitor: fatos conhecidos, sugeridos, pistas e perguntas |
+| P04-E-02 | repetição de informação sem finalidade detectada | P1 | 2 | concluida | P04-C, P04-E-01 | tests/integracao/memoria-leitor.test.js › repetição de informação sem finalidade detectada |
+| P04-E-03 | informação esquecível e recontextualização | P1 | 3 | concluida | P04-C, P04-E-02 | tests/integracao/memoria-leitor.test.js › informação esquecível e recontextualização |
 
 ## P05
 
@@ -517,21 +517,6 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
   - aceita quando: nota nova e multidimensional não pioram; custos registrados
   - teste: `tests/integracao/fluxo-invertido.test.js › A/B da inversão contra o fluxo atual`
   - depende de: P03-C, P03-D, P03-E, P03-F, P03-G-03
-
-## P04-E · Memória do leitor
-
-- **P04-E-01** modelo do leitor: fatos conhecidos, sugeridos, pistas e perguntas _(pendente, P1, complexidade 3)_
-  - aceita quando: cada informação narrada registra o que o leitor passou a saber
-  - teste: `tests/integracao/memoria-leitor.test.js › modelo do leitor: fatos conhecidos, sugeridos, pistas e perguntas`
-  - depende de: P04-C
-- **P04-E-02** repetição de informação sem finalidade detectada _(pendente, P1, complexidade 2)_
-  - aceita quando: reexplicar fato já narrado sem função é penalizado
-  - teste: `tests/integracao/memoria-leitor.test.js › repetição de informação sem finalidade detectada`
-  - depende de: P04-C, P04-E-01
-- **P04-E-03** informação esquecível e recontextualização _(pendente, P1, complexidade 3)_
-  - aceita quando: fato de 300 capítulos atrás é relembrado antes de ser usado
-  - teste: `tests/integracao/memoria-leitor.test.js › informação esquecível e recontextualização`
-  - depende de: P04-C, P04-E-02
 
 ## P05-C · Psicologia multicamadas e conflitos internos
 

@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.33 · Memória do leitor (especificação mestra v6, incremento 33)
+
+- `criarMemoriaDoLeitor({ meiaVida, limiar })` → `narrar`, `usar`, `planejarLembretes`, `retencao`; `unidadesDaFrase`, `analisarLeitor(obra)`.
+
 ## v4.32 · Consequências em cascata (especificação mestra v6, incremento 32)
 
 - Regras de cascata com `dimensao`, `prioridade`, `cancelavel` e efeito com `emitir` (eventos concretos); `cascata.exportar()` traz `porDimensao` e `canceladas`; `DIMENSOES_CONSEQUENCIA`.

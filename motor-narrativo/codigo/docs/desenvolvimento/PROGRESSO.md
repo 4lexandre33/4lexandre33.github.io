@@ -2,6 +2,22 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 33 · 2026-12-15 · v4.33.0 · P04-E: memória do leitor
+
+- **P04-E-01:** `criarMemoriaDoLeitor` e `analisarLeitor(obra)` (`engine/src/memoria-leitor.js`) registram o que a narração contou ao leitor, separado do que os personagens sabem.
+  - Unidades registradas: fatos (conhecidos ou só sugeridos), fontes de exposição, acontecimentos, pistas e perguntas.
+  - Cada unidade guarda a frase em que o leitor a recebeu.
+- **P04-E-02:** repetir algo que o leitor já sabe tem finalidade em quatro casos; fora deles, é repetição sem finalidade e recebe penalidade, maior quanto mais fresca a lembrança.
+  - Um personagem aprende ali.
+  - A informação sobe de sugerida para conhecida.
+  - O leitor provavelmente esqueceu.
+  - O assunto continua na mesma cena.
+
+  Numa obra de 8 capítulos: 9 repetições sem finalidade e 33 com finalidade. As sem finalidade são, na maioria, falas que voltam ao mesmo assunto em outra cena, como a proposta do Geto.
+- **P04-E-03:** a retenção cai com o tempo: meia-vida de 40 capítulos, maior para o que foi narrado mais vezes e para o que importa mais. Abaixo do limiar, `usar` devolve um lembrete com a primeira narração. No teste, um fato do capítulo 1 usado no 301 pede lembrete; reforçado no 280, não pede.
+
+**Limite honesto:** a penalidade ainda não entra na escolha das frases, e a prosa ainda não insere o lembrete. As duas coisas mudam o texto e precisam de A/B. Por ora, o modelo mede e aponta. A obra sai idêntica à da v4.32.
+
 ## Incremento 32 · 2026-12-15 · v4.32.0 · P06-D: consequências em cascata
 
 - **P06-D-01 — várias dimensões, encadeadas:** cada regra de cascata tem uma dimensão, entre as dez da seção 58. A consequência pode mudar o mundo de verdade: `emitir` gera eventos concretos (ferir, mudar_relacao, saber, mudar_estado…) que têm a consequência como causa e herdam a mesma linhagem, então profundidade e ciclo continuam valendo. No teste, uma explosão leva ao ferimento (física), depois à culpa (relacional) e à notícia (informacional), e por fim à reputação (social). O mundo muda nas quatro dimensões, e o grafo causal liga a reputação à explosão. As 11 regras da obra ganharam dimensão só como rótulo, e o texto não muda. A contagem fica em `cascata.porDimensao`.

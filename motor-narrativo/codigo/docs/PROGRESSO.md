@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-15 · v4.33.0 · Especificação mestra v6, incremento 33 (memória do leitor)
+
+O motor agora acompanha o que o leitor já leu: o que sabe, o que só foi insinuado, as pistas e as perguntas. Ele aponta quando a história reexplica, sem motivo, algo que o leitor lembra bem. Também sabe quando um fato antigo precisa ser relembrado antes de voltar à cena. Por enquanto isso mede e aponta; usar na escolha das frases fica para depois de um A/B.
+
 ## 2026-12-15 · v4.32.0 · Especificação mestra v6, incremento 32 (consequências em cascata)
 
 Uma ação agora pode ter consequências em várias dimensões que mudam o mundo de verdade e se encadeiam: um ferimento leva à culpa, a notícia se espalha e a reputação cai. Uma consequência que ainda não aconteceu é cancelada se a causa for desfeita antes, por exemplo quando o ferido é curado, e o motivo fica registrado.

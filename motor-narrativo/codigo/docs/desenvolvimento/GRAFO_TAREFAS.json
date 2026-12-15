@@ -1715,8 +1715,24 @@
       "notas": "v4.22: proveniência em todo saber do núcleo (fonte, evidência, confiança, data, método), crença/suspeita/hipótese/rumor/mentira distintos (rumor perde 30% por boca), revisão por evidência contrária com histórico, e crítico EPIST-SABER-NAO-ADQUIRIDO sobre falas apoiadas em fato (0 ocorrências nas obras; 44 falas com fato conferidas em 3 obras). Obra idêntica; checkpoint 2,37 KB/cap (dicionários de registros também em tabela no codificador)."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/memoria-leitor.test.js › modelo do leitor: fatos conhecidos, sugeridos, pistas e perguntas",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/memoria-leitor.test.js › repetição de informação sem finalidade detectada",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/memoria-leitor.test.js › informação esquecível e recontextualização",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P04-E",
       "fase": "P04",
       "titulo": "Memória do leitor",
@@ -9427,8 +9443,14 @@
       "estimativaComplexidade": 3
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/memoria-leitor.test.js › modelo do leitor: fatos conhecidos, sugeridos, pistas e perguntas",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P04-E-01",
       "fase": "P04",
       "titulo": "modelo do leitor: fatos conhecidos, sugeridos, pistas e perguntas",
@@ -9459,11 +9481,18 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 3
+      "estimativaComplexidade": 3,
+      "notas": "v4.33: engine/src/memoria-leitor.js — o que a narração contou, separado do que os personagens sabem: unidades de fato (saber/desmentir → conhecido; mentir/rumor → sugerido), fonte de exposição, acontecimento próprio da frase, pista e pergunta, cada uma com a frase em que o leitor a recebeu. analisarLeitor(obra) passa a obra inteira."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/memoria-leitor.test.js › repetição de informação sem finalidade detectada",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P04-E-02",
       "fase": "P04",
       "titulo": "repetição de informação sem finalidade detectada",
@@ -9495,11 +9524,18 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 2
+      "estimativaComplexidade": 2,
+      "notas": "v4.33: repetir o que o leitor já sabe tem finalidade quando um personagem aprende ali, o estado sobe (sugerido → conhecido), o leitor provavelmente esqueceu, ou o assunto segue na mesma cena; fora disso é repetição sem finalidade, com penalidade igual à retenção (mais fresca, mais pesada). Obra de 8 caps: 9 sem finalidade, 33 com (a maioria falas voltando ao mesmo assunto, ex.: \"a proposta do Geto\", em outra cena). A penalidade ainda não entra na seleção de frases (mudaria o texto; precisa de A/B)."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/memoria-leitor.test.js › informação esquecível e recontextualização",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P04-E-03",
       "fase": "P04",
       "titulo": "informação esquecível e recontextualização",
@@ -9531,7 +9567,8 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 3
+      "estimativaComplexidade": 3,
+      "notas": "v4.33: retenção com meia-vida de 40 caps, maior com as vezes narradas (até ×4) e com a importância (pista e fato duram mais que acontecimento); abaixo de 0,35 o fato precisa ser relembrado: usar(chave, cap) devolve o lembrete com a primeira narração; planejarLembretes lista os da cena. Teste: fato do cap. 1 usado no 301 pede lembrete; reforçado no 280, não. A prosa ainda não insere o lembrete (a obra já recontextualiza personagens ausentes há mais de 6 caps; ligar este modelo muda o texto e precisa de A/B)."
     },
     {
       "estado": "concluida",

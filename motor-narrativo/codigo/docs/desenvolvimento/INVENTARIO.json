@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-15T16:27:53.914Z",
+ "gerado": "2026-12-15T16:44:06.769Z",
  "totais": {
-  "modulos": 88,
-  "linhas": 20251,
-  "kb": 1728,
+  "modulos": 89,
+  "linhas": 20346,
+  "kb": 1736,
   "obraKB": 220.2,
   "naGeracao": 52,
   "foraDaGeracao": [
@@ -31,6 +31,7 @@
    "lexico-grande.js",
    "lexico.js",
    "memoria-contratos.js",
+   "memoria-leitor.js",
    "observabilidade.js",
    "personagens.js",
    "planejador.js",
@@ -789,8 +790,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 783,
-   "kb": 43.2,
+   "linhas": 784,
+   "kb": 43.3,
    "exportacoes": 9,
    "imports": [
     "intencoes.js",
@@ -861,6 +862,7 @@
     "narrativa.js",
     "causal.js",
     "consolidacao.js",
+    "memoria-leitor.js",
     "recuperacao-hibrida.js",
     "morfologia.js",
     "sintaxe.js",
@@ -1027,6 +1029,19 @@
     "index.js"
    ],
    "responsabilidade": "Motor narrativo — v4.21 · P04-A-01 · contratos das 15 camadas de memória (seção 37 da especificação mestra).",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "memoria-leitor.js": {
+   "linhas": 94,
+   "kb": 7.6,
+   "exportacoes": 3,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v4.33 · P04-E: memória do leitor.",
    "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
