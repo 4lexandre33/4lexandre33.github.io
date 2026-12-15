@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.30 · Consolidação em níveis (especificação mestra v6, incremento 30)
+
+- `obra.resumir(n)`, `obra.consolidar()`; `resumirEventos`, `resumirCapitulo`, `consolidar`, `consolidarObra`; `MEM.descartarConsolidados(n)`.
+
 ## v4.29 · Rastreio e inspetor (especificação mestra v6, incremento 29)
 
 - `rastrear(obra, cap, i)`: sintaxe, evento, intenção, cena, arco e a decisão mais próxima; `obra.rastroDoCapitulo(n)`.

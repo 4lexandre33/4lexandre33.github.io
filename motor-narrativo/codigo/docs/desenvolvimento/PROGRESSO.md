@@ -2,6 +2,28 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 30 · 2026-12-15 · v4.30.0 · P04-C: consolidação em níveis (cena → obra)
+
+- **P04-C-01 — cena e capítulo:** `obra.resumir(n)` monta o resumo a partir do histórico do núcleo (`engine/src/consolidacao.js`), em quatro partes:
+  - acontecimentos;
+  - mudanças;
+  - conhecimentos, incluindo o que as testemunhas aprendem;
+  - pendências: promessa, prazo e segredo, abertas e fechadas.
+
+  Cada item aponta o evento de onde veio. A leitura usa o índice do núcleo (v4.27), então funciona também em capítulos já paginados.
+- **P04-C-02 — arco, saga e obra:** `obra.consolidar()` monta cada nível só com os resumos do nível de baixo. O teste refaz cada nível a partir dos de baixo e confere que sai igual. Todo item de cima mantém o evento original.
+  - **Arco:** capítulos seguidos com o mesmo arco.
+  - **Saga:** os livros da saga, ou um livro só.
+  - **Obra.**
+  - **O que guardam:**
+    - os 20 acontecimentos mais pesados, mais o total;
+    - a última mudança de cada sujeito e atributo;
+    - a primeira vez que cada um soube de cada fato;
+    - as pendências que nenhum resumo posterior fechou.
+- **P04-C-03 — o resumo não substitui o fato:** `MEM.descartarConsolidados(n)` apaga da recuperação os episódios dos capítulos já consolidados; os pendentes ficam. O teste apaga esses episódios e os resumos da memória, e todas estas consultas dão a mesma resposta: onde cada um estava, quem sabe, quem possui, objetivos, promessas, pendências, relação e o resumo da obra. A continuidade vem do núcleo; o resumo serve de índice.
+
+O texto sai idêntico: nada disso roda durante a geração.
+
 ## Incremento 29 · 2026-12-15 · v4.29.0 · P15-F: rastreio completo e inspetor por capítulo
 
 **P15-F-01 — rastreio:** `rastrear(obra, cap, i)` leva qualquer frase até a decisão que a gerou. A cadeia é:

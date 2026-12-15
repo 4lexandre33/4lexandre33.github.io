@@ -1,11 +1,11 @@
 {
- "gerado": "2026-12-15T15:08:35.433Z",
+ "gerado": "2026-12-15T15:26:50.827Z",
  "totais": {
-  "modulos": 86,
-  "linhas": 20002,
-  "kb": 1705,
-  "obraKB": 219.2,
-  "naGeracao": 51,
+  "modulos": 87,
+  "linhas": 20098,
+  "kb": 1715,
+  "obraKB": 220,
+  "naGeracao": 52,
   "foraDaGeracao": [
    "analiseobra.js",
    "armazenamento.js",
@@ -365,6 +365,20 @@
    "responsabilidade": "L3 · Conjugador simples do português (o suficiente para reconhecer verbos na narração).",
    "mencoesTeste": 1,
    "naGeracao": false,
+   "exposto": true
+  },
+  "consolidacao.js": {
+   "linhas": 89,
+   "kb": 8.5,
+   "exportacoes": 4,
+   "imports": [],
+   "importadoPor": [
+    "index.js",
+    "obra.js"
+   ],
+   "responsabilidade": "Motor narrativo — v4.30 · P04-C: consolidação em níveis (cena → capítulo → arco → saga → obra).",
+   "mencoesTeste": 0,
+   "naGeracao": true,
    "exposto": true
   },
   "continuidade.js": {
@@ -774,8 +788,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 781,
-   "kb": 42.9,
+   "linhas": 782,
+   "kb": 43,
    "exportacoes": 9,
    "imports": [
     "intencoes.js",
@@ -845,6 +859,7 @@
     "agentes.js",
     "narrativa.js",
     "causal.js",
+    "consolidacao.js",
     "morfologia.js",
     "sintaxe.js",
     "discurso.js",
@@ -1014,8 +1029,8 @@
    "exposto": true
   },
   "memoria.js": {
-   "linhas": 416,
-   "kb": 38.2,
+   "linhas": 418,
+   "kb": 38.6,
    "exportacoes": 9,
    "imports": [
     "serializacao.js"
@@ -1182,8 +1197,8 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 1639,
-   "kb": 219.2,
+   "linhas": 1643,
+   "kb": 220,
    "exportacoes": 6,
    "imports": [
     "escritor.js",
@@ -1209,6 +1224,7 @@
     "agentes.js",
     "narrativa.js",
     "causal.js",
+    "consolidacao.js",
     "enredo.js",
     "discurso.js",
     "dialogo.js",

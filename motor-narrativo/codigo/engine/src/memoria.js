@@ -311,6 +311,8 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
     /** v4.21 · P04-A-04: domínio de um operador pela prática, em [0, 1): n/(n+4), que cai devagar sem prática (metade em 120 capítulos). */
     dominio(persId, opId, cap = trabalho.cap) { absorver(); const x = AGG.get(nucleo?.pers(persId) ?? persId)?.op?.[opId]; if (!x) return 0; return +((x.n / (x.n + 4)) / (1 + Math.max(0, cap - x.ultimo) / 120)).toFixed(4); },
     esquecer(dono, idx) { if ((porDono.get(dono) || []).includes(idx)) esquecidos.add(idx); },
+    /** v4.30 · P04-C-03: apaga (para a recuperação) os episódios de capítulos já consolidados; pendentes ficam. Devolve quantos. */
+    descartarConsolidados(ateCap) { const feitos = new Set(resumos.map((r) => r.cap)); let n = 0; for (const e of eps) if (e && e.cap <= ateCap && !e.pendente && (feitos.has(e.cap) || e.cap <= ateCap - 12) && !esquecidos.has(e.idx)) { esquecidos.add(e.idx); n++; } return n; },
     lembrarDeNovo(idx) { esquecidos.delete(idx); },
     pretender(dono, oque, { lugar = null, pessoa = null, tema = null, prazo = null } = {}) { const id = 'int' + ++seqInt; intencoes.set(id, { id, dono, oque, gatilho: { lugar, pessoa, tema }, desde: trabalho.cap, prazo, estado: 'aberta' }); return id; },
     intencoesPara(dono, ctx = {}) {

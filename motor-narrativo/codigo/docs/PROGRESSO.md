@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-15 · v4.30.0 · Especificação mestra v6, incremento 30 (resumos em níveis)
+
+A obra agora se resume em níveis: cada cena e cada capítulo dizem o que aconteceu, o que mudou, quem ficou sabendo de quê e o que ficou pendente, sempre apontando o acontecimento original. Os arcos, os livros e a obra inteira são resumidos a partir desses resumos. Apagar as lembranças antigas não faz a história esquecer nenhum fato: a continuidade vem do registro dos acontecimentos.
+
 ## 2026-12-15 · v4.29.0 · Especificação mestra v6, incremento 29 (rastreio e inspetor)
 
 Qualquer frase da obra agora leva à decisão que a gerou: o que a frase diz, o acontecimento, a intenção, a cena e o arco que o protagonista escolheu entre as opções. No site, o painel de observabilidade ganhou um inspetor por capítulo: como o mundo ficou, o que cada personagem pretendia e quais frases o motor recusou, e por quê.

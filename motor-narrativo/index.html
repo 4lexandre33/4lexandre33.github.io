@@ -637,6 +637,8 @@ var MotorNarrativo = (() => {
     conjAntigo: () => conjAntigo,
     conjugar: () => conjugar,
     conjugarPB: () => conjugar2,
+    consolidar: () => consolidar,
+    consolidarObra: () => consolidarObra,
     construcoesRejeitadas: () => construcoesRejeitadas,
     construirMundo: () => construirMundo,
     consultarMundo: () => consultarMundo,
@@ -798,7 +800,9 @@ var MotorNarrativo = (() => {
     resolver: () => resolver,
     resolverCorreferencia: () => resolverCorreferencia,
     restaurarNucleo: () => restaurarNucleo,
+    resumirCapitulo: () => resumirCapitulo,
     resumirCriticas: () => resumirCriticas,
+    resumirEventos: () => resumirEventos,
     resumirSituacao: () => resumir,
     resumoDosCatalogos: () => resumoDosCatalogos,
     retomarObra: () => retomarObra,
@@ -3104,7 +3108,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.29.0";
+  var VERSAO = "4.30.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -21153,7 +21157,7 @@ N11.extincao 0.5: sumir desaparecer
       }
       return { ...completo(e), relevancia: r[0].R, porque: r[0].comp };
     }
-    function consolidar(cap6) {
+    function consolidar2(cap6) {
       if (!nucleo) return null;
       absorver();
       const evs = nucleo.eventosDoCapitulo ? nucleo.eventosDoCapitulo(cap6) : nucleo.eventos.filter((ev) => ev.instante.cap === cap6);
@@ -21305,7 +21309,7 @@ N11.extincao 0.5: sumir desaparecer
       gravar,
       recuperar,
       lembrancaPara,
-      consolidar,
+      consolidar: consolidar2,
       buscarResumos,
       conhecimento,
       camadas,
@@ -21320,6 +21324,16 @@ N11.extincao 0.5: sumir desaparecer
       },
       esquecer(dono2, idx) {
         if ((porDono.get(dono2) || []).includes(idx)) esquecidos.add(idx);
+      },
+      /** v4.30 · P04-C-03: apaga (para a recuperação) os episódios de capítulos já consolidados; pendentes ficam. Devolve quantos. */
+      descartarConsolidados(ateCap) {
+        const feitos = new Set(resumos.map((r) => r.cap));
+        let n = 0;
+        for (const e of eps) if (e && e.cap <= ateCap && !e.pendente && (feitos.has(e.cap) || e.cap <= ateCap - 12) && !esquecidos.has(e.idx)) {
+          esquecidos.add(e.idx);
+          n++;
+        }
+        return n;
       },
       lembrarDeNovo(idx) {
         esquecidos.delete(idx);
@@ -21486,6 +21500,112 @@ N11.extincao 0.5: sumir desaparecer
     }
     if (r.value && typeof r.value === "object") r.value.retomada = { modo: migracao ? "migrada" : "refeita", capitulo: salvo.capitulosGerados, ...migracao ? { de: migracao.de, motivo: migracao.motivo } : {} };
     return r.value;
+  }
+
+  // engine/src/consolidacao.js
+  var ACONTECIMENTOS = /* @__PURE__ */ new Set(["resolver_cena", "consequencia", "ferir", "curar", "morrer", "mentir", "desmentir", "interferir", "escolher", "agir_fora_de_cena", "destruir", "emprestar", "devolver", "transferir_propriedade", "guardar_segredo", "evidencia_contraria"]);
+  var PESO = { morrer: 5, resolver_cena: 4, consequencia: 3, ferir: 3, mentir: 3, desmentir: 3, destruir: 3, interferir: 2, escolher: 2, guardar_segredo: 2, curar: 2, evidencia_contraria: 2, agir_fora_de_cena: 1, emprestar: 1, devolver: 1, transferir_propriedade: 1 };
+  var MUDANCAS = /* @__PURE__ */ new Set(["fisico", "dono", "esta_em", "relacao", "objetivo", "estado", "destruido", "proprietario", "contido"]);
+  var FINAIS3 = /* @__PURE__ */ new Set(["concluido", "cumprido", "frustrado", "abandonado", "cancelado", "impossivel", "cumpridoPorOutro", "substituido", "alterado"]);
+  function nomeador(N) {
+    return (x) => typeof x === "string" && x.startsWith("ent_") ? N.entidadePorId?.(x)?.nome ?? x : x ?? null;
+  }
+  function resumirEventos(N, evs, extra = {}) {
+    const nome = nomeador(N);
+    const E2 = N.estadoInterno || N.estado || {};
+    const acontecimentos = [], mudancas = [], conhecimentos = [], abertas = [], fechadas = [];
+    for (const e of evs) {
+      if (ACONTECIMENTOS.has(e.tipo)) acontecimentos.push({ evento: e.id, tipo: e.tipo, quem: nome(e.agente), alvo: nome(e.papeis?.paciente ?? e.papeis?.objeto ?? null), descricao: e.intencao || null, resultado: e.papeis?.resultado ?? null, peso: PESO[e.tipo] || 1 });
+      for (const f of e.efeitos || []) {
+        if (MUDANCAS.has(f.tipo)) mudancas.push({ evento: e.id, tipo: f.tipo, sujeito: nome(f.sujeito), atributo: typeof f.objeto === "string" && !f.objeto.startsWith("ent_") ? f.objeto : null, valor: f.tipo === "relacao" ? e.papeis?.delta ?? f.valor ?? null : typeof f.objeto === "string" && f.objeto.startsWith("ent_") ? nome(f.objeto) : f.valor ?? null });
+        if (["sabe", "cre", "refuta"].includes(f.tipo)) conhecimentos.push({ evento: e.id, quem: nome(f.sujeito), fato: String(f.objeto), modo: f.tipo === "sabe" ? "sabe" : f.tipo === "cre" ? "crê" : "deixou de crer", como: e.tipo });
+      }
+      if (e.papeis?.fato && e.observavel !== "oculto" && e.tipo !== "mentir") for (const t2 of e.testemunhas || []) conhecimentos.push({ evento: e.id, quem: nome(t2), fato: String(e.papeis.fato), modo: "sabe", como: "testemunhou" });
+      if (e.tipo === "objetivo" && N.entidadePorId?.(e.papeis?.objetivo)?.tipoObjetivo === "promessa") {
+        const k = "promessa:" + e.papeis.objetivo;
+        const item = { chave: k, tipo: "promessa", descricao: nome(e.papeis.objetivo), evento: e.id, estado: e.papeis.estado };
+        (FINAIS3.has(e.papeis.estado) ? fechadas : abertas).push(item);
+      }
+      if (e.tipo === "definir_prazo") abertas.push({ chave: "prazo:" + e.papeis.prazo, tipo: "prazo", descricao: e.papeis.descricao || e.papeis.prazo, evento: e.id, estado: "aberto" });
+      if (["cumprir_prazo", "prazo_vencido"].includes(e.tipo)) fechadas.push({ chave: "prazo:" + e.papeis.prazo, tipo: "prazo", descricao: e.papeis.prazo, evento: e.id, estado: e.tipo === "cumprir_prazo" ? "cumprido" : "vencido" });
+      if (e.tipo === "guardar_segredo") abertas.push({ chave: "segredo:" + e.papeis.fato, tipo: "segredo", descricao: e.papeis.fato, evento: e.id, estado: "guardado" });
+      for (const f of e.efeitos || []) if (f.tipo === "sabe" && E2.segredos?.[f.objeto] && !E2.segredos[f.objeto].guardioes.includes(f.sujeito)) fechadas.push({ chave: "segredo:" + f.objeto, tipo: "segredo", descricao: f.objeto, evento: e.id, estado: "revelado" });
+    }
+    const unicos = (l) => {
+      const v = /* @__PURE__ */ new Set();
+      return l.filter((x) => {
+        const k = x.quem + "|" + x.fato;
+        if (v.has(k)) return false;
+        v.add(k);
+        return true;
+      });
+    };
+    return { ...extra, eventos: evs.length, acontecimentos, mudancas, conhecimentos: unicos(conhecimentos), pendencias: { abertas, fechadas }, refs: evs.map((e) => e.id) };
+  }
+  function resumirCapitulo(N, cap6) {
+    const evs = N.eventosEntre ? N.eventosEntre(cap6, cap6) : N.eventosDoCapitulo(cap6);
+    const porCena = /* @__PURE__ */ new Map();
+    for (const e of evs) {
+      const k = e.instante?.cena ?? 0;
+      (porCena.get(k) || porCena.set(k, []).get(k)).push(e);
+    }
+    const cenas2 = [...porCena.keys()].sort((a, b) => a - b).map((k) => {
+      const ini = porCena.get(k).find((e) => e.tipo === "iniciar_cena");
+      return resumirEventos(N, porCena.get(k), { nivel: "cena", cap: cap6, cena: k, objetivo: ini?.intencao || null });
+    });
+    const r = consolidar("capitulo", `capítulo ${cap6}`, cenas2, { cap: cap6, caps: [cap6, cap6] });
+    r.cenas = cenas2;
+    return r;
+  }
+  function consolidar(nivel, rotulo, filhos, extra = {}, { limite = 20 } = {}) {
+    const acont = filhos.flatMap((f) => f.acontecimentos);
+    const principais = [...acont].sort((a, b) => b.peso - a.peso || (a.evento < b.evento ? -1 : 1)).slice(0, limite).sort((a, b) => a.evento < b.evento ? -1 : 1);
+    const ultima = /* @__PURE__ */ new Map();
+    for (const m of filhos.flatMap((f) => f.mudancas)) ultima.set(m.sujeito + "|" + m.tipo + "|" + (m.atributo ?? ""), m);
+    const saber = /* @__PURE__ */ new Map();
+    for (const k of filhos.flatMap((f) => f.conhecimentos)) {
+      const c = k.quem + "|" + k.fato;
+      if (!saber.has(c)) saber.set(c, k);
+    }
+    const abertas = /* @__PURE__ */ new Map(), fechadas = [];
+    for (const f of filhos) {
+      for (const a of f.pendencias.abertas) abertas.set(a.chave, a);
+      for (const x of f.pendencias.fechadas) {
+        abertas.delete(x.chave);
+        fechadas.push(x);
+      }
+    }
+    const caps = filhos.map((f) => f.caps || [f.cap, f.cap]).filter((c) => c[0] != null);
+    return {
+      nivel,
+      rotulo,
+      ...extra,
+      de: filhos.map((f) => f.rotulo || `${f.nivel} ${f.cena ?? f.cap}`),
+      caps: caps.length ? [Math.min(...caps.map((c) => c[0])), Math.max(...caps.map((c) => c[1]))] : null,
+      eventos: filhos.reduce((s, f) => s + f.eventos, 0),
+      acontecimentos: principais,
+      totalAcontecimentos: filhos.reduce((s, f) => s + (f.totalAcontecimentos ?? f.acontecimentos.length), 0),
+      mudancas: [...ultima.values()],
+      conhecimentos: [...saber.values()],
+      pendencias: { abertas: [...abertas.values()], fechadas }
+    };
+  }
+  function consolidarObra(resumosCap, { arcoDe = () => null, livros = null } = {}) {
+    const arcos = [];
+    let atual = null;
+    for (const r of resumosCap) {
+      const a = arcoDe(r.cap) ?? "plano do universo";
+      if (!atual || atual.arco !== a) {
+        atual = { arco: a, caps: [] };
+        arcos.push(atual);
+      }
+      atual.caps.push(r);
+    }
+    const nArcos = arcos.map((g, i) => consolidar("arco", `arco ${i + 1} (${g.arco})`, g.caps, { arco: g.arco }));
+    const grupos = livros?.length ? livros.map((l) => ({ l, arcos: nArcos.filter((a) => a.caps[0] >= l.inicio && a.caps[0] <= (l.fim ?? Infinity)) })).filter((g) => g.arcos.length) : [{ l: { n: 1, titulo: "livro único" }, arcos: nArcos }];
+    const saga = grupos.map((g) => consolidar("saga", `livro ${g.l.n}: ${g.l.titulo}`, g.arcos));
+    const obra = consolidar("obra", "obra", saga);
+    return { arcos: nArcos, saga, obra };
   }
 
   // engine/src/sintaxe.js
@@ -22249,7 +22369,7 @@ N11.extincao 0.5: sumir desaparecer
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.29.0";
+  var VERSAO_CHECKPOINT = "4.30.0";
   var POS_RX = /(^|[^\p{L}])(sorri\p{L}*|riu|ria|riam|rindo|risada\p{L}*|alegr\p{L}*|feliz\p{L}*|content\p{L}*|aliviad\p{L}*|achou graça|quase riu|satisfeit\p{L}*|animad\p{L}*)(?![\p{L}])/iu;
   var NEG_RX = /(^|[^\p{L}])(chor\p{L}*|lágrima\p{L}*|desesper\p{L}*|trist\p{L}*|apavor\p{L}*|angústia|amargur\p{L}*)(?![\p{L}])/iu;
   var DOR_FERIDO = ["O ombro ainda latejava a cada movimento mais brusco.", "O ferimento repuxava quando ele esquecia e esticava o braço.", "Cada passo lembrava a luta: o corpo ainda não tinha perdoado.", "Doía para respirar fundo, e ele respirava raso de propósito.", "O curativo estava úmido de novo; ele fingiu não perceber."];
@@ -22336,7 +22456,7 @@ N11.extincao 0.5: sumir desaparecer
     const FIGURANTES = U.figurantes;
     const VOC2 = criarVocabulario(U);
     const FORMA = FORMAS2[opcoes.arco] ? opcoes.arco : null;
-    const PESO = { representar: 1, enunciar: 1, descrever: 1, interiorizar: 1, expor: 1, ...opcoes.funcoes || {} };
+    const PESO2 = { representar: 1, enunciar: 1, descrever: 1, interiorizar: 1, expor: 1, ...opcoes.funcoes || {} };
     const RNGS = {};
     const RNG = (n) => RNGS[n] = gerador(String(opcoes.semente ?? "obra") + "|" + n);
     const rnd = RNG("obra");
@@ -23090,7 +23210,7 @@ N11.extincao 0.5: sumir desaparecer
       }
     }
     let local = U.lugares[0];
-    const ESTADO_OBRA = exporEstado({}, { RASTRO, relPares, relExtras, P: P3, U, plano, ARCO, ARCO_POR_TIPO, capitulos, registro, REGISTRO_VIAJANTE, emissoesEmTentativa, DIARIO, saberes, escolhasPelaCrenca, ultimoPorPai, pensadosObra, adaptacoes, ultimosArcos, titulosUsados, usadas, usoMolde, usoMoldeVelho, vistoCap, LING, CRIT, OBS, HASHES, resumoFrases, cont, agenda, protegidos, PESO, SEGREDOS: SEGREDOS2, REGRAS_CASCATA, ...CRIA ? { CRIA } : {} }, {
+    const ESTADO_OBRA = exporEstado({}, { RASTRO, relPares, relExtras, P: P3, U, plano, ARCO, ARCO_POR_TIPO, capitulos, registro, REGISTRO_VIAJANTE, emissoesEmTentativa, DIARIO, saberes, escolhasPelaCrenca, ultimoPorPai, pensadosObra, adaptacoes, ultimosArcos, titulosUsados, usadas, usoMolde, usoMoldeVelho, vistoCap, LING, CRIT, OBS, HASHES, resumoFrases, cont, agenda, protegidos, PESO: PESO2, SEGREDOS: SEGREDOS2, REGRAS_CASCATA, ...CRIA ? { CRIA } : {} }, {
       dentroDeTentativa: [() => {
         if (dentroDeTentativa) throw new Error("checkpoint dentro de um candidato");
         return 0;
@@ -23517,7 +23637,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         }
         const ausente = meta2.quem && P3[meta2.quem] && meta2.quem !== "G" && ["fala", "acao"].includes(meta2.tipo) && !meta2.paralela && ctx.cena && ctx.cena !== "abertura" && !MW.sit.presentes.includes(meta2.quem);
         const fn = funcaoDe(meta2);
-        if (PESO[fn] < 1 && !meta2.central && !meta2.objetivo && !["nucleo", "quebra", "transicao", "selecao", "consequencia", "pendencia", "aposta", "pressao", "interferencia"].includes(meta2.tipo) && rnd() > PESO[fn] * PESO[fn]) return rej0("função narrativa de peso baixo (sorteio)");
+        if (PESO2[fn] < 1 && !meta2.central && !meta2.objetivo && !["nucleo", "quebra", "transicao", "selecao", "consequencia", "pendencia", "aposta", "pressao", "interferencia"].includes(meta2.tipo) && rnd() > PESO2[fn] * PESO2[fn]) return rej0("função narrativa de peso baixo (sorteio)");
         if (!checar(t2, frouxo, meta2.tipo === "fala")) return rej0("repetição de trecho ou começo");
         if (ausente) {
           if (EXP.semPresenca) cont.falasDeAusentesSemReparo++;
@@ -24148,13 +24268,13 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
           }
           return k;
         };
-        for (let k = vezes(PESO.interiorizar); k > 0; k--) pensar(escolher2(["meta", "identidade", "poder", "medo", "determinacao"], "xInt"));
-        for (let k = vezes(PESO.descrever); k > 0; k--) sentir();
-        for (let k = vezes(PESO.representar); k > 0; k--) acao("G");
-        for (let k = vezes(PESO.expor) ? 1 : 0; k > 0; k--) exporAlgo();
+        for (let k = vezes(PESO2.interiorizar); k > 0; k--) pensar(escolher2(["meta", "identidade", "poder", "medo", "determinacao"], "xInt"));
+        for (let k = vezes(PESO2.descrever); k > 0; k--) sentir();
+        for (let k = vezes(PESO2.representar); k > 0; k--) acao("G");
+        for (let k = vezes(PESO2.expor) ? 1 : 0; k > 0; k--) exporAlgo();
       };
       const sortearFuncao = (cI = 0.4) => {
-        const wI = cI * PESO.interiorizar, wD = (0.7 - cI) * PESO.descrever, wR = 0.3 * PESO.representar;
+        const wI = cI * PESO2.interiorizar, wD = (0.7 - cI) * PESO2.descrever, wR = 0.3 * PESO2.representar;
         const x = rnd() * (wI + wD + wR);
         return x < wI ? cI * (x / wI) : x < wI + wD ? cI + (0.7 - cI) * ((x - wI) / wD) : 0.7 + 0.3 * ((x - wI - wD) / wR);
       };
@@ -24995,7 +25115,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
     }));
     const funcoes = resumoFrases.funcoes;
     const nF = resumoFrases.nF;
-    const narrador = { pesos: PESO, proporcao: Object.fromEntries(Object.entries(funcoes).map(([k, v]) => [k, +(100 * v / Math.max(1, nF)).toFixed(1)])) };
+    const narrador = { pesos: PESO2, proporcao: Object.fromEntries(Object.entries(funcoes).map(([k, v]) => [k, +(100 * v / Math.max(1, nF)).toFixed(1)])) };
     const arco = capitulos.length >= 4 ? { alvo: FORMA, desfechos: arcoDosDesfechos({ capitulos }), texto: arcoEmocional(capitulos.map((x) => x.compacto ? x.valorEmocional : x.texto)) } : { alvo: FORMA };
     G2.definirMundo(null);
     const continuidade = {
@@ -25078,6 +25198,16 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       return ARM.get("capitulos", pad(n));
     }, enumerable: false });
     Object.defineProperty(saida, "viajante", { value: () => exportarViajante({ P: P3, AG: AG2, E: E2, NUC, U, capitulos, registro: [...REGISTRO_VIAJANTE, ...registro] }), enumerable: false });
+    Object.defineProperty(saida, "resumir", { value: (n) => resumirCapitulo(NUC, n), enumerable: false });
+    Object.defineProperty(saida, "consolidar", { value: () => {
+      const caps = capitulos.map((x, i) => resumirCapitulo(NUC, i + 1));
+      const lv = SG.resumo()?.livros || [];
+      const livros = lv.length ? [{ n: 1, titulo: "piloto", inicio: 1, fim: lv[0].inicio - 1 }, ...lv] : null;
+      return { capitulos: caps, ...consolidarObra(caps, { arcoDe: (n) => {
+        const r = RASTRO.get(n) || (FRIO ? FRIO.ler("rastro", String(n)) : null);
+        return r?.arco ?? null;
+      }, livros }) };
+    }, enumerable: false });
     Object.defineProperty(saida, "inspecionar", { value: (n) => OBS.inspetor.find((x) => x.cap === n) || (FRIO ? FRIO.ler("inspetor", String(n)) ?? null : null), enumerable: false });
     Object.defineProperty(saida, "rastroDoCapitulo", { value: (n) => RASTRO.get(n) || (FRIO ? FRIO.ler("rastro", String(n)) ?? null : null), enumerable: false });
     Object.defineProperty(saida, "narrativaAPI", { value: { NI, GC, CAS }, enumerable: false });

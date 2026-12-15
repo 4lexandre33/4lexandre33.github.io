@@ -1561,8 +1561,24 @@
       "estimativaComplexidade": 16
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/consolidacao.test.js › resumo estruturado por cena e capítulo",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/consolidacao.test.js › consolidação em arco, saga e obra",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/consolidacao.test.js › resumo não substitui fato necessário à continuidade",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P04-C",
       "fase": "P04",
       "titulo": "Consolidação em níveis (cena → obra)",
@@ -8999,8 +9015,14 @@
       "estimativaComplexidade": 2
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/consolidacao.test.js › resumo estruturado por cena e capítulo",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P04-C-01",
       "fase": "P04",
       "titulo": "resumo estruturado por cena e capítulo",
@@ -9031,11 +9053,18 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 3
+      "estimativaComplexidade": 3,
+      "notas": "v4.30: engine/src/consolidacao.js — resumo de cena e de capítulo em acontecimentos, mudanças, conhecimentos (inclui o que as testemunhas aprendem) e pendências (promessa, prazo, segredo, abertas e fechadas), cada item com o evento. Lê o capítulo pelo índice do núcleo (eventosEntre), então resume capítulo já paginado. obra.resumir(n). O resumo antigo da memória (MEM.consolidar) continua para a busca por termos."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/consolidacao.test.js › consolidação em arco, saga e obra",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P04-C-02",
       "fase": "P04",
       "titulo": "consolidação em arco, saga e obra",
@@ -9068,11 +9097,18 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 3
+      "estimativaComplexidade": 3,
+      "notas": "v4.30: arco (capítulos seguidos com o mesmo arco do rastro), saga (livros do SG; sem saga, um livro) e obra, cada um feito só dos resumos de baixo (o teste refaz cada nível a partir dos filhos e compara). Acontecimentos: os 20 mais pesados + total; mudanças: a última de cada sujeito/tipo/atributo; conhecimentos: a primeira vez de cada um; pendências: abertas que nenhum resumo posterior fechou. Todo item de cima existe num resumo de baixo com o mesmo evento. obra.consolidar()."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/consolidacao.test.js › resumo não substitui fato necessário à continuidade",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P04-C-03",
       "fase": "P04",
       "titulo": "resumo não substitui fato necessário à continuidade",
@@ -9104,7 +9140,8 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 2
+      "estimativaComplexidade": 2,
+      "notas": "v4.30: MEM.descartarConsolidados(ate) apaga da recuperação os episódios dos capítulos consolidados (pendentes ficam). Teste: depois de apagar os episódios e os resumos da memória, onde estava, quem sabe, quem possui, objetivos, promessas, pendências, relação e o próprio resumo da obra (refeito do núcleo) dão o mesmo — os fatos de continuidade vivem no núcleo, o resumo é índice."
     },
     {
       "estado": "concluida",

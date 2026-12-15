@@ -144,7 +144,7 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 |---|---|---|---|---|---|---|
 | P04-A | Memória hierárquica (15 camadas, contratos) | P1 | 12 | concluida | P02-B, P03-C, P04-A-01, P04-A-02, P04-A-03, P04-A-04, P04-A-05 | tests/integracao/memoria-camadas.test.js › as 15 camadas da seção 37 declaram função, retenção, recuperação e contrato; tests/integracao/memoria-camadas.test.js › a saída real das camadas do protagonista numa obra segue a forma declarada |
 | P04-B | Recuperação associativa híbrida (léxica, semântica, causal) | P1 | 16 | pendente | P02-F, P03-F, P01-BUG-011, P04-B-01, P04-B-02, P04-B-03, P04-B-04, P04-B-05 | — |
-| P04-C | Consolidação em níveis (cena → obra) | P1 | 8 | pendente | P04-A, P04-C-01, P04-C-02, P04-C-03 | — |
+| P04-C | Consolidação em níveis (cena → obra) | P1 | 8 | concluida | P04-A, P04-C-01, P04-C-02, P04-C-03 | tests/integracao/consolidacao.test.js › resumo estruturado por cena e capítulo; tests/integracao/consolidacao.test.js › consolidação em arco, saga e obra; tests/integracao/consolidacao.test.js › resumo não substitui fato necessário à continuidade |
 | P04-D | Epistemologia completa (fonte, evidência, confiança) | P1 | 13 | concluida | P01-F, P04-A, P01-BUG-021, P04-D-01, P04-D-02, P04-D-03, P04-D-04 | tests/integracao/epistemologia.test.js › numa obra, nenhuma fala usa fato que o falante não tem (e as falas com fato existem) |
 | P04-E | Memória do leitor | P1 | 8 | pendente | P04-C, P04-E-01, P04-E-02, P04-E-03 | — |
 | P04-A-01 | contrato de cada uma das 15 camadas de memória | P1 | 2 | concluida | P02-B, P03-C | tests/integracao/memoria-camadas.test.js › as 15 camadas da seção 37 declaram função, retenção, recuperação e contrato; tests/integracao/memoria-camadas.test.js › o validador recusa camada incompleta; tests/integracao/memoria-camadas.test.js › a saída real das camadas do protagonista numa obra segue a forma declarada |
@@ -157,9 +157,9 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P04-B-03 | propagação de ativação no grafo causal | P1 | 3 | pendente | P02-F, P03-F | — |
 | P04-B-04 | fusão híbrida calibrada | P1 | 3 | pendente | P02-F, P03-F, P04-B-01, P04-B-02, P04-B-03 | — |
 | P04-B-05 | canais obrigatórios: compromissos, prazos, promessas, segredos | P1 | 2 | pendente | P02-F, P03-F | — |
-| P04-C-01 | resumo estruturado por cena e capítulo | P1 | 3 | pendente | P04-A | — |
-| P04-C-02 | consolidação em arco, saga e obra | P1 | 3 | pendente | P04-A, P04-C-01 | — |
-| P04-C-03 | resumo não substitui fato necessário à continuidade | P1 | 2 | pendente | P04-A, P04-C-02 | — |
+| P04-C-01 | resumo estruturado por cena e capítulo | P1 | 3 | concluida | P04-A | tests/integracao/consolidacao.test.js › resumo estruturado por cena e capítulo |
+| P04-C-02 | consolidação em arco, saga e obra | P1 | 3 | concluida | P04-A, P04-C-01 | tests/integracao/consolidacao.test.js › consolidação em arco, saga e obra |
+| P04-C-03 | resumo não substitui fato necessário à continuidade | P1 | 2 | concluida | P04-A, P04-C-02 | tests/integracao/consolidacao.test.js › resumo não substitui fato necessário à continuidade |
 | P04-D-01 | informação com fonte, evidência, confiança, data e método | P1 | 2 | concluida | P01-F, P04-A | tests/integracao/epistemologia.test.js › cada saber do núcleo tem os campos, com o método certo para cada origem; tests/integracao/epistemologia.test.js › numa obra, todo saber do núcleo passa no validador do contrato; tests/integracao/epistemologia.test.js › o validador recusa registro incompleto |
 | P04-D-02 | crença, suspeita, hipótese, rumor e mentira distintos | P1 | 3 | concluida | P01-F, P04-A, P04-D-01 | tests/integracao/epistemologia.test.js › rumor propagado perde confiança a cada boca; tests/integracao/epistemologia.test.js › mentira, suspeita e hipótese ficam registradas como tais e não mudam a verdade |
 | P04-D-03 | revisão de crença com histórico | P1 | 3 | concluida | P01-F, P04-A, P04-D-02 | tests/integracao/epistemologia.test.js › evidência contrária reduz a confiança e registra a revisão; abaixo de 0,2 a crença é abandonada |
@@ -540,21 +540,6 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
   - aceita quando: nunca dependem do ranking; aparecem mesmo com nota lexical zero
   - teste: `tests/integracao/recuperacao-hibrida.test.js › canais obrigatórios: compromissos, prazos, promessas, segredos`
   - depende de: P02-F, P03-F
-
-## P04-C · Consolidação em níveis (cena → obra)
-
-- **P04-C-01** resumo estruturado por cena e capítulo _(pendente, P1, complexidade 3)_
-  - aceita quando: acontecimentos, mudanças, conhecimentos e pendências com referência aos eventos
-  - teste: `tests/integracao/consolidacao.test.js › resumo estruturado por cena e capítulo`
-  - depende de: P04-A
-- **P04-C-02** consolidação em arco, saga e obra _(pendente, P1, complexidade 3)_
-  - aceita quando: resumo de nível acima construído dos de baixo; referências preservadas
-  - teste: `tests/integracao/consolidacao.test.js › consolidação em arco, saga e obra`
-  - depende de: P04-A, P04-C-01
-- **P04-C-03** resumo não substitui fato necessário à continuidade _(pendente, P1, complexidade 2)_
-  - aceita quando: apagar episódios consolidados não muda consultas de continuidade
-  - teste: `tests/integracao/consolidacao.test.js › resumo não substitui fato necessário à continuidade`
-  - depende de: P04-A, P04-C-02
 
 ## P04-E · Memória do leitor
 

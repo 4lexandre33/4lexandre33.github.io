@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.29.0';
+export const VERSAO_CHECKPOINT = '4.30.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario } from './pacotes.js';
 import { criarAplicador } from './aprendizado.js';
@@ -37,6 +37,7 @@ import { criarMemoria } from './memoria.js';
 import { criarAgentes } from './agentes.js';
 import { criarNarrativa } from './narrativa.js';
 import { criarGrafoCausal, criarCascata } from './causal.js';
+import { resumirCapitulo, consolidarObra } from './consolidacao.js';
 import { PISTAS } from './enredo.js';
 import { criarDiscurso } from './discurso.js';
 import { criarDialogo, DO_ANTIGO, PELA_PROSA } from './dialogo.js';
@@ -1601,6 +1602,9 @@ export function* gerarObra(opcoes = {}) {
   Object.defineProperty(saida, 'persistir', { value: async () => { await Promise.all(ESCRITAS); if (ARM) await ARM.put('obra', 'resumo', { universo: U.id, capitulos: capitulos.length, palavras: saida.palavras, hashes: HASHES }); return { escritas: ESCRITAS.length, erros: OBS.errosArmazenamento || 0, ultimoErro: OBS.ultimoErroArmazenamento || null }; }, enumerable: false });
   Object.defineProperty(saida, 'lerCapitulo', { value: async (n) => { const x = capitulos[n - 1]; if (!x) return null; if (!x.arquivado) return x; if (!ARM) throw new Error(`capítulo ${n} arquivado sem armazenamento: use opcoes.armazenamento ou o callback arquivar`); await Promise.all(ESCRITAS); return ARM.get('capitulos', pad(n)); }, enumerable: false });
   Object.defineProperty(saida, 'viajante', { value: () => exportarViajante({ P, AG, E, NUC, U, capitulos, registro: [...REGISTRO_VIAJANTE, ...registro] }), enumerable: false }); // v4.0: para atravessar a outro universo
+  // v4.30 · P04-C: resumos estruturados (cena e capítulo, do histórico pelo índice) e consolidação em arco, saga e obra (dos de baixo)
+  Object.defineProperty(saida, 'resumir', { value: (n) => resumirCapitulo(NUC, n), enumerable: false });
+  Object.defineProperty(saida, 'consolidar', { value: () => { const caps = capitulos.map((x, i) => resumirCapitulo(NUC, i + 1)); const lv = SG.resumo()?.livros || []; const livros = lv.length ? [{ n: 1, titulo: 'piloto', inicio: 1, fim: lv[0].inicio - 1 }, ...lv] : null; return { capitulos: caps, ...consolidarObra(caps, { arcoDe: (n) => { const r = RASTRO.get(n) || (FRIO ? FRIO.ler('rastro', String(n)) : null); return r?.arco ?? null; }, livros }) }; }, enumerable: false });
   Object.defineProperty(saida, 'inspecionar', { value: (n) => OBS.inspetor.find((x) => x.cap === n) || (FRIO ? FRIO.ler('inspetor', String(n)) ?? null : null), enumerable: false }); // v4.29 · P15-F-02
   Object.defineProperty(saida, 'rastroDoCapitulo', { value: (n) => RASTRO.get(n) || (FRIO ? FRIO.ler('rastro', String(n)) ?? null : null), enumerable: false }); // v4.29 · P15-F-01
   Object.defineProperty(saida, 'narrativaAPI', { value: { NI, GC, CAS }, enumerable: false }); // consultas e reconstrução em memória (não vai para JSON)

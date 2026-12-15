@@ -41,7 +41,7 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-038 | SEPARAÇÃO MATEMÁTICA DAS PROPRIEDADES DA MEMÓRIA | P04-A | concluida | sim | tests/integracao/memoria-camadas.test.js › as 15 camadas da seção 37 declaram função, retenção, recuperação e contrato; tests/integracao/memoria-camadas.test.js › a saída real das camadas do protagonista numa obra segue a forma declarada |
 | REQ-SEC-039 | RECUPERAÇÃO SEMÂNTICA E ASSOCIATIVA | P04-B | pendente | não | — |
 | REQ-SEC-040 | RECUPERAÇÃO POR RELEVÂNCIA | P04-B | pendente | não | — |
-| REQ-SEC-041 | CONSOLIDAÇÃO AUTOMÁTICA | P04-C | pendente | não | — |
+| REQ-SEC-041 | CONSOLIDAÇÃO AUTOMÁTICA | P04-C | concluida | sim | tests/integracao/consolidacao.test.js › resumo estruturado por cena e capítulo; tests/integracao/consolidacao.test.js › consolidação em arco, saga e obra; tests/integracao/consolidacao.test.js › resumo não substitui fato necessário à continuidade |
 | REQ-SEC-042 | REGISTROS DE CONTINUIDADE ABSOLUTA | P04-A | concluida | sim | tests/integracao/memoria-camadas.test.js › as 15 camadas da seção 37 declaram função, retenção, recuperação e contrato; tests/integracao/memoria-camadas.test.js › a saída real das camadas do protagonista numa obra segue a forma declarada |
 | REQ-SEC-043 | SISTEMA EPISTEMOLÓGICO COMPLETO | P04-D | concluida | sim | tests/integracao/epistemologia.test.js › numa obra, nenhuma fala usa fato que o falante não tem (e as falas com fato existem) |
 | REQ-SEC-044 | AUTORIDADE REAL DOS AGENTES BDI | P05-A | concluida | sim | tests/integracao/bdi.test.js › as escolhas do protagonista saem do BDI, com o enredo como pressão (e não roteiro) |

@@ -7,7 +7,7 @@ Gerada por `tools/desenvolvimento/inventario.mjs` e `gerar-relatorios.mjs`.
 | Indicador | Auditoria anterior | Agora |
 |---|---:|---:|
 | Módulos JavaScript | — | 86 |
-| Linhas dos módulos | 16.650 | 20.000 |
+| Linhas dos módulos | 16.650 | 20.002 |
 | Tamanho de obra.js | 175 KB | 219.2 KB |
 | Módulos no caminho da geração (alcançáveis de obra.js) | — | 51 |
 
@@ -45,7 +45,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | combinacoes.js | 220 | 19.7 | 10 | 1 | não | Parte 29 · léxico combinatório: com quem cada palavra se combina. |
 | causal.js | 219 | 22.8 | 3 | 3 | sim | Fase 5 · grafo causal e consequências em cascata (seções 30 e 31 da especificação v4). |
 | entidades.js | 219 | 10.5 | 1 | 1 | não | Reconhece o mundo da história: personagens (com e sem nome), criaturas, lugares, objetos, |
-| serializacao.js | 216 | 20 | 12 | 23 | sim | Motor narrativo — v4.3 · Serialização de grafos de estado (P02-D, BUG-030). |
+| serializacao.js | 218 | 20.3 | 12 | 23 | sim | Motor narrativo — v4.3 · Serialização de grafos de estado (P02-D, BUG-030). |
 | dialogo.js | 208 | 21.8 | 6 | 3 | sim | Fase 6 · diálogos com estado, voz individual e subtexto (seções 41, 42 e 43). |
 | rede.js | 195 | 14.7 | 2 | 3 | sim | Parte 28 · a rede: a camada 1 (operações narrativas) dentro do gerador. |
 | classes.js | 188 | 13.9 | 3 | 3 | não | Classes de palavras e papel semântico de cada palavra na narração. |
@@ -135,7 +135,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | P03-G | Inversão do fluxo: evento antes da frase | parcial | pendente |
 | P04-A | Memória hierárquica (15 camadas, contratos) | parcial | concluida |
 | P04-B | Recuperação associativa híbrida (léxica, semântica, causal) | parcial | pendente |
-| P04-C | Consolidação em níveis (cena → obra) | parcial | pendente |
+| P04-C | Consolidação em níveis (cena → obra) | parcial | concluida |
 | P04-D | Epistemologia completa (fonte, evidência, confiança) | parcial | concluida |
 | P04-E | Memória do leitor | parcial | pendente |
 | P05-A | BDI universal incluindo o protagonista | parcial | concluida |
