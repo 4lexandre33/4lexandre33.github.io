@@ -2,6 +2,18 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 20 · 2026-12-14 · v4.20.0 · BUG-031-07 e BUG-031-09: inventários e blocos de memória no frio — todas as subtarefas da BUG-031 concluídas
+
+**Resultado:** (ck[300] − ck[150]) / 150 = **2,39 KB/cap** (custo) e **2,15** (outra). Obra, resumos e retomadas (capítulos 120, 130, 140) idênticos aos da v4.19 em 150 capítulos.
+
+**BUG-031-07 · inventário de lugar fora de cena no frio.** Ao esfriar o capítulo, cada lugar não visitado há 6 capítulos manda para o frio as coisas que ninguém mais referencia: o núcleo não as acompanha, não têm dono e não foram plantadas. Assim nenhuma identidade do núcleo muda. O lugar guarda a ordem do inventário inteiro; ao voltar (entrar no lugar ou consultar o lugar atual) o mapa é refeito na mesma ordem, com as chaves do estado na mesma posição e com as luzes zeradas pela virada de capítulo. Consulta e exportação leem do frio sem trazer o lugar de volta. Em 150 capítulos, 17 voltas; o mundo exportado é idêntico (fora o contador novo `lugaresAquecidos`).
+
+**BUG-031-09 · blocos frios de quem está ativo.** Para o protagonista, cada bloco de 64 episódios já esfriados e passados pelo arquivamento vai inteiro para o frio; no lugar de cada episódio fica um objeto só com acessores (na ordem original das chaves) que lê o bloco quando alguém precisa, e a escrita (revisões) vai direto ao frio. Pendências ficam quentes. A cota do bloco ficou mais justa sem deixar de ser exata: conta só os não pendentes (os pendentes e quem tem termo em comum já foram pontuados) e só o contexto que a consulta tem. Numa memória de 600 episódios, a consulta sem termo em comum não lê nenhum dos 7 blocos frios; com termo em comum, lê. O resultado é sempre igual ao da memória toda quente e ao da varredura completa. Episódios: 0,28 → 0,18 KB/cap.
+
+O codificador do checkpoint passou a pôr em tabela também objetos com acessores (só os campos de dados entram, como já acontecia com o objeto avulso).
+
+**BUG-031 (macro):** todas as subtarefas e o critério de longo prazo estão cumpridos; fica *implementada* porque o teste adversarial antigo (checkpoint 12 / checkpoint 6 < 1,25) dá 1,27 com o frio em memória dentro do checkpoint (1,22 sem ele). Ele mede o aquecimento do começo da obra: inventários na primeira visita, primeira geração de moldes, elenco entrando no núcleo.
+
 ## Incremento 19 · 2026-12-14 · v4.19.0 · BUG-031-04/05/08: memória dos episódios, capítulos e texto repetido no checkpoint (2,90 → 2,51 KB/cap)
 
 **Critério da BUG-031-06** agora com folga: (ck[300] − ck[150]) / 150 = **2,51 KB/cap** (custo) e **2,16** (outra), frio em arquivo. Obra, resumos (capítulos, narrativa, arco, cânone, linguagem, crítica, estado, objetivos, memória, mundo, agentes, rede, núcleo, metas) e retomada (capítulo 130) idênticos à v4.18 em 150 capítulos.

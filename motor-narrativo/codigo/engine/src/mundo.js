@@ -19,7 +19,7 @@
  */
 
 import { usarExcecao, GENEROS, realizar as realizarSer, animar, classeDe, pode as podeSer, afetar, executar, resolver, acesa as acesaSer, VERBO_COMPORTAMENTO } from './seres.js';
-import { exporEstado } from './serializacao.js';
+import { exporEstado, codificar, decodificar } from './serializacao.js';
 import { verboDoMundo } from './acoes.js';
 
 // ───────────────────────── M0 · M2 ontologia ─────────────────────────
@@ -188,7 +188,7 @@ export function funcaoDe(f) {
 /**
  * @param U universo (lugares, elenco) · @param rnd · @param NOMES nomes da prosa · @param nomesDe (amb, cls) → nomes
  */
-export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 14, limiteCap = 999, genero = 'realista', orcamentoExcecoes = 3, frio = null, posseDe = null, lembrancasDoMundo = true }) {
+export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 14, limiteCap = 999, genero = 'realista', orcamentoExcecoes = 3, frio = null, posseDe = null, lembrancasDoMundo = true, inventarioFrio = true, capitulosParaEsfriarLugar = 6 }) {
   // v4.7 · BUG-032: com núcleo, quem carrega uma coisa é o que o núcleo diz (posseDe); sem ele, o campo da instância
   const donoDe = (i) => (posseDe ? posseDe(i) : i.dono);
   const lugares = new Map(); // nome → {nome, amb, tracos, inv: Map(s → inst), visitas, zonas}
@@ -203,7 +203,7 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
   const CAP_INV = capInv;
 
   function lugarDe(L) {
-    let x = lugares.get(L.nome);
+    let x = aquecerLugar(lugares.get(L.nome));
     if (!x) {
       x = { nome: L.nome, curto: L.curto, amb: L.amb, tracos: L.tracos || [], inv: new Map(), visitas: 0, aberto: (L.tracos || []).includes('aberto') || L.amb.some((a) => ['jardim', 'mato', 'campo', 'rua'].includes(a)) };
       lugares.set(L.nome, x);
@@ -225,11 +225,48 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
     }
     return i;
   }
-  const L0 = () => (sit.lugar ? lugares.get(sit.lugar) : null);
+  const L0 = () => (sit.lugar ? aquecerLugar(lugares.get(sit.lugar)) : null);
+
+  // ── v4.20 · BUG-031-07: inventário de lugar fora de cena no frio. Só sai da RAM a coisa que o núcleo não acompanha, sem
+  // dono e não plantada (ninguém mais a referencia); a ordem do inventário inteiro fica no lugar (`frioInv.ordem`), e ao
+  // voltar o mapa é refeito na mesma ordem. As luzes zeradas pela virada de capítulo enquanto a coisa estava fria são zeradas ao voltar.
+  let idxNome = null; const indiceNome = (n) => { if (!idxNome) { idxNome = new Map(); (NOMES || []).forEach((x, k) => { if (!idxNome.has(x)) idxNome.set(x, k); }); } return idxNome.get(n); };
+  const fria = (i) => !i.plantado && !i.dono && !donoDe(i) && !(conhecida?.(i)) && indiceNome(i.n) != null && i.R && !Object.getOwnPropertyDescriptor(i, 'n')?.get;
+  function codItem(i) {
+    const { n, R, estado, ...resto } = i; const ord = Object.keys(i); const est = {}; const ordE = Object.keys(estado || {});
+    for (const k of ordE) { const d = Object.getOwnPropertyDescriptor(estado, k); if (!d.get) est[k] = estado[k]; }
+    return { ni: indiceNome(n), ord, ordE, c: codificar({ resto, est }) };
+  }
+  function decItem(r) {
+    const { resto, est } = decodificar(r.c); const i = {};
+    for (const k of r.ord) { if (k === 'n') i.n = NOMES[r.ni]; else if (k === 'R') i.R = resolver(resto.classe); else if (k === 'estado') i.estado = {}; else i[k] = resto[k]; }
+    const e = i.estado; for (const k of r.ordE) { if (CAMPOS_VISTA.includes(k)) e[k] = undefined; else e[k] = est[k]; } // as vistas vêm na posição original
+    for (const k of CAMPOS_VISTA) if (('_' + k) in est) e['_' + k] = est['_' + k];
+    vistaCoisaEmOrdem(i, r.ordE); return i;
+  }
+  function vistaCoisaEmOrdem(i, ordE) { // como vistaCoisa, mas mantendo a ordem original das chaves do estado
+    const est = i.estado; const vals = {}; for (const k of ordE) vals[k] = Object.getOwnPropertyDescriptor(est, k); for (const k of Object.keys(est)) delete est[k];
+    for (const k of ordE) { if (CAMPOS_VISTA.includes(k)) Object.defineProperty(est, k, { enumerable: true, configurable: true, get: () => { const n = estadoNucleo?.(i, k); return n === undefined ? est['_' + k] : n === null ? undefined : n; }, set: (v) => { if (!estadoNucleo || !conhecida?.(i)) { est['_' + k] = v; return; } const n = estadoNucleo(i, k); const atual = n === undefined ? est['_' + k] : n === null ? undefined : n; if (atual !== v) aoEstado?.(i, k, v); } }); else Object.defineProperty(est, k, vals[k]); }
+  }
+  function esfriarLugar(x) {
+    const frios = [...x.inv].filter(([, i]) => fria(i)); if (!frios.length) return 0;
+    const ordem = [...x.inv.keys(), ...(x.frioInv?.ordem.filter((k) => !x.inv.has(k)) || [])];
+    const rec = x.frioInv ? frio.ler('inv', x.nome) : {}; for (const [k, i] of frios) { rec[k] = codItem(i); x.inv.delete(k); }
+    frio.gravar('inv', x.nome, rec); x.frioInv = { ordem, capLuz: sit.capLuz }; return frios.length;
+  }
+  function itensFrios(x) { const rec = frio.ler('inv', x.nome) || {}; const m = new Map(); for (const k of x.frioInv.ordem) if (rec[k]) m.set(k, decItem(rec[k])); return m; }
+  function aquecerLugar(x) {
+    if (!x?.frioInv) return x; const voltam = itensFrios(x); const quentes = new Map(x.inv); x.inv.clear();
+    for (const k of x.frioInv.ordem) { const i = quentes.get(k) ?? voltam.get(k); if (!i) continue; if (voltam.get(k) === i && x.frioInv.capLuz !== sit.capLuz && i.tipos.includes('coisa.luz')) i.estado.aceso = undefined; x.inv.set(k, i); quentes.delete(k); }
+    for (const [k, i] of quentes) x.inv.set(k, i);
+    frio.apagar('inv', x.nome); delete x.frioInv; contagem.lugaresAquecidos = (contagem.lugaresAquecidos || 0) + 1; return x;
+  }
+  /** Inventário inteiro, na ordem, sem trazer o lugar de volta (para consultas e exportação). */
+  const inventarioDe = (x) => (x.frioInv ? (() => { const voltam = itensFrios(x); const r = []; for (const k of x.frioInv.ordem) { const i = x.inv.get(k) ?? voltam.get(k); if (i) r.push(i); } for (const [k, i] of x.inv) if (!x.frioInv.ordem.includes(k)) r.push(i); return r; })() : [...x.inv.values()]);
 
   // ── situação (M4)
   function entrar(L, { tipoCena, presentes = ['G'], cap, quando } = {}) {
-    const Lx = lugarDe(L); Lx.visitas++;
+    const Lx = lugarDe(L); Lx.visitas++; Lx.capVisita = cap ?? sit.cap;
     sit.cena = (sit.cena || 0) + 1; sit.lugar = L.nome; sit.tipoCena = tipoCena; sit.presentes = presentes; sit.cap = cap ?? sit.cap; sit.aberto = Lx.aberto;
     if (quando) avancarHora(quando);
     // luzes seguem a hora (acesas à noite, apagadas de dia) até alguém acender ou apagar; o novo capítulo zera o estado
@@ -436,6 +473,7 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
     if (!frio) return 0; let n = 0;
     let nl = 0; while (nl < linha.length && linha[nl].cap <= ateCap) nl++;
     if (nl >= 32) { frio.gravar('linha', ++LINF.blocos, linha.splice(0, nl)); n++; }
+    if (inventarioFrio) for (const x of lugares.values()) if (x.nome !== sit.lugar && (x.capVisita ?? 0) <= ateCap - capitulosParaEsfriarLugar) n += esfriarLugar(x);
     for (const m of Object.values(memorias)) for (let i = 0; i < m.length - 60; i++) { const e = m[i]; if (e.fk != null || e.cap > ateCap) continue; const fria = {}; for (const k of Object.keys(e)) if (!MQ.has(k)) { fria[k] = e[k]; delete e[k]; } e.fk = ++memSeq; frio.gravar('mem', e.fk, fria); n++; }
     return n;
   }
@@ -461,11 +499,11 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
   function expor(chave) { if (leitorSabe.has(chave)) return false; leitorSabe.add(chave); contagem.exposicoes++; return true; }
 
   // ── B · consultas
-  function onde(nomeCoisa) { const r = []; for (const x of lugares.values()) { const i = x.inv.get(nomeCoisa); if (i) r.push({ lugar: x.nome, zona: i.zona, dono: donoDe(i) ? P[donoDe(i)]?.nome || donoDe(i) : null, estado: i.estado }); } return r; }
+  function onde(nomeCoisa) { const r = []; for (const x of lugares.values()) { const i = x.inv.get(nomeCoisa) ?? (x.frioInv?.ordem.includes(nomeCoisa) ? inventarioDe(x).find((y) => y.s === nomeCoisa) : undefined); if (i) r.push({ lugar: x.nome, zona: i.zona, dono: donoDe(i) ? P[donoDe(i)]?.nome || donoDe(i) : null, estado: i.estado }); } return r; }
   function exportar() {
     return {
       situacao: { lugar: sit.lugar, hora: sit.hora, clima: sit.clima, pistasAbertas: sit.pistas.map((p) => p.p) },
-      lugares: [...lugares.values()].map((x) => ({ nome: x.nome, visitas: x.visitas, aberto: x.aberto, inventario: [...x.inv.values()].map((i) => ({ nome: i.pl ? i.n.p : i.s, singular: i.s, tipos: i.tipos, atributo: i.adjs?.join(', ') || null, zona: i.zona, dono: donoDe(i) ? P[donoDe(i)]?.nome || donoDe(i) : null, estado: Object.fromEntries(Object.entries(i.estado).filter(([, v]) => v !== undefined)), classe: i.classe, linhagem: i.R?.linhagem, atributos: i.attr ? Object.fromEntries(Object.entries(i.attr).map(([k, v]) => [k, Math.round(v)])) : null, historico: i.historico?.slice(-6), comportamentos: i.R ? Object.keys(i.R.comportamentos) : [], citado: i.vezes, proporciona: Object.keys(affordancesDe(i.n)).slice(0, 8) })) })),
+      lugares: [...lugares.values()].map((x) => ({ nome: x.nome, visitas: x.visitas, aberto: x.aberto, inventario: inventarioDe(x).map((i) => ({ nome: i.pl ? i.n.p : i.s, singular: i.s, tipos: i.tipos, atributo: i.adjs?.join(', ') || null, zona: i.zona, dono: donoDe(i) ? P[donoDe(i)]?.nome || donoDe(i) : null, estado: Object.fromEntries(Object.entries(i.estado).filter(([, v]) => v !== undefined)), classe: i.classe, linhagem: i.R?.linhagem, atributos: i.attr ? Object.fromEntries(Object.entries(i.attr).map(([k, v]) => [k, Math.round(v)])) : null, historico: i.historico?.slice(-6), comportamentos: i.R ? Object.keys(i.R.comportamentos) : [], citado: i.vezes, proporciona: Object.keys(affordancesDe(i.n)).slice(0, 8) })) })),
       linhaDoTempo: LINF.blocos && frio ? [...Array.from({ length: LINF.blocos }, (_, i) => frio.ler('linha', i + 1)).flat(), ...linha] : linha,
       memorias: Object.fromEntries(Object.entries(memorias).map(([id, m]) => [P[id]?.nome || id, m.slice(-60)])), // exportação mostra os 60 últimos; o total fica em memoriasTotal
       memoriasTotal: Object.fromEntries(Object.entries(memorias).map(([id, m]) => [P[id]?.nome || id, (memoriasFora[id] || 0) + m.length])),

@@ -690,6 +690,11 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.20 · Inventários e blocos de memória no frio (especificação mestra v6, incremento 20)
+
+- Lugar não visitado há 6 capítulos manda para o frio as coisas que ninguém mais referencia; ao voltar, o inventário é refeito na mesma ordem (`experimento.inventarioQuente` desliga).
+- Blocos antigos de episódios do protagonista ficam no frio e só são lidos quando um termo ou a cota do bloco podem colocá-los entre os escolhidos (`experimento.blocosQuentes` desliga).
+
 ## v4.19 · Checkpoint com tabela de textos e capítulos no frio (especificação mestra v6, incremento 19)
 
 - Textos repetidos gravados uma vez no checkpoint; listas de ocorrência do índice da memória em formato compacto.

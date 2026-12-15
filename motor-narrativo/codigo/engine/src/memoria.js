@@ -25,7 +25,7 @@ const RESULT_EMO = { sim: 0.4, simMas: 0.5, nao: 0.6, naoEPior: 0.9 };
 
 /** Os k melhores de uma lista sem ordenar a lista inteira (O(n·k), k pequeno). */
 export function topK(lista, k, cmp) { const out = []; for (const x of lista) { if (out.length < k) { out.push(x); out.sort(cmp); } else if (cmp(x, out[out.length - 1]) < 0) { out[out.length - 1] = x; out.sort(cmp); } } return out; }
-export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo = 30, pesos = PESOS_RELEVANCIA, frio = null, normalizacaoFixa = null, consultaSemContexto = false } = {}) {
+export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo = 30, pesos = PESOS_RELEVANCIA, frio = null, normalizacaoFixa = null, consultaSemContexto = false, blocosFrios = true, capsBlocoFrio = 20 } = {}) {
   const eps = []; // episódios de todos (cada um com dono): nunca removidos
   const porDono = new Map(); // id → índices em eps
   const df = new Map(); let somaLen = 0; // BM25 por dono seria mais fiel; global é suficiente e determinístico
@@ -54,6 +54,33 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
   // antigos e as entradas do índice movidos em segmentos para o frio; fica um esqueleto por episódio. A primeira consulta
   // a esse dono traz tudo de volta (hidratar) — o resultado é o mesmo, porque os episódios voltam exatamente como eram.
   const SEG = { porDono: new Map(), seq: 0, consultadoEm: new Map() }; const OCIOSO = 10;
+  // v4.20 · BUG-031-09: blocos frios de quem está ativo (o protagonista). Um bloco de TAM_BLOCO episódios já esfriados, já
+  // passados pelo arquivamento e sem pendência vai inteiro para o frio; no lugar de cada episódio fica um objeto só com
+  // acessores (na ordem original das chaves) que leem o bloco do frio quando alguém precisa — a recuperação só toca o bloco
+  // se um termo da consulta aponta para ele ou se a cota do bloco pode entrar no Top-K. Escrita (revisões) vai direto ao frio.
+  const BFR = new Map(); // `${dono}#${b}` → { sch: [listas de chaves], ix: [esquema de cada posição] }
+  const cacheBlq = new Map(); // só desempenho
+  const ESTB = { toques: 0, leituras: 0, ultimaConsulta: new Set() }; // só observação
+  const blq = (k) => { ESTB.toques++; ESTB.ultimaConsulta.add(k); let B = cacheBlq.get(k); if (!B) { ESTB.leituras++; B = frio.ler('blq', k); if (cacheBlq.size >= 8) cacheBlq.delete(cacheBlq.keys().next().value); cacheBlq.set(k, B); } return B; };
+  const instalarStub = (i, k, p, ord) => { const o = {}; for (const c of ord) Object.defineProperty(o, c, { enumerable: true, configurable: true, get: () => blq(k)[p][c], set: (v) => { const B = blq(k); B[p][c] = v; frio.gravar('blq', k, B); } }); eps[i] = o; };
+  const temAcc = (e) => Object.keys(e).some((c) => Object.getOwnPropertyDescriptor(e, c).get);
+  function congelarBlocos(ateCap) {
+    if (!frio || !blocosFrios) return 0; let n = 0;
+    for (const [dono, lista] of porDono) {
+      if (trabalho.cap - (SEG.consultadoEm.get(dono) ?? -Infinity) >= OCIOSO) continue; // ocioso: a segmentação cuida
+      for (let b = 0; (b + 1) * TAM_BLOCO <= lista.length; b++) {
+        const k = dono + '#' + b; if (BFR.has(k)) continue;
+        const is = lista.slice(b * TAM_BLOCO, (b + 1) * TAM_BLOCO);
+        if (!is.every((i) => i < arqPtr && i < frioAte && !temAcc(eps[i]) && (eps[i].frio || eps[i].arq || eps[i].pendente) && !eps[i].seg && eps[i].cap <= ateCap - capsBlocoFrio)) break;
+        const sch = [], porSig = new Map(), ix = []; // pendência fica quente (o canal obrigatório a lê em toda consulta): esquema -1
+        for (const i of is) { if (eps[i].pendente) { ix.push(-1); continue; } const ord = Object.keys(eps[i]); const sg = ord.join('\u0000'); let q = porSig.get(sg); if (q == null) { q = sch.length; sch.push(ord); porSig.set(sg, q); } ix.push(q); }
+        frio.gravar('blq', k, is.map((i, p) => (ix[p] < 0 ? null : { ...eps[i] }))); BFR.set(k, { sch, ix }); cacheBlq.delete(k);
+        is.forEach((i, p) => { if (ix[p] >= 0) { instalarStub(i, k, p, sch[ix[p]]); n++; } });
+      }
+    }
+    return n;
+  }
+  const reinstalarBlocos = () => { cacheBlq.clear(); for (const [k, { sch, ix }] of BFR) { const h = k.lastIndexOf('#'); const dono = k.slice(0, h), b = +k.slice(h + 1); const lista = porDono.get(dono) || []; for (let p = 0; p < ix.length; p++) if (ix[p] >= 0) instalarStub(lista[b * TAM_BLOCO + p], k, p, sch[ix[p]]); } };
   function hidratar(dono) {
     const ks = SEG.porDono.get(dono); if (!ks?.length || !frio) return; const ix = indice.get(dono) || indice.set(dono, new Map()).get(dono);
     for (const k of ks) { const g = frio.ler('seg', k); for (const e of g.eps) eps[e.idx] = e; for (const [w, ps] of g.post) { const pw = ix.get(w) || ix.set(w, new Map()).get(w); for (const [i, f] of ps) pw.set(i, f); } frio.apagar('seg', k); }
@@ -66,7 +93,7 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
     if (!frio) return 0; let n = 0;
     for (const [dono, lista] of porDono) {
       if (trabalho.cap - (SEG.consultadoEm.get(dono) ?? -Infinity) < OCIOSO) continue;
-      const sai = lista.filter((i) => !eps[i].seg && eps[i].cap <= ateCap && !eps[i].arq); if (!sai.length) continue;
+      const sai = lista.filter((i, p) => !BFR.has(dono + '#' + Math.floor(p / TAM_BLOCO)) && !eps[i].seg && eps[i].cap <= ateCap && !eps[i].arq); if (!sai.length) continue;
       const ix = indice.get(dono); const post = new Map(); const g = { eps: [], post: [] };
       for (const i of sai) { const e = eps[i]; const full = completo(e); for (const w of new Set(termos(textoDe(full)))) { const pw = ix?.get(w); const f = pw?.get(i); if (f == null) continue; (post.get(w) || post.set(w, []).get(w)).push([i, f]); pw.delete(i); if (!pw.size) ix.delete(w); } g.eps.push(e); }
       g.post = [...post]; const k = dono + '#' + ++SEG.seq; frio.gravar('seg', k, g); (SEG.porDono.get(dono) || SEG.porDono.set(dono, []).get(dono)).push(k);
@@ -86,7 +113,7 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
       for (const w of new Set(termos(textoDe(full)))) { const pw = ix?.get(w); if (!pw) continue; pw.delete(e.idx); if (!pw.size) ix.delete(w); }
       frio.gravar('epa', e.idx, full); eps[arqPtr] = { dono: e.dono, idx: e.idx, pos: e.pos, cap: e.cap, importancia: e.importancia, emo: e.emo, revisoes: e.revisoes, pendente: false, len: e.len, arq: true };
     }
-    return n + segmentar(ateCap);
+    return n + segmentar(ateCap) + congelarBlocos(ateCap);
   }
   const numAcc = (e) => 0.35 + 0.4 * e.importancia + 0.3 * e.emo + 0.1 * e.revisoes;
 
@@ -99,8 +126,8 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
     const e = { ...ep, dono, idx: i, pos: lista.length, len: ts.length, emo: ep.emo ?? RESULT_EMO[ep.resultado] ?? 0.3, importancia: ep.importancia ?? 0.4, revisoes: 0, pendente: !!ep.pendente };
     eps.push(e); lista.push(i);
     const ix = indice.get(dono) || indice.set(dono, new Map()).get(dono); for (const w of ts) { const pw = ix.get(w) || ix.set(w, new Map()).get(w); pw.set(i, (pw.get(i) || 0) + 1); }
-    const bl = blocos.get(dono) || blocos.set(dono, []).get(dono); if (e.pos % TAM_BLOCO === 0) bl.push({ imp: -Infinity, emo: -Infinity, pend: 0, acc: -Infinity, capMax: -Infinity });
-    const B = bl[bl.length - 1]; B.imp = Math.max(B.imp, e.importancia); B.emo = Math.max(B.emo, e.emo); B.pend = Math.max(B.pend, e.pendente ? 1 : 0); B.acc = Math.max(B.acc, numAcc(e)); B.capMax = Math.max(B.capMax, e.cap ?? -Infinity);
+    const bl = blocos.get(dono) || blocos.set(dono, []).get(dono); if (e.pos % TAM_BLOCO === 0) bl.push({ imp: -Infinity, emo: -Infinity, pend: 0, acc: -Infinity, capMax: -Infinity, impN: -Infinity, emoN: -Infinity, accN: -Infinity });
+    const B = bl[bl.length - 1]; if (!e.pendente && B.impN !== undefined) { B.impN = Math.max(B.impN, e.importancia); B.emoN = Math.max(B.emoN, e.emo); B.accN = Math.max(B.accN, numAcc(e)); } /* v4.20 · BUG-031-09: máximos só dos não pendentes (os pendentes já entraram pelo canal obrigatório) */ B.imp = Math.max(B.imp, e.importancia); B.emo = Math.max(B.emo, e.emo); B.pend = Math.max(B.pend, e.pendente ? 1 : 0); B.acc = Math.max(B.acc, numAcc(e)); B.capMax = Math.max(B.capMax, e.cap ?? -Infinity);
     if (e.pendente) (pendentesDe.get(dono) || pendentesDe.set(dono, []).get(dono)).push(i);
     for (const w of new Set(ts)) df.set(w, (df.get(w) || 0) + 1); somaLen += ts.length;
     return e;
@@ -120,7 +147,7 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
    * contexto: { texto, lugar, presentes, cap, objetivo, minIdade, incluirArquivados }
    */
   function recuperar(dono, contexto = {}, { limite = 5, pesos: pesosR = pesos, varredura = false } = {}) { // varredura: sem poda (referência dos testes)
-    consultar(dono);
+    consultar(dono); ESTB.ultimaConsulta.clear();
     const cap = contexto.cap ?? trabalho.cap;
     // v4.17 · BUG-031-09: lugar e presentes já pesam no componente de contexto; com consultaSemContexto, não entram também nos termos
     const qt = termos((consultaSemContexto ? [contexto.texto, contexto.objetivo] : [contexto.texto, contexto.objetivo, contexto.lugar, ...(contexto.presentes || [])]).filter(Boolean).join(' '));
@@ -153,11 +180,15 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
     const podePodar = !varredura && Object.values(pesosR).every((w) => w >= 0);
     const melhor = (x, y) => y.R - x.R || x.ep.idx - y.ep.idx;
     let topoParcial = topK(r, limite, melhor);
+    const ctxMax = (contexto.lugar ? 0.5 : 0) + ((contexto.presentes || []).length ? 0.5 : 0); // v4.20: o contexto só soma o que a consulta tem
     for (let b = bl.length - 1; b >= 0; b--) {
       const B = bl[b];
       if (podePodar && topoParcial.length >= limite) {
-        const idade = Math.max(0, cap - B.capMax); const acc = Math.min(1, B.acc / (1 + idade / 60));
-        const cota = ((pesosR.imp || 0) * B.imp + (pesosR.emo || 0) * B.emo + (pesosR.ctx || 0) * 1 + (pesosR.rec || 0) / (1 + idade / 10) + (pesosR.pend || 0) * B.pend) * (0.5 + 0.5 * acc);
+        const idade = Math.max(0, cap - B.capMax);
+        // o bloco só tem a oferecer quem não tem termo em comum nem é pendente (esses já foram pontuados): cota sobre os não pendentes
+        const N = B.impN !== undefined; const bImp = N ? B.impN : B.imp, bEmo = N ? B.emoN : B.emo, bAcc = N ? B.accN : B.acc, bPend = N ? 0 : B.pend;
+        const acc = Math.min(1, bAcc / (1 + idade / 60));
+        const cota = N && bImp === -Infinity ? -Infinity : ((pesosR.imp || 0) * bImp + (pesosR.emo || 0) * bEmo + (pesosR.ctx || 0) * ctxMax + (pesosR.rec || 0) / (1 + idade / 10) + (pesosR.pend || 0) * bPend) * (0.5 + 0.5 * acc);
         if (cota + 1e-3 < topoParcial[topoParcial.length - 1].R) continue;
       }
       const novos = r.length; for (let p = Math.min(lista.length, (b + 1) * TAM_BLOCO) - 1; p >= b * TAM_BLOCO; p--) add(lista[p]);
@@ -176,7 +207,7 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
     // não conta aqui (o peso dela vai para a similaridade); para consultas do personagem, vale a fórmula padrão
     const r = recuperar(dono, { ...contexto, minIdade: 3 }, { limite: 8, pesos: PESOS_LEMBRANCA }).filter((x) => !lembrados.has(x.ep.idx) && x.ep.importancia >= 0.45 && x.comp.sim >= 0.2);
     if (!r.length || r[0].R < 0.35) return null;
-    const e = eps[r[0].ep.idx]; lembrados.add(e.idx); e.revisoes++; const B = blocos.get(e.dono)?.[Math.floor(e.pos / TAM_BLOCO)]; if (B) B.acc = Math.max(B.acc, numAcc(e)); // a revisão aumenta a cota do bloco
+    const e = eps[r[0].ep.idx]; lembrados.add(e.idx); e.revisoes++; const B = blocos.get(e.dono)?.[Math.floor(e.pos / TAM_BLOCO)]; if (B) { B.acc = Math.max(B.acc, numAcc(e)); if (!e.pendente && B.accN !== undefined) B.accN = Math.max(B.accN, numAcc(e)); } // a revisão aumenta a cota do bloco
     return { ...completo(e), relevancia: r[0].R, porque: r[0].comp };
   }
 
@@ -254,12 +285,12 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
   return exporEstado({
     gravar, recuperar, lembrancaPara, consolidar, buscarResumos, conhecimento, camadas, acessibilidade, arquivado,
     definirTrabalho(t) { Object.assign(trabalho, t); },
-    get episodios() { return eps; }, get resumos() { return resumos; },
+    get episodios() { return eps; }, blocosFrios: () => ({ blocos: BFR.size, toques: ESTB.toques, leituras: ESTB.leituras, lidosNaUltimaConsulta: ESTB.ultimaConsulta.size }), get resumos() { return resumos; },
     esfriar, episodio: (i) => { if (eps[i]?.seg) hidratar(eps[i].dono); return eps[i] ? completo(eps[i]) : null; },
     compactar(ateCap) { let n = 0; while (n < resumos.length - 12 && resumos[n].cap <= ateCap) n++; // os 12 últimos ficam (o resumo da obra os mostra)
       resumosFora += n; return resumos.splice(0, n); }, // v4.4 · BUG-031
     exportar() { const cap = trabalho.cap; return { episodios: eps.length, porPersonagem: Object.fromEntries([...porDono.entries()].map(([k, v]) => [k, v.length])), arquivados: eps.filter((e) => arquivado(e, cap)).length, lembrancas: lembrados.size, lembrancasAntigas: [...lembrados].filter((i) => cap - eps[i].cap >= 10).length, resumos: resumosFora + resumos.length, pesos }; },
-  }, { eps, porDono, df, resumos, trabalho, lembrados, AGG, indice, blocos, pendentesDe, SEG }, { somaLen: [() => somaLen, (x) => { somaLen = x; }], lidosAgg: [() => lidosAgg, (x) => { lidosAgg = x; }], resumosFora: [() => resumosFora, (x) => { resumosFora = x; }], frioAte: [() => frioAte, (x) => { frioAte = x; }] });
+  }, { eps, porDono, df, resumos, trabalho, lembrados, AGG, indice, blocos, pendentesDe, SEG, BFR }, { blocosFrios: [() => BFR.size, () => reinstalarBlocos()], somaLen: [() => somaLen, (x) => { somaLen = x; }], lidosAgg: [() => lidosAgg, (x) => { lidosAgg = x; }], resumosFora: [() => resumosFora, (x) => { resumosFora = x; }], frioAte: [() => frioAte, (x) => { frioAte = x; }] });
 }
 
 // ───────── persistência (18) ─────────

@@ -7,8 +7,8 @@ Gerada por `tools/desenvolvimento/inventario.mjs` e `gerar-relatorios.mjs`.
 | Indicador | Auditoria anterior | Agora |
 |---|---:|---:|
 | Módulos JavaScript | — | 82 |
-| Linhas dos módulos | 16.650 | 19.056 |
-| Tamanho de obra.js | 175 KB | 206.5 KB |
+| Linhas dos módulos | 16.650 | 19.126 |
+| Tamanho de obra.js | 175 KB | 206.7 KB |
 | Módulos no caminho da geração (alcançáveis de obra.js) | — | 49 |
 
 Módulos fora do caminho da geração (usados pela análise de texto do site, pela API ou sem uso): analiseobra.js, armazenamento.js, biblioteca.js, camadas.js, casar.js, catalogo.js, classes.js, combinacoes.js, conjugar.js, continuidade.js, contratos.js, correferencia.js, detectores/index.js, emocoes.js, entidades.js, estrutura.js, eventos.js, index.js, inferencia.js, intencoes.js, leitorseres.js, lexico-grande.js, lexico.js, observabilidade.js, personagens.js, preprocessar.js, re.js, registro.js, schema.js, segmentar.js, sentido.js, sugestoes.js, taxonomia3.js.
@@ -17,21 +17,21 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 
 | Módulo | Linhas | KB | Exportações | Importado por | Na geração | Responsabilidade declarada |
 |---|---:|---:|---:|---:|---|---|
-| obra.js | 1558 | 206.5 | 6 | 3 | sim | Motor narrativo — v1.6 · A obra: capítulos longos escritos pelo próprio algoritmo (sem IA na prosa). |
+| obra.js | 1558 | 206.7 | 6 | 3 | sim | Motor narrativo — v1.6 · A obra: capítulos longos escritos pelo próprio algoritmo (sem IA na prosa). |
 | camadas.js | 1519 | 105.4 | 12 | 2 | não | Norma C · reconhecimento das 5 camadas da narrativa. |
 | prosa.js | 901 | 61 | 27 | 6 | sim | Motor narrativo — v1.7 · Gramática de frase (prosa composicional). |
 | escritor.js | 818 | 60.9 | 18 | 3 | sim | Escritor determinístico: da ficha à história. |
 | index.js | 775 | 42 | 8 | 0 | não | T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional. |
 | lexico-grande.js | 675 | 35.5 | 27 | 10 | não | Léxico grande: mais de 300 mil verbetes do português com classe gramatical e categoria de sentido. |
+| mundo.js | 545 | 49.2 | 14 | 4 | sim | Motor narrativo — v2.1 · O mundo como banco de dados (Parte 25). |
 | agentes.js | 511 | 44.1 | 7 | 4 | sim | Fase 4 · agentes (seções 19–26 da especificação v4). |
 | eventos.js | 509 | 29.3 | 3 | 1 | não | E1–E9 · Acontecimentos (eventos) da história. |
-| mundo.js | 507 | 44.9 | 14 | 4 | sim | Motor narrativo — v2.1 · O mundo como banco de dados (Parte 25). |
 | biblioteca.js | 475 | 32.9 | 2 | 3 | não | L1–L9 · Biblioteca de palavras por função e subtipo. |
 | camadas-dados.js | 436 | 38.6 | 30 | 4 | sim | Norma C · tabelas das 5 camadas da narrativa. |
 | nucleo.js | 379 | 46.4 | 8 | 7 | sim | Fase 2 da especificação v4 · núcleo semântico. |
 | enredo.js | 373 | 37 | 2 | 4 | sim | Motor narrativo — v1.8 · Enredo por objetivos (piloto Jujutsu). |
+| memoria.js | 361 | 31.8 | 9 | 4 | sim | Fase 3 da especificação v4 · memória hierárquica, recuperação por relevância, consolidação, epistemologia e |
 | afeto.js | 334 | 24.6 | 7 | 3 | sim | Afeto — emoção, humor e temperamento de cada personagem (Parte 23, faixa 159). |
-| memoria.js | 330 | 27.7 | 9 | 4 | sim | Fase 3 da especificação v4 · memória hierárquica, recuperação por relevância, consolidação, epistemologia e |
 | sugestoes.js | 321 | 19 | 3 | 1 | não | Sugestões durante a escrita, por regra (sem IA, instantâneas). |
 | estrutura.js | 294 | 18.5 | 2 | 2 | não | Motor narrativo — v1.4 · Estrutura em níveis: arco ⊃ ato ⊃ sequência ⊃ cena ⊃ beat. |
 | narrativa.js | 287 | 25.3 | 9 | 4 | sim | Fase 5 · inteligência narrativa (seções 27, 29, 32–35 e 57 da especificação v4). |
@@ -48,8 +48,8 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | rede.js | 195 | 14.7 | 2 | 3 | sim | Parte 28 · a rede: a camada 1 (operações narrativas) dentro do gerador. |
 | classes.js | 188 | 13.9 | 3 | 3 | não | Classes de palavras e papel semântico de cada palavra na narração. |
 | segmentar.js | 187 | 6.3 | 3 | 2 | não | T5 · Divide o texto em parágrafos e frases, guardando as posições no texto original. |
+| serializacao.js | 186 | 16.9 | 10 | 23 | sim | Motor narrativo — v4.3 · Serialização de grafos de estado (P02-D, BUG-030). |
 | personagens.js | 185 | 11.8 | 1 | 1 | não | Identificação de personagens. |
-| serializacao.js | 185 | 16.7 | 10 | 23 | sim | Motor narrativo — v4.3 · Serialização de grafos de estado (P02-D, BUG-030). |
 | qualidade.js | 179 | 9.2 | 8 | 5 | sim | Qualidade do texto (v1.7): medidas objetivas comparadas a uma faixa de prosa humana. |
 | causal.js | 173 | 16.8 | 2 | 3 | sim | Fase 5 · grafo causal e consequências em cascata (seções 30 e 31 da especificação v4). |
 | emocoes.js | 167 | 13.5 | 2 | 2 | não | Leitor de emoções, motivos, gatilhos, oposição, obstáculos e necessidade em QUALQUER texto (Parte 23, faixa 161). |

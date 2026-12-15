@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.19.0';
+export const VERSAO_CHECKPOINT = '4.20.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario } from './pacotes.js';
 import { criarAplicador } from './aprendizado.js';
@@ -53,7 +53,7 @@ import { VERBOS as VERBOS_PROSA, GESTOS as GESTOS_PROSA } from './prosa.js';
 import { resolver as resolverClasse } from './seres.js';
 import { criarRelogio, distancia, MOMENTOS } from './tempo.js';
 import { sorteAlvo, arcoEmocional, valorEmocional, arcoDosDesfechos, FORMAS } from './arcos.js';
-import { criarProsa, nomesDoAmbiente, QUANDO as QUANDO2, MODO as MODO2, VIDA_ANTERIOR as VIDA2 } from './prosa.js';
+import { criarProsa, nomesDoAmbiente, NOMES as NOMES_PROSA, QUANDO as QUANDO2, MODO as MODO2, VIDA_ANTERIOR as VIDA2 } from './prosa.js';
 import { criarAfeto, EMOCOES, POSITIVAS as POS_EMO, NEGATIVAS as NEG_EMO } from './afeto.js';
 import { criarMotivos } from './motivos.js';
 import { criarObstaculos } from './obstaculos.js';
@@ -357,7 +357,7 @@ export function* gerarObra(opcoes = {}) {
   // com janela de memória e sem frio dado, um frio em memória mantém o mesmo comportamento (sem economia)
   const FRIO = opcoes.frio || (LIM.historicoEmMemoria ? criarFrio() : null);
   const NUC = criarNucleo({ universo: U.nome, personagens: P, frio: opcoes.experimento?.entidadesForaQuentes ? null : FRIO });
-  const MEM = criarMemoria({ nucleo: NUC, frio: FRIO, normalizacaoFixa: opcoes.experimento?.normalizacaoMaximo ? null : (opcoes.experimento?.normalizacaoFixa ?? 0.062), consultaSemContexto: !!opcoes.experimento?.consultaSemContexto }); // v4.16 · BUG-031-09: escala fixa por padrão (A/B: melhor nas 3 amostras) // Fase 3: memória hierárquica sobre o histórico do núcleo
+  const MEM = criarMemoria({ nucleo: NUC, frio: FRIO, normalizacaoFixa: opcoes.experimento?.normalizacaoMaximo ? null : (opcoes.experimento?.normalizacaoFixa ?? 0.062), consultaSemContexto: !!opcoes.experimento?.consultaSemContexto, blocosFrios: !opcoes.experimento?.blocosQuentes }); // v4.16 · BUG-031-09: escala fixa por padrão (A/B: melhor nas 3 amostras) // Fase 3: memória hierárquica sobre o histórico do núcleo
   // Fase 4: agentes BDI (necessidades, personalidade, GOAP, teoria da mente, relações em 18 dimensões, simulação fora de cena)
   const SIMULADOS = LIM.agentesDetalhados >= 99 ? null : ['A', 'A2', 'X', 'M', 'B', 'B2', ...Object.keys(P)].filter((k, i, a) => k !== 'G' && P[k] && a.indexOf(k) === i).slice(0, LIM.agentesDetalhados);
   const AG = criarAgentes({ P, nucleo: NUC, semente: `${opcoes.semente ?? ''}|${U.nome}`, simulados: SIMULADOS, fatorPlanejamento: LIM.fatorPlanejamento, limiteCacheGOAP: opcoes.experimento?.limiteCacheGOAP ?? 512 });
@@ -588,7 +588,7 @@ export function* gerarObra(opcoes = {}) {
   const G = criarProsa(rnd, escolher, { sentimento: () => AF.sentimentoAtual('G'), corpo: () => AF.corpoAtual('G'), humor: () => AF.valencia('G'),
     ordenarObjetos: SEM_LING ? null : (v, cand) => ordenarPorColocacao(v, cand), escolheuObjeto: (v, n) => { const k = colocacao(v, n.s).classe; LING.colocacoes[k] = (LING.colocacoes[k] || 0) + 1; } });
   // Parte 25: o mundo como banco de dados — inventário persistente, requisitos, eventos, memória, exposição
-  const MW = criarMundo({ lembrancasDoMundo: !!opcoes.experimento?.memoriaAntiga, posseDe: opcoes.experimento?.posseAntiga || opcoes.experimento?.semNucleo ? null : (i) => NUC.posseDeInstancia(i), /* v4.8 · BUG-032: a posse é do núcleo */ frio: FRIO, U, rnd: RNG('mundo'), NOMES: null, nomesDe: nomesDoAmbiente, P, genero: opcoes.genero || U.genero || 'realista', ...(opcoes.experimento?.capInv ? { capInv: opcoes.experimento.capInv } : {}), ...(opcoes.experimento?.limiteCap ? { limiteCap: opcoes.experimento.limiteCap } : {}) });
+  const MW = criarMundo({ lembrancasDoMundo: !!opcoes.experimento?.memoriaAntiga, inventarioFrio: !opcoes.experimento?.inventarioQuente, posseDe: opcoes.experimento?.posseAntiga || opcoes.experimento?.semNucleo ? null : (i) => NUC.posseDeInstancia(i), /* v4.8 · BUG-032: a posse é do núcleo */ frio: FRIO, U, rnd: RNG('mundo'), NOMES: NOMES_PROSA, nomesDe: nomesDoAmbiente, P, genero: opcoes.genero || U.genero || 'realista', ...(opcoes.experimento?.capInv ? { capInv: opcoes.experimento.capInv } : {}), ...(opcoes.experimento?.limiteCap ? { limiteCap: opcoes.experimento.limiteCap } : {}) });
   const EXP = opcoes.experimento || {};
   sitRef = MW.sit;
   // Parte 27: relógio da história, presença, consequências agendadas, mentiras, prenúncios
@@ -1072,7 +1072,7 @@ export function* gerarObra(opcoes = {}) {
       MW.entrar(lugar, { tipoCena: tipo, presentes: ['G'], cap: c + 1 });
       NUC.definirInstante({ cap: c + 1, cena: k, dia: REL.dia, m: REL.m }); sincObjetivos(E.O); MEM.definirTrabalho({ cap: c + 1, cena: k, lugar: lugar.nome, presentes: ['G'], tema: tipo }); ctx.evMover = emitir('mover', { agente: 'G', local: lugar.nome }, { intencao: 'cena de ' + tipo });
       // objetos da cena: 3 a 4 coisas do inventário do lugar que vão voltar ao longo dela
-      const cands = G.nomesDe(lugar.amb, ['peq', 'fixo', 'nat']).filter((n) => EXP.propsLivres || MW.lugares.get(lugar.nome)?.inv.has(n.s));
+      const cands = G.nomesDe(lugar.amb, ['peq', 'fixo', 'nat']).filter((n) => EXP.propsLivres || (MW.lugares.get(lugar.nome)?.inv.has(n.s) || !!MW.lugares.get(lugar.nome)?.frioInv?.ordem.includes(n.s)));
       ctx.fatoAtual = null; ctx.donos ||= {}; ctx.props = []; for (let i = 0; i < 4 && cands.length; i++) { const n = escolher(cands, 'props' + lugar.nome); if (!ctx.props.includes(n.s)) ctx.props.push(n.s); }
       ctx.topico = null;
       // T2/T3: a transição sai do relógio (nunca volta no tempo sem dizer que o dia virou); viajar longe gasta tempo

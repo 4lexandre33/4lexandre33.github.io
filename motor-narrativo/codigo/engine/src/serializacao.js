@@ -38,9 +38,10 @@ export function codificar(raiz, { pinos = new Map(), estaticos = new Map(), clas
   };
   contar(raiz);
   const tabS = []; const idxS = new Map(); for (const [t, q] of textos) if (q > 1) { idxS.set(t, tabS.length); tabS.push(t); }
-  const simples = (x) => x && typeof x === 'object' && Object.getPrototypeOf(x) === Object.prototype && vezes.get(x) === 1 && !pinos.has(x) && !estaticos.has(x) && !x[REF] && !temAcessor(x);
+  const simples = (x) => x && typeof x === 'object' && Object.getPrototypeOf(x) === Object.prototype && vezes.get(x) === 1 && !pinos.has(x) && !estaticos.has(x) && !x[REF];
+  const chavesDados = (x) => (temAcessor(x) ? Object.keys(x).filter((k) => !Object.getOwnPropertyDescriptor(x, k).get) : Object.keys(x)); // acessor não entra (como no objeto avulso)
   // tabela: cada linha começa pelo número do esquema (a lista de chaves, na ordem original do objeto)
-  const tabela = (v) => { if (v.length < 3) return null; const esq = [], porSig = new Map(); const ix = []; for (const x of v) { if (!simples(x)) return null; const ks = Object.keys(x); const sig = ks.join('\u0000'); let i = porSig.get(sig); if (i == null) { i = esq.length; esq.push(ks); porSig.set(sig, i); if (esq.length > Math.max(4, v.length / 4)) return null; } ix.push(i); } return { esq, ix }; };
+  const tabela = (v) => { if (v.length < 3) return null; const esq = [], porSig = new Map(); const ix = []; for (const x of v) { if (!simples(x)) return null; const ks = chavesDados(x); const sig = ks.join('\u0000'); let i = porSig.get(sig); if (i == null) { i = esq.length; esq.push(ks); porSig.set(sig, i); if (esq.length > Math.max(4, v.length / 4)) return null; } ix.push(i); } return { esq, ix }; };
   const ids = new Map(); let n = 0; const nomeClasse = new Map(Object.entries(classes).map(([k, C]) => [C.prototype, k]));
   const cod = (v, caminho) => {
     if (v === undefined) return { $u: 1 };

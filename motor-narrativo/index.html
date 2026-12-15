@@ -921,14 +921,15 @@ var MotorNarrativo = (() => {
       idxS.set(t2, tabS.length);
       tabS.push(t2);
     }
-    const simples = (x) => x && typeof x === "object" && Object.getPrototypeOf(x) === Object.prototype && vezes.get(x) === 1 && !pinos.has(x) && !estaticos.has(x) && !x[REF] && !temAcessor(x);
+    const simples = (x) => x && typeof x === "object" && Object.getPrototypeOf(x) === Object.prototype && vezes.get(x) === 1 && !pinos.has(x) && !estaticos.has(x) && !x[REF];
+    const chavesDados = (x) => temAcessor(x) ? Object.keys(x).filter((k) => !Object.getOwnPropertyDescriptor(x, k).get) : Object.keys(x);
     const tabela = (v) => {
       if (v.length < 3) return null;
       const esq = [], porSig = /* @__PURE__ */ new Map();
       const ix = [];
       for (const x of v) {
         if (!simples(x)) return null;
-        const ks = Object.keys(x);
+        const ks = chavesDados(x);
         const sig = ks.join("\0");
         let i = porSig.get(sig);
         if (i == null) {
@@ -2989,7 +2990,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.19.0";
+  var VERSAO = "4.20.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -13040,7 +13041,7 @@ N11.extincao 0.5: sumir desaparecer
         return f.paralela ? "focalizar" : "representar";
     }
   }
-  function criarMundo({ U, rnd, NOMES: NOMES2, nomesDe, P: P3, capInv = 999, inicial = 14, limiteCap = 999, genero = "realista", orcamentoExcecoes = 3, frio = null, posseDe = null, lembrancasDoMundo = true }) {
+  function criarMundo({ U, rnd, NOMES: NOMES2, nomesDe, P: P3, capInv = 999, inicial = 14, limiteCap = 999, genero = "realista", orcamentoExcecoes = 3, frio = null, posseDe = null, lembrancasDoMundo = true, inventarioFrio = true, capitulosParaEsfriarLugar = 6 }) {
     const donoDe = (i) => posseDe ? posseDe(i) : i.dono;
     const lugares = /* @__PURE__ */ new Map();
     const sit = { lugar: null, hora: "manha", clima: "seco", cap: 0, tipoCena: null, presentes: ["G"], pistas: [], aberto: false };
@@ -13053,7 +13054,7 @@ N11.extincao 0.5: sumir desaparecer
     const ZONAS = ["perto da porta", "junto à parede", "no meio", "num canto", "perto da janela", "ao fundo"];
     const CAP_INV = capInv;
     function lugarDe(L3) {
-      let x = lugares.get(L3.nome);
+      let x = aquecerLugar(lugares.get(L3.nome));
       if (!x) {
         x = { nome: L3.nome, curto: L3.curto, amb: L3.amb, tracos: L3.tracos || [], inv: /* @__PURE__ */ new Map(), visitas: 0, aberto: (L3.tracos || []).includes("aberto") || L3.amb.some((a) => ["jardim", "mato", "campo", "rua"].includes(a)) };
         lugares.set(L3.nome, x);
@@ -13079,10 +13080,119 @@ N11.extincao 0.5: sumir desaparecer
       }
       return i;
     }
-    const L0 = () => sit.lugar ? lugares.get(sit.lugar) : null;
+    const L0 = () => sit.lugar ? aquecerLugar(lugares.get(sit.lugar)) : null;
+    let idxNome = null;
+    const indiceNome = (n) => {
+      if (!idxNome) {
+        idxNome = /* @__PURE__ */ new Map();
+        (NOMES2 || []).forEach((x, k) => {
+          if (!idxNome.has(x)) idxNome.set(x, k);
+        });
+      }
+      return idxNome.get(n);
+    };
+    const fria = (i) => !i.plantado && !i.dono && !donoDe(i) && !conhecida?.(i) && indiceNome(i.n) != null && i.R && !Object.getOwnPropertyDescriptor(i, "n")?.get;
+    function codItem(i) {
+      const { n, R: R2, estado: estado2, ...resto } = i;
+      const ord = Object.keys(i);
+      const est = {};
+      const ordE = Object.keys(estado2 || {});
+      for (const k of ordE) {
+        const d = Object.getOwnPropertyDescriptor(estado2, k);
+        if (!d.get) est[k] = estado2[k];
+      }
+      return { ni: indiceNome(n), ord, ordE, c: codificar({ resto, est }) };
+    }
+    function decItem(r) {
+      const { resto, est } = decodificar(r.c);
+      const i = {};
+      for (const k of r.ord) {
+        if (k === "n") i.n = NOMES2[r.ni];
+        else if (k === "R") i.R = resolver(resto.classe);
+        else if (k === "estado") i.estado = {};
+        else i[k] = resto[k];
+      }
+      const e = i.estado;
+      for (const k of r.ordE) {
+        if (CAMPOS_VISTA.includes(k)) e[k] = void 0;
+        else e[k] = est[k];
+      }
+      for (const k of CAMPOS_VISTA) if ("_" + k in est) e["_" + k] = est["_" + k];
+      vistaCoisaEmOrdem(i, r.ordE);
+      return i;
+    }
+    function vistaCoisaEmOrdem(i, ordE) {
+      const est = i.estado;
+      const vals = {};
+      for (const k of ordE) vals[k] = Object.getOwnPropertyDescriptor(est, k);
+      for (const k of Object.keys(est)) delete est[k];
+      for (const k of ordE) {
+        if (CAMPOS_VISTA.includes(k)) Object.defineProperty(est, k, { enumerable: true, configurable: true, get: () => {
+          const n = estadoNucleo?.(i, k);
+          return n === void 0 ? est["_" + k] : n === null ? void 0 : n;
+        }, set: (v) => {
+          if (!estadoNucleo || !conhecida?.(i)) {
+            est["_" + k] = v;
+            return;
+          }
+          const n = estadoNucleo(i, k);
+          const atual = n === void 0 ? est["_" + k] : n === null ? void 0 : n;
+          if (atual !== v) aoEstado?.(i, k, v);
+        } });
+        else Object.defineProperty(est, k, vals[k]);
+      }
+    }
+    function esfriarLugar(x) {
+      const frios = [...x.inv].filter(([, i]) => fria(i));
+      if (!frios.length) return 0;
+      const ordem = [...x.inv.keys(), ...x.frioInv?.ordem.filter((k) => !x.inv.has(k)) || []];
+      const rec = x.frioInv ? frio.ler("inv", x.nome) : {};
+      for (const [k, i] of frios) {
+        rec[k] = codItem(i);
+        x.inv.delete(k);
+      }
+      frio.gravar("inv", x.nome, rec);
+      x.frioInv = { ordem, capLuz: sit.capLuz };
+      return frios.length;
+    }
+    function itensFrios(x) {
+      const rec = frio.ler("inv", x.nome) || {};
+      const m = /* @__PURE__ */ new Map();
+      for (const k of x.frioInv.ordem) if (rec[k]) m.set(k, decItem(rec[k]));
+      return m;
+    }
+    function aquecerLugar(x) {
+      if (!x?.frioInv) return x;
+      const voltam = itensFrios(x);
+      const quentes = new Map(x.inv);
+      x.inv.clear();
+      for (const k of x.frioInv.ordem) {
+        const i = quentes.get(k) ?? voltam.get(k);
+        if (!i) continue;
+        if (voltam.get(k) === i && x.frioInv.capLuz !== sit.capLuz && i.tipos.includes("coisa.luz")) i.estado.aceso = void 0;
+        x.inv.set(k, i);
+        quentes.delete(k);
+      }
+      for (const [k, i] of quentes) x.inv.set(k, i);
+      frio.apagar("inv", x.nome);
+      delete x.frioInv;
+      contagem.lugaresAquecidos = (contagem.lugaresAquecidos || 0) + 1;
+      return x;
+    }
+    const inventarioDe = (x) => x.frioInv ? (() => {
+      const voltam = itensFrios(x);
+      const r = [];
+      for (const k of x.frioInv.ordem) {
+        const i = x.inv.get(k) ?? voltam.get(k);
+        if (i) r.push(i);
+      }
+      for (const [k, i] of x.inv) if (!x.frioInv.ordem.includes(k)) r.push(i);
+      return r;
+    })() : [...x.inv.values()];
     function entrar(L3, { tipoCena, presentes = ["G"], cap: cap6, quando } = {}) {
       const Lx = lugarDe(L3);
       Lx.visitas++;
+      Lx.capVisita = cap6 ?? sit.cap;
       sit.cena = (sit.cena || 0) + 1;
       sit.lugar = L3.nome;
       sit.tipoCena = tipoCena;
@@ -13464,16 +13574,19 @@ N11.extincao 0.5: sumir desaparecer
         frio.gravar("linha", ++LINF.blocos, linha.splice(0, nl));
         n++;
       }
+      if (inventarioFrio) {
+        for (const x of lugares.values()) if (x.nome !== sit.lugar && (x.capVisita ?? 0) <= ateCap - capitulosParaEsfriarLugar) n += esfriarLugar(x);
+      }
       for (const m of Object.values(memorias)) for (let i = 0; i < m.length - 60; i++) {
         const e = m[i];
         if (e.fk != null || e.cap > ateCap) continue;
-        const fria = {};
+        const fria2 = {};
         for (const k of Object.keys(e)) if (!MQ.has(k)) {
-          fria[k] = e[k];
+          fria2[k] = e[k];
           delete e[k];
         }
         e.fk = ++memSeq;
-        frio.gravar("mem", e.fk, fria);
+        frio.gravar("mem", e.fk, fria2);
         n++;
       }
       return n;
@@ -13517,7 +13630,7 @@ N11.extincao 0.5: sumir desaparecer
     function onde2(nomeCoisa) {
       const r = [];
       for (const x of lugares.values()) {
-        const i = x.inv.get(nomeCoisa);
+        const i = x.inv.get(nomeCoisa) ?? (x.frioInv?.ordem.includes(nomeCoisa) ? inventarioDe(x).find((y) => y.s === nomeCoisa) : void 0);
         if (i) r.push({ lugar: x.nome, zona: i.zona, dono: donoDe(i) ? P3[donoDe(i)]?.nome || donoDe(i) : null, estado: i.estado });
       }
       return r;
@@ -13525,7 +13638,7 @@ N11.extincao 0.5: sumir desaparecer
     function exportar() {
       return {
         situacao: { lugar: sit.lugar, hora: sit.hora, clima: sit.clima, pistasAbertas: sit.pistas.map((p) => p.p) },
-        lugares: [...lugares.values()].map((x) => ({ nome: x.nome, visitas: x.visitas, aberto: x.aberto, inventario: [...x.inv.values()].map((i) => ({ nome: i.pl ? i.n.p : i.s, singular: i.s, tipos: i.tipos, atributo: i.adjs?.join(", ") || null, zona: i.zona, dono: donoDe(i) ? P3[donoDe(i)]?.nome || donoDe(i) : null, estado: Object.fromEntries(Object.entries(i.estado).filter(([, v]) => v !== void 0)), classe: i.classe, linhagem: i.R?.linhagem, atributos: i.attr ? Object.fromEntries(Object.entries(i.attr).map(([k, v]) => [k, Math.round(v)])) : null, historico: i.historico?.slice(-6), comportamentos: i.R ? Object.keys(i.R.comportamentos) : [], citado: i.vezes, proporciona: Object.keys(affordancesDe(i.n)).slice(0, 8) })) })),
+        lugares: [...lugares.values()].map((x) => ({ nome: x.nome, visitas: x.visitas, aberto: x.aberto, inventario: inventarioDe(x).map((i) => ({ nome: i.pl ? i.n.p : i.s, singular: i.s, tipos: i.tipos, atributo: i.adjs?.join(", ") || null, zona: i.zona, dono: donoDe(i) ? P3[donoDe(i)]?.nome || donoDe(i) : null, estado: Object.fromEntries(Object.entries(i.estado).filter(([, v]) => v !== void 0)), classe: i.classe, linhagem: i.R?.linhagem, atributos: i.attr ? Object.fromEntries(Object.entries(i.attr).map(([k, v]) => [k, Math.round(v)])) : null, historico: i.historico?.slice(-6), comportamentos: i.R ? Object.keys(i.R.comportamentos) : [], citado: i.vezes, proporciona: Object.keys(affordancesDe(i.n)).slice(0, 8) })) })),
         linhaDoTempo: LINF.blocos && frio ? [...Array.from({ length: LINF.blocos }, (_, i) => frio.ler("linha", i + 1)).flat(), ...linha] : linha,
         memorias: Object.fromEntries(Object.entries(memorias).map(([id, m]) => [P3[id]?.nome || id, m.slice(-60)])),
         // exportação mostra os 60 últimos; o total fica em memoriasTotal
@@ -19901,7 +20014,7 @@ N11.extincao 0.5: sumir desaparecer
     }
     return out;
   }
-  function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo = 30, pesos = PESOS_RELEVANCIA, frio = null, normalizacaoFixa = null, consultaSemContexto = false } = {}) {
+  function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo = 30, pesos = PESOS_RELEVANCIA, frio = null, normalizacaoFixa = null, consultaSemContexto = false, blocosFrios = true, capsBlocoFrio = 20 } = {}) {
     const eps = [];
     const porDono = /* @__PURE__ */ new Map();
     const df = /* @__PURE__ */ new Map();
@@ -19920,6 +20033,79 @@ N11.extincao 0.5: sumir desaparecer
     let arqPtr = 0;
     const SEG = { porDono: /* @__PURE__ */ new Map(), seq: 0, consultadoEm: /* @__PURE__ */ new Map() };
     const OCIOSO = 10;
+    const BFR = /* @__PURE__ */ new Map();
+    const cacheBlq = /* @__PURE__ */ new Map();
+    const ESTB = { toques: 0, leituras: 0, ultimaConsulta: /* @__PURE__ */ new Set() };
+    const blq = (k) => {
+      ESTB.toques++;
+      ESTB.ultimaConsulta.add(k);
+      let B = cacheBlq.get(k);
+      if (!B) {
+        ESTB.leituras++;
+        B = frio.ler("blq", k);
+        if (cacheBlq.size >= 8) cacheBlq.delete(cacheBlq.keys().next().value);
+        cacheBlq.set(k, B);
+      }
+      return B;
+    };
+    const instalarStub = (i, k, p, ord) => {
+      const o = {};
+      for (const c of ord) Object.defineProperty(o, c, { enumerable: true, configurable: true, get: () => blq(k)[p][c], set: (v) => {
+        const B = blq(k);
+        B[p][c] = v;
+        frio.gravar("blq", k, B);
+      } });
+      eps[i] = o;
+    };
+    const temAcc = (e) => Object.keys(e).some((c) => Object.getOwnPropertyDescriptor(e, c).get);
+    function congelarBlocos(ateCap) {
+      if (!frio || !blocosFrios) return 0;
+      let n = 0;
+      for (const [dono2, lista5] of porDono) {
+        if (trabalho.cap - (SEG.consultadoEm.get(dono2) ?? -Infinity) >= OCIOSO) continue;
+        for (let b2 = 0; (b2 + 1) * TAM_BLOCO <= lista5.length; b2++) {
+          const k = dono2 + "#" + b2;
+          if (BFR.has(k)) continue;
+          const is = lista5.slice(b2 * TAM_BLOCO, (b2 + 1) * TAM_BLOCO);
+          if (!is.every((i) => i < arqPtr && i < frioAte && !temAcc(eps[i]) && (eps[i].frio || eps[i].arq || eps[i].pendente) && !eps[i].seg && eps[i].cap <= ateCap - capsBlocoFrio)) break;
+          const sch = [], porSig = /* @__PURE__ */ new Map(), ix = [];
+          for (const i of is) {
+            if (eps[i].pendente) {
+              ix.push(-1);
+              continue;
+            }
+            const ord = Object.keys(eps[i]);
+            const sg = ord.join("\0");
+            let q = porSig.get(sg);
+            if (q == null) {
+              q = sch.length;
+              sch.push(ord);
+              porSig.set(sg, q);
+            }
+            ix.push(q);
+          }
+          frio.gravar("blq", k, is.map((i, p) => ix[p] < 0 ? null : { ...eps[i] }));
+          BFR.set(k, { sch, ix });
+          cacheBlq.delete(k);
+          is.forEach((i, p) => {
+            if (ix[p] >= 0) {
+              instalarStub(i, k, p, sch[ix[p]]);
+              n++;
+            }
+          });
+        }
+      }
+      return n;
+    }
+    const reinstalarBlocos = () => {
+      cacheBlq.clear();
+      for (const [k, { sch, ix }] of BFR) {
+        const h = k.lastIndexOf("#");
+        const dono2 = k.slice(0, h), b2 = +k.slice(h + 1);
+        const lista5 = porDono.get(dono2) || [];
+        for (let p = 0; p < ix.length; p++) if (ix[p] >= 0) instalarStub(lista5[b2 * TAM_BLOCO + p], k, p, sch[ix[p]]);
+      }
+    };
     function hidratar(dono2) {
       const ks = SEG.porDono.get(dono2);
       if (!ks?.length || !frio) return;
@@ -19945,7 +20131,7 @@ N11.extincao 0.5: sumir desaparecer
       let n = 0;
       for (const [dono2, lista5] of porDono) {
         if (trabalho.cap - (SEG.consultadoEm.get(dono2) ?? -Infinity) < OCIOSO) continue;
-        const sai = lista5.filter((i) => !eps[i].seg && eps[i].cap <= ateCap && !eps[i].arq);
+        const sai = lista5.filter((i, p) => !BFR.has(dono2 + "#" + Math.floor(p / TAM_BLOCO)) && !eps[i].seg && eps[i].cap <= ateCap && !eps[i].arq);
         if (!sai.length) continue;
         const ix = indice5.get(dono2);
         const post = /* @__PURE__ */ new Map();
@@ -20002,7 +20188,7 @@ N11.extincao 0.5: sumir desaparecer
         frio.gravar("epa", e.idx, full);
         eps[arqPtr] = { dono: e.dono, idx: e.idx, pos: e.pos, cap: e.cap, importancia: e.importancia, emo: e.emo, revisoes: e.revisoes, pendente: false, len: e.len, arq: true };
       }
-      return n + segmentar2(ateCap);
+      return n + segmentar2(ateCap) + congelarBlocos(ateCap);
     }
     const numAcc = (e) => 0.35 + 0.4 * e.importancia + 0.3 * e.emo + 0.1 * e.revisoes;
     function gravar(dono2, ep) {
@@ -20019,8 +20205,13 @@ N11.extincao 0.5: sumir desaparecer
         pw.set(i, (pw.get(i) || 0) + 1);
       }
       const bl = blocos.get(dono2) || blocos.set(dono2, []).get(dono2);
-      if (e.pos % TAM_BLOCO === 0) bl.push({ imp: -Infinity, emo: -Infinity, pend: 0, acc: -Infinity, capMax: -Infinity });
+      if (e.pos % TAM_BLOCO === 0) bl.push({ imp: -Infinity, emo: -Infinity, pend: 0, acc: -Infinity, capMax: -Infinity, impN: -Infinity, emoN: -Infinity, accN: -Infinity });
       const B = bl[bl.length - 1];
+      if (!e.pendente && B.impN !== void 0) {
+        B.impN = Math.max(B.impN, e.importancia);
+        B.emoN = Math.max(B.emoN, e.emo);
+        B.accN = Math.max(B.accN, numAcc(e));
+      }
       B.imp = Math.max(B.imp, e.importancia);
       B.emo = Math.max(B.emo, e.emo);
       B.pend = Math.max(B.pend, e.pendente ? 1 : 0);
@@ -20047,6 +20238,7 @@ N11.extincao 0.5: sumir desaparecer
     }
     function recuperar(dono2, contexto = {}, { limite = 5, pesos: pesosR = pesos, varredura = false } = {}) {
       consultar(dono2);
+      ESTB.ultimaConsulta.clear();
       const cap6 = contexto.cap ?? trabalho.cap;
       const qt = termos((consultaSemContexto ? [contexto.texto, contexto.objetivo] : [contexto.texto, contexto.objetivo, contexto.lugar, ...contexto.presentes || []]).filter(Boolean).join(" "));
       const passa = (e) => cap6 - e.cap >= (contexto.minIdade ?? 0) && (contexto.incluirArquivados || !arquivado(e, cap6));
@@ -20106,12 +20298,15 @@ N11.extincao 0.5: sumir desaparecer
       const podePodar = !varredura && Object.values(pesosR).every((w) => w >= 0);
       const melhor = (x, y) => y.R - x.R || x.ep.idx - y.ep.idx;
       let topoParcial = topK(r, limite, melhor);
+      const ctxMax = (contexto.lugar ? 0.5 : 0) + ((contexto.presentes || []).length ? 0.5 : 0);
       for (let b2 = bl.length - 1; b2 >= 0; b2--) {
         const B = bl[b2];
         if (podePodar && topoParcial.length >= limite) {
           const idade = Math.max(0, cap6 - B.capMax);
-          const acc = Math.min(1, B.acc / (1 + idade / 60));
-          const cota = ((pesosR.imp || 0) * B.imp + (pesosR.emo || 0) * B.emo + (pesosR.ctx || 0) * 1 + (pesosR.rec || 0) / (1 + idade / 10) + (pesosR.pend || 0) * B.pend) * (0.5 + 0.5 * acc);
+          const N = B.impN !== void 0;
+          const bImp = N ? B.impN : B.imp, bEmo = N ? B.emoN : B.emo, bAcc = N ? B.accN : B.acc, bPend = N ? 0 : B.pend;
+          const acc = Math.min(1, bAcc / (1 + idade / 60));
+          const cota = N && bImp === -Infinity ? -Infinity : ((pesosR.imp || 0) * bImp + (pesosR.emo || 0) * bEmo + (pesosR.ctx || 0) * ctxMax + (pesosR.rec || 0) / (1 + idade / 10) + (pesosR.pend || 0) * bPend) * (0.5 + 0.5 * acc);
           if (cota + 1e-3 < topoParcial[topoParcial.length - 1].R) continue;
         }
         const novos = r.length;
@@ -20134,7 +20329,10 @@ N11.extincao 0.5: sumir desaparecer
       lembrados.add(e.idx);
       e.revisoes++;
       const B = blocos.get(e.dono)?.[Math.floor(e.pos / TAM_BLOCO)];
-      if (B) B.acc = Math.max(B.acc, numAcc(e));
+      if (B) {
+        B.acc = Math.max(B.acc, numAcc(e));
+        if (!e.pendente && B.accN !== void 0) B.accN = Math.max(B.accN, numAcc(e));
+      }
       return { ...completo(e), relevancia: r[0].R, porque: r[0].comp };
     }
     function consolidar(cap6) {
@@ -20251,6 +20449,7 @@ N11.extincao 0.5: sumir desaparecer
       get episodios() {
         return eps;
       },
+      blocosFrios: () => ({ blocos: BFR.size, toques: ESTB.toques, leituras: ESTB.leituras, lidosNaUltimaConsulta: ESTB.ultimaConsulta.size }),
       get resumos() {
         return resumos;
       },
@@ -20270,7 +20469,7 @@ N11.extincao 0.5: sumir desaparecer
         const cap6 = trabalho.cap;
         return { episodios: eps.length, porPersonagem: Object.fromEntries([...porDono.entries()].map(([k, v]) => [k, v.length])), arquivados: eps.filter((e) => arquivado(e, cap6)).length, lembrancas: lembrados.size, lembrancasAntigas: [...lembrados].filter((i) => cap6 - eps[i].cap >= 10).length, resumos: resumosFora + resumos.length, pesos };
       }
-    }, { eps, porDono, df, resumos, trabalho, lembrados, AGG, indice: indice5, blocos, pendentesDe, SEG }, { somaLen: [() => somaLen, (x) => {
+    }, { eps, porDono, df, resumos, trabalho, lembrados, AGG, indice: indice5, blocos, pendentesDe, SEG, BFR }, { blocosFrios: [() => BFR.size, () => reinstalarBlocos()], somaLen: [() => somaLen, (x) => {
       somaLen = x;
     }], lidosAgg: [() => lidosAgg, (x) => {
       lidosAgg = x;
@@ -21057,7 +21256,7 @@ N11.extincao 0.5: sumir desaparecer
   var VALIDACAO = { "embaralhar": { "total": 0.875, "antigo": 0 }, "concordancia": { "total": 1, "antigo": 0 }, "duplicar": { "total": 1, "antigo": 1 }, "semResposta": { "total": 1, "antigo": 0.833 }, "inchar": { "total": 1, "antigo": 1 }, "vocabularioRaro": { "total": 0.792, "antigo": 0 } };
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.19.0";
+  var VERSAO_CHECKPOINT = "4.20.0";
   var POS_RX = /(^|[^\p{L}])(sorri\p{L}*|riu|ria|riam|rindo|risada\p{L}*|alegr\p{L}*|feliz\p{L}*|content\p{L}*|aliviad\p{L}*|achou graça|quase riu|satisfeit\p{L}*|animad\p{L}*)(?![\p{L}])/iu;
   var NEG_RX = /(^|[^\p{L}])(chor\p{L}*|lágrima\p{L}*|desesper\p{L}*|trist\p{L}*|apavor\p{L}*|angústia|amargur\p{L}*)(?![\p{L}])/iu;
   var DOR_FERIDO = ["O ombro ainda latejava a cada movimento mais brusco.", "O ferimento repuxava quando ele esquecia e esticava o braço.", "Cada passo lembrava a luta: o corpo ainda não tinha perdoado.", "Doía para respirar fundo, e ele respirava raso de propósito.", "O curativo estava úmido de novo; ele fingiu não perceber."];
@@ -21187,7 +21386,7 @@ N11.extincao 0.5: sumir desaparecer
     }
     const FRIO = opcoes.frio || (LIM.historicoEmMemoria ? criarFrio() : null);
     const NUC = criarNucleo({ universo: U.nome, personagens: P3, frio: opcoes.experimento?.entidadesForaQuentes ? null : FRIO });
-    const MEM = criarMemoria({ nucleo: NUC, frio: FRIO, normalizacaoFixa: opcoes.experimento?.normalizacaoMaximo ? null : opcoes.experimento?.normalizacaoFixa ?? 0.062, consultaSemContexto: !!opcoes.experimento?.consultaSemContexto });
+    const MEM = criarMemoria({ nucleo: NUC, frio: FRIO, normalizacaoFixa: opcoes.experimento?.normalizacaoMaximo ? null : opcoes.experimento?.normalizacaoFixa ?? 0.062, consultaSemContexto: !!opcoes.experimento?.consultaSemContexto, blocosFrios: !opcoes.experimento?.blocosQuentes });
     const SIMULADOS = LIM.agentesDetalhados >= 99 ? null : ["A", "A2", "X", "M", "B", "B2", ...Object.keys(P3)].filter((k, i, a) => k !== "G" && P3[k] && a.indexOf(k) === i).slice(0, LIM.agentesDetalhados);
     const AG2 = criarAgentes({ P: P3, nucleo: NUC, semente: `${opcoes.semente ?? ""}|${U.nome}`, simulados: SIMULADOS, fatorPlanejamento: LIM.fatorPlanejamento, limiteCacheGOAP: opcoes.experimento?.limiteCacheGOAP ?? 512 });
     if (VIAJ?.personalidade && AG2.A.G) {
@@ -21704,12 +21903,13 @@ N11.extincao 0.5: sumir desaparecer
     });
     const MW = criarMundo({
       lembrancasDoMundo: !!opcoes.experimento?.memoriaAntiga,
+      inventarioFrio: !opcoes.experimento?.inventarioQuente,
       posseDe: opcoes.experimento?.posseAntiga || opcoes.experimento?.semNucleo ? null : (i) => NUC.posseDeInstancia(i),
       /* v4.8 · BUG-032: a posse é do núcleo */
       frio: FRIO,
       U,
       rnd: RNG("mundo"),
-      NOMES: null,
+      NOMES,
       nomesDe: nomesDoAmbiente,
       P: P3,
       genero: opcoes.genero || U.genero || "realista",
@@ -22757,7 +22957,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         sincObjetivos(E2.O);
         MEM.definirTrabalho({ cap: c + 1, cena: k, lugar: lugar.nome, presentes: ["G"], tema: tipo });
         ctx.evMover = emitir("mover", { agente: "G", local: lugar.nome }, { intencao: "cena de " + tipo });
-        const cands = G2.nomesDe(lugar.amb, ["peq", "fixo", "nat"]).filter((n) => EXP.propsLivres || MW.lugares.get(lugar.nome)?.inv.has(n.s));
+        const cands = G2.nomesDe(lugar.amb, ["peq", "fixo", "nat"]).filter((n) => EXP.propsLivres || (MW.lugares.get(lugar.nome)?.inv.has(n.s) || !!MW.lugares.get(lugar.nome)?.frioInv?.ordem.includes(n.s)));
         ctx.fatoAtual = null;
         ctx.donos || (ctx.donos = {});
         ctx.props = [];

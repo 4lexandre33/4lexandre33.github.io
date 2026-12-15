@@ -78,7 +78,7 @@ describe('BUG-031-06: crescimento total abaixo de 3 KB por capítulo (300 capít
   }, 600000);
   const d = (k) => ((por[C2][k] || 0) - (por[C1][k] || 0)) / (C2 - C1) / 1000;
   it('(ck[300] − ck[150]) / 150 < 3 KB, com o registro por estrutura', () => {
-    const g = (total[C2] - total[C1]) / (C2 - C1) / 1000; expect(g).toBeLessThan(3); // v4.11: ~13; v4.17: ~6,5; v4.18: 2,90
+    const g = (total[C2] - total[C1]) / (C2 - C1) / 1000; expect(g).toBeLessThan(3); // v4.11: ~13; v4.17: ~6,5; v4.18: 2,90; v4.19: 2,51; v4.20: 2,39
     const reg = Object.keys(por[C2]).map((k) => [k, d(k)]).sort((a, b) => b[1] - a[1]); expect(reg.length).toBeGreaterThan(50);
     expect(reg[0][1]).toBeLessThan(0.5); // nenhuma estrutura sozinha passa de meio KB por capítulo
   });
@@ -113,4 +113,46 @@ describe('v4.18 · retomada depois da troca de geração dos moldes e com o índ
     const hs = []; let ck = null; for (const c of gerarObra({ ...op, checkpointACada: K, aoCheckpoint: (x) => { if (x.meta.capitulo === K) ck = JSON.parse(JSON.stringify(x)); } })) hs.push(hashTexto(c.texto));
     const hr = []; for (const c of gerarObra({ ...op, retomar: ck })) hr.push(hashTexto(c.texto)); expect(hr).toEqual(hs.slice(K));
   }, 600000);
+});
+
+// v4.20 · BUG-031-07 — inventário de lugar fora de cena no frio, de volta na mesma ordem ao voltar
+describe('BUG-031-07: inventário de lugares fora de cena no frio', () => {
+  it('coisas de lugares não visitados há 6 capítulos saem da RAM e a obra (texto, núcleo, mundo, retomada) fica idêntica', () => {
+    const op = { capitulos: 70, semente: 'inv07', palavras: 1000, leve: true, limites: { historicoEmMemoria: 6 }, arquivarHistorico: () => {} };
+    const rodar = (exp) => { const hs = []; let frios = 0, quentes = 0; const it = gerarObra({ ...op, experimento: exp, checkpointACada: 10, aoCheckpoint: (ck) => {
+      const W = ck.dados.$o.G.$o.p.$o.MUNDO.$o.W.$o; const s = JSON.stringify(W.lugares); if (s.includes('frioInv')) frios++; quentes = Math.max(quentes, s.length);
+    } }); let r; while (!(r = it.next()).done) hs.push(hashTexto(r.value.texto)); return { hs, fim: r.value, frios, quentes }; };
+    const a = rodar({ inventarioQuente: true }), b = rodar({});
+    expect(b.hs).toEqual(a.hs);
+    expect(JSON.stringify(b.fim.nucleo)).toBe(JSON.stringify(a.fim.nucleo)); // mesmas entidades e identidades no núcleo
+    const sem = (m) => JSON.stringify({ ...m, contagem: { ...m.contagem, lugaresAquecidos: undefined } });
+    expect(sem(b.fim.mundo)).toBe(sem(a.fim.mundo)); // mesmo inventário, na mesma ordem, com os mesmos estados
+    expect(a.frios).toBe(0); expect(b.frios).toBeGreaterThan(0); expect(b.fim.mundo.contagem.lugaresAquecidos).toBeGreaterThan(0);
+    expect(b.quentes).toBeLessThan(a.quentes);
+  }, 600000);
+});
+
+// v4.20 · BUG-031-09 — blocos frios do protagonista: ficam no frio e só são lidos quando a cota pode entrar no Top-K
+describe('BUG-031-09: blocos antigos de quem está ativo no frio, lidos só pela cota', () => {
+  it('recuperação igual à da memória toda quente e à varredura; consulta sem termo em comum não lê bloco frio', async () => {
+    const { criarMemoria } = await import('../../engine/src/memoria.js'); const { criarFrio } = await import('../../engine/src/frio.js');
+    const mk = (bf) => { const M = criarMemoria({ frio: criarFrio(), normalizacaoFixa: 0.062, blocosFrios: bf, capsBlocoFrio: 20 });
+      for (let c = 1; c <= 200; c++) { M.definirTrabalho({ cap: c }); for (let k = 0; k < 3; k++) M.gravar('G', { cap: c, oque: `treino ${c} ${k} com a espada no pátio ${c % 7}`, lugar: 'pátio', com: ['A'], importancia: 0.3 + (c % 5) / 20, pendente: c % 37 === 0 && k === 0 }); M.recuperar('G', { texto: 'espada', cap: c }); M.esfriar(c - 6); }
+      return M; };
+    const quente = mk(false), fria = mk(true); expect(fria.blocosFrios().blocos).toBeGreaterThanOrEqual(5); expect(quente.blocosFrios().blocos).toBe(0);
+    const q = (M, ctx, v = false) => JSON.stringify(M.recuperar('G', { cap: 200, ...ctx }, { limite: 5, varredura: v }).map((x) => [x.ep.idx, x.R, x.ep.oque]));
+    for (const ctx of [{ texto: 'chuva no telhado' }, { texto: 'treino 150 espada' }, { texto: 'treino 12 0' }, { texto: 'pátio', lugar: 'pátio', presentes: ['A'] }]) {
+      const r = q(fria, ctx); expect(r).toBe(q(quente, ctx)); expect(r).toBe(q(fria, ctx, true));
+    }
+    q(fria, { texto: 'chuva no telhado' }); expect(fria.blocosFrios().lidosNaUltimaConsulta).toBe(0); // nenhum termo em comum e a cota não alcança o K-ésimo
+    q(fria, { texto: 'treino 12 0' }); expect(fria.blocosFrios().lidosNaUltimaConsulta).toBeGreaterThan(0); // termo em comum: o bloco é lido
+  });
+  it('na obra: há blocos frios, a obra é idêntica à com tudo quente e a retomada no meio deles é idêntica', () => {
+    const op = { capitulos: 130, semente: 'b09', palavras: 900, leve: true, limites: { historicoEmMemoria: 6 }, arquivarHistorico: () => {} };
+    const rodar = (exp, extra = {}) => { const hs = []; const it = gerarObra({ ...op, experimento: exp, ...extra }); let r; while (!(r = it.next()).done) hs.push(hashTexto(r.value.texto)); return { hs, fim: r.value }; };
+    let ck = null; const b = rodar({}, { checkpointACada: 120, aoCheckpoint: (x) => { if (x.meta.capitulo === 120) ck = JSON.parse(JSON.stringify(x)); } });
+    const blocos = (ck.dados.$o.MEM.$o.p.$o.BFR.$m || ck.dados.$o.MEM.$o.p.$o.BFR.$L || []).length; expect(blocos).toBeGreaterThan(0);
+    const a = rodar({ blocosQuentes: true }); expect(b.hs).toEqual(a.hs); expect(JSON.stringify(b.fim.memoria)).toBe(JSON.stringify(a.fim.memoria));
+    const hr = []; for (const c of gerarObra({ ...op, retomar: ck })) hr.push(hashTexto(c.texto)); expect(hr).toEqual(b.hs.slice(120));
+  }, 900000);
 });

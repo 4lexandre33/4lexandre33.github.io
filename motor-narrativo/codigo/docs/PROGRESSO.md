@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-14 · v4.20.0 · Especificação mestra v6, incremento 20 (lugares e lembranças antigas no frio)
+
+As coisas de lugares por onde a história não passa há algum tempo, e os blocos antigos das lembranças do protagonista, agora ficam no armazenamento frio e voltam quando são necessários, na mesma ordem. O estado salvo cresce 2,4 KB por capítulo. A obra sai idêntica.
+
 ## 2026-12-14 · v4.19.0 · Especificação mestra v6, incremento 19 (memória dos personagens e capítulos)
 
 O estado salvo cresce 2,5 KB por capítulo em obras longas (era 2,9 na v4.18). Textos que se repetem passam a ser gravados uma vez só, o índice da memória dos personagens ficou menor e os capítulos antigos inteiros vão para o armazenamento frio. A obra e todos os resumos saem iguais.
