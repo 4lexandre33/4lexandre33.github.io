@@ -690,6 +690,11 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.26 · Inversão do fluxo como experimento (especificação mestra v6, incremento 26)
+
+- `experimento.eventoAntes`: o evento da frase é decidido e confirmado antes do texto; `capitulo.elipticos`, `capitulo.coberturaPorCena`.
+- `contradizEvento`, `mencionaEvento`, `coberturaDeEventos` (engine/src/correspondencia.js).
+
 ## v4.25 · Evento antes da frase; estatuto no crítico (especificação mestra v6, incremento 25)
 
 - Evento `iniciar_cena` antes da primeira frase; `frase.ev` e `frase.evOrigem` ('propria' | 'cena').

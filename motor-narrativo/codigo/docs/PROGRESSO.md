@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-15 · v4.26.0 · Especificação mestra v6, incremento 26 (inversão do fluxo, testada)
+
+Construí o modo em que cada ação é decidida e registrada antes de a frase ser escrita, com verificação de que o texto não diz o contrário do que aconteceu. Medido com o mesmo avaliador, ele empata em capítulos curtos e piora a variedade do texto em obras longas, por isso ficou como experimento. A obra padrão sai igual.
+
 ## 2026-12-15 · v4.25.0 · Especificação mestra v6, incremento 25 (o evento vem antes da frase)
 
 Cada cena agora existe no registro do mundo antes de ser escrita, e quase toda frase (95 %) aponta o acontecimento que ela conta. O revisor automático deixou de tratar boato e suposição como fato: "diziam que ele morreu" não impede o personagem de aparecer depois. A obra sai igual.

@@ -775,3 +775,4 @@ export { validarEvento, validarEntidade, validarHistorico, proposicaoDe, validar
 export { CAMADAS_MEMORIA, validarCamada, validarCamadas, conferirCamadas } from './memoria-contratos.js'; // v4.21 · P04-A-01
 export { planejarAEstrela, criarExecutorDeMetas, faltaDaMeta } from './planejador.js'; // v4.23 · P05-B
 export { criarCalendario, criarTempoDoDiscurso, rota as rotaEntreLugares, perceptores, dentroDe, MEIOS, TIPOS_LUGAR } from './espaco-tempo.js'; // v4.24 · P03-E
+export { contradiz as contradizEvento, menciona as mencionaEvento, cobertura as coberturaDeEventos } from './correspondencia.js'; // v4.26 · P03-G-03

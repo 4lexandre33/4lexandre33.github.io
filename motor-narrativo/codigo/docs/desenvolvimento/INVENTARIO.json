@@ -1,11 +1,11 @@
 {
- "gerado": "2026-12-15T12:24:11.222Z",
+ "gerado": "2026-12-15T12:58:17.283Z",
  "totais": {
-  "modulos": 85,
-  "linhas": 19703,
-  "kb": 1672,
-  "obraKB": 209.5,
-  "naGeracao": 50,
+  "modulos": 86,
+  "linhas": 19830,
+  "kb": 1682,
+  "obraKB": 215.5,
+  "naGeracao": 51,
   "foraDaGeracao": [
    "analiseobra.js",
    "armazenamento.js",
@@ -410,6 +410,20 @@
    "naGeracao": false,
    "exposto": true
   },
+  "correspondencia.js": {
+   "linhas": 39,
+   "kb": 2.4,
+   "exportacoes": 3,
+   "imports": [],
+   "importadoPor": [
+    "index.js",
+    "obra.js"
+   ],
+   "responsabilidade": "Motor narrativo — v4.26 · P03-G-03 · correspondência entre texto e eventos.",
+   "mencoesTeste": 1,
+   "naGeracao": true,
+   "exposto": true
+  },
   "criatividade.js": {
    "linhas": 130,
    "kb": 9.8,
@@ -760,8 +774,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 778,
-   "kb": 42.5,
+   "linhas": 779,
+   "kb": 42.6,
    "exportacoes": 8,
    "imports": [
     "intencoes.js",
@@ -857,7 +871,8 @@
     "contratos.js",
     "memoria-contratos.js",
     "planejador.js",
-    "espaco-tempo.js"
+    "espaco-tempo.js",
+    "correspondencia.js"
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
@@ -1091,8 +1106,8 @@
    "exposto": true
   },
   "mundo.js": {
-   "linhas": 545,
-   "kb": 49.2,
+   "linhas": 566,
+   "kb": 50.6,
    "exportacoes": 14,
    "imports": [
     "seres.js",
@@ -1167,8 +1182,8 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 1567,
-   "kb": 209.5,
+   "linhas": 1619,
+   "kb": 215.5,
    "exportacoes": 6,
    "imports": [
     "escritor.js",
@@ -1210,6 +1225,7 @@
     "seres.js",
     "tempo.js",
     "arcos.js",
+    "correspondencia.js",
     "prosa.js",
     "afeto.js",
     "motivos.js",
@@ -1351,9 +1367,9 @@
    "exposto": true
   },
   "prosa.js": {
-   "linhas": 901,
-   "kb": 61,
-   "exportacoes": 27,
+   "linhas": 915,
+   "kb": 62,
+   "exportacoes": 29,
    "imports": [
     "serializacao.js",
     "seres.js"

@@ -658,8 +658,8 @@ export function contrair(t) {
  * Cria a gramática ligada a um gerador e a uma memória de escolhas.
  * @param rnd gerador determinístico; @param escolher (lista, chave) → item (LRU da obra)
  */
-const PEGA = new Set(['pegar', 'segurar', 'guardar', 'apertar', 'recolher', 'esconder', 'erguer', 'girar', 'equilibrar', 'virar', 'arrastar', 'sacudir']);
-const SOLTA = new Set(['largar', 'devolver', 'espalhar', 'chutar']);
+export const PEGA = new Set(['pegar', 'segurar', 'guardar', 'apertar', 'recolher', 'esconder', 'erguer', 'girar', 'equilibrar', 'virar', 'arrastar', 'sacudir']);
+export const SOLTA = new Set(['largar', 'devolver', 'espalhar', 'chutar']);
 import { adjetivoCabe, AJUSTE_POR_ADJ } from './seres.js';
 // atributos que não podem valer juntos para a mesma coisa
 const CONFLITOS_ADJ = [
@@ -700,22 +700,36 @@ export function criarProsa(rnd, escolher, hooks = {}) {
   /** Verbo de ação com objeto compatível com o lugar. */
   function vp(amb, tempo = 'pp', classes = null, props = null) {
     for (let k = 0; k < 10; k++) {
-      const v = um(VERBOS, 'vb' + tempo);
-      const cand = nomesDe(amb, v.cl).filter((n) => !classes || classes.some((c) => n.cl.includes(c)));
-      if (!cand.length) continue;
-      // posse: o que está na mão de outro não se usa (continuidade de objetos)
       const donos = POSSE.donos, quem = POSSE.quem;
-      if (donos && quem) { for (let i = cand.length - 1; i >= 0; i--) if (donos[cand[i].s] && donos[cand[i].s] !== quem) cand.splice(i, 1); if (!cand.length) continue; }
-      // objetos da cena (props) primeiro: a cena tem coisas que voltam
-      const daCena = props ? cand.filter((n) => props.includes(n.s)) : [];
-      if (props && !daCena.length && k < 6) continue;
-      const n = daCena.length && chance(0.8) ? um(daCena, 'prop') : um(hooks.ordenarObjetos ? hooks.ordenarObjetos(v.inf, cand) : cand, 'obj' + v.inf); hooks.escolheuObjeto?.(v.inf, n);
-      const i = I(n, n.cl.includes('peq') ? chance(0.15) : chance(0.1));
+      // v4.26 · P03-G-01: a ação já planejada para esta frase (evento confirmado no núcleo antes do texto) é a que se realiza
+      const plano = hooks.acaoDoSlot?.(quem);
+      let v, n, i, planejouAgora = false;
+      if (plano) {
+        ({ v, n, i } = plano);
+        // a ação é a mesma (operador e objeto), a forma de dizer pode variar: outro verbo do mesmo operador que caiba no objeto
+        if (hooks.operadorDoVerbo) { const op = hooks.operadorDoVerbo(v.inf); const alt = VERBOS.filter((x) => hooks.operadorDoVerbo(x.inf) === op && x.cl.some((c) => n.cl.includes(c))); if (alt.length > 1) v = um(alt, 'vbplano' + op); }
+      }
+      else {
+        v = um(VERBOS, 'vb' + tempo);
+        const cand = nomesDe(amb, v.cl).filter((x) => !classes || classes.some((c) => x.cl.includes(c)));
+        if (!cand.length) continue;
+        // posse: o que está na mão de outro não se usa (continuidade de objetos)
+        if (donos && quem) { for (let j = cand.length - 1; j >= 0; j--) if (donos[cand[j].s] && donos[cand[j].s] !== quem) cand.splice(j, 1); if (!cand.length) continue; }
+        // objetos da cena (props) primeiro: a cena tem coisas que voltam
+        const daCena = props ? cand.filter((x) => props.includes(x.s)) : [];
+        if (props && !daCena.length && k < 6) continue;
+        n = daCena.length && chance(0.8) ? um(daCena, 'prop') : um(hooks.ordenarObjetos ? hooks.ordenarObjetos(v.inf, cand) : cand, 'obj' + v.inf); hooks.escolheuObjeto?.(v.inf, n);
+        i = I(n, n.cl.includes('peq') ? chance(0.15) : chance(0.1));
+        if (hooks.planejarAcao) { const r = hooks.planejarAcao(v, n, i, quem); if (r === false) continue; if (r === true) { planejouAgora = true; if (donos && quem) { if (PEGA.has(v.inf)) donos[n.s] = quem; else if (SOLTA.has(v.inf)) delete donos[n.s]; } } }
+      }
       const pl = i ? i.pl : (n.cl.includes('peq') ? chance(0.15) : chance(0.1));
       const obj = sn(n, { def: chance(0.75), pl, i });
       const verbo = conj(v.inf, tempo) + (v.meio ? ' ' + v.meio : '');
-      if (donos && quem) { const antes = donos[n.s]; if (PEGA.has(v.inf)) donos[n.s] = quem; else if (SOLTA.has(v.inf)) delete donos[n.s]; MUNDO.W?.registrarDesfazer?.(() => { if (antes === undefined) delete donos[n.s]; else donos[n.s] = antes; }); }
-      if (i && MUNDO.W) MUNDO.W.efeitoVerbo(v.inf, i, quem);
+      const planejada = plano || planejouAgora;
+      if (!planejada) {
+        if (donos && quem) { const antes = donos[n.s]; if (PEGA.has(v.inf)) donos[n.s] = quem; else if (SOLTA.has(v.inf)) delete donos[n.s]; MUNDO.W?.registrarDesfazer?.(() => { if (antes === undefined) delete donos[n.s]; else donos[n.s] = antes; }); }
+        if (i && MUNDO.W) MUNDO.W.efeitoVerbo(v.inf, i, quem);
+      }
       const resto = v.restos ? um(v.restos, 'resto' + v.inf) : v.resto;
       return { texto: `${v.se ? 'se ' : ''}${verbo} ${obj}${resto ? ' ' + resto : ''}`, nome: n, verbo: v.inf, partes: { inf: v.inf, meio: v.meio, se: v.se, obj, resto } };
     }

@@ -133,10 +133,10 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P03-F-03 | justificativa, premissas e dependências em cada inferência | P0 | 2 | concluida | P03-A, P03-D, P03-F-01 | tests/integracao/inferencia.test.js › justificativa, premissas e dependências em cada inferência |
 | P03-F-04 | manutenção de verdade: retirar premissa retira conclusões | P0 | 3 | concluida | P03-A, P03-D, P03-F-03 | tests/integracao/inferencia.test.js › manutenção de verdade: retirar premissa retira conclusões |
 | P03-F-05 | distinção fato confirmado, inferência, hipótese e possibilidade | P0 | 2 | concluida | P03-A, P03-D, P03-F-03 | tests/integracao/inferencia.test.js › distinção fato confirmado, inferência, hipótese e possibilidade; tests/integracao/inferencia.test.js › cada proposição da frase tem estatuto: fato, inferência, hipótese ou possibilidade; tests/integracao/inferencia.test.js › o crítico consulta o motor de inferência: o estatuto da proposição nele vence o da frase |
-| P03-G-01 | cena planejada como eventos antes de qualquer frase | P0 | 5 | pendente | P03-C, P03-D, P03-E, P03-F | — |
-| P03-G-02 | realização textual a partir dos eventos planejados | P0 | 5 | pendente | P03-C, P03-D, P03-E, P03-F, P03-G-01 | — |
-| P03-G-03 | verificação de correspondência texto × eventos | P0 | 3 | pendente | P03-C, P03-D, P03-E, P03-F, P03-G-02 | — |
-| P03-G-04 | A/B da inversão contra o fluxo atual | P0 | 2 | pendente | P03-C, P03-D, P03-E, P03-F, P03-G-03 | — |
+| P03-G-01 | cena planejada como eventos antes de qualquer frase | P0 | 5 | implementada | P03-C, P03-D, P03-E, P03-F | tests/integracao/inversao-fluxo.test.js › nenhuma frase gera evento novo: todo evento apontado vem do plano (da frase ou da cena); tests/integracao/inversao-fluxo.test.js › o plano é validado pelo núcleo: os eventos planejados estão no histórico, sem violação |
+| P03-G-02 | realização textual a partir dos eventos planejados | P0 | 5 | implementada | P03-C, P03-D, P03-E, P03-F, P03-G-01 | tests/integracao/inversao-fluxo.test.js › cada frase aponta o evento que realiza; eventos sem frase ficam marcados como elípticos |
+| P03-G-03 | verificação de correspondência texto × eventos | P0 | 3 | implementada | P03-C, P03-D, P03-E, P03-F, P03-G-02 | tests/integracao/inversao-fluxo.test.js › texto que contradiz o evento é rejeitado; tests/integracao/inversao-fluxo.test.js › relatório de cobertura por cena: planejados = contados + elípticos |
+| P03-G-04 | A/B da inversão contra o fluxo atual | P0 | 2 | em_implementacao | P03-C, P03-D, P03-E, P03-F, P03-G-03 | — |
 
 ## P04
 
@@ -527,19 +527,19 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 
 ## P03-G · Inversão do fluxo: evento antes da frase
 
-- **P03-G-01** cena planejada como eventos antes de qualquer frase _(pendente, P0, complexidade 5)_
+- **P03-G-01** cena planejada como eventos antes de qualquer frase _(implementada, P0, complexidade 5)_
   - aceita quando: plano de cena = lista de eventos validados pelo núcleo; nenhuma frase gera evento novo
   - teste: `tests/integracao/fluxo-invertido.test.js › cena planejada como eventos antes de qualquer frase`
   - depende de: P03-C, P03-D, P03-E, P03-F
-- **P03-G-02** realização textual a partir dos eventos planejados _(pendente, P0, complexidade 5)_
+- **P03-G-02** realização textual a partir dos eventos planejados _(implementada, P0, complexidade 5)_
   - aceita quando: cada frase aponta o evento que realiza; eventos sem frase marcados como elípticos
   - teste: `tests/integracao/fluxo-invertido.test.js › realização textual a partir dos eventos planejados`
   - depende de: P03-C, P03-D, P03-E, P03-F, P03-G-01
-- **P03-G-03** verificação de correspondência texto × eventos _(pendente, P0, complexidade 3)_
+- **P03-G-03** verificação de correspondência texto × eventos _(implementada, P0, complexidade 3)_
   - aceita quando: texto que contradiz evento é rejeitado; relatório de cobertura por cena
   - teste: `tests/integracao/fluxo-invertido.test.js › verificação de correspondência texto × eventos`
   - depende de: P03-C, P03-D, P03-E, P03-F, P03-G-02
-- **P03-G-04** A/B da inversão contra o fluxo atual _(pendente, P0, complexidade 2)_
+- **P03-G-04** A/B da inversão contra o fluxo atual _(em_implementacao, P0, complexidade 2)_
   - aceita quando: nota nova e multidimensional não pioram; custos registrados
   - teste: `tests/integracao/fluxo-invertido.test.js › A/B da inversão contra o fluxo atual`
   - depende de: P03-C, P03-D, P03-E, P03-F, P03-G-03

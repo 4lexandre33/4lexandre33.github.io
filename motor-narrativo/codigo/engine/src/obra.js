@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.25.0';
+export const VERSAO_CHECKPOINT = '4.26.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario } from './pacotes.js';
 import { criarAplicador } from './aprendizado.js';
@@ -53,7 +53,8 @@ import { VERBOS as VERBOS_PROSA, GESTOS as GESTOS_PROSA } from './prosa.js';
 import { resolver as resolverClasse } from './seres.js';
 import { criarRelogio, distancia, MOMENTOS } from './tempo.js';
 import { sorteAlvo, arcoEmocional, valorEmocional, arcoDosDesfechos, FORMAS } from './arcos.js';
-import { criarProsa, nomesDoAmbiente, NOMES as NOMES_PROSA, QUANDO as QUANDO2, MODO as MODO2, VIDA_ANTERIOR as VIDA2 } from './prosa.js';
+import { contradiz as contradizEvento, cobertura as coberturaDeEventos } from './correspondencia.js';
+import { criarProsa, nomesDoAmbiente, NOMES as NOMES_PROSA, PEGA as PEGA_PROSA, SOLTA as SOLTA_PROSA, QUANDO as QUANDO2, MODO as MODO2, VIDA_ANTERIOR as VIDA2 } from './prosa.js';
 import { criarAfeto, EMOCOES, POSITIVAS as POS_EMO, NEGATIVAS as NEG_EMO } from './afeto.js';
 import { criarMotivos } from './motivos.js';
 import { criarObstaculos } from './obstaculos.js';
@@ -366,7 +367,7 @@ export function* gerarObra(opcoes = {}) {
   const NI = criarNarrativa({ nCap, rnd: rndD, genero: opcoes.genero || U.genero || 'realista', largura: LIM.larguraFeixe });
   const GC = criarGrafoCausal(NUC, { semPoda: !!opcoes.experimento?.causalCompleto }); // grafo causal tipado sobre o histórico do núcleo
   let dentroDeTentativa = 0; const emissoesEmTentativa = {}; const DIARIO = []; // diário do candidato: desfaz o que ele mudou fora do núcleo
-  const anotar = (fn) => { if (dentroDeTentativa && !EXP.semTransacaoProsa) DIARIO.push(fn); }; // v4.2 · P01-B: rastreia emissão definitiva feita por candidato
+  const anotar = (fn) => { if (dentroDeTentativa && !EXP.semTransacaoProsa && !planejando) DIARIO.push(fn); }; // v4.2 · P01-B: rastreia emissão definitiva feita por candidato
   // v4.7 · BUG-032: "ferido" e "vivo" de cada personagem têm uma fonte só, o núcleo. Ler consulta a projeção (com a
   // transação aberta); escrever emite o acontecimento (ferir, curar, morrer), que passa pelas restrições e fica no histórico
   // v4.7 · BUG-032: as relações entre personagens também têm uma fonte só, o núcleo. P[a].rel[b] é uma vista: ler consulta
@@ -424,7 +425,8 @@ export function* gerarObra(opcoes = {}) {
     [Symbol.iterator]: () => NUC.fatosDe(id)[Symbol.iterator](),
     forEach: (fn) => NUC.fatosDe(id).forEach((f) => fn(f, f)),
   });
-  const emitir = (...a) => { if (dentroDeTentativa && !a[2]?.transacional) { if (opcoes.auditarTransacoes) emissoesEmTentativa[a[0]] = (emissoesEmTentativa[a[0]] || 0) + 1; if (!EXP.semTransacaoProsa) a[2] = { ...(a[2] || {}), transacional: true }; } return EXP.semNucleo ? null : NUC.emitir(...a); };
+  let planejando = 0; // v4.26 · P03-G-01: emissões do plano da frase são definitivas (o evento vem antes do texto)
+  const emitir = (...a) => { if (dentroDeTentativa && !a[2]?.transacional && !planejando && !a[2]?.planejado) { if (opcoes.auditarTransacoes) emissoesEmTentativa[a[0]] = (emissoesEmTentativa[a[0]] || 0) + 1; if (!EXP.semTransacaoProsa) a[2] = { ...(a[2] || {}), transacional: true }; } return EXP.semNucleo ? null : NUC.emitir(...a); };
   let objLidos = 0; // objetivos: toda transição do registro de objetivos vira evento (promessas, metas, ameaças)
   const sincObjetivos = (O) => { if (!O?.log) return; for (; objLidos < (O.baseLog || 0) + O.log.length; objLidos++) { const x = O.log[objLidos - (O.baseLog || 0)]; emitir('objetivo', { agente: x.dono, objetivo: { id: x.id, descricao: x.descricao, tipo: x.tipo, dono: x.dono }, estado: x.para }, { intencao: x.causa || null }); } };
   const rel = (a, b) => (P[a].rel[b] ||= { afeto: 0, confianca: 0, medo: 0, respeito: 0, rivalidade: 0 });
@@ -587,8 +589,9 @@ export function* gerarObra(opcoes = {}) {
   };
   const SELECAO = !!opcoes.selecaoCandidatos; // seleção entre candidatos: medida no A/B e deixada opcional
   const PESOS_CRIT = opcoes.pesosCritica || PESOS_CALIBRADOS || PESOS_INICIAIS;
-  const G = criarProsa(rnd, escolher, { sentimento: () => AF.sentimentoAtual('G'), corpo: () => AF.corpoAtual('G'), humor: () => AF.valencia('G'),
-    ordenarObjetos: SEM_LING ? null : (v, cand) => ordenarPorColocacao(v, cand), escolheuObjeto: (v, n) => { const k = colocacao(v, n.s).classe; LING.colocacoes[k] = (LING.colocacoes[k] || 0) + 1; } });
+  const HOOKS_PROSA = { sentimento: () => AF.sentimentoAtual('G'), corpo: () => AF.corpoAtual('G'), humor: () => AF.valencia('G'),
+    ordenarObjetos: SEM_LING ? null : (v, cand) => ordenarPorColocacao(v, cand), escolheuObjeto: (v, n) => { const k = colocacao(v, n.s).classe; LING.colocacoes[k] = (LING.colocacoes[k] || 0) + 1; } };
+  const G = criarProsa(rnd, escolher, HOOKS_PROSA);
   // Parte 25: o mundo como banco de dados — inventário persistente, requisitos, eventos, memória, exposição
   const MW = criarMundo({ lembrancasDoMundo: !!opcoes.experimento?.memoriaAntiga, inventarioFrio: !opcoes.experimento?.inventarioQuente, posseDe: opcoes.experimento?.posseAntiga || opcoes.experimento?.semNucleo ? null : (i) => NUC.posseDeInstancia(i), /* v4.8 · BUG-032: a posse é do núcleo */ frio: FRIO, U, rnd: RNG('mundo'), NOMES: NOMES_PROSA, nomesDe: nomesDoAmbiente, P, genero: opcoes.genero || U.genero || 'realista', ...(opcoes.experimento?.capInv ? { capInv: opcoes.experimento.capInv } : {}), ...(opcoes.experimento?.limiteCap ? { limiteCap: opcoes.experimento.limiteCap } : {}) });
   const EXP = opcoes.experimento || {};
@@ -610,7 +613,7 @@ export function* gerarObra(opcoes = {}) {
   // v4.10 · P03-C-02: o mundo lê aceso/aberto das coisas no núcleo e, quando muda uma coisa que o núcleo conhece, emite o
   // acontecimento direto no núcleo (fora da transação: essas mudanças do mundo nunca foram desfeitas com o candidato)
   if (!EXP.semNucleo && !EXP.coisasAntigas) MW.definirEstadoNucleo?.((i, k) => NUC.estadoDeInstancia(i, k), (i, k, v) => { const ent = NUC.entidadeDeInstancia(i); if (ent) NUC.emitir('mudar_estado', { objeto: ent, atributo: k, valor: v === undefined ? null : v }, { fonte: 'mundo', intencao: 'o mundo mudou' }); }, (i) => !!NUC.entidadeDeInstancia(i));
-  MW.definirAoEfeito?.((inf, i, quem, lugar) => { const op = verboDoMundo(inf); if (!op || !lugar) return; const id = Object.keys(P).find((k) => P[k].nome === quem) || quem; /* v4.9 · P03-D-01: o verbo da prosa é executado pela linguagem de ações (operador declarado), em transação */ const r = executarAcao(NUC_ACOES, op.mundo.evento, { agente: id, objeto: { lugar, nome: i.s, instancia: i } }, { tentativa: false, intencao: null, causas: [], emissao: { transacional: true, fonte: inf } }); return EXP.semNucleo ? true : r.ok; }); // v4.2 · P01-C: a instância do mundo é a identidade
+  MW.definirAoEfeito?.((inf, i, quem, lugar, planejado = false) => { const op = verboDoMundo(inf); if (!op || !lugar) return; const id = Object.keys(P).find((k) => P[k].nome === quem) || quem; /* v4.9 · P03-D-01: o verbo da prosa é executado pela linguagem de ações (operador declarado), em transação */ const r = executarAcao(NUC_ACOES, op.mundo.evento, { agente: id, objeto: { lugar, nome: i.s, instancia: i } }, { tentativa: false, intencao: null, causas: [], emissao: planejado ? { planejado: true, fonte: inf } : { transacional: true, fonte: inf } }); return EXP.semNucleo ? true : r.ok; }); // v4.2 · P01-C: a instância do mundo é a identidade
   const fem = (w, g) => (g !== 'f' ? w : w.replace(/or$/, 'ora').replace(/o$/, 'a'));
   /** F3: exposição de um personagem (só o que a ficha tem; uma vez na obra). */
   const exposicaoDe = (id) => {
@@ -836,7 +839,8 @@ export function* gerarObra(opcoes = {}) {
       if (meta.tipo === 'fala' && ultimaFala && criticoDialogo(`${ultimaFala}\n${t}`).some((o) => o.codigo === 'DIAL-ECO')) { cont.criticos['DIAL-ECO'] = (cont.criticos['DIAL-ECO'] || 0) + 1; return null; }
       return t;
     };
-    const frase = (t, meta = {}, frouxo = false) => { OBS.ultimo = null; const c0 = OBS.contar(); const viol = !EXP.semNucleo && !meta.central && NUC.pendenteViolado(); if (viol) cont.criticos['PRE-CONDICAO'] = (cont.criticos['PRE-CONDICAO'] || 0) + 1; const t2 = viol ? null : criticar0(t, meta); if (t2 === null) { if (!EXP.semTransacao && MW.desfazerCandidato) MW.desfazerCandidato(); NUC.descartar(); OBS.ultimo = viol ? 'pré-condição pendente' : !t ? 'gerador sem candidato' : 'crítico local da frase'; OBS.rejeitar(t, meta, c0); return false; } t = t2; const ok = frase0(t, meta, frouxo); if (ok && meta.tipo === 'fala') ultimaFala = t; if (!EXP.semTransacao && MW.confirmarCandidato) (ok ? MW.confirmarCandidato() : MW.desfazerCandidato()); const n0 = NUC.totalEventos(); ok ? NUC.confirmar() : NUC.descartar(); if (ok) { const nv = NUC.totalEventos() > n0 ? NUC.eventosDesde(n0, n0 + 6).map((e) => e.id) : null; if (nv && frases.length) { frases[frases.length - 1].ev = nv; frases[frases.length - 1].evOrigem = 'propria'; } else if (cenaEv && frases.length && !EXP.semEventoDeCena) { frases[frases.length - 1].ev = [cenaEv]; frases[frases.length - 1].evOrigem = 'cena'; } } else OBS.rejeitar(t, meta, c0); return ok; };
+    const frase = (t, meta = {}, frouxo = false) => { if (EXP.eventoAntes && SLOT?.plano && SLOT.usado && contradizEvento(t, { tipo: verboDoMundo(SLOT.plano.v.inf)?.mundo?.evento, objetoNome: SLOT.plano.n.s })) { cont.contradicoesRejeitadas = (cont.contradicoesRejeitadas || 0) + 1; return false; } /* v4.26 · P03-G-03: o texto não pode desdizer o evento planejado */ OBS.ultimo = null; const c0 = OBS.contar(); const viol = !EXP.semNucleo && !meta.central && NUC.pendenteViolado(); if (viol) cont.criticos['PRE-CONDICAO'] = (cont.criticos['PRE-CONDICAO'] || 0) + 1; const t2 = viol ? null : criticar0(t, meta); if (t2 === null) { if (!EXP.semTransacao && MW.desfazerCandidato) MW.desfazerCandidato(); NUC.descartar(); OBS.ultimo = viol ? 'pré-condição pendente' : !t ? 'gerador sem candidato' : 'crítico local da frase'; OBS.rejeitar(t, meta, c0); return false; } t = t2; const ok = frase0(t, meta, frouxo); if (ok && meta.tipo === 'fala') ultimaFala = t; if (!EXP.semTransacao && MW.confirmarCandidato) (ok ? MW.confirmarCandidato() : MW.desfazerCandidato()); const n0 = NUC.totalEventos(); ok ? NUC.confirmar() : NUC.descartar(); if (ok) { const nv = NUC.totalEventos() > n0 ? NUC.eventosDesde(n0, n0 + 6).map((e) => e.id) : null; if (EXP.eventoAntes && frases.length) frases[frases.length - 1].idxCena ??= cenaAtual; if (nv && frases.length) { frases[frases.length - 1].ev = nv; frases[frases.length - 1].evOrigem = 'propria'; } else if (cenaEv && frases.length && !EXP.semEventoDeCena) { frases[frases.length - 1].ev = [cenaEv]; frases[frases.length - 1].evOrigem = 'cena'; } } else OBS.rejeitar(t, meta, c0); return ok; };
+    const elipticos = []; let cenaAtual = -1; // v4.26 · P03-G-02: eventos planejados que nenhuma frase contou
     let cenaEv = null; // v4.25 · BUG-036: o evento da cena (planejado antes das frases) que a frase sem evento próprio realiza
     const rej0 = (m) => { OBS.ultimo = m; return false; };
     const frase0 = (t, meta = {}, frouxo = false) => {
@@ -904,7 +908,7 @@ export function* gerarObra(opcoes = {}) {
       somaTam += w.length; nTam++;
       frases.push({ texto: t, ...meta }); if (CRIA) for (const w of t.toLowerCase().match(/[\p{L}]+/gu) || []) CRIA.palavras.add(w);
       if (!EXP.semLinguagem) { DISC.aceitou(); DIV.aceitou(t, meta);
-        if (meta.dlg) { const { ato: a22, id: i0, com: c0, linha: l0 } = meta.dlg; DLG.registrar(a22, i0, c0, l0, { topico: ctx.topico }); const cq = DLG.consequencias(a22); if (cq.relacao && c0 && P[c0]) mudarRel(c0, i0, cq.relacao[0], cq.relacao[1], c + 1, 'fala: ' + a22); if (cq.emocao && c0 && P[c0]) AF.sentir({ quem: c0, desej: cq.emocao, importancia: 0.35, causador: i0, cap: c + 1, causa: 'o que ' + P[i0].nome + ' disse' }); delete frases[frases.length - 1].dlg; } }
+        if (meta.dlg) { const { ato: a22, id: i0, com: c0, linha: l0 } = meta.dlg; DLG.registrar(a22, i0, c0, l0, { topico: ctx.topico }); const cqP = meta.dlg.cq; const cq = cqP || DLG.consequencias(a22); if (cq.relacao && c0 && P[c0] && !cqP) mudarRel(c0, i0, cq.relacao[0], cq.relacao[1], c + 1, 'fala: ' + a22); if (cq.emocao && c0 && P[c0]) AF.sentir({ quem: c0, desej: cq.emocao, importancia: 0.35, causador: i0, cap: c + 1, causa: 'o que ' + P[i0].nome + ' disse' }); delete frases[frases.length - 1].dlg; } }
       antConteudo = new Set(frases.slice(-2).flatMap((f) => toks(f.texto)).filter((x) => x.length > 3 && !VAZIAS2.has(x)));
       palavras += contar(t);
       return true;
@@ -919,7 +923,43 @@ export function* gerarObra(opcoes = {}) {
     // medido no A/B, restaurar também o tópico baixou a relevância (97,1 → 95,2)
     const CTX_LIVRE = new Set(EXP.ctxLivre || ['topico', 'linhasTopico', 'fatoAtual', 'falaComFato', 'novaTroca', 'falaAnterior']); const restaurarCtx = (c) => { for (const k of CTX_LIVRE) { if (k in ctx) c[k] = ctx[k]; else delete c[k]; } const manter = ctx.barradosK3; for (const k of Object.keys(ctx)) if (!(k in c)) delete ctx[k]; for (const [k, v] of Object.entries(c)) { if (ctx[k] && v && typeof v === 'object' && ctx[k] !== v && Object.getPrototypeOf(v) === Object.prototype && !Array.isArray(v)) { for (const x of Object.keys(ctx[k])) delete ctx[k][x]; Object.assign(ctx[k], v); } else ctx[k] = v; } if (manter !== undefined) ctx.barradosK3 = manter; };
     const TX_PROSA = !EXP.semTransacaoProsa; // v4.2 · P01-B: candidato recusado não deixa marca no contexto da prosa
-    const tentar = (fazer, n = 9) => { const longo = faixaAlvo && faixaAlvo[0] >= 17; for (let k = 0; k < n; k++) { const snap = ctx.donos ? { ...ctx.donos } : null; const c0 = TX_PROSA ? copiarCtx() : null; const d0 = TX_PROSA ? DLG.instantaneo() : null; const p0 = AUD ? pegadas() : null; const nDiario = DIARIO.length; dentroDeTentativa++; let okT; try { okT = fazer(); } finally { dentroDeTentativa--; } if (okT) { if (!dentroDeTentativa) { DIARIO.length = 0; if (!EXP.semTransacaoProsa) { NUC.confirmar(); if (!EXP.semTransacao) MW.confirmarCandidato?.(); } } return true; } if (!EXP.semTransacaoProsa) { while (DIARIO.length > nDiario) DIARIO.pop()(); if (!dentroDeTentativa) { NUC.descartar(); if (!EXP.semTransacao) MW.desfazerCandidato?.(); } } /* v4.7 · BUG-032: mundo e núcleo confirmam e desfazem juntos */ if (c0) restaurarCtx(c0); if (d0) DLG.restaurar(d0); if (AUD) { const p1 = pegadas(); for (const x of Object.keys(p0)) if (p0[x] !== p1[x]) { AUD[x] = (AUD[x] || 0) + 1; if (x === 'prosa' && opcoes.auditarTransacoes === 'detalhe') { const a0 = JSON.parse(p0[x]), a1 = JSON.parse(p1[x]); for (const kk of new Set([...Object.keys(a0), ...Object.keys(a1)])) if (JSON.stringify(a0[kk]) !== JSON.stringify(a1[kk])) AUD['prosa.' + kk] = (AUD['prosa.' + kk] || 0) + 1; } } AUD.tentativas = (AUD.tentativas || 0) + 1; } if (snap) { for (const x of Object.keys(ctx.donos)) delete ctx.donos[x]; Object.assign(ctx.donos, snap); } if (k === 4) (longo ? reforcarLonga() : sortearFaixa()); if (k === 7) sortearFaixa(); } return false; };
+    // v4.26 · P03-G-01: a frase tem um plano — o evento que ela vai contar é decidido e confirmado no núcleo antes do texto.
+    // Todas as tentativas da mesma frase realizam o mesmo plano; se nenhuma for aceita (ou a aceita não o usar), o evento
+    // fica elíptico: aconteceu e não foi contado.
+    let SLOT = null;
+    const reaplicarPlanoNaPosse = () => { if (SLOT && ctx.donos) for (const [s0, q] of SLOT.donos) { if (q == null) delete ctx.donos[s0]; else ctx.donos[s0] = q; } };
+    const novosDesde = (n0) => (NUC.totalEventos() > n0 ? NUC.eventosDesde(n0, NUC.totalEventos()).map((e) => e.id) : []);
+    const comoPlano = (fn) => { const n0 = NUC.totalEventos(); planejando++; let r; try { r = fn(); } finally { planejando--; } const ids = novosDesde(n0); SLOT.eventos.push(...ids); return { r, ids }; };
+    if (EXP.eventoAntes) {
+      if (!EXP.planoVerboFixo) HOOKS_PROSA.operadorDoVerbo = (inf) => verboDoMundo(inf)?.mundo?.evento || null;
+      HOOKS_PROSA.acaoDoSlot = (quem) => {
+        if (!SLOT?.plano || SLOT.plano.quem !== quem) return null;
+        // plano transacional: o evento foi validado antes do texto e só é confirmado com a frase; numa nova tentativa (a anterior
+        // foi descartada), o mesmo evento é emitido de novo — a ação não muda, só a forma de contá-la
+        if (EXP.planoTransacional && SLOT.plano.tentativa !== SLOT.tentativa) { const { v, i } = SLOT.plano; if (MW.efeitoVerboValidado(v.inf, i, quem) === false) return null; SLOT.plano.tentativa = SLOT.tentativa; }
+        SLOT.usado = true; return SLOT.plano;
+      };
+      HOOKS_PROSA.planejarAcao = (v, n, i, quem) => {
+        if (!SLOT || SLOT.plano || !i || !verboDoMundo(v.inf) || !MW.efeitoVerboPlanejado) return undefined;
+        const r = EXP.planoTransacional ? MW.efeitoVerboValidado(v.inf, i, quem) : comoPlano(() => MW.efeitoVerboPlanejado(v.inf, i, quem)).r; if (r === false) return false;
+        SLOT.plano = { v, n, i, quem, tentativa: SLOT.tentativa }; SLOT.usado = true; if (PEGA_PROSA.has(v.inf)) SLOT.donos.push([n.s, quem]); else if (SOLTA_PROSA.has(v.inf)) SLOT.donos.push([n.s, null]);
+        cont.planejados = (cont.planejados || 0) + 1; return true;
+      };
+    }
+    const fecharSlot = (ok) => {
+      const S = SLOT; SLOT = null; if (S && EXP.planoTransacional && ok && S.usado) { const f0 = frases[frases.length - 1]; if (f0 && f0.evOrigem === 'propria') { f0.evOrigem = 'plano'; cont.realizados = (cont.realizados || 0) + f0.ev.length; } }
+      if (!S || !S.eventos.length) return;
+      const f = frases[frases.length - 1];
+      if (ok && S.usado && f) { f.ev = [...S.eventos, ...(f.evOrigem === 'propria' ? f.ev : [])]; f.evOrigem = 'plano'; cont.realizados = (cont.realizados || 0) + S.eventos.length; }
+      else { elipticos.push({ cap: c + 1, cena: cenaAtual, eventos: S.eventos, motivo: ok ? 'a frase aceita não usou o plano' : 'nenhuma tentativa aceita' }); cont.elipticos = (cont.elipticos || 0) + S.eventos.length; }
+    };
+    const tentar = (fazer, n = 9) => {
+      if (!EXP.eventoAntes || dentroDeTentativa || SLOT) return tentar0(fazer, n);
+      SLOT = { plano: null, eventos: [], donos: [], usado: false, fatos: new Set(), rel: false };
+      let ok = false; try { ok = tentar0(() => { SLOT.tentativa = (SLOT.tentativa || 0) + 1; if (EXP.planoPorTentativa && SLOT.usado) { SLOT.elipticosAntes = (SLOT.elipticosAntes || 0) + 1; SLOT.plano = null; SLOT.rel = false; } SLOT.usado = false; reaplicarPlanoNaPosse(); return fazer(); }, n); } finally { fecharSlot(ok); }
+      return ok;
+    };
+    const tentar0 = (fazer, n = 9) => { const longo = faixaAlvo && faixaAlvo[0] >= 17; for (let k = 0; k < n; k++) { const snap = ctx.donos ? { ...ctx.donos } : null; const c0 = TX_PROSA ? copiarCtx() : null; const d0 = TX_PROSA ? DLG.instantaneo() : null; const p0 = AUD ? pegadas() : null; const nDiario = DIARIO.length; dentroDeTentativa++; let okT; try { okT = fazer(); } finally { dentroDeTentativa--; } if (okT) { if (!dentroDeTentativa) { DIARIO.length = 0; if (!EXP.semTransacaoProsa) { NUC.confirmar(); if (!EXP.semTransacao) MW.confirmarCandidato?.(); } } return true; } if (!EXP.semTransacaoProsa) { while (DIARIO.length > nDiario) DIARIO.pop()(); if (!dentroDeTentativa) { NUC.descartar(); if (!EXP.semTransacao) MW.desfazerCandidato?.(); } } /* v4.7 · BUG-032: mundo e núcleo confirmam e desfazem juntos */ if (c0) restaurarCtx(c0); if (d0) DLG.restaurar(d0); if (AUD) { const p1 = pegadas(); for (const x of Object.keys(p0)) if (p0[x] !== p1[x]) { AUD[x] = (AUD[x] || 0) + 1; if (x === 'prosa' && opcoes.auditarTransacoes === 'detalhe') { const a0 = JSON.parse(p0[x]), a1 = JSON.parse(p1[x]); for (const kk of new Set([...Object.keys(a0), ...Object.keys(a1)])) if (JSON.stringify(a0[kk]) !== JSON.stringify(a1[kk])) AUD['prosa.' + kk] = (AUD['prosa.' + kk] || 0) + 1; } } AUD.tentativas = (AUD.tentativas || 0) + 1; } if (snap) { for (const x of Object.keys(ctx.donos)) delete ctx.donos[x]; Object.assign(ctx.donos, snap); } if (k === 4) (longo ? reforcarLonga() : sortearFaixa()); if (k === 7) sortearFaixa(); } return false; };
     // ── unidades de texto
     // Fase 6: ação montada pela gramática (sintagmas com traços → coordenação com elipse ou subordinada temporal)
     const agirComposto = (id) => {
@@ -1042,14 +1082,26 @@ export function* gerarObra(opcoes = {}) {
       const trocaEmCurso = prevF?.tipo === 'fala' && prevF.quem !== id && !ctx.novaTroca;
       if (!trocaEmCurso || (['A2', 'A', 'X'].includes(id) && ctx.fatoAtual && E.falaDeFato(id)?.[1] !== ctx.fatoAtual[1]) || (ctx.fatoAtual && !sabe(id, ctx.fatoAtual))) { ctx.fatoAtual = rnd() < 0.6 ? fatoPara(id) : null; ctx.novaTroca = false; }
       const fato = ctx.fatoAtual;
+      // v4.26 · P03-G-01: o que a fala transmite (quem passa a saber) e o que ela muda na relação são decididos e confirmados
+      // no núcleo antes da linha; a linha só realiza. Se nenhuma tentativa der certo, o evento fica elíptico.
+      let cqPlano = null;
+      if (EXP.eventoAntes && SLOT && !EXP.semPlanoNaFala && EXP.planoTransacional) {
+        // plano transacional: o que a fala transmite e muda é emitido (validado) antes da linha e confirmado com a frase
+        if (fato && com) { ensinar(com, fato[1], 'ouviu de ' + P[id].nome); SLOT.usado = true; }
+        if (ato22 && com && P[com]) { if (!SLOT.cq || SLOT.cq.ato !== ato22) SLOT.cq = { ato: ato22, ...DLG.consequencias(ato22) }; cqPlano = SLOT.cq; if (cqPlano.relacao) { mudarRel(com, id, cqPlano.relacao[0], cqPlano.relacao[1], c + 1, 'fala: ' + ato22); SLOT.usado = true; } }
+      } else if (EXP.eventoAntes && SLOT && !EXP.semPlanoNaFala) {
+        if (fato && com && !SLOT.fatos.has(com + '|' + fato[1])) { comoPlano(() => ensinar(com, fato[1], 'ouviu de ' + P[id].nome)); SLOT.fatos.add(com + '|' + fato[1]); }
+        if (fato && com) SLOT.usado = true;
+        if (ato22 && com && P[com] && !SLOT.rel) { cqPlano = DLG.consequencias(ato22); SLOT.rel = true; if (cqPlano.relacao) { comoPlano(() => mudarRel(com, id, cqPlano.relacao[0], cqPlano.relacao[1], c + 1, 'fala: ' + ato22)); SLOT.usado = true; } }
+      }
       const avaliarFala = (t) => { const a = (ultimaFala || '').toLowerCase().match(/[\p{L}]+/gu) || []; const b = t.toLowerCase(); let sc = 0; for (let i = 0; i + 3 <= a.length; i++) if (b.includes(a.slice(i, i + 3).join(' '))) sc -= 3; sc += Math.min(2, Math.abs((t.match(/\S+/g) || []).length - a.length) / 6); return sc; };
       const realizarSel = () => { if (!SELECAO || EXP.semCritica || EXP.semSelecaoFala) return DLG.realizar(ato22, ctx.topico); const sel = selecionar(() => DLG.realizar(ato22, ctx.topico), LM ? (t) => avaliarFala(t) + LM.pontuar(t) : avaliarFala, { complexidade: 0.3, min: 2, max: Math.min(4, LIM.candidatos) }); if (sel.gerados) { CRIT.candidatos.decisoes++; CRIT.candidatos.gerados += sel.gerados; } return sel.melhor; };
       let linha = ato22 && !PELA_PROSA[ato22] ? realizarSel() : G.fala(P[id].voz, ctx.tema || 'amizade', { aceita: (t) => checar(t, false, true), amb: local.amb, topico: ctx.topico, topicoObj: fato, com: com && P[com] ? P[com].nome : null }, ato);
       let subtexto = null;
       if (ato22 && linha) { const vz = DLG.vozear(linha, ato22, id, com); linha = vz.texto; subtexto = DLG.subtexto(ato22, id, com); }
-      const dlg = ato22 ? { ato: ato22, id, com, linha } : null; // registrado só se a fala entrar no texto (frase0)
+      const dlg = ato22 ? { ato: ato22, id, com, linha, ...(cqPlano ? { cq: cqPlano } : {}) } : null; // registrado só se a fala entrar no texto (frase0)
       ctx.falaComFato = !!fato;
-      if (fato && com && linha) ensinar(com, fato[1], 'ouviu de ' + P[id].nome); // quem ouve passa a saber (K3)
+      if (fato && com && linha && !(EXP.eventoAntes && SLOT && !EXP.semPlanoNaFala)) ensinar(com, fato[1], 'ouviu de ' + P[id].nome); // quem ouve passa a saber (K3)
       if (!linha) return false;
       const semPonto = linha.replace(/\.$/, '');
       const nome = P[id].nome;
@@ -1073,7 +1125,7 @@ export function* gerarObra(opcoes = {}) {
       const anterior = local;
       local = lugar;
       MW.entrar(lugar, { tipoCena: tipo, presentes: ['G'], cap: c + 1 });
-      NUC.definirInstante({ cap: c + 1, cena: k, dia: REL.dia, m: REL.m }); sincObjetivos(E.O); MEM.definirTrabalho({ cap: c + 1, cena: k, lugar: lugar.nome, presentes: ['G'], tema: tipo }); ctx.evMover = emitir('mover', { agente: 'G', local: lugar.nome }, { intencao: 'cena de ' + tipo });
+      NUC.definirInstante({ cap: c + 1, cena: k, dia: REL.dia, m: REL.m }); cenaAtual = k; sincObjetivos(E.O); MEM.definirTrabalho({ cap: c + 1, cena: k, lugar: lugar.nome, presentes: ['G'], tema: tipo }); ctx.evMover = emitir('mover', { agente: 'G', local: lugar.nome }, { intencao: 'cena de ' + tipo });
       // objetos da cena: 3 a 4 coisas do inventário do lugar que vão voltar ao longo dela
       const cands = G.nomesDe(lugar.amb, ['peq', 'fixo', 'nat']).filter((n) => EXP.propsLivres || (MW.lugares.get(lugar.nome)?.inv.has(n.s) || !!MW.lugares.get(lugar.nome)?.frioInv?.ordem.includes(n.s)));
       ctx.fatoAtual = null; ctx.donos ||= {}; ctx.props = []; for (let i = 0; i < 4 && cands.length; i++) { const n = escolher(cands, 'props' + lugar.nome); if (!ctx.props.includes(n.s)) ctx.props.push(n.s); }
@@ -1427,7 +1479,7 @@ export function* gerarObra(opcoes = {}) {
     if (!EXP.planoQuente && c >= 2) plano[c - 2] = null; // v4.18 · BUG-031-05: o plano de capítulos passados não é mais lido (o capítulo guarda as cenas)
     if (!EXP.usoMoldeEterno && (c + 1) % (EXP.geracaoMolde ?? GERACAO_MOLDE) === 0) { usoMoldeVelho.clear(); for (const [k, v] of usoMolde) usoMoldeVelho.set(k, v); usoMolde.clear(); }
     const necessidade = +(['B2', 'B', 'M'].reduce((a0, x) => a0 + (P.G.rel[x]?.confianca || 0), 0) / 3).toFixed(2);
-    capitulos.push({ necessidade, arco: pc.arco || null, numero: c + 1, titulo, plano: pc.cenas, central: pc.central, propp: [...new Set(pc.cenas.map((t) => PROPP[t]).filter(Boolean))], frases, palavras, texto });
+    capitulos.push({ ...(EXP.eventoAntes ? { elipticos, coberturaPorCena: coberturaDeEventos({ frases, elipticos }) } : {}), necessidade, arco: pc.arco || null, numero: c + 1, titulo, plano: pc.cenas, central: pc.central, propp: [...new Set(pc.cenas.map((t) => PROPP[t]).filter(Boolean))], frases, palavras, texto });
     sincObjetivos(E.O); MEM.consolidar(c + 1); // Fase 3: consolidação estruturada do capítulo (índice para os eventos)
     { // Fase 5: ritmo medido, promessas no registro de preparações, estado do leitor, revisão das janelas
       const cc = capitulos[capitulos.length - 1];

@@ -403,6 +403,27 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
     else if (!posseDe && 'posse' in op.mundo) i.dono = op.mundo.posse === 'agente' ? quem : null; // com núcleo, o evento emitido acima já é a mudança
   }
 
+  /** v4.26 · P03-G-01: o verbo como evento planejado antes da frase — confirmado no núcleo, sem desfazer se a frase cair
+   * (fica elíptico: aconteceu, não foi contado). false = o núcleo recusou (o verbo não pode ser usado). */
+  /** Validado pelo núcleo antes do texto, confirmado junto com a frase (transação): false = recusado. */
+  function efeitoVerboValidado(inf, i, quem) {
+    if (!i?.estado) return true;
+    { const a0 = i.estado.aceso, b0 = i.estado.aberto, d0 = i.dono; registrarDesfazer(() => { i.estado.aceso = a0; i.estado.aberto = b0; if (!posseDe) i.dono = d0; }); }
+    const r = aoEfeito?.(inf, i, quem, L0()?.nome); if (r === false) return false;
+    const op = verboDoMundo(inf); if (!op) return true;
+    if (op.mundo.estado) Object.assign(i.estado, op.mundo.estado);
+    else if (!posseDe && 'posse' in op.mundo) i.dono = op.mundo.posse === 'agente' ? quem : null;
+    return true;
+  }
+  function efeitoVerboPlanejado(inf, i, quem) {
+    if (!i?.estado) return true;
+    if (aoEfeito?.(inf, i, quem, L0()?.nome, true) === false) return false;
+    const op = verboDoMundo(inf); if (!op) return true;
+    if (op.mundo.estado) Object.assign(i.estado, op.mundo.estado);
+    else if (!posseDe && 'posse' in op.mundo) i.dono = op.mundo.posse === 'agente' ? quem : null;
+    return true;
+  }
+
   // ── EV · eventos disponíveis, cadeias e relógios
   function disponiveis() {
     const Lx = L0(); if (!Lx) return [];
@@ -515,7 +536,7 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
       orcamentoExcecoes: { limite: W2.orcamento.limite },
     };
   }
-  return exporEstado({ compactar, esfriar, definirAoEfeito: (fn) => { aoEfeito = fn; }, definirEstadoNucleo: (ler, escrever, conhece) => { estadoNucleo = ler; aoEstado = escrever; conhecida = conhece; }, registrarDesfazer, confirmarCandidato, desfazerCandidato, W2, pessoa, condicao, registrarExcecao, ambientePode, pessoaPode, acesa, exp: null, espiar: (n) => L0()?.inv.get(n.s) || null, sabe: (k) => leitorSabe.has(k), sit, lugares, entrar, aceitaNome, inst, permite, aplicar, possiveis, efeitoVerbo, disponiveis, acontecer, relogio, lembrar, lembrancaPara, ficha, expor, onde, exportar, situacao, contagem, avancarHora }, { lugares, sit, linha, LINF, liberados, memorias, memoriasFora, MQ, leitorSabe, contagem, JRN, pessoas, vistosBloq, W2, W, recentes, pendentesCadeia, plantados, liberadoPor, acasoPorCap }, { chegando: [() => chegando, (x) => { chegando = x; }], memSeq: [() => memSeq, (x) => { memSeq = x; }], vistas: [() => 1, () => { for (const L of lugares.values()) for (const i of L.inv.values()) vistaCoisa(i); }] });
+  return exporEstado({ compactar, esfriar, efeitoVerboPlanejado, efeitoVerboValidado, definirAoEfeito: (fn) => { aoEfeito = fn; }, definirEstadoNucleo: (ler, escrever, conhece) => { estadoNucleo = ler; aoEstado = escrever; conhecida = conhece; }, registrarDesfazer, confirmarCandidato, desfazerCandidato, W2, pessoa, condicao, registrarExcecao, ambientePode, pessoaPode, acesa, exp: null, espiar: (n) => L0()?.inv.get(n.s) || null, sabe: (k) => leitorSabe.has(k), sit, lugares, entrar, aceitaNome, inst, permite, aplicar, possiveis, efeitoVerbo, disponiveis, acontecer, relogio, lembrar, lembrancaPara, ficha, expor, onde, exportar, situacao, contagem, avancarHora }, { lugares, sit, linha, LINF, liberados, memorias, memoriasFora, MQ, leitorSabe, contagem, JRN, pessoas, vistosBloq, W2, W, recentes, pendentesCadeia, plantados, liberadoPor, acasoPorCap }, { chegando: [() => chegando, (x) => { chegando = x; }], memSeq: [() => memSeq, (x) => { memSeq = x; }], vistas: [() => 1, () => { for (const L of lugares.values()) for (const i of L.inv.values()) vistaCoisa(i); }] });
 }
 
 /** Consultas sobre um mundo exportado (B1): onde está X? quem sabe? o que dá para fazer? */

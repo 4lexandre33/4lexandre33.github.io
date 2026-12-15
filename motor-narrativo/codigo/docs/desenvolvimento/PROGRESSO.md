@@ -2,6 +2,20 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 26 · 2026-12-15 · v4.26.0 · P03-G: inversão do fluxo implementada e medida — não adotada
+
+**O que foi feito (P03-G-01 a 03, em `experimento.eventoAntes`):**
+- **Plano da frase:** a ação do mundo (verbo + objeto), o que a fala transmite (quem passa a saber) e o que ela muda na relação são decididos e confirmados no núcleo antes de o texto existir. As tentativas da mesma frase realizam o mesmo evento; o verbo pode variar dentro do mesmo operador (pegou/recolheu/guardou). Nenhuma frase gera evento próprio.
+- **Elípticos:** o evento planejado que nenhuma frase contou fica em `capitulo.elipticos` (aconteceu, não foi contado).
+- **Correspondência:** a frase que desdiz o evento (pegou × largou, acendeu × apagou, abriu × fechou sobre o mesmo objeto) é rejeitada. `capitulo.coberturaPorCena` dá planejados, contados e elípticos por cena.
+
+**A/B (P03-G-04), mesmo avaliador:**
+- 8 capítulos, 48 obras: neutro — nova +0,005, antiga +0,05, multi 0,00. Por trinca de sementes a nova vai de −0,43 a +0,47, ou seja, o ruído é desse tamanho.
+- 40 capítulos (9–40, 12 obras): **pior** — nova −0,13, antiga −0,23, frases repetidas +0,24 pp, 4-gramas distintos −0,55 pp.
+- Variantes piores: verbo do plano fixo (nova −0,11 em 48 obras), plano novo a cada tentativa (−1,11 na trinca b), plano transacional confirmado só com a frase (nova −0,17, multi −0,16).
+
+**Decisão:** não adotado. O padrão continua o fluxo com o evento de cena antes das frases (BUG-036, 95 % das frases com evento); a obra sai idêntica à v4.25. A P03-G fica aberta. A hipótese para a perda em obras longas: cada evento que fica elíptico é uma ação do mundo (pegar, largar) que o leitor não viu; as tentativas, presas ao mesmo plano, têm menos variedade; e a diversidade cai.
+
 ## Incremento 25 · 2026-12-15 · v4.25.0 · P03-F concluída (estatuto no crítico) e BUG-036 (evento antes da frase)
 
 **P03-F-05 · o crítico não trata hipótese como fato.** `estatutoDe(frase, proposição, est)` dá o estatuto: fato, inferência, hipótese ou possibilidade. Ele vem do motor de inferência quando a proposição está lá (`est.estatutoDe`); senão, da própria frase: o estatuto declarado, um modalizador ("talvez", "pode ter"), um relato ("diziam que", "achava que", "teria") ou uma conclusão ("só podia", "deduziu"). O crítico de continuidade só registra a morte afirmada como fato. "Diziam que Rui morreu" seguido de "Rui abriu a porta" não é mais acusado; "Rui morreu" seguido da mesma frase continua sendo. Uma morte concluída por inferência a partir de uma hipótese herda o estatuto de hipótese. Com isso a **P03-F** fica concluída. Obra idêntica.

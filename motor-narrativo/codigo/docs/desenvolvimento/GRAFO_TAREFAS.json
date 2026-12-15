@@ -8246,8 +8246,19 @@
       "notas": "v4.13: estatutos (fato, inferência, hipótese, possibilidade) e propagação do mais fraco funcionando; falta o crítico de continuidade consultar o motor de inferência (hoje ele não sabe o estatuto das proposições). v4.25: concluída — o crítico de continuidade lê o estatuto da proposição (do motor de inferência, quando ela está nele; senão da frase: modalizador, \"dizem que\", condicional) e só registra morte afirmada como fato."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "implementada",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/inversao-fluxo.test.js › nenhuma frase gera evento novo: todo evento apontado vem do plano (da frase ou da cena)",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/inversao-fluxo.test.js › o plano é validado pelo núcleo: os eventos planejados estão no histórico, sem violação",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P03-G-01",
       "fase": "P03",
       "titulo": "cena planejada como eventos antes de qualquer frase",
@@ -8283,11 +8294,18 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 5
+      "estimativaComplexidade": 5,
+      "notas": "v4.26: implementada em experimento.eventoAntes. Cada frase tem um plano: a ação do mundo (verbo + objeto) e o que a fala transmite e muda na relação são decididos e confirmados no núcleo antes do texto; as tentativas da mesma frase realizam o mesmo evento (o verbo pode variar dentro do mesmo operador). Nenhuma frase gera evento próprio. Não é o padrão: ver P03-G-04."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "implementada",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/inversao-fluxo.test.js › cada frase aponta o evento que realiza; eventos sem frase ficam marcados como elípticos",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P03-G-02",
       "fase": "P03",
       "titulo": "realização textual a partir dos eventos planejados",
@@ -8324,11 +8342,23 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 5
+      "estimativaComplexidade": 5,
+      "notas": "v4.26: frase.evOrigem = plano; evento planejado que nenhuma frase contou fica em capitulo.elipticos (aconteceu, não foi contado)."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "implementada",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/inversao-fluxo.test.js › texto que contradiz o evento é rejeitado",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/inversao-fluxo.test.js › relatório de cobertura por cena: planejados = contados + elípticos",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P03-G-03",
       "fase": "P03",
       "titulo": "verificação de correspondência texto × eventos",
@@ -8365,10 +8395,11 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 3
+      "estimativaComplexidade": 3,
+      "notas": "v4.26: contradiz (pegou × largou, acendeu × apagou, abriu × fechou sobre o mesmo objeto) rejeita a frase; capitulo.coberturaPorCena dá planejados, contados e elípticos por cena."
     },
     {
-      "estado": "pendente",
+      "estado": "em_implementacao",
       "evidencias": [],
       "id": "P03-G-04",
       "fase": "P03",
@@ -8406,7 +8437,8 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 2
+      "estimativaComplexidade": 2,
+      "notas": "v4.26: A/B executado, com o mesmo avaliador. 8 capítulos, 48 obras (4 trincas de sementes × 2 universos): neutro — nova +0,005, antiga +0,05, multi 0,00 (por trinca a nova vai de −0,43 a +0,47). 40 capítulos (capítulos 9–40, 12 obras): pior — nova −0,13, antiga −0,23, frases repetidas +0,24 pp, 4-gramas distintos −0,55 pp. Variantes testadas e piores: sem variar o verbo do plano (nova −0,11 em 48 obras), plano novo a cada tentativa (nova −1,11), plano transacional confirmado com a frase (nova −0,17, multi −0,16). Critério não cumprido: a inversão fica em experimento e o padrão continua o fluxo com evento de cena (BUG-036)."
     },
     {
       "estado": "concluida",
