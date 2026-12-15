@@ -17,7 +17,7 @@ flowchart TD
   P01_G["P01-G<br/>Regressões críticas BUG-001…019 com testes"]:::ok
   P02_A["P02-A<br/>Abstração de armazenamento"]:::ok
   P02_B["P02-B<br/>Banco persistente (IndexedDB/OPFS/SQLite/arquivo"]:::ok
-  P02_C["P02-C<br/>Índices (entidade, tempo, causal, pendências)"]:::imp
+  P02_C["P02-C<br/>Índices (entidade, tempo, causal, pendências)"]:::ok
   P02_D["P02-D<br/>Checkpoints reais com estado e RNG"]:::imp
   P02_E["P02-E<br/>Paginação e salvamento de obras paginadas"]:::imp
   P02_F["P02-F<br/>Recuperação eficiente (Top-K, sem ordenar tudo)"]:::imp
@@ -153,13 +153,13 @@ flowchart TD
   P02_B_01["P02-B-01<br/>frio em arquivo sobrevive a reinício do processo"]:::ok
   P02_B_02["P02-B-02<br/>base SQLite WASM avaliada com números"]:::ok
   P02_B_03["P02-B-03<br/>site grava o checkpoint em OPFS quando disponíve"]:::ok
-  P02_C_01["P02-C-01<br/>índice persistente por entidade consultado sem c"]:::pen
-  P02_C_02["P02-C-02<br/>índice temporal (capítulo, instante) persistente"]:::pen
-  P02_C_03["P02-C-03<br/>índice causal persistente (causa → efeitos)"]:::pen
-  P02_C_04["P02-C-04<br/>índice de pendências (promessas, prazos, segredo"]:::pen
+  P02_C_01["P02-C-01<br/>índice persistente por entidade consultado sem c"]:::ok
+  P02_C_02["P02-C-02<br/>índice temporal (capítulo, instante) persistente"]:::ok
+  P02_C_03["P02-C-03<br/>índice causal persistente (causa → efeitos)"]:::ok
+  P02_C_04["P02-C-04<br/>índice de pendências (promessas, prazos, segredo"]:::ok
   P02_D_01["P02-D-01<br/>checkpoint inclui o estado de todos os RNG por s"]:::pen
-  P02_D_02["P02-D-02<br/>checkpoint versionado com migração ou recusa exp"]:::pen
-  P02_D_03["P02-D-03<br/>checkpoint corrompido detectado pelo hash"]:::pen
+  P02_D_02["P02-D-02<br/>checkpoint versionado com migração ou recusa exp"]:::ok
+  P02_D_03["P02-D-03<br/>checkpoint corrompido detectado pelo hash"]:::ok
   P02_E_01["P02-E-01<br/>obra paginada salva e retomada sem regenerar cap"]:::pen
   P02_E_02["P02-E-02<br/>exportação do texto completo lê páginas do armaz"]:::pen
   P02_F_01["P02-F-01<br/>recuperação Top-K com índice em armazenamento pa"]:::pen

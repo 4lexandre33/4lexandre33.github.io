@@ -1,10 +1,10 @@
 {
- "gerado": "2026-12-15T12:58:17.283Z",
+ "gerado": "2026-12-15T13:26:07.562Z",
  "totais": {
   "modulos": 86,
-  "linhas": 19830,
-  "kb": 1682,
-  "obraKB": 215.5,
+  "linhas": 19906,
+  "kb": 1691,
+  "obraKB": 215.8,
   "naGeracao": 51,
   "foraDaGeracao": [
    "analiseobra.js",
@@ -1014,8 +1014,8 @@
    "exposto": true
   },
   "memoria.js": {
-   "linhas": 401,
-   "kb": 36.8,
+   "linhas": 414,
+   "kb": 37.9,
    "exportacoes": 9,
    "imports": [
     "serializacao.js"
@@ -1144,8 +1144,8 @@
    "exposto": true
   },
   "nucleo.js": {
-   "linhas": 434,
-   "kb": 53,
+   "linhas": 467,
+   "kb": 57.5,
    "exportacoes": 13,
    "imports": [
     "serializacao.js",
@@ -1182,8 +1182,8 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 1619,
-   "kb": 215.5,
+   "linhas": 1622,
+   "kb": 215.8,
    "exportacoes": 6,
    "imports": [
     "escritor.js",
@@ -1585,9 +1585,9 @@
    "exposto": true
   },
   "serializacao.js": {
-   "linhas": 189,
-   "kb": 17.6,
-   "exportacoes": 10,
+   "linhas": 216,
+   "kb": 20,
+   "exportacoes": 12,
    "imports": [],
    "importadoPor": [
     "afeto.js",

@@ -723,12 +723,17 @@
       "estimativaComplexidade": 10
     },
     {
-      "estado": "validada",
+      "estado": "concluida",
       "evidencias": [
         {
           "tipo": "teste",
           "ref": "tests/persistencia/armazenamento.test.js › índices por capítulo e entidade batem com a varredura",
           "data": "2026-12-13"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/persistencia/indices.test.js › índice persistente por entidade consultado sem carregar o histórico",
+          "data": "2026-12-15"
         }
       ],
       "id": "P02-C",
@@ -6690,8 +6695,19 @@
       "estimativaComplexidade": 3
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/persistencia/indices.test.js › índice persistente por entidade consultado sem carregar o histórico",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/persistencia/indices.test.js › índices entram no estado exportado e no checkpoint: retomado, o núcleo responde igual",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P02-C-01",
       "fase": "P02",
       "titulo": "índice persistente por entidade consultado sem carregar o histórico",
@@ -6721,11 +6737,18 @@
       ],
       "migracao": "formato persistido muda: subir VERSAO_CHECKPOINT e recusar ou migrar o antigo com mensagem clara",
       "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
-      "estimativaComplexidade": 3
+      "estimativaComplexidade": 3,
+      "notas": "v4.27: o que a janela pagina vai para o frio com índice próprio: evento por id e, por entidade, uma cadeia de registros por capítulo (na memória, só o último capítulo paginado de cada entidade). historicoDaEntidade(id, limite) lê só os registros do resultado; na janela, não lê o frio. Custo: o arquivo frio cresce com os eventos (60 capítulos: 0,34 → 2,25 MB); o checkpoint não cresce mais por capítulo (150→300: 2,02 e 1,91 KB/cap; v4.26: 2,17 e 2,04)."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/persistencia/indices.test.js › índice temporal (capítulo, instante) persistente",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P02-C-02",
       "fase": "P02",
       "titulo": "índice temporal (capítulo, instante) persistente",
@@ -6754,11 +6777,18 @@
       ],
       "migracao": "formato persistido muda: subir VERSAO_CHECKPOINT e recusar ou migrar o antigo com mensagem clara",
       "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
-      "estimativaComplexidade": 2
+      "estimativaComplexidade": 2,
+      "notas": "v4.27: eventosEntre(capA, capB) — janela da memória, o resto pelo registro do capítulo no frio. Igual ao da obra sem janela nos intervalos testados."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/persistencia/indices.test.js › índice causal persistente (causa → efeitos)",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P02-C-03",
       "fase": "P02",
       "titulo": "índice causal persistente (causa → efeitos)",
@@ -6788,11 +6818,18 @@
       ],
       "migracao": "formato persistido muda: subir VERSAO_CHECKPOINT e recusar ou migrar o antigo com mensagem clara",
       "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
-      "estimativaComplexidade": 3
+      "estimativaComplexidade": 3,
+      "notas": "v4.27: causa → efeitos em memória na janela e no frio quando o efeito sai dela; efeitosDe(id) lê no máximo 1 + nº de efeitos registros."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/persistencia/indices.test.js › índice de pendências (promessas, prazos, segredos) nunca paginado",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P02-C-04",
       "fase": "P02",
       "titulo": "índice de pendências (promessas, prazos, segredos) nunca paginado",
@@ -6821,7 +6858,8 @@
       ],
       "migracao": "formato persistido muda: subir VERSAO_CHECKPOINT e recusar ou migrar o antigo com mensagem clara",
       "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
-      "estimativaComplexidade": 2
+      "estimativaComplexidade": 2,
+      "notas": "v4.27: pendencias() do núcleo — promessas, prazos abertos e segredos (nova ação guardar_segredo; segredo pendente enquanto só os guardiões sabem) — vêm da projeção, que nunca é paginada. Teste com 1.000 capítulos e janela de 6; o episódio pendente do capítulo 1 entra no canal obrigatório da memória no capítulo 1.000. Corrigido junto: o tipo do objetivo (promessa) só era gravado na entidade a partir do segundo evento; promessasPendentes ficava vazia até lá."
     },
     {
       "estado": "pendente",
@@ -6863,8 +6901,24 @@
       "estimativaComplexidade": 2
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/persistencia/checkpoint.test.js › checkpoint versionado com migração ou recusa explícita",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/persistencia/checkpoint.test.js › restauração tudo-ou-nada: falha no meio repõe o estado de todos os subsistemas",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/persistencia/checkpoint.test.js › obra: checkpoint de outra versão é migrado refazendo e conferindo; corrompido ou de outra obra é recusado antes de restaurar",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P02-D-02",
       "fase": "P02",
       "titulo": "checkpoint versionado com migração ou recusa explícita",
@@ -6898,11 +6952,18 @@
       ],
       "migracao": "formato persistido muda: subir VERSAO_CHECKPOINT e recusar ou migrar o antigo com mensagem clara",
       "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
-      "estimativaComplexidade": 2
+      "estimativaComplexidade": 2,
+      "notas": "v4.27: restaurar é tudo-ou-nada (estado anterior reposto se algo falha no meio); o motor confere versão, integridade e número de capítulos antes de escrever qualquer estado. Checkpoint de outra versão é migrado refazendo a obra e conferindo cada capítulo pelo hash (retomada.modo = migrada); se o texto não bate, recusa com a mensagem. O site avisa quando o estado salvo é de outra versão."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/persistencia/checkpoint.test.js › checkpoint corrompido detectado pelo hash",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P02-D-03",
       "fase": "P02",
       "titulo": "checkpoint corrompido detectado pelo hash",
@@ -6937,7 +6998,8 @@
       ],
       "migracao": "formato persistido muda: subir VERSAO_CHECKPOINT e recusar ou migrar o antigo com mensagem clara",
       "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
-      "estimativaComplexidade": 1
+      "estimativaComplexidade": 1,
+      "notas": "v4.27: o hash cobre formato, versão, meta e dados (antes só os dados: mudar meta.capitulo não era detectado). lerCheckpoint(texto) nunca lança: 403 posições alteradas, todas recusadas com motivo ou com conteúdo idêntico."
     },
     {
       "estado": "pendente",

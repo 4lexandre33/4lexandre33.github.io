@@ -156,32 +156,59 @@ export function mapaDeIdentidade(raizes, pular = null) {
   return porObj;
 }
 export const FORMATO_CHECKPOINT = 'motor-narrativo/checkpoint';
+/** v4.27 · P02-D-03: o hash cobre formato, versão, meta e dados — mudar um byte em qualquer parte é detectado. */
+const hashDoCheckpoint = (formato, versao, meta, dados) => fnv(JSON.stringify([formato, versao, meta ?? null, dados]));
+/**
+ * v4.27 · P02-D-02/03: confere um checkpoint sem tocar em estado nenhum. Nunca lança.
+ * → { ok: true } | { ok: false, motivo: 'formato'|'versao'|'corrompido', erro, versao? }
+ */
+export function verificarCheckpoint(ck, versao) {
+  if (!ck || typeof ck !== 'object' || ck.formato !== FORMATO_CHECKPOINT) return { ok: false, motivo: 'formato', erro: 'checkpoint inválido: formato desconhecido' };
+  if (ck.versao !== versao) return { ok: false, motivo: 'versao', versao: ck.versao, erro: `checkpoint de outra versão do motor (${ck.versao}; este é ${versao})` };
+  let h; try { h = hashDoCheckpoint(ck.formato, ck.versao, ck.meta, ck.dados); } catch { h = null; }
+  if (typeof ck.hash !== 'string' || h !== ck.hash) return { ok: false, motivo: 'corrompido', erro: 'checkpoint corrompido (hash não confere)' };
+  if (!ck.dados || typeof ck.dados !== 'object' || !ck.meta || typeof ck.meta !== 'object') return { ok: false, motivo: 'corrompido', erro: 'checkpoint corrompido (sem dados ou meta)' };
+  return { ok: true };
+}
+/**
+ * v4.27 · P02-D-03: lê um checkpoint guardado como texto (arquivo, OPFS). Texto que não é JSON, ou JSON que não confere,
+ * vira recusa com motivo — nunca uma exceção solta. → { ok, ck?, motivo?, erro? }
+ */
+export function lerCheckpoint(texto, versao) {
+  let ck; try { ck = typeof texto === 'string' ? JSON.parse(texto) : texto; } catch { return { ok: false, motivo: 'corrompido', erro: 'checkpoint corrompido (não é JSON válido)' }; }
+  const v = verificarCheckpoint(ck, versao); return v.ok ? { ok: true, ck } : v;
+}
 /**
  * Checkpoint completo de um conjunto de subsistemas que expõem `_estado()` (P02-D, BUG-030).
  * criarCheckpointer({ sistemas, classes, versao }) deve ser chamado logo depois de construir tudo (antes de rodar);
  * exportar(meta) → { formato, versao, meta, hash, dados } (JSON puro); restaurar(ck) preenche o estado no lugar.
+ * v4.27 · P02-D-02: restaurar é tudo-ou-nada — confere, decodifica e checa todos os subsistemas antes de escrever; se uma
+ * escrita falha no meio, o estado anterior de todos os subsistemas é reposto antes de o erro subir.
  */
 export function criarCheckpointer({ sistemas, classes = {}, versao = '', referencias = {}, fabricas = {}, estaticos = {} }) {
   const est = Object.fromEntries(Object.entries(sistemas).map(([k, s]) => { const e = s?._estado?.(); if (!e) throw new Error(`subsistema sem _estado(): ${k}`); return [k, e]; }));
   const raizes = {}; for (const [k, e] of Object.entries(est)) for (const [p, o] of Object.entries(e.pinos)) raizes[`${k}.${p}`] = o;
   const fixos = mapaDeIdentidade(Object.fromEntries(Object.entries(estaticos).map(([k, ns]) => [k, Object.fromEntries(Object.keys(ns).map((x) => [x, ns[x]]))])));
   const identidade = mapaDeIdentidade(raizes, fixos);
-  const RX = /[^\w.<>{}#\[\]:|-]/g;
+  const porNome = () => new Map([...identidade].map(([o, n]) => [n, o])); const fixosPorNome = () => new Map([...fixos].map(([o, n]) => [n, o]));
+  const codificarTudo = () => JSON.stringify(codificar(Object.fromEntries(Object.entries(est).map(([k, e]) => [k, { p: e.pinos, e: e.ler() }])), { pinos: identidade, estaticos: fixos, classes }));
+  const decodificarTudo = (dados) => decodificar(dados, { pinos: porNome(), estaticos: fixosPorNome(), classes, referencias, fabricas });
   return {
     tamanhoIdentidade: identidade.size, tamanhoFixos: fixos.size,
     exportar(meta = {}) {
-      const raiz = Object.fromEntries(Object.entries(est).map(([k, e]) => [k, { p: e.pinos, e: e.ler() }]));
-      const dados = codificar(raiz, { pinos: identidade, estaticos: fixos, classes });
-      const json = JSON.stringify(dados);
-      return { formato: FORMATO_CHECKPOINT, versao, meta, hash: fnv(json), dados: JSON.parse(json) };
+      const json = codificarTudo(); const dados = JSON.parse(json); const m = JSON.parse(JSON.stringify(meta));
+      return { formato: FORMATO_CHECKPOINT, versao, meta: m, hash: hashDoCheckpoint(FORMATO_CHECKPOINT, versao, m, dados), dados };
     },
+    verificar: (ck) => verificarCheckpoint(ck, versao),
     restaurar(ck) {
-      if (!ck || ck.formato !== FORMATO_CHECKPOINT) throw new Error('checkpoint inválido: formato desconhecido');
-      if (ck.versao !== versao) throw new Error(`checkpoint de outra versão do motor (${ck.versao}; este é ${versao})`);
-      if (fnv(JSON.stringify(ck.dados)) !== ck.hash) throw new Error('checkpoint corrompido (hash não confere)');
-      const porNome = new Map([...identidade].map(([o, n]) => [n, o])); const fixosPorNome = new Map([...fixos].map(([o, n]) => [n, o]));
-      const raiz = decodificar(ck.dados, { pinos: porNome, estaticos: fixosPorNome, classes, referencias, fabricas });
-      for (const [k, e] of Object.entries(est)) { if (!raiz[k]) throw new Error(`checkpoint sem o subsistema ${k}`); e.escrever(raiz[k].e); }
+      const v = verificarCheckpoint(ck, versao); if (!v.ok) { const e = new Error(v.erro); e.motivo = v.motivo; throw e; }
+      // a decodificação já preenche os pinos no lugar: o estado atual é guardado antes, para desfazer se algo falhar no meio
+      const antes = codificarTudo();
+      try {
+        const raiz = decodificarTudo(structuredClone(ck.dados));
+        const falta = Object.keys(est).filter((k) => !raiz?.[k]); if (falta.length) { const e = new Error(`checkpoint sem o subsistema ${falta.join(', ')}`); e.motivo = 'corrompido'; throw e; }
+        for (const [k, e] of Object.entries(est)) e.escrever(raiz[k].e); }
+      catch (erro) { const volta = decodificarTudo(JSON.parse(antes)); for (const [k, e] of Object.entries(est)) e.escrever(volta[k].e); erro.motivo ??= 'corrompido'; throw erro; }
       return ck.meta;
     },
   };

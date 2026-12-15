@@ -1371,7 +1371,8 @@ function rodarGerador(fazer, op, N, caps, jaFeitos = 0) {
 async function retomarSalvo(s0) {
   const s = await completarSalvo(s0);
   const v = M.validarSalvo(s); if (!v.ok) { alert('Obra salva inválida: ' + v.erros.join('; ')); return; }
-  $('obOut').innerHTML = s.checkpoint ? `<p class="mut" id="obProg">Retomando do capítulo ${s.capitulosGerados} (estado completo salvo) até o ${s.capitulosPlanejados}…</p>` : `<p class="mut" id="obProg">Retomando: refazendo os ${s.capitulosGerados} capítulos salvos (conferindo os hashes) e continuando até o ${s.capitulosPlanejados}…</p>`;
+  const ckOk = s.checkpoint && s.checkpoint.versao === M.VERSAO_CHECKPOINT; // v4.27 · P02-D-02: checkpoint de outra versão é migrado refazendo e conferindo
+  $('obOut').innerHTML = ckOk ? `<p class="mut" id="obProg">Retomando do capítulo ${s.capitulosGerados} (estado completo salvo) até o ${s.capitulosPlanejados}…</p>` : s.checkpoint ? `<p class="mut" id="obProg">O estado salvo é da versão ${esc(String(s.checkpoint.versao))} do motor; esta é a ${esc(M.VERSAO_CHECKPOINT)}. Refazendo os ${s.capitulosGerados} capítulos (conferindo os hashes) e continuando até o ${s.capitulosPlanejados}…</p>` : `<p class="mut" id="obProg">Retomando: refazendo os ${s.capitulosGerados} capítulos salvos (conferindo os hashes) e continuando até o ${s.capitulosPlanejados}…</p>`;
   const ir = () => rodarGerador((x) => M.retomarObra(s, gerarComModelo, x), s.opcoes, s.capitulosPlanejados, [...s.capitulos], s.capitulosGerados);
   if (s.opcoes.usarModelo) carregarModeloSite().then(ir); else ir();
 }

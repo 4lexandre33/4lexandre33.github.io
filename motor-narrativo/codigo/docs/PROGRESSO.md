@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-15 · v4.27.0 · Especificação mestra v6, incremento 27 (índices persistentes e checkpoint seguro)
+
+O que sai da memória nas obras longas continua consultável: tudo o que uma personagem fez, o que aconteceu entre dois capítulos, o que um evento causou. Promessas, prazos e segredos nunca saem. Uma obra salva no site por uma versão anterior agora é retomada (refazendo e conferindo), em vez de dar erro. Um checkpoint alterado é recusado sem deixar estado pela metade.
+
 ## 2026-12-15 · v4.26.0 · Especificação mestra v6, incremento 26 (inversão do fluxo, testada)
 
 Construí o modo em que cada ação é decidida e registrada antes de a frase ser escrita, com verificação de que o texto não diz o contrário do que aconteceu. Medido com o mesmo avaliador, ele empata em capítulos curtos e piora a variedade do texto em obras longas, por isso ficou como experimento. A obra padrão sai igual.

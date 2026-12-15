@@ -121,7 +121,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | P01-G | Regressões críticas BUG-001…019 com testes | inexistente | concluida |
 | P02-A | Abstração de armazenamento | inexistente | concluida |
 | P02-B | Banco persistente (IndexedDB/OPFS/SQLite/arquivo) | parcial | concluida |
-| P02-C | Índices (entidade, tempo, causal, pendências) | parcial | validada |
+| P02-C | Índices (entidade, tempo, causal, pendências) | parcial | concluida |
 | P02-D | Checkpoints reais com estado e RNG | superficial | validada |
 | P02-E | Paginação e salvamento de obras paginadas | incorreto | validada |
 | P02-F | Recuperação eficiente (Top-K, sem ordenar tudo) | nao_escalavel | validada |

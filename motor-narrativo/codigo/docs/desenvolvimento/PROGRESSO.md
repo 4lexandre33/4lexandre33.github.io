@@ -2,6 +2,25 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 27 · 2026-12-15 · v4.27.0 · P02-C (índices persistentes) e P02-D-02/03 (versão e integridade do checkpoint)
+
+O caminho crítico parou na P03-G-04: a inversão do fluxo não foi adotada. Este incremento fechou o que estava pronto e é pré-requisito de outras fases: a P02-C inteira (que libera a P02-F) e duas das três subtarefas da P02-D. A P02-D-01 depende da P15-C-01, RNG por subsistema, que muda o texto.
+
+**P02-C — o que a janela pagina continua consultável:**
+- **Por entidade:** `historicoDaEntidade(id, limite)`. Os eventos que saem da memória vão para o frio por id, e cada entidade tem uma cadeia de registros por capítulo; na memória fica só o último capítulo paginado de cada uma. O teste compara com a obra sem janela e dá igual, lendo só o que devolve.
+- **Por tempo:** `eventosEntre(capA, capB)`.
+- **Por causa:** `efeitosDe(id)`. Na janela, causa → efeitos fica em memória; quando o efeito sai, vai para o frio.
+- **Pendências:** `pendencias()` dá promessas, prazos abertos e segredos, tirados da projeção, que nunca é paginada. Segredo é a nova ação `guardar_segredo`; fica pendente enquanto só os guardiões sabem. O teste roda 1.000 capítulos com janela de 6.
+- **Corrigido junto:** a entidade do objetivo só recebia o tipo (promessa) no segundo evento, e `promessasPendentes` ficava vazia até lá.
+- **Custo medido:** o arquivo frio cresce com os eventos — em 60 capítulos, de 0,34 para 2,25 MB. É disco, não RAM. O checkpoint, entre os capítulos 150 e 300, cresce menos que antes: 2,02 e 1,91 KB/cap, contra 2,17 e 2,04 na v4.26.
+
+**P02-D-02/03 — checkpoint:**
+- **Hash:** cobre formato, versão, meta e dados. Antes cobria só os dados, e mudar `meta.capitulo` passava. `lerCheckpoint(texto)` nunca lança: num teste com 403 bytes alterados, cada um foi recusado com motivo ou deixou o conteúdo idêntico (ex.: `\u00E9` por `\u00e9`).
+- **Restauração tudo-ou-nada:** a obra confere versão, integridade e número de capítulos antes de escrever qualquer estado. Se uma escrita falha no meio, todos os subsistemas voltam ao estado anterior.
+- **Outra versão:** o checkpoint de outra versão do motor é migrado refazendo a obra e conferindo cada capítulo pelo hash (`retomada.modo = 'migrada'`). Se o motor novo não reproduz o texto salvo, a retomada é recusada com a mensagem. Antes, toda obra salva no site por uma versão anterior falhava ao retomar. Checkpoint corrompido ou de outra obra é recusado.
+
+A obra sai idêntica à v4.26: conferi 40 capítulos e a retomada no capítulo 120.
+
 ## Incremento 26 · 2026-12-15 · v4.26.0 · P03-G: inversão do fluxo implementada e medida — não adotada
 
 **O que foi feito (P03-G-01 a 03, em `experimento.eventoAntes`):**

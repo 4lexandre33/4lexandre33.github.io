@@ -690,6 +690,11 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.27 · Índices persistentes e checkpoint seguro (especificação mestra v6, incremento 27)
+
+- Núcleo: `historicoDaEntidade`, `eventosEntre`, `efeitosDe`, `buscarEvento` (atravessam a janela pelo frio), `pendencias()`, ação `guardar_segredo`.
+- `verificarCheckpoint`, `lerCheckpoint`; o hash do checkpoint cobre formato, versão e meta; a restauração é tudo-ou-nada; o checkpoint de outra versão é migrado refazendo e conferindo (`obra.retomada`).
+
 ## v4.26 · Inversão do fluxo como experimento (especificação mestra v6, incremento 26)
 
 - `experimento.eventoAntes`: o evento da frase é decidido e confirmado antes do texto; `capitulo.elipticos`, `capitulo.coberturaPorCena`.

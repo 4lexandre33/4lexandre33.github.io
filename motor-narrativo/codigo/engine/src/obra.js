@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.26.0';
+export const VERSAO_CHECKPOINT = '4.27.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario } from './pacotes.js';
 import { criarAplicador } from './aprendizado.js';
@@ -721,7 +721,10 @@ export function* gerarObra(opcoes = {}) {
     if (nr) { const velhos = registro.splice(0, nr); arquivarPagina('registro', pad(ate), { ateCapitulo: ate, registro: velhos }); REGISTRO_VIAJANTE.push(...velhos.filter(DO_VIAJANTE)); REGISTRO_VIAJANTE.splice(0, Math.max(0, REGISTRO_VIAJANTE.length - 12)); }
   }
   let C0 = 0;
-  if (opcoes.retomar) { const meta = CKP.restaurar(opcoes.retomar); C0 = meta.capitulo; if (meta.capitulosPlanejados !== nCap) throw new Error(`checkpoint de uma obra com ${meta.capitulosPlanejados} capítulos; pedida com ${nCap}`); OBS.retomadaEm = C0; }
+  if (opcoes.retomar) { // v4.27 · P02-D-02: confere tudo antes de escrever qualquer estado
+    const v = CKP.verificar(opcoes.retomar); if (!v.ok) { const e = new Error(v.erro); e.motivo = v.motivo; e.versaoCheckpoint = v.versao; throw e; }
+    const m0 = opcoes.retomar.meta; if (m0.capitulosPlanejados !== nCap) { const e = new Error(`checkpoint de uma obra com ${m0.capitulosPlanejados} capítulos; pedida com ${nCap}`); e.motivo = 'obra'; throw e; }
+    const meta = CKP.restaurar(opcoes.retomar); C0 = meta.capitulo; OBS.retomadaEm = C0; }
   for (let c = C0; c < nCap; c++) {
     if (CTRL?.checkpoint && c > C0) { CTRL.checkpoint = false; const ck = checkpoint(c); OBS.checkpoints = (OBS.checkpoints || 0) + 1; opcoes.aoCheckpoint?.(ck); }
     else if (CKA && (c > C0 || opcoes._ecoCheckpoint) && c % CKA === 0) { const ck = checkpoint(c); OBS.checkpoints = (OBS.checkpoints || 0) + 1; opcoes.aoCheckpoint?.(ck); if (ARM) gravarArm('checkpoints', pad(c), ck); }

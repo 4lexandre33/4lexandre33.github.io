@@ -728,6 +728,7 @@ var MotorNarrativo = (() => {
     juntar: () => juntar,
     lemasDeOperacao: () => lemasDeOperacao,
     lematizar: () => lematizar,
+    lerCheckpoint: () => lerCheckpoint,
     lerSentido: () => lerSentido,
     lexicoCarregado: () => lexicoCarregado,
     linhagem: () => linhagem,
@@ -842,6 +843,7 @@ var MotorNarrativo = (() => {
     validarUniverso: () => validarUniverso,
     valorDe: () => valorDe,
     verboDoMundo: () => verboDoMundo,
+    verificarCheckpoint: () => verificarCheckpoint,
     verificarComportamentos: () => verificarComportamentos,
     verificarMolde: () => verificarMolde,
     vetorDeSentido: () => vetorDeSentido
@@ -1225,6 +1227,30 @@ var MotorNarrativo = (() => {
     return porObj;
   }
   var FORMATO_CHECKPOINT = "motor-narrativo/checkpoint";
+  var hashDoCheckpoint = (formato, versao, meta, dados) => fnv(JSON.stringify([formato, versao, meta ?? null, dados]));
+  function verificarCheckpoint(ck, versao) {
+    if (!ck || typeof ck !== "object" || ck.formato !== FORMATO_CHECKPOINT) return { ok: false, motivo: "formato", erro: "checkpoint inválido: formato desconhecido" };
+    if (ck.versao !== versao) return { ok: false, motivo: "versao", versao: ck.versao, erro: `checkpoint de outra versão do motor (${ck.versao}; este é ${versao})` };
+    let h;
+    try {
+      h = hashDoCheckpoint(ck.formato, ck.versao, ck.meta, ck.dados);
+    } catch {
+      h = null;
+    }
+    if (typeof ck.hash !== "string" || h !== ck.hash) return { ok: false, motivo: "corrompido", erro: "checkpoint corrompido (hash não confere)" };
+    if (!ck.dados || typeof ck.dados !== "object" || !ck.meta || typeof ck.meta !== "object") return { ok: false, motivo: "corrompido", erro: "checkpoint corrompido (sem dados ou meta)" };
+    return { ok: true };
+  }
+  function lerCheckpoint(texto, versao) {
+    let ck;
+    try {
+      ck = typeof texto === "string" ? JSON.parse(texto) : texto;
+    } catch {
+      return { ok: false, motivo: "corrompido", erro: "checkpoint corrompido (não é JSON válido)" };
+    }
+    const v = verificarCheckpoint(ck, versao);
+    return v.ok ? { ok: true, ck } : v;
+  }
   function criarCheckpointer({ sistemas, classes = {}, versao = "", referencias = {}, fabricas = {}, estaticos = {} }) {
     const est = Object.fromEntries(Object.entries(sistemas).map(([k, s]) => {
       const e = s?._estado?.();
@@ -1235,26 +1261,42 @@ var MotorNarrativo = (() => {
     for (const [k, e] of Object.entries(est)) for (const [p, o] of Object.entries(e.pinos)) raizes[`${k}.${p}`] = o;
     const fixos = mapaDeIdentidade(Object.fromEntries(Object.entries(estaticos).map(([k, ns]) => [k, Object.fromEntries(Object.keys(ns).map((x) => [x, ns[x]]))])));
     const identidade = mapaDeIdentidade(raizes, fixos);
-    const RX4 = /[^\w.<>{}#\[\]:|-]/g;
+    const porNome = () => new Map([...identidade].map(([o, n]) => [n, o]));
+    const fixosPorNome = () => new Map([...fixos].map(([o, n]) => [n, o]));
+    const codificarTudo = () => JSON.stringify(codificar(Object.fromEntries(Object.entries(est).map(([k, e]) => [k, { p: e.pinos, e: e.ler() }])), { pinos: identidade, estaticos: fixos, classes }));
+    const decodificarTudo = (dados) => decodificar(dados, { pinos: porNome(), estaticos: fixosPorNome(), classes, referencias, fabricas });
     return {
       tamanhoIdentidade: identidade.size,
       tamanhoFixos: fixos.size,
       exportar(meta = {}) {
-        const raiz3 = Object.fromEntries(Object.entries(est).map(([k, e]) => [k, { p: e.pinos, e: e.ler() }]));
-        const dados = codificar(raiz3, { pinos: identidade, estaticos: fixos, classes });
-        const json = JSON.stringify(dados);
-        return { formato: FORMATO_CHECKPOINT, versao, meta, hash: fnv(json), dados: JSON.parse(json) };
+        const json = codificarTudo();
+        const dados = JSON.parse(json);
+        const m = JSON.parse(JSON.stringify(meta));
+        return { formato: FORMATO_CHECKPOINT, versao, meta: m, hash: hashDoCheckpoint(FORMATO_CHECKPOINT, versao, m, dados), dados };
       },
+      verificar: (ck) => verificarCheckpoint(ck, versao),
       restaurar(ck) {
-        if (!ck || ck.formato !== FORMATO_CHECKPOINT) throw new Error("checkpoint inválido: formato desconhecido");
-        if (ck.versao !== versao) throw new Error(`checkpoint de outra versão do motor (${ck.versao}; este é ${versao})`);
-        if (fnv(JSON.stringify(ck.dados)) !== ck.hash) throw new Error("checkpoint corrompido (hash não confere)");
-        const porNome = new Map([...identidade].map(([o, n]) => [n, o]));
-        const fixosPorNome = new Map([...fixos].map(([o, n]) => [n, o]));
-        const raiz3 = decodificar(ck.dados, { pinos: porNome, estaticos: fixosPorNome, classes, referencias, fabricas });
-        for (const [k, e] of Object.entries(est)) {
-          if (!raiz3[k]) throw new Error(`checkpoint sem o subsistema ${k}`);
-          e.escrever(raiz3[k].e);
+        const v = verificarCheckpoint(ck, versao);
+        if (!v.ok) {
+          const e = new Error(v.erro);
+          e.motivo = v.motivo;
+          throw e;
+        }
+        const antes = codificarTudo();
+        try {
+          const raiz3 = decodificarTudo(structuredClone(ck.dados));
+          const falta = Object.keys(est).filter((k) => !raiz3?.[k]);
+          if (falta.length) {
+            const e = new Error(`checkpoint sem o subsistema ${falta.join(", ")}`);
+            e.motivo = "corrompido";
+            throw e;
+          }
+          for (const [k, e] of Object.entries(est)) e.escrever(raiz3[k].e);
+        } catch (erro) {
+          const volta = decodificarTudo(JSON.parse(antes));
+          for (const [k, e] of Object.entries(est)) e.escrever(volta[k].e);
+          erro.motivo ?? (erro.motivo = "corrompido");
+          throw erro;
         }
         return ck.meta;
       }
@@ -3056,7 +3098,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.26.0";
+  var VERSAO = "4.27.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -11633,10 +11675,12 @@ N11.extincao 0.5: sumir desaparecer
     devolver: { pre: [{ tipo: "vivo", sujeito: "$agente" }, { tipo: "portador", sujeito: "$agente", objeto: "$objeto" }], efe: [{ tipo: "devolve", sujeito: "$objeto" }] },
     transferir_propriedade: { pre: [{ tipo: "vivo", sujeito: "$agente" }, { tipo: "existe", sujeito: "$objeto" }], efe: [{ tipo: "proprietario", sujeito: "$objeto", objeto: "$paciente" }, { tipo: "dono", sujeito: "$objeto", objeto: "$paciente" }] },
     equipar: { pre: [{ tipo: "vivo", sujeito: "$agente" }, { tipo: "portador", sujeito: "$agente", objeto: "$objeto" }], efe: [{ tipo: "estado", sujeito: "$objeto", objeto: "equipado", valor: true }] },
-    destruir: { pre: [{ tipo: "existe", sujeito: "$objeto" }], efe: [{ tipo: "destruido", sujeito: "$objeto" }] }
+    destruir: { pre: [{ tipo: "existe", sujeito: "$objeto" }], efe: [{ tipo: "destruido", sujeito: "$objeto" }] },
+    // v4.27 · P02-C-04: segredo — quem guarda sabe; fica pendente enquanto só os guardiões sabem
+    guardar_segredo: { observavel: "oculto", pre: [], efe: [{ tipo: "sabe", sujeito: "$agente", objeto: "$fato" }, { tipo: "segredo", sujeito: "$agente", objeto: "$fato" }] }
   };
   var CONDICOES = /* @__PURE__ */ new Set(["vivo", "ferido", "livre_ou_dono", "existe", "cabe", "portador", "estado_igual", "minimo", "sabe", "no_lugar", "nao_ferido", "maximo", "lei"]);
-  var EFEITOS = /* @__PURE__ */ new Set(["esta_em", "dono", "estado", "fisico", "sabe", "cre", "revisa", "refuta", "relacao", "objetivo", "tentou", "contido", "proprietario", "devolve", "destruido", "incrementa", "tempo_corpo", "et"]);
+  var EFEITOS = /* @__PURE__ */ new Set(["esta_em", "dono", "estado", "fisico", "sabe", "cre", "revisa", "refuta", "relacao", "objetivo", "tentou", "contido", "proprietario", "devolve", "destruido", "incrementa", "tempo_corpo", "et", "segredo"]);
   var congelar = (o) => {
     if (o && typeof o === "object" && !Object.isFrozen(o)) {
       Object.freeze(o);
@@ -11705,7 +11749,7 @@ N11.extincao 0.5: sumir desaparecer
   }
   var projVazia = () => ({ lugarDe: {}, posse: {}, prop: {}, contido: {}, local: {}, fisico: {}, saber: {}, prov: {}, cre: {}, provCre: {}, refutado: {}, rel: {}, objetivos: {}, estado: {}, tentativas: 0 });
   function aplicarEvento(E2, ev) {
-    var _a, _b, _c, _d, _e, _f, _g, _h, _i;
+    var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j;
     for (const f of ev.efeitos) {
       const s = f.sujeito, o = f.objeto;
       switch (f.tipo) {
@@ -11838,13 +11882,18 @@ N11.extincao 0.5: sumir desaparecer
         case "objetivo":
           E2.objetivos[s] = o;
           break;
+        case "segredo": {
+          const x = (_h = E2.segredos || (E2.segredos = {}))[o] || (_h[o] = { guardioes: [], desde: ev.instante?.cap ?? null, evento: ev.id ?? null });
+          if (!x.guardioes.includes(s)) x.guardioes.push(s);
+          break;
+        }
         case "tentou":
           E2.tentativas++;
           break;
       }
     }
     if (ev.papeis.fato && ev.testemunhas?.length && ev.tipo !== "mentir" && ev.observavel !== "oculto") {
-      for (const t2 of ev.testemunhas) if (E2.fisico[t2]?.vivo !== false && !((_h = E2.saber)[_i = ev.papeis.fato] || (_h[_i] = [])).includes(t2)) {
+      for (const t2 of ev.testemunhas) if (E2.fisico[t2]?.vivo !== false && !((_i = E2.saber)[_j = ev.papeis.fato] || (_i[_j] = [])).includes(t2)) {
         E2.saber[ev.papeis.fato].push(t2);
         proveniencia(E2, t2, ev.papeis.fato, ev, "testemunhou");
       }
@@ -11908,6 +11957,11 @@ N11.extincao 0.5: sumir desaparecer
       return p;
     };
     const idxCap = /* @__PURE__ */ new Map(), idxEnt = /* @__PURE__ */ new Map(), evPorId = /* @__PURE__ */ new Map();
+    const idxCausa = /* @__PURE__ */ new Map(), ultCapEnt = /* @__PURE__ */ new Map();
+    const entsDe = (ev) => [.../* @__PURE__ */ new Set([ev.agente, ...Object.values(ev.papeis)])].filter((v) => typeof v === "string" && v.startsWith("ent_"));
+    const indexarCausa = (ev) => {
+      for (const c of ev.causas || []) (idxCausa.get(c) || idxCausa.set(c, []).get(c)).push(ev.id);
+    };
     const logJanela = new Proxy(log, LEITURA);
     const logRO = new Proxy(log, { ...LEITURA, get: (t2, k) => {
       if (k === "length") return baseLog + t2.length;
@@ -11926,7 +11980,7 @@ N11.extincao 0.5: sumir desaparecer
       }
       const id = "ent_" + String(++nEnt).padStart(5, "0");
       if (pend.length || emitindoTx) entTx.push(id);
-      entidades.set(id, { id, chave: chave4, classe: dados.classe || chave4.split(":")[0], nome: dados.nome || chave4.split(":").slice(1).join(":"), apelidos: dados.apelidos || [], universo: dados.universo || universo, prototipo: dados.prototipo || null, criadoEm: { ...instanteAtual } });
+      entidades.set(id, { id, chave: chave4, classe: dados.classe || chave4.split(":")[0], nome: dados.nome || chave4.split(":").slice(1).join(":"), apelidos: dados.apelidos || [], universo: dados.universo || universo, prototipo: dados.prototipo || null, criadoEm: { ...instanteAtual }, ...dados.tipoObjetivo ? { tipoObjetivo: dados.tipoObjetivo, dono: dados.dono ?? null } : {} });
       porChave.set(chave4, id);
       return id;
     }
@@ -11971,9 +12025,11 @@ N11.extincao 0.5: sumir desaparecer
       instanteAtual = { ...R2.instante };
       if (R2.contaTipo) Object.assign(contaTipo, R2.contaTipo);
       else for (const ev of R2.log) contaTipo[ev.tipo] = (contaTipo[ev.tipo] || 0) + 1;
+      if (R2.ultCapEnt) for (const [k, v] of R2.ultCapEnt) ultCapEnt.set(k, v);
       for (const ev of R2.log) {
         log.push(congelar(ev));
         evPorId.set(ev.id, ev);
+        indexarCausa(ev);
         (idxCap.get(ev.instante.cap) || idxCap.set(ev.instante.cap, []).get(ev.instante.cap)).push(ev.seq - 1);
         for (const v of /* @__PURE__ */ new Set([ev.agente, ...Object.values(ev.papeis)])) if (typeof v === "string" && v.startsWith("ent_")) (idxEnt.get(v) || idxEnt.set(v, []).get(v)).push(ev.seq - 1);
       }
@@ -12115,6 +12171,7 @@ N11.extincao 0.5: sumir desaparecer
       grafo(ev);
       contaTipo[ev.tipo] = (contaTipo[ev.tipo] || 0) + 1;
       evPorId.set(ev.id, ev);
+      indexarCausa(ev);
       (idxCap.get(ev.instante.cap) || idxCap.set(ev.instante.cap, []).get(ev.instante.cap)).push(ev.seq - 1);
       for (const v of /* @__PURE__ */ new Set([ev.agente, ...Object.values(ev.papeis)])) if (typeof v === "string" && v.startsWith("ent_")) (idxEnt.get(v) || idxEnt.set(v, []).get(v)).push(ev.seq - 1);
       if (ev.seq % intervaloSnapshot === 0) {
@@ -12273,6 +12330,37 @@ N11.extincao 0.5: sumir desaparecer
         if (i === l.length) idxEnt.delete(k);
         else if (i) l.splice(0, i);
       }
+      if (frio) {
+        const porCap = /* @__PURE__ */ new Map(), porEnt = /* @__PURE__ */ new Map();
+        for (const ev of saem) {
+          frio.gravar("ev", ev.id, ev);
+          (porCap.get(ev.instante.cap) || porCap.set(ev.instante.cap, []).get(ev.instante.cap)).push(ev.id);
+          for (const e of entsDe(ev)) {
+            const m = porEnt.get(e) || porEnt.set(e, /* @__PURE__ */ new Map()).get(e);
+            (m.get(ev.instante.cap) || m.set(ev.instante.cap, []).get(ev.instante.cap)).push(ev.id);
+          }
+          for (const c of ev.causas || []) frio.gravar("icausa", c, [...frio.ler("icausa", c) || [], ev.id]);
+        }
+        for (const [cp, ids] of porCap) frio.gravar("icap", String(cp), [...frio.ler("icap", String(cp)) || [], ...ids]);
+        for (const [e, m] of porEnt) for (const [cp, ids] of [...m].sort((a, b) => a[0] - b[0])) {
+          const ult = ultCapEnt.get(e);
+          const chave4 = e + "@" + cp;
+          if (ult === cp) {
+            const r2 = frio.ler("ient", chave4);
+            frio.gravar("ient", chave4, { ids: [...r2.ids, ...ids], ant: r2.ant });
+          } else {
+            frio.gravar("ient", chave4, { ids, ant: ult ?? null });
+            ultCapEnt.set(e, cp);
+          }
+        }
+      }
+      for (const ev of saem) for (const c of ev.causas || []) {
+        const l = idxCausa.get(c);
+        if (!l) continue;
+        const i = l.indexOf(ev.id);
+        if (i >= 0) l.splice(i, 1);
+        if (!l.length) idxCausa.delete(c);
+      }
       return saem;
     }
     const OBJ_FINAIS = /* @__PURE__ */ new Set(["concluido", "frustrado", "abandonado", "impossivel", "cumpridoPorOutro", "substituido", "alterado", "cancelado", "cumprido"]);
@@ -12310,7 +12398,7 @@ N11.extincao 0.5: sumir desaparecer
     }
     function exportarEstado() {
       if (pend.length) throw new Error("checkpoint com transação aberta: confirme ou descarte antes");
-      const corpo = { versaoSchema: 1, universo, contadores: { nEnt, nEv, nRel }, baseLog, contaTipo, instante: instanteAtual, entidades: [...entidades.values()], chaves: [...porChave.entries()], log, relacoes: [...relacoes.values()], abertaPor: [...abertaPor.entries()], violacoes, rejeitados, E: E2, snapshots: snapshots.slice(-2), excecoes: EXC, operadores: [...ops.entries()].filter(([k]) => !ACOES[k]) };
+      const corpo = { versaoSchema: 1, universo, contadores: { nEnt, nEv, nRel }, baseLog, contaTipo, instante: instanteAtual, entidades: [...entidades.values()], chaves: [...porChave.entries()], log, relacoes: [...relacoes.values()], abertaPor: [...abertaPor.entries()], violacoes, rejeitados, E: E2, snapshots: snapshots.slice(-2), ...ultCapEnt.size ? { ultCapEnt: [...ultCapEnt] } : {}, excecoes: EXC, operadores: [...ops.entries()].filter(([k]) => !ACOES[k]) };
       const json = JSON.stringify(corpo);
       return { ...JSON.parse(json), hash: hashEstado(json) };
     }
@@ -12469,6 +12557,44 @@ N11.extincao 0.5: sumir desaparecer
         return l.slice(Math.max(0, l.length - limite)).map((i) => log[i - baseLog]).filter(Boolean);
       },
       exportarEstado,
+      // v4.27 · P02-C: consultas que atravessam a janela (o paginado vem do frio pelo índice; sem frio, só a janela)
+      buscarEvento: (id) => evPorId.get(id) || (frio ? frio.ler("ev", id) ?? null : null),
+      historicoDaEntidade: (id, limite = Infinity) => {
+        const jan = (idxEnt.get(id) || []).map((i) => log[i - baseLog]).filter(Boolean);
+        if (jan.length >= limite || !frio) return jan.slice(Math.max(0, jan.length - limite));
+        const ids = [];
+        let cp = ultCapEnt.get(id);
+        while (cp != null && ids.length + jan.length < limite) {
+          const r = frio.ler("ient", id + "@" + cp);
+          if (!r) break;
+          ids.unshift(...r.ids);
+          cp = r.ant;
+        }
+        const fora = ids.slice(Math.max(0, ids.length - (limite - jan.length))).map((x) => frio.ler("ev", x));
+        return [...fora, ...jan];
+      },
+      eventosEntre: (capA, capB) => {
+        const out = [];
+        for (let c = capA; c <= capB; c++) {
+          if (idxCap.has(c)) {
+            out.push(...idxCap.get(c).map((i) => log[i - baseLog]));
+            continue;
+          }
+          const ids = frio?.ler("icap", String(c));
+          if (ids) out.push(...ids.map((x) => frio.ler("ev", x)));
+        }
+        return out;
+      },
+      efeitosDe: (id) => {
+        const ids = [...frio?.ler("icausa", id) || [], ...idxCausa.get(id) || []];
+        return ids.map((x) => evPorId.get(x) || frio?.ler("ev", x)).filter(Boolean);
+      },
+      pendencias: () => ({
+        promessas: Object.entries(E2.objetivos).filter(([oid, est]) => !OBJ_FINAIS.has(est) && entidades.get(oid)?.tipoObjetivo === "promessa").map(([oid, est]) => ({ id: oid, nome: nomeDe(oid), estado: est })),
+        prazos: Object.entries(E2.tempo?.prazos || {}).filter(([, x]) => x.estado === "aberto").map(([pid, x]) => ({ id: pid, ...x })),
+        segredos: Object.entries(E2.segredos || {}).filter(([f, x]) => (E2.saber[f] || []).every((q) => x.guardioes.includes(q))).map(([f, x]) => ({ fato: f, guardioes: x.guardioes.map(nomeDe), desde: x.desde }))
+      }),
+      indicesPersistentes: () => !!frio,
       totalEventos: () => baseLog + log.length,
       eventosDesde: (i) => log.slice(Math.max(0, i - baseLog)),
       primeiroEmMemoria: () => baseLog,
@@ -12520,7 +12646,7 @@ N11.extincao 0.5: sumir desaparecer
           ultimosEventos: log.slice(-25).map((ev) => ({ id: ev.id, tipo: ev.tipo, cap: ev.instante.cap, agente: nomeDe(ev.agente), papeis: Object.fromEntries(Object.entries(ev.papeis).map(([k, v]) => [k, typeof v === "string" && v.startsWith("ent_") ? nomeDe(v) : v])), causas: ev.causas, intencao: ev.intencao }))
         };
       }
-    }, { entidades, porChave, log, contaTipo, snapshots, relacoes, idxS, idxP, idxO, abertaPor, violacoes, rejeitados, AUD, entidadesFora, ops, EXC, idxCap, idxEnt, evPorId, porInstancia, instDe }, {
+    }, { entidades, porChave, log, contaTipo, snapshots, relacoes, idxS, idxP, idxO, abertaPor, violacoes, rejeitados, AUD, entidadesFora, ops, EXC, idxCap, idxEnt, evPorId, porInstancia, instDe, idxCausa, ultCapEnt }, {
       baseLog: [() => baseLog, (x) => {
         baseLog = x;
       }],
@@ -21229,12 +21355,25 @@ N11.extincao 0.5: sumir desaparecer
     if (salvo.checkpoint) {
       const k = salvo.checkpoint.meta?.capitulo;
       if (k !== salvo.capitulosGerados) throw new Error(`checkpoint do capítulo ${k}, mas o salvo tem ${salvo.capitulosGerados} gerados`);
-      if ((salvo.checkpoint.meta.hashes || []).some((h, i2) => h !== salvo.hashes[i2])) throw new Error("checkpoint não corresponde aos capítulos salvos (hashes diferentes)");
-      const it2 = gerarObra2({ ...salvo.opcoes, ...extra, retomar: salvo.checkpoint });
-      let r2;
-      while (!(r2 = it2.next()).done) yield r2.value;
-      return r2.value;
+      if ((salvo.checkpoint.meta.hashes || []).some((h, i) => h !== salvo.hashes[i])) throw new Error("checkpoint não corresponde aos capítulos salvos (hashes diferentes)");
+      const it = gerarObra2({ ...salvo.opcoes, ...extra, retomar: salvo.checkpoint });
+      let r;
+      try {
+        r = it.next();
+      } catch (e) {
+        if (e?.motivo !== "versao") throw new Error(`checkpoint recusado: ${e.message}`);
+        return yield* refazerConferindo(salvo, gerarObra2, extra, { de: salvo.checkpoint.versao, motivo: e.message });
+      }
+      while (!r.done) {
+        yield r.value;
+        r = it.next();
+      }
+      if (r.value && typeof r.value === "object") r.value.retomada = { modo: "checkpoint", capitulo: salvo.capitulosGerados };
+      return r.value;
     }
+    return yield* refazerConferindo(salvo, gerarObra2, extra, null);
+  }
+  function* refazerConferindo(salvo, gerarObra2, extra, migracao) {
     const it = gerarObra2({ ...salvo.opcoes, ...extra });
     let i = 0, r;
     while (!(r = it.next()).done) {
@@ -21243,6 +21382,7 @@ N11.extincao 0.5: sumir desaparecer
       } else yield r.value;
       i++;
     }
+    if (r.value && typeof r.value === "object") r.value.retomada = { modo: migracao ? "migrada" : "refeita", capitulo: salvo.capitulosGerados, ...migracao ? { de: migracao.de, motivo: migracao.motivo } : {} };
     return r.value;
   }
 
@@ -22007,7 +22147,7 @@ N11.extincao 0.5: sumir desaparecer
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.26.0";
+  var VERSAO_CHECKPOINT = "4.27.0";
   var POS_RX = /(^|[^\p{L}])(sorri\p{L}*|riu|ria|riam|rindo|risada\p{L}*|alegr\p{L}*|feliz\p{L}*|content\p{L}*|aliviad\p{L}*|achou graça|quase riu|satisfeit\p{L}*|animad\p{L}*)(?![\p{L}])/iu;
   var NEG_RX = /(^|[^\p{L}])(chor\p{L}*|lágrima\p{L}*|desesper\p{L}*|trist\p{L}*|apavor\p{L}*|angústia|amargur\p{L}*)(?![\p{L}])/iu;
   var DOR_FERIDO = ["O ombro ainda latejava a cada movimento mais brusco.", "O ferimento repuxava quando ele esquecia e esticava o braço.", "Cada passo lembrava a luta: o corpo ainda não tinha perdoado.", "Doía para respirar fundo, e ele respirava raso de propósito.", "O curativo estava úmido de novo; ele fingiu não perceber."];
@@ -22962,9 +23102,21 @@ N11.extincao 0.5: sumir desaparecer
     }
     let C0 = 0;
     if (opcoes.retomar) {
+      const v = CKP.verificar(opcoes.retomar);
+      if (!v.ok) {
+        const e = new Error(v.erro);
+        e.motivo = v.motivo;
+        e.versaoCheckpoint = v.versao;
+        throw e;
+      }
+      const m0 = opcoes.retomar.meta;
+      if (m0.capitulosPlanejados !== nCap) {
+        const e = new Error(`checkpoint de uma obra com ${m0.capitulosPlanejados} capítulos; pedida com ${nCap}`);
+        e.motivo = "obra";
+        throw e;
+      }
       const meta = CKP.restaurar(opcoes.retomar);
       C0 = meta.capitulo;
-      if (meta.capitulosPlanejados !== nCap) throw new Error(`checkpoint de uma obra com ${meta.capitulosPlanejados} capítulos; pedida com ${nCap}`);
       OBS.retomadaEm = C0;
     }
     for (let c = C0; c < nCap; c++) {
@@ -27839,7 +27991,8 @@ function rodarGerador(fazer, op, N, caps, jaFeitos = 0) {
 async function retomarSalvo(s0) {
   const s = await completarSalvo(s0);
   const v = M.validarSalvo(s); if (!v.ok) { alert('Obra salva inválida: ' + v.erros.join('; ')); return; }
-  $('obOut').innerHTML = s.checkpoint ? `<p class="mut" id="obProg">Retomando do capítulo ${s.capitulosGerados} (estado completo salvo) até o ${s.capitulosPlanejados}…</p>` : `<p class="mut" id="obProg">Retomando: refazendo os ${s.capitulosGerados} capítulos salvos (conferindo os hashes) e continuando até o ${s.capitulosPlanejados}…</p>`;
+  const ckOk = s.checkpoint && s.checkpoint.versao === M.VERSAO_CHECKPOINT; // v4.27 · P02-D-02: checkpoint de outra versão é migrado refazendo e conferindo
+  $('obOut').innerHTML = ckOk ? `<p class="mut" id="obProg">Retomando do capítulo ${s.capitulosGerados} (estado completo salvo) até o ${s.capitulosPlanejados}…</p>` : s.checkpoint ? `<p class="mut" id="obProg">O estado salvo é da versão ${esc(String(s.checkpoint.versao))} do motor; esta é a ${esc(M.VERSAO_CHECKPOINT)}. Refazendo os ${s.capitulosGerados} capítulos (conferindo os hashes) e continuando até o ${s.capitulosPlanejados}…</p>` : `<p class="mut" id="obProg">Retomando: refazendo os ${s.capitulosGerados} capítulos salvos (conferindo os hashes) e continuando até o ${s.capitulosPlanejados}…</p>`;
   const ir = () => rodarGerador((x) => M.retomarObra(s, gerarComModelo, x), s.opcoes, s.capitulosPlanejados, [...s.capitulos], s.capitulosGerados);
   if (s.opcoes.usarModelo) carregarModeloSite().then(ir); else ir();
 }

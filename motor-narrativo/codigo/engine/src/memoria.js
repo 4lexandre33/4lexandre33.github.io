@@ -385,10 +385,22 @@ export function* retomarObra(salvo, gerarObra, extra = {}) {
     const k = salvo.checkpoint.meta?.capitulo;
     if (k !== salvo.capitulosGerados) throw new Error(`checkpoint do capítulo ${k}, mas o salvo tem ${salvo.capitulosGerados} gerados`);
     if ((salvo.checkpoint.meta.hashes || []).some((h, i) => h !== salvo.hashes[i])) throw new Error('checkpoint não corresponde aos capítulos salvos (hashes diferentes)');
+    // v4.27 · P02-D-02: checkpoint de outra versão do motor é migrado refazendo a obra e conferindo cada capítulo pelo
+    // hash (o caminho dos salvos sem checkpoint); se o motor novo não reproduz o texto salvo, a retomada é recusada.
+    // Checkpoint corrompido ou de outra obra é recusado com a mensagem do motivo — nada de estado parcial.
     const it = gerarObra({ ...salvo.opcoes, ...extra, retomar: salvo.checkpoint }); let r;
-    while (!(r = it.next()).done) yield r.value;
+    try { r = it.next(); }
+    catch (e) {
+      if (e?.motivo !== 'versao') throw new Error(`checkpoint recusado: ${e.message}`);
+      return yield* refazerConferindo(salvo, gerarObra, extra, { de: salvo.checkpoint.versao, motivo: e.message });
+    }
+    while (!r.done) { yield r.value; r = it.next(); }
+    if (r.value && typeof r.value === 'object') r.value.retomada = { modo: 'checkpoint', capitulo: salvo.capitulosGerados };
     return r.value;
   }
+  return yield* refazerConferindo(salvo, gerarObra, extra, null);
+}
+function* refazerConferindo(salvo, gerarObra, extra, migracao) {
   const it = gerarObra({ ...salvo.opcoes, ...extra });
   let i = 0, r;
   while (!(r = it.next()).done) {
@@ -396,5 +408,6 @@ export function* retomarObra(salvo, gerarObra, extra = {}) {
     else yield r.value;
     i++;
   }
+  if (r.value && typeof r.value === 'object') r.value.retomada = { modo: migracao ? 'migrada' : 'refeita', capitulo: salvo.capitulosGerados, ...(migracao ? { de: migracao.de, motivo: migracao.motivo } : {}) };
   return r.value;
 }
