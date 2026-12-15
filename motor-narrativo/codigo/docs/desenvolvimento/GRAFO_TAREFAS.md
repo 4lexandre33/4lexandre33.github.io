@@ -174,7 +174,7 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 |---|---|---|---|---|---|---|
 | P05-A | BDI universal incluindo o protagonista | P1 | 13 | concluida | P04-D, P01-BUG-023, P05-A-01, P05-A-02, P05-A-03 | tests/integracao/bdi.test.js › as escolhas do protagonista saem do BDI, com o enredo como pressão (e não roteiro) |
 | P05-B | GOAP sobre estado semântico real | P1 | 12 | concluida | P03-B, P05-A, P05-B-01, P05-B-02, P05-B-03, P05-B-04 | tests/integracao/planejador.test.js › o agente acha uma cadeia de 4+ operadores que não está escrita em lugar nenhum do código |
-| P05-C | Psicologia multicamadas e conflitos internos | P1 | 9 | pendente | P05-A, P05-C-01, P05-C-02, P05-C-03 | — |
+| P05-C | Psicologia multicamadas e conflitos internos | P1 | 9 | concluida | P05-A, P05-C-01, P05-C-02, P05-C-03 | tests/integracao/psicologia.test.js › camadas psicológicas separadas (temperamento a vieses); tests/integracao/psicologia.test.js › traços influenciam decisão, fala e estratégia; tests/integracao/psicologia.test.js › conflitos internos e dilemas com resolução registrada |
 | P05-D | Emoções multitemporais (OCC/Scherer) | P1 | 8 | pendente | P05-C, P05-D-01, P05-D-02, P05-D-03 | — |
 | P05-E | Teoria da mente configurável | P1 | 8 | pendente | P04-D, P05-C, P05-E-01, P05-E-02, P05-E-03 | — |
 | P05-F | Relacionamentos com causa rastreável | P1 | 7 | pendente | P05-D, P05-E, P05-F-01, P05-F-02, P05-F-03 | — |
@@ -188,9 +188,9 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P05-B-02 | A* com heurística admissível, memoização e poda | P1 | 3 | concluida | P03-B, P05-A, P05-B-01 | tests/integracao/planejador.test.js › acha o plano de menor custo, não o de menos passos; tests/integracao/planejador.test.js › respeita o limite de nós e memoiza a mesma pergunta |
 | P05-B-03 | metas concorrentes e planos interrompidos | P1 | 3 | concluida | P03-B, P05-A, P05-B-02 | tests/integracao/planejador.test.js › a meta mais urgente interrompe o plano, e o plano interrompido é retomado depois |
 | P05-B-04 | planos não escritos como sequência | P1 | 2 | concluida | P03-B, P05-A, P05-B-03 | tests/integracao/planejador.test.js › o agente acha uma cadeia de 4+ operadores que não está escrita em lugar nenhum do código |
-| P05-C-01 | camadas psicológicas separadas (temperamento a vieses) | P1 | 3 | pendente | P05-A | — |
-| P05-C-02 | traços influenciam decisão, fala e estratégia | P1 | 3 | pendente | P05-A, P05-C-01 | — |
-| P05-C-03 | conflitos internos e dilemas com resolução registrada | P1 | 3 | pendente | P05-A, P05-C-02 | — |
+| P05-C-01 | camadas psicológicas separadas (temperamento a vieses) | P1 | 3 | concluida | P05-A | tests/integracao/psicologia.test.js › camadas psicológicas separadas (temperamento a vieses) |
+| P05-C-02 | traços influenciam decisão, fala e estratégia | P1 | 3 | concluida | P05-A, P05-C-01 | tests/integracao/psicologia.test.js › traços influenciam decisão, fala e estratégia |
+| P05-C-03 | conflitos internos e dilemas com resolução registrada | P1 | 3 | concluida | P05-A, P05-C-02 | tests/integracao/psicologia.test.js › conflitos internos e dilemas com resolução registrada |
 | P05-D-01 | quatro escalas emocionais (emoção, humor, estado, personalidade) | P1 | 3 | pendente | P05-C | — |
 | P05-D-02 | avaliação OCC com expectativa, controle e responsabilidade | P1 | 3 | pendente | P05-C, P05-D-01 | — |
 | P05-D-03 | regulação emocional por personagem | P1 | 2 | pendente | P05-C, P05-D-02 | — |
@@ -517,21 +517,6 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
   - aceita quando: nota nova e multidimensional não pioram; custos registrados
   - teste: `tests/integracao/fluxo-invertido.test.js › A/B da inversão contra o fluxo atual`
   - depende de: P03-C, P03-D, P03-E, P03-F, P03-G-03
-
-## P05-C · Psicologia multicamadas e conflitos internos
-
-- **P05-C-01** camadas psicológicas separadas (temperamento a vieses) _(pendente, P1, complexidade 3)_
-  - aceita quando: cada camada tem estado próprio e muda em escala de tempo própria
-  - teste: `tests/integracao/psicologia.test.js › camadas psicológicas separadas (temperamento a vieses)`
-  - depende de: P05-A
-- **P05-C-02** traços influenciam decisão, fala e estratégia _(pendente, P1, complexidade 3)_
-  - aceita quando: mesmo cenário com traços diferentes → decisões diferentes, explicadas
-  - teste: `tests/integracao/psicologia.test.js › traços influenciam decisão, fala e estratégia`
-  - depende de: P05-A, P05-C-01
-- **P05-C-03** conflitos internos e dilemas com resolução registrada _(pendente, P1, complexidade 3)_
-  - aceita quando: valores incompatíveis geram hesitação ou sacrifício; crítico psicológico usa o contexto
-  - teste: `tests/integracao/psicologia.test.js › conflitos internos e dilemas com resolução registrada`
-  - depende de: P05-A, P05-C-02
 
 ## P05-D · Emoções multitemporais (OCC/Scherer)
 

@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-15 · v4.37.0 · Especificação mestra v6, incremento 37 (psicologia)
+
+Os personagens ganharam uma psicologia em camadas, cada uma no seu ritmo: emoções passam logo, o humor dura alguns capítulos, o estresse semanas, e traumas e traços quase não mudam. Traços e valores decidem como cada um age, fala e enfrenta um oponente, sempre com a explicação. Quando dois valores se chocam, o personagem hesita ou sacrifica um deles, e isso fica registrado. Agir contra o próprio jeito só é apontado como erro quando nada na situação explica.
+
 ## 2026-12-15 · v4.36.0 · Especificação mestra v6, incremento 36 (agentes coletivos)
 
 Clãs, conselhos e organizações agora existem como agentes. Cada um tem líder, membros, hierarquia e um jeito próprio de decidir: pelo líder, por voto ou pelo conselho. Também têm caixa, territórios e reputação. Uma facção interna pode derrubar o líder se tiver apoio, e o motivo fica registrado.

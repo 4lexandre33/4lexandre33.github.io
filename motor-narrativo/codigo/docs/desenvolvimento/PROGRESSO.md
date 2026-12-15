@@ -2,6 +2,24 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 37 · 2026-12-15 · v4.37.0 · P05-C: psicologia multicamadas e conflitos internos
+
+- **P05-C-01:** as 19 camadas da seção 47, cada uma com estado próprio e o seu ritmo de mudança (`engine/src/psicologia.js`).
+  - Meia-vida: a emoção passa em meio capítulo, o humor em 4, o estado psicológico em 20, o medo em 80 e o trauma em 1.000.
+  - Traço, valor, temperamento e vieses não voltam sozinhos e quase não se movem.
+  - As ligações entre camadas são explícitas e ficam registradas: emoção vira humor e estresse; estresse acumulado vira trauma; trauma repetido muda o temperamento.
+- **P05-C-02:** decisão, fala e estratégia saem dos traços, dos valores, das necessidades, dos vieses e do medo do momento, sempre com o que mais pesou.
+  - **Teste:** perfis opostos escolhem confrontar × esperar ou negociar e falam ríspido × cauteloso.
+  - Um medo novo muda a estratégia da mesma pessoa.
+  - As psiques dos agentes da obra, feitas dos traços que eles já têm, escolhem estratégias diferentes entre si.
+- **P05-C-03:** o conflito entre valores vira dilema quando os dois lados pesam quase igual.
+  - Quem é prudente hesita, e o estresse sobe.
+  - Quem decide sacrifica o valor da opção perdida: a dissonância sobe, o arrependimento fica possível e o registro guarda o motivo.
+  - Uma motivação forte vence a hesitação.
+  - O crítico psicológico só acusa "fora do personagem" quando nada no contexto explica a ação (motivação, emoção sem autocontrole ou pressão social). Agir contra um traço fraco nunca conta como fora do personagem.
+
+**Limite:** a prosa e os agentes da obra ainda não usam este modelo. Ligar isso muda o texto e precisa de A/B. A obra sai idêntica à da v4.36.
+
 ## Incremento 36 · 2026-12-15 · v4.36.0 · P05-G: agentes coletivos
 
 - **P05-G-01:** a organização vive no núcleo e só muda por eventos (`engine/src/coletivos.js`).

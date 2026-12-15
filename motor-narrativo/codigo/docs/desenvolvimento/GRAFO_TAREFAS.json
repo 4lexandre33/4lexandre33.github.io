@@ -1887,8 +1887,24 @@
       "notas": "v4.23: planejador A* (engine/src/planejador.js) sobre os operadores declarativos e o estado do núcleo: relevância por regressão, heurística admissível (máximo, entre as condições que faltam, do menor custo de quem as alcança), poda por melhor g, memoização e limite de nós; executor de metas concorrentes com suspensão e retomada. Exemplo achado: estudar → seguir → pegar_coisa → dar → ouvir → explicar (custo 11, 384 nós). Ainda não substitui o GOAP próprio dos agentes na obra (ações do agente são outro vocabulário)."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/psicologia.test.js › camadas psicológicas separadas (temperamento a vieses)",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/psicologia.test.js › traços influenciam decisão, fala e estratégia",
+          "data": "2026-12-15"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/psicologia.test.js › conflitos internos e dilemas com resolução registrada",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P05-C",
       "fase": "P05",
       "titulo": "Psicologia multicamadas e conflitos internos",
@@ -9929,8 +9945,14 @@
       "estimativaComplexidade": 2
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/psicologia.test.js › camadas psicológicas separadas (temperamento a vieses)",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P05-C-01",
       "fase": "P05",
       "titulo": "camadas psicológicas separadas (temperamento a vieses)",
@@ -9963,11 +9985,18 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 3
+      "estimativaComplexidade": 3,
+      "notas": "v4.37: engine/src/psicologia.js — as 19 camadas da seção 47, cada uma com estado e meia-vida próprios (emoção 0,5 cap; humor 4; estado psicológico 20; medo 80; trauma 1000; traço, valor, temperamento e vieses não voltam sozinhos e só se movem com taxa pequena). Ligações entre camadas explícitas e registradas: emoção → humor e estresse; estresse acumulado → trauma; trauma repetido → temperamento."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/psicologia.test.js › traços influenciam decisão, fala e estratégia",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P05-C-02",
       "fase": "P05",
       "titulo": "traços influenciam decisão, fala e estratégia",
@@ -10001,11 +10030,18 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 3
+      "estimativaComplexidade": 3,
+      "notas": "v4.37: decidir (traços, valores, necessidades, risco com otimismo, perda com aversão à perda, status quo, medo do contexto), estiloDeFala (registro, aspereza, rodeio, extensão) e estrategia (confrontar/negociar/enganar/esperar/recuar), sempre com as contribuições que mais pesaram. Teste: perfis opostos → confrontar × esperar/negociar, fala ríspida × cautelosa; um medo novo muda a estratégia da mesma pessoa; as psiques dos agentes da obra (psiqueDoAgente, com os traços que já têm) escolhem estratégias diferentes. A prosa ainda não usa (mudaria o texto; precisa de A/B)."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/integracao/psicologia.test.js › conflitos internos e dilemas com resolução registrada",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P05-C-03",
       "fase": "P05",
       "titulo": "conflitos internos e dilemas com resolução registrada",
@@ -10040,7 +10076,8 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 3
+      "estimativaComplexidade": 3,
+      "notas": "v4.37: conflitoInterno — valores opostos com diferença menor que o limiar viram dilema: quem é prudente hesita (estresse sobe); quem decide sacrifica o valor da opção perdida (dissonância sobe, arrependimento possível, registro com o motivo); motivação forte vence a hesitação. criticoPsicologico — agir contra um traço forte só é PSI-FORA-DO-PERSONAGEM quando nada no contexto explica (motivação, emoção sem autocontrole, pressão social); traço fraco nunca é."
     },
     {
       "estado": "pendente",

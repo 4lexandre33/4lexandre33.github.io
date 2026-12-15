@@ -461,6 +461,7 @@ var MotorNarrativo = (() => {
     BIBLIOTECA: () => BIBLIOTECA,
     CAMADAS: () => CAMADAS,
     CAMADAS_MEMORIA: () => CAMADAS_MEMORIA,
+    CAMADAS_PSIQUE: () => CAMADAS_PSIQUE,
     CATALOGOS: () => CATALOGOS,
     CATEGORIAS: () => CATEGORIAS,
     CLASSES: () => CLASSES,
@@ -565,6 +566,7 @@ var MotorNarrativo = (() => {
     TRACOS: () => TRACOS,
     TRACOS_LUGAR: () => TRACOS_LUGAR,
     TRACOS_OBJETO: () => TRACOS_OBJETO,
+    TRACOS_PSIQUE: () => TRACOS_PSIQUE,
     TRANSFORMA: () => TRANSFORMA,
     UNIVERSOS: () => UNIVERSOS,
     VALIDACAO_CALIBRACAO: () => VALIDACAO,
@@ -573,6 +575,7 @@ var MotorNarrativo = (() => {
     VERSAO_CHECKPOINT: () => VERSAO_CHECKPOINT,
     VERSAO_FORMATO_PACOTE: () => VERSAO_FORMATO_PACOTE,
     VERSAO_SALVO: () => VERSAO_SALVO,
+    VIESES_COGNITIVOS: () => VIESES,
     VINCULOS: () => VINCULOS,
     acharExcecao: () => acharExcecao,
     acoesDoPacote: () => acoesDoPacote,
@@ -643,6 +646,7 @@ var MotorNarrativo = (() => {
     concordarAdj: () => concordarAdj,
     conferirCamadas: () => conferirCamadas,
     configVazia: () => configVazia,
+    conflitoInterno: () => conflitoInterno,
     conjAntigo: () => conjAntigo,
     conjugar: () => conjugar,
     conjugarPB: () => conjugar2,
@@ -683,6 +687,7 @@ var MotorNarrativo = (() => {
     criarNarrativa: () => criarNarrativa,
     criarNucleo: () => criarNucleo,
     criarObstaculos: () => criarObstaculos,
+    criarPsique: () => criarPsique,
     criarRecuperacaoHibrida: () => criarRecuperacaoHibrida,
     criarRede: () => criarRede,
     criarRegistro: () => criarRegistro,
@@ -691,8 +696,10 @@ var MotorNarrativo = (() => {
     criarTempoDoDiscurso: () => criarTempoDoDiscurso,
     criarVocabulario: () => criarVocabulario,
     criticarCapitulo: () => criticarCapitulo,
+    criticoPsicologico: () => criticoPsicologico,
     custoDoOperador: () => custoDoOperador,
     decidirColetivo: () => decidirColetivo,
+    decidirPsique: () => decidir,
     decodificar: () => decodificar,
     dentroDe: () => dentroDe,
     descarregarCombinacoes: () => descarregarCombinacoes,
@@ -712,6 +719,8 @@ var MotorNarrativo = (() => {
     estatisticasRelacoes: () => estatisticasRelacoes,
     estatutoDe: () => estatutoDe,
     estenderClasses: () => estenderClasses,
+    estiloDeFala: () => estiloDeFala,
+    estrategiaPsique: () => estrategia,
     excecaoNarrativa: () => excecaoNarrativa,
     executar: () => executar,
     executarAcao: () => executar2,
@@ -795,6 +804,7 @@ var MotorNarrativo = (() => {
     promover: () => promover,
     promptParaIA: () => promptParaIA,
     proposicaoDe: () => proposicaoDe,
+    psiqueDoAgente: () => psiqueDoAgente,
     rastrear: () => rastrear2,
     realizarAcao: () => realizar2,
     realizarComportamento: () => realizar,
@@ -3125,7 +3135,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.36.0";
+  var VERSAO = "4.37.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -15035,7 +15045,7 @@ N11.extincao 0.5: sumir desaparecer
       }
       garantirMedios(cap6);
     }
-    function decidir(cap6) {
+    function decidir2(cap6) {
       const longo = criarLongo(cap6);
       if (longo) return { textos: [] };
       garantirMedios(cap6);
@@ -15125,7 +15135,7 @@ N11.extincao 0.5: sumir desaparecer
     }
     return exporEstado({ FABRICAS, nomes, criar, registrar: (...ts) => {
       for (const t2 of ts) if (t2) transicoes.push(t2);
-    }, O: O3, mundo: m, foco, alvoAliado, iniciarCena, resolverCena, prometer, inicioCapitulo, decidir, sequela, arcoUrgente, definirViesRitmo: (f) => {
+    }, O: O3, mundo: m, foco, alvoAliado, iniciarCena, resolverCena, prometer, inicioCapitulo, decidir: decidir2, sequela, arcoUrgente, definirViesRitmo: (f) => {
       viesRitmo = f;
     }, assuntos, falaDeFato, narrarPendentes, criarLongo, garantirMedios, inicializar, necessidade, rel: rel2 }, { O: O3, m, transicoes, necessidade }, { viesRitmo: [() => viesRitmo, (x) => {
       viesRitmo = x;
@@ -17741,7 +17751,7 @@ N11.extincao 0.5: sumir desaparecer
       atual = null;
     }
     const emocao = (id) => AF ? { val: AF.valencia(id), dom: AF.dominante(id, 0) } : { val: 0, dom: null };
-    function decidir(fal, ouv, pedido) {
+    function decidir2(fal, ouv, pedido) {
       const c = atual;
       const t2 = tr(fal);
       const r = c?.relacao[`${fal}>${ouv}`] || rel2(fal, ouv) || {};
@@ -17940,7 +17950,7 @@ N11.extincao 0.5: sumir desaparecer
     };
     return exporEstado({ compactar, abrir, fechar, instantaneo, restaurar, get atual() {
       return atual;
-    }, decidir, realizar: realizar4, vozear, subtexto, registrar, consequencias, dicendi, perfil, tratamento, exportar, stats, ATOS }, { perfis, usoExpr, usoMolde, conversas, stats, DF }, { linhas: [() => linhas, (x) => {
+    }, decidir: decidir2, realizar: realizar4, vozear, subtexto, registrar, consequencias, dicendi, perfil, tratamento, exportar, stats, ATOS }, { perfis, usoExpr, usoMolde, conversas, stats, DF }, { linhas: [() => linhas, (x) => {
       linhas = x;
     }], atual: [() => atual, (x) => {
       atual = x;
@@ -22682,7 +22692,7 @@ N11.extincao 0.5: sumir desaparecer
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.36.0";
+  var VERSAO_CHECKPOINT = "4.37.0";
   var POS_RX = /(^|[^\p{L}])(sorri\p{L}*|riu|ria|riam|rindo|risada\p{L}*|alegr\p{L}*|feliz\p{L}*|content\p{L}*|aliviad\p{L}*|achou graça|quase riu|satisfeit\p{L}*|animad\p{L}*)(?![\p{L}])/iu;
   var NEG_RX = /(^|[^\p{L}])(chor\p{L}*|lágrima\p{L}*|desesper\p{L}*|trist\p{L}*|apavor\p{L}*|angústia|amargur\p{L}*)(?![\p{L}])/iu;
   var DOR_FERIDO = ["O ombro ainda latejava a cada movimento mais brusco.", "O ferimento repuxava quando ele esquecia e esticava o braço.", "Cada passo lembrava a luta: o corpo ainda não tinha perdoado.", "Doía para respirar fundo, e ele respirava raso de propósito.", "O curativo estava úmido de novo; ele fingiu não perceber."];
@@ -26409,6 +26419,154 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       porCapitulo.push({ cap: cap6, novos: nov, repeticoesSemFinalidade: sf, penalidade: +pen.toFixed(3) });
     });
     return { porCapitulo, frasesComInfo, unidadesRegistradas: registradas, repeticoes: { semFinalidade, comFinalidade }, penalidadeTotal: +porCapitulo.reduce((s, x) => s + x.penalidade, 0).toFixed(3), exemplos, estado: L3.estado(), memoria: L3 };
+  }
+
+  // engine/src/psicologia.js
+  var CAMADAS_PSIQUE = {
+    temperamento: { escala: "vida", meiaVida: Infinity, taxa: 0.02 },
+    personalidade: { escala: "vida", meiaVida: Infinity, taxa: 0.05 },
+    valores: { escala: "vida", meiaVida: Infinity, taxa: 0.05 },
+    moralidade: { escala: "vida", meiaVida: Infinity, taxa: 0.05 },
+    identidade: { escala: "arco", meiaVida: 200, taxa: 0.2 },
+    crencas: { escala: "arco", meiaVida: 120, taxa: 0.5 },
+    necessidades: { escala: "capitulo", meiaVida: 2, taxa: 1 },
+    desejos: { escala: "capitulo", meiaVida: 3, taxa: 1 },
+    emocoes: { escala: "cena", meiaVida: 0.5, taxa: 1 },
+    humor: { escala: "capitulo", meiaVida: 4, taxa: 0.3 },
+    estadoPsicologico: { escala: "arco", meiaVida: 20, taxa: 0.5 },
+    habitos: { escala: "arco", meiaVida: 60, taxa: 0.1 },
+    medos: { escala: "arco", meiaVida: 80, taxa: 0.5 },
+    traumas: { escala: "vida", meiaVida: 1e3, taxa: 0.3 },
+    vieses: { escala: "vida", meiaVida: Infinity, taxa: 0.02 },
+    autocontrole: { escala: "cena", meiaVida: 1, taxa: 1 },
+    memoriaEmocional: { escala: "arco", meiaVida: 150, taxa: 0.4 },
+    expectativas: { escala: "capitulo", meiaVida: 5, taxa: 0.6 },
+    adaptacao: { escala: "arco", meiaVida: Infinity, taxa: 0.05 }
+  };
+  var TRACOS_PSIQUE = ["ambicao", "prudencia", "curiosidade", "empatia", "impulsividade", "agressividade", "honestidade", "lealdade", "orgulho", "disciplina", "paciencia", "sociabilidade", "criatividade", "risco", "competitividade"];
+  var VIESES = ["confirmacao", "otimismo", "aversaoPerda", "ancoragem", "statusQuo"];
+  var clamp2 = (x, a = -1, b = 1) => Math.max(a, Math.min(b, x));
+  function criarPsique(perfil = {}, { nome = "personagem" } = {}) {
+    var _a, _b, _c;
+    const base2 = {}, desvio = {}, ultimo = {};
+    const registro = [];
+    for (const c of Object.keys(CAMADAS_PSIQUE)) {
+      base2[c] = { ...perfil.base?.[c] || {} };
+      desvio[c] = {};
+      ultimo[c] = {};
+    }
+    Object.assign(base2.personalidade, Object.fromEntries(TRACOS_PSIQUE.map((t2) => [t2, perfil.tracos?.[t2] ?? 0.5])));
+    Object.assign(base2.valores, perfil.valores || {});
+    Object.assign(base2.temperamento, { reatividade: 0.5, energia: 0.5, ...perfil.temperamento || {} });
+    Object.assign(base2.vieses, Object.fromEntries(VIESES.map((v) => [v, perfil.vieses?.[v] ?? 0.3])));
+    (_a = base2.autocontrole).reserva ?? (_a.reserva = 1);
+    (_b = base2.estadoPsicologico).estresse ?? (_b.estresse = 0);
+    (_c = base2.humor).valencia ?? (_c.valencia = 0);
+    function ler(camada, chave4, cap6) {
+      const C2 = CAMADAS_PSIQUE[camada];
+      const b = base2[camada][chave4] ?? 0;
+      const d = desvio[camada][chave4] ?? 0;
+      if (!d) return +b.toFixed(4);
+      const t2 = Math.max(0, cap6 - (ultimo[camada][chave4] ?? cap6));
+      const f = C2.meiaVida === Infinity ? 1 : 0.5 ** (t2 / C2.meiaVida);
+      return +(b + d * f).toFixed(4);
+    }
+    function estimular(camada, chave4, delta, cap6, motivo = null) {
+      const C2 = CAMADAS_PSIQUE[camada];
+      if (!C2) throw new Error(`camada desconhecida: ${camada}`);
+      const atual = ler(camada, chave4, cap6) - (base2[camada][chave4] ?? 0);
+      const novo = atual + delta * C2.taxa;
+      if (C2.meiaVida === Infinity) {
+        base2[camada][chave4] = +clamp2((base2[camada][chave4] ?? 0) + delta * C2.taxa, -1, 1.5).toFixed(4);
+        desvio[camada][chave4] = 0;
+      } else {
+        desvio[camada][chave4] = +novo.toFixed(4);
+        ultimo[camada][chave4] = cap6;
+      }
+      registro.push({ cap: cap6, camada, chave: chave4, delta: +(delta * C2.taxa).toFixed(4), motivo });
+      return ler(camada, chave4, cap6);
+    }
+    function sentir(emocao, intensidade, cap6, motivo = null) {
+      estimular("emocoes", emocao, intensidade, cap6, motivo);
+      const val2 = ["alegria", "alivio", "orgulho", "esperanca"].includes(emocao) ? 1 : -1;
+      estimular("humor", "valencia", val2 * intensidade, cap6, `emoção ${emocao}`);
+      if (val2 < 0) estimular("estadoPsicologico", "estresse", intensidade * 0.6, cap6, `emoção ${emocao}`);
+      if (val2 < 0 && ler("estadoPsicologico", "estresse", cap6) > 0.8) {
+        estimular("traumas", motivo || emocao, 0.5, cap6, "estresse acumulado");
+        if (ler("traumas", motivo || emocao, cap6) > 0.6) estimular("temperamento", "reatividade", 0.5, cap6, "trauma repetido");
+      }
+      estimular("memoriaEmocional", motivo || emocao, intensidade * val2, cap6, motivo);
+    }
+    const traco = (t2, cap6) => ler("personalidade", t2, cap6);
+    const estado2 = (cap6) => Object.fromEntries(Object.keys(CAMADAS_PSIQUE).map((c) => [c, Object.fromEntries([.../* @__PURE__ */ new Set([...Object.keys(base2[c]), ...Object.keys(desvio[c])])].map((k) => [k, ler(c, k, cap6)]))]));
+    return { nome, ler, estimular, sentir, traco, estado: estado2, get registro() {
+      return registro;
+    } };
+  }
+  function decidir(psi, opcoes, cap6 = 0, contexto = {}) {
+    const ut = opcoes.map((o) => {
+      const contrib = [];
+      for (const [t2, w] of Object.entries(o.tracos || {})) contrib.push([`traço ${t2}`, w * (psi.traco(t2, cap6) - 0.5) * 2]);
+      for (const [v, w] of Object.entries(o.valores || {})) contrib.push([`valor ${v}`, w * psi.ler("valores", v, cap6)]);
+      for (const [n, w] of Object.entries(o.necessidades || {})) contrib.push([`necessidade ${n}`, w * psi.ler("necessidades", n, cap6)]);
+      if (o.risco) contrib.push(["risco", -o.risco * (1 - psi.traco("risco", cap6)) * (1 - psi.ler("vieses", "otimismo", cap6) * 0.5)]);
+      if (o.perda) contrib.push(["viés aversão à perda", -o.perda * (1 + psi.ler("vieses", "aversaoPerda", cap6))]);
+      if (o.ganho) contrib.push(["ganho", o.ganho * (0.5 + psi.traco("ambicao", cap6) / 2)]);
+      if (o.manter) contrib.push(["viés status quo", psi.ler("vieses", "statusQuo", cap6) * 0.5]);
+      if (contexto.medo && o.enfrenta) contrib.push([`medo de ${contexto.medo}`, -psi.ler("medos", contexto.medo, cap6)]);
+      const u2 = contrib.reduce((s, [, x2]) => s + x2, 0);
+      return { id: o.id, u: +u2.toFixed(4), contribuicoes: contrib.map(([k, x2]) => [k, +x2.toFixed(4)]).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])) };
+    }).sort((a, b) => b.u - a.u || (a.id < b.id ? -1 : 1));
+    const [x] = ut;
+    return { escolha: x.id, utilidades: ut.map((o) => [o.id, o.u]), porque: x.contribuicoes.slice(0, 3) };
+  }
+  function estiloDeFala(psi, cap6 = 0) {
+    const ag = psi.traco("agressividade", cap6), so = psi.traco("sociabilidade", cap6), pr = psi.traco("prudencia", cap6), em2 = psi.traco("empatia", cap6);
+    const est = psi.ler("estadoPsicologico", "estresse", cap6), auto = psi.ler("autocontrole", "reserva", cap6);
+    const aspereza = +clamp2(ag * 0.8 + est * 0.4 - em2 * 0.3 - (auto - 0.5) * 0.2, 0, 1).toFixed(3);
+    const rodeio = +clamp2(pr * 0.6 + (1 - ag) * 0.2 - est * 0.2, 0, 1).toFixed(3);
+    const extensao = so > 0.6 ? "longa" : so < 0.4 ? "curta" : "média";
+    const registro = aspereza > 0.5 ? "ríspido" : rodeio > 0.55 ? "cauteloso" : em2 > 0.65 ? "acolhedor" : "direto";
+    return { registro, aspereza, rodeio, extensao, porque: [["agressividade", ag], ["empatia", em2], ["prudência", pr], ["estresse", est]].map(([k, v]) => [k, +(+v).toFixed(3)]) };
+  }
+  function estrategia(psi, cap6 = 0, contexto = {}) {
+    return decidir(psi, [
+      { id: "confrontar", tracos: { agressividade: 1, orgulho: 0.6, risco: 0.5 }, risco: 0.6, enfrenta: true },
+      { id: "negociar", tracos: { sociabilidade: 0.8, empatia: 0.6, paciencia: 0.4 } },
+      { id: "enganar", tracos: { criatividade: 0.6, ambicao: 0.5 }, valores: { honestidade: -1 } },
+      { id: "esperar", tracos: { paciencia: 1, prudencia: 0.8 }, manter: true },
+      { id: "recuar", tracos: { prudencia: 0.7, agressividade: -0.5 }, perda: 0.3 }
+    ], cap6, contexto);
+  }
+  function conflitoInterno(psi, { cap: cap6 = 0, opcoes, limiar = 0.15, motivacao = null }) {
+    const d = decidir(psi, opcoes, cap6);
+    const [a, b] = d.utilidades;
+    const dif = +(a[1] - (b?.[1] ?? -Infinity)).toFixed(4);
+    const valoresDe = (id) => Object.entries(opcoes.find((o) => o.id === id)?.valores || {}).filter(([, w]) => w > 0).map(([v]) => v);
+    if (b && dif < limiar) {
+      const hesita = psi.traco("prudencia", cap6) + psi.traco("paciencia", cap6) > psi.traco("impulsividade", cap6) + 0.7 && !motivacao;
+      if (hesita) {
+        psi.estimular("estadoPsicologico", "estresse", 0.2, cap6, "hesitação");
+        return { tipo: "dilema", resolucao: "hesitou", opcoes: [a[0], b[0]], diferenca: dif, porque: d.porque };
+      }
+      const sacrificado = valoresDe(b[0]).filter((v) => psi.ler("valores", v, cap6) > 0);
+      psi.estimular("estadoPsicologico", "dissonancia", 0.4 * Math.max(1, sacrificado.length), cap6, `sacrificou ${sacrificado.join(", ") || b[0]}`);
+      return { tipo: "dilema", resolucao: "sacrificio", escolha: a[0], sacrificou: sacrificado.length ? sacrificado : [b[0]], diferenca: dif, arrependimentoPossivel: true, motivacao, porque: d.porque };
+    }
+    return { tipo: "sem conflito", escolha: a[0], diferenca: dif, porque: d.porque };
+  }
+  function criticoPsicologico(psi, acao, contexto = {}, cap6 = 0) {
+    const t2 = acao.contra?.traco;
+    if (!t2) return { ok: true, motivo: "a ação não contraria traço" };
+    const forca = Math.abs(psi.traco(t2, cap6) - 0.5) * 2;
+    if (forca < 0.4) return { ok: true, motivo: `${t2} é um traço fraco nesta pessoa (${forca.toFixed(2)}): agir contra não é sair do personagem` };
+    const explicacao = [["motivação", contexto.motivacao || 0], ["emoção do momento", (contexto.emocao || 0) * (1 - psi.ler("autocontrole", "reserva", cap6) * 0.5)], ["pressão social", (contexto.pressao || 0) * psi.traco("sociabilidade", cap6)]].sort((a, b) => b[1] - a[1]);
+    const peso2 = explicacao[0][1] + explicacao.slice(1).reduce((s, x) => s + x[1] * 0.3, 0);
+    if (peso2 >= forca * 0.8) return { ok: true, motivo: `contraria ${t2} (${forca.toFixed(2)}), explicado por ${explicacao[0][0]} (${explicacao[0][1].toFixed(2)})` };
+    return { ok: false, codigo: "PSI-FORA-DO-PERSONAGEM", motivo: `contraria ${t2} (${forca.toFixed(2)}) sem motivo no contexto (maior: ${explicacao[0][0]} ${explicacao[0][1].toFixed(2)})` };
+  }
+  function psiqueDoAgente(ag, { valores = {} } = {}) {
+    return criarPsique({ tracos: { ...ag.tracos, risco: ag.tracos?.risco ?? ag.tracos?.toleranciaRisco ?? 0.5 }, valores: { honestidade: (ag.tracos?.honestidade ?? 0.5) - 0.5, lealdade: (ag.tracos?.lealdade ?? 0.5) - 0.5, ...valores }, base: { necessidades: { ...ag.necessidades || {} } } }, { nome: ag.nome });
   }
 
   // engine/src/recuperacao-hibrida.js

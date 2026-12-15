@@ -47,8 +47,8 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-044 | AUTORIDADE REAL DOS AGENTES BDI | P05-A | concluida | sim | tests/integracao/bdi.test.js › as escolhas do protagonista saem do BDI, com o enredo como pressão (e não roteiro) |
 | REQ-SEC-045 | GOAP UNIVERSAL | P05-B | concluida | sim | tests/integracao/planejador.test.js › o agente acha uma cadeia de 4+ operadores que não está escrita em lugar nenhum do código |
 | REQ-SEC-046 | SEPARAÇÃO ENTRE INTENÇÃO AUTORAL E INTENÇÃO DO PERSONAGEM | P06-B | pendente | não | — |
-| REQ-SEC-047 | PSICOLOGIA COMPUTACIONAL MULTICAMADAS | P05-C | pendente | não | — |
-| REQ-SEC-048 | CONFLITOS INTERNOS | P05-C | pendente | não | — |
+| REQ-SEC-047 | PSICOLOGIA COMPUTACIONAL MULTICAMADAS | P05-C | concluida | sim | tests/integracao/psicologia.test.js › camadas psicológicas separadas (temperamento a vieses); tests/integracao/psicologia.test.js › traços influenciam decisão, fala e estratégia; tests/integracao/psicologia.test.js › conflitos internos e dilemas com resolução registrada |
+| REQ-SEC-048 | CONFLITOS INTERNOS | P05-C | concluida | sim | tests/integracao/psicologia.test.js › camadas psicológicas separadas (temperamento a vieses); tests/integracao/psicologia.test.js › traços influenciam decisão, fala e estratégia; tests/integracao/psicologia.test.js › conflitos internos e dilemas com resolução registrada |
 | REQ-SEC-049 | SISTEMA EMOCIONAL MULTITEMPORAL | P05-D | pendente | não | — |
 | REQ-SEC-050 | TEORIA DA MENTE | P05-E | pendente | não | — |
 | REQ-SEC-051 | RELACIONAMENTOS PROFUNDOS | P05-F | pendente | não | — |

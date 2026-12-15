@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-15T19:21:49.083Z",
+ "gerado": "2026-12-15T19:56:36.615Z",
  "totais": {
-  "modulos": 90,
-  "linhas": 20506,
-  "kb": 1751,
+  "modulos": 91,
+  "linhas": 20670,
+  "kb": 1764,
   "obraKB": 220.2,
   "naGeracao": 53,
   "foraDaGeracao": [
@@ -36,6 +36,7 @@
    "personagens.js",
    "planejador.js",
    "preprocessar.js",
+   "psicologia.js",
    "re.js",
    "recuperacao-hibrida.js",
    "registro.js",
@@ -804,8 +805,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 785,
-   "kb": 43.4,
+   "linhas": 786,
+   "kb": 43.6,
    "exportacoes": 9,
    "imports": [
     "intencoes.js",
@@ -878,6 +879,7 @@
     "consolidacao.js",
     "memoria-leitor.js",
     "coletivos.js",
+    "psicologia.js",
     "recuperacao-hibrida.js",
     "morfologia.js",
     "sintaxe.js",
@@ -1435,6 +1437,19 @@
    "responsabilidade": "Motor narrativo — v1.7 · Gramática de frase (prosa composicional).",
    "mencoesTeste": 5,
    "naGeracao": true,
+   "exposto": true
+  },
+  "psicologia.js": {
+   "linhas": 163,
+   "kb": 12.9,
+   "exportacoes": 10,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v4.37 · P05-C: psicologia computacional multicamadas (seções 47 e 48).",
+   "mencoesTeste": 1,
+   "naGeracao": false,
    "exposto": true
   },
   "qualidade.js": {
