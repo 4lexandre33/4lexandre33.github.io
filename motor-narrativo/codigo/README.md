@@ -690,6 +690,11 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.35 · Memória longínqua (especificação mestra v6, incremento 35)
+
+- `tests/longa-duracao/memoria-longinqua.test.js`: o cenário da seção 129 em 100.010 capítulos.
+- Índice do frio com compactação em níveis e segmentos em páginas ordenadas (lê o formato antigo).
+
 ## v4.34 · Progressão (especificação mestra v6, incremento 34)
 
 - Ações `praticar_habilidade`, `ensinar_habilidade`, `pagar`, `receber_renda`, `mudar_posto`, `ganhar_influencia`; `nucleo.habilidade(pers, hab, cap)`, `nucleo.progressaoDe(pers, atributo)`; `NIVEIS_HABILIDADE`, `FAMILIAS_HABILIDADE`.

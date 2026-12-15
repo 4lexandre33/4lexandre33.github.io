@@ -48,7 +48,7 @@ describe('v4.18 · índice do frio paginado e checkpoint compacto', () => {
     for (let i = 0; i < 400; i += 7) F.gravar('ep', i, { i, r: 1 }); for (let i = 0; i < 400; i += 11) F.apagar('ep', i);
     for (let i = 0; i < 400; i++) expect(F.ler('ep', i)).toEqual(i % 11 === 0 ? undefined : i % 7 === 0 ? { i, r: 1 } : { i });
     expect(F.ler('ep', 99999)).toBeUndefined(); expect(F.tem('ep', 11)).toBe(false); expect(F.estatisticas().registros).toBe(400 - 37);
-    expect(F.estatisticas().segmentosDoIndice).toBeGreaterThan(10);
+    expect(F.estatisticas().segmentosDoIndice).toBeGreaterThan(1); expect(F.estatisticas().segmentosDoIndice).toBeLessThanOrEqual(8); // v4.35: compactação em níveis (antes, um segmento por página do índice: 14)
     // restauração: o índice e os segmentos voltam ao instante salvo
     e.pinos.indice.clear(); for (const [k, v] of salvo.indice) e.pinos.indice.set(k, v); e.pinos.segs.length = 0; e.pinos.segs.push(...salvo.segs); Object.assign(e.pinos.st, salvo.st); e.escrever(salvo);
     for (const [i, v] of esperado) expect(F.ler('ep', i)).toEqual(v); expect(F.estatisticas().registros).toBe(400);

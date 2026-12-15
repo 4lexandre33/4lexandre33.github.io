@@ -129,7 +129,7 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-126 | ESTRATÉGIA COMPLETA DE TESTES | P16-A | concluida | sim | tests/propriedades/invariantes.test.js › 2 · entidade possui identidade estável; tests/propriedades/invariantes.test.js › sequências aleatórias de TODOS os operadores nunca quebram as invariantes 1, 2, 6 e 15 nem lançam erro |
 | REQ-SEC-127 | INVARIANTES OBRIGATÓRIAS | P16-A | concluida | sim | tests/propriedades/invariantes.test.js › 2 · entidade possui identidade estável; tests/propriedades/invariantes.test.js › sequências aleatórias de TODOS os operadores nunca quebram as invariantes 1, 2, 6 e 15 nem lançam erro |
 | REQ-SEC-128 | TESTES DE ESCALA | P16-E, P16-I | pendente, pendente | não | — |
-| REQ-SEC-129 | TESTE DE MEMÓRIA LONGÍNQUA | P16-F | pendente | não | — |
+| REQ-SEC-129 | TESTE DE MEMÓRIA LONGÍNQUA | P16-F | concluida | sim | tests/longa-duracao/memoria-longinqua.test.js › cenário da seção 129 (promessa no cap. 1 paga no 50.000) |
 | REQ-SEC-130 | TESTES DE ARCOS E DRAMATURGIA | P16-C | pendente | não | — |
 | REQ-SEC-131 | TESTES LINGUÍSTICOS | P16-B | pendente | não | — |
 | REQ-SEC-132 | BENCHMARK DE QUALIDADE LITERÁRIA | P16-H | pendente | não | — |

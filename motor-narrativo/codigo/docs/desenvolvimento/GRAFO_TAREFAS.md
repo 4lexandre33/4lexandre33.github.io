@@ -432,7 +432,7 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P16-C | Testes narratológicos | P1 | 3 | pendente | P07-G, P16-C-01 | — |
 | P16-D | Testes de persistência e corrupção | P1 | 3 | pendente | P02-G, P16-D-01 | — |
 | P16-E | Testes de escala progressivos | P1 | 4 | pendente | P02-G, P15-D, P16-E-01 | — |
-| P16-F | Teste de memória longínqua | P1 | 4 | pendente | P04-C, P16-F-01 | — |
+| P16-F | Teste de memória longínqua | P1 | 4 | concluida | P04-C, P16-F-01 | tests/longa-duracao/memoria-longinqua.test.js › cenário da seção 129 (promessa no cap. 1 paga no 50.000) |
 | P16-G | Testes multiversais | P1 | 3 | pendente | P13-E, P16-G-01 | — |
 | P16-H | Benchmark literário integral | P1 | 3 | pendente | P11-F, P13-E, P16-H-01 | — |
 | P16-I | Validação de 100 mil+ capítulos | P1 | 5 | pendente | P16-D, P16-E, P16-F, P16-G, P16-I-01 | — |
@@ -442,7 +442,7 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P16-C-01 | testes de arco, clímax e pagamento | P1 | 3 | pendente | P07-G | — |
 | P16-D-01 | corrupção e recuperação de salvos e frio | P1 | 3 | pendente | P02-G | — |
 | P16-E-01 | escala 10 → 100.000 capítulos em modo semântico | P1 | 4 | pendente | P02-G, P15-D | — |
-| P16-F-01 | cenário da seção 129 (promessa no cap. 1 paga no 50.000) | P1 | 4 | pendente | P04-C | — |
+| P16-F-01 | cenário da seção 129 (promessa no cap. 1 paga no 50.000) | P1 | 4 | concluida | P04-C | tests/longa-duracao/memoria-longinqua.test.js › cenário da seção 129 (promessa no cap. 1 paga no 50.000) |
 | P16-G-01 | viagens com preservação de estado (seção 111) | P1 | 3 | pendente | P13-E | — |
 | P16-H-01 | benchmark literário com prosa humana de referência | P1 | 3 | pendente | P11-F, P13-E | — |
 | P16-I-01 | 100.000+ capítulos com amostragem integral | P1 | 5 | pendente | P16-D, P16-E, P16-F, P16-G | — |
@@ -1167,13 +1167,6 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
   - aceita quando: tabela de tempo e memória por escala; maior teste registrado
   - teste: `tests/escala/progressivo.test.js › escala 10 → 100.000 capítulos em modo semântico`
   - depende de: P02-G, P15-D
-
-## P16-F · Teste de memória longínqua
-
-- **P16-F-01** cenário da seção 129 (promessa no cap. 1 paga no 50.000) _(pendente, P1, complexidade 4)_
-  - aceita quando: decisão no fim depende dos fatos antigos; verificado
-  - teste: `tests/longa-duracao/memoria-longinqua.test.js › cenário da seção 129 (promessa no cap. 1 paga no 50.000)`
-  - depende de: P04-C
 
 ## P16-G · Testes multiversais
 

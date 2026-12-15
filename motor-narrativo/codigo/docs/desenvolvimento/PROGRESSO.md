@@ -2,6 +2,30 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 35 · 2026-12-15 · v4.35.0 · P16-F: memória longínqua (seção 129)
+
+**O cenário:** são 100.010 capítulos no núcleo, na memória e no frio, com janela de 6 capítulos. Não há prosa: nessa escala ela não cabe na suíte. Os marcos:
+- cap. 1: promessa;
+- cap. 100: aquisição do amuleto;
+- cap. 500: descoberta do segredo;
+- cap. 1.000: perda de habilidade por esquecimento;
+- caps. 2.000 e 10.000: o amuleto é guardado e depois reencontrado;
+- cap. 50.000: a promessa é cumprida. Ela foi achada pelo canal obrigatório, e a lembrança pendente do cap. 1 voltou do frio;
+- cap. 99.999: decisão;
+- cap. 100.001: consequências, ainda valendo no 100.010.
+
+**Verificado:** identidades, inventário, conhecimentos, promessas, relações, habilidades, dependências e causas (pelo índice do frio), recuperação e continuidade. A decisão depende dos fatos antigos: sem o segredo do capítulo 500, ela vira "calar"; sem a perda do capítulo 1.000, vira "confrontar". O cenário roda em 12,5 s, e no fim só 6 eventos ficam em memória.
+
+**O que precisou mudar:** com 100 mil capítulos, o índice do frio ficou quadrático (200 s). Cada chave nova passava por centenas de filtros e, a cada falso positivo, abria um segmento inteiro. Duas mudanças resolveram:
+- **Compactação em níveis:** 4 segmentos do mesmo nível viram 1, então o número de segmentos fica logarítmico.
+- **Segmentos em páginas ordenadas:** uma busca abre só uma página de 512 entradas.
+
+O filtro passou a ter 10 bits e 5 funções por chave, e o tempo de 100 mil capítulos caiu para 14 s. O checkpoint quase não muda: na regressão de 150 a 300 capítulos, cresce 2,33 KB/cap contra 2,29 antes. A obra sai idêntica à da v4.34.
+
+**Limites:**
+- O teste usa o frio em memória; o mesmo índice serve ao frio em arquivo.
+- Um objetivo encerrado sai da projeção, então a decisão lê o estado da promessa no histórico, pelo índice.
+
 ## Incremento 34 · 2026-12-15 · v4.34.0 · P05-I: progressão universal
 
 - **P05-I-01:** a habilidade agora vive no núcleo e só muda por evento: praticar_habilidade e ensinar_habilidade.

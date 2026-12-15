@@ -4977,8 +4977,14 @@
       "estimativaComplexidade": 4
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/longa-duracao/memoria-longinqua.test.js › cenário da seção 129 (promessa no cap. 1 paga no 50.000)",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P16-F",
       "fase": "P16",
       "titulo": "Teste de memória longínqua",
@@ -14678,8 +14684,14 @@
       "estimativaComplexidade": 4
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/longa-duracao/memoria-longinqua.test.js › cenário da seção 129 (promessa no cap. 1 paga no 50.000)",
+          "data": "2026-12-15"
+        }
+      ],
       "id": "P16-F-01",
       "fase": "P16",
       "titulo": "cenário da seção 129 (promessa no cap. 1 paga no 50.000)",
@@ -14709,7 +14721,8 @@
       ],
       "migracao": null,
       "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
-      "estimativaComplexidade": 4
+      "estimativaComplexidade": 4,
+      "notas": "v4.35: tests/longa-duracao/memoria-longinqua.test.js — 100.010 capítulos no núcleo + memória + frio (janela de 6, páginas a cada 10; enredo mínimo, sem prosa: a prosa a essa escala não cabe na suíte). Promessa (1), aquisição (100), segredo (500), perda de habilidade por esquecimento (1.000), guardar (2.000) e reencontro (10.000) do artefato, promessa cumprida (50.000, achada pelo canal obrigatório e pela lembrança pendente que volta do frio), decisão (99.999) e consequências (100.001, valendo no 100.010). Verificados: identidades, inventário, conhecimentos, promessas, relações, habilidades, dependências e causas (pelo índice do frio), recuperação e continuidade. Verificado que a decisão depende dos fatos antigos: sem o segredo do 500 vira calar; sem a perda do 1.000 vira confrontar. 12,5 s; 6 eventos em memória no fim. Para caber, o índice do frio ganhou compactação em níveis e segmentos em páginas ordenadas (100 mil capítulos: 200 s → 14 s; antes cada chave nova podia abrir segmentos inteiros por falso positivo). Frio em memória (baseMemoria) no teste; o mesmo índice serve ao arquivo."
     },
     {
       "estado": "pendente",

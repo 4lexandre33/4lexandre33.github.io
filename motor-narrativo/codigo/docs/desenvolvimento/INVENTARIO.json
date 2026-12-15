@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-15T17:29:12.604Z",
+ "gerado": "2026-12-15T18:29:16.508Z",
  "totais": {
   "modulos": 89,
-  "linhas": 20380,
-  "kb": 1740,
+  "linhas": 20401,
+  "kb": 1742,
   "obraKB": 220.2,
   "naGeracao": 52,
   "foraDaGeracao": [
@@ -776,8 +776,8 @@
    "exposto": true
   },
   "frio.js": {
-   "linhas": 95,
-   "kb": 8.1,
+   "linhas": 116,
+   "kb": 10,
    "exportacoes": 3,
    "imports": [],
    "importadoPor": [

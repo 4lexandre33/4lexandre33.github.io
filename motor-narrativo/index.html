@@ -3120,7 +3120,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.34.0";
+  var VERSAO = "4.35.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -20551,48 +20551,88 @@ N11.extincao 0.5: sumir desaparecer
     const talvez = (i, kk) => {
       const s = segs[i], b = bloomDe(i);
       const [a, d] = hs(kk);
-      for (let j = 0; j < 3; j++) {
+      for (let j = 0; j < (s.h || 3); j++) {
         const x = a + j * d >>> 0;
         const bit = x % s.m;
         if (!(b[bit >> 3] & 1 << (bit & 7))) return false;
       }
       return true;
     };
-    const segmento = (i) => {
-      let m = cacheSeg.get(i);
+    const paginasDe = (s) => s.pags || [[null, s.p, s.t]];
+    const pagina = (pg) => {
+      const ch = pg[1] + ":" + pg[2];
+      let m = cacheSeg.get(ch);
       if (!m) {
-        const s = segs[i];
-        m = new Map(JSON.parse(dec.decode(base2.ler(s.p, s.t))));
-        if (cacheSeg.size >= 4) cacheSeg.delete(cacheSeg.keys().next().value);
-        cacheSeg.set(i, m);
+        m = new Map(JSON.parse(dec.decode(base2.ler(pg[1], pg[2]))));
+        if (cacheSeg.size >= 32) cacheSeg.delete(cacheSeg.keys().next().value);
+        cacheSeg.set(ch, m);
       }
+      return m;
+    };
+    const paginaDaChave = (s, kk) => {
+      const P3 = paginasDe(s);
+      if (P3.length === 1) return P3[0];
+      let lo = 0, hi = P3.length - 1;
+      while (lo < hi) {
+        const mid = lo + hi + 1 >> 1;
+        if (P3[mid][0] <= kk) lo = mid;
+        else hi = mid - 1;
+      }
+      return P3[lo];
+    };
+    const segmento = (i) => {
+      const m = /* @__PURE__ */ new Map();
+      for (const pg of paginasDe(segs[i])) for (const [kk, v] of pagina(pg)) m.set(kk, v);
       return m;
     };
     const achar = (kk) => {
       if (indice5.has(kk)) return indice5.get(kk);
       for (let i = segs.length - 1; i >= 0; i--) if (talvez(i, kk)) {
-        const m = segmento(i);
+        const m = pagina(paginaDaChave(segs[i], kk));
         if (m.has(kk)) return m.get(kk);
       }
       return null;
     };
-    const paginar = () => {
-      if (!B64 || indice5.size < paginaIndice) return;
-      const ents = [...indice5];
-      const b = cod.encode(JSON.stringify(ents));
-      const p = base2.anexar(b);
-      digital = somar(digital, b);
-      const m = Math.max(64, ents.length * 8);
+    const TAM_PAGINA = 512;
+    const gravarSegmento = (ents, nivel) => {
+      ents.sort((x, y) => x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0);
+      const pags = [];
+      for (let i = 0; i < ents.length; i += TAM_PAGINA) {
+        const fatia = ents.slice(i, i + TAM_PAGINA);
+        const b = cod.encode(JSON.stringify(fatia));
+        const p = base2.anexar(b);
+        digital = somar(digital, b);
+        pags.push([fatia[0][0], p, b.length]);
+      }
+      const m = Math.max(64, ents.length * 10);
       const bits = new Uint8Array(Math.ceil(m / 8));
       for (const [kk] of ents) {
         const [a, d] = hs(kk);
-        for (let j = 0; j < 3; j++) {
+        for (let j = 0; j < 5; j++) {
           const bit = (a + j * d >>> 0) % m;
           bits[bit >> 3] |= 1 << (bit & 7);
         }
       }
-      segs.push({ p, t: b.length, n: ents.length, m, b: B64.de(bits) });
+      return { pags, n: ents.length, m, b: B64.de(bits), h: 5, nv: nivel };
+    };
+    const compactar = () => {
+      for (; ; ) {
+        const L3 = segs.length;
+        if (L3 < 4) return;
+        const nv = segs[L3 - 1].nv ?? 0;
+        if (!segs.slice(L3 - 4).every((x) => (x.nv ?? 0) === nv)) return;
+        const junto2 = /* @__PURE__ */ new Map();
+        for (let i = L3 - 4; i < L3; i++) for (const [kk, v] of segmento(i)) junto2.set(kk, v);
+        const novo = gravarSegmento([...junto2], nv + 1);
+        segs.splice(L3 - 4, 4, novo);
+        cacheBloom.clear();
+      }
+    };
+    const paginar = () => {
+      if (!B64 || indice5.size < paginaIndice) return;
+      segs.push(gravarSegmento([...indice5], 0));
       indice5.clear();
+      compactar();
     };
     return {
       base: base2,
@@ -22491,7 +22531,7 @@ N11.extincao 0.5: sumir desaparecer
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.34.0";
+  var VERSAO_CHECKPOINT = "4.35.0";
   var POS_RX = /(^|[^\p{L}])(sorri\p{L}*|riu|ria|riam|rindo|risada\p{L}*|alegr\p{L}*|feliz\p{L}*|content\p{L}*|aliviad\p{L}*|achou graça|quase riu|satisfeit\p{L}*|animad\p{L}*)(?![\p{L}])/iu;
   var NEG_RX = /(^|[^\p{L}])(chor\p{L}*|lágrima\p{L}*|desesper\p{L}*|trist\p{L}*|apavor\p{L}*|angústia|amargur\p{L}*)(?![\p{L}])/iu;
   var DOR_FERIDO = ["O ombro ainda latejava a cada movimento mais brusco.", "O ferimento repuxava quando ele esquecia e esticava o braço.", "Cada passo lembrava a luta: o corpo ainda não tinha perdoado.", "Doía para respirar fundo, e ele respirava raso de propósito.", "O curativo estava úmido de novo; ele fingiu não perceber."];

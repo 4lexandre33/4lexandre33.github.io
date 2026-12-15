@@ -71,15 +71,36 @@ export function criarFrio(base = baseMemoria(), { paginaIndice = 1024 } = {}) {
   const hs = (x) => { let a = 0x811c9dc5, b = 0x9747b28c; for (let i = 0; i < x.length; i++) { const c = x.charCodeAt(i); a = Math.imul(a ^ c, 16777619) >>> 0; b = Math.imul(b ^ c, 0x5bd1e995) >>> 0; b ^= b >>> 15; } return [a, b | 1]; };
   const B64 = typeof btoa === 'function' ? { de: (u) => { let s = ''; for (let i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s); }, para: (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0)) } : null;
   const bloomDe = (i) => { let b = cacheBloom.get(i); if (!b) cacheBloom.set(i, (b = B64.para(segs[i].b))); return b; };
-  const talvez = (i, kk) => { const s = segs[i], b = bloomDe(i); const [a, d] = hs(kk); for (let j = 0; j < 3; j++) { const x = (a + j * d) >>> 0; const bit = x % s.m; if (!(b[bit >> 3] & (1 << (bit & 7)))) return false; } return true; };
-  const segmento = (i) => { let m = cacheSeg.get(i); if (!m) { const s = segs[i]; m = new Map(JSON.parse(dec.decode(base.ler(s.p, s.t)))); if (cacheSeg.size >= 4) cacheSeg.delete(cacheSeg.keys().next().value); cacheSeg.set(i, m); } return m; };
-  const achar = (kk) => { if (indice.has(kk)) return indice.get(kk); for (let i = segs.length - 1; i >= 0; i--) if (talvez(i, kk)) { const m = segmento(i); if (m.has(kk)) return m.get(kk); } return null; };
+  const talvez = (i, kk) => { const s = segs[i], b = bloomDe(i); const [a, d] = hs(kk); for (let j = 0; j < (s.h || 3); j++) { const x = (a + j * d) >>> 0; const bit = x % s.m; if (!(b[bit >> 3] & (1 << (bit & 7)))) return false; } return true; };
+  // v4.35 · P16-F: o segmento é gravado em páginas ordenadas por chave (SSTable); na memória fica a primeira chave de cada
+  // página. A busca abre só a página onde a chave estaria (não o segmento inteiro). Segmento antigo (sem páginas) = 1 página.
+  const paginasDe = (s) => s.pags || [[null, s.p, s.t]];
+  const pagina = (pg) => { const ch = pg[1] + ':' + pg[2]; let m = cacheSeg.get(ch); if (!m) { m = new Map(JSON.parse(dec.decode(base.ler(pg[1], pg[2])))); if (cacheSeg.size >= 32) cacheSeg.delete(cacheSeg.keys().next().value); cacheSeg.set(ch, m); } return m; };
+  const paginaDaChave = (s, kk) => { const P = paginasDe(s); if (P.length === 1) return P[0]; let lo = 0, hi = P.length - 1; while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (P[mid][0] <= kk) lo = mid; else hi = mid - 1; } return P[lo]; };
+  const segmento = (i) => { const m = new Map(); for (const pg of paginasDe(segs[i])) for (const [kk, v] of pagina(pg)) m.set(kk, v); return m; };
+  const achar = (kk) => { if (indice.has(kk)) return indice.get(kk); for (let i = segs.length - 1; i >= 0; i--) if (talvez(i, kk)) { const m = pagina(paginaDaChave(segs[i], kk)); if (m.has(kk)) return m.get(kk); } return null; };
+  // v4.35 · P16-F: segmento com filtro de 10 bits e 5 funções por chave (falso positivo ≈ 1%, antes ≈ 3%) e compactação
+  // em níveis: 4 segmentos do mesmo nível viram 1 do nível de cima (o mais novo vence). O número de segmentos fica
+  // logarítmico, e a busca de uma chave nova não passa mais por centenas de filtros nem abre segmentos à toa.
+  const TAM_PAGINA = 512;
+  const gravarSegmento = (ents, nivel) => {
+    ents.sort((x, y) => (x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0)); const pags = [];
+    for (let i = 0; i < ents.length; i += TAM_PAGINA) { const fatia = ents.slice(i, i + TAM_PAGINA); const b = cod.encode(JSON.stringify(fatia)); const p = base.anexar(b); digital = somar(digital, b); pags.push([fatia[0][0], p, b.length]); }
+    const m = Math.max(64, ents.length * 10); const bits = new Uint8Array(Math.ceil(m / 8));
+    for (const [kk] of ents) { const [a, d] = hs(kk); for (let j = 0; j < 5; j++) { const bit = ((a + j * d) >>> 0) % m; bits[bit >> 3] |= 1 << (bit & 7); } }
+    return { pags, n: ents.length, m, b: B64.de(bits), h: 5, nv: nivel };
+  };
+  const compactar = () => {
+    for (;;) {
+      const L = segs.length; if (L < 4) return; const nv = segs[L - 1].nv ?? 0;
+      if (!segs.slice(L - 4).every((x) => (x.nv ?? 0) === nv)) return;
+      const junto = new Map(); for (let i = L - 4; i < L; i++) for (const [kk, v] of segmento(i)) junto.set(kk, v); // do mais velho ao mais novo: o novo vence
+      const novo = gravarSegmento([...junto], nv + 1); segs.splice(L - 4, 4, novo); cacheBloom.clear(); // as páginas são endereçadas pela posição no arquivo: o cache delas continua valendo
+    }
+  };
   const paginar = () => {
     if (!B64 || indice.size < paginaIndice) return;
-    const ents = [...indice]; const b = cod.encode(JSON.stringify(ents)); const p = base.anexar(b); digital = somar(digital, b);
-    const m = Math.max(64, ents.length * 8); const bits = new Uint8Array(Math.ceil(m / 8));
-    for (const [kk] of ents) { const [a, d] = hs(kk); for (let j = 0; j < 3; j++) { const bit = ((a + j * d) >>> 0) % m; bits[bit >> 3] |= 1 << (bit & 7); } }
-    segs.push({ p, t: b.length, n: ents.length, m, b: B64.de(bits) }); indice.clear();
+    segs.push(gravarSegmento([...indice], 0)); indice.clear(); compactar();
   };
   return {
     base,
