@@ -2,6 +2,29 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 53 · 2026-12-16 · v4.53.0 · P15-C-04 em implementação (consequências das conversas fora da prosa)
+
+No modo `decisaoSeparada` (desligado por padrão):
+
+- **Pauta da conversa:** cada cena sorteia, por (obra, capítulo, cena), o que cada um conta ao outro e o ato que mexe na relação (concordar, consolar, discordar, acusar…).
+  - As falas só transmitem o que a pauta manda. O que ficou por dizer é dito no fecho da cena, numa frase de resumo ("Antes de se separarem, Gojo contou a Shoko que…").
+  - A consequência de cada linha (na relação e na emoção) deu lugar à consequência da conversa, aplicada no fecho.
+- **Decisões que a prosa influenciava:**
+  - as escolhas do enredo, do afeto e da saga passaram a usar a escolha de decisão (`escolherD`);
+  - a promessa feita numa conversa é decidida pela cena;
+  - os objetos da cena saem da lista do ambiente, e não do inventário que a prosa foi mencionando.
+- **Sorteios por chamada:** cada chamada ao enredo, à saga e ao afeto sorteia de uma semente própria: (método, capítulo, cena, n-ésima chamada desse método na cena). Assim, o que a prosa chamou antes não desloca os sorteios.
+- **Medição:** em 6 obras de 3 capítulos, comparando `saber` e `mudar_relacao` com outra semente só da prosa, 1 saiu igual. Nas outras, a primeira diferença passou do capítulo 1 para o 2 ou o 3.
+- **Ainda diverge:**
+  - a percepção dos agentes ("percebeu");
+  - as testemunhas ("viu");
+  - o mundo que o próprio texto muda (`MW.aplicar` e os incidentes do mundo).
+
+  Por isso a P15-C-04 continua em implementação.
+- **A/B do modo ligado × desligado (48 obras de 8 capítulos):** nova +0,02 ± 0,16, antiga −0,01 ± 0,12, multi −0,02 ± 0,08. Agora é neutro; na v4.52 a multi caía 0,11.
+
+**Texto do piloto:** idêntico (hash `de9b19f6…`).
+
 ## Incremento 52 · 2026-12-16 · v4.52.0 · P15-C-03 (estrutura da cena fora da prosa)
 
 - **No modo `decisaoSeparada`:** o lugar, a companhia, o marcador de tempo e o salto de tempo (sumário iterativo) de cada cena saem de geradores da própria cena (obra, capítulo, cena).

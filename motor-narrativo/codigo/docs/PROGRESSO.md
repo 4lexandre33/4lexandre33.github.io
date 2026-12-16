@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-16 · v4.53.0 · Especificação mestra v6, incremento 53 (conversas com pauta — em andamento)
+
+Terceiro passo da separação entre a história e a escrita, ainda não terminado. No modo de teste, cada conversa agora tem uma pauta decidida antes: o que um conta ao outro e como a relação muda. As falas só realizam essa pauta. A qualidade do modo de teste ficou igual à do modo normal. Ainda há partes da história que dependem da escrita: o que os personagens percebem sozinhos e as mudanças que o próprio texto faz no mundo. A obra normal não mudou.
+
 ## 2026-12-16 · v4.52.0 · Especificação mestra v6, incremento 52 (o esqueleto das cenas já não depende da escrita)
 
 Segundo passo da separação entre a história e a escrita. No modo de teste, onde cada cena acontece, quem acompanha o protagonista e quanto tempo passa entre as cenas são decididos antes, por cena. Escrevendo o mesmo livro com outras palavras, as cenas, os lugares, as companhias e os dias saem iguais. Faltam as consequências das conversas e as escolhas do enredo. A obra normal não mudou.

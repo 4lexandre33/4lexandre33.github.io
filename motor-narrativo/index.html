@@ -3186,7 +3186,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.52.0";
+  var VERSAO = "4.53.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -23364,7 +23364,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.52.0";
+  var VERSAO_CHECKPOINT = "4.53.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v) => verboDoMundo(v.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v) => !verboDoMundo(v.inf));
   var POS_RX = /(^|[^\p{L}])(sorri\p{L}*|riu|ria|riam|rindo|risada\p{L}*|alegr\p{L}*|feliz\p{L}*|content\p{L}*|aliviad\p{L}*|achou graça|quase riu|satisfeit\p{L}*|animad\p{L}*)(?![\p{L}])/iu;
@@ -23748,14 +23748,28 @@ ${corpo.join("\n\n")}`;
     const DO_VIAJANTE = (r) => r.componente === "conhecimento" || r.componente === "objetivo da cena";
     let sitRef = null;
     opcoes.vies = () => (FORMA ? 0.4 * sorteAlvo(FORMA, capAtual, nCap) : 0) + (sitRef?.bonusDesfecho || 0);
-    const E2 = criarEnredo(P4, rndDe2("enredo"), (l, k, o) => escolher2(l, k, o), opcoes);
+    const E2 = criarEnredo(P4, rndDe2("enredo"), (l, k, o) => DEC ? escolherD(l, "enr:" + k, rndDe2("enredo")) : escolher2(l, k, o), opcoes);
     let capAtual = 1;
-    const AF = criarAfeto(P4, rndDe2("afeto"), (l, k) => escolher2(l, k), (a, b, campo, d, causa) => mudarRel(a, b, campo, d, capAtual, causa));
+    const AF = criarAfeto(P4, rndDe2("afeto"), (l, k) => DEC ? escolherD(l, "af:" + k, rndDe2("afeto")) : escolher2(l, k), (a, b, campo, d, causa) => mudarRel(a, b, campo, d, capAtual, causa));
     const MOT = criarMotivos(P4, rnd, (l, k) => escolher2(l, k), (id) => E2.O.lista.find((g) => g.id === id));
     const OB = criarObstaculos(rnd, (l, k) => escolher2(l, k));
     const saberes = {};
     let barradosK3 = 0;
-    const SG = criarSaga({ P: P4, E: E2, AF, MOT, OB, rnd: rndDe2("saga"), esc: (l, k) => escolher2(l, k), nCap, opcoes });
+    const SG = criarSaga({ P: P4, E: E2, AF, MOT, OB, rnd: rndDe2("saga"), esc: (l, k) => DEC ? escolherD(l, "sg:" + k, rndDe2("saga")) : escolher2(l, k), nCap, opcoes });
+    let DEC_CENA = 0;
+    const chamadasDec = /* @__PURE__ */ new Map();
+    if (DEC) for (const [nome, obj] of [["enredo", E2], ["saga", SG], ["afeto", AF]]) for (const k of Object.keys(obj)) {
+      const d = Object.getOwnPropertyDescriptor(obj, k);
+      if (!d || typeof d.value !== "function" || !d.writable) continue;
+      const f = d.value;
+      obj[k] = (...a) => {
+        const ch = `${nome}|${k}|${capAtual}|${DEC_CENA}`;
+        const n = (chamadasDec.get(ch) || 0) + 1;
+        chamadasDec.set(ch, n);
+        RNGS["sub:" + nome].estadoRng = hashSem(`${opcoes.semente ?? "obra"}|${ch}|${n}`);
+        return f(...a);
+      };
+    }
     const escolhasPelaCrenca = [];
     const ultimoPorPai = /* @__PURE__ */ new Map();
     const pensadosObra = /* @__PURE__ */ new Set();
@@ -24793,7 +24807,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
               if (resp) frases[frases.length - 1].responde = resp;
             }
             const cqP = meta2.dlg.cq;
-            const cq = cqP || DLG.consequencias(a22);
+            const cq = DEC ? {} : cqP || DLG.consequencias(a22);
             if (cq.relacao && c0 && P4[c0] && !cqP) mudarRel(c0, i0, cq.relacao[0], cq.relacao[1], c + 1, "fala: " + a22);
             if (cq.emocao && c0 && P4[c0]) AF.sentir({ quem: c0, desej: cq.emocao, importancia: 0.35, causador: i0, cap: c + 1, causa: "o que " + P4[i0].nome + " disse" });
             delete frases[frases.length - 1].dlg;
@@ -24839,6 +24853,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       let SLOT = null;
       let ROT = null;
       let GD = null;
+      let PAUTA = null;
       const AVULSO = { n: 0 };
       const comMarco = (fn) => {
         if (!EXP.eventoAntes) return fn();
@@ -24894,7 +24909,51 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         return { acoes, prox: 0, puladas: 0, elipticas: 0, cap: c0 + 1, cena: k0 };
       };
       if (DEC) HOOKS_PROSA.verbosPermitidos = () => VERBOS_SEM_MUNDO;
+      const ATOS_DA_CENA = { conversa: ["concordar", "consolar", "discordar"], pausa: ["concordar", "agradecer"], alianca: ["concordar", "agradecer"], treino: ["concordar", "discordar"], politica: ["discordar", "acusar"], segredo: ["acusar", "discordar"], cura: ["agradecer", "consolar"], ameaca: ["ameacar"], luta: ["ameacar"] };
+      const montarPauta = (c0, k0, tipo0, outro0) => {
+        const g = gerador(`${opcoes.semente ?? "obra"}|pauta|${c0 + 1}|${k0}`);
+        const pauta = { fatos: [], rel: [], prox: 0, cap: c0 + 1, cena: k0, outro: outro0, ditos: 0, resumidos: 0, elipticos: 0 };
+        if (!outro0 || !P4[outro0]) return pauta;
+        for (const [de, para] of [["G", outro0], [outro0, "G"]]) {
+          if (g() >= 0.6) continue;
+          const f = E2.falaDeFato(de);
+          if (f && sabe2(de, f) && !sabe2(para, f)) pauta.fatos.push({ de, para, fato: f[1], tupla: f });
+        }
+        const atos = ATOS_DA_CENA[tipo0] || [];
+        if (atos.length && g() < 0.7) {
+          const ato = atos[Math.floor(g() * atos.length)];
+          const cq = DLG.consequencias(ato);
+          if (cq.relacao) pauta.rel.push({ de: g() < 0.5 ? "G" : outro0, ato, campo: cq.relacao[0], delta: cq.relacao[1] });
+        }
+        return pauta;
+      };
+      const fecharPauta = () => {
+        if (!DEC || !PAUTA) return;
+        const Pt = PAUTA;
+        PAUTA = null;
+        for (let j = Pt.prox; j < Pt.fatos.length; j++) {
+          const x = Pt.fatos[j];
+          if (sabe2(x.para, x.tupla)) continue;
+          const ok = frase(`${escolher2(["Antes de se separarem", "Mais tarde", "No caminho de volta"], "pautaQuando")}, ${P4[x.de].nome} contou a ${P4[x.para].nome} que ${x.fato}.`, { tipo: "sumario", quem: x.de, fonte: "pauta da cena", funcao: "expor" }, "medio");
+          ensinar(x.para, x.fato, "ouviu de " + P4[x.de].nome);
+          NUC.confirmar();
+          if (ok) Pt.resumidos++;
+          else Pt.elipticos++;
+        }
+        for (const r of Pt.rel) {
+          const ouvinte = r.de === "G" ? Pt.outro : "G";
+          mudarRel(ouvinte, r.de, r.campo, r.delta, Pt.cap, "conversa: " + r.ato);
+          NUC.confirmar();
+          const em2 = DLG.consequencias(r.ato).emocao;
+          if (em2) AF.sentir({ quem: ouvinte, desej: em2, importancia: 0.35, causador: r.de, cap: Pt.cap, causa: "o que " + P4[r.de].nome + " disse" });
+        }
+        cont.pautaFatos = (cont.pautaFatos || 0) + Pt.fatos.length;
+        cont.pautaDitos = (cont.pautaDitos || 0) + Pt.ditos;
+        cont.pautaResumidos = (cont.pautaResumidos || 0) + Pt.resumidos;
+        cont.pautaElipticos = (cont.pautaElipticos || 0) + Pt.elipticos;
+      };
       const fecharRoteiro = () => {
+        fecharPauta();
         if (!DEC || !ROT) return;
         const R2 = ROT;
         for (let t2 = 0; t2 < 3 && R2.prox < R2.acoes.length; t2++) {
@@ -25047,6 +25106,13 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       const fecharSlot = (ok) => {
         const S = SLOT;
         SLOT = null;
+        if (ok && S && PAUTA && S.pautaJ != null) {
+          const x = PAUTA.fatos[S.pautaJ];
+          if (x && sabe2(x.para, x.tupla)) {
+            PAUTA.ditos++;
+            if (S.pautaJ === PAUTA.prox) while (PAUTA.prox < PAUTA.fatos.length && sabe2(PAUTA.fatos[PAUTA.prox].para, PAUTA.fatos[PAUTA.prox].tupla)) PAUTA.prox++;
+          }
+        }
         if (ok && S && ROT && S.rotProx != null && S.usado) {
           for (let j = ROT.prox; j < S.rotProx; j++) roteiroLog.push(itemRoteiro(ROT, j, "cena"));
           ROT.prox = Math.max(ROT.prox, S.rotProx);
@@ -25077,6 +25143,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
             SLOT.tentativa = (SLOT.tentativa || 0) + 1;
             SLOT.uso = 0;
             SLOT.rotProx = null;
+            SLOT.pautaJ = null;
             if (EXP.planoPorTentativa && SLOT.usado) {
               SLOT.planos = [];
               SLOT.cq = null;
@@ -25425,14 +25492,16 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
           ctx.fatoAtual = rnd() < 0.6 ? fatoPara(id) : null;
           ctx.novaTroca = false;
         }
-        const fato = ctx.fatoAtual;
+        const pautaJ = DEC && PAUTA ? PAUTA.fatos.findIndex((x, j) => j >= PAUTA.prox && x.de === id && x.para === com && !sabe2(com, x.tupla)) : -1;
+        const fato = DEC ? pautaJ >= 0 ? PAUTA.fatos[pautaJ].tupla : null : ctx.fatoAtual;
         let cqPlano = null;
         if (EXP.eventoAntes && SLOT && !EXP.semPlanoNaFala && EXP.planoTransacional) {
           if (fato && com) {
             ensinar(com, fato[1], "ouviu de " + P4[id].nome);
             SLOT.usado = true;
+            if (DEC && pautaJ >= 0) SLOT.pautaJ = pautaJ;
           }
-          if (ato22 && com && P4[com]) {
+          if (ato22 && com && P4[com] && !DEC) {
             if (!SLOT.cq || SLOT.cq.ato !== ato22) SLOT.cq = { ato: ato22, ...DLG.consequencias(ato22) };
             cqPlano = SLOT.cq;
             if (cqPlano.relacao) {
@@ -25516,7 +25585,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         sincObjetivos(E2.O);
         MEM.definirTrabalho({ cap: c + 1, cena: k, lugar: lugar.nome, presentes: ["G"], tema: tipo });
         ctx.evMover = emitir("mover", { agente: "G", local: lugar.nome }, { intencao: "cena de " + tipo });
-        const cands = G2.nomesDe(lugar.amb, ["peq", "fixo", "nat"]).filter((n) => EXP.propsLivres || (MW.lugares.get(lugar.nome)?.inv.has(n.s) || !!MW.lugares.get(lugar.nome)?.frioInv?.ordem.includes(n.s)));
+        const cands = G2.nomesDe(lugar.amb, ["peq", "fixo", "nat"]).filter((n) => EXP.propsLivres || DEC || (MW.lugares.get(lugar.nome)?.inv.has(n.s) || !!MW.lugares.get(lugar.nome)?.frioInv?.ordem.includes(n.s)));
         ctx.fatoAtual = null;
         ctx.donos || (ctx.donos = {});
         ctx.props = [];
@@ -25525,7 +25594,10 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
           const n = rP ? cands[Math.floor(rP() * cands.length)] : escolher2(cands, "props" + lugar.nome);
           if (!ctx.props.includes(n.s)) ctx.props.push(n.s);
         }
-        if (DEC) ROT = montarRoteiro(c, k, tipo, lugar, ctx.props);
+        if (DEC) {
+          ROT = montarRoteiro(c, k, tipo, lugar, ctx.props);
+          PAUTA = null;
+        }
         ctx.topico = null;
         const virouNaViagem = novoLugar && k > 0 ? REL2.viajar(distancia(anterior, lugar)) : false;
         const escQ = GD ? (l, ch) => escolherD(l, ch || "quando", GD.quando) : escolher2;
@@ -25623,7 +25695,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         },
         conversa: (o) => {
           conversa("G", o, ["perguntar", "brincar", "provocar", "confortar", "prometer"], ["responder", "comentar", "perguntar", "avisar"]);
-          if (!ctx.prometeu && rnd() < 0.3) {
+          if (!ctx.prometeu && (GD ? GD.plot() : rnd()) < 0.3) {
             ctx.prometeu = true;
             E2.prometer(o, c + 1);
             narrarObjetivos();
@@ -25949,7 +26021,12 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         feridoAoAbrir = P4.G.ferido;
         let tipo = cenas2[k];
         if (EXP.semNarrativa && P4.G.ferido && k > 0 && cenas2[k - 1] === "luta" && tipo !== "cura") tipo = "cura";
-        GD = DEC ? Object.fromEntries(["lugar", "outro", "quando", "iter"].map((x) => [x, gerador(`${opcoes.semente ?? "obra"}|estrutura:${x}|${c + 1}|${k}`)])) : null;
+        if (DEC) {
+          for (const n of SUBSISTEMAS) if (n !== "relogio" && n !== "planoCena") RNGS["sub:" + n].estadoRng = hashSem(`${opcoes.semente ?? "obra"}|${n}|${c + 1}|${k}`);
+        }
+        DEC_CENA = k;
+        chamadasDec.clear();
+        GD = DEC ? Object.fromEntries(["lugar", "outro", "quando", "iter", "plot"].map((x) => [x, gerador(`${opcoes.semente ?? "obra"}|estrutura:${x}|${c + 1}|${k}`)])) : null;
         const lugar = lugarPara(tipo);
         meta = palavras5 + alvoCena;
         fecharRoteiro();
@@ -26012,6 +26089,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         const gTipo = contra ? "ameaca" : tipo === "decisao" ? "decisao" : tipo === "investigacao" && E2.mundo.pistas > 0 ? "informacao" : k > 0 && (ctx.resultado === "nao" || ctx.resultado === "naoEPior") ? "consequencia" : ctx.outro && !ctx.vistos?.has(ctx.outro) ? "chegada" : E2.O.abertos((g) => g.tipo === "promessa" && g.prazo && g.prazo - (c + 1) <= 1).length ? "prazo" : null;
         ctx.vistos || (ctx.vistos = /* @__PURE__ */ new Set());
         if (ctx.outro) ctx.vistos.add(ctx.outro);
+        if (DEC) PAUTA = montarPauta(c, k, tipo, ctx.outro);
         const INTR = { treino: ["M"], politica: ["X"], segredo: ["X"], proposta: ["A"], ameaca: [pc.contra && pc.contra !== "inimigo" ? pc.contra : "A2"], luta: [contra], cura: ["B"], alianca: [pc.com || "B2"] }[tipo] || [];
         MW.sit.presentes = ["G", ...ctx.outro ? [ctx.outro] : [], ...INTR.filter((x) => x && P4[x])];
         if (!EXP.semNucleo && !EXP.semNivelDetalhe) {
@@ -26103,6 +26181,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
           }
           const r0bonus = MW.sit.bonusDesfecho || 0;
           CAUSA_FISICA = { causas: [ctx.evSelecao, ctx.evAposta, ctx.evMover].filter(Boolean), intencao: "desfecho da cena: " + (ini.g?.descricao || tipo) };
+          if (DEC) for (const n of ["enredo", "saga", "afeto"]) RNGS["sub:" + n].estadoRng = hashSem(`${opcoes.semente ?? "obra"}|${n}|desfecho|${c + 1}|${k}`);
           const r = pc.saga ? SG.resolverCena(tipo, ini.g, c + 1, sozinho ? null : ctx.outro, sozinho) : E2.resolverCena(tipo, ini.g, c + 1, sozinho ? null : ctx.outro, contra, protegidos);
           CAUSA_FISICA = null;
           const evNucleo = emitir("resolver_cena", { agente: "G", objetivo: ini.g, resultado: r.resultado, paciente: contra && contra !== "inimigo" ? contra : null }, { causas: [ctx.evSelecao, ctx.evAposta, ctx.evMover], testemunhas: MW.sit.presentes.filter((x) => x !== "G"), intencao: ini.g.descricao });

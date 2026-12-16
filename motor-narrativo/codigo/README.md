@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.53 · Pauta da conversa (especificação mestra v6, incremento 53, em andamento)
+
+- No modo `decisaoSeparada`: pauta de conversa por cena, sorteios do enredo/saga/afeto por chamada. A tarefa P15-C-04 segue em implementação.
+
 ## v4.52 · Estrutura da cena fora da prosa (especificação mestra v6, incremento 52)
 
 - No modo `decisaoSeparada`: lugar, companhia e tempo de cada cena decididos por cena; marcos de transação também devolvem a ação ao roteiro.
