@@ -690,6 +690,12 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.44 · O acontecimento antes da frase (especificação mestra v6, incremento 44)
+
+- A inversão do fluxo é o padrão: cada ação da frase é planejada e validada no núcleo antes do texto e confirmada com a frase. `experimento.fluxoAntigo` volta ao fluxo da v4.43.
+- Marcos de transação: `nucleo.marco()`/`voltarAoMarco(m)`, `mundo.marcoCandidato()`/`voltarAoMarcoCandidato(k)`.
+- O texto das obras muda (A/B neutro a levemente melhor; ver PROGRESSO).
+
 ## v4.43 · Cenas com contrato (especificação mestra v6, incremento 43)
 
 - `criarContrato`, `validarContrato`, `contratoDoPlano`, `ehContemplativa`; `FUNCOES_CENA` (15), `FUNCAO_DO_TIPO`, `CAMPOS_CONTRATO`.

@@ -335,6 +335,9 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
   const confirmar = () => { for (const ev of pend) { if (ev.violacoes?.some((f) => DURAS.has(f))) { rejeitados.push({ tipo: ev.tipo, papeis: ev.papeis, instante: ev.instante, falhas: ev.violacoes }); continue; } confirmarEvento(ev); } pend = []; entTx = []; };
   const desfazerEntidades = (ids) => { for (let k = ids.length - 1; k >= 0; k--) { const id = ids[k]; const e = entidades.get(id); if (!e) continue; const inst = instDe.get(id); if (inst !== undefined) { if (porInstancia.get(inst) === id) porInstancia.delete(inst); instDe.delete(id); } entidades.delete(id); porChave.delete(e.chave); if (Number(id.slice(4)) === nEnt) nEnt--; } };
   const descartar = () => { pend = []; desfazerEntidades(entTx); entTx = []; };
+  // v4.44 · P03-G-03: marco dentro da transação — volta só o que foi emitido depois dele (texto montado e descartado antes de virar frase)
+  const marco = () => ({ p: pend.length, e: entTx.length });
+  const voltarAoMarco = (m) => { if (!m) return; if (pend.length > m.p) pend.length = m.p; if (entTx.length > m.e) { const extra = entTx.splice(m.e); desfazerEntidades(extra); } };
   function normalizarPapeis(papeis0) {
     const papeis = {};
     for (const [k, v] of Object.entries(papeis0)) {
@@ -462,7 +465,7 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
     fatosDe: (k) => { const e = typeof k === 'string' && k.startsWith('ent_') ? k : porChave.get('pers:' + k); if (!e) return []; const r = Object.keys(E.saber).filter((f) => E.saber[f].includes(e)); for (const ev of pend) for (const x of ev.efeitos) if (x.tipo === 'sabe' && x.sujeito === e && !r.includes(x.objeto)) r.push(x.objeto); return r; },
     // v4.7 · BUG-032: quem carrega a instância do mundo, pelo nome (como o mundo a conhece); sem entidade, ninguém
     posseDeInstancia: (inst) => { const ent = porInstancia.get(inst); if (!ent) return null; const d = posseTx(ent); return d ? entidades.get(d)?.nome ?? null : null; }, /* pelo nome, como o mundo o registrava */
-    relacaoDe: (a, b, campo) => { const ea = porChave.get('pers:' + a), eb = porChave.get('pers:' + b); return ea && eb ? relTx(ea, eb, campo) : 0; }, /* ler não cria entidade */ entidade, criarEntidade, registrarAcao, registrarExcecao, marcar, operadores: () => [...ops.keys()], get rejeitados() { return rejeitados; }, pers, emitir, confirmar, descartar, reconstruir, consultas,
+    relacaoDe: (a, b, campo) => { const ea = porChave.get('pers:' + a), eb = porChave.get('pers:' + b); return ea && eb ? relTx(ea, eb, campo) : 0; }, /* ler não cria entidade */ entidade, criarEntidade, registrarAcao, registrarExcecao, marcar, operadores: () => [...ops.keys()], get rejeitados() { return rejeitados; }, pers, emitir, confirmar, descartar, marco, voltarAoMarco, reconstruir, consultas,
     eventoPorId: (id) => evPorId.get(id) || null, previa, eventosDoCapitulo: (cap) => (idxCap.get(cap) || []).map((i) => log[i - baseLog]), eventosDaEntidade: (id, limite = Infinity) => { const l = idxEnt.get(id) || []; return l.slice(Math.max(0, l.length - limite)).map((i) => log[i - baseLog]).filter(Boolean); },
     exportarEstado, 
     // v4.27 · P02-C: consultas que atravessam a janela (o paginado vem do frio pelo índice; sem frio, só a janela)

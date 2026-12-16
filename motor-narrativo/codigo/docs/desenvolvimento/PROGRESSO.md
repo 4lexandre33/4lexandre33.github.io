@@ -2,6 +2,31 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 44 · 2026-12-15 · v4.44.0 · P03-G concluída: a inversão do fluxo é o padrão
+
+**Por que a v4.26 perdia em obras longas, e a correção.** Numa frase composta ("Gojo pegou a faca e…"), a segunda oração recebia o plano da primeira e repetia a mesma ação sobre o mesmo objeto. A diversidade caía (4-gramas distintos −0,49 ± 0,18 pp em 12 obras de 40 capítulos). Agora cada ação da frase tem o seu plano (`planoPorUso`). Somado a isso:
+- o plano é validado no núcleo em transação e confirmado com a frase (`planoTransacional`): sem elípticos, porque o que não foi contado não aconteceu;
+- é replanejado a cada tentativa (`planoPorTentativa`).
+
+**Correções que a medição trouxe à tona:**
+- **Relação vazada por tentativa descartada:** a relação criada só por uma tentativa que caiu ficava na vista como par vazio. A vista agora aceita a remoção, e a tentativa descartada leva o par junto. A auditoria de transações voltou a 0 vazamentos.
+- **Nomes da saga fora do checkpoint:** os personagens gerados pela saga não tinham o nome salvo. Na semente b09, a retomada no capítulo 120 escrevia "alguém" no lugar de "Tamiri". Era um defeito antigo, exposto pela nova história; os nomes agora entram no checkpoint.
+- **Texto montado e descartado:** uma composição recusada antes de virar frase deixava a ação planejada no núcleo. Agora há marcos de transação (`NUC.marco`/`voltarAoMarco`, `MW.marcoCandidato`/`voltarAoMarcoCandidato`). A composição recusada volta ao marco: núcleo, mundo, diário, planos e posse.
+- **Frases que antes ficavam como "própria":** frases fora de uma tentativa também planejam, e todas as frases de uma tentativa com plano apontam o plano. Nenhuma frase cria o próprio evento.
+
+**A/B, mesmo avaliador, `fluxoAntigo` × padrão novo:**
+
+| Amostra | Nota nova | Nota antiga | Outras medidas |
+|---|---|---|---|
+| 8 capítulos, 96 obras | +0,11 ± 0,09 | +0,05 ± 0,08 | multidimensional +0,01 ± 0,06; nenhuma dimensão pior (diversidade +0,32) |
+| 40 capítulos (9–40), 36 obras | +0,08 ± 0,12 | +0,01 ± 0,09 | frases repetidas +0,04 ± 0,09 pp |
+
+- Nos 4-gramas distintos das obras de 40 capítulos, a queda de −0,20 ± 0,09 pp vem do texto mais longo (+460 palavras por obra). Comparando as primeiras 30 mil palavras, fica em −0,07 ± 0,11.
+- Custo: +5 % de tempo (5,3 → 5,6 s por obra de 40 capítulos).
+- Critério ("melhorar sem piorar", nova e multidimensional): cumprido. **Adotado.**
+
+**Texto:** a obra muda. O hash do piloto passou de `81986a65…` para `de9b19f6…`. `experimento.fluxoAntigo` reproduz a v4.43 com o mesmo hash. A retomada continua idêntica, inclusive no capítulo 120.
+
 ## Incremento 43 · 2026-12-15 · v4.43.0 · P06-F (contratos de cena, funções e beats)
 
 - **P06-F-01 — contrato de cena:** `criarContrato` e `validarContrato` cobrem os treze campos da seção 60, mais a função da cena (`engine/src/cenas.js`).

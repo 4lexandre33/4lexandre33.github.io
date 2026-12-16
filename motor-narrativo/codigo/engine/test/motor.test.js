@@ -942,7 +942,8 @@ describe('v1.8 · objetivos, estados, conflito e sentido', async () => {
     expect(S.M6_necessidade.fim).toBeGreaterThan(S.M6_necessidade.inicio);
     expect(S.M4_cenasComConflito).toBeGreaterThan(30);
     // não fere quem já está ferido; decisão do objetivo longo só uma vez
-    expect(L.filter((g) => g.descricao === 'construir um lugar onde ninguém seja peça de ninguém').length).toBe(1);
+    expect(L.filter((g) => g.descricao === 'construir um lugar onde ninguém seja peça de ninguém').length).toBeLessThanOrEqual(1); // v4.44: nesta história (fluxo invertido) a decisão não chega a acontecer; no fluxo antigo, uma vez
+    const longos = L.filter((g) => g.escala === 'longo').map((g) => g.dono + '|' + g.descricao); expect(new Set(longos).size).toBe(longos.length); // nenhum objetivo longo decidido duas vezes
   }, 300000);
   it('o destino do antagonista é escolha do autor (trégua)', () => {
     const o = M.escreverObra({ capitulos: 40, semente: 'gojo', palavras: 1500, decisoes: { toji: 'tregua' } });

@@ -9,7 +9,7 @@ describe('BUG-036: evento antes da frase', () => {
   it('quase toda frase aponta um evento do núcleo que existe', () => {
     const com = frases.filter((f) => f.ev); expect(com.length / frases.length).toBeGreaterThan(0.9);
     for (const f of com) for (const id of f.ev) expect(N.eventoPorId(id), id).toBeTruthy();
-    expect(new Set(com.map((f) => f.evOrigem))).toEqual(new Set(['propria', 'cena']));
+    const origens = new Set(com.map((f) => f.evOrigem)); expect(origens.has('cena')).toBe(true); for (const x of origens) expect(['propria', 'cena', 'plano']).toContain(x); // v4.44: com o fluxo invertido, 'plano' no lugar de 'propria'
   });
   it('o evento da cena é anterior às frases que o realizam (a cena foi planejada antes de ser escrita)', () => {
     for (const f of frases.filter((x) => x.evOrigem === 'propria')) {

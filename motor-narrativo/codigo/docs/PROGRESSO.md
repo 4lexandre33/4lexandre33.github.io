@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-15 · v4.44.0 · Especificação mestra v6, incremento 44 (o acontecimento vem antes da frase)
+
+A partir desta versão, a história é escrita na ordem certa: primeiro o motor decide o que acontece e confere se pode acontecer, e só depois escreve a frase que conta. Isso já existia como experimento, mas deixava os textos longos mais repetitivos. Ao investigar, achei a causa: numa frase com duas ações, a segunda repetia a primeira. Com a correção, a qualidade medida empatou ou melhorou levemente, e o novo modo virou o padrão. Junto vieram duas correções de bastidor: uma tentativa de frase descartada deixava rastro, e a retomada de uma obra salva podia trocar o nome de um personagem por "alguém". O texto da obra muda nesta versão.
+
 ## 2026-12-15 · v4.43.0 · Especificação mestra v6, incremento 43 (cenas com contrato)
 
 Toda cena agora pode ter um contrato que diz para que ela serve: quem está nela, por quem a vemos, o que está em jogo, o que pode ser revelado e quando ela termina. São quinze funções possíveis, como estabelecer, complicar, revelar, confrontar e descansar. Cada função monta a cena com passos próprios, e cada passo vira uma frase e, quando cabe, um acontecimento real no mundo. Uma cena de descanso vale mesmo sem mudar nada no mundo. Uma cena sem função é recusada.

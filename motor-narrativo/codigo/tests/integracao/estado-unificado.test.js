@@ -20,7 +20,7 @@ describe('estado unificado (P03-C)', () => {
   }, 120000);
   it('estado das coisas (aceso, aberto, atributos) como vista do núcleo', () => {
     const r = obra({ capitulos: 12, semente: 'luz' }); const N = r.nucleoAPI;
-    expect(r.observabilidade.fontes.coisas.verificados).toBeGreaterThan(50);
+    expect(r.observabilidade.fontes.coisas.verificados).toBeGreaterThan(20); expect(r.observabilidade.fontes.coisas.divergentes).toBe(0); // v4.44: a quantidade depende da história (fluxo invertido: 38; antigo: 56); o que importa é não divergir
     // o mundo muda coisas que o núcleo conhece por acontecimento (virada do capítulo, luz que falha)
     expect(N.eventos.some((e) => e.tipo === 'mudar_estado' && ['aceso', 'aberto'].includes(e.papeis.atributo))).toBe(true);
     // unidade: a leitura vem do núcleo quando ele conhece a coisa

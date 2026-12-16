@@ -107,7 +107,7 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P03-D | Simulação universal do mundo | P0 | 23 | concluida | P03-B, P03-D-01, P03-D-02, P03-D-03, P03-D-04, P03-D-05, P03-D-06 | tests/integracao/simulacao.test.js › mundo executa os verbos pela linguagem de ações; tests/integracao/simulacao.test.js › sistemas de poder declarativos por universo; tests/integracao/simulacao.test.js › cosmologia e dimensões (regras por universo) |
 | P03-E | Espaço e tempo (hierarquia, rotas, calendário) | P0 | 20 | concluida | P03-D, P03-E-01, P03-E-02, P03-E-03, P03-E-04, P03-E-05, P03-E-06, P03-E-07 | tests/integracao/espaco-tempo.test.js › lugar tem pai; estar no cômodo é estar no edifício, na cidade, na região e no universo |
 | P03-F | Inferência com justificativa e manutenção de verdade | P0 | 13 | concluida | P03-A, P03-D, P03-F-01, P03-F-02, P03-F-03, P03-F-04, P03-F-05 | tests/integracao/inferencia.test.js › morte afirmada como fato faz o crítico acusar quem volta a agir; morte suposta, não |
-| P03-G | Inversão do fluxo: evento antes da frase | P0 | 17 | pendente | P03-C, P03-D, P03-E, P03-F, P01-BUG-036, P03-G-01, P03-G-02, P03-G-03, P03-G-04 | — |
+| P03-G | Inversão do fluxo: evento antes da frase | P0 | 17 | concluida | P03-C, P03-D, P03-E, P03-F, P01-BUG-036, P03-G-01, P03-G-02, P03-G-03, P03-G-04 | tests/integracao/fluxo-invertido.test.js › A/B da inversão contra o fluxo atual |
 | P03-B-01 | verbos do mundo declarados como operadores da linguagem | P0 | 3 | concluida | P03-A | tests/integracao/acoes.test.js › verbos do mundo declarados como operadores da linguagem |
 | P03-B-02 | operadores de universo carregados dos pacotes | P0 | 2 | concluida | P03-A, P03-B-01 | tests/integracao/acoes.test.js › operadores de universo carregados dos pacotes; tests/integracao/acoes.test.js › o especializado só existe no universo que o declara |
 | P03-C-01 | conhecimento dos personagens conferido contra o núcleo | P0 | 3 | concluida | P01-E, P03-A | tests/integracao/estado-unificado.test.js › conhecimento dos personagens conferido contra o núcleo |
@@ -133,10 +133,10 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P03-F-03 | justificativa, premissas e dependências em cada inferência | P0 | 2 | concluida | P03-A, P03-D, P03-F-01 | tests/integracao/inferencia.test.js › justificativa, premissas e dependências em cada inferência |
 | P03-F-04 | manutenção de verdade: retirar premissa retira conclusões | P0 | 3 | concluida | P03-A, P03-D, P03-F-03 | tests/integracao/inferencia.test.js › manutenção de verdade: retirar premissa retira conclusões |
 | P03-F-05 | distinção fato confirmado, inferência, hipótese e possibilidade | P0 | 2 | concluida | P03-A, P03-D, P03-F-03 | tests/integracao/inferencia.test.js › distinção fato confirmado, inferência, hipótese e possibilidade; tests/integracao/inferencia.test.js › cada proposição da frase tem estatuto: fato, inferência, hipótese ou possibilidade; tests/integracao/inferencia.test.js › o crítico consulta o motor de inferência: o estatuto da proposição nele vence o da frase |
-| P03-G-01 | cena planejada como eventos antes de qualquer frase | P0 | 5 | implementada | P03-C, P03-D, P03-E, P03-F | tests/integracao/inversao-fluxo.test.js › nenhuma frase gera evento novo: todo evento apontado vem do plano (da frase ou da cena); tests/integracao/inversao-fluxo.test.js › o plano é validado pelo núcleo: os eventos planejados estão no histórico, sem violação |
-| P03-G-02 | realização textual a partir dos eventos planejados | P0 | 5 | implementada | P03-C, P03-D, P03-E, P03-F, P03-G-01 | tests/integracao/inversao-fluxo.test.js › cada frase aponta o evento que realiza; eventos sem frase ficam marcados como elípticos |
-| P03-G-03 | verificação de correspondência texto × eventos | P0 | 3 | implementada | P03-C, P03-D, P03-E, P03-F, P03-G-02 | tests/integracao/inversao-fluxo.test.js › texto que contradiz o evento é rejeitado; tests/integracao/inversao-fluxo.test.js › relatório de cobertura por cena: planejados = contados + elípticos |
-| P03-G-04 | A/B da inversão contra o fluxo atual | P0 | 2 | em_implementacao | P03-C, P03-D, P03-E, P03-F, P03-G-03 | — |
+| P03-G-01 | cena planejada como eventos antes de qualquer frase | P0 | 5 | concluida | P03-C, P03-D, P03-E, P03-F | tests/integracao/inversao-fluxo.test.js › nenhuma frase gera evento novo: todo evento apontado vem do plano (da frase ou da cena); tests/integracao/inversao-fluxo.test.js › o plano é validado pelo núcleo: os eventos planejados estão no histórico, sem violação; tests/integracao/fluxo-invertido.test.js › cena planejada como eventos antes de qualquer frase |
+| P03-G-02 | realização textual a partir dos eventos planejados | P0 | 5 | concluida | P03-C, P03-D, P03-E, P03-F, P03-G-01 | tests/integracao/inversao-fluxo.test.js › cada frase aponta o evento que realiza; eventos sem frase ficam marcados como elípticos; tests/integracao/fluxo-invertido.test.js › realização textual a partir dos eventos planejados |
+| P03-G-03 | verificação de correspondência texto × eventos | P0 | 3 | concluida | P03-C, P03-D, P03-E, P03-F, P03-G-02 | tests/integracao/inversao-fluxo.test.js › texto que contradiz o evento é rejeitado; tests/integracao/inversao-fluxo.test.js › relatório de cobertura por cena: planejados = contados + elípticos; tests/integracao/fluxo-invertido.test.js › verificação de correspondência texto × eventos |
+| P03-G-04 | A/B da inversão contra o fluxo atual | P0 | 2 | concluida | P03-C, P03-D, P03-E, P03-F, P03-G-03 | tests/integracao/fluxo-invertido.test.js › A/B da inversão contra o fluxo atual |
 
 ## P04
 
@@ -498,25 +498,6 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
   - aceita quando: 10 lotes de 1.000 = obra contínua (hash dos resumos); sem regeneração
   - teste: `tests/escala/incremental.test.js › geração retomável em lotes (parar a cada N e continuar)`
   - depende de: P02-E, P02-G-01
-
-## P03-G · Inversão do fluxo: evento antes da frase
-
-- **P03-G-01** cena planejada como eventos antes de qualquer frase _(implementada, P0, complexidade 5)_
-  - aceita quando: plano de cena = lista de eventos validados pelo núcleo; nenhuma frase gera evento novo
-  - teste: `tests/integracao/fluxo-invertido.test.js › cena planejada como eventos antes de qualquer frase`
-  - depende de: P03-C, P03-D, P03-E, P03-F
-- **P03-G-02** realização textual a partir dos eventos planejados _(implementada, P0, complexidade 5)_
-  - aceita quando: cada frase aponta o evento que realiza; eventos sem frase marcados como elípticos
-  - teste: `tests/integracao/fluxo-invertido.test.js › realização textual a partir dos eventos planejados`
-  - depende de: P03-C, P03-D, P03-E, P03-F, P03-G-01
-- **P03-G-03** verificação de correspondência texto × eventos _(implementada, P0, complexidade 3)_
-  - aceita quando: texto que contradiz evento é rejeitado; relatório de cobertura por cena
-  - teste: `tests/integracao/fluxo-invertido.test.js › verificação de correspondência texto × eventos`
-  - depende de: P03-C, P03-D, P03-E, P03-F, P03-G-02
-- **P03-G-04** A/B da inversão contra o fluxo atual _(em_implementacao, P0, complexidade 2)_
-  - aceita quando: nota nova e multidimensional não pioram; custos registrados
-  - teste: `tests/integracao/fluxo-invertido.test.js › A/B da inversão contra o fluxo atual`
-  - depende de: P03-C, P03-D, P03-E, P03-F, P03-G-03
 
 ## P05-F · Relacionamentos com causa rastreável
 
