@@ -2,6 +2,30 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 51 · 2026-12-16 · v4.51.0 · P15-C: caminho A (separar o que acontece da forma de dizer), primeira etapa
+
+O autor escolheu o caminho A para a P15-C-01. A medição mostrou que ele é maior do que eu tinha estimado. Por isso a tarefa foi dividida em etapas no grafo:
+- **P15-C-02:** roteiro de ações por cena;
+- **P15-C-03:** estrutura da cena;
+- **P15-C-04:** consequências das falas;
+- **P15-C-05:** enredo;
+- **P15-C-01:** integração, com o teste final e o A/B.
+
+- **P15-C-02 (concluída):** `experimento.decisaoSeparada`.
+  - **Geradores por subsistema:** enredo, afeto, saga, rede, metas, plano de cena e relógio, ressemeados a cada capítulo.
+  - **Roteiro da cena:** os objetos da cena e o roteiro de ações do mundo (quem, o quê, com o quê) são sorteados só por (obra, capítulo, cena).
+  - **A prosa:** só escolhe verbos sem efeito no mundo e conta as ações do roteiro, cada uma planejada e validada no núcleo antes da frase.
+  - **O que a cena não contou:** é contado numa frase simples no fecho dela; só em último caso fica elíptico.
+  - **Números:** em 2 obras de 3 capítulos, 24 de 26 ações foram contadas dentro da cena e 2 no fecho, nenhuma elíptica. Toda ação do mundo no núcleo corresponde a uma entrada do roteiro, e outra semente da prosa dá o mesmo roteiro na mesma cena.
+  - **Sem a opção:** o texto é idêntico (hash `de9b19f6…`).
+- **A/B da opção ligada × desligada (48 obras de 8 capítulos):** nova −0,09 ± 0,14, antiga −0,03 ± 0,12, multi −0,18 ± 0,11. A diferença não é significativa, mas pende para baixo. A opção fica desligada até a P15-C-01.
+- **O que ainda diverge com outra semente da prosa** (3 obras de 4 capítulos, nenhuma com os mesmos eventos):
+  - **a estrutura da cena:** os saltos de tempo do sumário iterativo e a companhia sorteados pela prosa;
+  - **as consequências das falas:** `saber`, `mudar_relacao`;
+  - **o enredo:** `objetivo`, `escolher`, `consequencia`.
+
+  São as próximas etapas.
+
 ## Incremento 50 · 2026-12-16 · v4.50.0 · P10-A e BUG-026 (conversação proposicional)
 
 - **BUG-026 — a resposta diz o que responde:** toda fala de resposta, recusa ou admissão traz `responde`, com a pergunta (id), o texto, o tipo, quem perguntou e o modo.

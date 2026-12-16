@@ -500,7 +500,7 @@
   ],
   "estados": [
    "concluida",
-   "integrada"
+   "concluida"
   ],
   "evidencias": [
    {
@@ -537,6 +537,16 @@
     "tipo": "teste",
     "ref": "tests/persistencia/frio.test.js › obra com janela e frio em arquivo: texto idêntico, episódios e memórias antigas fora da RAM, retomada idêntica com o mesmo arquivo",
     "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/persistencia/frio-processos.test.js › frio em arquivo sobrevive a reinício do processo",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/escala/memoria-por-capitulo.test.js › (ck[300] − ck[150]) / 150 < 3 KB, com o registro por estrutura",
+    "data": "2026-12-15"
    }
   ]
  },
@@ -547,13 +557,18 @@
    "P02-C"
   ],
   "estados": [
-   "validada"
+   "concluida"
   ],
   "evidencias": [
    {
     "tipo": "teste",
     "ref": "tests/persistencia/armazenamento.test.js › índices por capítulo e entidade batem com a varredura",
     "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/persistencia/indices.test.js › índice persistente por entidade consultado sem carregar o histórico",
+    "data": "2026-12-15"
    }
   ]
  },
@@ -564,7 +579,7 @@
    "P02-F"
   ],
   "estados": [
-   "validada"
+   "concluida"
   ],
   "evidencias": [
    {
@@ -576,6 +591,11 @@
     "tipo": "teste",
     "ref": "tests/propriedades/recuperacao.test.js › com muitos episódios, pontua uma fração pequena e responde mais rápido que a varredura",
     "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/persistencia/recuperacao.test.js › recuperação Top-K com índice em armazenamento paginado",
+    "data": "2026-12-15"
    }
   ]
  },
@@ -647,9 +667,15 @@
    "P03-G"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/fluxo-invertido.test.js › A/B da inversão contra o fluxo atual",
+    "data": "2026-12-16"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-030",
@@ -773,9 +799,15 @@
    "P03-E"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/espaco-tempo.test.js › lugar tem pai; estar no cômodo é estar no edifício, na cidade, na região e no universo",
+    "data": "2026-12-15"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-036",
@@ -784,9 +816,15 @@
    "P03-F"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/inferencia.test.js › morte afirmada como fato faz o crítico acusar quem volta a agir; morte suposta, não",
+    "data": "2026-12-15"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-037",
@@ -795,9 +833,20 @@
    "P04-A"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/memoria-camadas.test.js › as 15 camadas da seção 37 declaram função, retenção, recuperação e contrato",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/memoria-camadas.test.js › a saída real das camadas do protagonista numa obra segue a forma declarada",
+    "data": "2026-12-15"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-038",
@@ -806,9 +855,20 @@
    "P04-A"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/memoria-camadas.test.js › as 15 camadas da seção 37 declaram função, retenção, recuperação e contrato",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/memoria-camadas.test.js › a saída real das camadas do protagonista numa obra segue a forma declarada",
+    "data": "2026-12-15"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-039",
@@ -817,9 +877,40 @@
    "P04-B"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-011 promessa antiga pendente é recuperada mesmo velha",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/recuperacao-hibrida.test.js › expansão por sinônimos e hiperônimos do OpenWordNet-PT",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/recuperacao-hibrida.test.js › recuperação por entidade, predicado e papel temático",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/recuperacao-hibrida.test.js › propagação de ativação no grafo causal",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/recuperacao-hibrida.test.js › fusão híbrida calibrada",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/recuperacao-hibrida.test.js › canais obrigatórios: compromissos, prazos, promessas, segredos",
+    "data": "2026-12-15"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-040",
@@ -828,9 +919,40 @@
    "P04-B"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-011 promessa antiga pendente é recuperada mesmo velha",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/recuperacao-hibrida.test.js › expansão por sinônimos e hiperônimos do OpenWordNet-PT",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/recuperacao-hibrida.test.js › recuperação por entidade, predicado e papel temático",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/recuperacao-hibrida.test.js › propagação de ativação no grafo causal",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/recuperacao-hibrida.test.js › fusão híbrida calibrada",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/recuperacao-hibrida.test.js › canais obrigatórios: compromissos, prazos, promessas, segredos",
+    "data": "2026-12-15"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-041",
@@ -839,9 +961,25 @@
    "P04-C"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/consolidacao.test.js › resumo estruturado por cena e capítulo",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/consolidacao.test.js › consolidação em arco, saga e obra",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/consolidacao.test.js › resumo não substitui fato necessário à continuidade",
+    "data": "2026-12-15"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-042",
@@ -850,9 +988,20 @@
    "P04-A"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/memoria-camadas.test.js › as 15 camadas da seção 37 declaram função, retenção, recuperação e contrato",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/memoria-camadas.test.js › a saída real das camadas do protagonista numa obra segue a forma declarada",
+    "data": "2026-12-15"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-043",
@@ -861,9 +1010,15 @@
    "P04-D"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/epistemologia.test.js › numa obra, nenhuma fala usa fato que o falante não tem (e as falas com fato existem)",
+    "data": "2026-12-15"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-044",
@@ -872,9 +1027,15 @@
    "P05-A"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/bdi.test.js › as escolhas do protagonista saem do BDI, com o enredo como pressão (e não roteiro)",
+    "data": "2026-12-15"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-045",
@@ -883,9 +1044,15 @@
    "P05-B"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/planejador.test.js › o agente acha uma cadeia de 4+ operadores que não está escrita em lugar nenhum do código",
+    "data": "2026-12-15"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-046",
@@ -894,9 +1061,20 @@
    "P06-B"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/ipocl.test.js › intenção do autor separada da do personagem",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/ipocl.test.js › quadros de intenção (IPOCL) com justificativa de ação voluntária",
+    "data": "2026-12-15"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-047",
@@ -905,9 +1083,25 @@
    "P05-C"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/psicologia.test.js › camadas psicológicas separadas (temperamento a vieses)",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/psicologia.test.js › traços influenciam decisão, fala e estratégia",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/psicologia.test.js › conflitos internos e dilemas com resolução registrada",
+    "data": "2026-12-15"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-048",
@@ -916,9 +1110,25 @@
    "P05-C"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/psicologia.test.js › camadas psicológicas separadas (temperamento a vieses)",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/psicologia.test.js › traços influenciam decisão, fala e estratégia",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/psicologia.test.js › conflitos internos e dilemas com resolução registrada",
+    "data": "2026-12-15"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-049",
@@ -927,9 +1137,25 @@
    "P05-D"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/emocoes.test.js › quatro escalas emocionais (emoção, humor, estado, personalidade)",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/emocoes.test.js › avaliação OCC com expectativa, controle e responsabilidade",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/emocoes.test.js › regulação emocional por personagem",
+    "data": "2026-12-15"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-050",
@@ -938,9 +1164,25 @@
    "P05-E"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/teoria-mente.test.js › crenças de segunda ordem com profundidade configurável",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/teoria-mente.test.js › teoria da mente escolhe o que dizer",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/teoria-mente.test.js › crença falsa sobre crença alheia",
+    "data": "2026-12-15"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-051",
@@ -960,9 +1202,25 @@
    "P05-G"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/coletivos.test.js › agente coletivo com liderança, membros e hierarquia",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/coletivos.test.js › recursos, territórios e reputação do coletivo",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/coletivos.test.js › divergência interna e troca de liderança",
+    "data": "2026-12-15"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-053",
@@ -971,9 +1229,15 @@
    "P05-H"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/fora-de-cena.test.js › fila de acontecimentos agendados fora de cena",
+    "data": "2026-12-15"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-054",
@@ -982,9 +1246,25 @@
    "P05-I"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/progressao.test.js › cadeia de aquisição rastreável por habilidade",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/progressao.test.js › ensino, prática, esquecimento e transferência",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/progressao.test.js › progressão econômica, social e política",
+    "data": "2026-12-15"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-055",
@@ -993,9 +1273,25 @@
    "P06-A"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/htn.test.js › níveis obra → beat com objetivos, restrições e conclusão",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/htn.test.js › refinamento progressivo com horizonte móvel",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/htn.test.js › métodos HTN alternativos por tarefa narrativa",
+    "data": "2026-12-15"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-056",
@@ -1004,9 +1300,25 @@
    "P06-A"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/htn.test.js › níveis obra → beat com objetivos, restrições e conclusão",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/htn.test.js › refinamento progressivo com horizonte móvel",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/htn.test.js › métodos HTN alternativos por tarefa narrativa",
+    "data": "2026-12-15"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-057",
@@ -1015,9 +1327,20 @@
    "P06-C"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/grafo-causal.test.js › tipos de ligação causal (causa, motivação, condição, correlação…)",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/grafo-causal.test.js › as sete perguntas de um acontecimento respondíveis",
+    "data": "2026-12-15"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-058",
@@ -1026,9 +1349,20 @@
    "P06-D"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/cascata.test.js › propagação de consequências em várias dimensões",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/cascata.test.js › deduplicação, prioridade, atraso e cancelamento",
+    "data": "2026-12-15"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-059",
@@ -1037,9 +1371,20 @@
    "P06-E"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/replanejamento.test.js › gatilhos de replanejamento (morte, fracasso, recurso, descoberta…)",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/replanejamento.test.js › plano com pré-condição falsa nunca é executado",
+    "data": "2026-12-15"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-060",
@@ -1048,9 +1393,15 @@
    "P06-F"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/cenas.test.js › contrato de cena completo (seção 60)",
+    "data": "2026-12-15"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-061",
@@ -1191,9 +1542,15 @@
    "P08-A"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/fabula-discurso.test.js › narrar o mesmo acontecimento por duas perspectivas",
+    "data": "2026-12-16"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-074",
@@ -1259,9 +1616,25 @@
   ],
   "estados": [
    "pendente",
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/memoria-leitor.test.js › modelo do leitor: fatos conhecidos, sugeridos, pistas e perguntas",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/memoria-leitor.test.js › repetição de informação sem finalidade detectada",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/memoria-leitor.test.js › informação esquecível e recontextualização",
+    "data": "2026-12-15"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-080",
@@ -1303,9 +1676,20 @@
    "P09-A"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/linguistica/frames.test.js › biblioteca de frames com papéis tipados e construções",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/linguistica/frames.test.js › herança e composição de frames",
+    "data": "2026-12-15"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-084",
@@ -1380,9 +1764,15 @@
    "P10-A"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/conversa.test.js › resposta sobre o conteúdo perguntado",
+    "data": "2026-12-16"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-091",
@@ -1391,9 +1781,15 @@
    "P10-A"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/conversa.test.js › resposta sobre o conteúdo perguntado",
+    "data": "2026-12-16"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-092",
@@ -1435,9 +1831,15 @@
    "P11-A"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/criticos.test.js › críticos semânticos sem regex de superfície",
+    "data": "2026-12-16"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-096",
@@ -1446,9 +1848,15 @@
    "P11-B"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/cobertura.test.js › válido/inválido/desconhecido/não aplicável em todos os críticos",
+    "data": "2026-12-16"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-097",
@@ -1457,9 +1865,15 @@
    "P11-A"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/criticos.test.js › críticos semânticos sem regex de superfície",
+    "data": "2026-12-16"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-098",
@@ -1580,9 +1994,15 @@
    "P13-A"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/sem-piloto.test.js › enredo genérico sem nomes do piloto no núcleo",
+    "data": "2026-12-16"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-109",
@@ -1798,9 +2218,20 @@
    "P15-F"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/observabilidade.test.js › rastreio frase → sintaxe → evento → intenção → arco",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/observabilidade.test.js › inspetor de mundo, agentes e candidatos no site",
+    "data": "2026-12-15"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-126",
@@ -1809,9 +2240,20 @@
    "P16-A"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/invariantes.test.js › 2 · entidade possui identidade estável",
+    "data": "2026-12-14"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/invariantes.test.js › sequências aleatórias de TODOS os operadores nunca quebram as invariantes 1, 2, 6 e 15 nem lançam erro",
+    "data": "2026-12-14"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-127",
@@ -1820,9 +2262,20 @@
    "P16-A"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/invariantes.test.js › 2 · entidade possui identidade estável",
+    "data": "2026-12-14"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/invariantes.test.js › sequências aleatórias de TODOS os operadores nunca quebram as invariantes 1, 2, 6 e 15 nem lançam erro",
+    "data": "2026-12-14"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-128",
@@ -1844,9 +2297,15 @@
    "P16-F"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/longa-duracao/memoria-longinqua.test.js › cenário da seção 129 (promessa no cap. 1 paga no 50.000)",
+    "data": "2026-12-15"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-130",
@@ -2421,9 +2880,25 @@
    "P01-BUG-023"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-023 decisões do protagonista passam pelo planejador do agente",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/protagonista-deliberacao.test.js › numa obra, cada capítulo depois do piloto e cada cena passam pelo deliberador; a retomada é idêntica",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/protagonista-deliberacao.test.js › o arco escolhido segue a urgência, mas os traços do protagonista desempatam",
+    "data": "2026-12-15"
+   }
+  ]
  },
  {
   "requisito": "REQ-BUG-024",
@@ -2432,9 +2907,15 @@
    "P01-BUG-024"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-024 pacote com enredo próprio (sem esqueleto do piloto) é aceito",
+    "data": "2026-12-16"
+   }
+  ]
  },
  {
   "requisito": "REQ-BUG-025",
@@ -2454,9 +2935,15 @@
    "P01-BUG-026"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-026 resposta de diálogo carrega a proposição que responde",
+    "data": "2026-12-16"
+   }
+  ]
  },
  {
   "requisito": "REQ-BUG-027",
@@ -2541,7 +3028,7 @@
    "P01-BUG-031"
   ],
   "estados": [
-   "em_implementacao"
+   "concluida"
   ],
   "evidencias": [
    {
@@ -2553,6 +3040,16 @@
     "tipo": "teste",
     "ref": "tests/persistencia/frio.test.js › obra com janela e frio em arquivo: texto idêntico, episódios e memórias antigas fora da RAM, retomada idêntica com o mesmo arquivo",
     "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/escala/memoria-por-capitulo.test.js › (ck[300] − ck[150]) / 150 < 3 KB, com o registro por estrutura",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-031 estado da obra não cresce linearmente com capítulos: (ck[300] − ck[150]) / 150 < 3 KB, frio em arquivo",
+    "data": "2026-12-15"
    }
   ]
  },
@@ -2628,9 +3125,25 @@
    "P01-BUG-036"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-036 maioria das frases nasce de um evento",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/evento-antes-da-frase.test.js › o evento da cena é anterior às frases que o realizam (a cena foi planejada antes de ser escrita)",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/evento-antes-da-frase.test.js › quase toda frase aponta um evento do núcleo que existe",
+    "data": "2026-12-15"
+   }
+  ]
  },
  {
   "requisito": "REQ-INV-01",
@@ -2641,7 +3154,7 @@
   ],
   "estados": [
    "concluida",
-   "pendente"
+   "concluida"
   ],
   "evidencias": [
    {
@@ -2663,6 +3176,16 @@
     "tipo": "teste",
     "ref": "tests/adversariais/defeitos-v4.test.js › BUG-005",
     "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/invariantes.test.js › 2 · entidade possui identidade estável",
+    "data": "2026-12-14"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/invariantes.test.js › sequências aleatórias de TODOS os operadores nunca quebram as invariantes 1, 2, 6 e 15 nem lançam erro",
+    "data": "2026-12-14"
    }
   ]
  },
@@ -2675,7 +3198,7 @@
   ],
   "estados": [
    "concluida",
-   "pendente"
+   "concluida"
   ],
   "evidencias": [
    {
@@ -2687,6 +3210,16 @@
     "tipo": "teste",
     "ref": "tests/adversariais/defeitos-v4.test.js › identidade na geração vem da instância do mundo",
     "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/invariantes.test.js › 2 · entidade possui identidade estável",
+    "data": "2026-12-14"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/invariantes.test.js › sequências aleatórias de TODOS os operadores nunca quebram as invariantes 1, 2, 6 e 15 nem lançam erro",
+    "data": "2026-12-14"
    }
   ]
  },
@@ -2699,7 +3232,7 @@
   ],
   "estados": [
    "concluida",
-   "pendente"
+   "concluida"
   ],
   "evidencias": [
    {
@@ -2721,6 +3254,16 @@
     "tipo": "teste",
     "ref": "tests/adversariais/defeitos-v4.test.js › objeto destruído não reaparece",
     "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/invariantes.test.js › 2 · entidade possui identidade estável",
+    "data": "2026-12-14"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/invariantes.test.js › sequências aleatórias de TODOS os operadores nunca quebram as invariantes 1, 2, 6 e 15 nem lançam erro",
+    "data": "2026-12-14"
    }
   ]
  },
@@ -2733,7 +3276,7 @@
   ],
   "estados": [
    "concluida",
-   "pendente"
+   "concluida"
   ],
   "evidencias": [
    {
@@ -2750,6 +3293,16 @@
     "tipo": "teste",
     "ref": "tests/adversariais/defeitos-v4.test.js › BUG-009",
     "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/invariantes.test.js › 2 · entidade possui identidade estável",
+    "data": "2026-12-14"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/invariantes.test.js › sequências aleatórias de TODOS os operadores nunca quebram as invariantes 1, 2, 6 e 15 nem lançam erro",
+    "data": "2026-12-14"
    }
   ]
  },
@@ -2761,10 +3314,26 @@
    "P16-A"
   ],
   "estados": [
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/epistemologia.test.js › numa obra, nenhuma fala usa fato que o falante não tem (e as falas com fato existem)",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/invariantes.test.js › 2 · entidade possui identidade estável",
+    "data": "2026-12-14"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/invariantes.test.js › sequências aleatórias de TODOS os operadores nunca quebram as invariantes 1, 2, 6 e 15 nem lançam erro",
+    "data": "2026-12-14"
+   }
+  ]
  },
  {
   "requisito": "REQ-INV-06",
@@ -2775,7 +3344,7 @@
   ],
   "estados": [
    "concluida",
-   "pendente"
+   "concluida"
   ],
   "evidencias": [
    {
@@ -2787,6 +3356,16 @@
     "tipo": "teste",
     "ref": "tests/adversariais/defeitos-v4.test.js › projeção é somente leitura de fora",
     "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/invariantes.test.js › 2 · entidade possui identidade estável",
+    "data": "2026-12-14"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/invariantes.test.js › sequências aleatórias de TODOS os operadores nunca quebram as invariantes 1, 2, 6 e 15 nem lançam erro",
+    "data": "2026-12-14"
    }
   ]
  },
@@ -2799,7 +3378,7 @@
   ],
   "estados": [
    "validada",
-   "pendente"
+   "concluida"
   ],
   "evidencias": [
    {
@@ -2826,6 +3405,16 @@
     "tipo": "teste",
     "ref": "tests/persistencia/checkpoint.test.js › checkpoint de obra com outro número de capítulos é recusado",
     "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/invariantes.test.js › 2 · entidade possui identidade estável",
+    "data": "2026-12-14"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/invariantes.test.js › sequências aleatórias de TODOS os operadores nunca quebram as invariantes 1, 2, 6 e 15 nem lançam erro",
+    "data": "2026-12-14"
    }
   ]
  },
@@ -2838,7 +3427,7 @@
   ],
   "estados": [
    "validada",
-   "pendente"
+   "concluida"
   ],
   "evidencias": [
    {
@@ -2850,6 +3439,16 @@
     "tipo": "teste",
     "ref": "tests/persistencia/armazenamento.test.js › obra persiste capítulos arquivados e checkpoints",
     "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/invariantes.test.js › 2 · entidade possui identidade estável",
+    "data": "2026-12-14"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/invariantes.test.js › sequências aleatórias de TODOS os operadores nunca quebram as invariantes 1, 2, 6 e 15 nem lançam erro",
+    "data": "2026-12-14"
    }
   ]
  },
@@ -2861,10 +3460,26 @@
    "P16-A"
   ],
   "estados": [
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/criticos.test.js › críticos semânticos sem regex de superfície",
+    "data": "2026-12-16"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/invariantes.test.js › 2 · entidade possui identidade estável",
+    "data": "2026-12-14"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/invariantes.test.js › sequências aleatórias de TODOS os operadores nunca quebram as invariantes 1, 2, 6 e 15 nem lançam erro",
+    "data": "2026-12-14"
+   }
+  ]
  },
  {
   "requisito": "REQ-INV-10",
@@ -2875,9 +3490,20 @@
   ],
   "estados": [
    "pendente",
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/invariantes.test.js › 2 · entidade possui identidade estável",
+    "data": "2026-12-14"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/invariantes.test.js › sequências aleatórias de TODOS os operadores nunca quebram as invariantes 1, 2, 6 e 15 nem lançam erro",
+    "data": "2026-12-14"
+   }
+  ]
  },
  {
   "requisito": "REQ-INV-11",
@@ -2887,10 +3513,51 @@
    "P16-A"
   ],
   "estados": [
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-011 promessa antiga pendente é recuperada mesmo velha",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/recuperacao-hibrida.test.js › expansão por sinônimos e hiperônimos do OpenWordNet-PT",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/recuperacao-hibrida.test.js › recuperação por entidade, predicado e papel temático",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/recuperacao-hibrida.test.js › propagação de ativação no grafo causal",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/recuperacao-hibrida.test.js › fusão híbrida calibrada",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/recuperacao-hibrida.test.js › canais obrigatórios: compromissos, prazos, promessas, segredos",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/invariantes.test.js › 2 · entidade possui identidade estável",
+    "data": "2026-12-14"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/invariantes.test.js › sequências aleatórias de TODOS os operadores nunca quebram as invariantes 1, 2, 6 e 15 nem lançam erro",
+    "data": "2026-12-14"
+   }
+  ]
  },
  {
   "requisito": "REQ-INV-12",
@@ -2901,9 +3568,20 @@
   ],
   "estados": [
    "pendente",
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/invariantes.test.js › 2 · entidade possui identidade estável",
+    "data": "2026-12-14"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/invariantes.test.js › sequências aleatórias de TODOS os operadores nunca quebram as invariantes 1, 2, 6 e 15 nem lançam erro",
+    "data": "2026-12-14"
+   }
+  ]
  },
  {
   "requisito": "REQ-INV-13",
@@ -2914,7 +3592,7 @@
   ],
   "estados": [
    "concluida",
-   "pendente"
+   "concluida"
   ],
   "evidencias": [
    {
@@ -2926,6 +3604,16 @@
     "tipo": "teste",
     "ref": "tests/adversariais/defeitos-v4.test.js › identidade na geração vem da instância do mundo",
     "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/invariantes.test.js › 2 · entidade possui identidade estável",
+    "data": "2026-12-14"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/invariantes.test.js › sequências aleatórias de TODOS os operadores nunca quebram as invariantes 1, 2, 6 e 15 nem lançam erro",
+    "data": "2026-12-14"
    }
   ]
  },
@@ -2938,7 +3626,7 @@
   ],
   "estados": [
    "concluida",
-   "pendente"
+   "concluida"
   ],
   "evidencias": [
    {
@@ -2950,6 +3638,16 @@
     "tipo": "teste",
     "ref": "tests/adversariais/defeitos-v4.test.js › BUG-021 presença não é percepção",
     "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/invariantes.test.js › 2 · entidade possui identidade estável",
+    "data": "2026-12-14"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/invariantes.test.js › sequências aleatórias de TODOS os operadores nunca quebram as invariantes 1, 2, 6 e 15 nem lançam erro",
+    "data": "2026-12-14"
    }
   ]
  },
@@ -2962,7 +3660,7 @@
   ],
   "estados": [
    "concluida",
-   "pendente"
+   "concluida"
   ],
   "evidencias": [
    {
@@ -2984,6 +3682,16 @@
     "tipo": "teste",
     "ref": "tests/adversariais/defeitos-v4.test.js › objeto destruído não reaparece",
     "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/invariantes.test.js › 2 · entidade possui identidade estável",
+    "data": "2026-12-14"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/invariantes.test.js › sequências aleatórias de TODOS os operadores nunca quebram as invariantes 1, 2, 6 e 15 nem lançam erro",
+    "data": "2026-12-14"
    }
   ]
  },
@@ -2995,10 +3703,26 @@
    "P16-A"
   ],
   "estados": [
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/cobertura.test.js › válido/inválido/desconhecido/não aplicável em todos os críticos",
+    "data": "2026-12-16"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/invariantes.test.js › 2 · entidade possui identidade estável",
+    "data": "2026-12-14"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/invariantes.test.js › sequências aleatórias de TODOS os operadores nunca quebram as invariantes 1, 2, 6 e 15 nem lançam erro",
+    "data": "2026-12-14"
+   }
+  ]
  },
  {
   "requisito": "REQ-INV-17",
@@ -3009,13 +3733,23 @@
   ],
   "estados": [
    "implementada",
-   "pendente"
+   "concluida"
   ],
   "evidencias": [
    {
     "tipo": "teste",
     "ref": "tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores",
     "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/invariantes.test.js › 2 · entidade possui identidade estável",
+    "data": "2026-12-14"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/invariantes.test.js › sequências aleatórias de TODOS os operadores nunca quebram as invariantes 1, 2, 6 e 15 nem lançam erro",
+    "data": "2026-12-14"
    }
   ]
  },
@@ -3027,9 +3761,30 @@
    "P16-A"
   ],
   "estados": [
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/replanejamento.test.js › gatilhos de replanejamento (morte, fracasso, recurso, descoberta…)",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/replanejamento.test.js › plano com pré-condição falsa nunca é executado",
+    "data": "2026-12-15"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/invariantes.test.js › 2 · entidade possui identidade estável",
+    "data": "2026-12-14"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/propriedades/invariantes.test.js › sequências aleatórias de TODOS os operadores nunca quebram as invariantes 1, 2, 6 e 15 nem lançam erro",
+    "data": "2026-12-14"
+   }
+  ]
  }
 ]

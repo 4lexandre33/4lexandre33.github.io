@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-14T17:04:33.423Z",
+ "gerado": "2026-12-16T12:56:52.245Z",
  "estados": [
   "pendente",
   "pronta",
@@ -1300,6 +1300,7 @@
     "P03-E-06",
     "P03-E-07"
    ],
+   "notas": "v4.24: espaço e tempo no núcleo, por eventos (engine/src/espaco-tempo.js): hierarquia de lugares, rotas com tempo e meio de transporte, calendário por universo com taxa, percepção por cômodo e porta, efeitos temporários e prazos (prazo vencido vira evento), consumo de tempo e energia dos operadores (executarAcao com consumir), tempo do discurso separado da fábula. A obra ainda não usa nada disso (sai idêntica); ligar à geração é parte da P03-G.",
    "prioridade": "P0",
    "invariantes": [],
    "descricao": "Espaço e tempo (hierarquia, rotas, calendário) — requisitos: SISTEMA ESPACIAL E TEMPORAL",
@@ -1321,8 +1322,7 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 20,
-   "notas": "v4.24: espaço e tempo no núcleo, por eventos (engine/src/espaco-tempo.js): hierarquia de lugares, rotas com tempo e meio de transporte, calendário por universo com taxa, percepção por cômodo e porta, efeitos temporários e prazos (prazo vencido vira evento), consumo de tempo e energia dos operadores (executarAcao com consumir), tempo do discurso separado da fábula. A obra ainda não usa nada disso (sai idêntica); ligar à geração é parte da P03-G."
+   "estimativaComplexidade": 20
   },
   {
    "estado": "concluida",
@@ -1420,6 +1420,9 @@
     "P03-G-03",
     "P03-G-04"
    ],
+   "notas": [
+    "v4.44: inversão do fluxo é o padrão; fluxoAntigo reproduz a v4.43 (hash idêntico). Correções que vieram junto: vazamento de relação criada por tentativa descartada; nomes da saga fora do checkpoint (a retomada em b09/120 divergia)."
+   ],
    "prioridade": "P0",
    "invariantes": [],
    "descricao": "Inversão do fluxo: evento antes da frase — requisitos: TRANSFORMAÇÃO ARQUITETURAL CENTRAL",
@@ -1439,10 +1442,7 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 17,
-   "notas": [
-    "v4.44: inversão do fluxo é o padrão; fluxoAntigo reproduz a v4.43 (hash idêntico). Correções que vieram junto: vazamento de relação criada por tentativa descartada; nomes da saga fora do checkpoint (a retomada em b09/120 divergia)."
-   ]
+   "estimativaComplexidade": 17
   },
   {
    "estado": "concluida",
@@ -1488,6 +1488,7 @@
     "P04-A-04",
     "P04-A-05"
    ],
+   "notas": "v4.21: as 15 camadas têm contrato validado e saída conferida numa obra real; trabalho, curto prazo, prospectiva (gatilho e prazo), procedural (domínio por operador, custo efetivo, esquecimento lento) e esquecimento psicológico implementados e testados, sem mudar a obra. Falta integrar à geração (intenções e custo procedural ainda não mudam escolhas do texto): fica implementada até essa integração passar por A/B. v4.22: concluída. As camadas são alimentadas pelos eventos de cada obra e exportadas, conferidas contra o contrato numa obra real. Os dois usos que mudariam o texto foram medidos por A/B com o mesmo avaliador e não adotados (ficam em experimento): custo procedural das técnicas (fator 0,5: nova −0,10; 0,2: multi −0,15) e intenção puxando a lembrança (8 capítulos neutro; 40 capítulos, antiga −0,11 e frases repetidas +0,32 pp).",
    "prioridade": "P1",
    "invariantes": [],
    "descricao": "Memória hierárquica (15 camadas, contratos) — requisitos: MEMÓRIA HIERÁRQUICA INTEGRAL; SEPARAÇÃO MATEMÁTICA DAS PROPRIEDADES DA MEMÓRIA; REGISTROS DE CONTINUIDADE ABSOLUTA",
@@ -1507,8 +1508,7 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 12,
-   "notas": "v4.21: as 15 camadas têm contrato validado e saída conferida numa obra real; trabalho, curto prazo, prospectiva (gatilho e prazo), procedural (domínio por operador, custo efetivo, esquecimento lento) e esquecimento psicológico implementados e testados, sem mudar a obra. Falta integrar à geração (intenções e custo procedural ainda não mudam escolhas do texto): fica implementada até essa integração passar por A/B. v4.22: concluída. As camadas são alimentadas pelos eventos de cada obra e exportadas, conferidas contra o contrato numa obra real. Os dois usos que mudariam o texto foram medidos por A/B com o mesmo avaliador e não adotados (ficam em experimento): custo procedural das técnicas (fator 0,5: nova −0,10; 0,2: multi −0,15) e intenção puxando a lembrança (8 capítulos neutro; 40 capítulos, antiga −0,11 e frases repetidas +0,32 pp)."
+   "estimativaComplexidade": 12
   },
   {
    "estado": "concluida",
@@ -1699,6 +1699,7 @@
     "P04-D-03",
     "P04-D-04"
    ],
+   "notas": "v4.22: proveniência em todo saber do núcleo (fonte, evidência, confiança, data, método), crença/suspeita/hipótese/rumor/mentira distintos (rumor perde 30% por boca), revisão por evidência contrária com histórico, e crítico EPIST-SABER-NAO-ADQUIRIDO sobre falas apoiadas em fato (0 ocorrências nas obras; 44 falas com fato conferidas em 3 obras). Obra idêntica; checkpoint 2,37 KB/cap (dicionários de registros também em tabela no codificador).",
    "prioridade": "P1",
    "invariantes": [
     "Personagens não usam conhecimento não adquirido"
@@ -1720,8 +1721,7 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 13,
-   "notas": "v4.22: proveniência em todo saber do núcleo (fonte, evidência, confiança, data, método), crença/suspeita/hipótese/rumor/mentira distintos (rumor perde 30% por boca), revisão por evidência contrária com histórico, e crítico EPIST-SABER-NAO-ADQUIRIDO sobre falas apoiadas em fato (0 ocorrências nas obras; 44 falas com fato conferidas em 3 obras). Obra idêntica; checkpoint 2,37 KB/cap (dicionários de registros também em tabela no codificador)."
+   "estimativaComplexidade": 13
   },
   {
    "estado": "concluida",
@@ -1818,6 +1818,7 @@
     "P05-A-02",
     "P05-A-03"
    ],
+   "notas": "v4.23: ciclo BDI registrado por agente (perceber, crenças, desejos, intenção, plano, ação, observação) e toda troca de intenção com a razão; o protagonista entra no mesmo ciclo (arco e cena). Obra idêntica à de BUG-023.",
    "prioridade": "P1",
    "invariantes": [],
    "descricao": "BDI universal incluindo o protagonista — requisitos: AUTORIDADE REAL DOS AGENTES BDI",
@@ -1836,8 +1837,7 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 13,
-   "notas": "v4.23: ciclo BDI registrado por agente (perceber, crenças, desejos, intenção, plano, ação, observação) e toda troca de intenção com a razão; o protagonista entra no mesmo ciclo (arco e cena). Obra idêntica à de BUG-023."
+   "estimativaComplexidade": 13
   },
   {
    "estado": "concluida",
@@ -1874,6 +1874,7 @@
     "P05-B-03",
     "P05-B-04"
    ],
+   "notas": "v4.23: planejador A* (engine/src/planejador.js) sobre os operadores declarativos e o estado do núcleo: relevância por regressão, heurística admissível (máximo, entre as condições que faltam, do menor custo de quem as alcança), poda por melhor g, memoização e limite de nós; executor de metas concorrentes com suspensão e retomada. Exemplo achado: estudar → seguir → pegar_coisa → dar → ouvir → explicar (custo 11, 384 nós). Ainda não substitui o GOAP próprio dos agentes na obra (ações do agente são outro vocabulário).",
    "prioridade": "P1",
    "invariantes": [],
    "descricao": "GOAP sobre estado semântico real — requisitos: GOAP UNIVERSAL",
@@ -1892,8 +1893,7 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 12,
-   "notas": "v4.23: planejador A* (engine/src/planejador.js) sobre os operadores declarativos e o estado do núcleo: relevância por regressão, heurística admissível (máximo, entre as condições que faltam, do menor custo de quem as alcança), poda por melhor g, memoização e limite de nós; executor de metas concorrentes com suspensão e retomada. Exemplo achado: estudar → seguir → pegar_coisa → dar → ouvir → explicar (custo 11, 384 nós). Ainda não substitui o GOAP próprio dos agentes na obra (ações do agente são outro vocabulário)."
+   "estimativaComplexidade": 12
   },
   {
    "estado": "concluida",
@@ -2218,6 +2218,9 @@
     "P05-H-02",
     "P05-H-03"
    ],
+   "notas": [
+    "v4.42: módulo isolado; a geração continua com a simulação por nível de detalhe de agentes.js — ligar muda o texto e exige A/B."
+   ],
    "prioridade": "P1",
    "invariantes": [],
    "descricao": "Simulação fora de cena com agendamento — requisitos: SIMULAÇÃO FORA DE CENA",
@@ -2235,10 +2238,7 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 8,
-   "notas": [
-    "v4.42: módulo isolado; a geração continua com a simulação por nível de detalhe de agentes.js — ligar muda o texto e exige A/B."
-   ]
+   "estimativaComplexidade": 8
   },
   {
    "estado": "concluida",
@@ -2612,6 +2612,9 @@
     "P06-F-02",
     "P06-F-03"
    ],
+   "notas": [
+    "v4.43: módulo isolado; o escritor da obra não usa estes beats — usar muda o texto e exige A/B."
+   ],
    "prioridade": "P1",
    "invariantes": [],
    "descricao": "Contratos de cena e beats — requisitos: CENAS FUNCIONAIS",
@@ -2630,10 +2633,7 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 10,
-   "notas": [
-    "v4.43: módulo isolado; o escritor da obra não usa estes beats — usar muda o texto e exige A/B."
-   ]
+   "estimativaComplexidade": 10
   },
   {
    "estado": "pendente",
@@ -2969,6 +2969,9 @@
     "P08-A-01",
     "P08-A-02"
    ],
+   "notas": [
+    "v4.49: módulo isolado; a obra continua contando em ordem cronológica — ligar o plano de discurso à obra muda o texto e exige A/B."
+   ],
    "prioridade": "P1",
    "invariantes": [],
    "descricao": "Separação fábula × discurso — requisitos: SEPARAÇÃO ENTRE FÁBULA E DISCURSO",
@@ -2985,10 +2988,7 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 6,
-   "notas": [
-    "v4.49: módulo isolado; a obra continua contando em ordem cronológica — ligar o plano de discurso à obra muda o texto e exige A/B."
-   ]
+   "estimativaComplexidade": 6
   },
   {
    "estado": "pendente",
@@ -3521,6 +3521,9 @@
     "P10-A-01",
     "P10-A-02"
    ],
+   "notas": [
+    "v4.50: conversação proposicional; texto do piloto idêntico."
+   ],
    "prioridade": "P2",
    "invariantes": [],
    "descricao": "Conversação proposicional — requisitos: CORREÇÃO DO PROBLEMA CONVERSACIONAL; GERENCIADOR PROPOSICIONAL DE CONVERSAS",
@@ -3538,10 +3541,7 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 9,
-   "notas": [
-    "v4.50: conversação proposicional; texto do piloto idêntico."
-   ]
+   "estimativaComplexidade": 9
   },
   {
    "estado": "pendente",
@@ -3705,6 +3705,9 @@
     "P11-A-01",
     "P11-A-02"
    ],
+   "notas": [
+    "v4.47: críticos estruturados; o texto do piloto não muda (a revisão continua escolhendo as mesmas frases)."
+   ],
    "prioridade": "P1",
    "invariantes": [
     "Texto não contradiz os acontecimentos"
@@ -3724,10 +3727,7 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 8,
-   "notas": [
-    "v4.47: críticos estruturados; o texto do piloto não muda (a revisão continua escolhendo as mesmas frases)."
-   ]
+   "estimativaComplexidade": 8
   },
   {
    "estado": "concluida",
@@ -3760,6 +3760,9 @@
     "P01-BUG-019",
     "P11-B-01"
    ],
+   "notas": [
+    "v4.48: cobertura nos críticos (v4.47) e nas dimensões (v4.48); BUG-019 já resolvido. O texto do piloto não muda."
+   ],
    "prioridade": "P1",
    "invariantes": [
     "Informação desconhecida não recebe validação máxima"
@@ -3778,10 +3781,7 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 4,
-   "notas": [
-    "v4.48: cobertura nos críticos (v4.47) e nas dimensões (v4.48); BUG-019 já resolvido. O texto do piloto não muda."
-   ]
+   "estimativaComplexidade": 4
   },
   {
    "estado": "pendente",
@@ -4150,6 +4150,9 @@
     "P13-A-01",
     "P13-A-02"
    ],
+   "notas": [
+    "v4.46: BUG-024, P13-A-01 e P13-A-02 concluídas — universo sem o piloto (enredo genérico, elenco livre) e núcleo sem os nomes canônicos do piloto."
+   ],
    "prioridade": "P1",
    "invariantes": [],
    "descricao": "Eliminar dependência do piloto — requisitos: ELIMINAÇÃO DA DEPENDÊNCIA DO PILOTO",
@@ -4167,10 +4170,7 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 11,
-   "notas": [
-    "v4.46: BUG-024, P13-A-01 e P13-A-02 concluídas — universo sem o piloto (enredo genérico, elenco livre) e núcleo sem os nomes canônicos do piloto."
-   ]
+   "estimativaComplexidade": 11
   },
   {
    "estado": "pendente",
@@ -4771,7 +4771,11 @@
    "classificacaoAuditoria": "parcial",
    "dependencias": [
     "P01-B",
-    "P15-C-01"
+    "P15-C-01",
+    "P15-C-02",
+    "P15-C-03",
+    "P15-C-04",
+    "P15-C-05"
    ],
    "arquivosAfetados": [
     "engine/src/obra.js"
@@ -4781,7 +4785,11 @@
     "REQ-INV-17"
    ],
    "subtarefas": [
-    "P15-C-01"
+    "P15-C-01",
+    "P15-C-02",
+    "P15-C-03",
+    "P15-C-04",
+    "P15-C-05"
    ],
    "prioridade": "P1",
    "invariantes": [
@@ -4793,14 +4801,18 @@
     "requisitos da tarefa satisfeitos"
    ],
    "testesObrigatorios": [
-    "tests/regressao/determinismo.test.js › RNG separado por subsistema com semente derivada da decisão"
+    "tests/regressao/determinismo.test.js › RNG separado por subsistema com semente derivada da decisão",
+    "tests/regressao/determinismo.test.js › roteiro de ações do mundo por cena e geradores por subsistema",
+    "tests/regressao/determinismo.test.js › estrutura da cena decidida fora da prosa (lugar, companhia, saltos de tempo, cenas extras)",
+    "tests/regressao/determinismo.test.js › consequências das falas decididas pela cena (o que se aprende, como a relação muda)",
+    "tests/regressao/determinismo.test.js › objetivos, escolhas e consequências do enredo independentes da prosa"
    ],
    "riscos": [
     "regressão de desempenho ou de memória: medir antes e depois"
    ],
    "migracao": null,
    "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
-   "estimativaComplexidade": 4
+   "estimativaComplexidade": 20
   },
   {
    "estado": "pendente",
@@ -4989,6 +5001,7 @@
     "P16-A-01",
     "P16-A-02"
    ],
+   "notas": "v4.17: as 18 invariantes estão codificadas; 16 passam e 2 ficam como it.fails ligadas ao que falta (10 → P01-BUG-020, 12 → P13-E). Os testes acharam e corrigiram 3 defeitos do núcleo: coisa pega sem lugar explícito não acompanhava o dono; pegar não tirava a coisa do recipiente; recipiente podia ser guardado dentro de si mesmo.",
    "prioridade": "P1",
    "invariantes": [],
    "descricao": "Testes adversariais e de propriedades (invariantes) — requisitos: ESTRATÉGIA COMPLETA DE TESTES; INVARIANTES OBRIGATÓRIAS; Evento rejeitado não modifica o estado confirmado; Entidade possui identidade estável; Entidade destruída não reaparece sem causa; Ação exige pré-condições satisfeitas; Personagens não usam conhecimento não adquirido; Histórico reconstrói o estado autoritativo; Retomada preserva estado e sorteios; Modo leve preserva significado; Texto não contradiz os acontecimentos; Revisão semântica atualiza dependências; Promessas não desaparecem por envelhecimento; Divergências canônicas alteram dependentes; Entidades não confundidas por nomes iguais; Crenças falsas não alteram a verdade; Objetos transportados mantêm relações; Informação desconhecida não recebe validação máxima; Alteração linguística não corrompe o mundo; Planos impossíveis são rejeitados ou recalculados",
@@ -5005,8 +5018,7 @@
    ],
    "migracao": null,
    "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
-   "estimativaComplexidade": 7,
-   "notas": "v4.17: as 18 invariantes estão codificadas; 16 passam e 2 ficam como it.fails ligadas ao que falta (10 → P01-BUG-020, 12 → P13-E). Os testes acharam e corrigiram 3 defeitos do núcleo: coisa pega sem lugar explícito não acompanhava o dono; pegar não tirava a coisa do recipiente; recipiente podia ser guardado dentro de si mesmo."
+   "estimativaComplexidade": 7
   },
   {
    "estado": "pendente",
@@ -6332,6 +6344,7 @@
     "tests/adversariais/defeitos-v4.test.js › BUG-023"
    ],
    "arquivosAfetados": [],
+   "notas": "v4.23: o arco de cada capítulo depois do piloto sai de AG.decidirArco(\"G\"): o diretor oferece os arcos com a urgência da história e o protagonista pesa pelos próprios traços e necessidades, confere caminho com o GOAP e registra dilemas; cada cena vira intenção dele com plano GOAP (AG.deliberarCena). A/B de 40 capítulos, 12 obras, mesmo avaliador (capítulos 9–40): nova 94,99 → 95,09, antiga 96,03 → 96,26, frases repetidas 5,53 → 5,46 %, 4-gramas distintos 66,93 → 66,99 (peso 0,6; 0,3 e 1,0 piores). Piloto idêntico.",
    "prioridade": "P0",
    "descricao": "Corrigir BUG-023: Protagonista fora da autoridade do GOAP",
    "subtarefas": [],
@@ -6343,8 +6356,7 @@
    "riscos": [],
    "migracao": null,
    "rollback": "reverter o commit",
-   "estimativaComplexidade": 3,
-   "notas": "v4.23: o arco de cada capítulo depois do piloto sai de AG.decidirArco(\"G\"): o diretor oferece os arcos com a urgência da história e o protagonista pesa pelos próprios traços e necessidades, confere caminho com o GOAP e registra dilemas; cada cena vira intenção dele com plano GOAP (AG.deliberarCena). A/B de 40 capítulos, 12 obras, mesmo avaliador (capítulos 9–40): nova 94,99 → 95,09, antiga 96,03 → 96,26, frases repetidas 5,53 → 5,46 %, 4-gramas distintos 66,93 → 66,99 (peso 0,6; 0,3 e 1,0 piores). Piloto idêntico."
+   "estimativaComplexidade": 3
   },
   {
    "estado": "concluida",
@@ -6371,6 +6383,9 @@
     "tests/adversariais/defeitos-v4.test.js › BUG-024"
    ],
    "arquivosAfetados": [],
+   "notas": [
+    "v4.45: validarPacote aceita \"enredo\": \"generico\" (sem papéis, ambientes, técnicas nem vocabulário do piloto; exige uma protagonista) e a obra sai por engine/src/enredo-generico.js — arco por funções de cena (cenas.js), contratos com o elenco e os lugares do pacote, cada beat um evento do núcleo ou um movimento de discurso. O teste está em tests/adversariais/defeitos-v4-arquiteturais.test.js. O piloto não muda (hash idêntico), então não há A/B. Limite: prosa de moldes, nota do avaliador 15–20 contra ~95 do piloto; sem checkpoint nem retomada."
+   ],
    "prioridade": "P0",
    "descricao": "Corrigir BUG-024: Universos dependentes do piloto",
    "subtarefas": [],
@@ -6382,10 +6397,7 @@
    "riscos": [],
    "migracao": null,
    "rollback": "reverter o commit",
-   "estimativaComplexidade": 3,
-   "notas": [
-    "v4.45: validarPacote aceita \"enredo\": \"generico\" (sem papéis, ambientes, técnicas nem vocabulário do piloto; exige uma protagonista) e a obra sai por engine/src/enredo-generico.js — arco por funções de cena (cenas.js), contratos com o elenco e os lugares do pacote, cada beat um evento do núcleo ou um movimento de discurso. O teste está em tests/adversariais/defeitos-v4-arquiteturais.test.js. O piloto não muda (hash idêntico), então não há A/B. Limite: prosa de moldes, nota do avaliador 15–20 contra ~95 do piloto; sem checkpoint nem retomada."
-   ]
+   "estimativaComplexidade": 3
   },
   {
    "estado": "pendente",
@@ -6444,6 +6456,9 @@
     "tests/adversariais/defeitos-v4.test.js › BUG-026"
    ],
    "arquivosAfetados": [],
+   "notas": [
+    "v4.50: toda fala de resposta, recusa ou admissão traz responde = { pergunta (id), texto, tipo, de, modo }: a pergunta pendente que fechou; sem pergunta, o turno anterior do outro; sem turno, o gesto do interlocutor (ou a situação). Em 3 obras de 3 capítulos: 32 respostas, todas ancoradas (pergunta: 24; turno: 8). Metadado: o texto não muda."
+   ],
    "prioridade": "P0",
    "descricao": "Corrigir BUG-026: Diálogos sem correspondência proposicional",
    "subtarefas": [],
@@ -6455,10 +6470,7 @@
    "riscos": [],
    "migracao": null,
    "rollback": "reverter o commit",
-   "estimativaComplexidade": 3,
-   "notas": [
-    "v4.50: toda fala de resposta, recusa ou admissão traz responde = { pergunta (id), texto, tipo, de, modo }: a pergunta pendente que fechou; sem pergunta, o turno anterior do outro; sem turno, o gesto do interlocutor (ou a situação). Em 3 obras de 3 capítulos: 32 respostas, todas ancoradas (pergunta: 24; turno: 8). Metadado: o texto não muda."
-   ]
+   "estimativaComplexidade": 3
   },
   {
    "estado": "pendente",
@@ -6879,6 +6891,7 @@
     "tests/adversariais/defeitos-v4.test.js › BUG-036"
    ],
    "arquivosAfetados": [],
+   "notas": "v4.25: cada cena é emitida como evento (iniciar_cena, sem efeito no mundo) antes da primeira frase; frase sem evento próprio aponta o evento da cena que realiza (o plano antes do desfecho, o resolver_cena depois). 95–96% das frases com evento (17% com evento próprio, o resto o da cena), contra 17% antes. Texto idêntico (A/B igual por construção); o grafo causal ganhou as arestas de motivação das cenas e o ritmo não conta o plano como acontecimento. A inversão completa (nenhuma frase gera evento novo) é a P03-G-01.",
    "prioridade": "P0",
    "descricao": "Corrigir BUG-036: Evento criado depois da frase",
    "subtarefas": [],
@@ -6890,8 +6903,7 @@
    "riscos": [],
    "migracao": null,
    "rollback": "reverter o commit",
-   "estimativaComplexidade": 3,
-   "notas": "v4.25: cada cena é emitida como evento (iniciar_cena, sem efeito no mundo) antes da primeira frase; frase sem evento próprio aponta o evento da cena que realiza (o plano antes do desfecho, o resolver_cena depois). 95–96% das frases com evento (17% com evento próprio, o resto o da cena), contra 17% antes. Texto idêntico (A/B igual por construção); o grafo causal ganhou as arestas de motivação das cenas e o ritmo não conta o plano como acontecimento. A inversão completa (nenhuma frase gera evento novo) é a P03-G-01."
+   "estimativaComplexidade": 3
   },
   {
    "estado": "concluida",
@@ -16072,7 +16084,11 @@
     "REQ-INV-17"
    ],
    "dependencias": [
-    "P01-B"
+    "P01-B",
+    "P15-C-02",
+    "P15-C-03",
+    "P15-C-04",
+    "P15-C-05"
    ],
    "arquivosAfetados": [
     "engine/src/obra.js"
@@ -16082,8 +16098,9 @@
     "Alteração linguística não corrompe o mundo"
    ],
    "criteriosAceitacao": [
-    "mudança só linguística não muda eventos",
-    "hash dos eventos igual"
+    "outra semente só da prosa (sementeLinguagem) não muda os eventos",
+    "hash dos eventos igual",
+    "A/B não piora"
    ],
    "testesObrigatorios": [
     "tests/regressao/determinismo.test.js › RNG separado por subsistema com semente derivada da decisão"
@@ -16095,8 +16112,175 @@
    "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
    "estimativaComplexidade": 4,
    "notas": [
-    "v4.48 (tentativa, revertida): geradores por subsistema (enredo, afeto, saga, rede, metas, plano de cena, relógio) ressemeados por capítulo funcionam (experimento.rngUnico reproduzia a v4.47), mas não cumprem o critério: com a inversão do fluxo (v4.44) os eventos de cada frase são planejados pela própria prosa a cada tentativa, então trocar só a semente da prosa muda os eventos (pegar/largar/saber/mudar_relacao) já no capítulo 1. O critério \"mudança só linguística não muda eventos\" precisa ser redefinido (ex.: separar decisão de ação e forma de dizer dentro da prosa, ou restringir a eventos de decisão de enredo) — decisão do autor."
+    "v4.48 (tentativa, revertida): geradores por subsistema (enredo, afeto, saga, rede, metas, plano de cena, relógio) ressemeados por capítulo funcionam (experimento.rngUnico reproduzia a v4.47), mas não cumprem o critério: com a inversão do fluxo (v4.44) os eventos de cada frase são planejados pela própria prosa a cada tentativa, então trocar só a semente da prosa muda os eventos (pegar/largar/saber/mudar_relacao) já no capítulo 1. O critério \"mudança só linguística não muda eventos\" precisa ser redefinido (ex.: separar decisão de ação e forma de dizer dentro da prosa, ou restringir a eventos de decisão de enredo) — decisão do autor.",
+    "v4.51: medição com sementeLinguagem (só a semente da prosa muda), 3 obras de 4 capítulos: nenhuma obra com os mesmos eventos. Divergem cedo a estrutura da cena (saltos de tempo e companhias sorteados pela prosa), as consequências das falas (saber, mudar_relacao) e o enredo (objetivo, escolher, consequencia). Etapas P15-C-03 a 05."
    ]
+  },
+  {
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/regressao/determinismo.test.js › roteiro de ações do mundo por cena e geradores por subsistema",
+     "data": "2026-12-16"
+    }
+   ],
+   "id": "P15-C-02",
+   "fase": "P15",
+   "titulo": "roteiro de ações do mundo por cena e geradores por subsistema",
+   "descricao": "Determinismo e RNG por subsistema e decisão: roteiro de ações do mundo por cena e geradores por subsistema.",
+   "categoria": "engenharia",
+   "tipo": "subtarefa",
+   "prioridade": "P1",
+   "pai": "P15-C",
+   "requisitos": [
+    "REQ-SEC-122",
+    "REQ-INV-17"
+   ],
+   "dependencias": [
+    "P01-B"
+   ],
+   "arquivosAfetados": [
+    "engine/src/obra.js"
+   ],
+   "subtarefas": [],
+   "invariantes": [
+    "Alteração linguística não corrompe o mundo"
+   ],
+   "criteriosAceitacao": [
+    "com decisaoSeparada, toda ação do mundo sai do roteiro da cena",
+    "a prosa não inventa ação do mundo",
+    "sem a opção, texto idêntico"
+   ],
+   "testesObrigatorios": [
+    "tests/regressao/determinismo.test.js › roteiro de ações do mundo por cena e geradores por subsistema"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 3,
+   "notas": [
+    "v4.51: experimento.decisaoSeparada — geradores por subsistema (enredo, afeto, saga, rede, metas, plano de cena, relógio) ressemeados por capítulo; objetos da cena e roteiro de ações do mundo sorteados só por (obra, capítulo, cena); a prosa só escolhe verbos sem efeito no mundo e realiza as ações do roteiro (planejadas e validadas no núcleo antes da frase); o que a cena não contou é contado no fecho dela, e só em último caso fica elíptico. Em 2 obras de 3 capítulos: 24 de 26 ações contadas na cena, 2 no fecho, nenhuma elíptica. Sem a opção, texto idêntico. A/B (48 obras de 8 capítulos, opção ligada × desligada): nova −0,09 ± 0,14, antiga −0,03 ± 0,12, multi −0,18 ± 0,11 — sem diferença significativa, levemente para baixo."
+   ]
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P15-C-03",
+   "fase": "P15",
+   "titulo": "estrutura da cena decidida fora da prosa (lugar, companhia, saltos de tempo, cenas extras)",
+   "descricao": "Determinismo e RNG por subsistema e decisão: estrutura da cena decidida fora da prosa (lugar, companhia, saltos de tempo, cenas extras).",
+   "categoria": "engenharia",
+   "tipo": "subtarefa",
+   "prioridade": "P1",
+   "pai": "P15-C",
+   "requisitos": [
+    "REQ-SEC-122",
+    "REQ-INV-17"
+   ],
+   "dependencias": [
+    "P01-B",
+    "P15-C-02"
+   ],
+   "arquivosAfetados": [
+    "engine/src/obra.js"
+   ],
+   "subtarefas": [],
+   "invariantes": [
+    "Alteração linguística não corrompe o mundo"
+   ],
+   "criteriosAceitacao": [
+    "mesma sequência de cenas, lugares, companhias e dias com outra semente da prosa"
+   ],
+   "testesObrigatorios": [
+    "tests/regressao/determinismo.test.js › estrutura da cena decidida fora da prosa (lugar, companhia, saltos de tempo, cenas extras)"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 4
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P15-C-04",
+   "fase": "P15",
+   "titulo": "consequências das falas decididas pela cena (o que se aprende, como a relação muda)",
+   "descricao": "Determinismo e RNG por subsistema e decisão: consequências das falas decididas pela cena (o que se aprende, como a relação muda).",
+   "categoria": "engenharia",
+   "tipo": "subtarefa",
+   "prioridade": "P1",
+   "pai": "P15-C",
+   "requisitos": [
+    "REQ-SEC-122",
+    "REQ-INV-17"
+   ],
+   "dependencias": [
+    "P01-B",
+    "P15-C-03"
+   ],
+   "arquivosAfetados": [
+    "engine/src/obra.js"
+   ],
+   "subtarefas": [],
+   "invariantes": [
+    "Alteração linguística não corrompe o mundo"
+   ],
+   "criteriosAceitacao": [
+    "saber e mudar_relacao iguais com outra semente da prosa"
+   ],
+   "testesObrigatorios": [
+    "tests/regressao/determinismo.test.js › consequências das falas decididas pela cena (o que se aprende, como a relação muda)"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 5
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P15-C-05",
+   "fase": "P15",
+   "titulo": "objetivos, escolhas e consequências do enredo independentes da prosa",
+   "descricao": "Determinismo e RNG por subsistema e decisão: objetivos, escolhas e consequências do enredo independentes da prosa.",
+   "categoria": "engenharia",
+   "tipo": "subtarefa",
+   "prioridade": "P1",
+   "pai": "P15-C",
+   "requisitos": [
+    "REQ-SEC-122",
+    "REQ-INV-17"
+   ],
+   "dependencias": [
+    "P01-B",
+    "P15-C-04"
+   ],
+   "arquivosAfetados": [
+    "engine/src/obra.js"
+   ],
+   "subtarefas": [],
+   "invariantes": [
+    "Alteração linguística não corrompe o mundo"
+   ],
+   "criteriosAceitacao": [
+    "objetivo, escolher, consequencia e resolver_cena iguais com outra semente da prosa"
+   ],
+   "testesObrigatorios": [
+    "tests/regressao/determinismo.test.js › objetivos, escolhas e consequências do enredo independentes da prosa"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 4
   },
   {
    "estado": "pendente",

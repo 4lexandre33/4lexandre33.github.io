@@ -710,7 +710,7 @@ export function criarProsa(rnd, escolher, hooks = {}) {
         if (hooks.operadorDoVerbo) { const op = hooks.operadorDoVerbo(v.inf); const alt = VERBOS.filter((x) => hooks.operadorDoVerbo(x.inf) === op && x.cl.some((c) => n.cl.includes(c))); if (alt.length > 1) v = um(alt, 'vbplano' + op); }
       }
       else {
-        v = um(VERBOS, 'vb' + tempo);
+        v = um(hooks.verbosPermitidos ? hooks.verbosPermitidos(VERBOS) : VERBOS, 'vb' + tempo); // v4.51: com roteiro de cena, a prosa não inventa ação do mundo
         const cand = nomesDe(amb, v.cl).filter((x) => !classes || classes.some((c) => x.cl.includes(c)));
         if (!cand.length) continue;
         // posse: o que está na mão de outro não se usa (continuidade de objetos)
@@ -908,7 +908,7 @@ export function criarProsa(rnd, escolher, hooks = {}) {
     return null;
   }
 
-  return exporEstado({ sn, vp, gesto, ambiente, som, cheiro, luz, descrever, agir, pensar, fala, assunto, nomesDe, achar, definirPosse, definirMundo }, { POSSE, MUNDO }, {});
+  return exporEstado({ instancia: I, sn, vp, gesto, ambiente, som, cheiro, luz, descrever, agir, pensar, fala, assunto, nomesDe, achar, definirPosse, definirMundo }, { POSSE, MUNDO }, {});
 }
 function onde(amb) { return amb.some((a) => ['casa', 'escola', 'ruina'].includes(a)) ? ONDE_DENTRO : ONDE_FORA; }
 const cap1 = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);

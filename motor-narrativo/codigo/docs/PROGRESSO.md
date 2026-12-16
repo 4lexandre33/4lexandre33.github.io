@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-16 · v4.51.0 · Especificação mestra v6, incremento 51 (primeiro passo para separar a história da escrita)
+
+Começou a separação entre o que acontece na história e a forma de escrever. Num modo de teste, as ações concretas de cada cena (pegar, largar, abrir…) agora são decididas antes, por cena, e a prosa só as conta, sem inventar ações novas. Esse trabalho é maior do que parecia: as falas, a passagem do tempo e parte do enredo ainda dependem da escrita, e virão nas próximas etapas. A obra normal não mudou.
+
 ## 2026-12-16 · v4.50.0 · Especificação mestra v6, incremento 50 (conversas que lembram o que foi perguntado)
 
 As conversas agora guardam o que importa: o assunto, o que cada um afirmou, as perguntas que ficaram no ar e as que já foram respondidas. Toda resposta da obra diz a que pergunta, fala ou gesto ela responde. O motor também ganhou o jeito certo de responder: uma pergunta de lugar recebe um lugar, uma recusa, uma mentira coerente (outro lugar, nunca a verdade), um "não sei" ou um "como assim?". A obra ainda não usa esse último recurso para escrever as falas, então o texto não mudou.

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      4.50.0
+// @version      4.51.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -851,7 +851,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.50.0";
+  var VERSAO = "4.51.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -8252,6 +8252,7 @@ N11.extincao 0.5: sumir desaparecer
     return { operadores: (a.operadores || []).map(operadorDeDados), realizacoes: a.realizacoes || {}, leis: a.leis || [] };
   }
   var VERBOS_MUNDO = OPERADORES.filter((o) => o.mundo).map((o) => [new RegExp(`^(${o.mundo.verbos.join("|")})`), o]);
+  var verboDoMundo = (inf) => VERBOS_MUNDO.find(([rx]) => rx.test(inf))?.[1] || null;
 
   // engine/src/piloto.js
   var PROTAGONISTA_PILOTO = "Gojo";
@@ -9315,6 +9316,8 @@ N11.extincao 0.5: sumir desaparecer
   }
 
   // engine/src/obra.js
+  var VERBOS_DO_MUNDO = VERBOS.filter((v) => verboDoMundo(v.inf));
+  var VERBOS_SEM_MUNDO = VERBOS.filter((v) => !verboDoMundo(v.inf));
   var VAZIAS22 = new Set("a o as os um uma uns umas de da do das dos em na no nas nos por pela pelo para com sem e ou mas que se como quando onde porque já não nem mais muito tão também só ainda então ele ela eles elas seu sua dele dela isso isto aquilo esse essa este esta aquele aquela era foi ser estava tinha havia é são ao aos à às num numa".split(" "));
   var INTERIOR = {
     despertar: [

@@ -388,7 +388,13 @@ export const DECOMPOSICAO = {
     ['auditoria de todas as fórmulas listadas na seção 121', 'cada fórmula documentada com hipóteses | testes de extremos', 3],
   ] },
   'P15-C': { teste: 'tests/regressao/determinismo.test.js', itens: [
-    ['RNG separado por subsistema com semente derivada da decisão', 'mudança só linguística não muda eventos | hash dos eventos igual', 4],
+    // v4.51: caminho A escolhido pelo autor — separar, na prosa, o que acontece da forma de dizer. Medido na v4.51: com o
+    // roteiro de ações por cena, ainda divergem a estrutura da cena, as consequências das falas e o enredo (ver PROGRESSO).
+    ['RNG separado por subsistema com semente derivada da decisão', 'outra semente só da prosa (sementeLinguagem) não muda os eventos | hash dos eventos igual | A/B não piora', 4, ['P15-C-02', 'P15-C-03', 'P15-C-04', 'P15-C-05']],
+    ['roteiro de ações do mundo por cena e geradores por subsistema', 'com decisaoSeparada, toda ação do mundo sai do roteiro da cena | a prosa não inventa ação do mundo | sem a opção, texto idêntico', 3, []],
+    ['estrutura da cena decidida fora da prosa (lugar, companhia, saltos de tempo, cenas extras)', 'mesma sequência de cenas, lugares, companhias e dias com outra semente da prosa', 4, [2]],
+    ['consequências das falas decididas pela cena (o que se aprende, como a relação muda)', 'saber e mudar_relacao iguais com outra semente da prosa', 5, [3]],
+    ['objetivos, escolhas e consequências do enredo independentes da prosa', 'objetivo, escolher, consequencia e resolver_cena iguais com outra semente da prosa', 4, [4]],
   ] },
   'P15-D': { teste: 'tests/escala/combinatoria.test.js', itens: [
     ['orçamentos adaptativos por subsistema com comportamento seguro', 'orçamento estourado degrada com registro, nunca trava ou corrompe', 3],
