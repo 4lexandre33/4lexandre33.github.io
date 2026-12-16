@@ -417,7 +417,7 @@ Gerado de `GRAFO_TAREFAS.json` (365 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P15-A-01 | obra.js dividido por responsabilidade com contratos | P1 | 5 | pendente | — | — |
 | P15-A-02 | tipos formais (seção 120) em JSDoc com validação | P1 | 3 | pendente | P15-A-01 | — |
 | P15-B-01 | auditoria de todas as fórmulas listadas na seção 121 | P1 | 3 | pendente | — | — |
-| P15-C-01 | RNG separado por subsistema com semente derivada da decisão | P1 | 4 | pendente | P01-B, P15-C-02, P15-C-03, P15-C-04, P15-C-05 | — |
+| P15-C-01 | RNG separado por subsistema com semente derivada da decisão | P1 | 4 | implementada | P01-B, P15-C-02, P15-C-03, P15-C-04, P15-C-05 | tests/regressao/determinismo.test.js › RNG separado por subsistema com semente derivada da decisão |
 | P15-C-02 | roteiro de ações do mundo por cena e geradores por subsistema | P1 | 3 | concluida | P01-B | tests/regressao/determinismo.test.js › roteiro de ações do mundo por cena e geradores por subsistema |
 | P15-C-03 | estrutura da cena decidida fora da prosa (lugar, companhia, saltos de tempo, cenas extras) | P1 | 4 | concluida | P01-B, P15-C-02 | tests/regressao/determinismo.test.js › estrutura da cena decidida fora da prosa (lugar, companhia, saltos de tempo, cenas extras) |
 | P15-C-04 | consequências das falas decididas pela cena (o que se aprende, como a relação muda) | P1 | 5 | concluida | P01-B, P15-C-03 | tests/regressao/determinismo.test.js › falas e mundo decididos fora da prosa (quem sabe o quê e o que muda nas relações) |
@@ -917,7 +917,7 @@ Gerado de `GRAFO_TAREFAS.json` (365 tarefas). Diagrama completo em `GRAFO_TAREFA
 
 ## P15-C · Determinismo e RNG por subsistema e decisão
 
-- **P15-C-01** RNG separado por subsistema com semente derivada da decisão _(pendente, P1, complexidade 4)_
+- **P15-C-01** RNG separado por subsistema com semente derivada da decisão _(implementada, P1, complexidade 4)_
   - aceita quando: outra semente só da prosa (sementeLinguagem) não muda os eventos; hash dos eventos igual; A/B não piora
   - teste: `tests/regressao/determinismo.test.js › RNG separado por subsistema com semente derivada da decisão`
   - depende de: P01-B, P15-C-02, P15-C-03, P15-C-04, P15-C-05

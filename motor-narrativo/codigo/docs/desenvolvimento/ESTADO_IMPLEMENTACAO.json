@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-16T16:11:46.677Z",
+ "gerado": "2026-12-16T17:09:29.025Z",
  "requisitos": 194,
  "requisitosSatisfeitos": 107,
  "progressoPorRequisitos": 55.2,
@@ -8,8 +8,8 @@
  "porEstado": {
   "concluida": 207,
   "validada": 2,
-  "pendente": 154,
-  "implementada": 2
+  "pendente": 153,
+  "implementada": 3
  },
  "porFase": {
   "P00": {
@@ -95,7 +95,7 @@
   "P15": {
    "total": 18,
    "concluidas": 7,
-   "avancadas": 9
+   "avancadas": 10
   },
   "P16": {
    "total": 19,

@@ -121,3 +121,38 @@ export function realizarDiscurso(plano, N, { fabula = null } = {}) {
   const duracaoTextual = {}; const frequencia = {}; for (const x of narrados) { duracaoTextual[x.evento] = (duracaoTextual[x.evento] || 0) + x.palavras; frequencia[x.evento] = (frequencia[x.evento] || 0) + 1; for (const y of x.iteracao || []) if (y !== x.evento) frequencia[y] = (frequencia[y] || 0) + 1; }
   return { texto: narrados.map((x) => x.texto).join(' '), unidades: out, ordemNarrativa: narrados.map((x) => x.indiceFabula), duracaoTextual, frequencia, omitidos: out.filter((x) => !x.texto).map((x) => x.evento) };
 }
+
+/**
+ * v4.55 · P15-C-01: a história em ordem canônica. Dentro de uma cena, a ordem em que a prosa conta acontecimentos
+ * independentes é escolha do discurso, não da história; a ordem entre acontecimentos que mexem nas mesmas coisas
+ * (o mesmo objeto, a mesma pessoa além do foco da cena) é da história e fica. Ordenação topológica estável: entre os
+ * acontecimentos livres, vai primeiro o de menor chave de conteúdo (tipo, intenção, papéis por nome — sem ids).
+ */
+// o que cada acontecimento lê ou escreve: dois acontecimentos só têm ordem de história entre si se mexem na mesma coisa
+const chavesDeEstado = (tipo, p) => {
+  if (tipo === 'saber') return new Set([`sabe:${p.agente}:${p.fato}`]);
+  if (tipo === 'mudar_relacao') return new Set([`rel:${[p.agente, p.paciente].sort().join('~')}`]);
+  if (tipo === 'mudar_estado') return new Set([`est:${p.objeto}:${p.atributo}`, `obj:${p.objeto}`]);
+  if (p.objeto && ['pegar', 'largar', 'abrir', 'fechar', 'mover_objeto', 'dar', 'receber'].includes(tipo)) return new Set([`obj:${p.objeto}`]);
+  return new Set(Object.entries(p).filter(([x]) => !['local', 'lugar', 'fato'].includes(x)).map(([, v]) => 'ent:' + v));
+};
+export function historiaCanonica(N, { de = 1, ate = Infinity } = {}) {
+  const nome = (v) => (typeof v === 'string' && v.startsWith('ent_') ? N.entidadePorId?.(v)?.nome ?? v : Array.isArray(v) ? v.map(nome).join('+') : String(v));
+  const caps = []; if (N.eventosDoCapitulo) { for (let c = de; c <= ate; c++) { const l = N.eventosDoCapitulo(c); if (!l || (!l.length && c > de && !N.eventosDoCapitulo(c + 1)?.length)) break; caps.push(...l); } } else caps.push(...(N.eventos || []).filter((e) => e.instante.cap >= de && e.instante.cap <= ate));
+  const evs = caps.filter((e) => e.estadoAcao !== 'cancelada');
+  const cenas = []; let atual = null;
+  for (const e of evs) { const k = `${e.instante.cap}|${e.instante.cena}`; if (!atual || atual.k !== k) cenas.push((atual = { k, l: [] })); atual.l.push(e); }
+  const out = [];
+  for (const { k, l } of cenas) {
+    const itens = l.map((e) => { const p = Object.entries(e.papeis || {}).map(([x, v]) => [x, nome(v)]).sort((a, b) => (a[0] < b[0] ? -1 : 1)); return { e, chave: `${e.tipo}:${e.intencao ?? ''}:${p.map(([x, v]) => x + '=' + v).join(',')}`, part: chavesDeEstado(e.tipo, Object.fromEntries(p)) }; });
+    const freq = new Map(); for (const it of itens) for (const v of it.part) freq.set(v, (freq.get(v) || 0) + 1);
+    const foco = new Set([...freq].filter(([v, n]) => v.startsWith('ent:') && n > itens.length / 2).map(([v]) => v)); // o foco da cena (quem aparece em quase tudo) não ordena nada sozinho
+    const dep = itens.map(() => new Set()); // dep[j]: quem precisa vir antes de j
+    for (let j = 0; j < itens.length; j++) for (let i = 0; i < j; i++) { if (itens[i].e.tipo === itens[j].e.tipo && itens[i].chave.split(':')[1] === itens[j].chave.split(':')[1] && itens[i].e.tipo === 'escolher') { dep[j].add(i); continue; } for (const v of itens[j].part) if (!foco.has(v) && itens[i].part.has(v)) { dep[j].add(i); break; } }
+    const feito = new Set();
+    while (feito.size < itens.length) { let m = -1; for (let j = 0; j < itens.length; j++) if (!feito.has(j) && [...dep[j]].every((i) => feito.has(i)) && (m < 0 || itens[j].chave < itens[m].chave)) m = j; feito.add(m); out.push(`${k}|${itens[m].chave}`); }
+  }
+  return out;
+}
+/** Hash da história em ordem canônica: igual quando acontece o mesmo, ainda que contado em outra ordem. */
+export const hashHistoria = (N, op) => { let h = 2166136261; for (const ch of historiaCanonica(N, op).join('\n')) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return (h >>> 0).toString(16); };

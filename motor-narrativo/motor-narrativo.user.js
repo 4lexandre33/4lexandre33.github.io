@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      4.54.0
+// @version      4.55.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -469,12 +469,13 @@ procurar algo em||fixo abr
 espalhar|pelo chão|mini
 arrumar||peq fixo
 `;
-  var VERBOS = VERBOS_TXT.trim().split("\n").map((l) => {
+  var verbosDeTexto = (txt) => txt.trim().split("\n").map((l) => {
     const [v, resto, cl] = l.split("|");
     const se = /^se /.test(v) || /-se\b/.test(v);
     const partes2 = v.replace(/^se /, "").replace("-se", "").split(" ");
     return { inf: partes2[0], meio: partes2.slice(1).join(" "), resto, restos: resto && resto.includes("/") ? resto.split("/") : null, cl: cl.split(" "), se };
   });
+  var VERBOS = verbosDeTexto(VERBOS_TXT);
   var GESTOS_TXT = `
 respirar fundo
 parar no meio do caminho
@@ -851,7 +852,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.54.0";
+  var VERSAO = "4.55.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -9318,6 +9319,24 @@ N11.extincao 0.5: sumir desaparecer
   // engine/src/obra.js
   var VERBOS_DO_MUNDO = VERBOS.filter((v) => verboDoMundo(v.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v) => !verboDoMundo(v.inf));
+  var VERBOS_SO_PROSA = verbosDeTexto(`
+reparar em||fixo nat peq ser
+fitar||fixo nat ser
+contemplar||fixo nat
+inspecionar||peq fixo
+acariciar||peq tec
+tamborilar os dedos em||fixo
+desviar os olhos de||fixo nat ser
+analisar||peq fixo
+inclinar-se sobre||fixo peq
+rondar||fixo nat
+apalpar||peq tec
+sondar||fixo nat
+avaliar|de longe/com calma/sem pressa|peq fixo ser
+roçar os dedos em||fixo nat peq
+vigiar||fixo nat ser
+estudar de perto||peq fixo
+`).filter((v) => !verboDoMundo(v.inf));
   var VAZIAS22 = new Set("a o as os um uma uns umas de da do das dos em na no nas nos por pela pelo para com sem e ou mas que se como quando onde porque já não nem mais muito tão também só ainda então ele ela eles elas seu sua dele dela isso isto aquilo esse essa este esta aquele aquela era foi ser estava tinha havia é são ao aos à às num numa".split(" "));
   var INTERIOR = {
     despertar: [

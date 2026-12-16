@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-16 · v4.55.0 · Especificação mestra v6, incremento 55 (a mesma história, palavra por palavra diferente)
+
+No modo de teste, escrever o mesmo livro com outras palavras agora dá exatamente a mesma história: o motor ganhou um "hash da história" que ignora só a ordem em que coisas independentes são contadas, e ele saiu igual em todas as 18 obras medidas. O modo de teste melhorou nos livros curtos (diálogos e coesão), mas nos livros longos a nota ainda fica um pouco abaixo da do padrão. Por isso continua desligado. O livro padrão não mudou.
+
 ## 2026-12-16 · v4.54.0 · Especificação mestra v6, incremento 54 (o que acontece já não depende das palavras)
 
 Terceiro e quarto passos da separação entre a história e a escrita. No modo de teste, quem fica sabendo de quê, como as relações mudam, o que muda no mundo, as escolhas do protagonista, as consequências e o andamento das lutas são decididos antes, por cena. Escrevendo o mesmo livro com outras palavras, esses acontecimentos saíram iguais nas 12 obras medidas. Falta a ordem exata dentro de algumas cenas. A qualidade do modo de teste subiu nas notas gerais, mas caiu um pouco em diálogos e diversidade, então ele continua desligado. O livro padrão não mudou.

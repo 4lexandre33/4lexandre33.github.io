@@ -60,4 +60,30 @@ describe('P15-C', () => {
       expect(sig(b, 5)).toEqual(sa); // e na mesma ordem
     }
   }, 400000);
+  it('RNG separado por subsistema com semente derivada da decisão', () => {
+    // v4.55 · P15-C-01: com decisaoSeparada, outra semente só da prosa não muda a história — o hash da história em ordem
+    // canônica (fábula, sem a ordem de discurso entre acontecimentos independentes) é o mesmo; o texto muda
+    for (const sem of ['v1', 'w2', 'w4']) {
+      const a = M.escreverObra({ capitulos: 5, semente: sem, palavras: 1000, leve: true, experimento: { decisaoSeparada: true } });
+      const b = M.escreverObra({ capitulos: 5, semente: sem, palavras: 1000, leve: true, experimento: { decisaoSeparada: true, sementeLinguagem: 'outra' } });
+      expect(M.historiaCanonica(a.nucleoAPI, { ate: 5 }).length).toBeGreaterThan(80);
+      expect(M.hashHistoria(b.nucleoAPI, { ate: 5 })).toBe(M.hashHistoria(a.nucleoAPI, { ate: 5 }));
+      expect(b.capitulos.map((c) => c.texto)).not.toEqual(a.capitulos.map((c) => c.texto));
+    }
+    // o hash não é trivial: outra semente da obra muda a história
+    const x = M.escreverObra({ capitulos: 3, semente: 'v1', palavras: 1000, leve: true, experimento: { decisaoSeparada: true } });
+    const y = M.escreverObra({ capitulos: 3, semente: 'v1b', palavras: 1000, leve: true, experimento: { decisaoSeparada: true } });
+    expect(M.hashHistoria(y.nucleoAPI, { ate: 3 })).not.toBe(M.hashHistoria(x.nucleoAPI, { ate: 3 }));
+  }, 400000);
+  it('ordem canônica da história guarda a ordem entre acontecimentos que mexem na mesma coisa', () => {
+    const ev = (tipo, papeis, cena = 0) => ({ tipo, papeis, intencao: null, instante: { cap: 1, cena } });
+    const N = (l) => ({ eventosDoCapitulo: (c) => (c === 1 ? l : []), entidadePorId: () => null });
+    const pg = ev('pegar', { agente: 'G', objeto: 'copo' }), lg = ev('largar', { agente: 'G', objeto: 'copo' }), sb = ev('saber', { agente: 'B', fato: 'x' });
+    // acontecimentos independentes: a ordem de discurso não muda o hash
+    expect(M.hashHistoria(N([pg, sb, lg]))).toBe(M.hashHistoria(N([sb, pg, lg])));
+    // pegar e largar o mesmo copo: a ordem é da história
+    expect(M.hashHistoria(N([pg, lg]))).not.toBe(M.hashHistoria(N([lg, pg])));
+    // a mesma coisa em outra cena é outra história
+    expect(M.hashHistoria(N([pg, lg]))).not.toBe(M.hashHistoria(N([pg, { ...lg, instante: { cap: 1, cena: 1 } }])));
+  });
 });

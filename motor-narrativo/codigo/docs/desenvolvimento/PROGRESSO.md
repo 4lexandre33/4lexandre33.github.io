@@ -2,6 +2,31 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 55 · 2026-12-16 · v4.55.0 · P15-C-01 implementada (hash da história igual; ainda não é o padrão)
+
+No modo `decisaoSeparada` (desligado por padrão):
+
+- **O que faltava para a história não depender das palavras:**
+  - os objetos da cena são escolhidos sem olhar o que a prosa já citou (o limite de menções por capítulo não vale para a escolha);
+  - o incidente do mundo sorteia entre os objetos em ordem fixa (por nome), e não na ordem em que a prosa os mencionou;
+  - o incidente decidido acontece mesmo que a frase dele não passe.
+- **Hash da história (`historiaCanonica`, `hashHistoria`):**
+  - é a fábula em ordem canônica: dentro de uma cena, mantém a ordem entre acontecimentos que mexem na mesma coisa (o mesmo objeto, o mesmo fato para a mesma pessoa, a mesma relação, o mesmo estado);
+  - a ordem entre acontecimentos independentes é do discurso, e o hash não depende dela.
+- **Medição:** com outra semente só da prosa, o hash da história saiu igual em 18 de 18 obras (v1–v6, w1–w6, várias durações). Sem o modo, ou com outra semente da obra, o hash muda.
+- **Qualidade do modo:**
+  - a prosa não fala com quem não está na cena;
+  - uma ação a mais por cena no roteiro devolve à prosa os verbos do mundo;
+  - o sumário iterativo fecha a seção anterior (a quebra vem depois dele);
+  - as rodadas de luta ficam entre 6 e 10, e o resto da luta é preenchido com prosa sem acontecimento novo;
+  - uma mesma frase pronta aparece no máximo 3 vezes na janela de gerações.
+- **A/B, 48 obras de 8 capítulos:** nova +0,13 ± 0,14, antiga +0,16 ± 0,08, multi +0,21 ± 0,07 (t=2,9). Por dimensão: diálogos +1,0, coesão +0,6, diversidade −0,7 ± 0,5.
+- **A/B, 24 obras de 40 capítulos:** frases repetidas −0,74 p.p. (t=−6), 4-gramas novos +0,20; mas nota nova −0,20 ± 0,08 (t=−2,4) e antiga −0,14 ± 0,07 (t=−2,0), puxadas pela variedade de vocabulário, por trechos de 3 palavras e por menos nomes próprios. Dar à prosa 16 verbos que não mexem no mundo (`verbosSoProsa`) não ajudou e ficou opcional.
+
+  Como o A/B das obras longas piora, o modo **não** vira padrão, e a P15-C-01 fica como implementada, não concluída.
+
+**Texto do piloto:** idêntico (hash `de9b19f6…`).
+
 ## Incremento 54 · 2026-12-16 · v4.54.0 · P15-C-04 e P15-C-05 (mundo, falas e enredo fora da prosa)
 
 No modo `decisaoSeparada` (desligado por padrão):

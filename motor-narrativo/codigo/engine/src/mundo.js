@@ -288,6 +288,7 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
   /** Nomes aceitos agora: os do inventário; um nome novo só entra se ainda houver espaço (e vira instância). */
   function aceitaNome(n) {
     const Lx = L0(); if (!Lx) return true;
+    if (DECISAO.ativo && !DECISAO.objetos) return !Lx.inv.get(n.s)?.estado.sumiu; // v4.55: escolher os objetos da cena não olha o que a prosa citou
     // orçamento de saliência: uma coisa já citada muitas vezes no capítulo cede a vez (ninguém fala da janela 30 vezes)
     if (Lx.inv.has(n.s)) { const i = Lx.inv.get(n.s); return !i.estado.sumiu && (i.capVisto !== sit.cap || i.vezesCap < limiteCap); }
     return Lx.inv.size < CAP_INV;
@@ -434,7 +435,7 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
       if (!liberados.has(e.id) && e.id !== 'colher-plantado') continue;
       if (ACASO.has(e.id) && nAcaso >= 2) continue; // K3: limite de acaso por capítulo
       if (!e.papel) { if (e.pre(s, null)) r.push({ e, o: null }); continue; }
-      for (const i of Lx.inv.values()) { if (DECISAO.ativo && DECISAO.objetos && !DECISAO.objetos.has(i.s)) continue; const i2 = DECISAO.ativo ? new Proxy(i, { get: (x, k) => (k === 'vezes' ? Math.max(2, x.vezes) : x[k]) }) : i; if (i.tipos.some((t) => ancestrais(t).includes(e.papel)) && e.pre(s, i2, donoDe)) { r.push({ e, o: i }); } }
+      for (const i of (DECISAO.ativo ? [...Lx.inv.values()].sort((x, y) => (x.s < y.s ? -1 : x.s > y.s ? 1 : 0)) : Lx.inv.values())) { if (DECISAO.ativo && DECISAO.objetos && !DECISAO.objetos.has(i.s)) continue; const i2 = DECISAO.ativo ? new Proxy(i, { get: (x, k) => (k === 'vezes' ? Math.max(2, x.vezes) : x[k]) }) : i; if (i.tipos.some((t) => ancestrais(t).includes(e.papel)) && e.pre(s, i2, donoDe)) { r.push({ e, o: i }); } }
     }
     return r;
   }

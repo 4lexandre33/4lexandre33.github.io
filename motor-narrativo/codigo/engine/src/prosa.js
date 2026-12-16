@@ -422,12 +422,13 @@ procurar algo em||fixo abr
 espalhar|pelo chão|mini
 arrumar||peq fixo
 `;
-export const VERBOS = VERBOS_TXT.trim().split('\n').map((l) => {
+export const verbosDeTexto = (txt) => txt.trim().split('\n').map((l) => {
   const [v, resto, cl] = l.split('|');
   const se = /^se /.test(v) || /-se\b/.test(v);
   const partes = v.replace(/^se /, '').replace('-se', '').split(' ');
   return { inf: partes[0], meio: partes.slice(1).join(' '), resto, restos: resto && resto.includes('/') ? resto.split('/') : null, cl: cl.split(' '), se };
 });
+export const VERBOS = verbosDeTexto(VERBOS_TXT);
 // gestos sem objeto (o corpo)
 const GESTOS_TXT = `
 respirar fundo

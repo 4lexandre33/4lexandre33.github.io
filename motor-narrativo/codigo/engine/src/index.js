@@ -754,7 +754,7 @@ export { GATILHOS as GATILHOS_REPLANEJAMENTO, criarExecutorDePlano } from './rep
 export { criarTeoriaDaMente, mentiraDescoberta } from './teoria-mente.js';
 export { criarEmocional, avaliarOCC, MEIAS_VIDAS as MEIAS_VIDAS_EMOCIONAIS } from './emocoes-multitemporais.js';
 export { criarForaDeCena } from './fora-de-cena.js';
-export { fabulaDe, hashFabula, planoDeDiscurso, realizarDiscurso } from './fabula-discurso.js';
+export { fabulaDe, hashFabula, planoDeDiscurso, realizarDiscurso, historiaCanonica, hashHistoria } from './fabula-discurso.js';
 export { CAMPOS_CONTRATO, FUNCOES_CENA, FUNCAO_DO_TIPO, BEATS as BEATS_CENA, criarContrato, validarContrato, ehContemplativa, contratoDoPlano, planejarBeats, realizarCena } from './cenas.js';
 export { VOLUNTARIAS, realizarIntencaoAutoral, quadrosDeIntencao, acoesSemIntencao } from './ipocl.js';
 export { NIVEIS_HTN, ESTADOS_HTN, criarPlanejadorHTN, validarPlanoHTN, metodosPadrao as metodosHTN } from './htn-niveis.js';

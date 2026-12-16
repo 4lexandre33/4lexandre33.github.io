@@ -1,10 +1,10 @@
 {
- "gerado": "2026-12-16T16:05:31.489Z",
+ "gerado": "2026-12-16T17:06:31.308Z",
  "totais": {
   "modulos": 102,
-  "linhas": 22166,
-  "kb": 1915,
-  "obraKB": 239.9,
+  "linhas": 22235,
+  "kb": 1922,
+  "obraKB": 243,
   "naGeracao": 56,
   "foraDaGeracao": [
    "analiseobra.js",
@@ -826,9 +826,9 @@
    "exposto": true
   },
   "fabula-discurso.js": {
-   "linhas": 124,
-   "kb": 10.5,
-   "exportacoes": 4,
+   "linhas": 159,
+   "kb": 14.1,
+   "exportacoes": 6,
    "imports": [],
    "importadoPor": [
     "index.js"
@@ -1284,8 +1284,8 @@
    "exposto": true
   },
   "mundo.js": {
-   "linhas": 570,
-   "kb": 51.4,
+   "linhas": 571,
+   "kb": 51.6,
    "exportacoes": 14,
    "imports": [
     "seres.js",
@@ -1362,8 +1362,8 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 1751,
-   "kb": 239.9,
+   "linhas": 1783,
+   "kb": 243,
    "exportacoes": 5,
    "imports": [
     "escritor.js",
@@ -1565,9 +1565,9 @@
    "exposto": true
   },
   "prosa.js": {
-   "linhas": 915,
+   "linhas": 916,
    "kb": 62.2,
-   "exportacoes": 29,
+   "exportacoes": 30,
    "imports": [
     "serializacao.js",
     "seres.js"
