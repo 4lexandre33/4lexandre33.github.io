@@ -764,7 +764,7 @@ export { criarRecuperacaoHibrida, expandir as expandirConsulta, mrr as mrrRecupe
 export { conjugar as conjugarPB, conjAntigo, plural, feminino, concordarAdj, contrairPrep, artigo as artigoPB, lematizar, trocarPessoa, registrarLemas, TEMPOS_VERBAIS } from './morfologia.js';
 export * as SX from './sintaxe.js';
 export { criarDiscurso, validarConectivo, relacaoEntre, juntar, refinarReferencia, RELACOES, CONECTIVOS } from './discurso.js';
-export { criarDialogo, perfilVoz, ATOS as ATOS_FALA, PARES } from './dialogo.js';
+export { criarDialogo, perfilVoz, ATOS as ATOS_FALA, PARES, tipoDePergunta, responderPergunta, respostaCompativel } from './dialogo.js';
 export { assinatura, colocacao, ordenarPorColocacao, criarModeloNgramas, criarDiversidade, repeticaoSemantica } from './semantica.js';
 export { criarFocalizacao } from './focalizacao.js';
 // Fase 7 · crítica e autorrevisão (3.5)

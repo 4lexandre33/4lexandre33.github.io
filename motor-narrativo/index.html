@@ -869,6 +869,8 @@ var MotorNarrativo = (() => {
     resolver: () => resolver,
     resolverCorreferencia: () => resolverCorreferencia,
     resolverFrame: () => resolverFrame,
+    responderPergunta: () => responderPergunta,
+    respostaCompativel: () => respostaCompativel,
     restaurarNucleo: () => restaurarNucleo,
     resumirCapitulo: () => resumirCapitulo,
     resumirCriticas: () => resumirCriticas,
@@ -896,6 +898,7 @@ var MotorNarrativo = (() => {
     tempoEPessoa: () => tempoEPessoa,
     termosDoUniverso: () => termosDoUniverso,
     tipoAceita: () => tipoAceita,
+    tipoDePergunta: () => tipoDePergunta,
     tiposDe: () => tiposDe,
     topK: () => topK,
     transformarSituacao: () => transformarSituacao,
@@ -3183,7 +3186,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.49.0";
+  var VERSAO = "4.50.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -16880,7 +16883,10 @@ N11.extincao 0.5: sumir desaparecer
     PARES: () => PARES,
     PELA_PROSA: () => PELA_PROSA,
     criarDialogo: () => criarDialogo,
-    perfilVoz: () => perfilVoz
+    perfilVoz: () => perfilVoz,
+    responderPergunta: () => responderPergunta,
+    respostaCompativel: () => respostaCompativel,
+    tipoDePergunta: () => tipoDePergunta
   });
 
   // engine/src/agentes.js
@@ -17805,6 +17811,56 @@ N11.extincao 0.5: sumir desaparecer
     };
   }
   var PREF_ARG = { racional: "Pense: ", autoridade: "Porque eu digo, e basta: ", emocional: "Eu me importo, por isso digo: ", manipulador: "Ninguém mais vai te dizer isso: ", direto: "" };
+  var RESPONDEM = /* @__PURE__ */ new Set(["responder", "admitir", "recusar"]);
+  var PROPOE = /* @__PURE__ */ new Set(["informar", "admitir", "responder", "corrigir", "mentir", "prometer", "ameacar", "acusar"]);
+  var PAL = (l) => new RegExp(`(?<!\\p{L})(${l})(?!\\p{L})`, "u");
+  var TIPOS_PERGUNTA = [
+    ["lugar", PAL("onde|aonde|de onde|em que lugar|pra onde|para onde")],
+    ["pessoa", PAL("quem|de quem|com quem")],
+    ["tempo", PAL("quando|que horas|desde quando|até quando|em que dia")],
+    ["causa", PAL("por que|por quê|pra quê|para quê")],
+    ["quantidade", PAL("quanto|quantos|quantas")],
+    ["modo", PAL("como")],
+    ["coisa", PAL("o que|que coisa|qual|quais")]
+  ];
+  var SIM_NAO = PAL("você|tu|vocês|ele|ela|isso|já|ainda|vai|foi|é|está|tem|sabe|viu|ouviu|quer|pode");
+  function tipoDePergunta(texto) {
+    const t2 = String(texto).toLowerCase();
+    for (const [tipo, re] of TIPOS_PERGUNTA) if (re.test(t2)) return tipo;
+    if (/\?/.test(t2) && SIM_NAO.test(t2)) return "sim_nao";
+    return /\?/.test(t2) ? "vaga" : null;
+  }
+  var MOLDE_RESPOSTA = {
+    lugar: (x) => `Estava em ${x}.`,
+    pessoa: (x) => `Foi ${x}.`,
+    tempo: (x) => `${x.charAt(0).toUpperCase() + x.slice(1)}.`,
+    causa: (x) => `Porque ${x}.`,
+    quantidade: (x) => `${x.charAt(0).toUpperCase() + x.slice(1)}.`,
+    modo: (x) => `${x.charAt(0).toUpperCase() + x.slice(1)}.`,
+    coisa: (x) => `${x.charAt(0).toUpperCase() + x.slice(1)}.`,
+    sim_nao: (x) => x ? "Sim." : "Não."
+  };
+  var contr = (t2) => t2.replace(/\bem o\b/g, "no").replace(/\bem a\b/g, "na").replace(/\bem os\b/g, "nos").replace(/\bem as\b/g, "nas");
+  function responderPergunta(pergunta, { verdade = null, sabe: sabe2 = true, quer = true, mentir = false, alternativas: alternativas2 = [], escolher: escolher2 = (l) => l[0] } = {}) {
+    const tipo = tipoDePergunta(pergunta);
+    if (!tipo || tipo === "vaga") return { modo: "esclarecer", tipo, conteudo: null, texto: escolher2(["Sobre o quê?", "Como assim?", "O que você quer saber, exatamente?"]) };
+    if (!sabe2) return { modo: "desconhece", tipo, conteudo: null, texto: escolher2(["Não sei.", "Não faço ideia.", "Isso eu não sei dizer."]) };
+    if (mentir) {
+      const outras = alternativas2.filter((x) => x !== verdade);
+      if (outras.length) {
+        const x = escolher2(outras);
+        return { modo: "mentir", tipo, conteudo: x, verdadeira: false, texto: contr(MOLDE_RESPOSTA[tipo](x)) };
+      }
+    }
+    if (!quer || mentir) return { modo: "recusar", tipo, conteudo: null, texto: escolher2(["Isso não é da sua conta.", "Prefiro não dizer.", "Não vou responder isso."]) };
+    if (verdade == null) return { modo: "desconhece", tipo, conteudo: null, texto: "Não sei." };
+    return { modo: "responder", tipo, conteudo: verdade, verdadeira: true, texto: contr(MOLDE_RESPOSTA[tipo](verdade)) };
+  }
+  function respostaCompativel(pergunta, resposta, { valoresDoTipo = null } = {}) {
+    if (["recusar", "esclarecer", "desconhece"].includes(resposta.modo)) return true;
+    if (resposta.tipo !== tipoDePergunta(pergunta) || resposta.conteudo == null || resposta.conteudo === "") return false;
+    return !valoresDoTipo || valoresDoTipo.includes(resposta.conteudo);
+  }
   function criarDialogo({ P: P4, rnd, AG: AG2 = null, AF = null, rel: rel2 = () => ({}) }) {
     const perfis = {};
     const tr = (id) => AG2?.A?.[id]?.tracos || personalidadeDe(P4[id]);
@@ -17817,7 +17873,7 @@ N11.extincao 0.5: sumir desaparecer
     const stats = { atos: {}, pares: { abertos: 0, fechados: 0, porResposta: {} }, subtexto: 0, percebido: 0, expressoes: 0, tratamentos: {}, hesitacoes: 0, pressao: 0, encerradas: 0, consequencias: { informacao: 0, emocao: 0, relacao: 0 } };
     const pick = (l) => l[Math.floor(rnd() * l.length)];
     function abrir({ participantes, assunto = null, lugar = null, objetivos = {}, cap: cap6 }) {
-      atual = { participantes, assunto, secundarios: [], pendentes: [], respostas: [], objetivos, intencoes: {}, compartilhado: [], oculto: {}, emocao: {}, relacao: {}, lugar, historico: [], cap: cap6, turnos: 0, encerrada: false };
+      atual = { participantes, assunto, secundarios: [], pendentes: [], respostas: [], proposicoes: [], nq: 0, objetivos, intencoes: {}, compartilhado: [], oculto: {}, emocao: {}, relacao: {}, lugar, historico: [], cap: cap6, turnos: 0, encerrada: false };
       for (const a of participantes) for (const b of participantes) if (a !== b) {
         atual.relacao[`${a}>${b}`] = { ...rel2(a, b) || {} };
         atual.oculto[a] = AG2?.tom?.[a]?.naoSabe?.[b] ? [...AG2.tom[a].naoSabe[b]] : [];
@@ -17990,21 +18046,37 @@ N11.extincao 0.5: sumir desaparecer
       c.historico.push({ ato, de: fal, para: ouv, texto: texto.slice(0, 80) });
       if (c.historico.length > 12) c.historico.shift();
       const pend = c.pendentes.findIndex((q) => q.para === fal);
+      let responde = null;
       if (pend >= 0 && ["responder", "recusar", "desviar", "mentir", "interromper", "admitir"].includes(ato)) {
         const q = c.pendentes.splice(pend, 1)[0];
         stats.pares.fechados++;
         stats.pares.porResposta[ato] = (stats.pares.porResposta[ato] || 0) + 1;
-        c.respostas.push({ pergunta: q.texto, resposta: ato });
+        c.respostas.push({ pergunta: q.texto, resposta: ato, id: q.id ?? null, tipo: q.tipo ?? null });
+        responde = { pergunta: q.id ?? null, texto: q.texto, tipo: q.tipo ?? tipoDePergunta(q.texto), de: q.de, modo: ato };
+      } else if (RESPONDEM.has(ato)) {
+        const t0 = [...c.historico].reverse().find((h, i) => i > 0 && h.de !== fal);
+        if (t0) responde = { pergunta: null, texto: t0.texto, tipo: "turno", de: t0.de, modo: ato };
       }
       if (ato === "perguntar" || /\?$/.test(texto)) {
-        c.pendentes.push({ de: fal, para: ouv, texto: texto.slice(0, 80) });
+        c.nq = (c.nq || 0) + 1;
+        c.pendentes.push({ id: `q${c.nq}`, de: fal, para: ouv, texto: texto.slice(0, 80), tipo: tipoDePergunta(texto) });
         stats.pares.abertos++;
+      }
+      if (PROPOE.has(ato)) {
+        (c.proposicoes || (c.proposicoes = [])).push({ de: fal, para: ouv, texto: texto.slice(0, 100), ato, verdadeira: ato !== "mentir", responde: responde?.pergunta ?? null });
+        if (c.proposicoes.length > 16) c.proposicoes.shift();
       }
       if (ato === "encerrar") {
         c.encerrada = true;
         stats.encerradas++;
       }
       if (extra.topico && !c.secundarios.some((x) => x[1] === extra.topico[1]) && c.assunto?.[1] !== extra.topico[1]) c.secundarios.push(extra.topico);
+      return responde;
+    }
+    function estado2() {
+      const c = atual;
+      if (!c) return null;
+      return { participantes: [...c.participantes], assunto: c.assunto, secundarios: c.secundarios.map((x) => x), proposicoes: (c.proposicoes || []).map((x) => ({ ...x })), abertas: c.pendentes.map((q) => ({ ...q })), respondidas: c.respostas.map((r) => ({ ...r })), turnos: c.turnos, encerrada: c.encerrada };
     }
     function consequencias(ato) {
       const out = { relacao: null, emocao: null, informa: false };
@@ -18045,7 +18117,7 @@ N11.extincao 0.5: sumir desaparecer
     };
     return exporEstado({ compactar, abrir, fechar, instantaneo, restaurar, get atual() {
       return atual;
-    }, decidir: decidir2, realizar: realizar5, vozear, subtexto, registrar, consequencias, dicendi, perfil, tratamento, exportar, stats, ATOS }, { perfis, usoExpr, usoMolde, conversas, stats, DF }, { linhas: [() => linhas, (x) => {
+    }, estadoConversa: estado2, decidir: decidir2, realizar: realizar5, vozear, subtexto, registrar, consequencias, dicendi, perfil, tratamento, exportar, stats, ATOS }, { perfis, usoExpr, usoMolde, conversas, stats, DF }, { linhas: [() => linhas, (x) => {
       linhas = x;
     }], atual: [() => atual, (x) => {
       atual = x;
@@ -23292,7 +23364,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.49.0";
+  var VERSAO_CHECKPOINT = "4.50.0";
   var POS_RX = /(^|[^\p{L}])(sorri\p{L}*|riu|ria|riam|rindo|risada\p{L}*|alegr\p{L}*|feliz\p{L}*|content\p{L}*|aliviad\p{L}*|achou graça|quase riu|satisfeit\p{L}*|animad\p{L}*)(?![\p{L}])/iu;
   var NEG_RX = /(^|[^\p{L}])(chor\p{L}*|lágrima\p{L}*|desesper\p{L}*|trist\p{L}*|apavor\p{L}*|angústia|amargur\p{L}*)(?![\p{L}])/iu;
   var DOR_FERIDO = ["O ombro ainda latejava a cada movimento mais brusco.", "O ferimento repuxava quando ele esquecia e esticava o braço.", "Cada passo lembrava a luta: o corpo ainda não tinha perdoado.", "Doía para respirar fundo, e ele respirava raso de propósito.", "O curativo estava úmido de novo; ele fingiu não perceber."];
@@ -24670,7 +24742,17 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
           DIV.aceitou(t2, meta2);
           if (meta2.dlg) {
             const { ato: a22, id: i0, com: c0, linha: l0 } = meta2.dlg;
-            DLG.registrar(a22, i0, c0, l0, { topico: ctx.topico });
+            {
+              let resp = DLG.registrar(a22, i0, c0, l0, { topico: ctx.topico });
+              if (!resp && /^(responder|admitir|recusar)/.test(a22)) {
+                const k0 = frases.length - 1;
+                let alvo = null;
+                for (let k = k0 - 1; k >= Math.max(0, k0 - 8) && !alvo; k--) if (frases[k].quem === c0 && frases[k].tipo !== "quebra") alvo = frases[k];
+                const ult = alvo || frases[k0 - 1];
+                if (ult) resp = { pergunta: null, texto: ult.texto.slice(0, 80), tipo: alvo ? alvo.tipo === "fala" ? "turno" : "gesto" : "situacao", de: alvo ? c0 : null, modo: a22 };
+              }
+              if (resp) frases[frases.length - 1].responde = resp;
+            }
             const cqP = meta2.dlg.cq;
             const cq = cqP || DLG.consequencias(a22);
             if (cq.relacao && c0 && P4[c0] && !cqP) mudarRel(c0, i0, cq.relacao[0], cq.relacao[1], c + 1, "fala: " + a22);
@@ -25150,7 +25232,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         if (longa() && composta(G2.pensar(s, TEMA_PROP2[tema] || tema, pparte()), rnd() < 0.5 ? G2.agir("ele", local.amb, pparte()) : G2.descrever(local.amb, pparte()), "interior", "G", muitoLonga() ? G2.descrever(local.amb, pparte()) : null, { gatilho: gat || void 0 })) return true;
         return frase(G2.pensar(s, TEMA_PROP2[tema] || tema, pctx()), { tipo: "interior", quem: "G", gatilho: gat || void 0 });
       });
-      const responderPergunta = (de, para) => {
+      const responderPergunta2 = (de, para) => {
         cont.perguntas = (cont.perguntas || 0) + 1;
         if (EXP.semParesAdjacentes || !para || !P4[para] || para === de || para === "inimigo" || P4[para].vivo === false) {
           cont.perguntasSemDestino = (cont.perguntasSemDestino || 0) + 1;
@@ -25174,7 +25256,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       };
       const falar = (id, ato0, com) => {
         const ok = falar0(id, ato0, com);
-        if (ok && (ato0 === "perguntar" || /\?\s*(—|$)/.test(ultimaFala || ""))) responderPergunta(id, com);
+        if (ok && (ato0 === "perguntar" || /\?\s*(—|$)/.test(ultimaFala || ""))) responderPergunta2(id, com);
         if (ok && ato0 === "revelar" && com === "G" && !EXP.semRede && rnd() < 0.5) frase(RD.reacao(ref("G"), c + 1, "o que " + P4[id].nome + " revelou"), { tipo: "interior", quem: "G", reacao: true, funcao: "interiorizar" }, "medio");
         return ok;
       };

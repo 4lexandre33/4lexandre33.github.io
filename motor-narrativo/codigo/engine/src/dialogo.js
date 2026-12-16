@@ -78,6 +78,51 @@ export function perfilVoz(p, tr = personalidadeDe(p)) {
 }
 const PREF_ARG = { racional: 'Pense: ', autoridade: 'Porque eu digo, e basta: ', emocional: 'Eu me importo, por isso digo: ', manipulador: 'Ninguém mais vai te dizer isso: ', direto: '' };
 
+const RESPONDEM = new Set(['responder', 'admitir', 'recusar']);
+const PROPOE = new Set(['informar', 'admitir', 'responder', 'corrigir', 'mentir', 'prometer', 'ameacar', 'acusar']);
+
+/** v4.50 · P10-A: o tipo de conteúdo que a pergunta pede. */
+const PAL = (l) => new RegExp(`(?<!\\p{L})(${l})(?!\\p{L})`, 'u'); // fronteira de palavra que entende acento
+const TIPOS_PERGUNTA = [
+  ['lugar', PAL('onde|aonde|de onde|em que lugar|pra onde|para onde')], ['pessoa', PAL('quem|de quem|com quem')],
+  ['tempo', PAL('quando|que horas|desde quando|até quando|em que dia')], ['causa', PAL('por que|por quê|pra quê|para quê')],
+  ['quantidade', PAL('quanto|quantos|quantas')], ['modo', PAL('como')], ['coisa', PAL('o que|que coisa|qual|quais')],
+];
+const SIM_NAO = PAL('você|tu|vocês|ele|ela|isso|já|ainda|vai|foi|é|está|tem|sabe|viu|ouviu|quer|pode');
+export function tipoDePergunta(texto) {
+  const t = String(texto).toLowerCase();
+  for (const [tipo, re] of TIPOS_PERGUNTA) if (re.test(t)) return tipo;
+  if (/\?/.test(t) && SIM_NAO.test(t)) return 'sim_nao';
+  return /\?/.test(t) ? 'vaga' : null;
+}
+
+const MOLDE_RESPOSTA = {
+  lugar: (x) => `Estava em ${x}.`, pessoa: (x) => `Foi ${x}.`, tempo: (x) => `${x.charAt(0).toUpperCase() + x.slice(1)}.`, causa: (x) => `Porque ${x}.`,
+  quantidade: (x) => `${x.charAt(0).toUpperCase() + x.slice(1)}.`, modo: (x) => `${x.charAt(0).toUpperCase() + x.slice(1)}.`, coisa: (x) => `${x.charAt(0).toUpperCase() + x.slice(1)}.`, sim_nao: (x) => (x ? 'Sim.' : 'Não.'),
+};
+const contr = (t) => t.replace(/\bem o\b/g, 'no').replace(/\bem a\b/g, 'na').replace(/\bem os\b/g, 'nos').replace(/\bem as\b/g, 'nas');
+
+/**
+ * v4.50 · P10-A-02: resposta sobre o conteúdo perguntado. A resposta é do tipo que a pergunta pede (lugar recebe lugar),
+ * ou é uma recusa, uma mentira coerente (outro valor do mesmo tipo, nunca a verdade), um "não sei" ou um pedido de
+ * esclarecimento (pergunta vaga). opcoes: { verdade, sabe, quer, mentir, alternativas: [valores do mesmo tipo], escolher }.
+ */
+export function responderPergunta(pergunta, { verdade = null, sabe = true, quer = true, mentir = false, alternativas = [], escolher = (l) => l[0] } = {}) {
+  const tipo = tipoDePergunta(pergunta);
+  if (!tipo || tipo === 'vaga') return { modo: 'esclarecer', tipo, conteudo: null, texto: escolher(['Sobre o quê?', 'Como assim?', 'O que você quer saber, exatamente?']) };
+  if (!sabe) return { modo: 'desconhece', tipo, conteudo: null, texto: escolher(['Não sei.', 'Não faço ideia.', 'Isso eu não sei dizer.']) };
+  if (mentir) { const outras = alternativas.filter((x) => x !== verdade); if (outras.length) { const x = escolher(outras); return { modo: 'mentir', tipo, conteudo: x, verdadeira: false, texto: contr(MOLDE_RESPOSTA[tipo](x)) }; } }
+  if (!quer || mentir) return { modo: 'recusar', tipo, conteudo: null, texto: escolher(['Isso não é da sua conta.', 'Prefiro não dizer.', 'Não vou responder isso.']) };
+  if (verdade == null) return { modo: 'desconhece', tipo, conteudo: null, texto: 'Não sei.' };
+  return { modo: 'responder', tipo, conteudo: verdade, verdadeira: true, texto: contr(MOLDE_RESPOSTA[tipo](verdade)) };
+}
+/** A resposta serve à pergunta? Recusa, "não sei" e esclarecimento servem sempre; resposta e mentira, só com conteúdo do mesmo tipo. */
+export function respostaCompativel(pergunta, resposta, { valoresDoTipo = null } = {}) {
+  if (['recusar', 'esclarecer', 'desconhece'].includes(resposta.modo)) return true;
+  if (resposta.tipo !== tipoDePergunta(pergunta) || resposta.conteudo == null || resposta.conteudo === '') return false;
+  return !valoresDoTipo || valoresDoTipo.includes(resposta.conteudo);
+}
+
 export function criarDialogo({ P, rnd, AG = null, AF = null, rel = () => ({}) }) {
   const perfis = {}; const tr = (id) => AG?.A?.[id]?.tracos || personalidadeDe(P[id]);
   const perfil = (id) => (perfis[id] ||= perfilVoz(P[id], tr(id)));
@@ -87,7 +132,7 @@ export function criarDialogo({ P, rnd, AG = null, AF = null, rel = () => ({}) })
   const pick = (l) => l[Math.floor(rnd() * l.length)];
 
   function abrir({ participantes, assunto = null, lugar = null, objetivos = {}, cap }) {
-    atual = { participantes, assunto, secundarios: [], pendentes: [], respostas: [], objetivos, intencoes: {}, compartilhado: [], oculto: {}, emocao: {}, relacao: {}, lugar, historico: [], cap, turnos: 0, encerrada: false };
+    atual = { participantes, assunto, secundarios: [], pendentes: [], respostas: [], proposicoes: [], nq: 0, objetivos, intencoes: {}, compartilhado: [], oculto: {}, emocao: {}, relacao: {}, lugar, historico: [], cap, turnos: 0, encerrada: false };
     for (const a of participantes) for (const b of participantes) if (a !== b) { atual.relacao[`${a}>${b}`] = { ...(rel(a, b) || {}) }; atual.oculto[a] = (AG?.tom?.[a]?.naoSabe?.[b] ? [...AG.tom[a].naoSabe[b]] : []); }
     conversas.push(atual); return atual;
   }
@@ -176,11 +221,21 @@ export function criarDialogo({ P, rnd, AG = null, AF = null, rel = () => ({}) })
     stats.atos[ato] = (stats.atos[ato] || 0) + 1;
     const c = atual; if (!c) return;
     c.turnos++; c.historico.push({ ato, de: fal, para: ouv, texto: texto.slice(0, 80) }); if (c.historico.length > 12) c.historico.shift();
-    const pend = c.pendentes.findIndex((q) => q.para === fal);
-    if (pend >= 0 && ['responder', 'recusar', 'desviar', 'mentir', 'interromper', 'admitir'].includes(ato)) { const q = c.pendentes.splice(pend, 1)[0]; stats.pares.fechados++; stats.pares.porResposta[ato] = (stats.pares.porResposta[ato] || 0) + 1; c.respostas.push({ pergunta: q.texto, resposta: ato }); }
-    if (ato === 'perguntar' || /\?$/.test(texto)) { c.pendentes.push({ de: fal, para: ouv, texto: texto.slice(0, 80) }); stats.pares.abertos++; }
+    const pend = c.pendentes.findIndex((q) => q.para === fal); let responde = null;
+    if (pend >= 0 && ['responder', 'recusar', 'desviar', 'mentir', 'interromper', 'admitir'].includes(ato)) { const q = c.pendentes.splice(pend, 1)[0]; stats.pares.fechados++; stats.pares.porResposta[ato] = (stats.pares.porResposta[ato] || 0) + 1; c.respostas.push({ pergunta: q.texto, resposta: ato, id: q.id ?? null, tipo: q.tipo ?? null }); responde = { pergunta: q.id ?? null, texto: q.texto, tipo: q.tipo ?? tipoDePergunta(q.texto), de: q.de, modo: ato }; }
+    // v4.50 · BUG-026: resposta sem pergunta pendente responde ao turno anterior do outro (a proposição que ele trouxe)
+    else if (RESPONDEM.has(ato)) { const t0 = [...c.historico].reverse().find((h, i) => i > 0 && h.de !== fal); if (t0) responde = { pergunta: null, texto: t0.texto, tipo: 'turno', de: t0.de, modo: ato }; }
+    if (ato === 'perguntar' || /\?$/.test(texto)) { c.nq = (c.nq || 0) + 1; c.pendentes.push({ id: `q${c.nq}`, de: fal, para: ouv, texto: texto.slice(0, 80), tipo: tipoDePergunta(texto) }); stats.pares.abertos++; }
+    // v4.50 · P10-A-01: o que foi afirmado entra como proposição da conversa (quem disse, o quê, verdadeira ou não, e a que respondeu)
+    if (PROPOE.has(ato)) { (c.proposicoes ||= []).push({ de: fal, para: ouv, texto: texto.slice(0, 100), ato, verdadeira: ato !== 'mentir', responde: responde?.pergunta ?? null }); if (c.proposicoes.length > 16) c.proposicoes.shift(); }
     if (ato === 'encerrar') { c.encerrada = true; stats.encerradas++; }
     if (extra.topico && !c.secundarios.some((x) => x[1] === extra.topico[1]) && c.assunto?.[1] !== extra.topico[1]) c.secundarios.push(extra.topico);
+    return responde;
+  }
+  /** v4.50 · P10-A-01: o estado proposicional da conversa atual (assunto, proposições, perguntas abertas e respondidas). */
+  function estado() {
+    const c = atual; if (!c) return null;
+    return { participantes: [...c.participantes], assunto: c.assunto, secundarios: c.secundarios.map((x) => x), proposicoes: (c.proposicoes || []).map((x) => ({ ...x })), abertas: c.pendentes.map((q) => ({ ...q })), respondidas: c.respostas.map((r) => ({ ...r })), turnos: c.turnos, encerrada: c.encerrada };
   }
   /** Consequências da fala, por ato: o que muda na informação, na emoção e na relação. */
   function consequencias(ato) {
@@ -203,5 +258,5 @@ export function criarDialogo({ P, rnd, AG = null, AF = null, rel = () => ({}) })
   const copia = (c) => (c ? Object.fromEntries(Object.entries(c).map(([k, v]) => [k, Array.isArray(v) ? v.map((x) => (x && typeof x === 'object' && !Array.isArray(x) ? { ...x } : x)) : v && typeof v === 'object' && Object.getPrototypeOf(v) === Object.prototype ? { ...v } : v])) : null);
   const instantaneo = () => ({ atual, copia: copia(atual), n: conversas.length });
   const restaurar = (x) => { conversas.length = x.n; atual = x.atual; if (atual && x.copia) { for (const k of Object.keys(atual)) if (!(k in x.copia)) delete atual[k]; Object.assign(atual, x.copia); } };
-  return exporEstado({ compactar, abrir, fechar, instantaneo, restaurar, get atual() { return atual; }, decidir, realizar, vozear, subtexto, registrar, consequencias, dicendi, perfil, tratamento, exportar, stats, ATOS }, { perfis, usoExpr, usoMolde, conversas, stats, DF }, { linhas: [() => linhas, (x) => { linhas = x; }], atual: [() => atual, (x) => { atual = x; }] });
+  return exporEstado({ compactar, abrir, fechar, instantaneo, restaurar, get atual() { return atual; }, estadoConversa: estado, decidir, realizar, vozear, subtexto, registrar, consequencias, dicendi, perfil, tratamento, exportar, stats, ATOS }, { perfis, usoExpr, usoMolde, conversas, stats, DF }, { linhas: [() => linhas, (x) => { linhas = x; }], atual: [() => atual, (x) => { atual = x; }] });
 }

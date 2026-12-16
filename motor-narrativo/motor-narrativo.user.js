@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      4.49.0
+// @version      4.50.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -851,7 +851,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.49.0";
+  var VERSAO = "4.50.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -8923,6 +8923,19 @@ N11.extincao 0.5: sumir desaparecer
     ],
     cura: [O2("P4", 2, "Ele não queria admitir o quanto estava machucado.", { superar: "deixou Shoko ver o ferimento inteiro", aceitar: "admitiu, a contragosto" }, "o ferimento piorou escondido", "orgulho")]
   };
+
+  // engine/src/dialogo.js
+  var PAL = (l) => new RegExp(`(?<!\\p{L})(${l})(?!\\p{L})`, "u");
+  var TIPOS_PERGUNTA = [
+    ["lugar", PAL("onde|aonde|de onde|em que lugar|pra onde|para onde")],
+    ["pessoa", PAL("quem|de quem|com quem")],
+    ["tempo", PAL("quando|que horas|desde quando|até quando|em que dia")],
+    ["causa", PAL("por que|por quê|pra quê|para quê")],
+    ["quantidade", PAL("quanto|quantos|quantas")],
+    ["modo", PAL("como")],
+    ["coisa", PAL("o que|que coisa|qual|quais")]
+  ];
+  var SIM_NAO = PAL("você|tu|vocês|ele|ela|isso|já|ainda|vai|foi|é|está|tem|sabe|viu|ouviu|quer|pode");
 
   // engine/src/morfologia.js
   var SUF = {

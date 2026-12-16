@@ -49,7 +49,7 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P01-BUG-023 | Corrigir BUG-023: Protagonista fora da autoridade do GOAP | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-023 decisões do protagonista passam pelo planejador do agente; tests/integracao/protagonista-deliberacao.test.js › numa obra, cada capítulo depois do piloto e cada cena passam pelo deliberador; a retomada é idêntica; tests/integracao/protagonista-deliberacao.test.js › o arco escolhido segue a urgência, mas os traços do protagonista desempatam |
 | P01-BUG-024 | Corrigir BUG-024: Universos dependentes do piloto | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-024 pacote com enredo próprio (sem esqueleto do piloto) é aceito |
 | P01-BUG-025 | Corrigir BUG-025: Descrições e ações sem finalidade | P0 | 3 | pendente | P00-D | — |
-| P01-BUG-026 | Corrigir BUG-026: Diálogos sem correspondência proposicional | P0 | 3 | pendente | P00-D | — |
+| P01-BUG-026 | Corrigir BUG-026: Diálogos sem correspondência proposicional | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-026 resposta de diálogo carrega a proposição que responde |
 | P01-BUG-027 | Corrigir BUG-027: Retórica de importância sem acontecimento | P0 | 3 | pendente | P00-D | — |
 | P01-BUG-028 | Corrigir BUG-028: Saturação de padrões ao longo dos capítulos | P0 | 3 | pendente | P00-D | — |
 | P01-BUG-029 | Corrigir BUG-029: Recuperação e ordenação integral de episódios | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-029; tests/propriedades/recuperacao.test.js › dá exatamente o mesmo Top-K da varredura completa (sementes, pesos, filtros e revisões variados); tests/propriedades/recuperacao.test.js › com muitos episódios, pontua uma fração pequena e responde mais rápido que a varredura |
@@ -313,12 +313,12 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 
 | ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
 |---|---|---|---|---|---|---|
-| P10-A | Conversação proposicional | P2 | 9 | pendente | P04-D, P09-A, P01-BUG-026, P10-A-01, P10-A-02 | — |
+| P10-A | Conversação proposicional | P2 | 9 | concluida | P04-D, P09-A, P01-BUG-026, P10-A-01, P10-A-02 | tests/integracao/conversa.test.js › resposta sobre o conteúdo perguntado |
 | P10-B | Atos de fala com conteúdo | P2 | 6 | pendente | P10-A, P10-B-01, P10-B-02 | — |
 | P10-C | Pragmática e subtexto | P2 | 5 | pendente | P05-E, P10-B, P10-C-01, P10-C-02 | — |
 | P10-D | Voz individual adaptativa | P2 | 6 | pendente | P05-C, P09-F, P10-D-01, P10-D-02 | — |
-| P10-A-01 | estado de conversa com proposições e questões abertas | P2 | 3 | pendente | P04-D, P09-A | — |
-| P10-A-02 | resposta sobre o conteúdo perguntado | P2 | 4 | pendente | P04-D, P09-A, P01-BUG-026 | — |
+| P10-A-01 | estado de conversa com proposições e questões abertas | P2 | 3 | concluida | P04-D, P09-A | tests/integracao/conversa.test.js › estado de conversa com proposições e questões abertas |
+| P10-A-02 | resposta sobre o conteúdo perguntado | P2 | 4 | concluida | P04-D, P09-A, P01-BUG-026 | tests/integracao/conversa.test.js › resposta sobre o conteúdo perguntado |
 | P10-B-01 | 26 atos de fala com conteúdo, intenção e efeitos | P2 | 4 | pendente | P10-A | — |
 | P10-B-02 | pares adjacentes e reparação conversacional | P2 | 2 | pendente | P10-A, P10-B-01 | — |
 | P10-C-01 | literal × intenção × emoção demonstrada | P2 | 3 | pendente | P05-E, P10-B | — |
@@ -708,17 +708,6 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
   - aceita quando: diversidade ≥ v4.7 no A/B sem reverter a correção de identidade
   - teste: `tests/linguistica/diversidade.test.js › recuperar a perda de diversidade da v4.8`
   - depende de: P03-A, P09-F
-
-## P10-A · Conversação proposicional
-
-- **P10-A-01** estado de conversa com proposições e questões abertas _(pendente, P2, complexidade 3)_
-  - aceita quando: conversa guarda assunto, perguntas e respostas anteriores
-  - teste: `tests/integracao/conversa.test.js › estado de conversa com proposições e questões abertas`
-  - depende de: P04-D, P09-A
-- **P10-A-02** resposta sobre o conteúdo perguntado _(pendente, P2, complexidade 4)_
-  - aceita quando: pergunta de lugar recebe lugar, recusa, mentira coerente ou pedido de esclarecimento
-  - teste: `tests/integracao/conversa.test.js › resposta sobre o conteúdo perguntado`
-  - depende de: P04-D, P09-A, P01-BUG-026
 
 ## P10-B · Atos de fala com conteúdo
 

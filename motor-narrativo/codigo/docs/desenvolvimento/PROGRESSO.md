@@ -2,6 +2,30 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 50 · 2026-12-16 · v4.50.0 · P10-A e BUG-026 (conversação proposicional)
+
+- **BUG-026 — a resposta diz o que responde:** toda fala de resposta, recusa ou admissão traz `responde`, com a pergunta (id), o texto, o tipo, quem perguntou e o modo.
+  - Sem pergunta pendente, a fala responde ao turno anterior do outro.
+  - Sem turno, responde ao gesto do interlocutor ("Yaga olhou para a bandeirinha como quem espera um sinal") ou à situação.
+  - Em 3 obras de 3 capítulos, as 32 respostas ficaram ancoradas: 24 a uma pergunta, 8 a um turno.
+- **P10-A-01 — estado da conversa:** a conversa guarda o assunto e os assuntos secundários. Também guarda:
+  - as proposições: quem disse o quê, se é verdadeira e a que respondeu;
+  - as perguntas abertas e as respondidas, cada pergunta com id e tipo (lugar, pessoa, tempo, causa, quantidade, modo, coisa, sim/não, vaga).
+  - `DLG.estadoConversa()` devolve tudo isso.
+- **P10-A-02 — resposta sobre o conteúdo:** `responderPergunta` responde com o tipo pedido (pergunta de lugar recebe lugar: "Estava no cais."). As alternativas são:
+  - recusar;
+  - mentir de forma coerente: outro valor do mesmo tipo e nunca a verdade; sem alternativa, recusa;
+  - dizer "não sei";
+  - pedir esclarecimento, quando a pergunta é vaga.
+  - `respostaCompativel` confere se a resposta serve à pergunta.
+- **P10-A concluída.**
+
+**Limite:** a obra registra o que cada resposta responde, mas ainda não gera as falas por `responderPergunta`, então uma resposta pode não ser do tipo da pergunta. Ligar isso muda o texto e precisa de A/B.
+
+**Texto do piloto:** idêntico (hash `de9b19f6…`).
+
+**P15-C-01 continua bloqueada:** espera a decisão sobre o critério.
+
 ## Incremento 49 · 2026-12-16 · v4.49.0 · P08-A (fábula × discurso)
 
 - **P08-A-01 — ordem, duração e frequência:** `engine/src/fabula-discurso.js`.

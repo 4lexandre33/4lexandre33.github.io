@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.49.0';
+export const VERSAO_CHECKPOINT = '4.50.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -909,7 +909,7 @@ export function* gerarObra(opcoes = {}) {
       somaTam += w.length; nTam++;
       frases.push({ texto: t, ...meta }); if (CRIA) for (const w of t.toLowerCase().match(/[\p{L}]+/gu) || []) CRIA.palavras.add(w);
       if (!EXP.semLinguagem) { DISC.aceitou(); DIV.aceitou(t, meta);
-        if (meta.dlg) { const { ato: a22, id: i0, com: c0, linha: l0 } = meta.dlg; DLG.registrar(a22, i0, c0, l0, { topico: ctx.topico }); const cqP = meta.dlg.cq; const cq = cqP || DLG.consequencias(a22); if (cq.relacao && c0 && P[c0] && !cqP) mudarRel(c0, i0, cq.relacao[0], cq.relacao[1], c + 1, 'fala: ' + a22); if (cq.emocao && c0 && P[c0]) AF.sentir({ quem: c0, desej: cq.emocao, importancia: 0.35, causador: i0, cap: c + 1, causa: 'o que ' + P[i0].nome + ' disse' }); delete frases[frases.length - 1].dlg; } }
+        if (meta.dlg) { const { ato: a22, id: i0, com: c0, linha: l0 } = meta.dlg; { let resp = DLG.registrar(a22, i0, c0, l0, { topico: ctx.topico }); if (!resp && /^(responder|admitir|recusar)/.test(a22)) { /* v4.50 · BUG-026: sem pergunta nem turno, a resposta é ao gesto do interlocutor (ou à situação) */ const k0 = frases.length - 1; let alvo = null; for (let k = k0 - 1; k >= Math.max(0, k0 - 8) && !alvo; k--) if (frases[k].quem === c0 && frases[k].tipo !== 'quebra') alvo = frases[k]; const ult = alvo || frases[k0 - 1]; if (ult) resp = { pergunta: null, texto: ult.texto.slice(0, 80), tipo: alvo ? (alvo.tipo === 'fala' ? 'turno' : 'gesto') : 'situacao', de: alvo ? c0 : null, modo: a22 }; } if (resp) frases[frases.length - 1].responde = resp; } const cqP = meta.dlg.cq; const cq = cqP || DLG.consequencias(a22); if (cq.relacao && c0 && P[c0] && !cqP) mudarRel(c0, i0, cq.relacao[0], cq.relacao[1], c + 1, 'fala: ' + a22); if (cq.emocao && c0 && P[c0]) AF.sentir({ quem: c0, desej: cq.emocao, importancia: 0.35, causador: i0, cap: c + 1, causa: 'o que ' + P[i0].nome + ' disse' }); delete frases[frases.length - 1].dlg; } }
       antConteudo = new Set(frases.slice(-2).flatMap((f) => toks(f.texto)).filter((x) => x.length > 3 && !VAZIAS2.has(x)));
       palavras += contar(t);
       return true;

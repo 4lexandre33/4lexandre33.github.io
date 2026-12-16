@@ -90,8 +90,8 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-087 | CORREFERÊNCIA | P09-E | pendente | não | — |
 | REQ-SEC-088 | ESTILO LITERÁRIO | P09-F | pendente | não | — |
 | REQ-SEC-089 | DIVERSIDADE SEMÂNTICA | P09-G | pendente | não | — |
-| REQ-SEC-090 | CORREÇÃO DO PROBLEMA CONVERSACIONAL | P10-A | pendente | não | — |
-| REQ-SEC-091 | GERENCIADOR PROPOSICIONAL DE CONVERSAS | P10-A | pendente | não | — |
+| REQ-SEC-090 | CORREÇÃO DO PROBLEMA CONVERSACIONAL | P10-A | concluida | sim | tests/integracao/conversa.test.js › resposta sobre o conteúdo perguntado |
+| REQ-SEC-091 | GERENCIADOR PROPOSICIONAL DE CONVERSAS | P10-A | concluida | sim | tests/integracao/conversa.test.js › resposta sobre o conteúdo perguntado |
 | REQ-SEC-092 | ATOS DE FALA | P10-B | pendente | não | — |
 | REQ-SEC-093 | SUBTEXTO E PRAGMÁTICA | P10-C | pendente | não | — |
 | REQ-SEC-094 | VOZ INDIVIDUAL | P10-D | pendente | não | — |
@@ -169,7 +169,7 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-BUG-023 | Protagonista fora da autoridade do GOAP | P01-BUG-023 | concluida | sim | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-023 decisões do protagonista passam pelo planejador do agente; tests/integracao/protagonista-deliberacao.test.js › numa obra, cada capítulo depois do piloto e cada cena passam pelo deliberador; a retomada é idêntica; tests/integracao/protagonista-deliberacao.test.js › o arco escolhido segue a urgência, mas os traços do protagonista desempatam |
 | REQ-BUG-024 | Universos dependentes do piloto | P01-BUG-024 | concluida | sim | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-024 pacote com enredo próprio (sem esqueleto do piloto) é aceito |
 | REQ-BUG-025 | Descrições e ações sem finalidade | P01-BUG-025 | pendente | não | — |
-| REQ-BUG-026 | Diálogos sem correspondência proposicional | P01-BUG-026 | pendente | não | — |
+| REQ-BUG-026 | Diálogos sem correspondência proposicional | P01-BUG-026 | concluida | sim | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-026 resposta de diálogo carrega a proposição que responde |
 | REQ-BUG-027 | Retórica de importância sem acontecimento | P01-BUG-027 | pendente | não | — |
 | REQ-BUG-028 | Saturação de padrões ao longo dos capítulos | P01-BUG-028 | pendente | não | — |
 | REQ-BUG-029 | Recuperação e ordenação integral de episódios | P01-BUG-029 | concluida | sim | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-029; tests/propriedades/recuperacao.test.js › dá exatamente o mesmo Top-K da varredura completa (sementes, pesos, filtros e revisões variados); tests/propriedades/recuperacao.test.js › com muitos episódios, pontua uma fração pequena e responde mais rápido que a varredura |

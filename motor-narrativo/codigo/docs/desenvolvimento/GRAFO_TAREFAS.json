@@ -3488,8 +3488,14 @@
    "estimativaComplexidade": 7
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/conversa.test.js › resposta sobre o conteúdo perguntado",
+     "data": "2026-12-16"
+    }
+   ],
    "id": "P10-A",
    "fase": "P10",
    "titulo": "Conversação proposicional",
@@ -3532,7 +3538,10 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 9
+   "estimativaComplexidade": 9,
+   "notas": [
+    "v4.50: conversação proposicional; texto do piloto idêntico."
+   ]
   },
   {
    "estado": "pendente",
@@ -6411,8 +6420,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-026 resposta de diálogo carrega a proposição que responde",
+     "data": "2026-12-16"
+    }
+   ],
    "id": "P01-BUG-026",
    "fase": "P01",
    "titulo": "Corrigir BUG-026: Diálogos sem correspondência proposicional",
@@ -6440,7 +6455,10 @@
    "riscos": [],
    "migracao": null,
    "rollback": "reverter o commit",
-   "estimativaComplexidade": 3
+   "estimativaComplexidade": 3,
+   "notas": [
+    "v4.50: toda fala de resposta, recusa ou admissão traz responde = { pergunta (id), texto, tipo, de, modo }: a pergunta pendente que fechou; sem pergunta, o turno anterior do outro; sem turno, o gesto do interlocutor (ou a situação). Em 3 obras de 3 capítulos: 32 respostas, todas ancoradas (pergunta: 24; turno: 8). Metadado: o texto não muda."
+   ]
   },
   {
    "estado": "pendente",
@@ -14467,8 +14485,14 @@
    "estimativaComplexidade": 2
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/conversa.test.js › estado de conversa com proposições e questões abertas",
+     "data": "2026-12-16"
+    }
+   ],
    "id": "P10-A-01",
    "fase": "P10",
    "titulo": "estado de conversa com proposições e questões abertas",
@@ -14501,11 +14525,20 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 3
+   "estimativaComplexidade": 3,
+   "notas": [
+    "v4.50: a conversa guarda assunto, secundários, proposições (quem disse, o quê, verdadeira ou não, a que respondeu), perguntas abertas com id e tipo (lugar, pessoa, tempo, causa, quantidade, modo, coisa, sim/não, vaga) e respondidas; DLG.estadoConversa()."
+   ]
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/conversa.test.js › resposta sobre o conteúdo perguntado",
+     "data": "2026-12-16"
+    }
+   ],
    "id": "P10-A-02",
    "fase": "P10",
    "titulo": "resposta sobre o conteúdo perguntado",
@@ -14539,7 +14572,10 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 4
+   "estimativaComplexidade": 4,
+   "notas": [
+    "v4.50: responderPergunta dá resposta do tipo pedido (lugar recebe lugar), recusa, mentira coerente (outro valor do mesmo tipo, nunca a verdade; sem alternativa, recusa), \"não sei\" ou pedido de esclarecimento; respostaCompativel confere. A obra ainda não gera as falas por aqui — ligar muda o texto e exige A/B."
+   ]
   },
   {
    "estado": "pendente",

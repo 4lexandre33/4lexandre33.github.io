@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.50 · Conversação proposicional (especificação mestra v6, incremento 50)
+
+- `DLG.estadoConversa()`; falas de resposta com `responde`; `tipoDePergunta`, `responderPergunta`, `respostaCompativel`.
+
 ## v4.49 · Fábula × discurso (especificação mestra v6, incremento 49)
 
 - `fabulaDe(N)`, `hashFabula`, `planoDeDiscurso(fabula, { ordem, duracao, frequencia, iterar, focalizador, distancia })`, `realizarDiscurso(plano, N)`.
