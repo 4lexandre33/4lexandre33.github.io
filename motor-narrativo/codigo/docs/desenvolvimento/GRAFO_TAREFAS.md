@@ -88,7 +88,7 @@ Gerado de `GRAFO_TAREFAS.json` (365 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P02-C-02 | índice temporal (capítulo, instante) persistente | P0 | 2 | concluida | P02-B | tests/persistencia/indices.test.js › índice temporal (capítulo, instante) persistente |
 | P02-C-03 | índice causal persistente (causa → efeitos) | P0 | 3 | concluida | P02-B | tests/persistencia/indices.test.js › índice causal persistente (causa → efeitos) |
 | P02-C-04 | índice de pendências (promessas, prazos, segredos) nunca paginado | P0 | 2 | concluida | P02-B | tests/persistencia/indices.test.js › índice de pendências (promessas, prazos, segredos) nunca paginado |
-| P02-D-01 | checkpoint inclui o estado de todos os RNG por subsistema | P0 | 2 | pendente | P02-B, P15-C-01 | — |
+| P02-D-01 | checkpoint inclui o estado de todos os RNG por subsistema | P0 | 2 | concluida | P02-B, P15-C-01 | tests/persistencia/checkpoint.test.js › checkpoint inclui o estado de todos os RNG por subsistema |
 | P02-D-02 | checkpoint versionado com migração ou recusa explícita | P0 | 2 | concluida | P02-B | tests/persistencia/checkpoint.test.js › checkpoint versionado com migração ou recusa explícita; tests/persistencia/checkpoint.test.js › restauração tudo-ou-nada: falha no meio repõe o estado de todos os subsistemas; tests/persistencia/checkpoint.test.js › obra: checkpoint de outra versão é migrado refazendo e conferindo; corrompido ou de outra obra é recusado antes de restaurar |
 | P02-D-03 | checkpoint corrompido detectado pelo hash | P0 | 1 | concluida | P02-B | tests/persistencia/checkpoint.test.js › checkpoint corrompido detectado pelo hash |
 | P02-E-01 | obra paginada salva e retomada sem regenerar capítulos antigos | P0 | 3 | pendente | P02-D | — |
@@ -420,7 +420,7 @@ Gerado de `GRAFO_TAREFAS.json` (365 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P15-C-01 | RNG separado por subsistema com semente derivada da decisão | P1 | 4 | concluida | P01-B, P15-C-02, P15-C-03, P15-C-04, P15-C-05 | tests/regressao/determinismo.test.js › RNG separado por subsistema com semente derivada da decisão |
 | P15-C-02 | roteiro de ações do mundo por cena e geradores por subsistema | P1 | 3 | concluida | P01-B | tests/regressao/determinismo.test.js › roteiro de ações do mundo por cena e geradores por subsistema |
 | P15-C-03 | estrutura da cena decidida fora da prosa (lugar, companhia, saltos de tempo, cenas extras) | P1 | 4 | concluida | P01-B, P15-C-02 | tests/regressao/determinismo.test.js › estrutura da cena decidida fora da prosa (lugar, companhia, saltos de tempo, cenas extras) |
-| P15-C-04 | consequências das falas decididas pela cena (o que se aprende, como a relação muda) | P1 | 5 | concluida | P01-B, P15-C-03 | tests/regressao/determinismo.test.js › falas e mundo decididos fora da prosa (quem sabe o quê e o que muda nas relações); tests/regressao/determinismo.test.js › consequências das falas decididas pela cena (o que se aprende, como a relação muda) |
+| P15-C-04 | consequências das falas decididas pela cena (o que se aprende, como a relação muda) | P1 | 5 | concluida | P01-B, P15-C-03 | tests/regressao/determinismo.test.js › consequências das falas decididas pela cena (o que se aprende, como a relação muda) |
 | P15-C-05 | objetivos, escolhas e consequências do enredo independentes da prosa | P1 | 4 | concluida | P01-B, P15-C-04 | tests/regressao/determinismo.test.js › objetivos, escolhas e consequências do enredo independentes da prosa |
 | P15-D-01 | orçamentos adaptativos por subsistema com comportamento seguro | P1 | 3 | pendente | P06-A | — |
 | P15-E-01 | avaliação de candidatos em workers determinística | P1 | 3 | pendente | P15-C, P15-D | — |
@@ -468,7 +468,7 @@ Gerado de `GRAFO_TAREFAS.json` (365 tarefas). Diagrama completo em `GRAFO_TAREFA
 
 ## P02-D · Checkpoints reais com estado e RNG
 
-- **P02-D-01** checkpoint inclui o estado de todos os RNG por subsistema _(pendente, P0, complexidade 2)_
+- **P02-D-01** checkpoint inclui o estado de todos os RNG por subsistema _(concluida, P0, complexidade 2)_
   - aceita quando: retomada em 10 pontos aleatórios dá hash idêntico ao da obra contínua
   - teste: `tests/persistencia/checkpoint.test.js › checkpoint inclui o estado de todos os RNG por subsistema`
   - depende de: P02-B, P15-C-01

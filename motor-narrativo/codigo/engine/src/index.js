@@ -786,7 +786,7 @@ export { maxDe, minDe, normalizar, softmax, sortear } from './matematica.js';
 export { restaurarNucleo, ESTADOS_ACAO, CONDICOES as CONDICOES_NUCLEO, EFEITOS as EFEITOS_NUCLEO } from './nucleo.js';
 export { armazenamentoMemoria, armazenamentoArquivos, armazenamentoIndexedDB, criarCacheLRU, SemEspaco } from './armazenamento.js';
 export { codificar, decodificar, criarCheckpointer, mapaDeIdentidade, fabricar, exporEstado, FORMATO_CHECKPOINT, verificarCheckpoint, lerCheckpoint } from './serializacao.js';
-export { VERSAO_CHECKPOINT } from './obra.js';
+export { VERSAO_CHECKPOINT, SUBSISTEMAS_DECISAO } from './obra.js';
 export { criarFrio, baseMemoria as baseFrioMemoria, baseArquivo as baseFrioArquivo, baseOPFS } from './frio.js';
 export { validarEvento, validarEntidade, validarHistorico, proposicaoDe, validarProposicao, CLASSES_ENTIDADE, PAPEIS_TEMATICOS, MODALIDADES } from './contratos.js';
 export { CAMADAS_MEMORIA, validarCamada, validarCamadas, conferirCamadas } from './memoria-contratos.js'; // v4.21 · P04-A-01

@@ -2,6 +2,22 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 57 · 2026-12-16 · v4.57.0 · P02-D-01 (todos os sorteadores no checkpoint)
+
+- **Auditoria dinâmica:** com `Math.random` instrumentado, 3 obras (dois universos e o modo anterior) não usaram nenhum sorteio fora dos geradores com semente. A única chamada encontrada era inócua (`Math.random() < 0`, sempre falsa, num contador de observabilidade) e foi retirada.
+- **Cobertura do checkpoint:** os geradores nomeados entram no checkpoint como `rng:<nome>`:
+  - o da prosa (`obra`);
+  - os sete por subsistema (`SUBSISTEMAS_DECISAO`, agora exportado);
+  - `mundo`, `discurso`, `dialogo`, `focal`, `cascata` e `diretor`.
+
+  O único gerador criado depois da montagem da lista (o do relógio) reaproveita um que já estava nela.
+- **Teste:** numa obra de 60 capítulos, retomar em 10 pontos sorteados (com semente fixa, cruzando a troca de geração da memória de moldes no capítulo 50) dá o mesmo texto, capítulo a capítulo, e o mesmo hash da história da obra contínua.
+- **O teste pega o defeito:** tirando do checkpoint os geradores por subsistema, ele falha.
+
+  Observação: como, desde a v4.56, esses geradores são ressemeados no começo de cada capítulo, a retomada sairia idêntica mesmo sem eles; por isso o teste também confere a presença de cada um.
+
+**Texto do piloto:** idêntico ao da v4.56 (hash `302d4e11…`).
+
 ## Incremento 56 · 2026-12-16 · v4.56.0 · P15-C-01 concluída: a decisão separada da prosa é o padrão
 
 - **O padrão mudou:**

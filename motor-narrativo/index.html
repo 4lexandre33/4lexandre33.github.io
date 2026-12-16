@@ -559,6 +559,7 @@ var MotorNarrativo = (() => {
     RELOGIOS: () => RELOGIOS,
     REQUISITOS: () => REQUISITOS,
     SENTIDOS_PT: () => SENTIDOS_PT,
+    SUBSISTEMAS_DECISAO: () => SUBSISTEMAS_DECISAO,
     SX: () => sintaxe_exports,
     SemEspaco: () => SemEspaco,
     TAXONOMIA: () => TAXONOMIA,
@@ -3190,7 +3191,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.56.0";
+  var VERSAO = "4.57.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -23393,7 +23394,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.56.0";
+  var VERSAO_CHECKPOINT = "4.57.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v) => verboDoMundo(v.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v) => !verboDoMundo(v.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -23525,6 +23526,7 @@ estudar de perto||peq fixo
     while (!(r = it.next()).done) ;
     return r.value;
   }
+  var SUBSISTEMAS_DECISAO = Object.freeze(["enredo", "afeto", "saga", "rede", "metas", "planoCena", "relogio"]);
   function* gerarObra(opcoes = {}) {
     var _a;
     opcoes = { ...opcoes };
@@ -23548,7 +23550,7 @@ estudar de perto||peq fixo
     const EXPR = opcoes.experimento || {};
     const DEC = EXPR.decisaoSeparada ?? !(EXPR.decisaoJunta || EXPR.fluxoAntigo);
     const rnd = EXPR.sementeLinguagem ? RNGS.obra = gerador(String(opcoes.semente ?? "obra") + "|obra|" + EXPR.sementeLinguagem) : RNG("obra");
-    const SUBSISTEMAS = ["enredo", "afeto", "saga", "rede", "metas", "planoCena", "relogio"];
+    const SUBSISTEMAS = SUBSISTEMAS_DECISAO;
     const rndDe2 = (n) => !DEC ? rnd : RNGS["sub:" + n] || RNG("sub:" + n);
     if (DEC) for (const n of SUBSISTEMAS) rndDe2(n);
     const hashSem = (t2) => {
@@ -24108,7 +24110,7 @@ estudar de perto||peq fixo
           if (R2.amostra.length < 8) R2.amostra.push({ texto: String(t2 || "").slice(0, 120), tipo: meta.tipo || null, quem: meta.quem || null, motivo });
         }
         OBS.motivos[motivo] = (OBS.motivos[motivo] || 0) + 1;
-        if (OBS.rejeitadas.length < 60 || Math.random() < 0) OBS.rejeitadas.push({ cap: OBS.cap, texto: String(t2 || "").slice(0, 160), tipo: meta.tipo, quem: meta.quem, motivo });
+        if (OBS.rejeitadas.length < 60) OBS.rejeitadas.push({ cap: OBS.cap, texto: String(t2 || "").slice(0, 160), tipo: meta.tipo, quem: meta.quem, motivo });
         else if ((OBS.nRej = (OBS.nRej || 0) + 1) % 25 === 0) OBS.rejeitadas[60 + OBS.nRej / 25 % 20 | 0] = { cap: OBS.cap, texto: String(t2 || "").slice(0, 160), tipo: meta.tipo, quem: meta.quem, motivo };
       }
     };

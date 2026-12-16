@@ -7208,8 +7208,14 @@
       "notas": "v4.27: pendencias() do núcleo — promessas, prazos abertos e segredos (nova ação guardar_segredo; segredo pendente enquanto só os guardiões sabem) — vêm da projeção, que nunca é paginada. Teste com 1.000 capítulos e janela de 6; o episódio pendente do capítulo 1 entra no canal obrigatório da memória no capítulo 1.000. Corrigido junto: o tipo do objetivo (promessa) só era gravado na entidade a partir do segundo evento; promessasPendentes ficava vazia até lá."
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/persistencia/checkpoint.test.js › checkpoint inclui o estado de todos os RNG por subsistema",
+          "data": "2026-12-16"
+        }
+      ],
       "id": "P02-D-01",
       "fase": "P02",
       "titulo": "checkpoint inclui o estado de todos os RNG por subsistema",
@@ -7244,7 +7250,10 @@
       ],
       "migracao": "formato persistido muda: subir VERSAO_CHECKPOINT e recusar ou migrar o antigo com mensagem clara",
       "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
-      "estimativaComplexidade": 2
+      "estimativaComplexidade": 2,
+      "notas": [
+        "v4.57: auditoria dinâmica sem Math.random na geração; 15 geradores nomeados no checkpoint; retomada em 10 pontos sorteados de 60 capítulos idêntica (texto e hashHistoria); teste falha se os geradores por subsistema saem do checkpoint."
+      ]
     },
     {
       "estado": "concluida",
@@ -16233,11 +16242,6 @@
     {
       "estado": "concluida",
       "evidencias": [
-        {
-          "tipo": "teste",
-          "ref": "tests/regressao/determinismo.test.js › falas e mundo decididos fora da prosa (quem sabe o quê e o que muda nas relações)",
-          "data": "2026-12-16"
-        },
         {
           "tipo": "teste",
           "ref": "tests/regressao/determinismo.test.js › consequências das falas decididas pela cena (o que se aprende, como a relação muda)",

@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.57 · Todos os sorteadores no checkpoint (especificação mestra v6, incremento 57)
+
+- `SUBSISTEMAS_DECISAO` exportado; teste de retomada em 10 pontos sorteados.
+
 ## v4.56 · Decisão separada da prosa por padrão (especificação mestra v6, incremento 56)
 
 - A história é decidida por cena, antes da prosa; `experimento.decisaoJunta` volta ao modo anterior. Opções do modo: `chanceSumario`, `roteiroMais`, `rodadasLuta`, `limiteFrase`, `verbosSoProsa`, `semAssuntoSabido`.

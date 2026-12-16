@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-16 · v4.57.0 · Especificação mestra v6, incremento 57 (salvar no meio e continuar dá o mesmo livro)
+
+Conferido: todo sorteio do motor vem de geradores com semente, e todos eles são guardados quando o livro é salvo no meio. Retomar em 10 pontos diferentes de um livro de 60 capítulos deu exatamente o mesmo livro. O texto não mudou.
+
 ## 2026-12-16 · v4.56.0 · Especificação mestra v6, incremento 56 (o motor agora decide a história antes de escrever)
 
 A forma nova de trabalhar virou o padrão: o motor decide o que acontece em cada cena e só depois escreve. Escrevendo o mesmo livro com outras palavras, a história é a mesma. Os livros curtos melhoraram (diálogos mais naturais, menos frase solta); nos longos, a nota ficou igual e as frases repetidas caíram bastante. Também foram corrigidos dois problemas de retomada de livros longos salvos no meio. O modo antigo continua disponível como opção.

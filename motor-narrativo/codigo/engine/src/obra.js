@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.56.0';
+export const VERSAO_CHECKPOINT = '4.57.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -309,6 +309,8 @@ function tecnicasDoViajante(v) { const ok = v.habilidades.filter((t) => t.funcio
 function termosComViajante(U, v) { const t = { ...(U.termos || {}) }; const o = UNIVERSOS[v.origem.id]?.termos || {}; for (const k of TERMOS_DO_PROTAGONISTA) { if (o[k]) t[k] = o[k]; else delete t[k]; } if (!o[PROTAGONISTA_PILOTO] && v.identidade.nome !== PROTAGONISTA_PILOTO) { t[PROTAGONISTA_PILOTO] = { t: v.identidade.nome }; for (const k of TERMOS_DA_FAMILIA) t[k] ||= { t: k }; } return t; }
 export function escreverObra(opcoes = {}) { const it = gerarObra(opcoes); let r; while (!(r = it.next()).done); return r.value; }
 /** Mesma obra, capítulo a capítulo (para a interface não travar): for (const cap of gerarObra(op)) … */
+/** v4.57 · P02-D-01: os subsistemas que sorteiam de geradores próprios (cada um com o seu estado no checkpoint). */
+export const SUBSISTEMAS_DECISAO = Object.freeze(['enredo', 'afeto', 'saga', 'rede', 'metas', 'planoCena', 'relogio']);
 export function* gerarObra(opcoes = {}) {
   opcoes = { ...opcoes };
   const U0 = opcoes.pacote ? carregarPacote(opcoes.pacote) : UNIVERSOS[opcoes.universo || UNIVERSO_PADRAO];
@@ -331,7 +333,7 @@ export function* gerarObra(opcoes = {}) {
   // troca só a semente da prosa (a perturbação linguística dos testes).
   const EXPR = opcoes.experimento || {}; const DEC = EXPR.decisaoSeparada ?? !(EXPR.decisaoJunta || EXPR.fluxoAntigo); // v4.56 · P15-C-01: a decisão separada da prosa é o padrão; experimento.decisaoJunta volta ao modo anterior
   const rnd = EXPR.sementeLinguagem ? (RNGS.obra = gerador(String(opcoes.semente ?? 'obra') + '|obra|' + EXPR.sementeLinguagem)) : RNG('obra');
-  const SUBSISTEMAS = ['enredo', 'afeto', 'saga', 'rede', 'metas', 'planoCena', 'relogio'];
+  const SUBSISTEMAS = SUBSISTEMAS_DECISAO;
   const rndDe = (n) => (!DEC ? rnd : RNGS['sub:' + n] || RNG('sub:' + n)); if (DEC) for (const n of SUBSISTEMAS) rndDe(n);
   const hashSem = (t) => { let h = 2166136261; for (const ch of t) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return h | 0; };
   const ressemear = (cap) => { if (!DEC) return; for (const n of SUBSISTEMAS) RNGS['sub:' + n].estadoRng = hashSem(`${opcoes.semente ?? 'obra'}|${n}|${cap}`); };
@@ -580,7 +582,7 @@ export function* gerarObra(opcoes = {}) {
   // v4.0 · observabilidade: tempo por fase, memória, candidatos rejeitados com o motivo (diferença dos contadores)
   const OBS = { inspetor: [], rejCap: null, t0Cap: 0, fases: { plano: 0, escrita: 0, revisao: 0, fecho: 0 }, porCapitulo: [], memoriaMB: [], rejeitadas: [], motivos: {}, orcamentoEstourado: 0, arquivados: 0, snapshots: 0,
     contar: () => { const o = { ...cont.criticos }; for (const [k, v] of Object.entries(CRIT.barradas)) o['barrada:' + k] = v; if (APR) { o['aprendizado:construção'] = APR.stats.rejeitadasConstrucao; o['aprendizado:família'] = APR.stats.rejeitadasBandit; } return o; },
-    rejeitar(t, meta, c0) { const c1 = OBS.contar(); const m = Object.keys(c1).filter((k) => (c1[k] || 0) > (c0[k] || 0)); const motivo = m.length ? m.join(', ') : OBS.ultimo || 'outro filtro (peso da função, comportamento)'; OBS.ultimo = null; if (OBS.rejCap) { const R = OBS.rejCap; R.n++; R.porMotivo[motivo] = (R.porMotivo[motivo] || 0) + 1; if (R.amostra.length < 8) R.amostra.push({ texto: String(t || '').slice(0, 120), tipo: meta.tipo || null, quem: meta.quem || null, motivo }); } /* v4.29 · P15-F-02: recusas do capítulo para o inspetor */ OBS.motivos[motivo] = (OBS.motivos[motivo] || 0) + 1; if (OBS.rejeitadas.length < 60 || Math.random() < 0) OBS.rejeitadas.push({ cap: OBS.cap, texto: String(t || '').slice(0, 160), tipo: meta.tipo, quem: meta.quem, motivo }); else if ((OBS.nRej = (OBS.nRej || 0) + 1) % 25 === 0) OBS.rejeitadas[60 + (OBS.nRej / 25) % 20 | 0] = { cap: OBS.cap, texto: String(t || '').slice(0, 160), tipo: meta.tipo, quem: meta.quem, motivo }; } };
+    rejeitar(t, meta, c0) { const c1 = OBS.contar(); const m = Object.keys(c1).filter((k) => (c1[k] || 0) > (c0[k] || 0)); const motivo = m.length ? m.join(', ') : OBS.ultimo || 'outro filtro (peso da função, comportamento)'; OBS.ultimo = null; if (OBS.rejCap) { const R = OBS.rejCap; R.n++; R.porMotivo[motivo] = (R.porMotivo[motivo] || 0) + 1; if (R.amostra.length < 8) R.amostra.push({ texto: String(t || '').slice(0, 120), tipo: meta.tipo || null, quem: meta.quem || null, motivo }); } /* v4.29 · P15-F-02: recusas do capítulo para o inspetor */ OBS.motivos[motivo] = (OBS.motivos[motivo] || 0) + 1; if (OBS.rejeitadas.length < 60) OBS.rejeitadas.push({ cap: OBS.cap, texto: String(t || '').slice(0, 160), tipo: meta.tipo, quem: meta.quem, motivo }); else if ((OBS.nRej = (OBS.nRej || 0) + 1) % 25 === 0) OBS.rejeitadas[60 + (OBS.nRej / 25) % 20 | 0] = { cap: OBS.cap, texto: String(t || '').slice(0, 160), tipo: meta.tipo, quem: meta.quem, motivo }; } };
   const HASHES = [];
   // v4.2 · P02-B: armazenamento persistente opcional — capítulos arquivados e salvamentos vão para o adaptador (memória,
   // arquivos ou IndexedDB); as escritas são assíncronas e ficam em ESCRITAS até persistir()

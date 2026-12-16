@@ -125,3 +125,24 @@ describe('P02-D-03: integridade do checkpoint', () => {
     expect(lerCheckpoint('{"formato":', M.VERSAO_CHECKPOINT)).toMatchObject({ ok: false, motivo: 'corrompido' });
   }, 240000);
 });
+
+// v4.57 · P02-D-01: todos os sorteadores (o da prosa, os por subsistema, os dos módulos) vão no checkpoint; retomar em
+// qualquer ponto dá a mesma obra
+describe('P02-D-01', () => {
+  it('checkpoint inclui o estado de todos os RNG por subsistema', () => {
+    const N = 60, base = { capitulos: N, semente: 'rng-sub', palavras: 800, leve: true };
+    // 10 pontos sorteados (semente fixa) entre 1 e N−1; o capítulo 50 troca a geração da memória de moldes
+    const g = M.gerador('pontos-de-retomada'); const pontos = new Set(); while (pontos.size < 10) pontos.add(1 + Math.floor(g() * (N - 1)));
+    const cks = {}; const cont = []; let fimC = null;
+    { const it = M.gerarObra({ ...base, checkpointACada: 1, aoCheckpoint: (x) => { if (pontos.has(x.meta.capitulo)) cks[x.meta.capitulo] = JSON.parse(JSON.stringify(x)); } }); let r; while (!(r = it.next()).done) cont.push(M.hashTexto(r.value.texto)); fimC = r.value; }
+    // todos os sorteadores nomeados estão no checkpoint (o da prosa, os sete por subsistema e os dos módulos)
+    const chaves = new Set(JSON.stringify(cks[[...pontos][0]].dados).match(/rng:[a-zA-Z:]+/g));
+    for (const n of ['obra', 'mundo', ...M.SUBSISTEMAS_DECISAO.map((x) => 'sub:' + x), 'discurso', 'dialogo', 'focal', 'cascata', 'diretor']) expect(chaves.has('rng:' + n), n).toBe(true);
+    const hC = M.hashHistoria(fimC.nucleoAPI, { ate: N });
+    for (const p of [...pontos].sort((a, b) => a - b)) {
+      const it = M.gerarObra({ ...base, retomar: cks[p] }); const hs = []; let r; while (!(r = it.next()).done) hs.push(M.hashTexto(r.value.texto));
+      expect(hs, 'retomada no capítulo ' + p).toEqual(cont.slice(p));
+      expect(M.hashHistoria(r.value.nucleoAPI, { ate: N }), 'história, retomada no capítulo ' + p).toBe(hC);
+    }
+  }, 600000);
+});
