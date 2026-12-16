@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.60 · Descrição com finalidade (especificação mestra v6, incremento 60)
+
+- Toda frase de descrição traz `finalidade`; `G.descrever(amb, ctx, foco)` aceita `{ so: 'luz' | 'som' | 'objeto', n }`. Opções: `descricaoLivre`, `emocaoComOracao`, `importanciaRoteiro`, `percepcaoComFoco`.
+
 ## v4.59 · Inventário do viajante na geração (especificação mestra v6, incremento 59)
 
 - `frasesDeChegada` cita os pertences; a obra registra a posse na chegada e decide gestos com eles (`fonte: 'pertence do viajante'`).

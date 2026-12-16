@@ -6426,8 +6426,14 @@
       "estimativaComplexidade": 3
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-025 toda descrição tem finalidade narrativa registrada",
+          "data": "2026-12-16"
+        }
+      ],
       "id": "P01-BUG-025",
       "fase": "P01",
       "titulo": "Corrigir BUG-025: Descrições e ações sem finalidade",
@@ -6455,7 +6461,10 @@
       "riscos": [],
       "migracao": null,
       "rollback": "reverter o commit",
-      "estimativaComplexidade": 3
+      "estimativaComplexidade": 3,
+      "notas": [
+        "v4.60: finalidade decidida antes (atmosfera, mudança ambiental, estado emocional, importância do plantado, pista, contraste, tema, percepção), detalhe dirigido; recuo para percepção. A/B 48×8: nova −0,05, antiga −0,02, multi −0,03; 48×40: nova −0,09 (t=−1,1), antiga −0,11 (t=−1,6) — neutro. Cortar descrições sem finalidade piorava (−0,5); ficou documentado. Ações de prosa (gestos) seguem sem finalidade registrada."
+      ]
     },
     {
       "estado": "concluida",

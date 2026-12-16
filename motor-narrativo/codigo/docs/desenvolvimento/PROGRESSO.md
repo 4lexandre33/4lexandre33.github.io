@@ -2,6 +2,39 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 60 · 2026-12-16 · v4.60.0 · BUG-025 (toda descrição tem finalidade, decidida antes do texto)
+
+- **O defeito:** a descrição era sorteada do ambiente, sem finalidade (seção 78). Era enchimento.
+- **A correção:** antes de descrever, a cena decide a finalidade, pela ordem abaixo, e o detalhe segue a finalidade:
+  - **atmosfera:** a primeira da cena;
+  - **mudança ambiental:** a hora ou o clima mudaram desde a última descrição (detalhe de luz);
+  - **estado emocional:** o protagonista sente algo forte, uma vez por cena (detalhe de luz);
+  - **importância:** um objeto plantado que está na cena ("Os olhos pararam no X…" ou o próprio objeto);
+  - **pista:** cena de investigação com mistério aberto, um objeto da cena;
+  - **contraste:** a cena muda de tensa para calma, ou o inverso;
+  - **tema:** a cena tem assunto;
+  - **percepção:** o que o protagonista percebe do lugar.
+
+  Se o detalhe pedido não sai, recua para percepção, registrada como tal. `experimento.descricaoLivre` volta ao modo anterior: o texto da v4.59, hash `302d4e11…`.
+- **O que o A/B ensinou (mesmo avaliador, v4.59 × v4.60, 8 variantes):**
+  - cortar as descrições sem finalidade derrubava a nota (nova −0,47, antiga −0,56, multi −0,29, todos significativos), porque as medidas de faixa humana sentem falta delas (tamanho médio das frases, peso das 10 palavras mais usadas);
+  - descrever o objeto do roteiro como importante repetia moldes (diversidade −1,7); importância ficou só para o plantado;
+  - acrescentar uma oração emocional ("…e até isso parecia pesar") custava 0,6 ponto; ficou opcional (`emocaoComOracao`).
+
+  A versão adotada mantém o volume (20,3 descrições por capítulo, contra 20,2) e muda o critério de escolha.
+- **A/B final:**
+
+  | Teste | Resultado |
+  |---|---|
+  | 48 obras de 8 capítulos | nova −0,05 ± 0,12, antiga −0,02 ± 0,10, multi −0,03 ± 0,06; naturalidade −0,10 |
+  | 48 obras de 40 capítulos | nova −0,09 ± 0,08 (t=−1,1), antiga −0,11 ± 0,07 (t=−1,6); frases repetidas −0,03; tamanho +0,4% |
+
+  Neutro.
+- **Testes:** o adversarial do BUG-025 passou a `it`. Um teste novo confere que as finalidades são da lista da seção 78, que a primeira descrição de cada cena é de atmosfera ou de percepção, que há mais de três finalidades diferentes, e que o modo anterior não registrava finalidade.
+- **Fora do escopo:** o título do defeito também fala de "ações sem finalidade". O teste do critério cobre as descrições. As ações do mundo já vêm do roteiro da cena desde a v4.56; as de prosa (gestos) seguem sem finalidade registrada.
+
+**Texto do piloto:** novo hash `82f7d2e9…`.
+
 ## Incremento 59 · 2026-12-16 · v4.59.0 · BUG-022 (o inventário do viajante influencia a geração)
 
 - **O defeito:** `adaptarViajante` marcava o que o viajante trazia e o que deixava de funcionar no universo de destino, mas a obra não usava esse inventário. Nada aparecia no texto nem virava posse.

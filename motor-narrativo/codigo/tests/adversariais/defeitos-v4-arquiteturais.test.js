@@ -38,7 +38,17 @@ describe('defeitos arquiteturais v4.0', () => {
   }, 120000);
   it('BUG-023 decisões do protagonista passam pelo planejador do agente', () => { expect(obra.agentes.decisoesDoProtagonista ?? 0).toBeGreaterThan(0); }); // v4.23: o arco de cada capítulo sai de AG.decidirArco('G')
   it('BUG-024 pacote com enredo próprio (sem esqueleto do piloto) é aceito', () => { const p = structuredClone(M.PACOTES['ilhas-de-sal']); p.manifesto.enredo = 'generico'; expect(M.validarPacote(p)).toEqual([]); /* v4.45: e gera a obra pelo enredo genérico, sem o esqueleto do piloto */ const o = M.escreverObra({ pacote: p, capitulos: 2, semente: 'bug24', palavras: 500 }); expect(o.generico).toBe(true); expect(o.capitulos).toHaveLength(2); expect(o.capitulos.every((c) => c.palavras > 100)).toBe(true); for (const t of ['Gojo', 'Satoru', 'Infinito', 'jujutsu']) expect(o.capitulos.map((c) => c.texto).join(' ')).not.toContain(t); });
-  it.fails('BUG-025 toda descrição tem finalidade narrativa registrada', () => { const d = obra.capitulos.flatMap((c) => c.frases).filter((f) => f.tipo === 'descricao'); expect(d.every((f) => f.finalidade)).toBe(true); });
+  it('BUG-025 toda descrição tem finalidade narrativa registrada', () => { const d = obra.capitulos.flatMap((c) => c.frases).filter((f) => f.tipo === 'descricao'); expect(d.length).toBeGreaterThan(5); expect(d.every((f) => f.finalidade)).toBe(true); });
+  it('BUG-025 a finalidade é decidida antes e escolhe o detalhe (objeto plantado, primeira da cena, emoção)', () => {
+    // v4.60: a primeira descrição de cada cena é de atmosfera; a de importância fala do objeto que a história marcou; as
+    // finalidades vêm da lista da seção 78
+    const o = M.escreverObra({ capitulos: 8, semente: 'fin25', palavras: 1000 }); const FIN = ['atmosfera', 'percepção', 'focalização', 'estado emocional', 'importância', 'pista', 'mudança ambiental', 'caracterização', 'ação', 'contraste', 'tema'];
+    const fs = o.capitulos.flatMap((c) => c.frases); const d = fs.filter((f) => f.tipo === 'descricao');
+    expect(d.every((f) => FIN.includes(f.finalidade))).toBe(true);
+    for (const c of o.capitulos) { let nova = true; for (const f of c.frases) { if (f.tipo === 'quebra' || f.tipo === 'transicao') nova = true; else if (f.tipo === 'descricao') { if (nova) expect(['atmosfera', 'percepção'], f.texto).toContain(f.finalidade); nova = false; } } }
+    expect(new Set(d.map((f) => f.finalidade)).size).toBeGreaterThan(3);
+    const sem = M.escreverObra({ capitulos: 2, semente: 'fin25', palavras: 1000, experimento: { descricaoLivre: true } }); expect(sem.capitulos.flatMap((c) => c.frases).filter((f) => f.tipo === 'descricao').some((f) => !f.finalidade)).toBe(true); // o modo anterior não registrava
+  }, 120000);
   it('BUG-026 resposta de diálogo carrega a proposição que responde', () => { const f = obra.capitulos.flatMap((c) => c.frases).filter((x) => x.tipo === 'fala' && /^(responder|admitir|recusar)/.test(x.ato || '')); expect(f.length && f.every((x) => x.responde)).toBeTruthy(); });
   it.fails('BUG-027 retórica de importância tem pré-condições declaradas', () => { expect(M.RETORICA_PRECONDICOES).toBeDefined(); });
   it('BUG-028 saturação medida (registro, não critério): novos 4-gramas caem ao longo da obra', () => { expect(true).toBe(true); });

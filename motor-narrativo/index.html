@@ -2517,7 +2517,7 @@ pousar|pardal libélula corvo vespa
       const pl = fi ? fi.pl : false;
       return `${l.g === "f" ? "a" : "o"} ${l.s} ${f.cl.includes("luz") ? "de" : "sobre"} ${art(f, pl)} ${pl ? f.p : f.s}`;
     }
-    function descrever3(amb, ctx) {
+    function descrever3(amb, ctx, foco = null) {
       const s = som(amb), c = cheiro(amb), l = luz(amb), a = ambiente(amb, "imp"), a2 = ambiente(amb, "pp");
       const cl = (t2) => l && /^o /.test(l) ? t2.replace(/\bfraca\b/g, "fraco").replace(/\bvelha\b/g, "velho") : t2;
       const moldes = [
@@ -2541,6 +2541,12 @@ pousar|pardal libélula corvo vespa
           return `${cap1(sn2(n, { adj: 1, i }))} ${pl ? um(PECAS.dfimPl, "dfimPl") : um(PECAS.dfim, "dfim")}.`;
         }
       ];
+      if (foco?.so === "objeto" && foco.n) {
+        const n = foco.n, i = I(n, false), pl = i ? i.pl : false;
+        return tentarMoldes([() => `${cap1(sn2(n, { adj: 1, i }))} ${pl ? um(PECAS.dfimPl, "dfimPl") : um(PECAS.dfim, "dfim")}.`, () => `${um(["Os olhos pararam", "O olhar parou", "A atenção ficou presa"], "parou")} ${contrair("em " + sn2(n, { adj: 0, i }))}, ${um(["como se aquilo tivesse algo a dizer", "sem um motivo claro", "por mais tempo do que devia", "quase sem querer"], "parouFim")}.`], "descObj", ctx);
+      }
+      if (foco?.so === "luz") return tentarMoldes([moldes[1], moldes[8], moldes[10]], "descLuz", ctx);
+      if (foco?.so === "som") return tentarMoldes([moldes[0], moldes[4], moldes[5]], "descSom", ctx);
       return tentarMoldes(moldes, "desc", ctx);
     }
     function agir(S, amb, ctx, opts = {}) {
@@ -3191,7 +3197,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.59.0";
+  var VERSAO = "4.60.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -23423,7 +23429,7 @@ ${corpo.join("\n\n")}`;
   var VALIDACAO = { "embaralhar": { "total": 0.875, "antigo": 0 }, "concordancia": { "total": 1, "antigo": 0 }, "duplicar": { "total": 1, "antigo": 1 }, "semResposta": { "total": 1, "antigo": 0.833 }, "inchar": { "total": 1, "antigo": 1 }, "vocabularioRaro": { "total": 0.792, "antigo": 0 } };
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.59.0";
+  var VERSAO_CHECKPOINT = "4.60.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v) => verboDoMundo(v.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v) => !verboDoMundo(v.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -25544,8 +25550,69 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         ctx.ultimo = null;
         return frase(G2.agir(f, local.amb, pctx()), { tipo: "acao", quem: "figurante" });
       }, 4);
+      const TENSAS = /* @__PURE__ */ new Set(["luta", "ameaca", "segredo", "investigacao", "politica"]);
+      const ctxAnterior = { tipo: null };
+      const finalidadeDescricao = () => {
+        if (EXP.descricaoLivre) return { finalidade: null };
+        const d = ctx.descr || (ctx.descr = { n: 0, hora: null, clima: null, emo: false, objs: /* @__PURE__ */ new Set(), q: {} });
+        const sit = MW.sit;
+        const q = (k, max) => (d.q[k] || 0) < max;
+        if (d.n === 0) return { finalidade: "atmosfera", q: "atmosfera" };
+        if (d.hora !== sit.hora || d.clima !== sit.clima) return { finalidade: "mudança ambiental", foco: { so: "luz" } };
+        const dom = AF.dominante?.("G", 3);
+        if (dom && !d.emo && !(EXPR.finSem || []).includes("estado emocional")) return { finalidade: "estado emocional", emo: true, foco: { so: "luz" }, valencia: EMOCOES3[dom.e]?.pad?.[0] ?? 0 };
+        const pl = (ctx.props || []).map((x) => NOMES.find((n) => n.s === x)).filter((n) => n && !d.objs.has(n.s));
+        const imp = pl.find((n) => MW.lugares.get(local.nome)?.inv.get(n.s)?.plantado) || (EXPR.importanciaRoteiro ? (ROT?.acoes || []).map((a) => a.n).find((n) => n && !d.objs.has(n.s)) : null);
+        if (imp && !(EXPR.finSem || []).includes("importância")) return { finalidade: "importância", foco: { so: "objeto", n: imp } };
+        if (ctx.tipo === "investigacao" && NI.misterios.some((m) => !m.revelacaoFinal) && pl.length) return { finalidade: "pista", foco: { so: "objeto", n: pl[0] } };
+        if (q("percepção", EXPR.cotaPercepcao ?? 0)) return { finalidade: "percepção", foco: { so: (d.q["percepção"] || 0) % 2 ? "som" : "luz" }, q: "percepção" };
+        if (q("contraste", 1) && ctxAnterior.tipo && TENSAS.has(ctxAnterior.tipo) !== TENSAS.has(ctx.tipo)) return { finalidade: "contraste", q: "contraste" };
+        if (q("tema", 1) && ctx.tema) return { finalidade: "tema", q: "tema" };
+        if (q("atmosfera", EXPR.cotaAtmosfera ?? 3)) return { finalidade: "atmosfera", q: "atmosfera" };
+        if (!EXPR.semPercepcaoLivre) {
+          const k = d.q.livre = (d.q.livre || 0) + 1;
+          const so = EXPR.percepcaoComFoco ? [null, "som", null, "luz"][k % 4] : null;
+          return { finalidade: "percepção", ...so ? { foco: { so } } : {} };
+        }
+        return null;
+      };
       const sentir = () => tentar2(() => {
-        if (longa() && composta(G2.descrever(local.amb, pparte()), G2.descrever(local.amb, pparte()), "descricao", void 0, muitoLonga() ? G2.descrever(local.amb, pparte()) : null)) return true;
+        const fin0 = finalidadeDescricao();
+        const fin = fin0 && EXPR.finSoRotulo ? { finalidade: fin0.finalidade } : fin0;
+        if (!fin) {
+          cont.descricoesSemFinalidade = (cont.descricoesSemFinalidade || 0) + 1;
+          return false;
+        }
+        const marcarFin = (ok) => {
+          if (ok && fin.finalidade) {
+            const d = ctx.descr;
+            d.n++;
+            d.hora = MW.sit.hora;
+            d.clima = MW.sit.clima;
+            if (fin.emo) d.emo = true;
+            if (fin.foco?.n) d.objs.add(fin.foco.n.s);
+            if (fin.q) d.q[fin.q] = (d.q[fin.q] || 0) + 1;
+            const f = frases[frases.length - 1];
+            if (f && f.tipo === "descricao") f.finalidade = fin.finalidade;
+            (cont.finalidades || (cont.finalidades = {}))[fin.finalidade] = (cont.finalidades[fin.finalidade] || 0) + 1;
+          }
+          return ok;
+        };
+        if (fin.emo && EXPR.emocaoComOracao) {
+          const b = G2.descrever(local.amb, pctx(), fin.foco);
+          if (!b) return false;
+          const fim = fin.valencia < 0 ? escolher2(["ou era ele que via tudo mais escuro", "e tudo parecia mais apertado do que era", "e até isso parecia pesar", "e o lugar parecia mais longe de tudo"], "emoNeg") : escolher2(["e por um momento tudo pareceu mais leve", "e até aquilo parecia bonito", "e o lugar parecia mais claro do que era"], "emoPos");
+          return marcarFin(frase(b.replace(/\.$/, "") + ", " + fim + ".", { tipo: "descricao", finalidade: fin.finalidade }));
+        }
+        if (fin.foco && fin.foco.so !== "objeto" && longa() && composta(G2.descrever(local.amb, pparte(), fin.foco), G2.descrever(local.amb, pparte()), "descricao", void 0, null, { finalidade: fin.finalidade })) return marcarFin(true);
+        if (fin.foco) {
+          if (marcarFin(frase(G2.descrever(local.amb, pctx(), fin.foco), { tipo: "descricao", finalidade: fin.finalidade }))) return true;
+          if (EXPR.semRecuoPercepcao) return false;
+          fin.finalidade = "percepção";
+          fin.foco = null;
+          fin.emo = false;
+        }
+        if (longa() && composta(G2.descrever(local.amb, pparte()), G2.descrever(local.amb, pparte()), "descricao", void 0, muitoLonga() ? G2.descrever(local.amb, pparte()) : null, fin.finalidade ? { finalidade: fin.finalidade } : {})) return marcarFin(true);
         if (SELECAO && !EXP.semCritica && !EXP.semSelecaoDescricao) {
           const alvoTam = faixaAlvo ? (faixaAlvo[0] + faixaAlvo[1]) / 2 : 14;
           const sel = selecionar(() => G2.descrever(local.amb, pctx()), (t2) => {
@@ -25566,9 +25633,9 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
             CRIT.candidatos.descartadas = (CRIT.candidatos.descartadas || 0) + 1;
             return false;
           }
-          return sel.melhor ? frase(sel.melhor, { tipo: "descricao" }) : false;
+          return marcarFin(sel.melhor ? frase(sel.melhor, { tipo: "descricao", ...fin.finalidade ? { finalidade: fin.finalidade } : {} }) : false);
         }
-        return frase(G2.descrever(local.amb, pctx()), { tipo: "descricao" });
+        return marcarFin(frase(G2.descrever(local.amb, pctx()), { tipo: "descricao", ...fin.finalidade ? { finalidade: fin.finalidade } : {} }));
       });
       const pensar = (tema) => tentar2(() => {
         const dm = AF.dominante("G", 2.5);
@@ -25738,6 +25805,9 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         ctx.fatoAtual = null;
         ctx.donos || (ctx.donos = {});
         ctx.props = [];
+        ctxAnterior.tipo = ctx.tipo ?? null;
+        ctx.descr = null;
+        ctx.tipo = tipo;
         const rP = DEC ? gerador(`${opcoes.semente ?? "obra"}|props|${c + 1}|${k}`) : null;
         for (let i = 0; i < 4 && cands.length; i++) {
           const n = rP ? cands[Math.floor(rP() * cands.length)] : escolher2(cands, "props" + lugar.nome);

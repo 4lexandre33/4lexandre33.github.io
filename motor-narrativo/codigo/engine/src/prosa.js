@@ -774,7 +774,8 @@ export function criarProsa(rnd, escolher, hooks = {}) {
   }
 
   // ── frases de descrição do lugar (5 sentidos), com moldes variados
-  function descrever(amb, ctx) {
+  // v4.60 · BUG-025: foco = { so: 'luz' | 'som' | 'objeto', n } restringe os moldes ao detalhe que a finalidade pede
+  function descrever(amb, ctx, foco = null) {
     const s = som(amb), c = cheiro(amb), l = luz(amb), a = ambiente(amb, 'imp'), a2 = ambiente(amb, 'pp');
     // v2.6 · 4.3: o fim da frase concorda com o gênero da luz ("o reflexo ficou mais fraco", não "mais fraca")
     const cl = (t) => (l && /^o /.test(l) ? t.replace(/\bfraca\b/g, 'fraco').replace(/\bvelha\b/g, 'velho') : t);
@@ -793,6 +794,9 @@ export function criarProsa(rnd, escolher, hooks = {}) {
       () => a && `Lá fora, ${a}; ${um(PECAS.amfim, 'amfim')}.`,
       () => { const n = um(nomesDe(amb, ['fixo', 'nat']), 'desc'); if (!n) return null; const i = I(n, false); const pl = i ? i.pl : false; return `${cap1(sn(n, { adj: 1, i }))} ${pl ? um(PECAS.dfimPl, 'dfimPl') : um(PECAS.dfim, 'dfim')}.`; },
     ];
+    if (foco?.so === 'objeto' && foco.n) { const n = foco.n, i = I(n, false), pl = i ? i.pl : false; return tentarMoldes([() => `${cap1(sn(n, { adj: 1, i }))} ${pl ? um(PECAS.dfimPl, 'dfimPl') : um(PECAS.dfim, 'dfim')}.`, () => `${um(['Os olhos pararam', 'O olhar parou', 'A atenção ficou presa'], 'parou')} ${contrair('em ' + sn(n, { adj: 0, i }))}, ${um(['como se aquilo tivesse algo a dizer', 'sem um motivo claro', 'por mais tempo do que devia', 'quase sem querer'], 'parouFim')}.`], 'descObj', ctx); }
+    if (foco?.so === 'luz') return tentarMoldes([moldes[1], moldes[8], moldes[10]], 'descLuz', ctx);
+    if (foco?.so === 'som') return tentarMoldes([moldes[0], moldes[4], moldes[5]], 'descSom', ctx);
     return tentarMoldes(moldes, 'desc', ctx);
   }
 

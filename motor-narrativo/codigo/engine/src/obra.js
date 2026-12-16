@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.59.0';
+export const VERSAO_CHECKPOINT = '4.60.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -1167,16 +1167,48 @@ export function* gerarObra(opcoes = {}) {
       meta = fim; encher(() => { rnd() < 0.6 ? acao(id) : sentir(); }, 20);
     };
     const figurante = () => tentar(() => { const f = figuranteDe(escolher(FIGURANTES[local.amb[0]] || ['alguém'], 'fig' + local.amb[0])); G.definirPosse(ctx.donos, f); ctx.ultimo = null; return frase(G.agir(f, local.amb, pctx()), { tipo: 'acao', quem: 'figurante' }); }, 4);
+    // v4.60 · BUG-025: a descrição tem finalidade decidida antes do texto (seção 78), e o detalhe segue a finalidade; sem
+    // finalidade, a cena não descreve (experimento.descricaoLivre volta ao modo anterior)
+    const TENSAS = new Set(['luta', 'ameaca', 'segredo', 'investigacao', 'politica']); const ctxAnterior = { tipo: null };
+    const finalidadeDescricao = () => {
+      if (EXP.descricaoLivre) return { finalidade: null };
+      const d = (ctx.descr ||= { n: 0, hora: null, clima: null, emo: false, objs: new Set(), q: {} }); const sit = MW.sit; const q = (k, max) => (d.q[k] || 0) < max;
+      if (d.n === 0) return { finalidade: 'atmosfera', q: 'atmosfera' };
+      if (d.hora !== sit.hora || d.clima !== sit.clima) return { finalidade: 'mudança ambiental', foco: { so: 'luz' } };
+      const dom = AF.dominante?.('G', 3); if (dom && !d.emo && !(EXPR.finSem || []).includes('estado emocional')) return { finalidade: 'estado emocional', emo: true, foco: { so: 'luz' }, valencia: EMOCOES[dom.e]?.pad?.[0] ?? 0 };
+      const pl = (ctx.props || []).map((x) => NOMES_PROSA.find((n) => n.s === x)).filter((n) => n && !d.objs.has(n.s));
+      const imp = pl.find((n) => MW.lugares.get(local.nome)?.inv.get(n.s)?.plantado) || (EXPR.importanciaRoteiro ? (ROT?.acoes || []).map((a) => a.n).find((n) => n && !d.objs.has(n.s)) : null); /* v4.60: importância é do que a história marcou (plantado); o objeto do roteiro já aparece na ação */
+      if (imp && !(EXPR.finSem || []).includes('importância')) return { finalidade: 'importância', foco: { so: 'objeto', n: imp } };
+      if (ctx.tipo === 'investigacao' && NI.misterios.some((m) => !m.revelacaoFinal) && pl.length) return { finalidade: 'pista', foco: { so: 'objeto', n: pl[0] } };
+      // as de cota: percepção (o que o protagonista ouve ou sente, alternando), contraste (a cena muda de clima em relação à
+      // anterior), tema (o detalhe que acompanha o assunto da cena), atmosfera (um respiro no meio da cena)
+      if (q('percepção', EXPR.cotaPercepcao ?? 0)) return { finalidade: 'percepção', foco: { so: (d.q['percepção'] || 0) % 2 ? 'som' : 'luz' }, q: 'percepção' };
+      if (q('contraste', 1) && ctxAnterior.tipo && (TENSAS.has(ctxAnterior.tipo) !== TENSAS.has(ctx.tipo))) return { finalidade: 'contraste', q: 'contraste' };
+      if (q('tema', 1) && ctx.tema) return { finalidade: 'tema', q: 'tema' };
+      if (q('atmosfera', EXPR.cotaAtmosfera ?? 3)) return { finalidade: 'atmosfera', q: 'atmosfera' };
+      if (!EXPR.semPercepcaoLivre) { const k = d.q.livre = (d.q.livre || 0) + 1; const so = EXPR.percepcaoComFoco ? [null, 'som', null, 'luz'][k % 4] : null; return { finalidade: 'percepção', ...(so ? { foco: { so } } : {}) }; } // o que o protagonista percebe do lugar (seção 78: percepção e focalização), alternando o sentido
+      return null;
+    };
     const sentir = () => tentar(() => {
-      if (longa() && composta(G.descrever(local.amb, pparte()), G.descrever(local.amb, pparte()), 'descricao', undefined, muitoLonga() ? G.descrever(local.amb, pparte()) : null)) return true;
+      const fin0 = finalidadeDescricao(); const fin = fin0 && EXPR.finSoRotulo ? { finalidade: fin0.finalidade } : fin0; if (!fin) { cont.descricoesSemFinalidade = (cont.descricoesSemFinalidade || 0) + 1; return false; }
+      const marcarFin = (ok) => { if (ok && fin.finalidade) { const d = ctx.descr; d.n++; d.hora = MW.sit.hora; d.clima = MW.sit.clima; if (fin.emo) d.emo = true; if (fin.foco?.n) d.objs.add(fin.foco.n.s); if (fin.q) d.q[fin.q] = (d.q[fin.q] || 0) + 1; const f = frases[frases.length - 1]; if (f && f.tipo === 'descricao') f.finalidade = fin.finalidade; (cont.finalidades ||= {})[fin.finalidade] = (cont.finalidades[fin.finalidade] || 0) + 1; } return ok; };
+      if (fin.emo && EXPR.emocaoComOracao) { // (opcional: no A/B, a oração acrescentada piorou) o lugar visto pela emoção: o detalhe de luz, e o que ele parece a quem sente
+        const b = G.descrever(local.amb, pctx(), fin.foco); if (!b) return false;
+        const fim = fin.valencia < 0 ? escolher(['ou era ele que via tudo mais escuro', 'e tudo parecia mais apertado do que era', 'e até isso parecia pesar', 'e o lugar parecia mais longe de tudo'], 'emoNeg') : escolher(['e por um momento tudo pareceu mais leve', 'e até aquilo parecia bonito', 'e o lugar parecia mais claro do que era'], 'emoPos');
+        return marcarFin(frase(b.replace(/\.$/, '') + ', ' + fim + '.', { tipo: 'descricao', finalidade: fin.finalidade }));
+      }
+      if (fin.foco && fin.foco.so !== 'objeto' && longa() && composta(G.descrever(local.amb, pparte(), fin.foco), G.descrever(local.amb, pparte()), 'descricao', undefined, null, { finalidade: fin.finalidade })) return marcarFin(true); // a finalidade abre a frase; o resto do lugar a acompanha
+      if (fin.foco) { if (marcarFin(frase(G.descrever(local.amb, pctx(), fin.foco), { tipo: 'descricao', finalidade: fin.finalidade }))) return true;
+        if (EXPR.semRecuoPercepcao) return false; fin.finalidade = 'percepção'; fin.foco = null; fin.emo = false; } // v4.60: o detalhe pedido não saiu — fica a percepção do lugar (registrada como tal)
+      if (longa() && composta(G.descrever(local.amb, pparte()), G.descrever(local.amb, pparte()), 'descricao', undefined, muitoLonga() ? G.descrever(local.amb, pparte()) : null, fin.finalidade ? { finalidade: fin.finalidade } : {})) return marcarFin(true);
       if (SELECAO && !EXP.semCritica && !EXP.semSelecaoDescricao) { // Fase 7 (opcional, desligada por padrão: no A/B não melhorou): alguns candidatos, escolhido primeiro pelo sentido (assinatura nova), depois pela forma
         const alvoTam = faixaAlvo ? (faixaAlvo[0] + faixaAlvo[1]) / 2 : 14;
         const sel = selecionar(() => G.descrever(local.amb, pctx()), (t) => { const w = toks(t); let sc = 0; const a = assinaturaSem(t, { tipo: 'descricao' }); if (a && DIV.contem(a)) sc -= 3; for (let i = 0; i + 3 <= w.length; i++) sc -= 0.5 * (vistos3.get(w.slice(i, i + 3).join(' ')) || 0); sc -= (comecos.get(w.slice(0, 2).join(' ')) || 0); sc -= Math.abs(w.length - alvoTam) / 6; return sc; }, { complexidade: longa() ? 0.5 : 0.2, min: 2, max: Math.min(6, LIM.candidatos) });
         if (sel.gerados) { CRIT.candidatos.decisoes++; CRIT.candidatos.gerados += sel.gerados; }
         if (sel.melhor && sel.nota < -2.5) { CRIT.candidatos.descartadas = (CRIT.candidatos.descartadas || 0) + 1; return false; } // nenhum candidato acrescenta: melhor não descrever
-        return sel.melhor ? frase(sel.melhor, { tipo: 'descricao' }) : false;
+        return marcarFin(sel.melhor ? frase(sel.melhor, { tipo: 'descricao', ...(fin.finalidade ? { finalidade: fin.finalidade } : {}) }) : false);
       }
-      return frase(G.descrever(local.amb, pctx()), { tipo: 'descricao' });
+      return marcarFin(frase(G.descrever(local.amb, pctx()), { tipo: 'descricao', ...(fin.finalidade ? { finalidade: fin.finalidade } : {}) }));
     });
     const pensar = (tema) => tentar(() => {
       const dm = AF.dominante('G', 2.5);
@@ -1268,7 +1300,7 @@ export function* gerarObra(opcoes = {}) {
       // objetos da cena: 3 a 4 coisas do inventário do lugar que vão voltar ao longo dela
       if (DEC) MW.definirDecisao(true, null);
       const cands = G.nomesDe(lugar.amb, ['peq', 'fixo', 'nat']).filter((n) => EXP.propsLivres || DEC || (MW.lugares.get(lugar.nome)?.inv.has(n.s) || !!MW.lugares.get(lugar.nome)?.frioInv?.ordem.includes(n.s)));
-      ctx.fatoAtual = null; ctx.donos ||= {}; ctx.props = []; const rP = DEC ? gerador(`${opcoes.semente ?? 'obra'}|props|${c + 1}|${k}`) : null; for (let i = 0; i < 4 && cands.length; i++) { const n = rP ? cands[Math.floor(rP() * cands.length)] : escolher(cands, 'props' + lugar.nome); if (!ctx.props.includes(n.s)) ctx.props.push(n.s); } if (rP) { const pl = cands.filter((n) => { const i0 = MW.lugares.get(lugar.nome)?.inv.get(n.s); return i0?.plantado && !i0.colhido && !i0.estado?.sumiu; }); if (pl.length && rP() < 0.5) { const n = pl[Math.floor(rP() * pl.length)]; if (!ctx.props.includes(n.s)) ctx.props[ctx.props.length ? ctx.props.length - 1 : 0] = n.s; } } /* v4.56: o objeto plantado volta à cena por decisão (e pode ser colhido) */
+      ctx.fatoAtual = null; ctx.donos ||= {}; ctx.props = []; ctxAnterior.tipo = ctx.tipo ?? null; ctx.descr = null; ctx.tipo = tipo; /* v4.60: finalidade das descrições é por cena */ const rP = DEC ? gerador(`${opcoes.semente ?? 'obra'}|props|${c + 1}|${k}`) : null; for (let i = 0; i < 4 && cands.length; i++) { const n = rP ? cands[Math.floor(rP() * cands.length)] : escolher(cands, 'props' + lugar.nome); if (!ctx.props.includes(n.s)) ctx.props.push(n.s); } if (rP) { const pl = cands.filter((n) => { const i0 = MW.lugares.get(lugar.nome)?.inv.get(n.s); return i0?.plantado && !i0.colhido && !i0.estado?.sumiu; }); if (pl.length && rP() < 0.5) { const n = pl[Math.floor(rP() * pl.length)]; if (!ctx.props.includes(n.s)) ctx.props[ctx.props.length ? ctx.props.length - 1 : 0] = n.s; } } /* v4.56: o objeto plantado volta à cena por decisão (e pode ser colhido) */
       if (DEC) { RNGS.mundo.estadoRng = hashSem(`${opcoes.semente ?? 'obra'}|mundo|${c + 1}|${k}`); for (const s0 of ctx.props) { const n0 = cands.find((x) => x.s === s0); if (n0) G.instancia(n0, false); } MW.definirDecisao(true, ctx.props); ROT = montarRoteiro(c, k, tipo, lugar, ctx.props); for (const a of ROT.acoes) MW.usoDecidido?.(G.instancia(a.n, false)); PAUTA = null; }
       ctx.topico = null;
       // T2/T3: a transição sai do relógio (nunca volta no tempo sem dizer que o dia virou); viajar longe gasta tempo
