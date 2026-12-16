@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-15 · v4.45.0 · Especificação mestra v6, incremento 45 (universo sem o piloto)
+
+Um universo novo já não precisa copiar a estrutura da história de teste. Antes, todo pacote tinha de declarar os sete papéis do piloto (protagonista, mentor, dois aliados, dois antagonistas e um figurante) e os mesmos tipos de lugar. Agora existe um enredo genérico: basta uma protagonista, alguns lugares e, se quiser, objetos com pistas. O motor monta a história por funções de cena, como apresentar, investigar, revelar, confrontar e resolver, e cada frase continua amarrada a um acontecimento real. A prosa desse modo ainda é simples, bem abaixo da do piloto. A obra do piloto não mudou.
+
 ## 2026-12-15 · v4.44.0 · Especificação mestra v6, incremento 44 (o acontecimento vem antes da frase)
 
 A partir desta versão, a história é escrita na ordem certa: primeiro o motor decide o que acontece e confere se pode acontecer, e só depois escreve a frase que conta. Isso já existia como experimento, mas deixava os textos longos mais repetitivos. Ao investigar, achei a causa: numa frase com duas ações, a segunda repetia a primeira. Com a correção, a qualidade medida empatou ou melhorou levemente, e o novo modo virou o padrão. Junto vieram duas correções de bastidor: uma tentativa de frase descartada deixava rastro, e a retomada de uma obra salva podia trocar o nome de um personagem por "alguém". O texto da obra muda nesta versão.

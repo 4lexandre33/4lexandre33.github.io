@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      4.44.0
+// @version      4.45.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -851,7 +851,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.44.0";
+  var VERSAO = "4.45.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -9133,7 +9133,7 @@ N11.extincao 0.5: sumir desaparecer
     const E2 = [];
     const err = (arquivo, caminho, mensagem) => E2.push({ arquivo, caminho, mensagem });
     if (!p || typeof p !== "object") return [{ arquivo: "-", caminho: "-", mensagem: "o pacote precisa ser um objeto com um campo por arquivo (manifesto, personagens, lugares…)" }];
-    for (const a of ["manifesto", "personagens", "lugares", "poderes", "regras", "vocabulario"]) if (p[a] == null) err(a + ".json", "-", `arquivo obrigatório ausente: ${a}.json`);
+    for (const a of ["manifesto", "personagens", "lugares", "poderes", "regras", "vocabulario"]) if (p[a] == null && !(p.manifesto?.enredo === "generico" && ["poderes", "vocabulario"].includes(a))) err(a + ".json", "-", `arquivo obrigatório ausente: ${a}.json`);
     if (p.acoes != null) {
       const { operadores, realizacoes } = acoesDoPacote(p);
       operadores.forEach((o, k) => {
@@ -9158,7 +9158,8 @@ N11.extincao 0.5: sumir desaparecer
     if (!ehTexto(m.nome)) err("manifesto.json", "nome", "nome obrigatório (como o universo aparece para o leitor)");
     if (!/^\d+\.\d+\.\d+$/.test(m.versao || "")) err("manifesto.json", "versao", "versão no formato 1.0.0");
     if (m.formato !== VERSAO_FORMATO_PACOTE) err("manifesto.json", "formato", `formato de pacote esperado: ${VERSAO_FORMATO_PACOTE}`);
-    if (!["piloto"].includes(m.enredo)) err("manifesto.json", "enredo", 'enredo suportado nesta versão: "piloto" (esqueleto do piloto com o vocabulário do pacote)');
+    if (!["piloto", "generico"].includes(m.enredo)) err("manifesto.json", "enredo", 'enredo suportado: "piloto" (esqueleto do piloto com o vocabulário do pacote) ou "generico" (enredo por funções de cena, sem papéis fixos)');
+    const GEN = m.enredo === "generico";
     if (!ehTexto(m.energia)) err("manifesto.json", "energia", 'nome da energia do universo (ex.: "energia amaldiçoada", "mana")');
     const elenco = Array.isArray(p.personagens) ? p.personagens : [];
     if (!Array.isArray(p.personagens)) err("personagens.json", "-", "personagens.json deve ser uma lista");
@@ -9175,6 +9176,7 @@ N11.extincao 0.5: sumir desaparecer
       if (!listaDeTextos(x.metas)) err("personagens.json", c + ".metas", "pelo menos uma meta");
       if (!ehTexto(x.voz)) err("personagens.json", c + ".voz", "voz obrigatória (debochado, severo, seco, calmo, frio, formal…)");
     });
+    if (GEN && !elenco.some((x) => x.papel === "protagonista")) err("personagens.json", "-", 'o enredo "generico" precisa de pelo menos um personagem com papel "protagonista"');
     if (m.enredo === "piloto") for (const [id, [papel, g]] of Object.entries(PAPEIS_PILOTO)) {
       const x = elenco.find((y) => y.id === id);
       if (!x) err("personagens.json", id, `o enredo "piloto" precisa do papel ${id} (${papel}, gênero ${g})`);
@@ -9190,12 +9192,13 @@ N11.extincao 0.5: sumir desaparecer
       const c = `[${i}]`;
       if (!ehTexto(l.nome)) err("lugares.json", c + ".nome", "lugar sem nome");
       nomesL.add(l.nome);
-      if (!Array.isArray(l.amb) || !l.amb.length || l.amb.some((a) => !AMBIENTES.includes(a))) err("lugares.json", c + ".amb", `ambiente entre: ${AMBIENTES.join(", ")}`);
+      if (!Array.isArray(l.amb) || !l.amb.length || l.amb.some((a) => !(GEN ? ehTexto(a) : AMBIENTES.includes(a)))) err("lugares.json", c + ".amb", `ambiente entre: ${AMBIENTES.join(", ")}`);
       for (const k of ["som", "cheiro", "luz", "tato"]) if (!listaDeTextos(l[k])) err("lugares.json", `${c}.${k}`, `lugar "${l.nome}" sem ${k} (lista de frases curtas)`);
     });
     for (const a of AMBIENTES) if (!lugares.some((l) => l.amb?.includes(a)) && m.enredo === "piloto") err("lugares.json", "-", `o enredo "piloto" usa um lugar de ambiente "${a}"`);
     const pod = p.poderes || {};
-    if (!pod.tecnicas || typeof pod.tecnicas !== "object") err("poderes.json", "tecnicas", 'tecnicas: objeto com uma lista por id de personagem (e "inimigo")');
+    if (GEN && p.poderes == null) {
+    } else if (!pod.tecnicas || typeof pod.tecnicas !== "object") err("poderes.json", "tecnicas", 'tecnicas: objeto com uma lista por id de personagem (e "inimigo")');
     else for (const [k, ts] of Object.entries(pod.tecnicas)) (ts || []).forEach((t, i) => {
       if (!ehTexto(t.nome) || !ehTexto(t.efeito) || !["ataque", "defesa", "percepcao", "cura", "movimento"].includes(t.tipo) || typeof t.custo !== "number") err("poderes.json", `tecnicas.${k}[${i}]`, "técnica precisa de nome, tipo (ataque, defesa, percepcao, cura, movimento), custo numérico e efeito");
       if (t.sistema && !ehTexto(t.sistema)) err("poderes.json", `tecnicas.${k}[${i}].sistema`, "sistema deve ser texto");
@@ -9205,15 +9208,16 @@ N11.extincao 0.5: sumir desaparecer
       for (const t of ["defesa", "percepcao"]) if (!g.some((x) => x.tipo === t)) err("poderes.json", "tecnicas.G", `o enredo "piloto" precisa de uma técnica de ${t} do protagonista`);
       if (!(pod.tecnicas.inimigo || []).length) err("poderes.json", "tecnicas.inimigo", "técnicas do inimigo genérico");
     }
-    if (!listaDeTextos(pod.inimigoGenerico)) err("poderes.json", "inimigoGenerico", 'lista de nomes do inimigo genérico ("a criatura"…)');
+    if (!GEN && !listaDeTextos(pod.inimigoGenerico)) err("poderes.json", "inimigoGenerico", 'lista de nomes do inimigo genérico ("a criatura"…)');
     const r = p.regras || {};
     for (const e of EIXOS_REGRAS) if (r[e] == null) err("regras.json", e, `regra ausente: ${e} (objeto com "tipo" e, se quiser, "tags")`);
     else if (!ehTexto(r[e].tipo)) err("regras.json", e + ".tipo", `regras.${e}.tipo deve ser texto (ex.: "energia interior")`);
     const v = p.vocabulario || {};
     if (v.termos && typeof v.termos !== "object") err("vocabulario.json", "termos", 'termos: objeto termo-do-piloto → { "t": termo, "g": "m"|"f" }');
     for (const [k, x] of Object.entries(v.termos || {})) if (!ehTexto(x?.t) || x.g && !["m", "f"].includes(x.g)) err("vocabulario.json", `termos["${k}"]`, 'cada termo precisa de "t" (texto) e, se mudar o gênero, "g"');
-    if (!v.figurantes || AMBIENTES.some((a) => !listaDeTextos(v.figurantes[a]))) err("vocabulario.json", "figurantes", `figurantes por ambiente (${AMBIENTES.join(", ")})`);
-    if (!v.lugaresPorCena) err("vocabulario.json", "lugaresPorCena", `lugares por tipo de cena (${TIPOS_CENA_LUGAR.join(", ")})`);
+    if (!GEN && (!v.figurantes || AMBIENTES.some((a) => !listaDeTextos(v.figurantes[a])))) err("vocabulario.json", "figurantes", `figurantes por ambiente (${AMBIENTES.join(", ")})`);
+    if (GEN && !v.lugaresPorCena) {
+    } else if (!v.lugaresPorCena) err("vocabulario.json", "lugaresPorCena", `lugares por tipo de cena (${TIPOS_CENA_LUGAR.join(", ")})`);
     else for (const t of TIPOS_CENA_LUGAR) {
       const l = v.lugaresPorCena[t];
       if (!listaDeTextos(l)) err("vocabulario.json", `lugaresPorCena.${t}`, `lista de lugares para cenas de ${t}`);
@@ -9237,7 +9241,7 @@ N11.extincao 0.5: sumir desaparecer
   function carregarPacote(p) {
     const erros = validarPacote(p);
     if (erros.length) throw new PacoteInvalido(p?.manifesto?.id || "?", erros);
-    const m = p.manifesto, v = p.vocabulario;
+    const m = p.manifesto, v = p.vocabulario || {};
     return {
       id: m.id,
       nome: m.nome,
@@ -9245,8 +9249,8 @@ N11.extincao 0.5: sumir desaparecer
       enredo: m.enredo,
       energia: m.energia,
       descricao: m.descricao || "",
-      inimigoGenerico: p.poderes.inimigoGenerico,
-      tecnicas: p.poderes.tecnicas,
+      inimigoGenerico: p.poderes?.inimigoGenerico ?? [],
+      tecnicas: p.poderes?.tecnicas ?? {},
       lugares: p.lugares,
       elenco: p.personagens,
       figurantes: v.figurantes,

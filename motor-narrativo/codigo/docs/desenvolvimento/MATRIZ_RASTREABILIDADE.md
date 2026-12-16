@@ -167,7 +167,7 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-BUG-021 | Vazamento epistemológico por presença | P01-BUG-021 | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-021 presença não é percepção |
 | REQ-BUG-022 | Inventário multiversal não influencia geração | P01-BUG-022 | pendente | não | — |
 | REQ-BUG-023 | Protagonista fora da autoridade do GOAP | P01-BUG-023 | concluida | sim | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-023 decisões do protagonista passam pelo planejador do agente; tests/integracao/protagonista-deliberacao.test.js › numa obra, cada capítulo depois do piloto e cada cena passam pelo deliberador; a retomada é idêntica; tests/integracao/protagonista-deliberacao.test.js › o arco escolhido segue a urgência, mas os traços do protagonista desempatam |
-| REQ-BUG-024 | Universos dependentes do piloto | P01-BUG-024 | pendente | não | — |
+| REQ-BUG-024 | Universos dependentes do piloto | P01-BUG-024 | concluida | sim | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-024 pacote com enredo próprio (sem esqueleto do piloto) é aceito |
 | REQ-BUG-025 | Descrições e ações sem finalidade | P01-BUG-025 | pendente | não | — |
 | REQ-BUG-026 | Diálogos sem correspondência proposicional | P01-BUG-026 | pendente | não | — |
 | REQ-BUG-027 | Retórica de importância sem acontecimento | P01-BUG-027 | pendente | não | — |

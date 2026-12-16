@@ -3175,7 +3175,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.44.0";
+  var VERSAO = "4.45.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -18496,7 +18496,7 @@ N11.extincao 0.5: sumir desaparecer
     const ciclo = [0, 0.12, 0.22, -0.18][(cap6 - 1) % 4];
     return Math.max(0.1, Math.min(0.95, 0.32 + 0.38 * x + ciclo + (x > 0.9 ? 0.15 : 0)));
   }
-  function pontuarSequencia(seq, { central = null, n = seq.length, restantes = [], cap1: cap17 = false } = {}) {
+  function pontuarSequencia(seq, { central = null, n = seq.length, restantes = [], cap1: cap18 = false } = {}) {
     let s = 0;
     const motivos = [];
     for (let k = 0; k < seq.length; k++) {
@@ -18520,7 +18520,7 @@ N11.extincao 0.5: sumir desaparecer
         s -= 4;
         motivos.push("decisão cedo demais");
       }
-      if (!cap17 && seq[0] === "interior") s -= 1;
+      if (!cap18 && seq[0] === "interior") s -= 1;
     }
     const pc = central ? seq.indexOf(central) : -1;
     const pico = pc >= 0 ? pc / Math.max(1, n - 1) : 0.65;
@@ -18537,7 +18537,7 @@ N11.extincao 0.5: sumir desaparecer
     }
     return { s: +s.toFixed(3), motivos };
   }
-  function buscarOrdem(multiset, { central = null, largura = 6, rnd = Math.random, cap1: cap17 = false, ruido = 0.04 } = {}) {
+  function buscarOrdem(multiset, { central = null, largura = 6, rnd = Math.random, cap1: cap18 = false, ruido = 0.04 } = {}) {
     const n = multiset.length;
     let feixe = [{ seq: [], resto: [...multiset], s: 0 }];
     let examinados = 0;
@@ -18547,14 +18547,14 @@ N11.extincao 0.5: sumir desaparecer
         const resto = [...b.resto];
         resto.splice(resto.indexOf(tipo), 1);
         const seq = [...b.seq, tipo];
-        const { s } = pontuarSequencia(seq, { central, n, restantes: resto, cap1: cap17 });
+        const { s } = pontuarSequencia(seq, { central, n, restantes: resto, cap1: cap18 });
         examinados++;
         prox.push({ seq, resto, s: s + (rnd() - 0.5) * ruido });
       }
       prox.sort((a, b) => b.s - a.s);
       feixe = prox.slice(0, largura);
     }
-    const fim = feixe.map((b) => ({ seq: b.seq, ...pontuarSequencia(b.seq, { central, n, cap1: cap17 }) })).sort((a, b) => b.s - a.s);
+    const fim = feixe.map((b) => ({ seq: b.seq, ...pontuarSequencia(b.seq, { central, n, cap1: cap18 }) })).sort((a, b) => b.s - a.s);
     return { melhor: fim[0], alternativas: fim.slice(1, 3), examinados };
   }
   function criarNarrativa({ nCap, rnd, genero = "realista", largura = 6 } = {}) {
@@ -20175,7 +20175,7 @@ N11.extincao 0.5: sumir desaparecer
     const E2 = [];
     const err = (arquivo, caminho, mensagem) => E2.push({ arquivo, caminho, mensagem });
     if (!p || typeof p !== "object") return [{ arquivo: "-", caminho: "-", mensagem: "o pacote precisa ser um objeto com um campo por arquivo (manifesto, personagens, lugares…)" }];
-    for (const a of ["manifesto", "personagens", "lugares", "poderes", "regras", "vocabulario"]) if (p[a] == null) err(a + ".json", "-", `arquivo obrigatório ausente: ${a}.json`);
+    for (const a of ["manifesto", "personagens", "lugares", "poderes", "regras", "vocabulario"]) if (p[a] == null && !(p.manifesto?.enredo === "generico" && ["poderes", "vocabulario"].includes(a))) err(a + ".json", "-", `arquivo obrigatório ausente: ${a}.json`);
     if (p.acoes != null) {
       const { operadores, realizacoes } = acoesDoPacote(p);
       operadores.forEach((o, k) => {
@@ -20200,7 +20200,8 @@ N11.extincao 0.5: sumir desaparecer
     if (!ehTexto(m.nome)) err("manifesto.json", "nome", "nome obrigatório (como o universo aparece para o leitor)");
     if (!/^\d+\.\d+\.\d+$/.test(m.versao || "")) err("manifesto.json", "versao", "versão no formato 1.0.0");
     if (m.formato !== VERSAO_FORMATO_PACOTE) err("manifesto.json", "formato", `formato de pacote esperado: ${VERSAO_FORMATO_PACOTE}`);
-    if (!["piloto"].includes(m.enredo)) err("manifesto.json", "enredo", 'enredo suportado nesta versão: "piloto" (esqueleto do piloto com o vocabulário do pacote)');
+    if (!["piloto", "generico"].includes(m.enredo)) err("manifesto.json", "enredo", 'enredo suportado: "piloto" (esqueleto do piloto com o vocabulário do pacote) ou "generico" (enredo por funções de cena, sem papéis fixos)');
+    const GEN = m.enredo === "generico";
     if (!ehTexto(m.energia)) err("manifesto.json", "energia", 'nome da energia do universo (ex.: "energia amaldiçoada", "mana")');
     const elenco = Array.isArray(p.personagens) ? p.personagens : [];
     if (!Array.isArray(p.personagens)) err("personagens.json", "-", "personagens.json deve ser uma lista");
@@ -20217,6 +20218,7 @@ N11.extincao 0.5: sumir desaparecer
       if (!listaDeTextos(x.metas)) err("personagens.json", c + ".metas", "pelo menos uma meta");
       if (!ehTexto(x.voz)) err("personagens.json", c + ".voz", "voz obrigatória (debochado, severo, seco, calmo, frio, formal…)");
     });
+    if (GEN && !elenco.some((x) => x.papel === "protagonista")) err("personagens.json", "-", 'o enredo "generico" precisa de pelo menos um personagem com papel "protagonista"');
     if (m.enredo === "piloto") for (const [id, [papel, g]] of Object.entries(PAPEIS_PILOTO)) {
       const x = elenco.find((y) => y.id === id);
       if (!x) err("personagens.json", id, `o enredo "piloto" precisa do papel ${id} (${papel}, gênero ${g})`);
@@ -20232,12 +20234,13 @@ N11.extincao 0.5: sumir desaparecer
       const c = `[${i}]`;
       if (!ehTexto(l.nome)) err("lugares.json", c + ".nome", "lugar sem nome");
       nomesL.add(l.nome);
-      if (!Array.isArray(l.amb) || !l.amb.length || l.amb.some((a) => !AMBIENTES.includes(a))) err("lugares.json", c + ".amb", `ambiente entre: ${AMBIENTES.join(", ")}`);
+      if (!Array.isArray(l.amb) || !l.amb.length || l.amb.some((a) => !(GEN ? ehTexto(a) : AMBIENTES.includes(a)))) err("lugares.json", c + ".amb", `ambiente entre: ${AMBIENTES.join(", ")}`);
       for (const k of ["som", "cheiro", "luz", "tato"]) if (!listaDeTextos(l[k])) err("lugares.json", `${c}.${k}`, `lugar "${l.nome}" sem ${k} (lista de frases curtas)`);
     });
     for (const a of AMBIENTES) if (!lugares.some((l) => l.amb?.includes(a)) && m.enredo === "piloto") err("lugares.json", "-", `o enredo "piloto" usa um lugar de ambiente "${a}"`);
     const pod = p.poderes || {};
-    if (!pod.tecnicas || typeof pod.tecnicas !== "object") err("poderes.json", "tecnicas", 'tecnicas: objeto com uma lista por id de personagem (e "inimigo")');
+    if (GEN && p.poderes == null) {
+    } else if (!pod.tecnicas || typeof pod.tecnicas !== "object") err("poderes.json", "tecnicas", 'tecnicas: objeto com uma lista por id de personagem (e "inimigo")');
     else for (const [k, ts] of Object.entries(pod.tecnicas)) (ts || []).forEach((t2, i) => {
       if (!ehTexto(t2.nome) || !ehTexto(t2.efeito) || !["ataque", "defesa", "percepcao", "cura", "movimento"].includes(t2.tipo) || typeof t2.custo !== "number") err("poderes.json", `tecnicas.${k}[${i}]`, "técnica precisa de nome, tipo (ataque, defesa, percepcao, cura, movimento), custo numérico e efeito");
       if (t2.sistema && !ehTexto(t2.sistema)) err("poderes.json", `tecnicas.${k}[${i}].sistema`, "sistema deve ser texto");
@@ -20247,15 +20250,16 @@ N11.extincao 0.5: sumir desaparecer
       for (const t2 of ["defesa", "percepcao"]) if (!g.some((x) => x.tipo === t2)) err("poderes.json", "tecnicas.G", `o enredo "piloto" precisa de uma técnica de ${t2} do protagonista`);
       if (!(pod.tecnicas.inimigo || []).length) err("poderes.json", "tecnicas.inimigo", "técnicas do inimigo genérico");
     }
-    if (!listaDeTextos(pod.inimigoGenerico)) err("poderes.json", "inimigoGenerico", 'lista de nomes do inimigo genérico ("a criatura"…)');
+    if (!GEN && !listaDeTextos(pod.inimigoGenerico)) err("poderes.json", "inimigoGenerico", 'lista de nomes do inimigo genérico ("a criatura"…)');
     const r = p.regras || {};
     for (const e of EIXOS_REGRAS) if (r[e] == null) err("regras.json", e, `regra ausente: ${e} (objeto com "tipo" e, se quiser, "tags")`);
     else if (!ehTexto(r[e].tipo)) err("regras.json", e + ".tipo", `regras.${e}.tipo deve ser texto (ex.: "energia interior")`);
     const v = p.vocabulario || {};
     if (v.termos && typeof v.termos !== "object") err("vocabulario.json", "termos", 'termos: objeto termo-do-piloto → { "t": termo, "g": "m"|"f" }');
     for (const [k, x] of Object.entries(v.termos || {})) if (!ehTexto(x?.t) || x.g && !["m", "f"].includes(x.g)) err("vocabulario.json", `termos["${k}"]`, 'cada termo precisa de "t" (texto) e, se mudar o gênero, "g"');
-    if (!v.figurantes || AMBIENTES.some((a) => !listaDeTextos(v.figurantes[a]))) err("vocabulario.json", "figurantes", `figurantes por ambiente (${AMBIENTES.join(", ")})`);
-    if (!v.lugaresPorCena) err("vocabulario.json", "lugaresPorCena", `lugares por tipo de cena (${TIPOS_CENA_LUGAR.join(", ")})`);
+    if (!GEN && (!v.figurantes || AMBIENTES.some((a) => !listaDeTextos(v.figurantes[a])))) err("vocabulario.json", "figurantes", `figurantes por ambiente (${AMBIENTES.join(", ")})`);
+    if (GEN && !v.lugaresPorCena) {
+    } else if (!v.lugaresPorCena) err("vocabulario.json", "lugaresPorCena", `lugares por tipo de cena (${TIPOS_CENA_LUGAR.join(", ")})`);
     else for (const t2 of TIPOS_CENA_LUGAR) {
       const l = v.lugaresPorCena[t2];
       if (!listaDeTextos(l)) err("vocabulario.json", `lugaresPorCena.${t2}`, `lista de lugares para cenas de ${t2}`);
@@ -20279,7 +20283,7 @@ N11.extincao 0.5: sumir desaparecer
   function carregarPacote(p) {
     const erros = validarPacote(p);
     if (erros.length) throw new PacoteInvalido(p?.manifesto?.id || "?", erros);
-    const m = p.manifesto, v = p.vocabulario;
+    const m = p.manifesto, v = p.vocabulario || {};
     return {
       id: m.id,
       nome: m.nome,
@@ -20287,8 +20291,8 @@ N11.extincao 0.5: sumir desaparecer
       enredo: m.enredo,
       energia: m.energia,
       descricao: m.descricao || "",
-      inimigoGenerico: p.poderes.inimigoGenerico,
-      tecnicas: p.poderes.tecnicas,
+      inimigoGenerico: p.poderes?.inimigoGenerico ?? [],
+      tecnicas: p.poderes?.tecnicas ?? {},
       lugares: p.lugares,
       elenco: p.personagens,
       figurantes: v.figurantes,
@@ -20458,12 +20462,12 @@ N11.extincao 0.5: sumir desaparecer
       const ns = xs.map((h) => h.nome);
       return ns.length > 1 ? ns.slice(0, -1).join(", ") + " e " + ns[ns.length - 1] : ns[0];
     };
-    const cap17 = (t2) => t2.charAt(0).toUpperCase() + t2.slice(1);
+    const cap18 = (t2) => t2.charAt(0).toUpperCase() + t2.slice(1);
     const por = (e) => va.habilidades.filter((h) => h.estado === e);
     const bl = por("bloqueada"), fr2 = por("enfraquecida"), cv = por("convertida");
-    if (bl.length) out.push(`${cap17(lista5(bl))} não ${bl.length > 1 ? "responderam" : "respondeu"}: ali não havia nada de que ${bl.length > 1 ? "eles pudessem" : "aquilo pudesse"} se alimentar.`);
-    if (fr2.length) out.push(`${cap17(lista5(fr2))} ainda ${fr2.length > 1 ? "funcionavam" : "funcionava"}, mas pela metade, e ${fr2.length > 1 ? "cobravam" : "cobrava"} mais caro: a ${nomeEnergia} daquele lugar não era a mesma coisa.`);
-    if (cv.length) out.push(`${cap17(lista5(cv))} ${cv.length > 1 ? "funcionaram" : "funcionou"}, mas ${cv.length > 1 ? "puxavam" : "puxava"} outra coisa por dentro: ${cv[0].motivo}.`);
+    if (bl.length) out.push(`${cap18(lista5(bl))} não ${bl.length > 1 ? "responderam" : "respondeu"}: ali não havia nada de que ${bl.length > 1 ? "eles pudessem" : "aquilo pudesse"} se alimentar.`);
+    if (fr2.length) out.push(`${cap18(lista5(fr2))} ainda ${fr2.length > 1 ? "funcionavam" : "funcionava"}, mas pela metade, e ${fr2.length > 1 ? "cobravam" : "cobrava"} mais caro: a ${nomeEnergia} daquele lugar não era a mesma coisa.`);
+    if (cv.length) out.push(`${cap18(lista5(cv))} ${cv.length > 1 ? "funcionaram" : "funcionou"}, mas ${cv.length > 1 ? "puxavam" : "puxava"} outra coisa por dentro: ${cv[0].motivo}.`);
     if (va.ferimentos.ferido) out.push("O ferimento tinha vindo junto; doía igual nos dois mundos.");
     const a = va.ausentes.filter((r) => r.afeto > 0).slice(0, 2).map((r) => r.nome);
     if (a.length) out.push(`${a.join(" e ")} ${a.length > 1 ? "tinham" : "tinha"} ficado do outro lado.`);
@@ -20922,6 +20926,361 @@ N11.extincao 0.5: sumir desaparecer
     if (!u2.elenco?.some((p) => p.papel === "protagonista")) erros.push("falta protagonista");
     for (const p of u2.elenco || []) if (!p.nome || !p.genero) erros.push(`personagem sem nome ou gênero`);
     return erros;
+  }
+
+  // engine/src/cenas.js
+  var CAMPOS_CONTRATO = {
+    id: "string",
+    arco: "string",
+    subarco: "string",
+    objetivoNarrativo: "string",
+    participantes: "array",
+    focalizador: "string",
+    estadoInicial: "object",
+    conflitos: "array",
+    questoesAtivas: "array",
+    informacoesPermitidas: "array",
+    transformacoesPretendidas: "array",
+    consequenciasPossiveis: "array",
+    condicoesEncerramento: "array"
+  };
+  var FISICAS = /* @__PURE__ */ new Set(["mundo", "estado"]);
+  var FUNCOES_CENA = {
+    estabelecer: { descricao: "mostra o lugar, quem está ali e o que está em jogo", beats: ["situar", "chegar", "observar", "antecipar"], transforma: ["expectativa"] },
+    apresentar: { descricao: "traz alguém ou algo novo à história", beats: ["situar", "aproximar", "contextualizar"], transforma: ["relacao"] },
+    desenvolver: { descricao: "aprofunda uma relação ou uma linha já aberta", beats: ["interiorizar", "aproximar", "perguntar"], transforma: ["relacao", "emocao"] },
+    complicar: { descricao: "põe um obstáculo novo no caminho", beats: ["perguntar", "interferir", "afastar", "antecipar"], transforma: ["expectativa", "relacao"] },
+    investigar: { descricao: "procura uma resposta", beats: ["observar", "perguntar", "descobrir"], transforma: ["conhecimento"] },
+    descobrir: { descricao: "alguém passa a saber algo sozinho", beats: ["observar", "descobrir", "interiorizar"], transforma: ["conhecimento"] },
+    revelar: { descricao: "alguém conta o que outro não sabia", beats: ["perguntar", "revelar", "interiorizar"], transforma: ["conhecimento", "relacao"], exigeInformacao: true },
+    confrontar: { descricao: "duas vontades se chocam", beats: ["confrontar", "afastar", "decidir"], transforma: ["relacao", "objetivo"], exigeOutro: true },
+    transformar: { descricao: "alguém muda de rumo", beats: ["interiorizar", "decidir", "resolver"], transforma: ["objetivo", "emocao"] },
+    preparar: { descricao: "arma o que vai acontecer", beats: ["contextualizar", "decidir", "antecipar"], transforma: ["expectativa", "objetivo"] },
+    resolver: { descricao: "fecha uma questão aberta", beats: ["confrontar", "resolver", "interiorizar"], transforma: ["objetivo", "estado"] },
+    contextualizar: { descricao: "situa o leitor no mundo e no tempo", beats: ["situar", "contextualizar", "lembrar"], transforma: ["tema"], contemplativa: true },
+    recuperar: { descricao: "alguém se recompõe depois de um golpe", beats: ["situar", "lembrar", "aproximar", "interiorizar"], transforma: ["emocao", "relacao"], contemplativa: true },
+    descansar: { descricao: "respiro: o ritmo baixa e o leitor assenta", beats: ["situar", "observar", "lembrar", "interiorizar"], transforma: ["emocao"], contemplativa: true },
+    reorientar: { descricao: "alguém revê o caminho e escolhe outro", beats: ["lembrar", "perguntar", "decidir"], transforma: ["objetivo", "expectativa"] }
+  };
+  var FUNCAO_DO_TIPO = {
+    pausa: "descansar",
+    interior: "reorientar",
+    conversa: "desenvolver",
+    percepcao: "descobrir",
+    treino: "preparar",
+    investigacao: "investigar",
+    luta: "confrontar",
+    ameaca: "complicar",
+    decisao: "transformar",
+    politica: "complicar",
+    segredo: "revelar",
+    contencao: "confrontar",
+    proposta: "apresentar",
+    alianca: "desenvolver",
+    viagem: "estabelecer",
+    cura: "recuperar",
+    paralela: "contextualizar",
+    reino: "contextualizar",
+    despertar: "estabelecer"
+  };
+  var maiuscula2 = (t2) => t2.replace(/^(\p{Ll})/u, (m) => m.toUpperCase());
+  var nomeQ = (q) => String(q).replace(/[?.!]+$/, "");
+  var BEATS2 = {
+    chegar: { modo: "evento", acao: "mover", papeis: (c) => c.lugar && { agente: c.foc, local: c.lugar }, texto: (c) => `${c.F} chegou a ${c.lugar}.` },
+    descobrir: { modo: "evento", acao: "saber", papeis: (c) => c.info && { agente: c.foc, fato: c.info }, texto: (c) => `Foi ali que ${c.F} entendeu: ${c.info}.` },
+    revelar: { modo: "evento", acao: "contar", papeis: (c) => c.info && c.outro && { agente: c.outro, paciente: c.foc, fato: c.info }, texto: (c) => `${c.O} contou a ${c.F} que ${c.info}.` },
+    confrontar: { modo: "evento", acao: "pressao", papeis: (c) => c.outro && { agente: c.outro, paciente: c.foc }, texto: (c) => `${c.O} não recuou, e ${c.F} também não.` },
+    interferir: { modo: "evento", acao: "interferir", papeis: (c) => c.outro && { agente: c.outro, paciente: c.foc }, texto: (c) => `${c.O} se pôs no caminho de ${c.F}.` },
+    aproximar: { modo: "evento", acao: "mudar_relacao", papeis: (c) => c.outro && { agente: c.foc, paciente: c.outro, delta: 1 }, texto: (c) => `${c.F} e ${c.O} ficaram um pouco mais perto do que estavam.` },
+    afastar: { modo: "evento", acao: "mudar_relacao", papeis: (c) => c.outro && { agente: c.foc, paciente: c.outro, delta: -1 }, texto: (c) => `Alguma coisa entre ${c.F} e ${c.O} se fechou.` },
+    decidir: { modo: "evento", acao: "escolher", papeis: (c) => ({ agente: c.foc }), texto: (c) => `${c.F} decidiu${c.objetivo ? ": " + c.objetivo : ""}.` },
+    resolver: { modo: "evento", acao: "resolver_cena", papeis: (c) => ({ agente: c.foc, objetivo: c.objetivo || c.questao || "a questão", resultado: "resolvido" }), texto: (c) => `E assim ficou resolvido${c.questao ? " o que " + c.F + " queria saber" : ""}.` },
+    situar: { modo: "discurso", movimento: "descrever", texto: (c) => c.descricao || (c.lugar ? `${c.lugar[0].toUpperCase() + c.lugar.slice(1)} estava como sempre.` : "O lugar estava em silêncio.") },
+    observar: { modo: "discurso", movimento: "perceber", texto: (c) => c.percepcao || `${c.F} reparou em tudo, devagar.` },
+    lembrar: { modo: "discurso", movimento: "lembrar", texto: (c) => c.lembranca || `${c.F} se lembrou de como as coisas eram antes.` },
+    interiorizar: { modo: "discurso", movimento: "interiorizar", texto: (c) => c.questao ? `${c.F} ainda pensava nisso: ${nomeQ(c.questao)}.` : `${c.F} ficou um tempo com aquilo por dentro.` },
+    perguntar: { modo: "discurso", movimento: "perguntar", texto: (c) => c.questao ? `${nomeQ(c.questao)}?` : `${c.F} se perguntou o que vinha a seguir.` },
+    contextualizar: { modo: "discurso", movimento: "expor", texto: (c) => c.conflito ? `Havia ${c.conflito}, e todos ali sabiam disso.` : "O mundo seguia o seu passo." },
+    antecipar: { modo: "discurso", movimento: "prenunciar", texto: (c) => c.consequencia ? `Ninguém sabia ainda, mas logo viria ${c.consequencia}.` : "Alguma coisa estava para acontecer." }
+  };
+  var VARIANTES_BEAT = {
+    chegar: [(c) => `Quando ${c.F} chegou a ${c.lugar}, já era tarde.`, (c) => `${c.F} entrou em ${c.lugar} sem pressa.`, (c) => `O caminho terminou em ${c.lugar}, e ${c.F} parou ali.`],
+    descobrir: [(c) => `Aos poucos, ${c.F} juntou as peças: ${c.info}.`, (c) => `Não houve aviso; de repente ${c.F} soube que ${c.info}.`, (c) => `${c.F} achou a resposta sozinha, onde menos esperava: ${c.info}.`],
+    revelar: [(c) => `Foi ${c.O} quem contou, em voz baixa: ${c.info}.`, (c) => `— ${cap0(c.info)} — disse ${c.O}, e ${c.F} demorou a responder.`, (c) => `${c.O} acabou dizendo o que sabia: ${c.info}.`],
+    confrontar: [(c) => `${c.O} cobrou de ${c.F} uma resposta que não vinha.`, (c) => `Entre ${c.F} e ${c.O}, ninguém cedeu um passo.`, (c) => `${c.O} levantou a voz; ${c.F} sustentou o olhar.`],
+    interferir: [(c) => `${c.O} chegou antes e atrapalhou o que ${c.F} pretendia.`, (c) => `O plano de ${c.F} esbarrou em ${c.O}.`, (c) => `${c.O} fez questão de ficar no meio do caminho.`],
+    aproximar: [(c) => `${c.F} e ${c.O} riram da mesma coisa, pela primeira vez.`, (c) => `${c.O} ofereceu ajuda, e ${c.F} aceitou.`, (c) => `Ficou mais fácil conversar com ${c.O} depois daquilo.`],
+    afastar: [(c) => `${c.F} saiu sem se despedir de ${c.O}.`, (c) => `A conversa com ${c.O} esfriou de vez.`, (c) => `${c.F} percebeu que não podia mais contar com ${c.O}.`],
+    decidir: [(c) => `Estava decidido: ${c.objetivo || "seguiria em frente"}.`, (c) => `${c.F} escolheu o caminho mais difícil${c.objetivo ? " — " + c.objetivo : ""}.`, (c) => `Não dava mais para adiar${c.objetivo ? ": " + c.objetivo : ""}.`],
+    resolver: [(c) => `No fim, a questão se fechou do jeito que ${c.F} queria.`, (c) => `O que estava em aberto se resolveu ali mesmo.`, (c) => `${c.F} saiu dali com aquilo resolvido.`],
+    situar: [(c) => c.lugar ? `Em ${c.lugar}, nada parecia ter mudado.` : "Nada parecia ter mudado.", (c) => c.lugar ? `${cap0(c.lugar)} estava mais quieto que de costume.` : "Estava tudo quieto."],
+    observar: [(c) => `${c.F} olhou em volta antes de dizer qualquer coisa.`, (c) => `${c.F} prestou atenção nos detalhes.`],
+    lembrar: [(c) => `${c.F} lembrou de uma tarde parecida, muito tempo antes.`, (c) => `Veio a lembrança de casa, sem pedir licença.`],
+    interiorizar: [(c) => c.info ? `${c.F} ficou pensando no que aquilo mudava.` : `${c.F} guardou o que sentia para mais tarde.`, (c) => `Por dentro, ${c.F} ainda não sabia o que fazer com aquilo.`, (c) => `${c.F} respirou fundo e não disse nada.`],
+    perguntar: [(c) => c.questao ? `${c.F} queria entender ${nomeQ(c.questao)}.` : `O que viria depois?`, (c) => c.questao ? `A pergunta não saía da cabeça de ${c.F}: ${nomeQ(c.questao)}?` : `${c.F} não sabia o que esperar.`],
+    contextualizar: [(c) => c.conflito ? `Todo mundo ali sabia de ${c.conflito}.` : "Os dias seguiam iguais, um atrás do outro.", (c) => "Naquela época, ninguém fazia muitas perguntas."],
+    antecipar: [(c) => "O que vinha pela frente ainda não tinha nome.", (c) => "Algo estava por vir, e ninguém sabia o quê.", (c) => "Faltava pouco para tudo mudar."]
+  };
+  var cap0 = (t2) => String(t2).replace(/^(\p{Ll})/u, (m) => m.toUpperCase());
+  var formasDe = (b, ctx) => [BEATS2[b].texto(ctx), ...(VARIANTES_BEAT[b] || []).map((f) => f(ctx))];
+  function criarContrato(dados = {}) {
+    const c = { funcao: dados.funcao ?? null };
+    for (const [k, t2] of Object.entries(CAMPOS_CONTRATO)) c[k] = dados[k] ?? (t2 === "array" ? [] : t2 === "object" ? {} : "");
+    return c;
+  }
+  function validarContrato(c) {
+    const erros = [];
+    if (!c || typeof c !== "object") return ["contrato ausente"];
+    for (const [k, t2] of Object.entries(CAMPOS_CONTRATO)) {
+      if (!(k in c)) {
+        erros.push(`falta ${k}`);
+        continue;
+      }
+      const v = c[k];
+      const ok = t2 === "array" ? Array.isArray(v) : t2 === "object" ? v && typeof v === "object" && !Array.isArray(v) : typeof v === "string";
+      if (!ok) erros.push(`${k} deveria ser ${t2}`);
+    }
+    if (!c.funcao) erros.push("cena sem função");
+    else if (!FUNCOES_CENA[c.funcao]) erros.push(`função desconhecida: ${c.funcao}`);
+    if (typeof c.id === "string" && !c.id) erros.push("id vazio");
+    if (typeof c.objetivoNarrativo === "string" && !c.objetivoNarrativo) erros.push("objetivo narrativo vazio");
+    if (Array.isArray(c.participantes) && !c.participantes.length) erros.push("cena sem participantes");
+    if (Array.isArray(c.participantes) && c.focalizador && !c.participantes.includes(c.focalizador)) erros.push("focalizador fora dos participantes");
+    if (Array.isArray(c.condicoesEncerramento) && !c.condicoesEncerramento.length) erros.push("cena sem condição de encerramento");
+    const f = FUNCOES_CENA[c.funcao];
+    if (f && !f.contemplativa && Array.isArray(c.transformacoesPretendidas) && !c.transformacoesPretendidas.length) erros.push(`a função ${c.funcao} exige uma transformação pretendida`);
+    if (f?.exigeInformacao && Array.isArray(c.informacoesPermitidas) && !c.informacoesPermitidas.length) erros.push(`a função ${c.funcao} exige uma informação permitida`);
+    if (f?.exigeOutro && Array.isArray(c.participantes) && c.participantes.filter((p) => p !== c.focalizador).length < 1) erros.push(`a função ${c.funcao} exige outro participante`);
+    return erros;
+  }
+  var ehContemplativa = (c) => !!FUNCOES_CENA[c?.funcao]?.contemplativa && !(c.transformacoesPretendidas || []).some((t2) => FISICAS.has(t2));
+  function contratoDoPlano(tipo, { cap: cap6 = 1, indice: indice5 = 0, arco = "", subarco = "", participantes = ["protagonista"], focalizador = null, lugar = null, questoes = [], informacoes = [], conflitos = [] } = {}) {
+    const funcao = FUNCAO_DO_TIPO[tipo] ?? null;
+    const f = FUNCOES_CENA[funcao];
+    return criarContrato({
+      funcao,
+      id: `cap${cap6}-cena${indice5}`,
+      arco,
+      subarco,
+      objetivoNarrativo: f ? `${tipo}: ${f.descricao}` : "",
+      participantes,
+      focalizador: focalizador ?? participantes[0],
+      estadoInicial: lugar ? { lugar } : {},
+      conflitos,
+      questoesAtivas: questoes,
+      informacoesPermitidas: informacoes,
+      transformacoesPretendidas: f ? [...f.transforma] : [],
+      consequenciasPossiveis: [],
+      condicoesEncerramento: f ? [f.contemplativa ? "ritmo cumprido" : "transformação ocorrida"] : []
+    });
+  }
+  function contexto(c, N) {
+    const outro = c.participantes.find((p) => p !== c.focalizador) ?? null;
+    const nome = (k) => k == null ? null : N?.entidadePorId?.(N.acharEntidade(k))?.nome ?? k;
+    return {
+      foc: c.focalizador,
+      outro,
+      F: nome(c.focalizador),
+      O: nome(outro),
+      lugar: c.estadoInicial?.lugar ?? null,
+      info: c.informacoesPermitidas[0] ?? null,
+      descricao: c.estadoInicial?.descricao ?? null,
+      percepcao: c.estadoInicial?.percepcao ?? null,
+      lembranca: c.estadoInicial?.lembranca ?? null,
+      questao: c.questoesAtivas[0] ?? null,
+      conflito: c.conflitos[0] ?? null,
+      consequencia: c.consequenciasPossiveis[0] ?? null,
+      objetivo: c.estadoInicial?.objetivo ?? null
+    };
+  }
+  function planejarBeats(c, N = null) {
+    const f = FUNCOES_CENA[c.funcao];
+    if (!f) return [];
+    const ctx = contexto(c, N);
+    return f.beats.map((b) => {
+      const B = BEATS2[b];
+      if (B.modo === "evento" && !B.papeis(ctx)) return { beat: "interiorizar", modo: "discurso", substitui: b, motivo: "faltam papéis" };
+      return { beat: b, modo: B.modo };
+    });
+  }
+  function realizarCena(c, N, { beats = null, escolher: escolher2 = (l) => l[0] } = {}) {
+    const erros = validarContrato(c);
+    if (erros.length) return { ok: false, erros, beats: [], texto: "" };
+    const ctx = contexto(c, N);
+    const plano = beats ?? planejarBeats(c, N);
+    const saida = [];
+    const testemunhas = c.participantes.map((p) => N.pers(p));
+    for (const b0 of plano) {
+      let b = { ...b0 };
+      const B = BEATS2[b.beat];
+      if (B.modo === "evento") {
+        const papeis = B.papeis(ctx);
+        let ev = null;
+        if (papeis) {
+          const p = { ...papeis };
+          for (const k of ["agente", "paciente"]) if (p[k] != null) p[k] = N.pers(p[k]);
+          try {
+            ev = N.emitir(B.acao, p, { testemunhas, intencao: c.objetivoNarrativo, fonte: "cena " + c.id });
+          } catch {
+            ev = null;
+          }
+        }
+        if (ev) {
+          saida.push({ ...b, modo: "evento", evento: ev, texto: maiuscula2(escolher2(formasDe(b.beat, ctx), b.beat)) });
+          continue;
+        }
+        b = { beat: "interiorizar", modo: "discurso", substitui: b.beat, motivo: papeis ? "o núcleo recusou" : "faltam papéis" };
+      }
+      const D2 = BEATS2[b.beat];
+      saida.push({ ...b, modo: "discurso", movimento: D2.movimento, texto: maiuscula2(escolher2(formasDe(b.beat, ctx), b.beat)) });
+      void D2;
+    }
+    const tipos = new Set(saida.filter((x) => x.evento).map((x) => BEATS2[x.beat].acao));
+    const realizadas = [...new Set(saida.flatMap((x) => TRANSFORMA_DO_BEAT[x.beat] || []))];
+    const encerrada = ehContemplativa(c) || realizadas.some((t2) => c.transformacoesPretendidas.includes(t2));
+    return { ok: true, erros: [], funcao: c.funcao, beats: saida, texto: saida.map((x) => x.texto).join(" "), eventos: saida.filter((x) => x.evento).map((x) => x.evento), acoes: [...tipos], transformacoesRealizadas: realizadas, encerrada };
+  }
+  var TRANSFORMA_DO_BEAT = { chegar: ["mundo"], descobrir: ["conhecimento"], revelar: ["conhecimento", "relacao"], confrontar: ["relacao"], interferir: ["expectativa"], aproximar: ["relacao", "emocao"], afastar: ["relacao", "emocao"], decidir: ["objetivo", "expectativa"], resolver: ["objetivo", "estado"], antecipar: ["expectativa"], interiorizar: ["emocao"], contextualizar: ["tema"], lembrar: ["tema"] };
+
+  // engine/src/enredo-generico.js
+  function rng(semente) {
+    let h = 1779033703 ^ String(semente).length;
+    for (const ch of String(semente)) {
+      h = Math.imul(h ^ ch.charCodeAt(0), 3432918353);
+      h = h << 13 | h >>> 19;
+    }
+    let a = h >>> 0;
+    return () => {
+      a |= 0;
+      a = a + 1831565813 | 0;
+      let t2 = Math.imul(a ^ a >>> 15, 1 | a);
+      t2 = t2 + Math.imul(t2 ^ t2 >>> 7, 61 | t2) ^ t2;
+      return ((t2 ^ t2 >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  var FASES = {
+    inicio: ["estabelecer", "apresentar", "desenvolver"],
+    meio: ["investigar", "complicar", "descobrir", "revelar", "confrontar", "descansar", "recuperar", "preparar", "reorientar", "contextualizar", "desenvolver"],
+    fim: ["confrontar", "resolver", "transformar", "descansar"]
+  };
+  var COM_ADVERSARIO = /* @__PURE__ */ new Set(["complicar", "confrontar", "resolver"]);
+  var SENTIDOS2 = ["som", "cheiro", "luz", "tato"];
+  var cap17 = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  function* gerarObraGenerica(opcoes, U) {
+    const nCap = Math.max(1, opcoes.capitulos ?? 3);
+    const alvo = opcoes.palavras ?? 1200;
+    const rnd = rng(`${opcoes.semente ?? "generico"}|${U.id}`);
+    const um = (l) => l[Math.floor(rnd() * l.length)];
+    const elenco = U.elenco;
+    const pers = Object.fromEntries(elenco.map((p) => [p.id, { nome: p.nome, genero: p.genero }]));
+    const N = criarNucleo({ universo: U.nome, personagens: pers });
+    N.definirInstante({ cap: 0, cena: 0 });
+    for (const l of U.lugares) N.emitir("definir_lugar", { lugar: l.nome });
+    const prot = elenco.filter((p) => p.papel === "protagonista");
+    const adv = elenco.filter((p) => p.papel === "antagonista");
+    const outros = (id) => elenco.filter((p) => p.id !== id);
+    const fatos = (U.entidades || []).map((e) => ({ info: `${e.nome} tinha vindo de ${e.origem || "um lugar que ninguém dizia"}`, questao: `de onde tinha vindo ${e.nome}` }));
+    const recentes = [];
+    const usado = /* @__PURE__ */ new Set();
+    const ditas = /* @__PURE__ */ new Map();
+    const lembrou = /* @__PURE__ */ new Set();
+    const escolher2 = (formas2) => {
+      let m = null, mv = Infinity;
+      for (const f of formas2) {
+        const t2 = contrair(f);
+        const v = ditas.get(t2) || 0;
+        if (v < mv) {
+          m = t2;
+          mv = v;
+        }
+        if (!v) break;
+      }
+      ditas.set(m, (ditas.get(m) || 0) + 1);
+      return m;
+    };
+    const capitulos = [];
+    let total = 0;
+    const descrever3 = (l) => {
+      const s = SENTIDOS2.filter((k) => Array.isArray(l[k]) && l[k].length);
+      if (!s.length) return null;
+      const a = um(s);
+      let b = um(s);
+      if (b === a && s.length > 1) b = s.find((x2) => x2 !== a);
+      const x = um(l[a]), y = um(l[b]);
+      return contrair(x === y ? `Em ${l.nome}, ${x}.` : um([`Em ${l.nome}, ${x}; e ${y}.`, `${cap17(x)} — era assim em ${l.nome}. E ${y}.`, `Havia ${x} em ${l.nome}, e ${y}.`]));
+    };
+    const perceber = (l, nome) => {
+      const k = SENTIDOS2.filter((s) => Array.isArray(l[s]) && l[s].length);
+      return k.length ? contrair(`${nome} reparou ${um(["em", "logo em", "primeiro em"])} ${um(l[um(k)])}.`) : null;
+    };
+    for (let c = 1; c <= nCap; c++) {
+      const fase = nCap === 1 ? "inicio" : c === 1 ? "inicio" : c === nCap ? "fim" : "meio";
+      const nCenas = Math.max(3, Math.min(40, Math.round(alvo / 45)));
+      const cenas2 = [];
+      const frases = [];
+      const plano = [];
+      for (let k = 0; k < nCenas; k++) {
+        const lista5 = fase === "inicio" && k < FASES.inicio.length ? [FASES.inicio[k]] : fase === "fim" && k >= nCenas - 3 ? [FASES.fim[k - (nCenas - 3)]] : FASES[fase === "fim" ? "meio" : fase].filter((f) => !recentes.includes(f));
+        const funcao = um(lista5.length ? lista5 : FASES.meio);
+        recentes.push(funcao);
+        if (recentes.length > 3) recentes.shift();
+        const foco = prot.length ? prot[(c + k) % prot.length] : elenco[0];
+        const amigos = outros(foco.id).filter((p) => !adv.includes(p));
+        const cand = COM_ADVERSARIO.has(funcao) && adv.length ? adv : amigos.length ? amigos : outros(foco.id);
+        const outro = cand.length ? um(cand) : null;
+        const lugar = um(U.lugares);
+        const novo = fatos.filter((f) => !usado.has(foco.id + "|" + f.info));
+        const f0 = ["revelar", "descobrir", "investigar"].includes(funcao) ? novo[0] : null;
+        if (f0) usado.add(foco.id + "|" + f0.info);
+        const pendente = fatos.find((f) => !usado.has(foco.id + "|" + f.info));
+        const meta = um(foco.metas || ["seguir em frente"]);
+        const contrato = criarContrato({
+          funcao,
+          id: `cap${c}-cena${k}`,
+          arco: U.nome,
+          subarco: `capítulo ${c}`,
+          objetivoNarrativo: `${funcao}: ${FUNCOES_CENA[funcao].descricao}`,
+          participantes: outro ? [foco.id, outro.id] : [foco.id],
+          focalizador: foco.id,
+          estadoInicial: { lugar: lugar.nome, descricao: descrever3(lugar), percepcao: perceber(lugar, foco.nome), objetivo: meta, lembranca: lembrou.has(foco.id + meta + c) ? null : (lembrou.add(foco.id + meta + c), `${foco.nome} pensou no que ainda faltava: ${meta}.`) },
+          conflitos: outro && adv.includes(outro) ? [`uma disputa aberta com ${outro.nome}`] : [],
+          questoesAtivas: f0 ? [f0.questao] : pendente ? [pendente.questao] : [],
+          informacoesPermitidas: f0 ? [f0.info] : [],
+          transformacoesPretendidas: [...FUNCOES_CENA[funcao].transforma],
+          consequenciasPossiveis: [],
+          condicoesEncerramento: ["beats realizados"]
+        });
+        if (FUNCOES_CENA[funcao].exigeInformacao && !contrato.informacoesPermitidas.length) contrato.funcao = "reorientar";
+        if (FUNCOES_CENA[contrato.funcao].exigeOutro && !outro) contrato.funcao = "descansar";
+        N.definirInstante({ cap: c, cena: k });
+        const r = realizarCena(contrato, N, { escolher: escolher2 });
+        if (!r.ok) continue;
+        cenas2.push({ funcao: contrato.funcao, lugar: lugar.nome, foco: foco.nome, beats: r.beats.length, encerrada: r.encerrada });
+        plano.push(contrato.funcao);
+        for (const b of r.beats) frases.push({ texto: b.texto, tipo: b.modo === "evento" ? "acao" : b.movimento, quem: foco.id, idxCena: k, ev: b.evento ? [b.evento] : null, evOrigem: b.evento ? "plano" : null, movimento: b.movimento ?? null, funcao: contrato.funcao });
+      }
+      const corpo = [];
+      let cenaAnt = -1, par = [];
+      for (const f of frases) {
+        if (f.idxCena !== cenaAnt && par.length) {
+          corpo.push(par.join(" "));
+          par = [];
+        }
+        cenaAnt = f.idxCena;
+        par.push(f.texto);
+      }
+      if (par.length) corpo.push(par.join(" "));
+      const titulo = `Capítulo ${c} — ${cap17(fase === "inicio" ? "o começo" : fase === "fim" ? "o desfecho" : um(["o caminho", "as perguntas", "o que ficou", "a travessia", "o peso das coisas"]))}`;
+      const texto = `${titulo}
+
+${corpo.join("\n\n")}`;
+      const palavras5 = (texto.match(/\S+/g) || []).length;
+      total += palavras5;
+      const capitulo = { numero: c, titulo, plano, cenas: cenas2, frases, palavras: palavras5, texto, generico: true };
+      capitulos.push(capitulo);
+      yield capitulo;
+    }
+    return { universo: { id: U.id, nome: U.nome, enredo: "generico" }, generico: true, capitulos, palavras: total, nucleoAPI: N, elenco: elenco.map((p) => ({ id: p.id, nome: p.nome, papel: p.papel })) };
   }
 
   // engine/src/aprendizado.js
@@ -22757,7 +23116,7 @@ N11.extincao 0.5: sumir desaparecer
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.44.0";
+  var VERSAO_CHECKPOINT = "4.45.0";
   var POS_RX = /(^|[^\p{L}])(sorri\p{L}*|riu|ria|riam|rindo|risada\p{L}*|alegr\p{L}*|feliz\p{L}*|content\p{L}*|aliviad\p{L}*|achou graça|quase riu|satisfeit\p{L}*|animad\p{L}*)(?![\p{L}])/iu;
   var NEG_RX = /(^|[^\p{L}])(chor\p{L}*|lágrima\p{L}*|desesper\p{L}*|trist\p{L}*|apavor\p{L}*|angústia|amargur\p{L}*)(?![\p{L}])/iu;
   var DOR_FERIDO = ["O ombro ainda latejava a cada movimento mais brusco.", "O ferimento repuxava quando ele esquecia e esticava o braço.", "Cada passo lembrava a luta: o corpo ainda não tinha perdoado.", "Doía para respirar fundo, e ele respirava raso de propósito.", "O curativo estava úmido de novo; ele fingiu não perceber."];
@@ -22836,6 +23195,10 @@ N11.extincao 0.5: sumir desaparecer
     opcoes = { ...opcoes };
     const U0 = opcoes.pacote ? carregarPacote(opcoes.pacote) : UNIVERSOS[opcoes.universo || "jujutsu"];
     if (!U0) throw new Error(`universo desconhecido: "${opcoes.universo}". Disponíveis: ${Object.keys(UNIVERSOS).join(", ")} (ou passe opcoes.pacote)`);
+    if (U0.enredo === "generico") {
+      if (opcoes.retomar || opcoes.checkpointACada) throw new Error("enredo genérico: checkpoint e retomada ainda não existem (refaça a obra, é barato)");
+      return yield* gerarObraGenerica(opcoes, U0);
+    }
     const LIMV = validarLimites(opcoes.limites);
     if (LIMV.erros.length) throw new Error("limites inválidos: " + LIMV.erros.join("; "));
     const LIM = LIMV.limites;
@@ -23054,7 +23417,7 @@ N11.extincao 0.5: sumir desaparecer
       var _a2;
       return (_a2 = P4[a].rel)[b] || (_a2[b] = { afeto: 0, confianca: 0, medo: 0, respeito: 0, rivalidade: 0 });
     };
-    const mudarRel = (a, b, campo, d, cap0, causa) => {
+    const mudarRel = (a, b, campo, d, cap02, causa) => {
       if (dentroDeTentativa) {
         const rAg = AG2.R[a]?.[b] ? { ...AG2.R[a][b] } : null;
         const nh = AG2.historicoRel?.length ?? 0;
@@ -23068,14 +23431,14 @@ N11.extincao 0.5: sumir desaparecer
         });
         void r0;
       }
-      AG2.deEnredo(a, b, campo, d, causa, cap0);
+      AG2.deEnredo(a, b, campo, d, causa, cap02);
       const r = rel2(a, b);
       const antes = r[campo];
       CAUSA_REL = { intencao: causa };
       r[campo] = Math.max(-10, Math.min(10, r[campo] + d));
       CAUSA_REL = null;
-      registro.push({ capitulo: cap0, entidade: P4[a].nome, componente: `relação com ${P4[b].nome} · ${campo}`, antes, depois: r[campo], causa });
-      if ((d <= -2 || antes > -2 && r[campo] <= -2) && ["afeto", "confianca", "respeito"].includes(campo) && (a === "G" || b === "G") && agenda.length < 40) agenda.push({ dia: REL2.dia + 3 + Math.floor(rnd() * 6), quem: a === "G" ? b : a, motivo: causa, desde: cap0 });
+      registro.push({ capitulo: cap02, entidade: P4[a].nome, componente: `relação com ${P4[b].nome} · ${campo}`, antes, depois: r[campo], causa });
+      if ((d <= -2 || antes > -2 && r[campo] <= -2) && ["afeto", "confianca", "respeito"].includes(campo) && (a === "G" || b === "G") && agenda.length < 40) agenda.push({ dia: REL2.dia + 3 + Math.floor(rnd() * 6), quem: a === "G" ? b : a, motivo: causa, desde: cap02 });
     };
     const registro = [];
     const REGISTRO_VIAJANTE = [];
@@ -25715,8 +26078,8 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
     fechar();
     return out;
   }
-  function medirCapitulo(cap0) {
-    const fr2 = cap0.frases.filter((f) => f.tipo !== "quebra").map((f) => f.texto);
+  function medirCapitulo(cap02) {
+    const fr2 = cap02.frases.filter((f) => f.tipo !== "quebra").map((f) => f.texto);
     const tam = fr2.map(contar);
     const media = tam.reduce((s, x) => s + x, 0) / Math.max(1, tam.length);
     const desvio = Math.sqrt(tam.reduce((s, x) => s + (x - media) ** 2, 0) / Math.max(1, tam.length));
@@ -25728,8 +26091,8 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
     }
     const rep4 = [...g4.values()].filter((v) => v > 1).reduce((s, v) => s + v - 1, 0) / Math.max(1, pal.length - 3);
     const tipos = {};
-    for (const f of cap0.frases) if (f.tipo !== "quebra") tipos[f.tipo] = (tipos[f.tipo] || 0) + 1;
-    return { palavras: cap0.palavras, frases: fr2.length, distintas: new Set(fr2).size, mediaPalavrasPorFrase: Math.round(media * 10) / 10, variacaoTamanho: Math.round(desvio * 10) / 10, repeticao4gramas: Math.round(rep4 * 1e3) / 10, tipos };
+    for (const f of cap02.frases) if (f.tipo !== "quebra") tipos[f.tipo] = (tipos[f.tipo] || 0) + 1;
+    return { palavras: cap02.palavras, frases: fr2.length, distintas: new Set(fr2).size, mediaPalavrasPorFrase: Math.round(media * 10) / 10, variacaoTamanho: Math.round(desvio * 10) / 10, repeticao4gramas: Math.round(rep4 * 1e3) / 10, tipos };
   }
 
   // engine/src/analiseobra.js
@@ -27120,196 +27483,6 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       }
     };
   }
-
-  // engine/src/cenas.js
-  var CAMPOS_CONTRATO = {
-    id: "string",
-    arco: "string",
-    subarco: "string",
-    objetivoNarrativo: "string",
-    participantes: "array",
-    focalizador: "string",
-    estadoInicial: "object",
-    conflitos: "array",
-    questoesAtivas: "array",
-    informacoesPermitidas: "array",
-    transformacoesPretendidas: "array",
-    consequenciasPossiveis: "array",
-    condicoesEncerramento: "array"
-  };
-  var FISICAS = /* @__PURE__ */ new Set(["mundo", "estado"]);
-  var FUNCOES_CENA = {
-    estabelecer: { descricao: "mostra o lugar, quem está ali e o que está em jogo", beats: ["situar", "chegar", "observar", "antecipar"], transforma: ["expectativa"] },
-    apresentar: { descricao: "traz alguém ou algo novo à história", beats: ["situar", "aproximar", "contextualizar"], transforma: ["relacao"] },
-    desenvolver: { descricao: "aprofunda uma relação ou uma linha já aberta", beats: ["interiorizar", "aproximar", "perguntar"], transforma: ["relacao", "emocao"] },
-    complicar: { descricao: "põe um obstáculo novo no caminho", beats: ["perguntar", "interferir", "afastar", "antecipar"], transforma: ["expectativa", "relacao"] },
-    investigar: { descricao: "procura uma resposta", beats: ["observar", "perguntar", "descobrir"], transforma: ["conhecimento"] },
-    descobrir: { descricao: "alguém passa a saber algo sozinho", beats: ["observar", "descobrir", "interiorizar"], transforma: ["conhecimento"] },
-    revelar: { descricao: "alguém conta o que outro não sabia", beats: ["perguntar", "revelar", "interiorizar"], transforma: ["conhecimento", "relacao"], exigeInformacao: true },
-    confrontar: { descricao: "duas vontades se chocam", beats: ["confrontar", "afastar", "decidir"], transforma: ["relacao", "objetivo"], exigeOutro: true },
-    transformar: { descricao: "alguém muda de rumo", beats: ["interiorizar", "decidir", "resolver"], transforma: ["objetivo", "emocao"] },
-    preparar: { descricao: "arma o que vai acontecer", beats: ["contextualizar", "decidir", "antecipar"], transforma: ["expectativa", "objetivo"] },
-    resolver: { descricao: "fecha uma questão aberta", beats: ["confrontar", "resolver", "interiorizar"], transforma: ["objetivo", "estado"] },
-    contextualizar: { descricao: "situa o leitor no mundo e no tempo", beats: ["situar", "contextualizar", "lembrar"], transforma: ["tema"], contemplativa: true },
-    recuperar: { descricao: "alguém se recompõe depois de um golpe", beats: ["situar", "lembrar", "aproximar", "interiorizar"], transforma: ["emocao", "relacao"], contemplativa: true },
-    descansar: { descricao: "respiro: o ritmo baixa e o leitor assenta", beats: ["situar", "observar", "lembrar", "interiorizar"], transforma: ["emocao"], contemplativa: true },
-    reorientar: { descricao: "alguém revê o caminho e escolhe outro", beats: ["lembrar", "perguntar", "decidir"], transforma: ["objetivo", "expectativa"] }
-  };
-  var FUNCAO_DO_TIPO = {
-    pausa: "descansar",
-    interior: "reorientar",
-    conversa: "desenvolver",
-    percepcao: "descobrir",
-    treino: "preparar",
-    investigacao: "investigar",
-    luta: "confrontar",
-    ameaca: "complicar",
-    decisao: "transformar",
-    politica: "complicar",
-    segredo: "revelar",
-    contencao: "confrontar",
-    proposta: "apresentar",
-    alianca: "desenvolver",
-    viagem: "estabelecer",
-    cura: "recuperar",
-    paralela: "contextualizar",
-    reino: "contextualizar",
-    despertar: "estabelecer"
-  };
-  var maiuscula2 = (t2) => t2.replace(/^(\p{Ll})/u, (m) => m.toUpperCase());
-  var nomeQ = (q) => String(q).replace(/[?.!]+$/, "");
-  var BEATS2 = {
-    chegar: { modo: "evento", acao: "mover", papeis: (c) => c.lugar && { agente: c.foc, local: c.lugar }, texto: (c) => `${c.F} chegou a ${c.lugar}.` },
-    descobrir: { modo: "evento", acao: "saber", papeis: (c) => c.info && { agente: c.foc, fato: c.info }, texto: (c) => `Foi ali que ${c.F} entendeu: ${c.info}.` },
-    revelar: { modo: "evento", acao: "contar", papeis: (c) => c.info && c.outro && { agente: c.outro, paciente: c.foc, fato: c.info }, texto: (c) => `${c.O} contou a ${c.F} que ${c.info}.` },
-    confrontar: { modo: "evento", acao: "pressao", papeis: (c) => c.outro && { agente: c.outro, paciente: c.foc }, texto: (c) => `${c.O} não recuou, e ${c.F} também não.` },
-    interferir: { modo: "evento", acao: "interferir", papeis: (c) => c.outro && { agente: c.outro, paciente: c.foc }, texto: (c) => `${c.O} se pôs no caminho de ${c.F}.` },
-    aproximar: { modo: "evento", acao: "mudar_relacao", papeis: (c) => c.outro && { agente: c.foc, paciente: c.outro, delta: 1 }, texto: (c) => `${c.F} e ${c.O} ficaram um pouco mais perto do que estavam.` },
-    afastar: { modo: "evento", acao: "mudar_relacao", papeis: (c) => c.outro && { agente: c.foc, paciente: c.outro, delta: -1 }, texto: (c) => `Alguma coisa entre ${c.F} e ${c.O} se fechou.` },
-    decidir: { modo: "evento", acao: "escolher", papeis: (c) => ({ agente: c.foc }), texto: (c) => `${c.F} decidiu${c.objetivo ? ": " + c.objetivo : ""}.` },
-    resolver: { modo: "evento", acao: "resolver_cena", papeis: (c) => ({ agente: c.foc, objetivo: c.objetivo || c.questao || "a questão", resultado: "resolvido" }), texto: (c) => `E assim ficou resolvido${c.questao ? " o que " + c.F + " queria saber" : ""}.` },
-    situar: { modo: "discurso", movimento: "descrever", texto: (c) => c.lugar ? `${c.lugar[0].toUpperCase() + c.lugar.slice(1)} estava como sempre.` : "O lugar estava em silêncio." },
-    observar: { modo: "discurso", movimento: "perceber", texto: (c) => `${c.F} reparou em tudo, devagar.` },
-    lembrar: { modo: "discurso", movimento: "lembrar", texto: (c) => `${c.F} se lembrou de como as coisas eram antes.` },
-    interiorizar: { modo: "discurso", movimento: "interiorizar", texto: (c) => c.questao ? `${c.F} ainda pensava nisso: ${nomeQ(c.questao)}.` : `${c.F} ficou um tempo com aquilo por dentro.` },
-    perguntar: { modo: "discurso", movimento: "perguntar", texto: (c) => c.questao ? `${nomeQ(c.questao)}?` : `${c.F} se perguntou o que vinha a seguir.` },
-    contextualizar: { modo: "discurso", movimento: "expor", texto: (c) => c.conflito ? `Havia ${c.conflito}, e todos ali sabiam disso.` : "O mundo seguia o seu passo." },
-    antecipar: { modo: "discurso", movimento: "prenunciar", texto: (c) => c.consequencia ? `Ninguém sabia ainda, mas logo viria ${c.consequencia}.` : "Alguma coisa estava para acontecer." }
-  };
-  function criarContrato(dados = {}) {
-    const c = { funcao: dados.funcao ?? null };
-    for (const [k, t2] of Object.entries(CAMPOS_CONTRATO)) c[k] = dados[k] ?? (t2 === "array" ? [] : t2 === "object" ? {} : "");
-    return c;
-  }
-  function validarContrato(c) {
-    const erros = [];
-    if (!c || typeof c !== "object") return ["contrato ausente"];
-    for (const [k, t2] of Object.entries(CAMPOS_CONTRATO)) {
-      if (!(k in c)) {
-        erros.push(`falta ${k}`);
-        continue;
-      }
-      const v = c[k];
-      const ok = t2 === "array" ? Array.isArray(v) : t2 === "object" ? v && typeof v === "object" && !Array.isArray(v) : typeof v === "string";
-      if (!ok) erros.push(`${k} deveria ser ${t2}`);
-    }
-    if (!c.funcao) erros.push("cena sem função");
-    else if (!FUNCOES_CENA[c.funcao]) erros.push(`função desconhecida: ${c.funcao}`);
-    if (typeof c.id === "string" && !c.id) erros.push("id vazio");
-    if (typeof c.objetivoNarrativo === "string" && !c.objetivoNarrativo) erros.push("objetivo narrativo vazio");
-    if (Array.isArray(c.participantes) && !c.participantes.length) erros.push("cena sem participantes");
-    if (Array.isArray(c.participantes) && c.focalizador && !c.participantes.includes(c.focalizador)) erros.push("focalizador fora dos participantes");
-    if (Array.isArray(c.condicoesEncerramento) && !c.condicoesEncerramento.length) erros.push("cena sem condição de encerramento");
-    const f = FUNCOES_CENA[c.funcao];
-    if (f && !f.contemplativa && Array.isArray(c.transformacoesPretendidas) && !c.transformacoesPretendidas.length) erros.push(`a função ${c.funcao} exige uma transformação pretendida`);
-    if (f?.exigeInformacao && Array.isArray(c.informacoesPermitidas) && !c.informacoesPermitidas.length) erros.push(`a função ${c.funcao} exige uma informação permitida`);
-    if (f?.exigeOutro && Array.isArray(c.participantes) && c.participantes.filter((p) => p !== c.focalizador).length < 1) erros.push(`a função ${c.funcao} exige outro participante`);
-    return erros;
-  }
-  var ehContemplativa = (c) => !!FUNCOES_CENA[c?.funcao]?.contemplativa && !(c.transformacoesPretendidas || []).some((t2) => FISICAS.has(t2));
-  function contratoDoPlano(tipo, { cap: cap6 = 1, indice: indice5 = 0, arco = "", subarco = "", participantes = ["protagonista"], focalizador = null, lugar = null, questoes = [], informacoes = [], conflitos = [] } = {}) {
-    const funcao = FUNCAO_DO_TIPO[tipo] ?? null;
-    const f = FUNCOES_CENA[funcao];
-    return criarContrato({
-      funcao,
-      id: `cap${cap6}-cena${indice5}`,
-      arco,
-      subarco,
-      objetivoNarrativo: f ? `${tipo}: ${f.descricao}` : "",
-      participantes,
-      focalizador: focalizador ?? participantes[0],
-      estadoInicial: lugar ? { lugar } : {},
-      conflitos,
-      questoesAtivas: questoes,
-      informacoesPermitidas: informacoes,
-      transformacoesPretendidas: f ? [...f.transforma] : [],
-      consequenciasPossiveis: [],
-      condicoesEncerramento: f ? [f.contemplativa ? "ritmo cumprido" : "transformação ocorrida"] : []
-    });
-  }
-  function contexto(c, N) {
-    const outro = c.participantes.find((p) => p !== c.focalizador) ?? null;
-    const nome = (k) => k == null ? null : N?.entidadePorId?.(N.acharEntidade(k))?.nome ?? k;
-    return {
-      foc: c.focalizador,
-      outro,
-      F: nome(c.focalizador),
-      O: nome(outro),
-      lugar: c.estadoInicial?.lugar ?? null,
-      info: c.informacoesPermitidas[0] ?? null,
-      questao: c.questoesAtivas[0] ?? null,
-      conflito: c.conflitos[0] ?? null,
-      consequencia: c.consequenciasPossiveis[0] ?? null,
-      objetivo: c.estadoInicial?.objetivo ?? null
-    };
-  }
-  function planejarBeats(c, N = null) {
-    const f = FUNCOES_CENA[c.funcao];
-    if (!f) return [];
-    const ctx = contexto(c, N);
-    return f.beats.map((b) => {
-      const B = BEATS2[b];
-      if (B.modo === "evento" && !B.papeis(ctx)) return { beat: "interiorizar", modo: "discurso", substitui: b, motivo: "faltam papéis" };
-      return { beat: b, modo: B.modo };
-    });
-  }
-  function realizarCena(c, N, { beats = null } = {}) {
-    const erros = validarContrato(c);
-    if (erros.length) return { ok: false, erros, beats: [], texto: "" };
-    const ctx = contexto(c, N);
-    const plano = beats ?? planejarBeats(c, N);
-    const saida = [];
-    const testemunhas = c.participantes.map((p) => N.pers(p));
-    for (const b0 of plano) {
-      let b = { ...b0 };
-      const B = BEATS2[b.beat];
-      if (B.modo === "evento") {
-        const papeis = B.papeis(ctx);
-        let ev = null;
-        if (papeis) {
-          const p = { ...papeis };
-          for (const k of ["agente", "paciente"]) if (p[k] != null) p[k] = N.pers(p[k]);
-          try {
-            ev = N.emitir(B.acao, p, { testemunhas, intencao: c.objetivoNarrativo, fonte: "cena " + c.id });
-          } catch {
-            ev = null;
-          }
-        }
-        if (ev) {
-          saida.push({ ...b, modo: "evento", evento: ev, texto: maiuscula2(B.texto(ctx)) });
-          continue;
-        }
-        b = { beat: "interiorizar", modo: "discurso", substitui: b.beat, motivo: papeis ? "o núcleo recusou" : "faltam papéis" };
-      }
-      const D2 = BEATS2[b.beat];
-      saida.push({ ...b, modo: "discurso", movimento: D2.movimento, texto: maiuscula2(D2.texto(ctx)) });
-    }
-    const tipos = new Set(saida.filter((x) => x.evento).map((x) => BEATS2[x.beat].acao));
-    const realizadas = [...new Set(saida.flatMap((x) => TRANSFORMA_DO_BEAT[x.beat] || []))];
-    const encerrada = ehContemplativa(c) || realizadas.some((t2) => c.transformacoesPretendidas.includes(t2));
-    return { ok: true, erros: [], funcao: c.funcao, beats: saida, texto: saida.map((x) => x.texto).join(" "), eventos: saida.filter((x) => x.evento).map((x) => x.evento), acoes: [...tipos], transformacoesRealizadas: realizadas, encerrada };
-  }
-  var TRANSFORMA_DO_BEAT = { chegar: ["mundo"], descobrir: ["conhecimento"], revelar: ["conhecimento", "relacao"], confrontar: ["relacao"], interferir: ["expectativa"], aproximar: ["relacao", "emocao"], afastar: ["relacao", "emocao"], decidir: ["objetivo", "expectativa"], resolver: ["objetivo", "estado"], antecipar: ["expectativa"], interiorizar: ["emocao"], contextualizar: ["tema"], lembrar: ["tema"] };
 
   // engine/src/ipocl.js
   var VOLUNTARIAS = /* @__PURE__ */ new Set(["pegar", "largar", "mover", "abrir", "fechar", "acender", "apagar", "ferir", "curar", "mentir", "desmentir", "interferir", "escolher", "guardar", "retirar", "emprestar", "devolver", "transferir_propriedade", "destruir", "mudar_relacao", "guardar_segredo", "praticar_habilidade", "ensinar_habilidade", "pagar", "contribuir", "formar_faccao", "derrubar_lider", "agir_fora_de_cena", "resolver_cena"]);

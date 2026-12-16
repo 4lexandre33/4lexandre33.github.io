@@ -18,9 +18,10 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.44.0';
+export const VERSAO_CHECKPOINT = '4.45.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario } from './pacotes.js';
+import { gerarObraGenerica } from './enredo-generico.js';
 import { criarAplicador } from './aprendizado.js';
 import { validarLimites } from './limites.js';
 import { hashTexto, VERSAO_SALVO } from './memoria.js';
@@ -303,6 +304,7 @@ export function* gerarObra(opcoes = {}) {
   opcoes = { ...opcoes };
   const U0 = opcoes.pacote ? carregarPacote(opcoes.pacote) : UNIVERSOS[opcoes.universo || 'jujutsu'];
   if (!U0) throw new Error(`universo desconhecido: "${opcoes.universo}". Disponíveis: ${Object.keys(UNIVERSOS).join(', ')} (ou passe opcoes.pacote)`);
+  if (U0.enredo === 'generico') { if (opcoes.retomar || opcoes.checkpointACada) throw new Error('enredo genérico: checkpoint e retomada ainda não existem (refaça a obra, é barato)'); return yield* gerarObraGenerica(opcoes, U0); } // v4.45 · BUG-024
   // v4.0 · multiverso: um viajante (adaptarViajante) assume o papel de protagonista levando identidade e poderes adaptados
   const LIMV = validarLimites(opcoes.limites); if (LIMV.erros.length) throw new Error('limites inválidos: ' + LIMV.erros.join('; '));
   const LIM = LIMV.limites; // v4.0 · seção 68

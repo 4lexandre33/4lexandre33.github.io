@@ -20,7 +20,7 @@ Quem importa quem (gerado do código).
 | catalogos/index.js | catalogos/esquema.js, catalogos/vocab.js, catalogos/motivos.js | estaticos.js, index.js, obra.js, saga.js |
 | catalogos/vocab.js | — | catalogos/esquema.js, catalogos/index.js |
 | causal.js | serializacao.js | estaticos.js, index.js, obra.js |
-| cenas.js | — | index.js |
+| cenas.js | — | enredo-generico.js, index.js |
 | classes.js | biblioteca.js, catalogo.js, conjugar.js, preprocessar.js, lexico-grande.js | entidades.js, index.js, sugestoes.js |
 | coletivos.js | — | index.js, nucleo.js |
 | combinacoes.js | lexico-grande.js | index.js |
@@ -41,6 +41,7 @@ Quem importa quem (gerado do código).
 | discurso.js | morfologia.js, serializacao.js | criticas.js, estaticos.js, index.js, obra.js |
 | emocoes-multitemporais.js | — | index.js |
 | emocoes.js | — | index.js, index.js |
+| enredo-generico.js | nucleo.js, cenas.js, prosa.js | obra.js |
 | enredo.js | objetivos.js, serializacao.js, serializacao.js | estaticos.js, index.js, obra.js, obra.js |
 | entidades.js | lexico-grande.js, catalogo.js, lexico.js, classes.js | index.js |
 | escritor.js | matematica.js, camadas-dados.js | index.js, obra.js, sentido.js |
@@ -71,9 +72,9 @@ Quem importa quem (gerado do código).
 | multiverso.js | pacotes.js | estaticos.js, index.js, obra.js |
 | mundo.js | seres.js, serializacao.js, acoes.js | estaticos.js, index.js, index.js, obra.js |
 | narrativa.js | serializacao.js | criticas.js, estaticos.js, index.js, obra.js |
-| nucleo.js | serializacao.js, coletivos.js, espaco-tempo.js | acoes.js, contratos.js, estaticos.js, index.js, index.js, obra.js, pacotes.js |
+| nucleo.js | serializacao.js, coletivos.js, espaco-tempo.js | acoes.js, contratos.js, enredo-generico.js, estaticos.js, index.js, index.js, obra.js, pacotes.js |
 | objetivos.js | — | enredo.js, estaticos.js, index.js, obra.js |
-| obra.js | escritor.js, serializacao.js, acoes.js, objetivos.js, estaticos.js, frio.js, universos.js, pacotes.js, aprendizado.js, limites.js, memoria.js, criatividade.js, multiverso.js, enredo.js, mundo.js, rede.js, metas.js, criticos.js, nucleo.js, memoria.js, agentes.js, narrativa.js, causal.js, consolidacao.js, enredo.js, discurso.js, dialogo.js, semantica.js, focalizacao.js, morfologia.js, sintaxe.js, revisao.js, pontuacao.js, criticas.js, dados/calibracao.js, semantica.js, prosa.js, seres.js, tempo.js, arcos.js, correspondencia.js, prosa.js, afeto.js, motivos.js, obstaculos.js, saga.js, catalogos/index.js | index.js, index.js, index.js |
+| obra.js | escritor.js, serializacao.js, acoes.js, objetivos.js, estaticos.js, frio.js, universos.js, pacotes.js, enredo-generico.js, aprendizado.js, limites.js, memoria.js, criatividade.js, multiverso.js, enredo.js, mundo.js, rede.js, metas.js, criticos.js, nucleo.js, memoria.js, agentes.js, narrativa.js, causal.js, consolidacao.js, enredo.js, discurso.js, dialogo.js, semantica.js, focalizacao.js, morfologia.js, sintaxe.js, revisao.js, pontuacao.js, criticas.js, dados/calibracao.js, semantica.js, prosa.js, seres.js, tempo.js, arcos.js, correspondencia.js, prosa.js, afeto.js, motivos.js, obstaculos.js, saga.js, catalogos/index.js | index.js, index.js, index.js |
 | observabilidade.js | criticas.js | index.js |
 | obstaculos.js | serializacao.js | estaticos.js, index.js, obra.js |
 | pacotes.js | morfologia.js, acoes.js, nucleo.js | index.js, multiverso.js, obra.js, universos.js |
@@ -81,7 +82,7 @@ Quem importa quem (gerado do código).
 | planejador.js | acoes.js | index.js |
 | pontuacao.js | qualidade.js, criticas.js, semantica.js | index.js, obra.js, revisao.js |
 | preprocessar.js | lexico.js | camadas.js, classes.js, eventos.js, index.js, index.js, personagens.js |
-| prosa.js | serializacao.js, seres.js | criticos.js, dialogo.js, estaticos.js, leitorseres.js, obra.js, obra.js |
+| prosa.js | serializacao.js, seres.js | criticos.js, dialogo.js, enredo-generico.js, estaticos.js, leitorseres.js, obra.js, obra.js |
 | psicologia.js | — | index.js |
 | qualidade.js | criticos.js | analiseobra.js, criticas.js, index.js, intencoes.js, pontuacao.js |
 | re.js | — | camadas.js, eventos.js, index.js, lexico.js, segmentar.js |

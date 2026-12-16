@@ -64,14 +64,36 @@ export const BEATS = {
   afastar: { modo: 'evento', acao: 'mudar_relacao', papeis: (c) => c.outro && { agente: c.foc, paciente: c.outro, delta: -1 }, texto: (c) => `Alguma coisa entre ${c.F} e ${c.O} se fechou.` },
   decidir: { modo: 'evento', acao: 'escolher', papeis: (c) => ({ agente: c.foc }), texto: (c) => `${c.F} decidiu${c.objetivo ? ': ' + c.objetivo : ''}.` },
   resolver: { modo: 'evento', acao: 'resolver_cena', papeis: (c) => ({ agente: c.foc, objetivo: c.objetivo || c.questao || 'a questão', resultado: 'resolvido' }), texto: (c) => `E assim ficou resolvido${c.questao ? ' o que ' + c.F + ' queria saber' : ''}.` },
-  situar: { modo: 'discurso', movimento: 'descrever', texto: (c) => (c.lugar ? `${c.lugar[0].toUpperCase() + c.lugar.slice(1)} estava como sempre.` : 'O lugar estava em silêncio.') },
-  observar: { modo: 'discurso', movimento: 'perceber', texto: (c) => `${c.F} reparou em tudo, devagar.` },
-  lembrar: { modo: 'discurso', movimento: 'lembrar', texto: (c) => `${c.F} se lembrou de como as coisas eram antes.` },
+  situar: { modo: 'discurso', movimento: 'descrever', texto: (c) => c.descricao || (c.lugar ? `${c.lugar[0].toUpperCase() + c.lugar.slice(1)} estava como sempre.` : 'O lugar estava em silêncio.') },
+  observar: { modo: 'discurso', movimento: 'perceber', texto: (c) => c.percepcao || `${c.F} reparou em tudo, devagar.` },
+  lembrar: { modo: 'discurso', movimento: 'lembrar', texto: (c) => c.lembranca || `${c.F} se lembrou de como as coisas eram antes.` },
   interiorizar: { modo: 'discurso', movimento: 'interiorizar', texto: (c) => (c.questao ? `${c.F} ainda pensava nisso: ${nomeQ(c.questao)}.` : `${c.F} ficou um tempo com aquilo por dentro.`) },
   perguntar: { modo: 'discurso', movimento: 'perguntar', texto: (c) => (c.questao ? `${nomeQ(c.questao)}?` : `${c.F} se perguntou o que vinha a seguir.`) },
   contextualizar: { modo: 'discurso', movimento: 'expor', texto: (c) => (c.conflito ? `Havia ${c.conflito}, e todos ali sabiam disso.` : 'O mundo seguia o seu passo.') },
   antecipar: { modo: 'discurso', movimento: 'prenunciar', texto: (c) => (c.consequencia ? `Ninguém sabia ainda, mas logo viria ${c.consequencia}.` : 'Alguma coisa estava para acontecer.') },
 };
+
+/** v4.45: outras formas de dizer cada beat (a primeira é sempre a de BEATS); quem realiza escolhe com `escolher`. */
+export const VARIANTES_BEAT = {
+  chegar: [(c) => `Quando ${c.F} chegou a ${c.lugar}, já era tarde.`, (c) => `${c.F} entrou em ${c.lugar} sem pressa.`, (c) => `O caminho terminou em ${c.lugar}, e ${c.F} parou ali.`],
+  descobrir: [(c) => `Aos poucos, ${c.F} juntou as peças: ${c.info}.`, (c) => `Não houve aviso; de repente ${c.F} soube que ${c.info}.`, (c) => `${c.F} achou a resposta sozinha, onde menos esperava: ${c.info}.`],
+  revelar: [(c) => `Foi ${c.O} quem contou, em voz baixa: ${c.info}.`, (c) => `— ${cap0(c.info)} — disse ${c.O}, e ${c.F} demorou a responder.`, (c) => `${c.O} acabou dizendo o que sabia: ${c.info}.`],
+  confrontar: [(c) => `${c.O} cobrou de ${c.F} uma resposta que não vinha.`, (c) => `Entre ${c.F} e ${c.O}, ninguém cedeu um passo.`, (c) => `${c.O} levantou a voz; ${c.F} sustentou o olhar.`],
+  interferir: [(c) => `${c.O} chegou antes e atrapalhou o que ${c.F} pretendia.`, (c) => `O plano de ${c.F} esbarrou em ${c.O}.`, (c) => `${c.O} fez questão de ficar no meio do caminho.`],
+  aproximar: [(c) => `${c.F} e ${c.O} riram da mesma coisa, pela primeira vez.`, (c) => `${c.O} ofereceu ajuda, e ${c.F} aceitou.`, (c) => `Ficou mais fácil conversar com ${c.O} depois daquilo.`],
+  afastar: [(c) => `${c.F} saiu sem se despedir de ${c.O}.`, (c) => `A conversa com ${c.O} esfriou de vez.`, (c) => `${c.F} percebeu que não podia mais contar com ${c.O}.`],
+  decidir: [(c) => `Estava decidido: ${c.objetivo || 'seguiria em frente'}.`, (c) => `${c.F} escolheu o caminho mais difícil${c.objetivo ? ' — ' + c.objetivo : ''}.`, (c) => `Não dava mais para adiar${c.objetivo ? ': ' + c.objetivo : ''}.`],
+  resolver: [(c) => `No fim, a questão se fechou do jeito que ${c.F} queria.`, (c) => `O que estava em aberto se resolveu ali mesmo.`, (c) => `${c.F} saiu dali com aquilo resolvido.`],
+  situar: [(c) => (c.lugar ? `Em ${c.lugar}, nada parecia ter mudado.` : 'Nada parecia ter mudado.'), (c) => (c.lugar ? `${cap0(c.lugar)} estava mais quieto que de costume.` : 'Estava tudo quieto.')],
+  observar: [(c) => `${c.F} olhou em volta antes de dizer qualquer coisa.`, (c) => `${c.F} prestou atenção nos detalhes.`],
+  lembrar: [(c) => `${c.F} lembrou de uma tarde parecida, muito tempo antes.`, (c) => `Veio a lembrança de casa, sem pedir licença.`],
+  interiorizar: [(c) => (c.info ? `${c.F} ficou pensando no que aquilo mudava.` : `${c.F} guardou o que sentia para mais tarde.`), (c) => `Por dentro, ${c.F} ainda não sabia o que fazer com aquilo.`, (c) => `${c.F} respirou fundo e não disse nada.`],
+  perguntar: [(c) => (c.questao ? `${c.F} queria entender ${nomeQ(c.questao)}.` : `O que viria depois?`), (c) => (c.questao ? `A pergunta não saía da cabeça de ${c.F}: ${nomeQ(c.questao)}?` : `${c.F} não sabia o que esperar.`)],
+  contextualizar: [(c) => (c.conflito ? `Todo mundo ali sabia de ${c.conflito}.` : 'Os dias seguiam iguais, um atrás do outro.'), (c) => 'Naquela época, ninguém fazia muitas perguntas.'],
+  antecipar: [(c) => 'O que vinha pela frente ainda não tinha nome.', (c) => 'Algo estava por vir, e ninguém sabia o quê.', (c) => 'Faltava pouco para tudo mudar.'],
+};
+const cap0 = (t) => String(t).replace(/^(\p{Ll})/u, (m) => m.toUpperCase());
+const formasDe = (b, ctx) => [BEATS[b].texto(ctx), ...(VARIANTES_BEAT[b] || []).map((f) => f(ctx))];
 
 /** Monta um contrato com os campos da seção 60 (o que faltar fica vazio). */
 export function criarContrato(dados = {}) {
@@ -120,6 +142,7 @@ function contexto(c, N) {
   const nome = (k) => (k == null ? null : N?.entidadePorId?.(N.acharEntidade(k))?.nome ?? k);
   return {
     foc: c.focalizador, outro, F: nome(c.focalizador), O: nome(outro), lugar: c.estadoInicial?.lugar ?? null, info: c.informacoesPermitidas[0] ?? null,
+    descricao: c.estadoInicial?.descricao ?? null, percepcao: c.estadoInicial?.percepcao ?? null, lembranca: c.estadoInicial?.lembranca ?? null,
     questao: c.questoesAtivas[0] ?? null, conflito: c.conflitos[0] ?? null, consequencia: c.consequenciasPossiveis[0] ?? null, objetivo: c.estadoInicial?.objetivo ?? null,
   };
 }
@@ -132,7 +155,7 @@ export function planejarBeats(c, N = null) {
 }
 
 /** Realiza a cena: cada beat vira um evento no núcleo ou um movimento de discurso, e uma frase. */
-export function realizarCena(c, N, { beats = null } = {}) {
+export function realizarCena(c, N, { beats = null, escolher = (l) => l[0] } = {}) {
   const erros = validarContrato(c); if (erros.length) return { ok: false, erros, beats: [], texto: '' };
   const ctx = contexto(c, N); const plano = beats ?? planejarBeats(c, N); const saida = [];
   const testemunhas = c.participantes.map((p) => N.pers(p));
@@ -141,10 +164,10 @@ export function realizarCena(c, N, { beats = null } = {}) {
     if (B.modo === 'evento') {
       const papeis = B.papeis(ctx); let ev = null;
       if (papeis) { const p = { ...papeis }; for (const k of ['agente', 'paciente']) if (p[k] != null) p[k] = N.pers(p[k]); try { ev = N.emitir(B.acao, p, { testemunhas, intencao: c.objetivoNarrativo, fonte: 'cena ' + c.id }); } catch { ev = null; } }
-      if (ev) { saida.push({ ...b, modo: 'evento', evento: ev, texto: maiuscula(B.texto(ctx)) }); continue; }
+      if (ev) { saida.push({ ...b, modo: 'evento', evento: ev, texto: maiuscula(escolher(formasDe(b.beat, ctx), b.beat)) }); continue; }
       b = { beat: 'interiorizar', modo: 'discurso', substitui: b.beat, motivo: papeis ? 'o núcleo recusou' : 'faltam papéis' };
     }
-    const D = BEATS[b.beat]; saida.push({ ...b, modo: 'discurso', movimento: D.movimento, texto: maiuscula(D.texto(ctx)) });
+    const D = BEATS[b.beat]; saida.push({ ...b, modo: 'discurso', movimento: D.movimento, texto: maiuscula(escolher(formasDe(b.beat, ctx), b.beat)) }); void D;
   }
   const tipos = new Set(saida.filter((x) => x.evento).map((x) => BEATS[x.beat].acao));
   const realizadas = [...new Set(saida.flatMap((x) => TRANSFORMA_DO_BEAT[x.beat] || []))];

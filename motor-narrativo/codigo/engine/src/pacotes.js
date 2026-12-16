@@ -36,7 +36,7 @@ const listaDeTextos = (x, min = 1) => Array.isArray(x) && x.length >= min && x.e
 export function validarPacote(p) {
   const E = []; const err = (arquivo, caminho, mensagem) => E.push({ arquivo, caminho, mensagem });
   if (!p || typeof p !== 'object') return [{ arquivo: '-', caminho: '-', mensagem: 'o pacote precisa ser um objeto com um campo por arquivo (manifesto, personagens, lugares…)' }];
-  for (const a of ['manifesto', 'personagens', 'lugares', 'poderes', 'regras', 'vocabulario']) if (p[a] == null) err(a + '.json', '-', `arquivo obrigatório ausente: ${a}.json`);
+  for (const a of ['manifesto', 'personagens', 'lugares', 'poderes', 'regras', 'vocabulario']) if (p[a] == null && !(p.manifesto?.enredo === 'generico' && ['poderes', 'vocabulario'].includes(a))) err(a + '.json', '-', `arquivo obrigatório ausente: ${a}.json`);
   // v4.9 · P03-B-02: operadores do universo (opcional) passam pelo mesmo validador da linguagem de ações
   if (p.acoes != null) { const { operadores, realizacoes } = acoesDoPacote(p); operadores.forEach((o, k) => { for (const m of validarOperador(o)) err('acoes.json', `operadores[${k}]`, m); if (OPERADORES.some((g) => g.id === o.id)) err('acoes.json', `operadores[${k}].id`, `${o.id} já é um operador genérico; use outro id ou só "realizacoes"`); }); (p.acoes.leis || []).forEach((l, k) => { const todos = [...OPERADORES, ...operadores]; if (!/^[a-z_]{2,40}$/.test(l.id || '')) err('acoes.json', `leis[${k}].id`, 'id da lei: letras minúsculas e _'); for (const o of l.proibe || []) if (!todos.some((x) => x.id === o)) err('acoes.json', `leis[${k}].proibe`, `operador desconhecido: ${o}`); for (const [o, cs] of Object.entries(l.exige || {})) { if (!todos.some((x) => x.id === o)) err('acoes.json', `leis[${k}].exige.${o}`, `operador desconhecido: ${o}`); for (const c of cs) if (!CONDICOES.has(c.tipo)) err('acoes.json', `leis[${k}].exige.${o}`, `condição desconhecida: ${c.tipo}`); } }); const sis = p.acoes.sistema; if (sis && !operadores.some((o) => o.id === sis.operador)) err('acoes.json', 'sistema.operador', `operador do sistema de poder não declarado: ${sis.operador}`); for (const id of Object.keys(realizacoes)) if (!OPERADORES.some((g) => g.id === id) && !operadores.some((o) => o.id === id)) err('acoes.json', `realizacoes.${id}`, `operador desconhecido: ${id}`); }
   const m = p.manifesto || {};
@@ -44,7 +44,8 @@ export function validarPacote(p) {
   if (!ehTexto(m.nome)) err('manifesto.json', 'nome', 'nome obrigatório (como o universo aparece para o leitor)');
   if (!/^\d+\.\d+\.\d+$/.test(m.versao || '')) err('manifesto.json', 'versao', 'versão no formato 1.0.0');
   if (m.formato !== VERSAO_FORMATO_PACOTE) err('manifesto.json', 'formato', `formato de pacote esperado: ${VERSAO_FORMATO_PACOTE}`);
-  if (!['piloto'].includes(m.enredo)) err('manifesto.json', 'enredo', 'enredo suportado nesta versão: "piloto" (esqueleto do piloto com o vocabulário do pacote)');
+  if (!['piloto', 'generico'].includes(m.enredo)) err('manifesto.json', 'enredo', 'enredo suportado: "piloto" (esqueleto do piloto com o vocabulário do pacote) ou "generico" (enredo por funções de cena, sem papéis fixos)');
+  const GEN = m.enredo === 'generico'; // v4.45 · BUG-024: o enredo genérico não exige nada do piloto (papéis, ambientes, técnicas, vocabulário)
   if (!ehTexto(m.energia)) err('manifesto.json', 'energia', 'nome da energia do universo (ex.: "energia amaldiçoada", "mana")');
   const elenco = Array.isArray(p.personagens) ? p.personagens : [];
   if (!Array.isArray(p.personagens)) err('personagens.json', '-', 'personagens.json deve ser uma lista');
@@ -59,28 +60,29 @@ export function validarPacote(p) {
     if (!listaDeTextos(x.metas)) err('personagens.json', c + '.metas', 'pelo menos uma meta');
     if (!ehTexto(x.voz)) err('personagens.json', c + '.voz', 'voz obrigatória (debochado, severo, seco, calmo, frio, formal…)');
   });
+  if (GEN && !elenco.some((x) => x.papel === 'protagonista')) err('personagens.json', '-', 'o enredo "generico" precisa de pelo menos um personagem com papel "protagonista"');
   if (m.enredo === 'piloto') for (const [id, [papel, g]] of Object.entries(PAPEIS_PILOTO)) { const x = elenco.find((y) => y.id === id); if (!x) err('personagens.json', id, `o enredo "piloto" precisa do papel ${id} (${papel}, gênero ${g})`); else { if (x.papel !== papel) err('personagens.json', id + '.papel', `no enredo "piloto", ${id} é ${papel}`); if (x.genero !== g) err('personagens.json', id + '.genero', `no enredo "piloto", ${id} tem gênero ${g} (as falas e pronomes do esqueleto dependem disso)`); } }
   const lugares = Array.isArray(p.lugares) ? p.lugares : [];
   if (lugares.length < 3) err('lugares.json', '-', 'pelo menos 3 lugares');
   const nomesL = new Set();
   lugares.forEach((l, i) => {
     const c = `[${i}]`; if (!ehTexto(l.nome)) err('lugares.json', c + '.nome', 'lugar sem nome'); nomesL.add(l.nome);
-    if (!Array.isArray(l.amb) || !l.amb.length || l.amb.some((a) => !AMBIENTES.includes(a))) err('lugares.json', c + '.amb', `ambiente entre: ${AMBIENTES.join(', ')}`);
+    if (!Array.isArray(l.amb) || !l.amb.length || l.amb.some((a) => !(GEN ? ehTexto(a) : AMBIENTES.includes(a)))) err('lugares.json', c + '.amb', `ambiente entre: ${AMBIENTES.join(', ')}`);
     for (const k of ['som', 'cheiro', 'luz', 'tato']) if (!listaDeTextos(l[k])) err('lugares.json', `${c}.${k}`, `lugar "${l.nome}" sem ${k} (lista de frases curtas)`);
   });
   for (const a of AMBIENTES) if (!lugares.some((l) => l.amb?.includes(a)) && m.enredo === 'piloto') err('lugares.json', '-', `o enredo "piloto" usa um lugar de ambiente "${a}"`);
   const pod = p.poderes || {};
-  if (!pod.tecnicas || typeof pod.tecnicas !== 'object') err('poderes.json', 'tecnicas', 'tecnicas: objeto com uma lista por id de personagem (e "inimigo")');
+  if (GEN && p.poderes == null) { /* genérico: poderes opcionais */ } else if (!pod.tecnicas || typeof pod.tecnicas !== 'object') err('poderes.json', 'tecnicas', 'tecnicas: objeto com uma lista por id de personagem (e "inimigo")');
   else for (const [k, ts] of Object.entries(pod.tecnicas)) (ts || []).forEach((t, i) => { if (!ehTexto(t.nome) || !ehTexto(t.efeito) || !['ataque', 'defesa', 'percepcao', 'cura', 'movimento'].includes(t.tipo) || typeof t.custo !== 'number') err('poderes.json', `tecnicas.${k}[${i}]`, 'técnica precisa de nome, tipo (ataque, defesa, percepcao, cura, movimento), custo numérico e efeito'); if (t.sistema && !ehTexto(t.sistema)) err('poderes.json', `tecnicas.${k}[${i}].sistema`, 'sistema deve ser texto'); });
   if (m.enredo === 'piloto' && pod.tecnicas) { const g = pod.tecnicas.G || []; for (const t of ['defesa', 'percepcao']) if (!g.some((x) => x.tipo === t)) err('poderes.json', 'tecnicas.G', `o enredo "piloto" precisa de uma técnica de ${t} do protagonista`); if (!(pod.tecnicas.inimigo || []).length) err('poderes.json', 'tecnicas.inimigo', 'técnicas do inimigo genérico'); }
-  if (!listaDeTextos(pod.inimigoGenerico)) err('poderes.json', 'inimigoGenerico', 'lista de nomes do inimigo genérico ("a criatura"…)');
+  if (!GEN && !listaDeTextos(pod.inimigoGenerico)) err('poderes.json', 'inimigoGenerico', 'lista de nomes do inimigo genérico ("a criatura"…)');
   const r = p.regras || {};
   for (const e of EIXOS_REGRAS) if (r[e] == null) err('regras.json', e, `regra ausente: ${e} (objeto com "tipo" e, se quiser, "tags")`); else if (!ehTexto(r[e].tipo)) err('regras.json', e + '.tipo', `regras.${e}.tipo deve ser texto (ex.: "energia interior")`);
   const v = p.vocabulario || {};
   if (v.termos && typeof v.termos !== 'object') err('vocabulario.json', 'termos', 'termos: objeto termo-do-piloto → { "t": termo, "g": "m"|"f" }');
   for (const [k, x] of Object.entries(v.termos || {})) if (!ehTexto(x?.t) || (x.g && !['m', 'f'].includes(x.g))) err('vocabulario.json', `termos["${k}"]`, 'cada termo precisa de "t" (texto) e, se mudar o gênero, "g"');
-  if (!v.figurantes || AMBIENTES.some((a) => !listaDeTextos(v.figurantes[a]))) err('vocabulario.json', 'figurantes', `figurantes por ambiente (${AMBIENTES.join(', ')})`);
-  if (!v.lugaresPorCena) err('vocabulario.json', 'lugaresPorCena', `lugares por tipo de cena (${TIPOS_CENA_LUGAR.join(', ')})`);
+  if (!GEN && (!v.figurantes || AMBIENTES.some((a) => !listaDeTextos(v.figurantes[a])))) err('vocabulario.json', 'figurantes', `figurantes por ambiente (${AMBIENTES.join(', ')})`);
+  if (GEN && !v.lugaresPorCena) { /* genérico: opcional */ } else if (!v.lugaresPorCena) err('vocabulario.json', 'lugaresPorCena', `lugares por tipo de cena (${TIPOS_CENA_LUGAR.join(', ')})`);
   else for (const t of TIPOS_CENA_LUGAR) { const l = v.lugaresPorCena[t]; if (!listaDeTextos(l)) err('vocabulario.json', `lugaresPorCena.${t}`, `lista de lugares para cenas de ${t}`); else for (const n of l) if (!nomesL.has(n)) err('vocabulario.json', `lugaresPorCena.${t}`, `lugar "${n}" não existe em lugares.json`); }
   if (v.nomes && (!listaDeTextos(v.nomes.silabas, 6) || !listaDeTextos(v.nomes.finais, 2))) err('vocabulario.json', 'nomes', 'nomes: { silabas: [≥6], finais: [≥2] } para gerar nomes no estilo do universo');
   (p['eventos-canonicos'] || []).forEach((e, i) => { if (!ehTexto(e.id) || !Number.isInteger(e.cap) || !ehTexto(e.descricao) || !ehTexto(e.cena)) err('eventos-canonicos.json', `[${i}]`, 'evento canônico precisa de id, cap (inteiro), cena (tipo de cena) e descricao'); });
@@ -95,10 +97,10 @@ export class PacoteInvalido extends Error { constructor(id, erros) { super(`paco
 /** Converte um pacote válido no universo que o motor usa. */
 export function carregarPacote(p) {
   const erros = validarPacote(p); if (erros.length) throw new PacoteInvalido(p?.manifesto?.id || '?', erros);
-  const m = p.manifesto, v = p.vocabulario;
+  const m = p.manifesto, v = p.vocabulario || {};
   return {
     id: m.id, nome: m.nome, versao: m.versao, enredo: m.enredo, energia: m.energia, descricao: m.descricao || '',
-    inimigoGenerico: p.poderes.inimigoGenerico, tecnicas: p.poderes.tecnicas, lugares: p.lugares, elenco: p.personagens,
+    inimigoGenerico: p.poderes?.inimigoGenerico ?? [], tecnicas: p.poderes?.tecnicas ?? {}, lugares: p.lugares, elenco: p.personagens,
     figurantes: v.figurantes, lugaresPorCena: v.lugaresPorCena, termos: v.termos || {}, familia: v.familia || null, nomesGerador: v.nomes || null,
     regras: p.regras, faccoes: p.faccoes || [], entidades: p.entidades || [], eventosCanonicos: p['eventos-canonicos'] || [], plano: p.cronologia?.plano || null,
     misterio: p.cronologia?.misterio || null, origem: p,

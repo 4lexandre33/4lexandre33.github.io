@@ -6302,8 +6302,14 @@
    "notas": "v4.23: o arco de cada capítulo depois do piloto sai de AG.decidirArco(\"G\"): o diretor oferece os arcos com a urgência da história e o protagonista pesa pelos próprios traços e necessidades, confere caminho com o GOAP e registra dilemas; cada cena vira intenção dele com plano GOAP (AG.deliberarCena). A/B de 40 capítulos, 12 obras, mesmo avaliador (capítulos 9–40): nova 94,99 → 95,09, antiga 96,03 → 96,26, frases repetidas 5,53 → 5,46 %, 4-gramas distintos 66,93 → 66,99 (peso 0,6; 0,3 e 1,0 piores). Piloto idêntico."
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-024 pacote com enredo próprio (sem esqueleto do piloto) é aceito",
+     "data": "2026-12-16"
+    }
+   ],
    "id": "P01-BUG-024",
    "fase": "P01",
    "titulo": "Corrigir BUG-024: Universos dependentes do piloto",
@@ -6331,7 +6337,10 @@
    "riscos": [],
    "migracao": null,
    "rollback": "reverter o commit",
-   "estimativaComplexidade": 3
+   "estimativaComplexidade": 3,
+   "notas": [
+    "v4.45: validarPacote aceita \"enredo\": \"generico\" (sem papéis, ambientes, técnicas nem vocabulário do piloto; exige uma protagonista) e a obra sai por engine/src/enredo-generico.js — arco por funções de cena (cenas.js), contratos com o elenco e os lugares do pacote, cada beat um evento do núcleo ou um movimento de discurso. O teste está em tests/adversariais/defeitos-v4-arquiteturais.test.js. O piloto não muda (hash idêntico), então não há A/B. Limite: prosa de moldes, nota do avaliador 15–20 contra ~95 do piloto; sem checkpoint nem retomada."
+   ]
   },
   {
    "estado": "pendente",
@@ -15220,8 +15229,14 @@
    "estimativaComplexidade": 2
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/sem-piloto.test.js › elenco livre (sem papéis G/M/B/A obrigatórios)",
+     "data": "2026-12-16"
+    }
+   ],
    "id": "P13-A-01",
    "fase": "P13",
    "titulo": "elenco livre (sem papéis G/M/B/A obrigatórios)",
@@ -15255,7 +15270,10 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 5
+   "estimativaComplexidade": 5,
+   "notas": [
+    "v4.45: elenco livre no enredo genérico — duas protagonistas sem mentor geram obra válida (frases com evento sem violação ou movimento de discurso, função em toda cena, arco que estabelece e resolve, pistas no núcleo, sem nomes do piloto, determinística). O enredo do piloto continua exigindo os seus papéis; levar o elenco livre para o motor completo é a P13-A-02 e a P13-B."
+   ]
   },
   {
    "estado": "pendente",

@@ -690,6 +690,12 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.45 · Universo sem o piloto (especificação mestra v6, incremento 45)
+
+- `"enredo": "generico"` no manifesto do pacote: elenco livre (basta uma protagonista), poderes e vocabulário opcionais; a obra sai por funções de cena (`engine/src/enredo-generico.js`).
+- `VARIANTES_BEAT` e `realizarCena(c, N, { escolher })` para variar a forma de dizer cada beat.
+- Limites: prosa simples; sem checkpoint e retomada no enredo genérico.
+
 ## v4.44 · O acontecimento antes da frase (especificação mestra v6, incremento 44)
 
 - A inversão do fluxo é o padrão: cada ação da frase é planejada e validada no núcleo antes do texto e confirmada com a frase. `experimento.fluxoAntigo` volta ao fluxo da v4.43.

@@ -1,11 +1,11 @@
 {
- "gerado": "2026-12-16T00:14:03.170Z",
+ "gerado": "2026-12-16T00:45:32.180Z",
  "totais": {
-  "modulos": 99,
-  "linhas": 21680,
-  "kb": 1859,
-  "obraKB": 224.7,
-  "naGeracao": 53,
+  "modulos": 100,
+  "linhas": 21799,
+  "kb": 1872,
+  "obraKB": 225,
+  "naGeracao": 55,
   "foraDaGeracao": [
    "analiseobra.js",
    "armazenamento.js",
@@ -13,7 +13,6 @@
    "camadas.js",
    "casar.js",
    "catalogo.js",
-   "cenas.js",
    "classes.js",
    "combinacoes.js",
    "conjugar.js",
@@ -326,16 +325,17 @@
    "exposto": true
   },
   "cenas.js": {
-   "linhas": 156,
-   "kb": 14.2,
-   "exportacoes": 10,
+   "linhas": 179,
+   "kb": 17.8,
+   "exportacoes": 11,
    "imports": [],
    "importadoPor": [
+    "enredo-generico.js",
     "index.js"
    ],
    "responsabilidade": "Motor narrativo — v4.43 · P06-F: cenas funcionais (seção 60) — contrato de cena, funções de cena e beats.",
    "mencoesTeste": 0,
-   "naGeracao": false,
+   "naGeracao": true,
    "exposto": true
   },
   "classes.js": {
@@ -659,6 +659,23 @@
    "responsabilidade": "Leitor de emoções, motivos, gatilhos, oposição, obstáculos e necessidade em QUALQUER texto (Parte 23, faixa 161).",
    "mencoesTeste": 2,
    "naGeracao": false,
+   "exposto": true
+  },
+  "enredo-generico.js": {
+   "linhas": 92,
+   "kb": 8.5,
+   "exportacoes": 1,
+   "imports": [
+    "nucleo.js",
+    "cenas.js",
+    "prosa.js"
+   ],
+   "importadoPor": [
+    "obra.js"
+   ],
+   "responsabilidade": "Motor narrativo — v4.45 · BUG-024: enredo genérico, sem o esqueleto do piloto.",
+   "mencoesTeste": 0,
+   "naGeracao": true,
    "exposto": true
   },
   "enredo.js": {
@@ -1299,6 +1316,7 @@
    "importadoPor": [
     "acoes.js",
     "contratos.js",
+    "enredo-generico.js",
     "estaticos.js",
     "index.js",
     "index.js",
@@ -1327,8 +1345,8 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 1675,
-   "kb": 224.7,
+   "linhas": 1677,
+   "kb": 225,
    "exportacoes": 6,
    "imports": [
     "escritor.js",
@@ -1339,6 +1357,7 @@
     "frio.js",
     "universos.js",
     "pacotes.js",
+    "enredo-generico.js",
     "aprendizado.js",
     "limites.js",
     "memoria.js",
@@ -1422,8 +1441,8 @@
    "exposto": true
   },
   "pacotes.js": {
-   "linhas": 165,
-   "kb": 16.3,
+   "linhas": 167,
+   "kb": 16.9,
    "exportacoes": 11,
    "imports": [
     "morfologia.js",
@@ -1523,6 +1542,7 @@
    "importadoPor": [
     "criticos.js",
     "dialogo.js",
+    "enredo-generico.js",
     "estaticos.js",
     "leitorseres.js",
     "obra.js",

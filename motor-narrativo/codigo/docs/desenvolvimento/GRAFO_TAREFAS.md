@@ -47,7 +47,7 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P01-BUG-021 | Corrigir BUG-021: Vazamento epistemológico por presença | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-021 presença não é percepção |
 | P01-BUG-022 | Corrigir BUG-022: Inventário multiversal não influencia geração | P0 | 3 | pendente | P00-D | — |
 | P01-BUG-023 | Corrigir BUG-023: Protagonista fora da autoridade do GOAP | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-023 decisões do protagonista passam pelo planejador do agente; tests/integracao/protagonista-deliberacao.test.js › numa obra, cada capítulo depois do piloto e cada cena passam pelo deliberador; a retomada é idêntica; tests/integracao/protagonista-deliberacao.test.js › o arco escolhido segue a urgência, mas os traços do protagonista desempatam |
-| P01-BUG-024 | Corrigir BUG-024: Universos dependentes do piloto | P0 | 3 | pendente | P00-D | — |
+| P01-BUG-024 | Corrigir BUG-024: Universos dependentes do piloto | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-024 pacote com enredo próprio (sem esqueleto do piloto) é aceito |
 | P01-BUG-025 | Corrigir BUG-025: Descrições e ações sem finalidade | P0 | 3 | pendente | P00-D | — |
 | P01-BUG-026 | Corrigir BUG-026: Diálogos sem correspondência proposicional | P0 | 3 | pendente | P00-D | — |
 | P01-BUG-027 | Corrigir BUG-027: Retórica de importância sem acontecimento | P0 | 3 | pendente | P00-D | — |
@@ -369,7 +369,7 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P13-C | Importação de premissas | P1 | 6 | pendente | P13-B, P13-C-01, P13-C-02 | — |
 | P13-D | Multiverso completo (inventário e objetivos influenciam) | P1 | 8 | pendente | P04-A, P13-B, P01-BUG-022, P13-D-01, P13-D-02 | — |
 | P13-E | Cânone e divergências com recálculo | P1 | 4 | pendente | P06-C, P13-D, P13-E-01 | — |
-| P13-A-01 | elenco livre (sem papéis G/M/B/A obrigatórios) | P1 | 5 | pendente | P03-G, P06-A, P01-BUG-024 | — |
+| P13-A-01 | elenco livre (sem papéis G/M/B/A obrigatórios) | P1 | 5 | concluida | P03-G, P06-A, P01-BUG-024 | tests/integracao/sem-piloto.test.js › elenco livre (sem papéis G/M/B/A obrigatórios) |
 | P13-A-02 | enredo genérico sem nomes do piloto no núcleo | P1 | 4 | pendente | P03-G, P06-A, P13-A-01 | — |
 | P13-B-01 | pastas generos/, premissas/, sistemas/ e estilos/ | P1 | 3 | pendente | P13-A | — |
 | P13-C-01 | importação de premissa em JSON validada | P1 | 3 | pendente | P13-B | — |
@@ -852,7 +852,7 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 
 ## P13-A · Eliminar dependência do piloto
 
-- **P13-A-01** elenco livre (sem papéis G/M/B/A obrigatórios) _(pendente, P1, complexidade 5)_
+- **P13-A-01** elenco livre (sem papéis G/M/B/A obrigatórios) _(concluida, P1, complexidade 5)_
   - aceita quando: universo com duas protagonistas e sem mentor gera obra válida
   - teste: `tests/integracao/sem-piloto.test.js › elenco livre (sem papéis G/M/B/A obrigatórios)`
   - depende de: P03-G, P06-A, P01-BUG-024

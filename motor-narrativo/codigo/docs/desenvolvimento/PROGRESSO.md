@@ -2,6 +2,27 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 45 · 2026-12-15 · v4.45.0 · BUG-024 e P13-A-01: universo sem o piloto (enredo genérico, elenco livre)
+
+- **BUG-024 (início do caminho crítico):** um pacote pode declarar `"enredo": "generico"`.
+  - O validador deixa de exigir o que é do piloto: os sete papéis, os ambientes dele, as técnicas do protagonista, o inimigo genérico, figurantes e lugares por tipo de cena. Poderes e vocabulário ficam opcionais.
+  - Exige pelo menos um personagem com papel "protagonista".
+- **A obra sai por `engine/src/enredo-generico.js`:**
+  - um arco com começo (estabelecer, apresentar, desenvolver), meio (investigar, complicar, descobrir, revelar, confrontar, descansar…) e fim (confrontar, resolver, transformar), montado com as funções de cena da v4.43;
+  - cada cena é um contrato com o elenco e os lugares do pacote;
+  - as pistas vêm das entidades do pacote, reveladas uma vez a cada personagem;
+  - a descrição do lugar sai das frases sensoriais do pacote;
+  - cada beat é um evento do núcleo ou um movimento de discurso.
+- **Frases dos beats:** ganharam outras formas de dizer (`VARIANTES_BEAT`). O enredo genérico escolhe a forma ainda não usada na obra e aplica as contrações ("do farol", "na casa").
+- **P13-A-01 · elenco livre:** um universo inventado com duas protagonistas, um antagonista, um aliado e nenhum mentor gera uma obra válida. Cada frase com evento sem violação ou com movimento de discurso, toda cena com função, um arco que estabelece e resolve, pistas no núcleo, nenhum nome do piloto, e a obra é determinística.
+
+**Limites, ditos claramente:**
+- **Prosa:** é a dos moldes de cena, bem abaixo do piloto. A nota do avaliador fica em 15–20 nos capítulos do teste, contra ~95 do piloto, e 18 % das frases se repetem.
+- **Checkpoint e retomada:** ainda não existem no enredo genérico (recusa com mensagem).
+- **Motor completo:** o enredo do piloto continua exigindo os seus papéis. Levar o elenco livre para ele é a P13-A-02 e a P13-B.
+
+**Texto do piloto:** idêntico (hash `de9b19f6…`).
+
 ## Incremento 44 · 2026-12-15 · v4.44.0 · P03-G concluída: a inversão do fluxo é o padrão
 
 **Por que a v4.26 perdia em obras longas, e a correção.** Numa frase composta ("Gojo pegou a faca e…"), a segunda oração recebia o plano da primeira e repetia a mesma ação sobre o mesmo objeto. A diversidade caía (4-gramas distintos −0,49 ± 0,18 pp em 12 obras de 40 capítulos). Agora cada ação da frase tem o seu plano (`planoPorUso`). Somado a isso:
