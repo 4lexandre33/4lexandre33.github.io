@@ -1,11 +1,11 @@
 {
- "gerado": "2026-12-16T22:53:24.272Z",
+ "gerado": "2026-12-16T23:32:37.824Z",
  "totais": {
-  "modulos": 102,
-  "linhas": 22312,
-  "kb": 1937,
-  "obraKB": 253.7,
-  "naGeracao": 56,
+  "modulos": 103,
+  "linhas": 22390,
+  "kb": 1944,
+  "obraKB": 255.9,
+  "naGeracao": 57,
   "foraDaGeracao": [
    "analiseobra.js",
    "armazenamento.js",
@@ -911,8 +911,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 796,
-   "kb": 44.9,
+   "linhas": 797,
+   "kb": 45,
    "exportacoes": 9,
    "imports": [
     "intencoes.js",
@@ -1024,7 +1024,8 @@
     "memoria-contratos.js",
     "planejador.js",
     "espaco-tempo.js",
-    "correspondencia.js"
+    "correspondencia.js",
+    "retorica.js"
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
@@ -1364,8 +1365,8 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 1833,
-   "kb": 253.7,
+   "linhas": 1843,
+   "kb": 255.9,
    "exportacoes": 6,
    "imports": [
     "escritor.js",
@@ -1402,6 +1403,7 @@
     "morfologia.js",
     "sintaxe.js",
     "revisao.js",
+    "retorica.js",
     "pontuacao.js",
     "criticas.js",
     "dados/calibracao.js",
@@ -1695,6 +1697,20 @@
    "responsabilidade": "Motor narrativo — v4.40 · P06-E: replanejamento autônomo (seção 59).",
    "mencoesTeste": 0,
    "naGeracao": false,
+   "exposto": true
+  },
+  "retorica.js": {
+   "linhas": 67,
+   "kb": 4.6,
+   "exportacoes": 3,
+   "imports": [],
+   "importadoPor": [
+    "index.js",
+    "obra.js"
+   ],
+   "responsabilidade": "v4.61 · BUG-027 / seção 77 — intensidade retórica fundamentada.",
+   "mencoesTeste": 0,
+   "naGeracao": true,
    "exposto": true
   },
   "revisao.js": {

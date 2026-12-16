@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      4.60.0
+// @version      4.61.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -852,7 +852,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.60.0";
+  var VERSAO = "4.61.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -9315,6 +9315,65 @@ N11.extincao 0.5: sumir desaparecer
     OPOSTO_DE.set(a, b);
     OPOSTO_DE.set(b, a);
   }
+
+  // engine/src/retorica.js
+  var TRANSFORMA = /* @__PURE__ */ new Set(["morrer", "ferir", "revelar", "trair", "desmentir", "interferir", "mentir"]);
+  var relForte = (e) => e.tipo === "mudar_relacao" && Math.abs(+e.papeis?.delta || 0) >= 1.5;
+  var consequenciaReal = (e) => e.tipo === "consequencia" && ["custo", "punicao", "alteracao", "propagacao", "recompensa"].includes(e.papeis?.papel);
+  var RETORICA_PRECONDICOES = Object.freeze([
+    {
+      id: "transformacao",
+      expressao: "Então tudo mudou",
+      requisito: "Transformação significativa",
+      rx: /\b(tudo mudou|alguma coisa mudou|deixou de ser um dia comum|tudo começou ali)\b/i,
+      verificar: (x) => ["sim", "naoEPior"].includes(x.resultado) && x.eventos.some((e) => TRANSFORMA.has(e.tipo) || relForte(e) || consequenciaReal(e))
+    },
+    {
+      id: "expectativa",
+      expressao: "O que ninguém esperava",
+      requisito: "Baixa expectativa fundamentada",
+      rx: /\b(o que ninguém esperava|nada naquele dia indicava)\b/i,
+      verificar: (x) => ["simMas", "naoEPior"].includes(x.resultado) || x.eventos.some((e) => e.tipo === "interferir" || e.surpresa)
+    },
+    {
+      id: "primeira_vez",
+      expressao: "Pela primeira vez",
+      requisito: "Verificação histórica",
+      rx: /\bpela primeira vez\b(?! em (dias|semanas|meses|anos|muito tempo))/i,
+      destacavel: /,? ?\bpela primeira vez\b,?/i,
+      excecao: /\bcomo quem (faz|vê|ouve|sente)[^.]*pela primeira vez/i,
+      verificar: (x) => x.eventos.length > 0 && x.eventos.every((e) => !x.jaAconteceu(e.tipo, e.papeis?.agente))
+    },
+    {
+      id: "finalmente",
+      expressao: "Finalmente",
+      requisito: "Espera ou objetivo anterior",
+      rx: /\b(finalmente|enfim)\b/i,
+      destacavel: /,? ?\b(finalmente|enfim)\b,?/i,
+      verificar: (x) => x.resultado === "sim" && x.objetivoVelho
+    },
+    {
+      id: "duradoura",
+      expressao: "Nunca mais seria o mesmo",
+      requisito: "Mudança duradoura",
+      rx: /\b(nunca mais (seria|foi)|ia lembrar por muito tempo)\b/i,
+      verificar: (x) => x.eventos.some((e) => e.tipo === "morrer" || e.tipo === "ferir" || relForte(e) || consequenciaReal(e) && e.papeis?.papel !== "recompensa")
+    },
+    {
+      id: "compreensao",
+      expressao: "Naquele instante compreendeu",
+      requisito: "Aquisição de conhecimento",
+      rx: /\b(compreendeu|caiu a ficha|se deu conta|entendeu tudo)\b/i,
+      verificar: (x) => x.tipoFrase === "emocao" || x.eventos.some((e) => e.tipo === "saber" || e.tipo === "revelar")
+    },
+    {
+      id: "pior_por_vir",
+      expressao: "O pior ainda estava por vir",
+      requisito: "Consequência futura sustentada",
+      rx: /\b(o pior ainda estava por vir|o pior ainda viria)\b/i,
+      verificar: (x) => !!x.pendenteFuturo
+    }
+  ]);
 
   // engine/src/obra.js
   var VERBOS_DO_MUNDO = VERBOS.filter((v) => verboDoMundo(v.inf));

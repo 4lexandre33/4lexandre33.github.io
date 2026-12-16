@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-16 · v4.61.0 · Especificação mestra v6, incremento 61 (sem falsas promessas)
+
+Frases como "Então aconteceu o que ninguém esperava" ou "Finalmente…" agora só ficam no texto quando a história as sustenta: algo inesperado de fato aconteceu, ou havia uma espera que terminou. Quando não, a expressão sai ou a frase não é usada. A nota não mudou.
+
 ## 2026-12-16 · v4.60.0 · Especificação mestra v6, incremento 60 (cada descrição tem um porquê)
 
 Antes, as descrições do lugar eram sorteadas. Agora cada uma tem uma finalidade decidida antes: abrir a cena, mostrar que a luz mudou, refletir o que o protagonista sente, chamar a atenção para um objeto importante, sugerir uma pista, marcar um contraste ou mostrar o que ele percebe. A quantidade de descrições é a mesma, e a nota não mudou.

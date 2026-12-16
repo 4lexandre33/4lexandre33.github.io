@@ -558,6 +558,7 @@ var MotorNarrativo = (() => {
     RELACOES: () => RELACOES,
     RELOGIOS: () => RELOGIOS,
     REQUISITOS: () => REQUISITOS,
+    RETORICA_PRECONDICOES: () => RETORICA_PRECONDICOES,
     SENTIDOS_PT: () => SENTIDOS_PT,
     SUBSISTEMAS_DECISAO: () => SUBSISTEMAS_DECISAO,
     SX: () => sintaxe_exports,
@@ -757,6 +758,7 @@ var MotorNarrativo = (() => {
     exporEstado: () => exporEstado,
     exportarMundo: () => exportarMundo,
     exportarViajante: () => exportarViajante,
+    expressoesDe: () => expressoesDe,
     extrairEventos: () => extrairEventos,
     fabricar: () => fabricar,
     fabulaDe: () => fabulaDe,
@@ -768,6 +770,7 @@ var MotorNarrativo = (() => {
     fraseNumero: () => fraseNumero,
     frasesDeChegada: () => frasesDeChegada,
     funcaoDe: () => funcaoDe,
+    fundamentar: () => fundamentar,
     generoDe: () => generoDe,
     gerador: () => gerador,
     gerarFormas: () => gerarFormas,
@@ -3197,7 +3200,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.60.0";
+  var VERSAO = "4.61.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -23422,6 +23425,89 @@ ${corpo.join("\n\n")}`;
     return { melhor: cands[b], nota: notas[b], gerados: cands.length, notas };
   }
 
+  // engine/src/retorica.js
+  var TRANSFORMA2 = /* @__PURE__ */ new Set(["morrer", "ferir", "revelar", "trair", "desmentir", "interferir", "mentir"]);
+  var relForte = (e) => e.tipo === "mudar_relacao" && Math.abs(+e.papeis?.delta || 0) >= 1.5;
+  var consequenciaReal = (e) => e.tipo === "consequencia" && ["custo", "punicao", "alteracao", "propagacao", "recompensa"].includes(e.papeis?.papel);
+  var RETORICA_PRECONDICOES = Object.freeze([
+    {
+      id: "transformacao",
+      expressao: "Então tudo mudou",
+      requisito: "Transformação significativa",
+      rx: /\b(tudo mudou|alguma coisa mudou|deixou de ser um dia comum|tudo começou ali)\b/i,
+      verificar: (x) => ["sim", "naoEPior"].includes(x.resultado) && x.eventos.some((e) => TRANSFORMA2.has(e.tipo) || relForte(e) || consequenciaReal(e))
+    },
+    {
+      id: "expectativa",
+      expressao: "O que ninguém esperava",
+      requisito: "Baixa expectativa fundamentada",
+      rx: /\b(o que ninguém esperava|nada naquele dia indicava)\b/i,
+      verificar: (x) => ["simMas", "naoEPior"].includes(x.resultado) || x.eventos.some((e) => e.tipo === "interferir" || e.surpresa)
+    },
+    {
+      id: "primeira_vez",
+      expressao: "Pela primeira vez",
+      requisito: "Verificação histórica",
+      rx: /\bpela primeira vez\b(?! em (dias|semanas|meses|anos|muito tempo))/i,
+      destacavel: /,? ?\bpela primeira vez\b,?/i,
+      excecao: /\bcomo quem (faz|vê|ouve|sente)[^.]*pela primeira vez/i,
+      verificar: (x) => x.eventos.length > 0 && x.eventos.every((e) => !x.jaAconteceu(e.tipo, e.papeis?.agente))
+    },
+    {
+      id: "finalmente",
+      expressao: "Finalmente",
+      requisito: "Espera ou objetivo anterior",
+      rx: /\b(finalmente|enfim)\b/i,
+      destacavel: /,? ?\b(finalmente|enfim)\b,?/i,
+      verificar: (x) => x.resultado === "sim" && x.objetivoVelho
+    },
+    {
+      id: "duradoura",
+      expressao: "Nunca mais seria o mesmo",
+      requisito: "Mudança duradoura",
+      rx: /\b(nunca mais (seria|foi)|ia lembrar por muito tempo)\b/i,
+      verificar: (x) => x.eventos.some((e) => e.tipo === "morrer" || e.tipo === "ferir" || relForte(e) || consequenciaReal(e) && e.papeis?.papel !== "recompensa")
+    },
+    {
+      id: "compreensao",
+      expressao: "Naquele instante compreendeu",
+      requisito: "Aquisição de conhecimento",
+      rx: /\b(compreendeu|caiu a ficha|se deu conta|entendeu tudo)\b/i,
+      verificar: (x) => x.tipoFrase === "emocao" || x.eventos.some((e) => e.tipo === "saber" || e.tipo === "revelar")
+    },
+    {
+      id: "pior_por_vir",
+      expressao: "O pior ainda estava por vir",
+      requisito: "Consequência futura sustentada",
+      rx: /\b(o pior ainda estava por vir|o pior ainda viria)\b/i,
+      verificar: (x) => !!x.pendenteFuturo
+    }
+  ]);
+  function expressoesDe(texto) {
+    return RETORICA_PRECONDICOES.filter((r) => r.rx.test(texto) && !(r.excecao && r.excecao.test(texto)));
+  }
+  function fundamentar(texto, x) {
+    let t2 = texto;
+    const verificadas = [], removidas = [], falhas = [];
+    for (const r of expressoesDe(texto)) {
+      if (r.verificar(x)) {
+        verificadas.push(r.id);
+        continue;
+      }
+      if (r.destacavel) {
+        const t22 = t2.replace(r.destacavel, " ").replace(/\s{2,}/g, " ").replace(/\s+([,.;!?])/g, "$1").replace(/^[\s,;—]+/, "").replace(/([—–]) ([,.])/g, "$1$2").trim();
+        const t3 = t22.charAt(0).toUpperCase() + t22.slice(1);
+        if (t3 !== t2 && t3.length > 5 && !r.rx.test(t3)) {
+          t2 = t3;
+          removidas.push(r.id);
+          continue;
+        }
+      }
+      falhas.push(r.id);
+    }
+    return { texto: t2, ok: !falhas.length, verificadas, removidas, falhas };
+  }
+
   // engine/src/dados/calibracao.js
   var VERSAO_CALIBRACAO = "v1 · 16 capítulos · sementes p,gojo,s5,s6";
   var PESOS_CALIBRADOS = { "causal": 19.37, "continuidade": 13.71, "personagens": 13.54, "naturalidade": 5.43, "coesao": 22.4, "dialogos": 2.28, "relevancia": 14.44, "emocional": 4.74, "diversidade": 4.1 };
@@ -23429,7 +23515,7 @@ ${corpo.join("\n\n")}`;
   var VALIDACAO = { "embaralhar": { "total": 0.875, "antigo": 0 }, "concordancia": { "total": 1, "antigo": 0 }, "duplicar": { "total": 1, "antigo": 1 }, "semResposta": { "total": 1, "antigo": 0.833 }, "inchar": { "total": 1, "antigo": 1 }, "vocabularioRaro": { "total": 0.792, "antigo": 0 } };
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.60.0";
+  var VERSAO_CHECKPOINT = "4.61.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v) => verboDoMundo(v.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v) => !verboDoMundo(v.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -24752,8 +24838,26 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         }
         return t2;
       };
+      const contextoRetorico = () => {
+        const evs = (NUC.eventosDoCapitulo(c + 1) || []).filter((e) => e.instante.cena === cenaAtual);
+        const antes = /* @__PURE__ */ new Set();
+        for (const e of NUC.eventos || []) if (!(e.instante.cap === c + 1 && e.instante.cena === cenaAtual)) antes.add(e.tipo + "|" + e.papeis?.agente);
+        return { eventos: evs, resultado: ctx.resultadoCena ?? null, jaAconteceu: (tipo, ag) => antes.has(tipo + "|" + ag), objetivoVelho: !!ctx.objetivoVelho, pendenteFuturo: (CAS.pendentes || []).some((p) => p.em > c + 1) };
+      };
+      const RET = cont.retorica || (cont.retorica = { verificadas: 0, removidas: 0, recusadas: 0, avaliacoesRetiradas: 0, avaliacoesMantidas: 0 });
       const frase = (t2, meta2 = {}, frouxo = false) => {
         var _a2;
+        if (!EXP.retoricaLivre && t2 && meta2.tipo !== "avaliacao" && expressoesDe(t2).length) {
+          const r = fundamentar(t2, { ...contextoRetorico(), tipoFrase: meta2.tipo });
+          RET.verificadas += r.verificadas.length;
+          RET.removidas += r.removidas.length;
+          if (!r.ok) {
+            RET.recusadas++;
+            OBS.ultimo = "retórica sem fundamento";
+            return false;
+          }
+          t2 = r.texto;
+        }
         if (EXP.eventoAntes && SLOT?.usado && (EXP.planoPorUso ? SLOT.planos : SLOT.plano ? [SLOT.plano] : []).some((p) => contradiz(t2, { tipo: verboDoMundo(p.v.inf)?.mundo?.evento, objetoNome: p.n.s }))) {
           cont.contradicoesRejeitadas = (cont.contradicoesRejeitadas || 0) + 1;
           if (DEC) {
@@ -25808,6 +25912,9 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         ctxAnterior.tipo = ctx.tipo ?? null;
         ctx.descr = null;
         ctx.tipo = tipo;
+        ctx.resultadoCena = null;
+        ctx.avalPend = null;
+        ctx.objetivoVelho = false;
         const rP = DEC ? gerador(`${opcoes.semente ?? "obra"}|props|${c + 1}|${k}`) : null;
         for (let i = 0; i < 4 && cands.length; i++) {
           const n = rP ? cands[Math.floor(rP() * cands.length)] : escolher2(cands, "props" + lugar.nome);
@@ -26390,6 +26497,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         const ehCentral = pc.saga && tipo === pc.central && !centralFeita;
         if (ehCentral) centralFeita = true;
         const ini = pc.saga ? SG.iniciarCena(tipo, c + 1, ctx.outro, ehCentral) : E2.iniciarCena(tipo, c + 1, ctx.outro, contra);
+        ctx.objetivoVelho = !!(ini.g && ((ini.g.criadoEm ?? c + 1) < c + 1 || (ini.g.tentativas?.length || 0) > 0 || ini.g.pai && (ini.g.pai.criadoEm ?? c + 1) < c + 1));
         if (!EXP.semEventoDeCena) INT_CENA.atual = ini.g?.descricao || tipo;
         if (!EXP.semEventoDeCena) cenaEv = NUC.emitir("iniciar_cena", { agente: "G", local: lugar.nome, paciente: ctx.outro && P4[ctx.outro] ? ctx.outro : void 0 }, { intencao: ini.g?.descricao || tipo, fonte: "plano de cena", testemunhas: (MW.sit?.presentes || []).filter((x) => P4[x]) });
         if (ini.g && !EXP.diretorDecide) AG2.deliberarCena("G", c + 1, tipo, ini.g.descricao);
@@ -26414,7 +26522,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         }
         if (ini.g) {
           if (obst) frase(obst.texto, { tipo: "obstaculo", quem: "G", classe: obst.classe, ativo: obst.ativo }, true);
-          if (rnd() < 0.4) frase(escolher2(AVALIACAO, "aval"), { tipo: "avaliacao" }, true);
+          if (rnd() < 0.4 && frase(escolher2(AVALIACAO, "aval"), { tipo: "avaliacao" }, true)) ctx.avalPend = frases[frases.length - 1];
           let sozinho = false;
           if (ctx.outro && ["treino", "luta", "investigacao", "viagem", "segredo"].includes(tipo) && (MOT.crenca("G") ?? 0) >= 6 && rnd() < 0.3) {
             sozinho = true;
@@ -26472,6 +26580,23 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
               if (k2.papel === "custo") P4.G.energia = Math.max(0, P4.G.energia - 10);
               if (!bom) RD.pendente(c + 1, tipo, ini.g.descricao);
               if (!bom && ctx.descartada && rnd() < 0.5) frase(`Talvez ${ctx.descartada} tivesse sido melhor.`, { tipo: "interior", quem: "G", escolha: true, funcao: "interiorizar" }, "medio");
+            }
+          }
+          ctx.resultadoCena = r.resultado;
+          if (ctx.avalPend && !EXP.retoricaLivre) {
+            const fA = ctx.avalPend;
+            ctx.avalPend = null;
+            const rr = fundamentar(fA.texto, { ...contextoRetorico(), tipoFrase: "avaliacao" });
+            if (!rr.ok) {
+              const i = frases.lastIndexOf(fA);
+              if (i >= 0) {
+                frases.splice(i, 1);
+                palavras5 -= contar(fA.texto);
+              }
+              RET.avaliacoesRetiradas++;
+            } else {
+              RET.avaliacoesMantidas++;
+              RET.verificadas += rr.verificadas.length;
             }
           }
           const DES2 = { sim: 0.8, simMas: 0.35, nao: -0.55, naoEPior: -0.9 }[r.resultado] ?? 0;
@@ -26778,6 +26903,10 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       relogio: REL2.exportar(),
       narrador: NARRADOR,
       genero: opcoes.genero || U.genero || "realista",
+      retorica: cont.retorica || null,
+      finalidadesDescricao: cont.finalidades || null,
+      descricoesSemFinalidade: cont.descricoesSemFinalidade || 0,
+      // v4.60–61
       chegadasNarradas: cont.chegadasNarradas,
       falasDeAusentesSemReparo: cont.falasDeAusentesSemReparo,
       curasPeloTempo: cont.curasPeloTempo,

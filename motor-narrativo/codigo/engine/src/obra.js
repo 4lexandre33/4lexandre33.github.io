@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.60.0';
+export const VERSAO_CHECKPOINT = '4.61.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -48,6 +48,7 @@ import { criarFocalizacao } from './focalizacao.js';
 import { registrarLemas, contrairPrep } from './morfologia.js';
 import * as SX from './sintaxe.js';
 import { revisarCapitulo, selecionar } from './revisao.js';
+import { expressoesDe, fundamentar } from './retorica.js';
 import { pontuarCapitulo, PESOS_INICIAIS } from './pontuacao.js';
 import { resumirCriticas } from './criticas.js';
 import { PESOS_CALIBRADOS, VERSAO_CALIBRACAO } from './dados/calibracao.js';
@@ -893,7 +894,11 @@ export function* gerarObra(opcoes = {}) {
       if (meta.tipo === 'fala' && ultimaFala && criticoDialogo(`${ultimaFala}\n${t}`).some((o) => o.codigo === 'DIAL-ECO')) { cont.criticos['DIAL-ECO'] = (cont.criticos['DIAL-ECO'] || 0) + 1; return null; }
       return t;
     };
-    const frase = (t, meta = {}, frouxo = false) => { if (EXP.eventoAntes && SLOT?.usado && (EXP.planoPorUso ? SLOT.planos : SLOT.plano ? [SLOT.plano] : []).some((p) => contradizEvento(t, { tipo: verboDoMundo(p.v.inf)?.mundo?.evento, objetoNome: p.n.s }))) { cont.contradicoesRejeitadas = (cont.contradicoesRejeitadas || 0) + 1; if (DEC) { if (!EXP.semTransacao && MW.desfazerCandidato) MW.desfazerCandidato(); NUC.descartar(); } /* v4.56: a recusa também desfaz o que o candidato mexeu */ return false; } /* v4.26 · P03-G-03: o texto não pode desdizer o evento planejado */ OBS.ultimo = null; const c0 = OBS.contar(); const viol = !EXP.semNucleo && !meta.central && NUC.pendenteViolado(); if (viol) cont.criticos['PRE-CONDICAO'] = (cont.criticos['PRE-CONDICAO'] || 0) + 1; const t2 = viol ? null : criticar0(t, meta); if (t2 === null) { if (!EXP.semTransacao && MW.desfazerCandidato) MW.desfazerCandidato(); NUC.descartar(); OBS.ultimo = viol ? 'pré-condição pendente' : !t ? 'gerador sem candidato' : 'crítico local da frase'; OBS.rejeitar(t, meta, c0); return false; } t = t2; const ok = frase0(t, meta, frouxo); if (ok) marcarFrase(t); if (ok && meta.tipo === 'fala') ultimaFala = t; if (!EXP.semTransacao && MW.confirmarCandidato) (ok ? MW.confirmarCandidato() : MW.desfazerCandidato()); const n0 = NUC.totalEventos(); ok ? NUC.confirmar() : NUC.descartar(); if (ok) { const nv = NUC.totalEventos() > n0 ? NUC.eventosDesde(n0, n0 + 6).map((e) => e.id) : null; if (EXP.eventoAntes && frases.length) frases[frases.length - 1].idxCena ??= cenaAtual; if (nv && frases.length) { frases[frases.length - 1].ev = nv; frases[frases.length - 1].evOrigem = AVULSO.n ? 'plano' : 'propria'; } else if (cenaEv && frases.length && !EXP.semEventoDeCena) { frases[frases.length - 1].ev = [cenaEv]; frases[frases.length - 1].evOrigem = 'cena'; } } else OBS.rejeitar(t, meta, c0); AVULSO.n = 0; return ok; };
+    // v4.61 · BUG-027: o que a cena já sabe para fundamentar uma expressão de importância
+    const contextoRetorico = () => { const evs = (NUC.eventosDoCapitulo(c + 1) || []).filter((e) => e.instante.cena === cenaAtual); const antes = new Set(); for (const e of NUC.eventos || []) if (!(e.instante.cap === c + 1 && e.instante.cena === cenaAtual)) antes.add(e.tipo + '|' + e.papeis?.agente);
+      return { eventos: evs, resultado: ctx.resultadoCena ?? null, jaAconteceu: (tipo, ag) => antes.has(tipo + '|' + ag), objetivoVelho: !!ctx.objetivoVelho, pendenteFuturo: (CAS.pendentes || []).some((p) => p.em > c + 1) }; };
+    const RET = (cont.retorica ||= { verificadas: 0, removidas: 0, recusadas: 0, avaliacoesRetiradas: 0, avaliacoesMantidas: 0 });
+    const frase = (t, meta = {}, frouxo = false) => { if (!EXP.retoricaLivre && t && meta.tipo !== 'avaliacao' && expressoesDe(t).length) { const r = fundamentar(t, { ...contextoRetorico(), tipoFrase: meta.tipo }); RET.verificadas += r.verificadas.length; RET.removidas += r.removidas.length; if (!r.ok) { RET.recusadas++; OBS.ultimo = 'retórica sem fundamento'; return false; } t = r.texto; } if (EXP.eventoAntes && SLOT?.usado && (EXP.planoPorUso ? SLOT.planos : SLOT.plano ? [SLOT.plano] : []).some((p) => contradizEvento(t, { tipo: verboDoMundo(p.v.inf)?.mundo?.evento, objetoNome: p.n.s }))) { cont.contradicoesRejeitadas = (cont.contradicoesRejeitadas || 0) + 1; if (DEC) { if (!EXP.semTransacao && MW.desfazerCandidato) MW.desfazerCandidato(); NUC.descartar(); } /* v4.56: a recusa também desfaz o que o candidato mexeu */ return false; } /* v4.26 · P03-G-03: o texto não pode desdizer o evento planejado */ OBS.ultimo = null; const c0 = OBS.contar(); const viol = !EXP.semNucleo && !meta.central && NUC.pendenteViolado(); if (viol) cont.criticos['PRE-CONDICAO'] = (cont.criticos['PRE-CONDICAO'] || 0) + 1; const t2 = viol ? null : criticar0(t, meta); if (t2 === null) { if (!EXP.semTransacao && MW.desfazerCandidato) MW.desfazerCandidato(); NUC.descartar(); OBS.ultimo = viol ? 'pré-condição pendente' : !t ? 'gerador sem candidato' : 'crítico local da frase'; OBS.rejeitar(t, meta, c0); return false; } t = t2; const ok = frase0(t, meta, frouxo); if (ok) marcarFrase(t); if (ok && meta.tipo === 'fala') ultimaFala = t; if (!EXP.semTransacao && MW.confirmarCandidato) (ok ? MW.confirmarCandidato() : MW.desfazerCandidato()); const n0 = NUC.totalEventos(); ok ? NUC.confirmar() : NUC.descartar(); if (ok) { const nv = NUC.totalEventos() > n0 ? NUC.eventosDesde(n0, n0 + 6).map((e) => e.id) : null; if (EXP.eventoAntes && frases.length) frases[frases.length - 1].idxCena ??= cenaAtual; if (nv && frases.length) { frases[frases.length - 1].ev = nv; frases[frases.length - 1].evOrigem = AVULSO.n ? 'plano' : 'propria'; } else if (cenaEv && frases.length && !EXP.semEventoDeCena) { frases[frases.length - 1].ev = [cenaEv]; frases[frases.length - 1].evOrigem = 'cena'; } } else OBS.rejeitar(t, meta, c0); AVULSO.n = 0; return ok; };
     // v4.56: com decisaoSeparada, o acontecimento decidido que a frase anterior acabou de contar fica ligado a ela (o leitor e os críticos veem a frase que o realiza)
     const ligarUltima = (id) => { if (DEC && id && frases.length) { const f = frases[frases.length - 1]; if (!f.ev || f.evOrigem === 'cena') { f.ev = [id]; f.evOrigem = 'plano'; } else if (!f.ev.includes(id)) f.ev.push(id); } return id; };
     const elipticos = []; const roteiroLog = []; let cenaAtual = -1; // v4.26 · P03-G-02: eventos planejados que nenhuma frase contou
@@ -1300,7 +1305,7 @@ export function* gerarObra(opcoes = {}) {
       // objetos da cena: 3 a 4 coisas do inventário do lugar que vão voltar ao longo dela
       if (DEC) MW.definirDecisao(true, null);
       const cands = G.nomesDe(lugar.amb, ['peq', 'fixo', 'nat']).filter((n) => EXP.propsLivres || DEC || (MW.lugares.get(lugar.nome)?.inv.has(n.s) || !!MW.lugares.get(lugar.nome)?.frioInv?.ordem.includes(n.s)));
-      ctx.fatoAtual = null; ctx.donos ||= {}; ctx.props = []; ctxAnterior.tipo = ctx.tipo ?? null; ctx.descr = null; ctx.tipo = tipo; /* v4.60: finalidade das descrições é por cena */ const rP = DEC ? gerador(`${opcoes.semente ?? 'obra'}|props|${c + 1}|${k}`) : null; for (let i = 0; i < 4 && cands.length; i++) { const n = rP ? cands[Math.floor(rP() * cands.length)] : escolher(cands, 'props' + lugar.nome); if (!ctx.props.includes(n.s)) ctx.props.push(n.s); } if (rP) { const pl = cands.filter((n) => { const i0 = MW.lugares.get(lugar.nome)?.inv.get(n.s); return i0?.plantado && !i0.colhido && !i0.estado?.sumiu; }); if (pl.length && rP() < 0.5) { const n = pl[Math.floor(rP() * pl.length)]; if (!ctx.props.includes(n.s)) ctx.props[ctx.props.length ? ctx.props.length - 1 : 0] = n.s; } } /* v4.56: o objeto plantado volta à cena por decisão (e pode ser colhido) */
+      ctx.fatoAtual = null; ctx.donos ||= {}; ctx.props = []; ctxAnterior.tipo = ctx.tipo ?? null; ctx.descr = null; ctx.tipo = tipo; ctx.resultadoCena = null; ctx.avalPend = null; ctx.objetivoVelho = false; /* v4.60: finalidade das descrições é por cena */ const rP = DEC ? gerador(`${opcoes.semente ?? 'obra'}|props|${c + 1}|${k}`) : null; for (let i = 0; i < 4 && cands.length; i++) { const n = rP ? cands[Math.floor(rP() * cands.length)] : escolher(cands, 'props' + lugar.nome); if (!ctx.props.includes(n.s)) ctx.props.push(n.s); } if (rP) { const pl = cands.filter((n) => { const i0 = MW.lugares.get(lugar.nome)?.inv.get(n.s); return i0?.plantado && !i0.colhido && !i0.estado?.sumiu; }); if (pl.length && rP() < 0.5) { const n = pl[Math.floor(rP() * pl.length)]; if (!ctx.props.includes(n.s)) ctx.props[ctx.props.length ? ctx.props.length - 1 : 0] = n.s; } } /* v4.56: o objeto plantado volta à cena por decisão (e pode ser colhido) */
       if (DEC) { RNGS.mundo.estadoRng = hashSem(`${opcoes.semente ?? 'obra'}|mundo|${c + 1}|${k}`); for (const s0 of ctx.props) { const n0 = cands.find((x) => x.s === s0); if (n0) G.instancia(n0, false); } MW.definirDecisao(true, ctx.props); ROT = montarRoteiro(c, k, tipo, lugar, ctx.props); for (const a of ROT.acoes) MW.usoDecidido?.(G.instancia(a.n, false)); PAUTA = null; }
       ctx.topico = null;
       // T2/T3: a transição sai do relógio (nunca volta no tempo sem dizer que o dia virou); viajar longe gasta tempo
@@ -1525,6 +1530,7 @@ export function* gerarObra(opcoes = {}) {
       if (gTipo === 'ameaca' && contra && contra !== 'inimigo') AF.sentir({ quem: 'G', desej: -0.6, importancia: 0.7, prospectivo: true, controle: 0.4, cap: c + 1, causa: P[contra]?.nome });
       const ehCentral = pc.saga && tipo === pc.central && !centralFeita; if (ehCentral) centralFeita = true;
       const ini = pc.saga ? SG.iniciarCena(tipo, c + 1, ctx.outro, ehCentral) : E.iniciarCena(tipo, c + 1, ctx.outro, contra);
+      ctx.objetivoVelho = !!(ini.g && ((ini.g.criadoEm ?? c + 1) < c + 1 || (ini.g.tentativas?.length || 0) > 0 || (ini.g.pai && (ini.g.pai.criadoEm ?? c + 1) < c + 1))); // v4.61: havia espera (para "finalmente")
       if (!EXP.semEventoDeCena) INT_CENA.atual = ini.g?.descricao || tipo; // v4.40 · P06-B-02: as ações da prosa nesta cena têm a intenção da cena
       if (!EXP.semEventoDeCena) cenaEv = NUC.emitir('iniciar_cena', { agente: 'G', local: lugar.nome, paciente: ctx.outro && P[ctx.outro] ? ctx.outro : undefined }, { intencao: ini.g?.descricao || tipo, fonte: 'plano de cena', testemunhas: (MW.sit?.presentes || []).filter((x) => P[x]) }); // v4.25 · BUG-036: a cena existe como evento antes da primeira frase
       if (ini.g && !EXP.diretorDecide) AG.deliberarCena('G', c + 1, tipo, ini.g.descricao); // v4.23 · BUG-023
@@ -1543,7 +1549,7 @@ export function* gerarObra(opcoes = {}) {
       // Labov: avaliação antes do núcleo; Barthes: o núcleo é o desfecho, que muda o mundo e os objetivos
       if (ini.g) {
         if (obst) frase(obst.texto, { tipo: 'obstaculo', quem: 'G', classe: obst.classe, ativo: obst.ativo }, true);
-        if (rnd() < 0.4) frase(escolher(AVALIACAO, 'aval'), { tipo: 'avaliacao' }, true);
+        if (rnd() < 0.4 && frase(escolher(AVALIACAO, 'aval'), { tipo: 'avaliacao' }, true)) ctx.avalPend = frases[frases.length - 1]; // v4.61: promessa conferida depois do desfecho
         // R5: a crença falsa decide de verdade — com a crença forte, ele recusa a ajuda e vai sozinho (e paga por isso)
         let sozinho = false;
         if (ctx.outro && ['treino', 'luta', 'investigacao', 'viagem', 'segredo'].includes(tipo) && (MOT.crenca('G') ?? 0) >= 6 && rnd() < 0.3) { sozinho = true; const t = MOT.escolhaPelaCrenca('G', ref('G')); if (t) frase(t, { tipo: 'interior', quem: 'G', crenca: MOT.crenca('G'), escolha: 'sozinho' }, 'medio'); escolhasPelaCrenca.push({ cap: c + 1, tipo, crenca: MOT.crenca('G') }); }
@@ -1579,6 +1585,9 @@ export function* gerarObra(opcoes = {}) {
             if (!bom && ctx.descartada && rnd() < 0.5) frase(`Talvez ${ctx.descartada} tivesse sido melhor.`, { tipo: 'interior', quem: 'G', escolha: true, funcao: 'interiorizar' }, 'medio');
           }
         }
+        // v4.61 · BUG-027: a avaliação dita antes do desfecho é conferida contra o que aconteceu; promessa falsa sai do texto
+        ctx.resultadoCena = r.resultado;
+        if (ctx.avalPend && !EXP.retoricaLivre) { const fA = ctx.avalPend; ctx.avalPend = null; const rr = fundamentar(fA.texto, { ...contextoRetorico(), tipoFrase: 'avaliacao' }); if (!rr.ok) { const i = frases.lastIndexOf(fA); if (i >= 0) { frases.splice(i, 1); palavras -= contar(fA.texto); } RET.avaliacoesRetiradas++; } else { RET.avaliacoesMantidas++; RET.verificadas += rr.verificadas.length; } }
         // avaliação do desfecho (Scherer/OCC) → emoção → pensamento com causa; quem estava junto também reage
         const DES = { sim: 0.8, simMas: 0.35, nao: -0.55, naoEPior: -0.9 }[r.resultado] ?? 0;
         const opoSaga = pc.saga && SG.livro?.oponente && P[SG.livro.oponente] && (tipo === 'luta' || rnd() < 0.4) ? SG.livro.oponente : null;
@@ -1750,6 +1759,7 @@ export function* gerarObra(opcoes = {}) {
   // Parte 27: continuidade (relógio, presença, exceções, preparação e pagamento, consequências, mentiras, pendências)
   const continuidade = {
     relogio: REL.exportar(), narrador: NARRADOR, genero: opcoes.genero || U.genero || 'realista',
+    retorica: cont.retorica || null, finalidadesDescricao: cont.finalidades || null, descricoesSemFinalidade: cont.descricoesSemFinalidade || 0, // v4.60–61
     chegadasNarradas: cont.chegadasNarradas, falasDeAusentesSemReparo: cont.falasDeAusentesSemReparo, curasPeloTempo: cont.curasPeloTempo, prenuncios: cont.prenuncios,
     cobrancas: cont.cobrancas, cobrancasPendentes: agenda.length, mentiras: cont.mentiras, ironias: cont.ironias, exposicoesFocalizadas: cont.exposicoesFocalizadas,
     excecoes: { usadas: mundo.excecoesUsadas, narradas: cont.excecoesNarradas, orcamentoPor10Caps: mundo.orcamentoExcecoes.limite },

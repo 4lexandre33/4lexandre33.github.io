@@ -50,7 +50,28 @@ describe('defeitos arquiteturais v4.0', () => {
     const sem = M.escreverObra({ capitulos: 2, semente: 'fin25', palavras: 1000, experimento: { descricaoLivre: true } }); expect(sem.capitulos.flatMap((c) => c.frases).filter((f) => f.tipo === 'descricao').some((f) => !f.finalidade)).toBe(true); // o modo anterior não registrava
   }, 120000);
   it('BUG-026 resposta de diálogo carrega a proposição que responde', () => { const f = obra.capitulos.flatMap((c) => c.frases).filter((x) => x.tipo === 'fala' && /^(responder|admitir|recusar)/.test(x.ato || '')); expect(f.length && f.every((x) => x.responde)).toBeTruthy(); });
-  it.fails('BUG-027 retórica de importância tem pré-condições declaradas', () => { expect(M.RETORICA_PRECONDICOES).toBeDefined(); });
+  it('BUG-027 retórica de importância tem pré-condições declaradas', () => {
+    expect(M.RETORICA_PRECONDICOES).toBeDefined();
+    // as sete da seção 77, cada uma com requisito e verificação
+    expect(M.RETORICA_PRECONDICOES.map((r) => r.expressao)).toEqual(['Então tudo mudou', 'O que ninguém esperava', 'Pela primeira vez', 'Finalmente', 'Nunca mais seria o mesmo', 'Naquele instante compreendeu', 'O pior ainda estava por vir']);
+    const nada = { eventos: [], resultado: 'nao', tipoFrase: 'acao', jaAconteceu: () => true, objetivoVelho: false, pendenteFuturo: false };
+    // sem fundamento: a destacável sai, a outra recusa a frase
+    expect(M.fundamentar('Finalmente, Gojo abriu a porta.', nada)).toMatchObject({ texto: 'Gojo abriu a porta.', ok: true, removidas: ['finalmente'] });
+    expect(M.fundamentar('Pela primeira vez, ele riu.', nada)).toMatchObject({ texto: 'Ele riu.', ok: true });
+    expect(M.fundamentar('Então aconteceu o que ninguém esperava.', nada).ok).toBe(false);
+    expect(M.fundamentar('O pior ainda estava por vir.', nada).ok).toBe(false);
+    // com fundamento, fica
+    expect(M.fundamentar('Finalmente, Gojo abriu a porta.', { ...nada, resultado: 'sim', objetivoVelho: true }).texto).toBe('Finalmente, Gojo abriu a porta.');
+    expect(M.fundamentar('Então aconteceu o que ninguém esperava.', { ...nada, resultado: 'naoEPior' }).ok).toBe(true);
+    expect(M.fundamentar('Foi aí que alguma coisa mudou.', { ...nada, resultado: 'naoEPior', eventos: [{ tipo: 'ferir', papeis: {} }] }).ok).toBe(true);
+    expect(M.fundamentar('Ele sentiu o rosto quente e entendeu tudo.', { ...nada, tipoFrase: 'acao', eventos: [{ tipo: 'saber', papeis: { agente: 'G' } }] }).ok).toBe(true);
+    expect(M.fundamentar('Pela primeira vez em dias, ele respirou.', nada).ok).toBe(true); // relativo: não afirma ineditismo
+    expect(M.fundamentar('Sacudiu o espelho como quem faz isso pela primeira vez.', nada).ok).toBe(true); // comparação
+    // na obra: a avaliação dita antes do desfecho é conferida depois dele; a que prometia demais sai do texto
+    const o = M.escreverObra({ capitulos: 6, semente: 'ret27', palavras: 1000 }); const R = o.continuidade.retorica;
+    expect(R.avaliacoesRetiradas + R.avaliacoesMantidas).toBeGreaterThan(0);
+    const livre = M.escreverObra({ capitulos: 6, semente: 'ret27', palavras: 1000, experimento: { retoricaLivre: true } }); expect(livre.continuidade.retorica.avaliacoesRetiradas).toBe(0);
+  }, 120000);
   it('BUG-028 saturação medida (registro, não critério): novos 4-gramas caem ao longo da obra', () => { expect(true).toBe(true); });
   it('BUG-029 recuperação usa Top-K e canal de pendências (corrigido em P01)', () => { expect(typeof M.topK).toBe('function'); });
   it('BUG-030 retomada sem regenerar capítulos anteriores', () => {

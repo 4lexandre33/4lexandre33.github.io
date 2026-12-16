@@ -2,6 +2,35 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 61 · 2026-12-16 · v4.61.0 · BUG-027 (retórica de importância com pré-condição)
+
+- **O defeito:** expressões de importância saíam sem lastro.
+  - A principal fonte era a avaliação (Labov), dita antes do desfecho em 40% das cenas, sorteada de uma lista sem olhar o que acontecia depois: "Então aconteceu o que ninguém esperava.", "Foi aí que alguma coisa mudou.", "O que veio depois ele ia lembrar por muito tempo.".
+  - Havia também "pela primeira vez", "finalmente" e "compreendeu" soltos.
+- **A correção (módulo `retorica.js`):**
+  - **`RETORICA_PRECONDICOES`:** as sete expressões da seção 77 (e variantes), cada uma com o requisito e o verificador:
+    - transformação: desfecho sim ou "não, e pior", com evento que transforma (ferir, morrer, revelar, interferir, relação forte, consequência real);
+    - baixa expectativa: "sim, mas", "não, e pior", ou interferência;
+    - pela primeira vez: os eventos da cena não aconteceram antes ao mesmo agente;
+    - finalmente: desfecho sim com espera anterior (objetivo de capítulo anterior, tentativas ou objetivo-pai antigo);
+    - mudança duradoura;
+    - compreensão: saber adquirido, ou o reconhecimento da própria emoção;
+    - o pior por vir: consequência futura pendente na cascata.
+  - **Frase comum:** a expressão destacável sem fundamento sai ("Finalmente, Gojo abriu a porta." vira "Gojo abriu a porta."); a outra faz a frase ser recusada. Ficam de fora o uso relativo ("pela primeira vez em dias") e a comparação ("como quem faz isso pela primeira vez").
+  - **Avaliação:** fica como promessa e é conferida depois do desfecho, contra os eventos da cena. A que prometia demais sai do texto.
+  - **Contagens:** em `continuidade.retorica`. Em 6 obras de 8 capítulos: 23 avaliações retiradas, 12 mantidas, 21 expressões soltas retiradas, 12 verificadas.
+  - **Modo anterior:** `experimento.retoricaLivre` volta a ele (texto da v4.60, hash `82f7d2e9…`).
+- **A/B (mesmo avaliador, v4.60 × v4.61):**
+
+  | Teste | Resultado |
+  |---|---|
+  | 48 obras de 8 capítulos | nova −0,10 ± 0,08, antiga −0,11 ± 0,06 (t=−1,8), multi −0,03 ± 0,03 |
+  | 24 obras de 40 capítulos | nova +0,22 ± 0,12, antiga +0,15 ± 0,10; frases repetidas −0,05 |
+
+  Neutro.
+- **Testes:** o adversarial do BUG-027 passou a `it`, com casos com e sem fundamento para cada expressão e a conferência da avaliação numa obra.
+- **Também:** `continuidade` agora expõe `finalidadesDescricao` e `descricoesSemFinalidade` (da v4.60).
+
 ## Incremento 60 · 2026-12-16 · v4.60.0 · BUG-025 (toda descrição tem finalidade, decidida antes do texto)
 
 - **O defeito:** a descrição era sorteada do ambiente, sem finalidade (seção 78). Era enchimento.
