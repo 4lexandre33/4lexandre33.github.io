@@ -2,6 +2,36 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 54 · 2026-12-16 · v4.54.0 · P15-C-04 e P15-C-05 (mundo, falas e enredo fora da prosa)
+
+No modo `decisaoSeparada` (desligado por padrão):
+
+- **O texto não muda o mundo:**
+  - `MW.aplicar` não muda o clima pelo que a frase diz e não "planta" um objeto porque a prosa o mencionou cinco vezes;
+  - o estado escrito por uma frase candidata (aberto, aceso…) só vira evento quando a frase é aceita. Antes, desfazer uma frase rejeitada gerava um `mudar_estado` de volta, que ficava no histórico;
+  - quem fala ou age sem estar na cena tem a frase recusada, em vez de "chegar" por causa dela.
+- **O acaso do mundo é da cena:**
+  - os objetos da cena são instanciados no começo dela;
+  - os incidentes (luz falhando, objeto sumindo, chegada) só escolhem entre esses objetos e não olham quantas vezes a prosa os citou;
+  - o portão do incidente e o fluxo do mundo vêm de sementes por (obra, capítulo, cena).
+- **Enredo decidido uma vez:**
+  - a escolha visível do protagonista é sorteada uma vez. Se a frase não passa, outra frase diz a mesma escolha;
+  - a consequência, a pendência resolvida, a aposta e a interferência acontecem mesmo quando a frase recusada não as conta. Nesse caso, uma frase mais frouxa as conta;
+  - a luta tem rodadas, técnica e acertos decididos pela cena, e não pelo tamanho do texto;
+  - a rede de questões e as metas também sorteiam por chamada.
+- **Testemunhas:** quem estava na cena só "vê" o que ainda não sabe e o que a pauta não vai contar.
+- **Medição (outra semente só da prosa):**
+  - `saber` e `mudar_relacao` saíram iguais em 12 de 12 obras: v1–v6 com 4 capítulos e w1–w6 com 6;
+  - objetivo, escolha, consequência, desfecho, técnica e estado do mundo também saíram iguais nas 12;
+  - 5 de 6 obras saíram com todos os eventos iguais cena a cena, ignorando a ordem dentro da cena. A que resta difere num par pegar/largar do fecho do roteiro.
+- **A/B do modo ligado × desligado (48 obras de 8 capítulos):**
+  - nova +0,30 ± 0,14 (t=2,2), antiga +0,32 ± 0,10 (t=3,3), multi −0,05 ± 0,07;
+  - por dimensão: emocional +0,6, relevância +0,4, naturalidade +0,1; diálogos −0,5, coesão −0,4, diversidade −0,8.
+
+  Ainda não vira padrão: isso é a P15-C-01, que pede o mesmo hash de eventos (inclusive a ordem) e "melhorar sem piorar".
+
+**Texto do piloto:** idêntico (hash `de9b19f6…`).
+
 ## Incremento 53 · 2026-12-16 · v4.53.0 · P15-C-04 em implementação (consequências das conversas fora da prosa)
 
 No modo `decisaoSeparada` (desligado por padrão):

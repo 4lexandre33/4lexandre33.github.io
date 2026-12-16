@@ -327,8 +327,8 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
   /** Depois que a frase saiu: conta as menções reais (só frases aceitas contam), efeitos de estado e a hora. */
   function aplicar(texto, tipo) {
     const Lx = L0();
-    if (Lx) { const t = ' ' + texto.toLowerCase().replace(/[^\p{L}\s-]/gu, ' ') + ' '; for (const i of Lx.inv.values()) if (t.includes(' ' + i.s + ' ') || t.includes(' ' + i.n.p + ' ')) { if (i.R?.linhagem.includes('luz') && !acesa(i) && new RegExp('(' + i.s + '|' + i.n.p + ')( \\S+)? (brilhava|brilhou|piscava|piscou|tremia|tremeu|tremeluzia|iluminava)').test(t)) contagem.luzApagadaAgindo = (contagem.luzApagadaAgindo || 0) + 1; i.vezes++; if (i.capVisto !== sit.cap) { i.capVisto = sit.cap; i.vezesCap = 0; } i.vezesCap++; if (i.vezesCap === 5 && !i.plantado && i.n.cl.includes('peq') && !['nat', 'veg', 'pis', 'ser'].some((c) => i.n.cl.includes(c))) { i.plantado = { cap: sit.cap, por: 'citado com insistência' }; plantados.push(i); } } }
-    for (const r of REQUISITOS) if (r.rx.test(texto) && r.efeito) r.efeito(sit);
+    if (Lx) { const t = ' ' + texto.toLowerCase().replace(/[^\p{L}\s-]/gu, ' ') + ' '; for (const i of Lx.inv.values()) if (t.includes(' ' + i.s + ' ') || t.includes(' ' + i.n.p + ' ')) { if (i.R?.linhagem.includes('luz') && !acesa(i) && new RegExp('(' + i.s + '|' + i.n.p + ')( \\S+)? (brilhava|brilhou|piscava|piscou|tremia|tremeu|tremeluzia|iluminava)').test(t)) contagem.luzApagadaAgindo = (contagem.luzApagadaAgindo || 0) + 1; i.vezes++; if (i.capVisto !== sit.cap) { i.capVisto = sit.cap; i.vezesCap = 0; } i.vezesCap++; if (i.vezesCap === 5 && !DECISAO.ativo && !i.plantado && i.n.cl.includes('peq') && !['nat', 'veg', 'pis', 'ser'].some((c) => i.n.cl.includes(c))) { i.plantado = { cap: sit.cap, por: 'citado com insistência' }; plantados.push(i); } } }
+    if (!DECISAO.ativo) for (const r of REQUISITOS) if (r.rx.test(texto) && r.efeito) r.efeito(sit);
     if (tipo === 'transicao') avancarHora(texto);
   }
   /** O sujeito de um verbo de ambiente pode fazer isso agora? (luz apagada não brilha; quebrada não pisca; animal dormindo não canta) */
@@ -434,11 +434,14 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
       if (!liberados.has(e.id) && e.id !== 'colher-plantado') continue;
       if (ACASO.has(e.id) && nAcaso >= 2) continue; // K3: limite de acaso por capítulo
       if (!e.papel) { if (e.pre(s, null)) r.push({ e, o: null }); continue; }
-      for (const i of Lx.inv.values()) if (i.tipos.some((t) => ancestrais(t).includes(e.papel)) && e.pre(s, i, donoDe)) { r.push({ e, o: i }); }
+      for (const i of Lx.inv.values()) { if (DECISAO.ativo && DECISAO.objetos && !DECISAO.objetos.has(i.s)) continue; const i2 = DECISAO.ativo ? new Proxy(i, { get: (x, k) => (k === 'vezes' ? Math.max(2, x.vezes) : x[k]) }) : i; if (i.tipos.some((t) => ancestrais(t).includes(e.papel)) && e.pre(s, i2, donoDe)) { r.push({ e, o: i }); } }
     }
     return r;
   }
   let chegando = null;
+  // v4.54 · P15-C-04: modo de decisão — o texto não muda o mundo (clima, objeto plantado por insistência) e o acaso do mundo
+  // escolhe só entre os objetos que a cena decidiu, sem olhar quantas vezes a prosa os mencionou
+  const DECISAO = { ativo: false, objetos: null };
   const W = {
     pistaNova: (p) => sit.pistas.push({ p, cap: sit.cap }),
     resolverPista: () => sit.pistas.shift(),
@@ -537,7 +540,7 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
       orcamentoExcecoes: { limite: W2.orcamento.limite },
     };
   }
-  return exporEstado({ compactar, esfriar, efeitoVerboPlanejado, efeitoVerboValidado, definirAoEfeito: (fn) => { aoEfeito = fn; }, definirEstadoNucleo: (ler, escrever, conhece) => { estadoNucleo = ler; aoEstado = escrever; conhecida = conhece; }, registrarDesfazer, confirmarCandidato, desfazerCandidato, marcoCandidato, voltarAoMarcoCandidato, W2, pessoa, condicao, registrarExcecao, ambientePode, pessoaPode, acesa, exp: null, espiar: (n) => L0()?.inv.get(n.s) || null, sabe: (k) => leitorSabe.has(k), sit, lugares, entrar, aceitaNome, inst, permite, aplicar, possiveis, efeitoVerbo, disponiveis, acontecer, relogio, lembrar, lembrancaPara, ficha, expor, onde, exportar, situacao, contagem, avancarHora }, { lugares, sit, linha, LINF, liberados, memorias, memoriasFora, MQ, leitorSabe, contagem, JRN, pessoas, vistosBloq, W2, W, recentes, pendentesCadeia, plantados, liberadoPor, acasoPorCap }, { chegando: [() => chegando, (x) => { chegando = x; }], memSeq: [() => memSeq, (x) => { memSeq = x; }], vistas: [() => 1, () => { for (const L of lugares.values()) for (const i of L.inv.values()) vistaCoisa(i); }] });
+  return exporEstado({ definirDecisao: (ativo, objetos = null) => { DECISAO.ativo = !!ativo; DECISAO.objetos = objetos ? new Set(objetos) : null; }, compactar, esfriar, efeitoVerboPlanejado, efeitoVerboValidado, definirAoEfeito: (fn) => { aoEfeito = fn; }, definirEstadoNucleo: (ler, escrever, conhece) => { estadoNucleo = ler; aoEstado = escrever; conhecida = conhece; }, registrarDesfazer, confirmarCandidato, desfazerCandidato, marcoCandidato, voltarAoMarcoCandidato, W2, pessoa, condicao, registrarExcecao, ambientePode, pessoaPode, acesa, exp: null, espiar: (n) => L0()?.inv.get(n.s) || null, sabe: (k) => leitorSabe.has(k), sit, lugares, entrar, aceitaNome, inst, permite, aplicar, possiveis, efeitoVerbo, disponiveis, acontecer, relogio, lembrar, lembrancaPara, ficha, expor, onde, exportar, situacao, contagem, avancarHora }, { lugares, sit, linha, LINF, liberados, memorias, memoriasFora, MQ, leitorSabe, contagem, JRN, pessoas, vistosBloq, W2, W, recentes, pendentesCadeia, plantados, liberadoPor, acasoPorCap }, { chegando: [() => chegando, (x) => { chegando = x; }], memSeq: [() => memSeq, (x) => { memSeq = x; }], vistas: [() => 1, () => { for (const L of lugares.values()) for (const i of L.inv.values()) vistaCoisa(i); }] });
 }
 
 /** Consultas sobre um mundo exportado (B1): onde está X? quem sabe? o que dá para fazer? */

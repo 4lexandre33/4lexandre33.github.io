@@ -33,4 +33,31 @@ describe('P15-C', () => {
       expect(b.capitulos.map((c) => c.texto)).not.toEqual(a.capitulos.map((c) => c.texto)); // a forma de dizer mudou
     }
   }, 300000);
+  it('falas e mundo decididos fora da prosa (quem sabe o quê e o que muda nas relações)', () => {
+    // v4.54 · P15-C-04: outra semente só da prosa: os mesmos fatos aprendidos e as mesmas mudanças de relação, em cada cena
+    // (a ordem dentro da cena é da prosa); o texto diz de outro jeito
+    const nomeDe = (N, x) => (typeof x === 'string' && x.startsWith('ent_') ? N.entidadePorId(x)?.nome ?? x : x);
+    const sig = (o, n, tipos) => { const N = o.nucleoAPI; const out = []; for (let c = 1; c <= n; c++) for (const e of N.eventosDoCapitulo(c)) if (tipos.includes(e.tipo)) out.push(`${c}:${e.instante.cena}:${e.tipo}:${e.intencao}:${Object.entries(e.papeis).map(([k, v]) => k + '=' + nomeDe(N, v)).join(',')}`); return out.sort(); };
+    for (const sem of ['v1', 'v2', 'w1']) {
+      const a = M.escreverObra({ capitulos: 4, semente: sem, palavras: 1000, leve: true, experimento: { decisaoSeparada: true } });
+      const b = M.escreverObra({ capitulos: 4, semente: sem, palavras: 1000, leve: true, experimento: { decisaoSeparada: true, sementeLinguagem: 'outra' } });
+      const sa = sig(a, 4, ['saber', 'mudar_relacao']); expect(sa.length).toBeGreaterThan(10);
+      expect(sig(b, 4, ['saber', 'mudar_relacao'])).toEqual(sa);
+      expect(sig(b, 4, ['mudar_estado', 'tecnica_amaldicoada'])).toEqual(sig(a, 4, ['mudar_estado', 'tecnica_amaldicoada'])); // o mundo e as técnicas também
+      expect(b.capitulos.map((c) => c.texto)).not.toEqual(a.capitulos.map((c) => c.texto));
+    }
+  }, 400000);
+  it('objetivos, escolhas e consequências do enredo independentes da prosa', () => {
+    // v4.54 · P15-C-05: a escolha é sorteada uma vez (só o dizer pode mudar), a consequência e a aposta acontecem mesmo
+    // se a frase não passar, a interferência e a luta são decididas pela cena
+    const nomeDe = (N, x) => (typeof x === 'string' && x.startsWith('ent_') ? N.entidadePorId(x)?.nome ?? x : x);
+    const T = ['objetivo', 'escolher', 'consequencia', 'resolver_cena', 'aposta', 'interferir'];
+    const sig = (o, n) => { const N = o.nucleoAPI; const out = []; for (let c = 1; c <= n; c++) for (const e of N.eventosDoCapitulo(c)) if (T.includes(e.tipo)) out.push(`${c}:${e.instante.cena}:${e.tipo}:${e.intencao}:${Object.entries(e.papeis).map(([k, v]) => k + '=' + nomeDe(N, v)).join(',')}`); return out; };
+    for (const sem of ['v3', 'w2', 'w3']) {
+      const a = M.escreverObra({ capitulos: 5, semente: sem, palavras: 1000, leve: true, experimento: { decisaoSeparada: true } });
+      const b = M.escreverObra({ capitulos: 5, semente: sem, palavras: 1000, leve: true, experimento: { decisaoSeparada: true, sementeLinguagem: 'outra' } });
+      const sa = sig(a, 5); expect(sa.filter((x) => x.includes(':escolher:')).length).toBeGreaterThan(2); expect(sa.filter((x) => x.includes(':consequencia:')).length).toBeGreaterThan(2);
+      expect(sig(b, 5)).toEqual(sa); // e na mesma ordem
+    }
+  }, 400000);
 });

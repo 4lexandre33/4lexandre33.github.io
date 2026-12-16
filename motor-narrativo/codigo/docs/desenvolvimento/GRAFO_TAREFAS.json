@@ -16113,7 +16113,8 @@
       "estimativaComplexidade": 4,
       "notas": [
         "v4.48 (tentativa, revertida): geradores por subsistema (enredo, afeto, saga, rede, metas, plano de cena, relógio) ressemeados por capítulo funcionam (experimento.rngUnico reproduzia a v4.47), mas não cumprem o critério: com a inversão do fluxo (v4.44) os eventos de cada frase são planejados pela própria prosa a cada tentativa, então trocar só a semente da prosa muda os eventos (pegar/largar/saber/mudar_relacao) já no capítulo 1. O critério \"mudança só linguística não muda eventos\" precisa ser redefinido (ex.: separar decisão de ação e forma de dizer dentro da prosa, ou restringir a eventos de decisão de enredo) — decisão do autor.",
-        "v4.51: medição com sementeLinguagem (só a semente da prosa muda), 3 obras de 4 capítulos: nenhuma obra com os mesmos eventos. Divergem cedo a estrutura da cena (saltos de tempo e companhias sorteados pela prosa), as consequências das falas (saber, mudar_relacao) e o enredo (objetivo, escolher, consequencia). Etapas P15-C-03 a 05."
+        "v4.51: medição com sementeLinguagem (só a semente da prosa muda), 3 obras de 4 capítulos: nenhuma obra com os mesmos eventos. Divergem cedo a estrutura da cena (saltos de tempo e companhias sorteados pela prosa), as consequências das falas (saber, mudar_relacao) e o enredo (objetivo, escolher, consequencia). Etapas P15-C-03 a 05.",
+        "v4.54: falta (1) mesma ordem dentro da cena e um par pegar/largar do fecho do roteiro (5/6 obras idênticas por cena, multiconjunto); (2) A/B: nova +0,30, antiga +0,32, multi −0,05, mas diálogos −0,5, coesão −0,4, diversidade −0,8 — ainda não adotar como padrão."
       ]
     },
     {
@@ -16214,8 +16215,14 @@
       ]
     },
     {
-      "estado": "em_implementacao",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/regressao/determinismo.test.js › falas e mundo decididos fora da prosa (quem sabe o quê e o que muda nas relações)",
+          "data": "2026-12-16"
+        }
+      ],
       "id": "P15-C-04",
       "fase": "P15",
       "titulo": "consequências das falas decididas pela cena (o que se aprende, como a relação muda)",
@@ -16252,12 +16259,19 @@
       "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
       "estimativaComplexidade": 5,
       "notas": [
-        "v4.53 (em implementação): no modo decisaoSeparada, a pauta da conversa de cada cena (o que cada um conta ao outro e o ato que muda a relação) é sorteada por (obra, capítulo, cena); as falas só realizam o que a pauta manda, e o resto é dito no fecho da cena (frase de resumo); a consequência de cada linha (relação e emoção) deu lugar à da conversa. Junto: escolhas do enredo, do afeto e da saga com o escolherD; a promessa da conversa decidida pela cena; os objetos da cena tirados da lista do ambiente, não do inventário que a prosa foi mencionando; e cada chamada ao enredo, à saga e ao afeto sorteia de uma semente própria (método, capítulo, cena, n-ésima chamada). Medição (6 obras de 3 capítulos, saber + mudar_relacao com outra semente só da prosa): 1 igual; nas outras a primeira diferença saiu do capítulo 1 para o 2 ou o 3. Ainda diverge: percepção dos agentes (\"percebeu\"), testemunhas (\"viu\") e o mundo que o texto muda (MW.aplicar, incidentes do mundo). A/B do modo (48 obras de 8 capítulos): nova +0,02 ± 0,16, antiga −0,01 ± 0,12, multi −0,02 ± 0,08 — neutro."
+        "v4.53 (em implementação): no modo decisaoSeparada, a pauta da conversa de cada cena (o que cada um conta ao outro e o ato que muda a relação) é sorteada por (obra, capítulo, cena); as falas só realizam o que a pauta manda, e o resto é dito no fecho da cena (frase de resumo); a consequência de cada linha (relação e emoção) deu lugar à da conversa. Junto: escolhas do enredo, do afeto e da saga com o escolherD; a promessa da conversa decidida pela cena; os objetos da cena tirados da lista do ambiente, não do inventário que a prosa foi mencionando; e cada chamada ao enredo, à saga e ao afeto sorteia de uma semente própria (método, capítulo, cena, n-ésima chamada). Medição (6 obras de 3 capítulos, saber + mudar_relacao com outra semente só da prosa): 1 igual; nas outras a primeira diferença saiu do capítulo 1 para o 2 ou o 3. Ainda diverge: percepção dos agentes (\"percebeu\"), testemunhas (\"viu\") e o mundo que o texto muda (MW.aplicar, incidentes do mundo). A/B do modo (48 obras de 8 capítulos): nova +0,02 ± 0,16, antiga −0,01 ± 0,12, multi −0,02 ± 0,08 — neutro.",
+        "v4.54: saber e mudar_relacao iguais com outra semente da prosa em 12/12 obras (v1–v6 × 4 cap., w1–w6 × 6 cap.). Texto não muda o mundo; estado de frase candidata transacional; presença não se repara pela prosa; incidentes restritos aos objetos da cena; testemunhas sem repetir."
       ]
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/regressao/determinismo.test.js › objetivos, escolhas e consequências do enredo independentes da prosa",
+          "data": "2026-12-16"
+        }
+      ],
       "id": "P15-C-05",
       "fase": "P15",
       "titulo": "objetivos, escolhas e consequências do enredo independentes da prosa",
@@ -16292,7 +16306,10 @@
       ],
       "migracao": null,
       "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
-      "estimativaComplexidade": 4
+      "estimativaComplexidade": 4,
+      "notas": [
+        "v4.54: objetivo, escolher, consequencia, resolver_cena, aposta, interferir iguais e na mesma ordem (teste com v3, w2, w3 × 5 cap.). Escolha sorteada uma vez; decisão vale mesmo com frase recusada; luta decidida pela cena."
+      ]
     },
     {
       "estado": "pendente",

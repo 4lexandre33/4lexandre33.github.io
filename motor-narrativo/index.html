@@ -3186,7 +3186,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.53.0";
+  var VERSAO = "4.54.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -14232,13 +14232,15 @@ N11.extincao 0.5: sumir desaparecer
             i.vezesCap = 0;
           }
           i.vezesCap++;
-          if (i.vezesCap === 5 && !i.plantado && i.n.cl.includes("peq") && !["nat", "veg", "pis", "ser"].some((c) => i.n.cl.includes(c))) {
+          if (i.vezesCap === 5 && !DECISAO.ativo && !i.plantado && i.n.cl.includes("peq") && !["nat", "veg", "pis", "ser"].some((c) => i.n.cl.includes(c))) {
             i.plantado = { cap: sit.cap, por: "citado com insistência" };
             plantados.push(i);
           }
         }
       }
-      for (const r of REQUISITOS) if (r.rx.test(texto) && r.efeito) r.efeito(sit);
+      if (!DECISAO.ativo) {
+        for (const r of REQUISITOS) if (r.rx.test(texto) && r.efeito) r.efeito(sit);
+      }
       if (tipo === "transicao") avancarHora(texto);
     }
     const AMB_COMP = { brilhar: "iluminar", piscar: "piscar", tremer: "tremer a chama", cantar: "emitir som", zumbir: "emitir som", passar: "mover", pousar: "mover", correr: "mover", sumir: "mover" };
@@ -14415,13 +14417,18 @@ N11.extincao 0.5: sumir desaparecer
           if (e.pre(s, null)) r.push({ e, o: null });
           continue;
         }
-        for (const i of Lx.inv.values()) if (i.tipos.some((t2) => ancestrais2(t2).includes(e.papel)) && e.pre(s, i, donoDe)) {
-          r.push({ e, o: i });
+        for (const i of Lx.inv.values()) {
+          if (DECISAO.ativo && DECISAO.objetos && !DECISAO.objetos.has(i.s)) continue;
+          const i2 = DECISAO.ativo ? new Proxy(i, { get: (x, k) => k === "vezes" ? Math.max(2, x.vezes) : x[k] }) : i;
+          if (i.tipos.some((t2) => ancestrais2(t2).includes(e.papel)) && e.pre(s, i2, donoDe)) {
+            r.push({ e, o: i });
+          }
         }
       }
       return r;
     }
     let chegando = null;
+    const DECISAO = { ativo: false, objetos: null };
     const W = {
       pistaNova: (p) => sit.pistas.push({ p, cap: sit.cap }),
       resolverPista: () => sit.pistas.shift(),
@@ -14602,7 +14609,10 @@ N11.extincao 0.5: sumir desaparecer
         orcamentoExcecoes: { limite: W2.orcamento.limite }
       };
     }
-    return exporEstado({ compactar, esfriar, efeitoVerboPlanejado, efeitoVerboValidado, definirAoEfeito: (fn) => {
+    return exporEstado({ definirDecisao: (ativo, objetos = null) => {
+      DECISAO.ativo = !!ativo;
+      DECISAO.objetos = objetos ? new Set(objetos) : null;
+    }, compactar, esfriar, efeitoVerboPlanejado, efeitoVerboValidado, definirAoEfeito: (fn) => {
       aoEfeito = fn;
     }, definirEstadoNucleo: (ler, escrever2, conhece) => {
       estadoNucleo = ler;
@@ -23364,7 +23374,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.53.0";
+  var VERSAO_CHECKPOINT = "4.54.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v) => verboDoMundo(v.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v) => !verboDoMundo(v.inf));
   var POS_RX = /(^|[^\p{L}])(sorri\p{L}*|riu|ria|riam|rindo|risada\p{L}*|alegr\p{L}*|feliz\p{L}*|content\p{L}*|aliviad\p{L}*|achou graça|quase riu|satisfeit\p{L}*|animad\p{L}*)(?![\p{L}])/iu;
@@ -23758,18 +23768,21 @@ ${corpo.join("\n\n")}`;
     const SG = criarSaga({ P: P4, E: E2, AF, MOT, OB, rnd: rndDe2("saga"), esc: (l, k) => DEC ? escolherD(l, "sg:" + k, rndDe2("saga")) : escolher2(l, k), nCap, opcoes });
     let DEC_CENA = 0;
     const chamadasDec = /* @__PURE__ */ new Map();
-    if (DEC) for (const [nome, obj] of [["enredo", E2], ["saga", SG], ["afeto", AF]]) for (const k of Object.keys(obj)) {
-      const d = Object.getOwnPropertyDescriptor(obj, k);
-      if (!d || typeof d.value !== "function" || !d.writable) continue;
-      const f = d.value;
-      obj[k] = (...a) => {
-        const ch = `${nome}|${k}|${capAtual}|${DEC_CENA}`;
-        const n = (chamadasDec.get(ch) || 0) + 1;
-        chamadasDec.set(ch, n);
-        RNGS["sub:" + nome].estadoRng = hashSem(`${opcoes.semente ?? "obra"}|${ch}|${n}`);
-        return f(...a);
-      };
-    }
+    const envolverDecisao = (nome, obj) => {
+      if (DEC) for (const k of Object.keys(obj)) {
+        const d = Object.getOwnPropertyDescriptor(obj, k);
+        if (!d || typeof d.value !== "function" || !d.writable) continue;
+        const f = d.value;
+        obj[k] = (...a) => {
+          const ch = `${nome}|${k}|${capAtual}|${DEC_CENA}`;
+          const n = (chamadasDec.get(ch) || 0) + 1;
+          chamadasDec.set(ch, n);
+          RNGS["sub:" + nome].estadoRng = hashSem(`${opcoes.semente ?? "obra"}|${ch}|${n}`);
+          return f.apply(obj, a);
+        };
+      }
+    };
+    for (const [nome, obj] of [["enredo", E2], ["saga", SG], ["afeto", AF]]) envolverDecisao(nome, obj);
     const escolhasPelaCrenca = [];
     const ultimoPorPai = /* @__PURE__ */ new Map();
     const pensadosObra = /* @__PURE__ */ new Set();
@@ -24156,6 +24169,8 @@ ${corpo.join("\n\n")}`;
     const RD = criarRede({ rnd: rndDe2("rede") });
     const resumoFrases = { funcoes: {}, nF: 0, total: 0, comOp: 0, porOperacao: {}, matriz: {} };
     const MT = criarMetas({ rnd: rndDe2("metas") });
+    envolverDecisao("rede", RD);
+    envolverDecisao("metas", MT);
     const cont = { criticos: {}, chegadasNarradas: 0, falasDeAusentesSemReparo: 0, curasPeloTempo: 0, prenuncios: 0, cobrancas: [], mentiras: [], ironias: 0, exposicoesFocalizadas: 0, excecoesNarradas: 0, comoSoube: {} };
     const agenda = [];
     const sincronizarHora = () => {
@@ -24167,7 +24182,12 @@ ${corpo.join("\n\n")}`;
     const NUC_ACOES = { emitir, previa: (...a) => NUC.previa(...a), eventoPorId: (x) => NUC.eventoPorId(x), ultimoPendenteRecusado: () => NUC.ultimoPendenteRecusado() };
     if (!EXP.semNucleo && !EXP.coisasAntigas) MW.definirEstadoNucleo?.((i, k) => NUC.estadoDeInstancia(i, k), (i, k, v) => {
       const ent = NUC.entidadeDeInstancia(i);
-      if (ent) NUC.emitir("mudar_estado", { objeto: ent, atributo: k, valor: v === void 0 ? null : v }, { fonte: "mundo", intencao: "o mundo mudou" });
+      if (ent) (DEC ? emitir : NUC.emitir)(
+        "mudar_estado",
+        /* v4.54: com decisaoSeparada, o estado escrito por uma frase candidata espera a frase (desfazer não vira evento) */
+        { objeto: ent, atributo: k, valor: v === void 0 ? null : v },
+        { fonte: "mundo", intencao: "o mundo mudou" }
+      );
     }, (i) => !!NUC.entidadeDeInstancia(i));
     MW.definirAoEfeito?.((inf, i, quem, lugar, planejado = false) => {
       const op2 = verboDoMundo(inf);
@@ -24748,6 +24768,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         const fn = funcaoDe(meta2);
         if (PESO2[fn] < 1 && !meta2.central && !meta2.objetivo && !["nucleo", "quebra", "transicao", "selecao", "consequencia", "pendencia", "aposta", "pressao", "interferencia"].includes(meta2.tipo) && rnd() > PESO2[fn] * PESO2[fn]) return rej0("função narrativa de peso baixo (sorteio)");
         if (!checar(t2, frouxo, meta2.tipo === "fala")) return rej0("repetição de trecho ou começo");
+        if (ausente && DEC) return rej0("quem fala ou age não está na cena (a presença é decidida pela cena, não pela prosa)");
         if (ausente) {
           if (EXP.semPresenca) cont.falasDeAusentesSemReparo++;
           else {
@@ -25595,6 +25616,12 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
           if (!ctx.props.includes(n.s)) ctx.props.push(n.s);
         }
         if (DEC) {
+          RNGS.mundo.estadoRng = hashSem(`${opcoes.semente ?? "obra"}|mundo|${c + 1}|${k}`);
+          for (const s0 of ctx.props) {
+            const n0 = cands.find((x) => x.s === s0);
+            if (n0) G2.instancia(n0, false);
+          }
+          MW.definirDecisao(true, ctx.props);
           ROT = montarRoteiro(c, k, tipo, lugar, ctx.props);
           PAUTA = null;
         }
@@ -25827,18 +25854,20 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
           let avisouCansaco = false;
           const hp0 = hpA;
           let lado = null, nVant = 0;
-          while ((palavras5 < meta || hpA > 0) && rodada++ < 18) {
+          const fl = GD ? GD.luta : rnd;
+          const nRod = GD ? 4 + Math.floor(fl() * 4) : 18;
+          while ((GD ? true : palavras5 < meta || hpA > 0) && rodada++ < nRod) {
             tentar2(() => frase(`${quemA()} ${escolher2(["avançou", "saltou", "girou no ar", "investiu", "se jogou para a frente", "veio rasteiro"], "ia")} ${escolher2(["pela esquerda", "de cima", "sem aviso", "rente ao chão", "em linha reta", "por trás de uma coluna", "num ângulo estranho"], "ib")} e ${escolher2(["mirou", "tentou acertar", "foi direto para", "buscou"], "ic")} ${escolher2(["o rosto", "o ombro", "as costas", "o peito", "as pernas", "a garganta", "o braço esquerdo"], "id")} ${escolher2(["dele", "do garoto"], "ie")}.`, { tipo: "acao", quem: aId || "inimigo" }), 4);
             ctx.ultimo = aId;
             ctx.penultimoOutros = [aId];
             const inf = tecG[0];
-            if (P4.G.energia > 30 && !(aId === "A2" && rnd() < 0.45)) {
+            if (P4.G.energia > 30 && !(aId === "A2" && fl() < 0.45)) {
               tentar2(() => frase(`${escolher2(["O golpe", "O ataque", "A investida", "O impacto", "A garra", "O punho"], "ga")} ${escolher2(["parou a um palmo", "perdeu a força no ar", "desacelerou até quase parar", "ficou preso no vazio", "se desfez no meio do caminho"], "gb")} ${escolher2(["diante dele", "antes de tocá-lo", "sem chegar perto", "como se batesse em vidro", "contra o Infinito"], "gc")}.`, { tipo: "acao", quem: "G" }), 4);
               gastarTecnica("G", inf);
             } else {
               acao("G");
             }
-            const tg = escolher2(tecG.slice(1), "tgc");
+            const tg = GD ? escolherD(tecG.slice(1), "tgc", fl) : escolher2(tecG.slice(1), "tgc");
             if (P4.G.energia >= custoTecnica("G", tg)) {
               const alvos = G2.nomesDe(local.amb, ["fixo", "nat", "peq"]);
               tentar2(() => {
@@ -25848,13 +25877,13 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
                 return frase(`${cap5(ref("G") || "ele")} ${escolher2(["usou", "soltou", "lançou", "respondeu com", "devolveu com"], "tv")} ${tg.nome}, e a força ${efeito}.`, { tipo: "acao", quem: "G" });
               }, 5);
               gastarTecnica("G", tg);
-              hpA -= aId === "A2" && rnd() < 0.5 ? 0 : 1;
+              hpA -= aId === "A2" && fl() < 0.5 ? 0 : 1;
             } else if (!avisouCansaco) {
               avisouCansaco = true;
               frase(`A energia de ${P4.G.nome} estava quase no fim; ${escolher2(["o Infinito tremeu como vidro trincado", "a vista escureceu nas bordas", "os dedos já não obedeciam"], "fad")}.`, { tipo: "acao", quem: "G" }, true);
             } else {
               acao("G");
-              hpA -= rnd() < 0.5 ? 1 : 0;
+              hpA -= fl() < 0.5 ? 1 : 0;
             }
             if (!EXP.semRede && nVant < 2) {
               const l2 = hpA <= hp0 / 2 && P4.G.energia > 35 ? "G" : P4.G.energia < 35 ? "A" : null;
@@ -25866,7 +25895,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
             if (rnd() < 0.5) sentir();
             if (rnd() < 0.35) falar("G", escolher2(["provocar", "avisar"], "lg"), aId);
             if (rnd() < 0.25) pensar(escolher2(["poder", "medo"], "tl"));
-            if (palavras5 > meta * 1.6) break;
+            if (!GD && palavras5 > meta * 1.6) break;
           }
         }
       };
@@ -25878,13 +25907,13 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       const continuidadeDoDia = () => {
         var _a2;
         if (!EXP.semMetas && c >= 1) {
-          const sorte = rnd() < 0.35;
+          const sorte = (DEC ? rndPC() : rnd()) < 0.35;
           const real = EXP.semAgentes ? null : AG2.interferenciaPara(c + 1);
           let p = null, it = null;
           if (sorte) {
             const ops = Object.entries(P4).filter(([id, q]) => id !== "G" && q.vivo !== false && papelDeOposicao(q));
             if (ops.length) {
-              p = ops[Math.floor(rnd() * ops.length)][1];
+              p = ops[Math.floor((DEC ? rndPC() : rnd()) * ops.length)][1];
               it = MT.interferencia(null, p, c + 1);
             }
           }
@@ -25896,7 +25925,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
               it = MT.interferenciaDe(p, real.tipo, real.objetivo);
             } else if (real) AG2.devolver(real);
           }
-          if (p && it && frase(it.texto, { tipo: "interferencia", quem: "G", funcao: "expor", fonte: real && it.tipo === real.tipo ? `agente ${p.nome}: ${real.acao.replace(/_/g, " ")} (cap. ${real.cap})` : "objetivo de " + p.nome }, "medio")) {
+          if (p && it && (frase(it.texto, { tipo: "interferencia", quem: "G", funcao: "expor", fonte: real && it.tipo === real.tipo ? `agente ${p.nome}: ${real.acao.replace(/_/g, " ")} (cap. ${real.cap})` : "objetivo de " + p.nome }, "medio") || DEC && (frase(it.texto, { tipo: "interferencia", quem: "G", funcao: "expor", fonte: "objetivo de " + p.nome }, "livre"), true))) {
             it.registrar();
             real?.confirmar?.();
             if (real && !EXP.semNarrativa && ["A", "X"].includes(real.agente)) NI.evidencia("mandante", real.agente, real.tipo === "recado" ? 1.4 : 1.25, c + 1, it.texto.slice(0, 70));
@@ -26026,7 +26055,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         }
         DEC_CENA = k;
         chamadasDec.clear();
-        GD = DEC ? Object.fromEntries(["lugar", "outro", "quando", "iter", "plot"].map((x) => [x, gerador(`${opcoes.semente ?? "obra"}|estrutura:${x}|${c + 1}|${k}`)])) : null;
+        GD = DEC ? Object.fromEntries(["lugar", "outro", "quando", "iter", "plot", "luta"].map((x) => [x, gerador(`${opcoes.semente ?? "obra"}|estrutura:${x}|${c + 1}|${k}`)])) : null;
         const lugar = lugarPara(tipo);
         meta = palavras5 + alvoCena;
         fecharRoteiro();
@@ -26145,7 +26174,8 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         const metaCena = meta;
         if (tipo !== "luta") meta = palavras5 + alvoCena * (0.5 + rnd() * 0.25);
         (CENA[tipo] || CENA.interior)(ctx.outro || (ctx.outro = outroDe(tipo)));
-        if (!EXP.semEventos && tipo !== "luta" && rnd() < 0.3) {
+        if (DEC) RNGS.mundo.estadoRng = hashSem(`${opcoes.semente ?? "obra"}|acaso|${c + 1}|${k}`);
+        if (!EXP.semEventos && tipo !== "luta" && (GD ? GD.plot() : rnd()) < 0.3) {
           const ev = MW.acontecer(realizarEvento);
           if (ev && frase(ev.texto, { tipo: "incidente", funcao: "representar", fonte: "evento " + ev.evento, evento: ev.evento }, true)) {
             ev.commit();
@@ -26162,17 +26192,17 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
             if (t2) frase(t2, { tipo: "interior", quem: "G", crenca: MOT.crenca("G"), escolha: "sozinho" }, "medio");
             escolhasPelaCrenca.push({ cap: c + 1, tipo, crenca: MOT.crenca("G") });
           }
-          if (!EXP.semMetas && (ehCentral || contra || pesoObjetivo(ini.g.pai || ini.g, c + 1) >= 14) && rnd() < 0.45) {
+          if (!EXP.semMetas && (ehCentral || contra || pesoObjetivo(ini.g.pai || ini.g, c + 1) >= 14) && (GD ? GD.plot() : rnd()) < 0.45) {
             const ap = MT.aposta(tipo, ref("G"), ini.g, c + 1);
             cont.apostasTentadas = (cont.apostasTentadas || 0) + 1;
-            if (frase(ap.texto, { tipo: "aposta", quem: "G", funcao: "interiorizar" }, "medio")) {
+            if (frase(ap.texto, { tipo: "aposta", quem: "G", funcao: "interiorizar" }, "medio") || DEC && (frase(ap.texto, { tipo: "aposta", quem: "G", funcao: "interiorizar" }, "livre"), true)) {
               ap.registrar();
               ctx.evAposta = emitir("aposta", { agente: "G" }, { intencao: ini.g.descricao });
             }
           }
-          if (qCena && tipo !== "decisao" && rnd() < 0.75) for (let t2 = 0; t2 < 3; t2++) {
+          if (qCena && tipo !== "decisao" && (GD ? GD.plot() : rnd()) < 0.75) for (let t2 = 0; t2 < (DEC ? 1 : 3); t2++) {
             const s = RD.selecao(tipo, ref("G"), { sozinho, cap: c + 1 });
-            if (frase(s.texto, { tipo: "selecao", quem: "G", funcao: "interiorizar" }, "medio")) {
+            if (frase(s.texto, { tipo: "selecao", quem: "G", funcao: "interiorizar" }, "medio") || DEC && (frase(s.texto, { tipo: "selecao", quem: "G", funcao: "interiorizar" }, "livre") || frase(`${ref("G")} escolheu ${s.escolhida}, e não ${s.descartada}.`, { tipo: "selecao", quem: "G", funcao: "interiorizar" }, "livre") || true)) {
               s.registrar();
               ctx.descartada = s.descartada;
               ctx.evSelecao = emitir("escolher", { agente: "G", escolhida: s.escolhida, descartada: s.descartada }, { intencao: ini.g.descricao });
@@ -26198,12 +26228,12 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
             RD.fechar(qCena, r.resultado, c + 1);
             const bom = r.resultado === "sim" || r.resultado === "simMas";
             const pend = bom && RD.pendenciaPara(tipo, c + 1);
-            if (pend && frase(RD.textoFechoPendencia(pend), { tipo: "pendencia", quem: "G", papel: "resolvida", funcao: "expor" }, "medio")) RD.fechar(pend, "resolvida", c + 1);
+            if (pend && (frase(RD.textoFechoPendencia(pend), { tipo: "pendencia", quem: "G", papel: "resolvida", funcao: "expor" }, "medio") || DEC && (frase(RD.textoFechoPendencia(pend), { tipo: "pendencia", quem: "G", papel: "resolvida", funcao: "expor" }, "livre"), true))) RD.fechar(pend, "resolvida", c + 1);
             const outroNm = ctx.outro && P4[ctx.outro] ? P4[ctx.outro].nome : null;
             let k2 = null;
-            for (let t2 = 0; t2 < 4 && !k2; t2++) {
+            for (let t2 = 0; t2 < (DEC ? 1 : 4) && !k2; t2++) {
               const kk = RD.consequencia(r.resultado, tipo, ref("G"), outroNm, { cap: c + 1, q: qCena, desc: ini.g.descricao });
-              if (frase(kk.texto, { tipo: "consequencia", quem: "G", papel: kk.papel, funcao: kk.papel === "custo" ? "representar" : "expor" }, "medio")) k2 = kk;
+              if (frase(kk.texto, { tipo: "consequencia", quem: "G", papel: kk.papel, funcao: kk.papel === "custo" ? "representar" : "expor" }, "medio") || DEC && (frase(kk.texto, { tipo: "consequencia", quem: "G", papel: kk.papel, funcao: "expor" }, "livre"), true)) k2 = kk;
             }
             if (k2) {
               k2.registrar();
@@ -26276,7 +26306,10 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         }, 40);
         AF.decair(0.6);
         if (ini.g) {
-          for (const x of MW.sit.presentes) if (x !== "G") for (const f of E2.assuntos()) ensinar(x, f[1], "viu");
+          for (const x of MW.sit.presentes) if (x !== "G") for (const f of E2.assuntos()) {
+            if (DEC && (sabe2(x, f) || PAUTA?.fatos.some((y) => y.para === x && y.fato === f[1]))) continue;
+            ensinar(x, f[1], "viu");
+          }
         }
       }
       fecharContratoAtual();

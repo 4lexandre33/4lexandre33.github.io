@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-16 · v4.54.0 · Especificação mestra v6, incremento 54 (o que acontece já não depende das palavras)
+
+Terceiro e quarto passos da separação entre a história e a escrita. No modo de teste, quem fica sabendo de quê, como as relações mudam, o que muda no mundo, as escolhas do protagonista, as consequências e o andamento das lutas são decididos antes, por cena. Escrevendo o mesmo livro com outras palavras, esses acontecimentos saíram iguais nas 12 obras medidas. Falta a ordem exata dentro de algumas cenas. A qualidade do modo de teste subiu nas notas gerais, mas caiu um pouco em diálogos e diversidade, então ele continua desligado. O livro padrão não mudou.
+
 ## 2026-12-16 · v4.53.0 · Especificação mestra v6, incremento 53 (conversas com pauta — em andamento)
 
 Terceiro passo da separação entre a história e a escrita, ainda não terminado. No modo de teste, cada conversa agora tem uma pauta decidida antes: o que um conta ao outro e como a relação muda. As falas só realizam essa pauta. A qualidade do modo de teste ficou igual à do modo normal. Ainda há partes da história que dependem da escrita: o que os personagens percebem sozinhos e as mudanças que o próprio texto faz no mundo. A obra normal não mudou.

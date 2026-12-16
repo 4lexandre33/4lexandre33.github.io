@@ -420,8 +420,8 @@ Gerado de `GRAFO_TAREFAS.json` (365 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P15-C-01 | RNG separado por subsistema com semente derivada da decisão | P1 | 4 | pendente | P01-B, P15-C-02, P15-C-03, P15-C-04, P15-C-05 | — |
 | P15-C-02 | roteiro de ações do mundo por cena e geradores por subsistema | P1 | 3 | concluida | P01-B | tests/regressao/determinismo.test.js › roteiro de ações do mundo por cena e geradores por subsistema |
 | P15-C-03 | estrutura da cena decidida fora da prosa (lugar, companhia, saltos de tempo, cenas extras) | P1 | 4 | concluida | P01-B, P15-C-02 | tests/regressao/determinismo.test.js › estrutura da cena decidida fora da prosa (lugar, companhia, saltos de tempo, cenas extras) |
-| P15-C-04 | consequências das falas decididas pela cena (o que se aprende, como a relação muda) | P1 | 5 | em_implementacao | P01-B, P15-C-03 | — |
-| P15-C-05 | objetivos, escolhas e consequências do enredo independentes da prosa | P1 | 4 | pendente | P01-B, P15-C-04 | — |
+| P15-C-04 | consequências das falas decididas pela cena (o que se aprende, como a relação muda) | P1 | 5 | concluida | P01-B, P15-C-03 | tests/regressao/determinismo.test.js › falas e mundo decididos fora da prosa (quem sabe o quê e o que muda nas relações) |
+| P15-C-05 | objetivos, escolhas e consequências do enredo independentes da prosa | P1 | 4 | concluida | P01-B, P15-C-04 | tests/regressao/determinismo.test.js › objetivos, escolhas e consequências do enredo independentes da prosa |
 | P15-D-01 | orçamentos adaptativos por subsistema com comportamento seguro | P1 | 3 | pendente | P06-A | — |
 | P15-E-01 | avaliação de candidatos em workers determinística | P1 | 3 | pendente | P15-C, P15-D | — |
 | P15-F-01 | rastreio frase → sintaxe → evento → intenção → arco | P1 | 3 | concluida | — | tests/integracao/observabilidade.test.js › rastreio frase → sintaxe → evento → intenção → arco |
@@ -929,11 +929,11 @@ Gerado de `GRAFO_TAREFAS.json` (365 tarefas). Diagrama completo em `GRAFO_TAREFA
   - aceita quando: mesma sequência de cenas, lugares, companhias e dias com outra semente da prosa
   - teste: `tests/regressao/determinismo.test.js › estrutura da cena decidida fora da prosa (lugar, companhia, saltos de tempo, cenas extras)`
   - depende de: P01-B, P15-C-02
-- **P15-C-04** consequências das falas decididas pela cena (o que se aprende, como a relação muda) _(em_implementacao, P1, complexidade 5)_
+- **P15-C-04** consequências das falas decididas pela cena (o que se aprende, como a relação muda) _(concluida, P1, complexidade 5)_
   - aceita quando: saber e mudar_relacao iguais com outra semente da prosa
   - teste: `tests/regressao/determinismo.test.js › consequências das falas decididas pela cena (o que se aprende, como a relação muda)`
   - depende de: P01-B, P15-C-03
-- **P15-C-05** objetivos, escolhas e consequências do enredo independentes da prosa _(pendente, P1, complexidade 4)_
+- **P15-C-05** objetivos, escolhas e consequências do enredo independentes da prosa _(concluida, P1, complexidade 4)_
   - aceita quando: objetivo, escolher, consequencia e resolver_cena iguais com outra semente da prosa
   - teste: `tests/regressao/determinismo.test.js › objetivos, escolhas e consequências do enredo independentes da prosa`
   - depende de: P01-B, P15-C-04
