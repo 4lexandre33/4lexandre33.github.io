@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-16 · v4.58.0 · Especificação mestra v6, incremento 58 (a revisão não apaga o que aconteceu)
+
+A revisão automática do capítulo podia cortar a única frase que contava um acontecimento, ou trocar uma frase de um jeito que contradizia o que aconteceu. Agora ela confere cada corte e cada troca contra os acontecimentos. O livro padrão não mudou.
+
 ## 2026-12-16 · v4.57.0 · Especificação mestra v6, incremento 57 (salvar no meio e continuar dá o mesmo livro)
 
 Conferido: todo sorteio do motor vem de geradores com semente, e todos eles são guardados quando o livro é salvo no meio. Retomar em 10 pontos diferentes de um livro de 60 capítulos deu exatamente o mesmo livro. O texto não mudou.

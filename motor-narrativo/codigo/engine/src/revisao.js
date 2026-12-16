@@ -9,10 +9,12 @@
  * reavaliam. Cada reescrita é uma edição tipada; a rodada só vale se a nota não cair e nenhuma restrição obrigatória
  * piorar (senão volta tudo). No máximo 3 rodadas; para quando não há o que corrigir ou o ganho é desprezível.
  * Frases com acontecimento (desfecho, evento do núcleo, consequência, interferência, pista) nunca são apagadas:
- * mudar acontecimento exigiria voltar ao núcleo, e a revisão é só de superfície.
+ * mudar acontecimento exigiria voltar ao núcleo, e a revisão é só de superfície. v4.58 · BUG-020: isso vale também para
+ * a frase ligada a eventos (`f.ev`) quando é a última que os conta, e toda troca de texto é conferida contra o evento.
  */
 import { criticarCapitulo, resumirCriticas } from './criticas.js';
 import { pontuarCapitulo } from './pontuacao.js';
+import { contradiz } from './correspondencia.js';
 
 const COM_EVENTO = new Set(['nucleo', 'consequencia', 'interferencia', 'pista', 'obstaculo', 'aposta', 'pendencia', 'orientacao', 'exposicao', 'memoria', 'incidente', 'quebra', 'titulo']);
 const DESVIOS = ['A pergunta ficou no ar.', 'Ninguém respondeu.', 'A pergunta ficou sem resposta.', 'O silêncio respondeu pela outra parte.', 'Não houve resposta, só um gesto vago.'];
@@ -22,8 +24,15 @@ export const PASSOS = ['estrutura semântica', 'regras do mundo', 'agentes', 'ca
  * Revisa um capítulo. cap: { numero, frases, texto, plano }; est: estado para os críticos; montar(frases) → texto.
  * P: personagens (para nomes). Devolve { frases, texto, edicoes, rodadas, antes, depois, validacoes, convergiu }.
  */
-export function revisarCapitulo(cap, { est = {}, montar, P = {}, maxRodadas = 3, orcamentoRemocao = 0.015 } = {}) {
+export function revisarCapitulo(cap, { est = {}, montar, P = {}, maxRodadas = 3, orcamentoRemocao = 0.015, eventoDe = null } = {}) {
   let frases = cap.frases.map((f) => ({ ...f }));
+  // v4.58 · BUG-020: a revisão corre depois que os eventos das frases já foram confirmados no núcleo; por isso ela
+  // reconcilia: não apaga a última frase que conta um acontecimento (só a da cena, que muitas carregam, pode sair) e
+  // desfaz a troca de texto que passe a contradizer o evento da frase. Cada decisão fica em `reconciliados`.
+  const reconciliados = [];
+  const evsDa = (f) => (f.ev || []).filter((id) => f.evOrigem !== 'cena');
+  const contaEm = (fs, id, fora) => fs.some((g, j) => j !== fora && (g.ev || []).includes(id));
+  const contradizEv = (texto, f) => { if (!eventoDe) return null; for (const id of f.ev || []) { const e = eventoDe(id); if (e && contradiz(texto, e)) return id; } return null; };
   const palavras = (fs) => fs.reduce((a, f) => a + (f.texto.match(/\S+/g) || []).length, 0);
   const pal0 = palavras(frases); let removidas = 0;
   const avaliar = (fs) => { const c = { ...cap, frases: fs, texto: montar(fs) }; const ocs = criticarCapitulo(c, est); return { p: pontuarCapitulo(c, { est, ocorrencias: ocs }), ocs }; };
@@ -36,22 +45,24 @@ export function revisarCapitulo(cap, { est = {}, montar, P = {}, maxRodadas = 3,
     rodadas++;
     const ed = []; const novo = frases.map((f) => ({ ...f }));
     const remover = new Set(); const inserir = []; // [indice depois do qual inserir, frase]
+    const trocar = (f, k, depois, passo, op, codigo) => { const contra = contradizEv(depois, f); if (contra) { reconciliados.push({ op, frase: k, eventos: [contra], acao: 'desfeita', motivo: 'o texto novo contradiz o evento da frase', passo }); return; } if ((f.ev || []).length && f.evOrigem !== 'cena') reconciliados.push({ op, frase: k, eventos: [...f.ev], acao: 'conferida', passo }); ed.push({ passo, op, frase: k, antes: f.texto, depois, codigo }); f.texto = depois; };
     for (const o of atual.ocs) {
       const k = o.frase; const f = k != null ? novo[k] : null;
       // 8 gramática / morfologia / sintaxe: aplica a correção proposta
       if (f && o.correcao && ['GRAM-GENERO', 'GRAM-NUMERO', 'MORF-IRREGULAR'].includes(o.codigo) && f.texto.includes(o.evidencia.split(' ').length > 1 ? o.evidencia : o.evidencia)) {
         const depois = o.codigo === 'MORF-IRREGULAR' ? f.texto.replace(new RegExp(`\\b${o.evidencia}\\b`), o.correcao) : f.texto.replace(o.evidencia, o.correcao);
-        if (depois !== f.texto) { ed.push({ passo: 'gramática', op: 'corrigir', frase: k, antes: f.texto, depois, codigo: o.codigo }); f.texto = depois; }
+        if (depois !== f.texto) trocar(f, k, depois, 'gramática', 'corrigir', o.codigo);
       }
-      if (f && o.codigo === 'SINT-DOBRADA') { const depois = f.texto.replace(new RegExp(`\\b(${o.correcao})\\s+\\1\\b`, 'i'), '$1'); if (depois !== f.texto) { ed.push({ passo: 'gramática', op: 'corrigir', frase: k, antes: f.texto, depois, codigo: o.codigo }); f.texto = depois; } }
+      if (f && o.codigo === 'SINT-DOBRADA') { const depois = f.texto.replace(new RegExp(`\\b(${o.correcao})\\s+\\1\\b`, 'i'), '$1'); if (depois !== f.texto) trocar(f, k, depois, 'gramática', 'corrigir', o.codigo); }
       // 9 correferência: pronome no começo de cena vira o nome de quem age
-      if (f && o.codigo === 'TRANS-PRONOME' && f.quem && P[f.quem]) { const depois = f.texto.replace(/^(Ele|Ela)\b/, P[f.quem].nome); if (depois !== f.texto) { ed.push({ passo: 'correferência', op: 'substituir', frase: k, antes: f.texto, depois, codigo: o.codigo }); f.texto = depois; } }
+      if (f && o.codigo === 'TRANS-PRONOME' && f.quem && P[f.quem]) { const depois = f.texto.replace(/^(Ele|Ela)\b/, P[f.quem].nome); if (depois !== f.texto) trocar(f, k, depois, 'correferência', 'substituir', o.codigo); }
       // 10 redundância: frase idêntica ou de mesmo sentido, sem acontecimento, dentro do orçamento de palavras
       if (f && ['REP-IDENTICA', 'REP-SENTIDO'].includes(o.codigo) && !COM_EVENTO.has(f.tipo) && !f.evento && f.tipo !== 'fala' && !remover.has(k)) {
-        const w = (f.texto.match(/\S+/g) || []).length; if ((removidas + w) / pal0 <= orcamentoRemocao) { remover.add(k); removidas += w; ed.push({ passo: 'redundâncias', op: 'remover', frase: k, antes: f.texto, depois: null, codigo: o.codigo }); }
+        const sos = evsDa(f).filter((id) => !contaEm(novo, id, k)); if (sos.length) { reconciliados.push({ op: 'remover', frase: k, eventos: sos, acao: 'mantida', motivo: 'única frase que conta o acontecimento' }); continue; }
+        const w = (f.texto.match(/\S+/g) || []).length; if ((removidas + w) / pal0 <= orcamentoRemocao) { if ((f.ev || []).length) reconciliados.push({ op: 'remover', frase: k, eventos: [...f.ev], acao: 'removida', motivo: 'o acontecimento continua contado em outra frase' }); remover.add(k); removidas += w; ed.push({ passo: 'redundâncias', op: 'remover', frase: k, antes: f.texto, depois: null, codigo: o.codigo }); }
       }
       // 11 transições: conectivo sem relação sai
-      if (f && o.codigo === 'DISC-CONECTIVO' && o.correcao && o.correcao !== f.texto) { ed.push({ passo: 'transições', op: 'substituir', frase: k, antes: f.texto, depois: o.correcao, codigo: o.codigo }); f.texto = o.correcao; }
+      if (f && o.codigo === 'DISC-CONECTIVO' && o.correcao && o.correcao !== f.texto) { trocar(f, k, o.correcao, 'transições', 'substituir', o.codigo); }
     }
     // 13 diálogos: pergunta sem resposta, recusa ou desvio logo depois → desvio narrado
     for (let k = 0; k < novo.length; k++) { const f = novo[k]; if (f.tipo !== 'fala' || !/\?(\s*—|$)/.test(f.texto) || /\b(né|não é|hein|certo)\?/.test(f.texto)) continue; const prox = novo.slice(k + 1, k + 3).filter((g) => !remover.has(novo.indexOf(g))); const ok = prox.some((g) => g.tipo === 'fala' && g.quem !== f.quem) || /pergunta|respond|desvi|gesto vago|silêncio/.test((prox[0]?.texto || '').split(/[.!?]/)[0]); if (!ok) { const t = DESVIOS[(k + cap.numero) % DESVIOS.length]; inserir.push([k, { texto: t, tipo: 'acao', quem: null, funcao: 'representar', fonte: 'revisão: desvio de pergunta', pov: f.pov || 'G', revisao: true }]); ed.push({ passo: 'diálogos', op: 'inserir', frase: k + 1, antes: null, depois: t, codigo: 'DIAL-SEM-RESPOSTA' }); } }
@@ -64,9 +75,11 @@ export function revisarCapitulo(cap, { est = {}, montar, P = {}, maxRodadas = 3,
     const ganho = tent.p.total - atual.p.total; frases = fs; atual = tent; edicoes.push(...ed.map((e) => ({ ...e, rodada: rodadas })));
     if (ganho < 0.05) { convergiu = true; break; }
   }
-  // 15 versão final
+  // 15 versão final — conferência: todo acontecimento que alguma frase contava continua contado por alguma frase
+  const contados = (fs) => new Set(fs.flatMap((f) => f.ev || []));
+  const antesEv = contados(cap.frases), depoisEv = contados(frases); const perdidos = [...antesEv].filter((id) => !depoisEv.has(id));
   const texto = montar(frases);
-  return { frases, texto, edicoes, rodadas, antes: { total: antes.total, duras: antes.duras }, depois: { total: atual.p.total, duras: atual.p.duras }, pontuacao: atual.p, criticas: resumirCriticas(atual.ocs, palavras(frases)), validacoes, convergiu, palavrasRemovidas: removidas };
+  return { reconciliados, eventosPerdidos: perdidos, frases, texto, edicoes, rodadas, antes: { total: antes.total, duras: antes.duras }, depois: { total: atual.p.total, duras: atual.p.duras }, pontuacao: atual.p, criticas: resumirCriticas(atual.ocs, palavras(frases)), validacoes, convergiu, palavrasRemovidas: removidas };
 }
 
 /**

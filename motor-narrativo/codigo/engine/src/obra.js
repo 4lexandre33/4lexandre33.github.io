@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.57.0';
+export const VERSAO_CHECKPOINT = '4.58.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -1622,7 +1622,8 @@ export function* gerarObra(opcoes = {}) {
       let pont;
       if (!EXP.semCritica && !EXP.semRevisao) {
         const estourou = LIM.msPorCapitulo && Date.now() - OBS.t0Cap > LIM.msPorCapitulo; if (estourou) OBS.orcamentoEstourado++;
-        const rv = revisarCapitulo(capC, { est: estCrit, montar, P, maxRodadas: estourou ? 0 : LIM.rodadasRevisao });
+        const rv = revisarCapitulo(capC, { est: estCrit, montar, P, maxRodadas: estourou ? 0 : LIM.rodadasRevisao, eventoDe: (id) => { const e = NUC.eventoPorId(id); return e ? { tipo: e.tipo, objetoNome: e.papeis?.objeto ? NUC.entidadePorId?.(e.papeis.objeto)?.nome : undefined } : null; } });
+        { const R = (CRIT.revisao.reconciliados ||= { mantida: 0, removida: 0, desfeita: 0, conferida: 0, perdidos: 0 }); for (const x of rv.reconciliados) R[x.acao] = (R[x.acao] || 0) + 1; R.perdidos += rv.eventosPerdidos.length; } // v4.58 · BUG-020
         frases.splice(0, frases.length, ...rv.frases); texto = rv.texto; palavras = frases.reduce((a, f) => a + (f.tipo === 'quebra' ? 0 : contar(f.texto)), 0);
         for (const e of rv.edicoes) { const k = e.revertida ? 'revertidas' : e.passo; CRIT.revisao.edicoes[k] = (CRIT.revisao.edicoes[k] || 0) + 1; if (!e.revertida) CRIT.revisao.porCodigo[e.codigo] = (CRIT.revisao.porCodigo[e.codigo] || 0) + 1; }
         CRIT.revisao.rodadas += rv.rodadas; if (rv.convergiu) CRIT.revisao.convergiu++; CRIT.revisao.palavrasRemovidas += rv.palavrasRemovidas;

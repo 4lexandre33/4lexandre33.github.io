@@ -29,7 +29,7 @@ Quem importa quem (gerado do código).
 | continuidade.js | — | index.js, index.js |
 | contratos.js | nucleo.js | index.js |
 | correferencia.js | — | index.js, index.js |
-| correspondencia.js | — | index.js, obra.js |
+| correspondencia.js | — | index.js, obra.js, revisao.js |
 | criatividade.js | matematica.js | estaticos.js, index.js, obra.js |
 | criticas.js | criticos.js, qualidade.js, morfologia.js, semantica.js, discurso.js, narrativa.js, semantica.js | index.js, obra.js, observabilidade.js, pontuacao.js, revisao.js |
 | criticos.js | prosa.js | criticas.js, estaticos.js, obra.js, qualidade.js |
@@ -92,7 +92,7 @@ Quem importa quem (gerado do código).
 | rede.js | serializacao.js | estaticos.js, index.js, obra.js |
 | registro.js | — | index.js, index.js |
 | replanejamento.js | — | index.js |
-| revisao.js | criticas.js, pontuacao.js | index.js, obra.js |
+| revisao.js | criticas.js, pontuacao.js, correspondencia.js | index.js, obra.js |
 | saga.js | catalogos/index.js, motivos.js, serializacao.js | estaticos.js, index.js, obra.js |
 | schema.js | — | index.js, index.js |
 | segmentar.js | re.js, lexico.js | index.js, index.js |

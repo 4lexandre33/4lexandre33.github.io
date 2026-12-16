@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.58 · Revisão que reconcilia eventos (especificação mestra v6, incremento 58)
+
+- `revisarCapitulo(cap, { eventoDe })` devolve `reconciliados` e `eventosPerdidos`; a obra soma em `critica.revisao.reconciliados`.
+
 ## v4.57 · Todos os sorteadores no checkpoint (especificação mestra v6, incremento 57)
 
 - `SUBSISTEMAS_DECISAO` exportado; teste de retomada em 10 pontos sorteados.

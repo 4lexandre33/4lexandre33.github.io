@@ -1,10 +1,10 @@
 {
- "gerado": "2026-12-16T20:54:01.682Z",
+ "gerado": "2026-12-16T21:27:54.858Z",
  "totais": {
   "modulos": 102,
-  "linhas": 22249,
-  "kb": 1926,
-  "obraKB": 246.5,
+  "linhas": 22263,
+  "kb": 1928,
+  "obraKB": 247,
   "naGeracao": 56,
   "foraDaGeracao": [
    "analiseobra.js",
@@ -470,7 +470,8 @@
    "imports": [],
    "importadoPor": [
     "index.js",
-    "obra.js"
+    "obra.js",
+    "revisao.js"
    ],
    "responsabilidade": "Motor narrativo — v4.26 · P03-G-03 · correspondência entre texto e eventos.",
    "mencoesTeste": 1,
@@ -1362,8 +1363,8 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 1794,
-   "kb": 246.5,
+   "linhas": 1795,
+   "kb": 247,
    "exportacoes": 6,
    "imports": [
     "escritor.js",
@@ -1695,12 +1696,13 @@
    "exposto": true
   },
   "revisao.js": {
-   "linhas": 84,
-   "kb": 8.2,
+   "linhas": 97,
+   "kb": 10,
    "exportacoes": 3,
    "imports": [
     "criticas.js",
-    "pontuacao.js"
+    "pontuacao.js",
+    "correspondencia.js"
    ],
    "importadoPor": [
     "index.js",

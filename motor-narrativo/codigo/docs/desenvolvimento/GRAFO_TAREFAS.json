@@ -6216,8 +6216,14 @@
       "estimativaComplexidade": 3
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-020 revisão reconcilia eventos das frases que corta ou troca",
+          "data": "2026-12-16"
+        }
+      ],
       "id": "P01-BUG-020",
       "fase": "P01",
       "titulo": "Corrigir BUG-020: Revisão textual após confirmação de eventos",
@@ -6245,7 +6251,10 @@
       "riscos": [],
       "migracao": null,
       "rollback": "reverter o commit",
-      "estimativaComplexidade": 3
+      "estimativaComplexidade": 3,
+      "notas": [
+        "v4.58: a revisão reconcilia cortes e trocas contra os eventos (mantida/removida/desfeita/conferida; eventosPerdidos). Defeito reproduzido na v4.57 (frase única de e1 apagada). Texto sem mudança (A/B não se aplica). O teste citado no critério está em defeitos-v4-arquiteturais.test.js (o arquivo defeitos-v4.test.js não tem BUG-020). Confirmar só depois da revisão fica para a P11-E-01 (invariante 10 segue it.fails)."
+      ]
     },
     {
       "estado": "concluida",
@@ -15153,7 +15162,10 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 3
+      "estimativaComplexidade": 3,
+      "notas": [
+        "v4.58: BUG-020 resolvido por reconciliação; falta inverter a ordem (revisão antes de confirmar) — invariante 10 em tests/propriedades/invariantes.test.js."
+      ]
     },
     {
       "estado": "pendente",

@@ -2,6 +2,22 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 58 · 2026-12-16 · v4.58.0 · BUG-020 (a revisão reconcilia os eventos das frases que corta ou troca)
+
+- **O defeito:** a revisão do capítulo corre depois que os eventos das frases já foram confirmados no núcleo.
+  - Ela só protegia frases de certos tipos (`COM_EVENTO`) ou com incidente (`f.evento`). Por isso podia apagar a única frase que contava um acontecimento ligado por `f.ev`, e o evento ficava sem frase.
+  - As trocas de texto (gramática, correferência, conectivo) não conferiam o evento da frase.
+  - Reproduzido na v4.57: uma frase redundante que era a única a contar o evento `e1` foi apagada, e `e1` ficou sem frase.
+- **A correção (`revisarCapitulo`):**
+  - **corte:** não apaga a última frase que conta um acontecimento (`mantida`). Pode apagar uma frase cujo acontecimento continua contado em outra (`removida`); o evento da cena, que muitas frases carregam, não protege a frase;
+  - **troca:** desfaz a troca de texto cujo resultado contradiz o evento da frase (`desfeita`) e registra as conferidas (`conferida`);
+  - **conferência final:** todo acontecimento que alguma frase contava continua contado (`eventosPerdidos`);
+  - **contagens:** `critica.revisao.reconciliados` soma as decisões da obra (mantida, removida, desfeita, conferida, perdidos).
+- **Teste:** o adversarial do BUG-020 passou de `it.fails` a `it`, com dois casos construídos (a frase única mantida; a troca de pronome que contradiria "pegar o copo", desfeita) e a obra real com zero acontecimentos perdidos.
+- **Ainda em aberto:** confirmar os eventos só depois da revisão é a P11-E-01 (a invariante 10 continua `it.fails`). Esta etapa resolve a divergência sem mudar a ordem: a revisão não pode mais desfazer, no texto, o que o núcleo já confirmou.
+
+**Texto do piloto:** idêntico (hash `302d4e11…`; o modo anterior também segue igual). Nos livros medidos, a revisão não chegou a tocar frases com acontecimento: o defeito era latente.
+
 ## Incremento 57 · 2026-12-16 · v4.57.0 · P02-D-01 (todos os sorteadores no checkpoint)
 
 - **Auditoria dinâmica:** com `Math.random` instrumentado, 3 obras (dois universos e o modo anterior) não usaram nenhum sorteio fora dos geradores com semente. A única chamada encontrada era inócua (`Math.random() < 0`, sempre falsa, num contador de observabilidade) e foi retirada.

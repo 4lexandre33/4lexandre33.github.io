@@ -163,7 +163,7 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-BUG-017 | Meta de palavras com excesso | P01-BUG-017 | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-017 |
 | REQ-BUG-018 | Antônimos de entidades diferentes | P01-BUG-018 | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-018 |
 | REQ-BUG-019 | Contradição sem metadados com nota máxima | P01-BUG-019 | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-019 |
-| REQ-BUG-020 | Revisão textual após confirmação de eventos | P01-BUG-020 | pendente | não | — |
+| REQ-BUG-020 | Revisão textual após confirmação de eventos | P01-BUG-020 | concluida | sim | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-020 revisão reconcilia eventos das frases que corta ou troca |
 | REQ-BUG-021 | Vazamento epistemológico por presença | P01-BUG-021 | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-021 presença não é percepção |
 | REQ-BUG-022 | Inventário multiversal não influencia geração | P01-BUG-022 | pendente | não | — |
 | REQ-BUG-023 | Protagonista fora da autoridade do GOAP | P01-BUG-023 | concluida | sim | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-023 decisões do protagonista passam pelo planejador do agente; tests/integracao/protagonista-deliberacao.test.js › numa obra, cada capítulo depois do piloto e cada cena passam pelo deliberador; a retomada é idêntica; tests/integracao/protagonista-deliberacao.test.js › o arco escolhido segue a urgência, mas os traços do protagonista desempatam |

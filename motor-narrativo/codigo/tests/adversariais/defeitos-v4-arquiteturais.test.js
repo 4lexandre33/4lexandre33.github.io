@@ -4,7 +4,24 @@ import { describe, it, expect } from 'vitest';
 import * as M from '../../engine/src/index.js';
 const obra = M.escreverObra({ capitulos: 2, semente: 'arq', palavras: 1000 });
 describe('defeitos arquiteturais v4.0', () => {
-  it.fails('BUG-020 revisão reconcilia eventos das frases que corta ou troca', () => { expect(obra.critica.revisao.reconciliados).toBeDefined(); });
+  it('BUG-020 revisão reconcilia eventos das frases que corta ou troca', async () => {
+    // v4.58: a revisão corre depois de confirmar os eventos; ela não apaga a última frase que conta um acontecimento e
+    // desfaz a troca de texto que contradiga o evento da frase
+    expect(obra.critica.revisao.reconciliados).toBeDefined(); expect(obra.critica.revisao.reconciliados.perdidos).toBe(0);
+    const { revisarCapitulo } = await import('../../engine/src/revisao.js'); const montar = (fs) => fs.map((f) => f.texto).join(' ');
+    const enche = (n, d = 0) => Array.from({ length: n }, (_, i) => ({ texto: `A frase de enchimento número ${i + d} fala de coisas variadas ${'abcdefghij'[i % 10]}${i + d}.`, tipo: 'descricao' }));
+    // 1. frase repetida (redundância) que é a única a contar o evento e1: na v4.57 era apagada e e1 ficava sem frase
+    const dup = 'O vento passou devagar pela varanda vazia da casa.';
+    const f1 = [...enche(30), { texto: dup, tipo: 'acao', quem: 'G' }, ...enche(2, 30), { texto: dup, tipo: 'acao', quem: 'G', ev: ['e1'], evOrigem: 'plano' }, ...enche(28, 32)];
+    const r1 = revisarCapitulo({ numero: 1, titulo: 'T', frases: f1, texto: '' }, { montar, eventoDe: () => ({ tipo: 'pegar', objetoNome: 'copo' }) });
+    expect(r1.frases.some((f) => (f.ev || []).includes('e1'))).toBe(true); expect(r1.eventosPerdidos).toEqual([]);
+    expect(r1.reconciliados).toContainEqual(expect.objectContaining({ op: 'remover', eventos: ['e1'], acao: 'mantida' }));
+    // 2. troca de texto (correferência na abertura de cena) que contradiz o evento da frase: desfeita
+    const f2 = [...enche(10), { texto: '◇◇◇', tipo: 'quebra' }, { texto: 'Ele largou o copo de barro no chão.', tipo: 'acao', quem: 'G', cena: 'treino', ev: ['e2'], evOrigem: 'plano' }, ...enche(10, 10)];
+    const r2 = revisarCapitulo({ numero: 1, titulo: 'T', frases: f2, texto: '' }, { montar, P: { G: { nome: 'Gojo' } }, eventoDe: () => ({ tipo: 'pegar', objetoNome: 'copo de barro' }) });
+    expect(r2.reconciliados).toContainEqual(expect.objectContaining({ op: 'substituir', eventos: ['e2'], acao: 'desfeita' }));
+    expect(r2.frases.find((f) => f.ev)?.texto).toBe('Ele largou o copo de barro no chão.');
+  });
   it('BUG-021 estar presente não basta para saber (percepção efetiva)', () => { const N = M.criarNucleo({ personagens: { A: { nome: 'Ana' }, B: { nome: 'Bia' } } }); N.definirInstante({ cap: 1 }); N.emitir('saber', { agente: 'A', fato: 'segredo' }, { testemunhas: ['B'] }); expect(N.estado.saber.segredo).not.toContain(N.pers('B')); });
   it.fails('BUG-022 inventário do viajante aparece nas cenas', () => { const v = M.escreverObra({ capitulos: 1, semente: 'v22' }).viajante(); v.inventario = ['relógio de bolso']; const va = M.adaptarViajante(v, M.UNIVERSOS['ilhas-de-sal']); const o = M.escreverObra({ capitulos: 1, semente: 'v22b', universo: 'ilhas-de-sal', viajante: va, palavras: 1000 }); expect(o.capitulos[0].texto).toMatch(/relógio de bolso/); }, 60000);
   it('BUG-023 decisões do protagonista passam pelo planejador do agente', () => { expect(obra.agentes.decisoesDoProtagonista ?? 0).toBeGreaterThan(0); }); // v4.23: o arco de cada capítulo sai de AG.decidirArco('G')

@@ -43,7 +43,7 @@ Gerado de `GRAFO_TAREFAS.json` (365 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P01-BUG-017 | Corrigir BUG-017: Meta de palavras com excesso | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-017 |
 | P01-BUG-018 | Corrigir BUG-018: Antônimos de entidades diferentes | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-018 |
 | P01-BUG-019 | Corrigir BUG-019: Contradição sem metadados com nota máxima | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-019 |
-| P01-BUG-020 | Corrigir BUG-020: Revisão textual após confirmação de eventos | P0 | 3 | pendente | P00-D | — |
+| P01-BUG-020 | Corrigir BUG-020: Revisão textual após confirmação de eventos | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-020 revisão reconcilia eventos das frases que corta ou troca |
 | P01-BUG-021 | Corrigir BUG-021: Vazamento epistemológico por presença | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-021 presença não é percepção |
 | P01-BUG-022 | Corrigir BUG-022: Inventário multiversal não influencia geração | P0 | 3 | pendente | P00-D | — |
 | P01-BUG-023 | Corrigir BUG-023: Protagonista fora da autoridade do GOAP | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-023 decisões do protagonista passam pelo planejador do agente; tests/integracao/protagonista-deliberacao.test.js › numa obra, cada capítulo depois do piloto e cada cena passam pelo deliberador; a retomada é idêntica; tests/integracao/protagonista-deliberacao.test.js › o arco escolhido segue a urgência, mas os traços do protagonista desempatam |

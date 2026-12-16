@@ -3191,7 +3191,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.57.0";
+  var VERSAO = "4.58.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -23223,129 +23223,6 @@ ${corpo.join("\n\n")}`;
     return { auc, discriminacao: disc, pesosCalibrados, objetivo: { inicial: +inicial.objetivo.toFixed(3), calibrado: +vMelhor.toFixed(3) } };
   }
 
-  // engine/src/revisao.js
-  var COM_EVENTO = /* @__PURE__ */ new Set(["nucleo", "consequencia", "interferencia", "pista", "obstaculo", "aposta", "pendencia", "orientacao", "exposicao", "memoria", "incidente", "quebra", "titulo"]);
-  var DESVIOS = ["A pergunta ficou no ar.", "Ninguém respondeu.", "A pergunta ficou sem resposta.", "O silêncio respondeu pela outra parte.", "Não houve resposta, só um gesto vago."];
-  var PASSOS = ["estrutura semântica", "regras do mundo", "agentes", "causalidade", "continuidade", "discurso", "realização", "gramática", "correferência", "redundâncias", "transições", "naturalidade", "diálogos", "reavaliação", "versão final"];
-  function revisarCapitulo(cap6, { est = {}, montar, P: P4 = {}, maxRodadas = 3, orcamentoRemocao = 0.015 } = {}) {
-    let frases = cap6.frases.map((f) => ({ ...f }));
-    const palavras5 = (fs) => fs.reduce((a, f) => a + (f.texto.match(/\S+/g) || []).length, 0);
-    const pal0 = palavras5(frases);
-    let removidas = 0;
-    const avaliar2 = (fs) => {
-      const c = { ...cap6, frases: fs, texto: montar(fs) };
-      const ocs = criticarCapitulo(c, est);
-      return { p: pontuarCapitulo(c, { est, ocorrencias: ocs }), ocs };
-    };
-    let atual = avaliar2(frases);
-    const antes = atual.p;
-    const edicoes = [];
-    const validacoes = {};
-    const porPasso = { "estrutura semântica": ["narrativo", "relevancia"], "regras do mundo": ["canonico", "espacial"], agentes: ["psicologico", "emocional"], causalidade: ["causal", "planejamento"], continuidade: ["continuidade", "temporal", "epistemologico"], discurso: ["discursivo", "transicoes", "perspectiva"] };
-    for (const [passo, crs] of Object.entries(porPasso)) validacoes[passo] = atual.ocs.filter((o) => crs.includes(o.critico)).map((o) => o.codigo);
-    let rodadas = 0, convergiu = false;
-    while (rodadas < maxRodadas) {
-      rodadas++;
-      const ed = [];
-      const novo = frases.map((f) => ({ ...f }));
-      const remover = /* @__PURE__ */ new Set();
-      const inserir = [];
-      for (const o of atual.ocs) {
-        const k = o.frase;
-        const f = k != null ? novo[k] : null;
-        if (f && o.correcao && ["GRAM-GENERO", "GRAM-NUMERO", "MORF-IRREGULAR"].includes(o.codigo) && f.texto.includes(o.evidencia.split(" ").length > 1 ? o.evidencia : o.evidencia)) {
-          const depois = o.codigo === "MORF-IRREGULAR" ? f.texto.replace(new RegExp(`\\b${o.evidencia}\\b`), o.correcao) : f.texto.replace(o.evidencia, o.correcao);
-          if (depois !== f.texto) {
-            ed.push({ passo: "gramática", op: "corrigir", frase: k, antes: f.texto, depois, codigo: o.codigo });
-            f.texto = depois;
-          }
-        }
-        if (f && o.codigo === "SINT-DOBRADA") {
-          const depois = f.texto.replace(new RegExp(`\\b(${o.correcao})\\s+\\1\\b`, "i"), "$1");
-          if (depois !== f.texto) {
-            ed.push({ passo: "gramática", op: "corrigir", frase: k, antes: f.texto, depois, codigo: o.codigo });
-            f.texto = depois;
-          }
-        }
-        if (f && o.codigo === "TRANS-PRONOME" && f.quem && P4[f.quem]) {
-          const depois = f.texto.replace(/^(Ele|Ela)\b/, P4[f.quem].nome);
-          if (depois !== f.texto) {
-            ed.push({ passo: "correferência", op: "substituir", frase: k, antes: f.texto, depois, codigo: o.codigo });
-            f.texto = depois;
-          }
-        }
-        if (f && ["REP-IDENTICA", "REP-SENTIDO"].includes(o.codigo) && !COM_EVENTO.has(f.tipo) && !f.evento && f.tipo !== "fala" && !remover.has(k)) {
-          const w = (f.texto.match(/\S+/g) || []).length;
-          if ((removidas + w) / pal0 <= orcamentoRemocao) {
-            remover.add(k);
-            removidas += w;
-            ed.push({ passo: "redundâncias", op: "remover", frase: k, antes: f.texto, depois: null, codigo: o.codigo });
-          }
-        }
-        if (f && o.codigo === "DISC-CONECTIVO" && o.correcao && o.correcao !== f.texto) {
-          ed.push({ passo: "transições", op: "substituir", frase: k, antes: f.texto, depois: o.correcao, codigo: o.codigo });
-          f.texto = o.correcao;
-        }
-      }
-      for (let k = 0; k < novo.length; k++) {
-        const f = novo[k];
-        if (f.tipo !== "fala" || !/\?(\s*—|$)/.test(f.texto) || /\b(né|não é|hein|certo)\?/.test(f.texto)) continue;
-        const prox = novo.slice(k + 1, k + 3).filter((g) => !remover.has(novo.indexOf(g)));
-        const ok = prox.some((g) => g.tipo === "fala" && g.quem !== f.quem) || /pergunta|respond|desvi|gesto vago|silêncio/.test((prox[0]?.texto || "").split(/[.!?]/)[0]);
-        if (!ok) {
-          const t2 = DESVIOS[(k + cap6.numero) % DESVIOS.length];
-          inserir.push([k, { texto: t2, tipo: "acao", quem: null, funcao: "representar", fonte: "revisão: desvio de pergunta", pov: f.pov || "G", revisao: true }]);
-          ed.push({ passo: "diálogos", op: "inserir", frase: k + 1, antes: null, depois: t2, codigo: "DIAL-SEM-RESPOSTA" });
-        }
-      }
-      if (!ed.length) {
-        convergiu = true;
-        rodadas--;
-        break;
-      }
-      let fs = novo.filter((_, k) => !remover.has(k));
-      for (const [k, nf] of inserir.sort((a, b) => b[0] - a[0])) {
-        const pos = fs.indexOf(novo[k]);
-        if (pos >= 0) fs.splice(pos + 1, 0, nf);
-      }
-      const tent = avaliar2(fs);
-      if (tent.p.total + 1e-9 < atual.p.total || tent.p.duras > atual.p.duras) {
-        edicoes.push(...ed.map((e) => ({ ...e, revertida: true })));
-        convergiu = true;
-        break;
-      }
-      const ganho = tent.p.total - atual.p.total;
-      frases = fs;
-      atual = tent;
-      edicoes.push(...ed.map((e) => ({ ...e, rodada: rodadas })));
-      if (ganho < 0.05) {
-        convergiu = true;
-        break;
-      }
-    }
-    const texto = montar(frases);
-    return { frases, texto, edicoes, rodadas, antes: { total: antes.total, duras: antes.duras }, depois: { total: atual.p.total, duras: atual.p.duras }, pontuacao: atual.p, criticas: resumirCriticas(atual.ocs, palavras5(frases)), validacoes, convergiu, palavrasRemovidas: removidas };
-  }
-  function selecionar(gerar, avaliar2, { complexidade = 0.3, min = 2, max = 8 } = {}) {
-    const n = Math.max(min, Math.min(max, Math.round(min + complexidade * (max - min))));
-    const cands = [];
-    for (let i = 0; i < n; i++) {
-      const t2 = gerar();
-      if (t2 && !cands.includes(t2)) cands.push(t2);
-    }
-    if (!cands.length) return { melhor: null, gerados: 0, notas: [] };
-    const notas = cands.map((t2) => avaliar2(t2));
-    let b = 0;
-    for (let i = 1; i < cands.length; i++) if (notas[i] > notas[b]) b = i;
-    return { melhor: cands[b], nota: notas[b], gerados: cands.length, notas };
-  }
-
-  // engine/src/dados/calibracao.js
-  var VERSAO_CALIBRACAO = "v1 · 16 capítulos · sementes p,gojo,s5,s6";
-  var PESOS_CALIBRADOS = { "causal": 19.37, "continuidade": 13.71, "personagens": 13.54, "naturalidade": 5.43, "coesao": 22.4, "dialogos": 2.28, "relevancia": 14.44, "emocional": 4.74, "diversidade": 4.1 };
-  var AUC = { "embaralhar": { "causal": 0.5, "continuidade": 0.5, "personagens": 0.531, "naturalidade": 0, "coesao": 1, "dialogos": 1, "relevancia": 0.5, "emocional": 0.5, "diversidade": 0.063, "total": 0.688, "antigo": 0, "totalCalibrado": 0.875 }, "concordancia": { "causal": 0.5, "continuidade": 0.5, "personagens": 0.5, "naturalidade": 1, "coesao": 0.5, "dialogos": 0.406, "relevancia": 0.5, "emocional": 0.5, "diversidade": 0.063, "total": 1, "antigo": 0.094, "totalCalibrado": 1 }, "duplicar": { "causal": 0.375, "continuidade": 0.5, "personagens": 0.5, "naturalidade": 1, "coesao": 1, "dialogos": 0.063, "relevancia": 0.844, "emocional": 0.375, "diversidade": 1, "total": 1, "antigo": 1, "totalCalibrado": 1 }, "semResposta": { "causal": 0.5, "continuidade": 0.5, "personagens": 0.563, "naturalidade": 0.75, "coesao": 0.875, "dialogos": 0.969, "relevancia": 0.875, "emocional": 0, "diversidade": 0.719, "total": 0.906, "antigo": 0.594, "totalCalibrado": 1 }, "inchar": { "causal": 0.375, "continuidade": 0.5, "personagens": 0.5, "naturalidade": 1, "coesao": 0.063, "dialogos": 0, "relevancia": 0.938, "emocional": 1, "diversidade": 1, "total": 1, "antigo": 1, "totalCalibrado": 1 }, "vocabularioRaro": { "causal": 0.5, "continuidade": 0.5, "personagens": 0.5, "naturalidade": 0.438, "coesao": 0.5, "dialogos": 0.406, "relevancia": 0.5, "emocional": 0.5, "diversidade": 0.875, "total": 0.469, "antigo": 0, "totalCalibrado": 0.813 } };
-  var VALIDACAO = { "embaralhar": { "total": 0.875, "antigo": 0 }, "concordancia": { "total": 1, "antigo": 0 }, "duplicar": { "total": 1, "antigo": 1 }, "semResposta": { "total": 1, "antigo": 0.833 }, "inchar": { "total": 1, "antigo": 1 }, "vocabularioRaro": { "total": 0.792, "antigo": 0 } };
-
   // engine/src/correspondencia.js
   var RADICAIS = {
     pegar: ["peg", "segur", "guard", "recolh", "escond", "ergu"],
@@ -23393,8 +23270,151 @@ ${corpo.join("\n\n")}`;
     return [...porCena.values()].sort((a, b) => a.cena - b.cena);
   }
 
+  // engine/src/revisao.js
+  var COM_EVENTO = /* @__PURE__ */ new Set(["nucleo", "consequencia", "interferencia", "pista", "obstaculo", "aposta", "pendencia", "orientacao", "exposicao", "memoria", "incidente", "quebra", "titulo"]);
+  var DESVIOS = ["A pergunta ficou no ar.", "Ninguém respondeu.", "A pergunta ficou sem resposta.", "O silêncio respondeu pela outra parte.", "Não houve resposta, só um gesto vago."];
+  var PASSOS = ["estrutura semântica", "regras do mundo", "agentes", "causalidade", "continuidade", "discurso", "realização", "gramática", "correferência", "redundâncias", "transições", "naturalidade", "diálogos", "reavaliação", "versão final"];
+  function revisarCapitulo(cap6, { est = {}, montar, P: P4 = {}, maxRodadas = 3, orcamentoRemocao = 0.015, eventoDe = null } = {}) {
+    let frases = cap6.frases.map((f) => ({ ...f }));
+    const reconciliados = [];
+    const evsDa = (f) => (f.ev || []).filter((id) => f.evOrigem !== "cena");
+    const contaEm = (fs, id, fora) => fs.some((g, j) => j !== fora && (g.ev || []).includes(id));
+    const contradizEv = (texto2, f) => {
+      if (!eventoDe) return null;
+      for (const id of f.ev || []) {
+        const e = eventoDe(id);
+        if (e && contradiz(texto2, e)) return id;
+      }
+      return null;
+    };
+    const palavras5 = (fs) => fs.reduce((a, f) => a + (f.texto.match(/\S+/g) || []).length, 0);
+    const pal0 = palavras5(frases);
+    let removidas = 0;
+    const avaliar2 = (fs) => {
+      const c = { ...cap6, frases: fs, texto: montar(fs) };
+      const ocs = criticarCapitulo(c, est);
+      return { p: pontuarCapitulo(c, { est, ocorrencias: ocs }), ocs };
+    };
+    let atual = avaliar2(frases);
+    const antes = atual.p;
+    const edicoes = [];
+    const validacoes = {};
+    const porPasso = { "estrutura semântica": ["narrativo", "relevancia"], "regras do mundo": ["canonico", "espacial"], agentes: ["psicologico", "emocional"], causalidade: ["causal", "planejamento"], continuidade: ["continuidade", "temporal", "epistemologico"], discurso: ["discursivo", "transicoes", "perspectiva"] };
+    for (const [passo, crs] of Object.entries(porPasso)) validacoes[passo] = atual.ocs.filter((o) => crs.includes(o.critico)).map((o) => o.codigo);
+    let rodadas = 0, convergiu = false;
+    while (rodadas < maxRodadas) {
+      rodadas++;
+      const ed = [];
+      const novo = frases.map((f) => ({ ...f }));
+      const remover = /* @__PURE__ */ new Set();
+      const inserir = [];
+      const trocar = (f, k, depois, passo, op2, codigo) => {
+        const contra = contradizEv(depois, f);
+        if (contra) {
+          reconciliados.push({ op: op2, frase: k, eventos: [contra], acao: "desfeita", motivo: "o texto novo contradiz o evento da frase", passo });
+          return;
+        }
+        if ((f.ev || []).length && f.evOrigem !== "cena") reconciliados.push({ op: op2, frase: k, eventos: [...f.ev], acao: "conferida", passo });
+        ed.push({ passo, op: op2, frase: k, antes: f.texto, depois, codigo });
+        f.texto = depois;
+      };
+      for (const o of atual.ocs) {
+        const k = o.frase;
+        const f = k != null ? novo[k] : null;
+        if (f && o.correcao && ["GRAM-GENERO", "GRAM-NUMERO", "MORF-IRREGULAR"].includes(o.codigo) && f.texto.includes(o.evidencia.split(" ").length > 1 ? o.evidencia : o.evidencia)) {
+          const depois = o.codigo === "MORF-IRREGULAR" ? f.texto.replace(new RegExp(`\\b${o.evidencia}\\b`), o.correcao) : f.texto.replace(o.evidencia, o.correcao);
+          if (depois !== f.texto) trocar(f, k, depois, "gramática", "corrigir", o.codigo);
+        }
+        if (f && o.codigo === "SINT-DOBRADA") {
+          const depois = f.texto.replace(new RegExp(`\\b(${o.correcao})\\s+\\1\\b`, "i"), "$1");
+          if (depois !== f.texto) trocar(f, k, depois, "gramática", "corrigir", o.codigo);
+        }
+        if (f && o.codigo === "TRANS-PRONOME" && f.quem && P4[f.quem]) {
+          const depois = f.texto.replace(/^(Ele|Ela)\b/, P4[f.quem].nome);
+          if (depois !== f.texto) trocar(f, k, depois, "correferência", "substituir", o.codigo);
+        }
+        if (f && ["REP-IDENTICA", "REP-SENTIDO"].includes(o.codigo) && !COM_EVENTO.has(f.tipo) && !f.evento && f.tipo !== "fala" && !remover.has(k)) {
+          const sos = evsDa(f).filter((id) => !contaEm(novo, id, k));
+          if (sos.length) {
+            reconciliados.push({ op: "remover", frase: k, eventos: sos, acao: "mantida", motivo: "única frase que conta o acontecimento" });
+            continue;
+          }
+          const w = (f.texto.match(/\S+/g) || []).length;
+          if ((removidas + w) / pal0 <= orcamentoRemocao) {
+            if ((f.ev || []).length) reconciliados.push({ op: "remover", frase: k, eventos: [...f.ev], acao: "removida", motivo: "o acontecimento continua contado em outra frase" });
+            remover.add(k);
+            removidas += w;
+            ed.push({ passo: "redundâncias", op: "remover", frase: k, antes: f.texto, depois: null, codigo: o.codigo });
+          }
+        }
+        if (f && o.codigo === "DISC-CONECTIVO" && o.correcao && o.correcao !== f.texto) {
+          trocar(f, k, o.correcao, "transições", "substituir", o.codigo);
+        }
+      }
+      for (let k = 0; k < novo.length; k++) {
+        const f = novo[k];
+        if (f.tipo !== "fala" || !/\?(\s*—|$)/.test(f.texto) || /\b(né|não é|hein|certo)\?/.test(f.texto)) continue;
+        const prox = novo.slice(k + 1, k + 3).filter((g) => !remover.has(novo.indexOf(g)));
+        const ok = prox.some((g) => g.tipo === "fala" && g.quem !== f.quem) || /pergunta|respond|desvi|gesto vago|silêncio/.test((prox[0]?.texto || "").split(/[.!?]/)[0]);
+        if (!ok) {
+          const t2 = DESVIOS[(k + cap6.numero) % DESVIOS.length];
+          inserir.push([k, { texto: t2, tipo: "acao", quem: null, funcao: "representar", fonte: "revisão: desvio de pergunta", pov: f.pov || "G", revisao: true }]);
+          ed.push({ passo: "diálogos", op: "inserir", frase: k + 1, antes: null, depois: t2, codigo: "DIAL-SEM-RESPOSTA" });
+        }
+      }
+      if (!ed.length) {
+        convergiu = true;
+        rodadas--;
+        break;
+      }
+      let fs = novo.filter((_, k) => !remover.has(k));
+      for (const [k, nf] of inserir.sort((a, b) => b[0] - a[0])) {
+        const pos = fs.indexOf(novo[k]);
+        if (pos >= 0) fs.splice(pos + 1, 0, nf);
+      }
+      const tent = avaliar2(fs);
+      if (tent.p.total + 1e-9 < atual.p.total || tent.p.duras > atual.p.duras) {
+        edicoes.push(...ed.map((e) => ({ ...e, revertida: true })));
+        convergiu = true;
+        break;
+      }
+      const ganho = tent.p.total - atual.p.total;
+      frases = fs;
+      atual = tent;
+      edicoes.push(...ed.map((e) => ({ ...e, rodada: rodadas })));
+      if (ganho < 0.05) {
+        convergiu = true;
+        break;
+      }
+    }
+    const contados = (fs) => new Set(fs.flatMap((f) => f.ev || []));
+    const antesEv = contados(cap6.frases), depoisEv = contados(frases);
+    const perdidos = [...antesEv].filter((id) => !depoisEv.has(id));
+    const texto = montar(frases);
+    return { reconciliados, eventosPerdidos: perdidos, frases, texto, edicoes, rodadas, antes: { total: antes.total, duras: antes.duras }, depois: { total: atual.p.total, duras: atual.p.duras }, pontuacao: atual.p, criticas: resumirCriticas(atual.ocs, palavras5(frases)), validacoes, convergiu, palavrasRemovidas: removidas };
+  }
+  function selecionar(gerar, avaliar2, { complexidade = 0.3, min = 2, max = 8 } = {}) {
+    const n = Math.max(min, Math.min(max, Math.round(min + complexidade * (max - min))));
+    const cands = [];
+    for (let i = 0; i < n; i++) {
+      const t2 = gerar();
+      if (t2 && !cands.includes(t2)) cands.push(t2);
+    }
+    if (!cands.length) return { melhor: null, gerados: 0, notas: [] };
+    const notas = cands.map((t2) => avaliar2(t2));
+    let b = 0;
+    for (let i = 1; i < cands.length; i++) if (notas[i] > notas[b]) b = i;
+    return { melhor: cands[b], nota: notas[b], gerados: cands.length, notas };
+  }
+
+  // engine/src/dados/calibracao.js
+  var VERSAO_CALIBRACAO = "v1 · 16 capítulos · sementes p,gojo,s5,s6";
+  var PESOS_CALIBRADOS = { "causal": 19.37, "continuidade": 13.71, "personagens": 13.54, "naturalidade": 5.43, "coesao": 22.4, "dialogos": 2.28, "relevancia": 14.44, "emocional": 4.74, "diversidade": 4.1 };
+  var AUC = { "embaralhar": { "causal": 0.5, "continuidade": 0.5, "personagens": 0.531, "naturalidade": 0, "coesao": 1, "dialogos": 1, "relevancia": 0.5, "emocional": 0.5, "diversidade": 0.063, "total": 0.688, "antigo": 0, "totalCalibrado": 0.875 }, "concordancia": { "causal": 0.5, "continuidade": 0.5, "personagens": 0.5, "naturalidade": 1, "coesao": 0.5, "dialogos": 0.406, "relevancia": 0.5, "emocional": 0.5, "diversidade": 0.063, "total": 1, "antigo": 0.094, "totalCalibrado": 1 }, "duplicar": { "causal": 0.375, "continuidade": 0.5, "personagens": 0.5, "naturalidade": 1, "coesao": 1, "dialogos": 0.063, "relevancia": 0.844, "emocional": 0.375, "diversidade": 1, "total": 1, "antigo": 1, "totalCalibrado": 1 }, "semResposta": { "causal": 0.5, "continuidade": 0.5, "personagens": 0.563, "naturalidade": 0.75, "coesao": 0.875, "dialogos": 0.969, "relevancia": 0.875, "emocional": 0, "diversidade": 0.719, "total": 0.906, "antigo": 0.594, "totalCalibrado": 1 }, "inchar": { "causal": 0.375, "continuidade": 0.5, "personagens": 0.5, "naturalidade": 1, "coesao": 0.063, "dialogos": 0, "relevancia": 0.938, "emocional": 1, "diversidade": 1, "total": 1, "antigo": 1, "totalCalibrado": 1 }, "vocabularioRaro": { "causal": 0.5, "continuidade": 0.5, "personagens": 0.5, "naturalidade": 0.438, "coesao": 0.5, "dialogos": 0.406, "relevancia": 0.5, "emocional": 0.5, "diversidade": 0.875, "total": 0.469, "antigo": 0, "totalCalibrado": 0.813 } };
+  var VALIDACAO = { "embaralhar": { "total": 0.875, "antigo": 0 }, "concordancia": { "total": 1, "antigo": 0 }, "duplicar": { "total": 1, "antigo": 1 }, "semResposta": { "total": 1, "antigo": 0.833 }, "inchar": { "total": 1, "antigo": 1 }, "vocabularioRaro": { "total": 0.792, "antigo": 0 } };
+
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.57.0";
+  var VERSAO_CHECKPOINT = "4.58.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v) => verboDoMundo(v.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v) => !verboDoMundo(v.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -23528,7 +23548,7 @@ estudar de perto||peq fixo
   }
   var SUBSISTEMAS_DECISAO = Object.freeze(["enredo", "afeto", "saga", "rede", "metas", "planoCena", "relogio"]);
   function* gerarObra(opcoes = {}) {
-    var _a;
+    var _a, _b;
     opcoes = { ...opcoes };
     const U0 = opcoes.pacote ? carregarPacote(opcoes.pacote) : UNIVERSOS[opcoes.universo || UNIVERSO_PADRAO];
     if (!U0) throw new Error(`universo desconhecido: "${opcoes.universo}". Disponíveis: ${Object.keys(UNIVERSOS).join(", ")} (ou passe opcoes.pacote)`);
@@ -26491,7 +26511,15 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         if (!EXP.semCritica && !EXP.semRevisao) {
           const estourou = LIM.msPorCapitulo && Date.now() - OBS.t0Cap > LIM.msPorCapitulo;
           if (estourou) OBS.orcamentoEstourado++;
-          const rv = revisarCapitulo(capC, { est: estCrit, montar, P: P4, maxRodadas: estourou ? 0 : LIM.rodadasRevisao });
+          const rv = revisarCapitulo(capC, { est: estCrit, montar, P: P4, maxRodadas: estourou ? 0 : LIM.rodadasRevisao, eventoDe: (id) => {
+            const e = NUC.eventoPorId(id);
+            return e ? { tipo: e.tipo, objetoNome: e.papeis?.objeto ? NUC.entidadePorId?.(e.papeis.objeto)?.nome : void 0 } : null;
+          } });
+          {
+            const R2 = (_a = CRIT.revisao).reconciliados || (_a.reconciliados = { mantida: 0, removida: 0, desfeita: 0, conferida: 0, perdidos: 0 });
+            for (const x of rv.reconciliados) R2[x.acao] = (R2[x.acao] || 0) + 1;
+            R2.perdidos += rv.eventosPerdidos.length;
+          }
           frases.splice(0, frases.length, ...rv.frases);
           texto = rv.texto;
           palavras5 = frases.reduce((a, f) => a + (f.tipo === "quebra" ? 0 : contar(f.texto)), 0);
@@ -26601,7 +26629,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         R2.comOp++;
         const n = f.op.split(".")[0];
         R2.porOperacao[n] = (R2.porOperacao[n] || 0) + 1;
-        ((_a = R2.matriz)[n] || (_a[n] = {}))[fn || "—"] = (R2.matriz[n][fn || "—"] || 0) + 1;
+        ((_b = R2.matriz)[n] || (_b[n] = {}))[fn || "—"] = (R2.matriz[n][fn || "—"] || 0) + 1;
       }
       if (opcoes.leve) {
         const cc = capitulos[capitulos.length - 1];
