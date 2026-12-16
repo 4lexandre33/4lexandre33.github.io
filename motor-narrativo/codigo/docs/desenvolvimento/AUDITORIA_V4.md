@@ -7,7 +7,7 @@ Gerada por `tools/desenvolvimento/inventario.mjs` e `gerar-relatorios.mjs`.
 | Indicador | Auditoria anterior | Agora |
 |---|---:|---:|
 | Módulos JavaScript | — | 101 |
-| Linhas dos módulos | 16.650 | 21.887 |
+| Linhas dos módulos | 16.650 | 21.897 |
 | Tamanho de obra.js | 175 KB | 223.2 KB |
 | Módulos no caminho da geração (alcançáveis de obra.js) | — | 56 |
 
@@ -75,11 +75,11 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | memoria-contratos.js | 127 | 12.4 | 5 | 1 | não | Motor narrativo — v4.21 · P04-A-01 · contratos das 15 camadas de memória (seção 37 da especificação mestra). |
 | sentido.js | 126 | 6.5 | 3 | 2 | não | Leitor por protótipos: entende o sentido de uma frase comparando-a com frases-exemplo rotuladas. |
 | espaco-tempo.js | 124 | 9.5 | 11 | 2 | sim | Motor narrativo — v4.24 · P03-E · espaço e tempo no núcleo. |
+| pontuacao.js | 121 | 14.1 | 5 | 3 | sim | Fase 7 · pontuação multidimensional (seção 50), restrições obrigatórias (49) e calibração das métricas. |
 | frio.js | 116 | 10 | 3 | 2 | sim | Motor narrativo — v4.6 · Armazenamento frio síncrono (BUG-031). |
 | semantica.js | 114 | 9 | 6 | 7 | sim | Fase 6 · diversidade semântica, léxico combinatório na seleção e modelo de linguagem não neural (seções 38, 39, 46). |
 | preprocessar.js | 112 | 4.3 | 6 | 6 | não | T6 · Pré-processamento: palavras, tempos verbais e personagens. |
 | sintaxe.js | 112 | 8.7 | 11 | 2 | sim | Fase 6 · gramática composicional (seção 36): a frase sai de estruturas com traços, não de um molde fechado. |
-| pontuacao.js | 111 | 12.7 | 5 | 3 | sim | Fase 7 · pontuação multidimensional (seção 50), restrições obrigatórias (49) e calibração das métricas. |
 | planejador.js | 109 | 8.4 | 5 | 1 | não | Motor narrativo — v4.23 · P05-B · planejador A* sobre os operadores declarativos da linguagem de ações. |
 | criticos.js | 102 | 8.1 | 5 | 4 | sim | v2.6 · críticos especializados (seção 48 da especificação), primeira leva. |
 | coletivos.js | 101 | 8.5 | 7 | 2 | sim | Motor narrativo — v4.36 · P05-G: agentes coletivos (organizações, clãs, conselhos, facções). |
@@ -192,7 +192,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | P10-C | Pragmática e subtexto | parcial | pendente |
 | P10-D | Voz individual adaptativa | parcial | pendente |
 | P11-A | Críticos estruturados com semântica | parcial | concluida |
-| P11-B | Cobertura: válido/inválido/desconhecido/não aplicável | inexistente | pendente |
+| P11-B | Cobertura: válido/inválido/desconhecido/não aplicável | inexistente | concluida |
 | P11-C | Avaliação multiobjetivo lexicográfica | parcial | pendente |
 | P11-D | Reescrita dramática e estrutural | superficial | pendente |
 | P11-E | Revisão transacional (confirmar após validar) | incorreto | pendente |

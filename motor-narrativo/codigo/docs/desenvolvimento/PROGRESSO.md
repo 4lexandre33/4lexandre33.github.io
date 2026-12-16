@@ -2,6 +2,20 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 48 · 2026-12-16 · v4.48.0 · P11-B (cobertura nas dimensões) — e a P15-C-01 bloqueada por critério
+
+- **P11-B-01 — estado de cada crítico e de cada dimensão:**
+  - **Críticos:** cada um dos críticos de `CRITICOS` tem resultado e cobertura em todo capítulo. Os resultados possíveis são válido, inválido, válido em parte, desconhecido e não aplicável.
+  - **Dimensões:** `pontuarCapitulo` dá um estado a cada dimensão. Sem dados, a dimensão fica "desconhecido" (por exemplo, a causal sem grafo) ou "não aplicável" (diálogos num capítulo sem falas), sem nota e fora do total.
+  - **Cobertura do total:** o total traz a `cobertura`, que é a fração do peso das dimensões efetivamente verificada.
+  - **O exemplo da seção 96:** "Ana morreu. Ana comprou pão." sai com continuidade inválida, nunca com 100.
+- **P11-B concluída** (o BUG-019 já estava resolvido). O texto do piloto não mudou (hash `de9b19f6…`): a revisão compara versões do mesmo capítulo, e tirar do total as dimensões sem dados não muda a ordem entre elas.
+
+**P15-C-01 (RNG por subsistema), tentada e revertida:**
+- **O que funcionou:** geradores próprios para enredo, afeto, saga, rede, metas, plano de cena e relógio, ressemeados a cada capítulo com uma semente derivada de (obra, subsistema, capítulo). Com `rngUnico`, o modo antigo reproduzia a v4.47 com o mesmo hash.
+- **O que não atende ao critério:** "mudança só linguística não muda eventos" não se cumpre. Desde a inversão do fluxo (v4.44), cada frase planeja os seus próprios eventos a cada tentativa. Então trocar só a semente da prosa muda os eventos (pegar, largar, saber, mudar_relacao) já no capítulo 1.
+- **Decisão:** o critério precisa ser redefinido antes de seguir, e isso é decisão do autor. A mudança foi revertida para não alterar o texto sem ganho medido.
+
 ## Incremento 47 · 2026-12-16 · v4.47.0 · P11-A (críticos com evidência estruturada e semântica por entidade)
 
 - **P11-A-01 — evidência estruturada (seção 97):**

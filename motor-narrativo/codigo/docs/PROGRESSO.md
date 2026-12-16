@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-16 · v4.48.0 · Especificação mestra v6, incremento 48 (notas que dizem o que foi verificado)
+
+A nota de cada capítulo agora diz o quanto dela foi de fato conferido. Um aspecto que não pôde ser avaliado por falta de informação fica marcado como "desconhecido" e sai da conta, em vez de ganhar nota máxima por não ter achado problema. Um aspecto que não se aplica, como diálogos num capítulo sem falas, fica "não aplicável". A obra não mudou.
+
 ## 2026-12-16 · v4.47.0 · Especificação mestra v6, incremento 47 (críticos mais precisos)
 
 Os críticos que revisam o texto ficaram mais precisos e mais honestos. Cada problema que eles apontam agora diz de quem é, em que trecho está, com que confiança e o quanto o crítico conseguiu de fato verificar. Quando falta informação para julgar, o resultado passa a ser "desconhecido" em vez de "tudo certo". O crítico de contradições também aprendeu a ver de quem é cada característica: "a folha seca sobre a terra molhada" e "a porta aberta e a janela fechada" já não são acusadas, mas "a porta aberta e fechada" continua sendo. A obra não mudou.

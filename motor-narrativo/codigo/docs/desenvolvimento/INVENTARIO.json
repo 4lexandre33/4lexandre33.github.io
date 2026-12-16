@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-16T10:02:17.647Z",
+ "gerado": "2026-12-16T10:36:34.602Z",
  "totais": {
   "modulos": 101,
-  "linhas": 21887,
-  "kb": 1880,
+  "linhas": 21897,
+  "kb": 1882,
   "obraKB": 223.2,
   "naGeracao": 56,
   "foraDaGeracao": [
@@ -1511,8 +1511,8 @@
    "exposto": true
   },
   "pontuacao.js": {
-   "linhas": 111,
-   "kb": 12.7,
+   "linhas": 121,
+   "kb": 14.1,
    "exportacoes": 5,
    "imports": [
     "qualidade.js",

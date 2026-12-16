@@ -56,11 +56,21 @@ export function pontuarCapitulo(cap, { est = {}, ocorrencias = null, pesos = PES
     const base = (dens >= 0.03 && dens <= 0.15 ? 70 : dens < 0.03 ? 40 + dens * 1000 : Math.max(40, 70 - (dens - 0.15) * 200)) + Math.min(30, amp * 15); nova('emocional', base, `${(100 * dens).toFixed(1)}% de frases de emoção; amplitude de valência ${amp.toFixed(2)}`); }
   // diversidade: variedade de vocabulário e repetição de sentido — acima da faixa humana não ganha ponto
   { const r = repeticaoSemantica(cap.frases || []); const mt = m.mattr >= FAIXA_HUMANA.mattr[0] ? 100 : Math.max(50, 100 - (FAIXA_HUMANA.mattr[0] - m.mattr) * 600); nova('diversidade', mt - Math.min(30, r.porMil * 2), `variedade ${m.mattr?.toFixed?.(3)} (sem bônus acima da faixa ${FAIXA_HUMANA.mattr.join('–')}); repetição de sentido ${r.porMil}‰`); }
+  // v4.48 · P11-B-01 / seção 96: cada dimensão diz se foi verificada. Sem dados não é válido nem nota máxima: a dimensão fica
+  // "desconhecido" (ou "nao_aplicavel"), sem nota, e sai do total; o total traz a cobertura (fração do peso verificada)
+  { const falas = F.filter((f) => f.tipo === 'fala').length, temDados = {
+      causal: !!est.causal?.significativosNoCap, continuidade: true, personagens: falas > 0, naturalidade: F.length > 0, coesao: F.length > 1,
+      dialogos: falas > 0, relevancia: F.length > 0, emocional: F.length > 0, diversidade: F.length > 0 };
+    const naoAplica = { personagens: 'capítulo sem falas', dialogos: 'capítulo sem diálogo' };
+    for (const d of Object.keys(D)) { const x = D[d]; const n = ocs.filter((o) => o.dimensao === d).length;
+      if (!temDados[d]) { x.estado = naoAplica[d] ? 'nao_aplicavel' : 'desconhecido'; x.notaSemDados = x.nota; x.nota = null; mot(d, naoAplica[d] ? `não aplicável: ${naoAplica[d]}` : 'desconhecido: sem dados para verificar (não conta no total)'); }
+      else x.estado = n ? 'invalido' : x.cobertura != null && x.cobertura < 1 ? 'valido_parcial' : 'valido'; } }
   const somaP = Object.values(pesos).reduce((a, x) => a + x, 0);
-  let total = Object.entries(pesos).reduce((a, [d, w]) => a + w * (D[d]?.nota ?? 0), 0) / somaP;
+  const pesoConhecido = Object.entries(pesos).reduce((a, [d, w]) => a + (D[d]?.nota != null ? w : 0), 0);
+  let total = Object.entries(pesos).reduce((a, [d, w]) => a + w * (D[d]?.nota ?? 0), 0) / Math.max(1e-9, pesoConhecido);
   const duras = ocs.filter((o) => o.dura); const teto = duras.length ? Math.max(30, 60 - 5 * (duras.length - 1)) : 100;
   total = Math.min(total, teto);
-  return { total: +total.toFixed(1), teto, duras: duras.length, motivoTeto: duras.length ? `restrição obrigatória violada (${[...new Set(duras.map((o) => o.codigo))].join(', ')}): teto ${teto}` : null, dimensoes: D, pesos, ocorrencias: ocs };
+  return { total: +total.toFixed(1), cobertura: +(pesoConhecido / somaP).toFixed(3), estados: Object.fromEntries(Object.entries(D).map(([d, x]) => [d, x.estado])), teto, duras: duras.length, motivoTeto: duras.length ? `restrição obrigatória violada (${[...new Set(duras.map((o) => o.codigo))].join(', ')}): teto ${teto}` : null, dimensoes: D, pesos, ocorrencias: ocs };
 }
 
 // ───────── calibração: versões estragadas do capítulo ─────────

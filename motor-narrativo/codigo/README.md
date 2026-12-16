@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.48 · Cobertura nas dimensões (especificação mestra v6, incremento 48)
+
+- `pontuarCapitulo(...)` devolve `estados` por dimensão e `cobertura` do total; dimensão sem dados tem `nota: null` e não entra no total.
+
 ## v4.47 · Críticos estruturados (especificação mestra v6, incremento 47)
 
 - Ocorrências com `codigo`, `severidade`, `entidade`, `evento`, `trecho`, `confianca` e `cobertura`; `criticarCapitulo(...).cobertura` e `.resultado` por crítico.

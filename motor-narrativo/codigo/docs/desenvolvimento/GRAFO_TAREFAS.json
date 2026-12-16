@@ -3712,8 +3712,14 @@
    ]
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/cobertura.test.js › válido/inválido/desconhecido/não aplicável em todos os críticos",
+     "data": "2026-12-16"
+    }
+   ],
    "id": "P11-B",
    "fase": "P11",
    "titulo": "Cobertura: válido/inválido/desconhecido/não aplicável",
@@ -3754,7 +3760,10 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 4
+   "estimativaComplexidade": 4,
+   "notas": [
+    "v4.48: cobertura nos críticos (v4.47) e nas dimensões (v4.48); BUG-019 já resolvido. O texto do piloto não muda."
+   ]
   },
   {
    "estado": "pendente",
@@ -14822,8 +14831,14 @@
    ]
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/cobertura.test.js › válido/inválido/desconhecido/não aplicável em todos os críticos",
+     "data": "2026-12-16"
+    }
+   ],
    "id": "P11-B-01",
    "fase": "P11",
    "titulo": "válido/inválido/desconhecido/não aplicável em todos os críticos",
@@ -14857,7 +14872,10 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 2
+   "estimativaComplexidade": 2,
+   "notas": [
+    "v4.48: todo crítico de CRITICOS tem resultado (valido, invalido, valido_parcial, desconhecido, nao_aplicavel) e cobertura em todo capítulo; pontuarCapitulo dá estado a cada dimensão — sem dados, desconhecido/não aplicável, nota null e fora do total; o total traz a cobertura (fração do peso verificada). \"Ana morreu. Ana comprou pão.\" sai com continuidade inválida."
+   ]
   },
   {
    "estado": "pendente",
@@ -16012,7 +16030,10 @@
    ],
    "migracao": null,
    "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
-   "estimativaComplexidade": 4
+   "estimativaComplexidade": 4,
+   "notas": [
+    "v4.48 (tentativa, revertida): geradores por subsistema (enredo, afeto, saga, rede, metas, plano de cena, relógio) ressemeados por capítulo funcionam (experimento.rngUnico reproduzia a v4.47), mas não cumprem o critério: com a inversão do fluxo (v4.44) os eventos de cada frase são planejados pela própria prosa a cada tentativa, então trocar só a semente da prosa muda os eventos (pegar/largar/saber/mudar_relacao) já no capítulo 1. O critério \"mudança só linguística não muda eventos\" precisa ser redefinido (ex.: separar decisão de ação e forma de dizer dentro da prosa, ou restringir a eventos de decisão de enredo) — decisão do autor."
+   ]
   },
   {
    "estado": "pendente",
