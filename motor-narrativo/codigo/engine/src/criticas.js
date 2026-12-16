@@ -34,11 +34,69 @@ export const DIMENSAO_DO_CRITICO = { gramatical: 'naturalidade', morfologico: 'n
 const DURAS = new Set(['CONT-MORTO-TEXTO', 'CANON-MORTO', 'TEMP-RETROCESSO', 'EPIST-REVELACAO-PRECOCE', 'ESP-PRECONDICAO', 'GRAM-GENERO', 'GRAM-NUMERO', 'PERSP-INTERIOR-ALHEIO', 'CANON-TECNICA']);
 const IMPACTO = { grave: 3, media: 1, leve: 0.25 };
 
-const oc = (critico, codigo, severidade, frase, evidencia, motivo, extra = {}) => ({ codigo, critico, severidade, evidencia: String(evidencia || '').slice(0, 160), afetados: extra.afetados || [], motivo, correcao: extra.correcao ?? null, impacto: IMPACTO[severidade], rejeitar: !!extra.rejeitar || DURAS.has(codigo), confianca: extra.confianca ?? 0.7, dura: DURAS.has(codigo), dimensao: DIMENSAO_DO_CRITICO[critico], frase: frase ?? null });
+const oc = (critico, codigo, severidade, frase, evidencia, motivo, extra = {}) => ({ codigo, critico, severidade, evidencia: String(evidencia || '').slice(0, 160), afetados: extra.afetados || [], motivo, correcao: extra.correcao ?? null, impacto: IMPACTO[severidade], rejeitar: !!extra.rejeitar || DURAS.has(codigo), confianca: extra.confianca ?? 0.7, dura: DURAS.has(codigo), dimensao: DIMENSAO_DO_CRITICO[critico], frase: frase ?? null, entidade: extra.entidade ?? (extra.afetados || []).find((x) => x != null && !/^ev_/.test(x)) ?? null, evento: extra.evento ?? ((extra.afetados || []).find((x) => /^ev_/.test(String(x))) ?? (/^ev_\d+$/.test(String(evidencia)) ? String(evidencia) : null)) });
 const fr = (frases) => frases.map((f, i) => ({ ...f, i })).filter((f) => f.tipo !== 'quebra' && f.tipo !== 'titulo');
-const OPOSTOS = [['aceso', 'apagado'], ['aceso', 'apagada'], ['acesa', 'apagada'], ['aberto', 'fechado'], ['aberta', 'fechada'], ['cheio', 'vazio'], ['cheia', 'vazia'], ['seco', 'molhado'], ['seca', 'molhada'], ['quente', 'frio'], ['silêncio', 'barulho']];
+const OPOSTOS = [['aceso', 'apagado'], ['aceso', 'apagada'], ['acesa', 'apagada'], ['aberto', 'fechado'], ['aberta', 'fechada'], ['cheio', 'vazio'], ['cheia', 'vazia'], ['seco', 'molhado'], ['seca', 'molhada'], ['quente', 'frio'], ['quente', 'fria'], ['silêncio', 'barulho']];
 const IRREG_PERF = { fazer: 'fez', dizer: 'disse', trazer: 'trouxe', poder: 'pôde', querer: 'quis', saber: 'soube', pôr: 'pôs', ver: 'viu', vir: 'veio', ter: 'teve', estar: 'esteve', ser: 'foi', ir: 'foi', dar: 'deu', caber: 'coube' };
 const NOITE = /\b(noite|madrugada|luar|lua cheia|estrelas)\b/i, DIA_SOL = /\bsol (batia|entrava|queimava|do meio-dia|forte)\b/i;
+
+// ── v4.47 · P11-A-02: estado por entidade (sintagma nominal mínimo, cópula, oração, tempo, negação, modalidade) ──
+const OPOSTO_DE = new Map(); for (const [a, b] of OPOSTOS) { OPOSTO_DE.set(a, b); OPOSTO_DE.set(b, a); }
+const DETS = new Set(['o', 'a', 'os', 'as', 'um', 'uma', 'uns', 'umas', 'do', 'da', 'dos', 'das', 'no', 'na', 'nos', 'nas', 'ao', 'à', 'pelo', 'pela', 'sobre', 'este', 'esta', 'esse', 'essa', 'aquele', 'aquela', 'seu', 'sua', 'meu', 'minha']);
+const COPULAS = new Set(['estava', 'estavam', 'era', 'eram', 'ficou', 'ficaram', 'parecia', 'pareciam', 'está', 'estão', 'é', 'são', 'continuava', 'continuavam', 'seguia', 'seguiam', 'estivesse', 'estivessem', 'fosse', 'fossem', 'ficava', 'ficavam', 'permanecia']);
+const GRAU = new Set(['tão', 'muito', 'bem', 'meio', 'toda', 'todo', 'inteira', 'inteiro', 'quase', 'completamente', 'totalmente', 'ainda']);
+const QUEBRA_ORACAO = new Set(['e', 'mas', 'enquanto', 'que', 'porém', 'quando', 'onde', 'se']);
+const TEMPO = /^(antes|depois|agora|já|logo|então|mais tarde|de repente|aos poucos|ontem|hoje|amanhã)$/;
+const MODO = /^(talvez|parecia|pareciam|pensou|achou|imaginou|sonhou|se|quase|como se|dizem|diziam|supôs)$/;
+/** Pares de estados opostos atribuídos à mesma entidade, na mesma frase, sem tempo, negação ou modalidade entre eles. */
+export function contradicoesDeEstado(texto) {
+  const toks = (texto.toLowerCase().match(/[\p{L}-]+|[,;:.!?—]/gu) || []); const atrib = []; let sujeito = null, ultimoNome = null, marcador = 0, aposCopula = false, neg = false, modal = false;
+  for (let k = 0; k < toks.length; k++) {
+    const w = toks[k];
+    if (/^[;:.!?—]$/.test(w)) { sujeito = null; ultimoNome = null; aposCopula = false; neg = false; modal = false; marcador++; continue; }
+    if (w === ',') { aposCopula = false; neg = false; continue; }
+    if (TEMPO.test(w) || w === 'metade') { marcador++; continue; }
+    if (w === 'não' || w === 'nunca' || w === 'nem') { neg = true; continue; } // a negação vale para o predicado da sua oração
+    if (MODO.test(w)) { modal = true; continue; } // hipótese, aparência, pensamento: não afirma o estado
+    if (QUEBRA_ORACAO.has(w)) { aposCopula = false; ultimoNome = null; neg = false; modal = false; if (DETS.has(toks[k + 1])) sujeito = null; continue; }
+    if (COPULAS.has(w)) { aposCopula = true; if (ultimoNome) sujeito = ultimoNome; continue; }
+    if (DETS.has(w)) { const n = toks[k + 1]; if (n && !OPOSTO_DE.has(n) && !DETS.has(n) && /^\p{L}/u.test(n)) { ultimoNome = n.replace(/s$/, ''); if (!aposCopula) sujeito = sujeito ?? ultimoNome; k++; } continue; }
+    if (OPOSTO_DE.has(w)) {
+      const ent = aposCopula ? sujeito ?? ultimoNome : ultimoNome ?? sujeito; if (!ent || neg || modal) continue;
+      atrib.push({ entidade: ent, adj: w.replace(/[ao]s?$/, ''), forma: w, marcador });
+      continue;
+    }
+    if (GRAU.has(w)) continue;
+    if (!aposCopula && /^\p{L}{3,}$/u.test(w) && ultimoNome && !COPULAS.has(w)) { /* verbo ou nome solto: a oração segue */ }
+  }
+  const out = []; const visto = new Set();
+  for (let a = 0; a < atrib.length; a++) for (let b = a + 1; b < atrib.length; b++) {
+    const x = atrib[a], y = atrib[b];
+    if (x.entidade !== y.entidade || x.marcador !== y.marcador) continue;
+    if (OPOSTO_DE.get(x.forma) !== y.forma && !OPOSTOS.some(([p, q]) => (p.startsWith(x.adj) && q.startsWith(y.adj)) || (q.startsWith(x.adj) && p.startsWith(y.adj)))) continue;
+    const key = x.entidade + '|' + x.forma + '|' + y.forma; if (visto.has(key)) continue; visto.add(key); out.push({ entidade: x.entidade, a: x.forma, b: y.forma });
+  }
+  return out;
+}
+
+/** v4.47 · P11-A-01 / seção 96: o que cada crítico conseguiu verificar neste capítulo (sem dados não é "válido"). */
+function coberturaDosCriticos(cap, F, est) {
+  const falas = F.filter((f) => f.tipo === 'fala').length, emocoes = F.filter((f) => f.tipo === 'emocao' && f.valencia != null).length;
+  const sem = (motivo) => ({ estado: 'desconhecido', unidades: 0, motivo }), na = (motivo) => ({ estado: 'nao_aplicavel', unidades: 0, motivo }), ok = (n, motivo = null) => ({ estado: n ? 'verificado' : 'nao_aplicavel', unidades: n, motivo });
+  return {
+    gramatical: ok(F.length), morfologico: ok(F.length), sintatico: ok(F.length), semantico: ok(F.length), lexical: ok(F.length), estilistico: ok(F.length), repeticao: ok(F.length), relevancia: ok(F.length),
+    causal: est.causal ? ok(est.causal.eventosNoCap ?? 1) : sem('sem grafo causal do capítulo'),
+    temporal: est.eventosCap ? ok(est.eventosCap.length) : { estado: F.length ? 'parcial' : 'nao_aplicavel', unidades: F.length, motivo: 'só a luz da frase; sem eventos do núcleo para a ordem' },
+    espacial: est.eventosCap ? ok(est.eventosCap.length) : sem('sem eventos do núcleo'),
+    epistemologico: est.sabeFato || est.misterios ? ok(F.length) : sem('sem conhecimento dos personagens nem mistérios'),
+    psicologico: est.tracos ? ok(falas, falas ? null : 'nenhuma fala') : sem('sem traços dos personagens'),
+    emocional: emocoes ? ok(emocoes) : na('nenhuma emoção com valência'),
+    narrativo: ok(F.length), canonico: est.mortosAntes || est.controle ? ok(F.length) : { estado: 'parcial', unidades: F.length, motivo: 'só a morte lida do texto' },
+    discursivo: ok(Math.max(0, F.length - 1)), dialogos: falas ? ok(falas) : na('nenhuma fala'),
+    informacao: ok(F.filter((f) => f.tipo === 'exposicao').length), continuidade: est.eventosCap || est.mortosAntes ? ok(F.length) : { estado: 'parcial', unidades: F.length, motivo: 'só o texto' },
+    perspectiva: ok(F.filter((f) => f.quem).length), planejamento: ok((cap.plano || []).length), pendencias: est.pendenciasVencidas != null || est.abandonadas != null ? ok(1) : sem('sem pendências da obra'), transicoes: ok(F.length),
+  };
+}
 
 /**
  * Críticos do capítulo. cap: { numero, frases, texto }; est (opcional): estado da obra no fim do capítulo.
@@ -60,11 +118,10 @@ export function criticarCapitulo(cap, est = {}) {
     const ws = f.texto.match(/[\p{L}]+/gu) || [];
     if (ws.length > 14 && f.tipo !== 'fala' && !ws.some((w) => lematizar(w.toLowerCase())?.pessoa != null || /(ava|avam|ia|iam|ou|eu|iu|aram|eram|iram|ia|ão|á|é|ê)$/.test(w))) out.push(oc('sintatico', 'SINT-SEM-VERBO', 'leve', f.i, f.texto, 'frase longa sem verbo reconhecível', { confianca: 0.4 }));
   }
-  // 4 semântico — predicados opostos sobre a mesma coisa na mesma frase
-  // v6 · BUG-018: só é contradição se as duas propriedades forem da MESMA entidade (núcleo do sintagma ou sujeito do predicativo)
-  const COPULA = new Set(['estava', 'estavam', 'era', 'eram', 'ficou', 'ficaram', 'parecia', 'pareciam', 'está', 'estão', 'é', 'são', 'continuava', 'seguia', 'tão', 'muito', 'bem', 'meio']);
-  const cabeca = (toks, i) => { const p = toks[i - 1]; return !p || COPULA.has(p) ? 'SUJEITO' : p; };
-  for (const f of F) { const t = f.texto.toLowerCase(); const toks = t.match(/[\p{L}]+/gu) || []; for (const [a, b] of OPOSTOS) if (toks.includes(a) && toks.includes(b) && cabeca(toks, toks.indexOf(a)) === cabeca(toks, toks.indexOf(b)) && !/\b(mas|ainda|antes|depois|agora|já|não|metade|quase)\b/.test(t)) out.push(oc('semantico', 'SEM-CONTRADICAO', 'media', f.i, f.texto, `"${a}" e "${b}" na mesma frase sem mudança no meio`, { confianca: 0.5 })); }
+  // 4 semântico — predicados opostos sobre a MESMA entidade, no mesmo tempo e modo (v4.47 · P11-A-02: escopo por entidade)
+  // cada adjetivo de estado é ligado ao núcleo que ele qualifica ("folha seca": folha; "a porta estava aberta": porta, sujeito
+  // da oração); oração nova com sujeito próprio troca o escopo; marcador de tempo, negação ou modalidade separa os dois
+  for (const f of F) for (const x of contradicoesDeEstado(f.texto)) out.push(oc('semantico', 'SEM-CONTRADICAO', 'grave', f.i, f.texto, `"${x.entidade}" está ${x.a} e ${x.b} ao mesmo tempo`, { entidade: x.entidade, confianca: 0.8 }));
   // 5 causal — do grafo causal (acontecimento importante sem causa; causa declarada sem caminho)
   if (est.causal) { const c = est.causal; if (c.semCausaNoCap) out.push(oc('causal', 'CAUSAL-SEM-CAUSA', 'media', null, `${c.semCausaNoCap} acontecimento(s)`, 'acontecimento importante sem causa nem motivação no grafo', { confianca: 0.6 })); if (c.suspeitasNoCap) out.push(oc('causal', 'CAUSAL-SUSPEITA', 'media', null, `${c.suspeitasNoCap}`, 'causa declarada entre agentes que não podiam saber um do outro', { confianca: 0.6 })); }
   // 6 temporal — o relógio não volta; sol forte numa cena de noite
@@ -141,6 +198,12 @@ export function criticarCapitulo(cap, est = {}) {
     for (const [i, n, g, ev] of visto) { if (/^(a|à) /.test(ev)) continue; /* 'a' também é preposição: serve de indício, não de acusação */ const c = cont.get(n); const out0 = g === 'm' ? 'f' : 'm'; if (c[out0] >= 3 && c[g] === 1) out.push(oc('gramatical', 'GRAM-GENERO', 'grave', i, ev, `"${n}" aparece ${c[out0]} vezes com o outro gênero no capítulo`, { correcao: ev.replace(/^\S+/, (d) => Object.keys(DET).find((k) => DET[k] === out0 && k[0] === d[0] && k.length === d.length) || d), confianca: 0.75 })); }
   }
   for (let k = 1; k < (cap.frases || []).length; k++) { const q = cap.frases[k - 1], f = cap.frases[k]; if (q.tipo === 'quebra' && f && /^(Ele|Ela)\b/.test(f.texto)) out.push(oc('transicoes', 'TRANS-PRONOME', 'media', k, f.texto, 'cena começa com pronome: o leitor não sabe de quem', { correcao: 'nome' })); }
+  // v4.47 · P11-A-01: evidência estruturada — trecho (da frase, quando há), e a cobertura do crítico que achou
+  const cob = coberturaDosCriticos(cap, F, est);
+  for (const o of out) { o.trecho = o.frase != null && cap.frases?.[o.frase]?.texto ? cap.frases[o.frase].texto.slice(0, 200) : o.evidencia; o.cobertura = cob[o.critico] ? { ...cob[o.critico] } : null; }
+  // resultado por crítico (seção 96): inválido quando achou, válido só quando verificou e não achou
+  const resultado = {}; for (const c of Object.keys(cob)) { const n = out.filter((o) => o.critico === c).length; resultado[c] = n ? 'invalido' : cob[c].estado === 'verificado' ? 'valido' : cob[c].estado === 'parcial' ? 'valido_parcial' : cob[c].estado; }
+  Object.defineProperty(out, 'cobertura', { value: cob, enumerable: false }); Object.defineProperty(out, 'resultado', { value: resultado, enumerable: false });
   return out;
 }
 

@@ -2,6 +2,21 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 47 · 2026-12-16 · v4.47.0 · P11-A (críticos com evidência estruturada e semântica por entidade)
+
+- **P11-A-01 — evidência estruturada (seção 97):**
+  - **Campos:** toda ocorrência traz `codigo`, `severidade`, `entidade`, `evento`, `trecho` (o texto da frase, ou a evidência quando o crítico olha eventos), `confianca` e `cobertura` (o que o crítico conseguiu verificar no capítulo).
+  - **Resultado por crítico (seção 96):** a lista devolvida ganhou `.cobertura` e `.resultado`. Cada crítico sai como válido, inválido, válido em parte, desconhecido ou não aplicável.
+  - **Sem dados não é válido:** sem traços dos personagens, o crítico psicológico fica "desconhecido", e não "válido". Sem falas, o de diálogo fica "não aplicável".
+- **P11-A-02 — semântica por entidade (seção 95):** o crítico semântico (`contradicoesDeEstado`) liga cada adjetivo de estado à entidade que ele qualifica: o núcleo do sintagma ("folha seca") ou o sujeito da cópula ("a porta estava aberta"). Também:
+  - troca o escopo a cada oração com sujeito próprio;
+  - ignora o estado negado ("não estava vazia"), o modal ("talvez estivesse aberta") e o separado por marcador de tempo ("acesa; depois, apagada");
+  - nos casos testados, não acusa folha seca/terra molhada nem porta aberta/janela fechada (que o filtro anterior acusava), e continua acusando porta aberta e fechada, copo cheio vazio e casa fria e quente;
+  - devolve a entidade na ocorrência.
+- **P11-A concluída** (com o BUG-018, já resolvido antes).
+
+**Texto do piloto:** idêntico (hash `de9b19f6…`). A revisão continua escolhendo as mesmas frases.
+
 ## Incremento 46 · 2026-12-16 · v4.46.0 · P13-A-02 e P13-A: núcleo sem os nomes do piloto
 
 - **Termos canônicos do piloto num lugar só:** o enredo e a obra do piloto falam a língua canônica dele ("Gojo", "clã Gojo", "Infinito"), e o vocabulário de cada universo de enredo "piloto" traduz esses termos. Até aqui esses termos estavam espalhados em `enredo.js` e `obra.js`. Agora moram em `engine/src/piloto.js` (e no pacote `universos/jujutsu`). O que foi para lá:

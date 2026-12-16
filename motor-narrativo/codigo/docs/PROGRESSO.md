@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-16 · v4.47.0 · Especificação mestra v6, incremento 47 (críticos mais precisos)
+
+Os críticos que revisam o texto ficaram mais precisos e mais honestos. Cada problema que eles apontam agora diz de quem é, em que trecho está, com que confiança e o quanto o crítico conseguiu de fato verificar. Quando falta informação para julgar, o resultado passa a ser "desconhecido" em vez de "tudo certo". O crítico de contradições também aprendeu a ver de quem é cada característica: "a folha seca sobre a terra molhada" e "a porta aberta e a janela fechada" já não são acusadas, mas "a porta aberta e fechada" continua sendo. A obra não mudou.
+
 ## 2026-12-16 · v4.46.0 · Especificação mestra v6, incremento 46 (núcleo sem os nomes do piloto)
 
 Arrumação de bastidor: os nomes próprios da história de teste (o protagonista, a família dele, o plano de capítulos) saíram do coração do motor e foram para um arquivo só do piloto. O motor agora pode ser lido sem esbarrar no universo de teste, e um teste garante que esses nomes não voltam. Nenhuma frase da obra mudou.

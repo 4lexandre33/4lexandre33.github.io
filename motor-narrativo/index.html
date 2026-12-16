@@ -676,6 +676,7 @@ var MotorNarrativo = (() => {
     contarCombinacoes: () => contarCombinacoes,
     contarPlanos: () => contarPlanos,
     contextoDaCena: () => contextoDaCena,
+    contradicoesDeEstado: () => contradicoesDeEstado,
     contradizEvento: () => contradiz,
     contrairPrep: () => contrairPrep,
     contratoDoPlano: () => contratoDoPlano,
@@ -3178,7 +3179,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.46.0";
+  var VERSAO = "4.47.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -22562,12 +22563,130 @@ ${corpo.join("\n\n")}`;
   var DIMENSAO_DO_CRITICO = { gramatical: "naturalidade", morfologico: "naturalidade", sintatico: "naturalidade", lexical: "naturalidade", semantico: "coesao", discursivo: "coesao", transicoes: "coesao", causal: "causal", planejamento: "causal", temporal: "continuidade", espacial: "continuidade", continuidade: "continuidade", canonico: "continuidade", epistemologico: "continuidade", psicologico: "personagens", emocional: "personagens", perspectiva: "personagens", dialogos: "dialogos", narrativo: "relevancia", relevancia: "relevancia", informacao: "relevancia", pendencias: "relevancia", repeticao: "diversidade", estilistico: "diversidade" };
   var DURAS = /* @__PURE__ */ new Set(["CONT-MORTO-TEXTO", "CANON-MORTO", "TEMP-RETROCESSO", "EPIST-REVELACAO-PRECOCE", "ESP-PRECONDICAO", "GRAM-GENERO", "GRAM-NUMERO", "PERSP-INTERIOR-ALHEIO", "CANON-TECNICA"]);
   var IMPACTO = { grave: 3, media: 1, leve: 0.25 };
-  var oc = (critico, codigo, severidade, frase, evidencia, motivo, extra = {}) => ({ codigo, critico, severidade, evidencia: String(evidencia || "").slice(0, 160), afetados: extra.afetados || [], motivo, correcao: extra.correcao ?? null, impacto: IMPACTO[severidade], rejeitar: !!extra.rejeitar || DURAS.has(codigo), confianca: extra.confianca ?? 0.7, dura: DURAS.has(codigo), dimensao: DIMENSAO_DO_CRITICO[critico], frase: frase ?? null });
+  var oc = (critico, codigo, severidade, frase, evidencia, motivo, extra = {}) => ({ codigo, critico, severidade, evidencia: String(evidencia || "").slice(0, 160), afetados: extra.afetados || [], motivo, correcao: extra.correcao ?? null, impacto: IMPACTO[severidade], rejeitar: !!extra.rejeitar || DURAS.has(codigo), confianca: extra.confianca ?? 0.7, dura: DURAS.has(codigo), dimensao: DIMENSAO_DO_CRITICO[critico], frase: frase ?? null, entidade: extra.entidade ?? (extra.afetados || []).find((x) => x != null && !/^ev_/.test(x)) ?? null, evento: extra.evento ?? ((extra.afetados || []).find((x) => /^ev_/.test(String(x))) ?? (/^ev_\d+$/.test(String(evidencia)) ? String(evidencia) : null)) });
   var fr = (frases) => frases.map((f, i) => ({ ...f, i })).filter((f) => f.tipo !== "quebra" && f.tipo !== "titulo");
-  var OPOSTOS3 = [["aceso", "apagado"], ["aceso", "apagada"], ["acesa", "apagada"], ["aberto", "fechado"], ["aberta", "fechada"], ["cheio", "vazio"], ["cheia", "vazia"], ["seco", "molhado"], ["seca", "molhada"], ["quente", "frio"], ["silêncio", "barulho"]];
+  var OPOSTOS3 = [["aceso", "apagado"], ["aceso", "apagada"], ["acesa", "apagada"], ["aberto", "fechado"], ["aberta", "fechada"], ["cheio", "vazio"], ["cheia", "vazia"], ["seco", "molhado"], ["seca", "molhada"], ["quente", "frio"], ["quente", "fria"], ["silêncio", "barulho"]];
   var IRREG_PERF = { fazer: "fez", dizer: "disse", trazer: "trouxe", poder: "pôde", querer: "quis", saber: "soube", pôr: "pôs", ver: "viu", vir: "veio", ter: "teve", estar: "esteve", ser: "foi", ir: "foi", dar: "deu", caber: "coube" };
   var NOITE = /\b(noite|madrugada|luar|lua cheia|estrelas)\b/i;
   var DIA_SOL = /\bsol (batia|entrava|queimava|do meio-dia|forte)\b/i;
+  var OPOSTO_DE = /* @__PURE__ */ new Map();
+  for (const [a, b] of OPOSTOS3) {
+    OPOSTO_DE.set(a, b);
+    OPOSTO_DE.set(b, a);
+  }
+  var DETS = /* @__PURE__ */ new Set(["o", "a", "os", "as", "um", "uma", "uns", "umas", "do", "da", "dos", "das", "no", "na", "nos", "nas", "ao", "à", "pelo", "pela", "sobre", "este", "esta", "esse", "essa", "aquele", "aquela", "seu", "sua", "meu", "minha"]);
+  var COPULAS = /* @__PURE__ */ new Set(["estava", "estavam", "era", "eram", "ficou", "ficaram", "parecia", "pareciam", "está", "estão", "é", "são", "continuava", "continuavam", "seguia", "seguiam", "estivesse", "estivessem", "fosse", "fossem", "ficava", "ficavam", "permanecia"]);
+  var GRAU2 = /* @__PURE__ */ new Set(["tão", "muito", "bem", "meio", "toda", "todo", "inteira", "inteiro", "quase", "completamente", "totalmente", "ainda"]);
+  var QUEBRA_ORACAO = /* @__PURE__ */ new Set(["e", "mas", "enquanto", "que", "porém", "quando", "onde", "se"]);
+  var TEMPO = /^(antes|depois|agora|já|logo|então|mais tarde|de repente|aos poucos|ontem|hoje|amanhã)$/;
+  var MODO2 = /^(talvez|parecia|pareciam|pensou|achou|imaginou|sonhou|se|quase|como se|dizem|diziam|supôs)$/;
+  function contradicoesDeEstado(texto) {
+    const toks = texto.toLowerCase().match(/[\p{L}-]+|[,;:.!?—]/gu) || [];
+    const atrib = [];
+    let sujeito = null, ultimoNome = null, marcador = 0, aposCopula = false, neg = false, modal = false;
+    for (let k = 0; k < toks.length; k++) {
+      const w = toks[k];
+      if (/^[;:.!?—]$/.test(w)) {
+        sujeito = null;
+        ultimoNome = null;
+        aposCopula = false;
+        neg = false;
+        modal = false;
+        marcador++;
+        continue;
+      }
+      if (w === ",") {
+        aposCopula = false;
+        neg = false;
+        continue;
+      }
+      if (TEMPO.test(w) || w === "metade") {
+        marcador++;
+        continue;
+      }
+      if (w === "não" || w === "nunca" || w === "nem") {
+        neg = true;
+        continue;
+      }
+      if (MODO2.test(w)) {
+        modal = true;
+        continue;
+      }
+      if (QUEBRA_ORACAO.has(w)) {
+        aposCopula = false;
+        ultimoNome = null;
+        neg = false;
+        modal = false;
+        if (DETS.has(toks[k + 1])) sujeito = null;
+        continue;
+      }
+      if (COPULAS.has(w)) {
+        aposCopula = true;
+        if (ultimoNome) sujeito = ultimoNome;
+        continue;
+      }
+      if (DETS.has(w)) {
+        const n = toks[k + 1];
+        if (n && !OPOSTO_DE.has(n) && !DETS.has(n) && /^\p{L}/u.test(n)) {
+          ultimoNome = n.replace(/s$/, "");
+          if (!aposCopula) sujeito = sujeito ?? ultimoNome;
+          k++;
+        }
+        continue;
+      }
+      if (OPOSTO_DE.has(w)) {
+        const ent = aposCopula ? sujeito ?? ultimoNome : ultimoNome ?? sujeito;
+        if (!ent || neg || modal) continue;
+        atrib.push({ entidade: ent, adj: w.replace(/[ao]s?$/, ""), forma: w, marcador });
+        continue;
+      }
+      if (GRAU2.has(w)) continue;
+      if (!aposCopula && /^\p{L}{3,}$/u.test(w) && ultimoNome && !COPULAS.has(w)) {
+      }
+    }
+    const out = [];
+    const visto = /* @__PURE__ */ new Set();
+    for (let a = 0; a < atrib.length; a++) for (let b = a + 1; b < atrib.length; b++) {
+      const x = atrib[a], y = atrib[b];
+      if (x.entidade !== y.entidade || x.marcador !== y.marcador) continue;
+      if (OPOSTO_DE.get(x.forma) !== y.forma && !OPOSTOS3.some(([p, q]) => p.startsWith(x.adj) && q.startsWith(y.adj) || q.startsWith(x.adj) && p.startsWith(y.adj))) continue;
+      const key = x.entidade + "|" + x.forma + "|" + y.forma;
+      if (visto.has(key)) continue;
+      visto.add(key);
+      out.push({ entidade: x.entidade, a: x.forma, b: y.forma });
+    }
+    return out;
+  }
+  function coberturaDosCriticos(cap6, F, est) {
+    const falas = F.filter((f) => f.tipo === "fala").length, emocoes = F.filter((f) => f.tipo === "emocao" && f.valencia != null).length;
+    const sem = (motivo) => ({ estado: "desconhecido", unidades: 0, motivo }), na = (motivo) => ({ estado: "nao_aplicavel", unidades: 0, motivo }), ok = (n, motivo = null) => ({ estado: n ? "verificado" : "nao_aplicavel", unidades: n, motivo });
+    return {
+      gramatical: ok(F.length),
+      morfologico: ok(F.length),
+      sintatico: ok(F.length),
+      semantico: ok(F.length),
+      lexical: ok(F.length),
+      estilistico: ok(F.length),
+      repeticao: ok(F.length),
+      relevancia: ok(F.length),
+      causal: est.causal ? ok(est.causal.eventosNoCap ?? 1) : sem("sem grafo causal do capítulo"),
+      temporal: est.eventosCap ? ok(est.eventosCap.length) : { estado: F.length ? "parcial" : "nao_aplicavel", unidades: F.length, motivo: "só a luz da frase; sem eventos do núcleo para a ordem" },
+      espacial: est.eventosCap ? ok(est.eventosCap.length) : sem("sem eventos do núcleo"),
+      epistemologico: est.sabeFato || est.misterios ? ok(F.length) : sem("sem conhecimento dos personagens nem mistérios"),
+      psicologico: est.tracos ? ok(falas, falas ? null : "nenhuma fala") : sem("sem traços dos personagens"),
+      emocional: emocoes ? ok(emocoes) : na("nenhuma emoção com valência"),
+      narrativo: ok(F.length),
+      canonico: est.mortosAntes || est.controle ? ok(F.length) : { estado: "parcial", unidades: F.length, motivo: "só a morte lida do texto" },
+      discursivo: ok(Math.max(0, F.length - 1)),
+      dialogos: falas ? ok(falas) : na("nenhuma fala"),
+      informacao: ok(F.filter((f) => f.tipo === "exposicao").length),
+      continuidade: est.eventosCap || est.mortosAntes ? ok(F.length) : { estado: "parcial", unidades: F.length, motivo: "só o texto" },
+      perspectiva: ok(F.filter((f) => f.quem).length),
+      planejamento: ok((cap6.plano || []).length),
+      pendencias: est.pendenciasVencidas != null || est.abandonadas != null ? ok(1) : sem("sem pendências da obra"),
+      transicoes: ok(F.length)
+    };
+  }
   function criticarCapitulo(cap6, est = {}) {
     const F = fr(cap6.frases || []);
     const texto = cap6.texto || F.map((f) => f.texto).join(" ");
@@ -22585,16 +22704,7 @@ ${corpo.join("\n\n")}`;
       const ws = f.texto.match(/[\p{L}]+/gu) || [];
       if (ws.length > 14 && f.tipo !== "fala" && !ws.some((w) => lematizar(w.toLowerCase())?.pessoa != null || /(ava|avam|ia|iam|ou|eu|iu|aram|eram|iram|ia|ão|á|é|ê)$/.test(w))) out.push(oc("sintatico", "SINT-SEM-VERBO", "leve", f.i, f.texto, "frase longa sem verbo reconhecível", { confianca: 0.4 }));
     }
-    const COPULA = /* @__PURE__ */ new Set(["estava", "estavam", "era", "eram", "ficou", "ficaram", "parecia", "pareciam", "está", "estão", "é", "são", "continuava", "seguia", "tão", "muito", "bem", "meio"]);
-    const cabeca = (toks, i) => {
-      const p = toks[i - 1];
-      return !p || COPULA.has(p) ? "SUJEITO" : p;
-    };
-    for (const f of F) {
-      const t2 = f.texto.toLowerCase();
-      const toks = t2.match(/[\p{L}]+/gu) || [];
-      for (const [a, b] of OPOSTOS3) if (toks.includes(a) && toks.includes(b) && cabeca(toks, toks.indexOf(a)) === cabeca(toks, toks.indexOf(b)) && !/\b(mas|ainda|antes|depois|agora|já|não|metade|quase)\b/.test(t2)) out.push(oc("semantico", "SEM-CONTRADICAO", "media", f.i, f.texto, `"${a}" e "${b}" na mesma frase sem mudança no meio`, { confianca: 0.5 }));
-    }
+    for (const f of F) for (const x of contradicoesDeEstado(f.texto)) out.push(oc("semantico", "SEM-CONTRADICAO", "grave", f.i, f.texto, `"${x.entidade}" está ${x.a} e ${x.b} ao mesmo tempo`, { entidade: x.entidade, confianca: 0.8 }));
     if (est.causal) {
       const c = est.causal;
       if (c.semCausaNoCap) out.push(oc("causal", "CAUSAL-SEM-CAUSA", "media", null, `${c.semCausaNoCap} acontecimento(s)`, "acontecimento importante sem causa nem motivação no grafo", { confianca: 0.6 }));
@@ -22785,6 +22895,18 @@ ${corpo.join("\n\n")}`;
       const q = cap6.frases[k - 1], f = cap6.frases[k];
       if (q.tipo === "quebra" && f && /^(Ele|Ela)\b/.test(f.texto)) out.push(oc("transicoes", "TRANS-PRONOME", "media", k, f.texto, "cena começa com pronome: o leitor não sabe de quem", { correcao: "nome" }));
     }
+    const cob = coberturaDosCriticos(cap6, F, est);
+    for (const o of out) {
+      o.trecho = o.frase != null && cap6.frases?.[o.frase]?.texto ? cap6.frases[o.frase].texto.slice(0, 200) : o.evidencia;
+      o.cobertura = cob[o.critico] ? { ...cob[o.critico] } : null;
+    }
+    const resultado = {};
+    for (const c of Object.keys(cob)) {
+      const n = out.filter((o) => o.critico === c).length;
+      resultado[c] = n ? "invalido" : cob[c].estado === "verificado" ? "valido" : cob[c].estado === "parcial" ? "valido_parcial" : cob[c].estado;
+    }
+    Object.defineProperty(out, "cobertura", { value: cob, enumerable: false });
+    Object.defineProperty(out, "resultado", { value: resultado, enumerable: false });
     return out;
   }
   function resumirCriticas(ocs, palavras5 = 1) {
@@ -23141,7 +23263,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.46.0";
+  var VERSAO_CHECKPOINT = "4.47.0";
   var POS_RX = /(^|[^\p{L}])(sorri\p{L}*|riu|ria|riam|rindo|risada\p{L}*|alegr\p{L}*|feliz\p{L}*|content\p{L}*|aliviad\p{L}*|achou graça|quase riu|satisfeit\p{L}*|animad\p{L}*)(?![\p{L}])/iu;
   var NEG_RX = /(^|[^\p{L}])(chor\p{L}*|lágrima\p{L}*|desesper\p{L}*|trist\p{L}*|apavor\p{L}*|angústia|amargur\p{L}*)(?![\p{L}])/iu;
   var DOR_FERIDO = ["O ombro ainda latejava a cada movimento mais brusco.", "O ferimento repuxava quando ele esquecia e esticava o braço.", "Cada passo lembrava a luta: o corpo ainda não tinha perdoado.", "Doía para respirar fundo, e ele respirava raso de propósito.", "O curativo estava úmido de novo; ele fingiu não perceber."];

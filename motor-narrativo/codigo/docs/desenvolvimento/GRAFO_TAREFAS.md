@@ -330,14 +330,14 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 
 | ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
 |---|---|---|---|---|---|---|
-| P11-A | Críticos estruturados com semântica | P1 | 8 | pendente | P03-G, P01-BUG-018, P11-A-01, P11-A-02 | — |
+| P11-A | Críticos estruturados com semântica | P1 | 8 | concluida | P03-G, P01-BUG-018, P11-A-01, P11-A-02 | tests/integracao/criticos.test.js › críticos semânticos sem regex de superfície |
 | P11-B | Cobertura: válido/inválido/desconhecido/não aplicável | P1 | 4 | pendente | P11-A, P01-BUG-019, P11-B-01 | — |
 | P11-C | Avaliação multiobjetivo lexicográfica | P1 | 5 | pendente | P11-B, P11-C-01, P11-C-02 | — |
 | P11-D | Reescrita dramática e estrutural | P1 | 7 | pendente | P08-C, P10-C, P11-D-01, P11-D-02 | — |
 | P11-E | Revisão transacional (confirmar após validar) | P1 | 7 | pendente | P01-B, P11-D, P01-BUG-020, P11-E-01, P11-E-02 | — |
 | P11-F | Calibração revista (não só estragos) | P1 | 5 | pendente | P11-C, P01-BUG-034, P11-F-01 | — |
-| P11-A-01 | críticos devolvem evidência estruturada (seção 97) | P1 | 3 | pendente | P03-G | — |
-| P11-A-02 | críticos semânticos sem regex de superfície | P1 | 3 | pendente | P03-G, P11-A-01 | — |
+| P11-A-01 | críticos devolvem evidência estruturada (seção 97) | P1 | 3 | concluida | P03-G | tests/integracao/criticos.test.js › críticos devolvem evidência estruturada (seção 97) |
+| P11-A-02 | críticos semânticos sem regex de superfície | P1 | 3 | concluida | P03-G, P11-A-01 | tests/integracao/criticos.test.js › críticos semânticos sem regex de superfície |
 | P11-B-01 | válido/inválido/desconhecido/não aplicável em todos os críticos | P1 | 2 | pendente | P11-A | — |
 | P11-C-01 | seleção lexicográfica: restrições antes de preferências | P1 | 3 | pendente | P11-B | — |
 | P11-C-02 | fronteira de Pareto entre candidatos válidos | P1 | 2 | pendente | P11-B, P11-C-01 | — |
@@ -763,17 +763,6 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
   - aceita quando: mesmo personagem fala diferente com superior e com amigo; sem bordão repetido
   - teste: `tests/integracao/voz.test.js › voz se adapta a interlocutor e emoção`
   - depende de: P05-C, P09-F, P10-D-01
-
-## P11-A · Críticos estruturados com semântica
-
-- **P11-A-01** críticos devolvem evidência estruturada (seção 97) _(pendente, P1, complexidade 3)_
-  - aceita quando: código, severidade, entidade, evento, trecho, confiança, cobertura
-  - teste: `tests/integracao/criticos.test.js › críticos devolvem evidência estruturada (seção 97)`
-  - depende de: P03-G
-- **P11-A-02** críticos semânticos sem regex de superfície _(pendente, P1, complexidade 3)_
-  - aceita quando: falso positivo da folha seca/terra molhada não ocorre; escopo por entidade
-  - teste: `tests/integracao/criticos.test.js › críticos semânticos sem regex de superfície`
-  - depende de: P03-G, P11-A-01
 
 ## P11-B · Cobertura: válido/inválido/desconhecido/não aplicável
 

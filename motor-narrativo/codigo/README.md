@@ -690,6 +690,11 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.47 · Críticos estruturados (especificação mestra v6, incremento 47)
+
+- Ocorrências com `codigo`, `severidade`, `entidade`, `evento`, `trecho`, `confianca` e `cobertura`; `criticarCapitulo(...).cobertura` e `.resultado` por crítico.
+- `contradicoesDeEstado(texto)`: estados opostos da mesma entidade, com escopo de oração, negação, modalidade e tempo.
+
 ## v4.46 · Núcleo sem os nomes do piloto (especificação mestra v6, incremento 46)
 
 - `engine/src/piloto.js`: `UNIVERSO_PADRAO`, `PROTAGONISTA_PILOTO`, `FAMILIA_PILOTO`, `TERMOS_DO_PROTAGONISTA`, `NOMES_PILOTO`, `PLANO_PILOTO` (alias `PILOTO_JUJUTSU`).

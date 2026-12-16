@@ -95,9 +95,9 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-092 | ATOS DE FALA | P10-B | pendente | não | — |
 | REQ-SEC-093 | SUBTEXTO E PRAGMÁTICA | P10-C | pendente | não | — |
 | REQ-SEC-094 | VOZ INDIVIDUAL | P10-D | pendente | não | — |
-| REQ-SEC-095 | REFORMULAÇÃO DOS CRÍTICOS | P11-A | pendente | não | — |
+| REQ-SEC-095 | REFORMULAÇÃO DOS CRÍTICOS | P11-A | concluida | sim | tests/integracao/criticos.test.js › críticos semânticos sem regex de superfície |
 | REQ-SEC-096 | AUSÊNCIA DE EVIDÊNCIA NÃO É VALIDAÇÃO | P11-B | pendente | não | — |
-| REQ-SEC-097 | CRÍTICOS ESPECIALIZADOS COMPLETOS | P11-A | pendente | não | — |
+| REQ-SEC-097 | CRÍTICOS ESPECIALIZADOS COMPLETOS | P11-A | concluida | sim | tests/integracao/criticos.test.js › críticos semânticos sem regex de superfície |
 | REQ-SEC-098 | RESTRIÇÕES OBRIGATÓRIAS E PREFERÊNCIAS | P11-C | pendente | não | — |
 | REQ-SEC-099 | REVISÃO DA CALIBRAÇÃO MATEMÁTICA | P11-F | pendente | não | — |
 | REQ-SEC-100 | AVALIAÇÃO MULTIOBJETIVO | P11-C | pendente | não | — |
@@ -188,7 +188,7 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-INV-06 | Histórico reconstrói o estado autoritativo | P01-E, P16-A | concluida, concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-010; tests/adversariais/defeitos-v4.test.js › projeção é somente leitura de fora; tests/propriedades/invariantes.test.js › 2 · entidade possui identidade estável |
 | REQ-INV-07 | Retomada preserva estado e sorteios | P02-D, P16-A | validada, concluida | não | tests/persistencia/armazenamento.test.js › checkpoint restaura sem reprocessar; tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores; tests/persistencia/checkpoint.test.js › checkpointer recusa formato, versão e hash errados |
 | REQ-INV-08 | Modo leve preserva significado | P02-E, P16-A | validada, concluida | não | tests/adversariais/defeitos-v4.test.js › BUG-014; tests/persistencia/armazenamento.test.js › obra persiste capítulos arquivados e checkpoints; tests/propriedades/invariantes.test.js › 2 · entidade possui identidade estável |
-| REQ-INV-09 | Texto não contradiz os acontecimentos | P11-A, P16-A | pendente, concluida | não | tests/propriedades/invariantes.test.js › 2 · entidade possui identidade estável; tests/propriedades/invariantes.test.js › sequências aleatórias de TODOS os operadores nunca quebram as invariantes 1, 2, 6 e 15 nem lançam erro |
+| REQ-INV-09 | Texto não contradiz os acontecimentos | P11-A, P16-A | concluida, concluida | sim | tests/integracao/criticos.test.js › críticos semânticos sem regex de superfície; tests/propriedades/invariantes.test.js › 2 · entidade possui identidade estável; tests/propriedades/invariantes.test.js › sequências aleatórias de TODOS os operadores nunca quebram as invariantes 1, 2, 6 e 15 nem lançam erro |
 | REQ-INV-10 | Revisão semântica atualiza dependências | P11-E, P16-A | pendente, concluida | não | tests/propriedades/invariantes.test.js › 2 · entidade possui identidade estável; tests/propriedades/invariantes.test.js › sequências aleatórias de TODOS os operadores nunca quebram as invariantes 1, 2, 6 e 15 nem lançam erro |
 | REQ-INV-11 | Promessas não desaparecem por envelhecimento | P04-B, P16-A | concluida, concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-011 promessa antiga pendente é recuperada mesmo velha; tests/integracao/recuperacao-hibrida.test.js › expansão por sinônimos e hiperônimos do OpenWordNet-PT; tests/integracao/recuperacao-hibrida.test.js › recuperação por entidade, predicado e papel temático |
 | REQ-INV-12 | Divergências canônicas alteram dependentes | P13-E, P16-A | pendente, concluida | não | tests/propriedades/invariantes.test.js › 2 · entidade possui identidade estável; tests/propriedades/invariantes.test.js › sequências aleatórias de TODOS os operadores nunca quebram as invariantes 1, 2, 6 e 15 nem lançam erro |

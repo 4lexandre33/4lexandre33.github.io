@@ -3654,8 +3654,14 @@
    "estimativaComplexidade": 6
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/criticos.test.js › críticos semânticos sem regex de superfície",
+     "data": "2026-12-16"
+    }
+   ],
    "id": "P11-A",
    "fase": "P11",
    "titulo": "Críticos estruturados com semântica",
@@ -3700,7 +3706,10 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 8
+   "estimativaComplexidade": 8,
+   "notas": [
+    "v4.47: críticos estruturados; o texto do piloto não muda (a revisão continua escolhendo as mesmas frases)."
+   ]
   },
   {
    "estado": "pendente",
@@ -14715,8 +14724,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/criticos.test.js › críticos devolvem evidência estruturada (seção 97)",
+     "data": "2026-12-16"
+    }
+   ],
    "id": "P11-A-01",
    "fase": "P11",
    "titulo": "críticos devolvem evidência estruturada (seção 97)",
@@ -14751,11 +14766,20 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 3
+   "estimativaComplexidade": 3,
+   "notas": [
+    "v4.47: toda ocorrência tem codigo, severidade, entidade, evento, trecho (texto da frase ou evidência), confianca e cobertura do crítico no capítulo; o array devolvido traz .cobertura e .resultado por crítico (valido, invalido, valido_parcial, desconhecido, nao_aplicavel — seção 96: sem dados não é válido)."
+   ]
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/criticos.test.js › críticos semânticos sem regex de superfície",
+     "data": "2026-12-16"
+    }
+   ],
    "id": "P11-A-02",
    "fase": "P11",
    "titulo": "críticos semânticos sem regex de superfície",
@@ -14792,7 +14816,10 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 3
+   "estimativaComplexidade": 3,
+   "notas": [
+    "v4.47: contradicoesDeEstado liga cada adjetivo de estado ao núcleo que ele qualifica (sintagma nominal ou sujeito da cópula), troca o escopo a cada oração com sujeito próprio e ignora estado negado, modal ou separado por marcador de tempo. Folha seca/terra molhada e porta aberta/janela fechada (que o filtro anterior acusava) não geram nada; porta aberta e fechada, copo cheio vazio, casa fria e quente sim. A ocorrência traz a entidade."
+   ]
   },
   {
    "estado": "pendente",

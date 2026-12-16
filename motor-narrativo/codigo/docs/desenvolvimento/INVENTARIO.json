@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-16T08:42:00.342Z",
+ "gerado": "2026-12-16T10:02:17.647Z",
  "totais": {
   "modulos": 101,
-  "linhas": 21824,
-  "kb": 1874,
+  "linhas": 21887,
+  "kb": 1880,
   "obraKB": 223.2,
   "naGeracao": 56,
   "foraDaGeracao": [
@@ -494,9 +494,9 @@
    "exposto": true
   },
   "criticas.js": {
-   "linhas": 153,
-   "kb": 22.9,
-   "exportacoes": 6,
+   "linhas": 216,
+   "kb": 29.3,
+   "exportacoes": 7,
    "imports": [
     "criticos.js",
     "qualidade.js",

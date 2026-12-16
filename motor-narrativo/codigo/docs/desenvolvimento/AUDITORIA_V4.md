@@ -7,7 +7,7 @@ Gerada por `tools/desenvolvimento/inventario.mjs` e `gerar-relatorios.mjs`.
 | Indicador | Auditoria anterior | Agora |
 |---|---:|---:|
 | Módulos JavaScript | — | 101 |
-| Linhas dos módulos | 16.650 | 21.824 |
+| Linhas dos módulos | 16.650 | 21.887 |
 | Tamanho de obra.js | 175 KB | 223.2 KB |
 | Módulos no caminho da geração (alcançáveis de obra.js) | — | 56 |
 
@@ -46,6 +46,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | combinacoes.js | 220 | 19.7 | 10 | 1 | não | Parte 29 · léxico combinatório: com quem cada palavra se combina. |
 | entidades.js | 219 | 10.5 | 1 | 1 | não | Reconhece o mundo da história: personagens (com e sem nome), criaturas, lugares, objetos, |
 | serializacao.js | 218 | 20.3 | 12 | 23 | sim | Motor narrativo — v4.3 · Serialização de grafos de estado (P02-D, BUG-030). |
+| criticas.js | 216 | 29.3 | 7 | 5 | sim | Fase 7 · os 24 críticos especializados (seção 48) e a separação entre restrição obrigatória e preferência (seção 49). |
 | dialogo.js | 208 | 21.8 | 6 | 3 | sim | Fase 6 · diálogos com estado, voz individual e subtexto (seções 41, 42 e 43). |
 | frames.js | 206 | 24 | 13 | 1 | não | Motor narrativo — v4.38 · P09-A: frames semânticos (seção 83). |
 | rede.js | 195 | 14.7 | 2 | 3 | sim | Parte 28 · a rede: a camada 1 (operações narrativas) dentro do gerador. |
@@ -62,7 +63,6 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | analiseobra.js | 161 | 10.1 | 4 | 2 | não | Motor narrativo — v1.7 · Análise da obra (forma + narratologia). |
 | lexico.js | 159 | 9.6 | 24 | 6 | não | Listas de palavras usadas pelas heurísticas (português do Brasil). |
 | casar.js | 158 | 6.2 | 4 | 1 | não | Casa uma frase com a biblioteca: palavras, formas verbais e locuções de várias palavras. |
-| criticas.js | 153 | 22.9 | 6 | 5 | sim | Fase 7 · os 24 críticos especializados (seção 48) e a separação entre restrição obrigatória e preferência (seção 49). |
 | objetivos.js | 152 | 11 | 6 | 4 | sim | Motor narrativo — v1.8 · Objetivos (o que cada um quer, precisa, prometeu) e o ciclo de vida deles. |
 | htn-niveis.js | 146 | 13.7 | 5 | 1 | não | Motor narrativo — v4.39 · P06-A: planejamento hierárquico em níveis, com horizonte móvel (seção 55). |
 | discurso.js | 145 | 11 | 8 | 4 | sim | Fase 6 · planejador de discurso e correferência (seções 37 e 40). |
@@ -191,7 +191,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | P10-B | Atos de fala com conteúdo | parcial | pendente |
 | P10-C | Pragmática e subtexto | parcial | pendente |
 | P10-D | Voz individual adaptativa | parcial | pendente |
-| P11-A | Críticos estruturados com semântica | parcial | pendente |
+| P11-A | Críticos estruturados com semântica | parcial | concluida |
 | P11-B | Cobertura: válido/inválido/desconhecido/não aplicável | inexistente | pendente |
 | P11-C | Avaliação multiobjetivo lexicográfica | parcial | pendente |
 | P11-D | Reescrita dramática e estrutural | superficial | pendente |
