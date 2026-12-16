@@ -2,6 +2,38 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 56 · 2026-12-16 · v4.56.0 · P15-C-01 concluída: a decisão separada da prosa é o padrão
+
+- **O padrão mudou:**
+  - a história (o que acontece, quem sabe o quê, relações, mundo, escolhas, lutas) é decidida por cena, antes da prosa;
+  - `experimento.decisaoJunta` volta ao modo anterior: o texto da v4.55 (hash `de9b19f6…`); `fluxoAntigo` continua dando o da v4.43;
+  - novo texto do piloto: hash `302d4e11…`.
+- **Recuperado nas obras longas:**
+  - a fala pode citar um fato que os dois já sabem, como assunto (sem ensinar nada, sem evento). Isso devolve a variedade de vocabulário (0,553, igual à do modo anterior) e reduz os trechos de 3 palavras repetidos;
+  - o sumário de passagem de tempo sai na mesma frequência do modo anterior (chance de 0,25 por cena).
+- **Correções de retomada (checkpoint):**
+  - entre capítulos, o diário do mundo fecha e as decisões do capítulo (plano, agentes, começo do enredo) recomeçam do zero, com os fluxos ressemeados, antes do checkpoint. Antes, a retomada no capítulo 60 ou 120 saía diferente;
+  - a recusa por contradizer o evento planejado agora desfaz o que a frase candidata mexeu no mundo;
+  - a ação elíptica do roteiro fecha a sua transação.
+- **Recursos que o modo novo tinha perdido:**
+  - **objeto plantado:** é o que o roteiro manda usar três vezes no mesmo capítulo. Ele volta à cena por decisão (metade das vezes, entre os objetos da cena) e pode ser colhido. Medido em 3 obras de 14 capítulos: 4 a 5 plantados, 1 a 3 colhidos;
+  - **pauta:** até dois fatos por direção;
+  - **leitor:** o "saber" do resumo da conversa é confirmado com a frase que o conta, e escolha, aposta e consequência ficam ligadas à frase que as realiza. O modelo do leitor vê 118 frases com informação (modo anterior: 120);
+  - **chegadas:** a chegada decidida pelo incidente conta como chegada narrada.
+- **Invariância:** com outra semente só da prosa, o hash da história é igual em todas as obras medidas.
+- **A/B contra o modo anterior:**
+
+  | Teste | Resultado |
+  |---|---|
+  | 48 obras de 8 capítulos | nova +0,15 ± 0,13, antiga +0,25 ± 0,10, multi +0,33 ± 0,08 (t=4,2) |
+  | por dimensão | naturalidade +0,6, coesão +0,5, diálogos +1,2, diversidade −0,6 ± 0,6 |
+  | 24 obras de 40 capítulos | nova −0,09 ± 0,12, antiga −0,03 ± 0,10 (neutro); frases repetidas −0,77 p.p. (t=−8); 4-gramas novos +0,23; capítulos 1,4% mais curtos |
+
+- **Custo (100 capítulos):** +16% de tempo e +9% de memória.
+- **Testes atualizados:**
+  - o do roteiro: o padrão agora tem roteiro, e `decisaoJunta` não tem;
+  - o do estado das coisas: no modo novo, só o roteiro mexe nas coisas (11 conferências em vez de 38, sem divergência). O evento de luz e porta é conferido no modo anterior.
+
 ## Incremento 55 · 2026-12-16 · v4.55.0 · P15-C-01 implementada (hash da história igual; ainda não é o padrão)
 
 No modo `decisaoSeparada` (desligado por padrão):

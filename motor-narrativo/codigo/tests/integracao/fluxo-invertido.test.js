@@ -40,7 +40,7 @@ describe('P03-G', () => {
   it('A/B da inversão contra o fluxo atual', () => {
     // amostra pequena e fixa (a medida completa está em PROGRESSO.md: 96 obras de 8 capítulos e 36 de 40); o mesmo avaliador
     const med = (a) => a.reduce((s, x) => s + x, 0) / a.length; const R = { novo: { nova: [], multi: [], ms: 0, ev: 0 }, antigo: { nova: [], multi: [], ms: 0, ev: 0 } };
-    for (const s of ['ab-1', 'ab-2']) for (const [k, exp] of [['novo', {}], ['antigo', { fluxoAntigo: true }]]) {
+    for (const s of ['ab-1', 'ab-2']) for (const [k, exp] of [['novo', { decisaoJunta: true }], ['antigo', { fluxoAntigo: true }]]) { // v4.56: o fluxo invertido da v4.44 (a decisão separada, padrão desde a v4.56, tem o seu A/B em PROGRESSO.md)
       const t0 = Date.now(); const ob = M.escreverObra({ capitulos: 3, semente: s, palavras: 900, experimento: exp }); R[k].ms += Date.now() - t0; R[k].ev += ob.nucleoAPI.totalEventos();
       for (const c of ob.capitulos) { R[k].nova.push(M.avaliarQualidade(c.texto).nota); R[k].multi.push(M.pontuarCapitulo(c, { ocorrencias: M.criticarCapitulo(c, {}), pesos: M.PESOS_INICIAIS }).total); }
     }

@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.56 · Decisão separada da prosa por padrão (especificação mestra v6, incremento 56)
+
+- A história é decidida por cena, antes da prosa; `experimento.decisaoJunta` volta ao modo anterior. Opções do modo: `chanceSumario`, `roteiroMais`, `rodadasLuta`, `limiteFrase`, `verbosSoProsa`, `semAssuntoSabido`.
+
 ## v4.55 · Hash da história (especificação mestra v6, incremento 55)
 
 - `historiaCanonica(N, { de, ate })` e `hashHistoria(N, op)`: a história em ordem canônica (a ordem só vale entre acontecimentos que mexem na mesma coisa). No modo `decisaoSeparada`, outra `sementeLinguagem` dá o mesmo hash. Opções novas do modo: `roteiroMais`, `rodadasLuta`, `limiteFrase`, `verbosSoProsa`.

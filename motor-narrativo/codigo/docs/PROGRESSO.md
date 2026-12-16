@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-16 · v4.56.0 · Especificação mestra v6, incremento 56 (o motor agora decide a história antes de escrever)
+
+A forma nova de trabalhar virou o padrão: o motor decide o que acontece em cada cena e só depois escreve. Escrevendo o mesmo livro com outras palavras, a história é a mesma. Os livros curtos melhoraram (diálogos mais naturais, menos frase solta); nos longos, a nota ficou igual e as frases repetidas caíram bastante. Também foram corrigidos dois problemas de retomada de livros longos salvos no meio. O modo antigo continua disponível como opção.
+
 ## 2026-12-16 · v4.55.0 · Especificação mestra v6, incremento 55 (a mesma história, palavra por palavra diferente)
 
 No modo de teste, escrever o mesmo livro com outras palavras agora dá exatamente a mesma história: o motor ganhou um "hash da história" que ignora só a ordem em que coisas independentes são contadas, e ele saiu igual em todas as 18 obras medidas. O modo de teste melhorou nos livros curtos (diálogos e coesão), mas nos livros longos a nota ainda fica um pouco abaixo da do padrão. Por isso continua desligado. O livro padrão não mudou.

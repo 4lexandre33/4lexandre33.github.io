@@ -4755,12 +4755,17 @@
       "estimativaComplexidade": 3
     },
     {
-      "estado": "implementada",
+      "estado": "concluida",
       "evidencias": [
         {
           "tipo": "teste",
           "ref": "tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores",
           "data": "2026-12-13"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/regressao/determinismo.test.js › RNG separado por subsistema com semente derivada da decisão",
+          "data": "2026-12-16"
         }
       ],
       "id": "P15-C",
@@ -4812,7 +4817,10 @@
       ],
       "migracao": null,
       "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
-      "estimativaComplexidade": 20
+      "estimativaComplexidade": 20,
+      "notas": [
+        "v4.56: todas as subtarefas concluídas com teste; o modo é o padrão."
+      ]
     },
     {
       "estado": "pendente",
@@ -16069,7 +16077,7 @@
       "estimativaComplexidade": 3
     },
     {
-      "estado": "implementada",
+      "estado": "concluida",
       "evidencias": [
         {
           "tipo": "teste",
@@ -16121,7 +16129,8 @@
         "v4.48 (tentativa, revertida): geradores por subsistema (enredo, afeto, saga, rede, metas, plano de cena, relógio) ressemeados por capítulo funcionam (experimento.rngUnico reproduzia a v4.47), mas não cumprem o critério: com a inversão do fluxo (v4.44) os eventos de cada frase são planejados pela própria prosa a cada tentativa, então trocar só a semente da prosa muda os eventos (pegar/largar/saber/mudar_relacao) já no capítulo 1. O critério \"mudança só linguística não muda eventos\" precisa ser redefinido (ex.: separar decisão de ação e forma de dizer dentro da prosa, ou restringir a eventos de decisão de enredo) — decisão do autor.",
         "v4.51: medição com sementeLinguagem (só a semente da prosa muda), 3 obras de 4 capítulos: nenhuma obra com os mesmos eventos. Divergem cedo a estrutura da cena (saltos de tempo e companhias sorteados pela prosa), as consequências das falas (saber, mudar_relacao) e o enredo (objetivo, escolher, consequencia). Etapas P15-C-03 a 05.",
         "v4.54: falta (1) mesma ordem dentro da cena e um par pegar/largar do fecho do roteiro (5/6 obras idênticas por cena, multiconjunto); (2) A/B: nova +0,30, antiga +0,32, multi −0,05, mas diálogos −0,5, coesão −0,4, diversidade −0,8 — ainda não adotar como padrão.",
-        "v4.55: critérios 1 e 2 atendidos — com decisaoSeparada, outra sementeLinguagem dá o mesmo hashHistoria em 18/18 obras (teste). Critério 3 (A/B não piora): 8 cap. melhor (multi +0,21, t=2,9); 40 cap. (24 obras) nota nova −0,20 (t=−2,4) e antiga −0,14 (t=−2,0), com frases repetidas −0,74 p.p. Falta: variedade de vocabulário, trechos de 3 palavras e nomes próprios nas obras longas; só então adotar o modo como padrão e concluir."
+        "v4.55: critérios 1 e 2 atendidos — com decisaoSeparada, outra sementeLinguagem dá o mesmo hashHistoria em 18/18 obras (teste). Critério 3 (A/B não piora): 8 cap. melhor (multi +0,21, t=2,9); 40 cap. (24 obras) nota nova −0,20 (t=−2,4) e antiga −0,14 (t=−2,0), com frases repetidas −0,74 p.p. Falta: variedade de vocabulário, trechos de 3 palavras e nomes próprios nas obras longas; só então adotar o modo como padrão e concluir.",
+        "v4.56: concluída. Decisão separada é o padrão (decisaoJunta volta ao anterior). A/B 48×8 cap.: multi +0,33 (t=4,2); 24×40 cap.: nova −0,09, antiga −0,03 (neutro), frases repetidas −0,77 p.p.; hash da história igual com outra sementeLinguagem; checkpoints 60/120 idênticos; custo +16% tempo, +9% memória em 100 cap."
       ]
     },
     {
@@ -16227,6 +16236,11 @@
         {
           "tipo": "teste",
           "ref": "tests/regressao/determinismo.test.js › falas e mundo decididos fora da prosa (quem sabe o quê e o que muda nas relações)",
+          "data": "2026-12-16"
+        },
+        {
+          "tipo": "teste",
+          "ref": "tests/regressao/determinismo.test.js › consequências das falas decididas pela cena (o que se aprende, como a relação muda)",
           "data": "2026-12-16"
         }
       ],

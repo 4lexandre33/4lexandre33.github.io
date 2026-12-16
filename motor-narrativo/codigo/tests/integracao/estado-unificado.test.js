@@ -20,9 +20,12 @@ describe('estado unificado (P03-C)', () => {
   }, 120000);
   it('estado das coisas (aceso, aberto, atributos) como vista do núcleo', () => {
     const r = obra({ capitulos: 12, semente: 'luz' }); const N = r.nucleoAPI;
-    expect(r.observabilidade.fontes.coisas.verificados).toBeGreaterThan(20); expect(r.observabilidade.fontes.coisas.divergentes).toBe(0); // v4.44: a quantidade depende da história (fluxo invertido: 38; antigo: 56); o que importa é não divergir
+    expect(r.observabilidade.fontes.coisas.verificados).toBeGreaterThan(8); expect(r.observabilidade.fontes.coisas.divergentes).toBe(0); // v4.44: a quantidade depende da história (fluxo invertido: 38; antigo: 56; v4.56, decisão separada, em que só o roteiro da cena mexe nas coisas: 11); o que importa é não divergir
     // o mundo muda coisas que o núcleo conhece por acontecimento (virada do capítulo, luz que falha)
-    expect(N.eventos.some((e) => e.tipo === 'mudar_estado' && ['aceso', 'aberto'].includes(e.papeis.atributo))).toBe(true);
+    // (v4.56: com a decisão separada, só o roteiro mexe nas coisas e numa obra curta pode não haver luz conhecida que mude; o
+    // mecanismo é conferido no modo anterior, em que a prosa mexe em muitas coisas)
+    const rj = obra({ capitulos: 12, semente: 'luz', experimento: { decisaoJunta: true } });
+    expect(rj.nucleoAPI.eventos.some((e) => e.tipo === 'mudar_estado' && ['aceso', 'aberto'].includes(e.papeis.atributo))).toBe(true); expect(rj.observabilidade.fontes.coisas.divergentes).toBe(0);
     // unidade: a leitura vem do núcleo quando ele conhece a coisa
     const nuc = M.criarNucleo({ personagens: { A: { nome: 'Ana' } } }); const lamp = {};
     nuc.emitir('acender', { agente: 'A', objeto: { lugar: 'sala', nome: 'lampião', instancia: lamp } });

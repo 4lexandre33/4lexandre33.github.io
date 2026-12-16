@@ -3190,7 +3190,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.55.0";
+  var VERSAO = "4.56.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -14446,6 +14446,20 @@ N11.extincao 0.5: sumir desaparecer
           plantados.push(o);
         }
       },
+      // v4.56 · P15-C-01: no modo de decisão, o objeto plantado é o que o roteiro manda usar três vezes no mesmo capítulo (o roteiro
+      // decide), não o que a prosa citou cinco vezes
+      usoDecidido: (o) => {
+        if (!o) return;
+        if (o.usoCap !== sit.cap) {
+          o.usoCap = sit.cap;
+          o.usoVezes = 0;
+        }
+        o.usoVezes++;
+        if (o.usoVezes === 3 && !o.plantado && o.n.cl.includes("peq") && !["nat", "veg", "pis", "ser"].some((c) => o.n.cl.includes(c))) {
+          o.plantado = { cap: sit.cap, por: "usado com insistência" };
+          plantados.push(o);
+        }
+      },
       colher: (o) => {
         o.colhido = sit.cap;
         sit.bonusDesfecho = (sit.bonusDesfecho || 0) + 0.08;
@@ -14614,7 +14628,7 @@ N11.extincao 0.5: sumir desaparecer
         orcamentoExcecoes: { limite: W2.orcamento.limite }
       };
     }
-    return exporEstado({ definirDecisao: (ativo, objetos = null) => {
+    return exporEstado({ usoDecidido: (o) => W.usoDecidido(o), definirDecisao: (ativo, objetos = null) => {
       DECISAO.ativo = !!ativo;
       DECISAO.objetos = objetos ? new Set(objetos) : null;
     }, compactar, esfriar, efeitoVerboPlanejado, efeitoVerboValidado, definirAoEfeito: (fn) => {
@@ -23379,7 +23393,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.55.0";
+  var VERSAO_CHECKPOINT = "4.56.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v) => verboDoMundo(v.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v) => !verboDoMundo(v.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -23532,7 +23546,7 @@ estudar de perto||peq fixo
     const RNGS = {};
     const RNG = (n) => RNGS[n] = gerador(String(opcoes.semente ?? "obra") + "|" + n);
     const EXPR = opcoes.experimento || {};
-    const DEC = !!EXPR.decisaoSeparada;
+    const DEC = EXPR.decisaoSeparada ?? !(EXPR.decisaoJunta || EXPR.fluxoAntigo);
     const rnd = EXPR.sementeLinguagem ? RNGS.obra = gerador(String(opcoes.semente ?? "obra") + "|obra|" + EXPR.sementeLinguagem) : RNG("obra");
     const SUBSISTEMAS = ["enredo", "afeto", "saga", "rede", "metas", "planoCena", "relogio"];
     const rndDe2 = (n) => !DEC ? rnd : RNGS["sub:" + n] || RNG("sub:" + n);
@@ -24514,6 +24528,14 @@ estudar de perto||peq fixo
         }
         for (const q of ["X", "A2"]) if (AG2.tom[q]) ((_a2 = AG2.tom[q].naoSabe).G || (_a2.G = /* @__PURE__ */ new Set())).add(PISTAS[PISTAS.length - 1][1]);
       };
+      if (DEC) {
+        MW.confirmarCandidato?.();
+        if (!dentroDeTentativa) DIARIO.length = 0;
+        DEC_CENA = -1;
+        chamadasDec.clear();
+        MW.definirDecisao(true, null);
+        ressemear(c + 1);
+      }
       if (CTRL?.checkpoint && c > C0) {
         CTRL.checkpoint = false;
         const ck = checkpoint(c);
@@ -24696,6 +24718,10 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         var _a2;
         if (EXP.eventoAntes && SLOT?.usado && (EXP.planoPorUso ? SLOT.planos : SLOT.plano ? [SLOT.plano] : []).some((p) => contradiz(t2, { tipo: verboDoMundo(p.v.inf)?.mundo?.evento, objetoNome: p.n.s }))) {
           cont.contradicoesRejeitadas = (cont.contradicoesRejeitadas || 0) + 1;
+          if (DEC) {
+            if (!EXP.semTransacao && MW.desfazerCandidato) MW.desfazerCandidato();
+            NUC.descartar();
+          }
           return false;
         }
         OBS.ultimo = null;
@@ -24730,6 +24756,16 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         } else OBS.rejeitar(t2, meta2, c0);
         AVULSO.n = 0;
         return ok;
+      };
+      const ligarUltima = (id) => {
+        if (DEC && id && frases.length) {
+          const f = frases[frases.length - 1];
+          if (!f.ev || f.evOrigem === "cena") {
+            f.ev = [id];
+            f.evOrigem = "plano";
+          } else if (!f.ev.includes(id)) f.ev.push(id);
+        }
+        return id;
       };
       const elipticos = [];
       const roteiroLog = [];
@@ -24975,9 +25011,12 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         const pauta = { fatos: [], rel: [], prox: 0, cap: c0 + 1, cena: k0, outro: outro0, ditos: 0, resumidos: 0, elipticos: 0 };
         if (!outro0 || !P4[outro0]) return pauta;
         for (const [de, para] of [["G", outro0], [outro0, "G"]]) {
-          if (g() >= 0.6) continue;
-          const f = E2.falaDeFato(de);
-          if (f && sabe2(de, f) && !sabe2(para, f)) pauta.fatos.push({ de, para, fato: f[1], tupla: f });
+          const L3 = E2.assuntos().filter((f) => sabe2(de, f) && !sabe2(para, f)).sort((x, y) => x[1] < y[1] ? -1 : 1);
+          for (let j = 0; j < 2 && L3.length; j++) {
+            if (g() >= (j ? 0.45 : 0.75)) break;
+            const f = L3.splice(Math.floor(g() * L3.length), 1)[0];
+            pauta.fatos.push({ de, para, fato: f[1], tupla: f });
+          }
         }
         const atos = ATOS_DA_CENA[tipo0] || [];
         if (atos.length && g() < 0.7) {
@@ -24994,9 +25033,19 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         for (let j = Pt.prox; j < Pt.fatos.length; j++) {
           const x = Pt.fatos[j];
           if (sabe2(x.para, x.tupla)) continue;
+          const nD = DIARIO.length;
+          dentroDeTentativa++;
+          try {
+            ensinar(x.para, x.fato, "ouviu de " + P4[x.de].nome);
+          } finally {
+            dentroDeTentativa--;
+          }
           const ok = frase(`${escolher2(["Antes de se separarem", "Mais tarde", "No caminho de volta"], "pautaQuando")}, ${P4[x.de].nome} contou a ${P4[x.para].nome} que ${x.fato}.`, { tipo: "sumario", quem: x.de, fonte: "pauta da cena", funcao: "expor" }, "medio");
-          ensinar(x.para, x.fato, "ouviu de " + P4[x.de].nome);
-          NUC.confirmar();
+          DIARIO.length = Math.min(DIARIO.length, nD);
+          if (!ok) {
+            ensinar(x.para, x.fato, "ouviu de " + P4[x.de].nome);
+            NUC.confirmar();
+          }
           if (ok) Pt.resumidos++;
           else Pt.elipticos++;
         }
@@ -25013,6 +25062,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         cont.pautaElipticos = (cont.pautaElipticos || 0) + Pt.elipticos;
       };
       const fecharRoteiro = () => {
+        if (DEC && !dentroDeTentativa) MW.confirmarCandidato?.();
         fecharPauta();
         if (!DEC || !ROT) return;
         const R2 = ROT;
@@ -25033,7 +25083,10 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
           const i = G2.instancia(a.n, false);
           const qn = P4[a.quem]?.nome ?? a.quem;
           const t0 = NUC.totalEventos();
-          if (MW.efeitoVerboValidado(a.v.inf, i, qn) !== false) NUC.confirmar();
+          if (MW.efeitoVerboValidado(a.v.inf, i, qn) !== false) {
+            NUC.confirmar();
+            MW.confirmarCandidato?.();
+          } else MW.desfazerCandidato?.();
           if (NUC.totalEventos() > t0) {
             R2.elipticas++;
             roteiroLog.push(itemRoteiro(R2, R2.prox - 1, "eliptica"));
@@ -25556,6 +25609,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         }
         const pautaJ = DEC && PAUTA ? PAUTA.fatos.findIndex((x, j) => j >= PAUTA.prox && x.de === id && x.para === com && !sabe2(com, x.tupla)) : -1;
         const fato = DEC ? pautaJ >= 0 ? PAUTA.fatos[pautaJ].tupla : null : ctx.fatoAtual;
+        const assunto = fato || (DEC && !EXPR.semAssuntoSabido && ctx.fatoAtual && com && P4[com] && sabe2(com, ctx.fatoAtual) && sabe2(id, ctx.fatoAtual) ? ctx.fatoAtual : null);
         let cqPlano = null;
         if (EXP.eventoAntes && SLOT && !EXP.semPlanoNaFala && EXP.planoTransacional) {
           if (fato && com) {
@@ -25603,7 +25657,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
           }
           return sel.melhor;
         };
-        let linha = ato22 && !PELA_PROSA[ato22] ? realizarSel() : G2.fala(P4[id].voz, ctx.tema || "amizade", { aceita: (t2) => checar(t2, false, true), amb: local.amb, topico: ctx.topico, topicoObj: fato, com: com && P4[com] ? P4[com].nome : null }, ato);
+        let linha = ato22 && !PELA_PROSA[ato22] ? realizarSel() : G2.fala(P4[id].voz, ctx.tema || "amizade", { aceita: (t2) => checar(t2, false, true), amb: local.amb, topico: ctx.topico, topicoObj: assunto, com: com && P4[com] ? P4[com].nome : null }, ato);
         let subtexto = null;
         if (ato22 && linha) {
           const vz = DLG.vozear(linha, ato22, id, com);
@@ -25621,19 +25675,19 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         ctx.ultimo = id;
         ctx.penultimoOutros = [id];
         if (prev?.tipo === "fala" && prev.quem === com && ctx.falaAnterior === id && r0 < 0.4) {
-          return frase(`— ${linha}`, { tipo: "fala", quem: id, ato: ato22 || ato, objetivo: ctx.falaComFato, fatoFala: fato?.[1] ?? null, dlg });
+          return frase(`— ${linha}`, { tipo: "fala", quem: id, ato: ato22 || ato, objetivo: ctx.falaComFato, fatoFala: (DEC ? assunto : fato)?.[1] ?? null, dlg });
         }
         ctx.falaAnterior = id;
         let dic = ato22 && DLG.dicendi(ato22) || escolher2(DICENDI2[ato] || ["disse"], "dic" + ato);
         if (subtexto) dic += ", " + subtexto.gesto;
-        if (r0 < 0.45) return frase(`— ${semPonto} — ${dic} ${nome}.`, { tipo: "fala", quem: id, ato: ato22 || ato, objetivo: ctx.falaComFato, fatoFala: fato?.[1] ?? null, dlg });
+        if (r0 < 0.45) return frase(`— ${semPonto} — ${dic} ${nome}.`, { tipo: "fala", quem: id, ato: ato22 || ato, objetivo: ctx.falaComFato, fatoFala: (DEC ? assunto : fato)?.[1] ?? null, dlg });
         if (r0 < 0.62) {
           const g = G2.vp(local.amb, "ger", null, ctx.props);
-          return g && frase(`— ${semPonto} — ${dic} ${nome}, ${g.texto}.`, { tipo: "fala", quem: id, ato: ato22 || ato, objetivo: ctx.falaComFato, fatoFala: fato?.[1] ?? null, dlg });
+          return g && frase(`— ${semPonto} — ${dic} ${nome}, ${g.texto}.`, { tipo: "fala", quem: id, ato: ato22 || ato, objetivo: ctx.falaComFato, fatoFala: (DEC ? assunto : fato)?.[1] ?? null, dlg });
         }
         const ok = frase(G2.agir(nome, local.amb, pctx()) || `${nome} ${G2.gesto("pp")}.`, { tipo: "acao", quem: id });
         if (!ok) return false;
-        return frase(`— ${linha}`, { tipo: "fala", quem: id, ato: ato22 || ato, objetivo: ctx.falaComFato, fatoFala: fato?.[1] ?? null, dlg }, true) || true;
+        return frase(`— ${linha}`, { tipo: "fala", quem: id, ato: ato22 || ato, objetivo: ctx.falaComFato, fatoFala: (DEC ? assunto : fato)?.[1] ?? null, dlg }, true) || true;
       });
       const abrirCena = (k, lugar, tipo) => {
         ctx.ultimo = null;
@@ -25657,6 +25711,16 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
           const n = rP ? cands[Math.floor(rP() * cands.length)] : escolher2(cands, "props" + lugar.nome);
           if (!ctx.props.includes(n.s)) ctx.props.push(n.s);
         }
+        if (rP) {
+          const pl = cands.filter((n) => {
+            const i0 = MW.lugares.get(lugar.nome)?.inv.get(n.s);
+            return i0?.plantado && !i0.colhido && !i0.estado?.sumiu;
+          });
+          if (pl.length && rP() < 0.5) {
+            const n = pl[Math.floor(rP() * pl.length)];
+            if (!ctx.props.includes(n.s)) ctx.props[ctx.props.length ? ctx.props.length - 1 : 0] = n.s;
+          }
+        }
         if (DEC) {
           RNGS.mundo.estadoRng = hashSem(`${opcoes.semente ?? "obra"}|mundo|${c + 1}|${k}`);
           for (const s0 of ctx.props) {
@@ -25665,6 +25729,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
           }
           MW.definirDecisao(true, ctx.props);
           ROT = montarRoteiro(c, k, tipo, lugar, ctx.props);
+          for (const a of ROT.acoes) MW.usoDecidido?.(G2.instancia(a.n, false));
           PAUTA = null;
         }
         ctx.topico = null;
@@ -26111,7 +26176,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         ctx.tema = TEMA_CENA[tipo] || "amizade";
         ctx.cena = tipo;
         if (GD) {
-          if (k > 0 && GD.iter() < 0.45) {
+          if (k > 0 && GD.iter() < (EXPR.chanceSumario ?? 0.25)) {
             const i0 = frases.length;
             const est = REL2.estacao();
             const iqs = ITER_QUANDO.filter((x) => (x !== "Naquele inverno" || est === "inverno") && (!["Por quase um mês", "Naquele inverno", "Enquanto a estação mudava"].includes(x) || GD.iter() < 0.12));
@@ -26229,6 +26294,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
           const ev = MW.acontecer(realizarEvento);
           if (ev && (frase(ev.texto, { tipo: "incidente", funcao: "representar", fonte: "evento " + ev.evento, evento: ev.evento }, true) || DEC)) {
             ev.commit();
+            if (ev.quem && DEC) cont.chegadasNarradas = (cont.chegadasNarradas || 0) + 1;
             if (ev.quem && !ctx.outro) ctx.outro = ev.quem;
           }
         }
@@ -26247,7 +26313,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
             cont.apostasTentadas = (cont.apostasTentadas || 0) + 1;
             if (frase(ap.texto, { tipo: "aposta", quem: "G", funcao: "interiorizar" }, "medio") || DEC && (frase(ap.texto, { tipo: "aposta", quem: "G", funcao: "interiorizar" }, "livre"), true)) {
               ap.registrar();
-              ctx.evAposta = emitir("aposta", { agente: "G" }, { intencao: ini.g.descricao });
+              ctx.evAposta = ligarUltima(emitir("aposta", { agente: "G" }, { intencao: ini.g.descricao }));
             }
           }
           if (qCena && tipo !== "decisao" && (GD ? GD.plot() : rnd()) < 0.75) for (let t2 = 0; t2 < (DEC ? 1 : 3); t2++) {
@@ -26255,7 +26321,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
             if (frase(s.texto, { tipo: "selecao", quem: "G", funcao: "interiorizar" }, "medio") || DEC && (frase(s.texto, { tipo: "selecao", quem: "G", funcao: "interiorizar" }, "livre") || frase(`${ref("G")} escolheu ${s.escolhida}, e não ${s.descartada}.`, { tipo: "selecao", quem: "G", funcao: "interiorizar" }, "livre") || true)) {
               s.registrar();
               ctx.descartada = s.descartada;
-              ctx.evSelecao = emitir("escolher", { agente: "G", escolhida: s.escolhida, descartada: s.descartada }, { intencao: ini.g.descricao });
+              ctx.evSelecao = ligarUltima(emitir("escolher", { agente: "G", escolhida: s.escolhida, descartada: s.descartada }, { intencao: ini.g.descricao }));
               break;
             }
           }
@@ -26287,7 +26353,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
             }
             if (k2) {
               k2.registrar();
-              emitir("consequencia", { agente: "G", papel: k2.papel, resultado: r.resultado }, { causas: [evNucleo], intencao: ini.g.descricao });
+              ligarUltima(emitir("consequencia", { agente: "G", papel: k2.papel, resultado: r.resultado }, { causas: [evNucleo], intencao: ini.g.descricao }));
               if (k2.papel === "recompensa" && ctx.outro && P4[ctx.outro]) mudarRel(ctx.outro, "G", "respeito", 1, c + 1, "consequência: " + tipo);
               if (k2.papel === "custo") P4.G.energia = Math.max(0, P4.G.energia - 10);
               if (!bom) RD.pendente(c + 1, tipo, ini.g.descricao);

@@ -5,9 +5,10 @@ import { verboDoMundo } from '../../engine/src/acoes.js';
 
 describe('P15-C', () => {
   it('roteiro de ações do mundo por cena e geradores por subsistema', () => {
-    // sem a opção, nada muda (o texto padrão é o da v4.50)
-    const a = M.escreverObra({ capitulos: 2, semente: 'det-1', palavras: 900 }), b = M.escreverObra({ capitulos: 2, semente: 'det-1', palavras: 900, experimento: { decisaoSeparada: false } });
-    expect(a.capitulos.map((c) => c.texto)).toEqual(b.capitulos.map((c) => c.texto)); expect(a.capitulos[0].roteiro).toBeUndefined();
+    // v4.56: a decisão separada é o padrão; decisaoJunta volta ao modo anterior (sem roteiro)
+    const a = M.escreverObra({ capitulos: 2, semente: 'det-1', palavras: 900 }), b = M.escreverObra({ capitulos: 2, semente: 'det-1', palavras: 900, experimento: { decisaoSeparada: true } });
+    expect(a.capitulos.map((c) => c.texto)).toEqual(b.capitulos.map((c) => c.texto)); expect(a.capitulos[0].roteiro?.length).toBeGreaterThan(0);
+    const j = M.escreverObra({ capitulos: 2, semente: 'det-1', palavras: 900, experimento: { decisaoJunta: true } }); expect(j.capitulos[0].roteiro).toBeUndefined();
     // com decisaoSeparada, toda ação do mundo sai do roteiro da cena (o quê, com o quê, em que cena) — a prosa não inventa
     const o = M.escreverObra({ capitulos: 3, semente: 'det-1', palavras: 1000, experimento: { decisaoSeparada: true } }); const N = o.nucleoAPI;
     const rot = o.capitulos.flatMap((c) => c.roteiro); expect(rot.length).toBeGreaterThan(3);
@@ -33,7 +34,7 @@ describe('P15-C', () => {
       expect(b.capitulos.map((c) => c.texto)).not.toEqual(a.capitulos.map((c) => c.texto)); // a forma de dizer mudou
     }
   }, 300000);
-  it('falas e mundo decididos fora da prosa (quem sabe o quê e o que muda nas relações)', () => {
+  it('consequências das falas decididas pela cena (o que se aprende, como a relação muda)', () => { // v4.54 · P15-C-04 (também o mundo)
     // v4.54 · P15-C-04: outra semente só da prosa: os mesmos fatos aprendidos e as mesmas mudanças de relação, em cada cena
     // (a ordem dentro da cena é da prosa); o texto diz de outro jeito
     const nomeDe = (N, x) => (typeof x === 'string' && x.startsWith('ent_') ? N.entidadePorId(x)?.nome ?? x : x);
