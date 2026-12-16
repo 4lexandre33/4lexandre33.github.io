@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-16 · v4.49.0 · Especificação mestra v6, incremento 49 (a mesma história, contada de jeitos diferentes)
+
+O motor agora separa o que aconteceu de como isso é contado. A mesma história pode começar pelo fim e voltar atrás, resumir uma parte, pular outra, repetir um momento marcante ou juntar ações iguais numa frase só ("Duas vezes, Rui pegou a chave."). Também pode ser contada pelos olhos de outro personagem: o que ele não viu fica de fora, a menos que alguém tenha lhe contado depois. Em todas as versões, o que aconteceu é exatamente o mesmo. A obra ainda não usa isso, então o texto dela não mudou.
+
 ## 2026-12-16 · v4.48.0 · Especificação mestra v6, incremento 48 (notas que dizem o que foi verificado)
 
 A nota de cada capítulo agora diz o quanto dela foi de fato conferido. Um aspecto que não pôde ser avaliado por falta de informação fica marcado como "desconhecido" e sai da conta, em vez de ganhar nota máxima por não ter achado problema. Um aspecto que não se aplica, como diálogos num capítulo sem falas, fica "não aplicável". A obra não mudou.

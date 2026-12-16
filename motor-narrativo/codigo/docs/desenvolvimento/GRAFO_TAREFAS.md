@@ -266,13 +266,13 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 
 | ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
 |---|---|---|---|---|---|---|
-| P08-A | Separação fábula × discurso | P1 | 6 | pendente | P03-G, P08-A-01, P08-A-02 | — |
+| P08-A | Separação fábula × discurso | P1 | 6 | concluida | P03-G, P08-A-01, P08-A-02 | tests/integracao/fabula-discurso.test.js › narrar o mesmo acontecimento por duas perspectivas |
 | P08-B | Planejamento discursivo | P1 | 6 | pendente | P08-A, P08-B-01, P08-B-02 | — |
 | P08-C | Dramatização, plausibilidade pragmática e retórica fundamentada | P1 | 16 | pendente | P06-F, P08-B, P01-BUG-025, P01-BUG-027, P08-C-01, P08-C-02, P08-C-03, P08-C-04 | — |
 | P08-D | Focalização real (1ª pessoa, não confiável…) | P1 | 6 | pendente | P04-D, P08-B, P08-D-01, P08-D-02 | — |
 | P08-E | Informação do leitor | P1 | 3 | pendente | P04-E, P08-B, P08-E-01 | — |
-| P08-A-01 | ordem, duração e frequência separadas da fábula | P1 | 3 | pendente | P03-G | — |
-| P08-A-02 | narrar o mesmo acontecimento por duas perspectivas | P1 | 3 | pendente | P03-G, P08-A-01 | — |
+| P08-A-01 | ordem, duração e frequência separadas da fábula | P1 | 3 | concluida | P03-G | tests/integracao/fabula-discurso.test.js › ordem, duração e frequência separadas da fábula |
+| P08-A-02 | narrar o mesmo acontecimento por duas perspectivas | P1 | 3 | concluida | P03-G, P08-A-01 | tests/integracao/fabula-discurso.test.js › narrar o mesmo acontecimento por duas perspectivas |
 | P08-B-01 | relações retóricas decidem os conectivos | P1 | 3 | pendente | P08-A | — |
 | P08-B-02 | progressão temática e informação conhecida/nova | P1 | 3 | pendente | P08-A, P08-B-01 | — |
 | P08-C-01 | decisão mostrar/resumir/omitir por importância | P1 | 3 | pendente | P06-F, P08-B | — |
@@ -594,17 +594,6 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
   - aceita quando: detecção de paralelo estrutural entre dois arcos
   - teste: `tests/narratologia/temas.test.js › paralelismos e contrastes entre arcos`
   - depende de: P07-A, P07-G-01
-
-## P08-A · Separação fábula × discurso
-
-- **P08-A-01** ordem, duração e frequência separadas da fábula _(pendente, P1, complexidade 3)_
-  - aceita quando: mesmos eventos narrados em ordem e duração diferentes sem mudar a história
-  - teste: `tests/integracao/fabula-discurso.test.js › ordem, duração e frequência separadas da fábula`
-  - depende de: P03-G
-- **P08-A-02** narrar o mesmo acontecimento por duas perspectivas _(pendente, P1, complexidade 3)_
-  - aceita quando: duas versões, mesma fábula, focalizações diferentes
-  - teste: `tests/integracao/fabula-discurso.test.js › narrar o mesmo acontecimento por duas perspectivas`
-  - depende de: P03-G, P08-A-01
 
 ## P08-B · Planejamento discursivo
 

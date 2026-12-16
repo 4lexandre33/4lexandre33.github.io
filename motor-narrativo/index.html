@@ -758,6 +758,7 @@ var MotorNarrativo = (() => {
     exportarViajante: () => exportarViajante,
     extrairEventos: () => extrairEventos,
     fabricar: () => fabricar,
+    fabulaDe: () => fabulaDe,
     faltaDaMeta: () => faltaDaMeta,
     fatosDoNucleo: () => fatosDoNucleo,
     feminino: () => feminino,
@@ -774,6 +775,7 @@ var MotorNarrativo = (() => {
     gerarObjeto: () => gerarObjeto,
     gerarObra: () => gerarObra,
     gerarPersonagem: () => gerarPersonagem,
+    hashFabula: () => hashFabula,
     hashTexto: () => hashTexto,
     identificarPersonagens: () => identificarPersonagens,
     impactoDeRemover: () => impactoDeRemover,
@@ -829,6 +831,7 @@ var MotorNarrativo = (() => {
     planejarAcoes: () => planejar2,
     planejarBeats: () => planejarBeats,
     planejarGOAP: () => planejarGOAP,
+    planoDeDiscurso: () => planoDeDiscurso,
     plausibilidade: () => plausibilidade,
     plural: () => plural3,
     pode: () => pode,
@@ -845,6 +848,7 @@ var MotorNarrativo = (() => {
     realizarAcao: () => realizar2,
     realizarCena: () => realizarCena,
     realizarComportamento: () => realizar,
+    realizarDiscurso: () => realizarDiscurso,
     realizarFrame: () => realizar4,
     realizarIntencaoAutoral: () => realizarIntencaoAutoral,
     reconhecerMundo: () => reconhecerMundo,
@@ -3179,7 +3183,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.48.0";
+  var VERSAO = "4.49.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -18522,7 +18526,7 @@ N11.extincao 0.5: sumir desaparecer
     const ciclo = [0, 0.12, 0.22, -0.18][(cap6 - 1) % 4];
     return Math.max(0.1, Math.min(0.95, 0.32 + 0.38 * x + ciclo + (x > 0.9 ? 0.15 : 0)));
   }
-  function pontuarSequencia(seq, { central = null, n = seq.length, restantes = [], cap1: cap18 = false } = {}) {
+  function pontuarSequencia(seq, { central = null, n = seq.length, restantes = [], cap1: cap19 = false } = {}) {
     let s = 0;
     const motivos = [];
     for (let k = 0; k < seq.length; k++) {
@@ -18546,7 +18550,7 @@ N11.extincao 0.5: sumir desaparecer
         s -= 4;
         motivos.push("decisão cedo demais");
       }
-      if (!cap18 && seq[0] === "interior") s -= 1;
+      if (!cap19 && seq[0] === "interior") s -= 1;
     }
     const pc = central ? seq.indexOf(central) : -1;
     const pico = pc >= 0 ? pc / Math.max(1, n - 1) : 0.65;
@@ -18563,7 +18567,7 @@ N11.extincao 0.5: sumir desaparecer
     }
     return { s: +s.toFixed(3), motivos };
   }
-  function buscarOrdem(multiset, { central = null, largura = 6, rnd = Math.random, cap1: cap18 = false, ruido = 0.04 } = {}) {
+  function buscarOrdem(multiset, { central = null, largura = 6, rnd = Math.random, cap1: cap19 = false, ruido = 0.04 } = {}) {
     const n = multiset.length;
     let feixe = [{ seq: [], resto: [...multiset], s: 0 }];
     let examinados = 0;
@@ -18573,14 +18577,14 @@ N11.extincao 0.5: sumir desaparecer
         const resto = [...b.resto];
         resto.splice(resto.indexOf(tipo), 1);
         const seq = [...b.seq, tipo];
-        const { s } = pontuarSequencia(seq, { central, n, restantes: resto, cap1: cap18 });
+        const { s } = pontuarSequencia(seq, { central, n, restantes: resto, cap1: cap19 });
         examinados++;
         prox.push({ seq, resto, s: s + (rnd() - 0.5) * ruido });
       }
       prox.sort((a, b) => b.s - a.s);
       feixe = prox.slice(0, largura);
     }
-    const fim = feixe.map((b) => ({ seq: b.seq, ...pontuarSequencia(b.seq, { central, n, cap1: cap18 }) })).sort((a, b) => b.s - a.s);
+    const fim = feixe.map((b) => ({ seq: b.seq, ...pontuarSequencia(b.seq, { central, n, cap1: cap19 }) })).sort((a, b) => b.s - a.s);
     return { melhor: fim[0], alternativas: fim.slice(1, 3), examinados };
   }
   function criarNarrativa({ nCap, rnd, genero = "realista", largura = 6 } = {}) {
@@ -20488,12 +20492,12 @@ N11.extincao 0.5: sumir desaparecer
       const ns = xs.map((h) => h.nome);
       return ns.length > 1 ? ns.slice(0, -1).join(", ") + " e " + ns[ns.length - 1] : ns[0];
     };
-    const cap18 = (t2) => t2.charAt(0).toUpperCase() + t2.slice(1);
+    const cap19 = (t2) => t2.charAt(0).toUpperCase() + t2.slice(1);
     const por = (e) => va.habilidades.filter((h) => h.estado === e);
     const bl = por("bloqueada"), fr2 = por("enfraquecida"), cv = por("convertida");
-    if (bl.length) out.push(`${cap18(lista5(bl))} não ${bl.length > 1 ? "responderam" : "respondeu"}: ali não havia nada de que ${bl.length > 1 ? "eles pudessem" : "aquilo pudesse"} se alimentar.`);
-    if (fr2.length) out.push(`${cap18(lista5(fr2))} ainda ${fr2.length > 1 ? "funcionavam" : "funcionava"}, mas pela metade, e ${fr2.length > 1 ? "cobravam" : "cobrava"} mais caro: a ${nomeEnergia} daquele lugar não era a mesma coisa.`);
-    if (cv.length) out.push(`${cap18(lista5(cv))} ${cv.length > 1 ? "funcionaram" : "funcionou"}, mas ${cv.length > 1 ? "puxavam" : "puxava"} outra coisa por dentro: ${cv[0].motivo}.`);
+    if (bl.length) out.push(`${cap19(lista5(bl))} não ${bl.length > 1 ? "responderam" : "respondeu"}: ali não havia nada de que ${bl.length > 1 ? "eles pudessem" : "aquilo pudesse"} se alimentar.`);
+    if (fr2.length) out.push(`${cap19(lista5(fr2))} ainda ${fr2.length > 1 ? "funcionavam" : "funcionava"}, mas pela metade, e ${fr2.length > 1 ? "cobravam" : "cobrava"} mais caro: a ${nomeEnergia} daquele lugar não era a mesma coisa.`);
+    if (cv.length) out.push(`${cap19(lista5(cv))} ${cv.length > 1 ? "funcionaram" : "funcionou"}, mas ${cv.length > 1 ? "puxavam" : "puxava"} outra coisa por dentro: ${cv[0].motivo}.`);
     if (va.ferimentos.ferido) out.push("O ferimento tinha vindo junto; doía igual nos dois mundos.");
     const a = va.ausentes.filter((r) => r.afeto > 0).slice(0, 2).map((r) => r.nome);
     if (a.length) out.push(`${a.join(" e ")} ${a.length > 1 ? "tinham" : "tinha"} ficado do outro lado.`);
@@ -23288,7 +23292,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.48.0";
+  var VERSAO_CHECKPOINT = "4.49.0";
   var POS_RX = /(^|[^\p{L}])(sorri\p{L}*|riu|ria|riam|rindo|risada\p{L}*|alegr\p{L}*|feliz\p{L}*|content\p{L}*|aliviad\p{L}*|achou graça|quase riu|satisfeit\p{L}*|animad\p{L}*)(?![\p{L}])/iu;
   var NEG_RX = /(^|[^\p{L}])(chor\p{L}*|lágrima\p{L}*|desesper\p{L}*|trist\p{L}*|apavor\p{L}*|angústia|amargur\p{L}*)(?![\p{L}])/iu;
   var DOR_FERIDO = ["O ombro ainda latejava a cada movimento mais brusco.", "O ferimento repuxava quando ele esquecia e esticava o braço.", "Cada passo lembrava a luta: o corpo ainda não tinha perdoado.", "Doía para respirar fundo, e ele respirava raso de propósito.", "O curativo estava úmido de novo; ele fingiu não perceber."];
@@ -27692,6 +27696,127 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         return fila.filter((x) => !cancelados.has(x.id)).length;
       }
     };
+  }
+
+  // engine/src/fabula-discurso.js
+  function fabulaDe(N, { de = 1, ate = Infinity, tipos = null } = {}) {
+    const evs = (N.eventos || []).filter((e) => e.estadoAcao !== "cancelada" && e.instante.cap >= de && e.instante.cap <= ate && (!tipos || tipos.includes(e.tipo)) && FRASES[e.tipo]);
+    const t2 = (e) => (e.instante.dia || 0) * 1440 + (e.instante.m || 0);
+    const ord = [...evs].sort((a, b) => t2(a) - t2(b) || a.seq - b.seq);
+    return ord.map((e, i) => ({ id: e.id, tipo: e.tipo, instante: { ...e.instante }, minuto: t2(e), duracaoReal: i + 1 < ord.length ? Math.max(0, t2(ord[i + 1]) - t2(e)) : 0 }));
+  }
+  var hashFabula = (fab) => {
+    let h = 2166136261;
+    for (const ch of JSON.stringify(fab.map((e) => [e.id, e.tipo, e.minuto]))) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+    return (h >>> 0).toString(16);
+  };
+  var ORDENS = {
+    cronologica: (n) => [...Array(n).keys()],
+    reversa: (n) => [...Array(n).keys()].reverse(),
+    // começa no ponto mais tenso (o último terço) e volta ao começo
+    in_medias_res: (n) => {
+      const k = Math.floor(2 * n / 3);
+      return [k, ...[...Array(n).keys()].filter((i) => i !== k)];
+    },
+    // começa pelo fim e conta o resto em retrospecto
+    retrospectiva: (n) => n ? [n - 1, ...[...Array(n - 1).keys()]] : []
+  };
+  function planoDeDiscurso(fab, { ordem = "cronologica", duracao = {}, duracaoPadrao = "cena", frequencia = {}, iterar = [], focalizador = null, distancia: distancia2 = "perto" } = {}) {
+    const idx = Array.isArray(ordem) ? ordem : (ORDENS[ordem] || ORDENS.cronologica)(fab.length);
+    if (new Set(idx).size !== fab.length || idx.some((i) => !(i in fab))) throw new Error("planoDeDiscurso: a ordem precisa conter cada evento da fábula uma vez");
+    const unidades = [];
+    let anterior = null;
+    const iterados = /* @__PURE__ */ new Set();
+    for (const i of idx) {
+      const e = fab[i];
+      if (iterados.has(i)) continue;
+      let iguais = [i];
+      if (iterar.includes(e.tipo)) {
+        iguais = idx.filter((j) => fab[j].tipo === e.tipo);
+        iguais.forEach((j) => iterados.add(j));
+      }
+      const anacronia = anterior == null ? null : fab[i].minuto < fab[anterior].minuto ? "analepse" : i > anterior + 1 && anterior === idx[0] && idx[0] !== 0 && fab[i].minuto < fab[idx[0]].minuto ? "analepse" : null;
+      const modo = duracao[e.id] || duracaoPadrao;
+      unidades.push({ evento: e.id, tipo: e.tipo, indiceFabula: i, modo, anacronia, iteracao: iguais.length > 1 ? iguais.map((j) => fab[j].id) : null, vez: 1, focalizador, distancia: distancia2 });
+      for (let v = 2; v <= (frequencia[e.id] || 1); v++) unidades.push({ evento: e.id, tipo: e.tipo, indiceFabula: i, modo: "repeticao", anacronia: null, iteracao: null, vez: v, focalizador, distancia: distancia2 });
+      anterior = i;
+    }
+    if (unidades.length > 1 && unidades[0].indiceFabula > unidades[1].indiceFabula) unidades[0].anacronia = "prolepse";
+    return { unidades, ordem: Array.isArray(ordem) ? "dada" : ordem, focalizador, distancia: distancia2 };
+  }
+  var FRASES = {
+    mover: (n) => `${n.agente} chegou a ${n.local}`,
+    pegar: (n) => `${n.agente} pegou ${n.objeto}`,
+    largar: (n) => `${n.agente} largou ${n.objeto}`,
+    abrir: (n) => `${n.agente} abriu ${n.objeto}`,
+    fechar: (n) => `${n.agente} fechou ${n.objeto}`,
+    ferir: (n) => `${n.agente} feriu ${n.paciente}`,
+    morrer: (n) => `${n.paciente || n.agente} morreu`,
+    curar: (n) => `${n.agente} cuidou de ${n.paciente}`,
+    saber: (n) => `${n.agente} soube que ${n.fato}`,
+    contar: (n) => `${n.agente} contou a ${n.paciente} que ${n.fato}`,
+    escolher: (n) => `${n.agente} tomou uma decisão`,
+    mudar_relacao: (n) => `${n.agente} mudou com ${n.paciente}`,
+    pressao: (n) => `${n.agente} pressionou ${n.paciente}`,
+    resolver_cena: (n) => `${n.agente} resolveu o que estava em aberto`
+  };
+  var RADICAL = { mover: ["cheg", "foi a", "veio"], pegar: ["peg", "apanh"], largar: ["larg", "solt", "deix"], abrir: ["abri", "abert"], fechar: ["fech"], ferir: ["feri", "machuc"], morrer: ["morr", "mort"], curar: ["cuid", "cur"], saber: ["soub", "sabi"], contar: ["cont", "diss"], escolher: ["decid", "escolh"], mudar_relacao: ["mud"], pressao: ["pression"], resolver_cena: ["resolv"] };
+  var MARCA_ANACRONIA = { analepse: ["Antes disso,", "Horas antes,", "Mais cedo,"], prolepse: ["Mais tarde,", "Depois se saberia:", "No fim,"] };
+  var cap18 = (t2) => t2.charAt(0).toUpperCase() + t2.slice(1);
+  var contrairSimples = (t2) => t2.replace(/\b([Dd])e o\b/g, "$1o").replace(/\b([Dd])e a\b/g, "$1a").replace(/\ba o\b/g, "ao").replace(/\ba a\b/g, "à").replace(/\b([Ee])m o\b/g, (m, e) => e === "E" ? "No" : "no").replace(/\b([Ee])m a\b/g, (m, e) => e === "E" ? "Na" : "na");
+  function acesso(N, ev, foc, fab) {
+    if (!foc) return "visto";
+    if (ev.agente === foc || Object.values(ev.papeis || {}).includes(foc) || (ev.testemunhas || []).includes(foc)) return "visto";
+    const nomeAg = N.entidadePorId?.(ev.agente)?.nome;
+    const posterior = fab.filter((x) => x.minuto >= (ev.instante.dia || 0) * 1440 + (ev.instante.m || 0)).map((x) => N.eventoPorId(x.id)).find((x) => x && ["contar", "saber"].includes(x.tipo) && (x.papeis.paciente === foc || x.papeis.agente === foc) && nomeAg && String(x.papeis.fato || "").includes(nomeAg) && (RADICAL[ev.tipo] || []).some((r) => String(x.papeis.fato).toLowerCase().includes(r)));
+    return posterior ? "soube" : "ignora";
+  }
+  function realizarDiscurso(plano, N, { fabula = null } = {}) {
+    const fab = fabula || fabulaDe(N);
+    const nome = (id) => id == null ? null : N.entidadePorId?.(id)?.nome ?? String(id);
+    const total0 = N.totalEventos?.();
+    const foc = plano.focalizador ? String(plano.focalizador).startsWith("ent_") ? plano.focalizador : N.acharEntidade(plano.focalizador) : null;
+    const out = [];
+    let k = 0;
+    for (const u2 of plano.unidades) {
+      const ev = N.eventoPorId(u2.evento);
+      const ac = acesso(N, ev, foc, fab);
+      if (ac === "ignora") {
+        out.push({ ...u2, acesso: ac, texto: "", palavras: 0 });
+        continue;
+      }
+      const p = Object.fromEntries(Object.entries(ev.papeis || {}).map(([r, v]) => [r, typeof v === "string" && v.startsWith("ent_") ? nome(v) : v]));
+      if (!p.agente && ev.agente) p.agente = nome(ev.agente);
+      let base2 = FRASES[ev.tipo](p);
+      let t2;
+      if (u2.modo === "elipse") t2 = `${cap18(["o tempo passou", "nada mais se disse sobre isso por um tempo", "seguiu-se um silêncio"][k++ % 3])}.`;
+      else if (u2.modo === "repeticao") t2 = `${cap18(["mais uma vez, voltava aquilo: ", "de novo a mesma cena: ", "não saía da cabeça: "][(u2.vez + k++) % 3])}${base2}.`;
+      else if (u2.iteracao) t2 = `${cap18(u2.iteracao.length === 2 ? "duas vezes" : u2.iteracao.length === 3 ? "três vezes" : `${u2.iteracao.length} vezes`)}, ${base2}.`;
+      else if (u2.modo === "sumario") t2 = `${cap18(["logo, ", "depois, ", "enfim, "][k++ % 3])}${base2}.`;
+      else if (u2.modo === "pausa") t2 = `${cap18(base2)}. Por um momento, tudo ficou parado: o lugar, o ar, as mãos.`;
+      else {
+        const quando = ev.instante.m != null ? `Eram ${String(Math.floor(ev.instante.m % 1440 / 60)).padStart(2, "0")}h${String(ev.instante.m % 60).padStart(2, "0")}. ` : "";
+        const ver = plano.distancia === "perto" && foc && ac === "visto" ? ` ${nome(foc)} viu tudo de perto, sem desviar os olhos.` : " Tudo se passou ali mesmo, sem pressa.";
+        t2 = `${quando}${cap18(base2)}.${ver}`;
+      }
+      if (ac === "soube") t2 = `${nome(foc)} só ficaria sabendo depois: ${base2}.`;
+      if (u2.anacronia) {
+        const m = MARCA_ANACRONIA[u2.anacronia][k++ % 3];
+        t2 = `${m} ${t2.charAt(0).toLowerCase()}${t2.slice(1)}`;
+      }
+      t2 = contrairSimples(t2);
+      out.push({ ...u2, acesso: ac, texto: t2, palavras: (t2.match(/\S+/g) || []).length });
+    }
+    if (N.totalEventos && N.totalEventos() !== total0) throw new Error("realizarDiscurso emitiu evento: o discurso não pode mudar a fábula");
+    const narrados = out.filter((x) => x.texto);
+    const duracaoTextual = {};
+    const frequencia = {};
+    for (const x of narrados) {
+      duracaoTextual[x.evento] = (duracaoTextual[x.evento] || 0) + x.palavras;
+      frequencia[x.evento] = (frequencia[x.evento] || 0) + 1;
+      for (const y of x.iteracao || []) if (y !== x.evento) frequencia[y] = (frequencia[y] || 0) + 1;
+    }
+    return { texto: narrados.map((x) => x.texto).join(" "), unidades: out, ordemNarrativa: narrados.map((x) => x.indiceFabula), duracaoTextual, frequencia, omitidos: out.filter((x) => !x.texto).map((x) => x.evento) };
   }
 
   // engine/src/ipocl.js

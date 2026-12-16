@@ -73,7 +73,7 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-070 | PREPARAÇÃO E PAGAMENTO | P07-F | pendente | não | — |
 | REQ-SEC-071 | TEMAS, MOTIVOS E SIMBOLISMOS | P07-G | pendente | não | — |
 | REQ-SEC-072 | FUNDAMENTAÇÃO NARRATOLÓGICA OBRIGATÓRIA | P16-C | pendente | não | — |
-| REQ-SEC-073 | SEPARAÇÃO ENTRE FÁBULA E DISCURSO | P08-A | pendente | não | — |
+| REQ-SEC-073 | SEPARAÇÃO ENTRE FÁBULA E DISCURSO | P08-A | concluida | sim | tests/integracao/fabula-discurso.test.js › narrar o mesmo acontecimento por duas perspectivas |
 | REQ-SEC-074 | PLANEJAMENTO DISCURSIVO | P08-B | pendente | não | — |
 | REQ-SEC-075 | DRAMATIZAÇÃO | P08-C | pendente | não | — |
 | REQ-SEC-076 | PLAUSIBILIDADE PRAGMÁTICA | P08-C | pendente | não | — |

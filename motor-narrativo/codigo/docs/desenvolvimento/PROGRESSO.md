@@ -2,6 +2,27 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 49 · 2026-12-16 · v4.49.0 · P08-A (fábula × discurso)
+
+- **P08-A-01 — ordem, duração e frequência:** `engine/src/fabula-discurso.js`.
+  - **`fabulaDe`:** os eventos do núcleo em ordem cronológica, cada um com a duração real até o seguinte.
+  - **`planoDeDiscurso`:** decide, sem tocar no núcleo:
+    - **ordem:** cronológica, reversa, in medias res, retrospectiva ou dada, com as anacronias marcadas (analepse e prolepse);
+    - **duração textual:** cena, sumário, elipse ou pausa;
+    - **frequência:** repetitiva ("mais uma vez…") ou iterativa ("Duas vezes, Rui pegou a chave.").
+  - **`realizarDiscurso`:** escreve o plano. As três versões do teste contam a mesma história (mesmo `hashFabula`, nenhum evento novo).
+- **P08-A-02 — duas perspectivas:** a mesma fábula contada por Ana e por Rui.
+  - O que o focalizador viveu ou testemunhou entra como visto.
+  - O que ele não viu entra só se alguém lhe contou depois, e o fato contado precisa nomear quem fez e o quê ("Ana só ficaria sabendo depois: Rui pegou a chave."). Senão, fica de fora.
+  - A distância muda o texto: de perto, com a percepção; de longe, só o fato.
+- **P08-A concluída.**
+
+**Limite:** a obra continua contando em ordem cronológica, e as frases por tipo de evento são moldes curtos. Ligar o plano de discurso à obra muda o texto e precisa de A/B.
+
+**Texto do piloto:** idêntico (hash `de9b19f6…`).
+
+**P15-C-01 continua bloqueada:** espera a decisão sobre o critério (ver incremento 48).
+
 ## Incremento 48 · 2026-12-16 · v4.48.0 · P11-B (cobertura nas dimensões) — e a P15-C-01 bloqueada por critério
 
 - **P11-B-01 — estado de cada crítico e de cada dimensão:**

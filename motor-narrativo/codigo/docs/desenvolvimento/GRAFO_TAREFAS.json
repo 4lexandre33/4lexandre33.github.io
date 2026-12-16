@@ -2940,8 +2940,14 @@
    "estimativaComplexidade": 6
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/fabula-discurso.test.js › narrar o mesmo acontecimento por duas perspectivas",
+     "data": "2026-12-16"
+    }
+   ],
    "id": "P08-A",
    "fase": "P08",
    "titulo": "Separação fábula × discurso",
@@ -2979,7 +2985,10 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 6
+   "estimativaComplexidade": 6,
+   "notas": [
+    "v4.49: módulo isolado; a obra continua contando em ordem cronológica — ligar o plano de discurso à obra muda o texto e exige A/B."
+   ]
   },
   {
    "estado": "pendente",
@@ -13507,8 +13516,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/fabula-discurso.test.js › ordem, duração e frequência separadas da fábula",
+     "data": "2026-12-16"
+    }
+   ],
    "id": "P08-A-01",
    "fase": "P08",
    "titulo": "ordem, duração e frequência separadas da fábula",
@@ -13539,11 +13554,20 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 3
+   "estimativaComplexidade": 3,
+   "notas": [
+    "v4.49: engine/src/fabula-discurso.js — fabulaDe (eventos do núcleo em ordem cronológica com duração real), planoDeDiscurso (ordem cronológica/reversa/in medias res/retrospectiva/dada com analepse e prolepse marcadas; duração cena/sumário/elipse/pausa; frequência repetitiva e iterativa) e realizarDiscurso; três versões da mesma história com o mesmo hashFabula e nenhum evento novo."
+   ]
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/fabula-discurso.test.js › narrar o mesmo acontecimento por duas perspectivas",
+     "data": "2026-12-16"
+    }
+   ],
    "id": "P08-A-02",
    "fase": "P08",
    "titulo": "narrar o mesmo acontecimento por duas perspectivas",
@@ -13575,7 +13599,10 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 3
+   "estimativaComplexidade": 3,
+   "notas": [
+    "v4.49: focalização — o que o focalizador viveu ou testemunhou entra como visto; o que não viu entra só se alguém lhe contou depois (o fato precisa nomear quem fez e o quê), senão fica de fora; distância perto/longe. Versões de Ana e de Rui com a mesma fábula."
+   ]
   },
   {
    "estado": "pendente",

@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-16T10:36:34.602Z",
+ "gerado": "2026-12-16T12:01:43.231Z",
  "totais": {
-  "modulos": 101,
-  "linhas": 21897,
-  "kb": 1882,
+  "modulos": 102,
+  "linhas": 22022,
+  "kb": 1892,
   "obraKB": 223.2,
   "naGeracao": 56,
   "foraDaGeracao": [
@@ -25,6 +25,7 @@
    "entidades.js",
    "estrutura.js",
    "eventos.js",
+   "fabula-discurso.js",
    "fora-de-cena.js",
    "frames.js",
    "htn-niveis.js",
@@ -824,6 +825,19 @@
    "naGeracao": false,
    "exposto": true
   },
+  "fabula-discurso.js": {
+   "linhas": 124,
+   "kb": 10.5,
+   "exportacoes": 4,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v4.49 · P08-A: separação entre fábula e discurso (seção 73).",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "focalizacao.js": {
    "linhas": 41,
    "kb": 3.6,
@@ -896,8 +910,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 795,
-   "kb": 44.7,
+   "linhas": 796,
+   "kb": 44.8,
    "exportacoes": 9,
    "imports": [
     "intencoes.js",
@@ -975,6 +989,7 @@
     "teoria-mente.js",
     "emocoes-multitemporais.js",
     "fora-de-cena.js",
+    "fabula-discurso.js",
     "cenas.js",
     "ipocl.js",
     "htn-niveis.js",
