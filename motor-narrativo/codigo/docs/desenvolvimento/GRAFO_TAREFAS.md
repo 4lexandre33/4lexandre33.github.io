@@ -364,13 +364,13 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
 
 | ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
 |---|---|---|---|---|---|---|
-| P13-A | Eliminar dependência do piloto | P1 | 11 | pendente | P03-G, P06-A, P01-BUG-024, P13-A-01, P13-A-02 | — |
+| P13-A | Eliminar dependência do piloto | P1 | 11 | concluida | P03-G, P06-A, P01-BUG-024, P13-A-01, P13-A-02 | tests/integracao/sem-piloto.test.js › enredo genérico sem nomes do piloto no núcleo |
 | P13-B | Pacotes independentes e composição | P1 | 3 | pendente | P13-A, P13-B-01 | — |
 | P13-C | Importação de premissas | P1 | 6 | pendente | P13-B, P13-C-01, P13-C-02 | — |
 | P13-D | Multiverso completo (inventário e objetivos influenciam) | P1 | 8 | pendente | P04-A, P13-B, P01-BUG-022, P13-D-01, P13-D-02 | — |
 | P13-E | Cânone e divergências com recálculo | P1 | 4 | pendente | P06-C, P13-D, P13-E-01 | — |
 | P13-A-01 | elenco livre (sem papéis G/M/B/A obrigatórios) | P1 | 5 | concluida | P03-G, P06-A, P01-BUG-024 | tests/integracao/sem-piloto.test.js › elenco livre (sem papéis G/M/B/A obrigatórios) |
-| P13-A-02 | enredo genérico sem nomes do piloto no núcleo | P1 | 4 | pendente | P03-G, P06-A, P13-A-01 | — |
+| P13-A-02 | enredo genérico sem nomes do piloto no núcleo | P1 | 4 | concluida | P03-G, P06-A, P13-A-01 | tests/integracao/sem-piloto.test.js › enredo genérico sem nomes do piloto no núcleo |
 | P13-B-01 | pastas generos/, premissas/, sistemas/ e estilos/ | P1 | 3 | pendente | P13-A | — |
 | P13-C-01 | importação de premissa em JSON validada | P1 | 3 | pendente | P13-B | — |
 | P13-C-02 | texto livre interpretado dentro da cobertura | P1 | 3 | pendente | P13-B, P13-C-01 | — |
@@ -849,17 +849,6 @@ Gerado de `GRAFO_TAREFAS.json` (361 tarefas). Diagrama completo em `GRAFO_TAREFA
   - aceita quando: NaN, infinito e negativos tratados; inválido com probabilidade 0
   - teste: `tests/integracao/exploracao.test.js › softmax estável com temperatura e invalidez zerada`
   - depende de: P12-B
-
-## P13-A · Eliminar dependência do piloto
-
-- **P13-A-01** elenco livre (sem papéis G/M/B/A obrigatórios) _(concluida, P1, complexidade 5)_
-  - aceita quando: universo com duas protagonistas e sem mentor gera obra válida
-  - teste: `tests/integracao/sem-piloto.test.js › elenco livre (sem papéis G/M/B/A obrigatórios)`
-  - depende de: P03-G, P06-A, P01-BUG-024
-- **P13-A-02** enredo genérico sem nomes do piloto no núcleo _(pendente, P1, complexidade 4)_
-  - aceita quando: grep sem "jujutsu"/"Gojo" em enredo.js e obra.js
-  - teste: `tests/integracao/sem-piloto.test.js › enredo genérico sem nomes do piloto no núcleo`
-  - depende de: P03-G, P06-A, P13-A-01
 
 ## P13-B · Pacotes independentes e composição
 

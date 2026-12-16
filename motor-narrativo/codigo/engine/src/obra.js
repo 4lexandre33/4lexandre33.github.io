@@ -18,10 +18,11 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.45.0';
+export const VERSAO_CHECKPOINT = '4.46.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
+import { UNIVERSO_PADRAO, PROTAGONISTA_PILOTO, FAMILIA_PILOTO, TERMOS_DO_PROTAGONISTA, TERMOS_DA_FAMILIA, NOMES_PILOTO, PLANO_PILOTO } from './piloto.js';
 import { criarAplicador } from './aprendizado.js';
 import { validarLimites } from './limites.js';
 import { hashTexto, VERSAO_SALVO } from './memoria.js';
@@ -128,8 +129,8 @@ const INTERIOR = {
     'O que ele sabia do futuro era uma vantagem — até o dia em que deixasse de valer.',
   ],
   identidade: [
-    'Ninguém podia saber que o herdeiro dos Gojo tinha outra alma.',
-    '{S} sorria do jeito que o Gojo sorriria, mas pensava do jeito que ele mesmo pensava.',
+    `Ninguém podia saber que o herdeiro dos ${FAMILIA_PILOTO} tinha outra alma.`,
+    `{S} sorria do jeito que o ${PROTAGONISTA_PILOTO} sorriria, mas pensava do jeito que ele mesmo pensava.`,
     'Às vezes, o corpo reagia antes da cabeça, como se lembrasse de coisas que ele nunca tinha vivido.',
     '{S} se perguntou quanto daquele menino ainda existia ali dentro.',
   ],
@@ -251,7 +252,7 @@ const MENTE = {
   objetos: {
     despertar: ['a vida que tinha deixado para trás', 'o apartamento apertado da outra vida', 'o barulho do trânsito que não existia mais', 'o próprio nome antigo, que ninguém ali conhecia', 'a última noite antes de acordar naquele corpo', 'as mãos pequenas demais para as lembranças que carregavam', 'o rosto que via no espelho e ainda não reconhecia', 'o cheiro de café que nunca mais sentiria igual'],
     meta: ['o futuro que conhecia das páginas', 'as mortes que ainda podiam ser evitadas', 'o dia em que a história começaria de verdade', 'os nomes que ainda iam aparecer', 'cada desvio que já tinha causado', 'o que mudaria se ele falasse demais', 'a ordem dos acontecimentos que lembrava', 'quem ainda nem tinha nascido naquele mundo'],
-    identidade: ['o menino que existia antes dele', 'o jeito certo de sorrir como um Gojo', 'as perguntas que os anciãos faziam baixo', 'o segredo que não podia contar a ninguém', 'o quanto já se parecia com aquele corpo', 'a voz que às vezes saía mais infantil do que queria', 'os hábitos que o corpo trazia sem pedir licença'],
+    identidade: ['o menino que existia antes dele', `o jeito certo de sorrir como um ${FAMILIA_PILOTO}`, 'as perguntas que os anciãos faziam baixo', 'o segredo que não podia contar a ninguém', 'o quanto já se parecia com aquele corpo', 'a voz que às vezes saía mais infantil do que queria', 'os hábitos que o corpo trazia sem pedir licença'],
     poder: ['o peso dos Seis Olhos atrás da testa', 'a energia que corria rápido demais', 'a matemática do Infinito', 'o limite que ainda não conhecia', 'o cansaço que vinha depois de cada técnica', 'a distância entre ver e controlar', 'o que faria quando fosse adulto'],
     medo: ['os assassinos que o clã mencionava aos sussurros', 'o preço que tinham posto na cabeça dele', 'o que aconteceria se falhasse uma vez só', 'os olhos que o seguiam pelos corredores', 'as sombras que pareciam se mexer à noite'],
     determinacao: ['o império que ainda não tinha nome', 'as pessoas que queria proteger', 'o mundo além daquele mundo', 'o dia em que ninguém mandaria nele', 'o tipo de líder que não queria ser', 'a promessa que tinha feito a si mesmo'],
@@ -272,23 +273,11 @@ const ABERTURAS_FALA = {
 
 // ───────────────────────── diretor da trama ─────────────────────────
 /** Plano padrão do piloto (10 capítulos). Cada capítulo tem o acontecimento central e o tom. */
-export const PILOTO_JUJUTSU = [
-  { titulo: 'O menino que acordou duas vezes', central: 'despertar', cenas: ['interior', 'conversa', 'percepcao', 'pausa', 'politica', 'interior', 'conversa', 'investigacao', 'interior'] },
-  { titulo: 'Seis Olhos', central: 'percepcao', cenas: ['conversa', 'percepcao', 'treino', 'interior', 'pausa', 'investigacao', 'percepcao', 'conversa', 'interior'] },
-  { titulo: 'A distância que não acaba', central: 'treino', cenas: ['viagem', 'treino', 'conversa', 'treino', 'pausa', 'treino', 'interior', 'conversa', 'treino'] },
-  { titulo: 'A primeira maldição', central: 'luta', contra: 'inimigo', cenas: ['investigacao', 'viagem', 'investigacao', 'luta', 'cura', 'conversa', 'interior', 'pausa', 'interior'] },
-  { titulo: 'O conselho dos anciãos', central: 'politica', cenas: ['politica', 'interior', 'conversa', 'politica', 'pausa', 'segredo', 'interior', 'conversa', 'politica'] },
-  { titulo: 'Sombras novas', central: 'alianca', com: 'B2', cenas: ['viagem', 'conversa', 'investigacao', 'conversa', 'treino', 'pausa', 'conversa', 'interior', 'alianca'] },
-  { titulo: 'O contrato', central: 'ameaca', contra: 'A2', cenas: ['politica', 'investigacao', 'ameaca', 'interior', 'treino', 'conversa', 'pausa', 'investigacao', 'ameaca'] },
-  { titulo: 'O homem sem energia', central: 'luta', contra: 'A2', cenas: ['viagem', 'investigacao', 'luta', 'interior', 'luta', 'cura', 'interior', 'conversa', 'interior'] },
-  { titulo: 'Depois da queda', central: 'cura', cenas: ['cura', 'interior', 'conversa', 'pausa', 'treino', 'conversa', 'interior', 'treino', 'conversa'] },
-  { titulo: 'A proposta do monge', central: 'proposta', contra: 'A', cenas: ['viagem', 'conversa', 'proposta', 'interior', 'conversa', 'pausa', 'interior', 'decisao', 'portal'] },
-];
 
 // ───────────────────────── escritor ─────────────────────────
 /**
  * Escreve uma obra (vários capítulos longos) num universo.
- * @param opcoes { universo: 'jujutsu', capitulos: 1–100, palavras: 5000, semente, plano?: [...],
+ * @param opcoes { universo: UNIVERSO_PADRAO, capitulos: 1–100, palavras: 5000, semente, plano?: [...],
  *   fixos?: [{capitulo, central, contra, cenas}], protegidos?: ['G', ...] (não se ferem) }
  * Além do plano escrito, o diretor estende a obra em arcos de 5 capítulos (treino → investigação → luta → conversa → política/aliança).
  */
@@ -296,13 +285,12 @@ export const PILOTO_JUJUTSU = [
 const RESERVA_VIAJANTE = { defesa: { nome: 'os próprios reflexos', tipo: 'defesa', custo: 0, efeito: 'ele se jogou para o lado no último instante', estado: 'reserva' }, percepcao: { nome: 'a atenção de sempre', tipo: 'percepcao', custo: 2, efeito: 'ele reparou em cada detalhe ao redor, devagar, como quem aprende a ler de novo', estado: 'reserva' } };
 function tecnicasDoViajante(v) { const ok = v.habilidades.filter((t) => t.funciona); for (const tp of ['defesa', 'percepcao']) if (!ok.some((t) => t.tipo === tp)) ok.push(RESERVA_VIAJANTE[tp]); if (!ok.some((t) => t.tipo === 'ataque')) ok.push({ nome: 'os punhos', tipo: 'ataque', custo: 0, efeito: 'ele bateu com tudo o que tinha', estado: 'reserva' }); return ok; }
 // termos do piloto que dizem respeito ao protagonista e aos poderes dele seguem o universo de origem do viajante
-const TERMOS_DO_PROTAGONISTA = ['Satoru Gojo', 'Gojo', 'Satoru', 'Infinito', 'Azul', 'Vermelho', 'Seis Olhos'];
-function termosComViajante(U, v) { const t = { ...(U.termos || {}) }; const o = UNIVERSOS[v.origem.id]?.termos || {}; for (const k of TERMOS_DO_PROTAGONISTA) { if (o[k]) t[k] = o[k]; else delete t[k]; } if (!o.Gojo && v.identidade.nome !== 'Gojo') { t.Gojo = { t: v.identidade.nome }; for (const k of ['mansão do clã Gojo', 'clã Gojo', 'herdeiro dos Gojo', 'dos Gojo', 'os Gojo', 'um Gojo']) t[k] ||= { t: k }; } return t; }
+function termosComViajante(U, v) { const t = { ...(U.termos || {}) }; const o = UNIVERSOS[v.origem.id]?.termos || {}; for (const k of TERMOS_DO_PROTAGONISTA) { if (o[k]) t[k] = o[k]; else delete t[k]; } if (!o[PROTAGONISTA_PILOTO] && v.identidade.nome !== PROTAGONISTA_PILOTO) { t[PROTAGONISTA_PILOTO] = { t: v.identidade.nome }; for (const k of TERMOS_DA_FAMILIA) t[k] ||= { t: k }; } return t; }
 export function escreverObra(opcoes = {}) { const it = gerarObra(opcoes); let r; while (!(r = it.next()).done); return r.value; }
 /** Mesma obra, capítulo a capítulo (para a interface não travar): for (const cap of gerarObra(op)) … */
 export function* gerarObra(opcoes = {}) {
   opcoes = { ...opcoes };
-  const U0 = opcoes.pacote ? carregarPacote(opcoes.pacote) : UNIVERSOS[opcoes.universo || 'jujutsu'];
+  const U0 = opcoes.pacote ? carregarPacote(opcoes.pacote) : UNIVERSOS[opcoes.universo || UNIVERSO_PADRAO];
   if (!U0) throw new Error(`universo desconhecido: "${opcoes.universo}". Disponíveis: ${Object.keys(UNIVERSOS).join(', ')} (ou passe opcoes.pacote)`);
   if (U0.enredo === 'generico') { if (opcoes.retomar || opcoes.checkpointACada) throw new Error('enredo genérico: checkpoint e retomada ainda não existem (refaça a obra, é barato)'); return yield* gerarObraGenerica(opcoes, U0); } // v4.45 · BUG-024
   // v4.0 · multiverso: um viajante (adaptarViajante) assume o papel de protagonista levando identidade e poderes adaptados
@@ -330,7 +318,7 @@ export function* gerarObra(opcoes = {}) {
   const alvoPalavras = Math.max(1000, Math.min(12000, Number(opcoes.palavras) || 5000));
   const INT_CENA = { atual: null }; // v4.40 · P06-B-02: intenção da cena em curso (vai para as ações que a prosa faz acontecer)
   const RASTRO = new Map(); // v4.29 · P15-F-01: capítulo → { arco, título, cenas, decisão }
-  const plano = JSON.parse(JSON.stringify(opcoes.plano || U.plano || PILOTO_JUJUTSU));
+  const plano = JSON.parse(JSON.stringify(opcoes.plano || U.plano || PLANO_PILOTO));
   const NIVEL_CANONE = opcoes.fidelidadeCanonica ?? 0.5; const CANONE_PLANO = aplicarCanoneAoPlano(plano, U.eventosCanonicos, NIVEL_CANONE); // v4.0 · seção 63
   // v6 · BUG-016: sem teto arbitrário de 1.000; número inteiro, finito, de 1 a 10 milhões (obras longas pedem limites de memória)
   if (opcoes.capitulos != null && !(Number.isInteger(Number(opcoes.capitulos)) && Number(opcoes.capitulos) >= 1 && Number(opcoes.capitulos) <= 1e7)) throw new Error(`capítulos inválido: ${opcoes.capitulos} (inteiro de 1 a 10.000.000)`);
@@ -579,7 +567,7 @@ export function* gerarObra(opcoes = {}) {
     return T;
   };
   const SEGREDOS = [{ texto: 'o mandante era o ancião Kiyoshi', revelado: () => !!NI.misterios.find((m) => m.id === 'mandante')?.revelacaoFinal }];
-  const RE_NOMES = new RegExp('^(' + [...new Set(['Gojo', 'Yaga', 'Shoko', 'Megumi', 'Geto', 'Toji', 'Kiyoshi', 'Satoru', 'O Infinito', 'O Azul', 'Os Seis', ...U.elenco.flatMap((x) => [x.nome, ...(x.apelidos || []).filter((a) => /^\p{Lu}/u.test(a))]), ...Object.values(U.tecnicas).flat().map((t) => t.nome.charAt(0).toUpperCase() + t.nome.slice(1))])].map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'u');
+  const RE_NOMES = new RegExp('^(' + [...new Set([...NOMES_PILOTO, ...U.elenco.flatMap((x) => [x.nome, ...(x.apelidos || []).filter((a) => /^\p{Lu}/u.test(a))]), ...Object.values(U.tecnicas).flat().map((t) => t.nome.charAt(0).toUpperCase() + t.nome.slice(1))])].map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'u');
   // v4.0 · aprendizado por feedback: correções, construções rejeitadas e famílias mal avaliadas (com evidência humana)
   const APR = opcoes.aprendizado ? criarAplicador(opcoes.aprendizado, { rnd: RNG('aprendizado'), nomes: U.elenco.flatMap((x) => [x.nome, ...(x.apelidos || [])].join(' ').split(/\s+/)).filter((w) => /^\p{Lu}/u.test(w)) }) : null;
   // v4.0 · conteúdo novo: o figurante que volta ganha nome do estilo do universo (conferido contra palavras já usadas)
@@ -628,7 +616,7 @@ export function* gerarObra(opcoes = {}) {
   /** F3: exposição de um personagem (só o que a ficha tem; uma vez na obra). */
   const exposicaoDe = (id) => {
     const p = P[id]; const pf = MOT.perfil?.(id);
-    // C5: narrador limitado não conta o que o focalizador não sabe — só o que se vê, ou o que Gojo já sabe
+    // C5: narrador limitado não conta o que o focalizador não sabe — só o que se vê, ou o que o protagonista já sabe
     if (NARRADOR === 'limitado' && p.gerado) { cont.exposicoesFocalizadas++; return escolher([`${p.nome} tinha o jeito de quem carregava alguma coisa antiga; ${P.G.nome} não sabia o quê.`, `Havia em ${p.nome} um cansaço que não combinava com a idade; de onde vinha, ninguém tinha contado.`], 'expFoc'); }
     if (NARRADOR === 'limitado' && !p.gerado && p.metas?.length) { cont.exposicoesFocalizadas++; const tr = (p.tracos || []).slice(0, 2).map((t) => fem(t, p.genero)); return escolher([`${P.G.nome} conhecia ${p.nome} o bastante para saber: ${tr.join(' e ') || 'difícil de ler'}, e com um objetivo que não escondia — ${p.metas[0]}.`, `Pelo que ${P.G.nome} já tinha visto, ${p.nome} era ${tr.join(' e ') || 'difícil de ler'}; e queria, acima de tudo, ${p.metas[0]}.`], 'expFocP'); }
     if (p.gerado && pf?.ferida) return escolher([`${p.nome} carregava uma história que não contava a ninguém: ${pf.ferida}.`, `Pouca gente sabia de onde vinha ${p.nome}; ${p.genero === 'f' ? 'ela' : 'ele'} ${pf.ferida.replace(/^foi /, 'tinha sido ')}, e isso ainda pesava.`], 'expG');
@@ -1097,7 +1085,7 @@ export function* gerarObra(opcoes = {}) {
       if (longa() && composta(G.pensar(s, TEMA_PROP2[tema] || tema, pparte()), rnd() < 0.5 ? G.agir('ele', local.amb, pparte()) : G.descrever(local.amb, pparte()), 'interior', 'G', muitoLonga() ? G.descrever(local.amb, pparte()) : null, { gatilho: gat || undefined })) return true;
       return frase(G.pensar(s, TEMA_PROP2[tema] || tema, pctx()), { tipo: 'interior', quem: 'G', gatilho: gat || undefined });
     });
-    // I5: uma revelação feita a Gojo deixa reação (muda o que ele sente ou como vê quem falou)
+    // I5: uma revelação feita ao protagonista deixa reação (muda o que ele sente ou como vê quem falou)
     // v2.6 · 41: par adjacente — pergunta feita a alguém presente recebe resposta, recusa ou desvio na hora
     const responderPergunta = (de, para) => {
       cont.perguntas = (cont.perguntas || 0) + 1;
@@ -1246,7 +1234,7 @@ export function* gerarObra(opcoes = {}) {
           } else {
             acao('G');
           }
-          // resposta de Gojo: técnica com efeito no lugar
+          // resposta do protagonista: técnica com efeito no lugar
           const tg = escolher(tecG.slice(1), 'tgc');
           if (P.G.energia >= custoTecnica('G', tg)) {
             const alvos = G.nomesDe(local.amb, ['fixo', 'nat', 'peq']);
@@ -1607,7 +1595,7 @@ export function* gerarObra(opcoes = {}) {
     const x = NUC.exportar(); const C = NUC.consultas; const Es = NUC.estado;
     const fato0 = Object.keys(Es.saber)[0]; const obj0 = Object.keys(Es.posse)[0];
     const ultCons = [...NUC.eventos].reverse().find((ev) => ev.tipo === 'consequencia');
-    x.exemplos = { quemSabe: fato0 ? C.quemSabe(fato0.slice(0, 30)) : [], objetosComDono: Object.keys(Es.posse).slice(0, 6).map((id) => C.quemPossui(NUC.entidadePorId?.(id)?.nome || '')[0]).filter(Boolean), objetivosAtivosDeGojo: C.objetivosAtivos(NUC.pers('G')), porQueUltimaConsequencia: ultCons ? C.porQue(ultCons.id) : [], promessasPendentes: C.promessasPendentes(), ondeEstavaGojoNoCap1: C.ondeEstava(P.G.nome, 1) };
+    x.exemplos = { quemSabe: fato0 ? C.quemSabe(fato0.slice(0, 30)) : [], objetosComDono: Object.keys(Es.posse).slice(0, 6).map((id) => C.quemPossui(NUC.entidadePorId?.(id)?.nome || '')[0]).filter(Boolean), objetivosAtivosDoProtagonista: C.objetivosAtivos(NUC.pers('G')), porQueUltimaConsequencia: ultCons ? C.porQue(ultCons.id) : [], promessasPendentes: C.promessasPendentes(), ondeEstavaOProtagonistaNoCap1: C.ondeEstava(P.G.nome, 1) };
     x.frasesComEvento = capitulos.reduce((n, cp) => n + (cp.compacto ? cp.frasesComEvento : cp.frases.filter((f) => f.evento).length), 0);
     return x;
   })();

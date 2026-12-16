@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-16 · v4.46.0 · Especificação mestra v6, incremento 46 (núcleo sem os nomes do piloto)
+
+Arrumação de bastidor: os nomes próprios da história de teste (o protagonista, a família dele, o plano de capítulos) saíram do coração do motor e foram para um arquivo só do piloto. O motor agora pode ser lido sem esbarrar no universo de teste, e um teste garante que esses nomes não voltam. Nenhuma frase da obra mudou.
+
 ## 2026-12-15 · v4.45.0 · Especificação mestra v6, incremento 45 (universo sem o piloto)
 
 Um universo novo já não precisa copiar a estrutura da história de teste. Antes, todo pacote tinha de declarar os sete papéis do piloto (protagonista, mentor, dois aliados, dois antagonistas e um figurante) e os mesmos tipos de lugar. Agora existe um enredo genérico: basta uma protagonista, alguns lugares e, se quiser, objetos com pistas. O motor monta a história por funções de cena, como apresentar, investigar, revelar, confrontar e resolver, e cada frase continua amarrada a um acontecimento real. A prosa desse modo ainda é simples, bem abaixo da do piloto. A obra do piloto não mudou.

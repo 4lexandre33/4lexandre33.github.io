@@ -108,7 +108,7 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-105 | OPERADORES DE CRIATIVIDADE | P12-B | pendente | não | — |
 | REQ-SEC-106 | GERAÇÃO DE CONCEITOS NOVOS | P12-C | pendente | não | — |
 | REQ-SEC-107 | EXPLORAÇÃO PROBABILÍSTICA CONTROLADA | P12-D | pendente | não | — |
-| REQ-SEC-108 | ELIMINAÇÃO DA DEPENDÊNCIA DO PILOTO | P13-A | pendente | não | — |
+| REQ-SEC-108 | ELIMINAÇÃO DA DEPENDÊNCIA DO PILOTO | P13-A | concluida | sim | tests/integracao/sem-piloto.test.js › enredo genérico sem nomes do piloto no núcleo |
 | REQ-SEC-109 | PACOTES INDEPENDENTES | P13-B | pendente | não | — |
 | REQ-SEC-110 | GERAÇÃO A PARTIR DE INFORMAÇÕES PRÉ-ESTABELECIDAS | P13-C | pendente | não | — |
 | REQ-SEC-111 | MULTIVERSO COMPLETO | P13-D, P16-G | pendente, pendente | não | — |

@@ -1,11 +1,11 @@
 {
- "gerado": "2026-12-16T00:45:32.180Z",
+ "gerado": "2026-12-16T08:42:00.342Z",
  "totais": {
-  "modulos": 100,
-  "linhas": 21799,
-  "kb": 1872,
-  "obraKB": 225,
-  "naGeracao": 55,
+  "modulos": 101,
+  "linhas": 21824,
+  "kb": 1874,
+  "obraKB": 223.2,
+  "naGeracao": 56,
   "foraDaGeracao": [
    "analiseobra.js",
    "armazenamento.js",
@@ -679,10 +679,11 @@
    "exposto": true
   },
   "enredo.js": {
-   "linhas": 374,
-   "kb": 37.3,
+   "linhas": 375,
+   "kb": 37.4,
    "exportacoes": 2,
    "imports": [
+    "piloto.js",
     "objetivos.js",
     "serializacao.js",
     "serializacao.js"
@@ -693,7 +694,7 @@
     "obra.js",
     "obra.js"
    ],
-   "responsabilidade": "Motor narrativo — v1.8 · Enredo por objetivos (piloto Jujutsu).",
+   "responsabilidade": "Motor narrativo — v1.8 · Enredo por objetivos (esqueleto do piloto; termos canônicos em piloto.js).",
    "mencoesTeste": 0,
    "naGeracao": true,
    "exposto": true
@@ -895,8 +896,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 794,
-   "kb": 44.6,
+   "linhas": 795,
+   "kb": 44.7,
    "exportacoes": 9,
    "imports": [
     "intencoes.js",
@@ -926,6 +927,7 @@
     "correferencia.js",
     "correferencia.js",
     "obra.js",
+    "piloto.js",
     "universos.js",
     "continuidade.js",
     "estrutura.js",
@@ -1345,9 +1347,9 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 1677,
-   "kb": 225,
-   "exportacoes": 6,
+   "linhas": 1665,
+   "kb": 223.2,
+   "exportacoes": 5,
    "imports": [
     "escritor.js",
     "serializacao.js",
@@ -1358,6 +1360,7 @@
     "universos.js",
     "pacotes.js",
     "enredo-generico.js",
+    "piloto.js",
     "aprendizado.js",
     "limites.js",
     "memoria.js",
@@ -1475,6 +1478,21 @@
    "responsabilidade": "Identificação de personagens.",
    "mencoesTeste": 1,
    "naGeracao": false,
+   "exposto": true
+  },
+  "piloto.js": {
+   "linhas": 35,
+   "kb": 3.4,
+   "exportacoes": 7,
+   "imports": [],
+   "importadoPor": [
+    "enredo.js",
+    "index.js",
+    "obra.js"
+   ],
+   "responsabilidade": "Motor narrativo — v4.46 · P13-A-02: o esqueleto do piloto, isolado do núcleo.",
+   "mencoesTeste": 0,
+   "naGeracao": true,
    "exposto": true
   },
   "planejador.js": {

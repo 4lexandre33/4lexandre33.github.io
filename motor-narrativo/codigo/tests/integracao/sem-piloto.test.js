@@ -1,6 +1,7 @@
 // v4.45 · P13-A-01 / BUG-024: universo sem nada do piloto — elenco livre e enredo genérico por funções de cena
 import { describe, it, expect } from 'vitest';
 import * as M from '../../engine/src/index.js';
+import { readFileSync } from 'node:fs';
 
 // pacote inventado para o teste: duas protagonistas, um antagonista, um aliado, nenhum mentor; sem poderes nem vocabulário
 const pacote = () => ({
@@ -44,4 +45,17 @@ describe('P13-A', () => {
     expect(M.escreverObra({ pacote: pacote(), capitulos: 4, semente: 'livre', palavras: 600 }).capitulos.map((c) => c.texto).join('\n')).toBe(texto);
     expect(() => M.escreverObra({ pacote: pacote(), capitulos: 2, retomar: {} })).toThrow(/checkpoint e retomada/);
   });
+
+  it('enredo genérico sem nomes do piloto no núcleo', () => {
+    // v4.46 · P13-A-02: os termos canônicos do piloto moram em piloto.js (e no pacote jujutsu); o núcleo não os escreve
+    const src = (f) => readFileSync(new URL(`../../engine/src/${f}`, import.meta.url), 'utf8');
+    for (const f of ['enredo.js', 'obra.js', 'enredo-generico.js', 'cenas.js', 'nucleo.js', 'pacotes.js']) expect(src(f), f).not.toMatch(/gojo|jujutsu|satoru/i);
+    expect(src('piloto.js')).toMatch(/PROTAGONISTA_PILOTO = 'Gojo'/);
+    // a obra genérica não tem nenhuma entidade do piloto no núcleo
+    const o = M.escreverObra({ pacote: pacote(), capitulos: 2, semente: 'sem-nomes', palavras: 500 }); const N = o.nucleoAPI;
+    const nomes = [...o.elenco.map((e) => e.nome), ...o.capitulos.flatMap((c) => c.frases.flatMap((f) => (f.ev || []).map((id) => JSON.stringify(N.eventoPorId(id)))))].join(' '); for (const t of [...M.NOMES_PILOTO, 'jujutsu']) expect(nomes).not.toContain(t.replace(/^O[s]? /, ''));
+    // e o piloto continua falando a sua língua, agora vinda de piloto.js
+    expect(M.UNIVERSO_PADRAO).toBe('jujutsu'); expect(M.PILOTO_JUJUTSU).toBe(M.PLANO_PILOTO);
+    expect(M.escreverObra({ capitulos: 1, semente: 'piloto-nomes', palavras: 600 }).capitulos[0].texto).toMatch(/Gojo/);
+  }, 120000);
 });

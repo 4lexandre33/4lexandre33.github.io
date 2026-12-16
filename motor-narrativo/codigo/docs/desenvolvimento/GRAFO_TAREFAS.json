@@ -4081,8 +4081,14 @@
    "estimativaComplexidade": 2
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/sem-piloto.test.js › enredo genérico sem nomes do piloto no núcleo",
+     "data": "2026-12-16"
+    }
+   ],
    "id": "P13-A",
    "fase": "P13",
    "titulo": "Eliminar dependência do piloto",
@@ -4125,7 +4131,10 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 11
+   "estimativaComplexidade": 11,
+   "notas": [
+    "v4.46: BUG-024, P13-A-01 e P13-A-02 concluídas — universo sem o piloto (enredo genérico, elenco livre) e núcleo sem os nomes canônicos do piloto."
+   ]
   },
   {
    "estado": "pendente",
@@ -15276,8 +15285,14 @@
    ]
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/sem-piloto.test.js › enredo genérico sem nomes do piloto no núcleo",
+     "data": "2026-12-16"
+    }
+   ],
    "id": "P13-A-02",
    "fase": "P13",
    "titulo": "enredo genérico sem nomes do piloto no núcleo",
@@ -15311,7 +15326,10 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 4
+   "estimativaComplexidade": 4,
+   "notas": [
+    "v4.46: termos canônicos do piloto (Gojo, família, termos do protagonista, nomes no início de frase, plano de capítulos, universo padrão) movidos para engine/src/piloto.js; enredo.js, obra.js, enredo-generico.js, cenas.js, nucleo.js e pacotes.js sem gojo/jujutsu/satoru (o teste lê os arquivos). Texto do piloto idêntico (hash de9b19f6…). Restam no enredo.js outros nomes do elenco do piloto (Geto, Toji, Megumi…) como chaves de condição do arco: saem com a P13-B."
+   ]
   },
   {
    "estado": "pendente",

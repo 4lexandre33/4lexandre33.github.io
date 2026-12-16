@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      4.45.0
+// @version      4.46.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -851,7 +851,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.45.0";
+  var VERSAO = "4.46.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -8253,6 +8253,11 @@ N11.extincao 0.5: sumir desaparecer
   }
   var VERBOS_MUNDO = OPERADORES.filter((o) => o.mundo).map((o) => [new RegExp(`^(${o.mundo.verbos.join("|")})`), o]);
 
+  // engine/src/piloto.js
+  var PROTAGONISTA_PILOTO = "Gojo";
+  var FAMILIA_PILOTO = "Gojo";
+  var TERMOS_DA_FAMILIA = [`mansão do clã ${FAMILIA_PILOTO}`, `clã ${FAMILIA_PILOTO}`, `herdeiro dos ${FAMILIA_PILOTO}`, `dos ${FAMILIA_PILOTO}`, `os ${FAMILIA_PILOTO}`, `um ${FAMILIA_PILOTO}`];
+
   // engine/src/catalogos/vocab.js
   var L2 = (s) => s.trim().split(/\s*;\s*/).filter(Boolean).map((x) => {
     const [w, g, n] = x.split("|");
@@ -9154,7 +9159,7 @@ N11.extincao 0.5: sumir desaparecer
       for (const id of Object.keys(realizacoes)) if (!OPERADORES.some((g) => g.id === id) && !operadores.some((o) => o.id === id)) err("acoes.json", `realizacoes.${id}`, `operador desconhecido: ${id}`);
     }
     const m = p.manifesto || {};
-    if (!/^[a-z0-9-]{2,40}$/.test(m.id || "")) err("manifesto.json", "id", 'id obrigatório: letras minúsculas, números e hífen (ex.: "jujutsu")');
+    if (!/^[a-z0-9-]{2,40}$/.test(m.id || "")) err("manifesto.json", "id", 'id obrigatório: letras minúsculas, números e hífen (ex.: "ilhas-de-sal")');
     if (!ehTexto(m.nome)) err("manifesto.json", "nome", "nome obrigatório (como o universo aparece para o leitor)");
     if (!/^\d+\.\d+\.\d+$/.test(m.versao || "")) err("manifesto.json", "versao", "versão no formato 1.0.0");
     if (m.formato !== VERSAO_FORMATO_PACOTE) err("manifesto.json", "formato", `formato de pacote esperado: ${VERSAO_FORMATO_PACOTE}`);
@@ -9290,6 +9295,57 @@ N11.extincao 0.5: sumir desaparecer
 
   // engine/src/obra.js
   var VAZIAS22 = new Set("a o as os um uma uns umas de da do das dos em na no nas nos por pela pelo para com sem e ou mas que se como quando onde porque já não nem mais muito tão também só ainda então ele ela eles elas seu sua dele dela isso isto aquilo esse essa este esta aquele aquela era foi ser estava tinha havia é são ao aos à às num numa".split(" "));
+  var INTERIOR = {
+    despertar: [
+      "Na vida anterior, {S} nunca tinha acordado num quarto tão grande.",
+      "{S} olhou para as próprias mãos pequenas e precisou de um minuto inteiro para aceitar que eram dele.",
+      "As lembranças de outra vida voltavam em pedaços: um apartamento apertado, uma tela acesa de madrugada.",
+      "{S} sabia o nome daquele corpo antes de alguém dizê-lo em voz alta.",
+      "Era estranho ter cinco anos de idade e trinta anos de memória."
+    ],
+    meta: [
+      "{S} conhecia aquele mundo de outro jeito: das páginas que tinha lido na vida anterior.",
+      "Se a história seguisse o caminho que ele lembrava, muita gente morreria antes do tempo.",
+      "{S} anotou mentalmente o que sabia do futuro e o que já tinha mudado.",
+      "Cada escolha dele afastava um pouco mais aquele mundo do que estava escrito.",
+      "O que ele sabia do futuro era uma vantagem — até o dia em que deixasse de valer."
+    ],
+    identidade: [
+      `Ninguém podia saber que o herdeiro dos ${FAMILIA_PILOTO} tinha outra alma.`,
+      `{S} sorria do jeito que o ${PROTAGONISTA_PILOTO} sorriria, mas pensava do jeito que ele mesmo pensava.`,
+      "Às vezes, o corpo reagia antes da cabeça, como se lembrasse de coisas que ele nunca tinha vivido.",
+      "{S} se perguntou quanto daquele menino ainda existia ali dentro."
+    ],
+    poder: [
+      "Os Seis Olhos não davam descanso: cada fio de energia ao redor pedia atenção.",
+      "{S} sentia a energia correndo sob a pele como água num cano estreito demais.",
+      "Usar o Infinito exigia contas que a cabeça de uma criança mal conseguia fazer.",
+      "Quanto mais ele via, mais pesada ficava a cabeça."
+    ],
+    medo: [
+      "{S} sabia que havia gente disposta a pagar muito pela cabeça dele.",
+      "Ser o mais forte não queria dizer ser invencível — não ainda.",
+      "O medo veio baixo, quase educado, e se instalou no peito de {S}."
+    ],
+    determinacao: [
+      "Se aquele mundo ia ter um imperador, seria alguém que soubesse o preço de cada escolha.",
+      "{S} decidiu que não seria peça no jogo de ninguém.",
+      "Um dia, ele iria além daquele mundo. Primeiro, precisava sobreviver a ele.",
+      "{S} prometeu a si mesmo que ninguém que confiasse nele seria deixado para trás."
+    ]
+  };
+  var MENTE2 = {
+    aberturas: ["", "", "", "", "", "Por um instante,", "Naquele momento,", "Quase sem querer,", "Antes de dormir,", "Pela décima vez,", "Sem querer,", "Mais uma vez,", "No fundo,", "Em silêncio,", "Enquanto isso,", "Por algum motivo,", "De novo,"],
+    verbos: ["ficou remoendo", "deixou a mente voltar para", "repassou na cabeça", "pesou mais uma vez", "teve medo de esquecer", "guardou para si", "pensou em", "lembrou de", "voltou a pensar em", "não conseguia esquecer", "tentou não pensar em", "se pegou pensando em", "comparou tudo com", "fez as contas sobre"],
+    objetos: {
+      despertar: ["a vida que tinha deixado para trás", "o apartamento apertado da outra vida", "o barulho do trânsito que não existia mais", "o próprio nome antigo, que ninguém ali conhecia", "a última noite antes de acordar naquele corpo", "as mãos pequenas demais para as lembranças que carregavam", "o rosto que via no espelho e ainda não reconhecia", "o cheiro de café que nunca mais sentiria igual"],
+      meta: ["o futuro que conhecia das páginas", "as mortes que ainda podiam ser evitadas", "o dia em que a história começaria de verdade", "os nomes que ainda iam aparecer", "cada desvio que já tinha causado", "o que mudaria se ele falasse demais", "a ordem dos acontecimentos que lembrava", "quem ainda nem tinha nascido naquele mundo"],
+      identidade: ["o menino que existia antes dele", `o jeito certo de sorrir como um ${FAMILIA_PILOTO}`, "as perguntas que os anciãos faziam baixo", "o segredo que não podia contar a ninguém", "o quanto já se parecia com aquele corpo", "a voz que às vezes saía mais infantil do que queria", "os hábitos que o corpo trazia sem pedir licença"],
+      poder: ["o peso dos Seis Olhos atrás da testa", "a energia que corria rápido demais", "a matemática do Infinito", "o limite que ainda não conhecia", "o cansaço que vinha depois de cada técnica", "a distância entre ver e controlar", "o que faria quando fosse adulto"],
+      medo: ["os assassinos que o clã mencionava aos sussurros", "o preço que tinham posto na cabeça dele", "o que aconteceria se falhasse uma vez só", "os olhos que o seguiam pelos corredores", "as sombras que pareciam se mexer à noite"],
+      determinacao: ["o império que ainda não tinha nome", "as pessoas que queria proteger", "o mundo além daquele mundo", "o dia em que ninguém mandaria nele", "o tipo de líder que não queria ser", "a promessa que tinha feito a si mesmo"]
+    }
+  };
 
   // engine/src/leitorseres.js
   var ADJS = /* @__PURE__ */ new Set();

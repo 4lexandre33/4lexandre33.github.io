@@ -1,5 +1,5 @@
 /**
- * Motor narrativo — v1.8 · Enredo por objetivos (piloto Jujutsu).
+ * Motor narrativo — v1.8 · Enredo por objetivos (esqueleto do piloto; termos canônicos em piloto.js).
  *
  * Liga o simulador ao modelo de objetivos (objetivos.js):
  *  - objetivo longo (o que ele QUER) e necessidade interna (o que ele PRECISA);
@@ -11,6 +11,7 @@
  *  - diretor: o próximo arco sai do objetivo mais urgente.
  * Todo texto aqui foi escrito para o motor.
  */
+import { PROTAGONISTA_PILOTO, FAMILIA_PILOTO } from './piloto.js';
 import { Objetivos, narrarTransicao, FINAIS } from './objetivos.js';
 import { fabricar } from './serializacao.js';
 import { exporEstado, escalarRng } from './serializacao.js';
@@ -63,9 +64,9 @@ export function criarEnredo(P, rnd, escolher, opcoes = {}) {
   const criar = (o, cap, causa) => { const g = O.criar(o, cap, causa); transicoes.push(O.log[O.log.length - 1]); return g; };
 
   // ── objetivos fixos dos antagonistas e a necessidade do protagonista (nascem no capítulo 1, sem narração)
-  O.criar({ chave: 'contrato', dono: 'A2', escala: 'medio', tipo: 'ameaca', descricao: 'cumprir o contrato e matar o herdeiro dos Gojo', condicao: cf('nunca'), impossivel: cf('expostoOuTojiFora'), prioridade: 8, valor: 9 }, 1, 'contrato aceito antes da história');
+  O.criar({ chave: 'contrato', dono: 'A2', escala: 'medio', tipo: 'ameaca', descricao: `cumprir o contrato e matar o herdeiro dos ${FAMILIA_PILOTO}`, condicao: cf('nunca'), impossivel: cf('expostoOuTojiFora'), prioridade: 8, valor: 9 }, 1, 'contrato aceito antes da história');
   O.criar({ chave: 'controlarHerdeiro', dono: 'X', escala: 'longo', descricao: 'controlar o herdeiro e, com ele, o clã', condicao: cf('imposicoes', 10), impossivel: cf('verdade', 'exposto'), prioridade: 7, valor: 9 }, 1, 'ambição antiga');
-  O.criar({ chave: 'recrutar', dono: 'A', escala: 'longo', descricao: 'trazer Gojo para o lado dele', condicao: cf('nunca'), impossivel: cf('getoRompeu'), prioridade: 6, valor: 8, checarAutor: false }, 1, 'plano próprio');
+  O.criar({ chave: 'recrutar', dono: 'A', escala: 'longo', descricao: `trazer ${PROTAGONISTA_PILOTO} para o lado dele`, condicao: cf('nunca'), impossivel: cf('getoRompeu'), prioridade: 6, valor: 8, checarAutor: false }, 1, 'plano próprio');
   const necessidade = O.criar({ chave: 'confiar', dono: 'G', escala: 'longo', tipo: 'necessidade', descricao: 'aprender a confiar em alguém de novo', condicao: cf('confiar'), prioridade: 4, valor: 10 }, 1, 'falha interna: na outra vida, ninguém o esperava em casa');
 
   const ALVO_TEC = 8;
@@ -205,7 +206,7 @@ export function criarEnredo(P, rnd, escolher, opcoes = {}) {
       case 'proposta': {
         m.geto.propostas++;
         const gg = O.porChave('recrutar');
-        if (gg) O.tentativa(gg, 'nao', cap, 2, 'Gojo recusou');
+        if (gg) O.tentativa(gg, 'nao', cap, 2, `${PROTAGONISTA_PILOTO} recusou`);
         res = m.geto.propostas >= 3 ? 'naoEPior' : sorteio(0.5, 0.3, 0.2);
         if (res === 'naoEPior') { m.geto.rompeu = true; muda('A', 'G', 'rivalidade', 4); muda('G', 'A', 'afeto', -3); T.push('Na terceira recusa, Geto parou de sorrir. Disse que o caminho deles se separava ali — e foi embora sem olhar para trás.'); }
         else if (res === 'sim') T.push('Geto aceitou a recusa com um sorriso calmo e disse que a porta continuaria aberta.');

@@ -524,6 +524,7 @@ var MotorNarrativo = (() => {
     NIVEIS_HTN: () => NIVEIS_HTN,
     NOMES_DIMENSAO: () => NOMES_DIMENSAO,
     NOMES_FORMAS: () => NOMES_FORMAS,
+    NOMES_PILOTO: () => NOMES_PILOTO,
     NOMES_REL: () => NOMES_REL,
     OBSTACULOS: () => OBSTACULOS2,
     ONTOLOGIA: () => ONTOLOGIA,
@@ -546,8 +547,9 @@ var MotorNarrativo = (() => {
     PESOS_LEMBRANCA: () => PESOS_LEMBRANCA,
     PESOS_RELEVANCIA: () => PESOS_RELEVANCIA,
     PESO_POSTO: () => PESO_POSTO,
-    PILOTO_JUJUTSU: () => PILOTO_JUJUTSU,
+    PILOTO_JUJUTSU: () => PLANO_PILOTO,
     PLANOS: () => PLANOS,
+    PLANO_PILOTO: () => PLANO_PILOTO,
     PRECEDE: () => PRECEDE,
     PRECEDENCIA: () => PRECEDENCIA,
     PRIMITIVAS: () => PRIMITIVAS,
@@ -580,6 +582,7 @@ var MotorNarrativo = (() => {
     TRACOS_PSIQUE: () => TRACOS_PSIQUE,
     TRANSFORMA: () => TRANSFORMA,
     UNIVERSOS: () => UNIVERSOS,
+    UNIVERSO_PADRAO: () => UNIVERSO_PADRAO,
     VALIDACAO_CALIBRACAO: () => VALIDACAO,
     VERSAO: () => VERSAO,
     VERSAO_CALIBRACAO: () => VERSAO_CALIBRACAO,
@@ -3175,7 +3178,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.45.0";
+  var VERSAO = "4.46.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -14648,6 +14651,28 @@ N11.extincao 0.5: sumir desaparecer
     PISTAS: () => PISTAS,
     criarEnredo: () => criarEnredo
   });
+
+  // engine/src/piloto.js
+  var UNIVERSO_PADRAO = "jujutsu";
+  var PROTAGONISTA_PILOTO = "Gojo";
+  var FAMILIA_PILOTO = "Gojo";
+  var TERMOS_DO_PROTAGONISTA = ["Satoru Gojo", "Gojo", "Satoru", "Infinito", "Azul", "Vermelho", "Seis Olhos"];
+  var TERMOS_DA_FAMILIA = [`mansão do clã ${FAMILIA_PILOTO}`, `clã ${FAMILIA_PILOTO}`, `herdeiro dos ${FAMILIA_PILOTO}`, `dos ${FAMILIA_PILOTO}`, `os ${FAMILIA_PILOTO}`, `um ${FAMILIA_PILOTO}`];
+  var NOMES_PILOTO = ["Gojo", "Yaga", "Shoko", "Megumi", "Geto", "Toji", "Kiyoshi", "Satoru", "O Infinito", "O Azul", "Os Seis"];
+  var PLANO_PILOTO = [
+    { titulo: "O menino que acordou duas vezes", central: "despertar", cenas: ["interior", "conversa", "percepcao", "pausa", "politica", "interior", "conversa", "investigacao", "interior"] },
+    { titulo: "Seis Olhos", central: "percepcao", cenas: ["conversa", "percepcao", "treino", "interior", "pausa", "investigacao", "percepcao", "conversa", "interior"] },
+    { titulo: "A distância que não acaba", central: "treino", cenas: ["viagem", "treino", "conversa", "treino", "pausa", "treino", "interior", "conversa", "treino"] },
+    { titulo: "A primeira maldição", central: "luta", contra: "inimigo", cenas: ["investigacao", "viagem", "investigacao", "luta", "cura", "conversa", "interior", "pausa", "interior"] },
+    { titulo: "O conselho dos anciãos", central: "politica", cenas: ["politica", "interior", "conversa", "politica", "pausa", "segredo", "interior", "conversa", "politica"] },
+    { titulo: "Sombras novas", central: "alianca", com: "B2", cenas: ["viagem", "conversa", "investigacao", "conversa", "treino", "pausa", "conversa", "interior", "alianca"] },
+    { titulo: "O contrato", central: "ameaca", contra: "A2", cenas: ["politica", "investigacao", "ameaca", "interior", "treino", "conversa", "pausa", "investigacao", "ameaca"] },
+    { titulo: "O homem sem energia", central: "luta", contra: "A2", cenas: ["viagem", "investigacao", "luta", "interior", "luta", "cura", "interior", "conversa", "interior"] },
+    { titulo: "Depois da queda", central: "cura", cenas: ["cura", "interior", "conversa", "pausa", "treino", "conversa", "interior", "treino", "conversa"] },
+    { titulo: "A proposta do monge", central: "proposta", contra: "A", cenas: ["viagem", "conversa", "proposta", "interior", "conversa", "pausa", "interior", "decisao", "portal"] }
+  ];
+
+  // engine/src/enredo.js
   var NUM = ["zero", "uma", "duas", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez", "onze", "doze"];
   var PISTAS = [
     ["uma marca de mão queimada na pedra do templo", "alguém sem energia amaldiçoada esteve ali, e isso só um homem conseguia"],
@@ -14717,9 +14742,9 @@ N11.extincao 0.5: sumir desaparecer
       transicoes.push(O3.log[O3.log.length - 1]);
       return g;
     };
-    O3.criar({ chave: "contrato", dono: "A2", escala: "medio", tipo: "ameaca", descricao: "cumprir o contrato e matar o herdeiro dos Gojo", condicao: cf("nunca"), impossivel: cf("expostoOuTojiFora"), prioridade: 8, valor: 9 }, 1, "contrato aceito antes da história");
+    O3.criar({ chave: "contrato", dono: "A2", escala: "medio", tipo: "ameaca", descricao: `cumprir o contrato e matar o herdeiro dos ${FAMILIA_PILOTO}`, condicao: cf("nunca"), impossivel: cf("expostoOuTojiFora"), prioridade: 8, valor: 9 }, 1, "contrato aceito antes da história");
     O3.criar({ chave: "controlarHerdeiro", dono: "X", escala: "longo", descricao: "controlar o herdeiro e, com ele, o clã", condicao: cf("imposicoes", 10), impossivel: cf("verdade", "exposto"), prioridade: 7, valor: 9 }, 1, "ambição antiga");
-    O3.criar({ chave: "recrutar", dono: "A", escala: "longo", descricao: "trazer Gojo para o lado dele", condicao: cf("nunca"), impossivel: cf("getoRompeu"), prioridade: 6, valor: 8, checarAutor: false }, 1, "plano próprio");
+    O3.criar({ chave: "recrutar", dono: "A", escala: "longo", descricao: `trazer ${PROTAGONISTA_PILOTO} para o lado dele`, condicao: cf("nunca"), impossivel: cf("getoRompeu"), prioridade: 6, valor: 8, checarAutor: false }, 1, "plano próprio");
     const necessidade = O3.criar({ chave: "confiar", dono: "G", escala: "longo", tipo: "necessidade", descricao: "aprender a confiar em alguém de novo", condicao: cf("confiar"), prioridade: 4, valor: 10 }, 1, "falha interna: na outra vida, ninguém o esperava em casa");
     const ALVO_TEC = 8;
     const tecAtual = () => TECNICAS.find((t2) => m.controle[t2] < ALVO_TEC);
@@ -14960,7 +14985,7 @@ N11.extincao 0.5: sumir desaparecer
         case "proposta": {
           m.geto.propostas++;
           const gg = O3.porChave("recrutar");
-          if (gg) O3.tentativa(gg, "nao", cap6, 2, "Gojo recusou");
+          if (gg) O3.tentativa(gg, "nao", cap6, 2, `${PROTAGONISTA_PILOTO} recusou`);
           res2 = m.geto.propostas >= 3 ? "naoEPior" : sorteio(0.5, 0.3, 0.2);
           if (res2 === "naoEPior") {
             m.geto.rompeu = true;
@@ -20196,7 +20221,7 @@ N11.extincao 0.5: sumir desaparecer
       for (const id of Object.keys(realizacoes)) if (!OPERADORES.some((g) => g.id === id) && !operadores.some((o) => o.id === id)) err("acoes.json", `realizacoes.${id}`, `operador desconhecido: ${id}`);
     }
     const m = p.manifesto || {};
-    if (!/^[a-z0-9-]{2,40}$/.test(m.id || "")) err("manifesto.json", "id", 'id obrigatório: letras minúsculas, números e hífen (ex.: "jujutsu")');
+    if (!/^[a-z0-9-]{2,40}$/.test(m.id || "")) err("manifesto.json", "id", 'id obrigatório: letras minúsculas, números e hífen (ex.: "ilhas-de-sal")');
     if (!ehTexto(m.nome)) err("manifesto.json", "nome", "nome obrigatório (como o universo aparece para o leitor)");
     if (!/^\d+\.\d+\.\d+$/.test(m.versao || "")) err("manifesto.json", "versao", "versão no formato 1.0.0");
     if (m.formato !== VERSAO_FORMATO_PACOTE) err("manifesto.json", "formato", `formato de pacote esperado: ${VERSAO_FORMATO_PACOTE}`);
@@ -23116,7 +23141,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.45.0";
+  var VERSAO_CHECKPOINT = "4.46.0";
   var POS_RX = /(^|[^\p{L}])(sorri\p{L}*|riu|ria|riam|rindo|risada\p{L}*|alegr\p{L}*|feliz\p{L}*|content\p{L}*|aliviad\p{L}*|achou graça|quase riu|satisfeit\p{L}*|animad\p{L}*)(?![\p{L}])/iu;
   var NEG_RX = /(^|[^\p{L}])(chor\p{L}*|lágrima\p{L}*|desesper\p{L}*|trist\p{L}*|apavor\p{L}*|angústia|amargur\p{L}*)(?![\p{L}])/iu;
   var DOR_FERIDO = ["O ombro ainda latejava a cada movimento mais brusco.", "O ferimento repuxava quando ele esquecia e esticava o braço.", "Cada passo lembrava a luta: o corpo ainda não tinha perdoado.", "Doía para respirar fundo, e ele respirava raso de propósito.", "O curativo estava úmido de novo; ele fingiu não perceber."];
@@ -23132,6 +23157,45 @@ ${corpo.join("\n\n")}`;
   function contrair4(t2) {
     return t2.replace(/\b(em|de|por) (o|a|os|as)\b/g, (m, p, a) => ({ em: "n", de: "d", por: "pel" }[p] + (p === "por" ? a : a)).replace(/^peloo/, "pelo")).replace(/\bpel(o|a|os|as)\b/g, "pel$1").replace(/(^|\s)a o\b/g, "$1ao").replace(/(^|\s)a os\b/g, "$1aos");
   }
+  var INTERIOR = {
+    despertar: [
+      "Na vida anterior, {S} nunca tinha acordado num quarto tão grande.",
+      "{S} olhou para as próprias mãos pequenas e precisou de um minuto inteiro para aceitar que eram dele.",
+      "As lembranças de outra vida voltavam em pedaços: um apartamento apertado, uma tela acesa de madrugada.",
+      "{S} sabia o nome daquele corpo antes de alguém dizê-lo em voz alta.",
+      "Era estranho ter cinco anos de idade e trinta anos de memória."
+    ],
+    meta: [
+      "{S} conhecia aquele mundo de outro jeito: das páginas que tinha lido na vida anterior.",
+      "Se a história seguisse o caminho que ele lembrava, muita gente morreria antes do tempo.",
+      "{S} anotou mentalmente o que sabia do futuro e o que já tinha mudado.",
+      "Cada escolha dele afastava um pouco mais aquele mundo do que estava escrito.",
+      "O que ele sabia do futuro era uma vantagem — até o dia em que deixasse de valer."
+    ],
+    identidade: [
+      `Ninguém podia saber que o herdeiro dos ${FAMILIA_PILOTO} tinha outra alma.`,
+      `{S} sorria do jeito que o ${PROTAGONISTA_PILOTO} sorriria, mas pensava do jeito que ele mesmo pensava.`,
+      "Às vezes, o corpo reagia antes da cabeça, como se lembrasse de coisas que ele nunca tinha vivido.",
+      "{S} se perguntou quanto daquele menino ainda existia ali dentro."
+    ],
+    poder: [
+      "Os Seis Olhos não davam descanso: cada fio de energia ao redor pedia atenção.",
+      "{S} sentia a energia correndo sob a pele como água num cano estreito demais.",
+      "Usar o Infinito exigia contas que a cabeça de uma criança mal conseguia fazer.",
+      "Quanto mais ele via, mais pesada ficava a cabeça."
+    ],
+    medo: [
+      "{S} sabia que havia gente disposta a pagar muito pela cabeça dele.",
+      "Ser o mais forte não queria dizer ser invencível — não ainda.",
+      "O medo veio baixo, quase educado, e se instalou no peito de {S}."
+    ],
+    determinacao: [
+      "Se aquele mundo ia ter um imperador, seria alguém que soubesse o preço de cada escolha.",
+      "{S} decidiu que não seria peça no jogo de ninguém.",
+      "Um dia, ele iria além daquele mundo. Primeiro, precisava sobreviver a ele.",
+      "{S} prometeu a si mesmo que ninguém que confiasse nele seria deixado para trás."
+    ]
+  };
   var TEMA_CENA = { politica: "cla", segredo: "cla", treino: "poder", percepcao: "poder", ameaca: "perigo", luta: "perigo", investigacao: "perigo", proposta: "futuro", alianca: "futuro", decisao: "futuro", portal: "futuro", conversa: "amizade", pausa: "amizade", cura: "amizade" };
   var MENTIRAS = [
     { m: "o selo do templo continuava inteiro", v: "o selo tinha sido rompido dias antes" },
@@ -23151,18 +23215,18 @@ ${corpo.join("\n\n")}`;
     defesa: ["girou o corpo e o golpe pegou só o ar", "escorregou por baixo do braço do inimigo", "usou uma pilastra como escudo", "recuou três passos de uma vez", "pulou por cima da lâmina", "se jogou atrás de uma pedra", "desviou para o lado no último instante", "rolou pelo chão e voltou de pé", "bloqueou com o antebraço", "saltou para trás", "abaixou a cabeça, e o golpe passou raspando"],
     pausa: ["dividiu um bolinho com o gato da casa", "deitou de costas para ver as nuvens", "brincou com a água do lago", "fingiu dormir para não ser chamado", "contou as rachaduras do teto", "mastigou um doce devagar", "equilibrou uma xícara na cabeça", "tomou um gole de chá", "abriu um pacote de doces", "deitou de costas no tatame", "olhou o céu pela janela", "esticou as pernas", "rabiscou alguma coisa num caderno"]
   };
-  var PILOTO_JUJUTSU = [
-    { titulo: "O menino que acordou duas vezes", central: "despertar", cenas: ["interior", "conversa", "percepcao", "pausa", "politica", "interior", "conversa", "investigacao", "interior"] },
-    { titulo: "Seis Olhos", central: "percepcao", cenas: ["conversa", "percepcao", "treino", "interior", "pausa", "investigacao", "percepcao", "conversa", "interior"] },
-    { titulo: "A distância que não acaba", central: "treino", cenas: ["viagem", "treino", "conversa", "treino", "pausa", "treino", "interior", "conversa", "treino"] },
-    { titulo: "A primeira maldição", central: "luta", contra: "inimigo", cenas: ["investigacao", "viagem", "investigacao", "luta", "cura", "conversa", "interior", "pausa", "interior"] },
-    { titulo: "O conselho dos anciãos", central: "politica", cenas: ["politica", "interior", "conversa", "politica", "pausa", "segredo", "interior", "conversa", "politica"] },
-    { titulo: "Sombras novas", central: "alianca", com: "B2", cenas: ["viagem", "conversa", "investigacao", "conversa", "treino", "pausa", "conversa", "interior", "alianca"] },
-    { titulo: "O contrato", central: "ameaca", contra: "A2", cenas: ["politica", "investigacao", "ameaca", "interior", "treino", "conversa", "pausa", "investigacao", "ameaca"] },
-    { titulo: "O homem sem energia", central: "luta", contra: "A2", cenas: ["viagem", "investigacao", "luta", "interior", "luta", "cura", "interior", "conversa", "interior"] },
-    { titulo: "Depois da queda", central: "cura", cenas: ["cura", "interior", "conversa", "pausa", "treino", "conversa", "interior", "treino", "conversa"] },
-    { titulo: "A proposta do monge", central: "proposta", contra: "A", cenas: ["viagem", "conversa", "proposta", "interior", "conversa", "pausa", "interior", "decisao", "portal"] }
-  ];
+  var MENTE2 = {
+    aberturas: ["", "", "", "", "", "Por um instante,", "Naquele momento,", "Quase sem querer,", "Antes de dormir,", "Pela décima vez,", "Sem querer,", "Mais uma vez,", "No fundo,", "Em silêncio,", "Enquanto isso,", "Por algum motivo,", "De novo,"],
+    verbos: ["ficou remoendo", "deixou a mente voltar para", "repassou na cabeça", "pesou mais uma vez", "teve medo de esquecer", "guardou para si", "pensou em", "lembrou de", "voltou a pensar em", "não conseguia esquecer", "tentou não pensar em", "se pegou pensando em", "comparou tudo com", "fez as contas sobre"],
+    objetos: {
+      despertar: ["a vida que tinha deixado para trás", "o apartamento apertado da outra vida", "o barulho do trânsito que não existia mais", "o próprio nome antigo, que ninguém ali conhecia", "a última noite antes de acordar naquele corpo", "as mãos pequenas demais para as lembranças que carregavam", "o rosto que via no espelho e ainda não reconhecia", "o cheiro de café que nunca mais sentiria igual"],
+      meta: ["o futuro que conhecia das páginas", "as mortes que ainda podiam ser evitadas", "o dia em que a história começaria de verdade", "os nomes que ainda iam aparecer", "cada desvio que já tinha causado", "o que mudaria se ele falasse demais", "a ordem dos acontecimentos que lembrava", "quem ainda nem tinha nascido naquele mundo"],
+      identidade: ["o menino que existia antes dele", `o jeito certo de sorrir como um ${FAMILIA_PILOTO}`, "as perguntas que os anciãos faziam baixo", "o segredo que não podia contar a ninguém", "o quanto já se parecia com aquele corpo", "a voz que às vezes saía mais infantil do que queria", "os hábitos que o corpo trazia sem pedir licença"],
+      poder: ["o peso dos Seis Olhos atrás da testa", "a energia que corria rápido demais", "a matemática do Infinito", "o limite que ainda não conhecia", "o cansaço que vinha depois de cada técnica", "a distância entre ver e controlar", "o que faria quando fosse adulto"],
+      medo: ["os assassinos que o clã mencionava aos sussurros", "o preço que tinham posto na cabeça dele", "o que aconteceria se falhasse uma vez só", "os olhos que o seguiam pelos corredores", "as sombras que pareciam se mexer à noite"],
+      determinacao: ["o império que ainda não tinha nome", "as pessoas que queria proteger", "o mundo além daquele mundo", "o dia em que ninguém mandaria nele", "o tipo de líder que não queria ser", "a promessa que tinha feito a si mesmo"]
+    }
+  };
   var RESERVA_VIAJANTE = { defesa: { nome: "os próprios reflexos", tipo: "defesa", custo: 0, efeito: "ele se jogou para o lado no último instante", estado: "reserva" }, percepcao: { nome: "a atenção de sempre", tipo: "percepcao", custo: 2, efeito: "ele reparou em cada detalhe ao redor, devagar, como quem aprende a ler de novo", estado: "reserva" } };
   function tecnicasDoViajante(v) {
     const ok = v.habilidades.filter((t2) => t2.funciona);
@@ -23170,7 +23234,6 @@ ${corpo.join("\n\n")}`;
     if (!ok.some((t2) => t2.tipo === "ataque")) ok.push({ nome: "os punhos", tipo: "ataque", custo: 0, efeito: "ele bateu com tudo o que tinha", estado: "reserva" });
     return ok;
   }
-  var TERMOS_DO_PROTAGONISTA = ["Satoru Gojo", "Gojo", "Satoru", "Infinito", "Azul", "Vermelho", "Seis Olhos"];
   function termosComViajante(U, v) {
     const t2 = { ...U.termos || {} };
     const o = UNIVERSOS[v.origem.id]?.termos || {};
@@ -23178,9 +23241,9 @@ ${corpo.join("\n\n")}`;
       if (o[k]) t2[k] = o[k];
       else delete t2[k];
     }
-    if (!o.Gojo && v.identidade.nome !== "Gojo") {
-      t2.Gojo = { t: v.identidade.nome };
-      for (const k of ["mansão do clã Gojo", "clã Gojo", "herdeiro dos Gojo", "dos Gojo", "os Gojo", "um Gojo"]) t2[k] || (t2[k] = { t: k });
+    if (!o[PROTAGONISTA_PILOTO] && v.identidade.nome !== PROTAGONISTA_PILOTO) {
+      t2[PROTAGONISTA_PILOTO] = { t: v.identidade.nome };
+      for (const k of TERMOS_DA_FAMILIA) t2[k] || (t2[k] = { t: k });
     }
     return t2;
   }
@@ -23193,7 +23256,7 @@ ${corpo.join("\n\n")}`;
   function* gerarObra(opcoes = {}) {
     var _a;
     opcoes = { ...opcoes };
-    const U0 = opcoes.pacote ? carregarPacote(opcoes.pacote) : UNIVERSOS[opcoes.universo || "jujutsu"];
+    const U0 = opcoes.pacote ? carregarPacote(opcoes.pacote) : UNIVERSOS[opcoes.universo || UNIVERSO_PADRAO];
     if (!U0) throw new Error(`universo desconhecido: "${opcoes.universo}". Disponíveis: ${Object.keys(UNIVERSOS).join(", ")} (ou passe opcoes.pacote)`);
     if (U0.enredo === "generico") {
       if (opcoes.retomar || opcoes.checkpointACada) throw new Error("enredo genérico: checkpoint e retomada ainda não existem (refaça a obra, é barato)");
@@ -23223,7 +23286,7 @@ ${corpo.join("\n\n")}`;
     const alvoPalavras = Math.max(1e3, Math.min(12e3, Number(opcoes.palavras) || 5e3));
     const INT_CENA = { atual: null };
     const RASTRO = /* @__PURE__ */ new Map();
-    const plano = JSON.parse(JSON.stringify(opcoes.plano || U.plano || PILOTO_JUJUTSU));
+    const plano = JSON.parse(JSON.stringify(opcoes.plano || U.plano || PLANO_PILOTO));
     const NIVEL_CANONE = opcoes.fidelidadeCanonica ?? 0.5;
     const CANONE_PLANO = aplicarCanoneAoPlano(plano, U.eventosCanonicos, NIVEL_CANONE);
     if (opcoes.capitulos != null && !(Number.isInteger(Number(opcoes.capitulos)) && Number(opcoes.capitulos) >= 1 && Number(opcoes.capitulos) <= 1e7)) throw new Error(`capítulos inválido: ${opcoes.capitulos} (inteiro de 1 a 10.000.000)`);
@@ -23762,7 +23825,7 @@ ${corpo.join("\n\n")}`;
       return T2;
     };
     const SEGREDOS2 = [{ texto: "o mandante era o ancião Kiyoshi", revelado: () => !!NI.misterios.find((m) => m.id === "mandante")?.revelacaoFinal }];
-    const RE_NOMES = new RegExp("^(" + [.../* @__PURE__ */ new Set(["Gojo", "Yaga", "Shoko", "Megumi", "Geto", "Toji", "Kiyoshi", "Satoru", "O Infinito", "O Azul", "Os Seis", ...U.elenco.flatMap((x) => [x.nome, ...(x.apelidos || []).filter((a) => /^\p{Lu}/u.test(a))]), ...Object.values(U.tecnicas).flat().map((t2) => t2.nome.charAt(0).toUpperCase() + t2.nome.slice(1))])].map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "u");
+    const RE_NOMES = new RegExp("^(" + [.../* @__PURE__ */ new Set([...NOMES_PILOTO, ...U.elenco.flatMap((x) => [x.nome, ...(x.apelidos || []).filter((a) => /^\p{Lu}/u.test(a))]), ...Object.values(U.tecnicas).flat().map((t2) => t2.nome.charAt(0).toUpperCase() + t2.nome.slice(1))])].map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "u");
     const APR = opcoes.aprendizado ? criarAplicador(opcoes.aprendizado, { rnd: RNG("aprendizado"), nomes: U.elenco.flatMap((x) => [x.nome, ...x.apelidos || []].join(" ").split(/\s+/)).filter((w) => /^\p{Lu}/u.test(w)) }) : null;
     const CRIA = opcoes.figurantesNomeados !== true ? null : { rnd: RNG("criatividade"), vistos: /* @__PURE__ */ new Map(), gerados: [], palavras: /* @__PURE__ */ new Set(), usados: new Set(U.elenco.map((x) => x.nome.toLowerCase())) };
     const figuranteDe = (f) => {
@@ -25986,7 +26049,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       const fato0 = Object.keys(Es.saber)[0];
       const obj0 = Object.keys(Es.posse)[0];
       const ultCons = [...NUC.eventos].reverse().find((ev) => ev.tipo === "consequencia");
-      x.exemplos = { quemSabe: fato0 ? C2.quemSabe(fato0.slice(0, 30)) : [], objetosComDono: Object.keys(Es.posse).slice(0, 6).map((id) => C2.quemPossui(NUC.entidadePorId?.(id)?.nome || "")[0]).filter(Boolean), objetivosAtivosDeGojo: C2.objetivosAtivos(NUC.pers("G")), porQueUltimaConsequencia: ultCons ? C2.porQue(ultCons.id) : [], promessasPendentes: C2.promessasPendentes(), ondeEstavaGojoNoCap1: C2.ondeEstava(P4.G.nome, 1) };
+      x.exemplos = { quemSabe: fato0 ? C2.quemSabe(fato0.slice(0, 30)) : [], objetosComDono: Object.keys(Es.posse).slice(0, 6).map((id) => C2.quemPossui(NUC.entidadePorId?.(id)?.nome || "")[0]).filter(Boolean), objetivosAtivosDoProtagonista: C2.objetivosAtivos(NUC.pers("G")), porQueUltimaConsequencia: ultCons ? C2.porQue(ultCons.id) : [], promessasPendentes: C2.promessasPendentes(), ondeEstavaOProtagonistaNoCap1: C2.ondeEstava(P4.G.nome, 1) };
       x.frasesComEvento = capitulos.reduce((n, cp) => n + (cp.compacto ? cp.frasesComEvento : cp.frases.filter((f) => f.evento).length), 0);
       return x;
     })();

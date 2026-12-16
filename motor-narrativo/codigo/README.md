@@ -690,6 +690,11 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.46 · Núcleo sem os nomes do piloto (especificação mestra v6, incremento 46)
+
+- `engine/src/piloto.js`: `UNIVERSO_PADRAO`, `PROTAGONISTA_PILOTO`, `FAMILIA_PILOTO`, `TERMOS_DO_PROTAGONISTA`, `NOMES_PILOTO`, `PLANO_PILOTO` (alias `PILOTO_JUJUTSU`).
+- Exemplo de consultas da observabilidade: `objetivosAtivosDoProtagonista`, `ondeEstavaOProtagonistaNoCap1`.
+
 ## v4.45 · Universo sem o piloto (especificação mestra v6, incremento 45)
 
 - `"enredo": "generico"` no manifesto do pacote: elenco livre (basta uma protagonista), poderes e vocabulário opcionais; a obra sai por funções de cena (`engine/src/enredo-generico.js`).

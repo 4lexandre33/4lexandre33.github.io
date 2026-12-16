@@ -2,6 +2,24 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 46 · 2026-12-16 · v4.46.0 · P13-A-02 e P13-A: núcleo sem os nomes do piloto
+
+- **Termos canônicos do piloto num lugar só:** o enredo e a obra do piloto falam a língua canônica dele ("Gojo", "clã Gojo", "Infinito"), e o vocabulário de cada universo de enredo "piloto" traduz esses termos. Até aqui esses termos estavam espalhados em `enredo.js` e `obra.js`. Agora moram em `engine/src/piloto.js` (e no pacote `universos/jujutsu`). O que foi para lá:
+  - `UNIVERSO_PADRAO` e `PROTAGONISTA_PILOTO`;
+  - `FAMILIA_PILOTO` e `TERMOS_DA_FAMILIA`;
+  - `TERMOS_DO_PROTAGONISTA`;
+  - `NOMES_PILOTO`;
+  - `PLANO_PILOTO`, com o alias `PILOTO_JUJUTSU` para compatibilidade.
+- **Teste:** `enredo.js`, `obra.js`, `enredo-generico.js`, `cenas.js`, `nucleo.js` e `pacotes.js` não contêm "gojo", "jujutsu" nem "satoru". O teste lê os arquivos.
+  - A obra genérica não tem nenhuma entidade do piloto.
+  - O piloto continua escrevendo "Gojo", agora vindo de `piloto.js`.
+- **Campos renomeados no exemplo de consultas da observabilidade:** `objetivosAtivosDoProtagonista` e `ondeEstavaOProtagonistaNoCap1`. Nenhum teste nem o site usavam os nomes antigos.
+- **P13-A concluída:** BUG-024, P13-A-01 e P13-A-02.
+
+**Limite:** em `enredo.js` ainda há outros nomes do elenco do piloto (Geto, Toji, Megumi…), usados como chaves das condições do arco de cada antagonista. Eles saem com a P13-B, quando o enredo do piloto virar dados.
+
+**Texto:** idêntico (hash `de9b19f6…`).
+
 ## Incremento 45 · 2026-12-15 · v4.45.0 · BUG-024 e P13-A-01: universo sem o piloto (enredo genérico, elenco livre)
 
 - **BUG-024 (início do caminho crítico):** um pacote pode declarar `"enredo": "generico"`.
