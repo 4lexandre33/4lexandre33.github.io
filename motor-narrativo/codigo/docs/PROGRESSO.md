@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-16 · v4.52.0 · Especificação mestra v6, incremento 52 (o esqueleto das cenas já não depende da escrita)
+
+Segundo passo da separação entre a história e a escrita. No modo de teste, onde cada cena acontece, quem acompanha o protagonista e quanto tempo passa entre as cenas são decididos antes, por cena. Escrevendo o mesmo livro com outras palavras, as cenas, os lugares, as companhias e os dias saem iguais. Faltam as consequências das conversas e as escolhas do enredo. A obra normal não mudou.
+
 ## 2026-12-16 · v4.51.0 · Especificação mestra v6, incremento 51 (primeiro passo para separar a história da escrita)
 
 Começou a separação entre o que acontece na história e a forma de escrever. Num modo de teste, as ações concretas de cada cena (pegar, largar, abrir…) agora são decididas antes, por cena, e a prosa só as conta, sem inventar ações novas. Esse trabalho é maior do que parecia: as falas, a passagem do tempo e parte do enredo ainda dependem da escrita, e virão nas próximas etapas. A obra normal não mudou.

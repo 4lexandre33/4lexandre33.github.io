@@ -419,7 +419,7 @@ Gerado de `GRAFO_TAREFAS.json` (365 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P15-B-01 | auditoria de todas as fórmulas listadas na seção 121 | P1 | 3 | pendente | — | — |
 | P15-C-01 | RNG separado por subsistema com semente derivada da decisão | P1 | 4 | pendente | P01-B, P15-C-02, P15-C-03, P15-C-04, P15-C-05 | — |
 | P15-C-02 | roteiro de ações do mundo por cena e geradores por subsistema | P1 | 3 | concluida | P01-B | tests/regressao/determinismo.test.js › roteiro de ações do mundo por cena e geradores por subsistema |
-| P15-C-03 | estrutura da cena decidida fora da prosa (lugar, companhia, saltos de tempo, cenas extras) | P1 | 4 | pendente | P01-B, P15-C-02 | — |
+| P15-C-03 | estrutura da cena decidida fora da prosa (lugar, companhia, saltos de tempo, cenas extras) | P1 | 4 | concluida | P01-B, P15-C-02 | tests/regressao/determinismo.test.js › estrutura da cena decidida fora da prosa (lugar, companhia, saltos de tempo, cenas extras) |
 | P15-C-04 | consequências das falas decididas pela cena (o que se aprende, como a relação muda) | P1 | 5 | pendente | P01-B, P15-C-03 | — |
 | P15-C-05 | objetivos, escolhas e consequências do enredo independentes da prosa | P1 | 4 | pendente | P01-B, P15-C-04 | — |
 | P15-D-01 | orçamentos adaptativos por subsistema com comportamento seguro | P1 | 3 | pendente | P06-A | — |
@@ -925,7 +925,7 @@ Gerado de `GRAFO_TAREFAS.json` (365 tarefas). Diagrama completo em `GRAFO_TAREFA
   - aceita quando: com decisaoSeparada, toda ação do mundo sai do roteiro da cena; a prosa não inventa ação do mundo; sem a opção, texto idêntico
   - teste: `tests/regressao/determinismo.test.js › roteiro de ações do mundo por cena e geradores por subsistema`
   - depende de: P01-B
-- **P15-C-03** estrutura da cena decidida fora da prosa (lugar, companhia, saltos de tempo, cenas extras) _(pendente, P1, complexidade 4)_
+- **P15-C-03** estrutura da cena decidida fora da prosa (lugar, companhia, saltos de tempo, cenas extras) _(concluida, P1, complexidade 4)_
   - aceita quando: mesma sequência de cenas, lugares, companhias e dias com outra semente da prosa
   - teste: `tests/regressao/determinismo.test.js › estrutura da cena decidida fora da prosa (lugar, companhia, saltos de tempo, cenas extras)`
   - depende de: P01-B, P15-C-02

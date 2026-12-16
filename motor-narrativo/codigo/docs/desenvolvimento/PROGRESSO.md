@@ -2,6 +2,22 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 52 · 2026-12-16 · v4.52.0 · P15-C-03 (estrutura da cena fora da prosa)
+
+- **No modo `decisaoSeparada`:** o lugar, a companhia, o marcador de tempo e o salto de tempo (sumário iterativo) de cada cena saem de geradores da própria cena (obra, capítulo, cena).
+  - A escolha é por torneio, ficando com a opção menos usada, como a da prosa. Mas a contagem é própria das decisões (chaves `dec:`, guardadas no checkpoint), então não depende da escrita.
+  - O salto de tempo acontece mesmo quando a prosa não consegue contá-lo; nesse caso entra uma frase mínima ("Nos dias seguintes, a rotina seguiu igual.").
+- **Resultado:** com outra semente só da prosa, as 9 obras medidas (3 de 4, 6 de 8 e 3 de 5 capítulos) saem com a mesma sequência de cenas (com as extras e as replanejadas), os mesmos lugares, companhias e dias. Os eventos `iniciar_cena`, `mover` e `viver_fora_de_cena` ficaram iguais.
+- **Correções no roteiro de ações da etapa anterior:**
+  - a composição descartada antes de virar frase devolve a ação ao roteiro;
+  - no fecho da cena, uma ação dada como contada mas sem evento no núcleo acontece sem frase;
+  - a ação que o mundo não comporta (objeto sem lugar) vira "pulada";
+  - o teste confere ação por ação.
+- **A/B do modo ligado × desligado (48 obras de 8 capítulos):** nova −0,13 ± 0,16, antiga −0,10 ± 0,12, multi −0,11 ± 0,07. A naturalidade é a dimensão que mais cai (−0,48 ± 0,21 na medição intermediária). Isso precisa ser resolvido antes de o modo virar padrão (P15-C-01).
+- **Faltam:** as consequências das falas (P15-C-04) e o enredo (P15-C-05).
+
+**Texto do piloto:** idêntico (hash `de9b19f6…`).
+
 ## Incremento 51 · 2026-12-16 · v4.51.0 · P15-C: caminho A (separar o que acontece da forma de dizer), primeira etapa
 
 O autor escolheu o caminho A para a P15-C-01. A medição mostrou que ele é maior do que eu tinha estimado. Por isso a tarefa foi dividida em etapas no grafo:

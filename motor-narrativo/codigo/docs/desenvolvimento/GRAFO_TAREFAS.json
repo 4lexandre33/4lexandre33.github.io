@@ -16166,8 +16166,14 @@
    ]
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/regressao/determinismo.test.js › estrutura da cena decidida fora da prosa (lugar, companhia, saltos de tempo, cenas extras)",
+     "data": "2026-12-16"
+    }
+   ],
    "id": "P15-C-03",
    "fase": "P15",
    "titulo": "estrutura da cena decidida fora da prosa (lugar, companhia, saltos de tempo, cenas extras)",
@@ -16202,7 +16208,10 @@
    ],
    "migracao": null,
    "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
-   "estimativaComplexidade": 4
+   "estimativaComplexidade": 4,
+   "notas": [
+    "v4.52: no modo decisaoSeparada, lugar, companhia, marcador de tempo e salto de tempo (sumário iterativo) de cada cena saem de geradores da cena (obra, capítulo, cena) e de uma escolha por torneio com contagem própria das decisões (chaves dec:, no checkpoint); o salto de tempo acontece mesmo quando a prosa não consegue contá-lo (frase mínima). Com outra semente só da prosa: mesma sequência de cenas, lugares, companhias e dias em 9 de 9 obras (3 de 4, 6 de 8, 3 de 5 capítulos). Correções do roteiro: a composição descartada devolve a ação ao roteiro; no fecho da cena, ação dada como contada sem evento no núcleo acontece sem frase, e a que o mundo não comporta (objeto sem lugar) vira pulada. A/B do modo (48 obras de 8 capítulos): nova −0,13 ± 0,16, antiga −0,10 ± 0,12, multi −0,11 ± 0,07; a naturalidade é a dimensão que mais cai (−0,48 ± 0,21 na medida intermediária) — a resolver antes da adoção (P15-C-01)."
+   ]
   },
   {
    "estado": "pendente",

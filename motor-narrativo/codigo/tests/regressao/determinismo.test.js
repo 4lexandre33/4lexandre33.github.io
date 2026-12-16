@@ -21,4 +21,16 @@ describe('P15-C', () => {
     const r1 = o.capitulos[0].roteiro.filter((x) => x.cena === 0).map((x) => [x.verbo, x.objeto]), r2 = o2.capitulos[0].roteiro.filter((x) => x.cena === 0).map((x) => [x.verbo, x.objeto]);
     expect(r1.length).toBeGreaterThan(0); expect(r2).toEqual(r1); expect(o2.capitulos[0].texto).not.toBe(o.capitulos[0].texto);
   }, 240000);
+
+  it('estrutura da cena decidida fora da prosa (lugar, companhia, saltos de tempo, cenas extras)', () => {
+    // outra semente só da prosa: mesma sequência de cenas (com as extras e as replanejadas), lugares, companhias e dias
+    const estrutura = (o, n) => { const N = o.nucleoAPI; const out = []; for (let c = 1; c <= n; c++) for (const e of N.eventosDoCapitulo(c)) if (['iniciar_cena', 'mover', 'viver_fora_de_cena'].includes(e.tipo)) out.push(`${c}:${e.instante.cena}:${e.tipo}:${N.entidadePorId(e.papeis.local)?.nome ?? ''}:${e.papeis.paciente ? N.entidadePorId(e.papeis.paciente)?.nome : ''}:${e.papeis.agente ? N.entidadePorId(e.papeis.agente)?.nome : ''}:d${e.instante.dia}`); return out; };
+    for (const sem of ['est-1', 'est-2', 'est-3']) {
+      const a = M.escreverObra({ capitulos: 5, semente: sem, palavras: 900, leve: true, experimento: { decisaoSeparada: true } });
+      const b = M.escreverObra({ capitulos: 5, semente: sem, palavras: 900, leve: true, experimento: { decisaoSeparada: true, sementeLinguagem: 'outra' } });
+      expect(b.capitulos.map((c) => c.plano)).toEqual(a.capitulos.map((c) => c.plano));
+      const ea = estrutura(a, 5); expect(ea.length).toBeGreaterThan(10); expect(estrutura(b, 5)).toEqual(ea);
+      expect(b.capitulos.map((c) => c.texto)).not.toEqual(a.capitulos.map((c) => c.texto)); // a forma de dizer mudou
+    }
+  }, 300000);
 });

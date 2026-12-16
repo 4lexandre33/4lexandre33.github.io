@@ -3186,7 +3186,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.51.0";
+  var VERSAO = "4.52.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -23364,7 +23364,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.51.0";
+  var VERSAO_CHECKPOINT = "4.52.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v) => verboDoMundo(v.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v) => !verboDoMundo(v.inf));
   var POS_RX = /(^|[^\p{L}])(sorri\p{L}*|riu|ria|riam|rindo|risada\p{L}*|alegr\p{L}*|feliz\p{L}*|content\p{L}*|aliviad\p{L}*|achou graça|quase riu|satisfeit\p{L}*|animad\p{L}*)(?![\p{L}])/iu;
@@ -23814,6 +23814,26 @@ ${corpo.join("\n\n")}`;
         h2 = Math.imul(h2 ^ c, 2246822519) >>> 0;
       }
       return h1 * 1048576 + (h2 & 1048575);
+    };
+    const escolherD = (lst, chave4, g) => {
+      if (!lst.length) return void 0;
+      const kk = "dec:" + chave4;
+      let m = usoMolde.get(kk);
+      if (!m) usoMolde.set(kk, m = /* @__PURE__ */ new Map());
+      let melhor = null, nMelhor = Infinity;
+      const t2 = Math.min(lst.length, 5);
+      for (let i = 0; i < t2; i++) {
+        const x = lst[Math.floor(g() * lst.length)];
+        const kx = chaveMolde(x);
+        const n = m.get(kx) ?? 0;
+        if (n < nMelhor) {
+          melhor = x;
+          nMelhor = n;
+          if (n === 0) break;
+        }
+      }
+      m.set(chaveMolde(melhor), nMelhor + 1);
+      return melhor;
     };
     const escolher2 = (lst, chave4, { efemero = false } = {}) => {
       let m = usoMolde.get(chave4);
@@ -24818,10 +24838,11 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       const TX_PROSA = !EXP.semTransacaoProsa;
       let SLOT = null;
       let ROT = null;
+      let GD = null;
       const AVULSO = { n: 0 };
       const comMarco = (fn) => {
         if (!EXP.eventoAntes) return fn();
-        const m = { n: NUC.marco(), w: MW.marcoCandidato?.(), d: DIARIO.length, uso: SLOT?.uso, np: SLOT?.planos.length, av: AVULSO.n, donos: ctx.donos ? { ...ctx.donos } : null, nf: frases.length };
+        const m = { n: NUC.marco(), w: MW.marcoCandidato?.(), d: DIARIO.length, uso: SLOT?.uso, np: SLOT?.planos.length, rp: SLOT?.rotProx, av: AVULSO.n, donos: ctx.donos ? { ...ctx.donos } : null, nf: frases.length };
         const r = fn();
         if (r || frases.length !== m.nf) return r;
         NUC.voltarAoMarco(m.n);
@@ -24830,6 +24851,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         if (SLOT && m.np != null) {
           SLOT.planos.length = Math.min(SLOT.planos.length, m.np);
           SLOT.uso = m.uso;
+          SLOT.rotProx = m.rp;
         }
         AVULSO.n = m.av;
         if (m.donos) {
@@ -24891,8 +24913,9 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
           const a = R2.acoes[R2.prox++];
           const i = G2.instancia(a.n, false);
           const qn = P4[a.quem]?.nome ?? a.quem;
-          if (MW.efeitoVerboValidado(a.v.inf, i, qn) !== false) {
-            NUC.confirmar();
+          const t0 = NUC.totalEventos();
+          if (MW.efeitoVerboValidado(a.v.inf, i, qn) !== false) NUC.confirmar();
+          if (NUC.totalEventos() > t0) {
             R2.elipticas++;
             roteiroLog.push(itemRoteiro(R2, R2.prox - 1, "eliptica"));
             cont.roteiroElipticas = (cont.roteiroElipticas || 0) + 1;
@@ -24903,6 +24926,28 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
           } else {
             R2.puladas++;
             roteiroLog.push(itemRoteiro(R2, R2.prox - 1, "pulada"));
+          }
+        }
+        {
+          const nm = (e) => `${e.tipo}:${NUC.entidadePorId?.(e.papeis?.objeto)?.nome ?? ""}`;
+          const vistos = (NUC.eventosDoCapitulo?.(R2.cap) || []).filter((e) => e.instante.cena === R2.cena && verboDoMundo(e.fonte || "")).map(nm);
+          for (const it of roteiroLog.filter((x) => x.cap === R2.cap && x.cena === R2.cena && (x.modo === "cena" || x.modo === "fecho"))) {
+            const k0 = vistos.indexOf(`${it.evento}:${it.objeto}`);
+            if (k0 >= 0) {
+              vistos.splice(k0, 1);
+              continue;
+            }
+            const a = R2.acoes[it.indice];
+            const qn = P4[a.quem]?.nome ?? a.quem;
+            const t0 = NUC.totalEventos();
+            if (MW.efeitoVerboValidado(a.v.inf, G2.instancia(a.n, false), qn) !== false) NUC.confirmar();
+            if (NUC.totalEventos() > t0) {
+              it.modo = "eliptica";
+              R2.elipticas++;
+            } else {
+              it.modo = "pulada";
+              R2.puladas++;
+            }
           }
         }
         cont.roteiroAcoes = (cont.roteiroAcoes || 0) + R2.acoes.length;
@@ -25483,7 +25528,8 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         if (DEC) ROT = montarRoteiro(c, k, tipo, lugar, ctx.props);
         ctx.topico = null;
         const virouNaViagem = novoLugar && k > 0 ? REL2.viajar(distancia(anterior, lugar)) : false;
-        const q = virouNaViagem ? escolher2(["Na manhã seguinte", "Numa manhã nublada"], "qViagem") : EXP.semRelogio ? escolher2(QUANDO, "quando") : REL2.escolher(QUANDO, escolher2, "quando", rnd);
+        const escQ = GD ? (l, ch) => escolherD(l, ch || "quando", GD.quando) : escolher2;
+        const q = virouNaViagem ? escQ(["Na manhã seguinte", "Numa manhã nublada"], "qViagem") : EXP.semRelogio ? escQ(QUANDO, "quando") : REL2.escolher(QUANDO, escQ, "quando", GD ? GD.quando : rnd);
         if (!EXP.semRelogio) REL2.aplicar(q, c + 1);
         sincronizarHora();
         const mov = escolher2(["foi até", "voltou para", "atravessou", "chegou a", "seguiu para", "passou por"], "mov");
@@ -25497,9 +25543,9 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         const L3 = U.lugares;
         const por = U.lugaresPorCena;
         const nomes = por[tipo] || L3.map((l) => l.nome);
-        return L3.find((l) => l.nome === escolher2(nomes, "lug" + tipo)) || L3[0];
+        return L3.find((l) => l.nome === (GD ? escolherD(nomes, "lug" + tipo, GD.lugar) : escolher2(nomes, "lug" + tipo))) || L3[0];
       };
-      const outroDe = (tipo) => pc.saga && SG.companhia() && ["conversa", "pausa", "alianca", "treino", "viagem", "investigacao"].includes(tipo) && rnd() < 0.6 ? SG.companhia() : tipo === "treino" ? "M" : tipo === "cura" ? "B" : tipo === "politica" || tipo === "segredo" ? "X" : tipo === "alianca" ? pc.com || "B2" : escolher2(["M", "B", "B2"].filter((x) => P4[x]?.vivo), "outro");
+      const outroDe = (tipo) => pc.saga && SG.companhia() && ["conversa", "pausa", "alianca", "treino", "viagem", "investigacao"].includes(tipo) && (GD ? GD.outro() : rnd()) < 0.6 ? SG.companhia() : tipo === "treino" ? "M" : tipo === "cura" ? "B" : tipo === "politica" || tipo === "segredo" ? "X" : tipo === "alianca" ? pc.com || "B2" : ((l) => GD ? escolherD(l, "outro", GD.outro) : escolher2(l, "outro"))(["M", "B", "B2"].filter((x) => P4[x]?.vivo));
       const alvoCena = alvoPalavras / pc.cenas.length;
       let meta = 0;
       const extrasDeFuncao = () => {
@@ -25903,13 +25949,27 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         feridoAoAbrir = P4.G.ferido;
         let tipo = cenas2[k];
         if (EXP.semNarrativa && P4.G.ferido && k > 0 && cenas2[k - 1] === "luta" && tipo !== "cura") tipo = "cura";
+        GD = DEC ? Object.fromEntries(["lugar", "outro", "quando", "iter"].map((x) => [x, gerador(`${opcoes.semente ?? "obra"}|estrutura:${x}|${c + 1}|${k}`)])) : null;
         const lugar = lugarPara(tipo);
         meta = palavras5 + alvoCena;
         fecharRoteiro();
         frases.push({ texto: "◇◇◇", tipo: "quebra", funcao: "estruturar", cena: tipo });
         ctx.tema = TEMA_CENA[tipo] || "amizade";
         ctx.cena = tipo;
-        if (k > 0 && rnd() < 0.45) tentar2(() => {
+        if (GD) {
+          if (k > 0 && GD.iter() < 0.45) {
+            const est = REL2.estacao();
+            const iqs = ITER_QUANDO.filter((x) => (x !== "Naquele inverno" || est === "inverno") && (!["Por quase um mês", "Naquele inverno", "Enquanto a estação mudava"].includes(x) || GD.iter() < 0.12));
+            const iq = escolherD(iqs.length ? iqs : ["Nos dias seguintes"], "iterq", GD.iter);
+            const ok = tentar2(() => {
+              const v1 = G2.vp(lugar.amb, "imp"), v2 = G2.vp(lugar.amb, "imp");
+              return !!(v1 && v2 && v1.nome !== v2.nome) && frase(`${iq}, ${ref("G")} ${v1.texto} ${escolher2(ITER_FREQ, "iterf")}, e ${v2.texto} ${escolher2(ITER_FREQ, "iterf")}.`, { tipo: "sumario", quem: "G" });
+            }, 4);
+            if (!ok) frase(`${iq}, ${escolher2(["os dias passaram sem nada de novo", "a rotina seguiu igual", "nada mudou muito", "o tempo correu devagar"], "iterVazio")}.`, { tipo: "sumario", quem: "G", fonte: "salto de tempo da cena" }, "medio");
+            REL2.iterar(iq);
+            sincronizarHora();
+          }
+        } else if (k > 0 && rnd() < 0.45) tentar2(() => {
           const v1 = G2.vp(lugar.amb, "imp"), v2 = G2.vp(lugar.amb, "imp");
           return v1 && v2 && v1.nome !== v2.nome && (() => {
             const est = REL2.estacao();

@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.52 · Estrutura da cena fora da prosa (especificação mestra v6, incremento 52)
+
+- No modo `decisaoSeparada`: lugar, companhia e tempo de cada cena decididos por cena; marcos de transação também devolvem a ação ao roteiro.
+
 ## v4.51 · Roteiro de ações por cena (especificação mestra v6, incremento 51)
 
 - `experimento.decisaoSeparada`: geradores por subsistema, roteiro de ações do mundo por cena (`capitulo.roteiro`); `experimento.sementeLinguagem` troca só a semente da prosa. Desligado por padrão.

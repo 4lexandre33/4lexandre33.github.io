@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.51.0';
+export const VERSAO_CHECKPOINT = '4.52.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -493,6 +493,9 @@ export function* gerarObra(opcoes = {}) {
   // escolha é a mesma (só difere numa colisão de 52 bits); a memória por item cai de ~80 bytes para um número
   const chaveMolde = (x) => { if (typeof x !== 'string' || x.length <= 24) return x; let h1 = 0x811c9dc5, h2 = 0x01000193; for (let i = 0; i < x.length; i++) { const c = x.charCodeAt(i); h1 = Math.imul(h1 ^ c, 16777619) >>> 0; h2 = Math.imul(h2 ^ c, 2246822519) >>> 0; } return (h1 * 1048576 + (h2 & 0xfffff)) ; };
   /** Escolhe de uma lista evitando o que já foi usado (memória da obra inteira). */
+  // v4.52 · P15-C-03: escolha de decisão — mesmo torneio do `escolher` (fica com a opção menos usada), mas com o gerador
+  // da decisão e uma contagem que só as decisões alimentam (chaves 'dec:'), então não depende da prosa
+  const escolherD = (lst, chave, g) => { if (!lst.length) return undefined; const kk = 'dec:' + chave; let m = usoMolde.get(kk); if (!m) usoMolde.set(kk, (m = new Map())); let melhor = null, nMelhor = Infinity; const t = Math.min(lst.length, 5); for (let i = 0; i < t; i++) { const x = lst[Math.floor(g() * lst.length)]; const kx = chaveMolde(x); const n = m.get(kx) ?? 0; if (n < nMelhor) { melhor = x; nMelhor = n; if (n === 0) break; } } m.set(chaveMolde(melhor), nMelhor + 1); return melhor; };
   const escolher = (lst, chave, { efemero = false } = {}) => { // v4.4: efemero = itens recriados a cada chamada (nunca reencontrados): a contagem não é guardada
     // contagem de uso por chave e por item (memória da obra); escolhe por torneio: sorteia algumas opções e fica com a menos usada
     let m = usoMolde.get(chave); if (!m) usoMolde.set(chave, (m = new Map()));
@@ -938,14 +941,14 @@ export function* gerarObra(opcoes = {}) {
     // v4.26 · P03-G-01: a frase tem um plano — o evento que ela vai contar é decidido e confirmado no núcleo antes do texto.
     // Todas as tentativas da mesma frase realizam o mesmo plano; se nenhuma for aceita (ou a aceita não o usar), o evento
     // fica elíptico: aconteceu e não foi contado.
-    let SLOT = null; let ROT = null; const AVULSO = { n: 0 }; // v4.44: planos feitos fora de um slot, até a próxima frase
+    let SLOT = null; let ROT = null; let GD = null; const AVULSO = { n: 0 }; // v4.44: planos feitos fora de um slot, até a próxima frase
     // v4.44 · P03-G-03: texto montado e descartado sem virar frase (composição recusada) leva junto o que planejou
     const comMarco = (fn) => {
       if (!EXP.eventoAntes) return fn();
-      const m = { n: NUC.marco(), w: MW.marcoCandidato?.(), d: DIARIO.length, uso: SLOT?.uso, np: SLOT?.planos.length, av: AVULSO.n, donos: ctx.donos ? { ...ctx.donos } : null, nf: frases.length };
+      const m = { n: NUC.marco(), w: MW.marcoCandidato?.(), d: DIARIO.length, uso: SLOT?.uso, np: SLOT?.planos.length, rp: SLOT?.rotProx, av: AVULSO.n, donos: ctx.donos ? { ...ctx.donos } : null, nf: frases.length };
       const r = fn(); if (r || frases.length !== m.nf) return r;
       NUC.voltarAoMarco(m.n); if (m.w != null) MW.voltarAoMarcoCandidato(m.w); while (DIARIO.length > m.d) DIARIO.pop()();
-      if (SLOT && m.np != null) { SLOT.planos.length = Math.min(SLOT.planos.length, m.np); SLOT.uso = m.uso; } AVULSO.n = m.av;
+      if (SLOT && m.np != null) { SLOT.planos.length = Math.min(SLOT.planos.length, m.np); SLOT.uso = m.uso; SLOT.rotProx = m.rp; /* v4.52: a ação do roteiro volta a esperar */ } AVULSO.n = m.av;
       if (m.donos) { for (const x of Object.keys(ctx.donos)) delete ctx.donos[x]; Object.assign(ctx.donos, m.donos); }
       return r;
     };
@@ -966,7 +969,12 @@ export function* gerarObra(opcoes = {}) {
     const fecharRoteiro = () => {
       if (!DEC || !ROT) return; const R = ROT;
       for (let t = 0; t < 3 && R.prox < R.acoes.length; t++) { const a = R.acoes[R.prox]; const antes = R.prox; ROT = R; G.definirPosse(ctx.donos, P[a.quem].nome); tentar(() => { const v = G.vp(local.amb, 'pp'); return !!v && frase(`${P[a.quem].nome} ${v.texto}.`, { tipo: 'acao', quem: a.quem, funcao: 'representar', fonte: 'roteiro da cena' }, 'medio'); }); if (R.prox === antes) break; if (roteiroLog.length && roteiroLog[roteiroLog.length - 1].modo === 'cena' && roteiroLog[roteiroLog.length - 1].indice === antes) roteiroLog[roteiroLog.length - 1].modo = 'fecho'; }
-      while (R.prox < R.acoes.length) { const a = R.acoes[R.prox++]; const i = G.instancia(a.n, false); const qn = P[a.quem]?.nome ?? a.quem; if (MW.efeitoVerboValidado(a.v.inf, i, qn) !== false) { NUC.confirmar(); R.elipticas++; roteiroLog.push(itemRoteiro(R, R.prox - 1, 'eliptica')); cont.roteiroElipticas = (cont.roteiroElipticas || 0) + 1; if (ctx.donos) { if (PEGA_PROSA.has(a.v.inf)) ctx.donos[a.n.s] = qn; else if (SOLTA_PROSA.has(a.v.inf)) delete ctx.donos[a.n.s]; } } else { R.puladas++; roteiroLog.push(itemRoteiro(R, R.prox - 1, 'pulada')); } }
+      while (R.prox < R.acoes.length) { const a = R.acoes[R.prox++]; const i = G.instancia(a.n, false); const qn = P[a.quem]?.nome ?? a.quem; const t0 = NUC.totalEventos(); if (MW.efeitoVerboValidado(a.v.inf, i, qn) !== false) NUC.confirmar(); if (NUC.totalEventos() > t0) { R.elipticas++; roteiroLog.push(itemRoteiro(R, R.prox - 1, 'eliptica')); cont.roteiroElipticas = (cont.roteiroElipticas || 0) + 1; if (ctx.donos) { if (PEGA_PROSA.has(a.v.inf)) ctx.donos[a.n.s] = qn; else if (SOLTA_PROSA.has(a.v.inf)) delete ctx.donos[a.n.s]; } } else { R.puladas++; roteiroLog.push(itemRoteiro(R, R.prox - 1, 'pulada')); } }
+      // conferência: cada ação dada como contada tem o seu evento no núcleo; a que se perdeu (texto descartado depois de
+      // planejada) acontece agora, sem frase — o roteiro se cumpre inteiro, qualquer que seja a forma de dizer
+      { const nm = (e) => `${e.tipo}:${NUC.entidadePorId?.(e.papeis?.objeto)?.nome ?? ''}`; const vistos = (NUC.eventosDoCapitulo?.(R.cap) || []).filter((e) => e.instante.cena === R.cena && verboDoMundo(e.fonte || '')).map(nm);
+        for (const it of roteiroLog.filter((x) => x.cap === R.cap && x.cena === R.cena && (x.modo === 'cena' || x.modo === 'fecho'))) { const k0 = vistos.indexOf(`${it.evento}:${it.objeto}`); if (k0 >= 0) { vistos.splice(k0, 1); continue; }
+          const a = R.acoes[it.indice]; const qn = P[a.quem]?.nome ?? a.quem; const t0 = NUC.totalEventos(); if (MW.efeitoVerboValidado(a.v.inf, G.instancia(a.n, false), qn) !== false) NUC.confirmar(); if (NUC.totalEventos() > t0) { it.modo = 'eliptica'; R.elipticas++; } else { it.modo = 'pulada'; R.puladas++; } } } // pulada: o mundo não tinha como (objeto sem lugar, estado impossível)
       cont.roteiroAcoes = (cont.roteiroAcoes || 0) + R.acoes.length; cont.roteiroPuladas = (cont.roteiroPuladas || 0) + R.puladas; ROT = null;
     };
     if (EXP.eventoAntes) {
@@ -1196,7 +1204,8 @@ export function* gerarObra(opcoes = {}) {
       ctx.topico = null;
       // T2/T3: a transição sai do relógio (nunca volta no tempo sem dizer que o dia virou); viajar longe gasta tempo
       const virouNaViagem = novoLugar && k > 0 ? REL.viajar(distancia(anterior, lugar)) : false;
-      const q = virouNaViagem ? escolher(['Na manhã seguinte', 'Numa manhã nublada'], 'qViagem') : EXP.semRelogio ? escolher(QUANDO2, 'quando') : REL.escolher(QUANDO2, escolher, 'quando', rnd);
+      const escQ = GD ? (l, ch) => escolherD(l, ch || 'quando', GD.quando) : escolher;
+      const q = virouNaViagem ? escQ(['Na manhã seguinte', 'Numa manhã nublada'], 'qViagem') : EXP.semRelogio ? escQ(QUANDO2, 'quando') : REL.escolher(QUANDO2, escQ, 'quando', GD ? GD.quando : rnd);
       if (!EXP.semRelogio) REL.aplicar(q, c + 1); sincronizarHora();
       const mov = escolher(['foi até', 'voltou para', 'atravessou', 'chegou a', 'seguiu para', 'passou por'], 'mov');
       tentar(() => frase(k === 0 && c === 0 ? `${P.G.nome} acordou ${/^a /.test(lugar.curto) ? 'na' : 'no'} ${lugar.curto.replace(/^(a|o) /, '')}.`
@@ -1210,9 +1219,9 @@ export function* gerarObra(opcoes = {}) {
       const L = U.lugares;
       const por = U.lugaresPorCena;
       const nomes = por[tipo] || L.map((l) => l.nome);
-      return L.find((l) => l.nome === escolher(nomes, 'lug' + tipo)) || L[0];
+      return L.find((l) => l.nome === (GD ? escolherD(nomes, 'lug' + tipo, GD.lugar) : escolher(nomes, 'lug' + tipo))) || L[0];
     };
-    const outroDe = (tipo) => (pc.saga && SG.companhia() && ['conversa', 'pausa', 'alianca', 'treino', 'viagem', 'investigacao'].includes(tipo) && rnd() < 0.6 ? SG.companhia() : tipo === 'treino' ? 'M' : tipo === 'cura' ? 'B' : tipo === 'politica' || tipo === 'segredo' ? 'X' : tipo === 'alianca' ? (pc.com || 'B2') : escolher(['M', 'B', 'B2'].filter((x) => P[x]?.vivo), 'outro'));
+    const outroDe = (tipo) => (pc.saga && SG.companhia() && ['conversa', 'pausa', 'alianca', 'treino', 'viagem', 'investigacao'].includes(tipo) && (GD ? GD.outro() : rnd()) < 0.6 ? SG.companhia() : tipo === 'treino' ? 'M' : tipo === 'cura' ? 'B' : tipo === 'politica' || tipo === 'segredo' ? 'X' : tipo === 'alianca' ? (pc.com || 'B2') : ((l) => (GD ? escolherD(l, 'outro', GD.outro) : escolher(l, 'outro')))(['M', 'B', 'B2'].filter((x) => P[x]?.vivo)));
     const alvoCena = alvoPalavras / pc.cenas.length;
     let meta = 0;
     // F2: funções com peso > 1 ganham frases extras a cada passo (interiorizar, descrever, representar, expor)
@@ -1359,12 +1368,18 @@ export function* gerarObra(opcoes = {}) {
       feridoAoAbrir = P.G.ferido;
       let tipo = cenas[k];
       if (EXP.semNarrativa && P.G.ferido && k > 0 && cenas[k - 1] === 'luta' && tipo !== 'cura') tipo = 'cura';
+      GD = DEC ? Object.fromEntries(['lugar', 'outro', 'quando', 'iter'].map((x) => [x, gerador(`${opcoes.semente ?? 'obra'}|estrutura:${x}|${c + 1}|${k}`)])) : null; // v4.52 · P15-C-03: a estrutura da cena sai de geradores da cena
       const lugar = lugarPara(tipo);
       meta = palavras + alvoCena;
       fecharRoteiro(); frases.push({ texto: '◇◇◇', tipo: 'quebra', funcao: 'estruturar', cena: tipo });
       ctx.tema = TEMA_CENA[tipo] || 'amizade'; ctx.cena = tipo;
       // Genette (duração): entre cenas, às vezes um sumário iterativo comprime dias em uma frase
-      if (k > 0 && rnd() < 0.45) tentar(() => { const v1 = G.vp(lugar.amb, 'imp'), v2 = G.vp(lugar.amb, 'imp'); return v1 && v2 && v1.nome !== v2.nome && (() => { const est = REL.estacao(); const iqs = ITER_QUANDO.filter((x) => (x !== 'Naquele inverno' || est === 'inverno') && (!['Por quase um mês', 'Naquele inverno', 'Enquanto a estação mudava'].includes(x) || rnd() < 0.12)); const iq = escolher(iqs.length ? iqs : ['Nos dias seguintes'], 'iterq'); const ok = frase(`${iq}, ${ref('G')} ${v1.texto} ${escolher(ITER_FREQ, 'iterf')}, e ${v2.texto} ${escolher(ITER_FREQ, 'iterf')}.`, { tipo: 'sumario', quem: 'G' }); if (ok) { REL.iterar(iq); sincronizarHora(); } return ok; })(); }, 4);
+      if (GD) { // v4.52 · P15-C-03: o salto de tempo é decisão da cena; a prosa só conta (ou diz o mínimo)
+        if (k > 0 && GD.iter() < 0.45) { const est = REL.estacao(); const iqs = ITER_QUANDO.filter((x) => (x !== 'Naquele inverno' || est === 'inverno') && (!['Por quase um mês', 'Naquele inverno', 'Enquanto a estação mudava'].includes(x) || GD.iter() < 0.12)); const iq = escolherD(iqs.length ? iqs : ['Nos dias seguintes'], 'iterq', GD.iter);
+          const ok = tentar(() => { const v1 = G.vp(lugar.amb, 'imp'), v2 = G.vp(lugar.amb, 'imp'); return !!(v1 && v2 && v1.nome !== v2.nome) && frase(`${iq}, ${ref('G')} ${v1.texto} ${escolher(ITER_FREQ, 'iterf')}, e ${v2.texto} ${escolher(ITER_FREQ, 'iterf')}.`, { tipo: 'sumario', quem: 'G' }); }, 4);
+          if (!ok) frase(`${iq}, ${escolher(['os dias passaram sem nada de novo', 'a rotina seguiu igual', 'nada mudou muito', 'o tempo correu devagar'], 'iterVazio')}.`, { tipo: 'sumario', quem: 'G', fonte: 'salto de tempo da cena' }, 'medio');
+          REL.iterar(iq); sincronizarHora(); }
+      } else if (k > 0 && rnd() < 0.45) tentar(() => { const v1 = G.vp(lugar.amb, 'imp'), v2 = G.vp(lugar.amb, 'imp'); return v1 && v2 && v1.nome !== v2.nome && (() => { const est = REL.estacao(); const iqs = ITER_QUANDO.filter((x) => (x !== 'Naquele inverno' || est === 'inverno') && (!['Por quase um mês', 'Naquele inverno', 'Enquanto a estação mudava'].includes(x) || rnd() < 0.12)); const iq = escolher(iqs.length ? iqs : ['Nos dias seguintes'], 'iterq'); const ok = frase(`${iq}, ${ref('G')} ${v1.texto} ${escolher(ITER_FREQ, 'iterf')}, e ${v2.texto} ${escolher(ITER_FREQ, 'iterf')}.`, { tipo: 'sumario', quem: 'G' }); if (ok) { REL.iterar(iq); sincronizarHora(); } return ok; })(); }, 4);
       abrirCena(k, lugar, tipo);
       narrarObjetivos();
       // OB3: o prazo perto aparece como pressão (uma vez por capítulo)
