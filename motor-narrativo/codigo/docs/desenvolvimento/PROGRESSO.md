@@ -2,6 +2,20 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 59 · 2026-12-16 · v4.59.0 · BUG-022 (o inventário do viajante influencia a geração)
+
+- **O defeito:** `adaptarViajante` marcava o que o viajante trazia e o que deixava de funcionar no universo de destino, mas a obra não usava esse inventário. Nada aparecia no texto nem virava posse.
+- **A correção:**
+  - **chegada:** a frase de chegada diz o que veio nos bolsos (até três objetos, com artigo pelo gênero do léxico, e "mais algumas coisas") e o que não dá sinal de vida por falta de tecnologia;
+  - **posse:** na primeira cena, o viajante guarda os objetos que funcionam, num evento `pegar` de verdade (posse no núcleo). Assim eles seguem no inventário da próxima travessia (`viajante()`); o que não funciona não vira posse;
+  - **cenas:** de vez em quando (chance de 0,3 por cena, decidida pela cena) há um gesto com um pertence: olhar, conferir, apertar no bolso, ou girar entre os dedos se o objeto é pequeno. É só prosa e não muda o mundo;
+  - **objeto fora do léxico:** ganha um nome feito na hora, no mesmo formato (gênero pela terminação).
+- **Limite do modelo:** no núcleo, todo objeto pertence a um lugar (a entidade é lugar e nome). Por isso o pertence não é levado fisicamente de cena em cena: a posse fica registrada a partir do lugar da chegada, e os gestos são de prosa.
+- **Testes:** o adversarial do BUG-022 passou a `it`. Um teste novo confere a chegada, a posse no núcleo (sem o celular), os gestos e a próxima travessia.
+- **A/B com o mesmo avaliador (24 obras com viajante, 6 capítulos, v4.58 × v4.59):** nova −0,13 ± 0,26 (t=−0,5), multi +0,05 ± 0,14 (t=0,4). Neutro.
+
+**Texto do piloto:** idêntico (hash `302d4e11…`); só obras com viajante mudam.
+
 ## Incremento 58 · 2026-12-16 · v4.58.0 · BUG-020 (a revisão reconcilia os eventos das frases que corta ou troca)
 
 - **O defeito:** a revisão do capítulo corre depois que os eventos das frases já foram confirmados no núcleo.

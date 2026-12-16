@@ -6295,8 +6295,14 @@
       "estimativaComplexidade": 3
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-022 inventário do viajante influencia a geração: chegada, posse no núcleo, gestos nas cenas, próxima travessia",
+          "data": "2026-12-16"
+        }
+      ],
       "id": "P01-BUG-022",
       "fase": "P01",
       "titulo": "Corrigir BUG-022: Inventário multiversal não influencia geração",
@@ -6324,7 +6330,10 @@
       "riscos": [],
       "migracao": null,
       "rollback": "reverter o commit",
-      "estimativaComplexidade": 3
+      "estimativaComplexidade": 3,
+      "notas": [
+        "v4.59: inventário na chegada, posse no núcleo (pegar na 1ª cena; não-funcionais ficam de fora), gestos decididos pela cena, persiste em viajante(). A/B 24 obras com viajante: nova −0,13 (t=−0,5), multi +0,05 — neutro. Limite: objeto é do lugar no núcleo (não é carregado fisicamente entre cenas). Teste em defeitos-v4-arquiteturais (o arquivo citado no critério não tem BUG-022)."
+      ]
     },
     {
       "estado": "concluida",

@@ -23,7 +23,19 @@ describe('defeitos arquiteturais v4.0', () => {
     expect(r2.frases.find((f) => f.ev)?.texto).toBe('Ele largou o copo de barro no chão.');
   });
   it('BUG-021 estar presente não basta para saber (percepção efetiva)', () => { const N = M.criarNucleo({ personagens: { A: { nome: 'Ana' }, B: { nome: 'Bia' } } }); N.definirInstante({ cap: 1 }); N.emitir('saber', { agente: 'A', fato: 'segredo' }, { testemunhas: ['B'] }); expect(N.estado.saber.segredo).not.toContain(N.pers('B')); });
-  it.fails('BUG-022 inventário do viajante aparece nas cenas', () => { const v = M.escreverObra({ capitulos: 1, semente: 'v22' }).viajante(); v.inventario = ['relógio de bolso']; const va = M.adaptarViajante(v, M.UNIVERSOS['ilhas-de-sal']); const o = M.escreverObra({ capitulos: 1, semente: 'v22b', universo: 'ilhas-de-sal', viajante: va, palavras: 1000 }); expect(o.capitulos[0].texto).toMatch(/relógio de bolso/); }, 60000);
+  it('BUG-022 inventário do viajante aparece nas cenas', () => { const v = M.escreverObra({ capitulos: 1, semente: 'v22' }).viajante(); v.inventario = ['relógio de bolso']; const va = M.adaptarViajante(v, M.UNIVERSOS['ilhas-de-sal']); const o = M.escreverObra({ capitulos: 1, semente: 'v22b', universo: 'ilhas-de-sal', viajante: va, palavras: 1000 }); expect(o.capitulos[0].texto).toMatch(/relógio de bolso/); }, 60000);
+  it('BUG-022 inventário do viajante influencia a geração: chegada, posse no núcleo, gestos nas cenas, próxima travessia', () => {
+    // v4.59: o que funciona é guardado ao chegar (evento de posse), volta em gestos decididos pela cena e segue na próxima
+    // travessia; o que depende de tecnologia ausente é dito como sem uso e não vira posse
+    const v = M.escreverObra({ capitulos: 1, semente: 'v22' }).viajante(); v.inventario = ['relógio de bolso', 'celular', 'caderno de capa preta'];
+    const va = M.adaptarViajante(v, M.UNIVERSOS['ilhas-de-sal']); expect(va.inventario.find((x) => x.nome === 'celular').funciona).toBe(false);
+    const o = M.escreverObra({ capitulos: 6, semente: 'v22b', universo: 'ilhas-de-sal', viajante: va, palavras: 1000 }); const t = o.capitulos[0].texto;
+    expect(t).toMatch(/o relógio de bolso e o caderno de capa preta, trazidos de/); expect(t).toMatch(/O celular não dava sinal de vida/);
+    const N = o.nucleoAPI; const posse = N.eventosDoCapitulo(1).filter((e) => e.tipo === 'pegar' && e.instante.cena === 0).map((e) => N.entidadePorId(e.papeis.objeto)?.nome);
+    expect(posse).toEqual(expect.arrayContaining(['relógio de bolso', 'caderno de capa preta'])); expect(posse).not.toContain('celular');
+    const gestos = o.capitulos.flatMap((c) => c.frases).filter((f) => f.fonte === 'pertence do viajante'); expect(gestos.length).toBeGreaterThan(1);
+    expect(o.viajante().inventario).toEqual(expect.arrayContaining(['relógio de bolso', 'caderno de capa preta']));
+  }, 120000);
   it('BUG-023 decisões do protagonista passam pelo planejador do agente', () => { expect(obra.agentes.decisoesDoProtagonista ?? 0).toBeGreaterThan(0); }); // v4.23: o arco de cada capítulo sai de AG.decidirArco('G')
   it('BUG-024 pacote com enredo próprio (sem esqueleto do piloto) é aceito', () => { const p = structuredClone(M.PACOTES['ilhas-de-sal']); p.manifesto.enredo = 'generico'; expect(M.validarPacote(p)).toEqual([]); /* v4.45: e gera a obra pelo enredo genérico, sem o esqueleto do piloto */ const o = M.escreverObra({ pacote: p, capitulos: 2, semente: 'bug24', palavras: 500 }); expect(o.generico).toBe(true); expect(o.capitulos).toHaveLength(2); expect(o.capitulos.every((c) => c.palavras > 100)).toBe(true); for (const t of ['Gojo', 'Satoru', 'Infinito', 'jujutsu']) expect(o.capitulos.map((c) => c.texto).join(' ')).not.toContain(t); });
   it.fails('BUG-025 toda descrição tem finalidade narrativa registrada', () => { const d = obra.capitulos.flatMap((c) => c.frases).filter((f) => f.tipo === 'descricao'); expect(d.every((f) => f.finalidade)).toBe(true); });

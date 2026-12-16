@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-16 · v4.59.0 · Especificação mestra v6, incremento 59 (o que o viajante traz entra na história)
+
+Quando um personagem atravessa para outro universo, o que ele traz agora aparece: a chegada diz o que veio nos bolsos e o que parou de funcionar, ele guarda esses objetos, de vez em quando mexe neles nas cenas, e eles seguem com ele numa próxima travessia. O livro padrão não mudou.
+
 ## 2026-12-16 · v4.58.0 · Especificação mestra v6, incremento 58 (a revisão não apaga o que aconteceu)
 
 A revisão automática do capítulo podia cortar a única frase que contava um acontecimento, ou trocar uma frase de um jeito que contradizia o que aconteceu. Agora ela confere cada corte e cada troca contra os acontecimentos. O livro padrão não mudou.

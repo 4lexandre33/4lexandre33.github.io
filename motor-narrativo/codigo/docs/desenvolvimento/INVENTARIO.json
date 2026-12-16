@@ -1,10 +1,10 @@
 {
- "gerado": "2026-12-16T21:27:54.858Z",
+ "gerado": "2026-12-16T21:58:53.537Z",
  "totais": {
   "modulos": 102,
-  "linhas": 22263,
-  "kb": 1928,
-  "obraKB": 247,
+  "linhas": 22276,
+  "kb": 1931,
+  "obraKB": 248.6,
   "naGeracao": 56,
   "foraDaGeracao": [
    "analiseobra.js",
@@ -1268,10 +1268,11 @@
    "exposto": true
   },
   "multiverso.js": {
-   "linhas": 130,
-   "kb": 10.5,
+   "linhas": 137,
+   "kb": 11.6,
    "exportacoes": 7,
    "imports": [
+    "prosa.js",
     "pacotes.js"
    ],
    "importadoPor": [
@@ -1363,8 +1364,8 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 1795,
-   "kb": 247,
+   "linhas": 1801,
+   "kb": 248.6,
    "exportacoes": 6,
    "imports": [
     "escritor.js",
@@ -1579,6 +1580,7 @@
     "enredo-generico.js",
     "estaticos.js",
     "leitorseres.js",
+    "multiverso.js",
     "obra.js",
     "obra.js"
    ],

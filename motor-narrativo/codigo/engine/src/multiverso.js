@@ -13,6 +13,7 @@
  *
  * Funções puras (o estado vive na obra).
  */
+import { NOMES } from './prosa.js';
 import { EIXOS_REGRAS } from './pacotes.js';
 
 const tags = (r) => new Set([r?.tipo, ...(r?.tags || [])].filter(Boolean).map((x) => String(x).toLowerCase()));
@@ -96,6 +97,12 @@ export function frasesDeChegada(va, nomeEnergia) {
   if (fr.length) out.push(`${cap1(lista(fr))} ainda ${fr.length > 1 ? 'funcionavam' : 'funcionava'}, mas pela metade, e ${fr.length > 1 ? 'cobravam' : 'cobrava'} mais caro: a ${nomeEnergia} daquele lugar não era a mesma coisa.`);
   if (cv.length) out.push(`${cap1(lista(cv))} ${cv.length > 1 ? 'funcionaram' : 'funcionou'}, mas ${cv.length > 1 ? 'puxavam' : 'puxava'} outra coisa por dentro: ${cv[0].motivo}.`);
   if (va.ferimentos.ferido) out.push('O ferimento tinha vindo junto; doía igual nos dois mundos.');
+  // v4.59 · BUG-022: o que ele trouxe consigo (e o que deixou de funcionar ali)
+  const art = (nome) => { const n = NOMES.find((x) => x.s === nome); const g = n?.g ?? (/a$|ção$|dade$|gem$/.test(nome.split(' ')[0]) ? 'f' : 'm'); return (g === 'f' ? 'a ' : 'o ') + nome; };
+  const itens = (va.inventario || []).map((x) => (typeof x === 'string' ? { nome: x, funciona: true } : x)).filter((x) => x?.nome).map((x) => ({ ...x, nome: art(x.nome) }));
+  const ok = itens.filter((x) => x.funciona !== false), mortos = itens.filter((x) => x.funciona === false);
+  if (ok.length) out.push(`${ok.length > 1 ? 'Nos bolsos' : 'No bolso'}, ainda ${ok.length > 1 ? 'estavam' : 'estava'} ${ok.length > 3 ? ok.slice(0, 3).map((h) => h.nome).join(', ') + ' e mais algumas coisas' : lista(ok)}, ${ok.length > 1 ? 'trazidos' : 'trazido'} de ${va.origem?.nome ?? 'longe'}.`);
+  if (mortos.length) out.push(`${cap1(lista(mortos))} não ${mortos.length > 1 ? 'davam' : 'dava'} sinal de vida: ali não havia ${va.relatorio?.tecnologiaAusente?.includes('eletricidade') ? 'eletricidade' : 'como ' + (mortos.length > 1 ? 'funcionarem' : 'funcionar')}.`);
   const a = va.ausentes.filter((r) => r.afeto > 0).slice(0, 2).map((r) => r.nome);
   if (a.length) out.push(`${a.join(' e ')} ${a.length > 1 ? 'tinham' : 'tinha'} ficado do outro lado.`);
   return out;

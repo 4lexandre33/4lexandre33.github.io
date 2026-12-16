@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.58.0';
+export const VERSAO_CHECKPOINT = '4.59.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -320,6 +320,8 @@ export function* gerarObra(opcoes = {}) {
   const LIMV = validarLimites(opcoes.limites); if (LIMV.erros.length) throw new Error('limites inválidos: ' + LIMV.erros.join('; '));
   const LIM = LIMV.limites; // v4.0 · seção 68
   const VIAJ = opcoes.viajante || null;
+  // v4.59 · BUG-022: o que o viajante trouxe e ainda funciona: um nome do léxico (ou um nome feito na hora, com o mesmo formato)
+  const PERTENCES = (VIAJ?.inventario || []).map((x) => (typeof x === 'string' ? { nome: x, funciona: true } : x)).filter((x) => x?.nome && x.funciona !== false).map((x) => NOMES_PROSA.find((n) => n.s === x.nome) || { g: /a$|ção$|dade$|gem$/.test(x.nome.split(' ')[0]) ? 'f' : 'm', s: x.nome, p: x.nome.replace(/^(\S+)/, '$1s'), cl: ['peq', 'mini'], amb: ['*'] });
   const U = VIAJ ? { ...U0, tecnicas: { ...U0.tecnicas, G: tecnicasDoViajante(VIAJ) }, termos: termosComViajante(U0, VIAJ) } : U0;
   const FIGURANTES = U.figurantes; const VOC = criarVocabulario(U); // termos do piloto → termos do universo
   // seis formas de arco (Jockers; Reagan et al.): a sorte-alvo do capítulo puxa os desfechos
@@ -1277,6 +1279,10 @@ export function* gerarObra(opcoes = {}) {
       const mov = escolher(['foi até', 'voltou para', 'atravessou', 'chegou a', 'seguiu para', 'passou por'], 'mov');
       tentar(() => frase(k === 0 && c === 0 ? `${P.G.nome} acordou ${/^a /.test(lugar.curto) ? 'na' : 'no'} ${lugar.curto.replace(/^(a|o) /, '')}.`
         : novoLugar ? `${q}, ${ref('G')} ${mov} ${lugar.curto}.` : `${q}, ${G.ambiente(lugar.amb, 'pp') || 'nada mudou'}.`, { tipo: 'transicao', cena: tipo }, true), 3);
+      // v4.59 · BUG-022: ao chegar, ele guarda o que trouxe (a posse fica no núcleo e segue numa próxima travessia); depois, de vez
+      // em quando a cena decide um gesto com um desses pertences (só prosa: olhar, girar, conferir — nada muda no mundo)
+      if (PERTENCES.length && c === 0 && k === 0) for (const n of PERTENCES) { const i = G.instancia(n, false); if (i && MW.efeitoVerboValidado('guardar', i, P.G.nome) !== false) { NUC.confirmar(); MW.confirmarCandidato?.(); } else MW.desfazerCandidato?.(); }
+      if (PERTENCES.length && !(k === 0 && c === 0) && (GD ? GD.plot() : rnd()) < 0.3) { const n = PERTENCES[Math.floor((GD ? GD.plot() : rnd()) * PERTENCES.length)]; const o = (n.g === 'f' ? 'a ' : 'o ') + n.s; tentar(() => frase(`${ref('G')} ${escolher([`tirou ${o} do bolso e ficou olhando um tempo`, ...(n.cl.includes('mini') ? [`girou ${o} entre os dedos, sem pensar`] : []), `conferiu se ${o} ainda estava ali`, `apertou ${o} no bolso, como quem segura um pedaço de casa`, `pensou em ${o}, a última coisa que tinha vindo com ele`], 'pertence')}.`, { tipo: 'interior', quem: 'G', funcao: 'interiorizar', fonte: 'pertence do viajante' }, 'medio'), 3); }
       ctx.ultimo = 'G'; ctx.penultimoOutros = ['G'];
       sentir();
       if (rnd() < 0.6) sentir();

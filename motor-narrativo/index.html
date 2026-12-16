@@ -3191,7 +3191,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.58.0";
+  var VERSAO = "4.59.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -20601,6 +20601,15 @@ N11.extincao 0.5: sumir desaparecer
     if (fr2.length) out.push(`${cap19(lista5(fr2))} ainda ${fr2.length > 1 ? "funcionavam" : "funcionava"}, mas pela metade, e ${fr2.length > 1 ? "cobravam" : "cobrava"} mais caro: a ${nomeEnergia} daquele lugar não era a mesma coisa.`);
     if (cv.length) out.push(`${cap19(lista5(cv))} ${cv.length > 1 ? "funcionaram" : "funcionou"}, mas ${cv.length > 1 ? "puxavam" : "puxava"} outra coisa por dentro: ${cv[0].motivo}.`);
     if (va.ferimentos.ferido) out.push("O ferimento tinha vindo junto; doía igual nos dois mundos.");
+    const art2 = (nome) => {
+      const n2 = NOMES.find((x) => x.s === nome);
+      const g = n2?.g ?? (/a$|ção$|dade$|gem$/.test(nome.split(" ")[0]) ? "f" : "m");
+      return (g === "f" ? "a " : "o ") + nome;
+    };
+    const itens = (va.inventario || []).map((x) => typeof x === "string" ? { nome: x, funciona: true } : x).filter((x) => x?.nome).map((x) => ({ ...x, nome: art2(x.nome) }));
+    const ok = itens.filter((x) => x.funciona !== false), mortos = itens.filter((x) => x.funciona === false);
+    if (ok.length) out.push(`${ok.length > 1 ? "Nos bolsos" : "No bolso"}, ainda ${ok.length > 1 ? "estavam" : "estava"} ${ok.length > 3 ? ok.slice(0, 3).map((h) => h.nome).join(", ") + " e mais algumas coisas" : lista5(ok)}, ${ok.length > 1 ? "trazidos" : "trazido"} de ${va.origem?.nome ?? "longe"}.`);
+    if (mortos.length) out.push(`${cap19(lista5(mortos))} não ${mortos.length > 1 ? "davam" : "dava"} sinal de vida: ali não havia ${va.relatorio?.tecnologiaAusente?.includes("eletricidade") ? "eletricidade" : "como " + (mortos.length > 1 ? "funcionarem" : "funcionar")}.`);
     const a = va.ausentes.filter((r) => r.afeto > 0).slice(0, 2).map((r) => r.nome);
     if (a.length) out.push(`${a.join(" e ")} ${a.length > 1 ? "tinham" : "tinha"} ficado do outro lado.`);
     return out;
@@ -23414,7 +23423,7 @@ ${corpo.join("\n\n")}`;
   var VALIDACAO = { "embaralhar": { "total": 0.875, "antigo": 0 }, "concordancia": { "total": 1, "antigo": 0 }, "duplicar": { "total": 1, "antigo": 1 }, "semResposta": { "total": 1, "antigo": 0.833 }, "inchar": { "total": 1, "antigo": 1 }, "vocabularioRaro": { "total": 0.792, "antigo": 0 } };
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.58.0";
+  var VERSAO_CHECKPOINT = "4.59.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v) => verboDoMundo(v.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v) => !verboDoMundo(v.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -23560,6 +23569,7 @@ estudar de perto||peq fixo
     if (LIMV.erros.length) throw new Error("limites inválidos: " + LIMV.erros.join("; "));
     const LIM = LIMV.limites;
     const VIAJ = opcoes.viajante || null;
+    const PERTENCES = (VIAJ?.inventario || []).map((x) => typeof x === "string" ? { nome: x, funciona: true } : x).filter((x) => x?.nome && x.funciona !== false).map((x) => NOMES.find((n) => n.s === x.nome) || { g: /a$|ção$|dade$|gem$/.test(x.nome.split(" ")[0]) ? "f" : "m", s: x.nome, p: x.nome.replace(/^(\S+)/, "$1s"), cl: ["peq", "mini"], amb: ["*"] });
     const U = VIAJ ? { ...U0, tecnicas: { ...U0.tecnicas, G: tecnicasDoViajante(VIAJ) }, termos: termosComViajante(U0, VIAJ) } : U0;
     const FIGURANTES = U.figurantes;
     const VOC2 = criarVocabulario(U);
@@ -25762,6 +25772,18 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         sincronizarHora();
         const mov = escolher2(["foi até", "voltou para", "atravessou", "chegou a", "seguiu para", "passou por"], "mov");
         tentar2(() => frase(k === 0 && c === 0 ? `${P4.G.nome} acordou ${/^a /.test(lugar.curto) ? "na" : "no"} ${lugar.curto.replace(/^(a|o) /, "")}.` : novoLugar ? `${q}, ${ref("G")} ${mov} ${lugar.curto}.` : `${q}, ${G2.ambiente(lugar.amb, "pp") || "nada mudou"}.`, { tipo: "transicao", cena: tipo }, true), 3);
+        if (PERTENCES.length && c === 0 && k === 0) for (const n of PERTENCES) {
+          const i = G2.instancia(n, false);
+          if (i && MW.efeitoVerboValidado("guardar", i, P4.G.nome) !== false) {
+            NUC.confirmar();
+            MW.confirmarCandidato?.();
+          } else MW.desfazerCandidato?.();
+        }
+        if (PERTENCES.length && !(k === 0 && c === 0) && (GD ? GD.plot() : rnd()) < 0.3) {
+          const n = PERTENCES[Math.floor((GD ? GD.plot() : rnd()) * PERTENCES.length)];
+          const o = (n.g === "f" ? "a " : "o ") + n.s;
+          tentar2(() => frase(`${ref("G")} ${escolher2([`tirou ${o} do bolso e ficou olhando um tempo`, ...n.cl.includes("mini") ? [`girou ${o} entre os dedos, sem pensar`] : [], `conferiu se ${o} ainda estava ali`, `apertou ${o} no bolso, como quem segura um pedaço de casa`, `pensou em ${o}, a última coisa que tinha vindo com ele`], "pertence")}.`, { tipo: "interior", quem: "G", funcao: "interiorizar", fonte: "pertence do viajante" }, "medio"), 3);
+        }
         ctx.ultimo = "G";
         ctx.penultimoOutros = ["G"];
         sentir();

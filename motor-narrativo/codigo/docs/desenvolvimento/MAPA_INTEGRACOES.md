@@ -70,7 +70,7 @@ Quem importa quem (gerado do código).
 | metas.js | serializacao.js | estaticos.js, index.js, obra.js |
 | morfologia.js | — | criticas.js, discurso.js, estaticos.js, focalizacao.js, index.js, obra.js, pacotes.js, semantica.js, sintaxe.js |
 | motivos.js | serializacao.js | agentes.js, estaticos.js, index.js, obra.js, saga.js |
-| multiverso.js | pacotes.js | estaticos.js, index.js, obra.js |
+| multiverso.js | prosa.js, pacotes.js | estaticos.js, index.js, obra.js |
 | mundo.js | seres.js, serializacao.js, acoes.js | estaticos.js, index.js, index.js, obra.js |
 | narrativa.js | serializacao.js | criticas.js, estaticos.js, index.js, obra.js |
 | nucleo.js | serializacao.js, coletivos.js, espaco-tempo.js | acoes.js, contratos.js, enredo-generico.js, estaticos.js, index.js, index.js, obra.js, pacotes.js |
@@ -84,7 +84,7 @@ Quem importa quem (gerado do código).
 | planejador.js | acoes.js | index.js |
 | pontuacao.js | qualidade.js, criticas.js, semantica.js | index.js, obra.js, revisao.js |
 | preprocessar.js | lexico.js | camadas.js, classes.js, eventos.js, index.js, index.js, personagens.js |
-| prosa.js | serializacao.js, seres.js | criticos.js, dialogo.js, enredo-generico.js, estaticos.js, leitorseres.js, obra.js, obra.js |
+| prosa.js | serializacao.js, seres.js | criticos.js, dialogo.js, enredo-generico.js, estaticos.js, leitorseres.js, multiverso.js, obra.js, obra.js |
 | psicologia.js | — | index.js |
 | qualidade.js | criticos.js | analiseobra.js, criticas.js, index.js, intencoes.js, pontuacao.js |
 | re.js | — | camadas.js, eventos.js, index.js, lexico.js, segmentar.js |
