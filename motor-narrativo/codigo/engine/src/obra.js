@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.62.0';
+export const VERSAO_CHECKPOINT = '4.63.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -393,7 +393,7 @@ export function* gerarObra(opcoes = {}) {
   const AG = criarAgentes({ P, nucleo: NUC, semente: `${opcoes.semente ?? ''}|${U.nome}`, simulados: SIMULADOS, fatorPlanejamento: LIM.fatorPlanejamento, limiteCacheGOAP: opcoes.experimento?.limiteCacheGOAP ?? 512 });
   if (VIAJ?.personalidade && AG.A.G) { Object.assign(AG.A.G.tracos, VIAJ.personalidade); Object.assign(AG.A.G.tracosBase, VIAJ.personalidade); }
   // Fase 5: inteligência narrativa (ritmo, HTN + busca em feixe, contratos de cena, preparação e pagamento, mistérios, leitor)
-  const NI = criarNarrativa({ nCap, rnd: rndD, genero: opcoes.genero || U.genero || 'realista', largura: LIM.larguraFeixe });
+  const NI = criarNarrativa({ nCap, rnd: rndD, genero: opcoes.genero || U.genero || 'realista', largura: LIM.larguraFeixe, ritmoAntigo: !!opcoes.experimento?.ritmoAntigo, forcaRitmo: opcoes.experimento?.forcaRitmo ?? 3 });
   const GC = criarGrafoCausal(NUC, { semPoda: !!opcoes.experimento?.causalCompleto }); // grafo causal tipado sobre o histórico do núcleo
   let dentroDeTentativa = 0; const emissoesEmTentativa = {}; const DIARIO = []; // diário do candidato: desfaz o que ele mudou fora do núcleo
   const anotar = (fn) => { if (dentroDeTentativa && !EXP.semTransacaoProsa && !planejando) DIARIO.push(fn); }; // v4.2 · P01-B: rastreia emissão definitiva feita por candidato

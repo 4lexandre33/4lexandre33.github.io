@@ -38,10 +38,30 @@ export const TRANSFORMA = { treino: ['estado', 'objetivo'], luta: ['mundo', 'est
 const t = (tipo) => TENSAO_CENA[tipo] ?? 0.35;
 
 /** Curva-alvo de tensão da obra: sobe da abertura ao fim, com picos a cada 3 capítulos e vale logo depois (tentativa e falha). */
-export function alvoTensao(cap, nCap) {
+/** A curva antiga (até a v4.62): subida global com ciclo fixo de 4. Fica para comparação e para `ritmoAntigo`. */
+export function alvoTensaoAntigo(cap, nCap) {
   const x = nCap > 1 ? (cap - 1) / (nCap - 1) : 0.5;
   const ciclo = [0.0, 0.12, 0.22, -0.18][(cap - 1) % 4];
   return Math.max(0.1, Math.min(0.95, 0.32 + 0.38 * x + ciclo + (x > 0.9 ? 0.15 : 0)));
+}
+// v4.63 · BUG-033 (seções 61 e 65): ritmo por arco, não por curva global. Os capítulos se agrupam em sequências de 24;
+// cada sequência se divide em arcos de 4 a 8 capítulos (tamanho por hash da sequência — O(1) por capítulo, mesmo com
+// 100 mil); cada arco sobe até o clímax e desce na resolução, com intensidade própria. Nada cresce uniformemente: só
+// o fim da obra (quando o tamanho é conhecido) ganha o reforço do clímax final.
+const hashU = (a, b = 0) => { let h = (Math.imul(a + 0x9e3779b9, 0x85ebca6b) ^ Math.imul(b + 0x7f4a7c15, 0xc2b2ae35)) >>> 0; h = Math.imul(h ^ (h >>> 16), 0x45d9f3b) >>> 0; h = Math.imul(h ^ (h >>> 16), 0x45d9f3b) >>> 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+const SEQ = 24;
+/** Arco do capítulo: { indice, inicio, tamanho, fase (0..1), intensidade }. */
+export function arcoDoCapitulo(cap) {
+  const b = Math.floor((cap - 1) / SEQ), base = b * SEQ; const tam = []; let soma = 0;
+  for (let j = 0; soma < SEQ; j++) { const r = SEQ - soma; const L = r <= 8 ? r : 4 + Math.floor(hashU(b, j) * (Math.min(8, r - 4) - 4 + 1)); tam.push(L); soma += L; } // 4 a 8, e a sobra nunca fica menor que 4
+  let ini = base + 1, j = 0; while (cap >= ini + tam[j]) { ini += tam[j]; j++; }
+  const L = tam[j]; return { indice: b * 8 + j, inicio: ini, tamanho: L, fase: L > 1 ? (cap - ini) / (L - 1) : 1, intensidade: 0.62 + 0.28 * hashU(b, 100 + j) };
+}
+export function alvoTensao(cap, nCap) {
+  const a = arcoDoCapitulo(cap); const pc = 0.72;
+  const f = a.fase <= pc ? Math.pow(a.fase / pc, 1.2) : 1 - ((a.fase - pc) / (1 - pc)) * 0.75; // sobe até o clímax, desce na resolução
+  const lo = 0.24; const x = nCap > 1 ? (cap - 1) / (nCap - 1) : 0;
+  return Math.max(0.1, Math.min(0.95, lo + (a.intensidade - lo) * f + (nCap > 8 && x > 0.9 ? 0.12 : 0)));
 }
 
 /** Pontua uma sequência de cenas (quanto maior, melhor). Usada inteira e por prefixo na busca em feixe. */
@@ -86,9 +106,10 @@ export function buscarOrdem(multiset, { central = null, largura = 6, rnd = Math.
   return { melhor: fim[0], alternativas: fim.slice(1, 3), examinados };
 }
 
-export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6 } = {}) {
-  const FABRICAS = { niSemImplicacao: () => () => ({}), niVies: (quer, pad) => (tipo) => {
-      const ta = TENSAO_ARCO[tipo] ?? 0.4; let b = -3 * Math.abs(ta - quer);
+export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6, ritmoAntigo = false, forcaRitmo = 3 } = {}) {
+  const CTL = { ema: null, descanso: null, decisoes: [] }; // v4.63: estado do controlador de ritmo (vai no checkpoint)
+  const FABRICAS = { niSemImplicacao: () => () => ({}), niVies: (quer, pad, peso = 3) => (tipo) => {
+      const ta = TENSAO_ARCO[tipo] ?? 0.4; let b = -peso * Math.abs(ta - quer);
       if (pad.length === 2 && pad[0] === pad[1] && pad[0].startsWith(tipo + ':')) b -= 1.5;
       return +b.toFixed(3);
     } };
@@ -115,17 +136,25 @@ export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6 } =
     };
     v.tensao = +Math.min(1, v.tensao).toFixed(3); v.frustracao = +v.frustracao.toFixed(2); v.satisfacao = +v.satisfacao.toFixed(2);
     const padrao = `${capObj.arco || '—'}:${v.frustracao > v.satisfacao ? 'falha' : 'avanço'}`;
-    ritmo.push({ cap: capObj.numero, ...v, alvo: +alvoTensao(capObj.numero, nCap).toFixed(3), arco: capObj.arco || null, padrao });
+    ritmo.push({ cap: capObj.numero, ...v, alvo: +(ritmoAntigo ? alvoTensaoAntigo : alvoTensao)(capObj.numero, nCap).toFixed(3), arco: capObj.arco || null, padrao });
+    CTL.ema = CTL.ema == null ? v.tensao : +(0.5 * v.tensao + 0.5 * CTL.ema).toFixed(4); // suavização temporal
     { const x = ritmo[ritmo.length - 1], a = ritmo[ritmo.length - 2], b = ritmo[ritmo.length - 3]; RT.n++; RT.somaT += x.tensao; RT.somaT2 += x.tensao * x.tensao; RT.somaDist += Math.abs(x.tensao - x.alvo); if (a && b && x.padrao === a.padrao && x.padrao === b.padrao) RT.repetidos++; }
     return v;
   }
   /** Viés para a escolha do arco do capítulo `cap`: aproxima da curva-alvo e foge do mesmo padrão repetido. */
   function viesArco(cap) {
+    if (ritmoAntigo) { const alvo = alvoTensaoAntigo(cap, nCap); const ult = ritmo.slice(-2); const media = ult.length ? ult.reduce((a, x) => a + x.tensao, 0) / ult.length : alvo; return fabricar(FABRICAS, 'niVies', Math.max(0.1, Math.min(0.95, alvo + (alvo - media) * 0.5)), ult.map((x) => x.padrao)); }
+    // v4.63 · seção 65: realimentação. erro = alvo − observado (média móvel exponencial); o pedido corrige parte do erro,
+    // dentro de limites; histerese: depois de dois capítulos acima do alvo, descanso até a tensão suavizada voltar para
+    // baixo dele (sem oscilar); no começo de arco, a tensão recomeça baixa
     const alvo = alvoTensao(cap, nCap); const ult = ritmo.slice(-2);
-    const media = ult.length ? ult.reduce((a, x) => a + x.tensao, 0) / ult.length : alvo;
-    const quer = Math.max(0.1, Math.min(0.95, alvo + (alvo - media) * 0.5)); // compensa o que ficou abaixo ou acima
+    const ema = CTL.ema ?? alvo; const erro = alvo - ema;
+    if (!CTL.descanso && ult.length === 2 && ult.every((x) => x.tensao > x.alvo + 0.1)) CTL.descanso = cap;
+    else if (CTL.descanso && ema < alvo) CTL.descanso = null;
+    const quer = Math.max(0.1, Math.min(0.95, CTL.descanso ? Math.min(alvo, 0.3) : alvo + 0.6 * erro /* descanso é descanso, mesmo no clímax do arco */));
+    const pesoVies = forcaRitmo; CTL.decisoes.push({ cap, alvo: +alvo.toFixed(3), ema: +ema.toFixed(3), quer: +quer.toFixed(3), modo: CTL.descanso ? 'descanso' : erro > 0.08 ? 'subir' : erro < -0.08 ? 'baixar' : 'manter', arco: arcoDoCapitulo(cap).indice }); if (CTL.decisoes.length > 60) CTL.decisoes.shift();
     const pad = ult.map((x) => x.padrao);
-    return fabricar(FABRICAS, 'niVies', quer, pad); // v4.3: função nomeada (entra no checkpoint)
+    return fabricar(FABRICAS, 'niVies', quer, pad, pesoVies); // v4.3: função nomeada (entra no checkpoint)
   }
   function uniformidade() { // desvio padrão da tensão medida (ritmo uniforme = baixo)
     if (RT.n < 2) return null; if (RT.n === ritmo.length) { const m = ritmo.reduce((a, x) => a + x.tensao, 0) / ritmo.length; return +Math.sqrt(ritmo.reduce((a, x) => a + (x.tensao - m) ** 2, 0) / ritmo.length).toFixed(3); }
@@ -144,13 +173,21 @@ export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6 } =
     const pede = new Set(dem.map((d) => d.tipo)); if (ferido) pede.add('cura');
     for (const tp of pede) if (!cenas.includes(tp)) { const ms = trocar(cenas, tp); if (ms) metodos.push({ nome: `demanda: ${tp}`, ms, demanda: tp }); }
     if (pede.size > 1) { let ms = [...cenas]; const feitas = []; for (const tp of pede) if (!ms.includes(tp)) { const m2 = trocar(ms, tp); if (m2) { ms = m2; feitas.push(tp); } } if (feitas.length > 1) metodos.push({ nome: `demandas: ${feitas.join(', ')}`, ms, demanda: feitas }); }
-    const ult = ritmo.slice(-2); const quente = ult.length === 2 && ult.every((x) => x.tensao > alvoTensao(x.cap, nCap) + 0.08);
+    const ult = ritmo.slice(-2); const quente = ult.length === 2 && ult.every((x) => x.tensao > (ritmoAntigo ? alvoTensaoAntigo : alvoTensao)(x.cap, nCap) + 0.08);
     if (quente) { const i = cenas.findIndex((x, j) => t(x) > 0.7 && x !== central && cenas.indexOf(x) !== j); if (i >= 0) { const ms = [...cenas]; ms[i] = 'pausa'; metodos.push({ nome: 'respiro', ms }); } }
+    // v4.63 · seção 65: o pedido do controlador (alvo corrigido pelo erro) também escolhe a composição — respiro quando o
+    // plano está acima dele, pressão (uma ameaça no lugar de uma cena de enchimento) quando está abaixo
+    const quer = !ritmoAntigo && CTL.decisoes.length && CTL.decisoes[CTL.decisoes.length - 1].cap === cap ? CTL.decisoes[CTL.decisoes.length - 1].quer : null;
+    const tPlano = (ms) => ms.reduce((a, x) => a + t(x), 0) / Math.max(1, ms.length);
+    if (quer != null) {
+      if (tPlano(cenas) > quer + 0.06 && !metodos.some((m) => m.nome === 'respiro')) { let im = -1; cenas.forEach((x, j) => { if (x !== central && t(x) > 0.5 && (im < 0 || t(x) > t(cenas[im]))) im = j; }); if (im >= 0) { const ms = [...cenas]; ms[im] = 'pausa'; metodos.push({ nome: 'respiro (ritmo)', ms, ritmo: true }); } }
+      if (tPlano(cenas) < quer - 0.06) { const ms = trocar(cenas, 'ameaca'); if (ms) metodos.push({ nome: 'pressão (ritmo)', ms, ritmo: true }); }
+    }
     let melhor = null; const avaliados = [];
     for (const m of metodos) {
       const r = buscarOrdem(m.ms, { central, rnd, cap1: cap === 1, largura });
       // demanda atendida vale ponto (o plano serve ao estado); respiro só vale se o ritmo pede
-      const bonus = (m.demanda ? 2 * [].concat(m.demanda).length : 0) + (m.nome === 'respiro' ? 1.5 : 0);
+      const bonus = (m.demanda ? 2 * [].concat(m.demanda).length : 0) + (m.nome === 'respiro' ? 1.5 : 0) + (quer != null ? -forcaRitmo * Math.abs(tPlano(r.melhor.seq) - quer) : 0);
       const s = +(r.melhor.s + bonus).toFixed(3);
       avaliados.push({ metodo: m.nome, seq: r.melhor.seq, s, motivos: r.melhor.motivos, examinados: r.examinados });
       if (!melhor || s > melhor.s) melhor = { ...m, seq: r.melhor.seq, s, r };
@@ -269,6 +306,8 @@ export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6 } =
     const ps = [...preps.values()]; const porEstado = ps.reduce((m, p) => ((m[p.estado] = (m[p.estado] || 0) + 1), m), {});
     const cs = contratos;
     return {
+      controleRitmo: { decisoes: CTL.decisoes.slice(-60), modos: CTL.decisoes.reduce((m, x) => ((m[x.modo] = (m[x.modo] || 0) + 1), m), {}), ema: CTL.ema, descanso: CTL.descanso }, // v4.63
+      
       ritmo: ritmo.slice(-60), uniformidadeTensao: uniformidade(), distanciaAlvo: RT.n ? +((RT.n === ritmo.length ? ritmo.reduce((a, x) => a + Math.abs(x.tensao - x.alvo), 0) : RT.somaDist) / RT.n).toFixed(3) : null,
       padroesRepetidos: RT.repetidos,
       planos: planos.slice(-30).map((p) => ({ cap: p.cap, arco: p.arco, metodo: p.metodo, cenas: p.cenas, original: p.original, pontuacao: p.pontuacao, motivos: p.motivos, alternativas: p.alternativas.map((a) => ({ metodo: a.metodo, cenas: a.seq, pontuacao: a.s })) })),
@@ -282,5 +321,5 @@ export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6 } =
     };
   }
 
-  return exporEstado({ compactar, FABRICAS, medir, viesArco, uniformidade, planejarCapitulo, replanejar, demandar, demandas, abrirContrato, fecharContrato, preparar, pagar, revisarPreparacoes, devidas, preps, criarMisterio, pista, evidencia, revelar, linhaDeHipotese, misterios, leitor, lerFrase, precisaContexto, exportar, ritmo, planos, contratos }, { ritmo, planos, replanejamentos, contratos, preps, misterios, leitor, demandas, CF, RT }, { prepSeq: [() => prepSeq, (x) => { prepSeq = x; }] });
+  return exporEstado({ compactar, FABRICAS, medir, viesArco, uniformidade, planejarCapitulo, replanejar, demandar, demandas, abrirContrato, fecharContrato, preparar, pagar, revisarPreparacoes, devidas, preps, criarMisterio, pista, evidencia, revelar, linhaDeHipotese, misterios, leitor, lerFrase, precisaContexto, exportar, ritmo, planos, contratos, controle: CTL }, { ritmo, planos, replanejamentos, contratos, preps, misterios, leitor, demandas, CF, RT, CTL }, { prepSeq: [() => prepSeq, (x) => { prepSeq = x; }] });
 }

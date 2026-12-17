@@ -127,7 +127,24 @@ describe('defeitos arquiteturais v4.0', () => {
     const it = M.gerarObra({ capitulos: 10, semente: 'b32', palavras: 900, leve: true, auditarFontes: true }); let r; while (!(r = it.next()).done);
     const F = r.value.observabilidade.fontes; for (const k of ['fisico', 'posse', 'local', 'relacao', 'saber', 'fichas', 'coisas']) { expect(F[k].verificados, k).toBeGreaterThan(0); expect(F[k].divergentes, k).toBe(0); } // v4.10: conhecimento e estado das coisas também
   }, 120000);
-  it.fails('BUG-033 ritmo não é uma curva global periódica', () => { const a = [1, 2, 3, 4, 5, 6, 7, 8].map((c) => M.alvoTensao(c, 100)); expect(a[4] - a[0]).not.toBeCloseTo(0.38 * 4 / 99, 5); });
+  it('BUG-033 ritmo não é uma curva global periódica', () => { const a = [1, 2, 3, 4, 5, 6, 7, 8].map((c) => M.alvoTensao(c, 100)); expect(a[4] - a[0]).not.toBeCloseTo(0.38 * 4 / 99, 5); });
+  it('BUG-033 cada arco tem dinâmica própria; nada cresce uniformemente até o fim; o controlador realimenta', () => {
+    // v4.63 (seções 61 e 65): arcos de 4 a 8 capítulos, cada um sobe até o clímax e desce na resolução
+    const N = 100000; const arcos = new Map();
+    for (let c = 1; c <= 480; c++) { const a = M.arcoDoCapitulo(c); expect(a.tamanho).toBeGreaterThanOrEqual(4); expect(a.tamanho).toBeLessThanOrEqual(8); (arcos.get(a.indice) || arcos.set(a.indice, []).get(a.indice)).push(M.alvoTensao(c, N)); }
+    expect(new Set([...arcos.values()].map((v) => v.length)).size).toBeGreaterThan(2); // tamanhos variados, sem período fixo
+    for (const v of arcos.values()) { const pico = v.indexOf(Math.max(...v)); expect(pico).toBeGreaterThan(0); expect(v[v.length - 1]).toBeLessThan(v[pico]); } // sobe e resolve
+    // sem tendência global: a média de cada trecho de 2.000 capítulos fica no mesmo nível ao longo de 100 mil
+    const media = (de) => { let s = 0; for (let c = de; c < de + 2000; c++) s += M.alvoTensao(c, N); return s / 2000; };
+    const ms = [1, 20001, 50001, 80001].map(media); expect(Math.max(...ms) - Math.min(...ms)).toBeLessThan(0.03);
+    // O(1): o capítulo 99.999 sai tão rápido quanto o 1
+    const t0 = performance.now(); for (let i = 0; i < 2000; i++) M.alvoTensao(99000 + i, N); expect(performance.now() - t0).toBeLessThan(200);
+    // na obra: o controlador decide subir, baixar, manter ou descansar (histerese), e o planejador compõe por ele
+    const o = M.escreverObra({ capitulos: 40, semente: 'rt33', palavras: 900, leve: true }); const C = o.narrativa.controleRitmo;
+    expect(Object.keys(C.modos).length).toBeGreaterThanOrEqual(3); expect(C.decisoes.every((d) => d.quer >= 0.1 && d.quer <= 0.95)).toBe(true);
+    expect(Object.keys(o.narrativa.metodos).some((m) => /ritmo/.test(m))).toBe(true);
+    const ant = M.escreverObra({ capitulos: 12, semente: 'rt33', palavras: 900, leve: true, experimento: { ritmoAntigo: true } }); expect(ant.narrativa.ritmo[11].alvo).toBeCloseTo(M.alvoTensaoAntigo(12, 12), 3);
+  }, 300000);
   it.fails('BUG-034 avaliação com humanos na calibração', () => { expect(M.VALIDACAO_CALIBRACAO?.humana).toBeDefined(); });
   it.fails('BUG-035 maioria das ações sai da gramática composicional', () => { const fs = obra.capitulos.flatMap((c) => c.frases).filter((f) => f.tipo === 'acao'); expect(fs.filter((f) => f.sintaxe).length / fs.length).toBeGreaterThan(0.5); });
   it('BUG-036 maioria das frases nasce de um evento', () => { const fs = obra.capitulos.flatMap((c) => c.frases).filter((f) => f.tipo !== 'quebra'); expect(fs.filter((f) => f.ev).length / fs.length).toBeGreaterThan(0.5); });

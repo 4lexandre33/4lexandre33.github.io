@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-16 · v4.63.0 · Especificação mestra v6, incremento 63 (ritmo por arcos)
+
+A tensão da história deixou de subir sem parar até o último capítulo. Agora a obra se organiza em arcos de 4 a 8 capítulos, cada um com subida, clímax e resolução próprios. Um controlador observa a tensão de fato e ajusta o plano: põe um respiro quando a história ficou tensa demais e uma ameaça quando ficou morna. A nota não mudou.
+
 ## 2026-12-16 · v4.62.0 · Especificação mestra v6, incremento 62 (menos repetição de perto)
 
 O livro agora lembra as frases dos últimos dez capítulos e não usa a mesma frase pronta uma terceira vez nesse intervalo. Isso reduz a repetição sem encurtar o texto nem baixar a nota. A repetição de longo prazo, ao longo de centenas de capítulos, continua: para resolvê-la de verdade, o motor precisa gerar frases mais variadas, e isso é uma etapa futura do grafo. Também foi corrigido um defeito escondido, que fazia objetos sumirem da cena quando uma frase era recusada.

@@ -2723,7 +2723,10 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 7
+      "estimativaComplexidade": 7,
+      "notas": [
+        "v4.63 (BUG-033): a tensão medida por capítulo varia pouco (desvio ~0,07) — o controlador de ritmo precisa de uma medida mais rica para acompanhar o alvo."
+      ]
     },
     {
       "estado": "pendente",
@@ -6820,8 +6823,14 @@
       "estimativaComplexidade": 3
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-033 ritmo não é uma curva global periódica",
+          "data": "2026-12-17"
+        }
+      ],
       "id": "P01-BUG-033",
       "fase": "P01",
       "titulo": "Corrigir BUG-033: Ritmo global periódico",
@@ -6849,7 +6858,10 @@
       "riscos": [],
       "migracao": null,
       "rollback": "reverter o commit",
-      "estimativaComplexidade": 3
+      "estimativaComplexidade": 3,
+      "notas": [
+        "v4.63: alvo por arco (4–8 cap., O(1)), sem tendência global em 100 mil; controlador com EMA, histerese/descanso, decisões registradas; composição do plano pelo pedido (respiro/pressão). A/B: 8 cap. idêntico; 40 cap. nova +0,04, antiga −0,01 — neutro. Acompanhamento do alvo: correlação 0,20 (antiga 0,19), distância 0,15 (antiga 0,22); limite: a medida de tensão varia pouco (P07-B)."
+      ]
     },
     {
       "estado": "pendente",

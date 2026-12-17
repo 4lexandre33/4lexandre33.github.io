@@ -2,6 +2,28 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 63 · 2026-12-16 · v4.63.0 · BUG-033 (ritmo por arco, com realimentação)
+
+- **O defeito:** `alvoTensao` era uma curva global (0,32 + 0,38 × posição na obra) com ciclo fixo de 4 capítulos. Numa obra de 100 mil capítulos, a tensão subiria uniformemente até o fim (seção 61).
+- **A correção (seções 61 e 65):**
+  - **alvo por arco (`arcoDoCapitulo`):** sequências de 24 capítulos divididas em arcos de 4 a 8, com tamanho por hash (O(1) por capítulo; 2.000 cálculos no capítulo 99.000 em menos de 200 ms);
+  - **forma de cada arco:** sobe até o clímax (72% do arco) e desce na resolução, com intensidade própria (0,62 a 0,90);
+  - **sem tendência global:** a média por trecho de 2.000 capítulos varia menos de 0,03 ao longo de 100 mil; só o fim da obra ganha o reforço do clímax final;
+  - **realimentação:** a tensão observada é suavizada (média móvel exponencial, α=0,5); o pedido é o alvo mais 0,6 × erro, entre 0,1 e 0,95;
+  - **histerese:** depois de dois capítulos acima do alvo (+0,1), descanso (pedido de no máximo 0,3, mesmo no clímax do arco) até a tensão suavizada voltar para baixo do alvo, sem oscilar. Um teste antigo ("depois de dois capítulos tensos, o arco calmo ganha") pegou a primeira versão, em que o descanso ainda pedia tensão alta no clímax;
+  - **decisões registradas:** subir, baixar, manter, descanso, em `narrativa.controleRitmo`;
+  - **alavanca nova:** o planejador do capítulo compõe pelo pedido. "Respiro (ritmo)" troca a cena mais tensa por uma pausa; "pressão (ritmo)" troca uma de enchimento por uma ameaça. A pontuação do plano inclui −força × distância entre a tensão do plano e o pedido (`forcaRitmo`, padrão 3);
+  - **modo anterior:** `experimento.ritmoAntigo` volta à curva antiga (`alvoTensaoAntigo`).
+- **Acompanhamento do alvo** (6 obras de 40 capítulos, do 9º em diante):
+  - curva antiga: correlação 0,19, distância 0,22;
+  - controlador sem a alavanca de composição: correlação 0,08;
+  - com a alavanca: correlação 0,20, distância 0,15.
+  - Limite: a tensão medida varia pouco (desvio de 0,07): as cenas mudam o tipo, mas a medida (média dos tipos de cena e proporção de frases de oposição) é estreita. Melhorar a medida é a P07-B (diretor de 28 dimensões).
+- **A/B (mesmo avaliador, contra a v4.62):** 48 obras de 8 capítulos, idênticas (o plano dos primeiros capítulos vem do piloto); 24 obras de 40 capítulos, nova +0,04, antiga +0,01, 4-gramas novos +0,12. Neutro.
+- **Testes:** o adversarial do BUG-033 passou a `it`; um teste novo confere arcos de 4 a 8 com subida e resolução, a ausência de tendência em 100 mil capítulos, o custo O(1), as decisões do controlador, os métodos de ritmo no plano e o modo antigo.
+
+**Texto do piloto:** idêntico (hash `3686ada4…`).
+
 ## Incremento 62 · 2026-12-16 · v4.62.0 · BUG-028 (memória de saturação) e um defeito latente do modo de decisão
 
 - **Benchmark da seção 103, reproduzido** (6 obras de 40 capítulos, dois universos):

@@ -745,7 +745,7 @@ export { topK } from './memoria.js';
 export { criarInferencia, fatosDoNucleo, REGRAS_BASE } from './inferencia.js'; // v4.13 · P03-F
 export { criarMemoria, PESOS_RELEVANCIA, PESOS_LEMBRANCA, salvarObra, validarSalvo, retomarObra, hashTexto, VERSAO_SALVO } from './memoria.js';
 export { criarAgentes, planejarGOAP, personalidadeDe, ACOES_AGENTE, TRACOS, NECESSIDADES, DIMENSOES } from './agentes.js';
-export { criarNarrativa, buscarOrdem, pontuarSequencia, alvoTensao, PRECEDE, TENSAO_CENA, TENSAO_ARCO, DIMENSOES_RITMO, TRANSFORMA } from './narrativa.js';
+export { criarNarrativa, buscarOrdem, pontuarSequencia, alvoTensao, alvoTensaoAntigo, arcoDoCapitulo, PRECEDE, TENSAO_CENA, TENSAO_ARCO, DIMENSOES_RITMO, TRANSFORMA } from './narrativa.js';
 export { criarGrafoCausal, criarCascata, TIPOS_LIGACAO, DIMENSOES as DIMENSOES_CONSEQUENCIA } from './causal.js';
 export { resumirEventos, resumirCapitulo, consolidar, consolidarObra } from './consolidacao.js';
 export { criarMemoriaDoLeitor, unidadesDaFrase, analisarLeitor } from './memoria-leitor.js';

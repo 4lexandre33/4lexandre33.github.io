@@ -605,6 +605,7 @@ var MotorNarrativo = (() => {
     afixosCarregados: () => afixosCarregados,
     alternativas: () => alternativas,
     alvoTensao: () => alvoTensao,
+    alvoTensaoAntigo: () => alvoTensaoAntigo,
     amostraBeta: () => amostraBeta,
     amostrarMolde: () => amostrarMolde,
     analisar: () => analisar2,
@@ -621,6 +622,7 @@ var MotorNarrativo = (() => {
     aplicarCanoneAoPlano: () => aplicarCanoneAoPlano,
     aplicarEvento: () => aplicarEvento,
     apoioDaFaccao: () => apoioDaFaccao,
+    arcoDoCapitulo: () => arcoDoCapitulo,
     arcoDosDesfechos: () => arcoDosDesfechos,
     arcoEmocional: () => arcoEmocional,
     armazenamentoArquivos: () => armazenamentoArquivos,
@@ -3200,7 +3202,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.62.0";
+  var VERSAO = "4.63.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -18620,6 +18622,8 @@ N11.extincao 0.5: sumir desaparecer
     TENSAO_CENA: () => TENSAO_CENA,
     TRANSFORMA: () => TRANSFORMA,
     alvoTensao: () => alvoTensao,
+    alvoTensaoAntigo: () => alvoTensaoAntigo,
+    arcoDoCapitulo: () => arcoDoCapitulo,
     buscarOrdem: () => buscarOrdem,
     criarNarrativa: () => criarNarrativa,
     pontuarSequencia: () => pontuarSequencia
@@ -18632,10 +18636,43 @@ N11.extincao 0.5: sumir desaparecer
   var ENCHIMENTO = ["pausa", "interior", "conversa"];
   var TRANSFORMA = { treino: ["estado", "objetivo"], luta: ["mundo", "estado", "objetivo"], investigacao: ["conhecimento", "objetivo"], percepcao: ["conhecimento"], conversa: ["relacao", "emocao", "conhecimento"], pausa: ["emocao", "relacao"], interior: ["emocao", "tema"], politica: ["relacao", "mundo", "objetivo"], segredo: ["conhecimento", "relacao"], decisao: ["objetivo", "expectativa"], cura: ["estado", "relacao"], viagem: ["mundo", "expectativa"], alianca: ["relacao", "objetivo"], proposta: ["relacao", "expectativa"], ameaca: ["expectativa", "emocao"], paralela: ["mundo"], contencao: ["mundo", "objetivo"], reino: ["mundo", "conhecimento"] };
   var t = (tipo) => TENSAO_CENA[tipo] ?? 0.35;
-  function alvoTensao(cap6, nCap) {
+  function alvoTensaoAntigo(cap6, nCap) {
     const x = nCap > 1 ? (cap6 - 1) / (nCap - 1) : 0.5;
     const ciclo = [0, 0.12, 0.22, -0.18][(cap6 - 1) % 4];
     return Math.max(0.1, Math.min(0.95, 0.32 + 0.38 * x + ciclo + (x > 0.9 ? 0.15 : 0)));
+  }
+  var hashU = (a, b = 0) => {
+    let h = (Math.imul(a + 2654435769, 2246822507) ^ Math.imul(b + 2135587861, 3266489909)) >>> 0;
+    h = Math.imul(h ^ h >>> 16, 73244475) >>> 0;
+    h = Math.imul(h ^ h >>> 16, 73244475) >>> 0;
+    return ((h ^ h >>> 16) >>> 0) / 4294967296;
+  };
+  var SEQ = 24;
+  function arcoDoCapitulo(cap6) {
+    const b = Math.floor((cap6 - 1) / SEQ), base2 = b * SEQ;
+    const tam = [];
+    let soma2 = 0;
+    for (let j2 = 0; soma2 < SEQ; j2++) {
+      const r = SEQ - soma2;
+      const L4 = r <= 8 ? r : 4 + Math.floor(hashU(b, j2) * (Math.min(8, r - 4) - 4 + 1));
+      tam.push(L4);
+      soma2 += L4;
+    }
+    let ini = base2 + 1, j = 0;
+    while (cap6 >= ini + tam[j]) {
+      ini += tam[j];
+      j++;
+    }
+    const L3 = tam[j];
+    return { indice: b * 8 + j, inicio: ini, tamanho: L3, fase: L3 > 1 ? (cap6 - ini) / (L3 - 1) : 1, intensidade: 0.62 + 0.28 * hashU(b, 100 + j) };
+  }
+  function alvoTensao(cap6, nCap) {
+    const a = arcoDoCapitulo(cap6);
+    const pc = 0.72;
+    const f = a.fase <= pc ? Math.pow(a.fase / pc, 1.2) : 1 - (a.fase - pc) / (1 - pc) * 0.75;
+    const lo = 0.24;
+    const x = nCap > 1 ? (cap6 - 1) / (nCap - 1) : 0;
+    return Math.max(0.1, Math.min(0.95, lo + (a.intensidade - lo) * f + (nCap > 8 && x > 0.9 ? 0.12 : 0)));
   }
   function pontuarSequencia(seq, { central = null, n = seq.length, restantes = [], cap1: cap19 = false } = {}) {
     let s = 0;
@@ -18698,10 +18735,11 @@ N11.extincao 0.5: sumir desaparecer
     const fim = feixe.map((b) => ({ seq: b.seq, ...pontuarSequencia(b.seq, { central, n, cap1: cap19 }) })).sort((a, b) => b.s - a.s);
     return { melhor: fim[0], alternativas: fim.slice(1, 3), examinados };
   }
-  function criarNarrativa({ nCap, rnd, genero = "realista", largura = 6 } = {}) {
-    const FABRICAS = { niSemImplicacao: () => () => ({}), niVies: (quer, pad) => (tipo) => {
+  function criarNarrativa({ nCap, rnd, genero = "realista", largura = 6, ritmoAntigo = false, forcaRitmo = 3 } = {}) {
+    const CTL = { ema: null, descanso: null, decisoes: [] };
+    const FABRICAS = { niSemImplicacao: () => () => ({}), niVies: (quer, pad, peso2 = 3) => (tipo) => {
       const ta = TENSAO_ARCO[tipo] ?? 0.4;
-      let b = -3 * Math.abs(ta - quer);
+      let b = -peso2 * Math.abs(ta - quer);
       if (pad.length === 2 && pad[0] === pad[1] && pad[0].startsWith(tipo + ":")) b -= 1.5;
       return +b.toFixed(3);
     } };
@@ -18743,7 +18781,8 @@ N11.extincao 0.5: sumir desaparecer
       v.frustracao = +v.frustracao.toFixed(2);
       v.satisfacao = +v.satisfacao.toFixed(2);
       const padrao = `${capObj.arco || "—"}:${v.frustracao > v.satisfacao ? "falha" : "avanço"}`;
-      ritmo.push({ cap: capObj.numero, ...v, alvo: +alvoTensao(capObj.numero, nCap).toFixed(3), arco: capObj.arco || null, padrao });
+      ritmo.push({ cap: capObj.numero, ...v, alvo: +(ritmoAntigo ? alvoTensaoAntigo : alvoTensao)(capObj.numero, nCap).toFixed(3), arco: capObj.arco || null, padrao });
+      CTL.ema = CTL.ema == null ? v.tensao : +(0.5 * v.tensao + 0.5 * CTL.ema).toFixed(4);
       {
         const x = ritmo[ritmo.length - 1], a = ritmo[ritmo.length - 2], b = ritmo[ritmo.length - 3];
         RT.n++;
@@ -18755,12 +18794,28 @@ N11.extincao 0.5: sumir desaparecer
       return v;
     }
     function viesArco(cap6) {
+      if (ritmoAntigo) {
+        const alvo2 = alvoTensaoAntigo(cap6, nCap);
+        const ult2 = ritmo.slice(-2);
+        const media = ult2.length ? ult2.reduce((a, x) => a + x.tensao, 0) / ult2.length : alvo2;
+        return fabricar(FABRICAS, "niVies", Math.max(0.1, Math.min(0.95, alvo2 + (alvo2 - media) * 0.5)), ult2.map((x) => x.padrao));
+      }
       const alvo = alvoTensao(cap6, nCap);
       const ult = ritmo.slice(-2);
-      const media = ult.length ? ult.reduce((a, x) => a + x.tensao, 0) / ult.length : alvo;
-      const quer = Math.max(0.1, Math.min(0.95, alvo + (alvo - media) * 0.5));
+      const ema = CTL.ema ?? alvo;
+      const erro = alvo - ema;
+      if (!CTL.descanso && ult.length === 2 && ult.every((x) => x.tensao > x.alvo + 0.1)) CTL.descanso = cap6;
+      else if (CTL.descanso && ema < alvo) CTL.descanso = null;
+      const quer = Math.max(0.1, Math.min(
+        0.95,
+        CTL.descanso ? Math.min(alvo, 0.3) : alvo + 0.6 * erro
+        /* descanso é descanso, mesmo no clímax do arco */
+      ));
+      const pesoVies = forcaRitmo;
+      CTL.decisoes.push({ cap: cap6, alvo: +alvo.toFixed(3), ema: +ema.toFixed(3), quer: +quer.toFixed(3), modo: CTL.descanso ? "descanso" : erro > 0.08 ? "subir" : erro < -0.08 ? "baixar" : "manter", arco: arcoDoCapitulo(cap6).indice });
+      if (CTL.decisoes.length > 60) CTL.decisoes.shift();
       const pad = ult.map((x) => x.padrao);
-      return fabricar(FABRICAS, "niVies", quer, pad);
+      return fabricar(FABRICAS, "niVies", quer, pad, pesoVies);
     }
     function uniformidade() {
       if (RT.n < 2) return null;
@@ -18804,7 +18859,7 @@ N11.extincao 0.5: sumir desaparecer
         if (feitas.length > 1) metodos.push({ nome: `demandas: ${feitas.join(", ")}`, ms, demanda: feitas });
       }
       const ult = ritmo.slice(-2);
-      const quente = ult.length === 2 && ult.every((x) => x.tensao > alvoTensao(x.cap, nCap) + 0.08);
+      const quente = ult.length === 2 && ult.every((x) => x.tensao > (ritmoAntigo ? alvoTensaoAntigo : alvoTensao)(x.cap, nCap) + 0.08);
       if (quente) {
         const i = cenas2.findIndex((x, j) => t(x) > 0.7 && x !== central && cenas2.indexOf(x) !== j);
         if (i >= 0) {
@@ -18813,11 +18868,30 @@ N11.extincao 0.5: sumir desaparecer
           metodos.push({ nome: "respiro", ms });
         }
       }
+      const quer = !ritmoAntigo && CTL.decisoes.length && CTL.decisoes[CTL.decisoes.length - 1].cap === cap6 ? CTL.decisoes[CTL.decisoes.length - 1].quer : null;
+      const tPlano = (ms) => ms.reduce((a, x) => a + t(x), 0) / Math.max(1, ms.length);
+      if (quer != null) {
+        if (tPlano(cenas2) > quer + 0.06 && !metodos.some((m) => m.nome === "respiro")) {
+          let im = -1;
+          cenas2.forEach((x, j) => {
+            if (x !== central && t(x) > 0.5 && (im < 0 || t(x) > t(cenas2[im]))) im = j;
+          });
+          if (im >= 0) {
+            const ms = [...cenas2];
+            ms[im] = "pausa";
+            metodos.push({ nome: "respiro (ritmo)", ms, ritmo: true });
+          }
+        }
+        if (tPlano(cenas2) < quer - 0.06) {
+          const ms = trocar(cenas2, "ameaca");
+          if (ms) metodos.push({ nome: "pressão (ritmo)", ms, ritmo: true });
+        }
+      }
       let melhor = null;
       const avaliados = [];
       for (const m of metodos) {
         const r = buscarOrdem(m.ms, { central, rnd, cap1: cap6 === 1, largura });
-        const bonus = (m.demanda ? 2 * [].concat(m.demanda).length : 0) + (m.nome === "respiro" ? 1.5 : 0);
+        const bonus = (m.demanda ? 2 * [].concat(m.demanda).length : 0) + (m.nome === "respiro" ? 1.5 : 0) + (quer != null ? -forcaRitmo * Math.abs(tPlano(r.melhor.seq) - quer) : 0);
         const s = +(r.melhor.s + bonus).toFixed(3);
         avaliados.push({ metodo: m.nome, seq: r.melhor.seq, s, motivos: r.melhor.motivos, examinados: r.examinados });
         if (!melhor || s > melhor.s) melhor = { ...m, seq: r.melhor.seq, s, r };
@@ -19008,6 +19082,8 @@ N11.extincao 0.5: sumir desaparecer
       const porEstado = ps.reduce((m, p) => (m[p.estado] = (m[p.estado] || 0) + 1, m), {});
       const cs = contratos;
       return {
+        controleRitmo: { decisoes: CTL.decisoes.slice(-60), modos: CTL.decisoes.reduce((m, x) => (m[x.modo] = (m[x.modo] || 0) + 1, m), {}), ema: CTL.ema, descanso: CTL.descanso },
+        // v4.63
         ritmo: ritmo.slice(-60),
         uniformidadeTensao: uniformidade(),
         distanciaAlvo: RT.n ? +((RT.n === ritmo.length ? ritmo.reduce((a, x) => a + Math.abs(x.tensao - x.alvo), 0) : RT.somaDist) / RT.n).toFixed(3) : null,
@@ -19024,7 +19100,7 @@ N11.extincao 0.5: sumir desaparecer
         demandas: demandas.slice(-20)
       };
     }
-    return exporEstado({ compactar, FABRICAS, medir, viesArco, uniformidade, planejarCapitulo, replanejar, demandar, demandas, abrirContrato, fecharContrato, preparar: preparar2, pagar, revisarPreparacoes, devidas, preps, criarMisterio, pista, evidencia, revelar, linhaDeHipotese, misterios, leitor, lerFrase, precisaContexto, exportar, ritmo, planos, contratos }, { ritmo, planos, replanejamentos, contratos, preps, misterios, leitor, demandas, CF, RT }, { prepSeq: [() => prepSeq, (x) => {
+    return exporEstado({ compactar, FABRICAS, medir, viesArco, uniformidade, planejarCapitulo, replanejar, demandar, demandas, abrirContrato, fecharContrato, preparar: preparar2, pagar, revisarPreparacoes, devidas, preps, criarMisterio, pista, evidencia, revelar, linhaDeHipotese, misterios, leitor, lerFrase, precisaContexto, exportar, ritmo, planos, contratos, controle: CTL }, { ritmo, planos, replanejamentos, contratos, preps, misterios, leitor, demandas, CF, RT, CTL }, { prepSeq: [() => prepSeq, (x) => {
       prepSeq = x;
     }] });
   }
@@ -23516,7 +23592,7 @@ ${corpo.join("\n\n")}`;
   var VALIDACAO = { "embaralhar": { "total": 0.875, "antigo": 0 }, "concordancia": { "total": 1, "antigo": 0 }, "duplicar": { "total": 1, "antigo": 1 }, "semResposta": { "total": 1, "antigo": 0.833 }, "inchar": { "total": 1, "antigo": 1 }, "vocabularioRaro": { "total": 0.792, "antigo": 0 } };
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.62.0";
+  var VERSAO_CHECKPOINT = "4.63.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v) => verboDoMundo(v.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v) => !verboDoMundo(v.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -23734,7 +23810,7 @@ estudar de perto||peq fixo
       Object.assign(AG2.A.G.tracos, VIAJ.personalidade);
       Object.assign(AG2.A.G.tracosBase, VIAJ.personalidade);
     }
-    const NI = criarNarrativa({ nCap, rnd: rndD, genero: opcoes.genero || U.genero || "realista", largura: LIM.larguraFeixe });
+    const NI = criarNarrativa({ nCap, rnd: rndD, genero: opcoes.genero || U.genero || "realista", largura: LIM.larguraFeixe, ritmoAntigo: !!opcoes.experimento?.ritmoAntigo, forcaRitmo: opcoes.experimento?.forcaRitmo ?? 3 });
     const GC = criarGrafoCausal(NUC, { semPoda: !!opcoes.experimento?.causalCompleto });
     let dentroDeTentativa = 0;
     const emissoesEmTentativa = {};

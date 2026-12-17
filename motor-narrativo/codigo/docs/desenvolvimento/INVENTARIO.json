@@ -1,10 +1,10 @@
 {
- "gerado": "2026-12-17T01:58:57.311Z",
+ "gerado": "2026-12-17T03:26:01.842Z",
  "totais": {
   "modulos": 103,
-  "linhas": 22397,
-  "kb": 1946,
-  "obraKB": 257.6,
+  "linhas": 22436,
+  "kb": 1950,
+  "obraKB": 257.7,
   "naGeracao": 57,
   "foraDaGeracao": [
    "analiseobra.js",
@@ -912,7 +912,7 @@
   },
   "index.js": {
    "linhas": 797,
-   "kb": 45,
+   "kb": 45.1,
    "exportacoes": 9,
    "imports": [
     "intencoes.js",
@@ -1307,9 +1307,9 @@
    "exposto": true
   },
   "narrativa.js": {
-   "linhas": 287,
-   "kb": 25.4,
-   "exportacoes": 9,
+   "linhas": 326,
+   "kb": 29.9,
+   "exportacoes": 11,
    "imports": [
     "serializacao.js"
    ],
@@ -1366,7 +1366,7 @@
   },
   "obra.js": {
    "linhas": 1850,
-   "kb": 257.6,
+   "kb": 257.7,
    "exportacoes": 6,
    "imports": [
     "escritor.js",
