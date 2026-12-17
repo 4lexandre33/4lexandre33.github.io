@@ -39,4 +39,31 @@ describe('paginação e salvamento de obras paginadas', () => {
     expect(M.validarSalvo(recente).erros.join()).toMatch(/capítulo 300 alterado/);
     expect(() => M.salvarObraPaginada(null, op)).toThrow(/checkpoint/);
   });
+
+  it('exportação do texto completo lê páginas do armazenamento', async () => {
+    // do salvo paginado: 300 capítulos em ordem, cada um conferido com o hash; o armazenamento é lido página a página,
+    // alternando com a escrita (ler n → escrever n → ler n+1): nunca mais de uma página fora da memória da obra
+    const seq = []; const espia = { get: async (c, k) => { seq.push('L' + +k); return A.get(c, k); } };
+    const hs = [];
+    const r = await M.exportarTextoPara(salvo, async (t) => { seq.push('E'); hs.push(M.hashTexto(t.replace(/^\n\n/, ''))); }, { armazenamento: espia });
+    expect(r.capitulos).toBe(K); expect(hs).toEqual(ref.slice(0, K));
+    const lidas = seq.filter((x) => x[0] === 'L').map((x) => +x.slice(1)); expect(lidas).toEqual(Array.from({ length: 294 }, (_, i) => i + 1));
+    for (let i = 0; i < seq.length - 1; i++) if (seq[i][0] === 'L') expect(seq[i + 1]).toBe('E'); // cada página lida vira texto antes da próxima
+    // formato markdown: cabeçalho de capítulo vira título de seção
+    const md = []; for await (const t of M.exportarTextoCompleto(salvo, { armazenamento: A, formato: 'md' })) { md.push(t); if (md.length === 2) break; }
+    expect(md[0]).toMatch(/^## Capítulo 1\b/); expect(md[1]).toMatch(/^\n\n## Capítulo 2\b/);
+    // página alterada no armazenamento ou ausente: para com o motivo
+    const ruim = { get: async (c, k) => { const p = await A.get(c, k); if (+k === 7) p.texto += ' adulterado'; return p; } };
+    await expect(M.exportarTextoPara(salvo, async () => {}, { armazenamento: ruim })).rejects.toThrow(/capítulo 7 não confere/);
+    await expect(M.exportarTextoPara(salvo, async () => {})).rejects.toThrow(/capítulo 1 não está .*passe opcoes.armazenamento/);
+  }, 120000);
+
+  it('exportação da obra montada e paginada devolve todos os capítulos em ordem, iguais aos contínuos', async () => {
+    const op2 = { capitulos: 24, semente: 'exp', palavras: 800, leve: true, limites: { historicoEmMemoria: 6 } };
+    const cont = M.escreverObra(op2).capitulos.map((c) => c.texto);
+    const B = M.armazenamentoMemoria(); const obra = M.escreverObra({ ...op2, armazenamento: B }); await obra.persistir();
+    expect(obra.capitulos.filter((c) => c.arquivado).length).toBeGreaterThan(10);
+    const partes = []; await M.exportarTextoPara(obra, (t) => { partes.push(t); });
+    expect(partes.join('')).toBe(cont.join('\n\n'));
+  }, 120000);
 });

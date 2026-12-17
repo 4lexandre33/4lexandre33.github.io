@@ -375,6 +375,33 @@ export function salvarObraPaginada(ck, opcoes, { versaoMotor = '', recentes = []
   return { tipo: 'motor-narrativo/obra', versaoSalvo: VERSAO_SALVO, versaoMotor, salvoEm: null, opcoes: op, capitulosPlanejados: opcoes.capitulos, capitulosGerados: n,
     hashes: [...hs], capitulos: caps, nucleo: null, memoria: null, paginado: { textosNoArmazenamento: caps.filter((c) => c.arquivado).length, colecao: 'capitulos' }, checkpoint: ck };
 }
+/**
+ * v4.67 · P02-E-02: o texto completo de uma obra paginada, capítulo por capítulo e em ordem, lendo do armazenamento
+ * só a página do capítulo da vez — nunca a obra inteira na memória. Serve para a obra montada (usa obra.lerCapitulo)
+ * e para o salvo paginado (passar opcoes.armazenamento). Cada texto é conferido com o hash da obra (ou da página);
+ * capítulo ausente ou alterado interrompe a exportação com o motivo.
+ * @returns gerador assíncrono de pedaços de texto (um por capítulo, já com o separador)
+ */
+export async function* exportarTextoCompleto(fonte, { armazenamento = null, formato = 'txt' } = {}) {
+  if (!fonte?.capitulos) throw new Error('exportar: passe a obra ou o salvo');
+  const hashes = Array.isArray(fonte.hashes) ? fonte.hashes : null; const n = hashes ? hashes.length : fonte.capitulos.length;
+  for (let i = 1; i <= n; i++) {
+    const c = fonte.capitulos[i - 1]; let texto = c?.arquivado ? null : c?.texto ?? null, hPag = null; // arquivado: o texto na memória é vazio, o de verdade está na página
+    if (texto == null) {
+      const pg = armazenamento ? await armazenamento.get('capitulos', String(i).padStart(9, '0')) : fonte.lerCapitulo ? await fonte.lerCapitulo(i) : null;
+      if (!pg?.texto) throw new Error(`exportar: capítulo ${i} não está na memória nem no armazenamento${armazenamento || fonte.lerCapitulo ? '' : ' (passe opcoes.armazenamento)'}`);
+      texto = pg.texto; hPag = pg.hash ?? null;
+    }
+    const esperado = hashes?.[i - 1] ?? hPag; if (esperado && hashTexto(texto) !== esperado) throw new Error(`exportar: capítulo ${i} não confere com o hash da obra`);
+    yield (i > 1 ? '\n\n' : '') + (formato === 'md' ? texto.replace(/^(Capítulo[^\n]*)/, '## $1') : texto);
+  }
+}
+/** Exporta para um destino que recebe pedaço a pedaço (arquivo, stream, download): espera cada escrita antes de ler a próxima página. */
+export async function exportarTextoPara(fonte, escrever, opcoes = {}) {
+  let capitulos = 0, caracteres = 0;
+  for await (const t of exportarTextoCompleto(fonte, opcoes)) { await escrever(t); capitulos++; caracteres += t.length; }
+  return { capitulos, caracteres };
+}
 /** Confere a integridade de um salvo (estrutura e hashes dos textos). */
 export function validarSalvo(s) {
   const erros = [];

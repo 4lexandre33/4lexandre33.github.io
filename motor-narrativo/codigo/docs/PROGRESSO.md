@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-17 · v4.67.0 · Especificação mestra v6, incremento 67 (baixar o livro inteiro de uma obra longa)
+
+Numa obra muito longa, os capítulos antigos ficam guardados fora da memória. Agora é possível tirar o livro inteiro, do primeiro ao último capítulo, lendo um capítulo guardado por vez e gravando cada um antes de ler o próximo, sem trazer tudo de volta. Cada capítulo é conferido pela impressão digital. Se algum estiver faltando ou tiver sido alterado, a exportação para e diz qual. O livro não mudou.
+
 ## 2026-12-17 · v4.66.0 · Especificação mestra v6, incremento 66 (salvar obras longas sem levar todos os capítulos junto)
 
 Uma obra muito longa guarda os capítulos antigos fora da memória. Agora dá para salvar essa obra no meio e continuar depois sem refazer nada. O salvo leva só uma impressão digital de cada capítulo, o texto dos últimos e o estado completo do motor. Num teste com 300 capítulos, a continuação começou em menos de 1 segundo, e o capítulo 301 saiu igual ao que sairia sem a pausa. O livro não mudou.

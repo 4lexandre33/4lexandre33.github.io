@@ -876,7 +876,7 @@
    "notas": "v4.66: de validada para concluida — subtarefas D-01..D-03 e BUG-013/030 concluídas; testes obrigatórios presentes e verdes na suíte de 2026-12-17 (510 passaram)."
   },
   {
-   "estado": "validada",
+   "estado": "concluida",
    "evidencias": [
     {
      "tipo": "teste",
@@ -887,6 +887,16 @@
      "tipo": "teste",
      "ref": "tests/persistencia/armazenamento.test.js › obra persiste capítulos arquivados e checkpoints",
      "data": "2026-12-13"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/persistencia/paginacao.test.js › obra paginada salva e retomada sem regenerar capítulos antigos",
+     "data": "2026-12-17"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/persistencia/paginacao.test.js › exportação do texto completo lê páginas do armazenamento",
+     "data": "2026-12-17"
     }
    ],
    "id": "P02-E",
@@ -7497,8 +7507,14 @@
    "notas": "v4.66: salvarObraPaginada (salvo derivado do checkpoint: hashes + textos recentes + checkpoint; textos antigos no armazenamento) e controle.persistido. 301 capítulos, janela 6: retoma do 301 em <1 s, igual ao contínuo; 294 textos no armazenamento. Formato compatível (VERSAO_SALVO mantida). Medido: checkpoint 15 MB no cap. 300 (frio em memória vai junto), heap 307 MB — relevante para P02-G-01. O site ainda salva do lado dele (todos os textos), sem usar o salvo paginado."
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/persistencia/paginacao.test.js › exportação do texto completo lê páginas do armazenamento",
+     "data": "2026-12-17"
+    }
+   ],
    "id": "P02-E-02",
    "fase": "P02",
    "titulo": "exportação do texto completo lê páginas do armazenamento",
@@ -7534,7 +7550,8 @@
    ],
    "migracao": "formato persistido muda: subir VERSAO_CHECKPOINT e recusar ou migrar o antigo com mensagem clara",
    "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
-   "estimativaComplexidade": 2
+   "estimativaComplexidade": 2,
+   "notas": "v4.67: exportarTextoCompleto/exportarTextoPara — capítulo a capítulo, página do armazenamento lida só depois de escrita a anterior (sequência conferida no teste), hash conferido, txt/md; obra.hashes exposto. 300 capítulos do salvo paginado = obra contínua; obra montada de 24 caps com janela 6 = texto contínuo idêntico. Memória medida pela alternância leitura/escrita, não pelo heap."
   },
   {
    "estado": "concluida",

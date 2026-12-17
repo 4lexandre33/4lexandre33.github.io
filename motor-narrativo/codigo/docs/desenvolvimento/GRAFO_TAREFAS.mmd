@@ -19,7 +19,7 @@ flowchart TD
   P02_B["P02-B<br/>Banco persistente (IndexedDB/OPFS/SQLite/arquivo"]:::ok
   P02_C["P02-C<br/>Índices (entidade, tempo, causal, pendências)"]:::ok
   P02_D["P02-D<br/>Checkpoints reais com estado e RNG"]:::ok
-  P02_E["P02-E<br/>Paginação e salvamento de obras paginadas"]:::imp
+  P02_E["P02-E<br/>Paginação e salvamento de obras paginadas"]:::ok
   P02_F["P02-F<br/>Recuperação eficiente (Top-K, sem ordenar tudo)"]:::ok
   P02_G["P02-G<br/>Geração incremental sem limite de 1.000 capítulo"]:::pen
   P03_A["P03-A<br/>Contratos semânticos (proposição, frame, evento)"]:::ok
@@ -161,7 +161,7 @@ flowchart TD
   P02_D_02["P02-D-02<br/>checkpoint versionado com migração ou recusa exp"]:::ok
   P02_D_03["P02-D-03<br/>checkpoint corrompido detectado pelo hash"]:::ok
   P02_E_01["P02-E-01<br/>obra paginada salva e retomada sem regenerar cap"]:::ok
-  P02_E_02["P02-E-02<br/>exportação do texto completo lê páginas do armaz"]:::pen
+  P02_E_02["P02-E-02<br/>exportação do texto completo lê páginas do armaz"]:::ok
   P02_F_01["P02-F-01<br/>recuperação Top-K com índice em armazenamento pa"]:::ok
   P02_G_01["P02-G-01<br/>geração de 10.000 capítulos em modo semântico se"]:::pen
   P02_G_02["P02-G-02<br/>geração retomável em lotes (parar a cada N e con"]:::pen

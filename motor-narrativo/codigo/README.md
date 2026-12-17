@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.67 · Exportação do texto de obra paginada (especificação mestra v6, incremento 67)
+
+- `exportarTextoCompleto(obraOuSalvo, { armazenamento, formato: 'txt'|'md' })` (gerador assíncrono) e `exportarTextoPara(fonte, escrever)`: todos os capítulos em ordem, lendo do armazenamento uma página por vez e conferindo cada hash. `obra.hashes` passa a ser exposto.
+
 ## v4.66 · Salvo de obra paginada (especificação mestra v6, incremento 66)
 
 - `salvarObraPaginada(checkpoint, opcoes, { recentes })`: o salvo leva os hashes, os textos recentes e o checkpoint; os textos antigos ficam no armazenamento. `controle.persistido` sinaliza o fim das escritas ao parar. Com 300 capítulos, retoma do 301 em menos de 1 s, igual ao contínuo.

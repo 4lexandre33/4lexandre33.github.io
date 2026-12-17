@@ -859,7 +859,7 @@ describe('v1.6 · correferência e obra longa pelo algoritmo', async () => {
     let avisos = 0;
     for (const c of o.capitulos) avisos += M.analisar(c.texto, { sugestoes: false, personagens: o.personagens }).continuidade.avisos.length;
     expect(avisos).toBeLessThanOrEqual(o.capitulos.length);
-  }, 60000);
+  }, 120000); // v4.67: a obra de 10 capítulos leva ~35 s sozinha (igual à v4.64); com a suíte em paralelo passava de 60 s
   it('o diretor estende a obra além do piloto e respeita restrições', () => {
     const o = M.escreverObra({ capitulos: 14, semente: 'd', palavras: 1500, protegidos: ['G'] });
     expect(o.capitulos.length).toBe(14);

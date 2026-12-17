@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.66.0';
+export const VERSAO_CHECKPOINT = '4.67.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -1807,6 +1807,7 @@ export function* gerarObra(opcoes = {}) {
   Object.defineProperty(saida, 'memoriaAPI', { value: MEM, enumerable: false });
   Object.defineProperty(saida, 'agentesAPI', { value: AG, enumerable: false });
   Object.defineProperty(saida, 'persistir', { value: async () => { await Promise.all(ESCRITAS); if (ARM) await ARM.put('obra', 'resumo', { universo: U.id, capitulos: capitulos.length, palavras: saida.palavras, hashes: HASHES }); return { escritas: ESCRITAS.length, erros: OBS.errosArmazenamento || 0, ultimoErro: OBS.ultimoErroArmazenamento || null }; }, enumerable: false });
+  Object.defineProperty(saida, 'hashes', { value: [...HASHES], enumerable: false }); // v4.67 · P02-E-02: a exportação confere cada capítulo lido do armazenamento
   Object.defineProperty(saida, 'lerCapitulo', { value: async (n) => { const x = capitulos[n - 1]; if (!x) return null; if (!x.arquivado) return x; if (!ARM) throw new Error(`capítulo ${n} arquivado sem armazenamento: use opcoes.armazenamento ou o callback arquivar`); await Promise.all(ESCRITAS); return ARM.get('capitulos', pad(n)); }, enumerable: false });
   Object.defineProperty(saida, 'viajante', { value: () => exportarViajante({ P, AG, E, NUC, U, capitulos, registro: [...REGISTRO_VIAJANTE, ...registro] }), enumerable: false }); // v4.0: para atravessar a outro universo
   // v4.30 · P04-C: resumos estruturados (cena e capítulo, do histórico pelo índice) e consolidação em arco, saga e obra (dos de baixo)

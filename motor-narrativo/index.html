@@ -766,6 +766,8 @@ var MotorNarrativo = (() => {
     explicarCombinacao: () => explicarCombinacao,
     exporEstado: () => exporEstado,
     exportarMundo: () => exportarMundo,
+    exportarTextoCompleto: () => exportarTextoCompleto,
+    exportarTextoPara: () => exportarTextoPara,
     exportarViajante: () => exportarViajante,
     expressoesDe: () => expressoesDe,
     extrairEventos: () => extrairEventos,
@@ -3705,7 +3707,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.66.0";
+  var VERSAO = "4.67.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -22676,6 +22678,33 @@ ${corpo.join("\n\n")}`;
       checkpoint: ck
     };
   }
+  async function* exportarTextoCompleto(fonte, { armazenamento = null, formato = "txt" } = {}) {
+    if (!fonte?.capitulos) throw new Error("exportar: passe a obra ou o salvo");
+    const hashes = Array.isArray(fonte.hashes) ? fonte.hashes : null;
+    const n = hashes ? hashes.length : fonte.capitulos.length;
+    for (let i = 1; i <= n; i++) {
+      const c = fonte.capitulos[i - 1];
+      let texto = c?.arquivado ? null : c?.texto ?? null, hPag = null;
+      if (texto == null) {
+        const pg = armazenamento ? await armazenamento.get("capitulos", String(i).padStart(9, "0")) : fonte.lerCapitulo ? await fonte.lerCapitulo(i) : null;
+        if (!pg?.texto) throw new Error(`exportar: capítulo ${i} não está na memória nem no armazenamento${armazenamento || fonte.lerCapitulo ? "" : " (passe opcoes.armazenamento)"}`);
+        texto = pg.texto;
+        hPag = pg.hash ?? null;
+      }
+      const esperado = hashes?.[i - 1] ?? hPag;
+      if (esperado && hashTexto(texto) !== esperado) throw new Error(`exportar: capítulo ${i} não confere com o hash da obra`);
+      yield (i > 1 ? "\n\n" : "") + (formato === "md" ? texto.replace(/^(Capítulo[^\n]*)/, "## $1") : texto);
+    }
+  }
+  async function exportarTextoPara(fonte, escrever2, opcoes = {}) {
+    let capitulos = 0, caracteres = 0;
+    for await (const t2 of exportarTextoCompleto(fonte, opcoes)) {
+      await escrever2(t2);
+      capitulos++;
+      caracteres += t2.length;
+    }
+    return { capitulos, caracteres };
+  }
   function validarSalvo(s) {
     const erros = [];
     if (!s || s.tipo !== "motor-narrativo/obra") erros.push("não é uma obra salva do motor");
@@ -23710,7 +23739,7 @@ ${corpo.join("\n\n")}`;
   var VALIDACAO = { "embaralhar": { "total": 0.875, "antigo": 0 }, "concordancia": { "total": 1, "antigo": 0 }, "duplicar": { "total": 1, "antigo": 1 }, "semResposta": { "total": 1, "antigo": 0.833 }, "inchar": { "total": 1, "antigo": 1 }, "vocabularioRaro": { "total": 0.792, "antigo": 0 } };
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.66.0";
+  var VERSAO_CHECKPOINT = "4.67.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v) => verboDoMundo(v.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v) => !verboDoMundo(v.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -27220,6 +27249,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       if (ARM) await ARM.put("obra", "resumo", { universo: U.id, capitulos: capitulos.length, palavras: saida.palavras, hashes: HASHES });
       return { escritas: ESCRITAS.length, erros: OBS.errosArmazenamento || 0, ultimoErro: OBS.ultimoErroArmazenamento || null };
     }, enumerable: false });
+    Object.defineProperty(saida, "hashes", { value: [...HASHES], enumerable: false });
     Object.defineProperty(saida, "lerCapitulo", { value: async (n) => {
       const x = capitulos[n - 1];
       if (!x) return null;

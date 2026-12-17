@@ -2,6 +2,28 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 67 · 2026-12-17 · v4.67.0 · P02-E-02 (exportação do texto completo lê páginas do armazenamento)
+
+- **O que faltava:** numa obra paginada, os capítulos antigos ficam na memória só como esqueleto (número e `arquivado`), com o texto vazio. Os textos estão na coleção `capitulos` do armazenamento. Juntar os textos de `obra.capitulos` dava um livro com buracos, e ler tudo do armazenamento de uma vez trazia a obra inteira de volta para a memória.
+- **O que foi feito:**
+  - `exportarTextoCompleto(fonte, { armazenamento, formato })`: gerador assíncrono, um pedaço por capítulo, em ordem.
+    - Se o capítulo está na memória, usa esse texto. Se está arquivado, lê só a página dele: pela obra (`obra.lerCapitulo`) ou pelo armazenamento, no caso do salvo paginado.
+    - Confere cada texto com o hash da obra (`obra.hashes`, agora exposto, ou `salvo.hashes`), ou com o da própria página.
+    - Página ausente ou alterada interrompe a exportação, dizendo qual capítulo e por quê.
+    - Formatos `txt` e `md` (o cabeçalho "Capítulo…" vira seção, como no site).
+  - `exportarTextoPara(fonte, escrever, opcoes)`: espera cada escrita (arquivo, stream, download) antes de ler a próxima página.
+- **Testes** (`tests/persistencia/paginacao.test.js`):
+  - Do salvo paginado de 300 capítulos: os 300 saem em ordem e conferem com os hashes da obra contínua. As 294 páginas arquivadas são lidas uma a uma, sempre alternando leitura e escrita, então nunca há mais de uma página fora da janela na memória.
+  - O `md` sai com seções.
+  - Uma página adulterada para em "capítulo 7 não confere". Sem armazenamento, a mensagem diz como resolver.
+  - Uma obra montada de 24 capítulos com janela de 6, exportada, sai igual ao texto da obra contínua, caractere por caractere.
+- **Defeito encontrado no caminho:** o capítulo arquivado guarda `texto: ''`, não `null`. Ler `c.texto ?? null` tomava o vazio como texto. A exportação usa a marca `arquivado`.
+- **Texto:** inalterado (hash `3686ada4…`; A/B não se aplica). O formato persistido não muda.
+- **Suíte:** 510 testes passaram, com 2 falhas por tempo limite em `motor.test.js` (releitura e saga), testes de geração que este incremento não toca. Rodados isoladamente, a saga passa e a releitura leva 63 s (limite de 60).
+  - A geração está na mesma velocidade da v4.64: 35–39 s contra 34–37 s para a obra de 10 capítulos.
+  - O teste já estava no limite, e a suíte ficou mais longa com os testes de 300 capítulos rodando em paralelo.
+  - O tempo limite da releitura subiu para 120 s, igual ao da saga.
+
 ## Incremento 66 · 2026-12-17 · v4.66.0 · P02-E-01 (obra paginada salva e retomada sem regenerar)
 
 - **O que faltava:** o checkpoint completo (v4.3) e a janela de memória com os textos no armazenamento (v4.4–v4.19) já existiam, mas não havia como salvar uma obra paginada:
