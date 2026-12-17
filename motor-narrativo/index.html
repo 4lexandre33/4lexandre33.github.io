@@ -3200,7 +3200,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.61.0";
+  var VERSAO = "4.62.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -23292,7 +23292,7 @@ ${corpo.join("\n\n")}`;
   var COM_EVENTO = /* @__PURE__ */ new Set(["nucleo", "consequencia", "interferencia", "pista", "obstaculo", "aposta", "pendencia", "orientacao", "exposicao", "memoria", "incidente", "quebra", "titulo"]);
   var DESVIOS = ["A pergunta ficou no ar.", "Ninguém respondeu.", "A pergunta ficou sem resposta.", "O silêncio respondeu pela outra parte.", "Não houve resposta, só um gesto vago."];
   var PASSOS = ["estrutura semântica", "regras do mundo", "agentes", "causalidade", "continuidade", "discurso", "realização", "gramática", "correferência", "redundâncias", "transições", "naturalidade", "diálogos", "reavaliação", "versão final"];
-  function revisarCapitulo(cap6, { est = {}, montar, P: P4 = {}, maxRodadas = 3, orcamentoRemocao = 0.015, eventoDe = null } = {}) {
+  function revisarCapitulo(cap6, { est = {}, montar, P: P4 = {}, maxRodadas = 3, orcamentoRemocao = 0.015, eventoDe = null, evitar = null } = {}) {
     let frases = cap6.frases.map((f) => ({ ...f }));
     const reconciliados = [];
     const evsDa = (f) => (f.ev || []).filter((id) => f.evOrigem !== "cena");
@@ -23375,7 +23375,8 @@ ${corpo.join("\n\n")}`;
         const prox = novo.slice(k + 1, k + 3).filter((g) => !remover.has(novo.indexOf(g)));
         const ok = prox.some((g) => g.tipo === "fala" && g.quem !== f.quem) || /pergunta|respond|desvi|gesto vago|silêncio/.test((prox[0]?.texto || "").split(/[.!?]/)[0]);
         if (!ok) {
-          const t2 = DESVIOS[(k + cap6.numero) % DESVIOS.length];
+          const k0 = (k + cap6.numero) % DESVIOS.length;
+          const t2 = DESVIOS.map((_, j) => DESVIOS[(k0 + j) % DESVIOS.length]).find((x) => !evitar || !evitar(x)) ?? DESVIOS[k0];
           inserir.push([k, { texto: t2, tipo: "acao", quem: null, funcao: "representar", fonte: "revisão: desvio de pergunta", pov: f.pov || "G", revisao: true }]);
           ed.push({ passo: "diálogos", op: "inserir", frase: k + 1, antes: null, depois: t2, codigo: "DIAL-SEM-RESPOSTA" });
         }
@@ -23515,7 +23516,7 @@ ${corpo.join("\n\n")}`;
   var VALIDACAO = { "embaralhar": { "total": 0.875, "antigo": 0 }, "concordancia": { "total": 1, "antigo": 0 }, "duplicar": { "total": 1, "antigo": 1 }, "semResposta": { "total": 1, "antigo": 0.833 }, "inchar": { "total": 1, "antigo": 1 }, "vocabularioRaro": { "total": 0.792, "antigo": 0 } };
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.61.0";
+  var VERSAO_CHECKPOINT = "4.62.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v) => verboDoMundo(v.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v) => !verboDoMundo(v.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -23993,6 +23994,7 @@ estudar de perto||peq fixo
     const GERACAO_MOLDE = 50;
     const usoMolde = /* @__PURE__ */ new Map();
     const usoMoldeVelho = /* @__PURE__ */ new Map();
+    const SATURACAO = /* @__PURE__ */ new Map();
     const chaveMolde = (x) => {
       if (typeof x !== "string" || x.length <= 24) return x;
       let h1 = 2166136261, h2 = 16777619;
@@ -24497,7 +24499,7 @@ estudar de perto||peq fixo
       }
     }
     let local = U.lugares[0];
-    const ESTADO_OBRA = exporEstado({}, { RASTRO, INT_CENA, relPares, relExtras, P: P4, U, plano, ARCO, ARCO_POR_TIPO, capitulos, registro, REGISTRO_VIAJANTE, emissoesEmTentativa, DIARIO, saberes, escolhasPelaCrenca, ultimoPorPai, pensadosObra, adaptacoes, ultimosArcos, titulosUsados, usadas, usoMolde, usoMoldeVelho, vistoCap, LING, CRIT, OBS, HASHES, resumoFrases, cont, agenda, protegidos, PESO: PESO2, SEGREDOS: SEGREDOS2, REGRAS_CASCATA, ...CRIA ? { CRIA } : {} }, {
+    const ESTADO_OBRA = exporEstado({}, { RASTRO, INT_CENA, relPares, relExtras, P: P4, U, plano, ARCO, ARCO_POR_TIPO, capitulos, registro, REGISTRO_VIAJANTE, emissoesEmTentativa, DIARIO, saberes, escolhasPelaCrenca, ultimoPorPai, pensadosObra, adaptacoes, ultimosArcos, titulosUsados, usadas, usoMolde, usoMoldeVelho, SATURACAO, vistoCap, LING, CRIT, OBS, HASHES, resumoFrases, cont, agenda, protegidos, PESO: PESO2, SEGREDOS: SEGREDOS2, REGRAS_CASCATA, ...CRIA ? { CRIA } : {} }, {
       dentroDeTentativa: [() => {
         if (dentroDeTentativa) throw new Error("checkpoint dentro de um candidato");
         return 0;
@@ -24652,6 +24654,10 @@ estudar de perto||peq fixo
         }
         for (const q of ["X", "A2"]) if (AG2.tom[q]) ((_a2 = AG2.tom[q].naoSabe).G || (_a2.G = /* @__PURE__ */ new Set())).add(PISTAS[PISTAS.length - 1][1]);
       };
+      {
+        const jn = EXPR.janelaSaturacao ?? 10;
+        for (const [k, l] of SATURACAO) if (c + 1 - l[l.length - 1] >= jn) SATURACAO.delete(k);
+      }
       if (DEC) {
         MW.confirmarCandidato?.();
         if (!dentroDeTentativa) DIARIO.length = 0;
@@ -24754,7 +24760,27 @@ estudar de perto||peq fixo
         const k = chaveMolde(x);
         return usoMolde.get("dec:frase")?.get(k) ?? usoMoldeVelho.get("dec:frase")?.get(k) ?? 0;
       };
+      const JANELA_SAT = EXPR.janelaSaturacao ?? 10, SAT = cont.saturacao || (cont.saturacao = { recusadas: 0, centraisRepetidas: 0 });
+      const LIM_SAT = EXPR.limiteSaturacao ?? 2;
+      const saturada = (t2) => {
+        for (const x of SEG_REP(t2)) {
+          const l = SATURACAO.get(chaveMolde(x));
+          if (l && l.filter((cx) => c + 1 - cx < JANELA_SAT).length >= LIM_SAT) return true;
+        }
+        return false;
+      };
+      const marcarSaturacao = (t2) => {
+        for (const x of SEG_REP(t2)) {
+          const k = chaveMolde(x);
+          const l = SATURACAO.get(k);
+          if (l) {
+            l.push(c + 1);
+            if (l.length > 4) l.shift();
+          } else SATURACAO.set(k, [c + 1]);
+        }
+      };
       const marcarFrase = (t2) => {
+        if (!EXP.semSaturacao) marcarSaturacao(t2);
         if (!DEC) return;
         let m = usoMolde.get("dec:frase");
         if (!m) usoMolde.set("dec:frase", m = /* @__PURE__ */ new Map());
@@ -24847,6 +24873,14 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       const RET = cont.retorica || (cont.retorica = { verificadas: 0, removidas: 0, recusadas: 0, avaliacoesRetiradas: 0, avaliacoesMantidas: 0 });
       const frase = (t2, meta2 = {}, frouxo = false) => {
         var _a2;
+        if (t2 && !EXP.semSaturacao && saturada(t2)) {
+          if (meta2.central || meta2.evento) SAT.centraisRepetidas++;
+          else {
+            SAT.recusadas++;
+            OBS.ultimo = "frase saturada (janela de capítulos)";
+            return false;
+          }
+        }
         if (!EXP.retoricaLivre && t2 && meta2.tipo !== "avaliacao" && expressoesDe(t2).length) {
           const r = fundamentar(t2, { ...contextoRetorico(), tipoFrase: meta2.tipo });
           RET.verificadas += r.verificadas.length;
@@ -25937,8 +25971,11 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
             if (n0) G2.instancia(n0, false);
           }
           MW.definirDecisao(true, ctx.props);
+          MW.definirDecisao(true, null);
           ROT = montarRoteiro(c, k, tipo, lugar, ctx.props);
+          MW.definirDecisao(true, ctx.props);
           for (const a of ROT.acoes) MW.usoDecidido?.(G2.instancia(a.n, false));
+          if (!dentroDeTentativa) MW.confirmarCandidato?.();
           PAUTA = null;
         }
         ctx.topico = null;
@@ -26728,7 +26765,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         if (!EXP.semCritica && !EXP.semRevisao) {
           const estourou = LIM.msPorCapitulo && Date.now() - OBS.t0Cap > LIM.msPorCapitulo;
           if (estourou) OBS.orcamentoEstourado++;
-          const rv = revisarCapitulo(capC, { est: estCrit, montar, P: P4, maxRodadas: estourou ? 0 : LIM.rodadasRevisao, eventoDe: (id) => {
+          const rv = revisarCapitulo(capC, { est: estCrit, montar, P: P4, maxRodadas: estourou ? 0 : LIM.rodadasRevisao, evitar: EXP.semSaturacao ? null : saturada, eventoDe: (id) => {
             const e = NUC.eventoPorId(id);
             return e ? { tipo: e.tipo, objetoNome: e.papeis?.objeto ? NUC.entidadePorId?.(e.papeis.objeto)?.nome : void 0 } : null;
           } });
@@ -26738,6 +26775,9 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
             R2.perdidos += rv.eventosPerdidos.length;
           }
           frases.splice(0, frases.length, ...rv.frases);
+          if (!EXP.semSaturacao) {
+            for (const f of frases) if (f.revisao && f.texto) marcarSaturacao(f.texto);
+          }
           texto = rv.texto;
           palavras5 = frases.reduce((a, f) => a + (f.tipo === "quebra" ? 0 : contar(f.texto)), 0);
           for (const e of rv.edicoes) {
@@ -26903,6 +26943,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       relogio: REL2.exportar(),
       narrador: NARRADOR,
       genero: opcoes.genero || U.genero || "realista",
+      saturacao: cont.saturacao || null,
       retorica: cont.retorica || null,
       finalidadesDescricao: cont.finalidades || null,
       descricoesSemFinalidade: cont.descricoesSemFinalidade || 0,

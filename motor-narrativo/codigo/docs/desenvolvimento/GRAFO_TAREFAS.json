@@ -3271,7 +3271,10 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 14
+      "estimativaComplexidade": 14,
+      "notas": [
+        "v4.62 (BUG-028): a saturação de longo prazo depende de ampliar o espaço de geração — benchmark em /docs/desenvolvimento/PROGRESSO.md (incremento 62): 4-gramas novos 81,2%→51,2% entre a 1ª e a 4ª década de capítulos."
+      ]
     },
     {
       "estado": "pendente",
@@ -4037,7 +4040,10 @@
       ],
       "migracao": null,
       "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-      "estimativaComplexidade": 4
+      "estimativaComplexidade": 4,
+      "notas": [
+        "v4.62 (BUG-028): a saturação de longo prazo depende de ampliar o espaço de geração — benchmark em /docs/desenvolvimento/PROGRESSO.md (incremento 62): 4-gramas novos 81,2%→51,2% entre a 1ª e a 4ª década de capítulos."
+      ]
     },
     {
       "estado": "pendente",
@@ -6549,8 +6555,14 @@
       ]
     },
     {
-      "estado": "pendente",
-      "evidencias": [],
+      "estado": "concluida",
+      "evidencias": [
+        {
+          "tipo": "teste",
+          "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-028 memória de saturação: nenhuma frase aparece mais de duas vezes dentro da janela de capítulos",
+          "data": "2026-12-17"
+        }
+      ],
       "id": "P01-BUG-028",
       "fase": "P01",
       "titulo": "Corrigir BUG-028: Saturação de padrões ao longo dos capítulos",
@@ -6578,7 +6590,10 @@
       "riscos": [],
       "migracao": null,
       "rollback": "reverter o commit",
-      "estimativaComplexidade": 3
+      "estimativaComplexidade": 3,
+      "notas": [
+        "v4.62: memória de saturação (janela 10, até 2 ocorrências, no checkpoint). A/B neutro na nota; frases repetidas −0,15 p.p. em 40 cap. Limite: a queda de novidade a longo prazo (4-gramas novos 81%→51%) continua — catálogos finitos; janelas maiores encurtam o texto e pioram a nota (A/B). Também: correção do defeito latente da v4.54 (objetos instanciados pela cena apagados por frase recusada), que quebrava a invariância."
+      ]
     },
     {
       "estado": "concluida",

@@ -7,8 +7,8 @@ Gerada por `tools/desenvolvimento/inventario.mjs` e `gerar-relatorios.mjs`.
 | Indicador | Auditoria anterior | Agora |
 |---|---:|---:|
 | Módulos JavaScript | — | 103 |
-| Linhas dos módulos | 16.650 | 22.390 |
-| Tamanho de obra.js | 175 KB | 255.9 KB |
+| Linhas dos módulos | 16.650 | 22.397 |
+| Tamanho de obra.js | 175 KB | 257.6 KB |
 | Módulos no caminho da geração (alcançáveis de obra.js) | — | 57 |
 
 Módulos fora do caminho da geração (usados pela análise de texto do site, pela API ou sem uso): analiseobra.js, armazenamento.js, biblioteca.js, camadas.js, casar.js, catalogo.js, classes.js, combinacoes.js, conjugar.js, continuidade.js, contratos.js, correferencia.js, detectores/index.js, emocoes-multitemporais.js, emocoes.js, entidades.js, estrutura.js, eventos.js, fabula-discurso.js, fora-de-cena.js, frames.js, htn-niveis.js, index.js, inferencia.js, intencoes.js, ipocl.js, leitorseres.js, lexico-grande.js, lexico.js, memoria-contratos.js, memoria-leitor.js, observabilidade.js, personagens.js, planejador.js, preprocessar.js, psicologia.js, re.js, recuperacao-hibrida.js, registro.js, replanejamento.js, schema.js, segmentar.js, sentido.js, sugestoes.js, taxonomia3.js, teoria-mente.js.
@@ -17,7 +17,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 
 | Módulo | Linhas | KB | Exportações | Importado por | Na geração | Responsabilidade declarada |
 |---|---:|---:|---:|---:|---|---|
-| obra.js | 1843 | 255.9 | 6 | 3 | sim | Motor narrativo — v1.6 · A obra: capítulos longos escritos pelo próprio algoritmo (sem IA na prosa). |
+| obra.js | 1850 | 257.6 | 6 | 3 | sim | Motor narrativo — v1.6 · A obra: capítulos longos escritos pelo próprio algoritmo (sem IA na prosa). |
 | camadas.js | 1519 | 105.4 | 12 | 2 | não | Norma C · reconhecimento das 5 camadas da narrativa. |
 | prosa.js | 920 | 63 | 30 | 8 | sim | Motor narrativo — v1.7 · Gramática de frase (prosa composicional). |
 | escritor.js | 818 | 60.9 | 18 | 3 | sim | Escritor determinístico: da ficha à história. |
@@ -88,7 +88,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | armazenamento.js | 99 | 9.6 | 4 | 1 | não | Motor narrativo — v4.2 · Armazenamento hierárquico (P02-A/P02-B, seção 24). |
 | inferencia.js | 99 | 7.7 | 3 | 1 | não | Motor narrativo — v4.13 · Motor de inferência com justificativa (P03-F, seção 36 da especificação mestra). |
 | catalogos/vocab.js | 97 | 11.7 | 4 | 2 | sim | Vocabulário curado dos catálogos (Parte 24, C4–C7). Escrito para o motor: palavras comuns, com gênero e número, |
-| revisao.js | 97 | 10 | 3 | 2 | sim | Fase 7 · autorrevisão em várias passagens (seção 51), reescrita controlada e seleção de candidatos (seção 47). |
+| revisao.js | 97 | 10.2 | 3 | 2 | sim | Fase 7 · autorrevisão em várias passagens (seção 51), reescrita controlada e seleção de candidatos (seção 47). |
 | conjugar.js | 94 | 6.5 | 3 | 5 | não | L3 · Conjugador simples do português (o suficiente para reconhecer verbos na narração). |
 | memoria-leitor.js | 94 | 7.6 | 3 | 1 | não | Motor narrativo — v4.33 · P04-E: memória do leitor. |
 | teoria-mente.js | 93 | 7 | 2 | 1 | não | Motor narrativo — v4.41 · P05-E: teoria da mente configurável (crenças sobre crenças, seção 50). |

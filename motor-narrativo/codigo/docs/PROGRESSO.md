@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-16 · v4.62.0 · Especificação mestra v6, incremento 62 (menos repetição de perto)
+
+O livro agora lembra as frases dos últimos dez capítulos e não usa a mesma frase pronta uma terceira vez nesse intervalo. Isso reduz a repetição sem encurtar o texto nem baixar a nota. A repetição de longo prazo, ao longo de centenas de capítulos, continua: para resolvê-la de verdade, o motor precisa gerar frases mais variadas, e isso é uma etapa futura do grafo. Também foi corrigido um defeito escondido, que fazia objetos sumirem da cena quando uma frase era recusada.
+
 ## 2026-12-16 · v4.61.0 · Especificação mestra v6, incremento 61 (sem falsas promessas)
 
 Frases como "Então aconteceu o que ninguém esperava" ou "Finalmente…" agora só ficam no texto quando a história as sustenta: algo inesperado de fato aconteceu, ou havia uma espera que terminou. Quando não, a expressão sai ou a frase não é usada. A nota não mudou.

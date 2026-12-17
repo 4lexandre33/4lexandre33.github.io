@@ -2,6 +2,44 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 62 · 2026-12-16 · v4.62.0 · BUG-028 (memória de saturação) e um defeito latente do modo de decisão
+
+- **Benchmark da seção 103, reproduzido** (6 obras de 40 capítulos, dois universos):
+
+  | Capítulos | 4-gramas novos | Núcleos repetidos | Frases repetidas literalmente |
+  |---|---:|---:|---:|
+  | 1–10 | 81,2% | 0% | 0% |
+  | 11–20 | 62,9% | 16,1% | 5,9% |
+  | 21–30 | 55,5% | 15,6% | 9,4% |
+  | 31–40 | 51,5% | 27,6% | 11,5% |
+
+  As maiores fontes de cópia literal são frases de catálogo: obstáculo, ação, núcleo, sequela, emoção, consequência, coda, orientação e seleção.
+- **Correção (seção 103: janelas móveis e memória de saturação):**
+  - a obra guarda, numa janela móvel de capítulos, quantas vezes cada sentença (de mais de 20 caracteres) apareceu, e recusa a frase que seria a terceira ocorrência dentro da janela;
+  - a geração segue com outra escolha; a revisão também consulta a memória ao inserir um desvio;
+  - o núcleo com evento (o desfecho, que precisa ser contado) passa, e fica contado;
+  - a memória vai no checkpoint e esquece o que sai da janela;
+  - opções: `janelaSaturacao` (padrão 10), `limiteSaturacao` (padrão 2), `semSaturacao`; contagens em `continuidade.saturacao`.
+- **Calibração pelo A/B (mesmo avaliador, contra a v4.61):**
+
+  | Variante | Resultado |
+  |---|---|
+  | janela 50, limite 1 | frases repetidas −4,0 p.p. e 4-gramas novos +0,76, mas capítulos 38 palavras mais curtos e nota antiga −0,21 (t=−3,1). Reprovada |
+  | janela 25 | −3,5 p.p., mas capítulos −25 palavras e antiga −0,15 (t=−2,0). Reprovada |
+  | janela 10, limite 1 | livros curtos com antiga −0,19 (t=−2,3). Reprovada |
+  | **janela 10, limite 2 (adotada)** | 48×8: nova +0,03, antiga −0,01, multi 0,00; 24×40: nova −0,09, antiga −0,06, frases repetidas −0,15 p.p. (t=−2,0). Neutro na nota, menos repetição |
+
+- **Limite honesto:** a memória evita repetição concentrada, mas não muda a queda de novidade a longo prazo (no benchmark, 51,2% de 4-gramas novos na última década; antes, 51,5%). Os catálogos são finitos: janelas maiores só trocam repetição por texto mais curto, e o avaliador percebe isso. A correção de fundo é gerar variedade: gramática composicional (P09-B) e operadores criativos (P12-B). Registrado nessas tarefas.
+- **Defeito latente corrigido (do modo de decisão, v4.54):**
+  - criar uma instância de objeto registra um "desfazer" no diário do mundo, e os objetos que a cena instancia no começo ficavam com esse desfazer pendente;
+  - a primeira frase recusada depois apagava o objeto da cena, e o acaso do mundo (um objeto que some) passava a depender da prosa;
+  - a saturação, ao recusar mais frases, revelou o problema: o hash da história divergiu em 1 de 3 obras;
+  - agora a cena fecha a transação logo depois de instanciar. A invariância voltou: 12 de 12 obras com o mesmo hash da história trocando só a semente da prosa;
+  - só essa correção, no A/B: neutra (nova +0,05, antiga 0,00).
+- **Testes:** o BUG-028, que era um marcador, ganhou dois testes reais: nenhuma frase aparece mais de duas vezes na janela (e, sem a memória, aparece); a memória vai no checkpoint e a retomada é idêntica.
+
+**Texto do piloto:** novo hash `3686ada4…`; `semSaturacao` dá `f3cf54af…` (a correção da instância também muda o texto).
+
 ## Incremento 61 · 2026-12-16 · v4.61.0 · BUG-027 (retórica de importância com pré-condição)
 
 - **O defeito:** expressões de importância saíam sem lastro.

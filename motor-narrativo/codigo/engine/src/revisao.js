@@ -24,7 +24,7 @@ export const PASSOS = ['estrutura semântica', 'regras do mundo', 'agentes', 'ca
  * Revisa um capítulo. cap: { numero, frases, texto, plano }; est: estado para os críticos; montar(frases) → texto.
  * P: personagens (para nomes). Devolve { frases, texto, edicoes, rodadas, antes, depois, validacoes, convergiu }.
  */
-export function revisarCapitulo(cap, { est = {}, montar, P = {}, maxRodadas = 3, orcamentoRemocao = 0.015, eventoDe = null } = {}) {
+export function revisarCapitulo(cap, { est = {}, montar, P = {}, maxRodadas = 3, orcamentoRemocao = 0.015, eventoDe = null, evitar = null } = {}) {
   let frases = cap.frases.map((f) => ({ ...f }));
   // v4.58 · BUG-020: a revisão corre depois que os eventos das frases já foram confirmados no núcleo; por isso ela
   // reconcilia: não apaga a última frase que conta um acontecimento (só a da cena, que muitas carregam, pode sair) e
@@ -65,7 +65,7 @@ export function revisarCapitulo(cap, { est = {}, montar, P = {}, maxRodadas = 3,
       if (f && o.codigo === 'DISC-CONECTIVO' && o.correcao && o.correcao !== f.texto) { trocar(f, k, o.correcao, 'transições', 'substituir', o.codigo); }
     }
     // 13 diálogos: pergunta sem resposta, recusa ou desvio logo depois → desvio narrado
-    for (let k = 0; k < novo.length; k++) { const f = novo[k]; if (f.tipo !== 'fala' || !/\?(\s*—|$)/.test(f.texto) || /\b(né|não é|hein|certo)\?/.test(f.texto)) continue; const prox = novo.slice(k + 1, k + 3).filter((g) => !remover.has(novo.indexOf(g))); const ok = prox.some((g) => g.tipo === 'fala' && g.quem !== f.quem) || /pergunta|respond|desvi|gesto vago|silêncio/.test((prox[0]?.texto || '').split(/[.!?]/)[0]); if (!ok) { const t = DESVIOS[(k + cap.numero) % DESVIOS.length]; inserir.push([k, { texto: t, tipo: 'acao', quem: null, funcao: 'representar', fonte: 'revisão: desvio de pergunta', pov: f.pov || 'G', revisao: true }]); ed.push({ passo: 'diálogos', op: 'inserir', frase: k + 1, antes: null, depois: t, codigo: 'DIAL-SEM-RESPOSTA' }); } }
+    for (let k = 0; k < novo.length; k++) { const f = novo[k]; if (f.tipo !== 'fala' || !/\?(\s*—|$)/.test(f.texto) || /\b(né|não é|hein|certo)\?/.test(f.texto)) continue; const prox = novo.slice(k + 1, k + 3).filter((g) => !remover.has(novo.indexOf(g))); const ok = prox.some((g) => g.tipo === 'fala' && g.quem !== f.quem) || /pergunta|respond|desvi|gesto vago|silêncio/.test((prox[0]?.texto || '').split(/[.!?]/)[0]); if (!ok) { const k0 = (k + cap.numero) % DESVIOS.length; const t = DESVIOS.map((_, j) => DESVIOS[(k0 + j) % DESVIOS.length]).find((x) => !evitar || !evitar(x)) ?? DESVIOS[k0]; /* v4.62: o desvio evita o que a memória de saturação já viu */ inserir.push([k, { texto: t, tipo: 'acao', quem: null, funcao: 'representar', fonte: 'revisão: desvio de pergunta', pov: f.pov || 'G', revisao: true }]); ed.push({ passo: 'diálogos', op: 'inserir', frase: k + 1, antes: null, depois: t, codigo: 'DIAL-SEM-RESPOSTA' }); } }
     if (!ed.length) { convergiu = true; rodadas--; break; }
     let fs = novo.filter((_, k) => !remover.has(k));
     for (const [k, nf] of inserir.sort((a, b) => b[0] - a[0])) { const pos = fs.indexOf(novo[k]); if (pos >= 0) fs.splice(pos + 1, 0, nf); }

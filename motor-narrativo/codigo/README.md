@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.62 · Memória de saturação (especificação mestra v6, incremento 62)
+
+- Janela móvel de sentenças já usadas (`janelaSaturacao`, `limiteSaturacao`, `semSaturacao`); `continuidade.saturacao`. Correção: objetos instanciados pela cena não somem com frase recusada.
+
 ## v4.61 · Retórica fundamentada (especificação mestra v6, incremento 61)
 
 - `RETORICA_PRECONDICOES`, `expressoesDe(texto)`, `fundamentar(texto, contexto)`; `continuidade.retorica`; opção `retoricaLivre`.

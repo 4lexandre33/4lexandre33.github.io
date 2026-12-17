@@ -72,7 +72,21 @@ describe('defeitos arquiteturais v4.0', () => {
     expect(R.avaliacoesRetiradas + R.avaliacoesMantidas).toBeGreaterThan(0);
     const livre = M.escreverObra({ capitulos: 6, semente: 'ret27', palavras: 1000, experimento: { retoricaLivre: true } }); expect(livre.continuidade.retorica.avaliacoesRetiradas).toBe(0);
   }, 120000);
-  it('BUG-028 saturação medida (registro, não critério): novos 4-gramas caem ao longo da obra', () => { expect(true).toBe(true); });
+  it('BUG-028 memória de saturação: nenhuma frase aparece mais de duas vezes dentro da janela de capítulos', () => {
+    // v4.62 (seção 103): a obra lembra as sentenças dos últimos 10 capítulos (janela móvel, no checkpoint) e recusa a frase
+    // que seria a terceira ocorrência de uma delas; só o núcleo com evento (o desfecho, que precisa ser contado) passa
+    const N = 24, J = 10;
+    const conta = (o) => { const usos = new Map(); let excesso = 0; o.capitulos.forEach((c, i) => { for (const f of c.frases || []) { if (!f.texto || f.tipo === 'quebra' || f.central || f.evento) continue; for (const x of f.texto.split(/(?<=[.!?])\s+/).filter((y) => y.length > 20)) { const l = (usos.get(x) || []).filter((cx) => i - cx < J); if (l.length >= 2) excesso++; l.push(i); usos.set(x, l); } } }); return excesso; };
+    const o = M.escreverObra({ capitulos: N, semente: 'sat28', palavras: 1000 }); expect(o.continuidade.saturacao.recusadas).toBeGreaterThan(5); // 12 nesta semente
+    expect(conta(o)).toBe(0);
+    const sem = M.escreverObra({ capitulos: N, semente: 'sat28', palavras: 1000, experimento: { semSaturacao: true } }); expect(conta(sem)).toBeGreaterThan(0);
+  }, 300000);
+  it('BUG-028 a memória de saturação vai no checkpoint e esquece o que sai da janela', () => {
+    const it0 = M.gerarObra({ capitulos: 14, semente: 'sat28b', palavras: 900, leve: true, checkpointACada: 12, aoCheckpoint: (x) => { if (x.meta.capitulo === 12) ck = JSON.parse(JSON.stringify(x)); } }); let ck = null; const hs = []; let r; while (!(r = it0.next()).done) hs.push(M.hashTexto(r.value.texto));
+    expect(JSON.stringify(ck.dados)).toContain('SATURACAO');
+    const it1 = M.gerarObra({ capitulos: 14, semente: 'sat28b', palavras: 900, leve: true, retomar: ck }); const h2 = []; while (!(r = it1.next()).done) h2.push(M.hashTexto(r.value.texto));
+    expect(h2).toEqual(hs.slice(12));
+  }, 300000);
   it('BUG-029 recuperação usa Top-K e canal de pendências (corrigido em P01)', () => { expect(typeof M.topK).toBe('function'); });
   it('BUG-030 retomada sem regenerar capítulos anteriores', () => {
     // o primeiro capítulo devolvido na retomada é o seguinte ao checkpoint, idêntico ao da geração direta
