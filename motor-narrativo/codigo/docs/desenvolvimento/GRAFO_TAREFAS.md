@@ -77,7 +77,7 @@ Gerado de `GRAFO_TAREFAS.json` (365 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P02-A | Abstração de armazenamento | P0 | 3 | concluida | P01-E | tests/persistencia/armazenamento.test.js › adaptador de memória cumpre o contrato; tests/persistencia/armazenamento.test.js › adaptador de arquivos cumpre o contrato; tests/persistencia/armazenamento.test.js › lote interrompido é recuperado |
 | P02-B | Banco persistente (IndexedDB/OPFS/SQLite/arquivo) | P0 | 10 | concluida | P02-A, P01-BUG-031, P02-B-01, P02-B-02, P02-B-03 | tests/persistencia/armazenamento.test.js › obra persiste capítulos arquivados e checkpoints; tests/adversariais/defeitos-v4-arquiteturais.test.js › P02-B parcial: janela de memória — histórico, relações, grafo causal, capítulos, crítica e contratos saem da RAM; obra e resumo idênticos; tests/persistencia/frio.test.js › grava, lê, regrava e apaga; o checkpoint corta o arquivo e o índice volta ao instante salvo; tests/persistencia/frio.test.js › obra com janela e frio em arquivo: texto idêntico, episódios e memórias antigas fora da RAM, retomada idêntica com o mesmo arquivo; tests/persistencia/frio-processos.test.js › frio em arquivo sobrevive a reinício do processo; tests/escala/memoria-por-capitulo.test.js › (ck[300] − ck[150]) / 150 < 3 KB, com o registro por estrutura |
 | P02-C | Índices (entidade, tempo, causal, pendências) | P0 | 10 | concluida | P02-B, P02-C-01, P02-C-02, P02-C-03, P02-C-04 | tests/persistencia/armazenamento.test.js › índices por capítulo e entidade batem com a varredura; tests/persistencia/indices.test.js › índice persistente por entidade consultado sem carregar o histórico |
-| P02-D | Checkpoints reais com estado e RNG | P0 | 9 | validada | P02-B, P01-BUG-013, P01-BUG-030, P02-D-01, P02-D-02, P02-D-03 | tests/persistencia/armazenamento.test.js › checkpoint restaura sem reprocessar; tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores; tests/persistencia/checkpoint.test.js › checkpointer recusa formato, versão e hash errados; tests/persistencia/checkpoint.test.js › janela de histórico + checkpoint: retomada continua idêntica; tests/persistencia/checkpoint.test.js › checkpoint de obra com outro número de capítulos é recusado |
+| P02-D | Checkpoints reais com estado e RNG | P0 | 9 | concluida | P02-B, P01-BUG-013, P01-BUG-030, P02-D-01, P02-D-02, P02-D-03 | tests/persistencia/armazenamento.test.js › checkpoint restaura sem reprocessar; tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores; tests/persistencia/checkpoint.test.js › checkpointer recusa formato, versão e hash errados; tests/persistencia/checkpoint.test.js › janela de histórico + checkpoint: retomada continua idêntica; tests/persistencia/checkpoint.test.js › checkpoint de obra com outro número de capítulos é recusado; tests/persistencia/checkpoint.test.js › checkpoint inclui o estado de todos os RNG por subsistema; tests/persistencia/checkpoint.test.js › checkpoint versionado com migração ou recusa explícita; tests/persistencia/checkpoint.test.js › checkpoint corrompido detectado pelo hash |
 | P02-E | Paginação e salvamento de obras paginadas | P0 | 7 | validada | P02-D, P01-BUG-014, P02-E-01, P02-E-02 | tests/adversariais/defeitos-v4.test.js › BUG-014; tests/persistencia/armazenamento.test.js › obra persiste capítulos arquivados e checkpoints |
 | P02-F | Recuperação eficiente (Top-K, sem ordenar tudo) | P0 | 7 | concluida | P02-C, P01-BUG-012, P01-BUG-029, P02-F-01 | tests/propriedades/recuperacao.test.js › dá exatamente o mesmo Top-K da varredura completa (sementes, pesos, filtros e revisões variados); tests/propriedades/recuperacao.test.js › com muitos episódios, pontua uma fração pequena e responde mais rápido que a varredura; tests/persistencia/recuperacao.test.js › recuperação Top-K com índice em armazenamento paginado |
 | P02-G | Geração incremental sem limite de 1.000 capítulos | P0 | 10 | pendente | P02-E, P01-BUG-016, P02-G-01, P02-G-02 | — |
@@ -91,7 +91,7 @@ Gerado de `GRAFO_TAREFAS.json` (365 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P02-D-01 | checkpoint inclui o estado de todos os RNG por subsistema | P0 | 2 | concluida | P02-B, P15-C-01 | tests/persistencia/checkpoint.test.js › checkpoint inclui o estado de todos os RNG por subsistema |
 | P02-D-02 | checkpoint versionado com migração ou recusa explícita | P0 | 2 | concluida | P02-B | tests/persistencia/checkpoint.test.js › checkpoint versionado com migração ou recusa explícita; tests/persistencia/checkpoint.test.js › restauração tudo-ou-nada: falha no meio repõe o estado de todos os subsistemas; tests/persistencia/checkpoint.test.js › obra: checkpoint de outra versão é migrado refazendo e conferindo; corrompido ou de outra obra é recusado antes de restaurar |
 | P02-D-03 | checkpoint corrompido detectado pelo hash | P0 | 1 | concluida | P02-B | tests/persistencia/checkpoint.test.js › checkpoint corrompido detectado pelo hash |
-| P02-E-01 | obra paginada salva e retomada sem regenerar capítulos antigos | P0 | 3 | pendente | P02-D | — |
+| P02-E-01 | obra paginada salva e retomada sem regenerar capítulos antigos | P0 | 3 | concluida | P02-D | tests/persistencia/paginacao.test.js › obra paginada salva e retomada sem regenerar capítulos antigos |
 | P02-E-02 | exportação do texto completo lê páginas do armazenamento | P0 | 2 | pendente | P02-D | — |
 | P02-F-01 | recuperação Top-K com índice em armazenamento paginado | P0 | 3 | concluida | P02-C | tests/persistencia/recuperacao.test.js › recuperação Top-K com índice em armazenamento paginado |
 | P02-G-01 | geração de 10.000 capítulos em modo semântico sem estouro de memória | P0 | 5 | pendente | P02-E, P01-BUG-031 | — |
@@ -466,24 +466,9 @@ Gerado de `GRAFO_TAREFAS.json` (365 tarefas). Diagrama completo em `GRAFO_TAREFA
 
 # Detalhe das subtarefas abertas
 
-## P02-D · Checkpoints reais com estado e RNG
-
-- **P02-D-01** checkpoint inclui o estado de todos os RNG por subsistema _(concluida, P0, complexidade 2)_
-  - aceita quando: retomada em 10 pontos aleatórios dá hash idêntico ao da obra contínua
-  - teste: `tests/persistencia/checkpoint.test.js › checkpoint inclui o estado de todos os RNG por subsistema`
-  - depende de: P02-B, P15-C-01
-- **P02-D-02** checkpoint versionado com migração ou recusa explícita _(concluida, P0, complexidade 2)_
-  - aceita quando: checkpoint de versão anterior: migra ou recusa com mensagem; nunca carrega estado inconsistente
-  - teste: `tests/persistencia/checkpoint.test.js › checkpoint versionado com migração ou recusa explícita`
-  - depende de: P02-B
-- **P02-D-03** checkpoint corrompido detectado pelo hash _(concluida, P0, complexidade 1)_
-  - aceita quando: um byte alterado → recusa; sem exceção não tratada
-  - teste: `tests/persistencia/checkpoint.test.js › checkpoint corrompido detectado pelo hash`
-  - depende de: P02-B
-
 ## P02-E · Paginação e salvamento de obras paginadas
 
-- **P02-E-01** obra paginada salva e retomada sem regenerar capítulos antigos _(pendente, P0, complexidade 3)_
+- **P02-E-01** obra paginada salva e retomada sem regenerar capítulos antigos _(concluida, P0, complexidade 3)_
   - aceita quando: salvo de obra com 300 caps e janela 6 retoma do 301; texto do 301 igual ao contínuo
   - teste: `tests/persistencia/paginacao.test.js › obra paginada salva e retomada sem regenerar capítulos antigos`
   - depende de: P02-D

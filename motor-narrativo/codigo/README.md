@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.66 · Salvo de obra paginada (especificação mestra v6, incremento 66)
+
+- `salvarObraPaginada(checkpoint, opcoes, { recentes })`: o salvo leva os hashes, os textos recentes e o checkpoint; os textos antigos ficam no armazenamento. `controle.persistido` sinaliza o fim das escritas ao parar. Com 300 capítulos, retoma do 301 em menos de 1 s, igual ao contínuo.
+
 ## v4.65 · Ação pela gramática composicional (especificação mestra v6, incremento 65)
 
 - `prosa.agir` monta 17 construções por `sintaxe.js` (SN/PRON com traços, SV com regência, coordenação com elipse, subordinação, reduzida de gerúndio, perífrase). A construção fica em `f.sintaxe`. Texto idêntico ao da v4.64.

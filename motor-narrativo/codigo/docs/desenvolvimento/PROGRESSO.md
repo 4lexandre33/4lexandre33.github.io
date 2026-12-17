@@ -2,6 +2,33 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 66 · 2026-12-17 · v4.66.0 · P02-E-01 (obra paginada salva e retomada sem regenerar)
+
+- **O que faltava:** o checkpoint completo (v4.3) e a janela de memória com os textos no armazenamento (v4.4–v4.19) já existiam, mas não havia como salvar uma obra paginada:
+  - `salvarObra` espera a obra montada, com os textos na memória. O site guarda todos os capítulos do lado dele, o que contradiz a paginação;
+  - parar a geração (`controle.parar`) termina o gerador sem montar a obra;
+  - as escritas do armazenamento ficavam pendentes sem que quem salva soubesse quando terminavam.
+- **O que foi feito:**
+  - `salvarObraPaginada(checkpoint, opcoes, { recentes })` monta o salvo a partir do checkpoint do último capítulo:
+    - o hash de todos os capítulos;
+    - o texto só dos capítulos que o chamador ainda tem na memória (os últimos da janela);
+    - os demais marcados como `arquivado`, com os textos na coleção `capitulos` do armazenamento;
+    - o próprio checkpoint;
+    - o campo `paginado` (quantos textos estão no armazenamento).
+  - Ao parar, o gerador expõe `controle.persistido`, a promessa das escritas pendentes. Quem salva espera por ela antes de guardar.
+  - O formato continua legível pelos leitores antigos (campos novos opcionais; `validarSalvo` já aceitava capítulos arquivados com hash), então `VERSAO_SALVO` não sobe.
+- **Teste obrigatório** (`tests/persistencia/paginacao.test.js`): uma obra de 301 capítulos com janela de 6 para no 300, salva e retoma.
+  - O salvo tem 300 hashes e 6 textos; os outros 294 estão no armazenamento, com o mesmo hash.
+  - A retomada gera só o 301 (pelo checkpoint), em menos de 1 s contra cerca de 40 s para refazer, e ele sai igual ao da obra contínua.
+  - Salvo adulterado (hash ou texto recente) é recusado com o motivo.
+- **Medido** (300 capítulos, modo leve, 800 palavras):
+  - geração: 42 s;
+  - checkpoint: 15 MB no capítulo 300, contra 2,3 MB no 30. Ele cresce cerca de 0,045 MB por capítulo porque o frio padrão é em memória e vai junto no checkpoint;
+  - heap: 307 MB.
+
+  Isso não impede a retomada, mas pesa para os 10.000 capítulos de P02-G-01.
+- **Texto:** inalterado (hash `3686ada4…`; A/B não se aplica).
+
 ## Incremento 65 · 2026-12-17 · v4.65.0 · BUG-035 (a ação sai da gramática composicional)
 
 - **O defeito:** a gramática composicional (`sintaxe.js`: sintagmas com traços, regência por frame de valência, coordenação com elipse, subordinação com o modo que a conjunção pede) existia, mas quase não era usada:

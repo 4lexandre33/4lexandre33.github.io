@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-17 · v4.66.0 · Especificação mestra v6, incremento 66 (salvar obras longas sem levar todos os capítulos junto)
+
+Uma obra muito longa guarda os capítulos antigos fora da memória. Agora dá para salvar essa obra no meio e continuar depois sem refazer nada. O salvo leva só uma impressão digital de cada capítulo, o texto dos últimos e o estado completo do motor. Num teste com 300 capítulos, a continuação começou em menos de 1 segundo, e o capítulo 301 saiu igual ao que sairia sem a pausa. O livro não mudou.
+
 ## 2026-12-17 · v4.65.0 · Especificação mestra v6, incremento 65 (as ações saem da gramática)
 
 As frases de ação deixaram de ser moldes de texto. Agora são montadas por uma gramática que entende sujeito, verbo, objeto e conjunções. Ela decide a concordância, quando o sujeito some numa frase coordenada ("pegou a lanterna e depois saiu") e como as orações se encaixam ("enquanto o vento soprava, ela..."). O livro ficou igual, palavra por palavra. A diferença está em como cada frase é construída, e isso abre caminho para variar a forma com segurança. No caminho, saíram três erros pequenos: "com força" quebrado, um gesto no infinitivo e "Ele esperou." dito de uma personagem.

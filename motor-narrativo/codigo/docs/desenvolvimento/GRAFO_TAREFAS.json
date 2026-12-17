@@ -780,7 +780,7 @@
    "estimativaComplexidade": 10
   },
   {
-   "estado": "validada",
+   "estado": "concluida",
    "evidencias": [
     {
      "tipo": "teste",
@@ -806,6 +806,21 @@
      "tipo": "teste",
      "ref": "tests/persistencia/checkpoint.test.js › checkpoint de obra com outro número de capítulos é recusado",
      "data": "2026-12-13"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/persistencia/checkpoint.test.js › checkpoint inclui o estado de todos os RNG por subsistema",
+     "data": "2026-12-17"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/persistencia/checkpoint.test.js › checkpoint versionado com migração ou recusa explícita",
+     "data": "2026-12-17"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/persistencia/checkpoint.test.js › checkpoint corrompido detectado pelo hash",
+     "data": "2026-12-17"
     }
    ],
    "id": "P02-D",
@@ -857,7 +872,8 @@
    ],
    "migracao": "formato persistido muda: subir VERSAO_CHECKPOINT e recusar ou migrar o antigo com mensagem clara",
    "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
-   "estimativaComplexidade": 9
+   "estimativaComplexidade": 9,
+   "notas": "v4.66: de validada para concluida — subtarefas D-01..D-03 e BUG-013/030 concluídas; testes obrigatórios presentes e verdes na suíte de 2026-12-17 (510 passaram)."
   },
   {
    "estado": "validada",
@@ -7434,8 +7450,14 @@
    "notas": "v4.27: o hash cobre formato, versão, meta e dados (antes só os dados: mudar meta.capitulo não era detectado). lerCheckpoint(texto) nunca lança: 403 posições alteradas, todas recusadas com motivo ou com conteúdo idêntico."
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/persistencia/paginacao.test.js › obra paginada salva e retomada sem regenerar capítulos antigos",
+     "data": "2026-12-17"
+    }
+   ],
    "id": "P02-E-01",
    "fase": "P02",
    "titulo": "obra paginada salva e retomada sem regenerar capítulos antigos",
@@ -7471,7 +7493,8 @@
    ],
    "migracao": "formato persistido muda: subir VERSAO_CHECKPOINT e recusar ou migrar o antigo com mensagem clara",
    "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
-   "estimativaComplexidade": 3
+   "estimativaComplexidade": 3,
+   "notas": "v4.66: salvarObraPaginada (salvo derivado do checkpoint: hashes + textos recentes + checkpoint; textos antigos no armazenamento) e controle.persistido. 301 capítulos, janela 6: retoma do 301 em <1 s, igual ao contínuo; 294 textos no armazenamento. Formato compatível (VERSAO_SALVO mantida). Medido: checkpoint 15 MB no cap. 300 (frio em memória vai junto), heap 307 MB — relevante para P02-G-01. O site ainda salva do lado dele (todos os textos), sem usar o salvo paginado."
   },
   {
    "estado": "pendente",

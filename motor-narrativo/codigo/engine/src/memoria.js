@@ -357,6 +357,24 @@ export function salvarObra(obra, opcoes, { versaoMotor = '', checkpoint = null }
     ...(checkpoint ? { checkpoint } : {}), // v4.3 · P02-D: estado completo — a retomada segue daqui sem regenerar
   };
 }
+/**
+ * v4.66 · P02-E-01: salvo de uma obra paginada, montado do checkpoint. Os textos antigos já estão no armazenamento
+ * (coleção `capitulos`); o salvo leva só o hash de cada capítulo, os capítulos que o chamador ainda tem na memória
+ * (`recentes`, os últimos da janela) e o checkpoint. Assim o salvo de uma obra de 300 capítulos não carrega 300 textos,
+ * e a retomada segue do capítulo seguinte sem refazer nenhum.
+ * @param ck checkpoint (opcoes.aoCheckpoint / controle) do último capítulo gerado
+ * @param recentes [{ numero, titulo, texto, palavras }] capítulos ainda na memória do chamador (opcional)
+ */
+export function salvarObraPaginada(ck, opcoes, { versaoMotor = '', recentes = [] } = {}) {
+  if (!ck?.meta || !Array.isArray(ck.meta.hashes)) throw new Error('salvo paginado precisa do checkpoint do último capítulo gerado');
+  const n = ck.meta.capitulo; const hs = ck.meta.hashes;
+  if (hs.length !== n) throw new Error(`checkpoint do capítulo ${n} com ${hs.length} hashes`);
+  const porNum = new Map(recentes.map((c) => [c.numero, c]));
+  const caps = hs.map((h, i) => { const c = porNum.get(i + 1); if (c && hashTexto(c.texto) === h) return { titulo: c.titulo, texto: c.texto, palavras: c.palavras }; return { titulo: c?.titulo ?? null, texto: null, palavras: c?.palavras ?? null, arquivado: true, resumo: '' }; });
+  const op = Object.fromEntries(Object.entries(opcoes).filter(([k, v]) => typeof v !== 'function' && !['armazenamento', 'modeloLinguagem', 'retomar', 'controle', 'frio'].includes(k)));
+  return { tipo: 'motor-narrativo/obra', versaoSalvo: VERSAO_SALVO, versaoMotor, salvoEm: null, opcoes: op, capitulosPlanejados: opcoes.capitulos, capitulosGerados: n,
+    hashes: [...hs], capitulos: caps, nucleo: null, memoria: null, paginado: { textosNoArmazenamento: caps.filter((c) => c.arquivado).length, colecao: 'capitulos' }, checkpoint: ck };
+}
 /** Confere a integridade de um salvo (estrutura e hashes dos textos). */
 export function validarSalvo(s) {
   const erros = [];

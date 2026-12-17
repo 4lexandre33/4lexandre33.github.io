@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.65.0';
+export const VERSAO_CHECKPOINT = '4.66.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -777,7 +777,7 @@ export function* gerarObra(opcoes = {}) {
     if (DEC) { MW.confirmarCandidato?.(); if (!dentroDeTentativa) DIARIO.length = 0; DEC_CENA = -1; chamadasDec.clear(); MW.definirDecisao(true, null); ressemear(c + 1); }
     if (CTRL?.checkpoint && c > C0) { CTRL.checkpoint = false; const ck = checkpoint(c); OBS.checkpoints = (OBS.checkpoints || 0) + 1; opcoes.aoCheckpoint?.(ck); }
     else if (CKA && (c > C0 || opcoes._ecoCheckpoint) && c % CKA === 0) { const ck = checkpoint(c); OBS.checkpoints = (OBS.checkpoints || 0) + 1; opcoes.aoCheckpoint?.(ck); if (ARM) gravarArm('checkpoints', pad(c), ck); }
-    if (CTRL?.parar) return; // parada a pedido, depois do checkpoint: o gerador termina sem montar a obra
+    if (CTRL?.parar) { CTRL.persistido = Promise.all(ESCRITAS); return; } // parada a pedido, depois do checkpoint: o gerador termina sem montar a obra; v4.66 · P02-E-01: quem salva espera as escritas do armazenamento (controle.persistido) antes de guardar o salvo paginado
     OBS.t0Cap = Date.now(); OBS.cap = c + 1; OBS.rejCap = { n: 0, porMotivo: {}, amostra: [] }; const idxEvCap = NUC.totalEventos(); let tFase = OBS.t0Cap; const marcar = (f) => { const n = Date.now(); OBS.fases[f] += n - tFase; tFase = n; };
     const pc = planejar(c);
     // v6 · BUG-017: cada cena tem um custo mínimo de texto; com meta curta, o capítulo fica com menos cenas (a central e as primeiras)

@@ -897,6 +897,7 @@ var MotorNarrativo = (() => {
     revisarCapitulo: () => revisarCapitulo,
     rotaEntreLugares: () => rota,
     salvarObra: () => salvarObra,
+    salvarObraPaginada: () => salvarObraPaginada,
     segmentar: () => segmentar,
     selecionar: () => selecionar,
     sinonimosFlexionados: () => sinonimosFlexionados,
@@ -3704,7 +3705,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.65.0";
+  var VERSAO = "4.66.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -22647,6 +22648,34 @@ ${corpo.join("\n\n")}`;
       // v4.3 · P02-D: estado completo — a retomada segue daqui sem regenerar
     };
   }
+  function salvarObraPaginada(ck, opcoes, { versaoMotor = "", recentes = [] } = {}) {
+    if (!ck?.meta || !Array.isArray(ck.meta.hashes)) throw new Error("salvo paginado precisa do checkpoint do último capítulo gerado");
+    const n = ck.meta.capitulo;
+    const hs = ck.meta.hashes;
+    if (hs.length !== n) throw new Error(`checkpoint do capítulo ${n} com ${hs.length} hashes`);
+    const porNum = new Map(recentes.map((c) => [c.numero, c]));
+    const caps = hs.map((h, i) => {
+      const c = porNum.get(i + 1);
+      if (c && hashTexto(c.texto) === h) return { titulo: c.titulo, texto: c.texto, palavras: c.palavras };
+      return { titulo: c?.titulo ?? null, texto: null, palavras: c?.palavras ?? null, arquivado: true, resumo: "" };
+    });
+    const op2 = Object.fromEntries(Object.entries(opcoes).filter(([k, v]) => typeof v !== "function" && !["armazenamento", "modeloLinguagem", "retomar", "controle", "frio"].includes(k)));
+    return {
+      tipo: "motor-narrativo/obra",
+      versaoSalvo: VERSAO_SALVO,
+      versaoMotor,
+      salvoEm: null,
+      opcoes: op2,
+      capitulosPlanejados: opcoes.capitulos,
+      capitulosGerados: n,
+      hashes: [...hs],
+      capitulos: caps,
+      nucleo: null,
+      memoria: null,
+      paginado: { textosNoArmazenamento: caps.filter((c) => c.arquivado).length, colecao: "capitulos" },
+      checkpoint: ck
+    };
+  }
   function validarSalvo(s) {
     const erros = [];
     if (!s || s.tipo !== "motor-narrativo/obra") erros.push("não é uma obra salva do motor");
@@ -23681,7 +23710,7 @@ ${corpo.join("\n\n")}`;
   var VALIDACAO = { "embaralhar": { "total": 0.875, "antigo": 0 }, "concordancia": { "total": 1, "antigo": 0 }, "duplicar": { "total": 1, "antigo": 1 }, "semResposta": { "total": 1, "antigo": 0.833 }, "inchar": { "total": 1, "antigo": 1 }, "vocabularioRaro": { "total": 0.792, "antigo": 0 } };
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.65.0";
+  var VERSAO_CHECKPOINT = "4.66.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v) => verboDoMundo(v.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v) => !verboDoMundo(v.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -24842,7 +24871,10 @@ estudar de perto||peq fixo
         opcoes.aoCheckpoint?.(ck);
         if (ARM) gravarArm("checkpoints", pad(c), ck);
       }
-      if (CTRL?.parar) return;
+      if (CTRL?.parar) {
+        CTRL.persistido = Promise.all(ESCRITAS);
+        return;
+      }
       OBS.t0Cap = Date.now();
       OBS.cap = c + 1;
       OBS.rejCap = { n: 0, porMotivo: {}, amostra: [] };
