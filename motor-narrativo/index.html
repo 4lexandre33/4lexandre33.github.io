@@ -3707,7 +3707,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.67.0";
+  var VERSAO = "4.68.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -14562,19 +14562,9 @@ N11.extincao 0.5: sumir desaparecer
       const vals = {};
       for (const k of ordE) vals[k] = Object.getOwnPropertyDescriptor(est, k);
       for (const k of Object.keys(est)) delete est[k];
+      ligar(est, i);
       for (const k of ordE) {
-        if (CAMPOS_VISTA.includes(k)) Object.defineProperty(est, k, { enumerable: true, configurable: true, get: () => {
-          const n = estadoNucleo?.(i, k);
-          return n === void 0 ? est["_" + k] : n === null ? void 0 : n;
-        }, set: (v) => {
-          if (!estadoNucleo || !conhecida?.(i)) {
-            est["_" + k] = v;
-            return;
-          }
-          const n = estadoNucleo(i, k);
-          const atual = n === void 0 ? est["_" + k] : n === null ? void 0 : n;
-          if (atual !== v) aoEstado?.(i, k, v);
-        } });
+        if (CAMPOS_VISTA.includes(k)) Object.defineProperty(est, k, ACESSOR[k]);
         else Object.defineProperty(est, k, vals[k]);
       }
     }
@@ -14854,33 +14844,41 @@ N11.extincao 0.5: sumir desaparecer
     }
     let estadoNucleo = null, aoEstado = null, conhecida = null;
     const CAMPOS_VISTA = ["aceso", "aberto"];
+    const INST = /* @__PURE__ */ Symbol("instancia");
+    const ACESSOR = Object.fromEntries(CAMPOS_VISTA.map((k) => [k, {
+      enumerable: true,
+      configurable: true,
+      get() {
+        const i = this[INST];
+        const n = estadoNucleo?.(i, k);
+        return n === void 0 ? this["_" + k] : n === null ? void 0 : n;
+      },
+      // coisa que o núcleo acompanha: escrever é emitir (se muda o valor efetivo); a cópia local fica só para as que ele não conhece
+      set(v) {
+        const i = this[INST];
+        if (!estadoNucleo || !conhecida?.(i)) {
+          this["_" + k] = v;
+          return;
+        }
+        const n = estadoNucleo(i, k);
+        const atual = n === void 0 ? this["_" + k] : n === null ? void 0 : n;
+        if (atual !== v) aoEstado?.(i, k, v);
+      }
+    }]));
+    const ligar = (est, i) => {
+      if (est[INST] !== i) Object.defineProperty(est, INST, { value: i, enumerable: false, configurable: true, writable: true });
+    };
     function vistaCoisa(i) {
       const est = i?.estado;
       if (!est || Object.getOwnPropertyDescriptor(est, "aceso")?.get) return;
+      ligar(est, i);
       for (const k of CAMPOS_VISTA) {
         if (!("_" + k in est)) {
           const v0 = est[k];
           est["_" + k] = v0;
         }
         delete est[k];
-        Object.defineProperty(est, k, {
-          enumerable: true,
-          configurable: true,
-          get: () => {
-            const n = estadoNucleo?.(i, k);
-            return n === void 0 ? est["_" + k] : n === null ? void 0 : n;
-          },
-          // coisa que o núcleo acompanha: escrever é emitir (se muda o valor efetivo); a cópia local fica só para as que ele não conhece
-          set: (v) => {
-            if (!estadoNucleo || !conhecida?.(i)) {
-              est["_" + k] = v;
-              return;
-            }
-            const n = estadoNucleo(i, k);
-            const atual = n === void 0 ? est["_" + k] : n === null ? void 0 : n;
-            if (atual !== v) aoEstado?.(i, k, v);
-          }
-        });
+        Object.defineProperty(est, k, ACESSOR[k]);
       }
     }
     function efeitoVerbo(inf, i, quem) {
@@ -17230,6 +17228,11 @@ N11.extincao 0.5: sumir desaparecer
       while (n < log.length && log[n].cap <= ateCap) n++;
       const saem = log.splice(0, n);
       for (const r of saem) somar(LF.por, r);
+      for (const r of saem) {
+        const c = LF.por[r.quem].curva;
+        const vs = c[r.cap];
+        if (vs.length > 1) c[r.cap] = [vs.reduce((a, b) => a + b, 0) / vs.length];
+      }
       return saem;
     }
     function resumo() {
@@ -21241,7 +21244,10 @@ N11.extincao 0.5: sumir desaparecer
     }, para: (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0)) } : null;
     const bloomDe = (i) => {
       let b = cacheBloom.get(i);
-      if (!b) cacheBloom.set(i, b = B64.para(segs[i].b));
+      if (!b) {
+        if (cacheBloom.size >= 64) cacheBloom.delete(cacheBloom.keys().next().value);
+        cacheBloom.set(i, b = B64.para(segs[i].b));
+      }
       return b;
     };
     const talvez = (i, kk) => {
@@ -22069,13 +22075,26 @@ ${corpo.join("\n\n")}`;
       blqDaConsulta?.set(k, B);
       return B;
     };
-    const instalarStub = (i, k, p, ord) => {
-      const o = {};
-      for (const c of ord) Object.defineProperty(o, c, { enumerable: true, configurable: true, get: () => blq(k)[p][c], set: (v) => {
+    const END = /* @__PURE__ */ Symbol("endereco");
+    const ACC = /* @__PURE__ */ new Map();
+    const acessor = (c) => ACC.get(c) || ACC.set(c, {
+      enumerable: true,
+      configurable: true,
+      get() {
+        const [k, p] = this[END];
+        return blq(k)[p][c];
+      },
+      set(v) {
+        const [k, p] = this[END];
         const B = blq(k);
         B[p][c] = v;
         frio.gravar("blq", k, B);
-      } });
+      }
+    }).get(c);
+    const instalarStub = (i, k, p, ord) => {
+      const o = {};
+      Object.defineProperty(o, END, { value: [k, p], enumerable: false });
+      for (const c of ord) Object.defineProperty(o, c, acessor(c));
       eps[i] = o;
     };
     const temAcc = (e) => Object.keys(e).some((c) => Object.getOwnPropertyDescriptor(e, c).get);
@@ -23739,7 +23758,7 @@ ${corpo.join("\n\n")}`;
   var VALIDACAO = { "embaralhar": { "total": 0.875, "antigo": 0 }, "concordancia": { "total": 1, "antigo": 0 }, "duplicar": { "total": 1, "antigo": 1 }, "semResposta": { "total": 1, "antigo": 0.833 }, "inchar": { "total": 1, "antigo": 1 }, "vocabularioRaro": { "total": 0.792, "antigo": 0 } };
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.67.0";
+  var VERSAO_CHECKPOINT = "4.68.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v) => verboDoMundo(v.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v) => !verboDoMundo(v.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -24463,13 +24482,20 @@ estudar de perto||peq fixo
     };
     const HASHES = [];
     const ARM = opcoes.armazenamento || null;
-    const ESCRITAS = [];
     const pad = (n) => String(n).padStart(9, "0");
+    const PENDENTES = /* @__PURE__ */ new Set();
+    let NESCRITAS = 0;
+    const ESCRITAS = { get todas() {
+      return [...PENDENTES];
+    } };
     const gravarArm = (col, k, v) => {
-      if (ARM) ESCRITAS.push(Promise.resolve().then(() => ARM.put(col, k, v)).catch((e) => {
+      if (!ARM) return;
+      NESCRITAS++;
+      const p = Promise.resolve().then(() => ARM.put(col, k, v)).catch((e) => {
         OBS.errosArmazenamento = (OBS.errosArmazenamento || 0) + 1;
         OBS.ultimoErroArmazenamento = e.message;
-      }));
+      }).finally(() => PENDENTES.delete(p));
+      PENDENTES.add(p);
     };
     const desfechoFinal = () => {
       const m = E2.mundo;
@@ -24901,7 +24927,7 @@ estudar de perto||peq fixo
         if (ARM) gravarArm("checkpoints", pad(c), ck);
       }
       if (CTRL?.parar) {
-        CTRL.persistido = Promise.all(ESCRITAS);
+        CTRL.persistido = Promise.all(ESCRITAS.todas);
         return;
       }
       OBS.t0Cap = Date.now();
@@ -27245,9 +27271,9 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
     Object.defineProperty(saida, "memoriaAPI", { value: MEM, enumerable: false });
     Object.defineProperty(saida, "agentesAPI", { value: AG2, enumerable: false });
     Object.defineProperty(saida, "persistir", { value: async () => {
-      await Promise.all(ESCRITAS);
+      await Promise.all(ESCRITAS.todas);
       if (ARM) await ARM.put("obra", "resumo", { universo: U.id, capitulos: capitulos.length, palavras: saida.palavras, hashes: HASHES });
-      return { escritas: ESCRITAS.length, erros: OBS.errosArmazenamento || 0, ultimoErro: OBS.ultimoErroArmazenamento || null };
+      return { escritas: NESCRITAS, erros: OBS.errosArmazenamento || 0, ultimoErro: OBS.ultimoErroArmazenamento || null };
     }, enumerable: false });
     Object.defineProperty(saida, "hashes", { value: [...HASHES], enumerable: false });
     Object.defineProperty(saida, "lerCapitulo", { value: async (n) => {
@@ -27255,7 +27281,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       if (!x) return null;
       if (!x.arquivado) return x;
       if (!ARM) throw new Error(`capítulo ${n} arquivado sem armazenamento: use opcoes.armazenamento ou o callback arquivar`);
-      await Promise.all(ESCRITAS);
+      await Promise.all(ESCRITAS.todas);
       return ARM.get("capitulos", pad(n));
     }, enumerable: false });
     Object.defineProperty(saida, "viajante", { value: () => exportarViajante({ P: P4, AG: AG2, E: E2, NUC, U, capitulos, registro: [...REGISTRO_VIAJANTE, ...registro] }), enumerable: false });

@@ -70,7 +70,7 @@ export function criarFrio(base = baseMemoria(), { paginaIndice = 1024 } = {}) {
   let digital = base.tamanho() ? hashAte(base.tamanho()) : 2166136261;
   const hs = (x) => { let a = 0x811c9dc5, b = 0x9747b28c; for (let i = 0; i < x.length; i++) { const c = x.charCodeAt(i); a = Math.imul(a ^ c, 16777619) >>> 0; b = Math.imul(b ^ c, 0x5bd1e995) >>> 0; b ^= b >>> 15; } return [a, b | 1]; };
   const B64 = typeof btoa === 'function' ? { de: (u) => { let s = ''; for (let i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s); }, para: (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0)) } : null;
-  const bloomDe = (i) => { let b = cacheBloom.get(i); if (!b) cacheBloom.set(i, (b = B64.para(segs[i].b))); return b; };
+  const bloomDe = (i) => { let b = cacheBloom.get(i); if (!b) { if (cacheBloom.size >= 64) cacheBloom.delete(cacheBloom.keys().next().value); cacheBloom.set(i, (b = B64.para(segs[i].b))); } return b; }; // v4.68 · P02-G-01: cache limitado (crescia um filtro por segmento, para sempre)
   const talvez = (i, kk) => { const s = segs[i], b = bloomDe(i); const [a, d] = hs(kk); for (let j = 0; j < (s.h || 3); j++) { const x = (a + j * d) >>> 0; const bit = x % s.m; if (!(b[bit >> 3] & (1 << (bit & 7)))) return false; } return true; };
   // v4.35 · P16-F: o segmento é gravado em páginas ordenadas por chave (SSTable); na memória fica a primeira chave de cada
   // página. A busca abre só a página onde a chave estaria (não o segmento inteiro). Segmento antigo (sem páginas) = 1 página.

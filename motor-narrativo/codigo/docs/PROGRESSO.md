@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-17 · v4.68.0 · Especificação mestra v6, incremento 68 (uma obra de 10.000 capítulos)
+
+O motor escreveu uma obra de 10.000 capítulos, com 11,5 milhões de palavras, em 75 minutos, sem estourar a memória. O uso de memória foi de 41 MB para 89 MB, e os textos ficaram no disco. A meta, porém, era que a memória quase não crescesse depois do começo: menos de 5 MB a cada 1.000 capítulos. Ficou em 5,28, então a tarefa continua aberta. No caminho, o crescimento caiu à terça parte: cada objeto do mundo e cada lembrança antiga carregavam funções próprias, e agora as compartilham. O que ainda cresce são os índices de tudo o que já aconteceu, que precisam ir para o disco. O livro não mudou.
+
 ## 2026-12-17 · v4.67.0 · Especificação mestra v6, incremento 67 (baixar o livro inteiro de uma obra longa)
 
 Numa obra muito longa, os capítulos antigos ficam guardados fora da memória. Agora é possível tirar o livro inteiro, do primeiro ao último capítulo, lendo um capítulo guardado por vez e gravando cada um antes de ler o próximo, sem trazer tudo de volta. Cada capítulo é conferido pela impressão digital. Se algum estiver faltando ou tiver sido alterado, a exportação para e diz qual. O livro não mudou.

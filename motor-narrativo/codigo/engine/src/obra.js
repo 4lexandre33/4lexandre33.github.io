@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.67.0';
+export const VERSAO_CHECKPOINT = '4.68.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -591,8 +591,10 @@ export function* gerarObra(opcoes = {}) {
   const HASHES = [];
   // v4.2 · P02-B: armazenamento persistente opcional — capítulos arquivados e salvamentos vão para o adaptador (memória,
   // arquivos ou IndexedDB); as escritas são assíncronas e ficam em ESCRITAS até persistir()
-  const ARM = opcoes.armazenamento || null; const ESCRITAS = []; const pad = (n) => String(n).padStart(9, '0');
-  const gravarArm = (col, k, v) => { if (ARM) ESCRITAS.push(Promise.resolve().then(() => ARM.put(col, k, v)).catch((e) => { OBS.errosArmazenamento = (OBS.errosArmazenamento || 0) + 1; OBS.ultimoErroArmazenamento = e.message; })); };
+  const ARM = opcoes.armazenamento || null; const pad = (n) => String(n).padStart(9, '0');
+  // v4.68 · P02-G-01: só as escritas pendentes ficam guardadas (antes, toda promessa ficava no array para sempre: 8 por capítulo)
+  const PENDENTES = new Set(); let NESCRITAS = 0; const ESCRITAS = { get todas() { return [...PENDENTES]; } };
+  const gravarArm = (col, k, v) => { if (!ARM) return; NESCRITAS++; const p = Promise.resolve().then(() => ARM.put(col, k, v)).catch((e) => { OBS.errosArmazenamento = (OBS.errosArmazenamento || 0) + 1; OBS.ultimoErroArmazenamento = e.message; }).finally(() => PENDENTES.delete(p)); PENDENTES.add(p); };
   // v4.0 · desfecho: o último capítulo fecha cada fio pelo estado real do mundo (texto próprio, variantes por estado)
   const desfechoFinal = () => {
     const m = E.mundo; const g = P.G.nome; const T = []; const ali = [...(m.aliados || [])].map((x) => P[x]?.nome).filter(Boolean);
@@ -777,7 +779,7 @@ export function* gerarObra(opcoes = {}) {
     if (DEC) { MW.confirmarCandidato?.(); if (!dentroDeTentativa) DIARIO.length = 0; DEC_CENA = -1; chamadasDec.clear(); MW.definirDecisao(true, null); ressemear(c + 1); }
     if (CTRL?.checkpoint && c > C0) { CTRL.checkpoint = false; const ck = checkpoint(c); OBS.checkpoints = (OBS.checkpoints || 0) + 1; opcoes.aoCheckpoint?.(ck); }
     else if (CKA && (c > C0 || opcoes._ecoCheckpoint) && c % CKA === 0) { const ck = checkpoint(c); OBS.checkpoints = (OBS.checkpoints || 0) + 1; opcoes.aoCheckpoint?.(ck); if (ARM) gravarArm('checkpoints', pad(c), ck); }
-    if (CTRL?.parar) { CTRL.persistido = Promise.all(ESCRITAS); return; } // parada a pedido, depois do checkpoint: o gerador termina sem montar a obra; v4.66 · P02-E-01: quem salva espera as escritas do armazenamento (controle.persistido) antes de guardar o salvo paginado
+    if (CTRL?.parar) { CTRL.persistido = Promise.all(ESCRITAS.todas); return; } // parada a pedido, depois do checkpoint: o gerador termina sem montar a obra; v4.66 · P02-E-01: quem salva espera as escritas do armazenamento (controle.persistido) antes de guardar o salvo paginado
     OBS.t0Cap = Date.now(); OBS.cap = c + 1; OBS.rejCap = { n: 0, porMotivo: {}, amostra: [] }; const idxEvCap = NUC.totalEventos(); let tFase = OBS.t0Cap; const marcar = (f) => { const n = Date.now(); OBS.fases[f] += n - tFase; tFase = n; };
     const pc = planejar(c);
     // v6 · BUG-017: cada cena tem um custo mínimo de texto; com meta curta, o capítulo fica com menos cenas (a central e as primeiras)
@@ -1806,9 +1808,9 @@ export function* gerarObra(opcoes = {}) {
   Object.defineProperty(saida, 'grafoCausal', { value: GC, enumerable: false });
   Object.defineProperty(saida, 'memoriaAPI', { value: MEM, enumerable: false });
   Object.defineProperty(saida, 'agentesAPI', { value: AG, enumerable: false });
-  Object.defineProperty(saida, 'persistir', { value: async () => { await Promise.all(ESCRITAS); if (ARM) await ARM.put('obra', 'resumo', { universo: U.id, capitulos: capitulos.length, palavras: saida.palavras, hashes: HASHES }); return { escritas: ESCRITAS.length, erros: OBS.errosArmazenamento || 0, ultimoErro: OBS.ultimoErroArmazenamento || null }; }, enumerable: false });
+  Object.defineProperty(saida, 'persistir', { value: async () => { await Promise.all(ESCRITAS.todas); if (ARM) await ARM.put('obra', 'resumo', { universo: U.id, capitulos: capitulos.length, palavras: saida.palavras, hashes: HASHES }); return { escritas: NESCRITAS, erros: OBS.errosArmazenamento || 0, ultimoErro: OBS.ultimoErroArmazenamento || null }; }, enumerable: false });
   Object.defineProperty(saida, 'hashes', { value: [...HASHES], enumerable: false }); // v4.67 · P02-E-02: a exportação confere cada capítulo lido do armazenamento
-  Object.defineProperty(saida, 'lerCapitulo', { value: async (n) => { const x = capitulos[n - 1]; if (!x) return null; if (!x.arquivado) return x; if (!ARM) throw new Error(`capítulo ${n} arquivado sem armazenamento: use opcoes.armazenamento ou o callback arquivar`); await Promise.all(ESCRITAS); return ARM.get('capitulos', pad(n)); }, enumerable: false });
+  Object.defineProperty(saida, 'lerCapitulo', { value: async (n) => { const x = capitulos[n - 1]; if (!x) return null; if (!x.arquivado) return x; if (!ARM) throw new Error(`capítulo ${n} arquivado sem armazenamento: use opcoes.armazenamento ou o callback arquivar`); await Promise.all(ESCRITAS.todas); return ARM.get('capitulos', pad(n)); }, enumerable: false });
   Object.defineProperty(saida, 'viajante', { value: () => exportarViajante({ P, AG, E, NUC, U, capitulos, registro: [...REGISTRO_VIAJANTE, ...registro] }), enumerable: false }); // v4.0: para atravessar a outro universo
   // v4.30 · P04-C: resumos estruturados (cena e capítulo, do histórico pelo índice) e consolidação em arco, saga e obra (dos de baixo)
   Object.defineProperty(saida, 'resumir', { value: (n) => resumirCapitulo(NUC, n), enumerable: false });

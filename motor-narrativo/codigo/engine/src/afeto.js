@@ -316,7 +316,11 @@ export function criarAfeto(P, rnd, esc, mudarRel = () => {}, { antagonistas = ['
   // v4.5 · BUG-031: o log de capítulos ≤ ateCap vira contagem e curva por capítulo (o que o resumo calcula dele)
   const LF = { por: {} };
   const somar = (por, r) => { const p = (por[r.quem] ||= { contagem: {}, curva: {} }); p.contagem[r.emocao] = (p.contagem[r.emocao] || 0) + 1; const v = EMOCOES[r.emocao].pad[0] * r.intensidade; (p.curva[r.cap] ||= []).push(v); };
-  function compactar(ateCap) { let n = 0; while (n < log.length && log[n].cap <= ateCap) n++; const saem = log.splice(0, n); for (const r of saem) somar(LF.por, r); return saem; }
+  // v4.68 · P02-G-01: capítulo compactado não recebe mais valores; a lista vira a média (o resumo divide a soma pelo
+  // tamanho: [média] dá o mesmo número que a lista inteira, e cada capítulo passa a custar um número por personagem)
+  function compactar(ateCap) { let n = 0; while (n < log.length && log[n].cap <= ateCap) n++; const saem = log.splice(0, n); for (const r of saem) somar(LF.por, r);
+    for (const r of saem) { const c = LF.por[r.quem].curva; const vs = c[r.cap]; if (vs.length > 1) c[r.cap] = [vs.reduce((a, b) => a + b, 0) / vs.length]; }
+    return saem; }
   function resumo() {
     const por = structuredClone(LF.por);
     for (const r of log) { const p = (por[r.quem] ||= { contagem: {}, curva: {} }); p.contagem[r.emocao] = (p.contagem[r.emocao] || 0) + 1; const v = EMOCOES[r.emocao].pad[0] * r.intensidade; (p.curva[r.cap] ||= []).push(v); }

@@ -2,6 +2,33 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 68 · 2026-12-17 · v4.68.0 · P02-G-01 (10.000 capítulos: feito, mas o critério de heap ainda não)
+
+- **A corrida:** `tools/escala-incremental.mjs`.
+  - Configuração: modo leve, janela de 6 capítulos, armazenamento e frio em disco, cedendo o laço de eventos a cada capítulo, heap medido depois de coletar o lixo a cada 250 capítulos.
+  - Resultado (registro em `docs/desenvolvimento/escala/registro-10000.json`):
+    - **10.000 capítulos e 11,5 milhões de palavras em 75 minutos;**
+    - **heap de 41 MB (capítulo 1.000) para 89 MB (capítulo 10.000); RSS de 583 MB;**
+    - 80 mil registros (411 MB) no disco.
+  - **Crescimento depois do aquecimento: 5,28 MB a cada 1.000 capítulos, acima do critério de 5.** A tarefa continua aberta, e o teste do critério fica como `it.fails`.
+- **Como cheguei lá, medindo antes de cada mudança** (heap a cada 250 capítulos e snapshots do heap nos capítulos 1.000 e 2.000, comparados por construtor, por mapa e por dono):
+  1. **Medição:** um laço que nunca cede o laço de eventos não deixa as escritas assíncronas do armazenamento rodarem. Cada página fica presa numa promessa, e o heap crescia 0,16 MB por capítulo. Cedendo o laço, como o site e o Worker fazem, foi para cerca de 17 MB a cada 1.000.
+  2. **Escritas pendentes:** o array `ESCRITAS` guardava todas as promessas para sempre (8 por capítulo). Agora guarda só as pendentes. `persistir()` continua contando todas.
+  3. **Acessores compartilhados:** cada coisa do mundo (`aceso`, `aberto`) e cada campo de episódio congelado na memória episódica ganhava um par get/set e um contexto próprios: cerca de 21 mil pares a cada 1.000 capítulos. Agora há um par por nome de campo, e o objeto aponta para a sua instância (ou para o seu endereço no bloco) por um símbolo não enumerável. Resultado: 16,8 → 11,1 MB a cada 1.000.
+  4. **Curva emocional compactada:** a lista de valores de um capítulo que já saiu do log vira a média. O resumo dá o mesmo número; um teste compara as curvas com e sem janela.
+  5. **Cache de filtros Bloom do frio:** limitado a 64 entradas. Antes era um por segmento, para sempre.
+
+  Sem checkpoints no laço, os itens 2–5 levaram a inclinação a 5,6 até o capítulo 3.000. Até o 10.000, ficou em 5,28.
+- **O que ainda cresce** (snapshot, cerca de 6 MB a cada 1.000 capítulos): índices que têm uma entrada por episódio ou por entidade e ficam na RAM:
+  - esqueletos e índice de termos da memória episódica;
+  - `porChave` e `ultCapEnt` do núcleo;
+  - `tentativaOk` e `ativouPorNome` do grafo causal;
+  - segmentos do frio.
+
+  Fechar o critério exige paginar esses índices (a parte antiga no frio, com o mesmo resultado nas consultas). É uma reforma de semântica delicada, sobretudo no grafo causal, e fica como próximo passo.
+- **Também medido:** o tempo por capítulo sobe de 0,2 s (capítulo 1.000) para 0,7 s (capítulo 10.000). Existe um custo que cresce com a obra, ainda não isolado.
+- **Texto:** inalterado (hash `3686ada4…`; A/B não se aplica). O formato persistido não muda: os símbolos não são serializados, e o checkpoint recria os acessores.
+
 ## Incremento 67 · 2026-12-17 · v4.67.0 · P02-E-02 (exportação do texto completo lê páginas do armazenamento)
 
 - **O que faltava:** numa obra paginada, os capítulos antigos ficam na memória só como esqueleto (número e `arquivado`), com o texto vazio. Os textos estão na coleção `capitulos` do armazenamento. Juntar os textos de `obra.capitulos` dava um livro com buracos, e ler tudo do armazenamento de uma vez trazia a obra inteira de volta para a memória.

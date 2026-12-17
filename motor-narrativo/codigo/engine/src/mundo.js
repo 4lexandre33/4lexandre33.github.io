@@ -246,7 +246,7 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
   }
   function vistaCoisaEmOrdem(i, ordE) { // como vistaCoisa, mas mantendo a ordem original das chaves do estado
     const est = i.estado; const vals = {}; for (const k of ordE) vals[k] = Object.getOwnPropertyDescriptor(est, k); for (const k of Object.keys(est)) delete est[k];
-    for (const k of ordE) { if (CAMPOS_VISTA.includes(k)) Object.defineProperty(est, k, { enumerable: true, configurable: true, get: () => { const n = estadoNucleo?.(i, k); return n === undefined ? est['_' + k] : n === null ? undefined : n; }, set: (v) => { if (!estadoNucleo || !conhecida?.(i)) { est['_' + k] = v; return; } const n = estadoNucleo(i, k); const atual = n === undefined ? est['_' + k] : n === null ? undefined : n; if (atual !== v) aoEstado?.(i, k, v); } }); else Object.defineProperty(est, k, vals[k]); }
+    ligar(est, i); for (const k of ordE) { if (CAMPOS_VISTA.includes(k)) Object.defineProperty(est, k, ACESSOR[k]); else Object.defineProperty(est, k, vals[k]); }
   }
   function esfriarLugar(x) {
     const frios = [...x.inv].filter(([, i]) => fria(i)); if (!frios.length) return 0;
@@ -385,13 +385,20 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
   // próprio mundo, como a luz que falha, nunca foram desfeitas com o candidato).
   let estadoNucleo = null, aoEstado = null, conhecida = null;
   const CAMPOS_VISTA = ['aceso', 'aberto'];
+  // v4.68 · P02-G-01: os acessores são os mesmos para todas as coisas (um par por campo, criado uma vez); cada estado
+  // aponta para a sua instância por um símbolo não enumerável. Antes, cada coisa ganhava um par de funções e um contexto
+  // por campo — cerca de 3 MB a cada 1.000 capítulos, só disso.
+  const INST = Symbol('instancia');
+  const ACESSOR = Object.fromEntries(CAMPOS_VISTA.map((k) => [k, { enumerable: true, configurable: true,
+    get() { const i = this[INST]; const n = estadoNucleo?.(i, k); return n === undefined ? this['_' + k] : n === null ? undefined : n; },
+    // coisa que o núcleo acompanha: escrever é emitir (se muda o valor efetivo); a cópia local fica só para as que ele não conhece
+    set(v) { const i = this[INST]; if (!estadoNucleo || !conhecida?.(i)) { this['_' + k] = v; return; } const n = estadoNucleo(i, k); const atual = n === undefined ? this['_' + k] : n === null ? undefined : n; if (atual !== v) aoEstado?.(i, k, v); } }]));
+  const ligar = (est, i) => { if (est[INST] !== i) Object.defineProperty(est, INST, { value: i, enumerable: false, configurable: true, writable: true }); };
   function vistaCoisa(i) {
     const est = i?.estado; if (!est || Object.getOwnPropertyDescriptor(est, 'aceso')?.get) return;
+    ligar(est, i);
     for (const k of CAMPOS_VISTA) { if (!(('_' + k) in est)) { const v0 = est[k]; est['_' + k] = v0; } delete est[k]; /* na retomada, a cópia local já veio do checkpoint */
-      Object.defineProperty(est, k, { enumerable: true, configurable: true,
-        get: () => { const n = estadoNucleo?.(i, k); return n === undefined ? est['_' + k] : n === null ? undefined : n; },
-        // coisa que o núcleo acompanha: escrever é emitir (se muda o valor efetivo); a cópia local fica só para as que ele não conhece
-        set: (v) => { if (!estadoNucleo || !conhecida?.(i)) { est['_' + k] = v; return; } const n = estadoNucleo(i, k); const atual = n === undefined ? est['_' + k] : n === null ? undefined : n; if (atual !== v) aoEstado?.(i, k, v); } }); }
+      Object.defineProperty(est, k, ACESSOR[k]); }
   }
   /** Efeito de um verbo da prosa sobre a instância (acender/apagar/abrir/fechar/quebrar/pegar/largar). */
   function efeitoVerbo(inf, i, quem) {

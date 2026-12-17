@@ -68,7 +68,13 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
   const ESTB = { toques: 0, leituras: 0, ultimaConsulta: new Set() }; // só observação
   let blqDaConsulta = null; // v4.27 · P02-F-01: dentro de uma consulta, cada bloco frio é lido do arquivo uma vez só (o cache de 8 alternava)
   const blq = (k) => { ESTB.toques++; ESTB.ultimaConsulta.add(k); let B = blqDaConsulta?.get(k) || cacheBlq.get(k); if (!B) { ESTB.leituras++; B = frio.ler('blq', k); if (cacheBlq.size >= 8) cacheBlq.delete(cacheBlq.keys().next().value); cacheBlq.set(k, B); } blqDaConsulta?.set(k, B); return B; };
-  const instalarStub = (i, k, p, ord) => { const o = {}; for (const c of ord) Object.defineProperty(o, c, { enumerable: true, configurable: true, get: () => blq(k)[p][c], set: (v) => { const B = blq(k); B[p][c] = v; frio.gravar('blq', k, B); } }); eps[i] = o; };
+  // v4.68 · P02-G-01: um par de acessores por nome de campo, compartilhado por todos os episódios congelados; o endereço
+  // (bloco, posição) fica no próprio objeto. Antes, cada campo de cada episódio tinha as suas funções e o seu contexto.
+  const END = Symbol('endereco'); const ACC = new Map();
+  const acessor = (c) => ACC.get(c) || ACC.set(c, { enumerable: true, configurable: true,
+    get() { const [k, p] = this[END]; return blq(k)[p][c]; },
+    set(v) { const [k, p] = this[END]; const B = blq(k); B[p][c] = v; frio.gravar('blq', k, B); } }).get(c);
+  const instalarStub = (i, k, p, ord) => { const o = {}; Object.defineProperty(o, END, { value: [k, p], enumerable: false }); for (const c of ord) Object.defineProperty(o, c, acessor(c)); eps[i] = o; };
   const temAcc = (e) => Object.keys(e).some((c) => Object.getOwnPropertyDescriptor(e, c).get);
   function congelarBlocos(ateCap) {
     if (!frio || !blocosFrios) return 0; let n = 0;
