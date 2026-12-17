@@ -11,6 +11,7 @@
  * concordância, frases duplicadas, respostas apagadas, texto inchado, vocabulário raro artificial). A
  * discriminação (AUC: chance de o original ganhar do estragado) ajusta os pesos; as versões ficam registradas.
  */
+import { VALIDACAO_HUMANA } from './dados/validacao-humana.js';
 import { medirTexto, avaliarQualidade, FAIXA_HUMANA } from './qualidade.js';
 import { criticarCapitulo } from './criticas.js';
 import { repeticaoSemantica } from './semantica.js';
@@ -70,7 +71,7 @@ export function pontuarCapitulo(cap, { est = {}, ocorrencias = null, pesos = PES
   let total = Object.entries(pesos).reduce((a, [d, w]) => a + w * (D[d]?.nota ?? 0), 0) / Math.max(1e-9, pesoConhecido);
   const duras = ocs.filter((o) => o.dura); const teto = duras.length ? Math.max(30, 60 - 5 * (duras.length - 1)) : 100;
   total = Math.min(total, teto);
-  return { total: +total.toFixed(1), cobertura: +(pesoConhecido / somaP).toFixed(3), estados: Object.fromEntries(Object.entries(D).map(([d, x]) => [d, x.estado])), teto, duras: duras.length, motivoTeto: duras.length ? `restrição obrigatória violada (${[...new Set(duras.map((o) => o.codigo))].join(', ')}): teto ${teto}` : null, dimensoes: D, pesos, ocorrencias: ocs };
+  return { total: +total.toFixed(1), validacaoHumana: VALIDACAO_HUMANA.estado, /* v4.64 · BUG-034: a nota diz se foi validada por leitores */ cobertura: +(pesoConhecido / somaP).toFixed(3), estados: Object.fromEntries(Object.entries(D).map(([d, x]) => [d, x.estado])), teto, duras: duras.length, motivoTeto: duras.length ? `restrição obrigatória violada (${[...new Set(duras.map((o) => o.codigo))].join(', ')}): teto ${teto}` : null, dimensoes: D, pesos, ocorrencias: ocs };
 }
 
 // ───────── calibração: versões estragadas do capítulo ─────────

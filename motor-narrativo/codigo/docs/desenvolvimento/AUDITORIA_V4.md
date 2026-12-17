@@ -6,12 +6,12 @@ Gerada por `tools/desenvolvimento/inventario.mjs` e `gerar-relatorios.mjs`.
 
 | Indicador | Auditoria anterior | Agora |
 |---|---:|---:|
-| Módulos JavaScript | — | 103 |
-| Linhas dos módulos | 16.650 | 22.436 |
+| Módulos JavaScript | — | 105 |
+| Linhas dos módulos | 16.650 | 22.560 |
 | Tamanho de obra.js | 175 KB | 257.7 KB |
-| Módulos no caminho da geração (alcançáveis de obra.js) | — | 57 |
+| Módulos no caminho da geração (alcançáveis de obra.js) | — | 58 |
 
-Módulos fora do caminho da geração (usados pela análise de texto do site, pela API ou sem uso): analiseobra.js, armazenamento.js, biblioteca.js, camadas.js, casar.js, catalogo.js, classes.js, combinacoes.js, conjugar.js, continuidade.js, contratos.js, correferencia.js, detectores/index.js, emocoes-multitemporais.js, emocoes.js, entidades.js, estrutura.js, eventos.js, fabula-discurso.js, fora-de-cena.js, frames.js, htn-niveis.js, index.js, inferencia.js, intencoes.js, ipocl.js, leitorseres.js, lexico-grande.js, lexico.js, memoria-contratos.js, memoria-leitor.js, observabilidade.js, personagens.js, planejador.js, preprocessar.js, psicologia.js, re.js, recuperacao-hibrida.js, registro.js, replanejamento.js, schema.js, segmentar.js, sentido.js, sugestoes.js, taxonomia3.js, teoria-mente.js.
+Módulos fora do caminho da geração (usados pela análise de texto do site, pela API ou sem uso): analiseobra.js, armazenamento.js, avaliacao-humana.js, biblioteca.js, camadas.js, casar.js, catalogo.js, classes.js, combinacoes.js, conjugar.js, continuidade.js, contratos.js, correferencia.js, detectores/index.js, emocoes-multitemporais.js, emocoes.js, entidades.js, estrutura.js, eventos.js, fabula-discurso.js, fora-de-cena.js, frames.js, htn-niveis.js, index.js, inferencia.js, intencoes.js, ipocl.js, leitorseres.js, lexico-grande.js, lexico.js, memoria-contratos.js, memoria-leitor.js, observabilidade.js, personagens.js, planejador.js, preprocessar.js, psicologia.js, re.js, recuperacao-hibrida.js, registro.js, replanejamento.js, schema.js, segmentar.js, sentido.js, sugestoes.js, taxonomia3.js, teoria-mente.js.
 
 ## Módulos
 
@@ -21,7 +21,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | camadas.js | 1519 | 105.4 | 12 | 2 | não | Norma C · reconhecimento das 5 camadas da narrativa. |
 | prosa.js | 920 | 63 | 30 | 8 | sim | Motor narrativo — v1.7 · Gramática de frase (prosa composicional). |
 | escritor.js | 818 | 60.9 | 18 | 3 | sim | Escritor determinístico: da ficha à história. |
-| index.js | 797 | 45.1 | 9 | 0 | não | T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional. |
+| index.js | 804 | 45.7 | 10 | 0 | não | T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional. |
 | lexico-grande.js | 675 | 35.5 | 27 | 11 | não | Léxico grande: mais de 300 mil verbetes do português com classe gramatical e categoria de sentido. |
 | agentes.js | 574 | 52 | 7 | 4 | sim | Fase 4 · agentes (seções 19–26 da especificação v4). |
 | mundo.js | 574 | 52.2 | 14 | 4 | sim | Motor narrativo — v2.1 · O mundo como banco de dados (Parte 25). |
@@ -76,9 +76,10 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | memoria-contratos.js | 127 | 12.4 | 5 | 1 | não | Motor narrativo — v4.21 · P04-A-01 · contratos das 15 camadas de memória (seção 37 da especificação mestra). |
 | sentido.js | 126 | 6.5 | 3 | 2 | não | Leitor por protótipos: entende o sentido de uma frase comparando-a com frases-exemplo rotuladas. |
 | espaco-tempo.js | 124 | 9.5 | 11 | 2 | sim | Motor narrativo — v4.24 · P03-E · espaço e tempo no núcleo. |
-| pontuacao.js | 121 | 14.1 | 5 | 3 | sim | Fase 7 · pontuação multidimensional (seção 50), restrições obrigatórias (49) e calibração das métricas. |
+| pontuacao.js | 122 | 14.3 | 5 | 3 | sim | Fase 7 · pontuação multidimensional (seção 50), restrições obrigatórias (49) e calibração das métricas. |
 | frio.js | 116 | 10 | 3 | 2 | sim | Motor narrativo — v4.6 · Armazenamento frio síncrono (BUG-031). |
 | semantica.js | 114 | 9 | 6 | 7 | sim | Fase 6 · diversidade semântica, léxico combinatório na seleção e modelo de linguagem não neural (seções 38, 39, 46). |
+| avaliacao-humana.js | 113 | 9.5 | 8 | 1 | não | v4.64 · BUG-034 (seções 101 e 105): validação humana da calibração dos avaliadores. |
 | preprocessar.js | 112 | 4.3 | 6 | 6 | não | T6 · Pré-processamento: palavras, tempos verbais e personagens. |
 | sintaxe.js | 112 | 8.7 | 11 | 2 | sim | Fase 6 · gramática composicional (seção 36): a frase sai de estruturas com traços, não de um molde fechado. |
 | planejador.js | 109 | 8.4 | 5 | 1 | não | Motor narrativo — v4.23 · P05-B · planejador A* sobre os operadores declarativos da linguagem de ações. |
@@ -117,9 +118,10 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | universos.js | 29 | 1.8 | 2 | 2 | sim | Motor narrativo — v1.6 · Bancos por universo (dados). |
 | matematica.js | 19 | 1.8 | 5 | 5 | sim | Motor narrativo — v4.1 · utilidades numéricas seguras (P15-B, seção 121). |
 | re.js | 12 | 0.4 | 1 | 5 | não | \b do JavaScript só reconhece letras ASCII: "atrás\b" ou "\bé" falham. |
-| dados/calibracao.js | 8 | 2 | 5 | 2 | sim |  |
+| dados/calibracao.js | 8 | 2 | 5 | 3 | sim |  |
 | dados/colocacoes.js | 6 | 32.2 | 3 | 2 | sim |  |
 | dados/pacotes.js | 3 | 27.4 | 1 | 2 | sim |  |
+| dados/validacao-humana.js | 3 | 0.4 | 1 | 2 | sim |  |
 
 ## Classificação dos sistemas (seção 2)
 

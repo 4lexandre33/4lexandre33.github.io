@@ -19,6 +19,7 @@ const DECL = {
   'lexico/formas.txt': { origem: 'gerado por tools/contar-formas.py', licenca: 'derivado das bases acima', funcao: 'total de formas reconhecidas (número)' },
   'engine/src/dados/colocacoes.js': { origem: 'gerado de lexico/combinacoes.txt por tools/construir-colocacoes.mjs', licenca: 'derivado (só contagens)', funcao: 'colocações verbo→objeto com logDice; sentido típico de objetos' },
   'engine/src/dados/calibracao.js': { origem: 'gerado por tools/calibrar.mjs (estragos sintéticos)', licenca: 'próprio', funcao: 'pesos calibrados do avaliador' },
+  'engine/src/dados/validacao-humana.js': { origem: 'gerado por tools/avaliacao-humana/analisar.mjs (respostas de avaliadores humanos; hoje nenhuma)', licenca: 'próprio', funcao: 'estado da validação humana do avaliador' },
   'engine/src/dados/pacotes.js': { origem: 'gerado de universos/<id>/*.json por tools/construir-pacotes.mjs', licenca: 'próprio (frases originais)', funcao: 'universos (elenco, lugares, poderes, regras, ações)' },
 };
 

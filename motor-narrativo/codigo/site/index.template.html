@@ -1302,45 +1302,65 @@ function escreverObraTela() {
   $('obOut').innerHTML = '<p class="mut" id="obProg">Planejando a obra…</p>';
   $('obGo').disabled = true;
   // capítulo a capítulo: a página não trava, e dá para ver o progresso
-  if (N > 300) op.leve = true;
+  if (N > 300) { op.leve = true; op.limites = { ...(op.limites || {}), historicoEmMemoria: 20 }; } // v4.4: obra longa — o passado vai para o IndexedDB
   op.distanciaNarrativa = Number($('obDist')?.value || 0.4);
-  if ($('obLM')?.checked) { op.usarModelo = true; $('obOut').innerHTML = '<p class="mut" id="obProg">Carregando o modelo de linguagem (4 MB)…</p>'; carregarModeloSite().then(() => rodarGerador(gerarComModelo(op), op, N, [])); return; }
+  if ($('obLM')?.checked) { op.usarModelo = true; $('obOut').innerHTML = '<p class="mut" id="obProg">Carregando o modelo de linguagem (4 MB)…</p>'; carregarModeloSite().then(() => rodarGerador((x) => gerarComModelo({ ...op, ...x }), op, N, [])); return; }
   // v4.0: pacote carregado, limites, cânone, aprendizado, conteúdo novo, seleção, segundo plano
   const uni = $('obUni').value; if (uni.startsWith('pacote:')) { op.pacote = PACOTES_EXTRA[uni.slice(7)]; delete op.universo; }
-  const lim = lerLimites(); if (Object.keys(lim).length) op.limites = lim;
+  const lim = lerLimites(); if (Object.keys(lim).length) op.limites = { ...(op.limites || {}), ...lim };
   op.fidelidadeCanonica = Number($('obCanone')?.value ?? 0.5);
   if ($('obApr')?.checked) op.aprendizado = aprGlobal();
   if ($('obNomes')?.checked) op.figurantesNomeados = true;
   if ($('obSelCand')?.checked) op.selecaoCandidatos = true;
   if ($('obWorker')?.checked && gerarNoWorker(op, N)) return;
-  rodarGerador(M.gerarObra(op), op, N, []);
+  rodarGerador((x) => M.gerarObra({ ...op, ...x }), op, N, []);
 }
 /* Fase 6: modelo de linguagem opcional (trigramas, Kneser-Ney), carregado sob demanda e treinável com um texto do usuário */
 let LMsite = null, lmPromessa = null;
 function carregarModeloSite() { return (lmPromessa ||= baixar('ngramas.txt', '#ngramas-motor-narrativo').then((t) => { LMsite = M.criarModeloNgramas(); if (t) LMsite.carregar(t); return LMsite; })); }
 const gerarComModelo = (o) => M.gerarObra(o.usarModelo && LMsite ? { ...o, modeloLinguagem: LMsite } : o);
-/* Fase 3 · persistência: uma obra parada vira um salvo (configuração + textos + hashes + histórico) e pode ser retomada;
-   a retomada refaz a obra com a mesma semente, confere os hashes e continua até o fim planejado */
+/* Fase 3 · persistência: uma obra parada vira um salvo (configuração + textos + hashes + histórico) e pode ser retomada.
+   v4.3: ao parar, o motor grava um checkpoint completo (todos os subsistemas); a retomada segue dele sem refazer nada.
+   Salvos antigos, sem checkpoint, ainda são retomados refazendo a obra e conferindo os hashes. */
 const IDB = {
   abrir: () => new Promise((ok, erro) => { const rq = indexedDB.open('motor-narrativo-salvos', 1); rq.onupgradeneeded = () => rq.result.createObjectStore('obras', { keyPath: 'id' }); rq.onsuccess = () => ok(rq.result); rq.onerror = () => erro(rq.error); }),
   async salvar(s) { const db = await IDB.abrir(); return new Promise((ok, erro) => { const tx = db.transaction('obras', 'readwrite'); tx.objectStore('obras').put(s); tx.oncomplete = () => ok(s.id); tx.onerror = () => erro(tx.error); }); },
   async listar() { const db = await IDB.abrir(); return new Promise((ok, erro) => { const rq = db.transaction('obras').objectStore('obras').getAll(); rq.onsuccess = () => ok(rq.result || []); rq.onerror = () => erro(rq.error); }); },
   async apagar(id) { const db = await IDB.abrir(); return new Promise((ok) => { const tx = db.transaction('obras', 'readwrite'); tx.objectStore('obras').delete(id); tx.oncomplete = () => ok(); }); },
 };
-async function salvarNoNavegador(obraParcial, op) {
-  const s = M.salvarObra(obraParcial, op, { versaoMotor: M.VERSAO || '' }); s.id = `${op.semente || 'obra'}-${op.capitulos}-${Date.now()}`; s.salvoEm = new Date().toISOString(); s.nucleo = null; // o histórico se refaz na retomada
-  try { await IDB.salvar(s); } catch (e) { console.warn('IndexedDB indisponível', e); }
+/* v4.10 · P02-B-03: o checkpoint (o maior pedaço do salvo) vai para um arquivo do OPFS quando o navegador tem; o resto do
+   salvo fica no IndexedDB com a marca `checkpointEm: 'opfs'`. Sem OPFS (ou se ele falhar), tudo vai para o IndexedDB. */
+const CKOPFS = {
+  disponivel: () => !!(navigator.storage && navigator.storage.getDirectory) && !window.__semOPFS,
+  async pasta() { return (await navigator.storage.getDirectory()).getDirectoryHandle('motor-narrativo-checkpoints', { create: true }); },
+  async gravar(id, ck) { const f = await (await CKOPFS.pasta()).getFileHandle(id + '.json', { create: true }); const w = await f.createWritable(); await w.write(JSON.stringify(ck)); await w.close(); },
+  async ler(id) { const f = await (await CKOPFS.pasta()).getFileHandle(id + '.json'); return JSON.parse(await (await f.getFile()).text()); },
+  async apagar(id) { try { await (await CKOPFS.pasta()).removeEntry(id + '.json'); } catch { /* já não existe */ } },
+};
+async function salvarNoNavegador(obraParcial, op, checkpoint = null) {
+  const s = M.salvarObra(obraParcial, op, { versaoMotor: M.VERSAO || '', checkpoint }); s.id = `${op.semente || 'obra'}-${op.capitulos}-${Date.now()}`; s.salvoEm = new Date().toISOString(); s.nucleo = null; // o histórico se refaz na retomada
+  let guardar = s;
+  if (s.checkpoint && CKOPFS.disponivel()) { try { await CKOPFS.gravar(s.id, s.checkpoint); guardar = { ...s, checkpoint: null, checkpointEm: 'opfs' }; } catch (e) { console.warn('OPFS indisponível; o checkpoint vai para o IndexedDB', e); } }
+  try { await IDB.salvar(guardar); } catch (e) { console.warn('IndexedDB indisponível', e); }
   return s;
 }
-function rodarGerador(it, op, N, caps, jaFeitos = 0) {
+/** Salvo como estava antes de guardar: o checkpoint volta do OPFS quando foi para lá. */
+async function completarSalvo(s) { if (s.checkpointEm !== 'opfs' || s.checkpoint) return s; try { return { ...s, checkpoint: await CKOPFS.ler(s.id), checkpointEm: undefined }; } catch (e) { console.warn('checkpoint do OPFS não encontrado; a retomada refaz a obra', e); return { ...s, checkpointEm: undefined }; } }
+function rodarGerador(fazer, op, N, caps, jaFeitos = 0) {
+  // v4.3: o pedido de parada vai ao motor (controle); ele termina o capítulo em curso, grava o checkpoint e para
+  const CTL = { checkpoint: false, parar: false }; let CK = null;
+  // v4.4: com janela de memória, as páginas do passado vão para o IndexedDB do navegador (não entram no salvo)
+  const arm = op.limites?.historicoEmMemoria ? M.armazenamentoIndexedDB('motor-narrativo-paginas') : null;
+  const it = fazer({ controle: CTL, aoCheckpoint: (c) => { CK = c; }, ...(arm ? { armazenamento: arm } : {}) });
   let feitos = jaFeitos; const t0 = performance.now(); let parar = false;
   $('obGo').disabled = true; $('obParar').disabled = false; $('obParar').onclick = () => { parar = true; };
   const passo = () => {
-    let r; try { r = parar ? it.return() : it.next(); } catch (e) { $('obGo').disabled = false; $('obParar').disabled = true; $('obProg').textContent = 'Erro: ' + e.message; return; }
+    if (parar) { CTL.checkpoint = CTL.parar = true; }
+    let r; try { r = it.next(); } catch (e) { $('obGo').disabled = false; $('obParar').disabled = true; $('obProg').textContent = 'Erro: ' + e.message; return; }
     if (!r.done) { caps.push(r.value); feitos++; const s0 = (performance.now() - t0) / 1000; $('obProg').textContent = `Escrevendo… capítulo ${feitos} de ${N} (${Math.round(s0)} s; faltam ~${Math.round(s0 / feitos * (N - feitos))} s)`; setTimeout(passo, 0); return; }
     $('obGo').disabled = false; $('obParar').disabled = true;
     if (!r.value) {
-      salvarNoNavegador({ capitulos: caps }, op).then((s) => { $('obProg').innerHTML = `Parado no capítulo ${feitos}. A obra foi salva no navegador e pode continuar de onde parou. <button class="bt" type="button" id="obRetomar">Retomar</button>`; $('obRetomar').onclick = () => retomarSalvo(s); window.__ultimoSalvo = s; });
+      salvarNoNavegador({ capitulos: caps }, op, CK && CK.meta.capitulo === feitos ? CK : null).then((s) => { $('obProg').innerHTML = `Parado no capítulo ${feitos}. A obra foi salva no navegador e pode continuar de onde parou. <button class="bt" type="button" id="obRetomar">Retomar</button>`; $('obRetomar').onclick = () => retomarSalvo(s); window.__ultimoSalvo = s; });
       return;
     }
     montarObra(r.value, Math.round(performance.now() - t0)); guardarObra(r.value);
@@ -1348,21 +1368,23 @@ function rodarGerador(it, op, N, caps, jaFeitos = 0) {
   };
   setTimeout(passo, 20);
 }
-function retomarSalvo(s) {
+async function retomarSalvo(s0) {
+  const s = await completarSalvo(s0);
   const v = M.validarSalvo(s); if (!v.ok) { alert('Obra salva inválida: ' + v.erros.join('; ')); return; }
-  $('obOut').innerHTML = `<p class="mut" id="obProg">Retomando: refazendo os ${s.capitulosGerados} capítulos salvos (conferindo os hashes) e continuando até o ${s.capitulosPlanejados}…</p>`;
-  const ir = () => rodarGerador(M.retomarObra(s, gerarComModelo), s.opcoes, s.capitulosPlanejados, [...s.capitulos], s.capitulosGerados);
+  const ckOk = s.checkpoint && s.checkpoint.versao === M.VERSAO_CHECKPOINT; // v4.27 · P02-D-02: checkpoint de outra versão é migrado refazendo e conferindo
+  $('obOut').innerHTML = ckOk ? `<p class="mut" id="obProg">Retomando do capítulo ${s.capitulosGerados} (estado completo salvo) até o ${s.capitulosPlanejados}…</p>` : s.checkpoint ? `<p class="mut" id="obProg">O estado salvo é da versão ${esc(String(s.checkpoint.versao))} do motor; esta é a ${esc(M.VERSAO_CHECKPOINT)}. Refazendo os ${s.capitulosGerados} capítulos (conferindo os hashes) e continuando até o ${s.capitulosPlanejados}…</p>` : `<p class="mut" id="obProg">Retomando: refazendo os ${s.capitulosGerados} capítulos salvos (conferindo os hashes) e continuando até o ${s.capitulosPlanejados}…</p>`;
+  const ir = () => rodarGerador((x) => M.retomarObra(s, gerarComModelo, x), s.opcoes, s.capitulosPlanejados, [...s.capitulos], s.capitulosGerados);
   if (s.opcoes.usarModelo) carregarModeloSite().then(ir); else ir();
 }
-Object.assign(window, { IDB, salvarNoNavegador, retomarSalvo }); // este trecho fica dentro de um bloco: expõe para o console e os testes
+Object.assign(window, { IDB, CKOPFS, salvarNoNavegador, retomarSalvo, completarSalvo }); // este trecho fica dentro de um bloco: expõe para o console e os testes
 $('obSalvas').addEventListener('click', async () => {
   let l = []; try { l = await IDB.listar(); } catch { /* sem IndexedDB */ }
   l.sort((a, b) => String(b.salvoEm).localeCompare(String(a.salvoEm)));
   $('obOut').innerHTML = l.length ? `<h3>Obras salvas</h3><ul style="padding-left:18px">${l.map((s) => `<li>${esc(s.opcoes.semente || '—')} · ${s.capitulosGerados} de ${s.capitulosPlanejados} capítulos · ${esc(s.salvoEm || '')} <button class="bt" data-ret="${esc(s.id)}">${s.capitulosGerados < s.capitulosPlanejados ? 'Retomar' : 'Refazer e abrir'}</button> <button class="bt" data-exp="${esc(s.id)}">Exportar JSON</button> <button class="bt" data-del="${esc(s.id)}">Apagar</button></li>`).join('')}</ul>` : '<p class="mut">Nenhuma obra salva neste navegador.</p>';
   $('obOut').onclick = async (ev) => { const b = ev.target.closest('button'); if (!b) return; const s = l.find((x) => x.id === (b.dataset.ret || b.dataset.exp || b.dataset.del)); if (!s) return;
     if (b.dataset.ret) retomarSalvo(s);
-    if (b.dataset.exp) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(s)], { type: 'application/json' })); a.download = `obra-${s.opcoes.semente || 'motor'}.json`; a.click(); }
-    if (b.dataset.del) { await IDB.apagar(s.id); $('obSalvas').click(); } };
+    if (b.dataset.exp) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(await completarSalvo(s))], { type: 'application/json' })); a.download = `obra-${s.opcoes.semente || 'motor'}.json`; a.click(); }
+    if (b.dataset.del) { await IDB.apagar(s.id); if (s.checkpointEm === 'opfs') await CKOPFS.apagar(s.id); $('obSalvas').click(); } };
 });
 $('obImport').addEventListener('change', async (ev) => { const f = ev.target.files[0]; if (!f) return; try { const s = JSON.parse(await f.text()); const v = M.validarSalvo(s); if (!v.ok) { alert('Arquivo inválido: ' + v.erros.join('; ')); return; } s.id ||= `importada-${Date.now()}`; await IDB.salvar(s).catch(() => {}); retomarSalvo(s); } catch (e) { alert('Não consegui ler o arquivo: ' + e.message); } });
 function montarObra(o, ms) {
@@ -1617,7 +1639,7 @@ function opcoesUniverso() {
 }
 function montarLimites() {
   const box = $('obLimites'); if (!box) return;
-  const nomes = { larguraFeixe: 'largura da busca de cenas', fatorPlanejamento: 'fôlego do planejamento dos agentes', agentesDetalhados: 'agentes simulados com detalhe', cascataProfundidade: 'profundidade das consequências', cascataPorCapitulo: 'consequências por capítulo', rodadasRevisao: 'rodadas de revisão', candidatos: 'candidatos por decisão', msPorCapitulo: 'tempo máximo por capítulo (ms; 0 = sem)', capitulosEmMemoria: 'capítulos na memória (0 = todos)', snapshotACada: 'salvar a cada N capítulos (0 = não)' };
+  const nomes = { larguraFeixe: 'largura da busca de cenas', fatorPlanejamento: 'fôlego do planejamento dos agentes', agentesDetalhados: 'agentes simulados com detalhe', cascataProfundidade: 'profundidade das consequências', cascataPorCapitulo: 'consequências por capítulo', rodadasRevisao: 'rodadas de revisão', candidatos: 'candidatos por decisão', msPorCapitulo: 'tempo máximo por capítulo (ms; 0 = sem)', capitulosEmMemoria: 'capítulos na memória (0 = todos)', snapshotACada: 'salvar a cada N capítulos (0 = não)', historicoEmMemoria: 'capítulos do passado na memória (0 = todos; o resto vai para o navegador)' };
   box.innerHTML = Object.entries(M.LIMITES_PADRAO).map(([k, v]) => `<label title="${esc(k)}">${esc(nomes[k] || k)} <input data-lim="${esc(k)}" type="number" value="${v}" step="${k === 'fatorPlanejamento' ? 0.1 : 1}" style="width:80px"></label>`).join('');
 }
 function lerLimites() { const out = {}; for (const i of document.querySelectorAll('#obLimites input[data-lim]')) { const v = Number(i.value); if (Number.isFinite(v) && v !== M.LIMITES_PADRAO[i.dataset.lim]) out[i.dataset.lim] = v; } return out; }
@@ -1663,19 +1685,50 @@ function painelObservabilidade(o) {
   return `<p style="font-size:12px">${O.msPorCapitulo} ms por capítulo · fases (ms): ${lst(O.fases)} · ${O.eventos} eventos no núcleo · ${O.capitulosArquivados} capítulos arquivados · ${O.snapshots} salvamentos · orçamento estourado em ${O.orcamentoEstourado}${O.memoriaMB.length ? ' · memória: ' + O.memoriaMB.map((m) => m.cap + ':' + m.heapMB + ' MB').join(', ') : ''}</p>
     <p style="font-size:12px"><b>Candidatos recusados por motivo:</b> ${lst(O.rejeicoesPorMotivo)}</p>
     <details><summary style="font-size:12px">Amostra de recusados</summary><ul style="font-size:12px">${O.rejeitadasAmostra.slice(0, 30).map((r) => `<li>cap. ${r.cap} · ${esc(r.motivo)}: ${esc(r.texto)}</li>`).join('')}</ul></details>
+    <form id="inForm" style="font-size:12px;margin-top:6px">Inspecionar o capítulo <input id="inC" type="number" min="1" value="${o.capitulos.length}" style="width:60px"> <button class="bt">inspecionar</button> <span class="mut">(mundo no fim do capítulo, agentes e candidatos recusados)</span></form><div id="inR" style="font-size:12px"></div>
     <form id="rtForm" style="font-size:12px;margin-top:6px">Rastrear a frase nº <input id="rtI" type="number" min="0" value="10" style="width:60px"> do capítulo <input id="rtC" type="number" min="1" value="${o.capitulos.length}" style="width:60px"> <button class="bt">rastrear</button></form><pre id="rtR" style="font-size:11px;white-space:pre-wrap;max-height:320px;overflow:auto"></pre>`;
+}
+/** v4.29 · P15-F-02: retrato de um capítulo — o mundo no fim dele, o que cada agente pretendia e os candidatos recusados com motivo. */
+function painelInspetor(x) {
+  const pe = x.mundo?.personagens || []; const C = x.candidatos || {};
+  const mot = Object.entries(C.porMotivo || {}).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${esc(k)} ${v}`).join(' · ') || '—';
+  return `<h4 style="margin:6px 0">${esc(x.titulo || 'Capítulo ' + x.cap)}</h4>
+    <p><b>Mundo no fim do capítulo</b> (${x.mundo?.eventos ?? '?'} eventos no núcleo)</p>
+    <table class="tb" id="inMundo"><tr><th>personagem</th><th>lugar</th><th>estado</th><th>carrega</th></tr>${pe.map((p) => `<tr><td>${esc(p.nome)}</td><td>${esc(p.lugar || '—')}</td><td>${p.vivo ? (p.ferido ? 'ferido' : 'bem') : 'morto'}${Object.keys(p.estado || {}).length ? ' · ' + esc(Object.entries(p.estado).map(([k, v]) => k + ' ' + v).join(', ')) : ''}</td><td>${esc((p.carrega || []).join(', ') || '—')}</td></tr>`).join('')}</table>
+    <p>Pendências: promessas ${esc((x.mundo?.pendencias?.promessas || []).join(', ') || '—')} · prazos ${esc((x.mundo?.pendencias?.prazos || []).join(', ') || '—')} · segredos ${x.mundo?.pendencias?.segredos ?? 0}</p>
+    <p><b>Agentes</b></p><ul id="inAgentes">${(x.agentes || []).filter((a) => a.intencao || a.ciclos?.length).map((a) => `<li>${esc(a.nome)}: ${esc(a.intencao || '—')}${a.plano?.length ? ' · plano ' + esc(a.plano.join(' → ')) : ''}${a.ciclos?.length ? '<br><span class="mut">' + a.ciclos.map((c) => esc((c.intencao || '') + ' → ' + (c.acao || '') + (c.observacao ? ' (' + c.observacao + ')' : ''))).join('<br>') + '</span>' : ''}</li>`).join('')}</ul>
+    <p><b>Candidatos</b>: ${C.aceitas ?? 0} frases aceitas · ${C.recusadas ?? 0} recusadas — ${mot}</p>
+    <ul id="inRecusas">${(C.amostra || []).map((r) => `<li>${esc(r.motivo)}: <i>${esc(r.texto)}</i></li>`).join('')}</ul>`;
 }
 function ligarFase8(o) {
   ligarAprendizado(o);
-  const f = $('rtForm'); if (f) f.onsubmit = (ev) => { ev.preventDefault(); if (!o.nucleoAPI) { $('rtR').textContent = 'Rastrear precisa da obra gerada nesta página (não em segundo plano nem importada).'; return; } const r = M.rastrear(o, Number($('rtC').value), Number($('rtI').value)); $('rtR').textContent = r.erro || [`“${r.texto}”`, `realização: ${Object.entries(r.realizacao).filter(([, v]) => v).map(([k, v]) => k + ' ' + v).join(', ')}`, r.agente ? `agente: ${r.agente.nome}${r.agente.objetivos.length ? ' · objetivos: ' + r.agente.objetivos.join('; ') : ''}` : 'agente: —', ...r.eventos.map((e) => `acontecimento ${e.id}: ${e.proposicao} (cap. ${e.instante.cap}, cena ${e.instante.cena})`), ...r.causas.map((c) => `por quê ${c.evento}: ${(c.porQue?.causas || []).map((x) => `${x.relacao} ← ${x.tipo}${x.intencao ? ' (' + x.intencao + ')' : ''}`).join('; ') || 'sem causa registrada'}`), r.criticos.length ? 'críticos: ' + r.criticos.map((c) => `${c.codigo} ${c.motivo}`).join('; ') : 'críticos: nada apontado'].join('\n'); };
-  const ir = $('mvIr'); if (ir && o.viajante) ir.onclick = () => { const va = M.adaptarViajante(o.viajante(), M.UNIVERSOS[$('mvDest').value]); const N = Number($('mvCap').value) || 3; const op = { universo: $('mvDest').value, capitulos: N, semente: ($('obSem').value || 'obra') + '|viagem', viajante: va }; $('obOut').innerHTML = '<p class="mut" id="obProg">Atravessando…</p>'; rodarGerador(M.gerarObra(op), op, N, []); };
+  /* v4.29 · P15-F-02: inspetor de um capítulo — com a obra desta página consulta tudo; com obra importada, os 12 últimos */
+  const fi = $('inForm'); if (fi) fi.onsubmit = (ev) => { ev.preventDefault(); const n = Number($('inC').value); const x = (o.inspecionar && o.inspecionar(n)) || (o.observabilidade?.inspetor || []).find((y) => y.cap === n); $('inR').innerHTML = x ? painelInspetor(x) : `<p class="mut">Sem retrato do capítulo ${n} (fora dos 12 últimos numa obra importada, ou capítulo inexistente).</p>`; };
+  const f = $('rtForm'); if (f) f.onsubmit = (ev) => { ev.preventDefault(); if (!o.nucleoAPI) { $('rtR').textContent = 'Rastrear precisa da obra gerada nesta página (não em segundo plano nem importada).'; return; } const r = M.rastrear(o, Number($('rtC').value), Number($('rtI').value)); $('rtR').textContent = r.erro || [`“${r.texto}”`, `realização: ${Object.entries(r.realizacao).filter(([, v]) => v).map(([k, v]) => k + ' ' + v).join(', ')}`, r.agente ? `agente: ${r.agente.nome}${r.agente.objetivos.length ? ' · objetivos: ' + r.agente.objetivos.join('; ') : ''}` : 'agente: —', ...r.eventos.map((e) => `acontecimento ${e.id}: ${e.proposicao} (cap. ${e.instante.cap}, cena ${e.instante.cena})`), r.sintaxe?.nucleo ? `sintaxe: ${r.sintaxe.funcaoLida ? r.sintaxe.funcaoLida.funcao + ' (' + r.sintaxe.funcaoLida.sub + ')' : ''} · núcleo ${r.sintaxe.nucleo.tipo} “${r.sintaxe.nucleo.verbo}” (${r.sintaxe.nucleo.lema})${r.sintaxe.nucleo.agente ? ', agente ' + r.sintaxe.nucleo.agente : ''}${r.sintaxe.construcao ? ' · construção ' + r.sintaxe.construcao : ''}` : 'sintaxe: —', r.cena ? `cena ${r.cena.indice + 1} (${r.cena.tipo || '?'}): ${r.cena.objetivo || '—'}` : 'cena: —', r.arco ? `arco: ${r.arco.tipo || 'do plano do universo'} — ${r.arco.titulo}${r.arco.decisao?.opcoes ? ' · decidido por ' + r.arco.decisao.decisor + ' entre ' + r.arco.decisao.opcoes.map((x) => x[0] + ' ' + x[1]).join(', ') : r.arco.decisao ? ' · ' + r.arco.decisao.decisor : ''}` : 'arco: —', r.decisao ? `decisão que gerou a frase: ${r.decisao.nivel} — ${r.decisao.descricao || ''}` : 'decisão: —', ...r.causas.map((c) => `por quê ${c.evento}: ${(c.porQue?.causas || []).map((x) => `${x.relacao} ← ${x.tipo}${x.intencao ? ' (' + x.intencao + ')' : ''}`).join('; ') || 'sem causa registrada'}`), r.criticos.length ? 'críticos: ' + r.criticos.map((c) => `${c.codigo} ${c.motivo}`).join('; ') : 'críticos: nada apontado'].join('\n'); };
+  const ir = $('mvIr'); if (ir && o.viajante) ir.onclick = () => { const va = M.adaptarViajante(o.viajante(), M.UNIVERSOS[$('mvDest').value]); const N = Number($('mvCap').value) || 3; const op = { universo: $('mvDest').value, capitulos: N, semente: ($('obSem').value || 'obra') + '|viagem', viajante: va }; $('obOut').innerHTML = '<p class="mut" id="obProg">Atravessando…</p>'; rodarGerador((x) => M.gerarObra({ ...op, ...x }), op, N, []); };
 }
 /* geração em segundo plano: o mesmo motor num Web Worker; o texto sai igual ao da página (mesma semente) */
 let workerObra = null;
+/* v4.6 · BUG-031: no Worker, uma obra com janela de memória guarda o passado raramente lido num arquivo do OPFS com
+   acesso síncrono (o armazenamento frio) e as páginas no IndexedDB; no fim, o arquivo temporário é apagado */
+const TRABALHO_OBRA = async function trabalhoObra(op) {
+  var M = MotorNarrativo, h = null, dir = null, nome = null;
+  try {
+    if (op.limites && op.limites.historicoEmMemoria && self.navigator && navigator.storage && navigator.storage.getDirectory) {
+      try { dir = await navigator.storage.getDirectory(); nome = 'frio-' + Date.now() + '.bin'; var fh = await dir.getFileHandle(nome, { create: true }); h = await fh.createSyncAccessHandle(); op.frio = M.criarFrio(M.baseOPFS(h)); } catch (x) { h = null; }
+      try { op.armazenamento = M.armazenamentoIndexedDB('motor-narrativo-paginas'); } catch (x) {}
+    }
+    var it = M.gerarObra(op), r, n = 0; while (!(r = it.next()).done) { n++; postMessage({ progresso: n }); }
+    var frio = op.frio ? op.frio.estatisticas() : null;
+    postMessage({ fim: JSON.parse(JSON.stringify(r.value, function (k, v) { return v instanceof Set ? Array.from(v) : v instanceof Map ? Array.from(v) : v; })), frio: frio });
+  } catch (x) { postMessage({ erro: String((x && x.message) || x) }); }
+  finally { if (h) { try { h.close(); await dir.removeEntry(nome); } catch (x) {} } }
+};
+window.__trabalhoObra = TRABALHO_OBRA; // para o teste do site
 function gerarNoWorker(op, N) {
-  try { workerObra ||= new Worker(URL.createObjectURL(new Blob([$('motor').textContent + '\nself.onmessage=function(e){var op=e.data.op;try{var it=MotorNarrativo.gerarObra(op),r,n=0;while(!(r=it.next()).done){n++;postMessage({progresso:n})}postMessage({fim:JSON.parse(JSON.stringify(r.value,function(k,v){return v instanceof Set?Array.from(v):v instanceof Map?Array.from(v):v}))})}catch(x){postMessage({erro:String(x&&x.message||x)})}}'], { type: 'text/javascript' }))); } catch (e) { return false; }
+  try { workerObra ||= new Worker(URL.createObjectURL(new Blob([$('motor').textContent + '\n' + TRABALHO_OBRA.toString() + '\nself.onmessage=function(e){trabalhoObra(e.data.op)}'], { type: 'text/javascript' }))); } catch (e) { return false; }
   const t0 = performance.now(); $('obGo').disabled = true;
-  workerObra.onmessage = (e) => { const d = e.data; if (d.progresso) { $('obProg').textContent = `Escrevendo em segundo plano… capítulo ${d.progresso} de ${N} (a página continua livre)`; return; } $('obGo').disabled = false; if (d.erro) { $('obProg').textContent = 'Erro: ' + d.erro; return; } montarObra(d.fim, Math.round(performance.now() - t0)); guardarObra(d.fim); window.__obraWorker = d.fim; };
+  workerObra.onmessage = (e) => { const d = e.data; if (d.progresso) { $('obProg').textContent = `Escrevendo em segundo plano… capítulo ${d.progresso} de ${N} (a página continua livre)`; return; } $('obGo').disabled = false; if (d.erro) { $('obProg').textContent = 'Erro: ' + d.erro; return; } montarObra(d.fim, Math.round(performance.now() - t0)); guardarObra(d.fim); window.__obraWorker = d.fim; window.__frioWorker = d.frio; };
   workerObra.postMessage({ op }); return true;
 }
 function painelCritica(o) {

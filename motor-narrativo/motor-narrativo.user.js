@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      4.63.0
+// @version      4.64.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -852,7 +852,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.63.0";
+  var VERSAO = "4.64.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -9316,6 +9316,9 @@ N11.extincao 0.5: sumir desaparecer
     OPOSTO_DE.set(b, a);
   }
 
+  // engine/src/dados/validacao-humana.js
+  var VALIDACAO_HUMANA = { "protocolo": "h1", "estado": "sem avaliações humanas", "avaliadores": 0, "itens": 0, "respostas": 0, "nota": "As notas do motor foram calibradas só contra estragos sintéticos; nenhuma foi validada por leitores. Para validar: node tools/avaliacao-humana/gerar-pagina.mjs, avaliar às cegas, e node tools/avaliacao-humana/analisar.mjs." };
+
   // engine/src/retorica.js
   var TRANSFORMA = /* @__PURE__ */ new Set(["morrer", "ferir", "revelar", "trair", "desmentir", "interferir", "mentir"]);
   var relForte = (e) => e.tipo === "mudar_relacao" && Math.abs(+e.papeis?.delta || 0) >= 1.5;
@@ -9374,6 +9377,9 @@ N11.extincao 0.5: sumir desaparecer
       verificar: (x) => !!x.pendenteFuturo
     }
   ]);
+
+  // engine/src/dados/calibracao.js
+  var VALIDACAO = { "embaralhar": { "total": 0.875, "antigo": 0 }, "concordancia": { "total": 1, "antigo": 0 }, "duplicar": { "total": 1, "antigo": 1 }, "semResposta": { "total": 1, "antigo": 0.833 }, "inchar": { "total": 1, "antigo": 1 }, "vocabularioRaro": { "total": 0.792, "antigo": 0 } };
 
   // engine/src/obra.js
   var VERBOS_DO_MUNDO = VERBOS.filter((v) => verboDoMundo(v.inf));
@@ -9637,6 +9643,31 @@ estudar de perto||peq fixo
   for (const [nome, f] of Object.entries(ABSTRATOS)) LIB.set(nome, { frame: nome, abstrato: true, verbos: [], ...f });
   for (const [nome, pai, verbos, efeito, ajuste = {}] of CONCRETOS) LIB.set(nome, { frame: nome, pai, verbos: verbos.split("|"), ...efeito ? { efeitoSemantico: efeito } : {}, ...ajuste.papeis ? { papeis: ajuste.papeis } : {}, ...ajuste.construcoes ? { construcoes: ajuste.construcoes } : {} });
   for (const c of COMPOSTOS) LIB.set(c.frame, { ...c });
+
+  // engine/src/avaliacao-humana.js
+  var PROTOCOLO_HUMANO = Object.freeze({
+    versao: "h1",
+    escala: [1, 5],
+    // dimensões da seção 101 que um leitor consegue julgar num trecho curto, com a dimensão do avaliador automático que corresponde
+    dimensoes: [
+      { id: "clareza", pergunta: "Dá para entender o que acontece?", automatica: "coesao" },
+      { id: "prosa", pergunta: "O texto soa natural, como escrito por uma pessoa?", automatica: "naturalidade" },
+      { id: "interesse", pergunta: "Você continuaria lendo?", automatica: "relevancia" },
+      { id: "personagens", pergunta: "Os personagens agem de modo coerente?", automatica: "personagens" },
+      { id: "dialogos", pergunta: "Os diálogos funcionam (perguntas respondidas, falas plausíveis)?", automatica: "dialogos" },
+      { id: "variedade", pergunta: "O texto evita repetir as mesmas frases e construções?", automatica: "diversidade" }
+    ],
+    instrucoes: 'Leia cada trecho e dê uma nota de 1 (muito ruim) a 5 (muito bom) para cada pergunta. Não há trechos "certos": alguns foram alterados, outros não, e você não sabe quais. Não tente adivinhar a origem; avalie o que leu.',
+    minimos: { avaliadores: 3, itens: 24, alfa: 0.4 }
+  });
+  var SEM_DADOS_HUMANOS = Object.freeze({
+    protocolo: PROTOCOLO_HUMANO.versao,
+    estado: "sem avaliações humanas",
+    avaliadores: 0,
+    itens: 0,
+    respostas: 0,
+    nota: "As notas do motor foram calibradas só contra estragos sintéticos; nenhuma foi validada por leitores. Para validar: node tools/avaliacao-humana/gerar-pagina.mjs, avaliar às cegas, e node tools/avaliacao-humana/analisar.mjs."
+  });
 
   // engine/src/memoria-contratos.js
   var forma = (tipo, campos = []) => ({ tipo, campos });
@@ -10315,6 +10346,7 @@ estudar de perto||peq fixo
     fechar(frases.length);
     return out;
   }
+  var VALIDACAO_CALIBRACAO = Object.freeze(Object.defineProperties({ ...VALIDACAO }, { sintetica: { value: VALIDACAO }, humana: { value: VALIDACAO_HUMANA } }));
 
   // userscript/src/adaptadores.js
   function maiorBlocoDeTexto(doc) {

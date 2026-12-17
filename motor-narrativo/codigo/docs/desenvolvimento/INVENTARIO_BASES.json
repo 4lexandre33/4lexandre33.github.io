@@ -194,6 +194,21 @@
    "usadaNoMotor": true
   },
   {
+   "arquivo": "engine/src/dados/validacao-humana.js",
+   "bytes": 437,
+   "linhas": 2,
+   "origem": "gerado por tools/avaliacao-humana/analisar.mjs (respostas de avaliadores humanos; hoje nenhuma)",
+   "licenca": "próprio",
+   "fontesNoArquivo": null,
+   "funcao": "estado da validação humana do avaliador",
+   "cobertura": {},
+   "usadaPor": [
+    "engine/src/index.js",
+    "engine/src/pontuacao.js"
+   ],
+   "usadaNoMotor": true
+  },
+  {
    "arquivo": "universos/ilhas-de-sal/",
    "bytes": 18680,
    "linhas": null,
@@ -226,6 +241,6 @@
    "usadaNoMotor": true
   }
  ],
- "totalBytes": 24783331,
+ "totalBytes": 24783768,
  "problemas": []
 }

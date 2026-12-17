@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-17 · v4.64.0 · Especificação mestra v6, incremento 64 (as notas ainda não foram conferidas por pessoas)
+
+As notas que o motor dá aos próprios capítulos foram ajustadas só contra versões estragadas de propósito. Nunca foram comparadas com a opinião de leitores. Agora o motor diz isso junto de cada nota e traz uma página de avaliação cega, em que pessoas dão notas a trechos sem saber quais foram estragados. Com as respostas, uma ferramenta calcula se as notas do motor concordam com as dos leitores. O livro não mudou.
+
 ## 2026-12-16 · v4.63.0 · Especificação mestra v6, incremento 63 (ritmo por arcos)
 
 A tensão da história deixou de subir sem parar até o último capítulo. Agora a obra se organiza em arcos de 4 a 8 capítulos, cada um com subida, clímax e resolução próprios. Um controlador observa a tensão de fato e ajusta o plano: põe um respiro quando a história ficou tensa demais e uma ameaça quando ficou morna. A nota não mudou.

@@ -1,14 +1,15 @@
 {
- "gerado": "2026-12-17T03:26:01.842Z",
+ "gerado": "2026-12-17T09:31:55.466Z",
  "totais": {
-  "modulos": 103,
-  "linhas": 22436,
-  "kb": 1950,
+  "modulos": 105,
+  "linhas": 22560,
+  "kb": 1961,
   "obraKB": 257.7,
-  "naGeracao": 57,
+  "naGeracao": 58,
   "foraDaGeracao": [
    "analiseobra.js",
    "armazenamento.js",
+   "avaliacao-humana.js",
    "biblioteca.js",
    "camadas.js",
    "casar.js",
@@ -170,6 +171,19 @@
     "index.js"
    ],
    "responsabilidade": "Motor narrativo — v4.2 · Armazenamento hierárquico (P02-A/P02-B, seção 24).",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "avaliacao-humana.js": {
+   "linhas": 113,
+   "kb": 9.5,
+   "exportacoes": 8,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "v4.64 · BUG-034 (seções 101 e 105): validação humana da calibração dos avaliadores.",
    "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
@@ -545,6 +559,7 @@
    "imports": [],
    "importadoPor": [
     "index.js",
+    "index.js",
     "obra.js"
    ],
    "responsabilidade": "",
@@ -577,6 +592,20 @@
    ],
    "responsabilidade": "",
    "mencoesTeste": 1,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "dados/validacao-humana.js": {
+   "linhas": 3,
+   "kb": 0.4,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "index.js",
+    "pontuacao.js"
+   ],
+   "responsabilidade": "",
+   "mencoesTeste": 0,
    "naGeracao": true,
    "exposto": true
   },
@@ -911,9 +940,9 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 797,
-   "kb": 45.1,
-   "exportacoes": 9,
+   "linhas": 804,
+   "kb": 45.7,
+   "exportacoes": 10,
    "imports": [
     "intencoes.js",
     "emocoes.js",
@@ -1007,6 +1036,9 @@
     "pontuacao.js",
     "revisao.js",
     "dados/calibracao.js",
+    "dados/calibracao.js",
+    "dados/validacao-humana.js",
+    "avaliacao-humana.js",
     "pacotes.js",
     "dados/pacotes.js",
     "multiverso.js",
@@ -1029,7 +1061,7 @@
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
-   "mencoesTeste": 6,
+   "mencoesTeste": 7,
    "naGeracao": false,
    "exposto": true
   },
@@ -1530,10 +1562,11 @@
    "exposto": true
   },
   "pontuacao.js": {
-   "linhas": 121,
-   "kb": 14.1,
+   "linhas": 122,
+   "kb": 14.3,
    "exportacoes": 5,
    "imports": [
+    "dados/validacao-humana.js",
     "qualidade.js",
     "criticas.js",
     "semantica.js"

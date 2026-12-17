@@ -771,7 +771,15 @@ export { criarFocalizacao } from './focalizacao.js';
 export { criticarCapitulo, resumirCriticas, CRITICOS, DIMENSAO_DO_CRITICO, estatutoDe, MARCAS_ESTATUTO, contradicoesDeEstado } from './criticas.js';
 export { pontuarCapitulo, calibrar, PESOS_INICIAIS, NOMES_DIMENSAO, ESTRAGOS } from './pontuacao.js';
 export { revisarCapitulo, selecionar, PASSOS as PASSOS_REVISAO } from './revisao.js';
-export { PESOS_CALIBRADOS, AUC as AUC_CALIBRACAO, VERSAO_CALIBRACAO, VALIDACAO as VALIDACAO_CALIBRACAO } from './dados/calibracao.js';
+export { PESOS_CALIBRADOS, AUC as AUC_CALIBRACAO, VERSAO_CALIBRACAO } from './dados/calibracao.js';
+// v4.64 · BUG-034: a validação da calibração tem duas partes — contra estragos sintéticos (AUC fora da amostra) e humana
+// (avaliação cega; enquanto não houver respostas, o estado diz "sem avaliações humanas")
+import { VALIDACAO as VALIDACAO_SINTETICA } from './dados/calibracao.js';
+import { VALIDACAO_HUMANA } from './dados/validacao-humana.js';
+// as entradas enumeráveis continuam sendo os estragos (como antes); sintetica e humana são propriedades nomeadas
+export const VALIDACAO_CALIBRACAO = Object.freeze(Object.defineProperties({ ...VALIDACAO_SINTETICA }, { sintetica: { value: VALIDACAO_SINTETICA }, humana: { value: VALIDACAO_HUMANA } }));
+export { VALIDACAO_HUMANA };
+export { PROTOCOLO_HUMANO, montarPacote, analisarAvaliacoes, estadoValidacao, alfaKrippendorff, spearman, bootstrap as bootstrapIntervalo, SEM_DADOS_HUMANOS } from './avaliacao-humana.js';
 // Fase 8 · motor universal (4.0)
 export { validarPacote, carregarPacote, criarVocabulario, termosDoUniverso, PacoteInvalido, PAPEIS_PILOTO, ARQUIVOS_PACOTE, EIXOS_REGRAS, AMBIENTES, VERSAO_FORMATO_PACOTE } from './pacotes.js';
 export { PACOTES } from './dados/pacotes.js';

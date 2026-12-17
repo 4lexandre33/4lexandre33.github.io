@@ -553,12 +553,14 @@ var MotorNarrativo = (() => {
     PRECEDE: () => PRECEDE,
     PRECEDENCIA: () => PRECEDENCIA,
     PRIMITIVAS: () => PRIMITIVAS,
+    PROTOCOLO_HUMANO: () => PROTOCOLO_HUMANO,
     PacoteInvalido: () => PacoteInvalido,
     REGRAS_BASE: () => REGRAS_BASE,
     RELACOES: () => RELACOES,
     RELOGIOS: () => RELOGIOS,
     REQUISITOS: () => REQUISITOS,
     RETORICA_PRECONDICOES: () => RETORICA_PRECONDICOES,
+    SEM_DADOS_HUMANOS: () => SEM_DADOS_HUMANOS,
     SENTIDOS_PT: () => SENTIDOS_PT,
     SUBSISTEMAS_DECISAO: () => SUBSISTEMAS_DECISAO,
     SX: () => sintaxe_exports,
@@ -585,7 +587,8 @@ var MotorNarrativo = (() => {
     TRANSFORMA: () => TRANSFORMA,
     UNIVERSOS: () => UNIVERSOS,
     UNIVERSO_PADRAO: () => UNIVERSO_PADRAO,
-    VALIDACAO_CALIBRACAO: () => VALIDACAO,
+    VALIDACAO_CALIBRACAO: () => VALIDACAO_CALIBRACAO,
+    VALIDACAO_HUMANA: () => VALIDACAO_HUMANA,
     VERSAO: () => VERSAO,
     VERSAO_CALIBRACAO: () => VERSAO_CALIBRACAO,
     VERSAO_CHECKPOINT: () => VERSAO_CHECKPOINT,
@@ -603,12 +606,14 @@ var MotorNarrativo = (() => {
     afetar: () => afetar,
     affordancesDe: () => affordancesDe,
     afixosCarregados: () => afixosCarregados,
+    alfaKrippendorff: () => alfaKrippendorff,
     alternativas: () => alternativas,
     alvoTensao: () => alvoTensao,
     alvoTensaoAntigo: () => alvoTensaoAntigo,
     amostraBeta: () => amostraBeta,
     amostrarMolde: () => amostrarMolde,
     analisar: () => analisar2,
+    analisarAvaliacoes: () => analisarAvaliacoes,
     analisarCapitulo: () => analisarCapitulo,
     analisarEmocoes: () => analisarEmocoes,
     analisarIntencoes: () => analisarIntencoes,
@@ -639,6 +644,7 @@ var MotorNarrativo = (() => {
     baseFrioMemoria: () => baseMemoria,
     baseOPFS: () => baseOPFS,
     bigramas: () => bigramas,
+    bootstrapIntervalo: () => bootstrap,
     bracoDe: () => bracoDe,
     buscarOrdem: () => buscarOrdem,
     calcularCamadas: () => calcularCamadas,
@@ -744,6 +750,7 @@ var MotorNarrativo = (() => {
     escreverObra: () => escreverObra,
     especificos: () => especificos,
     estadoNaFrase: () => estadoNaFrase,
+    estadoValidacao: () => estadoValidacao,
     estatisticasCombinacoes: () => estatisticasCombinacoes,
     estatisticasLexico: () => estatisticasLexico,
     estatisticasRelacoes: () => estatisticasRelacoes,
@@ -811,6 +818,7 @@ var MotorNarrativo = (() => {
     metodosHTN: () => metodosPadrao,
     minDe: () => minDe,
     modificar: () => modificar,
+    montarPacote: () => montarPacote,
     mrrRecuperacao: () => mrr,
     narrarTransicao: () => narrarTransicao,
     nome3: () => nome3,
@@ -895,6 +903,7 @@ var MotorNarrativo = (() => {
     softmax: () => softmax,
     sorteAlvo: () => sorteAlvo,
     sortear: () => sortear,
+    spearman: () => spearman,
     suavizarDCT: () => suavizarDCT,
     sugerir: () => sugerir,
     sugerirCombinacao: () => sugerir2,
@@ -2828,8 +2837,8 @@ pousar|pardal libélula corvo vespa
     const ws = palavras(texto);
     const fs = frasesDe(texto);
     const tam = fs.map((f) => (f.match(PALAVRA) || []).length).filter((x) => x > 0);
-    const media = tam.reduce((a, b) => a + b, 0) / Math.max(1, tam.length);
-    const dp = Math.sqrt(tam.reduce((a, b) => a + (b - media) ** 2, 0) / Math.max(1, tam.length));
+    const media2 = tam.reduce((a, b) => a + b, 0) / Math.max(1, tam.length);
+    const dp = Math.sqrt(tam.reduce((a, b) => a + (b - media2) ** 2, 0) / Math.max(1, tam.length));
     const inicio = /* @__PURE__ */ new Map();
     for (const f of fs) {
       const k = (f.toLowerCase().match(PALAVRA) || []).slice(0, 2).join(" ");
@@ -2863,8 +2872,8 @@ pousar|pardal libélula corvo vespa
       rep4: +repeticao(ws, 4).toFixed(2),
       rep3: +repeticao(ws, 3).toFixed(2),
       mattr: +mattr(ws).toFixed(4),
-      tamMedio: +media.toFixed(2),
-      tamVariacao: +(dp / Math.max(1, media)).toFixed(3),
+      tamMedio: +media2.toFixed(2),
+      tamVariacao: +(dp / Math.max(1, media2)).toFixed(3),
       inicioRep: +inicioRep.toFixed(2),
       inicioMax,
       eco: +(conteudo ? 100 * eco / conteudo : 0).toFixed(2),
@@ -3202,7 +3211,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.63.0";
+  var VERSAO = "4.64.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -6681,9 +6690,9 @@ pousar|pardal libélula corvo vespa
       const fecha2 = () => {
         if (corrida.length >= 4) {
           const ts = corrida.map(tam);
-          const media = ts.reduce((a, b) => a + b, 0) / ts.length;
-          const tipo = media >= 22 ? "longas" : media <= 6 ? "curtas" : null;
-          if (tipo && ts.every((x) => Math.abs(x - media) <= Math.max(4, media * 0.3))) add2({
+          const media2 = ts.reduce((a, b) => a + b, 0) / ts.length;
+          const tipo = media2 >= 22 ? "longas" : media2 <= 6 ? "curtas" : null;
+          if (tipo && ts.every((x) => Math.abs(x - media2) <= Math.max(4, media2 * 0.3))) add2({
             i: corrida[0].indice,
             regra: "ritmo",
             funcao: "estruturar",
@@ -8752,8 +8761,8 @@ N11.extincao 0.5: sumir desaparecer
     const apoio = BigInt(tons.reduce((s, t2) => s + t2.adjL.length, 0)) * nL + nN * 2n * BigInt(Object.keys(GESTO).length) + BigInt(TRANSICOES.length * tons.reduce((s, t2) => s + t2.ceu.length, 0));
     frases += apoio;
     validas += apoio;
-    const media = validas / BigInt(Object.keys(BEATS).length);
-    const paragrafos3 = media ** 3n;
+    const media2 = validas / BigInt(Object.keys(BEATS).length);
+    const paragrafos3 = media2 ** 3n;
     return { frases, validas, apoio, porBeat, porBeatValido, paragrafos: paragrafos3, palavrasReais: 54225151 };
   }
   function catalogoDeCombinacoes(banco = BANCO) {
@@ -18797,8 +18806,8 @@ N11.extincao 0.5: sumir desaparecer
       if (ritmoAntigo) {
         const alvo2 = alvoTensaoAntigo(cap6, nCap);
         const ult2 = ritmo.slice(-2);
-        const media = ult2.length ? ult2.reduce((a, x) => a + x.tensao, 0) / ult2.length : alvo2;
-        return fabricar(FABRICAS, "niVies", Math.max(0.1, Math.min(0.95, alvo2 + (alvo2 - media) * 0.5)), ult2.map((x) => x.padrao));
+        const media2 = ult2.length ? ult2.reduce((a, x) => a + x.tensao, 0) / ult2.length : alvo2;
+        return fabricar(FABRICAS, "niVies", Math.max(0.1, Math.min(0.95, alvo2 + (alvo2 - media2) * 0.5)), ult2.map((x) => x.padrao));
       }
       const alvo = alvoTensao(cap6, nCap);
       const ult = ritmo.slice(-2);
@@ -20612,8 +20621,8 @@ N11.extincao 0.5: sumir desaparecer
       const a = origem.regras?.[e], b = destino.regras?.[e];
       eixos[e] = a?.tipo && a.tipo === b?.tipo ? 1 : +jaccard(a, b).toFixed(2);
     }
-    const media = +(Object.values(eixos).reduce((s, x) => s + x, 0) / EIXOS_REGRAS.length).toFixed(2);
-    return { eixos, media };
+    const media2 = +(Object.values(eixos).reduce((s, x) => s + x, 0) / EIXOS_REGRAS.length).toFixed(2);
+    return { eixos, media: media2 };
   }
   function adaptarTecnica(t2, origem, destino) {
     const sistema = t2.sistema || origem.regras?.energia?.tipo || origem.energia;
@@ -23118,6 +23127,9 @@ ${corpo.join("\n\n")}`;
     return { total: ocs.length, porCodigo, porCritico, duras: ocs.filter((o) => o.dura).length, graves: ocs.filter((o) => o.severidade === "grave").length, impactoPorMil: +(1e3 * ocs.reduce((a, o) => a + o.impacto, 0) / Math.max(1, palavras5)).toFixed(2), exemplos: ocs.filter((o) => o.severidade !== "leve").slice(0, 10) };
   }
 
+  // engine/src/dados/validacao-humana.js
+  var VALIDACAO_HUMANA = { "protocolo": "h1", "estado": "sem avaliações humanas", "avaliadores": 0, "itens": 0, "respostas": 0, "nota": "As notas do motor foram calibradas só contra estragos sintéticos; nenhuma foi validada por leitores. Para validar: node tools/avaliacao-humana/gerar-pagina.mjs, avaliar às cegas, e node tools/avaliacao-humana/analisar.mjs." };
+
   // engine/src/pontuacao.js
   var PESOS_INICIAIS = { causal: 18, continuidade: 17, personagens: 15, naturalidade: 15, coesao: 10, dialogos: 8, relevancia: 7, emocional: 5, diversidade: 5 };
   var NOMES_DIMENSAO = { causal: "coerência causal", continuidade: "continuidade e consistência", personagens: "personagens e motivações", naturalidade: "naturalidade linguística", coesao: "coesão textual", dialogos: "qualidade dos diálogos", relevancia: "relevância narrativa", emocional: "impacto emocional", diversidade: "diversidade" };
@@ -23233,7 +23245,19 @@ ${corpo.join("\n\n")}`;
     const duras = ocs.filter((o) => o.dura);
     const teto = duras.length ? Math.max(30, 60 - 5 * (duras.length - 1)) : 100;
     total = Math.min(total, teto);
-    return { total: +total.toFixed(1), cobertura: +(pesoConhecido / somaP).toFixed(3), estados: Object.fromEntries(Object.entries(D2).map(([d, x]) => [d, x.estado])), teto, duras: duras.length, motivoTeto: duras.length ? `restrição obrigatória violada (${[...new Set(duras.map((o) => o.codigo))].join(", ")}): teto ${teto}` : null, dimensoes: D2, pesos, ocorrencias: ocs };
+    return {
+      total: +total.toFixed(1),
+      validacaoHumana: VALIDACAO_HUMANA.estado,
+      /* v4.64 · BUG-034: a nota diz se foi validada por leitores */
+      cobertura: +(pesoConhecido / somaP).toFixed(3),
+      estados: Object.fromEntries(Object.entries(D2).map(([d, x]) => [d, x.estado])),
+      teto,
+      duras: duras.length,
+      motivoTeto: duras.length ? `restrição obrigatória violada (${[...new Set(duras.map((o) => o.codigo))].join(", ")}): teto ${teto}` : null,
+      dimensoes: D2,
+      pesos,
+      ocorrencias: ocs
+    };
   }
   var ESTRAGOS = {
     embaralhar: (F, rnd) => {
@@ -23592,7 +23616,7 @@ ${corpo.join("\n\n")}`;
   var VALIDACAO = { "embaralhar": { "total": 0.875, "antigo": 0 }, "concordancia": { "total": 1, "antigo": 0 }, "duplicar": { "total": 1, "antigo": 1 }, "semResposta": { "total": 1, "antigo": 0.833 }, "inchar": { "total": 1, "antigo": 1 }, "vocabularioRaro": { "total": 0.792, "antigo": 0 } };
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.63.0";
+  var VERSAO_CHECKPOINT = "4.64.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v) => verboDoMundo(v.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v) => !verboDoMundo(v.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -27142,8 +27166,8 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
   function medirCapitulo(cap02) {
     const fr2 = cap02.frases.filter((f) => f.tipo !== "quebra").map((f) => f.texto);
     const tam = fr2.map(contar);
-    const media = tam.reduce((s, x) => s + x, 0) / Math.max(1, tam.length);
-    const desvio = Math.sqrt(tam.reduce((s, x) => s + (x - media) ** 2, 0) / Math.max(1, tam.length));
+    const media2 = tam.reduce((s, x) => s + x, 0) / Math.max(1, tam.length);
+    const desvio = Math.sqrt(tam.reduce((s, x) => s + (x - media2) ** 2, 0) / Math.max(1, tam.length));
     const pal = fr2.join(" ").toLowerCase().match(/[\p{L}]+/gu) || [];
     const g4 = /* @__PURE__ */ new Map();
     for (let i = 0; i + 3 < pal.length; i++) {
@@ -27153,7 +27177,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
     const rep4 = [...g4.values()].filter((v) => v > 1).reduce((s, v) => s + v - 1, 0) / Math.max(1, pal.length - 3);
     const tipos = {};
     for (const f of cap02.frases) if (f.tipo !== "quebra") tipos[f.tipo] = (tipos[f.tipo] || 0) + 1;
-    return { palavras: cap02.palavras, frases: fr2.length, distintas: new Set(fr2).size, mediaPalavrasPorFrase: Math.round(media * 10) / 10, variacaoTamanho: Math.round(desvio * 10) / 10, repeticao4gramas: Math.round(rep4 * 1e3) / 10, tipos };
+    return { palavras: cap02.palavras, frases: fr2.length, distintas: new Set(fr2).size, mediaPalavrasPorFrase: Math.round(media2 * 10) / 10, variacaoTamanho: Math.round(desvio * 10) / 10, repeticao4gramas: Math.round(rep4 * 1e3) / 10, tipos };
   }
 
   // engine/src/analiseobra.js
@@ -27290,7 +27314,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
     caps.forEach((c, i) => {
       c.repeticaoComAnteriores = entre[i];
     });
-    const media = (f) => +(caps.reduce((a, c) => a + f(c), 0) / Math.max(1, caps.length)).toFixed(2);
+    const media2 = (f) => +(caps.reduce((a, c) => a + f(c), 0) / Math.max(1, caps.length)).toFixed(2);
     const prop = {};
     for (const c of caps) for (const f of c.propp) prop[f] = (prop[f] || 0) + 1;
     const titulos = new Set(obra.capitulos.map((c) => c.titulo.replace(/^Capítulo \d+ — /, "")));
@@ -27302,14 +27326,14 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       resumo: {
         capitulos: caps.length,
         palavras: obra.palavras,
-        notaMedia: media((c) => c.nota),
+        notaMedia: media2((c) => c.nota),
         notaMinima: minDe(caps.map((c) => c.nota), 0),
         capitulosAbaixoDe80: caps.filter((c) => c.nota < 80).length,
-        nucleosPorCapitulo: media((c) => c.barthes.nucleos),
-        sumariosPorCapitulo: media((c) => c.genette.sumario),
-        analepsesPorCapitulo: media((c) => c.genette.analepses),
-        falaPercentual: media((c) => c.fala),
-        coberturaZwaan: media((c) => c.zwaan.cobertura),
+        nucleosPorCapitulo: media2((c) => c.barthes.nucleos),
+        sumariosPorCapitulo: media2((c) => c.genette.sumario),
+        analepsesPorCapitulo: media2((c) => c.genette.analepses),
+        falaPercentual: media2((c) => c.fala),
+        coberturaZwaan: media2((c) => c.zwaan.cobertura),
         repeticaoEntreCapitulos: { primeiro10: +(entre.slice(1, 10).reduce((a, b) => a + b, 0) / Math.max(1, Math.min(9, entre.length - 1))).toFixed(1), ultimos10: +(entre.slice(-10).reduce((a, b) => a + b, 0) / Math.min(10, entre.length)).toFixed(1) },
         titulosDistintos: titulos.size,
         funcoesPropp: prop,
@@ -29654,6 +29678,152 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
     return melhor;
   }
 
+  // engine/src/avaliacao-humana.js
+  var PROTOCOLO_HUMANO = Object.freeze({
+    versao: "h1",
+    escala: [1, 5],
+    // dimensões da seção 101 que um leitor consegue julgar num trecho curto, com a dimensão do avaliador automático que corresponde
+    dimensoes: [
+      { id: "clareza", pergunta: "Dá para entender o que acontece?", automatica: "coesao" },
+      { id: "prosa", pergunta: "O texto soa natural, como escrito por uma pessoa?", automatica: "naturalidade" },
+      { id: "interesse", pergunta: "Você continuaria lendo?", automatica: "relevancia" },
+      { id: "personagens", pergunta: "Os personagens agem de modo coerente?", automatica: "personagens" },
+      { id: "dialogos", pergunta: "Os diálogos funcionam (perguntas respondidas, falas plausíveis)?", automatica: "dialogos" },
+      { id: "variedade", pergunta: "O texto evita repetir as mesmas frases e construções?", automatica: "diversidade" }
+    ],
+    instrucoes: 'Leia cada trecho e dê uma nota de 1 (muito ruim) a 5 (muito bom) para cada pergunta. Não há trechos "certos": alguns foram alterados, outros não, e você não sabe quais. Não tente adivinhar a origem; avalie o que leu.',
+    minimos: { avaliadores: 3, itens: 24, alfa: 0.4 }
+  });
+  function montarPacote(caps, { estragos = {}, rnd, frasesPorTrecho = 14, semente = "pacote" } = {}) {
+    const nomes = Object.keys(estragos);
+    const itens = [], gabarito = {};
+    caps.forEach((c, i) => {
+      const F = (c.frases || []).filter((f) => f.texto && f.tipo !== "quebra");
+      if (F.length < 6) return;
+      const ini = Math.floor(rnd() * Math.max(1, F.length - frasesPorTrecho));
+      const trecho = F.slice(ini, ini + frasesPorTrecho);
+      const estrago = i % 2 === 1 && nomes.length ? nomes[Math.floor(rnd() * nomes.length)] : null;
+      const F2 = estrago ? estragos[estrago](trecho, rnd) : trecho;
+      const id = idAnonimo(`${semente}|${i}`);
+      itens.push({ id, texto: F2.map((f) => f.texto).join(" "), frases: F2 });
+      gabarito[id] = { cap: c.numero, indice: i, estrago };
+    });
+    for (let i = itens.length - 1; i > 0; i--) {
+      const j = Math.floor(rnd() * (i + 1));
+      [itens[i], itens[j]] = [itens[j], itens[i]];
+    }
+    return { protocolo: PROTOCOLO_HUMANO.versao, itens: itens.map(({ id, texto }) => ({ id, texto })), _frases: Object.fromEntries(itens.map((x) => [x.id, x.frases])), gabarito };
+  }
+  var idAnonimo = (s) => {
+    let h = 2166136261;
+    for (const ch of s) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+    return "T" + (h >>> 0).toString(36).toUpperCase().padStart(7, "0");
+  };
+  var media = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+  var postos = (a) => {
+    const o = a.map((v, i) => [v, i]).sort((x, y) => x[0] - y[0]);
+    const r = new Array(a.length);
+    for (let i = 0; i < o.length; ) {
+      let j = i;
+      while (j + 1 < o.length && o[j + 1][0] === o[i][0]) j++;
+      const m = (i + j) / 2 + 1;
+      for (let k = i; k <= j; k++) r[o[k][1]] = m;
+      i = j + 1;
+    }
+    return r;
+  };
+  var pearson = (x, y) => {
+    const mx = media(x), my = media(y);
+    let c = 0, vx = 0, vy = 0;
+    for (let i = 0; i < x.length; i++) {
+      c += (x[i] - mx) * (y[i] - my);
+      vx += (x[i] - mx) ** 2;
+      vy += (y[i] - my) ** 2;
+    }
+    return vx && vy ? c / Math.sqrt(vx * vy) : 0;
+  };
+  var spearman = (x, y) => pearson(postos(x), postos(y));
+  function alfaKrippendorff(dados) {
+    const unidades = Object.values(dados).filter((v) => v.length >= 2);
+    const n = unidades.reduce((a, v) => a + v.length, 0);
+    if (n < 2) return null;
+    let Do = 0;
+    for (const v of unidades) {
+      let s = 0;
+      for (let i = 0; i < v.length; i++) for (let j = 0; j < v.length; j++) if (i !== j) s += (v[i] - v[j]) ** 2;
+      Do += s / (v.length - 1);
+    }
+    Do /= n;
+    const todos = unidades.flat();
+    let De = 0;
+    for (let i = 0; i < todos.length; i++) for (let j = 0; j < todos.length; j++) if (i !== j) De += (todos[i] - todos[j]) ** 2;
+    De /= n * (n - 1);
+    return De ? 1 - Do / De : null;
+  }
+  function bootstrap(pares, estat, { rnd, n = 1e3 } = {}) {
+    const v = [];
+    for (let b = 0; b < n; b++) {
+      const amostra = pares.map(() => pares[Math.floor(rnd() * pares.length)]);
+      const x = estat(amostra);
+      if (Number.isFinite(x)) v.push(x);
+    }
+    v.sort((a, b) => a - b);
+    return v.length ? [v[Math.floor(0.025 * v.length)], v[Math.floor(0.975 * v.length)]] : null;
+  }
+  function analisarAvaliacoes(respostas, { gabarito = {}, automatico = {}, rnd, simuladas = false } = {}) {
+    var _a;
+    const P4 = PROTOCOLO_HUMANO;
+    const avaliadores = new Set(respostas.map((r2) => r2.avaliador));
+    const itens = [...new Set(respostas.map((r2) => r2.item))].sort();
+    const porDim = {};
+    for (const d of P4.dimensoes) {
+      const dados = {};
+      for (const r2 of respostas) {
+        const v = r2.notas?.[d.id];
+        if (Number.isFinite(v)) (dados[_a = r2.item] || (dados[_a] = [])).push(v);
+      }
+      const medias = Object.fromEntries(Object.entries(dados).map(([k, v]) => [k, media(v)]));
+      const parte = (lista5) => lista5.filter((k) => medias[k] != null && automatico[k]?.[d.automatica] != null).map((k) => [medias[k], automatico[k][d.automatica]]);
+      const cal = parte(itens.filter((_, i) => i % 2 === 0)), val2 = parte(itens.filter((_, i) => i % 2 === 1));
+      const rho = (ps) => ps.length >= 4 ? spearman(ps.map((p) => p[0]), ps.map((p) => p[1])) : null;
+      porDim[d.id] = {
+        automatica: d.automatica,
+        alfa: alfaKrippendorff(dados),
+        itens: Object.keys(dados).length,
+        spearmanCalibracao: rho(cal),
+        spearmanValidacao: rho(val2),
+        intervaloValidacao: val2.length >= 6 ? bootstrap(val2, (a) => rho(a), { rnd }) : null
+      };
+    }
+    const mediaItem = Object.fromEntries(itens.map((k) => [k, media(respostas.filter((r2) => r2.item === k).flatMap((r2) => Object.values(r2.notas || {}).filter(Number.isFinite)))]));
+    const orig = itens.filter((k) => gabarito[k] && !gabarito[k].estrago), estr = itens.filter((k) => gabarito[k]?.estrago);
+    let g = 0, n = 0;
+    for (const a of orig) for (const b of estr) {
+      g += mediaItem[a] > mediaItem[b] ? 1 : mediaItem[a] === mediaItem[b] ? 0.5 : 0;
+      n++;
+    }
+    const r = { protocolo: P4.versao, simuladas, avaliadores: avaliadores.size, itens: itens.length, respostas: respostas.length, porDimensao: porDim, aucHumanaEstragos: n ? +(g / n).toFixed(3) : null };
+    r.estado = estadoValidacao(r);
+    return r;
+  }
+  function estadoValidacao(r) {
+    const m = PROTOCOLO_HUMANO.minimos;
+    if (!r || !r.respostas) return "sem avaliações humanas";
+    if (r.simuladas) return "simulação (não é validação humana)";
+    if (r.avaliadores < m.avaliadores || r.itens < m.itens) return "amostra insuficiente";
+    const dims = Object.values(r.porDimensao).filter((d) => d.spearmanValidacao != null);
+    if (!dims.length || dims.some((d) => (d.alfa ?? 0) < m.alfa)) return "concordância insuficiente entre avaliadores";
+    return dims.every((d) => d.spearmanValidacao > 0 && (d.intervaloValidacao?.[0] ?? -1) > 0) ? "validado" : "avaliador automático discorda dos humanos";
+  }
+  var SEM_DADOS_HUMANOS = Object.freeze({
+    protocolo: PROTOCOLO_HUMANO.versao,
+    estado: "sem avaliações humanas",
+    avaliadores: 0,
+    itens: 0,
+    respostas: 0,
+    nota: "As notas do motor foram calibradas só contra estragos sintéticos; nenhuma foi validada por leitores. Para validar: node tools/avaliacao-humana/gerar-pagina.mjs, avaliar às cegas, e node tools/avaliacao-humana/analisar.mjs."
+  });
+
   // engine/src/observabilidade.js
   function rastrear(obra, capitulo, i, { analisar: analisar3 = null } = {}) {
     const cap6 = obra.capitulos?.[capitulo - 1];
@@ -31012,6 +31182,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
     fechar(frases.length);
     return out;
   }
+  var VALIDACAO_CALIBRACAO = Object.freeze(Object.defineProperties({ ...VALIDACAO }, { sintetica: { value: VALIDACAO }, humana: { value: VALIDACAO_HUMANA } }));
   var rastrear2 = (obra, capitulo, i) => rastrear(obra, capitulo, i, { analisar: analisar2 });
   return __toCommonJS(index_exports);
 })();

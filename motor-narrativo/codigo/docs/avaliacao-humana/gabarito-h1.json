@@ -1,0 +1,122 @@
+{
+ "T04E9XTA": {
+  "cap": 2,
+  "indice": 0,
+  "estrago": null
+ },
+ "T04O9JI9": {
+  "cap": 4,
+  "indice": 1,
+  "estrago": "concordancia"
+ },
+ "T03UAQFC": {
+  "cap": 2,
+  "indice": 2,
+  "estrago": null
+ },
+ "T044AC4B": {
+  "cap": 4,
+  "indice": 3,
+  "estrago": "embaralhar"
+ },
+ "T05I8CL6": {
+  "cap": 2,
+  "indice": 4,
+  "estrago": null
+ },
+ "T05S7YA5": {
+  "cap": 4,
+  "indice": 5,
+  "estrago": "vocabularioRaro"
+ },
+ "T04Y9578": {
+  "cap": 2,
+  "indice": 6,
+  "estrago": null
+ },
+ "T0588QW7": {
+  "cap": 4,
+  "indice": 7,
+  "estrago": "semResposta"
+ },
+ "T026D49I": {
+  "cap": 2,
+  "indice": 8,
+  "estrago": null
+ },
+ "T02GCPYH": {
+  "cap": 4,
+  "indice": 9,
+  "estrago": "vocabularioRaro"
+ },
+ "T1EFCGMB": {
+  "cap": 2,
+  "indice": 10,
+  "estrago": null
+ },
+ "T1E5CUXC": {
+  "cap": 4,
+  "indice": 11,
+  "estrago": "embaralhar"
+ },
+ "T1EZBO09": {
+  "cap": 2,
+  "indice": 12,
+  "estrago": null
+ },
+ "T1EPC2BA": {
+  "cap": 4,
+  "indice": 13,
+  "estrago": "semResposta"
+ },
+ "T1FJAVE7": {
+  "cap": 2,
+  "indice": 14,
+  "estrago": null
+ },
+ "T1F9B9P8": {
+  "cap": 4,
+  "indice": 15,
+  "estrago": "duplicar"
+ },
+ "T1G3A2S5": {
+  "cap": 2,
+  "indice": 16,
+  "estrago": null
+ },
+ "T1FTAH36": {
+  "cap": 4,
+  "indice": 17,
+  "estrago": "semResposta"
+ },
+ "T1GN9A63": {
+  "cap": 2,
+  "indice": 18,
+  "estrago": null
+ },
+ "T1GD9OH4": {
+  "cap": 4,
+  "indice": 19,
+  "estrago": "vocabularioRaro"
+ },
+ "T0ISCB1K": {
+  "cap": 2,
+  "indice": 20,
+  "estrago": null
+ },
+ "T0J2BWQJ": {
+  "cap": 4,
+  "indice": 21,
+  "estrago": "vocabularioRaro"
+ },
+ "T0JCBIFI": {
+  "cap": 2,
+  "indice": 22,
+  "estrago": null
+ },
+ "T0JMB44H": {
+  "cap": 4,
+  "indice": 23,
+  "estrago": "duplicar"
+ }
+}

@@ -2,6 +2,35 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 64 · 2026-12-17 · v4.64.0 · BUG-034 (caminho para a validação humana dos avaliadores)
+
+- **O defeito:** os avaliadores (`avaliarQualidade`, `pontuarCapitulo`) foram calibrados só contra estragos sintéticos (AUC fora da amostra). Isso mede se distinguem texto bom de texto estragado, não se concordam com leitores. As notas por volta de 90–95 pareciam validadas sem ser (seção 105: "utilizar avaliações humanas cegas quando disponíveis"; "separar calibração e validação").
+- **O que foi feito:** não há avaliações humanas, e nada aqui as inventa. O que existe é o caminho completo para obtê-las e usá-las:
+  - **protocolo (`PROTOCOLO_HUMANO`, h1):** seis perguntas de 1 a 5 (clareza, prosa, interesse, personagens, diálogos, variedade), cada uma ligada à dimensão automática correspondente, com instruções e mínimos (3 avaliadores, 24 trechos, alfa 0,4);
+  - **pacote cego (`montarPacote`, `tools/avaliacao-humana/gerar-pagina.mjs`):** 24 trechos de 12 obras (dois universos), metade passada por um dos estragos da calibração, embaralhados, com ids anônimos. O gabarito e as notas automáticas ficam em arquivos separados;
+  - **página `docs/avaliacao-humana/avaliar.html`:** autônoma; guarda as notas no navegador e exporta as respostas em JSON;
+  - **análise (`analisarAvaliacoes`, `tools/avaliacao-humana/analisar.mjs`):**
+    - alfa de Krippendorff (intervalar) entre avaliadores;
+    - Spearman entre a média humana e a nota automática, por dimensão, separado em calibração e validação;
+    - intervalo de 95% por bootstrap;
+    - AUC humana contra os estragos (se os leitores percebem o estrago);
+  - **estado honesto (`estadoValidacao`):** "validado" só com amostra mínima, concordância aceitável e correlação positiva fora da amostra (com o intervalo acima de zero). Simulação nunca conta como validação;
+  - **exposição:** `VALIDACAO_CALIBRACAO` agora tem `sintetica` e `humana`; hoje, `humana.estado` é "sem avaliações humanas". A nota de `pontuarCapitulo` carrega `validacaoHumana` com esse estado.
+- **Testes:**
+  - o adversarial do BUG-034 passou a `it`, conferindo o estado e o aviso na nota;
+  - outro teste confere que o pacote e a página não vazam o gabarito;
+  - a estatística é conferida (alfa 1 com concordância perfeita, Spearman 1 com ordem igual);
+  - avaliadores simulados correlacionados dão alfa acima de 0,6 e Spearman acima de 0,6, com intervalo acima de zero; e ficam como "simulação";
+  - avaliadores que chutam dão "concordância insuficiente", e amostra pequena dá "amostra insuficiente".
+- **Para fechar a validação de verdade:**
+  1. pelo menos três pessoas avaliam os 24 trechos na página;
+  2. os JSON exportados vão para `docs/avaliacao-humana/respostas/`;
+  3. rodar `node tools/avaliacao-humana/analisar.mjs`.
+
+  Se o estado vier "avaliador automático discorda dos humanos", a calibração precisa ser refeita com os dados humanos, separando calibração e validação.
+
+**Texto do piloto:** idêntico (hash `3686ada4…`; A/B não se aplica).
+
 ## Incremento 63 · 2026-12-16 · v4.63.0 · BUG-033 (ritmo por arco, com realimentação)
 
 - **O defeito:** `alvoTensao` era uma curva global (0,32 + 0,38 × posição na obra) com ciclo fixo de 4 capítulos. Numa obra de 100 mil capítulos, a tensão subiria uniformemente até o fim (seção 61).

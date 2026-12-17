@@ -1,0 +1,2 @@
+// gerado por tools/avaliacao-humana/analisar.mjs — não editar à mão
+export const VALIDACAO_HUMANA = {"protocolo":"h1","estado":"sem avaliações humanas","avaliadores":0,"itens":0,"respostas":0,"nota":"As notas do motor foram calibradas só contra estragos sintéticos; nenhuma foi validada por leitores. Para validar: node tools/avaliacao-humana/gerar-pagina.mjs, avaliar às cegas, e node tools/avaliacao-humana/analisar.mjs."};

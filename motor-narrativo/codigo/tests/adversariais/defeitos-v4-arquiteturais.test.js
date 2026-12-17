@@ -145,7 +145,39 @@ describe('defeitos arquiteturais v4.0', () => {
     expect(Object.keys(o.narrativa.metodos).some((m) => /ritmo/.test(m))).toBe(true);
     const ant = M.escreverObra({ capitulos: 12, semente: 'rt33', palavras: 900, leve: true, experimento: { ritmoAntigo: true } }); expect(ant.narrativa.ritmo[11].alvo).toBeCloseTo(M.alvoTensaoAntigo(12, 12), 3);
   }, 300000);
-  it.fails('BUG-034 avaliação com humanos na calibração', () => { expect(M.VALIDACAO_CALIBRACAO?.humana).toBeDefined(); });
+  it('BUG-034 avaliação com humanos na calibração', () => {
+    expect(M.VALIDACAO_CALIBRACAO?.humana).toBeDefined();
+    // v4.64: sem respostas humanas, o estado diz isso, e a nota do motor carrega o aviso
+    expect(M.VALIDACAO_CALIBRACAO.humana.estado).toBe(M.VALIDACAO_HUMANA.respostas ? M.VALIDACAO_HUMANA.estado : 'sem avaliações humanas');
+    const o = M.escreverObra({ capitulos: 1, semente: 'h34', palavras: 800 }); expect(M.pontuarCapitulo(o.capitulos[0], { pesos: M.PESOS_INICIAIS }).validacaoHumana).toBe(M.VALIDACAO_HUMANA.estado);
+  });
+  it('BUG-034 o pacote é cego e a análise só declara validação com dados humanos suficientes', async () => {
+    const { readFileSync } = await import('node:fs');
+    let a = 5; const rnd = () => { a = (a * 16807) % 2147483647; return a / 2147483647; };
+    // pacote: ids anônimos, metade estragada, gabarito separado, nada do gabarito no que o avaliador vê
+    const caps = []; for (const s of ['p1', 'p2', 'p3']) caps.push(...M.escreverObra({ capitulos: 4, semente: s, palavras: 900 }).capitulos);
+    const { ESTRAGOS } = await import('../../engine/src/pontuacao.js');
+    const pac = M.montarPacote(caps, { estragos: ESTRAGOS, rnd, semente: 'teste' });
+    expect(pac.itens.length).toBe(caps.length); expect(Object.values(pac.gabarito).filter((g) => g.estrago).length).toBe(Math.floor(caps.length / 2));
+    expect(pac.itens.every((x) => /^T[0-9A-Z]{7}$/.test(x.id) && !('estrago' in x))).toBe(true);
+    const html = readFileSync(new URL('../../docs/avaliacao-humana/avaliar.html', import.meta.url), 'utf8');
+    for (const nome of Object.keys(ESTRAGOS)) expect(html).not.toContain(nome); expect(html).not.toContain('gabarito');
+    // estatística: alfa = 1 com concordância perfeita; Spearman = 1 em ordem igual
+    expect(M.alfaKrippendorff({ a: [1, 1], b: [3, 3], c: [5, 5] })).toBeCloseTo(1, 6); expect(M.spearman([1, 2, 3, 4], [10, 20, 30, 40])).toBeCloseTo(1, 6);
+    // avaliadores SIMULADOS (só para conferir a matemática): a "qualidade verdadeira" de cada item é a nota automática mais ruído
+    const itens = Array.from({ length: 30 }, (_, i) => 'T' + String(i).padStart(7, '0')); const auto = {}, gab = {};
+    for (const [i, k] of itens.entries()) { const q = 40 + 50 * rnd(); auto[k] = Object.fromEntries(M.PROTOCOLO_HUMANO.dimensoes.map((d) => [d.automatica, q])); gab[k] = { estrago: i % 2 ? 'x' : null }; }
+    const nota = (q) => Math.max(1, Math.min(5, Math.round(1 + (q - 40) / 12.5 + (rnd() - 0.5))));
+    const sim = []; for (const av of ['s1', 's2', 's3', 's4']) for (const k of itens) sim.push({ avaliador: av, item: k, notas: Object.fromEntries(M.PROTOCOLO_HUMANO.dimensoes.map((d) => [d.id, nota(auto[k][d.automatica])])) });
+    const r = M.analisarAvaliacoes(sim, { gabarito: gab, automatico: auto, rnd, simuladas: true });
+    expect(r.estado).toBe('simulação (não é validação humana)'); // simulado nunca vira validação
+    for (const d of Object.values(r.porDimensao)) { expect(d.alfa).toBeGreaterThan(0.6); expect(d.spearmanValidacao).toBeGreaterThan(0.6); expect(d.intervaloValidacao[0]).toBeGreaterThan(0); }
+    // as mesmas contas, tratadas como reais, passam no critério; avaliadores que chutam, não
+    expect(M.estadoValidacao({ ...r, simuladas: false })).toBe('validado');
+    const chute = sim.map((x) => ({ ...x, notas: Object.fromEntries(Object.keys(x.notas).map((d) => [d, 1 + Math.floor(rnd() * 5)])) }));
+    expect(M.analisarAvaliacoes(chute, { gabarito: gab, automatico: auto, rnd }).estado).toBe('concordância insuficiente entre avaliadores');
+    expect(M.analisarAvaliacoes(sim.slice(0, 20), { gabarito: gab, automatico: auto, rnd }).estado).toBe('amostra insuficiente');
+  }, 120000);
   it.fails('BUG-035 maioria das ações sai da gramática composicional', () => { const fs = obra.capitulos.flatMap((c) => c.frases).filter((f) => f.tipo === 'acao'); expect(fs.filter((f) => f.sintaxe).length / fs.length).toBeGreaterThan(0.5); });
   it('BUG-036 maioria das frases nasce de um evento', () => { const fs = obra.capitulos.flatMap((c) => c.frases).filter((f) => f.tipo !== 'quebra'); expect(fs.filter((f) => f.ev).length / fs.length).toBeGreaterThan(0.5); });
 });
