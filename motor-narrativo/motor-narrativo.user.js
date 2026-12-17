@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      4.64.0
+// @version      4.65.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -19,6 +19,142 @@
 // ==/UserScript==
 
 (() => {
+  // engine/src/morfologia.js
+  var SUF = {
+    ar: { presente: "o as a amos ais am", perfeito: "ei aste ou amos astes aram", imperfeito: "ava avas ava ávamos áveis avam" },
+    er: { presente: "o es e emos eis em", perfeito: "i este eu emos estes eram", imperfeito: "ia ias ia íamos íeis iam" },
+    ir: { presente: "o es e imos is em", perfeito: "i iste iu imos istes iram", imperfeito: "ia ias ia íamos íeis iam" }
+  };
+  var IRR = {
+    ser: { presente: "sou és é somos sois são", perfeito: "fui foste foi fomos fostes foram", imperfeito: "era eras era éramos éreis eram", subjPres: "seja sejas seja sejamos sejais sejam", part: "sido", ger: "sendo", imper: "- sê seja sejamos sede sejam" },
+    estar: { presente: "estou estás está estamos estais estão", perfeito: "estive estiveste esteve estivemos estivestes estiveram", subjPres: "esteja estejas esteja estejamos estejais estejam" },
+    ter: { presente: "tenho tens tem temos tendes têm", perfeito: "tive tiveste teve tivemos tivestes tiveram", imperfeito: "tinha tinhas tinha tínhamos tínheis tinham" },
+    haver: { presente: "hei hás há havemos haveis hão", perfeito: "houve houveste houve houvemos houvestes houveram", subjPres: "haja hajas haja hajamos hajais hajam" },
+    ir: { presente: "vou vais vai vamos ides vão", perfeito: "fui foste foi fomos fostes foram", subjPres: "vá vás vá vamos vades vão", imper: "- vai vá vamos ide vão" },
+    vir: { presente: "venho vens vem vimos vindes vêm", perfeito: "vim vieste veio viemos viestes vieram", imperfeito: "vinha vinhas vinha vínhamos vínheis vinham", part: "vindo", ger: "vindo" },
+    fazer: { presente: "faço fazes faz fazemos fazeis fazem", perfeito: "fiz fizeste fez fizemos fizestes fizeram", fut: "far", part: "feito" },
+    dizer: { presente: "digo dizes diz dizemos dizeis dizem", perfeito: "disse disseste disse dissemos dissestes disseram", fut: "dir", part: "dito" },
+    trazer: { presente: "trago trazes traz trazemos trazeis trazem", perfeito: "trouxe trouxeste trouxe trouxemos trouxestes trouxeram", fut: "trar" },
+    poder: { presente: "posso podes pode podemos podeis podem", perfeito: "pude pudeste pôde pudemos pudestes puderam" },
+    querer: { presente: "quero queres quer queremos quereis querem", perfeito: "quis quiseste quis quisemos quisestes quiseram", subjPres: "queira queiras queira queiramos queirais queiram" },
+    saber: { presente: "sei sabes sabe sabemos sabeis sabem", perfeito: "soube soubeste soube soubemos soubestes souberam", subjPres: "saiba saibas saiba saibamos saibais saibam" },
+    caber: { presente: "caibo cabes cabe cabemos cabeis cabem", perfeito: "coube coubeste coube coubemos coubestes couberam" },
+    "pôr": { presente: "ponho pões põe pomos pondes põem", perfeito: "pus puseste pôs pusemos pusestes puseram", imperfeito: "punha punhas punha púnhamos púnheis punham", part: "posto", ger: "pondo", fut: "por" },
+    ver: { presente: "vejo vês vê vemos vedes veem", perfeito: "vi viste viu vimos vistes viram", part: "visto" },
+    dar: { presente: "dou dás dá damos dais dão", perfeito: "dei deste deu demos destes deram", subjPres: "dê dês dê demos deis deem" },
+    ler: { presente: "leio lês lê lemos ledes leem", perfeito: "li leste leu lemos lestes leram" },
+    crer: { presente: "creio crês crê cremos credes creem", perfeito: "cri creste creu cremos crestes creram" },
+    rir: { presente: "rio ris ri rimos rides riem", perfeito: "ri riste riu rimos ristes riram" },
+    sorrir: { presente: "sorrio sorris sorri sorrimos sorrides sorriem", perfeito: "sorri sorriste sorriu sorrimos sorristes sorriram" },
+    sair: { presente: "saio sais sai saímos saís saem", perfeito: "saí saíste saiu saímos saístes saíram", imperfeito: "saía saías saía saíamos saíeis saíam", part: "saído" },
+    cair: { presente: "caio cais cai caímos caís caem", perfeito: "caí caíste caiu caímos caístes caíram", imperfeito: "caía caías caía caíamos caíeis caíam", part: "caído" },
+    trair: { presente: "traio trais trai traímos traís traem", perfeito: "traí traíste traiu traímos traístes traíram", imperfeito: "traía traías traía traíamos traíeis traíam", part: "traído" },
+    ouvir: { presente: "ouço ouves ouve ouvimos ouvis ouvem" },
+    pedir: { presente: "peço pedes pede pedimos pedis pedem" },
+    medir: { presente: "meço medes mede medimos medis medem" },
+    perder: { presente: "perco perdes perde perdemos perdeis perdem" },
+    valer: { presente: "valho vales vale valemos valeis valem" },
+    dormir: { presente: "durmo dormes dorme dormimos dormis dormem" },
+    sentir: { presente: "sinto sentes sente sentimos sentis sentem" },
+    mentir: { presente: "minto mentes mente mentimos mentis mentem" },
+    seguir: { presente: "sigo segues segue seguimos seguis seguem" },
+    conseguir: { presente: "consigo consegues consegue conseguimos conseguis conseguem" },
+    vestir: { presente: "visto vestes veste vestimos vestis vestem" },
+    servir: { presente: "sirvo serves serve servimos servis servem" },
+    preferir: { presente: "prefiro preferes prefere preferimos preferis preferem" },
+    repetir: { presente: "repito repetes repete repetimos repetis repetem" },
+    subir: { presente: "subo sobes sobe subimos subis sobem" },
+    fugir: { presente: "fujo foges foge fugimos fugis fogem" },
+    cobrir: { presente: "cubro cobres cobre cobrimos cobris cobrem", part: "coberto" },
+    abrir: { part: "aberto" },
+    escrever: { part: "escrito" },
+    morrer: { part: "morto" },
+    ganhar: { part: "ganho" },
+    gastar: { part: "gasto" },
+    pagar: { part: "pago" },
+    aceitar: { part: "aceito" },
+    entregar: { part: "entregue" },
+    prender: { part: "preso" },
+    acender: { part: "aceso" },
+    matar: { part: "morto" },
+    odiar: { presente: "odeio odeias odeia odiamos odiais odeiam" },
+    passear: { presente: "passeio passeias passeia passeamos passeais passeiam" },
+    construir: { presente: "construo constróis constrói construímos construís constroem" },
+    destruir: { presente: "destruo destróis destrói destruímos destruís destroem" },
+    "atribuir": { presente: "atribuo atribuis atribui atribuímos atribuís atribuem", perfeito: "atribuí atribuíste atribuiu atribuímos atribuístes atribuíram" }
+  };
+  var PREFIXADOS = [["ter", ["manter", "deter", "conter", "obter", "reter", "entreter", "abster"]], ["pôr", ["propor", "compor", "dispor", "expor", "impor", "opor", "repor", "supor"]], ["ver", ["prever", "rever"]], ["fazer", ["desfazer", "refazer", "satisfazer"]], ["vir", ["convir", "intervir", "provir"]], ["dizer", ["contradizer", "desdizer"]]];
+  for (const [base, ds] of PREFIXADOS) for (const d of ds) {
+    const pre = d.slice(0, d.length - (base === "pôr" ? 3 : base.length));
+    IRR[d] = Object.fromEntries(Object.entries(IRR[base]).map(([k, v]) => [k, v.split(" ").map((w) => pre + w).join(" ")]));
+    if (base === "ter" || base === "vir") IRR[d].presente = IRR[d].presente.split(" ").map((w, i) => i === 1 ? w.replace(/ens$/, "éns") : i === 2 ? w.replace(/em$/, "ém") : w).join(" ");
+  }
+  var tipoConj = (lema) => lema === "pôr" || /por$/.test(lema) && IRR[lema] ? "er" : lema.slice(-2);
+  var raiz = (lema) => lema.slice(0, -2);
+  function grafia(r, suf, conj) {
+    if (conj === "ar" && /^[eé]/.test(suf)) return r.replace(/c$/, "qu").replace(/g$/, "gu").replace(/ç$/, "c");
+    if (conj !== "ar" && /^[oaá]/.test(suf)) return r.replace(/gu$/, "g").replace(/c$/, "ç").replace(/g$/, "j");
+    return r;
+  }
+  var seis = (s) => s.split(" ");
+  function formaSimples(lema, tempo, p) {
+    const irr = IRR[lema];
+    const conj = tipoConj(lema);
+    if (!irr && !SUF[conj]) return null;
+    const r = raiz(lema === "pôr" ? "por" : lema);
+    const futBase = irr?.fut || (lema === "pôr" ? "por" : lema);
+    if (tempo === "infinitivo") return lema;
+    if (tempo === "gerúndio") return irr?.ger || (lema === "pôr" ? "pondo" : r + { ar: "ando", er: "endo", ir: "indo" }[conj]);
+    if (tempo === "particípio") return irr?.part || r + (conj === "ar" ? "ado" : "ido");
+    if (["presente", "perfeito", "imperfeito"].includes(tempo)) {
+      if (irr?.[tempo]) return seis(irr[tempo])[p];
+      const s = seis(SUF[conj][tempo])[p];
+      return grafia(r, s, conj) + s;
+    }
+    if (tempo === "futuro" || tempo === "futuro do pretérito") {
+      return futBase + (tempo === "futuro" ? seis("ei ás á emos eis ão") : seis("ia ias ia íamos íeis iam"))[p];
+    }
+    if (tempo === "subjuntivo presente") {
+      if (irr?.subjPres) return seis(irr.subjPres)[p];
+      const eu = formaSimples(lema, "presente", 0);
+      if (!eu) return null;
+      const st = eu.replace(/o$/, "");
+      const s = seis(conj === "ar" ? "e es e emos eis em" : "a as a amos ais am")[p];
+      return (conj === "ar" ? grafia(st, s, conj) : st) + s;
+    }
+    if (["subjuntivo imperfeito", "subjuntivo futuro", "mais-que-perfeito"].includes(tempo)) {
+      const eles = formaSimples(lema, "perfeito", 5);
+      if (!eles) return null;
+      const st = eles.replace(/ram$/, "");
+      const forte = !!IRR[lema]?.perfeito;
+      const acento = (s0) => s0.replace(/a$/, "á").replace(/e$/, forte ? "é" : "ê").replace(/i$/, "í").replace(/o$/, "ô");
+      if (tempo === "subjuntivo imperfeito") return (p === 3 || p === 4 ? acento(st) : st) + seis("sse sses sse ssemos sseis ssem")[p];
+      if (tempo === "subjuntivo futuro") return st + seis("r res r rmos rdes rem")[p];
+      return (p === 3 || p === 4 ? acento(st) : st) + seis("ra ras ra ramos reis ram")[p];
+    }
+    if (tempo === "imperativo") {
+      if (irr?.imper) return seis(irr.imper)[p];
+      if (p === 1) return formaSimples(lema, "presente", 1).replace(/s$/, "");
+      if (p === 4) return lema.replace(/r$/, "i");
+      return formaSimples(lema, "subjuntivo presente", p);
+    }
+    if (tempo === "infinitivo pessoal") return lema + ["", "es", "", "mos", "des", "em"][p];
+    return null;
+  }
+  var INDICE = null;
+  function indexar(lema) {
+    INDICE || (INDICE = /* @__PURE__ */ new Map());
+    for (const t of ["presente", "perfeito", "imperfeito", "mais-que-perfeito", "futuro do pretérito", "subjuntivo presente", "subjuntivo imperfeito", "gerúndio", "particípio"]) {
+      const ps = ["gerúndio", "particípio"].includes(t) ? [null] : [2, 5, 0, 3, 1];
+      for (const p of ps) {
+        const f = formaSimples(lema, t, p ?? 2);
+        if (f && !INDICE.has(f)) INDICE.set(f, { lema, tempo: t, pessoa: p });
+      }
+    }
+    if (!INDICE.has(lema)) INDICE.set(lema, { lema, tempo: "infinitivo", pessoa: null });
+  }
+  for (const l of Object.keys(IRR)) indexar(l);
+
   // engine/src/seres.js
   var CLASSES = {
     entidade: {
@@ -600,8 +736,8 @@ pousar|pardal libélula corvo vespa
     [/(?<![\p{L}])(já não havia como|tornou-se impossível|ficou impossível)(?![\p{L}])/u, "impossível"],
     [/(?<![\p{L}])(fez o que .{1,30} queria|chegou antes)(?![\p{L}])/u, "cumprido por outro"]
   ];
-  var raiz = (w) => w.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").slice(0, 5);
-  var chaves = (t) => [...new Set((t.toLowerCase().match(/\p{L}+/gu) || []).filter((w) => w.length > 3 && !VAZIAS2.has(w)).map(raiz))];
+  var raiz2 = (w) => w.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").slice(0, 5);
+  var chaves = (t) => [...new Set((t.toLowerCase().match(/\p{L}+/gu) || []).filter((w) => w.length > 3 && !VAZIAS2.has(w)).map(raiz2))];
   function analisarIntencoes(texto, nomes = []) {
     const fs = frasesDe(texto);
     const nomesRe = nomes.length ? new RegExp(`(?<![\\p{L}])(${nomes.map((n2) => n2.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![\\p{L}])`, "u") : /(?<=\s|^)(\p{Lu}\p{Ll}{2,})(?![\p{L}])/u;
@@ -852,7 +988,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.64.0";
+  var VERSAO = "4.65.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -1369,7 +1505,7 @@ pousar|pardal libélula corvo vespa
   líder chefe herói heroína vilão vilã inimigo inimiga aliado aliada sobrevivente prisioneiro prisioneira
   pescador pescadora fazendeiro fazendeira ferreiro motorista piloto marinheiro pirata mensageiro espião espiã`;
   var COLETIVOS = "multidão povo soldados guardas aldeões moradores alunos estudantes pessoas homens mulheres crianças inimigos aliados feiticeiros bruxos monges sacerdotes piratas bandidos cavaleiros guerreiros espectadores clientes passageiros";
-  function plural(p) {
+  function plural2(p) {
     if (/ão$/.test(p)) return [p.replace(/ão$/, "ões"), p.replace(/ão$/, "ães"), p.replace(/ão$/, "ãos")];
     if (/[aeiouáéíóúâêô]$/.test(p)) return [p + "s"];
     if (/m$/.test(p)) return [p.replace(/m$/, "ns")];
@@ -2189,7 +2325,7 @@ pousar|pardal libélula corvo vespa
     if (/(ada|ados|adas|ida|idos|idas)$/.test(f)) return { tempo: "particípio", pessoa: null };
     return null;
   }
-  function conjugar(lema, tempo, i = 2) {
+  function conjugar2(lema, tempo, i = 2) {
     const m = String(lema).match(/^(.*)(ar|er|ir)$/);
     if (IRREGULARES[lema]) {
       const lista6 = IRREGULARES[lema].split(" ");
@@ -2394,7 +2530,7 @@ pousar|pardal libélula corvo vespa
       if (a.traços.tempo === "infinitivo") return novoLema;
       const tp = tempoEPessoa(formaOriginal, a.lema);
       if (!tp) return null;
-      return conjugar(novoLema, tp.tempo, tp.i ?? 2);
+      return conjugar2(novoLema, tp.tempo, tp.i ?? 2);
     }
     let w = novoLema;
     if (a.traços && a.traços.genero === "feminino" && /o$/.test(w)) w = w.replace(/o$/, "a");
@@ -3487,11 +3623,11 @@ pousar|pardal libélula corvo vespa
       for (const [sub2, s] of Object.entries(c.subtipos)) {
         for (const p of lista2(s.p)) {
           if (p.includes("_")) continue;
-          for (const f of [p, ...plural(p)]) if (!subst.has(f)) subst.set(f, `${cat}.${sub2}`);
+          for (const f of [p, ...plural2(p)]) if (!subst.has(f)) subst.set(f, `${cat}.${sub2}`);
         }
       }
     }
-    for (const p of lista2(PESSOAS_COMUNS)) for (const f of [p, ...plural(p)]) if (!subst.has(f)) subst.set(f, "personagem.sem_nome");
+    for (const p of lista2(PESSOAS_COMUNS)) for (const f of [p, ...plural2(p)]) if (!subst.has(f)) subst.set(f, "personagem.sem_nome");
     for (const p of lista2(COLETIVOS)) if (!subst.has(p)) subst.set(p, "personagem.coletivo");
     IDX = { fech, adv, verbo, adj, subst };
     return IDX;
@@ -3602,7 +3738,7 @@ pousar|pardal libélula corvo vespa
             if (!multi.has(toks[0])) multi.set(toks[0], []);
             multi.get(toks[0]).push({ toks, cat, sub: sub2, lema: toks.join(" ") });
           } else {
-            for (const f of [p, ...plural(p)]) if (!um.has(f)) um.set(f, { cat, sub: sub2, lema: p });
+            for (const f of [p, ...plural2(p)]) if (!um.has(f)) um.set(f, { cat, sub: sub2, lema: p });
           }
         }
       }
@@ -3610,7 +3746,7 @@ pousar|pardal libélula corvo vespa
     const pessoas = /* @__PURE__ */ new Set();
     for (const p of lista3(PESSOAS_COMUNS)) {
       pessoas.add(p);
-      for (const f of plural(p)) pessoas.add(f);
+      for (const f of plural2(p)) pessoas.add(f);
     }
     const coletivos = new Set(lista3(COLETIVOS));
     IDX2 = { um, multi, pessoas, coletivos };
@@ -4488,7 +4624,7 @@ pousar|pardal libélula corvo vespa
     }
     return out;
   }
-  var PRON = { ele: "m", ela: "f", eles: "m", elas: "f" };
+  var PRON2 = { ele: "m", ela: "f", eles: "m", elas: "f" };
   function extrairEventos(frases, ident, mundo, narrador) {
     const I = indice4();
     const eventos = [];
@@ -4564,15 +4700,15 @@ pousar|pardal libélula corvo vespa
           const antMen = texto.slice(Math.max(0, ultimaAntes.a - 6), ultimaAntes.a).toLowerCase();
           if (!/\b(para|pra|com|de|a|ao|contra|sobre|sem)\s*$/.test(antMen) || antesDoVerbo.length === 1) agente = ultimaAntes.nome;
         }
-        const pronAntes = toks.slice(0, k).reverse().find((x) => PRON[x.w] || x.w === "eu" || x.w === "nós");
+        const pronAntes = toks.slice(0, k).reverse().find((x) => PRON2[x.w] || x.w === "eu" || x.w === "nós");
         if (pronAntes && (!ultimaAntes || pronAntes.ini > ultimaAntes.a)) {
           if (pronAntes.w === "eu" || pronAntes.w === "nós") agente = narrador.pessoa === 1 ? "narrador" : agente;
-          else agente = ultimoPorGenero[PRON[pronAntes.w]] || (ultimoNomeado && (!genero.get(ultimoNomeado) || genero.get(ultimoNomeado) === PRON[pronAntes.w]) ? ultimoNomeado : agente);
+          else agente = ultimoPorGenero[PRON2[pronAntes.w]] || (ultimoNomeado && (!genero.get(ultimoNomeado) || genero.get(ultimoNomeado) === PRON2[pronAntes.w]) ? ultimoNomeado : agente);
         }
         const semSujeito = !antesDoVerbo.length && !pronAntes;
         if (narrador.pessoa === 1 && semSujeito && (/(ei|amos|emos|imos)$/.test(b) || /o$/.test(b) && !tempo && b.length > 3 || /i$/.test(b) && tempo === "perfeito")) agente = "narrador";
         const indef = toks.slice(Math.max(0, k - 2), k).reverse().find((x) => /^(todos|todas|alguém|ambos|ambas|eles|elas)$/.test(x.w));
-        if (indef && !(pronAntes && pronAntes.ini > indef.ini) && !(ultimaAntes && ultimaAntes.a > indef.ini)) agente = PRON[indef.w] ? agente || indef.w : indef.w;
+        if (indef && !(pronAntes && pronAntes.ini > indef.ini) && !(ultimaAntes && ultimaAntes.a > indef.ini)) agente = PRON2[indef.w] ? agente || indef.w : indef.w;
         if (ninguem) agente = null;
         else if (!agente && hit.chave.startsWith("mundo.")) agente = null;
         else if (!agente) agente = ultimoAgente;
@@ -5930,7 +6066,7 @@ N11.extincao 0.5: sumir desaparecer
       for (const v0 of m[3].trim().split(/\s+/)) {
         const v = v0.replace(/-se$/, "");
         for (const [tempo, p] of [["perfeito", 2], ["imperfeito", 2], ["presente", 2]]) {
-          const f = conjugar(v, tempo, p);
+          const f = conjugar2(v, tempo, p);
           if (!f) continue;
           const nomes = [rnd.escolher(BANCO.nomes), rnd.escolher(BANCO.nomes)];
           itens.push({ texto: `${nomes[0]} ${f} ${rnd() < 0.5 ? nomes[1] : "o " + rnd.escolher(BANCO.objetos)}.`, chave: `${m[1]}.${m[2]}`, mascarar: nomes });
@@ -6196,7 +6332,7 @@ N11.extincao 0.5: sumir desaparecer
   var cap = (s) => s ? s[0].toUpperCase() + s.slice(1) : s;
   var MASC_A = /^(dia|mapa|planeta|poeta|cometa|problema|tema|sistema|programa|clima|drama|idioma|fantasma|profeta|pirata|atleta|guia|monarca|patriarca|samurai)$/;
   var femHeur = (w) => /(a|ção|dade|gem|ez)$/.test(w) && !MASC_A.test(w);
-  var participio = (lema) => PARTICIPIOS[lema] || conjugar(lema, "particípio") || lema.replace(/ar$/, "ado").replace(/[ei]r$/, "ido");
+  var participio = (lema) => PARTICIPIOS[lema] || conjugar2(lema, "particípio") || lema.replace(/ar$/, "ado").replace(/[ei]r$/, "ido");
   var generoGuess = (nome) => {
     const w = String(nome || "").replace(/^(o|a|os|as|um|uma)\s+/i, "").split(/\s+/)[0].toLowerCase();
     if (/^(a|as|uma)\s/i.test(nome)) return "f";
@@ -6278,7 +6414,7 @@ N11.extincao 0.5: sumir desaparecer
       const lemas = lemasDe(tk.t);
       if (!lemas.length) continue;
       let tempo = tempoDe(tk.t);
-      if (!tempo && /(ia|iam)$/.test(tk.t.toLowerCase()) && lemas.some((l) => /[ei]r$/.test(l) && [conjugar(l, "imperfeito", 2), conjugar(l, "imperfeito", 5)].includes(tk.t.toLowerCase()))) tempo = "imperfeito";
+      if (!tempo && /(ia|iam)$/.test(tk.t.toLowerCase()) && lemas.some((l) => /[ei]r$/.test(l) && [conjugar2(l, "imperfeito", 2), conjugar2(l, "imperfeito", 5)].includes(tk.t.toLowerCase()))) tempo = "imperfeito";
       const emFala = tk.ini < fimFala;
       const antes = toks.slice(Math.max(0, k - 2), k).map((x) => x.t.toLowerCase());
       const negado = antes.some((x) => NEG2.has(x));
@@ -8938,142 +9074,6 @@ N11.extincao 0.5: sumir desaparecer
     ["coisa", PAL("o que|que coisa|qual|quais")]
   ];
   var SIM_NAO = PAL("você|tu|vocês|ele|ela|isso|já|ainda|vai|foi|é|está|tem|sabe|viu|ouviu|quer|pode");
-
-  // engine/src/morfologia.js
-  var SUF = {
-    ar: { presente: "o as a amos ais am", perfeito: "ei aste ou amos astes aram", imperfeito: "ava avas ava ávamos áveis avam" },
-    er: { presente: "o es e emos eis em", perfeito: "i este eu emos estes eram", imperfeito: "ia ias ia íamos íeis iam" },
-    ir: { presente: "o es e imos is em", perfeito: "i iste iu imos istes iram", imperfeito: "ia ias ia íamos íeis iam" }
-  };
-  var IRR = {
-    ser: { presente: "sou és é somos sois são", perfeito: "fui foste foi fomos fostes foram", imperfeito: "era eras era éramos éreis eram", subjPres: "seja sejas seja sejamos sejais sejam", part: "sido", ger: "sendo", imper: "- sê seja sejamos sede sejam" },
-    estar: { presente: "estou estás está estamos estais estão", perfeito: "estive estiveste esteve estivemos estivestes estiveram", subjPres: "esteja estejas esteja estejamos estejais estejam" },
-    ter: { presente: "tenho tens tem temos tendes têm", perfeito: "tive tiveste teve tivemos tivestes tiveram", imperfeito: "tinha tinhas tinha tínhamos tínheis tinham" },
-    haver: { presente: "hei hás há havemos haveis hão", perfeito: "houve houveste houve houvemos houvestes houveram", subjPres: "haja hajas haja hajamos hajais hajam" },
-    ir: { presente: "vou vais vai vamos ides vão", perfeito: "fui foste foi fomos fostes foram", subjPres: "vá vás vá vamos vades vão", imper: "- vai vá vamos ide vão" },
-    vir: { presente: "venho vens vem vimos vindes vêm", perfeito: "vim vieste veio viemos viestes vieram", imperfeito: "vinha vinhas vinha vínhamos vínheis vinham", part: "vindo", ger: "vindo" },
-    fazer: { presente: "faço fazes faz fazemos fazeis fazem", perfeito: "fiz fizeste fez fizemos fizestes fizeram", fut: "far", part: "feito" },
-    dizer: { presente: "digo dizes diz dizemos dizeis dizem", perfeito: "disse disseste disse dissemos dissestes disseram", fut: "dir", part: "dito" },
-    trazer: { presente: "trago trazes traz trazemos trazeis trazem", perfeito: "trouxe trouxeste trouxe trouxemos trouxestes trouxeram", fut: "trar" },
-    poder: { presente: "posso podes pode podemos podeis podem", perfeito: "pude pudeste pôde pudemos pudestes puderam" },
-    querer: { presente: "quero queres quer queremos quereis querem", perfeito: "quis quiseste quis quisemos quisestes quiseram", subjPres: "queira queiras queira queiramos queirais queiram" },
-    saber: { presente: "sei sabes sabe sabemos sabeis sabem", perfeito: "soube soubeste soube soubemos soubestes souberam", subjPres: "saiba saibas saiba saibamos saibais saibam" },
-    caber: { presente: "caibo cabes cabe cabemos cabeis cabem", perfeito: "coube coubeste coube coubemos coubestes couberam" },
-    "pôr": { presente: "ponho pões põe pomos pondes põem", perfeito: "pus puseste pôs pusemos pusestes puseram", imperfeito: "punha punhas punha púnhamos púnheis punham", part: "posto", ger: "pondo", fut: "por" },
-    ver: { presente: "vejo vês vê vemos vedes veem", perfeito: "vi viste viu vimos vistes viram", part: "visto" },
-    dar: { presente: "dou dás dá damos dais dão", perfeito: "dei deste deu demos destes deram", subjPres: "dê dês dê demos deis deem" },
-    ler: { presente: "leio lês lê lemos ledes leem", perfeito: "li leste leu lemos lestes leram" },
-    crer: { presente: "creio crês crê cremos credes creem", perfeito: "cri creste creu cremos crestes creram" },
-    rir: { presente: "rio ris ri rimos rides riem", perfeito: "ri riste riu rimos ristes riram" },
-    sorrir: { presente: "sorrio sorris sorri sorrimos sorrides sorriem", perfeito: "sorri sorriste sorriu sorrimos sorristes sorriram" },
-    sair: { presente: "saio sais sai saímos saís saem", perfeito: "saí saíste saiu saímos saístes saíram", imperfeito: "saía saías saía saíamos saíeis saíam", part: "saído" },
-    cair: { presente: "caio cais cai caímos caís caem", perfeito: "caí caíste caiu caímos caístes caíram", imperfeito: "caía caías caía caíamos caíeis caíam", part: "caído" },
-    trair: { presente: "traio trais trai traímos traís traem", perfeito: "traí traíste traiu traímos traístes traíram", imperfeito: "traía traías traía traíamos traíeis traíam", part: "traído" },
-    ouvir: { presente: "ouço ouves ouve ouvimos ouvis ouvem" },
-    pedir: { presente: "peço pedes pede pedimos pedis pedem" },
-    medir: { presente: "meço medes mede medimos medis medem" },
-    perder: { presente: "perco perdes perde perdemos perdeis perdem" },
-    valer: { presente: "valho vales vale valemos valeis valem" },
-    dormir: { presente: "durmo dormes dorme dormimos dormis dormem" },
-    sentir: { presente: "sinto sentes sente sentimos sentis sentem" },
-    mentir: { presente: "minto mentes mente mentimos mentis mentem" },
-    seguir: { presente: "sigo segues segue seguimos seguis seguem" },
-    conseguir: { presente: "consigo consegues consegue conseguimos conseguis conseguem" },
-    vestir: { presente: "visto vestes veste vestimos vestis vestem" },
-    servir: { presente: "sirvo serves serve servimos servis servem" },
-    preferir: { presente: "prefiro preferes prefere preferimos preferis preferem" },
-    repetir: { presente: "repito repetes repete repetimos repetis repetem" },
-    subir: { presente: "subo sobes sobe subimos subis sobem" },
-    fugir: { presente: "fujo foges foge fugimos fugis fogem" },
-    cobrir: { presente: "cubro cobres cobre cobrimos cobris cobrem", part: "coberto" },
-    abrir: { part: "aberto" },
-    escrever: { part: "escrito" },
-    morrer: { part: "morto" },
-    ganhar: { part: "ganho" },
-    gastar: { part: "gasto" },
-    pagar: { part: "pago" },
-    aceitar: { part: "aceito" },
-    entregar: { part: "entregue" },
-    prender: { part: "preso" },
-    acender: { part: "aceso" },
-    matar: { part: "morto" },
-    odiar: { presente: "odeio odeias odeia odiamos odiais odeiam" },
-    passear: { presente: "passeio passeias passeia passeamos passeais passeiam" },
-    construir: { presente: "construo constróis constrói construímos construís constroem" },
-    destruir: { presente: "destruo destróis destrói destruímos destruís destroem" },
-    "atribuir": { presente: "atribuo atribuis atribui atribuímos atribuís atribuem", perfeito: "atribuí atribuíste atribuiu atribuímos atribuístes atribuíram" }
-  };
-  var PREFIXADOS = [["ter", ["manter", "deter", "conter", "obter", "reter", "entreter", "abster"]], ["pôr", ["propor", "compor", "dispor", "expor", "impor", "opor", "repor", "supor"]], ["ver", ["prever", "rever"]], ["fazer", ["desfazer", "refazer", "satisfazer"]], ["vir", ["convir", "intervir", "provir"]], ["dizer", ["contradizer", "desdizer"]]];
-  for (const [base, ds] of PREFIXADOS) for (const d of ds) {
-    const pre = d.slice(0, d.length - (base === "pôr" ? 3 : base.length));
-    IRR[d] = Object.fromEntries(Object.entries(IRR[base]).map(([k, v]) => [k, v.split(" ").map((w) => pre + w).join(" ")]));
-    if (base === "ter" || base === "vir") IRR[d].presente = IRR[d].presente.split(" ").map((w, i) => i === 1 ? w.replace(/ens$/, "éns") : i === 2 ? w.replace(/em$/, "ém") : w).join(" ");
-  }
-  var tipoConj = (lema) => lema === "pôr" || /por$/.test(lema) && IRR[lema] ? "er" : lema.slice(-2);
-  var raiz2 = (lema) => lema.slice(0, -2);
-  function grafia(r, suf, conj) {
-    if (conj === "ar" && /^[eé]/.test(suf)) return r.replace(/c$/, "qu").replace(/g$/, "gu").replace(/ç$/, "c");
-    if (conj !== "ar" && /^[oaá]/.test(suf)) return r.replace(/gu$/, "g").replace(/c$/, "ç").replace(/g$/, "j");
-    return r;
-  }
-  var seis = (s) => s.split(" ");
-  function formaSimples(lema, tempo, p) {
-    const irr = IRR[lema];
-    const conj = tipoConj(lema);
-    if (!irr && !SUF[conj]) return null;
-    const r = raiz2(lema === "pôr" ? "por" : lema);
-    const futBase = irr?.fut || (lema === "pôr" ? "por" : lema);
-    if (tempo === "infinitivo") return lema;
-    if (tempo === "gerúndio") return irr?.ger || (lema === "pôr" ? "pondo" : r + { ar: "ando", er: "endo", ir: "indo" }[conj]);
-    if (tempo === "particípio") return irr?.part || r + (conj === "ar" ? "ado" : "ido");
-    if (["presente", "perfeito", "imperfeito"].includes(tempo)) {
-      if (irr?.[tempo]) return seis(irr[tempo])[p];
-      const s = seis(SUF[conj][tempo])[p];
-      return grafia(r, s, conj) + s;
-    }
-    if (tempo === "futuro" || tempo === "futuro do pretérito") {
-      return futBase + (tempo === "futuro" ? seis("ei ás á emos eis ão") : seis("ia ias ia íamos íeis iam"))[p];
-    }
-    if (tempo === "subjuntivo presente") {
-      if (irr?.subjPres) return seis(irr.subjPres)[p];
-      const eu = formaSimples(lema, "presente", 0);
-      if (!eu) return null;
-      const st = eu.replace(/o$/, "");
-      const s = seis(conj === "ar" ? "e es e emos eis em" : "a as a amos ais am")[p];
-      return (conj === "ar" ? grafia(st, s, conj) : st) + s;
-    }
-    if (["subjuntivo imperfeito", "subjuntivo futuro", "mais-que-perfeito"].includes(tempo)) {
-      const eles = formaSimples(lema, "perfeito", 5);
-      if (!eles) return null;
-      const st = eles.replace(/ram$/, "");
-      const forte = !!IRR[lema]?.perfeito;
-      const acento = (s0) => s0.replace(/a$/, "á").replace(/e$/, forte ? "é" : "ê").replace(/i$/, "í").replace(/o$/, "ô");
-      if (tempo === "subjuntivo imperfeito") return (p === 3 || p === 4 ? acento(st) : st) + seis("sse sses sse ssemos sseis ssem")[p];
-      if (tempo === "subjuntivo futuro") return st + seis("r res r rmos rdes rem")[p];
-      return (p === 3 || p === 4 ? acento(st) : st) + seis("ra ras ra ramos reis ram")[p];
-    }
-    if (tempo === "imperativo") {
-      if (irr?.imper) return seis(irr.imper)[p];
-      if (p === 1) return formaSimples(lema, "presente", 1).replace(/s$/, "");
-      if (p === 4) return lema.replace(/r$/, "i");
-      return formaSimples(lema, "subjuntivo presente", p);
-    }
-    if (tempo === "infinitivo pessoal") return lema + ["", "es", "", "mos", "des", "em"][p];
-    return null;
-  }
-  var INDICE = null;
-  function indexar(lema) {
-    INDICE || (INDICE = /* @__PURE__ */ new Map());
-    for (const t of ["presente", "perfeito", "imperfeito", "mais-que-perfeito", "futuro do pretérito", "subjuntivo presente", "subjuntivo imperfeito", "gerúndio", "particípio"]) {
-      const ps = ["gerúndio", "particípio"].includes(t) ? [null] : [2, 5, 0, 3, 1];
-      for (const p of ps) {
-        const f = formaSimples(lema, t, p ?? 2);
-        if (f && !INDICE.has(f)) INDICE.set(f, { lema, tempo: t, pessoa: p });
-      }
-    }
-    if (!INDICE.has(lema)) INDICE.set(lema, { lema, tempo: "infinitivo", pessoa: null });
-  }
-  for (const l of Object.keys(IRR)) indexar(l);
 
   // engine/src/discurso.js
   var CONECTIVOS = {

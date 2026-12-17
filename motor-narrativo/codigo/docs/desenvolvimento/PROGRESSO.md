@@ -2,6 +2,38 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 65 · 2026-12-17 · v4.65.0 · BUG-035 (a ação sai da gramática composicional)
+
+- **O defeito:** a gramática composicional (`sintaxe.js`: sintagmas com traços, regência por frame de valência, coordenação com elipse, subordinação com o modo que a conjunção pede) existia, mas quase não era usada:
+  - só `agirComposto` passava por ela, com 30% de chance e só em frase longa;
+  - na obra de teste, foram 2 tentativas e 0 frases;
+  - as ações (`G.agir`) eram 20 moldes de texto concatenado.
+- **Causa:** a realização da ação ficava no molde; a estrutura era um caminho lateral.
+- **O que foi feito:** `prosa.agir` passou a montar a frase pela gramática:
+  - o sujeito é SN ou pronome com traços (gênero, número, pessoa);
+  - o predicado é SV, a partir do verbo, do objeto e da preposição do léxico, com contração;
+  - a frase é uma das 17 construções: oração simples, com adjunto, coordenação aditiva, ternária ou adversativa com elipse do sujeito, subordinada temporal ou simultânea anteposta, reduzida de gerúndio (anteposta, posposta ou intercalada), perífrase `ia` + infinitivo e comparativa;
+  - ficam como molde só três frases curtas fixas ("Silêncio.", "Ela riu.") e o molde de gesto com predicado pronto;
+  - a construção usada fica na frase (`f.sintaxe`). O caminho longo (`composta`), os figurantes e o roteiro de cena (`G.oracaoDe`) também registram a construção.
+  - `sintaxe.js` ganhou:
+    - a subordinada `simultanea` ("enquanto");
+    - o advérbio pré-verbal (`adv`);
+    - `oracaoPronta`, para orações vindas de outro gerador;
+    - `reduzidaGerundio` e `semPonto`;
+    - a opção `pronominal`: o clítico vem do léxico da prosa e não do frame genérico, então "sentou no degrau" continua assim.
+- **Defeitos encontrados no caminho:**
+  - preposição final do "meio" do verbo: "com força" virava "com forç" + "a" (também em `agirComposto`);
+  - gesto pronominal no infinitivo ("ele se balançar nos calcanhares") agora sai conjugado;
+  - "Ele esperou." com sujeito feminino passa a "Ela esperou.".
+- **Resultado:**
+  - ações pela gramática: 69% na obra adversarial (2 capítulos) e 59% em 6 obras de 6 capítulos (antes: 0%);
+  - o restante é combate, chegadas, notícias de agentes e frases curtas fixas, ainda em molde.
+- **Texto:** idêntico ao da v4.64 (hash do piloto `3686ada4…`, 1.900 frases comparadas uma a uma). A estrutura reproduz o que o molde produzia e agora decide concordância, elipse e contração. O hash da história não muda com a semente da linguagem (3/3).
+- **A/B** (48 obras × 8 capítulos, contra a v4.64): neutro, todas as diferenças com |t| < 0,3. As poucas frases que mudam vêm das três correções.
+- **Teste de memória (BUG-031) corrigido na medição, não no limite:** o crescimento dos snapshots do núcleo media o tamanho no capítulo 40 e no 99. Os snapshots são renovados de tempos em tempos (o tamanho volta a cerca de 1 KB). Na história de 100 capítulos, que mudou um pouco com as correções, a renovação caiu no capítulo 40, o que deu 0,18 KB por capítulo.
+  - Pela curva de 5 em 5 capítulos, as duas versões são praticamente iguais: 11,3 KB contra 11,9 KB no capítulo 99.
+  - O teste passou a medir o pico até cada ponto: 0,049 KB por capítulo antes e 0,068 agora, com o limite mantido em 0,12.
+
 ## Incremento 64 · 2026-12-17 · v4.64.0 · BUG-034 (caminho para a validação humana dos avaliadores)
 
 - **O defeito:** os avaliadores (`avaliarQualidade`, `pontuarCapitulo`) foram calibrados só contra estragos sintéticos (AUC fora da amostra). Isso mede se distinguem texto bom de texto estragado, não se concordam com leitores. As notas por volta de 90–95 pareciam validadas sem ser (seção 105: "utilizar avaliações humanas cegas quando disponíveis"; "separar calibração e validação").

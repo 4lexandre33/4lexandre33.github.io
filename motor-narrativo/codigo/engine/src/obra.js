@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.64.0';
+export const VERSAO_CHECKPOINT = '4.65.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -861,7 +861,7 @@ export function* gerarObra(opcoes = {}) {
     /** Frase composta: duas orações aprovadas juntas por um conectivo (só quando o ritmo pede frase longa). */
     const composta = (a, b, tipo, quem, c3 = null, extra = {}) => {
       if (c3 && b && !/[?!]$/.test(c3) && !/[?!]$/.test(b)) b = b.replace(/\.$/, '') + escolher([', e ', '; ', ' — '], 'con3') + minus(c3);
-      if (!a || !b || /[?!]$/.test(a) || /[?!]$/.test(b) || /^(Ele esperou|Nada aconteceu|Silêncio|Ninguém veio|Só isso|Ainda não|Quase|Bom|Pronto|Paciência)\./.test(a + b)) return false;
+      if (!a || !b || /[?!]$/.test(a) || /[?!]$/.test(b) || /^(Ele esperou|Ela esperou|Nada aconteceu|Silêncio|Ninguém veio|Só isso|Ainda não|Quase|Bom|Pronto|Paciência)\./.test(a + b)) return false;
       if (!EXP.semLinguagem) { const fora = local.amb.some((x) => ['jardim', 'mato', 'campo', 'rua'].includes(x));
         const pontua = (x) => LM.pontuar(a.replace(/\.$/, '') + x + minus(b));
         const j = DISC.juntar(a, b, { foraDisponivel: fora, escolher: (l) => (LM ? l.reduce((m, x) => (pontua(x) > pontua(m) ? x : m), l[0]) : escolher(l, 'conDisc' + tipo)) });
@@ -1042,7 +1042,7 @@ export function* gerarObra(opcoes = {}) {
       if (DEC && !dentroDeTentativa) MW.confirmarCandidato?.(); // v4.56: o que ficou no diário do mundo já está no texto aceito; a cena fecha a transação (e o checkpoint não leva desfazer pendente)
       fecharPauta();
       if (!DEC || !ROT) return; const R = ROT;
-      for (let t = 0; t < 3 && R.prox < R.acoes.length; t++) { const a = R.acoes[R.prox]; const antes = R.prox; ROT = R; G.definirPosse(ctx.donos, P[a.quem].nome); tentar(() => { const v = G.vp(local.amb, 'pp'); return !!v && frase(`${P[a.quem].nome} ${v.texto}.`, { tipo: 'acao', quem: a.quem, funcao: 'representar', fonte: 'roteiro da cena' }, 'medio'); }); if (R.prox === antes) break; if (roteiroLog.length && roteiroLog[roteiroLog.length - 1].modo === 'cena' && roteiroLog[roteiroLog.length - 1].indice === antes) roteiroLog[roteiroLog.length - 1].modo = 'fecho'; }
+      for (let t = 0; t < 3 && R.prox < R.acoes.length; t++) { const a = R.acoes[R.prox]; const antes = R.prox; ROT = R; G.definirPosse(ctx.donos, P[a.quem].nome); tentar(() => { const v = G.vp(local.amb, 'pp'); const t = v && (G.oracaoDe(P[a.quem].nome, v) || `${P[a.quem].nome} ${v.texto}.`); return !!v && frase(t, { tipo: 'acao', quem: a.quem, funcao: 'representar', fonte: 'roteiro da cena', sintaxe: 'oração simples' }, 'medio'); }); if (R.prox === antes) break; if (roteiroLog.length && roteiroLog[roteiroLog.length - 1].modo === 'cena' && roteiroLog[roteiroLog.length - 1].indice === antes) roteiroLog[roteiroLog.length - 1].modo = 'fecho'; }
       while (R.prox < R.acoes.length) { const a = R.acoes[R.prox++]; const i = G.instancia(a.n, false); const qn = P[a.quem]?.nome ?? a.quem; const t0 = NUC.totalEventos(); if (MW.efeitoVerboValidado(a.v.inf, i, qn) !== false) { NUC.confirmar(); MW.confirmarCandidato?.(); } else MW.desfazerCandidato?.(); /* v4.56: a ação elíptica fecha a sua transação no mundo também (senão uma frase recusada depois a desfaria) */ if (NUC.totalEventos() > t0) { R.elipticas++; roteiroLog.push(itemRoteiro(R, R.prox - 1, 'eliptica')); cont.roteiroElipticas = (cont.roteiroElipticas || 0) + 1; if (ctx.donos) { if (PEGA_PROSA.has(a.v.inf)) ctx.donos[a.n.s] = qn; else if (SOLTA_PROSA.has(a.v.inf)) delete ctx.donos[a.n.s]; } } else { R.puladas++; roteiroLog.push(itemRoteiro(R, R.prox - 1, 'pulada')); } }
       // conferência: cada ação dada como contada tem o seu evento no núcleo; a que se perdeu (texto descartado depois de
       // planejada) acontece agora, sem frase — o roteiro se cumpre inteiro, qualquer que seja a forma de dizer
@@ -1112,7 +1112,7 @@ export function* gerarObra(opcoes = {}) {
       LING.sintaxeTentativas++;
       const p = P[id]; const s0 = ref(id); const v1 = G.vp(local.amb, 'pp', null, ctx.props); if (!v1?.partes) return null;
       const sujeito = /^(ele|ela)$/i.test(s0) ? SX.PRON(3, { g: p.genero }) : SX.SN({ nucleo: s0, g: p.genero, proprio: true });
-      const svDe = (pt) => { let obj = pt.obj, meio = pt.meio || ''; const mp = /^(.*?)\s*\b(de|em|a|por)$/.exec(meio); if (mp) { obj = contrairPrep(mp[2], obj); meio = mp[1]; } return SX.sv({ lema: pt.se ? pt.inf + '-se' : pt.inf, compl: { obj: [meio, obj].filter(Boolean).join(' ') }, adjuntos: pt.resto ? [pt.resto] : [] }); };
+      const svDe = (pt) => { let obj = pt.obj, meio = pt.meio || ''; const mp = /^(?:(.*?)\s+)?(de|em|a|por)$/.exec(meio); if (mp) { obj = contrairPrep(mp[2], obj); meio = mp[1] || ''; } /* v4.65: "com força" não é "com forç" + "a" */ return SX.sv({ lema: pt.se ? pt.inf + '-se' : pt.inf, compl: { obj: [meio, obj].filter(Boolean).join(' ') }, adjuntos: pt.resto ? [pt.resto] : [] }); };
       try {
         const o1 = SX.ORACAO({ sujeito, sv: svDe(v1.partes) });
         if (rnd() < 0.55) { const v2 = G.vp(local.amb, 'pp', null, ctx.props); if (!v2?.partes || v2.nome === v1.nome) return null; return SX.coordenar([o1, SX.ORACAO({ sujeito, sv: svDe(v2.partes) })]); }
@@ -1121,10 +1121,10 @@ export function* gerarObra(opcoes = {}) {
       } catch { return null; }
     };
     const acao = (id, opts = {}) => tentar(() => {
-      if (!EXP.semLinguagem && !opts.classes && longa() && rnd() < 0.3) { if (comMarco(() => { const tc = agirComposto(id); return !!(tc && frase(tc, { tipo: 'acao', quem: id, sintaxe: true })); })) { LING.sintaxe++; return true; } }
+      if (!EXP.semLinguagem && !opts.classes && longa() && rnd() < 0.3) { if (comMarco(() => { const tc = agirComposto(id); return !!(tc && frase(tc, { tipo: 'acao', quem: id, sintaxe: 'composta (coordenação ou subordinada temporal)' })); })) { LING.sintaxe++; return true; } }
       const s = ref(id);
-      if (longa()) { if (comMarco(() => { const a = G.agir(s, local.amb, pparte(), opts); const b = rnd() < 0.6 ? G.descrever(local.amb, pparte()) : (id === 'G' ? G.pensar('ele', TEMA_PROP2[ctx.tema] || ctx.tema || 'futuro', pparte()) : G.agir(P[id].genero === 'f' ? 'ela' : 'ele', local.amb, pparte(), opts)); const c3 = muitoLonga() ? (rnd() < 0.5 ? G.descrever(local.amb, pparte()) : G.agir(P[id].genero === 'f' ? 'ela' : 'ele', local.amb, pparte(), opts)) : null; return composta(a, b, 'acao', id, c3); })) return true; }
-      return frase(G.agir(s, local.amb, pctx(), opts), { tipo: 'acao', quem: id });
+      if (longa()) { if (comMarco(() => { const a = G.agir(s, local.amb, pparte(), opts); const cx = G.ultimaConstrucao(); const b = rnd() < 0.6 ? G.descrever(local.amb, pparte()) : (id === 'G' ? G.pensar('ele', TEMA_PROP2[ctx.tema] || ctx.tema || 'futuro', pparte()) : G.agir(P[id].genero === 'f' ? 'ela' : 'ele', local.amb, pparte(), opts)); const c3 = muitoLonga() ? (rnd() < 0.5 ? G.descrever(local.amb, pparte()) : G.agir(P[id].genero === 'f' ? 'ela' : 'ele', local.amb, pparte(), opts)) : null; return composta(a, b, 'acao', id, c3, cx ? { sintaxe: cx } : {}); })) return true; }
+      { const t = G.agir(s, local.amb, pctx(), opts); const cx = G.ultimaConstrucao(); return frase(t, { tipo: 'acao', quem: id, ...(cx ? { sintaxe: cx } : {}) }); } // v4.65 · BUG-035: a construção da gramática fica na frase
     });
     const acaoLista = (id, lista, chave) => tentar(() => { const s = ref(id); const v = escolher(lista, chave); return frase(`${s} ${v}${rnd() < 0.4 ? ', ' + escolher(MODO2, 'modo2') : ''}.`, { tipo: 'acao', quem: id }); }, 3);
     // transições de objetivos (concluído, suspenso, alterado, promessa vencida…) viram frases e ficam no registro
@@ -1298,7 +1298,7 @@ export function* gerarObra(opcoes = {}) {
       if (r0 < 0.45) return frase(`— ${semPonto} — ${dic} ${nome}.`, { tipo: 'fala', quem: id, ato: ato22 || ato, objetivo: ctx.falaComFato, fatoFala: (DEC ? assunto : fato)?.[1] ?? null, dlg });
       if (r0 < 0.62) { const g = G.vp(local.amb, 'ger', null, ctx.props); return g && frase(`— ${semPonto} — ${dic} ${nome}, ${g.texto}.`, { tipo: 'fala', quem: id, ato: ato22 || ato, objetivo: ctx.falaComFato, fatoFala: (DEC ? assunto : fato)?.[1] ?? null, dlg }); }
       // gesto antes, fala depois (atribuição pela ação)
-      const ok = frase(G.agir(nome, local.amb, pctx()) || `${nome} ${G.gesto('pp')}.`, { tipo: 'acao', quem: id });
+      const t0 = G.agir(nome, local.amb, pctx()); const cx = t0 ? G.ultimaConstrucao() : null; const ok = frase(t0 || `${nome} ${G.gesto('pp')}.`, { tipo: 'acao', quem: id, ...(cx ? { sintaxe: cx } : {}) });
       if (!ok) return false;
       return frase(`— ${linha}`, { tipo: 'fala', quem: id, ato: ato22 || ato, objetivo: ctx.falaComFato, fatoFala: (DEC ? assunto : fato)?.[1] ?? null, dlg }, true) || true;
     });

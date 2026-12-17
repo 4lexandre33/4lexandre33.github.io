@@ -6,9 +6,12 @@ import { hashTexto } from '../../engine/src/memoria.js';
 const A = 40, B = 99; const op = { capitulos: B + 1, semente: 'custo', palavras: 1000, leve: true };
 let cresc = {}, igual = false;
 const medir = () => {
-  const tam = {}; const hs = [];
-  for (const c of gerarObra({ ...op, limites: { historicoEmMemoria: 6 }, arquivarHistorico: () => {}, checkpointACada: 1, aoCheckpoint: (ck) => { if (ck.meta.capitulo !== A && ck.meta.capitulo !== B) return; const m = {}; for (const [k, v] of Object.entries(ck.dados.$o)) for (const [pk, pv] of Object.entries(v.$o.p.$o)) m[k + '.' + pk] = JSON.stringify(pv).length; tam[ck.meta.capitulo] = m; } })) hs.push(hashTexto(c.texto));
+  const tam = {}; const pico = {}; const hs = [];
+  for (const c of gerarObra({ ...op, limites: { historicoEmMemoria: 6 }, arquivarHistorico: () => {}, checkpointACada: 1, aoCheckpoint: (ck) => { { const n = ck.meta.capitulo; const t = JSON.stringify(ck.dados.$o.NUC?.$o.p.$o.snapshots ?? null).length; if (n <= A) pico[A] = Math.max(pico[A] || 0, t); if (n <= B) pico[B] = Math.max(pico[B] || 0, t); } if (ck.meta.capitulo !== A && ck.meta.capitulo !== B) return; const m = {}; for (const [k, v] of Object.entries(ck.dados.$o)) for (const [pk, pv] of Object.entries(v.$o.p.$o)) m[k + '.' + pk] = JSON.stringify(pv).length; tam[ck.meta.capitulo] = m; } })) hs.push(hashTexto(c.texto));
   const ref = []; for (const c of gerarObra(op)) ref.push(hashTexto(c.texto)); igual = ref.join() === hs.join();
+  // v4.65: os snapshots do núcleo são renovados de tempos em tempos (o tamanho volta a ~1 KB num capítulo qualquer); medir
+  // no instante A e no instante B dependia de onde a renovação caía. O crescimento conta o pico até A e o pico até B.
+  tam[A]['NUC.snapshots'] = pico[A]; tam[B]['NUC.snapshots'] = pico[B];
   cresc = Object.fromEntries(Object.keys(tam[B]).map((k) => [k, (tam[B][k] - (tam[A][k] || 0)) / (B - A) / 1000])); // KB por capítulo
 };
 const kb = (...ks) => ks.reduce((a, k) => a + (cresc[k] || 0), 0);

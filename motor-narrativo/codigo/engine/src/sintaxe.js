@@ -47,13 +47,13 @@ const idxPessoa = (tr) => (tr.n === 'pl' ? 3 : 0) + (tr.p || 3) - 1;
  * predicativo: adjetivo (concorda com o sujeito); adjuntos: [string]; neg: "não".
  * Complemento com papel que o frame não prevê é erro de regência.
  */
-export function SV({ lema, tempo = 'perfeito', compl = {}, predicativo = null, adjuntos = [], neg = false, aux = null }) {
+export function SV({ lema, tempo = 'perfeito', compl = {}, predicativo = null, adjuntos = [], neg = false, aux = null, adv = null, pronominal = undefined }) {
   const fr = VALENCIA[lema.replace(/-se$/, '')] || { obj: true };
   for (const k of Object.keys(compl)) if (k !== 'obj' && !(k in fr)) throw new Error(`regência: "${lema}" não pede complemento de ${k}`);
   return { cat: 'SV', lema, tempo, realizar(tr) {
-    const pron = fr.pronominal && !/-se$/.test(lema) ? `${lema}-se` : lema;
+    const pron = (pronominal ?? fr.pronominal) && !/-se$/.test(lema) ? `${lema}-se` : lema;
     let v; if (aux) { v = `${conjugar(aux, tempo, idxPessoa(tr))} ${conjugar(lema, aux === 'ter' ? 'particípio' : 'infinitivo')}`; } else v = conjugar(pron, tempo, idxPessoa(tr));
-    const partes = [neg ? 'não' : '', v];
+    const partes = [neg ? 'não' : '', adv || '', v]; // v4.65: advérbio pré-verbal ("só", "ainda")
     for (const [papel, x] of Object.entries(compl)) { if (x == null) continue; const t = typeof x === 'string' ? x : x.texto(); partes.push(papel === 'obj' || fr[papel] === true ? t : contrairPrep(fr[papel], t)); }
     if (predicativo) partes.push(concordarAdj(predicativo, tr.g, tr.n === 'pl'));
     for (const a of adjuntos) partes.push(a);
@@ -80,7 +80,7 @@ export function coordenar(oracoes, conj = 'e') {
 // subordinação: conjunção e modo que ela exige (indicativo, subjuntivo conforme o tempo da principal, infinitivo)
 const PASSADO = new Set(['perfeito', 'imperfeito', 'mais-que-perfeito', 'futuro do pretérito']);
 export const SUBORDINADAS = {
-  temporal: { conj: 'quando', modo: 'indicativo' }, causal: { conj: 'porque', modo: 'indicativo' }, causalAnteposta: { conj: 'como', modo: 'indicativo', antes: true },
+  temporal: { conj: 'quando', modo: 'indicativo' }, simultanea: { conj: 'enquanto', modo: 'indicativo' }, causal: { conj: 'porque', modo: 'indicativo' }, causalAnteposta: { conj: 'como', modo: 'indicativo', antes: true },
   concessiva: { conj: 'embora', modo: 'subjuntivo' }, condicional: { conj: 'se', modo: 'subjuntivo' }, final: { conj: 'para que', modo: 'subjuntivo' },
   integrante: { conj: 'que', modo: 'indicativo' }, relativa: { conj: 'que', modo: 'indicativo' }, comparativa: { conj: 'como se', modo: 'subjuntivo-imperfeito' },
 };
@@ -109,3 +109,11 @@ export const aposto = (sn, ap) => ({ ...sn, texto: () => `${sn.texto()}, ${typeo
 
 /** Monta SV guardando as opções (para a subordinação poder refazer em outro modo). */
 export function sv(opcoes) { const x = SV(opcoes); x.opcoes = opcoes; return x; }
+
+// v4.65 · BUG-035: peças para a ação composicional
+/** Oração já realizada por outro gerador (ambiente, descrição): entra na estrutura como constituinte fechado. */
+export const oracaoPronta = (texto, tempo = 'perfeito') => ({ cat: 'O', tr: {}, sujeito: null, sv: { tempo }, pronta: true, texto: () => texto });
+/** Oração reduzida de gerúndio (sem sujeito): o SV no gerúndio. */
+export const reduzidaGerundio = (sv0) => SV({ ...svOpcoes(sv0), tempo: 'gerúndio' }).realizar({ p: 3, n: 'sg', g: 'm' });
+/** Oração sem o ponto final (para ser continuada por outra estrutura). */
+export const semPonto = (t) => t.replace(/\.$/, '');

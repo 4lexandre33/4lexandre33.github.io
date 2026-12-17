@@ -11,6 +11,8 @@
 
 // ───────────────────────── conjugação (3ª pessoa) ─────────────────────────
 import { exporEstado, escalarRng } from './serializacao.js';
+import * as SX from './sintaxe.js';
+import { contrairPrep } from './morfologia.js';
 const IRREG = {
   ver: ['viu', 'via', 'vendo', 'viram', 'viam', 'visto'],
   fazer: ['fez', 'fazia', 'fazendo', 'fizeram', 'faziam', 'feito'],
@@ -801,36 +803,65 @@ export function criarProsa(rnd, escolher, hooks = {}) {
   }
 
   // ── ação de alguém (sujeito vem pronto: nome, pronome ou vazio)
+  // v4.65 · BUG-035: a ação sai da gramática composicional (sintaxe.js): o sujeito é um SN ou pronome com traços, o
+  // predicado é um SV montado do verbo, do objeto e da regência, e a frase é coordenação, subordinação (temporal,
+  // simultânea), reduzida de gerúndio ou perífrase com auxiliar — a estrutura decide a ordem, a elipse do sujeito, a
+  // conjugação e as contrações. Só as frases curtas fixas ("Silêncio.") continuam como molde. A construção usada fica
+  // em ultimaConstrucao() para a frase registrar (f.sintaxe).
+  let ULTIMA_CONSTRUCAO = null;
+  const sujeitoSX = (su) => (/^(ele|ela)$/i.test(su) ? SX.PRON(3, { g: /^ela$/i.test(su) ? 'f' : 'm' }) : SX.SN({ nucleo: su, proprio: true }));
+  const svSX = (x, tempo = 'perfeito', extra = {}) => {
+    const pt = x.partes; let obj = pt.obj, meio = pt.meio || '';
+    const mp = /^(?:(.*?)\s+)?(de|em|a|por|para|com)$/.exec(meio); if (mp) { obj = contrairPrep(mp[2], obj); meio = mp[1] || ''; }
+    // o clítico vem do léxico da prosa (verbo marcado com "se"), não do frame genérico: "sentou no degrau" continua como está
+    return SX.sv({ lema: pt.se ? pt.inf + '-se' : pt.inf, pronominal: false, tempo, compl: { obj: [meio, obj].filter(Boolean).join(' ') }, adjuntos: [pt.resto, ...(extra.adjuntos || [])].filter(Boolean), aux: extra.aux || null, adv: extra.adv || null });
+  };
+  const svGesto = (g) => { const se = g.inf === 'se'; const [lema, ...r] = se ? g.resto.split(' ') : [g.inf, ...g.resto.split(' ')]; return SX.sv({ lema: se ? lema + '-se' : lema, pronominal: false, adjuntos: [r.join(' ')].filter(Boolean) }); };
+  const svFixo = (lema, adjunto) => SX.sv({ lema, pronominal: false, adjuntos: [adjunto] });
   function agir(S, amb, ctx, opts = {}) {
+    ULTIMA_CONSTRUCAO = null;
     const pr = ctx?.props;
     const v1 = vp(amb, 'pp', opts.classes, pr), v2 = vp(amb, 'pp', opts.classes, pr), g = vp(amb, 'ger', opts.classes, pr);
-    const ge = gesto('pp'), geG = gesto('ger');
+    const ge = um(GESTOS, 'gestopp'), geG = um(GESTOS, 'gestoger');
     const a = ambiente(amb, 'imp'), a2 = ambiente(amb, 'pp');
     const su = S || 'ele';
+    const sj = sujeitoSX(su);
+    const O = (x, extra) => SX.ORACAO({ sujeito: sj, sv: svSX(x, 'perfeito', extra) });
+    const Oe = (sv, antes = '') => SX.ORACAO({ sujeito: sj, sv, antes }); // mesma pessoa, para a elipse na coordenação
+    const ger = (x) => SX.reduzidaGerundio(svSX(x));
+    const gerGesto = () => SX.reduzidaGerundio(svGesto(geG));
+    const fim = (t) => cap1(t.replace(/\.?$/, '.'));
+    const SXm = (nome, f) => () => { const t = f(); if (t) ULTIMA_CONSTRUCAO = nome; return t; };
+    const MOLDE = (f) => () => { const t = f(); if (t) ULTIMA_CONSTRUCAO = null; return t; };
     const moldes = [
-      () => v1 && `${cap1(su)} ${v1.texto}.`,
-      () => v1 && `${cap1(su)} ${v1.texto} ${um(MODO, 'modo')}.`,
-      () => v1 && v2 && v1.nome !== v2.nome && `${cap1(su)} ${v1.texto} e depois ${v2.texto}.`,
-      () => v1 && g && v1.nome !== g.nome && `${cap1(su)} ${v1.texto}, ${g.texto}.`,
-      () => v1 && a && `Enquanto ${a}, ${su} ${v1.texto}.`,
-      () => v1 && a2 && `Quando ${su} ${v1.texto}, ${a2}.`,
-      () => v1 && `${um(PECAS.abA, 'abA')}, ${su} ${v1.texto}.`,
-      () => v1 && `${cap1(su)} ${ge}, ${v1.texto} e ficou ${um(PECAS.fic, 'fic')}.`,
-      () => v1 && a2 && `${cap1(su)} ia ${infDe(v1)}, mas ${a2}; ${um(['desistiu', 'mudou de ideia', 'esqueceu o que fazia', 'deixou para depois', 'achou melhor não', 'ficou só na intenção', 'riu da própria ideia'], 'mas2')}.`,
-      () => g && `${cap1(geG)}, ${su} ${um(PECAS.esp, 'esp')}.`,
-      () => v1 && `${cap1(su)} ${v1.texto} como quem ${um(PECAS.cq, 'cq')}.`,
-      () => `${cap1(su)} ${ge}.`,
-      () => `${um(['Ele esperou.', 'Nada aconteceu.', 'Silêncio.', 'Ninguém veio.', 'Só isso.', 'Ainda não.', 'Quase.', 'Bom.', 'Pronto.', 'Paciência.'], 'curto')}`,
-      () => `${cap1(su)} ${um(['riu', 'suspirou', 'esperou', 'parou', 'piscou', 'hesitou', 'se calou', 'desistiu', 'insistiu', 'recomeçou'], 'curto2')}.`,
-      () => v1 && g && a && v1.nome !== g.nome && `${um(SUB_TEMPO, 'sub')}, ${su} ${v1.texto}, ${g.texto}, e ${um(['por um momento', 'por um segundo', 'de repente', 'logo em seguida'], 'pum')} ${a}.`,
-      () => v1 && a2 && `${cap1(su)} ${v1.texto} e ficou ${um(ESTADOS, 'est')}, enquanto ${a2.replace(/^(\S+ \S+)/, '$1')} ${um(onde(amb), 'onde')}.`,
-      () => v1 && v2 && g && v1.nome !== v2.nome && `${cap1(su)} ${v1.texto}, depois ${v2.texto} e, ${g.texto}, ficou ${um(ESTADOS, 'est')}.`,
-      () => v1 && `${cap1(su)} ${v1.texto}, mas a cabeça estava em outro lugar, ${um(PECAS.cab, 'cab')}.`,
-      () => v1 && a && `${um(PECAS.porMomento, 'pm')}, ${a}, e ${su} só ${v1.texto} ${um(MODO, 'modo')}, ${um(PECAS.comoSe, 'cs')}.`,
-      () => g && v1 && g.nome !== v1.nome && `${cap1(g.texto)}, ${su} ${v1.texto} e ${um(PECAS.resto, 'resto')}.`,
+      SXm('oração simples', () => v1 && fim(O(v1).texto())),
+      SXm('oração + adjunto de modo', () => v1 && fim(O(v1, { adjuntos: [um(MODO, 'modo')] }).texto())),
+      SXm('coordenação aditiva com elipse', () => v1 && v2 && v1.nome !== v2.nome && SX.coordenar([O(v1), Oe(svSX(v2), 'depois')])),
+      SXm('oração + reduzida de gerúndio', () => v1 && g && v1.nome !== g.nome && fim(`${O(v1).texto()}, ${ger(g)}`)),
+      SXm('subordinada simultânea anteposta', () => v1 && a && SX.subordinar(O(v1), SX.oracaoPronta(a, 'imperfeito'), 'simultanea', { antes: true })),
+      SXm('subordinada temporal anteposta', () => v1 && a2 && SX.subordinar(SX.oracaoPronta(a2), O(v1), 'temporal', { antes: true })),
+      SXm('oração + adjunto anteposto', () => v1 && fim(SX.ORACAO({ sujeito: sj, sv: svSX(v1), antes: um(PECAS.abA, 'abA') + ',' }).texto())),
+      SXm('coordenação ternária com elipse', () => v1 && SX.coordenar([Oe(svGesto(ge)), O(v1), Oe(svFixo('ficar', um(PECAS.fic, 'fic')))])),
+      SXm('perífrase interrompida (adversativa)', () => v1 && a2 && `${SX.semPonto(SX.coordenar([SX.ORACAO({ sujeito: sj, sv: svSX(v1, 'imperfeito', { aux: 'ir' }) }), SX.oracaoPronta(a2)], 'mas'))}; ${um(['desistiu', 'mudou de ideia', 'esqueceu o que fazia', 'deixou para depois', 'achou melhor não', 'ficou só na intenção', 'riu da própria ideia'], 'mas2')}.`),
+      MOLDE(() => g && `${cap1(gerGesto())}, ${su} ${um(PECAS.esp, 'esp')}.`),
+      SXm('oração + comparativa', () => v1 && fim(O(v1, { adjuntos: ['como quem ' + um(PECAS.cq, 'cq')] }).texto())),
+      SXm('oração simples (gesto)', () => fim(Oe(svGesto(ge)).texto())),
+      MOLDE(() => `${um([/^ela$/i.test(su) ? 'Ela esperou.' : 'Ele esperou.', 'Nada aconteceu.', 'Silêncio.', 'Ninguém veio.', 'Só isso.', 'Ainda não.', 'Quase.', 'Bom.', 'Pronto.', 'Paciência.'], 'curto')}`),
+      MOLDE(() => `${cap1(su)} ${um(['riu', 'suspirou', 'esperou', 'parou', 'piscou', 'hesitou', 'se calou', 'desistiu', 'insistiu', 'recomeçou'], 'curto2')}.`),
+      SXm('adjunto + oração + reduzida + coordenada', () => { if (!(v1 && g && a && v1.nome !== g.nome)) return null; const ab = um(SUB_TEMPO, 'sub'); const o = SX.ORACAO({ sujeito: sj, sv: svSX(v1), antes: ab + ',' }).texto(); return fim(`${o}, ${ger(g)}, e ${um(['por um momento', 'por um segundo', 'de repente', 'logo em seguida'], 'pum')} ${a}`); }),
+      SXm('coordenação + subordinada simultânea', () => v1 && a2 && fim(`${SX.semPonto(SX.coordenar([O(v1), Oe(svFixo('ficar', um(ESTADOS, 'est')))]))}, enquanto ${a2.replace(/^(\S+ \S+)/, '$1')} ${um(onde(amb), 'onde')}`)),
+      SXm('coordenação com reduzida intercalada', () => { if (!(v1 && v2 && g && v1.nome !== v2.nome)) return null; const o2 = Oe(svSX(v2), 'depois').texto({ oculto: true }); const o3 = Oe(svFixo('ficar', um(ESTADOS, 'est'))); return fim(`${O(v1).texto()}, ${o2} e, ${ger(g)}, ${o3.texto({ oculto: true })}`); }),
+      SXm('coordenação adversativa', () => v1 && SX.coordenar([O(v1), SX.oracaoPronta(`a cabeça estava em outro lugar, ${um(PECAS.cab, 'cab')}`)], 'mas')),
+      SXm('adjunto + coordenada com advérbio', () => { if (!(v1 && a)) return null; const pm = um(PECAS.porMomento, 'pm'); const o = SX.ORACAO({ sujeito: sj, sv: svSX(v1, 'perfeito', { adv: 'só', adjuntos: [um(MODO, 'modo')] }) }).texto(); return fim(`${pm}, ${a}, e ${o}, ${um(PECAS.comoSe, 'cs')}`); }),
+      SXm('reduzida de gerúndio anteposta + coordenação', () => g && v1 && g.nome !== v1.nome && `${cap1(ger(g))}, ${O(v1).texto()} e ${um(PECAS.resto, 'resto')}.`),
     ];
-    return tentarMoldes(moldes, 'agir', ctx, opts.semMolde);
+    const t = tentarMoldes(moldes, 'agir', ctx, opts.semMolde);
+    if (!t) ULTIMA_CONSTRUCAO = null;
+    return t;
   }
+  const ultimaConstrucao = () => ULTIMA_CONSTRUCAO;
+  /** v4.65: "Nome + SV" pela gramática (roteiro de cena, figurantes). */
+  function oracaoDe(su, x) { if (!x?.partes) return null; ULTIMA_CONSTRUCAO = 'oração simples'; return cap1(SX.ORACAO({ sujeito: sujeitoSX(su), sv: svSX(x) }).texto()) + '.'; }
   const infDe = (v) => v.texto.replace(/^(se )?(\S+)/, (m, se, verbo) => (se || '') + (VERBOS.find((x) => conj(x.inf, 'pp') === verbo)?.inf || verbo));
 
   // ── pensamento (livre indireto, lembrança, pergunta)
@@ -913,7 +944,7 @@ export function criarProsa(rnd, escolher, hooks = {}) {
     return null;
   }
 
-  return exporEstado({ instancia: I, sn, vp, gesto, ambiente, som, cheiro, luz, descrever, agir, pensar, fala, assunto, nomesDe, achar, definirPosse, definirMundo }, { POSSE, MUNDO }, {});
+  return exporEstado({ instancia: I, sn, vp, gesto, ambiente, som, cheiro, luz, descrever, agir, ultimaConstrucao, oracaoDe, pensar, fala, assunto, nomesDe, achar, definirPosse, definirMundo }, { POSSE, MUNDO }, {});
 }
 function onde(amb) { return amb.some((a) => ['casa', 'escola', 'ruina'].includes(a)) ? ONDE_DENTRO : ONDE_FORA; }
 const cap1 = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);

@@ -6903,8 +6903,14 @@
    "notas": "v4.64: protocolo h1, pacote cego (docs/avaliacao-humana/avaliar.html), análise com alfa de Krippendorff, Spearman fora da amostra e IC bootstrap; VALIDACAO_CALIBRACAO.humana e pontuarCapitulo().validacaoHumana. NÃO HÁ AVALIAÇÕES HUMANAS AINDA: estado \"sem avaliações humanas\"; validar exige ≥3 avaliadores nos 24 trechos e rodar tools/avaliacao-humana/analisar.mjs. Texto inalterado (hash 3686ada4)."
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-035 maioria das ações sai da gramática composicional",
+     "data": "2026-12-17"
+    }
+   ],
    "id": "P01-BUG-035",
    "fase": "P01",
    "titulo": "Corrigir BUG-035: Gramática composicional com cobertura parcial",
@@ -6932,7 +6938,8 @@
    "riscos": [],
    "migracao": null,
    "rollback": "reverter o commit",
-   "estimativaComplexidade": 3
+   "estimativaComplexidade": 3,
+   "notas": "v4.65: prosa.agir monta 17 construções pela gramática composicional (sintaxe.js); f.sintaxe registra a construção. Ações pela gramática: 69% na obra adversarial e 59% em 6 obras × 6 capítulos (antes 0%). Ainda em molde: combate, chegadas, notícias de agentes, frases curtas fixas. Texto idêntico ao da v4.64 (hash 3686ada4); A/B 8 capítulos neutro (|t|<0,3). Teste de memória BUG-031 passou a medir pico (renovação de snapshot caía no capítulo 40)."
   },
   {
    "estado": "concluida",

@@ -633,8 +633,8 @@ var MotorNarrativo = (() => {
     armazenamentoArquivos: () => armazenamentoArquivos,
     armazenamentoIndexedDB: () => armazenamentoIndexedDB,
     armazenamentoMemoria: () => armazenamentoMemoria,
-    artigo: () => artigo,
-    artigoPB: () => artigo3,
+    artigo: () => artigo2,
+    artigoPB: () => artigo,
     assinatura: () => assinatura,
     avaliarCanone: () => avaliarCanone,
     avaliarOCC: () => avaliarOCC,
@@ -675,8 +675,8 @@ var MotorNarrativo = (() => {
     configVazia: () => configVazia,
     conflitoInterno: () => conflitoInterno,
     conjAntigo: () => conjAntigo,
-    conjugar: () => conjugar,
-    conjugarPB: () => conjugar2,
+    conjugar: () => conjugar2,
+    conjugarPB: () => conjugar,
     consolidar: () => consolidar,
     consolidarObra: () => consolidarObra,
     construcoesRejeitadas: () => construcoesRejeitadas,
@@ -849,7 +849,7 @@ var MotorNarrativo = (() => {
     planejarGOAP: () => planejarGOAP,
     planoDeDiscurso: () => planoDeDiscurso,
     plausibilidade: () => plausibilidade,
-    plural: () => plural3,
+    plural: () => plural,
     pode: () => pode,
     pontuar: () => pontuar,
     pontuarCapitulo: () => pontuarCapitulo,
@@ -1408,6 +1408,441 @@ var MotorNarrativo = (() => {
       }
     };
   }
+
+  // engine/src/sintaxe.js
+  var sintaxe_exports = {};
+  __export(sintaxe_exports, {
+    ORACAO: () => ORACAO,
+    PRON: () => PRON,
+    SN: () => SN,
+    SP: () => SP,
+    SUBORDINADAS: () => SUBORDINADAS,
+    SV: () => SV,
+    VALENCIA: () => VALENCIA,
+    aposto: () => aposto,
+    coordenar: () => coordenar,
+    oracaoPronta: () => oracaoPronta,
+    reduzidaGerundio: () => reduzidaGerundio,
+    semPonto: () => semPonto,
+    subordinar: () => subordinar,
+    sv: () => sv
+  });
+
+  // engine/src/morfologia.js
+  var morfologia_exports = {};
+  __export(morfologia_exports, {
+    PRONOMES: () => PRONOMES,
+    TEMPOS_VERBAIS: () => TEMPOS_VERBAIS,
+    artigo: () => artigo,
+    concordarAdj: () => concordarAdj,
+    conjAntigo: () => conjAntigo,
+    conjugar: () => conjugar,
+    contrairPrep: () => contrairPrep,
+    feminino: () => feminino,
+    lematizar: () => lematizar,
+    plural: () => plural,
+    pronomeSujeito: () => pronomeSujeito,
+    registrarLemas: () => registrarLemas,
+    trocarPessoa: () => trocarPessoa
+  });
+  var TEMPOS_VERBAIS = ["presente", "perfeito", "imperfeito", "mais-que-perfeito", "futuro", "futuro do pretérito", "subjuntivo presente", "subjuntivo imperfeito", "subjuntivo futuro", "imperativo", "infinitivo pessoal", "gerúndio", "particípio", "infinitivo"];
+  var SUF = {
+    ar: { presente: "o as a amos ais am", perfeito: "ei aste ou amos astes aram", imperfeito: "ava avas ava ávamos áveis avam" },
+    er: { presente: "o es e emos eis em", perfeito: "i este eu emos estes eram", imperfeito: "ia ias ia íamos íeis iam" },
+    ir: { presente: "o es e imos is em", perfeito: "i iste iu imos istes iram", imperfeito: "ia ias ia íamos íeis iam" }
+  };
+  var IRR = {
+    ser: { presente: "sou és é somos sois são", perfeito: "fui foste foi fomos fostes foram", imperfeito: "era eras era éramos éreis eram", subjPres: "seja sejas seja sejamos sejais sejam", part: "sido", ger: "sendo", imper: "- sê seja sejamos sede sejam" },
+    estar: { presente: "estou estás está estamos estais estão", perfeito: "estive estiveste esteve estivemos estivestes estiveram", subjPres: "esteja estejas esteja estejamos estejais estejam" },
+    ter: { presente: "tenho tens tem temos tendes têm", perfeito: "tive tiveste teve tivemos tivestes tiveram", imperfeito: "tinha tinhas tinha tínhamos tínheis tinham" },
+    haver: { presente: "hei hás há havemos haveis hão", perfeito: "houve houveste houve houvemos houvestes houveram", subjPres: "haja hajas haja hajamos hajais hajam" },
+    ir: { presente: "vou vais vai vamos ides vão", perfeito: "fui foste foi fomos fostes foram", subjPres: "vá vás vá vamos vades vão", imper: "- vai vá vamos ide vão" },
+    vir: { presente: "venho vens vem vimos vindes vêm", perfeito: "vim vieste veio viemos viestes vieram", imperfeito: "vinha vinhas vinha vínhamos vínheis vinham", part: "vindo", ger: "vindo" },
+    fazer: { presente: "faço fazes faz fazemos fazeis fazem", perfeito: "fiz fizeste fez fizemos fizestes fizeram", fut: "far", part: "feito" },
+    dizer: { presente: "digo dizes diz dizemos dizeis dizem", perfeito: "disse disseste disse dissemos dissestes disseram", fut: "dir", part: "dito" },
+    trazer: { presente: "trago trazes traz trazemos trazeis trazem", perfeito: "trouxe trouxeste trouxe trouxemos trouxestes trouxeram", fut: "trar" },
+    poder: { presente: "posso podes pode podemos podeis podem", perfeito: "pude pudeste pôde pudemos pudestes puderam" },
+    querer: { presente: "quero queres quer queremos quereis querem", perfeito: "quis quiseste quis quisemos quisestes quiseram", subjPres: "queira queiras queira queiramos queirais queiram" },
+    saber: { presente: "sei sabes sabe sabemos sabeis sabem", perfeito: "soube soubeste soube soubemos soubestes souberam", subjPres: "saiba saibas saiba saibamos saibais saibam" },
+    caber: { presente: "caibo cabes cabe cabemos cabeis cabem", perfeito: "coube coubeste coube coubemos coubestes couberam" },
+    "pôr": { presente: "ponho pões põe pomos pondes põem", perfeito: "pus puseste pôs pusemos pusestes puseram", imperfeito: "punha punhas punha púnhamos púnheis punham", part: "posto", ger: "pondo", fut: "por" },
+    ver: { presente: "vejo vês vê vemos vedes veem", perfeito: "vi viste viu vimos vistes viram", part: "visto" },
+    dar: { presente: "dou dás dá damos dais dão", perfeito: "dei deste deu demos destes deram", subjPres: "dê dês dê demos deis deem" },
+    ler: { presente: "leio lês lê lemos ledes leem", perfeito: "li leste leu lemos lestes leram" },
+    crer: { presente: "creio crês crê cremos credes creem", perfeito: "cri creste creu cremos crestes creram" },
+    rir: { presente: "rio ris ri rimos rides riem", perfeito: "ri riste riu rimos ristes riram" },
+    sorrir: { presente: "sorrio sorris sorri sorrimos sorrides sorriem", perfeito: "sorri sorriste sorriu sorrimos sorristes sorriram" },
+    sair: { presente: "saio sais sai saímos saís saem", perfeito: "saí saíste saiu saímos saístes saíram", imperfeito: "saía saías saía saíamos saíeis saíam", part: "saído" },
+    cair: { presente: "caio cais cai caímos caís caem", perfeito: "caí caíste caiu caímos caístes caíram", imperfeito: "caía caías caía caíamos caíeis caíam", part: "caído" },
+    trair: { presente: "traio trais trai traímos traís traem", perfeito: "traí traíste traiu traímos traístes traíram", imperfeito: "traía traías traía traíamos traíeis traíam", part: "traído" },
+    ouvir: { presente: "ouço ouves ouve ouvimos ouvis ouvem" },
+    pedir: { presente: "peço pedes pede pedimos pedis pedem" },
+    medir: { presente: "meço medes mede medimos medis medem" },
+    perder: { presente: "perco perdes perde perdemos perdeis perdem" },
+    valer: { presente: "valho vales vale valemos valeis valem" },
+    dormir: { presente: "durmo dormes dorme dormimos dormis dormem" },
+    sentir: { presente: "sinto sentes sente sentimos sentis sentem" },
+    mentir: { presente: "minto mentes mente mentimos mentis mentem" },
+    seguir: { presente: "sigo segues segue seguimos seguis seguem" },
+    conseguir: { presente: "consigo consegues consegue conseguimos conseguis conseguem" },
+    vestir: { presente: "visto vestes veste vestimos vestis vestem" },
+    servir: { presente: "sirvo serves serve servimos servis servem" },
+    preferir: { presente: "prefiro preferes prefere preferimos preferis preferem" },
+    repetir: { presente: "repito repetes repete repetimos repetis repetem" },
+    subir: { presente: "subo sobes sobe subimos subis sobem" },
+    fugir: { presente: "fujo foges foge fugimos fugis fogem" },
+    cobrir: { presente: "cubro cobres cobre cobrimos cobris cobrem", part: "coberto" },
+    abrir: { part: "aberto" },
+    escrever: { part: "escrito" },
+    morrer: { part: "morto" },
+    ganhar: { part: "ganho" },
+    gastar: { part: "gasto" },
+    pagar: { part: "pago" },
+    aceitar: { part: "aceito" },
+    entregar: { part: "entregue" },
+    prender: { part: "preso" },
+    acender: { part: "aceso" },
+    matar: { part: "morto" },
+    odiar: { presente: "odeio odeias odeia odiamos odiais odeiam" },
+    passear: { presente: "passeio passeias passeia passeamos passeais passeiam" },
+    construir: { presente: "construo constróis constrói construímos construís constroem" },
+    destruir: { presente: "destruo destróis destrói destruímos destruís destroem" },
+    "atribuir": { presente: "atribuo atribuis atribui atribuímos atribuís atribuem", perfeito: "atribuí atribuíste atribuiu atribuímos atribuístes atribuíram" }
+  };
+  var PREFIXADOS = [["ter", ["manter", "deter", "conter", "obter", "reter", "entreter", "abster"]], ["pôr", ["propor", "compor", "dispor", "expor", "impor", "opor", "repor", "supor"]], ["ver", ["prever", "rever"]], ["fazer", ["desfazer", "refazer", "satisfazer"]], ["vir", ["convir", "intervir", "provir"]], ["dizer", ["contradizer", "desdizer"]]];
+  for (const [base2, ds] of PREFIXADOS) for (const d of ds) {
+    const pre = d.slice(0, d.length - (base2 === "pôr" ? 3 : base2.length));
+    IRR[d] = Object.fromEntries(Object.entries(IRR[base2]).map(([k, v]) => [k, v.split(" ").map((w) => pre + w).join(" ")]));
+    if (base2 === "ter" || base2 === "vir") IRR[d].presente = IRR[d].presente.split(" ").map((w, i) => i === 1 ? w.replace(/ens$/, "éns") : i === 2 ? w.replace(/em$/, "ém") : w).join(" ");
+  }
+  var tipoConj = (lema) => lema === "pôr" || /por$/.test(lema) && IRR[lema] ? "er" : lema.slice(-2);
+  var raiz = (lema) => lema.slice(0, -2);
+  function grafia(r, suf, conj2) {
+    if (conj2 === "ar" && /^[eé]/.test(suf)) return r.replace(/c$/, "qu").replace(/g$/, "gu").replace(/ç$/, "c");
+    if (conj2 !== "ar" && /^[oaá]/.test(suf)) return r.replace(/gu$/, "g").replace(/c$/, "ç").replace(/g$/, "j");
+    return r;
+  }
+  var seis = (s) => s.split(" ");
+  function conjugar(lema0, tempo = "perfeito", pessoa = 2) {
+    let lema = String(lema0).trim();
+    let clitico = null;
+    const m = lema.match(/^(.*)-(se|me|te|nos)$/);
+    if (m) {
+      lema = m[1];
+      clitico = true;
+    }
+    const f = formaSimples(lema, tempo, pessoa);
+    if (!clitico || f == null) return f;
+    const cl = ["me", "te", "se", "nos", "vos", "se"][pessoa];
+    if (["infinitivo", "gerúndio", "particípio", "infinitivo pessoal"].includes(tempo)) return tempo === "particípio" ? f : `${cl} ${f}`;
+    if (tempo === "imperativo") return `${f}-${cl}`;
+    return `${cl} ${f}`;
+  }
+  function formaSimples(lema, tempo, p) {
+    const irr = IRR[lema];
+    const conj2 = tipoConj(lema);
+    if (!irr && !SUF[conj2]) return null;
+    const r = raiz(lema === "pôr" ? "por" : lema);
+    const futBase = irr?.fut || (lema === "pôr" ? "por" : lema);
+    if (tempo === "infinitivo") return lema;
+    if (tempo === "gerúndio") return irr?.ger || (lema === "pôr" ? "pondo" : r + { ar: "ando", er: "endo", ir: "indo" }[conj2]);
+    if (tempo === "particípio") return irr?.part || r + (conj2 === "ar" ? "ado" : "ido");
+    if (["presente", "perfeito", "imperfeito"].includes(tempo)) {
+      if (irr?.[tempo]) return seis(irr[tempo])[p];
+      const s = seis(SUF[conj2][tempo])[p];
+      return grafia(r, s, conj2) + s;
+    }
+    if (tempo === "futuro" || tempo === "futuro do pretérito") {
+      return futBase + (tempo === "futuro" ? seis("ei ás á emos eis ão") : seis("ia ias ia íamos íeis iam"))[p];
+    }
+    if (tempo === "subjuntivo presente") {
+      if (irr?.subjPres) return seis(irr.subjPres)[p];
+      const eu = formaSimples(lema, "presente", 0);
+      if (!eu) return null;
+      const st = eu.replace(/o$/, "");
+      const s = seis(conj2 === "ar" ? "e es e emos eis em" : "a as a amos ais am")[p];
+      return (conj2 === "ar" ? grafia(st, s, conj2) : st) + s;
+    }
+    if (["subjuntivo imperfeito", "subjuntivo futuro", "mais-que-perfeito"].includes(tempo)) {
+      const eles = formaSimples(lema, "perfeito", 5);
+      if (!eles) return null;
+      const st = eles.replace(/ram$/, "");
+      const forte = !!IRR[lema]?.perfeito;
+      const acento = (s0) => s0.replace(/a$/, "á").replace(/e$/, forte ? "é" : "ê").replace(/i$/, "í").replace(/o$/, "ô");
+      if (tempo === "subjuntivo imperfeito") return (p === 3 || p === 4 ? acento(st) : st) + seis("sse sses sse ssemos sseis ssem")[p];
+      if (tempo === "subjuntivo futuro") return st + seis("r res r rmos rdes rem")[p];
+      return (p === 3 || p === 4 ? acento(st) : st) + seis("ra ras ra ramos reis ram")[p];
+    }
+    if (tempo === "imperativo") {
+      if (irr?.imper) return seis(irr.imper)[p];
+      if (p === 1) return formaSimples(lema, "presente", 1).replace(/s$/, "");
+      if (p === 4) return lema.replace(/r$/, "i");
+      return formaSimples(lema, "subjuntivo presente", p);
+    }
+    if (tempo === "infinitivo pessoal") return lema + ["", "es", "", "mos", "des", "em"][p];
+    return null;
+  }
+  function conjAntigo(lema, t2 = "pp") {
+    return { pp: () => conjugar(lema, "perfeito", 2), imp: () => conjugar(lema, "imperfeito", 2), ger: () => conjugar(lema, "gerúndio"), ppl: () => conjugar(lema, "perfeito", 5), impl: () => conjugar(lema, "imperfeito", 5), part: () => conjugar(lema, "particípio"), inf: () => lema }[t2]?.() ?? lema;
+  }
+  var PL_AO = { "mão": "mãos", "irmão": "irmãos", "cidadão": "cidadãos", "cristão": "cristãos", "grão": "grãos", "órfão": "órfãos", "órgão": "órgãos", "sótão": "sótãos", "pão": "pães", "cão": "cães", "alemão": "alemães", "capitão": "capitães", "charlatão": "charlatães", "tabelião": "tabeliães", "mamão": "mamões" };
+  var INVAR = /* @__PURE__ */ new Set(["lápis", "ônibus", "pires", "tórax", "vírus", "atlas", "óculos", "tênis", "cais"]);
+  function plural(w) {
+    if (!w) return w;
+    const l = w.toLowerCase();
+    if (INVAR.has(l)) return w;
+    if (PL_AO[l]) return PL_AO[l];
+    if (/ão$/.test(l)) return w.replace(/ão$/, "ões");
+    if (l === "país") return w.replace(/s$/, "ses");
+    if (/[áéêíóô]s$/.test(l)) return w.slice(0, -2) + { á: "a", é: "e", ê: "e", í: "i", ó: "o", ô: "o" }[l.slice(-2, -1)] + "ses";
+    if (/[aeiou]s$/.test(l)) return w;
+    if (/[rz]$/.test(l)) return w + "es";
+    if (/al$/.test(l)) return w.replace(/al$/, "ais");
+    if (/el$/.test(l)) return /[áéíóú]/.test(l.slice(0, -2)) ? w.replace(/el$/, "eis") : w.replace(/el$/, "éis");
+    if (/ol$/.test(l)) return w.replace(/ol$/, "óis");
+    if (/ul$/.test(l)) return w.replace(/ul$/, "uis");
+    if (/il$/.test(l)) return /[áéíóú]/.test(l.slice(0, -2)) ? w.replace(/il$/, "eis") : w.replace(/il$/, "is");
+    if (/m$/.test(l)) return w.replace(/m$/, "ns");
+    if (/x$/.test(l)) return w;
+    return w + "s";
+  }
+  var FEM_INV = /(e|l|z|m|ista|ar|or[^a]?)$/;
+  function feminino(adj) {
+    const [w, ...resto] = String(adj).split(" ");
+    const tail = resto.length ? " " + resto.join(" ") : "";
+    const especiais = { mau: "má", bom: "boa", judeu: "judia", europeu: "europeia", ateu: "ateia", plebeu: "plebeia", cru: "crua", nu: "nua", são: "sã", vão: "vã", "alemão": "alemã", "chorão": "chorona", "brincalhão": "brincalhona", "trabalhador": "trabalhadora", "falador": "faladora", "acolhedor": "acolhedora", "sedutor": "sedutora", "encantador": "encantadora" };
+    if (especiais[w]) return especiais[w] + tail;
+    if (/o$/.test(w)) return w.replace(/o$/, "a") + tail;
+    if (/ês$/.test(w)) return w.replace(/ês$/, "esa") + tail;
+    if (/ão$/.test(w)) return w.replace(/ão$/, "ã") + tail;
+    if (/eu$/.test(w)) return w.replace(/eu$/, "eia") + tail;
+    if (/dor$/.test(w)) return w + "a" + tail;
+    if (FEM_INV.test(w)) return w + tail;
+    return w + tail;
+  }
+  function concordarAdj(adj, g = "m", pl = false) {
+    const base2 = g === "f" ? feminino(adj) : adj;
+    if (!pl) return base2;
+    const [w, ...resto] = base2.split(" ");
+    return [plural(w), ...resto].join(" ");
+  }
+  function artigo(def, g, pl) {
+    return def ? g === "f" ? pl ? "as" : "a" : pl ? "os" : "o" : g === "f" ? pl ? "umas" : "uma" : pl ? "uns" : "um";
+  }
+  var CONTRACOES = {
+    de: { o: "do", a: "da", os: "dos", as: "das", um: "de um", uma: "de uma", ele: "dele", ela: "dela", eles: "deles", elas: "delas", este: "deste", esta: "desta", esse: "desse", essa: "dessa", aquele: "daquele", aquela: "daquela", isso: "disso", isto: "disto", aquilo: "daquilo", aqui: "daqui", ali: "dali" },
+    em: { o: "no", a: "na", os: "nos", as: "nas", um: "num", uma: "numa", uns: "nuns", umas: "numas", ele: "nele", ela: "nela", eles: "neles", elas: "nelas", este: "neste", esta: "nesta", esse: "nesse", essa: "nessa", aquele: "naquele", aquela: "naquela", isso: "nisso", isto: "nisto", aquilo: "naquilo" },
+    a: { o: "ao", a: "à", os: "aos", as: "às", aquele: "àquele", aquela: "àquela", aquilo: "àquilo" },
+    por: { o: "pelo", a: "pela", os: "pelos", as: "pelas" }
+  };
+  function contrairPrep(prep, sn2) {
+    const [w, ...resto] = String(sn2).split(" ");
+    const c = CONTRACOES[prep]?.[w.toLowerCase()];
+    return c ? [c, ...resto].join(" ") : `${prep} ${sn2}`;
+  }
+  var PRONOMES = {
+    reto: [["eu", "eu"], ["tu", "tu"], ["ele", "ela"], ["nós", "nós"], ["vós", "vós"], ["eles", "elas"]],
+    obliquoTono: ["me", "te", "o", "nos", "vos", "os"],
+    obliquoTonoF: ["me", "te", "a", "nos", "vos", "as"],
+    tonico: ["mim", "ti", "ele", "nós", "vós", "eles"],
+    tonicoF: ["mim", "ti", "ela", "nós", "vós", "elas"],
+    possessivo: [["meu", "minha"], ["teu", "tua"], ["seu", "sua"], ["nosso", "nossa"], ["vosso", "vossa"], ["seu", "sua"]]
+  };
+  function pronomeSujeito(pessoa, g = "m") {
+    return PRONOMES.reto[pessoa][g === "f" ? 1 : 0];
+  }
+  var CACHE_LEMA = /* @__PURE__ */ new Map();
+  var INDICE = null;
+  function registrarLemas(lemas) {
+    INDICE || (INDICE = /* @__PURE__ */ new Map());
+    for (const l of lemas) if (/(ar|er|ir|pôr|por)$/.test(l)) indexar(l);
+  }
+  function indexar(lema) {
+    INDICE || (INDICE = /* @__PURE__ */ new Map());
+    for (const t2 of ["presente", "perfeito", "imperfeito", "mais-que-perfeito", "futuro do pretérito", "subjuntivo presente", "subjuntivo imperfeito", "gerúndio", "particípio"]) {
+      const ps = ["gerúndio", "particípio"].includes(t2) ? [null] : [2, 5, 0, 3, 1];
+      for (const p of ps) {
+        const f = formaSimples(lema, t2, p ?? 2);
+        if (f && !INDICE.has(f)) INDICE.set(f, { lema, tempo: t2, pessoa: p });
+      }
+    }
+    if (!INDICE.has(lema)) INDICE.set(lema, { lema, tempo: "infinitivo", pessoa: null });
+  }
+  for (const l of Object.keys(IRR)) indexar(l);
+  function lematizar(forma2) {
+    const f = String(forma2 || "").toLowerCase();
+    if (CACHE_LEMA.has(f)) return CACHE_LEMA.get(f);
+    let r = INDICE?.get(f) || null;
+    if (!r) {
+      const tenta2 = [[/(ou)$/, "ar", "perfeito", 2], [/(aram)$/, "ar", "perfeito", 5], [/(ava)$/, "ar", "imperfeito", 2], [/(avam)$/, "ar", "imperfeito", 5], [/(eu)$/, "er", "perfeito", 2], [/(iu)$/, "ir", "perfeito", 2], [/(eram)$/, "er", "perfeito", 5], [/(iram)$/, "ir", "perfeito", 5], [/(ando)$/, "ar", "gerúndio", null], [/(endo)$/, "er", "gerúndio", null], [/(indo)$/, "ir", "gerúndio", null]];
+      for (const [re, c, t2, p] of tenta2) if (re.test(f) && f.length > 4) {
+        let rz = f.replace(re, "");
+        if (c === "ar") rz = rz.replace(/qu$/, "c").replace(/gu$/, "g");
+        r = { lema: rz + c, tempo: t2, pessoa: p, adivinhado: true };
+        break;
+      }
+    }
+    CACHE_LEMA.set(f, r);
+    return r;
+  }
+  function trocarPessoa(forma2, pessoa) {
+    const r = lematizar(forma2);
+    if (!r || r.pessoa == null) return null;
+    return formaSimples(r.lema, r.tempo, pessoa);
+  }
+
+  // engine/src/sintaxe.js
+  var VALENCIA = {
+    olhar: { alvo: "para" },
+    observar: { obj: true },
+    encarar: { obj: true },
+    fitar: { obj: true },
+    ver: { obj: true },
+    pegar: { obj: true },
+    segurar: { obj: true },
+    largar: { obj: true },
+    pensar: { tema: "em" },
+    lembrar: { tema: "de", pronominal: true },
+    esquecer: { obj: true },
+    gostar: { tema: "de" },
+    precisar: { tema: "de" },
+    desconfiar: { tema: "de" },
+    confiar: { tema: "em" },
+    acreditar: { tema: "em" },
+    chegar: { destino: "a" },
+    ir: { destino: "para" },
+    voltar: { destino: "para" },
+    entrar: { destino: "em" },
+    sair: { origem: "de" },
+    sentar: { lugar: "em", pronominal: true },
+    encostar: { lugar: "em", pronominal: true },
+    aproximar: { alvo: "de", pronominal: true },
+    falar: { com: "com", tema: "sobre" },
+    conversar: { com: "com", tema: "sobre" },
+    perguntar: { obj: true, a: "a" },
+    responder: { a: "a" },
+    pedir: { obj: true, a: "a" },
+    prometer: { obj: true, a: "a" },
+    contar: { obj: true, a: "a" },
+    dizer: { obj: true, a: "a" },
+    obedecer: { a: "a" },
+    concordar: { com: "com" },
+    discordar: { de: "de" },
+    insistir: { tema: "em" },
+    desistir: { tema: "de" },
+    depender: { tema: "de" },
+    ameaçar: { obj: true, com: "com" },
+    acusar: { obj: true, de: "de" },
+    ficar: { predicativo: true },
+    estar: { predicativo: true },
+    ser: { predicativo: true },
+    parecer: { predicativo: true },
+    continuar: { predicativo: true }
+  };
+  var unir = (a, b, onde2) => {
+    const out = { ...a };
+    for (const [k, v] of Object.entries(b || {})) {
+      if (v == null) continue;
+      if (out[k] != null && out[k] !== v) throw new Error(`traços não unificam em ${onde2}: ${k}=${out[k]} × ${v}`);
+      out[k] = v;
+    }
+    return out;
+  };
+  function SN({ nucleo, g = "m", pl = false, det = "def", adjs = [], sp = null, aposto: aposto2 = null, proprio = false, pessoa = 3 }) {
+    return { cat: "SN", tr: { g, n: pl ? "pl" : "sg", p: pessoa }, proprio, texto() {
+      const nuc = pl && !proprio ? nucleo.split(" ").map((w, i) => i === 0 ? plural(w) : w).join(" ") : nucleo;
+      const d = proprio || det === "nenhum" ? "" : det === "def" ? artigo(true, g, pl) : det === "indef" ? artigo(false, g, pl) : det;
+      const a = adjs.map((x) => concordarAdj(x, g, pl)).join(" e ");
+      let t2 = [d, nuc, a].filter(Boolean).join(" ");
+      if (sp) t2 += " " + sp.texto();
+      if (aposto2) t2 += ", " + aposto2.texto() + ",";
+      return t2;
+    } };
+  }
+  function PRON(pessoa = 3, { g = "m", pl = false } = {}) {
+    const idx = (pl ? 3 : 0) + pessoa - 1;
+    return { cat: "SN", tr: { g, n: pl ? "pl" : "sg", p: pessoa }, pronome: true, texto: () => pronomeSujeito(idx, g) };
+  }
+  function SP(prep, sn2) {
+    return { cat: "SP", prep, sn: sn2, texto: () => contrairPrep(prep, typeof sn2 === "string" ? sn2 : sn2.texto()) };
+  }
+  var idxPessoa = (tr) => (tr.n === "pl" ? 3 : 0) + (tr.p || 3) - 1;
+  function SV({ lema, tempo = "perfeito", compl = {}, predicativo = null, adjuntos = [], neg = false, aux = null, adv = null, pronominal = void 0 }) {
+    const fr2 = VALENCIA[lema.replace(/-se$/, "")] || { obj: true };
+    for (const k of Object.keys(compl)) if (k !== "obj" && !(k in fr2)) throw new Error(`regência: "${lema}" não pede complemento de ${k}`);
+    return { cat: "SV", lema, tempo, realizar(tr) {
+      const pron = (pronominal ?? fr2.pronominal) && !/-se$/.test(lema) ? `${lema}-se` : lema;
+      let v;
+      if (aux) {
+        v = `${conjugar(aux, tempo, idxPessoa(tr))} ${conjugar(lema, aux === "ter" ? "particípio" : "infinitivo")}`;
+      } else v = conjugar(pron, tempo, idxPessoa(tr));
+      const partes2 = [neg ? "não" : "", adv || "", v];
+      for (const [papel, x] of Object.entries(compl)) {
+        if (x == null) continue;
+        const t2 = typeof x === "string" ? x : x.texto();
+        partes2.push(papel === "obj" || fr2[papel] === true ? t2 : contrairPrep(fr2[papel], t2));
+      }
+      if (predicativo) partes2.push(concordarAdj(predicativo, tr.g, tr.n === "pl"));
+      for (const a of adjuntos) partes2.push(a);
+      return partes2.filter(Boolean).join(" ");
+    } };
+  }
+  function ORACAO({ sujeito = null, sv: sv2, tracos = null, antes = "" }) {
+    const tr = unir(sujeito?.tr || {}, tracos || {}, "sujeito");
+    if (!tr.p) tr.p = 3;
+    if (!tr.n) tr.n = "sg";
+    if (!tr.g) tr.g = "m";
+    return { cat: "O", tr, sujeito, sv: sv2, texto({ oculto = false } = {}) {
+      const s = sujeito && !oculto ? sujeito.texto() : "";
+      return [antes, s, sv2.realizar(tr)].filter(Boolean).join(" ");
+    } };
+  }
+  var cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  var mesmoSujeito = (a, b) => a.sujeito && b.sujeito && a.sujeito.texto() === b.sujeito.texto();
+  function coordenar(oracoes, conj2 = "e") {
+    const partes2 = oracoes.map((o, i) => i > 0 && mesmoSujeito(o, oracoes[0]) ? o.texto({ oculto: true }) : o.texto());
+    if (partes2.length === 2) return cap(`${partes2[0]}${conj2 === "mas" ? ", mas " : ` ${conj2} `}${partes2[1]}`) + ".";
+    return cap(partes2.slice(0, -1).join(", ") + ` ${conj2} ` + partes2[partes2.length - 1]) + ".";
+  }
+  var PASSADO = /* @__PURE__ */ new Set(["perfeito", "imperfeito", "mais-que-perfeito", "futuro do pretérito"]);
+  var SUBORDINADAS = {
+    temporal: { conj: "quando", modo: "indicativo" },
+    simultanea: { conj: "enquanto", modo: "indicativo" },
+    causal: { conj: "porque", modo: "indicativo" },
+    causalAnteposta: { conj: "como", modo: "indicativo", antes: true },
+    concessiva: { conj: "embora", modo: "subjuntivo" },
+    condicional: { conj: "se", modo: "subjuntivo" },
+    final: { conj: "para que", modo: "subjuntivo" },
+    integrante: { conj: "que", modo: "indicativo" },
+    relativa: { conj: "que", modo: "indicativo" },
+    comparativa: { conj: "como se", modo: "subjuntivo-imperfeito" }
+  };
+  function subordinar(principal, sub2, tipo, { antes = false } = {}) {
+    const S = SUBORDINADAS[tipo];
+    if (!S) throw new Error("subordinada desconhecida: " + tipo);
+    const passado = PASSADO.has(principal.sv.tempo);
+    let o = sub2;
+    if (S.modo === "subjuntivo" || S.modo === "subjuntivo-imperfeito") {
+      const tempo = S.modo === "subjuntivo-imperfeito" || passado ? "subjuntivo imperfeito" : tipo === "condicional" ? "subjuntivo futuro" : "subjuntivo presente";
+      o = ORACAO({ sujeito: sub2.sujeito, tracos: sub2.tr, sv: { ...sub2.sv, tempo, realizar: SV({ ...svOpcoes(sub2.sv), tempo }).realizar } });
+    }
+    let st;
+    if (tipo === "final" && mesmoSujeito(principal, sub2)) st = `para ${sub2.sv.realizar({ ...sub2.tr }).replace(/^\S+/, () => conjugar(sub2.sv.lema, "infinitivo"))}`;
+    else st = `${S.conj} ${o.texto({ oculto: mesmoSujeito(principal, sub2) && tipo !== "integrante" })}`;
+    const p = principal.texto();
+    const minus = principal.sujeito?.proprio ? p : p.charAt(0).toLowerCase() + p.slice(1);
+    return antes || S.antes ? `${cap(st)}, ${minus}.` : `${cap(p)}${["relativa", "integrante", "final"].includes(tipo) ? " " : ", "}${st}.`;
+  }
+  var svOpcoes = (sv2) => sv2.opcoes || { lema: sv2.lema, tempo: sv2.tempo };
+  var aposto = (sn2, ap) => ({ ...sn2, texto: () => `${sn2.texto()}, ${typeof ap === "string" ? ap : ap.texto()},` });
+  function sv(opcoes) {
+    const x = SV(opcoes);
+    x.opcoes = opcoes;
+    return x;
+  }
+  var oracaoPronta = (texto, tempo = "perfeito") => ({ cat: "O", tr: {}, sujeito: null, sv: { tempo }, pronta: true, texto: () => texto });
+  var reduzidaGerundio = (sv0) => SV({ ...svOpcoes(sv0), tempo: "gerúndio" }).realizar({ p: 3, n: "sg", g: "m" });
+  var semPonto = (t2) => t2.replace(/\.$/, "");
 
   // engine/src/seres.js
   var seres_exports = {};
@@ -2059,12 +2494,12 @@ gelado/gelada|met ped agua
     const [m, f] = formas2.split("/");
     return { m, f: f || m, cl: cl.split(" ") };
   });
-  var plural = (w) => w.split(" ").map((p, i) => i > 0 && /^(de|do|da|dos|das)$/.test(p) ? p : i > 0 && /^(poeira|musgo|feijão|arroz|madeira|água|mão|papel|pedra|treino|palha|rua|corvo|avisos|cerâmica|teto|o|a)$/.test(p) ? p : /[aeiouáéíóú]$/i.test(p) ? p + "s" : /l$/.test(p) ? p.slice(0, -1) + "is" : /m$/.test(p) ? p.slice(0, -1) + "ns" : p).join(" ");
+  var plural2 = (w) => w.split(" ").map((p, i) => i > 0 && /^(de|do|da|dos|das)$/.test(p) ? p : i > 0 && /^(poeira|musgo|feijão|arroz|madeira|água|mão|papel|pedra|treino|palha|rua|corvo|avisos|cerâmica|teto|o|a)$/.test(p) ? p : /[aeiouáéíóú]$/i.test(p) ? p + "s" : /l$/.test(p) ? p.slice(0, -1) + "is" : /m$/.test(p) ? p.slice(0, -1) + "ns" : p).join(" ");
   function concordar(adj, g, pl) {
     const w = g === "f" ? adj.f : adj.m;
     if (!pl) return w;
     const [n, ...resto] = w.split(" ");
-    return resto.length ? [plural(n), ...resto].join(" ") : plural(w);
+    return resto.length ? [plural2(n), ...resto].join(" ") : plural2(w);
   }
   var VERBOS_TXT = `
 pegar||peq
@@ -2563,35 +2998,93 @@ pousar|pardal libélula corvo vespa
       if (foco?.so === "som") return tentarMoldes([moldes[0], moldes[4], moldes[5]], "descSom", ctx);
       return tentarMoldes(moldes, "desc", ctx);
     }
+    let ULTIMA_CONSTRUCAO = null;
+    const sujeitoSX = (su) => /^(ele|ela)$/i.test(su) ? PRON(3, { g: /^ela$/i.test(su) ? "f" : "m" }) : SN({ nucleo: su, proprio: true });
+    const svSX = (x, tempo = "perfeito", extra = {}) => {
+      const pt = x.partes;
+      let obj = pt.obj, meio = pt.meio || "";
+      const mp = /^(?:(.*?)\s+)?(de|em|a|por|para|com)$/.exec(meio);
+      if (mp) {
+        obj = contrairPrep(mp[2], obj);
+        meio = mp[1] || "";
+      }
+      return sv({ lema: pt.se ? pt.inf + "-se" : pt.inf, pronominal: false, tempo, compl: { obj: [meio, obj].filter(Boolean).join(" ") }, adjuntos: [pt.resto, ...extra.adjuntos || []].filter(Boolean), aux: extra.aux || null, adv: extra.adv || null });
+    };
+    const svGesto = (g) => {
+      const se = g.inf === "se";
+      const [lema, ...r] = se ? g.resto.split(" ") : [g.inf, ...g.resto.split(" ")];
+      return sv({ lema: se ? lema + "-se" : lema, pronominal: false, adjuntos: [r.join(" ")].filter(Boolean) });
+    };
+    const svFixo = (lema, adjunto) => sv({ lema, pronominal: false, adjuntos: [adjunto] });
     function agir(S, amb, ctx, opts = {}) {
+      ULTIMA_CONSTRUCAO = null;
       const pr = ctx?.props;
       const v1 = vp(amb, "pp", opts.classes, pr), v2 = vp(amb, "pp", opts.classes, pr), g = vp(amb, "ger", opts.classes, pr);
-      const ge = gesto("pp"), geG = gesto("ger");
+      const ge = um(GESTOS, "gestopp"), geG = um(GESTOS, "gestoger");
       const a = ambiente(amb, "imp"), a2 = ambiente(amb, "pp");
       const su = S || "ele";
+      const sj = sujeitoSX(su);
+      const O3 = (x, extra) => ORACAO({ sujeito: sj, sv: svSX(x, "perfeito", extra) });
+      const Oe = (sv2, antes = "") => ORACAO({ sujeito: sj, sv: sv2, antes });
+      const ger = (x) => reduzidaGerundio(svSX(x));
+      const gerGesto = () => reduzidaGerundio(svGesto(geG));
+      const fim = (t3) => cap1(t3.replace(/\.?$/, "."));
+      const SXm = (nome, f) => () => {
+        const t3 = f();
+        if (t3) ULTIMA_CONSTRUCAO = nome;
+        return t3;
+      };
+      const MOLDE = (f) => () => {
+        const t3 = f();
+        if (t3) ULTIMA_CONSTRUCAO = null;
+        return t3;
+      };
       const moldes = [
-        () => v1 && `${cap1(su)} ${v1.texto}.`,
-        () => v1 && `${cap1(su)} ${v1.texto} ${um(MODO, "modo")}.`,
-        () => v1 && v2 && v1.nome !== v2.nome && `${cap1(su)} ${v1.texto} e depois ${v2.texto}.`,
-        () => v1 && g && v1.nome !== g.nome && `${cap1(su)} ${v1.texto}, ${g.texto}.`,
-        () => v1 && a && `Enquanto ${a}, ${su} ${v1.texto}.`,
-        () => v1 && a2 && `Quando ${su} ${v1.texto}, ${a2}.`,
-        () => v1 && `${um(PECAS.abA, "abA")}, ${su} ${v1.texto}.`,
-        () => v1 && `${cap1(su)} ${ge}, ${v1.texto} e ficou ${um(PECAS.fic, "fic")}.`,
-        () => v1 && a2 && `${cap1(su)} ia ${infDe(v1)}, mas ${a2}; ${um(["desistiu", "mudou de ideia", "esqueceu o que fazia", "deixou para depois", "achou melhor não", "ficou só na intenção", "riu da própria ideia"], "mas2")}.`,
-        () => g && `${cap1(geG)}, ${su} ${um(PECAS.esp, "esp")}.`,
-        () => v1 && `${cap1(su)} ${v1.texto} como quem ${um(PECAS.cq, "cq")}.`,
-        () => `${cap1(su)} ${ge}.`,
-        () => `${um(["Ele esperou.", "Nada aconteceu.", "Silêncio.", "Ninguém veio.", "Só isso.", "Ainda não.", "Quase.", "Bom.", "Pronto.", "Paciência."], "curto")}`,
-        () => `${cap1(su)} ${um(["riu", "suspirou", "esperou", "parou", "piscou", "hesitou", "se calou", "desistiu", "insistiu", "recomeçou"], "curto2")}.`,
-        () => v1 && g && a && v1.nome !== g.nome && `${um(SUB_TEMPO, "sub")}, ${su} ${v1.texto}, ${g.texto}, e ${um(["por um momento", "por um segundo", "de repente", "logo em seguida"], "pum")} ${a}.`,
-        () => v1 && a2 && `${cap1(su)} ${v1.texto} e ficou ${um(ESTADOS, "est")}, enquanto ${a2.replace(/^(\S+ \S+)/, "$1")} ${um(onde(amb), "onde")}.`,
-        () => v1 && v2 && g && v1.nome !== v2.nome && `${cap1(su)} ${v1.texto}, depois ${v2.texto} e, ${g.texto}, ficou ${um(ESTADOS, "est")}.`,
-        () => v1 && `${cap1(su)} ${v1.texto}, mas a cabeça estava em outro lugar, ${um(PECAS.cab, "cab")}.`,
-        () => v1 && a && `${um(PECAS.porMomento, "pm")}, ${a}, e ${su} só ${v1.texto} ${um(MODO, "modo")}, ${um(PECAS.comoSe, "cs")}.`,
-        () => g && v1 && g.nome !== v1.nome && `${cap1(g.texto)}, ${su} ${v1.texto} e ${um(PECAS.resto, "resto")}.`
+        SXm("oração simples", () => v1 && fim(O3(v1).texto())),
+        SXm("oração + adjunto de modo", () => v1 && fim(O3(v1, { adjuntos: [um(MODO, "modo")] }).texto())),
+        SXm("coordenação aditiva com elipse", () => v1 && v2 && v1.nome !== v2.nome && coordenar([O3(v1), Oe(svSX(v2), "depois")])),
+        SXm("oração + reduzida de gerúndio", () => v1 && g && v1.nome !== g.nome && fim(`${O3(v1).texto()}, ${ger(g)}`)),
+        SXm("subordinada simultânea anteposta", () => v1 && a && subordinar(O3(v1), oracaoPronta(a, "imperfeito"), "simultanea", { antes: true })),
+        SXm("subordinada temporal anteposta", () => v1 && a2 && subordinar(oracaoPronta(a2), O3(v1), "temporal", { antes: true })),
+        SXm("oração + adjunto anteposto", () => v1 && fim(ORACAO({ sujeito: sj, sv: svSX(v1), antes: um(PECAS.abA, "abA") + "," }).texto())),
+        SXm("coordenação ternária com elipse", () => v1 && coordenar([Oe(svGesto(ge)), O3(v1), Oe(svFixo("ficar", um(PECAS.fic, "fic")))])),
+        SXm("perífrase interrompida (adversativa)", () => v1 && a2 && `${semPonto(coordenar([ORACAO({ sujeito: sj, sv: svSX(v1, "imperfeito", { aux: "ir" }) }), oracaoPronta(a2)], "mas"))}; ${um(["desistiu", "mudou de ideia", "esqueceu o que fazia", "deixou para depois", "achou melhor não", "ficou só na intenção", "riu da própria ideia"], "mas2")}.`),
+        MOLDE(() => g && `${cap1(gerGesto())}, ${su} ${um(PECAS.esp, "esp")}.`),
+        SXm("oração + comparativa", () => v1 && fim(O3(v1, { adjuntos: ["como quem " + um(PECAS.cq, "cq")] }).texto())),
+        SXm("oração simples (gesto)", () => fim(Oe(svGesto(ge)).texto())),
+        MOLDE(() => `${um([/^ela$/i.test(su) ? "Ela esperou." : "Ele esperou.", "Nada aconteceu.", "Silêncio.", "Ninguém veio.", "Só isso.", "Ainda não.", "Quase.", "Bom.", "Pronto.", "Paciência."], "curto")}`),
+        MOLDE(() => `${cap1(su)} ${um(["riu", "suspirou", "esperou", "parou", "piscou", "hesitou", "se calou", "desistiu", "insistiu", "recomeçou"], "curto2")}.`),
+        SXm("adjunto + oração + reduzida + coordenada", () => {
+          if (!(v1 && g && a && v1.nome !== g.nome)) return null;
+          const ab = um(SUB_TEMPO, "sub");
+          const o = ORACAO({ sujeito: sj, sv: svSX(v1), antes: ab + "," }).texto();
+          return fim(`${o}, ${ger(g)}, e ${um(["por um momento", "por um segundo", "de repente", "logo em seguida"], "pum")} ${a}`);
+        }),
+        SXm("coordenação + subordinada simultânea", () => v1 && a2 && fim(`${semPonto(coordenar([O3(v1), Oe(svFixo("ficar", um(ESTADOS, "est")))]))}, enquanto ${a2.replace(/^(\S+ \S+)/, "$1")} ${um(onde(amb), "onde")}`)),
+        SXm("coordenação com reduzida intercalada", () => {
+          if (!(v1 && v2 && g && v1.nome !== v2.nome)) return null;
+          const o2 = Oe(svSX(v2), "depois").texto({ oculto: true });
+          const o3 = Oe(svFixo("ficar", um(ESTADOS, "est")));
+          return fim(`${O3(v1).texto()}, ${o2} e, ${ger(g)}, ${o3.texto({ oculto: true })}`);
+        }),
+        SXm("coordenação adversativa", () => v1 && coordenar([O3(v1), oracaoPronta(`a cabeça estava em outro lugar, ${um(PECAS.cab, "cab")}`)], "mas")),
+        SXm("adjunto + coordenada com advérbio", () => {
+          if (!(v1 && a)) return null;
+          const pm = um(PECAS.porMomento, "pm");
+          const o = ORACAO({ sujeito: sj, sv: svSX(v1, "perfeito", { adv: "só", adjuntos: [um(MODO, "modo")] }) }).texto();
+          return fim(`${pm}, ${a}, e ${o}, ${um(PECAS.comoSe, "cs")}`);
+        }),
+        SXm("reduzida de gerúndio anteposta + coordenação", () => g && v1 && g.nome !== v1.nome && `${cap1(ger(g))}, ${O3(v1).texto()} e ${um(PECAS.resto, "resto")}.`)
       ];
-      return tentarMoldes(moldes, "agir", ctx, opts.semMolde);
+      const t2 = tentarMoldes(moldes, "agir", ctx, opts.semMolde);
+      if (!t2) ULTIMA_CONSTRUCAO = null;
+      return t2;
+    }
+    const ultimaConstrucao = () => ULTIMA_CONSTRUCAO;
+    function oracaoDe(su, x) {
+      if (!x?.partes) return null;
+      ULTIMA_CONSTRUCAO = "oração simples";
+      return cap1(ORACAO({ sujeito: sujeitoSX(su), sv: svSX(x) }).texto()) + ".";
     }
     const infDe = (v) => v.texto.replace(/^(se )?(\S+)/, (m, se, verbo) => (se || "") + (VERBOS.find((x) => conj(x.inf, "pp") === verbo)?.inf || verbo));
     function pensar(S, tema, ctx) {
@@ -2687,7 +3180,7 @@ pousar|pardal libélula corvo vespa
       }
       return null;
     }
-    return exporEstado({ instancia: I, sn: sn2, vp, gesto, ambiente, som, cheiro, luz, descrever: descrever3, agir, pensar, fala, assunto, nomesDe, achar, definirPosse, definirMundo }, { POSSE: POSSE2, MUNDO }, {});
+    return exporEstado({ instancia: I, sn: sn2, vp, gesto, ambiente, som, cheiro, luz, descrever: descrever3, agir, ultimaConstrucao, oracaoDe, pensar, fala, assunto, nomesDe, achar, definirPosse, definirMundo }, { POSSE: POSSE2, MUNDO }, {});
   }
   function onde(amb) {
     return amb.some((a) => ["casa", "escola", "ruina"].includes(a)) ? ONDE_DENTRO : ONDE_FORA;
@@ -2959,8 +3452,8 @@ pousar|pardal libélula corvo vespa
     [/(?<![\p{L}])(já não havia como|tornou-se impossível|ficou impossível)(?![\p{L}])/u, "impossível"],
     [/(?<![\p{L}])(fez o que .{1,30} queria|chegou antes)(?![\p{L}])/u, "cumprido por outro"]
   ];
-  var raiz = (w) => w.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").slice(0, 5);
-  var chaves = (t2) => [...new Set((t2.toLowerCase().match(/\p{L}+/gu) || []).filter((w) => w.length > 3 && !VAZIAS2.has(w)).map(raiz))];
+  var raiz2 = (w) => w.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").slice(0, 5);
+  var chaves = (t2) => [...new Set((t2.toLowerCase().match(/\p{L}+/gu) || []).filter((w) => w.length > 3 && !VAZIAS2.has(w)).map(raiz2))];
   function analisarIntencoes(texto, nomes = []) {
     const fs = frasesDe(texto);
     const nomesRe = nomes.length ? new RegExp(`(?<![\\p{L}])(${nomes.map((n2) => n2.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![\\p{L}])`, "u") : /(?<=\s|^)(\p{Lu}\p{Ll}{2,})(?![\p{L}])/u;
@@ -3211,7 +3704,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.64.0";
+  var VERSAO = "4.65.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -3728,7 +4221,7 @@ pousar|pardal libélula corvo vespa
   líder chefe herói heroína vilão vilã inimigo inimiga aliado aliada sobrevivente prisioneiro prisioneira
   pescador pescadora fazendeiro fazendeira ferreiro motorista piloto marinheiro pirata mensageiro espião espiã`;
   var COLETIVOS = "multidão povo soldados guardas aldeões moradores alunos estudantes pessoas homens mulheres crianças inimigos aliados feiticeiros bruxos monges sacerdotes piratas bandidos cavaleiros guerreiros espectadores clientes passageiros";
-  function plural2(p) {
+  function plural3(p) {
     if (/ão$/.test(p)) return [p.replace(/ão$/, "ões"), p.replace(/ão$/, "ães"), p.replace(/ão$/, "ãos")];
     if (/[aeiouáéíóúâêô]$/.test(p)) return [p + "s"];
     if (/m$/.test(p)) return [p.replace(/m$/, "ns")];
@@ -4556,7 +5049,7 @@ pousar|pardal libélula corvo vespa
     if (/(ada|ados|adas|ida|idos|idas)$/.test(f)) return { tempo: "particípio", pessoa: null };
     return null;
   }
-  function conjugar(lema, tempo, i = 2) {
+  function conjugar2(lema, tempo, i = 2) {
     const m = String(lema).match(/^(.*)(ar|er|ir)$/);
     if (IRREGULARES[lema]) {
       const lista6 = IRREGULARES[lema].split(" ");
@@ -4779,7 +5272,7 @@ pousar|pardal libélula corvo vespa
       if (a.traços.tempo === "infinitivo") return novoLema;
       const tp = tempoEPessoa(formaOriginal, a.lema);
       if (!tp) return null;
-      return conjugar(novoLema, tp.tempo, tp.i ?? 2);
+      return conjugar2(novoLema, tp.tempo, tp.i ?? 2);
     }
     let w = novoLema;
     if (a.traços && a.traços.genero === "feminino" && /o$/.test(w)) w = w.replace(/o$/, "a");
@@ -5915,11 +6408,11 @@ pousar|pardal libélula corvo vespa
       for (const [sub2, s] of Object.entries(c.subtipos)) {
         for (const p of lista2(s.p)) {
           if (p.includes("_")) continue;
-          for (const f of [p, ...plural2(p)]) if (!subst.has(f)) subst.set(f, `${cat}.${sub2}`);
+          for (const f of [p, ...plural3(p)]) if (!subst.has(f)) subst.set(f, `${cat}.${sub2}`);
         }
       }
     }
-    for (const p of lista2(PESSOAS_COMUNS)) for (const f of [p, ...plural2(p)]) if (!subst.has(f)) subst.set(f, "personagem.sem_nome");
+    for (const p of lista2(PESSOAS_COMUNS)) for (const f of [p, ...plural3(p)]) if (!subst.has(f)) subst.set(f, "personagem.sem_nome");
     for (const p of lista2(COLETIVOS)) if (!subst.has(p)) subst.set(p, "personagem.coletivo");
     IDX = { fech, adv, verbo, adj, subst };
     return IDX;
@@ -6053,7 +6546,7 @@ pousar|pardal libélula corvo vespa
             if (!multi.has(toks[0])) multi.set(toks[0], []);
             multi.get(toks[0]).push({ toks, cat, sub: sub2, lema: toks.join(" ") });
           } else {
-            for (const f of [p, ...plural2(p)]) if (!um.has(f)) um.set(f, { cat, sub: sub2, lema: p });
+            for (const f of [p, ...plural3(p)]) if (!um.has(f)) um.set(f, { cat, sub: sub2, lema: p });
           }
         }
       }
@@ -6061,7 +6554,7 @@ pousar|pardal libélula corvo vespa
     const pessoas = /* @__PURE__ */ new Set();
     for (const p of lista3(PESSOAS_COMUNS)) {
       pessoas.add(p);
-      for (const f of plural2(p)) pessoas.add(f);
+      for (const f of plural3(p)) pessoas.add(f);
     }
     const coletivos = new Set(lista3(COLETIVOS));
     IDX2 = { um, multi, pessoas, coletivos };
@@ -6939,7 +7432,7 @@ pousar|pardal libélula corvo vespa
     }
     return out;
   }
-  var PRON = { ele: "m", ela: "f", eles: "m", elas: "f" };
+  var PRON2 = { ele: "m", ela: "f", eles: "m", elas: "f" };
   function extrairEventos(frases, ident, mundo2, narrador) {
     const I = indice4();
     const eventos = [];
@@ -7015,15 +7508,15 @@ pousar|pardal libélula corvo vespa
           const antMen = texto.slice(Math.max(0, ultimaAntes.a - 6), ultimaAntes.a).toLowerCase();
           if (!/\b(para|pra|com|de|a|ao|contra|sobre|sem)\s*$/.test(antMen) || antesDoVerbo.length === 1) agente = ultimaAntes.nome;
         }
-        const pronAntes = toks.slice(0, k).reverse().find((x) => PRON[x.w] || x.w === "eu" || x.w === "nós");
+        const pronAntes = toks.slice(0, k).reverse().find((x) => PRON2[x.w] || x.w === "eu" || x.w === "nós");
         if (pronAntes && (!ultimaAntes || pronAntes.ini > ultimaAntes.a)) {
           if (pronAntes.w === "eu" || pronAntes.w === "nós") agente = narrador.pessoa === 1 ? "narrador" : agente;
-          else agente = ultimoPorGenero[PRON[pronAntes.w]] || (ultimoNomeado && (!genero.get(ultimoNomeado) || genero.get(ultimoNomeado) === PRON[pronAntes.w]) ? ultimoNomeado : agente);
+          else agente = ultimoPorGenero[PRON2[pronAntes.w]] || (ultimoNomeado && (!genero.get(ultimoNomeado) || genero.get(ultimoNomeado) === PRON2[pronAntes.w]) ? ultimoNomeado : agente);
         }
         const semSujeito = !antesDoVerbo.length && !pronAntes;
         if (narrador.pessoa === 1 && semSujeito && (/(ei|amos|emos|imos)$/.test(b) || /o$/.test(b) && !tempo && b.length > 3 || /i$/.test(b) && tempo === "perfeito")) agente = "narrador";
         const indef = toks.slice(Math.max(0, k - 2), k).reverse().find((x) => /^(todos|todas|alguém|ambos|ambas|eles|elas)$/.test(x.w));
-        if (indef && !(pronAntes && pronAntes.ini > indef.ini) && !(ultimaAntes && ultimaAntes.a > indef.ini)) agente = PRON[indef.w] ? agente || indef.w : indef.w;
+        if (indef && !(pronAntes && pronAntes.ini > indef.ini) && !(ultimaAntes && ultimaAntes.a > indef.ini)) agente = PRON2[indef.w] ? agente || indef.w : indef.w;
         if (ninguem) agente = null;
         else if (!agente && hit.chave.startsWith("mundo.")) agente = null;
         else if (!agente) agente = ultimoAgente;
@@ -8224,7 +8717,7 @@ N11.extincao 0.5: sumir desaparecer
     const n = String(nome || "").toLowerCase().trim();
     return FEM_EXTRA.has(n) || FEM.test(n) && !MASC_A.test(n);
   };
-  function artigo(nome) {
+  function artigo2(nome) {
     if (!nome) return "";
     if (/^(o|a|os|as|um|uma) /i.test(nome) || /^[\p{Lu}]/u.test(nome)) return nome;
     const f = ehFem(nome);
@@ -8232,7 +8725,7 @@ N11.extincao 0.5: sumir desaparecer
     return `${f ? "a" : "o"}${pl ? "s" : ""} ${nome}`;
   }
   var contrair2 = (t2) => t2.replace(/\bEm (o|a|os|as) /g, (_, a) => `N${a} `).replace(/\bDe (o|a|os|as) /g, (_, a) => `D${a} `).replace(/\b(de|em|por) (o|a|os|as) /g, (_, p, a) => ({ de: "d", em: "n", por: "pel" })[p] + (p === "por" ? (a[0] === "o" ? "o" : "a") + (a.endsWith("s") ? "s" : "") : a) + " ").replace(/\ba (o|os) /g, (_, a) => `a${a} `.replace("aa", "ao").replace("ao", "ao")).replace(/\ba a /g, "à ").replace(/\ba as /g, "às ").replace(/\bao /g, "ao ");
-  var cap = (s) => s.replace(/^(\s*[—–-]?\s*)(\p{Ll})/u, (_, a, b) => a + b.toUpperCase());
+  var cap2 = (s) => s.replace(/^(\s*[—–-]?\s*)(\p{Ll})/u, (_, a, b) => a + b.toUpperCase());
   function concordarCom(adj, fem) {
     if (!fem) return adj;
     if (/ /.test(adj)) {
@@ -8511,8 +9004,8 @@ N11.extincao 0.5: sumir desaparecer
   function preencher(molde, ficha, lugar, lugar2) {
     const p = ficha.papel;
     const fem = (k) => p[k]?.genero === "f";
-    let s = molde.replace(/\{a:L\}/g, () => ehFem(lugar) ? "a" : "o").replace(/\{os:(\w)(\w)\}/g, (_, x, y) => fem(x) && fem(y) ? "as" : "os").replace(/\{a:(\w)\}/g, (_, k) => fem(k) ? "a" : "o").replace(/\{ele:(\w)\}/g, (_, k) => fem(k) ? "ela" : "ele").replace(/\{([PABM])\}/g, (_, k) => p[k]?.nome || "alguém").replace(/\{O\}/g, artigo(ficha.objeto)).replace(/\{L\}/g, artigo(lugar)).replace(/\{L2\}/g, artigo(lugar2));
-    return cap(contrair2(s));
+    let s = molde.replace(/\{a:L\}/g, () => ehFem(lugar) ? "a" : "o").replace(/\{os:(\w)(\w)\}/g, (_, x, y) => fem(x) && fem(y) ? "as" : "os").replace(/\{a:(\w)\}/g, (_, k) => fem(k) ? "a" : "o").replace(/\{ele:(\w)\}/g, (_, k) => fem(k) ? "ela" : "ele").replace(/\{([PABM])\}/g, (_, k) => p[k]?.nome || "alguém").replace(/\{O\}/g, artigo2(ficha.objeto)).replace(/\{L\}/g, artigo2(lugar)).replace(/\{L2\}/g, artigo2(lugar2));
+    return cap2(contrair2(s));
   }
   function escrever(ficha0, ler = null) {
     const ficha = normalizarFicha(ficha0);
@@ -8525,8 +9018,8 @@ N11.extincao 0.5: sumir desaparecer
     const w = mundo(ficha);
     let cena = 0;
     const porCena = Math.ceil(plano.enredo.length / (ficha.cenas || 5));
-    if (ficha.inicio) frases.push({ texto: cap(ficha.inicio.trim().replace(/([^.!?])$/, "$1.")), beat: null, d: "D3" });
-    frases.push({ texto: cap(contrair2(`${artigo(w.lugar)} era ${concordarCom(rnd.escolher(tom.adjL), ehFem(w.lugar))}.`)), beat: null, d: "D2.2" });
+    if (ficha.inicio) frases.push({ texto: cap2(ficha.inicio.trim().replace(/([^.!?])$/, "$1.")), beat: null, d: "D3" });
+    frases.push({ texto: cap2(contrair2(`${artigo2(w.lugar)} era ${concordarCom(rnd.escolher(tom.adjL), ehFem(w.lugar))}.`)), beat: null, d: "D2.2" });
     plano.enredo.forEach((b, i) => {
       if (i && i % porCena === 0) {
         cena++;
@@ -8576,8 +9069,8 @@ N11.extincao 0.5: sumir desaparecer
     const quadro = QUADROS_INTERIOR[Math.floor(rnd() * QUADROS_INTERIOR.length)];
     const G2 = gestos[Math.floor(rnd() * gestos.length)];
     const Gini = /^(o|a|os|as) /.test(G2) ? G2 : `${P4.nome} ${G2}`;
-    const texto = quadro.startsWith("{G}") ? quadro.replace("{G}", cap(Gini)) : quadro.replace("{G}", G2);
-    return { texto: cap(texto.replace("{P}", P4.nome).replace("{aE}", artigo(emo)).replace("{E}", emo)), beat: null, d: "D4.6" };
+    const texto = quadro.startsWith("{G}") ? quadro.replace("{G}", cap2(Gini)) : quadro.replace("{G}", G2);
+    return { texto: cap2(texto.replace("{P}", P4.nome).replace("{aE}", artigo2(emo)).replace("{E}", emo)), beat: null, d: "D4.6" };
   }
   function realizarBeat(b, w, ficha, rnd, usados, ler) {
     const B = BEATS[b];
@@ -8992,7 +9485,7 @@ N11.extincao 0.5: sumir desaparecer
       const ant = H.objetos.filter((o) => o !== objeto2 && !H.lembrados?.has(o)).slice(-1)[0];
       if (ant) {
         (H.lembrados || (H.lembrados = /* @__PURE__ */ new Set())).add(ant);
-        out.push(`${P4} ainda guardava ${artigo(ant)} da última aventura.`);
+        out.push(`${P4} ainda guardava ${artigo2(ant)} da última aventura.`);
       }
       if (H.cicatrizes.length) out.push(`${P4} ainda tinha a cicatriz daquela noite.`);
       else if (H.ultimaLuta && !H.marcaDita) {
@@ -9001,12 +9494,12 @@ N11.extincao 0.5: sumir desaparecer
       }
       const est = H.antag[A.nome];
       if (est === "derrotado") out.push(`${A.nome} estava livre de novo.`);
-      if (est && est.startsWith("venceu:")) out.push(`${A.nome} ainda tinha ${artigo(est.slice(7))}.`);
+      if (est && est.startsWith("venceu:")) out.push(`${A.nome} ainda tinha ${artigo2(est.slice(7))}.`);
       for (const [nome, e] of Object.entries(H.antag)) if (e === "aliado" && nome !== A.nome && !H.aliados.includes(nome)) {
         H.aliados.push(nome);
         out.push(`${nome} agora era aliad${antags.find((x) => x.nome === nome)?.genero === "f" ? "a" : "o"} de ${P4}.`);
       }
-      return out.map(cap);
+      return out.map(cap2);
     };
     for (let k = 0; k < nArcos; k++) {
       const ultimo = k === nArcos - 1;
@@ -9025,7 +9518,7 @@ N11.extincao 0.5: sumir desaparecer
       }
       const fa = { ...ficha, papel: { ...ficha.papel, A }, lugares, objeto };
       const atos = planejarArco(fa, rnd, nSeq, destino, ultimo, k === 0);
-      const titulo = `Arco ${ROMANO[k] || k + 1} — ${cap(artigo(objeto))}`;
+      const titulo = `Arco ${ROMANO[k] || k + 1} — ${cap2(artigo2(objeto))}`;
       plano.push({ arco: k, titulo, antagonista: A.nome, objeto, lugares, destino, atos });
       const w = mundo(fa);
       let descrito = null;
@@ -9046,7 +9539,7 @@ N11.extincao 0.5: sumir desaparecer
               abertura.push(/,$/.test(tr) ? tr.replace(/,$/, `, ${ceu.replace(/^(\p{Lu})/u, (m) => m.toLowerCase())}`) : `${tr} ${ceu}`);
             }
             if (descrito !== w.lugar) {
-              abertura.push(cap(contrair2(`${artigo(w.lugar)} era ${concordarCom(novo(tom.adjL, "adj:"), ehFem(w.lugar))}.`)));
+              abertura.push(cap2(contrair2(`${artigo2(w.lugar)} era ${concordarCom(novo(tom.adjL, "adj:"), ehFem(w.lugar))}.`)));
               descrito = w.lugar;
             }
             const beatAbre = id.beat;
@@ -9208,7 +9701,7 @@ N11.extincao 0.5: sumir desaparecer
       for (const v0 of m[3].trim().split(/\s+/)) {
         const v = v0.replace(/-se$/, "");
         for (const [tempo, p] of [["perfeito", 2], ["imperfeito", 2], ["presente", 2]]) {
-          const f = conjugar(v, tempo, p);
+          const f = conjugar2(v, tempo, p);
           if (!f) continue;
           const nomes = [rnd.escolher(BANCO.nomes), rnd.escolher(BANCO.nomes)];
           itens.push({ texto: `${nomes[0]} ${f} ${rnd() < 0.5 ? nomes[1] : "o " + rnd.escolher(BANCO.objetos)}.`, chave: `${m[1]}.${m[2]}`, mascarar: nomes });
@@ -9474,7 +9967,7 @@ N11.extincao 0.5: sumir desaparecer
     while (m = re.exec(texto)) out.push({ t: m[0], ini: m.index, fim: m.index + m[0].length });
     return out;
   };
-  var cap2 = (s) => s ? s[0].toUpperCase() + s.slice(1) : s;
+  var cap3 = (s) => s ? s[0].toUpperCase() + s.slice(1) : s;
   var MASC_A2 = /^(dia|mapa|planeta|poeta|cometa|problema|tema|sistema|programa|clima|drama|idioma|fantasma|profeta|pirata|atleta|guia|monarca|patriarca|samurai)$/;
   var femHeur = (w) => /(a|ção|dade|gem|ez)$/.test(w) && !MASC_A2.test(w);
   function comArtigo(nome) {
@@ -9484,7 +9977,7 @@ N11.extincao 0.5: sumir desaparecer
     return `${g === "f" ? "a" : "o"}${pl ? "s" : ""} ${nome}`;
   }
   var contrair3 = (t2) => t2.replace(/\b(em|de|por) (o|a|os|as) /g, (_, p, a) => (p === "em" ? "n" : p === "de" ? "d" : "pel") + (p === "por" ? (a.startsWith("o") ? "o" : "a") + (a.endsWith("s") ? "s" : "") : a) + " ").replace(/\ba (o|os) /g, "a$1 ".replace("aa", "ao"));
-  var participio = (lema) => PARTICIPIOS[lema] || conjugar(lema, "particípio") || lema.replace(/ar$/, "ado").replace(/[ei]r$/, "ido");
+  var participio = (lema) => PARTICIPIOS[lema] || conjugar2(lema, "particípio") || lema.replace(/ar$/, "ado").replace(/[ei]r$/, "ido");
   var generoGuess = (nome) => {
     const w = String(nome || "").replace(/^(o|a|os|as|um|uma)\s+/i, "").split(/\s+/)[0].toLowerCase();
     if (/^(a|as|uma)\s/i.test(nome)) return "f";
@@ -9500,7 +9993,7 @@ N11.extincao 0.5: sumir desaparecer
     return w;
   }
   var estadoAntes = (depois) => OPOSTOS[depois.replace(/a(s?)$/, "o$1").replace(/s$/, "")] || null;
-  var perfeito3 = (lema) => conjugar(lema, "perfeito", 2) || lema;
+  var perfeito3 = (lema) => conjugar2(lema, "perfeito", 2) || lema;
   function falanteDe(f) {
     const m = f.texto.match(/[—–]\s*(?:\p{L}+\s+)?(disse|perguntou|respondeu|gritou|sussurrou|murmurou|falou|exclamou|retrucou|ameaçou|prometeu|confessou|mentiu|ordenou|pediu|declarou|implorou|rosnou|riu|suspirou)\s+([\p{Lu}][\p{L}'-]*|ele|ela)/u);
     return m ? m[2] : null;
@@ -9567,7 +10060,7 @@ N11.extincao 0.5: sumir desaparecer
       const lemas = lemasDe(tk.t);
       if (!lemas.length) continue;
       let tempo = tempoDe(tk.t);
-      if (!tempo && /(ia|iam)$/.test(tk.t.toLowerCase()) && lemas.some((l) => /[ei]r$/.test(l) && [conjugar(l, "imperfeito", 2), conjugar(l, "imperfeito", 5)].includes(tk.t.toLowerCase()))) tempo = "imperfeito";
+      if (!tempo && /(ia|iam)$/.test(tk.t.toLowerCase()) && lemas.some((l) => /[ei]r$/.test(l) && [conjugar2(l, "imperfeito", 2), conjugar2(l, "imperfeito", 5)].includes(tk.t.toLowerCase()))) tempo = "imperfeito";
       const emFala = tk.ini < fimFala;
       const antes = toks.slice(Math.max(0, k - 2), k).map((x) => x.t.toLowerCase());
       const negado = antes.some((x) => NEG2.has(x));
@@ -10173,7 +10666,7 @@ N11.extincao 0.5: sumir desaparecer
           virtual: e.modo !== "aconteceu",
           evento: e.id,
           participantes: [...new Set([e.agente, e.alvo, e.instrumento, e.lugar].filter(Boolean))],
-          descricao: `${e.agente || cap2(quem || "—")} · ${e.lema}${e.alvo ? " → " + e.alvo : ""}${e.lugar ? " @ " + e.lugar : ""}`
+          descricao: `${e.agente || cap3(quem || "—")} · ${e.lema}${e.alvo ? " → " + e.alvo : ""}${e.lugar ? " @ " + e.lugar : ""}`
         };
         if (muda && quem && !sit.virtual) {
           const dep = concordar2(participio(e.lema), quem);
@@ -10877,14 +11370,14 @@ N11.extincao 0.5: sumir desaparecer
     const lugar = sit.lugar && sit.lugar !== sit.alvo ? contrair3(` em ${comArtigo(sit.lugar)} `).trimEnd() : "";
     const pf = perfeito3(sit.lema);
     const out = [
-      { d: "D1.2", nome: "Representar · ação", texto: `${cap2(A)} ${pf}${alvo}${lugar}.` },
-      { d: "D4.1", nome: "Interiorizar · percepção", texto: `${cap2(A)} sentiu o instante em que ${pf}${alvo}, como se o corpo agisse antes da mente.` },
-      { d: "D4.8", nome: "Interiorizar · intenção", texto: `${cap2(A)} pensou em ${sit.lema}${alvo}${lugar}.` },
+      { d: "D1.2", nome: "Representar · ação", texto: `${cap3(A)} ${pf}${alvo}${lugar}.` },
+      { d: "D4.1", nome: "Interiorizar · percepção", texto: `${cap3(A)} sentiu o instante em que ${pf}${alvo}, como se o corpo agisse antes da mente.` },
+      { d: "D4.8", nome: "Interiorizar · intenção", texto: `${cap3(A)} pensou em ${sit.lema}${alvo}${lugar}.` },
       { d: "D5.4", nome: "Enunciar · comissivo", texto: `— Vou ${sit.lema}${alvo} — disse ${A}.` },
-      { d: "D5.1", nome: "Enunciar · assertivo (relato)", texto: `— Eu ${conjugar(sit.lema, "perfeito", 0) || pf}${alvo}${lugar} — contou ${A}.` },
+      { d: "D5.1", nome: "Enunciar · assertivo (relato)", texto: `— Eu ${conjugar2(sit.lema, "perfeito", 0) || pf}${alvo}${lugar} — contou ${A}.` },
       { d: "D3.2", nome: "Expor · anteceder", texto: `Tempos antes, ${A} já havia ${participio(sit.lema)}${alvo}${lugar}.` },
       { d: "D8.1", nome: "Estruturar · sumário", texto: `Durante dias, ${A} voltou a ${sit.lema}${alvo}${lugar}, sempre do mesmo jeito.` },
-      { d: "D2.4", nome: "Descrever · gesto", texto: `${cap2(A)} tinha o porte de quem acabara de ${sit.lema}${alvo}.` }
+      { d: "D2.4", nome: "Descrever · gesto", texto: `${cap3(A)} tinha o porte de quem acabara de ${sit.lema}${alvo}.` }
     ];
     return out.filter((x) => !opcoes.so || opcoes.so.includes(x.d));
   }
@@ -16388,7 +16881,7 @@ N11.extincao 0.5: sumir desaparecer
     POSITIVAS: () => POSITIVAS,
     TEMPERAMENTO: () => TEMPERAMENTO,
     TIPOS_PENSAMENTO: () => TIPOS_PENSAMENTO,
-    artigo: () => artigo2,
+    artigo: () => artigo3,
     criarAfeto: () => criarAfeto
   });
   var EMOCOES3 = {
@@ -16669,13 +17162,13 @@ N11.extincao 0.5: sumir desaparecer
       const pc = causa ? esc2([`, por causa de ${causa}`, ` — tudo por ${causa}`, `, e a causa tinha nome: ${causa}`], "pcausa") : "";
       const L3 = {
         nomeada: [
-          `${S} sentiu ${artigo2(nome)} ${int} subir${pc}.`,
+          `${S} sentiu ${artigo3(nome)} ${int} subir${pc}.`,
           `Era ${nome}, ${int}, o que ${S} sentia agora${pc}.`,
-          `${cap14(artigo2(nome))} chegou de uma vez${pc}, e ${S} não teve como fingir.`,
+          `${cap14(artigo3(nome))} chegou de uma vez${pc}, e ${S} não teve como fingir.`,
           `Havia ${nome} ali, ${int}, e ${S} não tentou esconder.`
         ],
         mostrada: [`${S} ${gesto}.`, `${S} ${gesto}${pc}.`, `Sem dizer nada, ${S} ${gesto}.`],
-        corpo: [`${S} sentiu ${corpo}${pc}.`, `${S} sentiu ${corpo} e entendeu que era ${nome}.`, `${S} reconheceu ${artigo2(nome)} pelo que fazia com ${P4[id]?.genero === "f" ? "ela" : "ele"}: ${corpo}.`],
+        corpo: [`${S} sentiu ${corpo}${pc}.`, `${S} sentiu ${corpo} e entendeu que era ${nome}.`, `${S} reconheceu ${artigo3(nome)} pelo que fazia com ${P4[id]?.genero === "f" ? "ela" : "ele"}: ${corpo}.`],
         tendencia: [`${S} ${TENDENCIA[emo.e]}${pc}.`, `Por um instante, ${S} ${TENDENCIA[emo.e]}; não fez nada.`, `${S} sentiu ${corpo} e ${TENDENCIA[emo.e]}.`],
         regulada: [`${S} ${esc2(t2.disfarce, "disf" + id)}, mas por dentro era ${nome}.`, `Por fora, ${S} ${esc2(t2.disfarce, "disf" + id)}; por dentro, sentia ${corpo}.`]
       };
@@ -16690,7 +17183,7 @@ N11.extincao 0.5: sumir desaparecer
       const corpo = esc2(CORPO[d.e] || ["um resto de aperto no peito"], "ecoC" + d.e);
       return { e: d.e, texto: esc2([
         `Ainda sobrava em ${S} um resto de ${E2.nome}.`,
-        `${cap14(artigo2(E2.nome))} de antes não tinha ido embora de todo; ${S} ainda sentia ${corpo}.`,
+        `${cap14(artigo3(E2.nome))} de antes não tinha ido embora de todo; ${S} ainda sentia ${corpo}.`,
         `${S} continuava ${E2.adj}, mesmo tentando pensar em outra coisa.`,
         `De vez em quando, sem aviso, ${S} voltava a sentir ${corpo}.`
       ], "eco" + d.e).replace(/^(\p{Ll})/u, (x) => x.toUpperCase()) };
@@ -16750,7 +17243,7 @@ N11.extincao 0.5: sumir desaparecer
     }
     return exporEstado({ compactar, avaliar: avaliar2, sentir, decair, dominante, humor, valencia: valencia2, frase, eco, pensamento, tipoDePensamento, sentimentoAtual, corpoAtual, resumo, estado: estado2, temperamento: tmp2 }, { st, log, LF }, {});
   }
-  function artigo2(nome) {
+  function artigo3(nome) {
     const fem = /(ção|são|dão|dade|eza|ança|ença|ia|ura|a)$/.test(nome.split(" ")[0]) && !/^(medo|alívio|orgulho|carinho|ódio)/.test(nome);
     return (fem ? "a " : "o ") + nome;
   }
@@ -17837,7 +18330,7 @@ N11.extincao 0.5: sumir desaparecer
   };
   var contraiDe = (o) => o.replace(/^o /, "do ").replace(/^a /, "da ").replace(/^os /, "dos ").replace(/^as /, "das ");
   var contraiEm = (o) => o.replace(/^o /, "no ").replace(/^a /, "na ").replace(/^os /, "nos ").replace(/^as /, "nas ");
-  var cap3 = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  var cap4 = (s) => s.charAt(0).toUpperCase() + s.slice(1);
   var EXPRESSOES3 = { debochado: ["Relaxa.", "Fala sério.", "Que drama.", "Confia."], severo: ["Sem desculpas.", "De novo.", "Concentre-se."], formal: ["Com todo o respeito.", "Convém lembrar.", "Naturalmente."], frio: ["Tanto faz.", "Não importa.", "Trabalho é trabalho."], calmo: ["Calma.", "Tudo tem seu tempo.", "Pense nisso."], seco: ["Hm.", "Certo.", "Que seja."], ironica: ["Que surpresa.", "Claro, claro.", "Ótimo plano."] };
   var FORMAL_BASE = { formal: 0.9, severo: 0.7, frio: 0.55, calmo: 0.6, seco: 0.45, debochado: 0.15 };
   var TITULO2 = { X: "ancião", M: "mestre" };
@@ -18012,7 +18505,7 @@ N11.extincao 0.5: sumir desaparecer
       const m = pick(pool.filter((x) => (usoMolde.get(x) || 0) === menor));
       usoMolde.set(m, (usoMolde.get(m) || 0) + 1);
       if (!m) return null;
-      return m.replace("{O}", cap3(o)).replace("{o}", o).replace("{pr}", pr || "").replace("{de_o}", contraiDe(o)).replace("{em_o}", contraiEm(o)).replace("{sobre_o}", "sobre " + o);
+      return m.replace("{O}", cap4(o)).replace("{o}", o).replace("{pr}", pr || "").replace("{de_o}", contraiDe(o)).replace("{em_o}", contraiEm(o)).replace("{sobre_o}", "sobre " + o);
     }
     function tratamento(fal, ouv) {
       const pf = perfil(fal);
@@ -18186,271 +18679,6 @@ N11.extincao 0.5: sumir desaparecer
     sujeitoInicial: () => sujeitoInicial,
     validarConectivo: () => validarConectivo
   });
-
-  // engine/src/morfologia.js
-  var morfologia_exports = {};
-  __export(morfologia_exports, {
-    PRONOMES: () => PRONOMES,
-    TEMPOS_VERBAIS: () => TEMPOS_VERBAIS,
-    artigo: () => artigo3,
-    concordarAdj: () => concordarAdj,
-    conjAntigo: () => conjAntigo,
-    conjugar: () => conjugar2,
-    contrairPrep: () => contrairPrep,
-    feminino: () => feminino,
-    lematizar: () => lematizar,
-    plural: () => plural3,
-    pronomeSujeito: () => pronomeSujeito,
-    registrarLemas: () => registrarLemas,
-    trocarPessoa: () => trocarPessoa
-  });
-  var TEMPOS_VERBAIS = ["presente", "perfeito", "imperfeito", "mais-que-perfeito", "futuro", "futuro do pretérito", "subjuntivo presente", "subjuntivo imperfeito", "subjuntivo futuro", "imperativo", "infinitivo pessoal", "gerúndio", "particípio", "infinitivo"];
-  var SUF = {
-    ar: { presente: "o as a amos ais am", perfeito: "ei aste ou amos astes aram", imperfeito: "ava avas ava ávamos áveis avam" },
-    er: { presente: "o es e emos eis em", perfeito: "i este eu emos estes eram", imperfeito: "ia ias ia íamos íeis iam" },
-    ir: { presente: "o es e imos is em", perfeito: "i iste iu imos istes iram", imperfeito: "ia ias ia íamos íeis iam" }
-  };
-  var IRR = {
-    ser: { presente: "sou és é somos sois são", perfeito: "fui foste foi fomos fostes foram", imperfeito: "era eras era éramos éreis eram", subjPres: "seja sejas seja sejamos sejais sejam", part: "sido", ger: "sendo", imper: "- sê seja sejamos sede sejam" },
-    estar: { presente: "estou estás está estamos estais estão", perfeito: "estive estiveste esteve estivemos estivestes estiveram", subjPres: "esteja estejas esteja estejamos estejais estejam" },
-    ter: { presente: "tenho tens tem temos tendes têm", perfeito: "tive tiveste teve tivemos tivestes tiveram", imperfeito: "tinha tinhas tinha tínhamos tínheis tinham" },
-    haver: { presente: "hei hás há havemos haveis hão", perfeito: "houve houveste houve houvemos houvestes houveram", subjPres: "haja hajas haja hajamos hajais hajam" },
-    ir: { presente: "vou vais vai vamos ides vão", perfeito: "fui foste foi fomos fostes foram", subjPres: "vá vás vá vamos vades vão", imper: "- vai vá vamos ide vão" },
-    vir: { presente: "venho vens vem vimos vindes vêm", perfeito: "vim vieste veio viemos viestes vieram", imperfeito: "vinha vinhas vinha vínhamos vínheis vinham", part: "vindo", ger: "vindo" },
-    fazer: { presente: "faço fazes faz fazemos fazeis fazem", perfeito: "fiz fizeste fez fizemos fizestes fizeram", fut: "far", part: "feito" },
-    dizer: { presente: "digo dizes diz dizemos dizeis dizem", perfeito: "disse disseste disse dissemos dissestes disseram", fut: "dir", part: "dito" },
-    trazer: { presente: "trago trazes traz trazemos trazeis trazem", perfeito: "trouxe trouxeste trouxe trouxemos trouxestes trouxeram", fut: "trar" },
-    poder: { presente: "posso podes pode podemos podeis podem", perfeito: "pude pudeste pôde pudemos pudestes puderam" },
-    querer: { presente: "quero queres quer queremos quereis querem", perfeito: "quis quiseste quis quisemos quisestes quiseram", subjPres: "queira queiras queira queiramos queirais queiram" },
-    saber: { presente: "sei sabes sabe sabemos sabeis sabem", perfeito: "soube soubeste soube soubemos soubestes souberam", subjPres: "saiba saibas saiba saibamos saibais saibam" },
-    caber: { presente: "caibo cabes cabe cabemos cabeis cabem", perfeito: "coube coubeste coube coubemos coubestes couberam" },
-    "pôr": { presente: "ponho pões põe pomos pondes põem", perfeito: "pus puseste pôs pusemos pusestes puseram", imperfeito: "punha punhas punha púnhamos púnheis punham", part: "posto", ger: "pondo", fut: "por" },
-    ver: { presente: "vejo vês vê vemos vedes veem", perfeito: "vi viste viu vimos vistes viram", part: "visto" },
-    dar: { presente: "dou dás dá damos dais dão", perfeito: "dei deste deu demos destes deram", subjPres: "dê dês dê demos deis deem" },
-    ler: { presente: "leio lês lê lemos ledes leem", perfeito: "li leste leu lemos lestes leram" },
-    crer: { presente: "creio crês crê cremos credes creem", perfeito: "cri creste creu cremos crestes creram" },
-    rir: { presente: "rio ris ri rimos rides riem", perfeito: "ri riste riu rimos ristes riram" },
-    sorrir: { presente: "sorrio sorris sorri sorrimos sorrides sorriem", perfeito: "sorri sorriste sorriu sorrimos sorristes sorriram" },
-    sair: { presente: "saio sais sai saímos saís saem", perfeito: "saí saíste saiu saímos saístes saíram", imperfeito: "saía saías saía saíamos saíeis saíam", part: "saído" },
-    cair: { presente: "caio cais cai caímos caís caem", perfeito: "caí caíste caiu caímos caístes caíram", imperfeito: "caía caías caía caíamos caíeis caíam", part: "caído" },
-    trair: { presente: "traio trais trai traímos traís traem", perfeito: "traí traíste traiu traímos traístes traíram", imperfeito: "traía traías traía traíamos traíeis traíam", part: "traído" },
-    ouvir: { presente: "ouço ouves ouve ouvimos ouvis ouvem" },
-    pedir: { presente: "peço pedes pede pedimos pedis pedem" },
-    medir: { presente: "meço medes mede medimos medis medem" },
-    perder: { presente: "perco perdes perde perdemos perdeis perdem" },
-    valer: { presente: "valho vales vale valemos valeis valem" },
-    dormir: { presente: "durmo dormes dorme dormimos dormis dormem" },
-    sentir: { presente: "sinto sentes sente sentimos sentis sentem" },
-    mentir: { presente: "minto mentes mente mentimos mentis mentem" },
-    seguir: { presente: "sigo segues segue seguimos seguis seguem" },
-    conseguir: { presente: "consigo consegues consegue conseguimos conseguis conseguem" },
-    vestir: { presente: "visto vestes veste vestimos vestis vestem" },
-    servir: { presente: "sirvo serves serve servimos servis servem" },
-    preferir: { presente: "prefiro preferes prefere preferimos preferis preferem" },
-    repetir: { presente: "repito repetes repete repetimos repetis repetem" },
-    subir: { presente: "subo sobes sobe subimos subis sobem" },
-    fugir: { presente: "fujo foges foge fugimos fugis fogem" },
-    cobrir: { presente: "cubro cobres cobre cobrimos cobris cobrem", part: "coberto" },
-    abrir: { part: "aberto" },
-    escrever: { part: "escrito" },
-    morrer: { part: "morto" },
-    ganhar: { part: "ganho" },
-    gastar: { part: "gasto" },
-    pagar: { part: "pago" },
-    aceitar: { part: "aceito" },
-    entregar: { part: "entregue" },
-    prender: { part: "preso" },
-    acender: { part: "aceso" },
-    matar: { part: "morto" },
-    odiar: { presente: "odeio odeias odeia odiamos odiais odeiam" },
-    passear: { presente: "passeio passeias passeia passeamos passeais passeiam" },
-    construir: { presente: "construo constróis constrói construímos construís constroem" },
-    destruir: { presente: "destruo destróis destrói destruímos destruís destroem" },
-    "atribuir": { presente: "atribuo atribuis atribui atribuímos atribuís atribuem", perfeito: "atribuí atribuíste atribuiu atribuímos atribuístes atribuíram" }
-  };
-  var PREFIXADOS = [["ter", ["manter", "deter", "conter", "obter", "reter", "entreter", "abster"]], ["pôr", ["propor", "compor", "dispor", "expor", "impor", "opor", "repor", "supor"]], ["ver", ["prever", "rever"]], ["fazer", ["desfazer", "refazer", "satisfazer"]], ["vir", ["convir", "intervir", "provir"]], ["dizer", ["contradizer", "desdizer"]]];
-  for (const [base2, ds] of PREFIXADOS) for (const d of ds) {
-    const pre = d.slice(0, d.length - (base2 === "pôr" ? 3 : base2.length));
-    IRR[d] = Object.fromEntries(Object.entries(IRR[base2]).map(([k, v]) => [k, v.split(" ").map((w) => pre + w).join(" ")]));
-    if (base2 === "ter" || base2 === "vir") IRR[d].presente = IRR[d].presente.split(" ").map((w, i) => i === 1 ? w.replace(/ens$/, "éns") : i === 2 ? w.replace(/em$/, "ém") : w).join(" ");
-  }
-  var tipoConj = (lema) => lema === "pôr" || /por$/.test(lema) && IRR[lema] ? "er" : lema.slice(-2);
-  var raiz2 = (lema) => lema.slice(0, -2);
-  function grafia(r, suf, conj2) {
-    if (conj2 === "ar" && /^[eé]/.test(suf)) return r.replace(/c$/, "qu").replace(/g$/, "gu").replace(/ç$/, "c");
-    if (conj2 !== "ar" && /^[oaá]/.test(suf)) return r.replace(/gu$/, "g").replace(/c$/, "ç").replace(/g$/, "j");
-    return r;
-  }
-  var seis = (s) => s.split(" ");
-  function conjugar2(lema0, tempo = "perfeito", pessoa = 2) {
-    let lema = String(lema0).trim();
-    let clitico = null;
-    const m = lema.match(/^(.*)-(se|me|te|nos)$/);
-    if (m) {
-      lema = m[1];
-      clitico = true;
-    }
-    const f = formaSimples(lema, tempo, pessoa);
-    if (!clitico || f == null) return f;
-    const cl = ["me", "te", "se", "nos", "vos", "se"][pessoa];
-    if (["infinitivo", "gerúndio", "particípio", "infinitivo pessoal"].includes(tempo)) return tempo === "particípio" ? f : `${cl} ${f}`;
-    if (tempo === "imperativo") return `${f}-${cl}`;
-    return `${cl} ${f}`;
-  }
-  function formaSimples(lema, tempo, p) {
-    const irr = IRR[lema];
-    const conj2 = tipoConj(lema);
-    if (!irr && !SUF[conj2]) return null;
-    const r = raiz2(lema === "pôr" ? "por" : lema);
-    const futBase = irr?.fut || (lema === "pôr" ? "por" : lema);
-    if (tempo === "infinitivo") return lema;
-    if (tempo === "gerúndio") return irr?.ger || (lema === "pôr" ? "pondo" : r + { ar: "ando", er: "endo", ir: "indo" }[conj2]);
-    if (tempo === "particípio") return irr?.part || r + (conj2 === "ar" ? "ado" : "ido");
-    if (["presente", "perfeito", "imperfeito"].includes(tempo)) {
-      if (irr?.[tempo]) return seis(irr[tempo])[p];
-      const s = seis(SUF[conj2][tempo])[p];
-      return grafia(r, s, conj2) + s;
-    }
-    if (tempo === "futuro" || tempo === "futuro do pretérito") {
-      return futBase + (tempo === "futuro" ? seis("ei ás á emos eis ão") : seis("ia ias ia íamos íeis iam"))[p];
-    }
-    if (tempo === "subjuntivo presente") {
-      if (irr?.subjPres) return seis(irr.subjPres)[p];
-      const eu = formaSimples(lema, "presente", 0);
-      if (!eu) return null;
-      const st = eu.replace(/o$/, "");
-      const s = seis(conj2 === "ar" ? "e es e emos eis em" : "a as a amos ais am")[p];
-      return (conj2 === "ar" ? grafia(st, s, conj2) : st) + s;
-    }
-    if (["subjuntivo imperfeito", "subjuntivo futuro", "mais-que-perfeito"].includes(tempo)) {
-      const eles = formaSimples(lema, "perfeito", 5);
-      if (!eles) return null;
-      const st = eles.replace(/ram$/, "");
-      const forte = !!IRR[lema]?.perfeito;
-      const acento = (s0) => s0.replace(/a$/, "á").replace(/e$/, forte ? "é" : "ê").replace(/i$/, "í").replace(/o$/, "ô");
-      if (tempo === "subjuntivo imperfeito") return (p === 3 || p === 4 ? acento(st) : st) + seis("sse sses sse ssemos sseis ssem")[p];
-      if (tempo === "subjuntivo futuro") return st + seis("r res r rmos rdes rem")[p];
-      return (p === 3 || p === 4 ? acento(st) : st) + seis("ra ras ra ramos reis ram")[p];
-    }
-    if (tempo === "imperativo") {
-      if (irr?.imper) return seis(irr.imper)[p];
-      if (p === 1) return formaSimples(lema, "presente", 1).replace(/s$/, "");
-      if (p === 4) return lema.replace(/r$/, "i");
-      return formaSimples(lema, "subjuntivo presente", p);
-    }
-    if (tempo === "infinitivo pessoal") return lema + ["", "es", "", "mos", "des", "em"][p];
-    return null;
-  }
-  function conjAntigo(lema, t2 = "pp") {
-    return { pp: () => conjugar2(lema, "perfeito", 2), imp: () => conjugar2(lema, "imperfeito", 2), ger: () => conjugar2(lema, "gerúndio"), ppl: () => conjugar2(lema, "perfeito", 5), impl: () => conjugar2(lema, "imperfeito", 5), part: () => conjugar2(lema, "particípio"), inf: () => lema }[t2]?.() ?? lema;
-  }
-  var PL_AO = { "mão": "mãos", "irmão": "irmãos", "cidadão": "cidadãos", "cristão": "cristãos", "grão": "grãos", "órfão": "órfãos", "órgão": "órgãos", "sótão": "sótãos", "pão": "pães", "cão": "cães", "alemão": "alemães", "capitão": "capitães", "charlatão": "charlatães", "tabelião": "tabeliães", "mamão": "mamões" };
-  var INVAR = /* @__PURE__ */ new Set(["lápis", "ônibus", "pires", "tórax", "vírus", "atlas", "óculos", "tênis", "cais"]);
-  function plural3(w) {
-    if (!w) return w;
-    const l = w.toLowerCase();
-    if (INVAR.has(l)) return w;
-    if (PL_AO[l]) return PL_AO[l];
-    if (/ão$/.test(l)) return w.replace(/ão$/, "ões");
-    if (l === "país") return w.replace(/s$/, "ses");
-    if (/[áéêíóô]s$/.test(l)) return w.slice(0, -2) + { á: "a", é: "e", ê: "e", í: "i", ó: "o", ô: "o" }[l.slice(-2, -1)] + "ses";
-    if (/[aeiou]s$/.test(l)) return w;
-    if (/[rz]$/.test(l)) return w + "es";
-    if (/al$/.test(l)) return w.replace(/al$/, "ais");
-    if (/el$/.test(l)) return /[áéíóú]/.test(l.slice(0, -2)) ? w.replace(/el$/, "eis") : w.replace(/el$/, "éis");
-    if (/ol$/.test(l)) return w.replace(/ol$/, "óis");
-    if (/ul$/.test(l)) return w.replace(/ul$/, "uis");
-    if (/il$/.test(l)) return /[áéíóú]/.test(l.slice(0, -2)) ? w.replace(/il$/, "eis") : w.replace(/il$/, "is");
-    if (/m$/.test(l)) return w.replace(/m$/, "ns");
-    if (/x$/.test(l)) return w;
-    return w + "s";
-  }
-  var FEM_INV = /(e|l|z|m|ista|ar|or[^a]?)$/;
-  function feminino(adj) {
-    const [w, ...resto] = String(adj).split(" ");
-    const tail = resto.length ? " " + resto.join(" ") : "";
-    const especiais = { mau: "má", bom: "boa", judeu: "judia", europeu: "europeia", ateu: "ateia", plebeu: "plebeia", cru: "crua", nu: "nua", são: "sã", vão: "vã", "alemão": "alemã", "chorão": "chorona", "brincalhão": "brincalhona", "trabalhador": "trabalhadora", "falador": "faladora", "acolhedor": "acolhedora", "sedutor": "sedutora", "encantador": "encantadora" };
-    if (especiais[w]) return especiais[w] + tail;
-    if (/o$/.test(w)) return w.replace(/o$/, "a") + tail;
-    if (/ês$/.test(w)) return w.replace(/ês$/, "esa") + tail;
-    if (/ão$/.test(w)) return w.replace(/ão$/, "ã") + tail;
-    if (/eu$/.test(w)) return w.replace(/eu$/, "eia") + tail;
-    if (/dor$/.test(w)) return w + "a" + tail;
-    if (FEM_INV.test(w)) return w + tail;
-    return w + tail;
-  }
-  function concordarAdj(adj, g = "m", pl = false) {
-    const base2 = g === "f" ? feminino(adj) : adj;
-    if (!pl) return base2;
-    const [w, ...resto] = base2.split(" ");
-    return [plural3(w), ...resto].join(" ");
-  }
-  function artigo3(def, g, pl) {
-    return def ? g === "f" ? pl ? "as" : "a" : pl ? "os" : "o" : g === "f" ? pl ? "umas" : "uma" : pl ? "uns" : "um";
-  }
-  var CONTRACOES = {
-    de: { o: "do", a: "da", os: "dos", as: "das", um: "de um", uma: "de uma", ele: "dele", ela: "dela", eles: "deles", elas: "delas", este: "deste", esta: "desta", esse: "desse", essa: "dessa", aquele: "daquele", aquela: "daquela", isso: "disso", isto: "disto", aquilo: "daquilo", aqui: "daqui", ali: "dali" },
-    em: { o: "no", a: "na", os: "nos", as: "nas", um: "num", uma: "numa", uns: "nuns", umas: "numas", ele: "nele", ela: "nela", eles: "neles", elas: "nelas", este: "neste", esta: "nesta", esse: "nesse", essa: "nessa", aquele: "naquele", aquela: "naquela", isso: "nisso", isto: "nisto", aquilo: "naquilo" },
-    a: { o: "ao", a: "à", os: "aos", as: "às", aquele: "àquele", aquela: "àquela", aquilo: "àquilo" },
-    por: { o: "pelo", a: "pela", os: "pelos", as: "pelas" }
-  };
-  function contrairPrep(prep, sn2) {
-    const [w, ...resto] = String(sn2).split(" ");
-    const c = CONTRACOES[prep]?.[w.toLowerCase()];
-    return c ? [c, ...resto].join(" ") : `${prep} ${sn2}`;
-  }
-  var PRONOMES = {
-    reto: [["eu", "eu"], ["tu", "tu"], ["ele", "ela"], ["nós", "nós"], ["vós", "vós"], ["eles", "elas"]],
-    obliquoTono: ["me", "te", "o", "nos", "vos", "os"],
-    obliquoTonoF: ["me", "te", "a", "nos", "vos", "as"],
-    tonico: ["mim", "ti", "ele", "nós", "vós", "eles"],
-    tonicoF: ["mim", "ti", "ela", "nós", "vós", "elas"],
-    possessivo: [["meu", "minha"], ["teu", "tua"], ["seu", "sua"], ["nosso", "nossa"], ["vosso", "vossa"], ["seu", "sua"]]
-  };
-  function pronomeSujeito(pessoa, g = "m") {
-    return PRONOMES.reto[pessoa][g === "f" ? 1 : 0];
-  }
-  var CACHE_LEMA = /* @__PURE__ */ new Map();
-  var INDICE = null;
-  function registrarLemas(lemas) {
-    INDICE || (INDICE = /* @__PURE__ */ new Map());
-    for (const l of lemas) if (/(ar|er|ir|pôr|por)$/.test(l)) indexar(l);
-  }
-  function indexar(lema) {
-    INDICE || (INDICE = /* @__PURE__ */ new Map());
-    for (const t2 of ["presente", "perfeito", "imperfeito", "mais-que-perfeito", "futuro do pretérito", "subjuntivo presente", "subjuntivo imperfeito", "gerúndio", "particípio"]) {
-      const ps = ["gerúndio", "particípio"].includes(t2) ? [null] : [2, 5, 0, 3, 1];
-      for (const p of ps) {
-        const f = formaSimples(lema, t2, p ?? 2);
-        if (f && !INDICE.has(f)) INDICE.set(f, { lema, tempo: t2, pessoa: p });
-      }
-    }
-    if (!INDICE.has(lema)) INDICE.set(lema, { lema, tempo: "infinitivo", pessoa: null });
-  }
-  for (const l of Object.keys(IRR)) indexar(l);
-  function lematizar(forma2) {
-    const f = String(forma2 || "").toLowerCase();
-    if (CACHE_LEMA.has(f)) return CACHE_LEMA.get(f);
-    let r = INDICE?.get(f) || null;
-    if (!r) {
-      const tenta2 = [[/(ou)$/, "ar", "perfeito", 2], [/(aram)$/, "ar", "perfeito", 5], [/(ava)$/, "ar", "imperfeito", 2], [/(avam)$/, "ar", "imperfeito", 5], [/(eu)$/, "er", "perfeito", 2], [/(iu)$/, "ir", "perfeito", 2], [/(eram)$/, "er", "perfeito", 5], [/(iram)$/, "ir", "perfeito", 5], [/(ando)$/, "ar", "gerúndio", null], [/(endo)$/, "er", "gerúndio", null], [/(indo)$/, "ir", "gerúndio", null]];
-      for (const [re, c, t2, p] of tenta2) if (re.test(f) && f.length > 4) {
-        let rz = f.replace(re, "");
-        if (c === "ar") rz = rz.replace(/qu$/, "c").replace(/gu$/, "g");
-        r = { lema: rz + c, tempo: t2, pessoa: p, adivinhado: true };
-        break;
-      }
-    }
-    CACHE_LEMA.set(f, r);
-    return r;
-  }
-  function trocarPessoa(forma2, pessoa) {
-    const r = lematizar(forma2);
-    if (!r || r.pessoa == null) return null;
-    return formaSimples(r.lema, r.tempo, pessoa);
-  }
-
-  // engine/src/discurso.js
   var RELACOES = ["causa", "consequencia", "contraste", "concessao", "condicao", "explicacao", "elaboracao", "exemplificacao", "comparacao", "sequencia", "motivacao", "evidencia", "justificativa", "preparacao", "transicao", "resolucao"];
   var CONECTIVOS = {
     mas: ["contraste", "concessao"],
@@ -20342,7 +20570,7 @@ N11.extincao 0.5: sumir desaparecer
         const l = lematizar(w);
         if (l && l.tempo === "presente" && l.pessoa === 2 && !mudou) {
           mudou = true;
-          const f = conjugar2(l.lema, "imperfeito", 2);
+          const f = conjugar(l.lema, "imperfeito", 2);
           return /^\p{Lu}/u.test(w) ? f.charAt(0).toUpperCase() + f.slice(1) : f;
         }
         return w;
@@ -22590,169 +22818,6 @@ ${corpo.join("\n\n")}`;
     return { arcos: nArcos, saga, obra };
   }
 
-  // engine/src/sintaxe.js
-  var sintaxe_exports = {};
-  __export(sintaxe_exports, {
-    ORACAO: () => ORACAO,
-    PRON: () => PRON2,
-    SN: () => SN,
-    SP: () => SP,
-    SUBORDINADAS: () => SUBORDINADAS,
-    SV: () => SV,
-    VALENCIA: () => VALENCIA,
-    aposto: () => aposto,
-    coordenar: () => coordenar,
-    subordinar: () => subordinar,
-    sv: () => sv
-  });
-  var VALENCIA = {
-    olhar: { alvo: "para" },
-    observar: { obj: true },
-    encarar: { obj: true },
-    fitar: { obj: true },
-    ver: { obj: true },
-    pegar: { obj: true },
-    segurar: { obj: true },
-    largar: { obj: true },
-    pensar: { tema: "em" },
-    lembrar: { tema: "de", pronominal: true },
-    esquecer: { obj: true },
-    gostar: { tema: "de" },
-    precisar: { tema: "de" },
-    desconfiar: { tema: "de" },
-    confiar: { tema: "em" },
-    acreditar: { tema: "em" },
-    chegar: { destino: "a" },
-    ir: { destino: "para" },
-    voltar: { destino: "para" },
-    entrar: { destino: "em" },
-    sair: { origem: "de" },
-    sentar: { lugar: "em", pronominal: true },
-    encostar: { lugar: "em", pronominal: true },
-    aproximar: { alvo: "de", pronominal: true },
-    falar: { com: "com", tema: "sobre" },
-    conversar: { com: "com", tema: "sobre" },
-    perguntar: { obj: true, a: "a" },
-    responder: { a: "a" },
-    pedir: { obj: true, a: "a" },
-    prometer: { obj: true, a: "a" },
-    contar: { obj: true, a: "a" },
-    dizer: { obj: true, a: "a" },
-    obedecer: { a: "a" },
-    concordar: { com: "com" },
-    discordar: { de: "de" },
-    insistir: { tema: "em" },
-    desistir: { tema: "de" },
-    depender: { tema: "de" },
-    ameaçar: { obj: true, com: "com" },
-    acusar: { obj: true, de: "de" },
-    ficar: { predicativo: true },
-    estar: { predicativo: true },
-    ser: { predicativo: true },
-    parecer: { predicativo: true },
-    continuar: { predicativo: true }
-  };
-  var unir = (a, b, onde2) => {
-    const out = { ...a };
-    for (const [k, v] of Object.entries(b || {})) {
-      if (v == null) continue;
-      if (out[k] != null && out[k] !== v) throw new Error(`traços não unificam em ${onde2}: ${k}=${out[k]} × ${v}`);
-      out[k] = v;
-    }
-    return out;
-  };
-  function SN({ nucleo, g = "m", pl = false, det = "def", adjs = [], sp = null, aposto: aposto2 = null, proprio = false, pessoa = 3 }) {
-    return { cat: "SN", tr: { g, n: pl ? "pl" : "sg", p: pessoa }, proprio, texto() {
-      const nuc = pl && !proprio ? nucleo.split(" ").map((w, i) => i === 0 ? plural3(w) : w).join(" ") : nucleo;
-      const d = proprio || det === "nenhum" ? "" : det === "def" ? artigo3(true, g, pl) : det === "indef" ? artigo3(false, g, pl) : det;
-      const a = adjs.map((x) => concordarAdj(x, g, pl)).join(" e ");
-      let t2 = [d, nuc, a].filter(Boolean).join(" ");
-      if (sp) t2 += " " + sp.texto();
-      if (aposto2) t2 += ", " + aposto2.texto() + ",";
-      return t2;
-    } };
-  }
-  function PRON2(pessoa = 3, { g = "m", pl = false } = {}) {
-    const idx = (pl ? 3 : 0) + pessoa - 1;
-    return { cat: "SN", tr: { g, n: pl ? "pl" : "sg", p: pessoa }, pronome: true, texto: () => pronomeSujeito(idx, g) };
-  }
-  function SP(prep, sn2) {
-    return { cat: "SP", prep, sn: sn2, texto: () => contrairPrep(prep, typeof sn2 === "string" ? sn2 : sn2.texto()) };
-  }
-  var idxPessoa = (tr) => (tr.n === "pl" ? 3 : 0) + (tr.p || 3) - 1;
-  function SV({ lema, tempo = "perfeito", compl = {}, predicativo = null, adjuntos = [], neg = false, aux = null }) {
-    const fr2 = VALENCIA[lema.replace(/-se$/, "")] || { obj: true };
-    for (const k of Object.keys(compl)) if (k !== "obj" && !(k in fr2)) throw new Error(`regência: "${lema}" não pede complemento de ${k}`);
-    return { cat: "SV", lema, tempo, realizar(tr) {
-      const pron = fr2.pronominal && !/-se$/.test(lema) ? `${lema}-se` : lema;
-      let v;
-      if (aux) {
-        v = `${conjugar2(aux, tempo, idxPessoa(tr))} ${conjugar2(lema, aux === "ter" ? "particípio" : "infinitivo")}`;
-      } else v = conjugar2(pron, tempo, idxPessoa(tr));
-      const partes2 = [neg ? "não" : "", v];
-      for (const [papel, x] of Object.entries(compl)) {
-        if (x == null) continue;
-        const t2 = typeof x === "string" ? x : x.texto();
-        partes2.push(papel === "obj" || fr2[papel] === true ? t2 : contrairPrep(fr2[papel], t2));
-      }
-      if (predicativo) partes2.push(concordarAdj(predicativo, tr.g, tr.n === "pl"));
-      for (const a of adjuntos) partes2.push(a);
-      return partes2.filter(Boolean).join(" ");
-    } };
-  }
-  function ORACAO({ sujeito = null, sv: sv2, tracos = null, antes = "" }) {
-    const tr = unir(sujeito?.tr || {}, tracos || {}, "sujeito");
-    if (!tr.p) tr.p = 3;
-    if (!tr.n) tr.n = "sg";
-    if (!tr.g) tr.g = "m";
-    return { cat: "O", tr, sujeito, sv: sv2, texto({ oculto = false } = {}) {
-      const s = sujeito && !oculto ? sujeito.texto() : "";
-      return [antes, s, sv2.realizar(tr)].filter(Boolean).join(" ");
-    } };
-  }
-  var cap4 = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-  var mesmoSujeito = (a, b) => a.sujeito && b.sujeito && a.sujeito.texto() === b.sujeito.texto();
-  function coordenar(oracoes, conj2 = "e") {
-    const partes2 = oracoes.map((o, i) => i > 0 && mesmoSujeito(o, oracoes[0]) ? o.texto({ oculto: true }) : o.texto());
-    if (partes2.length === 2) return cap4(`${partes2[0]}${conj2 === "mas" ? ", mas " : ` ${conj2} `}${partes2[1]}`) + ".";
-    return cap4(partes2.slice(0, -1).join(", ") + ` ${conj2} ` + partes2[partes2.length - 1]) + ".";
-  }
-  var PASSADO = /* @__PURE__ */ new Set(["perfeito", "imperfeito", "mais-que-perfeito", "futuro do pretérito"]);
-  var SUBORDINADAS = {
-    temporal: { conj: "quando", modo: "indicativo" },
-    causal: { conj: "porque", modo: "indicativo" },
-    causalAnteposta: { conj: "como", modo: "indicativo", antes: true },
-    concessiva: { conj: "embora", modo: "subjuntivo" },
-    condicional: { conj: "se", modo: "subjuntivo" },
-    final: { conj: "para que", modo: "subjuntivo" },
-    integrante: { conj: "que", modo: "indicativo" },
-    relativa: { conj: "que", modo: "indicativo" },
-    comparativa: { conj: "como se", modo: "subjuntivo-imperfeito" }
-  };
-  function subordinar(principal, sub2, tipo, { antes = false } = {}) {
-    const S = SUBORDINADAS[tipo];
-    if (!S) throw new Error("subordinada desconhecida: " + tipo);
-    const passado = PASSADO.has(principal.sv.tempo);
-    let o = sub2;
-    if (S.modo === "subjuntivo" || S.modo === "subjuntivo-imperfeito") {
-      const tempo = S.modo === "subjuntivo-imperfeito" || passado ? "subjuntivo imperfeito" : tipo === "condicional" ? "subjuntivo futuro" : "subjuntivo presente";
-      o = ORACAO({ sujeito: sub2.sujeito, tracos: sub2.tr, sv: { ...sub2.sv, tempo, realizar: SV({ ...svOpcoes(sub2.sv), tempo }).realizar } });
-    }
-    let st;
-    if (tipo === "final" && mesmoSujeito(principal, sub2)) st = `para ${sub2.sv.realizar({ ...sub2.tr }).replace(/^\S+/, () => conjugar2(sub2.sv.lema, "infinitivo"))}`;
-    else st = `${S.conj} ${o.texto({ oculto: mesmoSujeito(principal, sub2) && tipo !== "integrante" })}`;
-    const p = principal.texto();
-    const minus = principal.sujeito?.proprio ? p : p.charAt(0).toLowerCase() + p.slice(1);
-    return antes || S.antes ? `${cap4(st)}, ${minus}.` : `${cap4(p)}${["relativa", "integrante", "final"].includes(tipo) ? " " : ", "}${st}.`;
-  }
-  var svOpcoes = (sv2) => sv2.opcoes || { lema: sv2.lema, tempo: sv2.tempo };
-  var aposto = (sn2, ap) => ({ ...sn2, texto: () => `${sn2.texto()}, ${typeof ap === "string" ? ap : ap.texto()},` });
-  function sv(opcoes) {
-    const x = SV(opcoes);
-    x.opcoes = opcoes;
-    return x;
-  }
-
   // engine/src/criticas.js
   var MARCAS_ESTATUTO = [
     [/\b(talvez|quem sabe|possivelmente|pode ter|poderia ter|podia ter|caso|se (?:\p{Ll}+ )?(?:tivesse|estivesse|fosse))\b/iu, "possibilidade"],
@@ -23616,7 +23681,7 @@ ${corpo.join("\n\n")}`;
   var VALIDACAO = { "embaralhar": { "total": 0.875, "antigo": 0 }, "concordancia": { "total": 1, "antigo": 0 }, "duplicar": { "total": 1, "antigo": 1 }, "semResposta": { "total": 1, "antigo": 0.833 }, "inchar": { "total": 1, "antigo": 1 }, "vocabularioRaro": { "total": 0.792, "antigo": 0 } };
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.64.0";
+  var VERSAO_CHECKPOINT = "4.65.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v) => verboDoMundo(v.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v) => !verboDoMundo(v.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -24918,7 +24983,7 @@ estudar de perto||peq fixo
       const minus = (t2) => RE_NOMES.test(t2) ? t2 : t2.charAt(0).toLowerCase() + t2.slice(1);
       const composta = (a, b, tipo, quem, c3 = null, extra = {}) => {
         if (c3 && b && !/[?!]$/.test(c3) && !/[?!]$/.test(b)) b = b.replace(/\.$/, "") + escolher2([", e ", "; ", " — "], "con3") + minus(c3);
-        if (!a || !b || /[?!]$/.test(a) || /[?!]$/.test(b) || /^(Ele esperou|Nada aconteceu|Silêncio|Ninguém veio|Só isso|Ainda não|Quase|Bom|Pronto|Paciência)\./.test(a + b)) return false;
+        if (!a || !b || /[?!]$/.test(a) || /[?!]$/.test(b) || /^(Ele esperou|Ela esperou|Nada aconteceu|Silêncio|Ninguém veio|Só isso|Ainda não|Quase|Bom|Pronto|Paciência)\./.test(a + b)) return false;
         if (!EXP.semLinguagem) {
           const fora2 = local.amb.some((x) => ["jardim", "mato", "campo", "rua"].includes(x));
           const pontua = (x) => LM.pontuar(a.replace(/\.$/, "") + x + minus(b));
@@ -25349,7 +25414,8 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
           G2.definirPosse(ctx.donos, P4[a.quem].nome);
           tentar2(() => {
             const v = G2.vp(local.amb, "pp");
-            return !!v && frase(`${P4[a.quem].nome} ${v.texto}.`, { tipo: "acao", quem: a.quem, funcao: "representar", fonte: "roteiro da cena" }, "medio");
+            const t3 = v && (G2.oracaoDe(P4[a.quem].nome, v) || `${P4[a.quem].nome} ${v.texto}.`);
+            return !!v && frase(t3, { tipo: "acao", quem: a.quem, funcao: "representar", fonte: "roteiro da cena", sintaxe: "oração simples" }, "medio");
           });
           if (R2.prox === antes) break;
           if (roteiroLog.length && roteiroLog[roteiroLog.length - 1].modo === "cena" && roteiroLog[roteiroLog.length - 1].indice === antes) roteiroLog[roteiroLog.length - 1].modo = "fecho";
@@ -25616,13 +25682,13 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         const s0 = ref(id);
         const v1 = G2.vp(local.amb, "pp", null, ctx.props);
         if (!v1?.partes) return null;
-        const sujeito = /^(ele|ela)$/i.test(s0) ? PRON2(3, { g: p.genero }) : SN({ nucleo: s0, g: p.genero, proprio: true });
+        const sujeito = /^(ele|ela)$/i.test(s0) ? PRON(3, { g: p.genero }) : SN({ nucleo: s0, g: p.genero, proprio: true });
         const svDe = (pt) => {
           let obj = pt.obj, meio = pt.meio || "";
-          const mp = /^(.*?)\s*\b(de|em|a|por)$/.exec(meio);
+          const mp = /^(?:(.*?)\s+)?(de|em|a|por)$/.exec(meio);
           if (mp) {
             obj = contrairPrep(mp[2], obj);
-            meio = mp[1];
+            meio = mp[1] || "";
           }
           return sv({ lema: pt.se ? pt.inf + "-se" : pt.inf, compl: { obj: [meio, obj].filter(Boolean).join(" ") }, adjuntos: pt.resto ? [pt.resto] : [] });
         };
@@ -25644,7 +25710,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         if (!EXP.semLinguagem && !opts.classes && longa() && rnd() < 0.3) {
           if (comMarco(() => {
             const tc = agirComposto(id);
-            return !!(tc && frase(tc, { tipo: "acao", quem: id, sintaxe: true }));
+            return !!(tc && frase(tc, { tipo: "acao", quem: id, sintaxe: "composta (coordenação ou subordinada temporal)" }));
           })) {
             LING.sintaxe++;
             return true;
@@ -25654,12 +25720,17 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         if (longa()) {
           if (comMarco(() => {
             const a = G2.agir(s, local.amb, pparte(), opts);
+            const cx = G2.ultimaConstrucao();
             const b = rnd() < 0.6 ? G2.descrever(local.amb, pparte()) : id === "G" ? G2.pensar("ele", TEMA_PROP2[ctx.tema] || ctx.tema || "futuro", pparte()) : G2.agir(P4[id].genero === "f" ? "ela" : "ele", local.amb, pparte(), opts);
             const c3 = muitoLonga() ? rnd() < 0.5 ? G2.descrever(local.amb, pparte()) : G2.agir(P4[id].genero === "f" ? "ela" : "ele", local.amb, pparte(), opts) : null;
-            return composta(a, b, "acao", id, c3);
+            return composta(a, b, "acao", id, c3, cx ? { sintaxe: cx } : {});
           })) return true;
         }
-        return frase(G2.agir(s, local.amb, pctx(), opts), { tipo: "acao", quem: id });
+        {
+          const t2 = G2.agir(s, local.amb, pctx(), opts);
+          const cx = G2.ultimaConstrucao();
+          return frase(t2, { tipo: "acao", quem: id, ...cx ? { sintaxe: cx } : {} });
+        }
       });
       const acaoLista = (id, lista5, chave4) => tentar2(() => {
         const s = ref(id);
@@ -26005,7 +26076,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         ctx.falaComFato = !!fato;
         if (fato && com && linha && !(EXP.eventoAntes && SLOT && !EXP.semPlanoNaFala)) ensinar(com, fato[1], "ouviu de " + P4[id].nome);
         if (!linha) return false;
-        const semPonto = linha.replace(/\.$/, "");
+        const semPonto2 = linha.replace(/\.$/, "");
         const nome = P4[id].nome;
         const prev = frases[frases.length - 1];
         const r0 = rnd();
@@ -26017,12 +26088,14 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         ctx.falaAnterior = id;
         let dic = ato22 && DLG.dicendi(ato22) || escolher2(DICENDI2[ato] || ["disse"], "dic" + ato);
         if (subtexto) dic += ", " + subtexto.gesto;
-        if (r0 < 0.45) return frase(`— ${semPonto} — ${dic} ${nome}.`, { tipo: "fala", quem: id, ato: ato22 || ato, objetivo: ctx.falaComFato, fatoFala: (DEC ? assunto : fato)?.[1] ?? null, dlg });
+        if (r0 < 0.45) return frase(`— ${semPonto2} — ${dic} ${nome}.`, { tipo: "fala", quem: id, ato: ato22 || ato, objetivo: ctx.falaComFato, fatoFala: (DEC ? assunto : fato)?.[1] ?? null, dlg });
         if (r0 < 0.62) {
           const g = G2.vp(local.amb, "ger", null, ctx.props);
-          return g && frase(`— ${semPonto} — ${dic} ${nome}, ${g.texto}.`, { tipo: "fala", quem: id, ato: ato22 || ato, objetivo: ctx.falaComFato, fatoFala: (DEC ? assunto : fato)?.[1] ?? null, dlg });
+          return g && frase(`— ${semPonto2} — ${dic} ${nome}, ${g.texto}.`, { tipo: "fala", quem: id, ato: ato22 || ato, objetivo: ctx.falaComFato, fatoFala: (DEC ? assunto : fato)?.[1] ?? null, dlg });
         }
-        const ok = frase(G2.agir(nome, local.amb, pctx()) || `${nome} ${G2.gesto("pp")}.`, { tipo: "acao", quem: id });
+        const t0 = G2.agir(nome, local.amb, pctx());
+        const cx = t0 ? G2.ultimaConstrucao() : null;
+        const ok = frase(t0 || `${nome} ${G2.gesto("pp")}.`, { tipo: "acao", quem: id, ...cx ? { sintaxe: cx } : {} });
         if (!ok) return false;
         return frase(`— ${linha}`, { tipo: "fala", quem: id, ato: ato22 || ato, objetivo: ctx.falaComFato, fatoFala: (DEC ? assunto : fato)?.[1] ?? null, dlg }, true) || true;
       });

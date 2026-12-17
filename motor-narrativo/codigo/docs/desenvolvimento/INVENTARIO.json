@@ -1,10 +1,10 @@
 {
- "gerado": "2026-12-17T09:31:55.466Z",
+ "gerado": "2026-12-17T10:38:16.401Z",
  "totais": {
   "modulos": 105,
-  "linhas": 22560,
-  "kb": 1961,
-  "obraKB": 257.7,
+  "linhas": 22600,
+  "kb": 1966,
+  "obraKB": 258.1,
   "naGeracao": 58,
   "foraDaGeracao": [
    "analiseobra.js",
@@ -940,8 +940,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 804,
-   "kb": 45.7,
+   "linhas": 805,
+   "kb": 45.9,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1273,6 +1273,7 @@
     "index.js",
     "obra.js",
     "pacotes.js",
+    "prosa.js",
     "semantica.js",
     "sintaxe.js"
    ],
@@ -1398,7 +1399,7 @@
   },
   "obra.js": {
    "linhas": 1850,
-   "kb": 257.7,
+   "kb": 258.1,
    "exportacoes": 6,
    "imports": [
     "escritor.js",
@@ -1602,11 +1603,13 @@
    "exposto": true
   },
   "prosa.js": {
-   "linhas": 920,
-   "kb": 63,
+   "linhas": 951,
+   "kb": 67.1,
    "exportacoes": 30,
    "imports": [
     "serializacao.js",
+    "sintaxe.js",
+    "morfologia.js",
     "seres.js"
    ],
    "importadoPor": [
@@ -1913,15 +1916,16 @@
    "exposto": true
   },
   "sintaxe.js": {
-   "linhas": 112,
-   "kb": 8.7,
-   "exportacoes": 11,
+   "linhas": 120,
+   "kb": 9.5,
+   "exportacoes": 14,
    "imports": [
     "morfologia.js"
    ],
    "importadoPor": [
     "index.js",
-    "obra.js"
+    "obra.js",
+    "prosa.js"
    ],
    "responsabilidade": "Fase 6 · gramática composicional (seção 36): a frase sai de estruturas com traços, não de um molde fechado.",
    "mencoesTeste": 6,

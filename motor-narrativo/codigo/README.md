@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.65 · Ação pela gramática composicional (especificação mestra v6, incremento 65)
+
+- `prosa.agir` monta 17 construções por `sintaxe.js` (SN/PRON com traços, SV com regência, coordenação com elipse, subordinação, reduzida de gerúndio, perífrase). A construção fica em `f.sintaxe`. Texto idêntico ao da v4.64.
+
 ## v4.64 · Validação humana dos avaliadores (especificação mestra v6, incremento 64)
 
 - `PROTOCOLO_HUMANO`, `montarPacote`, `analisarAvaliacoes`, `estadoValidacao`; `VALIDACAO_CALIBRACAO.humana`; página `docs/avaliacao-humana/avaliar.html`; ferramentas em `tools/avaliacao-humana/`. Hoje: "sem avaliações humanas".

@@ -70,7 +70,7 @@ Quem importa quem (gerado do código).
 | memoria-leitor.js | — | index.js |
 | memoria.js | serializacao.js | index.js, index.js, obra.js, obra.js |
 | metas.js | serializacao.js | estaticos.js, index.js, obra.js |
-| morfologia.js | — | criticas.js, discurso.js, estaticos.js, focalizacao.js, index.js, obra.js, pacotes.js, semantica.js, sintaxe.js |
+| morfologia.js | — | criticas.js, discurso.js, estaticos.js, focalizacao.js, index.js, obra.js, pacotes.js, prosa.js, semantica.js, sintaxe.js |
 | motivos.js | serializacao.js | agentes.js, estaticos.js, index.js, obra.js, saga.js |
 | multiverso.js | prosa.js, pacotes.js | estaticos.js, index.js, obra.js |
 | mundo.js | seres.js, serializacao.js, acoes.js | estaticos.js, index.js, index.js, obra.js |
@@ -86,7 +86,7 @@ Quem importa quem (gerado do código).
 | planejador.js | acoes.js | index.js |
 | pontuacao.js | dados/validacao-humana.js, qualidade.js, criticas.js, semantica.js | index.js, obra.js, revisao.js |
 | preprocessar.js | lexico.js | camadas.js, classes.js, eventos.js, index.js, index.js, personagens.js |
-| prosa.js | serializacao.js, seres.js | criticos.js, dialogo.js, enredo-generico.js, estaticos.js, leitorseres.js, multiverso.js, obra.js, obra.js |
+| prosa.js | serializacao.js, sintaxe.js, morfologia.js, seres.js | criticos.js, dialogo.js, enredo-generico.js, estaticos.js, leitorseres.js, multiverso.js, obra.js, obra.js |
 | psicologia.js | — | index.js |
 | qualidade.js | criticos.js | analiseobra.js, criticas.js, index.js, intencoes.js, pontuacao.js |
 | re.js | — | camadas.js, eventos.js, index.js, lexico.js, segmentar.js |
@@ -103,7 +103,7 @@ Quem importa quem (gerado do código).
 | sentido.js | escritor.js, camadas-dados.js, lexico-grande.js, lexico-grande.js | camadas.js, index.js |
 | seres.js | serializacao.js | estaticos.js, index.js, index.js, leitorseres.js, mundo.js, obra.js, prosa.js |
 | serializacao.js | — | afeto.js, agentes.js, aprendizado.js, causal.js, dialogo.js, discurso.js, enredo.js, enredo.js, focalizacao.js, index.js, memoria.js, metas.js, motivos.js, mundo.js, narrativa.js, nucleo.js, obra.js, obstaculos.js, prosa.js, rede.js, saga.js, semantica.js, seres.js |
-| sintaxe.js | morfologia.js | index.js, obra.js |
+| sintaxe.js | morfologia.js | index.js, obra.js, prosa.js |
 | sugestoes.js | lexico.js, classes.js, lexico-grande.js, taxonomia3.js | index.js |
 | taxonomia3.js | — | index.js, sugestoes.js |
 | tempo.js | — | estaticos.js, index.js, obra.js |

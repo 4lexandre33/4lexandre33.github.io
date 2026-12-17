@@ -178,6 +178,29 @@ describe('defeitos arquiteturais v4.0', () => {
     expect(M.analisarAvaliacoes(chute, { gabarito: gab, automatico: auto, rnd }).estado).toBe('concordância insuficiente entre avaliadores');
     expect(M.analisarAvaliacoes(sim.slice(0, 20), { gabarito: gab, automatico: auto, rnd }).estado).toBe('amostra insuficiente');
   }, 120000);
-  it.fails('BUG-035 maioria das ações sai da gramática composicional', () => { const fs = obra.capitulos.flatMap((c) => c.frases).filter((f) => f.tipo === 'acao'); expect(fs.filter((f) => f.sintaxe).length / fs.length).toBeGreaterThan(0.5); });
+  it('BUG-035 maioria das ações sai da gramática composicional', () => { const fs = obra.capitulos.flatMap((c) => c.frases).filter((f) => f.tipo === 'acao'); expect(fs.filter((f) => f.sintaxe).length / fs.length).toBeGreaterThan(0.5); });
+  it('BUG-035 a ação composicional é estrutura: sujeito com traços, regência, elipse e construção registrada', async () => {
+    const { criarProsa, GESTOS } = await import('../../engine/src/prosa.js');
+    const SX = await import('../../engine/src/sintaxe.js');
+    // várias construções diferentes aparecem, cada frase marcada com a que a gerou
+    const tipos = new Set(obra.capitulos.flatMap((c) => c.frases).filter((f) => f.tipo === 'acao' && f.sintaxe).map((f) => f.sintaxe));
+    expect(tipos.size).toBeGreaterThanOrEqual(6);
+    // a prosa devolve a construção da última ação; frase curta fixa não leva construção
+    let a = 3; const rnd = () => { a = (a * 16807) % 2147483647; return a / 2147483647; }; const esc = (l) => l[Math.floor(rnd() * l.length)];
+    const G = criarProsa(rnd, esc, {}); const vistas = new Set(); let fixas = 0;
+    for (let k = 0; k < 300; k++) { const t = G.agir('ela', ['casa'], null); const c = G.ultimaConstrucao(); if (c) vistas.add(c); else fixas++; expect(t).not.toMatch(/\bEle\b/); }
+    expect(vistas.size).toBeGreaterThanOrEqual(12); expect(fixas).toBeLessThan(150);
+    // pronome feminino com traço de gênero; elipse do sujeito na coordenação; perífrase com auxiliar e infinitivo
+    const ela = SX.PRON(3, { g: 'f' }); const o1 = SX.ORACAO({ sujeito: ela, sv: SX.sv({ lema: 'pegar', compl: { obj: 'a lanterna' } }) }); const o2 = SX.ORACAO({ sujeito: ela, sv: SX.sv({ lema: 'ficar', predicativo: 'cansado' }), antes: 'depois' });
+    expect(SX.coordenar([o1, o2])).toBe('Ela pegou a lanterna e depois ficou cansada.');
+    expect(SX.ORACAO({ sujeito: ela, sv: SX.sv({ lema: 'olhar', tempo: 'imperfeito', aux: 'ir', compl: { obj: 'a porta' } }) }).texto()).toBe('ela ia olhar a porta');
+    expect(SX.subordinar(o1, SX.oracaoPronta('o vento soprava', 'imperfeito'), 'simultanea', { antes: true })).toBe('Enquanto o vento soprava, ela pegou a lanterna.');
+    // o léxico decide o clítico ("sentou no degrau" fica), mas o frame continua valendo quando pedido
+    expect(SX.ORACAO({ sujeito: ela, sv: SX.sv({ lema: 'sentar', compl: { obj: 'no degrau' }, pronominal: false }) }).texto()).toBe('ela sentou no degrau');
+    expect(SX.ORACAO({ sujeito: ela, sv: SX.sv({ lema: 'sentar', compl: { obj: 'no degrau' } }) }).texto()).toBe('ela se sentou no degrau');
+    // gesto pronominal do léxico ("se balançar nos calcanhares") sai conjugado, não no infinitivo
+    expect(GESTOS.some((g) => g.inf === 'se')).toBe(true);
+    for (let k = 0; k < 400; k++) expect(G.agir('Shoko', ['casa'], null) || '').not.toMatch(/\bse balançar nos/);
+  });
   it('BUG-036 maioria das frases nasce de um evento', () => { const fs = obra.capitulos.flatMap((c) => c.frases).filter((f) => f.tipo !== 'quebra'); expect(fs.filter((f) => f.ev).length / fs.length).toBeGreaterThan(0.5); });
 });

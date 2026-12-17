@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-17 · v4.65.0 · Especificação mestra v6, incremento 65 (as ações saem da gramática)
+
+As frases de ação deixaram de ser moldes de texto. Agora são montadas por uma gramática que entende sujeito, verbo, objeto e conjunções. Ela decide a concordância, quando o sujeito some numa frase coordenada ("pegou a lanterna e depois saiu") e como as orações se encaixam ("enquanto o vento soprava, ela..."). O livro ficou igual, palavra por palavra. A diferença está em como cada frase é construída, e isso abre caminho para variar a forma com segurança. No caminho, saíram três erros pequenos: "com força" quebrado, um gesto no infinitivo e "Ele esperou." dito de uma personagem.
+
 ## 2026-12-17 · v4.64.0 · Especificação mestra v6, incremento 64 (as notas ainda não foram conferidas por pessoas)
 
 As notas que o motor dá aos próprios capítulos foram ajustadas só contra versões estragadas de propósito. Nunca foram comparadas com a opinião de leitores. Agora o motor diz isso junto de cada nota e traz uma página de avaliação cega, em que pessoas dão notas a trechos sem saber quais foram estragados. Com as respostas, uma ferramenta calcula se as notas do motor concordam com as dos leitores. O livro não mudou.
