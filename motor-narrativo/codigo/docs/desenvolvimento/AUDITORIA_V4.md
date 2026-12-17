@@ -7,7 +7,7 @@ Gerada por `tools/desenvolvimento/inventario.mjs` e `gerar-relatorios.mjs`.
 | Indicador | Auditoria anterior | Agora |
 |---|---:|---:|
 | Módulos JavaScript | — | 105 |
-| Linhas dos módulos | 16.650 | 22.665 |
+| Linhas dos módulos | 16.650 | 22.683 |
 | Tamanho de obra.js | 175 KB | 258.8 KB |
 | Módulos no caminho da geração (alcançáveis de obra.js) | — | 58 |
 
@@ -27,11 +27,11 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | agentes.js | 574 | 52 | 7 | 4 | sim | Fase 4 · agentes (seções 19–26 da especificação v4). |
 | nucleo.js | 515 | 64.6 | 16 | 8 | sim | Fase 2 da especificação v4 · núcleo semântico. |
 | eventos.js | 509 | 29.3 | 3 | 1 | não | E1–E9 · Acontecimentos (eventos) da história. |
+| memoria.js | 489 | 46.3 | 10 | 4 | sim | Fase 3 da especificação v4 · memória hierárquica, recuperação por relevância, consolidação, epistemologia e |
 | biblioteca.js | 475 | 32.9 | 2 | 3 | não | L1–L9 · Biblioteca de palavras por função e subtipo. |
-| memoria.js | 471 | 43.3 | 10 | 4 | sim | Fase 3 da especificação v4 · memória hierárquica, recuperação por relevância, consolidação, epistemologia e |
 | camadas-dados.js | 436 | 38.6 | 30 | 4 | sim | Norma C · tabelas das 5 camadas da narrativa. |
 | enredo.js | 375 | 37.4 | 2 | 4 | sim | Motor narrativo — v1.8 · Enredo por objetivos (esqueleto do piloto; termos canônicos em piloto.js). |
-| afeto.js | 338 | 25 | 7 | 3 | sim | Afeto — emoção, humor e temperamento de cada personagem (Parte 23, faixa 159). |
+| afeto.js | 338 | 25.2 | 7 | 3 | sim | Afeto — emoção, humor e temperamento de cada personagem (Parte 23, faixa 159). |
 | narrativa.js | 326 | 29.9 | 11 | 4 | sim | Fase 5 · inteligência narrativa (seções 27, 29, 32–35 e 57 da especificação v4). |
 | sugestoes.js | 321 | 19 | 3 | 1 | não | Sugestões durante a escrita, por regra (sem IA, instantâneas). |
 | estrutura.js | 294 | 18.5 | 2 | 2 | não | Motor narrativo — v1.4 · Estrutura em níveis: arco ⊃ ato ⊃ sequência ⊃ cena ⊃ beat. |

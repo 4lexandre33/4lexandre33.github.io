@@ -315,16 +315,16 @@ export function criarAfeto(P, rnd, esc, mudarRel = () => {}, { antagonistas = ['
 
   // v4.5 · BUG-031: o log de capítulos ≤ ateCap vira contagem e curva por capítulo (o que o resumo calcula dele)
   const LF = { por: {} };
-  const somar = (por, r) => { const p = (por[r.quem] ||= { contagem: {}, curva: {} }); p.contagem[r.emocao] = (p.contagem[r.emocao] || 0) + 1; const v = EMOCOES[r.emocao].pad[0] * r.intensidade; (p.curva[r.cap] ||= []).push(v); };
+  const somar = (por, r) => { const p = (por[r.quem] ||= { contagem: {}, curva: {} }); p.contagem[r.emocao] = (p.contagem[r.emocao] || 0) + 1; const v = EMOCOES[r.emocao].pad[0] * r.intensidade; const c = p.curva; if (typeof c[r.cap] === 'number') c[r.cap] = [c[r.cap]]; (c[r.cap] ||= []).push(v); };
   // v4.68 · P02-G-01: capítulo compactado não recebe mais valores; a lista vira a média (o resumo divide a soma pelo
   // tamanho: [média] dá o mesmo número que a lista inteira, e cada capítulo passa a custar um número por personagem)
   function compactar(ateCap) { let n = 0; while (n < log.length && log[n].cap <= ateCap) n++; const saem = log.splice(0, n); for (const r of saem) somar(LF.por, r);
-    for (const r of saem) { const c = LF.por[r.quem].curva; const vs = c[r.cap]; if (vs.length > 1) c[r.cap] = [vs.reduce((a, b) => a + b, 0) / vs.length]; }
+    for (const r of saem) { const c = LF.por[r.quem].curva; const vs = c[r.cap]; if (Array.isArray(vs)) c[r.cap] = vs.length > 1 ? vs.reduce((a, b) => a + b, 0) / vs.length : vs[0]; } /* v4.69: o número, sem a lista */
     return saem; }
   function resumo() {
     const por = structuredClone(LF.por);
-    for (const r of log) { const p = (por[r.quem] ||= { contagem: {}, curva: {} }); p.contagem[r.emocao] = (p.contagem[r.emocao] || 0) + 1; const v = EMOCOES[r.emocao].pad[0] * r.intensidade; (p.curva[r.cap] ||= []).push(v); }
-    for (const p of Object.values(por)) p.curva = Object.entries(p.curva).map(([c, vs]) => [+c, +(vs.reduce((a, b) => a + b, 0) / vs.length).toFixed(2)]);
+    for (const r of log) { const p = (por[r.quem] ||= { contagem: {}, curva: {} }); p.contagem[r.emocao] = (p.contagem[r.emocao] || 0) + 1; const v = EMOCOES[r.emocao].pad[0] * r.intensidade; const c = p.curva; if (typeof c[r.cap] === 'number') c[r.cap] = [c[r.cap]]; (c[r.cap] ||= []).push(v); }
+    for (const p of Object.values(por)) p.curva = Object.entries(p.curva).map(([c, vs]) => [+c, +(typeof vs === 'number' ? vs : vs.reduce((a, b) => a + b, 0) / vs.length).toFixed(2)]);
     return { log, porPersonagem: por, humorFinal: Object.fromEntries(Object.entries(st).map(([k, s]) => [k, s.humor])) };
   }
   return exporEstado({ compactar, avaliar, sentir, decair, dominante, humor, valencia, frase, eco, pensamento, tipoDePensamento, sentimentoAtual, corpoAtual, resumo, estado, temperamento: tmp }, { st, log, LF }, {});

@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-17 · v4.69.0 · Especificação mestra v6, incremento 69 (10.000 capítulos com a memória estável)
+
+A meta foi atingida: numa obra de 10.000 capítulos, a memória usada pelo motor cresce menos de 5 MB a cada 1.000 capítulos depois do começo (4,46). O que ainda crescia era o índice que os personagens principais usam para se lembrar do passado. Agora a parte antiga desse índice fica guardada junto com as lembranças antigas no disco, e na memória fica só um filtro pequeno que diz onde procurar. As lembranças recuperadas são exatamente as mesmas, e o livro de 10.000 capítulos saiu palavra por palavra igual, 12 minutos mais rápido.
+
 ## 2026-12-17 · v4.68.0 · Especificação mestra v6, incremento 68 (uma obra de 10.000 capítulos)
 
 O motor escreveu uma obra de 10.000 capítulos, com 11,5 milhões de palavras, em 75 minutos, sem estourar a memória. O uso de memória foi de 41 MB para 89 MB, e os textos ficaram no disco. A meta, porém, era que a memória quase não crescesse depois do começo: menos de 5 MB a cada 1.000 capítulos. Ficou em 5,28, então a tarefa continua aberta. No caminho, o crescimento caiu à terça parte: cada objeto do mundo e cada lembrança antiga carregavam funções próprias, e agora as compartilham. O que ainda cresce são os índices de tudo o que já aconteceu, que precisam ir para o disco. O livro não mudou.

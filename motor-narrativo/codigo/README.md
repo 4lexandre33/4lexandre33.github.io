@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.69 · 10.000 capítulos com heap estável (especificação mestra v6, incremento 69)
+
+- Entradas do índice invertido dos blocos frios da memória episódica vão para o próprio bloco, com um filtro Bloom de termos na RAM. Recuperação idêntica. 10.000 capítulos: heap de 41 MB para 81 MB, 4,46 MB a cada 1.000 capítulos (critério: 5), 63 minutos, texto igual ao da v4.68.
+
 ## v4.68 · 10.000 capítulos (especificação mestra v6, incremento 68)
 
 - `tools/escala-incremental.mjs`: 10.000 capítulos em modo leve, com armazenamento e frio em disco. Heap de 41 MB para 89 MB; crescimento de 5,28 MB a cada 1.000 capítulos depois do aquecimento (critério: 5; ainda aberto). Escritas pendentes, acessores compartilhados, curva emocional compactada e cache Bloom limitado: o crescimento caiu de 16,8 para 5,3 MB a cada 1.000.

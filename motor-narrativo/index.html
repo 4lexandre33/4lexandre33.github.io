@@ -3707,7 +3707,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.68.0";
+  var VERSAO = "4.69.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -17217,11 +17217,13 @@ N11.extincao 0.5: sumir desaparecer
     };
     const LF = { por: {} };
     const somar = (por, r) => {
-      var _a, _b, _c;
+      var _a, _b;
       const p = por[_a = r.quem] || (por[_a] = { contagem: {}, curva: {} });
       p.contagem[r.emocao] = (p.contagem[r.emocao] || 0) + 1;
       const v = EMOCOES3[r.emocao].pad[0] * r.intensidade;
-      ((_b = p.curva)[_c = r.cap] || (_b[_c] = [])).push(v);
+      const c = p.curva;
+      if (typeof c[r.cap] === "number") c[r.cap] = [c[r.cap]];
+      (c[_b = r.cap] || (c[_b] = [])).push(v);
     };
     function compactar(ateCap) {
       let n = 0;
@@ -17231,20 +17233,22 @@ N11.extincao 0.5: sumir desaparecer
       for (const r of saem) {
         const c = LF.por[r.quem].curva;
         const vs = c[r.cap];
-        if (vs.length > 1) c[r.cap] = [vs.reduce((a, b) => a + b, 0) / vs.length];
+        if (Array.isArray(vs)) c[r.cap] = vs.length > 1 ? vs.reduce((a, b) => a + b, 0) / vs.length : vs[0];
       }
       return saem;
     }
     function resumo() {
-      var _a, _b, _c;
+      var _a, _b;
       const por = structuredClone(LF.por);
       for (const r of log) {
         const p = por[_a = r.quem] || (por[_a] = { contagem: {}, curva: {} });
         p.contagem[r.emocao] = (p.contagem[r.emocao] || 0) + 1;
         const v = EMOCOES3[r.emocao].pad[0] * r.intensidade;
-        ((_b = p.curva)[_c = r.cap] || (_b[_c] = [])).push(v);
+        const c = p.curva;
+        if (typeof c[r.cap] === "number") c[r.cap] = [c[r.cap]];
+        (c[_b = r.cap] || (c[_b] = [])).push(v);
       }
-      for (const p of Object.values(por)) p.curva = Object.entries(p.curva).map(([c, vs]) => [+c, +(vs.reduce((a, b) => a + b, 0) / vs.length).toFixed(2)]);
+      for (const p of Object.values(por)) p.curva = Object.entries(p.curva).map(([c, vs]) => [+c, +(typeof vs === "number" ? vs : vs.reduce((a, b) => a + b, 0) / vs.length).toFixed(2)]);
       return { log, porPersonagem: por, humorFinal: Object.fromEntries(Object.entries(st).map(([k, s]) => [k, s.humor])) };
     }
     return exporEstado({ compactar, avaliar: avaliar2, sentir, decair, dominante, humor, valencia: valencia2, frase, eco, pensamento, tipoDePensamento, sentimentoAtual, corpoAtual, resumo, estado: estado2, temperamento: tmp2 }, { st, log, LF }, {});
@@ -22023,6 +22027,42 @@ ${corpo.join("\n\n")}`;
   var VAZIAS5 = new Set("a o as os um uma de da do das dos em na no nas nos por pela pelo para com sem e ou que se mais ao à seu sua".split(" "));
   var termos = (t2) => (String(t2 || "").toLowerCase().match(/[\p{L}]{3,}/gu) || []).filter((w) => !VAZIAS5.has(w));
   var RESULT_EMO = { sim: 0.4, simMas: 0.5, nao: 0.6, naoEPior: 0.9 };
+  var B64A = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+  var B64V = new Int8Array(128).fill(-1);
+  for (let i = 0; i < 64; i++) B64V[B64A.charCodeAt(i)] = i;
+  var hashesTermo = (w) => {
+    let h1 = 2166136261, h2 = 2538058380;
+    for (let i = 0; i < w.length; i++) {
+      const c = w.charCodeAt(i);
+      h1 = Math.imul(h1 ^ c, 16777619);
+      h2 = Math.imul(h2 ^ c, 1540483477);
+      h2 ^= h2 >>> 13;
+    }
+    return [h1 >>> 0, (h2 | 1) >>> 0];
+  };
+  function bloomTermos(ws) {
+    const m = Math.max(48, Math.ceil(ws.length * 16 / 6) * 6);
+    const bits = new Uint8Array(m / 6);
+    for (const w of ws) {
+      const [a, b] = hashesTermo(w);
+      for (let j = 0; j < 8; j++) {
+        const x = (a + j * b) % m;
+        bits[x / 6 | 0] |= 1 << x % 6;
+      }
+    }
+    let s = "";
+    for (const v of bits) s += B64A[v];
+    return s;
+  }
+  function bloomTem(s, w) {
+    const m = s.length * 6;
+    const [a, b] = hashesTermo(w);
+    for (let j = 0; j < 8; j++) {
+      const x = (a + j * b) % m;
+      if (!(B64V[s.charCodeAt(x / 6 | 0)] >> x % 6 & 1)) return false;
+    }
+    return true;
+  }
   function topK(lista5, k, cmp) {
     const out = [];
     for (const x of lista5) {
@@ -22124,8 +22164,22 @@ ${corpo.join("\n\n")}`;
             }
             ix.push(q);
           }
-          frio.gravar("blq", k, is.map((i, p) => ix[p] < 0 ? null : { ...eps[i] }));
-          BFR.set(k, { sch, ix });
+          const ixD = indice5.get(dono2);
+          const meus = new Set(is.filter((i, p) => ix[p] >= 0));
+          const post = [];
+          if (ixD) for (const [w, pw] of ixD) {
+            let l = null;
+            for (const [i, f] of pw) if (meus.has(i)) (l || (l = [])).push([i, f]);
+            if (l) {
+              post.push([w, l]);
+              for (const [i] of l) pw.delete(i);
+              if (!pw.size) ixD.delete(w);
+            }
+          }
+          const reg = is.map((i, p) => ix[p] < 0 ? null : { ...eps[i] });
+          reg.push({ post });
+          frio.gravar("blq", k, reg);
+          BFR.set(k, { sch, ix, bf: bloomTermos(post.map(([w]) => w)) });
           cacheBlq.delete(k);
           is.forEach((i, p) => {
             if (ix[p] >= 0) {
@@ -22297,9 +22351,38 @@ ${corpo.join("\n\n")}`;
         const R2 = Object.entries(pesosR).reduce((s, [k, w]) => s + w * comp[k], 0) * (0.5 + 0.5 * acessibilidade(e, cap6));
         return { ep: e, R: +R2.toFixed(4), comp };
       };
-      const ix = indice5.get(dono2);
+      const ix0 = indice5.get(dono2);
       const comTermo = /* @__PURE__ */ new Set();
-      if (ix) for (const w of qt) for (const i of ix.get(w)?.keys() || []) comTermo.add(i);
+      if (ix0) for (const w of qt) for (const i of ix0.get(w)?.keys() || []) comTermo.add(i);
+      let extra = null;
+      const qs = [...new Set(qt)];
+      for (let b2 = 0; frio && qs.length; b2++) {
+        const k = dono2 + "#" + b2;
+        const F = BFR.get(k);
+        if (!F) {
+          if (b2 * TAM_BLOCO >= (porDono.get(dono2) || []).length) break;
+          continue;
+        }
+        if (!F.bf) continue;
+        const ws = qs.filter((w) => bloomTem(F.bf, w));
+        if (!ws.length) continue;
+        const R2 = blq(k);
+        const pm = new Map(R2[R2.length - 1]?.post || []);
+        for (const w of ws) {
+          const l = pm.get(w);
+          if (!l) continue;
+          extra || (extra = /* @__PURE__ */ new Map());
+          const xw = extra.get(w) || extra.set(w, /* @__PURE__ */ new Map()).get(w);
+          for (const [i, f] of l) {
+            xw.set(i, f);
+            comTermo.add(i);
+          }
+        }
+      }
+      const ix = extra ? { get: (w) => {
+        const a = ix0?.get(w), x = extra.get(w);
+        return a && x ? { get: (i) => a.get(i) ?? x.get(i) } : a || x;
+      } } : ix0;
       const tetoConsulta = () => {
         const N = eps.length || 1;
         let ub = 0;
@@ -22608,7 +22691,7 @@ ${corpo.join("\n\n")}`;
       get episodios() {
         return eps;
       },
-      blocosFrios: () => ({ blocos: BFR.size, toques: ESTB.toques, leituras: ESTB.leituras, lidosNaUltimaConsulta: ESTB.ultimaConsulta.size }),
+      blocosFrios: () => ({ blocos: BFR.size, toques: ESTB.toques, leituras: ESTB.leituras, lidosNaUltimaConsulta: ESTB.ultimaConsulta.size, entradasNaRam: [...indice5.values()].reduce((s, ix) => s + [...ix.values()].reduce((t2, pw) => t2 + pw.size, 0), 0), blocosComIndice: [...BFR.values()].filter((F) => F.bf).length }),
       get resumos() {
         return resumos;
       },
@@ -23758,7 +23841,7 @@ ${corpo.join("\n\n")}`;
   var VALIDACAO = { "embaralhar": { "total": 0.875, "antigo": 0 }, "concordancia": { "total": 1, "antigo": 0 }, "duplicar": { "total": 1, "antigo": 1 }, "semResposta": { "total": 1, "antigo": 0.833 }, "inchar": { "total": 1, "antigo": 1 }, "vocabularioRaro": { "total": 0.792, "antigo": 0 } };
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.68.0";
+  var VERSAO_CHECKPOINT = "4.69.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v) => verboDoMundo(v.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v) => !verboDoMundo(v.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`

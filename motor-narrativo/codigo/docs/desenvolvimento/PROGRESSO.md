@@ -2,6 +2,30 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 69 · 2026-12-17 · v4.69.0 · P02-G-01 concluída (10.000 capítulos com heap estável)
+
+- **Resultado** (`tools/escala-incremental.mjs`; registro em `docs/desenvolvimento/escala/registro-10000.json`):
+  - **10.000 capítulos e 11.517.185 palavras em 63 minutos;**
+  - **heap de 41 MB para 81 MB;**
+  - **crescimento depois do aquecimento: 4,46 MB a cada 1.000 capítulos, abaixo do critério de 5.**
+  - Na v4.68 foram 5,28 MB e 75 minutos, com exatamente o mesmo número de palavras: o texto dos 10.000 capítulos não mudou.
+- **O que faltava:** dos 7.094 episódios da memória em 1.500 capítulos, 3.531 já estavam em segmentos no frio e 2.443 em blocos congelados. Mas o índice invertido (termo → episódio → frequência) dos personagens ativos, que nunca ficam ociosos e por isso nunca são segmentados, continuava inteiro na RAM, com cerca de 15 entradas por episódio, para sempre.
+- **O que foi feito:**
+  - **Entradas do índice dos blocos frios no próprio bloco:** ao congelar um bloco de 64 episódios, as entradas do índice dos não pendentes saem da RAM e vão para o fim do registro do bloco no frio. Na RAM fica um filtro Bloom dos termos do bloco: 16 bits por termo, 8 funções, guardado como texto de 6 bits por caractere e testado sem decodificar.
+    - Na consulta, os blocos cujo filtro diz "pode ter" um termo são lidos, e as entradas deles entram na pontuação. A leitura é a mesma que já acontecia, porque pontuar um episódio do bloco já lia o bloco. Um falso positivo (cerca de 0,1%) só custa uma leitura.
+    - O desempate do Top-K é total (nota, depois número do episódio), então a ordem em que os candidatos chegam não muda o resultado.
+    - Blocos congelados por versões anteriores continuam com as entradas na RAM.
+  - **Curva emocional compactada como número:** antes era uma lista de um elemento; o resumo aceita as duas formas.
+- **Defeito encontrado no caminho:** a primeira versão do filtro tinha falsos negativos. `(h2 >>> 0) | 1` volta a ser um inteiro com sinal, e um passo negativo dava índice negativo. A obra de 600 capítulos divergia no 549, e o teste de blocos frios contra tudo quente falhou. Corrigido com `(h2 | 1) >>> 0`. Agora há um teste de propriedade: 0 falsos negativos e 39 falsos positivos em 40 mil consultas.
+- **Conferência:**
+  - 600 capítulos (modo leve, frio em disco) idênticos aos da v4.68, capítulo a capítulo;
+  - teste de blocos frios contra tudo quente e da retomada no meio deles;
+  - recuperação igual à varredura completa;
+  - na memória de teste, as entradas na RAM caem de 975 para 530, e as que saíram são exatamente as dos episódios congelados não arquivados;
+  - consulta sem termo em comum continua sem ler bloco nenhum;
+  - também ficou mais rápido: 600 capítulos em 72 s contra 85 s.
+- **Texto:** inalterado (hash `3686ada4…`, 600 capítulos iguais, mesmas palavras em 10.000; A/B não se aplica).
+
 ## Incremento 68 · 2026-12-17 · v4.68.0 · P02-G-01 (10.000 capítulos: feito, mas o critério de heap ainda não)
 
 - **A corrida:** `tools/escala-incremental.mjs`.

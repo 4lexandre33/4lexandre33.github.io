@@ -94,7 +94,7 @@ Gerado de `GRAFO_TAREFAS.json` (365 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P02-E-01 | obra paginada salva e retomada sem regenerar capítulos antigos | P0 | 3 | concluida | P02-D | tests/persistencia/paginacao.test.js › obra paginada salva e retomada sem regenerar capítulos antigos |
 | P02-E-02 | exportação do texto completo lê páginas do armazenamento | P0 | 2 | concluida | P02-D | tests/persistencia/paginacao.test.js › exportação do texto completo lê páginas do armazenamento |
 | P02-F-01 | recuperação Top-K com índice em armazenamento paginado | P0 | 3 | concluida | P02-C | tests/persistencia/recuperacao.test.js › recuperação Top-K com índice em armazenamento paginado |
-| P02-G-01 | geração de 10.000 capítulos em modo semântico sem estouro de memória | P0 | 5 | em_implementacao | P02-E, P01-BUG-031 | — |
+| P02-G-01 | geração de 10.000 capítulos em modo semântico sem estouro de memória | P0 | 5 | concluida | P02-E, P01-BUG-031 | tests/escala/incremental.test.js › geração de 10.000 capítulos em modo semântico sem estouro de memória |
 | P02-G-02 | geração retomável em lotes (parar a cada N e continuar) | P0 | 3 | pendente | P02-E, P02-G-01 | — |
 
 ## P03
@@ -468,7 +468,7 @@ Gerado de `GRAFO_TAREFAS.json` (365 tarefas). Diagrama completo em `GRAFO_TAREFA
 
 ## P02-G · Geração incremental sem limite de 1.000 capítulos
 
-- **P02-G-01** geração de 10.000 capítulos em modo semântico sem estouro de memória _(em_implementacao, P0, complexidade 5)_
+- **P02-G-01** geração de 10.000 capítulos em modo semântico sem estouro de memória _(concluida, P0, complexidade 5)_
   - aceita quando: heap estável (crescimento < 5 MB por 1.000 caps depois do aquecimento); registro do maior teste feito
   - teste: `tests/escala/incremental.test.js › geração de 10.000 capítulos em modo semântico sem estouro de memória`
   - depende de: P02-E, P01-BUG-031

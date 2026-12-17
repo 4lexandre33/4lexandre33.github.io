@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      4.68.0
+// @version      4.69.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -988,7 +988,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.68.0";
+  var VERSAO = "4.69.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -9307,6 +9307,9 @@ N11.extincao 0.5: sumir desaparecer
   var PESOS_RELEVANCIA = { sim: 0.3, imp: 0.2, emo: 0.15, ctx: 0.15, rec: 0.1, pend: 0.1 };
   var PESOS_LEMBRANCA = Object.freeze({ ...PESOS_RELEVANCIA, sim: PESOS_RELEVANCIA.sim + PESOS_RELEVANCIA.rec, rec: 0 });
   var VAZIAS5 = new Set("a o as os um uma de da do das dos em na no nas nos por pela pelo para com sem e ou que se mais ao à seu sua".split(" "));
+  var B64A = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+  var B64V = new Int8Array(128).fill(-1);
+  for (let i = 0; i < 64; i++) B64V[B64A.charCodeAt(i)] = i;
 
   // engine/src/criticas.js
   var OPOSTOS2 = [["aceso", "apagado"], ["aceso", "apagada"], ["acesa", "apagada"], ["aberto", "fechado"], ["aberta", "fechada"], ["cheio", "vazio"], ["cheia", "vazia"], ["seco", "molhado"], ["seca", "molhada"], ["quente", "frio"], ["quente", "fria"], ["silêncio", "barulho"]];

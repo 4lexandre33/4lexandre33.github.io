@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-17T17:15:23.424Z",
+ "gerado": "2026-12-17T21:42:34.502Z",
  "totais": {
   "modulos": 105,
-  "linhas": 22665,
-  "kb": 1972,
+  "linhas": 22683,
+  "kb": 1976,
   "obraKB": 258.8,
   "naGeracao": 58,
   "foraDaGeracao": [
@@ -78,7 +78,7 @@
   },
   "afeto.js": {
    "linhas": 338,
-   "kb": 25,
+   "kb": 25.2,
    "exportacoes": 7,
    "imports": [
     "serializacao.js"
@@ -1226,8 +1226,8 @@
    "exposto": true
   },
   "memoria.js": {
-   "linhas": 471,
-   "kb": 43.3,
+   "linhas": 489,
+   "kb": 46.3,
    "exportacoes": 10,
    "imports": [
     "serializacao.js"

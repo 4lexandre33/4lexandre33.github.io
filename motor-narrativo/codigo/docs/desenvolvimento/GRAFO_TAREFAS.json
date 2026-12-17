@@ -7597,8 +7597,14 @@
    "notas": "v4.28: teste com campos frios, blocos frios e segmentos (3 sementes × 60 consultas): Top-K igual à varredura; leituras ≤ K + blocos visitados (blocos frios abertos + segmentos reidratados). Corrigido: dentro de uma consulta o cache de 8 blocos alternava e o mesmo bloco era lido até 8 vezes (111 leituras para 13 blocos); agora cada bloco é lido uma vez por consulta. Limite que fica: a primeira consulta de quem estava ocioso reidrata todos os segmentos dele (contados como blocos visitados)."
   },
   {
-   "estado": "em_implementacao",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/escala/incremental.test.js › geração de 10.000 capítulos em modo semântico sem estouro de memória",
+     "data": "2026-12-17"
+    }
+   ],
    "id": "P02-G-01",
    "fase": "P02",
    "titulo": "geração de 10.000 capítulos em modo semântico sem estouro de memória",
@@ -7632,7 +7638,7 @@
    "migracao": "formato persistido muda: subir VERSAO_CHECKPOINT e recusar ou migrar o antigo com mensagem clara",
    "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
    "estimativaComplexidade": 5,
-   "notas": "v4.68 (aberta): corrida de 10.000 capítulos feita (tools/escala-incremental.mjs; registro em docs/desenvolvimento/escala/registro-10000.json): 11,5 M palavras, 75 min, heap 41→89 MB, RSS 583 MB, mas 5,28 MB/1.000 caps depois do aquecimento — acima do critério de 5. Reduções feitas: escritas pendentes, acessores compartilhados (mundo e episódios congelados), curva emocional compactada, cache Bloom limitado (16,8 → 5,3 MB/1.000). Falta paginar os índices por episódio/entidade (memória episódica, núcleo porChave/ultCapEnt, causal tentativaOk/ativouPorNome, segs do frio). Teste do critério em it.fails; tempo por capítulo sobe de 0,2 s para 0,7 s (custo crescente não isolado)."
+   "notas": "v4.68 (aberta): corrida de 10.000 capítulos feita (tools/escala-incremental.mjs; registro em docs/desenvolvimento/escala/registro-10000.json): 11,5 M palavras, 75 min, heap 41→89 MB, RSS 583 MB, mas 5,28 MB/1.000 caps depois do aquecimento — acima do critério de 5. Reduções feitas: escritas pendentes, acessores compartilhados (mundo e episódios congelados), curva emocional compactada, cache Bloom limitado (16,8 → 5,3 MB/1.000). Falta paginar os índices por episódio/entidade (memória episódica, núcleo porChave/ultCapEnt, causal tentativaOk/ativouPorNome, segs do frio). Teste do critério em it.fails; tempo por capítulo sobe de 0,2 s para 0,7 s (custo crescente não isolado). v4.69 (concluída): entradas do índice invertido dos blocos frios no próprio bloco + filtro Bloom de termos na RAM; curva emocional compactada como número. Registro: 10.000 capítulos, 11.517.185 palavras (iguais à v4.68), 63 min, heap 41→81 MB, 4,46 MB/1.000 caps depois do aquecimento (critério < 5). 600 caps idênticos à v4.68; suíte 517 verde."
   },
   {
    "estado": "pendente",

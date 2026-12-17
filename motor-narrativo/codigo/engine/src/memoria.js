@@ -24,6 +24,12 @@ const termos = (t) => (String(t || '').toLowerCase().match(/[\p{L}]{3,}/gu) || [
 const RESULT_EMO = { sim: 0.4, simMas: 0.5, nao: 0.6, naoEPior: 0.9 };
 
 /** Os k melhores de uma lista sem ordenar a lista inteira (O(n·k), k pequeno). */
+// v4.69 · P02-G-01: filtro Bloom de termos por bloco frio, guardado como texto de 6 bits por caractere e testado sem
+// decodificar (16 bits por termo, 8 funções: falso positivo ≈ 0,05%; um falso positivo só custa ler o bloco)
+const B64A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'; const B64V = new Int8Array(128).fill(-1); for (let i = 0; i < 64; i++) B64V[B64A.charCodeAt(i)] = i;
+const hashesTermo = (w) => { let h1 = 0x811c9dc5, h2 = 0x9747b28c; for (let i = 0; i < w.length; i++) { const c = w.charCodeAt(i); h1 = Math.imul(h1 ^ c, 0x01000193); h2 = Math.imul(h2 ^ c, 0x5bd1e995); h2 ^= h2 >>> 13; } return [h1 >>> 0, (h2 | 1) >>> 0]; }; // sem sinal: um passo negativo dava índice negativo (falso negativo)
+function bloomTermos(ws) { const m = Math.max(48, Math.ceil((ws.length * 16) / 6) * 6); const bits = new Uint8Array(m / 6); for (const w of ws) { const [a, b] = hashesTermo(w); for (let j = 0; j < 8; j++) { const x = (a + j * b) % m; bits[(x / 6) | 0] |= 1 << x % 6; } } let s = ''; for (const v of bits) s += B64A[v]; return s; }
+function bloomTem(s, w) { const m = s.length * 6; const [a, b] = hashesTermo(w); for (let j = 0; j < 8; j++) { const x = (a + j * b) % m; if (!((B64V[s.charCodeAt((x / 6) | 0)] >> x % 6) & 1)) return false; } return true; }
 export function topK(lista, k, cmp) { const out = []; for (const x of lista) { if (out.length < k) { out.push(x); out.sort(cmp); } else if (cmp(x, out[out.length - 1]) < 0) { out[out.length - 1] = x; out.sort(cmp); } } return out; }
 export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo = 30, pesos = PESOS_RELEVANCIA, frio = null, normalizacaoFixa = null, consultaSemContexto = false, blocosFrios = true, capsBlocoFrio = 20 } = {}) {
   const eps = []; // episódios de todos (cada um com dono): nunca removidos
@@ -86,7 +92,13 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
         if (!is.every((i) => i < arqPtr && i < frioAte && !temAcc(eps[i]) && (eps[i].frio || eps[i].arq || eps[i].pendente) && !eps[i].seg && eps[i].cap <= ateCap - capsBlocoFrio)) break;
         const sch = [], porSig = new Map(), ix = []; // pendência fica quente (o canal obrigatório a lê em toda consulta): esquema -1
         for (const i of is) { if (eps[i].pendente) { ix.push(-1); continue; } const ord = Object.keys(eps[i]); const sg = ord.join('\u0000'); let q = porSig.get(sg); if (q == null) { q = sch.length; sch.push(ord); porSig.set(sg, q); } ix.push(q); }
-        frio.gravar('blq', k, is.map((i, p) => (ix[p] < 0 ? null : { ...eps[i] }))); BFR.set(k, { sch, ix }); cacheBlq.delete(k);
+        // v4.69 · P02-G-01: as entradas do índice invertido desses episódios vão junto, no fim do registro do bloco; na RAM
+        // fica o filtro dos termos. A consulta lê o bloco quando um termo dela pode estar ali (antes, a entrada na RAM
+        // apontava para o episódio, e pontuá-lo já lia o bloco) — o resultado e as leituras são os mesmos.
+        const ixD = indice.get(dono); const meus = new Set(is.filter((i, p) => ix[p] >= 0)); const post = [];
+        if (ixD) for (const [w, pw] of ixD) { let l = null; for (const [i, f] of pw) if (meus.has(i)) (l ||= []).push([i, f]); if (l) { post.push([w, l]); for (const [i] of l) pw.delete(i); if (!pw.size) ixD.delete(w); } }
+        const reg = is.map((i, p) => (ix[p] < 0 ? null : { ...eps[i] })); reg.push({ post });
+        frio.gravar('blq', k, reg); BFR.set(k, { sch, ix, bf: bloomTermos(post.map(([w]) => w)) }); cacheBlq.delete(k);
         is.forEach((i, p) => { if (ix[p] >= 0) { instalarStub(i, k, p, sch[ix[p]]); n++; } });
       }
     }
@@ -173,8 +185,14 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
       return { ep: e, R: +R.toFixed(4), comp };
     };
     // 1) quem tem termo em comum com a consulta: similaridade exata (e o máximo que normaliza)
-    const ix = indice.get(dono); const comTermo = new Set();
-    if (ix) for (const w of qt) for (const i of ix.get(w)?.keys() || []) comTermo.add(i);
+    const ix0 = indice.get(dono); const comTermo = new Set();
+    if (ix0) for (const w of qt) for (const i of ix0.get(w)?.keys() || []) comTermo.add(i);
+    // v4.69 · P02-G-01: termos que estão em blocos frios (o filtro de cada bloco diz se pode estar; o bloco confirma)
+    let extra = null; const qs = [...new Set(qt)];
+    for (let b = 0; frio && qs.length; b++) { const k = dono + '#' + b; const F = BFR.get(k); if (!F) { if (b * TAM_BLOCO >= (porDono.get(dono) || []).length) break; continue; } if (!F.bf) continue;
+      const ws = qs.filter((w) => bloomTem(F.bf, w)); if (!ws.length) continue; const R = blq(k); const pm = new Map(R[R.length - 1]?.post || []);
+      for (const w of ws) { const l = pm.get(w); if (!l) continue; extra ||= new Map(); const xw = extra.get(w) || extra.set(w, new Map()).get(w); for (const [i, f] of l) { xw.set(i, f); comTermo.add(i); } } }
+    const ix = extra ? { get: (w) => { const a = ix0?.get(w), x = extra.get(w); return a && x ? { get: (i) => a.get(i) ?? x.get(i) } : a || x; } } : ix0;
     // v4.16 · BUG-031-09: com normalizacaoFixa = c, a similaridade é s / (c · teto da consulta), limitada a 1 — o teto só
     // depende da consulta e das estatísticas globais (não dos outros episódios), então cada episódio tem nota própria e um
     // bloco antigo pode ser pulado pela cota sem ser lido. c calibrado pela razão típica máximo/teto (≈ 0,062 no piloto).
@@ -337,7 +355,7 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
     definirTrabalho(t) { const muda = (t.cena != null && t.cena !== trabalho.cena) || (t.cap != null && t.cap !== trabalho.cap); Object.assign(trabalho, t); if (muda) decairTrabalho(); },
     focar: (persId, chave, tipo, forca) => focar(nucleo?.pers(persId) ?? persId, chave, tipo, forca),
     emFoco: (persId) => { absorver(); return ((AGG.get(nucleo?.pers(persId) ?? persId)?.mt) || []).map((x) => ({ ...x })); },
-    get episodios() { return eps; }, blocosFrios: () => ({ blocos: BFR.size, toques: ESTB.toques, leituras: ESTB.leituras, lidosNaUltimaConsulta: ESTB.ultimaConsulta.size }), get resumos() { return resumos; },
+    get episodios() { return eps; }, blocosFrios: () => ({ blocos: BFR.size, toques: ESTB.toques, leituras: ESTB.leituras, lidosNaUltimaConsulta: ESTB.ultimaConsulta.size, entradasNaRam: [...indice.values()].reduce((s, ix) => s + [...ix.values()].reduce((t, pw) => t + pw.size, 0), 0), blocosComIndice: [...BFR.values()].filter((F) => F.bf).length }), get resumos() { return resumos; },
     esfriar, episodio: (i) => { if (eps[i]?.seg) hidratar(eps[i].dono); return eps[i] ? completo(eps[i]) : null; },
     compactar(ateCap) { let n = 0; while (n < resumos.length - 12 && resumos[n].cap <= ateCap) n++; // os 12 últimos ficam (o resumo da obra os mostra)
       resumosFora += n; return resumos.splice(0, n); }, // v4.4 · BUG-031
