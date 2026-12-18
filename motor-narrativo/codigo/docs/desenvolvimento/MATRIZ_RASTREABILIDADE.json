@@ -2620,7 +2620,7 @@
  },
  {
   "requisito": "REQ-SEC-150",
-  "titulo": "O NARRADOR COMO AGENTE MOTIVADO",
+  "titulo": "O NARRADOR COMO DIRETOR DRAMÁTICO",
   "tarefas": [
    "P18-G"
   ],
@@ -2656,6 +2656,17 @@
   "titulo": "DO JSON AO LIVRO, PRONTO PARA REVISÃO",
   "tarefas": [
    "P18-J"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-154",
+  "titulo": "DRAMATURGIA: DO MOTIVO AO DRAMA",
+  "tarefas": [
+   "P18-K"
   ],
   "estados": [
    "pendente"

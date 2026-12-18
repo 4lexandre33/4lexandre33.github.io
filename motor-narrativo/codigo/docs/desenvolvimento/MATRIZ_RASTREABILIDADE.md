@@ -150,10 +150,11 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-147 | DELIBERAÇÃO UNIFICADA | P18-D | pendente | não | — |
 | REQ-SEC-148 | ACORDOS, RECIPROCIDADE E NEGOCIAÇÃO | P18-E | pendente | não | — |
 | REQ-SEC-149 | TEORIA DA MENTE MOTIVACIONAL | P18-F | pendente | não | — |
-| REQ-SEC-150 | O NARRADOR COMO AGENTE MOTIVADO | P18-G | pendente | não | — |
+| REQ-SEC-150 | O NARRADOR COMO DIRETOR DRAMÁTICO | P18-G | pendente | não | — |
 | REQ-SEC-151 | AGENTES COLETIVOS MOTIVADOS | P18-H | pendente | não | — |
 | REQ-SEC-152 | PERFIL DE AGENTE EXTENSÍVEL | P18-I | pendente | não | — |
 | REQ-SEC-153 | DO JSON AO LIVRO, PRONTO PARA REVISÃO | P18-J | pendente | não | — |
+| REQ-SEC-154 | DRAMATURGIA: DO MOTIVO AO DRAMA | P18-K | pendente | não | — |
 | REQ-BUG-001 | Personagem morto tenta se mover | P01-BUG-001 | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-001 |
 | REQ-BUG-002 | Personagem morto tenta abrir porta | P01-BUG-002 | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-002 |
 | REQ-BUG-003 | Morrer e mover na mesma transação | P01-BUG-003 | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-003 |

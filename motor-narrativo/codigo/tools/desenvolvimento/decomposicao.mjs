@@ -415,7 +415,7 @@ export const DECOMPOSICAO = {
   'P18-B': { teste: 'tests/agencia/porques.test.js', itens: [
     ['toda intenção voluntária com cadeia de motivos até a raiz', 'raiz em valor, identidade, necessidade básica, instinto ou pressão externa | invariante: zero ações voluntárias sem cadeia; sem ciclos', 4],
     ['níveis SER a AÇÃO para todos os agentes de qualquer universo', 'perfis motivacionais gerados para elencos que não são o do piloto | motivos.js sem dependência de PERFIS fixos', 3],
-    ['consultas por quê e para quê ligadas ao grafo causal', 'porQue(ação) devolve a cadeia em níveis | o texto cita o motivo do nível pedido pela cena', 2],
+    ['consultas por quê e para quê ligadas ao grafo causal', 'porQue(ação) devolve a cadeia em níveis | o narrador revela o motivo só quando serve à cena (subtexto); proporção de ações com motivo explicado medida e limitada', 2],
   ] },
   'P18-C': { teste: 'tests/agencia/objetivos-duraveis.test.js', itens: [
     ['durabilidade e mutabilidade dos objetivos', 'momentâneo, temporário, duradouro, permanente × imutável, revisável, condicional | permanente só muda por acontecimento transformador com causa; temporário expira com a condição', 3],
@@ -435,12 +435,12 @@ export const DECOMPOSICAO = {
     ['quebra e traição com consequência', 'quebra muda confiança, dívida e reputação com causa | terceiros que sabem ajustam', 2],
   ] },
   'P18-F': { teste: 'tests/agencia/mente-motivacional.test.js', itens: [
-    ['crença sobre desejos e motivos alheios', 'A acredita que B quer X porque Y, em segunda ordem | erro de leitura de motivo vira conflito narrável', 3, []],
+    ['crença sobre desejos e motivos alheios', 'A acredita que B quer X porque Y, em segunda ordem (máximo 3) | erro de leitura de motivo vira conflito narrável', 3, []],
     ['teoria da mente decidindo falas e mentiras na geração', 'diálogo da obra consulta teoria-mente.js para ocultar, revelar e mentir | A/B', 3],
     ['persuasão e coerção mudam motivos alheios', 'argumento, oferta, ameaça e chantagem com sucesso por traços, relação e crença | o coagido age com a fonte coerção', 3],
   ] },
   'P18-G': { teste: 'tests/agencia/narrador-agente.test.js', itens: [
-    ['objetivos e motivos do narrador', 'clareza, tensão, surpresa justa, pagamento, tema, ritmo e voz com prioridade | conflito entre objetivos resolvido pelo deliberador', 3, []],
+    ['objetivos do diretor dramático sobre a experiência do leitor', 'clareza, tensão, curiosidade, empatia, surpresa justa, pagamento, tema, ritmo e voz com prioridade | restrições de coerência nunca quebradas; conflito entre objetivos resolvido pelo deliberador', 3, []],
     ['as 8 funções do narrador escolhidas por deliberação', 'representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar e avaliar por objetivo, não por sorteio | distribuição explicável por capítulo; A/B', 4],
     ['nenhuma ação forçada sem motivo', 'acontecimento pedido pelo autor sem motivo é adiado ou motivado antes | contagem de ações forçadas = 0 no benchmark', 3],
   ] },
@@ -449,7 +449,7 @@ export const DECOMPOSICAO = {
     ['motivos coletivos e conflito membro × grupo', 'missão, interesse e ideologia do grupo | membro age contra o grupo só com motivo mais forte', 3],
   ] },
   'P18-I': { teste: 'tests/agencia/perfil.test.js', itens: [
-    ['registro de atributos em famílias, declarado em dados', 'centenas de dimensões (traços, valores, necessidades, desejos, medos, hábitos, competências, crenças centrais, papéis, estilos) | cada uma com efeito causal declarado; ablação mostra o efeito', 5, []],
+    ['registro de atributos em famílias, declarado em dados', 'de 60 a 120 dimensões iniciais (traços, valores, necessidades, desejos, medos, hábitos, competências, crenças centrais, papéis, estilos), extensível por gênero | cada uma com efeito causal declarado; ablação mostra o efeito; dimensão sem efeito é recusada', 5, []],
     ['ficha de agente em JSON com esquema e arquétipos', 'ficha mínima gera agente completo | campo errado recusado com motivo', 3],
     ['evolução de atributos unificada no registro', 'toda mudança de atributo com acontecimento causa', 2],
   ] },
@@ -457,6 +457,17 @@ export const DECOMPOSICAO = {
     ['premissa e fichas em JSON geram obra completa em outro gênero', 'premissa de exemplo de gênero diferente do piloto gera livro inteiro sem código novo | relatório dos motivos de cada virada', 5, []],
     ['exportação anotada para pós-edição com IA', 'texto + anotações alinhadas frase a frase (acontecimento, intenção, cadeia de motivos, função do narrador, quem sabe) | formato documentado', 3, []],
     ['benchmark de agência', 'ações sem motivo, incoerência, acordos sem desfecho, objetivos esquecidos, motivo citado contra o estado | métricas + avaliação humana h1', 3],
+    ['verificação de fidelidade da pós-edição por IA', 'texto revisado analisado de volta e comparado com as anotações (acontecimentos, nomes, quem sabe o quê, vivos, lugares) | divergência listada com a frase', 3, [2]],
+  ] },
+  'P18-K': { teste: 'tests/agencia/dramaturgia.test.js', itens: [
+    ['conflito nasce de objetivos incompatíveis, com apostas ditas antes', 'conflitos entre agentes, internos e contra o mundo detectados pelos objetivos | cada tentativa com aposta (o que se perde) anterior a ela', 4, []],
+    ['escalada por tentativa e desfecho', 'sim, não, sim mas, não e pior distribuídos pelo estado do arco | obstáculos e apostas crescem até a crise', 3],
+    ['viradas por condição e clímax pela escolha do protagonista', 'incidente, ponto de não retorno, ponto médio, reversão, reconhecimento, crise e clímax por condição | clímax resolvido por escolha e preparação, coincidência só contra o protagonista', 4],
+    ['cena e sequela', 'cena (objetivo, conflito, desfecho) alterna com sequela (reação, dilema, decisão) | a decisão vira o objetivo da cena seguinte', 3, [1]],
+    ['arco interno para qualquer universo', 'quer × precisa e crença falsa → verdade gerados para elencos fora do piloto | a crise testa a crença', 3, ['P18-B']],
+    ['oposição com agência', 'antagonistas e rivais com objetivos e planos próprios que avançam fora de cena | a oposição reage ao que o protagonista faz', 3, [1]],
+    ['investimento do leitor e surpresa justa', 'desejo compreensível, vulnerabilidade e competência medidos | surpresa justificável olhando para trás; previsibilidade medida', 3, [3]],
+    ['subtramas entrelaçadas que convergem', 'subtramas comentam a principal por paralelo ou contraste | convergem no clímax', 3, [3]],
   ] },
   // ── P16: testes
   'P16-A': { teste: 'tests/propriedades/invariantes.test.js', itens: [
@@ -480,3 +491,5 @@ export const DECOMPOSICAO = {
 
 /** Prioridade por fase (seção 6): P0 corrige base; P1 integra inteligência; P2 amplia. */
 export const PRIORIDADE = { P00: 'P0', P01: 'P0', P02: 'P0', P03: 'P0', P04: 'P1', P05: 'P1', P06: 'P1', P07: 'P1', P08: 'P1', P15: 'P1', P16: 'P1', P09: 'P2', P10: 'P2', P11: 'P1', P12: 'P2', P13: 'P1', KB: 'P2', P14: 'P2', P17: 'P0', P18: 'P0' };
+// reavaliação 2026-12-17: o que decide se o livro parece um livro sobe de prioridade (sobrepõe a da fase)
+export const PRIORIDADE_MACRO = { 'P07-A': 'P0', 'P07-B': 'P0', 'P07-C': 'P0', 'P07-D': 'P0', 'P07-E': 'P0', 'P07-F': 'P0', 'P07-G': 'P0', 'P12-A': 'P0' };

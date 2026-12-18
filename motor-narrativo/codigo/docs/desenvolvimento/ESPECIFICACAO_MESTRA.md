@@ -5263,6 +5263,8 @@ Consultas "por quê" (para cima) e "para quê" (para baixo) em qualquer nível, 
 
 Invariante: nenhuma ação voluntária sem cadeia até a raiz. A profundidade e a ausência de ciclos são verificadas.
 
+A cadeia existe inteira por dentro, mas o texto não explica toda ação. O narrador revela o motivo só quando isso serve à cena: o resto fica no subtexto, para o leitor inferir. Explicar cada porquê tira o interesse.
+
 ---
 
 ## 146. OBJETIVOS COM DURABILIDADE, MUTABILIDADE E REAVALIAÇÃO CONTÍNUA
@@ -5305,6 +5307,8 @@ Quebra e traição mudam confiança, dívida e reputação, com causa. Terceiros
 
 Modelar não só o que os outros sabem, mas o que querem e por quê: "A acredita que B quer X porque Y", em segunda ordem.
 
+Profundidade limitada: 2 por padrão, no máximo 3 ("A acredita que B acredita que C quer X"). Leitores acompanham poucas ordens de crença, e o custo cresce rápido sem aparecer no texto. O ganho está em modelar desejos e motivos alheios, não em aprofundar a recursão.
+
 Erro de leitura de motivo é matéria narrável (conflito, mal-entendido).
 
 Persuasão e coerção mudam motivos alheios (argumento, oferta, ameaça, chantagem). O sucesso depende de traços, relação e crença. Quem age coagido age com a fonte coerção registrada.
@@ -5313,9 +5317,9 @@ A teoria da mente existente passa a decidir falas, mentiras, persuasão e negoci
 
 ---
 
-## 150. O NARRADOR COMO AGENTE MOTIVADO
+## 150. O NARRADOR COMO DIRETOR DRAMÁTICO
 
-O narrador tem objetivos com motivos e prioridades: o contrato com o leitor (clareza, tensão, surpresa justa, pagamento de promessas), o tema, o ritmo e a voz.
+O narrador não é um personagem: não tem necessidades, emoções nem teoria da mente sobre si mesmo. Ele é um diretor dramático, com objetivos sobre a experiência do leitor (clareza, tensão, curiosidade, empatia, surpresa justa, pagamento de promessas), o tema, o ritmo e a voz, e com restrições que nunca quebra (coerência do mundo e dos personagens).
 
 As 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) são escolhidas por deliberação, com objetivo e motivo registrados, não por sorteio.
 
@@ -5333,7 +5337,7 @@ Conflito membro × grupo: um membro age contra o grupo só com motivo mais forte
 
 ## 152. PERFIL DE AGENTE EXTENSÍVEL
 
-Registro de atributos em famílias (traços, valores, necessidades, desejos, medos, hábitos, competências, crenças centrais, papéis, estilos de fala e de ação), com centenas de dimensões declaradas em dados.
+Registro de atributos em famílias (traços, valores, necessidades, desejos, medos, hábitos, competências, crenças centrais, papéis, estilos de fala e de ação), declarados em dados. Começar com o que comprovadamente muda decisões (da ordem de 60 a 120 dimensões) e crescer quando um gênero pedir. O número não é meta: atributos sem efeito tornam o ajuste impossível e não melhoram a história.
 
 Nenhuma dimensão sem uso: cada uma declara ao menos um efeito causal (em decisão, fala, percepção ou emoção), e a ablação mostra o efeito. A meta não é a contagem de atributos, e sim que cada um mude algo de forma explicável.
 
@@ -5350,3 +5354,22 @@ Premissa, fichas, ponto de partida e destino em JSON geram uma obra completa e c
 Exportação para pós-edição com inteligência artificial: o texto e, alinhadas frase a frase, as anotações (acontecimento, intenção, motivo e cadeia, função do narrador, quem sabe o quê).
 
 Benchmark de agência: ações sem motivo, personagens incoerentes, acordos sem desfecho, objetivos esquecidos, motivos citados que contradizem o estado. Métricas automáticas mais a avaliação humana do protocolo h1.
+
+Verificação de fidelidade da pós-edição: o texto revisado por IA é analisado de volta e comparado com as anotações (acontecimentos, nomes, quem sabe o quê, quem está vivo, onde cada um está). A revisão pode melhorar a prosa, mas não pode mudar a história sem que isso apareça.
+
+---
+
+## 154. DRAMATURGIA: DO MOTIVO AO DRAMA
+
+Agentes com motivos produzem acontecimentos plausíveis, mas simulação sozinha gera registros realistas e monótonos. A história precisa de forma: conflito, apostas, escalada, viradas e uma seleção do que contar. Esta seção liga a agência (144 a 153) aos arcos (62 a 71).
+
+- Conflito que nasce de objetivos incompatíveis (entre agentes, dentro do agente, contra o mundo), não de cenas sorteadas. Cada conflito tem apostas ditas antes da tentativa: o que se perde se falhar.
+- Escalada: tentativas com desfecho sim, não, sim mas, não e pior; obstáculos que crescem; apostas que sobem até a crise.
+- Viradas por condição: incidente, ponto de não retorno, ponto médio, reversão, reconhecimento, crise e clímax, decididos pelo estado da história e não por número de capítulo.
+- Clímax resolvido pela escolha do protagonista, usando o que a história preparou, e não por coincidência. Coincidência só contra o protagonista, com orçamento.
+- Cena e sequela: a cena (objetivo, conflito, desfecho) alterna com a sequela (reação, dilema, decisão), e a decisão vira o objetivo da cena seguinte. É aqui que motivação e trama se fecham.
+- Arco interno: o que o personagem quer × o que precisa; crença falsa → verdade, gerados para qualquer universo.
+- Oposição com agência: antagonistas e rivais com objetivos e planos próprios, que avançam também fora de cena.
+- Investimento do leitor: personagens com desejo compreensível, vulnerabilidade e competência, por quem o leitor torce; medido.
+- Surpresa justa: o que surpreende precisa ser justificável olhando para trás (pistas antes), e a previsibilidade é medida e evitada.
+- Subtramas entrelaçadas que comentam a trama principal (paralelo, contraste) e convergem no clímax.

@@ -1,7 +1,7 @@
 /** P00-B · gera REQUISITOS.json, GRAFO_TAREFAS.json e MATRIZ_RASTREABILIDADE.json, preservando estados e evidências. */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { MACRO, BUGS, SECOES, INVARIANTES, INV_TAREFA } from './definicao-grafo.mjs';
-import { DECOMPOSICAO, PRIORIDADE } from './decomposicao.mjs';
+import { DECOMPOSICAO, PRIORIDADE, PRIORIDADE_MACRO } from './decomposicao.mjs';
 const D = new URL('../../docs/desenvolvimento/', import.meta.url).pathname;
 const espec = readFileSync(D + 'ESPECIFICACAO_MESTRA.md', 'utf8');
 const titulos = Object.fromEntries([...espec.matchAll(/^## (\d+)\. (.+)$/gm)].map((m) => [+m[1], m[2].trim()]));
@@ -19,7 +19,7 @@ for (const [id, d, dono] of BUGS) tarefas.push(base('P01-' + id, { id: 'P01-' + 
 const invDe = (id) => INVARIANTES.filter((_, i) => INV_TAREFA[i] === id);
 const TOCA_TEXTO = /^(P0[3-9]|P1[0-3])/; const PERSISTE = /^(P02|P16-D|P14-C)/;
 for (const macro of tarefas.filter((t) => t.tipo === 'macrotarefa' || (t.tipo === 'correcao' && DECOMPOSICAO[t.id]))) { // correções grandes também se decompõem
-  const dec = DECOMPOSICAO[macro.id]; macro.prioridade ||= PRIORIDADE[macro.fase] || 'P1'; macro.invariantes = invDe(macro.id);
+  const dec = DECOMPOSICAO[macro.id]; macro.prioridade ||= PRIORIDADE_MACRO[macro.id] || PRIORIDADE[macro.fase] || 'P1'; macro.invariantes = invDe(macro.id);
   macro.descricao ||= `${macro.titulo} — requisitos: ${macro.requisitos.map((r) => req.find((x) => x.id === r)?.titulo || r).join('; ')}`;
   if (!dec || (macro.estado === 'concluida' && !ant.has(macro.id + '-01'))) continue; // concluída sem subtarefas registradas não se decompõe; com elas, mantém (histórico e evidências)
   const externas = [...macro.dependencias]; const ids = dec.itens.map((_, i) => `${macro.id}-${String(i + 1).padStart(2, '0')}`);

@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-18T00:26:05.506Z",
+ "gerado": "2026-12-18T00:41:42.608Z",
  "estados": [
   "pendente",
   "pronta",
@@ -1976,6 +1976,7 @@
     "P05-C-02",
     "P05-C-03"
    ],
+   "notas": "Auditoria 2026-12-17 (fase P18): psicologia.js (decidir, conflitoInterno, estiloDeFala, estrategia) não participa da geração; integração em P18-D-02.",
    "prioridade": "P1",
    "invariantes": [],
    "descricao": "Psicologia multicamadas e conflitos internos — requisitos: PSICOLOGIA COMPUTACIONAL MULTICAMADAS; CONFLITOS INTERNOS",
@@ -1993,8 +1994,7 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 9,
-   "notas": "Auditoria 2026-12-17 (fase P18): psicologia.js (decidir, conflitoInterno, estiloDeFala, estrategia) não participa da geração; integração em P18-D-02."
+   "estimativaComplexidade": 9
   },
   {
    "estado": "concluida",
@@ -2100,6 +2100,7 @@
     "P05-E-02",
     "P05-E-03"
    ],
+   "notas": "Auditoria 2026-12-17 (fase P18): teoria-mente.js não participa da geração; integração em P18-F-02.",
    "prioridade": "P1",
    "invariantes": [],
    "descricao": "Teoria da mente configurável — requisitos: TEORIA DA MENTE",
@@ -2117,8 +2118,7 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 8,
-   "notas": "Auditoria 2026-12-17 (fase P18): teoria-mente.js não participa da geração; integração em P18-F-02."
+   "estimativaComplexidade": 8
   },
   {
    "estado": "pendente",
@@ -2206,6 +2206,7 @@
     "P05-G-02",
     "P05-G-03"
    ],
+   "notas": "Auditoria 2026-12-17 (fase P18): operadores de coletivos.js registrados no núcleo, mas a obra não emite decisões coletivas; integração em P18-H-01.",
    "prioridade": "P1",
    "invariantes": [],
    "descricao": "Agentes coletivos — requisitos: AGENTES COLETIVOS",
@@ -2223,8 +2224,7 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 10,
-   "notas": "Auditoria 2026-12-17 (fase P18): operadores de coletivos.js registrados no núcleo, mas a obra não emite decisões coletivas; integração em P18-H-01."
+   "estimativaComplexidade": 10
   },
   {
    "estado": "concluida",
@@ -2384,6 +2384,7 @@
     "P06-A-02",
     "P06-A-03"
    ],
+   "notas": "Auditoria 2026-12-17 (fase P18): HTN de níveis (htn-niveis.js) não participa da geração; a obra usa o planejamento de capítulo de narrativa.js; integração em P18-D-04.",
    "prioridade": "P1",
    "invariantes": [],
    "descricao": "HTN hierárquico com horizonte móvel — requisitos: PLANEJAMENTO HIERÁRQUICO; ALGORITMOS DE BUSCA E PLANEJAMENTO",
@@ -2401,8 +2402,7 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 10,
-   "notas": "Auditoria 2026-12-17 (fase P18): HTN de níveis (htn-niveis.js) não participa da geração; a obra usa o planejamento de capítulo de narrativa.js; integração em P18-D-04."
+   "estimativaComplexidade": 10
   },
   {
    "estado": "concluida",
@@ -2599,6 +2599,7 @@
     "P06-E-01",
     "P06-E-02"
    ],
+   "notas": "Auditoria 2026-12-17 (fase P18): executor com replanejamento (replanejamento.js) não participa da geração; a obra usa só o replanejamento de cenas de narrativa.js; integração em P18-D-04.",
    "prioridade": "P1",
    "invariantes": [
     "Planos impossíveis são rejeitados ou recalculados"
@@ -2617,8 +2618,7 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 5,
-   "notas": "Auditoria 2026-12-17 (fase P18): executor com replanejamento (replanejamento.js) não participa da geração; a obra usa só o replanejamento de cenas de narrativa.js; integração em P18-D-04."
+   "estimativaComplexidade": 5
   },
   {
    "estado": "concluida",
@@ -2705,7 +2705,7 @@
     "P07-A-02",
     "P07-A-03"
    ],
-   "prioridade": "P1",
+   "prioridade": "P0",
    "invariantes": [],
    "descricao": "Arcos hierárquicos e fractais — requisitos: ARCOS NARRATIVOS HIERÁRQUICOS E FRACTAIS; CICLO DE VIDA DOS ARCOS",
    "criteriosAceitacao": [
@@ -2752,7 +2752,7 @@
    "notas": [
     "v4.63 (BUG-033): a tensão medida por capítulo varia pouco (desvio ~0,07) — o controlador de ritmo precisa de uma medida mais rica para acompanhar o alvo."
    ],
-   "prioridade": "P1",
+   "prioridade": "P0",
    "invariantes": [],
    "descricao": "Diretor multidimensional (28 dimensões) — requisitos: DIRETOR NARRATIVO MULTIDIMENSIONAL; OPERADORES NARRATOLÓGICOS ESPECIALIZADOS",
    "criteriosAceitacao": [
@@ -2797,7 +2797,7 @@
     "P07-C-01",
     "P07-C-02"
    ],
-   "prioridade": "P1",
+   "prioridade": "P0",
    "invariantes": [],
    "descricao": "Controle adaptativo de ritmo (substitui a curva global) — requisitos: REMOÇÃO DA CURVA GLOBAL SIMPLISTA DE RITMO; CONTROLADOR ADAPTATIVO DE RITMO",
    "criteriosAceitacao": [
@@ -2839,7 +2839,7 @@
     "P07-D-01",
     "P07-D-02"
    ],
-   "prioridade": "P1",
+   "prioridade": "P0",
    "invariantes": [],
    "descricao": "Suspense, curiosidade e surpresa informacionais — requisitos: SUSPENSE, CURIOSIDADE E SURPRESA",
    "criteriosAceitacao": [
@@ -2883,7 +2883,7 @@
     "P07-E-01",
     "P07-E-02"
    ],
-   "prioridade": "P1",
+   "prioridade": "P0",
    "invariantes": [],
    "descricao": "Mistérios e perguntas narrativas persistentes — requisitos: PERGUNTAS NARRATIVAS PERSISTENTES; MISTÉRIOS, SEGREDOS E REVELAÇÕES",
    "criteriosAceitacao": [
@@ -2926,7 +2926,7 @@
     "P07-F-01",
     "P07-F-02"
    ],
-   "prioridade": "P1",
+   "prioridade": "P0",
    "invariantes": [],
    "descricao": "Preparação e pagamento com memória persistente — requisitos: PREPARAÇÃO E PAGAMENTO",
    "criteriosAceitacao": [
@@ -2966,7 +2966,7 @@
     "P07-G-01",
     "P07-G-02"
    ],
-   "prioridade": "P1",
+   "prioridade": "P0",
    "invariantes": [],
    "descricao": "Temas, motivos e símbolos — requisitos: TEMAS, MOTIVOS E SIMBOLISMOS",
    "criteriosAceitacao": [
@@ -4031,7 +4031,7 @@
    "subtarefas": [
     "P12-A-01"
    ],
-   "prioridade": "P2",
+   "prioridade": "P0",
    "invariantes": [],
    "descricao": "Composição de situações integrada — requisitos: SATURAÇÃO NARRATIVA IDENTIFICADA; COMPOSIÇÃO DE SITUAÇÕES",
    "criteriosAceitacao": [
@@ -5838,7 +5838,7 @@
    "evidencias": [],
    "id": "P18-G",
    "fase": "P18",
-   "titulo": "Narrador como agente motivado",
+   "titulo": "Narrador como diretor dramático",
    "categoria": "agencia",
    "tipo": "macrotarefa",
    "classificacaoAuditoria": "inexistente",
@@ -5863,13 +5863,13 @@
    ],
    "prioridade": "P0",
    "invariantes": [],
-   "descricao": "Narrador como agente motivado — requisitos: O NARRADOR COMO AGENTE MOTIVADO",
+   "descricao": "Narrador como diretor dramático — requisitos: O NARRADOR COMO DIRETOR DRAMÁTICO",
    "criteriosAceitacao": [
     "todas as subtarefas concluídas com evidência",
     "requisitos da tarefa satisfeitos"
    ],
    "testesObrigatorios": [
-    "tests/agencia/narrador-agente.test.js › objetivos e motivos do narrador",
+    "tests/agencia/narrador-agente.test.js › objetivos do diretor dramático sobre a experiência do leitor",
     "tests/agencia/narrador-agente.test.js › as 8 funções do narrador escolhidas por deliberação",
     "tests/agencia/narrador-agente.test.js › nenhuma ação forçada sem motivo"
    ],
@@ -5985,10 +5985,12 @@
     "P18-G",
     "P18-H",
     "P18-I",
+    "P18-K",
     "P13-C",
     "P18-J-01",
     "P18-J-02",
-    "P18-J-03"
+    "P18-J-03",
+    "P18-J-04"
    ],
    "arquivosAfetados": [
     "engine/src/obra.js"
@@ -5999,7 +6001,8 @@
    "subtarefas": [
     "P18-J-01",
     "P18-J-02",
-    "P18-J-03"
+    "P18-J-03",
+    "P18-J-04"
    ],
    "prioridade": "P0",
    "invariantes": [],
@@ -6011,14 +6014,80 @@
    "testesObrigatorios": [
     "tests/agencia/json-ao-livro.test.js › premissa e fichas em JSON geram obra completa em outro gênero",
     "tests/agencia/json-ao-livro.test.js › exportação anotada para pós-edição com IA",
-    "tests/agencia/json-ao-livro.test.js › benchmark de agência"
+    "tests/agencia/json-ao-livro.test.js › benchmark de agência",
+    "tests/agencia/json-ao-livro.test.js › verificação de fidelidade da pós-edição por IA"
    ],
    "riscos": [
     "regressão de desempenho ou de memória: medir antes e depois"
    ],
    "migracao": null,
    "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
-   "estimativaComplexidade": 11
+   "estimativaComplexidade": 14
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-K",
+   "fase": "P18",
+   "titulo": "Dramaturgia: do motivo ao drama",
+   "categoria": "agencia",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "superficial",
+   "dependencias": [
+    "P18-D",
+    "P12-A",
+    "P07-A",
+    "P18-K-01",
+    "P18-K-02",
+    "P18-K-03",
+    "P18-K-04",
+    "P18-K-05",
+    "P18-K-06",
+    "P18-K-07",
+    "P18-K-08"
+   ],
+   "arquivosAfetados": [
+    "engine/src/narrativa.js",
+    "engine/src/enredo.js",
+    "engine/src/metas.js",
+    "engine/src/objetivos.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-154"
+   ],
+   "subtarefas": [
+    "P18-K-01",
+    "P18-K-02",
+    "P18-K-03",
+    "P18-K-04",
+    "P18-K-05",
+    "P18-K-06",
+    "P18-K-07",
+    "P18-K-08"
+   ],
+   "prioridade": "P0",
+   "invariantes": [],
+   "descricao": "Dramaturgia: do motivo ao drama — requisitos: DRAMATURGIA: DO MOTIVO AO DRAMA",
+   "criteriosAceitacao": [
+    "todas as subtarefas concluídas com evidência",
+    "requisitos da tarefa satisfeitos"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/dramaturgia.test.js › conflito nasce de objetivos incompatíveis, com apostas ditas antes",
+    "tests/agencia/dramaturgia.test.js › escalada por tentativa e desfecho",
+    "tests/agencia/dramaturgia.test.js › viradas por condição e clímax pela escolha do protagonista",
+    "tests/agencia/dramaturgia.test.js › cena e sequela",
+    "tests/agencia/dramaturgia.test.js › arco interno para qualquer universo",
+    "tests/agencia/dramaturgia.test.js › oposição com agência",
+    "tests/agencia/dramaturgia.test.js › investimento do leitor e surpresa justa",
+    "tests/agencia/dramaturgia.test.js › subtramas entrelaçadas que convergem"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 26
   },
   {
    "estado": "concluida",
@@ -13643,7 +13712,7 @@
    "descricao": "Arcos hierárquicos e fractais: arcos de vários tipos e escalas simultâneos.",
    "categoria": "narratologia",
    "tipo": "subtarefa",
-   "prioridade": "P1",
+   "prioridade": "P0",
    "pai": "P07-A",
    "requisitos": [
     "REQ-SEC-062",
@@ -13681,7 +13750,7 @@
    "descricao": "Arcos hierárquicos e fractais: ciclo de vida por condições (não por capítulo fixo).",
    "categoria": "narratologia",
    "tipo": "subtarefa",
-   "prioridade": "P1",
+   "prioridade": "P0",
    "pai": "P07-A",
    "requisitos": [
     "REQ-SEC-062",
@@ -13719,7 +13788,7 @@
    "descricao": "Arcos hierárquicos e fractais: arcos adormecidos e retomados.",
    "categoria": "narratologia",
    "tipo": "subtarefa",
-   "prioridade": "P1",
+   "prioridade": "P0",
    "pai": "P07-A",
    "requisitos": [
     "REQ-SEC-062",
@@ -13757,7 +13826,7 @@
    "descricao": "Diretor multidimensional (28 dimensões): 28 dimensões medidas por nível narrativo.",
    "categoria": "narratologia",
    "tipo": "subtarefa",
-   "prioridade": "P1",
+   "prioridade": "P0",
    "pai": "P07-B",
    "requisitos": [
     "REQ-SEC-064",
@@ -13793,7 +13862,7 @@
    "descricao": "Diretor multidimensional (28 dimensões): metas por arco, gênero e cena.",
    "categoria": "narratologia",
    "tipo": "subtarefa",
-   "prioridade": "P1",
+   "prioridade": "P0",
    "pai": "P07-B",
    "requisitos": [
     "REQ-SEC-064",
@@ -13830,7 +13899,7 @@
    "descricao": "Controle adaptativo de ritmo (substitui a curva global): controle por erro (alvo − observado) com suavização e histerese.",
    "categoria": "narratologia",
    "tipo": "subtarefa",
-   "prioridade": "P1",
+   "prioridade": "P0",
    "pai": "P07-C",
    "requisitos": [
     "REQ-SEC-061",
@@ -13868,7 +13937,7 @@
    "descricao": "Controle adaptativo de ritmo (substitui a curva global): memória de saturação e descanso.",
    "categoria": "narratologia",
    "tipo": "subtarefa",
-   "prioridade": "P1",
+   "prioridade": "P0",
    "pai": "P07-C",
    "requisitos": [
     "REQ-SEC-061",
@@ -13905,7 +13974,7 @@
    "descricao": "Suspense, curiosidade e surpresa informacionais: suspense, curiosidade e surpresa como medidas separadas.",
    "categoria": "narratologia",
    "tipo": "subtarefa",
-   "prioridade": "P1",
+   "prioridade": "P0",
    "pai": "P07-D",
    "requisitos": [
     "REQ-SEC-066"
@@ -13940,7 +14009,7 @@
    "descricao": "Suspense, curiosidade e surpresa informacionais: improbabilidade sem plausibilidade não é recompensada.",
    "categoria": "narratologia",
    "tipo": "subtarefa",
-   "prioridade": "P1",
+   "prioridade": "P0",
    "pai": "P07-D",
    "requisitos": [
     "REQ-SEC-066"
@@ -13975,7 +14044,7 @@
    "descricao": "Mistérios e perguntas narrativas persistentes: perguntas narrativas com todos os campos da seção 67.",
    "categoria": "narratologia",
    "tipo": "subtarefa",
-   "prioridade": "P1",
+   "prioridade": "P0",
    "pai": "P07-E",
    "requisitos": [
     "REQ-SEC-067",
@@ -14013,7 +14082,7 @@
    "descricao": "Mistérios e perguntas narrativas persistentes: mistério com verdade oculta, pistas e falsas pistas justificáveis.",
    "categoria": "narratologia",
    "tipo": "subtarefa",
-   "prioridade": "P1",
+   "prioridade": "P0",
    "pai": "P07-E",
    "requisitos": [
     "REQ-SEC-067",
@@ -14052,7 +14121,7 @@
    "descricao": "Preparação e pagamento com memória persistente: preparações persistentes consultadas na memória.",
    "categoria": "narratologia",
    "tipo": "subtarefa",
-   "prioridade": "P1",
+   "prioridade": "P0",
    "pai": "P07-F",
    "requisitos": [
     "REQ-SEC-070"
@@ -14088,7 +14157,7 @@
    "descricao": "Preparação e pagamento com memória persistente: janela narrativa e alternativas de resolução.",
    "categoria": "narratologia",
    "tipo": "subtarefa",
-   "prioridade": "P1",
+   "prioridade": "P0",
    "pai": "P07-F",
    "requisitos": [
     "REQ-SEC-070"
@@ -14126,7 +14195,7 @@
    "descricao": "Temas, motivos e símbolos: tema principal e motivos influenciam escolhas.",
    "categoria": "narratologia",
    "tipo": "subtarefa",
-   "prioridade": "P1",
+   "prioridade": "P0",
    "pai": "P07-G",
    "requisitos": [
     "REQ-SEC-071"
@@ -14160,7 +14229,7 @@
    "descricao": "Temas, motivos e símbolos: paralelismos e contrastes entre arcos.",
    "categoria": "narratologia",
    "tipo": "subtarefa",
-   "prioridade": "P1",
+   "prioridade": "P0",
    "pai": "P07-G",
    "requisitos": [
     "REQ-SEC-071"
@@ -15866,7 +15935,7 @@
    "descricao": "Composição de situações integrada: situação = agentes + objetivos + recursos + restrições + conflito.",
    "categoria": "criatividade",
    "tipo": "subtarefa",
-   "prioridade": "P2",
+   "prioridade": "P0",
    "pai": "P12-A",
    "requisitos": [
     "REQ-SEC-103",
@@ -17885,7 +17954,7 @@
    "invariantes": [],
    "criteriosAceitacao": [
     "porQue(ação) devolve a cadeia em níveis",
-    "o texto cita o motivo do nível pedido pela cena"
+    "o narrador revela o motivo só quando serve à cena (subtexto); proporção de ações com motivo explicado medida e limitada"
    ],
    "testesObrigatorios": [
     "tests/agencia/porques.test.js › consultas por quê e para quê ligadas ao grafo causal"
@@ -18357,7 +18426,7 @@
    "subtarefas": [],
    "invariantes": [],
    "criteriosAceitacao": [
-    "A acredita que B quer X porque Y, em segunda ordem",
+    "A acredita que B quer X porque Y, em segunda ordem (máximo 3)",
     "erro de leitura de motivo vira conflito narrável"
    ],
    "testesObrigatorios": [
@@ -18453,8 +18522,8 @@
    "evidencias": [],
    "id": "P18-G-01",
    "fase": "P18",
-   "titulo": "objetivos e motivos do narrador",
-   "descricao": "Narrador como agente motivado: objetivos e motivos do narrador.",
+   "titulo": "objetivos do diretor dramático sobre a experiência do leitor",
+   "descricao": "Narrador como diretor dramático: objetivos do diretor dramático sobre a experiência do leitor.",
    "categoria": "agencia",
    "tipo": "subtarefa",
    "prioridade": "P0",
@@ -18473,11 +18542,11 @@
    "subtarefas": [],
    "invariantes": [],
    "criteriosAceitacao": [
-    "clareza, tensão, surpresa justa, pagamento, tema, ritmo e voz com prioridade",
-    "conflito entre objetivos resolvido pelo deliberador"
+    "clareza, tensão, curiosidade, empatia, surpresa justa, pagamento, tema, ritmo e voz com prioridade",
+    "restrições de coerência nunca quebradas; conflito entre objetivos resolvido pelo deliberador"
    ],
    "testesObrigatorios": [
-    "tests/agencia/narrador-agente.test.js › objetivos e motivos do narrador"
+    "tests/agencia/narrador-agente.test.js › objetivos do diretor dramático sobre a experiência do leitor"
    ],
    "riscos": [
     "regressão de desempenho ou de memória: medir antes e depois"
@@ -18492,7 +18561,7 @@
    "id": "P18-G-02",
    "fase": "P18",
    "titulo": "as 8 funções do narrador escolhidas por deliberação",
-   "descricao": "Narrador como agente motivado: as 8 funções do narrador escolhidas por deliberação.",
+   "descricao": "Narrador como diretor dramático: as 8 funções do narrador escolhidas por deliberação.",
    "categoria": "agencia",
    "tipo": "subtarefa",
    "prioridade": "P0",
@@ -18531,7 +18600,7 @@
    "id": "P18-G-03",
    "fase": "P18",
    "titulo": "nenhuma ação forçada sem motivo",
-   "descricao": "Narrador como agente motivado: nenhuma ação forçada sem motivo.",
+   "descricao": "Narrador como diretor dramático: nenhuma ação forçada sem motivo.",
    "categoria": "agencia",
    "tipo": "subtarefa",
    "prioridade": "P0",
@@ -18665,8 +18734,8 @@
    "subtarefas": [],
    "invariantes": [],
    "criteriosAceitacao": [
-    "centenas de dimensões (traços, valores, necessidades, desejos, medos, hábitos, competências, crenças centrais, papéis, estilos)",
-    "cada uma com efeito causal declarado; ablação mostra o efeito"
+    "de 60 a 120 dimensões iniciais (traços, valores, necessidades, desejos, medos, hábitos, competências, crenças centrais, papéis, estilos), extensível por gênero",
+    "cada uma com efeito causal declarado; ablação mostra o efeito; dimensão sem efeito é recusada"
    ],
    "testesObrigatorios": [
     "tests/agencia/perfil.test.js › registro de atributos em famílias, declarado em dados"
@@ -18773,6 +18842,7 @@
     "P18-G",
     "P18-H",
     "P18-I",
+    "P18-K",
     "P13-C"
    ],
    "arquivosAfetados": [
@@ -18814,6 +18884,7 @@
     "P18-G",
     "P18-H",
     "P18-I",
+    "P18-K",
     "P13-C"
    ],
    "arquivosAfetados": [
@@ -18855,6 +18926,7 @@
     "P18-G",
     "P18-H",
     "P18-I",
+    "P18-K",
     "P13-C",
     "P18-J-02"
    ],
@@ -18869,6 +18941,384 @@
    ],
    "testesObrigatorios": [
     "tests/agencia/json-ao-livro.test.js › benchmark de agência"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 3
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-J-04",
+   "fase": "P18",
+   "titulo": "verificação de fidelidade da pós-edição por IA",
+   "descricao": "Do JSON ao livro, pronto para revisão: verificação de fidelidade da pós-edição por IA.",
+   "categoria": "agencia",
+   "tipo": "subtarefa",
+   "prioridade": "P0",
+   "pai": "P18-J",
+   "requisitos": [
+    "REQ-SEC-153"
+   ],
+   "dependencias": [
+    "P18-E",
+    "P18-F",
+    "P18-G",
+    "P18-H",
+    "P18-I",
+    "P18-K",
+    "P13-C",
+    "P18-J-02"
+   ],
+   "arquivosAfetados": [
+    "engine/src/obra.js"
+   ],
+   "subtarefas": [],
+   "invariantes": [],
+   "criteriosAceitacao": [
+    "texto revisado analisado de volta e comparado com as anotações (acontecimentos, nomes, quem sabe o quê, vivos, lugares)",
+    "divergência listada com a frase"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/json-ao-livro.test.js › verificação de fidelidade da pós-edição por IA"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 3
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-K-01",
+   "fase": "P18",
+   "titulo": "conflito nasce de objetivos incompatíveis, com apostas ditas antes",
+   "descricao": "Dramaturgia: do motivo ao drama: conflito nasce de objetivos incompatíveis, com apostas ditas antes.",
+   "categoria": "agencia",
+   "tipo": "subtarefa",
+   "prioridade": "P0",
+   "pai": "P18-K",
+   "requisitos": [
+    "REQ-SEC-154"
+   ],
+   "dependencias": [
+    "P18-D",
+    "P12-A",
+    "P07-A"
+   ],
+   "arquivosAfetados": [
+    "engine/src/narrativa.js",
+    "engine/src/enredo.js",
+    "engine/src/metas.js",
+    "engine/src/objetivos.js"
+   ],
+   "subtarefas": [],
+   "invariantes": [],
+   "criteriosAceitacao": [
+    "conflitos entre agentes, internos e contra o mundo detectados pelos objetivos",
+    "cada tentativa com aposta (o que se perde) anterior a ela"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/dramaturgia.test.js › conflito nasce de objetivos incompatíveis, com apostas ditas antes"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 4
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-K-02",
+   "fase": "P18",
+   "titulo": "escalada por tentativa e desfecho",
+   "descricao": "Dramaturgia: do motivo ao drama: escalada por tentativa e desfecho.",
+   "categoria": "agencia",
+   "tipo": "subtarefa",
+   "prioridade": "P0",
+   "pai": "P18-K",
+   "requisitos": [
+    "REQ-SEC-154"
+   ],
+   "dependencias": [
+    "P18-D",
+    "P12-A",
+    "P07-A",
+    "P18-K-01"
+   ],
+   "arquivosAfetados": [
+    "engine/src/narrativa.js",
+    "engine/src/enredo.js",
+    "engine/src/metas.js",
+    "engine/src/objetivos.js"
+   ],
+   "subtarefas": [],
+   "invariantes": [],
+   "criteriosAceitacao": [
+    "sim, não, sim mas, não e pior distribuídos pelo estado do arco",
+    "obstáculos e apostas crescem até a crise"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/dramaturgia.test.js › escalada por tentativa e desfecho"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 3
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-K-03",
+   "fase": "P18",
+   "titulo": "viradas por condição e clímax pela escolha do protagonista",
+   "descricao": "Dramaturgia: do motivo ao drama: viradas por condição e clímax pela escolha do protagonista.",
+   "categoria": "agencia",
+   "tipo": "subtarefa",
+   "prioridade": "P0",
+   "pai": "P18-K",
+   "requisitos": [
+    "REQ-SEC-154"
+   ],
+   "dependencias": [
+    "P18-D",
+    "P12-A",
+    "P07-A",
+    "P18-K-02"
+   ],
+   "arquivosAfetados": [
+    "engine/src/narrativa.js",
+    "engine/src/enredo.js",
+    "engine/src/metas.js",
+    "engine/src/objetivos.js"
+   ],
+   "subtarefas": [],
+   "invariantes": [],
+   "criteriosAceitacao": [
+    "incidente, ponto de não retorno, ponto médio, reversão, reconhecimento, crise e clímax por condição",
+    "clímax resolvido por escolha e preparação, coincidência só contra o protagonista"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/dramaturgia.test.js › viradas por condição e clímax pela escolha do protagonista"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 4
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-K-04",
+   "fase": "P18",
+   "titulo": "cena e sequela",
+   "descricao": "Dramaturgia: do motivo ao drama: cena e sequela.",
+   "categoria": "agencia",
+   "tipo": "subtarefa",
+   "prioridade": "P0",
+   "pai": "P18-K",
+   "requisitos": [
+    "REQ-SEC-154"
+   ],
+   "dependencias": [
+    "P18-D",
+    "P12-A",
+    "P07-A",
+    "P18-K-01"
+   ],
+   "arquivosAfetados": [
+    "engine/src/narrativa.js",
+    "engine/src/enredo.js",
+    "engine/src/metas.js",
+    "engine/src/objetivos.js"
+   ],
+   "subtarefas": [],
+   "invariantes": [],
+   "criteriosAceitacao": [
+    "cena (objetivo, conflito, desfecho) alterna com sequela (reação, dilema, decisão)",
+    "a decisão vira o objetivo da cena seguinte"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/dramaturgia.test.js › cena e sequela"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 3
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-K-05",
+   "fase": "P18",
+   "titulo": "arco interno para qualquer universo",
+   "descricao": "Dramaturgia: do motivo ao drama: arco interno para qualquer universo.",
+   "categoria": "agencia",
+   "tipo": "subtarefa",
+   "prioridade": "P0",
+   "pai": "P18-K",
+   "requisitos": [
+    "REQ-SEC-154"
+   ],
+   "dependencias": [
+    "P18-D",
+    "P12-A",
+    "P07-A",
+    "P18-B"
+   ],
+   "arquivosAfetados": [
+    "engine/src/narrativa.js",
+    "engine/src/enredo.js",
+    "engine/src/metas.js",
+    "engine/src/objetivos.js"
+   ],
+   "subtarefas": [],
+   "invariantes": [],
+   "criteriosAceitacao": [
+    "quer × precisa e crença falsa → verdade gerados para elencos fora do piloto",
+    "a crise testa a crença"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/dramaturgia.test.js › arco interno para qualquer universo"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 3
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-K-06",
+   "fase": "P18",
+   "titulo": "oposição com agência",
+   "descricao": "Dramaturgia: do motivo ao drama: oposição com agência.",
+   "categoria": "agencia",
+   "tipo": "subtarefa",
+   "prioridade": "P0",
+   "pai": "P18-K",
+   "requisitos": [
+    "REQ-SEC-154"
+   ],
+   "dependencias": [
+    "P18-D",
+    "P12-A",
+    "P07-A",
+    "P18-K-01"
+   ],
+   "arquivosAfetados": [
+    "engine/src/narrativa.js",
+    "engine/src/enredo.js",
+    "engine/src/metas.js",
+    "engine/src/objetivos.js"
+   ],
+   "subtarefas": [],
+   "invariantes": [],
+   "criteriosAceitacao": [
+    "antagonistas e rivais com objetivos e planos próprios que avançam fora de cena",
+    "a oposição reage ao que o protagonista faz"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/dramaturgia.test.js › oposição com agência"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 3
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-K-07",
+   "fase": "P18",
+   "titulo": "investimento do leitor e surpresa justa",
+   "descricao": "Dramaturgia: do motivo ao drama: investimento do leitor e surpresa justa.",
+   "categoria": "agencia",
+   "tipo": "subtarefa",
+   "prioridade": "P0",
+   "pai": "P18-K",
+   "requisitos": [
+    "REQ-SEC-154"
+   ],
+   "dependencias": [
+    "P18-D",
+    "P12-A",
+    "P07-A",
+    "P18-K-03"
+   ],
+   "arquivosAfetados": [
+    "engine/src/narrativa.js",
+    "engine/src/enredo.js",
+    "engine/src/metas.js",
+    "engine/src/objetivos.js"
+   ],
+   "subtarefas": [],
+   "invariantes": [],
+   "criteriosAceitacao": [
+    "desejo compreensível, vulnerabilidade e competência medidos",
+    "surpresa justificável olhando para trás; previsibilidade medida"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/dramaturgia.test.js › investimento do leitor e surpresa justa"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 3
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-K-08",
+   "fase": "P18",
+   "titulo": "subtramas entrelaçadas que convergem",
+   "descricao": "Dramaturgia: do motivo ao drama: subtramas entrelaçadas que convergem.",
+   "categoria": "agencia",
+   "tipo": "subtarefa",
+   "prioridade": "P0",
+   "pai": "P18-K",
+   "requisitos": [
+    "REQ-SEC-154"
+   ],
+   "dependencias": [
+    "P18-D",
+    "P12-A",
+    "P07-A",
+    "P18-K-03"
+   ],
+   "arquivosAfetados": [
+    "engine/src/narrativa.js",
+    "engine/src/enredo.js",
+    "engine/src/metas.js",
+    "engine/src/objetivos.js"
+   ],
+   "subtarefas": [],
+   "invariantes": [],
+   "criteriosAceitacao": [
+    "subtramas comentam a principal por paralelo ou contraste",
+    "convergem no clímax"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/dramaturgia.test.js › subtramas entrelaçadas que convergem"
    ],
    "riscos": [
     "regressão de desempenho ou de memória: medir antes e depois"

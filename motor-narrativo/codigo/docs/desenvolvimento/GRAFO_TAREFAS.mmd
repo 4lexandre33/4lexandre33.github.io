@@ -120,10 +120,11 @@ flowchart TD
   P18_D["P18-D<br/>Deliberação unificada (psicologia e planejamento"]:::pen
   P18_E["P18-E<br/>Acordos, reciprocidade e negociação"]:::pen
   P18_F["P18-F<br/>Teoria da mente motivacional na geração"]:::pen
-  P18_G["P18-G<br/>Narrador como agente motivado"]:::pen
+  P18_G["P18-G<br/>Narrador como diretor dramático"]:::pen
   P18_H["P18-H<br/>Agentes coletivos motivados na geração"]:::pen
   P18_I["P18-I<br/>Perfil de agente extensível e ficha em JSON"]:::pen
   P18_J["P18-J<br/>Do JSON ao livro, pronto para revisão"]:::pen
+  P18_K["P18-K<br/>Dramaturgia: do motivo ao drama"]:::pen
   P01_BUG_001["P01-BUG-001<br/>Corrigir BUG-001: Personagem morto tenta se move"]:::ok
   P01_BUG_002["P01-BUG-002<br/>Corrigir BUG-002: Personagem morto tenta abrir p"]:::ok
   P01_BUG_003["P01-BUG-003<br/>Corrigir BUG-003: Morrer e mover na mesma transa"]:::ok
@@ -390,7 +391,7 @@ flowchart TD
   P18_F_01["P18-F-01<br/>crença sobre desejos e motivos alheios"]:::pen
   P18_F_02["P18-F-02<br/>teoria da mente decidindo falas e mentiras na ge"]:::pen
   P18_F_03["P18-F-03<br/>persuasão e coerção mudam motivos alheios"]:::pen
-  P18_G_01["P18-G-01<br/>objetivos e motivos do narrador"]:::pen
+  P18_G_01["P18-G-01<br/>objetivos do diretor dramático sobre a experiênc"]:::pen
   P18_G_02["P18-G-02<br/>as 8 funções do narrador escolhidas por delibera"]:::pen
   P18_G_03["P18-G-03<br/>nenhuma ação forçada sem motivo"]:::pen
   P18_H_01["P18-H-01<br/>coletivos decidindo na geração"]:::pen
@@ -401,6 +402,15 @@ flowchart TD
   P18_J_01["P18-J-01<br/>premissa e fichas em JSON geram obra completa em"]:::pen
   P18_J_02["P18-J-02<br/>exportação anotada para pós-edição com IA"]:::pen
   P18_J_03["P18-J-03<br/>benchmark de agência"]:::pen
+  P18_J_04["P18-J-04<br/>verificação de fidelidade da pós-edição por IA"]:::pen
+  P18_K_01["P18-K-01<br/>conflito nasce de objetivos incompatíveis, com a"]:::pen
+  P18_K_02["P18-K-02<br/>escalada por tentativa e desfecho"]:::pen
+  P18_K_03["P18-K-03<br/>viradas por condição e clímax pela escolha do pr"]:::pen
+  P18_K_04["P18-K-04<br/>cena e sequela"]:::pen
+  P18_K_05["P18-K-05<br/>arco interno para qualquer universo"]:::pen
+  P18_K_06["P18-K-06<br/>oposição com agência"]:::pen
+  P18_K_07["P18-K-07<br/>investimento do leitor e surpresa justa"]:::pen
+  P18_K_08["P18-K-08<br/>subtramas entrelaçadas que convergem"]:::pen
   P01_BUG_031_01["P01-BUG-031-01<br/>entidades do núcleo de coisas fora de cena vão p"]:::ok
   P01_BUG_031_02["P01-BUG-031-02<br/>relações temporais fechadas saem da RAM"]:::ok
   P01_BUG_031_03["P01-BUG-031-03<br/>contagem de uso de moldes com janela e decaiment"]:::ok
@@ -859,10 +869,23 @@ flowchart TD
   P18_G --> P18_J
   P18_H --> P18_J
   P18_I --> P18_J
+  P18_K --> P18_J
   P13_C --> P18_J
   P18_J_01 --> P18_J
   P18_J_02 --> P18_J
   P18_J_03 --> P18_J
+  P18_J_04 --> P18_J
+  P18_D --> P18_K
+  P12_A --> P18_K
+  P07_A --> P18_K
+  P18_K_01 --> P18_K
+  P18_K_02 --> P18_K
+  P18_K_03 --> P18_K
+  P18_K_04 --> P18_K
+  P18_K_05 --> P18_K
+  P18_K_06 --> P18_K
+  P18_K_07 --> P18_K
+  P18_K_08 --> P18_K
   P00_D --> P01_BUG_001
   P00_D --> P01_BUG_002
   P00_D --> P01_BUG_003
@@ -1385,20 +1408,62 @@ flowchart TD
   P18_G --> P18_J_01
   P18_H --> P18_J_01
   P18_I --> P18_J_01
+  P18_K --> P18_J_01
   P13_C --> P18_J_01
   P18_E --> P18_J_02
   P18_F --> P18_J_02
   P18_G --> P18_J_02
   P18_H --> P18_J_02
   P18_I --> P18_J_02
+  P18_K --> P18_J_02
   P13_C --> P18_J_02
   P18_E --> P18_J_03
   P18_F --> P18_J_03
   P18_G --> P18_J_03
   P18_H --> P18_J_03
   P18_I --> P18_J_03
+  P18_K --> P18_J_03
   P13_C --> P18_J_03
   P18_J_02 --> P18_J_03
+  P18_E --> P18_J_04
+  P18_F --> P18_J_04
+  P18_G --> P18_J_04
+  P18_H --> P18_J_04
+  P18_I --> P18_J_04
+  P18_K --> P18_J_04
+  P13_C --> P18_J_04
+  P18_J_02 --> P18_J_04
+  P18_D --> P18_K_01
+  P12_A --> P18_K_01
+  P07_A --> P18_K_01
+  P18_D --> P18_K_02
+  P12_A --> P18_K_02
+  P07_A --> P18_K_02
+  P18_K_01 --> P18_K_02
+  P18_D --> P18_K_03
+  P12_A --> P18_K_03
+  P07_A --> P18_K_03
+  P18_K_02 --> P18_K_03
+  P18_D --> P18_K_04
+  P12_A --> P18_K_04
+  P07_A --> P18_K_04
+  P18_K_01 --> P18_K_04
+  P18_D --> P18_K_05
+  P12_A --> P18_K_05
+  P07_A --> P18_K_05
+  P18_B --> P18_K_05
+  P18_D --> P18_K_06
+  P12_A --> P18_K_06
+  P07_A --> P18_K_06
+  P18_K_01 --> P18_K_06
+  P18_D --> P18_K_07
+  P12_A --> P18_K_07
+  P07_A --> P18_K_07
+  P18_K_03 --> P18_K_07
+  P18_D --> P18_K_08
+  P12_A --> P18_K_08
+  P07_A --> P18_K_08
+  P18_K_03 --> P18_K_08
   P00_D --> P01_BUG_031_01
   P00_D --> P01_BUG_031_02
   P00_D --> P01_BUG_031_03

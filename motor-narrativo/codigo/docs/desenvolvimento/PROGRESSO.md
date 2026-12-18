@@ -14,6 +14,12 @@ O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` 
 - **Extensão da especificação mestra:** seções 144 a 153 (fontes e critérios, cadeias de porquês, objetivos duráveis e mutáveis, deliberação unificada, acordos e negociação, teoria da mente motivacional, narrador agente, coletivos motivados, perfil extensível, do JSON ao livro).
 - **Fase P18 no grafo:** 10 macrotarefas e 31 subtarefas, prioridade P0, testes em `tests/agencia/`. A P17-A (auditoria final) passa a depender da P18-J. O grafo foi de 365 para 406 tarefas e de 194 para 204 requisitos; o progresso por requisitos, de 61,9% para 59,3%.
 - **Análise completa:** documento "Motivação e agência no Motor narrativo: auditoria e plano".
+- **Revisão crítica do pedido (mesmo dia):**
+  - **Fica:** agentes que escolhem, motivos em camadas, tipos de motivo, objetivos duráveis e mutáveis, acordos, livro a partir de JSON e pós-edição com IA.
+  - **Ajustado:** o narrador é um diretor dramático com objetivos sobre a experiência do leitor, sem necessidades nem emoções próprias. Os atributos começam com 60 a 120 dimensões com efeito comprovado; o número não é meta. A teoria da mente fica limitada a 3 ordens. A cadeia de motivos é interna, e o texto revela o motivo só quando isso serve à cena.
+  - **Acrescentado:** a verificação de fidelidade da pós-edição por IA (P18-J-04) e a seção 154 com a macrotarefa P18-K (dramaturgia: conflito de objetivos com apostas, escalada, viradas por condição, clímax pela escolha do protagonista, cena e sequela, arco interno, oposição com agência, investimento do leitor, surpresa justa, subtramas).
+  - A fase P07 (arcos, ritmo, suspense, mistérios, preparação e pagamento, temas; 0 de 22 concluídas) e a P12-A (situação com conflito) subiram para P0 (`PRIORIDADE_MACRO` em `decomposicao.mjs`).
+  - O grafo foi para 416 tarefas e 205 requisitos, com 59,0% dos requisitos atendidos. Tarefas prontas de maior prioridade: P07-A-01, P12-A-01, P18-A-01 e P18-A-02.
 
 ## Incremento 70 · 2026-12-17 · v4.70.0 · P02-G-02 (geração retomável em lotes)
 

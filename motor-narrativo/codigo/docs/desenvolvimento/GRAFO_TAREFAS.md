@@ -1,8 +1,8 @@
 # Grafo de tarefas
 
-Gerado de `GRAFO_TAREFAS.json` (406 tarefas). Diagrama completo em `GRAFO_TAREFAS.mmd`. Estados: pendente, pronta, em_implementacao, implementada, integrada, em_validacao, validada, concluida, bloqueada, falhou, requer_correcao, requer_migracao, requer_integracao, regressao_detectada, reaberta.
+Gerado de `GRAFO_TAREFAS.json` (416 tarefas). Diagrama completo em `GRAFO_TAREFAS.mmd`. Estados: pendente, pronta, em_implementacao, implementada, integrada, em_validacao, validada, concluida, bloqueada, falhou, requer_correcao, requer_migracao, requer_integracao, regressao_detectada, reaberta.
 
-120 macrotarefas, 250 subtarefas e 36 correções de defeito. Cada tarefa tem descrição, prioridade, requisitos, dependências, invariantes, critérios de aceitação, testes obrigatórios, riscos, migração, rollback e complexidade (seção 6); o detalhe das subtarefas abertas está no fim deste arquivo.
+121 macrotarefas, 259 subtarefas e 36 correções de defeito. Cada tarefa tem descrição, prioridade, requisitos, dependências, invariantes, critérios de aceitação, testes obrigatórios, riscos, migração, rollback e complexidade (seção 6); o detalhe das subtarefas abertas está no fim deste arquivo.
 
 ## P00
 
@@ -239,28 +239,28 @@ Gerado de `GRAFO_TAREFAS.json` (406 tarefas). Diagrama completo em `GRAFO_TAREFA
 
 | ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
 |---|---|---|---|---|---|---|
-| P07-A | Arcos hierárquicos e fractais | P1 | 8 | pendente | P06-A, P07-A-01, P07-A-02, P07-A-03 | — |
-| P07-B | Diretor multidimensional (28 dimensões) | P1 | 7 | pendente | P07-A, P07-B-01, P07-B-02 | — |
-| P07-C | Controle adaptativo de ritmo (substitui a curva global) | P1 | 8 | pendente | P07-B, P01-BUG-033, P07-C-01, P07-C-02 | — |
-| P07-D | Suspense, curiosidade e surpresa informacionais | P1 | 5 | pendente | P04-E, P07-B, P07-D-01, P07-D-02 | — |
-| P07-E | Mistérios e perguntas narrativas persistentes | P1 | 6 | pendente | P06-C, P07-A, P07-E-01, P07-E-02 | — |
-| P07-F | Preparação e pagamento com memória persistente | P1 | 5 | pendente | P04-B, P07-E, P07-F-01, P07-F-02 | — |
-| P07-G | Temas, motivos e símbolos | P1 | 6 | pendente | P07-A, P07-G-01, P07-G-02 | — |
-| P07-A-01 | arcos de vários tipos e escalas simultâneos | P1 | 3 | pendente | P06-A | — |
-| P07-A-02 | ciclo de vida por condições (não por capítulo fixo) | P1 | 3 | pendente | P06-A, P07-A-01 | — |
-| P07-A-03 | arcos adormecidos e retomados | P1 | 2 | pendente | P06-A, P07-A-02 | — |
-| P07-B-01 | 28 dimensões medidas por nível narrativo | P1 | 4 | pendente | P07-A | — |
-| P07-B-02 | metas por arco, gênero e cena | P1 | 3 | pendente | P07-A, P07-B-01 | — |
-| P07-C-01 | controle por erro (alvo − observado) com suavização e histerese | P1 | 4 | pendente | P07-B, P01-BUG-033 | — |
-| P07-C-02 | memória de saturação e descanso | P1 | 2 | pendente | P07-B, P07-C-01 | — |
-| P07-D-01 | suspense, curiosidade e surpresa como medidas separadas | P1 | 3 | pendente | P04-E, P07-B | — |
-| P07-D-02 | improbabilidade sem plausibilidade não é recompensada | P1 | 2 | pendente | P04-E, P07-B, P07-D-01 | — |
-| P07-E-01 | perguntas narrativas com todos os campos da seção 67 | P1 | 3 | pendente | P06-C, P07-A | — |
-| P07-E-02 | mistério com verdade oculta, pistas e falsas pistas justificáveis | P1 | 3 | pendente | P06-C, P07-A, P07-E-01 | — |
-| P07-F-01 | preparações persistentes consultadas na memória | P1 | 3 | pendente | P04-B, P07-E | — |
-| P07-F-02 | janela narrativa e alternativas de resolução | P1 | 2 | pendente | P04-B, P07-E, P07-F-01 | — |
-| P07-G-01 | tema principal e motivos influenciam escolhas | P1 | 3 | pendente | P07-A | — |
-| P07-G-02 | paralelismos e contrastes entre arcos | P1 | 3 | pendente | P07-A, P07-G-01 | — |
+| P07-A | Arcos hierárquicos e fractais | P0 | 8 | pendente | P06-A, P07-A-01, P07-A-02, P07-A-03 | — |
+| P07-B | Diretor multidimensional (28 dimensões) | P0 | 7 | pendente | P07-A, P07-B-01, P07-B-02 | — |
+| P07-C | Controle adaptativo de ritmo (substitui a curva global) | P0 | 8 | pendente | P07-B, P01-BUG-033, P07-C-01, P07-C-02 | — |
+| P07-D | Suspense, curiosidade e surpresa informacionais | P0 | 5 | pendente | P04-E, P07-B, P07-D-01, P07-D-02 | — |
+| P07-E | Mistérios e perguntas narrativas persistentes | P0 | 6 | pendente | P06-C, P07-A, P07-E-01, P07-E-02 | — |
+| P07-F | Preparação e pagamento com memória persistente | P0 | 5 | pendente | P04-B, P07-E, P07-F-01, P07-F-02 | — |
+| P07-G | Temas, motivos e símbolos | P0 | 6 | pendente | P07-A, P07-G-01, P07-G-02 | — |
+| P07-A-01 | arcos de vários tipos e escalas simultâneos | P0 | 3 | pendente | P06-A | — |
+| P07-A-02 | ciclo de vida por condições (não por capítulo fixo) | P0 | 3 | pendente | P06-A, P07-A-01 | — |
+| P07-A-03 | arcos adormecidos e retomados | P0 | 2 | pendente | P06-A, P07-A-02 | — |
+| P07-B-01 | 28 dimensões medidas por nível narrativo | P0 | 4 | pendente | P07-A | — |
+| P07-B-02 | metas por arco, gênero e cena | P0 | 3 | pendente | P07-A, P07-B-01 | — |
+| P07-C-01 | controle por erro (alvo − observado) com suavização e histerese | P0 | 4 | pendente | P07-B, P01-BUG-033 | — |
+| P07-C-02 | memória de saturação e descanso | P0 | 2 | pendente | P07-B, P07-C-01 | — |
+| P07-D-01 | suspense, curiosidade e surpresa como medidas separadas | P0 | 3 | pendente | P04-E, P07-B | — |
+| P07-D-02 | improbabilidade sem plausibilidade não é recompensada | P0 | 2 | pendente | P04-E, P07-B, P07-D-01 | — |
+| P07-E-01 | perguntas narrativas com todos os campos da seção 67 | P0 | 3 | pendente | P06-C, P07-A | — |
+| P07-E-02 | mistério com verdade oculta, pistas e falsas pistas justificáveis | P0 | 3 | pendente | P06-C, P07-A, P07-E-01 | — |
+| P07-F-01 | preparações persistentes consultadas na memória | P0 | 3 | pendente | P04-B, P07-E | — |
+| P07-F-02 | janela narrativa e alternativas de resolução | P0 | 2 | pendente | P04-B, P07-E, P07-F-01 | — |
+| P07-G-01 | tema principal e motivos influenciam escolhas | P0 | 3 | pendente | P07-A | — |
+| P07-G-02 | paralelismos e contrastes entre arcos | P0 | 3 | pendente | P07-A, P07-G-01 | — |
 
 ## P08
 
@@ -351,11 +351,11 @@ Gerado de `GRAFO_TAREFAS.json` (406 tarefas). Diagrama completo em `GRAFO_TAREFA
 
 | ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
 |---|---|---|---|---|---|---|
-| P12-A | Composição de situações integrada | P2 | 3 | pendente | P06-F, P12-A-01 | — |
+| P12-A | Composição de situações integrada | P0 | 3 | pendente | P06-F, P12-A-01 | — |
 | P12-B | Operadores criativos | P2 | 4 | pendente | P12-A, P12-B-01 | — |
 | P12-C | Conceitos novos integrados à ontologia | P2 | 3 | pendente | P03-D, P12-B, P12-C-01 | — |
 | P12-D | Probabilidades adaptativas (softmax estável) | P2 | 2 | pendente | P12-B, P12-D-01 | — |
-| P12-A-01 | situação = agentes + objetivos + recursos + restrições + conflito | P2 | 3 | pendente | P06-F | — |
+| P12-A-01 | situação = agentes + objetivos + recursos + restrições + conflito | P0 | 3 | pendente | P06-F | — |
 | P12-B-01 | 15 operadores criativos sobre estruturas semânticas | P2 | 4 | pendente | P12-A | — |
 | P12-C-01 | conceito novo integrado à ontologia e à memória | P2 | 3 | pendente | P03-D, P12-B | — |
 | P12-D-01 | softmax estável com temperatura e invalidez zerada | P2 | 2 | pendente | P12-B | — |
@@ -474,10 +474,11 @@ Gerado de `GRAFO_TAREFAS.json` (406 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P18-D | Deliberação unificada (psicologia e planejamento na geração) | P0 | 15 | pendente | P18-A, P18-C, P18-D-01, P18-D-02, P18-D-03, P18-D-04 | — |
 | P18-E | Acordos, reciprocidade e negociação | P0 | 11 | pendente | P18-D, P05-F, P18-E-01, P18-E-02, P18-E-03, P18-E-04 | — |
 | P18-F | Teoria da mente motivacional na geração | P0 | 9 | pendente | P18-D, P05-E, P18-F-01, P18-F-02, P18-F-03 | — |
-| P18-G | Narrador como agente motivado | P0 | 10 | pendente | P18-D, P08-B, P18-G-01, P18-G-02, P18-G-03 | — |
+| P18-G | Narrador como diretor dramático | P0 | 10 | pendente | P18-D, P08-B, P18-G-01, P18-G-02, P18-G-03 | — |
 | P18-H | Agentes coletivos motivados na geração | P0 | 7 | pendente | P18-D, P05-G, P18-H-01, P18-H-02 | — |
 | P18-I | Perfil de agente extensível e ficha em JSON | P0 | 10 | pendente | P18-A, P18-I-01, P18-I-02, P18-I-03 | — |
-| P18-J | Do JSON ao livro, pronto para revisão | P0 | 11 | pendente | P18-E, P18-F, P18-G, P18-H, P18-I, P13-C, P18-J-01, P18-J-02, P18-J-03 | — |
+| P18-J | Do JSON ao livro, pronto para revisão | P0 | 14 | pendente | P18-E, P18-F, P18-G, P18-H, P18-I, P18-K, P13-C, P18-J-01, P18-J-02, P18-J-03, P18-J-04 | — |
+| P18-K | Dramaturgia: do motivo ao drama | P0 | 26 | pendente | P18-D, P12-A, P07-A, P18-K-01, P18-K-02, P18-K-03, P18-K-04, P18-K-05, P18-K-06, P18-K-07, P18-K-08 | — |
 | P18-A-01 | catálogo de fontes motivacionais com definição operacional | P0 | 3 | pendente | P05-C | — |
 | P18-A-02 | critérios de avaliação separados das fontes | P0 | 3 | pendente | P05-C | — |
 | P18-A-03 | impulso, hábito e compulsão como fontes explícitas | P0 | 2 | pendente | P05-C, P18-A-02 | — |
@@ -498,7 +499,7 @@ Gerado de `GRAFO_TAREFAS.json` (406 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P18-F-01 | crença sobre desejos e motivos alheios | P0 | 3 | pendente | P18-D, P05-E | — |
 | P18-F-02 | teoria da mente decidindo falas e mentiras na geração | P0 | 3 | pendente | P18-D, P05-E, P18-F-01 | — |
 | P18-F-03 | persuasão e coerção mudam motivos alheios | P0 | 3 | pendente | P18-D, P05-E, P18-F-02 | — |
-| P18-G-01 | objetivos e motivos do narrador | P0 | 3 | pendente | P18-D, P08-B | — |
+| P18-G-01 | objetivos do diretor dramático sobre a experiência do leitor | P0 | 3 | pendente | P18-D, P08-B | — |
 | P18-G-02 | as 8 funções do narrador escolhidas por deliberação | P0 | 4 | pendente | P18-D, P08-B, P18-G-01 | — |
 | P18-G-03 | nenhuma ação forçada sem motivo | P0 | 3 | pendente | P18-D, P08-B, P18-G-02 | — |
 | P18-H-01 | coletivos decidindo na geração | P0 | 4 | pendente | P18-D, P05-G | — |
@@ -506,9 +507,18 @@ Gerado de `GRAFO_TAREFAS.json` (406 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P18-I-01 | registro de atributos em famílias, declarado em dados | P0 | 5 | pendente | P18-A | — |
 | P18-I-02 | ficha de agente em JSON com esquema e arquétipos | P0 | 3 | pendente | P18-A, P18-I-01 | — |
 | P18-I-03 | evolução de atributos unificada no registro | P0 | 2 | pendente | P18-A, P18-I-02 | — |
-| P18-J-01 | premissa e fichas em JSON geram obra completa em outro gênero | P0 | 5 | pendente | P18-E, P18-F, P18-G, P18-H, P18-I, P13-C | — |
-| P18-J-02 | exportação anotada para pós-edição com IA | P0 | 3 | pendente | P18-E, P18-F, P18-G, P18-H, P18-I, P13-C | — |
-| P18-J-03 | benchmark de agência | P0 | 3 | pendente | P18-E, P18-F, P18-G, P18-H, P18-I, P13-C, P18-J-02 | — |
+| P18-J-01 | premissa e fichas em JSON geram obra completa em outro gênero | P0 | 5 | pendente | P18-E, P18-F, P18-G, P18-H, P18-I, P18-K, P13-C | — |
+| P18-J-02 | exportação anotada para pós-edição com IA | P0 | 3 | pendente | P18-E, P18-F, P18-G, P18-H, P18-I, P18-K, P13-C | — |
+| P18-J-03 | benchmark de agência | P0 | 3 | pendente | P18-E, P18-F, P18-G, P18-H, P18-I, P18-K, P13-C, P18-J-02 | — |
+| P18-J-04 | verificação de fidelidade da pós-edição por IA | P0 | 3 | pendente | P18-E, P18-F, P18-G, P18-H, P18-I, P18-K, P13-C, P18-J-02 | — |
+| P18-K-01 | conflito nasce de objetivos incompatíveis, com apostas ditas antes | P0 | 4 | pendente | P18-D, P12-A, P07-A | — |
+| P18-K-02 | escalada por tentativa e desfecho | P0 | 3 | pendente | P18-D, P12-A, P07-A, P18-K-01 | — |
+| P18-K-03 | viradas por condição e clímax pela escolha do protagonista | P0 | 4 | pendente | P18-D, P12-A, P07-A, P18-K-02 | — |
+| P18-K-04 | cena e sequela | P0 | 3 | pendente | P18-D, P12-A, P07-A, P18-K-01 | — |
+| P18-K-05 | arco interno para qualquer universo | P0 | 3 | pendente | P18-D, P12-A, P07-A, P18-B | — |
+| P18-K-06 | oposição com agência | P0 | 3 | pendente | P18-D, P12-A, P07-A, P18-K-01 | — |
+| P18-K-07 | investimento do leitor e surpresa justa | P0 | 3 | pendente | P18-D, P12-A, P07-A, P18-K-03 | — |
+| P18-K-08 | subtramas entrelaçadas que convergem | P0 | 3 | pendente | P18-D, P12-A, P07-A, P18-K-03 | — |
 
 # Detalhe das subtarefas abertas
 
@@ -529,81 +539,81 @@ Gerado de `GRAFO_TAREFAS.json` (406 tarefas). Diagrama completo em `GRAFO_TAREFA
 
 ## P07-A · Arcos hierárquicos e fractais
 
-- **P07-A-01** arcos de vários tipos e escalas simultâneos _(pendente, P1, complexidade 3)_
+- **P07-A-01** arcos de vários tipos e escalas simultâneos _(pendente, P0, complexidade 3)_
   - aceita quando: arcos pessoal, relacional, investigativo e político ativos ao mesmo tempo; identidade e estado
   - teste: `tests/narratologia/arcos.test.js › arcos de vários tipos e escalas simultâneos`
   - depende de: P06-A
-- **P07-A-02** ciclo de vida por condições (não por capítulo fixo) _(pendente, P1, complexidade 3)_
+- **P07-A-02** ciclo de vida por condições (não por capítulo fixo) _(pendente, P0, complexidade 3)_
   - aceita quando: transição de fase do arco só quando a condição narrativa vale
   - teste: `tests/narratologia/arcos.test.js › ciclo de vida por condições (não por capítulo fixo)`
   - depende de: P06-A, P07-A-01
-- **P07-A-03** arcos adormecidos e retomados _(pendente, P1, complexidade 2)_
+- **P07-A-03** arcos adormecidos e retomados _(pendente, P0, complexidade 2)_
   - aceita quando: arco pausado volta com as perguntas e o estado preservados
   - teste: `tests/narratologia/arcos.test.js › arcos adormecidos e retomados`
   - depende de: P06-A, P07-A-02
 
 ## P07-B · Diretor multidimensional (28 dimensões)
 
-- **P07-B-01** 28 dimensões medidas por nível narrativo _(pendente, P1, complexidade 4)_
+- **P07-B-01** 28 dimensões medidas por nível narrativo _(pendente, P0, complexidade 4)_
   - aceita quando: cada dimensão calculada de eventos e discurso, não de contagem de categoria
   - teste: `tests/narratologia/diretor.test.js › 28 dimensões medidas por nível narrativo`
   - depende de: P07-A
-- **P07-B-02** metas por arco, gênero e cena _(pendente, P1, complexidade 3)_
+- **P07-B-02** metas por arco, gênero e cena _(pendente, P0, complexidade 3)_
   - aceita quando: diretor compara observado × alvo em cada nível
   - teste: `tests/narratologia/diretor.test.js › metas por arco, gênero e cena`
   - depende de: P07-A, P07-B-01
 
 ## P07-C · Controle adaptativo de ritmo (substitui a curva global)
 
-- **P07-C-01** controle por erro (alvo − observado) com suavização e histerese _(pendente, P1, complexidade 4)_
+- **P07-C-01** controle por erro (alvo − observado) com suavização e histerese _(pendente, P0, complexidade 4)_
   - aceita quando: tensão segue o alvo do arco sem oscilar; sem a curva global como autoridade
   - teste: `tests/narratologia/ritmo.test.js › controle por erro (alvo − observado) com suavização e histerese`
   - depende de: P07-B, P01-BUG-033
-- **P07-C-02** memória de saturação e descanso _(pendente, P1, complexidade 2)_
+- **P07-C-02** memória de saturação e descanso _(pendente, P0, complexidade 2)_
   - aceita quando: após clímax, o diretor escolhe descompressão
   - teste: `tests/narratologia/ritmo.test.js › memória de saturação e descanso`
   - depende de: P07-B, P07-C-01
 
 ## P07-D · Suspense, curiosidade e surpresa informacionais
 
-- **P07-D-01** suspense, curiosidade e surpresa como medidas separadas _(pendente, P1, complexidade 3)_
+- **P07-D-01** suspense, curiosidade e surpresa como medidas separadas _(pendente, P0, complexidade 3)_
   - aceita quando: surpresa = −log2 P(e|contexto) do modelo do leitor; entropia das perguntas abertas
   - teste: `tests/narratologia/suspense.test.js › suspense, curiosidade e surpresa como medidas separadas`
   - depende de: P04-E, P07-B
-- **P07-D-02** improbabilidade sem plausibilidade não é recompensada _(pendente, P1, complexidade 2)_
+- **P07-D-02** improbabilidade sem plausibilidade não é recompensada _(pendente, P0, complexidade 2)_
   - aceita quando: evento absurdo tem surpresa alta e plausibilidade baixa → rejeitado
   - teste: `tests/narratologia/suspense.test.js › improbabilidade sem plausibilidade não é recompensada`
   - depende de: P04-E, P07-B, P07-D-01
 
 ## P07-E · Mistérios e perguntas narrativas persistentes
 
-- **P07-E-01** perguntas narrativas com todos os campos da seção 67 _(pendente, P1, complexidade 3)_
+- **P07-E-01** perguntas narrativas com todos os campos da seção 67 _(pendente, P0, complexidade 3)_
   - aceita quando: idade, última progressão e condições de resolução; pergunta sem progresso por muito tempo é escalada ou resolvida
   - teste: `tests/narratologia/misterios.test.js › perguntas narrativas com todos os campos da seção 67`
   - depende de: P06-C, P07-A
-- **P07-E-02** mistério com verdade oculta, pistas e falsas pistas justificáveis _(pendente, P1, complexidade 3)_
+- **P07-E-02** mistério com verdade oculta, pistas e falsas pistas justificáveis _(pendente, P0, complexidade 3)_
   - aceita quando: revelação só depois de pistas suficientes; falsa pista tem explicação
   - teste: `tests/narratologia/misterios.test.js › mistério com verdade oculta, pistas e falsas pistas justificáveis`
   - depende de: P06-C, P07-A, P07-E-01
 
 ## P07-F · Preparação e pagamento com memória persistente
 
-- **P07-F-01** preparações persistentes consultadas na memória _(pendente, P1, complexidade 3)_
+- **P07-F-01** preparações persistentes consultadas na memória _(pendente, P0, complexidade 3)_
   - aceita quando: pagamento de preparação de 1.000 capítulos atrás com janela de memória
   - teste: `tests/narratologia/preparacao.test.js › preparações persistentes consultadas na memória`
   - depende de: P04-B, P07-E
-- **P07-F-02** janela narrativa e alternativas de resolução _(pendente, P1, complexidade 2)_
+- **P07-F-02** janela narrativa e alternativas de resolução _(pendente, P0, complexidade 2)_
   - aceita quando: preparação expira ou é paga; nunca some calada
   - teste: `tests/narratologia/preparacao.test.js › janela narrativa e alternativas de resolução`
   - depende de: P04-B, P07-E, P07-F-01
 
 ## P07-G · Temas, motivos e símbolos
 
-- **P07-G-01** tema principal e motivos influenciam escolhas _(pendente, P1, complexidade 3)_
+- **P07-G-01** tema principal e motivos influenciam escolhas _(pendente, P0, complexidade 3)_
   - aceita quando: candidato alinhado ao tema ganha peso; sem menção forçada
   - teste: `tests/narratologia/temas.test.js › tema principal e motivos influenciam escolhas`
   - depende de: P07-A
-- **P07-G-02** paralelismos e contrastes entre arcos _(pendente, P1, complexidade 3)_
+- **P07-G-02** paralelismos e contrastes entre arcos _(pendente, P0, complexidade 3)_
   - aceita quando: detecção de paralelo estrutural entre dois arcos
   - teste: `tests/narratologia/temas.test.js › paralelismos e contrastes entre arcos`
   - depende de: P07-A, P07-G-01
@@ -797,7 +807,7 @@ Gerado de `GRAFO_TAREFAS.json` (406 tarefas). Diagrama completo em `GRAFO_TAREFA
 
 ## P12-A · Composição de situações integrada
 
-- **P12-A-01** situação = agentes + objetivos + recursos + restrições + conflito _(pendente, P2, complexidade 3)_
+- **P12-A-01** situação = agentes + objetivos + recursos + restrições + conflito _(pendente, P0, complexidade 3)_
   - aceita quando: situação composta gera cena válida; sem sequência pronta
   - teste: `tests/integracao/situacoes.test.js › situação = agentes + objetivos + recursos + restrições + conflito`
   - depende de: P06-F
@@ -1041,7 +1051,7 @@ Gerado de `GRAFO_TAREFAS.json` (406 tarefas). Diagrama completo em `GRAFO_TAREFA
   - teste: `tests/agencia/porques.test.js › níveis SER a AÇÃO para todos os agentes de qualquer universo`
   - depende de: P18-A, P18-B-01
 - **P18-B-03** consultas por quê e para quê ligadas ao grafo causal _(pendente, P0, complexidade 2)_
-  - aceita quando: porQue(ação) devolve a cadeia em níveis; o texto cita o motivo do nível pedido pela cena
+  - aceita quando: porQue(ação) devolve a cadeia em níveis; o narrador revela o motivo só quando serve à cena (subtexto); proporção de ações com motivo explicado medida e limitada
   - teste: `tests/agencia/porques.test.js › consultas por quê e para quê ligadas ao grafo causal`
   - depende de: P18-A, P18-B-02
 
@@ -1101,7 +1111,7 @@ Gerado de `GRAFO_TAREFAS.json` (406 tarefas). Diagrama completo em `GRAFO_TAREFA
 ## P18-F · Teoria da mente motivacional na geração
 
 - **P18-F-01** crença sobre desejos e motivos alheios _(pendente, P0, complexidade 3)_
-  - aceita quando: A acredita que B quer X porque Y, em segunda ordem; erro de leitura de motivo vira conflito narrável
+  - aceita quando: A acredita que B quer X porque Y, em segunda ordem (máximo 3); erro de leitura de motivo vira conflito narrável
   - teste: `tests/agencia/mente-motivacional.test.js › crença sobre desejos e motivos alheios`
   - depende de: P18-D, P05-E
 - **P18-F-02** teoria da mente decidindo falas e mentiras na geração _(pendente, P0, complexidade 3)_
@@ -1113,11 +1123,11 @@ Gerado de `GRAFO_TAREFAS.json` (406 tarefas). Diagrama completo em `GRAFO_TAREFA
   - teste: `tests/agencia/mente-motivacional.test.js › persuasão e coerção mudam motivos alheios`
   - depende de: P18-D, P05-E, P18-F-02
 
-## P18-G · Narrador como agente motivado
+## P18-G · Narrador como diretor dramático
 
-- **P18-G-01** objetivos e motivos do narrador _(pendente, P0, complexidade 3)_
-  - aceita quando: clareza, tensão, surpresa justa, pagamento, tema, ritmo e voz com prioridade; conflito entre objetivos resolvido pelo deliberador
-  - teste: `tests/agencia/narrador-agente.test.js › objetivos e motivos do narrador`
+- **P18-G-01** objetivos do diretor dramático sobre a experiência do leitor _(pendente, P0, complexidade 3)_
+  - aceita quando: clareza, tensão, curiosidade, empatia, surpresa justa, pagamento, tema, ritmo e voz com prioridade; restrições de coerência nunca quebradas; conflito entre objetivos resolvido pelo deliberador
+  - teste: `tests/agencia/narrador-agente.test.js › objetivos do diretor dramático sobre a experiência do leitor`
   - depende de: P18-D, P08-B
 - **P18-G-02** as 8 funções do narrador escolhidas por deliberação _(pendente, P0, complexidade 4)_
   - aceita quando: representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar e avaliar por objetivo, não por sorteio; distribuição explicável por capítulo; A/B
@@ -1142,7 +1152,7 @@ Gerado de `GRAFO_TAREFAS.json` (406 tarefas). Diagrama completo em `GRAFO_TAREFA
 ## P18-I · Perfil de agente extensível e ficha em JSON
 
 - **P18-I-01** registro de atributos em famílias, declarado em dados _(pendente, P0, complexidade 5)_
-  - aceita quando: centenas de dimensões (traços, valores, necessidades, desejos, medos, hábitos, competências, crenças centrais, papéis, estilos); cada uma com efeito causal declarado; ablação mostra o efeito
+  - aceita quando: de 60 a 120 dimensões iniciais (traços, valores, necessidades, desejos, medos, hábitos, competências, crenças centrais, papéis, estilos), extensível por gênero; cada uma com efeito causal declarado; ablação mostra o efeito; dimensão sem efeito é recusada
   - teste: `tests/agencia/perfil.test.js › registro de atributos em famílias, declarado em dados`
   - depende de: P18-A
 - **P18-I-02** ficha de agente em JSON com esquema e arquétipos _(pendente, P0, complexidade 3)_
@@ -1159,12 +1169,51 @@ Gerado de `GRAFO_TAREFAS.json` (406 tarefas). Diagrama completo em `GRAFO_TAREFA
 - **P18-J-01** premissa e fichas em JSON geram obra completa em outro gênero _(pendente, P0, complexidade 5)_
   - aceita quando: premissa de exemplo de gênero diferente do piloto gera livro inteiro sem código novo; relatório dos motivos de cada virada
   - teste: `tests/agencia/json-ao-livro.test.js › premissa e fichas em JSON geram obra completa em outro gênero`
-  - depende de: P18-E, P18-F, P18-G, P18-H, P18-I, P13-C
+  - depende de: P18-E, P18-F, P18-G, P18-H, P18-I, P18-K, P13-C
 - **P18-J-02** exportação anotada para pós-edição com IA _(pendente, P0, complexidade 3)_
   - aceita quando: texto + anotações alinhadas frase a frase (acontecimento, intenção, cadeia de motivos, função do narrador, quem sabe); formato documentado
   - teste: `tests/agencia/json-ao-livro.test.js › exportação anotada para pós-edição com IA`
-  - depende de: P18-E, P18-F, P18-G, P18-H, P18-I, P13-C
+  - depende de: P18-E, P18-F, P18-G, P18-H, P18-I, P18-K, P13-C
 - **P18-J-03** benchmark de agência _(pendente, P0, complexidade 3)_
   - aceita quando: ações sem motivo, incoerência, acordos sem desfecho, objetivos esquecidos, motivo citado contra o estado; métricas + avaliação humana h1
   - teste: `tests/agencia/json-ao-livro.test.js › benchmark de agência`
-  - depende de: P18-E, P18-F, P18-G, P18-H, P18-I, P13-C, P18-J-02
+  - depende de: P18-E, P18-F, P18-G, P18-H, P18-I, P18-K, P13-C, P18-J-02
+- **P18-J-04** verificação de fidelidade da pós-edição por IA _(pendente, P0, complexidade 3)_
+  - aceita quando: texto revisado analisado de volta e comparado com as anotações (acontecimentos, nomes, quem sabe o quê, vivos, lugares); divergência listada com a frase
+  - teste: `tests/agencia/json-ao-livro.test.js › verificação de fidelidade da pós-edição por IA`
+  - depende de: P18-E, P18-F, P18-G, P18-H, P18-I, P18-K, P13-C, P18-J-02
+
+## P18-K · Dramaturgia: do motivo ao drama
+
+- **P18-K-01** conflito nasce de objetivos incompatíveis, com apostas ditas antes _(pendente, P0, complexidade 4)_
+  - aceita quando: conflitos entre agentes, internos e contra o mundo detectados pelos objetivos; cada tentativa com aposta (o que se perde) anterior a ela
+  - teste: `tests/agencia/dramaturgia.test.js › conflito nasce de objetivos incompatíveis, com apostas ditas antes`
+  - depende de: P18-D, P12-A, P07-A
+- **P18-K-02** escalada por tentativa e desfecho _(pendente, P0, complexidade 3)_
+  - aceita quando: sim, não, sim mas, não e pior distribuídos pelo estado do arco; obstáculos e apostas crescem até a crise
+  - teste: `tests/agencia/dramaturgia.test.js › escalada por tentativa e desfecho`
+  - depende de: P18-D, P12-A, P07-A, P18-K-01
+- **P18-K-03** viradas por condição e clímax pela escolha do protagonista _(pendente, P0, complexidade 4)_
+  - aceita quando: incidente, ponto de não retorno, ponto médio, reversão, reconhecimento, crise e clímax por condição; clímax resolvido por escolha e preparação, coincidência só contra o protagonista
+  - teste: `tests/agencia/dramaturgia.test.js › viradas por condição e clímax pela escolha do protagonista`
+  - depende de: P18-D, P12-A, P07-A, P18-K-02
+- **P18-K-04** cena e sequela _(pendente, P0, complexidade 3)_
+  - aceita quando: cena (objetivo, conflito, desfecho) alterna com sequela (reação, dilema, decisão); a decisão vira o objetivo da cena seguinte
+  - teste: `tests/agencia/dramaturgia.test.js › cena e sequela`
+  - depende de: P18-D, P12-A, P07-A, P18-K-01
+- **P18-K-05** arco interno para qualquer universo _(pendente, P0, complexidade 3)_
+  - aceita quando: quer × precisa e crença falsa → verdade gerados para elencos fora do piloto; a crise testa a crença
+  - teste: `tests/agencia/dramaturgia.test.js › arco interno para qualquer universo`
+  - depende de: P18-D, P12-A, P07-A, P18-B
+- **P18-K-06** oposição com agência _(pendente, P0, complexidade 3)_
+  - aceita quando: antagonistas e rivais com objetivos e planos próprios que avançam fora de cena; a oposição reage ao que o protagonista faz
+  - teste: `tests/agencia/dramaturgia.test.js › oposição com agência`
+  - depende de: P18-D, P12-A, P07-A, P18-K-01
+- **P18-K-07** investimento do leitor e surpresa justa _(pendente, P0, complexidade 3)_
+  - aceita quando: desejo compreensível, vulnerabilidade e competência medidos; surpresa justificável olhando para trás; previsibilidade medida
+  - teste: `tests/agencia/dramaturgia.test.js › investimento do leitor e surpresa justa`
+  - depende de: P18-D, P12-A, P07-A, P18-K-03
+- **P18-K-08** subtramas entrelaçadas que convergem _(pendente, P0, complexidade 3)_
+  - aceita quando: subtramas comentam a principal por paralelo ou contraste; convergem no clímax
+  - teste: `tests/agencia/dramaturgia.test.js › subtramas entrelaçadas que convergem`
+  - depende de: P18-D, P12-A, P07-A, P18-K-03

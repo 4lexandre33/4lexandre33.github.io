@@ -244,7 +244,8 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | P18-D | Deliberação unificada (psicologia e planejamento na geração) | desconectado | pendente |
 | P18-E | Acordos, reciprocidade e negociação | inexistente | pendente |
 | P18-F | Teoria da mente motivacional na geração | desconectado | pendente |
-| P18-G | Narrador como agente motivado | inexistente | pendente |
+| P18-G | Narrador como diretor dramático | inexistente | pendente |
 | P18-H | Agentes coletivos motivados na geração | desconectado | pendente |
 | P18-I | Perfil de agente extensível e ficha em JSON | parcial | pendente |
 | P18-J | Do JSON ao livro, pronto para revisão | inexistente | pendente |
+| P18-K | Dramaturgia: do motivo ao drama | superficial | pendente |
