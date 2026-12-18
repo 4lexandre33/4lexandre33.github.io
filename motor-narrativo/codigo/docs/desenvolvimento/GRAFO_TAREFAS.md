@@ -250,7 +250,7 @@ Gerado de `GRAFO_TAREFAS.json` (417 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P07-A-01 | arcos de vários tipos e escalas simultâneos | P0 | 3 | concluida | P06-A | tests/narratologia/arcos.test.js › arcos de vários tipos e escalas simultâneos; tests/narratologia/arcos.test.js › o registro de arcos sobrevive à retomada e não muda o texto |
 | P07-A-02 | ciclo de vida por condições (não por capítulo fixo) | P0 | 3 | concluida | P06-A, P07-A-01 | tests/narratologia/arcos.test.js › ciclo de vida por condições (não por capítulo fixo) |
 | P07-A-03 | arcos adormecidos e retomados | P0 | 2 | concluida | P06-A, P07-A-02 | tests/narratologia/arcos.test.js › arcos adormecidos e retomados |
-| P07-B-01 | 28 dimensões medidas por nível narrativo | P0 | 4 | pendente | P07-A | — |
+| P07-B-01 | 28 dimensões medidas por nível narrativo | P0 | 4 | concluida | P07-A | tests/narratologia/diretor.test.js › 28 dimensões medidas por nível narrativo |
 | P07-B-02 | metas por arco, gênero e cena | P0 | 3 | pendente | P07-A, P07-B-01 | — |
 | P07-C-01 | controle por erro (alvo − observado) com suavização e histerese | P0 | 4 | pendente | P07-B, P01-BUG-033 | — |
 | P07-C-02 | memória de saturação e descanso | P0 | 2 | pendente | P07-B, P07-C-01 | — |
@@ -540,7 +540,7 @@ Gerado de `GRAFO_TAREFAS.json` (417 tarefas). Diagrama completo em `GRAFO_TAREFA
 
 ## P07-B · Diretor multidimensional (28 dimensões)
 
-- **P07-B-01** 28 dimensões medidas por nível narrativo _(pendente, P0, complexidade 4)_
+- **P07-B-01** 28 dimensões medidas por nível narrativo _(concluida, P0, complexidade 4)_
   - aceita quando: cada dimensão calculada de eventos e discurso, não de contagem de categoria
   - teste: `tests/narratologia/diretor.test.js › 28 dimensões medidas por nível narrativo`
   - depende de: P07-A

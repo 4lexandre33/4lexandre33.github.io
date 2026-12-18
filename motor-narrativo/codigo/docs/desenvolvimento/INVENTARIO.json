@@ -1,11 +1,11 @@
 {
- "gerado": "2026-12-18T12:05:23.677Z",
+ "gerado": "2026-12-18T15:36:46.822Z",
  "totais": {
-  "modulos": 107,
-  "linhas": 23012,
-  "kb": 2008,
-  "obraKB": 261.5,
-  "naGeracao": 59,
+  "modulos": 108,
+  "linhas": 23202,
+  "kb": 2027,
+  "obraKB": 263.7,
+  "naGeracao": 60,
   "foraDaGeracao": [
    "analiseobra.js",
    "armazenamento.js",
@@ -147,8 +147,8 @@
    "exposto": true
   },
   "arcos-narrativos.js": {
-   "linhas": 213,
-   "kb": 20.6,
+   "linhas": 228,
+   "kb": 21.7,
    "exportacoes": 7,
    "imports": [
     "serializacao.js"
@@ -663,6 +663,22 @@
    "naGeracao": true,
    "exposto": true
   },
+  "dimensoes.js": {
+   "linhas": 156,
+   "kb": 15.9,
+   "exportacoes": 4,
+   "imports": [
+    "serializacao.js"
+   ],
+   "importadoPor": [
+    "index.js",
+    "obra.js"
+   ],
+   "responsabilidade": "De onde cada dimensão é calculada (documentação e teste leem daqui).",
+   "mencoesTeste": 1,
+   "naGeracao": true,
+   "exposto": true
+  },
   "discurso.js": {
    "linhas": 145,
    "kb": 11,
@@ -957,8 +973,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 807,
-   "kb": 46.2,
+   "linhas": 808,
+   "kb": 46.3,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1076,7 +1092,8 @@
     "correspondencia.js",
     "retorica.js",
     "lotes.js",
-    "arcos-narrativos.js"
+    "arcos-narrativos.js",
+    "dimensoes.js"
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
@@ -1434,8 +1451,8 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 1869,
-   "kb": 261.5,
+   "linhas": 1887,
+   "kb": 263.7,
    "exportacoes": 6,
    "imports": [
     "escritor.js",
@@ -1488,6 +1505,7 @@
     "obstaculos.js",
     "saga.js",
     "arcos-narrativos.js",
+    "dimensoes.js",
     "catalogos/index.js"
    ],
    "importadoPor": [
@@ -1930,6 +1948,7 @@
     "arcos-narrativos.js",
     "causal.js",
     "dialogo.js",
+    "dimensoes.js",
     "discurso.js",
     "enredo.js",
     "enredo.js",

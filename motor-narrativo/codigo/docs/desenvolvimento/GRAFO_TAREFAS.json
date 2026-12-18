@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-18T12:14:20.127Z",
+ "gerado": "2026-12-18T15:42:16.543Z",
  "estados": [
   "pendente",
   "pronta",
@@ -13900,8 +13900,14 @@
    "estimativaComplexidade": 2
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/narratologia/diretor.test.js › 28 dimensões medidas por nível narrativo",
+     "data": "2026-12-18"
+    }
+   ],
    "id": "P07-B-01",
    "fase": "P07",
    "titulo": "28 dimensões medidas por nível narrativo",

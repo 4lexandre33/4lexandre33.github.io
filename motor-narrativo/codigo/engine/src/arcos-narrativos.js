@@ -208,5 +208,20 @@ export function criarArcos({ nomeDe = (x) => x, limiteAdormecido = 8 } = {}) {
       eventos: L.reduce((o, a) => { for (const [k, v] of Object.entries(a.eventos || {})) o[k] = (o[k] || 0) + v; return o; }, {}), ritmo: Object.entries(RIT.plano).map(([cap, r]) => ({ cap: +cap, ...r })), simultaneidade: { capitulos: CO.capitulos, media: CO.capitulos ? +(CO.somaSimultaneos / CO.capitulos).toFixed(2) : 0, maximo: CO.maxSimultaneos, maxTipos: CO.maxTiposSimultaneos, capitulosComTipo: { ...CO.coocorrencia }, primeiroComPessoalRelacionalInvestigativoPolitico: CO.primeiroComTodos, ultimos: CO.ultimos.map((x) => ({ ...x, tipos: [...x.tipos] })) },
       arcos: L.map(vista) };
   }
-  return exporEstado({ observar, exportar, preserva, faseParaRitmo, seguido: () => { const a = seguido(); return a ? vista(a) : null; }, arco: (idObjetivo) => { const a = arcos.get(idObjetivo); return a ? vista(a) : null; }, ativos: () => [...abertos].map((id) => arcos.get(id)).filter((a) => a.estado === 'ativo').map(vista) }, { arcos, abertos, pos, CO, RIT });
+  /** v4.75 · P07-B-01: o que os arcos fizeram no capítulo `cap` (para as dimensões do diretor). */
+  function doCapitulo(cap) {
+    const r = { ativos: 0, crise: 0, escalada: 0, reversoes: 0, avancos: 0, parciais: 0, resolvidos: 0, frustrados: 0, climax: 0, movidos: [], niveis: {} };
+    for (const id of abertos) { const a = arcos.get(id); if (a.estado !== 'ativo') continue; r.ativos++; if (a.fase === 'crise') r.crise++; if (a.fase === 'escalada') r.escalada++; r.niveis[a.objetivo] = a.nivel; }
+    for (const a of arcos.values()) {
+      const hs = (a.historico || []).filter((h) => h.cap === cap); if (!hs.length) continue; r.movidos.push(a.id);
+      for (const h of hs) {
+        if (h.campo === 'evento') { if (h.para === 'reversao') r.reversoes++; if (h.para === 'resolucaoParcial') r.parciais++; }
+        if (h.campo === 'fase') { if (['desenvolvimento', 'resolucao', 'novoEquilibrio'].includes(h.para) && h.de !== 'climax') r.avancos++; if (h.para === 'climax') r.climax++; }
+        if (h.campo === 'estado') { if (h.para === 'resolvido') r.resolvidos++; if (h.para === 'frustrado' || h.para === 'impossivel') r.frustrados++; }
+      }
+    }
+    return r;
+  }
+
+  return exporEstado({ observar, exportar, preserva, doCapitulo, faseParaRitmo, seguido: () => { const a = seguido(); return a ? vista(a) : null; }, arco: (idObjetivo) => { const a = arcos.get(idObjetivo); return a ? vista(a) : null; }, ativos: () => [...abertos].map((id) => arcos.get(id)).filter((a) => a.estado === 'ativo').map(vista) }, { arcos, abertos, pos, CO, RIT });
 }

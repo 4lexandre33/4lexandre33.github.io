@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-18 · v4.75.0 · Especificação mestra v6, incremento 75 (o diretor passa a medir 28 sensações do leitor)
+
+O motor agora mede, em cada cena, capítulo, linha da história e no livro inteiro, 28 aspectos do que o leitor sente e acompanha. Entre eles estão tensão, risco, suspense, surpresa, emoção, intimidade, progresso, frustração, descanso, novidade e impacto. Antes, a "tensão" era calculada pelo tipo de cena, e por isso andava ao contrário do que acontecia: capítulos com fracassos e desfechos pareciam calmos. Agora cada medida vem do que de fato acontece e de como o texto conta. Um tropeço narrado pesa mais que um que ficou fora de cena, e uma surpresa só vale inteira se a história a preparou. Nos livros de teste, a nova tensão sobe justamente nos capítulos de mais drama. Por enquanto o motor só mede. Usar essas medidas para decidir o ritmo do livro são as próximas etapas.
+
 ## 2026-12-18 · v4.74.0 · Especificação mestra v6, incremento 74 (linhas da história que pausam e voltam)
 
 Achei e corrigi uma incoerência frequente: quando algo dava errado, o livro marcava um prazo, e depois de cinco capítulos dizia que o protagonista tinha desistido, mesmo que ele continuasse correndo atrás daquilo. Isso acontecia umas sete vezes por livro. Agora, se a linha da história ainda está viva, o texto diz que aquilo ficou para depois. Quando a linha volta, ela retoma na etapa onde parou e com todas as perguntas que tinha deixado abertas; quando se decide, essas perguntas são respondidas junto. As contradições do tipo "desistiu e voltou a fazer" caíram de 101 para 1 nos livros de teste, e as notas automáticas do texto ficaram iguais dentro da margem de erro.

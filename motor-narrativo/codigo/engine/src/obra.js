@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.74.0';
+export const VERSAO_CHECKPOINT = '4.75.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario, adaptarDados } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -85,6 +85,7 @@ import { criarMotivos } from './motivos.js';
 import { criarObstaculos } from './obstaculos.js';
 import { criarSaga } from './saga.js';
 import { criarArcos } from './arcos-narrativos.js';
+import { criarDimensoes } from './dimensoes.js';
 import { CATALOGOS } from './catalogos/index.js';
 // K1: palavras de emoção que não podem aparecer em frase comum se o humor do protagonista for o oposto
 const POS_RX = /(^|[^\p{L}])(sorri\p{L}*|riu|ria|riam|rindo|risada\p{L}*|alegr\p{L}*|feliz\p{L}*|content\p{L}*|aliviad\p{L}*|achou graça|quase riu|satisfeit\p{L}*|animad\p{L}*)(?![\p{L}])/iu;
@@ -477,6 +478,7 @@ export function* gerarObra(opcoes = {}) {
   let barradosK3 = 0;
   const SG = criarSaga({ P, E, AF, MOT, OB, rnd: rndDe('saga'), esc: (l, k) => (DEC ? escolherD(l, 'sg:' + k, rndDe('saga')) : escolher(l, k)), nCap, opcoes });
   const ARC = criarArcos({ nomeDe: (x) => P[x]?.nome ?? x }); // v4.71 · P07-A-01: arcos simultâneos com identidade e estado, lidos dos objetivos
+  const DIM = criarDimensoes(); // v4.75 · P07-B-01: 28 dimensões por cena, capítulo, arco e obra (só mede)
   // v4.52 · P15-C-04: no modo decisaoSeparada, cada chamada ao enredo, à saga e ao afeto sorteia de uma semente própria —
   // (obra, subsistema, método, capítulo, cena, n-ésima chamada desse método na cena) —, então o que a prosa chamou antes
   // não desloca os sorteios das decisões
@@ -733,7 +735,7 @@ export function* gerarObra(opcoes = {}) {
     objLidos: [() => objLidos, (x) => { objLidos = x; }], sitRef: [() => sitRef, (x) => { sitRef = x; }], capAtual: [() => capAtual, (x) => { capAtual = x; }],
     barradosK3: [() => barradosK3, (x) => { barradosK3 = x; }], local: [() => local, (x) => { local = x; }], arquivadosAte: [() => arquivadosAte, (x) => { arquivadosAte = x; }], compactadosAte: [() => compactadosAte, (x) => { compactadosAte = x; }],
     ...Object.fromEntries(Object.entries(RNGS).map(([k, r]) => ['rng:' + k, escalarRng(r)])) });
-  const SISTEMAS = { NUC, MEM, AG, NI, GC, CAS, E, AF, MOT, OB, SG, ARC, DISC, DLG, DIV, FOC, G, MW, REL, RD, MT, ...(APR ? { APR } : {}), ...(FRIO ? { FRIO } : {}), OBRA: ESTADO_OBRA };
+  const SISTEMAS = { NUC, MEM, AG, NI, GC, CAS, E, AF, MOT, OB, SG, ARC, DIM, DISC, DLG, DIV, FOC, G, MW, REL, RD, MT, ...(APR ? { APR } : {}), ...(FRIO ? { FRIO } : {}), OBRA: ESTADO_OBRA };
   const CKA = Math.max(0, Math.floor(Number(opcoes.checkpointACada) || 0));
   const CTRL = opcoes.controle || null; // v4.3: { checkpoint, parar } — pedido do chamador (ex.: botão parar do site)
   const CKP = !(CKA || opcoes.retomar || CTRL) ? null : criarCheckpointer({ sistemas: SISTEMAS, estaticos: dadosDoMotor(), classes: { Objetivos }, versao: VERSAO_CHECKPOINT, referencias: { classe: resolverClasse }, fabricas: { ...FAB, ...E.FABRICAS, ...SG.FABRICAS, ...AG.FABRICAS, ...NI.FABRICAS } });
@@ -1711,6 +1713,22 @@ export function* gerarObra(opcoes = {}) {
     { // Fase 5: ritmo medido, promessas no registro de preparações, estado do leitor, revisão das janelas
       const cc = capitulos[capitulos.length - 1];
       NI.medir(cc, { eventos: NUC.eventosDoCapitulo(c + 1), questoesAbertas: RD.questoes.filter((q) => !q.desfecho).length, questoesFechadas: RD.questoes.filter((q) => q.fechou === c + 1).length, novos: frases.filter((f) => f.tipo === 'exposicao').length });
+      { // v4.75 · P07-B-01: as 28 dimensões, de eventos e discurso (contexto: perguntas, arcos, mistérios, preparações, prazos)
+        const cap = c + 1; const AC = ARC.doCapitulo(cap); const PESO = { volume: 1.5, arco: 1, subarco: 0.6 };
+        const Q = { abertasPeso: 0, abertas: 0, abertasTotal: 0, respondidas: 0, perdidas: 0, respondidasAntigas: 0 };
+        for (const q of RD.questoes) {
+          if (!q.desfecho) { Q.abertasTotal++; Q.abertasPeso += q.arco && AC.niveis[q.arco] ? PESO[AC.niveis[q.arco]] || 0.6 : 0.4; if (q.cap === cap) Q.abertas++; }
+          else if (q.fechou === cap) { if (q.desfecho === 'abandonada' || q.desfecho === 'perdida') Q.perdidas++; else { Q.respondidas++; if (q.cap < cap) Q.respondidasAntigas++; } }
+        }
+        const MI = NI.misterios || []; const PR = [...(NI.preps?.values?.() || [])];
+        const focoId = (pc.saga ? SG.arco?.gId : E.foco(pc.arco)?.id) ?? null;
+        DIM.medirCapitulo(cap, { frases: cc.frases || [], eventos: NUC.eventosDoCapitulo(cap) || [], palavras: cc.palavras, arcosMovidos: AC.movidos, ctx: {
+          arcos: AC, questoes: Q, prazosProximos: E.O.lista.filter((g) => g.escala !== 'curto' && g.prazo != null && !['concluido', 'frustrado', 'abandonado', 'impossivel', 'cumpridoPorOutro', 'substituido'].includes(g.estado) && g.prazo - cap >= 0 && g.prazo - cap <= 2).length,
+          misteriosAbertos: MI.filter((m) => !m.revelacaoFinal).length, misteriosComPista: MI.filter((m) => !m.revelacaoFinal && m.pistasVerdadeiras.some((x) => x.narrada)).length,
+          pistas: MI.reduce((a, m) => a + m.pistasVerdadeiras.filter((x) => x.narrada === cap).length, 0), revelados: MI.filter((m) => m.revelacaoFinal?.cap === cap).length, reveladosConsistentes: MI.filter((m) => m.revelacaoFinal?.cap === cap && m.consistente).length,
+          preparadas: PR.filter((x) => x.criada === cap).length, pagas: PR.filter((x) => x.resolvida === cap && x.estado !== 'abandonada').length,
+          apresentadosTotal: NI.leitor?.apresentados?.size ?? 0, focoMoveu: !!focoId && AC.movidos.includes('arco:' + focoId) } });
+      }
       for (const g of E.O.lista) if (g.tipo === 'promessa' && !NI.preps.has('prom:' + g.id)) NI.preparar({ tipo: 'promessa', chave: 'prom:' + g.id, origem: `promessa a ${g.paraNome || g.para}`, descricao: g.descricao, relevancia: 0.7, janela: [g.criadoEm, (g.prazo ?? g.criadoEm + 4) + 1], resolucoes: ['cumprida', 'quebrada'], demanda: 'conversa', outro: g.para, recuperacao: fabricar(FAB, 'recPromessa', g) });
       for (const f of frases) NI.lerFrase(f, c + 1);
       NI.leitor.expectativas = new Set([...NI.preps.values()].filter((x) => x.estado === 'aberta').map((x) => x.chave));
@@ -1811,7 +1829,7 @@ export function* gerarObra(opcoes = {}) {
   const multiverso = VIAJ ? { viajante: VIAJ.identidade.nome, origem: VIAJ.origem.nome, destino: U.nome, relatorio: VIAJ.relatorio } : null;
   const canone = { ...avaliarCanone(U.eventosCanonicos, capitulos, { nivel: NIVEL_CANONE }), inseridosNoPlano: CANONE_PLANO.inseridos };
   for (const x of capitulos) if (x.frioCap) { Object.assign(x, FRIO.ler('cap', x.numero)); delete x.frioCap; } // v4.12: o resumo final volta inteiro
-  const saida = { universo: U.nome, universoId: U.id, versaoPacote: U.versao, multiverso, canone, aprendizado, criatividade, observabilidade, nucleo, memoria, agentes, narrativa, arcosNarrativos: ARC.exportar(), linguagem, critica, rede, metas, capitulos, registro, estado, objetivos, afeto, mundo, narrador, arco, continuidade, personagens: aliases, palavras: capitulos.reduce((s, c) => s + c.palavras, 0) };
+  const saida = { universo: U.nome, universoId: U.id, versaoPacote: U.versao, multiverso, canone, aprendizado, criatividade, observabilidade, nucleo, memoria, agentes, narrativa, arcosNarrativos: ARC.exportar(), dimensoes: DIM.exportar(), linguagem, critica, rede, metas, capitulos, registro, estado, objetivos, afeto, mundo, narrador, arco, continuidade, personagens: aliases, palavras: capitulos.reduce((s, c) => s + c.palavras, 0) };
   // v4.72 · BUG-037: fora do piloto, os dados estruturados saem com os termos do universo (o texto dos capítulos já sai)
   const VD = VOC.ativo ? (x) => adaptarDados(x, VOC.adaptar) : (x) => x;
   if (VOC.ativo) for (const k of Object.keys(saida)) if (k !== 'capitulos') saida[k] = VD(saida[k]);

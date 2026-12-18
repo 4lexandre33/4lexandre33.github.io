@@ -2,6 +2,42 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 75 · 2026-12-18 · v4.75.0 · P07-B-01 (28 dimensões medidas por nível narrativo)
+
+- **Problema:** o diretor media cerca de 14 grandezas, quase todas por contagem de categoria. A tensão vinha do tipo de cena planejado e da proporção de frases de tipo "obstáculo" ou "pressão". A seção 64 proíbe isso, e o efeito aparecia: a tensão medida andava ao contrário do drama dos capítulos (correlação −0,11 em 24 obras; positiva só em 4).
+- **O que foi feito:** `engine/src/dimensoes.js` mede as 28 dimensões da seção 64:
+  - tensão, pressão, risco, suspense, curiosidade, mistério, surpresa, emoção;
+  - conflito interno, ação, exposição, descoberta, revelação, intimidade, comédia, atmosfera;
+  - progressão, satisfação, frustração, descanso, novidade, complexidade, densidade, saturação;
+  - preparação, direcionamento, impacto, continuidade.
+- **De onde cada uma sai** (escrito em `FONTES_DIMENSAO`):
+  - **Eventos do núcleo:** resultados de tentativas, ferimentos e curas, mudanças de relação com o seu tamanho, saberes (visíveis ou ocultos), desmentidos, escolhas com alternativa descartada, apostas, interferências hostis, transformações físicas, causas.
+  - **O que o texto fez com eles:** a operação narrativa da frase, a emoção e a valência, a fala entre duas ou mais pessoas, a emoção contida.
+  - **O contexto da história:** perguntas abertas e o tamanho do arco a que pertencem, arcos em crise ou escalada, prazos, mistérios e pistas, preparações plantadas e pagas, o que o leitor já conhece.
+- **Princípio do leitor:**
+  - um evento narrado pesa inteiro; um que ficou fora de cena pesa 0,3;
+  - surpresa sem causa pesa 0,4;
+  - novidade é a distância entre o trecho e os três anteriores (operações, tipos de evento, lugares, agentes).
+- **Níveis:** cena (frases e eventos de cada cena, com o contexto do capítulo), capítulo, arco (média e pico dos capítulos em que o arco se moveu) e obra (média e desvio).
+  - Saída: `obra.dimensoes`. Vai no checkpoint.
+  - Janela de 60 capítulos; arcos e obra guardam só somas.
+- **Medido** (24 obras de 24 capítulos, jujutsu e ilhas-de-sal):
+  - a tensão nova acompanha o drama do capítulo: correlação +0,30 ± 0,03, positiva em 24/24 (a antiga dava −0,11);
+  - impacto +0,58 e frustração +0,28 também acompanham o drama;
+  - progressão acompanha as tentativas bem-sucedidas (+0,64).
+  - Escalas calibradas para que um capítulo típico fique no meio da faixa (tensão média 0,55; progressão 0,60; impacto 0,59).
+  - Revelação (0,03), exposição (0,11) e comédia (0,19) ficam baixas porque esses livros quase não têm revelações, exposição nem humor. Saturação fica em 0 porque nenhum trecho passou de 0,8 em tensão, ação ou emoção.
+- **Grafo:** P07-B-01 concluída. 417 tarefas, 231 concluídas, 60,2% dos requisitos atendidos.
+- **Texto:** inalterado (hash do piloto `3686ada4…`). As dimensões só medem; usá-las para decidir é a P07-B-02 (metas por arco, gênero e cena) e a P07-C (controle por erro).
+- **Teste:** `tests/narratologia/diretor.test.js`.
+  - **28 dimensões medidas por nível narrativo:** dois trechos com as mesmas categorias de frase e acontecimentos opostos medem diferente (tensão, frustração, risco, progressão, impacto); o evento narrado pesa mais que o de fora de cena; surpresa com causa pesa mais. Na obra, todos os níveis ficam entre 0 e 1, as dimensões de acontecimento variam, e a tensão nova acompanha o drama melhor que a antiga.
+  - **Retomada:** pelo checkpoint, as dimensões saem idênticas.
+- **Memória:** na primeira versão, as médias por arco acumulavam uma entrada para cada arco já encerrado (0,6 KB por capítulo), e o teste do BUG-031-06 (menos de 3 KB por capítulo entre os capítulos 150 e 300) pegou isso. Agora só os 60 arcos que se moveram por último guardam o detalhe (os outros ficam contados em `obra.arcosForaDaJanela`), e as somas são arredondadas. Crescimento total: 2,38 KB por capítulo.
+- **Limites:**
+  - os pesos de cada fonte são pontos iniciais (seção 65: calibrar experimentalmente); a calibração atual só garante faixa e variação, não a percepção de um leitor humano;
+  - comédia depende de marcas de ironia e de alívio emocional que o gerador ainda produz pouco;
+  - a cena usa o contexto do capítulo para suspense, pressão e complexidade (perguntas e arcos não são medidos por cena).
+
 ## Incremento 74 · 2026-12-18 · v4.74.0 · P07-A-03 (arcos adormecidos e retomados)
 
 - **Defeito encontrado:**

@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.75 · Diretor com 28 dimensões medidas (especificação mestra v6, incremento 75)
+
+- `obra.dimensoes`: tensão, pressão, risco, suspense, surpresa, emoção, progressão, impacto, continuidade e as demais da seção 64, por cena, capítulo, arco e obra, calculadas de eventos e discurso (`FONTES_DIMENSAO`). A tensão nova acompanha o drama dos capítulos (+0,30; a antiga, por categoria, −0,11). Só mede; texto inalterado.
+
 ## v4.74 · Arcos que pausam e voltam com as suas perguntas (especificação mestra v6, incremento 74)
 
 - Cada pergunta do leitor pertence a um arco. O arco que adormece guarda fase, perguntas e estado, e volta com eles; pendência de arco aberto é adiada (com frase própria) em vez de desistida, e o desfecho do arco a responde. Desistências contraditas: 101 → 1 em 16 obras de 24 capítulos.
