@@ -2,6 +2,33 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 78 · 2026-12-18 · v4.78.0 · P07-C-02 (memória de saturação e descanso)
+
+- **O que foi feito** (no controlador da P07-C-01):
+  - **Descompressão depois do clímax:** quando algum arco teve clímax no capítulo anterior (`ARC.doCapitulo`), o capítulo seguinte entra no modo "descompressão": pede tensão de no máximo 0,3, de uma vez, sem o limite de passo. Dura 1 capítulo, ou 2 se o clímax foi de um arco ou volume. O planejador de cenas ganha o método **descompressão**, que abre o capítulo pela sequela: uma cena interior ou de pausa vai para a frente (e, se o capítulo não tiver nenhuma, a cena mais tensa que não é a central vira interior). Ele vale como uma demanda atendida.
+  - **Memória de saturação:** tensão, ação e emoção medidas acumulam o excesso sobre 0,65, e o acúmulo decai 40% por capítulo. Acima de 0,3, a dimensão está saturada, e o pedido fica pelo menos 0,1 abaixo do alvo (modo "aliviar").
+  - **Memória de tipos** (experimento, desligada): penaliza repetir o tipo de capítulo dos três anteriores. Ligue com `experimento.memoriaTipos`.
+  - O descanso da P07-C-01 (dois capítulos acima do alvo) continua.
+- **Primeiras tentativas, medidas e descartadas** (24 capítulos, 48 obras, contra a v4.77):
+  - **Só o modo no controlador:** nenhum efeito, porque a urgência da trama decide o tipo de capítulo. A tensão depois do clímax continuou igual (−0,046).
+  - **Trocar uma cena por interior:** nunca se aplicava, porque os capítulos já têm cenas de respiro. O que faltava era abrir por elas.
+  - **Descomprimir só depois de clímax grande:** menos efeito e notas levemente piores.
+  - **Com a memória de tipos:** relevância −0,07 ± 0,03 e 58 palavras a menos (t −2,3). Ela afasta a história do arco mais urgente.
+- **A/B final** (v4.77 publicada × v4.78; mesmas sementes e mesmo avaliador):
+  - 24 capítulos (48 obras), descompressão: a primeira cena dos capítulos depois de um clímax tem metade da tensão (0,148 → 0,080, t −6,2, menor em 43/48).
+  - 24 capítulos, texto: nova +0,016, antiga +0,041, multi +0,011, relevância −0,04 ± 0,05, diversidade +0,14 ± 0,21. Nada significativo.
+  - 24 capítulos, distância ao alvo: 0,145 → 0,149 (t 1,75, não significativo). A descompressão se afasta do alvo de propósito.
+  - 24 capítulos, trocas de modo: 6,4 → 7,3. São os dois modos novos, não oscilação (o teste da P07-C-01 continua proibindo sobe-desce-sobe-desce).
+  - 8 capítulos (48 obras): texto idêntico.
+- **Teste:** `tests/narratologia/ritmo.test.js › memória de saturação e descanso`.
+  - Controlador isolado: depois do clímax de um subarco, um capítulo de descompressão com pedido ≤ 0,3, e o plano abre por interior ou pausa; depois do de um arco grande, dois; tensão alta seguida satura e alivia o pedido; sem excesso, a saturação decai.
+  - Na obra (4 sementes): há decisões de descompressão, e a primeira cena depois de um clímax é mais calma que sem a descompressão.
+- **Grafo:** P07-C-02 concluída, e com ela a macro P07-C (controle adaptativo de ritmo). 417 tarefas, 236 concluídas, 62,1% dos requisitos atendidos.
+- **Experimentos:** `experimento.semDescompressao`, `experimento.semSaturacao`, `experimento.memoriaTipos`.
+- **Limites:**
+  - a descompressão age só na abertura do capítulo seguinte. A queda de tensão do capítulo inteiro depois do clímax não mudou (−0,046 → −0,032, não significativo), porque o resto do capítulo segue o arco;
+  - a saturação quase nunca dispara nestas histórias: menos de um capítulo por obra passa de 0,8. Ela vale para histórias mais intensas.
+
 ## Incremento 77 · 2026-12-18 · v4.77.0 · P07-C-01 (controle por erro com suavização e histerese)
 
 - **O que foi feito:** o diretor escolhe o tipo de capítulo por realimentação. O controlador antigo usava a tensão medida por categoria e a onda de blocos de 4 a 8 capítulos; o novo (`viesControle` em `narrativa.js`) usa:

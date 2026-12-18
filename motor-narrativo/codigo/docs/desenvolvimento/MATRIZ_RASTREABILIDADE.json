@@ -1446,9 +1446,20 @@
    "P07-C"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/narratologia/ritmo.test.js › controle por erro (alvo − observado) com suavização e histerese",
+    "data": "2026-12-18"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/narratologia/ritmo.test.js › memória de saturação e descanso",
+    "data": "2026-12-18"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-062",
@@ -1533,9 +1544,20 @@
    "P07-C"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/narratologia/ritmo.test.js › controle por erro (alvo − observado) com suavização e histerese",
+    "data": "2026-12-18"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/narratologia/ritmo.test.js › memória de saturação e descanso",
+    "data": "2026-12-18"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-066",

@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.78 · Descompressão depois do clímax e memória de saturação (especificação mestra v6, incremento 78)
+
+- Depois de um clímax, o capítulo seguinte abre pela sequela (reação: cena interior ou de pausa) e pede tensão baixa; tensão, ação e emoção acumulam saturação, que alivia o pedido. A/B (24 capítulos, 48 obras): abertura pós-clímax com metade da tensão (t −6,2), texto sem diferença significativa.
+
 ## v4.77 · Ritmo controlado pelo erro (especificação mestra v6, incremento 77)
 
 - O diretor escolhe o tipo de capítulo pelo erro entre a meta de tensão do arco seguido e a tensão medida pelos acontecimentos, com suavização, histerese, passo limitado e descanso, aprendendo quanta tensão cada tipo de capítulo produz na obra. A/B (24 capítulos, 48 obras): tensão mais perto do alvo (t −3,7), relevância +0,37, demais notas sem queda.

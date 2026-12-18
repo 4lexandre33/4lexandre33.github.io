@@ -242,7 +242,7 @@ Gerado de `GRAFO_TAREFAS.json` (417 tarefas). Diagrama completo em `GRAFO_TAREFA
 |---|---|---|---|---|---|---|
 | P07-A | Arcos hierárquicos e fractais | P0 | 8 | concluida | P06-A, P07-A-01, P07-A-02, P07-A-03 | tests/narratologia/arcos.test.js › arcos de vários tipos e escalas simultâneos; tests/narratologia/arcos.test.js › ciclo de vida por condições (não por capítulo fixo); tests/narratologia/arcos.test.js › arcos adormecidos e retomados |
 | P07-B | Diretor multidimensional (28 dimensões) | P0 | 7 | concluida | P07-A, P07-B-01, P07-B-02 | tests/narratologia/diretor.test.js › 28 dimensões medidas por nível narrativo; tests/narratologia/diretor.test.js › metas por arco, gênero e cena |
-| P07-C | Controle adaptativo de ritmo (substitui a curva global) | P0 | 8 | pendente | P07-B, P01-BUG-033, P07-C-01, P07-C-02 | — |
+| P07-C | Controle adaptativo de ritmo (substitui a curva global) | P0 | 8 | concluida | P07-B, P01-BUG-033, P07-C-01, P07-C-02 | tests/narratologia/ritmo.test.js › controle por erro (alvo − observado) com suavização e histerese; tests/narratologia/ritmo.test.js › memória de saturação e descanso |
 | P07-D | Suspense, curiosidade e surpresa informacionais | P0 | 5 | pendente | P04-E, P07-B, P07-D-01, P07-D-02 | — |
 | P07-E | Mistérios e perguntas narrativas persistentes | P0 | 6 | pendente | P06-C, P07-A, P07-E-01, P07-E-02 | — |
 | P07-F | Preparação e pagamento com memória persistente | P0 | 5 | pendente | P04-B, P07-E, P07-F-01, P07-F-02 | — |
@@ -253,7 +253,7 @@ Gerado de `GRAFO_TAREFAS.json` (417 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P07-B-01 | 28 dimensões medidas por nível narrativo | P0 | 4 | concluida | P07-A | tests/narratologia/diretor.test.js › 28 dimensões medidas por nível narrativo |
 | P07-B-02 | metas por arco, gênero e cena | P0 | 3 | concluida | P07-A, P07-B-01 | tests/narratologia/diretor.test.js › metas por arco, gênero e cena |
 | P07-C-01 | controle por erro (alvo − observado) com suavização e histerese | P0 | 4 | concluida | P07-B, P01-BUG-033 | tests/narratologia/ritmo.test.js › controle por erro (alvo − observado) com suavização e histerese |
-| P07-C-02 | memória de saturação e descanso | P0 | 2 | pendente | P07-B, P07-C-01 | — |
+| P07-C-02 | memória de saturação e descanso | P0 | 2 | concluida | P07-B, P07-C-01 | tests/narratologia/ritmo.test.js › memória de saturação e descanso |
 | P07-D-01 | suspense, curiosidade e surpresa como medidas separadas | P0 | 3 | pendente | P04-E, P07-B | — |
 | P07-D-02 | improbabilidade sem plausibilidade não é recompensada | P0 | 2 | pendente | P04-E, P07-B, P07-D-01 | — |
 | P07-E-01 | perguntas narrativas com todos os campos da seção 67 | P0 | 3 | pendente | P06-C, P07-A | — |
@@ -537,17 +537,6 @@ Gerado de `GRAFO_TAREFAS.json` (417 tarefas). Diagrama completo em `GRAFO_TAREFA
   - aceita quando: traição muda confiança de uma vez; convivência muda devagar
   - teste: `tests/integracao/relacoes.test.js › eventos transformadores e evolução gradual`
   - depende de: P05-D, P05-E, P05-F-02
-
-## P07-C · Controle adaptativo de ritmo (substitui a curva global)
-
-- **P07-C-01** controle por erro (alvo − observado) com suavização e histerese _(concluida, P0, complexidade 4)_
-  - aceita quando: tensão segue o alvo do arco sem oscilar; sem a curva global como autoridade
-  - teste: `tests/narratologia/ritmo.test.js › controle por erro (alvo − observado) com suavização e histerese`
-  - depende de: P07-B, P01-BUG-033
-- **P07-C-02** memória de saturação e descanso _(pendente, P0, complexidade 2)_
-  - aceita quando: após clímax, o diretor escolhe descompressão
-  - teste: `tests/narratologia/ritmo.test.js › memória de saturação e descanso`
-  - depende de: P07-B, P07-C-01
 
 ## P07-D · Suspense, curiosidade e surpresa informacionais
 

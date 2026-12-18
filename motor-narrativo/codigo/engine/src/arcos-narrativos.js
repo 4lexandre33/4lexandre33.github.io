@@ -216,7 +216,7 @@ export function criarArcos({ nomeDe = (x) => x, limiteAdormecido = 8 } = {}) {
       const hs = (a.historico || []).filter((h) => h.cap === cap); if (!hs.length) continue; r.movidos.push(a.id);
       for (const h of hs) {
         if (h.campo === 'evento') { if (h.para === 'reversao') r.reversoes++; if (h.para === 'resolucaoParcial') r.parciais++; }
-        if (h.campo === 'fase') { if (['desenvolvimento', 'resolucao', 'novoEquilibrio'].includes(h.para) && h.de !== 'climax') r.avancos++; if (h.para === 'climax') r.climax++; }
+        if (h.campo === 'fase') { if (['desenvolvimento', 'resolucao', 'novoEquilibrio'].includes(h.para) && h.de !== 'climax') r.avancos++; if (h.para === 'climax') { r.climax++; (r.climaxNiveis ||= []).push(a.nivel); } }
         if (h.campo === 'estado') { if (h.para === 'resolvido') r.resolvidos++; if (h.para === 'frustrado' || h.para === 'impossivel') r.frustrados++; }
       }
     }

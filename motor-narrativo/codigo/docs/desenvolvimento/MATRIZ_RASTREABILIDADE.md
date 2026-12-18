@@ -61,11 +61,11 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-058 | CONSEQUÊNCIAS EM CASCATA | P06-D | concluida | sim | tests/integracao/cascata.test.js › propagação de consequências em várias dimensões; tests/integracao/cascata.test.js › deduplicação, prioridade, atraso e cancelamento |
 | REQ-SEC-059 | REPLANEJAMENTO AUTÔNOMO | P06-E | concluida | sim | tests/integracao/replanejamento.test.js › gatilhos de replanejamento (morte, fracasso, recurso, descoberta…); tests/integracao/replanejamento.test.js › plano com pré-condição falsa nunca é executado |
 | REQ-SEC-060 | CENAS FUNCIONAIS | P06-F | concluida | sim | tests/integracao/cenas.test.js › contrato de cena completo (seção 60) |
-| REQ-SEC-061 | REMOÇÃO DA CURVA GLOBAL SIMPLISTA DE RITMO | P07-C | pendente | não | — |
+| REQ-SEC-061 | REMOÇÃO DA CURVA GLOBAL SIMPLISTA DE RITMO | P07-C | concluida | sim | tests/narratologia/ritmo.test.js › controle por erro (alvo − observado) com suavização e histerese; tests/narratologia/ritmo.test.js › memória de saturação e descanso |
 | REQ-SEC-062 | ARCOS NARRATIVOS HIERÁRQUICOS E FRACTAIS | P07-A | concluida | sim | tests/narratologia/arcos.test.js › arcos de vários tipos e escalas simultâneos; tests/narratologia/arcos.test.js › ciclo de vida por condições (não por capítulo fixo); tests/narratologia/arcos.test.js › arcos adormecidos e retomados |
 | REQ-SEC-063 | CICLO DE VIDA DOS ARCOS | P07-A | concluida | sim | tests/narratologia/arcos.test.js › arcos de vários tipos e escalas simultâneos; tests/narratologia/arcos.test.js › ciclo de vida por condições (não por capítulo fixo); tests/narratologia/arcos.test.js › arcos adormecidos e retomados |
 | REQ-SEC-064 | DIRETOR NARRATIVO MULTIDIMENSIONAL | P07-B | concluida | sim | tests/narratologia/diretor.test.js › 28 dimensões medidas por nível narrativo; tests/narratologia/diretor.test.js › metas por arco, gênero e cena |
-| REQ-SEC-065 | CONTROLADOR ADAPTATIVO DE RITMO | P07-C | pendente | não | — |
+| REQ-SEC-065 | CONTROLADOR ADAPTATIVO DE RITMO | P07-C | concluida | sim | tests/narratologia/ritmo.test.js › controle por erro (alvo − observado) com suavização e histerese; tests/narratologia/ritmo.test.js › memória de saturação e descanso |
 | REQ-SEC-066 | SUSPENSE, CURIOSIDADE E SURPRESA | P07-D | pendente | não | — |
 | REQ-SEC-067 | PERGUNTAS NARRATIVAS PERSISTENTES | P07-E | pendente | não | — |
 | REQ-SEC-068 | OPERADORES NARRATOLÓGICOS ESPECIALIZADOS | P07-B | concluida | sim | tests/narratologia/diretor.test.js › 28 dimensões medidas por nível narrativo; tests/narratologia/diretor.test.js › metas por arco, gênero e cena |

@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-18T18:19:19.055Z",
+ "gerado": "2026-12-18T19:58:34.762Z",
  "estados": [
   "pendente",
   "pronta",
@@ -2798,8 +2798,19 @@
    "estimativaComplexidade": 7
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/narratologia/ritmo.test.js › controle por erro (alvo − observado) com suavização e histerese",
+     "data": "2026-12-18"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/narratologia/ritmo.test.js › memória de saturação e descanso",
+     "data": "2026-12-18"
+    }
+   ],
    "id": "P07-C",
    "fase": "P07",
    "titulo": "Controle adaptativo de ritmo (substitui a curva global)",
@@ -14043,8 +14054,14 @@
    ]
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/narratologia/ritmo.test.js › memória de saturação e descanso",
+     "data": "2026-12-18"
+    }
+   ],
    "id": "P07-C-02",
    "fase": "P07",
    "titulo": "memória de saturação e descanso",

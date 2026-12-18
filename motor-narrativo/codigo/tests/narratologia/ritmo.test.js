@@ -37,4 +37,32 @@ describe('controlador de ritmo', () => {
     }
     expect(dNovo).toBeLessThan(dAntigo); // em média, a tensão medida fica mais perto do alvo do arco que com o controle antigo
   }, 600000);
+
+  it('memória de saturação e descanso', () => {
+    let medidas = [], alvo = 0.6, climax = null;
+    const NI = criarNarrativa({ nCap: 40, rnd: () => 0.5, controleDiretor: () => ({ alvo, medidas, climax }) });
+    const passo = (cap, m) => { if (m) medidas = [...medidas, { cap: cap - 1, ...m }].slice(-3); NI.viesArco(cap); return NI.exportar().controleRitmo.decisoes.at(-1); };
+    const CEN = ['ameaca', 'investigacao', 'conversa', 'luta', 'cura', 'interior', 'conversa', 'pausa', 'decisao'];
+    // depois do clímax (de um subarco): um capítulo de descompressão — pedido baixo, de uma vez, e o capítulo abre pela sequela
+    passo(2, { tensao: 0.6 }); climax = 'pequeno'; let d = passo(3, { tensao: 0.9 }); climax = null;
+    expect(d.modo).toBe('descompressao'); expect(d.quer).toBeLessThanOrEqual(0.3);
+    const pl = NI.planejarCapitulo(3, { cenas: CEN, central: 'luta' }); expect(pl.metodo).toBe('descompressão'); expect(['interior', 'pausa']).toContain(pl.cenas[0]);
+    d = passo(4, { tensao: 0.5 }); expect(d.modo).not.toBe('descompressao'); // um capítulo só
+    expect(NI.planejarCapitulo(4, { cenas: CEN, central: 'luta' }).metodo).not.toBe('descompressão');
+    // depois do clímax de um arco grande: dois capítulos
+    climax = 'grande'; d = passo(5, { tensao: 0.8 }); climax = null; expect(d.modo).toBe('descompressao'); d = passo(6, { tensao: 0.4 }); expect(d.modo).toBe('descompressao'); d = passo(7, { tensao: 0.5 }); expect(d.modo).not.toBe('descompressao');
+    // saturação: tensão alta seguida acumula excesso; saturado, o pedido alivia abaixo do alvo; sem excesso, a memória decai
+    alvo = 0.85; for (let c = 8; c <= 10; c++) d = passo(c, { tensao: 0.95, acao: 0.5, emocao: 0.5 });
+    expect(d.saturado).toContain('tensao'); expect(d.modo).toBe('aliviar'); expect(d.quer).toBeLessThanOrEqual(0.75 + 1e-9);
+    for (let c = 11; c <= 14; c++) d = passo(c, { tensao: 0.5, acao: 0.4, emocao: 0.4 }); expect(d.saturado).toEqual([]);
+    // na obra: depois de um clímax, a primeira cena do capítulo seguinte é mais calma do que sem a descompressão
+    let comD = [], semD = [];
+    for (const s of ['sd1', 'sd2', 'sd3', 'sd4']) for (const [lista, exp] of [[comD, {}], [semD, { semDescompressao: true }]]) {
+      const o = M.escreverObra({ capitulos: 24, semente: s, palavras: 1200, leve: true, experimento: exp }); const T = new Map(o.dimensoes.capitulos.map((c) => [c.cap, c]));
+      const cl = new Set(o.arcosNarrativos.arcos.flatMap((a) => a.historico.filter((h) => h.campo === 'fase' && h.para === 'climax').map((h) => h.cap)));
+      for (const c of cl) if (T.get(c + 1)?.cenas.length) lista.push(T.get(c + 1).cenas[0].tensao);
+      if (!exp.semDescompressao) expect(o.narrativa.controleRitmo.decisoes.some((x) => x.modo === 'descompressao')).toBe(true);
+    }
+    const m = (v) => v.reduce((a, x) => a + x, 0) / v.length; expect(comD.length).toBeGreaterThan(5); expect(m(comD)).toBeLessThan(m(semD));
+  }, 600000);
 });

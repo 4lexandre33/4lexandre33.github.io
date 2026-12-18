@@ -27,6 +27,8 @@ import { exporEstado, escalarRng, fabricar } from './serializacao.js';
 export const DIMENSOES_RITMO = ['tensao', 'suspense', 'acao', 'descanso', 'exposicao', 'misterio', 'emocao', 'revelacao', 'expectativa', 'frustracao', 'satisfacao', 'resolucao', 'novidade', 'densidade'];
 // tensão típica de cada tipo de cena e de cada arco (0–1)
 export const TENSAO_CENA = { luta: 0.95, ameaca: 0.8, decisao: 0.65, politica: 0.6, segredo: 0.6, contencao: 0.75, investigacao: 0.55, proposta: 0.55, treino: 0.45, percepcao: 0.4, alianca: 0.4, paralela: 0.4, viagem: 0.3, conversa: 0.3, cura: 0.25, interior: 0.2, pausa: 0.1, reino: 0.6, despertar: 0.2 };
+// v4.78 · P07-C-02: cenas de sequela (reação ao que aconteceu); as que podem abrir um capítulo sem pedir cena anterior
+const SEQUELA = new Set(['interior', 'pausa', 'cura']); const SEQUELA_ABRE = new Set(['interior', 'pausa']);
 export const TENSAO_ARCO = { luta: 0.85, dano: 0.95, contencao: 0.8, politica: 0.6, ardil: 0.6, reino: 0.65, investigacao: 0.5, treino: 0.4, aliado: 0.35, conversa: 0.2 };
 // precedência: toda cena B do capítulo precisa de uma A antes, se houver A no capítulo
 export const PRECEDE = [['ameaca', 'luta'], ['investigacao', 'luta'], ['luta', 'cura'], ['proposta', 'segredo'], ['proposta', 'decisao'], ['segredo', 'decisao'], ['politica', 'decisao'], ['viagem', 'investigacao'], ['viagem', 'alianca']];
@@ -119,7 +121,7 @@ export function buscarOrdem(multiset, { central = null, largura = 6, rnd = Math.
   return { melhor: fim[0], alternativas: fim.slice(1, 3), examinados };
 }
 
-export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6, ritmoAntigo = false, forcaRitmo = 3, faseDoCapitulo = null, pesoFase = 1, controleDiretor = null } = {}) {
+export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6, ritmoAntigo = false, forcaRitmo = 3, faseDoCapitulo = null, pesoFase = 1, controleDiretor = null, partes = {} } = {}) {
   const faseDe = (cap) => (faseDoCapitulo ? faseDoCapitulo(cap) : null); // v4.73 · P07-A-02
   const CTL = { ema: null, descanso: null, decisoes: [] }; // v4.63: estado do controlador de ritmo (vai no checkpoint)
   const FABRICAS = { niSemImplicacao: () => () => ({}), niVies: (quer, pad, peso = 3) => (tipo) => {
@@ -128,9 +130,10 @@ export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6, ri
       return +b.toFixed(3);
     },
     // v4.77 · P07-C-01: o mesmo viés, mas com a tensão que cada tipo de capítulo PRODUZ nesta obra (modelo aprendido)
-    niViesModelo: (quer, pad, peso, tab) => (tipo) => {
+    niViesModelo: (quer, pad, peso, tab, recentes = []) => (tipo) => {
       const ta = tab[tipo] ?? 0.3 + 0.55 * (TENSAO_ARCO[tipo] ?? 0.4); let b = -peso * Math.abs(ta - quer);
       if (pad.length === 2 && pad[0] === pad[1] && pad[0].startsWith(tipo + ':')) b -= 1.5;
+      b -= 0.5 * recentes.filter((x) => x === tipo).length; // v4.78 · P07-C-02: memória dos tipos usados nos últimos capítulos
       return +b.toFixed(3);
     } };
   const ritmo = []; // medidas por capítulo (v4.12 · BUG-031: com janela, ficam as 60 últimas; RT acumula a obra inteira)
@@ -169,6 +172,8 @@ export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6, ri
    * - histerese: o modo só sai de "manter" com |erro| > 0,12 e só volta com |erro| < 0,05 (ou quando o erro troca de lado);
    * - o pedido corrige 60% do erro e muda no máximo 0,2 por capítulo (sem oscilar);
    * - descanso: depois de dois capítulos acima do alvo + 0,15, pede descanso até a tensão suavizada voltar para baixo do alvo;
+   * - descompressão (v4.78): depois de um clímax, o capítulo seguinte (os dois seguintes, se foi o de um arco ou volume) pede tensão baixa e abre pela sequela;
+   * - saturação (v4.78): tensão, ação e emoção acumulam o excesso sobre 0,65 (decai 40% por capítulo); saturada, o pedido alivia;
    * - alavanca: o tipo de capítulo, pela tensão que cada tipo produziu nesta obra (média com a tabela como estimativa
    *   inicial, peso de duas observações).
    */
@@ -184,11 +189,20 @@ export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6, ri
     else if (Math.abs(erro) < 0.05 || (modo === 'subir' && erro < 0) || (modo === 'baixar' && erro > 0)) modo = 'manter';
     CTL.modoD = modo;
     if (!CTL.descanso && CTL.ultD?.length === 2 && CTL.ultD.every((x) => x > alvo + 0.15)) CTL.descanso = cap; else if (CTL.descanso && ema < alvo) CTL.descanso = null;
-    let quer = CTL.descanso ? Math.min(alvo, 0.35) : modo === 'manter' ? alvo : alvo + 0.6 * erro;
-    if (CTL.querD != null) quer = Math.max(CTL.querD - 0.2, Math.min(CTL.querD + 0.2, quer)); quer = +Math.max(0.1, Math.min(0.95, quer)).toFixed(3); CTL.querD = quer;
+    // v4.78 · P07-C-02: memória de saturação (tensão, ação, emoção acumulam o que passa de 0,65 e decaem 40% por capítulo)
+    // e descompressão depois de um clímax (1 capítulo; 2 se o arco era grande)
+    const S = (CTL.sat ||= { tensao: 0, acao: 0, emocao: 0, ult: 0 });
+    for (const m of C.medidas || []) { if (m.cap <= S.ult) continue; for (const k of ['tensao', 'acao', 'emocao']) S[k] = +(0.6 * S[k] + Math.max(0, (m[k] ?? 0) - 0.65)).toFixed(4); S.ult = m.cap; }
+    const saturado = partes.semSaturacao ? [] : ['tensao', 'acao', 'emocao'].filter((k) => S[k] > 0.3);
+    if (C.climax && !partes.semDescompressao) CTL.descomp = { ate: cap + (C.climax === 'grande' ? 1 : 0), desde: cap }; // 2 capítulos depois do clímax de um arco ou volume
+    const descomp = CTL.descomp && cap <= CTL.descomp.ate; if (CTL.descomp && cap > CTL.descomp.ate) CTL.descomp = null;
+    let quer = descomp ? Math.min(alvo, 0.3) : CTL.descanso ? Math.min(alvo, 0.35) : modo === 'manter' ? alvo : alvo + 0.6 * erro;
+    if (!descomp && saturado.length) quer = Math.min(quer, alvo - 0.1);
+    if (CTL.querD != null && !descomp) quer = Math.max(CTL.querD - 0.2, Math.min(CTL.querD + 0.2, quer)); quer = +Math.max(0.1, Math.min(0.95, quer)).toFixed(3); CTL.querD = quer; // a descompressão pode cair de uma vez
     const tab = {}; for (const tipo of Object.keys(TENSAO_ARCO)) { const e = M.t[tipo]; const pri = 0.3 + 0.55 * TENSAO_ARCO[tipo]; tab[tipo] = +((2 * pri + (e ? e.s : 0)) / (2 + (e ? e.n : 0))).toFixed(3); }
-    CTL.decisoes.push({ cap, alvo: +alvo.toFixed(3), ema: +ema.toFixed(3), erro: +erro.toFixed(3), quer, modo: CTL.descanso ? 'descanso' : modo, arco: C.arco ?? null, fase: C.fase ?? null, controle: 'dimensoes' }); if (CTL.decisoes.length > 60) CTL.decisoes.shift();
-    return fabricar(FABRICAS, 'niViesModelo', quer, ritmo.slice(-2).map((x) => x.padrao), forcaRitmo, tab);
+    CTL.decisoes.push({ cap, alvo: +alvo.toFixed(3), ema: +ema.toFixed(3), erro: +erro.toFixed(3), quer, modo: descomp ? 'descompressao' : CTL.descanso ? 'descanso' : saturado.length ? 'aliviar' : modo, saturado, arco: C.arco ?? null, fase: C.fase ?? null, controle: 'dimensoes' }); if (CTL.decisoes.length > 60) CTL.decisoes.shift();
+    const recentes = partes.semMemoriaTipos ? [] : ritmo.slice(-3).map((x) => x.arco).filter(Boolean);
+    return fabricar(FABRICAS, 'niViesModelo', quer, ritmo.slice(-2).map((x) => x.padrao), forcaRitmo, tab, recentes);
   }
   function viesArco(cap) {
     if (controleDiretor && !ritmoAntigo) { const v = viesControle(cap); if (v) return v; }
@@ -232,11 +246,21 @@ export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6, ri
       if (tPlano(cenas) > quer + 0.06 && !metodos.some((m) => m.nome === 'respiro')) { let im = -1; cenas.forEach((x, j) => { if (x !== central && t(x) > 0.5 && (im < 0 || t(x) > t(cenas[im]))) im = j; }); if (im >= 0) { const ms = [...cenas]; ms[im] = 'pausa'; metodos.push({ nome: 'respiro (ritmo)', ms, ritmo: true }); } }
       if (tPlano(cenas) < quer - 0.06) { const ms = trocar(cenas, 'ameaca'); if (ms) metodos.push({ nome: 'pressão (ritmo)', ms, ritmo: true }); }
     }
+    // v4.78 · P07-C-02: depois de um clímax, o diretor pede descompressão — a cena mais tensa que não é a central vira
+    // sequela (reação e reflexão: uma cena interior), e o método vale como uma demanda
+    const ultDec = CTL.decisoes.length ? CTL.decisoes[CTL.decisoes.length - 1] : null;
+    if (!ritmoAntigo && ultDec && ultDec.cap === cap && ultDec.modo === 'descompressao') {
+      let ms = [...cenas];
+      if (!ms.some((x) => SEQUELA.has(x))) { let im = -1; ms.forEach((x, j) => { if (x !== central && (im < 0 || t(x) > t(ms[im]))) im = j; }); if (im >= 0) ms[im] = 'interior'; }
+      metodos.push({ nome: 'descompressão', ms, descompressao: true });
+    }
     let melhor = null; const avaliados = [];
     for (const m of metodos) {
       const r = buscarOrdem(m.ms, { central, rnd, cap1: cap === 1, largura });
-      // demanda atendida vale ponto (o plano serve ao estado); respiro só vale se o ritmo pede
-      const bonus = (m.demanda ? 2 * [].concat(m.demanda).length : 0) + (m.nome === 'respiro' ? 1.5 : 0) + (quer != null ? -forcaRitmo * Math.abs(tPlano(r.melhor.seq) - quer) : 0);
+      // descompressão: o capítulo abre pela reação (sequela) ao clímax — uma cena interior ou de pausa vai para a frente
+      if (m.descompressao && !SEQUELA_ABRE.has(r.melhor.seq[0])) { const seq = [...r.melhor.seq]; const i = seq.findIndex((x) => SEQUELA_ABRE.has(x)); if (i > 0) { seq.unshift(...seq.splice(i, 1)); r.melhor = { seq, ...pontuarSequencia(seq, { central, n: seq.length, cap1: cap === 1 }) }; } }
+      // demanda atendida vale ponto (o plano serve ao estado); respiro só vale se o ritmo pede; a descompressão pedida vale como demanda
+      const bonus = (m.demanda ? 2 * [].concat(m.demanda).length : 0) + (m.descompressao ? 2 : 0) + (m.nome === 'respiro' ? 1.5 : 0) + (quer != null ? -forcaRitmo * Math.abs(tPlano(r.melhor.seq) - quer) : 0);
       const s = +(r.melhor.s + bonus).toFixed(3);
       avaliados.push({ metodo: m.nome, seq: r.melhor.seq, s, motivos: r.melhor.motivos, examinados: r.examinados });
       if (!melhor || s > melhor.s) melhor = { ...m, seq: r.melhor.seq, s, r };

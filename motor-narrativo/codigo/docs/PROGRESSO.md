@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-18 · v4.78.0 · Especificação mestra v6, incremento 78 (respirar depois do clímax)
+
+Depois de um grande momento da história, um bom livro dá ao leitor um respiro: o capítulo seguinte começa com a personagem digerindo o que aconteceu, antes do próximo problema. Agora o motor faz isso. Depois de um clímax, o capítulo seguinte abre com uma cena de reação ou de pausa, e a tensão do começo desse capítulo caiu pela metade. Ele também passou a perceber quando a história fica intensa demais por muito tempo, e alivia. Tentei ainda proibir a repetição do mesmo tipo de capítulo, mas isso afastava a história do que era mais urgente, então essa parte ficou desligada. As notas de qualidade do texto ficaram iguais dentro da margem de erro.
+
 ## 2026-12-18 · v4.77.0 · Especificação mestra v6, incremento 77 (o diretor passa a corrigir o rumo)
 
 Pela primeira vez o diretor usa o que mede para decidir. Antes de cada capítulo, ele olha quanta tensão a linha da história pede naquele momento e quanta os últimos capítulos de fato entregaram, e escolhe o tipo de capítulo seguinte para corrigir a diferença. Ele faz isso com calma: não muda de ideia a cada capítulo, corrige aos poucos e manda descansar quando a história fica tensa demais por muito tempo. Também aprende com o próprio livro quanta tensão cada tipo de capítulo costuma render. Na comparação com a versão anterior, a tensão ficou mais perto do que cada momento pedia, os capítulos ficaram mais relevantes para a história, e nenhuma nota de qualidade piorou.
