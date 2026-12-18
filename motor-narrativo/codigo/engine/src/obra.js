@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.70.0';
+export const VERSAO_CHECKPOINT = '4.71.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -84,6 +84,7 @@ import { criarAfeto, EMOCOES, POSITIVAS as POS_EMO, NEGATIVAS as NEG_EMO } from 
 import { criarMotivos } from './motivos.js';
 import { criarObstaculos } from './obstaculos.js';
 import { criarSaga } from './saga.js';
+import { criarArcos } from './arcos-narrativos.js';
 import { CATALOGOS } from './catalogos/index.js';
 // K1: palavras de emoção que não podem aparecer em frase comum se o humor do protagonista for o oposto
 const POS_RX = /(^|[^\p{L}])(sorri\p{L}*|riu|ria|riam|rindo|risada\p{L}*|alegr\p{L}*|feliz\p{L}*|content\p{L}*|aliviad\p{L}*|achou graça|quase riu|satisfeit\p{L}*|animad\p{L}*)(?![\p{L}])/iu;
@@ -475,6 +476,7 @@ export function* gerarObra(opcoes = {}) {
   const saberes = {}; // K3: quem sabe de cada fato (o protagonista sabe tudo o que viveu)
   let barradosK3 = 0;
   const SG = criarSaga({ P, E, AF, MOT, OB, rnd: rndDe('saga'), esc: (l, k) => (DEC ? escolherD(l, 'sg:' + k, rndDe('saga')) : escolher(l, k)), nCap, opcoes });
+  const ARC = criarArcos({ nomeDe: (x) => P[x]?.nome ?? x }); // v4.71 · P07-A-01: arcos simultâneos com identidade e estado, lidos dos objetivos
   // v4.52 · P15-C-04: no modo decisaoSeparada, cada chamada ao enredo, à saga e ao afeto sorteia de uma semente própria —
   // (obra, subsistema, método, capítulo, cena, n-ésima chamada desse método na cena) —, então o que a prosa chamou antes
   // não desloca os sorteios das decisões
@@ -730,7 +732,7 @@ export function* gerarObra(opcoes = {}) {
     objLidos: [() => objLidos, (x) => { objLidos = x; }], sitRef: [() => sitRef, (x) => { sitRef = x; }], capAtual: [() => capAtual, (x) => { capAtual = x; }],
     barradosK3: [() => barradosK3, (x) => { barradosK3 = x; }], local: [() => local, (x) => { local = x; }], arquivadosAte: [() => arquivadosAte, (x) => { arquivadosAte = x; }], compactadosAte: [() => compactadosAte, (x) => { compactadosAte = x; }],
     ...Object.fromEntries(Object.entries(RNGS).map(([k, r]) => ['rng:' + k, escalarRng(r)])) });
-  const SISTEMAS = { NUC, MEM, AG, NI, GC, CAS, E, AF, MOT, OB, SG, DISC, DLG, DIV, FOC, G, MW, REL, RD, MT, ...(APR ? { APR } : {}), ...(FRIO ? { FRIO } : {}), OBRA: ESTADO_OBRA };
+  const SISTEMAS = { NUC, MEM, AG, NI, GC, CAS, E, AF, MOT, OB, SG, ARC, DISC, DLG, DIV, FOC, G, MW, REL, RD, MT, ...(APR ? { APR } : {}), ...(FRIO ? { FRIO } : {}), OBRA: ESTADO_OBRA };
   const CKA = Math.max(0, Math.floor(Number(opcoes.checkpointACada) || 0));
   const CTRL = opcoes.controle || null; // v4.3: { checkpoint, parar } — pedido do chamador (ex.: botão parar do site)
   const CKP = !(CKA || opcoes.retomar || CTRL) ? null : criarCheckpointer({ sistemas: SISTEMAS, estaticos: dadosDoMotor(), classes: { Objetivos }, versao: VERSAO_CHECKPOINT, referencias: { classe: resolverClasse }, fabricas: { ...FAB, ...E.FABRICAS, ...SG.FABRICAS, ...AG.FABRICAS, ...NI.FABRICAS } });
@@ -1697,7 +1699,7 @@ export function* gerarObra(opcoes = {}) {
     if (!EXP.usoMoldeEterno && (c + 1) % (EXP.geracaoMolde ?? GERACAO_MOLDE) === 0) { usoMoldeVelho.clear(); for (const [k, v] of usoMolde) usoMoldeVelho.set(k, v); usoMolde.clear(); }
     const necessidade = +(['B2', 'B', 'M'].reduce((a0, x) => a0 + (P.G.rel[x]?.confianca || 0), 0) / 3).toFixed(2);
     capitulos.push({ ...(EXP.eventoAntes ? { elipticos, coberturaPorCena: coberturaDeEventos({ frases, elipticos }) } : {}), ...(DEC ? { roteiro: roteiroLog } : {}), necessidade, arco: pc.arco || null, numero: c + 1, titulo, plano: pc.cenas, central: pc.central, propp: [...new Set(pc.cenas.map((t) => PROPP[t]).filter(Boolean))], frases, palavras, texto });
-    sincObjetivos(E.O); MEM.consolidar(c + 1); // Fase 3: consolidação estruturada do capítulo (índice para os eventos)
+    sincObjetivos(E.O); ARC.observar(c + 1, E.O, { focoId: (pc.saga ? SG.arco?.gId : E.foco(pc.arco)?.id) ?? null }); MEM.consolidar(c + 1); // Fase 3: consolidação estruturada do capítulo (índice para os eventos)
     { // Fase 5: ritmo medido, promessas no registro de preparações, estado do leitor, revisão das janelas
       const cc = capitulos[capitulos.length - 1];
       NI.medir(cc, { eventos: NUC.eventosDoCapitulo(c + 1), questoesAbertas: RD.questoes.filter((q) => !q.desfecho).length, questoesFechadas: RD.questoes.filter((q) => q.fechou === c + 1).length, novos: frases.filter((f) => f.tipo === 'exposicao').length });
@@ -1801,7 +1803,7 @@ export function* gerarObra(opcoes = {}) {
   const multiverso = VIAJ ? { viajante: VIAJ.identidade.nome, origem: VIAJ.origem.nome, destino: U.nome, relatorio: VIAJ.relatorio } : null;
   const canone = { ...avaliarCanone(U.eventosCanonicos, capitulos, { nivel: NIVEL_CANONE }), inseridosNoPlano: CANONE_PLANO.inseridos };
   for (const x of capitulos) if (x.frioCap) { Object.assign(x, FRIO.ler('cap', x.numero)); delete x.frioCap; } // v4.12: o resumo final volta inteiro
-  const saida = { universo: U.nome, universoId: U.id, versaoPacote: U.versao, multiverso, canone, aprendizado, criatividade, observabilidade, nucleo, memoria, agentes, narrativa, linguagem, critica, rede, metas, capitulos, registro, estado, objetivos, afeto, mundo, narrador, arco, continuidade, personagens: aliases, palavras: capitulos.reduce((s, c) => s + c.palavras, 0) };
+  const saida = { universo: U.nome, universoId: U.id, versaoPacote: U.versao, multiverso, canone, aprendizado, criatividade, observabilidade, nucleo, memoria, agentes, narrativa, arcosNarrativos: ARC.exportar(), linguagem, critica, rede, metas, capitulos, registro, estado, objetivos, afeto, mundo, narrador, arco, continuidade, personagens: aliases, palavras: capitulos.reduce((s, c) => s + c.palavras, 0) };
   Object.defineProperty(saida, 'nucleoAPI', { value: NUC, enumerable: false });
   // v4.27 · P06-C-02: as sete perguntas de um acontecimento (por quê, quem, condições, objetivo, mudança, efeitos, consequências)
   Object.defineProperty(saida, 'perguntar', { value: (id) => GC.perguntas(id, { cascata: CAS }), enumerable: false });

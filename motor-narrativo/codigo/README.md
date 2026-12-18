@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.71 · Arcos simultâneos com identidade e estado (especificação mestra v6, incremento 71)
+
+- Registro de arcos (`engine/src/arcos-narrativos.js`): cada objetivo médio ou longo vira um arco com id, tipo (pessoal, relacional, investigativo, político, ação, progressão, ameaça), escala (subarco, arco, volume), estado, fase e histórico com causa. Em 40 capítulos, até 8 arcos e 7 tipos ao mesmo tempo. Vai no checkpoint. Saída: `obra.arcosNarrativos`. Texto inalterado.
+
 ## v4.70 · Geração retomável em lotes (especificação mestra v6, incremento 70)
 
 - `gerarLote(opcoes, { salvo, tamanho, armazenamento, frio })`: cada lote é uma sessão independente que devolve o salvo do próximo. 10 lotes de 1.000 em processos separados = obra contínua (`tools/escala-lotes.mjs`). A restauração do checkpoint internaliza strings curtas (sessão retomada mais rápida).

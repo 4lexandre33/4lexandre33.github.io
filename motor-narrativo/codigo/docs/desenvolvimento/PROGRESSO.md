@@ -2,6 +2,26 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 71 · 2026-12-17 · v4.71.0 · P07-A-01 (arcos de vários tipos e escalas simultâneos)
+
+- **O que foi feito:** registro de arcos narrativos (`engine/src/arcos-narrativos.js`), ligado ao caminho principal de geração. Ao fim de cada capítulo, ele lê os objetivos médios e longos (de qualquer dono) e mantém um arco para cada um:
+  - **identidade:** `arco:<id do objetivo>`, estável entre sessões, com o arco pai quando o objetivo tem pai (o livro da saga é pai dos arcos do livro);
+  - **tipo:** pessoal, relacional, investigativo, político, ação, progressão ou ameaça, tirado do que o objetivo diz (`tipoDeArco`: tipo do objetivo, pistas no texto, desejo de origem). Não usa chaves do piloto, por isso vale para qualquer universo;
+  - **escala:** subarco, arco ou volume (escala do objetivo e se ele tem filhos);
+  - **estado:** ativo, adormecido (suspenso ou sem avanço por 8 capítulos), retomado, ou um dos finais (resolvido, frustrado, abandonado, impossível, substituído);
+  - **fase:** estabelecimento → desenvolvimento (primeiro avanço) → complicação (primeira falha) → resolução (final);
+  - **histórico:** cada mudança de estado ou fase, com capítulo e causa;
+  - **simultaneidade por capítulo:** média, máximo, número de tipos ao mesmo tempo, capítulos com cada tipo, primeiro capítulo com pessoal, relacional, investigativo e político juntos.
+- **Medido** (40 capítulos, semente `arc`):
+  - jujutsu: 14 arcos, até 8 ao mesmo tempo (média 5,5), os 7 tipos juntos; pessoal, relacional, investigativo e político ativos juntos desde o capítulo 7;
+  - ilhas-de-sal: 15 arcos, mesmo padrão;
+  - saga a partir do capítulo 12: 1 volume (o livro) com 5 arcos filhos.
+- **Retomada:** o registro entra no checkpoint. Retomar no capítulo 15 ou 20 dá o mesmo registro da geração contínua.
+- **Teste:** `tests/narratologia/arcos.test.js` (3 testes: simultaneidade, tipos, escalas, identidade e estado; retomada; classificação de tipo com frases fora do piloto).
+- **Texto:** inalterado (hash `3686ada4…`). O registro só observa, então A/B não se aplica. A próxima subtarefa da P07-A (arcos que pesam no plano do capítulo) muda o texto e terá A/B.
+- **Defeito achado e registrado (BUG-037):** no universo ilhas-de-sal, os objetivos do caminho principal ainda saem com texto do piloto ("herdeiro dos Gojo", "dominar o Infinito", "ancião Kiyoshi"). Está como teste que falha de propósito em `tests/adversariais/defeitos-v4.test.js`. Por isso a P13-A ("Eliminar dependência do piloto") voltou de concluída para implementada. O grafo foi para 417 tarefas e 206 requisitos, com 58,3% dos requisitos atendidos.
+- **Limite:** o registro vem dos objetivos que a simulação já cria. Um tipo de arco que nenhum objetivo representa não aparece. Os arcos dos coadjuvantes só existem quando eles têm objetivo próprio.
+
 ## Reavaliação · 2026-12-17 · fase P18 (agência motivacional unificada)
 
 - **Pedido do autor:** narrador, personagens, criaturas e grupos como agentes que escolhem. Toda ação com motivo, motivos com motivos em camadas, objetivos duráveis ou mutáveis, critérios como custo-benefício, acordos e negociações, teoria da mente o mais evoluída possível, centenas de atributos comportamentais, e um livro completo a partir de JSON, pronto para revisão com IA.

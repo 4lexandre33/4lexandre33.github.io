@@ -1,11 +1,11 @@
 {
- "gerado": "2026-12-18T00:24:01.260Z",
+ "gerado": "2026-12-18T01:13:29.996Z",
  "totais": {
-  "modulos": 106,
-  "linhas": 22734,
-  "kb": 1980,
-  "obraKB": 258.8,
-  "naGeracao": 58,
+  "modulos": 107,
+  "linhas": 22841,
+  "kb": 1989,
+  "obraKB": 259.1,
+  "naGeracao": 59,
   "foraDaGeracao": [
    "analiseobra.js",
    "armazenamento.js",
@@ -143,6 +143,22 @@
    ],
    "responsabilidade": "Motor narrativo — v4.0 · Aprendizado por feedback (Fase 8, seção 52).",
    "mencoesTeste": 8,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "arcos-narrativos.js": {
+   "linhas": 104,
+   "kb": 9.1,
+   "exportacoes": 5,
+   "imports": [
+    "serializacao.js"
+   ],
+   "importadoPor": [
+    "index.js",
+    "obra.js"
+   ],
+   "responsabilidade": "Motor narrativo — v4.71 · P07-A-01: arcos narrativos simultâneos, de vários tipos e escalas (seções 62 e 63).",
+   "mencoesTeste": 0,
    "naGeracao": true,
    "exposto": true
   },
@@ -941,8 +957,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 806,
-   "kb": 46,
+   "linhas": 807,
+   "kb": 46.1,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1059,7 +1075,8 @@
     "espaco-tempo.js",
     "correspondencia.js",
     "retorica.js",
-    "lotes.js"
+    "lotes.js",
+    "arcos-narrativos.js"
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
@@ -1417,8 +1434,8 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 1853,
-   "kb": 258.8,
+   "linhas": 1855,
+   "kb": 259.1,
    "exportacoes": 6,
    "imports": [
     "escritor.js",
@@ -1470,6 +1487,7 @@
     "motivos.js",
     "obstaculos.js",
     "saga.js",
+    "arcos-narrativos.js",
     "catalogos/index.js"
    ],
    "importadoPor": [
@@ -1909,6 +1927,7 @@
     "afeto.js",
     "agentes.js",
     "aprendizado.js",
+    "arcos-narrativos.js",
     "causal.js",
     "dialogo.js",
     "discurso.js",

@@ -206,7 +206,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | P12-B | Operadores criativos | superficial | pendente |
 | P12-C | Conceitos novos integrados à ontologia | parcial | pendente |
 | P12-D | Probabilidades adaptativas (softmax estável) | inexistente | pendente |
-| P13-A | Eliminar dependência do piloto | incorreto | concluida |
+| P13-A | Eliminar dependência do piloto | incorreto | implementada |
 | P13-B | Pacotes independentes e composição | parcial | pendente |
 | P13-C | Importação de premissas | inexistente | pendente |
 | P13-D | Multiverso completo (inventário e objetivos influenciam) | parcial | pendente |

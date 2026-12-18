@@ -1697,6 +1697,15 @@
    "obrigatorio": true
   },
   {
+   "id": "REQ-BUG-037",
+   "origem": "seção 14",
+   "titulo": "Texto de objetivos do piloto em outros universos",
+   "tarefas": [
+    "P01-BUG-037"
+   ],
+   "obrigatorio": true
+  },
+  {
    "id": "REQ-INV-01",
    "origem": "seção 127",
    "titulo": "Evento rejeitado não modifica o estado confirmado",

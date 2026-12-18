@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-18T00:41:42.608Z",
+ "gerado": "2026-12-18T00:54:31.328Z",
  "estados": [
   "pendente",
   "pronta",
@@ -4168,7 +4168,7 @@
    "estimativaComplexidade": 2
   },
   {
-   "estado": "concluida",
+   "estado": "implementada",
    "evidencias": [
     {
      "tipo": "teste",
@@ -4186,6 +4186,7 @@
     "P03-G",
     "P06-A",
     "P01-BUG-024",
+    "P01-BUG-037",
     "P13-A-01",
     "P13-A-02"
    ],
@@ -4198,11 +4199,13 @@
    ],
    "subtarefas": [
     "P01-BUG-024",
+    "P01-BUG-037",
     "P13-A-01",
     "P13-A-02"
    ],
    "notas": [
-    "v4.46: BUG-024, P13-A-01 e P13-A-02 concluídas — universo sem o piloto (enredo genérico, elenco livre) e núcleo sem os nomes canônicos do piloto."
+    "v4.46: BUG-024, P13-A-01 e P13-A-02 concluídas — universo sem o piloto (enredo genérico, elenco livre) e núcleo sem os nomes canônicos do piloto.",
+    "2026-12-17 (v4.71): reaberta. O registro de arcos mostrou objetivos com texto do piloto no universo ilhas-de-sal (herdeiro dos Gojo, dominar o Infinito, ancião Kiyoshi). Volta a concluída quando o BUG-037 for corrigido."
    ],
    "prioridade": "P1",
    "invariantes": [],
@@ -4213,6 +4216,7 @@
    ],
    "testesObrigatorios": [
     "tests/adversariais/defeitos-v4.test.js › BUG-024",
+    "tests/adversariais/defeitos-v4.test.js › BUG-037",
     "tests/integracao/sem-piloto.test.js › elenco livre (sem papéis G/M/B/A obrigatórios)",
     "tests/integracao/sem-piloto.test.js › enredo genérico sem nomes do piloto no núcleo"
    ],
@@ -4221,7 +4225,7 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 11
+   "estimativaComplexidade": 13
   },
   {
    "estado": "pendente",
@@ -7570,6 +7574,38 @@
    "invariantes": [],
    "criteriosAceitacao": [
     "o teste adversarial de BUG-036 deixa de ser it.fails e passa",
+    "A/B não piora quando o texto muda"
+   ],
+   "riscos": [],
+   "migracao": null,
+   "rollback": "reverter o commit",
+   "estimativaComplexidade": 3
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P01-BUG-037",
+   "fase": "P01",
+   "titulo": "Corrigir BUG-037: Texto de objetivos do piloto em outros universos",
+   "categoria": "defeito",
+   "tipo": "correcao",
+   "dependencias": [
+    "P00-D"
+   ],
+   "pai": "P13-A",
+   "requisitos": [
+    "REQ-BUG-037"
+   ],
+   "testesObrigatorios": [
+    "tests/adversariais/defeitos-v4.test.js › BUG-037"
+   ],
+   "arquivosAfetados": [],
+   "prioridade": "P0",
+   "descricao": "Corrigir BUG-037: Texto de objetivos do piloto em outros universos",
+   "subtarefas": [],
+   "invariantes": [],
+   "criteriosAceitacao": [
+    "o teste adversarial de BUG-037 deixa de ser it.fails e passa",
     "A/B não piora quando o texto muda"
    ],
    "riscos": [],
@@ -13704,8 +13740,19 @@
    ]
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/narratologia/arcos.test.js › arcos de vários tipos e escalas simultâneos",
+     "data": "2026-12-18"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/narratologia/arcos.test.js › o registro de arcos sobrevive à retomada e não muda o texto",
+     "data": "2026-12-18"
+    }
+   ],
    "id": "P07-A-01",
    "fase": "P07",
    "titulo": "arcos de vários tipos e escalas simultâneos",

@@ -497,6 +497,7 @@ var MotorNarrativo = (() => {
     FAMILIAS_ACAO: () => FAMILIAS3,
     FAMILIAS_EMOCAO: () => FAMILIAS,
     FAMILIAS_HABILIDADE: () => FAMILIAS_HABILIDADE,
+    FASES_ARCO: () => FASES_ARCO,
     FORMAS: () => FORMAS2,
     FORMATO_APRENDIZADO: () => FORMATO_APRENDIZADO,
     FORMATO_CHECKPOINT: () => FORMATO_CHECKPOINT,
@@ -520,6 +521,7 @@ var MotorNarrativo = (() => {
     MOMENTOS: () => MOMENTOS,
     NATUREZA: () => NATUREZA,
     NECESSIDADES: () => NECESSIDADES,
+    NIVEIS_ARCO: () => NIVEIS_ARCO,
     NIVEIS_HABILIDADE: () => NIVEIS_HABILIDADE,
     NIVEIS_HTN: () => NIVEIS_HTN,
     NOMES_DIMENSAO: () => NOMES_DIMENSAO,
@@ -572,6 +574,7 @@ var MotorNarrativo = (() => {
     TEMPOS_VERBAIS: () => TEMPOS_VERBAIS,
     TENSAO_ARCO: () => TENSAO_ARCO,
     TENSAO_CENA: () => TENSAO_CENA,
+    TIPOS_ARCO: () => TIPOS_ARCO,
     TIPOS_CRENCA: () => TIPOS_CRENCA,
     TIPOS_DE_PAPEL: () => TIPOS_DE_PAPEL,
     TIPOS_EVENTO: () => TIPOS_EVENTO,
@@ -693,6 +696,7 @@ var MotorNarrativo = (() => {
     criarAfeto: () => criarAfeto,
     criarAgentes: () => criarAgentes,
     criarAplicador: () => criarAplicador,
+    criarArcos: () => criarArcos,
     criarCacheLRU: () => criarCacheLRU,
     criarCalendario: () => criarCalendario,
     criarCascata: () => criarCascata,
@@ -919,6 +923,7 @@ var MotorNarrativo = (() => {
     tempoEPessoa: () => tempoEPessoa,
     termosDoUniverso: () => termosDoUniverso,
     tipoAceita: () => tipoAceita,
+    tipoDeArco: () => tipoDeArco,
     tipoDePergunta: () => tipoDePergunta,
     tiposDe: () => tiposDe,
     topK: () => topK,
@@ -3710,7 +3715,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.70.0";
+  var VERSAO = "4.71.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -23843,8 +23848,104 @@ ${corpo.join("\n\n")}`;
   var AUC = { "embaralhar": { "causal": 0.5, "continuidade": 0.5, "personagens": 0.531, "naturalidade": 0, "coesao": 1, "dialogos": 1, "relevancia": 0.5, "emocional": 0.5, "diversidade": 0.063, "total": 0.688, "antigo": 0, "totalCalibrado": 0.875 }, "concordancia": { "causal": 0.5, "continuidade": 0.5, "personagens": 0.5, "naturalidade": 1, "coesao": 0.5, "dialogos": 0.406, "relevancia": 0.5, "emocional": 0.5, "diversidade": 0.063, "total": 1, "antigo": 0.094, "totalCalibrado": 1 }, "duplicar": { "causal": 0.375, "continuidade": 0.5, "personagens": 0.5, "naturalidade": 1, "coesao": 1, "dialogos": 0.063, "relevancia": 0.844, "emocional": 0.375, "diversidade": 1, "total": 1, "antigo": 1, "totalCalibrado": 1 }, "semResposta": { "causal": 0.5, "continuidade": 0.5, "personagens": 0.563, "naturalidade": 0.75, "coesao": 0.875, "dialogos": 0.969, "relevancia": 0.875, "emocional": 0, "diversidade": 0.719, "total": 0.906, "antigo": 0.594, "totalCalibrado": 1 }, "inchar": { "causal": 0.375, "continuidade": 0.5, "personagens": 0.5, "naturalidade": 1, "coesao": 0.063, "dialogos": 0, "relevancia": 0.938, "emocional": 1, "diversidade": 1, "total": 1, "antigo": 1, "totalCalibrado": 1 }, "vocabularioRaro": { "causal": 0.5, "continuidade": 0.5, "personagens": 0.5, "naturalidade": 0.438, "coesao": 0.5, "dialogos": 0.406, "relevancia": 0.5, "emocional": 0.5, "diversidade": 0.875, "total": 0.469, "antigo": 0, "totalCalibrado": 0.813 } };
   var VALIDACAO = { "embaralhar": { "total": 0.875, "antigo": 0 }, "concordancia": { "total": 1, "antigo": 0 }, "duplicar": { "total": 1, "antigo": 1 }, "semResposta": { "total": 1, "antigo": 0.833 }, "inchar": { "total": 1, "antigo": 1 }, "vocabularioRaro": { "total": 0.792, "antigo": 0 } };
 
+  // engine/src/arcos-narrativos.js
+  var TIPOS_ARCO = ["pessoal", "relacional", "investigativo", "politico", "acao", "progressao", "ameaca"];
+  var NIVEIS_ARCO = ["subarco", "arco", "volume"];
+  var FASES_ARCO = ["estabelecimento", "desenvolvimento", "complicacao", "resolucao"];
+  var PISTAS_TIPO = [
+    ["investigativo", /\b(descobrir|investigar|desvendar|entender (?:quem|o que|por que|como)|achar (?:quem|o culpado)|saber (?:quem|a verdade)|revelar|solucionar|rastrear|encontrar (?:a|o|os|as) [^,]*?(?:secret|escondid|perdid|desaparecid|entrada|passagem|paradeiro))/],
+    ["politico", /\b(conselho|cl[ãa]|trono|reino|poder sobre|governar|liderar|derrubar|expor|eleger|alian[çc]a pol[ií]tica|controlar o|tomar o controle|herdeiro e, com ele)\b/],
+    ["relacional", /\b(confian[çc]a de|conquistar|reconciliar|aproximar|perdoar (?:a|o)\b|trazer .+ para o lado|para o lado (?:dele|dela)|amizade|casar|reatar|ganhar o respeito)\b/],
+    ["progressao", /\b(dominar|treinar|aprender (?!a confiar|a perdoar|a aceitar)|aperfei[çc]oar|ficar mais forte|despertar|t[ée]cnica)\b/],
+    ["pessoal", /\b(aprender a (?:confiar|perdoar|aceitar|amar)|superar|aceitar|perdoar a si|encontrar (?:o|um) (?:sentido|lugar)|ser livre|mudar de vida)\b/],
+    ["acao", /\b(sobreviver|proteger|deter|vencer|conter|limpar|derrotar|salvar|resgatar|fugir|defender|acabar com|impedir|matar)\b/]
+  ];
+  var DESEJO_TIPO = { curiosidade: "investigativo", poder: "politico", status: "politico", ordem: "politico", familia: "relacional", romance: "relacional", aceitacao: "relacional", contato: "relacional", honra: "pessoal", idealismo: "pessoal", independencia: "pessoal", tranquilidade: "pessoal", vinganca: "acao", atividade: "acao", poupanca: "progressao", alimentacao: "acao" };
+  function tipoDeArco(g) {
+    if (!g) return "pessoal";
+    if (g.tipo === "ameaca") return "ameaca";
+    const d = String(g.descricao || "").toLowerCase();
+    if (g.tipo === "necessidade") return /\b(descobrir|saber)\b/.test(d) ? "investigativo" : "pessoal";
+    for (const [t2, re] of PISTAS_TIPO) if (re.test(d)) return t2;
+    return DESEJO_TIPO[g.desejo] || "pessoal";
+  }
+  var FINAIS4 = { concluido: "resolvido", cumpridoPorOutro: "resolvido", frustrado: "frustrado", abandonado: "abandonado", impossivel: "impossivel", substituido: "substituido", alterado: "substituido" };
+  function criarArcos({ nomeDe = (x) => x, limiteAdormecido = 8 } = {}) {
+    const arcos = /* @__PURE__ */ new Map();
+    const abertos = /* @__PURE__ */ new Set();
+    const CO = { capitulos: 0, maxSimultaneos: 0, maxTiposSimultaneos: 0, somaSimultaneos: 0, coocorrencia: {}, primeiroComTodos: null, ultimos: [] };
+    const mudar = (a, campo, para, cap6, causa) => {
+      if (a[campo] === para) return;
+      (a.historico || (a.historico = [])).push({ cap: cap6, campo, de: a[campo], para, causa });
+      a[campo] = para;
+    };
+    function observar(cap6, O3, { focoId = null } = {}) {
+      const temFilho = /* @__PURE__ */ new Set();
+      for (const g of O3.lista) if (g.escala !== "curto" && g.pai) temFilho.add(g.pai);
+      for (const g of O3.lista) {
+        if (g.escala === "curto") continue;
+        let a = arcos.get(g.id);
+        if (!a) {
+          if (FINAIS4[g.estado] && arcos.size && (g.atualizadoEm ?? g.criadoEm) < cap6 - 1) continue;
+          a = { id: "arco:" + g.id, objetivo: g.id, tipo: tipoDeArco(g), nivel: null, titulo: g.descricao, dono: g.dono, pai: g.pai ? "arco:" + g.pai : null, abertoEm: g.criadoEm ?? cap6, ultimoAvanco: g.criadoEm ?? cap6, avancos: 0, estado: "ativo", fase: "estabelecimento", historico: [{ cap: g.criadoEm ?? cap6, campo: "estado", de: null, para: "ativo", causa: "objetivo assumido" }] };
+          arcos.set(g.id, a);
+          abertos.add(g.id);
+        }
+        if (!abertos.has(g.id)) continue;
+        a.nivel = temFilho.has(g.id) ? g.escala === "longo" ? "volume" : "arco" : g.escala === "longo" ? "arco" : "subarco";
+        const avancou = g.id === focoId || (g.tentativas || []).some((t2) => t2.cap === cap6) || g.atualizadoEm === cap6 && g.estado !== a.estadoObjetivo;
+        a.estadoObjetivo = g.estado;
+        if (avancou) {
+          a.ultimoAvanco = cap6;
+          a.avancos++;
+        }
+        if (FINAIS4[g.estado]) {
+          mudar(a, "fase", "resolucao", cap6, "desfecho do objetivo: " + g.estado);
+          mudar(a, "estado", FINAIS4[g.estado], cap6, "objetivo " + g.estado);
+          a.fechadoEm = cap6;
+          abertos.delete(g.id);
+          delete a.estadoObjetivo;
+          continue;
+        }
+        if (a.fase === "estabelecimento" && a.avancos > 0) mudar(a, "fase", "desenvolvimento", cap6, "primeiro avanço");
+        if ((g.falhas || 0) > 0 && a.fase === "desenvolvimento") mudar(a, "fase", "complicacao", cap6, "tentativa falhou");
+        if (g.estado === "suspenso") mudar(a, "estado", "adormecido", cap6, "objetivo suspenso");
+        else if (cap6 - a.ultimoAvanco >= limiteAdormecido) mudar(a, "estado", "adormecido", cap6, `sem avanço há ${cap6 - a.ultimoAvanco} capítulos`);
+        else if (a.estado === "adormecido") mudar(a, "estado", "ativo", cap6, avancou ? "retomado" : "objetivo retomado");
+      }
+      const ativos = [...abertos].map((id) => arcos.get(id)).filter((a) => a.estado === "ativo");
+      const tipos = [...new Set(ativos.map((a) => a.tipo))].sort();
+      CO.capitulos++;
+      CO.somaSimultaneos += ativos.length;
+      CO.maxSimultaneos = Math.max(CO.maxSimultaneos, ativos.length);
+      CO.maxTiposSimultaneos = Math.max(CO.maxTiposSimultaneos, tipos.length);
+      for (const t2 of tipos) CO.coocorrencia[t2] = (CO.coocorrencia[t2] || 0) + 1;
+      if (CO.primeiroComTodos == null && ["pessoal", "relacional", "investigativo", "politico"].every((t2) => tipos.includes(t2))) CO.primeiroComTodos = cap6;
+      CO.ultimos.push({ cap: cap6, ativos: ativos.length, tipos });
+      if (CO.ultimos.length > 12) CO.ultimos.shift();
+      return { cap: cap6, ativos: ativos.map((a) => a.id), tipos };
+    }
+    const vista = (a) => ({ id: a.id, tipo: a.tipo, nivel: a.nivel, titulo: a.titulo, dono: nomeDe(a.dono), pai: a.pai, estado: a.estado, fase: a.fase, abertoEm: a.abertoEm, fechadoEm: a.fechadoEm ?? null, avancos: a.avancos, ultimoAvanco: a.ultimoAvanco, historico: (a.historico || []).map((h) => ({ ...h })) });
+    function exportar() {
+      const L3 = [...arcos.values()];
+      return {
+        total: L3.length,
+        abertos: abertos.size,
+        porTipo: Object.fromEntries(TIPOS_ARCO.map((t2) => [t2, L3.filter((a) => a.tipo === t2).length])),
+        porNivel: Object.fromEntries(NIVEIS_ARCO.map((n) => [n, L3.filter((a) => a.nivel === n).length])),
+        porEstado: L3.reduce((o, a) => (o[a.estado] = (o[a.estado] || 0) + 1, o), {}),
+        simultaneidade: { capitulos: CO.capitulos, media: CO.capitulos ? +(CO.somaSimultaneos / CO.capitulos).toFixed(2) : 0, maximo: CO.maxSimultaneos, maxTipos: CO.maxTiposSimultaneos, capitulosComTipo: { ...CO.coocorrencia }, primeiroComPessoalRelacionalInvestigativoPolitico: CO.primeiroComTodos, ultimos: CO.ultimos.map((x) => ({ ...x, tipos: [...x.tipos] })) },
+        arcos: L3.map(vista)
+      };
+    }
+    return exporEstado({ observar, exportar, arco: (idObjetivo) => {
+      const a = arcos.get(idObjetivo);
+      return a ? vista(a) : null;
+    }, ativos: () => [...abertos].map((id) => arcos.get(id)).filter((a) => a.estado === "ativo").map(vista) }, { arcos, abertos, CO });
+  }
+
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.70.0";
+  var VERSAO_CHECKPOINT = "4.71.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v) => verboDoMundo(v.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v) => !verboDoMundo(v.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -24256,6 +24357,7 @@ estudar de perto||peq fixo
     const saberes = {};
     let barradosK3 = 0;
     const SG = criarSaga({ P: P4, E: E2, AF, MOT, OB, rnd: rndDe2("saga"), esc: (l, k) => DEC ? escolherD(l, "sg:" + k, rndDe2("saga")) : escolher2(l, k), nCap, opcoes });
+    const ARC = criarArcos({ nomeDe: (x) => P4[x]?.nome ?? x });
     let DEC_CENA = 0;
     const chamadasDec = /* @__PURE__ */ new Map();
     const envolverDecisao = (nome, obj) => {
@@ -24863,7 +24965,7 @@ estudar de perto||peq fixo
       }],
       ...Object.fromEntries(Object.entries(RNGS).map(([k, r]) => ["rng:" + k, escalarRng(r)]))
     });
-    const SISTEMAS = { NUC, MEM, AG: AG2, NI, GC, CAS, E: E2, AF, MOT, OB, SG, DISC, DLG, DIV, FOC, G: G2, MW, REL: REL2, RD, MT, ...APR ? { APR } : {}, ...FRIO ? { FRIO } : {}, OBRA: ESTADO_OBRA };
+    const SISTEMAS = { NUC, MEM, AG: AG2, NI, GC, CAS, E: E2, AF, MOT, OB, SG, ARC, DISC, DLG, DIV, FOC, G: G2, MW, REL: REL2, RD, MT, ...APR ? { APR } : {}, ...FRIO ? { FRIO } : {}, OBRA: ESTADO_OBRA };
     const CKA = Math.max(0, Math.floor(Number(opcoes.checkpointACada) || 0));
     const CTRL = opcoes.controle || null;
     const CKP = !(CKA || opcoes.retomar || CTRL) ? null : criarCheckpointer({ sistemas: SISTEMAS, estaticos: dadosDoMotor(), classes: { Objetivos }, versao: VERSAO_CHECKPOINT, referencias: { classe: resolver }, fabricas: { ...FAB, ...E2.FABRICAS, ...SG.FABRICAS, ...AG2.FABRICAS, ...NI.FABRICAS } });
@@ -27162,6 +27264,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       const necessidade = +(["B2", "B", "M"].reduce((a0, x) => a0 + (P4.G.rel[x]?.confianca || 0), 0) / 3).toFixed(2);
       capitulos.push({ ...EXP.eventoAntes ? { elipticos, coberturaPorCena: cobertura({ frases, elipticos }) } : {}, ...DEC ? { roteiro: roteiroLog } : {}, necessidade, arco: pc.arco || null, numero: c + 1, titulo, plano: pc.cenas, central: pc.central, propp: [...new Set(pc.cenas.map((t2) => PROPP[t2]).filter(Boolean))], frases, palavras: palavras5, texto });
       sincObjetivos(E2.O);
+      ARC.observar(c + 1, E2.O, { focoId: (pc.saga ? SG.arco?.gId : E2.foco(pc.arco)?.id) ?? null });
       MEM.consolidar(c + 1);
       {
         const cc = capitulos[capitulos.length - 1];
@@ -27350,7 +27453,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       Object.assign(x, FRIO.ler("cap", x.numero));
       delete x.frioCap;
     }
-    const saida = { universo: U.nome, universoId: U.id, versaoPacote: U.versao, multiverso, canone, aprendizado, criatividade, observabilidade, nucleo, memoria, agentes, narrativa, linguagem, critica, rede, metas, capitulos, registro, estado: estado2, objetivos, afeto, mundo: mundo2, narrador, arco, continuidade, personagens: aliases, palavras: capitulos.reduce((s, c) => s + c.palavras, 0) };
+    const saida = { universo: U.nome, universoId: U.id, versaoPacote: U.versao, multiverso, canone, aprendizado, criatividade, observabilidade, nucleo, memoria, agentes, narrativa, arcosNarrativos: ARC.exportar(), linguagem, critica, rede, metas, capitulos, registro, estado: estado2, objetivos, afeto, mundo: mundo2, narrador, arco, continuidade, personagens: aliases, palavras: capitulos.reduce((s, c) => s + c.palavras, 0) };
     Object.defineProperty(saida, "nucleoAPI", { value: NUC, enumerable: false });
     Object.defineProperty(saida, "perguntar", { value: (id) => GC.perguntas(id, { cascata: CAS }), enumerable: false });
     Object.defineProperty(saida, "grafoCausal", { value: GC, enumerable: false });

@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-17 · v4.71.0 · Especificação mestra v6, incremento 71 (arcos que correm ao mesmo tempo)
+
+Um livro de verdade tem várias linhas correndo juntas: o protagonista aprendendo a confiar, uma amizade nascendo, um mistério a resolver, uma disputa de poder. Agora o motor acompanha cada uma dessas linhas como um arco com nome, tipo, tamanho (subarco, arco ou livro inteiro) e situação: começando, avançando, complicada, parada ou resolvida, e por quê. Em 40 capítulos ele mantém até 8 arcos ao mesmo tempo, de 7 tipos diferentes, em dois universos distintos. Por enquanto o motor só observa e registra os arcos. O texto não mudou. O próximo passo é usar esses arcos para decidir o que cada capítulo deve fazer avançar.
+
 ## 2026-12-17 · v4.70.0 · Especificação mestra v6, incremento 70 (gerar em partes, parar e continuar depois)
 
 Agora dá para escrever uma obra longa em partes: gerar 1.000 capítulos, parar, fechar tudo e continuar em outro momento do ponto exato. Testamos 10.000 capítulos feitos em 10 partes, cada uma num processo novo, e o livro saiu idêntico ao feito de uma vez só, sem refazer nenhum capítulo. No caminho, achamos por que a continuação ficava lenta e corrigimos a causa principal. Ainda sobra uma pequena diferença de velocidade.

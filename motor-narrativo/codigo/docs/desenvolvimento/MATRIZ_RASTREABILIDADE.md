@@ -108,7 +108,7 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-105 | OPERADORES DE CRIATIVIDADE | P12-B | pendente | não | — |
 | REQ-SEC-106 | GERAÇÃO DE CONCEITOS NOVOS | P12-C | pendente | não | — |
 | REQ-SEC-107 | EXPLORAÇÃO PROBABILÍSTICA CONTROLADA | P12-D | pendente | não | — |
-| REQ-SEC-108 | ELIMINAÇÃO DA DEPENDÊNCIA DO PILOTO | P13-A | concluida | sim | tests/integracao/sem-piloto.test.js › enredo genérico sem nomes do piloto no núcleo |
+| REQ-SEC-108 | ELIMINAÇÃO DA DEPENDÊNCIA DO PILOTO | P13-A | implementada | não | tests/integracao/sem-piloto.test.js › enredo genérico sem nomes do piloto no núcleo |
 | REQ-SEC-109 | PACOTES INDEPENDENTES | P13-B | pendente | não | — |
 | REQ-SEC-110 | GERAÇÃO A PARTIR DE INFORMAÇÕES PRÉ-ESTABELECIDAS | P13-C | pendente | não | — |
 | REQ-SEC-111 | MULTIVERSO COMPLETO | P13-D, P16-G | pendente, pendente | não | — |
@@ -191,6 +191,7 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-BUG-034 | Avaliadores superficiais e mal calibrados | P01-BUG-034 | concluida | sim | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-034 avaliação com humanos na calibração |
 | REQ-BUG-035 | Gramática composicional com cobertura parcial | P01-BUG-035 | concluida | sim | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-035 maioria das ações sai da gramática composicional |
 | REQ-BUG-036 | Evento criado depois da frase | P01-BUG-036 | concluida | sim | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-036 maioria das frases nasce de um evento; tests/integracao/evento-antes-da-frase.test.js › o evento da cena é anterior às frases que o realizam (a cena foi planejada antes de ser escrita); tests/integracao/evento-antes-da-frase.test.js › quase toda frase aponta um evento do núcleo que existe |
+| REQ-BUG-037 | Texto de objetivos do piloto em outros universos | P01-BUG-037 | pendente | não | — |
 | REQ-INV-01 | Evento rejeitado não modifica o estado confirmado | P01-B, P16-A | concluida, concluida | sim | tests/adversariais/defeitos-v4.test.js › candidato recusado não deixa marca em nenhum subsistema auditado; tests/adversariais/defeitos-v4.test.js › BUG-003; tests/adversariais/defeitos-v4.test.js › BUG-004 |
 | REQ-INV-02 | Entidade possui identidade estável | P01-C, P16-A | concluida, concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-006; tests/adversariais/defeitos-v4.test.js › identidade na geração vem da instância do mundo; tests/propriedades/invariantes.test.js › 2 · entidade possui identidade estável |
 | REQ-INV-03 | Entidade destruída não reaparece sem causa | P01-D, P16-A | concluida, concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-007; tests/adversariais/defeitos-v4.test.js › recipiente carregado leva o conteúdo; tests/adversariais/defeitos-v4.test.js › emprestar muda a posse e preserva a propriedade |

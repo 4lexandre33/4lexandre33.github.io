@@ -2030,7 +2030,7 @@
    "P13-A"
   ],
   "estados": [
-   "concluida"
+   "implementada"
   ],
   "evidencias": [
    {
@@ -3354,6 +3354,17 @@
     "data": "2026-12-15"
    }
   ]
+ },
+ {
+  "requisito": "REQ-BUG-037",
+  "titulo": "Texto de objetivos do piloto em outros universos",
+  "tarefas": [
+   "P01-BUG-037"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
  },
  {
   "requisito": "REQ-INV-01",
