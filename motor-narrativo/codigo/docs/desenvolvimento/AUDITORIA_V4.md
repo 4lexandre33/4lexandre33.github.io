@@ -6,28 +6,28 @@ Gerada por `tools/desenvolvimento/inventario.mjs` e `gerar-relatorios.mjs`.
 
 | Indicador | Auditoria anterior | Agora |
 |---|---:|---:|
-| Módulos JavaScript | — | 105 |
-| Linhas dos módulos | 16.650 | 22.683 |
+| Módulos JavaScript | — | 106 |
+| Linhas dos módulos | 16.650 | 22.734 |
 | Tamanho de obra.js | 175 KB | 258.8 KB |
 | Módulos no caminho da geração (alcançáveis de obra.js) | — | 58 |
 
-Módulos fora do caminho da geração (usados pela análise de texto do site, pela API ou sem uso): analiseobra.js, armazenamento.js, avaliacao-humana.js, biblioteca.js, camadas.js, casar.js, catalogo.js, classes.js, combinacoes.js, conjugar.js, continuidade.js, contratos.js, correferencia.js, detectores/index.js, emocoes-multitemporais.js, emocoes.js, entidades.js, estrutura.js, eventos.js, fabula-discurso.js, fora-de-cena.js, frames.js, htn-niveis.js, index.js, inferencia.js, intencoes.js, ipocl.js, leitorseres.js, lexico-grande.js, lexico.js, memoria-contratos.js, memoria-leitor.js, observabilidade.js, personagens.js, planejador.js, preprocessar.js, psicologia.js, re.js, recuperacao-hibrida.js, registro.js, replanejamento.js, schema.js, segmentar.js, sentido.js, sugestoes.js, taxonomia3.js, teoria-mente.js.
+Módulos fora do caminho da geração (usados pela análise de texto do site, pela API ou sem uso): analiseobra.js, armazenamento.js, avaliacao-humana.js, biblioteca.js, camadas.js, casar.js, catalogo.js, classes.js, combinacoes.js, conjugar.js, continuidade.js, contratos.js, correferencia.js, detectores/index.js, emocoes-multitemporais.js, emocoes.js, entidades.js, estrutura.js, eventos.js, fabula-discurso.js, fora-de-cena.js, frames.js, htn-niveis.js, index.js, inferencia.js, intencoes.js, ipocl.js, leitorseres.js, lexico-grande.js, lexico.js, lotes.js, memoria-contratos.js, memoria-leitor.js, observabilidade.js, personagens.js, planejador.js, preprocessar.js, psicologia.js, re.js, recuperacao-hibrida.js, registro.js, replanejamento.js, schema.js, segmentar.js, sentido.js, sugestoes.js, taxonomia3.js, teoria-mente.js.
 
 ## Módulos
 
 | Módulo | Linhas | KB | Exportações | Importado por | Na geração | Responsabilidade declarada |
 |---|---:|---:|---:|---:|---|---|
-| obra.js | 1853 | 258.8 | 6 | 3 | sim | Motor narrativo — v1.6 · A obra: capítulos longos escritos pelo próprio algoritmo (sem IA na prosa). |
+| obra.js | 1853 | 258.8 | 6 | 4 | sim | Motor narrativo — v1.6 · A obra: capítulos longos escritos pelo próprio algoritmo (sem IA na prosa). |
 | camadas.js | 1519 | 105.4 | 12 | 2 | não | Norma C · reconhecimento das 5 camadas da narrativa. |
 | prosa.js | 951 | 67.1 | 30 | 8 | sim | Motor narrativo — v1.7 · Gramática de frase (prosa composicional). |
 | escritor.js | 818 | 60.9 | 18 | 3 | sim | Escritor determinístico: da ficha à história. |
-| index.js | 805 | 45.9 | 10 | 0 | não | T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional. |
+| index.js | 806 | 46 | 10 | 0 | não | T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional. |
 | lexico-grande.js | 675 | 35.5 | 27 | 11 | não | Léxico grande: mais de 300 mil verbetes do português com classe gramatical e categoria de sentido. |
 | mundo.js | 581 | 52.4 | 14 | 4 | sim | Motor narrativo — v2.1 · O mundo como banco de dados (Parte 25). |
 | agentes.js | 574 | 52 | 7 | 4 | sim | Fase 4 · agentes (seções 19–26 da especificação v4). |
 | nucleo.js | 515 | 64.6 | 16 | 8 | sim | Fase 2 da especificação v4 · núcleo semântico. |
 | eventos.js | 509 | 29.3 | 3 | 1 | não | E1–E9 · Acontecimentos (eventos) da história. |
-| memoria.js | 489 | 46.3 | 10 | 4 | sim | Fase 3 da especificação v4 · memória hierárquica, recuperação por relevância, consolidação, epistemologia e |
+| memoria.js | 489 | 46.3 | 10 | 5 | sim | Fase 3 da especificação v4 · memória hierárquica, recuperação por relevância, consolidação, epistemologia e |
 | biblioteca.js | 475 | 32.9 | 2 | 3 | não | L1–L9 · Biblioteca de palavras por função e subtipo. |
 | camadas-dados.js | 436 | 38.6 | 30 | 4 | sim | Norma C · tabelas das 5 camadas da narrativa. |
 | enredo.js | 375 | 37.4 | 2 | 4 | sim | Motor narrativo — v1.8 · Enredo por objetivos (esqueleto do piloto; termos canônicos em piloto.js). |
@@ -44,9 +44,9 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | detectores/index.js | 235 | 11.8 | 9 | 2 | não | T8–T15 · Os 8 detectores, um por função do narrador. |
 | morfologia.js | 231 | 18.8 | 13 | 10 | sim | Fase 6 · morfologia do português do Brasil (seção 36: verbos irregulares e particularidades do PB). |
 | causal.js | 229 | 25.1 | 5 | 3 | sim | Fase 5 · grafo causal e consequências em cascata (seções 30 e 31 da especificação v4). |
+| serializacao.js | 222 | 20.8 | 12 | 23 | sim | Motor narrativo — v4.3 · Serialização de grafos de estado (P02-D, BUG-030). |
 | combinacoes.js | 220 | 19.7 | 10 | 1 | não | Parte 29 · léxico combinatório: com quem cada palavra se combina. |
 | entidades.js | 219 | 10.5 | 1 | 1 | não | Reconhece o mundo da história: personagens (com e sem nome), criaturas, lugares, objetos, |
-| serializacao.js | 218 | 20.3 | 12 | 23 | sim | Motor narrativo — v4.3 · Serialização de grafos de estado (P02-D, BUG-030). |
 | criticas.js | 216 | 29.3 | 7 | 5 | sim | Fase 7 · os 24 críticos especializados (seção 48) e a separação entre restrição obrigatória e preferência (seção 49). |
 | frames.js | 206 | 24 | 13 | 1 | não | Motor narrativo — v4.38 · P09-A: frames semânticos (seção 83). |
 | rede.js | 195 | 14.7 | 2 | 3 | sim | Parte 28 · a rede: a camada 1 (operações narrativas) dentro do gerador. |
@@ -110,6 +110,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | leitorseres.js | 57 | 4.9 | 1 | 1 | não | Motor narrativo — v2.2 · Leitor de comportamentos (Parte 26): confere num texto qualquer se cada coisa faz o que a |
 | ipocl.js | 56 | 4.3 | 4 | 1 | não | Motor narrativo — v4.40 · P06-B: intenção do autor × intenção do personagem (princípios do IPOCL, Riedl & Young). |
 | observabilidade.js | 49 | 5.7 | 1 | 1 | não | Motor narrativo — v4.0 · Rastreio de uma frase (Fase 8, seção 70). |
+| lotes.js | 46 | 3.4 | 0 | 1 | não | Gera o próximo lote de uma obra. |
 | limites.js | 44 | 3.3 | 3 | 2 | sim | Motor narrativo — v4.0 · Controle de explosão combinatória e de orçamento (Fase 8, seções 67 e 68). |
 | focalizacao.js | 41 | 3.6 | 1 | 3 | sim | Fase 6 · ponto de vista de verdade (seção 45): o focalizador decide o que pode ser narrado, e o pensamento do |
 | correspondencia.js | 39 | 2.4 | 3 | 3 | sim | Motor narrativo — v4.26 · P03-G-03 · correspondência entre texto e eventos. |
@@ -144,7 +145,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | P02-D | Checkpoints reais com estado e RNG | superficial | concluida |
 | P02-E | Paginação e salvamento de obras paginadas | incorreto | concluida |
 | P02-F | Recuperação eficiente (Top-K, sem ordenar tudo) | nao_escalavel | concluida |
-| P02-G | Geração incremental sem limite de 1.000 capítulos | parcial | pendente |
+| P02-G | Geração incremental sem limite de 1.000 capítulos | parcial | concluida |
 | P03-A | Contratos semânticos (proposição, frame, evento) | parcial | concluida |
 | P03-B | DSL de ações com operadores declarativos | parcial | concluida |
 | P03-C | Estado autoritativo unificado (P, MW, NUC, AG, E, AF, MEM, NI) | nao_autoritativo | concluida |
@@ -237,3 +238,13 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | P17-B | Verificação de cobertura | inexistente | pendente |
 | P17-C | Correção de pendências finais | inexistente | pendente |
 | P17-D | Relatório final | inexistente | pendente |
+| P18-A | Fontes motivacionais e critérios de avaliação | inexistente | pendente |
+| P18-B | Cadeias de porquês (grafo motivacional em camadas) | superficial | pendente |
+| P18-C | Objetivos com durabilidade, mutabilidade e reavaliação | parcial | pendente |
+| P18-D | Deliberação unificada (psicologia e planejamento na geração) | desconectado | pendente |
+| P18-E | Acordos, reciprocidade e negociação | inexistente | pendente |
+| P18-F | Teoria da mente motivacional na geração | desconectado | pendente |
+| P18-G | Narrador como agente motivado | inexistente | pendente |
+| P18-H | Agentes coletivos motivados na geração | desconectado | pendente |
+| P18-I | Perfil de agente extensível e ficha em JSON | parcial | pendente |
+| P18-J | Do JSON ao livro, pronto para revisão | inexistente | pendente |

@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-17T21:42:34.502Z",
+ "gerado": "2026-12-18T00:24:01.260Z",
  "totais": {
-  "modulos": 105,
-  "linhas": 22683,
-  "kb": 1976,
+  "modulos": 106,
+  "linhas": 22734,
+  "kb": 1980,
   "obraKB": 258.8,
   "naGeracao": 58,
   "foraDaGeracao": [
@@ -37,6 +37,7 @@
    "leitorseres.js",
    "lexico-grande.js",
    "lexico.js",
+   "lotes.js",
    "memoria-contratos.js",
    "memoria-leitor.js",
    "observabilidade.js",
@@ -940,8 +941,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 805,
-   "kb": 45.9,
+   "linhas": 806,
+   "kb": 46,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1057,7 +1058,8 @@
     "planejador.js",
     "espaco-tempo.js",
     "correspondencia.js",
-    "retorica.js"
+    "retorica.js",
+    "lotes.js"
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
@@ -1182,6 +1184,22 @@
    "naGeracao": true,
    "exposto": true
   },
+  "lotes.js": {
+   "linhas": 46,
+   "kb": 3.4,
+   "exportacoes": 0,
+   "imports": [
+    "obra.js",
+    "memoria.js"
+   ],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Gera o próximo lote de uma obra.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "matematica.js": {
    "linhas": 19,
    "kb": 1.8,
@@ -1235,6 +1253,7 @@
    "importadoPor": [
     "index.js",
     "index.js",
+    "lotes.js",
     "obra.js",
     "obra.js"
    ],
@@ -1456,7 +1475,8 @@
    "importadoPor": [
     "index.js",
     "index.js",
-    "index.js"
+    "index.js",
+    "lotes.js"
    ],
    "responsabilidade": "Motor narrativo — v1.6 · A obra: capítulos longos escritos pelo próprio algoritmo (sem IA na prosa).",
    "mencoesTeste": 4,
@@ -1881,8 +1901,8 @@
    "exposto": true
   },
   "serializacao.js": {
-   "linhas": 218,
-   "kb": 20.3,
+   "linhas": 222,
+   "kb": 20.8,
    "exportacoes": 12,
    "imports": [],
    "importadoPor": [

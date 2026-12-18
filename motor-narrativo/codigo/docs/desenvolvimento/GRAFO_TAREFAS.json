@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-16T12:56:52.245Z",
+ "gerado": "2026-12-18T00:26:05.506Z",
  "estados": [
   "pendente",
   "pronta",
@@ -851,6 +851,7 @@
     "P02-D-02",
     "P02-D-03"
    ],
+   "notas": "v4.66: de validada para concluida — subtarefas D-01..D-03 e BUG-013/030 concluídas; testes obrigatórios presentes e verdes na suíte de 2026-12-17 (510 passaram).",
    "prioridade": "P0",
    "invariantes": [
     "Retomada preserva estado e sorteios"
@@ -872,8 +873,7 @@
    ],
    "migracao": "formato persistido muda: subir VERSAO_CHECKPOINT e recusar ou migrar o antigo com mensagem clara",
    "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
-   "estimativaComplexidade": 9,
-   "notas": "v4.66: de validada para concluida — subtarefas D-01..D-03 e BUG-013/030 concluídas; testes obrigatórios presentes e verdes na suíte de 2026-12-17 (510 passaram)."
+   "estimativaComplexidade": 9
   },
   {
    "estado": "concluida",
@@ -1007,8 +1007,19 @@
    "estimativaComplexidade": 7
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/escala/incremental.test.js › geração de 10.000 capítulos em modo semântico sem estouro de memória",
+     "data": "2026-12-18"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/escala/incremental.test.js › geração retomável em lotes (parar a cada N e continuar)",
+     "data": "2026-12-18"
+    }
+   ],
    "id": "P02-G",
    "fase": "P02",
    "titulo": "Geração incremental sem limite de 1.000 capítulos",
@@ -1982,7 +1993,8 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 9
+   "estimativaComplexidade": 9,
+   "notas": "Auditoria 2026-12-17 (fase P18): psicologia.js (decidir, conflitoInterno, estiloDeFala, estrategia) não participa da geração; integração em P18-D-02."
   },
   {
    "estado": "concluida",
@@ -2105,7 +2117,8 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 8
+   "estimativaComplexidade": 8,
+   "notas": "Auditoria 2026-12-17 (fase P18): teoria-mente.js não participa da geração; integração em P18-F-02."
   },
   {
    "estado": "pendente",
@@ -2210,7 +2223,8 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 10
+   "estimativaComplexidade": 10,
+   "notas": "Auditoria 2026-12-17 (fase P18): operadores de coletivos.js registrados no núcleo, mas a obra não emite decisões coletivas; integração em P18-H-01."
   },
   {
    "estado": "concluida",
@@ -2387,7 +2401,8 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 10
+   "estimativaComplexidade": 10,
+   "notas": "Auditoria 2026-12-17 (fase P18): HTN de níveis (htn-niveis.js) não participa da geração; a obra usa o planejamento de capítulo de narrativa.js; integração em P18-D-04."
   },
   {
    "estado": "concluida",
@@ -2602,7 +2617,8 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 5
+   "estimativaComplexidade": 5,
+   "notas": "Auditoria 2026-12-17 (fase P18): executor com replanejamento (replanejamento.js) não participa da geração; a obra usa só o replanejamento de cenas de narrativa.js; integração em P18-D-04."
   },
   {
    "estado": "concluida",
@@ -2733,6 +2749,9 @@
     "P07-B-01",
     "P07-B-02"
    ],
+   "notas": [
+    "v4.63 (BUG-033): a tensão medida por capítulo varia pouco (desvio ~0,07) — o controlador de ritmo precisa de uma medida mais rica para acompanhar o alvo."
+   ],
    "prioridade": "P1",
    "invariantes": [],
    "descricao": "Diretor multidimensional (28 dimensões) — requisitos: DIRETOR NARRATIVO MULTIDIMENSIONAL; OPERADORES NARRATOLÓGICOS ESPECIALIZADOS",
@@ -2749,10 +2768,7 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 7,
-   "notas": [
-    "v4.63 (BUG-033): a tensão medida por capítulo varia pouco (desvio ~0,07) — o controlador de ritmo precisa de uma medida mais rica para acompanhar o alvo."
-   ]
+   "estimativaComplexidade": 7
   },
   {
    "estado": "pendente",
@@ -3282,6 +3298,9 @@
     "P09-B-02",
     "P09-B-03"
    ],
+   "notas": [
+    "v4.62 (BUG-028): a saturação de longo prazo depende de ampliar o espaço de geração — benchmark em /docs/desenvolvimento/PROGRESSO.md (incremento 62): 4-gramas novos 81,2%→51,2% entre a 1ª e a 4ª década de capítulos."
+   ],
    "prioridade": "P2",
    "invariantes": [],
    "descricao": "Gramática composicional como caminho principal — requisitos: GRAMÁTICA COMPOSICIONAL COMO CAMINHO PRINCIPAL",
@@ -3300,10 +3319,7 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 14,
-   "notas": [
-    "v4.62 (BUG-028): a saturação de longo prazo depende de ampliar o espaço de geração — benchmark em /docs/desenvolvimento/PROGRESSO.md (incremento 62): 4-gramas novos 81,2%→51,2% entre a 1ª e a 4ª década de capítulos."
-   ]
+   "estimativaComplexidade": 14
   },
   {
    "estado": "pendente",
@@ -4054,6 +4070,9 @@
    "subtarefas": [
     "P12-B-01"
    ],
+   "notas": [
+    "v4.62 (BUG-028): a saturação de longo prazo depende de ampliar o espaço de geração — benchmark em /docs/desenvolvimento/PROGRESSO.md (incremento 62): 4-gramas novos 81,2%→51,2% entre a 1ª e a 4ª década de capítulos."
+   ],
    "prioridade": "P2",
    "invariantes": [],
    "descricao": "Operadores criativos — requisitos: OPERADORES DE CRIATIVIDADE",
@@ -4069,10 +4088,7 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 4,
-   "notas": [
-    "v4.62 (BUG-028): a saturação de longo prazo depende de ampliar o espaço de geração — benchmark em /docs/desenvolvimento/PROGRESSO.md (incremento 62): 4-gramas novos 81,2%→51,2% entre a 1ª e a 4ª década de capítulos."
-   ]
+   "estimativaComplexidade": 4
   },
   {
    "estado": "pendente",
@@ -4831,6 +4847,9 @@
     "P15-C-04",
     "P15-C-05"
    ],
+   "notas": [
+    "v4.56: todas as subtarefas concluídas com teste; o modo é o padrão."
+   ],
    "prioridade": "P1",
    "invariantes": [
     "Alteração linguística não corrompe o mundo"
@@ -4852,10 +4871,7 @@
    ],
    "migracao": null,
    "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
-   "estimativaComplexidade": 20,
-   "notas": [
-    "v4.56: todas as subtarefas concluídas com teste; o modo é o padrão."
-   ]
+   "estimativaComplexidade": 20
   },
   {
    "estado": "pendente",
@@ -5389,6 +5405,7 @@
    "dependencias": [
     "P16-H",
     "P16-I",
+    "P18-J",
     "P17-A-01"
    ],
    "arquivosAfetados": [],
@@ -5527,6 +5544,481 @@
    "migracao": null,
    "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
    "estimativaComplexidade": 2
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-A",
+   "fase": "P18",
+   "titulo": "Fontes motivacionais e critérios de avaliação",
+   "categoria": "agencia",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "inexistente",
+   "dependencias": [
+    "P05-C",
+    "P18-A-01",
+    "P18-A-02",
+    "P18-A-03"
+   ],
+   "arquivosAfetados": [
+    "engine/src/motivos.js",
+    "engine/src/agentes.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-144"
+   ],
+   "subtarefas": [
+    "P18-A-01",
+    "P18-A-02",
+    "P18-A-03"
+   ],
+   "prioridade": "P0",
+   "invariantes": [],
+   "descricao": "Fontes motivacionais e critérios de avaliação — requisitos: TAXONOMIA DE FONTES MOTIVACIONAIS E CRITÉRIOS DE AVALIAÇÃO",
+   "criteriosAceitacao": [
+    "todas as subtarefas concluídas com evidência",
+    "requisitos da tarefa satisfeitos"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/motivos.test.js › catálogo de fontes motivacionais com definição operacional",
+    "tests/agencia/motivos.test.js › critérios de avaliação separados das fontes",
+    "tests/agencia/motivos.test.js › impulso, hábito e compulsão como fontes explícitas"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 8
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-B",
+   "fase": "P18",
+   "titulo": "Cadeias de porquês (grafo motivacional em camadas)",
+   "categoria": "agencia",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "superficial",
+   "dependencias": [
+    "P18-A",
+    "P18-B-01",
+    "P18-B-02",
+    "P18-B-03"
+   ],
+   "arquivosAfetados": [
+    "engine/src/motivos.js",
+    "engine/src/causal.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-145"
+   ],
+   "subtarefas": [
+    "P18-B-01",
+    "P18-B-02",
+    "P18-B-03"
+   ],
+   "prioridade": "P0",
+   "invariantes": [],
+   "descricao": "Cadeias de porquês (grafo motivacional em camadas) — requisitos: CADEIAS DE PORQUÊS (GRAFO MOTIVACIONAL EM CAMADAS)",
+   "criteriosAceitacao": [
+    "todas as subtarefas concluídas com evidência",
+    "requisitos da tarefa satisfeitos"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/porques.test.js › toda intenção voluntária com cadeia de motivos até a raiz",
+    "tests/agencia/porques.test.js › níveis SER a AÇÃO para todos os agentes de qualquer universo",
+    "tests/agencia/porques.test.js › consultas por quê e para quê ligadas ao grafo causal"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 9
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-C",
+   "fase": "P18",
+   "titulo": "Objetivos com durabilidade, mutabilidade e reavaliação",
+   "categoria": "agencia",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P18-B",
+    "P18-C-01",
+    "P18-C-02",
+    "P18-C-03"
+   ],
+   "arquivosAfetados": [
+    "engine/src/objetivos.js",
+    "engine/src/metas.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-146"
+   ],
+   "subtarefas": [
+    "P18-C-01",
+    "P18-C-02",
+    "P18-C-03"
+   ],
+   "prioridade": "P0",
+   "invariantes": [],
+   "descricao": "Objetivos com durabilidade, mutabilidade e reavaliação — requisitos: OBJETIVOS COM DURABILIDADE, MUTABILIDADE E REAVALIAÇÃO CONTÍNUA",
+   "criteriosAceitacao": [
+    "todas as subtarefas concluídas com evidência",
+    "requisitos da tarefa satisfeitos"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/objetivos-duraveis.test.js › durabilidade e mutabilidade dos objetivos",
+    "tests/agencia/objetivos-duraveis.test.js › reavaliação contínua com compromisso e custo de abandono",
+    "tests/agencia/objetivos-duraveis.test.js › transformações de objetivo com motivo"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 8
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-D",
+   "fase": "P18",
+   "titulo": "Deliberação unificada (psicologia e planejamento na geração)",
+   "categoria": "agencia",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "desconectado",
+   "dependencias": [
+    "P18-A",
+    "P18-C",
+    "P18-D-01",
+    "P18-D-02",
+    "P18-D-03",
+    "P18-D-04"
+   ],
+   "arquivosAfetados": [
+    "engine/src/agentes.js",
+    "engine/src/psicologia.js",
+    "engine/src/planejador.js",
+    "engine/src/htn-niveis.js",
+    "engine/src/replanejamento.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-147"
+   ],
+   "subtarefas": [
+    "P18-D-01",
+    "P18-D-02",
+    "P18-D-03",
+    "P18-D-04"
+   ],
+   "prioridade": "P0",
+   "invariantes": [],
+   "descricao": "Deliberação unificada (psicologia e planejamento na geração) — requisitos: DELIBERAÇÃO UNIFICADA",
+   "criteriosAceitacao": [
+    "todas as subtarefas concluídas com evidência",
+    "requisitos da tarefa satisfeitos"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/deliberacao.test.js › deliberador único para personagem, criatura, coletivo e narrador",
+    "tests/agencia/deliberacao.test.js › psicologia multicamadas decidindo na geração",
+    "tests/agencia/deliberacao.test.js › restrições duras antes de preferências",
+    "tests/agencia/deliberacao.test.js › planejador de metas, HTN e replanejamento na geração"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 15
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-E",
+   "fase": "P18",
+   "titulo": "Acordos, reciprocidade e negociação",
+   "categoria": "agencia",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "inexistente",
+   "dependencias": [
+    "P18-D",
+    "P05-F",
+    "P18-E-01",
+    "P18-E-02",
+    "P18-E-03",
+    "P18-E-04"
+   ],
+   "arquivosAfetados": [
+    "engine/src/nucleo.js",
+    "engine/src/agentes.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-148"
+   ],
+   "subtarefas": [
+    "P18-E-01",
+    "P18-E-02",
+    "P18-E-03",
+    "P18-E-04"
+   ],
+   "prioridade": "P0",
+   "invariantes": [],
+   "descricao": "Acordos, reciprocidade e negociação — requisitos: ACORDOS, RECIPROCIDADE E NEGOCIAÇÃO",
+   "criteriosAceitacao": [
+    "todas as subtarefas concluídas com evidência",
+    "requisitos da tarefa satisfeitos"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/acordos.test.js › acordo como entidade do núcleo",
+    "tests/agencia/acordos.test.js › avaliação do acordo por valor esperado e reavaliação",
+    "tests/agencia/acordos.test.js › negociação com propostas e concessões",
+    "tests/agencia/acordos.test.js › quebra e traição com consequência"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 11
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-F",
+   "fase": "P18",
+   "titulo": "Teoria da mente motivacional na geração",
+   "categoria": "agencia",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "desconectado",
+   "dependencias": [
+    "P18-D",
+    "P05-E",
+    "P18-F-01",
+    "P18-F-02",
+    "P18-F-03"
+   ],
+   "arquivosAfetados": [
+    "engine/src/teoria-mente.js",
+    "engine/src/dialogo.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-149"
+   ],
+   "subtarefas": [
+    "P18-F-01",
+    "P18-F-02",
+    "P18-F-03"
+   ],
+   "prioridade": "P0",
+   "invariantes": [],
+   "descricao": "Teoria da mente motivacional na geração — requisitos: TEORIA DA MENTE MOTIVACIONAL",
+   "criteriosAceitacao": [
+    "todas as subtarefas concluídas com evidência",
+    "requisitos da tarefa satisfeitos"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/mente-motivacional.test.js › crença sobre desejos e motivos alheios",
+    "tests/agencia/mente-motivacional.test.js › teoria da mente decidindo falas e mentiras na geração",
+    "tests/agencia/mente-motivacional.test.js › persuasão e coerção mudam motivos alheios"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 9
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-G",
+   "fase": "P18",
+   "titulo": "Narrador como agente motivado",
+   "categoria": "agencia",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "inexistente",
+   "dependencias": [
+    "P18-D",
+    "P08-B",
+    "P18-G-01",
+    "P18-G-02",
+    "P18-G-03"
+   ],
+   "arquivosAfetados": [
+    "engine/src/narrativa.js",
+    "engine/src/escritor.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-150"
+   ],
+   "subtarefas": [
+    "P18-G-01",
+    "P18-G-02",
+    "P18-G-03"
+   ],
+   "prioridade": "P0",
+   "invariantes": [],
+   "descricao": "Narrador como agente motivado — requisitos: O NARRADOR COMO AGENTE MOTIVADO",
+   "criteriosAceitacao": [
+    "todas as subtarefas concluídas com evidência",
+    "requisitos da tarefa satisfeitos"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/narrador-agente.test.js › objetivos e motivos do narrador",
+    "tests/agencia/narrador-agente.test.js › as 8 funções do narrador escolhidas por deliberação",
+    "tests/agencia/narrador-agente.test.js › nenhuma ação forçada sem motivo"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 10
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-H",
+   "fase": "P18",
+   "titulo": "Agentes coletivos motivados na geração",
+   "categoria": "agencia",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "desconectado",
+   "dependencias": [
+    "P18-D",
+    "P05-G",
+    "P18-H-01",
+    "P18-H-02"
+   ],
+   "arquivosAfetados": [
+    "engine/src/coletivos.js",
+    "engine/src/agentes.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-151"
+   ],
+   "subtarefas": [
+    "P18-H-01",
+    "P18-H-02"
+   ],
+   "prioridade": "P0",
+   "invariantes": [],
+   "descricao": "Agentes coletivos motivados na geração — requisitos: AGENTES COLETIVOS MOTIVADOS",
+   "criteriosAceitacao": [
+    "todas as subtarefas concluídas com evidência",
+    "requisitos da tarefa satisfeitos"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/coletivos.test.js › coletivos decidindo na geração",
+    "tests/agencia/coletivos.test.js › motivos coletivos e conflito membro × grupo"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 7
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-I",
+   "fase": "P18",
+   "titulo": "Perfil de agente extensível e ficha em JSON",
+   "categoria": "agencia",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "parcial",
+   "dependencias": [
+    "P18-A",
+    "P18-I-01",
+    "P18-I-02",
+    "P18-I-03"
+   ],
+   "arquivosAfetados": [
+    "engine/src/agentes.js",
+    "engine/src/schema.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-152"
+   ],
+   "subtarefas": [
+    "P18-I-01",
+    "P18-I-02",
+    "P18-I-03"
+   ],
+   "prioridade": "P0",
+   "invariantes": [],
+   "descricao": "Perfil de agente extensível e ficha em JSON — requisitos: PERFIL DE AGENTE EXTENSÍVEL",
+   "criteriosAceitacao": [
+    "todas as subtarefas concluídas com evidência",
+    "requisitos da tarefa satisfeitos"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/perfil.test.js › registro de atributos em famílias, declarado em dados",
+    "tests/agencia/perfil.test.js › ficha de agente em JSON com esquema e arquétipos",
+    "tests/agencia/perfil.test.js › evolução de atributos unificada no registro"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 10
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-J",
+   "fase": "P18",
+   "titulo": "Do JSON ao livro, pronto para revisão",
+   "categoria": "agencia",
+   "tipo": "macrotarefa",
+   "classificacaoAuditoria": "inexistente",
+   "dependencias": [
+    "P18-E",
+    "P18-F",
+    "P18-G",
+    "P18-H",
+    "P18-I",
+    "P13-C",
+    "P18-J-01",
+    "P18-J-02",
+    "P18-J-03"
+   ],
+   "arquivosAfetados": [
+    "engine/src/obra.js"
+   ],
+   "requisitos": [
+    "REQ-SEC-153"
+   ],
+   "subtarefas": [
+    "P18-J-01",
+    "P18-J-02",
+    "P18-J-03"
+   ],
+   "prioridade": "P0",
+   "invariantes": [],
+   "descricao": "Do JSON ao livro, pronto para revisão — requisitos: DO JSON AO LIVRO, PRONTO PARA REVISÃO",
+   "criteriosAceitacao": [
+    "todas as subtarefas concluídas com evidência",
+    "requisitos da tarefa satisfeitos"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/json-ao-livro.test.js › premissa e fichas em JSON geram obra completa em outro gênero",
+    "tests/agencia/json-ao-livro.test.js › exportação anotada para pós-edição com IA",
+    "tests/agencia/json-ao-livro.test.js › benchmark de agência"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 11
   },
   {
    "estado": "concluida",
@@ -6275,6 +6767,9 @@
     "tests/adversariais/defeitos-v4.test.js › BUG-020"
    ],
    "arquivosAfetados": [],
+   "notas": [
+    "v4.58: a revisão reconcilia cortes e trocas contra os eventos (mantida/removida/desfeita/conferida; eventosPerdidos). Defeito reproduzido na v4.57 (frase única de e1 apagada). Texto sem mudança (A/B não se aplica). O teste citado no critério está em defeitos-v4-arquiteturais.test.js (o arquivo defeitos-v4.test.js não tem BUG-020). Confirmar só depois da revisão fica para a P11-E-01 (invariante 10 segue it.fails)."
+   ],
    "prioridade": "P0",
    "descricao": "Corrigir BUG-020: Revisão textual após confirmação de eventos",
    "subtarefas": [],
@@ -6286,10 +6781,7 @@
    "riscos": [],
    "migracao": null,
    "rollback": "reverter o commit",
-   "estimativaComplexidade": 3,
-   "notas": [
-    "v4.58: a revisão reconcilia cortes e trocas contra os eventos (mantida/removida/desfeita/conferida; eventosPerdidos). Defeito reproduzido na v4.57 (frase única de e1 apagada). Texto sem mudança (A/B não se aplica). O teste citado no critério está em defeitos-v4-arquiteturais.test.js (o arquivo defeitos-v4.test.js não tem BUG-020). Confirmar só depois da revisão fica para a P11-E-01 (invariante 10 segue it.fails)."
-   ]
+   "estimativaComplexidade": 3
   },
   {
    "estado": "concluida",
@@ -6354,6 +6846,9 @@
     "tests/adversariais/defeitos-v4.test.js › BUG-022"
    ],
    "arquivosAfetados": [],
+   "notas": [
+    "v4.59: inventário na chegada, posse no núcleo (pegar na 1ª cena; não-funcionais ficam de fora), gestos decididos pela cena, persiste em viajante(). A/B 24 obras com viajante: nova −0,13 (t=−0,5), multi +0,05 — neutro. Limite: objeto é do lugar no núcleo (não é carregado fisicamente entre cenas). Teste em defeitos-v4-arquiteturais (o arquivo citado no critério não tem BUG-022)."
+   ],
    "prioridade": "P0",
    "descricao": "Corrigir BUG-022: Inventário multiversal não influencia geração",
    "subtarefas": [],
@@ -6365,10 +6860,7 @@
    "riscos": [],
    "migracao": null,
    "rollback": "reverter o commit",
-   "estimativaComplexidade": 3,
-   "notas": [
-    "v4.59: inventário na chegada, posse no núcleo (pegar na 1ª cena; não-funcionais ficam de fora), gestos decididos pela cena, persiste em viajante(). A/B 24 obras com viajante: nova −0,13 (t=−0,5), multi +0,05 — neutro. Limite: objeto é do lugar no núcleo (não é carregado fisicamente entre cenas). Teste em defeitos-v4-arquiteturais (o arquivo citado no critério não tem BUG-022)."
-   ]
+   "estimativaComplexidade": 3
   },
   {
    "estado": "concluida",
@@ -6485,6 +6977,9 @@
     "tests/adversariais/defeitos-v4.test.js › BUG-025"
    ],
    "arquivosAfetados": [],
+   "notas": [
+    "v4.60: finalidade decidida antes (atmosfera, mudança ambiental, estado emocional, importância do plantado, pista, contraste, tema, percepção), detalhe dirigido; recuo para percepção. A/B 48×8: nova −0,05, antiga −0,02, multi −0,03; 48×40: nova −0,09 (t=−1,1), antiga −0,11 (t=−1,6) — neutro. Cortar descrições sem finalidade piorava (−0,5); ficou documentado. Ações de prosa (gestos) seguem sem finalidade registrada."
+   ],
    "prioridade": "P0",
    "descricao": "Corrigir BUG-025: Descrições e ações sem finalidade",
    "subtarefas": [],
@@ -6496,10 +6991,7 @@
    "riscos": [],
    "migracao": null,
    "rollback": "reverter o commit",
-   "estimativaComplexidade": 3,
-   "notas": [
-    "v4.60: finalidade decidida antes (atmosfera, mudança ambiental, estado emocional, importância do plantado, pista, contraste, tema, percepção), detalhe dirigido; recuo para percepção. A/B 48×8: nova −0,05, antiga −0,02, multi −0,03; 48×40: nova −0,09 (t=−1,1), antiga −0,11 (t=−1,6) — neutro. Cortar descrições sem finalidade piorava (−0,5); ficou documentado. Ações de prosa (gestos) seguem sem finalidade registrada."
-   ]
+   "estimativaComplexidade": 3
   },
   {
    "estado": "concluida",
@@ -6567,6 +7059,9 @@
     "tests/adversariais/defeitos-v4.test.js › BUG-027"
    ],
    "arquivosAfetados": [],
+   "notas": [
+    "v4.61: RETORICA_PRECONDICOES (7 expressões da seção 77); destacável sem fundamento sai, outra recusa a frase; avaliação conferida depois do desfecho. A/B 48×8: nova −0,10, antiga −0,11 (t=−1,8), multi −0,03; 24×40: nova +0,22, antiga +0,15 — neutro."
+   ],
    "prioridade": "P0",
    "descricao": "Corrigir BUG-027: Retórica de importância sem acontecimento",
    "subtarefas": [],
@@ -6578,10 +7073,7 @@
    "riscos": [],
    "migracao": null,
    "rollback": "reverter o commit",
-   "estimativaComplexidade": 3,
-   "notas": [
-    "v4.61: RETORICA_PRECONDICOES (7 expressões da seção 77); destacável sem fundamento sai, outra recusa a frase; avaliação conferida depois do desfecho. A/B 48×8: nova −0,10, antiga −0,11 (t=−1,8), multi −0,03; 24×40: nova +0,22, antiga +0,15 — neutro."
-   ]
+   "estimativaComplexidade": 3
   },
   {
    "estado": "concluida",
@@ -6608,6 +7100,9 @@
     "tests/adversariais/defeitos-v4.test.js › BUG-028"
    ],
    "arquivosAfetados": [],
+   "notas": [
+    "v4.62: memória de saturação (janela 10, até 2 ocorrências, no checkpoint). A/B neutro na nota; frases repetidas −0,15 p.p. em 40 cap. Limite: a queda de novidade a longo prazo (4-gramas novos 81%→51%) continua — catálogos finitos; janelas maiores encurtam o texto e pioram a nota (A/B). Também: correção do defeito latente da v4.54 (objetos instanciados pela cena apagados por frase recusada), que quebrava a invariância."
+   ],
    "prioridade": "P0",
    "descricao": "Corrigir BUG-028: Saturação de padrões ao longo dos capítulos",
    "subtarefas": [],
@@ -6619,10 +7114,7 @@
    "riscos": [],
    "migracao": null,
    "rollback": "reverter o commit",
-   "estimativaComplexidade": 3,
-   "notas": [
-    "v4.62: memória de saturação (janela 10, até 2 ocorrências, no checkpoint). A/B neutro na nota; frases repetidas −0,15 p.p. em 40 cap. Limite: a queda de novidade a longo prazo (4-gramas novos 81%→51%) continua — catálogos finitos; janelas maiores encurtam o texto e pioram a nota (A/B). Também: correção do defeito latente da v4.54 (objetos instanciados pela cena apagados por frase recusada), que quebrava a invariância."
-   ]
+   "estimativaComplexidade": 3
   },
   {
    "estado": "concluida",
@@ -6873,6 +7365,9 @@
     "tests/adversariais/defeitos-v4.test.js › BUG-033"
    ],
    "arquivosAfetados": [],
+   "notas": [
+    "v4.63: alvo por arco (4–8 cap., O(1)), sem tendência global em 100 mil; controlador com EMA, histerese/descanso, decisões registradas; composição do plano pelo pedido (respiro/pressão). A/B: 8 cap. idêntico; 40 cap. nova +0,04, antiga −0,01 — neutro. Acompanhamento do alvo: correlação 0,20 (antiga 0,19), distância 0,15 (antiga 0,22); limite: a medida de tensão varia pouco (P07-B)."
+   ],
    "prioridade": "P0",
    "descricao": "Corrigir BUG-033: Ritmo global periódico",
    "subtarefas": [],
@@ -6884,10 +7379,7 @@
    "riscos": [],
    "migracao": null,
    "rollback": "reverter o commit",
-   "estimativaComplexidade": 3,
-   "notas": [
-    "v4.63: alvo por arco (4–8 cap., O(1)), sem tendência global em 100 mil; controlador com EMA, histerese/descanso, decisões registradas; composição do plano pelo pedido (respiro/pressão). A/B: 8 cap. idêntico; 40 cap. nova +0,04, antiga −0,01 — neutro. Acompanhamento do alvo: correlação 0,20 (antiga 0,19), distância 0,15 (antiga 0,22); limite: a medida de tensão varia pouco (P07-B)."
-   ]
+   "estimativaComplexidade": 3
   },
   {
    "estado": "concluida",
@@ -6914,6 +7406,7 @@
     "tests/adversariais/defeitos-v4.test.js › BUG-034"
    ],
    "arquivosAfetados": [],
+   "notas": "v4.64: protocolo h1, pacote cego (docs/avaliacao-humana/avaliar.html), análise com alfa de Krippendorff, Spearman fora da amostra e IC bootstrap; VALIDACAO_CALIBRACAO.humana e pontuarCapitulo().validacaoHumana. NÃO HÁ AVALIAÇÕES HUMANAS AINDA: estado \"sem avaliações humanas\"; validar exige ≥3 avaliadores nos 24 trechos e rodar tools/avaliacao-humana/analisar.mjs. Texto inalterado (hash 3686ada4).",
    "prioridade": "P0",
    "descricao": "Corrigir BUG-034: Avaliadores superficiais e mal calibrados",
    "subtarefas": [],
@@ -6925,8 +7418,7 @@
    "riscos": [],
    "migracao": null,
    "rollback": "reverter o commit",
-   "estimativaComplexidade": 3,
-   "notas": "v4.64: protocolo h1, pacote cego (docs/avaliacao-humana/avaliar.html), análise com alfa de Krippendorff, Spearman fora da amostra e IC bootstrap; VALIDACAO_CALIBRACAO.humana e pontuarCapitulo().validacaoHumana. NÃO HÁ AVALIAÇÕES HUMANAS AINDA: estado \"sem avaliações humanas\"; validar exige ≥3 avaliadores nos 24 trechos e rodar tools/avaliacao-humana/analisar.mjs. Texto inalterado (hash 3686ada4)."
+   "estimativaComplexidade": 3
   },
   {
    "estado": "concluida",
@@ -6953,6 +7445,7 @@
     "tests/adversariais/defeitos-v4.test.js › BUG-035"
    ],
    "arquivosAfetados": [],
+   "notas": "v4.65: prosa.agir monta 17 construções pela gramática composicional (sintaxe.js); f.sintaxe registra a construção. Ações pela gramática: 69% na obra adversarial e 59% em 6 obras × 6 capítulos (antes 0%). Ainda em molde: combate, chegadas, notícias de agentes, frases curtas fixas. Texto idêntico ao da v4.64 (hash 3686ada4); A/B 8 capítulos neutro (|t|<0,3). Teste de memória BUG-031 passou a medir pico (renovação de snapshot caía no capítulo 40).",
    "prioridade": "P0",
    "descricao": "Corrigir BUG-035: Gramática composicional com cobertura parcial",
    "subtarefas": [],
@@ -6964,8 +7457,7 @@
    "riscos": [],
    "migracao": null,
    "rollback": "reverter o commit",
-   "estimativaComplexidade": 3,
-   "notas": "v4.65: prosa.agir monta 17 construções pela gramática composicional (sintaxe.js); f.sintaxe registra a construção. Ações pela gramática: 69% na obra adversarial e 59% em 6 obras × 6 capítulos (antes 0%). Ainda em molde: combate, chegadas, notícias de agentes, frases curtas fixas. Texto idêntico ao da v4.64 (hash 3686ada4); A/B 8 capítulos neutro (|t|<0,3). Teste de memória BUG-031 passou a medir pico (renovação de snapshot caía no capítulo 40)."
+   "estimativaComplexidade": 3
   },
   {
    "estado": "concluida",
@@ -7641,8 +8133,14 @@
    "notas": "v4.68 (aberta): corrida de 10.000 capítulos feita (tools/escala-incremental.mjs; registro em docs/desenvolvimento/escala/registro-10000.json): 11,5 M palavras, 75 min, heap 41→89 MB, RSS 583 MB, mas 5,28 MB/1.000 caps depois do aquecimento — acima do critério de 5. Reduções feitas: escritas pendentes, acessores compartilhados (mundo e episódios congelados), curva emocional compactada, cache Bloom limitado (16,8 → 5,3 MB/1.000). Falta paginar os índices por episódio/entidade (memória episódica, núcleo porChave/ultCapEnt, causal tentativaOk/ativouPorNome, segs do frio). Teste do critério em it.fails; tempo por capítulo sobe de 0,2 s para 0,7 s (custo crescente não isolado). v4.69 (concluída): entradas do índice invertido dos blocos frios no próprio bloco + filtro Bloom de termos na RAM; curva emocional compactada como número. Registro: 10.000 capítulos, 11.517.185 palavras (iguais à v4.68), 63 min, heap 41→81 MB, 4,46 MB/1.000 caps depois do aquecimento (critério < 5). 600 caps idênticos à v4.68; suíte 517 verde."
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/escala/incremental.test.js › geração retomável em lotes (parar a cada N e continuar)",
+     "data": "2026-12-18"
+    }
+   ],
    "id": "P02-G-02",
    "fase": "P02",
    "titulo": "geração retomável em lotes (parar a cada N e continuar)",
@@ -7675,7 +8173,8 @@
    ],
    "migracao": "formato persistido muda: subir VERSAO_CHECKPOINT e recusar ou migrar o antigo com mensagem clara",
    "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
-   "estimativaComplexidade": 3
+   "estimativaComplexidade": 3,
+   "notas": "v4.70: gerarLote (engine/src/lotes.js); 10 lotes de 1.000 em processos separados = contínua (resumo 8a99cc98a3edcd6b). Sessão retomada mais lenta: causa principal (strings do JSON não internalizadas) corrigida; resta ~19% em 1.500 capítulos (aquecimento do JIT e pontos menores)."
   },
   {
    "estado": "concluida",
@@ -11702,7 +12201,7 @@
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
    "estimativaComplexidade": 3,
-   "notas": "v4.37: decidir (traços, valores, necessidades, risco com otimismo, perda com aversão à perda, status quo, medo do contexto), estiloDeFala (registro, aspereza, rodeio, extensão) e estrategia (confrontar/negociar/enganar/esperar/recuar), sempre com as contribuições que mais pesaram. Teste: perfis opostos → confrontar × esperar/negociar, fala ríspida × cautelosa; um medo novo muda a estratégia da mesma pessoa; as psiques dos agentes da obra (psiqueDoAgente, com os traços que já têm) escolhem estratégias diferentes. A prosa ainda não usa (mudaria o texto; precisa de A/B)."
+   "notas": "v4.37: decidir (traços, valores, necessidades, risco com otimismo, perda com aversão à perda, status quo, medo do contexto), estiloDeFala (registro, aspereza, rodeio, extensão) e estrategia (confrontar/negociar/enganar/esperar/recuar), sempre com as contribuições que mais pesaram. Teste: perfis opostos → confrontar × esperar/negociar, fala ríspida × cautelosa; um medo novo muda a estratégia da mesma pessoa; as psiques dos agentes da obra (psiqueDoAgente, com os traços que já têm) escolhem estratégias diferentes. A prosa ainda não usa (mudaria o texto; precisa de A/B). Auditoria 2026-12-17 (fase P18): traços influenciam decisão pela psicologia.js só nos testes do módulo; na obra decide a fórmula linear de agentes.js; integração em P18-D-02."
   },
   {
    "estado": "concluida",
@@ -11966,7 +12465,7 @@
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
    "estimativaComplexidade": 3,
-   "notas": "v4.41: escolherFala(A, B, assuntos) decide pelo que A acha que B sabe (nunca pela verdade que A não vê): esconder → ocultar (ou \"não adianta\" se acha que B sabe); enganar → mentir se acha que B não sabe a verdade, calar se a mentira seria pega; revelar → contar ou não repetir; sem saber, nada a dizer. Depende do ouvinte."
+   "notas": "v4.41: escolherFala(A, B, assuntos) decide pelo que A acha que B sabe (nunca pela verdade que A não vê): esconder → ocultar (ou \"não adianta\" se acha que B sabe); enganar → mentir se acha que B não sabe a verdade, calar se a mentira seria pega; revelar → contar ou não repetir; sem saber, nada a dizer. Depende do ouvinte. Auditoria 2026-12-17 (fase P18): escolha do que dizer pela teoria da mente verificada só no módulo; o diálogo da obra não consulta teoria-mente.js; integração em P18-F-02."
   },
   {
    "estado": "concluida",
@@ -17054,7 +17553,8 @@
    ],
    "dependencias": [
     "P16-H",
-    "P16-I"
+    "P16-I",
+    "P18-J"
    ],
    "arquivosAfetados": [],
    "subtarefas": [],
@@ -17171,6 +17671,1211 @@
    "migracao": null,
    "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
    "estimativaComplexidade": 2
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-A-01",
+   "fase": "P18",
+   "titulo": "catálogo de fontes motivacionais com definição operacional",
+   "descricao": "Fontes motivacionais e critérios de avaliação: catálogo de fontes motivacionais com definição operacional.",
+   "categoria": "agencia",
+   "tipo": "subtarefa",
+   "prioridade": "P0",
+   "pai": "P18-A",
+   "requisitos": [
+    "REQ-SEC-144"
+   ],
+   "dependencias": [
+    "P05-C"
+   ],
+   "arquivosAfetados": [
+    "engine/src/motivos.js",
+    "engine/src/agentes.js"
+   ],
+   "subtarefas": [],
+   "invariantes": [],
+   "criteriosAceitacao": [
+    "19 fontes (necessidade, desejo, dever, missão, benevolência, reciprocidade, lealdade, honra, justiça, medo, impulso, hábito/compulsão, coerção, curiosidade, ideologia, emoção, norma, interesse, prazer) com gatilho, intensidade, decaimento e satisfação",
+    "em dados, extensível por universo"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/motivos.test.js › catálogo de fontes motivacionais com definição operacional"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 3
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-A-02",
+   "fase": "P18",
+   "titulo": "critérios de avaliação separados das fontes",
+   "descricao": "Fontes motivacionais e critérios de avaliação: critérios de avaliação separados das fontes.",
+   "categoria": "agencia",
+   "tipo": "subtarefa",
+   "prioridade": "P0",
+   "pai": "P18-A",
+   "requisitos": [
+    "REQ-SEC-144"
+   ],
+   "dependencias": [
+    "P05-C"
+   ],
+   "arquivosAfetados": [
+    "engine/src/motivos.js",
+    "engine/src/agentes.js"
+   ],
+   "subtarefas": [],
+   "invariantes": [],
+   "criteriosAceitacao": [
+    "custo-benefício, sucesso, risco, urgência, viabilidade, identidade, moral, reputação, oportunidade, custo de oportunidade, reversibilidade, confiança",
+    "cada critério devolve nota e explicação"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/motivos.test.js › critérios de avaliação separados das fontes"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 3
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-A-03",
+   "fase": "P18",
+   "titulo": "impulso, hábito e compulsão como fontes explícitas",
+   "descricao": "Fontes motivacionais e critérios de avaliação: impulso, hábito e compulsão como fontes explícitas.",
+   "categoria": "agencia",
+   "tipo": "subtarefa",
+   "prioridade": "P0",
+   "pai": "P18-A",
+   "requisitos": [
+    "REQ-SEC-144"
+   ],
+   "dependencias": [
+    "P05-C",
+    "P18-A-02"
+   ],
+   "arquivosAfetados": [
+    "engine/src/motivos.js",
+    "engine/src/agentes.js"
+   ],
+   "subtarefas": [],
+   "invariantes": [],
+   "criteriosAceitacao": [
+    "ação impulsiva registrada com fonte e gatilho",
+    "o crítico psicológico aceita a ação contra o traço quando a fonte explica"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/motivos.test.js › impulso, hábito e compulsão como fontes explícitas"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 2
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-B-01",
+   "fase": "P18",
+   "titulo": "toda intenção voluntária com cadeia de motivos até a raiz",
+   "descricao": "Cadeias de porquês (grafo motivacional em camadas): toda intenção voluntária com cadeia de motivos até a raiz.",
+   "categoria": "agencia",
+   "tipo": "subtarefa",
+   "prioridade": "P0",
+   "pai": "P18-B",
+   "requisitos": [
+    "REQ-SEC-145"
+   ],
+   "dependencias": [
+    "P18-A"
+   ],
+   "arquivosAfetados": [
+    "engine/src/motivos.js",
+    "engine/src/causal.js"
+   ],
+   "subtarefas": [],
+   "invariantes": [],
+   "criteriosAceitacao": [
+    "raiz em valor, identidade, necessidade básica, instinto ou pressão externa",
+    "invariante: zero ações voluntárias sem cadeia; sem ciclos"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/porques.test.js › toda intenção voluntária com cadeia de motivos até a raiz"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 4
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-B-02",
+   "fase": "P18",
+   "titulo": "níveis SER a AÇÃO para todos os agentes de qualquer universo",
+   "descricao": "Cadeias de porquês (grafo motivacional em camadas): níveis SER a AÇÃO para todos os agentes de qualquer universo.",
+   "categoria": "agencia",
+   "tipo": "subtarefa",
+   "prioridade": "P0",
+   "pai": "P18-B",
+   "requisitos": [
+    "REQ-SEC-145"
+   ],
+   "dependencias": [
+    "P18-A",
+    "P18-B-01"
+   ],
+   "arquivosAfetados": [
+    "engine/src/motivos.js",
+    "engine/src/causal.js"
+   ],
+   "subtarefas": [],
+   "invariantes": [],
+   "criteriosAceitacao": [
+    "perfis motivacionais gerados para elencos que não são o do piloto",
+    "motivos.js sem dependência de PERFIS fixos"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/porques.test.js › níveis SER a AÇÃO para todos os agentes de qualquer universo"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 3
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-B-03",
+   "fase": "P18",
+   "titulo": "consultas por quê e para quê ligadas ao grafo causal",
+   "descricao": "Cadeias de porquês (grafo motivacional em camadas): consultas por quê e para quê ligadas ao grafo causal.",
+   "categoria": "agencia",
+   "tipo": "subtarefa",
+   "prioridade": "P0",
+   "pai": "P18-B",
+   "requisitos": [
+    "REQ-SEC-145"
+   ],
+   "dependencias": [
+    "P18-A",
+    "P18-B-02"
+   ],
+   "arquivosAfetados": [
+    "engine/src/motivos.js",
+    "engine/src/causal.js"
+   ],
+   "subtarefas": [],
+   "invariantes": [],
+   "criteriosAceitacao": [
+    "porQue(ação) devolve a cadeia em níveis",
+    "o texto cita o motivo do nível pedido pela cena"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/porques.test.js › consultas por quê e para quê ligadas ao grafo causal"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 2
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-C-01",
+   "fase": "P18",
+   "titulo": "durabilidade e mutabilidade dos objetivos",
+   "descricao": "Objetivos com durabilidade, mutabilidade e reavaliação: durabilidade e mutabilidade dos objetivos.",
+   "categoria": "agencia",
+   "tipo": "subtarefa",
+   "prioridade": "P0",
+   "pai": "P18-C",
+   "requisitos": [
+    "REQ-SEC-146"
+   ],
+   "dependencias": [
+    "P18-B"
+   ],
+   "arquivosAfetados": [
+    "engine/src/objetivos.js",
+    "engine/src/metas.js"
+   ],
+   "subtarefas": [],
+   "invariantes": [],
+   "criteriosAceitacao": [
+    "momentâneo, temporário, duradouro, permanente × imutável, revisável, condicional",
+    "permanente só muda por acontecimento transformador com causa; temporário expira com a condição"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/objetivos-duraveis.test.js › durabilidade e mutabilidade dos objetivos"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 3
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-C-02",
+   "fase": "P18",
+   "titulo": "reavaliação contínua com compromisso e custo de abandono",
+   "descricao": "Objetivos com durabilidade, mutabilidade e reavaliação: reavaliação contínua com compromisso e custo de abandono.",
+   "categoria": "agencia",
+   "tipo": "subtarefa",
+   "prioridade": "P0",
+   "pai": "P18-C",
+   "requisitos": [
+    "REQ-SEC-146"
+   ],
+   "dependencias": [
+    "P18-B",
+    "P18-C-01"
+   ],
+   "arquivosAfetados": [
+    "engine/src/objetivos.js",
+    "engine/src/metas.js"
+   ],
+   "subtarefas": [],
+   "invariantes": [],
+   "criteriosAceitacao": [
+    "reavalia a cada acontecimento relevante, pelos critérios",
+    "troca só além do limiar (que depende de traços); cada reavaliação registrada"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/objetivos-duraveis.test.js › reavaliação contínua com compromisso e custo de abandono"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 3
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-C-03",
+   "fase": "P18",
+   "titulo": "transformações de objetivo com motivo",
+   "descricao": "Objetivos com durabilidade, mutabilidade e reavaliação: transformações de objetivo com motivo.",
+   "categoria": "agencia",
+   "tipo": "subtarefa",
+   "prioridade": "P0",
+   "pai": "P18-C",
+   "requisitos": [
+    "REQ-SEC-146"
+   ],
+   "dependencias": [
+    "P18-B",
+    "P18-C-02"
+   ],
+   "arquivosAfetados": [
+    "engine/src/objetivos.js",
+    "engine/src/metas.js"
+   ],
+   "subtarefas": [],
+   "invariantes": [],
+   "criteriosAceitacao": [
+    "substituir, generalizar, especializar, adiar, delegar, abandonar",
+    "cada uma com acontecimento e motivo"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/objetivos-duraveis.test.js › transformações de objetivo com motivo"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 2
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-D-01",
+   "fase": "P18",
+   "titulo": "deliberador único para personagem, criatura, coletivo e narrador",
+   "descricao": "Deliberação unificada (psicologia e planejamento na geração): deliberador único para personagem, criatura, coletivo e narrador.",
+   "categoria": "agencia",
+   "tipo": "subtarefa",
+   "prioridade": "P0",
+   "pai": "P18-D",
+   "requisitos": [
+    "REQ-SEC-147"
+   ],
+   "dependencias": [
+    "P18-A",
+    "P18-C"
+   ],
+   "arquivosAfetados": [
+    "engine/src/agentes.js",
+    "engine/src/psicologia.js",
+    "engine/src/planejador.js",
+    "engine/src/htn-niveis.js",
+    "engine/src/replanejamento.js"
+   ],
+   "subtarefas": [],
+   "invariantes": [],
+   "criteriosAceitacao": [
+    "fontes → opções → critérios → escolha com explicação e sacrifício",
+    "decidirArco, deliberarCena e o diálogo passam por ele"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/deliberacao.test.js › deliberador único para personagem, criatura, coletivo e narrador"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 5
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-D-02",
+   "fase": "P18",
+   "titulo": "psicologia multicamadas decidindo na geração",
+   "descricao": "Deliberação unificada (psicologia e planejamento na geração): psicologia multicamadas decidindo na geração.",
+   "categoria": "agencia",
+   "tipo": "subtarefa",
+   "prioridade": "P0",
+   "pai": "P18-D",
+   "requisitos": [
+    "REQ-SEC-147"
+   ],
+   "dependencias": [
+    "P18-A",
+    "P18-C",
+    "P18-D-01"
+   ],
+   "arquivosAfetados": [
+    "engine/src/agentes.js",
+    "engine/src/psicologia.js",
+    "engine/src/planejador.js",
+    "engine/src/htn-niveis.js",
+    "engine/src/replanejamento.js"
+   ],
+   "subtarefas": [],
+   "invariantes": [],
+   "criteriosAceitacao": [
+    "traços, valores, vieses e conflito interno de psicologia.js entram nas decisões da obra",
+    "A/B melhorar sem piorar"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/deliberacao.test.js › psicologia multicamadas decidindo na geração"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 4
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-D-03",
+   "fase": "P18",
+   "titulo": "restrições duras antes de preferências",
+   "descricao": "Deliberação unificada (psicologia e planejamento na geração): restrições duras antes de preferências.",
+   "categoria": "agencia",
+   "tipo": "subtarefa",
+   "prioridade": "P0",
+   "pai": "P18-D",
+   "requisitos": [
+    "REQ-SEC-147"
+   ],
+   "dependencias": [
+    "P18-A",
+    "P18-C",
+    "P18-D-02"
+   ],
+   "arquivosAfetados": [
+    "engine/src/agentes.js",
+    "engine/src/psicologia.js",
+    "engine/src/planejador.js",
+    "engine/src/htn-niveis.js",
+    "engine/src/replanejamento.js"
+   ],
+   "subtarefas": [],
+   "invariantes": [],
+   "criteriosAceitacao": [
+    "opção que viola dever absoluto nunca vence por pontos",
+    "empate de critérios vira dilema registrado"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/deliberacao.test.js › restrições duras antes de preferências"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 2
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-D-04",
+   "fase": "P18",
+   "titulo": "planejador de metas, HTN e replanejamento na geração",
+   "descricao": "Deliberação unificada (psicologia e planejamento na geração): planejador de metas, HTN e replanejamento na geração.",
+   "categoria": "agencia",
+   "tipo": "subtarefa",
+   "prioridade": "P0",
+   "pai": "P18-D",
+   "requisitos": [
+    "REQ-SEC-147"
+   ],
+   "dependencias": [
+    "P18-A",
+    "P18-C",
+    "P18-D-03"
+   ],
+   "arquivosAfetados": [
+    "engine/src/agentes.js",
+    "engine/src/psicologia.js",
+    "engine/src/planejador.js",
+    "engine/src/htn-niveis.js",
+    "engine/src/replanejamento.js"
+   ],
+   "subtarefas": [],
+   "invariantes": [],
+   "criteriosAceitacao": [
+    "planos dos agentes pelo A* de metas e HTN existentes",
+    "falha de plano dispara replanejamento registrado"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/deliberacao.test.js › planejador de metas, HTN e replanejamento na geração"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 4
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-E-01",
+   "fase": "P18",
+   "titulo": "acordo como entidade do núcleo",
+   "descricao": "Acordos, reciprocidade e negociação: acordo como entidade do núcleo.",
+   "categoria": "agencia",
+   "tipo": "subtarefa",
+   "prioridade": "P0",
+   "pai": "P18-E",
+   "requisitos": [
+    "REQ-SEC-148"
+   ],
+   "dependencias": [
+    "P18-D",
+    "P05-F"
+   ],
+   "arquivosAfetados": [
+    "engine/src/nucleo.js",
+    "engine/src/agentes.js"
+   ],
+   "subtarefas": [],
+   "invariantes": [],
+   "criteriosAceitacao": [
+    "partes, prestações, contrapartidas, prazo, garantias, testemunhas e estado",
+    "pendência de acordo no canal obrigatório da memória"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/acordos.test.js › acordo como entidade do núcleo"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 3
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-E-02",
+   "fase": "P18",
+   "titulo": "avaliação do acordo por valor esperado e reavaliação",
+   "descricao": "Acordos, reciprocidade e negociação: avaliação do acordo por valor esperado e reavaliação.",
+   "categoria": "agencia",
+   "tipo": "subtarefa",
+   "prioridade": "P0",
+   "pai": "P18-E",
+   "requisitos": [
+    "REQ-SEC-148"
+   ],
+   "dependencias": [
+    "P18-D",
+    "P05-F",
+    "P18-E-01"
+   ],
+   "arquivosAfetados": [
+    "engine/src/nucleo.js",
+    "engine/src/agentes.js"
+   ],
+   "subtarefas": [],
+   "invariantes": [],
+   "criteriosAceitacao": [
+    "A ajuda B por troca só se compensa, ou se outra fonte basta",
+    "reavalia a cada acontecimento relevante"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/acordos.test.js › avaliação do acordo por valor esperado e reavaliação"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 3
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-E-03",
+   "fase": "P18",
+   "titulo": "negociação com propostas e concessões",
+   "descricao": "Acordos, reciprocidade e negociação: negociação com propostas e concessões.",
+   "categoria": "agencia",
+   "tipo": "subtarefa",
+   "prioridade": "P0",
+   "pai": "P18-E",
+   "requisitos": [
+    "REQ-SEC-148"
+   ],
+   "dependencias": [
+    "P18-D",
+    "P05-F",
+    "P18-E-02"
+   ],
+   "arquivosAfetados": [
+    "engine/src/nucleo.js",
+    "engine/src/agentes.js"
+   ],
+   "subtarefas": [],
+   "invariantes": [],
+   "criteriosAceitacao": [
+    "ofertas registradas em sequência, usando o que cada um acha que o outro quer",
+    "sem acordo quando as zonas não se cruzam"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/acordos.test.js › negociação com propostas e concessões"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 3
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-E-04",
+   "fase": "P18",
+   "titulo": "quebra e traição com consequência",
+   "descricao": "Acordos, reciprocidade e negociação: quebra e traição com consequência.",
+   "categoria": "agencia",
+   "tipo": "subtarefa",
+   "prioridade": "P0",
+   "pai": "P18-E",
+   "requisitos": [
+    "REQ-SEC-148"
+   ],
+   "dependencias": [
+    "P18-D",
+    "P05-F",
+    "P18-E-03"
+   ],
+   "arquivosAfetados": [
+    "engine/src/nucleo.js",
+    "engine/src/agentes.js"
+   ],
+   "subtarefas": [],
+   "invariantes": [],
+   "criteriosAceitacao": [
+    "quebra muda confiança, dívida e reputação com causa",
+    "terceiros que sabem ajustam"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/acordos.test.js › quebra e traição com consequência"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 2
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-F-01",
+   "fase": "P18",
+   "titulo": "crença sobre desejos e motivos alheios",
+   "descricao": "Teoria da mente motivacional na geração: crença sobre desejos e motivos alheios.",
+   "categoria": "agencia",
+   "tipo": "subtarefa",
+   "prioridade": "P0",
+   "pai": "P18-F",
+   "requisitos": [
+    "REQ-SEC-149"
+   ],
+   "dependencias": [
+    "P18-D",
+    "P05-E"
+   ],
+   "arquivosAfetados": [
+    "engine/src/teoria-mente.js",
+    "engine/src/dialogo.js"
+   ],
+   "subtarefas": [],
+   "invariantes": [],
+   "criteriosAceitacao": [
+    "A acredita que B quer X porque Y, em segunda ordem",
+    "erro de leitura de motivo vira conflito narrável"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/mente-motivacional.test.js › crença sobre desejos e motivos alheios"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 3
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-F-02",
+   "fase": "P18",
+   "titulo": "teoria da mente decidindo falas e mentiras na geração",
+   "descricao": "Teoria da mente motivacional na geração: teoria da mente decidindo falas e mentiras na geração.",
+   "categoria": "agencia",
+   "tipo": "subtarefa",
+   "prioridade": "P0",
+   "pai": "P18-F",
+   "requisitos": [
+    "REQ-SEC-149"
+   ],
+   "dependencias": [
+    "P18-D",
+    "P05-E",
+    "P18-F-01"
+   ],
+   "arquivosAfetados": [
+    "engine/src/teoria-mente.js",
+    "engine/src/dialogo.js"
+   ],
+   "subtarefas": [],
+   "invariantes": [],
+   "criteriosAceitacao": [
+    "diálogo da obra consulta teoria-mente.js para ocultar, revelar e mentir",
+    "A/B"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/mente-motivacional.test.js › teoria da mente decidindo falas e mentiras na geração"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 3
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-F-03",
+   "fase": "P18",
+   "titulo": "persuasão e coerção mudam motivos alheios",
+   "descricao": "Teoria da mente motivacional na geração: persuasão e coerção mudam motivos alheios.",
+   "categoria": "agencia",
+   "tipo": "subtarefa",
+   "prioridade": "P0",
+   "pai": "P18-F",
+   "requisitos": [
+    "REQ-SEC-149"
+   ],
+   "dependencias": [
+    "P18-D",
+    "P05-E",
+    "P18-F-02"
+   ],
+   "arquivosAfetados": [
+    "engine/src/teoria-mente.js",
+    "engine/src/dialogo.js"
+   ],
+   "subtarefas": [],
+   "invariantes": [],
+   "criteriosAceitacao": [
+    "argumento, oferta, ameaça e chantagem com sucesso por traços, relação e crença",
+    "o coagido age com a fonte coerção"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/mente-motivacional.test.js › persuasão e coerção mudam motivos alheios"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 3
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-G-01",
+   "fase": "P18",
+   "titulo": "objetivos e motivos do narrador",
+   "descricao": "Narrador como agente motivado: objetivos e motivos do narrador.",
+   "categoria": "agencia",
+   "tipo": "subtarefa",
+   "prioridade": "P0",
+   "pai": "P18-G",
+   "requisitos": [
+    "REQ-SEC-150"
+   ],
+   "dependencias": [
+    "P18-D",
+    "P08-B"
+   ],
+   "arquivosAfetados": [
+    "engine/src/narrativa.js",
+    "engine/src/escritor.js"
+   ],
+   "subtarefas": [],
+   "invariantes": [],
+   "criteriosAceitacao": [
+    "clareza, tensão, surpresa justa, pagamento, tema, ritmo e voz com prioridade",
+    "conflito entre objetivos resolvido pelo deliberador"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/narrador-agente.test.js › objetivos e motivos do narrador"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 3
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-G-02",
+   "fase": "P18",
+   "titulo": "as 8 funções do narrador escolhidas por deliberação",
+   "descricao": "Narrador como agente motivado: as 8 funções do narrador escolhidas por deliberação.",
+   "categoria": "agencia",
+   "tipo": "subtarefa",
+   "prioridade": "P0",
+   "pai": "P18-G",
+   "requisitos": [
+    "REQ-SEC-150"
+   ],
+   "dependencias": [
+    "P18-D",
+    "P08-B",
+    "P18-G-01"
+   ],
+   "arquivosAfetados": [
+    "engine/src/narrativa.js",
+    "engine/src/escritor.js"
+   ],
+   "subtarefas": [],
+   "invariantes": [],
+   "criteriosAceitacao": [
+    "representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar e avaliar por objetivo, não por sorteio",
+    "distribuição explicável por capítulo; A/B"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/narrador-agente.test.js › as 8 funções do narrador escolhidas por deliberação"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 4
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-G-03",
+   "fase": "P18",
+   "titulo": "nenhuma ação forçada sem motivo",
+   "descricao": "Narrador como agente motivado: nenhuma ação forçada sem motivo.",
+   "categoria": "agencia",
+   "tipo": "subtarefa",
+   "prioridade": "P0",
+   "pai": "P18-G",
+   "requisitos": [
+    "REQ-SEC-150"
+   ],
+   "dependencias": [
+    "P18-D",
+    "P08-B",
+    "P18-G-02"
+   ],
+   "arquivosAfetados": [
+    "engine/src/narrativa.js",
+    "engine/src/escritor.js"
+   ],
+   "subtarefas": [],
+   "invariantes": [],
+   "criteriosAceitacao": [
+    "acontecimento pedido pelo autor sem motivo é adiado ou motivado antes",
+    "contagem de ações forçadas = 0 no benchmark"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/narrador-agente.test.js › nenhuma ação forçada sem motivo"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 3
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-H-01",
+   "fase": "P18",
+   "titulo": "coletivos decidindo na geração",
+   "descricao": "Agentes coletivos motivados na geração: coletivos decidindo na geração.",
+   "categoria": "agencia",
+   "tipo": "subtarefa",
+   "prioridade": "P0",
+   "pai": "P18-H",
+   "requisitos": [
+    "REQ-SEC-151"
+   ],
+   "dependencias": [
+    "P18-D",
+    "P05-G"
+   ],
+   "arquivosAfetados": [
+    "engine/src/coletivos.js",
+    "engine/src/agentes.js"
+   ],
+   "subtarefas": [],
+   "invariantes": [],
+   "criteriosAceitacao": [
+    "organizações e facções decidem pela regra (líder, voto, conselho) em cena e fora de cena",
+    "votos e causas registrados; A/B"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/coletivos.test.js › coletivos decidindo na geração"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 4
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-H-02",
+   "fase": "P18",
+   "titulo": "motivos coletivos e conflito membro × grupo",
+   "descricao": "Agentes coletivos motivados na geração: motivos coletivos e conflito membro × grupo.",
+   "categoria": "agencia",
+   "tipo": "subtarefa",
+   "prioridade": "P0",
+   "pai": "P18-H",
+   "requisitos": [
+    "REQ-SEC-151"
+   ],
+   "dependencias": [
+    "P18-D",
+    "P05-G",
+    "P18-H-01"
+   ],
+   "arquivosAfetados": [
+    "engine/src/coletivos.js",
+    "engine/src/agentes.js"
+   ],
+   "subtarefas": [],
+   "invariantes": [],
+   "criteriosAceitacao": [
+    "missão, interesse e ideologia do grupo",
+    "membro age contra o grupo só com motivo mais forte"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/coletivos.test.js › motivos coletivos e conflito membro × grupo"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 3
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-I-01",
+   "fase": "P18",
+   "titulo": "registro de atributos em famílias, declarado em dados",
+   "descricao": "Perfil de agente extensível e ficha em JSON: registro de atributos em famílias, declarado em dados.",
+   "categoria": "agencia",
+   "tipo": "subtarefa",
+   "prioridade": "P0",
+   "pai": "P18-I",
+   "requisitos": [
+    "REQ-SEC-152"
+   ],
+   "dependencias": [
+    "P18-A"
+   ],
+   "arquivosAfetados": [
+    "engine/src/agentes.js",
+    "engine/src/schema.js"
+   ],
+   "subtarefas": [],
+   "invariantes": [],
+   "criteriosAceitacao": [
+    "centenas de dimensões (traços, valores, necessidades, desejos, medos, hábitos, competências, crenças centrais, papéis, estilos)",
+    "cada uma com efeito causal declarado; ablação mostra o efeito"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/perfil.test.js › registro de atributos em famílias, declarado em dados"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 5
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-I-02",
+   "fase": "P18",
+   "titulo": "ficha de agente em JSON com esquema e arquétipos",
+   "descricao": "Perfil de agente extensível e ficha em JSON: ficha de agente em JSON com esquema e arquétipos.",
+   "categoria": "agencia",
+   "tipo": "subtarefa",
+   "prioridade": "P0",
+   "pai": "P18-I",
+   "requisitos": [
+    "REQ-SEC-152"
+   ],
+   "dependencias": [
+    "P18-A",
+    "P18-I-01"
+   ],
+   "arquivosAfetados": [
+    "engine/src/agentes.js",
+    "engine/src/schema.js"
+   ],
+   "subtarefas": [],
+   "invariantes": [],
+   "criteriosAceitacao": [
+    "ficha mínima gera agente completo",
+    "campo errado recusado com motivo"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/perfil.test.js › ficha de agente em JSON com esquema e arquétipos"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 3
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-I-03",
+   "fase": "P18",
+   "titulo": "evolução de atributos unificada no registro",
+   "descricao": "Perfil de agente extensível e ficha em JSON: evolução de atributos unificada no registro.",
+   "categoria": "agencia",
+   "tipo": "subtarefa",
+   "prioridade": "P0",
+   "pai": "P18-I",
+   "requisitos": [
+    "REQ-SEC-152"
+   ],
+   "dependencias": [
+    "P18-A",
+    "P18-I-02"
+   ],
+   "arquivosAfetados": [
+    "engine/src/agentes.js",
+    "engine/src/schema.js"
+   ],
+   "subtarefas": [],
+   "invariantes": [],
+   "criteriosAceitacao": [
+    "toda mudança de atributo com acontecimento causa"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/perfil.test.js › evolução de atributos unificada no registro"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 2
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-J-01",
+   "fase": "P18",
+   "titulo": "premissa e fichas em JSON geram obra completa em outro gênero",
+   "descricao": "Do JSON ao livro, pronto para revisão: premissa e fichas em JSON geram obra completa em outro gênero.",
+   "categoria": "agencia",
+   "tipo": "subtarefa",
+   "prioridade": "P0",
+   "pai": "P18-J",
+   "requisitos": [
+    "REQ-SEC-153"
+   ],
+   "dependencias": [
+    "P18-E",
+    "P18-F",
+    "P18-G",
+    "P18-H",
+    "P18-I",
+    "P13-C"
+   ],
+   "arquivosAfetados": [
+    "engine/src/obra.js"
+   ],
+   "subtarefas": [],
+   "invariantes": [],
+   "criteriosAceitacao": [
+    "premissa de exemplo de gênero diferente do piloto gera livro inteiro sem código novo",
+    "relatório dos motivos de cada virada"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/json-ao-livro.test.js › premissa e fichas em JSON geram obra completa em outro gênero"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 5
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-J-02",
+   "fase": "P18",
+   "titulo": "exportação anotada para pós-edição com IA",
+   "descricao": "Do JSON ao livro, pronto para revisão: exportação anotada para pós-edição com IA.",
+   "categoria": "agencia",
+   "tipo": "subtarefa",
+   "prioridade": "P0",
+   "pai": "P18-J",
+   "requisitos": [
+    "REQ-SEC-153"
+   ],
+   "dependencias": [
+    "P18-E",
+    "P18-F",
+    "P18-G",
+    "P18-H",
+    "P18-I",
+    "P13-C"
+   ],
+   "arquivosAfetados": [
+    "engine/src/obra.js"
+   ],
+   "subtarefas": [],
+   "invariantes": [],
+   "criteriosAceitacao": [
+    "texto + anotações alinhadas frase a frase (acontecimento, intenção, cadeia de motivos, função do narrador, quem sabe)",
+    "formato documentado"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/json-ao-livro.test.js › exportação anotada para pós-edição com IA"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 3
+  },
+  {
+   "estado": "pendente",
+   "evidencias": [],
+   "id": "P18-J-03",
+   "fase": "P18",
+   "titulo": "benchmark de agência",
+   "descricao": "Do JSON ao livro, pronto para revisão: benchmark de agência.",
+   "categoria": "agencia",
+   "tipo": "subtarefa",
+   "prioridade": "P0",
+   "pai": "P18-J",
+   "requisitos": [
+    "REQ-SEC-153"
+   ],
+   "dependencias": [
+    "P18-E",
+    "P18-F",
+    "P18-G",
+    "P18-H",
+    "P18-I",
+    "P13-C",
+    "P18-J-02"
+   ],
+   "arquivosAfetados": [
+    "engine/src/obra.js"
+   ],
+   "subtarefas": [],
+   "invariantes": [],
+   "criteriosAceitacao": [
+    "ações sem motivo, incoerência, acordos sem desfecho, objetivos esquecidos, motivo citado contra o estado",
+    "métricas + avaliação humana h1"
+   ],
+   "testesObrigatorios": [
+    "tests/agencia/json-ao-livro.test.js › benchmark de agência"
+   ],
+   "riscos": [
+    "regressão de desempenho ou de memória: medir antes e depois"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
+   "estimativaComplexidade": 3
   },
   {
    "estado": "concluida",

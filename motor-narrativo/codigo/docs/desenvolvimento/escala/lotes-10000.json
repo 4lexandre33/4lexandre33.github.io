@@ -1,0 +1,135 @@
+{
+ "tarefa": "P02-G-02",
+ "versaoMotor": "4.70.0",
+ "data": "2026-12-17",
+ "node": "v22.23.5",
+ "opcoes": {
+  "capitulos": 10000,
+  "semente": "lotes",
+  "palavras": 1000,
+  "leve": true,
+  "limites": {
+   "historicoEmMemoria": 6
+  }
+ },
+ "tamanhoLote": 1000,
+ "capitulosContinua": 10000,
+ "capitulosLotes": 10000,
+ "resumoContinua": "8a99cc98a3edcd6b",
+ "resumoLotes": "8a99cc98a3edcd6b",
+ "primeiraDiferenca": -1,
+ "iguais": true,
+ "porLote": [
+  {
+   "de": 1,
+   "ate": 1000,
+   "gerados": 1000,
+   "fim": false,
+   "segundos": 153,
+   "salvoMB": 2.86,
+   "heapMB": 119.9,
+   "resumo": "f8cab9754a7a9b6f",
+   "resumoContinua": "f8cab9754a7a9b6f"
+  },
+  {
+   "de": 1001,
+   "ate": 2000,
+   "gerados": 1000,
+   "fim": false,
+   "segundos": 199,
+   "salvoMB": 4.29,
+   "heapMB": 248.9,
+   "resumo": "4f29b100b380cb75",
+   "resumoContinua": "4f29b100b380cb75"
+  },
+  {
+   "de": 2001,
+   "ate": 3000,
+   "gerados": 1000,
+   "fim": false,
+   "segundos": 259,
+   "salvoMB": 5.7,
+   "heapMB": 173.5,
+   "resumo": "939d00cdd7ed102e",
+   "resumoContinua": "939d00cdd7ed102e"
+  },
+  {
+   "de": 3001,
+   "ate": 4000,
+   "gerados": 1000,
+   "fim": false,
+   "segundos": 337,
+   "salvoMB": 7.01,
+   "heapMB": 348.7,
+   "resumo": "74a6cbeb50c24f0b",
+   "resumoContinua": "74a6cbeb50c24f0b"
+  },
+  {
+   "de": 4001,
+   "ate": 5000,
+   "gerados": 1000,
+   "fim": false,
+   "segundos": 414,
+   "salvoMB": 8.39,
+   "heapMB": 386.6,
+   "resumo": "16dd7168c46f6f08",
+   "resumoContinua": "16dd7168c46f6f08"
+  },
+  {
+   "de": 5001,
+   "ate": 6000,
+   "gerados": 1000,
+   "fim": false,
+   "segundos": 535,
+   "salvoMB": 9.62,
+   "heapMB": 201.8,
+   "resumo": "50744f8d4fca3b82",
+   "resumoContinua": "50744f8d4fca3b82"
+  },
+  {
+   "de": 6001,
+   "ate": 7000,
+   "gerados": 1000,
+   "fim": false,
+   "segundos": 701,
+   "salvoMB": 11.05,
+   "heapMB": 306.5,
+   "resumo": "f68d555e111cc5ce",
+   "resumoContinua": "f68d555e111cc5ce"
+  },
+  {
+   "de": 7001,
+   "ate": 8000,
+   "gerados": 1000,
+   "fim": false,
+   "segundos": 871,
+   "salvoMB": 12.39,
+   "heapMB": 339.4,
+   "resumo": "edb663ff1a3444c7",
+   "resumoContinua": "edb663ff1a3444c7"
+  },
+  {
+   "de": 8001,
+   "ate": 9000,
+   "gerados": 1000,
+   "fim": false,
+   "segundos": 1009,
+   "salvoMB": 13.64,
+   "heapMB": 244.4,
+   "resumo": "be4614c370863a07",
+   "resumoContinua": "be4614c370863a07"
+  },
+  {
+   "de": 9001,
+   "ate": 10000,
+   "gerados": 1000,
+   "fim": true,
+   "segundos": 1199,
+   "salvoMB": 0,
+   "heapMB": 253.7,
+   "resumo": "7a36b218ba4575bc",
+   "resumoContinua": "7a36b218ba4575bc"
+  }
+ ],
+ "segundos": 5681
+}

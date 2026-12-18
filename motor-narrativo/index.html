@@ -785,6 +785,7 @@ var MotorNarrativo = (() => {
     generoDe: () => generoDe,
     gerador: () => gerador,
     gerarFormas: () => gerarFormas,
+    gerarLote: () => gerarLote,
     gerarLugar: () => gerarLugar,
     gerarNome: () => gerarNome,
     gerarObjeto: () => gerarObjeto,
@@ -1229,9 +1230,11 @@ var MotorNarrativo = (() => {
         for (const [k, x] of Object.entries(o)) if (!acessor(k)) alvo[k] = dec3(x, velho[k]);
       }
     };
-    const tabS = dado && typeof dado === "object" ? dado.$S : null;
+    const internar = (x) => x.length <= 64 ? Object.keys({ [x]: 0 })[0] : x;
+    const tabS0 = dado && typeof dado === "object" ? dado.$S : null;
+    const tabS = tabS0 ? tabS0.map((x) => typeof x === "string" ? internar(x) : x) : null;
     const dec2 = (v, atual) => {
-      if (typeof v === "string") return tabS && v[0] === "§" ? tabS[parseInt(v.slice(1), 36)] : v;
+      if (typeof v === "string") return tabS && v[0] === "§" ? tabS[parseInt(v.slice(1), 36)] : internar(v);
       if (v === null || typeof v !== "object") return v;
       if (v.$str != null) return v.$str;
       if (v.$k) {
@@ -3707,7 +3710,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.69.0";
+  var VERSAO = "4.70.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -23841,7 +23844,7 @@ ${corpo.join("\n\n")}`;
   var VALIDACAO = { "embaralhar": { "total": 0.875, "antigo": 0 }, "concordancia": { "total": 1, "antigo": 0 }, "duplicar": { "total": 1, "antigo": 1 }, "semResposta": { "total": 1, "antigo": 0.833 }, "inchar": { "total": 1, "antigo": 1 }, "vocabularioRaro": { "total": 0.792, "antigo": 0 } };
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.69.0";
+  var VERSAO_CHECKPOINT = "4.70.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v) => verboDoMundo(v.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v) => !verboDoMundo(v.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -24315,7 +24318,7 @@ estudar de perto||peq fixo
       return plano[c];
     };
     const usadas = /* @__PURE__ */ new Map();
-    const JANELA = 12;
+    const JANELA2 = 12;
     const GERACAO_MOLDE = 50;
     const usoMolde = /* @__PURE__ */ new Map();
     const usoMoldeVelho = /* @__PURE__ */ new Map();
@@ -25318,7 +25321,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
           if (!EXP.semDiversidade && !DIV.verificar(t2, meta2)) return rej0("repetição de sentido");
         }
         const kU = EXP.usadasTexto ? t2 : chaveMolde(t2);
-        if (usadas.has(kU) && c - usadas.get(kU) < JANELA) return rej0("frase idêntica recente");
+        if (usadas.has(kU) && c - usadas.get(kU) < JANELA2) return rej0("frase idêntica recente");
         const tN = meta2.pensamento ? t2.replace(NOMES_RX, "S") : null;
         if (tN && pensadosObra.has(tN)) return rej0("pensamento já usado na obra");
         if (!meta2.emocao && ["acao", "interior", "descricao", "sumario", "transicao"].includes(meta2.tipo) && (!meta2.quem || meta2.quem === "G")) {
@@ -27139,7 +27142,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         }
       }
       marcar("revisao");
-      for (const [t2, cc] of usadas) if (c - cc >= JANELA) usadas.delete(t2);
+      for (const [t2, cc] of usadas) if (c - cc >= JANELA2) usadas.delete(t2);
       {
         const pc0 = plano[c];
         if (pc0) RASTRO.set(c + 1, { arco: pc0.arco ?? null, titulo: pc0.titulo, central: pc0.central, cenas: [...capitulos[capitulos.length - 1]?.plano || pc0.cenas || []], decisao: pc0.decisaoArco || { decisor: "plano do universo (capítulo fixo ou da saga)" } });
@@ -30855,6 +30858,48 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         return metas.map((m) => ({ ...m }));
       }
     };
+  }
+
+  // engine/src/lotes.js
+  var JANELA = 6;
+  async function gerarLote(opcoes, { salvo = null, tamanho, armazenamento, frio = null, versaoMotor = "", aoCapitulo = null, ceder = true }) {
+    if (!(tamanho >= 1)) throw new Error("lote: informe o tamanho (capítulos por lote)");
+    if (!armazenamento) throw new Error("lote: informe o armazenamento (os textos dos capítulos ficam nele entre os lotes)");
+    if (salvo && salvo.capitulosPlanejados !== opcoes.capitulos) throw new Error(`lote: o salvo planeja ${salvo.capitulosPlanejados} capítulos e as opções, ${opcoes.capitulos}`);
+    const de = salvo ? salvo.capitulosGerados + 1 : 1;
+    const total = opcoes.capitulos;
+    if (de > total) return { salvo, gerados: [], de, ate: de - 1, fim: true };
+    const ate = Math.min(total, de - 1 + tamanho);
+    const controle = {};
+    let ck = null;
+    const recentes = [];
+    const gerados = [];
+    const extra = { armazenamento, ...frio ? { frio } : {}, controle, aoCheckpoint: (c) => {
+      if (c.meta.capitulo === ate) ck = JSON.parse(JSON.stringify(c));
+    } };
+    const it = salvo ? retomarObra(salvo, gerarObra, extra) : gerarObra({ ...opcoes, ...extra });
+    let r;
+    while (!(r = it.next()).done) {
+      const c = r.value;
+      gerados.push({ numero: c.numero, hash: hashTexto(c.texto), palavras: c.palavras });
+      aoCapitulo?.(c);
+      recentes.push({ numero: c.numero, titulo: c.titulo, texto: c.texto, palavras: c.palavras });
+      if (recentes.length > JANELA) recentes.shift();
+      if (c.numero === ate && ate < total) {
+        controle.parar = true;
+        controle.checkpoint = true;
+      }
+      if (ceder) await new Promise((res2) => setTimeout(res2, 0));
+    }
+    if (gerados.length && gerados[0].numero !== de) throw new Error(`lote: esperava começar no capítulo ${de} e começou no ${gerados[0].numero}`);
+    if (ate < total) {
+      await controle.persistido;
+      if (!ck) throw new Error(`lote: o checkpoint do capítulo ${ate} não chegou`);
+      return { salvo: JSON.parse(JSON.stringify(salvarObraPaginada(ck, opcoes, { versaoMotor, recentes }))), gerados, de, ate, fim: false };
+    }
+    const obra = r.value;
+    await obra?.persistir?.();
+    return { salvo: null, obra, gerados, de, ate, fim: true };
   }
 
   // engine/src/index.js

@@ -1,8 +1,8 @@
 # Grafo de tarefas
 
-Gerado de `GRAFO_TAREFAS.json` (365 tarefas). Diagrama completo em `GRAFO_TAREFAS.mmd`. Estados: pendente, pronta, em_implementacao, implementada, integrada, em_validacao, validada, concluida, bloqueada, falhou, requer_correcao, requer_migracao, requer_integracao, regressao_detectada, reaberta.
+Gerado de `GRAFO_TAREFAS.json` (406 tarefas). Diagrama completo em `GRAFO_TAREFAS.mmd`. Estados: pendente, pronta, em_implementacao, implementada, integrada, em_validacao, validada, concluida, bloqueada, falhou, requer_correcao, requer_migracao, requer_integracao, regressao_detectada, reaberta.
 
-110 macrotarefas, 219 subtarefas e 36 correções de defeito. Cada tarefa tem descrição, prioridade, requisitos, dependências, invariantes, critérios de aceitação, testes obrigatórios, riscos, migração, rollback e complexidade (seção 6); o detalhe das subtarefas abertas está no fim deste arquivo.
+120 macrotarefas, 250 subtarefas e 36 correções de defeito. Cada tarefa tem descrição, prioridade, requisitos, dependências, invariantes, critérios de aceitação, testes obrigatórios, riscos, migração, rollback e complexidade (seção 6); o detalhe das subtarefas abertas está no fim deste arquivo.
 
 ## P00
 
@@ -80,7 +80,7 @@ Gerado de `GRAFO_TAREFAS.json` (365 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P02-D | Checkpoints reais com estado e RNG | P0 | 9 | concluida | P02-B, P01-BUG-013, P01-BUG-030, P02-D-01, P02-D-02, P02-D-03 | tests/persistencia/armazenamento.test.js › checkpoint restaura sem reprocessar; tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores; tests/persistencia/checkpoint.test.js › checkpointer recusa formato, versão e hash errados; tests/persistencia/checkpoint.test.js › janela de histórico + checkpoint: retomada continua idêntica; tests/persistencia/checkpoint.test.js › checkpoint de obra com outro número de capítulos é recusado; tests/persistencia/checkpoint.test.js › checkpoint inclui o estado de todos os RNG por subsistema; tests/persistencia/checkpoint.test.js › checkpoint versionado com migração ou recusa explícita; tests/persistencia/checkpoint.test.js › checkpoint corrompido detectado pelo hash |
 | P02-E | Paginação e salvamento de obras paginadas | P0 | 7 | concluida | P02-D, P01-BUG-014, P02-E-01, P02-E-02 | tests/adversariais/defeitos-v4.test.js › BUG-014; tests/persistencia/armazenamento.test.js › obra persiste capítulos arquivados e checkpoints; tests/persistencia/paginacao.test.js › obra paginada salva e retomada sem regenerar capítulos antigos; tests/persistencia/paginacao.test.js › exportação do texto completo lê páginas do armazenamento |
 | P02-F | Recuperação eficiente (Top-K, sem ordenar tudo) | P0 | 7 | concluida | P02-C, P01-BUG-012, P01-BUG-029, P02-F-01 | tests/propriedades/recuperacao.test.js › dá exatamente o mesmo Top-K da varredura completa (sementes, pesos, filtros e revisões variados); tests/propriedades/recuperacao.test.js › com muitos episódios, pontua uma fração pequena e responde mais rápido que a varredura; tests/persistencia/recuperacao.test.js › recuperação Top-K com índice em armazenamento paginado |
-| P02-G | Geração incremental sem limite de 1.000 capítulos | P0 | 10 | pendente | P02-E, P01-BUG-016, P02-G-01, P02-G-02 | — |
+| P02-G | Geração incremental sem limite de 1.000 capítulos | P0 | 10 | concluida | P02-E, P01-BUG-016, P02-G-01, P02-G-02 | tests/escala/incremental.test.js › geração de 10.000 capítulos em modo semântico sem estouro de memória; tests/escala/incremental.test.js › geração retomável em lotes (parar a cada N e continuar) |
 | P02-B-01 | frio em arquivo sobrevive a reinício do processo | P0 | 3 | concluida | P02-A | tests/persistencia/frio-processos.test.js › frio em arquivo sobrevive a reinício do processo |
 | P02-B-02 | base SQLite WASM avaliada com números | P0 | 2 | concluida | P02-A | tests/persistencia/frio-processos.test.js › base SQLite WASM avaliada com números |
 | P02-B-03 | site grava o checkpoint em OPFS quando disponível e em IndexedDB senão | P0 | 3 | concluida | P02-A, P02-B-01 | tools/testar-site.mjs › v4.10 checkpoint |
@@ -95,7 +95,7 @@ Gerado de `GRAFO_TAREFAS.json` (365 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P02-E-02 | exportação do texto completo lê páginas do armazenamento | P0 | 2 | concluida | P02-D | tests/persistencia/paginacao.test.js › exportação do texto completo lê páginas do armazenamento |
 | P02-F-01 | recuperação Top-K com índice em armazenamento paginado | P0 | 3 | concluida | P02-C | tests/persistencia/recuperacao.test.js › recuperação Top-K com índice em armazenamento paginado |
 | P02-G-01 | geração de 10.000 capítulos em modo semântico sem estouro de memória | P0 | 5 | concluida | P02-E, P01-BUG-031 | tests/escala/incremental.test.js › geração de 10.000 capítulos em modo semântico sem estouro de memória |
-| P02-G-02 | geração retomável em lotes (parar a cada N e continuar) | P0 | 3 | pendente | P02-E, P02-G-01 | — |
+| P02-G-02 | geração retomável em lotes (parar a cada N e continuar) | P0 | 3 | concluida | P02-E, P02-G-01 | tests/escala/incremental.test.js › geração retomável em lotes (parar a cada N e continuar) |
 
 ## P03
 
@@ -455,27 +455,62 @@ Gerado de `GRAFO_TAREFAS.json` (365 tarefas). Diagrama completo em `GRAFO_TAREFA
 
 | ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
 |---|---|---|---|---|---|---|
-| P17-A | Auditoria de integração e ablação | P0 | 4 | pendente | P16-H, P16-I, P17-A-01 | — |
+| P17-A | Auditoria de integração e ablação | P0 | 4 | pendente | P16-H, P16-I, P18-J, P17-A-01 | — |
 | P17-B | Verificação de cobertura | P0 | 2 | pendente | P17-A, P17-B-01 | — |
 | P17-C | Correção de pendências finais | P0 | 2 | pendente | P17-B, P17-C-01 | — |
 | P17-D | Relatório final | P0 | 2 | pendente | P17-C, P17-D-01 | — |
-| P17-A-01 | ablação de cada subsistema mostra influência real | P0 | 4 | pendente | P16-H, P16-I | — |
+| P17-A-01 | ablação de cada subsistema mostra influência real | P0 | 4 | pendente | P16-H, P16-I, P18-J | — |
 | P17-B-01 | cobertura de 100% dos requisitos com evidência | P0 | 2 | pendente | P17-A | — |
 | P17-C-01 | pendências finais corrigidas ou registradas | P0 | 2 | pendente | P17-B | — |
 | P17-D-01 | relatório final com números reproduzíveis | P0 | 2 | pendente | P17-C | — |
 
+## P18
+
+| ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
+|---|---|---|---|---|---|---|
+| P18-A | Fontes motivacionais e critérios de avaliação | P0 | 8 | pendente | P05-C, P18-A-01, P18-A-02, P18-A-03 | — |
+| P18-B | Cadeias de porquês (grafo motivacional em camadas) | P0 | 9 | pendente | P18-A, P18-B-01, P18-B-02, P18-B-03 | — |
+| P18-C | Objetivos com durabilidade, mutabilidade e reavaliação | P0 | 8 | pendente | P18-B, P18-C-01, P18-C-02, P18-C-03 | — |
+| P18-D | Deliberação unificada (psicologia e planejamento na geração) | P0 | 15 | pendente | P18-A, P18-C, P18-D-01, P18-D-02, P18-D-03, P18-D-04 | — |
+| P18-E | Acordos, reciprocidade e negociação | P0 | 11 | pendente | P18-D, P05-F, P18-E-01, P18-E-02, P18-E-03, P18-E-04 | — |
+| P18-F | Teoria da mente motivacional na geração | P0 | 9 | pendente | P18-D, P05-E, P18-F-01, P18-F-02, P18-F-03 | — |
+| P18-G | Narrador como agente motivado | P0 | 10 | pendente | P18-D, P08-B, P18-G-01, P18-G-02, P18-G-03 | — |
+| P18-H | Agentes coletivos motivados na geração | P0 | 7 | pendente | P18-D, P05-G, P18-H-01, P18-H-02 | — |
+| P18-I | Perfil de agente extensível e ficha em JSON | P0 | 10 | pendente | P18-A, P18-I-01, P18-I-02, P18-I-03 | — |
+| P18-J | Do JSON ao livro, pronto para revisão | P0 | 11 | pendente | P18-E, P18-F, P18-G, P18-H, P18-I, P13-C, P18-J-01, P18-J-02, P18-J-03 | — |
+| P18-A-01 | catálogo de fontes motivacionais com definição operacional | P0 | 3 | pendente | P05-C | — |
+| P18-A-02 | critérios de avaliação separados das fontes | P0 | 3 | pendente | P05-C | — |
+| P18-A-03 | impulso, hábito e compulsão como fontes explícitas | P0 | 2 | pendente | P05-C, P18-A-02 | — |
+| P18-B-01 | toda intenção voluntária com cadeia de motivos até a raiz | P0 | 4 | pendente | P18-A | — |
+| P18-B-02 | níveis SER a AÇÃO para todos os agentes de qualquer universo | P0 | 3 | pendente | P18-A, P18-B-01 | — |
+| P18-B-03 | consultas por quê e para quê ligadas ao grafo causal | P0 | 2 | pendente | P18-A, P18-B-02 | — |
+| P18-C-01 | durabilidade e mutabilidade dos objetivos | P0 | 3 | pendente | P18-B | — |
+| P18-C-02 | reavaliação contínua com compromisso e custo de abandono | P0 | 3 | pendente | P18-B, P18-C-01 | — |
+| P18-C-03 | transformações de objetivo com motivo | P0 | 2 | pendente | P18-B, P18-C-02 | — |
+| P18-D-01 | deliberador único para personagem, criatura, coletivo e narrador | P0 | 5 | pendente | P18-A, P18-C | — |
+| P18-D-02 | psicologia multicamadas decidindo na geração | P0 | 4 | pendente | P18-A, P18-C, P18-D-01 | — |
+| P18-D-03 | restrições duras antes de preferências | P0 | 2 | pendente | P18-A, P18-C, P18-D-02 | — |
+| P18-D-04 | planejador de metas, HTN e replanejamento na geração | P0 | 4 | pendente | P18-A, P18-C, P18-D-03 | — |
+| P18-E-01 | acordo como entidade do núcleo | P0 | 3 | pendente | P18-D, P05-F | — |
+| P18-E-02 | avaliação do acordo por valor esperado e reavaliação | P0 | 3 | pendente | P18-D, P05-F, P18-E-01 | — |
+| P18-E-03 | negociação com propostas e concessões | P0 | 3 | pendente | P18-D, P05-F, P18-E-02 | — |
+| P18-E-04 | quebra e traição com consequência | P0 | 2 | pendente | P18-D, P05-F, P18-E-03 | — |
+| P18-F-01 | crença sobre desejos e motivos alheios | P0 | 3 | pendente | P18-D, P05-E | — |
+| P18-F-02 | teoria da mente decidindo falas e mentiras na geração | P0 | 3 | pendente | P18-D, P05-E, P18-F-01 | — |
+| P18-F-03 | persuasão e coerção mudam motivos alheios | P0 | 3 | pendente | P18-D, P05-E, P18-F-02 | — |
+| P18-G-01 | objetivos e motivos do narrador | P0 | 3 | pendente | P18-D, P08-B | — |
+| P18-G-02 | as 8 funções do narrador escolhidas por deliberação | P0 | 4 | pendente | P18-D, P08-B, P18-G-01 | — |
+| P18-G-03 | nenhuma ação forçada sem motivo | P0 | 3 | pendente | P18-D, P08-B, P18-G-02 | — |
+| P18-H-01 | coletivos decidindo na geração | P0 | 4 | pendente | P18-D, P05-G | — |
+| P18-H-02 | motivos coletivos e conflito membro × grupo | P0 | 3 | pendente | P18-D, P05-G, P18-H-01 | — |
+| P18-I-01 | registro de atributos em famílias, declarado em dados | P0 | 5 | pendente | P18-A | — |
+| P18-I-02 | ficha de agente em JSON com esquema e arquétipos | P0 | 3 | pendente | P18-A, P18-I-01 | — |
+| P18-I-03 | evolução de atributos unificada no registro | P0 | 2 | pendente | P18-A, P18-I-02 | — |
+| P18-J-01 | premissa e fichas em JSON geram obra completa em outro gênero | P0 | 5 | pendente | P18-E, P18-F, P18-G, P18-H, P18-I, P13-C | — |
+| P18-J-02 | exportação anotada para pós-edição com IA | P0 | 3 | pendente | P18-E, P18-F, P18-G, P18-H, P18-I, P13-C | — |
+| P18-J-03 | benchmark de agência | P0 | 3 | pendente | P18-E, P18-F, P18-G, P18-H, P18-I, P13-C, P18-J-02 | — |
+
 # Detalhe das subtarefas abertas
-
-## P02-G · Geração incremental sem limite de 1.000 capítulos
-
-- **P02-G-01** geração de 10.000 capítulos em modo semântico sem estouro de memória _(concluida, P0, complexidade 5)_
-  - aceita quando: heap estável (crescimento < 5 MB por 1.000 caps depois do aquecimento); registro do maior teste feito
-  - teste: `tests/escala/incremental.test.js › geração de 10.000 capítulos em modo semântico sem estouro de memória`
-  - depende de: P02-E, P01-BUG-031
-- **P02-G-02** geração retomável em lotes (parar a cada N e continuar) _(pendente, P0, complexidade 3)_
-  - aceita quando: 10 lotes de 1.000 = obra contínua (hash dos resumos); sem regeneração
-  - teste: `tests/escala/incremental.test.js › geração retomável em lotes (parar a cada N e continuar)`
-  - depende de: P02-E, P02-G-01
 
 ## P05-F · Relacionamentos com causa rastreável
 
@@ -957,7 +992,7 @@ Gerado de `GRAFO_TAREFAS.json` (365 tarefas). Diagrama completo em `GRAFO_TAREFA
 - **P17-A-01** ablação de cada subsistema mostra influência real _(pendente, P0, complexidade 4)_
   - aceita quando: desligar subsistema muda a medida que ele deveria mudar
   - teste: `tests/integracao/ablacao.test.js › ablação de cada subsistema mostra influência real`
-  - depende de: P16-H, P16-I
+  - depende de: P16-H, P16-I, P18-J
 
 ## P17-B · Verificação de cobertura
 
@@ -979,3 +1014,157 @@ Gerado de `GRAFO_TAREFAS.json` (365 tarefas). Diagrama completo em `GRAFO_TAREFA
   - aceita quando: RELATORIO_FINAL.md com comandos que reproduzem cada número
   - teste: `tests/integracao/grafo-tarefas.test.js › relatório final com números reproduzíveis`
   - depende de: P17-C
+
+## P18-A · Fontes motivacionais e critérios de avaliação
+
+- **P18-A-01** catálogo de fontes motivacionais com definição operacional _(pendente, P0, complexidade 3)_
+  - aceita quando: 19 fontes (necessidade, desejo, dever, missão, benevolência, reciprocidade, lealdade, honra, justiça, medo, impulso, hábito/compulsão, coerção, curiosidade, ideologia, emoção, norma, interesse, prazer) com gatilho, intensidade, decaimento e satisfação; em dados, extensível por universo
+  - teste: `tests/agencia/motivos.test.js › catálogo de fontes motivacionais com definição operacional`
+  - depende de: P05-C
+- **P18-A-02** critérios de avaliação separados das fontes _(pendente, P0, complexidade 3)_
+  - aceita quando: custo-benefício, sucesso, risco, urgência, viabilidade, identidade, moral, reputação, oportunidade, custo de oportunidade, reversibilidade, confiança; cada critério devolve nota e explicação
+  - teste: `tests/agencia/motivos.test.js › critérios de avaliação separados das fontes`
+  - depende de: P05-C
+- **P18-A-03** impulso, hábito e compulsão como fontes explícitas _(pendente, P0, complexidade 2)_
+  - aceita quando: ação impulsiva registrada com fonte e gatilho; o crítico psicológico aceita a ação contra o traço quando a fonte explica
+  - teste: `tests/agencia/motivos.test.js › impulso, hábito e compulsão como fontes explícitas`
+  - depende de: P05-C, P18-A-02
+
+## P18-B · Cadeias de porquês (grafo motivacional em camadas)
+
+- **P18-B-01** toda intenção voluntária com cadeia de motivos até a raiz _(pendente, P0, complexidade 4)_
+  - aceita quando: raiz em valor, identidade, necessidade básica, instinto ou pressão externa; invariante: zero ações voluntárias sem cadeia; sem ciclos
+  - teste: `tests/agencia/porques.test.js › toda intenção voluntária com cadeia de motivos até a raiz`
+  - depende de: P18-A
+- **P18-B-02** níveis SER a AÇÃO para todos os agentes de qualquer universo _(pendente, P0, complexidade 3)_
+  - aceita quando: perfis motivacionais gerados para elencos que não são o do piloto; motivos.js sem dependência de PERFIS fixos
+  - teste: `tests/agencia/porques.test.js › níveis SER a AÇÃO para todos os agentes de qualquer universo`
+  - depende de: P18-A, P18-B-01
+- **P18-B-03** consultas por quê e para quê ligadas ao grafo causal _(pendente, P0, complexidade 2)_
+  - aceita quando: porQue(ação) devolve a cadeia em níveis; o texto cita o motivo do nível pedido pela cena
+  - teste: `tests/agencia/porques.test.js › consultas por quê e para quê ligadas ao grafo causal`
+  - depende de: P18-A, P18-B-02
+
+## P18-C · Objetivos com durabilidade, mutabilidade e reavaliação
+
+- **P18-C-01** durabilidade e mutabilidade dos objetivos _(pendente, P0, complexidade 3)_
+  - aceita quando: momentâneo, temporário, duradouro, permanente × imutável, revisável, condicional; permanente só muda por acontecimento transformador com causa; temporário expira com a condição
+  - teste: `tests/agencia/objetivos-duraveis.test.js › durabilidade e mutabilidade dos objetivos`
+  - depende de: P18-B
+- **P18-C-02** reavaliação contínua com compromisso e custo de abandono _(pendente, P0, complexidade 3)_
+  - aceita quando: reavalia a cada acontecimento relevante, pelos critérios; troca só além do limiar (que depende de traços); cada reavaliação registrada
+  - teste: `tests/agencia/objetivos-duraveis.test.js › reavaliação contínua com compromisso e custo de abandono`
+  - depende de: P18-B, P18-C-01
+- **P18-C-03** transformações de objetivo com motivo _(pendente, P0, complexidade 2)_
+  - aceita quando: substituir, generalizar, especializar, adiar, delegar, abandonar; cada uma com acontecimento e motivo
+  - teste: `tests/agencia/objetivos-duraveis.test.js › transformações de objetivo com motivo`
+  - depende de: P18-B, P18-C-02
+
+## P18-D · Deliberação unificada (psicologia e planejamento na geração)
+
+- **P18-D-01** deliberador único para personagem, criatura, coletivo e narrador _(pendente, P0, complexidade 5)_
+  - aceita quando: fontes → opções → critérios → escolha com explicação e sacrifício; decidirArco, deliberarCena e o diálogo passam por ele
+  - teste: `tests/agencia/deliberacao.test.js › deliberador único para personagem, criatura, coletivo e narrador`
+  - depende de: P18-A, P18-C
+- **P18-D-02** psicologia multicamadas decidindo na geração _(pendente, P0, complexidade 4)_
+  - aceita quando: traços, valores, vieses e conflito interno de psicologia.js entram nas decisões da obra; A/B melhorar sem piorar
+  - teste: `tests/agencia/deliberacao.test.js › psicologia multicamadas decidindo na geração`
+  - depende de: P18-A, P18-C, P18-D-01
+- **P18-D-03** restrições duras antes de preferências _(pendente, P0, complexidade 2)_
+  - aceita quando: opção que viola dever absoluto nunca vence por pontos; empate de critérios vira dilema registrado
+  - teste: `tests/agencia/deliberacao.test.js › restrições duras antes de preferências`
+  - depende de: P18-A, P18-C, P18-D-02
+- **P18-D-04** planejador de metas, HTN e replanejamento na geração _(pendente, P0, complexidade 4)_
+  - aceita quando: planos dos agentes pelo A* de metas e HTN existentes; falha de plano dispara replanejamento registrado
+  - teste: `tests/agencia/deliberacao.test.js › planejador de metas, HTN e replanejamento na geração`
+  - depende de: P18-A, P18-C, P18-D-03
+
+## P18-E · Acordos, reciprocidade e negociação
+
+- **P18-E-01** acordo como entidade do núcleo _(pendente, P0, complexidade 3)_
+  - aceita quando: partes, prestações, contrapartidas, prazo, garantias, testemunhas e estado; pendência de acordo no canal obrigatório da memória
+  - teste: `tests/agencia/acordos.test.js › acordo como entidade do núcleo`
+  - depende de: P18-D, P05-F
+- **P18-E-02** avaliação do acordo por valor esperado e reavaliação _(pendente, P0, complexidade 3)_
+  - aceita quando: A ajuda B por troca só se compensa, ou se outra fonte basta; reavalia a cada acontecimento relevante
+  - teste: `tests/agencia/acordos.test.js › avaliação do acordo por valor esperado e reavaliação`
+  - depende de: P18-D, P05-F, P18-E-01
+- **P18-E-03** negociação com propostas e concessões _(pendente, P0, complexidade 3)_
+  - aceita quando: ofertas registradas em sequência, usando o que cada um acha que o outro quer; sem acordo quando as zonas não se cruzam
+  - teste: `tests/agencia/acordos.test.js › negociação com propostas e concessões`
+  - depende de: P18-D, P05-F, P18-E-02
+- **P18-E-04** quebra e traição com consequência _(pendente, P0, complexidade 2)_
+  - aceita quando: quebra muda confiança, dívida e reputação com causa; terceiros que sabem ajustam
+  - teste: `tests/agencia/acordos.test.js › quebra e traição com consequência`
+  - depende de: P18-D, P05-F, P18-E-03
+
+## P18-F · Teoria da mente motivacional na geração
+
+- **P18-F-01** crença sobre desejos e motivos alheios _(pendente, P0, complexidade 3)_
+  - aceita quando: A acredita que B quer X porque Y, em segunda ordem; erro de leitura de motivo vira conflito narrável
+  - teste: `tests/agencia/mente-motivacional.test.js › crença sobre desejos e motivos alheios`
+  - depende de: P18-D, P05-E
+- **P18-F-02** teoria da mente decidindo falas e mentiras na geração _(pendente, P0, complexidade 3)_
+  - aceita quando: diálogo da obra consulta teoria-mente.js para ocultar, revelar e mentir; A/B
+  - teste: `tests/agencia/mente-motivacional.test.js › teoria da mente decidindo falas e mentiras na geração`
+  - depende de: P18-D, P05-E, P18-F-01
+- **P18-F-03** persuasão e coerção mudam motivos alheios _(pendente, P0, complexidade 3)_
+  - aceita quando: argumento, oferta, ameaça e chantagem com sucesso por traços, relação e crença; o coagido age com a fonte coerção
+  - teste: `tests/agencia/mente-motivacional.test.js › persuasão e coerção mudam motivos alheios`
+  - depende de: P18-D, P05-E, P18-F-02
+
+## P18-G · Narrador como agente motivado
+
+- **P18-G-01** objetivos e motivos do narrador _(pendente, P0, complexidade 3)_
+  - aceita quando: clareza, tensão, surpresa justa, pagamento, tema, ritmo e voz com prioridade; conflito entre objetivos resolvido pelo deliberador
+  - teste: `tests/agencia/narrador-agente.test.js › objetivos e motivos do narrador`
+  - depende de: P18-D, P08-B
+- **P18-G-02** as 8 funções do narrador escolhidas por deliberação _(pendente, P0, complexidade 4)_
+  - aceita quando: representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar e avaliar por objetivo, não por sorteio; distribuição explicável por capítulo; A/B
+  - teste: `tests/agencia/narrador-agente.test.js › as 8 funções do narrador escolhidas por deliberação`
+  - depende de: P18-D, P08-B, P18-G-01
+- **P18-G-03** nenhuma ação forçada sem motivo _(pendente, P0, complexidade 3)_
+  - aceita quando: acontecimento pedido pelo autor sem motivo é adiado ou motivado antes; contagem de ações forçadas = 0 no benchmark
+  - teste: `tests/agencia/narrador-agente.test.js › nenhuma ação forçada sem motivo`
+  - depende de: P18-D, P08-B, P18-G-02
+
+## P18-H · Agentes coletivos motivados na geração
+
+- **P18-H-01** coletivos decidindo na geração _(pendente, P0, complexidade 4)_
+  - aceita quando: organizações e facções decidem pela regra (líder, voto, conselho) em cena e fora de cena; votos e causas registrados; A/B
+  - teste: `tests/agencia/coletivos.test.js › coletivos decidindo na geração`
+  - depende de: P18-D, P05-G
+- **P18-H-02** motivos coletivos e conflito membro × grupo _(pendente, P0, complexidade 3)_
+  - aceita quando: missão, interesse e ideologia do grupo; membro age contra o grupo só com motivo mais forte
+  - teste: `tests/agencia/coletivos.test.js › motivos coletivos e conflito membro × grupo`
+  - depende de: P18-D, P05-G, P18-H-01
+
+## P18-I · Perfil de agente extensível e ficha em JSON
+
+- **P18-I-01** registro de atributos em famílias, declarado em dados _(pendente, P0, complexidade 5)_
+  - aceita quando: centenas de dimensões (traços, valores, necessidades, desejos, medos, hábitos, competências, crenças centrais, papéis, estilos); cada uma com efeito causal declarado; ablação mostra o efeito
+  - teste: `tests/agencia/perfil.test.js › registro de atributos em famílias, declarado em dados`
+  - depende de: P18-A
+- **P18-I-02** ficha de agente em JSON com esquema e arquétipos _(pendente, P0, complexidade 3)_
+  - aceita quando: ficha mínima gera agente completo; campo errado recusado com motivo
+  - teste: `tests/agencia/perfil.test.js › ficha de agente em JSON com esquema e arquétipos`
+  - depende de: P18-A, P18-I-01
+- **P18-I-03** evolução de atributos unificada no registro _(pendente, P0, complexidade 2)_
+  - aceita quando: toda mudança de atributo com acontecimento causa
+  - teste: `tests/agencia/perfil.test.js › evolução de atributos unificada no registro`
+  - depende de: P18-A, P18-I-02
+
+## P18-J · Do JSON ao livro, pronto para revisão
+
+- **P18-J-01** premissa e fichas em JSON geram obra completa em outro gênero _(pendente, P0, complexidade 5)_
+  - aceita quando: premissa de exemplo de gênero diferente do piloto gera livro inteiro sem código novo; relatório dos motivos de cada virada
+  - teste: `tests/agencia/json-ao-livro.test.js › premissa e fichas em JSON geram obra completa em outro gênero`
+  - depende de: P18-E, P18-F, P18-G, P18-H, P18-I, P13-C
+- **P18-J-02** exportação anotada para pós-edição com IA _(pendente, P0, complexidade 3)_
+  - aceita quando: texto + anotações alinhadas frase a frase (acontecimento, intenção, cadeia de motivos, função do narrador, quem sabe); formato documentado
+  - teste: `tests/agencia/json-ao-livro.test.js › exportação anotada para pós-edição com IA`
+  - depende de: P18-E, P18-F, P18-G, P18-H, P18-I, P13-C
+- **P18-J-03** benchmark de agência _(pendente, P0, complexidade 3)_
+  - aceita quando: ações sem motivo, incoerência, acordos sem desfecho, objetivos esquecidos, motivo citado contra o estado; métricas + avaliação humana h1
+  - teste: `tests/agencia/json-ao-livro.test.js › benchmark de agência`
+  - depende de: P18-E, P18-F, P18-G, P18-H, P18-I, P13-C, P18-J-02

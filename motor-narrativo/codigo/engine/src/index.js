@@ -802,3 +802,4 @@ export { planejarAEstrela, criarExecutorDeMetas, faltaDaMeta } from './planejado
 export { criarCalendario, criarTempoDoDiscurso, rota as rotaEntreLugares, perceptores, dentroDe, MEIOS, TIPOS_LUGAR } from './espaco-tempo.js'; // v4.24 · P03-E
 export { contradiz as contradizEvento, menciona as mencionaEvento, cobertura as coberturaDeEventos } from './correspondencia.js'; // v4.26 · P03-G-03
 export { RETORICA_PRECONDICOES, expressoesDe, fundamentar } from './retorica.js'; // v4.61 · BUG-027
+export { gerarLote } from './lotes.js'; // v4.70 · P02-G-02

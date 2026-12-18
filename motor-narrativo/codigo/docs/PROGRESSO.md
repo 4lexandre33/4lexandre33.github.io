@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-17 · v4.70.0 · Especificação mestra v6, incremento 70 (gerar em partes, parar e continuar depois)
+
+Agora dá para escrever uma obra longa em partes: gerar 1.000 capítulos, parar, fechar tudo e continuar em outro momento do ponto exato. Testamos 10.000 capítulos feitos em 10 partes, cada uma num processo novo, e o livro saiu idêntico ao feito de uma vez só, sem refazer nenhum capítulo. No caminho, achamos por que a continuação ficava lenta e corrigimos a causa principal. Ainda sobra uma pequena diferença de velocidade.
+
 ## 2026-12-17 · v4.69.0 · Especificação mestra v6, incremento 69 (10.000 capítulos com a memória estável)
 
 A meta foi atingida: numa obra de 10.000 capítulos, a memória usada pelo motor cresce menos de 5 MB a cada 1.000 capítulos depois do começo (4,46). O que ainda crescia era o índice que os personagens principais usam para se lembrar do passado. Agora a parte antiga desse índice fica guardada junto com as lembranças antigas no disco, e na memória fica só um filtro pequeno que diz onde procurar. As lembranças recuperadas são exatamente as mesmas, e o livro de 10.000 capítulos saiu palavra por palavra igual, 12 minutos mais rápido.

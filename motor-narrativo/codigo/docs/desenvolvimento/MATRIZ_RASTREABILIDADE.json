@@ -487,9 +487,20 @@
    "P02-G"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/escala/incremental.test.js › geração de 10.000 capítulos em modo semântico sem estouro de memória",
+    "data": "2026-12-18"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/escala/incremental.test.js › geração retomável em lotes (parar a cada N e continuar)",
+    "data": "2026-12-18"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-024",
@@ -607,7 +618,7 @@
    "P16-D"
   ],
   "estados": [
-   "validada",
+   "concluida",
    "pendente"
   ],
   "evidencias": [
@@ -635,6 +646,21 @@
     "tipo": "teste",
     "ref": "tests/persistencia/checkpoint.test.js › checkpoint de obra com outro número de capítulos é recusado",
     "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/persistencia/checkpoint.test.js › checkpoint inclui o estado de todos os RNG por subsistema",
+    "data": "2026-12-17"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/persistencia/checkpoint.test.js › checkpoint versionado com migração ou recusa explícita",
+    "data": "2026-12-17"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/persistencia/checkpoint.test.js › checkpoint corrompido detectado pelo hash",
+    "data": "2026-12-17"
    }
   ]
  },
@@ -645,7 +671,7 @@
    "P02-E"
   ],
   "estados": [
-   "validada"
+   "concluida"
   ],
   "evidencias": [
    {
@@ -657,6 +683,16 @@
     "tipo": "teste",
     "ref": "tests/persistencia/armazenamento.test.js › obra persiste capítulos arquivados e checkpoints",
     "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/persistencia/paginacao.test.js › obra paginada salva e retomada sem regenerar capítulos antigos",
+    "data": "2026-12-17"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/persistencia/paginacao.test.js › exportação do texto completo lê páginas do armazenamento",
+    "data": "2026-12-17"
    }
   ]
  },
@@ -2179,13 +2215,18 @@
    "P15-C"
   ],
   "estados": [
-   "implementada"
+   "concluida"
   ],
   "evidencias": [
    {
     "tipo": "teste",
     "ref": "tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores",
     "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/regressao/determinismo.test.js › RNG separado por subsistema com semente derivada da decisão",
+    "data": "2026-12-16"
    }
   ]
  },
@@ -2505,6 +2546,116 @@
   "titulo": "OBJETIVO DEFINITIVO",
   "tarefas": [
    "P17-D"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-144",
+  "titulo": "TAXONOMIA DE FONTES MOTIVACIONAIS E CRITÉRIOS DE AVALIAÇÃO",
+  "tarefas": [
+   "P18-A"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-145",
+  "titulo": "CADEIAS DE PORQUÊS (GRAFO MOTIVACIONAL EM CAMADAS)",
+  "tarefas": [
+   "P18-B"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-146",
+  "titulo": "OBJETIVOS COM DURABILIDADE, MUTABILIDADE E REAVALIAÇÃO CONTÍNUA",
+  "tarefas": [
+   "P18-C"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-147",
+  "titulo": "DELIBERAÇÃO UNIFICADA",
+  "tarefas": [
+   "P18-D"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-148",
+  "titulo": "ACORDOS, RECIPROCIDADE E NEGOCIAÇÃO",
+  "tarefas": [
+   "P18-E"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-149",
+  "titulo": "TEORIA DA MENTE MOTIVACIONAL",
+  "tarefas": [
+   "P18-F"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-150",
+  "titulo": "O NARRADOR COMO AGENTE MOTIVADO",
+  "tarefas": [
+   "P18-G"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-151",
+  "titulo": "AGENTES COLETIVOS MOTIVADOS",
+  "tarefas": [
+   "P18-H"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-152",
+  "titulo": "PERFIL DE AGENTE EXTENSÍVEL",
+  "tarefas": [
+   "P18-I"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-SEC-153",
+  "titulo": "DO JSON AO LIVRO, PRONTO PARA REVISÃO",
+  "tarefas": [
+   "P18-J"
   ],
   "estados": [
    "pendente"
@@ -2841,9 +2992,15 @@
    "P01-BUG-020"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-020 revisão reconcilia eventos das frases que corta ou troca",
+    "data": "2026-12-16"
+   }
+  ]
  },
  {
   "requisito": "REQ-BUG-021",
@@ -2869,9 +3026,15 @@
    "P01-BUG-022"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-022 inventário do viajante influencia a geração: chegada, posse no núcleo, gestos nas cenas, próxima travessia",
+    "data": "2026-12-16"
+   }
+  ]
  },
  {
   "requisito": "REQ-BUG-023",
@@ -2924,9 +3087,15 @@
    "P01-BUG-025"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-025 toda descrição tem finalidade narrativa registrada",
+    "data": "2026-12-16"
+   }
+  ]
  },
  {
   "requisito": "REQ-BUG-026",
@@ -2952,9 +3121,15 @@
    "P01-BUG-027"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-027 retórica de importância tem pré-condições declaradas",
+    "data": "2026-12-16"
+   }
+  ]
  },
  {
   "requisito": "REQ-BUG-028",
@@ -2963,9 +3138,15 @@
    "P01-BUG-028"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-028 memória de saturação: nenhuma frase aparece mais de duas vezes dentro da janela de capítulos",
+    "data": "2026-12-17"
+   }
+  ]
  },
  {
   "requisito": "REQ-BUG-029",
@@ -3092,9 +3273,15 @@
    "P01-BUG-033"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-033 ritmo não é uma curva global periódica",
+    "data": "2026-12-17"
+   }
+  ]
  },
  {
   "requisito": "REQ-BUG-034",
@@ -3103,9 +3290,15 @@
    "P01-BUG-034"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-034 avaliação com humanos na calibração",
+    "data": "2026-12-17"
+   }
+  ]
  },
  {
   "requisito": "REQ-BUG-035",
@@ -3114,9 +3307,15 @@
    "P01-BUG-035"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-035 maioria das ações sai da gramática composicional",
+    "data": "2026-12-17"
+   }
+  ]
  },
  {
   "requisito": "REQ-BUG-036",
@@ -3377,7 +3576,7 @@
    "P16-A"
   ],
   "estados": [
-   "validada",
+   "concluida",
    "concluida"
   ],
   "evidencias": [
@@ -3408,6 +3607,21 @@
    },
    {
     "tipo": "teste",
+    "ref": "tests/persistencia/checkpoint.test.js › checkpoint inclui o estado de todos os RNG por subsistema",
+    "data": "2026-12-17"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/persistencia/checkpoint.test.js › checkpoint versionado com migração ou recusa explícita",
+    "data": "2026-12-17"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/persistencia/checkpoint.test.js › checkpoint corrompido detectado pelo hash",
+    "data": "2026-12-17"
+   },
+   {
+    "tipo": "teste",
     "ref": "tests/propriedades/invariantes.test.js › 2 · entidade possui identidade estável",
     "data": "2026-12-14"
    },
@@ -3426,7 +3640,7 @@
    "P16-A"
   ],
   "estados": [
-   "validada",
+   "concluida",
    "concluida"
   ],
   "evidencias": [
@@ -3439,6 +3653,16 @@
     "tipo": "teste",
     "ref": "tests/persistencia/armazenamento.test.js › obra persiste capítulos arquivados e checkpoints",
     "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/persistencia/paginacao.test.js › obra paginada salva e retomada sem regenerar capítulos antigos",
+    "data": "2026-12-17"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/persistencia/paginacao.test.js › exportação do texto completo lê páginas do armazenamento",
+    "data": "2026-12-17"
    },
    {
     "tipo": "teste",
@@ -3732,7 +3956,7 @@
    "P16-A"
   ],
   "estados": [
-   "implementada",
+   "concluida",
    "concluida"
   ],
   "evidencias": [
@@ -3740,6 +3964,11 @@
     "tipo": "teste",
     "ref": "tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores",
     "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/regressao/determinismo.test.js › RNG separado por subsistema com semente derivada da decisão",
+    "data": "2026-12-16"
    },
    {
     "tipo": "teste",

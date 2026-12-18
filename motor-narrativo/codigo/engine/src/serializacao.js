@@ -93,9 +93,13 @@ export function decodificar(dado, { pinos = new Map(), estaticos = new Map(), cl
     else if (corpo.$K) { const velho = ehObj(fonte) ? { ...fonte } : {}; for (const k of Object.keys(alvo)) delete alvo[k]; for (const l of corpo.$K) { const vo = ehObj(velho[l[0]]) ? velho[l[0]] : {}; const x = {}; corpo.$O[l[1]].forEach((c, j) => { x[c] = dec(l[j + 2], vo[c]); }); alvo[l[0]] = x; } }
     else { const o = corpo.$o || corpo.o; const velho = ehObj(fonte) ? { ...fonte } : {}; const acessor = (k) => !!Object.getOwnPropertyDescriptor(alvo, k)?.get; for (const k of Object.keys(alvo)) if (!(k in o) && !acessor(k)) delete alvo[k]; for (const [k, x] of Object.entries(o)) if (!acessor(k)) alvo[k] = dec(x, velho[k]); }
   };
-  const tabS = dado && typeof dado === 'object' ? dado.$S : null;
+  // v4.70 · P02-G-02: strings curtas restauradas viram as mesmas strings internas que o motor usa como chave. Vindas do
+  // JSON, elas eram cópias que o V8 transforma em referências indiretas ao serem usadas como chave; comparar e procurar
+  // com elas (includes, Map) ficava várias vezes mais lento, e a sessão retomada de uma obra longa ia ao dobro do tempo.
+  const internar = (x) => (x.length <= 64 ? Object.keys({ [x]: 0 })[0] : x);
+  const tabS0 = dado && typeof dado === 'object' ? dado.$S : null; const tabS = tabS0 ? tabS0.map((x) => (typeof x === 'string' ? internar(x) : x)) : null;
   const dec = (v, atual) => {
-    if (typeof v === 'string') return tabS && v[0] === '§' ? tabS[parseInt(v.slice(1), 36)] : v;
+    if (typeof v === 'string') return tabS && v[0] === '§' ? tabS[parseInt(v.slice(1), 36)] : internar(v);
     if (v === null || typeof v !== 'object') return v;
     if (v.$str != null) return v.$str;
     if (v.$k) { if (typeof atual !== 'function') throw new Error(`função viva sem correspondente na restauração: ${v.$k}`); return atual; }

@@ -5211,3 +5211,142 @@ Essa é a filosofia central de toda a implementação.
 Construa o grafo, valide sua cobertura, execute suas tarefas, corrija todos os problemas, implemente todos os sistemas necessários, integre integralmente a arquitetura, teste continuamente e prossiga até que todos os requisitos obrigatórios estejam efetivamente satisfeitos.
 
 FIM DA ESPECIFICAÇÃO MESTRA.
+---
+
+# EXTENSÃO 2026-12 · AGÊNCIA MOTIVACIONAL UNIFICADA
+
+Pedido do autor do projeto: narrador, personagens, criaturas e grupos são agentes que fazem escolhas. Toda ação e toda intenção têm motivo, e todo motivo tem motivos, em camadas. Objetivos podem ser permanentes, duradouros, temporários ou momentâneos, imutáveis ou revisáveis. A partir de informações declaradas (por exemplo, em JSON), o motor deve escrever um livro completo, coerente e consistente, que sirva de base para uma revisão posterior com inteligência artificial, em qualquer gênero de ficção.
+
+Auditoria de partida (v4.70): os agentes são BDI com 18 traços, 8 necessidades, GOAP e dilemas, mas a utilidade de um objetivo é uma fórmula linear curta. Não existem tipos de motivo, critérios de avaliação separados, acordos entre agentes nem cadeias de porquês usadas na decisão. `motivos.js` só dá textura (perfis fixos do elenco do piloto). `psicologia.js`, `teoria-mente.js`, os operadores de `coletivos.js`, o planejador A* de metas, o HTN de níveis e o executor com replanejamento existem e passam nos testes, mas não participam da geração da obra. O narrador é um diretor com regras de ofício, não um agente com objetivos e motivos próprios.
+
+## 144. TAXONOMIA DE FONTES MOTIVACIONAIS E CRITÉRIOS DE AVALIAÇÃO
+
+Separar o que move um agente (fonte) de como ele julga se vale a pena (critério).
+
+Fontes motivacionais, cada uma com definição operacional, gatilhos, intensidade, decaimento e o que a satisfaz:
+
+- Necessidade (física, segurança, pertencimento, estima, realização).
+- Desejo (os 16 desejos básicos e desejos específicos do agente).
+- Dever e obrigação (promessa, dívida, papel social, lei, juramento).
+- Missão e vocação (propósito assumido, de longo prazo).
+- Benevolência e altruísmo (ajudar sem contrapartida; compaixão).
+- Reciprocidade e acordo (ajudar para ser ajudado; troca).
+- Lealdade e pertencimento (a pessoa, família, grupo, causa).
+- Honra, identidade e autoimagem.
+- Justiça, vingança e reparação.
+- Medo, aversão e evitação.
+- Instinto e impulso (reação imediata, sem deliberação).
+- Hábito, compulsão e vício (repetição que escapa ao controle).
+- Coerção (ameaça, chantagem, ordem sob força).
+- Curiosidade e busca de conhecimento.
+- Ideologia, fé e valores.
+- Emoção do momento (raiva, paixão, pânico).
+- Norma social e expectativa alheia.
+- Interesse material, poder e status.
+- Prazer e conforto.
+
+Critérios de avaliação, cada um com nota e explicação: custo-benefício, probabilidade de sucesso, risco, urgência, viabilidade (recursos e caminho), coerência com a identidade, legitimidade moral segundo os valores do agente, custo social e de reputação, oportunidade, custo de oportunidade, reversibilidade, confiança nos outros envolvidos.
+
+Até as ações que parecem sem motivo têm uma fonte (impulso, hábito, compulsão, emoção do momento) e um gatilho registrados.
+
+Fontes e critérios entram por dados, extensíveis por universo e por gênero.
+
+---
+
+## 145. CADEIAS DE PORQUÊS (GRAFO MOTIVACIONAL EM CAMADAS)
+
+Todo objetivo e toda intenção voluntária têm ao menos um motivo. Todo motivo tem motivo, até uma raiz: valor, identidade, necessidade básica, instinto ou pressão externa.
+
+Níveis: SER (identidade) → PROJETO (princípio de vida) → PROGRAMA (arco) → SEQUÊNCIA (cena) → AÇÃO (frase), para todos os agentes de qualquer universo, não só o elenco do piloto.
+
+Consultas "por quê" (para cima) e "para quê" (para baixo) em qualquer nível, ligadas ao grafo causal. O texto pode citar o motivo do nível certo.
+
+Invariante: nenhuma ação voluntária sem cadeia até a raiz. A profundidade e a ausência de ciclos são verificadas.
+
+---
+
+## 146. OBJETIVOS COM DURABILIDADE, MUTABILIDADE E REAVALIAÇÃO CONTÍNUA
+
+Durabilidade: momentâneo, temporário, duradouro, permanente (identitário).
+
+Mutabilidade: imutável, revisável, condicional.
+
+Um objetivo permanente só muda por acontecimento transformador, com causa. Um objetivo temporário expira com a sua condição.
+
+Reavaliação contínua: a cada acontecimento relevante para o objetivo, o agente reavalia pelos critérios da seção 144. Há compromisso (limiar de troca, que depende de traços) e custo de abandono. Cada reavaliação fica registrada com os critérios.
+
+Transformações com motivo e acontecimento: substituir, generalizar, especializar, adiar, delegar, abandonar, frustrar, concluir.
+
+---
+
+## 147. DELIBERAÇÃO UNIFICADA
+
+Um único deliberador para personagens, criaturas, agentes coletivos e o narrador: fontes ativas → opções → avaliação por critérios → escolha, com a explicação (o que mais pesou e o que foi sacrificado).
+
+Restrições duras antes de preferências (ordem lexicográfica): opção que viola um dever absoluto do agente nunca vence por pontos. Quando os critérios empatam, há dilema.
+
+A psicologia multicamadas (traços, valores, vieses, conflito interno), o planejamento (GOAP, HTN, A* de metas) e o replanejamento existentes passam a decidir na geração da obra, com A/B (melhorar sem piorar).
+
+---
+
+## 148. ACORDOS, RECIPROCIDADE E NEGOCIAÇÃO
+
+Acordo como entidade do núcleo: partes, prestações, contrapartidas, prazo, garantias, testemunhas e estado (proposto, aceito, em curso, cumprido, quebrado, renegociado, vencido). Pendências de acordo entram no canal obrigatório da memória.
+
+Avaliação por valor esperado: valor da contrapartida × confiança na outra parte × probabilidade de cumprimento, menos o custo. A ajuda B por troca só se a avaliação compensa, ou se outra fonte basta (benevolência, lealdade, dever). A avaliação é refeita a cada acontecimento relevante.
+
+Negociação: propostas, contrapropostas e concessões, usando o que cada parte acredita que a outra quer. Sem acordo quando as zonas não se cruzam.
+
+Quebra e traição mudam confiança, dívida e reputação, com causa. Terceiros que sabem também ajustam.
+
+---
+
+## 149. TEORIA DA MENTE MOTIVACIONAL
+
+Modelar não só o que os outros sabem, mas o que querem e por quê: "A acredita que B quer X porque Y", em segunda ordem.
+
+Erro de leitura de motivo é matéria narrável (conflito, mal-entendido).
+
+Persuasão e coerção mudam motivos alheios (argumento, oferta, ameaça, chantagem). O sucesso depende de traços, relação e crença. Quem age coagido age com a fonte coerção registrada.
+
+A teoria da mente existente passa a decidir falas, mentiras, persuasão e negociação na geração da obra.
+
+---
+
+## 150. O NARRADOR COMO AGENTE MOTIVADO
+
+O narrador tem objetivos com motivos e prioridades: o contrato com o leitor (clareza, tensão, surpresa justa, pagamento de promessas), o tema, o ritmo e a voz.
+
+As 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) são escolhidas por deliberação, com objetivo e motivo registrados, não por sorteio.
+
+Intenção autoral × motivação do personagem: o narrador não força ação sem motivo suficiente. Um acontecimento pedido pelo autor sem motivo é adiado ou motivado antes (preparação). A contagem de ações forçadas deve ser zero.
+
+---
+
+## 151. AGENTES COLETIVOS MOTIVADOS
+
+Organizações, famílias, facções e multidões com missão, interesses e ideologia, decidindo pela regra própria (líder, voto, conselho) na geração da obra, em cena e fora de cena.
+
+Conflito membro × grupo: um membro age contra o grupo só com motivo mais forte. Lealdade e coerção do grupo pesam.
+
+---
+
+## 152. PERFIL DE AGENTE EXTENSÍVEL
+
+Registro de atributos em famílias (traços, valores, necessidades, desejos, medos, hábitos, competências, crenças centrais, papéis, estilos de fala e de ação), com centenas de dimensões declaradas em dados.
+
+Nenhuma dimensão sem uso: cada uma declara ao menos um efeito causal (em decisão, fala, percepção ou emoção), e a ablação mostra o efeito. A meta não é a contagem de atributos, e sim que cada um mude algo de forma explicável.
+
+Ficha de agente em JSON (personagem, criatura, narrador, coletivo), validada por esquema, com padrões por arquétipo: uma ficha mínima gera um agente completo, e campo errado é recusado com o motivo.
+
+Atributos evoluem por experiência, sempre com o acontecimento causa.
+
+---
+
+## 153. DO JSON AO LIVRO, PRONTO PARA REVISÃO
+
+Premissa, fichas, ponto de partida e destino em JSON geram uma obra completa e coerente, em qualquer gênero, sem código novo.
+
+Exportação para pós-edição com inteligência artificial: o texto e, alinhadas frase a frase, as anotações (acontecimento, intenção, motivo e cadeia, função do narrador, quem sabe o quê).
+
+Benchmark de agência: ações sem motivo, personagens incoerentes, acordos sem desfecho, objetivos esquecidos, motivos citados que contradizem o estado. Métricas automáticas mais a avaliação humana do protocolo h1.

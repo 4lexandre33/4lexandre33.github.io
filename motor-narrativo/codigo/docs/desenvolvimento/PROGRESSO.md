@@ -2,6 +2,45 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Reavaliação · 2026-12-17 · fase P18 (agência motivacional unificada)
+
+- **Pedido do autor:** narrador, personagens, criaturas e grupos como agentes que escolhem. Toda ação com motivo, motivos com motivos em camadas, objetivos duráveis ou mutáveis, critérios como custo-benefício, acordos e negociações, teoria da mente o mais evoluída possível, centenas de atributos comportamentais, e um livro completo a partir de JSON, pronto para revisão com IA.
+- **Auditoria do código (v4.70):**
+  - a decisão dos agentes é uma fórmula linear curta, sem tipos de motivo, critérios separados, acordos nem cadeias de porquês;
+  - `motivos.js` é só textura do elenco do piloto;
+  - `psicologia.js`, `teoria-mente.js`, os operadores de `coletivos.js`, `planejador.js`, `htn-niveis.js` e `replanejamento.js` existem e passam nos testes, mas **não participam da geração**;
+  - o narrador é um diretor com regras, sem objetivos próprios.
+- **Correção de honestidade no grafo:** P05-C, P05-C-02, P05-E, P05-E-02, P05-G, P06-A e P06-E continuam concluídas, porque o critério delas era o módulo, mas ganharam a nota da auditoria e apontam para a subtarefa da P18 que faz a integração.
+- **Extensão da especificação mestra:** seções 144 a 153 (fontes e critérios, cadeias de porquês, objetivos duráveis e mutáveis, deliberação unificada, acordos e negociação, teoria da mente motivacional, narrador agente, coletivos motivados, perfil extensível, do JSON ao livro).
+- **Fase P18 no grafo:** 10 macrotarefas e 31 subtarefas, prioridade P0, testes em `tests/agencia/`. A P17-A (auditoria final) passa a depender da P18-J. O grafo foi de 365 para 406 tarefas e de 194 para 204 requisitos; o progresso por requisitos, de 61,9% para 59,3%.
+- **Análise completa:** documento "Motivação e agência no Motor narrativo: auditoria e plano".
+
+## Incremento 70 · 2026-12-17 · v4.70.0 · P02-G-02 (geração retomável em lotes)
+
+- **O que foi feito:** `gerarLote(opcoes, { salvo, tamanho, armazenamento, frio })` (`engine/src/lotes.js`). Cada lote é uma sessão independente:
+  - começa do zero ou do salvo paginado do lote anterior;
+  - gera até `tamanho` capítulos e para depois do checkpoint;
+  - espera as escritas do armazenamento;
+  - devolve o salvo do próximo lote, com os hashes, os 6 textos recentes e o checkpoint.
+
+  Entre lotes, nada fica na memória do processo. O estado vai no salvo, e os textos e o frio ficam no armazenamento e no arquivo do frio, que podem ser abertos de novo por instâncias novas. Erros com motivo: falta de tamanho, falta de armazenamento, salvo que planeja outro total.
+- **Corrida do critério** (`tools/escala-lotes.mjs`; registro em `docs/desenvolvimento/escala/lotes-10000.json`):
+  - 10.000 capítulos de uma vez contra 10 lotes de 1.000, **cada lote num processo separado** (o salvo passa por um arquivo JSON);
+  - **a mesma obra**: resumo `8a99cc98a3edcd6b` nas duas, conferido capítulo a capítulo e lote a lote;
+  - cada lote gerou só os seus 1.000, começando onde o anterior parou;
+  - o salvo cresce de 2,9 MB (lote 1) a 13,6 MB (lote 9).
+- **Desempenho medido, com causa corrigida:** os lotes somaram 5.677 s, contra 3.498 s da contínua (as duas corridas dividiram os 2 núcleos até a contínua terminar). O último lote levou 1.199 s, contra uns 612 s da contínua no mesmo trecho.
+  - Medição limpa, sem concorrência: retomando do capítulo 1.500, 150 capítulos levavam 24,9 s contra 21,8 s na contínua. Em 300 capítulos, 9% a mais.
+  - Perfil diferencial: o maior custo extra (1,8 s contra 0,09 s) era o `getOwnPropertyDescriptor` do proxy de relações, que procura com `includes`. A lista restaurada tinha os mesmos elementos, mas era 4,7 vezes mais lenta. Uma cópia dela voltava ao normal.
+  - Causa: as strings vindas do JSON do checkpoint, usadas depois como chave, viram referências indiretas no V8, e comparar com elas cai no caminho lento.
+  - Correção: a restauração (`serializacao.js`) devolve as strings curtas (até 64 caracteres) já internalizadas. O custo desse proxy caiu de 1.837 ms para 307 ms.
+  - **Ainda sobra cerca de 19% em 1.500 capítulos** (26,0 s contra 21,8 s). É o aquecimento do compilador, com 1 s no primeiro capítulo e as expressões regulares compiladas de novo, mais pontos menores na memória e no frio. Não foi resolvido.
+- **Testes:**
+  - o registro dos 10 lotes (`geração retomável em lotes`);
+  - lotes ao vivo com sessões novas sobre os mesmos dados (45 capítulos em 20 + 20 + 5) iguais à contínua, com erros com motivo.
+- O formato persistido não muda: as strings internalizadas são as mesmas strings. `VERSAO_CHECKPOINT` mantida.
+- **Texto:** inalterado (hash `3686ada4…`; A/B não se aplica). Suíte: 519 passaram, em 17 minutos, contra 19 antes.
+
 ## Incremento 69 · 2026-12-17 · v4.69.0 · P02-G-01 concluída (10.000 capítulos com heap estável)
 
 - **Resultado** (`tools/escala-incremental.mjs`; registro em `docs/desenvolvimento/escala/registro-10000.json`):

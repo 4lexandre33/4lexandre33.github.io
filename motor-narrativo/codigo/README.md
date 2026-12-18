@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.70 · Geração retomável em lotes (especificação mestra v6, incremento 70)
+
+- `gerarLote(opcoes, { salvo, tamanho, armazenamento, frio })`: cada lote é uma sessão independente que devolve o salvo do próximo. 10 lotes de 1.000 em processos separados = obra contínua (`tools/escala-lotes.mjs`). A restauração do checkpoint internaliza strings curtas (sessão retomada mais rápida).
+
 ## v4.69 · 10.000 capítulos com heap estável (especificação mestra v6, incremento 69)
 
 - Entradas do índice invertido dos blocos frios da memória episódica vão para o próprio bloco, com um filtro Bloom de termos na RAM. Recuperação idêntica. 10.000 capítulos: heap de 41 MB para 81 MB, 4,46 MB a cada 1.000 capítulos (critério: 5), 63 minutos, texto igual ao da v4.68.

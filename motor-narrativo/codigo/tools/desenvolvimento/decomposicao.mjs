@@ -406,6 +406,58 @@ export const DECOMPOSICAO = {
     ['rastreio frase → sintaxe → evento → intenção → arco', 'qualquer frase leva à decisão que a gerou', 3],
     ['inspetor de mundo, agentes e candidatos no site', 'painel mostra estado e rejeições de um capítulo', 3],
   ] },
+  // ── P18: agência motivacional unificada (seções 144–153)
+  'P18-A': { teste: 'tests/agencia/motivos.test.js', itens: [
+    ['catálogo de fontes motivacionais com definição operacional', '19 fontes (necessidade, desejo, dever, missão, benevolência, reciprocidade, lealdade, honra, justiça, medo, impulso, hábito/compulsão, coerção, curiosidade, ideologia, emoção, norma, interesse, prazer) com gatilho, intensidade, decaimento e satisfação | em dados, extensível por universo', 3],
+    ['critérios de avaliação separados das fontes', 'custo-benefício, sucesso, risco, urgência, viabilidade, identidade, moral, reputação, oportunidade, custo de oportunidade, reversibilidade, confiança | cada critério devolve nota e explicação', 3, []],
+    ['impulso, hábito e compulsão como fontes explícitas', 'ação impulsiva registrada com fonte e gatilho | o crítico psicológico aceita a ação contra o traço quando a fonte explica', 2],
+  ] },
+  'P18-B': { teste: 'tests/agencia/porques.test.js', itens: [
+    ['toda intenção voluntária com cadeia de motivos até a raiz', 'raiz em valor, identidade, necessidade básica, instinto ou pressão externa | invariante: zero ações voluntárias sem cadeia; sem ciclos', 4],
+    ['níveis SER a AÇÃO para todos os agentes de qualquer universo', 'perfis motivacionais gerados para elencos que não são o do piloto | motivos.js sem dependência de PERFIS fixos', 3],
+    ['consultas por quê e para quê ligadas ao grafo causal', 'porQue(ação) devolve a cadeia em níveis | o texto cita o motivo do nível pedido pela cena', 2],
+  ] },
+  'P18-C': { teste: 'tests/agencia/objetivos-duraveis.test.js', itens: [
+    ['durabilidade e mutabilidade dos objetivos', 'momentâneo, temporário, duradouro, permanente × imutável, revisável, condicional | permanente só muda por acontecimento transformador com causa; temporário expira com a condição', 3],
+    ['reavaliação contínua com compromisso e custo de abandono', 'reavalia a cada acontecimento relevante, pelos critérios | troca só além do limiar (que depende de traços); cada reavaliação registrada', 3],
+    ['transformações de objetivo com motivo', 'substituir, generalizar, especializar, adiar, delegar, abandonar | cada uma com acontecimento e motivo', 2],
+  ] },
+  'P18-D': { teste: 'tests/agencia/deliberacao.test.js', itens: [
+    ['deliberador único para personagem, criatura, coletivo e narrador', 'fontes → opções → critérios → escolha com explicação e sacrifício | decidirArco, deliberarCena e o diálogo passam por ele', 5, []],
+    ['psicologia multicamadas decidindo na geração', 'traços, valores, vieses e conflito interno de psicologia.js entram nas decisões da obra | A/B melhorar sem piorar', 4],
+    ['restrições duras antes de preferências', 'opção que viola dever absoluto nunca vence por pontos | empate de critérios vira dilema registrado', 2],
+    ['planejador de metas, HTN e replanejamento na geração', 'planos dos agentes pelo A* de metas e HTN existentes | falha de plano dispara replanejamento registrado', 4],
+  ] },
+  'P18-E': { teste: 'tests/agencia/acordos.test.js', itens: [
+    ['acordo como entidade do núcleo', 'partes, prestações, contrapartidas, prazo, garantias, testemunhas e estado | pendência de acordo no canal obrigatório da memória', 3, []],
+    ['avaliação do acordo por valor esperado e reavaliação', 'A ajuda B por troca só se compensa, ou se outra fonte basta | reavalia a cada acontecimento relevante', 3],
+    ['negociação com propostas e concessões', 'ofertas registradas em sequência, usando o que cada um acha que o outro quer | sem acordo quando as zonas não se cruzam', 3],
+    ['quebra e traição com consequência', 'quebra muda confiança, dívida e reputação com causa | terceiros que sabem ajustam', 2],
+  ] },
+  'P18-F': { teste: 'tests/agencia/mente-motivacional.test.js', itens: [
+    ['crença sobre desejos e motivos alheios', 'A acredita que B quer X porque Y, em segunda ordem | erro de leitura de motivo vira conflito narrável', 3, []],
+    ['teoria da mente decidindo falas e mentiras na geração', 'diálogo da obra consulta teoria-mente.js para ocultar, revelar e mentir | A/B', 3],
+    ['persuasão e coerção mudam motivos alheios', 'argumento, oferta, ameaça e chantagem com sucesso por traços, relação e crença | o coagido age com a fonte coerção', 3],
+  ] },
+  'P18-G': { teste: 'tests/agencia/narrador-agente.test.js', itens: [
+    ['objetivos e motivos do narrador', 'clareza, tensão, surpresa justa, pagamento, tema, ritmo e voz com prioridade | conflito entre objetivos resolvido pelo deliberador', 3, []],
+    ['as 8 funções do narrador escolhidas por deliberação', 'representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar e avaliar por objetivo, não por sorteio | distribuição explicável por capítulo; A/B', 4],
+    ['nenhuma ação forçada sem motivo', 'acontecimento pedido pelo autor sem motivo é adiado ou motivado antes | contagem de ações forçadas = 0 no benchmark', 3],
+  ] },
+  'P18-H': { teste: 'tests/agencia/coletivos.test.js', itens: [
+    ['coletivos decidindo na geração', 'organizações e facções decidem pela regra (líder, voto, conselho) em cena e fora de cena | votos e causas registrados; A/B', 4, []],
+    ['motivos coletivos e conflito membro × grupo', 'missão, interesse e ideologia do grupo | membro age contra o grupo só com motivo mais forte', 3],
+  ] },
+  'P18-I': { teste: 'tests/agencia/perfil.test.js', itens: [
+    ['registro de atributos em famílias, declarado em dados', 'centenas de dimensões (traços, valores, necessidades, desejos, medos, hábitos, competências, crenças centrais, papéis, estilos) | cada uma com efeito causal declarado; ablação mostra o efeito', 5, []],
+    ['ficha de agente em JSON com esquema e arquétipos', 'ficha mínima gera agente completo | campo errado recusado com motivo', 3],
+    ['evolução de atributos unificada no registro', 'toda mudança de atributo com acontecimento causa', 2],
+  ] },
+  'P18-J': { teste: 'tests/agencia/json-ao-livro.test.js', itens: [
+    ['premissa e fichas em JSON geram obra completa em outro gênero', 'premissa de exemplo de gênero diferente do piloto gera livro inteiro sem código novo | relatório dos motivos de cada virada', 5, []],
+    ['exportação anotada para pós-edição com IA', 'texto + anotações alinhadas frase a frase (acontecimento, intenção, cadeia de motivos, função do narrador, quem sabe) | formato documentado', 3, []],
+    ['benchmark de agência', 'ações sem motivo, incoerência, acordos sem desfecho, objetivos esquecidos, motivo citado contra o estado | métricas + avaliação humana h1', 3],
+  ] },
   // ── P16: testes
   'P16-A': { teste: 'tests/propriedades/invariantes.test.js', itens: [
     ['as 18 invariantes da seção 127 em testes de propriedade', 'cada invariante com gerador de casos', 4],
@@ -427,4 +479,4 @@ export const DECOMPOSICAO = {
 };
 
 /** Prioridade por fase (seção 6): P0 corrige base; P1 integra inteligência; P2 amplia. */
-export const PRIORIDADE = { P00: 'P0', P01: 'P0', P02: 'P0', P03: 'P0', P04: 'P1', P05: 'P1', P06: 'P1', P07: 'P1', P08: 'P1', P15: 'P1', P16: 'P1', P09: 'P2', P10: 'P2', P11: 'P1', P12: 'P2', P13: 'P1', KB: 'P2', P14: 'P2', P17: 'P0' };
+export const PRIORIDADE = { P00: 'P0', P01: 'P0', P02: 'P0', P03: 'P0', P04: 'P1', P05: 'P1', P06: 'P1', P07: 'P1', P08: 'P1', P15: 'P1', P16: 'P1', P09: 'P2', P10: 'P2', P11: 'P1', P12: 'P2', P13: 'P1', KB: 'P2', P14: 'P2', P17: 'P0', P18: 'P0' };

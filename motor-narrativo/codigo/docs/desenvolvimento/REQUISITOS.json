@@ -1274,6 +1274,96 @@
    "obrigatorio": true
   },
   {
+   "id": "REQ-SEC-144",
+   "origem": "seção 144",
+   "titulo": "TAXONOMIA DE FONTES MOTIVACIONAIS E CRITÉRIOS DE AVALIAÇÃO",
+   "tarefas": [
+    "P18-A"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-145",
+   "origem": "seção 145",
+   "titulo": "CADEIAS DE PORQUÊS (GRAFO MOTIVACIONAL EM CAMADAS)",
+   "tarefas": [
+    "P18-B"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-146",
+   "origem": "seção 146",
+   "titulo": "OBJETIVOS COM DURABILIDADE, MUTABILIDADE E REAVALIAÇÃO CONTÍNUA",
+   "tarefas": [
+    "P18-C"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-147",
+   "origem": "seção 147",
+   "titulo": "DELIBERAÇÃO UNIFICADA",
+   "tarefas": [
+    "P18-D"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-148",
+   "origem": "seção 148",
+   "titulo": "ACORDOS, RECIPROCIDADE E NEGOCIAÇÃO",
+   "tarefas": [
+    "P18-E"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-149",
+   "origem": "seção 149",
+   "titulo": "TEORIA DA MENTE MOTIVACIONAL",
+   "tarefas": [
+    "P18-F"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-150",
+   "origem": "seção 150",
+   "titulo": "O NARRADOR COMO AGENTE MOTIVADO",
+   "tarefas": [
+    "P18-G"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-151",
+   "origem": "seção 151",
+   "titulo": "AGENTES COLETIVOS MOTIVADOS",
+   "tarefas": [
+    "P18-H"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-152",
+   "origem": "seção 152",
+   "titulo": "PERFIL DE AGENTE EXTENSÍVEL",
+   "tarefas": [
+    "P18-I"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-SEC-153",
+   "origem": "seção 153",
+   "titulo": "DO JSON AO LIVRO, PRONTO PARA REVISÃO",
+   "tarefas": [
+    "P18-J"
+   ],
+   "obrigatorio": true
+  },
+  {
    "id": "REQ-BUG-001",
    "origem": "seção 14",
    "titulo": "Personagem morto tenta se mover",

@@ -23,7 +23,7 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-020 | EPISTEMOLOGIA CONSISTENTE | P01-F | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-008; tests/adversariais/defeitos-v4.test.js › BUG-021 presença não é percepção |
 | REQ-SEC-021 | META DE ESCALA EXTREMA | P02-A, P16-E | concluida, pendente | não | tests/persistencia/armazenamento.test.js › adaptador de memória cumpre o contrato; tests/persistencia/armazenamento.test.js › adaptador de arquivos cumpre o contrato; tests/persistencia/armazenamento.test.js › lote interrompido é recuperado |
 | REQ-SEC-022 | RESULTADOS DO TESTE DE ESCALA ANTERIOR | P16-E | pendente | não | — |
-| REQ-SEC-023 | REMOÇÃO DO LIMITE DE 1.000 CAPÍTULOS | P02-G | pendente | não | — |
+| REQ-SEC-023 | REMOÇÃO DO LIMITE DE 1.000 CAPÍTULOS | P02-G | concluida | sim | tests/escala/incremental.test.js › geração de 10.000 capítulos em modo semântico sem estouro de memória; tests/escala/incremental.test.js › geração retomável em lotes (parar a cada N e continuar) |
 | REQ-SEC-024 | ARQUITETURA DE ARMAZENAMENTO HIERÁRQUICO | P02-A, P02-B | concluida, concluida | sim | tests/persistencia/armazenamento.test.js › adaptador de memória cumpre o contrato; tests/persistencia/armazenamento.test.js › adaptador de arquivos cumpre o contrato; tests/persistencia/armazenamento.test.js › lote interrompido é recuperado |
 | REQ-SEC-025 | COMPLEXIDADE ALGORÍTMICA | P02-C | concluida | sim | tests/persistencia/armazenamento.test.js › índices por capítulo e entidade batem com a varredura; tests/persistencia/indices.test.js › índice persistente por entidade consultado sem carregar o histórico |
 | REQ-SEC-026 | CORREÇÃO DA FALHA DE 150 MIL EPISÓDIOS | P02-F | concluida | sim | tests/propriedades/recuperacao.test.js › dá exatamente o mesmo Top-K da varredura completa (sementes, pesos, filtros e revisões variados); tests/propriedades/recuperacao.test.js › com muitos episódios, pontua uma fração pequena e responde mais rápido que a varredura; tests/persistencia/recuperacao.test.js › recuperação Top-K com índice em armazenamento paginado |
@@ -144,6 +144,16 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-141 | seção 141 | P00-B | concluida | sim | tests/integracao/grafo-tarefas.test.js › grafo sem ciclos; tests/integracao/grafo-tarefas.test.js › cobertura documental de 100% das seções; tests/integracao/grafo-tarefas.test.js › a ferramenta recusa concluir |
 | REQ-SEC-142 | RELATÓRIO DE CADA INCREMENTO | P00-B | concluida | sim | tests/integracao/grafo-tarefas.test.js › grafo sem ciclos; tests/integracao/grafo-tarefas.test.js › cobertura documental de 100% das seções; tests/integracao/grafo-tarefas.test.js › a ferramenta recusa concluir |
 | REQ-SEC-143 | OBJETIVO DEFINITIVO | P17-D | pendente | não | — |
+| REQ-SEC-144 | TAXONOMIA DE FONTES MOTIVACIONAIS E CRITÉRIOS DE AVALIAÇÃO | P18-A | pendente | não | — |
+| REQ-SEC-145 | CADEIAS DE PORQUÊS (GRAFO MOTIVACIONAL EM CAMADAS) | P18-B | pendente | não | — |
+| REQ-SEC-146 | OBJETIVOS COM DURABILIDADE, MUTABILIDADE E REAVALIAÇÃO CONTÍNUA | P18-C | pendente | não | — |
+| REQ-SEC-147 | DELIBERAÇÃO UNIFICADA | P18-D | pendente | não | — |
+| REQ-SEC-148 | ACORDOS, RECIPROCIDADE E NEGOCIAÇÃO | P18-E | pendente | não | — |
+| REQ-SEC-149 | TEORIA DA MENTE MOTIVACIONAL | P18-F | pendente | não | — |
+| REQ-SEC-150 | O NARRADOR COMO AGENTE MOTIVADO | P18-G | pendente | não | — |
+| REQ-SEC-151 | AGENTES COLETIVOS MOTIVADOS | P18-H | pendente | não | — |
+| REQ-SEC-152 | PERFIL DE AGENTE EXTENSÍVEL | P18-I | pendente | não | — |
+| REQ-SEC-153 | DO JSON AO LIVRO, PRONTO PARA REVISÃO | P18-J | pendente | não | — |
 | REQ-BUG-001 | Personagem morto tenta se mover | P01-BUG-001 | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-001 |
 | REQ-BUG-002 | Personagem morto tenta abrir porta | P01-BUG-002 | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-002 |
 | REQ-BUG-003 | Morrer e mover na mesma transação | P01-BUG-003 | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-003 |

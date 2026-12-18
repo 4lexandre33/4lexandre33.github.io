@@ -53,4 +53,25 @@ describe('geração incremental sem limite de capítulos', () => {
     for (const t of ['antes da chuva 3', 'treino 41 espada', 'treino 12 0', 'pátio 5', 'nada disso aqui', 'chuva']) { const r = q(fria, { texto: t }); expect(r).toBe(q(quente, { texto: t })); expect(r).toBe(q(fria, { texto: t }, true)); }
     q(fria, { texto: 'nada disso aqui' }); expect(fria.blocosFrios().lidosNaUltimaConsulta).toBe(0); // termo que não está em bloco nenhum: o filtro evita a leitura
   });
+
+  // v4.70 · P02-G-02: a corrida de 10 lotes de 1.000 (cada lote num processo, salvo em arquivo) contra a contínua leva
+  // mais de uma hora; ela é feita por tools/escala-lotes.mjs e deixa o registro em docs/desenvolvimento/escala/.
+  it('geração retomável em lotes (parar a cada N e continuar)', () => {
+    const r = JSON.parse(readFileSync(new URL('../../docs/desenvolvimento/escala/lotes-10000.json', import.meta.url), 'utf8'));
+    expect(r.capitulosContinua).toBe(10000); expect(r.capitulosLotes).toBe(10000); expect(r.tamanhoLote).toBe(1000);
+    expect(r.resumoLotes).toBe(r.resumoContinua); expect(r.primeiraDiferenca).toBe(-1); expect(r.iguais).toBe(true); // a mesma obra (hash dos resumos)
+    expect(r.porLote).toHaveLength(10); // sem regeneração: cada lote gera só os seus 1.000, a partir de onde o anterior parou
+    r.porLote.forEach((x, k) => { expect(x.de).toBe(k * 1000 + 1); expect(x.ate).toBe((k + 1) * 1000); expect(x.gerados).toBe(1000); expect(x.resumo).toBe(x.resumoContinua); });
+  });
+
+  it('lotes ao vivo: sessões novas sobre os mesmos dados dão a obra contínua, sem refazer capítulo', async () => {
+    const op = { capitulos: 45, semente: 'lote-vivo', palavras: 1000, leve: true, limites: { historicoEmMemoria: 6 } };
+    const ref = []; { const it = M.gerarObra(op); let x; while (!(x = it.next()).done) ref.push(M.hashTexto(x.value.texto)); }
+    const A = M.armazenamentoMemoria(); const { criarFrio, baseMemoria } = await import('../../engine/src/frio.js'); const base = baseMemoria();
+    let salvo = null; const hs = []; const lotes = [];
+    for (;;) { const r = await M.gerarLote(op, { salvo, tamanho: 20, armazenamento: A, frio: criarFrio(base) }); lotes.push([r.de, r.ate, r.gerados.length]); hs.push(...r.gerados.map((g) => g.hash)); if (r.fim) break; salvo = JSON.parse(JSON.stringify(r.salvo)); expect(salvo.capitulos.filter((c) => c.texto).length).toBeLessThanOrEqual(6); }
+    expect(lotes).toEqual([[1, 20, 20], [21, 40, 20], [41, 45, 5]]); expect(hs).toEqual(ref);
+    await expect(M.gerarLote(op, { armazenamento: A })).rejects.toThrow(/tamanho/);
+    await expect(M.gerarLote({ ...op, capitulos: 50 }, { salvo: { capitulosPlanejados: 45 }, tamanho: 5, armazenamento: A })).rejects.toThrow(/planeja 45/);
+  }, 300000);
 });
