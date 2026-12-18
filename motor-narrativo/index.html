@@ -3729,7 +3729,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.76.0";
+  var VERSAO = "4.77.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -19010,15 +19010,25 @@ N11.extincao 0.5: sumir desaparecer
     const fim = feixe.map((b) => ({ seq: b.seq, ...pontuarSequencia(b.seq, { central, n, cap1: cap19 }) })).sort((a, b) => b.s - a.s);
     return { melhor: fim[0], alternativas: fim.slice(1, 3), examinados };
   }
-  function criarNarrativa({ nCap, rnd, genero = "realista", largura = 6, ritmoAntigo = false, forcaRitmo = 3, faseDoCapitulo = null, pesoFase = 1 } = {}) {
+  function criarNarrativa({ nCap, rnd, genero = "realista", largura = 6, ritmoAntigo = false, forcaRitmo = 3, faseDoCapitulo = null, pesoFase = 1, controleDiretor = null } = {}) {
     const faseDe = (cap6) => faseDoCapitulo ? faseDoCapitulo(cap6) : null;
     const CTL = { ema: null, descanso: null, decisoes: [] };
-    const FABRICAS = { niSemImplicacao: () => () => ({}), niVies: (quer, pad, peso2 = 3) => (tipo) => {
-      const ta = TENSAO_ARCO[tipo] ?? 0.4;
-      let b = -peso2 * Math.abs(ta - quer);
-      if (pad.length === 2 && pad[0] === pad[1] && pad[0].startsWith(tipo + ":")) b -= 1.5;
-      return +b.toFixed(3);
-    } };
+    const FABRICAS = {
+      niSemImplicacao: () => () => ({}),
+      niVies: (quer, pad, peso2 = 3) => (tipo) => {
+        const ta = TENSAO_ARCO[tipo] ?? 0.4;
+        let b = -peso2 * Math.abs(ta - quer);
+        if (pad.length === 2 && pad[0] === pad[1] && pad[0].startsWith(tipo + ":")) b -= 1.5;
+        return +b.toFixed(3);
+      },
+      // v4.77 · P07-C-01: o mesmo viés, mas com a tensão que cada tipo de capítulo PRODUZ nesta obra (modelo aprendido)
+      niViesModelo: (quer, pad, peso2, tab) => (tipo) => {
+        const ta = tab[tipo] ?? 0.3 + 0.55 * (TENSAO_ARCO[tipo] ?? 0.4);
+        let b = -peso2 * Math.abs(ta - quer);
+        if (pad.length === 2 && pad[0] === pad[1] && pad[0].startsWith(tipo + ":")) b -= 1.5;
+        return +b.toFixed(3);
+      }
+    };
     const ritmo = [];
     const RT = { n: 0, somaT: 0, somaT2: 0, somaDist: 0, repetidos: 0 };
     const planos = [];
@@ -19069,7 +19079,55 @@ N11.extincao 0.5: sumir desaparecer
       }
       return v;
     }
+    function viesControle(cap6) {
+      var _a;
+      const C2 = controleDiretor(cap6);
+      if (!C2 || typeof C2.alvo !== "number") return null;
+      const M2 = CTL.mod || (CTL.mod = { ult: 0, t: {} });
+      for (const m of C2.medidas || []) {
+        if (m.cap <= M2.ult) continue;
+        const r = ritmo.find((x) => x.cap === m.cap);
+        const tipo = r?.arco;
+        if (tipo) {
+          const e = (_a = M2.t)[tipo] || (_a[tipo] = { n: 0, s: 0 });
+          e.n++;
+          e.s = +(e.s + m.tensao).toFixed(4);
+        }
+        CTL.emaD = CTL.emaD == null ? m.tensao : +(0.5 * m.tensao + 0.5 * CTL.emaD).toFixed(4);
+        (CTL.ultD || (CTL.ultD = [])).push(m.tensao);
+        if (CTL.ultD.length > 2) CTL.ultD.shift();
+        M2.ult = m.cap;
+      }
+      const alvo = C2.alvo;
+      const ema = CTL.emaD ?? alvo;
+      const erro = alvo - ema;
+      let modo = CTL.modoD || "manter";
+      if (modo === "manter") {
+        if (erro > 0.12) modo = "subir";
+        else if (erro < -0.12) modo = "baixar";
+      } else if (Math.abs(erro) < 0.05 || modo === "subir" && erro < 0 || modo === "baixar" && erro > 0) modo = "manter";
+      CTL.modoD = modo;
+      if (!CTL.descanso && CTL.ultD?.length === 2 && CTL.ultD.every((x) => x > alvo + 0.15)) CTL.descanso = cap6;
+      else if (CTL.descanso && ema < alvo) CTL.descanso = null;
+      let quer = CTL.descanso ? Math.min(alvo, 0.35) : modo === "manter" ? alvo : alvo + 0.6 * erro;
+      if (CTL.querD != null) quer = Math.max(CTL.querD - 0.2, Math.min(CTL.querD + 0.2, quer));
+      quer = +Math.max(0.1, Math.min(0.95, quer)).toFixed(3);
+      CTL.querD = quer;
+      const tab = {};
+      for (const tipo of Object.keys(TENSAO_ARCO)) {
+        const e = M2.t[tipo];
+        const pri = 0.3 + 0.55 * TENSAO_ARCO[tipo];
+        tab[tipo] = +((2 * pri + (e ? e.s : 0)) / (2 + (e ? e.n : 0))).toFixed(3);
+      }
+      CTL.decisoes.push({ cap: cap6, alvo: +alvo.toFixed(3), ema: +ema.toFixed(3), erro: +erro.toFixed(3), quer, modo: CTL.descanso ? "descanso" : modo, arco: C2.arco ?? null, fase: C2.fase ?? null, controle: "dimensoes" });
+      if (CTL.decisoes.length > 60) CTL.decisoes.shift();
+      return fabricar(FABRICAS, "niViesModelo", quer, ritmo.slice(-2).map((x) => x.padrao), forcaRitmo, tab);
+    }
     function viesArco(cap6) {
+      if (controleDiretor && !ritmoAntigo) {
+        const v = viesControle(cap6);
+        if (v) return v;
+      }
       if (ritmoAntigo) {
         const alvo2 = alvoTensaoAntigo(cap6, nCap);
         const ult2 = ritmo.slice(-2);
@@ -24565,11 +24623,11 @@ ${corpo.join("\n\n")}`;
         })) }
       };
     }
-    return exporEstado({ medirCapitulo: medirCapitulo2, exportar, ultimo: () => caps[caps.length - 1] ?? null }, { caps, ARCO, OBRA, MEM });
+    return exporEstado({ medirCapitulo: medirCapitulo2, exportar, ultimo: () => caps[caps.length - 1] ?? null, ultimos: (n) => caps.slice(-n), alvoDe: (seguido) => alvoCapitulo(G2.alvo, seguido) }, { caps, ARCO, OBRA, MEM });
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.76.0";
+  var VERSAO_CHECKPOINT = "4.77.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v) => verboDoMundo(v.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v) => !verboDoMundo(v.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -24787,7 +24845,21 @@ estudar de perto||peq fixo
       Object.assign(AG2.A.G.tracos, VIAJ.personalidade);
       Object.assign(AG2.A.G.tracosBase, VIAJ.personalidade);
     }
-    const NI = criarNarrativa({ nCap, rnd: rndD, genero: opcoes.genero || U.genero || "realista", largura: LIM.larguraFeixe, ritmoAntigo: !!opcoes.experimento?.ritmoAntigo, forcaRitmo: opcoes.experimento?.forcaRitmo ?? 3, faseDoCapitulo: opcoes.experimento?.ritmoPorPosicao ? null : (cap6) => ARC.faseParaRitmo(cap6), pesoFase: opcoes.experimento?.pesoFase ?? 0 });
+    const NI = criarNarrativa({
+      nCap,
+      rnd: rndD,
+      genero: opcoes.genero || U.genero || "realista",
+      largura: LIM.larguraFeixe,
+      ritmoAntigo: !!opcoes.experimento?.ritmoAntigo,
+      forcaRitmo: opcoes.experimento?.forcaRitmo ?? 3,
+      faseDoCapitulo: opcoes.experimento?.ritmoPorPosicao ? null : (cap6) => ARC.faseParaRitmo(cap6),
+      controleDiretor: opcoes.experimento?.controleAntigo || opcoes.experimento?.ritmoPorPosicao ? null : (cap6) => {
+        const sg = ARC.faseParaRitmo(cap6);
+        return { alvo: DIM.alvoDe(sg).tensao, medidas: DIM.ultimos(3).map((x) => ({ cap: x.cap, tensao: x.tensao })), arco: sg?.arco ?? null, fase: sg?.fase ?? null };
+      },
+      /* v4.77 · P07-C-01 */
+      pesoFase: opcoes.experimento?.pesoFase ?? 0
+    });
     const GC = criarGrafoCausal(NUC, { semPoda: !!opcoes.experimento?.causalCompleto });
     let dentroDeTentativa = 0;
     const emissoesEmTentativa = {};

@@ -119,11 +119,17 @@ export function buscarOrdem(multiset, { central = null, largura = 6, rnd = Math.
   return { melhor: fim[0], alternativas: fim.slice(1, 3), examinados };
 }
 
-export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6, ritmoAntigo = false, forcaRitmo = 3, faseDoCapitulo = null, pesoFase = 1 } = {}) {
+export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6, ritmoAntigo = false, forcaRitmo = 3, faseDoCapitulo = null, pesoFase = 1, controleDiretor = null } = {}) {
   const faseDe = (cap) => (faseDoCapitulo ? faseDoCapitulo(cap) : null); // v4.73 · P07-A-02
   const CTL = { ema: null, descanso: null, decisoes: [] }; // v4.63: estado do controlador de ritmo (vai no checkpoint)
   const FABRICAS = { niSemImplicacao: () => () => ({}), niVies: (quer, pad, peso = 3) => (tipo) => {
       const ta = TENSAO_ARCO[tipo] ?? 0.4; let b = -peso * Math.abs(ta - quer);
+      if (pad.length === 2 && pad[0] === pad[1] && pad[0].startsWith(tipo + ':')) b -= 1.5;
+      return +b.toFixed(3);
+    },
+    // v4.77 · P07-C-01: o mesmo viés, mas com a tensão que cada tipo de capítulo PRODUZ nesta obra (modelo aprendido)
+    niViesModelo: (quer, pad, peso, tab) => (tipo) => {
+      const ta = tab[tipo] ?? 0.3 + 0.55 * (TENSAO_ARCO[tipo] ?? 0.4); let b = -peso * Math.abs(ta - quer);
       if (pad.length === 2 && pad[0] === pad[1] && pad[0].startsWith(tipo + ':')) b -= 1.5;
       return +b.toFixed(3);
     } };
@@ -156,7 +162,36 @@ export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6, ri
     return v;
   }
   /** Viés para a escolha do arco do capítulo `cap`: aproxima da curva-alvo e foge do mesmo padrão repetido. */
+  /**
+   * v4.77 · P07-C-01 (seção 65): controle por erro com a tensão MEDIDA pelos acontecimentos (dimensões do diretor) e o
+   * alvo do ARCO seguido (gênero + fase + tipo), sem a curva global de blocos.
+   * - observado: média móvel exponencial da tensão medida dos capítulos já escritos;
+   * - histerese: o modo só sai de "manter" com |erro| > 0,12 e só volta com |erro| < 0,05 (ou quando o erro troca de lado);
+   * - o pedido corrige 60% do erro e muda no máximo 0,2 por capítulo (sem oscilar);
+   * - descanso: depois de dois capítulos acima do alvo + 0,15, pede descanso até a tensão suavizada voltar para baixo do alvo;
+   * - alavanca: o tipo de capítulo, pela tensão que cada tipo produziu nesta obra (média com a tabela como estimativa
+   *   inicial, peso de duas observações).
+   */
+  function viesControle(cap) {
+    const C = controleDiretor(cap); if (!C || typeof C.alvo !== 'number') return null;
+    const M = (CTL.mod ||= { ult: 0, t: {} });
+    for (const m of C.medidas || []) { if (m.cap <= M.ult) continue; const r = ritmo.find((x) => x.cap === m.cap); const tipo = r?.arco;
+      if (tipo) { const e = (M.t[tipo] ||= { n: 0, s: 0 }); e.n++; e.s = +(e.s + m.tensao).toFixed(4); }
+      CTL.emaD = CTL.emaD == null ? m.tensao : +(0.5 * m.tensao + 0.5 * CTL.emaD).toFixed(4); (CTL.ultD ||= []).push(m.tensao); if (CTL.ultD.length > 2) CTL.ultD.shift(); M.ult = m.cap; }
+    const alvo = C.alvo; const ema = CTL.emaD ?? alvo; const erro = alvo - ema;
+    let modo = CTL.modoD || 'manter';
+    if (modo === 'manter') { if (erro > 0.12) modo = 'subir'; else if (erro < -0.12) modo = 'baixar'; }
+    else if (Math.abs(erro) < 0.05 || (modo === 'subir' && erro < 0) || (modo === 'baixar' && erro > 0)) modo = 'manter';
+    CTL.modoD = modo;
+    if (!CTL.descanso && CTL.ultD?.length === 2 && CTL.ultD.every((x) => x > alvo + 0.15)) CTL.descanso = cap; else if (CTL.descanso && ema < alvo) CTL.descanso = null;
+    let quer = CTL.descanso ? Math.min(alvo, 0.35) : modo === 'manter' ? alvo : alvo + 0.6 * erro;
+    if (CTL.querD != null) quer = Math.max(CTL.querD - 0.2, Math.min(CTL.querD + 0.2, quer)); quer = +Math.max(0.1, Math.min(0.95, quer)).toFixed(3); CTL.querD = quer;
+    const tab = {}; for (const tipo of Object.keys(TENSAO_ARCO)) { const e = M.t[tipo]; const pri = 0.3 + 0.55 * TENSAO_ARCO[tipo]; tab[tipo] = +((2 * pri + (e ? e.s : 0)) / (2 + (e ? e.n : 0))).toFixed(3); }
+    CTL.decisoes.push({ cap, alvo: +alvo.toFixed(3), ema: +ema.toFixed(3), erro: +erro.toFixed(3), quer, modo: CTL.descanso ? 'descanso' : modo, arco: C.arco ?? null, fase: C.fase ?? null, controle: 'dimensoes' }); if (CTL.decisoes.length > 60) CTL.decisoes.shift();
+    return fabricar(FABRICAS, 'niViesModelo', quer, ritmo.slice(-2).map((x) => x.padrao), forcaRitmo, tab);
+  }
   function viesArco(cap) {
+    if (controleDiretor && !ritmoAntigo) { const v = viesControle(cap); if (v) return v; }
     if (ritmoAntigo) { const alvo = alvoTensaoAntigo(cap, nCap); const ult = ritmo.slice(-2); const media = ult.length ? ult.reduce((a, x) => a + x.tensao, 0) / ult.length : alvo; return fabricar(FABRICAS, 'niVies', Math.max(0.1, Math.min(0.95, alvo + (alvo - media) * 0.5)), ult.map((x) => x.padrao)); }
     // v4.63 · seção 65: realimentação. erro = alvo − observado (média móvel exponencial); o pedido corrige parte do erro,
     // dentro de limites; histerese: depois de dois capítulos acima do alvo, descanso até a tensão suavizada voltar para

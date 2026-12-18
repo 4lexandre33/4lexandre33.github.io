@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.77 · Ritmo controlado pelo erro (especificação mestra v6, incremento 77)
+
+- O diretor escolhe o tipo de capítulo pelo erro entre a meta de tensão do arco seguido e a tensão medida pelos acontecimentos, com suavização, histerese, passo limitado e descanso, aprendendo quanta tensão cada tipo de capítulo produz na obra. A/B (24 capítulos, 48 obras): tensão mais perto do alvo (t −3,7), relevância +0,37, demais notas sem queda.
+
 ## v4.76 · Metas do diretor por gênero, arco e cena (especificação mestra v6, incremento 76)
 
 - `obra.dimensoes` traz, em cada cena, capítulo, arco e na obra, o alvo de cada dimensão, o erro (alvo − observado) e recomendações (aumentar tensão, desacelerar, desenvolver emoções…). O alvo soma o gênero (`generoNarrativo`, opção ou manifesto), a fase e o tipo do arco seguido, e o tipo da cena. Só compara; texto inalterado.

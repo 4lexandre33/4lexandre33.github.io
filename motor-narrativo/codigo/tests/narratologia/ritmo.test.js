@@ -1,0 +1,40 @@
+// v4.77 · P07-C-01 (seção 65): controle por erro com a tensão medida pelos acontecimentos e o alvo do arco seguido
+import { describe, it, expect } from 'vitest';
+import * as M from '../../engine/src/index.js';
+import { criarNarrativa } from '../../engine/src/narrativa.js';
+
+describe('controlador de ritmo', () => {
+  it('controle por erro (alvo − observado) com suavização e histerese', () => {
+    // isolado: um diretor cujo "medidor" devolve o que o teste manda
+    let medidas = [], alvo = 0.6; const NI = criarNarrativa({ nCap: 40, rnd: () => 0.5, controleDiretor: () => ({ alvo, medidas, arco: 'arco:o1', fase: 'escalada' }) });
+    const passo = (cap, tensao) => { if (tensao != null) medidas = [...medidas, { cap: cap - 1, tensao }].slice(-3); NI.viesArco(cap); return NI.exportar().controleRitmo.decisoes.at(-1); };
+    // suavização: a média móvel não pula para a última medida
+    let d = passo(2, 0.5); expect(d.ema).toBe(0.5); expect(d.modo).toBe('manter'); // erro 0,10: dentro da faixa morta
+    d = passo(3, 0.4); expect(d.ema).toBe(0.45); expect(d.modo).toBe('subir'); // erro 0,15 > 0,12
+    d = passo(4, 0.6); expect(d.ema).toBe(0.525); expect(d.modo).toBe('subir'); // histerese: erro 0,075 ainda não devolve a "manter"
+    d = passo(5, 0.6); expect(d.modo).toBe('manter'); // erro 0,0375 < 0,05: volta
+    // o pedido muda no máximo 0,2 por capítulo
+    const qs = NI.exportar().controleRitmo.decisoes.map((x) => x.quer); for (let i = 1; i < qs.length; i++) expect(Math.abs(qs[i] - qs[i - 1])).toBeLessThanOrEqual(0.2001);
+    // descanso: dois capítulos bem acima do alvo pedem descanso, e ele dura até a tensão suavizada voltar para baixo do alvo
+    alvo = 0.4; d = passo(6, 0.8); d = passo(7, 0.85); expect(d.modo).toBe('descanso'); expect(d.quer).toBeLessThanOrEqual(0.4);
+    d = passo(8, 0.5); expect(d.modo).toBe('descanso'); d = passo(9, 0.2); d = passo(10, 0.2); expect(d.modo).not.toBe('descanso');
+    for (const x of NI.exportar().controleRitmo.decisoes) { expect(x.controle).toBe('dimensoes'); expect(x.erro).toBeCloseTo(x.alvo - x.ema, 2); }
+  });
+
+  it('na obra: a tensão segue o alvo do arco, sem a curva global e sem oscilar', () => {
+    const N = 24; let dNovo = 0, dAntigo = 0;
+    for (const s of ['rt1', 'rt2', 'rt3', 'rt4']) {
+      const o = M.escreverObra({ capitulos: N, semente: s, palavras: 1200, leve: true }), v = M.escreverObra({ capitulos: N, semente: s, palavras: 1200, leve: true, experimento: { controleAntigo: true } });
+      const dec = o.narrativa.controleRitmo.decisoes; const D = new Map(o.dimensoes.capitulos.map((c) => [c.cap, c]));
+      expect(dec.length).toBeGreaterThan(N / 2);
+      let difCurva = 0;
+      for (const x of dec) { expect(x.controle).toBe('dimensoes'); expect(x.alvo).toBeCloseTo(D.get(x.cap).meta.alvo.tensao, 3); // o alvo é o do arco (gênero + fase + tipo)
+        if (Math.abs(x.alvo - M.alvoTensao(x.cap, N)) > 0.05) difCurva++; }
+      expect(difCurva).toBeGreaterThan(dec.length / 3); // não é a curva global de blocos
+      const md = dec.map((x) => x.modo); for (let i = 3; i < md.length; i++) expect(md[i] === md[i - 2] && md[i - 1] === md[i - 3] && md[i] !== md[i - 1] && md[i] !== 'manter' && md[i - 1] !== 'manter').toBe(false); // nunca sobe-desce-sobe-desce
+      const dist = (x) => x.dimensoes.capitulos.reduce((a, c) => a + Math.abs(c.meta.alvo.tensao - c.tensao), 0) / x.dimensoes.capitulos.length;
+      dNovo += dist(o); dAntigo += dist(v);
+    }
+    expect(dNovo).toBeLessThan(dAntigo); // em média, a tensão medida fica mais perto do alvo do arco que com o controle antigo
+  }, 600000);
+});

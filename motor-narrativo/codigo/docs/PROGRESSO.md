@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-18 · v4.77.0 · Especificação mestra v6, incremento 77 (o diretor passa a corrigir o rumo)
+
+Pela primeira vez o diretor usa o que mede para decidir. Antes de cada capítulo, ele olha quanta tensão a linha da história pede naquele momento e quanta os últimos capítulos de fato entregaram, e escolhe o tipo de capítulo seguinte para corrigir a diferença. Ele faz isso com calma: não muda de ideia a cada capítulo, corrige aos poucos e manda descansar quando a história fica tensa demais por muito tempo. Também aprende com o próprio livro quanta tensão cada tipo de capítulo costuma render. Na comparação com a versão anterior, a tensão ficou mais perto do que cada momento pedia, os capítulos ficaram mais relevantes para a história, e nenhuma nota de qualidade piorou.
+
 ## 2026-12-18 · v4.76.0 · Especificação mestra v6, incremento 76 (o diretor sabe o que cada momento pede)
 
 Agora o diretor sabe o que cada parte do livro deveria provocar no leitor, e compara com o que de fato provoca. A meta vem do gênero (aventura pede mais ação e risco, romance pede intimidade, mistério pede curiosidade), da etapa da linha da história (numa crise, tensão e pressão; numa resolução, alívio e satisfação) e do tipo de cena (luta, conversa, descanso). Em cada cena e capítulo ele aponta o que falta ou sobra, como "aumentar a pressão" ou "deixar algo dar certo". Num capítulo em que a ameaça escalava, por exemplo, ele percebeu que as cenas foram de viagem e conversa e pediu mais pressão. Por enquanto ele só aponta; corrigir o rumo com isso é a próxima etapa. O texto do livro não mudou.

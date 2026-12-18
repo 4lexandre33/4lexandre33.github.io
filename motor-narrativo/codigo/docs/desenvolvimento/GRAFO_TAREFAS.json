@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-18T16:45:39.114Z",
+ "gerado": "2026-12-18T18:19:19.055Z",
  "estados": [
   "pendente",
   "pronta",
@@ -13996,8 +13996,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/narratologia/ritmo.test.js › controle por erro (alvo − observado) com suavização e histerese",
+     "data": "2026-12-18"
+    }
+   ],
    "id": "P07-C-01",
    "fase": "P07",
    "titulo": "controle por erro (alvo − observado) com suavização e histerese",

@@ -2,6 +2,30 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 77 · 2026-12-18 · v4.77.0 · P07-C-01 (controle por erro com suavização e histerese)
+
+- **O que foi feito:** o diretor escolhe o tipo de capítulo por realimentação. O controlador antigo usava a tensão medida por categoria e a onda de blocos de 4 a 8 capítulos; o novo (`viesControle` em `narrativa.js`) usa:
+  - **Alvo:** a meta de tensão do arco que a história segue (gênero + fase + tipo, da P07-B-02). A curva global de blocos deixou de mandar.
+  - **Observado:** a tensão medida pelos acontecimentos (P07-B-01), suavizada por média móvel exponencial (meio a meio).
+  - **Histerese:** o modo sai de "manter" só com |erro| > 0,12 e volta só com |erro| < 0,05 (ou quando o erro troca de lado).
+  - **Pedido:** corrige 60% do erro e muda no máximo 0,2 por capítulo.
+  - **Descanso:** dois capítulos acima do alvo + 0,15 pedem descanso, que dura até a tensão suavizada voltar para baixo do alvo.
+  - **Alavanca:** o tipo de capítulo, pela tensão que cada tipo PRODUZIU nesta obra. É uma média das medidas com a tabela antiga como estimativa inicial (peso de duas observações): o diretor aprende com a própria história.
+  - **Registro:** cada decisão traz alvo, média, erro, pedido, modo, arco e fase (`narrativa.controleRitmo.decisoes`, marcadas `controle: 'dimensoes'`).
+- **A/B** (v4.76 publicada × v4.77; mesmas sementes e mesmo avaliador):
+  - 24 capítulos (48 obras): a tensão medida fica mais perto do alvo do arco (0,154 → 0,145, t = −3,69, melhor em 35/48) e anda mais junto com ele (correlação 0,05 → 0,13, t = 2,81). Oscilação igual (6,4 trocas de modo por obra).
+  - 24 capítulos, texto: nova +0,10 (t 1,44), antiga +0,08 (t 1,67), multi +0,05 (t 1,82); relevância +0,37 ± 0,07 (significativa). Nenhuma dimensão cai significativamente; diversidade −0,19 ± 0,21 e emocional −0,04 ± 0,19. A obra tem 110 palavras a menos (t −2,12, cerca de 0,3%).
+  - 8 capítulos (48 obras): texto idêntico. O controlador só age nos capítulos de escolha livre, depois dos de plano fixo do começo.
+  - Comparado à tentativa da P07-A-02 (só a fase no alvo), desta vez o alvo é melhor (gênero + fase + tipo) e a medida acompanha o drama. Em vez de trocar notas, o texto melhora.
+- **Teste:** `tests/narratologia/ritmo.test.js › controle por erro (alvo − observado) com suavização e histerese`.
+  - Controlador isolado: suavização, faixa morta, histerese na ida e na volta, passo máximo de 0,2, descanso e saída do descanso, erro = alvo − média.
+  - Na obra (mais um teste, em 4 sementes): o alvo de cada decisão é o do arco; em mais de um terço dos capítulos ele difere da curva global; nunca há sobe-desce-sobe-desce; a tensão medida fica, em média, mais perto do alvo que com o controle antigo.
+- **Grafo:** P07-C-01 concluída (a P07-C-02, saturação e descanso, completa a macro). 417 tarefas, 234 concluídas, 61,2% dos requisitos atendidos.
+- **Experimento:** `experimento.controleAntigo` volta ao controle antigo.
+- **Limites:**
+  - a alavanca ainda é só o tipo do capítulo; a tensão depende muito do que a simulação faz acontecer, e a distância ao alvo caiu pouco (6%). A P07-C-02 (recuperação e saturação) e o plano de cenas guiado pelas metas (P12) são as próximas alavancas;
+  - a medida antiga (`narrativa.ritmo`, `distanciaAlvo`) continua sendo registrada pela curva antiga, para comparação.
+
 ## Incremento 76 · 2026-12-18 · v4.76.0 · P07-B-02 (metas por arco, gênero e cena)
 
 - **O que foi feito:** o diretor tem metas para as 28 dimensões e compara observado × alvo em cada nível (`engine/src/dimensoes.js`).

@@ -252,7 +252,7 @@ Gerado de `GRAFO_TAREFAS.json` (417 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P07-A-03 | arcos adormecidos e retomados | P0 | 2 | concluida | P06-A, P07-A-02 | tests/narratologia/arcos.test.js › arcos adormecidos e retomados |
 | P07-B-01 | 28 dimensões medidas por nível narrativo | P0 | 4 | concluida | P07-A | tests/narratologia/diretor.test.js › 28 dimensões medidas por nível narrativo |
 | P07-B-02 | metas por arco, gênero e cena | P0 | 3 | concluida | P07-A, P07-B-01 | tests/narratologia/diretor.test.js › metas por arco, gênero e cena |
-| P07-C-01 | controle por erro (alvo − observado) com suavização e histerese | P0 | 4 | pendente | P07-B, P01-BUG-033 | — |
+| P07-C-01 | controle por erro (alvo − observado) com suavização e histerese | P0 | 4 | concluida | P07-B, P01-BUG-033 | tests/narratologia/ritmo.test.js › controle por erro (alvo − observado) com suavização e histerese |
 | P07-C-02 | memória de saturação e descanso | P0 | 2 | pendente | P07-B, P07-C-01 | — |
 | P07-D-01 | suspense, curiosidade e surpresa como medidas separadas | P0 | 3 | pendente | P04-E, P07-B | — |
 | P07-D-02 | improbabilidade sem plausibilidade não é recompensada | P0 | 2 | pendente | P04-E, P07-B, P07-D-01 | — |
@@ -540,7 +540,7 @@ Gerado de `GRAFO_TAREFAS.json` (417 tarefas). Diagrama completo em `GRAFO_TAREFA
 
 ## P07-C · Controle adaptativo de ritmo (substitui a curva global)
 
-- **P07-C-01** controle por erro (alvo − observado) com suavização e histerese _(pendente, P0, complexidade 4)_
+- **P07-C-01** controle por erro (alvo − observado) com suavização e histerese _(concluida, P0, complexidade 4)_
   - aceita quando: tensão segue o alvo do arco sem oscilar; sem a curva global como autoridade
   - teste: `tests/narratologia/ritmo.test.js › controle por erro (alvo − observado) com suavização e histerese`
   - depende de: P07-B, P01-BUG-033

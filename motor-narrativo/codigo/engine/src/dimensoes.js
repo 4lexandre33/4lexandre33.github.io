@@ -228,5 +228,5 @@ export function criarDimensoes({ janela = 60, maxArcos = 60, genero = 'drama', m
       obra: { capitulos: OBRA.n, arcosForaDaJanela: OBRA.arcosForaDaJanela || 0, media: media(OBRA.soma, OBRA.n), alvo: media(OBRA.na || {}, OBRA.n), erro: erroDe(media(OBRA.na || {}, OBRA.n), media(OBRA.soma, OBRA.n)), desvio: Object.fromEntries(DIMENSOES.map((k) => { const m = (OBRA.soma[k] || 0) / Math.max(1, OBRA.n); return [k, +Math.sqrt(Math.max(0, (OBRA.soma2[k] || 0) / Math.max(1, OBRA.n) - m * m)).toFixed(3)]; })) },
     };
   }
-  return exporEstado({ medirCapitulo, exportar, ultimo: () => caps[caps.length - 1] ?? null }, { caps, ARCO, OBRA, MEM });
+  return exporEstado({ medirCapitulo, exportar, ultimo: () => caps[caps.length - 1] ?? null, ultimos: (n) => caps.slice(-n), alvoDe: (seguido) => alvoCapitulo(G.alvo, seguido) }, { caps, ARCO, OBRA, MEM });
 }
