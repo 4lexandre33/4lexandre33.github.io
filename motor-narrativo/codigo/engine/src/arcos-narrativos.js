@@ -81,8 +81,14 @@ export function criarArcos({ nomeDe = (x) => x, limiteAdormecido = 8 } = {}) {
   const marcar = (a, ev, cap, causa) => { (a.historico ||= []).push({ cap, campo: 'evento', de: null, para: ev, causa }); (a.eventos ||= {})[ev] = (a.eventos[ev] || 0) + 1; a.movidoEm = cap; };
   const fase = (a, para, cap, causa) => mudar(a, 'fase', para, cap, causa);
 
-  /** Lê os objetivos depois do capítulo `cap`. focoId: objetivo que o capítulo perseguiu (o arco do capítulo). */
-  function observar(cap, O, { focoId = null } = {}) {
+  /** Arco a que pertence um objetivo: ele mesmo, ou o primeiro ancestral médio ou longo (as tarefas curtas servem a um arco). */
+  function raiz(idObjetivo, O) { let g = O.porId(idObjetivo), n = 0; while (g && g.escala === 'curto' && g.pai && n++ < 20) g = O.porId(g.pai); return g && g.escala !== 'curto' && arcos.has(g.id) ? g.id : null; }
+  /** v4.74 · P07-A-03: pergunta de um arco ainda aberto (ativo ou adormecido) não vence por prazo — o arco a leva consigo. */
+  const arcoDaPergunta = (q, O) => (q.arco ? raiz(q.arco, O) : null); // o arco foi decidido quando a pergunta nasceu (não depende do que ainda está na memória)
+  function preserva(q, O) { const r = arcoDaPergunta(q, O); return r != null && abertos.has(r); }
+
+  /** Lê os objetivos depois do capítulo `cap`. focoId: objetivo que o capítulo perseguiu (o arco do capítulo). questoes: as perguntas do leitor. */
+  function observar(cap, O, { focoId = null, questoes = [] } = {}) {
     const temFilho = new Set(); for (const g of O.lista) if (g.escala !== 'curto' && g.pai) temFilho.add(g.pai);
     const filhos = new Map(); // desfechos dos arcos filhos neste capítulo, por pai
     const novos = new Set();
@@ -104,8 +110,14 @@ export function criarArcos({ nomeDe = (x) => x, limiteAdormecido = 8 } = {}) {
       a.tent = tent; a.avancou = avancou; a.mudouEstado = mudouEstado;
       if (FINAIS[g.estado] && g.pai) { const f = filhos.get(g.pai) || filhos.set(g.pai, { novo: 0, bom: 0, mau: 0 }).get(g.pai); if (FINAIS[g.estado] === 'resolvido') f.bom++; else f.mau++; }
     }
+    // perguntas abertas de cada arco (as das cenas e pendências dos objetivos dele e das tarefas curtas que o servem)
+    const abertasDoArco = new Map();
+    for (const q of questoes) { if (q.desfecho || !q.arco) continue; const r = arcoDaPergunta(q, O); if (r == null) continue; (abertasDoArco.get(r) || abertasDoArco.set(r, []).get(r)).push(q.id); }
+    for (const id of abertos) { const a = arcos.get(id); const ids = new Set(abertasDoArco.get(id) || []); a.perguntas = questoes.filter((q) => ids.has(q.id)).map((q) => ({ id: q.id, pergunta: q.pergunta, desde: q.cap, origem: q.origem })); }
+    const fechadas = []; // perguntas que o desfecho do arco responde (quem chama fecha)
     for (const id of [...abertos]) {
       const a = arcos.get(id); const g = a.g; if (!g) continue; const fl = filhos.get(id) || { novo: 0, bom: 0, mau: 0 }; const tent = a.tent || [];
+      const faseAntes = a.fase;
       delete a.g; const p0 = () => IFASE[a.fase];
       // 1. entrar em jogo e comprometer-se
       const interrompe = FINAIS[g.estado] && !DECISIVOS.has(g.estado); // ser abandonado ou substituído não é entrar em jogo
@@ -113,8 +125,9 @@ export function criarArcos({ nomeDe = (x) => x, limiteAdormecido = 8 } = {}) {
       if (a.fase === 'incidente' && (tent.length || g.estado === 'andamento')) fase(a, 'comprometimento', cap, 'o dono agiu pelo objetivo');
       // 2. desfecho: clímax ou interrupção
       if (FINAIS[g.estado]) {
-        if (DECISIVOS.has(g.estado)) { fase(a, 'climax', cap, 'desfecho decisivo: ' + g.estado); pos.add(id); }
+        if (DECISIVOS.has(g.estado)) { fase(a, 'climax', cap, 'desfecho decisivo: ' + g.estado); pos.add(id); for (const q of a.perguntas || []) fechadas.push({ questao: q.id, desfecho: FINAIS[g.estado] === 'resolvido' ? 'resolvida' : 'perdida', arco: a.id }); }
         else marcar(a, 'interrupcao', cap, 'objetivo ' + g.estado);
+        delete a.pausa;
         mudar(a, 'estado', FINAIS[g.estado], cap, 'objetivo ' + g.estado); a.fechadoEm = cap; abertos.delete(id); delete a.estadoObjetivo; delete a.tent; continue;
       }
       // 3. sorte e azar do capítulo (só depois do comprometimento)
@@ -135,9 +148,14 @@ export function criarArcos({ nomeDe = (x) => x, limiteAdormecido = 8 } = {}) {
         }
       }
       delete a.tent;
-      if (g.estado === 'suspenso') mudar(a, 'estado', 'adormecido', cap, 'objetivo suspenso');
-      else if (cap - a.ultimoAvanco >= limiteAdormecido) mudar(a, 'estado', 'adormecido', cap, `sem avanço há ${cap - a.ultimoAvanco} capítulos`);
-      else if (a.estado === 'adormecido') { mudar(a, 'estado', 'ativo', cap, a.avancou ? 'retomado' : 'objetivo retomado'); marcar(a, 'retomada', cap, 'voltou a se mover'); }
+      const pausar = (causa) => { if (mudar(a, 'estado', 'adormecido', cap, causa)) a.pausa = { desde: cap, fase: a.fase, perguntas: (a.perguntas || []).map((q) => q.id), estadoObjetivo: g.estado, ultimo: [...(a.historico || [])].reverse().find((h) => h.campo === 'fase') ?? null }; };
+      if (g.estado === 'suspenso') pausar('objetivo suspenso');
+      else if (cap - a.ultimoAvanco >= limiteAdormecido) pausar(`sem avanço há ${cap - a.ultimoAvanco} capítulos`);
+      else if (a.estado === 'adormecido') {
+        mudar(a, 'estado', 'ativo', cap, a.avancou ? 'retomado' : 'objetivo retomado'); marcar(a, 'retomada', cap, 'voltou a se mover');
+        // volta com o que tinha: a fase em que parou e as perguntas que deixou abertas
+        const P0 = a.pausa; if (P0) { const ainda = new Set(abertasDoArco.get(id) || []); (a.retomadas ||= []).push({ desde: P0.desde, em: cap, duracao: cap - P0.desde, fase: P0.fase, faseAoVoltar: faseAntes, faseMantida: faseAntes === P0.fase, perguntas: P0.perguntas.length, preservadas: P0.perguntas.filter((x) => ainda.has(x)).length, ...(() => { const r = { respondidas: 0, perdidas: 0 }; for (const x of P0.perguntas) { if (ainda.has(x)) continue; const q = questoes.find((y) => y.id === x); if (q && q.desfecho === 'abandonada') r.perdidas++; else r.respondidas++; } return r; })(), estadoObjetivo: P0.estadoObjetivo }); delete a.pausa; }
+      }
     }
     // 4. depois do clímax: consequência, resolução, novo equilíbrio
     for (const id of [...pos]) {
@@ -158,7 +176,7 @@ export function criarArcos({ nomeDe = (x) => x, limiteAdormecido = 8 } = {}) {
     if (CO.primeiroComTodos == null && ['pessoal', 'relacional', 'investigativo', 'politico'].every((t) => tipos.includes(t))) CO.primeiroComTodos = cap;
     CO.ultimos.push({ cap, ativos: ativos.length, tipos }); if (CO.ultimos.length > 12) CO.ultimos.shift();
     RIT.observado = cap;
-    return { cap, ativos: ativos.map((a) => a.id), tipos };
+    return { cap, ativos: ativos.map((a) => a.id), tipos, fechadas };
   }
 
   /** O arco que a história está seguindo: entre os ativos e os em consequência, o que se moveu por último (desempate: fase mais adiantada, nível maior). */
@@ -182,7 +200,7 @@ export function criarArcos({ nomeDe = (x) => x, limiteAdormecido = 8 } = {}) {
     return r;
   }
 
-  const vista = (a) => ({ id: a.id, tipo: a.tipo, nivel: a.nivel, titulo: a.titulo, dono: nomeDe(a.dono), pai: a.pai, estado: a.estado, fase: a.fase, abertoEm: a.abertoEm, fechadoEm: a.fechadoEm ?? null, avancos: a.avancos, ultimoAvanco: a.ultimoAvanco, eventos: { ...a.eventos }, historico: (a.historico || []).map((h) => ({ ...h })) });
+  const vista = (a) => ({ id: a.id, tipo: a.tipo, nivel: a.nivel, titulo: a.titulo, dono: nomeDe(a.dono), pai: a.pai, estado: a.estado, fase: a.fase, abertoEm: a.abertoEm, fechadoEm: a.fechadoEm ?? null, avancos: a.avancos, ultimoAvanco: a.ultimoAvanco, eventos: { ...a.eventos }, pergunta: `${nomeDe(a.dono)} vai conseguir ${a.titulo}?`, perguntas: (a.perguntas || []).map((q) => ({ ...q })), pausa: a.pausa ? { ...a.pausa, perguntas: [...a.pausa.perguntas], ultimo: a.pausa.ultimo ? { ...a.pausa.ultimo } : null } : null, retomadas: (a.retomadas || []).map((r) => ({ ...r })), historico: (a.historico || []).map((h) => ({ ...h })) });
   function exportar() {
     const L = [...arcos.values()];
     return { total: L.length, abertos: abertos.size, porTipo: Object.fromEntries(TIPOS_ARCO.map((t) => [t, L.filter((a) => a.tipo === t).length])), porNivel: Object.fromEntries(NIVEIS_ARCO.map((n) => [n, L.filter((a) => a.nivel === n).length])),
@@ -190,5 +208,5 @@ export function criarArcos({ nomeDe = (x) => x, limiteAdormecido = 8 } = {}) {
       eventos: L.reduce((o, a) => { for (const [k, v] of Object.entries(a.eventos || {})) o[k] = (o[k] || 0) + v; return o; }, {}), ritmo: Object.entries(RIT.plano).map(([cap, r]) => ({ cap: +cap, ...r })), simultaneidade: { capitulos: CO.capitulos, media: CO.capitulos ? +(CO.somaSimultaneos / CO.capitulos).toFixed(2) : 0, maximo: CO.maxSimultaneos, maxTipos: CO.maxTiposSimultaneos, capitulosComTipo: { ...CO.coocorrencia }, primeiroComPessoalRelacionalInvestigativoPolitico: CO.primeiroComTodos, ultimos: CO.ultimos.map((x) => ({ ...x, tipos: [...x.tipos] })) },
       arcos: L.map(vista) };
   }
-  return exporEstado({ observar, exportar, faseParaRitmo, seguido: () => { const a = seguido(); return a ? vista(a) : null; }, arco: (idObjetivo) => { const a = arcos.get(idObjetivo); return a ? vista(a) : null; }, ativos: () => [...abertos].map((id) => arcos.get(id)).filter((a) => a.estado === 'ativo').map(vista) }, { arcos, abertos, pos, CO, RIT });
+  return exporEstado({ observar, exportar, preserva, faseParaRitmo, seguido: () => { const a = seguido(); return a ? vista(a) : null; }, arco: (idObjetivo) => { const a = arcos.get(idObjetivo); return a ? vista(a) : null; }, ativos: () => [...abertos].map((id) => arcos.get(id)).filter((a) => a.estado === 'ativo').map(vista) }, { arcos, abertos, pos, CO, RIT });
 }

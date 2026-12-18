@@ -1,10 +1,10 @@
 {
- "gerado": "2026-12-18T09:53:25.110Z",
+ "gerado": "2026-12-18T12:05:23.677Z",
  "totais": {
   "modulos": 107,
-  "linhas": 22980,
-  "kb": 2002,
-  "obraKB": 260.1,
+  "linhas": 23012,
+  "kb": 2008,
+  "obraKB": 261.5,
   "naGeracao": 59,
   "foraDaGeracao": [
    "analiseobra.js",
@@ -147,8 +147,8 @@
    "exposto": true
   },
   "arcos-narrativos.js": {
-   "linhas": 195,
-   "kb": 17.7,
+   "linhas": 213,
+   "kb": 20.6,
    "exportacoes": 7,
    "imports": [
     "serializacao.js"
@@ -1434,8 +1434,8 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 1860,
-   "kb": 260.1,
+   "linhas": 1869,
+   "kb": 261.5,
    "exportacoes": 6,
    "imports": [
     "escritor.js",
@@ -1730,8 +1730,8 @@
    "exposto": true
   },
   "rede.js": {
-   "linhas": 195,
-   "kb": 14.7,
+   "linhas": 200,
+   "kb": 15.8,
    "exportacoes": 2,
    "imports": [
     "serializacao.js"

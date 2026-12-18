@@ -62,8 +62,8 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-059 | REPLANEJAMENTO AUTÔNOMO | P06-E | concluida | sim | tests/integracao/replanejamento.test.js › gatilhos de replanejamento (morte, fracasso, recurso, descoberta…); tests/integracao/replanejamento.test.js › plano com pré-condição falsa nunca é executado |
 | REQ-SEC-060 | CENAS FUNCIONAIS | P06-F | concluida | sim | tests/integracao/cenas.test.js › contrato de cena completo (seção 60) |
 | REQ-SEC-061 | REMOÇÃO DA CURVA GLOBAL SIMPLISTA DE RITMO | P07-C | pendente | não | — |
-| REQ-SEC-062 | ARCOS NARRATIVOS HIERÁRQUICOS E FRACTAIS | P07-A | pendente | não | — |
-| REQ-SEC-063 | CICLO DE VIDA DOS ARCOS | P07-A | pendente | não | — |
+| REQ-SEC-062 | ARCOS NARRATIVOS HIERÁRQUICOS E FRACTAIS | P07-A | concluida | sim | tests/narratologia/arcos.test.js › arcos de vários tipos e escalas simultâneos; tests/narratologia/arcos.test.js › ciclo de vida por condições (não por capítulo fixo); tests/narratologia/arcos.test.js › arcos adormecidos e retomados |
+| REQ-SEC-063 | CICLO DE VIDA DOS ARCOS | P07-A | concluida | sim | tests/narratologia/arcos.test.js › arcos de vários tipos e escalas simultâneos; tests/narratologia/arcos.test.js › ciclo de vida por condições (não por capítulo fixo); tests/narratologia/arcos.test.js › arcos adormecidos e retomados |
 | REQ-SEC-064 | DIRETOR NARRATIVO MULTIDIMENSIONAL | P07-B | pendente | não | — |
 | REQ-SEC-065 | CONTROLADOR ADAPTATIVO DE RITMO | P07-C | pendente | não | — |
 | REQ-SEC-066 | SUSPENSE, CURIOSIDADE E SURPRESA | P07-D | pendente | não | — |

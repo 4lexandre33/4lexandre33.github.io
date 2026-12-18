@@ -7,8 +7,8 @@ Gerada por `tools/desenvolvimento/inventario.mjs` e `gerar-relatorios.mjs`.
 | Indicador | Auditoria anterior | Agora |
 |---|---:|---:|
 | Módulos JavaScript | — | 107 |
-| Linhas dos módulos | 16.650 | 22.980 |
-| Tamanho de obra.js | 175 KB | 260.1 KB |
+| Linhas dos módulos | 16.650 | 23.012 |
+| Tamanho de obra.js | 175 KB | 261.5 KB |
 | Módulos no caminho da geração (alcançáveis de obra.js) | — | 59 |
 
 Módulos fora do caminho da geração (usados pela análise de texto do site, pela API ou sem uso): analiseobra.js, armazenamento.js, avaliacao-humana.js, biblioteca.js, camadas.js, casar.js, catalogo.js, classes.js, combinacoes.js, conjugar.js, continuidade.js, contratos.js, correferencia.js, detectores/index.js, emocoes-multitemporais.js, emocoes.js, entidades.js, estrutura.js, eventos.js, fabula-discurso.js, fora-de-cena.js, frames.js, htn-niveis.js, index.js, inferencia.js, intencoes.js, ipocl.js, leitorseres.js, lexico-grande.js, lexico.js, lotes.js, memoria-contratos.js, memoria-leitor.js, observabilidade.js, personagens.js, planejador.js, preprocessar.js, psicologia.js, re.js, recuperacao-hibrida.js, registro.js, replanejamento.js, schema.js, segmentar.js, sentido.js, sugestoes.js, taxonomia3.js, teoria-mente.js.
@@ -17,7 +17,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 
 | Módulo | Linhas | KB | Exportações | Importado por | Na geração | Responsabilidade declarada |
 |---|---:|---:|---:|---:|---|---|
-| obra.js | 1860 | 260.1 | 6 | 4 | sim | Motor narrativo — v1.6 · A obra: capítulos longos escritos pelo próprio algoritmo (sem IA na prosa). |
+| obra.js | 1869 | 261.5 | 6 | 4 | sim | Motor narrativo — v1.6 · A obra: capítulos longos escritos pelo próprio algoritmo (sem IA na prosa). |
 | camadas.js | 1519 | 105.4 | 12 | 2 | não | Norma C · reconhecimento das 5 camadas da narrativa. |
 | prosa.js | 951 | 67.1 | 30 | 8 | sim | Motor narrativo — v1.7 · Gramática de frase (prosa composicional). |
 | escritor.js | 818 | 60.9 | 18 | 3 | sim | Escritor determinístico: da ficha à história. |
@@ -48,10 +48,10 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | combinacoes.js | 220 | 19.7 | 10 | 1 | não | Parte 29 · léxico combinatório: com quem cada palavra se combina. |
 | entidades.js | 219 | 10.5 | 1 | 1 | não | Reconhece o mundo da história: personagens (com e sem nome), criaturas, lugares, objetos, |
 | criticas.js | 216 | 29.3 | 7 | 5 | sim | Fase 7 · os 24 críticos especializados (seção 48) e a separação entre restrição obrigatória e preferência (seção 49). |
+| arcos-narrativos.js | 213 | 20.6 | 7 | 2 | sim | Motor narrativo — v4.71 · P07-A-01: arcos narrativos simultâneos, de vários tipos e escalas (seções 62 e 63). |
 | frames.js | 206 | 24 | 13 | 1 | não | Motor narrativo — v4.38 · P09-A: frames semânticos (seção 83). |
+| rede.js | 200 | 15.8 | 2 | 3 | sim | Parte 28 · a rede: a camada 1 (operações narrativas) dentro do gerador. |
 | pacotes.js | 196 | 18.9 | 12 | 4 | sim | Motor narrativo — v4.0 · Pacotes de universo (Fase 8, seção 61). |
-| arcos-narrativos.js | 195 | 17.7 | 7 | 2 | sim | Motor narrativo — v4.71 · P07-A-01: arcos narrativos simultâneos, de vários tipos e escalas (seções 62 e 63). |
-| rede.js | 195 | 14.7 | 2 | 3 | sim | Parte 28 · a rede: a camada 1 (operações narrativas) dentro do gerador. |
 | classes.js | 188 | 13.9 | 3 | 3 | não | Classes de palavras e papel semântico de cada palavra na narração. |
 | segmentar.js | 187 | 6.3 | 3 | 2 | não | T5 · Divide o texto em parágrafos e frases, guardando as posições no texto original. |
 | personagens.js | 185 | 11.8 | 1 | 1 | não | Identificação de personagens. |
@@ -174,7 +174,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | P06-D | Consequências em cascata | parcial | concluida |
 | P06-E | Replanejamento autônomo | parcial | concluida |
 | P06-F | Contratos de cena e beats | parcial | concluida |
-| P07-A | Arcos hierárquicos e fractais | parcial | pendente |
+| P07-A | Arcos hierárquicos e fractais | parcial | concluida |
 | P07-B | Diretor multidimensional (28 dimensões) | parcial | pendente |
 | P07-C | Controle adaptativo de ritmo (substitui a curva global) | incorreto | pendente |
 | P07-D | Suspense, curiosidade e surpresa informacionais | inexistente | pendente |

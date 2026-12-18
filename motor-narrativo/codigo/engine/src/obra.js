@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.73.0';
+export const VERSAO_CHECKPOINT = '4.74.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario, adaptarDados } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -1444,7 +1444,11 @@ export function* gerarObra(opcoes = {}) {
         const dv = NI.devidas(c + 1).find((x) => x.tipo === 'personagem' && P[x.outro] && P[x.outro].vivo !== false);
         if (dv && frase(`Ninguém tinha notícias de ${P[dv.outro].nome} havia dias; ${P.G.nome} se pegou pensando onde ${P[dv.outro].genero === 'f' ? 'ela' : 'ele'} andaria.`, { tipo: 'interior', quem: 'G', funcao: 'interiorizar', fonte: 'preparação: reconhecida' }, 'medio')) { NI.pagar(dv.chave, c + 1, 'reconhecida'); NI.leitor.contextualizados++; }
       }
-      for (const q of RD.vencidas(c + 1).slice(0, 1)) if (frase(RD.textoAbandono(ref('G'), q), { tipo: 'pendencia', quem: 'G', papel: 'abandono', funcao: 'expor' }, 'medio')) RD.fechar(q, 'abandonada', c + 1); else RD.fechar(q, 'abandonada', c + 1);
+      // v4.74 · P07-A-03: a pendência vencida de um arco ainda aberto (ativo ou adormecido) é adiada uma vez, não abandonada: o arco a leva até voltar ou se decidir
+      for (const q of RD.vencidas(c + 1, EXP.abandonoPorPrazo ? null : (x) => x.adiada != null && ARC.preserva(x, E.O)).slice(0, 1)) {
+        if (!EXP.abandonoPorPrazo && ARC.preserva(q, E.O)) { frase(RD.textoAdiamento(ref('G'), q), { tipo: 'pendencia', quem: 'G', papel: 'adiamento', funcao: 'expor' }, 'medio'); q.adiada = c + 1; continue; }
+        if (frase(RD.textoAbandono(ref('G'), q), { tipo: 'pendencia', quem: 'G', papel: 'abandono', funcao: 'expor' }, 'medio')) RD.fechar(q, 'abandonada', c + 1); else RD.fechar(q, 'abandonada', c + 1);
+      }
       if (P.G.ferido) { P.G.feridoDesde ??= REL.dia; if (REL.dia - P.G.feridoDesde >= 5 && !EXP.semRelogio) { P.G.feridoDesde = null; cont.curasPeloTempo++; emitir('curar', { paciente: 'G' }, { intencao: 'cinco dias de descanso' }); /* v4.7: a cura é o acontecimento; ferido passa a ler o núcleo */ frase(escolher(['O ombro já não doía como antes; os dias tinham feito o que a teimosia não fazia.', 'A ferida tinha fechado sozinha, devagar, sem pedir licença.'], 'curaT'), { tipo: 'interior', quem: 'G', funcao: 'interiorizar', fonte: 'relógio: cicatrização' }, true); registro.push({ capitulo: c + 1, entidade: P.G.nome, componente: 'vida', antes: 'ferido', depois: 'curado', causa: 'cinco dias de descanso' }); } } else P.G.feridoDesde = null;
       const vence = agenda.filter((a) => a.dia <= REL.dia && P[a.quem] && P[a.quem].vivo !== false);
       if (vence.length && !EXP.semConsequencias) { const a = vence[0]; agenda.splice(agenda.indexOf(a), 1); const nm = P[a.quem].nome; if (frase(escolher([`${nm} não tinha esquecido o que aconteceu; fez questão de lembrar, com poucas palavras.`, `${nm} ainda guardava aquilo e deixou claro, sem precisar dizer tudo.`, `Dias depois, ${nm} tocou no assunto de novo, como quem cobra uma conta.`], 'cobra'), { tipo: 'acao', quem: a.quem, funcao: 'representar', fonte: `consequência do cap. ${a.desde}: ${a.motivo}` }, true)) cont.cobrancas.push({ cap: c + 1, dia: REL.dia, quem: nm, motivo: a.motivo, desde: a.desde }); }
@@ -1547,7 +1551,10 @@ export function* gerarObra(opcoes = {}) {
       if (!EXP.semEventoDeCena) cenaEv = NUC.emitir('iniciar_cena', { agente: 'G', local: lugar.nome, paciente: ctx.outro && P[ctx.outro] ? ctx.outro : undefined }, { intencao: ini.g?.descricao || tipo, fonte: 'plano de cena', testemunhas: (MW.sit?.presentes || []).filter((x) => P[x]) }); // v4.25 · BUG-036: a cena existe como evento antes da primeira frase
       if (ini.g && !EXP.diretorDecide) AG.deliberarCena('G', c + 1, tipo, ini.g.descricao); // v4.23 · BUG-023
       ctx.objCena = ini.g;
-      const qCena = ini.g && !EXP.semRede ? RD.abrir(c + 1, tipo, ini.g.descricao) : null; ctx.descartada = null;
+      // v4.74 · P07-A-03: o arco da pergunta da cena é decidido agora (a janela de memória pode tirar a tarefa da lista depois):
+      // o primeiro objetivo médio ou longo acima da tarefa, ou o que o capítulo persegue quando a tarefa não diz o pai
+      const focoCap = (() => { let g = ini.g, n = 0; while (g && g.escala === 'curto' && g.pai && n++ < 20) g = E.O.porId(g.pai); return g && g.escala !== 'curto' ? g.id : (pc.saga ? SG.arco?.gId : E.foco(pc.arco)?.id) ?? null; })();
+      const qCena = ini.g && !EXP.semRede ? RD.abrir(c + 1, tipo, ini.g.descricao, 'objetivo', ini.g.id, focoCap) : null; ctx.descartada = null;
       if (ini.orientacao) frase(ini.orientacao, { tipo: 'orientacao', quem: 'G', objetivo: true }, true);
       const obst = !ini.g ? null : pc.saga ? OB.doCatalogo(CATALOGOS.obstaculos.sortear((mt) => (tipo === 'luta') === mt.ativo || rnd() < 0.25, rnd), tipo) : OB.para(tipo, contra && contra !== 'inimigo' ? contra : null);
       MT.obstaculo(obst, contra && contra !== 'inimigo' ? contra : null); // IM2/IM3: obstáculo passivo × oposição ativa com dono
@@ -1593,7 +1600,7 @@ export function* gerarObra(opcoes = {}) {
             k2.registrar(); ligarUltima(emitir('consequencia', { agente: 'G', papel: k2.papel, resultado: r.resultado }, { causas: [evNucleo], intencao: ini.g.descricao }));
             if (k2.papel === 'recompensa' && ctx.outro && P[ctx.outro]) mudarRel(ctx.outro, 'G', 'respeito', 1, c + 1, 'consequência: ' + tipo);
             if (k2.papel === 'custo') P.G.energia = Math.max(0, P.G.energia - 10);
-            if (!bom) RD.pendente(c + 1, tipo, ini.g.descricao);
+            if (!bom) RD.pendente(c + 1, tipo, ini.g.descricao, ini.g.id, focoCap);
             if (!bom && ctx.descartada && rnd() < 0.5) frase(`Talvez ${ctx.descartada} tivesse sido melhor.`, { tipo: 'interior', quem: 'G', escolha: true, funcao: 'interiorizar' }, 'medio');
           }
         }
@@ -1700,7 +1707,7 @@ export function* gerarObra(opcoes = {}) {
     if (!EXP.usoMoldeEterno && (c + 1) % (EXP.geracaoMolde ?? GERACAO_MOLDE) === 0) { usoMoldeVelho.clear(); for (const [k, v] of usoMolde) usoMoldeVelho.set(k, v); usoMolde.clear(); }
     const necessidade = +(['B2', 'B', 'M'].reduce((a0, x) => a0 + (P.G.rel[x]?.confianca || 0), 0) / 3).toFixed(2);
     capitulos.push({ ...(EXP.eventoAntes ? { elipticos, coberturaPorCena: coberturaDeEventos({ frases, elipticos }) } : {}), ...(DEC ? { roteiro: roteiroLog } : {}), necessidade, arco: pc.arco || null, numero: c + 1, titulo, plano: pc.cenas, central: pc.central, propp: [...new Set(pc.cenas.map((t) => PROPP[t]).filter(Boolean))], frases, palavras, texto });
-    sincObjetivos(E.O); ARC.observar(c + 1, E.O, { focoId: (pc.saga ? SG.arco?.gId : E.foco(pc.arco)?.id) ?? null }); MEM.consolidar(c + 1); // Fase 3: consolidação estruturada do capítulo (índice para os eventos)
+    sincObjetivos(E.O); { const obs = ARC.observar(c + 1, E.O, { questoes: RD.questoes, focoId: (pc.saga ? SG.arco?.gId : E.foco(pc.arco)?.id) ?? null }); if (!EXP.abandonoPorPrazo) for (const f of obs.fechadas) RD.fechar(RD.questoes.find((q) => q.id === f.questao), f.desfecho, c + 1); } /* v4.74 · P07-A-03: o desfecho do arco responde as perguntas dele */ MEM.consolidar(c + 1); // Fase 3: consolidação estruturada do capítulo (índice para os eventos)
     { // Fase 5: ritmo medido, promessas no registro de preparações, estado do leitor, revisão das janelas
       const cc = capitulos[capitulos.length - 1];
       NI.medir(cc, { eventos: NUC.eventosDoCapitulo(c + 1), questoesAbertas: RD.questoes.filter((q) => !q.desfecho).length, questoesFechadas: RD.questoes.filter((q) => q.fechou === c + 1).length, novos: frases.filter((f) => f.tipo === 'exposicao').length });
@@ -1815,6 +1822,8 @@ export function* gerarObra(opcoes = {}) {
   Object.defineProperty(saida, 'grafoCausal', { value: GC, enumerable: false });
   Object.defineProperty(saida, 'memoriaAPI', { value: MEM, enumerable: false });
   Object.defineProperty(saida, 'agentesAPI', { value: AG, enumerable: false });
+  Object.defineProperty(saida, 'redeAPI', { value: RD, enumerable: false }); // v4.74: perguntas do leitor (consulta e teste)
+  Object.defineProperty(saida, 'objetivosAPI', { value: E.O, enumerable: false });
   Object.defineProperty(saida, 'persistir', { value: async () => { await Promise.all(ESCRITAS.todas); if (ARM) await ARM.put('obra', 'resumo', { universo: U.id, capitulos: capitulos.length, palavras: saida.palavras, hashes: HASHES }); return { escritas: NESCRITAS, erros: OBS.errosArmazenamento || 0, ultimoErro: OBS.ultimoErroArmazenamento || null }; }, enumerable: false });
   Object.defineProperty(saida, 'hashes', { value: [...HASHES], enumerable: false }); // v4.67 · P02-E-02: a exportação confere cada capítulo lido do armazenamento
   Object.defineProperty(saida, 'lerCapitulo', { value: async (n) => { const x = capitulos[n - 1]; if (!x) return null; if (!x.arquivado) return x; if (!ARM) throw new Error(`capítulo ${n} arquivado sem armazenamento: use opcoes.armazenamento ou o callback arquivar`); await Promise.all(ESCRITAS.todas); return ARM.get('capitulos', pad(n)); }, enumerable: false });

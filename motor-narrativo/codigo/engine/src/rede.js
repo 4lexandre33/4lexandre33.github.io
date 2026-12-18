@@ -30,7 +30,7 @@ export function operacaoDe(meta = {}, texto = '') {
     case 'sequela': return meta.dilema ? 'N4.dilema' : 'N8.alteracao';
     case 'selecao': return 'N6.escolha';
     case 'consequencia': return 'N8.' + (meta.papel || 'alteracao');
-    case 'pendencia': return meta.papel === 'abandono' ? 'N11.dissolucao' : 'N7.sucesso';
+    case 'pendencia': return meta.papel === 'abandono' ? 'N11.dissolucao' : meta.papel === 'adiamento' ? 'N3.objetivo' : 'N7.sucesso'; // v4.74: adiar reafirma o objetivo
     case 'vantagem': return 'N4.confronto';
     case 'aposta': return 'N3.objetivo';
     case 'pressao': return 'N2.escalacao';
@@ -115,6 +115,8 @@ const FECHO_PEND = [
   (p, cap) => `Enfim se resolveu o que tinha ficado em aberto no capítulo ${cap}: ${p}.`,
   (p) => `Desta vez, a pendência de antes (${p}) teve um fim.`,
 ];
+// v4.74 · P07-A-03: a pendência de um arco ainda aberto não se apaga — fica guardada, e o texto diz que ela vai voltar
+const ADIAMENTO = [(s, p) => `${s} deixou para depois a ideia de ${p}, mas não tinha esquecido: aquilo ainda ia voltar.`, (s, p) => `A ideia de ${p} ficou guardada para outra hora; não tinha acabado.`];
 const ABANDONO = [(s, p) => `${s} acabou deixando de lado a ideia de ${p}; insistir não valia mais o que custava.`, (s, p) => `Com o tempo, a ideia de ${p} perdeu a força e se apagou sozinha.`];
 
 const cap1 = (s) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -142,7 +144,7 @@ export function criarRede({ rnd, prazoPendencia = 5 }) {
       return { questoes: saem, selecoes: corta(selecoes, 'nSelecoes'), consequencias: corta(consequencias, 'nConsequencias') };
     },
     /** R2 · toda cena com objetivo abre uma pergunta */
-    abrir(cap, cena, pergunta, origem = 'objetivo') { const q = { id: ++id, cap, cena, pergunta, origem, desfecho: null, fechou: null }; questoes.push(q); return q; },
+    abrir(cap, cena, pergunta, origem = 'objetivo', objetivo = null, arco = null) { const q = { id: ++id, cap, cena, pergunta, origem, desfecho: null, fechou: null }; if (objetivo) q.objetivo = objetivo; if (arco) q.arco = arco; questoes.push(q); return q; }, // arco: objetivo médio ou longo a que a pergunta pertence, decidido quando ela nasce // v4.74 · P07-A-03: objetivo = de que objetivo a pergunta nasceu (liga a pergunta ao arco)
     fechar(q, desfecho, cap) { if (q && !q.desfecho) { q.desfecho = desfecho; q.fechou = cap; } },
     /** G5 · seleção visível: as duas vias, a escolhida e a descartada */
     selecao(tipo, sujeito, { sozinho = false, cap } = {}) {
@@ -158,11 +160,14 @@ export function criarRede({ rnd, prazoPendencia = 5 }) {
       return { texto: t, papel, registrar: () => consequencias.push({ cap, tipo, resultado, papel, questao: q?.id ?? null }) };
     },
     /** pendências (nao / naoEPior) viram perguntas em aberto com prazo */
-    pendente(cap, tipo, desc) { const p = desc || PEND[tipo] || PEND._; return questoes.find((q) => q.origem === 'pendência' && !q.desfecho && q.pergunta === p) || this.abrir(cap, tipo, p, 'pendência'); },
+    pendente(cap, tipo, desc, objetivo = null, arco = null) { const p = desc || PEND[tipo] || PEND._; return questoes.find((q) => q.origem === 'pendência' && !q.desfecho && q.pergunta === p) || this.abrir(cap, tipo, p, 'pendência', objetivo, arco); },
     pendenciaPara(tipo, cap) { return questoes.find((q) => q.origem === 'pendência' && !q.desfecho && q.cena === tipo && q.cap < cap); },
-    vencidas(cap) { return questoes.filter((q) => q.origem === 'pendência' && !q.desfecho && cap - q.cap >= prazoPendencia); },
+    /** pendências vencidas; `preservar(q)` segura as que pertencem a um arco ainda aberto (v4.74 · P07-A-03) */
+    vencidas(cap, preservar = null) { return questoes.filter((q) => q.origem === 'pendência' && !q.desfecho && cap - q.cap >= prazoPendencia && !(preservar && preservar(q))); },
+    abertasDe: (objetivos) => questoes.filter((q) => !q.desfecho && q.objetivo && objetivos.has(q.objetivo)),
     textoFechoPendencia: (q) => cap1(pick(FECHO_PEND)(q.pergunta, q.cap)),
     textoAbandono: (s, q) => cap1(pick(ABANDONO)(s, q.pergunta)),
+    textoAdiamento: (s, q) => cap1(pick(ADIAMENTO)(s, q.pergunta)),
     vantagem(lado, s, a, cap) { vantagens.push({ cap, lado }); return cap1(pick(VANT[lado])(s, a)); },
     reacao(s, cap, oque) { reacoes.push({ cap, oque }); return cap1(pick(REACAO)(s)); },
     exportar(frases) {

@@ -2,6 +2,38 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 74 · 2026-12-18 · v4.74.0 · P07-A-03 (arcos adormecidos e retomados)
+
+- **Defeito encontrado:**
+  - **Como funcionava:** cada cena com objetivo abre uma pergunta do leitor; uma tentativa que falha vira pendência com prazo de 5 capítulos; vencido o prazo, o texto declarava a desistência ("acabou deixando de lado a ideia de…").
+  - **O problema:** o arco só adormece aos 8 capítulos sem avanço. Então, quando pausava, as perguntas dele já tinham sido descartadas, e a personagem "desistia" do que continuava perseguindo.
+  - **Medido** (16 obras de 24 capítulos, comportamento antigo): 123 desistências; em 116 o arco da pergunta continuava aberto, e em 101 a personagem voltou a perseguir exatamente a mesma coisa.
+- **O que foi feito:**
+  - **Perguntas ligadas aos arcos:** cada pergunta guarda o objetivo de que nasceu e o arco a que pertence (`objetivo`, `arco` em `rede.js`). O arco é decidido quando a pergunta nasce: o objetivo médio ou longo acima da tarefa curta ou, se a tarefa não tem pai, o que o capítulo persegue. Decidir depois fazia a obra com janela de memória divergir da normal no capítulo 30, porque a janela tira da lista as tarefas encerradas; o teste do BUG-031 pegou isso.
+  - **O que o arco guarda:** a pergunta central ("X vai conseguir Y?") e a lista das perguntas abertas.
+  - **Retrato da pausa:** ao adormecer, o arco guarda a fase, as perguntas abertas, o estado do objetivo e a última transição.
+  - **Conferência na volta:** ao ser retomado, o arco registra quanto tempo dormiu, se voltou na mesma fase e quantas perguntas foram preservadas, respondidas durante a pausa (por uma cena que deu certo, com fecho narrado) ou perdidas.
+  - **Pendência de arco aberto, ativo ou adormecido, não vence:** é adiada uma vez, com frase própria ("deixou para depois a ideia de…, mas não tinha esquecido: aquilo ainda ia voltar"), e fica aberta até o arco voltar ou se decidir.
+  - **Desfecho do arco:** quando o arco se decide (clímax), ele responde as perguntas que levava (`resolvida` ou `perdida`).
+  - **Desistência só com motivo:** pendência sem arco, ou de arco abandonado, ainda pode ser desistida.
+- **Medido depois** (mesmas 16 obras): 2 desistências (1 contradita depois), 92 adiamentos, 45 fechos de pendência (eram 50).
+- **Retomadas medidas** (40 capítulos; jujutsu e ilhas-de-sal na semente `arc`, mais jujutsu nas sementes `p2` e `p3`): todas voltam na mesma fase e nenhuma perde pergunta. Exemplo: o arco do Infinito dorme do capítulo 14 ao 16 e volta em desenvolvimento com as 3 perguntas.
+- **A/B** (v4.73 publicada × v4.74; mesmas sementes e mesmo avaliador):
+  - 8 capítulos (48 obras): nova −0,065 (t −1,79), antiga +0,011, multi −0,002. Sem a frase de adiamento, diálogos caía −0,35 (t ≈ −2,3); com ela, −0,02.
+  - 24 capítulos (48 obras): nova −0,058 (t −0,86), antiga −0,093 (t −1,68), multi −0,049 (t −1,76), 73 palavras a menos por obra (t −1,29).
+  - Nenhuma queda é significativa, mas a tendência é negativa em todas as notas nos 24 capítulos. Os avaliadores automáticos não detectam "desistiu e voltou a fazer"; a contradição medida caiu de 101 para 1.
+- **Teste:** `tests/narratologia/arcos.test.js › arcos adormecidos e retomados`.
+  - Arco sintético: adormece com a sua pergunta (que não vence), fica parado sete capítulos e volta na mesma fase com ela.
+  - O desfecho do arco responde a pergunta.
+  - Na obra: retomadas sem pergunta perdida, nenhuma desistência contradita, frase de adiamento presente.
+- **Grafo:** P07-A-03 concluída, e com ela a macro P07-A (arcos hierárquicos, ciclo de vida, pausa e retomada). Agora são 417 tarefas, 230 concluídas e 60,2% dos requisitos atendidos. Com isso, a P07-B (diretor multidimensional) fica pronta para começar.
+- **Experimento:** `experimento.abandonoPorPrazo` volta ao comportamento antigo.
+- **Consultas novas da obra:** `redeAPI` (perguntas do leitor) e `objetivosAPI`, ambas não enumeráveis.
+- **Limites:**
+  - a pergunta é ligada ao arco pelo pai da tarefa ou pelo foco do capítulo. Quando o enredo cria tarefas sem pai fora do foco, elas continuam podendo ser desistidas;
+  - a volta do arco ainda não tem uma frase própria que lembre o leitor do que ficou pendente; ela aparece quando a pendência é resolvida ("Enfim se resolveu o que tinha ficado em aberto no capítulo N…");
+  - a leve tendência negativa nas notas de 24 capítulos fica anotada; a frase de adiamento é única por pendência, mas os dois moldes podem soar repetidos num livro longo.
+
 ## Incremento 73 · 2026-12-18 · v4.73.0 · P07-A-02 (ciclo de vida dos arcos por condições)
 
 - **O que foi feito:**

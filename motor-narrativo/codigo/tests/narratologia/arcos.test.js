@@ -79,4 +79,31 @@ describe('arcos hierárquicos e simultâneos', () => {
     for (const r of comFase) expect(r.alvo).toBeCloseTo(M.alvoTensao(r.cap, 40), 3); // padrão: o alvo continua o da onda
     expect(M.alvoTensao(20, 40, { fase: 'crise', nivel: 'arco', tensao: M.TENSAO_FASE.crise }, 1)).toBeGreaterThan(M.alvoTensao(20, 40, { fase: 'estabelecimento', nivel: 'arco', tensao: M.TENSAO_FASE.estabelecimento }, 1));
   });
+
+  it('arcos adormecidos e retomados', () => {
+    // sintético: o arco adormece com a sua pergunta, a pergunta não vence enquanto ele está aberto, e ele volta na mesma fase com ela
+    const O = new M.Objetivos(); const ARC = M.criarArcos({ limiteAdormecido: 3 }); const Q = [];
+    const g = O.criar({ chave: 'x', dono: 'G', escala: 'medio', descricao: 'descobrir quem queimou o arquivo', valor: 6 }, 1);
+    const t = O.criar({ chave: 't', dono: 'G', escala: 'curto', descricao: 'interrogar o vigia' }, 2); // tarefa curta sem pai: a obra põe a pergunta no arco do foco do capítulo
+    ARC.observar(1, O, { questoes: Q }); O.tentativa(g, 'nao', 2); Q.push({ id: 1, cap: 2, pergunta: 'interrogar o vigia', origem: 'pendência', desfecho: null, objetivo: t.id, arco: g.id });
+    ARC.observar(2, O, { questoes: Q, focoId: g.id }); expect(ARC.arco(g.id).perguntas.map((q) => q.id)).toEqual([1]); expect(ARC.arco(g.id).fase).toBe('complicacao');
+    for (let c = 3; c <= 5; c++) ARC.observar(c, O, { questoes: Q });
+    const a = ARC.arco(g.id); expect(a.estado).toBe('adormecido'); expect(a.pausa).toMatchObject({ desde: 5, fase: 'complicacao', perguntas: [1], estadoObjetivo: 'andamento' });
+    expect(a.pausa.ultimo.para).toBe('complicacao'); expect(ARC.preserva(Q[0], O)).toBe(true); // pergunta de arco aberto não vence por prazo
+    for (let c = 6; c <= 12; c++) ARC.observar(c, O, { questoes: Q }); expect(ARC.arco(g.id).fase).toBe('complicacao'); // dormindo, nada muda
+    ARC.observar(13, O, { questoes: Q, focoId: g.id }); // volta a ser perseguido
+    const b = ARC.arco(g.id); expect(b.estado).toBe('ativo'); expect(b.pausa).toBeNull();
+    expect(b.retomadas).toEqual([{ desde: 5, em: 13, duracao: 8, fase: 'complicacao', faseAoVoltar: 'complicacao', faseMantida: true, perguntas: 1, preservadas: 1, respondidas: 0, perdidas: 0, estadoObjetivo: 'andamento' }]);
+    expect(b.perguntas.map((q) => q.id)).toEqual([1]);
+    // o desfecho do arco responde as perguntas que ele levava; arco fechado não preserva mais
+    O.transicao(g, 'concluido', 14, 'achou o culpado'); const r = ARC.observar(14, O, { questoes: Q }); expect(r.fechadas).toEqual([{ questao: 1, desfecho: 'resolvida', arco: 'arco:' + g.id }]);
+    expect(ARC.preserva(Q[0], O)).toBe(false);
+    // na obra: arcos pausam e voltam na mesma fase, sem perder pergunta; pendência de arco aberto é adiada, não desistida
+    const A = obra.arcosNarrativos; const ret = A.arcos.flatMap((x) => x.retomadas);
+    expect(ret.length).toBeGreaterThan(2); for (const x of ret) { expect(x.faseMantida).toBe(true); expect(x.perdidas).toBe(0); expect(x.preservadas + x.respondidas).toBe(x.perguntas); }
+    expect(ret.some((x) => x.perguntas > 0)).toBe(true);
+    const qs = obra.redeAPI.questoes; const desistidas = qs.filter((q) => q.desfecho === 'abandonada');
+    expect(desistidas.filter((q) => qs.some((y) => y.cap > q.fechou && y.pergunta === q.pergunta)).length).toBe(0); // ninguém "desiste" e volta a perseguir a mesma coisa
+    expect(obra.capitulos.some((c) => /deixou para depois a ideia de|ficou guardada para outra hora/.test(c.texto))).toBe(true);
+  });
 });

@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-18 · v4.74.0 · Especificação mestra v6, incremento 74 (linhas da história que pausam e voltam)
+
+Achei e corrigi uma incoerência frequente: quando algo dava errado, o livro marcava um prazo, e depois de cinco capítulos dizia que o protagonista tinha desistido, mesmo que ele continuasse correndo atrás daquilo. Isso acontecia umas sete vezes por livro. Agora, se a linha da história ainda está viva, o texto diz que aquilo ficou para depois. Quando a linha volta, ela retoma na etapa onde parou e com todas as perguntas que tinha deixado abertas; quando se decide, essas perguntas são respondidas junto. As contradições do tipo "desistiu e voltou a fazer" caíram de 101 para 1 nos livros de teste, e as notas automáticas do texto ficaram iguais dentro da margem de erro.
+
 ## 2026-12-18 · v4.73.0 · Especificação mestra v6, incremento 73 (arcos que mudam de fase pelo que acontece)
 
 Cada linha da história agora passa pelas etapas de um enredo de verdade: apresentação, o acontecimento que a põe em jogo, a decisão de agir, avanços, complicações, piora, crise, clímax, consequências, resolução e uma nova normalidade. O motor só muda de etapa quando algo na história justifica, como uma tentativa que falha, um prazo que aperta ou uma vitória inesperada, e nunca porque chegou um certo capítulo. Ele também registra viradas, crises repetidas e vitórias parciais. O texto do livro não mudou. Também testei usar essas etapas para decidir a tensão de cada capítulo. A tensão planejada ficou mais ligada ao que acontece, mas o texto ganhou num critério e perdeu em outro (um pouco menos de emoção). Como a regra é melhorar sem piorar, essa ligação ficou pronta, porém desligada, até a etapa do grafo que cuida do controle de ritmo.

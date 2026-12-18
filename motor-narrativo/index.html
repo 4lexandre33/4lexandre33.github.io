@@ -3717,7 +3717,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.73.0";
+  var VERSAO = "4.74.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -19805,7 +19805,8 @@ N11.extincao 0.5: sumir desaparecer
       case "consequencia":
         return "N8." + (meta.papel || "alteracao");
       case "pendencia":
-        return meta.papel === "abandono" ? "N11.dissolucao" : "N7.sucesso";
+        return meta.papel === "abandono" ? "N11.dissolucao" : meta.papel === "adiamento" ? "N3.objetivo" : "N7.sucesso";
+      // v4.74: adiar reafirma o objetivo
       case "vantagem":
         return "N4.confronto";
       case "aposta":
@@ -19892,6 +19893,7 @@ N11.extincao 0.5: sumir desaparecer
     (p, cap6) => `Enfim se resolveu o que tinha ficado em aberto no capítulo ${cap6}: ${p}.`,
     (p) => `Desta vez, a pendência de antes (${p}) teve um fim.`
   ];
+  var ADIAMENTO = [(s, p) => `${s} deixou para depois a ideia de ${p}, mas não tinha esquecido: aquilo ainda ia voltar.`, (s, p) => `A ideia de ${p} ficou guardada para outra hora; não tinha acabado.`];
   var ABANDONO = [(s, p) => `${s} acabou deixando de lado a ideia de ${p}; insistir não valia mais o que custava.`, (s, p) => `Com o tempo, a ideia de ${p} perdeu a força e se apagou sozinha.`];
   var cap15 = (s) => s.charAt(0).toUpperCase() + s.slice(1);
   function criarRede({ rnd, prazoPendencia = 5 }) {
@@ -19947,11 +19949,14 @@ N11.extincao 0.5: sumir desaparecer
         return { questoes: saem, selecoes: corta(selecoes, "nSelecoes"), consequencias: corta(consequencias, "nConsequencias") };
       },
       /** R2 · toda cena com objetivo abre uma pergunta */
-      abrir(cap6, cena, pergunta, origem = "objetivo") {
+      abrir(cap6, cena, pergunta, origem = "objetivo", objetivo = null, arco = null) {
         const q = { id: ++id, cap: cap6, cena, pergunta, origem, desfecho: null, fechou: null };
+        if (objetivo) q.objetivo = objetivo;
+        if (arco) q.arco = arco;
         questoes.push(q);
         return q;
       },
+      // arco: objetivo médio ou longo a que a pergunta pertence, decidido quando ela nasce // v4.74 · P07-A-03: objetivo = de que objetivo a pergunta nasceu (liga a pergunta ao arco)
       fechar(q, desfecho, cap6) {
         if (q && !q.desfecho) {
           q.desfecho = desfecho;
@@ -19972,18 +19977,21 @@ N11.extincao 0.5: sumir desaparecer
         return { texto: t2, papel, registrar: () => consequencias.push({ cap: cap6, tipo, resultado, papel, questao: q?.id ?? null }) };
       },
       /** pendências (nao / naoEPior) viram perguntas em aberto com prazo */
-      pendente(cap6, tipo, desc) {
+      pendente(cap6, tipo, desc, objetivo = null, arco = null) {
         const p = desc || PEND[tipo] || PEND._;
-        return questoes.find((q) => q.origem === "pendência" && !q.desfecho && q.pergunta === p) || this.abrir(cap6, tipo, p, "pendência");
+        return questoes.find((q) => q.origem === "pendência" && !q.desfecho && q.pergunta === p) || this.abrir(cap6, tipo, p, "pendência", objetivo, arco);
       },
       pendenciaPara(tipo, cap6) {
         return questoes.find((q) => q.origem === "pendência" && !q.desfecho && q.cena === tipo && q.cap < cap6);
       },
-      vencidas(cap6) {
-        return questoes.filter((q) => q.origem === "pendência" && !q.desfecho && cap6 - q.cap >= prazoPendencia);
+      /** pendências vencidas; `preservar(q)` segura as que pertencem a um arco ainda aberto (v4.74 · P07-A-03) */
+      vencidas(cap6, preservar = null) {
+        return questoes.filter((q) => q.origem === "pendência" && !q.desfecho && cap6 - q.cap >= prazoPendencia && !(preservar && preservar(q)));
       },
+      abertasDe: (objetivos) => questoes.filter((q) => !q.desfecho && q.objetivo && objetivos.has(q.objetivo)),
       textoFechoPendencia: (q) => cap15(pick(FECHO_PEND)(q.pergunta, q.cap)),
       textoAbandono: (s, q) => cap15(pick(ABANDONO)(s, q.pergunta)),
+      textoAdiamento: (s, q) => cap15(pick(ADIAMENTO)(s, q.pergunta)),
       vantagem(lado, s, a, cap6) {
         vantagens.push({ cap: cap6, lado });
         return cap15(pick(VANT[lado])(s, a));
@@ -23965,7 +23973,17 @@ ${corpo.join("\n\n")}`;
       a.movidoEm = cap6;
     };
     const fase = (a, para, cap6, causa) => mudar(a, "fase", para, cap6, causa);
-    function observar(cap6, O3, { focoId = null } = {}) {
+    function raiz3(idObjetivo, O3) {
+      let g = O3.porId(idObjetivo), n = 0;
+      while (g && g.escala === "curto" && g.pai && n++ < 20) g = O3.porId(g.pai);
+      return g && g.escala !== "curto" && arcos.has(g.id) ? g.id : null;
+    }
+    const arcoDaPergunta = (q, O3) => q.arco ? raiz3(q.arco, O3) : null;
+    function preserva(q, O3) {
+      const r = arcoDaPergunta(q, O3);
+      return r != null && abertos.has(r);
+    }
+    function observar(cap6, O3, { focoId = null, questoes = [] } = {}) {
       const temFilho = /* @__PURE__ */ new Set();
       for (const g of O3.lista) if (g.escala !== "curto" && g.pai) temFilho.add(g.pai);
       const filhos = /* @__PURE__ */ new Map();
@@ -24004,12 +24022,26 @@ ${corpo.join("\n\n")}`;
           else f.mau++;
         }
       }
+      const abertasDoArco = /* @__PURE__ */ new Map();
+      for (const q of questoes) {
+        if (q.desfecho || !q.arco) continue;
+        const r = arcoDaPergunta(q, O3);
+        if (r == null) continue;
+        (abertasDoArco.get(r) || abertasDoArco.set(r, []).get(r)).push(q.id);
+      }
+      for (const id of abertos) {
+        const a = arcos.get(id);
+        const ids = new Set(abertasDoArco.get(id) || []);
+        a.perguntas = questoes.filter((q) => ids.has(q.id)).map((q) => ({ id: q.id, pergunta: q.pergunta, desde: q.cap, origem: q.origem }));
+      }
+      const fechadas = [];
       for (const id of [...abertos]) {
         const a = arcos.get(id);
         const g = a.g;
         if (!g) continue;
         const fl = filhos.get(id) || { novo: 0, bom: 0, mau: 0 };
         const tent = a.tent || [];
+        const faseAntes = a.fase;
         delete a.g;
         const p0 = () => IFASE[a.fase];
         const interrompe = FINAIS4[g.estado] && !DECISIVOS.has(g.estado);
@@ -24019,7 +24051,9 @@ ${corpo.join("\n\n")}`;
           if (DECISIVOS.has(g.estado)) {
             fase(a, "climax", cap6, "desfecho decisivo: " + g.estado);
             pos.add(id);
+            for (const q of a.perguntas || []) fechadas.push({ questao: q.id, desfecho: FINAIS4[g.estado] === "resolvido" ? "resolvida" : "perdida", arco: a.id });
           } else marcar(a, "interrupcao", cap6, "objetivo " + g.estado);
+          delete a.pausa;
           mudar(a, "estado", FINAIS4[g.estado], cap6, "objetivo " + g.estado);
           a.fechadoEm = cap6;
           abertos.delete(id);
@@ -24049,11 +24083,29 @@ ${corpo.join("\n\n")}`;
           }
         }
         delete a.tent;
-        if (g.estado === "suspenso") mudar(a, "estado", "adormecido", cap6, "objetivo suspenso");
-        else if (cap6 - a.ultimoAvanco >= limiteAdormecido) mudar(a, "estado", "adormecido", cap6, `sem avanço há ${cap6 - a.ultimoAvanco} capítulos`);
+        const pausar = (causa) => {
+          if (mudar(a, "estado", "adormecido", cap6, causa)) a.pausa = { desde: cap6, fase: a.fase, perguntas: (a.perguntas || []).map((q) => q.id), estadoObjetivo: g.estado, ultimo: [...a.historico || []].reverse().find((h) => h.campo === "fase") ?? null };
+        };
+        if (g.estado === "suspenso") pausar("objetivo suspenso");
+        else if (cap6 - a.ultimoAvanco >= limiteAdormecido) pausar(`sem avanço há ${cap6 - a.ultimoAvanco} capítulos`);
         else if (a.estado === "adormecido") {
           mudar(a, "estado", "ativo", cap6, a.avancou ? "retomado" : "objetivo retomado");
           marcar(a, "retomada", cap6, "voltou a se mover");
+          const P0 = a.pausa;
+          if (P0) {
+            const ainda = new Set(abertasDoArco.get(id) || []);
+            (a.retomadas || (a.retomadas = [])).push({ desde: P0.desde, em: cap6, duracao: cap6 - P0.desde, fase: P0.fase, faseAoVoltar: faseAntes, faseMantida: faseAntes === P0.fase, perguntas: P0.perguntas.length, preservadas: P0.perguntas.filter((x) => ainda.has(x)).length, ...(() => {
+              const r = { respondidas: 0, perdidas: 0 };
+              for (const x of P0.perguntas) {
+                if (ainda.has(x)) continue;
+                const q = questoes.find((y) => y.id === x);
+                if (q && q.desfecho === "abandonada") r.perdidas++;
+                else r.respondidas++;
+              }
+              return r;
+            })(), estadoObjetivo: P0.estadoObjetivo });
+            delete a.pausa;
+          }
         }
       }
       for (const id of [...pos]) {
@@ -24090,7 +24142,7 @@ ${corpo.join("\n\n")}`;
       CO.ultimos.push({ cap: cap6, ativos: ativos.length, tipos });
       if (CO.ultimos.length > 12) CO.ultimos.shift();
       RIT.observado = cap6;
-      return { cap: cap6, ativos: ativos.map((a) => a.id), tipos };
+      return { cap: cap6, ativos: ativos.map((a) => a.id), tipos, fechadas };
     }
     const NV = { subarco: 0, arco: 1, volume: 2 };
     function seguido() {
@@ -24112,7 +24164,7 @@ ${corpo.join("\n\n")}`;
       for (const k of Object.keys(RIT.plano)) if (+k < cap6 - 6) delete RIT.plano[k];
       return r;
     }
-    const vista = (a) => ({ id: a.id, tipo: a.tipo, nivel: a.nivel, titulo: a.titulo, dono: nomeDe(a.dono), pai: a.pai, estado: a.estado, fase: a.fase, abertoEm: a.abertoEm, fechadoEm: a.fechadoEm ?? null, avancos: a.avancos, ultimoAvanco: a.ultimoAvanco, eventos: { ...a.eventos }, historico: (a.historico || []).map((h) => ({ ...h })) });
+    const vista = (a) => ({ id: a.id, tipo: a.tipo, nivel: a.nivel, titulo: a.titulo, dono: nomeDe(a.dono), pai: a.pai, estado: a.estado, fase: a.fase, abertoEm: a.abertoEm, fechadoEm: a.fechadoEm ?? null, avancos: a.avancos, ultimoAvanco: a.ultimoAvanco, eventos: { ...a.eventos }, pergunta: `${nomeDe(a.dono)} vai conseguir ${a.titulo}?`, perguntas: (a.perguntas || []).map((q) => ({ ...q })), pausa: a.pausa ? { ...a.pausa, perguntas: [...a.pausa.perguntas], ultimo: a.pausa.ultimo ? { ...a.pausa.ultimo } : null } : null, retomadas: (a.retomadas || []).map((r) => ({ ...r })), historico: (a.historico || []).map((h) => ({ ...h })) });
     function exportar() {
       const L3 = [...arcos.values()];
       return {
@@ -24131,7 +24183,7 @@ ${corpo.join("\n\n")}`;
         arcos: L3.map(vista)
       };
     }
-    return exporEstado({ observar, exportar, faseParaRitmo, seguido: () => {
+    return exporEstado({ observar, exportar, preserva, faseParaRitmo, seguido: () => {
       const a = seguido();
       return a ? vista(a) : null;
     }, arco: (idObjetivo) => {
@@ -24141,7 +24193,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.73.0";
+  var VERSAO_CHECKPOINT = "4.74.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v) => verboDoMundo(v.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v) => !verboDoMundo(v.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -26961,8 +27013,15 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
             NI.leitor.contextualizados++;
           }
         }
-        for (const q of RD.vencidas(c + 1).slice(0, 1)) if (frase(RD.textoAbandono(ref("G"), q), { tipo: "pendencia", quem: "G", papel: "abandono", funcao: "expor" }, "medio")) RD.fechar(q, "abandonada", c + 1);
-        else RD.fechar(q, "abandonada", c + 1);
+        for (const q of RD.vencidas(c + 1, EXP.abandonoPorPrazo ? null : (x) => x.adiada != null && ARC.preserva(x, E2.O)).slice(0, 1)) {
+          if (!EXP.abandonoPorPrazo && ARC.preserva(q, E2.O)) {
+            frase(RD.textoAdiamento(ref("G"), q), { tipo: "pendencia", quem: "G", papel: "adiamento", funcao: "expor" }, "medio");
+            q.adiada = c + 1;
+            continue;
+          }
+          if (frase(RD.textoAbandono(ref("G"), q), { tipo: "pendencia", quem: "G", papel: "abandono", funcao: "expor" }, "medio")) RD.fechar(q, "abandonada", c + 1);
+          else RD.fechar(q, "abandonada", c + 1);
+        }
         if (P4.G.ferido) {
           (_a2 = P4.G).feridoDesde ?? (_a2.feridoDesde = REL2.dia);
           if (REL2.dia - P4.G.feridoDesde >= 5 && !EXP.semRelogio) {
@@ -27184,7 +27243,12 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         if (!EXP.semEventoDeCena) cenaEv = NUC.emitir("iniciar_cena", { agente: "G", local: lugar.nome, paciente: ctx.outro && P4[ctx.outro] ? ctx.outro : void 0 }, { intencao: ini.g?.descricao || tipo, fonte: "plano de cena", testemunhas: (MW.sit?.presentes || []).filter((x) => P4[x]) });
         if (ini.g && !EXP.diretorDecide) AG2.deliberarCena("G", c + 1, tipo, ini.g.descricao);
         ctx.objCena = ini.g;
-        const qCena = ini.g && !EXP.semRede ? RD.abrir(c + 1, tipo, ini.g.descricao) : null;
+        const focoCap = (() => {
+          let g = ini.g, n = 0;
+          while (g && g.escala === "curto" && g.pai && n++ < 20) g = E2.O.porId(g.pai);
+          return g && g.escala !== "curto" ? g.id : (pc.saga ? SG.arco?.gId : E2.foco(pc.arco)?.id) ?? null;
+        })();
+        const qCena = ini.g && !EXP.semRede ? RD.abrir(c + 1, tipo, ini.g.descricao, "objetivo", ini.g.id, focoCap) : null;
         ctx.descartada = null;
         if (ini.orientacao) frase(ini.orientacao, { tipo: "orientacao", quem: "G", objetivo: true }, true);
         const obst = !ini.g ? null : pc.saga ? OB.doCatalogo(CATALOGOS.obstaculos.sortear((mt) => tipo === "luta" === mt.ativo || rnd() < 0.25, rnd), tipo) : OB.para(tipo, contra && contra !== "inimigo" ? contra : null);
@@ -27260,7 +27324,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
               ligarUltima(emitir("consequencia", { agente: "G", papel: k2.papel, resultado: r.resultado }, { causas: [evNucleo], intencao: ini.g.descricao }));
               if (k2.papel === "recompensa" && ctx.outro && P4[ctx.outro]) mudarRel(ctx.outro, "G", "respeito", 1, c + 1, "consequência: " + tipo);
               if (k2.papel === "custo") P4.G.energia = Math.max(0, P4.G.energia - 10);
-              if (!bom) RD.pendente(c + 1, tipo, ini.g.descricao);
+              if (!bom) RD.pendente(c + 1, tipo, ini.g.descricao, ini.g.id, focoCap);
               if (!bom && ctx.descartada && rnd() < 0.5) frase(`Talvez ${ctx.descartada} tivesse sido melhor.`, { tipo: "interior", quem: "G", escolha: true, funcao: "interiorizar" }, "medio");
             }
           }
@@ -27461,7 +27525,10 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       const necessidade = +(["B2", "B", "M"].reduce((a0, x) => a0 + (P4.G.rel[x]?.confianca || 0), 0) / 3).toFixed(2);
       capitulos.push({ ...EXP.eventoAntes ? { elipticos, coberturaPorCena: cobertura({ frases, elipticos }) } : {}, ...DEC ? { roteiro: roteiroLog } : {}, necessidade, arco: pc.arco || null, numero: c + 1, titulo, plano: pc.cenas, central: pc.central, propp: [...new Set(pc.cenas.map((t2) => PROPP[t2]).filter(Boolean))], frases, palavras: palavras5, texto });
       sincObjetivos(E2.O);
-      ARC.observar(c + 1, E2.O, { focoId: (pc.saga ? SG.arco?.gId : E2.foco(pc.arco)?.id) ?? null });
+      {
+        const obs = ARC.observar(c + 1, E2.O, { questoes: RD.questoes, focoId: (pc.saga ? SG.arco?.gId : E2.foco(pc.arco)?.id) ?? null });
+        if (!EXP.abandonoPorPrazo) for (const f of obs.fechadas) RD.fechar(RD.questoes.find((q) => q.id === f.questao), f.desfecho, c + 1);
+      }
       MEM.consolidar(c + 1);
       {
         const cc = capitulos[capitulos.length - 1];
@@ -27661,6 +27728,8 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
     Object.defineProperty(saida, "grafoCausal", { value: GC, enumerable: false });
     Object.defineProperty(saida, "memoriaAPI", { value: MEM, enumerable: false });
     Object.defineProperty(saida, "agentesAPI", { value: AG2, enumerable: false });
+    Object.defineProperty(saida, "redeAPI", { value: RD, enumerable: false });
+    Object.defineProperty(saida, "objetivosAPI", { value: E2.O, enumerable: false });
     Object.defineProperty(saida, "persistir", { value: async () => {
       await Promise.all(ESCRITAS.todas);
       if (ARM) await ARM.put("obra", "resumo", { universo: U.id, capitulos: capitulos.length, palavras: saida.palavras, hashes: HASHES });

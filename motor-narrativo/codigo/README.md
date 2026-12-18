@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.74 · Arcos que pausam e voltam com as suas perguntas (especificação mestra v6, incremento 74)
+
+- Cada pergunta do leitor pertence a um arco. O arco que adormece guarda fase, perguntas e estado, e volta com eles; pendência de arco aberto é adiada (com frase própria) em vez de desistida, e o desfecho do arco a responde. Desistências contraditas: 101 → 1 em 16 obras de 24 capítulos.
+
 ## v4.73 · Ciclo de vida dos arcos por condições (especificação mestra v6, incremento 73)
 
 - Onze fases por arco (estabelecimento a novo equilíbrio), cada transição por uma condição narrativa (`TRANSICOES`), com reversões, crises múltiplas, resoluções parciais e interrupções. O diretor recebe a fase do arco que a história está seguindo; usá-la na tensão-alvo é experimento (`experimento.pesoFase`) até a P07-C-01, porque o A/B mostrou troca de notas. Texto inalterado.

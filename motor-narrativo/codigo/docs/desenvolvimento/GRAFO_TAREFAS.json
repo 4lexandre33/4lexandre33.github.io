@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-18T09:56:14.882Z",
+ "gerado": "2026-12-18T12:14:20.127Z",
  "estados": [
   "pendente",
   "pronta",
@@ -2678,8 +2678,24 @@
    "estimativaComplexidade": 10
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/narratologia/arcos.test.js › arcos de vários tipos e escalas simultâneos",
+     "data": "2026-12-18"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/narratologia/arcos.test.js › ciclo de vida por condições (não por capítulo fixo)",
+     "data": "2026-12-18"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/narratologia/arcos.test.js › arcos adormecidos e retomados",
+     "data": "2026-12-18"
+    }
+   ],
    "id": "P07-A",
    "fase": "P07",
    "titulo": "Arcos hierárquicos e fractais",
@@ -13840,8 +13856,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/narratologia/arcos.test.js › arcos adormecidos e retomados",
+     "data": "2026-12-18"
+    }
+   ],
    "id": "P07-A-03",
    "fase": "P07",
    "titulo": "arcos adormecidos e retomados",

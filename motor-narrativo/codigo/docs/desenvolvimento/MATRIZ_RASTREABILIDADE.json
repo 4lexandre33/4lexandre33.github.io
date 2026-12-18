@@ -1457,9 +1457,25 @@
    "P07-A"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/narratologia/arcos.test.js › arcos de vários tipos e escalas simultâneos",
+    "data": "2026-12-18"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/narratologia/arcos.test.js › ciclo de vida por condições (não por capítulo fixo)",
+    "data": "2026-12-18"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/narratologia/arcos.test.js › arcos adormecidos e retomados",
+    "data": "2026-12-18"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-063",
@@ -1468,9 +1484,25 @@
    "P07-A"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/narratologia/arcos.test.js › arcos de vários tipos e escalas simultâneos",
+    "data": "2026-12-18"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/narratologia/arcos.test.js › ciclo de vida por condições (não por capítulo fixo)",
+    "data": "2026-12-18"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/narratologia/arcos.test.js › arcos adormecidos e retomados",
+    "data": "2026-12-18"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-064",
