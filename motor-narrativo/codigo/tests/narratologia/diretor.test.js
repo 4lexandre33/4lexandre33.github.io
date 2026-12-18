@@ -54,4 +54,39 @@ describe('diretor multidimensional', () => {
     const cont = JSON.stringify(r.value.dimensoes); const it2 = M.gerarObra({ ...op, retomar: ck }); while (!(r = it2.next()).done);
     expect(JSON.stringify(r.value.dimensoes)).toBe(cont);
   }, 300000);
+
+  it('metas por arco, gênero e cena', () => {
+    const G = (g, x) => M.metasDoGenero(g, x).alvo;
+    // gênero: cada perfil pede o que o distingue; o gênero da ontologia vira um perfil narrativo; o universo pode ajustar
+    expect(G('misterio').misterio).toBeGreaterThan(G('acao').misterio); expect(G('acao').acao).toBeGreaterThan(G('romance').acao); expect(G('romance').intimidade).toBeGreaterThan(G('terror').intimidade);
+    expect(M.metasDoGenero('realista').genero).toBe('drama'); expect(G('aventura', { aventura: { comedia: 0.5 } }).comedia).toBe(0.5);
+    // arco: a fase e o tipo do arco seguido mudam o alvo do capítulo
+    const base = G('aventura'); const fase = (f, tipo = null) => M.alvoCapitulo(base, { fase: f, tipo });
+    expect(fase('crise').tensao).toBeGreaterThan(fase('estabelecimento').tensao + 0.3); expect(fase('resolucao').satisfacao).toBeGreaterThan(fase('complicacao').satisfacao);
+    expect(fase('climax').impacto).toBeGreaterThan(fase('desenvolvimento').impacto); expect(fase('novoEquilibrio').descanso).toBeGreaterThan(fase('escalada').descanso);
+    expect(fase('desenvolvimento', 'investigativo').curiosidade).toBeGreaterThan(fase('desenvolvimento', 'acao').curiosidade);
+    // cena: o tipo da cena muda o alvo da cena
+    const cap = fase('desenvolvimento'); const cena = (t) => M.alvoCena(cap, t);
+    expect(cena('luta').acao).toBeGreaterThan(cena('conversa').acao); expect(cena('conversa').intimidade).toBeGreaterThan(cena('luta').intimidade); expect(cena('pausa').descanso).toBeGreaterThan(cena('ameaca').descanso);
+    for (const a of [base, cap, cena('luta')]) for (const k of M.DIMENSOES_DIRETOR) { expect(a[k]).toBeGreaterThanOrEqual(0); expect(a[k]).toBeLessThanOrEqual(1); }
+    // o erro vira recomendação da seção 65, nos dois sentidos, e erro pequeno não recomenda nada
+    expect(M.recomendar({ tensao: 0.3 }).map((r) => r.acao)).toContain('aumentar tensão'); expect(M.recomendar({ tensao: -0.3 }).map((r) => r.acao)).toContain('reduzir tensão');
+    expect(M.recomendar({ acao: -0.3, emocao: 0.2 }).map((r) => r.acao)).toEqual(['desacelerar ritmo', 'desenvolver emoções']); expect(M.recomendar({ tensao: 0.05 })).toEqual([]);
+
+    // na obra: o diretor compara observado × alvo em cada nível
+    const D = obra.dimensoes; expect(D.genero).toBe('aventura'); // do manifesto do universo
+    for (const c of D.capitulos) {
+      for (const k of M.DIMENSOES_DIRETOR) expect(Math.abs(c.meta.erro[k] - (c.meta.alvo[k] - c[k]))).toBeLessThan(0.0011);
+      expect(c.meta.recomendacoes.length).toBeLessThanOrEqual(4); for (const r of c.meta.recomendacoes) expect(Math.abs(r.erro)).toBeGreaterThan(0.15);
+      for (const s of c.cenas) { expect(s.meta.tipo).toBeTruthy(); expect(Object.keys(s.meta.erro)).toHaveLength(28); }
+    }
+    expect(D.capitulos.filter((c) => c.meta.seguido).length).toBeGreaterThan(N / 2);
+    expect(new Set(D.capitulos.flatMap((c) => c.cenas.map((s) => s.meta.tipo))).size).toBeGreaterThan(4);
+    for (const a of Object.values(D.arcos)) { for (const k of M.DIMENSOES_DIRETOR) expect(Math.abs(a.erro[k] - (a.alvo[k] - a.media[k]))).toBeLessThan(0.0011); }
+    for (const k of M.DIMENSOES_DIRETOR) expect(Math.abs(D.obra.erro[k] - (D.obra.alvo[k] - D.obra.media[k]))).toBeLessThan(0.0011);
+    // trocar o gênero muda as metas, não o texto (as metas só medem; quem decide é a P07-C)
+    const m = M.escreverObra({ capitulos: 6, semente: 'dir', palavras: 1200, leve: true, generoNarrativo: 'misterio' }), a = M.escreverObra({ capitulos: 6, semente: 'dir', palavras: 1200, leve: true });
+    expect(m.dimensoes.genero).toBe('misterio'); expect(m.dimensoes.obra.alvo.misterio).toBeGreaterThan(a.dimensoes.obra.alvo.misterio);
+    expect(m.capitulos.map((c) => c.texto).join('#')).toBe(a.capitulos.map((c) => c.texto).join('#'));
+  }, 300000);
 });

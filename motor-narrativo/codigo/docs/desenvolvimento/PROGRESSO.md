@@ -2,6 +2,32 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 76 · 2026-12-18 · v4.76.0 · P07-B-02 (metas por arco, gênero e cena)
+
+- **O que foi feito:** o diretor tem metas para as 28 dimensões e compara observado × alvo em cada nível (`engine/src/dimensoes.js`).
+  - **Gênero:** perfil-base por gênero narrativo (`METAS_GENERO`: drama, aventura, ação, mistério, romance, terror, comédia, fantasia). O gênero vem de `opcoes.generoNarrativo`, do manifesto do universo (`generoNarrativo`, novo e opcional; jujutsu e ilhas-de-sal declaram "aventura") ou do gênero da ontologia (realista → drama, fábula → comédia…). O manifesto pode ajustar valores (`metasDiretor`).
+  - **Arco:** o alvo do capítulo soma ao gênero a fase do arco que a história seguia quando o capítulo foi planejado (`METAS_FASE`, as 11 fases: a crise pede tensão, pressão e risco; a resolução, satisfação e descanso) e o tipo dele (`METAS_TIPO_ARCO`: investigativo pede curiosidade e descoberta; relacional, intimidade). Por arco: média dos alvos × média do observado nos capítulos em que ele se moveu.
+  - **Cena:** o alvo da cena soma ao do capítulo o que o tipo da cena pede (`METAS_CENA`: luta pede ação e risco; conversa, intimidade; pausa, descanso). Cena fora do plano (o fecho da obra) usa o tipo que as frases dizem.
+  - **Obra:** média dos alvos × média do observado.
+  - **Comparação:** em cada nível, `erro = alvo − observado` por dimensão e o erro médio. O erro vira recomendações da seção 65 (`recomendar`): aumentar ou reduzir tensão, aumentar pressão, acelerar ou desacelerar, desenvolver emoções ou relações, dar descanso, abrir pergunta, pagar promessa, deixar algo dar certo, variar, retomar o que ficou para trás… Só quando |erro| > 0,15, com as maiores primeiro.
+- **Medido** (jujutsu, 24 capítulos): erro médio de 0,16 por capítulo e de 0,25 por cena. As recomendações mais comuns:
+  - deixar algo dar certo (14 capítulos);
+  - preparar o que vem (11);
+  - retomar o que ficou para trás (9);
+  - aumentar pressão (8).
+
+  Exemplo: no capítulo 10, o arco seguido estava em escalada e as cenas foram viagem, conversa, proposta e interior; o diretor pede +0,51 de pressão e +0,35 de tensão. É o desvio que a P07-C vai corrigir.
+- **Memória:** o capítulo guarda só o que define o alvo (o arco seguido e o tipo de cada cena); alvo, erro e recomendações são calculados na exportação. Na primeira versão, a janela de capítulos passou de 53 para 244 KB por checkpoint; agora tem 59 KB. Crescimento total: 2,38 KB por capítulo.
+- **Grafo:** P07-B-02 concluída, e com ela a macro P07-B (diretor multidimensional). 417 tarefas, 233 concluídas, 61,2% dos requisitos atendidos.
+- **Texto:** inalterado (hash do piloto `3686ada4…`; trocar o gênero muda as metas e não o texto). As metas só comparam; decidir pelo erro é a P07-C.
+- **Teste:** `tests/narratologia/diretor.test.js › metas por arco, gênero e cena`.
+  - Perfis de gênero distintos, gênero da ontologia mapeado e ajuste do universo aplicado.
+  - Fase e tipo do arco mudam o alvo; o tipo da cena muda o alvo da cena; o erro vira recomendação nos dois sentidos, e erro pequeno não recomenda nada.
+  - Na obra: o erro é o alvo menos o observado em cena, capítulo, arco e obra; o gênero vem do manifesto; trocar o gênero muda as metas e não o texto.
+- **Limites:**
+  - os valores das metas são pontos de partida escritos à mão (a seção 65 pede calibração experimental); o erro médio de 0,16 mostra a distância entre o que o motor faz e essas metas, não a distância até um livro bom;
+  - o alvo do capítulo segue um arco só (o que a história seguia); capítulos que servem dois arcos recebem as metas de um.
+
 ## Incremento 75 · 2026-12-18 · v4.75.0 · P07-B-01 (28 dimensões medidas por nível narrativo)
 
 - **Problema:** o diretor media cerca de 14 grandezas, quase todas por contagem de categoria. A tensão vinha do tipo de cena planejado e da proporção de frases de tipo "obstáculo" ou "pressão". A seção 64 proíbe isso, e o efeito aparecia: a tensão medida andava ao contrário do drama dos capítulos (correlação −0,11 em 24 obras; positiva só em 4).

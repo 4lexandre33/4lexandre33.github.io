@@ -517,6 +517,10 @@ var MotorNarrativo = (() => {
     MARCAS_ESTATUTO: () => MARCAS_ESTATUTO,
     MEIAS_VIDAS_EMOCIONAIS: () => MEIAS_VIDAS,
     MEIOS: () => MEIOS,
+    METAS_CENA: () => METAS_CENA,
+    METAS_FASE: () => METAS_FASE,
+    METAS_GENERO: () => METAS_GENERO,
+    METAS_TIPO_ARCO: () => METAS_TIPO_ARCO,
     METODOS_SABER: () => METODOS_SABER,
     MODALIDADES: () => MODALIDADES,
     MODELOS_PAPEL: () => MODELOS_PAPEL,
@@ -615,6 +619,8 @@ var MotorNarrativo = (() => {
     afixosCarregados: () => afixosCarregados,
     alfaKrippendorff: () => alfaKrippendorff,
     alternativas: () => alternativas,
+    alvoCapitulo: () => alvoCapitulo,
+    alvoCena: () => alvoCena,
     alvoTensao: () => alvoTensao,
     alvoTensaoAntigo: () => alvoTensaoAntigo,
     amostraBeta: () => amostraBeta,
@@ -828,6 +834,7 @@ var MotorNarrativo = (() => {
     mencionaEvento: () => menciona,
     mentiraDescoberta: () => mentiraDescoberta,
     mesclar: () => mesclar,
+    metasDoGenero: () => metasDoGenero,
     metodosHTN: () => metodosPadrao,
     minDe: () => minDe,
     modificar: () => modificar,
@@ -880,6 +887,7 @@ var MotorNarrativo = (() => {
     realizarDiscurso: () => realizarDiscurso,
     realizarFrame: () => realizar4,
     realizarIntencaoAutoral: () => realizarIntencaoAutoral,
+    recomendar: () => recomendar,
     reconhecerMundo: () => reconhecerMundo,
     reentrarEmCena: () => reentrarEmCena,
     refinarComIA: () => refinarComIA,
@@ -3721,7 +3729,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.75.0";
+  var VERSAO = "4.76.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -6268,7 +6276,7 @@ pousar|pardal libélula corvo vespa
     const porSub = {};
     const achados = [];
     const coberto = /* @__PURE__ */ new Set();
-    const somar = (chave4, peso2, termo, tipo, pos) => {
+    const somar2 = (chave4, peso2, termo, tipo, pos) => {
       porSub[chave4] = (porSub[chave4] || 0) + peso2;
       achados.push({ chave: chave4, termo, peso: peso2, tipo, pos });
     };
@@ -6288,7 +6296,7 @@ pousar|pardal libélula corvo vespa
         for (const c of melhores) {
           if (vistos.has(c.chave)) continue;
           vistos.add(c.chave);
-          somar(c.chave, c.peso, c.termo, "l", i);
+          somar2(c.chave, c.peso, c.termo, "l", i);
         }
         for (let k = i; k < i + tam; k++) coberto.add(k);
       }
@@ -6301,7 +6309,7 @@ pousar|pardal libélula corvo vespa
       for (const h of hs) {
         if (vistos.has(h.chave)) continue;
         vistos.add(h.chave);
-        somar(h.chave, h.peso, t2.w, h.verbo ? "v" : "p", i);
+        somar2(h.chave, h.peso, t2.w, h.verbo ? "v" : "p", i);
       }
     });
     const n3 = [];
@@ -6313,19 +6321,19 @@ pousar|pardal libélula corvo vespa
         if (a.narrativa) n3.push({ chave3: a.narrativa, termo: t2.w, pos: i, classe: a.classe, forte: !!a.narrativaForte, participio: !!(a.traços && a.traços.tempo === "particípio") });
         if (coberto.has(i) || idx.palavras.has(t2.w) || idx.palavras.has(t2.b) || t2.w.length < 4) return;
         if (a.narrativa) {
-          somar(a.narrativa.split(".").slice(0, 2).join("."), 0.5, t2.w, "x", i);
+          somar2(a.narrativa.split(".").slice(0, 2).join("."), 0.5, t2.w, "x", i);
           return;
         }
         if (!a.sentido || a.inferido) return;
         const chave4 = SENTIDO_PARA_FUNCAO[a.sentido];
-        if (chave4 && (a.codigo === "V" || a.sentido === "noun.feeling")) somar(chave4, 0.5, t2.w, "x", i);
+        if (chave4 && (a.codigo === "V" || a.sentido === "noun.feeling")) somar2(chave4, 0.5, t2.w, "x", i);
       });
     }
     for (const ex of extras) {
       const tk = ex.termo.toLowerCase().split(/\s+/);
       for (let i = 0; i + tk.length <= toks.length; i++) {
         if (tk.every((x, j) => toks[i + j].w === x || toks[i + j].b === x)) {
-          somar(ex.chave, 1.2, ex.termo, tk.length > 1 ? "l" : "p", i);
+          somar2(ex.chave, 1.2, ex.termo, tk.length > 1 ? "l" : "p", i);
           break;
         }
       }
@@ -17230,7 +17238,7 @@ N11.extincao 0.5: sumir desaparecer
       return d ? esc2(CORPO[d.e], "corpoAt" + d.e) : null;
     };
     const LF = { por: {} };
-    const somar = (por, r) => {
+    const somar2 = (por, r) => {
       var _a, _b;
       const p = por[_a = r.quem] || (por[_a] = { contagem: {}, curva: {} });
       p.contagem[r.emocao] = (p.contagem[r.emocao] || 0) + 1;
@@ -17243,7 +17251,7 @@ N11.extincao 0.5: sumir desaparecer
       let n = 0;
       while (n < log.length && log[n].cap <= ateCap) n++;
       const saem = log.splice(0, n);
-      for (const r of saem) somar(LF.por, r);
+      for (const r of saem) somar2(LF.por, r);
       for (const r of saem) {
         const c = LF.por[r.quem].curva;
         const vs = c[r.cap];
@@ -20785,6 +20793,9 @@ N11.extincao 0.5: sumir desaparecer
       enredo: m.enredo,
       energia: m.energia,
       descricao: m.descricao || "",
+      generoNarrativo: m.generoNarrativo || null,
+      metasDiretor: m.metasDiretor || null,
+      // v4.76 · P07-B-02: gênero e metas do diretor (opcionais)
       inimigoGenerico: p.poderes?.inimigoGenerico ?? [],
       tecnicas: p.poderes?.tecnicas ?? {},
       lugares: p.lugares,
@@ -21293,7 +21304,7 @@ N11.extincao 0.5: sumir desaparecer
     const st = { gravados: 0, lidos: 0, perdido: 0, registros: 0 };
     const cacheSeg = /* @__PURE__ */ new Map(), cacheBloom = /* @__PURE__ */ new Map();
     const k = (c, ch) => c + "\0" + ch;
-    const somar = (h, b) => {
+    const somar2 = (h, b) => {
       for (let i = 0; i < b.length; i++) {
         h ^= b[i];
         h = Math.imul(h, 16777619) >>> 0;
@@ -21304,7 +21315,7 @@ N11.extincao 0.5: sumir desaparecer
       let h = 2166136261, p = 0;
       while (p < t2) {
         const n = Math.min(1 << 20, t2 - p);
-        h = somar(h, base2.ler(p, n));
+        h = somar2(h, base2.ler(p, n));
         p += n;
       }
       return h;
@@ -21386,7 +21397,7 @@ N11.extincao 0.5: sumir desaparecer
         const fatia = ents.slice(i, i + TAM_PAGINA);
         const b = cod.encode(JSON.stringify(fatia));
         const p = base2.anexar(b);
-        digital = somar(digital, b);
+        digital = somar2(digital, b);
         pags.push([fatia[0][0], p, b.length]);
       }
       const m = Math.max(64, ents.length * 10);
@@ -21424,7 +21435,7 @@ N11.extincao 0.5: sumir desaparecer
       gravar(c, ch, v) {
         const b = cod.encode(JSON.stringify(v));
         const p = base2.anexar(b);
-        digital = somar(digital, b);
+        digital = somar2(digital, b);
         const kk = k(c, ch);
         const velho = achar(kk);
         if (velho) st.perdido += velho[1];
@@ -21468,7 +21479,7 @@ N11.extincao 0.5: sumir desaparecer
   }
 
   // engine/src/dados/pacotes.js
-  var PACOTES = { "ilhas-de-sal": { "manifesto": { "id": "ilhas-de-sal", "nome": "Ilhas de Sal", "versao": "1.0.0", "formato": 1, "enredo": "piloto", "energia": "maré interior", "idioma": "pt-BR", "descricao": "Universo original de teste. Um arquipélago onde algumas famílias carregam a maré dentro do corpo e os afogados voltam como assombrações. A alma de alguém de outra vida acorda no corpo de Tomé, herdeiro da casa Valadares, aos 5 anos.", "autor": "Motor narrativo" }, "personagens": [{ "id": "G", "nome": "Tomé", "genero": "m", "papel": "protagonista", "excecoes": [{ "id": "olhos-de-sal", "permite": ["perceber", "ler"], "contra": ["escuro"], "porque": "os Olhos de Sal enxergavam a maré nas coisas, com luz ou sem ela" }], "apelidos": ["Tomezinho", "o menino de olhos cinzentos", "o herdeiro dos Valadares"], "tracos": ["debochado", "curioso", "protetor"], "metas": ["ficar mais forte", "esconder quem ele é", "proteger quem gosta", "fundar algo seu"], "voz": "debochado", "protegido": true }, { "id": "M", "nome": "Bento", "genero": "m", "papel": "mentor", "apelidos": ["o mestre de quilha", "o diretor da escola"], "tracos": ["severo", "justo"], "metas": ["formar navegantes"], "voz": "severo", "protegido": true }, { "id": "B", "nome": "Iara", "genero": "f", "papel": "aliado", "apelidos": ["a benzedeira"], "tracos": ["calma", "irônica"], "metas": ["curar quem chega ferido"], "voz": "seco", "protegido": true }, { "id": "B2", "nome": "Caio", "genero": "m", "papel": "aliado", "apelidos": ["o menino da névoa"], "tracos": ["sério", "leal"], "metas": ["proteger a irmã"], "voz": "seco", "protegido": true }, { "id": "A", "nome": "Severo", "genero": "m", "papel": "antagonista", "apelidos": ["o pregador"], "tracos": ["calmo", "manipulador"], "metas": ["mudar o mundo dos navegantes", "atrair Tomé para o seu lado"], "voz": "calmo", "protegido": true }, { "id": "A2", "nome": "Brás", "genero": "m", "papel": "antagonista", "apelidos": ["o matador sem maré"], "tracos": ["frio", "pragmático"], "metas": ["cumprir o contrato"], "voz": "frio", "protegido": true }, { "id": "X", "nome": "Anselmo", "genero": "m", "papel": "figurante", "apelidos": ["o velho conselheiro"], "tracos": ["desconfiado", "ambicioso"], "metas": ["controlar o herdeiro"], "voz": "formal" }], "lugares": [{ "nome": "solar dos Valadares", "amb": ["casa"], "curto": "o solar", "tracos": ["coberto", "habitado"], "som": ["o estalo das tábuas secas", "o vaivém das criadas pela escada", "o vento batendo nas venezianas"], "cheiro": ["sal grudado na madeira", "cera de vela", "café coado"], "luz": ["a claridade azulada das janelas altas", "o brilho dos lampiões de óleo"], "tato": ["a esteira áspera sob os pés", "o ar abafado dos corredores"] }, { "nome": "pátio das conchas", "amb": ["jardim"], "curto": "o pátio", "tracos": ["aberto", "natural"], "som": ["a água pingando da bica", "as gaivotas brigando no telhado"], "cheiro": ["maresia", "jasmim do muro"], "luz": ["o reflexo do tanque", "a sombra da amendoeira"], "tato": ["as conchas estalando sob as sandálias", "a brisa salgada da manhã"] }, { "nome": "farol abandonado", "amb": ["ruina"], "curto": "o farol", "tracos": ["coberto", "desaba"], "som": ["o mar batendo lá embaixo", "uma corrente de ferro rangendo"], "cheiro": ["ferrugem", "algas apodrecidas"], "luz": ["frestas de luz na escada em caracol", "o escuro da sala da lente"], "tato": ["o corrimão descascado", "o frio que subia das pedras"] }, { "nome": "mangue", "amb": ["mato"], "curto": "o mangue", "tracos": ["aberto", "natural"], "som": ["os caranguejos estalando na lama", "o silêncio de pássaros que fugiram"], "cheiro": ["lama quente", "folha molhada"], "luz": ["manchas de sol entre as raízes", "a névoa baixa sobre a água"], "tato": ["a lama puxando os pés", "o ar úmido e parado"] }, { "nome": "escola das marés", "amb": ["escola"], "curto": "a escola", "tracos": ["coberto", "habitado"], "som": ["o eco de golpes no galpão", "conversas abafadas no claustro"], "cheiro": ["papel úmido de cartas náuticas", "suor de treino"], "luz": ["a luz branca das claraboias", "lampiões antigos"], "tato": ["o piso liso do galpão", "o corrimão gasto"] }, { "nome": "porto velho", "amb": ["rua"], "curto": "o porto", "tracos": ["aberto", "habitado"], "som": ["sinos de barco", "o pregão dos peixeiros"], "cheiro": ["peixe frito", "piche quente"], "luz": ["os lampiões das tavernas", "o farolete de um barco chegando"], "tato": ["a garoa fina no rosto", "o calor que subia do cais"] }, { "nome": "galeria submersa", "amb": ["ruina"], "curto": "a galeria", "tracos": ["coberto", "desaba"], "som": ["ecos que voltavam errados", "água pingando nas poças"], "cheiro": ["limo", "ar parado"], "luz": ["a lanterna tremendo", "escuridão absoluta adiante"], "tato": ["as paredes frias e escorregadias", "a água fria pelos tornozelos"] }, { "nome": "praia de treino", "amb": ["campo"], "curto": "a praia de treino", "tracos": ["aberto"], "som": ["o estalo de remo contra remo", "respiração ofegante"], "cheiro": ["areia molhada", "sal"], "luz": ["o sol do meio-dia", "sombras curtas"], "tato": ["a areia batida", "o calor subindo do chão"] }], "poderes": { "tecnicas": { "G": [{ "nome": "a Calmaria", "tipo": "defesa", "custo": 8, "efeito": "tudo que vinha na direção dele perdia o embalo, como barco em mar parado, até parar a um palmo", "sistema": "maré interior" }, { "nome": "o Repuxo", "tipo": "ataque", "custo": 14, "efeito": "a água do ar se torcia e puxava tudo para um ponto", "sistema": "maré interior" }, { "nome": "a Arrebentação", "tipo": "ataque", "custo": 18, "efeito": "uma onda invisível estourava e jogava longe o que estivesse na frente", "sistema": "maré interior" }, { "nome": "os Olhos de Sal", "tipo": "percepcao", "custo": 4, "efeito": "cada fio de maré ao redor ficava visível, como correnteza desenhada no ar", "sistema": "maré interior" }], "A": [{ "nome": "um afogado chamado de volta", "tipo": "ataque", "custo": 10, "efeito": "uma forma encharcada subiu da sombra dele e avançou", "sistema": "maré interior" }, { "nome": "um cardume de assombrações", "tipo": "ataque", "custo": 14, "efeito": "dezenas de vultos molhados encheram o ar", "sistema": "maré interior" }], "A2": [{ "nome": "um arpão sem maré", "tipo": "ataque", "custo": 0, "efeito": "o golpe veio rápido demais para olhos comuns", "sistema": "força física" }, { "nome": "um ataque pelas costas", "tipo": "ataque", "custo": 0, "efeito": "ele surgiu atrás, sem deixar rastro de maré", "sistema": "força física" }], "inimigo": [{ "nome": "mãos de lodo", "tipo": "ataque", "custo": 0, "efeito": "mãos de lodo agarraram o ar onde ele estava um segundo antes", "sistema": "maré interior" }, { "nome": "um lamento de afogado", "tipo": "ataque", "custo": 0, "efeito": "um gemido grave fez o chão tremer", "sistema": "maré interior" }] }, "inimigoGenerico": ["a assombração", "o afogado", "a criatura"] }, "faccoes": [{ "id": "casa-valadares", "nome": "casa Valadares", "tipo": "família", "membros": ["G", "X"], "objetivo": "manter o poder da casa através do herdeiro" }, { "id": "escola", "nome": "escola das marés", "tipo": "escola", "membros": ["M", "B", "B2"], "objetivo": "formar navegantes" }, { "id": "devotos", "nome": "devotos do pregador", "tipo": "seita", "membros": ["A"], "objetivo": "mudar o mundo dos navegantes" }], "cronologia": { "plano": null, "misterio": { "id": "mandante", "pergunta": "quem pagou o assassino", "verdade": "X", "textoVerdade": "o mandante era o conselheiro Anselmo", "pistas": [["uma marca de mão queimada na pedra do templo", "alguém sem energia amaldiçoada esteve ali, e isso só um homem conseguia"], ["um recibo de casa de penhores com um nome falso", "o assassino tinha recebido adiantado, em dinheiro vivo"], ["um selo de cera com o brasão de um ramo do próprio clã", "o dinheiro tinha saído de dentro da família"], ["uma carta queimada pela metade, com a caligrafia de um ancião", "só três pessoas na mansão escreviam daquele jeito"], ["o livro de contas do conselho, com uma retirada sem explicação", "o mandante era o ancião Kiyoshi"]] } }, "regras": { "energia": { "tipo": "maré interior", "tags": ["interior", "finita", "água"] }, "magia": { "tipo": "técnicas herdadas", "tags": ["herdada", "técnica"] }, "fisica": { "tipo": "terrestre", "tags": ["gravidade", "espaço contínuo"] }, "biologia": { "tipo": "humana", "tags": ["humanos", "assombrações"] }, "tecnologia": { "tipo": "vela e óleo", "tags": ["barcos", "lampiões"] }, "cosmologia": { "tipo": "ilhas cercadas de névoa", "tags": ["fendas"] }, "dimensoes": { "tipo": "três dimensões", "tags": [] }, "cronologia": { "tipo": "linear", "tags": ["marés", "estações"] } }, "eventos-canonicos": [{ "id": "despertar-olhos", "cap": 2, "cena": "percepcao", "descricao": "o herdeiro enxerga a maré pelos Olhos de Sal", "obrigatorio": true }, { "id": "primeiro-afogado", "cap": 4, "cena": "luta", "descricao": "a primeira assombração cruza o caminho dele", "obrigatorio": false }], "entidades": [{ "id": "amuleto", "nome": "amuleto de búzio partido", "tipo": "objeto", "propriedades": ["assombrado"], "origem": "farol abandonado", "funcao": "pista" }, { "id": "livro-contas", "nome": "livro de contas do conselho", "tipo": "objeto", "propriedades": ["segredo"], "origem": "solar dos Valadares", "funcao": "revelação" }], "vocabulario": { "familia": "Valadares", "termos": { "clã Gojo": { "t": "casa Valadares", "g0": "m", "g": "f" }, "herdeiro dos Gojo": { "t": "herdeiro dos Valadares" }, "dos Gojo": { "t": "dos Valadares" }, "os Gojo": { "t": "os Valadares" }, "um Gojo": { "t": "um Valadares" }, "Satoru Gojo": { "t": "Tomé Valadares" }, "Gojo": { "t": "Tomé" }, "Satoru": { "t": "Tomezinho" }, "Yaga": { "t": "Bento" }, "Shoko": { "t": "Iara" }, "Megumi": { "t": "Caio" }, "Geto": { "t": "Severo" }, "Toji": { "t": "Brás" }, "Kiyoshi": { "t": "Anselmo" }, "Infinito": { "t": "Calmaria", "g0": "m", "g": "f" }, "Azul": { "t": "Repuxo" }, "Vermelho": { "t": "Arrebentação", "g0": "m", "g": "f" }, "Seis Olhos": { "t": "Olhos de Sal" }, "energia amaldiçoada": { "t": "maré interior" }, "amaldiçoada": { "t": "assombrada" }, "amaldiçoado": { "t": "assombrado" }, "amaldiçoadas": { "t": "assombradas" }, "amaldiçoados": { "t": "assombrados" }, "maldição": { "t": "assombração" }, "maldições": { "t": "assombrações" }, "maldiçõezinhas": { "t": "assombraçõezinhas" }, "feiticeiros": { "t": "navegantes" }, "feiticeiro": { "t": "navegante" }, "feiticeira": { "t": "navegante" }, "colégio jujutsu": { "t": "escola das marés", "g0": "m", "g": "f" }, "jujutsu": { "t": "das marés" }, "colégio": { "t": "escola", "g0": "m", "g": "f" }, "clãs": { "t": "casas", "g0": "m", "g": "f" }, "clã": { "t": "casa", "g0": "m", "g": "f" }, "mansão do clã Gojo": { "t": "solar dos Valadares", "g0": "f", "g": "m" }, "mansão": { "t": "solar", "g0": "f", "g": "m" }, "templo abandonado": { "t": "farol abandonado" }, "templo": { "t": "farol" }, "túnel abandonado": { "t": "galeria submersa", "g0": "m", "g": "f" }, "túnel": { "t": "galeria", "g0": "m", "g": "f" }, "floresta de bambu": { "t": "mangue", "g0": "f", "g": "m" }, "bambus": { "t": "juncos" }, "bambu": { "t": "junco" }, "jardim de pedras": { "t": "pátio das conchas" }, "cidade baixa": { "t": "porto velho", "g0": "f", "g": "m" }, "campo de treino": { "t": "praia de treino", "g0": "m", "g": "f" }, "tatame": { "t": "esteira", "g0": "m", "g": "f" }, "tatames": { "t": "esteiras", "g0": "m", "g": "f" }, "biombos": { "t": "anteparos" }, "biombo": { "t": "anteparo" }, "incenso": { "t": "cera", "g0": "m", "g": "f" }, "kimono": { "t": "camisolão" }, "lanternas": { "t": "lampiões", "g0": "f", "g": "m" }, "lanterna": { "t": "lampião", "g0": "f", "g": "m" }, "talismãs": { "t": "amuletos" }, "talismã": { "t": "amuleto" }, "cerejeiras": { "t": "amendoeiras" }, "cerejeira": { "t": "amendoeira" }, "sensei": { "t": "mestre" }, "anciãos": { "t": "conselheiros" }, "ancião": { "t": "conselheiro" }, "monge": { "t": "pregador" }, "shikigami": { "t": "afogado servo" }, "ninja": { "t": "espião" }, "incensos": { "t": "tocos de vela" }, "kimonos": { "t": "camisolões" } }, "figurantes": { "casa": ["uma criada", "um guarda da casa", "a cozinheira velha", "um mensageiro", "uma arrumadeira nova", "o despenseiro"], "jardim": ["o jardineiro", "uma lavadeira", "um aprendiz de jardineiro", "uma criada apressada"], "ruina": ["alguém", "um vulto de capa"], "mato": ["um catador de caranguejo", "um pescador", "uma velha com um samburá"], "escola": ["um aluno mais velho", "uma professora", "o porteiro", "uma aluna distraída"], "rua": ["um peixeiro", "uma mulher de xale", "um carroceiro", "um velho de boné", "um grupo de grumetes"], "campo": ["um aprendiz", "um instrutor", "um aluno cansado"] }, "lugaresPorCena": { "interior": ["solar dos Valadares", "pátio das conchas"], "treino": ["praia de treino", "pátio das conchas"], "luta": ["farol abandonado", "mangue", "galeria submersa", "porto velho"], "investigacao": ["farol abandonado", "galeria submersa", "porto velho", "mangue"], "politica": ["solar dos Valadares"], "segredo": ["solar dos Valadares"], "cura": ["escola das marés", "solar dos Valadares"], "viagem": ["mangue", "porto velho", "pátio das conchas"], "pausa": ["solar dos Valadares", "pátio das conchas", "escola das marés"], "conversa": ["pátio das conchas", "escola das marés", "solar dos Valadares"], "percepcao": ["pátio das conchas", "solar dos Valadares"] }, "nomes": { "silabas": ["ma", "ri", "na", "be", "to", "ca", "la", "da", "ri", "jo", "ce", "li", "ta", "ve", "ro", "sa"], "finais": ["ão", "o", "a", "ina", "eu", "ias"], "estilo": "lusitano costeiro" } }, "acoes": { "operadores": [{ "id": "chamar_mare", "familia": "poder", "categoria": "especializado", "papeis": { "agente": { "tipos": ["personagem"], "obrigatorio": true }, "tema": { "tipos": ["texto"], "obrigatorio": true } }, "pre": [{ "tipo": "vivo", "sujeito": "$agente" }, { "tipo": "minimo", "sujeito": "$agente", "objeto": "carga", "valor": 1 }], "efe": [{ "tipo": "estado", "sujeito": "$agente", "objeto": "mare_chamada", "valor": "$tema" }, { "tipo": "incrementa", "sujeito": "$agente", "objeto": "carga", "valor": -1 }], "falha": [{ "tipo": "incrementa", "sujeito": "$agente", "objeto": "cansaco", "valor": 1 }], "custo": { "energia": 25 }, "risco": 0.2, "probabilidade": 0.75, "realizacoes": ["{agente} chamou a maré de dentro do peito: {tema}."] }, { "id": "tecnica_mare", "familia": "poder", "categoria": "especializado", "papeis": { "agente": { "tipos": ["personagem"], "obrigatorio": true }, "tema": { "tipos": ["texto"], "obrigatorio": true }, "custo": { "tipos": ["numero"], "obrigatorio": true } }, "pre": [{ "tipo": "vivo", "sujeito": "$agente" }, { "tipo": "minimo", "sujeito": "$agente", "objeto": "energia", "valor": "$custo" }], "efe": [{ "tipo": "incrementa", "sujeito": "$agente", "objeto": "energia", "valor": "$custo", "fator": -1 }], "falha": [{ "tipo": "incrementa", "sujeito": "$agente", "objeto": "cansaco", "valor": 1 }], "custo": { "energia": "variável ($custo)" }, "risco": 0.1, "probabilidade": 1, "realizacoes": ["{agente} usou {tema}."] }], "realizacoes": { "ativar": ["{agente} deixou a maré interior subir e ativou {tema}."], "canalizar": ["{agente} juntou a maré nas palmas: {tema}."] }, "sistema": { "nome": "maré interior", "operador": "tecnica_mare", "recurso": "energia", "maximo": 100, "descricao": "cada técnica gasta o próprio custo do recurso; sem recurso suficiente a tentativa fracassa com o efeito de fracasso do sistema" }, "leis": [{ "id": "afogados_voltam_assombracoes", "descricao": "os afogados voltam como assombrações, não como gente: ninguém devolve a vida", "proibe": ["ressuscitar"] }, { "id": "mare_cansa", "descricao": "quem está esgotado não chama a maré", "exige": { "tecnica_mare": [{ "tipo": "maximo", "sujeito": "$agente", "objeto": "cansaco", "valor": 3 }] } }] } }, "jujutsu": { "manifesto": { "id": "jujutsu", "nome": "Mundo Jujutsu", "versao": "1.0.0", "formato": 1, "enredo": "piloto", "energia": "energia amaldiçoada", "idioma": "pt-BR", "descricao": "Piloto: a alma de alguém de outra vida acorda no corpo de Satoru Gojo aos 5 anos. Nomes e termos de poder são referências; as frases são originais.", "autor": "Motor narrativo" }, "personagens": [{ "id": "G", "nome": "Gojo", "genero": "m", "papel": "protagonista", "excecoes": [{ "id": "seis-olhos", "permite": ["perceber", "ler"], "contra": ["escuro"], "porque": "os Seis Olhos não precisavam de luz" }], "apelidos": ["Satoru", "o garoto de cabelos brancos", "o herdeiro dos Gojo"], "tracos": ["debochado", "curioso", "protetor"], "metas": ["ficar mais forte", "esconder quem ele é", "proteger quem gosta", "fundar algo seu"], "voz": "debochado", "protegido": true }, { "id": "M", "nome": "Yaga", "genero": "m", "papel": "mentor", "apelidos": ["o professor", "o diretor do colégio"], "tracos": ["severo", "justo"], "metas": ["formar feiticeiros"], "voz": "severo", "protegido": true }, { "id": "B", "nome": "Shoko", "genero": "f", "papel": "aliado", "apelidos": ["a curandeira"], "tracos": ["calma", "irônica"], "metas": ["curar quem chega ferido"], "voz": "seco", "protegido": true }, { "id": "B2", "nome": "Megumi", "genero": "m", "papel": "aliado", "apelidos": ["o menino das sombras"], "tracos": ["sério", "leal"], "metas": ["proteger a irmã"], "voz": "seco", "protegido": true }, { "id": "A", "nome": "Geto", "genero": "m", "papel": "antagonista", "apelidos": ["o monge"], "tracos": ["calmo", "manipulador"], "metas": ["mudar o mundo dos feiticeiros", "atrair Gojo para o seu lado"], "voz": "calmo", "protegido": true }, { "id": "A2", "nome": "Toji", "genero": "m", "papel": "antagonista", "apelidos": ["o assassino sem energia"], "tracos": ["frio", "pragmático"], "metas": ["cumprir o contrato"], "voz": "frio", "protegido": true }, { "id": "X", "nome": "Kiyoshi", "genero": "m", "papel": "figurante", "apelidos": ["o velho ancião"], "tracos": ["desconfiado", "ambicioso"], "metas": ["controlar o herdeiro"], "voz": "formal" }], "lugares": [{ "nome": "mansão do clã Gojo", "amb": ["casa"], "curto": "a mansão", "tracos": ["coberto", "habitado"], "som": ["o rangido do assoalho antigo", "passos apressados de serventes", "o vento nos biombos de papel"], "cheiro": ["incenso queimado", "madeira encerada", "chá verde"], "luz": ["a luz pálida das lanternas", "o sol filtrado pelo papel das portas"], "tato": ["o tatame frio sob os pés", "o ar parado dos corredores"] }, { "nome": "jardim de pedras", "amb": ["jardim"], "curto": "o jardim", "tracos": ["aberto", "natural"], "som": ["a água correndo no bambu", "o canto de cigarras"], "cheiro": ["terra molhada", "musgo"], "luz": ["o reflexo do lago", "a sombra das cerejeiras"], "tato": ["o cascalho sob as sandálias", "a brisa fria da manhã"] }, { "nome": "templo abandonado", "amb": ["ruina"], "curto": "o templo", "tracos": ["coberto", "desaba"], "som": ["o gotejar de uma goteira", "um sino rachado balançando"], "cheiro": ["mofo", "cinzas velhas"], "luz": ["frestas de luz entre as tábuas", "a escuridão do altar"], "tato": ["a poeira grossa nos degraus", "o frio que vinha do chão"] }, { "nome": "floresta de bambu", "amb": ["mato"], "curto": "a floresta", "tracos": ["aberto", "natural"], "som": ["o bambu estalando com o vento", "o silêncio de pássaros que fugiram"], "cheiro": ["folhas úmidas", "resina"], "luz": ["faixas de luz verde", "a névoa entre os troncos"], "tato": ["o chão macio de folhas", "o ar úmido"] }, { "nome": "colégio jujutsu", "amb": ["escola"], "curto": "o colégio", "tracos": ["coberto", "habitado"], "som": ["o eco de golpes no ginásio", "conversas abafadas nos corredores"], "cheiro": ["poeira de livros", "suor de treino"], "luz": ["a luz branca das janelas altas", "lâmpadas antigas"], "tato": ["o piso liso do ginásio", "o corrimão gasto"] }, { "nome": "cidade baixa", "amb": ["rua"], "curto": "a cidade baixa", "tracos": ["aberto", "habitado"], "som": ["buzinas distantes", "o zumbido dos letreiros"], "cheiro": ["asfalto molhado", "comida de rua"], "luz": ["letreiros coloridos", "faróis cortando a chuva"], "tato": ["a chuva fina no rosto", "o vapor quente dos bueiros"] }, { "nome": "túnel abandonado", "amb": ["ruina"], "curto": "o túnel", "tracos": ["coberto", "desaba"], "som": ["ecos que voltavam errados", "água pingando em trilhos"], "cheiro": ["ferrugem", "ar parado"], "luz": ["a lanterna tremendo", "escuridão absoluta adiante"], "tato": ["as paredes frias e úmidas", "o chão irregular"] }, { "nome": "campo de treino", "amb": ["campo"], "curto": "o campo de treino", "tracos": ["aberto"], "som": ["o estalo de madeira contra madeira", "respiração ofegante"], "cheiro": ["grama cortada", "poeira"], "luz": ["o sol do meio-dia", "sombras curtas"], "tato": ["a terra batida", "o calor subindo do chão"] }], "poderes": { "tecnicas": { "G": [{ "nome": "o Infinito", "tipo": "defesa", "custo": 8, "efeito": "tudo que se aproximava ficava mais lento, até parar a um palmo dele", "sistema": "energia amaldiçoada" }, { "nome": "o Azul", "tipo": "ataque", "custo": 14, "efeito": "o espaço se dobrava e puxava tudo para um ponto", "sistema": "energia amaldiçoada" }, { "nome": "o Vermelho", "tipo": "ataque", "custo": 18, "efeito": "uma força de repulsão arremessava o que estivesse na frente", "sistema": "energia amaldiçoada" }, { "nome": "os Seis Olhos", "tipo": "percepcao", "custo": 4, "efeito": "cada fio de energia ao redor ficava visível, como um mapa vivo", "sistema": "energia amaldiçoada" }], "A": [{ "nome": "uma maldição invocada", "tipo": "ataque", "custo": 10, "efeito": "uma criatura saiu da sombra dele e avançou", "sistema": "energia amaldiçoada" }, { "nome": "um enxame de maldições menores", "tipo": "ataque", "custo": 14, "efeito": "dezenas de formas escuras encheram o ar", "sistema": "energia amaldiçoada" }], "A2": [{ "nome": "uma lâmina amaldiçoada", "tipo": "ataque", "custo": 0, "efeito": "o golpe veio rápido demais para os olhos comuns", "sistema": "energia amaldiçoada" }, { "nome": "um ataque pelas costas", "tipo": "ataque", "custo": 0, "efeito": "ele surgiu atrás, sem deixar rastro de energia", "sistema": "energia amaldiçoada" }], "inimigo": [{ "nome": "garras escuras", "tipo": "ataque", "custo": 0, "efeito": "garras rasgaram o ar onde ele estava um segundo antes", "sistema": "energia amaldiçoada" }, { "nome": "um grito amaldiçoado", "tipo": "ataque", "custo": 0, "efeito": "um som estridente fez o chão vibrar", "sistema": "energia amaldiçoada" }] }, "inimigoGenerico": ["a maldição", "o espírito amaldiçoado", "a criatura"] }, "faccoes": [{ "id": "cla-gojo", "nome": "clã Gojo", "tipo": "família", "membros": ["G", "X"], "objetivo": "manter o poder do clã através do herdeiro" }, { "id": "colegio", "nome": "colégio jujutsu", "tipo": "escola", "membros": ["M", "B", "B2"], "objetivo": "formar feiticeiros" }, { "id": "seguidores-geto", "nome": "seguidores do monge", "tipo": "seita", "membros": ["A"], "objetivo": "mudar o mundo dos feiticeiros" }], "cronologia": { "plano": [{ "titulo": "O menino que acordou duas vezes", "central": "despertar", "cenas": ["interior", "conversa", "percepcao", "pausa", "politica", "interior", "conversa", "investigacao", "interior"] }, { "titulo": "Seis Olhos", "central": "percepcao", "cenas": ["conversa", "percepcao", "treino", "interior", "pausa", "investigacao", "percepcao", "conversa", "interior"] }, { "titulo": "A distância que não acaba", "central": "treino", "cenas": ["viagem", "treino", "conversa", "treino", "pausa", "treino", "interior", "conversa", "treino"] }, { "titulo": "A primeira maldição", "central": "luta", "contra": "inimigo", "cenas": ["investigacao", "viagem", "investigacao", "luta", "cura", "conversa", "interior", "pausa", "interior"] }, { "titulo": "O conselho dos anciãos", "central": "politica", "cenas": ["politica", "interior", "conversa", "politica", "pausa", "segredo", "interior", "conversa", "politica"] }, { "titulo": "Sombras novas", "central": "alianca", "com": "B2", "cenas": ["viagem", "conversa", "investigacao", "conversa", "treino", "pausa", "conversa", "interior", "alianca"] }, { "titulo": "O contrato", "central": "ameaca", "contra": "A2", "cenas": ["politica", "investigacao", "ameaca", "interior", "treino", "conversa", "pausa", "investigacao", "ameaca"] }, { "titulo": "O homem sem energia", "central": "luta", "contra": "A2", "cenas": ["viagem", "investigacao", "luta", "interior", "luta", "cura", "interior", "conversa", "interior"] }, { "titulo": "Depois da queda", "central": "cura", "cenas": ["cura", "interior", "conversa", "pausa", "treino", "conversa", "interior", "treino", "conversa"] }, { "titulo": "A proposta do monge", "central": "proposta", "contra": "A", "cenas": ["viagem", "conversa", "proposta", "interior", "conversa", "pausa", "interior", "decisao", "portal"] }], "misterio": { "id": "mandante", "pergunta": "quem pagou o assassino", "verdade": "X", "textoVerdade": "o mandante era o ancião Kiyoshi", "pistas": [["uma marca de mão queimada na pedra do templo", "alguém sem energia amaldiçoada esteve ali, e isso só um homem conseguia"], ["um recibo de casa de penhores com um nome falso", "o assassino tinha recebido adiantado, em dinheiro vivo"], ["um selo de cera com o brasão de um ramo do próprio clã", "o dinheiro tinha saído de dentro da família"], ["uma carta queimada pela metade, com a caligrafia de um ancião", "só três pessoas na mansão escreviam daquele jeito"], ["o livro de contas do conselho, com uma retirada sem explicação", "o mandante era o ancião Kiyoshi"]] } }, "regras": { "energia": { "tipo": "energia amaldiçoada", "tags": ["interior", "emocional", "finita"] }, "magia": { "tipo": "técnicas inatas", "tags": ["herdada", "técnica"] }, "fisica": { "tipo": "terrestre", "tags": ["gravidade", "espaço contínuo"] }, "biologia": { "tipo": "humana", "tags": ["humanos", "maldições"] }, "tecnologia": { "tipo": "contemporânea", "tags": ["eletricidade", "cidade"] }, "cosmologia": { "tipo": "um mundo com fendas", "tags": ["fendas"] }, "dimensoes": { "tipo": "três dimensões", "tags": [] }, "cronologia": { "tipo": "linear", "tags": ["dias", "estações"] } }, "eventos-canonicos": [{ "id": "despertar-seis-olhos", "cap": 2, "cena": "percepcao", "descricao": "o herdeiro percebe o mundo pelos Seis Olhos", "obrigatorio": true }, { "id": "primeira-maldicao", "cap": 4, "cena": "luta", "descricao": "a primeira maldição atravessa o caminho dele", "obrigatorio": false }, { "id": "primeira-fenda", "cap": 10, "cena": "portal", "descricao": "uma fenda no ar mostra que existe algo além deste mundo", "obrigatorio": false }], "entidades": [{ "id": "talisma", "nome": "talismã partido", "tipo": "objeto", "propriedades": ["amaldiçoado"], "origem": "templo abandonado", "funcao": "pista" }, { "id": "livro-contas", "nome": "livro de contas do conselho", "tipo": "objeto", "propriedades": ["segredo"], "origem": "mansão do clã Gojo", "funcao": "revelação" }], "vocabulario": { "familia": "Gojo", "termos": {}, "figurantes": { "casa": ["uma serva", "um guarda do clã", "a velha cozinheira", "um mensageiro", "uma criada nova", "o mordomo"], "jardim": ["o jardineiro", "uma criada", "um aprendiz de jardineiro", "uma serva apressada"], "ruina": ["alguém", "uma figura encapuzada"], "mato": ["um lenhador", "um caçador", "uma velha com um cesto"], "escola": ["um aluno mais velho", "uma professora", "o zelador", "uma aluna distraída"], "rua": ["um vendedor de rua", "uma mulher de guarda-chuva", "um ciclista", "um velho de chapéu", "um grupo de estudantes"], "campo": ["um aprendiz", "um instrutor", "um aluno cansado"] }, "lugaresPorCena": { "interior": ["mansão do clã Gojo", "jardim de pedras"], "treino": ["campo de treino", "jardim de pedras"], "luta": ["templo abandonado", "floresta de bambu", "túnel abandonado", "cidade baixa"], "investigacao": ["templo abandonado", "túnel abandonado", "cidade baixa", "floresta de bambu"], "politica": ["mansão do clã Gojo"], "segredo": ["mansão do clã Gojo"], "cura": ["colégio jujutsu", "mansão do clã Gojo"], "viagem": ["floresta de bambu", "cidade baixa", "jardim de pedras"], "pausa": ["mansão do clã Gojo", "jardim de pedras", "colégio jujutsu"], "conversa": ["jardim de pedras", "colégio jujutsu", "mansão do clã Gojo"], "percepcao": ["jardim de pedras", "mansão do clã Gojo"] }, "nomes": { "silabas": ["sa", "to", "ru", "ki", "yo", "shi", "me", "gu", "mi", "ha", "na", "ko", "ta", "ka", "ri", "su"], "finais": ["ru", "ko", "shi", "to", "mi", "ya"], "estilo": "japonês" } }, "acoes": { "operadores": [{ "id": "expandir_dominio", "familia": "poder", "categoria": "especializado", "papeis": { "agente": { "tipos": ["personagem"], "obrigatorio": true }, "tema": { "tipos": ["texto"], "obrigatorio": true } }, "pre": [{ "tipo": "vivo", "sujeito": "$agente" }, { "tipo": "nao_ferido", "sujeito": "$agente" }, { "tipo": "minimo", "sujeito": "$agente", "objeto": "dominio", "valor": 8 }], "efe": [{ "tipo": "estado", "sujeito": "$agente", "objeto": "dominio_expandido", "valor": "$tema" }], "falha": [{ "tipo": "fisico", "sujeito": "$agente", "objeto": "ferido", "valor": true }], "custo": { "energia": 60 }, "risco": 0.35, "probabilidade": 0.65, "realizacoes": ["{agente} juntou as mãos e expandiu o domínio: {tema}."] }, { "id": "tecnica_amaldicoada", "familia": "poder", "categoria": "especializado", "papeis": { "agente": { "tipos": ["personagem"], "obrigatorio": true }, "tema": { "tipos": ["texto"], "obrigatorio": true }, "custo": { "tipos": ["numero"], "obrigatorio": true } }, "pre": [{ "tipo": "vivo", "sujeito": "$agente" }, { "tipo": "minimo", "sujeito": "$agente", "objeto": "energia", "valor": "$custo" }], "efe": [{ "tipo": "incrementa", "sujeito": "$agente", "objeto": "energia", "valor": "$custo", "fator": -1 }], "falha": [{ "tipo": "fisico", "sujeito": "$agente", "objeto": "ferido", "valor": true }], "custo": { "energia": "variável ($custo)" }, "risco": 0.1, "probabilidade": 1, "realizacoes": ["{agente} usou {tema}."] }], "realizacoes": { "ativar": ["{agente} fez a energia amaldiçoada correr e ativou {tema}."], "canalizar": ["{agente} concentrou a energia amaldiçoada nas mãos: {tema}."] }, "sistema": { "nome": "energia amaldiçoada", "operador": "tecnica_amaldicoada", "recurso": "energia", "maximo": 100, "descricao": "cada técnica gasta o próprio custo do recurso; sem recurso suficiente a tentativa fracassa com o efeito de fracasso do sistema" }, "leis": [{ "id": "morte_definitiva", "descricao": "quem morre não volta: nenhuma técnica desfaz a morte", "proibe": ["ressuscitar"] }, { "id": "dominio_exige_reserva", "descricao": "expandir o domínio exige reserva de energia", "exige": { "expandir_dominio": [{ "tipo": "minimo", "sujeito": "$agente", "objeto": "energia", "valor": 60 }] } }] } } };
+  var PACOTES = { "ilhas-de-sal": { "manifesto": { "id": "ilhas-de-sal", "nome": "Ilhas de Sal", "versao": "1.0.0", "formato": 1, "enredo": "piloto", "energia": "maré interior", "idioma": "pt-BR", "descricao": "Universo original de teste. Um arquipélago onde algumas famílias carregam a maré dentro do corpo e os afogados voltam como assombrações. A alma de alguém de outra vida acorda no corpo de Tomé, herdeiro da casa Valadares, aos 5 anos.", "autor": "Motor narrativo", "generoNarrativo": "aventura" }, "personagens": [{ "id": "G", "nome": "Tomé", "genero": "m", "papel": "protagonista", "excecoes": [{ "id": "olhos-de-sal", "permite": ["perceber", "ler"], "contra": ["escuro"], "porque": "os Olhos de Sal enxergavam a maré nas coisas, com luz ou sem ela" }], "apelidos": ["Tomezinho", "o menino de olhos cinzentos", "o herdeiro dos Valadares"], "tracos": ["debochado", "curioso", "protetor"], "metas": ["ficar mais forte", "esconder quem ele é", "proteger quem gosta", "fundar algo seu"], "voz": "debochado", "protegido": true }, { "id": "M", "nome": "Bento", "genero": "m", "papel": "mentor", "apelidos": ["o mestre de quilha", "o diretor da escola"], "tracos": ["severo", "justo"], "metas": ["formar navegantes"], "voz": "severo", "protegido": true }, { "id": "B", "nome": "Iara", "genero": "f", "papel": "aliado", "apelidos": ["a benzedeira"], "tracos": ["calma", "irônica"], "metas": ["curar quem chega ferido"], "voz": "seco", "protegido": true }, { "id": "B2", "nome": "Caio", "genero": "m", "papel": "aliado", "apelidos": ["o menino da névoa"], "tracos": ["sério", "leal"], "metas": ["proteger a irmã"], "voz": "seco", "protegido": true }, { "id": "A", "nome": "Severo", "genero": "m", "papel": "antagonista", "apelidos": ["o pregador"], "tracos": ["calmo", "manipulador"], "metas": ["mudar o mundo dos navegantes", "atrair Tomé para o seu lado"], "voz": "calmo", "protegido": true }, { "id": "A2", "nome": "Brás", "genero": "m", "papel": "antagonista", "apelidos": ["o matador sem maré"], "tracos": ["frio", "pragmático"], "metas": ["cumprir o contrato"], "voz": "frio", "protegido": true }, { "id": "X", "nome": "Anselmo", "genero": "m", "papel": "figurante", "apelidos": ["o velho conselheiro"], "tracos": ["desconfiado", "ambicioso"], "metas": ["controlar o herdeiro"], "voz": "formal" }], "lugares": [{ "nome": "solar dos Valadares", "amb": ["casa"], "curto": "o solar", "tracos": ["coberto", "habitado"], "som": ["o estalo das tábuas secas", "o vaivém das criadas pela escada", "o vento batendo nas venezianas"], "cheiro": ["sal grudado na madeira", "cera de vela", "café coado"], "luz": ["a claridade azulada das janelas altas", "o brilho dos lampiões de óleo"], "tato": ["a esteira áspera sob os pés", "o ar abafado dos corredores"] }, { "nome": "pátio das conchas", "amb": ["jardim"], "curto": "o pátio", "tracos": ["aberto", "natural"], "som": ["a água pingando da bica", "as gaivotas brigando no telhado"], "cheiro": ["maresia", "jasmim do muro"], "luz": ["o reflexo do tanque", "a sombra da amendoeira"], "tato": ["as conchas estalando sob as sandálias", "a brisa salgada da manhã"] }, { "nome": "farol abandonado", "amb": ["ruina"], "curto": "o farol", "tracos": ["coberto", "desaba"], "som": ["o mar batendo lá embaixo", "uma corrente de ferro rangendo"], "cheiro": ["ferrugem", "algas apodrecidas"], "luz": ["frestas de luz na escada em caracol", "o escuro da sala da lente"], "tato": ["o corrimão descascado", "o frio que subia das pedras"] }, { "nome": "mangue", "amb": ["mato"], "curto": "o mangue", "tracos": ["aberto", "natural"], "som": ["os caranguejos estalando na lama", "o silêncio de pássaros que fugiram"], "cheiro": ["lama quente", "folha molhada"], "luz": ["manchas de sol entre as raízes", "a névoa baixa sobre a água"], "tato": ["a lama puxando os pés", "o ar úmido e parado"] }, { "nome": "escola das marés", "amb": ["escola"], "curto": "a escola", "tracos": ["coberto", "habitado"], "som": ["o eco de golpes no galpão", "conversas abafadas no claustro"], "cheiro": ["papel úmido de cartas náuticas", "suor de treino"], "luz": ["a luz branca das claraboias", "lampiões antigos"], "tato": ["o piso liso do galpão", "o corrimão gasto"] }, { "nome": "porto velho", "amb": ["rua"], "curto": "o porto", "tracos": ["aberto", "habitado"], "som": ["sinos de barco", "o pregão dos peixeiros"], "cheiro": ["peixe frito", "piche quente"], "luz": ["os lampiões das tavernas", "o farolete de um barco chegando"], "tato": ["a garoa fina no rosto", "o calor que subia do cais"] }, { "nome": "galeria submersa", "amb": ["ruina"], "curto": "a galeria", "tracos": ["coberto", "desaba"], "som": ["ecos que voltavam errados", "água pingando nas poças"], "cheiro": ["limo", "ar parado"], "luz": ["a lanterna tremendo", "escuridão absoluta adiante"], "tato": ["as paredes frias e escorregadias", "a água fria pelos tornozelos"] }, { "nome": "praia de treino", "amb": ["campo"], "curto": "a praia de treino", "tracos": ["aberto"], "som": ["o estalo de remo contra remo", "respiração ofegante"], "cheiro": ["areia molhada", "sal"], "luz": ["o sol do meio-dia", "sombras curtas"], "tato": ["a areia batida", "o calor subindo do chão"] }], "poderes": { "tecnicas": { "G": [{ "nome": "a Calmaria", "tipo": "defesa", "custo": 8, "efeito": "tudo que vinha na direção dele perdia o embalo, como barco em mar parado, até parar a um palmo", "sistema": "maré interior" }, { "nome": "o Repuxo", "tipo": "ataque", "custo": 14, "efeito": "a água do ar se torcia e puxava tudo para um ponto", "sistema": "maré interior" }, { "nome": "a Arrebentação", "tipo": "ataque", "custo": 18, "efeito": "uma onda invisível estourava e jogava longe o que estivesse na frente", "sistema": "maré interior" }, { "nome": "os Olhos de Sal", "tipo": "percepcao", "custo": 4, "efeito": "cada fio de maré ao redor ficava visível, como correnteza desenhada no ar", "sistema": "maré interior" }], "A": [{ "nome": "um afogado chamado de volta", "tipo": "ataque", "custo": 10, "efeito": "uma forma encharcada subiu da sombra dele e avançou", "sistema": "maré interior" }, { "nome": "um cardume de assombrações", "tipo": "ataque", "custo": 14, "efeito": "dezenas de vultos molhados encheram o ar", "sistema": "maré interior" }], "A2": [{ "nome": "um arpão sem maré", "tipo": "ataque", "custo": 0, "efeito": "o golpe veio rápido demais para olhos comuns", "sistema": "força física" }, { "nome": "um ataque pelas costas", "tipo": "ataque", "custo": 0, "efeito": "ele surgiu atrás, sem deixar rastro de maré", "sistema": "força física" }], "inimigo": [{ "nome": "mãos de lodo", "tipo": "ataque", "custo": 0, "efeito": "mãos de lodo agarraram o ar onde ele estava um segundo antes", "sistema": "maré interior" }, { "nome": "um lamento de afogado", "tipo": "ataque", "custo": 0, "efeito": "um gemido grave fez o chão tremer", "sistema": "maré interior" }] }, "inimigoGenerico": ["a assombração", "o afogado", "a criatura"] }, "faccoes": [{ "id": "casa-valadares", "nome": "casa Valadares", "tipo": "família", "membros": ["G", "X"], "objetivo": "manter o poder da casa através do herdeiro" }, { "id": "escola", "nome": "escola das marés", "tipo": "escola", "membros": ["M", "B", "B2"], "objetivo": "formar navegantes" }, { "id": "devotos", "nome": "devotos do pregador", "tipo": "seita", "membros": ["A"], "objetivo": "mudar o mundo dos navegantes" }], "cronologia": { "plano": null, "misterio": { "id": "mandante", "pergunta": "quem pagou o assassino", "verdade": "X", "textoVerdade": "o mandante era o conselheiro Anselmo", "pistas": [["uma marca de mão queimada na pedra do templo", "alguém sem energia amaldiçoada esteve ali, e isso só um homem conseguia"], ["um recibo de casa de penhores com um nome falso", "o assassino tinha recebido adiantado, em dinheiro vivo"], ["um selo de cera com o brasão de um ramo do próprio clã", "o dinheiro tinha saído de dentro da família"], ["uma carta queimada pela metade, com a caligrafia de um ancião", "só três pessoas na mansão escreviam daquele jeito"], ["o livro de contas do conselho, com uma retirada sem explicação", "o mandante era o ancião Kiyoshi"]] } }, "regras": { "energia": { "tipo": "maré interior", "tags": ["interior", "finita", "água"] }, "magia": { "tipo": "técnicas herdadas", "tags": ["herdada", "técnica"] }, "fisica": { "tipo": "terrestre", "tags": ["gravidade", "espaço contínuo"] }, "biologia": { "tipo": "humana", "tags": ["humanos", "assombrações"] }, "tecnologia": { "tipo": "vela e óleo", "tags": ["barcos", "lampiões"] }, "cosmologia": { "tipo": "ilhas cercadas de névoa", "tags": ["fendas"] }, "dimensoes": { "tipo": "três dimensões", "tags": [] }, "cronologia": { "tipo": "linear", "tags": ["marés", "estações"] } }, "eventos-canonicos": [{ "id": "despertar-olhos", "cap": 2, "cena": "percepcao", "descricao": "o herdeiro enxerga a maré pelos Olhos de Sal", "obrigatorio": true }, { "id": "primeiro-afogado", "cap": 4, "cena": "luta", "descricao": "a primeira assombração cruza o caminho dele", "obrigatorio": false }], "entidades": [{ "id": "amuleto", "nome": "amuleto de búzio partido", "tipo": "objeto", "propriedades": ["assombrado"], "origem": "farol abandonado", "funcao": "pista" }, { "id": "livro-contas", "nome": "livro de contas do conselho", "tipo": "objeto", "propriedades": ["segredo"], "origem": "solar dos Valadares", "funcao": "revelação" }], "vocabulario": { "familia": "Valadares", "termos": { "clã Gojo": { "t": "casa Valadares", "g0": "m", "g": "f" }, "herdeiro dos Gojo": { "t": "herdeiro dos Valadares" }, "dos Gojo": { "t": "dos Valadares" }, "os Gojo": { "t": "os Valadares" }, "um Gojo": { "t": "um Valadares" }, "Satoru Gojo": { "t": "Tomé Valadares" }, "Gojo": { "t": "Tomé" }, "Satoru": { "t": "Tomezinho" }, "Yaga": { "t": "Bento" }, "Shoko": { "t": "Iara" }, "Megumi": { "t": "Caio" }, "Geto": { "t": "Severo" }, "Toji": { "t": "Brás" }, "Kiyoshi": { "t": "Anselmo" }, "Infinito": { "t": "Calmaria", "g0": "m", "g": "f" }, "Azul": { "t": "Repuxo" }, "Vermelho": { "t": "Arrebentação", "g0": "m", "g": "f" }, "Seis Olhos": { "t": "Olhos de Sal" }, "energia amaldiçoada": { "t": "maré interior" }, "amaldiçoada": { "t": "assombrada" }, "amaldiçoado": { "t": "assombrado" }, "amaldiçoadas": { "t": "assombradas" }, "amaldiçoados": { "t": "assombrados" }, "maldição": { "t": "assombração" }, "maldições": { "t": "assombrações" }, "maldiçõezinhas": { "t": "assombraçõezinhas" }, "feiticeiros": { "t": "navegantes" }, "feiticeiro": { "t": "navegante" }, "feiticeira": { "t": "navegante" }, "colégio jujutsu": { "t": "escola das marés", "g0": "m", "g": "f" }, "jujutsu": { "t": "das marés" }, "colégio": { "t": "escola", "g0": "m", "g": "f" }, "clãs": { "t": "casas", "g0": "m", "g": "f" }, "clã": { "t": "casa", "g0": "m", "g": "f" }, "mansão do clã Gojo": { "t": "solar dos Valadares", "g0": "f", "g": "m" }, "mansão": { "t": "solar", "g0": "f", "g": "m" }, "templo abandonado": { "t": "farol abandonado" }, "templo": { "t": "farol" }, "túnel abandonado": { "t": "galeria submersa", "g0": "m", "g": "f" }, "túnel": { "t": "galeria", "g0": "m", "g": "f" }, "floresta de bambu": { "t": "mangue", "g0": "f", "g": "m" }, "bambus": { "t": "juncos" }, "bambu": { "t": "junco" }, "jardim de pedras": { "t": "pátio das conchas" }, "cidade baixa": { "t": "porto velho", "g0": "f", "g": "m" }, "campo de treino": { "t": "praia de treino", "g0": "m", "g": "f" }, "tatame": { "t": "esteira", "g0": "m", "g": "f" }, "tatames": { "t": "esteiras", "g0": "m", "g": "f" }, "biombos": { "t": "anteparos" }, "biombo": { "t": "anteparo" }, "incenso": { "t": "cera", "g0": "m", "g": "f" }, "kimono": { "t": "camisolão" }, "lanternas": { "t": "lampiões", "g0": "f", "g": "m" }, "lanterna": { "t": "lampião", "g0": "f", "g": "m" }, "talismãs": { "t": "amuletos" }, "talismã": { "t": "amuleto" }, "cerejeiras": { "t": "amendoeiras" }, "cerejeira": { "t": "amendoeira" }, "sensei": { "t": "mestre" }, "anciãos": { "t": "conselheiros" }, "ancião": { "t": "conselheiro" }, "monge": { "t": "pregador" }, "shikigami": { "t": "afogado servo" }, "ninja": { "t": "espião" }, "incensos": { "t": "tocos de vela" }, "kimonos": { "t": "camisolões" } }, "figurantes": { "casa": ["uma criada", "um guarda da casa", "a cozinheira velha", "um mensageiro", "uma arrumadeira nova", "o despenseiro"], "jardim": ["o jardineiro", "uma lavadeira", "um aprendiz de jardineiro", "uma criada apressada"], "ruina": ["alguém", "um vulto de capa"], "mato": ["um catador de caranguejo", "um pescador", "uma velha com um samburá"], "escola": ["um aluno mais velho", "uma professora", "o porteiro", "uma aluna distraída"], "rua": ["um peixeiro", "uma mulher de xale", "um carroceiro", "um velho de boné", "um grupo de grumetes"], "campo": ["um aprendiz", "um instrutor", "um aluno cansado"] }, "lugaresPorCena": { "interior": ["solar dos Valadares", "pátio das conchas"], "treino": ["praia de treino", "pátio das conchas"], "luta": ["farol abandonado", "mangue", "galeria submersa", "porto velho"], "investigacao": ["farol abandonado", "galeria submersa", "porto velho", "mangue"], "politica": ["solar dos Valadares"], "segredo": ["solar dos Valadares"], "cura": ["escola das marés", "solar dos Valadares"], "viagem": ["mangue", "porto velho", "pátio das conchas"], "pausa": ["solar dos Valadares", "pátio das conchas", "escola das marés"], "conversa": ["pátio das conchas", "escola das marés", "solar dos Valadares"], "percepcao": ["pátio das conchas", "solar dos Valadares"] }, "nomes": { "silabas": ["ma", "ri", "na", "be", "to", "ca", "la", "da", "ri", "jo", "ce", "li", "ta", "ve", "ro", "sa"], "finais": ["ão", "o", "a", "ina", "eu", "ias"], "estilo": "lusitano costeiro" } }, "acoes": { "operadores": [{ "id": "chamar_mare", "familia": "poder", "categoria": "especializado", "papeis": { "agente": { "tipos": ["personagem"], "obrigatorio": true }, "tema": { "tipos": ["texto"], "obrigatorio": true } }, "pre": [{ "tipo": "vivo", "sujeito": "$agente" }, { "tipo": "minimo", "sujeito": "$agente", "objeto": "carga", "valor": 1 }], "efe": [{ "tipo": "estado", "sujeito": "$agente", "objeto": "mare_chamada", "valor": "$tema" }, { "tipo": "incrementa", "sujeito": "$agente", "objeto": "carga", "valor": -1 }], "falha": [{ "tipo": "incrementa", "sujeito": "$agente", "objeto": "cansaco", "valor": 1 }], "custo": { "energia": 25 }, "risco": 0.2, "probabilidade": 0.75, "realizacoes": ["{agente} chamou a maré de dentro do peito: {tema}."] }, { "id": "tecnica_mare", "familia": "poder", "categoria": "especializado", "papeis": { "agente": { "tipos": ["personagem"], "obrigatorio": true }, "tema": { "tipos": ["texto"], "obrigatorio": true }, "custo": { "tipos": ["numero"], "obrigatorio": true } }, "pre": [{ "tipo": "vivo", "sujeito": "$agente" }, { "tipo": "minimo", "sujeito": "$agente", "objeto": "energia", "valor": "$custo" }], "efe": [{ "tipo": "incrementa", "sujeito": "$agente", "objeto": "energia", "valor": "$custo", "fator": -1 }], "falha": [{ "tipo": "incrementa", "sujeito": "$agente", "objeto": "cansaco", "valor": 1 }], "custo": { "energia": "variável ($custo)" }, "risco": 0.1, "probabilidade": 1, "realizacoes": ["{agente} usou {tema}."] }], "realizacoes": { "ativar": ["{agente} deixou a maré interior subir e ativou {tema}."], "canalizar": ["{agente} juntou a maré nas palmas: {tema}."] }, "sistema": { "nome": "maré interior", "operador": "tecnica_mare", "recurso": "energia", "maximo": 100, "descricao": "cada técnica gasta o próprio custo do recurso; sem recurso suficiente a tentativa fracassa com o efeito de fracasso do sistema" }, "leis": [{ "id": "afogados_voltam_assombracoes", "descricao": "os afogados voltam como assombrações, não como gente: ninguém devolve a vida", "proibe": ["ressuscitar"] }, { "id": "mare_cansa", "descricao": "quem está esgotado não chama a maré", "exige": { "tecnica_mare": [{ "tipo": "maximo", "sujeito": "$agente", "objeto": "cansaco", "valor": 3 }] } }] } }, "jujutsu": { "manifesto": { "id": "jujutsu", "nome": "Mundo Jujutsu", "versao": "1.0.0", "formato": 1, "enredo": "piloto", "energia": "energia amaldiçoada", "idioma": "pt-BR", "descricao": "Piloto: a alma de alguém de outra vida acorda no corpo de Satoru Gojo aos 5 anos. Nomes e termos de poder são referências; as frases são originais.", "autor": "Motor narrativo", "generoNarrativo": "aventura" }, "personagens": [{ "id": "G", "nome": "Gojo", "genero": "m", "papel": "protagonista", "excecoes": [{ "id": "seis-olhos", "permite": ["perceber", "ler"], "contra": ["escuro"], "porque": "os Seis Olhos não precisavam de luz" }], "apelidos": ["Satoru", "o garoto de cabelos brancos", "o herdeiro dos Gojo"], "tracos": ["debochado", "curioso", "protetor"], "metas": ["ficar mais forte", "esconder quem ele é", "proteger quem gosta", "fundar algo seu"], "voz": "debochado", "protegido": true }, { "id": "M", "nome": "Yaga", "genero": "m", "papel": "mentor", "apelidos": ["o professor", "o diretor do colégio"], "tracos": ["severo", "justo"], "metas": ["formar feiticeiros"], "voz": "severo", "protegido": true }, { "id": "B", "nome": "Shoko", "genero": "f", "papel": "aliado", "apelidos": ["a curandeira"], "tracos": ["calma", "irônica"], "metas": ["curar quem chega ferido"], "voz": "seco", "protegido": true }, { "id": "B2", "nome": "Megumi", "genero": "m", "papel": "aliado", "apelidos": ["o menino das sombras"], "tracos": ["sério", "leal"], "metas": ["proteger a irmã"], "voz": "seco", "protegido": true }, { "id": "A", "nome": "Geto", "genero": "m", "papel": "antagonista", "apelidos": ["o monge"], "tracos": ["calmo", "manipulador"], "metas": ["mudar o mundo dos feiticeiros", "atrair Gojo para o seu lado"], "voz": "calmo", "protegido": true }, { "id": "A2", "nome": "Toji", "genero": "m", "papel": "antagonista", "apelidos": ["o assassino sem energia"], "tracos": ["frio", "pragmático"], "metas": ["cumprir o contrato"], "voz": "frio", "protegido": true }, { "id": "X", "nome": "Kiyoshi", "genero": "m", "papel": "figurante", "apelidos": ["o velho ancião"], "tracos": ["desconfiado", "ambicioso"], "metas": ["controlar o herdeiro"], "voz": "formal" }], "lugares": [{ "nome": "mansão do clã Gojo", "amb": ["casa"], "curto": "a mansão", "tracos": ["coberto", "habitado"], "som": ["o rangido do assoalho antigo", "passos apressados de serventes", "o vento nos biombos de papel"], "cheiro": ["incenso queimado", "madeira encerada", "chá verde"], "luz": ["a luz pálida das lanternas", "o sol filtrado pelo papel das portas"], "tato": ["o tatame frio sob os pés", "o ar parado dos corredores"] }, { "nome": "jardim de pedras", "amb": ["jardim"], "curto": "o jardim", "tracos": ["aberto", "natural"], "som": ["a água correndo no bambu", "o canto de cigarras"], "cheiro": ["terra molhada", "musgo"], "luz": ["o reflexo do lago", "a sombra das cerejeiras"], "tato": ["o cascalho sob as sandálias", "a brisa fria da manhã"] }, { "nome": "templo abandonado", "amb": ["ruina"], "curto": "o templo", "tracos": ["coberto", "desaba"], "som": ["o gotejar de uma goteira", "um sino rachado balançando"], "cheiro": ["mofo", "cinzas velhas"], "luz": ["frestas de luz entre as tábuas", "a escuridão do altar"], "tato": ["a poeira grossa nos degraus", "o frio que vinha do chão"] }, { "nome": "floresta de bambu", "amb": ["mato"], "curto": "a floresta", "tracos": ["aberto", "natural"], "som": ["o bambu estalando com o vento", "o silêncio de pássaros que fugiram"], "cheiro": ["folhas úmidas", "resina"], "luz": ["faixas de luz verde", "a névoa entre os troncos"], "tato": ["o chão macio de folhas", "o ar úmido"] }, { "nome": "colégio jujutsu", "amb": ["escola"], "curto": "o colégio", "tracos": ["coberto", "habitado"], "som": ["o eco de golpes no ginásio", "conversas abafadas nos corredores"], "cheiro": ["poeira de livros", "suor de treino"], "luz": ["a luz branca das janelas altas", "lâmpadas antigas"], "tato": ["o piso liso do ginásio", "o corrimão gasto"] }, { "nome": "cidade baixa", "amb": ["rua"], "curto": "a cidade baixa", "tracos": ["aberto", "habitado"], "som": ["buzinas distantes", "o zumbido dos letreiros"], "cheiro": ["asfalto molhado", "comida de rua"], "luz": ["letreiros coloridos", "faróis cortando a chuva"], "tato": ["a chuva fina no rosto", "o vapor quente dos bueiros"] }, { "nome": "túnel abandonado", "amb": ["ruina"], "curto": "o túnel", "tracos": ["coberto", "desaba"], "som": ["ecos que voltavam errados", "água pingando em trilhos"], "cheiro": ["ferrugem", "ar parado"], "luz": ["a lanterna tremendo", "escuridão absoluta adiante"], "tato": ["as paredes frias e úmidas", "o chão irregular"] }, { "nome": "campo de treino", "amb": ["campo"], "curto": "o campo de treino", "tracos": ["aberto"], "som": ["o estalo de madeira contra madeira", "respiração ofegante"], "cheiro": ["grama cortada", "poeira"], "luz": ["o sol do meio-dia", "sombras curtas"], "tato": ["a terra batida", "o calor subindo do chão"] }], "poderes": { "tecnicas": { "G": [{ "nome": "o Infinito", "tipo": "defesa", "custo": 8, "efeito": "tudo que se aproximava ficava mais lento, até parar a um palmo dele", "sistema": "energia amaldiçoada" }, { "nome": "o Azul", "tipo": "ataque", "custo": 14, "efeito": "o espaço se dobrava e puxava tudo para um ponto", "sistema": "energia amaldiçoada" }, { "nome": "o Vermelho", "tipo": "ataque", "custo": 18, "efeito": "uma força de repulsão arremessava o que estivesse na frente", "sistema": "energia amaldiçoada" }, { "nome": "os Seis Olhos", "tipo": "percepcao", "custo": 4, "efeito": "cada fio de energia ao redor ficava visível, como um mapa vivo", "sistema": "energia amaldiçoada" }], "A": [{ "nome": "uma maldição invocada", "tipo": "ataque", "custo": 10, "efeito": "uma criatura saiu da sombra dele e avançou", "sistema": "energia amaldiçoada" }, { "nome": "um enxame de maldições menores", "tipo": "ataque", "custo": 14, "efeito": "dezenas de formas escuras encheram o ar", "sistema": "energia amaldiçoada" }], "A2": [{ "nome": "uma lâmina amaldiçoada", "tipo": "ataque", "custo": 0, "efeito": "o golpe veio rápido demais para os olhos comuns", "sistema": "energia amaldiçoada" }, { "nome": "um ataque pelas costas", "tipo": "ataque", "custo": 0, "efeito": "ele surgiu atrás, sem deixar rastro de energia", "sistema": "energia amaldiçoada" }], "inimigo": [{ "nome": "garras escuras", "tipo": "ataque", "custo": 0, "efeito": "garras rasgaram o ar onde ele estava um segundo antes", "sistema": "energia amaldiçoada" }, { "nome": "um grito amaldiçoado", "tipo": "ataque", "custo": 0, "efeito": "um som estridente fez o chão vibrar", "sistema": "energia amaldiçoada" }] }, "inimigoGenerico": ["a maldição", "o espírito amaldiçoado", "a criatura"] }, "faccoes": [{ "id": "cla-gojo", "nome": "clã Gojo", "tipo": "família", "membros": ["G", "X"], "objetivo": "manter o poder do clã através do herdeiro" }, { "id": "colegio", "nome": "colégio jujutsu", "tipo": "escola", "membros": ["M", "B", "B2"], "objetivo": "formar feiticeiros" }, { "id": "seguidores-geto", "nome": "seguidores do monge", "tipo": "seita", "membros": ["A"], "objetivo": "mudar o mundo dos feiticeiros" }], "cronologia": { "plano": [{ "titulo": "O menino que acordou duas vezes", "central": "despertar", "cenas": ["interior", "conversa", "percepcao", "pausa", "politica", "interior", "conversa", "investigacao", "interior"] }, { "titulo": "Seis Olhos", "central": "percepcao", "cenas": ["conversa", "percepcao", "treino", "interior", "pausa", "investigacao", "percepcao", "conversa", "interior"] }, { "titulo": "A distância que não acaba", "central": "treino", "cenas": ["viagem", "treino", "conversa", "treino", "pausa", "treino", "interior", "conversa", "treino"] }, { "titulo": "A primeira maldição", "central": "luta", "contra": "inimigo", "cenas": ["investigacao", "viagem", "investigacao", "luta", "cura", "conversa", "interior", "pausa", "interior"] }, { "titulo": "O conselho dos anciãos", "central": "politica", "cenas": ["politica", "interior", "conversa", "politica", "pausa", "segredo", "interior", "conversa", "politica"] }, { "titulo": "Sombras novas", "central": "alianca", "com": "B2", "cenas": ["viagem", "conversa", "investigacao", "conversa", "treino", "pausa", "conversa", "interior", "alianca"] }, { "titulo": "O contrato", "central": "ameaca", "contra": "A2", "cenas": ["politica", "investigacao", "ameaca", "interior", "treino", "conversa", "pausa", "investigacao", "ameaca"] }, { "titulo": "O homem sem energia", "central": "luta", "contra": "A2", "cenas": ["viagem", "investigacao", "luta", "interior", "luta", "cura", "interior", "conversa", "interior"] }, { "titulo": "Depois da queda", "central": "cura", "cenas": ["cura", "interior", "conversa", "pausa", "treino", "conversa", "interior", "treino", "conversa"] }, { "titulo": "A proposta do monge", "central": "proposta", "contra": "A", "cenas": ["viagem", "conversa", "proposta", "interior", "conversa", "pausa", "interior", "decisao", "portal"] }], "misterio": { "id": "mandante", "pergunta": "quem pagou o assassino", "verdade": "X", "textoVerdade": "o mandante era o ancião Kiyoshi", "pistas": [["uma marca de mão queimada na pedra do templo", "alguém sem energia amaldiçoada esteve ali, e isso só um homem conseguia"], ["um recibo de casa de penhores com um nome falso", "o assassino tinha recebido adiantado, em dinheiro vivo"], ["um selo de cera com o brasão de um ramo do próprio clã", "o dinheiro tinha saído de dentro da família"], ["uma carta queimada pela metade, com a caligrafia de um ancião", "só três pessoas na mansão escreviam daquele jeito"], ["o livro de contas do conselho, com uma retirada sem explicação", "o mandante era o ancião Kiyoshi"]] } }, "regras": { "energia": { "tipo": "energia amaldiçoada", "tags": ["interior", "emocional", "finita"] }, "magia": { "tipo": "técnicas inatas", "tags": ["herdada", "técnica"] }, "fisica": { "tipo": "terrestre", "tags": ["gravidade", "espaço contínuo"] }, "biologia": { "tipo": "humana", "tags": ["humanos", "maldições"] }, "tecnologia": { "tipo": "contemporânea", "tags": ["eletricidade", "cidade"] }, "cosmologia": { "tipo": "um mundo com fendas", "tags": ["fendas"] }, "dimensoes": { "tipo": "três dimensões", "tags": [] }, "cronologia": { "tipo": "linear", "tags": ["dias", "estações"] } }, "eventos-canonicos": [{ "id": "despertar-seis-olhos", "cap": 2, "cena": "percepcao", "descricao": "o herdeiro percebe o mundo pelos Seis Olhos", "obrigatorio": true }, { "id": "primeira-maldicao", "cap": 4, "cena": "luta", "descricao": "a primeira maldição atravessa o caminho dele", "obrigatorio": false }, { "id": "primeira-fenda", "cap": 10, "cena": "portal", "descricao": "uma fenda no ar mostra que existe algo além deste mundo", "obrigatorio": false }], "entidades": [{ "id": "talisma", "nome": "talismã partido", "tipo": "objeto", "propriedades": ["amaldiçoado"], "origem": "templo abandonado", "funcao": "pista" }, { "id": "livro-contas", "nome": "livro de contas do conselho", "tipo": "objeto", "propriedades": ["segredo"], "origem": "mansão do clã Gojo", "funcao": "revelação" }], "vocabulario": { "familia": "Gojo", "termos": {}, "figurantes": { "casa": ["uma serva", "um guarda do clã", "a velha cozinheira", "um mensageiro", "uma criada nova", "o mordomo"], "jardim": ["o jardineiro", "uma criada", "um aprendiz de jardineiro", "uma serva apressada"], "ruina": ["alguém", "uma figura encapuzada"], "mato": ["um lenhador", "um caçador", "uma velha com um cesto"], "escola": ["um aluno mais velho", "uma professora", "o zelador", "uma aluna distraída"], "rua": ["um vendedor de rua", "uma mulher de guarda-chuva", "um ciclista", "um velho de chapéu", "um grupo de estudantes"], "campo": ["um aprendiz", "um instrutor", "um aluno cansado"] }, "lugaresPorCena": { "interior": ["mansão do clã Gojo", "jardim de pedras"], "treino": ["campo de treino", "jardim de pedras"], "luta": ["templo abandonado", "floresta de bambu", "túnel abandonado", "cidade baixa"], "investigacao": ["templo abandonado", "túnel abandonado", "cidade baixa", "floresta de bambu"], "politica": ["mansão do clã Gojo"], "segredo": ["mansão do clã Gojo"], "cura": ["colégio jujutsu", "mansão do clã Gojo"], "viagem": ["floresta de bambu", "cidade baixa", "jardim de pedras"], "pausa": ["mansão do clã Gojo", "jardim de pedras", "colégio jujutsu"], "conversa": ["jardim de pedras", "colégio jujutsu", "mansão do clã Gojo"], "percepcao": ["jardim de pedras", "mansão do clã Gojo"] }, "nomes": { "silabas": ["sa", "to", "ru", "ki", "yo", "shi", "me", "gu", "mi", "ha", "na", "ko", "ta", "ka", "ri", "su"], "finais": ["ru", "ko", "shi", "to", "mi", "ya"], "estilo": "japonês" } }, "acoes": { "operadores": [{ "id": "expandir_dominio", "familia": "poder", "categoria": "especializado", "papeis": { "agente": { "tipos": ["personagem"], "obrigatorio": true }, "tema": { "tipos": ["texto"], "obrigatorio": true } }, "pre": [{ "tipo": "vivo", "sujeito": "$agente" }, { "tipo": "nao_ferido", "sujeito": "$agente" }, { "tipo": "minimo", "sujeito": "$agente", "objeto": "dominio", "valor": 8 }], "efe": [{ "tipo": "estado", "sujeito": "$agente", "objeto": "dominio_expandido", "valor": "$tema" }], "falha": [{ "tipo": "fisico", "sujeito": "$agente", "objeto": "ferido", "valor": true }], "custo": { "energia": 60 }, "risco": 0.35, "probabilidade": 0.65, "realizacoes": ["{agente} juntou as mãos e expandiu o domínio: {tema}."] }, { "id": "tecnica_amaldicoada", "familia": "poder", "categoria": "especializado", "papeis": { "agente": { "tipos": ["personagem"], "obrigatorio": true }, "tema": { "tipos": ["texto"], "obrigatorio": true }, "custo": { "tipos": ["numero"], "obrigatorio": true } }, "pre": [{ "tipo": "vivo", "sujeito": "$agente" }, { "tipo": "minimo", "sujeito": "$agente", "objeto": "energia", "valor": "$custo" }], "efe": [{ "tipo": "incrementa", "sujeito": "$agente", "objeto": "energia", "valor": "$custo", "fator": -1 }], "falha": [{ "tipo": "fisico", "sujeito": "$agente", "objeto": "ferido", "valor": true }], "custo": { "energia": "variável ($custo)" }, "risco": 0.1, "probabilidade": 1, "realizacoes": ["{agente} usou {tema}."] }], "realizacoes": { "ativar": ["{agente} fez a energia amaldiçoada correr e ativou {tema}."], "canalizar": ["{agente} concentrou a energia amaldiçoada nas mãos: {tema}."] }, "sistema": { "nome": "energia amaldiçoada", "operador": "tecnica_amaldicoada", "recurso": "energia", "maximo": 100, "descricao": "cada técnica gasta o próprio custo do recurso; sem recurso suficiente a tentativa fracassa com o efeito de fracasso do sistema" }, "leis": [{ "id": "morte_definitiva", "descricao": "quem morre não volta: nenhuma técnica desfaz a morte", "proibe": ["ressuscitar"] }, { "id": "dominio_exige_reserva", "descricao": "expandir o domínio exige reserva de energia", "exige": { "expandir_dominio": [{ "tipo": "minimo", "sujeito": "$agente", "objeto": "energia", "valor": 60 }] } }] } } };
 
   // engine/src/universos.js
   var UNIVERSOS = Object.fromEntries(Object.entries(PACOTES).sort(([a], [b]) => a === "jujutsu" ? -1 : b === "jujutsu" ? 1 : a.localeCompare(b)).map(([id, p]) => [id, carregarPacote(p)]));
@@ -24163,7 +24174,7 @@ ${corpo.join("\n\n")}`;
       if (cap6 <= RIT.observado) return null;
       const a = seguido();
       if (!a) return null;
-      const r = { arco: a.id, fase: a.fase, nivel: a.nivel, tensao: TENSAO_FASE[a.fase] };
+      const r = { arco: a.id, fase: a.fase, nivel: a.nivel, tipo: a.tipo, tensao: TENSAO_FASE[a.fase] };
       RIT.plano[cap6] = r;
       for (const k of Object.keys(RIT.plano)) if (+k < cap6 - 6) delete RIT.plano[k];
       return r;
@@ -24259,6 +24270,106 @@ ${corpo.join("\n\n")}`;
     impacto: "ferimentos, desfechos de objetivos, clímax de arcos, mudanças de relação e de estado do mundo",
     continuidade: "eventos causados por acontecimentos de capítulos ou cenas anteriores, e perguntas antigas respondidas"
   };
+  var BASE2 = { tensao: 0.45, pressao: 0.35, risco: 0.3, suspense: 0.5, curiosidade: 0.35, misterio: 0.3, surpresa: 0.2, emocao: 0.5, conflitoInterno: 0.45, acao: 0.45, exposicao: 0.15, descoberta: 0.3, revelacao: 0.1, intimidade: 0.4, comedia: 0.15, atmosfera: 0.3, progressao: 0.5, satisfacao: 0.45, frustracao: 0.4, descanso: 0.3, novidade: 0.45, complexidade: 0.5, densidade: 0.5, saturacao: 0.1, preparacao: 0.3, direcionamento: 0.55, impacto: 0.5, continuidade: 0.3 };
+  var METAS_GENERO = {
+    drama: { emocao: 0.6, conflitoInterno: 0.6, intimidade: 0.55, acao: 0.3, tensao: 0.45, descanso: 0.35 },
+    aventura: { acao: 0.55, tensao: 0.55, risco: 0.45, progressao: 0.55, novidade: 0.5, descoberta: 0.4, atmosfera: 0.35, comedia: 0.2 },
+    acao: { acao: 0.7, tensao: 0.6, risco: 0.55, pressao: 0.5, impacto: 0.6, descanso: 0.2, exposicao: 0.1 },
+    misterio: { misterio: 0.6, curiosidade: 0.6, suspense: 0.65, descoberta: 0.5, revelacao: 0.25, preparacao: 0.5, exposicao: 0.25, acao: 0.35 },
+    romance: { intimidade: 0.7, emocao: 0.65, conflitoInterno: 0.5, acao: 0.25, risco: 0.2, descanso: 0.4 },
+    terror: { suspense: 0.7, risco: 0.6, atmosfera: 0.6, pressao: 0.55, misterio: 0.5, descanso: 0.15, comedia: 0.05 },
+    comedia: { comedia: 0.6, descanso: 0.45, tensao: 0.3, surpresa: 0.4, intimidade: 0.45, risco: 0.15 },
+    fantasia: { acao: 0.5, tensao: 0.5, atmosfera: 0.45, descoberta: 0.5, exposicao: 0.2, novidade: 0.55, misterio: 0.35 }
+  };
+  var GENERO_DE_ONTOLOGIA = { realista: "drama", fabula: "comedia", fantasia: "fantasia", terror: "terror", ficcao: "aventura" };
+  var METAS_FASE = {
+    estabelecimento: { tensao: -0.15, exposicao: 0.15, preparacao: 0.2, curiosidade: 0.1, descanso: 0.1 },
+    incidente: { surpresa: 0.15, curiosidade: 0.15, tensao: 0.05, pressao: 0.05 },
+    comprometimento: { direcionamento: 0.15, conflitoInterno: 0.1 },
+    desenvolvimento: { progressao: 0.15, descoberta: 0.1 },
+    complicacao: { tensao: 0.1, frustracao: 0.15, risco: 0.05 },
+    escalada: { tensao: 0.2, pressao: 0.2, risco: 0.15, frustracao: 0.1, descanso: -0.15 },
+    crise: { tensao: 0.3, pressao: 0.3, risco: 0.25, conflitoInterno: 0.2, emocao: 0.1, descanso: -0.25 },
+    climax: { tensao: 0.3, impacto: 0.35, emocao: 0.2, acao: 0.15, satisfacao: 0.15, revelacao: 0.1 },
+    consequencia: { emocao: 0.15, descanso: 0.15, conflitoInterno: 0.1, tensao: -0.15, impacto: 0.05 },
+    resolucao: { satisfacao: 0.25, descanso: 0.2, continuidade: 0.1, tensao: -0.25 },
+    novoEquilibrio: { descanso: 0.25, preparacao: 0.1, novidade: 0.05, tensao: -0.3 }
+  };
+  var METAS_TIPO_ARCO = {
+    investigativo: { misterio: 0.15, curiosidade: 0.15, descoberta: 0.15 },
+    relacional: { intimidade: 0.2, emocao: 0.1 },
+    politico: { pressao: 0.1, conflitoInterno: 0.1, exposicao: 0.05 },
+    acao: { acao: 0.2, risco: 0.1 },
+    pessoal: { conflitoInterno: 0.15, emocao: 0.1 },
+    progressao: { progressao: 0.15, descoberta: 0.05 },
+    ameaca: { risco: 0.15, pressao: 0.15 }
+  };
+  var METAS_CENA = {
+    luta: { acao: 0.3, tensao: 0.3, risco: 0.25, impacto: 0.15, descanso: -0.3, atmosfera: -0.1 },
+    ameaca: { tensao: 0.25, pressao: 0.2, risco: 0.15 },
+    decisao: { conflitoInterno: 0.3, direcionamento: 0.2 },
+    politica: { pressao: 0.15, conflitoInterno: 0.1, exposicao: 0.1 },
+    segredo: { misterio: 0.2, revelacao: 0.15 },
+    contencao: { tensao: 0.2, pressao: 0.2 },
+    investigacao: { curiosidade: 0.25, descoberta: 0.25, misterio: 0.15 },
+    proposta: { intimidade: 0.1, conflitoInterno: 0.15 },
+    treino: { progressao: 0.25, acao: 0.1 },
+    percepcao: { atmosfera: 0.2, descoberta: 0.1 },
+    alianca: { intimidade: 0.25 },
+    paralela: { novidade: 0.15 },
+    viagem: { atmosfera: 0.25, novidade: 0.15, descanso: 0.1 },
+    conversa: { intimidade: 0.25, emocao: 0.1, acao: -0.2 },
+    cura: { descanso: 0.35, emocao: 0.15, tensao: -0.25 },
+    interior: { conflitoInterno: 0.25, emocao: 0.2, acao: -0.3 },
+    pausa: { descanso: 0.4, tensao: -0.3, acao: -0.3 },
+    reino: { pressao: 0.15, exposicao: 0.1 },
+    despertar: { surpresa: 0.2, emocao: 0.15 }
+  };
+  var RECOMENDA = [
+    ["tensao", 1, "aumentar tensão"],
+    ["tensao", -1, "reduzir tensão"],
+    ["pressao", 1, "aumentar pressão"],
+    ["acao", 1, "acelerar ritmo"],
+    ["acao", -1, "desacelerar ritmo"],
+    ["emocao", 1, "desenvolver emoções"],
+    ["intimidade", 1, "desenvolver relações"],
+    ["descanso", 1, "dar descanso"],
+    ["curiosidade", 1, "abrir uma pergunta"],
+    ["misterio", 1, "plantar mistério"],
+    ["satisfacao", 1, "pagar uma promessa"],
+    ["frustracao", -1, "deixar algo dar certo"],
+    ["progressao", 1, "fazer o objetivo avançar"],
+    ["novidade", 1, "variar"],
+    ["saturacao", -1, "aliviar os estímulos"],
+    ["direcionamento", 1, "deixar claro para onde a história vai"],
+    ["continuidade", 1, "retomar o que ficou para trás"],
+    ["preparacao", 1, "preparar o que vem"]
+  ];
+  var LIMIAR_RECOMENDA = 0.15;
+  function metasDoGenero(genero = "drama", extra = null) {
+    const g = METAS_GENERO[genero] ? genero : GENERO_DE_ONTOLOGIA[genero] || "drama";
+    const r = { ...BASE2, ...METAS_GENERO[g], ...extra && extra[g] || {} };
+    return { genero: g, alvo: r };
+  }
+  var somar = (a, d, f = 1) => {
+    const r = { ...a };
+    for (const [k, v] of Object.entries(d || {})) if (k in r) r[k] = r[k] + f * v;
+    return r;
+  };
+  var prender = (a) => Object.fromEntries(Object.entries(a).map(([k, v]) => [k, +Math.max(0, Math.min(1, v)).toFixed(3)]));
+  function alvoCapitulo(base2, seguido = null) {
+    let a = { ...base2 };
+    if (seguido) {
+      a = somar(a, METAS_FASE[seguido.fase], 0.8);
+      a = somar(a, METAS_TIPO_ARCO[seguido.tipo], 0.7);
+    }
+    return prender(a);
+  }
+  var alvoCena = (alvoCap, tipo) => prender(somar(alvoCap, METAS_CENA[tipo], 0.6));
+  var erroDe = (alvo, obs) => Object.fromEntries(DIMENSOES3.map((k) => [k, +((alvo[k] ?? 0) - (obs[k] ?? 0)).toFixed(3)]));
+  function recomendar(erro, limiar = LIMIAR_RECOMENDA) {
+    return RECOMENDA.filter(([k, s]) => s * (erro[k] ?? 0) > limiar).map(([k, s, o]) => ({ acao: o, dimensao: k, erro: erro[k] })).sort((a, b) => Math.abs(b.erro) - Math.abs(a.erro));
+  }
   var sat = (x, k) => x <= 0 ? 0 : 1 - Math.exp(-x / k);
   var r3 = (x) => +Math.max(0, Math.min(1, x)).toFixed(3);
   var AMBIENTE2 = /* @__PURE__ */ new Set(["iniciar_cena", "viver_fora_de_cena", "agir_fora_de_cena"]);
@@ -24351,12 +24462,13 @@ ${corpo.join("\n\n")}`;
     for (const k of DIMENSOES3) v[k] = r3(v[k]);
     return v;
   }
-  function criarDimensoes({ janela = 60, maxArcos = 60 } = {}) {
+  function criarDimensoes({ janela = 60, maxArcos = 60, genero = "drama", metasUniverso = null } = {}) {
+    const G2 = metasDoGenero(genero, metasUniverso);
     const caps = [];
     const ARCO = {};
     const OBRA = { n: 0, soma: {}, soma2: {} };
     const MEM = { assinaturas: [], intensos: [], ultimo: {} };
-    function medirCapitulo2(cap6, { frases = [], eventos = [], palavras: palavras5 = 0, ctx = {}, arcosMovidos = [] } = {}) {
+    function medirCapitulo2(cap6, { frases = [], eventos = [], palavras: palavras5 = 0, ctx = {}, arcosMovidos = [], seguido = null, cenasPlano = [] } = {}) {
       if (typeof ctx.apresentadosTotal === "number") {
         ctx = { ...ctx, apresentados: Math.max(0, ctx.apresentadosTotal - (MEM.apresentados || 0)) };
         MEM.apresentados = ctx.apresentadosTotal;
@@ -24374,6 +24486,7 @@ ${corpo.join("\n\n")}`;
         delete d2.__assinatura;
         delete d2.__intenso;
         cenas2.push(d2);
+        d2.__tipo = cenasPlano[i] ?? fs.find((f) => typeof f.cena === "string")?.cena ?? "outra";
       }
       const d = medirTrecho({ frases, eventos, palavras: palavras5 }, { ...ctx, ultimoResultado, assinaturasAnteriores: MEM.assinaturas.slice(-3), intensosAnteriores: MEM.intensos.slice(-2) });
       MEM.assinaturas.push(d.__assinatura);
@@ -24387,20 +24500,30 @@ ${corpo.join("\n\n")}`;
         const ks = Object.keys(MEM.ultimo);
         if (ks.length > 200) for (const k of ks.slice(0, ks.length - 200)) delete MEM.ultimo[k];
       }
-      caps.push({ cap: cap6, ...d, cenas: cenas2 });
+      const seg = seguido ? { arco: seguido.arco, fase: seguido.fase, tipo: seguido.tipo ?? null } : null;
+      const alvo = alvoCapitulo(G2.alvo, seg);
+      for (const c of cenas2) {
+        c.tipo = c.__tipo;
+        delete c.__tipo;
+      }
+      caps.push({ cap: cap6, ...d, cenas: cenas2, seguido: seg });
       if (caps.length > janela) caps.shift();
+      OBRA.na = OBRA.na || {};
+      for (const k of DIMENSOES3) OBRA.na[k] = +((OBRA.na[k] || 0) + alvo[k]).toFixed(3);
       OBRA.n++;
       for (const k of DIMENSOES3) {
         OBRA.soma[k] = +((OBRA.soma[k] || 0) + d[k]).toFixed(3);
         OBRA.soma2[k] = +((OBRA.soma2[k] || 0) + d[k] * d[k]).toFixed(4);
       }
       for (const id of arcosMovidos) {
-        const A = ARCO[id] || (ARCO[id] = { n: 0, soma: {}, pico: {} });
+        const A = ARCO[id] || (ARCO[id] = { n: 0, soma: {}, pico: {}, alvo: {} });
         A.n++;
         A.ult = cap6;
+        A.alvo || (A.alvo = {});
         for (const k of DIMENSOES3) {
           A.soma[k] = +((A.soma[k] || 0) + d[k]).toFixed(3);
           A.pico[k] = Math.max(A.pico[k] || 0, d[k]);
+          A.alvo[k] = +((A.alvo[k] || 0) + alvo[k]).toFixed(3);
         }
       }
       {
@@ -24420,9 +24543,23 @@ ${corpo.join("\n\n")}`;
       return {
         dimensoes: DIMENSOES3,
         fontes: FONTES_DIMENSAO,
-        capitulos: caps.map((c) => ({ ...c, cenas: c.cenas.map((x) => ({ ...x })) })),
-        arcos: Object.fromEntries(Object.entries(ARCO).map(([id, A]) => [id, { capitulos: A.n, media: media2(A.soma, A.n), pico: Object.fromEntries(DIMENSOES3.map((k) => [k, +(A.pico[k] || 0).toFixed(3)])) }])),
-        obra: { capitulos: OBRA.n, arcosForaDaJanela: OBRA.arcosForaDaJanela || 0, media: media2(OBRA.soma, OBRA.n), desvio: Object.fromEntries(DIMENSOES3.map((k) => {
+        capitulos: caps.map((c) => {
+          const { cenas: cenas2, seguido, ...obs } = c;
+          const alvo = alvoCapitulo(G2.alvo, seguido);
+          const erro = erroDe(alvo, obs);
+          const em2 = (e) => +(DIMENSOES3.reduce((a, k) => a + Math.abs(e[k]), 0) / DIMENSOES3.length).toFixed(3);
+          return { ...obs, cenas: cenas2.map(({ tipo, ...x }) => {
+            const ec = erroDe(alvoCena(alvo, tipo), x);
+            return { ...x, meta: { tipo, erro: ec, erroMedio: em2(ec) } };
+          }), meta: { seguido: seguido ? { ...seguido } : null, alvo, erro, recomendacoes: recomendar(erro).slice(0, 4), erroMedio: em2(erro) } };
+        }),
+        arcos: Object.fromEntries(Object.entries(ARCO).map(([id, A]) => {
+          const m = media2(A.soma, A.n), al = media2(A.alvo || {}, A.n), er = erroDe(al, m);
+          return [id, { capitulos: A.n, media: m, pico: Object.fromEntries(DIMENSOES3.map((k) => [k, +(A.pico[k] || 0).toFixed(3)])), alvo: al, erro: er, recomendacoes: recomendar(er).slice(0, 4) }];
+        })),
+        genero: G2.genero,
+        alvoGenero: { ...G2.alvo },
+        obra: { capitulos: OBRA.n, arcosForaDaJanela: OBRA.arcosForaDaJanela || 0, media: media2(OBRA.soma, OBRA.n), alvo: media2(OBRA.na || {}, OBRA.n), erro: erroDe(media2(OBRA.na || {}, OBRA.n), media2(OBRA.soma, OBRA.n)), desvio: Object.fromEntries(DIMENSOES3.map((k) => {
           const m = (OBRA.soma[k] || 0) / Math.max(1, OBRA.n);
           return [k, +Math.sqrt(Math.max(0, (OBRA.soma2[k] || 0) / Math.max(1, OBRA.n) - m * m)).toFixed(3)];
         })) }
@@ -24432,7 +24569,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.75.0";
+  var VERSAO_CHECKPOINT = "4.76.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v) => verboDoMundo(v.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v) => !verboDoMundo(v.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -24845,7 +24982,7 @@ estudar de perto||peq fixo
     let barradosK3 = 0;
     const SG = criarSaga({ P: P4, E: E2, AF, MOT, OB, rnd: rndDe2("saga"), esc: (l, k) => DEC ? escolherD(l, "sg:" + k, rndDe2("saga")) : escolher2(l, k), nCap, opcoes });
     const ARC = criarArcos({ nomeDe: (x) => P4[x]?.nome ?? x });
-    const DIM = criarDimensoes();
+    const DIM = criarDimensoes({ genero: opcoes.generoNarrativo || U.generoNarrativo || opcoes.genero || U.genero || "realista", metasUniverso: U.metasDiretor });
     let DEC_CENA = 0;
     const chamadasDec = /* @__PURE__ */ new Map();
     const envolverDecisao = (nome, obj) => {
@@ -26947,7 +27084,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         return L3.find((l) => l.nome === (GD ? escolherD(nomes, "lug" + tipo, GD.lugar) : escolher2(nomes, "lug" + tipo))) || L3[0];
       };
       const outroDe = (tipo) => pc.saga && SG.companhia() && ["conversa", "pausa", "alianca", "treino", "viagem", "investigacao"].includes(tipo) && (GD ? GD.outro() : rnd()) < 0.6 ? SG.companhia() : tipo === "treino" ? "M" : tipo === "cura" ? "B" : tipo === "politica" || tipo === "segredo" ? "X" : tipo === "alianca" ? pc.com || "B2" : ((l) => GD ? escolherD(l, "outro", GD.outro) : escolher2(l, "outro"))(["M", "B", "B2"].filter((x) => P4[x]?.vivo));
-      const alvoCena = alvoPalavras / pc.cenas.length;
+      const alvoCena2 = alvoPalavras / pc.cenas.length;
       let meta = 0;
       const extrasDeFuncao = () => {
         const vezes = (w) => {
@@ -27342,7 +27479,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       const cenas2 = [...pc.cenas];
       let cenasExtras = 0;
       for (let k = 0; k < cenas2.length; k++) {
-        if (!EXP.preenchimentoAntigo && k === cenas2.length - 1 && cenasExtras < 2 && palavras5 + 1.6 * alvoCena < alvoPalavras * 0.9) {
+        if (!EXP.preenchimentoAntigo && k === cenas2.length - 1 && cenasExtras < 2 && palavras5 + 1.6 * alvoCena2 < alvoPalavras * 0.9) {
           const ops = ["conversa", "treino", "investigacao", "politica"].filter((x) => pc.cenas.includes(x) || x === "conversa");
           cenas2.push(ops[Math.floor(rndPC() * ops.length)]);
           cenasExtras++;
@@ -27372,7 +27509,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         chamadasDec.clear();
         GD = DEC ? Object.fromEntries(["lugar", "outro", "quando", "iter", "plot", "luta"].map((x) => [x, gerador(`${opcoes.semente ?? "obra"}|estrutura:${x}|${c + 1}|${k}`)])) : null;
         const lugar = lugarPara(tipo);
-        meta = palavras5 + alvoCena;
+        meta = palavras5 + alvoCena2;
         fecharRoteiro();
         frases.push({ texto: "◇◇◇", tipo: "quebra", funcao: "estruturar", cena: tipo });
         ctx.tema = TEMA_CENA[tipo] || "amizade";
@@ -27495,7 +27632,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         MT.obstaculo(obst, contra && contra !== "inimigo" ? contra : null);
         contratoAtual = NI.abrirContrato(c + 1, k, tipo, { estado: estadoNarr(ctx.outro), local: lugar.nome, instante: { dia: REL2.dia }, participantes: [...MW.sit.presentes], objetivo: ini.g?.descricao, conflito: obst?.texto || (contra ? P4[contra]?.nome || contra : null), disponiveis: [...P4.G.saber].slice(-5), revelaveis: [...NI.preps.values()].filter((x) => x.estado === "aberta" && x.demanda === tipo).map((x) => x.id) });
         const metaCena = meta;
-        if (tipo !== "luta") meta = palavras5 + alvoCena * (0.5 + rnd() * 0.25);
+        if (tipo !== "luta") meta = palavras5 + alvoCena2 * (0.5 + rnd() * 0.25);
         (CENA[tipo] || CENA.interior)(ctx.outro || (ctx.outro = outroDe(tipo)));
         if (DEC) RNGS.mundo.estadoRng = hashSem(`${opcoes.semente ?? "obra"}|acaso|${c + 1}|${k}`);
         if (!EXP.semEventos && tipo !== "luta" && (GD ? GD.plot() : rnd()) < 0.3) {
@@ -27794,7 +27931,8 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
           const MI = NI.misterios || [];
           const PR = [...NI.preps?.values?.() || []];
           const focoId = (pc.saga ? SG.arco?.gId : E2.foco(pc.arco)?.id) ?? null;
-          DIM.medirCapitulo(cap6, { frases: cc.frases || [], eventos: NUC.eventosDoCapitulo(cap6) || [], palavras: cc.palavras, arcosMovidos: AC.movidos, ctx: {
+          const SEG = ARC.faseParaRitmo(cap6);
+          DIM.medirCapitulo(cap6, { frases: cc.frases || [], eventos: NUC.eventosDoCapitulo(cap6) || [], palavras: cc.palavras, arcosMovidos: AC.movidos, seguido: SEG, cenasPlano: cc.plano || [], ctx: {
             arcos: AC,
             questoes: Q,
             prazosProximos: E2.O.lista.filter((g) => g.escala !== "curto" && g.prazo != null && !["concluido", "frustrado", "abandonado", "impossivel", "cumpridoPorOutro", "substituido"].includes(g.estado) && g.prazo - cap6 >= 0 && g.prazo - cap6 <= 2).length,
@@ -29107,7 +29245,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
     const registro = [];
     const repeticoes = /* @__PURE__ */ new Map();
     const dec2 = (x, cap6, escala) => +(x.v * 0.5 ** (Math.max(0, cap6 - x.t) / MEIAS_VIDAS[escala])).toFixed(4);
-    const somar = (x, d, cap6, escala) => {
+    const somar2 = (x, d, cap6, escala) => {
       x.v = +(dec2(x, cap6, escala) + d).toFixed(4);
       x.t = cap6;
     };
@@ -29118,18 +29256,18 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       const expressa = neg ? +(bruta * (1 - autocontrole * 0.8)).toFixed(4) : bruta;
       const reprimida = +(bruta - expressa).toFixed(4);
       const x = emo.get(emocao) || { v: 0, t: cap6 };
-      somar(x, expressa, cap6, "emocao");
+      somar2(x, expressa, cap6, "emocao");
       emo.set(emocao, x);
-      somar(humor.valencia, (neg ? -1 : 1) * bruta * 0.5, cap6, "humor");
-      somar(humor.ativacao, bruta * 0.3, cap6, "humor");
-      if (neg) somar(estado2.estresse, bruta * 0.4, cap6, "estado");
+      somar2(humor.valencia, (neg ? -1 : 1) * bruta * 0.5, cap6, "humor");
+      somar2(humor.ativacao, bruta * 0.3, cap6, "humor");
+      if (neg) somar2(estado2.estresse, bruta * 0.4, cap6, "estado");
       let explosao = null;
       if (reprimida > 0) {
-        somar(estado2.tensao, reprimida, cap6, "estado");
+        somar2(estado2.tensao, reprimida, cap6, "estado");
         if (estado2.tensao.v > tolerancia) {
           explosao = { cap: cap6, emocao, intensidade: +estado2.tensao.v.toFixed(3), motivo: motivo || "tensão acumulada" };
           const y = emo.get(emocao);
-          somar(y, estado2.tensao.v, cap6, "emocao");
+          somar2(y, estado2.tensao.v, cap6, "emocao");
           estado2.tensao.v = 0;
           registro.push({ tipo: "explosão", ...explosao });
         }

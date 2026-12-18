@@ -195,7 +195,7 @@ export function criarArcos({ nomeDe = (x) => x, limiteAdormecido = 8 } = {}) {
     if (RIT.plano[cap]) return RIT.plano[cap];
     if (cap <= RIT.observado) return null; // capítulo já observado sem plano (obra retomada de versão anterior)
     const a = seguido(); if (!a) return null;
-    const r = { arco: a.id, fase: a.fase, nivel: a.nivel, tensao: TENSAO_FASE[a.fase] };
+    const r = { arco: a.id, fase: a.fase, nivel: a.nivel, tipo: a.tipo, tensao: TENSAO_FASE[a.fase] };
     RIT.plano[cap] = r; for (const k of Object.keys(RIT.plano)) if (+k < cap - 6) delete RIT.plano[k];
     return r;
   }

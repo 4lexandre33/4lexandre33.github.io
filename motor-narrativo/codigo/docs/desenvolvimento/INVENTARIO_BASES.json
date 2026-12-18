@@ -176,7 +176,7 @@
   },
   {
    "arquivo": "engine/src/dados/pacotes.js",
-   "bytes": 28437,
+   "bytes": 28495,
    "linhas": 2,
    "origem": "gerado de universos/<id>/*.json por tools/construir-pacotes.mjs",
    "licenca": "próprio (frases originais)",
@@ -210,7 +210,7 @@
   },
   {
    "arquivo": "universos/ilhas-de-sal/",
-   "bytes": 18680,
+   "bytes": 18713,
    "linhas": null,
    "origem": "escrito para o motor",
    "licenca": "próprio",
@@ -226,7 +226,7 @@
   },
   {
    "arquivo": "universos/jujutsu/",
-   "bytes": 20338,
+   "bytes": 20371,
    "linhas": null,
    "origem": "escrito para o motor",
    "licenca": "próprio",
@@ -241,6 +241,6 @@
    "usadaNoMotor": true
   }
  ],
- "totalBytes": 24783768,
+ "totalBytes": 24783892,
  "problemas": []
 }

@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-18 · v4.76.0 · Especificação mestra v6, incremento 76 (o diretor sabe o que cada momento pede)
+
+Agora o diretor sabe o que cada parte do livro deveria provocar no leitor, e compara com o que de fato provoca. A meta vem do gênero (aventura pede mais ação e risco, romance pede intimidade, mistério pede curiosidade), da etapa da linha da história (numa crise, tensão e pressão; numa resolução, alívio e satisfação) e do tipo de cena (luta, conversa, descanso). Em cada cena e capítulo ele aponta o que falta ou sobra, como "aumentar a pressão" ou "deixar algo dar certo". Num capítulo em que a ameaça escalava, por exemplo, ele percebeu que as cenas foram de viagem e conversa e pediu mais pressão. Por enquanto ele só aponta; corrigir o rumo com isso é a próxima etapa. O texto do livro não mudou.
+
 ## 2026-12-18 · v4.75.0 · Especificação mestra v6, incremento 75 (o diretor passa a medir 28 sensações do leitor)
 
 O motor agora mede, em cada cena, capítulo, linha da história e no livro inteiro, 28 aspectos do que o leitor sente e acompanha. Entre eles estão tensão, risco, suspense, surpresa, emoção, intimidade, progresso, frustração, descanso, novidade e impacto. Antes, a "tensão" era calculada pelo tipo de cena, e por isso andava ao contrário do que acontecia: capítulos com fracassos e desfechos pareciam calmos. Agora cada medida vem do que de fato acontece e de como o texto conta. Um tropeço narrado pesa mais que um que ficou fora de cena, e uma surpresa só vale inteira se a história a preparou. Nos livros de teste, a nova tensão sobe justamente nos capítulos de mais drama. Por enquanto o motor só mede. Usar essas medidas para decidir o ritmo do livro são as próximas etapas.

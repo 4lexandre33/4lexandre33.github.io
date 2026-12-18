@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-18T15:42:16.543Z",
+ "gerado": "2026-12-18T16:45:39.114Z",
  "estados": [
   "pendente",
   "pronta",
@@ -2741,8 +2741,19 @@
    "estimativaComplexidade": 8
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/narratologia/diretor.test.js › 28 dimensões medidas por nível narrativo",
+     "data": "2026-12-18"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/narratologia/diretor.test.js › metas por arco, gênero e cena",
+     "data": "2026-12-18"
+    }
+   ],
    "id": "P07-B",
    "fase": "P07",
    "titulo": "Diretor multidimensional (28 dimensões)",
@@ -13942,8 +13953,14 @@
    "estimativaComplexidade": 4
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/narratologia/diretor.test.js › metas por arco, gênero e cena",
+     "data": "2026-12-18"
+    }
+   ],
    "id": "P07-B-02",
    "fase": "P07",
    "titulo": "metas por arco, gênero e cena",

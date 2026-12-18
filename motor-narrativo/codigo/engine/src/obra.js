@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.75.0';
+export const VERSAO_CHECKPOINT = '4.76.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario, adaptarDados } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -478,7 +478,7 @@ export function* gerarObra(opcoes = {}) {
   let barradosK3 = 0;
   const SG = criarSaga({ P, E, AF, MOT, OB, rnd: rndDe('saga'), esc: (l, k) => (DEC ? escolherD(l, 'sg:' + k, rndDe('saga')) : escolher(l, k)), nCap, opcoes });
   const ARC = criarArcos({ nomeDe: (x) => P[x]?.nome ?? x }); // v4.71 · P07-A-01: arcos simultâneos com identidade e estado, lidos dos objetivos
-  const DIM = criarDimensoes(); // v4.75 · P07-B-01: 28 dimensões por cena, capítulo, arco e obra (só mede)
+  const DIM = criarDimensoes({ genero: opcoes.generoNarrativo || U.generoNarrativo || opcoes.genero || U.genero || 'realista', metasUniverso: U.metasDiretor }); // v4.75 · P07-B-01: 28 dimensões por cena, capítulo, arco e obra; v4.76 · P07-B-02: metas por gênero, arco e cena (só mede e compara)
   // v4.52 · P15-C-04: no modo decisaoSeparada, cada chamada ao enredo, à saga e ao afeto sorteia de uma semente própria —
   // (obra, subsistema, método, capítulo, cena, n-ésima chamada desse método na cena) —, então o que a prosa chamou antes
   // não desloca os sorteios das decisões
@@ -1722,7 +1722,8 @@ export function* gerarObra(opcoes = {}) {
         }
         const MI = NI.misterios || []; const PR = [...(NI.preps?.values?.() || [])];
         const focoId = (pc.saga ? SG.arco?.gId : E.foco(pc.arco)?.id) ?? null;
-        DIM.medirCapitulo(cap, { frases: cc.frases || [], eventos: NUC.eventosDoCapitulo(cap) || [], palavras: cc.palavras, arcosMovidos: AC.movidos, ctx: {
+        const SEG = ARC.faseParaRitmo(cap); // o arco que a história seguia quando o capítulo foi planejado
+        DIM.medirCapitulo(cap, { frases: cc.frases || [], eventos: NUC.eventosDoCapitulo(cap) || [], palavras: cc.palavras, arcosMovidos: AC.movidos, seguido: SEG, cenasPlano: cc.plano || [], ctx: {
           arcos: AC, questoes: Q, prazosProximos: E.O.lista.filter((g) => g.escala !== 'curto' && g.prazo != null && !['concluido', 'frustrado', 'abandonado', 'impossivel', 'cumpridoPorOutro', 'substituido'].includes(g.estado) && g.prazo - cap >= 0 && g.prazo - cap <= 2).length,
           misteriosAbertos: MI.filter((m) => !m.revelacaoFinal).length, misteriosComPista: MI.filter((m) => !m.revelacaoFinal && m.pistasVerdadeiras.some((x) => x.narrada)).length,
           pistas: MI.reduce((a, m) => a + m.pistasVerdadeiras.filter((x) => x.narrada === cap).length, 0), revelados: MI.filter((m) => m.revelacaoFinal?.cap === cap).length, reveladosConsistentes: MI.filter((m) => m.revelacaoFinal?.cap === cap && m.consistente).length,

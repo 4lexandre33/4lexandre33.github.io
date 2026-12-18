@@ -1,10 +1,10 @@
 {
- "gerado": "2026-12-18T15:36:46.822Z",
+ "gerado": "2026-12-18T16:43:15.646Z",
  "totais": {
   "modulos": 108,
-  "linhas": 23202,
-  "kb": 2027,
-  "obraKB": 263.7,
+  "linhas": 23280,
+  "kb": 2036,
+  "obraKB": 264,
   "naGeracao": 60,
   "foraDaGeracao": [
    "analiseobra.js",
@@ -600,7 +600,7 @@
   },
   "dados/pacotes.js": {
    "linhas": 3,
-   "kb": 27.4,
+   "kb": 27.5,
    "exportacoes": 1,
    "imports": [],
    "importadoPor": [
@@ -664,9 +664,9 @@
    "exposto": true
   },
   "dimensoes.js": {
-   "linhas": 156,
-   "kb": 15.9,
-   "exportacoes": 4,
+   "linhas": 233,
+   "kb": 24.5,
+   "exportacoes": 12,
    "imports": [
     "serializacao.js"
    ],
@@ -974,7 +974,7 @@
   },
   "index.js": {
    "linhas": 808,
-   "kb": 46.3,
+   "kb": 46.4,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1451,8 +1451,8 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 1887,
-   "kb": 263.7,
+   "linhas": 1888,
+   "kb": 264,
    "exportacoes": 6,
    "imports": [
     "escritor.js",
@@ -1553,7 +1553,7 @@
   },
   "pacotes.js": {
    "linhas": 196,
-   "kb": 18.9,
+   "kb": 19,
    "exportacoes": 12,
    "imports": [
     "morfologia.js",

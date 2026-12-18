@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.76 · Metas do diretor por gênero, arco e cena (especificação mestra v6, incremento 76)
+
+- `obra.dimensoes` traz, em cada cena, capítulo, arco e na obra, o alvo de cada dimensão, o erro (alvo − observado) e recomendações (aumentar tensão, desacelerar, desenvolver emoções…). O alvo soma o gênero (`generoNarrativo`, opção ou manifesto), a fase e o tipo do arco seguido, e o tipo da cena. Só compara; texto inalterado.
+
 ## v4.75 · Diretor com 28 dimensões medidas (especificação mestra v6, incremento 75)
 
 - `obra.dimensoes`: tensão, pressão, risco, suspense, surpresa, emoção, progressão, impacto, continuidade e as demais da seção 64, por cena, capítulo, arco e obra, calculadas de eventos e discurso (`FONTES_DIMENSAO`). A tensão nova acompanha o drama dos capítulos (+0,30; a antiga, por categoria, −0,11). Só mede; texto inalterado.

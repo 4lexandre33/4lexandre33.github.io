@@ -1511,9 +1511,20 @@
    "P07-B"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/narratologia/diretor.test.js › 28 dimensões medidas por nível narrativo",
+    "data": "2026-12-18"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/narratologia/diretor.test.js › metas por arco, gênero e cena",
+    "data": "2026-12-18"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-065",
@@ -1555,9 +1566,20 @@
    "P07-B"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/narratologia/diretor.test.js › 28 dimensões medidas por nível narrativo",
+    "data": "2026-12-18"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/narratologia/diretor.test.js › metas por arco, gênero e cena",
+    "data": "2026-12-18"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-069",

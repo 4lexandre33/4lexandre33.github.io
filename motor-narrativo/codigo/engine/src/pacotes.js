@@ -99,7 +99,7 @@ export function carregarPacote(p) {
   const erros = validarPacote(p); if (erros.length) throw new PacoteInvalido(p?.manifesto?.id || '?', erros);
   const m = p.manifesto, v = p.vocabulario || {};
   return {
-    id: m.id, nome: m.nome, versao: m.versao, enredo: m.enredo, energia: m.energia, descricao: m.descricao || '',
+    id: m.id, nome: m.nome, versao: m.versao, enredo: m.enredo, energia: m.energia, descricao: m.descricao || '', generoNarrativo: m.generoNarrativo || null, metasDiretor: m.metasDiretor || null, // v4.76 · P07-B-02: gênero e metas do diretor (opcionais)
     inimigoGenerico: p.poderes?.inimigoGenerico ?? [], tecnicas: p.poderes?.tecnicas ?? {}, lugares: p.lugares, elenco: p.personagens,
     figurantes: v.figurantes, lugaresPorCena: v.lugaresPorCena, termos: v.termos || {}, familia: v.familia || null, nomesGerador: v.nomes || null,
     regras: p.regras, faccoes: p.faccoes || [], entidades: p.entidades || [], eventosCanonicos: p['eventos-canonicos'] || [], plano: p.cronologia?.plano || null,
