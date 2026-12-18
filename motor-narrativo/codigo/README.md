@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.73 · Ciclo de vida dos arcos por condições (especificação mestra v6, incremento 73)
+
+- Onze fases por arco (estabelecimento a novo equilíbrio), cada transição por uma condição narrativa (`TRANSICOES`), com reversões, crises múltiplas, resoluções parciais e interrupções. O diretor recebe a fase do arco que a história está seguindo; usá-la na tensão-alvo é experimento (`experimento.pesoFase`) até a P07-C-01, porque o A/B mostrou troca de notas. Texto inalterado.
+
 ## v4.72 · Dados de outros universos sem termos do piloto (especificação mestra v6, incremento 72)
 
 - BUG-037 corrigido: objetivos, arcos, memória, fichas, crenças, mistérios, registro e consultas de uma obra de outro universo saem com os termos dele (`adaptarDados` em `pacotes.js`, cópia na fronteira). Texto dos capítulos inalterado.

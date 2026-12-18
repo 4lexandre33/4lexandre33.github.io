@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-18 · v4.73.0 · Especificação mestra v6, incremento 73 (arcos que mudam de fase pelo que acontece)
+
+Cada linha da história agora passa pelas etapas de um enredo de verdade: apresentação, o acontecimento que a põe em jogo, a decisão de agir, avanços, complicações, piora, crise, clímax, consequências, resolução e uma nova normalidade. O motor só muda de etapa quando algo na história justifica, como uma tentativa que falha, um prazo que aperta ou uma vitória inesperada, e nunca porque chegou um certo capítulo. Ele também registra viradas, crises repetidas e vitórias parciais. O texto do livro não mudou. Também testei usar essas etapas para decidir a tensão de cada capítulo. A tensão planejada ficou mais ligada ao que acontece, mas o texto ganhou num critério e perdeu em outro (um pouco menos de emoção). Como a regra é melhorar sem piorar, essa ligação ficou pronta, porém desligada, até a etapa do grafo que cuida do controle de ritmo.
+
 ## 2026-12-17 · v4.72.0 · Especificação mestra v6, incremento 72 (outros universos sem nomes do piloto nos dados)
 
 Num universo diferente do piloto, como as Ilhas de Sal, o texto dos capítulos já saía com os nomes certos. Mas as informações que o motor devolve junto com o livro (objetivos dos personagens, arcos, memórias, fichas, mistérios) ainda tinham nomes do piloto, como "herdeiro dos Gojo" e "dominar o Infinito". Agora tudo sai com os nomes do universo ("herdeiro dos Valadares", "dominar a Calmaria"). O texto do livro não mudou.

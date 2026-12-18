@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.72.0';
+export const VERSAO_CHECKPOINT = '4.73.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario, adaptarDados } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -394,7 +394,7 @@ export function* gerarObra(opcoes = {}) {
   const AG = criarAgentes({ P, nucleo: NUC, semente: `${opcoes.semente ?? ''}|${U.nome}`, simulados: SIMULADOS, fatorPlanejamento: LIM.fatorPlanejamento, limiteCacheGOAP: opcoes.experimento?.limiteCacheGOAP ?? 512 });
   if (VIAJ?.personalidade && AG.A.G) { Object.assign(AG.A.G.tracos, VIAJ.personalidade); Object.assign(AG.A.G.tracosBase, VIAJ.personalidade); }
   // Fase 5: inteligência narrativa (ritmo, HTN + busca em feixe, contratos de cena, preparação e pagamento, mistérios, leitor)
-  const NI = criarNarrativa({ nCap, rnd: rndD, genero: opcoes.genero || U.genero || 'realista', largura: LIM.larguraFeixe, ritmoAntigo: !!opcoes.experimento?.ritmoAntigo, forcaRitmo: opcoes.experimento?.forcaRitmo ?? 3 });
+  const NI = criarNarrativa({ nCap, rnd: rndD, genero: opcoes.genero || U.genero || 'realista', largura: LIM.larguraFeixe, ritmoAntigo: !!opcoes.experimento?.ritmoAntigo, forcaRitmo: opcoes.experimento?.forcaRitmo ?? 3, faseDoCapitulo: opcoes.experimento?.ritmoPorPosicao ? null : (cap) => ARC.faseParaRitmo(cap), pesoFase: opcoes.experimento?.pesoFase ?? 0 }); // A/B v4.73: ligar a fase ao alvo (0,5 ou 1) melhora o ritmo mas troca notas do texto (0,5: antiga −0,10, t −2,0; 1: emocional −0,47, t −2,5). Fica desligado até a P07-C-01 // v4.73 · P07-A-02: o ritmo segue a fase do arco
   const GC = criarGrafoCausal(NUC, { semPoda: !!opcoes.experimento?.causalCompleto }); // grafo causal tipado sobre o histórico do núcleo
   let dentroDeTentativa = 0; const emissoesEmTentativa = {}; const DIARIO = []; // diário do candidato: desfaz o que ele mudou fora do núcleo
   const anotar = (fn) => { if (dentroDeTentativa && !EXP.semTransacaoProsa && !planejando) DIARIO.push(fn); }; // v4.2 · P01-B: rastreia emissão definitiva feita por candidato
@@ -493,6 +493,7 @@ export function* gerarObra(opcoes = {}) {
   const titulosUsados = new Set(plano.map((p) => p.titulo));
   const ultimosArcos = [];
   const planejar = (c) => {
+    if (!EXP.ritmoPorPosicao) ARC.faseParaRitmo(c + 1); // v4.73 · P07-A-02: fixa a fase do capítulo antes de planejá-lo (também nos capítulos da saga)
     if (SG.ativa(c + 1) && (!plano[c] || (opcoes.sagaDesde != null && c + 1 >= opcoes.sagaDesde))) { plano[c] = SG.planejarCapitulo(c); let t0 = plano[c].titulo, k = 2; while (titulosUsados.has(plano[c].titulo)) plano[c].titulo = `${t0} (${k++})`; titulosUsados.add(plano[c].titulo); }
     if (!plano[c]) {
       E.definirViesRitmo(EXP.semNarrativa ? null : NI.viesArco(c + 1));

@@ -803,4 +803,4 @@ export { criarCalendario, criarTempoDoDiscurso, rota as rotaEntreLugares, percep
 export { contradiz as contradizEvento, menciona as mencionaEvento, cobertura as coberturaDeEventos } from './correspondencia.js'; // v4.26 · P03-G-03
 export { RETORICA_PRECONDICOES, expressoesDe, fundamentar } from './retorica.js'; // v4.61 · BUG-027
 export { gerarLote } from './lotes.js'; // v4.70 · P02-G-02
-export { criarArcos, tipoDeArco, TIPOS_ARCO, NIVEIS_ARCO, FASES_ARCO } from './arcos-narrativos.js'; // v4.71 · P07-A-01
+export { criarArcos, tipoDeArco, TIPOS_ARCO, NIVEIS_ARCO, FASES_ARCO, TRANSICOES, TENSAO_FASE } from './arcos-narrativos.js'; // v4.71 · P07-A-01, v4.73 · P07-A-02

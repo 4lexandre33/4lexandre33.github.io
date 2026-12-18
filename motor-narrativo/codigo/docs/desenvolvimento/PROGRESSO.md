@@ -2,6 +2,36 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 73 · 2026-12-18 · v4.73.0 · P07-A-02 (ciclo de vida dos arcos por condições)
+
+- **O que foi feito:**
+  - **Onze fases** (seção 63) no registro de arcos: estabelecimento, incidente, comprometimento, desenvolvimento, complicação, escalada, crise, clímax, consequência, resolução, novo equilíbrio.
+  - **Uma condição por transição**, escrita em `TRANSICOES` e lida dos objetivos que a simulação já mantém: tentativas e resultados, falhas acumuladas, custo contra valor, prazo, suspensão, desfecho, arcos filhos. Nenhuma transição depende do número do capítulo.
+  - **Eventos contados no arco:** reversão (sucesso em complicação, escalada ou crise volta ao desenvolvimento), crises múltiplas, resolução parcial (arco filho resolvido), interrupção (abandono ou substituição: fecha sem clímax), retomada.
+  - **Depois do clímax:** o arco continua observado. Passa à consequência no capítulo seguinte, à resolução quando nenhum arco filho continua aberto, e ao novo equilíbrio quando o dono persegue outra coisa ou o arco fica três capítulos parado.
+- **Ritmo (pronto, mas desligado por padrão):**
+  - o registro diz ao diretor qual arco a história está seguindo (o que se moveu por último) e em que fase ele estava ao fim do capítulo anterior (`faseParaRitmo`);
+  - o diretor grava essa fase em cada capítulo do ritmo, e `alvoTensao(cap, n, fase, peso)` sabe usá-la (curva convexa: só escalada, crise e clímax sobem de verdade);
+  - por padrão, o peso é 0 e o alvo continua o da onda de blocos, porque o A/B mostrou uma troca, não uma melhora limpa (abaixo).
+- **Texto:** idêntico ao da v4.72. Hash do piloto `3686ada4…`; 40 capítulos de jujutsu e de ilhas-de-sal iguais; A/B de 8 capítulos (48 obras) com Δ 0.
+- **A/B da ligação com o ritmo** (v4.72 publicada × experimento; 24 capítulos, 48 obras, mesmas sementes e mesmo avaliador; notas de 0 a 100):
+  - **fase linear, peso 1:** a tensão se afastou do alvo em todas as obras (0,154 → 0,198), e o controlador só sabia subir. Corrigido com a curva convexa; sem ela, o BUG-033 também quebra (menos de 3 modos do controlador).
+  - **curva convexa, peso 0,5:** distância ao alvo 0,154 → 0,116 (melhor em 48/48); alvo mais ligado ao drama (0,156 → 0,226). Mas a nota antiga caiu: −0,101, t = −2,02.
+  - **curva convexa, peso 1:** nota nova +0,098 (t = 2,13), relevância +0,19 (t ≈ 2,1), tensão medida × drama −0,078 → −0,008. Mas emocional caiu: 89,28 → 88,81, −0,47 com t ≈ −2,5.
+  - **peso 1 com sequela de tensão baixa** (consequência 0,26): emocional caiu ainda mais (−0,53). Hipótese descartada.
+  - **Conclusão:** nenhuma variante melhora sem piorar alguma nota. A ligação fica como experimento (`experimento.pesoFase`) e os números estão anotados na P07-C-01 ("tensão segue o alvo do arco… sem a curva global como autoridade"), onde ela entra junto com o diretor multidimensional (P07-B).
+- **Teste:** `tests/narratologia/arcos.test.js › ciclo de vida por condições (não por capítulo fixo)`.
+  - Um arco sintético fica doze capítulos parado em estabelecimento.
+  - Depois percorre as fases só quando a condição vale, com reversão, segunda crise, resolução parcial, clímax, consequência, resolução e novo equilíbrio.
+  - Um abandono fecha sem clímax.
+  - Na obra: transições a distâncias variadas, e o ritmo do diretor usa a fase do arco seguido em mais da metade dos capítulos.
+- **Grafo:** P07-A-02 concluída; o A/B foi anotado na P07-C-01. 417 tarefas, 228 concluídas, 59,2% dos requisitos atendidos.
+- **Experimentos:** `experimento.pesoFase` (0 a 1: quanto a fase do arco pesa no alvo) e `experimento.ritmoPorPosicao` (nem grava a fase).
+- **Limites:**
+  - a tensão medida pelo diretor anda levemente na direção contrária ao drama do capítulo (correlação −0,078 na v4.72): os capítulos com falhas e desfechos não são os que o medidor acha tensos. Isso tem de ser resolvido antes de ligar a fase ao alvo (P07-B, P07-C);
+  - um objetivo sem tentativas registradas pula do incidente direto ao clímax quando se decide. É permitido pela seção 63 (desenvolvimento não linear), mas mostra que alguns objetivos do enredo se resolvem sem cenas de tentativa;
+  - a queda em emocional com o peso 1 mostra que o ritmo guiado pela fase escolhe menos capítulos de emoção. A P07-C-01 precisa ligar a fase ao alvo sem perder a sequela emocional.
+
 ## Incremento 72 · 2026-12-17 · v4.72.0 · BUG-037 corrigido (texto do piloto nos dados de outros universos)
 
 - **Medição antes da correção** (ilhas-de-sal, 12 capítulos): o texto dos capítulos já saía limpo, com 0 termos do piloto. Mas 60 campos da saída estruturada traziam termos do piloto:

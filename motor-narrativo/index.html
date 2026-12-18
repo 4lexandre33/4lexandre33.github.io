@@ -574,6 +574,7 @@ var MotorNarrativo = (() => {
     TEMPOS_VERBAIS: () => TEMPOS_VERBAIS,
     TENSAO_ARCO: () => TENSAO_ARCO,
     TENSAO_CENA: () => TENSAO_CENA,
+    TENSAO_FASE: () => TENSAO_FASE,
     TIPOS_ARCO: () => TIPOS_ARCO,
     TIPOS_CRENCA: () => TIPOS_CRENCA,
     TIPOS_DE_PAPEL: () => TIPOS_DE_PAPEL,
@@ -588,6 +589,7 @@ var MotorNarrativo = (() => {
     TRACOS_OBJETO: () => TRACOS_OBJETO,
     TRACOS_PSIQUE: () => TRACOS_PSIQUE,
     TRANSFORMA: () => TRANSFORMA,
+    TRANSICOES: () => TRANSICOES2,
     UNIVERSOS: () => UNIVERSOS,
     UNIVERSO_PADRAO: () => UNIVERSO_PADRAO,
     VALIDACAO_CALIBRACAO: () => VALIDACAO_CALIBRACAO,
@@ -3715,7 +3717,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.72.0";
+  var VERSAO = "4.73.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -18921,7 +18923,13 @@ N11.extincao 0.5: sumir desaparecer
     const L3 = tam[j];
     return { indice: b * 8 + j, inicio: ini, tamanho: L3, fase: L3 > 1 ? (cap6 - ini) / (L3 - 1) : 1, intensidade: 0.62 + 0.28 * hashU(b, 100 + j) };
   }
-  function alvoTensao(cap6, nCap) {
+  function alvoTensao(cap6, nCap, fase = null, peso2 = 1) {
+    if (fase && typeof fase.tensao === "number" && peso2 > 0) {
+      const lo2 = 0.2, hi = fase.nivel === "volume" ? 0.86 : fase.nivel === "arco" ? 0.8 : 0.72;
+      const x2 = nCap > 1 ? (cap6 - 1) / (nCap - 1) : 0;
+      const pf = Math.max(0.1, Math.min(0.95, lo2 + (hi - lo2) * Math.pow(fase.tensao, 1.6) + (nCap > 8 && x2 > 0.9 ? 0.12 : 0)));
+      return peso2 >= 1 ? pf : peso2 * pf + (1 - peso2) * alvoTensao(cap6, nCap);
+    }
     const a = arcoDoCapitulo(cap6);
     const pc = 0.72;
     const f = a.fase <= pc ? Math.pow(a.fase / pc, 1.2) : 1 - (a.fase - pc) / (1 - pc) * 0.75;
@@ -18990,7 +18998,8 @@ N11.extincao 0.5: sumir desaparecer
     const fim = feixe.map((b) => ({ seq: b.seq, ...pontuarSequencia(b.seq, { central, n, cap1: cap19 }) })).sort((a, b) => b.s - a.s);
     return { melhor: fim[0], alternativas: fim.slice(1, 3), examinados };
   }
-  function criarNarrativa({ nCap, rnd, genero = "realista", largura = 6, ritmoAntigo = false, forcaRitmo = 3 } = {}) {
+  function criarNarrativa({ nCap, rnd, genero = "realista", largura = 6, ritmoAntigo = false, forcaRitmo = 3, faseDoCapitulo = null, pesoFase = 1 } = {}) {
+    const faseDe = (cap6) => faseDoCapitulo ? faseDoCapitulo(cap6) : null;
     const CTL = { ema: null, descanso: null, decisoes: [] };
     const FABRICAS = { niSemImplicacao: () => () => ({}), niVies: (quer, pad, peso2 = 3) => (tipo) => {
       const ta = TENSAO_ARCO[tipo] ?? 0.4;
@@ -19036,7 +19045,7 @@ N11.extincao 0.5: sumir desaparecer
       v.frustracao = +v.frustracao.toFixed(2);
       v.satisfacao = +v.satisfacao.toFixed(2);
       const padrao = `${capObj.arco || "—"}:${v.frustracao > v.satisfacao ? "falha" : "avanço"}`;
-      ritmo.push({ cap: capObj.numero, ...v, alvo: +(ritmoAntigo ? alvoTensaoAntigo : alvoTensao)(capObj.numero, nCap).toFixed(3), arco: capObj.arco || null, padrao });
+      ritmo.push({ cap: capObj.numero, ...v, alvo: +(ritmoAntigo ? alvoTensaoAntigo(capObj.numero, nCap) : alvoTensao(capObj.numero, nCap, faseDe(capObj.numero), pesoFase)).toFixed(3), fase: ritmoAntigo ? null : faseDe(capObj.numero)?.fase ?? null, arco: capObj.arco || null, padrao });
       CTL.ema = CTL.ema == null ? v.tensao : +(0.5 * v.tensao + 0.5 * CTL.ema).toFixed(4);
       {
         const x = ritmo[ritmo.length - 1], a = ritmo[ritmo.length - 2], b = ritmo[ritmo.length - 3];
@@ -19055,7 +19064,8 @@ N11.extincao 0.5: sumir desaparecer
         const media2 = ult2.length ? ult2.reduce((a, x) => a + x.tensao, 0) / ult2.length : alvo2;
         return fabricar(FABRICAS, "niVies", Math.max(0.1, Math.min(0.95, alvo2 + (alvo2 - media2) * 0.5)), ult2.map((x) => x.padrao));
       }
-      const alvo = alvoTensao(cap6, nCap);
+      const fc = faseDe(cap6);
+      const alvo = alvoTensao(cap6, nCap, fc, pesoFase);
       const ult = ritmo.slice(-2);
       const ema = CTL.ema ?? alvo;
       const erro = alvo - ema;
@@ -19067,7 +19077,7 @@ N11.extincao 0.5: sumir desaparecer
         /* descanso é descanso, mesmo no clímax do arco */
       ));
       const pesoVies = forcaRitmo;
-      CTL.decisoes.push({ cap: cap6, alvo: +alvo.toFixed(3), ema: +ema.toFixed(3), quer: +quer.toFixed(3), modo: CTL.descanso ? "descanso" : erro > 0.08 ? "subir" : erro < -0.08 ? "baixar" : "manter", arco: arcoDoCapitulo(cap6).indice });
+      CTL.decisoes.push({ cap: cap6, alvo: +alvo.toFixed(3), ema: +ema.toFixed(3), quer: +quer.toFixed(3), modo: CTL.descanso ? "descanso" : erro > 0.08 ? "subir" : erro < -0.08 ? "baixar" : "manter", arco: fc ? fc.arco : arcoDoCapitulo(cap6).indice, fase: fc?.fase ?? null });
       if (CTL.decisoes.length > 60) CTL.decisoes.shift();
       const pad = ult.map((x) => x.padrao);
       return fabricar(FABRICAS, "niVies", quer, pad, pesoVies);
@@ -23900,7 +23910,23 @@ ${corpo.join("\n\n")}`;
   // engine/src/arcos-narrativos.js
   var TIPOS_ARCO = ["pessoal", "relacional", "investigativo", "politico", "acao", "progressao", "ameaca"];
   var NIVEIS_ARCO = ["subarco", "arco", "volume"];
-  var FASES_ARCO = ["estabelecimento", "desenvolvimento", "complicacao", "resolucao"];
+  var FASES_ARCO = ["estabelecimento", "incidente", "comprometimento", "desenvolvimento", "complicacao", "escalada", "crise", "climax", "consequencia", "resolucao", "novoEquilibrio"];
+  var TRANSICOES2 = {
+    incidente: "o arco entra em jogo: vira foco do capítulo, recebe a primeira tentativa, ganha ou perde um arco filho, ou o objetivo muda de estado",
+    comprometimento: 'o dono age pelo objetivo (primeira tentativa: o objetivo passa a "em andamento")',
+    desenvolvimento: "uma tentativa dá certo (sim, sim mas) ou um arco filho se resolve; vindo de complicação, escalada ou crise, é uma reversão",
+    complicacao: "uma tentativa falha (não), um arco filho fracassa, ou o objetivo fica suspenso",
+    escalada: 'o fracasso piora: "não, e pior", duas falhas acumuladas, ou o custo passa de 3/4 do valor',
+    crise: 'em escalada, tudo fica em jogo: prazo a 2 capítulos ou menos, custo igual ao valor, três falhas, ou um novo "não, e pior"',
+    climax: "o objetivo chega a um desfecho decisivo (concluído, cumprido por outro, frustrado, impossível)",
+    consequencia: "o capítulo seguinte ao clímax",
+    resolucao: "depois da consequência, nenhum arco filho continua aberto",
+    novoEquilibrio: "depois da resolução, o dono já tem outro arco aberto depois do clímax, ou três capítulos passaram sem o arco se mover"
+  };
+  var TENSAO_FASE = { estabelecimento: 0.12, incidente: 0.34, comprometimento: 0.42, desenvolvimento: 0.5, complicacao: 0.64, escalada: 0.76, crise: 0.9, climax: 1, consequencia: 0.5, resolucao: 0.3, novoEquilibrio: 0.16 };
+  var IFASE = Object.fromEntries(FASES_ARCO.map((f, i) => [f, i]));
+  var POSITIVOS = /* @__PURE__ */ new Set(["sim", "simMas"]);
+  var NEGATIVOS = /* @__PURE__ */ new Set(["nao", "naoEPior"]);
   var PISTAS_TIPO = [
     ["investigativo", /\b(descobrir|investigar|desvendar|entender (?:quem|o que|por que|como)|achar (?:quem|o culpado)|saber (?:quem|a verdade)|revelar|solucionar|rastrear|encontrar (?:a|o|os|as) [^,]*?(?:secret|escondid|perdid|desaparecid|entrada|passagem|paradeiro))/],
     ["politico", /\b(conselho|cl[ãa]|trono|reino|poder sobre|governar|liderar|derrubar|expor|eleger|alian[çc]a pol[ií]tica|controlar o|tomar o controle|herdeiro e, com ele)\b/],
@@ -23919,48 +23945,139 @@ ${corpo.join("\n\n")}`;
     return DESEJO_TIPO[g.desejo] || "pessoal";
   }
   var FINAIS4 = { concluido: "resolvido", cumpridoPorOutro: "resolvido", frustrado: "frustrado", abandonado: "abandonado", impossivel: "impossivel", substituido: "substituido", alterado: "substituido" };
+  var DECISIVOS = /* @__PURE__ */ new Set(["concluido", "cumpridoPorOutro", "frustrado", "impossivel"]);
   function criarArcos({ nomeDe = (x) => x, limiteAdormecido = 8 } = {}) {
     const arcos = /* @__PURE__ */ new Map();
     const abertos = /* @__PURE__ */ new Set();
+    const pos = /* @__PURE__ */ new Set();
     const CO = { capitulos: 0, maxSimultaneos: 0, maxTiposSimultaneos: 0, somaSimultaneos: 0, coocorrencia: {}, primeiroComTodos: null, ultimos: [] };
+    const RIT = { observado: 0, plano: {} };
     const mudar = (a, campo, para, cap6, causa) => {
-      if (a[campo] === para) return;
+      if (a[campo] === para) return false;
       (a.historico || (a.historico = [])).push({ cap: cap6, campo, de: a[campo], para, causa });
       a[campo] = para;
+      if (campo === "fase") a.movidoEm = cap6;
+      return true;
     };
+    const marcar = (a, ev, cap6, causa) => {
+      (a.historico || (a.historico = [])).push({ cap: cap6, campo: "evento", de: null, para: ev, causa });
+      (a.eventos || (a.eventos = {}))[ev] = (a.eventos[ev] || 0) + 1;
+      a.movidoEm = cap6;
+    };
+    const fase = (a, para, cap6, causa) => mudar(a, "fase", para, cap6, causa);
     function observar(cap6, O3, { focoId = null } = {}) {
       const temFilho = /* @__PURE__ */ new Set();
       for (const g of O3.lista) if (g.escala !== "curto" && g.pai) temFilho.add(g.pai);
+      const filhos = /* @__PURE__ */ new Map();
+      const novos = /* @__PURE__ */ new Set();
       for (const g of O3.lista) {
         if (g.escala === "curto") continue;
         let a = arcos.get(g.id);
         if (!a) {
           if (FINAIS4[g.estado] && arcos.size && (g.atualizadoEm ?? g.criadoEm) < cap6 - 1) continue;
-          a = { id: "arco:" + g.id, objetivo: g.id, tipo: tipoDeArco(g), nivel: null, titulo: g.descricao, dono: g.dono, pai: g.pai ? "arco:" + g.pai : null, abertoEm: g.criadoEm ?? cap6, ultimoAvanco: g.criadoEm ?? cap6, avancos: 0, estado: "ativo", fase: "estabelecimento", historico: [{ cap: g.criadoEm ?? cap6, campo: "estado", de: null, para: "ativo", causa: "objetivo assumido" }] };
+          a = { id: "arco:" + g.id, objetivo: g.id, tipo: tipoDeArco(g), nivel: null, titulo: g.descricao, dono: g.dono, pai: g.pai ? "arco:" + g.pai : null, abertoEm: g.criadoEm ?? cap6, ultimoAvanco: g.criadoEm ?? cap6, movidoEm: g.criadoEm ?? cap6, avancos: 0, estado: "ativo", fase: "estabelecimento", eventos: {}, historico: [{ cap: g.criadoEm ?? cap6, campo: "estado", de: null, para: "ativo", causa: "objetivo assumido" }] };
           arcos.set(g.id, a);
           abertos.add(g.id);
+          novos.add(g.id);
+          if (g.pai) {
+            const f = filhos.get(g.pai) || filhos.set(g.pai, { novo: 0, bom: 0, mau: 0 }).get(g.pai);
+            f.novo++;
+          }
         }
         if (!abertos.has(g.id)) continue;
         a.nivel = temFilho.has(g.id) ? g.escala === "longo" ? "volume" : "arco" : g.escala === "longo" ? "arco" : "subarco";
-        const avancou = g.id === focoId || (g.tentativas || []).some((t2) => t2.cap === cap6) || g.atualizadoEm === cap6 && g.estado !== a.estadoObjetivo;
+        const tent = (g.tentativas || []).filter((t2) => t2.cap === cap6);
+        const mudouEstado = g.atualizadoEm === cap6 && g.estado !== a.estadoObjetivo;
+        const avancou = g.id === focoId || tent.length > 0 || mudouEstado;
         a.estadoObjetivo = g.estado;
+        a.g = g;
         if (avancou) {
           a.ultimoAvanco = cap6;
           a.avancos++;
         }
+        a.tent = tent;
+        a.avancou = avancou;
+        a.mudouEstado = mudouEstado;
+        if (FINAIS4[g.estado] && g.pai) {
+          const f = filhos.get(g.pai) || filhos.set(g.pai, { novo: 0, bom: 0, mau: 0 }).get(g.pai);
+          if (FINAIS4[g.estado] === "resolvido") f.bom++;
+          else f.mau++;
+        }
+      }
+      for (const id of [...abertos]) {
+        const a = arcos.get(id);
+        const g = a.g;
+        if (!g) continue;
+        const fl = filhos.get(id) || { novo: 0, bom: 0, mau: 0 };
+        const tent = a.tent || [];
+        delete a.g;
+        const p0 = () => IFASE[a.fase];
+        const interrompe = FINAIS4[g.estado] && !DECISIVOS.has(g.estado);
+        if (a.fase === "estabelecimento" && !interrompe && (a.avancou || fl.novo || fl.bom || fl.mau)) fase(a, "incidente", cap6, a.avancou ? tent.length ? "primeira tentativa" : id === focoId ? "virou foco do capítulo" : "o objetivo mudou de estado" : "um arco filho entrou em jogo");
+        if (a.fase === "incidente" && (tent.length || g.estado === "andamento")) fase(a, "comprometimento", cap6, "o dono agiu pelo objetivo");
         if (FINAIS4[g.estado]) {
-          mudar(a, "fase", "resolucao", cap6, "desfecho do objetivo: " + g.estado);
+          if (DECISIVOS.has(g.estado)) {
+            fase(a, "climax", cap6, "desfecho decisivo: " + g.estado);
+            pos.add(id);
+          } else marcar(a, "interrupcao", cap6, "objetivo " + g.estado);
           mudar(a, "estado", FINAIS4[g.estado], cap6, "objetivo " + g.estado);
           a.fechadoEm = cap6;
-          abertos.delete(g.id);
+          abertos.delete(id);
           delete a.estadoObjetivo;
+          delete a.tent;
           continue;
         }
-        if (a.fase === "estabelecimento" && a.avancos > 0) mudar(a, "fase", "desenvolvimento", cap6, "primeiro avanço");
-        if ((g.falhas || 0) > 0 && a.fase === "desenvolvimento") mudar(a, "fase", "complicacao", cap6, "tentativa falhou");
+        if (p0() >= IFASE.comprometimento) {
+          const bons = tent.filter((t2) => POSITIVOS.has(t2.resultado)).length + fl.bom, maus = tent.filter((t2) => NEGATIVOS.has(t2.resultado)).length + fl.mau;
+          const pior = tent.some((t2) => t2.resultado === "naoEPior");
+          if (fl.bom) marcar(a, "resolucaoParcial", cap6, `arco filho resolvido (${fl.bom})`);
+          if (maus > bons || maus && !bons || g.estado === "suspenso" && a.mudouEstado) {
+            const custo = (g.custo || 0) / Math.max(1, g.valor || 1);
+            const grave = pior || (g.falhas || 0) >= 2 || custo > 0.75;
+            const emJogo = g.prazo && g.prazo - cap6 <= 2 || custo >= 1 || (g.falhas || 0) >= 3 || pior && a.fase === "escalada";
+            if (a.fase === "escalada" && emJogo) {
+              fase(a, "crise", cap6, pior ? 'novo "não, e pior" em escalada' : g.prazo && g.prazo - cap6 <= 2 ? "prazo a " + (g.prazo - cap6) + " capítulo(s)" : custo >= 1 ? "o custo já iguala o valor" : "três falhas");
+              marcar(a, "crise", cap6, "crise nº " + ((a.eventos.crise || 0) + 1));
+            } else if (p0() < IFASE.escalada && grave) fase(a, "escalada", cap6, pior ? "não, e pior" : (g.falhas || 0) >= 2 ? `${g.falhas} falhas acumuladas` : "custo passou de 3/4 do valor");
+            else if (p0() < IFASE.complicacao) fase(a, "complicacao", cap6, g.estado === "suspenso" && !maus ? "objetivo suspenso" : fl.mau && !tent.length ? "arco filho fracassou" : "tentativa falhou");
+          } else if (bons) {
+            if (p0() >= IFASE.complicacao) {
+              const de = a.fase;
+              fase(a, "desenvolvimento", cap6, `reversão: ${tent.length ? "tentativa deu certo" : "arco filho resolvido"} em ${de}`);
+              marcar(a, "reversao", cap6, "de " + de);
+            } else if (a.fase === "comprometimento") fase(a, "desenvolvimento", cap6, tent.length ? "tentativa deu certo" : "arco filho resolvido");
+          }
+        }
+        delete a.tent;
         if (g.estado === "suspenso") mudar(a, "estado", "adormecido", cap6, "objetivo suspenso");
         else if (cap6 - a.ultimoAvanco >= limiteAdormecido) mudar(a, "estado", "adormecido", cap6, `sem avanço há ${cap6 - a.ultimoAvanco} capítulos`);
-        else if (a.estado === "adormecido") mudar(a, "estado", "ativo", cap6, avancou ? "retomado" : "objetivo retomado");
+        else if (a.estado === "adormecido") {
+          mudar(a, "estado", "ativo", cap6, a.avancou ? "retomado" : "objetivo retomado");
+          marcar(a, "retomada", cap6, "voltou a se mover");
+        }
+      }
+      for (const id of [...pos]) {
+        const a = arcos.get(id);
+        if (a.fechadoEm >= cap6) continue;
+        if (a.fase === "climax") {
+          fase(a, "consequencia", cap6, "capítulo seguinte ao clímax");
+          continue;
+        }
+        const filhosAbertos = [...abertos].some((x) => arcos.get(x).pai === a.id);
+        if (a.fase === "consequencia" && !filhosAbertos) {
+          fase(a, "resolucao", cap6, "nenhum arco filho continua aberto");
+          continue;
+        }
+        if (a.fase === "resolucao") {
+          const outro = [...abertos].some((x) => {
+            const b = arcos.get(x);
+            return b.dono === a.dono && b.abertoEm >= a.fechadoEm;
+          });
+          if (outro || cap6 - a.movidoEm >= 3) {
+            fase(a, "novoEquilibrio", cap6, outro ? "o dono já persegue outra coisa" : "três capítulos sem o arco se mover");
+            pos.delete(id);
+          }
+        }
       }
       const ativos = [...abertos].map((id) => arcos.get(id)).filter((a) => a.estado === "ativo");
       const tipos = [...new Set(ativos.map((a) => a.tipo))].sort();
@@ -23972,9 +24089,30 @@ ${corpo.join("\n\n")}`;
       if (CO.primeiroComTodos == null && ["pessoal", "relacional", "investigativo", "politico"].every((t2) => tipos.includes(t2))) CO.primeiroComTodos = cap6;
       CO.ultimos.push({ cap: cap6, ativos: ativos.length, tipos });
       if (CO.ultimos.length > 12) CO.ultimos.shift();
+      RIT.observado = cap6;
       return { cap: cap6, ativos: ativos.map((a) => a.id), tipos };
     }
-    const vista = (a) => ({ id: a.id, tipo: a.tipo, nivel: a.nivel, titulo: a.titulo, dono: nomeDe(a.dono), pai: a.pai, estado: a.estado, fase: a.fase, abertoEm: a.abertoEm, fechadoEm: a.fechadoEm ?? null, avancos: a.avancos, ultimoAvanco: a.ultimoAvanco, historico: (a.historico || []).map((h) => ({ ...h })) });
+    const NV = { subarco: 0, arco: 1, volume: 2 };
+    function seguido() {
+      let m = null;
+      for (const id of [...abertos, ...pos]) {
+        const a = arcos.get(id);
+        if (a.estado === "adormecido") continue;
+        if (!m || a.movidoEm > m.movidoEm || a.movidoEm === m.movidoEm && (IFASE[a.fase] > IFASE[m.fase] || IFASE[a.fase] === IFASE[m.fase] && (NV[a.nivel] ?? 0) > (NV[m.nivel] ?? 0))) m = a;
+      }
+      return m;
+    }
+    function faseParaRitmo(cap6) {
+      if (RIT.plano[cap6]) return RIT.plano[cap6];
+      if (cap6 <= RIT.observado) return null;
+      const a = seguido();
+      if (!a) return null;
+      const r = { arco: a.id, fase: a.fase, nivel: a.nivel, tensao: TENSAO_FASE[a.fase] };
+      RIT.plano[cap6] = r;
+      for (const k of Object.keys(RIT.plano)) if (+k < cap6 - 6) delete RIT.plano[k];
+      return r;
+    }
+    const vista = (a) => ({ id: a.id, tipo: a.tipo, nivel: a.nivel, titulo: a.titulo, dono: nomeDe(a.dono), pai: a.pai, estado: a.estado, fase: a.fase, abertoEm: a.abertoEm, fechadoEm: a.fechadoEm ?? null, avancos: a.avancos, ultimoAvanco: a.ultimoAvanco, eventos: { ...a.eventos }, historico: (a.historico || []).map((h) => ({ ...h })) });
     function exportar() {
       const L3 = [...arcos.values()];
       return {
@@ -23983,18 +24121,27 @@ ${corpo.join("\n\n")}`;
         porTipo: Object.fromEntries(TIPOS_ARCO.map((t2) => [t2, L3.filter((a) => a.tipo === t2).length])),
         porNivel: Object.fromEntries(NIVEIS_ARCO.map((n) => [n, L3.filter((a) => a.nivel === n).length])),
         porEstado: L3.reduce((o, a) => (o[a.estado] = (o[a.estado] || 0) + 1, o), {}),
+        porFase: L3.reduce((o, a) => (o[a.fase] = (o[a.fase] || 0) + 1, o), {}),
+        eventos: L3.reduce((o, a) => {
+          for (const [k, v] of Object.entries(a.eventos || {})) o[k] = (o[k] || 0) + v;
+          return o;
+        }, {}),
+        ritmo: Object.entries(RIT.plano).map(([cap6, r]) => ({ cap: +cap6, ...r })),
         simultaneidade: { capitulos: CO.capitulos, media: CO.capitulos ? +(CO.somaSimultaneos / CO.capitulos).toFixed(2) : 0, maximo: CO.maxSimultaneos, maxTipos: CO.maxTiposSimultaneos, capitulosComTipo: { ...CO.coocorrencia }, primeiroComPessoalRelacionalInvestigativoPolitico: CO.primeiroComTodos, ultimos: CO.ultimos.map((x) => ({ ...x, tipos: [...x.tipos] })) },
         arcos: L3.map(vista)
       };
     }
-    return exporEstado({ observar, exportar, arco: (idObjetivo) => {
+    return exporEstado({ observar, exportar, faseParaRitmo, seguido: () => {
+      const a = seguido();
+      return a ? vista(a) : null;
+    }, arco: (idObjetivo) => {
       const a = arcos.get(idObjetivo);
       return a ? vista(a) : null;
-    }, ativos: () => [...abertos].map((id) => arcos.get(id)).filter((a) => a.estado === "ativo").map(vista) }, { arcos, abertos, CO });
+    }, ativos: () => [...abertos].map((id) => arcos.get(id)).filter((a) => a.estado === "ativo").map(vista) }, { arcos, abertos, pos, CO, RIT });
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.72.0";
+  var VERSAO_CHECKPOINT = "4.73.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v) => verboDoMundo(v.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v) => !verboDoMundo(v.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -24212,7 +24359,7 @@ estudar de perto||peq fixo
       Object.assign(AG2.A.G.tracos, VIAJ.personalidade);
       Object.assign(AG2.A.G.tracosBase, VIAJ.personalidade);
     }
-    const NI = criarNarrativa({ nCap, rnd: rndD, genero: opcoes.genero || U.genero || "realista", largura: LIM.larguraFeixe, ritmoAntigo: !!opcoes.experimento?.ritmoAntigo, forcaRitmo: opcoes.experimento?.forcaRitmo ?? 3 });
+    const NI = criarNarrativa({ nCap, rnd: rndD, genero: opcoes.genero || U.genero || "realista", largura: LIM.larguraFeixe, ritmoAntigo: !!opcoes.experimento?.ritmoAntigo, forcaRitmo: opcoes.experimento?.forcaRitmo ?? 3, faseDoCapitulo: opcoes.experimento?.ritmoPorPosicao ? null : (cap6) => ARC.faseParaRitmo(cap6), pesoFase: opcoes.experimento?.pesoFase ?? 0 });
     const GC = criarGrafoCausal(NUC, { semPoda: !!opcoes.experimento?.causalCompleto });
     let dentroDeTentativa = 0;
     const emissoesEmTentativa = {};
@@ -24433,6 +24580,7 @@ estudar de perto||peq fixo
     const titulosUsados = new Set(plano.map((p) => p.titulo));
     const ultimosArcos = [];
     const planejar3 = (c) => {
+      if (!EXP.ritmoPorPosicao) ARC.faseParaRitmo(c + 1);
       if (SG.ativa(c + 1) && (!plano[c] || opcoes.sagaDesde != null && c + 1 >= opcoes.sagaDesde)) {
         plano[c] = SG.planejarCapitulo(c);
         let t0 = plano[c].titulo, k = 2;

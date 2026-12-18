@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-18T02:04:36.345Z",
+ "gerado": "2026-12-18T09:56:14.882Z",
  "estados": [
   "pendente",
   "pronta",
@@ -13796,8 +13796,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/narratologia/arcos.test.js › ciclo de vida por condições (não por capítulo fixo)",
+     "data": "2026-12-18"
+    }
+   ],
    "id": "P07-A-02",
    "fase": "P07",
    "titulo": "ciclo de vida por condições (não por capítulo fixo)",
@@ -13980,7 +13986,10 @@
    ],
    "migracao": null,
    "rollback": "atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
-   "estimativaComplexidade": 4
+   "estimativaComplexidade": 4,
+   "notas": [
+    "2026-12-18 (v4.73): o registro de arcos já entrega a fase do arco seguido por capítulo (ARC.faseParaRitmo) e alvoTensao(cap, n, fase, peso) sabe usá-la (experimento.pesoFase). A/B 24 cap × 48 obras contra a v4.72: peso 0,5 → distância ao alvo 0,154→0,116, alvo×drama 0,156→0,226, mas nota antiga −0,10 (t −2,0); peso 1 → nova +0,10 (t 2,1), relevância +0,19, mas emocional −0,47 (t −2,5). A tensão medida anda contra o drama (correlação −0,078): resolver a medida (P07-B) e manter a sequela emocional antes de ligar."
+   ]
   },
   {
    "estado": "pendente",

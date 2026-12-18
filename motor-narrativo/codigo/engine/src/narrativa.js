@@ -57,7 +57,20 @@ export function arcoDoCapitulo(cap) {
   let ini = base + 1, j = 0; while (cap >= ini + tam[j]) { ini += tam[j]; j++; }
   const L = tam[j]; return { indice: b * 8 + j, inicio: ini, tamanho: L, fase: L > 1 ? (cap - ini) / (L - 1) : 1, intensidade: 0.62 + 0.28 * hashU(b, 100 + j) };
 }
-export function alvoTensao(cap, nCap) {
+/**
+ * Tensão-alvo do capítulo. v4.73 · P07-A-02: com `fase` (a do arco que a história está seguindo, vinda do registro de
+ * arcos), o alvo sai da fase do ciclo de vida, que só muda por condição narrativa; o teto depende do tamanho do arco
+ * (um volume vai mais alto que um subarco). Sem `fase` (começo da obra, nenhum arco aberto, ritmo antigo), os blocos de
+ * 4 a 8 capítulos continuam valendo.
+ */
+export function alvoTensao(cap, nCap, fase = null, peso = 1) {
+  if (fase && typeof fase.tensao === 'number' && peso > 0) {
+    // curva convexa: o meio do arco (desenvolvimento, complicação) fica perto da média da onda e só escalada, crise e
+    // clímax sobem de verdade — com a fase linear o alvo ficava acima do texto e o controlador só sabia subir
+    const lo = 0.2, hi = fase.nivel === 'volume' ? 0.86 : fase.nivel === 'arco' ? 0.8 : 0.72; const x = nCap > 1 ? (cap - 1) / (nCap - 1) : 0;
+    const pf = Math.max(0.1, Math.min(0.95, lo + (hi - lo) * Math.pow(fase.tensao, 1.6) + (nCap > 8 && x > 0.9 ? 0.12 : 0)));
+    return peso >= 1 ? pf : peso * pf + (1 - peso) * alvoTensao(cap, nCap);
+  }
   const a = arcoDoCapitulo(cap); const pc = 0.72;
   const f = a.fase <= pc ? Math.pow(a.fase / pc, 1.2) : 1 - ((a.fase - pc) / (1 - pc)) * 0.75; // sobe até o clímax, desce na resolução
   const lo = 0.24; const x = nCap > 1 ? (cap - 1) / (nCap - 1) : 0;
@@ -106,7 +119,8 @@ export function buscarOrdem(multiset, { central = null, largura = 6, rnd = Math.
   return { melhor: fim[0], alternativas: fim.slice(1, 3), examinados };
 }
 
-export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6, ritmoAntigo = false, forcaRitmo = 3 } = {}) {
+export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6, ritmoAntigo = false, forcaRitmo = 3, faseDoCapitulo = null, pesoFase = 1 } = {}) {
+  const faseDe = (cap) => (faseDoCapitulo ? faseDoCapitulo(cap) : null); // v4.73 · P07-A-02
   const CTL = { ema: null, descanso: null, decisoes: [] }; // v4.63: estado do controlador de ritmo (vai no checkpoint)
   const FABRICAS = { niSemImplicacao: () => () => ({}), niVies: (quer, pad, peso = 3) => (tipo) => {
       const ta = TENSAO_ARCO[tipo] ?? 0.4; let b = -peso * Math.abs(ta - quer);
@@ -136,7 +150,7 @@ export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6, ri
     };
     v.tensao = +Math.min(1, v.tensao).toFixed(3); v.frustracao = +v.frustracao.toFixed(2); v.satisfacao = +v.satisfacao.toFixed(2);
     const padrao = `${capObj.arco || '—'}:${v.frustracao > v.satisfacao ? 'falha' : 'avanço'}`;
-    ritmo.push({ cap: capObj.numero, ...v, alvo: +(ritmoAntigo ? alvoTensaoAntigo : alvoTensao)(capObj.numero, nCap).toFixed(3), arco: capObj.arco || null, padrao });
+    ritmo.push({ cap: capObj.numero, ...v, alvo: +(ritmoAntigo ? alvoTensaoAntigo(capObj.numero, nCap) : alvoTensao(capObj.numero, nCap, faseDe(capObj.numero), pesoFase)).toFixed(3), fase: ritmoAntigo ? null : faseDe(capObj.numero)?.fase ?? null, arco: capObj.arco || null, padrao });
     CTL.ema = CTL.ema == null ? v.tensao : +(0.5 * v.tensao + 0.5 * CTL.ema).toFixed(4); // suavização temporal
     { const x = ritmo[ritmo.length - 1], a = ritmo[ritmo.length - 2], b = ritmo[ritmo.length - 3]; RT.n++; RT.somaT += x.tensao; RT.somaT2 += x.tensao * x.tensao; RT.somaDist += Math.abs(x.tensao - x.alvo); if (a && b && x.padrao === a.padrao && x.padrao === b.padrao) RT.repetidos++; }
     return v;
@@ -147,12 +161,12 @@ export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6, ri
     // v4.63 · seção 65: realimentação. erro = alvo − observado (média móvel exponencial); o pedido corrige parte do erro,
     // dentro de limites; histerese: depois de dois capítulos acima do alvo, descanso até a tensão suavizada voltar para
     // baixo dele (sem oscilar); no começo de arco, a tensão recomeça baixa
-    const alvo = alvoTensao(cap, nCap); const ult = ritmo.slice(-2);
+    const fc = faseDe(cap); const alvo = alvoTensao(cap, nCap, fc, pesoFase); const ult = ritmo.slice(-2);
     const ema = CTL.ema ?? alvo; const erro = alvo - ema;
     if (!CTL.descanso && ult.length === 2 && ult.every((x) => x.tensao > x.alvo + 0.1)) CTL.descanso = cap;
     else if (CTL.descanso && ema < alvo) CTL.descanso = null;
     const quer = Math.max(0.1, Math.min(0.95, CTL.descanso ? Math.min(alvo, 0.3) : alvo + 0.6 * erro /* descanso é descanso, mesmo no clímax do arco */));
-    const pesoVies = forcaRitmo; CTL.decisoes.push({ cap, alvo: +alvo.toFixed(3), ema: +ema.toFixed(3), quer: +quer.toFixed(3), modo: CTL.descanso ? 'descanso' : erro > 0.08 ? 'subir' : erro < -0.08 ? 'baixar' : 'manter', arco: arcoDoCapitulo(cap).indice }); if (CTL.decisoes.length > 60) CTL.decisoes.shift();
+    const pesoVies = forcaRitmo; CTL.decisoes.push({ cap, alvo: +alvo.toFixed(3), ema: +ema.toFixed(3), quer: +quer.toFixed(3), modo: CTL.descanso ? 'descanso' : erro > 0.08 ? 'subir' : erro < -0.08 ? 'baixar' : 'manter', arco: fc ? fc.arco : arcoDoCapitulo(cap).indice, fase: fc?.fase ?? null }); if (CTL.decisoes.length > 60) CTL.decisoes.shift();
     const pad = ult.map((x) => x.padrao);
     return fabricar(FABRICAS, 'niVies', quer, pad, pesoVies); // v4.3: função nomeada (entra no checkpoint)
   }

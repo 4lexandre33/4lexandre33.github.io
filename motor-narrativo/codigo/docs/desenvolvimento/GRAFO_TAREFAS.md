@@ -248,7 +248,7 @@ Gerado de `GRAFO_TAREFAS.json` (417 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P07-F | Preparação e pagamento com memória persistente | P0 | 5 | pendente | P04-B, P07-E, P07-F-01, P07-F-02 | — |
 | P07-G | Temas, motivos e símbolos | P0 | 6 | pendente | P07-A, P07-G-01, P07-G-02 | — |
 | P07-A-01 | arcos de vários tipos e escalas simultâneos | P0 | 3 | concluida | P06-A | tests/narratologia/arcos.test.js › arcos de vários tipos e escalas simultâneos; tests/narratologia/arcos.test.js › o registro de arcos sobrevive à retomada e não muda o texto |
-| P07-A-02 | ciclo de vida por condições (não por capítulo fixo) | P0 | 3 | pendente | P06-A, P07-A-01 | — |
+| P07-A-02 | ciclo de vida por condições (não por capítulo fixo) | P0 | 3 | concluida | P06-A, P07-A-01 | tests/narratologia/arcos.test.js › ciclo de vida por condições (não por capítulo fixo) |
 | P07-A-03 | arcos adormecidos e retomados | P0 | 2 | pendente | P06-A, P07-A-02 | — |
 | P07-B-01 | 28 dimensões medidas por nível narrativo | P0 | 4 | pendente | P07-A | — |
 | P07-B-02 | metas por arco, gênero e cena | P0 | 3 | pendente | P07-A, P07-B-01 | — |
@@ -544,7 +544,7 @@ Gerado de `GRAFO_TAREFAS.json` (417 tarefas). Diagrama completo em `GRAFO_TAREFA
   - aceita quando: arcos pessoal, relacional, investigativo e político ativos ao mesmo tempo; identidade e estado
   - teste: `tests/narratologia/arcos.test.js › arcos de vários tipos e escalas simultâneos`
   - depende de: P06-A
-- **P07-A-02** ciclo de vida por condições (não por capítulo fixo) _(pendente, P0, complexidade 3)_
+- **P07-A-02** ciclo de vida por condições (não por capítulo fixo) _(concluida, P0, complexidade 3)_
   - aceita quando: transição de fase do arco só quando a condição narrativa vale
   - teste: `tests/narratologia/arcos.test.js › ciclo de vida por condições (não por capítulo fixo)`
   - depende de: P06-A, P07-A-01
