@@ -805,3 +805,4 @@ export { RETORICA_PRECONDICOES, expressoesDe, fundamentar } from './retorica.js'
 export { gerarLote } from './lotes.js'; // v4.70 · P02-G-02
 export { criarArcos, tipoDeArco, TIPOS_ARCO, NIVEIS_ARCO, FASES_ARCO, TRANSICOES, TENSAO_FASE } from './arcos-narrativos.js'; // v4.71 · P07-A-01, v4.73 · P07-A-02
 export { criarDimensoes, medirTrecho, DIMENSOES as DIMENSOES_DIRETOR, FONTES_DIMENSAO, METAS_GENERO, METAS_FASE, METAS_TIPO_ARCO, METAS_CENA, metasDoGenero, alvoCapitulo, alvoCena, recomendar } from './dimensoes.js'; // v4.75 · P07-B-01 (DIMENSOES já é a lista da avaliação do texto)
+export { criarLeitorInformacional, prever as preverLeitor, entropia, surpresaDe, EXPECTATIVA_FASE, RESULTADOS } from './leitor-informacional.js'; // v4.79 · P07-D-01

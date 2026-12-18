@@ -208,6 +208,8 @@ export function criarArcos({ nomeDe = (x) => x, limiteAdormecido = 8 } = {}) {
       eventos: L.reduce((o, a) => { for (const [k, v] of Object.entries(a.eventos || {})) o[k] = (o[k] || 0) + v; return o; }, {}), ritmo: Object.entries(RIT.plano).map(([cap, r]) => ({ cap: +cap, ...r })), simultaneidade: { capitulos: CO.capitulos, media: CO.capitulos ? +(CO.somaSimultaneos / CO.capitulos).toFixed(2) : 0, maximo: CO.maxSimultaneos, maxTipos: CO.maxTiposSimultaneos, capitulosComTipo: { ...CO.coocorrencia }, primeiroComPessoalRelacionalInvestigativoPolitico: CO.primeiroComTodos, ultimos: CO.ultimos.map((x) => ({ ...x, tipos: [...x.tipos] })) },
       arcos: L.map(vista) };
   }
+  /** v4.79 · P07-D-01: os arcos ativos agora (objetivo, fase, nível), para o modelo do leitor. */
+  const resumoAtivos = () => [...abertos].map((id) => arcos.get(id)).filter((a) => a.estado === 'ativo').map((a) => ({ objetivo: a.objetivo, fase: a.fase, nivel: a.nivel }));
   /** v4.75 · P07-B-01: o que os arcos fizeram no capítulo `cap` (para as dimensões do diretor). */
   function doCapitulo(cap) {
     const r = { ativos: 0, crise: 0, escalada: 0, reversoes: 0, avancos: 0, parciais: 0, resolvidos: 0, frustrados: 0, climax: 0, movidos: [], niveis: {} };
@@ -223,5 +225,5 @@ export function criarArcos({ nomeDe = (x) => x, limiteAdormecido = 8 } = {}) {
     return r;
   }
 
-  return exporEstado({ observar, exportar, preserva, doCapitulo, faseParaRitmo, seguido: () => { const a = seguido(); return a ? vista(a) : null; }, arco: (idObjetivo) => { const a = arcos.get(idObjetivo); return a ? vista(a) : null; }, ativos: () => [...abertos].map((id) => arcos.get(id)).filter((a) => a.estado === 'ativo').map(vista) }, { arcos, abertos, pos, CO, RIT });
+  return exporEstado({ observar, exportar, preserva, doCapitulo, resumoAtivos, faseParaRitmo, seguido: () => { const a = seguido(); return a ? vista(a) : null; }, arco: (idObjetivo) => { const a = arcos.get(idObjetivo); return a ? vista(a) : null; }, ativos: () => [...abertos].map((id) => arcos.get(id)).filter((a) => a.estado === 'ativo').map(vista) }, { arcos, abertos, pos, CO, RIT });
 }

@@ -1,5 +1,14 @@
 # Progresso
 
+## 2026-12-18 · v4.79.0 · Especificação mestra v6, incremento 79 (o que o leitor espera)
+
+O motor agora imagina o que o leitor espera a cada momento e mede três sensações diferentes:
+- **Surpresa:** quanto o que aconteceu contrariou essa expectativa. Uma derrota feia depois de uma sequência de vitórias surpreende muito; outra vitória, pouco. Uma surpresa sem causa na história conta menos.
+- **Suspense:** quanta incerteza existe sobre se as coisas importantes vão dar certo, e quão perto estão de se decidir.
+- **Curiosidade:** quanto o leitor quer descobrir uma explicação, como quem fez, por quê e onde.
+
+Antes as três eram estimadas por contagens; agora vêm de probabilidades, como pede a especificação. E se comportam como coisas diferentes: quando uma sobe, as outras não sobem junto. O texto do livro não mudou.
+
 ## 2026-12-18 · v4.78.0 · Especificação mestra v6, incremento 78 (respirar depois do clímax)
 
 Depois de um grande momento da história, um bom livro dá ao leitor um respiro: o capítulo seguinte começa com a personagem digerindo o que aconteceu, antes do próximo problema. Agora o motor faz isso. Depois de um clímax, o capítulo seguinte abre com uma cena de reação ou de pausa, e a tensão do começo desse capítulo caiu pela metade. Ele também passou a perceber quando a história fica intensa demais por muito tempo, e alivia. Tentei ainda proibir a repetição do mesmo tipo de capítulo, mas isso afastava a história do que era mais urgente, então essa parte ficou desligada. As notas de qualidade do texto ficaram iguais dentro da margem de erro.

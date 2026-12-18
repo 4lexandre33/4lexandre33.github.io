@@ -2,6 +2,34 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 79 · 2026-12-18 · v4.79.0 · P07-D-01 (suspense, curiosidade e surpresa como medidas separadas)
+
+- **O que foi feito:** `engine/src/leitor-informacional.js`, um modelo do que o leitor espera, com as medidas informacionais da seção 66.
+  - **Previsão:** para cada tentativa de um arco, o leitor espera um resultado (sim, sim mas, não, não e pior) por uma distribuição que junta a fase do arco (`EXPECTATIVA_FASE`: na crise espera-se o pior; no clímax, a vitória fica mais provável) e o que ele já viu acontecer naquele arco (contagens de Dirichlet; a expectativa da fase vale 4 tentativas). Ele prevê com o que sabia ao fim do capítulo anterior.
+  - **Surpresa** = −log₂ P(acontecimento | expectativa), calculada antes de atualizar a crença; para uma revelação, a aposta do leitor no suspeito revelado (os pesos que as pistas narradas deram); para um desmentido, 2 bits. Cada surpresa vem com a plausibilidade causal (com causa 1, sem causa 0,4); a surpresa do trecho é a maior bruta × plausibilidade. O absurdo não é premiado (rejeitá-lo é a P07-D-02).
+  - **Suspense** = 1 − e^(−Σ w·H/2,5), com H a entropia binária (bits) do sucesso de cada arco ativo e w = tamanho do arco (volume 1,5; arco 1; subarco 0,6) × proximidade da resolução (crise e escalada 1; estabelecimento 0,3). Cresce com o que está em jogo e perto de se decidir; um arco cujo desfecho o leitor dá como certo pesa pouco.
+  - **Curiosidade** = 1 − e^(−bits/2), com os bits = entropia das explicações (suspeitos de cada mistério aberto e já apresentado) + metade da entropia das perguntas de CONHECIMENTO (cenas de investigação, segredo, percepção, ou perguntas do tipo descobrir, achar, quem, por que, onde). "Vai conseguir?" é suspense, não curiosidade.
+  - **Entropia das perguntas abertas:** registrada à parte, com todas as perguntas.
+  - **No diretor:** as três dimensões (P07-B-01) passam a vir do modelo (a surpresa da cena, das tentativas da cena). As fórmulas antigas ficam como reserva.
+  - **Saída:** `obra.leitorInformacional`, com cada surpresa (tipo, resultado, fase, p, bits, plausibilidade), a incerteza de cada arco e cada mistério. Janela de 60 capítulos, no checkpoint.
+- **Medido** (24 capítulos):
+  - surpresa média de 2,0 bits por acontecimento (82 numa obra jujutsu);
+  - exemplo: um "não, e pior" num arco em desenvolvimento que só tinha dado certo: P = 0,05, 4,2 bits;
+  - suspense médio de 0,60 a 0,70 (desvio de 0,11 a 0,16); curiosidade de 0,47 a 0,50 (desvio de 0,15 a 0,21); surpresa de 0,62 a 0,67 (desvio de 0,10 a 0,12).
+- **As três são separadas:** em 12 obras, as variações de um capítulo para o outro quase não andam juntas (suspense × curiosidade 0,21; suspense × surpresa 0,16; curiosidade × surpresa −0,01). O nível do suspense e o da curiosidade se correlacionam (0,67) porque os dois sobem enquanto a história se abre nos primeiros capítulos (mais arcos, mistérios apresentados).
+  - Primeira versão descartada: com o suspense como média das entropias, ele ficava quase constante (0,95 ± 0,03). Com a curiosidade usando todas as perguntas, ela andava junto do suspense (0,87).
+- **Grafo:** P07-D-01 concluída (falta a P07-D-02 para fechar a macro). 417 tarefas, 237 concluídas, 62,1% dos requisitos atendidos.
+- **Texto:** inalterado (hash do piloto `3686ada4…`). O controle de ritmo usa a tensão, não estas três. A/B não se aplica.
+- **Teste:** `tests/narratologia/suspense.test.js › suspense, curiosidade e surpresa como medidas separadas`.
+  - Fórmulas de entropia e surpresa; o leitor espera o pior na crise e aprende com o arco; a reviravolta depois de uma sequência de vitórias rende mais bits; sem causa, a plausibilidade cai para 0,4.
+  - Revelar o suspeito em que o leitor não apostava surpreende mais; o suspense cresce com a proximidade, o tamanho e o número de arcos, e cai quando o desfecho parece certo.
+  - A curiosidade é a entropia das explicações, cai com pistas que concentram a suspeita e some com o mistério revelado; a pergunta de resultado entra na entropia das perguntas, mas não na curiosidade; o mistério não mexe no suspense.
+  - Na obra: o diretor usa as três medidas, cada surpresa é −log₂ p, e as variações são independentes.
+- **Limites:**
+  - as expectativas por fase e a força 4 são pontos de partida; um leitor real também usa convenções do gênero e a importância do personagem, que o modelo ainda não vê;
+  - a revelação usa os pesos de suspeitos do diretor, que só existem nos mistérios criados por ele;
+  - a plausibilidade é binária (tem causa ou não); a P07-D-02 vai graduá-la e usá-la para rejeitar o absurdo.
+
 ## Incremento 78 · 2026-12-18 · v4.78.0 · P07-C-02 (memória de saturação e descanso)
 
 - **O que foi feito** (no controlador da P07-C-01):

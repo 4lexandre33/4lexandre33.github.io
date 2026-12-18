@@ -1,11 +1,11 @@
 {
- "gerado": "2026-12-18T19:53:49.031Z",
+ "gerado": "2026-12-18T20:35:37.385Z",
  "totais": {
-  "modulos": 108,
-  "linhas": 23339,
-  "kb": 2043,
-  "obraKB": 264.8,
-  "naGeracao": 60,
+  "modulos": 109,
+  "linhas": 23455,
+  "kb": 2054,
+  "obraKB": 265.6,
+  "naGeracao": 61,
   "foraDaGeracao": [
    "analiseobra.js",
    "armazenamento.js",
@@ -147,8 +147,8 @@
    "exposto": true
   },
   "arcos-narrativos.js": {
-   "linhas": 228,
-   "kb": 21.8,
+   "linhas": 230,
+   "kb": 22.1,
    "exportacoes": 7,
    "imports": [
     "serializacao.js"
@@ -664,8 +664,8 @@
    "exposto": true
   },
   "dimensoes.js": {
-   "linhas": 233,
-   "kb": 24.6,
+   "linhas": 234,
+   "kb": 25.1,
    "exportacoes": 12,
    "imports": [
     "serializacao.js"
@@ -973,8 +973,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 808,
-   "kb": 46.4,
+   "linhas": 809,
+   "kb": 46.6,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1093,7 +1093,8 @@
     "retorica.js",
     "lotes.js",
     "arcos-narrativos.js",
-    "dimensoes.js"
+    "dimensoes.js",
+    "leitor-informacional.js"
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
@@ -1141,6 +1142,22 @@
    "responsabilidade": "Motor narrativo — v4.40 · P06-B: intenção do autor × intenção do personagem (princípios do IPOCL, Riedl & Young).",
    "mencoesTeste": 0,
    "naGeracao": false,
+   "exposto": true
+  },
+  "leitor-informacional.js": {
+   "linhas": 107,
+   "kb": 9.4,
+   "exportacoes": 6,
+   "imports": [
+    "serializacao.js"
+   ],
+   "importadoPor": [
+    "index.js",
+    "obra.js"
+   ],
+   "responsabilidade": "O que o leitor espera de uma tentativa em cada fase do arco (antes de ver o que acontece nele).",
+   "mencoesTeste": 0,
+   "naGeracao": true,
    "exposto": true
   },
   "leitorseres.js": {
@@ -1451,8 +1468,8 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 1888,
-   "kb": 264.8,
+   "linhas": 1893,
+   "kb": 265.6,
    "exportacoes": 6,
    "imports": [
     "escritor.js",
@@ -1506,6 +1523,7 @@
     "saga.js",
     "arcos-narrativos.js",
     "dimensoes.js",
+    "leitor-informacional.js",
     "catalogos/index.js"
    ],
    "importadoPor": [
@@ -1954,6 +1972,7 @@
     "enredo.js",
     "focalizacao.js",
     "index.js",
+    "leitor-informacional.js",
     "memoria.js",
     "metas.js",
     "motivos.js",

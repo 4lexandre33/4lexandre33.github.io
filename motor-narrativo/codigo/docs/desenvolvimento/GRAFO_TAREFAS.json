@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-18T19:58:34.762Z",
+ "gerado": "2026-12-18T20:41:22.317Z",
  "estados": [
   "pendente",
   "pronta",
@@ -14097,8 +14097,14 @@
    "estimativaComplexidade": 2
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/narratologia/suspense.test.js › suspense, curiosidade e surpresa como medidas separadas",
+     "data": "2026-12-18"
+    }
+   ],
    "id": "P07-D-01",
    "fase": "P07",
    "titulo": "suspense, curiosidade e surpresa como medidas separadas",

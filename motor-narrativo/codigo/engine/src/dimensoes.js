@@ -20,10 +20,10 @@ export const FONTES_DIMENSAO = {
   tensao: 'tentativas contrariadas (não, não e pior, sim mas), ferimentos, interferências hostis, apostas e quebras de confiança narradas',
   pressao: 'arcos em crise ou escalada, prazos a dois capítulos ou menos, escaladas e apostas narradas',
   risco: 'apostas, ferimentos, "não, e pior", e tentativas de arcos em crise',
-  suspense: 'perguntas abertas que pertencem a arcos ativos (peso pelo tamanho do arco), resultados ambíguos (sim, mas) e mistérios com pista narrada',
-  curiosidade: 'perguntas abertas no trecho, pistas narradas e descobertas parciais',
+  suspense: 'modelo do leitor: entropia (bits) do sucesso de cada arco ativo, pesada pelo tamanho do arco e pela proximidade da resolução (sem o modelo: perguntas abertas de arcos ativos, resultados ambíguos e mistérios com pista)',
+  curiosidade: 'modelo do leitor: entropia das explicações (suspeitos dos mistérios abertos) e das perguntas abertas (sem o modelo: perguntas abertas, pistas e descobertas parciais)',
   misterio: 'mistérios ainda sem revelação, pistas do trecho e saberes ocultos',
-  surpresa: 'reversões de arco, desmentidos, revelações e resultados contra a tendência do próprio objetivo; vale inteiro só se tem causa',
+  surpresa: 'modelo do leitor: a maior surpresa do trecho, −log2 P(acontecimento | o que o leitor esperava), vezes a plausibilidade causal (sem causa vale 0,4)',
   emocao: 'intensidade (|valência|) das emoções narradas, ferimentos e curas, e o tamanho das mudanças de relação',
   conflitoInterno: 'escolhas com alternativa descartada, dilemas e emoções contidas (sentir uma coisa e mostrar outra)',
   acao: 'transformações físicas do mundo narradas (mover, pegar, largar, ferir, curar, mudar estado, técnicas) por mil palavras',
@@ -136,13 +136,14 @@ export function medirTrecho({ frases = [], eventos = [], palavras = 0 }, ctx = {
     + sum(rel.filter((e) => (e.papeis?.delta ?? 0) < 0), (e) => 0.15 * Math.abs(e.papeis.delta) * w(e)) + 0.3 * ops(/^N4\.(confronto|obstaculo|sabotagem)|^N2\.ameaca/).length, 3);
   v.pressao = sat((arcos.crise || 0) + 0.5 * (arcos.escalada || 0) + 0.8 * (ctx.prazosProximos || 0) + 0.3 * ops(/^N2\.escalacao/).length + sum(apo, (e) => 0.5 * w(e)), 1.8);
   v.risco = sat(sum(apo, (e) => 0.8 * w(e)) + sum(fer, w) + sum(res.filter((e) => e.papeis?.resultado === 'naoEPior'), (e) => 0.8 * w(e)) + 0.5 * (arcos.crise || 0) * (res.length ? 1 : 0), 1.8);
-  v.suspense = sat((q.abertasPeso || 0) + 0.5 * res.filter((e) => e.papeis?.resultado === 'simMas').length + 0.7 * (ctx.misteriosComPista || 0), 4);
-  v.curiosidade = sat(0.6 * (q.abertas || 0) + (ctx.pistas || 0) + 0.5 * ops(/^N5\.pista/).length + 0.3 * (ctx.apresentados || 0), 2);
+  const INF = ctx.informacao; // v4.79 · P07-D-01: com o modelo do leitor, suspense, curiosidade e surpresa vêm em bits
+  v.suspense = INF ? INF.suspense : sat((q.abertasPeso || 0) + 0.5 * res.filter((e) => e.papeis?.resultado === 'simMas').length + 0.7 * (ctx.misteriosComPista || 0), 4);
+  v.curiosidade = INF ? INF.curiosidade : sat(0.6 * (q.abertas || 0) + (ctx.pistas || 0) + 0.5 * ops(/^N5\.pista/).length + 0.3 * (ctx.apresentados || 0), 2);
   v.misterio = sat(0.7 * (ctx.misteriosAbertos || 0) + (ctx.pistas || 0) + 0.3 * de('saber').filter((e) => e.observavel === 'oculto').length, 2);
   { // surpresa: só é fundamentada se o evento tem causa (o texto preparou); sem causa vale 0,4
     const fund = (e) => (e && e.causas && e.causas.length ? 1 : 0.4);
     const contra = res.filter((e) => { const ult = ctx.ultimoResultado?.(e.papeis?.objetivo); const bom = /^sim/.test(e.papeis?.resultado || ''); return ult != null && ult !== bom; });
-    v.surpresa = sat((arcos.reversoes || 0) + sum(de('desmentir'), fund) + 1.5 * (ctx.revelados || 0) + sum(contra, (e) => 0.6 * fund(e) * w(e)), 1.5);
+    v.surpresa = INF ? (ctx.cenaInfo != null ? +(1 - Math.exp(-ctx.cenaInfo / 2.5)).toFixed(3) : INF.surpresa) : sat((arcos.reversoes || 0) + sum(de('desmentir'), fund) + 1.5 * (ctx.revelados || 0) + sum(contra, (e) => 0.6 * fund(e) * w(e)), 1.5);
   }
   v.emocao = sat((sum(emo, (f) => Math.abs(f.valencia)) + sum([...fer, ...cur], (e) => 0.5 * w(e)) + sum(rel, (e) => 0.2 * Math.abs(e.papeis?.delta ?? 0) * w(e))) / W, 3);
   v.conflitoInterno = sat(sum(de('escolher').filter((e) => e.papeis?.descartada), (e) => 0.4 * w(e)) + ops(/^N4\.dilema/).length + 0.5 * F.filter((f) => f.modo === 'regulada').length, 2);
@@ -194,7 +195,7 @@ export function criarDimensoes({ janela = 60, maxArcos = 60, genero = 'drama', m
     const cenas = []; let assin = MEM.assinaturas.slice(-3), intens = MEM.intensos.slice(-2);
     for (const i of idx) {
       const fs = frases.filter((f) => f.idxCena === i); const es = eventos.filter((e) => e.instante?.cena === i);
-      const d = medirTrecho({ frases: fs, eventos: es }, { ...ctx, ultimoResultado, assinaturasAnteriores: assin, intensosAnteriores: intens, arcos: { ...(ctx.arcos || {}), reversoes: 0, avancos: 0, parciais: 0, resolvidos: 0, frustrados: 0, climax: 0 }, questoes: { ...(ctx.questoes || {}), respondidas: 0, perdidas: 0, abertas: 0 }, pistas: 0, revelados: 0, reveladosConsistentes: 0, pagas: 0, preparadas: 0 });
+      const d = medirTrecho({ frases: fs, eventos: es }, { ...ctx, cenaInfo: ctx.surpresaCena ? ctx.surpresaCena(i) : null, ultimoResultado, assinaturasAnteriores: assin, intensosAnteriores: intens, arcos: { ...(ctx.arcos || {}), reversoes: 0, avancos: 0, parciais: 0, resolvidos: 0, frustrados: 0, climax: 0 }, questoes: { ...(ctx.questoes || {}), respondidas: 0, perdidas: 0, abertas: 0 }, pistas: 0, revelados: 0, reveladosConsistentes: 0, pagas: 0, preparadas: 0 });
       assin = [...assin.slice(-2), d.__assinatura]; intens = [...intens.slice(-1), d.__intenso]; delete d.__assinatura; delete d.__intenso; cenas.push(d);
       d.__tipo = cenasPlano[i] ?? fs.find((f) => typeof f.cena === 'string')?.cena ?? 'outra'; // cena fora do plano (o fecho da obra): o tipo que as frases dizem
     }

@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.79 · Suspense, curiosidade e surpresa pelo modelo do leitor (especificação mestra v6, incremento 79)
+
+- `obra.leitorInformacional`: o leitor prevê cada resultado pela fase do arco e pelo que já viu; surpresa = −log₂ P (com plausibilidade causal), suspense = entropia do sucesso do que está em jogo, curiosidade = entropia das explicações e das perguntas de conhecimento. As três dimensões do diretor vêm daí; texto inalterado.
+
 ## v4.78 · Descompressão depois do clímax e memória de saturação (especificação mestra v6, incremento 78)
 
 - Depois de um clímax, o capítulo seguinte abre pela sequela (reação: cena interior ou de pausa) e pede tensão baixa; tensão, ação e emoção acumulam saturação, que alivia o pedido. A/B (24 capítulos, 48 obras): abertura pós-clímax com metade da tensão (t −6,2), texto sem diferença significativa.

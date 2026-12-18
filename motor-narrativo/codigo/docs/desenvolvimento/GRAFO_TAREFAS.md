@@ -254,7 +254,7 @@ Gerado de `GRAFO_TAREFAS.json` (417 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P07-B-02 | metas por arco, gênero e cena | P0 | 3 | concluida | P07-A, P07-B-01 | tests/narratologia/diretor.test.js › metas por arco, gênero e cena |
 | P07-C-01 | controle por erro (alvo − observado) com suavização e histerese | P0 | 4 | concluida | P07-B, P01-BUG-033 | tests/narratologia/ritmo.test.js › controle por erro (alvo − observado) com suavização e histerese |
 | P07-C-02 | memória de saturação e descanso | P0 | 2 | concluida | P07-B, P07-C-01 | tests/narratologia/ritmo.test.js › memória de saturação e descanso |
-| P07-D-01 | suspense, curiosidade e surpresa como medidas separadas | P0 | 3 | pendente | P04-E, P07-B | — |
+| P07-D-01 | suspense, curiosidade e surpresa como medidas separadas | P0 | 3 | concluida | P04-E, P07-B | tests/narratologia/suspense.test.js › suspense, curiosidade e surpresa como medidas separadas |
 | P07-D-02 | improbabilidade sem plausibilidade não é recompensada | P0 | 2 | pendente | P04-E, P07-B, P07-D-01 | — |
 | P07-E-01 | perguntas narrativas com todos os campos da seção 67 | P0 | 3 | pendente | P06-C, P07-A | — |
 | P07-E-02 | mistério com verdade oculta, pistas e falsas pistas justificáveis | P0 | 3 | pendente | P06-C, P07-A, P07-E-01 | — |
@@ -540,7 +540,7 @@ Gerado de `GRAFO_TAREFAS.json` (417 tarefas). Diagrama completo em `GRAFO_TAREFA
 
 ## P07-D · Suspense, curiosidade e surpresa informacionais
 
-- **P07-D-01** suspense, curiosidade e surpresa como medidas separadas _(pendente, P0, complexidade 3)_
+- **P07-D-01** suspense, curiosidade e surpresa como medidas separadas _(concluida, P0, complexidade 3)_
   - aceita quando: surpresa = −log2 P(e|contexto) do modelo do leitor; entropia das perguntas abertas
   - teste: `tests/narratologia/suspense.test.js › suspense, curiosidade e surpresa como medidas separadas`
   - depende de: P04-E, P07-B
