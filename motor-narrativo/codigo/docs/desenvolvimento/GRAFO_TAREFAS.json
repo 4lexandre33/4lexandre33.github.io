@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-18T00:54:31.328Z",
+ "gerado": "2026-12-18T02:04:36.345Z",
  "estados": [
   "pendente",
   "pronta",
@@ -4168,7 +4168,7 @@
    "estimativaComplexidade": 2
   },
   {
-   "estado": "implementada",
+   "estado": "concluida",
    "evidencias": [
     {
      "tipo": "teste",
@@ -4205,7 +4205,8 @@
    ],
    "notas": [
     "v4.46: BUG-024, P13-A-01 e P13-A-02 concluídas — universo sem o piloto (enredo genérico, elenco livre) e núcleo sem os nomes canônicos do piloto.",
-    "2026-12-17 (v4.71): reaberta. O registro de arcos mostrou objetivos com texto do piloto no universo ilhas-de-sal (herdeiro dos Gojo, dominar o Infinito, ancião Kiyoshi). Volta a concluída quando o BUG-037 for corrigido."
+    "2026-12-17 (v4.71): reaberta. O registro de arcos mostrou objetivos com texto do piloto no universo ilhas-de-sal (herdeiro dos Gojo, dominar o Infinito, ancião Kiyoshi). Volta a concluída quando o BUG-037 for corrigido.",
+    "2026-12-17 (v4.72): BUG-037 corrigido; a saída estruturada e as consultas de outros universos saem com o vocabulário do universo. Volta a concluída."
    ],
    "prioridade": "P1",
    "invariantes": [],
@@ -7582,8 +7583,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4.test.js › BUG-037",
+     "data": "2026-12-18"
+    }
+   ],
    "id": "P01-BUG-037",
    "fase": "P01",
    "titulo": "Corrigir BUG-037: Texto de objetivos do piloto em outros universos",

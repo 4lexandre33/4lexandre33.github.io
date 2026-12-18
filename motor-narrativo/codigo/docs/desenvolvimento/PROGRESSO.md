@@ -2,6 +2,28 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 72 · 2026-12-17 · v4.72.0 · BUG-037 corrigido (texto do piloto nos dados de outros universos)
+
+- **Medição antes da correção** (ilhas-de-sal, 12 capítulos): o texto dos capítulos já saía limpo, com 0 termos do piloto. Mas 60 campos da saída estruturada traziam termos do piloto:
+  - objetivos e registro de objetivos, arcos;
+  - memória (resumos, camadas, desfechos), fichas e memórias dos personagens, crenças e saberes;
+  - metas, mistérios (pistas e revelações), afeto (cadeias e motivos), inspetor, registro.
+  - Exemplos: "matar o herdeiro dos Gojo", "dominar o Infinito", "o mandante era o ancião Kiyoshi", "proposta do Geto", "energia amaldiçoada".
+- **Causa:** um universo que reaproveita o enredo do piloto troca os termos só no texto final (`VOC.adaptar` em cada frase). Os dados que a obra devolve eram montados direto do estado interno, que usa os termos do piloto.
+- **Correção:** `adaptarDados(dados, adaptar)` em `pacotes.js` devolve uma **cópia** dos dados com cada texto passado pelo vocabulário do universo:
+  - objetos compartilhados continuam compartilhados na cópia;
+  - Map e Set também são copiados;
+  - listas `termos` (termos de busca em minúsculas) tratam o nome próprio ("infinito" → "calmaria").
+  
+  A obra aplica a cópia a todos os campos da saída, menos os capítulos (já adaptados), e às consultas da obra pronta (`perguntar`, `resumir`, `consolidar`, `inspecionar`, `rastroDoCapitulo`). O estado vivo não muda. No piloto não há vocabulário, então nada é copiado.
+- **Resultado:** 0 termos do piloto na saída e nas consultas. Restam só as chaves internas em camelCase (`domInfinito`), que são identificadores e não casam com o vocabulário, e o nome da semente de calibração do avaliador (`gojo`).
+- **Teste:** `tests/adversariais/defeitos-v4.test.js › BUG-037` deixou de ser `it.fails`. Varre a obra inteira e as cinco consultas, e confere que o piloto continua com os seus termos.
+- **Texto:** inalterado. Hash do piloto `3686ada4…`; texto de 15 capítulos do ilhas-de-sal idêntico ao da v4.71 (`868bbb59…`). A/B não se aplica.
+- **P13-A** ("Eliminar dependência do piloto") volta a concluída. Grafo: 417 tarefas, 59,2% dos requisitos atendidos.
+- **Limite:**
+  - num universo com vocabulário, a saída é copiada uma vez no fim da obra, o que custa memória proporcional ao tamanho dos dados exportados;
+  - o enredo continua sendo o do piloto com outros nomes: é uma tradução de termos, não uma história própria do universo. Histórias próprias saem do enredo genérico e, mais adiante, da P18-J (do JSON ao livro).
+
 ## Incremento 71 · 2026-12-17 · v4.71.0 · P07-A-01 (arcos de vários tipos e escalas simultâneos)
 
 - **O que foi feito:** registro de arcos narrativos (`engine/src/arcos-narrativos.js`), ligado ao caminho principal de geração. Ao fim de cada capítulo, ele lê os objetivos médios e longos (de qualquer dono) e mantém um arco para cada um:

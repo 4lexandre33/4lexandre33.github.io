@@ -41,7 +41,15 @@ describe('inventário, identidade e percepção (P01-C, P01-D, P01-F)', () => {
   it('BUG-021 presença não é percepção: testemunha não lê pensamento; morto não testemunha', () => { const N = novo(); N.emitir('saber', { agente: 'A', fato: 'segredo' }, { testemunhas: ['B'] }); expect(N.estado.saber.segredo).not.toContain(N.pers('B')); N.emitir('morrer', { paciente: 'C' }); N.emitir('resolver_cena', { agente: 'A', fato: 'a luta', resultado: 'sim' }, { testemunhas: ['B', 'C'] }); expect(N.estado.saber['a luta']).toContain(N.pers('B')); expect(N.estado.saber['a luta']).not.toContain(N.pers('C')); });
   it('identidade na geração vem da instância do mundo (não de lugar + nome)', () => { const o = M.escreverObra({ capitulos: 1, semente: 'id42', palavras: 1000 }); const ents = [...Array(o.nucleoAPI.exportar().entidades)].map((_, i) => o.nucleoAPI.entidadePorId('ent_' + String(i + 1).padStart(5, '0'))).filter(Boolean); expect(ents.filter((e) => e.classe === 'objeto').every((e) => !e.chave.startsWith('obj:'))).toBe(true); }, 60000);
   it('candidato recusado não deixa marca em nenhum subsistema auditado', () => { const o = M.escreverObra({ capitulos: 1, semente: 'tx42', palavras: 2000, auditarTransacoes: true }); const v = o.observabilidade.vazamentos; expect(v.tentativas).toBeGreaterThan(100); for (const k of ['prosa', 'personagens', 'enredo', 'afeto', 'agentes', 'nucleoEventos', 'nucleoEntidades', 'dialogo', 'mundo']) expect(v[k] || 0, k).toBe(0); }, 120000);
-  // aberto (v4.71): o enredo do caminho principal ainda escreve objetivos com nomes e termos do piloto em outro universo
-  it.fails('BUG-037 objetivos de outro universo não trazem texto do piloto', () => { const o = M.escreverObra({ capitulos: 2, semente: 'bug37', universo: 'ilhas-de-sal', palavras: 800, leve: true });
-    const txt = o.arcosNarrativos.arcos.map((a) => a.titulo).join(' | '); expect(txt.length).toBeGreaterThan(0); expect(txt).not.toMatch(/Gojo|Infinito|Kiyoshi|Yaga|maldiç/); }, 120000);
+  // v4.72 · BUG-037: fora do piloto, nenhum dado da obra (objetivos, arcos, memória, fichas, crenças, registro,
+  // mistérios, consultas) sai com termo do piloto; só as chaves internas (identificadores em camelCase) ficam
+  it('BUG-037 objetivos de outro universo não trazem texto do piloto', () => { const o = M.escreverObra({ capitulos: 12, semente: 'bug37', universo: 'ilhas-de-sal', palavras: 800, leve: true });
+    const RX = /Gojo|Satoru|Infinito|Kiyoshi|Yaga|Shoko|Megumi|Geto|Toji|maldiç|amaldiçoad|feiticeir|jujutsu/i; const achados = []; const visto = new WeakSet();
+    const ir = (v, cam) => { if (typeof v === 'string') { if (RX.test(v)) achados.push(cam + ': ' + v.slice(0, 80)); return; } if (!v || typeof v !== 'object' || visto.has(v)) return; visto.add(v);
+      if (v instanceof Map || v instanceof Set) { for (const x of v) ir(x, cam); return; } for (const k of Object.keys(v)) if (k !== 'chave' && k !== 'versaoCalibracao') ir(v[k], cam + '.' + k); }; // chaves internas e o nome das sementes de calibração são identificadores
+    ir(o, 'obra'); ir(o.consolidar(), 'consolidar'); ir(o.resumir(3), 'resumir'); ir(o.inspecionar(12), 'inspecionar'); ir(o.rastroDoCapitulo(5), 'rastro');
+    expect(o.arcosNarrativos.arcos.map((a) => a.titulo)).toContain('cumprir o contrato e matar o herdeiro dos Valadares');
+    expect(achados).toEqual([]);
+    // o piloto não passa por adaptação: a saída continua com os seus termos
+    const p = M.escreverObra({ capitulos: 2, semente: 'bug37', palavras: 800, leve: true }); expect(p.arcosNarrativos.arcos.map((a) => a.titulo).join(' ')).toMatch(/Gojo/); }, 300000);
 });

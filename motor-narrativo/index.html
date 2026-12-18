@@ -3715,7 +3715,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.71.0";
+  var VERSAO = "4.72.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -20840,6 +20840,55 @@ N11.extincao 0.5: sumir desaparecer
     }
     return { adaptar, ativo: true, trocas: () => n, termos: ordem.map((x) => x.de) };
   }
+  function adaptarDados(dados, adaptar) {
+    if (typeof adaptar !== "function") return dados;
+    const visto = /* @__PURE__ */ new Map();
+    const termo = (t2) => {
+      if (typeof t2 !== "string" || !/^\p{Ll}+$/u.test(t2)) return adaptar(t2);
+      const c = t2[0].toUpperCase() + t2.slice(1);
+      const a = adaptar(c);
+      return a !== c ? a.toLowerCase() : adaptar(t2);
+    };
+    const termos2 = (l) => {
+      const r = l.map(termo);
+      visto.set(l, r);
+      return r;
+    };
+    const ir = (v) => {
+      if (typeof v === "string") return adaptar(v);
+      if (v == null || typeof v !== "object") return v;
+      if (visto.has(v)) return visto.get(v);
+      if (Array.isArray(v)) {
+        const r2 = new Array(v.length);
+        visto.set(v, r2);
+        for (let i = 0; i < v.length; i++) r2[i] = ir(v[i]);
+        return r2;
+      }
+      if (v instanceof Map) {
+        const r2 = /* @__PURE__ */ new Map();
+        visto.set(v, r2);
+        for (const [k, x] of v) r2.set(ir(k), ir(x));
+        return r2;
+      }
+      if (v instanceof Set) {
+        const r2 = /* @__PURE__ */ new Set();
+        visto.set(v, r2);
+        for (const x of v) r2.add(ir(x));
+        return r2;
+      }
+      const pr = Object.getPrototypeOf(v);
+      if (pr !== Object.prototype && pr !== null) return v;
+      const r = {};
+      visto.set(v, r);
+      for (const k of Object.keys(v)) {
+        const d = Object.getOwnPropertyDescriptor(v, k);
+        const x = "value" in d ? d.value : v[k];
+        r[k] = k === "termos" && Array.isArray(x) && !visto.has(x) ? termos2(x) : ir(x);
+      }
+      return r;
+    };
+    return ir(dados);
+  }
   function termosDoUniverso(U) {
     const s = /* @__PURE__ */ new Set();
     for (const p of U.elenco || []) {
@@ -23945,7 +23994,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.71.0";
+  var VERSAO_CHECKPOINT = "4.72.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v) => verboDoMundo(v.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v) => !verboDoMundo(v.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -27454,8 +27503,13 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       delete x.frioCap;
     }
     const saida = { universo: U.nome, universoId: U.id, versaoPacote: U.versao, multiverso, canone, aprendizado, criatividade, observabilidade, nucleo, memoria, agentes, narrativa, arcosNarrativos: ARC.exportar(), linguagem, critica, rede, metas, capitulos, registro, estado: estado2, objetivos, afeto, mundo: mundo2, narrador, arco, continuidade, personagens: aliases, palavras: capitulos.reduce((s, c) => s + c.palavras, 0) };
+    const VD = VOC2.ativo ? (x) => adaptarDados(x, VOC2.adaptar) : (x) => x;
+    if (VOC2.ativo) {
+      for (const k of Object.keys(saida)) if (k !== "capitulos") saida[k] = VD(saida[k]);
+    }
+    const comVoc = (f) => VOC2.ativo ? (...a) => VD(f(...a)) : f;
     Object.defineProperty(saida, "nucleoAPI", { value: NUC, enumerable: false });
-    Object.defineProperty(saida, "perguntar", { value: (id) => GC.perguntas(id, { cascata: CAS }), enumerable: false });
+    Object.defineProperty(saida, "perguntar", { value: comVoc((id) => GC.perguntas(id, { cascata: CAS })), enumerable: false });
     Object.defineProperty(saida, "grafoCausal", { value: GC, enumerable: false });
     Object.defineProperty(saida, "memoriaAPI", { value: MEM, enumerable: false });
     Object.defineProperty(saida, "agentesAPI", { value: AG2, enumerable: false });
@@ -27474,8 +27528,8 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       return ARM.get("capitulos", pad(n));
     }, enumerable: false });
     Object.defineProperty(saida, "viajante", { value: () => exportarViajante({ P: P4, AG: AG2, E: E2, NUC, U, capitulos, registro: [...REGISTRO_VIAJANTE, ...registro] }), enumerable: false });
-    Object.defineProperty(saida, "resumir", { value: (n) => resumirCapitulo(NUC, n), enumerable: false });
-    Object.defineProperty(saida, "consolidar", { value: () => {
+    Object.defineProperty(saida, "resumir", { value: comVoc((n) => resumirCapitulo(NUC, n)), enumerable: false });
+    Object.defineProperty(saida, "consolidar", { value: comVoc(() => {
       const caps = capitulos.map((x, i) => resumirCapitulo(NUC, i + 1));
       const lv = SG.resumo()?.livros || [];
       const livros = lv.length ? [{ n: 1, titulo: "piloto", inicio: 1, fim: lv[0].inicio - 1 }, ...lv] : null;
@@ -27483,9 +27537,9 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         const r = RASTRO.get(n) || (FRIO ? FRIO.ler("rastro", String(n)) : null);
         return r?.arco ?? null;
       }, livros }) };
-    }, enumerable: false });
-    Object.defineProperty(saida, "inspecionar", { value: (n) => OBS.inspetor.find((x) => x.cap === n) || (FRIO ? FRIO.ler("inspetor", String(n)) ?? null : null), enumerable: false });
-    Object.defineProperty(saida, "rastroDoCapitulo", { value: (n) => RASTRO.get(n) || (FRIO ? FRIO.ler("rastro", String(n)) ?? null : null), enumerable: false });
+    }), enumerable: false });
+    Object.defineProperty(saida, "inspecionar", { value: comVoc((n) => OBS.inspetor.find((x) => x.cap === n) || (FRIO ? FRIO.ler("inspetor", String(n)) ?? null : null)), enumerable: false });
+    Object.defineProperty(saida, "rastroDoCapitulo", { value: comVoc((n) => RASTRO.get(n) || (FRIO ? FRIO.ler("rastro", String(n)) ?? null : null)), enumerable: false });
     Object.defineProperty(saida, "narrativaAPI", { value: { NI, GC, CAS }, enumerable: false });
     return saida;
   }

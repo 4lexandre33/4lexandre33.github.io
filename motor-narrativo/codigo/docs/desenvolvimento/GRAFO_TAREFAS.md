@@ -60,7 +60,7 @@ Gerado de `GRAFO_TAREFAS.json` (417 tarefas). Diagrama completo em `GRAFO_TAREFA
 | P01-BUG-034 | Corrigir BUG-034: Avaliadores superficiais e mal calibrados | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-034 avaliação com humanos na calibração |
 | P01-BUG-035 | Corrigir BUG-035: Gramática composicional com cobertura parcial | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-035 maioria das ações sai da gramática composicional |
 | P01-BUG-036 | Corrigir BUG-036: Evento criado depois da frase | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-036 maioria das frases nasce de um evento; tests/integracao/evento-antes-da-frase.test.js › o evento da cena é anterior às frases que o realizam (a cena foi planejada antes de ser escrita); tests/integracao/evento-antes-da-frase.test.js › quase toda frase aponta um evento do núcleo que existe |
-| P01-BUG-037 | Corrigir BUG-037: Texto de objetivos do piloto em outros universos | P0 | 3 | pendente | P00-D | — |
+| P01-BUG-037 | Corrigir BUG-037: Texto de objetivos do piloto em outros universos | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-037 |
 | P01-BUG-031-01 | entidades do núcleo de coisas fora de cena vão para o frio | P0 | 3 | concluida | P00-D | tests/escala/memoria-por-capitulo.test.js › entidades do núcleo de coisas fora de cena vão para o frio; tests/escala/memoria-por-capitulo.test.js › BUG-031-01: entidades + porInstancia do núcleo crescem menos de 0,3 KB/cap e a entidade arquivada continua achável pelo id; tests/escala/memoria-por-capitulo.test.js › BUG-031-01: com frio, o objetivo encerrado sai da RAM do núcleo e continua achável pelo id |
 | P01-BUG-031-02 | relações temporais fechadas saem da RAM | P0 | 3 | concluida | P00-D | tests/escala/memoria-por-capitulo.test.js › relações temporais fechadas saem da RAM |
 | P01-BUG-031-03 | contagem de uso de moldes com janela e decaimento calibrado | P0 | 4 | concluida | P00-D | tests/escala/memoria-por-capitulo.test.js › contagem de uso de moldes com janela e decaimento calibrado; tests/escala/memoria-por-capitulo.test.js › BUG-031-03: contagem de uso de moldes limitada (gerações de 50 capítulos): não cresce entre 150 e 300; tests/escala/memoria-por-capitulo.test.js › checkpoint no capítulo 120 retoma idêntico |
@@ -365,7 +365,7 @@ Gerado de `GRAFO_TAREFAS.json` (417 tarefas). Diagrama completo em `GRAFO_TAREFA
 
 | ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
 |---|---|---|---|---|---|---|
-| P13-A | Eliminar dependência do piloto | P1 | 13 | implementada | P03-G, P06-A, P01-BUG-024, P01-BUG-037, P13-A-01, P13-A-02 | tests/integracao/sem-piloto.test.js › enredo genérico sem nomes do piloto no núcleo |
+| P13-A | Eliminar dependência do piloto | P1 | 13 | concluida | P03-G, P06-A, P01-BUG-024, P01-BUG-037, P13-A-01, P13-A-02 | tests/integracao/sem-piloto.test.js › enredo genérico sem nomes do piloto no núcleo |
 | P13-B | Pacotes independentes e composição | P1 | 3 | pendente | P13-A, P13-B-01 | — |
 | P13-C | Importação de premissas | P1 | 6 | pendente | P13-B, P13-C-01, P13-C-02 | — |
 | P13-D | Multiverso completo (inventário e objetivos influenciam) | P1 | 8 | pendente | P04-A, P13-B, P01-BUG-022, P13-D-01, P13-D-02 | — |
@@ -833,17 +833,6 @@ Gerado de `GRAFO_TAREFAS.json` (417 tarefas). Diagrama completo em `GRAFO_TAREFA
   - aceita quando: NaN, infinito e negativos tratados; inválido com probabilidade 0
   - teste: `tests/integracao/exploracao.test.js › softmax estável com temperatura e invalidez zerada`
   - depende de: P12-B
-
-## P13-A · Eliminar dependência do piloto
-
-- **P13-A-01** elenco livre (sem papéis G/M/B/A obrigatórios) _(concluida, P1, complexidade 5)_
-  - aceita quando: universo com duas protagonistas e sem mentor gera obra válida
-  - teste: `tests/integracao/sem-piloto.test.js › elenco livre (sem papéis G/M/B/A obrigatórios)`
-  - depende de: P03-G, P06-A, P01-BUG-024
-- **P13-A-02** enredo genérico sem nomes do piloto no núcleo _(concluida, P1, complexidade 4)_
-  - aceita quando: grep sem "jujutsu"/"Gojo" em enredo.js e obra.js
-  - teste: `tests/integracao/sem-piloto.test.js › enredo genérico sem nomes do piloto no núcleo`
-  - depende de: P03-G, P06-A, P13-A-01
 
 ## P13-B · Pacotes independentes e composição
 

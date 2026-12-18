@@ -154,6 +154,35 @@ export function criarVocabulario(U) {
   return { adaptar, ativo: true, trocas: () => n, termos: ordem.map((x) => x.de) };
 }
 
+/**
+ * v4.72 · BUG-037: devolve uma CÓPIA de dados estruturados (objetos simples e listas) com cada texto passado pelo
+ * vocabulário do universo. O estado vivo não muda (o enredo do piloto continua usando os seus termos por dentro).
+ * Objetos compartilhados continuam compartilhados na cópia; Map, Set e instâncias de classe viram cópias adaptadas
+ * (Map e Set) ou ficam como estão (outras classes). Identificadores em camelCase ("domInfinito") não casam com o
+ * vocabulário, que exige fronteira de palavra, e por isso não mudam.
+ */
+export function adaptarDados(dados, adaptar) {
+  if (typeof adaptar !== 'function') return dados;
+  const visto = new Map();
+  // listas de termos de busca vêm em minúsculas: um termo que é nome próprio do piloto ("infinito") troca pelo do universo
+  const termo = (t) => { if (typeof t !== 'string' || !/^\p{Ll}+$/u.test(t)) return adaptar(t); const c = t[0].toUpperCase() + t.slice(1); const a = adaptar(c); return a !== c ? a.toLowerCase() : adaptar(t); };
+  const termos = (l) => { const r = l.map(termo); visto.set(l, r); return r; };
+  const ir = (v) => {
+    if (typeof v === 'string') return adaptar(v);
+    if (v == null || typeof v !== 'object') return v;
+    if (visto.has(v)) return visto.get(v);
+    if (Array.isArray(v)) { const r = new Array(v.length); visto.set(v, r); for (let i = 0; i < v.length; i++) r[i] = ir(v[i]); return r; }
+    if (v instanceof Map) { const r = new Map(); visto.set(v, r); for (const [k, x] of v) r.set(ir(k), ir(x)); return r; }
+    if (v instanceof Set) { const r = new Set(); visto.set(v, r); for (const x of v) r.add(ir(x)); return r; }
+    const pr = Object.getPrototypeOf(v); if (pr !== Object.prototype && pr !== null) return v;
+    const r = {}; visto.set(v, r);
+    for (const k of Object.keys(v)) { const d = Object.getOwnPropertyDescriptor(v, k); const x = 'value' in d ? d.value : v[k];
+      r[k] = k === 'termos' && Array.isArray(x) && !visto.has(x) ? termos(x) : ir(x); }
+    return r;
+  };
+  return ir(dados);
+}
+
 /** Termos do piloto que não deveriam aparecer num texto de outro universo (para medir vazamento). */
 export function termosDoUniverso(U) {
   const s = new Set();

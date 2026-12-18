@@ -2030,7 +2030,7 @@
    "P13-A"
   ],
   "estados": [
-   "implementada"
+   "concluida"
   ],
   "evidencias": [
    {
@@ -3362,9 +3362,15 @@
    "P01-BUG-037"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4.test.js › BUG-037",
+    "data": "2026-12-18"
+   }
+  ]
  },
  {
   "requisito": "REQ-INV-01",

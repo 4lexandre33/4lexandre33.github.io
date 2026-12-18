@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-17 · v4.72.0 · Especificação mestra v6, incremento 72 (outros universos sem nomes do piloto nos dados)
+
+Num universo diferente do piloto, como as Ilhas de Sal, o texto dos capítulos já saía com os nomes certos. Mas as informações que o motor devolve junto com o livro (objetivos dos personagens, arcos, memórias, fichas, mistérios) ainda tinham nomes do piloto, como "herdeiro dos Gojo" e "dominar o Infinito". Agora tudo sai com os nomes do universo ("herdeiro dos Valadares", "dominar a Calmaria"). O texto do livro não mudou.
+
 ## 2026-12-17 · v4.71.0 · Especificação mestra v6, incremento 71 (arcos que correm ao mesmo tempo)
 
 Um livro de verdade tem várias linhas correndo juntas: o protagonista aprendendo a confiar, uma amizade nascendo, um mistério a resolver, uma disputa de poder. Agora o motor acompanha cada uma dessas linhas como um arco com nome, tipo, tamanho (subarco, arco ou livro inteiro) e situação: começando, avançando, complicada, parada ou resolvida, e por quê. Em 40 capítulos ele mantém até 8 arcos ao mesmo tempo, de 7 tipos diferentes, em dois universos distintos. Por enquanto o motor só observa e registra os arcos. O texto não mudou. O próximo passo é usar esses arcos para decidir o que cada capítulo deve fazer avançar.

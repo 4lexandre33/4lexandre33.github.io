@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.72 · Dados de outros universos sem termos do piloto (especificação mestra v6, incremento 72)
+
+- BUG-037 corrigido: objetivos, arcos, memória, fichas, crenças, mistérios, registro e consultas de uma obra de outro universo saem com os termos dele (`adaptarDados` em `pacotes.js`, cópia na fronteira). Texto dos capítulos inalterado.
+
 ## v4.71 · Arcos simultâneos com identidade e estado (especificação mestra v6, incremento 71)
 
 - Registro de arcos (`engine/src/arcos-narrativos.js`): cada objetivo médio ou longo vira um arco com id, tipo (pessoal, relacional, investigativo, político, ação, progressão, ameaça), escala (subarco, arco, volume), estado, fase e histórico com causa. Em 40 capítulos, até 8 arcos e 7 tipos ao mesmo tempo. Vai no checkpoint. Saída: `obra.arcosNarrativos`. Texto inalterado.
