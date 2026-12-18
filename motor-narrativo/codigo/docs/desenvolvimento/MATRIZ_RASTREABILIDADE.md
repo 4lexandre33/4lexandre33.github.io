@@ -66,7 +66,7 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-063 | CICLO DE VIDA DOS ARCOS | P07-A | concluida | sim | tests/narratologia/arcos.test.js › arcos de vários tipos e escalas simultâneos; tests/narratologia/arcos.test.js › ciclo de vida por condições (não por capítulo fixo); tests/narratologia/arcos.test.js › arcos adormecidos e retomados |
 | REQ-SEC-064 | DIRETOR NARRATIVO MULTIDIMENSIONAL | P07-B | concluida | sim | tests/narratologia/diretor.test.js › 28 dimensões medidas por nível narrativo; tests/narratologia/diretor.test.js › metas por arco, gênero e cena |
 | REQ-SEC-065 | CONTROLADOR ADAPTATIVO DE RITMO | P07-C | concluida | sim | tests/narratologia/ritmo.test.js › controle por erro (alvo − observado) com suavização e histerese; tests/narratologia/ritmo.test.js › memória de saturação e descanso |
-| REQ-SEC-066 | SUSPENSE, CURIOSIDADE E SURPRESA | P07-D | pendente | não | — |
+| REQ-SEC-066 | SUSPENSE, CURIOSIDADE E SURPRESA | P07-D | concluida | sim | tests/narratologia/suspense.test.js › suspense, curiosidade e surpresa como medidas separadas; tests/narratologia/suspense.test.js › improbabilidade sem plausibilidade não é recompensada |
 | REQ-SEC-067 | PERGUNTAS NARRATIVAS PERSISTENTES | P07-E | pendente | não | — |
 | REQ-SEC-068 | OPERADORES NARRATOLÓGICOS ESPECIALIZADOS | P07-B | concluida | sim | tests/narratologia/diretor.test.js › 28 dimensões medidas por nível narrativo; tests/narratologia/diretor.test.js › metas por arco, gênero e cena |
 | REQ-SEC-069 | MISTÉRIOS, SEGREDOS E REVELAÇÕES | P07-E | pendente | não | — |

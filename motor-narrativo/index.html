@@ -513,6 +513,7 @@ var MotorNarrativo = (() => {
     GENEROS: () => GENEROS,
     GESTOS_POR_EMOCAO: () => GESTOS_POR_EMOCAO,
     GRAUS: () => GRAUS,
+    LIMIAR_VETO: () => LIMIAR_VETO,
     LIMITES_PADRAO: () => LIMITES_PADRAO,
     MAPA_SEMANTICO: () => MAPA_SEMANTICO,
     MARCAS_ESTATUTO: () => MARCAS_ESTATUTO,
@@ -610,6 +611,7 @@ var MotorNarrativo = (() => {
     VIESES_COGNITIVOS: () => VIESES,
     VINCULOS: () => VINCULOS,
     VOLUNTARIAS: () => VOLUNTARIAS,
+    absurdo: () => absurdo,
     acharExcecao: () => acharExcecao,
     acoesDoPacote: () => acoesDoPacote,
     acoesSemIntencao: () => acoesSemIntencao,
@@ -873,6 +875,7 @@ var MotorNarrativo = (() => {
     planejarGOAP: () => planejarGOAP,
     planoDeDiscurso: () => planoDeDiscurso,
     plausibilidade: () => plausibilidade,
+    plausibilidadeResultado: () => plausibilidadeResultado,
     plural: () => plural,
     pode: () => pode,
     pontuar: () => pontuar,
@@ -3735,7 +3738,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.79.0";
+  var VERSAO = "4.80.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -15403,7 +15406,10 @@ N11.extincao 0.5: sumir desaparecer
           pNao = Math.max(0.03, Math.min(0.8, pNao - d * 0.6));
         }
         const r = rnd();
-        return r < pSim ? "sim" : r < pSim + pSimMas ? "simMas" : r < pSim + pSimMas + pNao ? "nao" : "naoEPior";
+        const res3 = r < pSim ? "sim" : r < pSim + pSimMas ? "simMas" : r < pSim + pSimMas + pNao ? "nao" : "naoEPior";
+        if (!opcoes.vetarResultado) return res3;
+        const dist = { sim: pSim, simMas: pSimMas, nao: pNao, naoEPior: Math.max(0, 1 - pSim - pSimMas - pNao) };
+        return opcoes.vetarResultado({ tipo, g, res: res3, dist, cap: cap6, contra: !!contra, outro: !!outro }) || res3;
       };
       const T2 = [];
       let res2 = "sim";
@@ -24707,12 +24713,38 @@ ${corpo.join("\n\n")}`;
     const n = RESULTADOS2.reduce((a, r) => a + (contagens[r] || 0), 0);
     return Object.fromEntries(RESULTADOS2.map((r) => [r, (K0 * e[r] + (contagens[r] || 0)) / (K0 + n)]));
   }
+  function plausibilidadeResultado(res2, dist, { preparado = false } = {}) {
+    const max = Math.max(...Object.values(dist));
+    const razao = max > 0 ? (dist[res2] ?? 0) / max : 0;
+    return +Math.min(1, 0.15 + 0.85 * razao + (preparado ? 0.3 : 0)).toFixed(3);
+  }
+  var LIMIAR_VETO = { bits: 3, plausibilidade: 0.35 };
+  var absurdo = (bits, plaus) => bits >= LIMIAR_VETO.bits && plaus < LIMIAR_VETO.plausibilidade;
   function criarLeitorInformacional({ janela = 60 } = {}) {
     const visto = {};
     const fases = {};
     const caps = [];
-    const TOT = { n: 0, surpresas: 0, somaBits: 0, somaPlaus: 0 };
-    function observar(cap6, { eventos = [], arcoDe = () => null, arcos = [], misterios = [], questoes = [] } = {}) {
+    const TOT = { n: 0, surpresas: 0, somaBits: 0, somaPlaus: 0, vetos: 0 };
+    const VETOS = [];
+    const PEND2 = {};
+    function avaliarResultado({ cap: cap6, arco, objetivo, res: res2, dist, preparado = false, tipo = null }) {
+      var _a, _b;
+      const P4 = prever(arco != null ? fases[arco] : null, arco != null ? visto[arco] : {});
+      const bits = surpresaDe(P4[res2]);
+      const plaus = plausibilidadeResultado(res2, dist, { preparado });
+      if (absurdo(bits, plaus)) {
+        const sub2 = Object.entries(dist).sort((a, b) => b[1] - a[1])[0][0];
+        TOT.vetos++;
+        VETOS.push({ cap: cap6, arco: arco ?? null, cena: tipo, vetado: res2, bits: +bits.toFixed(3), plausibilidade: plaus, substituto: sub2, motivo: `surpresa ${bits.toFixed(1)} bits com plausibilidade ${plaus}` });
+        if (VETOS.length > 40) VETOS.shift();
+        const sp = plausibilidadeResultado(sub2, dist, { preparado });
+        (PEND2[_a = objetivo + "|" + sub2] || (PEND2[_a] = [])).push(sp);
+        return sub2;
+      }
+      (PEND2[_b = objetivo + "|" + res2] || (PEND2[_b] = [])).push(plaus);
+      return null;
+    }
+    function observar(cap6, { eventos = [], arcoDe = () => null, objetivoDe = () => null, arcos = [], misterios = [], questoes = [] } = {}) {
       const surpresas = [];
       const temCausa = (e) => !!(e.causas && e.causas.length);
       for (const e of eventos) {
@@ -24722,7 +24754,8 @@ ${corpo.join("\n\n")}`;
           const P4 = prever(fase, a != null ? visto[a] : {});
           const r = e.papeis.resultado;
           const bits = surpresaDe(P4[r]);
-          const plaus = temCausa(e) ? 1 : 0.4;
+          const pend = PEND2[(objetivoDe(e) ?? "") + "|" + r];
+          const plaus = pend && pend.length ? pend.shift() : temCausa(e) ? 1 : 0.4;
           surpresas.push({ cena: e.instante?.cena ?? null, tipo: "resultado", resultado: r, arco: a, fase: fase ?? null, p: +P4[r].toFixed(3), bits: +bits.toFixed(3), plausibilidade: plaus });
           if (a != null) {
             const v = visto[a] || (visto[a] = {});
@@ -24784,6 +24817,7 @@ ${corpo.join("\n\n")}`;
       const surpresaMax = fund.length ? Math.max(...fund) : 0;
       const surpresa = +(1 - Math.exp(-surpresaMax / 2.5)).toFixed(3);
       for (const a of arcos) fases[a.objetivo] = a.fase;
+      for (const k of Object.keys(PEND2)) delete PEND2[k];
       const reg = {
         cap: cap6,
         suspense,
@@ -24823,14 +24857,15 @@ ${corpo.join("\n\n")}`;
     function exportar() {
       return {
         capitulos: caps.map((c) => ({ ...c, surpresas: c.surpresas.map((s) => ({ ...s })), arcos: c.arcos.map((a) => ({ ...a })), misterios: c.misterios.map((m) => ({ ...m })) })),
-        obra: { capitulos: TOT.n, surpresas: TOT.surpresas, bitsMedios: TOT.surpresas ? +(TOT.somaBits / TOT.surpresas).toFixed(3) : 0, plausibilidadeMedia: TOT.surpresas ? +(TOT.somaPlaus / TOT.surpresas).toFixed(3) : 0 }
+        vetos: VETOS.map((v) => ({ ...v })),
+        obra: { capitulos: TOT.n, surpresas: TOT.surpresas, vetos: TOT.vetos, bitsMedios: TOT.surpresas ? +(TOT.somaBits / TOT.surpresas).toFixed(3) : 0, plausibilidadeMedia: TOT.surpresas ? +(TOT.somaPlaus / TOT.surpresas).toFixed(3) : 0 }
       };
     }
-    return exporEstado({ observar, exportar, porCena, ultimo: () => caps[caps.length - 1] ?? null }, { visto, fases, caps, TOT });
+    return exporEstado({ observar, exportar, porCena, avaliarResultado, ultimo: () => caps[caps.length - 1] ?? null }, { visto, fases, caps, TOT, VETOS, PEND: PEND2 });
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.79.0";
+  var VERSAO_CHECKPOINT = "4.80.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v) => verboDoMundo(v.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v) => !verboDoMundo(v.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -25252,7 +25287,19 @@ estudar de perto||peq fixo
     const DO_VIAJANTE = (r) => r.componente === "conhecimento" || r.componente === "objetivo da cena";
     let sitRef = null;
     opcoes.vies = () => (FORMA ? 0.4 * sorteAlvo(FORMA, capAtual, nCap) : 0) + (sitRef?.bonusDesfecho || 0);
-    const E2 = criarEnredo(P4, rndDe2("enredo"), (l, k, o) => DEC ? escolherD(l, "enr:" + k, rndDe2("enredo")) : escolher2(l, k, o), opcoes);
+    const raizArco = (g) => {
+      let x = g, n = 0;
+      while (x && x.escala === "curto" && x.pai && n++ < 20) x = E2.O.porId(x.pai);
+      return x && x.escala !== "curto" ? x.id : null;
+    };
+    const vetarResultado = opcoes.experimento?.semVetoAbsurdo ? null : ({ tipo, g, res: res2, dist, cap: cap6, contra, outro }) => {
+      const arco2 = raizArco(g) ?? E2.foco?.(tipo)?.id ?? null;
+      const fase = arco2 ? ARC.arco(arco2)?.fase : null;
+      const falha = res2 === "nao" || res2 === "naoEPior";
+      const preparado = falha ? contra || !!P4.G?.ferido || ["complicacao", "escalada", "crise"].includes(fase) : outro || ["desenvolvimento", "climax"].includes(fase);
+      return LI.avaliarResultado({ cap: cap6, arco: arco2, objetivo: g?.id ?? null, res: res2, dist, preparado, tipo });
+    };
+    const E2 = criarEnredo(P4, rndDe2("enredo"), (l, k, o) => DEC ? escolherD(l, "enr:" + k, rndDe2("enredo")) : escolher2(l, k, o), vetarResultado ? { ...opcoes, vetarResultado } : opcoes);
     let capAtual = 1;
     const AF = criarAfeto(P4, rndDe2("afeto"), (l, k) => DEC ? escolherD(l, "af:" + k, rndDe2("afeto")) : escolher2(l, k), (a, b, campo, d, causa) => mudarRel(a, b, campo, d, capAtual, causa));
     const MOT = criarMotivos(P4, rnd, (l, k) => escolher2(l, k), (id) => E2.O.lista.find((g) => g.id === id));
@@ -28218,7 +28265,11 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
             while (g && g.escala === "curto" && g.pai && n++ < 20) g = E2.O.porId(g.pai);
             return g && g.escala !== "curto" ? g.id : focoId;
           };
-          const INFO2 = LI.observar(cap6, { eventos: NUC.eventosDoCapitulo(cap6) || [], arcoDe, arcos: ARC.resumoAtivos(), misterios: MI, questoes: RD.questoes });
+          const objetivoDe = (e) => {
+            const ch = NUC.entidadePorId(e.papeis?.objetivo)?.chave;
+            return ch && String(ch).startsWith("obj_") ? String(ch).slice(4) : null;
+          };
+          const INFO2 = LI.observar(cap6, { eventos: NUC.eventosDoCapitulo(cap6) || [], arcoDe, objetivoDe, arcos: ARC.resumoAtivos(), misterios: MI, questoes: RD.questoes });
           const SEG = ARC.faseParaRitmo(cap6);
           DIM.medirCapitulo(cap6, { frases: cc.frases || [], eventos: NUC.eventosDoCapitulo(cap6) || [], palavras: cc.palavras, arcosMovidos: AC.movidos, seguido: SEG, cenasPlano: cc.plano || [], ctx: {
             arcos: AC,

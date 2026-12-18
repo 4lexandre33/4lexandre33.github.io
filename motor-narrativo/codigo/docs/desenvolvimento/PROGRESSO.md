@@ -2,6 +2,32 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 80 · 2026-12-18 · v4.80.0 · P07-D-02 (improbabilidade sem plausibilidade não é recompensada)
+
+- **O que foi feito:**
+  - **Plausibilidade graduada** (`plausibilidadeResultado`, em `leitor-informacional.js`): para o resultado de uma tentativa, ela soma a sustentação no mundo (a probabilidade do resultado na distribuição que o próprio estado usou para sortear, dividida pela do mais provável) com a preparação.
+    - Uma falha está preparada quando há inimigo presente, ferimento, ou o arco está em complicação, escalada ou crise.
+    - Um sucesso está preparado quando há aliado presente, ou o arco está em desenvolvimento ou clímax.
+    - Fórmula: 0,15 + 0,85 × razão + 0,3 se preparado, até 1.
+  - **Veto antes de entrar na história:** o enredo consulta o modelo do leitor depois de sortear o resultado (`opcoes.vetarResultado` em `enredo.js`, ligado a `LI.avaliarResultado`). É absurdo o resultado com surpresa ≥ 3 bits (o leitor dava P ≤ 1/8) **e** plausibilidade < 0,35. Ele é rejeitado e trocado pelo resultado mais plausível no estado do mundo; cada veto fica em `leitorInformacional.vetos`, com bits, plausibilidade, substituto e motivo.
+  - **O que não é vetado:** o raro preparado pela história (reviravolta legítima) e o raro que o leitor já temia (pouca surpresa). O veto é contra o absurdo, não contra o improvável.
+  - **Sem recompensa:** a surpresa que conta para o diretor é bits × plausibilidade graduada (antes, 1 ou 0,4). A mesma improbabilidade sem sustentação vale menos.
+- **Medido:** 2,2 vetos por obra de 24 capítulos (41 de 48 obras; no máximo 5). Os vetados foram quase sempre "não, e pior" num arco que vinha dando certo, sem inimigo, ferimento ou complicação que o justificasse.
+- **A/B** (v4.79 publicada × v4.80; mesmas sementes e mesmo avaliador):
+  - 24 capítulos (48 obras): nova −0,041 (t −0,51), antiga −0,014, multi −0,002; emocional −0,31 ± 0,19, diversidade +0,40 ± 0,27. Nada significativo.
+  - 8 capítulos (48 obras): nova −0,033, antiga −0,010, multi −0,010. Nada significativo.
+  - Os avaliadores automáticos não olham a causalidade. O ganho está nos 2,2 resultados absurdos por obra que deixaram de entrar.
+- **Grafo:** P07-D-02 concluída, e com ela a macro P07-D (suspense, curiosidade e surpresa informacionais). 417 tarefas, 239 concluídas, 62,6% dos requisitos atendidos.
+- **Texto:** muda (o hash do piloto passa a `67fa8349…`). Com `experimento.semVetoAbsurdo`, o texto é idêntico ao da v4.79 (`3686ada4…`).
+- **Teste:** `tests/narratologia/suspense.test.js › improbabilidade sem plausibilidade não é recompensada`.
+  - Plausibilidade graduada, com a preparação somando; o absurdo exige surpresa alta e plausibilidade baixa ao mesmo tempo.
+  - O resultado absurdo é vetado e trocado pelo mais plausível, com motivo; o mesmo resultado preparado é aceito; o raro que o leitor temia é aceito.
+  - A mesma improbabilidade rende menos surpresa ao diretor sem sustentação.
+  - Na obra: há vetos, todos absurdos; nenhum resultado aceito é absurdo; sem o veto, não há vetos.
+- **Limites:**
+  - a preparação usa sinais simples do estado (inimigo, ferimento, fase do arco, aliado); preparações narradas de longo prazo (uma ameaça plantada capítulos antes) ainda não contam;
+  - o veto vale para os resultados das tentativas do enredo principal; as cenas da saga e os eventos de fora de cena ainda não passam por ele.
+
 ## Incremento 79 · 2026-12-18 · v4.79.0 · P07-D-01 (suspense, curiosidade e surpresa como medidas separadas)
 
 - **O que foi feito:** `engine/src/leitor-informacional.js`, um modelo do que o leitor espera, com as medidas informacionais da seção 66.

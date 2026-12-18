@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-18T20:41:22.317Z",
+ "gerado": "2026-12-18T22:41:54.914Z",
  "estados": [
   "pendente",
   "pronta",
@@ -2855,8 +2855,19 @@
    "estimativaComplexidade": 8
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/narratologia/suspense.test.js › suspense, curiosidade e surpresa como medidas separadas",
+     "data": "2026-12-18"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/narratologia/suspense.test.js › improbabilidade sem plausibilidade não é recompensada",
+     "data": "2026-12-18"
+    }
+   ],
    "id": "P07-D",
    "fase": "P07",
    "titulo": "Suspense, curiosidade e surpresa informacionais",
@@ -14138,8 +14149,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/narratologia/suspense.test.js › improbabilidade sem plausibilidade não é recompensada",
+     "data": "2026-12-18"
+    }
+   ],
    "id": "P07-D-02",
    "fase": "P07",
    "titulo": "improbabilidade sem plausibilidade não é recompensada",

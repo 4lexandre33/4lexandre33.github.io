@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-18 · v4.80.0 · Especificação mestra v6, incremento 80 (reviravolta sim, absurdo não)
+
+Às vezes o sorteio do motor produzia um desastre do nada: tudo vinha dando certo, não havia inimigo, ferimento nem sinal de problema, e de repente "deu tudo errado". Isso surpreende, mas soa falso. Agora, antes de aceitar um resultado, o motor pergunta duas coisas: o leitor esperava por isso, e a história deu motivo para isso? Se o resultado surpreende muito e não tem motivo, ele é trocado pelo mais provável. Reviravoltas que a história preparou continuam acontecendo. Isso acontece umas duas vezes por livro de 24 capítulos, e as notas do texto ficaram iguais dentro da margem de erro.
+
 ## 2026-12-18 · v4.79.0 · Especificação mestra v6, incremento 79 (o que o leitor espera)
 
 O motor agora imagina o que o leitor espera a cada momento e mede três sensações diferentes:

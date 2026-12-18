@@ -11,8 +11,9 @@
 //   curiosidade  = entropia das explicações (suspeitos de cada mistério aberto, como o leitor os pesa agora) + metade da
 //                  entropia das perguntas de conhecimento (um fato, uma causa; "vai conseguir?" é suspense, não curiosidade)
 //
-// Só mede. Não recompensa o improvável: a surpresa fundamentada é a bruta × plausibilidade (evento com causa narrada ou
-// preparada vale 1; sem causa, 0,4) — rejeitar o absurdo é a P07-D-02.
+// Não recompensa o improvável: a surpresa fundamentada é a bruta × plausibilidade. v4.80 · P07-D-02: a plausibilidade do
+// resultado de uma tentativa é graduada (sustentação no mundo + preparação), e o resultado absurdo — surpresa ≥ 3 bits com
+// plausibilidade < 0,35 — é vetado antes de entrar na história (avaliarResultado).
 import { exporEstado } from './serializacao.js';
 
 export const RESULTADOS = ['sim', 'simMas', 'nao', 'naoEPior'];
@@ -40,23 +41,52 @@ export function prever(fase, contagens = {}) {
   return Object.fromEntries(RESULTADOS.map((r) => [r, (K0 * e[r] + (contagens[r] || 0)) / (K0 + n)]));
 }
 
+/**
+ * v4.80 · P07-D-02: plausibilidade graduada de um resultado (0 a 1). Sustentação no mundo = a probabilidade do resultado
+ * no estado atual (a distribuição que o próprio mundo usou para sortear) dividida pela do mais provável; preparação = a
+ * história já deu motivo para esse tipo de resultado (inimigo presente, ferimento ou arco em complicação, escalada ou crise
+ * para uma falha; aliado presente ou arco em desenvolvimento ou clímax para um sucesso).
+ */
+export function plausibilidadeResultado(res, dist, { preparado = false } = {}) {
+  const max = Math.max(...Object.values(dist)); const razao = max > 0 ? (dist[res] ?? 0) / max : 0;
+  return +Math.min(1, 0.15 + 0.85 * razao + (preparado ? 0.3 : 0)).toFixed(3);
+}
+export const LIMIAR_VETO = { bits: 3, plausibilidade: 0.35 };
+/** Absurdo = surpreende muito o leitor E não tem sustentação: improvável sem plausibilidade não é recompensado, é vetado. */
+export const absurdo = (bits, plaus) => bits >= LIMIAR_VETO.bits && plaus < LIMIAR_VETO.plausibilidade;
+
 export function criarLeitorInformacional({ janela = 60 } = {}) {
   const visto = {}; // arco (id do objetivo médio ou longo) → contagens de resultados vistos
   const fases = {}; // arco → fase conhecida ao fim do capítulo anterior (o leitor prevê com o que sabia)
   const caps = []; // medidas por capítulo (janela)
-  const TOT = { n: 0, surpresas: 0, somaBits: 0, somaPlaus: 0 };
+  const TOT = { n: 0, surpresas: 0, somaBits: 0, somaPlaus: 0, vetos: 0 };
+  const VETOS = []; // os últimos resultados vetados (com motivo)
+  const PEND = {}; // plausibilidade graduada dos resultados aceitos no capítulo em curso (objetivo|resultado → [plaus])
+  /**
+   * v4.80 · P07-D-02: avalia um resultado sorteado antes de ele entrar na história. Devolve o substituto (o resultado mais
+   * plausível no mundo) se for absurdo; senão, null. `arco`: arco do objetivo; `preparado`: ver plausibilidadeResultado.
+   */
+  function avaliarResultado({ cap, arco, objetivo, res, dist, preparado = false, tipo = null }) {
+    const P = prever(arco != null ? fases[arco] : null, arco != null ? visto[arco] : {}); const bits = surpresaDe(P[res]); const plaus = plausibilidadeResultado(res, dist, { preparado });
+    if (absurdo(bits, plaus)) {
+      const sub = Object.entries(dist).sort((a, b) => b[1] - a[1])[0][0]; TOT.vetos++;
+      VETOS.push({ cap, arco: arco ?? null, cena: tipo, vetado: res, bits: +bits.toFixed(3), plausibilidade: plaus, substituto: sub, motivo: `surpresa ${bits.toFixed(1)} bits com plausibilidade ${plaus}` }); if (VETOS.length > 40) VETOS.shift();
+      const sp = plausibilidadeResultado(sub, dist, { preparado }); (PEND[objetivo + '|' + sub] ||= []).push(sp); return sub;
+    }
+    (PEND[objetivo + '|' + res] ||= []).push(plaus); return null;
+  }
   /**
    * Lê o capítulo `cap`. `arcoDe(evento)` → id do arco do objetivo da tentativa (ou null); `arcos`: os ativos ao fim do
    * capítulo [{ objetivo, fase, nivel }]; `misterios`: os do diretor (suspeitos como o leitor os pesa); `questoes`:
    * as perguntas do leitor; `faseDe(id)`: fase atual de um arco.
    */
-  function observar(cap, { eventos = [], arcoDe = () => null, arcos = [], misterios = [], questoes = [] } = {}) {
+  function observar(cap, { eventos = [], arcoDe = () => null, objetivoDe = () => null, arcos = [], misterios = [], questoes = [] } = {}) {
     const surpresas = [];
     const temCausa = (e) => !!(e.causas && e.causas.length);
     for (const e of eventos) {
       if (e.tipo === 'resolver_cena' && RESULTADOS.includes(e.papeis?.resultado)) {
         const a = arcoDe(e); const fase = a != null ? fases[a] : null; const P = prever(fase, a != null ? visto[a] : {});
-        const r = e.papeis.resultado; const bits = surpresaDe(P[r]); const plaus = temCausa(e) ? 1 : 0.4;
+        const r = e.papeis.resultado; const bits = surpresaDe(P[r]); const pend = PEND[(objetivoDe(e) ?? '') + '|' + r]; const plaus = pend && pend.length ? pend.shift() : temCausa(e) ? 1 : 0.4; // graduada quando o resultado passou pela avaliação
         surpresas.push({ cena: e.instante?.cena ?? null, tipo: 'resultado', resultado: r, arco: a, fase: fase ?? null, p: +P[r].toFixed(3), bits: +bits.toFixed(3), plausibilidade: plaus });
         if (a != null) { const v = (visto[a] ||= {}); v[r] = (v[r] || 0) + 1; }
       } else if (e.tipo === 'desmentir') {
@@ -89,6 +119,7 @@ export function criarLeitorInformacional({ janela = 60 } = {}) {
     const fund = surpresas.map((s) => s.bits * s.plausibilidade); const surpresaMax = fund.length ? Math.max(...fund) : 0;
     const surpresa = +(1 - Math.exp(-surpresaMax / 2.5)).toFixed(3);
     for (const a of arcos) fases[a.objetivo] = a.fase;
+    for (const k of Object.keys(PEND)) delete PEND[k]; // o que não casou com um evento (cena da saga, resultado alterado depois) não passa de capítulo
     const reg = { cap, suspense, suspenseBits: +suspenseBits.toFixed(3), curiosidade, curiosidadeBits: +curiosidadeBits.toFixed(3), entropiaPerguntas: +hPerg.toFixed(3), perguntasAbertas: nPerg, entropiaConhecimento: +hConh.toFixed(3), perguntasConhecimento: nConh, entropiaMisterios: +hMist.toFixed(3),
       surpresa, surpresaMaxBits: +surpresaMax.toFixed(3), surpresas, arcos: porArco.slice(0, 12), misterios: mist };
     caps.push(reg); if (caps.length > janela) caps.shift();
@@ -100,7 +131,8 @@ export function criarLeitorInformacional({ janela = 60 } = {}) {
   const porCena = (reg, cena) => { const xs = reg.surpresas.filter((s) => s.cena === cena).map((s) => s.bits * s.plausibilidade); return xs.length ? Math.max(...xs) : 0; };
   function exportar() {
     return { capitulos: caps.map((c) => ({ ...c, surpresas: c.surpresas.map((s) => ({ ...s })), arcos: c.arcos.map((a) => ({ ...a })), misterios: c.misterios.map((m) => ({ ...m })) })),
-      obra: { capitulos: TOT.n, surpresas: TOT.surpresas, bitsMedios: TOT.surpresas ? +(TOT.somaBits / TOT.surpresas).toFixed(3) : 0, plausibilidadeMedia: TOT.surpresas ? +(TOT.somaPlaus / TOT.surpresas).toFixed(3) : 0 } };
+      vetos: VETOS.map((v) => ({ ...v })),
+      obra: { capitulos: TOT.n, surpresas: TOT.surpresas, vetos: TOT.vetos, bitsMedios: TOT.surpresas ? +(TOT.somaBits / TOT.surpresas).toFixed(3) : 0, plausibilidadeMedia: TOT.surpresas ? +(TOT.somaPlaus / TOT.surpresas).toFixed(3) : 0 } };
   }
-  return exporEstado({ observar, exportar, porCena, ultimo: () => caps[caps.length - 1] ?? null }, { visto, fases, caps, TOT });
+  return exporEstado({ observar, exportar, porCena, avaliarResultado, ultimo: () => caps[caps.length - 1] ?? null }, { visto, fases, caps, TOT, VETOS, PEND });
 }

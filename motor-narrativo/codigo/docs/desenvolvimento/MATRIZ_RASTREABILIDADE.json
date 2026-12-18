@@ -1566,9 +1566,20 @@
    "P07-D"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/narratologia/suspense.test.js › suspense, curiosidade e surpresa como medidas separadas",
+    "data": "2026-12-18"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/narratologia/suspense.test.js › improbabilidade sem plausibilidade não é recompensada",
+    "data": "2026-12-18"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-067",

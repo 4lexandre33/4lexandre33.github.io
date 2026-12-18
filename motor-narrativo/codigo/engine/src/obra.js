@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.79.0';
+export const VERSAO_CHECKPOINT = '4.80.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario, adaptarDados } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -469,7 +469,14 @@ export function* gerarObra(opcoes = {}) {
   const DO_VIAJANTE = (r) => r.componente === 'conhecimento' || r.componente === 'objetivo da cena';
   let sitRef = null; // K4: o que foi plantado e colhido prepara o próximo desfecho
   opcoes.vies = () => (FORMA ? 0.4 * sorteAlvo(FORMA, capAtual, nCap) : 0) + (sitRef?.bonusDesfecho || 0);
-  const E = criarEnredo(P, rndDe('enredo'), (l, k, o) => (DEC ? escolherD(l, 'enr:' + k, rndDe('enredo')) : escolher(l, k, o)), opcoes);
+  // v4.80 · P07-D-02: o enredo consulta o modelo do leitor antes de aceitar um resultado (o absurdo é vetado)
+  const raizArco = (g) => { let x = g, n = 0; while (x && x.escala === 'curto' && x.pai && n++ < 20) x = E.O.porId(x.pai); return x && x.escala !== 'curto' ? x.id : null; };
+  const vetarResultado = opcoes.experimento?.semVetoAbsurdo ? null : ({ tipo, g, res, dist, cap, contra, outro }) => {
+    const arco = raizArco(g) ?? E.foco?.(tipo)?.id ?? null; const fase = arco ? ARC.arco(arco)?.fase : null;
+    const falha = res === 'nao' || res === 'naoEPior'; const preparado = falha ? (contra || !!P.G?.ferido || ['complicacao', 'escalada', 'crise'].includes(fase)) : (outro || ['desenvolvimento', 'climax'].includes(fase));
+    return LI.avaliarResultado({ cap, arco, objetivo: g?.id ?? null, res, dist, preparado, tipo });
+  };
+  const E = criarEnredo(P, rndDe('enredo'), (l, k, o) => (DEC ? escolherD(l, 'enr:' + k, rndDe('enredo')) : escolher(l, k, o)), vetarResultado ? { ...opcoes, vetarResultado } : opcoes);
   // Parte 23: afeto (emoção, humor, temperamento), motivos (16 desejos, hierarquia ser → ação), obstáculos e gatilhos
   let capAtual = 1;
   const AF = criarAfeto(P, rndDe('afeto'), (l, k) => (DEC ? escolherD(l, 'af:' + k, rndDe('afeto')) : escolher(l, k)), (a, b, campo, d, causa) => mudarRel(a, b, campo, d, capAtual, causa));
@@ -1725,7 +1732,8 @@ export function* gerarObra(opcoes = {}) {
         const MI = NI.misterios || []; const PR = [...(NI.preps?.values?.() || [])];
         const focoId = (pc.saga ? SG.arco?.gId : E.foco(pc.arco)?.id) ?? null;
         const arcoDe = (e) => { const ch = NUC.entidadePorId(e.papeis?.objetivo)?.chave; if (!ch || !String(ch).startsWith('obj_')) return null; let g = E.O.porId(String(ch).slice(4)), n = 0; while (g && g.escala === 'curto' && g.pai && n++ < 20) g = E.O.porId(g.pai); return g && g.escala !== 'curto' ? g.id : focoId; }; // tarefa sem pai: o arco que o capítulo persegue
-        const INFO = LI.observar(cap, { eventos: NUC.eventosDoCapitulo(cap) || [], arcoDe, arcos: ARC.resumoAtivos(), misterios: MI, questoes: RD.questoes });
+        const objetivoDe = (e) => { const ch = NUC.entidadePorId(e.papeis?.objetivo)?.chave; return ch && String(ch).startsWith('obj_') ? String(ch).slice(4) : null; };
+        const INFO = LI.observar(cap, { eventos: NUC.eventosDoCapitulo(cap) || [], arcoDe, objetivoDe, arcos: ARC.resumoAtivos(), misterios: MI, questoes: RD.questoes });
         const SEG = ARC.faseParaRitmo(cap); // o arco que a história seguia quando o capítulo foi planejado
         DIM.medirCapitulo(cap, { frases: cc.frases || [], eventos: NUC.eventosDoCapitulo(cap) || [], palavras: cc.palavras, arcosMovidos: AC.movidos, seguido: SEG, cenasPlano: cc.plano || [], ctx: {
           arcos: AC, questoes: Q, prazosProximos: E.O.lista.filter((g) => g.escala !== 'curto' && g.prazo != null && !['concluido', 'frustrado', 'abandonado', 'impossivel', 'cumpridoPorOutro', 'substituido'].includes(g.estado) && g.prazo - cap >= 0 && g.prazo - cap <= 2).length,

@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.80 · O absurdo é vetado (especificação mestra v6, incremento 80)
+
+- O resultado de uma tentativa que surpreenderia muito o leitor sem ter sustentação no mundo nem preparação na história é trocado pelo mais plausível (2,2 por obra de 24 capítulos), e a surpresa do diretor passa a valer bits × plausibilidade graduada. A/B: nenhuma nota muda de forma significativa.
+
 ## v4.79 · Suspense, curiosidade e surpresa pelo modelo do leitor (especificação mestra v6, incremento 79)
 
 - `obra.leitorInformacional`: o leitor prevê cada resultado pela fase do arco e pelo que já viu; surpresa = −log₂ P (com plausibilidade causal), suspense = entropia do sucesso do que está em jogo, curiosidade = entropia das explicações e das perguntas de conhecimento. As três dimensões do diretor vêm daí; texto inalterado.

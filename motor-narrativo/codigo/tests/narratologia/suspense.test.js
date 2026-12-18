@@ -57,4 +57,35 @@ describe('modelo informacional do leitor', () => {
     const d = (k) => D.slice(1).map((x, i) => x[k] - D[i][k]);
     expect(Math.abs(corr(d('suspense'), d('curiosidade')))).toBeLessThan(0.6); expect(Math.abs(corr(d('suspense'), d('surpresa')))).toBeLessThan(0.6); expect(Math.abs(corr(d('curiosidade'), d('surpresa')))).toBeLessThan(0.6);
   }, 300000);
+
+  it('improbabilidade sem plausibilidade não é recompensada', () => {
+    const dist = { sim: 0.6, simMas: 0.2, nao: 0.15, naoEPior: 0.05 };
+    // plausibilidade graduada: sustentação no mundo + preparação
+    expect(M.plausibilidadeResultado('sim', dist)).toBe(1); expect(M.plausibilidadeResultado('naoEPior', dist)).toBeLessThan(0.35);
+    expect(M.plausibilidadeResultado('naoEPior', dist, { preparado: true })).toBeGreaterThan(M.plausibilidadeResultado('naoEPior', dist) + 0.25);
+    expect(M.absurdo(4, 0.2)).toBe(true); expect(M.absurdo(4, 0.6)).toBe(false); expect(M.absurdo(1.5, 0.2)).toBe(false); // improvável e sem sustentação; não um ou outro
+    // um leitor que só viu dar certo naquele arco
+    const novo = () => { const L = M.criarLeitorInformacional(); const A = [{ objetivo: 'o1', fase: 'desenvolvimento', nivel: 'arco' }]; L.observar(1, { arcos: A });
+      for (let c = 2; c <= 6; c++) L.observar(c, { eventos: [res('e' + c, 'x', 'sim')], arcoDe: () => 'o1', objetivoDe: () => 'g', arcos: A }); return L; };
+    // absurdo: surpresa alta (o leitor dava como certo) e plausibilidade baixa (o mundo não sustenta, nada preparou) → rejeitado
+    let L = novo(); const sub = L.avaliarResultado({ cap: 7, arco: 'o1', objetivo: 'g', res: 'naoEPior', dist });
+    expect(sub).toBe('sim'); const v = L.exportar().vetos[0]; expect(v.bits).toBeGreaterThanOrEqual(3); expect(v.plausibilidade).toBeLessThan(0.35); expect(v.vetado).toBe('naoEPior'); expect(v.motivo).toMatch(/bits/);
+    // o mesmo resultado, preparado pela história, é aceito (reviravolta legítima)
+    expect(novo().avaliarResultado({ cap: 7, arco: 'o1', objetivo: 'g', res: 'naoEPior', dist, preparado: true })).toBeNull();
+    // improvável no mundo mas esperado pelo leitor (pouca surpresa) também passa: o veto não é contra o raro, é contra o absurdo
+    const Lc = M.criarLeitorInformacional(); Lc.observar(1, { arcos: [{ objetivo: 'o2', fase: 'crise', nivel: 'arco' }] });
+    expect(Lc.avaliarResultado({ cap: 2, arco: 'o2', objetivo: 'h', res: 'naoEPior', dist: { sim: 0.5, simMas: 0.2, nao: 0.2, naoEPior: 0.1 } })).toBeNull();
+    // não recompensado: a surpresa que conta para o diretor é bits × plausibilidade graduada
+    L = novo(); L.avaliarResultado({ cap: 7, arco: 'o1', objetivo: 'g', res: 'naoEPior', dist: { sim: 0.4, simMas: 0.2, nao: 0.25, naoEPior: 0.15 } }); // aceito por pouco: plaus 0,47
+    const fraco = L.observar(7, { eventos: [res('e7', 'x', 'naoEPior')], arcoDe: () => 'o1', objetivoDe: () => 'g', arcos: [{ objetivo: 'o1', fase: 'desenvolvimento', nivel: 'arco' }] });
+    L = novo(); L.avaliarResultado({ cap: 7, arco: 'o1', objetivo: 'g', res: 'naoEPior', dist: { sim: 0.4, simMas: 0.2, nao: 0.25, naoEPior: 0.15 }, preparado: true });
+    const forte = L.observar(7, { eventos: [res('e7', 'x', 'naoEPior')], arcoDe: () => 'o1', objetivoDe: () => 'g', arcos: [{ objetivo: 'o1', fase: 'desenvolvimento', nivel: 'arco' }] });
+    expect(fraco.surpresas[0].bits).toBeCloseTo(forte.surpresas[0].bits, 6); expect(fraco.surpresas[0].plausibilidade).toBeLessThan(0.5);
+    expect(fraco.surpresa).toBeLessThan(forte.surpresa); // mesma improbabilidade, menos recompensa sem sustentação
+    // na obra: há vetos, cada um absurdo; nenhum resultado aceito é absurdo; sem o veto, eles entram na história
+    const o = M.escreverObra({ capitulos: 24, semente: 'veto', palavras: 1200, leve: true }), s = M.escreverObra({ capitulos: 24, semente: 'veto', palavras: 1200, leve: true, experimento: { semVetoAbsurdo: true } });
+    const V = o.leitorInformacional; expect(V.obra.vetos).toBeGreaterThan(0); for (const x of V.vetos) expect(M.absurdo(x.bits, x.plausibilidade)).toBe(true);
+    const aceitosAbsurdos = (x) => x.leitorInformacional.capitulos.flatMap((c) => c.surpresas).filter((z) => z.tipo === 'resultado' && M.absurdo(z.bits, z.plausibilidade)).length;
+    expect(aceitosAbsurdos(o)).toBe(0); expect(s.leitorInformacional.obra.vetos).toBe(0);
+  }, 300000);
 });
