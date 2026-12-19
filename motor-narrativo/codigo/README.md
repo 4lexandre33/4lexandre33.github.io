@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.88 · Percepção da relação diferente da realidade (especificação mestra v6, incremento 88)
+
+- Cada personagem tem uma estimativa do que o outro sente por ele, separada do que o outro sente de fato. Ela só se move pelo que dá para ver (o que foi dito ou feito diante dele aparece, raiva e gratidão escapam em parte, o que é pensado sozinho não aparece), pela mentira, que engana, e pela revelação, que corrige. Em `agentes.percepcao`: as maiores divergências, os enganos e as correções. O texto gerado não muda.
+
 ## v4.87 · Relações em 19 dimensões, com causa (especificação mestra v6, incremento 87)
 
 - As relações dos agentes ganham a **reputação** (a fama de B aos olhos de A), a 19ª dimensão da seção 51. Atos públicos (vencer ou falhar diante de testemunhas, cumprir promessa, ser desmascarado) mudam a fama real e a reputação em quem viu, e o boato leva a opinião adiante por quem confia. Em `agentes.reputacoes`: fama real, média percebida e divergência. Toda mudança de relação tem causa (`mudancasSemCausa`), e as duas que o enredo escrevia direto agora passam pelo registro. O texto gerado não muda.

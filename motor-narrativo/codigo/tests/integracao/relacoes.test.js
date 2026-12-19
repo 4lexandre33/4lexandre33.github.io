@@ -46,4 +46,30 @@ describe('relacionamentos com causa rastreável', () => {
       expect(r.ultimosAtos.some((x) => /cumpriu a promessa/.test(x.causa)) || r.atos > r.ultimosAtos.length).toBe(true);
     }
   });
+  it('percepção da relação diferente da realidade', { timeout: 600000 }, () => {
+    const AG = M.criarAgentes({ P: P0(), semente: 'p' });
+    // o que é dito ou feito diante do outro chega à percepção dele (em parte); o que é só sentido, não
+    AG.mudarRelacao('S', 'G', 'afeto', 2, 'conversa: consolar', 1); expect(AG.perc.G.S.afeto).toBeCloseTo(1.4, 2);
+    AG.mudarRelacao('S', 'G', 'confianca', -4, 'raiva: o que ele escondeu', 2); expect(AG.perc.G.S.confianca).toBeCloseTo(-1.2, 2); // raiva escapa um pouco (0,3)
+    AG.mudarRelacao('X', 'G', 'confianca', -5, 'descobriu o mandante', 2); expect(AG.perc.G?.X?.confianca || 0).toBe(0); // descoberta solitária: nada aparece
+    AG.mudarRelacao('S', 'G', 'ressentimento', 2, 'conversa: acusar', 3); expect(AG.perc.G.S.ressentimento).toBeCloseTo(0.42, 2); // íntima: aparece pouco
+    // A acha que B confia nele; B não confia: Xis mente para Gojo e Gojo passa a achar que Xis confia nele
+    AG.mudarPercepcao('G', 'X', 'confianca', 1.5, 'Xis contou que estava do lado dele', 4);
+    expect(AG.perc.G.X.confianca).toBe(1.5); const realXG = AG.R.X.G.confianca; expect(realXG).toBeLessThan(-4); // a prudência de Xis modula o tamanho
+    const dv = AG.divergencias(); const gx = dv.find((d) => d.quem === 'Gojo' && d.sobre === 'Xis' && d.dim === 'confianca');
+    expect(gx).toEqual({ quem: 'Gojo', sobre: 'Xis', dim: 'confianca', acha: 1.5, real: realXG, diferenca: +(1.5 - realXG).toFixed(2) });
+    // ambos registrados: a relação real no histórico de relações, a percebida no histórico de percepção, cada um com a sua causa
+    expect(AG.historicoRel.find((h) => h.de === 'Xis' && h.dim === 'confianca')).toMatchObject({ para: 'Gojo', delta: realXG, causa: 'descobriu o mandante' });
+    expect(AG.historicoPerc.at(-1)).toMatchObject({ quem: 'Gojo', sobre: 'Xis', dim: 'confianca', delta: 1.5, causa: 'Xis contou que estava do lado dele' });
+    expect(AG.historicoPerc.find((h) => h.quem === 'Gojo' && h.sobre === 'Shoko' && h.dim === 'afeto').causa).toBe('percebeu: conversa: consolar');
+    // relação de longa data: cada um sabe mais ou menos onde está com o outro
+    AG.mudarRelacao('M', 'G', 'lealdade', 5, 'papel inicial', 0); expect(AG.perc.G.M.lealdade).toBe(4);
+    const E = AG.exportar().percepcao; expect(E.totalDivergencias).toBeGreaterThan(0); expect(E.divergencias[0].quem).toBeTruthy(); expect(E.ocultasPorCausa['descobriu o mandante']).toBe(-realXG);
+
+    // na obra: a mentira cria a falsa percepção; a revelação a corrige na direção do real; antagonistas subestimam o ódio do protagonista
+    const o = M.escreverObra({ capitulos: 24, semente: 'r6', universo: 'jujutsu', palavras: 1500 }); const pc = o.agentes.percepcao;
+    expect(pc.enganos).toBeGreaterThan(0); expect(pc.correcoes).toBeGreaterThan(0);
+    expect(pc.divergencias.some((d) => d.dim === 'hostilidade' && d.sobre === 'Gojo' && d.diferenca < -3)).toBe(true);
+    for (const h of pc.ultimas) expect(h.causa).toBeTruthy();
+  });
 });

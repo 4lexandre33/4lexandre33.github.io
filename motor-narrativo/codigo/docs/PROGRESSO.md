@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-19 · v4.88.0 · Especificação mestra v6, incremento 88 (o que cada um acha que o outro sente)
+
+Na vida, e nos bons livros, ninguém sabe ao certo o que o outro sente. Agora cada personagem tem dois retratos de cada relação: o que o outro sente de verdade e o que ele acha que o outro sente. O segundo só muda pelo que dá para perceber: uma conversa, um gesto, uma raiva que escapa. Uma mentira pode enganar ("ele acha que o conselheiro confia nele"), e a descoberta da mentira desfaz o engano. Nos livros de teste, os vilões subestimam o quanto o herói os detesta. O livro sai igual; isso fica pronto para as próximas etapas usarem.
+
 ## 2026-12-19 · v4.87.0 · Especificação mestra v6, incremento 87 (o que os outros pensam de você)
 
 As relações entre personagens já tinham 18 dimensões, de afeto a hostilidade. Agora têm a 19ª: a reputação. Cada personagem tem a sua ideia da fama dos outros, formada pelo que viu (Gojo vencendo um treino, cumprindo uma promessa, um conselheiro sendo pego na mentira) e pelo que ouviu de quem confia. Por isso a fama que um personagem tem de verdade pode ser diferente da que os outros imaginam, e o motor registra essa diferença. Também passou a valer uma regra: nenhuma relação muda sem um motivo anotado. Duas mudanças antigas que escapavam disso foram corrigidas. O livro sai igual.

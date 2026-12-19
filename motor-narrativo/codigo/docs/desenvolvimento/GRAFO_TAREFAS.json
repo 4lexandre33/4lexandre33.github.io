@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-19T15:58:49.003Z",
+ "gerado": "2026-12-19T17:20:29.099Z",
  "estados": [
   "pendente",
   "pronta",
@@ -12749,8 +12749,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/relacoes.test.js › percepção da relação diferente da realidade",
+     "data": "2026-12-19"
+    }
+   ],
    "id": "P05-F-02",
    "fase": "P05",
    "titulo": "percepção da relação diferente da realidade",

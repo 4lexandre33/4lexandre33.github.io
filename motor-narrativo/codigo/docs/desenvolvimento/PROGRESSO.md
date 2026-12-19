@@ -2,6 +2,32 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 88 · 2026-12-19 · v4.88.0 · P05-F-02 (percepção da relação diferente da realidade)
+
+- **Antes:** cada agente tinha só a relação real (o que A sente por B). Nada guardava o que A acha que B sente por ele, então não havia como um personagem se enganar sobre outro. A seção 51 pede diferenças entre percepção e realidade.
+- **O que foi feito** (`engine/src/agentes.js`):
+  - **Relação percebida:** `perc[A][B][dim]` é a estimativa de A para `R[B][A][dim]`, em 8 dimensões sociais (afeto, confiança, respeito, medo, hostilidade, lealdade, admiração, ressentimento). Fica registrada à parte, com causa (`historicoPerc`).
+  - **Visibilidade por causa:** quando B muda o que sente por A, a percepção de A se move só pelo que dá para ver:
+    - 0,7 do que foi dito ou feito diante dele (conversa, consequência, promessa cumprida ou quebrada, ferimento);
+    - 0,5 de gratidão e desaprovação; 0,4 de interferências; 0,3 de admiração e raiva;
+    - nada do que é descoberto ou pensado sozinho;
+    - dimensões íntimas (ressentimento, inveja, atração, interesse) aparecem a 30% disso;
+    - relações de longa data ("papel inicial") são conhecidas a 0,8.
+    O que não aparece é contado por causa (`ocultasPorCausa`).
+  - **Mentira e revelação:** quem é enganado passa a achar que o mentiroso confia nele (+1,5) e está do lado dele (+1). Quando a mentira é desmascarada, a percepção volta para o valor real, com a causa.
+  - **Exportação** (`agentes.percepcao`): mudanças, enganos, correções, as 15 maiores divergências (quem, sobre quem, dimensão, o que acha, o real, a diferença), as últimas percepções e as causas ocultas. Em 6 obras de 24 capítulos, as maiores divergências são dos antagonistas: Kiyoshi, Geto e Toji acham que a hostilidade de Gojo por eles está entre 2 e 4, e ela está em 9 ou 10. A mentira aparece numa delas: Kiyoshi engana Gojo e é desmascarado, e a percepção de Gojo é corrigida.
+  - **Ajuste no caminho:** a primeira tabela de visibilidade só reconhecia conversas e consequências. Gratidão, admiração e raiva (as causas das mudanças que vêm das emoções) ficavam todas invisíveis, e a confiança de Gojo em Shoko (10) aparecia para ela como −0,6. Com a visibilidade parcial dessas causas, ela vê 4,9.
+- **A/B:** a percepção não entra em nenhuma decisão, então o texto é idêntico nas 48 obras de 24 capítulos e nas 48 de 8; o hash do piloto continua `53f77265…`.
+- **Correção junto:** um comentário de linha na exportação dos agentes escondia `ultimasRelacoes` na versão de trabalho. O teste da P05-F-01 pegou isso antes da entrega.
+- **Teste:** `tests/integracao/relacoes.test.js › percepção da relação diferente da realidade`:
+  - visibilidade por causa e por dimensão;
+  - "A acha que B confia nele; B não confia" (a mentira), com as duas versões registradas, cada uma com a sua causa;
+  - relação de longa data conhecida; divergências e causas ocultas exportadas;
+  - na obra, engano criado pela mentira e corrigido pela revelação, e antagonistas que subestimam a hostilidade do protagonista.
+- **Suíte:** 542 testes passam, 2 falhas esperadas.
+- **Grafo:** P05-F-02 concluída; a P05-F-03 (eventos transformadores e evolução gradual) fica pronta e fecha a macro P05-F. 417 tarefas, 250 concluídas, 64,6% dos requisitos atendidos.
+
+
 ## Incremento 87 · 2026-12-19 · v4.87.0 · P05-F-01 (dimensões relacionais completas, do afeto à reputação)
 
 - **Antes:** as relações dos agentes tinham 18 das 19 dimensões da seção 51; faltava a **reputação**. A maioria das mudanças passava por `mudarRelacao`, com causa, mas duas eram escritas direto na relação do enredo, sem causa e sem registro: a confiança ganha quando o protagonista cumpria uma promessa (`enredo.js`) e a confiança perdida quando ele descobria uma mentira (`obra.js`). Além disso, o histórico guardava o delta pedido, não o aplicado: perto do limite de ±10, a soma do histórico não batia com o valor.

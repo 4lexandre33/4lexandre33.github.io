@@ -3753,7 +3753,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.87.0";
+  var VERSAO = "4.88.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -17720,6 +17720,9 @@ N11.extincao 0.5: sumir desaparecer
     const historicoRel = [];
     const fama = {};
     const REP = { semCausa: 0, boatos: 0, atos: 0 };
+    const perc = {};
+    const historicoPerc = [];
+    const PERC = { mudancas: 0, enganos: 0, correcoes: 0, ocultas: {} };
     const tom = {};
     const agenda = [];
     const filaG = [];
@@ -17788,6 +17791,12 @@ N11.extincao 0.5: sumir desaparecer
       const dd = +(r[dim] - antes).toFixed(2);
       if (!dd) return 0;
       historicoRel.push({ cap: cap6, de: nomeDe(a), para: nomeDe(b), dim, delta: dd, causa, evento });
+      const v = visibilidade(causa, dim);
+      if (v) mudarPercepcao(b, a, dim, +(dd * v).toFixed(2), "percebeu: " + causa, cap6);
+      else if (DIM_PERC.includes(dim)) {
+        const pf = (causa.split(":")[0] || "").slice(0, 30);
+        PERC.ocultas[pf] = +((PERC.ocultas[pf] || 0) + Math.abs(dd)).toFixed(2);
+      }
       return dd;
     }
     function reputacao(alvo, delta, causa, cap6, testemunhas = [], evento = null) {
@@ -17818,6 +17827,40 @@ N11.extincao 0.5: sumir desaparecer
           }
         }
       }
+    }
+    const DIM_PERC = ["afeto", "confianca", "respeito", "medo", "hostilidade", "lealdade", "admiracao", "ressentimento"];
+    const ESCONDIDAS = /* @__PURE__ */ new Set(["ressentimento", "inveja", "atracao", "interesse"]);
+    function visibilidade(causa, dim) {
+      const c = causa || "";
+      if (c === "papel inicial") return 0.8;
+      let v = /^(conversa|fala|consequência|desfecho da cena):|cumpriu a promessa|promessa quebrada|negociou|aceitou|foi ferido/.test(c) ? 0.7 : /^(gratidão|desaprovação)/.test(c) ? 0.5 : /^(interferência|percebeu a interferência)/.test(c) ? 0.4 : /^(admiração|raiva)/.test(c) ? 0.3 : 0;
+      if (v && ESCONDIDAS.has(dim)) v *= 0.3;
+      return v;
+    }
+    const percDe = (a, b) => {
+      var _a;
+      return (_a = perc[a] || (perc[a] = {}))[b] || (_a[b] = Object.fromEntries(DIM_PERC.map((d) => [d, 0])));
+    };
+    function mudarPercepcao(a, b, dim, d, causa, cap6) {
+      if (!P4[a] || !P4[b] || a === b || !d || !DIM_PERC.includes(dim)) return 0;
+      const r = percDe(a, b);
+      const antes = r[dim];
+      r[dim] = +Math.max(-10, Math.min(10, r[dim] + d)).toFixed(2);
+      const dd = +(r[dim] - antes).toFixed(2);
+      if (!dd) return 0;
+      historicoPerc.push({ cap: cap6, quem: nomeDe(a), sobre: nomeDe(b), dim, delta: dd, causa: causa || "sem causa registrada" });
+      PERC.mudancas++;
+      if (historicoPerc.length > 60) historicoPerc.shift();
+      return dd;
+    }
+    function divergencias(limiar = 1.5) {
+      const out = [];
+      for (const [a, ps] of Object.entries(perc)) for (const [b, r] of Object.entries(ps)) for (const d of DIM_PERC) {
+        const real = R3[b]?.[a]?.[d] || 0;
+        const dif = +(r[d] - real).toFixed(2);
+        if (Math.abs(dif) >= limiar) out.push({ quem: nomeDe(a), sobre: nomeDe(b), dim: d, acha: r[d], real, diferenca: dif });
+      }
+      return out.sort((x, y) => Math.abs(y.diferenca) - Math.abs(x.diferenca) || x.quem.localeCompare(y.quem));
     }
     function deEnredo(a, b, campo, d, causa, cap6) {
       if (!A[a] || !A[b]) return;
@@ -17932,10 +17975,21 @@ N11.extincao 0.5: sumir desaparecer
           A[pa].percebidos = (A[pa].percebidos || 0) + 1;
           ((_b = tom[ag].naoSabe)[pa] || (_b[pa] = /* @__PURE__ */ new Set())).add(ev.papeis.fato);
           for (const w of presenca.get(k) || []) if (w !== ag && w !== pa && tom[w]) tom[w].suspeita.push({ de: ag, engana: pa, fato: ev.papeis.fato, cap: ev.instante.cap });
+          if (mudarPercepcao(pa, ag, "confianca", 1.5, `${nomeDe(ag)} contou que ${ev.papeis.falso}`, ev.instante.cap)) PERC.enganos++;
+          mudarPercepcao(pa, ag, "lealdade", 1, `${nomeDe(ag)} contou que ${ev.papeis.falso}`, ev.instante.cap);
         }
         if (ev.tipo === "desmentir" && pa && ev.papeis.mentiroso) {
           const mt = idDe.get(ev.papeis.mentiroso) || ev.papeis.mentiroso;
           reputacao(mt, -1.5, `descobriu que ${nomeDe(mt)} mentia`, ev.instante.cap, [pa, ...presenca.get(k) || []], ev.id);
+          if (A[pa] && A[mt]) {
+            const pr = percDe(pa, mt);
+            let corrigiu = false;
+            for (const d of ["confianca", "lealdade", "afeto"]) {
+              const real = R3[mt]?.[pa]?.[d] || 0;
+              if (pr[d] - real > 0.5 && mudarPercepcao(pa, mt, d, +(real - pr[d]).toFixed(2), `descobriu que ${nomeDe(mt)} mentia`, ev.instante.cap)) corrigiu = true;
+            }
+            if (corrigiu) PERC.correcoes++;
+          }
         }
         if (ev.tipo === "desmentir" && pa) {
           const c = A[pa].crencas.get(ev.papeis.falso);
@@ -18376,6 +18430,8 @@ N11.extincao 0.5: sumir desaparecer
         })),
         boatos: REP.boatos,
         atosPublicos: REP.atos,
+        percepcao: { ocultasPorCausa: Object.fromEntries(Object.entries(PERC.ocultas).sort((a, b) => b[1] - a[1]).slice(0, 12)), mudancas: PERC.mudancas, enganos: PERC.enganos, correcoes: PERC.correcoes, divergencias: divergencias().slice(0, 15), totalDivergencias: divergencias().length, ultimas: historicoPerc.slice(-15) },
+        /* v4.88 · P05-F-02 */
         ultimasRelacoes: historicoRel.slice(-15),
         contraProtagonista: { emFila: filaG.length, agendadas: agenda.length },
         crencasFalsasDe2aOrdem: ToM.falsas().slice(0, 12),
@@ -18385,7 +18441,7 @@ N11.extincao 0.5: sumir desaparecer
     return exporEstado({ ultimaDecisaoArco: () => {
       const d = decisoesG[decisoesG.length - 1];
       return d ? { cap: d.cap, escolha: d.escolha, urgente: d.urgente, mudou: d.mudou, opcoes: d.opcoes.map((x) => [...x]), plano: d.plano ? [...d.plano] : null, dilema: d.dilema } : null;
-    }, compactar, FABRICAS, A, R: R3, tom, ToM, simular: simular2, perceber, interferenciaPara, devolver, noticiaDe, tendenciaResposta, deEnredo, reputacao, fofocar, mudarRelacao, custoPara, probPara, planejar: (id, pred) => planejarGOAP(A[id].estado, pred, ACOES_AGENTE, custoPara(id), { cache: cacheGOAP, cacheChave: assinatura2(id) }), exportar, decidirArco, deliberarCena, historicoRel, dilemas, aprendizados, acoes: acoesLog }, { A, R: R3, historicoRel, AF0, tom, agenda, filaG, dilemas, aprendizados, acoesLog, cacheGOAP, presenca, idDe, decisoesG, NDG, BDI, fama, REP }, { lidos: [() => lidos, (x) => {
+    }, compactar, FABRICAS, A, R: R3, tom, ToM, simular: simular2, perceber, interferenciaPara, devolver, noticiaDe, tendenciaResposta, deEnredo, reputacao, fofocar, mudarPercepcao, divergencias, perc, historicoPerc, mudarRelacao, custoPara, probPara, planejar: (id, pred) => planejarGOAP(A[id].estado, pred, ACOES_AGENTE, custoPara(id), { cache: cacheGOAP, cacheChave: assinatura2(id) }), exportar, decidirArco, deliberarCena, historicoRel, dilemas, aprendizados, acoes: acoesLog }, { A, R: R3, historicoRel, AF0, tom, agenda, filaG, dilemas, aprendizados, acoesLog, cacheGOAP, presenca, idDe, decisoesG, NDG, BDI, fama, REP, perc, historicoPerc, PERC }, { lidos: [() => lidos, (x) => {
       lidos = x;
     }], rnd: escalarRng(rnd) });
   }
@@ -25601,7 +25657,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.87.0";
+  var VERSAO_CHECKPOINT = "4.88.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v) => verboDoMundo(v.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v) => !verboDoMundo(v.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
