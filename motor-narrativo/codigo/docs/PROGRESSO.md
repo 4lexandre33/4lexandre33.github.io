@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-19 · v4.84.0 · Especificação mestra v6, incremento 84 (histórias que rimam)
+
+Num bom livro, as partes conversam entre si: o protagonista ganha a confiança de dois mestres pelo mesmo caminho, ou o vilão tenta exatamente o que o herói tentou e perde. Agora o motor enxerga isso. Ele olha a forma de cada arco (por quais fases ele passou e como terminou) e aponta os pares que rimam e os que contrastam. O livro continua saindo igual: é uma leitura do que a história já fez. Também ficou pronta uma frase em que o protagonista percebe a rima ("Gojo se deu conta de que conquistar a confiança de Megumi e a de Yaga tinham sido, no fundo, a mesma história"). Ela fica desligada, porque na avaliação não deixou o texto melhor.
+
 ## 2026-12-18 · v4.83.0 · Especificação mestra v6, incremento 83 (o livro passa a ter um tema)
 
 Um romance fala de alguma coisa por baixo do que acontece. A história do Gojo, por exemplo, é sobre aprender a confiar em alguém de novo. Agora o motor sabe disso. Ele tira o tema do próprio protagonista (o que ele acredita errado e o que precisa aprender), ou do universo, se o universo disser. E usa o tema nas escolhas, sem escrever a palavra o tempo todo: quando o assunto some por dois capítulos, o plano do capítulo seguinte ganha uma cena que o trabalha (uma aliança, um cuidado), e os pensamentos do protagonista voltam a ele de vez em quando. Na avaliação com as mesmas sementes, as notas do texto subiram sem que nada piorasse. Os motivos recorrentes (uma porta que ele tranca, e que um dia deixa aberta) estão prontos, mas ficam desligados: deixaram a parte emocional melhor, e o resto, um pouco pior.

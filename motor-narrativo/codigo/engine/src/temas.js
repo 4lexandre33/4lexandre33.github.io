@@ -94,6 +94,7 @@ export function criarTemas({ perfil = null, declarados = null, genero = 'm', rnd
   const planos = []; // { cap, cenas, alinhadas, metodo }
   const motivosUsados = []; // { cap, cena, motivo, polo, texto }
   const pensamentos = { total: 0, alinhados: 0 };
+  const resumo = { planejados: 0, comCena: 0, pedidas: {}, metodos: [] };
 
   /** Afinidade 0–1 de um tipo de cena com o tema principal (secundários valem metade). */
   function afinidade(tipo) {
@@ -120,11 +121,16 @@ export function criarTemas({ perfil = null, declarados = null, genero = 'm', rnd
     const cand = Object.entries(TEMAS[principal].cenas).filter(([tp, a]) => a >= ALINHADA && !cenas.includes(tp) && (!disponiveis || disponiveis.includes(tp))).sort((a, b) => b[1] - a[1]);
     if (!cand.length) return null;
     // entre as cenas alinhadas, a que o tema pediu menos vezes vem primeiro (o tema volta por caminhos diferentes)
-    const pedidas = new Map(); for (const p of planos) { const m = /^tema: (\S+)/.exec(p.metodo || ''); if (m) pedidas.set(m[1], (pedidas.get(m[1]) || 0) + 1); }
+    const pedidas = new Map(Object.entries(resumo.pedidas));
     cand.sort((a, b) => (pedidas.get(a[0]) || 0) - (pedidas.get(b[0]) || 0) || b[1] - a[1]);
     return { tipo: cand[0][0], peso: +(f * cand[0][1]).toFixed(2), tema: principal };
   }
-  function registrarPlano(cap, cenas, metodo = null) { planos.push({ cap, cenas: [...cenas], alinhadas: alinhadas(cenas), metodo }); if (planos.length > 400) planos.splice(0, planos.length - 400); }
+  function registrarPlano(cap, cenas, metodo = null) {
+    // memória limitada (BUG-031): os planos guardam só o necessário (o tema lê os dois últimos e o rodízio de cenas pedidas)
+    planos.push({ cap, alinhadas: alinhadas(cenas), metodo }); if (planos.length > 12) planos.splice(0, planos.length - 12);
+    resumo.planejados++; if (planos[planos.length - 1].alinhadas) resumo.comCena++;
+    const m = /^tema: (\S+)/.exec(metodo || ''); if (m) { resumo.pedidas[m[1]] = (resumo.pedidas[m[1]] || 0) + 1; if (resumo.metodos.length < 100) resumo.metodos.push(cap); }
+  }
   /** Pensamento: devolve a lista com os assuntos alinhados repetidos conforme o peso (mais chance, sem tirar os outros). */
   function pesarPensamentos(lista) {
     if (!principal) return lista;
@@ -155,16 +161,16 @@ export function criarTemas({ perfil = null, declarados = null, genero = 'm', rnd
     const texto = t0.replace(/\{S\}/g, nome || pron.replace(/^./, (c) => c.toUpperCase())).replace(/\{s\}/g, pron).replace(/\bele\b(?= as escondeu| não precisou)/g, pron);
     return { motivo: id, polo, texto, texto0: t0 };
   }
-  function registrarMotivo(cap, tipoCena, m) { motivosUsados.push({ cap, cena: tipoCena, motivo: m.motivo, polo: m.polo, texto0: m.texto0 }); if (motivosUsados.length > 200) motivosUsados.splice(0, motivosUsados.length - 200); }
+  function registrarMotivo(cap, tipoCena, m) { motivosUsados.push({ cap, cena: tipoCena, motivo: m.motivo, polo: m.polo, texto0: m.texto0 }); if (motivosUsados.length > 12) motivosUsados.splice(0, motivosUsados.length - 12); }
 
   function exportar() {
-    const comTema = planos.filter((p) => p.alinhadas > 0).length;
+
     return {
       principal: principal && { id: principal, nome: TEMAS[principal].nome, polos: TEMAS[principal].polos }, secundarios: secundarios.map((s) => ({ id: s, nome: TEMAS[s].nome })), origem,
-      ranking: ranking.slice(0, 4), capitulosComCenaDoTema: comTema, capitulosPlanejados: planos.length,
-      metodosTema: planos.filter((p) => /^tema/.test(p.metodo || '')).map((p) => p.cap),
+      ranking: ranking.slice(0, 4), capitulosComCenaDoTema: resumo.comCena, capitulosPlanejados: resumo.planejados,
+      metodosTema: [...resumo.metodos],
       pensamentos: { ...pensamentos }, motivos: motivosUsados.map(({ cap, cena, motivo: m, polo }) => ({ cap, cena, motivo: m, polo })),
     };
   }
-  return exporEstado({ principal, secundarios, afinidade, fome, sugerir, registrarPlano, pesarPensamentos, registrarPensamento, motivo, registrarMotivo, exportar }, { planos, motivosUsados, pensamentos });
+  return exporEstado({ principal, secundarios, afinidade, fome, sugerir, registrarPlano, pesarPensamentos, registrarPensamento, motivo, registrarMotivo, exportar }, { planos, motivosUsados, pensamentos, resumo });
 }

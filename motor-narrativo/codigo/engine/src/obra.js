@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.83.0';
+export const VERSAO_CHECKPOINT = '4.84.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario, adaptarDados } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -88,7 +88,8 @@ import { criarArcos } from './arcos-narrativos.js';
 import { criarDimensoes } from './dimensoes.js';
 import { criarLeitorInformacional } from './leitor-informacional.js';
 import { criarPerguntasNarrativas } from './perguntas-narrativas.js';
-import { criarTemas } from './temas.js';
+import { criarTemas, TEMAS } from './temas.js';
+import { criarParalelos } from './paralelos.js';
 import { CATALOGOS } from './catalogos/index.js';
 // K1: palavras de emoção que não podem aparecer em frase comum se o humor do protagonista for o oposto
 const POS_RX = /(^|[^\p{L}])(sorri\p{L}*|riu|ria|riam|rindo|risada\p{L}*|alegr\p{L}*|feliz\p{L}*|content\p{L}*|aliviad\p{L}*|achou graça|quase riu|satisfeit\p{L}*|animad\p{L}*)(?![\p{L}])/iu;
@@ -493,6 +494,8 @@ export function* gerarObra(opcoes = {}) {
   const PN = criarPerguntasNarrativas(); // v4.81 · P07-E-01: perguntas narrativas persistentes (seção 67) e gestão da estagnação
   // v4.83 · P07-G-01: tema principal e motivos (seção 71) — do manifesto ou do perfil do protagonista; pesam nas escolhas sem obrigar menção
   const THM = opcoes.experimento?.semTema ? null : criarTemas({ perfil: MOT.perfil('G'), declarados: U.temas || null, genero: P.G?.genero || 'm', rnd: rndDe('tema') });
+  // v4.84 · P07-G-02: paralelismos e contrastes entre arcos (a forma de cada arco, comparada); a reflexão no texto passa pelo A/B
+  const PAR = opcoes.experimento?.semParalelos ? null : criarParalelos({ tema: THM?.principal ? TEMAS[THM.principal].chaves : null, protagonista: 'G', nomeDe: (x) => P[x]?.nome ?? x, narrar: !!opcoes.experimento?.reflexaoParalelos });
   // v4.82 · P07-E-02: revela o mandante (o diretor recusa se faltar pista) e explica as falsas pistas — no máximo duas, a dos
   // inocentes que mais pareceram culpados, com o que eles estavam de fato fazendo
   const revelarMandante = (cap, frase, escolher) => {
@@ -761,7 +764,7 @@ export function* gerarObra(opcoes = {}) {
     objLidos: [() => objLidos, (x) => { objLidos = x; }], sitRef: [() => sitRef, (x) => { sitRef = x; }], capAtual: [() => capAtual, (x) => { capAtual = x; }],
     barradosK3: [() => barradosK3, (x) => { barradosK3 = x; }], local: [() => local, (x) => { local = x; }], arquivadosAte: [() => arquivadosAte, (x) => { arquivadosAte = x; }], compactadosAte: [() => compactadosAte, (x) => { compactadosAte = x; }],
     ...Object.fromEntries(Object.entries(RNGS).map(([k, r]) => ['rng:' + k, escalarRng(r)])) });
-  const SISTEMAS = { NUC, MEM, AG, NI, GC, CAS, E, AF, MOT, OB, SG, ARC, DIM, LI, PN, ...(THM ? { THM } : {}), DISC, DLG, DIV, FOC, G, MW, REL, RD, MT, ...(APR ? { APR } : {}), ...(FRIO ? { FRIO } : {}), OBRA: ESTADO_OBRA };
+  const SISTEMAS = { NUC, MEM, AG, NI, GC, CAS, E, AF, MOT, OB, SG, ARC, DIM, LI, PN, ...(THM ? { THM } : {}), ...(PAR ? { PAR } : {}), DISC, DLG, DIV, FOC, G, MW, REL, RD, MT, ...(APR ? { APR } : {}), ...(FRIO ? { FRIO } : {}), OBRA: ESTADO_OBRA };
   const CKA = Math.max(0, Math.floor(Number(opcoes.checkpointACada) || 0));
   const CTRL = opcoes.controle || null; // v4.3: { checkpoint, parar } — pedido do chamador (ex.: botão parar do site)
   const CKP = !(CKA || opcoes.retomar || CTRL) ? null : criarCheckpointer({ sistemas: SISTEMAS, estaticos: dadosDoMotor(), classes: { Objetivos }, versao: VERSAO_CHECKPOINT, referencias: { classe: resolverClasse }, fabricas: { ...FAB, ...E.FABRICAS, ...SG.FABRICAS, ...AG.FABRICAS, ...NI.FABRICAS } });
@@ -1594,6 +1597,9 @@ export function* gerarObra(opcoes = {}) {
       // v4.83 · P07-G-01: o motivo recorrente do tema, quando a cena comporta e já passou tempo desde o último (o polo segue a crença).
       // Experimento (desligado): no A/B, subiu a nota emocional mas baixou as notas globais
       if (THM && EXP.motivoTema) { const mt = THM.motivo(c + 1, tipo, MOT.crenca('G'), P.G.nome); if (mt && frase(mt.texto, { tipo: 'interior', quem: 'G', funcao: 'interiorizar', fonte: `tema: motivo ${mt.motivo} (${mt.polo === 'neg' ? 'polo de partida' : 'polo de chegada'})` })) THM.registrarMotivo(c + 1, tipo, mt); }
+      // v4.84 · P07-G-02: quando um arco do protagonista fecha rimando (ou contrastando) com outro, ele percebe — uma vez, em cena quieta.
+      // Experimento (desligado): no A/B, nenhuma nota subiu (nova −0,03 e relevância −0,03, sem significância)
+      if (PAR && EXP.reflexaoParalelos && ['interior', 'pausa', 'viagem'].includes(tipo)) { const rp = PAR.reflexao(c + 1); if (rp && frase(rp.texto, { tipo: 'interior', quem: 'G', funcao: 'interiorizar', fonte: `paralelo entre arcos: ${rp.par.tipo}` })) PAR.registrar(c + 1, rp); }
       // EV: um acontecimento disponível na situação (pré-condições), que pode liberar outros
       if (DEC) RNGS.mundo.estadoRng = hashSem(`${opcoes.semente ?? 'obra'}|acaso|${c + 1}|${k}`); // v4.54: o acaso do mundo sorteia da cena
       if (!EXP.semEventos && tipo !== 'luta' && (GD ? GD.plot() : rnd()) < 0.3) { const ev = MW.acontecer(realizarEvento); if (ev && (frase(ev.texto, { tipo: 'incidente', funcao: 'representar', fonte: 'evento ' + ev.evento, evento: ev.evento }, true) || DEC)) { /* v4.55: com decisaoSeparada, o incidente decidido acontece mesmo se a frase não passar */ ev.commit(); if (ev.quem && DEC) cont.chegadasNarradas = (cont.chegadasNarradas || 0) + 1; /* v4.56: a chegada é decidida pela cena e narrada pelo incidente */ if (ev.quem && !ctx.outro) ctx.outro = ev.quem; } }
@@ -1739,7 +1745,7 @@ export function* gerarObra(opcoes = {}) {
     if (!EXP.usoMoldeEterno && (c + 1) % (EXP.geracaoMolde ?? GERACAO_MOLDE) === 0) { usoMoldeVelho.clear(); for (const [k, v] of usoMolde) usoMoldeVelho.set(k, v); usoMolde.clear(); }
     const necessidade = +(['B2', 'B', 'M'].reduce((a0, x) => a0 + (P.G.rel[x]?.confianca || 0), 0) / 3).toFixed(2);
     capitulos.push({ ...(EXP.eventoAntes ? { elipticos, coberturaPorCena: coberturaDeEventos({ frases, elipticos }) } : {}), ...(DEC ? { roteiro: roteiroLog } : {}), necessidade, arco: pc.arco || null, numero: c + 1, titulo, plano: pc.cenas, central: pc.central, propp: [...new Set(pc.cenas.map((t) => PROPP[t]).filter(Boolean))], frases, palavras, texto });
-    sincObjetivos(E.O); { const obs = ARC.observar(c + 1, E.O, { questoes: RD.questoes, focoId: (pc.saga ? SG.arco?.gId : E.foco(pc.arco)?.id) ?? null }); if (!EXP.abandonoPorPrazo) for (const f of obs.fechadas) RD.fechar(RD.questoes.find((q) => q.id === f.questao), f.desfecho, c + 1); } /* v4.74 · P07-A-03: o desfecho do arco responde as perguntas dele */ MEM.consolidar(c + 1); // Fase 3: consolidação estruturada do capítulo (índice para os eventos)
+    sincObjetivos(E.O); { const obs = ARC.observar(c + 1, E.O, { questoes: RD.questoes, focoId: (pc.saga ? SG.arco?.gId : E.foco(pc.arco)?.id) ?? null }); if (!EXP.abandonoPorPrazo) for (const f of obs.fechadas) RD.fechar(RD.questoes.find((q) => q.id === f.questao), f.desfecho, c + 1); } PAR?.observar(c + 1, ARC.exportar().arcos); /* v4.74 · P07-A-03: o desfecho do arco responde as perguntas dele; v4.84 · P07-G-02: pares de arcos */ MEM.consolidar(c + 1); // Fase 3: consolidação estruturada do capítulo (índice para os eventos)
     { // Fase 5: ritmo medido, promessas no registro de preparações, estado do leitor, revisão das janelas
       const cc = capitulos[capitulos.length - 1];
       NI.medir(cc, { eventos: NUC.eventosDoCapitulo(c + 1), questoesAbertas: RD.questoes.filter((q) => !q.desfecho).length, questoesFechadas: RD.questoes.filter((q) => q.fechou === c + 1).length, novos: frases.filter((f) => f.tipo === 'exposicao').length });
@@ -1874,7 +1880,7 @@ export function* gerarObra(opcoes = {}) {
   const multiverso = VIAJ ? { viajante: VIAJ.identidade.nome, origem: VIAJ.origem.nome, destino: U.nome, relatorio: VIAJ.relatorio } : null;
   const canone = { ...avaliarCanone(U.eventosCanonicos, capitulos, { nivel: NIVEL_CANONE }), inseridosNoPlano: CANONE_PLANO.inseridos };
   for (const x of capitulos) if (x.frioCap) { Object.assign(x, FRIO.ler('cap', x.numero)); delete x.frioCap; } // v4.12: o resumo final volta inteiro
-  const saida = { universo: U.nome, universoId: U.id, versaoPacote: U.versao, multiverso, canone, aprendizado, criatividade, observabilidade, nucleo, memoria, agentes, narrativa, arcosNarrativos: ARC.exportar(), temas: THM ? THM.exportar() : null, dimensoes: DIM.exportar(), leitorInformacional: LI.exportar(), perguntasNarrativas: PN.exportar(), linguagem, critica, rede, metas, capitulos, registro, estado, objetivos, afeto, mundo, narrador, arco, continuidade, personagens: aliases, palavras: capitulos.reduce((s, c) => s + c.palavras, 0) };
+  const saida = { universo: U.nome, universoId: U.id, versaoPacote: U.versao, multiverso, canone, aprendizado, criatividade, observabilidade, nucleo, memoria, agentes, narrativa, arcosNarrativos: ARC.exportar(), temas: THM ? THM.exportar() : null, paralelos: PAR ? PAR.exportar() : null, dimensoes: DIM.exportar(), leitorInformacional: LI.exportar(), perguntasNarrativas: PN.exportar(), linguagem, critica, rede, metas, capitulos, registro, estado, objetivos, afeto, mundo, narrador, arco, continuidade, personagens: aliases, palavras: capitulos.reduce((s, c) => s + c.palavras, 0) };
   // v4.72 · BUG-037: fora do piloto, os dados estruturados saem com os termos do universo (o texto dos capítulos já sai)
   const VD = VOC.ativo ? (x) => adaptarDados(x, VOC.adaptar) : (x) => x;
   if (VOC.ativo) for (const k of Object.keys(saida)) if (k !== 'capitulos') saida[k] = VD(saida[k]);

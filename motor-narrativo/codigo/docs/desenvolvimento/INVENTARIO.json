@@ -1,11 +1,11 @@
 {
- "gerado": "2026-12-19T02:10:02.654Z",
+ "gerado": "2026-12-19T04:00:52.947Z",
  "totais": {
-  "modulos": 111,
-  "linhas": 23830,
-  "kb": 2090,
-  "obraKB": 271.3,
-  "naGeracao": 63,
+  "modulos": 112,
+  "linhas": 23952,
+  "kb": 2101,
+  "obraKB": 272.3,
+  "naGeracao": 64,
   "foraDaGeracao": [
    "analiseobra.js",
    "armazenamento.js",
@@ -973,8 +973,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 811,
-   "kb": 46.9,
+   "linhas": 812,
+   "kb": 47,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1096,7 +1096,8 @@
     "dimensoes.js",
     "leitor-informacional.js",
     "perguntas-narrativas.js",
-    "temas.js"
+    "temas.js",
+    "paralelos.js"
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
@@ -1470,8 +1471,8 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 1932,
-   "kb": 271.3,
+   "linhas": 1938,
+   "kb": 272.3,
    "exportacoes": 6,
    "imports": [
     "escritor.js",
@@ -1528,6 +1529,7 @@
     "leitor-informacional.js",
     "perguntas-narrativas.js",
     "temas.js",
+    "paralelos.js",
     "catalogos/index.js"
    ],
    "importadoPor": [
@@ -1590,6 +1592,22 @@
    ],
    "responsabilidade": "Motor narrativo — v4.0 · Pacotes de universo (Fase 8, seção 61).",
    "mencoesTeste": 3,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "paralelos.js": {
+   "linhas": 109,
+   "kb": 9.6,
+   "exportacoes": 5,
+   "imports": [
+    "serializacao.js"
+   ],
+   "importadoPor": [
+    "index.js",
+    "obra.js"
+   ],
+   "responsabilidade": "Paralelismos e contrastes entre arcos (seção 71 · P07-G-02).",
+   "mencoesTeste": 0,
    "naGeracao": true,
    "exposto": true
   },
@@ -2001,6 +2019,7 @@
     "nucleo.js",
     "obra.js",
     "obstaculos.js",
+    "paralelos.js",
     "perguntas-narrativas.js",
     "prosa.js",
     "rede.js",
@@ -2064,8 +2083,8 @@
    "exposto": true
   },
   "temas.js": {
-   "linhas": 171,
-   "kb": 12,
+   "linhas": 177,
+   "kb": 12.2,
    "exportacoes": 4,
    "imports": [
     "serializacao.js"

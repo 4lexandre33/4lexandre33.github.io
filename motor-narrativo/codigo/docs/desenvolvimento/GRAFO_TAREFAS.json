@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-19T02:12:03.676Z",
+ "gerado": "2026-12-19T04:01:11.733Z",
  "estados": [
   "pendente",
   "pronta",
@@ -3005,8 +3005,19 @@
    "estimativaComplexidade": 5
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/narratologia/temas.test.js › tema principal e motivos influenciam escolhas sem menção forçada",
+     "data": "2026-12-19"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/narratologia/temas.test.js › paralelismos e contrastes entre arcos",
+     "data": "2026-12-19"
+    }
+   ],
    "id": "P07-G",
    "fase": "P07",
    "titulo": "Temas, motivos e símbolos",
@@ -14409,8 +14420,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/narratologia/temas.test.js › paralelismos e contrastes entre arcos",
+     "data": "2026-12-19"
+    }
+   ],
    "id": "P07-G-02",
    "fase": "P07",
    "titulo": "paralelismos e contrastes entre arcos",

@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 4.83.0
+- **Versão do motor:** 4.84.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-19T02:12:03.676Z
+- **Grafo gerado em:** 2026-12-19T04:01:11.733Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 243 de 417
-- **Requisitos:** 206, satisfeitos 131 (63,6%)
-- **Por estado:** concluida 243 · pendente 173 · implementada 1
+- **Concluídas:** 245 de 417
+- **Requisitos:** 206, satisfeitos 132 (64,1%)
+- **Por estado:** concluida 245 · pendente 171 · implementada 1
 
 ## Como usar (Claude Code)
 
@@ -33,7 +33,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [x] | [P04](#fase-p04) | MEMÓRIA E CONHECIMENTO | 25 | 25 |
 | [ ] | [P05](#fase-p05) | AGENTES, PSICOLOGIA E SOCIEDADES | 37 | 33 |
 | [x] | [P06](#fase-p06) | PLANEJAMENTO NARRATIVO EMERGENTE | 20 | 20 |
-| [ ] | [P07](#fase-p07) | NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS | 22 | 17 |
+| [ ] | [P07](#fase-p07) | NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS | 22 | 19 |
 | [ ] | [P08](#fase-p08) | NARRADOR, DISCURSO E DRAMATIZAÇÃO | 16 | 3 |
 | [ ] | [P09](#fase-p09) | GERAÇÃO DE LINGUAGEM NATURAL | 21 | 3 |
 | [ ] | [P10](#fase-p10) | DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA | 12 | 3 |
@@ -49,7 +49,6 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 ## Próximas tarefas prontas
 
 - [ ] `P07-F-01` (P0) preparações persistentes consultadas na memória
-- [ ] `P07-G-02` (P0) paralelismos e contrastes entre arcos
 - [ ] `P12-A-01` (P0) situação = agentes + objetivos + recursos + restrições + conflito
 - [ ] `P18-A-01` (P0) catálogo de fontes motivacionais com definição operacional
 - [ ] `P18-A-02` (P0) critérios de avaliação separados das fontes
@@ -60,6 +59,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - [ ] `P15-A-01` (P1) obra.js dividido por responsabilidade com contratos
 - [ ] `P15-B-01` (P1) auditoria de todas as fórmulas listadas na seção 121
 - [ ] `P15-D-01` (P1) orçamentos adaptativos por subsistema com comportamento seguro
+- [ ] `P16-C-01` (P1) testes de arco, clímax e pagamento
 - [ ] `P16-D-01` (P1) corrupção e recuperação de salvos e frio
 - [ ] `KB-B-01` (P2) valência e frames verbais a partir das bases existentes
 - [ ] `KB-C-01` (P2) relações conceituais integradas à recuperação e à desambiguação
@@ -7922,7 +7922,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P07
 
-**NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS** — 17 de 22 tarefas concluídas.
+**NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS** — 19 de 22 tarefas concluídas.
 
 ### [x] P07-A · Arcos hierárquicos e fractais
 
@@ -8507,9 +8507,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:** —
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-### [ ] P07-G · Temas, motivos e símbolos
+### [x] P07-G · Temas, motivos e símbolos
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P07-G`
 - **Tipo:** macrotarefa
 - **Fase:** P07 — NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS
@@ -8520,22 +8520,24 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 6
 - **Seções da especificação mestra:** 71
 - **Descrição:** Temas, motivos e símbolos — requisitos: TEMAS, MOTIVOS E SIMBOLISMOS
-- **Dependências:** `P07-A` (concluída), `P07-G-01` (concluída), `P07-G-02` (pendente)
+- **Dependências:** `P07-A` (concluída), `P07-G-01` (concluída), `P07-G-02` (concluída)
 - **Subtarefas:** `P07-G-01`, `P07-G-02`
 - **Requisitos:** `REQ-SEC-071`
 - **Arquivos afetados:** —
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] todas as subtarefas concluídas com evidência
-  - [ ] requisitos da tarefa satisfeitos
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
 - **Testes obrigatórios:**
   - [ ] `tests/narratologia/temas.test.js › tema principal e motivos influenciam escolhas`
-  - [ ] `tests/narratologia/temas.test.js › paralelismos e contrastes entre arcos`
+  - [x] `tests/narratologia/temas.test.js › paralelismos e contrastes entre arcos`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/narratologia/temas.test.js › tema principal e motivos influenciam escolhas sem menção forçada` (2026-12-19)
+  - [x] teste: `tests/narratologia/temas.test.js › paralelismos e contrastes entre arcos` (2026-12-19)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [x] P07-G-01 · tema principal e motivos influenciam escolhas
@@ -8569,9 +8571,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - [x] teste: `tests/narratologia/temas.test.js › na obra: o tema aparece pelas escolhas, não por repetição` (2026-12-19)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P07-G-02 · paralelismos e contrastes entre arcos
+#### [x] P07-G-02 · paralelismos e contrastes entre arcos
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P07-G-02`
 - **Tipo:** subtarefa
 - **Fase:** P07 — NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS
@@ -8587,14 +8589,15 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** —
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] detecção de paralelo estrutural entre dois arcos
+  - [x] detecção de paralelo estrutural entre dois arcos
 - **Testes obrigatórios:**
-  - [ ] `tests/narratologia/temas.test.js › paralelismos e contrastes entre arcos`
+  - [x] `tests/narratologia/temas.test.js › paralelismos e contrastes entre arcos`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/narratologia/temas.test.js › paralelismos e contrastes entre arcos` (2026-12-19)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 
@@ -12119,7 +12122,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 3
 - **Seções da especificação mestra:** 72, 130, 140
 - **Descrição:** Testes narratológicos — requisitos: FUNDAMENTAÇÃO NARRATOLÓGICA OBRIGATÓRIA; TESTES DE ARCOS E DRAMATURGIA; EXEMPLO DE COMPORTAMENTO ESPERADO
-- **Dependências:** `P07-G` (pendente), `P16-C-01` (pendente)
+- **Dependências:** `P07-G` (concluída), `P16-C-01` (pendente)
 - **Subtarefas:** `P16-C-01`
 - **Requisitos:** `REQ-SEC-072`, `REQ-SEC-130`, `REQ-SEC-140`
 - **Arquivos afetados:** —
@@ -12148,7 +12151,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Testes narratológicos: testes de arco, clímax e pagamento.
-- **Dependências:** `P07-G` (pendente)
+- **Dependências:** `P07-G` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-072`, `REQ-SEC-130`, `REQ-SEC-140`
 - **Arquivos afetados:** —
@@ -14418,8 +14421,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `P07-E` ✓
 - [ ] **REQ-SEC-070** (seção 70) PREPARAÇÃO E PAGAMENTO — obrigatório
   - tarefas: `P07-F` (pendente)
-- [ ] **REQ-SEC-071** (seção 71) TEMAS, MOTIVOS E SIMBOLISMOS — obrigatório
-  - tarefas: `P07-G` (pendente)
+- [x] **REQ-SEC-071** (seção 71) TEMAS, MOTIVOS E SIMBOLISMOS — obrigatório
+  - tarefas: `P07-G` ✓
 - [ ] **REQ-SEC-072** (seção 72) FUNDAMENTAÇÃO NARRATOLÓGICA OBRIGATÓRIA — obrigatório
   - tarefas: `P16-C` (pendente)
 - [x] **REQ-SEC-073** (seção 73) SEPARAÇÃO ENTRE FÁBULA E DISCURSO — obrigatório
@@ -16765,8 +16768,11 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `P07-E` — teste: `tests/narratologia/misterios.test.js › mistério com verdade oculta, pistas e falsas pistas justificáveis`
 - [x] `P07-E-01` — teste: `tests/narratologia/misterios.test.js › perguntas narrativas com todos os campos da seção 67`
 - [x] `P07-E-02` — teste: `tests/narratologia/misterios.test.js › mistério com verdade oculta, pistas e falsas pistas justificáveis`
+- [x] `P07-G` — teste: `tests/narratologia/temas.test.js › tema principal e motivos influenciam escolhas sem menção forçada`
+- [x] `P07-G` — teste: `tests/narratologia/temas.test.js › paralelismos e contrastes entre arcos`
 - [x] `P07-G-01` — teste: `tests/narratologia/temas.test.js › tema principal e motivos influenciam escolhas sem menção forçada`
 - [x] `P07-G-01` — teste: `tests/narratologia/temas.test.js › na obra: o tema aparece pelas escolhas, não por repetição`
+- [x] `P07-G-02` — teste: `tests/narratologia/temas.test.js › paralelismos e contrastes entre arcos`
 
 ## Reavaliações do grafo (texto integral de PROGRESSO.md)
 

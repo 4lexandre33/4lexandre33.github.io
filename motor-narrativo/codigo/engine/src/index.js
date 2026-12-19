@@ -808,3 +808,4 @@ export { criarDimensoes, medirTrecho, DIMENSOES as DIMENSOES_DIRETOR, FONTES_DIM
 export { criarLeitorInformacional, prever as preverLeitor, entropia, surpresaDe, EXPECTATIVA_FASE, RESULTADOS, plausibilidadeResultado, absurdo, LIMIAR_VETO } from './leitor-informacional.js'; // v4.79 · P07-D-01, v4.80 · P07-D-02
 export { criarPerguntasNarrativas, CAMPOS_PERGUNTA, LIMITE_ESTAGNACAO } from './perguntas-narrativas.js'; // v4.81 · P07-E-01
 export { criarTemas, temasDoPerfil, TEMAS } from './temas.js'; // v4.83 · P07-G-01
+export { criarParalelos, detectarParalelos, formaDoArco, semelhancaForma, juntarTitulos } from './paralelos.js'; // v4.84 · P07-G-02

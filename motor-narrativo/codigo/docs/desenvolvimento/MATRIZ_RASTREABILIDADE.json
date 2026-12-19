@@ -1665,9 +1665,20 @@
    "P07-G"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/narratologia/temas.test.js › tema principal e motivos influenciam escolhas sem menção forçada",
+    "data": "2026-12-19"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/narratologia/temas.test.js › paralelismos e contrastes entre arcos",
+    "data": "2026-12-19"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-072",

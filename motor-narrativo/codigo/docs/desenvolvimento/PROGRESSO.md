@@ -2,6 +2,27 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 84 · 2026-12-19 · v4.84.0 · P07-G-02 (paralelismos e contrastes entre arcos)
+
+- **Antes:** cada arco era acompanhado sozinho. Nada notava que conquistar a confiança de Yaga e a de Shoko tinham a mesma forma, nem que o conselheiro tentou e perdeu pelo mesmo caminho em que o protagonista ganhou.
+- **O que foi feito** (`engine/src/paralelos.js`, novo):
+  - **Forma do arco:** a sequência das fases por que o arco passou, reduzida a seis passos (abertura, tentativas, aperto, crise, momento decisivo, fecho), mais o desfecho (conseguiu, perdeu, aberto). A semelhança entre duas formas é 1 − distância de edição / maior comprimento.
+  - **Três relações:** *eco* (mesmo dono, mesmo tipo ou tema, forma parecida, mesmo desfecho), *espelho* (donos diferentes, o resto igual) e *contraste* (mesmo tipo ou tema, começo parecido, desfechos opostos). Arcos com menos de três passos não entram. Cada par leva as razões ("mesmo tipo: relacional; mesmo tema; forma ADEXF+ × AXF+ (0,6)") e uma força para ordenar.
+  - **Na obra:** a detecção roda no fim de cada capítulo e vai para `obra.paralelos` (pares, contagem por tipo). Ela não muda o texto. Em 12 obras de 24 capítulos, saíram 49 pares: 46 ecos (quase sempre as confianças conquistadas, que tocam o tema) e 3 contrastes. Nenhum espelho, porque os arcos dos outros personagens raramente passam de dois passos.
+  - **Reflexão do protagonista (experimento `reflexaoParalelos`, desligado):** quando um arco do protagonista tem desfecho e rima com outro já decidido, ele percebe uma vez, numa cena quieta, no máximo a cada quatro capítulos e com cada arco em uma só. Exemplo: "Gojo se deu conta de que conquistar a confiança de Megumi e a de Yaga tinham sido, no fundo, a mesma história: o começo desconfiado, o momento em que tudo se decidiu e, por fim, o acerto." No contraste: "Tomé tinha conseguido expor o conselheiro Anselmo diante do conselho; Anselmo, não, embora tivesse tentado controlar o herdeiro e, com ele, a casa pelo mesmo caminho."
+  - **Correção no caminho:** a primeira versão só enfileirava o par no capítulo em que ele era detectado, e quase nunca havia reflexão (1 em 12 obras). Agora o arco espera ter forma (três passos) e, quando tem desfecho, procura o par mais forte com outro arco já decidido: 5 reflexões em 12 obras.
+- **A/B** (v4.83 × v4.84, 24 capítulos, 48 obras):
+  - Padrão: texto idêntico (o hash do piloto continua `9ebd7df1…`; uma obra de 24 capítulos conferida nota por nota).
+  - Com a reflexão: o texto muda em 18 obras; nova −0,032 ± 0,029, antiga +0,012, multi −0,007, relevância −0,03 ± 0,02, coesão +0,01. Nada é significativo, mas nada melhora, então a reflexão fica desligada, como manda o rollback da tarefa.
+- **Teste:** `tests/narratologia/temas.test.js › paralelismos e contrastes entre arcos`:
+  - forma e semelhança;
+  - eco, espelho e contraste detectados, e nada entre arcos sem relação ou curtos demais;
+  - títulos juntados ("a de Yaga");
+  - fila, espaçamento e um arco por reflexão;
+  - na obra, nos dois universos: pares detectados sem mudar o texto, e, no experimento, reflexões sem repetir arco.
+- **Suíte:** 538 testes passam, 2 falhas esperadas. A primeira rodada pegou um estouro de memória: a fila de reflexões crescia mesmo com a reflexão desligada, guardando arcos inteiros (0,50 KB por capítulo; o limite por estrutura é 0,5). Agora a fila só existe no experimento e guarda o mínimo; os pares ficam numa janela de 60, e os planos do tema, numa de 12, com os totais acumulados.
+- **Grafo:** P07-G-02 concluída, e com ela a macro P07-G (temas, motivos e símbolos). A seção 71 (REQ-SEC-071) fica atendida. 417 tarefas, 245 concluídas, 64,1% dos requisitos atendidos.
+
 ## Incremento 83 · 2026-12-18 · v4.83.0 · P07-G-01 (tema principal e motivos influenciam escolhas)
 
 - **Antes:** o motor não tinha tema. O "tema da cena" era só o assunto das falas (clã, poder, perigo, futuro, amizade), e nada ligava a história a um eixo de valor. A transformação do protagonista (a crença falsa enfraquecendo) existia, mas nenhuma escolha de plano ou de pensamento a levava em conta.

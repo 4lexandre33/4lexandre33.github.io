@@ -71,7 +71,7 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-068 | OPERADORES NARRATOLÓGICOS ESPECIALIZADOS | P07-B | concluida | sim | tests/narratologia/diretor.test.js › 28 dimensões medidas por nível narrativo; tests/narratologia/diretor.test.js › metas por arco, gênero e cena |
 | REQ-SEC-069 | MISTÉRIOS, SEGREDOS E REVELAÇÕES | P07-E | concluida | sim | tests/narratologia/misterios.test.js › perguntas narrativas com todos os campos da seção 67; tests/narratologia/misterios.test.js › mistério com verdade oculta, pistas e falsas pistas justificáveis |
 | REQ-SEC-070 | PREPARAÇÃO E PAGAMENTO | P07-F | pendente | não | — |
-| REQ-SEC-071 | TEMAS, MOTIVOS E SIMBOLISMOS | P07-G | pendente | não | — |
+| REQ-SEC-071 | TEMAS, MOTIVOS E SIMBOLISMOS | P07-G | concluida | sim | tests/narratologia/temas.test.js › tema principal e motivos influenciam escolhas sem menção forçada; tests/narratologia/temas.test.js › paralelismos e contrastes entre arcos |
 | REQ-SEC-072 | FUNDAMENTAÇÃO NARRATOLÓGICA OBRIGATÓRIA | P16-C | pendente | não | — |
 | REQ-SEC-073 | SEPARAÇÃO ENTRE FÁBULA E DISCURSO | P08-A | concluida | sim | tests/integracao/fabula-discurso.test.js › narrar o mesmo acontecimento por duas perspectivas |
 | REQ-SEC-074 | PLANEJAMENTO DISCURSIVO | P08-B | pendente | não | — |

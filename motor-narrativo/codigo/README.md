@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.84 · Paralelismos e contrastes entre arcos (especificação mestra v6, incremento 84)
+
+- `obra.paralelos`: os arcos que rimam (eco: o mesmo dono e a mesma forma; espelho: donos diferentes) e os que contrastam (o mesmo começo, desfechos opostos), pela forma de cada arco (as fases por que passou e o desfecho). A detecção não muda o texto. A reflexão do protagonista sobre o paralelo fica no experimento `reflexaoParalelos`: no A/B, não melhorou nenhuma nota.
+
 ## v4.83 · O tema pesa nas escolhas (especificação mestra v6, incremento 83)
 
 - `obra.temas`: o tema principal (eixo de valor, do manifesto ou do perfil do protagonista; no piloto, solidão → confiança) e os secundários. Quando o tema fica dois capítulos sem cena, o planejador ganha um método que troca uma cena de enchimento por uma cena alinhada, e o pensamento interior dá peso ao assunto do tema. Os motivos recorrentes, que seguem a crença do protagonista, ficam no experimento `motivoTema`. A/B: nova +0,19 (t 2,1) e antiga +0,15 (t 2,4), sem queda significativa.

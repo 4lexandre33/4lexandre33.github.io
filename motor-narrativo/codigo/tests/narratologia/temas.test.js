@@ -65,4 +65,49 @@ describe('temas e motivos', () => {
       expect(s.temas).toBeNull(); expect(s.capitulos.flatMap((c) => c.frases || []).some((f) => /^tema:/.test(f.fonte || ''))).toBe(false);
     }
   });
+  it('paralelismos e contrastes entre arcos', { timeout: 600000 }, () => {
+    const h = (...fs) => fs.map(([cap, para]) => ({ campo: 'fase', cap, para }));
+    const arco = (id, dono, tipo, titulo, estado, hist) => ({ id, dono, tipo, titulo, estado, historico: h(...hist) });
+    const yaga = arco('a1', 'Gojo', 'relacional', 'conquistar a confiança de Yaga', 'resolvido', [[3, 'incidente'], [3, 'comprometimento'], [5, 'complicacao'], [9, 'escalada'], [12, 'climax'], [13, 'consequencia']]);
+    const shoko = arco('a2', 'Gojo', 'relacional', 'conquistar a confiança de Shoko', 'resolvido', [[15, 'incidente'], [16, 'desenvolvimento'], [17, 'escalada'], [18, 'climax'], [19, 'resolucao']]);
+    const geto = arco('a3', 'Geto', 'relacional', 'trazer Gojo para o lado dele', 'resolvido', [[4, 'incidente'], [6, 'complicacao'], [8, 'escalada'], [10, 'climax'], [11, 'resolucao']]);
+    const kiyo = arco('a4', 'Kiyoshi', 'politico', 'controlar o herdeiro e, com ele, o clã', 'impossivel', [[2, 'incidente'], [14, 'climax'], [15, 'consequencia']]);
+    const expor = arco('a5', 'Gojo', 'politico', 'expor o conselheiro diante do conselho', 'resolvido', [[16, 'incidente'], [20, 'climax'], [21, 'resolucao']]);
+    const curto = arco('a6', 'Gojo', 'acao', 'fugir', 'resolvido', [[1, 'climax']]);
+    // a forma de um arco: passos (abertura, tentativas, aperto, crise, momento decisivo, fecho) e desfecho
+    expect(M.formaDoArco(yaga)).toEqual({ passos: 'ADEXF', desfecho: '+' }); expect(M.formaDoArco(kiyo)).toEqual({ passos: 'AXF', desfecho: '-' });
+    expect(M.semelhancaForma('ADEXF', 'ADEXF')).toBe(1); expect(M.semelhancaForma('ADEXF', 'AXF')).toBe(0.6); expect(M.semelhancaForma('', 'AXF')).toBe(0);
+    const ps = M.detectarParalelos([yaga, shoko, geto, kiyo, expor, curto], { tema: /confia/ });
+    const de = (a, b) => ps.find((p) => (p.a === a && p.b === b) || (p.a === b && p.b === a));
+    expect(de('a1', 'a2')).toMatchObject({ tipo: 'eco', semelhanca: 1 }); expect(de('a1', 'a2').razoes).toContain('mesmo tema'); // o mesmo dono, a mesma forma
+    expect(de('a1', 'a3')).toMatchObject({ tipo: 'espelho', semelhanca: 1 }); // o rival passou pelo mesmo caminho
+    expect(de('a4', 'a5')).toMatchObject({ tipo: 'contraste' }); // mesma forma, desfechos opostos
+    expect(ps.some((p) => p.a === 'a6' || p.b === 'a6')).toBe(false); // arco curto demais não tem forma para rimar
+    expect(de('a2', 'a4')).toBeUndefined(); // tipos e temas diferentes: nada
+    expect(ps[0].forca).toBeGreaterThanOrEqual(ps[ps.length - 1].forca);
+    expect(M.juntarTitulos('conquistar a confiança de Shoko', 'conquistar a confiança de Yaga')).toBe('conquistar a confiança de Shoko e a de Yaga');
+
+    // o sistema: o par entra na fila quando o segundo arco tem desfecho; a reflexão é do protagonista, uma por arco, espaçada
+    const PA = M.criarParalelos({ tema: /confia/, protagonista: 'G', nomeDe: (x) => (x === 'G' ? 'Gojo' : x) });
+    const aberto = { ...shoko, estado: 'ativo', historico: shoko.historico.slice(0, 3) };
+    PA.observar(17, [yaga, aberto, geto]); const r0 = PA.reflexao(17); expect(r0.par.tipo).toBe('espelho'); // Yaga e Geto já decididos
+    PA.registrar(17, r0); expect(PA.reflexao(18)).toBeNull();
+    PA.observar(19, [yaga, shoko, geto]); expect(PA.reflexao(19)).toBeNull(); // Yaga já foi contada; e só depois de quatro capítulos
+    const P2 = M.criarParalelos({ tema: /confia/, protagonista: 'G', nomeDe: (x) => (x === 'G' ? 'Gojo' : x) });
+    P2.observar(19, [yaga, shoko]); const r = P2.reflexao(19);
+    expect(r.texto).toBe('Gojo se deu conta de que conquistar a confiança de Shoko e a de Yaga tinham sido, no fundo, a mesma história: o começo desconfiado, as tentativas, o aperto e, por fim, o acerto.');
+    P2.registrar(19, r); expect(P2.exportar()).toMatchObject({ total: 1, porTipo: { eco: 1 }, contados: [{ cap: 19, tipo: 'eco', a: 'a1', b: 'a2' }] });
+
+    // na obra: a detecção vale sempre (sem mudar o texto); a reflexão só no experimento, e uma por arco
+    for (const universo of ['jujutsu', 'ilhas-de-sal']) {
+      const o = M.escreverObra({ capitulos: 24, semente: 'r3', universo, palavras: 1500 });
+      expect(o.paralelos.total).toBeGreaterThan(0); expect(o.paralelos.contados).toEqual([]);
+      for (const p of o.paralelos.pares) expect(['eco', 'espelho', 'contraste']).toContain(p.tipo);
+      expect(o.capitulos.flatMap((c) => c.frases || []).some((f) => /^paralelo/.test(f.fonte || ''))).toBe(false);
+      const x = M.escreverObra({ capitulos: 24, semente: 'r3', universo, palavras: 1500, experimento: { reflexaoParalelos: true } });
+      const fr = x.capitulos.flatMap((c) => (c.frases || []).filter((f) => /^paralelo entre arcos/.test(f.fonte || '')));
+      expect(fr.length).toBe(x.paralelos.contados.length); expect(fr.length).toBeGreaterThan(0);
+      const ids = x.paralelos.contados.flatMap((c) => [c.a, c.b]); expect(new Set(ids).size).toBe(ids.length);
+    }
+  });
 });
