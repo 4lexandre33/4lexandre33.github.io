@@ -580,6 +580,7 @@ var MotorNarrativo = (() => {
     SemEspaco: () => SemEspaco,
     TAXONOMIA: () => TAXONOMIA,
     TAXONOMIA3: () => TAXONOMIA3,
+    TEMAS: () => TEMAS,
     TEMPERAMENTO: () => TEMPERAMENTO,
     TEMPOS: () => TEMPOS2,
     TEMPOS_VERBAIS: () => TEMPOS_VERBAIS,
@@ -750,6 +751,7 @@ var MotorNarrativo = (() => {
     criarRegistro: () => criarRegistro,
     criarRelogio: () => criarRelogio,
     criarSaga: () => criarSaga,
+    criarTemas: () => criarTemas,
     criarTempoDoDiscurso: () => criarTempoDoDiscurso,
     criarTeoriaDaMente: () => criarTeoriaDaMente,
     criarVocabulario: () => criarVocabulario,
@@ -946,6 +948,7 @@ var MotorNarrativo = (() => {
     tamanhoDaBiblioteca: () => tamanhoDaBiblioteca,
     tamanhoDoLexico: () => tamanhoDoLexico,
     temAnacronismo: () => temAnacronismo,
+    temasDoPerfil: () => temasDoPerfil,
     tempoEPessoa: () => tempoEPessoa,
     termosDoUniverso: () => termosDoUniverso,
     tipoAceita: () => tipoAceita,
@@ -3741,7 +3744,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.82.0";
+  var VERSAO = "4.83.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -19191,7 +19194,7 @@ N11.extincao 0.5: sumir desaparecer
       const m = RT.somaT / RT.n;
       return +Math.sqrt(Math.max(0, RT.somaT2 / RT.n - m * m)).toFixed(3);
     }
-    function planejarCapitulo(cap6, { cenas: cenas2, central = null, arco = null, ferido = false, saga = false } = {}) {
+    function planejarCapitulo(cap6, { cenas: cenas2, central = null, arco = null, ferido = false, saga = false, tema = null } = {}) {
       const metodos = [{ nome: "do arco", ms: [...cenas2] }];
       const trocar = (ms, nova) => {
         const out = [...ms];
@@ -19223,6 +19226,10 @@ N11.extincao 0.5: sumir desaparecer
           }
         }
         if (feitas.length > 1) metodos.push({ nome: `demandas: ${feitas.join(", ")}`, ms, demanda: feitas });
+      }
+      if (tema && !cenas2.includes(tema.tipo)) {
+        const ms = trocar(cenas2, tema.tipo);
+        if (ms) metodos.push({ nome: `tema: ${tema.tipo}`, ms, tema });
       }
       const ult = ritmo.slice(-2);
       const quente = ult.length === 2 && ult.every((x) => x.tensao > (ritmoAntigo ? alvoTensaoAntigo : alvoTensao)(x.cap, nCap) + 0.08);
@@ -19277,7 +19284,7 @@ N11.extincao 0.5: sumir desaparecer
             r.melhor = { seq, ...pontuarSequencia(seq, { central, n: seq.length, cap1: cap6 === 1 }) };
           }
         }
-        const bonus = (m.demanda ? 2 * [].concat(m.demanda).reduce((a, tp) => a + pesoPedido(tp), 0) : 0) + (m.descompressao ? 2 : 0) + (m.nome === "respiro" ? 1.5 : 0) + (quer != null ? -forcaRitmo * Math.abs(tPlano(r.melhor.seq) - quer) : 0);
+        const bonus = (m.demanda ? 2 * [].concat(m.demanda).reduce((a, tp) => a + pesoPedido(tp), 0) : 0) + (m.descompressao ? 2 : 0) + (m.tema ? 2 * m.tema.peso : 0) + (m.nome === "respiro" ? 1.5 : 0) + (quer != null ? -forcaRitmo * Math.abs(tPlano(r.melhor.seq) - quer) : 0);
         const s = +(r.melhor.s + bonus).toFixed(3);
         avaliados.push({ metodo: m.nome, seq: r.melhor.seq, s, motivos: r.melhor.motivos, examinados: r.examinados });
         if (!melhor || s > melhor.s) melhor = { ...m, seq: r.melhor.seq, s, r };
@@ -25041,8 +25048,197 @@ ${corpo.join("\n\n")}`;
     return exporEstado({ observar, exportar, abertas: () => [...reg.values()].filter(aberta).length }, { reg, fechadas, LOG, ATO });
   }
 
+  // engine/src/temas.js
+  var TEMAS = {
+    confianca: {
+      nome: "confiança",
+      polos: ["solidão", "confiança"],
+      chaves: /confia|ningu[eé]m|sozinh|precisar de|depender|apeg|chegar perto|ajuda/i,
+      padroes: ["lealdade", "cuidado"],
+      cenas: { alianca: 1, cura: 0.8, conversa: 0.6, proposta: 0.5, pausa: 0.4 },
+      pensamentos: { amizade: 1, identidade: 0.3 },
+      motivos: {
+        porta: {
+          neg: ["{S} fechou a porta atrás de si sem olhar para trás, como fazia desde sempre.", "A porta do quarto ficou fechada a noite inteira, e ninguém bateu.", "{S} passou a tranca na porta antes de se deitar, mais por costume do que por medo."],
+          pos: ["Dessa vez, {s} deixou a porta entreaberta.", "{S} não passou a tranca na porta; se alguém precisasse, que entrasse.", "Alguém bateu na porta, e {s} abriu sem perguntar quem era."]
+        },
+        mesa: {
+          neg: ["{S} comeu de costas para a sala, no canto de sempre, e não sentiu falta de nada.", "Na mesa havia lugar para mais gente, mas {s} preferiu o canto de sempre."],
+          pos: ["Alguém pôs mais um prato na mesa, e {s} não reclamou.", "{S} chegou para o lado no banco, e sobrou espaço para mais um."]
+        }
+      }
+    },
+    liberdade: {
+      nome: "liberdade",
+      polos: ["controle", "liberdade"],
+      chaves: /livre|liberdade|regra|imposta|obedi|mandar|decidir sozinho/i,
+      padroes: ["liberdade", "independencia"],
+      cenas: { decisao: 1, politica: 0.8, segredo: 0.6, viagem: 0.5, portal: 0.5 },
+      pensamentos: { meta: 1, determinacao: 0.6 },
+      motivos: {
+        ceu: {
+          neg: ["Pela janela estreita, o céu parecia um pedaço recortado de outra coisa.", "{S} olhou para cima: o muro era mais alto do que o céu deixava ver."],
+          pos: ["{S} olhou para o céu sem muro nenhum no caminho, e achou que dava para ir longe.", "O céu estava aberto de um lado a outro, e {s} não teve pressa de voltar para dentro."]
+        }
+      }
+    },
+    poder: {
+      nome: "poder",
+      polos: ["fraqueza", "força"],
+      chaves: /forte|poder|valer|medir|energia/i,
+      padroes: ["exercicio", "status"],
+      cenas: { treino: 1, percepcao: 0.8, luta: 0.6 },
+      pensamentos: { poder: 1, determinacao: 0.4 },
+      motivos: {
+        maos: {
+          neg: ["{S} olhou para as próprias mãos e achou que eram pequenas demais para o que pediam delas.", "As mãos de {s} ainda tremiam um pouco, e ele as escondeu nos bolsos."],
+          pos: ["{S} fechou as mãos devagar; já não tremiam.", "As mãos de {s} ficaram firmes, e ele não precisou olhar para elas."]
+        }
+      }
+    },
+    protecao: {
+      nome: "proteção",
+      polos: ["perda", "proteção"],
+      chaves: /proteg|salvar|cuidar|morre|perder/i,
+      padroes: ["protecaoDosFortes", "familia"],
+      cenas: { ameaca: 0.9, cura: 0.8, luta: 0.6 },
+      pensamentos: { medo: 1, identidade: 0.3 },
+      motivos: {}
+    },
+    verdade: {
+      nome: "verdade",
+      polos: ["engano", "verdade"],
+      chaves: /verdade|segredo|mentir|descobr|esconder/i,
+      padroes: ["justica", "franqueza", "verdade"],
+      cenas: { investigacao: 1, segredo: 0.9, conversa: 0.3 },
+      pensamentos: { meta: 0.5 },
+      motivos: {}
+    },
+    pertencimento: {
+      nome: "pertencimento",
+      polos: ["exclusão", "pertencimento"],
+      chaves: /\bclã\b|fam[ií]lia|em casa|esperava|aceita|lugar/i,
+      padroes: ["tradicao", "familia"],
+      cenas: { politica: 0.7, conversa: 0.6, alianca: 0.6 },
+      pensamentos: { identidade: 1 },
+      motivos: {}
+    }
+  };
+  var PENSAMENTO_DO_TEMA = { amizade: "amizade" };
+  var ALINHADA = 0.7;
+  var CENAS_DE_MOTIVO = /* @__PURE__ */ new Set(["interior", "pausa", "viagem"]);
+  function temasDoPerfil(perfil) {
+    if (!perfil) return [];
+    const pts = {};
+    for (const [id, T2] of Object.entries(TEMAS)) {
+      let s = 0;
+      if (T2.chaves.test(perfil.necessidade || "")) s += 3;
+      if (T2.chaves.test(perfil.mentira || "")) s += 2;
+      if (T2.chaves.test(perfil.ferida || "")) s += 1;
+      for (const v of Object.values(perfil.ser || {})) if (T2.chaves.test(v)) s += 1;
+      for (const p of T2.padroes) {
+        const v = perfil.padroes?.[p] ?? perfil.desejos?.[p];
+        if (v > 0) s += v / 9;
+      }
+      pts[id] = +s.toFixed(2);
+    }
+    return Object.entries(pts).filter(([, s]) => s > 0).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([id, s]) => ({ id, s }));
+  }
+  function criarTemas({ perfil = null, declarados = null, genero = "m", rnd = Math.random } = {}) {
+    const ranking = temasDoPerfil(perfil);
+    const principal = declarados?.principal && TEMAS[declarados.principal] ? declarados.principal : ranking[0]?.id || null;
+    const secundarios = (declarados?.secundarios || ranking.slice(1).map((x) => x.id)).filter((x) => TEMAS[x] && x !== principal).slice(0, 2);
+    const origem = declarados?.principal && TEMAS[declarados.principal] ? "manifesto" : "perfil";
+    const planos = [];
+    const motivosUsados = [];
+    const pensamentos = { total: 0, alinhados: 0 };
+    function afinidade(tipo) {
+      if (!principal) return 0;
+      const a = TEMAS[principal].cenas[tipo] || 0;
+      const b = Math.max(0, ...secundarios.map((s) => (TEMAS[s].cenas[tipo] || 0) / 2));
+      return Math.max(a, b);
+    }
+    const alinhadas = (cenas2) => cenas2.filter((t2) => (TEMAS[principal]?.cenas[t2] || 0) >= ALINHADA).length;
+    function fome(cap6) {
+      const ult = planos.filter((p) => p.cap < cap6).slice(-2);
+      if (ult.length < 2) return 0;
+      const sem = ult.map((p) => p.alinhadas === 0);
+      return sem[0] && sem[1] ? 1 : sem[1] ? 0.5 : 0;
+    }
+    function sugerir3(cap6, cenas2, { disponiveis = null } = {}) {
+      if (!principal) return null;
+      const f = fome(cap6);
+      if (!f || alinhadas(cenas2)) return null;
+      const cand = Object.entries(TEMAS[principal].cenas).filter(([tp, a]) => a >= ALINHADA && !cenas2.includes(tp) && (!disponiveis || disponiveis.includes(tp))).sort((a, b) => b[1] - a[1]);
+      if (!cand.length) return null;
+      const pedidas = /* @__PURE__ */ new Map();
+      for (const p of planos) {
+        const m = /^tema: (\S+)/.exec(p.metodo || "");
+        if (m) pedidas.set(m[1], (pedidas.get(m[1]) || 0) + 1);
+      }
+      cand.sort((a, b) => (pedidas.get(a[0]) || 0) - (pedidas.get(b[0]) || 0) || b[1] - a[1]);
+      return { tipo: cand[0][0], peso: +(f * cand[0][1]).toFixed(2), tema: principal };
+    }
+    function registrarPlano(cap6, cenas2, metodo = null) {
+      planos.push({ cap: cap6, cenas: [...cenas2], alinhadas: alinhadas(cenas2), metodo });
+      if (planos.length > 400) planos.splice(0, planos.length - 400);
+    }
+    function pesarPensamentos(lista5) {
+      if (!principal) return lista5;
+      const P4 = TEMAS[principal].pensamentos;
+      const out = [...lista5];
+      for (const x of lista5) if ((P4[x] || 0) >= 0.6) out.push(x);
+      for (const [x, w] of Object.entries(P4)) if (w >= 1 && !lista5.includes(x) && PENSAMENTO_DO_TEMA[x]) out.push(x);
+      return out;
+    }
+    function registrarPensamento(x) {
+      pensamentos.total++;
+      if ((TEMAS[principal]?.pensamentos[x] || 0) >= 0.6) pensamentos.alinhados++;
+    }
+    function motivo(cap6, tipoCena, crenca, nome) {
+      if (!principal) return null;
+      const M2 = TEMAS[principal].motivos;
+      const ids = Object.keys(M2);
+      if (!ids.length || !CENAS_DE_MOTIVO.has(tipoCena)) return null;
+      const ult = motivosUsados[motivosUsados.length - 1];
+      if (ult && cap6 - ult.cap < 3) return null;
+      const polo = crenca == null || crenca >= 5 ? "neg" : "pos";
+      const recentes = new Set(motivosUsados.slice(-6).map((m) => m.texto0));
+      const opcoes = [];
+      for (const id2 of ids) for (const t2 of M2[id2][polo]) if (!recentes.has(t2)) opcoes.push([id2, t2]);
+      if (!opcoes.length) return null;
+      const usadosId = /* @__PURE__ */ new Map();
+      for (const m of motivosUsados) usadosId.set(m.motivo, (usadosId.get(m.motivo) || 0) + 1);
+      const menos = Math.min(...opcoes.map(([id2]) => usadosId.get(id2) || 0));
+      const pool = opcoes.filter(([id2]) => (usadosId.get(id2) || 0) === menos);
+      const [id, t0] = pool[Math.floor(rnd() * pool.length)];
+      const pron = genero === "f" ? "ela" : "ele";
+      const texto = t0.replace(/\{S\}/g, nome || pron.replace(/^./, (c) => c.toUpperCase())).replace(/\{s\}/g, pron).replace(/\bele\b(?= as escondeu| não precisou)/g, pron);
+      return { motivo: id, polo, texto, texto0: t0 };
+    }
+    function registrarMotivo(cap6, tipoCena, m) {
+      motivosUsados.push({ cap: cap6, cena: tipoCena, motivo: m.motivo, polo: m.polo, texto0: m.texto0 });
+      if (motivosUsados.length > 200) motivosUsados.splice(0, motivosUsados.length - 200);
+    }
+    function exportar() {
+      const comTema = planos.filter((p) => p.alinhadas > 0).length;
+      return {
+        principal: principal && { id: principal, nome: TEMAS[principal].nome, polos: TEMAS[principal].polos },
+        secundarios: secundarios.map((s) => ({ id: s, nome: TEMAS[s].nome })),
+        origem,
+        ranking: ranking.slice(0, 4),
+        capitulosComCenaDoTema: comTema,
+        capitulosPlanejados: planos.length,
+        metodosTema: planos.filter((p) => /^tema/.test(p.metodo || "")).map((p) => p.cap),
+        pensamentos: { ...pensamentos },
+        motivos: motivosUsados.map(({ cap: cap6, cena, motivo: m, polo }) => ({ cap: cap6, cena, motivo: m, polo }))
+      };
+    }
+    return exporEstado({ principal, secundarios, afinidade, fome, sugerir: sugerir3, registrarPlano, pesarPensamentos, registrarPensamento, motivo, registrarMotivo, exportar }, { planos, motivosUsados, pensamentos });
+  }
+
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.82.0";
+  var VERSAO_CHECKPOINT = "4.83.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v) => verboDoMundo(v.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v) => !verboDoMundo(v.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -25488,6 +25684,7 @@ estudar de perto||peq fixo
     const DIM = criarDimensoes({ genero: opcoes.generoNarrativo || U.generoNarrativo || opcoes.genero || U.genero || "realista", metasUniverso: U.metasDiretor });
     const LI = criarLeitorInformacional();
     const PN = criarPerguntasNarrativas();
+    const THM = opcoes.experimento?.semTema ? null : criarTemas({ perfil: MOT.perfil("G"), declarados: U.temas || null, genero: P4.G?.genero || "m", rnd: rndDe2("tema") });
     const revelarMandante = (cap6, frase, escolher3) => {
       const mr = NI.revelar("mandante", "X", cap6);
       if (!mr || opcoes.experimento?.semExplicarFalsas) return mr;
@@ -25541,11 +25738,16 @@ estudar de perto||peq fixo
         const decisaoArco = EXP.diretorDecide ? { decisor: "diretor", escolha: tipo } : { decisor: "protagonista", ...AG2.ultimaDecisaoArco()?.cap === c + 1 ? AG2.ultimaDecisaoArco() : { escolha: tipo } };
         const a = ARCO_POR_TIPO[tipo] || ARCO[3];
         let cenas2 = [...a.cenas];
+        let metodoPlano = null;
         if (EXP.semNarrativa) for (let i = cenas2.length - 1; i > 0; i--) {
           const j = Math.floor(rndD() * (i + 1));
           [cenas2[i], cenas2[j]] = [cenas2[j], cenas2[i]];
         }
-        else cenas2 = NI.planejarCapitulo(c + 1, { cenas: cenas2, central: a.central, arco: tipo, ferido: P4.G.ferido }).cenas;
+        else {
+          const pl = NI.planejarCapitulo(c + 1, { cenas: cenas2, central: a.central, arco: tipo, ferido: P4.G.ferido, tema: THM && !EXP.semMetodoTema ? THM.sugerir(c + 1, cenas2) : null });
+          cenas2 = pl.cenas;
+          metodoPlano = pl.metodo;
+        }
         let titulo = a.titulos.find((t2) => !titulosUsados.has(t2));
         if (!titulo) {
           const foco = E2.foco(tipo);
@@ -25557,7 +25759,7 @@ estudar de perto||peq fixo
         titulosUsados.add(titulo);
         const contra = tipo === "dano" ? E2.mundo.toji === "ativo" ? "A2" : "inimigo" : a.contra;
         const com = tipo === "aliado" ? E2.alvoAliado() : a.com;
-        plano[c] = { titulo, central: a.central, contra, com, cenas: cenas2, arco: tipo, decisaoArco };
+        plano[c] = { titulo, central: a.central, contra, com, cenas: cenas2, arco: tipo, decisaoArco, ...metodoPlano ? { metodo: metodoPlano } : {} };
         for (const f of opcoes.fixos || []) if (f.capitulo === c + 1) Object.assign(plano[c], f);
       }
       return plano[c];
@@ -26108,7 +26310,7 @@ estudar de perto||peq fixo
       }],
       ...Object.fromEntries(Object.entries(RNGS).map(([k, r]) => ["rng:" + k, escalarRng(r)]))
     });
-    const SISTEMAS = { NUC, MEM, AG: AG2, NI, GC, CAS, E: E2, AF, MOT, OB, SG, ARC, DIM, LI, PN, DISC, DLG, DIV, FOC, G: G2, MW, REL: REL2, RD, MT, ...APR ? { APR } : {}, ...FRIO ? { FRIO } : {}, OBRA: ESTADO_OBRA };
+    const SISTEMAS = { NUC, MEM, AG: AG2, NI, GC, CAS, E: E2, AF, MOT, OB, SG, ARC, DIM, LI, PN, ...THM ? { THM } : {}, DISC, DLG, DIV, FOC, G: G2, MW, REL: REL2, RD, MT, ...APR ? { APR } : {}, ...FRIO ? { FRIO } : {}, OBRA: ESTADO_OBRA };
     const CKA = Math.max(0, Math.floor(Number(opcoes.checkpointACada) || 0));
     const CTRL = opcoes.controle || null;
     const CKP = !(CKA || opcoes.retomar || CTRL) ? null : criarCheckpointer({ sistemas: SISTEMAS, estaticos: dadosDoMotor(), classes: { Objetivos }, versao: VERSAO_CHECKPOINT, referencias: { classe: resolver }, fabricas: { ...FAB, ...E2.FABRICAS, ...SG.FABRICAS, ...AG2.FABRICAS, ...NI.FABRICAS } });
@@ -26278,6 +26480,7 @@ estudar de perto||peq fixo
         const manter = new Set(pc.cenas.map((_, i) => i).filter((i) => i < k - (ci >= k ? 1 : 0)).concat(ci >= 0 ? [ci] : []));
         pc.cenas = pc.cenas.filter((_, i) => manter.has(i));
       }
+      THM?.registrarPlano(c + 1, pc.cenas, pc.metodo || null);
       {
         const js = JSON.stringify(pc);
         AG2.simular(c + 1, { relevantes: Object.keys(P4).filter((id) => id !== "G" && js.includes(`"${id}"`)) });
@@ -27668,9 +27871,12 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       });
       const CENA = {
         interior: () => {
-          const temas = c === 0 ? ["despertar", "identidade", "meta"] : ["meta", "identidade", "poder", "medo", "determinacao"];
+          const temas0 = c === 0 ? ["despertar", "identidade", "meta"] : ["meta", "identidade", "poder", "medo", "determinacao"];
+          const temas = THM && !EXP.semPesoTema ? THM.pesarPensamentos(temas0) : temas0;
           encher(() => {
-            pensar(escolher2(temas, "tema" + c));
+            const tm = escolher2(temas, "tema" + c);
+            THM?.registrarPensamento(tm);
+            pensar(tm);
             if (rnd() < 0.5) acao("G");
             if (rnd() < 0.35) sentir();
             if (rnd() < 0.25) figurante();
@@ -28154,6 +28360,10 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         const metaCena = meta;
         if (tipo !== "luta") meta = palavras5 + alvoCena2 * (0.5 + rnd() * 0.25);
         (CENA[tipo] || CENA.interior)(ctx.outro || (ctx.outro = outroDe(tipo)));
+        if (THM && EXP.motivoTema) {
+          const mt = THM.motivo(c + 1, tipo, MOT.crenca("G"), P4.G.nome);
+          if (mt && frase(mt.texto, { tipo: "interior", quem: "G", funcao: "interiorizar", fonte: `tema: motivo ${mt.motivo} (${mt.polo === "neg" ? "polo de partida" : "polo de chegada"})` })) THM.registrarMotivo(c + 1, tipo, mt);
+        }
         if (DEC) RNGS.mundo.estadoRng = hashSem(`${opcoes.semente ?? "obra"}|acaso|${c + 1}|${k}`);
         if (!EXP.semEventos && tipo !== "luta" && (GD ? GD.plot() : rnd()) < 0.3) {
           const ev = MW.acontecer(realizarEvento);
@@ -28680,7 +28890,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       Object.assign(x, FRIO.ler("cap", x.numero));
       delete x.frioCap;
     }
-    const saida = { universo: U.nome, universoId: U.id, versaoPacote: U.versao, multiverso, canone, aprendizado, criatividade, observabilidade, nucleo, memoria, agentes, narrativa, arcosNarrativos: ARC.exportar(), dimensoes: DIM.exportar(), leitorInformacional: LI.exportar(), perguntasNarrativas: PN.exportar(), linguagem, critica, rede, metas, capitulos, registro, estado: estado2, objetivos, afeto, mundo: mundo2, narrador, arco, continuidade, personagens: aliases, palavras: capitulos.reduce((s, c) => s + c.palavras, 0) };
+    const saida = { universo: U.nome, universoId: U.id, versaoPacote: U.versao, multiverso, canone, aprendizado, criatividade, observabilidade, nucleo, memoria, agentes, narrativa, arcosNarrativos: ARC.exportar(), temas: THM ? THM.exportar() : null, dimensoes: DIM.exportar(), leitorInformacional: LI.exportar(), perguntasNarrativas: PN.exportar(), linguagem, critica, rede, metas, capitulos, registro, estado: estado2, objetivos, afeto, mundo: mundo2, narrador, arco, continuidade, personagens: aliases, palavras: capitulos.reduce((s, c) => s + c.palavras, 0) };
     const VD = VOC2.ativo ? (x) => adaptarDados(x, VOC2.adaptar) : (x) => x;
     if (VOC2.ativo) {
       for (const k of Object.keys(saida)) if (k !== "capitulos") saida[k] = VD(saida[k]);

@@ -1,11 +1,11 @@
 {
- "gerado": "2026-12-19T01:00:09.072Z",
+ "gerado": "2026-12-19T02:10:02.654Z",
  "totais": {
-  "modulos": 110,
-  "linhas": 23649,
-  "kb": 2076,
-  "obraKB": 269.9,
-  "naGeracao": 62,
+  "modulos": 111,
+  "linhas": 23830,
+  "kb": 2090,
+  "obraKB": 271.3,
+  "naGeracao": 63,
   "foraDaGeracao": [
    "analiseobra.js",
    "armazenamento.js",
@@ -973,8 +973,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 810,
-   "kb": 46.8,
+   "linhas": 811,
+   "kb": 46.9,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1095,7 +1095,8 @@
     "arcos-narrativos.js",
     "dimensoes.js",
     "leitor-informacional.js",
-    "perguntas-narrativas.js"
+    "perguntas-narrativas.js",
+    "temas.js"
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
@@ -1411,8 +1412,8 @@
    "exposto": true
   },
   "narrativa.js": {
-   "linhas": 413,
-   "kb": 39,
+   "linhas": 415,
+   "kb": 39.3,
    "exportacoes": 11,
    "imports": [
     "serializacao.js"
@@ -1469,8 +1470,8 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 1925,
-   "kb": 269.9,
+   "linhas": 1932,
+   "kb": 271.3,
    "exportacoes": 6,
    "imports": [
     "escritor.js",
@@ -1526,6 +1527,7 @@
     "dimensoes.js",
     "leitor-informacional.js",
     "perguntas-narrativas.js",
+    "temas.js",
     "catalogos/index.js"
    ],
    "importadoPor": [
@@ -2004,7 +2006,8 @@
     "rede.js",
     "saga.js",
     "semantica.js",
-    "seres.js"
+    "seres.js",
+    "temas.js"
    ],
    "responsabilidade": "Motor narrativo — v4.3 · Serialização de grafos de estado (P02-D, BUG-030).",
    "mencoesTeste": 0,
@@ -2058,6 +2061,22 @@
    "responsabilidade": "Terceiro nível da taxonomia: subtipos dos subtipos.",
    "mencoesTeste": 0,
    "naGeracao": false,
+   "exposto": true
+  },
+  "temas.js": {
+   "linhas": 171,
+   "kb": 12,
+   "exportacoes": 4,
+   "imports": [
+    "serializacao.js"
+   ],
+   "importadoPor": [
+    "index.js",
+    "obra.js"
+   ],
+   "responsabilidade": "Temas e motivos (seção 71 · P07-G-01).",
+   "mencoesTeste": 0,
+   "naGeracao": true,
    "exposto": true
   },
   "tempo.js": {

@@ -2,6 +2,26 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 83 · 2026-12-18 · v4.83.0 · P07-G-01 (tema principal e motivos influenciam escolhas)
+
+- **Antes:** o motor não tinha tema. O "tema da cena" era só o assunto das falas (clã, poder, perigo, futuro, amizade), e nada ligava a história a um eixo de valor. A transformação do protagonista (a crença falsa enfraquecendo) existia, mas nenhuma escolha de plano ou de pensamento a levava em conta.
+- **O que foi feito** (`engine/src/temas.js`, novo):
+  - **Tema como eixo de valor:** catálogo de seis temas (confiança, liberdade, poder, proteção, verdade, pertencimento). Cada um tem dois polos, a afinidade de cada tipo de cena, os assuntos de pensamento alinhados, as pistas no perfil e motivos recorrentes.
+  - **De onde vem o tema:** do manifesto do universo (campo opcional `temas: { principal, secundarios }`) ou do perfil do protagonista, pontuado pela necessidade (peso 3), mentira (2), ferida (1), nível SER (1) e padrões morais. No piloto e nas Ilhas de Sal sai **confiança** (solidão → confiança), com liberdade e poder como secundários.
+  - **No plano do capítulo:** quando o tema principal fica dois capítulos sem cena alinhada, o planejador ganha o método `tema: <cena>`, que troca uma cena de enchimento pela cena alinhada (bônus 2 × fome × afinidade). O método disputa com os outros e não é obrigado a vencer. Entre as cenas alinhadas, a que o tema pediu menos vezes vem primeiro. Em 8 obras de 24 capítulos, o método venceu 16 vezes (2 por obra), e os capítulos com cena do tema passaram de 55 para 70 de 192.
+  - **No pensamento:** entre os assuntos de um pensamento interior, o alinhado ganha mais uma cópia na lista sorteada, sem tirar os outros. 17% dos pensamentos interiores passam a ser do tema (antes, 0%).
+  - **Sem menção forçada:** sem fome não há método; a palavra do tema não se multiplica (o teste compara com a obra sem tema); a obra exporta `temas` (principal, secundários, origem, capítulos com cena do tema, métodos e pensamentos).
+  - **Motivos recorrentes (experimento `motivoTema`, desligado):** uma imagem concreta do tema volta de tempos em tempos (no máximo uma por capítulo, três capítulos de intervalo, circulando entre as imagens, só em cena quieta: interior, pausa ou viagem). O polo segue a crença falsa do protagonista: enquanto ela é forte, "Gojo passou a tranca na porta antes de se deitar"; quando enfraquece, "Gojo não passou a tranca na porta; se alguém precisasse, que entrasse". O motivo mostra e não nomeia o tema.
+- **A/B** (v4.82 publicada × v4.83; mesmas sementes e mesmo avaliador):
+  - 24 capítulos (48 obras), configuração final (plano + pensamento): nova +0,188 ± 0,089 (t 2,11), antiga +0,152 ± 0,065 (t 2,35), multi +0,055 ± 0,041; relevância +0,11, diálogos +0,24, naturalidade +0,18; coesão 0,00. Diversidade −0,29 ± 0,32, sem significância.
+  - A primeira versão do método pedia sempre a mesma cena (aliança): multi +0,037, mas coesão −0,08 ± 0,03, concentrada nos capítulos do método (−0,24). Com o rodízio entre as cenas alinhadas, a coesão voltou a −0,02 ± 0,03 e a multi subiu para +0,060 (t 2,05).
+  - Motivos ligados (sobre a configuração final): emocional +0,36 ± 0,17 (t 2,1), mas nova −0,09, antiga −0,09, diálogos −0,20 e relevância −0,09, sem significância. Fora das conversas, os diálogos melhoram, mas nova e antiga continuam caindo. Por isso ficam desligados.
+  - 8 capítulos (48 obras): o texto muda em todas (o pensamento alinhado aparece desde o capítulo 1), e nenhuma nota muda de forma significativa (multi +0,032 ± 0,067).
+  - O hash do piloto muda: `9ebd7df1…` (antes `67fa8349…`). Com `experimento.semTema`, a obra sai como na v4.82.
+- **Teste:** `tests/narratologia/temas.test.js › tema principal e motivos influenciam escolhas sem menção forçada` (tema pelo perfil ou pelo manifesto; fome e sugestão; o método do tema vence o do arco e entra no plano; peso no pensamento; motivo espaçado, por cena, pelo polo da crença, sem repetir frase) e `› na obra: o tema aparece pelas escolhas, não por repetição` (dois universos: nem todo capítulo trabalha o tema; a palavra do tema não se multiplica; motivos espaçados e sem nomear o tema; pensamentos alinhados são minoria; motivos desligados por padrão; sem o tema, nada muda).
+- **Suíte:** 537 testes passam, 2 falhas esperadas.
+- **Grafo:** P07-G-01 concluída (a P07-G-02, paralelismos e contrastes entre arcos, fica pronta). 417 tarefas, 243 concluídas, 63,6% dos requisitos atendidos (o requisito da seção 71 só fecha com a P07-G-02).
+
 ## Incremento 82 · 2026-12-18 · v4.82.0 · P07-E-02 (mistério com verdade oculta, pistas e falsas pistas justificáveis)
 
 - **Antes:** os mistérios do diretor já tinham verdade oculta, pistas verdadeiras, evidências ambíguas e a hipótese do leitor. As revelações eram consistentes (em 12 obras, 23 mistérios, nenhum revelado antes de todas as pistas), mas só por convenção de quem chamava `revelar`.

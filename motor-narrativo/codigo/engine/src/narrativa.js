@@ -229,7 +229,7 @@ export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6, ri
    * Decompõe a tarefa "capítulo" do arco em cenas. Métodos: o do arco e os que trocam uma cena de enchimento pelo que
    * o estado pede (demanda de tratamento, de investigação, de política, de encontro, ou de respiro depois de capítulos tensos).
    */
-  function planejarCapitulo(cap, { cenas, central = null, arco = null, ferido = false, saga = false } = {}) {
+  function planejarCapitulo(cap, { cenas, central = null, arco = null, ferido = false, saga = false, tema = null } = {}) {
     const metodos = [{ nome: 'do arco', ms: [...cenas] }];
     const trocar = (ms, nova) => { const out = [...ms]; for (const e of ENCHIMENTO) { const i = out.lastIndexOf(e); if (i >= 0 && out.filter((x) => x === e).length > 1) { out[i] = nova; return out; } } return null; };
     const dem = demandas.filter((d) => d.ate >= cap && !d.atendida);
@@ -237,6 +237,8 @@ export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6, ri
     const pesoPedido = (tp) => (tp === 'cura' && ferido ? 1 : Math.max(0, ...dem.filter((d) => d.tipo === tp).map((d) => d.peso ?? 1))); // v4.81: pedido de pergunta parada pesa 0,5
     for (const tp of pede) if (!cenas.includes(tp)) { const ms = trocar(cenas, tp); if (ms) metodos.push({ nome: `demanda: ${tp}`, ms, demanda: tp }); }
     if (pede.size > 1) { let ms = [...cenas]; const feitas = []; for (const tp of pede) if (!ms.includes(tp)) { const m2 = trocar(ms, tp); if (m2) { ms = m2; feitas.push(tp); } } if (feitas.length > 1) metodos.push({ nome: `demandas: ${feitas.join(', ')}`, ms, demanda: feitas }); }
+    // v4.83 · P07-G-01: o tema principal sem cena há dois capítulos vira um método (uma cena de enchimento dá lugar à cena alinhada); disputa com os outros
+    if (tema && !cenas.includes(tema.tipo)) { const ms = trocar(cenas, tema.tipo); if (ms) metodos.push({ nome: `tema: ${tema.tipo}`, ms, tema }); }
     const ult = ritmo.slice(-2); const quente = ult.length === 2 && ult.every((x) => x.tensao > (ritmoAntigo ? alvoTensaoAntigo : alvoTensao)(x.cap, nCap) + 0.08);
     if (quente) { const i = cenas.findIndex((x, j) => t(x) > 0.7 && x !== central && cenas.indexOf(x) !== j); if (i >= 0) { const ms = [...cenas]; ms[i] = 'pausa'; metodos.push({ nome: 'respiro', ms }); } }
     // v4.63 · seção 65: o pedido do controlador (alvo corrigido pelo erro) também escolhe a composição — respiro quando o
@@ -261,7 +263,7 @@ export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6, ri
       // descompressão: o capítulo abre pela reação (sequela) ao clímax — uma cena interior ou de pausa vai para a frente
       if (m.descompressao && !SEQUELA_ABRE.has(r.melhor.seq[0])) { const seq = [...r.melhor.seq]; const i = seq.findIndex((x) => SEQUELA_ABRE.has(x)); if (i > 0) { seq.unshift(...seq.splice(i, 1)); r.melhor = { seq, ...pontuarSequencia(seq, { central, n: seq.length, cap1: cap === 1 }) }; } }
       // demanda atendida vale ponto (o plano serve ao estado); respiro só vale se o ritmo pede; a descompressão pedida vale como demanda
-      const bonus = (m.demanda ? 2 * [].concat(m.demanda).reduce((a, tp) => a + pesoPedido(tp), 0) : 0) + (m.descompressao ? 2 : 0) + (m.nome === 'respiro' ? 1.5 : 0) + (quer != null ? -forcaRitmo * Math.abs(tPlano(r.melhor.seq) - quer) : 0);
+      const bonus = (m.demanda ? 2 * [].concat(m.demanda).reduce((a, tp) => a + pesoPedido(tp), 0) : 0) + (m.descompressao ? 2 : 0) + (m.tema ? 2 * m.tema.peso : 0) + (m.nome === 'respiro' ? 1.5 : 0) + (quer != null ? -forcaRitmo * Math.abs(tPlano(r.melhor.seq) - quer) : 0);
       const s = +(r.melhor.s + bonus).toFixed(3);
       avaliados.push({ metodo: m.nome, seq: r.melhor.seq, s, motivos: r.melhor.motivos, examinados: r.examinados });
       if (!melhor || s > melhor.s) melhor = { ...m, seq: r.melhor.seq, s, r };

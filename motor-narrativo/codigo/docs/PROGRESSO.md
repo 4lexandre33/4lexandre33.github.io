@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-18 · v4.83.0 · Especificação mestra v6, incremento 83 (o livro passa a ter um tema)
+
+Um romance fala de alguma coisa por baixo do que acontece. A história do Gojo, por exemplo, é sobre aprender a confiar em alguém de novo. Agora o motor sabe disso. Ele tira o tema do próprio protagonista (o que ele acredita errado e o que precisa aprender), ou do universo, se o universo disser. E usa o tema nas escolhas, sem escrever a palavra o tempo todo: quando o assunto some por dois capítulos, o plano do capítulo seguinte ganha uma cena que o trabalha (uma aliança, um cuidado), e os pensamentos do protagonista voltam a ele de vez em quando. Na avaliação com as mesmas sementes, as notas do texto subiram sem que nada piorasse. Os motivos recorrentes (uma porta que ele tranca, e que um dia deixa aberta) estão prontos, mas ficam desligados: deixaram a parte emocional melhor, e o resto, um pouco pior.
+
 ## 2026-12-18 · v4.82.0 · Especificação mestra v6, incremento 82 (mistério que joga limpo)
 
 Um bom mistério engana o leitor, mas de forma justa: no fim, tudo se explica. Agora o motor faz isso. A verdade só é revelada depois que todas as pistas verdadeiras apareceram, para o leitor ter tido a chance de descobrir sozinho. E toda pista que apontou para um inocente é explicada na hora da revelação. Por exemplo: "Agora as outras peças também se encaixavam: Geto só queria trazer Gojo para o lado dele; os sinais que pareciam apontar para Geto nunca tiveram a ver com quem pagou o assassino." Nas comparações, o texto melhorou em coesão e emoção, sem piorar em nada. Também passei a gerar o grafo de tarefas completo em um arquivo Markdown.

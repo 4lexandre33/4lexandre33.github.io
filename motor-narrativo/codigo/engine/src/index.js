@@ -807,3 +807,4 @@ export { criarArcos, tipoDeArco, TIPOS_ARCO, NIVEIS_ARCO, FASES_ARCO, TRANSICOES
 export { criarDimensoes, medirTrecho, DIMENSOES as DIMENSOES_DIRETOR, FONTES_DIMENSAO, METAS_GENERO, METAS_FASE, METAS_TIPO_ARCO, METAS_CENA, metasDoGenero, alvoCapitulo, alvoCena, recomendar } from './dimensoes.js'; // v4.75 · P07-B-01 (DIMENSOES já é a lista da avaliação do texto)
 export { criarLeitorInformacional, prever as preverLeitor, entropia, surpresaDe, EXPECTATIVA_FASE, RESULTADOS, plausibilidadeResultado, absurdo, LIMIAR_VETO } from './leitor-informacional.js'; // v4.79 · P07-D-01, v4.80 · P07-D-02
 export { criarPerguntasNarrativas, CAMPOS_PERGUNTA, LIMITE_ESTAGNACAO } from './perguntas-narrativas.js'; // v4.81 · P07-E-01
+export { criarTemas, temasDoPerfil, TEMAS } from './temas.js'; // v4.83 · P07-G-01

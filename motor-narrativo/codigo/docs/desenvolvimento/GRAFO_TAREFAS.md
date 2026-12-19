@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 4.82.0
+- **Versão do motor:** 4.83.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-19T01:05:19.370Z
+- **Grafo gerado em:** 2026-12-19T02:12:03.676Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 242 de 417
+- **Concluídas:** 243 de 417
 - **Requisitos:** 206, satisfeitos 131 (63,6%)
-- **Por estado:** concluida 242 · pendente 174 · implementada 1
+- **Por estado:** concluida 243 · pendente 173 · implementada 1
 
 ## Como usar (Claude Code)
 
@@ -33,7 +33,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [x] | [P04](#fase-p04) | MEMÓRIA E CONHECIMENTO | 25 | 25 |
 | [ ] | [P05](#fase-p05) | AGENTES, PSICOLOGIA E SOCIEDADES | 37 | 33 |
 | [x] | [P06](#fase-p06) | PLANEJAMENTO NARRATIVO EMERGENTE | 20 | 20 |
-| [ ] | [P07](#fase-p07) | NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS | 22 | 16 |
+| [ ] | [P07](#fase-p07) | NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS | 22 | 17 |
 | [ ] | [P08](#fase-p08) | NARRADOR, DISCURSO E DRAMATIZAÇÃO | 16 | 3 |
 | [ ] | [P09](#fase-p09) | GERAÇÃO DE LINGUAGEM NATURAL | 21 | 3 |
 | [ ] | [P10](#fase-p10) | DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA | 12 | 3 |
@@ -49,7 +49,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 ## Próximas tarefas prontas
 
 - [ ] `P07-F-01` (P0) preparações persistentes consultadas na memória
-- [ ] `P07-G-01` (P0) tema principal e motivos influenciam escolhas
+- [ ] `P07-G-02` (P0) paralelismos e contrastes entre arcos
 - [ ] `P12-A-01` (P0) situação = agentes + objetivos + recursos + restrições + conflito
 - [ ] `P18-A-01` (P0) catálogo de fontes motivacionais com definição operacional
 - [ ] `P18-A-02` (P0) critérios de avaliação separados das fontes
@@ -7922,7 +7922,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P07
 
-**NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS** — 16 de 22 tarefas concluídas.
+**NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS** — 17 de 22 tarefas concluídas.
 
 ### [x] P07-A · Arcos hierárquicos e fractais
 
@@ -8520,7 +8520,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 6
 - **Seções da especificação mestra:** 71
 - **Descrição:** Temas, motivos e símbolos — requisitos: TEMAS, MOTIVOS E SIMBOLISMOS
-- **Dependências:** `P07-A` (concluída), `P07-G-01` (pendente), `P07-G-02` (pendente)
+- **Dependências:** `P07-A` (concluída), `P07-G-01` (concluída), `P07-G-02` (pendente)
 - **Subtarefas:** `P07-G-01`, `P07-G-02`
 - **Requisitos:** `REQ-SEC-071`
 - **Arquivos afetados:** —
@@ -8538,9 +8538,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:** —
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P07-G-01 · tema principal e motivos influenciam escolhas
+#### [x] P07-G-01 · tema principal e motivos influenciam escolhas
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P07-G-01`
 - **Tipo:** subtarefa
 - **Fase:** P07 — NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS
@@ -8556,15 +8556,17 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** —
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] candidato alinhado ao tema ganha peso
-  - [ ] sem menção forçada
+  - [x] candidato alinhado ao tema ganha peso
+  - [x] sem menção forçada
 - **Testes obrigatórios:**
   - [ ] `tests/narratologia/temas.test.js › tema principal e motivos influenciam escolhas`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/narratologia/temas.test.js › tema principal e motivos influenciam escolhas sem menção forçada` (2026-12-19)
+  - [x] teste: `tests/narratologia/temas.test.js › na obra: o tema aparece pelas escolhas, não por repetição` (2026-12-19)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [ ] P07-G-02 · paralelismos e contrastes entre arcos
@@ -8579,7 +8581,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Temas, motivos e símbolos: paralelismos e contrastes entre arcos.
-- **Dependências:** `P07-A` (concluída), `P07-G-01` (pendente)
+- **Dependências:** `P07-A` (concluída), `P07-G-01` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-071`
 - **Arquivos afetados:** —
@@ -16763,6 +16765,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `P07-E` — teste: `tests/narratologia/misterios.test.js › mistério com verdade oculta, pistas e falsas pistas justificáveis`
 - [x] `P07-E-01` — teste: `tests/narratologia/misterios.test.js › perguntas narrativas com todos os campos da seção 67`
 - [x] `P07-E-02` — teste: `tests/narratologia/misterios.test.js › mistério com verdade oculta, pistas e falsas pistas justificáveis`
+- [x] `P07-G-01` — teste: `tests/narratologia/temas.test.js › tema principal e motivos influenciam escolhas sem menção forçada`
+- [x] `P07-G-01` — teste: `tests/narratologia/temas.test.js › na obra: o tema aparece pelas escolhas, não por repetição`
 
 ## Reavaliações do grafo (texto integral de PROGRESSO.md)
 

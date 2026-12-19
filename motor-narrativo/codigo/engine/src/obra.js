@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.82.0';
+export const VERSAO_CHECKPOINT = '4.83.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario, adaptarDados } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -88,6 +88,7 @@ import { criarArcos } from './arcos-narrativos.js';
 import { criarDimensoes } from './dimensoes.js';
 import { criarLeitorInformacional } from './leitor-informacional.js';
 import { criarPerguntasNarrativas } from './perguntas-narrativas.js';
+import { criarTemas } from './temas.js';
 import { CATALOGOS } from './catalogos/index.js';
 // K1: palavras de emoção que não podem aparecer em frase comum se o humor do protagonista for o oposto
 const POS_RX = /(^|[^\p{L}])(sorri\p{L}*|riu|ria|riam|rindo|risada\p{L}*|alegr\p{L}*|feliz\p{L}*|content\p{L}*|aliviad\p{L}*|achou graça|quase riu|satisfeit\p{L}*|animad\p{L}*)(?![\p{L}])/iu;
@@ -490,6 +491,8 @@ export function* gerarObra(opcoes = {}) {
   const DIM = criarDimensoes({ genero: opcoes.generoNarrativo || U.generoNarrativo || opcoes.genero || U.genero || 'realista', metasUniverso: U.metasDiretor }); // v4.75 · P07-B-01: 28 dimensões por cena, capítulo, arco e obra; v4.76 · P07-B-02: metas por gênero, arco e cena (só mede e compara)
   const LI = criarLeitorInformacional(); // v4.79 · P07-D-01: suspense, curiosidade e surpresa pelo modelo do leitor (bits)
   const PN = criarPerguntasNarrativas(); // v4.81 · P07-E-01: perguntas narrativas persistentes (seção 67) e gestão da estagnação
+  // v4.83 · P07-G-01: tema principal e motivos (seção 71) — do manifesto ou do perfil do protagonista; pesam nas escolhas sem obrigar menção
+  const THM = opcoes.experimento?.semTema ? null : criarTemas({ perfil: MOT.perfil('G'), declarados: U.temas || null, genero: P.G?.genero || 'm', rnd: rndDe('tema') });
   // v4.82 · P07-E-02: revela o mandante (o diretor recusa se faltar pista) e explica as falsas pistas — no máximo duas, a dos
   // inocentes que mais pareceram culpados, com o que eles estavam de fato fazendo
   const revelarMandante = (cap, frase, escolher) => {
@@ -526,16 +529,16 @@ export function* gerarObra(opcoes = {}) {
       ultimosArcos.push(tipo); if (ultimosArcos.length > 6) ultimosArcos.shift();
       const decisaoArco = EXP.diretorDecide ? { decisor: 'diretor', escolha: tipo } : { decisor: 'protagonista', ...(AG.ultimaDecisaoArco()?.cap === c + 1 ? AG.ultimaDecisaoArco() : { escolha: tipo }) }; // v4.29 · P15-F-01: a decisão que gerou o capítulo
       const a = ARCO_POR_TIPO[tipo] || ARCO[3];
-      let cenas = [...a.cenas];
+      let cenas = [...a.cenas]; let metodoPlano = null;
       // Fase 5: a ordem (e, quando o estado pede, a composição) das cenas sai do HTN com busca em feixe; o embaralhamento antigo fica no experimento
       if (EXP.semNarrativa) for (let i = cenas.length - 1; i > 0; i--) { const j = Math.floor(rndD() * (i + 1)); [cenas[i], cenas[j]] = [cenas[j], cenas[i]]; }
-      else cenas = NI.planejarCapitulo(c + 1, { cenas, central: a.central, arco: tipo, ferido: P.G.ferido }).cenas;
+      else { const pl = NI.planejarCapitulo(c + 1, { cenas, central: a.central, arco: tipo, ferido: P.G.ferido, tema: THM && !EXP.semMetodoTema ? THM.sugerir(c + 1, cenas) : null }); cenas = pl.cenas; metodoPlano = pl.metodo; }
       let titulo = a.titulos.find((t) => !titulosUsados.has(t));
       if (!titulo) { const foco = E.foco(tipo); const b0 = foco ? cap(foco.descricao) : a.titulos[0]; titulo = b0; let k = 2; while (titulosUsados.has(titulo)) titulo = `${b0}, parte ${k++}`; }
       titulosUsados.add(titulo);
       const contra = tipo === 'dano' ? (E.mundo.toji === 'ativo' ? 'A2' : 'inimigo') : a.contra;
       const com = tipo === 'aliado' ? E.alvoAliado() : a.com;
-      plano[c] = { titulo, central: a.central, contra, com, cenas, arco: tipo, decisaoArco };
+      plano[c] = { titulo, central: a.central, contra, com, cenas, arco: tipo, decisaoArco, ...(metodoPlano ? { metodo: metodoPlano } : {}) };
       for (const f of opcoes.fixos || []) if (f.capitulo === c + 1) Object.assign(plano[c], f);
     }
     return plano[c];
@@ -758,7 +761,7 @@ export function* gerarObra(opcoes = {}) {
     objLidos: [() => objLidos, (x) => { objLidos = x; }], sitRef: [() => sitRef, (x) => { sitRef = x; }], capAtual: [() => capAtual, (x) => { capAtual = x; }],
     barradosK3: [() => barradosK3, (x) => { barradosK3 = x; }], local: [() => local, (x) => { local = x; }], arquivadosAte: [() => arquivadosAte, (x) => { arquivadosAte = x; }], compactadosAte: [() => compactadosAte, (x) => { compactadosAte = x; }],
     ...Object.fromEntries(Object.entries(RNGS).map(([k, r]) => ['rng:' + k, escalarRng(r)])) });
-  const SISTEMAS = { NUC, MEM, AG, NI, GC, CAS, E, AF, MOT, OB, SG, ARC, DIM, LI, PN, DISC, DLG, DIV, FOC, G, MW, REL, RD, MT, ...(APR ? { APR } : {}), ...(FRIO ? { FRIO } : {}), OBRA: ESTADO_OBRA };
+  const SISTEMAS = { NUC, MEM, AG, NI, GC, CAS, E, AF, MOT, OB, SG, ARC, DIM, LI, PN, ...(THM ? { THM } : {}), DISC, DLG, DIV, FOC, G, MW, REL, RD, MT, ...(APR ? { APR } : {}), ...(FRIO ? { FRIO } : {}), OBRA: ESTADO_OBRA };
   const CKA = Math.max(0, Math.floor(Number(opcoes.checkpointACada) || 0));
   const CTRL = opcoes.controle || null; // v4.3: { checkpoint, parar } — pedido do chamador (ex.: botão parar do site)
   const CKP = !(CKA || opcoes.retomar || CTRL) ? null : criarCheckpointer({ sistemas: SISTEMAS, estaticos: dadosDoMotor(), classes: { Objetivos }, versao: VERSAO_CHECKPOINT, referencias: { classe: resolverClasse }, fabricas: { ...FAB, ...E.FABRICAS, ...SG.FABRICAS, ...AG.FABRICAS, ...NI.FABRICAS } });
@@ -812,6 +815,7 @@ export function* gerarObra(opcoes = {}) {
     const pc = planejar(c);
     // v6 · BUG-017: cada cena tem um custo mínimo de texto; com meta curta, o capítulo fica com menos cenas (a central e as primeiras)
     if (alvoPalavras / pc.cenas.length < 260 && pc.cenas.length > 3) { const k = Math.max(3, Math.floor(alvoPalavras / 260)); const ci = pc.cenas.indexOf(pc.central); const manter = new Set(pc.cenas.map((_, i) => i).filter((i) => i < k - (ci >= k ? 1 : 0)).concat(ci >= 0 ? [ci] : [])); pc.cenas = pc.cenas.filter((_, i) => manter.has(i)); }
+    THM?.registrarPlano(c + 1, pc.cenas, pc.metodo || null); // v4.83 · P07-G-01: o tema lê as cenas que o capítulo vai de fato ter (piloto, saga ou planejador)
     // Fase 4: o mundo anda antes do capítulo; quem o plano do capítulo traz é simulado em detalhe
     { const js = JSON.stringify(pc); AG.simular(c + 1, { relevantes: Object.keys(P).filter((id) => id !== 'G' && js.includes(`"${id}"`)) }); }
     if (!EXP.semNarrativa) CAS.aplicar(c + 1); else CAS.observar(c + 1);
@@ -1392,7 +1396,7 @@ export function* gerarObra(opcoes = {}) {
     const conversa = (a, b, atosA, atosB) => { if (!EXP.semLinguagem) { DLG.fechar(); DLG.abrir({ participantes: [a, b], assunto: ctx.topico, lugar: local.nome, cap: c + 1 }); } return conversa0(a, b, atosA, atosB); };
     const conversa0 = (a, b, atosA, atosB) => encher(() => { if (!EXP.semLinguagem && DLG.atual?.encerrada) { acao(rnd() < 0.5 ? a : b); if (rnd() < 0.4) pensar(escolher(['identidade', 'meta'], 'tc')); return; } ctx.emConversa = true; ctx.novaTroca = rnd() < 0.5 || !ctx.fatoAtual; falar(a, escolher(atosA, 'ca' + a), b); if (rnd() < 0.5) acao(b); falar(b, escolher(atosB, 'cb' + b), a); ctx.emConversa = false; if (rnd() < 0.3) pensar(escolher(['identidade', 'meta'], 'tc')); if (rnd() < 0.25) sentir(); });
     const CENA = {
-      interior: () => { const temas = c === 0 ? ['despertar', 'identidade', 'meta'] : ['meta', 'identidade', 'poder', 'medo', 'determinacao']; encher(() => { pensar(escolher(temas, 'tema' + c)); if (rnd() < 0.5) acao('G'); if (rnd() < 0.35) sentir(); if (rnd() < 0.25) figurante(); }); },
+      interior: () => { const temas0 = c === 0 ? ['despertar', 'identidade', 'meta'] : ['meta', 'identidade', 'poder', 'medo', 'determinacao']; const temas = THM && !EXP.semPesoTema ? THM.pesarPensamentos(temas0) : temas0; encher(() => { const tm = escolher(temas, 'tema' + c); THM?.registrarPensamento(tm); pensar(tm); if (rnd() < 0.5) acao('G'); if (rnd() < 0.35) sentir(); if (rnd() < 0.25) figurante(); }); },
       conversa: (o) => { conversa('G', o, ['perguntar', 'brincar', 'provocar', 'confortar', 'prometer'], ['responder', 'comentar', 'perguntar', 'avisar']); if (!ctx.prometeu && (GD ? GD.plot() : rnd()) < 0.3) { ctx.prometeu = true; E.prometer(o, c + 1); narrarObjetivos(); } },
       treino: () => { encher(() => { if (!acaoLista('G', ACOES.treinoG, 'tg')) acao('G', { classes: ['peq', 'fixo'] }); if (rnd() < 0.6) acaoLista('M', ACOES.treinoM, 'tm') || acao('M'); if (rnd() < 0.5) falar('M', escolher(['ordenar', 'avisar', 'perguntar'], 'tM'), 'G'); if (rnd() < 0.3) falar('G', 'brincar', 'M'); if (rnd() < 0.3) pensar('poder'); if (rnd() < 0.3) sentir(); }); P.G.energia = Math.max(20, P.G.energia - 15); },
       percepcao: () => { const t = U.tecnicas.G.find((x) => x.tipo === 'percepcao'); frase(`Com ${t.nome}, ${t.efeito}.`, { tipo: 'acao', quem: 'G' }, true); encher(() => { acao('G', { classes: ['fixo', 'nat', 'ser'] }); pensar(escolher(['poder', 'meta'], 'tp')); sentir(); }); if (!P.G.saber.has('os Seis Olhos')) { P.G.saber.add('os Seis Olhos'); registro.push({ capitulo: c + 1, entidade: P.G.nome, componente: 'conhecimento', antes: null, depois: 'os Seis Olhos', causa: 'despertar do poder' }); } },
@@ -1587,6 +1591,9 @@ export function* gerarObra(opcoes = {}) {
       const metaCena = meta;
       if (tipo !== 'luta') meta = palavras + alvoCena * (0.5 + rnd() * 0.25);
       (CENA[tipo] || CENA.interior)(ctx.outro || (ctx.outro = outroDe(tipo)));
+      // v4.83 · P07-G-01: o motivo recorrente do tema, quando a cena comporta e já passou tempo desde o último (o polo segue a crença).
+      // Experimento (desligado): no A/B, subiu a nota emocional mas baixou as notas globais
+      if (THM && EXP.motivoTema) { const mt = THM.motivo(c + 1, tipo, MOT.crenca('G'), P.G.nome); if (mt && frase(mt.texto, { tipo: 'interior', quem: 'G', funcao: 'interiorizar', fonte: `tema: motivo ${mt.motivo} (${mt.polo === 'neg' ? 'polo de partida' : 'polo de chegada'})` })) THM.registrarMotivo(c + 1, tipo, mt); }
       // EV: um acontecimento disponível na situação (pré-condições), que pode liberar outros
       if (DEC) RNGS.mundo.estadoRng = hashSem(`${opcoes.semente ?? 'obra'}|acaso|${c + 1}|${k}`); // v4.54: o acaso do mundo sorteia da cena
       if (!EXP.semEventos && tipo !== 'luta' && (GD ? GD.plot() : rnd()) < 0.3) { const ev = MW.acontecer(realizarEvento); if (ev && (frase(ev.texto, { tipo: 'incidente', funcao: 'representar', fonte: 'evento ' + ev.evento, evento: ev.evento }, true) || DEC)) { /* v4.55: com decisaoSeparada, o incidente decidido acontece mesmo se a frase não passar */ ev.commit(); if (ev.quem && DEC) cont.chegadasNarradas = (cont.chegadasNarradas || 0) + 1; /* v4.56: a chegada é decidida pela cena e narrada pelo incidente */ if (ev.quem && !ctx.outro) ctx.outro = ev.quem; } }
@@ -1867,7 +1874,7 @@ export function* gerarObra(opcoes = {}) {
   const multiverso = VIAJ ? { viajante: VIAJ.identidade.nome, origem: VIAJ.origem.nome, destino: U.nome, relatorio: VIAJ.relatorio } : null;
   const canone = { ...avaliarCanone(U.eventosCanonicos, capitulos, { nivel: NIVEL_CANONE }), inseridosNoPlano: CANONE_PLANO.inseridos };
   for (const x of capitulos) if (x.frioCap) { Object.assign(x, FRIO.ler('cap', x.numero)); delete x.frioCap; } // v4.12: o resumo final volta inteiro
-  const saida = { universo: U.nome, universoId: U.id, versaoPacote: U.versao, multiverso, canone, aprendizado, criatividade, observabilidade, nucleo, memoria, agentes, narrativa, arcosNarrativos: ARC.exportar(), dimensoes: DIM.exportar(), leitorInformacional: LI.exportar(), perguntasNarrativas: PN.exportar(), linguagem, critica, rede, metas, capitulos, registro, estado, objetivos, afeto, mundo, narrador, arco, continuidade, personagens: aliases, palavras: capitulos.reduce((s, c) => s + c.palavras, 0) };
+  const saida = { universo: U.nome, universoId: U.id, versaoPacote: U.versao, multiverso, canone, aprendizado, criatividade, observabilidade, nucleo, memoria, agentes, narrativa, arcosNarrativos: ARC.exportar(), temas: THM ? THM.exportar() : null, dimensoes: DIM.exportar(), leitorInformacional: LI.exportar(), perguntasNarrativas: PN.exportar(), linguagem, critica, rede, metas, capitulos, registro, estado, objetivos, afeto, mundo, narrador, arco, continuidade, personagens: aliases, palavras: capitulos.reduce((s, c) => s + c.palavras, 0) };
   // v4.72 · BUG-037: fora do piloto, os dados estruturados saem com os termos do universo (o texto dos capítulos já sai)
   const VD = VOC.ativo ? (x) => adaptarDados(x, VOC.adaptar) : (x) => x;
   if (VOC.ativo) for (const k of Object.keys(saida)) if (k !== 'capitulos') saida[k] = VD(saida[k]);

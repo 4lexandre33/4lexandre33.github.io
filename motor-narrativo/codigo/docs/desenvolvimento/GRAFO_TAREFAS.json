@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-19T01:05:19.370Z",
+ "gerado": "2026-12-19T02:12:03.676Z",
  "estados": [
   "pendente",
   "pronta",
@@ -14364,8 +14364,19 @@
    "estimativaComplexidade": 2
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/narratologia/temas.test.js › tema principal e motivos influenciam escolhas sem menção forçada",
+     "data": "2026-12-19"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/narratologia/temas.test.js › na obra: o tema aparece pelas escolhas, não por repetição",
+     "data": "2026-12-19"
+    }
+   ],
    "id": "P07-G-01",
    "fase": "P07",
    "titulo": "tema principal e motivos influenciam escolhas",
