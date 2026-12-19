@@ -1,11 +1,11 @@
 {
- "gerado": "2026-12-18T22:40:11.517Z",
+ "gerado": "2026-12-19T00:21:26.263Z",
  "totais": {
-  "modulos": 109,
-  "linhas": 23498,
-  "kb": 2059,
-  "obraKB": 266.6,
-  "naGeracao": 61,
+  "modulos": 110,
+  "linhas": 23624,
+  "kb": 2073,
+  "obraKB": 268.4,
+  "naGeracao": 62,
   "foraDaGeracao": [
    "analiseobra.js",
    "armazenamento.js",
@@ -147,8 +147,8 @@
    "exposto": true
   },
   "arcos-narrativos.js": {
-   "linhas": 230,
-   "kb": 22.1,
+   "linhas": 232,
+   "kb": 22.3,
    "exportacoes": 7,
    "imports": [
     "serializacao.js"
@@ -973,8 +973,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 809,
-   "kb": 46.7,
+   "linhas": 810,
+   "kb": 46.8,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1094,7 +1094,8 @@
     "lotes.js",
     "arcos-narrativos.js",
     "dimensoes.js",
-    "leitor-informacional.js"
+    "leitor-informacional.js",
+    "perguntas-narrativas.js"
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
@@ -1146,7 +1147,7 @@
   },
   "leitor-informacional.js": {
    "linhas": 139,
-   "kb": 12.2,
+   "kb": 12.3,
    "exportacoes": 9,
    "imports": [
     "serializacao.js"
@@ -1410,8 +1411,8 @@
    "exposto": true
   },
   "narrativa.js": {
-   "linhas": 399,
-   "kb": 37.5,
+   "linhas": 400,
+   "kb": 37.7,
    "exportacoes": 11,
    "imports": [
     "serializacao.js"
@@ -1468,8 +1469,8 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 1901,
-   "kb": 266.6,
+   "linhas": 1913,
+   "kb": 268.4,
    "exportacoes": 6,
    "imports": [
     "escritor.js",
@@ -1524,6 +1525,7 @@
     "arcos-narrativos.js",
     "dimensoes.js",
     "leitor-informacional.js",
+    "perguntas-narrativas.js",
     "catalogos/index.js"
    ],
    "importadoPor": [
@@ -1586,6 +1588,22 @@
    ],
    "responsabilidade": "Motor narrativo — v4.0 · Pacotes de universo (Fase 8, seção 61).",
    "mencoesTeste": 3,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "perguntas-narrativas.js": {
+   "linhas": 110,
+   "kb": 12.3,
+   "exportacoes": 3,
+   "imports": [
+    "serializacao.js"
+   ],
+   "importadoPor": [
+    "index.js",
+    "obra.js"
+   ],
+   "responsabilidade": "Atualiza o registro depois do capítulo `cap`. `arcos`: os do registro de arcos (exportados, com perguntas); `objetivo(id)`:",
+   "mencoesTeste": 0,
    "naGeracao": true,
    "exposto": true
   },
@@ -1981,6 +1999,7 @@
     "nucleo.js",
     "obra.js",
     "obstaculos.js",
+    "perguntas-narrativas.js",
     "prosa.js",
     "rede.js",
     "saga.js",

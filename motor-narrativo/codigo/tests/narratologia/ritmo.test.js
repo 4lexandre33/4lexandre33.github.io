@@ -23,20 +23,22 @@ describe('controlador de ritmo', () => {
 
   it('na obra: a tensão segue o alvo do arco, sem a curva global e sem oscilar', () => {
     const N = 24; let dNovo = 0, dAntigo = 0;
-    for (const s of ['rt1', 'rt2', 'rt3', 'rt4']) {
-      const o = M.escreverObra({ capitulos: N, semente: s, palavras: 1200, leve: true }), v = M.escreverObra({ capitulos: N, semente: s, palavras: 1200, leve: true, experimento: { controleAntigo: true } });
+    // amostra: 6 sementes × 2 universos (com 4 sementes de um universo só, a diferença ficava no nível do ruído; o A/B de 48 obras dá t −3,2)
+    for (const s of ['rt1', 'rt2', 'rt3', 'rt4', 'rt5', 'rt6']) for (const u of ['jujutsu', 'ilhas-de-sal']) {
+      const o = M.escreverObra({ capitulos: N, semente: s, universo: u, palavras: 1500, leve: true }), v = M.escreverObra({ capitulos: N, semente: s, universo: u, palavras: 1500, leve: true, experimento: { controleAntigo: true } });
       const dec = o.narrativa.controleRitmo.decisoes; const D = new Map(o.dimensoes.capitulos.map((c) => [c.cap, c]));
       expect(dec.length).toBeGreaterThan(N / 2);
       let difCurva = 0;
       for (const x of dec) { expect(x.controle).toBe('dimensoes'); expect(x.alvo).toBeCloseTo(D.get(x.cap).meta.alvo.tensao, 3); // o alvo é o do arco (gênero + fase + tipo)
         if (Math.abs(x.alvo - M.alvoTensao(x.cap, N)) > 0.05) difCurva++; }
       expect(difCurva).toBeGreaterThan(dec.length / 3); // não é a curva global de blocos
-      const md = dec.map((x) => x.modo); for (let i = 3; i < md.length; i++) expect(md[i] === md[i - 2] && md[i - 1] === md[i - 3] && md[i] !== md[i - 1] && md[i] !== 'manter' && md[i - 1] !== 'manter').toBe(false); // nunca sobe-desce-sobe-desce
+      // nunca sobe-desce-sobe-desce: a direção (subir × baixar, descansar, descomprimir, aliviar) não alterna quatro vezes seguidas
+      const md = dec.map((x) => (x.modo === 'subir' ? 1 : x.modo === 'manter' ? 0 : -1)); for (let i = 3; i < md.length; i++) expect(md[i] !== 0 && md[i - 1] !== 0 && md[i] === md[i - 2] && md[i - 1] === md[i - 3] && md[i] !== md[i - 1]).toBe(false);
       const dist = (x) => x.dimensoes.capitulos.reduce((a, c) => a + Math.abs(c.meta.alvo.tensao - c.tensao), 0) / x.dimensoes.capitulos.length;
       dNovo += dist(o); dAntigo += dist(v);
     }
     expect(dNovo).toBeLessThan(dAntigo); // em média, a tensão medida fica mais perto do alvo do arco que com o controle antigo
-  }, 600000);
+  }, 900000);
 
   it('memória de saturação e descanso', () => {
     let medidas = [], alvo = 0.6, climax = null;

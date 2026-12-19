@@ -225,5 +225,7 @@ export function criarArcos({ nomeDe = (x) => x, limiteAdormecido = 8 } = {}) {
     return r;
   }
 
-  return exporEstado({ observar, exportar, preserva, doCapitulo, resumoAtivos, faseParaRitmo, seguido: () => { const a = seguido(); return a ? vista(a) : null; }, arco: (idObjetivo) => { const a = arcos.get(idObjetivo); return a ? vista(a) : null; }, ativos: () => [...abertos].map((id) => arcos.get(id)).filter((a) => a.estado === 'ativo').map(vista) }, { arcos, abertos, pos, CO, RIT });
+  /** v4.81 · P07-E-01: os arcos para o registro de perguntas (abertos e os fechados no capítulo `cap`). */
+  const paraPerguntas = (cap) => [...arcos.values()].filter((a) => abertos.has(a.objetivo) || a.fechadoEm === cap).map(vista);
+  return exporEstado({ observar, exportar, preserva, doCapitulo, resumoAtivos, paraPerguntas, faseParaRitmo, seguido: () => { const a = seguido(); return a ? vista(a) : null; }, arco: (idObjetivo) => { const a = arcos.get(idObjetivo); return a ? vista(a) : null; }, ativos: () => [...abertos].map((id) => arcos.get(id)).filter((a) => a.estado === 'ativo').map(vista) }, { arcos, abertos, pos, CO, RIT });
 }

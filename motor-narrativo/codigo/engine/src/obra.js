@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.80.0';
+export const VERSAO_CHECKPOINT = '4.81.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario, adaptarDados } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -87,6 +87,7 @@ import { criarSaga } from './saga.js';
 import { criarArcos } from './arcos-narrativos.js';
 import { criarDimensoes } from './dimensoes.js';
 import { criarLeitorInformacional } from './leitor-informacional.js';
+import { criarPerguntasNarrativas } from './perguntas-narrativas.js';
 import { CATALOGOS } from './catalogos/index.js';
 // K1: palavras de emoção que não podem aparecer em frase comum se o humor do protagonista for o oposto
 const POS_RX = /(^|[^\p{L}])(sorri\p{L}*|riu|ria|riam|rindo|risada\p{L}*|alegr\p{L}*|feliz\p{L}*|content\p{L}*|aliviad\p{L}*|achou graça|quase riu|satisfeit\p{L}*|animad\p{L}*)(?![\p{L}])/iu;
@@ -488,6 +489,7 @@ export function* gerarObra(opcoes = {}) {
   const ARC = criarArcos({ nomeDe: (x) => P[x]?.nome ?? x }); // v4.71 · P07-A-01: arcos simultâneos com identidade e estado, lidos dos objetivos
   const DIM = criarDimensoes({ genero: opcoes.generoNarrativo || U.generoNarrativo || opcoes.genero || U.genero || 'realista', metasUniverso: U.metasDiretor }); // v4.75 · P07-B-01: 28 dimensões por cena, capítulo, arco e obra; v4.76 · P07-B-02: metas por gênero, arco e cena (só mede e compara)
   const LI = criarLeitorInformacional(); // v4.79 · P07-D-01: suspense, curiosidade e surpresa pelo modelo do leitor (bits)
+  const PN = criarPerguntasNarrativas(); // v4.81 · P07-E-01: perguntas narrativas persistentes (seção 67) e gestão da estagnação
   // v4.52 · P15-C-04: no modo decisaoSeparada, cada chamada ao enredo, à saga e ao afeto sorteia de uma semente própria —
   // (obra, subsistema, método, capítulo, cena, n-ésima chamada desse método na cena) —, então o que a prosa chamou antes
   // não desloca os sorteios das decisões
@@ -744,7 +746,7 @@ export function* gerarObra(opcoes = {}) {
     objLidos: [() => objLidos, (x) => { objLidos = x; }], sitRef: [() => sitRef, (x) => { sitRef = x; }], capAtual: [() => capAtual, (x) => { capAtual = x; }],
     barradosK3: [() => barradosK3, (x) => { barradosK3 = x; }], local: [() => local, (x) => { local = x; }], arquivadosAte: [() => arquivadosAte, (x) => { arquivadosAte = x; }], compactadosAte: [() => compactadosAte, (x) => { compactadosAte = x; }],
     ...Object.fromEntries(Object.entries(RNGS).map(([k, r]) => ['rng:' + k, escalarRng(r)])) });
-  const SISTEMAS = { NUC, MEM, AG, NI, GC, CAS, E, AF, MOT, OB, SG, ARC, DIM, LI, DISC, DLG, DIV, FOC, G, MW, REL, RD, MT, ...(APR ? { APR } : {}), ...(FRIO ? { FRIO } : {}), OBRA: ESTADO_OBRA };
+  const SISTEMAS = { NUC, MEM, AG, NI, GC, CAS, E, AF, MOT, OB, SG, ARC, DIM, LI, PN, DISC, DLG, DIV, FOC, G, MW, REL, RD, MT, ...(APR ? { APR } : {}), ...(FRIO ? { FRIO } : {}), OBRA: ESTADO_OBRA };
   const CKA = Math.max(0, Math.floor(Number(opcoes.checkpointACada) || 0));
   const CTRL = opcoes.controle || null; // v4.3: { checkpoint, parar } — pedido do chamador (ex.: botão parar do site)
   const CKP = !(CKA || opcoes.retomar || CTRL) ? null : criarCheckpointer({ sistemas: SISTEMAS, estaticos: dadosDoMotor(), classes: { Objetivos }, versao: VERSAO_CHECKPOINT, referencias: { classe: resolverClasse }, fabricas: { ...FAB, ...E.FABRICAS, ...SG.FABRICAS, ...AG.FABRICAS, ...NI.FABRICAS } });
@@ -1734,6 +1736,16 @@ export function* gerarObra(opcoes = {}) {
         const arcoDe = (e) => { const ch = NUC.entidadePorId(e.papeis?.objetivo)?.chave; if (!ch || !String(ch).startsWith('obj_')) return null; let g = E.O.porId(String(ch).slice(4)), n = 0; while (g && g.escala === 'curto' && g.pai && n++ < 20) g = E.O.porId(g.pai); return g && g.escala !== 'curto' ? g.id : focoId; }; // tarefa sem pai: o arco que o capítulo persegue
         const objetivoDe = (e) => { const ch = NUC.entidadePorId(e.papeis?.objetivo)?.chave; return ch && String(ch).startsWith('obj_') ? String(ch).slice(4) : null; };
         const INFO = LI.observar(cap, { eventos: NUC.eventosDoCapitulo(cap) || [], arcoDe, objetivoDe, arcos: ARC.resumoAtivos(), misterios: MI, questoes: RD.questoes });
+        { // v4.81 · P07-E-01: perguntas narrativas; a parada é escalada (prioridade + cena pedida) ou, se pequena e já escalada, resolvida
+          const narr = new Set((cc.frases || []).flatMap((f) => [...(f.ev || []), ...(f.evento ? [f.evento] : [])]));
+          const atores = [...new Set((NUC.eventosDoCapitulo(cap) || []).filter((e) => narr.has(e.id) && !['iniciar_cena', 'viver_fora_de_cena', 'agir_fora_de_cena'].includes(e.tipo)).map((e) => idDeEnt(e.agente)).filter(Boolean), ...(cc.frases || []).filter((f) => f.quem && P[f.quem] && ['fala', 'acao', 'nucleo', 'obstaculo', 'interferencia', 'pressao'].includes(f.tipo)).map((f) => f.quem))];
+          const R = PN.observar(cap, { arcos: ARC.paraPerguntas(cap), objetivo: (id) => E.O.porId(id), previsao: (a) => LI.preverArco(a), misterios: MI, questoes: RD.questoes, nomeDe: (x) => P[x]?.nome ?? x, atores, protagonista: 'G' });
+          if (!EXP.semGestaoPerguntas) for (const ac of R.acoes) {
+            const g = ac.objetivo ? E.O.porId(ac.objetivo) : null;
+            if (ac.tipo === 'escalar') { if (g) g.prioridade = +((g.prioridade || 0) + 1.5).toFixed(2); NI.demandar(ac.cena, 'pergunta parada: ' + ac.pergunta, cap + 2, { peso: 0.5, ...(!ac.objetivo && ac.dono && P[ac.dono] ? { outro: ac.dono } : {}) }); }
+            else if (ac.tipo === 'resolver' && g && !['concluido', 'frustrado', 'abandonado', 'impossivel', 'cumpridoPorOutro', 'substituido'].includes(g.estado)) { const t = E.O.transicao(g, 'abandonado', cap, 'deixou de importar'); if (t) E.registrar(t); }
+          }
+        }
         const SEG = ARC.faseParaRitmo(cap); // o arco que a história seguia quando o capítulo foi planejado
         DIM.medirCapitulo(cap, { frases: cc.frases || [], eventos: NUC.eventosDoCapitulo(cap) || [], palavras: cc.palavras, arcosMovidos: AC.movidos, seguido: SEG, cenasPlano: cc.plano || [], ctx: {
           arcos: AC, questoes: Q, prazosProximos: E.O.lista.filter((g) => g.escala !== 'curto' && g.prazo != null && !['concluido', 'frustrado', 'abandonado', 'impossivel', 'cumpridoPorOutro', 'substituido'].includes(g.estado) && g.prazo - cap >= 0 && g.prazo - cap <= 2).length,
@@ -1843,7 +1855,7 @@ export function* gerarObra(opcoes = {}) {
   const multiverso = VIAJ ? { viajante: VIAJ.identidade.nome, origem: VIAJ.origem.nome, destino: U.nome, relatorio: VIAJ.relatorio } : null;
   const canone = { ...avaliarCanone(U.eventosCanonicos, capitulos, { nivel: NIVEL_CANONE }), inseridosNoPlano: CANONE_PLANO.inseridos };
   for (const x of capitulos) if (x.frioCap) { Object.assign(x, FRIO.ler('cap', x.numero)); delete x.frioCap; } // v4.12: o resumo final volta inteiro
-  const saida = { universo: U.nome, universoId: U.id, versaoPacote: U.versao, multiverso, canone, aprendizado, criatividade, observabilidade, nucleo, memoria, agentes, narrativa, arcosNarrativos: ARC.exportar(), dimensoes: DIM.exportar(), leitorInformacional: LI.exportar(), linguagem, critica, rede, metas, capitulos, registro, estado, objetivos, afeto, mundo, narrador, arco, continuidade, personagens: aliases, palavras: capitulos.reduce((s, c) => s + c.palavras, 0) };
+  const saida = { universo: U.nome, universoId: U.id, versaoPacote: U.versao, multiverso, canone, aprendizado, criatividade, observabilidade, nucleo, memoria, agentes, narrativa, arcosNarrativos: ARC.exportar(), dimensoes: DIM.exportar(), leitorInformacional: LI.exportar(), perguntasNarrativas: PN.exportar(), linguagem, critica, rede, metas, capitulos, registro, estado, objetivos, afeto, mundo, narrador, arco, continuidade, personagens: aliases, palavras: capitulos.reduce((s, c) => s + c.palavras, 0) };
   // v4.72 · BUG-037: fora do piloto, os dados estruturados saem com os termos do universo (o texto dos capítulos já sai)
   const VD = VOC.ativo ? (x) => adaptarDados(x, VOC.adaptar) : (x) => x;
   if (VOC.ativo) for (const k of Object.keys(saida)) if (k !== 'capitulos') saida[k] = VD(saida[k]);

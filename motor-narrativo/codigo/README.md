@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.81 · Perguntas narrativas persistentes (especificação mestra v6, incremento 81)
+
+- `obra.perguntasNarrativas`: as perguntas de cada arco, mistério e pendência, com os campos da seção 67 (expectativa e hipóteses do modelo do leitor, evidências, dependências, condições de resolução, impacto). A pergunta parada é escalada (cena pedida; o antagonista parado ganha uma conversa) e o subarco sem saída é encerrado. A/B: nenhuma nota muda de forma significativa.
+
 ## v4.80 · O absurdo é vetado (especificação mestra v6, incremento 80)
 
 - O resultado de uma tentativa que surpreenderia muito o leitor sem ter sustentação no mundo nem preparação na história é trocado pelo mais plausível (2,2 por obra de 24 capítulos), e a surpresa do diretor passa a valer bits × plausibilidade graduada. A/B: nenhuma nota muda de forma significativa.

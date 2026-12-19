@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-18T22:41:54.914Z",
+ "gerado": "2026-12-19T00:21:53.424Z",
  "estados": [
   "pendente",
   "pronta",
@@ -14190,8 +14190,14 @@
    "estimativaComplexidade": 2
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/narratologia/misterios.test.js › perguntas narrativas com todos os campos da seção 67",
+     "data": "2026-12-19"
+    }
+   ],
    "id": "P07-E-01",
    "fase": "P07",
    "titulo": "perguntas narrativas com todos os campos da seção 67",

@@ -2,6 +2,49 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 81 · 2026-12-18 · v4.81.0 · P07-E-01 (perguntas narrativas com todos os campos da seção 67)
+
+- **O que foi feito:** `engine/src/perguntas-narrativas.js` é um registro de perguntas narrativas persistentes, em várias escalas, a partir do que a história já sustenta.
+  - **Arco:** cada arco aberto vira "X vai conseguir Y?" (tipo resultado; escala volume, arco ou subarco).
+  - **Mistério:** cada mistério do diretor vira a pergunta dele (tipo identidade).
+  - **Pendência:** cada pendência de cena vira a pergunta da tentativa que falhou (escala cena; depende do arco).
+- **Campos** (`CAMPOS_PERGUNTA`):
+  - id, tipo, origem (capítulo, fonte, referência);
+  - importância (tamanho do arco × valor do objetivo);
+  - estado (aberta, progredindo, escalada, estagnada, adiada, resolvida, perdida, abandonada);
+  - idade e última progressão;
+  - expectativa gerada (o que o leitor espera, do modelo da P07-D-01) e hipóteses (resultados com probabilidade; num mistério, os suspeitos com o peso que o leitor dá);
+  - dependências (arco pai e filhos);
+  - evidências (tentativas e seus resultados; pistas narradas);
+  - condições de resolução, impacto e arcos relacionados.
+- **Contra a acumulação sem evolução:** a pergunta de arco ou mistério parada além do limite da escala (`LIMITE_ESTAGNACAO`: volume 12, arco 10, subarco 8, mistério 8 capítulos) é **escalada**, no máximo uma vez a cada 4 capítulos e 3 vezes:
+  - **objetivo do protagonista:** ganha +1,5 de prioridade, e o diretor pede uma cena que o persiga (investigação, conversa, política, luta, treino, interior, ameaça, conforme o tipo do arco);
+  - **objetivo de outro personagem:** ele avança quando o dono age ou fala em cena, e escalá-lo é pedir uma conversa com o dono;
+  - **mistério:** pede uma investigação;
+  - **resolução:** o subarco que segue parado depois de duas escaladas é **resolvido**. O objetivo é encerrado como abandonado, a história narra a transição, e as perguntas dele se fecham.
+  - Pausas dentro do limite continuam permitidas (P07-A-03).
+- **Primeiras versões, medidas e corrigidas:** subir a prioridade não fazia nada pelas perguntas dos antagonistas, porque a escolha de capítulo só olha os objetivos do protagonista, e eles nem apareciam em cena. Contar as ações deles como progresso e trazê-los para uma conversa fez sumir o grupo "escalada duas vezes e ainda parada" (12 em 12 obras).
+- **Medido** (12 obras de 24 capítulos): perguntas de arco paradas há 8 capítulos ou mais caíram de 20 para 11. Perguntas abertas no fim: 9,3 por obra (8,1 sem a gestão; as cenas pedidas criam pendências novas). 40 capítulos ficam com 6 a 8 abertas.
+- **Peso dos pedidos:** o pedido de cena de uma pergunta parada pesa 0,5 no planejador (bônus 1 em vez de 2). Com peso 1, ele passava por cima do encaixe no ritmo e piorava o controle de tensão nas sementes do piloto (distância 1,269 → 1,308); uma pergunta parada é menos urgente que uma preparação vencendo. Peso 0,25 não melhorou mais.
+- **A/B** (v4.80 publicada × v4.81; 24 capítulos, 48 obras):
+  - texto: nova −0,001, antiga −0,028, multi −0,047 (t −1,51); diálogos −0,13 ± 0,12, emocional −0,12 ± 0,18, diversidade −0,26 ± 0,22. Nada significativo;
+  - perguntas paradas há 8 capítulos ou mais no fim: 2,31 → 2,06 por obra (t −1,55; inclui as pendências adiadas, que são pausas legítimas);
+  - o controle de ritmo novo continua melhor que o antigo com a gestão ligada (distância 0,156 → 0,148, t −3,03);
+  - 8 capítulos: texto idêntico (nenhuma pergunta passa do limite tão cedo);
+  - com `experimento.semGestaoPerguntas`, o texto é idêntico ao da v4.80.
+- **Teste da P07-C-01 revisto:** a comparação "controle novo × antigo" usava 4 sementes de um universo só, e a diferença ficava no nível do ruído (com a gestão, invertia). Ela passou a usar 6 sementes × 2 universos, como o A/B. A regra "sem oscilar" passou a olhar a direção (subir × baixar, descansar, descomprimir, aliviar): descompressão seguida de descanso não é oscilação.
+- **Grafo:** P07-E-01 concluída (falta a P07-E-02 para fechar a macro). 417 tarefas, 240 concluídas, 62,6% dos requisitos atendidos.
+- **Teste:** `tests/narratologia/misterios.test.js › perguntas narrativas com todos os campos da seção 67`.
+  - Arco parado: é escalado no limite, espera 4 capítulos e volta a progredir quando anda; todos os campos estão preenchidos.
+  - Subarco: duas escaladas e depois uma resolução, sem repetir o pedido.
+  - Antagonista: avança quando age e, parado, ganha uma conversa.
+  - Mistério: hipóteses com o que o leitor pensa, evidências e resolução na revelação.
+  - Na obra: três ou mais escalas, todos os campos, nenhuma pergunta muito parada sem escalada, abertas limitadas.
+- **Limites:**
+  - personagens que não podem vir conversar (mortos, ausentes por enredo) seguem com a pergunta parada depois de três escaladas (8 em 12 obras);
+  - a resolução por abandono só vale para subarcos; arcos maiores parados dependem de o enredo produzir o desfecho;
+  - os campos "impacto" e "condições de resolução" são descritivos (texto); ainda não são condições verificáveis pelo núcleo.
+
 ## Incremento 80 · 2026-12-18 · v4.80.0 · P07-D-02 (improbabilidade sem plausibilidade não é recompensada)
 
 - **O que foi feito:**

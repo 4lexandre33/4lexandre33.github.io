@@ -1,5 +1,15 @@
 # Progresso
 
+## 2026-12-18 · v4.81.0 · Especificação mestra v6, incremento 81 (as perguntas que prendem o leitor)
+
+Um livro prende o leitor com perguntas: ele vai conseguir? Quem está por trás disso? O que acontece se o segredo vier à tona? Agora o motor mantém uma lista dessas perguntas, das grandes às pequenas. Cada uma sabe:
+- quando surgiu e quando andou pela última vez;
+- o que o leitor espera e de quem ele desconfia;
+- que pistas já apareceram;
+- o que a resolveria e o que muda quando ela for respondida.
+
+Quando uma pergunta fica parada tempo demais, o motor age. Se a pergunta é sobre o protagonista, ele pede uma cena que a faça andar. Se é sobre um antagonista sumido, traz esse antagonista para uma conversa. Se é uma linha pequena que não vai a lugar nenhum, encerra. As perguntas de linhas principais paradas caíram quase pela metade, e as notas do texto ficaram iguais dentro da margem de erro.
+
 ## 2026-12-18 · v4.80.0 · Especificação mestra v6, incremento 80 (reviravolta sim, absurdo não)
 
 Às vezes o sorteio do motor produzia um desastre do nada: tudo vinha dando certo, não havia inimigo, ferimento nem sinal de problema, e de repente "deu tudo errado". Isso surpreende, mas soa falso. Agora, antes de aceitar um resultado, o motor pergunta duas coisas: o leitor esperava por isso, e a história deu motivo para isso? Se o resultado surpreende muito e não tem motivo, ele é trocado pelo mais provável. Reviravoltas que a história preparou continuam acontecendo. Isso acontece umas duas vezes por livro de 24 capítulos, e as notas do texto ficaram iguais dentro da margem de erro.

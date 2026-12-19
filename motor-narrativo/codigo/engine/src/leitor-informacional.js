@@ -134,5 +134,5 @@ export function criarLeitorInformacional({ janela = 60 } = {}) {
       vetos: VETOS.map((v) => ({ ...v })),
       obra: { capitulos: TOT.n, surpresas: TOT.surpresas, vetos: TOT.vetos, bitsMedios: TOT.surpresas ? +(TOT.somaBits / TOT.surpresas).toFixed(3) : 0, plausibilidadeMedia: TOT.surpresas ? +(TOT.somaPlaus / TOT.surpresas).toFixed(3) : 0 } };
   }
-  return exporEstado({ observar, exportar, porCena, avaliarResultado, ultimo: () => caps[caps.length - 1] ?? null }, { visto, fases, caps, TOT, VETOS, PEND });
+  return exporEstado({ observar, exportar, porCena, avaliarResultado, preverArco: (a) => prever(fases[a], visto[a]), ultimo: () => caps[caps.length - 1] ?? null }, { visto, fases, caps, TOT, VETOS, PEND });
 }
