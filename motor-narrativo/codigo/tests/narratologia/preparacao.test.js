@@ -50,4 +50,44 @@ describe('preparação e pagamento', () => {
       expect(s.preparacoesNaMemoria).toBeNull(); expect(d.capitulos.map((c) => c.texto)).toEqual(s.capitulos.map((c) => c.texto));
     }
   });
+  it('janela narrativa e alternativas de resolução', { timeout: 600000 }, () => {
+    const NI = criarNarrativa({ nCap: 40, rnd: () => 0.5 });
+    expect(M.ALTERNATIVAS_PREP.habilidade).toEqual({ caminhos: ['paga'], adiavel: true, fechamento: 'adiada para depois' });
+    const h = NI.preparar({ tipo: 'habilidade', chave: 'tec:Azul', origem: 'técnica do clã', descricao: 'Azul', relevancia: 0.6, janela: [1, 5] });
+    const pe = NI.preparar({ tipo: 'personagem', chave: 'pers:S', origem: 'apresentado', descricao: 'Shoko', relevancia: 0.6, janela: [2, 4], outro: 'S' });
+    const pi = NI.preparar({ tipo: 'pista', chave: 'pista:x', origem: 'cap 1', descricao: 'um fio vermelho', relevancia: 0.3, janela: [1, 3] });
+    let feita = false; const pr = NI.preparar({ tipo: 'promessa', chave: 'prom:1', origem: 'promessa', descricao: 'voltar cedo', relevancia: 0.7, janela: [1, 20], recuperacao: () => (feita ? 'cumprida' : null) });
+    expect(h.alternativas.fechamento).toBe('adiada para depois'); expect(pe.alternativas.adiavel).toBe(false);
+    NI.revisarPreparacoes(4); expect([h, pe, pi].map((p) => p.estado)).toEqual(['aberta', 'aberta', 'expirada']); // a pouco relevante expira (registrada, sem fila)
+    NI.revisarPreparacoes(5); expect(pe.estado).toBe('despedida'); expect(pe.fechamento).toEqual({ cap: 5, alternativa: 'despedida', motivo: 'janela' }); // não adiável: fecha
+    NI.revisarPreparacoes(6); expect(h.estado).toBe('aberta'); expect(h.prorrogada).toBe(6); expect(h.janela).toEqual([1, 10]); // adiável: prorroga uma vez
+    feita = true; NI.revisarPreparacoes(7); expect(pr.estado).toBe('cumprida'); // o caminho bom continua pela recuperação
+    for (let c = 8; c <= 11; c++) NI.revisarPreparacoes(c);
+    expect(h.estado).toBe('adiada para depois'); expect(h.fechamento.cap).toBe(11); // passou a prorrogação: fecha pela alternativa
+    // a relevante que fechou sem pagamento vai para a fila da narração; a que passa três capítulos sem ser dita é contada
+    expect(NI.proximoFechamento(9).chave).toBe('tec:Azul'); // a da personagem (fechada no 5) passou três capítulos sem ser dita: contada
+    expect(NI.proximoFechamento(11).chave).toBe('tec:Azul');
+    NI.fechamentoNarrado(NI.proximoFechamento(11), 11); expect(h.fechamento.narrado).toBe(11); expect(NI.proximoFechamento(12)).toBeNull();
+    // fim do livro: o que está aberto fica registrado como fio em aberto, com o motivo; os relevantes voltam para a obra nomear
+    const ab1 = NI.preparar({ tipo: 'pista', chave: 'pista:y', origem: 'cap 30', descricao: 'uma moeda', relevancia: 0.8, janela: [30, 70] });
+    const ab2 = NI.preparar({ tipo: 'personagem', chave: 'pers:N', origem: 'cap 35', descricao: 'Nanami', relevancia: 0.35, janela: [35, 45], outro: 'N' });
+    const fim = NI.encerrarPreparacoes(40); expect(fim).toEqual([ab1]); expect(ab1.noFim).toEqual({ cap: 40, motivo: 'janela ainda aberta quando o livro acabou' }); expect(ab2.noFim.cap).toBe(40);
+    // nunca some calada: toda preparação tem um registro de saída
+    const R = NI.exportar().preparacoes.resolucoes; const soma = Object.values(R.porTipo).reduce((a, x) => a + x, 0);
+    expect(soma).toBe(NI.preps.size);
+    expect(R.porTipo).toEqual({ 'pista:expirada': 1, 'personagem:despedida': 1, 'promessa:cumprida': 1, 'habilidade:adiada para depois': 1, 'pista:em aberto no fim': 1, 'personagem:em aberto no fim': 1 });
+    expect(R).toMatchObject({ prorrogadas: 1, narrados: 1, semNarracao: 1, abertasNoFim: 2 });
+    // o caminho antigo (experimento): a relevante abandona em silêncio
+    const V = criarNarrativa({ nCap: 10, rnd: () => 0.5, semAlternativasPrep: true }); const v = V.preparar({ tipo: 'habilidade', chave: 'h', origem: 'o', descricao: 'Azul', relevancia: 0.6, janela: [1, 2] });
+    V.revisarPreparacoes(3); expect(v.estado).toBe('abandonada'); expect(V.proximoFechamento(3)).toBeNull();
+
+    // na obra: toda preparação sai registrada; o que fica aberto no fim é registrado e, no máximo dois fios, nomeado no último capítulo
+    for (const universo of ['jujutsu', 'ilhas-de-sal']) {
+      const o = M.escreverObra({ capitulos: 24, semente: 'r1', universo, palavras: 1500 }); const P = o.narrativa.preparacoes;
+      expect(Object.values(P.resolucoes.porTipo).reduce((a, x) => a + x, 0)).toBe(P.total);
+      expect(P.porEstado.aberta || 0).toBe(P.resolucoes.abertasNoFim); expect(P.porEstado.abandonada || 0).toBe(0);
+      const fios = o.capitulos.map((c, i) => (c.frases || []).filter((f) => /^preparação: fio em aberto/.test(f.fonte || '')).length);
+      expect(fios.slice(0, -1).every((n) => n === 0)).toBe(true); expect(fios[23]).toBeGreaterThan(0); expect(fios[23]).toBeLessThanOrEqual(2);
+    }
+  });
 });

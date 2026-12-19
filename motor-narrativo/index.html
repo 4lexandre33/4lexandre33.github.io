@@ -450,6 +450,7 @@ var MotorNarrativo = (() => {
     ACOES_COLETIVAS: () => ACOES_COLETIVAS,
     ADJ_ATRIBUTO: () => ADJ_ATRIBUTO,
     AFFORDANCES: () => AFFORDANCES,
+    ALTERNATIVAS_PREP: () => ALTERNATIVAS_PREP,
     AMBIENTES: () => AMBIENTES,
     ANACRONISMOS: () => ANACRONISMOS,
     ARQUIVOS_PACOTE: () => ARQUIVOS_PACOTE,
@@ -3752,7 +3753,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.85.0";
+  var VERSAO = "4.86.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -18911,6 +18912,7 @@ N11.extincao 0.5: sumir desaparecer
   // engine/src/narrativa.js
   var narrativa_exports = {};
   __export(narrativa_exports, {
+    ALTERNATIVAS_PREP: () => ALTERNATIVAS_PREP,
     DIMENSOES_RITMO: () => DIMENSOES_RITMO,
     PRECEDE: () => PRECEDE,
     TENSAO_ARCO: () => TENSAO_ARCO,
@@ -19038,7 +19040,16 @@ N11.extincao 0.5: sumir desaparecer
     const fim = feixe.map((b) => ({ seq: b.seq, ...pontuarSequencia(b.seq, { central, n, cap1: cap19 }) })).sort((a, b) => b.s - a.s);
     return { melhor: fim[0], alternativas: fim.slice(1, 3), examinados };
   }
-  function criarNarrativa({ nCap, rnd, genero = "realista", largura = 6, ritmoAntigo = false, forcaRitmo = 3, faseDoCapitulo = null, pesoFase = 1, controleDiretor = null, partes: partes2 = {} } = {}) {
+  var ALTERNATIVAS_PREP = {
+    habilidade: { caminhos: ["paga"], adiavel: true, fechamento: "adiada para depois" },
+    personagem: { caminhos: ["retornou", "reconhecida"], adiavel: false, fechamento: "despedida" },
+    promessa: { caminhos: ["cumprida", "quebrada"], adiavel: true, fechamento: "quebrada" },
+    pista: { caminhos: ["paga"], adiavel: true, fechamento: "arquivada" },
+    segredo: { caminhos: ["revelada"], adiavel: true, fechamento: "mantida" },
+    profecia: { caminhos: ["paga"], adiavel: true, fechamento: "adiada para depois" },
+    padrao: { caminhos: ["paga"], adiavel: false, fechamento: "abandonada" }
+  };
+  function criarNarrativa({ nCap, rnd, genero = "realista", largura = 6, ritmoAntigo = false, forcaRitmo = 3, faseDoCapitulo = null, pesoFase = 1, controleDiretor = null, partes: partes2 = {}, semAlternativasPrep = false } = {}) {
     const faseDe = (cap6) => faseDoCapitulo ? faseDoCapitulo(cap6) : null;
     const CTL = { ema: null, descanso: null, decisoes: [] };
     const FABRICAS = {
@@ -19066,6 +19077,8 @@ N11.extincao 0.5: sumir desaparecer
     const preps = /* @__PURE__ */ new Map();
     const misterios = [];
     let prepSeq = 0;
+    const fechamentos = [];
+    const RES2 = { porTipo: {}, recentes: [], prorrogadas: 0, narrados: 0, semNarracao: 0, abertasNoFim: 0 };
     const leitor = { apresentados: /* @__PURE__ */ new Set(), sugeridos: [], ocultados: /* @__PURE__ */ new Set(), pistas: [], expectativas: /* @__PURE__ */ new Set(), perguntas: /* @__PURE__ */ new Set(), revelacoes: [], contextualizados: 0, ultimoVisto: /* @__PURE__ */ new Map() };
     const demandas = [];
     function medir(capObj, { eventos = [], questoesAbertas = 0, questoesFechadas = 0, novos = 0 } = {}) {
@@ -19341,9 +19354,10 @@ N11.extincao 0.5: sumir desaparecer
       c.morta = real.length === 0;
       return c;
     }
-    function preparar2({ tipo, origem, chave: chave4, relevancia = 0.5, janela, resolucoes = ["paga"], dependencias = [], recuperacao = null, descricao, demanda = null, outro = null }) {
+    function preparar2({ tipo, origem, chave: chave4, relevancia = 0.5, janela, resolucoes = ["paga"], dependencias = [], recuperacao = null, descricao, demanda = null, outro = null, alternativas: alternativas2 = null }) {
       if (preps.has(chave4)) return preps.get(chave4);
-      const p = { id: `prep_${String(++prepSeq).padStart(4, "0")}`, tipo, origem, chave: chave4, descricao, relevancia, janela, resolucoes, dependencias, recuperacao, estado: "aberta", demanda, outro, criada: janela[0] };
+      const alt = alternativas2 || ALTERNATIVAS_PREP[tipo] || ALTERNATIVAS_PREP.padrao;
+      const p = { id: `prep_${String(++prepSeq).padStart(4, "0")}`, tipo, origem, chave: chave4, descricao, relevancia, janela, resolucoes, dependencias, recuperacao, estado: "aberta", demanda, outro, criada: janela[0], alternativas: alt };
       preps.set(chave4, p);
       return p;
     }
@@ -19353,9 +19367,39 @@ N11.extincao 0.5: sumir desaparecer
         p.estado = como;
         p.resolvida = cap6;
         p.detalhe = detalhe;
+        registrarResolucao(p, cap6, como);
         return p;
       }
       return null;
+    }
+    function registrarResolucao(p, cap6, como) {
+      const k = p.tipo + ":" + como;
+      RES2.porTipo[k] = (RES2.porTipo[k] || 0) + 1;
+      RES2.recentes.push({ cap: cap6, id: p.id, tipo: p.tipo, como });
+      if (RES2.recentes.length > 40) RES2.recentes.shift();
+    }
+    function proximoFechamento(cap6) {
+      while (fechamentos.length && cap6 - fechamentos[0].cap > 3) {
+        fechamentos.shift();
+        RES2.semNarracao++;
+      }
+      return fechamentos[0] || null;
+    }
+    function fechamentoNarrado(f, cap6) {
+      const i = fechamentos.indexOf(f);
+      if (i >= 0) fechamentos.splice(i, 1);
+      RES2.narrados++;
+      const p = preps.get(f.chave);
+      if (p && p.fechamento) p.fechamento.narrado = cap6;
+    }
+    function encerrarPreparacoes(cap6) {
+      const abertas = [...preps.values()].filter((p) => p.estado === "aberta");
+      for (const p of abertas) {
+        p.noFim = { cap: cap6, motivo: cap6 <= p.janela[1] ? "janela ainda aberta quando o livro acabou" : "vencida no último capítulo" };
+        registrarResolucao(p, cap6, "em aberto no fim");
+      }
+      RES2.abertasNoFim = abertas.length;
+      return abertas.filter((p) => p.relevancia >= 0.5).sort((a, b) => b.relevancia - a.relevancia || a.criada - b.criada);
     }
     function revisarPreparacoes(cap6) {
       for (const p of preps.values()) {
@@ -19365,12 +19409,35 @@ N11.extincao 0.5: sumir desaparecer
           if (r) {
             p.estado = r === true ? "paga" : r;
             p.resolvida = cap6;
+            registrarResolucao(p, cap6, p.estado);
             continue;
           }
         }
         if (cap6 > p.janela[1]) {
-          p.estado = p.relevancia >= 0.5 ? "abandonada" : "expirada";
+          if (semAlternativasPrep) {
+            p.estado = p.relevancia >= 0.5 ? "abandonada" : "expirada";
+            p.resolvida = cap6;
+            continue;
+          }
+          const A = p.alternativas;
+          if (p.relevancia >= 0.5 && A.adiavel && !p.prorrogada) {
+            const ext = Math.max(4, Math.round((p.janela[1] - p.janela[0]) / 2));
+            p.janela = [p.janela[0], cap6 + ext];
+            p.prorrogada = cap6;
+            RES2.prorrogadas++;
+            continue;
+          }
+          p.estado = p.relevancia >= 0.5 ? A.fechamento : "expirada";
           p.resolvida = cap6;
+          p.fechamento = { cap: cap6, alternativa: p.estado, motivo: "janela" };
+          registrarResolucao(p, cap6, p.estado);
+          if (p.relevancia >= 0.5) {
+            fechamentos.push({ cap: cap6, chave: p.chave, tipo: p.tipo, alternativa: p.estado, descricao: p.descricao, origem: p.origem, outro: p.outro });
+            if (fechamentos.length > 12) {
+              RES2.semNarracao++;
+              fechamentos.shift();
+            }
+          }
           continue;
         }
         if (p.demanda && p.janela[1] - cap6 <= 1 && p.relevancia >= 0.5) demandar(p.demanda, `preparação ${p.id} (${p.tipo}) vence`, p.janela[1], { prep: p.chave, outro: p.outro });
@@ -19509,13 +19576,21 @@ N11.extincao 0.5: sumir desaparecer
         replanejamentos: replanejamentos.slice(-20),
         nReplanejamentos: replanejamentos.length,
         contratos: { total: CF.total + cs.length, cumpridos: CF.cumpridos + cs.filter((c) => c.cumprido).length, mortas: CF.mortas + cs.filter((c) => c.morta).length, porTransformacao: cs.flatMap((c) => c.transformacaoRealizada || []).reduce((m, x) => (m[x] = (m[x] || 0) + 1, m), { ...CF.porTransformacao }), ultimos: cs.slice(-6) },
-        preparacoes: { total: ps.length, porEstado, abandonadas: ps.filter((p) => p.estado === "abandonada").map((p) => ({ id: p.id, tipo: p.tipo, descricao: p.descricao, janela: p.janela })), lista: ps.slice(-25).map(({ recuperacao, ...p }) => p) },
+        preparacoes: {
+          total: ps.length,
+          porEstado,
+          resolucoes: { ...RES2, porTipo: { ...RES2.porTipo }, recentes: RES2.recentes.slice(-20) },
+          fechamentosPendentes: fechamentos.length,
+          abandonadas: ps.filter((p) => p.estado === "abandonada" || p.fechamento).map((p) => ({ id: p.id, tipo: p.tipo, descricao: p.descricao, janela: p.janela, estado: p.estado, narrado: p.fechamento?.narrado ?? null })),
+          /* v4.86: as que fecharam sem pagamento */
+          lista: ps.slice(-25).map(({ recuperacao, ...p }) => p)
+        },
         misterios: misterios.map(({ implica, condicao, ...m }) => m),
         leitor: { apresentados: leitor.apresentados.size, sugeridos: leitor.sugeridos.length, ocultados: [...leitor.ocultados], pistas: leitor.pistas.length, expectativas: leitor.expectativas.size, perguntasAbertas: [...leitor.perguntas], revelacoes: leitor.revelacoes, contextualizados: leitor.contextualizados },
         demandas: demandas.slice(-20)
       };
     }
-    return exporEstado({ compactar, FABRICAS, medir, viesArco, uniformidade, planejarCapitulo, replanejar, demandar, demandas, abrirContrato, fecharContrato, preparar: preparar2, pagar, revisarPreparacoes, devidas, preps, criarMisterio, pista, evidencia, revelar, linhaDeHipotese, misterios, leitor, lerFrase, precisaContexto, exportar, ritmo, planos, contratos, controle: CTL }, { ritmo, planos, replanejamentos, contratos, preps, misterios, leitor, demandas, CF, RT, CTL }, { prepSeq: [() => prepSeq, (x) => {
+    return exporEstado({ compactar, FABRICAS, medir, viesArco, uniformidade, planejarCapitulo, replanejar, demandar, demandas, abrirContrato, fecharContrato, preparar: preparar2, pagar, revisarPreparacoes, devidas, preps, proximoFechamento, fechamentoNarrado, encerrarPreparacoes, criarMisterio, pista, evidencia, revelar, linhaDeHipotese, misterios, leitor, lerFrase, precisaContexto, exportar, ritmo, planos, contratos, controle: CTL }, { ritmo, planos, replanejamentos, contratos, preps, misterios, leitor, demandas, CF, RT, CTL, RES: RES2, fechamentos }, { prepSeq: [() => prepSeq, (x) => {
       prepSeq = x;
     }] });
   }
@@ -25465,7 +25540,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.85.0";
+  var VERSAO_CHECKPOINT = "4.86.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v) => verboDoMundo(v.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v) => !verboDoMundo(v.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -25700,7 +25775,8 @@ estudar de perto||peq fixo
       /* v4.77 · P07-C-01 */
       partes: { semDescompressao: !!opcoes.experimento?.semDescompressao, semSaturacao: !!opcoes.experimento?.semSaturacao, semMemoriaTipos: !opcoes.experimento?.memoriaTipos },
       /* v4.78 · P07-C-02 */
-      pesoFase: opcoes.experimento?.pesoFase ?? 0
+      pesoFase: opcoes.experimento?.pesoFase ?? 0,
+      semAlternativasPrep: !!opcoes.experimento?.semAlternativasPrep
     });
     const GC = criarGrafoCausal(NUC, { semPoda: !!opcoes.experimento?.causalCompleto });
     let dentroDeTentativa = 0;
@@ -25926,6 +26002,24 @@ estudar de perto||peq fixo
       if (PMEM && p && p.estado === "aberta" && !p.memoria) PMEM.plantar(p, { cap: cap6, texto, dia: diaAgora() });
     };
     const ecos = [];
+    const FIM_PREP = { feito: false };
+    const nomeDeOrigem = (o) => (/^mentira de (.+)$/.exec(o || "") || [])[1];
+    const textoFechamento = (f) => {
+      const S = P4.G.nome;
+      const nome = f.outro && P4[f.outro]?.nome;
+      return {
+        "adiada para depois": f.tipo === "habilidade" ? `${S} deixou o ${f.descricao} para depois; agora havia coisa mais urgente.` : null,
+        despedida: nome && P4[f.outro].vivo !== false ? `${S} entendeu que talvez não visse ${nome} tão cedo.` : null,
+        quebrada: f.tipo === "promessa" ? `A promessa de ${f.descricao} tinha ficado para trás, e ${S} sabia que não ia cumpri-la.` : null,
+        arquivada: f.descricao ? `${S} guardou o que tinha visto, ${f.descricao}, sem saber ainda o que queria dizer.` : null,
+        mantida: nomeDeOrigem(f.origem) ? `Ninguém tinha desmentido ${nomeDeOrigem(f.origem)}, e a mentira continuava de pé.` : null
+      }[f.alternativa] || null;
+    };
+    const textoFioAberto = (p) => {
+      const S = P4.G.nome;
+      const nome = p.outro && P4[p.outro]?.nome;
+      return { habilidade: `O ${p.descricao} ainda não era dele, mas um dia seria.`, pista: p.descricao ? `Ainda havia ${p.descricao}, e ${S} não sabia o que aquilo queria dizer.` : null, promessa: `Ainda faltava ${p.descricao}, e ${S} não tinha esquecido.`, personagem: nome && P4[p.outro].vivo !== false ? `${S} pensou em ${nome}, que não via fazia tempo.` : null }[p.tipo] || null;
+    };
     const PAR = opcoes.experimento?.semParalelos ? null : criarParalelos({ tema: THM?.principal ? TEMAS[THM.principal].chaves : null, protagonista: "G", nomeDe: (x) => P4[x]?.nome ?? x, narrar: !!opcoes.experimento?.reflexaoParalelos });
     const revelarMandante = (cap6, frase, escolher3) => {
       const mr = NI.revelar("mandante", "X", cap6);
@@ -28355,6 +28449,9 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
           const hl = NI.linhaDeHipotese(c + 1, nomeSuspeito);
           if (hl && frase(hl.texto, { tipo: "interior", quem: "G", funcao: "interiorizar", fonte: "mistério: hipótese" }, "medio")) hl.confirmar();
           const dv = NI.devidas(c + 1).find((x) => x.tipo === "personagem" && P4[x.outro] && P4[x.outro].vivo !== false);
+          const fe = EXP.semAlternativasPrep ? null : NI.proximoFechamento(c + 1);
+          const tfe = fe && textoFechamento(fe);
+          if (tfe && frase(tfe, { tipo: "interior", quem: "G", funcao: "interiorizar", fonte: `preparação: ${fe.alternativa}` }, "medio")) NI.fechamentoNarrado(fe, c + 1);
           if (dv && frase(`Ninguém tinha notícias de ${P4[dv.outro].nome} havia dias; ${P4.G.nome} se pegou pensando onde ${P4[dv.outro].genero === "f" ? "ela" : "ele"} andaria.`, { tipo: "interior", quem: "G", funcao: "interiorizar", fonte: "preparação: reconhecida" }, "medio")) {
             NI.pagar(dv.chave, c + 1, "reconhecida");
             NI.leitor.contextualizados++;
@@ -28607,6 +28704,19 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         if (THM && EXP.motivoTema) {
           const mt = THM.motivo(c + 1, tipo, MOT.crenca("G"), P4.G.nome);
           if (mt && frase(mt.texto, { tipo: "interior", quem: "G", funcao: "interiorizar", fonte: `tema: motivo ${mt.motivo} (${mt.polo === "neg" ? "polo de partida" : "polo de chegada"})` })) THM.registrarMotivo(c + 1, tipo, mt);
+        }
+        if (c + 1 === nCap && !EXP.semAlternativasPrep && !FIM_PREP.feito && k === cenas2.length - 1) {
+          FIM_PREP.feito = true;
+          const ab = NI.encerrarPreparacoes(c + 1);
+          let n = 0;
+          for (const p of ab) {
+            if (n >= 2) break;
+            const t2 = textoFioAberto(p);
+            if (t2 && frase(t2, { tipo: "interior", quem: "G", funcao: "interiorizar", fonte: `preparação: fio em aberto (${p.tipo})` }, "medio")) {
+              p.noFim.narrado = c + 1;
+              n++;
+            }
+          }
         }
         if (PMEM && EXP.ecoPreparacoes && ["interior", "pausa", "viagem"].includes(tipo) && ctx.ecoCap !== c + 1) {
           while (ecos.length && c + 1 - ecos[0].cap > 3) ecos.shift();
@@ -28969,6 +29079,10 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         NI.leitor.expectativas = new Set([...NI.preps.values()].filter((x) => x.estado === "aberta").map((x) => x.chave));
         NI.revisarPreparacoes(c + 1);
         GC.atualizar();
+        if (c + 1 === nCap && !EXP.semAlternativasPrep && !FIM_PREP.feito) {
+          FIM_PREP.feito = true;
+          NI.encerrarPreparacoes(c + 1);
+        }
         if (PMEM) for (const p of NI.preps.values()) {
           if (!p.memoria || p.memoria.fim != null || p.estado === "aberta") continue;
           const m = PMEM.pagar(p, c + 1);

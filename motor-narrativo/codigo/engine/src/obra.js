@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.85.0';
+export const VERSAO_CHECKPOINT = '4.86.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario, adaptarDados } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -400,7 +400,7 @@ export function* gerarObra(opcoes = {}) {
   const AG = criarAgentes({ P, nucleo: NUC, semente: `${opcoes.semente ?? ''}|${U.nome}`, simulados: SIMULADOS, fatorPlanejamento: LIM.fatorPlanejamento, limiteCacheGOAP: opcoes.experimento?.limiteCacheGOAP ?? 512 });
   if (VIAJ?.personalidade && AG.A.G) { Object.assign(AG.A.G.tracos, VIAJ.personalidade); Object.assign(AG.A.G.tracosBase, VIAJ.personalidade); }
   // Fase 5: inteligência narrativa (ritmo, HTN + busca em feixe, contratos de cena, preparação e pagamento, mistérios, leitor)
-  const NI = criarNarrativa({ nCap, rnd: rndD, genero: opcoes.genero || U.genero || 'realista', largura: LIM.larguraFeixe, ritmoAntigo: !!opcoes.experimento?.ritmoAntigo, forcaRitmo: opcoes.experimento?.forcaRitmo ?? 3, faseDoCapitulo: opcoes.experimento?.ritmoPorPosicao ? null : (cap) => ARC.faseParaRitmo(cap), controleDiretor: opcoes.experimento?.controleAntigo || opcoes.experimento?.ritmoPorPosicao ? null : (cap) => { const sg = ARC.faseParaRitmo(cap); const ac = ARC.doCapitulo(cap - 1); const grande = ac.climax && (ac.climaxNiveis || []).some((n) => n !== 'subarco'); return { alvo: DIM.alvoDe(sg).tensao, medidas: DIM.ultimos(3).map((x) => ({ cap: x.cap, tensao: x.tensao, acao: x.acao, emocao: x.emocao })), arco: sg?.arco ?? null, fase: sg?.fase ?? null, climax: ac.climax ? (grande ? 'grande' : 'pequeno') : null }; }, /* v4.77 · P07-C-01 */ partes: { semDescompressao: !!opcoes.experimento?.semDescompressao, semSaturacao: !!opcoes.experimento?.semSaturacao, semMemoriaTipos: !opcoes.experimento?.memoriaTipos }, /* v4.78 · P07-C-02 */ pesoFase: opcoes.experimento?.pesoFase ?? 0 }); // A/B v4.73: ligar a fase ao alvo (0,5 ou 1) melhora o ritmo mas troca notas do texto (0,5: antiga −0,10, t −2,0; 1: emocional −0,47, t −2,5). Fica desligado até a P07-C-01 // v4.73 · P07-A-02: o ritmo segue a fase do arco
+  const NI = criarNarrativa({ nCap, rnd: rndD, genero: opcoes.genero || U.genero || 'realista', largura: LIM.larguraFeixe, ritmoAntigo: !!opcoes.experimento?.ritmoAntigo, forcaRitmo: opcoes.experimento?.forcaRitmo ?? 3, faseDoCapitulo: opcoes.experimento?.ritmoPorPosicao ? null : (cap) => ARC.faseParaRitmo(cap), controleDiretor: opcoes.experimento?.controleAntigo || opcoes.experimento?.ritmoPorPosicao ? null : (cap) => { const sg = ARC.faseParaRitmo(cap); const ac = ARC.doCapitulo(cap - 1); const grande = ac.climax && (ac.climaxNiveis || []).some((n) => n !== 'subarco'); return { alvo: DIM.alvoDe(sg).tensao, medidas: DIM.ultimos(3).map((x) => ({ cap: x.cap, tensao: x.tensao, acao: x.acao, emocao: x.emocao })), arco: sg?.arco ?? null, fase: sg?.fase ?? null, climax: ac.climax ? (grande ? 'grande' : 'pequeno') : null }; }, /* v4.77 · P07-C-01 */ partes: { semDescompressao: !!opcoes.experimento?.semDescompressao, semSaturacao: !!opcoes.experimento?.semSaturacao, semMemoriaTipos: !opcoes.experimento?.memoriaTipos }, /* v4.78 · P07-C-02 */ pesoFase: opcoes.experimento?.pesoFase ?? 0 , semAlternativasPrep: !!opcoes.experimento?.semAlternativasPrep}); // A/B v4.73: ligar a fase ao alvo (0,5 ou 1) melhora o ritmo mas troca notas do texto (0,5: antiga −0,10, t −2,0; 1: emocional −0,47, t −2,5). Fica desligado até a P07-C-01 // v4.73 · P07-A-02: o ritmo segue a fase do arco
   const GC = criarGrafoCausal(NUC, { semPoda: !!opcoes.experimento?.causalCompleto }); // grafo causal tipado sobre o histórico do núcleo
   let dentroDeTentativa = 0; const emissoesEmTentativa = {}; const DIARIO = []; // diário do candidato: desfaz o que ele mudou fora do núcleo
   const anotar = (fn) => { if (dentroDeTentativa && !EXP.semTransacaoProsa && !planejando) DIARIO.push(fn); }; // v4.2 · P01-B: rastreia emissão definitiva feita por candidato
@@ -505,6 +505,15 @@ export function* gerarObra(opcoes = {}) {
   const diaAgora = () => { try { return REL.dia; } catch { return 0; } }; // o relógio nasce depois das primeiras preparações
   const plantarPrep = (p, texto, cap) => { if (PMEM && p && p.estado === 'aberta' && !p.memoria) PMEM.plantar(p, { cap, texto, dia: diaAgora() }); };
   const ecos = []; // pagamentos que a obra pode narrar (experimento ecoPreparacoes)
+  const FIM_PREP = { feito: false }; // v4.86: o registro dos fios em aberto no fim acontece uma vez
+  // v4.86 · P07-F-02: como se diz o fechamento de uma preparação (a janela passou sem pagamento) e o fio que fica em aberto no fim
+  const nomeDeOrigem = (o) => (/^mentira de (.+)$/.exec(o || '') || [])[1];
+  const textoFechamento = (f) => { const S = P.G.nome; const nome = f.outro && P[f.outro]?.nome;
+    return { 'adiada para depois': f.tipo === 'habilidade' ? `${S} deixou o ${f.descricao} para depois; agora havia coisa mais urgente.` : null, despedida: nome && P[f.outro].vivo !== false ? `${S} entendeu que talvez não visse ${nome} tão cedo.` : null,
+      quebrada: f.tipo === 'promessa' ? `A promessa de ${f.descricao} tinha ficado para trás, e ${S} sabia que não ia cumpri-la.` : null, arquivada: f.descricao ? `${S} guardou o que tinha visto, ${f.descricao}, sem saber ainda o que queria dizer.` : null,
+      mantida: nomeDeOrigem(f.origem) ? `Ninguém tinha desmentido ${nomeDeOrigem(f.origem)}, e a mentira continuava de pé.` : null }[f.alternativa] || null; };
+  const textoFioAberto = (p) => { const S = P.G.nome; const nome = p.outro && P[p.outro]?.nome;
+    return { habilidade: `O ${p.descricao} ainda não era dele, mas um dia seria.`, pista: p.descricao ? `Ainda havia ${p.descricao}, e ${S} não sabia o que aquilo queria dizer.` : null, promessa: `Ainda faltava ${p.descricao}, e ${S} não tinha esquecido.`, personagem: nome && P[p.outro].vivo !== false ? `${S} pensou em ${nome}, que não via fazia tempo.` : null }[p.tipo] || null; };
   const PAR = opcoes.experimento?.semParalelos ? null : criarParalelos({ tema: THM?.principal ? TEMAS[THM.principal].chaves : null, protagonista: 'G', nomeDe: (x) => P[x]?.nome ?? x, narrar: !!opcoes.experimento?.reflexaoParalelos });
   // v4.82 · P07-E-02: revela o mandante (o diretor recusa se faltar pista) e explica as falsas pistas — no máximo duas, a dos
   // inocentes que mais pareceram culpados, com o que eles estavam de fato fazendo
@@ -1485,6 +1494,9 @@ export function* gerarObra(opcoes = {}) {
         const cq = CAS.proximaNarracao(c + 1); if (cq) frase(cq.texto, { tipo: 'consequencia', quem: 'G', funcao: 'expor', fonte: 'cascata: ' + cq.regra }, 'medio');
         const hl = NI.linhaDeHipotese(c + 1, nomeSuspeito); if (hl && frase(hl.texto, { tipo: 'interior', quem: 'G', funcao: 'interiorizar', fonte: 'mistério: hipótese' }, 'medio')) hl.confirmar();
         const dv = NI.devidas(c + 1).find((x) => x.tipo === 'personagem' && P[x.outro] && P[x.outro].vivo !== false);
+        // v4.86 · P07-F-02: preparação relevante que fechou sem pagamento (a janela passou) é dita, não some calada
+        const fe = EXP.semAlternativasPrep ? null : NI.proximoFechamento(c + 1); const tfe = fe && textoFechamento(fe);
+        if (tfe && frase(tfe, { tipo: 'interior', quem: 'G', funcao: 'interiorizar', fonte: `preparação: ${fe.alternativa}` }, 'medio')) NI.fechamentoNarrado(fe, c + 1);
         if (dv && frase(`Ninguém tinha notícias de ${P[dv.outro].nome} havia dias; ${P.G.nome} se pegou pensando onde ${P[dv.outro].genero === 'f' ? 'ela' : 'ele'} andaria.`, { tipo: 'interior', quem: 'G', funcao: 'interiorizar', fonte: 'preparação: reconhecida' }, 'medio')) { NI.pagar(dv.chave, c + 1, 'reconhecida'); NI.leitor.contextualizados++; }
       }
       // v4.74 · P07-A-03: a pendência vencida de um arco ainda aberto (ativo ou adormecido) é adiada uma vez, não abandonada: o arco a leva até voltar ou se decidir
@@ -1608,6 +1620,9 @@ export function* gerarObra(opcoes = {}) {
       // v4.83 · P07-G-01: o motivo recorrente do tema, quando a cena comporta e já passou tempo desde o último (o polo segue a crença).
       // Experimento (desligado): no A/B, subiu a nota emocional mas baixou as notas globais
       if (THM && EXP.motivoTema) { const mt = THM.motivo(c + 1, tipo, MOT.crenca('G'), P.G.nome); if (mt && frase(mt.texto, { tipo: 'interior', quem: 'G', funcao: 'interiorizar', fonte: `tema: motivo ${mt.motivo} (${mt.polo === 'neg' ? 'polo de partida' : 'polo de chegada'})` })) THM.registrarMotivo(c + 1, tipo, mt); }
+      // v4.86 · P07-F-02: no último capítulo, o que ficou em aberto é registrado e (no máximo dois fios) nomeado, na última cena
+      if (c + 1 === nCap && !EXP.semAlternativasPrep && !FIM_PREP.feito && k === cenas.length - 1) { FIM_PREP.feito = true; const ab = NI.encerrarPreparacoes(c + 1); let n = 0;
+        for (const p of ab) { if (n >= 2) break; const t = textoFioAberto(p); if (t && frase(t, { tipo: 'interior', quem: 'G', funcao: 'interiorizar', fonte: `preparação: fio em aberto (${p.tipo})` }, 'medio')) { p.noFim.narrado = c + 1; n++; } } }
       // v4.85 · P07-F-01: o eco de uma preparação paga, com o que a memória guardou do plantio (experimento ecoPreparacoes)
       if (PMEM && EXP.ecoPreparacoes && ['interior', 'pausa', 'viagem'].includes(tipo) && ctx.ecoCap !== c + 1) { while (ecos.length && c + 1 - ecos[0].cap > 3) ecos.shift(); const ec = ecos[0];
         const fecho = ec && { habilidade: 'Agora era dele.', pista: 'Só agora aquilo fazia sentido.', segredo: `Era mentira: ${ec.extra}.`, promessa: ec.estado === 'quebrada' ? 'E não tinha cumprido.' : 'E tinha cumprido.' }[ec.tipo];
@@ -1799,6 +1814,7 @@ export function* gerarObra(opcoes = {}) {
       for (const f of frases) NI.lerFrase(f, c + 1);
       NI.leitor.expectativas = new Set([...NI.preps.values()].filter((x) => x.estado === 'aberta').map((x) => x.chave));
       NI.revisarPreparacoes(c + 1); GC.atualizar();
+      if (c + 1 === nCap && !EXP.semAlternativasPrep && !FIM_PREP.feito) { FIM_PREP.feito = true; NI.encerrarPreparacoes(c + 1); } // sem cena quieta no fim: registra sem nomear
       // v4.85 · P07-F-01: preparação que deixou de estar aberta procura o plantio na memória e resolve a pendência; a paga
       // com relevância vira um eco possível (narrado só no experimento ecoPreparacoes)
       if (PMEM) for (const p of NI.preps.values()) { if (!p.memoria || p.memoria.fim != null || p.estado === 'aberta') continue; const m = PMEM.pagar(p, c + 1); p.memoria.fim = c + 1; if (m) { p.memoria.via = m.via; p.memoria.idade = m.idade; if (p.relevancia >= 0.5 && ['paga', 'revelada', 'cumprida', 'quebrada'].includes(p.estado)) { ecos.push({ cap: c + 1, tipo: p.tipo, estado: p.estado, oque: m.ep.oque, dias: m.ep.dia != null ? diaAgora() - m.ep.dia : null, extra: p.descricao }); if (ecos.length > 8) ecos.shift(); } } }

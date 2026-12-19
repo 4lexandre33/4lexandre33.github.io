@@ -2,6 +2,37 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 86 · 2026-12-19 · v4.86.0 · P07-F-02 (janela narrativa e alternativas de resolução)
+
+- **Antes:** quando passava a janela de uma preparação, ela virava "abandonada" (ou "expirada") e ficava por isso mesmo: não havia adiamento possível nem outra saída, e nada no texto dizia que aquele fio tinha sido largado. E o que ainda estava aberto quando o livro acabava (em 8 obras de 24 capítulos, 35 preparações: técnicas não dominadas, pistas sem resposta, promessas pendentes) simplesmente sumia.
+- **O que foi feito** (`engine/src/narrativa.js` e `obra.js`):
+  - **Alternativas por tipo** (`ALTERNATIVAS_PREP`): os caminhos bons continuam com a recuperação (dominar, voltar, cumprir, revelar). Cada tipo diz se a janela pode ser prorrogada e com que estado fecha quando passa:
+    - habilidade: adiada para depois;
+    - personagem: despedida (não prorroga);
+    - promessa: quebrada;
+    - pista: arquivada;
+    - segredo: mantida;
+    - profecia: adiada para depois.
+  - **Janela vencida:** se a preparação é relevante (≥ 0,5) e adiável, a janela é prorrogada uma vez (metade dela, no mínimo 4 capítulos). Senão, ou depois da prorrogação, fecha pela alternativa de fechamento e entra na fila para ser dita. A pouco relevante expira registrada, sem fila.
+  - **Nunca some calada:** toda saída de "aberta" é registrada (pagamento, recuperação, fechamento ou fim do livro), com contagem por tipo e alternativa e as 40 mais recentes em detalhe. A soma dos registros é igual ao número de preparações. A fila de fechamentos é narrada em até três capítulos; o que passa disso é contado como não narrado.
+  - **Fechamentos narrados:** "Gojo entendeu que talvez não visse Shoko tão cedo.", "A promessa de voltar cedo tinha ficado para trás, e Gojo sabia que não ia cumpri-la.", "Gojo guardou o que tinha visto, uma marca de mão queimada na pedra do templo, sem saber ainda o que queria dizer."
+  - **Fim do livro** (`encerrarPreparacoes`): o que continua aberto fica registrado como fio em aberto, com o motivo. Os dois mais relevantes são nomeados na última cena. Exemplos: "Ainda havia uma marca de mão queimada na pedra do templo, e Gojo não sabia o que aquilo queria dizer." e "O Repuxo ainda não era dele, mas um dia seria."
+  - Com `experimento.semAlternativasPrep`, volta o comportamento antigo.
+- **A/B** (v4.85 × v4.86, mesmas sementes e mesmo avaliador):
+  - 24 capítulos (48 obras): só o último capítulo muda (em 43 obras), e as notas não se movem (nova −0,001 ± 0,003; multi −0,001 ± 0,001); no último capítulo, nova −0,015 ± 0,06; +13 palavras.
+  - 8 capítulos (48 obras): nova +0,010 ± 0,003 (t 2,8), antiga +0,009 ± 0,003 (t 2,6), multi −0,002 ± 0,004.
+  - Melhora sem piorar, então fica ligado. O hash do piloto muda para `53f77265…`.
+  - Nas obras de teste, nenhuma janela venceu sem pagamento: as recuperações resolvem antes. Prorrogação e fechamento estão cobertos pelo teste e valem para obras longas e universos com mais fios.
+- **Teste:** `tests/narratologia/preparacao.test.js › janela narrativa e alternativas de resolução`:
+  - alternativas por tipo; a pouco relevante expira; a não adiável fecha; a adiável prorroga uma vez e depois fecha pela alternativa;
+  - o caminho bom continua pela recuperação; fila de narração com prazo;
+  - fim do livro com motivo; soma dos registros igual ao número de preparações; o caminho antigo no experimento;
+  - na obra (dois universos): tudo registrado, nada abandonado em silêncio, fios em aberto só no último capítulo e no máximo dois.
+- **Testes antigos atualizados:** `engine/test/motor.test.js › preparação e pagamento: janela, demanda antes de vencer, abandono registrado` esperava "abandonada" para a personagem vencida; agora ela fecha como "despedida" e entra na fila para ser dita, e a lista `abandonadas` da exportação passa a trazer toda preparação que fechou sem pagamento, com o estado. O teste da saga passou do tempo-limite de 120 s: a máquina está mais lenta (a mesma obra leva cerca de 105 s sozinha, tanto na v4.85 quanto na v4.86), e o limite subiu para 300 s.
+- **Suíte:** 540 testes passam, 2 falhas esperadas.
+- **Grafo:** P07-F-02 concluída, e com ela a macro P07-F (preparação e pagamento com memória persistente) e o requisito da seção 70. 417 tarefas, 248 concluídas, 64,6% dos requisitos atendidos.
+
+
 ## Incremento 85 · 2026-12-19 · v4.85.0 · P07-F-01 (preparações persistentes consultadas na memória)
 
 - **Antes:** as preparações (técnica a dominar, pista, personagem apresentado, promessa, mentira) viviam só no registro do diretor. O pagamento era uma mudança de estado. A seção 70 pede que a recuperação consulte memória persistente, não só o contexto recente, e nada do que foi plantado ficava guardado onde a memória da obra pudesse procurar.

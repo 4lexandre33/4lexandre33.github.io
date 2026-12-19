@@ -121,7 +121,22 @@ export function buscarOrdem(multiset, { central = null, largura = 6, rnd = Math.
   return { melhor: fim[0], alternativas: fim.slice(1, 3), examinados };
 }
 
-export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6, ritmoAntigo = false, forcaRitmo = 3, faseDoCapitulo = null, pesoFase = 1, controleDiretor = null, partes = {} } = {}) {
+/**
+ * v4.86 · P07-F-02 (seção 70): alternativas de resolução por tipo de preparação. Os caminhos bons ficam com a recuperação
+ * (dominar a técnica, voltar à cena, cumprir a promessa...). Aqui ficam o adiamento (`adiavel`: a janela pode ser prorrogada
+ * uma vez) e o fechamento, o estado com que a preparação sai quando a janela passa sem pagamento — nunca em silêncio.
+ */
+export const ALTERNATIVAS_PREP = {
+  habilidade: { caminhos: ['paga'], adiavel: true, fechamento: 'adiada para depois' },
+  personagem: { caminhos: ['retornou', 'reconhecida'], adiavel: false, fechamento: 'despedida' },
+  promessa: { caminhos: ['cumprida', 'quebrada'], adiavel: true, fechamento: 'quebrada' },
+  pista: { caminhos: ['paga'], adiavel: true, fechamento: 'arquivada' },
+  segredo: { caminhos: ['revelada'], adiavel: true, fechamento: 'mantida' },
+  profecia: { caminhos: ['paga'], adiavel: true, fechamento: 'adiada para depois' },
+  padrao: { caminhos: ['paga'], adiavel: false, fechamento: 'abandonada' },
+};
+
+export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6, ritmoAntigo = false, forcaRitmo = 3, faseDoCapitulo = null, pesoFase = 1, controleDiretor = null, partes = {}, semAlternativasPrep = false } = {}) {
   const faseDe = (cap) => (faseDoCapitulo ? faseDoCapitulo(cap) : null); // v4.73 · P07-A-02
   const CTL = { ema: null, descanso: null, decisoes: [] }; // v4.63: estado do controlador de ritmo (vai no checkpoint)
   const FABRICAS = { niSemImplicacao: () => () => ({}), niVies: (quer, pad, peso = 3) => (tipo) => {
@@ -139,6 +154,7 @@ export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6, ri
   const ritmo = []; // medidas por capítulo (v4.12 · BUG-031: com janela, ficam as 60 últimas; RT acumula a obra inteira)
   const RT = { n: 0, somaT: 0, somaT2: 0, somaDist: 0, repetidos: 0 };
   const planos = []; const replanejamentos = []; const contratos = []; const preps = new Map(); const misterios = []; let prepSeq = 0;
+  const fechamentos = []; const RES = { porTipo: {}, recentes: [], prorrogadas: 0, narrados: 0, semNarracao: 0, abertasNoFim: 0 }; // v4.86 · P07-F-02
   const leitor = { apresentados: new Set(), sugeridos: [], ocultados: new Set(), pistas: [], expectativas: new Set(), perguntas: new Set(), revelacoes: [], contextualizados: 0, ultimoVisto: new Map() };
   const demandas = []; // { tipo: cena pedida, motivo, ate: cap, outro? }
 
@@ -302,18 +318,45 @@ export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6, ri
   }
 
   // ───────── preparação e pagamento ─────────
-  function preparar({ tipo, origem, chave, relevancia = 0.5, janela, resolucoes = ['paga'], dependencias = [], recuperacao = null, descricao, demanda = null, outro = null }) {
+  function preparar({ tipo, origem, chave, relevancia = 0.5, janela, resolucoes = ['paga'], dependencias = [], recuperacao = null, descricao, demanda = null, outro = null, alternativas = null }) {
     if (preps.has(chave)) return preps.get(chave);
-    const p = { id: `prep_${String(++prepSeq).padStart(4, '0')}`, tipo, origem, chave, descricao, relevancia, janela, resolucoes, dependencias, recuperacao, estado: 'aberta', demanda, outro, criada: janela[0] };
+    // v4.86 · P07-F-02: as alternativas de resolução (o caminho bom, o adiamento possível e o fechamento quando a janela passa)
+    const alt = alternativas || ALTERNATIVAS_PREP[tipo] || ALTERNATIVAS_PREP.padrao;
+    const p = { id: `prep_${String(++prepSeq).padStart(4, '0')}`, tipo, origem, chave, descricao, relevancia, janela, resolucoes, dependencias, recuperacao, estado: 'aberta', demanda, outro, criada: janela[0], alternativas: alt };
     preps.set(chave, p); return p;
   }
-  function pagar(chave, cap, como = 'paga', detalhe = null) { const p = preps.get(chave); if (p && p.estado === 'aberta') { p.estado = como; p.resolvida = cap; p.detalhe = detalhe; return p; } return null; }
+  function pagar(chave, cap, como = 'paga', detalhe = null) { const p = preps.get(chave); if (p && p.estado === 'aberta') { p.estado = como; p.resolvida = cap; p.detalhe = detalhe; registrarResolucao(p, cap, como); return p; } return null; }
+  /** v4.86 · P07-F-02: toda saída de "aberta" fica registrada (contagem por tipo e alternativa; as 40 mais recentes em detalhe). */
+  function registrarResolucao(p, cap, como) { const k = p.tipo + ':' + como; RES.porTipo[k] = (RES.porTipo[k] || 0) + 1; RES.recentes.push({ cap, id: p.id, tipo: p.tipo, como }); if (RES.recentes.length > 40) RES.recentes.shift(); }
+  /** Próximo fechamento a narrar (o mais antigo ainda dentro de três capítulos; o que passou disso é contado como não narrado). */
+  function proximoFechamento(cap) { while (fechamentos.length && cap - fechamentos[0].cap > 3) { fechamentos.shift(); RES.semNarracao++; } return fechamentos[0] || null; }
+  function fechamentoNarrado(f, cap) { const i = fechamentos.indexOf(f); if (i >= 0) fechamentos.splice(i, 1); RES.narrados++; const p = preps.get(f.chave); if (p && p.fechamento) p.fechamento.narrado = cap; }
+  /**
+   * Fim do livro: o que continua aberto não some — fica registrado como fio em aberto, com o motivo, e os relevantes são
+   * devolvidos (do mais relevante para o menos) para a obra decidir se os nomeia no último capítulo.
+   */
+  function encerrarPreparacoes(cap) {
+    const abertas = [...preps.values()].filter((p) => p.estado === 'aberta');
+    for (const p of abertas) { p.noFim = { cap, motivo: cap <= p.janela[1] ? 'janela ainda aberta quando o livro acabou' : 'vencida no último capítulo' }; registrarResolucao(p, cap, 'em aberto no fim'); }
+    RES.abertasNoFim = abertas.length;
+    return abertas.filter((p) => p.relevancia >= 0.5).sort((a, b) => b.relevancia - a.relevancia || a.criada - b.criada);
+  }
   /** Fim de capítulo: vence o que passou da janela; o que vence no próximo capítulo vira demanda de cena. */
   function revisarPreparacoes(cap) {
     for (const p of preps.values()) {
       if (p.estado !== 'aberta') continue;
-      if (p.recuperacao) { const r = p.recuperacao(cap); if (r) { p.estado = r === true ? 'paga' : r; p.resolvida = cap; continue; } }
-      if (cap > p.janela[1]) { p.estado = p.relevancia >= 0.5 ? 'abandonada' : 'expirada'; p.resolvida = cap; continue; }
+      if (p.recuperacao) { const r = p.recuperacao(cap); if (r) { p.estado = r === true ? 'paga' : r; p.resolvida = cap; registrarResolucao(p, cap, p.estado); continue; } }
+      if (cap > p.janela[1]) {
+        if (semAlternativasPrep) { p.estado = p.relevancia >= 0.5 ? 'abandonada' : 'expirada'; p.resolvida = cap; continue; }
+        // v4.86 · P07-F-02: a janela passou. Relevante e adiável: prorroga uma vez (metade da janela, no mínimo 4 capítulos).
+        // Depois, ou se não for adiável, fecha pela alternativa de fechamento — e a relevante entra na fila para ser narrada
+        const A = p.alternativas;
+        if (p.relevancia >= 0.5 && A.adiavel && !p.prorrogada) { const ext = Math.max(4, Math.round((p.janela[1] - p.janela[0]) / 2)); p.janela = [p.janela[0], cap + ext]; p.prorrogada = cap; RES.prorrogadas++; continue; }
+        p.estado = p.relevancia >= 0.5 ? A.fechamento : 'expirada'; p.resolvida = cap; p.fechamento = { cap, alternativa: p.estado, motivo: 'janela' };
+        registrarResolucao(p, cap, p.estado);
+        if (p.relevancia >= 0.5) { fechamentos.push({ cap, chave: p.chave, tipo: p.tipo, alternativa: p.estado, descricao: p.descricao, origem: p.origem, outro: p.outro }); if (fechamentos.length > 12) { RES.semNarracao++; fechamentos.shift(); } }
+        continue;
+      }
       if (p.demanda && p.janela[1] - cap <= 1 && p.relevancia >= 0.5) demandar(p.demanda, `preparação ${p.id} (${p.tipo}) vence`, p.janela[1], { prep: p.chave, outro: p.outro });
     }
   }
@@ -403,12 +446,12 @@ export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6, ri
       metodos: planos.reduce((m, p) => ((m[p.metodo] = (m[p.metodo] || 0) + 1), m), {}), violacoesNoPlano: planos.reduce((a, p) => a + p.motivos.filter((x) => / antes de /.test(x)).length, 0),
       replanejamentos: replanejamentos.slice(-20), nReplanejamentos: replanejamentos.length,
       contratos: { total: CF.total + cs.length, cumpridos: CF.cumpridos + cs.filter((c) => c.cumprido).length, mortas: CF.mortas + cs.filter((c) => c.morta).length, porTransformacao: cs.flatMap((c) => c.transformacaoRealizada || []).reduce((m, x) => ((m[x] = (m[x] || 0) + 1), m), { ...CF.porTransformacao }), ultimos: cs.slice(-6) },
-      preparacoes: { total: ps.length, porEstado, abandonadas: ps.filter((p) => p.estado === 'abandonada').map((p) => ({ id: p.id, tipo: p.tipo, descricao: p.descricao, janela: p.janela })), lista: ps.slice(-25).map(({ recuperacao, ...p }) => p) },
+      preparacoes: { total: ps.length, porEstado, resolucoes: { ...RES, porTipo: { ...RES.porTipo }, recentes: RES.recentes.slice(-20) }, fechamentosPendentes: fechamentos.length, abandonadas: ps.filter((p) => p.estado === 'abandonada' || p.fechamento).map((p) => ({ id: p.id, tipo: p.tipo, descricao: p.descricao, janela: p.janela, estado: p.estado, narrado: p.fechamento?.narrado ?? null })), /* v4.86: as que fecharam sem pagamento */ lista: ps.slice(-25).map(({ recuperacao, ...p }) => p) },
       misterios: misterios.map(({ implica, condicao, ...m }) => m),
       leitor: { apresentados: leitor.apresentados.size, sugeridos: leitor.sugeridos.length, ocultados: [...leitor.ocultados], pistas: leitor.pistas.length, expectativas: leitor.expectativas.size, perguntasAbertas: [...leitor.perguntas], revelacoes: leitor.revelacoes, contextualizados: leitor.contextualizados },
       demandas: demandas.slice(-20),
     };
   }
 
-  return exporEstado({ compactar, FABRICAS, medir, viesArco, uniformidade, planejarCapitulo, replanejar, demandar, demandas, abrirContrato, fecharContrato, preparar, pagar, revisarPreparacoes, devidas, preps, criarMisterio, pista, evidencia, revelar, linhaDeHipotese, misterios, leitor, lerFrase, precisaContexto, exportar, ritmo, planos, contratos, controle: CTL }, { ritmo, planos, replanejamentos, contratos, preps, misterios, leitor, demandas, CF, RT, CTL }, { prepSeq: [() => prepSeq, (x) => { prepSeq = x; }] });
+  return exporEstado({ compactar, FABRICAS, medir, viesArco, uniformidade, planejarCapitulo, replanejar, demandar, demandas, abrirContrato, fecharContrato, preparar, pagar, revisarPreparacoes, devidas, preps, proximoFechamento, fechamentoNarrado, encerrarPreparacoes, criarMisterio, pista, evidencia, revelar, linhaDeHipotese, misterios, leitor, lerFrase, precisaContexto, exportar, ritmo, planos, contratos, controle: CTL }, { ritmo, planos, replanejamentos, contratos, preps, misterios, leitor, demandas, CF, RT, CTL, RES, fechamentos }, { prepSeq: [() => prepSeq, (x) => { prepSeq = x; }] });
 }

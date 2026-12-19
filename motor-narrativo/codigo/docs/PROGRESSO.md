@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-19 · v4.86.0 · Especificação mestra v6, incremento 86 (nenhum fio esquecido)
+
+Todo livro deixa coisas plantadas, e nem todas chegam a ser colhidas. A diferença entre um bom livro e um descuidado é que, no bom, o autor sabe disso. Agora o motor também sabe. Cada coisa plantada tem um prazo e caminhos possíveis: pode esperar mais um pouco ou fechar de um jeito próprio (uma despedida, uma promessa que não vai ser cumprida, uma pista guardada sem resposta), e isso é dito no texto. No fim do livro, o que ficou em aberto não some: os dois fios mais importantes aparecem na última cena ("Ainda havia uma marca de mão queimada na pedra do templo, e Gojo não sabia o que aquilo queria dizer."). Na avaliação, os livros curtos melhoraram um pouco e os longos ficaram iguais.
+
 ## 2026-12-19 · v4.85.0 · Especificação mestra v6, incremento 85 (o que foi plantado não se perde)
 
 Uma promessa feita no começo do livro, uma pista achada num templo, uma técnica que o protagonista ainda não sabe usar: tudo isso é plantado para ser colhido depois. Agora o motor guarda cada plantio numa memória própria do narrador. Quando chega a hora de colher, ele procura lá, como quem se lembra, e acha mesmo que o plantio tenha sido feito mil capítulos antes e já esteja guardado no arquivo frio. O livro sai igual. Também ficou pronta uma frase que lembra o plantio na hora da colheita ("Meses antes, o Azul ainda era só um nome que Gojo não sabia usar. Agora era dele."). Ela fica desligada, porque na avaliação deixou a parte emocional melhor e o resto um pouco pior.

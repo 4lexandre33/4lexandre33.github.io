@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-19T05:20:47.017Z",
+ "gerado": "2026-12-19T14:16:06.768Z",
  "estados": [
   "pendente",
   "pronta",
@@ -2962,8 +2962,19 @@
    "estimativaComplexidade": 6
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/narratologia/preparacao.test.js › preparações persistentes consultadas na memória",
+     "data": "2026-12-19"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/narratologia/preparacao.test.js › janela narrativa e alternativas de resolução",
+     "data": "2026-12-19"
+    }
+   ],
    "id": "P07-F",
    "fase": "P07",
    "titulo": "Preparação e pagamento com memória persistente",
@@ -14343,8 +14354,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/narratologia/preparacao.test.js › janela narrativa e alternativas de resolução",
+     "data": "2026-12-19"
+    }
+   ],
    "id": "P07-F-02",
    "fase": "P07",
    "titulo": "janela narrativa e alternativas de resolução",

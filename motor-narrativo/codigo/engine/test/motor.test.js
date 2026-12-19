@@ -1051,7 +1051,7 @@ describe('v2.0 — catálogos e saga', async () => {
     expect(g.acoesOponente.length).toBeGreaterThanOrEqual(1);
     expect(o.capitulos.some((c) => c.frases.some((f) => f.paralela))).toBe(true);
     expect(o.capitulos.every((c) => c.frases.every((f) => f.tipo === 'nucleo'))).toBe(true);
-  }, 120000);
+  }, 300000); // v4.86: com a máquina mais lenta, a obra leva ~105 s sozinha (a v4.85 também); 120 s deixava a suíte no limite
 });
 
 describe('v2.1 — mundo, funções do narrador e arcos', async () => {
@@ -1492,8 +1492,9 @@ describe('v3.3 · inteligência narrativa (Fase 5)', async () => {
     NI.preparar({ tipo: 'promessa', chave: 'p1', descricao: 'x', relevancia: 0.7, janela: [1, 3], recuperacao: (cap) => (cap >= 3 ? 'cumprida' : false) });
     NI.revisarPreparacoes(2); expect(NI.preps.get('p1').estado).toBe('aberta'); expect(NI.demandas.length).toBe(0);
     NI.revisarPreparacoes(4); expect(NI.demandas.some((d) => d.outro === 'B')).toBe(true); expect(NI.preps.get('p1').estado).toBe('cumprida');
-    NI.revisarPreparacoes(6); expect(NI.preps.get('pers:B').estado).toBe('abandonada');
-    expect(NI.exportar().preparacoes.abandonadas[0].tipo).toBe('personagem');
+    // v4.86 · P07-F-02: personagem não é adiável; passada a janela, fecha pela alternativa dela (despedida) e entra na fila para ser dita
+    NI.revisarPreparacoes(6); expect(NI.preps.get('pers:B').estado).toBe('despedida'); expect(NI.proximoFechamento(6).chave).toBe('pers:B');
+    expect(NI.exportar().preparacoes.abandonadas[0]).toMatchObject({ tipo: 'personagem', estado: 'despedida' });
   });
   it('mistério: pistas mudam a hipótese, a interpretação errada fica registrada, revelação sem pista é recusada', () => {
     const NI = M.criarNarrativa({ nCap: 20, rnd: () => 0.5 });

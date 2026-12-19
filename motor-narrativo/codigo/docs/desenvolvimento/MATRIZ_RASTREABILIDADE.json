@@ -1654,9 +1654,20 @@
    "P07-F"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/narratologia/preparacao.test.js › preparações persistentes consultadas na memória",
+    "data": "2026-12-19"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/narratologia/preparacao.test.js › janela narrativa e alternativas de resolução",
+    "data": "2026-12-19"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-071",
