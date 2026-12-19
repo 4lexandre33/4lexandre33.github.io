@@ -1495,14 +1495,17 @@ describe('v3.3 · inteligência narrativa (Fase 5)', async () => {
     NI.revisarPreparacoes(6); expect(NI.preps.get('pers:B').estado).toBe('abandonada');
     expect(NI.exportar().preparacoes.abandonadas[0].tipo).toBe('personagem');
   });
-  it('mistério: pistas mudam a hipótese, a interpretação errada fica registrada, revelação sem pista é inconsistente', () => {
+  it('mistério: pistas mudam a hipótese, a interpretação errada fica registrada, revelação sem pista é recusada', () => {
     const NI = M.criarNarrativa({ nCap: 20, rnd: () => 0.5 });
     NI.criarMisterio({ id: 'm', pergunta: 'quem', verdade: 'X', pistas: [['a', '1'], ['b', '2']], suspeitos: ['X', 'A'], implica: (k) => [{ A: 3 }, { X: 10 }][k] });
     NI.pista('m', 0, 2); expect(NI.misterios[0].hipotese).toBe('A'); expect(NI.misterios[0].falsasInterpretacoes.length).toBe(1);
     NI.pista('m', 1, 4); expect(NI.misterios[0].hipotese).toBe('X');
     expect(NI.revelar('m', 'X', 5).consistente).toBe(true);
     NI.criarMisterio({ id: 'n', pergunta: 'o quê', verdade: 'A', pistas: [['c', '3']], suspeitos: ['A'] });
-    expect(NI.revelar('n', 'A', 6).consistente).toBe(false); // nenhuma pista veio antes
+    // v4.82 · P07-E-02: revelação sem pista não acontece mais — o diretor recusa e registra (antes, revelava e marcava inconsistente)
+    expect(NI.revelar('n', 'A', 6)).toBeNull(); expect(NI.misterios[1].revelacoesRecusadas).toEqual([{ cap: 6, revelado: 'A', faltam: 1 }]); expect(NI.misterios[1].revelacaoFinal).toBeNull();
+    // com as pistas narradas, revelar quem não é a verdade ainda é inconsistente
+    NI.pista('n', 0, 7); expect(NI.revelar('n', 'B', 8).consistente).toBe(false);
   });
   it('grafo causal: tipos de aresta, coincidência separada de causa, por quê', () => {
     const P = { G: { nome: 'Gojo' }, X: { nome: 'Kiyoshi' }, A: { nome: 'Geto' } }; const N = M.criarNucleo({ personagens: P }); const GC = M.criarGrafoCausal(N);

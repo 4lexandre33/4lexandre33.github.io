@@ -67,9 +67,9 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-064 | DIRETOR NARRATIVO MULTIDIMENSIONAL | P07-B | concluida | sim | tests/narratologia/diretor.test.js › 28 dimensões medidas por nível narrativo; tests/narratologia/diretor.test.js › metas por arco, gênero e cena |
 | REQ-SEC-065 | CONTROLADOR ADAPTATIVO DE RITMO | P07-C | concluida | sim | tests/narratologia/ritmo.test.js › controle por erro (alvo − observado) com suavização e histerese; tests/narratologia/ritmo.test.js › memória de saturação e descanso |
 | REQ-SEC-066 | SUSPENSE, CURIOSIDADE E SURPRESA | P07-D | concluida | sim | tests/narratologia/suspense.test.js › suspense, curiosidade e surpresa como medidas separadas; tests/narratologia/suspense.test.js › improbabilidade sem plausibilidade não é recompensada |
-| REQ-SEC-067 | PERGUNTAS NARRATIVAS PERSISTENTES | P07-E | pendente | não | — |
+| REQ-SEC-067 | PERGUNTAS NARRATIVAS PERSISTENTES | P07-E | concluida | sim | tests/narratologia/misterios.test.js › perguntas narrativas com todos os campos da seção 67; tests/narratologia/misterios.test.js › mistério com verdade oculta, pistas e falsas pistas justificáveis |
 | REQ-SEC-068 | OPERADORES NARRATOLÓGICOS ESPECIALIZADOS | P07-B | concluida | sim | tests/narratologia/diretor.test.js › 28 dimensões medidas por nível narrativo; tests/narratologia/diretor.test.js › metas por arco, gênero e cena |
-| REQ-SEC-069 | MISTÉRIOS, SEGREDOS E REVELAÇÕES | P07-E | pendente | não | — |
+| REQ-SEC-069 | MISTÉRIOS, SEGREDOS E REVELAÇÕES | P07-E | concluida | sim | tests/narratologia/misterios.test.js › perguntas narrativas com todos os campos da seção 67; tests/narratologia/misterios.test.js › mistério com verdade oculta, pistas e falsas pistas justificáveis |
 | REQ-SEC-070 | PREPARAÇÃO E PAGAMENTO | P07-F | pendente | não | — |
 | REQ-SEC-071 | TEMAS, MOTIVOS E SIMBOLISMOS | P07-G | pendente | não | — |
 | REQ-SEC-072 | FUNDAMENTAÇÃO NARRATOLÓGICA OBRIGATÓRIA | P16-C | pendente | não | — |

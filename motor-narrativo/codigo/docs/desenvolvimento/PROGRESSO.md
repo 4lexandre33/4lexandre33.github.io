@@ -2,6 +2,33 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 82 · 2026-12-18 · v4.82.0 · P07-E-02 (mistério com verdade oculta, pistas e falsas pistas justificáveis)
+
+- **Antes:** os mistérios do diretor já tinham verdade oculta, pistas verdadeiras, evidências ambíguas e a hipótese do leitor. As revelações eram consistentes (em 12 obras, 23 mistérios, nenhum revelado antes de todas as pistas), mas só por convenção de quem chamava `revelar`.
+  - As falsas pistas ficavam sem explicação: 54 evidências apontando para inocentes, que levaram a 18 hipóteses erradas do leitor.
+  - Exemplo: os recados de Geto fizeram o leitor desconfiar dele, e nada contava por que ele andava mandando recados.
+- **O que foi feito:**
+  - **Revelação com portão:** `NI.revelar` recusa, e registra em `revelacoesRecusadas`, enquanto faltar pista verdadeira narrada antes do capítulo. Nenhum caminho do código revela cedo.
+  - **Falsa pista com explicação:** `NI.evidencia(..., explicacao)`; a evidência que aponta para quem não é a verdade é marcada `falsa` e guarda a explicação verdadeira. Na obra, ela nasce com o objetivo do personagem ("Geto só queria trazer Gojo para o lado dele").
+  - **Na revelação:** o diretor agrupa as falsas pistas por inocente (`explicacoes`, com `semExplicacao` contando as que não têm), e a obra narra até duas, as dos inocentes que mais pareceram culpados. Exemplo: "Agora as outras peças também se encaixavam: Geto só queria trazer Gojo para o lado dele; os sinais que pareciam apontar para Geto nunca tiveram a ver com quem pagou o assassino." Nas Ilhas de Sal sai com os nomes do universo (Severo, Tomé).
+  - **Organização:** as duas revelações do mandante (no meio e no fim do capítulo) passaram a usar uma função só (`revelarMandante`).
+- **A/B** (v4.81 publicada × v4.82; mesmas sementes e mesmo avaliador):
+  - 24 capítulos (48 obras): multi +0,020 ± 0,009 (t 2,24); coesão +0,04 ± 0,02 e emocional +0,08 ± 0,04 (t ≈ 2); nova +0,019 e antiga +0,004, sem significância; 43 palavras a mais. Nenhuma dimensão cai.
+  - O texto muda em 33 das 48 obras (as que chegam à revelação).
+  - 8 capítulos: texto idêntico.
+  - Com `experimento.semExplicarFalsas`, a revelação não conta o porquê.
+- **Teste:** `tests/narratologia/misterios.test.js › mistério com verdade oculta, pistas e falsas pistas justificáveis`.
+  - Verdade oculta até a revelação; a falsa pista engana o leitor de forma justa e guarda a explicação.
+  - A revelação é recusada com uma pista faltando e aceita com todas; as explicações vêm agrupadas por inocente, e a falsa pista sem explicação fica contada; não revela duas vezes.
+  - Na obra (3 sementes, 2 universos): a revelação é consistente e vem depois de todas as pistas, toda falsa pista do mandante tem explicação, e a explicação aparece no texto.
+- **Teste antigo atualizado:** `engine/test/motor.test.js` (v3.3) esperava que a revelação sem pista acontecesse e fosse marcada inconsistente; agora ela é recusada, e o teste confere a recusa e que revelar o suspeito errado, com as pistas narradas, continua inconsistente.
+- **Suíte:** 535 testes passam, 2 falhas esperadas.
+- **Grafo:** P07-E-02 concluída, e com ela a macro P07-E (mistérios e perguntas narrativas persistentes). 417 tarefas, 242 concluídas, 63,6% dos requisitos atendidos.
+- **Também nesta versão:** o grafo inteiro passou a ser gerado em Markdown (`tools/desenvolvimento/gerar-grafo-markdown.mjs` → `docs/desenvolvimento/GRAFO_TAREFAS.md`). Saem todas as 417 tarefas com checkbox e todos os campos, os 206 requisitos, as invariantes, o catálogo de defeitos e o histórico de alterações (notas, conclusões por data, reavaliações e decisões). `gerar-grafo-visual.mjs` chama esse gerador.
+- **Limites:**
+  - só o mistério do mandante e os das mentiras passam pelo diretor; as explicações automáticas usam o objetivo do personagem que deixou a falsa pista, e uma falsa pista vinda de outra fonte (um rumor) precisa trazer a sua;
+  - "pistas suficientes" é "todas as pistas verdadeiras"; mistérios com pistas redundantes poderiam revelar antes, com um critério de dedução possível (a hipótese do leitor já apontando a verdade).
+
 ## Incremento 81 · 2026-12-18 · v4.81.0 · P07-E-01 (perguntas narrativas com todos os campos da seção 67)
 
 - **O que foi feito:** `engine/src/perguntas-narrativas.js` é um registro de perguntas narrativas persistentes, em várias escalas, a partir do que a história já sustenta.

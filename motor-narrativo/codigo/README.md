@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.82 · Mistério justo: revelação só com as pistas, falsa pista explicada (especificação mestra v6, incremento 82)
+
+- O diretor recusa revelar um mistério antes de todas as pistas verdadeiras serem narradas; cada falsa pista guarda a explicação verdadeira (o que o inocente estava fazendo), e a revelação a conta. A/B: multi +0,020 (t 2,24), coesão e emocional sobem. O grafo de tarefas completo sai em `docs/desenvolvimento/GRAFO_TAREFAS.md`.
+
 ## v4.81 · Perguntas narrativas persistentes (especificação mestra v6, incremento 81)
 
 - `obra.perguntasNarrativas`: as perguntas de cada arco, mistério e pendência, com os campos da seção 67 (expectativa e hipóteses do modelo do leitor, evidências, dependências, condições de resolução, impacto). A pergunta parada é escalada (cena pedida; o antagonista parado ganha uma conversa) e o subarco sem saída é encerrado. A/B: nenhuma nota muda de forma significativa.

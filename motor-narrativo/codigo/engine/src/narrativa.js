@@ -335,14 +335,27 @@ export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6, ri
     m.revelacoesIntermediarias.push({ cap, texto: p.implica });
     hipotese(m, cap);
   }
-  function evidencia(mId, suspeito, fator, cap, texto) {
+  /**
+   * Evidência ambígua: algo narrado que faz o leitor suspeitar de alguém. v4.82 · P07-E-02: a que aponta para quem NÃO é a
+   * verdade é uma falsa pista, e nasce com a explicação verdadeira (o que aquele personagem estava de fato fazendo), que
+   * a revelação vai contar.
+   */
+  function evidencia(mId, suspeito, fator, cap, texto, explicacao = null) {
     const m = misterios.find((x) => x.id === mId); if (!m || m.revelacaoFinal || !(suspeito in m.suspeitos)) return;
-    m.suspeitos[suspeito] *= fator; m.evidenciasAmbiguas.push({ cap, suspeito, texto }); hipotese(m, cap);
+    m.suspeitos[suspeito] *= fator; m.evidenciasAmbiguas.push({ cap, suspeito, texto, falsa: suspeito !== m.verdade, explicacao }); hipotese(m, cap);
   }
-  /** Revelação: só é consistente se a verdade for a dos fatos e todas as pistas verdadeiras vieram antes. */
+  /** v4.82 · P07-E-02: pistas suficientes = todas as pistas verdadeiras já narradas antes do capítulo (o leitor pôde deduzir). */
+  const pistasSuficientes = (m, cap) => m.pistasVerdadeiras.length > 0 && m.pistasVerdadeiras.every((p) => p.narrada && p.narrada <= cap);
+  /**
+   * Revelação. v4.82 · P07-E-02: recusada (e registrada) enquanto faltar pista verdadeira — ninguém revela cedo. Revelada,
+   * devolve as explicações das falsas pistas (uma por inocente que pareceu culpado), para o texto contar.
+   */
   function revelar(mId, revelado, cap) {
     const m = misterios.find((x) => x.id === mId); if (!m || m.revelacaoFinal) return null;
     const faltam = m.pistasVerdadeiras.filter((p) => !p.narrada || p.narrada > cap).length;
+    if (!pistasSuficientes(m, cap)) { (m.revelacoesRecusadas ||= []).push({ cap, revelado, faltam }); return null; }
+    const porSuspeito = new Map(); for (const e of m.evidenciasAmbiguas) if (e.falsa) { const x = porSuspeito.get(e.suspeito) || { suspeito: e.suspeito, evidencias: 0, desde: e.cap, explicacao: null }; x.evidencias++; x.explicacao ||= e.explicacao; porSuspeito.set(e.suspeito, x); }
+    m.explicacoes = [...porSuspeito.values()].sort((a, b) => b.evidencias - a.evidencias); m.semExplicacao = m.explicacoes.filter((x) => !x.explicacao).length;
     m.revelacaoFinal = { cap, revelado }; m.consistente = revelado === m.verdade && faltam === 0; m.pistasFaltando = faltam;
     leitor.revelacoes.push({ cap, misterio: mId, verdade: revelado }); leitor.ocultados.delete(mId); leitor.perguntas.delete(m.pergunta);
     return m;

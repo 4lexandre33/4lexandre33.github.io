@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.81.0';
+export const VERSAO_CHECKPOINT = '4.82.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario, adaptarDados } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -490,6 +490,18 @@ export function* gerarObra(opcoes = {}) {
   const DIM = criarDimensoes({ genero: opcoes.generoNarrativo || U.generoNarrativo || opcoes.genero || U.genero || 'realista', metasUniverso: U.metasDiretor }); // v4.75 · P07-B-01: 28 dimensões por cena, capítulo, arco e obra; v4.76 · P07-B-02: metas por gênero, arco e cena (só mede e compara)
   const LI = criarLeitorInformacional(); // v4.79 · P07-D-01: suspense, curiosidade e surpresa pelo modelo do leitor (bits)
   const PN = criarPerguntasNarrativas(); // v4.81 · P07-E-01: perguntas narrativas persistentes (seção 67) e gestão da estagnação
+  // v4.82 · P07-E-02: revela o mandante (o diretor recusa se faltar pista) e explica as falsas pistas — no máximo duas, a dos
+  // inocentes que mais pareceram culpados, com o que eles estavam de fato fazendo
+  const revelarMandante = (cap, frase, escolher) => {
+    const mr = NI.revelar('mandante', 'X', cap); if (!mr || opcoes.experimento?.semExplicarFalsas) return mr;
+    const mai = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+    for (const ex of (mr.explicacoes || []).filter((x) => x.explicacao && P[x.suspeito]).slice(0, 2)) {
+      const varios = ex.evidencias > 1; const sinais = varios ? 'os sinais que pareciam apontar para ' : 'o sinal que parecia apontar para ';
+      const txt = mai(escolher([`agora as outras peças também se encaixavam: ${ex.explicacao}; ${sinais}${P[ex.suspeito].nome} nunca ${varios ? 'tiveram' : 'teve'} a ver com ${mr.pergunta}.`, `${sinais}${P[ex.suspeito].nome} se explicava${varios ? 'm' : ''} agora: ${ex.explicacao}, e nada daquilo tinha a ver com ${mr.pergunta}.`], 'explicaFalsa'));
+      if (frase(txt, { tipo: 'interior', quem: 'G', funcao: 'explicar', fonte: 'mistério: falsa pista explicada' }, 'medio')) ex.narrada = cap;
+    }
+    return mr;
+  };
   // v4.52 · P15-C-04: no modo decisaoSeparada, cada chamada ao enredo, à saga e ao afeto sorteia de uma semente própria —
   // (obra, subsistema, método, capítulo, cena, n-ésima chamada desse método na cena) —, então o que a prosa chamou antes
   // não desloca os sorteios das decisões
@@ -1448,7 +1460,7 @@ export function* gerarObra(opcoes = {}) {
         let p = null, it = null;
         if (sorte) { const ops = Object.entries(P).filter(([id, q]) => id !== 'G' && q.vivo !== false && papelDeOposicao(q)); if (ops.length) { p = ops[Math.floor((DEC ? rndPC() : rnd()) * ops.length)][1]; it = MT.interferencia(null, p, c + 1); } }
         if (!EXP.semAgentes) { it = null; p = null; if (real && (sorte || real.chega <= c - 1)) { p = P[real.agente]; it = MT.interferenciaDe(p, real.tipo, real.objetivo); } else if (real) AG.devolver(real); }
-        if (p && it && (frase(it.texto, { tipo: 'interferencia', quem: 'G', funcao: 'expor', fonte: real && it.tipo === real.tipo ? `agente ${p.nome}: ${real.acao.replace(/_/g, ' ')} (cap. ${real.cap})` : 'objetivo de ' + p.nome }, 'medio') || (DEC && (frase(it.texto, { tipo: 'interferencia', quem: 'G', funcao: 'expor', fonte: 'objetivo de ' + p.nome }, 'livre'), true)))) { /* v4.54: com decisaoSeparada, a interferência decidida acontece mesmo se a frase não passar */ it.registrar(); real?.confirmar?.(); if (real && !EXP.semNarrativa && ['A', 'X'].includes(real.agente)) NI.evidencia('mandante', real.agente, real.tipo === 'recado' ? 1.4 : 1.25, c + 1, it.texto.slice(0, 70)); emitir('interferir', { agente: Object.keys(P).find((k) => P[k] === p), tipo: it.tipo }, { intencao: real?.objetivo || (p.metas || [])[0] || null }); MW.sit.bonusDesfecho = (MW.sit.bonusDesfecho || 0) - 0.06; registro.push({ capitulo: c + 1, entidade: p.nome, componente: 'interferência', antes: null, depois: it.tipo, causa: 'objetivo próprio: ' + (real?.objetivo || (p.metas || [])[0] || '—') }); }
+        if (p && it && (frase(it.texto, { tipo: 'interferencia', quem: 'G', funcao: 'expor', fonte: real && it.tipo === real.tipo ? `agente ${p.nome}: ${real.acao.replace(/_/g, ' ')} (cap. ${real.cap})` : 'objetivo de ' + p.nome }, 'medio') || (DEC && (frase(it.texto, { tipo: 'interferencia', quem: 'G', funcao: 'expor', fonte: 'objetivo de ' + p.nome }, 'livre'), true)))) { /* v4.54: com decisaoSeparada, a interferência decidida acontece mesmo se a frase não passar */ it.registrar(); real?.confirmar?.(); if (real && !EXP.semNarrativa && ['A', 'X'].includes(real.agente)) NI.evidencia('mandante', real.agente, real.tipo === 'recado' ? 1.4 : 1.25, c + 1, it.texto.slice(0, 70), (() => { const og = E.O.abertos((g) => g.dono === real.agente && g.escala !== 'curto')[0]; return og ? `${P[real.agente].nome} só queria ${og.descricao}` : `${P[real.agente].nome} tinha os próprios motivos`; })()); /* v4.82 · P07-E-02: a falsa pista nasce com a explicação verdadeira */ emitir('interferir', { agente: Object.keys(P).find((k) => P[k] === p), tipo: it.tipo }, { intencao: real?.objetivo || (p.metas || [])[0] || null }); MW.sit.bonusDesfecho = (MW.sit.bonusDesfecho || 0) - 0.06; registro.push({ capitulo: c + 1, entidade: p.nome, componente: 'interferência', antes: null, depois: it.tipo, causa: 'objetivo próprio: ' + (real?.objetivo || (p.metas || [])[0] || '—') }); }
         else if (real && p) AG.devolver(real);
       }
       if (!EXP.semNarrativa && !EXP.f5SemLinhas) {
@@ -1504,7 +1516,7 @@ export function* gerarObra(opcoes = {}) {
       }
       fecharContratoAtual();
       // pistas encontradas na cena anterior entram no mistério e no registro de preparações
-      if ((E.mundo.pistas || 0) > pistasAoAbrir) { garantirMisterio(); for (let kp = pistasAoAbrir; kp < E.mundo.pistas; kp++) { NI.pista('mandante', kp, c + 1); NI.preparar({ tipo: 'pista', chave: 'pista:' + kp, origem: `cap ${c + 1}`, descricao: PISTAS[kp]?.[0], relevancia: 0.8, janela: [c + 1, c + 41], recuperacao: fabricar(FAB, 'recMandante') }); } if (E.mundo.pistas >= PISTAS.length) NI.revelar('mandante', 'X', c + 1); }
+      if ((E.mundo.pistas || 0) > pistasAoAbrir) { garantirMisterio(); for (let kp = pistasAoAbrir; kp < E.mundo.pistas; kp++) { NI.pista('mandante', kp, c + 1); NI.preparar({ tipo: 'pista', chave: 'pista:' + kp, origem: `cap ${c + 1}`, descricao: PISTAS[kp]?.[0], relevancia: 0.8, janela: [c + 1, c + 41], recuperacao: fabricar(FAB, 'recMandante') }); } if (E.mundo.pistas >= PISTAS.length) revelarMandante(c + 1, frase, escolher); }
       pistasAoAbrir = E.mundo.pistas || 0;
       if (!EXP.semNarrativa && k > 0 && P.G.ferido && !feridoAoAbrir && cenas[k] !== 'cura') { const novo = NI.replanejar(c + 1, cenas.slice(k), { central: pc.central, motivo: 'ferido na cena anterior', pede: 'cura', k }); cenas.splice(k, cenas.length - k, ...novo); }
       feridoAoAbrir = P.G.ferido;
@@ -1664,7 +1676,7 @@ export function* gerarObra(opcoes = {}) {
       if (ini.g) for (const x of MW.sit.presentes) if (x !== 'G') for (const f of E.assuntos()) { if (DEC && (sabe(x, f) || PAUTA?.fatos.some((y) => y.para === x && y.fato === f[1]))) continue; /* v4.54: o que a pauta vai contar, ou já contou, não vira "viu" */ ensinar(x, f[1], 'viu'); } // P4: testemunhas — quem estava na cena viu
     }
     fecharContratoAtual();
-    if ((E.mundo.pistas || 0) > pistasAoAbrir) { garantirMisterio(); for (let kp = pistasAoAbrir; kp < E.mundo.pistas; kp++) NI.pista('mandante', kp, c + 1); if (E.mundo.pistas >= PISTAS.length) NI.revelar('mandante', 'X', c + 1); }
+    if ((E.mundo.pistas || 0) > pistasAoAbrir) { garantirMisterio(); for (let kp = pistasAoAbrir; kp < E.mundo.pistas; kp++) NI.pista('mandante', kp, c + 1); if (E.mundo.pistas >= PISTAS.length) revelarMandante(c + 1, frase, escolher); }
     // fecho: se faltou chegar ao alvo, uma cena curta de reflexão à noite
     if (palavras < alvoPalavras) {
       frases.push({ texto: '◇◇◇', tipo: 'quebra', funcao: 'estruturar', cena: 'fecho' });

@@ -3741,7 +3741,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.81.0";
+  var VERSAO = "4.82.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -19391,17 +19391,31 @@ N11.extincao 0.5: sumir desaparecer
       m.revelacoesIntermediarias.push({ cap: cap6, texto: p.implica });
       hipotese(m, cap6);
     }
-    function evidencia(mId, suspeito, fator, cap6, texto) {
+    function evidencia(mId, suspeito, fator, cap6, texto, explicacao = null) {
       const m = misterios.find((x) => x.id === mId);
       if (!m || m.revelacaoFinal || !(suspeito in m.suspeitos)) return;
       m.suspeitos[suspeito] *= fator;
-      m.evidenciasAmbiguas.push({ cap: cap6, suspeito, texto });
+      m.evidenciasAmbiguas.push({ cap: cap6, suspeito, texto, falsa: suspeito !== m.verdade, explicacao });
       hipotese(m, cap6);
     }
+    const pistasSuficientes = (m, cap6) => m.pistasVerdadeiras.length > 0 && m.pistasVerdadeiras.every((p) => p.narrada && p.narrada <= cap6);
     function revelar(mId, revelado, cap6) {
       const m = misterios.find((x) => x.id === mId);
       if (!m || m.revelacaoFinal) return null;
       const faltam2 = m.pistasVerdadeiras.filter((p) => !p.narrada || p.narrada > cap6).length;
+      if (!pistasSuficientes(m, cap6)) {
+        (m.revelacoesRecusadas || (m.revelacoesRecusadas = [])).push({ cap: cap6, revelado, faltam: faltam2 });
+        return null;
+      }
+      const porSuspeito = /* @__PURE__ */ new Map();
+      for (const e of m.evidenciasAmbiguas) if (e.falsa) {
+        const x = porSuspeito.get(e.suspeito) || { suspeito: e.suspeito, evidencias: 0, desde: e.cap, explicacao: null };
+        x.evidencias++;
+        x.explicacao || (x.explicacao = e.explicacao);
+        porSuspeito.set(e.suspeito, x);
+      }
+      m.explicacoes = [...porSuspeito.values()].sort((a, b) => b.evidencias - a.evidencias);
+      m.semExplicacao = m.explicacoes.filter((x) => !x.explicacao).length;
       m.revelacaoFinal = { cap: cap6, revelado };
       m.consistente = revelado === m.verdade && faltam2 === 0;
       m.pistasFaltando = faltam2;
@@ -25028,7 +25042,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.81.0";
+  var VERSAO_CHECKPOINT = "4.82.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v) => verboDoMundo(v.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v) => !verboDoMundo(v.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -25474,6 +25488,18 @@ estudar de perto||peq fixo
     const DIM = criarDimensoes({ genero: opcoes.generoNarrativo || U.generoNarrativo || opcoes.genero || U.genero || "realista", metasUniverso: U.metasDiretor });
     const LI = criarLeitorInformacional();
     const PN = criarPerguntasNarrativas();
+    const revelarMandante = (cap6, frase, escolher3) => {
+      const mr = NI.revelar("mandante", "X", cap6);
+      if (!mr || opcoes.experimento?.semExplicarFalsas) return mr;
+      const mai = (t2) => t2.charAt(0).toUpperCase() + t2.slice(1);
+      for (const ex of (mr.explicacoes || []).filter((x) => x.explicacao && P4[x.suspeito]).slice(0, 2)) {
+        const varios = ex.evidencias > 1;
+        const sinais = varios ? "os sinais que pareciam apontar para " : "o sinal que parecia apontar para ";
+        const txt = mai(escolher3([`agora as outras peças também se encaixavam: ${ex.explicacao}; ${sinais}${P4[ex.suspeito].nome} nunca ${varios ? "tiveram" : "teve"} a ver com ${mr.pergunta}.`, `${sinais}${P4[ex.suspeito].nome} se explicava${varios ? "m" : ""} agora: ${ex.explicacao}, e nada daquilo tinha a ver com ${mr.pergunta}.`], "explicaFalsa"));
+        if (frase(txt, { tipo: "interior", quem: "G", funcao: "explicar", fonte: "mistério: falsa pista explicada" }, "medio")) ex.narrada = cap6;
+      }
+      return mr;
+    };
     let DEC_CENA = 0;
     const chamadasDec = /* @__PURE__ */ new Map();
     const envolverDecisao = (nome, obj) => {
@@ -27864,7 +27890,10 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
           if (p && it && (frase(it.texto, { tipo: "interferencia", quem: "G", funcao: "expor", fonte: real && it.tipo === real.tipo ? `agente ${p.nome}: ${real.acao.replace(/_/g, " ")} (cap. ${real.cap})` : "objetivo de " + p.nome }, "medio") || DEC && (frase(it.texto, { tipo: "interferencia", quem: "G", funcao: "expor", fonte: "objetivo de " + p.nome }, "livre"), true))) {
             it.registrar();
             real?.confirmar?.();
-            if (real && !EXP.semNarrativa && ["A", "X"].includes(real.agente)) NI.evidencia("mandante", real.agente, real.tipo === "recado" ? 1.4 : 1.25, c + 1, it.texto.slice(0, 70));
+            if (real && !EXP.semNarrativa && ["A", "X"].includes(real.agente)) NI.evidencia("mandante", real.agente, real.tipo === "recado" ? 1.4 : 1.25, c + 1, it.texto.slice(0, 70), (() => {
+              const og = E2.O.abertos((g) => g.dono === real.agente && g.escala !== "curto")[0];
+              return og ? `${P4[real.agente].nome} só queria ${og.descricao}` : `${P4[real.agente].nome} tinha os próprios motivos`;
+            })());
             emitir("interferir", { agente: Object.keys(P4).find((k) => P4[k] === p), tipo: it.tipo }, { intencao: real?.objetivo || (p.metas || [])[0] || null });
             MW.sit.bonusDesfecho = (MW.sit.bonusDesfecho || 0) - 0.06;
             registro.push({ capitulo: c + 1, entidade: p.nome, componente: "interferência", antes: null, depois: it.tipo, causa: "objetivo próprio: " + (real?.objetivo || (p.metas || [])[0] || "—") });
@@ -27983,7 +28012,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
             NI.pista("mandante", kp, c + 1);
             NI.preparar({ tipo: "pista", chave: "pista:" + kp, origem: `cap ${c + 1}`, descricao: PISTAS[kp]?.[0], relevancia: 0.8, janela: [c + 1, c + 41], recuperacao: fabricar(FAB, "recMandante") });
           }
-          if (E2.mundo.pistas >= PISTAS.length) NI.revelar("mandante", "X", c + 1);
+          if (E2.mundo.pistas >= PISTAS.length) revelarMandante(c + 1, frase, escolher2);
         }
         pistasAoAbrir = E2.mundo.pistas || 0;
         if (!EXP.semNarrativa && k > 0 && P4.G.ferido && !feridoAoAbrir && cenas2[k] !== "cura") {
@@ -28285,7 +28314,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       if ((E2.mundo.pistas || 0) > pistasAoAbrir) {
         garantirMisterio();
         for (let kp = pistasAoAbrir; kp < E2.mundo.pistas; kp++) NI.pista("mandante", kp, c + 1);
-        if (E2.mundo.pistas >= PISTAS.length) NI.revelar("mandante", "X", c + 1);
+        if (E2.mundo.pistas >= PISTAS.length) revelarMandante(c + 1, frase, escolher2);
       }
       if (palavras5 < alvoPalavras) {
         frases.push({ texto: "◇◇◇", tipo: "quebra", funcao: "estruturar", cena: "fecho" });

@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-18 · v4.82.0 · Especificação mestra v6, incremento 82 (mistério que joga limpo)
+
+Um bom mistério engana o leitor, mas de forma justa: no fim, tudo se explica. Agora o motor faz isso. A verdade só é revelada depois que todas as pistas verdadeiras apareceram, para o leitor ter tido a chance de descobrir sozinho. E toda pista que apontou para um inocente é explicada na hora da revelação. Por exemplo: "Agora as outras peças também se encaixavam: Geto só queria trazer Gojo para o lado dele; os sinais que pareciam apontar para Geto nunca tiveram a ver com quem pagou o assassino." Nas comparações, o texto melhorou em coesão e emoção, sem piorar em nada. Também passei a gerar o grafo de tarefas completo em um arquivo Markdown.
+
 ## 2026-12-18 · v4.81.0 · Especificação mestra v6, incremento 81 (as perguntas que prendem o leitor)
 
 Um livro prende o leitor com perguntas: ele vai conseguir? Quem está por trás disso? O que acontece se o segredo vier à tona? Agora o motor mantém uma lista dessas perguntas, das grandes às pequenas. Cada uma sabe:

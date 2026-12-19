@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-19T00:21:53.424Z",
+ "gerado": "2026-12-19T01:05:19.370Z",
  "estados": [
   "pendente",
   "pronta",
@@ -2907,8 +2907,19 @@
    "estimativaComplexidade": 5
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/narratologia/misterios.test.js › perguntas narrativas com todos os campos da seção 67",
+     "data": "2026-12-19"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/narratologia/misterios.test.js › mistério com verdade oculta, pistas e falsas pistas justificáveis",
+     "data": "2026-12-19"
+    }
+   ],
    "id": "P07-E",
    "fase": "P07",
    "titulo": "Mistérios e perguntas narrativas persistentes",
@@ -14234,8 +14245,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/narratologia/misterios.test.js › mistério com verdade oculta, pistas e falsas pistas justificáveis",
+     "data": "2026-12-19"
+    }
+   ],
    "id": "P07-E-02",
    "fase": "P07",
    "titulo": "mistério com verdade oculta, pistas e falsas pistas justificáveis",

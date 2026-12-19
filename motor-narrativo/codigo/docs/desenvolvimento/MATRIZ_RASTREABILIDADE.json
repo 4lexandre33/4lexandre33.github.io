@@ -1588,9 +1588,20 @@
    "P07-E"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/narratologia/misterios.test.js › perguntas narrativas com todos os campos da seção 67",
+    "data": "2026-12-19"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/narratologia/misterios.test.js › mistério com verdade oculta, pistas e falsas pistas justificáveis",
+    "data": "2026-12-19"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-068",
@@ -1621,9 +1632,20 @@
    "P07-E"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/narratologia/misterios.test.js › perguntas narrativas com todos os campos da seção 67",
+    "data": "2026-12-19"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/narratologia/misterios.test.js › mistério com verdade oculta, pistas e falsas pistas justificáveis",
+    "data": "2026-12-19"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-070",

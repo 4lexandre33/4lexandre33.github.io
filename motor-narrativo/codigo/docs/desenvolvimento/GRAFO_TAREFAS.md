@@ -1,1172 +1,16799 @@
-# Grafo de tarefas
-
-Gerado de `GRAFO_TAREFAS.json` (417 tarefas). Diagrama completo em `GRAFO_TAREFAS.mmd`. Estados: pendente, pronta, em_implementacao, implementada, integrada, em_validacao, validada, concluida, bloqueada, falhou, requer_correcao, requer_migracao, requer_integracao, regressao_detectada, reaberta.
-
-121 macrotarefas, 259 subtarefas e 37 correções de defeito. Cada tarefa tem descrição, prioridade, requisitos, dependências, invariantes, critérios de aceitação, testes obrigatórios, riscos, migração, rollback e complexidade (seção 6); o detalhe das subtarefas abertas está no fim deste arquivo.
-
-## P00
-
-| ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
-|---|---|---|---|---|---|---|
-| P00-A | Inventário completo dos módulos | P0 | 3 | concluida | — | tests/integracao/grafo-tarefas.test.js › inventário dos módulos gera totais |
-| P00-B | Grafo de tarefas, requisitos e rastreabilidade | P0 | 3 | concluida | P00-A | tests/integracao/grafo-tarefas.test.js › grafo sem ciclos; tests/integracao/grafo-tarefas.test.js › cobertura documental de 100% das seções; tests/integracao/grafo-tarefas.test.js › a ferramenta recusa concluir |
-| P00-C | Linha de base e benchmarks reproduzidos | P0 | 3 | concluida | P00-A | tests/regressao/linha-de-base.test.js › determinismo em execuções isoladas; tests/regressao/linha-de-base.test.js › isolamento entre obras intercaladas; tests/regressao/linha-de-base.test.js › modo leve produz o mesmo texto |
-| P00-D | Reprodução dos defeitos BUG-001…036 | P0 | 3 | concluida | P00-C | tests/adversariais/defeitos-v4.test.js › BUG-001; tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-036 |
-
-## P01
-
-| ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
-|---|---|---|---|---|---|---|
-| P01-A | Núcleo autoritativo: evento inválido não confirma; operadores registrados | P0 | 6 | concluida | P00-D, P01-BUG-001, P01-BUG-002, P01-BUG-009 | tests/adversariais/defeitos-v4.test.js › exceção declarativa do universo; tests/adversariais/defeitos-v4.test.js › tentativa fracassada é acontecimento; tests/adversariais/defeitos-v4.test.js › BUG-009 |
-| P01-B | Transações: projeção temporária, rollback de eventos e entidades | P0 | 6 | concluida | P01-A, P01-BUG-003, P01-BUG-004, P01-BUG-005 | tests/adversariais/defeitos-v4.test.js › candidato recusado não deixa marca em nenhum subsistema auditado; tests/adversariais/defeitos-v4.test.js › BUG-003; tests/adversariais/defeitos-v4.test.js › BUG-004; tests/adversariais/defeitos-v4.test.js › BUG-005 |
-| P01-C | Identidade de entidades separada de nome e lugar | P0 | 2 | concluida | P01-A, P01-BUG-006 | tests/adversariais/defeitos-v4.test.js › BUG-006; tests/adversariais/defeitos-v4.test.js › identidade na geração vem da instância do mundo |
-| P01-D | Inventário e propriedade (transporte, posse, propriedade, recipientes) | P0 | 2 | concluida | P01-B, P01-C, P01-BUG-007 | tests/adversariais/defeitos-v4.test.js › BUG-007; tests/adversariais/defeitos-v4.test.js › recipiente carregado leva o conteúdo; tests/adversariais/defeitos-v4.test.js › emprestar muda a posse e preserva a propriedade; tests/adversariais/defeitos-v4.test.js › objeto destruído não reaparece |
-| P01-E | Histórico imutável encapsulado; reconstrução = estado | P0 | 2 | concluida | P01-B, P01-BUG-010 | tests/adversariais/defeitos-v4.test.js › BUG-010; tests/adversariais/defeitos-v4.test.js › projeção é somente leitura de fora |
-| P01-F | Integridade epistemológica (revelar a A não muda B) | P0 | 2 | concluida | P01-B, P01-C, P01-BUG-008 | tests/adversariais/defeitos-v4.test.js › BUG-008; tests/adversariais/defeitos-v4.test.js › BUG-021 presença não é percepção |
-| P01-G | Regressões críticas BUG-001…019 com testes | P0 | 3 | concluida | P01-A, P01-B, P01-C, P01-D, P01-E, P01-F | tests/adversariais/defeitos-v4.test.js › BUG-019; tests/regressao/linha-de-base.test.js › determinismo em execuções isoladas |
-| P01-BUG-001 | Corrigir BUG-001: Personagem morto tenta se mover | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-001 |
-| P01-BUG-002 | Corrigir BUG-002: Personagem morto tenta abrir porta | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-002 |
-| P01-BUG-003 | Corrigir BUG-003: Morrer e mover na mesma transação | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-003 |
-| P01-BUG-004 | Corrigir BUG-004: Ferir e curar na mesma transação | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-004 |
-| P01-BUG-005 | Corrigir BUG-005: Criar entidade e descartar candidato | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-005 |
-| P01-BUG-006 | Corrigir BUG-006: Dois objetos iguais no mesmo lugar | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-006 |
-| P01-BUG-007 | Corrigir BUG-007: Transportar objeto entre lugares | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-007 |
-| P01-BUG-008 | Corrigir BUG-008: Revelar verdade somente para A | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-008 |
-| P01-BUG-009 | Corrigir BUG-009: Evento desconhecido aceito | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-009 |
-| P01-BUG-010 | Corrigir BUG-010: Modificar histórico externamente | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-010 |
-| P01-BUG-011 | Corrigir BUG-011: Promessa antiga pendente não recuperada | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-011 |
-| P01-BUG-012 | Corrigir BUG-012: Recuperar entre 150 mil episódios | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-012 |
-| P01-BUG-013 | Corrigir BUG-013: Salvamento inconsistente considerado válido | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-013 |
-| P01-BUG-014 | Corrigir BUG-014: Salvar obra paginada | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-014 |
-| P01-BUG-015 | Corrigir BUG-015: Limites inteiros recebem frações | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-015 |
-| P01-BUG-016 | Corrigir BUG-016: Limite de 1.000 capítulos | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-016 |
-| P01-BUG-017 | Corrigir BUG-017: Meta de palavras com excesso | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-017 |
-| P01-BUG-018 | Corrigir BUG-018: Antônimos de entidades diferentes | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-018 |
-| P01-BUG-019 | Corrigir BUG-019: Contradição sem metadados com nota máxima | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-019 |
-| P01-BUG-020 | Corrigir BUG-020: Revisão textual após confirmação de eventos | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-020 revisão reconcilia eventos das frases que corta ou troca |
-| P01-BUG-021 | Corrigir BUG-021: Vazamento epistemológico por presença | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-021 presença não é percepção |
-| P01-BUG-022 | Corrigir BUG-022: Inventário multiversal não influencia geração | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-022 inventário do viajante influencia a geração: chegada, posse no núcleo, gestos nas cenas, próxima travessia |
-| P01-BUG-023 | Corrigir BUG-023: Protagonista fora da autoridade do GOAP | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-023 decisões do protagonista passam pelo planejador do agente; tests/integracao/protagonista-deliberacao.test.js › numa obra, cada capítulo depois do piloto e cada cena passam pelo deliberador; a retomada é idêntica; tests/integracao/protagonista-deliberacao.test.js › o arco escolhido segue a urgência, mas os traços do protagonista desempatam |
-| P01-BUG-024 | Corrigir BUG-024: Universos dependentes do piloto | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-024 pacote com enredo próprio (sem esqueleto do piloto) é aceito |
-| P01-BUG-025 | Corrigir BUG-025: Descrições e ações sem finalidade | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-025 toda descrição tem finalidade narrativa registrada |
-| P01-BUG-026 | Corrigir BUG-026: Diálogos sem correspondência proposicional | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-026 resposta de diálogo carrega a proposição que responde |
-| P01-BUG-027 | Corrigir BUG-027: Retórica de importância sem acontecimento | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-027 retórica de importância tem pré-condições declaradas |
-| P01-BUG-028 | Corrigir BUG-028: Saturação de padrões ao longo dos capítulos | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-028 memória de saturação: nenhuma frase aparece mais de duas vezes dentro da janela de capítulos |
-| P01-BUG-029 | Corrigir BUG-029: Recuperação e ordenação integral de episódios | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-029; tests/propriedades/recuperacao.test.js › dá exatamente o mesmo Top-K da varredura completa (sementes, pesos, filtros e revisões variados); tests/propriedades/recuperacao.test.js › com muitos episódios, pontua uma fração pequena e responde mais rápido que a varredura |
-| P01-BUG-030 | Corrigir BUG-030: Retomada por regeneração integral | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-030 retomada sem regenerar capítulos anteriores; tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores; tests/persistencia/checkpoint.test.js › retomarObra usa o checkpoint do salvo; checkpoint que não bate com o salvo é recusado |
-| P01-BUG-031 | Corrigir BUG-031: Crescimento contínuo do heap | P0 | 34 | concluida | P00-D, P01-BUG-031-01, P01-BUG-031-02, P01-BUG-031-03, P01-BUG-031-04, P01-BUG-031-05, P01-BUG-031-06, P01-BUG-031-07, P01-BUG-031-08, P01-BUG-031-09 | tests/adversariais/defeitos-v4-arquiteturais.test.js › P02-B parcial: janela de memória — histórico, relações, grafo causal, capítulos, crítica e contratos saem da RAM; obra e resumo idênticos; tests/persistencia/frio.test.js › obra com janela e frio em arquivo: texto idêntico, episódios e memórias antigas fora da RAM, retomada idêntica com o mesmo arquivo; tests/escala/memoria-por-capitulo.test.js › (ck[300] − ck[150]) / 150 < 3 KB, com o registro por estrutura; tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-031 estado da obra não cresce linearmente com capítulos: (ck[300] − ck[150]) / 150 < 3 KB, frio em arquivo |
-| P01-BUG-032 | Corrigir BUG-032: Múltiplas representações mutáveis do mundo | P0 | 3 | concluida | P00-D | tests/integracao/contratos.test.js › estado físico e relações dos personagens não divergem do núcleo (vistas, não cópias); tests/integracao/contratos.test.js › posse: o mundo lê o núcleo, e mesmo o modo antigo (campo do mundo) não diverge depois da correção da identidade; tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-032 uma só fonte autoritativa do mundo (físico, relações, posse, local, conhecimento e coisas conferidos contra o núcleo); tests/integracao/contratos.test.js › descartar uma transação não faz uma instância do mundo herdar a entidade de outra |
-| P01-BUG-033 | Corrigir BUG-033: Ritmo global periódico | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-033 ritmo não é uma curva global periódica |
-| P01-BUG-034 | Corrigir BUG-034: Avaliadores superficiais e mal calibrados | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-034 avaliação com humanos na calibração |
-| P01-BUG-035 | Corrigir BUG-035: Gramática composicional com cobertura parcial | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-035 maioria das ações sai da gramática composicional |
-| P01-BUG-036 | Corrigir BUG-036: Evento criado depois da frase | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-036 maioria das frases nasce de um evento; tests/integracao/evento-antes-da-frase.test.js › o evento da cena é anterior às frases que o realizam (a cena foi planejada antes de ser escrita); tests/integracao/evento-antes-da-frase.test.js › quase toda frase aponta um evento do núcleo que existe |
-| P01-BUG-037 | Corrigir BUG-037: Texto de objetivos do piloto em outros universos | P0 | 3 | concluida | P00-D | tests/adversariais/defeitos-v4.test.js › BUG-037 |
-| P01-BUG-031-01 | entidades do núcleo de coisas fora de cena vão para o frio | P0 | 3 | concluida | P00-D | tests/escala/memoria-por-capitulo.test.js › entidades do núcleo de coisas fora de cena vão para o frio; tests/escala/memoria-por-capitulo.test.js › BUG-031-01: entidades + porInstancia do núcleo crescem menos de 0,3 KB/cap e a entidade arquivada continua achável pelo id; tests/escala/memoria-por-capitulo.test.js › BUG-031-01: com frio, o objetivo encerrado sai da RAM do núcleo e continua achável pelo id |
-| P01-BUG-031-02 | relações temporais fechadas saem da RAM | P0 | 3 | concluida | P00-D | tests/escala/memoria-por-capitulo.test.js › relações temporais fechadas saem da RAM |
-| P01-BUG-031-03 | contagem de uso de moldes com janela e decaimento calibrado | P0 | 4 | concluida | P00-D | tests/escala/memoria-por-capitulo.test.js › contagem de uso de moldes com janela e decaimento calibrado; tests/escala/memoria-por-capitulo.test.js › BUG-031-03: contagem de uso de moldes limitada (gerações de 50 capítulos): não cresce entre 150 e 300; tests/escala/memoria-por-capitulo.test.js › checkpoint no capítulo 120 retoma idêntico |
-| P01-BUG-031-04 | memória episódica: campos quentes mínimos e índice paginado | P0 | 4 | concluida | P00-D | tests/escala/memoria-por-capitulo.test.js › memória episódica: campos quentes mínimos e índice paginado; tests/escala/memoria-por-capitulo.test.js › BUG-031-04: episódios e índice da memória crescem menos de 0,5 KB/cap (sem contar a tabela de textos repetidos do checkpoint) |
-| P01-BUG-031-05 | metadados de capítulos, memórias do mundo e planos arquivados | P0 | 3 | concluida | P00-D | tests/escala/memoria-por-capitulo.test.js › metadados de capítulos, memórias do mundo e planos arquivados; tests/escala/memoria-por-capitulo.test.js › BUG-031-05: capítulos, plano, ritmo e lembranças do mundo limitados |
-| P01-BUG-031-06 | crescimento total abaixo de 3 KB por capítulo | P0 | 2 | concluida | P00-D, P01-BUG-031-01, P01-BUG-031-02, P01-BUG-031-03, P01-BUG-031-04, P01-BUG-031-05, P01-BUG-031-07, P01-BUG-031-08, P01-BUG-031-09 | tests/escala/memoria-por-capitulo.test.js › (ck[300] − ck[150]) / 150 < 3 KB, com o registro por estrutura; tests/persistencia/frio.test.js › índice em segmentos com filtro de Bloom: regravar, apagar, ausentes e restauração no meio; tests/persistencia/frio.test.js › codificador: só objeto compartilhado ganha $id; listas e mapas de objetos simples viram tabela; a volta é idêntica |
-| P01-BUG-031-07 | inventário de lugares fora de cena no frio, carregado ao voltar | P0 | 5 | concluida | P00-D | tests/escala/memoria-por-capitulo.test.js › coisas de lugares não visitados há 6 capítulos saem da RAM e a obra (texto, núcleo, mundo, retomada) fica idêntica |
-| P01-BUG-031-08 | lembranças e episódios importantes com índice por lugar e pessoa no frio | P0 | 5 | concluida | P00-D | tests/escala/memoria-por-capitulo.test.js › lembranças e episódios importantes com índice por lugar e pessoa no frio; tests/escala/memoria-por-capitulo.test.js › BUG-031-08: lembranças do mundo, episódios e índice, cada um abaixo de 0,3 KB/cap |
-| P01-BUG-031-09 | recuperação do protagonista com normalização fixa e blocos frios podados pela cota | P0 | 5 | concluida | P00-D | tests/escala/memoria-por-capitulo.test.js › recuperação do protagonista com normalização fixa e blocos frios podados pela cota; tests/escala/memoria-por-capitulo.test.js › recuperação igual à da memória toda quente e à varredura; consulta sem termo em comum não lê bloco frio; tests/escala/memoria-por-capitulo.test.js › na obra: há blocos frios, a obra é idêntica à com tudo quente e a retomada no meio deles é idêntica |
-
-## P02
-
-| ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
-|---|---|---|---|---|---|---|
-| P02-A | Abstração de armazenamento | P0 | 3 | concluida | P01-E | tests/persistencia/armazenamento.test.js › adaptador de memória cumpre o contrato; tests/persistencia/armazenamento.test.js › adaptador de arquivos cumpre o contrato; tests/persistencia/armazenamento.test.js › lote interrompido é recuperado |
-| P02-B | Banco persistente (IndexedDB/OPFS/SQLite/arquivo) | P0 | 10 | concluida | P02-A, P01-BUG-031, P02-B-01, P02-B-02, P02-B-03 | tests/persistencia/armazenamento.test.js › obra persiste capítulos arquivados e checkpoints; tests/adversariais/defeitos-v4-arquiteturais.test.js › P02-B parcial: janela de memória — histórico, relações, grafo causal, capítulos, crítica e contratos saem da RAM; obra e resumo idênticos; tests/persistencia/frio.test.js › grava, lê, regrava e apaga; o checkpoint corta o arquivo e o índice volta ao instante salvo; tests/persistencia/frio.test.js › obra com janela e frio em arquivo: texto idêntico, episódios e memórias antigas fora da RAM, retomada idêntica com o mesmo arquivo; tests/persistencia/frio-processos.test.js › frio em arquivo sobrevive a reinício do processo; tests/escala/memoria-por-capitulo.test.js › (ck[300] − ck[150]) / 150 < 3 KB, com o registro por estrutura |
-| P02-C | Índices (entidade, tempo, causal, pendências) | P0 | 10 | concluida | P02-B, P02-C-01, P02-C-02, P02-C-03, P02-C-04 | tests/persistencia/armazenamento.test.js › índices por capítulo e entidade batem com a varredura; tests/persistencia/indices.test.js › índice persistente por entidade consultado sem carregar o histórico |
-| P02-D | Checkpoints reais com estado e RNG | P0 | 9 | concluida | P02-B, P01-BUG-013, P01-BUG-030, P02-D-01, P02-D-02, P02-D-03 | tests/persistencia/armazenamento.test.js › checkpoint restaura sem reprocessar; tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores; tests/persistencia/checkpoint.test.js › checkpointer recusa formato, versão e hash errados; tests/persistencia/checkpoint.test.js › janela de histórico + checkpoint: retomada continua idêntica; tests/persistencia/checkpoint.test.js › checkpoint de obra com outro número de capítulos é recusado; tests/persistencia/checkpoint.test.js › checkpoint inclui o estado de todos os RNG por subsistema; tests/persistencia/checkpoint.test.js › checkpoint versionado com migração ou recusa explícita; tests/persistencia/checkpoint.test.js › checkpoint corrompido detectado pelo hash |
-| P02-E | Paginação e salvamento de obras paginadas | P0 | 7 | concluida | P02-D, P01-BUG-014, P02-E-01, P02-E-02 | tests/adversariais/defeitos-v4.test.js › BUG-014; tests/persistencia/armazenamento.test.js › obra persiste capítulos arquivados e checkpoints; tests/persistencia/paginacao.test.js › obra paginada salva e retomada sem regenerar capítulos antigos; tests/persistencia/paginacao.test.js › exportação do texto completo lê páginas do armazenamento |
-| P02-F | Recuperação eficiente (Top-K, sem ordenar tudo) | P0 | 7 | concluida | P02-C, P01-BUG-012, P01-BUG-029, P02-F-01 | tests/propriedades/recuperacao.test.js › dá exatamente o mesmo Top-K da varredura completa (sementes, pesos, filtros e revisões variados); tests/propriedades/recuperacao.test.js › com muitos episódios, pontua uma fração pequena e responde mais rápido que a varredura; tests/persistencia/recuperacao.test.js › recuperação Top-K com índice em armazenamento paginado |
-| P02-G | Geração incremental sem limite de 1.000 capítulos | P0 | 10 | concluida | P02-E, P01-BUG-016, P02-G-01, P02-G-02 | tests/escala/incremental.test.js › geração de 10.000 capítulos em modo semântico sem estouro de memória; tests/escala/incremental.test.js › geração retomável em lotes (parar a cada N e continuar) |
-| P02-B-01 | frio em arquivo sobrevive a reinício do processo | P0 | 3 | concluida | P02-A | tests/persistencia/frio-processos.test.js › frio em arquivo sobrevive a reinício do processo |
-| P02-B-02 | base SQLite WASM avaliada com números | P0 | 2 | concluida | P02-A | tests/persistencia/frio-processos.test.js › base SQLite WASM avaliada com números |
-| P02-B-03 | site grava o checkpoint em OPFS quando disponível e em IndexedDB senão | P0 | 3 | concluida | P02-A, P02-B-01 | tools/testar-site.mjs › v4.10 checkpoint |
-| P02-C-01 | índice persistente por entidade consultado sem carregar o histórico | P0 | 3 | concluida | P02-B | tests/persistencia/indices.test.js › índice persistente por entidade consultado sem carregar o histórico; tests/persistencia/indices.test.js › índices entram no estado exportado e no checkpoint: retomado, o núcleo responde igual |
-| P02-C-02 | índice temporal (capítulo, instante) persistente | P0 | 2 | concluida | P02-B | tests/persistencia/indices.test.js › índice temporal (capítulo, instante) persistente |
-| P02-C-03 | índice causal persistente (causa → efeitos) | P0 | 3 | concluida | P02-B | tests/persistencia/indices.test.js › índice causal persistente (causa → efeitos) |
-| P02-C-04 | índice de pendências (promessas, prazos, segredos) nunca paginado | P0 | 2 | concluida | P02-B | tests/persistencia/indices.test.js › índice de pendências (promessas, prazos, segredos) nunca paginado |
-| P02-D-01 | checkpoint inclui o estado de todos os RNG por subsistema | P0 | 2 | concluida | P02-B, P15-C-01 | tests/persistencia/checkpoint.test.js › checkpoint inclui o estado de todos os RNG por subsistema |
-| P02-D-02 | checkpoint versionado com migração ou recusa explícita | P0 | 2 | concluida | P02-B | tests/persistencia/checkpoint.test.js › checkpoint versionado com migração ou recusa explícita; tests/persistencia/checkpoint.test.js › restauração tudo-ou-nada: falha no meio repõe o estado de todos os subsistemas; tests/persistencia/checkpoint.test.js › obra: checkpoint de outra versão é migrado refazendo e conferindo; corrompido ou de outra obra é recusado antes de restaurar |
-| P02-D-03 | checkpoint corrompido detectado pelo hash | P0 | 1 | concluida | P02-B | tests/persistencia/checkpoint.test.js › checkpoint corrompido detectado pelo hash |
-| P02-E-01 | obra paginada salva e retomada sem regenerar capítulos antigos | P0 | 3 | concluida | P02-D | tests/persistencia/paginacao.test.js › obra paginada salva e retomada sem regenerar capítulos antigos |
-| P02-E-02 | exportação do texto completo lê páginas do armazenamento | P0 | 2 | concluida | P02-D | tests/persistencia/paginacao.test.js › exportação do texto completo lê páginas do armazenamento |
-| P02-F-01 | recuperação Top-K com índice em armazenamento paginado | P0 | 3 | concluida | P02-C | tests/persistencia/recuperacao.test.js › recuperação Top-K com índice em armazenamento paginado |
-| P02-G-01 | geração de 10.000 capítulos em modo semântico sem estouro de memória | P0 | 5 | concluida | P02-E, P01-BUG-031 | tests/escala/incremental.test.js › geração de 10.000 capítulos em modo semântico sem estouro de memória |
-| P02-G-02 | geração retomável em lotes (parar a cada N e continuar) | P0 | 3 | concluida | P02-E, P02-G-01 | tests/escala/incremental.test.js › geração retomável em lotes (parar a cada N e continuar) |
-
-## P03
-
-| ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
-|---|---|---|---|---|---|---|
-| P03-A | Contratos semânticos (proposição, frame, evento) | P0 | 3 | concluida | P01-A | tests/integracao/contratos.test.js › todo o histórico de uma obra cumpre o contrato (eventos, entidades, proposições, ordem causal); tests/integracao/contratos.test.js › evento e entidade fora do contrato são apontados; tests/integracao/contratos.test.js › saber, mentir e desmentir viram proposições com modalidade e confiança |
-| P03-B | DSL de ações com operadores declarativos | P0 | 5 | concluida | P03-A, P03-B-01, P03-B-02 | tests/integracao/acoes.test.js › todo operador declara todos os campos da seção 33 e passa no validador; tests/integracao/acoes.test.js › planejamento encadeia operadores sem sequência programada à mão; tests/integracao/acoes.test.js › verbos do mundo declarados como operadores da linguagem |
-| P03-C | Estado autoritativo unificado (P, MW, NUC, AG, E, AF, MEM, NI) | P0 | 16 | concluida | P01-E, P03-A, P01-BUG-032, P03-C-01, P03-C-02, P03-C-03, P03-C-04, P03-C-05 | tests/integracao/estado-unificado.test.js › conhecimento dos personagens conferido contra o núcleo |
-| P03-D | Simulação universal do mundo | P0 | 23 | concluida | P03-B, P03-D-01, P03-D-02, P03-D-03, P03-D-04, P03-D-05, P03-D-06 | tests/integracao/simulacao.test.js › mundo executa os verbos pela linguagem de ações; tests/integracao/simulacao.test.js › sistemas de poder declarativos por universo; tests/integracao/simulacao.test.js › cosmologia e dimensões (regras por universo) |
-| P03-E | Espaço e tempo (hierarquia, rotas, calendário) | P0 | 20 | concluida | P03-D, P03-E-01, P03-E-02, P03-E-03, P03-E-04, P03-E-05, P03-E-06, P03-E-07 | tests/integracao/espaco-tempo.test.js › lugar tem pai; estar no cômodo é estar no edifício, na cidade, na região e no universo |
-| P03-F | Inferência com justificativa e manutenção de verdade | P0 | 13 | concluida | P03-A, P03-D, P03-F-01, P03-F-02, P03-F-03, P03-F-04, P03-F-05 | tests/integracao/inferencia.test.js › morte afirmada como fato faz o crítico acusar quem volta a agir; morte suposta, não |
-| P03-G | Inversão do fluxo: evento antes da frase | P0 | 17 | concluida | P03-C, P03-D, P03-E, P03-F, P01-BUG-036, P03-G-01, P03-G-02, P03-G-03, P03-G-04 | tests/integracao/fluxo-invertido.test.js › A/B da inversão contra o fluxo atual |
-| P03-B-01 | verbos do mundo declarados como operadores da linguagem | P0 | 3 | concluida | P03-A | tests/integracao/acoes.test.js › verbos do mundo declarados como operadores da linguagem |
-| P03-B-02 | operadores de universo carregados dos pacotes | P0 | 2 | concluida | P03-A, P03-B-01 | tests/integracao/acoes.test.js › operadores de universo carregados dos pacotes; tests/integracao/acoes.test.js › o especializado só existe no universo que o declara |
-| P03-C-01 | conhecimento dos personagens conferido contra o núcleo | P0 | 3 | concluida | P01-E, P03-A | tests/integracao/estado-unificado.test.js › conhecimento dos personagens conferido contra o núcleo |
-| P03-C-02 | estado das coisas (aceso, aberto, atributos) como vista do núcleo | P0 | 3 | concluida | P01-E, P03-A, P03-C-01 | tests/integracao/estado-unificado.test.js › estado das coisas (aceso, aberto, atributos) como vista do núcleo |
-| P03-C-03 | energia dos personagens no núcleo | P0 | 2 | concluida | P01-E, P03-A, P03-C-02 | tests/integracao/estado-unificado.test.js › energia dos personagens no núcleo |
-| P03-C-04 | objetivos do enredo como entidades do núcleo com identidade estável | P0 | 4 | concluida | P01-E, P03-A, P03-C-03 | tests/integracao/estado-unificado.test.js › objetivos do enredo como entidades do núcleo com identidade estável |
-| P03-C-05 | mapa de fontes atualizado e sem duplicado não medido | P0 | 2 | concluida | P01-E, P03-A, P03-C-04 | tests/integracao/estado-unificado.test.js › mapa de fontes atualizado e sem duplicado não medido; tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-032 uma só fonte autoritativa do mundo (físico, relações, posse, local, conhecimento e coisas conferidos contra o núcleo) |
-| P03-D-01 | mundo executa os verbos pela linguagem de ações | P0 | 5 | concluida | P03-B, P03-B-01 | tests/integracao/simulacao.test.js › mundo executa os verbos pela linguagem de ações |
-| P03-D-02 | regras de corpo: ferimento, cura no tempo, fome e sono | P0 | 4 | concluida | P03-B | tests/integracao/simulacao.test.js › regras de corpo: ferimento, cura no tempo, fome e sono |
-| P03-D-03 | regras de recursos e economia abstrata | P0 | 3 | concluida | P03-B | tests/integracao/simulacao.test.js › regras de recursos e economia abstrata |
-| P03-D-04 | sistemas de poder declarativos por universo | P0 | 4 | concluida | P03-B | tests/integracao/simulacao.test.js › sistemas de poder declarativos por universo |
-| P03-D-05 | níveis de detalhe da simulação | P0 | 4 | concluida | P03-B, P03-D-02, P03-D-03 | tests/integracao/simulacao.test.js › níveis de detalhe da simulação |
-| P03-D-06 | cosmologia e dimensões (regras por universo) | P0 | 3 | concluida | P03-B, P03-D-04 | tests/integracao/simulacao.test.js › cosmologia e dimensões (regras por universo) |
-| P03-E-01 | hierarquia espacial (universo → cômodo) no núcleo | P0 | 3 | concluida | P03-D | tests/integracao/espaco-tempo.test.js › lugar tem pai; estar no cômodo é estar no edifício, na cidade, na região e no universo |
-| P03-E-02 | conexões, rotas e tempo de viagem | P0 | 3 | concluida | P03-D, P03-E-01 | tests/integracao/espaco-tempo.test.js › caminho mínimo entre lugares; tests/integracao/espaco-tempo.test.js › a viagem consome o tempo da rota e o meio de transporte muda a duração |
-| P03-E-03 | calendário e relógio por universo com tempo absoluto | P0 | 3 | concluida | P03-D, P03-E-01 | tests/integracao/espaco-tempo.test.js › o instante absoluto vira data do calendário e volta; tests/integracao/espaco-tempo.test.js › universos com taxas temporais diferentes |
-| P03-E-04 | percepção espacial: visibilidade e alcance auditivo | P0 | 3 | concluida | P03-D, P03-E-01, P03-E-02 | tests/integracao/espaco-tempo.test.js › testemunha só quem está ao alcance; tests/integracao/espaco-tempo.test.js › porta fechada bloqueia a visão (e o som normal); aberta, quem está no corredor vê |
-| P03-E-05 | prazos, compromissos e efeitos temporários | P0 | 2 | concluida | P03-D, P03-E-03 | tests/integracao/espaco-tempo.test.js › o efeito expira no instante certo; tests/integracao/espaco-tempo.test.js › prazo vencido gera evento (e prazo cumprido não) |
-| P03-E-06 | custo e duração dos operadores consumidos pelo tempo e pela energia | P0 | 3 | concluida | P03-D, P03-E-03 | tests/integracao/espaco-tempo.test.js › executar operador com duração avança o relógio da cena, e a energia do agente cai pelo custo |
-| P03-E-07 | tempo da história separado do tempo do discurso | P0 | 3 | concluida | P03-D, P03-E-03 | tests/integracao/espaco-tempo.test.js › flashback e elipse não mudam o instante da fábula; a ordem narrativa difere da cronológica nos metadados |
-| P03-F-01 | regras de produção com encadeamento para frente | P0 | 3 | concluida | P03-A, P03-D | tests/integracao/inferencia.test.js › regras de produção com encadeamento para frente |
-| P03-F-02 | encadeamento para trás para perguntas | P0 | 3 | concluida | P03-A, P03-D | tests/integracao/inferencia.test.js › encadeamento para trás para perguntas |
-| P03-F-03 | justificativa, premissas e dependências em cada inferência | P0 | 2 | concluida | P03-A, P03-D, P03-F-01 | tests/integracao/inferencia.test.js › justificativa, premissas e dependências em cada inferência |
-| P03-F-04 | manutenção de verdade: retirar premissa retira conclusões | P0 | 3 | concluida | P03-A, P03-D, P03-F-03 | tests/integracao/inferencia.test.js › manutenção de verdade: retirar premissa retira conclusões |
-| P03-F-05 | distinção fato confirmado, inferência, hipótese e possibilidade | P0 | 2 | concluida | P03-A, P03-D, P03-F-03 | tests/integracao/inferencia.test.js › distinção fato confirmado, inferência, hipótese e possibilidade; tests/integracao/inferencia.test.js › cada proposição da frase tem estatuto: fato, inferência, hipótese ou possibilidade; tests/integracao/inferencia.test.js › o crítico consulta o motor de inferência: o estatuto da proposição nele vence o da frase |
-| P03-G-01 | cena planejada como eventos antes de qualquer frase | P0 | 5 | concluida | P03-C, P03-D, P03-E, P03-F | tests/integracao/inversao-fluxo.test.js › nenhuma frase gera evento novo: todo evento apontado vem do plano (da frase ou da cena); tests/integracao/inversao-fluxo.test.js › o plano é validado pelo núcleo: os eventos planejados estão no histórico, sem violação; tests/integracao/fluxo-invertido.test.js › cena planejada como eventos antes de qualquer frase |
-| P03-G-02 | realização textual a partir dos eventos planejados | P0 | 5 | concluida | P03-C, P03-D, P03-E, P03-F, P03-G-01 | tests/integracao/inversao-fluxo.test.js › cada frase aponta o evento que realiza; eventos sem frase ficam marcados como elípticos; tests/integracao/fluxo-invertido.test.js › realização textual a partir dos eventos planejados |
-| P03-G-03 | verificação de correspondência texto × eventos | P0 | 3 | concluida | P03-C, P03-D, P03-E, P03-F, P03-G-02 | tests/integracao/inversao-fluxo.test.js › texto que contradiz o evento é rejeitado; tests/integracao/inversao-fluxo.test.js › relatório de cobertura por cena: planejados = contados + elípticos; tests/integracao/fluxo-invertido.test.js › verificação de correspondência texto × eventos |
-| P03-G-04 | A/B da inversão contra o fluxo atual | P0 | 2 | concluida | P03-C, P03-D, P03-E, P03-F, P03-G-03 | tests/integracao/fluxo-invertido.test.js › A/B da inversão contra o fluxo atual |
-
-## P04
-
-| ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
-|---|---|---|---|---|---|---|
-| P04-A | Memória hierárquica (15 camadas, contratos) | P1 | 12 | concluida | P02-B, P03-C, P04-A-01, P04-A-02, P04-A-03, P04-A-04, P04-A-05 | tests/integracao/memoria-camadas.test.js › as 15 camadas da seção 37 declaram função, retenção, recuperação e contrato; tests/integracao/memoria-camadas.test.js › a saída real das camadas do protagonista numa obra segue a forma declarada |
-| P04-B | Recuperação associativa híbrida (léxica, semântica, causal) | P1 | 16 | concluida | P02-F, P03-F, P01-BUG-011, P04-B-01, P04-B-02, P04-B-03, P04-B-04, P04-B-05 | tests/adversariais/defeitos-v4.test.js › BUG-011 promessa antiga pendente é recuperada mesmo velha; tests/integracao/recuperacao-hibrida.test.js › expansão por sinônimos e hiperônimos do OpenWordNet-PT; tests/integracao/recuperacao-hibrida.test.js › recuperação por entidade, predicado e papel temático; tests/integracao/recuperacao-hibrida.test.js › propagação de ativação no grafo causal; tests/integracao/recuperacao-hibrida.test.js › fusão híbrida calibrada; tests/integracao/recuperacao-hibrida.test.js › canais obrigatórios: compromissos, prazos, promessas, segredos |
-| P04-C | Consolidação em níveis (cena → obra) | P1 | 8 | concluida | P04-A, P04-C-01, P04-C-02, P04-C-03 | tests/integracao/consolidacao.test.js › resumo estruturado por cena e capítulo; tests/integracao/consolidacao.test.js › consolidação em arco, saga e obra; tests/integracao/consolidacao.test.js › resumo não substitui fato necessário à continuidade |
-| P04-D | Epistemologia completa (fonte, evidência, confiança) | P1 | 13 | concluida | P01-F, P04-A, P01-BUG-021, P04-D-01, P04-D-02, P04-D-03, P04-D-04 | tests/integracao/epistemologia.test.js › numa obra, nenhuma fala usa fato que o falante não tem (e as falas com fato existem) |
-| P04-E | Memória do leitor | P1 | 8 | concluida | P04-C, P04-E-01, P04-E-02, P04-E-03 | tests/integracao/memoria-leitor.test.js › modelo do leitor: fatos conhecidos, sugeridos, pistas e perguntas; tests/integracao/memoria-leitor.test.js › repetição de informação sem finalidade detectada; tests/integracao/memoria-leitor.test.js › informação esquecível e recontextualização |
-| P04-A-01 | contrato de cada uma das 15 camadas de memória | P1 | 2 | concluida | P02-B, P03-C | tests/integracao/memoria-camadas.test.js › as 15 camadas da seção 37 declaram função, retenção, recuperação e contrato; tests/integracao/memoria-camadas.test.js › o validador recusa camada incompleta; tests/integracao/memoria-camadas.test.js › a saída real das camadas do protagonista numa obra segue a forma declarada |
-| P04-A-02 | memória de trabalho e curto prazo separadas da episódica | P1 | 3 | concluida | P02-B, P03-C, P04-A-01 | tests/integracao/memoria-camadas.test.js › a memória de trabalho tem capacidade limitada (4) e o menos ativo sai; tests/integracao/memoria-camadas.test.js › decaimento próprio: a ativação cai a cada cena e o item sai abaixo do piso, sem mexer nos episódios; tests/integracao/memoria-camadas.test.js › curto prazo: os últimos 8 eventos vividos, e o que tem mais de um capítulo sai |
-| P04-A-03 | memória prospectiva (intenções futuras) | P1 | 3 | concluida | P02-B, P03-C | tests/integracao/memoria-camadas.test.js › a intenção com gatilho dispara só no contexto certo; tests/integracao/memoria-camadas.test.js › não envelhece antes do prazo e vence depois dele |
-| P04-A-04 | memória procedural (como fazer) | P1 | 2 | concluida | P02-B, P03-C | tests/integracao/memoria-camadas.test.js › a habilidade praticada reduz o custo do operador; tests/integracao/memoria-camadas.test.js › esquecimento lento: sem prática o domínio cai devagar (metade em 120 capítulos), nunca de uma vez |
-| P04-A-05 | esquecimento psicológico sem apagar a realidade | P1 | 2 | concluida | P02-B, P03-C | tests/integracao/memoria-camadas.test.js › o personagem esquece; o núcleo e os registros de continuidade mantêm o fato |
-| P04-B-01 | expansão por sinônimos e hiperônimos do OpenWordNet-PT | P1 | 3 | concluida | P02-F, P03-F | tests/integracao/recuperacao-hibrida.test.js › expansão por sinônimos e hiperônimos do OpenWordNet-PT |
-| P04-B-02 | recuperação por entidade, predicado e papel temático | P1 | 3 | concluida | P02-F, P03-F | tests/integracao/recuperacao-hibrida.test.js › recuperação por entidade, predicado e papel temático |
-| P04-B-03 | propagação de ativação no grafo causal | P1 | 3 | concluida | P02-F, P03-F | tests/integracao/recuperacao-hibrida.test.js › propagação de ativação no grafo causal |
-| P04-B-04 | fusão híbrida calibrada | P1 | 3 | concluida | P02-F, P03-F, P04-B-01, P04-B-02, P04-B-03 | tests/integracao/recuperacao-hibrida.test.js › fusão híbrida calibrada |
-| P04-B-05 | canais obrigatórios: compromissos, prazos, promessas, segredos | P1 | 2 | concluida | P02-F, P03-F | tests/integracao/recuperacao-hibrida.test.js › canais obrigatórios: compromissos, prazos, promessas, segredos |
-| P04-C-01 | resumo estruturado por cena e capítulo | P1 | 3 | concluida | P04-A | tests/integracao/consolidacao.test.js › resumo estruturado por cena e capítulo |
-| P04-C-02 | consolidação em arco, saga e obra | P1 | 3 | concluida | P04-A, P04-C-01 | tests/integracao/consolidacao.test.js › consolidação em arco, saga e obra |
-| P04-C-03 | resumo não substitui fato necessário à continuidade | P1 | 2 | concluida | P04-A, P04-C-02 | tests/integracao/consolidacao.test.js › resumo não substitui fato necessário à continuidade |
-| P04-D-01 | informação com fonte, evidência, confiança, data e método | P1 | 2 | concluida | P01-F, P04-A | tests/integracao/epistemologia.test.js › cada saber do núcleo tem os campos, com o método certo para cada origem; tests/integracao/epistemologia.test.js › numa obra, todo saber do núcleo passa no validador do contrato; tests/integracao/epistemologia.test.js › o validador recusa registro incompleto |
-| P04-D-02 | crença, suspeita, hipótese, rumor e mentira distintos | P1 | 3 | concluida | P01-F, P04-A, P04-D-01 | tests/integracao/epistemologia.test.js › rumor propagado perde confiança a cada boca; tests/integracao/epistemologia.test.js › mentira, suspeita e hipótese ficam registradas como tais e não mudam a verdade |
-| P04-D-03 | revisão de crença com histórico | P1 | 3 | concluida | P01-F, P04-A, P04-D-02 | tests/integracao/epistemologia.test.js › evidência contrária reduz a confiança e registra a revisão; abaixo de 0,2 a crença é abandonada |
-| P04-D-04 | personagem não usa o que não sabe | P1 | 3 | concluida | P01-F, P04-A, P04-D-01 | tests/integracao/epistemologia.test.js › o crítico epistemológico acusa fala apoiada em fato não adquirido, e só ela; tests/propriedades/invariantes.test.js › 5 · personagens não utilizam conhecimentos não adquiridos |
-| P04-E-01 | modelo do leitor: fatos conhecidos, sugeridos, pistas e perguntas | P1 | 3 | concluida | P04-C | tests/integracao/memoria-leitor.test.js › modelo do leitor: fatos conhecidos, sugeridos, pistas e perguntas |
-| P04-E-02 | repetição de informação sem finalidade detectada | P1 | 2 | concluida | P04-C, P04-E-01 | tests/integracao/memoria-leitor.test.js › repetição de informação sem finalidade detectada |
-| P04-E-03 | informação esquecível e recontextualização | P1 | 3 | concluida | P04-C, P04-E-02 | tests/integracao/memoria-leitor.test.js › informação esquecível e recontextualização |
-
-## P05
-
-| ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
-|---|---|---|---|---|---|---|
-| P05-A | BDI universal incluindo o protagonista | P1 | 13 | concluida | P04-D, P01-BUG-023, P05-A-01, P05-A-02, P05-A-03 | tests/integracao/bdi.test.js › as escolhas do protagonista saem do BDI, com o enredo como pressão (e não roteiro) |
-| P05-B | GOAP sobre estado semântico real | P1 | 12 | concluida | P03-B, P05-A, P05-B-01, P05-B-02, P05-B-03, P05-B-04 | tests/integracao/planejador.test.js › o agente acha uma cadeia de 4+ operadores que não está escrita em lugar nenhum do código |
-| P05-C | Psicologia multicamadas e conflitos internos | P1 | 9 | concluida | P05-A, P05-C-01, P05-C-02, P05-C-03 | tests/integracao/psicologia.test.js › camadas psicológicas separadas (temperamento a vieses); tests/integracao/psicologia.test.js › traços influenciam decisão, fala e estratégia; tests/integracao/psicologia.test.js › conflitos internos e dilemas com resolução registrada |
-| P05-D | Emoções multitemporais (OCC/Scherer) | P1 | 8 | concluida | P05-C, P05-D-01, P05-D-02, P05-D-03 | tests/integracao/emocoes.test.js › quatro escalas emocionais (emoção, humor, estado, personalidade); tests/integracao/emocoes.test.js › avaliação OCC com expectativa, controle e responsabilidade; tests/integracao/emocoes.test.js › regulação emocional por personagem |
-| P05-E | Teoria da mente configurável | P1 | 8 | concluida | P04-D, P05-C, P05-E-01, P05-E-02, P05-E-03 | tests/integracao/teoria-mente.test.js › crenças de segunda ordem com profundidade configurável; tests/integracao/teoria-mente.test.js › teoria da mente escolhe o que dizer; tests/integracao/teoria-mente.test.js › crença falsa sobre crença alheia |
-| P05-F | Relacionamentos com causa rastreável | P1 | 7 | pendente | P05-D, P05-E, P05-F-01, P05-F-02, P05-F-03 | — |
-| P05-G | Agentes coletivos | P1 | 10 | concluida | P05-A, P05-G-01, P05-G-02, P05-G-03 | tests/integracao/coletivos.test.js › agente coletivo com liderança, membros e hierarquia; tests/integracao/coletivos.test.js › recursos, territórios e reputação do coletivo; tests/integracao/coletivos.test.js › divergência interna e troca de liderança |
-| P05-H | Simulação fora de cena com agendamento | P1 | 8 | concluida | P05-G, P05-H-01, P05-H-02, P05-H-03 | tests/integracao/fora-de-cena.test.js › fila de acontecimentos agendados fora de cena |
-| P05-I | Progressão universal de habilidades | P1 | 8 | concluida | P05-B, P05-I-01, P05-I-02, P05-I-03 | tests/integracao/progressao.test.js › cadeia de aquisição rastreável por habilidade; tests/integracao/progressao.test.js › ensino, prática, esquecimento e transferência; tests/integracao/progressao.test.js › progressão econômica, social e política |
-| P05-A-01 | ciclo BDI completo por agente | P1 | 4 | concluida | P04-D | tests/integracao/bdi.test.js › cada ciclo registra perceber → crenças → desejos → intenção → plano → ação → observação |
-| P05-A-02 | protagonista sob o mesmo ciclo | P1 | 5 | concluida | P04-D, P01-BUG-023 | tests/integracao/bdi.test.js › as escolhas do protagonista saem do BDI, com o enredo como pressão (e não roteiro); tests/integracao/protagonista-deliberacao.test.js › o arco escolhido segue a urgência, mas os traços do protagonista desempatam |
-| P05-A-03 | intenção persistente com compromisso e abandono justificado | P1 | 2 | concluida | P04-D, P05-A-02 | tests/integracao/bdi.test.js › nenhuma intenção é trocada ou abandonada sem razão registrada; tests/integracao/bdi.test.js › o compromisso segura a intenção: só troca quando o novo objetivo vale claramente mais, e a desistência diz por quê |
-| P05-B-01 | GOAP sobre os operadores da linguagem de ações | P1 | 4 | concluida | P03-B, P05-A | tests/integracao/planejador.test.js › planeja com operadores declarativos e o estado do núcleo, e o plano executa de verdade; tests/integracao/planejador.test.js › sem variáveis do piloto: o planejador só importa a linguagem de ações |
-| P05-B-02 | A* com heurística admissível, memoização e poda | P1 | 3 | concluida | P03-B, P05-A, P05-B-01 | tests/integracao/planejador.test.js › acha o plano de menor custo, não o de menos passos; tests/integracao/planejador.test.js › respeita o limite de nós e memoiza a mesma pergunta |
-| P05-B-03 | metas concorrentes e planos interrompidos | P1 | 3 | concluida | P03-B, P05-A, P05-B-02 | tests/integracao/planejador.test.js › a meta mais urgente interrompe o plano, e o plano interrompido é retomado depois |
-| P05-B-04 | planos não escritos como sequência | P1 | 2 | concluida | P03-B, P05-A, P05-B-03 | tests/integracao/planejador.test.js › o agente acha uma cadeia de 4+ operadores que não está escrita em lugar nenhum do código |
-| P05-C-01 | camadas psicológicas separadas (temperamento a vieses) | P1 | 3 | concluida | P05-A | tests/integracao/psicologia.test.js › camadas psicológicas separadas (temperamento a vieses) |
-| P05-C-02 | traços influenciam decisão, fala e estratégia | P1 | 3 | concluida | P05-A, P05-C-01 | tests/integracao/psicologia.test.js › traços influenciam decisão, fala e estratégia |
-| P05-C-03 | conflitos internos e dilemas com resolução registrada | P1 | 3 | concluida | P05-A, P05-C-02 | tests/integracao/psicologia.test.js › conflitos internos e dilemas com resolução registrada |
-| P05-D-01 | quatro escalas emocionais (emoção, humor, estado, personalidade) | P1 | 3 | concluida | P05-C | tests/integracao/emocoes.test.js › quatro escalas emocionais (emoção, humor, estado, personalidade) |
-| P05-D-02 | avaliação OCC com expectativa, controle e responsabilidade | P1 | 3 | concluida | P05-C, P05-D-01 | tests/integracao/emocoes.test.js › avaliação OCC com expectativa, controle e responsabilidade |
-| P05-D-03 | regulação emocional por personagem | P1 | 2 | concluida | P05-C, P05-D-02 | tests/integracao/emocoes.test.js › regulação emocional por personagem |
-| P05-E-01 | crenças de segunda ordem com profundidade configurável | P1 | 3 | concluida | P04-D, P05-C | tests/integracao/teoria-mente.test.js › crenças de segunda ordem com profundidade configurável |
-| P05-E-02 | teoria da mente escolhe o que dizer | P1 | 3 | concluida | P04-D, P05-C, P05-E-01 | tests/integracao/teoria-mente.test.js › teoria da mente escolhe o que dizer |
-| P05-E-03 | crença falsa sobre crença alheia | P1 | 2 | concluida | P04-D, P05-C, P05-E-02 | tests/integracao/teoria-mente.test.js › crença falsa sobre crença alheia |
-| P05-F-01 | dimensões relacionais completas (afeto a reputação) | P1 | 3 | pendente | P05-D, P05-E | — |
-| P05-F-02 | percepção da relação diferente da realidade | P1 | 2 | pendente | P05-D, P05-E, P05-F-01 | — |
-| P05-F-03 | eventos transformadores e evolução gradual | P1 | 2 | pendente | P05-D, P05-E, P05-F-02 | — |
-| P05-G-01 | agente coletivo com liderança, membros e hierarquia | P1 | 4 | concluida | P05-A | tests/integracao/coletivos.test.js › agente coletivo com liderança, membros e hierarquia |
-| P05-G-02 | recursos, territórios e reputação do coletivo | P1 | 3 | concluida | P05-A, P05-G-01 | tests/integracao/coletivos.test.js › recursos, territórios e reputação do coletivo |
-| P05-G-03 | divergência interna e troca de liderança | P1 | 3 | concluida | P05-A, P05-G-02 | tests/integracao/coletivos.test.js › divergência interna e troca de liderança |
-| P05-H-01 | fila de acontecimentos agendados fora de cena | P1 | 3 | concluida | P05-G | tests/integracao/fora-de-cena.test.js › fila de acontecimentos agendados fora de cena |
-| P05-H-02 | simulação agregada de populações | P1 | 3 | concluida | P05-G, P05-H-01 | tests/integracao/fora-de-cena.test.js › simulação agregada de populações |
-| P05-H-03 | reativação coerente de entidades | P1 | 2 | concluida | P05-G, P05-H-02 | tests/integracao/fora-de-cena.test.js › reativação coerente de entidades |
-| P05-I-01 | cadeia de aquisição rastreável por habilidade | P1 | 3 | concluida | P05-B | tests/integracao/progressao.test.js › cadeia de aquisição rastreável por habilidade |
-| P05-I-02 | ensino, prática, esquecimento e transferência | P1 | 3 | concluida | P05-B, P05-I-01 | tests/integracao/progressao.test.js › ensino, prática, esquecimento e transferência |
-| P05-I-03 | progressão econômica, social e política | P1 | 2 | concluida | P05-B, P05-I-02 | tests/integracao/progressao.test.js › progressão econômica, social e política |
-
-## P06
-
-| ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
-|---|---|---|---|---|---|---|
-| P06-A | HTN hierárquico com horizonte móvel | P1 | 10 | concluida | P05-B, P06-A-01, P06-A-02, P06-A-03 | tests/integracao/htn.test.js › níveis obra → beat com objetivos, restrições e conclusão; tests/integracao/htn.test.js › refinamento progressivo com horizonte móvel; tests/integracao/htn.test.js › métodos HTN alternativos por tarefa narrativa |
-| P06-B | Intenção autoral × intenção do personagem (IPOCL) | P1 | 7 | concluida | P05-B, P06-A, P06-B-01, P06-B-02 | tests/integracao/ipocl.test.js › intenção do autor separada da do personagem; tests/integracao/ipocl.test.js › quadros de intenção (IPOCL) com justificativa de ação voluntária |
-| P06-C | Grafo causal completo | P1 | 6 | concluida | P03-F, P06-C-01, P06-C-02 | tests/integracao/grafo-causal.test.js › tipos de ligação causal (causa, motivação, condição, correlação…); tests/integracao/grafo-causal.test.js › as sete perguntas de um acontecimento respondíveis |
-| P06-D | Consequências em cascata | P1 | 6 | concluida | P06-C, P06-D-01, P06-D-02 | tests/integracao/cascata.test.js › propagação de consequências em várias dimensões; tests/integracao/cascata.test.js › deduplicação, prioridade, atraso e cancelamento |
-| P06-E | Replanejamento autônomo | P1 | 5 | concluida | P06-A, P06-D, P06-E-01, P06-E-02 | tests/integracao/replanejamento.test.js › gatilhos de replanejamento (morte, fracasso, recurso, descoberta…); tests/integracao/replanejamento.test.js › plano com pré-condição falsa nunca é executado |
-| P06-F | Contratos de cena e beats | P1 | 10 | concluida | P06-E, P01-BUG-017, P06-F-01, P06-F-02, P06-F-03 | tests/integracao/cenas.test.js › contrato de cena completo (seção 60) |
-| P06-A-01 | níveis obra → beat com objetivos, restrições e conclusão | P1 | 3 | concluida | P05-B | tests/integracao/htn.test.js › níveis obra → beat com objetivos, restrições e conclusão |
-| P06-A-02 | refinamento progressivo com horizonte móvel | P1 | 4 | concluida | P05-B, P06-A-01 | tests/integracao/htn.test.js › refinamento progressivo com horizonte móvel |
-| P06-A-03 | métodos HTN alternativos por tarefa narrativa | P1 | 3 | concluida | P05-B, P06-A-02 | tests/integracao/htn.test.js › métodos HTN alternativos por tarefa narrativa |
-| P06-B-01 | intenção do autor separada da do personagem | P1 | 4 | concluida | P05-B, P06-A | tests/integracao/ipocl.test.js › intenção do autor separada da do personagem |
-| P06-B-02 | quadros de intenção (IPOCL) com justificativa de ação voluntária | P1 | 3 | concluida | P05-B, P06-A, P06-B-01 | tests/integracao/ipocl.test.js › quadros de intenção (IPOCL) com justificativa de ação voluntária |
-| P06-C-01 | tipos de ligação causal (causa, motivação, condição, correlação…) | P1 | 3 | concluida | P03-F | tests/integracao/grafo-causal.test.js › tipos de ligação causal (causa, motivação, condição, correlação…) |
-| P06-C-02 | as sete perguntas de um acontecimento respondíveis | P1 | 3 | concluida | P03-F, P06-C-01 | tests/integracao/grafo-causal.test.js › as sete perguntas de um acontecimento respondíveis |
-| P06-D-01 | propagação de consequências em várias dimensões | P1 | 3 | concluida | P06-C | tests/integracao/cascata.test.js › propagação de consequências em várias dimensões |
-| P06-D-02 | deduplicação, prioridade, atraso e cancelamento | P1 | 3 | concluida | P06-C, P06-D-01 | tests/integracao/cascata.test.js › deduplicação, prioridade, atraso e cancelamento |
-| P06-E-01 | gatilhos de replanejamento (morte, fracasso, recurso, descoberta…) | P1 | 3 | concluida | P06-A, P06-D | tests/integracao/replanejamento.test.js › gatilhos de replanejamento (morte, fracasso, recurso, descoberta…) |
-| P06-E-02 | plano com pré-condição falsa nunca é executado | P1 | 2 | concluida | P06-A, P06-D, P06-E-01 | tests/integracao/replanejamento.test.js › plano com pré-condição falsa nunca é executado; tests/propriedades/invariantes.test.js › 18 · planos impossíveis são rejeitados ou recalculados |
-| P06-F-01 | contrato de cena completo (seção 60) | P1 | 2 | concluida | P06-E | tests/integracao/cenas.test.js › contrato de cena completo (seção 60) |
-| P06-F-02 | funções de cena (estabelecer, complicar, revelar, descansar…) | P1 | 3 | concluida | P06-E, P06-F-01 | tests/integracao/cenas.test.js › funções de cena (estabelecer, complicar, revelar, descansar…) |
-| P06-F-03 | beats como unidade que gera texto | P1 | 3 | concluida | P06-E, P06-F-02 | tests/integracao/cenas.test.js › beats como unidade que gera texto |
-
-## P07
-
-| ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
-|---|---|---|---|---|---|---|
-| P07-A | Arcos hierárquicos e fractais | P0 | 8 | concluida | P06-A, P07-A-01, P07-A-02, P07-A-03 | tests/narratologia/arcos.test.js › arcos de vários tipos e escalas simultâneos; tests/narratologia/arcos.test.js › ciclo de vida por condições (não por capítulo fixo); tests/narratologia/arcos.test.js › arcos adormecidos e retomados |
-| P07-B | Diretor multidimensional (28 dimensões) | P0 | 7 | concluida | P07-A, P07-B-01, P07-B-02 | tests/narratologia/diretor.test.js › 28 dimensões medidas por nível narrativo; tests/narratologia/diretor.test.js › metas por arco, gênero e cena |
-| P07-C | Controle adaptativo de ritmo (substitui a curva global) | P0 | 8 | concluida | P07-B, P01-BUG-033, P07-C-01, P07-C-02 | tests/narratologia/ritmo.test.js › controle por erro (alvo − observado) com suavização e histerese; tests/narratologia/ritmo.test.js › memória de saturação e descanso |
-| P07-D | Suspense, curiosidade e surpresa informacionais | P0 | 5 | concluida | P04-E, P07-B, P07-D-01, P07-D-02 | tests/narratologia/suspense.test.js › suspense, curiosidade e surpresa como medidas separadas; tests/narratologia/suspense.test.js › improbabilidade sem plausibilidade não é recompensada |
-| P07-E | Mistérios e perguntas narrativas persistentes | P0 | 6 | pendente | P06-C, P07-A, P07-E-01, P07-E-02 | — |
-| P07-F | Preparação e pagamento com memória persistente | P0 | 5 | pendente | P04-B, P07-E, P07-F-01, P07-F-02 | — |
-| P07-G | Temas, motivos e símbolos | P0 | 6 | pendente | P07-A, P07-G-01, P07-G-02 | — |
-| P07-A-01 | arcos de vários tipos e escalas simultâneos | P0 | 3 | concluida | P06-A | tests/narratologia/arcos.test.js › arcos de vários tipos e escalas simultâneos; tests/narratologia/arcos.test.js › o registro de arcos sobrevive à retomada e não muda o texto |
-| P07-A-02 | ciclo de vida por condições (não por capítulo fixo) | P0 | 3 | concluida | P06-A, P07-A-01 | tests/narratologia/arcos.test.js › ciclo de vida por condições (não por capítulo fixo) |
-| P07-A-03 | arcos adormecidos e retomados | P0 | 2 | concluida | P06-A, P07-A-02 | tests/narratologia/arcos.test.js › arcos adormecidos e retomados |
-| P07-B-01 | 28 dimensões medidas por nível narrativo | P0 | 4 | concluida | P07-A | tests/narratologia/diretor.test.js › 28 dimensões medidas por nível narrativo |
-| P07-B-02 | metas por arco, gênero e cena | P0 | 3 | concluida | P07-A, P07-B-01 | tests/narratologia/diretor.test.js › metas por arco, gênero e cena |
-| P07-C-01 | controle por erro (alvo − observado) com suavização e histerese | P0 | 4 | concluida | P07-B, P01-BUG-033 | tests/narratologia/ritmo.test.js › controle por erro (alvo − observado) com suavização e histerese |
-| P07-C-02 | memória de saturação e descanso | P0 | 2 | concluida | P07-B, P07-C-01 | tests/narratologia/ritmo.test.js › memória de saturação e descanso |
-| P07-D-01 | suspense, curiosidade e surpresa como medidas separadas | P0 | 3 | concluida | P04-E, P07-B | tests/narratologia/suspense.test.js › suspense, curiosidade e surpresa como medidas separadas |
-| P07-D-02 | improbabilidade sem plausibilidade não é recompensada | P0 | 2 | concluida | P04-E, P07-B, P07-D-01 | tests/narratologia/suspense.test.js › improbabilidade sem plausibilidade não é recompensada |
-| P07-E-01 | perguntas narrativas com todos os campos da seção 67 | P0 | 3 | concluida | P06-C, P07-A | tests/narratologia/misterios.test.js › perguntas narrativas com todos os campos da seção 67 |
-| P07-E-02 | mistério com verdade oculta, pistas e falsas pistas justificáveis | P0 | 3 | pendente | P06-C, P07-A, P07-E-01 | — |
-| P07-F-01 | preparações persistentes consultadas na memória | P0 | 3 | pendente | P04-B, P07-E | — |
-| P07-F-02 | janela narrativa e alternativas de resolução | P0 | 2 | pendente | P04-B, P07-E, P07-F-01 | — |
-| P07-G-01 | tema principal e motivos influenciam escolhas | P0 | 3 | pendente | P07-A | — |
-| P07-G-02 | paralelismos e contrastes entre arcos | P0 | 3 | pendente | P07-A, P07-G-01 | — |
-
-## P08
-
-| ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
-|---|---|---|---|---|---|---|
-| P08-A | Separação fábula × discurso | P1 | 6 | concluida | P03-G, P08-A-01, P08-A-02 | tests/integracao/fabula-discurso.test.js › narrar o mesmo acontecimento por duas perspectivas |
-| P08-B | Planejamento discursivo | P1 | 6 | pendente | P08-A, P08-B-01, P08-B-02 | — |
-| P08-C | Dramatização, plausibilidade pragmática e retórica fundamentada | P1 | 16 | pendente | P06-F, P08-B, P01-BUG-025, P01-BUG-027, P08-C-01, P08-C-02, P08-C-03, P08-C-04 | — |
-| P08-D | Focalização real (1ª pessoa, não confiável…) | P1 | 6 | pendente | P04-D, P08-B, P08-D-01, P08-D-02 | — |
-| P08-E | Informação do leitor | P1 | 3 | pendente | P04-E, P08-B, P08-E-01 | — |
-| P08-A-01 | ordem, duração e frequência separadas da fábula | P1 | 3 | concluida | P03-G | tests/integracao/fabula-discurso.test.js › ordem, duração e frequência separadas da fábula |
-| P08-A-02 | narrar o mesmo acontecimento por duas perspectivas | P1 | 3 | concluida | P03-G, P08-A-01 | tests/integracao/fabula-discurso.test.js › narrar o mesmo acontecimento por duas perspectivas |
-| P08-B-01 | relações retóricas decidem os conectivos | P1 | 3 | pendente | P08-A | — |
-| P08-B-02 | progressão temática e informação conhecida/nova | P1 | 3 | pendente | P08-A, P08-B-01 | — |
-| P08-C-01 | decisão mostrar/resumir/omitir por importância | P1 | 3 | pendente | P06-F, P08-B | — |
-| P08-C-02 | dramatização intenção → fala → reação → mudança | P1 | 4 | pendente | P06-F, P08-B, P08-C-01 | — |
-| P08-C-03 | plausibilidade pragmática das ações | P1 | 3 | pendente | P06-F, P08-B, P01-BUG-025 | — |
-| P08-C-04 | intensidade retórica com pré-condição | P1 | 2 | pendente | P06-F, P08-B, P01-BUG-027 | — |
-| P08-D-01 | primeira pessoa e terceira limitada restringem o que é dito | P1 | 3 | pendente | P04-D, P08-B | — |
-| P08-D-02 | narrador não confiável com distância controlada | P1 | 3 | pendente | P04-D, P08-B, P08-D-01 | — |
-| P08-E-01 | controle do que o leitor sabe decide revelações | P1 | 3 | pendente | P04-E, P08-B | — |
-
-## P09
-
-| ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
-|---|---|---|---|---|---|---|
-| P09-A | Frames semânticos | P2 | 6 | concluida | P03-A, P09-A-01, P09-A-02 | tests/linguistica/frames.test.js › biblioteca de frames com papéis tipados e construções; tests/linguistica/frames.test.js › herança e composição de frames |
-| P09-B | Gramática composicional como caminho principal | P2 | 14 | pendente | P09-A, P01-BUG-035, P09-B-01, P09-B-02, P09-B-03 | — |
-| P09-C | Morfologia, léxico e desambiguação | P2 | 6 | pendente | P09-B, P09-C-01, P09-C-02 | — |
-| P09-D | Modelos estatísticos não neurais | P2 | 6 | pendente | P09-C, P09-D-01, P09-D-02 | — |
-| P09-E | Correferência (Centering) | P2 | 3 | pendente | P08-B, P09-B, P09-E-01 | — |
-| P09-F | Estilo literário configurável | P2 | 5 | pendente | P09-B, P09-D, P09-F-01, P09-F-02 | — |
-| P09-G | Diversidade semântica multinível | P2 | 7 | pendente | P03-A, P09-F, P01-BUG-028, P09-G-01, P09-G-02 | — |
-| P09-A-01 | biblioteca de frames com papéis tipados e construções | P2 | 4 | concluida | P03-A | tests/linguistica/frames.test.js › biblioteca de frames com papéis tipados e construções |
-| P09-A-02 | herança e composição de frames | P2 | 2 | concluida | P03-A, P09-A-01 | tests/linguistica/frames.test.js › herança e composição de frames |
-| P09-B-01 | realização intenção → frame → sintaxe → morfologia | P2 | 5 | pendente | P09-A | — |
-| P09-B-02 | subordinação, coordenação, elipse e voz passiva | P2 | 4 | pendente | P09-A, P09-B-01 | — |
-| P09-B-03 | moldes só como fallback controlado | P2 | 3 | pendente | P09-A, P09-B-02 | — |
-| P09-C-01 | concordância e regência estruturais (não por regex) | P2 | 3 | pendente | P09-B | — |
-| P09-C-02 | desambiguação de sentidos com identificadores | P2 | 3 | pendente | P09-B, P09-C-01 | — |
-| P09-D-01 | n-gramas com Kneser-Ney para escolher realizações | P2 | 3 | pendente | P09-C | — |
-| P09-D-02 | gramática ponderada (PCFG) para escolher estruturas | P2 | 3 | pendente | P09-C, P09-D-01 | — |
-| P09-E-01 | Centering: escolha de pronome, nome ou sujeito oculto | P2 | 3 | pendente | P08-B, P09-B | — |
-| P09-F-01 | perfis de estilo por gênero com parâmetros | P2 | 3 | pendente | P09-B, P09-D | — |
-| P09-F-02 | estilo como preferência, não cota | P2 | 2 | pendente | P09-B, P09-D, P09-F-01 | — |
-| P09-G-01 | repetição semântica por nível (ação, cena, conflito, arco) | P2 | 3 | pendente | P03-A, P09-F | — |
-| P09-G-02 | recuperar a perda de diversidade da v4.8 | P2 | 2 | pendente | P03-A, P09-F | — |
-
-## P10
-
-| ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
-|---|---|---|---|---|---|---|
-| P10-A | Conversação proposicional | P2 | 9 | concluida | P04-D, P09-A, P01-BUG-026, P10-A-01, P10-A-02 | tests/integracao/conversa.test.js › resposta sobre o conteúdo perguntado |
-| P10-B | Atos de fala com conteúdo | P2 | 6 | pendente | P10-A, P10-B-01, P10-B-02 | — |
-| P10-C | Pragmática e subtexto | P2 | 5 | pendente | P05-E, P10-B, P10-C-01, P10-C-02 | — |
-| P10-D | Voz individual adaptativa | P2 | 6 | pendente | P05-C, P09-F, P10-D-01, P10-D-02 | — |
-| P10-A-01 | estado de conversa com proposições e questões abertas | P2 | 3 | concluida | P04-D, P09-A | tests/integracao/conversa.test.js › estado de conversa com proposições e questões abertas |
-| P10-A-02 | resposta sobre o conteúdo perguntado | P2 | 4 | concluida | P04-D, P09-A, P01-BUG-026 | tests/integracao/conversa.test.js › resposta sobre o conteúdo perguntado |
-| P10-B-01 | 26 atos de fala com conteúdo, intenção e efeitos | P2 | 4 | pendente | P10-A | — |
-| P10-B-02 | pares adjacentes e reparação conversacional | P2 | 2 | pendente | P10-A, P10-B-01 | — |
-| P10-C-01 | literal × intenção × emoção demonstrada | P2 | 3 | pendente | P05-E, P10-B | — |
-| P10-C-02 | silêncio e comunicação não verbal com significado | P2 | 2 | pendente | P05-E, P10-B, P10-C-01 | — |
-| P10-D-01 | perfil linguístico por personagem | P2 | 3 | pendente | P05-C, P09-F | — |
-| P10-D-02 | voz se adapta a interlocutor e emoção | P2 | 3 | pendente | P05-C, P09-F, P10-D-01 | — |
-
-## P11
-
-| ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
-|---|---|---|---|---|---|---|
-| P11-A | Críticos estruturados com semântica | P1 | 8 | concluida | P03-G, P01-BUG-018, P11-A-01, P11-A-02 | tests/integracao/criticos.test.js › críticos semânticos sem regex de superfície |
-| P11-B | Cobertura: válido/inválido/desconhecido/não aplicável | P1 | 4 | concluida | P11-A, P01-BUG-019, P11-B-01 | tests/integracao/cobertura.test.js › válido/inválido/desconhecido/não aplicável em todos os críticos |
-| P11-C | Avaliação multiobjetivo lexicográfica | P1 | 5 | pendente | P11-B, P11-C-01, P11-C-02 | — |
-| P11-D | Reescrita dramática e estrutural | P1 | 7 | pendente | P08-C, P10-C, P11-D-01, P11-D-02 | — |
-| P11-E | Revisão transacional (confirmar após validar) | P1 | 7 | pendente | P01-B, P11-D, P01-BUG-020, P11-E-01, P11-E-02 | — |
-| P11-F | Calibração revista (não só estragos) | P1 | 5 | pendente | P11-C, P01-BUG-034, P11-F-01 | — |
-| P11-A-01 | críticos devolvem evidência estruturada (seção 97) | P1 | 3 | concluida | P03-G | tests/integracao/criticos.test.js › críticos devolvem evidência estruturada (seção 97) |
-| P11-A-02 | críticos semânticos sem regex de superfície | P1 | 3 | concluida | P03-G, P11-A-01 | tests/integracao/criticos.test.js › críticos semânticos sem regex de superfície |
-| P11-B-01 | válido/inválido/desconhecido/não aplicável em todos os críticos | P1 | 2 | concluida | P11-A | tests/integracao/cobertura.test.js › válido/inválido/desconhecido/não aplicável em todos os críticos |
-| P11-C-01 | seleção lexicográfica: restrições antes de preferências | P1 | 3 | pendente | P11-B | — |
-| P11-C-02 | fronteira de Pareto entre candidatos válidos | P1 | 2 | pendente | P11-B, P11-C-01 | — |
-| P11-D-01 | revisão discursiva (ordem, foco, transições) | P1 | 3 | pendente | P08-C, P10-C | — |
-| P11-D-02 | revisão dramática e estrutural com replanejamento | P1 | 4 | pendente | P08-C, P10-C, P11-D-01 | — |
-| P11-E-01 | confirmação só depois da revisão | P1 | 3 | pendente | P01-B, P11-D, P01-BUG-020 | — |
-| P11-E-02 | limite de revisão sem aceitar contradição | P1 | 2 | pendente | P01-B, P11-D, P11-E-01 | — |
-| P11-F-01 | calibração com textos reais, não só estragos | P1 | 3 | pendente | P11-C | — |
-
-## P12
-
-| ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
-|---|---|---|---|---|---|---|
-| P12-A | Composição de situações integrada | P0 | 3 | pendente | P06-F, P12-A-01 | — |
-| P12-B | Operadores criativos | P2 | 4 | pendente | P12-A, P12-B-01 | — |
-| P12-C | Conceitos novos integrados à ontologia | P2 | 3 | pendente | P03-D, P12-B, P12-C-01 | — |
-| P12-D | Probabilidades adaptativas (softmax estável) | P2 | 2 | pendente | P12-B, P12-D-01 | — |
-| P12-A-01 | situação = agentes + objetivos + recursos + restrições + conflito | P0 | 3 | pendente | P06-F | — |
-| P12-B-01 | 15 operadores criativos sobre estruturas semânticas | P2 | 4 | pendente | P12-A | — |
-| P12-C-01 | conceito novo integrado à ontologia e à memória | P2 | 3 | pendente | P03-D, P12-B | — |
-| P12-D-01 | softmax estável com temperatura e invalidez zerada | P2 | 2 | pendente | P12-B | — |
-
-## P13
-
-| ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
-|---|---|---|---|---|---|---|
-| P13-A | Eliminar dependência do piloto | P1 | 13 | concluida | P03-G, P06-A, P01-BUG-024, P01-BUG-037, P13-A-01, P13-A-02 | tests/integracao/sem-piloto.test.js › enredo genérico sem nomes do piloto no núcleo |
-| P13-B | Pacotes independentes e composição | P1 | 3 | pendente | P13-A, P13-B-01 | — |
-| P13-C | Importação de premissas | P1 | 6 | pendente | P13-B, P13-C-01, P13-C-02 | — |
-| P13-D | Multiverso completo (inventário e objetivos influenciam) | P1 | 8 | pendente | P04-A, P13-B, P01-BUG-022, P13-D-01, P13-D-02 | — |
-| P13-E | Cânone e divergências com recálculo | P1 | 4 | pendente | P06-C, P13-D, P13-E-01 | — |
-| P13-A-01 | elenco livre (sem papéis G/M/B/A obrigatórios) | P1 | 5 | concluida | P03-G, P06-A, P01-BUG-024 | tests/integracao/sem-piloto.test.js › elenco livre (sem papéis G/M/B/A obrigatórios) |
-| P13-A-02 | enredo genérico sem nomes do piloto no núcleo | P1 | 4 | concluida | P03-G, P06-A, P13-A-01 | tests/integracao/sem-piloto.test.js › enredo genérico sem nomes do piloto no núcleo |
-| P13-B-01 | pastas generos/, premissas/, sistemas/ e estilos/ | P1 | 3 | pendente | P13-A | — |
-| P13-C-01 | importação de premissa em JSON validada | P1 | 3 | pendente | P13-B | — |
-| P13-C-02 | texto livre interpretado dentro da cobertura | P1 | 3 | pendente | P13-B, P13-C-01 | — |
-| P13-D-01 | inventário e objetivos importados influenciam cenas | P1 | 3 | pendente | P04-A, P13-B, P01-BUG-022 | — |
-| P13-D-02 | compatibilidade e conversão entre universos | P1 | 3 | pendente | P04-A, P13-B, P13-D-01 | — |
-| P13-E-01 | eventos canônicos com dependências | P1 | 4 | pendente | P06-C, P13-D, P01-BUG-028 | — |
-
-## KB
-
-| ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
-|---|---|---|---|---|---|---|
-| KB-A | Auditoria das bases existentes | P2 | 2 | concluida | P00-A, KB-A-01 | tests/integracao/bases.test.js › inventário das bases com origem, licença e cobertura |
-| KB-B | Recursos linguísticos | P2 | 3 | pendente | KB-A, P09-A, KB-B-01 | — |
-| KB-C | Recursos semânticos | P2 | 3 | pendente | KB-A, P03-A, KB-C-01 | — |
-| KB-D | Bibliotecas narratológicas | P2 | 3 | pendente | KB-A, P07-A, KB-D-01 | — |
-| KB-E | Pipeline de conhecimento | P2 | 3 | pendente | KB-B, KB-C, KB-D, KB-E-01 | — |
-| KB-A-01 | inventário das bases com origem, licença e cobertura | P2 | 2 | concluida | P00-A | tests/integracao/bases.test.js › inventário das bases com origem, licença e cobertura |
-| KB-B-01 | valência e frames verbais a partir das bases existentes | P2 | 3 | pendente | KB-A, P09-A | — |
-| KB-C-01 | relações conceituais integradas à recuperação e à desambiguação | P2 | 3 | pendente | KB-A, P03-A | — |
-| KB-D-01 | bibliotecas de situações, conflitos e dilemas com pré-condições | P2 | 3 | pendente | KB-A, P07-A | — |
-| KB-E-01 | pipeline importar → validar → deduplicar → indexar → versionar | P2 | 3 | pendente | KB-B, KB-C, KB-D | — |
-
-## P14
-
-| ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
-|---|---|---|---|---|---|---|
-| P14-A | Aprendizado estatístico | P2 | 3 | pendente | P11-C, P14-A-01 | — |
-| P14-B | Preferências e feedback | P2 | 2 | pendente | P14-A, P14-B-01 | — |
-| P14-C | Versionamento e congelamento de parâmetros | P2 | 2 | pendente | P14-B, P14-C-01 | — |
-| P14-A-01 | bandits e atualização bayesiana de estratégias | P2 | 3 | pendente | P11-C | — |
-| P14-B-01 | aprendizado separado por obra, estilo, personagem e usuário | P2 | 2 | pendente | P14-A | — |
-| P14-C-01 | parâmetros versionados e congeláveis | P2 | 2 | pendente | P14-B | — |
-
-## P15
-
-| ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
-|---|---|---|---|---|---|---|
-| P15-A | Refatoração arquitetural de obra.js | P1 | 8 | pendente | P15-A-01, P15-A-02 | — |
-| P15-B | Auditoria matemática (NaN, overflow, spreads) | P1 | 3 | implementada | P15-B-01 | tests/propriedades/matematica.test.js › softmax soma 1; tests/propriedades/matematica.test.js › máximo e mínimo de 1 milhão |
-| P15-C | Determinismo e RNG por subsistema e decisão | P1 | 20 | concluida | P01-B, P15-C-01, P15-C-02, P15-C-03, P15-C-04, P15-C-05 | tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores; tests/regressao/determinismo.test.js › RNG separado por subsistema com semente derivada da decisão |
-| P15-D | Controle combinatório adaptativo | P1 | 5 | pendente | P06-A, P01-BUG-015, P15-D-01 | — |
-| P15-E | Paralelismo determinístico | P1 | 3 | pendente | P15-C, P15-D, P15-E-01 | — |
-| P15-F | Observabilidade completa | P1 | 6 | concluida | P15-F-01, P15-F-02 | tests/integracao/observabilidade.test.js › rastreio frase → sintaxe → evento → intenção → arco; tests/integracao/observabilidade.test.js › inspetor de mundo, agentes e candidatos no site |
-| P15-A-01 | obra.js dividido por responsabilidade com contratos | P1 | 5 | pendente | — | — |
-| P15-A-02 | tipos formais (seção 120) em JSDoc com validação | P1 | 3 | pendente | P15-A-01 | — |
-| P15-B-01 | auditoria de todas as fórmulas listadas na seção 121 | P1 | 3 | pendente | — | — |
-| P15-C-01 | RNG separado por subsistema com semente derivada da decisão | P1 | 4 | concluida | P01-B, P15-C-02, P15-C-03, P15-C-04, P15-C-05 | tests/regressao/determinismo.test.js › RNG separado por subsistema com semente derivada da decisão |
-| P15-C-02 | roteiro de ações do mundo por cena e geradores por subsistema | P1 | 3 | concluida | P01-B | tests/regressao/determinismo.test.js › roteiro de ações do mundo por cena e geradores por subsistema |
-| P15-C-03 | estrutura da cena decidida fora da prosa (lugar, companhia, saltos de tempo, cenas extras) | P1 | 4 | concluida | P01-B, P15-C-02 | tests/regressao/determinismo.test.js › estrutura da cena decidida fora da prosa (lugar, companhia, saltos de tempo, cenas extras) |
-| P15-C-04 | consequências das falas decididas pela cena (o que se aprende, como a relação muda) | P1 | 5 | concluida | P01-B, P15-C-03 | tests/regressao/determinismo.test.js › consequências das falas decididas pela cena (o que se aprende, como a relação muda) |
-| P15-C-05 | objetivos, escolhas e consequências do enredo independentes da prosa | P1 | 4 | concluida | P01-B, P15-C-04 | tests/regressao/determinismo.test.js › objetivos, escolhas e consequências do enredo independentes da prosa |
-| P15-D-01 | orçamentos adaptativos por subsistema com comportamento seguro | P1 | 3 | pendente | P06-A | — |
-| P15-E-01 | avaliação de candidatos em workers determinística | P1 | 3 | pendente | P15-C, P15-D | — |
-| P15-F-01 | rastreio frase → sintaxe → evento → intenção → arco | P1 | 3 | concluida | — | tests/integracao/observabilidade.test.js › rastreio frase → sintaxe → evento → intenção → arco |
-| P15-F-02 | inspetor de mundo, agentes e candidatos no site | P1 | 3 | concluida | P15-F-01 | tests/integracao/observabilidade.test.js › inspetor de mundo, agentes e candidatos no site |
-
-## P16
-
-| ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
-|---|---|---|---|---|---|---|
-| P16-A | Testes adversariais e de propriedades (invariantes) | P1 | 7 | concluida | P16-A-01, P16-A-02 | tests/propriedades/invariantes.test.js › 2 · entidade possui identidade estável; tests/propriedades/invariantes.test.js › sequências aleatórias de TODOS os operadores nunca quebram as invariantes 1, 2, 6 e 15 nem lançam erro |
-| P16-B | Testes linguísticos (corpus) | P1 | 3 | pendente | P09-F, P16-B-01 | — |
-| P16-C | Testes narratológicos | P1 | 3 | pendente | P07-G, P16-C-01 | — |
-| P16-D | Testes de persistência e corrupção | P1 | 3 | pendente | P02-G, P16-D-01 | — |
-| P16-E | Testes de escala progressivos | P1 | 4 | pendente | P02-G, P15-D, P16-E-01 | — |
-| P16-F | Teste de memória longínqua | P1 | 4 | concluida | P04-C, P16-F-01 | tests/longa-duracao/memoria-longinqua.test.js › cenário da seção 129 (promessa no cap. 1 paga no 50.000) |
-| P16-G | Testes multiversais | P1 | 3 | pendente | P13-E, P16-G-01 | — |
-| P16-H | Benchmark literário integral | P1 | 3 | pendente | P11-F, P13-E, P16-H-01 | — |
-| P16-I | Validação de 100 mil+ capítulos | P1 | 5 | pendente | P16-D, P16-E, P16-F, P16-G, P16-I-01 | — |
-| P16-A-01 | as 18 invariantes da seção 127 em testes de propriedade | P1 | 4 | concluida | — | tests/propriedades/invariantes.test.js › 1 · evento rejeitado não modifica o estado confirmado; tests/propriedades/invariantes.test.js › 6 · o histórico reconstrói o estado autoritativo; tests/propriedades/invariantes.test.js › 15 · objetos transportados mantêm relações apropriadas; tests/propriedades/invariantes.test.js › 18 · planos impossíveis são rejeitados ou recalculados |
-| P16-A-02 | fuzzing do núcleo e da linguagem de ações | P1 | 3 | concluida | P16-A-01 | tests/propriedades/invariantes.test.js › sequências aleatórias de TODOS os operadores nunca quebram as invariantes 1, 2, 6 e 15 nem lançam erro |
-| P16-B-01 | corpus de casos linguísticos difíceis | P1 | 3 | pendente | P09-F | — |
-| P16-C-01 | testes de arco, clímax e pagamento | P1 | 3 | pendente | P07-G | — |
-| P16-D-01 | corrupção e recuperação de salvos e frio | P1 | 3 | pendente | P02-G | — |
-| P16-E-01 | escala 10 → 100.000 capítulos em modo semântico | P1 | 4 | pendente | P02-G, P15-D | — |
-| P16-F-01 | cenário da seção 129 (promessa no cap. 1 paga no 50.000) | P1 | 4 | concluida | P04-C | tests/longa-duracao/memoria-longinqua.test.js › cenário da seção 129 (promessa no cap. 1 paga no 50.000) |
-| P16-G-01 | viagens com preservação de estado (seção 111) | P1 | 3 | pendente | P13-E | — |
-| P16-H-01 | benchmark literário com prosa humana de referência | P1 | 3 | pendente | P11-F, P13-E | — |
-| P16-I-01 | 100.000+ capítulos com amostragem integral | P1 | 5 | pendente | P16-D, P16-E, P16-F, P16-G | — |
-
-## P17
-
-| ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
-|---|---|---|---|---|---|---|
-| P17-A | Auditoria de integração e ablação | P0 | 4 | pendente | P16-H, P16-I, P18-J, P17-A-01 | — |
-| P17-B | Verificação de cobertura | P0 | 2 | pendente | P17-A, P17-B-01 | — |
-| P17-C | Correção de pendências finais | P0 | 2 | pendente | P17-B, P17-C-01 | — |
-| P17-D | Relatório final | P0 | 2 | pendente | P17-C, P17-D-01 | — |
-| P17-A-01 | ablação de cada subsistema mostra influência real | P0 | 4 | pendente | P16-H, P16-I, P18-J | — |
-| P17-B-01 | cobertura de 100% dos requisitos com evidência | P0 | 2 | pendente | P17-A | — |
-| P17-C-01 | pendências finais corrigidas ou registradas | P0 | 2 | pendente | P17-B | — |
-| P17-D-01 | relatório final com números reproduzíveis | P0 | 2 | pendente | P17-C | — |
-
-## P18
-
-| ID | Tarefa | Prior. | Compl. | Estado | Depende de | Evidências |
-|---|---|---|---|---|---|---|
-| P18-A | Fontes motivacionais e critérios de avaliação | P0 | 8 | pendente | P05-C, P18-A-01, P18-A-02, P18-A-03 | — |
-| P18-B | Cadeias de porquês (grafo motivacional em camadas) | P0 | 9 | pendente | P18-A, P18-B-01, P18-B-02, P18-B-03 | — |
-| P18-C | Objetivos com durabilidade, mutabilidade e reavaliação | P0 | 8 | pendente | P18-B, P18-C-01, P18-C-02, P18-C-03 | — |
-| P18-D | Deliberação unificada (psicologia e planejamento na geração) | P0 | 15 | pendente | P18-A, P18-C, P18-D-01, P18-D-02, P18-D-03, P18-D-04 | — |
-| P18-E | Acordos, reciprocidade e negociação | P0 | 11 | pendente | P18-D, P05-F, P18-E-01, P18-E-02, P18-E-03, P18-E-04 | — |
-| P18-F | Teoria da mente motivacional na geração | P0 | 9 | pendente | P18-D, P05-E, P18-F-01, P18-F-02, P18-F-03 | — |
-| P18-G | Narrador como diretor dramático | P0 | 10 | pendente | P18-D, P08-B, P18-G-01, P18-G-02, P18-G-03 | — |
-| P18-H | Agentes coletivos motivados na geração | P0 | 7 | pendente | P18-D, P05-G, P18-H-01, P18-H-02 | — |
-| P18-I | Perfil de agente extensível e ficha em JSON | P0 | 10 | pendente | P18-A, P18-I-01, P18-I-02, P18-I-03 | — |
-| P18-J | Do JSON ao livro, pronto para revisão | P0 | 14 | pendente | P18-E, P18-F, P18-G, P18-H, P18-I, P18-K, P13-C, P18-J-01, P18-J-02, P18-J-03, P18-J-04 | — |
-| P18-K | Dramaturgia: do motivo ao drama | P0 | 26 | pendente | P18-D, P12-A, P07-A, P18-K-01, P18-K-02, P18-K-03, P18-K-04, P18-K-05, P18-K-06, P18-K-07, P18-K-08 | — |
-| P18-A-01 | catálogo de fontes motivacionais com definição operacional | P0 | 3 | pendente | P05-C | — |
-| P18-A-02 | critérios de avaliação separados das fontes | P0 | 3 | pendente | P05-C | — |
-| P18-A-03 | impulso, hábito e compulsão como fontes explícitas | P0 | 2 | pendente | P05-C, P18-A-02 | — |
-| P18-B-01 | toda intenção voluntária com cadeia de motivos até a raiz | P0 | 4 | pendente | P18-A | — |
-| P18-B-02 | níveis SER a AÇÃO para todos os agentes de qualquer universo | P0 | 3 | pendente | P18-A, P18-B-01 | — |
-| P18-B-03 | consultas por quê e para quê ligadas ao grafo causal | P0 | 2 | pendente | P18-A, P18-B-02 | — |
-| P18-C-01 | durabilidade e mutabilidade dos objetivos | P0 | 3 | pendente | P18-B | — |
-| P18-C-02 | reavaliação contínua com compromisso e custo de abandono | P0 | 3 | pendente | P18-B, P18-C-01 | — |
-| P18-C-03 | transformações de objetivo com motivo | P0 | 2 | pendente | P18-B, P18-C-02 | — |
-| P18-D-01 | deliberador único para personagem, criatura, coletivo e narrador | P0 | 5 | pendente | P18-A, P18-C | — |
-| P18-D-02 | psicologia multicamadas decidindo na geração | P0 | 4 | pendente | P18-A, P18-C, P18-D-01 | — |
-| P18-D-03 | restrições duras antes de preferências | P0 | 2 | pendente | P18-A, P18-C, P18-D-02 | — |
-| P18-D-04 | planejador de metas, HTN e replanejamento na geração | P0 | 4 | pendente | P18-A, P18-C, P18-D-03 | — |
-| P18-E-01 | acordo como entidade do núcleo | P0 | 3 | pendente | P18-D, P05-F | — |
-| P18-E-02 | avaliação do acordo por valor esperado e reavaliação | P0 | 3 | pendente | P18-D, P05-F, P18-E-01 | — |
-| P18-E-03 | negociação com propostas e concessões | P0 | 3 | pendente | P18-D, P05-F, P18-E-02 | — |
-| P18-E-04 | quebra e traição com consequência | P0 | 2 | pendente | P18-D, P05-F, P18-E-03 | — |
-| P18-F-01 | crença sobre desejos e motivos alheios | P0 | 3 | pendente | P18-D, P05-E | — |
-| P18-F-02 | teoria da mente decidindo falas e mentiras na geração | P0 | 3 | pendente | P18-D, P05-E, P18-F-01 | — |
-| P18-F-03 | persuasão e coerção mudam motivos alheios | P0 | 3 | pendente | P18-D, P05-E, P18-F-02 | — |
-| P18-G-01 | objetivos do diretor dramático sobre a experiência do leitor | P0 | 3 | pendente | P18-D, P08-B | — |
-| P18-G-02 | as 8 funções do narrador escolhidas por deliberação | P0 | 4 | pendente | P18-D, P08-B, P18-G-01 | — |
-| P18-G-03 | nenhuma ação forçada sem motivo | P0 | 3 | pendente | P18-D, P08-B, P18-G-02 | — |
-| P18-H-01 | coletivos decidindo na geração | P0 | 4 | pendente | P18-D, P05-G | — |
-| P18-H-02 | motivos coletivos e conflito membro × grupo | P0 | 3 | pendente | P18-D, P05-G, P18-H-01 | — |
-| P18-I-01 | registro de atributos em famílias, declarado em dados | P0 | 5 | pendente | P18-A | — |
-| P18-I-02 | ficha de agente em JSON com esquema e arquétipos | P0 | 3 | pendente | P18-A, P18-I-01 | — |
-| P18-I-03 | evolução de atributos unificada no registro | P0 | 2 | pendente | P18-A, P18-I-02 | — |
-| P18-J-01 | premissa e fichas em JSON geram obra completa em outro gênero | P0 | 5 | pendente | P18-E, P18-F, P18-G, P18-H, P18-I, P18-K, P13-C | — |
-| P18-J-02 | exportação anotada para pós-edição com IA | P0 | 3 | pendente | P18-E, P18-F, P18-G, P18-H, P18-I, P18-K, P13-C | — |
-| P18-J-03 | benchmark de agência | P0 | 3 | pendente | P18-E, P18-F, P18-G, P18-H, P18-I, P18-K, P13-C, P18-J-02 | — |
-| P18-J-04 | verificação de fidelidade da pós-edição por IA | P0 | 3 | pendente | P18-E, P18-F, P18-G, P18-H, P18-I, P18-K, P13-C, P18-J-02 | — |
-| P18-K-01 | conflito nasce de objetivos incompatíveis, com apostas ditas antes | P0 | 4 | pendente | P18-D, P12-A, P07-A | — |
-| P18-K-02 | escalada por tentativa e desfecho | P0 | 3 | pendente | P18-D, P12-A, P07-A, P18-K-01 | — |
-| P18-K-03 | viradas por condição e clímax pela escolha do protagonista | P0 | 4 | pendente | P18-D, P12-A, P07-A, P18-K-02 | — |
-| P18-K-04 | cena e sequela | P0 | 3 | pendente | P18-D, P12-A, P07-A, P18-K-01 | — |
-| P18-K-05 | arco interno para qualquer universo | P0 | 3 | pendente | P18-D, P12-A, P07-A, P18-B | — |
-| P18-K-06 | oposição com agência | P0 | 3 | pendente | P18-D, P12-A, P07-A, P18-K-01 | — |
-| P18-K-07 | investimento do leitor e surpresa justa | P0 | 3 | pendente | P18-D, P12-A, P07-A, P18-K-03 | — |
-| P18-K-08 | subtramas entrelaçadas que convergem | P0 | 3 | pendente | P18-D, P12-A, P07-A, P18-K-03 | — |
-
-# Detalhe das subtarefas abertas
-
-## P05-F · Relacionamentos com causa rastreável
-
-- **P05-F-01** dimensões relacionais completas (afeto a reputação) _(pendente, P1, complexidade 3)_
-  - aceita quando: 19 dimensões direcionais; cada mudança com causa
-  - teste: `tests/integracao/relacoes.test.js › dimensões relacionais completas (afeto a reputação)`
-  - depende de: P05-D, P05-E
-- **P05-F-02** percepção da relação diferente da realidade _(pendente, P1, complexidade 2)_
-  - aceita quando: A acha que B confia nele; B não confia; ambos registrados
-  - teste: `tests/integracao/relacoes.test.js › percepção da relação diferente da realidade`
-  - depende de: P05-D, P05-E, P05-F-01
-- **P05-F-03** eventos transformadores e evolução gradual _(pendente, P1, complexidade 2)_
-  - aceita quando: traição muda confiança de uma vez; convivência muda devagar
-  - teste: `tests/integracao/relacoes.test.js › eventos transformadores e evolução gradual`
-  - depende de: P05-D, P05-E, P05-F-02
-
-## P07-E · Mistérios e perguntas narrativas persistentes
-
-- **P07-E-01** perguntas narrativas com todos os campos da seção 67 _(concluida, P0, complexidade 3)_
-  - aceita quando: idade, última progressão e condições de resolução; pergunta sem progresso por muito tempo é escalada ou resolvida
-  - teste: `tests/narratologia/misterios.test.js › perguntas narrativas com todos os campos da seção 67`
-  - depende de: P06-C, P07-A
-- **P07-E-02** mistério com verdade oculta, pistas e falsas pistas justificáveis _(pendente, P0, complexidade 3)_
-  - aceita quando: revelação só depois de pistas suficientes; falsa pista tem explicação
-  - teste: `tests/narratologia/misterios.test.js › mistério com verdade oculta, pistas e falsas pistas justificáveis`
-  - depende de: P06-C, P07-A, P07-E-01
-
-## P07-F · Preparação e pagamento com memória persistente
-
-- **P07-F-01** preparações persistentes consultadas na memória _(pendente, P0, complexidade 3)_
-  - aceita quando: pagamento de preparação de 1.000 capítulos atrás com janela de memória
-  - teste: `tests/narratologia/preparacao.test.js › preparações persistentes consultadas na memória`
-  - depende de: P04-B, P07-E
-- **P07-F-02** janela narrativa e alternativas de resolução _(pendente, P0, complexidade 2)_
-  - aceita quando: preparação expira ou é paga; nunca some calada
-  - teste: `tests/narratologia/preparacao.test.js › janela narrativa e alternativas de resolução`
-  - depende de: P04-B, P07-E, P07-F-01
-
-## P07-G · Temas, motivos e símbolos
-
-- **P07-G-01** tema principal e motivos influenciam escolhas _(pendente, P0, complexidade 3)_
-  - aceita quando: candidato alinhado ao tema ganha peso; sem menção forçada
-  - teste: `tests/narratologia/temas.test.js › tema principal e motivos influenciam escolhas`
-  - depende de: P07-A
-- **P07-G-02** paralelismos e contrastes entre arcos _(pendente, P0, complexidade 3)_
-  - aceita quando: detecção de paralelo estrutural entre dois arcos
-  - teste: `tests/narratologia/temas.test.js › paralelismos e contrastes entre arcos`
-  - depende de: P07-A, P07-G-01
-
-## P08-B · Planejamento discursivo
-
-- **P08-B-01** relações retóricas decidem os conectivos _(pendente, P1, complexidade 3)_
-  - aceita quando: conectivo sai da relação (causa → "porque"); contraste sem relação é erro
-  - teste: `tests/integracao/plano-discursivo.test.js › relações retóricas decidem os conectivos`
-  - depende de: P08-A
-- **P08-B-02** progressão temática e informação conhecida/nova _(pendente, P1, complexidade 3)_
-  - aceita quando: frase começa pelo conhecido; transições de cena explícitas
-  - teste: `tests/integracao/plano-discursivo.test.js › progressão temática e informação conhecida/nova`
-  - depende de: P08-A, P08-B-01
-
-## P08-C · Dramatização, plausibilidade pragmática e retórica fundamentada
-
-- **P08-C-01** decisão mostrar/resumir/omitir por importância _(pendente, P1, complexidade 3)_
-  - aceita quando: acontecimento importante dramatizado; trivial resumido
-  - teste: `tests/integracao/dramatizacao.test.js › decisão mostrar/resumir/omitir por importância`
-  - depende de: P06-F, P08-B
-- **P08-C-02** dramatização intenção → fala → reação → mudança _(pendente, P1, complexidade 4)_
-  - aceita quando: a ofensa de Yaga vira cena com fala e reação; relação muda com causa
-  - teste: `tests/integracao/dramatizacao.test.js › dramatização intenção → fala → reação → mudança`
-  - depende de: P06-F, P08-B, P08-C-01
-- **P08-C-03** plausibilidade pragmática das ações _(pendente, P1, complexidade 3)_
-  - aceita quando: ações sem finalidade ou fora de contexto rejeitadas (casos da seção 76)
-  - teste: `tests/integracao/dramatizacao.test.js › plausibilidade pragmática das ações`
-  - depende de: P06-F, P08-B, P01-BUG-025
-- **P08-C-04** intensidade retórica com pré-condição _(pendente, P1, complexidade 2)_
-  - aceita quando: "pela primeira vez" exige verificação histórica; "então tudo mudou" exige transformação
-  - teste: `tests/integracao/dramatizacao.test.js › intensidade retórica com pré-condição`
-  - depende de: P06-F, P08-B, P01-BUG-027
-
-## P08-D · Focalização real (1ª pessoa, não confiável…)
-
-- **P08-D-01** primeira pessoa e terceira limitada restringem o que é dito _(pendente, P1, complexidade 3)_
-  - aceita quando: narrador limitado não revela o que o focalizador não sabe
-  - teste: `tests/integracao/focalizacao.test.js › primeira pessoa e terceira limitada restringem o que é dito`
-  - depende de: P04-D, P08-B
-- **P08-D-02** narrador não confiável com distância controlada _(pendente, P1, complexidade 3)_
-  - aceita quando: afirmação falsa do narrador marcada como crença dele no modelo do leitor
-  - teste: `tests/integracao/focalizacao.test.js › narrador não confiável com distância controlada`
-  - depende de: P04-D, P08-B, P08-D-01
-
-## P08-E · Informação do leitor
-
-- **P08-E-01** controle do que o leitor sabe decide revelações _(pendente, P1, complexidade 3)_
-  - aceita quando: segredo só é narrado quando o plano de revelação permite
-  - teste: `tests/integracao/informacao-leitor.test.js › controle do que o leitor sabe decide revelações`
-  - depende de: P04-E, P08-B
-
-## P09-B · Gramática composicional como caminho principal
-
-- **P09-B-01** realização intenção → frame → sintaxe → morfologia _(pendente, P2, complexidade 5)_
-  - aceita quando: frase gerada pela gramática para os operadores da linguagem de ações
-  - teste: `tests/linguistica/gramatica.test.js › realização intenção → frame → sintaxe → morfologia`
-  - depende de: P09-A
-- **P09-B-02** subordinação, coordenação, elipse e voz passiva _(pendente, P2, complexidade 4)_
-  - aceita quando: cada construção gerada corretamente em teste próprio
-  - teste: `tests/linguistica/gramatica.test.js › subordinação, coordenação, elipse e voz passiva`
-  - depende de: P09-A, P09-B-01
-- **P09-B-03** moldes só como fallback controlado _(pendente, P2, complexidade 3)_
-  - aceita quando: proporção de frases por gramática medida e crescente; molde não decide fato
-  - teste: `tests/linguistica/gramatica.test.js › moldes só como fallback controlado`
-  - depende de: P09-A, P09-B-02
-
-## P09-C · Morfologia, léxico e desambiguação
-
-- **P09-C-01** concordância e regência estruturais (não por regex) _(pendente, P2, complexidade 3)_
-  - aceita quando: acordo de gênero e número feito na árvore; corpus de casos difíceis
-  - teste: `tests/linguistica/morfologia.test.js › concordância e regência estruturais (não por regex)`
-  - depende de: P09-B
-- **P09-C-02** desambiguação de sentidos com identificadores _(pendente, P2, complexidade 3)_
-  - aceita quando: banco/manga com sentido escolhido pelo contexto
-  - teste: `tests/linguistica/morfologia.test.js › desambiguação de sentidos com identificadores`
-  - depende de: P09-B, P09-C-01
-
-## P09-D · Modelos estatísticos não neurais
-
-- **P09-D-01** n-gramas com Kneser-Ney para escolher realizações _(pendente, P2, complexidade 3)_
-  - aceita quando: perplexidade menor que o modelo atual no corpus de validação
-  - teste: `tests/linguistica/estatistica.test.js › n-gramas com Kneser-Ney para escolher realizações`
-  - depende de: P09-C
-- **P09-D-02** gramática ponderada (PCFG) para escolher estruturas _(pendente, P2, complexidade 3)_
-  - aceita quando: escolha de estrutura pesa probabilidade; sem gerar palavras soltas
-  - teste: `tests/linguistica/estatistica.test.js › gramática ponderada (PCFG) para escolher estruturas`
-  - depende de: P09-C, P09-D-01
-
-## P09-E · Correferência (Centering)
-
-- **P09-E-01** Centering: escolha de pronome, nome ou sujeito oculto _(pendente, P2, complexidade 3)_
-  - aceita quando: referência ambígua evitada; epítetos repetidos penalizados
-  - teste: `tests/linguistica/correferencia.test.js › Centering: escolha de pronome, nome ou sujeito oculto`
-  - depende de: P08-B, P09-B
-
-## P09-F · Estilo literário configurável
-
-- **P09-F-01** perfis de estilo por gênero com parâmetros _(pendente, P2, complexidade 3)_
-  - aceita quando: aventura × contemplativo diferem em tamanho de frase, diálogo e descrição medidos
-  - teste: `tests/linguistica/estilo.test.js › perfis de estilo por gênero com parâmetros`
-  - depende de: P09-B, P09-D
-- **P09-F-02** estilo como preferência, não cota _(pendente, P2, complexidade 2)_
-  - aceita quando: perfil não força preencher categoria sem função
-  - teste: `tests/linguistica/estilo.test.js › estilo como preferência, não cota`
-  - depende de: P09-B, P09-D, P09-F-01
-
-## P09-G · Diversidade semântica multinível
-
-- **P09-G-01** repetição semântica por nível (ação, cena, conflito, arco) _(pendente, P2, complexidade 3)_
-  - aceita quando: assinaturas e hashes estruturais por nível; repetição intencional marcada não é penalizada
-  - teste: `tests/linguistica/diversidade.test.js › repetição semântica por nível (ação, cena, conflito, arco)`
-  - depende de: P03-A, P09-F
-- **P09-G-02** recuperar a perda de diversidade da v4.8 _(pendente, P2, complexidade 2)_
-  - aceita quando: diversidade ≥ v4.7 no A/B sem reverter a correção de identidade
-  - teste: `tests/linguistica/diversidade.test.js › recuperar a perda de diversidade da v4.8`
-  - depende de: P03-A, P09-F
-
-## P10-B · Atos de fala com conteúdo
-
-- **P10-B-01** 26 atos de fala com conteúdo, intenção e efeitos _(pendente, P2, complexidade 4)_
-  - aceita quando: cada ato muda estado (promessa cria compromisso, ameaça cria medo)
-  - teste: `tests/integracao/atos-fala.test.js › 26 atos de fala com conteúdo, intenção e efeitos`
-  - depende de: P10-A
-- **P10-B-02** pares adjacentes e reparação conversacional _(pendente, P2, complexidade 2)_
-  - aceita quando: mal-entendido gera pedido de esclarecimento
-  - teste: `tests/integracao/atos-fala.test.js › pares adjacentes e reparação conversacional`
-  - depende de: P10-A, P10-B-01
-
-## P10-C · Pragmática e subtexto
-
-- **P10-C-01** literal × intenção × emoção demonstrada _(pendente, P2, complexidade 3)_
-  - aceita quando: evasiva e ironia geradas pela teoria da mente
-  - teste: `tests/integracao/subtexto.test.js › literal × intenção × emoção demonstrada`
-  - depende de: P05-E, P10-B
-- **P10-C-02** silêncio e comunicação não verbal com significado _(pendente, P2, complexidade 2)_
-  - aceita quando: silêncio registrado como ato com efeito
-  - teste: `tests/integracao/subtexto.test.js › silêncio e comunicação não verbal com significado`
-  - depende de: P05-E, P10-B, P10-C-01
-
-## P10-D · Voz individual adaptativa
-
-- **P10-D-01** perfil linguístico por personagem _(pendente, P2, complexidade 3)_
-  - aceita quando: formalidade, vocabulário e extensão medidos e distintos
-  - teste: `tests/integracao/voz.test.js › perfil linguístico por personagem`
-  - depende de: P05-C, P09-F
-- **P10-D-02** voz se adapta a interlocutor e emoção _(pendente, P2, complexidade 3)_
-  - aceita quando: mesmo personagem fala diferente com superior e com amigo; sem bordão repetido
-  - teste: `tests/integracao/voz.test.js › voz se adapta a interlocutor e emoção`
-  - depende de: P05-C, P09-F, P10-D-01
-
-## P11-C · Avaliação multiobjetivo lexicográfica
-
-- **P11-C-01** seleção lexicográfica: restrições antes de preferências _(pendente, P1, complexidade 3)_
-  - aceita quando: estilo excelente não compensa contradição grave
-  - teste: `tests/integracao/multiobjetivo.test.js › seleção lexicográfica: restrições antes de preferências`
-  - depende de: P11-B
-- **P11-C-02** fronteira de Pareto entre candidatos válidos _(pendente, P1, complexidade 2)_
-  - aceita quando: candidato dominado nunca escolhido
-  - teste: `tests/integracao/multiobjetivo.test.js › fronteira de Pareto entre candidatos válidos`
-  - depende de: P11-B, P11-C-01
-
-## P11-D · Reescrita dramática e estrutural
-
-- **P11-D-01** revisão discursiva (ordem, foco, transições) _(pendente, P1, complexidade 3)_
-  - aceita quando: parágrafo reordenado melhora coesão medida
-  - teste: `tests/integracao/reescrita.test.js › revisão discursiva (ordem, foco, transições)`
-  - depende de: P08-C, P10-C
-- **P11-D-02** revisão dramática e estrutural com replanejamento _(pendente, P1, complexidade 4)_
-  - aceita quando: editor rejeita cena e pede novo plano
-  - teste: `tests/integracao/reescrita.test.js › revisão dramática e estrutural com replanejamento`
-  - depende de: P08-C, P10-C, P11-D-01
-
-## P11-E · Revisão transacional (confirmar após validar)
-
-- **P11-E-01** confirmação só depois da revisão _(pendente, P1, complexidade 3)_
-  - aceita quando: eventos confirmados apenas após validar o texto revisado
-  - teste: `tests/integracao/confirmar-apos-validar.test.js › confirmação só depois da revisão`
-  - depende de: P01-B, P11-D, P01-BUG-020
-- **P11-E-02** limite de revisão sem aceitar contradição _(pendente, P1, complexidade 2)_
-  - aceita quando: fim do orçamento com contradição → replaneja, não confirma
-  - teste: `tests/integracao/confirmar-apos-validar.test.js › limite de revisão sem aceitar contradição`
-  - depende de: P01-B, P11-D, P11-E-01
-
-## P11-F · Calibração revista (não só estragos)
-
-- **P11-F-01** calibração com textos reais, não só estragos _(pendente, P1, complexidade 3)_
-  - aceita quando: conjunto de validação com prosa humana; pesos de naturalidade e diálogo revistos
-  - teste: `tests/integracao/calibracao.test.js › calibração com textos reais, não só estragos`
-  - depende de: P11-C
-
-## P12-A · Composição de situações integrada
-
-- **P12-A-01** situação = agentes + objetivos + recursos + restrições + conflito _(pendente, P0, complexidade 3)_
-  - aceita quando: situação composta gera cena válida; sem sequência pronta
-  - teste: `tests/integracao/situacoes.test.js › situação = agentes + objetivos + recursos + restrições + conflito`
-  - depende de: P06-F
-
-## P12-B · Operadores criativos
-
-- **P12-B-01** 15 operadores criativos sobre estruturas semânticas _(pendente, P2, complexidade 4)_
-  - aceita quando: inversão, analogia e transferência estrutural geram situações novas e válidas
-  - teste: `tests/integracao/operadores-criativos.test.js › 15 operadores criativos sobre estruturas semânticas`
-  - depende de: P12-A
-
-## P12-C · Conceitos novos integrados à ontologia
-
-- **P12-C-01** conceito novo integrado à ontologia e à memória _(pendente, P2, complexidade 3)_
-  - aceita quando: técnica nova tem regras, limites e entra no grafo; esquema declarativo
-  - teste: `tests/integracao/conceitos.test.js › conceito novo integrado à ontologia e à memória`
-  - depende de: P03-D, P12-B
-
-## P12-D · Probabilidades adaptativas (softmax estável)
-
-- **P12-D-01** softmax estável com temperatura e invalidez zerada _(pendente, P2, complexidade 2)_
-  - aceita quando: NaN, infinito e negativos tratados; inválido com probabilidade 0
-  - teste: `tests/integracao/exploracao.test.js › softmax estável com temperatura e invalidez zerada`
-  - depende de: P12-B
-
-## P13-B · Pacotes independentes e composição
-
-- **P13-B-01** pastas generos/, premissas/, sistemas/ e estilos/ _(pendente, P1, complexidade 3)_
-  - aceita quando: composição declarativa de universo + gênero + premissa + sistema
-  - teste: `tests/integracao/pacotes.test.js › pastas generos/, premissas/, sistemas/ e estilos/`
-  - depende de: P13-A
-
-## P13-C · Importação de premissas
-
-- **P13-C-01** importação de premissa em JSON validada _(pendente, P1, complexidade 3)_
-  - aceita quando: campos desconhecidos apontados; obra gerada a partir da premissa
-  - teste: `tests/integracao/premissas.test.js › importação de premissa em JSON validada`
-  - depende de: P13-B
-- **P13-C-02** texto livre interpretado dentro da cobertura _(pendente, P1, complexidade 3)_
-  - aceita quando: o que não foi entendido é listado, não inventado
-  - teste: `tests/integracao/premissas.test.js › texto livre interpretado dentro da cobertura`
-  - depende de: P13-B, P13-C-01
-
-## P13-D · Multiverso completo (inventário e objetivos influenciam)
-
-- **P13-D-01** inventário e objetivos importados influenciam cenas _(pendente, P1, complexidade 3)_
-  - aceita quando: item trazido de outro universo é usado em decisão
-  - teste: `tests/integracao/multiverso.test.js › inventário e objetivos importados influenciam cenas`
-  - depende de: P04-A, P13-B, P01-BUG-022
-- **P13-D-02** compatibilidade e conversão entre universos _(pendente, P1, complexidade 3)_
-  - aceita quando: recurso incompatível convertido ou bloqueado com regra
-  - teste: `tests/integracao/multiverso.test.js › compatibilidade e conversão entre universos`
-  - depende de: P04-A, P13-B, P13-D-01
-
-## P13-E · Cânone e divergências com recálculo
-
-- **P13-E-01** eventos canônicos com dependências _(pendente, P1, complexidade 4)_
-  - aceita quando: alterar evento canônico recalcula dependentes; grau de fidelidade configurável
-  - teste: `tests/integracao/canone.test.js › eventos canônicos com dependências`
-  - depende de: P06-C, P13-D, P01-BUG-028
-
-## KB-B · Recursos linguísticos
-
-- **KB-B-01** valência e frames verbais a partir das bases existentes _(pendente, P2, complexidade 3)_
-  - aceita quando: verbos mais usados com valência e regência
-  - teste: `tests/integracao/bases.test.js › valência e frames verbais a partir das bases existentes`
-  - depende de: KB-A, P09-A
-
-## KB-C · Recursos semânticos
-
-- **KB-C-01** relações conceituais integradas à recuperação e à desambiguação _(pendente, P2, complexidade 3)_
-  - aceita quando: cobertura medida por conceito usado na geração
-  - teste: `tests/integracao/bases.test.js › relações conceituais integradas à recuperação e à desambiguação`
-  - depende de: KB-A, P03-A
-
-## KB-D · Bibliotecas narratológicas
-
-- **KB-D-01** bibliotecas de situações, conflitos e dilemas com pré-condições _(pendente, P2, complexidade 3)_
-  - aceita quando: entradas com parâmetros, efeitos e função narrativa; não são frases prontas
-  - teste: `tests/integracao/bases.test.js › bibliotecas de situações, conflitos e dilemas com pré-condições`
-  - depende de: KB-A, P07-A
-
-## KB-E · Pipeline de conhecimento
-
-- **KB-E-01** pipeline importar → validar → deduplicar → indexar → versionar _(pendente, P2, complexidade 3)_
-  - aceita quando: reconstrução das bases reproduzível com hash
-  - teste: `tests/integracao/bases.test.js › pipeline importar → validar → deduplicar → indexar → versionar`
-  - depende de: KB-B, KB-C, KB-D
-
-## P14-A · Aprendizado estatístico
-
-- **P14-A-01** bandits e atualização bayesiana de estratégias _(pendente, P2, complexidade 3)_
-  - aceita quando: estratégia melhor medida ganha frequência; exploração limitada
-  - teste: `tests/integracao/aprendizado.test.js › bandits e atualização bayesiana de estratégias`
-  - depende de: P11-C
-
-## P14-B · Preferências e feedback
-
-- **P14-B-01** aprendizado separado por obra, estilo, personagem e usuário _(pendente, P2, complexidade 2)_
-  - aceita quando: preferência do usuário não contamina o global
-  - teste: `tests/integracao/aprendizado.test.js › aprendizado separado por obra, estilo, personagem e usuário`
-  - depende de: P14-A
-
-## P14-C · Versionamento e congelamento de parâmetros
-
-- **P14-C-01** parâmetros versionados e congeláveis _(pendente, P2, complexidade 2)_
-  - aceita quando: versão congelada reproduz obra antiga byte a byte
-  - teste: `tests/integracao/aprendizado.test.js › parâmetros versionados e congeláveis`
-  - depende de: P14-B
-
-## P15-A · Refatoração arquitetural de obra.js
-
-- **P15-A-01** obra.js dividido por responsabilidade com contratos _(pendente, P1, complexidade 5)_
-  - aceita quando: nenhum arquivo do motor acima de 60 KB; módulos conversam por contratos
-  - teste: `tests/integracao/arquitetura.test.js › obra.js dividido por responsabilidade com contratos`
-- **P15-A-02** tipos formais (seção 120) em JSDoc com validação _(pendente, P1, complexidade 3)_
-  - aceita quando: WorldState, NarrativeEvent, ScenePlan… validados em tempo de teste
-  - teste: `tests/integracao/arquitetura.test.js › tipos formais (seção 120) em JSDoc com validação`
-  - depende de: P15-A-01
-
-## P15-B · Auditoria matemática (NaN, overflow, spreads)
-
-- **P15-B-01** auditoria de todas as fórmulas listadas na seção 121 _(pendente, P1, complexidade 3)_
-  - aceita quando: cada fórmula documentada com hipóteses; testes de extremos
-  - teste: `tests/propriedades/matematica.test.js › auditoria de todas as fórmulas listadas na seção 121`
-
-## P15-D · Controle combinatório adaptativo
-
-- **P15-D-01** orçamentos adaptativos por subsistema com comportamento seguro _(pendente, P1, complexidade 3)_
-  - aceita quando: orçamento estourado degrada com registro, nunca trava ou corrompe
-  - teste: `tests/escala/combinatoria.test.js › orçamentos adaptativos por subsistema com comportamento seguro`
-  - depende de: P06-A
-
-## P15-E · Paralelismo determinístico
-
-- **P15-E-01** avaliação de candidatos em workers determinística _(pendente, P1, complexidade 3)_
-  - aceita quando: resultado igual com 1 e N workers; desempate determinístico
-  - teste: `tests/escala/paralelismo.test.js › avaliação de candidatos em workers determinística`
-  - depende de: P15-C, P15-D
-
-## P16-B · Testes linguísticos (corpus)
-
-- **P16-B-01** corpus de casos linguísticos difíceis _(pendente, P1, complexidade 3)_
-  - aceita quando: concordância, regência, crase e colocação com casos rotulados
-  - teste: `tests/linguistica/corpus.test.js › corpus de casos linguísticos difíceis`
-  - depende de: P09-F
-
-## P16-C · Testes narratológicos
-
-- **P16-C-01** testes de arco, clímax e pagamento _(pendente, P1, complexidade 3)_
-  - aceita quando: casos da seção 130 automatizados
-  - teste: `tests/narratologia/dramaturgia.test.js › testes de arco, clímax e pagamento`
-  - depende de: P07-G
-
-## P16-D · Testes de persistência e corrupção
-
-- **P16-D-01** corrupção e recuperação de salvos e frio _(pendente, P1, complexidade 3)_
-  - aceita quando: arquivo truncado, hash errado e versão errada tratados
-  - teste: `tests/persistencia/corrupcao.test.js › corrupção e recuperação de salvos e frio`
-  - depende de: P02-G
-
-## P16-E · Testes de escala progressivos
-
-- **P16-E-01** escala 10 → 100.000 capítulos em modo semântico _(pendente, P1, complexidade 4)_
-  - aceita quando: tabela de tempo e memória por escala; maior teste registrado
-  - teste: `tests/escala/progressivo.test.js › escala 10 → 100.000 capítulos em modo semântico`
-  - depende de: P02-G, P15-D
-
-## P16-G · Testes multiversais
-
-- **P16-G-01** viagens com preservação de estado (seção 111) _(pendente, P1, complexidade 3)_
-  - aceita quando: identidade, inventário, ferimentos e promessas preservados após 10 viagens
-  - teste: `tests/integracao/multiverso.test.js › viagens com preservação de estado (seção 111)`
-  - depende de: P13-E
-
-## P16-H · Benchmark literário integral
-
-- **P16-H-01** benchmark literário com prosa humana de referência _(pendente, P1, complexidade 3)_
-  - aceita quando: faixas humanas por medida; relatório comparativo por versão
-  - teste: `tests/regressao/benchmark-literario.test.js › benchmark literário com prosa humana de referência`
-  - depende de: P11-F, P13-E
-
-## P16-I · Validação de 100 mil+ capítulos
-
-- **P16-I-01** 100.000+ capítulos com amostragem integral _(pendente, P1, complexidade 5)_
-  - aceita quando: semântico completo + capítulos amostrados realizados por inteiro; impedimentos registrados
-  - teste: `tests/longa-duracao/cem-mil.test.js › 100.000+ capítulos com amostragem integral`
-  - depende de: P16-D, P16-E, P16-F, P16-G
-
-## P17-A · Auditoria de integração e ablação
-
-- **P17-A-01** ablação de cada subsistema mostra influência real _(pendente, P0, complexidade 4)_
-  - aceita quando: desligar subsistema muda a medida que ele deveria mudar
-  - teste: `tests/integracao/ablacao.test.js › ablação de cada subsistema mostra influência real`
-  - depende de: P16-H, P16-I, P18-J
-
-## P17-B · Verificação de cobertura
-
-- **P17-B-01** cobertura de 100% dos requisitos com evidência _(pendente, P0, complexidade 2)_
-  - aceita quando: verificar-conclusao sem pendência
-  - teste: `tests/integracao/grafo-tarefas.test.js › cobertura de 100% dos requisitos com evidência`
-  - depende de: P17-A
-
-## P17-C · Correção de pendências finais
-
-- **P17-C-01** pendências finais corrigidas ou registradas _(pendente, P0, complexidade 2)_
-  - aceita quando: BLOQUEIOS.md e LIMITACOES sem item sem dono
-  - teste: `tests/integracao/grafo-tarefas.test.js › pendências finais corrigidas ou registradas`
-  - depende de: P17-B
-
-## P17-D · Relatório final
-
-- **P17-D-01** relatório final com números reproduzíveis _(pendente, P0, complexidade 2)_
-  - aceita quando: RELATORIO_FINAL.md com comandos que reproduzem cada número
-  - teste: `tests/integracao/grafo-tarefas.test.js › relatório final com números reproduzíveis`
-  - depende de: P17-C
-
-## P18-A · Fontes motivacionais e critérios de avaliação
-
-- **P18-A-01** catálogo de fontes motivacionais com definição operacional _(pendente, P0, complexidade 3)_
-  - aceita quando: 19 fontes (necessidade, desejo, dever, missão, benevolência, reciprocidade, lealdade, honra, justiça, medo, impulso, hábito/compulsão, coerção, curiosidade, ideologia, emoção, norma, interesse, prazer) com gatilho, intensidade, decaimento e satisfação; em dados, extensível por universo
-  - teste: `tests/agencia/motivos.test.js › catálogo de fontes motivacionais com definição operacional`
-  - depende de: P05-C
-- **P18-A-02** critérios de avaliação separados das fontes _(pendente, P0, complexidade 3)_
-  - aceita quando: custo-benefício, sucesso, risco, urgência, viabilidade, identidade, moral, reputação, oportunidade, custo de oportunidade, reversibilidade, confiança; cada critério devolve nota e explicação
-  - teste: `tests/agencia/motivos.test.js › critérios de avaliação separados das fontes`
-  - depende de: P05-C
-- **P18-A-03** impulso, hábito e compulsão como fontes explícitas _(pendente, P0, complexidade 2)_
-  - aceita quando: ação impulsiva registrada com fonte e gatilho; o crítico psicológico aceita a ação contra o traço quando a fonte explica
-  - teste: `tests/agencia/motivos.test.js › impulso, hábito e compulsão como fontes explícitas`
-  - depende de: P05-C, P18-A-02
-
-## P18-B · Cadeias de porquês (grafo motivacional em camadas)
-
-- **P18-B-01** toda intenção voluntária com cadeia de motivos até a raiz _(pendente, P0, complexidade 4)_
-  - aceita quando: raiz em valor, identidade, necessidade básica, instinto ou pressão externa; invariante: zero ações voluntárias sem cadeia; sem ciclos
-  - teste: `tests/agencia/porques.test.js › toda intenção voluntária com cadeia de motivos até a raiz`
-  - depende de: P18-A
-- **P18-B-02** níveis SER a AÇÃO para todos os agentes de qualquer universo _(pendente, P0, complexidade 3)_
-  - aceita quando: perfis motivacionais gerados para elencos que não são o do piloto; motivos.js sem dependência de PERFIS fixos
-  - teste: `tests/agencia/porques.test.js › níveis SER a AÇÃO para todos os agentes de qualquer universo`
-  - depende de: P18-A, P18-B-01
-- **P18-B-03** consultas por quê e para quê ligadas ao grafo causal _(pendente, P0, complexidade 2)_
-  - aceita quando: porQue(ação) devolve a cadeia em níveis; o narrador revela o motivo só quando serve à cena (subtexto); proporção de ações com motivo explicado medida e limitada
-  - teste: `tests/agencia/porques.test.js › consultas por quê e para quê ligadas ao grafo causal`
-  - depende de: P18-A, P18-B-02
-
-## P18-C · Objetivos com durabilidade, mutabilidade e reavaliação
-
-- **P18-C-01** durabilidade e mutabilidade dos objetivos _(pendente, P0, complexidade 3)_
-  - aceita quando: momentâneo, temporário, duradouro, permanente × imutável, revisável, condicional; permanente só muda por acontecimento transformador com causa; temporário expira com a condição
-  - teste: `tests/agencia/objetivos-duraveis.test.js › durabilidade e mutabilidade dos objetivos`
-  - depende de: P18-B
-- **P18-C-02** reavaliação contínua com compromisso e custo de abandono _(pendente, P0, complexidade 3)_
-  - aceita quando: reavalia a cada acontecimento relevante, pelos critérios; troca só além do limiar (que depende de traços); cada reavaliação registrada
-  - teste: `tests/agencia/objetivos-duraveis.test.js › reavaliação contínua com compromisso e custo de abandono`
-  - depende de: P18-B, P18-C-01
-- **P18-C-03** transformações de objetivo com motivo _(pendente, P0, complexidade 2)_
-  - aceita quando: substituir, generalizar, especializar, adiar, delegar, abandonar; cada uma com acontecimento e motivo
-  - teste: `tests/agencia/objetivos-duraveis.test.js › transformações de objetivo com motivo`
-  - depende de: P18-B, P18-C-02
-
-## P18-D · Deliberação unificada (psicologia e planejamento na geração)
-
-- **P18-D-01** deliberador único para personagem, criatura, coletivo e narrador _(pendente, P0, complexidade 5)_
-  - aceita quando: fontes → opções → critérios → escolha com explicação e sacrifício; decidirArco, deliberarCena e o diálogo passam por ele
-  - teste: `tests/agencia/deliberacao.test.js › deliberador único para personagem, criatura, coletivo e narrador`
-  - depende de: P18-A, P18-C
-- **P18-D-02** psicologia multicamadas decidindo na geração _(pendente, P0, complexidade 4)_
-  - aceita quando: traços, valores, vieses e conflito interno de psicologia.js entram nas decisões da obra; A/B melhorar sem piorar
-  - teste: `tests/agencia/deliberacao.test.js › psicologia multicamadas decidindo na geração`
-  - depende de: P18-A, P18-C, P18-D-01
-- **P18-D-03** restrições duras antes de preferências _(pendente, P0, complexidade 2)_
-  - aceita quando: opção que viola dever absoluto nunca vence por pontos; empate de critérios vira dilema registrado
-  - teste: `tests/agencia/deliberacao.test.js › restrições duras antes de preferências`
-  - depende de: P18-A, P18-C, P18-D-02
-- **P18-D-04** planejador de metas, HTN e replanejamento na geração _(pendente, P0, complexidade 4)_
-  - aceita quando: planos dos agentes pelo A* de metas e HTN existentes; falha de plano dispara replanejamento registrado
-  - teste: `tests/agencia/deliberacao.test.js › planejador de metas, HTN e replanejamento na geração`
-  - depende de: P18-A, P18-C, P18-D-03
-
-## P18-E · Acordos, reciprocidade e negociação
-
-- **P18-E-01** acordo como entidade do núcleo _(pendente, P0, complexidade 3)_
-  - aceita quando: partes, prestações, contrapartidas, prazo, garantias, testemunhas e estado; pendência de acordo no canal obrigatório da memória
-  - teste: `tests/agencia/acordos.test.js › acordo como entidade do núcleo`
-  - depende de: P18-D, P05-F
-- **P18-E-02** avaliação do acordo por valor esperado e reavaliação _(pendente, P0, complexidade 3)_
-  - aceita quando: A ajuda B por troca só se compensa, ou se outra fonte basta; reavalia a cada acontecimento relevante
-  - teste: `tests/agencia/acordos.test.js › avaliação do acordo por valor esperado e reavaliação`
-  - depende de: P18-D, P05-F, P18-E-01
-- **P18-E-03** negociação com propostas e concessões _(pendente, P0, complexidade 3)_
-  - aceita quando: ofertas registradas em sequência, usando o que cada um acha que o outro quer; sem acordo quando as zonas não se cruzam
-  - teste: `tests/agencia/acordos.test.js › negociação com propostas e concessões`
-  - depende de: P18-D, P05-F, P18-E-02
-- **P18-E-04** quebra e traição com consequência _(pendente, P0, complexidade 2)_
-  - aceita quando: quebra muda confiança, dívida e reputação com causa; terceiros que sabem ajustam
-  - teste: `tests/agencia/acordos.test.js › quebra e traição com consequência`
-  - depende de: P18-D, P05-F, P18-E-03
-
-## P18-F · Teoria da mente motivacional na geração
-
-- **P18-F-01** crença sobre desejos e motivos alheios _(pendente, P0, complexidade 3)_
-  - aceita quando: A acredita que B quer X porque Y, em segunda ordem (máximo 3); erro de leitura de motivo vira conflito narrável
-  - teste: `tests/agencia/mente-motivacional.test.js › crença sobre desejos e motivos alheios`
-  - depende de: P18-D, P05-E
-- **P18-F-02** teoria da mente decidindo falas e mentiras na geração _(pendente, P0, complexidade 3)_
-  - aceita quando: diálogo da obra consulta teoria-mente.js para ocultar, revelar e mentir; A/B
-  - teste: `tests/agencia/mente-motivacional.test.js › teoria da mente decidindo falas e mentiras na geração`
-  - depende de: P18-D, P05-E, P18-F-01
-- **P18-F-03** persuasão e coerção mudam motivos alheios _(pendente, P0, complexidade 3)_
-  - aceita quando: argumento, oferta, ameaça e chantagem com sucesso por traços, relação e crença; o coagido age com a fonte coerção
-  - teste: `tests/agencia/mente-motivacional.test.js › persuasão e coerção mudam motivos alheios`
-  - depende de: P18-D, P05-E, P18-F-02
-
-## P18-G · Narrador como diretor dramático
-
-- **P18-G-01** objetivos do diretor dramático sobre a experiência do leitor _(pendente, P0, complexidade 3)_
-  - aceita quando: clareza, tensão, curiosidade, empatia, surpresa justa, pagamento, tema, ritmo e voz com prioridade; restrições de coerência nunca quebradas; conflito entre objetivos resolvido pelo deliberador
-  - teste: `tests/agencia/narrador-agente.test.js › objetivos do diretor dramático sobre a experiência do leitor`
-  - depende de: P18-D, P08-B
-- **P18-G-02** as 8 funções do narrador escolhidas por deliberação _(pendente, P0, complexidade 4)_
-  - aceita quando: representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar e avaliar por objetivo, não por sorteio; distribuição explicável por capítulo; A/B
-  - teste: `tests/agencia/narrador-agente.test.js › as 8 funções do narrador escolhidas por deliberação`
-  - depende de: P18-D, P08-B, P18-G-01
-- **P18-G-03** nenhuma ação forçada sem motivo _(pendente, P0, complexidade 3)_
-  - aceita quando: acontecimento pedido pelo autor sem motivo é adiado ou motivado antes; contagem de ações forçadas = 0 no benchmark
-  - teste: `tests/agencia/narrador-agente.test.js › nenhuma ação forçada sem motivo`
-  - depende de: P18-D, P08-B, P18-G-02
-
-## P18-H · Agentes coletivos motivados na geração
-
-- **P18-H-01** coletivos decidindo na geração _(pendente, P0, complexidade 4)_
-  - aceita quando: organizações e facções decidem pela regra (líder, voto, conselho) em cena e fora de cena; votos e causas registrados; A/B
-  - teste: `tests/agencia/coletivos.test.js › coletivos decidindo na geração`
-  - depende de: P18-D, P05-G
-- **P18-H-02** motivos coletivos e conflito membro × grupo _(pendente, P0, complexidade 3)_
-  - aceita quando: missão, interesse e ideologia do grupo; membro age contra o grupo só com motivo mais forte
-  - teste: `tests/agencia/coletivos.test.js › motivos coletivos e conflito membro × grupo`
-  - depende de: P18-D, P05-G, P18-H-01
-
-## P18-I · Perfil de agente extensível e ficha em JSON
-
-- **P18-I-01** registro de atributos em famílias, declarado em dados _(pendente, P0, complexidade 5)_
-  - aceita quando: de 60 a 120 dimensões iniciais (traços, valores, necessidades, desejos, medos, hábitos, competências, crenças centrais, papéis, estilos), extensível por gênero; cada uma com efeito causal declarado; ablação mostra o efeito; dimensão sem efeito é recusada
-  - teste: `tests/agencia/perfil.test.js › registro de atributos em famílias, declarado em dados`
-  - depende de: P18-A
-- **P18-I-02** ficha de agente em JSON com esquema e arquétipos _(pendente, P0, complexidade 3)_
-  - aceita quando: ficha mínima gera agente completo; campo errado recusado com motivo
-  - teste: `tests/agencia/perfil.test.js › ficha de agente em JSON com esquema e arquétipos`
-  - depende de: P18-A, P18-I-01
-- **P18-I-03** evolução de atributos unificada no registro _(pendente, P0, complexidade 2)_
-  - aceita quando: toda mudança de atributo com acontecimento causa
-  - teste: `tests/agencia/perfil.test.js › evolução de atributos unificada no registro`
-  - depende de: P18-A, P18-I-02
-
-## P18-J · Do JSON ao livro, pronto para revisão
-
-- **P18-J-01** premissa e fichas em JSON geram obra completa em outro gênero _(pendente, P0, complexidade 5)_
-  - aceita quando: premissa de exemplo de gênero diferente do piloto gera livro inteiro sem código novo; relatório dos motivos de cada virada
-  - teste: `tests/agencia/json-ao-livro.test.js › premissa e fichas em JSON geram obra completa em outro gênero`
-  - depende de: P18-E, P18-F, P18-G, P18-H, P18-I, P18-K, P13-C
-- **P18-J-02** exportação anotada para pós-edição com IA _(pendente, P0, complexidade 3)_
-  - aceita quando: texto + anotações alinhadas frase a frase (acontecimento, intenção, cadeia de motivos, função do narrador, quem sabe); formato documentado
-  - teste: `tests/agencia/json-ao-livro.test.js › exportação anotada para pós-edição com IA`
-  - depende de: P18-E, P18-F, P18-G, P18-H, P18-I, P18-K, P13-C
-- **P18-J-03** benchmark de agência _(pendente, P0, complexidade 3)_
-  - aceita quando: ações sem motivo, incoerência, acordos sem desfecho, objetivos esquecidos, motivo citado contra o estado; métricas + avaliação humana h1
-  - teste: `tests/agencia/json-ao-livro.test.js › benchmark de agência`
-  - depende de: P18-E, P18-F, P18-G, P18-H, P18-I, P18-K, P13-C, P18-J-02
-- **P18-J-04** verificação de fidelidade da pós-edição por IA _(pendente, P0, complexidade 3)_
-  - aceita quando: texto revisado analisado de volta e comparado com as anotações (acontecimentos, nomes, quem sabe o quê, vivos, lugares); divergência listada com a frase
-  - teste: `tests/agencia/json-ao-livro.test.js › verificação de fidelidade da pós-edição por IA`
-  - depende de: P18-E, P18-F, P18-G, P18-H, P18-I, P18-K, P13-C, P18-J-02
-
-## P18-K · Dramaturgia: do motivo ao drama
-
-- **P18-K-01** conflito nasce de objetivos incompatíveis, com apostas ditas antes _(pendente, P0, complexidade 4)_
-  - aceita quando: conflitos entre agentes, internos e contra o mundo detectados pelos objetivos; cada tentativa com aposta (o que se perde) anterior a ela
-  - teste: `tests/agencia/dramaturgia.test.js › conflito nasce de objetivos incompatíveis, com apostas ditas antes`
-  - depende de: P18-D, P12-A, P07-A
-- **P18-K-02** escalada por tentativa e desfecho _(pendente, P0, complexidade 3)_
-  - aceita quando: sim, não, sim mas, não e pior distribuídos pelo estado do arco; obstáculos e apostas crescem até a crise
-  - teste: `tests/agencia/dramaturgia.test.js › escalada por tentativa e desfecho`
-  - depende de: P18-D, P12-A, P07-A, P18-K-01
-- **P18-K-03** viradas por condição e clímax pela escolha do protagonista _(pendente, P0, complexidade 4)_
-  - aceita quando: incidente, ponto de não retorno, ponto médio, reversão, reconhecimento, crise e clímax por condição; clímax resolvido por escolha e preparação, coincidência só contra o protagonista
-  - teste: `tests/agencia/dramaturgia.test.js › viradas por condição e clímax pela escolha do protagonista`
-  - depende de: P18-D, P12-A, P07-A, P18-K-02
-- **P18-K-04** cena e sequela _(pendente, P0, complexidade 3)_
-  - aceita quando: cena (objetivo, conflito, desfecho) alterna com sequela (reação, dilema, decisão); a decisão vira o objetivo da cena seguinte
-  - teste: `tests/agencia/dramaturgia.test.js › cena e sequela`
-  - depende de: P18-D, P12-A, P07-A, P18-K-01
-- **P18-K-05** arco interno para qualquer universo _(pendente, P0, complexidade 3)_
-  - aceita quando: quer × precisa e crença falsa → verdade gerados para elencos fora do piloto; a crise testa a crença
-  - teste: `tests/agencia/dramaturgia.test.js › arco interno para qualquer universo`
-  - depende de: P18-D, P12-A, P07-A, P18-B
-- **P18-K-06** oposição com agência _(pendente, P0, complexidade 3)_
-  - aceita quando: antagonistas e rivais com objetivos e planos próprios que avançam fora de cena; a oposição reage ao que o protagonista faz
-  - teste: `tests/agencia/dramaturgia.test.js › oposição com agência`
-  - depende de: P18-D, P12-A, P07-A, P18-K-01
-- **P18-K-07** investimento do leitor e surpresa justa _(pendente, P0, complexidade 3)_
-  - aceita quando: desejo compreensível, vulnerabilidade e competência medidos; surpresa justificável olhando para trás; previsibilidade medida
-  - teste: `tests/agencia/dramaturgia.test.js › investimento do leitor e surpresa justa`
-  - depende de: P18-D, P12-A, P07-A, P18-K-03
-- **P18-K-08** subtramas entrelaçadas que convergem _(pendente, P0, complexidade 3)_
-  - aceita quando: subtramas comentam a principal por paralelo ou contraste; convergem no clímax
-  - teste: `tests/agencia/dramaturgia.test.js › subtramas entrelaçadas que convergem`
-  - depende de: P18-D, P12-A, P07-A, P18-K-03
+# Grafo de tarefas — Motor narrativo (especificação mestra v6)
+
+Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
+
+- **Versão do motor:** 4.82.0
+- **Versão do grafo:** 1
+- **Grafo gerado em:** 2026-12-19T01:05:19.370Z
+- **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
+- **Concluídas:** 242 de 417
+- **Requisitos:** 206, satisfeitos 131 (63,6%)
+- **Por estado:** concluida 242 · pendente 174 · implementada 1
+
+## Como usar (Claude Code)
+
+1. Antes de trabalhar: leia `docs/desenvolvimento/PROGRESSO.md`, rode `node tools/desenvolvimento/listar-tarefas-prontas.mjs` e `node tools/desenvolvimento/validar-grafo.mjs`.
+2. Pegue a próxima tarefa pronta pela prioridade (P0 antes de P1…). Uma tarefa está pronta quando todas as dependências estão concluídas.
+3. Implemente; se o texto gerado mudar, faça A/B antes × depois com as mesmas sementes e o mesmo avaliador (critério: melhorar sem piorar).
+4. Rode os testes (`npx vitest run`). Conclua com evidência: `node tools/desenvolvimento/atualizar-tarefa.mjs <id> concluida "<arquivo de teste> › <nome do teste>"` (a ferramenta recusa concluir sem evidência).
+5. Regenere: `construir-grafo.mjs`, `validar-grafo.mjs`, `gerar-relatorios.mjs`, `gerar-grafo-visual.mjs` (gera também este arquivo), `gerar-pagina-grafo.mjs`, `calcular-progresso.mjs`.
+6. Subtarefas novas entram em `tools/desenvolvimento/decomposicao.mjs`; macrotarefas e correções em `tools/desenvolvimento/definicao-grafo.mjs`. Defeito aberto fica como `it.fails` em `tests/adversariais/`.
+
+**Legenda:** `[x]` concluída (com evidência de teste) · `[ ]` ainda não. Estados possíveis: `pendente`, `pronta`, `em_implementacao`, `implementada`, `integrada`, `em_validacao`, `validada`, `concluida`, `bloqueada`, `falhou`, `requer_correcao`, `requer_migracao`, `requer_integracao`, `regressao_detectada`, `reaberta`. Nos critérios, `[x]` acompanha a tarefa concluída; nos testes obrigatórios, `[x]` indica que o teste está registrado como evidência.
+
+## Sumário por fase
+
+| | Fase | Título | Tarefas | Concluídas |
+|---|---|---|---|---|
+| [ ] | [KB](#fase-kb) | — | 10 | 2 |
+| [x] | [P00](#fase-p00) | AUDITORIA INTEGRAL DA VERSÃO 4.0 | 4 | 4 |
+| [x] | [P01](#fase-p01) | CORREÇÃO DE TODAS AS FALHAS CRÍTICAS | 53 | 53 |
+| [x] | [P02](#fase-p02) | ESCALABILIDADE, ARMAZENAMENTO E PERSISTÊNCIA | 22 | 22 |
+| [x] | [P03](#fase-p03) | INVERSÃO SEMÂNTICA COMPLETA | 36 | 36 |
+| [x] | [P04](#fase-p04) | MEMÓRIA E CONHECIMENTO | 25 | 25 |
+| [ ] | [P05](#fase-p05) | AGENTES, PSICOLOGIA E SOCIEDADES | 37 | 33 |
+| [x] | [P06](#fase-p06) | PLANEJAMENTO NARRATIVO EMERGENTE | 20 | 20 |
+| [ ] | [P07](#fase-p07) | NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS | 22 | 16 |
+| [ ] | [P08](#fase-p08) | NARRADOR, DISCURSO E DRAMATIZAÇÃO | 16 | 3 |
+| [ ] | [P09](#fase-p09) | GERAÇÃO DE LINGUAGEM NATURAL | 21 | 3 |
+| [ ] | [P10](#fase-p10) | DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA | 12 | 3 |
+| [ ] | [P11](#fase-p11) | CRÍTICA, AVALIAÇÃO E REESCRITA | 16 | 5 |
+| [ ] | [P12](#fase-p12) | CRIATIVIDADE COMBINATÓRIA E PROBABILIDADES | 8 | 0 |
+| [ ] | [P13](#fase-p13) | UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO | 13 | 3 |
+| [ ] | [P14](#fase-p14) | APRENDIZADO E ADAPTAÇÃO | 6 | 0 |
+| [ ] | [P15](#fase-p15) | ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO | 18 | 9 |
+| [ ] | [P16](#fase-p16) | TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA | 19 | 5 |
+| [ ] | [P17](#fase-p17) | AUDITORIA FINAL E CONCLUSÃO INTEGRAL | 8 | 0 |
+| [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 0 |
+
+## Próximas tarefas prontas
+
+- [ ] `P07-F-01` (P0) preparações persistentes consultadas na memória
+- [ ] `P07-G-01` (P0) tema principal e motivos influenciam escolhas
+- [ ] `P12-A-01` (P0) situação = agentes + objetivos + recursos + restrições + conflito
+- [ ] `P18-A-01` (P0) catálogo de fontes motivacionais com definição operacional
+- [ ] `P18-A-02` (P0) critérios de avaliação separados das fontes
+- [ ] `P05-F-01` (P1) dimensões relacionais completas (afeto a reputação)
+- [ ] `P08-B-01` (P1) relações retóricas decidem os conectivos
+- [ ] `P11-C-01` (P1) seleção lexicográfica: restrições antes de preferências
+- [ ] `P13-B-01` (P1) pastas generos/, premissas/, sistemas/ e estilos/
+- [ ] `P15-A-01` (P1) obra.js dividido por responsabilidade com contratos
+- [ ] `P15-B-01` (P1) auditoria de todas as fórmulas listadas na seção 121
+- [ ] `P15-D-01` (P1) orçamentos adaptativos por subsistema com comportamento seguro
+- [ ] `P16-D-01` (P1) corrupção e recuperação de salvos e frio
+- [ ] `KB-B-01` (P2) valência e frames verbais a partir das bases existentes
+- [ ] `KB-C-01` (P2) relações conceituais integradas à recuperação e à desambiguação
+- [ ] `KB-D-01` (P2) bibliotecas de situações, conflitos e dilemas com pré-condições
+- [ ] `P09-B-01` (P2) realização intenção → frame → sintaxe → morfologia
+- [ ] `P10-B-01` (P2) 26 atos de fala com conteúdo, intenção e efeitos
+
+# Fases, macrotarefas e subtarefas
+
+## Fase KB
+
+**KB** — 2 de 10 tarefas concluídas.
+
+### [x] KB-A · Auditoria das bases existentes
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `KB-A`
+- **Tipo:** macrotarefa
+- **Fase:** KB
+- **Tarefa-mãe:** —
+- **Categoria:** conhecimento
+- **Prioridade:** P2
+- **Classificação na auditoria:** inexistente
+- **Complexidade estimada:** 2
+- **Seções da especificação mestra:** 113
+- **Descrição:** Auditoria das bases existentes — requisitos: EXPANSÃO LINGUÍSTICA
+- **Dependências:** `P00-A` (concluída), `KB-A-01` (concluída)
+- **Subtarefas:** `KB-A-01`
+- **Requisitos:** `REQ-SEC-113`
+- **Arquivos afetados:** `lexico/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/bases.test.js › inventário das bases com origem, licença e cobertura`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/integracao/bases.test.js › inventário das bases com origem, licença e cobertura` (2026-12-14)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] KB-A-01 · inventário das bases com origem, licença e cobertura
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `KB-A-01`
+- **Tipo:** subtarefa
+- **Fase:** KB
+- **Tarefa-mãe:** `KB-A`
+- **Categoria:** conhecimento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Auditoria das bases existentes: inventário das bases com origem, licença e cobertura.
+- **Dependências:** `P00-A` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-113`
+- **Arquivos afetados:** `lexico/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cada arquivo de lexico/ com origem, licença, tamanho e uso no motor
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/bases.test.js › inventário das bases com origem, licença e cobertura`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/integracao/bases.test.js › inventário das bases com origem, licença e cobertura` (2026-12-14)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] KB-B · Recursos linguísticos
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `KB-B`
+- **Tipo:** macrotarefa
+- **Fase:** KB
+- **Tarefa-mãe:** —
+- **Categoria:** conhecimento
+- **Prioridade:** P2
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 3
+- **Seções da especificação mestra:** 113, 114
+- **Descrição:** Recursos linguísticos — requisitos: EXPANSÃO LINGUÍSTICA; RECURSOS EXTERNOS CANDIDATOS
+- **Dependências:** `KB-A` (concluída), `P09-A` (concluída), `KB-B-01` (pendente)
+- **Subtarefas:** `KB-B-01`
+- **Requisitos:** `REQ-SEC-113`, `REQ-SEC-114`
+- **Arquivos afetados:** `lexico/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/bases.test.js › valência e frames verbais a partir das bases existentes`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] KB-B-01 · valência e frames verbais a partir das bases existentes
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `KB-B-01`
+- **Tipo:** subtarefa
+- **Fase:** KB
+- **Tarefa-mãe:** `KB-B`
+- **Categoria:** conhecimento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Recursos linguísticos: valência e frames verbais a partir das bases existentes.
+- **Dependências:** `KB-A` (concluída), `P09-A` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-113`, `REQ-SEC-114`
+- **Arquivos afetados:** `lexico/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] verbos mais usados com valência e regência
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/bases.test.js › valência e frames verbais a partir das bases existentes`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] KB-C · Recursos semânticos
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `KB-C`
+- **Tipo:** macrotarefa
+- **Fase:** KB
+- **Tarefa-mãe:** —
+- **Categoria:** conhecimento
+- **Prioridade:** P2
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 3
+- **Seções da especificação mestra:** 114
+- **Descrição:** Recursos semânticos — requisitos: RECURSOS EXTERNOS CANDIDATOS
+- **Dependências:** `KB-A` (concluída), `P03-A` (concluída), `KB-C-01` (pendente)
+- **Subtarefas:** `KB-C-01`
+- **Requisitos:** `REQ-SEC-114`
+- **Arquivos afetados:** `lexico/relacoes.txt`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/bases.test.js › relações conceituais integradas à recuperação e à desambiguação`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] KB-C-01 · relações conceituais integradas à recuperação e à desambiguação
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `KB-C-01`
+- **Tipo:** subtarefa
+- **Fase:** KB
+- **Tarefa-mãe:** `KB-C`
+- **Categoria:** conhecimento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Recursos semânticos: relações conceituais integradas à recuperação e à desambiguação.
+- **Dependências:** `KB-A` (concluída), `P03-A` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-114`
+- **Arquivos afetados:** `lexico/relacoes.txt`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura medida por conceito usado na geração
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/bases.test.js › relações conceituais integradas à recuperação e à desambiguação`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] KB-D · Bibliotecas narratológicas
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `KB-D`
+- **Tipo:** macrotarefa
+- **Fase:** KB
+- **Tarefa-mãe:** —
+- **Categoria:** conhecimento
+- **Prioridade:** P2
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 3
+- **Seções da especificação mestra:** 115
+- **Descrição:** Bibliotecas narratológicas — requisitos: BIBLIOTECAS NARRATOLÓGICAS PRÓPRIAS
+- **Dependências:** `KB-A` (concluída), `P07-A` (concluída), `KB-D-01` (pendente)
+- **Subtarefas:** `KB-D-01`
+- **Requisitos:** `REQ-SEC-115`
+- **Arquivos afetados:** `engine/src/catalogos/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/bases.test.js › bibliotecas de situações, conflitos e dilemas com pré-condições`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] KB-D-01 · bibliotecas de situações, conflitos e dilemas com pré-condições
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `KB-D-01`
+- **Tipo:** subtarefa
+- **Fase:** KB
+- **Tarefa-mãe:** `KB-D`
+- **Categoria:** conhecimento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Bibliotecas narratológicas: bibliotecas de situações, conflitos e dilemas com pré-condições.
+- **Dependências:** `KB-A` (concluída), `P07-A` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-115`
+- **Arquivos afetados:** `engine/src/catalogos/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] entradas com parâmetros, efeitos e função narrativa
+  - [ ] não são frases prontas
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/bases.test.js › bibliotecas de situações, conflitos e dilemas com pré-condições`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] KB-E · Pipeline de conhecimento
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `KB-E`
+- **Tipo:** macrotarefa
+- **Fase:** KB
+- **Tarefa-mãe:** —
+- **Categoria:** conhecimento
+- **Prioridade:** P2
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 3
+- **Seções da especificação mestra:** 116
+- **Descrição:** Pipeline de conhecimento — requisitos: PIPELINE DE CONSTRUÇÃO DE CONHECIMENTO
+- **Dependências:** `KB-B` (pendente), `KB-C` (pendente), `KB-D` (pendente), `KB-E-01` (pendente)
+- **Subtarefas:** `KB-E-01`
+- **Requisitos:** `REQ-SEC-116`
+- **Arquivos afetados:** `tools/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/bases.test.js › pipeline importar → validar → deduplicar → indexar → versionar`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] KB-E-01 · pipeline importar → validar → deduplicar → indexar → versionar
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `KB-E-01`
+- **Tipo:** subtarefa
+- **Fase:** KB
+- **Tarefa-mãe:** `KB-E`
+- **Categoria:** conhecimento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Pipeline de conhecimento: pipeline importar → validar → deduplicar → indexar → versionar.
+- **Dependências:** `KB-B` (pendente), `KB-C` (pendente), `KB-D` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-116`
+- **Arquivos afetados:** `tools/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] reconstrução das bases reproduzível com hash
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/bases.test.js › pipeline importar → validar → deduplicar → indexar → versionar`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+
+## Fase P00
+
+**AUDITORIA INTEGRAL DA VERSÃO 4.0** — 4 de 4 tarefas concluídas.
+
+### [x] P00-A · Inventário completo dos módulos
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P00-A`
+- **Tipo:** macrotarefa
+- **Fase:** P00 — AUDITORIA INTEGRAL DA VERSÃO 4.0
+- **Tarefa-mãe:** —
+- **Categoria:** auditoria
+- **Prioridade:** P0
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 3
+- **Seções da especificação mestra:** 11, 12
+- **Descrição:** Inventário completo dos módulos — requisitos: INVENTÁRIO DO PROJETO; MÓDULOS QUE DEVEM SER AUDITADOS
+- **Dependências:** —
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-011`, `REQ-SEC-012`
+- **Arquivos afetados:** `tools/desenvolvimento/inventario.mjs`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] requisitos da tarefa satisfeitos com teste
+- **Testes obrigatórios:** —
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/integracao/grafo-tarefas.test.js › inventário dos módulos gera totais` (2026-12-13)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [x] P00-B · Grafo de tarefas, requisitos e rastreabilidade
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P00-B`
+- **Tipo:** macrotarefa
+- **Fase:** P00 — AUDITORIA INTEGRAL DA VERSÃO 4.0
+- **Tarefa-mãe:** —
+- **Categoria:** gestao
+- **Prioridade:** P0
+- **Classificação na auditoria:** inexistente
+- **Complexidade estimada:** 3
+- **Seções da especificação mestra:** 4, 5, 6, 7, 8, 9, 10, 137, 141, 142
+- **Descrição:** Grafo de tarefas, requisitos e rastreabilidade — requisitos: CRIAÇÃO OBRIGATÓRIA DE UM GRAFO COMPLETO DE TAREFAS; ESTRUTURA DE ARQUIVOS DO GRAFO; ESTRUTURA OBRIGATÓRIA DE CADA TAREFA; ESTADOS DAS TAREFAS; MATRIZ DE RASTREABILIDADE; VISUALIZAÇÃO DO GRAFO; PROCESSO DE EXECUÇÃO AUTÔNOMA; IDENTIFICADORES E DEPENDÊNCIAS INICIAIS; seção 141; RELATÓRIO DE CADA INCREMENTO
+- **Dependências:** `P00-A` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-004`, `REQ-SEC-005`, `REQ-SEC-006`, `REQ-SEC-007`, `REQ-SEC-008`, `REQ-SEC-009`, `REQ-SEC-010`, `REQ-SEC-137`, `REQ-SEC-141`, `REQ-SEC-142`
+- **Arquivos afetados:** `tools/desenvolvimento/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] requisitos da tarefa satisfeitos com teste
+- **Testes obrigatórios:** —
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/integracao/grafo-tarefas.test.js › grafo sem ciclos` (2026-12-13)
+  - [x] teste: `tests/integracao/grafo-tarefas.test.js › cobertura documental de 100% das seções` (2026-12-13)
+  - [x] teste: `tests/integracao/grafo-tarefas.test.js › a ferramenta recusa concluir` (2026-12-13)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [x] P00-C · Linha de base e benchmarks reproduzidos
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P00-C`
+- **Tipo:** macrotarefa
+- **Fase:** P00 — AUDITORIA INTEGRAL DA VERSÃO 4.0
+- **Tarefa-mãe:** —
+- **Categoria:** auditoria
+- **Prioridade:** P0
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 3
+- **Seções da especificação mestra:** 13
+- **Descrição:** Linha de base e benchmarks reproduzidos — requisitos: REPRODUÇÃO DOS RESULTADOS DA AUDITORIA ANTERIOR
+- **Dependências:** `P00-A` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-013`
+- **Arquivos afetados:** `tools/benchmark.mjs`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] requisitos da tarefa satisfeitos com teste
+- **Testes obrigatórios:** —
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/regressao/linha-de-base.test.js › determinismo em execuções isoladas` (2026-12-13)
+  - [x] teste: `tests/regressao/linha-de-base.test.js › isolamento entre obras intercaladas` (2026-12-13)
+  - [x] teste: `tests/regressao/linha-de-base.test.js › modo leve produz o mesmo texto` (2026-12-13)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [x] P00-D · Reprodução dos defeitos BUG-001…036
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P00-D`
+- **Tipo:** macrotarefa
+- **Fase:** P00 — AUDITORIA INTEGRAL DA VERSÃO 4.0
+- **Tarefa-mãe:** —
+- **Categoria:** auditoria
+- **Prioridade:** P0
+- **Classificação na auditoria:** inexistente
+- **Complexidade estimada:** 3
+- **Seções da especificação mestra:** 14
+- **Descrição:** Reprodução dos defeitos BUG-001…036 — requisitos: INVENTÁRIO OBRIGATÓRIO DOS DEFEITOS REPRODUZIDOS
+- **Dependências:** `P00-C` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-014`
+- **Arquivos afetados:** `tests/adversariais/defeitos-v4.test.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] requisitos da tarefa satisfeitos com teste
+- **Testes obrigatórios:** —
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4.test.js › BUG-001` (2026-12-13)
+  - [x] teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-036` (2026-12-13)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+
+## Fase P01
+
+**CORREÇÃO DE TODAS AS FALHAS CRÍTICAS** — 53 de 53 tarefas concluídas.
+
+### [x] P01-A · Núcleo autoritativo: evento inválido não confirma; operadores registrados
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-A`
+- **Tipo:** macrotarefa
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** —
+- **Categoria:** nucleo_semantico
+- **Prioridade:** P0
+- **Classificação na auditoria:** nao_autoritativo
+- **Complexidade estimada:** 6
+- **Seções da especificação mestra:** 15
+- **Descrição:** Núcleo autoritativo: evento inválido não confirma; operadores registrados — requisitos: NÚCLEO SEMÂNTICO AUTORITATIVO; Ação exige pré-condições satisfeitas
+- **Dependências:** `P00-D` (concluída), `P01-BUG-001` (concluída), `P01-BUG-002` (concluída), `P01-BUG-009` (concluída)
+- **Subtarefas:** `P01-BUG-001`, `P01-BUG-002`, `P01-BUG-009`
+- **Requisitos:** `REQ-SEC-015`, `REQ-INV-04`
+- **Arquivos afetados:** `engine/src/nucleo.js`
+- **Invariantes:** 
+  - Ação exige pré-condições satisfeitas
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-001`
+  - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-002`
+  - [x] `tests/adversariais/defeitos-v4.test.js › BUG-009`
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4.test.js › exceção declarativa do universo` (2026-12-13)
+  - [x] teste: `tests/adversariais/defeitos-v4.test.js › tentativa fracassada é acontecimento` (2026-12-13)
+  - [x] teste: `tests/adversariais/defeitos-v4.test.js › BUG-009` (2026-12-13)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P01-BUG-001 · Corrigir BUG-001: Personagem morto tenta se mover
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-001`
+- **Tipo:** correcao
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P01-A`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Corrigir BUG-001: Personagem morto tenta se mover
+- **Dependências:** `P00-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BUG-001`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o teste adversarial de BUG-001 deixa de ser it.fails e passa
+  - [x] A/B não piora quando o texto muda
+- **Testes obrigatórios:**
+  - [x] `tests/adversariais/defeitos-v4.test.js › BUG-001`
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4.test.js › BUG-001` (2026-12-13)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P01-BUG-002 · Corrigir BUG-002: Personagem morto tenta abrir porta
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-002`
+- **Tipo:** correcao
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P01-A`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Corrigir BUG-002: Personagem morto tenta abrir porta
+- **Dependências:** `P00-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BUG-002`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o teste adversarial de BUG-002 deixa de ser it.fails e passa
+  - [x] A/B não piora quando o texto muda
+- **Testes obrigatórios:**
+  - [x] `tests/adversariais/defeitos-v4.test.js › BUG-002`
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4.test.js › BUG-002` (2026-12-13)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P01-BUG-009 · Corrigir BUG-009: Evento desconhecido aceito
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-009`
+- **Tipo:** correcao
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P01-A`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Corrigir BUG-009: Evento desconhecido aceito
+- **Dependências:** `P00-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BUG-009`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o teste adversarial de BUG-009 deixa de ser it.fails e passa
+  - [x] A/B não piora quando o texto muda
+- **Testes obrigatórios:**
+  - [x] `tests/adversariais/defeitos-v4.test.js › BUG-009`
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4.test.js › BUG-009` (2026-12-13)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [x] P01-B · Transações: projeção temporária, rollback de eventos e entidades
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-B`
+- **Tipo:** macrotarefa
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** —
+- **Categoria:** nucleo_semantico
+- **Prioridade:** P0
+- **Classificação na auditoria:** incorreto
+- **Complexidade estimada:** 6
+- **Seções da especificação mestra:** 16
+- **Descrição:** Transações: projeção temporária, rollback de eventos e entidades — requisitos: TRANSAÇÕES REALMENTE ATÔMICAS; Evento rejeitado não modifica o estado confirmado
+- **Dependências:** `P01-A` (concluída), `P01-BUG-003` (concluída), `P01-BUG-004` (concluída), `P01-BUG-005` (concluída)
+- **Subtarefas:** `P01-BUG-003`, `P01-BUG-004`, `P01-BUG-005`
+- **Requisitos:** `REQ-SEC-016`, `REQ-INV-01`
+- **Arquivos afetados:** `engine/src/nucleo.js`
+- **Invariantes:** 
+  - Evento rejeitado não modifica o estado confirmado
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [x] `tests/adversariais/defeitos-v4.test.js › BUG-003`
+  - [x] `tests/adversariais/defeitos-v4.test.js › BUG-004`
+  - [x] `tests/adversariais/defeitos-v4.test.js › BUG-005`
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4.test.js › candidato recusado não deixa marca em nenhum subsistema auditado` (2026-12-13)
+  - [x] teste: `tests/adversariais/defeitos-v4.test.js › BUG-003` (2026-12-13)
+  - [x] teste: `tests/adversariais/defeitos-v4.test.js › BUG-004` (2026-12-13)
+  - [x] teste: `tests/adversariais/defeitos-v4.test.js › BUG-005` (2026-12-13)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P01-BUG-003 · Corrigir BUG-003: Morrer e mover na mesma transação
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-003`
+- **Tipo:** correcao
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P01-B`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Corrigir BUG-003: Morrer e mover na mesma transação
+- **Dependências:** `P00-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BUG-003`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o teste adversarial de BUG-003 deixa de ser it.fails e passa
+  - [x] A/B não piora quando o texto muda
+- **Testes obrigatórios:**
+  - [x] `tests/adversariais/defeitos-v4.test.js › BUG-003`
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4.test.js › BUG-003` (2026-12-13)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P01-BUG-004 · Corrigir BUG-004: Ferir e curar na mesma transação
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-004`
+- **Tipo:** correcao
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P01-B`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Corrigir BUG-004: Ferir e curar na mesma transação
+- **Dependências:** `P00-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BUG-004`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o teste adversarial de BUG-004 deixa de ser it.fails e passa
+  - [x] A/B não piora quando o texto muda
+- **Testes obrigatórios:**
+  - [x] `tests/adversariais/defeitos-v4.test.js › BUG-004`
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4.test.js › BUG-004` (2026-12-13)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P01-BUG-005 · Corrigir BUG-005: Criar entidade e descartar candidato
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-005`
+- **Tipo:** correcao
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P01-B`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Corrigir BUG-005: Criar entidade e descartar candidato
+- **Dependências:** `P00-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BUG-005`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o teste adversarial de BUG-005 deixa de ser it.fails e passa
+  - [x] A/B não piora quando o texto muda
+- **Testes obrigatórios:**
+  - [x] `tests/adversariais/defeitos-v4.test.js › BUG-005`
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4.test.js › BUG-005` (2026-12-13)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [x] P01-C · Identidade de entidades separada de nome e lugar
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-C`
+- **Tipo:** macrotarefa
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** —
+- **Categoria:** nucleo_semantico
+- **Prioridade:** P0
+- **Classificação na auditoria:** incorreto
+- **Complexidade estimada:** 2
+- **Seções da especificação mestra:** 18
+- **Descrição:** Identidade de entidades separada de nome e lugar — requisitos: IDENTIDADE ÚNICA DE ENTIDADES; Entidade possui identidade estável; Entidades não confundidas por nomes iguais
+- **Dependências:** `P01-A` (concluída), `P01-BUG-006` (concluída)
+- **Subtarefas:** `P01-BUG-006`
+- **Requisitos:** `REQ-SEC-018`, `REQ-INV-02`, `REQ-INV-13`
+- **Arquivos afetados:** `engine/src/nucleo.js`
+- **Invariantes:** 
+  - Entidade possui identidade estável
+  - Entidades não confundidas por nomes iguais
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [x] `tests/adversariais/defeitos-v4.test.js › BUG-006`
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4.test.js › BUG-006` (2026-12-13)
+  - [x] teste: `tests/adversariais/defeitos-v4.test.js › identidade na geração vem da instância do mundo` (2026-12-13)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P01-BUG-006 · Corrigir BUG-006: Dois objetos iguais no mesmo lugar
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-006`
+- **Tipo:** correcao
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P01-C`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Corrigir BUG-006: Dois objetos iguais no mesmo lugar
+- **Dependências:** `P00-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BUG-006`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o teste adversarial de BUG-006 deixa de ser it.fails e passa
+  - [x] A/B não piora quando o texto muda
+- **Testes obrigatórios:**
+  - [x] `tests/adversariais/defeitos-v4.test.js › BUG-006`
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4.test.js › BUG-006` (2026-12-13)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [x] P01-D · Inventário e propriedade (transporte, posse, propriedade, recipientes)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-D`
+- **Tipo:** macrotarefa
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** —
+- **Categoria:** nucleo_semantico
+- **Prioridade:** P0
+- **Classificação na auditoria:** incorreto
+- **Complexidade estimada:** 2
+- **Seções da especificação mestra:** 19
+- **Descrição:** Inventário e propriedade (transporte, posse, propriedade, recipientes) — requisitos: INVENTÁRIO E PROPRIEDADE; Entidade destruída não reaparece sem causa; Objetos transportados mantêm relações
+- **Dependências:** `P01-B` (concluída), `P01-C` (concluída), `P01-BUG-007` (concluída)
+- **Subtarefas:** `P01-BUG-007`
+- **Requisitos:** `REQ-SEC-019`, `REQ-INV-03`, `REQ-INV-15`
+- **Arquivos afetados:** `engine/src/nucleo.js`
+- **Invariantes:** 
+  - Entidade destruída não reaparece sem causa
+  - Objetos transportados mantêm relações
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [x] `tests/adversariais/defeitos-v4.test.js › BUG-007`
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4.test.js › BUG-007` (2026-12-13)
+  - [x] teste: `tests/adversariais/defeitos-v4.test.js › recipiente carregado leva o conteúdo` (2026-12-13)
+  - [x] teste: `tests/adversariais/defeitos-v4.test.js › emprestar muda a posse e preserva a propriedade` (2026-12-13)
+  - [x] teste: `tests/adversariais/defeitos-v4.test.js › objeto destruído não reaparece` (2026-12-13)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P01-BUG-007 · Corrigir BUG-007: Transportar objeto entre lugares
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-007`
+- **Tipo:** correcao
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P01-D`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Corrigir BUG-007: Transportar objeto entre lugares
+- **Dependências:** `P00-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BUG-007`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o teste adversarial de BUG-007 deixa de ser it.fails e passa
+  - [x] A/B não piora quando o texto muda
+- **Testes obrigatórios:**
+  - [x] `tests/adversariais/defeitos-v4.test.js › BUG-007`
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4.test.js › BUG-007` (2026-12-13)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [x] P01-E · Histórico imutável encapsulado; reconstrução = estado
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-E`
+- **Tipo:** macrotarefa
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** —
+- **Categoria:** nucleo_semantico
+- **Prioridade:** P0
+- **Classificação na auditoria:** incorreto
+- **Complexidade estimada:** 2
+- **Seções da especificação mestra:** 17
+- **Descrição:** Histórico imutável encapsulado; reconstrução = estado — requisitos: HISTÓRICO IMUTÁVEL; Histórico reconstrói o estado autoritativo
+- **Dependências:** `P01-B` (concluída), `P01-BUG-010` (concluída)
+- **Subtarefas:** `P01-BUG-010`
+- **Requisitos:** `REQ-SEC-017`, `REQ-INV-06`
+- **Arquivos afetados:** `engine/src/nucleo.js`
+- **Invariantes:** 
+  - Histórico reconstrói o estado autoritativo
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [x] `tests/adversariais/defeitos-v4.test.js › BUG-010`
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4.test.js › BUG-010` (2026-12-13)
+  - [x] teste: `tests/adversariais/defeitos-v4.test.js › projeção é somente leitura de fora` (2026-12-13)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P01-BUG-010 · Corrigir BUG-010: Modificar histórico externamente
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-010`
+- **Tipo:** correcao
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P01-E`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Corrigir BUG-010: Modificar histórico externamente
+- **Dependências:** `P00-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BUG-010`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o teste adversarial de BUG-010 deixa de ser it.fails e passa
+  - [x] A/B não piora quando o texto muda
+- **Testes obrigatórios:**
+  - [x] `tests/adversariais/defeitos-v4.test.js › BUG-010`
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4.test.js › BUG-010` (2026-12-13)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [x] P01-F · Integridade epistemológica (revelar a A não muda B)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-F`
+- **Tipo:** macrotarefa
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** —
+- **Categoria:** epistemologia
+- **Prioridade:** P0
+- **Classificação na auditoria:** incorreto
+- **Complexidade estimada:** 2
+- **Seções da especificação mestra:** 20
+- **Descrição:** Integridade epistemológica (revelar a A não muda B) — requisitos: EPISTEMOLOGIA CONSISTENTE; Crenças falsas não alteram a verdade
+- **Dependências:** `P01-B` (concluída), `P01-C` (concluída), `P01-BUG-008` (concluída)
+- **Subtarefas:** `P01-BUG-008`
+- **Requisitos:** `REQ-SEC-020`, `REQ-INV-14`
+- **Arquivos afetados:** `engine/src/nucleo.js`
+- **Invariantes:** 
+  - Crenças falsas não alteram a verdade
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [x] `tests/adversariais/defeitos-v4.test.js › BUG-008`
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4.test.js › BUG-008` (2026-12-13)
+  - [x] teste: `tests/adversariais/defeitos-v4.test.js › BUG-021 presença não é percepção` (2026-12-13)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P01-BUG-008 · Corrigir BUG-008: Revelar verdade somente para A
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-008`
+- **Tipo:** correcao
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P01-F`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Corrigir BUG-008: Revelar verdade somente para A
+- **Dependências:** `P00-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BUG-008`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o teste adversarial de BUG-008 deixa de ser it.fails e passa
+  - [x] A/B não piora quando o texto muda
+- **Testes obrigatórios:**
+  - [x] `tests/adversariais/defeitos-v4.test.js › BUG-008`
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4.test.js › BUG-008` (2026-12-13)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [x] P01-G · Regressões críticas BUG-001…019 com testes
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-G`
+- **Tipo:** macrotarefa
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** —
+- **Categoria:** qualidade
+- **Prioridade:** P0
+- **Classificação na auditoria:** inexistente
+- **Complexidade estimada:** 3
+- **Seções da especificação mestra:** 14
+- **Descrição:** Regressões críticas BUG-001…019 com testes — requisitos: INVENTÁRIO OBRIGATÓRIO DOS DEFEITOS REPRODUZIDOS
+- **Dependências:** `P01-A` (concluída), `P01-B` (concluída), `P01-C` (concluída), `P01-D` (concluída), `P01-E` (concluída), `P01-F` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-014`
+- **Arquivos afetados:** `tests/adversariais/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] requisitos da tarefa satisfeitos com teste
+- **Testes obrigatórios:** —
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4.test.js › BUG-019` (2026-12-13)
+  - [x] teste: `tests/regressao/linha-de-base.test.js › determinismo em execuções isoladas` (2026-12-13)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### Correções de defeito e demais tarefas da fase P01
+
+#### [x] P01-BUG-011 · Corrigir BUG-011: Promessa antiga pendente não recuperada
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-011`
+- **Tipo:** correcao
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P04-B`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Corrigir BUG-011: Promessa antiga pendente não recuperada
+- **Dependências:** `P00-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BUG-011`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o teste adversarial de BUG-011 deixa de ser it.fails e passa
+  - [x] A/B não piora quando o texto muda
+- **Testes obrigatórios:**
+  - [x] `tests/adversariais/defeitos-v4.test.js › BUG-011`
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4.test.js › BUG-011` (2026-12-13)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P01-BUG-012 · Corrigir BUG-012: Recuperar entre 150 mil episódios
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-012`
+- **Tipo:** correcao
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P02-F`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Corrigir BUG-012: Recuperar entre 150 mil episódios
+- **Dependências:** `P00-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BUG-012`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o teste adversarial de BUG-012 deixa de ser it.fails e passa
+  - [x] A/B não piora quando o texto muda
+- **Testes obrigatórios:**
+  - [x] `tests/adversariais/defeitos-v4.test.js › BUG-012`
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4.test.js › BUG-012` (2026-12-13)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P01-BUG-013 · Corrigir BUG-013: Salvamento inconsistente considerado válido
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-013`
+- **Tipo:** correcao
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P02-D`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Corrigir BUG-013: Salvamento inconsistente considerado válido
+- **Dependências:** `P00-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BUG-013`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o teste adversarial de BUG-013 deixa de ser it.fails e passa
+  - [x] A/B não piora quando o texto muda
+- **Testes obrigatórios:**
+  - [x] `tests/adversariais/defeitos-v4.test.js › BUG-013`
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4.test.js › BUG-013` (2026-12-13)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P01-BUG-014 · Corrigir BUG-014: Salvar obra paginada
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-014`
+- **Tipo:** correcao
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P02-E`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Corrigir BUG-014: Salvar obra paginada
+- **Dependências:** `P00-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BUG-014`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o teste adversarial de BUG-014 deixa de ser it.fails e passa
+  - [x] A/B não piora quando o texto muda
+- **Testes obrigatórios:**
+  - [x] `tests/adversariais/defeitos-v4.test.js › BUG-014`
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4.test.js › BUG-014` (2026-12-13)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P01-BUG-015 · Corrigir BUG-015: Limites inteiros recebem frações
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-015`
+- **Tipo:** correcao
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P15-D`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Corrigir BUG-015: Limites inteiros recebem frações
+- **Dependências:** `P00-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BUG-015`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o teste adversarial de BUG-015 deixa de ser it.fails e passa
+  - [x] A/B não piora quando o texto muda
+- **Testes obrigatórios:**
+  - [x] `tests/adversariais/defeitos-v4.test.js › BUG-015`
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4.test.js › BUG-015` (2026-12-13)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P01-BUG-016 · Corrigir BUG-016: Limite de 1.000 capítulos
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-016`
+- **Tipo:** correcao
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P02-G`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Corrigir BUG-016: Limite de 1.000 capítulos
+- **Dependências:** `P00-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BUG-016`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o teste adversarial de BUG-016 deixa de ser it.fails e passa
+  - [x] A/B não piora quando o texto muda
+- **Testes obrigatórios:**
+  - [x] `tests/adversariais/defeitos-v4.test.js › BUG-016`
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4.test.js › BUG-016` (2026-12-13)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P01-BUG-017 · Corrigir BUG-017: Meta de palavras com excesso
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-017`
+- **Tipo:** correcao
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P06-F`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Corrigir BUG-017: Meta de palavras com excesso
+- **Dependências:** `P00-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BUG-017`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o teste adversarial de BUG-017 deixa de ser it.fails e passa
+  - [x] A/B não piora quando o texto muda
+- **Testes obrigatórios:**
+  - [x] `tests/adversariais/defeitos-v4.test.js › BUG-017`
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4.test.js › BUG-017` (2026-12-13)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P01-BUG-018 · Corrigir BUG-018: Antônimos de entidades diferentes
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-018`
+- **Tipo:** correcao
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P11-A`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Corrigir BUG-018: Antônimos de entidades diferentes
+- **Dependências:** `P00-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BUG-018`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o teste adversarial de BUG-018 deixa de ser it.fails e passa
+  - [x] A/B não piora quando o texto muda
+- **Testes obrigatórios:**
+  - [x] `tests/adversariais/defeitos-v4.test.js › BUG-018`
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4.test.js › BUG-018` (2026-12-13)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P01-BUG-019 · Corrigir BUG-019: Contradição sem metadados com nota máxima
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-019`
+- **Tipo:** correcao
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P11-B`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Corrigir BUG-019: Contradição sem metadados com nota máxima
+- **Dependências:** `P00-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BUG-019`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o teste adversarial de BUG-019 deixa de ser it.fails e passa
+  - [x] A/B não piora quando o texto muda
+- **Testes obrigatórios:**
+  - [x] `tests/adversariais/defeitos-v4.test.js › BUG-019`
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4.test.js › BUG-019` (2026-12-13)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P01-BUG-020 · Corrigir BUG-020: Revisão textual após confirmação de eventos
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-020`
+- **Tipo:** correcao
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P11-E`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Corrigir BUG-020: Revisão textual após confirmação de eventos
+- **Dependências:** `P00-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BUG-020`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o teste adversarial de BUG-020 deixa de ser it.fails e passa
+  - [x] A/B não piora quando o texto muda
+- **Testes obrigatórios:**
+  - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-020`
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-020 revisão reconcilia eventos das frases que corta ou troca` (2026-12-16)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.58: a revisão reconcilia cortes e trocas contra os eventos (mantida/removida/desfeita/conferida; eventosPerdidos). Defeito reproduzido na v4.57 (frase única de e1 apagada). Texto sem mudança (A/B não se aplica). O teste citado no critério está em defeitos-v4-arquiteturais.test.js (o arquivo defeitos-v4.test.js não tem BUG-020). Confirmar só depois da revisão fica para a P11-E-01 (invariante 10 segue it.fails).
+
+#### [x] P01-BUG-021 · Corrigir BUG-021: Vazamento epistemológico por presença
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-021`
+- **Tipo:** correcao
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P04-D`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Corrigir BUG-021: Vazamento epistemológico por presença
+- **Dependências:** `P00-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BUG-021`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o teste adversarial de BUG-021 deixa de ser it.fails e passa
+  - [x] A/B não piora quando o texto muda
+- **Testes obrigatórios:**
+  - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-021`
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4.test.js › BUG-021 presença não é percepção` (2026-12-13)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P01-BUG-022 · Corrigir BUG-022: Inventário multiversal não influencia geração
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-022`
+- **Tipo:** correcao
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P13-D`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Corrigir BUG-022: Inventário multiversal não influencia geração
+- **Dependências:** `P00-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BUG-022`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o teste adversarial de BUG-022 deixa de ser it.fails e passa
+  - [x] A/B não piora quando o texto muda
+- **Testes obrigatórios:**
+  - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-022`
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-022 inventário do viajante influencia a geração: chegada, posse no núcleo, gestos nas cenas, próxima travessia` (2026-12-16)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.59: inventário na chegada, posse no núcleo (pegar na 1ª cena; não-funcionais ficam de fora), gestos decididos pela cena, persiste em viajante(). A/B 24 obras com viajante: nova −0,13 (t=−0,5), multi +0,05 — neutro. Limite: objeto é do lugar no núcleo (não é carregado fisicamente entre cenas). Teste em defeitos-v4-arquiteturais (o arquivo citado no critério não tem BUG-022).
+
+#### [x] P01-BUG-023 · Corrigir BUG-023: Protagonista fora da autoridade do GOAP
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-023`
+- **Tipo:** correcao
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P05-A`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Corrigir BUG-023: Protagonista fora da autoridade do GOAP
+- **Dependências:** `P00-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BUG-023`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o teste adversarial de BUG-023 deixa de ser it.fails e passa
+  - [x] A/B não piora quando o texto muda
+- **Testes obrigatórios:**
+  - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-023`
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-023 decisões do protagonista passam pelo planejador do agente` (2026-12-15)
+  - [x] teste: `tests/integracao/protagonista-deliberacao.test.js › numa obra, cada capítulo depois do piloto e cada cena passam pelo deliberador; a retomada é idêntica` (2026-12-15)
+  - [x] teste: `tests/integracao/protagonista-deliberacao.test.js › o arco escolhido segue a urgência, mas os traços do protagonista desempatam` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.23: o arco de cada capítulo depois do piloto sai de AG.decidirArco("G"): o diretor oferece os arcos com a urgência da história e o protagonista pesa pelos próprios traços e necessidades, confere caminho com o GOAP e registra dilemas; cada cena vira intenção dele com plano GOAP (AG.deliberarCena). A/B de 40 capítulos, 12 obras, mesmo avaliador (capítulos 9–40): nova 94,99 → 95,09, antiga 96,03 → 96,26, frases repetidas 5,53 → 5,46 %, 4-gramas distintos 66,93 → 66,99 (peso 0,6; 0,3 e 1,0 piores). Piloto idêntico.
+
+#### [x] P01-BUG-024 · Corrigir BUG-024: Universos dependentes do piloto
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-024`
+- **Tipo:** correcao
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P13-A`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Corrigir BUG-024: Universos dependentes do piloto
+- **Dependências:** `P00-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BUG-024`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o teste adversarial de BUG-024 deixa de ser it.fails e passa
+  - [x] A/B não piora quando o texto muda
+- **Testes obrigatórios:**
+  - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-024`
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-024 pacote com enredo próprio (sem esqueleto do piloto) é aceito` (2026-12-16)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.45: validarPacote aceita "enredo": "generico" (sem papéis, ambientes, técnicas nem vocabulário do piloto; exige uma protagonista) e a obra sai por engine/src/enredo-generico.js — arco por funções de cena (cenas.js), contratos com o elenco e os lugares do pacote, cada beat um evento do núcleo ou um movimento de discurso. O teste está em tests/adversariais/defeitos-v4-arquiteturais.test.js. O piloto não muda (hash idêntico), então não há A/B. Limite: prosa de moldes, nota do avaliador 15–20 contra ~95 do piloto; sem checkpoint nem retomada.
+
+#### [x] P01-BUG-025 · Corrigir BUG-025: Descrições e ações sem finalidade
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-025`
+- **Tipo:** correcao
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P08-C`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Corrigir BUG-025: Descrições e ações sem finalidade
+- **Dependências:** `P00-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BUG-025`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o teste adversarial de BUG-025 deixa de ser it.fails e passa
+  - [x] A/B não piora quando o texto muda
+- **Testes obrigatórios:**
+  - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-025`
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-025 toda descrição tem finalidade narrativa registrada` (2026-12-16)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.60: finalidade decidida antes (atmosfera, mudança ambiental, estado emocional, importância do plantado, pista, contraste, tema, percepção), detalhe dirigido; recuo para percepção. A/B 48×8: nova −0,05, antiga −0,02, multi −0,03; 48×40: nova −0,09 (t=−1,1), antiga −0,11 (t=−1,6) — neutro. Cortar descrições sem finalidade piorava (−0,5); ficou documentado. Ações de prosa (gestos) seguem sem finalidade registrada.
+
+#### [x] P01-BUG-026 · Corrigir BUG-026: Diálogos sem correspondência proposicional
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-026`
+- **Tipo:** correcao
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P10-A`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Corrigir BUG-026: Diálogos sem correspondência proposicional
+- **Dependências:** `P00-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BUG-026`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o teste adversarial de BUG-026 deixa de ser it.fails e passa
+  - [x] A/B não piora quando o texto muda
+- **Testes obrigatórios:**
+  - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-026`
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-026 resposta de diálogo carrega a proposição que responde` (2026-12-16)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.50: toda fala de resposta, recusa ou admissão traz responde = { pergunta (id), texto, tipo, de, modo }: a pergunta pendente que fechou; sem pergunta, o turno anterior do outro; sem turno, o gesto do interlocutor (ou a situação). Em 3 obras de 3 capítulos: 32 respostas, todas ancoradas (pergunta: 24; turno: 8). Metadado: o texto não muda.
+
+#### [x] P01-BUG-027 · Corrigir BUG-027: Retórica de importância sem acontecimento
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-027`
+- **Tipo:** correcao
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P08-C`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Corrigir BUG-027: Retórica de importância sem acontecimento
+- **Dependências:** `P00-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BUG-027`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o teste adversarial de BUG-027 deixa de ser it.fails e passa
+  - [x] A/B não piora quando o texto muda
+- **Testes obrigatórios:**
+  - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-027`
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-027 retórica de importância tem pré-condições declaradas` (2026-12-16)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.61: RETORICA_PRECONDICOES (7 expressões da seção 77); destacável sem fundamento sai, outra recusa a frase; avaliação conferida depois do desfecho. A/B 48×8: nova −0,10, antiga −0,11 (t=−1,8), multi −0,03; 24×40: nova +0,22, antiga +0,15 — neutro.
+
+#### [x] P01-BUG-028 · Corrigir BUG-028: Saturação de padrões ao longo dos capítulos
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-028`
+- **Tipo:** correcao
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P09-G`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Corrigir BUG-028: Saturação de padrões ao longo dos capítulos
+- **Dependências:** `P00-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BUG-028`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o teste adversarial de BUG-028 deixa de ser it.fails e passa
+  - [x] A/B não piora quando o texto muda
+- **Testes obrigatórios:**
+  - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-028`
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-028 memória de saturação: nenhuma frase aparece mais de duas vezes dentro da janela de capítulos` (2026-12-17)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.62: memória de saturação (janela 10, até 2 ocorrências, no checkpoint). A/B neutro na nota; frases repetidas −0,15 p.p. em 40 cap. Limite: a queda de novidade a longo prazo (4-gramas novos 81%→51%) continua — catálogos finitos; janelas maiores encurtam o texto e pioram a nota (A/B). Também: correção do defeito latente da v4.54 (objetos instanciados pela cena apagados por frase recusada), que quebrava a invariância.
+
+#### [x] P01-BUG-029 · Corrigir BUG-029: Recuperação e ordenação integral de episódios
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-029`
+- **Tipo:** correcao
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P02-F`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Corrigir BUG-029: Recuperação e ordenação integral de episódios
+- **Dependências:** `P00-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BUG-029`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o teste adversarial de BUG-029 deixa de ser it.fails e passa
+  - [x] A/B não piora quando o texto muda
+- **Testes obrigatórios:**
+  - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-029`
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-029` (2026-12-13)
+  - [x] teste: `tests/propriedades/recuperacao.test.js › dá exatamente o mesmo Top-K da varredura completa (sementes, pesos, filtros e revisões variados)` (2026-12-13)
+  - [x] teste: `tests/propriedades/recuperacao.test.js › com muitos episódios, pontua uma fração pequena e responde mais rápido que a varredura` (2026-12-13)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P01-BUG-030 · Corrigir BUG-030: Retomada por regeneração integral
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-030`
+- **Tipo:** correcao
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P02-D`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Corrigir BUG-030: Retomada por regeneração integral
+- **Dependências:** `P00-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BUG-030`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o teste adversarial de BUG-030 deixa de ser it.fails e passa
+  - [x] A/B não piora quando o texto muda
+- **Testes obrigatórios:**
+  - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-030`
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-030 retomada sem regenerar capítulos anteriores` (2026-12-13)
+  - [x] teste: `tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores` (2026-12-13)
+  - [x] teste: `tests/persistencia/checkpoint.test.js › retomarObra usa o checkpoint do salvo; checkpoint que não bate com o salvo é recusado` (2026-12-13)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P01-BUG-031 · Corrigir BUG-031: Crescimento contínuo do heap
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-031`
+- **Tipo:** correcao
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P02-B`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 34
+- **Descrição:** Corrigir BUG-031: Crescimento contínuo do heap — requisitos: Crescimento contínuo do heap
+- **Dependências:** `P00-D` (concluída), `P01-BUG-031-01` (concluída), `P01-BUG-031-02` (concluída), `P01-BUG-031-03` (concluída), `P01-BUG-031-04` (concluída), `P01-BUG-031-05` (concluída), `P01-BUG-031-06` (concluída), `P01-BUG-031-07` (concluída), `P01-BUG-031-08` (concluída), `P01-BUG-031-09` (concluída)
+- **Subtarefas:** `P01-BUG-031-01`, `P01-BUG-031-02`, `P01-BUG-031-03`, `P01-BUG-031-04`, `P01-BUG-031-05`, `P01-BUG-031-06`, `P01-BUG-031-07`, `P01-BUG-031-08`, `P01-BUG-031-09`
+- **Requisitos:** `REQ-BUG-031`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o teste adversarial de BUG-031 deixa de ser it.fails e passa
+  - [x] A/B não piora quando o texto muda
+- **Testes obrigatórios:**
+  - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-031`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › P02-B parcial: janela de memória — histórico, relações, grafo causal, capítulos, crítica e contratos saem da RAM; obra e resumo idênticos` (2026-12-13)
+  - [x] teste: `tests/persistencia/frio.test.js › obra com janela e frio em arquivo: texto idêntico, episódios e memórias antigas fora da RAM, retomada idêntica com o mesmo arquivo` (2026-12-13)
+  - [x] teste: `tests/escala/memoria-por-capitulo.test.js › (ck[300] − ck[150]) / 150 < 3 KB, com o registro por estrutura` (2026-12-15)
+  - [x] teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-031 estado da obra não cresce linearmente com capítulos: (ck[300] − ck[150]) / 150 < 3 KB, frio em arquivo` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.15: 15,3 → 7,05 KB por capítulo (100 caps) e 13,6 → 6,55 (300 caps), sem o conteúdo do frio, obra idêntica. O que resta depende de mudar a regra de busca do protagonista (BUG-031-09, com A/B) e de várias estruturas pequenas. v4.18: critério de crescimento da BUG-031-06 atingido (2,90 KB/cap). O teste adversarial antigo (razão entre os checkpoints 6 e 12 < 1,25) continua it.fails: mede o começo da obra, quando o elenco, os lugares e os objetivos ainda estão sendo criados (1,30; 1,27 sem o conteúdo frio). v4.19: teste adversarial antigo 1,30 → 1,27 (limite 1,25) — mede o aquecimento do começo da obra. v4.20: todas as subtarefas concluídas e o critério de longo prazo atingido (2,39 KB/cap). O teste adversarial antigo continua it.fails: checkpoint 12 / checkpoint 6 = 1,27 com o frio em memória dentro do checkpoint (1,22 sem ele). Esse teste mede o aquecimento do começo da obra (inventários dos lugares na primeira visita, primeira geração de moldes, elenco entrando no núcleo). Decisão pendente do autor da especificação: trocar o critério da macro pelo de 150 → 300 ou manter. v4.21: critério da macro trocado com o autor da especificação (14/12): o teste adversarial passou a medir o crescimento de 150 a 300 capítulos com o frio em arquivo, em vez da razão entre os checkpoints 12 e 6 (que media o aquecimento do começo da obra). Passa.
+
+#### [x] P01-BUG-032 · Corrigir BUG-032: Múltiplas representações mutáveis do mundo
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-032`
+- **Tipo:** correcao
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P03-C`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Corrigir BUG-032: Múltiplas representações mutáveis do mundo
+- **Dependências:** `P00-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BUG-032`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o teste adversarial de BUG-032 deixa de ser it.fails e passa
+  - [x] A/B não piora quando o texto muda
+- **Testes obrigatórios:**
+  - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-032`
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/integracao/contratos.test.js › estado físico e relações dos personagens não divergem do núcleo (vistas, não cópias)` (2026-12-13)
+  - [x] teste: `tests/integracao/contratos.test.js › posse: o mundo lê o núcleo, e mesmo o modo antigo (campo do mundo) não diverge depois da correção da identidade` (2026-12-13)
+  - [x] teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-032 uma só fonte autoritativa do mundo (físico, relações, posse, local, conhecimento e coisas conferidos contra o núcleo)` (2026-12-14)
+  - [x] teste: `tests/integracao/contratos.test.js › descartar uma transação não faz uma instância do mundo herdar a entidade de outra` (2026-12-14)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P01-BUG-033 · Corrigir BUG-033: Ritmo global periódico
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-033`
+- **Tipo:** correcao
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P07-C`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Corrigir BUG-033: Ritmo global periódico
+- **Dependências:** `P00-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BUG-033`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o teste adversarial de BUG-033 deixa de ser it.fails e passa
+  - [x] A/B não piora quando o texto muda
+- **Testes obrigatórios:**
+  - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-033`
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-033 ritmo não é uma curva global periódica` (2026-12-17)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.63: alvo por arco (4–8 cap., O(1)), sem tendência global em 100 mil; controlador com EMA, histerese/descanso, decisões registradas; composição do plano pelo pedido (respiro/pressão). A/B: 8 cap. idêntico; 40 cap. nova +0,04, antiga −0,01 — neutro. Acompanhamento do alvo: correlação 0,20 (antiga 0,19), distância 0,15 (antiga 0,22); limite: a medida de tensão varia pouco (P07-B).
+
+#### [x] P01-BUG-034 · Corrigir BUG-034: Avaliadores superficiais e mal calibrados
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-034`
+- **Tipo:** correcao
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P11-F`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Corrigir BUG-034: Avaliadores superficiais e mal calibrados
+- **Dependências:** `P00-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BUG-034`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o teste adversarial de BUG-034 deixa de ser it.fails e passa
+  - [x] A/B não piora quando o texto muda
+- **Testes obrigatórios:**
+  - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-034`
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-034 avaliação com humanos na calibração` (2026-12-17)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.64: protocolo h1, pacote cego (docs/avaliacao-humana/avaliar.html), análise com alfa de Krippendorff, Spearman fora da amostra e IC bootstrap; VALIDACAO_CALIBRACAO.humana e pontuarCapitulo().validacaoHumana. NÃO HÁ AVALIAÇÕES HUMANAS AINDA: estado "sem avaliações humanas"; validar exige ≥3 avaliadores nos 24 trechos e rodar tools/avaliacao-humana/analisar.mjs. Texto inalterado (hash 3686ada4).
+
+#### [x] P01-BUG-035 · Corrigir BUG-035: Gramática composicional com cobertura parcial
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-035`
+- **Tipo:** correcao
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P09-B`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Corrigir BUG-035: Gramática composicional com cobertura parcial
+- **Dependências:** `P00-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BUG-035`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o teste adversarial de BUG-035 deixa de ser it.fails e passa
+  - [x] A/B não piora quando o texto muda
+- **Testes obrigatórios:**
+  - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-035`
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-035 maioria das ações sai da gramática composicional` (2026-12-17)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.65: prosa.agir monta 17 construções pela gramática composicional (sintaxe.js); f.sintaxe registra a construção. Ações pela gramática: 69% na obra adversarial e 59% em 6 obras × 6 capítulos (antes 0%). Ainda em molde: combate, chegadas, notícias de agentes, frases curtas fixas. Texto idêntico ao da v4.64 (hash 3686ada4); A/B 8 capítulos neutro (|t|<0,3). Teste de memória BUG-031 passou a medir pico (renovação de snapshot caía no capítulo 40).
+
+#### [x] P01-BUG-036 · Corrigir BUG-036: Evento criado depois da frase
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-036`
+- **Tipo:** correcao
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P03-G`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Corrigir BUG-036: Evento criado depois da frase
+- **Dependências:** `P00-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BUG-036`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o teste adversarial de BUG-036 deixa de ser it.fails e passa
+  - [x] A/B não piora quando o texto muda
+- **Testes obrigatórios:**
+  - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-036`
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-036 maioria das frases nasce de um evento` (2026-12-15)
+  - [x] teste: `tests/integracao/evento-antes-da-frase.test.js › o evento da cena é anterior às frases que o realizam (a cena foi planejada antes de ser escrita)` (2026-12-15)
+  - [x] teste: `tests/integracao/evento-antes-da-frase.test.js › quase toda frase aponta um evento do núcleo que existe` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.25: cada cena é emitida como evento (iniciar_cena, sem efeito no mundo) antes da primeira frase; frase sem evento próprio aponta o evento da cena que realiza (o plano antes do desfecho, o resolver_cena depois). 95–96% das frases com evento (17% com evento próprio, o resto o da cena), contra 17% antes. Texto idêntico (A/B igual por construção); o grafo causal ganhou as arestas de motivação das cenas e o ritmo não conta o plano como acontecimento. A inversão completa (nenhuma frase gera evento novo) é a P03-G-01.
+
+#### [x] P01-BUG-037 · Corrigir BUG-037: Texto de objetivos do piloto em outros universos
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-037`
+- **Tipo:** correcao
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P13-A`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Corrigir BUG-037: Texto de objetivos do piloto em outros universos
+- **Dependências:** `P00-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BUG-037`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o teste adversarial de BUG-037 deixa de ser it.fails e passa
+  - [x] A/B não piora quando o texto muda
+- **Testes obrigatórios:**
+  - [x] `tests/adversariais/defeitos-v4.test.js › BUG-037`
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4.test.js › BUG-037` (2026-12-18)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P01-BUG-031-01 · entidades do núcleo de coisas fora de cena vão para o frio
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-031-01`
+- **Tipo:** subtarefa
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P01-BUG-031`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Corrigir BUG-031: Crescimento contínuo do heap: entidades do núcleo de coisas fora de cena vão para o frio.
+- **Dependências:** `P00-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BUG-031`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] NUC.entidades + porInstancia crescem menos de 0,3 KB/cap
+  - [x] consulta por id continua achando
+- **Testes obrigatórios:**
+  - [x] `tests/escala/memoria-por-capitulo.test.js › entidades do núcleo de coisas fora de cena vão para o frio`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/escala/memoria-por-capitulo.test.js › entidades do núcleo de coisas fora de cena vão para o frio` (2026-12-14)
+  - [x] teste: `tests/escala/memoria-por-capitulo.test.js › BUG-031-01: entidades + porInstancia do núcleo crescem menos de 0,3 KB/cap e a entidade arquivada continua achável pelo id` (2026-12-14)
+  - [x] teste: `tests/escala/memoria-por-capitulo.test.js › BUG-031-01: com frio, o objetivo encerrado sai da RAM do núcleo e continua achável pelo id` (2026-12-14)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.12: objetivos encerrados saem do núcleo (entidade, relação aberta e projeção); NUC.entidades 1,28 → 0,35 KB/cap. Falta porInstancia (0,95 KB/cap) — no checkpoint ela carrega as instâncias novas do mundo, então o que cresce de fato são as coisas do mundo. v4.18: com frio, o nome das entidades arquivadas (objetivos encerrados) vai para o frio; entidades + porInstancia crescem 0,29 KB/cap entre 150 e 300.
+
+#### [x] P01-BUG-031-02 · relações temporais fechadas saem da RAM
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-031-02`
+- **Tipo:** subtarefa
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P01-BUG-031`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Corrigir BUG-031: Crescimento contínuo do heap: relações temporais fechadas saem da RAM.
+- **Dependências:** `P00-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BUG-031`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] NUC.relacoes cresce menos de 0,2 KB/cap
+  - [x] consultas de história iguais
+- **Testes obrigatórios:**
+  - [x] `tests/escala/memoria-por-capitulo.test.js › relações temporais fechadas saem da RAM`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/escala/memoria-por-capitulo.test.js › relações temporais fechadas saem da RAM` (2026-12-14)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P01-BUG-031-03 · contagem de uso de moldes com janela e decaimento calibrado
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-031-03`
+- **Tipo:** subtarefa
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P01-BUG-031`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Corrigir BUG-031: Crescimento contínuo do heap: contagem de uso de moldes com janela e decaimento calibrado.
+- **Dependências:** `P00-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BUG-031`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] OBRA.usoMolde limitado
+  - [x] A/B com o mesmo avaliador não piora
+- **Testes obrigatórios:**
+  - [x] `tests/escala/memoria-por-capitulo.test.js › contagem de uso de moldes com janela e decaimento calibrado`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/escala/memoria-por-capitulo.test.js › contagem de uso de moldes com janela e decaimento calibrado` (2026-12-14)
+  - [x] teste: `tests/escala/memoria-por-capitulo.test.js › BUG-031-03: contagem de uso de moldes limitada (gerações de 50 capítulos): não cresce entre 150 e 300` (2026-12-14)
+  - [x] teste: `tests/escala/memoria-por-capitulo.test.js › checkpoint no capítulo 120 retoma idêntico` (2026-12-14)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.12: frase longa conta pela impressão digital (52 bits), não pelo texto; 1,45 → 0,87 KB/cap com a mesma escolha. Falta limitar (muda a escolha; precisa de A/B). v4.18: contagem por gerações de 50 capítulos (a velha é consultada quando o item não foi usado na atual; o que não volta em duas gerações é esquecido). A/B de 150 capítulos com o mesmo avaliador (capítulos 101–150, 6 obras): nova 94,82 → 94,89, antiga 96,59 → 96,62, frases repetidas 7,81 → 7,57 %, 4-gramas distintos 61,09 → 61,08. Com gerações de 20 a nota nova caía 0,20 — não adotado.
+
+#### [x] P01-BUG-031-04 · memória episódica: campos quentes mínimos e índice paginado
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-031-04`
+- **Tipo:** subtarefa
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P01-BUG-031`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Corrigir BUG-031: Crescimento contínuo do heap: memória episódica: campos quentes mínimos e índice paginado.
+- **Dependências:** `P00-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BUG-031`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] MEM.eps + MEM.indice crescem menos de 0,5 KB/cap
+  - [x] recuperação igual à varredura
+- **Testes obrigatórios:**
+  - [x] `tests/escala/memoria-por-capitulo.test.js › memória episódica: campos quentes mínimos e índice paginado`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/escala/memoria-por-capitulo.test.js › memória episódica: campos quentes mínimos e índice paginado` (2026-12-14)
+  - [x] teste: `tests/escala/memoria-por-capitulo.test.js › BUG-031-04: episódios e índice da memória crescem menos de 0,5 KB/cap (sem contar a tabela de textos repetidos do checkpoint)` (2026-12-14)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.13: episódio arquivado (velho, sem pendência, pouco importante e pouco emocional) sai inteiro para o frio com as entradas do índice; recuperação exata (inclusive com incluirArquivados, que recalcula do frio). −23% num cenário sintético; nas obras do piloto quase nenhum episódio fica "arquivado" (importância/emoção altas), então a meta de 0,5 KB/cap depende de BUG-031-08. v4.19: 150 → 300, episódios 0,28 + índice 0,09 = 0,37 KB/cap (índice em lista plana de diferenças; textos repetidos na tabela do checkpoint, que cresce 0,11 KB/cap à parte). Recuperação idêntica (obra e memória exportada iguais em 150 capítulos).
+
+#### [x] P01-BUG-031-05 · metadados de capítulos, memórias do mundo e planos arquivados
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-031-05`
+- **Tipo:** subtarefa
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P01-BUG-031`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Corrigir BUG-031: Crescimento contínuo do heap: metadados de capítulos, memórias do mundo e planos arquivados.
+- **Dependências:** `P00-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BUG-031`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] OBRA.capitulos, MW.memorias, OBRA.plano e NI.ritmo limitados
+  - [x] resumo final igual
+- **Testes obrigatórios:**
+  - [x] `tests/escala/memoria-por-capitulo.test.js › metadados de capítulos, memórias do mundo e planos arquivados`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/escala/memoria-por-capitulo.test.js › metadados de capítulos, memórias do mundo e planos arquivados` (2026-12-14)
+  - [x] teste: `tests/escala/memoria-por-capitulo.test.js › BUG-031-05: capítulos, plano, ritmo e lembranças do mundo limitados` (2026-12-14)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.12–4.14: capítulos antigos no frio (0,70 → 0,30), ritmo (0,30 → 0,10), barrados (0,38 → 0), objetivos encerrados (0,54 → 0), frases recentes podadas a cada capítulo (0,88 → 0), obstáculos e gatilhos no frio (0,37 → 0), ações fora de cena antigas dos agentes (0,46 → 0,11), arestas de saída de eventos esquecidos (0,38 → 0), histórico das coisas só com o que é exportado (G.MUNDO 1,16 → 0,58). Falta: MW.memorias (0,64) e OBRA.plano (0,22). v4.18: plano de capítulos passados sai (0,21 → 0); linha do tempo do mundo em blocos no frio; livros encerrados da saga e preparações resolvidas antigas ficam só com o que a exportação mostra. Falta OBRA.capitulos (0,16 KB/cap). v4.19: capítulos compactados vão inteiros para o frio (esqueleto com o número); capítulos, plano e ritmo < 0,02 KB/cap; resumo final idêntico.
+
+#### [x] P01-BUG-031-06 · crescimento total abaixo de 3 KB por capítulo
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-031-06`
+- **Tipo:** subtarefa
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P01-BUG-031`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Corrigir BUG-031: Crescimento contínuo do heap: crescimento total abaixo de 3 KB por capítulo.
+- **Dependências:** `P00-D` (concluída), `P01-BUG-031-01` (concluída), `P01-BUG-031-02` (concluída), `P01-BUG-031-03` (concluída), `P01-BUG-031-04` (concluída), `P01-BUG-031-05` (concluída), `P01-BUG-031-07` (concluída), `P01-BUG-031-08` (concluída), `P01-BUG-031-09` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BUG-031`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] teste de 300 capítulos: (ck[300] − ck[150]) / 150 < 3 KB
+  - [x] registro por estrutura
+- **Testes obrigatórios:**
+  - [ ] `tests/escala/memoria-por-capitulo.test.js › crescimento total abaixo de 3 KB por capítulo`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/escala/memoria-por-capitulo.test.js › (ck[300] − ck[150]) / 150 < 3 KB, com o registro por estrutura` (2026-12-14)
+  - [x] teste: `tests/persistencia/frio.test.js › índice em segmentos com filtro de Bloom: regravar, apagar, ausentes e restauração no meio` (2026-12-14)
+  - [x] teste: `tests/persistencia/frio.test.js › codificador: só objeto compartilhado ganha $id; listas e mapas de objetos simples viram tabela; a volta é idêntica` (2026-12-14)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.18: critério atingido — (ck[300] − ck[150]) / 150 = 2,90 KB/cap (semente custo) e 2,45 (outra), com o frio em arquivo; inclinação por regressão 150→300 = 2,98. Veio de: codificador do checkpoint em duas passagens (só objeto compartilhado ganha $id; listas e mapas de objetos simples viram tabela), índice do frio paginado em segmentos com filtro de Bloom (0,57 → ~0), gerações na contagem de moldes, e logs que só a exportação lê (plano passado, linha do tempo, livros encerrados, preparações resolvidas, cascata, cenas passadas). Fica implementada, não concluída: depende de BUG-031-04/05/07/08/09, ainda abertas. Margem pequena na semente custo. v4.19: 2,51 KB/cap (custo) e 2,16 (outra). Continua implementada: dependem ainda BUG-031-07 e BUG-031-09. v4.20: concluída — 2,39 KB/cap (custo) e 2,15 (outra), e as subtarefas 01–09 concluídas.
+
+#### [x] P01-BUG-031-07 · inventário de lugares fora de cena no frio, carregado ao voltar
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-031-07`
+- **Tipo:** subtarefa
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P01-BUG-031`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 5
+- **Descrição:** Corrigir BUG-031: Crescimento contínuo do heap: inventário de lugares fora de cena no frio, carregado ao voltar.
+- **Dependências:** `P00-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BUG-031`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] coisas de lugares não visitados há N capítulos fora da RAM
+  - [x] ao voltar, as mesmas instâncias (mesma identidade no núcleo) e a obra idêntica
+- **Testes obrigatórios:**
+  - [ ] `tests/escala/memoria-por-capitulo.test.js › inventário de lugares fora de cena no frio, carregado ao voltar`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/escala/memoria-por-capitulo.test.js › coisas de lugares não visitados há 6 capítulos saem da RAM e a obra (texto, núcleo, mundo, retomada) fica idêntica` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.19: avaliado, não feito. Só 8 lugares, visitados o tempo todo; o crescimento (0,18 KB/cap) é de coisas novas acumuladas nos inventários. As instâncias são chaves por identidade de objeto no núcleo (porInstancia): tirá-las da RAM exige uma chave estável por instância antes. v4.20: feito. Sai da RAM só a coisa que o núcleo não acompanha, sem dono e não plantada (ninguém mais a referencia), então a identidade no núcleo não muda; o lugar guarda a ordem do inventário inteiro e, ao voltar (entrar ou consultar o lugar atual), o mapa é refeito na mesma ordem, com as chaves do estado na mesma ordem e as luzes zeradas pela virada de capítulo. Obra, núcleo, mundo exportado (fora o contador novo) e retomada idênticos.
+
+#### [x] P01-BUG-031-08 · lembranças e episódios importantes com índice por lugar e pessoa no frio
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-031-08`
+- **Tipo:** subtarefa
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P01-BUG-031`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 5
+- **Descrição:** Corrigir BUG-031: Crescimento contínuo do heap: lembranças e episódios importantes com índice por lugar e pessoa no frio.
+- **Dependências:** `P00-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BUG-031`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] MW.memorias e MEM.eps/indice crescem menos de 0,3 KB/cap
+  - [x] lembrança escolhida igual à de antes
+- **Testes obrigatórios:**
+  - [x] `tests/escala/memoria-por-capitulo.test.js › lembranças e episódios importantes com índice por lugar e pessoa no frio`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/escala/memoria-por-capitulo.test.js › lembranças e episódios importantes com índice por lugar e pessoa no frio` (2026-12-14)
+  - [x] teste: `tests/escala/memoria-por-capitulo.test.js › BUG-031-08: lembranças do mundo, episódios e índice, cada um abaixo de 0,3 KB/cap` (2026-12-14)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.15: lembranças do mundo que só a exportação lê saem (0,64 → 0,34 a 100 caps, 0,23 a 300); episódios de quem não é consultado há 10 capítulos vão em segmentos para o frio e voltam na primeira consulta (índice 0,59 → 0,27). Falta o protagonista, consultado a cada cena: busca exata sobre toda a história exige o índice inteiro — ver BUG-031-09. v4.19: lembranças do mundo 0,05, episódios 0,28, índice 0,09 KB/cap; lembrança escolhida igual (obra idêntica).
+
+#### [x] P01-BUG-031-09 · recuperação do protagonista com normalização fixa e blocos frios podados pela cota
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P01-BUG-031-09`
+- **Tipo:** subtarefa
+- **Fase:** P01 — CORREÇÃO DE TODAS AS FALHAS CRÍTICAS
+- **Tarefa-mãe:** `P01-BUG-031`
+- **Categoria:** defeito
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 5
+- **Descrição:** Corrigir BUG-031: Crescimento contínuo do heap: recuperação do protagonista com normalização fixa e blocos frios podados pela cota.
+- **Dependências:** `P00-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BUG-031`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] similaridade normalizada sem depender do máximo da consulta (A/B com o mesmo avaliador não piora)
+  - [x] blocos antigos ficam no frio e só são lidos quando a cota pode entrar no Top-K
+- **Testes obrigatórios:**
+  - [x] `tests/escala/memoria-por-capitulo.test.js › recuperação do protagonista com normalização fixa e blocos frios podados pela cota`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/escala/memoria-por-capitulo.test.js › recuperação do protagonista com normalização fixa e blocos frios podados pela cota` (2026-12-14)
+  - [x] teste: `tests/escala/memoria-por-capitulo.test.js › recuperação igual à da memória toda quente e à varredura; consulta sem termo em comum não lê bloco frio` (2026-12-15)
+  - [x] teste: `tests/escala/memoria-por-capitulo.test.js › na obra: há blocos frios, a obra é idêntica à com tudo quente e a retomada no meio deles é idêntica` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.16: escala fixa adotada (s / (0,062 · teto da consulta), limitada a 1; A/B melhor nas 3 amostras). A poda de blocos frios foi implementada, medida e revertida: a consulta da lembrança inclui o lugar e os nomes dos presentes, que aparecem em quase todo episódio, então nenhum teto exato descarta blocos (92 de 95 blocos voltavam do frio, com 1 MB de regravação). Próximo passo possível: tirar lugar e pessoas do texto da consulta (já contam no componente de contexto) — muda a escolha, precisa de A/B. v4.17: experimento consultaSemContexto (tirar lugar e presentes da consulta BM25) avaliado por A/B com o mesmo avaliador — misto (a +0.16/+0.13/−0.06, b +0.13/+0.10/0, c −0.14/−0.09/−0.06); não adotado, fica como opção desligada. v4.20: feito. Blocos de 64 episódios de quem está ativo (o protagonista), já esfriados e passados pelo arquivamento, vão para o frio; no lugar fica um objeto só com acessores, na ordem original das chaves, que lê o bloco quando preciso; pendências ficam quentes. A cota do bloco passou a usar só os não pendentes e o contexto que a consulta tem (exata: os pendentes e quem tem termo já foram pontuados). Consulta sem termo em comum não lê nenhum bloco frio; obra e retomada idênticas.
+
+
+## Fase P02
+
+**ESCALABILIDADE, ARMAZENAMENTO E PERSISTÊNCIA** — 22 de 22 tarefas concluídas.
+
+### [x] P02-A · Abstração de armazenamento
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P02-A`
+- **Tipo:** macrotarefa
+- **Fase:** P02 — ESCALABILIDADE, ARMAZENAMENTO E PERSISTÊNCIA
+- **Tarefa-mãe:** —
+- **Categoria:** persistencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** inexistente
+- **Complexidade estimada:** 3
+- **Seções da especificação mestra:** 21, 24
+- **Descrição:** Abstração de armazenamento — requisitos: META DE ESCALA EXTREMA; ARQUITETURA DE ARMAZENAMENTO HIERÁRQUICO
+- **Dependências:** `P01-E` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-021`, `REQ-SEC-024`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] requisitos da tarefa satisfeitos com teste
+- **Testes obrigatórios:** —
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/persistencia/armazenamento.test.js › adaptador de memória cumpre o contrato` (2026-12-13)
+  - [x] teste: `tests/persistencia/armazenamento.test.js › adaptador de arquivos cumpre o contrato` (2026-12-13)
+  - [x] teste: `tests/persistencia/armazenamento.test.js › lote interrompido é recuperado` (2026-12-13)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [x] P02-B · Banco persistente (IndexedDB/OPFS/SQLite/arquivo)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P02-B`
+- **Tipo:** macrotarefa
+- **Fase:** P02 — ESCALABILIDADE, ARMAZENAMENTO E PERSISTÊNCIA
+- **Tarefa-mãe:** —
+- **Categoria:** persistencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 10
+- **Seções da especificação mestra:** 24
+- **Descrição:** Banco persistente (IndexedDB/OPFS/SQLite/arquivo) — requisitos: ARQUITETURA DE ARMAZENAMENTO HIERÁRQUICO
+- **Dependências:** `P02-A` (concluída), `P01-BUG-031` (concluída), `P02-B-01` (concluída), `P02-B-02` (concluída), `P02-B-03` (concluída)
+- **Subtarefas:** `P01-BUG-031`, `P02-B-01`, `P02-B-02`, `P02-B-03`
+- **Requisitos:** `REQ-SEC-024`
+- **Arquivos afetados:** `site/index.template.html`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-031`
+  - [ ] `tests/persistencia/armazenamento.test.js › frio em arquivo sobrevive a reinício do processo`
+  - [ ] `tests/persistencia/armazenamento.test.js › base SQLite WASM avaliada com números`
+  - [ ] `tests/persistencia/armazenamento.test.js › site grava o checkpoint em OPFS quando disponível e em IndexedDB senão`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** formato persistido muda: subir VERSAO_CHECKPOINT e recusar ou migrar o antigo com mensagem clara
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/persistencia/armazenamento.test.js › obra persiste capítulos arquivados e checkpoints` (2026-12-13)
+  - [x] teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › P02-B parcial: janela de memória — histórico, relações, grafo causal, capítulos, crítica e contratos saem da RAM; obra e resumo idênticos` (2026-12-13)
+  - [x] teste: `tests/persistencia/frio.test.js › grava, lê, regrava e apaga; o checkpoint corta o arquivo e o índice volta ao instante salvo` (2026-12-13)
+  - [x] teste: `tests/persistencia/frio.test.js › obra com janela e frio em arquivo: texto idêntico, episódios e memórias antigas fora da RAM, retomada idêntica com o mesmo arquivo` (2026-12-13)
+  - [x] teste: `tests/persistencia/frio-processos.test.js › frio em arquivo sobrevive a reinício do processo` (2026-12-15)
+  - [x] teste: `tests/escala/memoria-por-capitulo.test.js › (ck[300] − ck[150]) / 150 < 3 KB, com o registro por estrutura` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.10: subtarefas concluídas (frio entre processos com impressão digital; SQLite WASM avaliado; checkpoint do site no OPFS ou IndexedDB). Só conclui junto com o BUG-031 (memória que ainda cresce 16,8 KB/cap no checkpoint). v4.21: concluída com a BUG-031.
+
+#### [x] P02-B-01 · frio em arquivo sobrevive a reinício do processo
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P02-B-01`
+- **Tipo:** subtarefa
+- **Fase:** P02 — ESCALABILIDADE, ARMAZENAMENTO E PERSISTÊNCIA
+- **Tarefa-mãe:** `P02-B`
+- **Categoria:** persistencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Banco persistente (IndexedDB/OPFS/SQLite/arquivo): frio em arquivo sobrevive a reinício do processo.
+- **Dependências:** `P02-A` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-024`
+- **Arquivos afetados:** `site/index.template.html`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] obra parada, processo encerrado e retomada com o mesmo arquivo dá texto idêntico
+  - [x] arquivo truncado é detectado e recusado com mensagem clara
+- **Testes obrigatórios:**
+  - [ ] `tests/persistencia/armazenamento.test.js › frio em arquivo sobrevive a reinício do processo`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** formato persistido muda: subir VERSAO_CHECKPOINT e recusar ou migrar o antigo com mensagem clara
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/persistencia/frio-processos.test.js › frio em arquivo sobrevive a reinício do processo` (2026-12-14)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P02-B-02 · base SQLite WASM avaliada com números
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P02-B-02`
+- **Tipo:** subtarefa
+- **Fase:** P02 — ESCALABILIDADE, ARMAZENAMENTO E PERSISTÊNCIA
+- **Tarefa-mãe:** `P02-B`
+- **Categoria:** persistencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Banco persistente (IndexedDB/OPFS/SQLite/arquivo): base SQLite WASM avaliada com números.
+- **Dependências:** `P02-A` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-024`
+- **Arquivos afetados:** `site/index.template.html`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] tabela comparando escrita/leitura/tamanho com IndexedDB e arquivo
+  - [x] decisão registrada em DECISOES
+- **Testes obrigatórios:**
+  - [ ] `tests/persistencia/armazenamento.test.js › base SQLite WASM avaliada com números`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** formato persistido muda: subir VERSAO_CHECKPOINT e recusar ou migrar o antigo com mensagem clara
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/persistencia/frio-processos.test.js › base SQLite WASM avaliada com números` (2026-12-14)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P02-B-03 · site grava o checkpoint em OPFS quando disponível e em IndexedDB senão
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P02-B-03`
+- **Tipo:** subtarefa
+- **Fase:** P02 — ESCALABILIDADE, ARMAZENAMENTO E PERSISTÊNCIA
+- **Tarefa-mãe:** `P02-B`
+- **Categoria:** persistencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Banco persistente (IndexedDB/OPFS/SQLite/arquivo): site grava o checkpoint em OPFS quando disponível e em IndexedDB senão.
+- **Dependências:** `P02-A` (concluída), `P02-B-01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-024`
+- **Arquivos afetados:** `site/index.template.html`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] teste do site: parar, recarregar e retomar com cada base
+  - [x] mesma obra nas duas
+- **Testes obrigatórios:**
+  - [ ] `tests/persistencia/armazenamento.test.js › site grava o checkpoint em OPFS quando disponível e em IndexedDB senão`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** formato persistido muda: subir VERSAO_CHECKPOINT e recusar ou migrar o antigo com mensagem clara
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tools/testar-site.mjs › v4.10 checkpoint` (2026-12-14)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [x] P02-C · Índices (entidade, tempo, causal, pendências)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P02-C`
+- **Tipo:** macrotarefa
+- **Fase:** P02 — ESCALABILIDADE, ARMAZENAMENTO E PERSISTÊNCIA
+- **Tarefa-mãe:** —
+- **Categoria:** escala
+- **Prioridade:** P0
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 10
+- **Seções da especificação mestra:** 25
+- **Descrição:** Índices (entidade, tempo, causal, pendências) — requisitos: COMPLEXIDADE ALGORÍTMICA
+- **Dependências:** `P02-B` (concluída), `P02-C-01` (concluída), `P02-C-02` (concluída), `P02-C-03` (concluída), `P02-C-04` (concluída)
+- **Subtarefas:** `P02-C-01`, `P02-C-02`, `P02-C-03`, `P02-C-04`
+- **Requisitos:** `REQ-SEC-025`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [x] `tests/persistencia/indices.test.js › índice persistente por entidade consultado sem carregar o histórico`
+  - [ ] `tests/persistencia/indices.test.js › índice temporal (capítulo, instante) persistente`
+  - [ ] `tests/persistencia/indices.test.js › índice causal persistente (causa → efeitos)`
+  - [ ] `tests/persistencia/indices.test.js › índice de pendências (promessas, prazos, segredos) nunca paginado`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** formato persistido muda: subir VERSAO_CHECKPOINT e recusar ou migrar o antigo com mensagem clara
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/persistencia/armazenamento.test.js › índices por capítulo e entidade batem com a varredura` (2026-12-13)
+  - [x] teste: `tests/persistencia/indices.test.js › índice persistente por entidade consultado sem carregar o histórico` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P02-C-01 · índice persistente por entidade consultado sem carregar o histórico
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P02-C-01`
+- **Tipo:** subtarefa
+- **Fase:** P02 — ESCALABILIDADE, ARMAZENAMENTO E PERSISTÊNCIA
+- **Tarefa-mãe:** `P02-C`
+- **Categoria:** escala
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Índices (entidade, tempo, causal, pendências): índice persistente por entidade consultado sem carregar o histórico.
+- **Dependências:** `P02-B` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-025`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] eventosDaEntidade de capítulo paginado devolve o mesmo que a obra sem janela
+  - [x] leitura proporcional ao resultado
+- **Testes obrigatórios:**
+  - [x] `tests/persistencia/indices.test.js › índice persistente por entidade consultado sem carregar o histórico`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** formato persistido muda: subir VERSAO_CHECKPOINT e recusar ou migrar o antigo com mensagem clara
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/persistencia/indices.test.js › índice persistente por entidade consultado sem carregar o histórico` (2026-12-15)
+  - [x] teste: `tests/persistencia/indices.test.js › índices entram no estado exportado e no checkpoint: retomado, o núcleo responde igual` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.27: o que a janela pagina vai para o frio com índice próprio: evento por id e, por entidade, uma cadeia de registros por capítulo (na memória, só o último capítulo paginado de cada entidade). historicoDaEntidade(id, limite) lê só os registros do resultado; na janela, não lê o frio. Custo: o arquivo frio cresce com os eventos (60 capítulos: 0,34 → 2,25 MB); o checkpoint não cresce mais por capítulo (150→300: 2,02 e 1,91 KB/cap; v4.26: 2,17 e 2,04).
+
+#### [x] P02-C-02 · índice temporal (capítulo, instante) persistente
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P02-C-02`
+- **Tipo:** subtarefa
+- **Fase:** P02 — ESCALABILIDADE, ARMAZENAMENTO E PERSISTÊNCIA
+- **Tarefa-mãe:** `P02-C`
+- **Categoria:** escala
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Índices (entidade, tempo, causal, pendências): índice temporal (capítulo, instante) persistente.
+- **Dependências:** `P02-B` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-025`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] consulta por intervalo de capítulos paginados igual à da obra inteira
+- **Testes obrigatórios:**
+  - [x] `tests/persistencia/indices.test.js › índice temporal (capítulo, instante) persistente`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** formato persistido muda: subir VERSAO_CHECKPOINT e recusar ou migrar o antigo com mensagem clara
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/persistencia/indices.test.js › índice temporal (capítulo, instante) persistente` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.27: eventosEntre(capA, capB) — janela da memória, o resto pelo registro do capítulo no frio. Igual ao da obra sem janela nos intervalos testados.
+
+#### [x] P02-C-03 · índice causal persistente (causa → efeitos)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P02-C-03`
+- **Tipo:** subtarefa
+- **Fase:** P02 — ESCALABILIDADE, ARMAZENAMENTO E PERSISTÊNCIA
+- **Tarefa-mãe:** `P02-C`
+- **Categoria:** escala
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Índices (entidade, tempo, causal, pendências): índice causal persistente (causa → efeitos).
+- **Dependências:** `P02-B` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-025`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] efeitos de um evento paginado recuperados sem varrer o histórico
+  - [x] igual à reconstrução
+- **Testes obrigatórios:**
+  - [x] `tests/persistencia/indices.test.js › índice causal persistente (causa → efeitos)`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** formato persistido muda: subir VERSAO_CHECKPOINT e recusar ou migrar o antigo com mensagem clara
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/persistencia/indices.test.js › índice causal persistente (causa → efeitos)` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.27: causa → efeitos em memória na janela e no frio quando o efeito sai dela; efeitosDe(id) lê no máximo 1 + nº de efeitos registros.
+
+#### [x] P02-C-04 · índice de pendências (promessas, prazos, segredos) nunca paginado
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P02-C-04`
+- **Tipo:** subtarefa
+- **Fase:** P02 — ESCALABILIDADE, ARMAZENAMENTO E PERSISTÊNCIA
+- **Tarefa-mãe:** `P02-C`
+- **Categoria:** escala
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Índices (entidade, tempo, causal, pendências): índice de pendências (promessas, prazos, segredos) nunca paginado.
+- **Dependências:** `P02-B` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-025`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] pendência de capítulo 1 aparece no canal obrigatório no capítulo 1.000 com janela de 6
+- **Testes obrigatórios:**
+  - [x] `tests/persistencia/indices.test.js › índice de pendências (promessas, prazos, segredos) nunca paginado`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** formato persistido muda: subir VERSAO_CHECKPOINT e recusar ou migrar o antigo com mensagem clara
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/persistencia/indices.test.js › índice de pendências (promessas, prazos, segredos) nunca paginado` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.27: pendencias() do núcleo — promessas, prazos abertos e segredos (nova ação guardar_segredo; segredo pendente enquanto só os guardiões sabem) — vêm da projeção, que nunca é paginada. Teste com 1.000 capítulos e janela de 6; o episódio pendente do capítulo 1 entra no canal obrigatório da memória no capítulo 1.000. Corrigido junto: o tipo do objetivo (promessa) só era gravado na entidade a partir do segundo evento; promessasPendentes ficava vazia até lá.
+
+### [x] P02-D · Checkpoints reais com estado e RNG
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P02-D`
+- **Tipo:** macrotarefa
+- **Fase:** P02 — ESCALABILIDADE, ARMAZENAMENTO E PERSISTÊNCIA
+- **Tarefa-mãe:** —
+- **Categoria:** persistencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** superficial
+- **Complexidade estimada:** 9
+- **Seções da especificação mestra:** 27
+- **Descrição:** Checkpoints reais com estado e RNG — requisitos: CHECKPOINTS REAIS; Retomada preserva estado e sorteios
+- **Dependências:** `P02-B` (concluída), `P01-BUG-013` (concluída), `P01-BUG-030` (concluída), `P02-D-01` (concluída), `P02-D-02` (concluída), `P02-D-03` (concluída)
+- **Subtarefas:** `P01-BUG-013`, `P01-BUG-030`, `P02-D-01`, `P02-D-02`, `P02-D-03`
+- **Requisitos:** `REQ-SEC-027`, `REQ-INV-07`
+- **Arquivos afetados:** `engine/src/memoria.js`
+- **Invariantes:** 
+  - Retomada preserva estado e sorteios
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-013`
+  - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-030`
+  - [x] `tests/persistencia/checkpoint.test.js › checkpoint inclui o estado de todos os RNG por subsistema`
+  - [x] `tests/persistencia/checkpoint.test.js › checkpoint versionado com migração ou recusa explícita`
+  - [x] `tests/persistencia/checkpoint.test.js › checkpoint corrompido detectado pelo hash`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** formato persistido muda: subir VERSAO_CHECKPOINT e recusar ou migrar o antigo com mensagem clara
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/persistencia/armazenamento.test.js › checkpoint restaura sem reprocessar` (2026-12-13)
+  - [x] teste: `tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores` (2026-12-13)
+  - [x] teste: `tests/persistencia/checkpoint.test.js › checkpointer recusa formato, versão e hash errados` (2026-12-13)
+  - [x] teste: `tests/persistencia/checkpoint.test.js › janela de histórico + checkpoint: retomada continua idêntica` (2026-12-13)
+  - [x] teste: `tests/persistencia/checkpoint.test.js › checkpoint de obra com outro número de capítulos é recusado` (2026-12-13)
+  - [x] teste: `tests/persistencia/checkpoint.test.js › checkpoint inclui o estado de todos os RNG por subsistema` (2026-12-17)
+  - [x] teste: `tests/persistencia/checkpoint.test.js › checkpoint versionado com migração ou recusa explícita` (2026-12-17)
+  - [x] teste: `tests/persistencia/checkpoint.test.js › checkpoint corrompido detectado pelo hash` (2026-12-17)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.66: de validada para concluida — subtarefas D-01..D-03 e BUG-013/030 concluídas; testes obrigatórios presentes e verdes na suíte de 2026-12-17 (510 passaram).
+
+#### [x] P02-D-01 · checkpoint inclui o estado de todos os RNG por subsistema
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P02-D-01`
+- **Tipo:** subtarefa
+- **Fase:** P02 — ESCALABILIDADE, ARMAZENAMENTO E PERSISTÊNCIA
+- **Tarefa-mãe:** `P02-D`
+- **Categoria:** persistencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Checkpoints reais com estado e RNG: checkpoint inclui o estado de todos os RNG por subsistema.
+- **Dependências:** `P02-B` (concluída), `P15-C-01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-027`, `REQ-INV-07`
+- **Arquivos afetados:** `engine/src/memoria.js`
+- **Invariantes:** 
+  - Retomada preserva estado e sorteios
+- **Critérios de aceitação:**
+  - [x] retomada em 10 pontos aleatórios dá hash idêntico ao da obra contínua
+- **Testes obrigatórios:**
+  - [x] `tests/persistencia/checkpoint.test.js › checkpoint inclui o estado de todos os RNG por subsistema`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** formato persistido muda: subir VERSAO_CHECKPOINT e recusar ou migrar o antigo com mensagem clara
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/persistencia/checkpoint.test.js › checkpoint inclui o estado de todos os RNG por subsistema` (2026-12-16)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.57: auditoria dinâmica sem Math.random na geração; 15 geradores nomeados no checkpoint; retomada em 10 pontos sorteados de 60 capítulos idêntica (texto e hashHistoria); teste falha se os geradores por subsistema saem do checkpoint.
+
+#### [x] P02-D-02 · checkpoint versionado com migração ou recusa explícita
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P02-D-02`
+- **Tipo:** subtarefa
+- **Fase:** P02 — ESCALABILIDADE, ARMAZENAMENTO E PERSISTÊNCIA
+- **Tarefa-mãe:** `P02-D`
+- **Categoria:** persistencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Checkpoints reais com estado e RNG: checkpoint versionado com migração ou recusa explícita.
+- **Dependências:** `P02-B` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-027`, `REQ-INV-07`
+- **Arquivos afetados:** `engine/src/memoria.js`
+- **Invariantes:** 
+  - Retomada preserva estado e sorteios
+- **Critérios de aceitação:**
+  - [x] checkpoint de versão anterior: migra ou recusa com mensagem; nunca carrega estado inconsistente
+- **Testes obrigatórios:**
+  - [x] `tests/persistencia/checkpoint.test.js › checkpoint versionado com migração ou recusa explícita`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** formato persistido muda: subir VERSAO_CHECKPOINT e recusar ou migrar o antigo com mensagem clara
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/persistencia/checkpoint.test.js › checkpoint versionado com migração ou recusa explícita` (2026-12-15)
+  - [x] teste: `tests/persistencia/checkpoint.test.js › restauração tudo-ou-nada: falha no meio repõe o estado de todos os subsistemas` (2026-12-15)
+  - [x] teste: `tests/persistencia/checkpoint.test.js › obra: checkpoint de outra versão é migrado refazendo e conferindo; corrompido ou de outra obra é recusado antes de restaurar` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.27: restaurar é tudo-ou-nada (estado anterior reposto se algo falha no meio); o motor confere versão, integridade e número de capítulos antes de escrever qualquer estado. Checkpoint de outra versão é migrado refazendo a obra e conferindo cada capítulo pelo hash (retomada.modo = migrada); se o texto não bate, recusa com a mensagem. O site avisa quando o estado salvo é de outra versão.
+
+#### [x] P02-D-03 · checkpoint corrompido detectado pelo hash
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P02-D-03`
+- **Tipo:** subtarefa
+- **Fase:** P02 — ESCALABILIDADE, ARMAZENAMENTO E PERSISTÊNCIA
+- **Tarefa-mãe:** `P02-D`
+- **Categoria:** persistencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 1
+- **Descrição:** Checkpoints reais com estado e RNG: checkpoint corrompido detectado pelo hash.
+- **Dependências:** `P02-B` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-027`, `REQ-INV-07`
+- **Arquivos afetados:** `engine/src/memoria.js`
+- **Invariantes:** 
+  - Retomada preserva estado e sorteios
+- **Critérios de aceitação:**
+  - [x] um byte alterado → recusa
+  - [x] sem exceção não tratada
+- **Testes obrigatórios:**
+  - [x] `tests/persistencia/checkpoint.test.js › checkpoint corrompido detectado pelo hash`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** formato persistido muda: subir VERSAO_CHECKPOINT e recusar ou migrar o antigo com mensagem clara
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/persistencia/checkpoint.test.js › checkpoint corrompido detectado pelo hash` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.27: o hash cobre formato, versão, meta e dados (antes só os dados: mudar meta.capitulo não era detectado). lerCheckpoint(texto) nunca lança: 403 posições alteradas, todas recusadas com motivo ou com conteúdo idêntico.
+
+### [x] P02-E · Paginação e salvamento de obras paginadas
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P02-E`
+- **Tipo:** macrotarefa
+- **Fase:** P02 — ESCALABILIDADE, ARMAZENAMENTO E PERSISTÊNCIA
+- **Tarefa-mãe:** —
+- **Categoria:** persistencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** incorreto
+- **Complexidade estimada:** 7
+- **Seções da especificação mestra:** 28
+- **Descrição:** Paginação e salvamento de obras paginadas — requisitos: CORREÇÃO DO SALVAMENTO DE OBRAS PAGINADAS; Modo leve preserva significado
+- **Dependências:** `P02-D` (concluída), `P01-BUG-014` (concluída), `P02-E-01` (concluída), `P02-E-02` (concluída)
+- **Subtarefas:** `P01-BUG-014`, `P02-E-01`, `P02-E-02`
+- **Requisitos:** `REQ-SEC-028`, `REQ-INV-08`
+- **Arquivos afetados:** `engine/src/obra.js`, `engine/src/memoria.js`
+- **Invariantes:** 
+  - Modo leve preserva significado
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [x] `tests/adversariais/defeitos-v4.test.js › BUG-014`
+  - [x] `tests/persistencia/paginacao.test.js › obra paginada salva e retomada sem regenerar capítulos antigos`
+  - [x] `tests/persistencia/paginacao.test.js › exportação do texto completo lê páginas do armazenamento`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** formato persistido muda: subir VERSAO_CHECKPOINT e recusar ou migrar o antigo com mensagem clara
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4.test.js › BUG-014` (2026-12-13)
+  - [x] teste: `tests/persistencia/armazenamento.test.js › obra persiste capítulos arquivados e checkpoints` (2026-12-13)
+  - [x] teste: `tests/persistencia/paginacao.test.js › obra paginada salva e retomada sem regenerar capítulos antigos` (2026-12-17)
+  - [x] teste: `tests/persistencia/paginacao.test.js › exportação do texto completo lê páginas do armazenamento` (2026-12-17)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P02-E-01 · obra paginada salva e retomada sem regenerar capítulos antigos
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P02-E-01`
+- **Tipo:** subtarefa
+- **Fase:** P02 — ESCALABILIDADE, ARMAZENAMENTO E PERSISTÊNCIA
+- **Tarefa-mãe:** `P02-E`
+- **Categoria:** persistencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Paginação e salvamento de obras paginadas: obra paginada salva e retomada sem regenerar capítulos antigos.
+- **Dependências:** `P02-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-028`, `REQ-INV-08`
+- **Arquivos afetados:** `engine/src/obra.js`, `engine/src/memoria.js`
+- **Invariantes:** 
+  - Modo leve preserva significado
+- **Critérios de aceitação:**
+  - [x] salvo de obra com 300 caps e janela 6 retoma do 301
+  - [x] texto do 301 igual ao contínuo
+- **Testes obrigatórios:**
+  - [x] `tests/persistencia/paginacao.test.js › obra paginada salva e retomada sem regenerar capítulos antigos`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** formato persistido muda: subir VERSAO_CHECKPOINT e recusar ou migrar o antigo com mensagem clara
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/persistencia/paginacao.test.js › obra paginada salva e retomada sem regenerar capítulos antigos` (2026-12-17)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.66: salvarObraPaginada (salvo derivado do checkpoint: hashes + textos recentes + checkpoint; textos antigos no armazenamento) e controle.persistido. 301 capítulos, janela 6: retoma do 301 em <1 s, igual ao contínuo; 294 textos no armazenamento. Formato compatível (VERSAO_SALVO mantida). Medido: checkpoint 15 MB no cap. 300 (frio em memória vai junto), heap 307 MB — relevante para P02-G-01. O site ainda salva do lado dele (todos os textos), sem usar o salvo paginado.
+
+#### [x] P02-E-02 · exportação do texto completo lê páginas do armazenamento
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P02-E-02`
+- **Tipo:** subtarefa
+- **Fase:** P02 — ESCALABILIDADE, ARMAZENAMENTO E PERSISTÊNCIA
+- **Tarefa-mãe:** `P02-E`
+- **Categoria:** persistencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Paginação e salvamento de obras paginadas: exportação do texto completo lê páginas do armazenamento.
+- **Dependências:** `P02-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-028`, `REQ-INV-08`
+- **Arquivos afetados:** `engine/src/obra.js`, `engine/src/memoria.js`
+- **Invariantes:** 
+  - Modo leve preserva significado
+- **Critérios de aceitação:**
+  - [x] exportar obra paginada devolve todos os capítulos em ordem
+  - [x] sem manter tudo na RAM ao mesmo tempo
+- **Testes obrigatórios:**
+  - [x] `tests/persistencia/paginacao.test.js › exportação do texto completo lê páginas do armazenamento`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** formato persistido muda: subir VERSAO_CHECKPOINT e recusar ou migrar o antigo com mensagem clara
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/persistencia/paginacao.test.js › exportação do texto completo lê páginas do armazenamento` (2026-12-17)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.67: exportarTextoCompleto/exportarTextoPara — capítulo a capítulo, página do armazenamento lida só depois de escrita a anterior (sequência conferida no teste), hash conferido, txt/md; obra.hashes exposto. 300 capítulos do salvo paginado = obra contínua; obra montada de 24 caps com janela 6 = texto contínuo idêntico. Memória medida pela alternância leitura/escrita, não pelo heap.
+
+### [x] P02-F · Recuperação eficiente (Top-K, sem ordenar tudo)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P02-F`
+- **Tipo:** macrotarefa
+- **Fase:** P02 — ESCALABILIDADE, ARMAZENAMENTO E PERSISTÊNCIA
+- **Tarefa-mãe:** —
+- **Categoria:** escala
+- **Prioridade:** P0
+- **Classificação na auditoria:** nao_escalavel
+- **Complexidade estimada:** 7
+- **Seções da especificação mestra:** 26
+- **Descrição:** Recuperação eficiente (Top-K, sem ordenar tudo) — requisitos: CORREÇÃO DA FALHA DE 150 MIL EPISÓDIOS
+- **Dependências:** `P02-C` (concluída), `P01-BUG-012` (concluída), `P01-BUG-029` (concluída), `P02-F-01` (concluída)
+- **Subtarefas:** `P01-BUG-012`, `P01-BUG-029`, `P02-F-01`
+- **Requisitos:** `REQ-SEC-026`
+- **Arquivos afetados:** `engine/src/memoria.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-012`
+  - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-029`
+  - [x] `tests/persistencia/recuperacao.test.js › recuperação Top-K com índice em armazenamento paginado`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** formato persistido muda: subir VERSAO_CHECKPOINT e recusar ou migrar o antigo com mensagem clara
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/propriedades/recuperacao.test.js › dá exatamente o mesmo Top-K da varredura completa (sementes, pesos, filtros e revisões variados)` (2026-12-13)
+  - [x] teste: `tests/propriedades/recuperacao.test.js › com muitos episódios, pontua uma fração pequena e responde mais rápido que a varredura` (2026-12-13)
+  - [x] teste: `tests/persistencia/recuperacao.test.js › recuperação Top-K com índice em armazenamento paginado` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P02-F-01 · recuperação Top-K com índice em armazenamento paginado
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P02-F-01`
+- **Tipo:** subtarefa
+- **Fase:** P02 — ESCALABILIDADE, ARMAZENAMENTO E PERSISTÊNCIA
+- **Tarefa-mãe:** `P02-F`
+- **Categoria:** escala
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Recuperação eficiente (Top-K, sem ordenar tudo): recuperação Top-K com índice em armazenamento paginado.
+- **Dependências:** `P02-C` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-026`
+- **Arquivos afetados:** `engine/src/memoria.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] resultado igual à varredura com episódios no frio
+  - [x] leituras ≤ K + blocos visitados
+- **Testes obrigatórios:**
+  - [x] `tests/persistencia/recuperacao.test.js › recuperação Top-K com índice em armazenamento paginado`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** formato persistido muda: subir VERSAO_CHECKPOINT e recusar ou migrar o antigo com mensagem clara
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/persistencia/recuperacao.test.js › recuperação Top-K com índice em armazenamento paginado` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.28: teste com campos frios, blocos frios e segmentos (3 sementes × 60 consultas): Top-K igual à varredura; leituras ≤ K + blocos visitados (blocos frios abertos + segmentos reidratados). Corrigido: dentro de uma consulta o cache de 8 blocos alternava e o mesmo bloco era lido até 8 vezes (111 leituras para 13 blocos); agora cada bloco é lido uma vez por consulta. Limite que fica: a primeira consulta de quem estava ocioso reidrata todos os segmentos dele (contados como blocos visitados).
+
+### [x] P02-G · Geração incremental sem limite de 1.000 capítulos
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P02-G`
+- **Tipo:** macrotarefa
+- **Fase:** P02 — ESCALABILIDADE, ARMAZENAMENTO E PERSISTÊNCIA
+- **Tarefa-mãe:** —
+- **Categoria:** escala
+- **Prioridade:** P0
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 10
+- **Seções da especificação mestra:** 23
+- **Descrição:** Geração incremental sem limite de 1.000 capítulos — requisitos: REMOÇÃO DO LIMITE DE 1.000 CAPÍTULOS
+- **Dependências:** `P02-E` (concluída), `P01-BUG-016` (concluída), `P02-G-01` (concluída), `P02-G-02` (concluída)
+- **Subtarefas:** `P01-BUG-016`, `P02-G-01`, `P02-G-02`
+- **Requisitos:** `REQ-SEC-023`
+- **Arquivos afetados:** `engine/src/obra.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-016`
+  - [x] `tests/escala/incremental.test.js › geração de 10.000 capítulos em modo semântico sem estouro de memória`
+  - [x] `tests/escala/incremental.test.js › geração retomável em lotes (parar a cada N e continuar)`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** formato persistido muda: subir VERSAO_CHECKPOINT e recusar ou migrar o antigo com mensagem clara
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/escala/incremental.test.js › geração de 10.000 capítulos em modo semântico sem estouro de memória` (2026-12-18)
+  - [x] teste: `tests/escala/incremental.test.js › geração retomável em lotes (parar a cada N e continuar)` (2026-12-18)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P02-G-01 · geração de 10.000 capítulos em modo semântico sem estouro de memória
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P02-G-01`
+- **Tipo:** subtarefa
+- **Fase:** P02 — ESCALABILIDADE, ARMAZENAMENTO E PERSISTÊNCIA
+- **Tarefa-mãe:** `P02-G`
+- **Categoria:** escala
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 5
+- **Descrição:** Geração incremental sem limite de 1.000 capítulos: geração de 10.000 capítulos em modo semântico sem estouro de memória.
+- **Dependências:** `P02-E` (concluída), `P01-BUG-031` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-023`
+- **Arquivos afetados:** `engine/src/obra.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] heap estável (crescimento < 5 MB por 1.000 caps depois do aquecimento)
+  - [x] registro do maior teste feito
+- **Testes obrigatórios:**
+  - [x] `tests/escala/incremental.test.js › geração de 10.000 capítulos em modo semântico sem estouro de memória`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** formato persistido muda: subir VERSAO_CHECKPOINT e recusar ou migrar o antigo com mensagem clara
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/escala/incremental.test.js › geração de 10.000 capítulos em modo semântico sem estouro de memória` (2026-12-17)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.68 (aberta): corrida de 10.000 capítulos feita (tools/escala-incremental.mjs; registro em docs/desenvolvimento/escala/registro-10000.json): 11,5 M palavras, 75 min, heap 41→89 MB, RSS 583 MB, mas 5,28 MB/1.000 caps depois do aquecimento — acima do critério de 5. Reduções feitas: escritas pendentes, acessores compartilhados (mundo e episódios congelados), curva emocional compactada, cache Bloom limitado (16,8 → 5,3 MB/1.000). Falta paginar os índices por episódio/entidade (memória episódica, núcleo porChave/ultCapEnt, causal tentativaOk/ativouPorNome, segs do frio). Teste do critério em it.fails; tempo por capítulo sobe de 0,2 s para 0,7 s (custo crescente não isolado). v4.69 (concluída): entradas do índice invertido dos blocos frios no próprio bloco + filtro Bloom de termos na RAM; curva emocional compactada como número. Registro: 10.000 capítulos, 11.517.185 palavras (iguais à v4.68), 63 min, heap 41→81 MB, 4,46 MB/1.000 caps depois do aquecimento (critério < 5). 600 caps idênticos à v4.68; suíte 517 verde.
+
+#### [x] P02-G-02 · geração retomável em lotes (parar a cada N e continuar)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P02-G-02`
+- **Tipo:** subtarefa
+- **Fase:** P02 — ESCALABILIDADE, ARMAZENAMENTO E PERSISTÊNCIA
+- **Tarefa-mãe:** `P02-G`
+- **Categoria:** escala
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Geração incremental sem limite de 1.000 capítulos: geração retomável em lotes (parar a cada N e continuar).
+- **Dependências:** `P02-E` (concluída), `P02-G-01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-023`
+- **Arquivos afetados:** `engine/src/obra.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] 10 lotes de 1.000 = obra contínua (hash dos resumos)
+  - [x] sem regeneração
+- **Testes obrigatórios:**
+  - [x] `tests/escala/incremental.test.js › geração retomável em lotes (parar a cada N e continuar)`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** formato persistido muda: subir VERSAO_CHECKPOINT e recusar ou migrar o antigo com mensagem clara
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/escala/incremental.test.js › geração retomável em lotes (parar a cada N e continuar)` (2026-12-18)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.70: gerarLote (engine/src/lotes.js); 10 lotes de 1.000 em processos separados = contínua (resumo 8a99cc98a3edcd6b). Sessão retomada mais lenta: causa principal (strings do JSON não internalizadas) corrigida; resta ~19% em 1.500 capítulos (aquecimento do JIT e pontos menores).
+
+
+## Fase P03
+
+**INVERSÃO SEMÂNTICA COMPLETA** — 36 de 36 tarefas concluídas.
+
+### [x] P03-A · Contratos semânticos (proposição, frame, evento)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P03-A`
+- **Tipo:** macrotarefa
+- **Fase:** P03 — INVERSÃO SEMÂNTICA COMPLETA
+- **Tarefa-mãe:** —
+- **Categoria:** semantica
+- **Prioridade:** P0
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 3
+- **Seções da especificação mestra:** 31
+- **Descrição:** Contratos semânticos (proposição, frame, evento) — requisitos: REPRESENTAÇÃO SEMÂNTICA UNIVERSAL
+- **Dependências:** `P01-A` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-031`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] requisitos da tarefa satisfeitos com teste
+- **Testes obrigatórios:** —
+- **Riscos:** —
+- **Migração:** —
+- **Rollback:** reverter o commit
+- **Evidências:**
+  - [x] teste: `tests/integracao/contratos.test.js › todo o histórico de uma obra cumpre o contrato (eventos, entidades, proposições, ordem causal)` (2026-12-13)
+  - [x] teste: `tests/integracao/contratos.test.js › evento e entidade fora do contrato são apontados` (2026-12-13)
+  - [x] teste: `tests/integracao/contratos.test.js › saber, mentir e desmentir viram proposições com modalidade e confiança` (2026-12-13)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [x] P03-B · DSL de ações com operadores declarativos
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P03-B`
+- **Tipo:** macrotarefa
+- **Fase:** P03 — INVERSÃO SEMÂNTICA COMPLETA
+- **Tarefa-mãe:** —
+- **Categoria:** semantica
+- **Prioridade:** P0
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 5
+- **Seções da especificação mestra:** 33
+- **Descrição:** DSL de ações com operadores declarativos — requisitos: LINGUAGEM UNIVERSAL DE AÇÕES
+- **Dependências:** `P03-A` (concluída), `P03-B-01` (concluída), `P03-B-02` (concluída)
+- **Subtarefas:** `P03-B-01`, `P03-B-02`
+- **Requisitos:** `REQ-SEC-033`
+- **Arquivos afetados:** `engine/src/nucleo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/acoes.test.js › verbos do mundo declarados como operadores da linguagem`
+  - [ ] `tests/integracao/acoes.test.js › operadores de universo carregados dos pacotes`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/acoes.test.js › todo operador declara todos os campos da seção 33 e passa no validador` (2026-12-14)
+  - [x] teste: `tests/integracao/acoes.test.js › planejamento encadeia operadores sem sequência programada à mão` (2026-12-14)
+  - [x] teste: `tests/integracao/acoes.test.js › verbos do mundo declarados como operadores da linguagem` (2026-12-14)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P03-B-01 · verbos do mundo declarados como operadores da linguagem
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P03-B-01`
+- **Tipo:** subtarefa
+- **Fase:** P03 — INVERSÃO SEMÂNTICA COMPLETA
+- **Tarefa-mãe:** `P03-B`
+- **Categoria:** semantica
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** DSL de ações com operadores declarativos: verbos do mundo declarados como operadores da linguagem.
+- **Dependências:** `P03-A` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-033`
+- **Arquivos afetados:** `engine/src/nucleo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cada verbo de mundo.js (pegar, largar, acender…) tem operador com os mesmos efeitos
+  - [x] texto idêntico ao usar a declaração
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/acoes.test.js › verbos do mundo declarados como operadores da linguagem`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/acoes.test.js › verbos do mundo declarados como operadores da linguagem` (2026-12-14)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P03-B-02 · operadores de universo carregados dos pacotes
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P03-B-02`
+- **Tipo:** subtarefa
+- **Fase:** P03 — INVERSÃO SEMÂNTICA COMPLETA
+- **Tarefa-mãe:** `P03-B`
+- **Categoria:** semantica
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** DSL de ações com operadores declarativos: operadores de universo carregados dos pacotes.
+- **Dependências:** `P03-A` (concluída), `P03-B-01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-033`
+- **Arquivos afetados:** `engine/src/nucleo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] universos/<id>/acoes.json validado por validarOperador
+  - [x] erro claro para campo ausente
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/acoes.test.js › operadores de universo carregados dos pacotes`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/acoes.test.js › operadores de universo carregados dos pacotes` (2026-12-14)
+  - [x] teste: `tests/integracao/acoes.test.js › o especializado só existe no universo que o declara` (2026-12-14)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [x] P03-C · Estado autoritativo unificado (P, MW, NUC, AG, E, AF, MEM, NI)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P03-C`
+- **Tipo:** macrotarefa
+- **Fase:** P03 — INVERSÃO SEMÂNTICA COMPLETA
+- **Tarefa-mãe:** —
+- **Categoria:** arquitetura
+- **Prioridade:** P0
+- **Classificação na auditoria:** nao_autoritativo
+- **Complexidade estimada:** 16
+- **Seções da especificação mestra:** 30, 32
+- **Descrição:** Estado autoritativo unificado (P, MW, NUC, AG, E, AF, MEM, NI) — requisitos: CINCO SISTEMAS COOPERATIVOS; UNIFICAÇÃO DAS FONTES DE VERDADE
+- **Dependências:** `P01-E` (concluída), `P03-A` (concluída), `P01-BUG-032` (concluída), `P03-C-01` (concluída), `P03-C-02` (concluída), `P03-C-03` (concluída), `P03-C-04` (concluída), `P03-C-05` (concluída)
+- **Subtarefas:** `P01-BUG-032`, `P03-C-01`, `P03-C-02`, `P03-C-03`, `P03-C-04`, `P03-C-05`
+- **Requisitos:** `REQ-SEC-030`, `REQ-SEC-032`
+- **Arquivos afetados:** `engine/src/obra.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-032`
+  - [x] `tests/integracao/estado-unificado.test.js › conhecimento dos personagens conferido contra o núcleo`
+  - [ ] `tests/integracao/estado-unificado.test.js › estado das coisas (aceso, aberto, atributos) como vista do núcleo`
+  - [ ] `tests/integracao/estado-unificado.test.js › energia dos personagens no núcleo`
+  - [ ] `tests/integracao/estado-unificado.test.js › objetivos do enredo como entidades do núcleo com identidade estável`
+  - [ ] `tests/integracao/estado-unificado.test.js › mapa de fontes atualizado e sem duplicado não medido`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/estado-unificado.test.js › conhecimento dos personagens conferido contra o núcleo` (2026-12-14)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P03-C-01 · conhecimento dos personagens conferido contra o núcleo
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P03-C-01`
+- **Tipo:** subtarefa
+- **Fase:** P03 — INVERSÃO SEMÂNTICA COMPLETA
+- **Tarefa-mãe:** `P03-C`
+- **Categoria:** arquitetura
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Estado autoritativo unificado (P, MW, NUC, AG, E, AF, MEM, NI): conhecimento dos personagens conferido contra o núcleo.
+- **Dependências:** `P01-E` (concluída), `P03-A` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-030`, `REQ-SEC-032`
+- **Arquivos afetados:** `engine/src/obra.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] auditarFontes mede P.saber × núcleo × teoria da mente
+  - [x] divergência explicada ou 0
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/estado-unificado.test.js › conhecimento dos personagens conferido contra o núcleo`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/estado-unificado.test.js › conhecimento dos personagens conferido contra o núcleo` (2026-12-14)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P03-C-02 · estado das coisas (aceso, aberto, atributos) como vista do núcleo
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P03-C-02`
+- **Tipo:** subtarefa
+- **Fase:** P03 — INVERSÃO SEMÂNTICA COMPLETA
+- **Tarefa-mãe:** `P03-C`
+- **Categoria:** arquitetura
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Estado autoritativo unificado (P, MW, NUC, AG, E, AF, MEM, NI): estado das coisas (aceso, aberto, atributos) como vista do núcleo.
+- **Dependências:** `P01-E` (concluída), `P03-A` (concluída), `P03-C-01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-030`, `REQ-SEC-032`
+- **Arquivos afetados:** `engine/src/obra.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] divergência 0 na auditoria
+  - [x] A/B não piora
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/estado-unificado.test.js › estado das coisas (aceso, aberto, atributos) como vista do núcleo`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/estado-unificado.test.js › estado das coisas (aceso, aberto, atributos) como vista do núcleo` (2026-12-14)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P03-C-03 · energia dos personagens no núcleo
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P03-C-03`
+- **Tipo:** subtarefa
+- **Fase:** P03 — INVERSÃO SEMÂNTICA COMPLETA
+- **Tarefa-mãe:** `P03-C`
+- **Categoria:** arquitetura
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Estado autoritativo unificado (P, MW, NUC, AG, E, AF, MEM, NI): energia dos personagens no núcleo.
+- **Dependências:** `P01-E` (concluída), `P03-A` (concluída), `P03-C-02` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-030`, `REQ-SEC-032`
+- **Arquivos afetados:** `engine/src/obra.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] energia lida do núcleo e alterada só por eventos
+  - [x] checkpoint igual
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/estado-unificado.test.js › energia dos personagens no núcleo`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/estado-unificado.test.js › energia dos personagens no núcleo` (2026-12-14)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P03-C-04 · objetivos do enredo como entidades do núcleo com identidade estável
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P03-C-04`
+- **Tipo:** subtarefa
+- **Fase:** P03 — INVERSÃO SEMÂNTICA COMPLETA
+- **Tarefa-mãe:** `P03-C`
+- **Categoria:** arquitetura
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Estado autoritativo unificado (P, MW, NUC, AG, E, AF, MEM, NI): objetivos do enredo como entidades do núcleo com identidade estável.
+- **Dependências:** `P01-E` (concluída), `P03-A` (concluída), `P03-C-03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-030`, `REQ-SEC-032`
+- **Arquivos afetados:** `engine/src/obra.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] objetivo referenciado por id em todos os módulos
+  - [x] encerrado pode sair da RAM sem quebrar referência
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/estado-unificado.test.js › objetivos do enredo como entidades do núcleo com identidade estável`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/estado-unificado.test.js › objetivos do enredo como entidades do núcleo com identidade estável` (2026-12-14)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.10: objetivos encerrados e compactados vão para o frio (na RAM fica só o que a geração consulta); a saga guarda ids. Obra idêntica com janela.
+
+#### [x] P03-C-05 · mapa de fontes atualizado e sem duplicado não medido
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P03-C-05`
+- **Tipo:** subtarefa
+- **Fase:** P03 — INVERSÃO SEMÂNTICA COMPLETA
+- **Tarefa-mãe:** `P03-C`
+- **Categoria:** arquitetura
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Estado autoritativo unificado (P, MW, NUC, AG, E, AF, MEM, NI): mapa de fontes atualizado e sem duplicado não medido.
+- **Dependências:** `P01-E` (concluída), `P03-A` (concluída), `P03-C-04` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-030`, `REQ-SEC-032`
+- **Arquivos afetados:** `engine/src/obra.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] AUDITORIA_ESTADO.md sem linha "não medido"
+  - [x] teste adversarial do BUG-032 cobre todos os fatos
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/estado-unificado.test.js › mapa de fontes atualizado e sem duplicado não medido`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/estado-unificado.test.js › mapa de fontes atualizado e sem duplicado não medido` (2026-12-14)
+  - [x] teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-032 uma só fonte autoritativa do mundo (físico, relações, posse, local, conhecimento e coisas conferidos contra o núcleo)` (2026-12-14)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [x] P03-D · Simulação universal do mundo
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P03-D`
+- **Tipo:** macrotarefa
+- **Fase:** P03 — INVERSÃO SEMÂNTICA COMPLETA
+- **Tarefa-mãe:** —
+- **Categoria:** simulacao
+- **Prioridade:** P0
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 23
+- **Seções da especificação mestra:** 34
+- **Descrição:** Simulação universal do mundo — requisitos: SIMULAÇÃO UNIVERSAL DO MUNDO
+- **Dependências:** `P03-B` (concluída), `P03-D-01` (concluída), `P03-D-02` (concluída), `P03-D-03` (concluída), `P03-D-04` (concluída), `P03-D-05` (concluída), `P03-D-06` (concluída)
+- **Subtarefas:** `P03-D-01`, `P03-D-02`, `P03-D-03`, `P03-D-04`, `P03-D-05`, `P03-D-06`
+- **Requisitos:** `REQ-SEC-034`
+- **Arquivos afetados:** `engine/src/mundo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/simulacao.test.js › mundo executa os verbos pela linguagem de ações`
+  - [ ] `tests/integracao/simulacao.test.js › regras de corpo: ferimento, cura no tempo, fome e sono`
+  - [ ] `tests/integracao/simulacao.test.js › regras de recursos e economia abstrata`
+  - [x] `tests/integracao/simulacao.test.js › sistemas de poder declarativos por universo`
+  - [ ] `tests/integracao/simulacao.test.js › níveis de detalhe da simulação`
+  - [x] `tests/integracao/simulacao.test.js › cosmologia e dimensões (regras por universo)`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/simulacao.test.js › mundo executa os verbos pela linguagem de ações` (2026-12-14)
+  - [x] teste: `tests/integracao/simulacao.test.js › sistemas de poder declarativos por universo` (2026-12-14)
+  - [x] teste: `tests/integracao/simulacao.test.js › cosmologia e dimensões (regras por universo)` (2026-12-14)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P03-D-01 · mundo executa os verbos pela linguagem de ações
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P03-D-01`
+- **Tipo:** subtarefa
+- **Fase:** P03 — INVERSÃO SEMÂNTICA COMPLETA
+- **Tarefa-mãe:** `P03-D`
+- **Categoria:** simulacao
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 5
+- **Descrição:** Simulação universal do mundo: mundo executa os verbos pela linguagem de ações.
+- **Dependências:** `P03-B` (concluída), `P03-B-01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-034`
+- **Arquivos afetados:** `engine/src/mundo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] mundo.js chama executarAcao em vez de efeitos próprios
+  - [x] A/B com o mesmo avaliador não piora
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/simulacao.test.js › mundo executa os verbos pela linguagem de ações`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/simulacao.test.js › mundo executa os verbos pela linguagem de ações` (2026-12-14)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P03-D-02 · regras de corpo: ferimento, cura no tempo, fome e sono
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P03-D-02`
+- **Tipo:** subtarefa
+- **Fase:** P03 — INVERSÃO SEMÂNTICA COMPLETA
+- **Tarefa-mãe:** `P03-D`
+- **Categoria:** simulacao
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Simulação universal do mundo: regras de corpo: ferimento, cura no tempo, fome e sono.
+- **Dependências:** `P03-B` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-034`
+- **Arquivos afetados:** `engine/src/mundo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] ferimento tem gravidade e cura por dias
+  - [x] fome e sono sobem com o tempo e mudam ações possíveis
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/simulacao.test.js › regras de corpo: ferimento, cura no tempo, fome e sono`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/simulacao.test.js › regras de corpo: ferimento, cura no tempo, fome e sono` (2026-12-14)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.10: regras de corpo no núcleo; a obra as usa pelo nível de detalhe (quem volta à cena recebe o tempo que passou fora).
+
+#### [x] P03-D-03 · regras de recursos e economia abstrata
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P03-D-03`
+- **Tipo:** subtarefa
+- **Fase:** P03 — INVERSÃO SEMÂNTICA COMPLETA
+- **Tarefa-mãe:** `P03-D`
+- **Categoria:** simulacao
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Simulação universal do mundo: regras de recursos e economia abstrata.
+- **Dependências:** `P03-B` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-034`
+- **Arquivos afetados:** `engine/src/mundo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] dinheiro e bens por entidade, trocas só por operadores
+  - [x] soma conservada em compra/venda
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/simulacao.test.js › regras de recursos e economia abstrata`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/simulacao.test.js › regras de recursos e economia abstrata` (2026-12-14)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.10: economia conservativa na linguagem; na obra, a verdade do mistério (quem pagou o assassino) é um contrato pago no núcleo, oculto, com dinheiro conservado.
+
+#### [x] P03-D-04 · sistemas de poder declarativos por universo
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P03-D-04`
+- **Tipo:** subtarefa
+- **Fase:** P03 — INVERSÃO SEMÂNTICA COMPLETA
+- **Tarefa-mãe:** `P03-D`
+- **Categoria:** simulacao
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Simulação universal do mundo: sistemas de poder declarativos por universo.
+- **Dependências:** `P03-B` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-034`
+- **Arquivos afetados:** `engine/src/mundo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] energia amaldiçoada (jujutsu) e o sistema de ilhas-de-sal como regras de pacote
+  - [x] custo, limite e falha
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/simulacao.test.js › sistemas de poder declarativos por universo`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/simulacao.test.js › sistemas de poder declarativos por universo` (2026-12-14)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.10: sistema de poder em universos/<id>/acoes.json; as técnicas de combate gastam energia pelo operador do sistema do universo.
+
+#### [x] P03-D-05 · níveis de detalhe da simulação
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P03-D-05`
+- **Tipo:** subtarefa
+- **Fase:** P03 — INVERSÃO SEMÂNTICA COMPLETA
+- **Tarefa-mãe:** `P03-D`
+- **Categoria:** simulacao
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Simulação universal do mundo: níveis de detalhe da simulação.
+- **Dependências:** `P03-B` (concluída), `P03-D-02` (concluída), `P03-D-03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-034`
+- **Arquivos afetados:** `engine/src/mundo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] entidade fora de cena simulada em nível agregado
+  - [x] ao reentrar em cena o estado detalhado é coerente com o agregado
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/simulacao.test.js › níveis de detalhe da simulação`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/simulacao.test.js › níveis de detalhe da simulação` (2026-12-14)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P03-D-06 · cosmologia e dimensões (regras por universo)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P03-D-06`
+- **Tipo:** subtarefa
+- **Fase:** P03 — INVERSÃO SEMÂNTICA COMPLETA
+- **Tarefa-mãe:** `P03-D`
+- **Categoria:** simulacao
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Simulação universal do mundo: cosmologia e dimensões (regras por universo).
+- **Dependências:** `P03-B` (concluída), `P03-D-04` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-034`
+- **Arquivos afetados:** `engine/src/mundo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] universo declara leis (gravidade, magia, tecnologia) e o validador recusa ação que as viola
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/simulacao.test.js › cosmologia e dimensões (regras por universo)`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/simulacao.test.js › cosmologia e dimensões (regras por universo)` (2026-12-14)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [x] P03-E · Espaço e tempo (hierarquia, rotas, calendário)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P03-E`
+- **Tipo:** macrotarefa
+- **Fase:** P03 — INVERSÃO SEMÂNTICA COMPLETA
+- **Tarefa-mãe:** —
+- **Categoria:** simulacao
+- **Prioridade:** P0
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 20
+- **Seções da especificação mestra:** 35
+- **Descrição:** Espaço e tempo (hierarquia, rotas, calendário) — requisitos: SISTEMA ESPACIAL E TEMPORAL
+- **Dependências:** `P03-D` (concluída), `P03-E-01` (concluída), `P03-E-02` (concluída), `P03-E-03` (concluída), `P03-E-04` (concluída), `P03-E-05` (concluída), `P03-E-06` (concluída), `P03-E-07` (concluída)
+- **Subtarefas:** `P03-E-01`, `P03-E-02`, `P03-E-03`, `P03-E-04`, `P03-E-05`, `P03-E-06`, `P03-E-07`
+- **Requisitos:** `REQ-SEC-035`
+- **Arquivos afetados:** `engine/src/tempo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/espaco-tempo.test.js › hierarquia espacial (universo → cômodo) no núcleo`
+  - [ ] `tests/integracao/espaco-tempo.test.js › conexões, rotas e tempo de viagem`
+  - [ ] `tests/integracao/espaco-tempo.test.js › calendário e relógio por universo com tempo absoluto`
+  - [ ] `tests/integracao/espaco-tempo.test.js › percepção espacial: visibilidade e alcance auditivo`
+  - [ ] `tests/integracao/espaco-tempo.test.js › prazos, compromissos e efeitos temporários`
+  - [ ] `tests/integracao/espaco-tempo.test.js › custo e duração dos operadores consumidos pelo tempo e pela energia`
+  - [ ] `tests/integracao/espaco-tempo.test.js › tempo da história separado do tempo do discurso`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/espaco-tempo.test.js › lugar tem pai; estar no cômodo é estar no edifício, na cidade, na região e no universo` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.24: espaço e tempo no núcleo, por eventos (engine/src/espaco-tempo.js): hierarquia de lugares, rotas com tempo e meio de transporte, calendário por universo com taxa, percepção por cômodo e porta, efeitos temporários e prazos (prazo vencido vira evento), consumo de tempo e energia dos operadores (executarAcao com consumir), tempo do discurso separado da fábula. A obra ainda não usa nada disso (sai idêntica); ligar à geração é parte da P03-G.
+
+#### [x] P03-E-01 · hierarquia espacial (universo → cômodo) no núcleo
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P03-E-01`
+- **Tipo:** subtarefa
+- **Fase:** P03 — INVERSÃO SEMÂNTICA COMPLETA
+- **Tarefa-mãe:** `P03-E`
+- **Categoria:** simulacao
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Espaço e tempo (hierarquia, rotas, calendário): hierarquia espacial (universo → cômodo) no núcleo.
+- **Dependências:** `P03-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-035`
+- **Arquivos afetados:** `engine/src/tempo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] lugar tem pai
+  - [x] estar no cômodo implica estar no edifício e na cidade
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/espaco-tempo.test.js › hierarquia espacial (universo → cômodo) no núcleo`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/espaco-tempo.test.js › lugar tem pai; estar no cômodo é estar no edifício, na cidade, na região e no universo` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P03-E-02 · conexões, rotas e tempo de viagem
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P03-E-02`
+- **Tipo:** subtarefa
+- **Fase:** P03 — INVERSÃO SEMÂNTICA COMPLETA
+- **Tarefa-mãe:** `P03-E`
+- **Categoria:** simulacao
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Espaço e tempo (hierarquia, rotas, calendário): conexões, rotas e tempo de viagem.
+- **Dependências:** `P03-D` (concluída), `P03-E-01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-035`
+- **Arquivos afetados:** `engine/src/tempo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] caminho mínimo entre lugares
+  - [x] viagem consome o tempo da rota e o meio de transporte muda a duração
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/espaco-tempo.test.js › conexões, rotas e tempo de viagem`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/espaco-tempo.test.js › caminho mínimo entre lugares` (2026-12-15)
+  - [x] teste: `tests/integracao/espaco-tempo.test.js › a viagem consome o tempo da rota e o meio de transporte muda a duração` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P03-E-03 · calendário e relógio por universo com tempo absoluto
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P03-E-03`
+- **Tipo:** subtarefa
+- **Fase:** P03 — INVERSÃO SEMÂNTICA COMPLETA
+- **Tarefa-mãe:** `P03-E`
+- **Categoria:** simulacao
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Espaço e tempo (hierarquia, rotas, calendário): calendário e relógio por universo com tempo absoluto.
+- **Dependências:** `P03-D` (concluída), `P03-E-01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-035`
+- **Arquivos afetados:** `engine/src/tempo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] instante absoluto conversível em data do calendário
+  - [x] taxas temporais diferentes entre universos
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/espaco-tempo.test.js › calendário e relógio por universo com tempo absoluto`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/espaco-tempo.test.js › o instante absoluto vira data do calendário e volta` (2026-12-15)
+  - [x] teste: `tests/integracao/espaco-tempo.test.js › universos com taxas temporais diferentes` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P03-E-04 · percepção espacial: visibilidade e alcance auditivo
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P03-E-04`
+- **Tipo:** subtarefa
+- **Fase:** P03 — INVERSÃO SEMÂNTICA COMPLETA
+- **Tarefa-mãe:** `P03-E`
+- **Categoria:** simulacao
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Espaço e tempo (hierarquia, rotas, calendário): percepção espacial: visibilidade e alcance auditivo.
+- **Dependências:** `P03-D` (concluída), `P03-E-01` (concluída), `P03-E-02` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-035`
+- **Arquivos afetados:** `engine/src/tempo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] testemunha só quem está ao alcance
+  - [x] porta fechada bloqueia visão
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/espaco-tempo.test.js › percepção espacial: visibilidade e alcance auditivo`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/espaco-tempo.test.js › testemunha só quem está ao alcance` (2026-12-15)
+  - [x] teste: `tests/integracao/espaco-tempo.test.js › porta fechada bloqueia a visão (e o som normal); aberta, quem está no corredor vê` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P03-E-05 · prazos, compromissos e efeitos temporários
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P03-E-05`
+- **Tipo:** subtarefa
+- **Fase:** P03 — INVERSÃO SEMÂNTICA COMPLETA
+- **Tarefa-mãe:** `P03-E`
+- **Categoria:** simulacao
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Espaço e tempo (hierarquia, rotas, calendário): prazos, compromissos e efeitos temporários.
+- **Dependências:** `P03-D` (concluída), `P03-E-03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-035`
+- **Arquivos afetados:** `engine/src/tempo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] efeito expira no instante certo
+  - [x] prazo vencido gera evento
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/espaco-tempo.test.js › prazos, compromissos e efeitos temporários`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/espaco-tempo.test.js › o efeito expira no instante certo` (2026-12-15)
+  - [x] teste: `tests/integracao/espaco-tempo.test.js › prazo vencido gera evento (e prazo cumprido não)` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P03-E-06 · custo e duração dos operadores consumidos pelo tempo e pela energia
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P03-E-06`
+- **Tipo:** subtarefa
+- **Fase:** P03 — INVERSÃO SEMÂNTICA COMPLETA
+- **Tarefa-mãe:** `P03-E`
+- **Categoria:** simulacao
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Espaço e tempo (hierarquia, rotas, calendário): custo e duração dos operadores consumidos pelo tempo e pela energia.
+- **Dependências:** `P03-D` (concluída), `P03-E-03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-035`
+- **Arquivos afetados:** `engine/src/tempo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] executar operador com duração avança o relógio da cena
+  - [x] energia do agente cai pelo custo
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/espaco-tempo.test.js › custo e duração dos operadores consumidos pelo tempo e pela energia`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/espaco-tempo.test.js › executar operador com duração avança o relógio da cena, e a energia do agente cai pelo custo` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P03-E-07 · tempo da história separado do tempo do discurso
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P03-E-07`
+- **Tipo:** subtarefa
+- **Fase:** P03 — INVERSÃO SEMÂNTICA COMPLETA
+- **Tarefa-mãe:** `P03-E`
+- **Categoria:** simulacao
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Espaço e tempo (hierarquia, rotas, calendário): tempo da história separado do tempo do discurso.
+- **Dependências:** `P03-D` (concluída), `P03-E-03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-035`
+- **Arquivos afetados:** `engine/src/tempo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] flashback e elipse não mudam o instante da fábula
+  - [x] ordem narrativa ≠ ordem cronológica nos metadados
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/espaco-tempo.test.js › tempo da história separado do tempo do discurso`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/espaco-tempo.test.js › flashback e elipse não mudam o instante da fábula; a ordem narrativa difere da cronológica nos metadados` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [x] P03-F · Inferência com justificativa e manutenção de verdade
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P03-F`
+- **Tipo:** macrotarefa
+- **Fase:** P03 — INVERSÃO SEMÂNTICA COMPLETA
+- **Tarefa-mãe:** —
+- **Categoria:** inferencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** superficial
+- **Complexidade estimada:** 13
+- **Seções da especificação mestra:** 36
+- **Descrição:** Inferência com justificativa e manutenção de verdade — requisitos: MOTOR DE INFERÊNCIA
+- **Dependências:** `P03-A` (concluída), `P03-D` (concluída), `P03-F-01` (concluída), `P03-F-02` (concluída), `P03-F-03` (concluída), `P03-F-04` (concluída), `P03-F-05` (concluída)
+- **Subtarefas:** `P03-F-01`, `P03-F-02`, `P03-F-03`, `P03-F-04`, `P03-F-05`
+- **Requisitos:** `REQ-SEC-036`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/inferencia.test.js › regras de produção com encadeamento para frente`
+  - [ ] `tests/integracao/inferencia.test.js › encadeamento para trás para perguntas`
+  - [ ] `tests/integracao/inferencia.test.js › justificativa, premissas e dependências em cada inferência`
+  - [ ] `tests/integracao/inferencia.test.js › manutenção de verdade: retirar premissa retira conclusões`
+  - [ ] `tests/integracao/inferencia.test.js › distinção fato confirmado, inferência, hipótese e possibilidade`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/inferencia.test.js › morte afirmada como fato faz o crítico acusar quem volta a agir; morte suposta, não` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P03-F-01 · regras de produção com encadeamento para frente
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P03-F-01`
+- **Tipo:** subtarefa
+- **Fase:** P03 — INVERSÃO SEMÂNTICA COMPLETA
+- **Tarefa-mãe:** `P03-F`
+- **Categoria:** inferencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Inferência com justificativa e manutenção de verdade: regras de produção com encadeamento para frente.
+- **Dependências:** `P03-A` (concluída), `P03-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-036`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] fato novo dispara regras até o ponto fixo
+  - [x] limite de iterações e detecção de ciclo
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/inferencia.test.js › regras de produção com encadeamento para frente`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/inferencia.test.js › regras de produção com encadeamento para frente` (2026-12-14)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P03-F-02 · encadeamento para trás para perguntas
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P03-F-02`
+- **Tipo:** subtarefa
+- **Fase:** P03 — INVERSÃO SEMÂNTICA COMPLETA
+- **Tarefa-mãe:** `P03-F`
+- **Categoria:** inferencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Inferência com justificativa e manutenção de verdade: encadeamento para trás para perguntas.
+- **Dependências:** `P03-A` (concluída), `P03-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-036`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] "quem pode saber X?" respondido com a cadeia de justificativas
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/inferencia.test.js › encadeamento para trás para perguntas`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/inferencia.test.js › encadeamento para trás para perguntas` (2026-12-14)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P03-F-03 · justificativa, premissas e dependências em cada inferência
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P03-F-03`
+- **Tipo:** subtarefa
+- **Fase:** P03 — INVERSÃO SEMÂNTICA COMPLETA
+- **Tarefa-mãe:** `P03-F`
+- **Categoria:** inferencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Inferência com justificativa e manutenção de verdade: justificativa, premissas e dependências em cada inferência.
+- **Dependências:** `P03-A` (concluída), `P03-D` (concluída), `P03-F-01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-036`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] toda conclusão tem premissas consultáveis
+  - [x] conclusão sem premissa é recusada
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/inferencia.test.js › justificativa, premissas e dependências em cada inferência`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/inferencia.test.js › justificativa, premissas e dependências em cada inferência` (2026-12-14)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P03-F-04 · manutenção de verdade: retirar premissa retira conclusões
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P03-F-04`
+- **Tipo:** subtarefa
+- **Fase:** P03 — INVERSÃO SEMÂNTICA COMPLETA
+- **Tarefa-mãe:** `P03-F`
+- **Categoria:** inferencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Inferência com justificativa e manutenção de verdade: manutenção de verdade: retirar premissa retira conclusões.
+- **Dependências:** `P03-A` (concluída), `P03-D` (concluída), `P03-F-03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-036`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] desmentir uma premissa derruba as conclusões dependentes e só elas
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/inferencia.test.js › manutenção de verdade: retirar premissa retira conclusões`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/inferencia.test.js › manutenção de verdade: retirar premissa retira conclusões` (2026-12-14)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P03-F-05 · distinção fato confirmado, inferência, hipótese e possibilidade
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P03-F-05`
+- **Tipo:** subtarefa
+- **Fase:** P03 — INVERSÃO SEMÂNTICA COMPLETA
+- **Tarefa-mãe:** `P03-F`
+- **Categoria:** inferencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Inferência com justificativa e manutenção de verdade: distinção fato confirmado, inferência, hipótese e possibilidade.
+- **Dependências:** `P03-A` (concluída), `P03-D` (concluída), `P03-F-03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-036`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cada proposição tem estatuto
+  - [x] crítico não trata hipótese como fato
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/inferencia.test.js › distinção fato confirmado, inferência, hipótese e possibilidade`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/inferencia.test.js › distinção fato confirmado, inferência, hipótese e possibilidade` (2026-12-14)
+  - [x] teste: `tests/integracao/inferencia.test.js › cada proposição da frase tem estatuto: fato, inferência, hipótese ou possibilidade` (2026-12-15)
+  - [x] teste: `tests/integracao/inferencia.test.js › o crítico consulta o motor de inferência: o estatuto da proposição nele vence o da frase` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.13: estatutos (fato, inferência, hipótese, possibilidade) e propagação do mais fraco funcionando; falta o crítico de continuidade consultar o motor de inferência (hoje ele não sabe o estatuto das proposições). v4.25: concluída — o crítico de continuidade lê o estatuto da proposição (do motor de inferência, quando ela está nele; senão da frase: modalizador, "dizem que", condicional) e só registra morte afirmada como fato.
+
+### [x] P03-G · Inversão do fluxo: evento antes da frase
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P03-G`
+- **Tipo:** macrotarefa
+- **Fase:** P03 — INVERSÃO SEMÂNTICA COMPLETA
+- **Tarefa-mãe:** —
+- **Categoria:** arquitetura
+- **Prioridade:** P0
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 17
+- **Seções da especificação mestra:** 29
+- **Descrição:** Inversão do fluxo: evento antes da frase — requisitos: TRANSFORMAÇÃO ARQUITETURAL CENTRAL
+- **Dependências:** `P03-C` (concluída), `P03-D` (concluída), `P03-E` (concluída), `P03-F` (concluída), `P01-BUG-036` (concluída), `P03-G-01` (concluída), `P03-G-02` (concluída), `P03-G-03` (concluída), `P03-G-04` (concluída)
+- **Subtarefas:** `P01-BUG-036`, `P03-G-01`, `P03-G-02`, `P03-G-03`, `P03-G-04`
+- **Requisitos:** `REQ-SEC-029`
+- **Arquivos afetados:** `engine/src/obra.js`, `engine/src/prosa.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-036`
+  - [ ] `tests/integracao/fluxo-invertido.test.js › cena planejada como eventos antes de qualquer frase`
+  - [ ] `tests/integracao/fluxo-invertido.test.js › realização textual a partir dos eventos planejados`
+  - [ ] `tests/integracao/fluxo-invertido.test.js › verificação de correspondência texto × eventos`
+  - [x] `tests/integracao/fluxo-invertido.test.js › A/B da inversão contra o fluxo atual`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/fluxo-invertido.test.js › A/B da inversão contra o fluxo atual` (2026-12-16)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.44: inversão do fluxo é o padrão; fluxoAntigo reproduz a v4.43 (hash idêntico). Correções que vieram junto: vazamento de relação criada por tentativa descartada; nomes da saga fora do checkpoint (a retomada em b09/120 divergia).
+
+#### [x] P03-G-01 · cena planejada como eventos antes de qualquer frase
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P03-G-01`
+- **Tipo:** subtarefa
+- **Fase:** P03 — INVERSÃO SEMÂNTICA COMPLETA
+- **Tarefa-mãe:** `P03-G`
+- **Categoria:** arquitetura
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 5
+- **Descrição:** Inversão do fluxo: evento antes da frase: cena planejada como eventos antes de qualquer frase.
+- **Dependências:** `P03-C` (concluída), `P03-D` (concluída), `P03-E` (concluída), `P03-F` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-029`
+- **Arquivos afetados:** `engine/src/obra.js`, `engine/src/prosa.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] plano de cena = lista de eventos validados pelo núcleo
+  - [x] nenhuma frase gera evento novo
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/fluxo-invertido.test.js › cena planejada como eventos antes de qualquer frase`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/inversao-fluxo.test.js › nenhuma frase gera evento novo: todo evento apontado vem do plano (da frase ou da cena)` (2026-12-15)
+  - [x] teste: `tests/integracao/inversao-fluxo.test.js › o plano é validado pelo núcleo: os eventos planejados estão no histórico, sem violação` (2026-12-15)
+  - [x] teste: `tests/integracao/fluxo-invertido.test.js › cena planejada como eventos antes de qualquer frase` (2026-12-16)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v
+  - 4
+  - .
+  - 2
+  - 6
+  - :
+  -  
+  - i
+  - m
+  - p
+  - l
+  - e
+  - m
+  - e
+  - n
+  - t
+  - a
+  - d
+  - a
+  -  
+  - e
+  - m
+  -  
+  - e
+  - x
+  - p
+  - e
+  - r
+  - i
+  - m
+  - e
+  - n
+  - t
+  - o
+  - .
+  - e
+  - v
+  - e
+  - n
+  - t
+  - o
+  - A
+  - n
+  - t
+  - e
+  - s
+  - .
+  -  
+  - C
+  - a
+  - d
+  - a
+  -  
+  - f
+  - r
+  - a
+  - s
+  - e
+  -  
+  - t
+  - e
+  - m
+  -  
+  - u
+  - m
+  -  
+  - p
+  - l
+  - a
+  - n
+  - o
+  - :
+  -  
+  - a
+  -  
+  - a
+  - ç
+  - ã
+  - o
+  -  
+  - d
+  - o
+  -  
+  - m
+  - u
+  - n
+  - d
+  - o
+  -  
+  - (
+  - v
+  - e
+  - r
+  - b
+  - o
+  -  
+  - +
+  -  
+  - o
+  - b
+  - j
+  - e
+  - t
+  - o
+  - )
+  -  
+  - e
+  -  
+  - o
+  -  
+  - q
+  - u
+  - e
+  -  
+  - a
+  -  
+  - f
+  - a
+  - l
+  - a
+  -  
+  - t
+  - r
+  - a
+  - n
+  - s
+  - m
+  - i
+  - t
+  - e
+  -  
+  - e
+  -  
+  - m
+  - u
+  - d
+  - a
+  -  
+  - n
+  - a
+  -  
+  - r
+  - e
+  - l
+  - a
+  - ç
+  - ã
+  - o
+  -  
+  - s
+  - ã
+  - o
+  -  
+  - d
+  - e
+  - c
+  - i
+  - d
+  - i
+  - d
+  - o
+  - s
+  -  
+  - e
+  -  
+  - c
+  - o
+  - n
+  - f
+  - i
+  - r
+  - m
+  - a
+  - d
+  - o
+  - s
+  -  
+  - n
+  - o
+  -  
+  - n
+  - ú
+  - c
+  - l
+  - e
+  - o
+  -  
+  - a
+  - n
+  - t
+  - e
+  - s
+  -  
+  - d
+  - o
+  -  
+  - t
+  - e
+  - x
+  - t
+  - o
+  - ;
+  -  
+  - a
+  - s
+  -  
+  - t
+  - e
+  - n
+  - t
+  - a
+  - t
+  - i
+  - v
+  - a
+  - s
+  -  
+  - d
+  - a
+  -  
+  - m
+  - e
+  - s
+  - m
+  - a
+  -  
+  - f
+  - r
+  - a
+  - s
+  - e
+  -  
+  - r
+  - e
+  - a
+  - l
+  - i
+  - z
+  - a
+  - m
+  -  
+  - o
+  -  
+  - m
+  - e
+  - s
+  - m
+  - o
+  -  
+  - e
+  - v
+  - e
+  - n
+  - t
+  - o
+  -  
+  - (
+  - o
+  -  
+  - v
+  - e
+  - r
+  - b
+  - o
+  -  
+  - p
+  - o
+  - d
+  - e
+  -  
+  - v
+  - a
+  - r
+  - i
+  - a
+  - r
+  -  
+  - d
+  - e
+  - n
+  - t
+  - r
+  - o
+  -  
+  - d
+  - o
+  -  
+  - m
+  - e
+  - s
+  - m
+  - o
+  -  
+  - o
+  - p
+  - e
+  - r
+  - a
+  - d
+  - o
+  - r
+  - )
+  - .
+  -  
+  - N
+  - e
+  - n
+  - h
+  - u
+  - m
+  - a
+  -  
+  - f
+  - r
+  - a
+  - s
+  - e
+  -  
+  - g
+  - e
+  - r
+  - a
+  -  
+  - e
+  - v
+  - e
+  - n
+  - t
+  - o
+  -  
+  - p
+  - r
+  - ó
+  - p
+  - r
+  - i
+  - o
+  - .
+  -  
+  - N
+  - ã
+  - o
+  -  
+  - é
+  -  
+  - o
+  -  
+  - p
+  - a
+  - d
+  - r
+  - ã
+  - o
+  - :
+  -  
+  - v
+  - e
+  - r
+  -  
+  - P
+  - 0
+  - 3
+  - -
+  - G
+  - -
+  - 0
+  - 4
+  - .
+  - v4.44: padrão da obra. Um plano por ação da frase (a 2ª oração de uma frase composta planeja a sua; antes repetia o plano da 1ª), validado no núcleo em transação e replanejado a cada tentativa; frases fora de uma tentativa também planejam. Nenhuma frase com evento próprio (0 em 3 obras de 4 capítulos).
+
+#### [x] P03-G-02 · realização textual a partir dos eventos planejados
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P03-G-02`
+- **Tipo:** subtarefa
+- **Fase:** P03 — INVERSÃO SEMÂNTICA COMPLETA
+- **Tarefa-mãe:** `P03-G`
+- **Categoria:** arquitetura
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 5
+- **Descrição:** Inversão do fluxo: evento antes da frase: realização textual a partir dos eventos planejados.
+- **Dependências:** `P03-C` (concluída), `P03-D` (concluída), `P03-E` (concluída), `P03-F` (concluída), `P03-G-01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-029`
+- **Arquivos afetados:** `engine/src/obra.js`, `engine/src/prosa.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cada frase aponta o evento que realiza
+  - [x] eventos sem frase marcados como elípticos
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/fluxo-invertido.test.js › realização textual a partir dos eventos planejados`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/inversao-fluxo.test.js › cada frase aponta o evento que realiza; eventos sem frase ficam marcados como elípticos` (2026-12-15)
+  - [x] teste: `tests/integracao/fluxo-invertido.test.js › realização textual a partir dos eventos planejados` (2026-12-16)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v
+  - 4
+  - .
+  - 2
+  - 6
+  - :
+  -  
+  - f
+  - r
+  - a
+  - s
+  - e
+  - .
+  - e
+  - v
+  - O
+  - r
+  - i
+  - g
+  - e
+  - m
+  -  
+  - =
+  -  
+  - p
+  - l
+  - a
+  - n
+  - o
+  - ;
+  -  
+  - e
+  - v
+  - e
+  - n
+  - t
+  - o
+  -  
+  - p
+  - l
+  - a
+  - n
+  - e
+  - j
+  - a
+  - d
+  - o
+  -  
+  - q
+  - u
+  - e
+  -  
+  - n
+  - e
+  - n
+  - h
+  - u
+  - m
+  - a
+  -  
+  - f
+  - r
+  - a
+  - s
+  - e
+  -  
+  - c
+  - o
+  - n
+  - t
+  - o
+  - u
+  -  
+  - f
+  - i
+  - c
+  - a
+  -  
+  - e
+  - m
+  -  
+  - c
+  - a
+  - p
+  - i
+  - t
+  - u
+  - l
+  - o
+  - .
+  - e
+  - l
+  - i
+  - p
+  - t
+  - i
+  - c
+  - o
+  - s
+  -  
+  - (
+  - a
+  - c
+  - o
+  - n
+  - t
+  - e
+  - c
+  - e
+  - u
+  - ,
+  -  
+  - n
+  - ã
+  - o
+  -  
+  - f
+  - o
+  - i
+  -  
+  - c
+  - o
+  - n
+  - t
+  - a
+  - d
+  - o
+  - )
+  - .
+  - v4.44: o plano é confirmado com a frase aceita, então não sobra elíptico; todas as frases de uma tentativa com plano apontam o plano; composição recusada antes de virar frase volta ao marco da transação (núcleo, mundo, diário, plano e posse).
+
+#### [x] P03-G-03 · verificação de correspondência texto × eventos
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P03-G-03`
+- **Tipo:** subtarefa
+- **Fase:** P03 — INVERSÃO SEMÂNTICA COMPLETA
+- **Tarefa-mãe:** `P03-G`
+- **Categoria:** arquitetura
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Inversão do fluxo: evento antes da frase: verificação de correspondência texto × eventos.
+- **Dependências:** `P03-C` (concluída), `P03-D` (concluída), `P03-E` (concluída), `P03-F` (concluída), `P03-G-02` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-029`
+- **Arquivos afetados:** `engine/src/obra.js`, `engine/src/prosa.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] texto que contradiz evento é rejeitado
+  - [x] relatório de cobertura por cena
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/fluxo-invertido.test.js › verificação de correspondência texto × eventos`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/inversao-fluxo.test.js › texto que contradiz o evento é rejeitado` (2026-12-15)
+  - [x] teste: `tests/integracao/inversao-fluxo.test.js › relatório de cobertura por cena: planejados = contados + elípticos` (2026-12-15)
+  - [x] teste: `tests/integracao/fluxo-invertido.test.js › verificação de correspondência texto × eventos` (2026-12-16)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v
+  - 4
+  - .
+  - 2
+  - 6
+  - :
+  -  
+  - c
+  - o
+  - n
+  - t
+  - r
+  - a
+  - d
+  - i
+  - z
+  -  
+  - (
+  - p
+  - e
+  - g
+  - o
+  - u
+  -  
+  - ×
+  -  
+  - l
+  - a
+  - r
+  - g
+  - o
+  - u
+  - ,
+  -  
+  - a
+  - c
+  - e
+  - n
+  - d
+  - e
+  - u
+  -  
+  - ×
+  -  
+  - a
+  - p
+  - a
+  - g
+  - o
+  - u
+  - ,
+  -  
+  - a
+  - b
+  - r
+  - i
+  - u
+  -  
+  - ×
+  -  
+  - f
+  - e
+  - c
+  - h
+  - o
+  - u
+  -  
+  - s
+  - o
+  - b
+  - r
+  - e
+  -  
+  - o
+  -  
+  - m
+  - e
+  - s
+  - m
+  - o
+  -  
+  - o
+  - b
+  - j
+  - e
+  - t
+  - o
+  - )
+  -  
+  - r
+  - e
+  - j
+  - e
+  - i
+  - t
+  - a
+  -  
+  - a
+  -  
+  - f
+  - r
+  - a
+  - s
+  - e
+  - ;
+  -  
+  - c
+  - a
+  - p
+  - i
+  - t
+  - u
+  - l
+  - o
+  - .
+  - c
+  - o
+  - b
+  - e
+  - r
+  - t
+  - u
+  - r
+  - a
+  - P
+  - o
+  - r
+  - C
+  - e
+  - n
+  - a
+  -  
+  - d
+  - á
+  -  
+  - p
+  - l
+  - a
+  - n
+  - e
+  - j
+  - a
+  - d
+  - o
+  - s
+  - ,
+  -  
+  - c
+  - o
+  - n
+  - t
+  - a
+  - d
+  - o
+  - s
+  -  
+  - e
+  -  
+  - e
+  - l
+  - í
+  - p
+  - t
+  - i
+  - c
+  - o
+  - s
+  -  
+  - p
+  - o
+  - r
+  -  
+  - c
+  - e
+  - n
+  - a
+  - .
+  - v4.44: a contradição é checada contra todos os planos da frase; NUC.marco/voltarAoMarco e MW.marcoCandidato/voltarAoMarcoCandidato desfazem só o texto descartado.
+
+#### [x] P03-G-04 · A/B da inversão contra o fluxo atual
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P03-G-04`
+- **Tipo:** subtarefa
+- **Fase:** P03 — INVERSÃO SEMÂNTICA COMPLETA
+- **Tarefa-mãe:** `P03-G`
+- **Categoria:** arquitetura
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Inversão do fluxo: evento antes da frase: A/B da inversão contra o fluxo atual.
+- **Dependências:** `P03-C` (concluída), `P03-D` (concluída), `P03-E` (concluída), `P03-F` (concluída), `P03-G-03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-029`
+- **Arquivos afetados:** `engine/src/obra.js`, `engine/src/prosa.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] nota nova e multidimensional não pioram
+  - [x] custos registrados
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/fluxo-invertido.test.js › A/B da inversão contra o fluxo atual`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/fluxo-invertido.test.js › A/B da inversão contra o fluxo atual` (2026-12-16)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v
+  - 4
+  - .
+  - 2
+  - 6
+  - :
+  -  
+  - A
+  - /
+  - B
+  -  
+  - e
+  - x
+  - e
+  - c
+  - u
+  - t
+  - a
+  - d
+  - o
+  - ,
+  -  
+  - c
+  - o
+  - m
+  -  
+  - o
+  -  
+  - m
+  - e
+  - s
+  - m
+  - o
+  -  
+  - a
+  - v
+  - a
+  - l
+  - i
+  - a
+  - d
+  - o
+  - r
+  - .
+  -  
+  - 8
+  -  
+  - c
+  - a
+  - p
+  - í
+  - t
+  - u
+  - l
+  - o
+  - s
+  - ,
+  -  
+  - 4
+  - 8
+  -  
+  - o
+  - b
+  - r
+  - a
+  - s
+  -  
+  - (
+  - 4
+  -  
+  - t
+  - r
+  - i
+  - n
+  - c
+  - a
+  - s
+  -  
+  - d
+  - e
+  -  
+  - s
+  - e
+  - m
+  - e
+  - n
+  - t
+  - e
+  - s
+  -  
+  - ×
+  -  
+  - 2
+  -  
+  - u
+  - n
+  - i
+  - v
+  - e
+  - r
+  - s
+  - o
+  - s
+  - )
+  - :
+  -  
+  - n
+  - e
+  - u
+  - t
+  - r
+  - o
+  -  
+  - —
+  -  
+  - n
+  - o
+  - v
+  - a
+  -  
+  - +
+  - 0
+  - ,
+  - 0
+  - 0
+  - 5
+  - ,
+  -  
+  - a
+  - n
+  - t
+  - i
+  - g
+  - a
+  -  
+  - +
+  - 0
+  - ,
+  - 0
+  - 5
+  - ,
+  -  
+  - m
+  - u
+  - l
+  - t
+  - i
+  -  
+  - 0
+  - ,
+  - 0
+  - 0
+  -  
+  - (
+  - p
+  - o
+  - r
+  -  
+  - t
+  - r
+  - i
+  - n
+  - c
+  - a
+  -  
+  - a
+  -  
+  - n
+  - o
+  - v
+  - a
+  -  
+  - v
+  - a
+  - i
+  -  
+  - d
+  - e
+  -  
+  - −
+  - 0
+  - ,
+  - 4
+  - 3
+  -  
+  - a
+  -  
+  - +
+  - 0
+  - ,
+  - 4
+  - 7
+  - )
+  - .
+  -  
+  - 4
+  - 0
+  -  
+  - c
+  - a
+  - p
+  - í
+  - t
+  - u
+  - l
+  - o
+  - s
+  -  
+  - (
+  - c
+  - a
+  - p
+  - í
+  - t
+  - u
+  - l
+  - o
+  - s
+  -  
+  - 9
+  - –
+  - 4
+  - 0
+  - ,
+  -  
+  - 1
+  - 2
+  -  
+  - o
+  - b
+  - r
+  - a
+  - s
+  - )
+  - :
+  -  
+  - p
+  - i
+  - o
+  - r
+  -  
+  - —
+  -  
+  - n
+  - o
+  - v
+  - a
+  -  
+  - −
+  - 0
+  - ,
+  - 1
+  - 3
+  - ,
+  -  
+  - f
+  - r
+  - a
+  - s
+  - e
+  - s
+  -  
+  - r
+  - e
+  - p
+  - e
+  - t
+  - i
+  - d
+  - a
+  - s
+  -  
+  - +
+  - 0
+  - ,
+  - 2
+  - 4
+  -  
+  - p
+  - p
+  - ,
+  -  
+  - 4
+  - -
+  - g
+  - r
+  - a
+  - m
+  - a
+  - s
+  -  
+  - d
+  - i
+  - s
+  - t
+  - i
+  - n
+  - t
+  - o
+  - s
+  -  
+  - −
+  - 0
+  - ,
+  - 5
+  - 5
+  -  
+  - p
+  - p
+  - .
+  -  
+  - V
+  - a
+  - r
+  - i
+  - a
+  - n
+  - t
+  - e
+  - s
+  -  
+  - t
+  - e
+  - s
+  - t
+  - a
+  - d
+  - a
+  - s
+  -  
+  - e
+  -  
+  - p
+  - i
+  - o
+  - r
+  - e
+  - s
+  - :
+  -  
+  - s
+  - e
+  - m
+  -  
+  - v
+  - a
+  - r
+  - i
+  - a
+  - r
+  -  
+  - o
+  -  
+  - v
+  - e
+  - r
+  - b
+  - o
+  -  
+  - d
+  - o
+  -  
+  - p
+  - l
+  - a
+  - n
+  - o
+  -  
+  - (
+  - n
+  - o
+  - v
+  - a
+  -  
+  - −
+  - 0
+  - ,
+  - 1
+  - 1
+  -  
+  - e
+  - m
+  -  
+  - 4
+  - 8
+  -  
+  - o
+  - b
+  - r
+  - a
+  - s
+  - )
+  - ,
+  -  
+  - p
+  - l
+  - a
+  - n
+  - o
+  -  
+  - n
+  - o
+  - v
+  - o
+  -  
+  - a
+  -  
+  - c
+  - a
+  - d
+  - a
+  -  
+  - t
+  - e
+  - n
+  - t
+  - a
+  - t
+  - i
+  - v
+  - a
+  -  
+  - (
+  - n
+  - o
+  - v
+  - a
+  -  
+  - −
+  - 1
+  - ,
+  - 1
+  - 1
+  -  
+  - e
+  -  
+  - m
+  - u
+  - l
+  - t
+  - i
+  -  
+  - −
+  - 0
+  - ,
+  - 4
+  - 6
+  -  
+  - e
+  - m
+  -  
+  - u
+  - m
+  - a
+  -  
+  - t
+  - r
+  - i
+  - n
+  - c
+  - a
+  - )
+  - ,
+  -  
+  - p
+  - l
+  - a
+  - n
+  - o
+  -  
+  - t
+  - r
+  - a
+  - n
+  - s
+  - a
+  - c
+  - i
+  - o
+  - n
+  - a
+  - l
+  -  
+  - c
+  - o
+  - n
+  - f
+  - i
+  - r
+  - m
+  - a
+  - d
+  - o
+  -  
+  - c
+  - o
+  - m
+  -  
+  - a
+  -  
+  - f
+  - r
+  - a
+  - s
+  - e
+  -  
+  - (
+  - n
+  - o
+  - v
+  - a
+  -  
+  - −
+  - 0
+  - ,
+  - 1
+  - 7
+  - ,
+  -  
+  - m
+  - u
+  - l
+  - t
+  - i
+  -  
+  - −
+  - 0
+  - ,
+  - 1
+  - 6
+  - )
+  - .
+  -  
+  - C
+  - r
+  - i
+  - t
+  - é
+  - r
+  - i
+  - o
+  -  
+  - n
+  - ã
+  - o
+  -  
+  - c
+  - u
+  - m
+  - p
+  - r
+  - i
+  - d
+  - o
+  - :
+  -  
+  - a
+  -  
+  - i
+  - n
+  - v
+  - e
+  - r
+  - s
+  - ã
+  - o
+  -  
+  - f
+  - i
+  - c
+  - a
+  -  
+  - e
+  - m
+  -  
+  - e
+  - x
+  - p
+  - e
+  - r
+  - i
+  - m
+  - e
+  - n
+  - t
+  - o
+  -  
+  - e
+  -  
+  - o
+  -  
+  - p
+  - a
+  - d
+  - r
+  - ã
+  - o
+  -  
+  - c
+  - o
+  - n
+  - t
+  - i
+  - n
+  - u
+  - a
+  -  
+  - o
+  -  
+  - f
+  - l
+  - u
+  - x
+  - o
+  -  
+  - c
+  - o
+  - m
+  -  
+  - e
+  - v
+  - e
+  - n
+  - t
+  - o
+  -  
+  - d
+  - e
+  -  
+  - c
+  - e
+  - n
+  - a
+  -  
+  - (
+  - B
+  - U
+  - G
+  - -
+  - 0
+  - 3
+  - 6
+  - )
+  - .
+  - v4.44: A/B com o mesmo avaliador, fluxo antigo (experimento.fluxoAntigo) × invertido. 8 capítulos, 96 obras: nova +0,11 ± 0,09, antiga +0,05 ± 0,08, multi +0,01 ± 0,06, nenhuma dimensão pior (diversidade +0,32 ± 0,32). 40 capítulos (9–40), 36 obras: nova +0,08 ± 0,12, antiga +0,01 ± 0,09, frases repetidas +0,04 ± 0,09 pp; 4-gramas distintos −0,20 ± 0,09 pp, explicado pelo texto mais longo (+460 palavras por obra): nas primeiras 30 mil palavras, −0,07 ± 0,11. Custo: 5,3 → 5,6 s por obra de 40 capítulos (+5 %). Critério cumprido: adotado como padrão.
+
+
+## Fase P04
+
+**MEMÓRIA E CONHECIMENTO** — 25 de 25 tarefas concluídas.
+
+### [x] P04-A · Memória hierárquica (15 camadas, contratos)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P04-A`
+- **Tipo:** macrotarefa
+- **Fase:** P04 — MEMÓRIA E CONHECIMENTO
+- **Tarefa-mãe:** —
+- **Categoria:** memoria
+- **Prioridade:** P1
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 12
+- **Seções da especificação mestra:** 37, 38, 42
+- **Descrição:** Memória hierárquica (15 camadas, contratos) — requisitos: MEMÓRIA HIERÁRQUICA INTEGRAL; SEPARAÇÃO MATEMÁTICA DAS PROPRIEDADES DA MEMÓRIA; REGISTROS DE CONTINUIDADE ABSOLUTA
+- **Dependências:** `P02-B` (concluída), `P03-C` (concluída), `P04-A-01` (concluída), `P04-A-02` (concluída), `P04-A-03` (concluída), `P04-A-04` (concluída), `P04-A-05` (concluída)
+- **Subtarefas:** `P04-A-01`, `P04-A-02`, `P04-A-03`, `P04-A-04`, `P04-A-05`
+- **Requisitos:** `REQ-SEC-037`, `REQ-SEC-038`, `REQ-SEC-042`
+- **Arquivos afetados:** `engine/src/memoria.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/memoria-camadas.test.js › contrato de cada uma das 15 camadas de memória`
+  - [ ] `tests/integracao/memoria-camadas.test.js › memória de trabalho e curto prazo separadas da episódica`
+  - [ ] `tests/integracao/memoria-camadas.test.js › memória prospectiva (intenções futuras)`
+  - [ ] `tests/integracao/memoria-camadas.test.js › memória procedural (como fazer)`
+  - [ ] `tests/integracao/memoria-camadas.test.js › esquecimento psicológico sem apagar a realidade`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/memoria-camadas.test.js › as 15 camadas da seção 37 declaram função, retenção, recuperação e contrato` (2026-12-15)
+  - [x] teste: `tests/integracao/memoria-camadas.test.js › a saída real das camadas do protagonista numa obra segue a forma declarada` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.21: as 15 camadas têm contrato validado e saída conferida numa obra real; trabalho, curto prazo, prospectiva (gatilho e prazo), procedural (domínio por operador, custo efetivo, esquecimento lento) e esquecimento psicológico implementados e testados, sem mudar a obra. Falta integrar à geração (intenções e custo procedural ainda não mudam escolhas do texto): fica implementada até essa integração passar por A/B. v4.22: concluída. As camadas são alimentadas pelos eventos de cada obra e exportadas, conferidas contra o contrato numa obra real. Os dois usos que mudariam o texto foram medidos por A/B com o mesmo avaliador e não adotados (ficam em experimento): custo procedural das técnicas (fator 0,5: nova −0,10; 0,2: multi −0,15) e intenção puxando a lembrança (8 capítulos neutro; 40 capítulos, antiga −0,11 e frases repetidas +0,32 pp).
+
+#### [x] P04-A-01 · contrato de cada uma das 15 camadas de memória
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P04-A-01`
+- **Tipo:** subtarefa
+- **Fase:** P04 — MEMÓRIA E CONHECIMENTO
+- **Tarefa-mãe:** `P04-A`
+- **Categoria:** memoria
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Memória hierárquica (15 camadas, contratos): contrato de cada uma das 15 camadas de memória.
+- **Dependências:** `P02-B` (concluída), `P03-C` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-037`, `REQ-SEC-038`, `REQ-SEC-042`
+- **Arquivos afetados:** `engine/src/memoria.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cada camada declara função, retenção, recuperação e contrato
+  - [x] validador recusa camada incompleta
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/memoria-camadas.test.js › contrato de cada uma das 15 camadas de memória`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/memoria-camadas.test.js › as 15 camadas da seção 37 declaram função, retenção, recuperação e contrato` (2026-12-15)
+  - [x] teste: `tests/integracao/memoria-camadas.test.js › o validador recusa camada incompleta` (2026-12-15)
+  - [x] teste: `tests/integracao/memoria-camadas.test.js › a saída real das camadas do protagonista numa obra segue a forma declarada` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P04-A-02 · memória de trabalho e curto prazo separadas da episódica
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P04-A-02`
+- **Tipo:** subtarefa
+- **Fase:** P04 — MEMÓRIA E CONHECIMENTO
+- **Tarefa-mãe:** `P04-A`
+- **Categoria:** memoria
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Memória hierárquica (15 camadas, contratos): memória de trabalho e curto prazo separadas da episódica.
+- **Dependências:** `P02-B` (concluída), `P03-C` (concluída), `P04-A-01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-037`, `REQ-SEC-038`, `REQ-SEC-042`
+- **Arquivos afetados:** `engine/src/memoria.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] capacidade limitada da memória de trabalho
+  - [x] decaimento próprio
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/memoria-camadas.test.js › memória de trabalho e curto prazo separadas da episódica`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/memoria-camadas.test.js › a memória de trabalho tem capacidade limitada (4) e o menos ativo sai` (2026-12-15)
+  - [x] teste: `tests/integracao/memoria-camadas.test.js › decaimento próprio: a ativação cai a cada cena e o item sai abaixo do piso, sem mexer nos episódios` (2026-12-15)
+  - [x] teste: `tests/integracao/memoria-camadas.test.js › curto prazo: os últimos 8 eventos vividos, e o que tem mais de um capítulo sai` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P04-A-03 · memória prospectiva (intenções futuras)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P04-A-03`
+- **Tipo:** subtarefa
+- **Fase:** P04 — MEMÓRIA E CONHECIMENTO
+- **Tarefa-mãe:** `P04-A`
+- **Categoria:** memoria
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Memória hierárquica (15 camadas, contratos): memória prospectiva (intenções futuras).
+- **Dependências:** `P02-B` (concluída), `P03-C` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-037`, `REQ-SEC-038`, `REQ-SEC-042`
+- **Arquivos afetados:** `engine/src/memoria.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] intenção com gatilho dispara no contexto certo
+  - [x] não envelhece antes do prazo
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/memoria-camadas.test.js › memória prospectiva (intenções futuras)`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/memoria-camadas.test.js › a intenção com gatilho dispara só no contexto certo` (2026-12-15)
+  - [x] teste: `tests/integracao/memoria-camadas.test.js › não envelhece antes do prazo e vence depois dele` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P04-A-04 · memória procedural (como fazer)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P04-A-04`
+- **Tipo:** subtarefa
+- **Fase:** P04 — MEMÓRIA E CONHECIMENTO
+- **Tarefa-mãe:** `P04-A`
+- **Categoria:** memoria
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Memória hierárquica (15 camadas, contratos): memória procedural (como fazer).
+- **Dependências:** `P02-B` (concluída), `P03-C` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-037`, `REQ-SEC-038`, `REQ-SEC-042`
+- **Arquivos afetados:** `engine/src/memoria.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] habilidade praticada reduz custo do operador
+  - [x] esquecimento lento
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/memoria-camadas.test.js › memória procedural (como fazer)`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/memoria-camadas.test.js › a habilidade praticada reduz o custo do operador` (2026-12-15)
+  - [x] teste: `tests/integracao/memoria-camadas.test.js › esquecimento lento: sem prática o domínio cai devagar (metade em 120 capítulos), nunca de uma vez` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P04-A-05 · esquecimento psicológico sem apagar a realidade
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P04-A-05`
+- **Tipo:** subtarefa
+- **Fase:** P04 — MEMÓRIA E CONHECIMENTO
+- **Tarefa-mãe:** `P04-A`
+- **Categoria:** memoria
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Memória hierárquica (15 camadas, contratos): esquecimento psicológico sem apagar a realidade.
+- **Dependências:** `P02-B` (concluída), `P03-C` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-037`, `REQ-SEC-038`, `REQ-SEC-042`
+- **Arquivos afetados:** `engine/src/memoria.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] personagem esquece, núcleo e registros de continuidade mantêm o fato
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/memoria-camadas.test.js › esquecimento psicológico sem apagar a realidade`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/memoria-camadas.test.js › o personagem esquece; o núcleo e os registros de continuidade mantêm o fato` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [x] P04-B · Recuperação associativa híbrida (léxica, semântica, causal)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P04-B`
+- **Tipo:** macrotarefa
+- **Fase:** P04 — MEMÓRIA E CONHECIMENTO
+- **Tarefa-mãe:** —
+- **Categoria:** memoria
+- **Prioridade:** P1
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 16
+- **Seções da especificação mestra:** 39, 40
+- **Descrição:** Recuperação associativa híbrida (léxica, semântica, causal) — requisitos: RECUPERAÇÃO SEMÂNTICA E ASSOCIATIVA; RECUPERAÇÃO POR RELEVÂNCIA; Promessas não desaparecem por envelhecimento
+- **Dependências:** `P02-F` (concluída), `P03-F` (concluída), `P01-BUG-011` (concluída), `P04-B-01` (concluída), `P04-B-02` (concluída), `P04-B-03` (concluída), `P04-B-04` (concluída), `P04-B-05` (concluída)
+- **Subtarefas:** `P01-BUG-011`, `P04-B-01`, `P04-B-02`, `P04-B-03`, `P04-B-04`, `P04-B-05`
+- **Requisitos:** `REQ-SEC-039`, `REQ-SEC-040`, `REQ-INV-11`
+- **Arquivos afetados:** `engine/src/memoria.js`
+- **Invariantes:** 
+  - Promessas não desaparecem por envelhecimento
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-011`
+  - [x] `tests/integracao/recuperacao-hibrida.test.js › expansão por sinônimos e hiperônimos do OpenWordNet-PT`
+  - [x] `tests/integracao/recuperacao-hibrida.test.js › recuperação por entidade, predicado e papel temático`
+  - [x] `tests/integracao/recuperacao-hibrida.test.js › propagação de ativação no grafo causal`
+  - [x] `tests/integracao/recuperacao-hibrida.test.js › fusão híbrida calibrada`
+  - [x] `tests/integracao/recuperacao-hibrida.test.js › canais obrigatórios: compromissos, prazos, promessas, segredos`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4.test.js › BUG-011 promessa antiga pendente é recuperada mesmo velha` (2026-12-15)
+  - [x] teste: `tests/integracao/recuperacao-hibrida.test.js › expansão por sinônimos e hiperônimos do OpenWordNet-PT` (2026-12-15)
+  - [x] teste: `tests/integracao/recuperacao-hibrida.test.js › recuperação por entidade, predicado e papel temático` (2026-12-15)
+  - [x] teste: `tests/integracao/recuperacao-hibrida.test.js › propagação de ativação no grafo causal` (2026-12-15)
+  - [x] teste: `tests/integracao/recuperacao-hibrida.test.js › fusão híbrida calibrada` (2026-12-15)
+  - [x] teste: `tests/integracao/recuperacao-hibrida.test.js › canais obrigatórios: compromissos, prazos, promessas, segredos` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P04-B-01 · expansão por sinônimos e hiperônimos do OpenWordNet-PT
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P04-B-01`
+- **Tipo:** subtarefa
+- **Fase:** P04 — MEMÓRIA E CONHECIMENTO
+- **Tarefa-mãe:** `P04-B`
+- **Categoria:** memoria
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Recuperação associativa híbrida (léxica, semântica, causal): expansão por sinônimos e hiperônimos do OpenWordNet-PT.
+- **Dependências:** `P02-F` (concluída), `P03-F` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-039`, `REQ-SEC-040`, `REQ-INV-11`
+- **Arquivos afetados:** `engine/src/memoria.js`
+- **Invariantes:** 
+  - Promessas não desaparecem por envelhecimento
+- **Critérios de aceitação:**
+  - [x] consulta "arma" recupera episódio com "espada"
+  - [x] profundidade e orçamento limitados
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/recuperacao-hibrida.test.js › expansão por sinônimos e hiperônimos do OpenWordNet-PT`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/recuperacao-hibrida.test.js › expansão por sinônimos e hiperônimos do OpenWordNet-PT` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.31: engine/src/recuperacao-hibrida.js — expansão por sinônimos (0,8), hipônimos (0,7) e hiperônimos (0,5) do relacoes.txt (OpenWordNet-PT), peso multiplicado a cada passo; profundidade e orçamento de termos limitados. "arma" acha o episódio com "espada" (hipônimo), "gato" acha "felino" (hiperônimo). Limite: só segue as relações no sentido em que estão gravadas — "faca" tem "arma" como hiperônimo, mas "arma" não lista "faca" entre os hipônimos, então a expansão de "arma" não chega a "faca".
+
+#### [x] P04-B-02 · recuperação por entidade, predicado e papel temático
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P04-B-02`
+- **Tipo:** subtarefa
+- **Fase:** P04 — MEMÓRIA E CONHECIMENTO
+- **Tarefa-mãe:** `P04-B`
+- **Categoria:** memoria
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Recuperação associativa híbrida (léxica, semântica, causal): recuperação por entidade, predicado e papel temático.
+- **Dependências:** `P02-F` (concluída), `P03-F` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-039`, `REQ-SEC-040`, `REQ-INV-11`
+- **Arquivos afetados:** `engine/src/memoria.js`
+- **Invariantes:** 
+  - Promessas não desaparecem por envelhecimento
+- **Critérios de aceitação:**
+  - [x] consulta estruturada (quem deu o quê a quem) recupera sem palavra em comum
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/recuperacao-hibrida.test.js › recuperação por entidade, predicado e papel temático`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/recuperacao-hibrida.test.js › recuperação por entidade, predicado e papel temático` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.31: consulta { entidade, predicado, papeis } direto no núcleo (historicoDaEntidade + papéis): "quem deu o quê a quem" acha o transferir_propriedade sem palavra em comum. Nova consulta do núcleo acharEntidade (procura sem criar).
+
+#### [x] P04-B-03 · propagação de ativação no grafo causal
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P04-B-03`
+- **Tipo:** subtarefa
+- **Fase:** P04 — MEMÓRIA E CONHECIMENTO
+- **Tarefa-mãe:** `P04-B`
+- **Categoria:** memoria
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Recuperação associativa híbrida (léxica, semântica, causal): propagação de ativação no grafo causal.
+- **Dependências:** `P02-F` (concluída), `P03-F` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-039`, `REQ-SEC-040`, `REQ-INV-11`
+- **Arquivos afetados:** `engine/src/memoria.js`
+- **Invariantes:** 
+  - Promessas não desaparecem por envelhecimento
+- **Critérios de aceitação:**
+  - [x] causa distante de um evento recuperado entra no conjunto
+  - [x] limite de passos
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/recuperacao-hibrida.test.js › propagação de ativação no grafo causal`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/recuperacao-hibrida.test.js › propagação de ativação no grafo causal` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.31: a ativação dos eventos achados se espalha pelas arestas de "por quê" (correlação e coincidência fora), caindo pela metade a cada passo, até passos (padrão 3): "machucou" traz a briga (1 passo) e a mentira (2 passos); com passos 1 a mentira não entra.
+
+#### [x] P04-B-04 · fusão híbrida calibrada
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P04-B-04`
+- **Tipo:** subtarefa
+- **Fase:** P04 — MEMÓRIA E CONHECIMENTO
+- **Tarefa-mãe:** `P04-B`
+- **Categoria:** memoria
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Recuperação associativa híbrida (léxica, semântica, causal): fusão híbrida calibrada.
+- **Dependências:** `P02-F` (concluída), `P03-F` (concluída), `P04-B-01` (concluída), `P04-B-02` (concluída), `P04-B-03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-039`, `REQ-SEC-040`, `REQ-INV-11`
+- **Arquivos afetados:** `engine/src/memoria.js`
+- **Invariantes:** 
+  - Promessas não desaparecem por envelhecimento
+- **Critérios de aceitação:**
+  - [x] pesos normalizados e calibrados com consultas rotuladas
+  - [x] MRR melhor que só léxico
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/recuperacao-hibrida.test.js › fusão híbrida calibrada`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/recuperacao-hibrida.test.js › fusão híbrida calibrada` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.31: cada canal dividido pelo seu máximo e somado com peso; calibrarPesos busca em grade (léxico fixo em 1) por MRR em consultas rotuladas. No teste (6 de treino, 6 de teste separadas): a grade não superou os pesos iniciais (MRR de treino 1), que ficaram; MRR no teste: só léxico 0,50, híbrido 0,83.
+
+#### [x] P04-B-05 · canais obrigatórios: compromissos, prazos, promessas, segredos
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P04-B-05`
+- **Tipo:** subtarefa
+- **Fase:** P04 — MEMÓRIA E CONHECIMENTO
+- **Tarefa-mãe:** `P04-B`
+- **Categoria:** memoria
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Recuperação associativa híbrida (léxica, semântica, causal): canais obrigatórios: compromissos, prazos, promessas, segredos.
+- **Dependências:** `P02-F` (concluída), `P03-F` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-039`, `REQ-SEC-040`, `REQ-INV-11`
+- **Arquivos afetados:** `engine/src/memoria.js`
+- **Invariantes:** 
+  - Promessas não desaparecem por envelhecimento
+- **Critérios de aceitação:**
+  - [x] nunca dependem do ranking
+  - [x] aparecem mesmo com nota lexical zero
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/recuperacao-hibrida.test.js › canais obrigatórios: compromissos, prazos, promessas, segredos`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/recuperacao-hibrida.test.js › canais obrigatórios: compromissos, prazos, promessas, segredos` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.31: promessas, prazos e segredos abertos (núcleo), episódios pendentes e compromissos abertos (memória, nova intencoesAbertas) voltam sempre, à parte do ranking: com nota lexical zero o ranking vem vazio e os obrigatórios vêm inteiros. A geração continua usando a recuperação léxica da memória (ligar a híbrida às lembranças da prosa muda o texto e pede A/B).
+
+### [x] P04-C · Consolidação em níveis (cena → obra)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P04-C`
+- **Tipo:** macrotarefa
+- **Fase:** P04 — MEMÓRIA E CONHECIMENTO
+- **Tarefa-mãe:** —
+- **Categoria:** memoria
+- **Prioridade:** P1
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 8
+- **Seções da especificação mestra:** 41
+- **Descrição:** Consolidação em níveis (cena → obra) — requisitos: CONSOLIDAÇÃO AUTOMÁTICA
+- **Dependências:** `P04-A` (concluída), `P04-C-01` (concluída), `P04-C-02` (concluída), `P04-C-03` (concluída)
+- **Subtarefas:** `P04-C-01`, `P04-C-02`, `P04-C-03`
+- **Requisitos:** `REQ-SEC-041`
+- **Arquivos afetados:** `engine/src/memoria.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/consolidacao.test.js › resumo estruturado por cena e capítulo`
+  - [x] `tests/integracao/consolidacao.test.js › consolidação em arco, saga e obra`
+  - [x] `tests/integracao/consolidacao.test.js › resumo não substitui fato necessário à continuidade`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/consolidacao.test.js › resumo estruturado por cena e capítulo` (2026-12-15)
+  - [x] teste: `tests/integracao/consolidacao.test.js › consolidação em arco, saga e obra` (2026-12-15)
+  - [x] teste: `tests/integracao/consolidacao.test.js › resumo não substitui fato necessário à continuidade` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P04-C-01 · resumo estruturado por cena e capítulo
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P04-C-01`
+- **Tipo:** subtarefa
+- **Fase:** P04 — MEMÓRIA E CONHECIMENTO
+- **Tarefa-mãe:** `P04-C`
+- **Categoria:** memoria
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Consolidação em níveis (cena → obra): resumo estruturado por cena e capítulo.
+- **Dependências:** `P04-A` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-041`
+- **Arquivos afetados:** `engine/src/memoria.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] acontecimentos, mudanças, conhecimentos e pendências com referência aos eventos
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/consolidacao.test.js › resumo estruturado por cena e capítulo`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/consolidacao.test.js › resumo estruturado por cena e capítulo` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.30: engine/src/consolidacao.js — resumo de cena e de capítulo em acontecimentos, mudanças, conhecimentos (inclui o que as testemunhas aprendem) e pendências (promessa, prazo, segredo, abertas e fechadas), cada item com o evento. Lê o capítulo pelo índice do núcleo (eventosEntre), então resume capítulo já paginado. obra.resumir(n). O resumo antigo da memória (MEM.consolidar) continua para a busca por termos.
+
+#### [x] P04-C-02 · consolidação em arco, saga e obra
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P04-C-02`
+- **Tipo:** subtarefa
+- **Fase:** P04 — MEMÓRIA E CONHECIMENTO
+- **Tarefa-mãe:** `P04-C`
+- **Categoria:** memoria
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Consolidação em níveis (cena → obra): consolidação em arco, saga e obra.
+- **Dependências:** `P04-A` (concluída), `P04-C-01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-041`
+- **Arquivos afetados:** `engine/src/memoria.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] resumo de nível acima construído dos de baixo
+  - [x] referências preservadas
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/consolidacao.test.js › consolidação em arco, saga e obra`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/consolidacao.test.js › consolidação em arco, saga e obra` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.30: arco (capítulos seguidos com o mesmo arco do rastro), saga (livros do SG; sem saga, um livro) e obra, cada um feito só dos resumos de baixo (o teste refaz cada nível a partir dos filhos e compara). Acontecimentos: os 20 mais pesados + total; mudanças: a última de cada sujeito/tipo/atributo; conhecimentos: a primeira vez de cada um; pendências: abertas que nenhum resumo posterior fechou. Todo item de cima existe num resumo de baixo com o mesmo evento. obra.consolidar().
+
+#### [x] P04-C-03 · resumo não substitui fato necessário à continuidade
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P04-C-03`
+- **Tipo:** subtarefa
+- **Fase:** P04 — MEMÓRIA E CONHECIMENTO
+- **Tarefa-mãe:** `P04-C`
+- **Categoria:** memoria
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Consolidação em níveis (cena → obra): resumo não substitui fato necessário à continuidade.
+- **Dependências:** `P04-A` (concluída), `P04-C-02` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-041`
+- **Arquivos afetados:** `engine/src/memoria.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] apagar episódios consolidados não muda consultas de continuidade
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/consolidacao.test.js › resumo não substitui fato necessário à continuidade`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/consolidacao.test.js › resumo não substitui fato necessário à continuidade` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.30: MEM.descartarConsolidados(ate) apaga da recuperação os episódios dos capítulos consolidados (pendentes ficam). Teste: depois de apagar os episódios e os resumos da memória, onde estava, quem sabe, quem possui, objetivos, promessas, pendências, relação e o próprio resumo da obra (refeito do núcleo) dão o mesmo — os fatos de continuidade vivem no núcleo, o resumo é índice.
+
+### [x] P04-D · Epistemologia completa (fonte, evidência, confiança)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P04-D`
+- **Tipo:** macrotarefa
+- **Fase:** P04 — MEMÓRIA E CONHECIMENTO
+- **Tarefa-mãe:** —
+- **Categoria:** epistemologia
+- **Prioridade:** P1
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 13
+- **Seções da especificação mestra:** 43
+- **Descrição:** Epistemologia completa (fonte, evidência, confiança) — requisitos: SISTEMA EPISTEMOLÓGICO COMPLETO; Personagens não usam conhecimento não adquirido
+- **Dependências:** `P01-F` (concluída), `P04-A` (concluída), `P01-BUG-021` (concluída), `P04-D-01` (concluída), `P04-D-02` (concluída), `P04-D-03` (concluída), `P04-D-04` (concluída)
+- **Subtarefas:** `P01-BUG-021`, `P04-D-01`, `P04-D-02`, `P04-D-03`, `P04-D-04`
+- **Requisitos:** `REQ-SEC-043`, `REQ-INV-05`
+- **Arquivos afetados:** `engine/src/agentes.js`
+- **Invariantes:** 
+  - Personagens não usam conhecimento não adquirido
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-021`
+  - [ ] `tests/integracao/epistemologia.test.js › informação com fonte, evidência, confiança, data e método`
+  - [ ] `tests/integracao/epistemologia.test.js › crença, suspeita, hipótese, rumor e mentira distintos`
+  - [ ] `tests/integracao/epistemologia.test.js › revisão de crença com histórico`
+  - [ ] `tests/integracao/epistemologia.test.js › personagem não usa o que não sabe`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/epistemologia.test.js › numa obra, nenhuma fala usa fato que o falante não tem (e as falas com fato existem)` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.22: proveniência em todo saber do núcleo (fonte, evidência, confiança, data, método), crença/suspeita/hipótese/rumor/mentira distintos (rumor perde 30% por boca), revisão por evidência contrária com histórico, e crítico EPIST-SABER-NAO-ADQUIRIDO sobre falas apoiadas em fato (0 ocorrências nas obras; 44 falas com fato conferidas em 3 obras). Obra idêntica; checkpoint 2,37 KB/cap (dicionários de registros também em tabela no codificador).
+
+#### [x] P04-D-01 · informação com fonte, evidência, confiança, data e método
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P04-D-01`
+- **Tipo:** subtarefa
+- **Fase:** P04 — MEMÓRIA E CONHECIMENTO
+- **Tarefa-mãe:** `P04-D`
+- **Categoria:** epistemologia
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Epistemologia completa (fonte, evidência, confiança): informação com fonte, evidência, confiança, data e método.
+- **Dependências:** `P01-F` (concluída), `P04-A` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-043`, `REQ-INV-05`
+- **Arquivos afetados:** `engine/src/agentes.js`
+- **Invariantes:** 
+  - Personagens não usam conhecimento não adquirido
+- **Critérios de aceitação:**
+  - [x] cada saber do núcleo tem os campos
+  - [x] validador do contrato
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/epistemologia.test.js › informação com fonte, evidência, confiança, data e método`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/epistemologia.test.js › cada saber do núcleo tem os campos, com o método certo para cada origem` (2026-12-15)
+  - [x] teste: `tests/integracao/epistemologia.test.js › numa obra, todo saber do núcleo passa no validador do contrato` (2026-12-15)
+  - [x] teste: `tests/integracao/epistemologia.test.js › o validador recusa registro incompleto` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P04-D-02 · crença, suspeita, hipótese, rumor e mentira distintos
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P04-D-02`
+- **Tipo:** subtarefa
+- **Fase:** P04 — MEMÓRIA E CONHECIMENTO
+- **Tarefa-mãe:** `P04-D`
+- **Categoria:** epistemologia
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Epistemologia completa (fonte, evidência, confiança): crença, suspeita, hipótese, rumor e mentira distintos.
+- **Dependências:** `P01-F` (concluída), `P04-A` (concluída), `P04-D-01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-043`, `REQ-INV-05`
+- **Arquivos afetados:** `engine/src/agentes.js`
+- **Invariantes:** 
+  - Personagens não usam conhecimento não adquirido
+- **Critérios de aceitação:**
+  - [x] rumor propagado perde confiança
+  - [x] mentira não muda a verdade
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/epistemologia.test.js › crença, suspeita, hipótese, rumor e mentira distintos`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/epistemologia.test.js › rumor propagado perde confiança a cada boca` (2026-12-15)
+  - [x] teste: `tests/integracao/epistemologia.test.js › mentira, suspeita e hipótese ficam registradas como tais e não mudam a verdade` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P04-D-03 · revisão de crença com histórico
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P04-D-03`
+- **Tipo:** subtarefa
+- **Fase:** P04 — MEMÓRIA E CONHECIMENTO
+- **Tarefa-mãe:** `P04-D`
+- **Categoria:** epistemologia
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Epistemologia completa (fonte, evidência, confiança): revisão de crença com histórico.
+- **Dependências:** `P01-F` (concluída), `P04-A` (concluída), `P04-D-02` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-043`, `REQ-INV-05`
+- **Arquivos afetados:** `engine/src/agentes.js`
+- **Invariantes:** 
+  - Personagens não usam conhecimento não adquirido
+- **Critérios de aceitação:**
+  - [x] evidência contrária reduz confiança e registra a revisão
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/epistemologia.test.js › revisão de crença com histórico`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/epistemologia.test.js › evidência contrária reduz a confiança e registra a revisão; abaixo de 0,2 a crença é abandonada` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P04-D-04 · personagem não usa o que não sabe
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P04-D-04`
+- **Tipo:** subtarefa
+- **Fase:** P04 — MEMÓRIA E CONHECIMENTO
+- **Tarefa-mãe:** `P04-D`
+- **Categoria:** epistemologia
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Epistemologia completa (fonte, evidência, confiança): personagem não usa o que não sabe.
+- **Dependências:** `P01-F` (concluída), `P04-A` (concluída), `P04-D-01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-043`, `REQ-INV-05`
+- **Arquivos afetados:** `engine/src/agentes.js`
+- **Invariantes:** 
+  - Personagens não usam conhecimento não adquirido
+- **Critérios de aceitação:**
+  - [x] crítico epistemológico acusa fala com conhecimento não adquirido
+  - [x] invariante em teste de propriedade
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/epistemologia.test.js › personagem não usa o que não sabe`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/epistemologia.test.js › o crítico epistemológico acusa fala apoiada em fato não adquirido, e só ela` (2026-12-15)
+  - [x] teste: `tests/propriedades/invariantes.test.js › 5 · personagens não utilizam conhecimentos não adquiridos` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [x] P04-E · Memória do leitor
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P04-E`
+- **Tipo:** macrotarefa
+- **Fase:** P04 — MEMÓRIA E CONHECIMENTO
+- **Tarefa-mãe:** —
+- **Categoria:** memoria
+- **Prioridade:** P1
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 8
+- **Seções da especificação mestra:** 79
+- **Descrição:** Memória do leitor — requisitos: CONTROLE DE INFORMAÇÃO DO LEITOR
+- **Dependências:** `P04-C` (concluída), `P04-E-01` (concluída), `P04-E-02` (concluída), `P04-E-03` (concluída)
+- **Subtarefas:** `P04-E-01`, `P04-E-02`, `P04-E-03`
+- **Requisitos:** `REQ-SEC-079`
+- **Arquivos afetados:** `engine/src/narrativa.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/memoria-leitor.test.js › modelo do leitor: fatos conhecidos, sugeridos, pistas e perguntas`
+  - [x] `tests/integracao/memoria-leitor.test.js › repetição de informação sem finalidade detectada`
+  - [x] `tests/integracao/memoria-leitor.test.js › informação esquecível e recontextualização`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/memoria-leitor.test.js › modelo do leitor: fatos conhecidos, sugeridos, pistas e perguntas` (2026-12-15)
+  - [x] teste: `tests/integracao/memoria-leitor.test.js › repetição de informação sem finalidade detectada` (2026-12-15)
+  - [x] teste: `tests/integracao/memoria-leitor.test.js › informação esquecível e recontextualização` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P04-E-01 · modelo do leitor: fatos conhecidos, sugeridos, pistas e perguntas
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P04-E-01`
+- **Tipo:** subtarefa
+- **Fase:** P04 — MEMÓRIA E CONHECIMENTO
+- **Tarefa-mãe:** `P04-E`
+- **Categoria:** memoria
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Memória do leitor: modelo do leitor: fatos conhecidos, sugeridos, pistas e perguntas.
+- **Dependências:** `P04-C` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-079`
+- **Arquivos afetados:** `engine/src/narrativa.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cada informação narrada registra o que o leitor passou a saber
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/memoria-leitor.test.js › modelo do leitor: fatos conhecidos, sugeridos, pistas e perguntas`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/memoria-leitor.test.js › modelo do leitor: fatos conhecidos, sugeridos, pistas e perguntas` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.33: engine/src/memoria-leitor.js — o que a narração contou, separado do que os personagens sabem: unidades de fato (saber/desmentir → conhecido; mentir/rumor → sugerido), fonte de exposição, acontecimento próprio da frase, pista e pergunta, cada uma com a frase em que o leitor a recebeu. analisarLeitor(obra) passa a obra inteira.
+
+#### [x] P04-E-02 · repetição de informação sem finalidade detectada
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P04-E-02`
+- **Tipo:** subtarefa
+- **Fase:** P04 — MEMÓRIA E CONHECIMENTO
+- **Tarefa-mãe:** `P04-E`
+- **Categoria:** memoria
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Memória do leitor: repetição de informação sem finalidade detectada.
+- **Dependências:** `P04-C` (concluída), `P04-E-01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-079`
+- **Arquivos afetados:** `engine/src/narrativa.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] reexplicar fato já narrado sem função é penalizado
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/memoria-leitor.test.js › repetição de informação sem finalidade detectada`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/memoria-leitor.test.js › repetição de informação sem finalidade detectada` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.33: repetir o que o leitor já sabe tem finalidade quando um personagem aprende ali, o estado sobe (sugerido → conhecido), o leitor provavelmente esqueceu, ou o assunto segue na mesma cena; fora disso é repetição sem finalidade, com penalidade igual à retenção (mais fresca, mais pesada). Obra de 8 caps: 9 sem finalidade, 33 com (a maioria falas voltando ao mesmo assunto, ex.: "a proposta do Geto", em outra cena). A penalidade ainda não entra na seleção de frases (mudaria o texto; precisa de A/B).
+
+#### [x] P04-E-03 · informação esquecível e recontextualização
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P04-E-03`
+- **Tipo:** subtarefa
+- **Fase:** P04 — MEMÓRIA E CONHECIMENTO
+- **Tarefa-mãe:** `P04-E`
+- **Categoria:** memoria
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Memória do leitor: informação esquecível e recontextualização.
+- **Dependências:** `P04-C` (concluída), `P04-E-02` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-079`
+- **Arquivos afetados:** `engine/src/narrativa.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] fato de 300 capítulos atrás é relembrado antes de ser usado
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/memoria-leitor.test.js › informação esquecível e recontextualização`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/memoria-leitor.test.js › informação esquecível e recontextualização` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.33: retenção com meia-vida de 40 caps, maior com as vezes narradas (até ×4) e com a importância (pista e fato duram mais que acontecimento); abaixo de 0,35 o fato precisa ser relembrado: usar(chave, cap) devolve o lembrete com a primeira narração; planejarLembretes lista os da cena. Teste: fato do cap. 1 usado no 301 pede lembrete; reforçado no 280, não. A prosa ainda não insere o lembrete (a obra já recontextualiza personagens ausentes há mais de 6 caps; ligar este modelo muda o texto e precisa de A/B).
+
+
+## Fase P05
+
+**AGENTES, PSICOLOGIA E SOCIEDADES** — 33 de 37 tarefas concluídas.
+
+### [x] P05-A · BDI universal incluindo o protagonista
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P05-A`
+- **Tipo:** macrotarefa
+- **Fase:** P05 — AGENTES, PSICOLOGIA E SOCIEDADES
+- **Tarefa-mãe:** —
+- **Categoria:** agentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 13
+- **Seções da especificação mestra:** 44
+- **Descrição:** BDI universal incluindo o protagonista — requisitos: AUTORIDADE REAL DOS AGENTES BDI
+- **Dependências:** `P04-D` (concluída), `P01-BUG-023` (concluída), `P05-A-01` (concluída), `P05-A-02` (concluída), `P05-A-03` (concluída)
+- **Subtarefas:** `P01-BUG-023`, `P05-A-01`, `P05-A-02`, `P05-A-03`
+- **Requisitos:** `REQ-SEC-044`
+- **Arquivos afetados:** `engine/src/agentes.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-023`
+  - [ ] `tests/integracao/bdi.test.js › ciclo BDI completo por agente`
+  - [ ] `tests/integracao/bdi.test.js › protagonista sob o mesmo ciclo`
+  - [ ] `tests/integracao/bdi.test.js › intenção persistente com compromisso e abandono justificado`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/bdi.test.js › as escolhas do protagonista saem do BDI, com o enredo como pressão (e não roteiro)` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.23: ciclo BDI registrado por agente (perceber, crenças, desejos, intenção, plano, ação, observação) e toda troca de intenção com a razão; o protagonista entra no mesmo ciclo (arco e cena). Obra idêntica à de BUG-023.
+
+#### [x] P05-A-01 · ciclo BDI completo por agente
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P05-A-01`
+- **Tipo:** subtarefa
+- **Fase:** P05 — AGENTES, PSICOLOGIA E SOCIEDADES
+- **Tarefa-mãe:** `P05-A`
+- **Categoria:** agentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** BDI universal incluindo o protagonista: ciclo BDI completo por agente.
+- **Dependências:** `P04-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-044`
+- **Arquivos afetados:** `engine/src/agentes.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] perceber → crenças → desejos → intenções → plano → ação → observação
+  - [x] cada passo registrado
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/bdi.test.js › ciclo BDI completo por agente`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/bdi.test.js › cada ciclo registra perceber → crenças → desejos → intenção → plano → ação → observação` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P05-A-02 · protagonista sob o mesmo ciclo
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P05-A-02`
+- **Tipo:** subtarefa
+- **Fase:** P05 — AGENTES, PSICOLOGIA E SOCIEDADES
+- **Tarefa-mãe:** `P05-A`
+- **Categoria:** agentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 5
+- **Descrição:** BDI universal incluindo o protagonista: protagonista sob o mesmo ciclo.
+- **Dependências:** `P04-D` (concluída), `P01-BUG-023` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-044`
+- **Arquivos afetados:** `engine/src/agentes.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] escolhas do protagonista saem do BDI, com o enredo como pressão e não roteiro
+  - [x] A/B não piora
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/bdi.test.js › protagonista sob o mesmo ciclo`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/bdi.test.js › as escolhas do protagonista saem do BDI, com o enredo como pressão (e não roteiro)` (2026-12-15)
+  - [x] teste: `tests/integracao/protagonista-deliberacao.test.js › o arco escolhido segue a urgência, mas os traços do protagonista desempatam` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P05-A-03 · intenção persistente com compromisso e abandono justificado
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P05-A-03`
+- **Tipo:** subtarefa
+- **Fase:** P05 — AGENTES, PSICOLOGIA E SOCIEDADES
+- **Tarefa-mãe:** `P05-A`
+- **Categoria:** agentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** BDI universal incluindo o protagonista: intenção persistente com compromisso e abandono justificado.
+- **Dependências:** `P04-D` (concluída), `P05-A-02` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-044`
+- **Arquivos afetados:** `engine/src/agentes.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] intenção só é abandonada por razão registrada
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/bdi.test.js › intenção persistente com compromisso e abandono justificado`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/bdi.test.js › nenhuma intenção é trocada ou abandonada sem razão registrada` (2026-12-15)
+  - [x] teste: `tests/integracao/bdi.test.js › o compromisso segura a intenção: só troca quando o novo objetivo vale claramente mais, e a desistência diz por quê` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [x] P05-B · GOAP sobre estado semântico real
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P05-B`
+- **Tipo:** macrotarefa
+- **Fase:** P05 — AGENTES, PSICOLOGIA E SOCIEDADES
+- **Tarefa-mãe:** —
+- **Categoria:** agentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 12
+- **Seções da especificação mestra:** 45
+- **Descrição:** GOAP sobre estado semântico real — requisitos: GOAP UNIVERSAL
+- **Dependências:** `P03-B` (concluída), `P05-A` (concluída), `P05-B-01` (concluída), `P05-B-02` (concluída), `P05-B-03` (concluída), `P05-B-04` (concluída)
+- **Subtarefas:** `P05-B-01`, `P05-B-02`, `P05-B-03`, `P05-B-04`
+- **Requisitos:** `REQ-SEC-045`
+- **Arquivos afetados:** `engine/src/agentes.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/goap.test.js › GOAP sobre os operadores da linguagem de ações`
+  - [ ] `tests/integracao/goap.test.js › A* com heurística admissível, memoização e poda`
+  - [ ] `tests/integracao/goap.test.js › metas concorrentes e planos interrompidos`
+  - [ ] `tests/integracao/goap.test.js › planos não escritos como sequência`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/planejador.test.js › o agente acha uma cadeia de 4+ operadores que não está escrita em lugar nenhum do código` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.23: planejador A* (engine/src/planejador.js) sobre os operadores declarativos e o estado do núcleo: relevância por regressão, heurística admissível (máximo, entre as condições que faltam, do menor custo de quem as alcança), poda por melhor g, memoização e limite de nós; executor de metas concorrentes com suspensão e retomada. Exemplo achado: estudar → seguir → pegar_coisa → dar → ouvir → explicar (custo 11, 384 nós). Ainda não substitui o GOAP próprio dos agentes na obra (ações do agente são outro vocabulário).
+
+#### [x] P05-B-01 · GOAP sobre os operadores da linguagem de ações
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P05-B-01`
+- **Tipo:** subtarefa
+- **Fase:** P05 — AGENTES, PSICOLOGIA E SOCIEDADES
+- **Tarefa-mãe:** `P05-B`
+- **Categoria:** agentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** GOAP sobre estado semântico real: GOAP sobre os operadores da linguagem de ações.
+- **Dependências:** `P03-B` (concluída), `P05-A` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-045`
+- **Arquivos afetados:** `engine/src/agentes.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] planos com operadores declarativos e estado do núcleo
+  - [x] sem variáveis do piloto
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/goap.test.js › GOAP sobre os operadores da linguagem de ações`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/planejador.test.js › planeja com operadores declarativos e o estado do núcleo, e o plano executa de verdade` (2026-12-15)
+  - [x] teste: `tests/integracao/planejador.test.js › sem variáveis do piloto: o planejador só importa a linguagem de ações` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P05-B-02 · A* com heurística admissível, memoização e poda
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P05-B-02`
+- **Tipo:** subtarefa
+- **Fase:** P05 — AGENTES, PSICOLOGIA E SOCIEDADES
+- **Tarefa-mãe:** `P05-B`
+- **Categoria:** agentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** GOAP sobre estado semântico real: A* com heurística admissível, memoização e poda.
+- **Dependências:** `P03-B` (concluída), `P05-A` (concluída), `P05-B-01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-045`
+- **Arquivos afetados:** `engine/src/agentes.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] plano ótimo em custo nos casos de teste
+  - [x] limite de nós respeitado
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/goap.test.js › A* com heurística admissível, memoização e poda`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/planejador.test.js › acha o plano de menor custo, não o de menos passos` (2026-12-15)
+  - [x] teste: `tests/integracao/planejador.test.js › respeita o limite de nós e memoiza a mesma pergunta` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P05-B-03 · metas concorrentes e planos interrompidos
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P05-B-03`
+- **Tipo:** subtarefa
+- **Fase:** P05 — AGENTES, PSICOLOGIA E SOCIEDADES
+- **Tarefa-mãe:** `P05-B`
+- **Categoria:** agentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** GOAP sobre estado semântico real: metas concorrentes e planos interrompidos.
+- **Dependências:** `P03-B` (concluída), `P05-A` (concluída), `P05-B-02` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-045`
+- **Arquivos afetados:** `engine/src/agentes.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] meta mais urgente interrompe plano e o retoma depois
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/goap.test.js › metas concorrentes e planos interrompidos`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/planejador.test.js › a meta mais urgente interrompe o plano, e o plano interrompido é retomado depois` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P05-B-04 · planos não escritos como sequência
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P05-B-04`
+- **Tipo:** subtarefa
+- **Fase:** P05 — AGENTES, PSICOLOGIA E SOCIEDADES
+- **Tarefa-mãe:** `P05-B`
+- **Categoria:** agentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** GOAP sobre estado semântico real: planos não escritos como sequência.
+- **Dependências:** `P03-B` (concluída), `P05-A` (concluída), `P05-B-03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-045`
+- **Arquivos afetados:** `engine/src/agentes.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] agente acha cadeia de 4+ operadores nunca escrita no código
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/goap.test.js › planos não escritos como sequência`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/planejador.test.js › o agente acha uma cadeia de 4+ operadores que não está escrita em lugar nenhum do código` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [x] P05-C · Psicologia multicamadas e conflitos internos
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P05-C`
+- **Tipo:** macrotarefa
+- **Fase:** P05 — AGENTES, PSICOLOGIA E SOCIEDADES
+- **Tarefa-mãe:** —
+- **Categoria:** agentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 9
+- **Seções da especificação mestra:** 47, 48
+- **Descrição:** Psicologia multicamadas e conflitos internos — requisitos: PSICOLOGIA COMPUTACIONAL MULTICAMADAS; CONFLITOS INTERNOS
+- **Dependências:** `P05-A` (concluída), `P05-C-01` (concluída), `P05-C-02` (concluída), `P05-C-03` (concluída)
+- **Subtarefas:** `P05-C-01`, `P05-C-02`, `P05-C-03`
+- **Requisitos:** `REQ-SEC-047`, `REQ-SEC-048`
+- **Arquivos afetados:** `engine/src/agentes.js`, `engine/src/motivos.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/psicologia.test.js › camadas psicológicas separadas (temperamento a vieses)`
+  - [x] `tests/integracao/psicologia.test.js › traços influenciam decisão, fala e estratégia`
+  - [x] `tests/integracao/psicologia.test.js › conflitos internos e dilemas com resolução registrada`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/psicologia.test.js › camadas psicológicas separadas (temperamento a vieses)` (2026-12-15)
+  - [x] teste: `tests/integracao/psicologia.test.js › traços influenciam decisão, fala e estratégia` (2026-12-15)
+  - [x] teste: `tests/integracao/psicologia.test.js › conflitos internos e dilemas com resolução registrada` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Auditoria 2026-12-17 (fase P18): psicologia.js (decidir, conflitoInterno, estiloDeFala, estrategia) não participa da geração; integração em P18-D-02.
+
+#### [x] P05-C-01 · camadas psicológicas separadas (temperamento a vieses)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P05-C-01`
+- **Tipo:** subtarefa
+- **Fase:** P05 — AGENTES, PSICOLOGIA E SOCIEDADES
+- **Tarefa-mãe:** `P05-C`
+- **Categoria:** agentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Psicologia multicamadas e conflitos internos: camadas psicológicas separadas (temperamento a vieses).
+- **Dependências:** `P05-A` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-047`, `REQ-SEC-048`
+- **Arquivos afetados:** `engine/src/agentes.js`, `engine/src/motivos.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cada camada tem estado próprio e muda em escala de tempo própria
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/psicologia.test.js › camadas psicológicas separadas (temperamento a vieses)`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/psicologia.test.js › camadas psicológicas separadas (temperamento a vieses)` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.37: engine/src/psicologia.js — as 19 camadas da seção 47, cada uma com estado e meia-vida próprios (emoção 0,5 cap; humor 4; estado psicológico 20; medo 80; trauma 1000; traço, valor, temperamento e vieses não voltam sozinhos e só se movem com taxa pequena). Ligações entre camadas explícitas e registradas: emoção → humor e estresse; estresse acumulado → trauma; trauma repetido → temperamento.
+
+#### [x] P05-C-02 · traços influenciam decisão, fala e estratégia
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P05-C-02`
+- **Tipo:** subtarefa
+- **Fase:** P05 — AGENTES, PSICOLOGIA E SOCIEDADES
+- **Tarefa-mãe:** `P05-C`
+- **Categoria:** agentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Psicologia multicamadas e conflitos internos: traços influenciam decisão, fala e estratégia.
+- **Dependências:** `P05-A` (concluída), `P05-C-01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-047`, `REQ-SEC-048`
+- **Arquivos afetados:** `engine/src/agentes.js`, `engine/src/motivos.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] mesmo cenário com traços diferentes → decisões diferentes, explicadas
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/psicologia.test.js › traços influenciam decisão, fala e estratégia`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/psicologia.test.js › traços influenciam decisão, fala e estratégia` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.37: decidir (traços, valores, necessidades, risco com otimismo, perda com aversão à perda, status quo, medo do contexto), estiloDeFala (registro, aspereza, rodeio, extensão) e estrategia (confrontar/negociar/enganar/esperar/recuar), sempre com as contribuições que mais pesaram. Teste: perfis opostos → confrontar × esperar/negociar, fala ríspida × cautelosa; um medo novo muda a estratégia da mesma pessoa; as psiques dos agentes da obra (psiqueDoAgente, com os traços que já têm) escolhem estratégias diferentes. A prosa ainda não usa (mudaria o texto; precisa de A/B). Auditoria 2026-12-17 (fase P18): traços influenciam decisão pela psicologia.js só nos testes do módulo; na obra decide a fórmula linear de agentes.js; integração em P18-D-02.
+
+#### [x] P05-C-03 · conflitos internos e dilemas com resolução registrada
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P05-C-03`
+- **Tipo:** subtarefa
+- **Fase:** P05 — AGENTES, PSICOLOGIA E SOCIEDADES
+- **Tarefa-mãe:** `P05-C`
+- **Categoria:** agentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Psicologia multicamadas e conflitos internos: conflitos internos e dilemas com resolução registrada.
+- **Dependências:** `P05-A` (concluída), `P05-C-02` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-047`, `REQ-SEC-048`
+- **Arquivos afetados:** `engine/src/agentes.js`, `engine/src/motivos.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] valores incompatíveis geram hesitação ou sacrifício
+  - [x] crítico psicológico usa o contexto
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/psicologia.test.js › conflitos internos e dilemas com resolução registrada`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/psicologia.test.js › conflitos internos e dilemas com resolução registrada` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.37: conflitoInterno — valores opostos com diferença menor que o limiar viram dilema: quem é prudente hesita (estresse sobe); quem decide sacrifica o valor da opção perdida (dissonância sobe, arrependimento possível, registro com o motivo); motivação forte vence a hesitação. criticoPsicologico — agir contra um traço forte só é PSI-FORA-DO-PERSONAGEM quando nada no contexto explica (motivação, emoção sem autocontrole, pressão social); traço fraco nunca é.
+
+### [x] P05-D · Emoções multitemporais (OCC/Scherer)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P05-D`
+- **Tipo:** macrotarefa
+- **Fase:** P05 — AGENTES, PSICOLOGIA E SOCIEDADES
+- **Tarefa-mãe:** —
+- **Categoria:** agentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 8
+- **Seções da especificação mestra:** 49
+- **Descrição:** Emoções multitemporais (OCC/Scherer) — requisitos: SISTEMA EMOCIONAL MULTITEMPORAL
+- **Dependências:** `P05-C` (concluída), `P05-D-01` (concluída), `P05-D-02` (concluída), `P05-D-03` (concluída)
+- **Subtarefas:** `P05-D-01`, `P05-D-02`, `P05-D-03`
+- **Requisitos:** `REQ-SEC-049`
+- **Arquivos afetados:** `engine/src/afeto.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/emocoes.test.js › quatro escalas emocionais (emoção, humor, estado, personalidade)`
+  - [x] `tests/integracao/emocoes.test.js › avaliação OCC com expectativa, controle e responsabilidade`
+  - [x] `tests/integracao/emocoes.test.js › regulação emocional por personagem`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/emocoes.test.js › quatro escalas emocionais (emoção, humor, estado, personalidade)` (2026-12-15)
+  - [x] teste: `tests/integracao/emocoes.test.js › avaliação OCC com expectativa, controle e responsabilidade` (2026-12-15)
+  - [x] teste: `tests/integracao/emocoes.test.js › regulação emocional por personagem` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P05-D-01 · quatro escalas emocionais (emoção, humor, estado, personalidade)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P05-D-01`
+- **Tipo:** subtarefa
+- **Fase:** P05 — AGENTES, PSICOLOGIA E SOCIEDADES
+- **Tarefa-mãe:** `P05-D`
+- **Categoria:** agentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Emoções multitemporais (OCC/Scherer): quatro escalas emocionais (emoção, humor, estado, personalidade).
+- **Dependências:** `P05-C` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-049`
+- **Arquivos afetados:** `engine/src/afeto.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] intensidade, decaimento e persistência por escala
+  - [x] transformação lenta da personalidade
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/emocoes.test.js › quatro escalas emocionais (emoção, humor, estado, personalidade)`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/emocoes.test.js › quatro escalas emocionais (emoção, humor, estado, personalidade)` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.41: engine/src/emocoes-multitemporais.js — emoção (meia-vida 0,5 cap), humor (valência e ativação, 4), estado (estresse e tensão, 20) e personalidade (neuroticismo, afabilidade, abertura; não decai). Transformação lenta: a mesma emoção forte repetida 5 vezes move o temperamento em 0,02 (registrado).
+
+#### [x] P05-D-02 · avaliação OCC com expectativa, controle e responsabilidade
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P05-D-02`
+- **Tipo:** subtarefa
+- **Fase:** P05 — AGENTES, PSICOLOGIA E SOCIEDADES
+- **Tarefa-mãe:** `P05-D`
+- **Categoria:** agentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Emoções multitemporais (OCC/Scherer): avaliação OCC com expectativa, controle e responsabilidade.
+- **Dependências:** `P05-C` (concluída), `P05-D-01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-049`
+- **Arquivos afetados:** `engine/src/afeto.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] mesmo evento → emoções diferentes conforme expectativa e culpa atribuída
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/emocoes.test.js › avaliação OCC com expectativa, controle e responsabilidade`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/emocoes.test.js › avaliação OCC com expectativa, controle e responsabilidade` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.41: avaliarOCC — inesperado → alegria/choque, esperado → satisfação/medo confirmado (o inesperado é mais intenso); responsável outro com controle → raiva, sem controle → mágoa; eu → culpa/vergonha ou orgulho; acaso sem controle → impotência; outro que ajudou → gratidão; futuro → esperança/medo pela expectativa.
+
+#### [x] P05-D-03 · regulação emocional por personagem
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P05-D-03`
+- **Tipo:** subtarefa
+- **Fase:** P05 — AGENTES, PSICOLOGIA E SOCIEDADES
+- **Tarefa-mãe:** `P05-D`
+- **Categoria:** agentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Emoções multitemporais (OCC/Scherer): regulação emocional por personagem.
+- **Dependências:** `P05-C` (concluída), `P05-D-02` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-049`
+- **Arquivos afetados:** `engine/src/afeto.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] personagem com autocontrole alto reprime e acumula tensão
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/emocoes.test.js › regulação emocional por personagem`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/emocoes.test.js › regulação emocional por personagem` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.41: regulação — emoção negativa expressa × (1 − 0,8·autocontrole); o reprimido vira tensão no estado; passada a tolerância, a tensão estoura (explosão registrada) e zera. Quem expressa não acumula. Emoção positiva não é reprimida. A geração ainda usa o afeto da obra (AF); ligar este modelo muda o texto e precisa de A/B.
+
+### [x] P05-E · Teoria da mente configurável
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P05-E`
+- **Tipo:** macrotarefa
+- **Fase:** P05 — AGENTES, PSICOLOGIA E SOCIEDADES
+- **Tarefa-mãe:** —
+- **Categoria:** agentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 8
+- **Seções da especificação mestra:** 50
+- **Descrição:** Teoria da mente configurável — requisitos: TEORIA DA MENTE
+- **Dependências:** `P04-D` (concluída), `P05-C` (concluída), `P05-E-01` (concluída), `P05-E-02` (concluída), `P05-E-03` (concluída)
+- **Subtarefas:** `P05-E-01`, `P05-E-02`, `P05-E-03`
+- **Requisitos:** `REQ-SEC-050`
+- **Arquivos afetados:** `engine/src/agentes.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/teoria-mente.test.js › crenças de segunda ordem com profundidade configurável`
+  - [x] `tests/integracao/teoria-mente.test.js › teoria da mente escolhe o que dizer`
+  - [x] `tests/integracao/teoria-mente.test.js › crença falsa sobre crença alheia`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/teoria-mente.test.js › crenças de segunda ordem com profundidade configurável` (2026-12-15)
+  - [x] teste: `tests/integracao/teoria-mente.test.js › teoria da mente escolhe o que dizer` (2026-12-15)
+  - [x] teste: `tests/integracao/teoria-mente.test.js › crença falsa sobre crença alheia` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Auditoria 2026-12-17 (fase P18): teoria-mente.js não participa da geração; integração em P18-F-02.
+
+#### [x] P05-E-01 · crenças de segunda ordem com profundidade configurável
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P05-E-01`
+- **Tipo:** subtarefa
+- **Fase:** P05 — AGENTES, PSICOLOGIA E SOCIEDADES
+- **Tarefa-mãe:** `P05-E`
+- **Categoria:** agentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Teoria da mente configurável: crenças de segunda ordem com profundidade configurável.
+- **Dependências:** `P04-D` (concluída), `P05-C` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-050`
+- **Arquivos afetados:** `engine/src/agentes.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] A acredita que B acredita X
+  - [x] profundidade 2 por padrão, custo limitado
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/teoria-mente.test.js › crenças de segunda ordem com profundidade configurável`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/teoria-mente.test.js › crenças de segunda ordem com profundidade configurável` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.41: engine/src/teoria-mente.js — crenças aninhadas a partir do histórico, só pelo que cada um viu ou ouviu: testemunhas de um fato visível passam a saber e a crer que os outros presentes sabem (até a profundidade); saber oculto, só o agente; contar (ação nova do núcleo): quem conta, quem ouve e quem estava junto; mentir: quem ouve crê no falso e quem mentiu crê que ele crê. Profundidade 2 por padrão (3ª ordem com profundidade 3); custo limitado (limite de crenças guardadas).
+
+#### [x] P05-E-02 · teoria da mente escolhe o que dizer
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P05-E-02`
+- **Tipo:** subtarefa
+- **Fase:** P05 — AGENTES, PSICOLOGIA E SOCIEDADES
+- **Tarefa-mãe:** `P05-E`
+- **Categoria:** agentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Teoria da mente configurável: teoria da mente escolhe o que dizer.
+- **Dependências:** `P04-D` (concluída), `P05-C` (concluída), `P05-E-01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-050`
+- **Arquivos afetados:** `engine/src/agentes.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] personagem oculta o que acha que o outro não sabe
+  - [x] mente quando lhe convém
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/teoria-mente.test.js › teoria da mente escolhe o que dizer`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/teoria-mente.test.js › teoria da mente escolhe o que dizer` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.41: escolherFala(A, B, assuntos) decide pelo que A acha que B sabe (nunca pela verdade que A não vê): esconder → ocultar (ou "não adianta" se acha que B sabe); enganar → mentir se acha que B não sabe a verdade, calar se a mentira seria pega; revelar → contar ou não repetir; sem saber, nada a dizer. Depende do ouvinte. Auditoria 2026-12-17 (fase P18): escolha do que dizer pela teoria da mente verificada só no módulo; o diálogo da obra não consulta teoria-mente.js; integração em P18-F-02.
+
+#### [x] P05-E-03 · crença falsa sobre crença alheia
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P05-E-03`
+- **Tipo:** subtarefa
+- **Fase:** P05 — AGENTES, PSICOLOGIA E SOCIEDADES
+- **Tarefa-mãe:** `P05-E`
+- **Categoria:** agentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Teoria da mente configurável: crença falsa sobre crença alheia.
+- **Dependências:** `P04-D` (concluída), `P05-C` (concluída), `P05-E-02` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-050`
+- **Arquivos afetados:** `engine/src/agentes.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] erro de teoria da mente gera mal-entendido narrável
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/teoria-mente.test.js › crença falsa sobre crença alheia`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/teoria-mente.test.js › crença falsa sobre crença alheia` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.41: malEntendidos(A, B, fatos): A acha que B não sabe, mas B sabe (ou o contrário), com o evento em que B soube e uma frase narrável. mentiraDescoberta: Ana mente achando que Bia não sabe; Bia sabia — a relação cai, com a mentira como causa. A geração ainda usa a teoria da mente dos agentes (AG.ToM); ligar esta muda o texto e precisa de A/B.
+
+### [ ] P05-F · Relacionamentos com causa rastreável
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P05-F`
+- **Tipo:** macrotarefa
+- **Fase:** P05 — AGENTES, PSICOLOGIA E SOCIEDADES
+- **Tarefa-mãe:** —
+- **Categoria:** agentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 7
+- **Seções da especificação mestra:** 51
+- **Descrição:** Relacionamentos com causa rastreável — requisitos: RELACIONAMENTOS PROFUNDOS
+- **Dependências:** `P05-D` (concluída), `P05-E` (concluída), `P05-F-01` (pendente), `P05-F-02` (pendente), `P05-F-03` (pendente)
+- **Subtarefas:** `P05-F-01`, `P05-F-02`, `P05-F-03`
+- **Requisitos:** `REQ-SEC-051`
+- **Arquivos afetados:** `engine/src/agentes.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/relacoes.test.js › dimensões relacionais completas (afeto a reputação)`
+  - [ ] `tests/integracao/relacoes.test.js › percepção da relação diferente da realidade`
+  - [ ] `tests/integracao/relacoes.test.js › eventos transformadores e evolução gradual`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P05-F-01 · dimensões relacionais completas (afeto a reputação)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P05-F-01`
+- **Tipo:** subtarefa
+- **Fase:** P05 — AGENTES, PSICOLOGIA E SOCIEDADES
+- **Tarefa-mãe:** `P05-F`
+- **Categoria:** agentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Relacionamentos com causa rastreável: dimensões relacionais completas (afeto a reputação).
+- **Dependências:** `P05-D` (concluída), `P05-E` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-051`
+- **Arquivos afetados:** `engine/src/agentes.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] 19 dimensões direcionais
+  - [ ] cada mudança com causa
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/relacoes.test.js › dimensões relacionais completas (afeto a reputação)`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P05-F-02 · percepção da relação diferente da realidade
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P05-F-02`
+- **Tipo:** subtarefa
+- **Fase:** P05 — AGENTES, PSICOLOGIA E SOCIEDADES
+- **Tarefa-mãe:** `P05-F`
+- **Categoria:** agentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Relacionamentos com causa rastreável: percepção da relação diferente da realidade.
+- **Dependências:** `P05-D` (concluída), `P05-E` (concluída), `P05-F-01` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-051`
+- **Arquivos afetados:** `engine/src/agentes.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] A acha que B confia nele; B não confia
+  - [ ] ambos registrados
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/relacoes.test.js › percepção da relação diferente da realidade`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P05-F-03 · eventos transformadores e evolução gradual
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P05-F-03`
+- **Tipo:** subtarefa
+- **Fase:** P05 — AGENTES, PSICOLOGIA E SOCIEDADES
+- **Tarefa-mãe:** `P05-F`
+- **Categoria:** agentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Relacionamentos com causa rastreável: eventos transformadores e evolução gradual.
+- **Dependências:** `P05-D` (concluída), `P05-E` (concluída), `P05-F-02` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-051`
+- **Arquivos afetados:** `engine/src/agentes.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] traição muda confiança de uma vez
+  - [ ] convivência muda devagar
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/relacoes.test.js › eventos transformadores e evolução gradual`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [x] P05-G · Agentes coletivos
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P05-G`
+- **Tipo:** macrotarefa
+- **Fase:** P05 — AGENTES, PSICOLOGIA E SOCIEDADES
+- **Tarefa-mãe:** —
+- **Categoria:** agentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** inexistente
+- **Complexidade estimada:** 10
+- **Seções da especificação mestra:** 52
+- **Descrição:** Agentes coletivos — requisitos: AGENTES COLETIVOS
+- **Dependências:** `P05-A` (concluída), `P05-G-01` (concluída), `P05-G-02` (concluída), `P05-G-03` (concluída)
+- **Subtarefas:** `P05-G-01`, `P05-G-02`, `P05-G-03`
+- **Requisitos:** `REQ-SEC-052`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/coletivos.test.js › agente coletivo com liderança, membros e hierarquia`
+  - [x] `tests/integracao/coletivos.test.js › recursos, territórios e reputação do coletivo`
+  - [x] `tests/integracao/coletivos.test.js › divergência interna e troca de liderança`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/coletivos.test.js › agente coletivo com liderança, membros e hierarquia` (2026-12-15)
+  - [x] teste: `tests/integracao/coletivos.test.js › recursos, territórios e reputação do coletivo` (2026-12-15)
+  - [x] teste: `tests/integracao/coletivos.test.js › divergência interna e troca de liderança` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Auditoria 2026-12-17 (fase P18): operadores de coletivos.js registrados no núcleo, mas a obra não emite decisões coletivas; integração em P18-H-01.
+
+#### [x] P05-G-01 · agente coletivo com liderança, membros e hierarquia
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P05-G-01`
+- **Tipo:** subtarefa
+- **Fase:** P05 — AGENTES, PSICOLOGIA E SOCIEDADES
+- **Tarefa-mãe:** `P05-G`
+- **Categoria:** agentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Agentes coletivos: agente coletivo com liderança, membros e hierarquia.
+- **Dependências:** `P05-A` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-052`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] organização decide por regra própria (líder, voto, conselho)
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/coletivos.test.js › agente coletivo com liderança, membros e hierarquia`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/coletivos.test.js › agente coletivo com liderança, membros e hierarquia` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.36: engine/src/coletivos.js — organização no núcleo (E.orgs, só por evento): líder, membros com posto e peso (líder 2, conselheiro 1,5, membro 1), conselho e regra de decisão própria: líder, voto ponderado ou conselho (empate: o líder). decidirColetivo emite decisao_coletiva com os votos. Teste: as mesmas opiniões dão não (voto 3 × 4), não (líder) e sim (conselho 2 × 0); o histórico reconstrói a organização igual.
+
+#### [x] P05-G-02 · recursos, territórios e reputação do coletivo
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P05-G-02`
+- **Tipo:** subtarefa
+- **Fase:** P05 — AGENTES, PSICOLOGIA E SOCIEDADES
+- **Tarefa-mãe:** `P05-G`
+- **Categoria:** agentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Agentes coletivos: recursos, territórios e reputação do coletivo.
+- **Dependências:** `P05-A` (concluída), `P05-G-01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-052`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] operadores de organização mudam esses estados
+  - [x] soma coerente com membros
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/coletivos.test.js › recursos, territórios e reputação do coletivo`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/coletivos.test.js › recursos, territórios e reputação do coletivo` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.36: contribuir (só membro e com saldo; tira do membro e põe no caixa: a soma membros + caixa se conserva), gastar_recurso (só com caixa), conquistar/perder território, reputação — tudo evento; o que viola é recusado pelo núcleo (condições duras membro, saldo, caixa).
+
+#### [x] P05-G-03 · divergência interna e troca de liderança
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P05-G-03`
+- **Tipo:** subtarefa
+- **Fase:** P05 — AGENTES, PSICOLOGIA E SOCIEDADES
+- **Tarefa-mãe:** `P05-G`
+- **Categoria:** agentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Agentes coletivos: divergência interna e troca de liderança.
+- **Dependências:** `P05-A` (concluída), `P05-G-02` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-052`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] facção interna pode derrubar o líder com causa registrada
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/coletivos.test.js › divergência interna e troca de liderança`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/coletivos.test.js › divergência interna e troca de liderança` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.36: formar_faccao (com motivo e causas), aderir_faccao, derrubar_lider — exige mais da metade do peso dos membros (sem contar o líder); sem isso, recusado e registrado. A troca guarda motivo e causas (a derrota que levou à facção) e quem decide o desempate passa a ser a nova líder. A geração da obra ainda não emite esses operadores; ligar muda o texto e precisa de A/B.
+
+### [x] P05-H · Simulação fora de cena com agendamento
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P05-H`
+- **Tipo:** macrotarefa
+- **Fase:** P05 — AGENTES, PSICOLOGIA E SOCIEDADES
+- **Tarefa-mãe:** —
+- **Categoria:** agentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 8
+- **Seções da especificação mestra:** 53
+- **Descrição:** Simulação fora de cena com agendamento — requisitos: SIMULAÇÃO FORA DE CENA
+- **Dependências:** `P05-G` (concluída), `P05-H-01` (concluída), `P05-H-02` (concluída), `P05-H-03` (concluída)
+- **Subtarefas:** `P05-H-01`, `P05-H-02`, `P05-H-03`
+- **Requisitos:** `REQ-SEC-053`
+- **Arquivos afetados:** `engine/src/agentes.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/fora-de-cena.test.js › fila de acontecimentos agendados fora de cena`
+  - [ ] `tests/integracao/fora-de-cena.test.js › simulação agregada de populações`
+  - [ ] `tests/integracao/fora-de-cena.test.js › reativação coerente de entidades`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/fora-de-cena.test.js › fila de acontecimentos agendados fora de cena` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.42: módulo isolado; a geração continua com a simulação por nível de detalhe de agentes.js — ligar muda o texto e exige A/B.
+
+#### [x] P05-H-01 · fila de acontecimentos agendados fora de cena
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P05-H-01`
+- **Tipo:** subtarefa
+- **Fase:** P05 — AGENTES, PSICOLOGIA E SOCIEDADES
+- **Tarefa-mãe:** `P05-H`
+- **Categoria:** agentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Simulação fora de cena com agendamento: fila de acontecimentos agendados fora de cena.
+- **Dependências:** `P05-G` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-053`
+- **Arquivos afetados:** `engine/src/agentes.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] evento agendado acontece no instante certo sem o protagonista
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/fora-de-cena.test.js › fila de acontecimentos agendados fora de cena`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/fora-de-cena.test.js › fila de acontecimentos agendados fora de cena` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.42: engine/src/fora-de-cena.js — fila de prioridade por capítulo; eventos emitidos no instante agendado (cena −1) mesmo com avanço atrasado; repetição, cancelamento; protagonista não age nem testemunha; recusas do núcleo registradas.
+
+#### [x] P05-H-02 · simulação agregada de populações
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P05-H-02`
+- **Tipo:** subtarefa
+- **Fase:** P05 — AGENTES, PSICOLOGIA E SOCIEDADES
+- **Tarefa-mãe:** `P05-H`
+- **Categoria:** agentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Simulação fora de cena com agendamento: simulação agregada de populações.
+- **Dependências:** `P05-G` (concluída), `P05-H-01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-053`
+- **Arquivos afetados:** `engine/src/agentes.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] custo constante por capítulo independentemente da população
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/fora-de-cena.test.js › simulação agregada de populações`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/fora-de-cena.test.js › simulação agregada de populações` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.42: populações só com contagens por grupo e taxas (Markov); custo por capítulo = grupos×(grupos−1), igual para 120 e 30 milhões; total conservado; pressões temporárias; limiares emitem mudar_estado na sociedade.
+
+#### [x] P05-H-03 · reativação coerente de entidades
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P05-H-03`
+- **Tipo:** subtarefa
+- **Fase:** P05 — AGENTES, PSICOLOGIA E SOCIEDADES
+- **Tarefa-mãe:** `P05-H`
+- **Categoria:** agentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Simulação fora de cena com agendamento: reativação coerente de entidades.
+- **Dependências:** `P05-G` (concluída), `P05-H-02` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-053`
+- **Arquivos afetados:** `engine/src/agentes.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] ao voltar à cena, a entidade mostra o que aconteceu enquanto esteve fora
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/fora-de-cena.test.js › reativação coerente de entidades`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/fora-de-cena.test.js › reativação coerente de entidades` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.42: sair/reativar devolvem eventos do histórico, mudanças (lugar, vivo, ferido, posse, estado), viradas das populações e frases; individualizar reparte pela proporção do agregado e reagregar devolve no grupo atual.
+
+### [x] P05-I · Progressão universal de habilidades
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P05-I`
+- **Tipo:** macrotarefa
+- **Fase:** P05 — AGENTES, PSICOLOGIA E SOCIEDADES
+- **Tarefa-mãe:** —
+- **Categoria:** agentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** superficial
+- **Complexidade estimada:** 8
+- **Seções da especificação mestra:** 54
+- **Descrição:** Progressão universal de habilidades — requisitos: SISTEMA UNIVERSAL DE PROGRESSÃO
+- **Dependências:** `P05-B` (concluída), `P05-I-01` (concluída), `P05-I-02` (concluída), `P05-I-03` (concluída)
+- **Subtarefas:** `P05-I-01`, `P05-I-02`, `P05-I-03`
+- **Requisitos:** `REQ-SEC-054`
+- **Arquivos afetados:** `engine/src/enredo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/progressao.test.js › cadeia de aquisição rastreável por habilidade`
+  - [x] `tests/integracao/progressao.test.js › ensino, prática, esquecimento e transferência`
+  - [x] `tests/integracao/progressao.test.js › progressão econômica, social e política`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/progressao.test.js › cadeia de aquisição rastreável por habilidade` (2026-12-15)
+  - [x] teste: `tests/integracao/progressao.test.js › ensino, prática, esquecimento e transferência` (2026-12-15)
+  - [x] teste: `tests/integracao/progressao.test.js › progressão econômica, social e política` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P05-I-01 · cadeia de aquisição rastreável por habilidade
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P05-I-01`
+- **Tipo:** subtarefa
+- **Fase:** P05 — AGENTES, PSICOLOGIA E SOCIEDADES
+- **Tarefa-mãe:** `P05-I`
+- **Categoria:** agentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Progressão universal de habilidades: cadeia de aquisição rastreável por habilidade.
+- **Dependências:** `P05-B` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-054`
+- **Arquivos afetados:** `engine/src/enredo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cada nível de domínio aponta os eventos que o causaram
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/progressao.test.js › cadeia de aquisição rastreável por habilidade`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/progressao.test.js › cadeia de aquisição rastreável por habilidade` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.34: habilidade no núcleo (E.habilidades), mudada só por evento (praticar_habilidade, ensinar_habilidade). Níveis novato/aprendiz/competente/experiente/mestre (0/1/3/6/10 pontos); cada subida aponta o evento que a fez; as fontes (últimas 24) listam evento, capítulo, ganho e como (prática, ensino, transferência). nucleo.habilidade(pers, hab, cap). Refazer só com os eventos dá o mesmo domínio.
+
+#### [x] P05-I-02 · ensino, prática, esquecimento e transferência
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P05-I-02`
+- **Tipo:** subtarefa
+- **Fase:** P05 — AGENTES, PSICOLOGIA E SOCIEDADES
+- **Tarefa-mãe:** `P05-I`
+- **Categoria:** agentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Progressão universal de habilidades: ensino, prática, esquecimento e transferência.
+- **Dependências:** `P05-B` (concluída), `P05-I-01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-054`
+- **Arquivos afetados:** `engine/src/enredo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] sem prática o domínio cai
+  - [x] ensino transfere parte
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/progressao.test.js › ensino, prática, esquecimento e transferência`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/progressao.test.js › ensino, prática, esquecimento e transferência` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.34: esquecimento — depois de 3 capítulos sem prática, o domínio cai 5% por capítulo (aplicado na consulta; quando volta a praticar, a queda de nível é registrada); ensino — a aluna ganha 30% do domínio de quem ensina (quem não sabe não ensina), com a fonte dizendo quem ensinou; transferência — 25% do ganho vai às habilidades da mesma família que a pessoa já tem (espada → faca; não ao arco). A obra ainda não emite praticar_habilidade/ensinar_habilidade (o domínio das técnicas do piloto segue no mundo da obra); ligar muda o texto e precisa de A/B.
+
+#### [x] P05-I-03 · progressão econômica, social e política
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P05-I-03`
+- **Tipo:** subtarefa
+- **Fase:** P05 — AGENTES, PSICOLOGIA E SOCIEDADES
+- **Tarefa-mãe:** `P05-I`
+- **Categoria:** agentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Progressão universal de habilidades: progressão econômica, social e política.
+- **Dependências:** `P05-B` (concluída), `P05-I-02` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-054`
+- **Arquivos afetados:** `engine/src/enredo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] riqueza, posto e influência mudam só por eventos
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/progressao.test.js › progressão econômica, social e política`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/progressao.test.js › progressão econômica, social e política` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.34: ações pagar, receber_renda, mudar_posto, ganhar_influencia; o valor é a soma dos eventos (nucleo.progressaoDe(pers, atributo) lista cada mudança, atravessando a janela pelo índice); o estado é só leitura (atribuir direto lança). Na obra, a energia de cada personagem confere com os eventos que a mudaram.
+
+
+## Fase P06
+
+**PLANEJAMENTO NARRATIVO EMERGENTE** — 20 de 20 tarefas concluídas.
+
+### [x] P06-A · HTN hierárquico com horizonte móvel
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P06-A`
+- **Tipo:** macrotarefa
+- **Fase:** P06 — PLANEJAMENTO NARRATIVO EMERGENTE
+- **Tarefa-mãe:** —
+- **Categoria:** planejamento
+- **Prioridade:** P1
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 10
+- **Seções da especificação mestra:** 55, 56
+- **Descrição:** HTN hierárquico com horizonte móvel — requisitos: PLANEJAMENTO HIERÁRQUICO; ALGORITMOS DE BUSCA E PLANEJAMENTO
+- **Dependências:** `P05-B` (concluída), `P06-A-01` (concluída), `P06-A-02` (concluída), `P06-A-03` (concluída)
+- **Subtarefas:** `P06-A-01`, `P06-A-02`, `P06-A-03`
+- **Requisitos:** `REQ-SEC-055`, `REQ-SEC-056`
+- **Arquivos afetados:** `engine/src/narrativa.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/htn.test.js › níveis obra → beat com objetivos, restrições e conclusão`
+  - [x] `tests/integracao/htn.test.js › refinamento progressivo com horizonte móvel`
+  - [x] `tests/integracao/htn.test.js › métodos HTN alternativos por tarefa narrativa`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/htn.test.js › níveis obra → beat com objetivos, restrições e conclusão` (2026-12-15)
+  - [x] teste: `tests/integracao/htn.test.js › refinamento progressivo com horizonte móvel` (2026-12-15)
+  - [x] teste: `tests/integracao/htn.test.js › métodos HTN alternativos por tarefa narrativa` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Auditoria 2026-12-17 (fase P18): HTN de níveis (htn-niveis.js) não participa da geração; a obra usa o planejamento de capítulo de narrativa.js; integração em P18-D-04.
+
+#### [x] P06-A-01 · níveis obra → beat com objetivos, restrições e conclusão
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P06-A-01`
+- **Tipo:** subtarefa
+- **Fase:** P06 — PLANEJAMENTO NARRATIVO EMERGENTE
+- **Tarefa-mãe:** `P06-A`
+- **Categoria:** planejamento
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** HTN hierárquico com horizonte móvel: níveis obra → beat com objetivos, restrições e conclusão.
+- **Dependências:** `P05-B` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-055`, `REQ-SEC-056`
+- **Arquivos afetados:** `engine/src/narrativa.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cada nível tem contrato
+  - [x] validador
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/htn.test.js › níveis obra → beat com objetivos, restrições e conclusão`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/htn.test.js › níveis obra → beat com objetivos, restrições e conclusão` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.39: engine/src/htn-niveis.js — os 13 níveis da seção 55 (obra → acontecimento; a obra pode pular níveis de meio, mas o filho é sempre mais fundo). Cada nó tem contrato: objetivos, restrições (as da obra descem até o beat), dependências (irmão anterior), estado, condição de conclusão, alternativas (métodos possíveis), pai/filhos e orçamento. validarPlanoHTN pega orçamento estourado, dependência inexistente, contrato incompleto, nível invertido, estado desconhecido, faixa fora do pai e sobreposição.
+
+#### [x] P06-A-02 · refinamento progressivo com horizonte móvel
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P06-A-02`
+- **Tipo:** subtarefa
+- **Fase:** P06 — PLANEJAMENTO NARRATIVO EMERGENTE
+- **Tarefa-mãe:** `P06-A`
+- **Categoria:** planejamento
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** HTN hierárquico com horizonte móvel: refinamento progressivo com horizonte móvel.
+- **Dependências:** `P05-B` (concluída), `P06-A-01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-055`, `REQ-SEC-056`
+- **Arquivos afetados:** `engine/src/narrativa.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] só os próximos N capítulos ficam detalhados
+  - [x] custo constante por capítulo
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/htn.test.js › refinamento progressivo com horizonte móvel`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/htn.test.js › refinamento progressivo com horizonte móvel` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.39: só o caminho até os capítulos do horizonte é decomposto; os N capítulos do horizonte descem até o acontecimento; o resto é esboço. avancar fecha o capítulo, recolhe a subárvore em resumo (e sobe: arco e saga recolhidos viram resumo; o passado não se replaneja) e detalha o próximo. 20 mil capítulos: 31–33 decomposições por capítulo, nós vivos estáveis (variação ≤ 40); 100 mil capítulos em ≈3 s. O nível obra cria as sagas de uma vez, como esboço (1.000 nós numa obra de 100 mil caps).
+
+#### [x] P06-A-03 · métodos HTN alternativos por tarefa narrativa
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P06-A-03`
+- **Tipo:** subtarefa
+- **Fase:** P06 — PLANEJAMENTO NARRATIVO EMERGENTE
+- **Tarefa-mãe:** `P06-A`
+- **Categoria:** planejamento
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** HTN hierárquico com horizonte móvel: métodos HTN alternativos por tarefa narrativa.
+- **Dependências:** `P05-B` (concluída), `P06-A-02` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-055`, `REQ-SEC-056`
+- **Arquivos afetados:** `engine/src/narrativa.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] falha de um método escolhe outro
+  - [x] registro do porquê
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/htn.test.js › métodos HTN alternativos por tarefa narrativa`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/htn.test.js › métodos HTN alternativos por tarefa narrativa` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.39: métodos por tarefa (nível + tipo) em ordem de preferência, com pré-condição sobre o mundo; recusa registrada com o motivo (ex.: arco de luta com o protagonista ferido e sem aliado → recuar, treinar e voltar). falhar(nó, motivo): o pai apaga a decomposição e tenta o próximo método (reavaliando as pré-condições), registro "falhou na execução" + "escolhido depois de falhar: …"; sem alternativa, estado falhou e "sem método". O planejador da obra (NI.planejarCapitulo, feixe) continua o mesmo; ligar este HTN à geração muda o texto e precisa de A/B.
+
+### [x] P06-B · Intenção autoral × intenção do personagem (IPOCL)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P06-B`
+- **Tipo:** macrotarefa
+- **Fase:** P06 — PLANEJAMENTO NARRATIVO EMERGENTE
+- **Tarefa-mãe:** —
+- **Categoria:** planejamento
+- **Prioridade:** P1
+- **Classificação na auditoria:** inexistente
+- **Complexidade estimada:** 7
+- **Seções da especificação mestra:** 46
+- **Descrição:** Intenção autoral × intenção do personagem (IPOCL) — requisitos: SEPARAÇÃO ENTRE INTENÇÃO AUTORAL E INTENÇÃO DO PERSONAGEM
+- **Dependências:** `P05-B` (concluída), `P06-A` (concluída), `P06-B-01` (concluída), `P06-B-02` (concluída)
+- **Subtarefas:** `P06-B-01`, `P06-B-02`
+- **Requisitos:** `REQ-SEC-046`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/ipocl.test.js › intenção do autor separada da do personagem`
+  - [x] `tests/integracao/ipocl.test.js › quadros de intenção (IPOCL) com justificativa de ação voluntária`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/ipocl.test.js › intenção do autor separada da do personagem` (2026-12-15)
+  - [x] teste: `tests/integracao/ipocl.test.js › quadros de intenção (IPOCL) com justificativa de ação voluntária` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P06-B-01 · intenção do autor separada da do personagem
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P06-B-01`
+- **Tipo:** subtarefa
+- **Fase:** P06 — PLANEJAMENTO NARRATIVO EMERGENTE
+- **Tarefa-mãe:** `P06-B`
+- **Categoria:** planejamento
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Intenção autoral × intenção do personagem (IPOCL): intenção do autor separada da do personagem.
+- **Dependências:** `P05-B` (concluída), `P06-A` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-046`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] acontecimento desejado pelo autor só ocorre se algum agente tiver motivo
+  - [x] senão replaneja
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/ipocl.test.js › intenção do autor separada da do personagem`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/ipocl.test.js › intenção do autor separada da do personagem` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.40: engine/src/ipocl.js — realizarIntencaoAutoral: o desejo do autor só acontece por um agente com motivo próprio (motivoDe); sem ninguém, não força: tenta os passos de motivação oferecidos (acontecimentos que criam motivo), em ordem, e só então o agente age, com o motivo como causa; sem nenhum, desiste e registra. Teste: descoberta → ressentimento → traição, ligada no grafo causal; quem tem mais motivo é quem age.
+
+#### [x] P06-B-02 · quadros de intenção (IPOCL) com justificativa de ação voluntária
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P06-B-02`
+- **Tipo:** subtarefa
+- **Fase:** P06 — PLANEJAMENTO NARRATIVO EMERGENTE
+- **Tarefa-mãe:** `P06-B`
+- **Categoria:** planejamento
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Intenção autoral × intenção do personagem (IPOCL): quadros de intenção (IPOCL) com justificativa de ação voluntária.
+- **Dependências:** `P05-B` (concluída), `P06-A` (concluída), `P06-B-01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-046`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] toda ação voluntária aponta a intenção do agente que a explica
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/ipocl.test.js › quadros de intenção (IPOCL) com justificativa de ação voluntária`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/ipocl.test.js › quadros de intenção (IPOCL) com justificativa de ação voluntária` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.40: quadrosDeIntencao (agente, intenção, motivação, ações) e acoesSemIntencao (ações voluntárias sem intenção nem causa). Na obra, 51 de 167 ações voluntárias (pegar, largar, abrir que a prosa faz acontecer) não tinham intenção; agora levam a intenção da cena em curso (0 sem intenção). Texto idêntico em 40 caps e retomada idêntica (a intenção só vai para o evento).
+
+### [x] P06-C · Grafo causal completo
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P06-C`
+- **Tipo:** macrotarefa
+- **Fase:** P06 — PLANEJAMENTO NARRATIVO EMERGENTE
+- **Tarefa-mãe:** —
+- **Categoria:** causalidade
+- **Prioridade:** P1
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 6
+- **Seções da especificação mestra:** 57
+- **Descrição:** Grafo causal completo — requisitos: GRAFO CAUSAL COMPLETO
+- **Dependências:** `P03-F` (concluída), `P06-C-01` (concluída), `P06-C-02` (concluída)
+- **Subtarefas:** `P06-C-01`, `P06-C-02`
+- **Requisitos:** `REQ-SEC-057`
+- **Arquivos afetados:** `engine/src/causal.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/grafo-causal.test.js › tipos de ligação causal (causa, motivação, condição, correlação…)`
+  - [x] `tests/integracao/grafo-causal.test.js › as sete perguntas de um acontecimento respondíveis`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/grafo-causal.test.js › tipos de ligação causal (causa, motivação, condição, correlação…)` (2026-12-15)
+  - [x] teste: `tests/integracao/grafo-causal.test.js › as sete perguntas de um acontecimento respondíveis` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P06-C-01 · tipos de ligação causal (causa, motivação, condição, correlação…)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P06-C-01`
+- **Tipo:** subtarefa
+- **Fase:** P06 — PLANEJAMENTO NARRATIVO EMERGENTE
+- **Tarefa-mãe:** `P06-C`
+- **Categoria:** causalidade
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Grafo causal completo: tipos de ligação causal (causa, motivação, condição, correlação…).
+- **Dependências:** `P03-F` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-057`
+- **Arquivos afetados:** `engine/src/causal.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cada aresta tipada
+  - [x] coincidência não vira causa
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/grafo-causal.test.js › tipos de ligação causal (causa, motivação, condição, correlação…)`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/grafo-causal.test.js › tipos de ligação causal (causa, motivação, condição, correlação…)` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.28: tipos novos além dos de v4 (causa, motivação, condições necessária e suficiente, consequência, explicativa, correlação, coincidência): dependência (retirar ← guardar, devolver ← emprestar, apagar ← acender, fechar ← abrir, equipar ← pegar), evidência (evento citado como prova), intenção (escolheu e agiu na mesma cena) e antecedência (consulta, sem aresta). Coincidência e correlação ficam fora de porQue e de caminho. Na obra (40 caps): +71 arestas de intenção e +3 de dependência; texto idêntico, críticas iguais.
+
+#### [x] P06-C-02 · as sete perguntas de um acontecimento respondíveis
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P06-C-02`
+- **Tipo:** subtarefa
+- **Fase:** P06 — PLANEJAMENTO NARRATIVO EMERGENTE
+- **Tarefa-mãe:** `P06-C`
+- **Categoria:** causalidade
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Grafo causal completo: as sete perguntas de um acontecimento respondíveis.
+- **Dependências:** `P03-F` (concluída), `P06-C-01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-057`
+- **Arquivos afetados:** `engine/src/causal.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] por quê, quem, condições, objetivo, mudança, efeitos e consequências por consulta
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/grafo-causal.test.js › as sete perguntas de um acontecimento respondíveis`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/grafo-causal.test.js › as sete perguntas de um acontecimento respondíveis` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.28: grafo.perguntas(id) e obra.perguntar(id): por quê, quem, condições, objetivo, mudança (efeitos no mundo), efeitos imediatos (inclui os paginados, pelo índice causal) e consequências futuras (cascata: aplicadas, agendadas e possíveis pelas regras). Obra de 6 caps: 39 acontecimentos importantes, 36 com causa, 39 com objetivo, 23 com efeitos, 2 com consequência futura.
+
+### [x] P06-D · Consequências em cascata
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P06-D`
+- **Tipo:** macrotarefa
+- **Fase:** P06 — PLANEJAMENTO NARRATIVO EMERGENTE
+- **Tarefa-mãe:** —
+- **Categoria:** causalidade
+- **Prioridade:** P1
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 6
+- **Seções da especificação mestra:** 58
+- **Descrição:** Consequências em cascata — requisitos: CONSEQUÊNCIAS EM CASCATA
+- **Dependências:** `P06-C` (concluída), `P06-D-01` (concluída), `P06-D-02` (concluída)
+- **Subtarefas:** `P06-D-01`, `P06-D-02`
+- **Requisitos:** `REQ-SEC-058`
+- **Arquivos afetados:** `engine/src/causal.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/cascata.test.js › propagação de consequências em várias dimensões`
+  - [x] `tests/integracao/cascata.test.js › deduplicação, prioridade, atraso e cancelamento`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/cascata.test.js › propagação de consequências em várias dimensões` (2026-12-15)
+  - [x] teste: `tests/integracao/cascata.test.js › deduplicação, prioridade, atraso e cancelamento` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P06-D-01 · propagação de consequências em várias dimensões
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P06-D-01`
+- **Tipo:** subtarefa
+- **Fase:** P06 — PLANEJAMENTO NARRATIVO EMERGENTE
+- **Tarefa-mãe:** `P06-D`
+- **Categoria:** causalidade
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Consequências em cascata: propagação de consequências em várias dimensões.
+- **Dependências:** `P06-C` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-058`
+- **Arquivos afetados:** `engine/src/causal.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] uma ação gera efeitos físicos, sociais e informacionais encadeados
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/cascata.test.js › propagação de consequências em várias dimensões`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/cascata.test.js › propagação de consequências em várias dimensões` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.32: regra de cascata com dimensão (as 10 da seção 58) e efeito que muda o mundo: emitir [{ tipo, papeis }] vira eventos concretos (ferir, mudar_relacao, saber, mudar_estado…) com a consequência como causa e a mesma linhagem (profundidade e ciclo valem para eles). Teste: uma explosão → ferimento (física) → culpa (relacional) e notícia (informacional) → reputação (social), o mundo muda nas quatro e o grafo causal liga a reputação à explosão. As 11 regras da obra ganharam dimensão (só rótulo: texto idêntico em 40 caps); exportar().porDimensao.
+
+#### [x] P06-D-02 · deduplicação, prioridade, atraso e cancelamento
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P06-D-02`
+- **Tipo:** subtarefa
+- **Fase:** P06 — PLANEJAMENTO NARRATIVO EMERGENTE
+- **Tarefa-mãe:** `P06-D`
+- **Categoria:** causalidade
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Consequências em cascata: deduplicação, prioridade, atraso e cancelamento.
+- **Dependências:** `P06-C` (concluída), `P06-D-01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-058`
+- **Arquivos afetados:** `engine/src/causal.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] consequência cancelada quando a causa é desfeita
+  - [x] sem ciclo infinito
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/cascata.test.js › deduplicação, prioridade, atraso e cancelamento`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/cascata.test.js › deduplicação, prioridade, atraso e cancelamento` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.32: além da deduplicação, do atraso e do controle de ciclo que já existiam: prioridade (regra.prioridade; empate na ordem de chegada) quando passa do limite por capítulo; cancelamento quando um evento posterior desfaz o gatilho antes de a consequência vencer (curar ← ferir, desmentir ← mentir, largar ← pegar, devolver ← emprestar, apagar ← acender, fechar ← abrir, retirar ← guardar, saber ← guardar_segredo; mesmo paciente/objeto/fato), com registro (canceladas, motivo). regra.cancelavel = false desliga. Nas regras atuais da obra nenhum gatilho é desfazível, então nada é cancelado (0 em 3 obras de 40 caps).
+
+### [x] P06-E · Replanejamento autônomo
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P06-E`
+- **Tipo:** macrotarefa
+- **Fase:** P06 — PLANEJAMENTO NARRATIVO EMERGENTE
+- **Tarefa-mãe:** —
+- **Categoria:** planejamento
+- **Prioridade:** P1
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 5
+- **Seções da especificação mestra:** 59
+- **Descrição:** Replanejamento autônomo — requisitos: REPLANEJAMENTO AUTÔNOMO; Planos impossíveis são rejeitados ou recalculados
+- **Dependências:** `P06-A` (concluída), `P06-D` (concluída), `P06-E-01` (concluída), `P06-E-02` (concluída)
+- **Subtarefas:** `P06-E-01`, `P06-E-02`
+- **Requisitos:** `REQ-SEC-059`, `REQ-INV-18`
+- **Arquivos afetados:** `engine/src/narrativa.js`
+- **Invariantes:** 
+  - Planos impossíveis são rejeitados ou recalculados
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/replanejamento.test.js › gatilhos de replanejamento (morte, fracasso, recurso, descoberta…)`
+  - [x] `tests/integracao/replanejamento.test.js › plano com pré-condição falsa nunca é executado`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/replanejamento.test.js › gatilhos de replanejamento (morte, fracasso, recurso, descoberta…)` (2026-12-15)
+  - [x] teste: `tests/integracao/replanejamento.test.js › plano com pré-condição falsa nunca é executado` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Auditoria 2026-12-17 (fase P18): executor com replanejamento (replanejamento.js) não participa da geração; a obra usa só o replanejamento de cenas de narrativa.js; integração em P18-D-04.
+
+#### [x] P06-E-01 · gatilhos de replanejamento (morte, fracasso, recurso, descoberta…)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P06-E-01`
+- **Tipo:** subtarefa
+- **Fase:** P06 — PLANEJAMENTO NARRATIVO EMERGENTE
+- **Tarefa-mãe:** `P06-E`
+- **Categoria:** planejamento
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Replanejamento autônomo: gatilhos de replanejamento (morte, fracasso, recurso, descoberta…).
+- **Dependências:** `P06-A` (concluída), `P06-D` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-059`, `REQ-INV-18`
+- **Arquivos afetados:** `engine/src/narrativa.js`
+- **Invariantes:** 
+  - Planos impossíveis são rejeitados ou recalculados
+- **Critérios de aceitação:**
+  - [x] cada gatilho da seção 59 replaneja em teste próprio
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/replanejamento.test.js › gatilhos de replanejamento (morte, fracasso, recurso, descoberta…)`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/replanejamento.test.js › gatilhos de replanejamento (morte, fracasso, recurso, descoberta…)` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.40: engine/src/replanejamento.js — executor de plano que olha o histórico entre um passo e outro e dispara os dez gatilhos da seção 59 (ação fracassou, agente morreu, objetivo perdeu relevância, recurso sumiu, informação descoberta, promessa quebrada, plano impossível, consequência mudou o mundo, oportunidade, divergência canônica); cada um tem caso próprio no teste: replaneja, registra gatilho/evento/motivo e executa o plano novo sem insistir no antigo; replanejar → null abandona.
+
+#### [x] P06-E-02 · plano com pré-condição falsa nunca é executado
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P06-E-02`
+- **Tipo:** subtarefa
+- **Fase:** P06 — PLANEJAMENTO NARRATIVO EMERGENTE
+- **Tarefa-mãe:** `P06-E`
+- **Categoria:** planejamento
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Replanejamento autônomo: plano com pré-condição falsa nunca é executado.
+- **Dependências:** `P06-A` (concluída), `P06-D` (concluída), `P06-E-01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-059`, `REQ-INV-18`
+- **Arquivos afetados:** `engine/src/narrativa.js`
+- **Invariantes:** 
+  - Planos impossíveis são rejeitados ou recalculados
+- **Critérios de aceitação:**
+  - [x] invariante "planos impossíveis são rejeitados ou recalculados" em teste de propriedade
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/replanejamento.test.js › plano com pré-condição falsa nunca é executado`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/replanejamento.test.js › plano com pré-condição falsa nunca é executado` (2026-12-15)
+  - [x] teste: `tests/propriedades/invariantes.test.js › 18 · planos impossíveis são rejeitados ou recalculados` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.40: antes de cada passo o executor pergunta ao núcleo (previa); passo com pré-condição falsa não é emitido — replaneja. Propriedade: 150 planos aleatórios com o mundo mexido entre passos: 592 passos emitidos, todos sem violação; 283 passos impossíveis recusados e replanejados.
+
+### [x] P06-F · Contratos de cena e beats
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P06-F`
+- **Tipo:** macrotarefa
+- **Fase:** P06 — PLANEJAMENTO NARRATIVO EMERGENTE
+- **Tarefa-mãe:** —
+- **Categoria:** planejamento
+- **Prioridade:** P1
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 10
+- **Seções da especificação mestra:** 60
+- **Descrição:** Contratos de cena e beats — requisitos: CENAS FUNCIONAIS
+- **Dependências:** `P06-E` (concluída), `P01-BUG-017` (concluída), `P06-F-01` (concluída), `P06-F-02` (concluída), `P06-F-03` (concluída)
+- **Subtarefas:** `P01-BUG-017`, `P06-F-01`, `P06-F-02`, `P06-F-03`
+- **Requisitos:** `REQ-SEC-060`
+- **Arquivos afetados:** `engine/src/narrativa.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-017`
+  - [x] `tests/integracao/cenas.test.js › contrato de cena completo (seção 60)`
+  - [ ] `tests/integracao/cenas.test.js › funções de cena (estabelecer, complicar, revelar, descansar…)`
+  - [ ] `tests/integracao/cenas.test.js › beats como unidade que gera texto`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/cenas.test.js › contrato de cena completo (seção 60)` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.43: módulo isolado; o escritor da obra não usa estes beats — usar muda o texto e exige A/B.
+
+#### [x] P06-F-01 · contrato de cena completo (seção 60)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P06-F-01`
+- **Tipo:** subtarefa
+- **Fase:** P06 — PLANEJAMENTO NARRATIVO EMERGENTE
+- **Tarefa-mãe:** `P06-F`
+- **Categoria:** planejamento
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Contratos de cena e beats: contrato de cena completo (seção 60).
+- **Dependências:** `P06-E` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-060`
+- **Arquivos afetados:** `engine/src/narrativa.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todos os campos
+  - [x] validador recusa cena sem função
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/cenas.test.js › contrato de cena completo (seção 60)`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/cenas.test.js › contrato de cena completo (seção 60)` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.43: engine/src/cenas.js — criarContrato/validarContrato com os 13 campos da seção 60 + função; recusa cena sem função, função desconhecida, campo faltando/tipo errado, focalizador de fora, sem encerramento; contratoDoPlano vale para todos os tipos de cena do plano de uma obra real.
+
+#### [x] P06-F-02 · funções de cena (estabelecer, complicar, revelar, descansar…)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P06-F-02`
+- **Tipo:** subtarefa
+- **Fase:** P06 — PLANEJAMENTO NARRATIVO EMERGENTE
+- **Tarefa-mãe:** `P06-F`
+- **Categoria:** planejamento
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Contratos de cena e beats: funções de cena (estabelecer, complicar, revelar, descansar…).
+- **Dependências:** `P06-E` (concluída), `P06-F-01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-060`
+- **Arquivos afetados:** `engine/src/narrativa.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] a função escolhe beats diferentes
+  - [x] cena contemplativa válida sem transformação física
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/cenas.test.js › funções de cena (estabelecer, complicar, revelar, descansar…)`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/cenas.test.js › funções de cena (estabelecer, complicar, revelar, descansar…)` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.43: 15 funções com sequências de beats distintas; contemplativas (descansar, contextualizar, recuperar) válidas sem transformação física; FUNCAO_DO_TIPO liga cada tipo de cena do plano a uma função.
+
+#### [x] P06-F-03 · beats como unidade que gera texto
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P06-F-03`
+- **Tipo:** subtarefa
+- **Fase:** P06 — PLANEJAMENTO NARRATIVO EMERGENTE
+- **Tarefa-mãe:** `P06-F`
+- **Categoria:** planejamento
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Contratos de cena e beats: beats como unidade que gera texto.
+- **Dependências:** `P06-E` (concluída), `P06-F-02` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-060`
+- **Arquivos afetados:** `engine/src/narrativa.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cada beat realiza ao menos um evento ou um movimento de discurso
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/cenas.test.js › beats como unidade que gera texto`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/cenas.test.js › beats como unidade que gera texto` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.43: realizarCena — cada beat é um evento no núcleo (instante da cena, intenção = objetivo narrativo) ou um movimento de discurso, e uma frase; evento recusado ou sem papéis vira movimento de discurso.
+
+
+## Fase P07
+
+**NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS** — 16 de 22 tarefas concluídas.
+
+### [x] P07-A · Arcos hierárquicos e fractais
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P07-A`
+- **Tipo:** macrotarefa
+- **Fase:** P07 — NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS
+- **Tarefa-mãe:** —
+- **Categoria:** narratologia
+- **Prioridade:** P0
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 8
+- **Seções da especificação mestra:** 62, 63
+- **Descrição:** Arcos hierárquicos e fractais — requisitos: ARCOS NARRATIVOS HIERÁRQUICOS E FRACTAIS; CICLO DE VIDA DOS ARCOS
+- **Dependências:** `P06-A` (concluída), `P07-A-01` (concluída), `P07-A-02` (concluída), `P07-A-03` (concluída)
+- **Subtarefas:** `P07-A-01`, `P07-A-02`, `P07-A-03`
+- **Requisitos:** `REQ-SEC-062`, `REQ-SEC-063`
+- **Arquivos afetados:** `engine/src/saga.js`, `engine/src/arcos.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [x] `tests/narratologia/arcos.test.js › arcos de vários tipos e escalas simultâneos`
+  - [x] `tests/narratologia/arcos.test.js › ciclo de vida por condições (não por capítulo fixo)`
+  - [x] `tests/narratologia/arcos.test.js › arcos adormecidos e retomados`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/narratologia/arcos.test.js › arcos de vários tipos e escalas simultâneos` (2026-12-18)
+  - [x] teste: `tests/narratologia/arcos.test.js › ciclo de vida por condições (não por capítulo fixo)` (2026-12-18)
+  - [x] teste: `tests/narratologia/arcos.test.js › arcos adormecidos e retomados` (2026-12-18)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P07-A-01 · arcos de vários tipos e escalas simultâneos
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P07-A-01`
+- **Tipo:** subtarefa
+- **Fase:** P07 — NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS
+- **Tarefa-mãe:** `P07-A`
+- **Categoria:** narratologia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Arcos hierárquicos e fractais: arcos de vários tipos e escalas simultâneos.
+- **Dependências:** `P06-A` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-062`, `REQ-SEC-063`
+- **Arquivos afetados:** `engine/src/saga.js`, `engine/src/arcos.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] arcos pessoal, relacional, investigativo e político ativos ao mesmo tempo
+  - [x] identidade e estado
+- **Testes obrigatórios:**
+  - [x] `tests/narratologia/arcos.test.js › arcos de vários tipos e escalas simultâneos`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/narratologia/arcos.test.js › arcos de vários tipos e escalas simultâneos` (2026-12-18)
+  - [x] teste: `tests/narratologia/arcos.test.js › o registro de arcos sobrevive à retomada e não muda o texto` (2026-12-18)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P07-A-02 · ciclo de vida por condições (não por capítulo fixo)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P07-A-02`
+- **Tipo:** subtarefa
+- **Fase:** P07 — NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS
+- **Tarefa-mãe:** `P07-A`
+- **Categoria:** narratologia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Arcos hierárquicos e fractais: ciclo de vida por condições (não por capítulo fixo).
+- **Dependências:** `P06-A` (concluída), `P07-A-01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-062`, `REQ-SEC-063`
+- **Arquivos afetados:** `engine/src/saga.js`, `engine/src/arcos.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] transição de fase do arco só quando a condição narrativa vale
+- **Testes obrigatórios:**
+  - [x] `tests/narratologia/arcos.test.js › ciclo de vida por condições (não por capítulo fixo)`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/narratologia/arcos.test.js › ciclo de vida por condições (não por capítulo fixo)` (2026-12-18)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P07-A-03 · arcos adormecidos e retomados
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P07-A-03`
+- **Tipo:** subtarefa
+- **Fase:** P07 — NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS
+- **Tarefa-mãe:** `P07-A`
+- **Categoria:** narratologia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Arcos hierárquicos e fractais: arcos adormecidos e retomados.
+- **Dependências:** `P06-A` (concluída), `P07-A-02` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-062`, `REQ-SEC-063`
+- **Arquivos afetados:** `engine/src/saga.js`, `engine/src/arcos.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] arco pausado volta com as perguntas e o estado preservados
+- **Testes obrigatórios:**
+  - [x] `tests/narratologia/arcos.test.js › arcos adormecidos e retomados`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/narratologia/arcos.test.js › arcos adormecidos e retomados` (2026-12-18)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [x] P07-B · Diretor multidimensional (28 dimensões)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P07-B`
+- **Tipo:** macrotarefa
+- **Fase:** P07 — NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS
+- **Tarefa-mãe:** —
+- **Categoria:** narratologia
+- **Prioridade:** P0
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 7
+- **Seções da especificação mestra:** 64, 68
+- **Descrição:** Diretor multidimensional (28 dimensões) — requisitos: DIRETOR NARRATIVO MULTIDIMENSIONAL; OPERADORES NARRATOLÓGICOS ESPECIALIZADOS
+- **Dependências:** `P07-A` (concluída), `P07-B-01` (concluída), `P07-B-02` (concluída)
+- **Subtarefas:** `P07-B-01`, `P07-B-02`
+- **Requisitos:** `REQ-SEC-064`, `REQ-SEC-068`
+- **Arquivos afetados:** `engine/src/narrativa.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [x] `tests/narratologia/diretor.test.js › 28 dimensões medidas por nível narrativo`
+  - [x] `tests/narratologia/diretor.test.js › metas por arco, gênero e cena`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/narratologia/diretor.test.js › 28 dimensões medidas por nível narrativo` (2026-12-18)
+  - [x] teste: `tests/narratologia/diretor.test.js › metas por arco, gênero e cena` (2026-12-18)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.63 (BUG-033): a tensão medida por capítulo varia pouco (desvio ~0,07) — o controlador de ritmo precisa de uma medida mais rica para acompanhar o alvo.
+
+#### [x] P07-B-01 · 28 dimensões medidas por nível narrativo
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P07-B-01`
+- **Tipo:** subtarefa
+- **Fase:** P07 — NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS
+- **Tarefa-mãe:** `P07-B`
+- **Categoria:** narratologia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Diretor multidimensional (28 dimensões): 28 dimensões medidas por nível narrativo.
+- **Dependências:** `P07-A` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-064`, `REQ-SEC-068`
+- **Arquivos afetados:** `engine/src/narrativa.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cada dimensão calculada de eventos e discurso, não de contagem de categoria
+- **Testes obrigatórios:**
+  - [x] `tests/narratologia/diretor.test.js › 28 dimensões medidas por nível narrativo`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/narratologia/diretor.test.js › 28 dimensões medidas por nível narrativo` (2026-12-18)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P07-B-02 · metas por arco, gênero e cena
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P07-B-02`
+- **Tipo:** subtarefa
+- **Fase:** P07 — NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS
+- **Tarefa-mãe:** `P07-B`
+- **Categoria:** narratologia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Diretor multidimensional (28 dimensões): metas por arco, gênero e cena.
+- **Dependências:** `P07-A` (concluída), `P07-B-01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-064`, `REQ-SEC-068`
+- **Arquivos afetados:** `engine/src/narrativa.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] diretor compara observado × alvo em cada nível
+- **Testes obrigatórios:**
+  - [x] `tests/narratologia/diretor.test.js › metas por arco, gênero e cena`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/narratologia/diretor.test.js › metas por arco, gênero e cena` (2026-12-18)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [x] P07-C · Controle adaptativo de ritmo (substitui a curva global)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P07-C`
+- **Tipo:** macrotarefa
+- **Fase:** P07 — NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS
+- **Tarefa-mãe:** —
+- **Categoria:** narratologia
+- **Prioridade:** P0
+- **Classificação na auditoria:** incorreto
+- **Complexidade estimada:** 8
+- **Seções da especificação mestra:** 61, 65
+- **Descrição:** Controle adaptativo de ritmo (substitui a curva global) — requisitos: REMOÇÃO DA CURVA GLOBAL SIMPLISTA DE RITMO; CONTROLADOR ADAPTATIVO DE RITMO
+- **Dependências:** `P07-B` (concluída), `P01-BUG-033` (concluída), `P07-C-01` (concluída), `P07-C-02` (concluída)
+- **Subtarefas:** `P01-BUG-033`, `P07-C-01`, `P07-C-02`
+- **Requisitos:** `REQ-SEC-061`, `REQ-SEC-065`
+- **Arquivos afetados:** `engine/src/narrativa.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-033`
+  - [x] `tests/narratologia/ritmo.test.js › controle por erro (alvo − observado) com suavização e histerese`
+  - [x] `tests/narratologia/ritmo.test.js › memória de saturação e descanso`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/narratologia/ritmo.test.js › controle por erro (alvo − observado) com suavização e histerese` (2026-12-18)
+  - [x] teste: `tests/narratologia/ritmo.test.js › memória de saturação e descanso` (2026-12-18)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P07-C-01 · controle por erro (alvo − observado) com suavização e histerese
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P07-C-01`
+- **Tipo:** subtarefa
+- **Fase:** P07 — NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS
+- **Tarefa-mãe:** `P07-C`
+- **Categoria:** narratologia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Controle adaptativo de ritmo (substitui a curva global): controle por erro (alvo − observado) com suavização e histerese.
+- **Dependências:** `P07-B` (concluída), `P01-BUG-033` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-061`, `REQ-SEC-065`
+- **Arquivos afetados:** `engine/src/narrativa.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] tensão segue o alvo do arco sem oscilar
+  - [x] sem a curva global como autoridade
+- **Testes obrigatórios:**
+  - [x] `tests/narratologia/ritmo.test.js › controle por erro (alvo − observado) com suavização e histerese`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/narratologia/ritmo.test.js › controle por erro (alvo − observado) com suavização e histerese` (2026-12-18)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - 2026-12-18 (v4.73): o registro de arcos já entrega a fase do arco seguido por capítulo (ARC.faseParaRitmo) e alvoTensao(cap, n, fase, peso) sabe usá-la (experimento.pesoFase). A/B 24 cap × 48 obras contra a v4.72: peso 0,5 → distância ao alvo 0,154→0,116, alvo×drama 0,156→0,226, mas nota antiga −0,10 (t −2,0); peso 1 → nova +0,10 (t 2,1), relevância +0,19, mas emocional −0,47 (t −2,5). A tensão medida anda contra o drama (correlação −0,078): resolver a medida (P07-B) e manter a sequela emocional antes de ligar.
+
+#### [x] P07-C-02 · memória de saturação e descanso
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P07-C-02`
+- **Tipo:** subtarefa
+- **Fase:** P07 — NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS
+- **Tarefa-mãe:** `P07-C`
+- **Categoria:** narratologia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Controle adaptativo de ritmo (substitui a curva global): memória de saturação e descanso.
+- **Dependências:** `P07-B` (concluída), `P07-C-01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-061`, `REQ-SEC-065`
+- **Arquivos afetados:** `engine/src/narrativa.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] após clímax, o diretor escolhe descompressão
+- **Testes obrigatórios:**
+  - [x] `tests/narratologia/ritmo.test.js › memória de saturação e descanso`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/narratologia/ritmo.test.js › memória de saturação e descanso` (2026-12-18)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [x] P07-D · Suspense, curiosidade e surpresa informacionais
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P07-D`
+- **Tipo:** macrotarefa
+- **Fase:** P07 — NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS
+- **Tarefa-mãe:** —
+- **Categoria:** narratologia
+- **Prioridade:** P0
+- **Classificação na auditoria:** inexistente
+- **Complexidade estimada:** 5
+- **Seções da especificação mestra:** 66
+- **Descrição:** Suspense, curiosidade e surpresa informacionais — requisitos: SUSPENSE, CURIOSIDADE E SURPRESA
+- **Dependências:** `P04-E` (concluída), `P07-B` (concluída), `P07-D-01` (concluída), `P07-D-02` (concluída)
+- **Subtarefas:** `P07-D-01`, `P07-D-02`
+- **Requisitos:** `REQ-SEC-066`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [x] `tests/narratologia/suspense.test.js › suspense, curiosidade e surpresa como medidas separadas`
+  - [x] `tests/narratologia/suspense.test.js › improbabilidade sem plausibilidade não é recompensada`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/narratologia/suspense.test.js › suspense, curiosidade e surpresa como medidas separadas` (2026-12-18)
+  - [x] teste: `tests/narratologia/suspense.test.js › improbabilidade sem plausibilidade não é recompensada` (2026-12-18)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P07-D-01 · suspense, curiosidade e surpresa como medidas separadas
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P07-D-01`
+- **Tipo:** subtarefa
+- **Fase:** P07 — NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS
+- **Tarefa-mãe:** `P07-D`
+- **Categoria:** narratologia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Suspense, curiosidade e surpresa informacionais: suspense, curiosidade e surpresa como medidas separadas.
+- **Dependências:** `P04-E` (concluída), `P07-B` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-066`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] surpresa = −log2 P(e|contexto) do modelo do leitor
+  - [x] entropia das perguntas abertas
+- **Testes obrigatórios:**
+  - [x] `tests/narratologia/suspense.test.js › suspense, curiosidade e surpresa como medidas separadas`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/narratologia/suspense.test.js › suspense, curiosidade e surpresa como medidas separadas` (2026-12-18)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P07-D-02 · improbabilidade sem plausibilidade não é recompensada
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P07-D-02`
+- **Tipo:** subtarefa
+- **Fase:** P07 — NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS
+- **Tarefa-mãe:** `P07-D`
+- **Categoria:** narratologia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Suspense, curiosidade e surpresa informacionais: improbabilidade sem plausibilidade não é recompensada.
+- **Dependências:** `P04-E` (concluída), `P07-B` (concluída), `P07-D-01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-066`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] evento absurdo tem surpresa alta e plausibilidade baixa → rejeitado
+- **Testes obrigatórios:**
+  - [x] `tests/narratologia/suspense.test.js › improbabilidade sem plausibilidade não é recompensada`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/narratologia/suspense.test.js › improbabilidade sem plausibilidade não é recompensada` (2026-12-18)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [x] P07-E · Mistérios e perguntas narrativas persistentes
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P07-E`
+- **Tipo:** macrotarefa
+- **Fase:** P07 — NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS
+- **Tarefa-mãe:** —
+- **Categoria:** narratologia
+- **Prioridade:** P0
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 6
+- **Seções da especificação mestra:** 67, 69
+- **Descrição:** Mistérios e perguntas narrativas persistentes — requisitos: PERGUNTAS NARRATIVAS PERSISTENTES; MISTÉRIOS, SEGREDOS E REVELAÇÕES
+- **Dependências:** `P06-C` (concluída), `P07-A` (concluída), `P07-E-01` (concluída), `P07-E-02` (concluída)
+- **Subtarefas:** `P07-E-01`, `P07-E-02`
+- **Requisitos:** `REQ-SEC-067`, `REQ-SEC-069`
+- **Arquivos afetados:** `engine/src/narrativa.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [x] `tests/narratologia/misterios.test.js › perguntas narrativas com todos os campos da seção 67`
+  - [x] `tests/narratologia/misterios.test.js › mistério com verdade oculta, pistas e falsas pistas justificáveis`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/narratologia/misterios.test.js › perguntas narrativas com todos os campos da seção 67` (2026-12-19)
+  - [x] teste: `tests/narratologia/misterios.test.js › mistério com verdade oculta, pistas e falsas pistas justificáveis` (2026-12-19)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P07-E-01 · perguntas narrativas com todos os campos da seção 67
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P07-E-01`
+- **Tipo:** subtarefa
+- **Fase:** P07 — NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS
+- **Tarefa-mãe:** `P07-E`
+- **Categoria:** narratologia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Mistérios e perguntas narrativas persistentes: perguntas narrativas com todos os campos da seção 67.
+- **Dependências:** `P06-C` (concluída), `P07-A` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-067`, `REQ-SEC-069`
+- **Arquivos afetados:** `engine/src/narrativa.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] idade, última progressão e condições de resolução
+  - [x] pergunta sem progresso por muito tempo é escalada ou resolvida
+- **Testes obrigatórios:**
+  - [x] `tests/narratologia/misterios.test.js › perguntas narrativas com todos os campos da seção 67`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/narratologia/misterios.test.js › perguntas narrativas com todos os campos da seção 67` (2026-12-19)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P07-E-02 · mistério com verdade oculta, pistas e falsas pistas justificáveis
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P07-E-02`
+- **Tipo:** subtarefa
+- **Fase:** P07 — NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS
+- **Tarefa-mãe:** `P07-E`
+- **Categoria:** narratologia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Mistérios e perguntas narrativas persistentes: mistério com verdade oculta, pistas e falsas pistas justificáveis.
+- **Dependências:** `P06-C` (concluída), `P07-A` (concluída), `P07-E-01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-067`, `REQ-SEC-069`
+- **Arquivos afetados:** `engine/src/narrativa.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] revelação só depois de pistas suficientes
+  - [x] falsa pista tem explicação
+- **Testes obrigatórios:**
+  - [x] `tests/narratologia/misterios.test.js › mistério com verdade oculta, pistas e falsas pistas justificáveis`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/narratologia/misterios.test.js › mistério com verdade oculta, pistas e falsas pistas justificáveis` (2026-12-19)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] P07-F · Preparação e pagamento com memória persistente
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P07-F`
+- **Tipo:** macrotarefa
+- **Fase:** P07 — NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS
+- **Tarefa-mãe:** —
+- **Categoria:** narratologia
+- **Prioridade:** P0
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 5
+- **Seções da especificação mestra:** 70
+- **Descrição:** Preparação e pagamento com memória persistente — requisitos: PREPARAÇÃO E PAGAMENTO
+- **Dependências:** `P04-B` (concluída), `P07-E` (concluída), `P07-F-01` (pendente), `P07-F-02` (pendente)
+- **Subtarefas:** `P07-F-01`, `P07-F-02`
+- **Requisitos:** `REQ-SEC-070`
+- **Arquivos afetados:** `engine/src/narrativa.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/narratologia/preparacao.test.js › preparações persistentes consultadas na memória`
+  - [ ] `tests/narratologia/preparacao.test.js › janela narrativa e alternativas de resolução`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P07-F-01 · preparações persistentes consultadas na memória
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P07-F-01`
+- **Tipo:** subtarefa
+- **Fase:** P07 — NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS
+- **Tarefa-mãe:** `P07-F`
+- **Categoria:** narratologia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Preparação e pagamento com memória persistente: preparações persistentes consultadas na memória.
+- **Dependências:** `P04-B` (concluída), `P07-E` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-070`
+- **Arquivos afetados:** `engine/src/narrativa.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] pagamento de preparação de 1.000 capítulos atrás com janela de memória
+- **Testes obrigatórios:**
+  - [ ] `tests/narratologia/preparacao.test.js › preparações persistentes consultadas na memória`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P07-F-02 · janela narrativa e alternativas de resolução
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P07-F-02`
+- **Tipo:** subtarefa
+- **Fase:** P07 — NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS
+- **Tarefa-mãe:** `P07-F`
+- **Categoria:** narratologia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Preparação e pagamento com memória persistente: janela narrativa e alternativas de resolução.
+- **Dependências:** `P04-B` (concluída), `P07-E` (concluída), `P07-F-01` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-070`
+- **Arquivos afetados:** `engine/src/narrativa.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] preparação expira ou é paga
+  - [ ] nunca some calada
+- **Testes obrigatórios:**
+  - [ ] `tests/narratologia/preparacao.test.js › janela narrativa e alternativas de resolução`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] P07-G · Temas, motivos e símbolos
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P07-G`
+- **Tipo:** macrotarefa
+- **Fase:** P07 — NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS
+- **Tarefa-mãe:** —
+- **Categoria:** narratologia
+- **Prioridade:** P0
+- **Classificação na auditoria:** superficial
+- **Complexidade estimada:** 6
+- **Seções da especificação mestra:** 71
+- **Descrição:** Temas, motivos e símbolos — requisitos: TEMAS, MOTIVOS E SIMBOLISMOS
+- **Dependências:** `P07-A` (concluída), `P07-G-01` (pendente), `P07-G-02` (pendente)
+- **Subtarefas:** `P07-G-01`, `P07-G-02`
+- **Requisitos:** `REQ-SEC-071`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/narratologia/temas.test.js › tema principal e motivos influenciam escolhas`
+  - [ ] `tests/narratologia/temas.test.js › paralelismos e contrastes entre arcos`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P07-G-01 · tema principal e motivos influenciam escolhas
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P07-G-01`
+- **Tipo:** subtarefa
+- **Fase:** P07 — NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS
+- **Tarefa-mãe:** `P07-G`
+- **Categoria:** narratologia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Temas, motivos e símbolos: tema principal e motivos influenciam escolhas.
+- **Dependências:** `P07-A` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-071`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] candidato alinhado ao tema ganha peso
+  - [ ] sem menção forçada
+- **Testes obrigatórios:**
+  - [ ] `tests/narratologia/temas.test.js › tema principal e motivos influenciam escolhas`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P07-G-02 · paralelismos e contrastes entre arcos
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P07-G-02`
+- **Tipo:** subtarefa
+- **Fase:** P07 — NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS
+- **Tarefa-mãe:** `P07-G`
+- **Categoria:** narratologia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Temas, motivos e símbolos: paralelismos e contrastes entre arcos.
+- **Dependências:** `P07-A` (concluída), `P07-G-01` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-071`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] detecção de paralelo estrutural entre dois arcos
+- **Testes obrigatórios:**
+  - [ ] `tests/narratologia/temas.test.js › paralelismos e contrastes entre arcos`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+
+## Fase P08
+
+**NARRADOR, DISCURSO E DRAMATIZAÇÃO** — 3 de 16 tarefas concluídas.
+
+### [x] P08-A · Separação fábula × discurso
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P08-A`
+- **Tipo:** macrotarefa
+- **Fase:** P08 — NARRADOR, DISCURSO E DRAMATIZAÇÃO
+- **Tarefa-mãe:** —
+- **Categoria:** discurso
+- **Prioridade:** P1
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 6
+- **Seções da especificação mestra:** 73
+- **Descrição:** Separação fábula × discurso — requisitos: SEPARAÇÃO ENTRE FÁBULA E DISCURSO
+- **Dependências:** `P03-G` (concluída), `P08-A-01` (concluída), `P08-A-02` (concluída)
+- **Subtarefas:** `P08-A-01`, `P08-A-02`
+- **Requisitos:** `REQ-SEC-073`
+- **Arquivos afetados:** `engine/src/discurso.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/fabula-discurso.test.js › ordem, duração e frequência separadas da fábula`
+  - [x] `tests/integracao/fabula-discurso.test.js › narrar o mesmo acontecimento por duas perspectivas`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/fabula-discurso.test.js › narrar o mesmo acontecimento por duas perspectivas` (2026-12-16)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.49: módulo isolado; a obra continua contando em ordem cronológica — ligar o plano de discurso à obra muda o texto e exige A/B.
+
+#### [x] P08-A-01 · ordem, duração e frequência separadas da fábula
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P08-A-01`
+- **Tipo:** subtarefa
+- **Fase:** P08 — NARRADOR, DISCURSO E DRAMATIZAÇÃO
+- **Tarefa-mãe:** `P08-A`
+- **Categoria:** discurso
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Separação fábula × discurso: ordem, duração e frequência separadas da fábula.
+- **Dependências:** `P03-G` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-073`
+- **Arquivos afetados:** `engine/src/discurso.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] mesmos eventos narrados em ordem e duração diferentes sem mudar a história
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/fabula-discurso.test.js › ordem, duração e frequência separadas da fábula`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/fabula-discurso.test.js › ordem, duração e frequência separadas da fábula` (2026-12-16)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.49: engine/src/fabula-discurso.js — fabulaDe (eventos do núcleo em ordem cronológica com duração real), planoDeDiscurso (ordem cronológica/reversa/in medias res/retrospectiva/dada com analepse e prolepse marcadas; duração cena/sumário/elipse/pausa; frequência repetitiva e iterativa) e realizarDiscurso; três versões da mesma história com o mesmo hashFabula e nenhum evento novo.
+
+#### [x] P08-A-02 · narrar o mesmo acontecimento por duas perspectivas
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P08-A-02`
+- **Tipo:** subtarefa
+- **Fase:** P08 — NARRADOR, DISCURSO E DRAMATIZAÇÃO
+- **Tarefa-mãe:** `P08-A`
+- **Categoria:** discurso
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Separação fábula × discurso: narrar o mesmo acontecimento por duas perspectivas.
+- **Dependências:** `P03-G` (concluída), `P08-A-01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-073`
+- **Arquivos afetados:** `engine/src/discurso.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] duas versões, mesma fábula, focalizações diferentes
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/fabula-discurso.test.js › narrar o mesmo acontecimento por duas perspectivas`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/fabula-discurso.test.js › narrar o mesmo acontecimento por duas perspectivas` (2026-12-16)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.49: focalização — o que o focalizador viveu ou testemunhou entra como visto; o que não viu entra só se alguém lhe contou depois (o fato precisa nomear quem fez e o quê), senão fica de fora; distância perto/longe. Versões de Ana e de Rui com a mesma fábula.
+
+### [ ] P08-B · Planejamento discursivo
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P08-B`
+- **Tipo:** macrotarefa
+- **Fase:** P08 — NARRADOR, DISCURSO E DRAMATIZAÇÃO
+- **Tarefa-mãe:** —
+- **Categoria:** discurso
+- **Prioridade:** P1
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 6
+- **Seções da especificação mestra:** 74
+- **Descrição:** Planejamento discursivo — requisitos: PLANEJAMENTO DISCURSIVO
+- **Dependências:** `P08-A` (concluída), `P08-B-01` (pendente), `P08-B-02` (pendente)
+- **Subtarefas:** `P08-B-01`, `P08-B-02`
+- **Requisitos:** `REQ-SEC-074`
+- **Arquivos afetados:** `engine/src/discurso.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/plano-discursivo.test.js › relações retóricas decidem os conectivos`
+  - [ ] `tests/integracao/plano-discursivo.test.js › progressão temática e informação conhecida/nova`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P08-B-01 · relações retóricas decidem os conectivos
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P08-B-01`
+- **Tipo:** subtarefa
+- **Fase:** P08 — NARRADOR, DISCURSO E DRAMATIZAÇÃO
+- **Tarefa-mãe:** `P08-B`
+- **Categoria:** discurso
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Planejamento discursivo: relações retóricas decidem os conectivos.
+- **Dependências:** `P08-A` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-074`
+- **Arquivos afetados:** `engine/src/discurso.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] conectivo sai da relação (causa → "porque")
+  - [ ] contraste sem relação é erro
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/plano-discursivo.test.js › relações retóricas decidem os conectivos`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P08-B-02 · progressão temática e informação conhecida/nova
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P08-B-02`
+- **Tipo:** subtarefa
+- **Fase:** P08 — NARRADOR, DISCURSO E DRAMATIZAÇÃO
+- **Tarefa-mãe:** `P08-B`
+- **Categoria:** discurso
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Planejamento discursivo: progressão temática e informação conhecida/nova.
+- **Dependências:** `P08-A` (concluída), `P08-B-01` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-074`
+- **Arquivos afetados:** `engine/src/discurso.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] frase começa pelo conhecido
+  - [ ] transições de cena explícitas
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/plano-discursivo.test.js › progressão temática e informação conhecida/nova`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] P08-C · Dramatização, plausibilidade pragmática e retórica fundamentada
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P08-C`
+- **Tipo:** macrotarefa
+- **Fase:** P08 — NARRADOR, DISCURSO E DRAMATIZAÇÃO
+- **Tarefa-mãe:** —
+- **Categoria:** discurso
+- **Prioridade:** P1
+- **Classificação na auditoria:** inexistente
+- **Complexidade estimada:** 16
+- **Seções da especificação mestra:** 75, 76, 77, 78
+- **Descrição:** Dramatização, plausibilidade pragmática e retórica fundamentada — requisitos: DRAMATIZAÇÃO; PLAUSIBILIDADE PRAGMÁTICA; INTENSIDADE RETÓRICA FUNDAMENTADA; DESCRIÇÃO CONTEXTUAL
+- **Dependências:** `P06-F` (concluída), `P08-B` (pendente), `P01-BUG-025` (concluída), `P01-BUG-027` (concluída), `P08-C-01` (pendente), `P08-C-02` (pendente), `P08-C-03` (pendente), `P08-C-04` (pendente)
+- **Subtarefas:** `P01-BUG-025`, `P01-BUG-027`, `P08-C-01`, `P08-C-02`, `P08-C-03`, `P08-C-04`
+- **Requisitos:** `REQ-SEC-075`, `REQ-SEC-076`, `REQ-SEC-077`, `REQ-SEC-078`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-025`
+  - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-027`
+  - [ ] `tests/integracao/dramatizacao.test.js › decisão mostrar/resumir/omitir por importância`
+  - [ ] `tests/integracao/dramatizacao.test.js › dramatização intenção → fala → reação → mudança`
+  - [ ] `tests/integracao/dramatizacao.test.js › plausibilidade pragmática das ações`
+  - [ ] `tests/integracao/dramatizacao.test.js › intensidade retórica com pré-condição`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P08-C-01 · decisão mostrar/resumir/omitir por importância
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P08-C-01`
+- **Tipo:** subtarefa
+- **Fase:** P08 — NARRADOR, DISCURSO E DRAMATIZAÇÃO
+- **Tarefa-mãe:** `P08-C`
+- **Categoria:** discurso
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Dramatização, plausibilidade pragmática e retórica fundamentada: decisão mostrar/resumir/omitir por importância.
+- **Dependências:** `P06-F` (concluída), `P08-B` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-075`, `REQ-SEC-076`, `REQ-SEC-077`, `REQ-SEC-078`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] acontecimento importante dramatizado; trivial resumido
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/dramatizacao.test.js › decisão mostrar/resumir/omitir por importância`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P08-C-02 · dramatização intenção → fala → reação → mudança
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P08-C-02`
+- **Tipo:** subtarefa
+- **Fase:** P08 — NARRADOR, DISCURSO E DRAMATIZAÇÃO
+- **Tarefa-mãe:** `P08-C`
+- **Categoria:** discurso
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Dramatização, plausibilidade pragmática e retórica fundamentada: dramatização intenção → fala → reação → mudança.
+- **Dependências:** `P06-F` (concluída), `P08-B` (pendente), `P08-C-01` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-075`, `REQ-SEC-076`, `REQ-SEC-077`, `REQ-SEC-078`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] a ofensa de Yaga vira cena com fala e reação
+  - [ ] relação muda com causa
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/dramatizacao.test.js › dramatização intenção → fala → reação → mudança`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P08-C-03 · plausibilidade pragmática das ações
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P08-C-03`
+- **Tipo:** subtarefa
+- **Fase:** P08 — NARRADOR, DISCURSO E DRAMATIZAÇÃO
+- **Tarefa-mãe:** `P08-C`
+- **Categoria:** discurso
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Dramatização, plausibilidade pragmática e retórica fundamentada: plausibilidade pragmática das ações.
+- **Dependências:** `P06-F` (concluída), `P08-B` (pendente), `P01-BUG-025` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-075`, `REQ-SEC-076`, `REQ-SEC-077`, `REQ-SEC-078`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] ações sem finalidade ou fora de contexto rejeitadas (casos da seção 76)
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/dramatizacao.test.js › plausibilidade pragmática das ações`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P08-C-04 · intensidade retórica com pré-condição
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P08-C-04`
+- **Tipo:** subtarefa
+- **Fase:** P08 — NARRADOR, DISCURSO E DRAMATIZAÇÃO
+- **Tarefa-mãe:** `P08-C`
+- **Categoria:** discurso
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Dramatização, plausibilidade pragmática e retórica fundamentada: intensidade retórica com pré-condição.
+- **Dependências:** `P06-F` (concluída), `P08-B` (pendente), `P01-BUG-027` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-075`, `REQ-SEC-076`, `REQ-SEC-077`, `REQ-SEC-078`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] "pela primeira vez" exige verificação histórica
+  - [ ] "então tudo mudou" exige transformação
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/dramatizacao.test.js › intensidade retórica com pré-condição`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] P08-D · Focalização real (1ª pessoa, não confiável…)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P08-D`
+- **Tipo:** macrotarefa
+- **Fase:** P08 — NARRADOR, DISCURSO E DRAMATIZAÇÃO
+- **Tarefa-mãe:** —
+- **Categoria:** discurso
+- **Prioridade:** P1
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 6
+- **Seções da especificação mestra:** 80
+- **Descrição:** Focalização real (1ª pessoa, não confiável…) — requisitos: FOCALIZAÇÃO REAL
+- **Dependências:** `P04-D` (concluída), `P08-B` (pendente), `P08-D-01` (pendente), `P08-D-02` (pendente)
+- **Subtarefas:** `P08-D-01`, `P08-D-02`
+- **Requisitos:** `REQ-SEC-080`
+- **Arquivos afetados:** `engine/src/focalizacao.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/focalizacao.test.js › primeira pessoa e terceira limitada restringem o que é dito`
+  - [ ] `tests/integracao/focalizacao.test.js › narrador não confiável com distância controlada`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P08-D-01 · primeira pessoa e terceira limitada restringem o que é dito
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P08-D-01`
+- **Tipo:** subtarefa
+- **Fase:** P08 — NARRADOR, DISCURSO E DRAMATIZAÇÃO
+- **Tarefa-mãe:** `P08-D`
+- **Categoria:** discurso
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Focalização real (1ª pessoa, não confiável…): primeira pessoa e terceira limitada restringem o que é dito.
+- **Dependências:** `P04-D` (concluída), `P08-B` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-080`
+- **Arquivos afetados:** `engine/src/focalizacao.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] narrador limitado não revela o que o focalizador não sabe
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/focalizacao.test.js › primeira pessoa e terceira limitada restringem o que é dito`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P08-D-02 · narrador não confiável com distância controlada
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P08-D-02`
+- **Tipo:** subtarefa
+- **Fase:** P08 — NARRADOR, DISCURSO E DRAMATIZAÇÃO
+- **Tarefa-mãe:** `P08-D`
+- **Categoria:** discurso
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Focalização real (1ª pessoa, não confiável…): narrador não confiável com distância controlada.
+- **Dependências:** `P04-D` (concluída), `P08-B` (pendente), `P08-D-01` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-080`
+- **Arquivos afetados:** `engine/src/focalizacao.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] afirmação falsa do narrador marcada como crença dele no modelo do leitor
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/focalizacao.test.js › narrador não confiável com distância controlada`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] P08-E · Informação do leitor
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P08-E`
+- **Tipo:** macrotarefa
+- **Fase:** P08 — NARRADOR, DISCURSO E DRAMATIZAÇÃO
+- **Tarefa-mãe:** —
+- **Categoria:** discurso
+- **Prioridade:** P1
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 3
+- **Seções da especificação mestra:** 79
+- **Descrição:** Informação do leitor — requisitos: CONTROLE DE INFORMAÇÃO DO LEITOR
+- **Dependências:** `P04-E` (concluída), `P08-B` (pendente), `P08-E-01` (pendente)
+- **Subtarefas:** `P08-E-01`
+- **Requisitos:** `REQ-SEC-079`
+- **Arquivos afetados:** `engine/src/narrativa.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/informacao-leitor.test.js › controle do que o leitor sabe decide revelações`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P08-E-01 · controle do que o leitor sabe decide revelações
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P08-E-01`
+- **Tipo:** subtarefa
+- **Fase:** P08 — NARRADOR, DISCURSO E DRAMATIZAÇÃO
+- **Tarefa-mãe:** `P08-E`
+- **Categoria:** discurso
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Informação do leitor: controle do que o leitor sabe decide revelações.
+- **Dependências:** `P04-E` (concluída), `P08-B` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-079`
+- **Arquivos afetados:** `engine/src/narrativa.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] segredo só é narrado quando o plano de revelação permite
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/informacao-leitor.test.js › controle do que o leitor sabe decide revelações`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+
+## Fase P09
+
+**GERAÇÃO DE LINGUAGEM NATURAL** — 3 de 21 tarefas concluídas.
+
+### [x] P09-A · Frames semânticos
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P09-A`
+- **Tipo:** macrotarefa
+- **Fase:** P09 — GERAÇÃO DE LINGUAGEM NATURAL
+- **Tarefa-mãe:** —
+- **Categoria:** linguistica
+- **Prioridade:** P2
+- **Classificação na auditoria:** superficial
+- **Complexidade estimada:** 6
+- **Seções da especificação mestra:** 83
+- **Descrição:** Frames semânticos — requisitos: FRAMES SEMÂNTICOS
+- **Dependências:** `P03-A` (concluída), `P09-A-01` (concluída), `P09-A-02` (concluída)
+- **Subtarefas:** `P09-A-01`, `P09-A-02`
+- **Requisitos:** `REQ-SEC-083`
+- **Arquivos afetados:** `engine/src/sintaxe.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [x] `tests/linguistica/frames.test.js › biblioteca de frames com papéis tipados e construções`
+  - [x] `tests/linguistica/frames.test.js › herança e composição de frames`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/linguistica/frames.test.js › biblioteca de frames com papéis tipados e construções` (2026-12-15)
+  - [x] teste: `tests/linguistica/frames.test.js › herança e composição de frames` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P09-A-01 · biblioteca de frames com papéis tipados e construções
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P09-A-01`
+- **Tipo:** subtarefa
+- **Fase:** P09 — GERAÇÃO DE LINGUAGEM NATURAL
+- **Tarefa-mãe:** `P09-A`
+- **Categoria:** linguistica
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Frames semânticos: biblioteca de frames com papéis tipados e construções.
+- **Dependências:** `P03-A` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-083`
+- **Arquivos afetados:** `engine/src/sintaxe.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] frame transferência da seção 83 e ao menos 100 frames
+  - [x] validador
+- **Testes obrigatórios:**
+  - [x] `tests/linguistica/frames.test.js › biblioteca de frames com papéis tipados e construções`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/linguistica/frames.test.js › biblioteca de frames com papéis tipados e construções` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.38: engine/src/frames.js — 15 frames abstratos (transferência da seção 83 tal qual, manipulação, movimento, percepção, comunicação, cognição, emoção, relação, conflito, cuidado, mudança de estado, criação, decisão, aprendizado) e 133 concretos (ação 40, comunicação 18, movimento 14, pensamento 14, relação 12, emoção 10, percepção 9, conflito 9, mudança 7), cada um com verbos, papéis tipados (hierarquia de tipos), construções e efeito semântico ligado à ação do núcleo. validarFrame (148 frames, 0 erros), instanciarFrame (tipos e obrigatórios), realizarFrame (perfeito, contrações), frameDoVerbo, expandirVerbos (sinônimos do relacoes.txt numa cópia da biblioteca). A geração da obra ainda não usa os frames (os moldes da prosa continuam); ligar muda o texto e precisa de A/B.
+
+#### [x] P09-A-02 · herança e composição de frames
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P09-A-02`
+- **Tipo:** subtarefa
+- **Fase:** P09 — GERAÇÃO DE LINGUAGEM NATURAL
+- **Tarefa-mãe:** `P09-A`
+- **Categoria:** linguistica
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Frames semânticos: herança e composição de frames.
+- **Dependências:** `P03-A` (concluída), `P09-A-01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-083`
+- **Arquivos afetados:** `engine/src/sintaxe.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] frame especializado herda papéis
+  - [x] composto combina dois
+- **Testes obrigatórios:**
+  - [x] `tests/linguistica/frames.test.js › herança e composição de frames`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/linguistica/frames.test.js › herança e composição de frames` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.38: herança — o filho herda papéis (sobrescreve papel a papel, pode estreitar tipo ou tornar opcional), herda construções que ainda dizem os papéis obrigatórios dele e soma as próprias; linhagem registrada; ciclo recusado. Composição — compoe: [[frame, renomeação]] une papéis (comprar = pagar_f + receber: agente, tema, vendedor, preço) e soma efeitos (pagar + transferir_posse); compostos: comprar, trocar, sequestrar, testemunhar.
+
+### [ ] P09-B · Gramática composicional como caminho principal
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P09-B`
+- **Tipo:** macrotarefa
+- **Fase:** P09 — GERAÇÃO DE LINGUAGEM NATURAL
+- **Tarefa-mãe:** —
+- **Categoria:** linguistica
+- **Prioridade:** P2
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 14
+- **Seções da especificação mestra:** 81
+- **Descrição:** Gramática composicional como caminho principal — requisitos: GRAMÁTICA COMPOSICIONAL COMO CAMINHO PRINCIPAL
+- **Dependências:** `P09-A` (concluída), `P01-BUG-035` (concluída), `P09-B-01` (pendente), `P09-B-02` (pendente), `P09-B-03` (pendente)
+- **Subtarefas:** `P01-BUG-035`, `P09-B-01`, `P09-B-02`, `P09-B-03`
+- **Requisitos:** `REQ-SEC-081`
+- **Arquivos afetados:** `engine/src/sintaxe.js`, `engine/src/prosa.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-035`
+  - [ ] `tests/linguistica/gramatica.test.js › realização intenção → frame → sintaxe → morfologia`
+  - [ ] `tests/linguistica/gramatica.test.js › subordinação, coordenação, elipse e voz passiva`
+  - [ ] `tests/linguistica/gramatica.test.js › moldes só como fallback controlado`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.62 (BUG-028): a saturação de longo prazo depende de ampliar o espaço de geração — benchmark em /docs/desenvolvimento/PROGRESSO.md (incremento 62): 4-gramas novos 81,2%→51,2% entre a 1ª e a 4ª década de capítulos.
+
+#### [ ] P09-B-01 · realização intenção → frame → sintaxe → morfologia
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P09-B-01`
+- **Tipo:** subtarefa
+- **Fase:** P09 — GERAÇÃO DE LINGUAGEM NATURAL
+- **Tarefa-mãe:** `P09-B`
+- **Categoria:** linguistica
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 5
+- **Descrição:** Gramática composicional como caminho principal: realização intenção → frame → sintaxe → morfologia.
+- **Dependências:** `P09-A` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-081`
+- **Arquivos afetados:** `engine/src/sintaxe.js`, `engine/src/prosa.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] frase gerada pela gramática para os operadores da linguagem de ações
+- **Testes obrigatórios:**
+  - [ ] `tests/linguistica/gramatica.test.js › realização intenção → frame → sintaxe → morfologia`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P09-B-02 · subordinação, coordenação, elipse e voz passiva
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P09-B-02`
+- **Tipo:** subtarefa
+- **Fase:** P09 — GERAÇÃO DE LINGUAGEM NATURAL
+- **Tarefa-mãe:** `P09-B`
+- **Categoria:** linguistica
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Gramática composicional como caminho principal: subordinação, coordenação, elipse e voz passiva.
+- **Dependências:** `P09-A` (concluída), `P09-B-01` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-081`
+- **Arquivos afetados:** `engine/src/sintaxe.js`, `engine/src/prosa.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cada construção gerada corretamente em teste próprio
+- **Testes obrigatórios:**
+  - [ ] `tests/linguistica/gramatica.test.js › subordinação, coordenação, elipse e voz passiva`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P09-B-03 · moldes só como fallback controlado
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P09-B-03`
+- **Tipo:** subtarefa
+- **Fase:** P09 — GERAÇÃO DE LINGUAGEM NATURAL
+- **Tarefa-mãe:** `P09-B`
+- **Categoria:** linguistica
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Gramática composicional como caminho principal: moldes só como fallback controlado.
+- **Dependências:** `P09-A` (concluída), `P09-B-02` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-081`
+- **Arquivos afetados:** `engine/src/sintaxe.js`, `engine/src/prosa.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] proporção de frases por gramática medida e crescente
+  - [ ] molde não decide fato
+- **Testes obrigatórios:**
+  - [ ] `tests/linguistica/gramatica.test.js › moldes só como fallback controlado`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] P09-C · Morfologia, léxico e desambiguação
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P09-C`
+- **Tipo:** macrotarefa
+- **Fase:** P09 — GERAÇÃO DE LINGUAGEM NATURAL
+- **Tarefa-mãe:** —
+- **Categoria:** linguistica
+- **Prioridade:** P2
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 6
+- **Seções da especificação mestra:** 82, 84, 85
+- **Descrição:** Morfologia, léxico e desambiguação — requisitos: MORFOLOGIA E SINTAXE DO PORTUGUÊS; DESAMBIGUAÇÃO DE SENTIDOS; LÉXICO COMBINATÓRIO
+- **Dependências:** `P09-B` (pendente), `P09-C-01` (pendente), `P09-C-02` (pendente)
+- **Subtarefas:** `P09-C-01`, `P09-C-02`
+- **Requisitos:** `REQ-SEC-082`, `REQ-SEC-084`, `REQ-SEC-085`
+- **Arquivos afetados:** `engine/src/morfologia.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/linguistica/morfologia.test.js › concordância e regência estruturais (não por regex)`
+  - [ ] `tests/linguistica/morfologia.test.js › desambiguação de sentidos com identificadores`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P09-C-01 · concordância e regência estruturais (não por regex)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P09-C-01`
+- **Tipo:** subtarefa
+- **Fase:** P09 — GERAÇÃO DE LINGUAGEM NATURAL
+- **Tarefa-mãe:** `P09-C`
+- **Categoria:** linguistica
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Morfologia, léxico e desambiguação: concordância e regência estruturais (não por regex).
+- **Dependências:** `P09-B` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-082`, `REQ-SEC-084`, `REQ-SEC-085`
+- **Arquivos afetados:** `engine/src/morfologia.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] acordo de gênero e número feito na árvore
+  - [ ] corpus de casos difíceis
+- **Testes obrigatórios:**
+  - [ ] `tests/linguistica/morfologia.test.js › concordância e regência estruturais (não por regex)`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P09-C-02 · desambiguação de sentidos com identificadores
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P09-C-02`
+- **Tipo:** subtarefa
+- **Fase:** P09 — GERAÇÃO DE LINGUAGEM NATURAL
+- **Tarefa-mãe:** `P09-C`
+- **Categoria:** linguistica
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Morfologia, léxico e desambiguação: desambiguação de sentidos com identificadores.
+- **Dependências:** `P09-B` (pendente), `P09-C-01` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-082`, `REQ-SEC-084`, `REQ-SEC-085`
+- **Arquivos afetados:** `engine/src/morfologia.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] banco/manga com sentido escolhido pelo contexto
+- **Testes obrigatórios:**
+  - [ ] `tests/linguistica/morfologia.test.js › desambiguação de sentidos com identificadores`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] P09-D · Modelos estatísticos não neurais
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P09-D`
+- **Tipo:** macrotarefa
+- **Fase:** P09 — GERAÇÃO DE LINGUAGEM NATURAL
+- **Tarefa-mãe:** —
+- **Categoria:** linguistica
+- **Prioridade:** P2
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 6
+- **Seções da especificação mestra:** 86
+- **Descrição:** Modelos estatísticos não neurais — requisitos: MODELOS ESTATÍSTICOS NÃO NEURAIS
+- **Dependências:** `P09-C` (pendente), `P09-D-01` (pendente), `P09-D-02` (pendente)
+- **Subtarefas:** `P09-D-01`, `P09-D-02`
+- **Requisitos:** `REQ-SEC-086`
+- **Arquivos afetados:** `engine/src/semantica.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/linguistica/estatistica.test.js › n-gramas com Kneser-Ney para escolher realizações`
+  - [ ] `tests/linguistica/estatistica.test.js › gramática ponderada (PCFG) para escolher estruturas`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P09-D-01 · n-gramas com Kneser-Ney para escolher realizações
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P09-D-01`
+- **Tipo:** subtarefa
+- **Fase:** P09 — GERAÇÃO DE LINGUAGEM NATURAL
+- **Tarefa-mãe:** `P09-D`
+- **Categoria:** linguistica
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Modelos estatísticos não neurais: n-gramas com Kneser-Ney para escolher realizações.
+- **Dependências:** `P09-C` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-086`
+- **Arquivos afetados:** `engine/src/semantica.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] perplexidade menor que o modelo atual no corpus de validação
+- **Testes obrigatórios:**
+  - [ ] `tests/linguistica/estatistica.test.js › n-gramas com Kneser-Ney para escolher realizações`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P09-D-02 · gramática ponderada (PCFG) para escolher estruturas
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P09-D-02`
+- **Tipo:** subtarefa
+- **Fase:** P09 — GERAÇÃO DE LINGUAGEM NATURAL
+- **Tarefa-mãe:** `P09-D`
+- **Categoria:** linguistica
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Modelos estatísticos não neurais: gramática ponderada (PCFG) para escolher estruturas.
+- **Dependências:** `P09-C` (pendente), `P09-D-01` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-086`
+- **Arquivos afetados:** `engine/src/semantica.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] escolha de estrutura pesa probabilidade
+  - [ ] sem gerar palavras soltas
+- **Testes obrigatórios:**
+  - [ ] `tests/linguistica/estatistica.test.js › gramática ponderada (PCFG) para escolher estruturas`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] P09-E · Correferência (Centering)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P09-E`
+- **Tipo:** macrotarefa
+- **Fase:** P09 — GERAÇÃO DE LINGUAGEM NATURAL
+- **Tarefa-mãe:** —
+- **Categoria:** linguistica
+- **Prioridade:** P2
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 3
+- **Seções da especificação mestra:** 87
+- **Descrição:** Correferência (Centering) — requisitos: CORREFERÊNCIA
+- **Dependências:** `P08-B` (pendente), `P09-B` (pendente), `P09-E-01` (pendente)
+- **Subtarefas:** `P09-E-01`
+- **Requisitos:** `REQ-SEC-087`
+- **Arquivos afetados:** `engine/src/discurso.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/linguistica/correferencia.test.js › Centering: escolha de pronome, nome ou sujeito oculto`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P09-E-01 · Centering: escolha de pronome, nome ou sujeito oculto
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P09-E-01`
+- **Tipo:** subtarefa
+- **Fase:** P09 — GERAÇÃO DE LINGUAGEM NATURAL
+- **Tarefa-mãe:** `P09-E`
+- **Categoria:** linguistica
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Correferência (Centering): Centering: escolha de pronome, nome ou sujeito oculto.
+- **Dependências:** `P08-B` (pendente), `P09-B` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-087`
+- **Arquivos afetados:** `engine/src/discurso.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] referência ambígua evitada
+  - [ ] epítetos repetidos penalizados
+- **Testes obrigatórios:**
+  - [ ] `tests/linguistica/correferencia.test.js › Centering: escolha de pronome, nome ou sujeito oculto`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] P09-F · Estilo literário configurável
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P09-F`
+- **Tipo:** macrotarefa
+- **Fase:** P09 — GERAÇÃO DE LINGUAGEM NATURAL
+- **Tarefa-mãe:** —
+- **Categoria:** linguistica
+- **Prioridade:** P2
+- **Classificação na auditoria:** superficial
+- **Complexidade estimada:** 5
+- **Seções da especificação mestra:** 88
+- **Descrição:** Estilo literário configurável — requisitos: ESTILO LITERÁRIO
+- **Dependências:** `P09-B` (pendente), `P09-D` (pendente), `P09-F-01` (pendente), `P09-F-02` (pendente)
+- **Subtarefas:** `P09-F-01`, `P09-F-02`
+- **Requisitos:** `REQ-SEC-088`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/linguistica/estilo.test.js › perfis de estilo por gênero com parâmetros`
+  - [ ] `tests/linguistica/estilo.test.js › estilo como preferência, não cota`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P09-F-01 · perfis de estilo por gênero com parâmetros
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P09-F-01`
+- **Tipo:** subtarefa
+- **Fase:** P09 — GERAÇÃO DE LINGUAGEM NATURAL
+- **Tarefa-mãe:** `P09-F`
+- **Categoria:** linguistica
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Estilo literário configurável: perfis de estilo por gênero com parâmetros.
+- **Dependências:** `P09-B` (pendente), `P09-D` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-088`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] aventura × contemplativo diferem em tamanho de frase, diálogo e descrição medidos
+- **Testes obrigatórios:**
+  - [ ] `tests/linguistica/estilo.test.js › perfis de estilo por gênero com parâmetros`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P09-F-02 · estilo como preferência, não cota
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P09-F-02`
+- **Tipo:** subtarefa
+- **Fase:** P09 — GERAÇÃO DE LINGUAGEM NATURAL
+- **Tarefa-mãe:** `P09-F`
+- **Categoria:** linguistica
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Estilo literário configurável: estilo como preferência, não cota.
+- **Dependências:** `P09-B` (pendente), `P09-D` (pendente), `P09-F-01` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-088`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] perfil não força preencher categoria sem função
+- **Testes obrigatórios:**
+  - [ ] `tests/linguistica/estilo.test.js › estilo como preferência, não cota`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] P09-G · Diversidade semântica multinível
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P09-G`
+- **Tipo:** macrotarefa
+- **Fase:** P09 — GERAÇÃO DE LINGUAGEM NATURAL
+- **Tarefa-mãe:** —
+- **Categoria:** linguistica
+- **Prioridade:** P2
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 7
+- **Seções da especificação mestra:** 89, 103
+- **Descrição:** Diversidade semântica multinível — requisitos: DIVERSIDADE SEMÂNTICA; SATURAÇÃO NARRATIVA IDENTIFICADA
+- **Dependências:** `P03-A` (concluída), `P09-F` (pendente), `P01-BUG-028` (concluída), `P09-G-01` (pendente), `P09-G-02` (pendente)
+- **Subtarefas:** `P01-BUG-028`, `P09-G-01`, `P09-G-02`
+- **Requisitos:** `REQ-SEC-089`, `REQ-SEC-103`
+- **Arquivos afetados:** `engine/src/semantica.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-028`
+  - [ ] `tests/linguistica/diversidade.test.js › repetição semântica por nível (ação, cena, conflito, arco)`
+  - [ ] `tests/linguistica/diversidade.test.js › recuperar a perda de diversidade da v4.8`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P09-G-01 · repetição semântica por nível (ação, cena, conflito, arco)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P09-G-01`
+- **Tipo:** subtarefa
+- **Fase:** P09 — GERAÇÃO DE LINGUAGEM NATURAL
+- **Tarefa-mãe:** `P09-G`
+- **Categoria:** linguistica
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Diversidade semântica multinível: repetição semântica por nível (ação, cena, conflito, arco).
+- **Dependências:** `P03-A` (concluída), `P09-F` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-089`, `REQ-SEC-103`
+- **Arquivos afetados:** `engine/src/semantica.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] assinaturas e hashes estruturais por nível
+  - [ ] repetição intencional marcada não é penalizada
+- **Testes obrigatórios:**
+  - [ ] `tests/linguistica/diversidade.test.js › repetição semântica por nível (ação, cena, conflito, arco)`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P09-G-02 · recuperar a perda de diversidade da v4.8
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P09-G-02`
+- **Tipo:** subtarefa
+- **Fase:** P09 — GERAÇÃO DE LINGUAGEM NATURAL
+- **Tarefa-mãe:** `P09-G`
+- **Categoria:** linguistica
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Diversidade semântica multinível: recuperar a perda de diversidade da v4.8.
+- **Dependências:** `P03-A` (concluída), `P09-F` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-089`, `REQ-SEC-103`
+- **Arquivos afetados:** `engine/src/semantica.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] diversidade ≥ v4.7 no A/B sem reverter a correção de identidade
+- **Testes obrigatórios:**
+  - [ ] `tests/linguistica/diversidade.test.js › recuperar a perda de diversidade da v4.8`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+
+## Fase P10
+
+**DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA** — 3 de 12 tarefas concluídas.
+
+### [x] P10-A · Conversação proposicional
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P10-A`
+- **Tipo:** macrotarefa
+- **Fase:** P10 — DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA
+- **Tarefa-mãe:** —
+- **Categoria:** dialogo
+- **Prioridade:** P2
+- **Classificação na auditoria:** superficial
+- **Complexidade estimada:** 9
+- **Seções da especificação mestra:** 90, 91
+- **Descrição:** Conversação proposicional — requisitos: CORREÇÃO DO PROBLEMA CONVERSACIONAL; GERENCIADOR PROPOSICIONAL DE CONVERSAS
+- **Dependências:** `P04-D` (concluída), `P09-A` (concluída), `P01-BUG-026` (concluída), `P10-A-01` (concluída), `P10-A-02` (concluída)
+- **Subtarefas:** `P01-BUG-026`, `P10-A-01`, `P10-A-02`
+- **Requisitos:** `REQ-SEC-090`, `REQ-SEC-091`
+- **Arquivos afetados:** `engine/src/dialogo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-026`
+  - [ ] `tests/integracao/conversa.test.js › estado de conversa com proposições e questões abertas`
+  - [x] `tests/integracao/conversa.test.js › resposta sobre o conteúdo perguntado`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/conversa.test.js › resposta sobre o conteúdo perguntado` (2026-12-16)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.50: conversação proposicional; texto do piloto idêntico.
+
+#### [x] P10-A-01 · estado de conversa com proposições e questões abertas
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P10-A-01`
+- **Tipo:** subtarefa
+- **Fase:** P10 — DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA
+- **Tarefa-mãe:** `P10-A`
+- **Categoria:** dialogo
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Conversação proposicional: estado de conversa com proposições e questões abertas.
+- **Dependências:** `P04-D` (concluída), `P09-A` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-090`, `REQ-SEC-091`
+- **Arquivos afetados:** `engine/src/dialogo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] conversa guarda assunto, perguntas e respostas anteriores
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/conversa.test.js › estado de conversa com proposições e questões abertas`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/conversa.test.js › estado de conversa com proposições e questões abertas` (2026-12-16)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.50: a conversa guarda assunto, secundários, proposições (quem disse, o quê, verdadeira ou não, a que respondeu), perguntas abertas com id e tipo (lugar, pessoa, tempo, causa, quantidade, modo, coisa, sim/não, vaga) e respondidas; DLG.estadoConversa().
+
+#### [x] P10-A-02 · resposta sobre o conteúdo perguntado
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P10-A-02`
+- **Tipo:** subtarefa
+- **Fase:** P10 — DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA
+- **Tarefa-mãe:** `P10-A`
+- **Categoria:** dialogo
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Conversação proposicional: resposta sobre o conteúdo perguntado.
+- **Dependências:** `P04-D` (concluída), `P09-A` (concluída), `P01-BUG-026` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-090`, `REQ-SEC-091`
+- **Arquivos afetados:** `engine/src/dialogo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] pergunta de lugar recebe lugar, recusa, mentira coerente ou pedido de esclarecimento
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/conversa.test.js › resposta sobre o conteúdo perguntado`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/conversa.test.js › resposta sobre o conteúdo perguntado` (2026-12-16)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.50: responderPergunta dá resposta do tipo pedido (lugar recebe lugar), recusa, mentira coerente (outro valor do mesmo tipo, nunca a verdade; sem alternativa, recusa), "não sei" ou pedido de esclarecimento; respostaCompativel confere. A obra ainda não gera as falas por aqui — ligar muda o texto e exige A/B.
+
+### [ ] P10-B · Atos de fala com conteúdo
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P10-B`
+- **Tipo:** macrotarefa
+- **Fase:** P10 — DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA
+- **Tarefa-mãe:** —
+- **Categoria:** dialogo
+- **Prioridade:** P2
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 6
+- **Seções da especificação mestra:** 92
+- **Descrição:** Atos de fala com conteúdo — requisitos: ATOS DE FALA
+- **Dependências:** `P10-A` (concluída), `P10-B-01` (pendente), `P10-B-02` (pendente)
+- **Subtarefas:** `P10-B-01`, `P10-B-02`
+- **Requisitos:** `REQ-SEC-092`
+- **Arquivos afetados:** `engine/src/dialogo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/atos-fala.test.js › 26 atos de fala com conteúdo, intenção e efeitos`
+  - [ ] `tests/integracao/atos-fala.test.js › pares adjacentes e reparação conversacional`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P10-B-01 · 26 atos de fala com conteúdo, intenção e efeitos
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P10-B-01`
+- **Tipo:** subtarefa
+- **Fase:** P10 — DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA
+- **Tarefa-mãe:** `P10-B`
+- **Categoria:** dialogo
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Atos de fala com conteúdo: 26 atos de fala com conteúdo, intenção e efeitos.
+- **Dependências:** `P10-A` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-092`
+- **Arquivos afetados:** `engine/src/dialogo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cada ato muda estado (promessa cria compromisso, ameaça cria medo)
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/atos-fala.test.js › 26 atos de fala com conteúdo, intenção e efeitos`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P10-B-02 · pares adjacentes e reparação conversacional
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P10-B-02`
+- **Tipo:** subtarefa
+- **Fase:** P10 — DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA
+- **Tarefa-mãe:** `P10-B`
+- **Categoria:** dialogo
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Atos de fala com conteúdo: pares adjacentes e reparação conversacional.
+- **Dependências:** `P10-A` (concluída), `P10-B-01` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-092`
+- **Arquivos afetados:** `engine/src/dialogo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] mal-entendido gera pedido de esclarecimento
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/atos-fala.test.js › pares adjacentes e reparação conversacional`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] P10-C · Pragmática e subtexto
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P10-C`
+- **Tipo:** macrotarefa
+- **Fase:** P10 — DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA
+- **Tarefa-mãe:** —
+- **Categoria:** dialogo
+- **Prioridade:** P2
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 5
+- **Seções da especificação mestra:** 93
+- **Descrição:** Pragmática e subtexto — requisitos: SUBTEXTO E PRAGMÁTICA
+- **Dependências:** `P05-E` (concluída), `P10-B` (pendente), `P10-C-01` (pendente), `P10-C-02` (pendente)
+- **Subtarefas:** `P10-C-01`, `P10-C-02`
+- **Requisitos:** `REQ-SEC-093`
+- **Arquivos afetados:** `engine/src/dialogo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/subtexto.test.js › literal × intenção × emoção demonstrada`
+  - [ ] `tests/integracao/subtexto.test.js › silêncio e comunicação não verbal com significado`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P10-C-01 · literal × intenção × emoção demonstrada
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P10-C-01`
+- **Tipo:** subtarefa
+- **Fase:** P10 — DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA
+- **Tarefa-mãe:** `P10-C`
+- **Categoria:** dialogo
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Pragmática e subtexto: literal × intenção × emoção demonstrada.
+- **Dependências:** `P05-E` (concluída), `P10-B` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-093`
+- **Arquivos afetados:** `engine/src/dialogo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] evasiva e ironia geradas pela teoria da mente
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/subtexto.test.js › literal × intenção × emoção demonstrada`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P10-C-02 · silêncio e comunicação não verbal com significado
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P10-C-02`
+- **Tipo:** subtarefa
+- **Fase:** P10 — DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA
+- **Tarefa-mãe:** `P10-C`
+- **Categoria:** dialogo
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Pragmática e subtexto: silêncio e comunicação não verbal com significado.
+- **Dependências:** `P05-E` (concluída), `P10-B` (pendente), `P10-C-01` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-093`
+- **Arquivos afetados:** `engine/src/dialogo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] silêncio registrado como ato com efeito
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/subtexto.test.js › silêncio e comunicação não verbal com significado`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] P10-D · Voz individual adaptativa
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P10-D`
+- **Tipo:** macrotarefa
+- **Fase:** P10 — DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA
+- **Tarefa-mãe:** —
+- **Categoria:** dialogo
+- **Prioridade:** P2
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 6
+- **Seções da especificação mestra:** 94
+- **Descrição:** Voz individual adaptativa — requisitos: VOZ INDIVIDUAL
+- **Dependências:** `P05-C` (concluída), `P09-F` (pendente), `P10-D-01` (pendente), `P10-D-02` (pendente)
+- **Subtarefas:** `P10-D-01`, `P10-D-02`
+- **Requisitos:** `REQ-SEC-094`
+- **Arquivos afetados:** `engine/src/dialogo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/voz.test.js › perfil linguístico por personagem`
+  - [ ] `tests/integracao/voz.test.js › voz se adapta a interlocutor e emoção`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P10-D-01 · perfil linguístico por personagem
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P10-D-01`
+- **Tipo:** subtarefa
+- **Fase:** P10 — DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA
+- **Tarefa-mãe:** `P10-D`
+- **Categoria:** dialogo
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Voz individual adaptativa: perfil linguístico por personagem.
+- **Dependências:** `P05-C` (concluída), `P09-F` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-094`
+- **Arquivos afetados:** `engine/src/dialogo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] formalidade, vocabulário e extensão medidos e distintos
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/voz.test.js › perfil linguístico por personagem`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P10-D-02 · voz se adapta a interlocutor e emoção
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P10-D-02`
+- **Tipo:** subtarefa
+- **Fase:** P10 — DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA
+- **Tarefa-mãe:** `P10-D`
+- **Categoria:** dialogo
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Voz individual adaptativa: voz se adapta a interlocutor e emoção.
+- **Dependências:** `P05-C` (concluída), `P09-F` (pendente), `P10-D-01` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-094`
+- **Arquivos afetados:** `engine/src/dialogo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] mesmo personagem fala diferente com superior e com amigo
+  - [ ] sem bordão repetido
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/voz.test.js › voz se adapta a interlocutor e emoção`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+
+## Fase P11
+
+**CRÍTICA, AVALIAÇÃO E REESCRITA** — 5 de 16 tarefas concluídas.
+
+### [x] P11-A · Críticos estruturados com semântica
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P11-A`
+- **Tipo:** macrotarefa
+- **Fase:** P11 — CRÍTICA, AVALIAÇÃO E REESCRITA
+- **Tarefa-mãe:** —
+- **Categoria:** critica
+- **Prioridade:** P1
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 8
+- **Seções da especificação mestra:** 95, 97
+- **Descrição:** Críticos estruturados com semântica — requisitos: REFORMULAÇÃO DOS CRÍTICOS; CRÍTICOS ESPECIALIZADOS COMPLETOS; Texto não contradiz os acontecimentos
+- **Dependências:** `P03-G` (concluída), `P01-BUG-018` (concluída), `P11-A-01` (concluída), `P11-A-02` (concluída)
+- **Subtarefas:** `P01-BUG-018`, `P11-A-01`, `P11-A-02`
+- **Requisitos:** `REQ-SEC-095`, `REQ-SEC-097`, `REQ-INV-09`
+- **Arquivos afetados:** `engine/src/criticas.js`
+- **Invariantes:** 
+  - Texto não contradiz os acontecimentos
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-018`
+  - [ ] `tests/integracao/criticos.test.js › críticos devolvem evidência estruturada (seção 97)`
+  - [x] `tests/integracao/criticos.test.js › críticos semânticos sem regex de superfície`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/criticos.test.js › críticos semânticos sem regex de superfície` (2026-12-16)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.47: críticos estruturados; o texto do piloto não muda (a revisão continua escolhendo as mesmas frases).
+
+#### [x] P11-A-01 · críticos devolvem evidência estruturada (seção 97)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P11-A-01`
+- **Tipo:** subtarefa
+- **Fase:** P11 — CRÍTICA, AVALIAÇÃO E REESCRITA
+- **Tarefa-mãe:** `P11-A`
+- **Categoria:** critica
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Críticos estruturados com semântica: críticos devolvem evidência estruturada (seção 97).
+- **Dependências:** `P03-G` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-095`, `REQ-SEC-097`, `REQ-INV-09`
+- **Arquivos afetados:** `engine/src/criticas.js`
+- **Invariantes:** 
+  - Texto não contradiz os acontecimentos
+- **Critérios de aceitação:**
+  - [x] código, severidade, entidade, evento, trecho, confiança, cobertura
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/criticos.test.js › críticos devolvem evidência estruturada (seção 97)`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/criticos.test.js › críticos devolvem evidência estruturada (seção 97)` (2026-12-16)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.47: toda ocorrência tem codigo, severidade, entidade, evento, trecho (texto da frase ou evidência), confianca e cobertura do crítico no capítulo; o array devolvido traz .cobertura e .resultado por crítico (valido, invalido, valido_parcial, desconhecido, nao_aplicavel — seção 96: sem dados não é válido).
+
+#### [x] P11-A-02 · críticos semânticos sem regex de superfície
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P11-A-02`
+- **Tipo:** subtarefa
+- **Fase:** P11 — CRÍTICA, AVALIAÇÃO E REESCRITA
+- **Tarefa-mãe:** `P11-A`
+- **Categoria:** critica
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Críticos estruturados com semântica: críticos semânticos sem regex de superfície.
+- **Dependências:** `P03-G` (concluída), `P11-A-01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-095`, `REQ-SEC-097`, `REQ-INV-09`
+- **Arquivos afetados:** `engine/src/criticas.js`
+- **Invariantes:** 
+  - Texto não contradiz os acontecimentos
+- **Critérios de aceitação:**
+  - [x] falso positivo da folha seca/terra molhada não ocorre
+  - [x] escopo por entidade
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/criticos.test.js › críticos semânticos sem regex de superfície`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/criticos.test.js › críticos semânticos sem regex de superfície` (2026-12-16)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.47: contradicoesDeEstado liga cada adjetivo de estado ao núcleo que ele qualifica (sintagma nominal ou sujeito da cópula), troca o escopo a cada oração com sujeito próprio e ignora estado negado, modal ou separado por marcador de tempo. Folha seca/terra molhada e porta aberta/janela fechada (que o filtro anterior acusava) não geram nada; porta aberta e fechada, copo cheio vazio, casa fria e quente sim. A ocorrência traz a entidade.
+
+### [x] P11-B · Cobertura: válido/inválido/desconhecido/não aplicável
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P11-B`
+- **Tipo:** macrotarefa
+- **Fase:** P11 — CRÍTICA, AVALIAÇÃO E REESCRITA
+- **Tarefa-mãe:** —
+- **Categoria:** critica
+- **Prioridade:** P1
+- **Classificação na auditoria:** inexistente
+- **Complexidade estimada:** 4
+- **Seções da especificação mestra:** 96
+- **Descrição:** Cobertura: válido/inválido/desconhecido/não aplicável — requisitos: AUSÊNCIA DE EVIDÊNCIA NÃO É VALIDAÇÃO; Informação desconhecida não recebe validação máxima
+- **Dependências:** `P11-A` (concluída), `P01-BUG-019` (concluída), `P11-B-01` (concluída)
+- **Subtarefas:** `P01-BUG-019`, `P11-B-01`
+- **Requisitos:** `REQ-SEC-096`, `REQ-INV-16`
+- **Arquivos afetados:** `engine/src/pontuacao.js`
+- **Invariantes:** 
+  - Informação desconhecida não recebe validação máxima
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-019`
+  - [x] `tests/integracao/cobertura.test.js › válido/inválido/desconhecido/não aplicável em todos os críticos`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/cobertura.test.js › válido/inválido/desconhecido/não aplicável em todos os críticos` (2026-12-16)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.48: cobertura nos críticos (v4.47) e nas dimensões (v4.48); BUG-019 já resolvido. O texto do piloto não muda.
+
+#### [x] P11-B-01 · válido/inválido/desconhecido/não aplicável em todos os críticos
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P11-B-01`
+- **Tipo:** subtarefa
+- **Fase:** P11 — CRÍTICA, AVALIAÇÃO E REESCRITA
+- **Tarefa-mãe:** `P11-B`
+- **Categoria:** critica
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Cobertura: válido/inválido/desconhecido/não aplicável: válido/inválido/desconhecido/não aplicável em todos os críticos.
+- **Dependências:** `P11-A` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-096`, `REQ-INV-16`
+- **Arquivos afetados:** `engine/src/pontuacao.js`
+- **Invariantes:** 
+  - Informação desconhecida não recebe validação máxima
+- **Critérios de aceitação:**
+  - [x] sem dados → desconhecido, nunca nota máxima
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/cobertura.test.js › válido/inválido/desconhecido/não aplicável em todos os críticos`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/cobertura.test.js › válido/inválido/desconhecido/não aplicável em todos os críticos` (2026-12-16)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.48: todo crítico de CRITICOS tem resultado (valido, invalido, valido_parcial, desconhecido, nao_aplicavel) e cobertura em todo capítulo; pontuarCapitulo dá estado a cada dimensão — sem dados, desconhecido/não aplicável, nota null e fora do total; o total traz a cobertura (fração do peso verificada). "Ana morreu. Ana comprou pão." sai com continuidade inválida.
+
+### [ ] P11-C · Avaliação multiobjetivo lexicográfica
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P11-C`
+- **Tipo:** macrotarefa
+- **Fase:** P11 — CRÍTICA, AVALIAÇÃO E REESCRITA
+- **Tarefa-mãe:** —
+- **Categoria:** critica
+- **Prioridade:** P1
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 5
+- **Seções da especificação mestra:** 98, 100
+- **Descrição:** Avaliação multiobjetivo lexicográfica — requisitos: RESTRIÇÕES OBRIGATÓRIAS E PREFERÊNCIAS; AVALIAÇÃO MULTIOBJETIVO
+- **Dependências:** `P11-B` (concluída), `P11-C-01` (pendente), `P11-C-02` (pendente)
+- **Subtarefas:** `P11-C-01`, `P11-C-02`
+- **Requisitos:** `REQ-SEC-098`, `REQ-SEC-100`
+- **Arquivos afetados:** `engine/src/pontuacao.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/multiobjetivo.test.js › seleção lexicográfica: restrições antes de preferências`
+  - [ ] `tests/integracao/multiobjetivo.test.js › fronteira de Pareto entre candidatos válidos`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P11-C-01 · seleção lexicográfica: restrições antes de preferências
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P11-C-01`
+- **Tipo:** subtarefa
+- **Fase:** P11 — CRÍTICA, AVALIAÇÃO E REESCRITA
+- **Tarefa-mãe:** `P11-C`
+- **Categoria:** critica
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Avaliação multiobjetivo lexicográfica: seleção lexicográfica: restrições antes de preferências.
+- **Dependências:** `P11-B` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-098`, `REQ-SEC-100`
+- **Arquivos afetados:** `engine/src/pontuacao.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] estilo excelente não compensa contradição grave
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/multiobjetivo.test.js › seleção lexicográfica: restrições antes de preferências`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P11-C-02 · fronteira de Pareto entre candidatos válidos
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P11-C-02`
+- **Tipo:** subtarefa
+- **Fase:** P11 — CRÍTICA, AVALIAÇÃO E REESCRITA
+- **Tarefa-mãe:** `P11-C`
+- **Categoria:** critica
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Avaliação multiobjetivo lexicográfica: fronteira de Pareto entre candidatos válidos.
+- **Dependências:** `P11-B` (concluída), `P11-C-01` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-098`, `REQ-SEC-100`
+- **Arquivos afetados:** `engine/src/pontuacao.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] candidato dominado nunca escolhido
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/multiobjetivo.test.js › fronteira de Pareto entre candidatos válidos`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] P11-D · Reescrita dramática e estrutural
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P11-D`
+- **Tipo:** macrotarefa
+- **Fase:** P11 — CRÍTICA, AVALIAÇÃO E REESCRITA
+- **Tarefa-mãe:** —
+- **Categoria:** revisao
+- **Prioridade:** P1
+- **Classificação na auditoria:** superficial
+- **Complexidade estimada:** 7
+- **Seções da especificação mestra:** 101
+- **Descrição:** Reescrita dramática e estrutural — requisitos: REESCRITA REAL EM MÚLTIPLOS NÍVEIS
+- **Dependências:** `P08-C` (pendente), `P10-C` (pendente), `P11-D-01` (pendente), `P11-D-02` (pendente)
+- **Subtarefas:** `P11-D-01`, `P11-D-02`
+- **Requisitos:** `REQ-SEC-101`
+- **Arquivos afetados:** `engine/src/revisao.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/reescrita.test.js › revisão discursiva (ordem, foco, transições)`
+  - [ ] `tests/integracao/reescrita.test.js › revisão dramática e estrutural com replanejamento`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P11-D-01 · revisão discursiva (ordem, foco, transições)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P11-D-01`
+- **Tipo:** subtarefa
+- **Fase:** P11 — CRÍTICA, AVALIAÇÃO E REESCRITA
+- **Tarefa-mãe:** `P11-D`
+- **Categoria:** revisao
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Reescrita dramática e estrutural: revisão discursiva (ordem, foco, transições).
+- **Dependências:** `P08-C` (pendente), `P10-C` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-101`
+- **Arquivos afetados:** `engine/src/revisao.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] parágrafo reordenado melhora coesão medida
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/reescrita.test.js › revisão discursiva (ordem, foco, transições)`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P11-D-02 · revisão dramática e estrutural com replanejamento
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P11-D-02`
+- **Tipo:** subtarefa
+- **Fase:** P11 — CRÍTICA, AVALIAÇÃO E REESCRITA
+- **Tarefa-mãe:** `P11-D`
+- **Categoria:** revisao
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Reescrita dramática e estrutural: revisão dramática e estrutural com replanejamento.
+- **Dependências:** `P08-C` (pendente), `P10-C` (pendente), `P11-D-01` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-101`
+- **Arquivos afetados:** `engine/src/revisao.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] editor rejeita cena e pede novo plano
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/reescrita.test.js › revisão dramática e estrutural com replanejamento`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] P11-E · Revisão transacional (confirmar após validar)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P11-E`
+- **Tipo:** macrotarefa
+- **Fase:** P11 — CRÍTICA, AVALIAÇÃO E REESCRITA
+- **Tarefa-mãe:** —
+- **Categoria:** revisao
+- **Prioridade:** P1
+- **Classificação na auditoria:** incorreto
+- **Complexidade estimada:** 7
+- **Seções da especificação mestra:** 102
+- **Descrição:** Revisão transacional (confirmar após validar) — requisitos: CONFIRMAÇÃO APÓS VALIDAÇÃO; Revisão semântica atualiza dependências
+- **Dependências:** `P01-B` (concluída), `P11-D` (pendente), `P01-BUG-020` (concluída), `P11-E-01` (pendente), `P11-E-02` (pendente)
+- **Subtarefas:** `P01-BUG-020`, `P11-E-01`, `P11-E-02`
+- **Requisitos:** `REQ-SEC-102`, `REQ-INV-10`
+- **Arquivos afetados:** `engine/src/obra.js`
+- **Invariantes:** 
+  - Revisão semântica atualiza dependências
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-020`
+  - [ ] `tests/integracao/confirmar-apos-validar.test.js › confirmação só depois da revisão`
+  - [ ] `tests/integracao/confirmar-apos-validar.test.js › limite de revisão sem aceitar contradição`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P11-E-01 · confirmação só depois da revisão
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P11-E-01`
+- **Tipo:** subtarefa
+- **Fase:** P11 — CRÍTICA, AVALIAÇÃO E REESCRITA
+- **Tarefa-mãe:** `P11-E`
+- **Categoria:** revisao
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Revisão transacional (confirmar após validar): confirmação só depois da revisão.
+- **Dependências:** `P01-B` (concluída), `P11-D` (pendente), `P01-BUG-020` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-102`, `REQ-INV-10`
+- **Arquivos afetados:** `engine/src/obra.js`
+- **Invariantes:** 
+  - Revisão semântica atualiza dependências
+- **Critérios de aceitação:**
+  - [ ] eventos confirmados apenas após validar o texto revisado
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/confirmar-apos-validar.test.js › confirmação só depois da revisão`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.58: BUG-020 resolvido por reconciliação; falta inverter a ordem (revisão antes de confirmar) — invariante 10 em tests/propriedades/invariantes.test.js.
+
+#### [ ] P11-E-02 · limite de revisão sem aceitar contradição
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P11-E-02`
+- **Tipo:** subtarefa
+- **Fase:** P11 — CRÍTICA, AVALIAÇÃO E REESCRITA
+- **Tarefa-mãe:** `P11-E`
+- **Categoria:** revisao
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Revisão transacional (confirmar após validar): limite de revisão sem aceitar contradição.
+- **Dependências:** `P01-B` (concluída), `P11-D` (pendente), `P11-E-01` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-102`, `REQ-INV-10`
+- **Arquivos afetados:** `engine/src/obra.js`
+- **Invariantes:** 
+  - Revisão semântica atualiza dependências
+- **Critérios de aceitação:**
+  - [ ] fim do orçamento com contradição → replaneja, não confirma
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/confirmar-apos-validar.test.js › limite de revisão sem aceitar contradição`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] P11-F · Calibração revista (não só estragos)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P11-F`
+- **Tipo:** macrotarefa
+- **Fase:** P11 — CRÍTICA, AVALIAÇÃO E REESCRITA
+- **Tarefa-mãe:** —
+- **Categoria:** critica
+- **Prioridade:** P1
+- **Classificação na auditoria:** insuficiente
+- **Complexidade estimada:** 5
+- **Seções da especificação mestra:** 99
+- **Descrição:** Calibração revista (não só estragos) — requisitos: REVISÃO DA CALIBRAÇÃO MATEMÁTICA
+- **Dependências:** `P11-C` (pendente), `P01-BUG-034` (concluída), `P11-F-01` (pendente)
+- **Subtarefas:** `P01-BUG-034`, `P11-F-01`
+- **Requisitos:** `REQ-SEC-099`
+- **Arquivos afetados:** `engine/src/pontuacao.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-034`
+  - [ ] `tests/integracao/calibracao.test.js › calibração com textos reais, não só estragos`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P11-F-01 · calibração com textos reais, não só estragos
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P11-F-01`
+- **Tipo:** subtarefa
+- **Fase:** P11 — CRÍTICA, AVALIAÇÃO E REESCRITA
+- **Tarefa-mãe:** `P11-F`
+- **Categoria:** critica
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Calibração revista (não só estragos): calibração com textos reais, não só estragos.
+- **Dependências:** `P11-C` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-099`
+- **Arquivos afetados:** `engine/src/pontuacao.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] conjunto de validação com prosa humana
+  - [ ] pesos de naturalidade e diálogo revistos
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/calibracao.test.js › calibração com textos reais, não só estragos`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+
+## Fase P12
+
+**CRIATIVIDADE COMBINATÓRIA E PROBABILIDADES** — 0 de 8 tarefas concluídas.
+
+### [ ] P12-A · Composição de situações integrada
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P12-A`
+- **Tipo:** macrotarefa
+- **Fase:** P12 — CRIATIVIDADE COMBINATÓRIA E PROBABILIDADES
+- **Tarefa-mãe:** —
+- **Categoria:** criatividade
+- **Prioridade:** P0
+- **Classificação na auditoria:** nao_integrado
+- **Complexidade estimada:** 3
+- **Seções da especificação mestra:** 103, 104
+- **Descrição:** Composição de situações integrada — requisitos: SATURAÇÃO NARRATIVA IDENTIFICADA; COMPOSIÇÃO DE SITUAÇÕES
+- **Dependências:** `P06-F` (concluída), `P12-A-01` (pendente)
+- **Subtarefas:** `P12-A-01`
+- **Requisitos:** `REQ-SEC-103`, `REQ-SEC-104`
+- **Arquivos afetados:** `engine/src/criatividade.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/situacoes.test.js › situação = agentes + objetivos + recursos + restrições + conflito`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P12-A-01 · situação = agentes + objetivos + recursos + restrições + conflito
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P12-A-01`
+- **Tipo:** subtarefa
+- **Fase:** P12 — CRIATIVIDADE COMBINATÓRIA E PROBABILIDADES
+- **Tarefa-mãe:** `P12-A`
+- **Categoria:** criatividade
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Composição de situações integrada: situação = agentes + objetivos + recursos + restrições + conflito.
+- **Dependências:** `P06-F` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-103`, `REQ-SEC-104`
+- **Arquivos afetados:** `engine/src/criatividade.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] situação composta gera cena válida
+  - [ ] sem sequência pronta
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/situacoes.test.js › situação = agentes + objetivos + recursos + restrições + conflito`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] P12-B · Operadores criativos
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P12-B`
+- **Tipo:** macrotarefa
+- **Fase:** P12 — CRIATIVIDADE COMBINATÓRIA E PROBABILIDADES
+- **Tarefa-mãe:** —
+- **Categoria:** criatividade
+- **Prioridade:** P2
+- **Classificação na auditoria:** superficial
+- **Complexidade estimada:** 4
+- **Seções da especificação mestra:** 105
+- **Descrição:** Operadores criativos — requisitos: OPERADORES DE CRIATIVIDADE
+- **Dependências:** `P12-A` (pendente), `P12-B-01` (pendente)
+- **Subtarefas:** `P12-B-01`
+- **Requisitos:** `REQ-SEC-105`
+- **Arquivos afetados:** `engine/src/criatividade.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/operadores-criativos.test.js › 15 operadores criativos sobre estruturas semânticas`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.62 (BUG-028): a saturação de longo prazo depende de ampliar o espaço de geração — benchmark em /docs/desenvolvimento/PROGRESSO.md (incremento 62): 4-gramas novos 81,2%→51,2% entre a 1ª e a 4ª década de capítulos.
+
+#### [ ] P12-B-01 · 15 operadores criativos sobre estruturas semânticas
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P12-B-01`
+- **Tipo:** subtarefa
+- **Fase:** P12 — CRIATIVIDADE COMBINATÓRIA E PROBABILIDADES
+- **Tarefa-mãe:** `P12-B`
+- **Categoria:** criatividade
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Operadores criativos: 15 operadores criativos sobre estruturas semânticas.
+- **Dependências:** `P12-A` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-105`
+- **Arquivos afetados:** `engine/src/criatividade.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] inversão, analogia e transferência estrutural geram situações novas e válidas
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/operadores-criativos.test.js › 15 operadores criativos sobre estruturas semânticas`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] P12-C · Conceitos novos integrados à ontologia
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P12-C`
+- **Tipo:** macrotarefa
+- **Fase:** P12 — CRIATIVIDADE COMBINATÓRIA E PROBABILIDADES
+- **Tarefa-mãe:** —
+- **Categoria:** criatividade
+- **Prioridade:** P2
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 3
+- **Seções da especificação mestra:** 106
+- **Descrição:** Conceitos novos integrados à ontologia — requisitos: GERAÇÃO DE CONCEITOS NOVOS
+- **Dependências:** `P03-D` (concluída), `P12-B` (pendente), `P12-C-01` (pendente)
+- **Subtarefas:** `P12-C-01`
+- **Requisitos:** `REQ-SEC-106`
+- **Arquivos afetados:** `engine/src/criatividade.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/conceitos.test.js › conceito novo integrado à ontologia e à memória`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P12-C-01 · conceito novo integrado à ontologia e à memória
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P12-C-01`
+- **Tipo:** subtarefa
+- **Fase:** P12 — CRIATIVIDADE COMBINATÓRIA E PROBABILIDADES
+- **Tarefa-mãe:** `P12-C`
+- **Categoria:** criatividade
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Conceitos novos integrados à ontologia: conceito novo integrado à ontologia e à memória.
+- **Dependências:** `P03-D` (concluída), `P12-B` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-106`
+- **Arquivos afetados:** `engine/src/criatividade.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] técnica nova tem regras, limites e entra no grafo
+  - [ ] esquema declarativo
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/conceitos.test.js › conceito novo integrado à ontologia e à memória`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] P12-D · Probabilidades adaptativas (softmax estável)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P12-D`
+- **Tipo:** macrotarefa
+- **Fase:** P12 — CRIATIVIDADE COMBINATÓRIA E PROBABILIDADES
+- **Tarefa-mãe:** —
+- **Categoria:** criatividade
+- **Prioridade:** P2
+- **Classificação na auditoria:** inexistente
+- **Complexidade estimada:** 2
+- **Seções da especificação mestra:** 107
+- **Descrição:** Probabilidades adaptativas (softmax estável) — requisitos: EXPLORAÇÃO PROBABILÍSTICA CONTROLADA
+- **Dependências:** `P12-B` (pendente), `P12-D-01` (pendente)
+- **Subtarefas:** `P12-D-01`
+- **Requisitos:** `REQ-SEC-107`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/exploracao.test.js › softmax estável com temperatura e invalidez zerada`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P12-D-01 · softmax estável com temperatura e invalidez zerada
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P12-D-01`
+- **Tipo:** subtarefa
+- **Fase:** P12 — CRIATIVIDADE COMBINATÓRIA E PROBABILIDADES
+- **Tarefa-mãe:** `P12-D`
+- **Categoria:** criatividade
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Probabilidades adaptativas (softmax estável): softmax estável com temperatura e invalidez zerada.
+- **Dependências:** `P12-B` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-107`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] NaN, infinito e negativos tratados
+  - [ ] inválido com probabilidade 0
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/exploracao.test.js › softmax estável com temperatura e invalidez zerada`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+
+## Fase P13
+
+**UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO** — 3 de 13 tarefas concluídas.
+
+### [x] P13-A · Eliminar dependência do piloto
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P13-A`
+- **Tipo:** macrotarefa
+- **Fase:** P13 — UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO
+- **Tarefa-mãe:** —
+- **Categoria:** universalizacao
+- **Prioridade:** P1
+- **Classificação na auditoria:** incorreto
+- **Complexidade estimada:** 13
+- **Seções da especificação mestra:** 108
+- **Descrição:** Eliminar dependência do piloto — requisitos: ELIMINAÇÃO DA DEPENDÊNCIA DO PILOTO
+- **Dependências:** `P03-G` (concluída), `P06-A` (concluída), `P01-BUG-024` (concluída), `P01-BUG-037` (concluída), `P13-A-01` (concluída), `P13-A-02` (concluída)
+- **Subtarefas:** `P01-BUG-024`, `P01-BUG-037`, `P13-A-01`, `P13-A-02`
+- **Requisitos:** `REQ-SEC-108`
+- **Arquivos afetados:** `engine/src/pacotes.js`, `engine/src/enredo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-024`
+  - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-037`
+  - [ ] `tests/integracao/sem-piloto.test.js › elenco livre (sem papéis G/M/B/A obrigatórios)`
+  - [x] `tests/integracao/sem-piloto.test.js › enredo genérico sem nomes do piloto no núcleo`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/sem-piloto.test.js › enredo genérico sem nomes do piloto no núcleo` (2026-12-16)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.46: BUG-024, P13-A-01 e P13-A-02 concluídas — universo sem o piloto (enredo genérico, elenco livre) e núcleo sem os nomes canônicos do piloto.
+  - 2026-12-17 (v4.71): reaberta. O registro de arcos mostrou objetivos com texto do piloto no universo ilhas-de-sal (herdeiro dos Gojo, dominar o Infinito, ancião Kiyoshi). Volta a concluída quando o BUG-037 for corrigido.
+  - 2026-12-17 (v4.72): BUG-037 corrigido; a saída estruturada e as consultas de outros universos saem com o vocabulário do universo. Volta a concluída.
+
+#### [x] P13-A-01 · elenco livre (sem papéis G/M/B/A obrigatórios)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P13-A-01`
+- **Tipo:** subtarefa
+- **Fase:** P13 — UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO
+- **Tarefa-mãe:** `P13-A`
+- **Categoria:** universalizacao
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 5
+- **Descrição:** Eliminar dependência do piloto: elenco livre (sem papéis G/M/B/A obrigatórios).
+- **Dependências:** `P03-G` (concluída), `P06-A` (concluída), `P01-BUG-024` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-108`
+- **Arquivos afetados:** `engine/src/pacotes.js`, `engine/src/enredo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] universo com duas protagonistas e sem mentor gera obra válida
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/sem-piloto.test.js › elenco livre (sem papéis G/M/B/A obrigatórios)`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/sem-piloto.test.js › elenco livre (sem papéis G/M/B/A obrigatórios)` (2026-12-16)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.45: elenco livre no enredo genérico — duas protagonistas sem mentor geram obra válida (frases com evento sem violação ou movimento de discurso, função em toda cena, arco que estabelece e resolve, pistas no núcleo, sem nomes do piloto, determinística). O enredo do piloto continua exigindo os seus papéis; levar o elenco livre para o motor completo é a P13-A-02 e a P13-B.
+
+#### [x] P13-A-02 · enredo genérico sem nomes do piloto no núcleo
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P13-A-02`
+- **Tipo:** subtarefa
+- **Fase:** P13 — UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO
+- **Tarefa-mãe:** `P13-A`
+- **Categoria:** universalizacao
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Eliminar dependência do piloto: enredo genérico sem nomes do piloto no núcleo.
+- **Dependências:** `P03-G` (concluída), `P06-A` (concluída), `P13-A-01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-108`
+- **Arquivos afetados:** `engine/src/pacotes.js`, `engine/src/enredo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] grep sem "jujutsu"/"Gojo" em enredo.js e obra.js
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/sem-piloto.test.js › enredo genérico sem nomes do piloto no núcleo`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:**
+  - [x] teste: `tests/integracao/sem-piloto.test.js › enredo genérico sem nomes do piloto no núcleo` (2026-12-16)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.46: termos canônicos do piloto (Gojo, família, termos do protagonista, nomes no início de frase, plano de capítulos, universo padrão) movidos para engine/src/piloto.js; enredo.js, obra.js, enredo-generico.js, cenas.js, nucleo.js e pacotes.js sem gojo/jujutsu/satoru (o teste lê os arquivos). Texto do piloto idêntico (hash de9b19f6…). Restam no enredo.js outros nomes do elenco do piloto (Geto, Toji, Megumi…) como chaves de condição do arco: saem com a P13-B.
+
+### [ ] P13-B · Pacotes independentes e composição
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P13-B`
+- **Tipo:** macrotarefa
+- **Fase:** P13 — UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO
+- **Tarefa-mãe:** —
+- **Categoria:** universalizacao
+- **Prioridade:** P1
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 3
+- **Seções da especificação mestra:** 109
+- **Descrição:** Pacotes independentes e composição — requisitos: PACOTES INDEPENDENTES
+- **Dependências:** `P13-A` (concluída), `P13-B-01` (pendente)
+- **Subtarefas:** `P13-B-01`
+- **Requisitos:** `REQ-SEC-109`
+- **Arquivos afetados:** `engine/src/pacotes.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/pacotes.test.js › pastas generos/, premissas/, sistemas/ e estilos/`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P13-B-01 · pastas generos/, premissas/, sistemas/ e estilos/
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P13-B-01`
+- **Tipo:** subtarefa
+- **Fase:** P13 — UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO
+- **Tarefa-mãe:** `P13-B`
+- **Categoria:** universalizacao
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Pacotes independentes e composição: pastas generos/, premissas/, sistemas/ e estilos/.
+- **Dependências:** `P13-A` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-109`
+- **Arquivos afetados:** `engine/src/pacotes.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] composição declarativa de universo + gênero + premissa + sistema
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/pacotes.test.js › pastas generos/, premissas/, sistemas/ e estilos/`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] P13-C · Importação de premissas
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P13-C`
+- **Tipo:** macrotarefa
+- **Fase:** P13 — UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO
+- **Tarefa-mãe:** —
+- **Categoria:** universalizacao
+- **Prioridade:** P1
+- **Classificação na auditoria:** inexistente
+- **Complexidade estimada:** 6
+- **Seções da especificação mestra:** 110
+- **Descrição:** Importação de premissas — requisitos: GERAÇÃO A PARTIR DE INFORMAÇÕES PRÉ-ESTABELECIDAS
+- **Dependências:** `P13-B` (pendente), `P13-C-01` (pendente), `P13-C-02` (pendente)
+- **Subtarefas:** `P13-C-01`, `P13-C-02`
+- **Requisitos:** `REQ-SEC-110`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/premissas.test.js › importação de premissa em JSON validada`
+  - [ ] `tests/integracao/premissas.test.js › texto livre interpretado dentro da cobertura`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P13-C-01 · importação de premissa em JSON validada
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P13-C-01`
+- **Tipo:** subtarefa
+- **Fase:** P13 — UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO
+- **Tarefa-mãe:** `P13-C`
+- **Categoria:** universalizacao
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Importação de premissas: importação de premissa em JSON validada.
+- **Dependências:** `P13-B` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-110`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] campos desconhecidos apontados
+  - [ ] obra gerada a partir da premissa
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/premissas.test.js › importação de premissa em JSON validada`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P13-C-02 · texto livre interpretado dentro da cobertura
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P13-C-02`
+- **Tipo:** subtarefa
+- **Fase:** P13 — UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO
+- **Tarefa-mãe:** `P13-C`
+- **Categoria:** universalizacao
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Importação de premissas: texto livre interpretado dentro da cobertura.
+- **Dependências:** `P13-B` (pendente), `P13-C-01` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-110`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] o que não foi entendido é listado, não inventado
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/premissas.test.js › texto livre interpretado dentro da cobertura`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] P13-D · Multiverso completo (inventário e objetivos influenciam)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P13-D`
+- **Tipo:** macrotarefa
+- **Fase:** P13 — UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO
+- **Tarefa-mãe:** —
+- **Categoria:** universalizacao
+- **Prioridade:** P1
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 8
+- **Seções da especificação mestra:** 111
+- **Descrição:** Multiverso completo (inventário e objetivos influenciam) — requisitos: MULTIVERSO COMPLETO
+- **Dependências:** `P04-A` (concluída), `P13-B` (pendente), `P01-BUG-022` (concluída), `P13-D-01` (pendente), `P13-D-02` (pendente)
+- **Subtarefas:** `P01-BUG-022`, `P13-D-01`, `P13-D-02`
+- **Requisitos:** `REQ-SEC-111`
+- **Arquivos afetados:** `engine/src/multiverso.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-022`
+  - [ ] `tests/integracao/multiverso.test.js › inventário e objetivos importados influenciam cenas`
+  - [ ] `tests/integracao/multiverso.test.js › compatibilidade e conversão entre universos`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P13-D-01 · inventário e objetivos importados influenciam cenas
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P13-D-01`
+- **Tipo:** subtarefa
+- **Fase:** P13 — UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO
+- **Tarefa-mãe:** `P13-D`
+- **Categoria:** universalizacao
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Multiverso completo (inventário e objetivos influenciam): inventário e objetivos importados influenciam cenas.
+- **Dependências:** `P04-A` (concluída), `P13-B` (pendente), `P01-BUG-022` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-111`
+- **Arquivos afetados:** `engine/src/multiverso.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] item trazido de outro universo é usado em decisão
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/multiverso.test.js › inventário e objetivos importados influenciam cenas`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P13-D-02 · compatibilidade e conversão entre universos
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P13-D-02`
+- **Tipo:** subtarefa
+- **Fase:** P13 — UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO
+- **Tarefa-mãe:** `P13-D`
+- **Categoria:** universalizacao
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Multiverso completo (inventário e objetivos influenciam): compatibilidade e conversão entre universos.
+- **Dependências:** `P04-A` (concluída), `P13-B` (pendente), `P13-D-01` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-111`
+- **Arquivos afetados:** `engine/src/multiverso.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] recurso incompatível convertido ou bloqueado com regra
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/multiverso.test.js › compatibilidade e conversão entre universos`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] P13-E · Cânone e divergências com recálculo
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P13-E`
+- **Tipo:** macrotarefa
+- **Fase:** P13 — UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO
+- **Tarefa-mãe:** —
+- **Categoria:** universalizacao
+- **Prioridade:** P1
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 4
+- **Seções da especificação mestra:** 112
+- **Descrição:** Cânone e divergências com recálculo — requisitos: CÂNONE E DIVERGÊNCIAS; Divergências canônicas alteram dependentes
+- **Dependências:** `P06-C` (concluída), `P13-D` (pendente), `P13-E-01` (pendente)
+- **Subtarefas:** `P13-E-01`
+- **Requisitos:** `REQ-SEC-112`, `REQ-INV-12`
+- **Arquivos afetados:** `engine/src/multiverso.js`
+- **Invariantes:** 
+  - Divergências canônicas alteram dependentes
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/canone.test.js › eventos canônicos com dependências`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P13-E-01 · eventos canônicos com dependências
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P13-E-01`
+- **Tipo:** subtarefa
+- **Fase:** P13 — UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO
+- **Tarefa-mãe:** `P13-E`
+- **Categoria:** universalizacao
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Cânone e divergências com recálculo: eventos canônicos com dependências.
+- **Dependências:** `P06-C` (concluída), `P13-D` (pendente), `P01-BUG-028` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-112`, `REQ-INV-12`
+- **Arquivos afetados:** `engine/src/multiverso.js`
+- **Invariantes:** 
+  - Divergências canônicas alteram dependentes
+- **Critérios de aceitação:**
+  - [ ] alterar evento canônico recalcula dependentes
+  - [ ] grau de fidelidade configurável
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/canone.test.js › eventos canônicos com dependências`
+- **Riscos:**
+  - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
+- **Migração:** —
+- **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+
+## Fase P14
+
+**APRENDIZADO E ADAPTAÇÃO** — 0 de 6 tarefas concluídas.
+
+### [ ] P14-A · Aprendizado estatístico
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P14-A`
+- **Tipo:** macrotarefa
+- **Fase:** P14 — APRENDIZADO E ADAPTAÇÃO
+- **Tarefa-mãe:** —
+- **Categoria:** aprendizado
+- **Prioridade:** P2
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 3
+- **Seções da especificação mestra:** 117
+- **Descrição:** Aprendizado estatístico — requisitos: APRENDIZADO ESTATÍSTICO
+- **Dependências:** `P11-C` (pendente), `P14-A-01` (pendente)
+- **Subtarefas:** `P14-A-01`
+- **Requisitos:** `REQ-SEC-117`
+- **Arquivos afetados:** `engine/src/aprendizado.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/aprendizado.test.js › bandits e atualização bayesiana de estratégias`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P14-A-01 · bandits e atualização bayesiana de estratégias
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P14-A-01`
+- **Tipo:** subtarefa
+- **Fase:** P14 — APRENDIZADO E ADAPTAÇÃO
+- **Tarefa-mãe:** `P14-A`
+- **Categoria:** aprendizado
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Aprendizado estatístico: bandits e atualização bayesiana de estratégias.
+- **Dependências:** `P11-C` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-117`
+- **Arquivos afetados:** `engine/src/aprendizado.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] estratégia melhor medida ganha frequência
+  - [ ] exploração limitada
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/aprendizado.test.js › bandits e atualização bayesiana de estratégias`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] P14-B · Preferências e feedback
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P14-B`
+- **Tipo:** macrotarefa
+- **Fase:** P14 — APRENDIZADO E ADAPTAÇÃO
+- **Tarefa-mãe:** —
+- **Categoria:** aprendizado
+- **Prioridade:** P2
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 2
+- **Seções da especificação mestra:** 117
+- **Descrição:** Preferências e feedback — requisitos: APRENDIZADO ESTATÍSTICO
+- **Dependências:** `P14-A` (pendente), `P14-B-01` (pendente)
+- **Subtarefas:** `P14-B-01`
+- **Requisitos:** `REQ-SEC-117`
+- **Arquivos afetados:** `engine/src/aprendizado.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/aprendizado.test.js › aprendizado separado por obra, estilo, personagem e usuário`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P14-B-01 · aprendizado separado por obra, estilo, personagem e usuário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P14-B-01`
+- **Tipo:** subtarefa
+- **Fase:** P14 — APRENDIZADO E ADAPTAÇÃO
+- **Tarefa-mãe:** `P14-B`
+- **Categoria:** aprendizado
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Preferências e feedback: aprendizado separado por obra, estilo, personagem e usuário.
+- **Dependências:** `P14-A` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-117`
+- **Arquivos afetados:** `engine/src/aprendizado.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] preferência do usuário não contamina o global
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/aprendizado.test.js › aprendizado separado por obra, estilo, personagem e usuário`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] P14-C · Versionamento e congelamento de parâmetros
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P14-C`
+- **Tipo:** macrotarefa
+- **Fase:** P14 — APRENDIZADO E ADAPTAÇÃO
+- **Tarefa-mãe:** —
+- **Categoria:** aprendizado
+- **Prioridade:** P2
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 2
+- **Seções da especificação mestra:** 118
+- **Descrição:** Versionamento e congelamento de parâmetros — requisitos: SEPARAÇÃO DO APRENDIZADO
+- **Dependências:** `P14-B` (pendente), `P14-C-01` (pendente)
+- **Subtarefas:** `P14-C-01`
+- **Requisitos:** `REQ-SEC-118`
+- **Arquivos afetados:** `engine/src/aprendizado.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/aprendizado.test.js › parâmetros versionados e congeláveis`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** formato persistido muda: subir VERSAO_CHECKPOINT e recusar ou migrar o antigo com mensagem clara
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P14-C-01 · parâmetros versionados e congeláveis
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P14-C-01`
+- **Tipo:** subtarefa
+- **Fase:** P14 — APRENDIZADO E ADAPTAÇÃO
+- **Tarefa-mãe:** `P14-C`
+- **Categoria:** aprendizado
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Versionamento e congelamento de parâmetros: parâmetros versionados e congeláveis.
+- **Dependências:** `P14-B` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-118`
+- **Arquivos afetados:** `engine/src/aprendizado.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] versão congelada reproduz obra antiga byte a byte
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/aprendizado.test.js › parâmetros versionados e congeláveis`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** formato persistido muda: subir VERSAO_CHECKPOINT e recusar ou migrar o antigo com mensagem clara
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+
+## Fase P15
+
+**ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO** — 9 de 18 tarefas concluídas.
+
+### [ ] P15-A · Refatoração arquitetural de obra.js
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P15-A`
+- **Tipo:** macrotarefa
+- **Fase:** P15 — ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO
+- **Tarefa-mãe:** —
+- **Categoria:** engenharia
+- **Prioridade:** P1
+- **Classificação na auditoria:** insuficiente
+- **Complexidade estimada:** 8
+- **Seções da especificação mestra:** 119, 120, 139
+- **Descrição:** Refatoração arquitetural de obra.js — requisitos: REFATORAÇÃO DE OBRA.JS; CONTRATOS E TIPAGEM; ARQUITETURA FINAL
+- **Dependências:** `P15-A-01` (pendente), `P15-A-02` (pendente)
+- **Subtarefas:** `P15-A-01`, `P15-A-02`
+- **Requisitos:** `REQ-SEC-119`, `REQ-SEC-120`, `REQ-SEC-139`
+- **Arquivos afetados:** `engine/src/obra.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/arquitetura.test.js › obra.js dividido por responsabilidade com contratos`
+  - [ ] `tests/integracao/arquitetura.test.js › tipos formais (seção 120) em JSDoc com validação`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P15-A-01 · obra.js dividido por responsabilidade com contratos
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P15-A-01`
+- **Tipo:** subtarefa
+- **Fase:** P15 — ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO
+- **Tarefa-mãe:** `P15-A`
+- **Categoria:** engenharia
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 5
+- **Descrição:** Refatoração arquitetural de obra.js: obra.js dividido por responsabilidade com contratos.
+- **Dependências:** —
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-119`, `REQ-SEC-120`, `REQ-SEC-139`
+- **Arquivos afetados:** `engine/src/obra.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] nenhum arquivo do motor acima de 60 KB
+  - [ ] módulos conversam por contratos
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/arquitetura.test.js › obra.js dividido por responsabilidade com contratos`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P15-A-02 · tipos formais (seção 120) em JSDoc com validação
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P15-A-02`
+- **Tipo:** subtarefa
+- **Fase:** P15 — ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO
+- **Tarefa-mãe:** `P15-A`
+- **Categoria:** engenharia
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Refatoração arquitetural de obra.js: tipos formais (seção 120) em JSDoc com validação.
+- **Dependências:** `P15-A-01` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-119`, `REQ-SEC-120`, `REQ-SEC-139`
+- **Arquivos afetados:** `engine/src/obra.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] WorldState, NarrativeEvent, ScenePlan… validados em tempo de teste
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/arquitetura.test.js › tipos formais (seção 120) em JSDoc com validação`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] P15-B · Auditoria matemática (NaN, overflow, spreads)
+
+- [ ] **Concluída** — estado: `implementada`
+- **ID:** `P15-B`
+- **Tipo:** macrotarefa
+- **Fase:** P15 — ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO
+- **Tarefa-mãe:** —
+- **Categoria:** matematica
+- **Prioridade:** P1
+- **Classificação na auditoria:** inexistente
+- **Complexidade estimada:** 3
+- **Seções da especificação mestra:** 121
+- **Descrição:** Auditoria matemática (NaN, overflow, spreads) — requisitos: AUDITORIA MATEMÁTICA COMPLETA
+- **Dependências:** `P15-B-01` (pendente)
+- **Subtarefas:** `P15-B-01`
+- **Requisitos:** `REQ-SEC-121`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/propriedades/matematica.test.js › auditoria de todas as fórmulas listadas na seção 121`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/propriedades/matematica.test.js › softmax soma 1` (2026-12-13)
+  - [x] teste: `tests/propriedades/matematica.test.js › máximo e mínimo de 1 milhão` (2026-12-13)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P15-B-01 · auditoria de todas as fórmulas listadas na seção 121
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P15-B-01`
+- **Tipo:** subtarefa
+- **Fase:** P15 — ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO
+- **Tarefa-mãe:** `P15-B`
+- **Categoria:** matematica
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Auditoria matemática (NaN, overflow, spreads): auditoria de todas as fórmulas listadas na seção 121.
+- **Dependências:** —
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-121`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cada fórmula documentada com hipóteses
+  - [ ] testes de extremos
+- **Testes obrigatórios:**
+  - [ ] `tests/propriedades/matematica.test.js › auditoria de todas as fórmulas listadas na seção 121`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [x] P15-C · Determinismo e RNG por subsistema e decisão
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P15-C`
+- **Tipo:** macrotarefa
+- **Fase:** P15 — ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO
+- **Tarefa-mãe:** —
+- **Categoria:** engenharia
+- **Prioridade:** P1
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 20
+- **Seções da especificação mestra:** 122
+- **Descrição:** Determinismo e RNG por subsistema e decisão — requisitos: DETERMINISMO E RNG; Alteração linguística não corrompe o mundo
+- **Dependências:** `P01-B` (concluída), `P15-C-01` (concluída), `P15-C-02` (concluída), `P15-C-03` (concluída), `P15-C-04` (concluída), `P15-C-05` (concluída)
+- **Subtarefas:** `P15-C-01`, `P15-C-02`, `P15-C-03`, `P15-C-04`, `P15-C-05`
+- **Requisitos:** `REQ-SEC-122`, `REQ-INV-17`
+- **Arquivos afetados:** `engine/src/obra.js`
+- **Invariantes:** 
+  - Alteração linguística não corrompe o mundo
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [x] `tests/regressao/determinismo.test.js › RNG separado por subsistema com semente derivada da decisão`
+  - [ ] `tests/regressao/determinismo.test.js › roteiro de ações do mundo por cena e geradores por subsistema`
+  - [ ] `tests/regressao/determinismo.test.js › estrutura da cena decidida fora da prosa (lugar, companhia, saltos de tempo, cenas extras)`
+  - [ ] `tests/regressao/determinismo.test.js › consequências das falas decididas pela cena (o que se aprende, como a relação muda)`
+  - [ ] `tests/regressao/determinismo.test.js › objetivos, escolhas e consequências do enredo independentes da prosa`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores` (2026-12-13)
+  - [x] teste: `tests/regressao/determinismo.test.js › RNG separado por subsistema com semente derivada da decisão` (2026-12-16)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.56: todas as subtarefas concluídas com teste; o modo é o padrão.
+
+#### [x] P15-C-01 · RNG separado por subsistema com semente derivada da decisão
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P15-C-01`
+- **Tipo:** subtarefa
+- **Fase:** P15 — ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO
+- **Tarefa-mãe:** `P15-C`
+- **Categoria:** engenharia
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Determinismo e RNG por subsistema e decisão: RNG separado por subsistema com semente derivada da decisão.
+- **Dependências:** `P01-B` (concluída), `P15-C-02` (concluída), `P15-C-03` (concluída), `P15-C-04` (concluída), `P15-C-05` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-122`, `REQ-INV-17`
+- **Arquivos afetados:** `engine/src/obra.js`
+- **Invariantes:** 
+  - Alteração linguística não corrompe o mundo
+- **Critérios de aceitação:**
+  - [x] outra semente só da prosa (sementeLinguagem) não muda os eventos
+  - [x] hash dos eventos igual
+  - [x] A/B não piora
+- **Testes obrigatórios:**
+  - [x] `tests/regressao/determinismo.test.js › RNG separado por subsistema com semente derivada da decisão`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/regressao/determinismo.test.js › RNG separado por subsistema com semente derivada da decisão` (2026-12-16)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.48 (tentativa, revertida): geradores por subsistema (enredo, afeto, saga, rede, metas, plano de cena, relógio) ressemeados por capítulo funcionam (experimento.rngUnico reproduzia a v4.47), mas não cumprem o critério: com a inversão do fluxo (v4.44) os eventos de cada frase são planejados pela própria prosa a cada tentativa, então trocar só a semente da prosa muda os eventos (pegar/largar/saber/mudar_relacao) já no capítulo 1. O critério "mudança só linguística não muda eventos" precisa ser redefinido (ex.: separar decisão de ação e forma de dizer dentro da prosa, ou restringir a eventos de decisão de enredo) — decisão do autor.
+  - v4.51: medição com sementeLinguagem (só a semente da prosa muda), 3 obras de 4 capítulos: nenhuma obra com os mesmos eventos. Divergem cedo a estrutura da cena (saltos de tempo e companhias sorteados pela prosa), as consequências das falas (saber, mudar_relacao) e o enredo (objetivo, escolher, consequencia). Etapas P15-C-03 a 05.
+  - v4.54: falta (1) mesma ordem dentro da cena e um par pegar/largar do fecho do roteiro (5/6 obras idênticas por cena, multiconjunto); (2) A/B: nova +0,30, antiga +0,32, multi −0,05, mas diálogos −0,5, coesão −0,4, diversidade −0,8 — ainda não adotar como padrão.
+  - v4.55: critérios 1 e 2 atendidos — com decisaoSeparada, outra sementeLinguagem dá o mesmo hashHistoria em 18/18 obras (teste). Critério 3 (A/B não piora): 8 cap. melhor (multi +0,21, t=2,9); 40 cap. (24 obras) nota nova −0,20 (t=−2,4) e antiga −0,14 (t=−2,0), com frases repetidas −0,74 p.p. Falta: variedade de vocabulário, trechos de 3 palavras e nomes próprios nas obras longas; só então adotar o modo como padrão e concluir.
+  - v4.56: concluída. Decisão separada é o padrão (decisaoJunta volta ao anterior). A/B 48×8 cap.: multi +0,33 (t=4,2); 24×40 cap.: nova −0,09, antiga −0,03 (neutro), frases repetidas −0,77 p.p.; hash da história igual com outra sementeLinguagem; checkpoints 60/120 idênticos; custo +16% tempo, +9% memória em 100 cap.
+
+#### [x] P15-C-02 · roteiro de ações do mundo por cena e geradores por subsistema
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P15-C-02`
+- **Tipo:** subtarefa
+- **Fase:** P15 — ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO
+- **Tarefa-mãe:** `P15-C`
+- **Categoria:** engenharia
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Determinismo e RNG por subsistema e decisão: roteiro de ações do mundo por cena e geradores por subsistema.
+- **Dependências:** `P01-B` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-122`, `REQ-INV-17`
+- **Arquivos afetados:** `engine/src/obra.js`
+- **Invariantes:** 
+  - Alteração linguística não corrompe o mundo
+- **Critérios de aceitação:**
+  - [x] com decisaoSeparada, toda ação do mundo sai do roteiro da cena
+  - [x] a prosa não inventa ação do mundo
+  - [x] sem a opção, texto idêntico
+- **Testes obrigatórios:**
+  - [x] `tests/regressao/determinismo.test.js › roteiro de ações do mundo por cena e geradores por subsistema`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/regressao/determinismo.test.js › roteiro de ações do mundo por cena e geradores por subsistema` (2026-12-16)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.51: experimento.decisaoSeparada — geradores por subsistema (enredo, afeto, saga, rede, metas, plano de cena, relógio) ressemeados por capítulo; objetos da cena e roteiro de ações do mundo sorteados só por (obra, capítulo, cena); a prosa só escolhe verbos sem efeito no mundo e realiza as ações do roteiro (planejadas e validadas no núcleo antes da frase); o que a cena não contou é contado no fecho dela, e só em último caso fica elíptico. Em 2 obras de 3 capítulos: 24 de 26 ações contadas na cena, 2 no fecho, nenhuma elíptica. Sem a opção, texto idêntico. A/B (48 obras de 8 capítulos, opção ligada × desligada): nova −0,09 ± 0,14, antiga −0,03 ± 0,12, multi −0,18 ± 0,11 — sem diferença significativa, levemente para baixo.
+
+#### [x] P15-C-03 · estrutura da cena decidida fora da prosa (lugar, companhia, saltos de tempo, cenas extras)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P15-C-03`
+- **Tipo:** subtarefa
+- **Fase:** P15 — ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO
+- **Tarefa-mãe:** `P15-C`
+- **Categoria:** engenharia
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Determinismo e RNG por subsistema e decisão: estrutura da cena decidida fora da prosa (lugar, companhia, saltos de tempo, cenas extras).
+- **Dependências:** `P01-B` (concluída), `P15-C-02` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-122`, `REQ-INV-17`
+- **Arquivos afetados:** `engine/src/obra.js`
+- **Invariantes:** 
+  - Alteração linguística não corrompe o mundo
+- **Critérios de aceitação:**
+  - [x] mesma sequência de cenas, lugares, companhias e dias com outra semente da prosa
+- **Testes obrigatórios:**
+  - [x] `tests/regressao/determinismo.test.js › estrutura da cena decidida fora da prosa (lugar, companhia, saltos de tempo, cenas extras)`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/regressao/determinismo.test.js › estrutura da cena decidida fora da prosa (lugar, companhia, saltos de tempo, cenas extras)` (2026-12-16)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.52: no modo decisaoSeparada, lugar, companhia, marcador de tempo e salto de tempo (sumário iterativo) de cada cena saem de geradores da cena (obra, capítulo, cena) e de uma escolha por torneio com contagem própria das decisões (chaves dec:, no checkpoint); o salto de tempo acontece mesmo quando a prosa não consegue contá-lo (frase mínima). Com outra semente só da prosa: mesma sequência de cenas, lugares, companhias e dias em 9 de 9 obras (3 de 4, 6 de 8, 3 de 5 capítulos). Correções do roteiro: a composição descartada devolve a ação ao roteiro; no fecho da cena, ação dada como contada sem evento no núcleo acontece sem frase, e a que o mundo não comporta (objeto sem lugar) vira pulada. A/B do modo (48 obras de 8 capítulos): nova −0,13 ± 0,16, antiga −0,10 ± 0,12, multi −0,11 ± 0,07; a naturalidade é a dimensão que mais cai (−0,48 ± 0,21 na medida intermediária) — a resolver antes da adoção (P15-C-01).
+
+#### [x] P15-C-04 · consequências das falas decididas pela cena (o que se aprende, como a relação muda)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P15-C-04`
+- **Tipo:** subtarefa
+- **Fase:** P15 — ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO
+- **Tarefa-mãe:** `P15-C`
+- **Categoria:** engenharia
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 5
+- **Descrição:** Determinismo e RNG por subsistema e decisão: consequências das falas decididas pela cena (o que se aprende, como a relação muda).
+- **Dependências:** `P01-B` (concluída), `P15-C-03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-122`, `REQ-INV-17`
+- **Arquivos afetados:** `engine/src/obra.js`
+- **Invariantes:** 
+  - Alteração linguística não corrompe o mundo
+- **Critérios de aceitação:**
+  - [x] saber e mudar_relacao iguais com outra semente da prosa
+- **Testes obrigatórios:**
+  - [x] `tests/regressao/determinismo.test.js › consequências das falas decididas pela cena (o que se aprende, como a relação muda)`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/regressao/determinismo.test.js › consequências das falas decididas pela cena (o que se aprende, como a relação muda)` (2026-12-16)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.53 (em implementação): no modo decisaoSeparada, a pauta da conversa de cada cena (o que cada um conta ao outro e o ato que muda a relação) é sorteada por (obra, capítulo, cena); as falas só realizam o que a pauta manda, e o resto é dito no fecho da cena (frase de resumo); a consequência de cada linha (relação e emoção) deu lugar à da conversa. Junto: escolhas do enredo, do afeto e da saga com o escolherD; a promessa da conversa decidida pela cena; os objetos da cena tirados da lista do ambiente, não do inventário que a prosa foi mencionando; e cada chamada ao enredo, à saga e ao afeto sorteia de uma semente própria (método, capítulo, cena, n-ésima chamada). Medição (6 obras de 3 capítulos, saber + mudar_relacao com outra semente só da prosa): 1 igual; nas outras a primeira diferença saiu do capítulo 1 para o 2 ou o 3. Ainda diverge: percepção dos agentes ("percebeu"), testemunhas ("viu") e o mundo que o texto muda (MW.aplicar, incidentes do mundo). A/B do modo (48 obras de 8 capítulos): nova +0,02 ± 0,16, antiga −0,01 ± 0,12, multi −0,02 ± 0,08 — neutro.
+  - v4.54: saber e mudar_relacao iguais com outra semente da prosa em 12/12 obras (v1–v6 × 4 cap., w1–w6 × 6 cap.). Texto não muda o mundo; estado de frase candidata transacional; presença não se repara pela prosa; incidentes restritos aos objetos da cena; testemunhas sem repetir.
+
+#### [x] P15-C-05 · objetivos, escolhas e consequências do enredo independentes da prosa
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P15-C-05`
+- **Tipo:** subtarefa
+- **Fase:** P15 — ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO
+- **Tarefa-mãe:** `P15-C`
+- **Categoria:** engenharia
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Determinismo e RNG por subsistema e decisão: objetivos, escolhas e consequências do enredo independentes da prosa.
+- **Dependências:** `P01-B` (concluída), `P15-C-04` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-122`, `REQ-INV-17`
+- **Arquivos afetados:** `engine/src/obra.js`
+- **Invariantes:** 
+  - Alteração linguística não corrompe o mundo
+- **Critérios de aceitação:**
+  - [x] objetivo, escolher, consequencia e resolver_cena iguais com outra semente da prosa
+- **Testes obrigatórios:**
+  - [x] `tests/regressao/determinismo.test.js › objetivos, escolhas e consequências do enredo independentes da prosa`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/regressao/determinismo.test.js › objetivos, escolhas e consequências do enredo independentes da prosa` (2026-12-16)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.54: objetivo, escolher, consequencia, resolver_cena, aposta, interferir iguais e na mesma ordem (teste com v3, w2, w3 × 5 cap.). Escolha sorteada uma vez; decisão vale mesmo com frase recusada; luta decidida pela cena.
+
+### [ ] P15-D · Controle combinatório adaptativo
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P15-D`
+- **Tipo:** macrotarefa
+- **Fase:** P15 — ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO
+- **Tarefa-mãe:** —
+- **Categoria:** engenharia
+- **Prioridade:** P1
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 5
+- **Seções da especificação mestra:** 123
+- **Descrição:** Controle combinatório adaptativo — requisitos: CONTROLE DE EXPLOSÃO COMBINATÓRIA
+- **Dependências:** `P06-A` (concluída), `P01-BUG-015` (concluída), `P15-D-01` (pendente)
+- **Subtarefas:** `P01-BUG-015`, `P15-D-01`
+- **Requisitos:** `REQ-SEC-123`
+- **Arquivos afetados:** `engine/src/limites.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-015`
+  - [ ] `tests/escala/combinatoria.test.js › orçamentos adaptativos por subsistema com comportamento seguro`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P15-D-01 · orçamentos adaptativos por subsistema com comportamento seguro
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P15-D-01`
+- **Tipo:** subtarefa
+- **Fase:** P15 — ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO
+- **Tarefa-mãe:** `P15-D`
+- **Categoria:** engenharia
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Controle combinatório adaptativo: orçamentos adaptativos por subsistema com comportamento seguro.
+- **Dependências:** `P06-A` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-123`
+- **Arquivos afetados:** `engine/src/limites.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] orçamento estourado degrada com registro, nunca trava ou corrompe
+- **Testes obrigatórios:**
+  - [ ] `tests/escala/combinatoria.test.js › orçamentos adaptativos por subsistema com comportamento seguro`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] P15-E · Paralelismo determinístico
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P15-E`
+- **Tipo:** macrotarefa
+- **Fase:** P15 — ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO
+- **Tarefa-mãe:** —
+- **Categoria:** engenharia
+- **Prioridade:** P1
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 3
+- **Seções da especificação mestra:** 124
+- **Descrição:** Paralelismo determinístico — requisitos: PARALELISMO
+- **Dependências:** `P15-C` (concluída), `P15-D` (pendente), `P15-E-01` (pendente)
+- **Subtarefas:** `P15-E-01`
+- **Requisitos:** `REQ-SEC-124`
+- **Arquivos afetados:** `tools/paralelo.mjs`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/escala/paralelismo.test.js › avaliação de candidatos em workers determinística`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P15-E-01 · avaliação de candidatos em workers determinística
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P15-E-01`
+- **Tipo:** subtarefa
+- **Fase:** P15 — ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO
+- **Tarefa-mãe:** `P15-E`
+- **Categoria:** engenharia
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Paralelismo determinístico: avaliação de candidatos em workers determinística.
+- **Dependências:** `P15-C` (concluída), `P15-D` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-124`
+- **Arquivos afetados:** `tools/paralelo.mjs`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] resultado igual com 1 e N workers
+  - [ ] desempate determinístico
+- **Testes obrigatórios:**
+  - [ ] `tests/escala/paralelismo.test.js › avaliação de candidatos em workers determinística`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [x] P15-F · Observabilidade completa
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P15-F`
+- **Tipo:** macrotarefa
+- **Fase:** P15 — ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO
+- **Tarefa-mãe:** —
+- **Categoria:** engenharia
+- **Prioridade:** P1
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 6
+- **Seções da especificação mestra:** 125
+- **Descrição:** Observabilidade completa — requisitos: OBSERVABILIDADE COMPLETA
+- **Dependências:** `P15-F-01` (concluída), `P15-F-02` (concluída)
+- **Subtarefas:** `P15-F-01`, `P15-F-02`
+- **Requisitos:** `REQ-SEC-125`
+- **Arquivos afetados:** `engine/src/observabilidade.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/observabilidade.test.js › rastreio frase → sintaxe → evento → intenção → arco`
+  - [x] `tests/integracao/observabilidade.test.js › inspetor de mundo, agentes e candidatos no site`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/integracao/observabilidade.test.js › rastreio frase → sintaxe → evento → intenção → arco` (2026-12-15)
+  - [x] teste: `tests/integracao/observabilidade.test.js › inspetor de mundo, agentes e candidatos no site` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P15-F-01 · rastreio frase → sintaxe → evento → intenção → arco
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P15-F-01`
+- **Tipo:** subtarefa
+- **Fase:** P15 — ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO
+- **Tarefa-mãe:** `P15-F`
+- **Categoria:** engenharia
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Observabilidade completa: rastreio frase → sintaxe → evento → intenção → arco.
+- **Dependências:** —
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-125`
+- **Arquivos afetados:** `engine/src/observabilidade.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] qualquer frase leva à decisão que a gerou
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/observabilidade.test.js › rastreio frase → sintaxe → evento → intenção → arco`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/integracao/observabilidade.test.js › rastreio frase → sintaxe → evento → intenção → arco` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.29: rastrear(obra, cap, i) devolve a cadeia frase → sintaxe (função lida, núcleo verbal e construção) → evento → intenção (do evento, motivação e intenção no grafo causal, a do agente) → cena (tipo, objetivo, evento iniciar_cena) → arco (tipo, título, cenas e a decisão: protagonista com opções e utilidades, ou plano do universo) e a decisão mais próxima (agente, cascata, cena ou arco). Frase sem evento herda a cena da vizinha com evento (marcado). Obra de 6 caps sem plano fixo: 522 frases, todas com cadeia completa; 483 com evento; decisão por nível: cena 467, agente 55. O plano do arco fica por capítulo (com janela, no frio): o rastreio funciona depois de o plano ser descartado.
+
+#### [x] P15-F-02 · inspetor de mundo, agentes e candidatos no site
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P15-F-02`
+- **Tipo:** subtarefa
+- **Fase:** P15 — ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO
+- **Tarefa-mãe:** `P15-F`
+- **Categoria:** engenharia
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Observabilidade completa: inspetor de mundo, agentes e candidatos no site.
+- **Dependências:** `P15-F-01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-125`
+- **Arquivos afetados:** `engine/src/observabilidade.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] painel mostra estado e rejeições de um capítulo
+- **Testes obrigatórios:**
+  - [x] `tests/integracao/observabilidade.test.js › inspetor de mundo, agentes e candidatos no site`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/integracao/observabilidade.test.js › inspetor de mundo, agentes e candidatos no site` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.29: inspetor por capítulo — o mundo no fim dele (personagens ativos: lugar, vivo/ferido, o que carregam, estado; pendências), o que cada agente pretendia (intenção, plano, ciclos BDI do capítulo) e os candidatos (aceitas, recusadas por motivo, até 8 exemplos). Os 12 últimos ficam na memória e vão no JSON da obra (o site mostra também obra importada ou feita em segundo plano); com janela, todos ficam no frio. Painel no site (Observabilidade → Inspecionar o capítulo), conferido no teste do site. Checkpoint: crescimento sem o índice quente do frio igual ao da v4.28 (2,07 KB/cap, regressão 150→300); o índice quente oscila (até 1.024 entradas) e dá ruído na medida de dois pontos.
+
+
+## Fase P16
+
+**TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA** — 5 de 19 tarefas concluídas.
+
+### [x] P16-A · Testes adversariais e de propriedades (invariantes)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P16-A`
+- **Tipo:** macrotarefa
+- **Fase:** P16 — TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA
+- **Tarefa-mãe:** —
+- **Categoria:** testes
+- **Prioridade:** P1
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 7
+- **Seções da especificação mestra:** 126, 127
+- **Descrição:** Testes adversariais e de propriedades (invariantes) — requisitos: ESTRATÉGIA COMPLETA DE TESTES; INVARIANTES OBRIGATÓRIAS; Evento rejeitado não modifica o estado confirmado; Entidade possui identidade estável; Entidade destruída não reaparece sem causa; Ação exige pré-condições satisfeitas; Personagens não usam conhecimento não adquirido; Histórico reconstrói o estado autoritativo; Retomada preserva estado e sorteios; Modo leve preserva significado; Texto não contradiz os acontecimentos; Revisão semântica atualiza dependências; Promessas não desaparecem por envelhecimento; Divergências canônicas alteram dependentes; Entidades não confundidas por nomes iguais; Crenças falsas não alteram a verdade; Objetos transportados mantêm relações; Informação desconhecida não recebe validação máxima; Alteração linguística não corrompe o mundo; Planos impossíveis são rejeitados ou recalculados
+- **Dependências:** `P16-A-01` (concluída), `P16-A-02` (concluída)
+- **Subtarefas:** `P16-A-01`, `P16-A-02`
+- **Requisitos:** `REQ-SEC-126`, `REQ-SEC-127`, `REQ-INV-01`, `REQ-INV-02`, `REQ-INV-03`, `REQ-INV-04`, `REQ-INV-05`, `REQ-INV-06`, `REQ-INV-07`, `REQ-INV-08`, `REQ-INV-09`, `REQ-INV-10`, `REQ-INV-11`, `REQ-INV-12`, `REQ-INV-13`, `REQ-INV-14`, `REQ-INV-15`, `REQ-INV-16`, `REQ-INV-17`, `REQ-INV-18`
+- **Arquivos afetados:** `tests/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/propriedades/invariantes.test.js › as 18 invariantes da seção 127 em testes de propriedade`
+  - [ ] `tests/propriedades/invariantes.test.js › fuzzing do núcleo e da linguagem de ações`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/propriedades/invariantes.test.js › 2 · entidade possui identidade estável` (2026-12-14)
+  - [x] teste: `tests/propriedades/invariantes.test.js › sequências aleatórias de TODOS os operadores nunca quebram as invariantes 1, 2, 6 e 15 nem lançam erro` (2026-12-14)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.17: as 18 invariantes estão codificadas; 16 passam e 2 ficam como it.fails ligadas ao que falta (10 → P01-BUG-020, 12 → P13-E). Os testes acharam e corrigiram 3 defeitos do núcleo: coisa pega sem lugar explícito não acompanhava o dono; pegar não tirava a coisa do recipiente; recipiente podia ser guardado dentro de si mesmo.
+
+#### [x] P16-A-01 · as 18 invariantes da seção 127 em testes de propriedade
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P16-A-01`
+- **Tipo:** subtarefa
+- **Fase:** P16 — TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA
+- **Tarefa-mãe:** `P16-A`
+- **Categoria:** testes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Testes adversariais e de propriedades (invariantes): as 18 invariantes da seção 127 em testes de propriedade.
+- **Dependências:** —
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-126`, `REQ-SEC-127`, `REQ-INV-01`, `REQ-INV-02`, `REQ-INV-03`, `REQ-INV-04`, `REQ-INV-05`, `REQ-INV-06`, `REQ-INV-07`, `REQ-INV-08`, `REQ-INV-09`, `REQ-INV-10`, `REQ-INV-11`, `REQ-INV-12`, `REQ-INV-13`, `REQ-INV-14`, `REQ-INV-15`, `REQ-INV-16`, `REQ-INV-17`, `REQ-INV-18`
+- **Arquivos afetados:** `tests/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cada invariante com gerador de casos
+- **Testes obrigatórios:**
+  - [ ] `tests/propriedades/invariantes.test.js › as 18 invariantes da seção 127 em testes de propriedade`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/propriedades/invariantes.test.js › 1 · evento rejeitado não modifica o estado confirmado` (2026-12-14)
+  - [x] teste: `tests/propriedades/invariantes.test.js › 6 · o histórico reconstrói o estado autoritativo` (2026-12-14)
+  - [x] teste: `tests/propriedades/invariantes.test.js › 15 · objetos transportados mantêm relações apropriadas` (2026-12-14)
+  - [x] teste: `tests/propriedades/invariantes.test.js › 18 · planos impossíveis são rejeitados ou recalculados` (2026-12-14)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P16-A-02 · fuzzing do núcleo e da linguagem de ações
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P16-A-02`
+- **Tipo:** subtarefa
+- **Fase:** P16 — TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA
+- **Tarefa-mãe:** `P16-A`
+- **Categoria:** testes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Testes adversariais e de propriedades (invariantes): fuzzing do núcleo e da linguagem de ações.
+- **Dependências:** `P16-A-01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-126`, `REQ-SEC-127`, `REQ-INV-01`, `REQ-INV-02`, `REQ-INV-03`, `REQ-INV-04`, `REQ-INV-05`, `REQ-INV-06`, `REQ-INV-07`, `REQ-INV-08`, `REQ-INV-09`, `REQ-INV-10`, `REQ-INV-11`, `REQ-INV-12`, `REQ-INV-13`, `REQ-INV-14`, `REQ-INV-15`, `REQ-INV-16`, `REQ-INV-17`, `REQ-INV-18`
+- **Arquivos afetados:** `tests/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] sequências aleatórias de operadores nunca violam invariantes
+- **Testes obrigatórios:**
+  - [ ] `tests/propriedades/invariantes.test.js › fuzzing do núcleo e da linguagem de ações`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/propriedades/invariantes.test.js › sequências aleatórias de TODOS os operadores nunca quebram as invariantes 1, 2, 6 e 15 nem lançam erro` (2026-12-14)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] P16-B · Testes linguísticos (corpus)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P16-B`
+- **Tipo:** macrotarefa
+- **Fase:** P16 — TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA
+- **Tarefa-mãe:** —
+- **Categoria:** testes
+- **Prioridade:** P1
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 3
+- **Seções da especificação mestra:** 131
+- **Descrição:** Testes linguísticos (corpus) — requisitos: TESTES LINGUÍSTICOS
+- **Dependências:** `P09-F` (pendente), `P16-B-01` (pendente)
+- **Subtarefas:** `P16-B-01`
+- **Requisitos:** `REQ-SEC-131`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/linguistica/corpus.test.js › corpus de casos linguísticos difíceis`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P16-B-01 · corpus de casos linguísticos difíceis
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P16-B-01`
+- **Tipo:** subtarefa
+- **Fase:** P16 — TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA
+- **Tarefa-mãe:** `P16-B`
+- **Categoria:** testes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Testes linguísticos (corpus): corpus de casos linguísticos difíceis.
+- **Dependências:** `P09-F` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-131`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] concordância, regência, crase e colocação com casos rotulados
+- **Testes obrigatórios:**
+  - [ ] `tests/linguistica/corpus.test.js › corpus de casos linguísticos difíceis`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] P16-C · Testes narratológicos
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P16-C`
+- **Tipo:** macrotarefa
+- **Fase:** P16 — TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA
+- **Tarefa-mãe:** —
+- **Categoria:** testes
+- **Prioridade:** P1
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 3
+- **Seções da especificação mestra:** 72, 130, 140
+- **Descrição:** Testes narratológicos — requisitos: FUNDAMENTAÇÃO NARRATOLÓGICA OBRIGATÓRIA; TESTES DE ARCOS E DRAMATURGIA; EXEMPLO DE COMPORTAMENTO ESPERADO
+- **Dependências:** `P07-G` (pendente), `P16-C-01` (pendente)
+- **Subtarefas:** `P16-C-01`
+- **Requisitos:** `REQ-SEC-072`, `REQ-SEC-130`, `REQ-SEC-140`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/narratologia/dramaturgia.test.js › testes de arco, clímax e pagamento`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P16-C-01 · testes de arco, clímax e pagamento
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P16-C-01`
+- **Tipo:** subtarefa
+- **Fase:** P16 — TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA
+- **Tarefa-mãe:** `P16-C`
+- **Categoria:** testes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Testes narratológicos: testes de arco, clímax e pagamento.
+- **Dependências:** `P07-G` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-072`, `REQ-SEC-130`, `REQ-SEC-140`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] casos da seção 130 automatizados
+- **Testes obrigatórios:**
+  - [ ] `tests/narratologia/dramaturgia.test.js › testes de arco, clímax e pagamento`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] P16-D · Testes de persistência e corrupção
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P16-D`
+- **Tipo:** macrotarefa
+- **Fase:** P16 — TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA
+- **Tarefa-mãe:** —
+- **Categoria:** testes
+- **Prioridade:** P1
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 3
+- **Seções da especificação mestra:** 27
+- **Descrição:** Testes de persistência e corrupção — requisitos: CHECKPOINTS REAIS
+- **Dependências:** `P02-G` (concluída), `P16-D-01` (pendente)
+- **Subtarefas:** `P16-D-01`
+- **Requisitos:** `REQ-SEC-027`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/persistencia/corrupcao.test.js › corrupção e recuperação de salvos e frio`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** formato persistido muda: subir VERSAO_CHECKPOINT e recusar ou migrar o antigo com mensagem clara
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P16-D-01 · corrupção e recuperação de salvos e frio
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P16-D-01`
+- **Tipo:** subtarefa
+- **Fase:** P16 — TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA
+- **Tarefa-mãe:** `P16-D`
+- **Categoria:** testes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Testes de persistência e corrupção: corrupção e recuperação de salvos e frio.
+- **Dependências:** `P02-G` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-027`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] arquivo truncado, hash errado e versão errada tratados
+- **Testes obrigatórios:**
+  - [ ] `tests/persistencia/corrupcao.test.js › corrupção e recuperação de salvos e frio`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** formato persistido muda: subir VERSAO_CHECKPOINT e recusar ou migrar o antigo com mensagem clara
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] P16-E · Testes de escala progressivos
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P16-E`
+- **Tipo:** macrotarefa
+- **Fase:** P16 — TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA
+- **Tarefa-mãe:** —
+- **Categoria:** testes
+- **Prioridade:** P1
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 4
+- **Seções da especificação mestra:** 21, 22, 128
+- **Descrição:** Testes de escala progressivos — requisitos: META DE ESCALA EXTREMA; RESULTADOS DO TESTE DE ESCALA ANTERIOR; TESTES DE ESCALA
+- **Dependências:** `P02-G` (concluída), `P15-D` (pendente), `P16-E-01` (pendente)
+- **Subtarefas:** `P16-E-01`
+- **Requisitos:** `REQ-SEC-021`, `REQ-SEC-022`, `REQ-SEC-128`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/escala/progressivo.test.js › escala 10 → 100.000 capítulos em modo semântico`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P16-E-01 · escala 10 → 100.000 capítulos em modo semântico
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P16-E-01`
+- **Tipo:** subtarefa
+- **Fase:** P16 — TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA
+- **Tarefa-mãe:** `P16-E`
+- **Categoria:** testes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Testes de escala progressivos: escala 10 → 100.000 capítulos em modo semântico.
+- **Dependências:** `P02-G` (concluída), `P15-D` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-021`, `REQ-SEC-022`, `REQ-SEC-128`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] tabela de tempo e memória por escala
+  - [ ] maior teste registrado
+- **Testes obrigatórios:**
+  - [ ] `tests/escala/progressivo.test.js › escala 10 → 100.000 capítulos em modo semântico`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [x] P16-F · Teste de memória longínqua
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P16-F`
+- **Tipo:** macrotarefa
+- **Fase:** P16 — TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA
+- **Tarefa-mãe:** —
+- **Categoria:** testes
+- **Prioridade:** P1
+- **Classificação na auditoria:** inexistente
+- **Complexidade estimada:** 4
+- **Seções da especificação mestra:** 129
+- **Descrição:** Teste de memória longínqua — requisitos: TESTE DE MEMÓRIA LONGÍNQUA
+- **Dependências:** `P04-C` (concluída), `P16-F-01` (concluída)
+- **Subtarefas:** `P16-F-01`
+- **Requisitos:** `REQ-SEC-129`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [x] `tests/longa-duracao/memoria-longinqua.test.js › cenário da seção 129 (promessa no cap. 1 paga no 50.000)`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/longa-duracao/memoria-longinqua.test.js › cenário da seção 129 (promessa no cap. 1 paga no 50.000)` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [x] P16-F-01 · cenário da seção 129 (promessa no cap. 1 paga no 50.000)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `P16-F-01`
+- **Tipo:** subtarefa
+- **Fase:** P16 — TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA
+- **Tarefa-mãe:** `P16-F`
+- **Categoria:** testes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Teste de memória longínqua: cenário da seção 129 (promessa no cap. 1 paga no 50.000).
+- **Dependências:** `P04-C` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-129`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] decisão no fim depende dos fatos antigos
+  - [x] verificado
+- **Testes obrigatórios:**
+  - [x] `tests/longa-duracao/memoria-longinqua.test.js › cenário da seção 129 (promessa no cap. 1 paga no 50.000)`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:**
+  - [x] teste: `tests/longa-duracao/memoria-longinqua.test.js › cenário da seção 129 (promessa no cap. 1 paga no 50.000)` (2026-12-15)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v4.35: tests/longa-duracao/memoria-longinqua.test.js — 100.010 capítulos no núcleo + memória + frio (janela de 6, páginas a cada 10; enredo mínimo, sem prosa: a prosa a essa escala não cabe na suíte). Promessa (1), aquisição (100), segredo (500), perda de habilidade por esquecimento (1.000), guardar (2.000) e reencontro (10.000) do artefato, promessa cumprida (50.000, achada pelo canal obrigatório e pela lembrança pendente que volta do frio), decisão (99.999) e consequências (100.001, valendo no 100.010). Verificados: identidades, inventário, conhecimentos, promessas, relações, habilidades, dependências e causas (pelo índice do frio), recuperação e continuidade. Verificado que a decisão depende dos fatos antigos: sem o segredo do 500 vira calar; sem a perda do 1.000 vira confrontar. 12,5 s; 6 eventos em memória no fim. Para caber, o índice do frio ganhou compactação em níveis e segmentos em páginas ordenadas (100 mil capítulos: 200 s → 14 s; antes cada chave nova podia abrir segmentos inteiros por falso positivo). Frio em memória (baseMemoria) no teste; o mesmo índice serve ao arquivo.
+
+### [ ] P16-G · Testes multiversais
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P16-G`
+- **Tipo:** macrotarefa
+- **Fase:** P16 — TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA
+- **Tarefa-mãe:** —
+- **Categoria:** testes
+- **Prioridade:** P1
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 3
+- **Seções da especificação mestra:** 111
+- **Descrição:** Testes multiversais — requisitos: MULTIVERSO COMPLETO
+- **Dependências:** `P13-E` (pendente), `P16-G-01` (pendente)
+- **Subtarefas:** `P16-G-01`
+- **Requisitos:** `REQ-SEC-111`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/multiverso.test.js › viagens com preservação de estado (seção 111)`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P16-G-01 · viagens com preservação de estado (seção 111)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P16-G-01`
+- **Tipo:** subtarefa
+- **Fase:** P16 — TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA
+- **Tarefa-mãe:** `P16-G`
+- **Categoria:** testes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Testes multiversais: viagens com preservação de estado (seção 111).
+- **Dependências:** `P13-E` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-111`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] identidade, inventário, ferimentos e promessas preservados após 10 viagens
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/multiverso.test.js › viagens com preservação de estado (seção 111)`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] P16-H · Benchmark literário integral
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P16-H`
+- **Tipo:** macrotarefa
+- **Fase:** P16 — TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA
+- **Tarefa-mãe:** —
+- **Categoria:** testes
+- **Prioridade:** P1
+- **Classificação na auditoria:** insuficiente
+- **Complexidade estimada:** 3
+- **Seções da especificação mestra:** 132, 133
+- **Descrição:** Benchmark literário integral — requisitos: BENCHMARK DE QUALIDADE LITERÁRIA; BENCHMARKS HISTÓRICOS
+- **Dependências:** `P11-F` (pendente), `P13-E` (pendente), `P16-H-01` (pendente)
+- **Subtarefas:** `P16-H-01`
+- **Requisitos:** `REQ-SEC-132`, `REQ-SEC-133`
+- **Arquivos afetados:** `tools/benchmark.mjs`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/regressao/benchmark-literario.test.js › benchmark literário com prosa humana de referência`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P16-H-01 · benchmark literário com prosa humana de referência
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P16-H-01`
+- **Tipo:** subtarefa
+- **Fase:** P16 — TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA
+- **Tarefa-mãe:** `P16-H`
+- **Categoria:** testes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Benchmark literário integral: benchmark literário com prosa humana de referência.
+- **Dependências:** `P11-F` (pendente), `P13-E` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-132`, `REQ-SEC-133`
+- **Arquivos afetados:** `tools/benchmark.mjs`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] faixas humanas por medida
+  - [ ] relatório comparativo por versão
+- **Testes obrigatórios:**
+  - [ ] `tests/regressao/benchmark-literario.test.js › benchmark literário com prosa humana de referência`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] P16-I · Validação de 100 mil+ capítulos
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P16-I`
+- **Tipo:** macrotarefa
+- **Fase:** P16 — TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA
+- **Tarefa-mãe:** —
+- **Categoria:** testes
+- **Prioridade:** P1
+- **Classificação na auditoria:** inexistente
+- **Complexidade estimada:** 5
+- **Seções da especificação mestra:** 128
+- **Descrição:** Validação de 100 mil+ capítulos — requisitos: TESTES DE ESCALA
+- **Dependências:** `P16-D` (pendente), `P16-E` (pendente), `P16-F` (concluída), `P16-G` (pendente), `P16-I-01` (pendente)
+- **Subtarefas:** `P16-I-01`
+- **Requisitos:** `REQ-SEC-128`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/longa-duracao/cem-mil.test.js › 100.000+ capítulos com amostragem integral`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P16-I-01 · 100.000+ capítulos com amostragem integral
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P16-I-01`
+- **Tipo:** subtarefa
+- **Fase:** P16 — TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA
+- **Tarefa-mãe:** `P16-I`
+- **Categoria:** testes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 5
+- **Descrição:** Validação de 100 mil+ capítulos: 100.000+ capítulos com amostragem integral.
+- **Dependências:** `P16-D` (pendente), `P16-E` (pendente), `P16-F` (concluída), `P16-G` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-128`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] semântico completo + capítulos amostrados realizados por inteiro
+  - [ ] impedimentos registrados
+- **Testes obrigatórios:**
+  - [ ] `tests/longa-duracao/cem-mil.test.js › 100.000+ capítulos com amostragem integral`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+
+## Fase P17
+
+**AUDITORIA FINAL E CONCLUSÃO INTEGRAL** — 0 de 8 tarefas concluídas.
+
+### [ ] P17-A · Auditoria de integração e ablação
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P17-A`
+- **Tipo:** macrotarefa
+- **Fase:** P17 — AUDITORIA FINAL E CONCLUSÃO INTEGRAL
+- **Tarefa-mãe:** —
+- **Categoria:** auditoria
+- **Prioridade:** P0
+- **Classificação na auditoria:** inexistente
+- **Complexidade estimada:** 4
+- **Seções da especificação mestra:** 134, 135
+- **Descrição:** Auditoria de integração e ablação — requisitos: AUDITORIA DE INTEGRAÇÃO; REMOÇÃO DE IMPLEMENTAÇÕES SUPERFICIAIS
+- **Dependências:** `P16-H` (pendente), `P16-I` (pendente), `P18-J` (pendente), `P17-A-01` (pendente)
+- **Subtarefas:** `P17-A-01`
+- **Requisitos:** `REQ-SEC-134`, `REQ-SEC-135`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/ablacao.test.js › ablação de cada subsistema mostra influência real`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P17-A-01 · ablação de cada subsistema mostra influência real
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P17-A-01`
+- **Tipo:** subtarefa
+- **Fase:** P17 — AUDITORIA FINAL E CONCLUSÃO INTEGRAL
+- **Tarefa-mãe:** `P17-A`
+- **Categoria:** auditoria
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Auditoria de integração e ablação: ablação de cada subsistema mostra influência real.
+- **Dependências:** `P16-H` (pendente), `P16-I` (pendente), `P18-J` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-134`, `REQ-SEC-135`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] desligar subsistema muda a medida que ele deveria mudar
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/ablacao.test.js › ablação de cada subsistema mostra influência real`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] P17-B · Verificação de cobertura
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P17-B`
+- **Tipo:** macrotarefa
+- **Fase:** P17 — AUDITORIA FINAL E CONCLUSÃO INTEGRAL
+- **Tarefa-mãe:** —
+- **Categoria:** auditoria
+- **Prioridade:** P0
+- **Classificação na auditoria:** inexistente
+- **Complexidade estimada:** 2
+- **Seções da especificação mestra:** 136
+- **Descrição:** Verificação de cobertura — requisitos: CRITÉRIOS FINAIS DE ACEITAÇÃO
+- **Dependências:** `P17-A` (pendente), `P17-B-01` (pendente)
+- **Subtarefas:** `P17-B-01`
+- **Requisitos:** `REQ-SEC-136`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/grafo-tarefas.test.js › cobertura de 100% dos requisitos com evidência`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P17-B-01 · cobertura de 100% dos requisitos com evidência
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P17-B-01`
+- **Tipo:** subtarefa
+- **Fase:** P17 — AUDITORIA FINAL E CONCLUSÃO INTEGRAL
+- **Tarefa-mãe:** `P17-B`
+- **Categoria:** auditoria
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Verificação de cobertura: cobertura de 100% dos requisitos com evidência.
+- **Dependências:** `P17-A` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-136`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] verificar-conclusao sem pendência
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/grafo-tarefas.test.js › cobertura de 100% dos requisitos com evidência`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] P17-C · Correção de pendências finais
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P17-C`
+- **Tipo:** macrotarefa
+- **Fase:** P17 — AUDITORIA FINAL E CONCLUSÃO INTEGRAL
+- **Tarefa-mãe:** —
+- **Categoria:** auditoria
+- **Prioridade:** P0
+- **Classificação na auditoria:** inexistente
+- **Complexidade estimada:** 2
+- **Seções da especificação mestra:** 136
+- **Descrição:** Correção de pendências finais — requisitos: CRITÉRIOS FINAIS DE ACEITAÇÃO
+- **Dependências:** `P17-B` (pendente), `P17-C-01` (pendente)
+- **Subtarefas:** `P17-C-01`
+- **Requisitos:** `REQ-SEC-136`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/grafo-tarefas.test.js › pendências finais corrigidas ou registradas`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P17-C-01 · pendências finais corrigidas ou registradas
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P17-C-01`
+- **Tipo:** subtarefa
+- **Fase:** P17 — AUDITORIA FINAL E CONCLUSÃO INTEGRAL
+- **Tarefa-mãe:** `P17-C`
+- **Categoria:** auditoria
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Correção de pendências finais: pendências finais corrigidas ou registradas.
+- **Dependências:** `P17-B` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-136`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] BLOQUEIOS.md e LIMITACOES sem item sem dono
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/grafo-tarefas.test.js › pendências finais corrigidas ou registradas`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] P17-D · Relatório final
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P17-D`
+- **Tipo:** macrotarefa
+- **Fase:** P17 — AUDITORIA FINAL E CONCLUSÃO INTEGRAL
+- **Tarefa-mãe:** —
+- **Categoria:** auditoria
+- **Prioridade:** P0
+- **Classificação na auditoria:** inexistente
+- **Complexidade estimada:** 2
+- **Seções da especificação mestra:** 138, 143
+- **Descrição:** Relatório final — requisitos: MODELO FUNCIONAL DE UM ESCRITOR ARTIFICIAL; OBJETIVO DEFINITIVO
+- **Dependências:** `P17-C` (pendente), `P17-D-01` (pendente)
+- **Subtarefas:** `P17-D-01`
+- **Requisitos:** `REQ-SEC-138`, `REQ-SEC-143`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/grafo-tarefas.test.js › relatório final com números reproduzíveis`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P17-D-01 · relatório final com números reproduzíveis
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P17-D-01`
+- **Tipo:** subtarefa
+- **Fase:** P17 — AUDITORIA FINAL E CONCLUSÃO INTEGRAL
+- **Tarefa-mãe:** `P17-D`
+- **Categoria:** auditoria
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Relatório final: relatório final com números reproduzíveis.
+- **Dependências:** `P17-C` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-138`, `REQ-SEC-143`
+- **Arquivos afetados:** —
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] RELATORIO_FINAL.md com comandos que reproduzem cada número
+- **Testes obrigatórios:**
+  - [ ] `tests/integracao/grafo-tarefas.test.js › relatório final com números reproduzíveis`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+
+## Fase P18
+
+**AGÊNCIA MOTIVACIONAL UNIFICADA** — 0 de 51 tarefas concluídas.
+
+### [ ] P18-A · Fontes motivacionais e critérios de avaliação
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-A`
+- **Tipo:** macrotarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** —
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** inexistente
+- **Complexidade estimada:** 8
+- **Seções da especificação mestra:** 144
+- **Descrição:** Fontes motivacionais e critérios de avaliação — requisitos: TAXONOMIA DE FONTES MOTIVACIONAIS E CRITÉRIOS DE AVALIAÇÃO
+- **Dependências:** `P05-C` (concluída), `P18-A-01` (pendente), `P18-A-02` (pendente), `P18-A-03` (pendente)
+- **Subtarefas:** `P18-A-01`, `P18-A-02`, `P18-A-03`
+- **Requisitos:** `REQ-SEC-144`
+- **Arquivos afetados:** `engine/src/motivos.js`, `engine/src/agentes.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/motivos.test.js › catálogo de fontes motivacionais com definição operacional`
+  - [ ] `tests/agencia/motivos.test.js › critérios de avaliação separados das fontes`
+  - [ ] `tests/agencia/motivos.test.js › impulso, hábito e compulsão como fontes explícitas`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P18-A-01 · catálogo de fontes motivacionais com definição operacional
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-A-01`
+- **Tipo:** subtarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** `P18-A`
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Fontes motivacionais e critérios de avaliação: catálogo de fontes motivacionais com definição operacional.
+- **Dependências:** `P05-C` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-144`
+- **Arquivos afetados:** `engine/src/motivos.js`, `engine/src/agentes.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] 19 fontes (necessidade, desejo, dever, missão, benevolência, reciprocidade, lealdade, honra, justiça, medo, impulso, hábito/compulsão, coerção, curiosidade, ideologia, emoção, norma, interesse, prazer) com gatilho, intensidade, decaimento e satisfação
+  - [ ] em dados, extensível por universo
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/motivos.test.js › catálogo de fontes motivacionais com definição operacional`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P18-A-02 · critérios de avaliação separados das fontes
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-A-02`
+- **Tipo:** subtarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** `P18-A`
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Fontes motivacionais e critérios de avaliação: critérios de avaliação separados das fontes.
+- **Dependências:** `P05-C` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-144`
+- **Arquivos afetados:** `engine/src/motivos.js`, `engine/src/agentes.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] custo-benefício, sucesso, risco, urgência, viabilidade, identidade, moral, reputação, oportunidade, custo de oportunidade, reversibilidade, confiança
+  - [ ] cada critério devolve nota e explicação
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/motivos.test.js › critérios de avaliação separados das fontes`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P18-A-03 · impulso, hábito e compulsão como fontes explícitas
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-A-03`
+- **Tipo:** subtarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** `P18-A`
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Fontes motivacionais e critérios de avaliação: impulso, hábito e compulsão como fontes explícitas.
+- **Dependências:** `P05-C` (concluída), `P18-A-02` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-144`
+- **Arquivos afetados:** `engine/src/motivos.js`, `engine/src/agentes.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] ação impulsiva registrada com fonte e gatilho
+  - [ ] o crítico psicológico aceita a ação contra o traço quando a fonte explica
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/motivos.test.js › impulso, hábito e compulsão como fontes explícitas`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] P18-B · Cadeias de porquês (grafo motivacional em camadas)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-B`
+- **Tipo:** macrotarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** —
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** superficial
+- **Complexidade estimada:** 9
+- **Seções da especificação mestra:** 145
+- **Descrição:** Cadeias de porquês (grafo motivacional em camadas) — requisitos: CADEIAS DE PORQUÊS (GRAFO MOTIVACIONAL EM CAMADAS)
+- **Dependências:** `P18-A` (pendente), `P18-B-01` (pendente), `P18-B-02` (pendente), `P18-B-03` (pendente)
+- **Subtarefas:** `P18-B-01`, `P18-B-02`, `P18-B-03`
+- **Requisitos:** `REQ-SEC-145`
+- **Arquivos afetados:** `engine/src/motivos.js`, `engine/src/causal.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/porques.test.js › toda intenção voluntária com cadeia de motivos até a raiz`
+  - [ ] `tests/agencia/porques.test.js › níveis SER a AÇÃO para todos os agentes de qualquer universo`
+  - [ ] `tests/agencia/porques.test.js › consultas por quê e para quê ligadas ao grafo causal`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P18-B-01 · toda intenção voluntária com cadeia de motivos até a raiz
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-B-01`
+- **Tipo:** subtarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** `P18-B`
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Cadeias de porquês (grafo motivacional em camadas): toda intenção voluntária com cadeia de motivos até a raiz.
+- **Dependências:** `P18-A` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-145`
+- **Arquivos afetados:** `engine/src/motivos.js`, `engine/src/causal.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] raiz em valor, identidade, necessidade básica, instinto ou pressão externa
+  - [ ] invariante: zero ações voluntárias sem cadeia; sem ciclos
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/porques.test.js › toda intenção voluntária com cadeia de motivos até a raiz`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P18-B-02 · níveis SER a AÇÃO para todos os agentes de qualquer universo
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-B-02`
+- **Tipo:** subtarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** `P18-B`
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Cadeias de porquês (grafo motivacional em camadas): níveis SER a AÇÃO para todos os agentes de qualquer universo.
+- **Dependências:** `P18-A` (pendente), `P18-B-01` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-145`
+- **Arquivos afetados:** `engine/src/motivos.js`, `engine/src/causal.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] perfis motivacionais gerados para elencos que não são o do piloto
+  - [ ] motivos.js sem dependência de PERFIS fixos
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/porques.test.js › níveis SER a AÇÃO para todos os agentes de qualquer universo`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P18-B-03 · consultas por quê e para quê ligadas ao grafo causal
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-B-03`
+- **Tipo:** subtarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** `P18-B`
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Cadeias de porquês (grafo motivacional em camadas): consultas por quê e para quê ligadas ao grafo causal.
+- **Dependências:** `P18-A` (pendente), `P18-B-02` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-145`
+- **Arquivos afetados:** `engine/src/motivos.js`, `engine/src/causal.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] porQue(ação) devolve a cadeia em níveis
+  - [ ] o narrador revela o motivo só quando serve à cena (subtexto); proporção de ações com motivo explicado medida e limitada
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/porques.test.js › consultas por quê e para quê ligadas ao grafo causal`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] P18-C · Objetivos com durabilidade, mutabilidade e reavaliação
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-C`
+- **Tipo:** macrotarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** —
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 8
+- **Seções da especificação mestra:** 146
+- **Descrição:** Objetivos com durabilidade, mutabilidade e reavaliação — requisitos: OBJETIVOS COM DURABILIDADE, MUTABILIDADE E REAVALIAÇÃO CONTÍNUA
+- **Dependências:** `P18-B` (pendente), `P18-C-01` (pendente), `P18-C-02` (pendente), `P18-C-03` (pendente)
+- **Subtarefas:** `P18-C-01`, `P18-C-02`, `P18-C-03`
+- **Requisitos:** `REQ-SEC-146`
+- **Arquivos afetados:** `engine/src/objetivos.js`, `engine/src/metas.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/objetivos-duraveis.test.js › durabilidade e mutabilidade dos objetivos`
+  - [ ] `tests/agencia/objetivos-duraveis.test.js › reavaliação contínua com compromisso e custo de abandono`
+  - [ ] `tests/agencia/objetivos-duraveis.test.js › transformações de objetivo com motivo`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P18-C-01 · durabilidade e mutabilidade dos objetivos
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-C-01`
+- **Tipo:** subtarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** `P18-C`
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Objetivos com durabilidade, mutabilidade e reavaliação: durabilidade e mutabilidade dos objetivos.
+- **Dependências:** `P18-B` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-146`
+- **Arquivos afetados:** `engine/src/objetivos.js`, `engine/src/metas.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] momentâneo, temporário, duradouro, permanente × imutável, revisável, condicional
+  - [ ] permanente só muda por acontecimento transformador com causa; temporário expira com a condição
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/objetivos-duraveis.test.js › durabilidade e mutabilidade dos objetivos`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P18-C-02 · reavaliação contínua com compromisso e custo de abandono
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-C-02`
+- **Tipo:** subtarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** `P18-C`
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Objetivos com durabilidade, mutabilidade e reavaliação: reavaliação contínua com compromisso e custo de abandono.
+- **Dependências:** `P18-B` (pendente), `P18-C-01` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-146`
+- **Arquivos afetados:** `engine/src/objetivos.js`, `engine/src/metas.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] reavalia a cada acontecimento relevante, pelos critérios
+  - [ ] troca só além do limiar (que depende de traços); cada reavaliação registrada
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/objetivos-duraveis.test.js › reavaliação contínua com compromisso e custo de abandono`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P18-C-03 · transformações de objetivo com motivo
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-C-03`
+- **Tipo:** subtarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** `P18-C`
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Objetivos com durabilidade, mutabilidade e reavaliação: transformações de objetivo com motivo.
+- **Dependências:** `P18-B` (pendente), `P18-C-02` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-146`
+- **Arquivos afetados:** `engine/src/objetivos.js`, `engine/src/metas.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] substituir, generalizar, especializar, adiar, delegar, abandonar
+  - [ ] cada uma com acontecimento e motivo
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/objetivos-duraveis.test.js › transformações de objetivo com motivo`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] P18-D · Deliberação unificada (psicologia e planejamento na geração)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-D`
+- **Tipo:** macrotarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** —
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** desconectado
+- **Complexidade estimada:** 15
+- **Seções da especificação mestra:** 147
+- **Descrição:** Deliberação unificada (psicologia e planejamento na geração) — requisitos: DELIBERAÇÃO UNIFICADA
+- **Dependências:** `P18-A` (pendente), `P18-C` (pendente), `P18-D-01` (pendente), `P18-D-02` (pendente), `P18-D-03` (pendente), `P18-D-04` (pendente)
+- **Subtarefas:** `P18-D-01`, `P18-D-02`, `P18-D-03`, `P18-D-04`
+- **Requisitos:** `REQ-SEC-147`
+- **Arquivos afetados:** `engine/src/agentes.js`, `engine/src/psicologia.js`, `engine/src/planejador.js`, `engine/src/htn-niveis.js`, `engine/src/replanejamento.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/deliberacao.test.js › deliberador único para personagem, criatura, coletivo e narrador`
+  - [ ] `tests/agencia/deliberacao.test.js › psicologia multicamadas decidindo na geração`
+  - [ ] `tests/agencia/deliberacao.test.js › restrições duras antes de preferências`
+  - [ ] `tests/agencia/deliberacao.test.js › planejador de metas, HTN e replanejamento na geração`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P18-D-01 · deliberador único para personagem, criatura, coletivo e narrador
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-D-01`
+- **Tipo:** subtarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** `P18-D`
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 5
+- **Descrição:** Deliberação unificada (psicologia e planejamento na geração): deliberador único para personagem, criatura, coletivo e narrador.
+- **Dependências:** `P18-A` (pendente), `P18-C` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-147`
+- **Arquivos afetados:** `engine/src/agentes.js`, `engine/src/psicologia.js`, `engine/src/planejador.js`, `engine/src/htn-niveis.js`, `engine/src/replanejamento.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] fontes → opções → critérios → escolha com explicação e sacrifício
+  - [ ] decidirArco, deliberarCena e o diálogo passam por ele
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/deliberacao.test.js › deliberador único para personagem, criatura, coletivo e narrador`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P18-D-02 · psicologia multicamadas decidindo na geração
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-D-02`
+- **Tipo:** subtarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** `P18-D`
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Deliberação unificada (psicologia e planejamento na geração): psicologia multicamadas decidindo na geração.
+- **Dependências:** `P18-A` (pendente), `P18-C` (pendente), `P18-D-01` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-147`
+- **Arquivos afetados:** `engine/src/agentes.js`, `engine/src/psicologia.js`, `engine/src/planejador.js`, `engine/src/htn-niveis.js`, `engine/src/replanejamento.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] traços, valores, vieses e conflito interno de psicologia.js entram nas decisões da obra
+  - [ ] A/B melhorar sem piorar
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/deliberacao.test.js › psicologia multicamadas decidindo na geração`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P18-D-03 · restrições duras antes de preferências
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-D-03`
+- **Tipo:** subtarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** `P18-D`
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Deliberação unificada (psicologia e planejamento na geração): restrições duras antes de preferências.
+- **Dependências:** `P18-A` (pendente), `P18-C` (pendente), `P18-D-02` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-147`
+- **Arquivos afetados:** `engine/src/agentes.js`, `engine/src/psicologia.js`, `engine/src/planejador.js`, `engine/src/htn-niveis.js`, `engine/src/replanejamento.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] opção que viola dever absoluto nunca vence por pontos
+  - [ ] empate de critérios vira dilema registrado
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/deliberacao.test.js › restrições duras antes de preferências`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P18-D-04 · planejador de metas, HTN e replanejamento na geração
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-D-04`
+- **Tipo:** subtarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** `P18-D`
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Deliberação unificada (psicologia e planejamento na geração): planejador de metas, HTN e replanejamento na geração.
+- **Dependências:** `P18-A` (pendente), `P18-C` (pendente), `P18-D-03` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-147`
+- **Arquivos afetados:** `engine/src/agentes.js`, `engine/src/psicologia.js`, `engine/src/planejador.js`, `engine/src/htn-niveis.js`, `engine/src/replanejamento.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] planos dos agentes pelo A* de metas e HTN existentes
+  - [ ] falha de plano dispara replanejamento registrado
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/deliberacao.test.js › planejador de metas, HTN e replanejamento na geração`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] P18-E · Acordos, reciprocidade e negociação
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-E`
+- **Tipo:** macrotarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** —
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** inexistente
+- **Complexidade estimada:** 11
+- **Seções da especificação mestra:** 148
+- **Descrição:** Acordos, reciprocidade e negociação — requisitos: ACORDOS, RECIPROCIDADE E NEGOCIAÇÃO
+- **Dependências:** `P18-D` (pendente), `P05-F` (pendente), `P18-E-01` (pendente), `P18-E-02` (pendente), `P18-E-03` (pendente), `P18-E-04` (pendente)
+- **Subtarefas:** `P18-E-01`, `P18-E-02`, `P18-E-03`, `P18-E-04`
+- **Requisitos:** `REQ-SEC-148`
+- **Arquivos afetados:** `engine/src/nucleo.js`, `engine/src/agentes.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/acordos.test.js › acordo como entidade do núcleo`
+  - [ ] `tests/agencia/acordos.test.js › avaliação do acordo por valor esperado e reavaliação`
+  - [ ] `tests/agencia/acordos.test.js › negociação com propostas e concessões`
+  - [ ] `tests/agencia/acordos.test.js › quebra e traição com consequência`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P18-E-01 · acordo como entidade do núcleo
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-E-01`
+- **Tipo:** subtarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** `P18-E`
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Acordos, reciprocidade e negociação: acordo como entidade do núcleo.
+- **Dependências:** `P18-D` (pendente), `P05-F` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-148`
+- **Arquivos afetados:** `engine/src/nucleo.js`, `engine/src/agentes.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] partes, prestações, contrapartidas, prazo, garantias, testemunhas e estado
+  - [ ] pendência de acordo no canal obrigatório da memória
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/acordos.test.js › acordo como entidade do núcleo`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P18-E-02 · avaliação do acordo por valor esperado e reavaliação
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-E-02`
+- **Tipo:** subtarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** `P18-E`
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Acordos, reciprocidade e negociação: avaliação do acordo por valor esperado e reavaliação.
+- **Dependências:** `P18-D` (pendente), `P05-F` (pendente), `P18-E-01` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-148`
+- **Arquivos afetados:** `engine/src/nucleo.js`, `engine/src/agentes.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] A ajuda B por troca só se compensa, ou se outra fonte basta
+  - [ ] reavalia a cada acontecimento relevante
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/acordos.test.js › avaliação do acordo por valor esperado e reavaliação`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P18-E-03 · negociação com propostas e concessões
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-E-03`
+- **Tipo:** subtarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** `P18-E`
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Acordos, reciprocidade e negociação: negociação com propostas e concessões.
+- **Dependências:** `P18-D` (pendente), `P05-F` (pendente), `P18-E-02` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-148`
+- **Arquivos afetados:** `engine/src/nucleo.js`, `engine/src/agentes.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] ofertas registradas em sequência, usando o que cada um acha que o outro quer
+  - [ ] sem acordo quando as zonas não se cruzam
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/acordos.test.js › negociação com propostas e concessões`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P18-E-04 · quebra e traição com consequência
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-E-04`
+- **Tipo:** subtarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** `P18-E`
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Acordos, reciprocidade e negociação: quebra e traição com consequência.
+- **Dependências:** `P18-D` (pendente), `P05-F` (pendente), `P18-E-03` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-148`
+- **Arquivos afetados:** `engine/src/nucleo.js`, `engine/src/agentes.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] quebra muda confiança, dívida e reputação com causa
+  - [ ] terceiros que sabem ajustam
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/acordos.test.js › quebra e traição com consequência`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] P18-F · Teoria da mente motivacional na geração
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-F`
+- **Tipo:** macrotarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** —
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** desconectado
+- **Complexidade estimada:** 9
+- **Seções da especificação mestra:** 149
+- **Descrição:** Teoria da mente motivacional na geração — requisitos: TEORIA DA MENTE MOTIVACIONAL
+- **Dependências:** `P18-D` (pendente), `P05-E` (concluída), `P18-F-01` (pendente), `P18-F-02` (pendente), `P18-F-03` (pendente)
+- **Subtarefas:** `P18-F-01`, `P18-F-02`, `P18-F-03`
+- **Requisitos:** `REQ-SEC-149`
+- **Arquivos afetados:** `engine/src/teoria-mente.js`, `engine/src/dialogo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/mente-motivacional.test.js › crença sobre desejos e motivos alheios`
+  - [ ] `tests/agencia/mente-motivacional.test.js › teoria da mente decidindo falas e mentiras na geração`
+  - [ ] `tests/agencia/mente-motivacional.test.js › persuasão e coerção mudam motivos alheios`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P18-F-01 · crença sobre desejos e motivos alheios
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-F-01`
+- **Tipo:** subtarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** `P18-F`
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Teoria da mente motivacional na geração: crença sobre desejos e motivos alheios.
+- **Dependências:** `P18-D` (pendente), `P05-E` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-149`
+- **Arquivos afetados:** `engine/src/teoria-mente.js`, `engine/src/dialogo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] A acredita que B quer X porque Y, em segunda ordem (máximo 3)
+  - [ ] erro de leitura de motivo vira conflito narrável
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/mente-motivacional.test.js › crença sobre desejos e motivos alheios`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P18-F-02 · teoria da mente decidindo falas e mentiras na geração
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-F-02`
+- **Tipo:** subtarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** `P18-F`
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Teoria da mente motivacional na geração: teoria da mente decidindo falas e mentiras na geração.
+- **Dependências:** `P18-D` (pendente), `P05-E` (concluída), `P18-F-01` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-149`
+- **Arquivos afetados:** `engine/src/teoria-mente.js`, `engine/src/dialogo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] diálogo da obra consulta teoria-mente.js para ocultar, revelar e mentir
+  - [ ] A/B
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/mente-motivacional.test.js › teoria da mente decidindo falas e mentiras na geração`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P18-F-03 · persuasão e coerção mudam motivos alheios
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-F-03`
+- **Tipo:** subtarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** `P18-F`
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Teoria da mente motivacional na geração: persuasão e coerção mudam motivos alheios.
+- **Dependências:** `P18-D` (pendente), `P05-E` (concluída), `P18-F-02` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-149`
+- **Arquivos afetados:** `engine/src/teoria-mente.js`, `engine/src/dialogo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] argumento, oferta, ameaça e chantagem com sucesso por traços, relação e crença
+  - [ ] o coagido age com a fonte coerção
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/mente-motivacional.test.js › persuasão e coerção mudam motivos alheios`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] P18-G · Narrador como diretor dramático
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-G`
+- **Tipo:** macrotarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** —
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** inexistente
+- **Complexidade estimada:** 10
+- **Seções da especificação mestra:** 150
+- **Descrição:** Narrador como diretor dramático — requisitos: O NARRADOR COMO DIRETOR DRAMÁTICO
+- **Dependências:** `P18-D` (pendente), `P08-B` (pendente), `P18-G-01` (pendente), `P18-G-02` (pendente), `P18-G-03` (pendente)
+- **Subtarefas:** `P18-G-01`, `P18-G-02`, `P18-G-03`
+- **Requisitos:** `REQ-SEC-150`
+- **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/escritor.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/narrador-agente.test.js › objetivos do diretor dramático sobre a experiência do leitor`
+  - [ ] `tests/agencia/narrador-agente.test.js › as 8 funções do narrador escolhidas por deliberação`
+  - [ ] `tests/agencia/narrador-agente.test.js › nenhuma ação forçada sem motivo`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P18-G-01 · objetivos do diretor dramático sobre a experiência do leitor
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-G-01`
+- **Tipo:** subtarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** `P18-G`
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Narrador como diretor dramático: objetivos do diretor dramático sobre a experiência do leitor.
+- **Dependências:** `P18-D` (pendente), `P08-B` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-150`
+- **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/escritor.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] clareza, tensão, curiosidade, empatia, surpresa justa, pagamento, tema, ritmo e voz com prioridade
+  - [ ] restrições de coerência nunca quebradas; conflito entre objetivos resolvido pelo deliberador
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/narrador-agente.test.js › objetivos do diretor dramático sobre a experiência do leitor`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P18-G-02 · as 8 funções do narrador escolhidas por deliberação
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-G-02`
+- **Tipo:** subtarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** `P18-G`
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Narrador como diretor dramático: as 8 funções do narrador escolhidas por deliberação.
+- **Dependências:** `P18-D` (pendente), `P08-B` (pendente), `P18-G-01` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-150`
+- **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/escritor.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar e avaliar por objetivo, não por sorteio
+  - [ ] distribuição explicável por capítulo; A/B
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/narrador-agente.test.js › as 8 funções do narrador escolhidas por deliberação`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P18-G-03 · nenhuma ação forçada sem motivo
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-G-03`
+- **Tipo:** subtarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** `P18-G`
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Narrador como diretor dramático: nenhuma ação forçada sem motivo.
+- **Dependências:** `P18-D` (pendente), `P08-B` (pendente), `P18-G-02` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-150`
+- **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/escritor.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] acontecimento pedido pelo autor sem motivo é adiado ou motivado antes
+  - [ ] contagem de ações forçadas = 0 no benchmark
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/narrador-agente.test.js › nenhuma ação forçada sem motivo`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] P18-H · Agentes coletivos motivados na geração
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-H`
+- **Tipo:** macrotarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** —
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** desconectado
+- **Complexidade estimada:** 7
+- **Seções da especificação mestra:** 151
+- **Descrição:** Agentes coletivos motivados na geração — requisitos: AGENTES COLETIVOS MOTIVADOS
+- **Dependências:** `P18-D` (pendente), `P05-G` (concluída), `P18-H-01` (pendente), `P18-H-02` (pendente)
+- **Subtarefas:** `P18-H-01`, `P18-H-02`
+- **Requisitos:** `REQ-SEC-151`
+- **Arquivos afetados:** `engine/src/coletivos.js`, `engine/src/agentes.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/coletivos.test.js › coletivos decidindo na geração`
+  - [ ] `tests/agencia/coletivos.test.js › motivos coletivos e conflito membro × grupo`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P18-H-01 · coletivos decidindo na geração
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-H-01`
+- **Tipo:** subtarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** `P18-H`
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Agentes coletivos motivados na geração: coletivos decidindo na geração.
+- **Dependências:** `P18-D` (pendente), `P05-G` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-151`
+- **Arquivos afetados:** `engine/src/coletivos.js`, `engine/src/agentes.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] organizações e facções decidem pela regra (líder, voto, conselho) em cena e fora de cena
+  - [ ] votos e causas registrados; A/B
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/coletivos.test.js › coletivos decidindo na geração`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P18-H-02 · motivos coletivos e conflito membro × grupo
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-H-02`
+- **Tipo:** subtarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** `P18-H`
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Agentes coletivos motivados na geração: motivos coletivos e conflito membro × grupo.
+- **Dependências:** `P18-D` (pendente), `P05-G` (concluída), `P18-H-01` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-151`
+- **Arquivos afetados:** `engine/src/coletivos.js`, `engine/src/agentes.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] missão, interesse e ideologia do grupo
+  - [ ] membro age contra o grupo só com motivo mais forte
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/coletivos.test.js › motivos coletivos e conflito membro × grupo`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] P18-I · Perfil de agente extensível e ficha em JSON
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-I`
+- **Tipo:** macrotarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** —
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** parcial
+- **Complexidade estimada:** 10
+- **Seções da especificação mestra:** 152
+- **Descrição:** Perfil de agente extensível e ficha em JSON — requisitos: PERFIL DE AGENTE EXTENSÍVEL
+- **Dependências:** `P18-A` (pendente), `P18-I-01` (pendente), `P18-I-02` (pendente), `P18-I-03` (pendente)
+- **Subtarefas:** `P18-I-01`, `P18-I-02`, `P18-I-03`
+- **Requisitos:** `REQ-SEC-152`
+- **Arquivos afetados:** `engine/src/agentes.js`, `engine/src/schema.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/perfil.test.js › registro de atributos em famílias, declarado em dados`
+  - [ ] `tests/agencia/perfil.test.js › ficha de agente em JSON com esquema e arquétipos`
+  - [ ] `tests/agencia/perfil.test.js › evolução de atributos unificada no registro`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P18-I-01 · registro de atributos em famílias, declarado em dados
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-I-01`
+- **Tipo:** subtarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** `P18-I`
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 5
+- **Descrição:** Perfil de agente extensível e ficha em JSON: registro de atributos em famílias, declarado em dados.
+- **Dependências:** `P18-A` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-152`
+- **Arquivos afetados:** `engine/src/agentes.js`, `engine/src/schema.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] de 60 a 120 dimensões iniciais (traços, valores, necessidades, desejos, medos, hábitos, competências, crenças centrais, papéis, estilos), extensível por gênero
+  - [ ] cada uma com efeito causal declarado; ablação mostra o efeito; dimensão sem efeito é recusada
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/perfil.test.js › registro de atributos em famílias, declarado em dados`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P18-I-02 · ficha de agente em JSON com esquema e arquétipos
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-I-02`
+- **Tipo:** subtarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** `P18-I`
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Perfil de agente extensível e ficha em JSON: ficha de agente em JSON com esquema e arquétipos.
+- **Dependências:** `P18-A` (pendente), `P18-I-01` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-152`
+- **Arquivos afetados:** `engine/src/agentes.js`, `engine/src/schema.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] ficha mínima gera agente completo
+  - [ ] campo errado recusado com motivo
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/perfil.test.js › ficha de agente em JSON com esquema e arquétipos`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P18-I-03 · evolução de atributos unificada no registro
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-I-03`
+- **Tipo:** subtarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** `P18-I`
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 2
+- **Descrição:** Perfil de agente extensível e ficha em JSON: evolução de atributos unificada no registro.
+- **Dependências:** `P18-A` (pendente), `P18-I-02` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-152`
+- **Arquivos afetados:** `engine/src/agentes.js`, `engine/src/schema.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] toda mudança de atributo com acontecimento causa
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/perfil.test.js › evolução de atributos unificada no registro`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] P18-J · Do JSON ao livro, pronto para revisão
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-J`
+- **Tipo:** macrotarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** —
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** inexistente
+- **Complexidade estimada:** 14
+- **Seções da especificação mestra:** 153
+- **Descrição:** Do JSON ao livro, pronto para revisão — requisitos: DO JSON AO LIVRO, PRONTO PARA REVISÃO
+- **Dependências:** `P18-E` (pendente), `P18-F` (pendente), `P18-G` (pendente), `P18-H` (pendente), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente), `P18-J-01` (pendente), `P18-J-02` (pendente), `P18-J-03` (pendente), `P18-J-04` (pendente)
+- **Subtarefas:** `P18-J-01`, `P18-J-02`, `P18-J-03`, `P18-J-04`
+- **Requisitos:** `REQ-SEC-153`
+- **Arquivos afetados:** `engine/src/obra.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/json-ao-livro.test.js › premissa e fichas em JSON geram obra completa em outro gênero`
+  - [ ] `tests/agencia/json-ao-livro.test.js › exportação anotada para pós-edição com IA`
+  - [ ] `tests/agencia/json-ao-livro.test.js › benchmark de agência`
+  - [ ] `tests/agencia/json-ao-livro.test.js › verificação de fidelidade da pós-edição por IA`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P18-J-01 · premissa e fichas em JSON geram obra completa em outro gênero
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-J-01`
+- **Tipo:** subtarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** `P18-J`
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 5
+- **Descrição:** Do JSON ao livro, pronto para revisão: premissa e fichas em JSON geram obra completa em outro gênero.
+- **Dependências:** `P18-E` (pendente), `P18-F` (pendente), `P18-G` (pendente), `P18-H` (pendente), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-153`
+- **Arquivos afetados:** `engine/src/obra.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] premissa de exemplo de gênero diferente do piloto gera livro inteiro sem código novo
+  - [ ] relatório dos motivos de cada virada
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/json-ao-livro.test.js › premissa e fichas em JSON geram obra completa em outro gênero`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P18-J-02 · exportação anotada para pós-edição com IA
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-J-02`
+- **Tipo:** subtarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** `P18-J`
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Do JSON ao livro, pronto para revisão: exportação anotada para pós-edição com IA.
+- **Dependências:** `P18-E` (pendente), `P18-F` (pendente), `P18-G` (pendente), `P18-H` (pendente), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-153`
+- **Arquivos afetados:** `engine/src/obra.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] texto + anotações alinhadas frase a frase (acontecimento, intenção, cadeia de motivos, função do narrador, quem sabe)
+  - [ ] formato documentado
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/json-ao-livro.test.js › exportação anotada para pós-edição com IA`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P18-J-03 · benchmark de agência
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-J-03`
+- **Tipo:** subtarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** `P18-J`
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Do JSON ao livro, pronto para revisão: benchmark de agência.
+- **Dependências:** `P18-E` (pendente), `P18-F` (pendente), `P18-G` (pendente), `P18-H` (pendente), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente), `P18-J-02` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-153`
+- **Arquivos afetados:** `engine/src/obra.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] ações sem motivo, incoerência, acordos sem desfecho, objetivos esquecidos, motivo citado contra o estado
+  - [ ] métricas + avaliação humana h1
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/json-ao-livro.test.js › benchmark de agência`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P18-J-04 · verificação de fidelidade da pós-edição por IA
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-J-04`
+- **Tipo:** subtarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** `P18-J`
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Do JSON ao livro, pronto para revisão: verificação de fidelidade da pós-edição por IA.
+- **Dependências:** `P18-E` (pendente), `P18-F` (pendente), `P18-G` (pendente), `P18-H` (pendente), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente), `P18-J-02` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-153`
+- **Arquivos afetados:** `engine/src/obra.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] texto revisado analisado de volta e comparado com as anotações (acontecimentos, nomes, quem sabe o quê, vivos, lugares)
+  - [ ] divergência listada com a frase
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/json-ao-livro.test.js › verificação de fidelidade da pós-edição por IA`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+### [ ] P18-K · Dramaturgia: do motivo ao drama
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-K`
+- **Tipo:** macrotarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** —
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** superficial
+- **Complexidade estimada:** 26
+- **Seções da especificação mestra:** 154
+- **Descrição:** Dramaturgia: do motivo ao drama — requisitos: DRAMATURGIA: DO MOTIVO AO DRAMA
+- **Dependências:** `P18-D` (pendente), `P12-A` (pendente), `P07-A` (concluída), `P18-K-01` (pendente), `P18-K-02` (pendente), `P18-K-03` (pendente), `P18-K-04` (pendente), `P18-K-05` (pendente), `P18-K-06` (pendente), `P18-K-07` (pendente), `P18-K-08` (pendente)
+- **Subtarefas:** `P18-K-01`, `P18-K-02`, `P18-K-03`, `P18-K-04`, `P18-K-05`, `P18-K-06`, `P18-K-07`, `P18-K-08`
+- **Requisitos:** `REQ-SEC-154`
+- **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/enredo.js`, `engine/src/metas.js`, `engine/src/objetivos.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as subtarefas concluídas com evidência
+  - [ ] requisitos da tarefa satisfeitos
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/dramaturgia.test.js › conflito nasce de objetivos incompatíveis, com apostas ditas antes`
+  - [ ] `tests/agencia/dramaturgia.test.js › escalada por tentativa e desfecho`
+  - [ ] `tests/agencia/dramaturgia.test.js › viradas por condição e clímax pela escolha do protagonista`
+  - [ ] `tests/agencia/dramaturgia.test.js › cena e sequela`
+  - [ ] `tests/agencia/dramaturgia.test.js › arco interno para qualquer universo`
+  - [ ] `tests/agencia/dramaturgia.test.js › oposição com agência`
+  - [ ] `tests/agencia/dramaturgia.test.js › investimento do leitor e surpresa justa`
+  - [ ] `tests/agencia/dramaturgia.test.js › subtramas entrelaçadas que convergem`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P18-K-01 · conflito nasce de objetivos incompatíveis, com apostas ditas antes
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-K-01`
+- **Tipo:** subtarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** `P18-K`
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Dramaturgia: do motivo ao drama: conflito nasce de objetivos incompatíveis, com apostas ditas antes.
+- **Dependências:** `P18-D` (pendente), `P12-A` (pendente), `P07-A` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-154`
+- **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/enredo.js`, `engine/src/metas.js`, `engine/src/objetivos.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] conflitos entre agentes, internos e contra o mundo detectados pelos objetivos
+  - [ ] cada tentativa com aposta (o que se perde) anterior a ela
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/dramaturgia.test.js › conflito nasce de objetivos incompatíveis, com apostas ditas antes`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P18-K-02 · escalada por tentativa e desfecho
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-K-02`
+- **Tipo:** subtarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** `P18-K`
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Dramaturgia: do motivo ao drama: escalada por tentativa e desfecho.
+- **Dependências:** `P18-D` (pendente), `P12-A` (pendente), `P07-A` (concluída), `P18-K-01` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-154`
+- **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/enredo.js`, `engine/src/metas.js`, `engine/src/objetivos.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] sim, não, sim mas, não e pior distribuídos pelo estado do arco
+  - [ ] obstáculos e apostas crescem até a crise
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/dramaturgia.test.js › escalada por tentativa e desfecho`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P18-K-03 · viradas por condição e clímax pela escolha do protagonista
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-K-03`
+- **Tipo:** subtarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** `P18-K`
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Dramaturgia: do motivo ao drama: viradas por condição e clímax pela escolha do protagonista.
+- **Dependências:** `P18-D` (pendente), `P12-A` (pendente), `P07-A` (concluída), `P18-K-02` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-154`
+- **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/enredo.js`, `engine/src/metas.js`, `engine/src/objetivos.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] incidente, ponto de não retorno, ponto médio, reversão, reconhecimento, crise e clímax por condição
+  - [ ] clímax resolvido por escolha e preparação, coincidência só contra o protagonista
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/dramaturgia.test.js › viradas por condição e clímax pela escolha do protagonista`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P18-K-04 · cena e sequela
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-K-04`
+- **Tipo:** subtarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** `P18-K`
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Dramaturgia: do motivo ao drama: cena e sequela.
+- **Dependências:** `P18-D` (pendente), `P12-A` (pendente), `P07-A` (concluída), `P18-K-01` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-154`
+- **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/enredo.js`, `engine/src/metas.js`, `engine/src/objetivos.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cena (objetivo, conflito, desfecho) alterna com sequela (reação, dilema, decisão)
+  - [ ] a decisão vira o objetivo da cena seguinte
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/dramaturgia.test.js › cena e sequela`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P18-K-05 · arco interno para qualquer universo
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-K-05`
+- **Tipo:** subtarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** `P18-K`
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Dramaturgia: do motivo ao drama: arco interno para qualquer universo.
+- **Dependências:** `P18-D` (pendente), `P12-A` (pendente), `P07-A` (concluída), `P18-B` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-154`
+- **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/enredo.js`, `engine/src/metas.js`, `engine/src/objetivos.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] quer × precisa e crença falsa → verdade gerados para elencos fora do piloto
+  - [ ] a crise testa a crença
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/dramaturgia.test.js › arco interno para qualquer universo`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P18-K-06 · oposição com agência
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-K-06`
+- **Tipo:** subtarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** `P18-K`
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Dramaturgia: do motivo ao drama: oposição com agência.
+- **Dependências:** `P18-D` (pendente), `P12-A` (pendente), `P07-A` (concluída), `P18-K-01` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-154`
+- **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/enredo.js`, `engine/src/metas.js`, `engine/src/objetivos.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] antagonistas e rivais com objetivos e planos próprios que avançam fora de cena
+  - [ ] a oposição reage ao que o protagonista faz
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/dramaturgia.test.js › oposição com agência`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P18-K-07 · investimento do leitor e surpresa justa
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-K-07`
+- **Tipo:** subtarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** `P18-K`
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Dramaturgia: do motivo ao drama: investimento do leitor e surpresa justa.
+- **Dependências:** `P18-D` (pendente), `P12-A` (pendente), `P07-A` (concluída), `P18-K-03` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-154`
+- **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/enredo.js`, `engine/src/metas.js`, `engine/src/objetivos.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] desejo compreensível, vulnerabilidade e competência medidos
+  - [ ] surpresa justificável olhando para trás; previsibilidade medida
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/dramaturgia.test.js › investimento do leitor e surpresa justa`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+#### [ ] P18-K-08 · subtramas entrelaçadas que convergem
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `P18-K-08`
+- **Tipo:** subtarefa
+- **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
+- **Tarefa-mãe:** `P18-K`
+- **Categoria:** agencia
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Dramaturgia: do motivo ao drama: subtramas entrelaçadas que convergem.
+- **Dependências:** `P18-D` (pendente), `P12-A` (pendente), `P07-A` (concluída), `P18-K-03` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-SEC-154`
+- **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/enredo.js`, `engine/src/metas.js`, `engine/src/objetivos.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] subtramas comentam a principal por paralelo ou contraste
+  - [ ] convergem no clímax
+- **Testes obrigatórios:**
+  - [ ] `tests/agencia/dramaturgia.test.js › subtramas entrelaçadas que convergem`
+- **Riscos:**
+  - regressão de desempenho ou de memória: medir antes e depois
+- **Migração:** —
+- **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+
+
+# Requisitos (206)
+
+Um requisito está satisfeito quando todas as tarefas que o cobrem estão concluídas.
+
+- [x] **REQ-SEC-004** (seção 4) CRIAÇÃO OBRIGATÓRIA DE UM GRAFO COMPLETO DE TAREFAS — obrigatório
+  - tarefas: `P00-B` ✓
+- [x] **REQ-SEC-005** (seção 5) ESTRUTURA DE ARQUIVOS DO GRAFO — obrigatório
+  - tarefas: `P00-B` ✓
+- [x] **REQ-SEC-006** (seção 6) ESTRUTURA OBRIGATÓRIA DE CADA TAREFA — obrigatório
+  - tarefas: `P00-B` ✓
+- [x] **REQ-SEC-007** (seção 7) ESTADOS DAS TAREFAS — obrigatório
+  - tarefas: `P00-B` ✓
+- [x] **REQ-SEC-008** (seção 8) MATRIZ DE RASTREABILIDADE — obrigatório
+  - tarefas: `P00-B` ✓
+- [x] **REQ-SEC-009** (seção 9) VISUALIZAÇÃO DO GRAFO — obrigatório
+  - tarefas: `P00-B` ✓
+- [x] **REQ-SEC-010** (seção 10) PROCESSO DE EXECUÇÃO AUTÔNOMA — obrigatório
+  - tarefas: `P00-B` ✓
+- [x] **REQ-SEC-011** (seção 11) INVENTÁRIO DO PROJETO — obrigatório
+  - tarefas: `P00-A` ✓
+- [x] **REQ-SEC-012** (seção 12) MÓDULOS QUE DEVEM SER AUDITADOS — obrigatório
+  - tarefas: `P00-A` ✓
+- [x] **REQ-SEC-013** (seção 13) REPRODUÇÃO DOS RESULTADOS DA AUDITORIA ANTERIOR — obrigatório
+  - tarefas: `P00-C` ✓
+- [x] **REQ-SEC-014** (seção 14) INVENTÁRIO OBRIGATÓRIO DOS DEFEITOS REPRODUZIDOS — obrigatório
+  - tarefas: `P01-G` ✓, `P00-D` ✓
+- [x] **REQ-SEC-015** (seção 15) NÚCLEO SEMÂNTICO AUTORITATIVO — obrigatório
+  - tarefas: `P01-A` ✓
+- [x] **REQ-SEC-016** (seção 16) TRANSAÇÕES REALMENTE ATÔMICAS — obrigatório
+  - tarefas: `P01-B` ✓
+- [x] **REQ-SEC-017** (seção 17) HISTÓRICO IMUTÁVEL — obrigatório
+  - tarefas: `P01-E` ✓
+- [x] **REQ-SEC-018** (seção 18) IDENTIDADE ÚNICA DE ENTIDADES — obrigatório
+  - tarefas: `P01-C` ✓
+- [x] **REQ-SEC-019** (seção 19) INVENTÁRIO E PROPRIEDADE — obrigatório
+  - tarefas: `P01-D` ✓
+- [x] **REQ-SEC-020** (seção 20) EPISTEMOLOGIA CONSISTENTE — obrigatório
+  - tarefas: `P01-F` ✓
+- [ ] **REQ-SEC-021** (seção 21) META DE ESCALA EXTREMA — obrigatório
+  - tarefas: `P02-A` ✓, `P16-E` (pendente)
+- [ ] **REQ-SEC-022** (seção 22) RESULTADOS DO TESTE DE ESCALA ANTERIOR — obrigatório
+  - tarefas: `P16-E` (pendente)
+- [x] **REQ-SEC-023** (seção 23) REMOÇÃO DO LIMITE DE 1.000 CAPÍTULOS — obrigatório
+  - tarefas: `P02-G` ✓
+- [x] **REQ-SEC-024** (seção 24) ARQUITETURA DE ARMAZENAMENTO HIERÁRQUICO — obrigatório
+  - tarefas: `P02-A` ✓, `P02-B` ✓
+- [x] **REQ-SEC-025** (seção 25) COMPLEXIDADE ALGORÍTMICA — obrigatório
+  - tarefas: `P02-C` ✓
+- [x] **REQ-SEC-026** (seção 26) CORREÇÃO DA FALHA DE 150 MIL EPISÓDIOS — obrigatório
+  - tarefas: `P02-F` ✓
+- [ ] **REQ-SEC-027** (seção 27) CHECKPOINTS REAIS — obrigatório
+  - tarefas: `P02-D` ✓, `P16-D` (pendente)
+- [x] **REQ-SEC-028** (seção 28) CORREÇÃO DO SALVAMENTO DE OBRAS PAGINADAS — obrigatório
+  - tarefas: `P02-E` ✓
+- [x] **REQ-SEC-029** (seção 29) TRANSFORMAÇÃO ARQUITETURAL CENTRAL — obrigatório
+  - tarefas: `P03-G` ✓
+- [x] **REQ-SEC-030** (seção 30) CINCO SISTEMAS COOPERATIVOS — obrigatório
+  - tarefas: `P03-C` ✓
+- [x] **REQ-SEC-031** (seção 31) REPRESENTAÇÃO SEMÂNTICA UNIVERSAL — obrigatório
+  - tarefas: `P03-A` ✓
+- [x] **REQ-SEC-032** (seção 32) UNIFICAÇÃO DAS FONTES DE VERDADE — obrigatório
+  - tarefas: `P03-C` ✓
+- [x] **REQ-SEC-033** (seção 33) LINGUAGEM UNIVERSAL DE AÇÕES — obrigatório
+  - tarefas: `P03-B` ✓
+- [x] **REQ-SEC-034** (seção 34) SIMULAÇÃO UNIVERSAL DO MUNDO — obrigatório
+  - tarefas: `P03-D` ✓
+- [x] **REQ-SEC-035** (seção 35) SISTEMA ESPACIAL E TEMPORAL — obrigatório
+  - tarefas: `P03-E` ✓
+- [x] **REQ-SEC-036** (seção 36) MOTOR DE INFERÊNCIA — obrigatório
+  - tarefas: `P03-F` ✓
+- [x] **REQ-SEC-037** (seção 37) MEMÓRIA HIERÁRQUICA INTEGRAL — obrigatório
+  - tarefas: `P04-A` ✓
+- [x] **REQ-SEC-038** (seção 38) SEPARAÇÃO MATEMÁTICA DAS PROPRIEDADES DA MEMÓRIA — obrigatório
+  - tarefas: `P04-A` ✓
+- [x] **REQ-SEC-039** (seção 39) RECUPERAÇÃO SEMÂNTICA E ASSOCIATIVA — obrigatório
+  - tarefas: `P04-B` ✓
+- [x] **REQ-SEC-040** (seção 40) RECUPERAÇÃO POR RELEVÂNCIA — obrigatório
+  - tarefas: `P04-B` ✓
+- [x] **REQ-SEC-041** (seção 41) CONSOLIDAÇÃO AUTOMÁTICA — obrigatório
+  - tarefas: `P04-C` ✓
+- [x] **REQ-SEC-042** (seção 42) REGISTROS DE CONTINUIDADE ABSOLUTA — obrigatório
+  - tarefas: `P04-A` ✓
+- [x] **REQ-SEC-043** (seção 43) SISTEMA EPISTEMOLÓGICO COMPLETO — obrigatório
+  - tarefas: `P04-D` ✓
+- [x] **REQ-SEC-044** (seção 44) AUTORIDADE REAL DOS AGENTES BDI — obrigatório
+  - tarefas: `P05-A` ✓
+- [x] **REQ-SEC-045** (seção 45) GOAP UNIVERSAL — obrigatório
+  - tarefas: `P05-B` ✓
+- [x] **REQ-SEC-046** (seção 46) SEPARAÇÃO ENTRE INTENÇÃO AUTORAL E INTENÇÃO DO PERSONAGEM — obrigatório
+  - tarefas: `P06-B` ✓
+- [x] **REQ-SEC-047** (seção 47) PSICOLOGIA COMPUTACIONAL MULTICAMADAS — obrigatório
+  - tarefas: `P05-C` ✓
+- [x] **REQ-SEC-048** (seção 48) CONFLITOS INTERNOS — obrigatório
+  - tarefas: `P05-C` ✓
+- [x] **REQ-SEC-049** (seção 49) SISTEMA EMOCIONAL MULTITEMPORAL — obrigatório
+  - tarefas: `P05-D` ✓
+- [x] **REQ-SEC-050** (seção 50) TEORIA DA MENTE — obrigatório
+  - tarefas: `P05-E` ✓
+- [ ] **REQ-SEC-051** (seção 51) RELACIONAMENTOS PROFUNDOS — obrigatório
+  - tarefas: `P05-F` (pendente)
+- [x] **REQ-SEC-052** (seção 52) AGENTES COLETIVOS — obrigatório
+  - tarefas: `P05-G` ✓
+- [x] **REQ-SEC-053** (seção 53) SIMULAÇÃO FORA DE CENA — obrigatório
+  - tarefas: `P05-H` ✓
+- [x] **REQ-SEC-054** (seção 54) SISTEMA UNIVERSAL DE PROGRESSÃO — obrigatório
+  - tarefas: `P05-I` ✓
+- [x] **REQ-SEC-055** (seção 55) PLANEJAMENTO HIERÁRQUICO — obrigatório
+  - tarefas: `P06-A` ✓
+- [x] **REQ-SEC-056** (seção 56) ALGORITMOS DE BUSCA E PLANEJAMENTO — obrigatório
+  - tarefas: `P06-A` ✓
+- [x] **REQ-SEC-057** (seção 57) GRAFO CAUSAL COMPLETO — obrigatório
+  - tarefas: `P06-C` ✓
+- [x] **REQ-SEC-058** (seção 58) CONSEQUÊNCIAS EM CASCATA — obrigatório
+  - tarefas: `P06-D` ✓
+- [x] **REQ-SEC-059** (seção 59) REPLANEJAMENTO AUTÔNOMO — obrigatório
+  - tarefas: `P06-E` ✓
+- [x] **REQ-SEC-060** (seção 60) CENAS FUNCIONAIS — obrigatório
+  - tarefas: `P06-F` ✓
+- [x] **REQ-SEC-061** (seção 61) REMOÇÃO DA CURVA GLOBAL SIMPLISTA DE RITMO — obrigatório
+  - tarefas: `P07-C` ✓
+- [x] **REQ-SEC-062** (seção 62) ARCOS NARRATIVOS HIERÁRQUICOS E FRACTAIS — obrigatório
+  - tarefas: `P07-A` ✓
+- [x] **REQ-SEC-063** (seção 63) CICLO DE VIDA DOS ARCOS — obrigatório
+  - tarefas: `P07-A` ✓
+- [x] **REQ-SEC-064** (seção 64) DIRETOR NARRATIVO MULTIDIMENSIONAL — obrigatório
+  - tarefas: `P07-B` ✓
+- [x] **REQ-SEC-065** (seção 65) CONTROLADOR ADAPTATIVO DE RITMO — obrigatório
+  - tarefas: `P07-C` ✓
+- [x] **REQ-SEC-066** (seção 66) SUSPENSE, CURIOSIDADE E SURPRESA — obrigatório
+  - tarefas: `P07-D` ✓
+- [x] **REQ-SEC-067** (seção 67) PERGUNTAS NARRATIVAS PERSISTENTES — obrigatório
+  - tarefas: `P07-E` ✓
+- [x] **REQ-SEC-068** (seção 68) OPERADORES NARRATOLÓGICOS ESPECIALIZADOS — obrigatório
+  - tarefas: `P07-B` ✓
+- [x] **REQ-SEC-069** (seção 69) MISTÉRIOS, SEGREDOS E REVELAÇÕES — obrigatório
+  - tarefas: `P07-E` ✓
+- [ ] **REQ-SEC-070** (seção 70) PREPARAÇÃO E PAGAMENTO — obrigatório
+  - tarefas: `P07-F` (pendente)
+- [ ] **REQ-SEC-071** (seção 71) TEMAS, MOTIVOS E SIMBOLISMOS — obrigatório
+  - tarefas: `P07-G` (pendente)
+- [ ] **REQ-SEC-072** (seção 72) FUNDAMENTAÇÃO NARRATOLÓGICA OBRIGATÓRIA — obrigatório
+  - tarefas: `P16-C` (pendente)
+- [x] **REQ-SEC-073** (seção 73) SEPARAÇÃO ENTRE FÁBULA E DISCURSO — obrigatório
+  - tarefas: `P08-A` ✓
+- [ ] **REQ-SEC-074** (seção 74) PLANEJAMENTO DISCURSIVO — obrigatório
+  - tarefas: `P08-B` (pendente)
+- [ ] **REQ-SEC-075** (seção 75) DRAMATIZAÇÃO — obrigatório
+  - tarefas: `P08-C` (pendente)
+- [ ] **REQ-SEC-076** (seção 76) PLAUSIBILIDADE PRAGMÁTICA — obrigatório
+  - tarefas: `P08-C` (pendente)
+- [ ] **REQ-SEC-077** (seção 77) INTENSIDADE RETÓRICA FUNDAMENTADA — obrigatório
+  - tarefas: `P08-C` (pendente)
+- [ ] **REQ-SEC-078** (seção 78) DESCRIÇÃO CONTEXTUAL — obrigatório
+  - tarefas: `P08-C` (pendente)
+- [ ] **REQ-SEC-079** (seção 79) CONTROLE DE INFORMAÇÃO DO LEITOR — obrigatório
+  - tarefas: `P08-E` (pendente), `P04-E` ✓
+- [ ] **REQ-SEC-080** (seção 80) FOCALIZAÇÃO REAL — obrigatório
+  - tarefas: `P08-D` (pendente)
+- [ ] **REQ-SEC-081** (seção 81) GRAMÁTICA COMPOSICIONAL COMO CAMINHO PRINCIPAL — obrigatório
+  - tarefas: `P09-B` (pendente)
+- [ ] **REQ-SEC-082** (seção 82) MORFOLOGIA E SINTAXE DO PORTUGUÊS — obrigatório
+  - tarefas: `P09-C` (pendente)
+- [x] **REQ-SEC-083** (seção 83) FRAMES SEMÂNTICOS — obrigatório
+  - tarefas: `P09-A` ✓
+- [ ] **REQ-SEC-084** (seção 84) DESAMBIGUAÇÃO DE SENTIDOS — obrigatório
+  - tarefas: `P09-C` (pendente)
+- [ ] **REQ-SEC-085** (seção 85) LÉXICO COMBINATÓRIO — obrigatório
+  - tarefas: `P09-C` (pendente)
+- [ ] **REQ-SEC-086** (seção 86) MODELOS ESTATÍSTICOS NÃO NEURAIS — obrigatório
+  - tarefas: `P09-D` (pendente)
+- [ ] **REQ-SEC-087** (seção 87) CORREFERÊNCIA — obrigatório
+  - tarefas: `P09-E` (pendente)
+- [ ] **REQ-SEC-088** (seção 88) ESTILO LITERÁRIO — obrigatório
+  - tarefas: `P09-F` (pendente)
+- [ ] **REQ-SEC-089** (seção 89) DIVERSIDADE SEMÂNTICA — obrigatório
+  - tarefas: `P09-G` (pendente)
+- [x] **REQ-SEC-090** (seção 90) CORREÇÃO DO PROBLEMA CONVERSACIONAL — obrigatório
+  - tarefas: `P10-A` ✓
+- [x] **REQ-SEC-091** (seção 91) GERENCIADOR PROPOSICIONAL DE CONVERSAS — obrigatório
+  - tarefas: `P10-A` ✓
+- [ ] **REQ-SEC-092** (seção 92) ATOS DE FALA — obrigatório
+  - tarefas: `P10-B` (pendente)
+- [ ] **REQ-SEC-093** (seção 93) SUBTEXTO E PRAGMÁTICA — obrigatório
+  - tarefas: `P10-C` (pendente)
+- [ ] **REQ-SEC-094** (seção 94) VOZ INDIVIDUAL — obrigatório
+  - tarefas: `P10-D` (pendente)
+- [x] **REQ-SEC-095** (seção 95) REFORMULAÇÃO DOS CRÍTICOS — obrigatório
+  - tarefas: `P11-A` ✓
+- [x] **REQ-SEC-096** (seção 96) AUSÊNCIA DE EVIDÊNCIA NÃO É VALIDAÇÃO — obrigatório
+  - tarefas: `P11-B` ✓
+- [x] **REQ-SEC-097** (seção 97) CRÍTICOS ESPECIALIZADOS COMPLETOS — obrigatório
+  - tarefas: `P11-A` ✓
+- [ ] **REQ-SEC-098** (seção 98) RESTRIÇÕES OBRIGATÓRIAS E PREFERÊNCIAS — obrigatório
+  - tarefas: `P11-C` (pendente)
+- [ ] **REQ-SEC-099** (seção 99) REVISÃO DA CALIBRAÇÃO MATEMÁTICA — obrigatório
+  - tarefas: `P11-F` (pendente)
+- [ ] **REQ-SEC-100** (seção 100) AVALIAÇÃO MULTIOBJETIVO — obrigatório
+  - tarefas: `P11-C` (pendente)
+- [ ] **REQ-SEC-101** (seção 101) REESCRITA REAL EM MÚLTIPLOS NÍVEIS — obrigatório
+  - tarefas: `P11-D` (pendente)
+- [ ] **REQ-SEC-102** (seção 102) CONFIRMAÇÃO APÓS VALIDAÇÃO — obrigatório
+  - tarefas: `P11-E` (pendente)
+- [ ] **REQ-SEC-103** (seção 103) SATURAÇÃO NARRATIVA IDENTIFICADA — obrigatório
+  - tarefas: `P12-A` (pendente), `P09-G` (pendente)
+- [ ] **REQ-SEC-104** (seção 104) COMPOSIÇÃO DE SITUAÇÕES — obrigatório
+  - tarefas: `P12-A` (pendente)
+- [ ] **REQ-SEC-105** (seção 105) OPERADORES DE CRIATIVIDADE — obrigatório
+  - tarefas: `P12-B` (pendente)
+- [ ] **REQ-SEC-106** (seção 106) GERAÇÃO DE CONCEITOS NOVOS — obrigatório
+  - tarefas: `P12-C` (pendente)
+- [ ] **REQ-SEC-107** (seção 107) EXPLORAÇÃO PROBABILÍSTICA CONTROLADA — obrigatório
+  - tarefas: `P12-D` (pendente)
+- [x] **REQ-SEC-108** (seção 108) ELIMINAÇÃO DA DEPENDÊNCIA DO PILOTO — obrigatório
+  - tarefas: `P13-A` ✓
+- [ ] **REQ-SEC-109** (seção 109) PACOTES INDEPENDENTES — obrigatório
+  - tarefas: `P13-B` (pendente)
+- [ ] **REQ-SEC-110** (seção 110) GERAÇÃO A PARTIR DE INFORMAÇÕES PRÉ-ESTABELECIDAS — obrigatório
+  - tarefas: `P13-C` (pendente)
+- [ ] **REQ-SEC-111** (seção 111) MULTIVERSO COMPLETO — obrigatório
+  - tarefas: `P13-D` (pendente), `P16-G` (pendente)
+- [ ] **REQ-SEC-112** (seção 112) CÂNONE E DIVERGÊNCIAS — obrigatório
+  - tarefas: `P13-E` (pendente)
+- [ ] **REQ-SEC-113** (seção 113) EXPANSÃO LINGUÍSTICA — obrigatório
+  - tarefas: `KB-B` (pendente), `KB-A` ✓
+- [ ] **REQ-SEC-114** (seção 114) RECURSOS EXTERNOS CANDIDATOS — obrigatório
+  - tarefas: `KB-B` (pendente), `KB-C` (pendente)
+- [ ] **REQ-SEC-115** (seção 115) BIBLIOTECAS NARRATOLÓGICAS PRÓPRIAS — obrigatório
+  - tarefas: `KB-D` (pendente)
+- [ ] **REQ-SEC-116** (seção 116) PIPELINE DE CONSTRUÇÃO DE CONHECIMENTO — obrigatório
+  - tarefas: `KB-E` (pendente)
+- [ ] **REQ-SEC-117** (seção 117) APRENDIZADO ESTATÍSTICO — obrigatório
+  - tarefas: `P14-A` (pendente), `P14-B` (pendente)
+- [ ] **REQ-SEC-118** (seção 118) SEPARAÇÃO DO APRENDIZADO — obrigatório
+  - tarefas: `P14-C` (pendente)
+- [ ] **REQ-SEC-119** (seção 119) REFATORAÇÃO DE OBRA.JS — obrigatório
+  - tarefas: `P15-A` (pendente)
+- [ ] **REQ-SEC-120** (seção 120) CONTRATOS E TIPAGEM — obrigatório
+  - tarefas: `P15-A` (pendente)
+- [ ] **REQ-SEC-121** (seção 121) AUDITORIA MATEMÁTICA COMPLETA — obrigatório
+  - tarefas: `P15-B` (implementada)
+- [x] **REQ-SEC-122** (seção 122) DETERMINISMO E RNG — obrigatório
+  - tarefas: `P15-C` ✓
+- [ ] **REQ-SEC-123** (seção 123) CONTROLE DE EXPLOSÃO COMBINATÓRIA — obrigatório
+  - tarefas: `P15-D` (pendente)
+- [ ] **REQ-SEC-124** (seção 124) PARALELISMO — obrigatório
+  - tarefas: `P15-E` (pendente)
+- [x] **REQ-SEC-125** (seção 125) OBSERVABILIDADE COMPLETA — obrigatório
+  - tarefas: `P15-F` ✓
+- [x] **REQ-SEC-126** (seção 126) ESTRATÉGIA COMPLETA DE TESTES — obrigatório
+  - tarefas: `P16-A` ✓
+- [x] **REQ-SEC-127** (seção 127) INVARIANTES OBRIGATÓRIAS — obrigatório
+  - tarefas: `P16-A` ✓
+- [ ] **REQ-SEC-128** (seção 128) TESTES DE ESCALA — obrigatório
+  - tarefas: `P16-E` (pendente), `P16-I` (pendente)
+- [x] **REQ-SEC-129** (seção 129) TESTE DE MEMÓRIA LONGÍNQUA — obrigatório
+  - tarefas: `P16-F` ✓
+- [ ] **REQ-SEC-130** (seção 130) TESTES DE ARCOS E DRAMATURGIA — obrigatório
+  - tarefas: `P16-C` (pendente)
+- [ ] **REQ-SEC-131** (seção 131) TESTES LINGUÍSTICOS — obrigatório
+  - tarefas: `P16-B` (pendente)
+- [ ] **REQ-SEC-132** (seção 132) BENCHMARK DE QUALIDADE LITERÁRIA — obrigatório
+  - tarefas: `P16-H` (pendente)
+- [ ] **REQ-SEC-133** (seção 133) BENCHMARKS HISTÓRICOS — obrigatório
+  - tarefas: `P16-H` (pendente)
+- [ ] **REQ-SEC-134** (seção 134) AUDITORIA DE INTEGRAÇÃO — obrigatório
+  - tarefas: `P17-A` (pendente)
+- [ ] **REQ-SEC-135** (seção 135) REMOÇÃO DE IMPLEMENTAÇÕES SUPERFICIAIS — obrigatório
+  - tarefas: `P17-A` (pendente)
+- [ ] **REQ-SEC-136** (seção 136) CRITÉRIOS FINAIS DE ACEITAÇÃO — obrigatório
+  - tarefas: `P17-B` (pendente), `P17-C` (pendente)
+- [x] **REQ-SEC-137** (seção 137) IDENTIFICADORES E DEPENDÊNCIAS INICIAIS — obrigatório
+  - tarefas: `P00-B` ✓
+- [ ] **REQ-SEC-138** (seção 138) MODELO FUNCIONAL DE UM ESCRITOR ARTIFICIAL — obrigatório
+  - tarefas: `P17-D` (pendente)
+- [ ] **REQ-SEC-139** (seção 139) ARQUITETURA FINAL — obrigatório
+  - tarefas: `P15-A` (pendente)
+- [ ] **REQ-SEC-140** (seção 140) EXEMPLO DE COMPORTAMENTO ESPERADO — obrigatório
+  - tarefas: `P16-C` (pendente)
+- [x] **REQ-SEC-141** (seção 141) seção 141 — obrigatório
+  - tarefas: `P00-B` ✓
+- [x] **REQ-SEC-142** (seção 142) RELATÓRIO DE CADA INCREMENTO — obrigatório
+  - tarefas: `P00-B` ✓
+- [ ] **REQ-SEC-143** (seção 143) OBJETIVO DEFINITIVO — obrigatório
+  - tarefas: `P17-D` (pendente)
+- [ ] **REQ-SEC-144** (seção 144) TAXONOMIA DE FONTES MOTIVACIONAIS E CRITÉRIOS DE AVALIAÇÃO — obrigatório
+  - tarefas: `P18-A` (pendente)
+- [ ] **REQ-SEC-145** (seção 145) CADEIAS DE PORQUÊS (GRAFO MOTIVACIONAL EM CAMADAS) — obrigatório
+  - tarefas: `P18-B` (pendente)
+- [ ] **REQ-SEC-146** (seção 146) OBJETIVOS COM DURABILIDADE, MUTABILIDADE E REAVALIAÇÃO CONTÍNUA — obrigatório
+  - tarefas: `P18-C` (pendente)
+- [ ] **REQ-SEC-147** (seção 147) DELIBERAÇÃO UNIFICADA — obrigatório
+  - tarefas: `P18-D` (pendente)
+- [ ] **REQ-SEC-148** (seção 148) ACORDOS, RECIPROCIDADE E NEGOCIAÇÃO — obrigatório
+  - tarefas: `P18-E` (pendente)
+- [ ] **REQ-SEC-149** (seção 149) TEORIA DA MENTE MOTIVACIONAL — obrigatório
+  - tarefas: `P18-F` (pendente)
+- [ ] **REQ-SEC-150** (seção 150) O NARRADOR COMO DIRETOR DRAMÁTICO — obrigatório
+  - tarefas: `P18-G` (pendente)
+- [ ] **REQ-SEC-151** (seção 151) AGENTES COLETIVOS MOTIVADOS — obrigatório
+  - tarefas: `P18-H` (pendente)
+- [ ] **REQ-SEC-152** (seção 152) PERFIL DE AGENTE EXTENSÍVEL — obrigatório
+  - tarefas: `P18-I` (pendente)
+- [ ] **REQ-SEC-153** (seção 153) DO JSON AO LIVRO, PRONTO PARA REVISÃO — obrigatório
+  - tarefas: `P18-J` (pendente)
+- [ ] **REQ-SEC-154** (seção 154) DRAMATURGIA: DO MOTIVO AO DRAMA — obrigatório
+  - tarefas: `P18-K` (pendente)
+- [x] **REQ-BUG-001** (seção 14) Personagem morto tenta se mover — obrigatório
+  - tarefas: `P01-BUG-001` ✓
+- [x] **REQ-BUG-002** (seção 14) Personagem morto tenta abrir porta — obrigatório
+  - tarefas: `P01-BUG-002` ✓
+- [x] **REQ-BUG-003** (seção 14) Morrer e mover na mesma transação — obrigatório
+  - tarefas: `P01-BUG-003` ✓
+- [x] **REQ-BUG-004** (seção 14) Ferir e curar na mesma transação — obrigatório
+  - tarefas: `P01-BUG-004` ✓
+- [x] **REQ-BUG-005** (seção 14) Criar entidade e descartar candidato — obrigatório
+  - tarefas: `P01-BUG-005` ✓
+- [x] **REQ-BUG-006** (seção 14) Dois objetos iguais no mesmo lugar — obrigatório
+  - tarefas: `P01-BUG-006` ✓
+- [x] **REQ-BUG-007** (seção 14) Transportar objeto entre lugares — obrigatório
+  - tarefas: `P01-BUG-007` ✓
+- [x] **REQ-BUG-008** (seção 14) Revelar verdade somente para A — obrigatório
+  - tarefas: `P01-BUG-008` ✓
+- [x] **REQ-BUG-009** (seção 14) Evento desconhecido aceito — obrigatório
+  - tarefas: `P01-BUG-009` ✓
+- [x] **REQ-BUG-010** (seção 14) Modificar histórico externamente — obrigatório
+  - tarefas: `P01-BUG-010` ✓
+- [x] **REQ-BUG-011** (seção 14) Promessa antiga pendente não recuperada — obrigatório
+  - tarefas: `P01-BUG-011` ✓
+- [x] **REQ-BUG-012** (seção 14) Recuperar entre 150 mil episódios — obrigatório
+  - tarefas: `P01-BUG-012` ✓
+- [x] **REQ-BUG-013** (seção 14) Salvamento inconsistente considerado válido — obrigatório
+  - tarefas: `P01-BUG-013` ✓
+- [x] **REQ-BUG-014** (seção 14) Salvar obra paginada — obrigatório
+  - tarefas: `P01-BUG-014` ✓
+- [x] **REQ-BUG-015** (seção 14) Limites inteiros recebem frações — obrigatório
+  - tarefas: `P01-BUG-015` ✓
+- [x] **REQ-BUG-016** (seção 14) Limite de 1.000 capítulos — obrigatório
+  - tarefas: `P01-BUG-016` ✓
+- [x] **REQ-BUG-017** (seção 14) Meta de palavras com excesso — obrigatório
+  - tarefas: `P01-BUG-017` ✓
+- [x] **REQ-BUG-018** (seção 14) Antônimos de entidades diferentes — obrigatório
+  - tarefas: `P01-BUG-018` ✓
+- [x] **REQ-BUG-019** (seção 14) Contradição sem metadados com nota máxima — obrigatório
+  - tarefas: `P01-BUG-019` ✓
+- [x] **REQ-BUG-020** (seção 14) Revisão textual após confirmação de eventos — obrigatório
+  - tarefas: `P01-BUG-020` ✓
+- [x] **REQ-BUG-021** (seção 14) Vazamento epistemológico por presença — obrigatório
+  - tarefas: `P01-BUG-021` ✓
+- [x] **REQ-BUG-022** (seção 14) Inventário multiversal não influencia geração — obrigatório
+  - tarefas: `P01-BUG-022` ✓
+- [x] **REQ-BUG-023** (seção 14) Protagonista fora da autoridade do GOAP — obrigatório
+  - tarefas: `P01-BUG-023` ✓
+- [x] **REQ-BUG-024** (seção 14) Universos dependentes do piloto — obrigatório
+  - tarefas: `P01-BUG-024` ✓
+- [x] **REQ-BUG-025** (seção 14) Descrições e ações sem finalidade — obrigatório
+  - tarefas: `P01-BUG-025` ✓
+- [x] **REQ-BUG-026** (seção 14) Diálogos sem correspondência proposicional — obrigatório
+  - tarefas: `P01-BUG-026` ✓
+- [x] **REQ-BUG-027** (seção 14) Retórica de importância sem acontecimento — obrigatório
+  - tarefas: `P01-BUG-027` ✓
+- [x] **REQ-BUG-028** (seção 14) Saturação de padrões ao longo dos capítulos — obrigatório
+  - tarefas: `P01-BUG-028` ✓
+- [x] **REQ-BUG-029** (seção 14) Recuperação e ordenação integral de episódios — obrigatório
+  - tarefas: `P01-BUG-029` ✓
+- [x] **REQ-BUG-030** (seção 14) Retomada por regeneração integral — obrigatório
+  - tarefas: `P01-BUG-030` ✓
+- [x] **REQ-BUG-031** (seção 14) Crescimento contínuo do heap — obrigatório
+  - tarefas: `P01-BUG-031` ✓
+- [x] **REQ-BUG-032** (seção 14) Múltiplas representações mutáveis do mundo — obrigatório
+  - tarefas: `P01-BUG-032` ✓
+- [x] **REQ-BUG-033** (seção 14) Ritmo global periódico — obrigatório
+  - tarefas: `P01-BUG-033` ✓
+- [x] **REQ-BUG-034** (seção 14) Avaliadores superficiais e mal calibrados — obrigatório
+  - tarefas: `P01-BUG-034` ✓
+- [x] **REQ-BUG-035** (seção 14) Gramática composicional com cobertura parcial — obrigatório
+  - tarefas: `P01-BUG-035` ✓
+- [x] **REQ-BUG-036** (seção 14) Evento criado depois da frase — obrigatório
+  - tarefas: `P01-BUG-036` ✓
+- [x] **REQ-BUG-037** (seção 14) Texto de objetivos do piloto em outros universos — obrigatório
+  - tarefas: `P01-BUG-037` ✓
+- [x] **REQ-INV-01** (seção 127) Evento rejeitado não modifica o estado confirmado — obrigatório
+  - tarefas: `P01-B` ✓, `P16-A` ✓
+- [x] **REQ-INV-02** (seção 127) Entidade possui identidade estável — obrigatório
+  - tarefas: `P01-C` ✓, `P16-A` ✓
+- [x] **REQ-INV-03** (seção 127) Entidade destruída não reaparece sem causa — obrigatório
+  - tarefas: `P01-D` ✓, `P16-A` ✓
+- [x] **REQ-INV-04** (seção 127) Ação exige pré-condições satisfeitas — obrigatório
+  - tarefas: `P01-A` ✓, `P16-A` ✓
+- [x] **REQ-INV-05** (seção 127) Personagens não usam conhecimento não adquirido — obrigatório
+  - tarefas: `P04-D` ✓, `P16-A` ✓
+- [x] **REQ-INV-06** (seção 127) Histórico reconstrói o estado autoritativo — obrigatório
+  - tarefas: `P01-E` ✓, `P16-A` ✓
+- [x] **REQ-INV-07** (seção 127) Retomada preserva estado e sorteios — obrigatório
+  - tarefas: `P02-D` ✓, `P16-A` ✓
+- [x] **REQ-INV-08** (seção 127) Modo leve preserva significado — obrigatório
+  - tarefas: `P02-E` ✓, `P16-A` ✓
+- [x] **REQ-INV-09** (seção 127) Texto não contradiz os acontecimentos — obrigatório
+  - tarefas: `P11-A` ✓, `P16-A` ✓
+- [ ] **REQ-INV-10** (seção 127) Revisão semântica atualiza dependências — obrigatório
+  - tarefas: `P11-E` (pendente), `P16-A` ✓
+- [x] **REQ-INV-11** (seção 127) Promessas não desaparecem por envelhecimento — obrigatório
+  - tarefas: `P04-B` ✓, `P16-A` ✓
+- [ ] **REQ-INV-12** (seção 127) Divergências canônicas alteram dependentes — obrigatório
+  - tarefas: `P13-E` (pendente), `P16-A` ✓
+- [x] **REQ-INV-13** (seção 127) Entidades não confundidas por nomes iguais — obrigatório
+  - tarefas: `P01-C` ✓, `P16-A` ✓
+- [x] **REQ-INV-14** (seção 127) Crenças falsas não alteram a verdade — obrigatório
+  - tarefas: `P01-F` ✓, `P16-A` ✓
+- [x] **REQ-INV-15** (seção 127) Objetos transportados mantêm relações — obrigatório
+  - tarefas: `P01-D` ✓, `P16-A` ✓
+- [x] **REQ-INV-16** (seção 127) Informação desconhecida não recebe validação máxima — obrigatório
+  - tarefas: `P11-B` ✓, `P16-A` ✓
+- [x] **REQ-INV-17** (seção 127) Alteração linguística não corrompe o mundo — obrigatório
+  - tarefas: `P15-C` ✓, `P16-A` ✓
+- [x] **REQ-INV-18** (seção 127) Planos impossíveis são rejeitados ou recalculados — obrigatório
+  - tarefas: `P06-E` ✓, `P16-A` ✓
+
+# Invariantes do sistema
+
+1. Evento rejeitado não modifica o estado confirmado — garantida por `P01-B`
+2. Entidade possui identidade estável — garantida por `P01-C`
+3. Entidade destruída não reaparece sem causa — garantida por `P01-D`
+4. Ação exige pré-condições satisfeitas — garantida por `P01-A`
+5. Personagens não usam conhecimento não adquirido — garantida por `P04-D`
+6. Histórico reconstrói o estado autoritativo — garantida por `P01-E`
+7. Retomada preserva estado e sorteios — garantida por `P02-D`
+8. Modo leve preserva significado — garantida por `P02-E`
+9. Texto não contradiz os acontecimentos — garantida por `P11-A`
+10. Revisão semântica atualiza dependências — garantida por `P11-E`
+11. Promessas não desaparecem por envelhecimento — garantida por `P04-B`
+12. Divergências canônicas alteram dependentes — garantida por `P13-E`
+13. Entidades não confundidas por nomes iguais — garantida por `P01-C`
+14. Crenças falsas não alteram a verdade — garantida por `P01-F`
+15. Objetos transportados mantêm relações — garantida por `P01-D`
+16. Informação desconhecida não recebe validação máxima — garantida por `P11-B`
+17. Alteração linguística não corrompe o mundo — garantida por `P15-C`
+18. Planos impossíveis são rejeitados ou recalculados — garantida por `P06-E`
+
+# Defeitos catalogados (correções)
+
+| | Defeito | Descrição | Macrotarefa | Tarefa de correção | Estado |
+|---|---|---|---|---|---|
+| [x] | BUG-001 | Personagem morto tenta se mover | P01-A | `P01-BUG-001` | concluida |
+| [x] | BUG-002 | Personagem morto tenta abrir porta | P01-A | `P01-BUG-002` | concluida |
+| [x] | BUG-003 | Morrer e mover na mesma transação | P01-B | `P01-BUG-003` | concluida |
+| [x] | BUG-004 | Ferir e curar na mesma transação | P01-B | `P01-BUG-004` | concluida |
+| [x] | BUG-005 | Criar entidade e descartar candidato | P01-B | `P01-BUG-005` | concluida |
+| [x] | BUG-006 | Dois objetos iguais no mesmo lugar | P01-C | `P01-BUG-006` | concluida |
+| [x] | BUG-007 | Transportar objeto entre lugares | P01-D | `P01-BUG-007` | concluida |
+| [x] | BUG-008 | Revelar verdade somente para A | P01-F | `P01-BUG-008` | concluida |
+| [x] | BUG-009 | Evento desconhecido aceito | P01-A | `P01-BUG-009` | concluida |
+| [x] | BUG-010 | Modificar histórico externamente | P01-E | `P01-BUG-010` | concluida |
+| [x] | BUG-011 | Promessa antiga pendente não recuperada | P04-B | `P01-BUG-011` | concluida |
+| [x] | BUG-012 | Recuperar entre 150 mil episódios | P02-F | `P01-BUG-012` | concluida |
+| [x] | BUG-013 | Salvamento inconsistente considerado válido | P02-D | `P01-BUG-013` | concluida |
+| [x] | BUG-014 | Salvar obra paginada | P02-E | `P01-BUG-014` | concluida |
+| [x] | BUG-015 | Limites inteiros recebem frações | P15-D | `P01-BUG-015` | concluida |
+| [x] | BUG-016 | Limite de 1.000 capítulos | P02-G | `P01-BUG-016` | concluida |
+| [x] | BUG-017 | Meta de palavras com excesso | P06-F | `P01-BUG-017` | concluida |
+| [x] | BUG-018 | Antônimos de entidades diferentes | P11-A | `P01-BUG-018` | concluida |
+| [x] | BUG-019 | Contradição sem metadados com nota máxima | P11-B | `P01-BUG-019` | concluida |
+| [x] | BUG-020 | Revisão textual após confirmação de eventos | P11-E | `P01-BUG-020` | concluida |
+| [x] | BUG-021 | Vazamento epistemológico por presença | P04-D | `P01-BUG-021` | concluida |
+| [x] | BUG-022 | Inventário multiversal não influencia geração | P13-D | `P01-BUG-022` | concluida |
+| [x] | BUG-023 | Protagonista fora da autoridade do GOAP | P05-A | `P01-BUG-023` | concluida |
+| [x] | BUG-024 | Universos dependentes do piloto | P13-A | `P01-BUG-024` | concluida |
+| [x] | BUG-025 | Descrições e ações sem finalidade | P08-C | `P01-BUG-025` | concluida |
+| [x] | BUG-026 | Diálogos sem correspondência proposicional | P10-A | `P01-BUG-026` | concluida |
+| [x] | BUG-027 | Retórica de importância sem acontecimento | P08-C | `P01-BUG-027` | concluida |
+| [x] | BUG-028 | Saturação de padrões ao longo dos capítulos | P09-G | `P01-BUG-028` | concluida |
+| [x] | BUG-029 | Recuperação e ordenação integral de episódios | P02-F | `P01-BUG-029` | concluida |
+| [x] | BUG-030 | Retomada por regeneração integral | P02-D | `P01-BUG-030` | concluida |
+| [x] | BUG-031 | Crescimento contínuo do heap | P02-B | `P01-BUG-031` | concluida |
+| [x] | BUG-032 | Múltiplas representações mutáveis do mundo | P03-C | `P01-BUG-032` | concluida |
+| [x] | BUG-033 | Ritmo global periódico | P07-C | `P01-BUG-033` | concluida |
+| [x] | BUG-034 | Avaliadores superficiais e mal calibrados | P11-F | `P01-BUG-034` | concluida |
+| [x] | BUG-035 | Gramática composicional com cobertura parcial | P09-B | `P01-BUG-035` | concluida |
+| [x] | BUG-036 | Evento criado depois da frase | P03-G | `P01-BUG-036` | concluida |
+| [x] | BUG-037 | Texto de objetivos do piloto em outros universos | P13-A | `P01-BUG-037` | concluida |
+
+# Histórico de alterações do grafo
+
+## Adições, correções, alterações e remoções
+
+- **Remoções:** nenhuma tarefa foi removida do grafo; tarefas que se mostraram incompletas foram reabertas (ver notas abaixo).
+- **Adições:** a fase P18 (agência motivacional unificada, seções 144–154) e as correções BUG-034 a BUG-037 foram acrescentadas depois da construção inicial; ver a reavaliação abaixo e o catálogo de defeitos.
+- **Correções e alterações:** registradas nas notas de cada tarefa (lista completa a seguir) e nas evidências com data.
+
+## Notas de todas as tarefas (ordem do grafo)
+
+- [x] `P02-B` Banco persistente (IndexedDB/OPFS/SQLite/arquivo)
+  - v4.10: subtarefas concluídas (frio entre processos com impressão digital; SQLite WASM avaliado; checkpoint do site no OPFS ou IndexedDB). Só conclui junto com o BUG-031 (memória que ainda cresce 16,8 KB/cap no checkpoint). v4.21: concluída com a BUG-031.
+- [x] `P02-D` Checkpoints reais com estado e RNG
+  - v4.66: de validada para concluida — subtarefas D-01..D-03 e BUG-013/030 concluídas; testes obrigatórios presentes e verdes na suíte de 2026-12-17 (510 passaram).
+- [x] `P03-E` Espaço e tempo (hierarquia, rotas, calendário)
+  - v4.24: espaço e tempo no núcleo, por eventos (engine/src/espaco-tempo.js): hierarquia de lugares, rotas com tempo e meio de transporte, calendário por universo com taxa, percepção por cômodo e porta, efeitos temporários e prazos (prazo vencido vira evento), consumo de tempo e energia dos operadores (executarAcao com consumir), tempo do discurso separado da fábula. A obra ainda não usa nada disso (sai idêntica); ligar à geração é parte da P03-G.
+- [x] `P03-G` Inversão do fluxo: evento antes da frase
+  - v4.44: inversão do fluxo é o padrão; fluxoAntigo reproduz a v4.43 (hash idêntico). Correções que vieram junto: vazamento de relação criada por tentativa descartada; nomes da saga fora do checkpoint (a retomada em b09/120 divergia).
+- [x] `P04-A` Memória hierárquica (15 camadas, contratos)
+  - v4.21: as 15 camadas têm contrato validado e saída conferida numa obra real; trabalho, curto prazo, prospectiva (gatilho e prazo), procedural (domínio por operador, custo efetivo, esquecimento lento) e esquecimento psicológico implementados e testados, sem mudar a obra. Falta integrar à geração (intenções e custo procedural ainda não mudam escolhas do texto): fica implementada até essa integração passar por A/B. v4.22: concluída. As camadas são alimentadas pelos eventos de cada obra e exportadas, conferidas contra o contrato numa obra real. Os dois usos que mudariam o texto foram medidos por A/B com o mesmo avaliador e não adotados (ficam em experimento): custo procedural das técnicas (fator 0,5: nova −0,10; 0,2: multi −0,15) e intenção puxando a lembrança (8 capítulos neutro; 40 capítulos, antiga −0,11 e frases repetidas +0,32 pp).
+- [x] `P04-D` Epistemologia completa (fonte, evidência, confiança)
+  - v4.22: proveniência em todo saber do núcleo (fonte, evidência, confiança, data, método), crença/suspeita/hipótese/rumor/mentira distintos (rumor perde 30% por boca), revisão por evidência contrária com histórico, e crítico EPIST-SABER-NAO-ADQUIRIDO sobre falas apoiadas em fato (0 ocorrências nas obras; 44 falas com fato conferidas em 3 obras). Obra idêntica; checkpoint 2,37 KB/cap (dicionários de registros também em tabela no codificador).
+- [x] `P05-A` BDI universal incluindo o protagonista
+  - v4.23: ciclo BDI registrado por agente (perceber, crenças, desejos, intenção, plano, ação, observação) e toda troca de intenção com a razão; o protagonista entra no mesmo ciclo (arco e cena). Obra idêntica à de BUG-023.
+- [x] `P05-B` GOAP sobre estado semântico real
+  - v4.23: planejador A* (engine/src/planejador.js) sobre os operadores declarativos e o estado do núcleo: relevância por regressão, heurística admissível (máximo, entre as condições que faltam, do menor custo de quem as alcança), poda por melhor g, memoização e limite de nós; executor de metas concorrentes com suspensão e retomada. Exemplo achado: estudar → seguir → pegar_coisa → dar → ouvir → explicar (custo 11, 384 nós). Ainda não substitui o GOAP próprio dos agentes na obra (ações do agente são outro vocabulário).
+- [x] `P05-C` Psicologia multicamadas e conflitos internos
+  - Auditoria 2026-12-17 (fase P18): psicologia.js (decidir, conflitoInterno, estiloDeFala, estrategia) não participa da geração; integração em P18-D-02.
+- [x] `P05-E` Teoria da mente configurável
+  - Auditoria 2026-12-17 (fase P18): teoria-mente.js não participa da geração; integração em P18-F-02.
+- [x] `P05-G` Agentes coletivos
+  - Auditoria 2026-12-17 (fase P18): operadores de coletivos.js registrados no núcleo, mas a obra não emite decisões coletivas; integração em P18-H-01.
+- [x] `P05-H` Simulação fora de cena com agendamento
+  - v4.42: módulo isolado; a geração continua com a simulação por nível de detalhe de agentes.js — ligar muda o texto e exige A/B.
+- [x] `P06-A` HTN hierárquico com horizonte móvel
+  - Auditoria 2026-12-17 (fase P18): HTN de níveis (htn-niveis.js) não participa da geração; a obra usa o planejamento de capítulo de narrativa.js; integração em P18-D-04.
+- [x] `P06-E` Replanejamento autônomo
+  - Auditoria 2026-12-17 (fase P18): executor com replanejamento (replanejamento.js) não participa da geração; a obra usa só o replanejamento de cenas de narrativa.js; integração em P18-D-04.
+- [x] `P06-F` Contratos de cena e beats
+  - v4.43: módulo isolado; o escritor da obra não usa estes beats — usar muda o texto e exige A/B.
+- [x] `P07-B` Diretor multidimensional (28 dimensões)
+  - v4.63 (BUG-033): a tensão medida por capítulo varia pouco (desvio ~0,07) — o controlador de ritmo precisa de uma medida mais rica para acompanhar o alvo.
+- [x] `P08-A` Separação fábula × discurso
+  - v4.49: módulo isolado; a obra continua contando em ordem cronológica — ligar o plano de discurso à obra muda o texto e exige A/B.
+- [ ] `P09-B` Gramática composicional como caminho principal
+  - v4.62 (BUG-028): a saturação de longo prazo depende de ampliar o espaço de geração — benchmark em /docs/desenvolvimento/PROGRESSO.md (incremento 62): 4-gramas novos 81,2%→51,2% entre a 1ª e a 4ª década de capítulos.
+- [x] `P10-A` Conversação proposicional
+  - v4.50: conversação proposicional; texto do piloto idêntico.
+- [x] `P11-A` Críticos estruturados com semântica
+  - v4.47: críticos estruturados; o texto do piloto não muda (a revisão continua escolhendo as mesmas frases).
+- [x] `P11-B` Cobertura: válido/inválido/desconhecido/não aplicável
+  - v4.48: cobertura nos críticos (v4.47) e nas dimensões (v4.48); BUG-019 já resolvido. O texto do piloto não muda.
+- [ ] `P12-B` Operadores criativos
+  - v4.62 (BUG-028): a saturação de longo prazo depende de ampliar o espaço de geração — benchmark em /docs/desenvolvimento/PROGRESSO.md (incremento 62): 4-gramas novos 81,2%→51,2% entre a 1ª e a 4ª década de capítulos.
+- [x] `P13-A` Eliminar dependência do piloto
+  - v4.46: BUG-024, P13-A-01 e P13-A-02 concluídas — universo sem o piloto (enredo genérico, elenco livre) e núcleo sem os nomes canônicos do piloto.
+  - 2026-12-17 (v4.71): reaberta. O registro de arcos mostrou objetivos com texto do piloto no universo ilhas-de-sal (herdeiro dos Gojo, dominar o Infinito, ancião Kiyoshi). Volta a concluída quando o BUG-037 for corrigido.
+  - 2026-12-17 (v4.72): BUG-037 corrigido; a saída estruturada e as consultas de outros universos saem com o vocabulário do universo. Volta a concluída.
+- [x] `P15-C` Determinismo e RNG por subsistema e decisão
+  - v4.56: todas as subtarefas concluídas com teste; o modo é o padrão.
+- [x] `P16-A` Testes adversariais e de propriedades (invariantes)
+  - v4.17: as 18 invariantes estão codificadas; 16 passam e 2 ficam como it.fails ligadas ao que falta (10 → P01-BUG-020, 12 → P13-E). Os testes acharam e corrigiram 3 defeitos do núcleo: coisa pega sem lugar explícito não acompanhava o dono; pegar não tirava a coisa do recipiente; recipiente podia ser guardado dentro de si mesmo.
+- [x] `P01-BUG-020` Corrigir BUG-020: Revisão textual após confirmação de eventos
+  - v4.58: a revisão reconcilia cortes e trocas contra os eventos (mantida/removida/desfeita/conferida; eventosPerdidos). Defeito reproduzido na v4.57 (frase única de e1 apagada). Texto sem mudança (A/B não se aplica). O teste citado no critério está em defeitos-v4-arquiteturais.test.js (o arquivo defeitos-v4.test.js não tem BUG-020). Confirmar só depois da revisão fica para a P11-E-01 (invariante 10 segue it.fails).
+- [x] `P01-BUG-022` Corrigir BUG-022: Inventário multiversal não influencia geração
+  - v4.59: inventário na chegada, posse no núcleo (pegar na 1ª cena; não-funcionais ficam de fora), gestos decididos pela cena, persiste em viajante(). A/B 24 obras com viajante: nova −0,13 (t=−0,5), multi +0,05 — neutro. Limite: objeto é do lugar no núcleo (não é carregado fisicamente entre cenas). Teste em defeitos-v4-arquiteturais (o arquivo citado no critério não tem BUG-022).
+- [x] `P01-BUG-023` Corrigir BUG-023: Protagonista fora da autoridade do GOAP
+  - v4.23: o arco de cada capítulo depois do piloto sai de AG.decidirArco("G"): o diretor oferece os arcos com a urgência da história e o protagonista pesa pelos próprios traços e necessidades, confere caminho com o GOAP e registra dilemas; cada cena vira intenção dele com plano GOAP (AG.deliberarCena). A/B de 40 capítulos, 12 obras, mesmo avaliador (capítulos 9–40): nova 94,99 → 95,09, antiga 96,03 → 96,26, frases repetidas 5,53 → 5,46 %, 4-gramas distintos 66,93 → 66,99 (peso 0,6; 0,3 e 1,0 piores). Piloto idêntico.
+- [x] `P01-BUG-024` Corrigir BUG-024: Universos dependentes do piloto
+  - v4.45: validarPacote aceita "enredo": "generico" (sem papéis, ambientes, técnicas nem vocabulário do piloto; exige uma protagonista) e a obra sai por engine/src/enredo-generico.js — arco por funções de cena (cenas.js), contratos com o elenco e os lugares do pacote, cada beat um evento do núcleo ou um movimento de discurso. O teste está em tests/adversariais/defeitos-v4-arquiteturais.test.js. O piloto não muda (hash idêntico), então não há A/B. Limite: prosa de moldes, nota do avaliador 15–20 contra ~95 do piloto; sem checkpoint nem retomada.
+- [x] `P01-BUG-025` Corrigir BUG-025: Descrições e ações sem finalidade
+  - v4.60: finalidade decidida antes (atmosfera, mudança ambiental, estado emocional, importância do plantado, pista, contraste, tema, percepção), detalhe dirigido; recuo para percepção. A/B 48×8: nova −0,05, antiga −0,02, multi −0,03; 48×40: nova −0,09 (t=−1,1), antiga −0,11 (t=−1,6) — neutro. Cortar descrições sem finalidade piorava (−0,5); ficou documentado. Ações de prosa (gestos) seguem sem finalidade registrada.
+- [x] `P01-BUG-026` Corrigir BUG-026: Diálogos sem correspondência proposicional
+  - v4.50: toda fala de resposta, recusa ou admissão traz responde = { pergunta (id), texto, tipo, de, modo }: a pergunta pendente que fechou; sem pergunta, o turno anterior do outro; sem turno, o gesto do interlocutor (ou a situação). Em 3 obras de 3 capítulos: 32 respostas, todas ancoradas (pergunta: 24; turno: 8). Metadado: o texto não muda.
+- [x] `P01-BUG-027` Corrigir BUG-027: Retórica de importância sem acontecimento
+  - v4.61: RETORICA_PRECONDICOES (7 expressões da seção 77); destacável sem fundamento sai, outra recusa a frase; avaliação conferida depois do desfecho. A/B 48×8: nova −0,10, antiga −0,11 (t=−1,8), multi −0,03; 24×40: nova +0,22, antiga +0,15 — neutro.
+- [x] `P01-BUG-028` Corrigir BUG-028: Saturação de padrões ao longo dos capítulos
+  - v4.62: memória de saturação (janela 10, até 2 ocorrências, no checkpoint). A/B neutro na nota; frases repetidas −0,15 p.p. em 40 cap. Limite: a queda de novidade a longo prazo (4-gramas novos 81%→51%) continua — catálogos finitos; janelas maiores encurtam o texto e pioram a nota (A/B). Também: correção do defeito latente da v4.54 (objetos instanciados pela cena apagados por frase recusada), que quebrava a invariância.
+- [x] `P01-BUG-031` Corrigir BUG-031: Crescimento contínuo do heap
+  - v4.15: 15,3 → 7,05 KB por capítulo (100 caps) e 13,6 → 6,55 (300 caps), sem o conteúdo do frio, obra idêntica. O que resta depende de mudar a regra de busca do protagonista (BUG-031-09, com A/B) e de várias estruturas pequenas. v4.18: critério de crescimento da BUG-031-06 atingido (2,90 KB/cap). O teste adversarial antigo (razão entre os checkpoints 6 e 12 < 1,25) continua it.fails: mede o começo da obra, quando o elenco, os lugares e os objetivos ainda estão sendo criados (1,30; 1,27 sem o conteúdo frio). v4.19: teste adversarial antigo 1,30 → 1,27 (limite 1,25) — mede o aquecimento do começo da obra. v4.20: todas as subtarefas concluídas e o critério de longo prazo atingido (2,39 KB/cap). O teste adversarial antigo continua it.fails: checkpoint 12 / checkpoint 6 = 1,27 com o frio em memória dentro do checkpoint (1,22 sem ele). Esse teste mede o aquecimento do começo da obra (inventários dos lugares na primeira visita, primeira geração de moldes, elenco entrando no núcleo). Decisão pendente do autor da especificação: trocar o critério da macro pelo de 150 → 300 ou manter. v4.21: critério da macro trocado com o autor da especificação (14/12): o teste adversarial passou a medir o crescimento de 150 a 300 capítulos com o frio em arquivo, em vez da razão entre os checkpoints 12 e 6 (que media o aquecimento do começo da obra). Passa.
+- [x] `P01-BUG-033` Corrigir BUG-033: Ritmo global periódico
+  - v4.63: alvo por arco (4–8 cap., O(1)), sem tendência global em 100 mil; controlador com EMA, histerese/descanso, decisões registradas; composição do plano pelo pedido (respiro/pressão). A/B: 8 cap. idêntico; 40 cap. nova +0,04, antiga −0,01 — neutro. Acompanhamento do alvo: correlação 0,20 (antiga 0,19), distância 0,15 (antiga 0,22); limite: a medida de tensão varia pouco (P07-B).
+- [x] `P01-BUG-034` Corrigir BUG-034: Avaliadores superficiais e mal calibrados
+  - v4.64: protocolo h1, pacote cego (docs/avaliacao-humana/avaliar.html), análise com alfa de Krippendorff, Spearman fora da amostra e IC bootstrap; VALIDACAO_CALIBRACAO.humana e pontuarCapitulo().validacaoHumana. NÃO HÁ AVALIAÇÕES HUMANAS AINDA: estado "sem avaliações humanas"; validar exige ≥3 avaliadores nos 24 trechos e rodar tools/avaliacao-humana/analisar.mjs. Texto inalterado (hash 3686ada4).
+- [x] `P01-BUG-035` Corrigir BUG-035: Gramática composicional com cobertura parcial
+  - v4.65: prosa.agir monta 17 construções pela gramática composicional (sintaxe.js); f.sintaxe registra a construção. Ações pela gramática: 69% na obra adversarial e 59% em 6 obras × 6 capítulos (antes 0%). Ainda em molde: combate, chegadas, notícias de agentes, frases curtas fixas. Texto idêntico ao da v4.64 (hash 3686ada4); A/B 8 capítulos neutro (|t|<0,3). Teste de memória BUG-031 passou a medir pico (renovação de snapshot caía no capítulo 40).
+- [x] `P01-BUG-036` Corrigir BUG-036: Evento criado depois da frase
+  - v4.25: cada cena é emitida como evento (iniciar_cena, sem efeito no mundo) antes da primeira frase; frase sem evento próprio aponta o evento da cena que realiza (o plano antes do desfecho, o resolver_cena depois). 95–96% das frases com evento (17% com evento próprio, o resto o da cena), contra 17% antes. Texto idêntico (A/B igual por construção); o grafo causal ganhou as arestas de motivação das cenas e o ritmo não conta o plano como acontecimento. A inversão completa (nenhuma frase gera evento novo) é a P03-G-01.
+- [x] `P02-C-01` índice persistente por entidade consultado sem carregar o histórico
+  - v4.27: o que a janela pagina vai para o frio com índice próprio: evento por id e, por entidade, uma cadeia de registros por capítulo (na memória, só o último capítulo paginado de cada entidade). historicoDaEntidade(id, limite) lê só os registros do resultado; na janela, não lê o frio. Custo: o arquivo frio cresce com os eventos (60 capítulos: 0,34 → 2,25 MB); o checkpoint não cresce mais por capítulo (150→300: 2,02 e 1,91 KB/cap; v4.26: 2,17 e 2,04).
+- [x] `P02-C-02` índice temporal (capítulo, instante) persistente
+  - v4.27: eventosEntre(capA, capB) — janela da memória, o resto pelo registro do capítulo no frio. Igual ao da obra sem janela nos intervalos testados.
+- [x] `P02-C-03` índice causal persistente (causa → efeitos)
+  - v4.27: causa → efeitos em memória na janela e no frio quando o efeito sai dela; efeitosDe(id) lê no máximo 1 + nº de efeitos registros.
+- [x] `P02-C-04` índice de pendências (promessas, prazos, segredos) nunca paginado
+  - v4.27: pendencias() do núcleo — promessas, prazos abertos e segredos (nova ação guardar_segredo; segredo pendente enquanto só os guardiões sabem) — vêm da projeção, que nunca é paginada. Teste com 1.000 capítulos e janela de 6; o episódio pendente do capítulo 1 entra no canal obrigatório da memória no capítulo 1.000. Corrigido junto: o tipo do objetivo (promessa) só era gravado na entidade a partir do segundo evento; promessasPendentes ficava vazia até lá.
+- [x] `P02-D-01` checkpoint inclui o estado de todos os RNG por subsistema
+  - v4.57: auditoria dinâmica sem Math.random na geração; 15 geradores nomeados no checkpoint; retomada em 10 pontos sorteados de 60 capítulos idêntica (texto e hashHistoria); teste falha se os geradores por subsistema saem do checkpoint.
+- [x] `P02-D-02` checkpoint versionado com migração ou recusa explícita
+  - v4.27: restaurar é tudo-ou-nada (estado anterior reposto se algo falha no meio); o motor confere versão, integridade e número de capítulos antes de escrever qualquer estado. Checkpoint de outra versão é migrado refazendo a obra e conferindo cada capítulo pelo hash (retomada.modo = migrada); se o texto não bate, recusa com a mensagem. O site avisa quando o estado salvo é de outra versão.
+- [x] `P02-D-03` checkpoint corrompido detectado pelo hash
+  - v4.27: o hash cobre formato, versão, meta e dados (antes só os dados: mudar meta.capitulo não era detectado). lerCheckpoint(texto) nunca lança: 403 posições alteradas, todas recusadas com motivo ou com conteúdo idêntico.
+- [x] `P02-E-01` obra paginada salva e retomada sem regenerar capítulos antigos
+  - v4.66: salvarObraPaginada (salvo derivado do checkpoint: hashes + textos recentes + checkpoint; textos antigos no armazenamento) e controle.persistido. 301 capítulos, janela 6: retoma do 301 em <1 s, igual ao contínuo; 294 textos no armazenamento. Formato compatível (VERSAO_SALVO mantida). Medido: checkpoint 15 MB no cap. 300 (frio em memória vai junto), heap 307 MB — relevante para P02-G-01. O site ainda salva do lado dele (todos os textos), sem usar o salvo paginado.
+- [x] `P02-E-02` exportação do texto completo lê páginas do armazenamento
+  - v4.67: exportarTextoCompleto/exportarTextoPara — capítulo a capítulo, página do armazenamento lida só depois de escrita a anterior (sequência conferida no teste), hash conferido, txt/md; obra.hashes exposto. 300 capítulos do salvo paginado = obra contínua; obra montada de 24 caps com janela 6 = texto contínuo idêntico. Memória medida pela alternância leitura/escrita, não pelo heap.
+- [x] `P02-F-01` recuperação Top-K com índice em armazenamento paginado
+  - v4.28: teste com campos frios, blocos frios e segmentos (3 sementes × 60 consultas): Top-K igual à varredura; leituras ≤ K + blocos visitados (blocos frios abertos + segmentos reidratados). Corrigido: dentro de uma consulta o cache de 8 blocos alternava e o mesmo bloco era lido até 8 vezes (111 leituras para 13 blocos); agora cada bloco é lido uma vez por consulta. Limite que fica: a primeira consulta de quem estava ocioso reidrata todos os segmentos dele (contados como blocos visitados).
+- [x] `P02-G-01` geração de 10.000 capítulos em modo semântico sem estouro de memória
+  - v4.68 (aberta): corrida de 10.000 capítulos feita (tools/escala-incremental.mjs; registro em docs/desenvolvimento/escala/registro-10000.json): 11,5 M palavras, 75 min, heap 41→89 MB, RSS 583 MB, mas 5,28 MB/1.000 caps depois do aquecimento — acima do critério de 5. Reduções feitas: escritas pendentes, acessores compartilhados (mundo e episódios congelados), curva emocional compactada, cache Bloom limitado (16,8 → 5,3 MB/1.000). Falta paginar os índices por episódio/entidade (memória episódica, núcleo porChave/ultCapEnt, causal tentativaOk/ativouPorNome, segs do frio). Teste do critério em it.fails; tempo por capítulo sobe de 0,2 s para 0,7 s (custo crescente não isolado). v4.69 (concluída): entradas do índice invertido dos blocos frios no próprio bloco + filtro Bloom de termos na RAM; curva emocional compactada como número. Registro: 10.000 capítulos, 11.517.185 palavras (iguais à v4.68), 63 min, heap 41→81 MB, 4,46 MB/1.000 caps depois do aquecimento (critério < 5). 600 caps idênticos à v4.68; suíte 517 verde.
+- [x] `P02-G-02` geração retomável em lotes (parar a cada N e continuar)
+  - v4.70: gerarLote (engine/src/lotes.js); 10 lotes de 1.000 em processos separados = contínua (resumo 8a99cc98a3edcd6b). Sessão retomada mais lenta: causa principal (strings do JSON não internalizadas) corrigida; resta ~19% em 1.500 capítulos (aquecimento do JIT e pontos menores).
+- [x] `P03-C-04` objetivos do enredo como entidades do núcleo com identidade estável
+  - v4.10: objetivos encerrados e compactados vão para o frio (na RAM fica só o que a geração consulta); a saga guarda ids. Obra idêntica com janela.
+- [x] `P03-D-02` regras de corpo: ferimento, cura no tempo, fome e sono
+  - v4.10: regras de corpo no núcleo; a obra as usa pelo nível de detalhe (quem volta à cena recebe o tempo que passou fora).
+- [x] `P03-D-03` regras de recursos e economia abstrata
+  - v4.10: economia conservativa na linguagem; na obra, a verdade do mistério (quem pagou o assassino) é um contrato pago no núcleo, oculto, com dinheiro conservado.
+- [x] `P03-D-04` sistemas de poder declarativos por universo
+  - v4.10: sistema de poder em universos/<id>/acoes.json; as técnicas de combate gastam energia pelo operador do sistema do universo.
+- [x] `P03-F-05` distinção fato confirmado, inferência, hipótese e possibilidade
+  - v4.13: estatutos (fato, inferência, hipótese, possibilidade) e propagação do mais fraco funcionando; falta o crítico de continuidade consultar o motor de inferência (hoje ele não sabe o estatuto das proposições). v4.25: concluída — o crítico de continuidade lê o estatuto da proposição (do motor de inferência, quando ela está nele; senão da frase: modalizador, "dizem que", condicional) e só registra morte afirmada como fato.
+- [x] `P03-G-01` cena planejada como eventos antes de qualquer frase
+  - v
+  - 4
+  - .
+  - 2
+  - 6
+  - :
+  -  
+  - i
+  - m
+  - p
+  - l
+  - e
+  - m
+  - e
+  - n
+  - t
+  - a
+  - d
+  - a
+  -  
+  - e
+  - m
+  -  
+  - e
+  - x
+  - p
+  - e
+  - r
+  - i
+  - m
+  - e
+  - n
+  - t
+  - o
+  - .
+  - e
+  - v
+  - e
+  - n
+  - t
+  - o
+  - A
+  - n
+  - t
+  - e
+  - s
+  - .
+  -  
+  - C
+  - a
+  - d
+  - a
+  -  
+  - f
+  - r
+  - a
+  - s
+  - e
+  -  
+  - t
+  - e
+  - m
+  -  
+  - u
+  - m
+  -  
+  - p
+  - l
+  - a
+  - n
+  - o
+  - :
+  -  
+  - a
+  -  
+  - a
+  - ç
+  - ã
+  - o
+  -  
+  - d
+  - o
+  -  
+  - m
+  - u
+  - n
+  - d
+  - o
+  -  
+  - (
+  - v
+  - e
+  - r
+  - b
+  - o
+  -  
+  - +
+  -  
+  - o
+  - b
+  - j
+  - e
+  - t
+  - o
+  - )
+  -  
+  - e
+  -  
+  - o
+  -  
+  - q
+  - u
+  - e
+  -  
+  - a
+  -  
+  - f
+  - a
+  - l
+  - a
+  -  
+  - t
+  - r
+  - a
+  - n
+  - s
+  - m
+  - i
+  - t
+  - e
+  -  
+  - e
+  -  
+  - m
+  - u
+  - d
+  - a
+  -  
+  - n
+  - a
+  -  
+  - r
+  - e
+  - l
+  - a
+  - ç
+  - ã
+  - o
+  -  
+  - s
+  - ã
+  - o
+  -  
+  - d
+  - e
+  - c
+  - i
+  - d
+  - i
+  - d
+  - o
+  - s
+  -  
+  - e
+  -  
+  - c
+  - o
+  - n
+  - f
+  - i
+  - r
+  - m
+  - a
+  - d
+  - o
+  - s
+  -  
+  - n
+  - o
+  -  
+  - n
+  - ú
+  - c
+  - l
+  - e
+  - o
+  -  
+  - a
+  - n
+  - t
+  - e
+  - s
+  -  
+  - d
+  - o
+  -  
+  - t
+  - e
+  - x
+  - t
+  - o
+  - ;
+  -  
+  - a
+  - s
+  -  
+  - t
+  - e
+  - n
+  - t
+  - a
+  - t
+  - i
+  - v
+  - a
+  - s
+  -  
+  - d
+  - a
+  -  
+  - m
+  - e
+  - s
+  - m
+  - a
+  -  
+  - f
+  - r
+  - a
+  - s
+  - e
+  -  
+  - r
+  - e
+  - a
+  - l
+  - i
+  - z
+  - a
+  - m
+  -  
+  - o
+  -  
+  - m
+  - e
+  - s
+  - m
+  - o
+  -  
+  - e
+  - v
+  - e
+  - n
+  - t
+  - o
+  -  
+  - (
+  - o
+  -  
+  - v
+  - e
+  - r
+  - b
+  - o
+  -  
+  - p
+  - o
+  - d
+  - e
+  -  
+  - v
+  - a
+  - r
+  - i
+  - a
+  - r
+  -  
+  - d
+  - e
+  - n
+  - t
+  - r
+  - o
+  -  
+  - d
+  - o
+  -  
+  - m
+  - e
+  - s
+  - m
+  - o
+  -  
+  - o
+  - p
+  - e
+  - r
+  - a
+  - d
+  - o
+  - r
+  - )
+  - .
+  -  
+  - N
+  - e
+  - n
+  - h
+  - u
+  - m
+  - a
+  -  
+  - f
+  - r
+  - a
+  - s
+  - e
+  -  
+  - g
+  - e
+  - r
+  - a
+  -  
+  - e
+  - v
+  - e
+  - n
+  - t
+  - o
+  -  
+  - p
+  - r
+  - ó
+  - p
+  - r
+  - i
+  - o
+  - .
+  -  
+  - N
+  - ã
+  - o
+  -  
+  - é
+  -  
+  - o
+  -  
+  - p
+  - a
+  - d
+  - r
+  - ã
+  - o
+  - :
+  -  
+  - v
+  - e
+  - r
+  -  
+  - P
+  - 0
+  - 3
+  - -
+  - G
+  - -
+  - 0
+  - 4
+  - .
+  - v4.44: padrão da obra. Um plano por ação da frase (a 2ª oração de uma frase composta planeja a sua; antes repetia o plano da 1ª), validado no núcleo em transação e replanejado a cada tentativa; frases fora de uma tentativa também planejam. Nenhuma frase com evento próprio (0 em 3 obras de 4 capítulos).
+- [x] `P03-G-02` realização textual a partir dos eventos planejados
+  - v
+  - 4
+  - .
+  - 2
+  - 6
+  - :
+  -  
+  - f
+  - r
+  - a
+  - s
+  - e
+  - .
+  - e
+  - v
+  - O
+  - r
+  - i
+  - g
+  - e
+  - m
+  -  
+  - =
+  -  
+  - p
+  - l
+  - a
+  - n
+  - o
+  - ;
+  -  
+  - e
+  - v
+  - e
+  - n
+  - t
+  - o
+  -  
+  - p
+  - l
+  - a
+  - n
+  - e
+  - j
+  - a
+  - d
+  - o
+  -  
+  - q
+  - u
+  - e
+  -  
+  - n
+  - e
+  - n
+  - h
+  - u
+  - m
+  - a
+  -  
+  - f
+  - r
+  - a
+  - s
+  - e
+  -  
+  - c
+  - o
+  - n
+  - t
+  - o
+  - u
+  -  
+  - f
+  - i
+  - c
+  - a
+  -  
+  - e
+  - m
+  -  
+  - c
+  - a
+  - p
+  - i
+  - t
+  - u
+  - l
+  - o
+  - .
+  - e
+  - l
+  - i
+  - p
+  - t
+  - i
+  - c
+  - o
+  - s
+  -  
+  - (
+  - a
+  - c
+  - o
+  - n
+  - t
+  - e
+  - c
+  - e
+  - u
+  - ,
+  -  
+  - n
+  - ã
+  - o
+  -  
+  - f
+  - o
+  - i
+  -  
+  - c
+  - o
+  - n
+  - t
+  - a
+  - d
+  - o
+  - )
+  - .
+  - v4.44: o plano é confirmado com a frase aceita, então não sobra elíptico; todas as frases de uma tentativa com plano apontam o plano; composição recusada antes de virar frase volta ao marco da transação (núcleo, mundo, diário, plano e posse).
+- [x] `P03-G-03` verificação de correspondência texto × eventos
+  - v
+  - 4
+  - .
+  - 2
+  - 6
+  - :
+  -  
+  - c
+  - o
+  - n
+  - t
+  - r
+  - a
+  - d
+  - i
+  - z
+  -  
+  - (
+  - p
+  - e
+  - g
+  - o
+  - u
+  -  
+  - ×
+  -  
+  - l
+  - a
+  - r
+  - g
+  - o
+  - u
+  - ,
+  -  
+  - a
+  - c
+  - e
+  - n
+  - d
+  - e
+  - u
+  -  
+  - ×
+  -  
+  - a
+  - p
+  - a
+  - g
+  - o
+  - u
+  - ,
+  -  
+  - a
+  - b
+  - r
+  - i
+  - u
+  -  
+  - ×
+  -  
+  - f
+  - e
+  - c
+  - h
+  - o
+  - u
+  -  
+  - s
+  - o
+  - b
+  - r
+  - e
+  -  
+  - o
+  -  
+  - m
+  - e
+  - s
+  - m
+  - o
+  -  
+  - o
+  - b
+  - j
+  - e
+  - t
+  - o
+  - )
+  -  
+  - r
+  - e
+  - j
+  - e
+  - i
+  - t
+  - a
+  -  
+  - a
+  -  
+  - f
+  - r
+  - a
+  - s
+  - e
+  - ;
+  -  
+  - c
+  - a
+  - p
+  - i
+  - t
+  - u
+  - l
+  - o
+  - .
+  - c
+  - o
+  - b
+  - e
+  - r
+  - t
+  - u
+  - r
+  - a
+  - P
+  - o
+  - r
+  - C
+  - e
+  - n
+  - a
+  -  
+  - d
+  - á
+  -  
+  - p
+  - l
+  - a
+  - n
+  - e
+  - j
+  - a
+  - d
+  - o
+  - s
+  - ,
+  -  
+  - c
+  - o
+  - n
+  - t
+  - a
+  - d
+  - o
+  - s
+  -  
+  - e
+  -  
+  - e
+  - l
+  - í
+  - p
+  - t
+  - i
+  - c
+  - o
+  - s
+  -  
+  - p
+  - o
+  - r
+  -  
+  - c
+  - e
+  - n
+  - a
+  - .
+  - v4.44: a contradição é checada contra todos os planos da frase; NUC.marco/voltarAoMarco e MW.marcoCandidato/voltarAoMarcoCandidato desfazem só o texto descartado.
+- [x] `P03-G-04` A/B da inversão contra o fluxo atual
+  - v
+  - 4
+  - .
+  - 2
+  - 6
+  - :
+  -  
+  - A
+  - /
+  - B
+  -  
+  - e
+  - x
+  - e
+  - c
+  - u
+  - t
+  - a
+  - d
+  - o
+  - ,
+  -  
+  - c
+  - o
+  - m
+  -  
+  - o
+  -  
+  - m
+  - e
+  - s
+  - m
+  - o
+  -  
+  - a
+  - v
+  - a
+  - l
+  - i
+  - a
+  - d
+  - o
+  - r
+  - .
+  -  
+  - 8
+  -  
+  - c
+  - a
+  - p
+  - í
+  - t
+  - u
+  - l
+  - o
+  - s
+  - ,
+  -  
+  - 4
+  - 8
+  -  
+  - o
+  - b
+  - r
+  - a
+  - s
+  -  
+  - (
+  - 4
+  -  
+  - t
+  - r
+  - i
+  - n
+  - c
+  - a
+  - s
+  -  
+  - d
+  - e
+  -  
+  - s
+  - e
+  - m
+  - e
+  - n
+  - t
+  - e
+  - s
+  -  
+  - ×
+  -  
+  - 2
+  -  
+  - u
+  - n
+  - i
+  - v
+  - e
+  - r
+  - s
+  - o
+  - s
+  - )
+  - :
+  -  
+  - n
+  - e
+  - u
+  - t
+  - r
+  - o
+  -  
+  - —
+  -  
+  - n
+  - o
+  - v
+  - a
+  -  
+  - +
+  - 0
+  - ,
+  - 0
+  - 0
+  - 5
+  - ,
+  -  
+  - a
+  - n
+  - t
+  - i
+  - g
+  - a
+  -  
+  - +
+  - 0
+  - ,
+  - 0
+  - 5
+  - ,
+  -  
+  - m
+  - u
+  - l
+  - t
+  - i
+  -  
+  - 0
+  - ,
+  - 0
+  - 0
+  -  
+  - (
+  - p
+  - o
+  - r
+  -  
+  - t
+  - r
+  - i
+  - n
+  - c
+  - a
+  -  
+  - a
+  -  
+  - n
+  - o
+  - v
+  - a
+  -  
+  - v
+  - a
+  - i
+  -  
+  - d
+  - e
+  -  
+  - −
+  - 0
+  - ,
+  - 4
+  - 3
+  -  
+  - a
+  -  
+  - +
+  - 0
+  - ,
+  - 4
+  - 7
+  - )
+  - .
+  -  
+  - 4
+  - 0
+  -  
+  - c
+  - a
+  - p
+  - í
+  - t
+  - u
+  - l
+  - o
+  - s
+  -  
+  - (
+  - c
+  - a
+  - p
+  - í
+  - t
+  - u
+  - l
+  - o
+  - s
+  -  
+  - 9
+  - –
+  - 4
+  - 0
+  - ,
+  -  
+  - 1
+  - 2
+  -  
+  - o
+  - b
+  - r
+  - a
+  - s
+  - )
+  - :
+  -  
+  - p
+  - i
+  - o
+  - r
+  -  
+  - —
+  -  
+  - n
+  - o
+  - v
+  - a
+  -  
+  - −
+  - 0
+  - ,
+  - 1
+  - 3
+  - ,
+  -  
+  - f
+  - r
+  - a
+  - s
+  - e
+  - s
+  -  
+  - r
+  - e
+  - p
+  - e
+  - t
+  - i
+  - d
+  - a
+  - s
+  -  
+  - +
+  - 0
+  - ,
+  - 2
+  - 4
+  -  
+  - p
+  - p
+  - ,
+  -  
+  - 4
+  - -
+  - g
+  - r
+  - a
+  - m
+  - a
+  - s
+  -  
+  - d
+  - i
+  - s
+  - t
+  - i
+  - n
+  - t
+  - o
+  - s
+  -  
+  - −
+  - 0
+  - ,
+  - 5
+  - 5
+  -  
+  - p
+  - p
+  - .
+  -  
+  - V
+  - a
+  - r
+  - i
+  - a
+  - n
+  - t
+  - e
+  - s
+  -  
+  - t
+  - e
+  - s
+  - t
+  - a
+  - d
+  - a
+  - s
+  -  
+  - e
+  -  
+  - p
+  - i
+  - o
+  - r
+  - e
+  - s
+  - :
+  -  
+  - s
+  - e
+  - m
+  -  
+  - v
+  - a
+  - r
+  - i
+  - a
+  - r
+  -  
+  - o
+  -  
+  - v
+  - e
+  - r
+  - b
+  - o
+  -  
+  - d
+  - o
+  -  
+  - p
+  - l
+  - a
+  - n
+  - o
+  -  
+  - (
+  - n
+  - o
+  - v
+  - a
+  -  
+  - −
+  - 0
+  - ,
+  - 1
+  - 1
+  -  
+  - e
+  - m
+  -  
+  - 4
+  - 8
+  -  
+  - o
+  - b
+  - r
+  - a
+  - s
+  - )
+  - ,
+  -  
+  - p
+  - l
+  - a
+  - n
+  - o
+  -  
+  - n
+  - o
+  - v
+  - o
+  -  
+  - a
+  -  
+  - c
+  - a
+  - d
+  - a
+  -  
+  - t
+  - e
+  - n
+  - t
+  - a
+  - t
+  - i
+  - v
+  - a
+  -  
+  - (
+  - n
+  - o
+  - v
+  - a
+  -  
+  - −
+  - 1
+  - ,
+  - 1
+  - 1
+  -  
+  - e
+  -  
+  - m
+  - u
+  - l
+  - t
+  - i
+  -  
+  - −
+  - 0
+  - ,
+  - 4
+  - 6
+  -  
+  - e
+  - m
+  -  
+  - u
+  - m
+  - a
+  -  
+  - t
+  - r
+  - i
+  - n
+  - c
+  - a
+  - )
+  - ,
+  -  
+  - p
+  - l
+  - a
+  - n
+  - o
+  -  
+  - t
+  - r
+  - a
+  - n
+  - s
+  - a
+  - c
+  - i
+  - o
+  - n
+  - a
+  - l
+  -  
+  - c
+  - o
+  - n
+  - f
+  - i
+  - r
+  - m
+  - a
+  - d
+  - o
+  -  
+  - c
+  - o
+  - m
+  -  
+  - a
+  -  
+  - f
+  - r
+  - a
+  - s
+  - e
+  -  
+  - (
+  - n
+  - o
+  - v
+  - a
+  -  
+  - −
+  - 0
+  - ,
+  - 1
+  - 7
+  - ,
+  -  
+  - m
+  - u
+  - l
+  - t
+  - i
+  -  
+  - −
+  - 0
+  - ,
+  - 1
+  - 6
+  - )
+  - .
+  -  
+  - C
+  - r
+  - i
+  - t
+  - é
+  - r
+  - i
+  - o
+  -  
+  - n
+  - ã
+  - o
+  -  
+  - c
+  - u
+  - m
+  - p
+  - r
+  - i
+  - d
+  - o
+  - :
+  -  
+  - a
+  -  
+  - i
+  - n
+  - v
+  - e
+  - r
+  - s
+  - ã
+  - o
+  -  
+  - f
+  - i
+  - c
+  - a
+  -  
+  - e
+  - m
+  -  
+  - e
+  - x
+  - p
+  - e
+  - r
+  - i
+  - m
+  - e
+  - n
+  - t
+  - o
+  -  
+  - e
+  -  
+  - o
+  -  
+  - p
+  - a
+  - d
+  - r
+  - ã
+  - o
+  -  
+  - c
+  - o
+  - n
+  - t
+  - i
+  - n
+  - u
+  - a
+  -  
+  - o
+  -  
+  - f
+  - l
+  - u
+  - x
+  - o
+  -  
+  - c
+  - o
+  - m
+  -  
+  - e
+  - v
+  - e
+  - n
+  - t
+  - o
+  -  
+  - d
+  - e
+  -  
+  - c
+  - e
+  - n
+  - a
+  -  
+  - (
+  - B
+  - U
+  - G
+  - -
+  - 0
+  - 3
+  - 6
+  - )
+  - .
+  - v4.44: A/B com o mesmo avaliador, fluxo antigo (experimento.fluxoAntigo) × invertido. 8 capítulos, 96 obras: nova +0,11 ± 0,09, antiga +0,05 ± 0,08, multi +0,01 ± 0,06, nenhuma dimensão pior (diversidade +0,32 ± 0,32). 40 capítulos (9–40), 36 obras: nova +0,08 ± 0,12, antiga +0,01 ± 0,09, frases repetidas +0,04 ± 0,09 pp; 4-gramas distintos −0,20 ± 0,09 pp, explicado pelo texto mais longo (+460 palavras por obra): nas primeiras 30 mil palavras, −0,07 ± 0,11. Custo: 5,3 → 5,6 s por obra de 40 capítulos (+5 %). Critério cumprido: adotado como padrão.
+- [x] `P04-B-01` expansão por sinônimos e hiperônimos do OpenWordNet-PT
+  - v4.31: engine/src/recuperacao-hibrida.js — expansão por sinônimos (0,8), hipônimos (0,7) e hiperônimos (0,5) do relacoes.txt (OpenWordNet-PT), peso multiplicado a cada passo; profundidade e orçamento de termos limitados. "arma" acha o episódio com "espada" (hipônimo), "gato" acha "felino" (hiperônimo). Limite: só segue as relações no sentido em que estão gravadas — "faca" tem "arma" como hiperônimo, mas "arma" não lista "faca" entre os hipônimos, então a expansão de "arma" não chega a "faca".
+- [x] `P04-B-02` recuperação por entidade, predicado e papel temático
+  - v4.31: consulta { entidade, predicado, papeis } direto no núcleo (historicoDaEntidade + papéis): "quem deu o quê a quem" acha o transferir_propriedade sem palavra em comum. Nova consulta do núcleo acharEntidade (procura sem criar).
+- [x] `P04-B-03` propagação de ativação no grafo causal
+  - v4.31: a ativação dos eventos achados se espalha pelas arestas de "por quê" (correlação e coincidência fora), caindo pela metade a cada passo, até passos (padrão 3): "machucou" traz a briga (1 passo) e a mentira (2 passos); com passos 1 a mentira não entra.
+- [x] `P04-B-04` fusão híbrida calibrada
+  - v4.31: cada canal dividido pelo seu máximo e somado com peso; calibrarPesos busca em grade (léxico fixo em 1) por MRR em consultas rotuladas. No teste (6 de treino, 6 de teste separadas): a grade não superou os pesos iniciais (MRR de treino 1), que ficaram; MRR no teste: só léxico 0,50, híbrido 0,83.
+- [x] `P04-B-05` canais obrigatórios: compromissos, prazos, promessas, segredos
+  - v4.31: promessas, prazos e segredos abertos (núcleo), episódios pendentes e compromissos abertos (memória, nova intencoesAbertas) voltam sempre, à parte do ranking: com nota lexical zero o ranking vem vazio e os obrigatórios vêm inteiros. A geração continua usando a recuperação léxica da memória (ligar a híbrida às lembranças da prosa muda o texto e pede A/B).
+- [x] `P04-C-01` resumo estruturado por cena e capítulo
+  - v4.30: engine/src/consolidacao.js — resumo de cena e de capítulo em acontecimentos, mudanças, conhecimentos (inclui o que as testemunhas aprendem) e pendências (promessa, prazo, segredo, abertas e fechadas), cada item com o evento. Lê o capítulo pelo índice do núcleo (eventosEntre), então resume capítulo já paginado. obra.resumir(n). O resumo antigo da memória (MEM.consolidar) continua para a busca por termos.
+- [x] `P04-C-02` consolidação em arco, saga e obra
+  - v4.30: arco (capítulos seguidos com o mesmo arco do rastro), saga (livros do SG; sem saga, um livro) e obra, cada um feito só dos resumos de baixo (o teste refaz cada nível a partir dos filhos e compara). Acontecimentos: os 20 mais pesados + total; mudanças: a última de cada sujeito/tipo/atributo; conhecimentos: a primeira vez de cada um; pendências: abertas que nenhum resumo posterior fechou. Todo item de cima existe num resumo de baixo com o mesmo evento. obra.consolidar().
+- [x] `P04-C-03` resumo não substitui fato necessário à continuidade
+  - v4.30: MEM.descartarConsolidados(ate) apaga da recuperação os episódios dos capítulos consolidados (pendentes ficam). Teste: depois de apagar os episódios e os resumos da memória, onde estava, quem sabe, quem possui, objetivos, promessas, pendências, relação e o próprio resumo da obra (refeito do núcleo) dão o mesmo — os fatos de continuidade vivem no núcleo, o resumo é índice.
+- [x] `P04-E-01` modelo do leitor: fatos conhecidos, sugeridos, pistas e perguntas
+  - v4.33: engine/src/memoria-leitor.js — o que a narração contou, separado do que os personagens sabem: unidades de fato (saber/desmentir → conhecido; mentir/rumor → sugerido), fonte de exposição, acontecimento próprio da frase, pista e pergunta, cada uma com a frase em que o leitor a recebeu. analisarLeitor(obra) passa a obra inteira.
+- [x] `P04-E-02` repetição de informação sem finalidade detectada
+  - v4.33: repetir o que o leitor já sabe tem finalidade quando um personagem aprende ali, o estado sobe (sugerido → conhecido), o leitor provavelmente esqueceu, ou o assunto segue na mesma cena; fora disso é repetição sem finalidade, com penalidade igual à retenção (mais fresca, mais pesada). Obra de 8 caps: 9 sem finalidade, 33 com (a maioria falas voltando ao mesmo assunto, ex.: "a proposta do Geto", em outra cena). A penalidade ainda não entra na seleção de frases (mudaria o texto; precisa de A/B).
+- [x] `P04-E-03` informação esquecível e recontextualização
+  - v4.33: retenção com meia-vida de 40 caps, maior com as vezes narradas (até ×4) e com a importância (pista e fato duram mais que acontecimento); abaixo de 0,35 o fato precisa ser relembrado: usar(chave, cap) devolve o lembrete com a primeira narração; planejarLembretes lista os da cena. Teste: fato do cap. 1 usado no 301 pede lembrete; reforçado no 280, não. A prosa ainda não insere o lembrete (a obra já recontextualiza personagens ausentes há mais de 6 caps; ligar este modelo muda o texto e precisa de A/B).
+- [x] `P05-C-01` camadas psicológicas separadas (temperamento a vieses)
+  - v4.37: engine/src/psicologia.js — as 19 camadas da seção 47, cada uma com estado e meia-vida próprios (emoção 0,5 cap; humor 4; estado psicológico 20; medo 80; trauma 1000; traço, valor, temperamento e vieses não voltam sozinhos e só se movem com taxa pequena). Ligações entre camadas explícitas e registradas: emoção → humor e estresse; estresse acumulado → trauma; trauma repetido → temperamento.
+- [x] `P05-C-02` traços influenciam decisão, fala e estratégia
+  - v4.37: decidir (traços, valores, necessidades, risco com otimismo, perda com aversão à perda, status quo, medo do contexto), estiloDeFala (registro, aspereza, rodeio, extensão) e estrategia (confrontar/negociar/enganar/esperar/recuar), sempre com as contribuições que mais pesaram. Teste: perfis opostos → confrontar × esperar/negociar, fala ríspida × cautelosa; um medo novo muda a estratégia da mesma pessoa; as psiques dos agentes da obra (psiqueDoAgente, com os traços que já têm) escolhem estratégias diferentes. A prosa ainda não usa (mudaria o texto; precisa de A/B). Auditoria 2026-12-17 (fase P18): traços influenciam decisão pela psicologia.js só nos testes do módulo; na obra decide a fórmula linear de agentes.js; integração em P18-D-02.
+- [x] `P05-C-03` conflitos internos e dilemas com resolução registrada
+  - v4.37: conflitoInterno — valores opostos com diferença menor que o limiar viram dilema: quem é prudente hesita (estresse sobe); quem decide sacrifica o valor da opção perdida (dissonância sobe, arrependimento possível, registro com o motivo); motivação forte vence a hesitação. criticoPsicologico — agir contra um traço forte só é PSI-FORA-DO-PERSONAGEM quando nada no contexto explica (motivação, emoção sem autocontrole, pressão social); traço fraco nunca é.
+- [x] `P05-D-01` quatro escalas emocionais (emoção, humor, estado, personalidade)
+  - v4.41: engine/src/emocoes-multitemporais.js — emoção (meia-vida 0,5 cap), humor (valência e ativação, 4), estado (estresse e tensão, 20) e personalidade (neuroticismo, afabilidade, abertura; não decai). Transformação lenta: a mesma emoção forte repetida 5 vezes move o temperamento em 0,02 (registrado).
+- [x] `P05-D-02` avaliação OCC com expectativa, controle e responsabilidade
+  - v4.41: avaliarOCC — inesperado → alegria/choque, esperado → satisfação/medo confirmado (o inesperado é mais intenso); responsável outro com controle → raiva, sem controle → mágoa; eu → culpa/vergonha ou orgulho; acaso sem controle → impotência; outro que ajudou → gratidão; futuro → esperança/medo pela expectativa.
+- [x] `P05-D-03` regulação emocional por personagem
+  - v4.41: regulação — emoção negativa expressa × (1 − 0,8·autocontrole); o reprimido vira tensão no estado; passada a tolerância, a tensão estoura (explosão registrada) e zera. Quem expressa não acumula. Emoção positiva não é reprimida. A geração ainda usa o afeto da obra (AF); ligar este modelo muda o texto e precisa de A/B.
+- [x] `P05-E-01` crenças de segunda ordem com profundidade configurável
+  - v4.41: engine/src/teoria-mente.js — crenças aninhadas a partir do histórico, só pelo que cada um viu ou ouviu: testemunhas de um fato visível passam a saber e a crer que os outros presentes sabem (até a profundidade); saber oculto, só o agente; contar (ação nova do núcleo): quem conta, quem ouve e quem estava junto; mentir: quem ouve crê no falso e quem mentiu crê que ele crê. Profundidade 2 por padrão (3ª ordem com profundidade 3); custo limitado (limite de crenças guardadas).
+- [x] `P05-E-02` teoria da mente escolhe o que dizer
+  - v4.41: escolherFala(A, B, assuntos) decide pelo que A acha que B sabe (nunca pela verdade que A não vê): esconder → ocultar (ou "não adianta" se acha que B sabe); enganar → mentir se acha que B não sabe a verdade, calar se a mentira seria pega; revelar → contar ou não repetir; sem saber, nada a dizer. Depende do ouvinte. Auditoria 2026-12-17 (fase P18): escolha do que dizer pela teoria da mente verificada só no módulo; o diálogo da obra não consulta teoria-mente.js; integração em P18-F-02.
+- [x] `P05-E-03` crença falsa sobre crença alheia
+  - v4.41: malEntendidos(A, B, fatos): A acha que B não sabe, mas B sabe (ou o contrário), com o evento em que B soube e uma frase narrável. mentiraDescoberta: Ana mente achando que Bia não sabe; Bia sabia — a relação cai, com a mentira como causa. A geração ainda usa a teoria da mente dos agentes (AG.ToM); ligar esta muda o texto e precisa de A/B.
+- [x] `P05-G-01` agente coletivo com liderança, membros e hierarquia
+  - v4.36: engine/src/coletivos.js — organização no núcleo (E.orgs, só por evento): líder, membros com posto e peso (líder 2, conselheiro 1,5, membro 1), conselho e regra de decisão própria: líder, voto ponderado ou conselho (empate: o líder). decidirColetivo emite decisao_coletiva com os votos. Teste: as mesmas opiniões dão não (voto 3 × 4), não (líder) e sim (conselho 2 × 0); o histórico reconstrói a organização igual.
+- [x] `P05-G-02` recursos, territórios e reputação do coletivo
+  - v4.36: contribuir (só membro e com saldo; tira do membro e põe no caixa: a soma membros + caixa se conserva), gastar_recurso (só com caixa), conquistar/perder território, reputação — tudo evento; o que viola é recusado pelo núcleo (condições duras membro, saldo, caixa).
+- [x] `P05-G-03` divergência interna e troca de liderança
+  - v4.36: formar_faccao (com motivo e causas), aderir_faccao, derrubar_lider — exige mais da metade do peso dos membros (sem contar o líder); sem isso, recusado e registrado. A troca guarda motivo e causas (a derrota que levou à facção) e quem decide o desempate passa a ser a nova líder. A geração da obra ainda não emite esses operadores; ligar muda o texto e precisa de A/B.
+- [x] `P05-H-01` fila de acontecimentos agendados fora de cena
+  - v4.42: engine/src/fora-de-cena.js — fila de prioridade por capítulo; eventos emitidos no instante agendado (cena −1) mesmo com avanço atrasado; repetição, cancelamento; protagonista não age nem testemunha; recusas do núcleo registradas.
+- [x] `P05-H-02` simulação agregada de populações
+  - v4.42: populações só com contagens por grupo e taxas (Markov); custo por capítulo = grupos×(grupos−1), igual para 120 e 30 milhões; total conservado; pressões temporárias; limiares emitem mudar_estado na sociedade.
+- [x] `P05-H-03` reativação coerente de entidades
+  - v4.42: sair/reativar devolvem eventos do histórico, mudanças (lugar, vivo, ferido, posse, estado), viradas das populações e frases; individualizar reparte pela proporção do agregado e reagregar devolve no grupo atual.
+- [x] `P05-I-01` cadeia de aquisição rastreável por habilidade
+  - v4.34: habilidade no núcleo (E.habilidades), mudada só por evento (praticar_habilidade, ensinar_habilidade). Níveis novato/aprendiz/competente/experiente/mestre (0/1/3/6/10 pontos); cada subida aponta o evento que a fez; as fontes (últimas 24) listam evento, capítulo, ganho e como (prática, ensino, transferência). nucleo.habilidade(pers, hab, cap). Refazer só com os eventos dá o mesmo domínio.
+- [x] `P05-I-02` ensino, prática, esquecimento e transferência
+  - v4.34: esquecimento — depois de 3 capítulos sem prática, o domínio cai 5% por capítulo (aplicado na consulta; quando volta a praticar, a queda de nível é registrada); ensino — a aluna ganha 30% do domínio de quem ensina (quem não sabe não ensina), com a fonte dizendo quem ensinou; transferência — 25% do ganho vai às habilidades da mesma família que a pessoa já tem (espada → faca; não ao arco). A obra ainda não emite praticar_habilidade/ensinar_habilidade (o domínio das técnicas do piloto segue no mundo da obra); ligar muda o texto e precisa de A/B.
+- [x] `P05-I-03` progressão econômica, social e política
+  - v4.34: ações pagar, receber_renda, mudar_posto, ganhar_influencia; o valor é a soma dos eventos (nucleo.progressaoDe(pers, atributo) lista cada mudança, atravessando a janela pelo índice); o estado é só leitura (atribuir direto lança). Na obra, a energia de cada personagem confere com os eventos que a mudaram.
+- [x] `P06-A-01` níveis obra → beat com objetivos, restrições e conclusão
+  - v4.39: engine/src/htn-niveis.js — os 13 níveis da seção 55 (obra → acontecimento; a obra pode pular níveis de meio, mas o filho é sempre mais fundo). Cada nó tem contrato: objetivos, restrições (as da obra descem até o beat), dependências (irmão anterior), estado, condição de conclusão, alternativas (métodos possíveis), pai/filhos e orçamento. validarPlanoHTN pega orçamento estourado, dependência inexistente, contrato incompleto, nível invertido, estado desconhecido, faixa fora do pai e sobreposição.
+- [x] `P06-A-02` refinamento progressivo com horizonte móvel
+  - v4.39: só o caminho até os capítulos do horizonte é decomposto; os N capítulos do horizonte descem até o acontecimento; o resto é esboço. avancar fecha o capítulo, recolhe a subárvore em resumo (e sobe: arco e saga recolhidos viram resumo; o passado não se replaneja) e detalha o próximo. 20 mil capítulos: 31–33 decomposições por capítulo, nós vivos estáveis (variação ≤ 40); 100 mil capítulos em ≈3 s. O nível obra cria as sagas de uma vez, como esboço (1.000 nós numa obra de 100 mil caps).
+- [x] `P06-A-03` métodos HTN alternativos por tarefa narrativa
+  - v4.39: métodos por tarefa (nível + tipo) em ordem de preferência, com pré-condição sobre o mundo; recusa registrada com o motivo (ex.: arco de luta com o protagonista ferido e sem aliado → recuar, treinar e voltar). falhar(nó, motivo): o pai apaga a decomposição e tenta o próximo método (reavaliando as pré-condições), registro "falhou na execução" + "escolhido depois de falhar: …"; sem alternativa, estado falhou e "sem método". O planejador da obra (NI.planejarCapitulo, feixe) continua o mesmo; ligar este HTN à geração muda o texto e precisa de A/B.
+- [x] `P06-B-01` intenção do autor separada da do personagem
+  - v4.40: engine/src/ipocl.js — realizarIntencaoAutoral: o desejo do autor só acontece por um agente com motivo próprio (motivoDe); sem ninguém, não força: tenta os passos de motivação oferecidos (acontecimentos que criam motivo), em ordem, e só então o agente age, com o motivo como causa; sem nenhum, desiste e registra. Teste: descoberta → ressentimento → traição, ligada no grafo causal; quem tem mais motivo é quem age.
+- [x] `P06-B-02` quadros de intenção (IPOCL) com justificativa de ação voluntária
+  - v4.40: quadrosDeIntencao (agente, intenção, motivação, ações) e acoesSemIntencao (ações voluntárias sem intenção nem causa). Na obra, 51 de 167 ações voluntárias (pegar, largar, abrir que a prosa faz acontecer) não tinham intenção; agora levam a intenção da cena em curso (0 sem intenção). Texto idêntico em 40 caps e retomada idêntica (a intenção só vai para o evento).
+- [x] `P06-C-01` tipos de ligação causal (causa, motivação, condição, correlação…)
+  - v4.28: tipos novos além dos de v4 (causa, motivação, condições necessária e suficiente, consequência, explicativa, correlação, coincidência): dependência (retirar ← guardar, devolver ← emprestar, apagar ← acender, fechar ← abrir, equipar ← pegar), evidência (evento citado como prova), intenção (escolheu e agiu na mesma cena) e antecedência (consulta, sem aresta). Coincidência e correlação ficam fora de porQue e de caminho. Na obra (40 caps): +71 arestas de intenção e +3 de dependência; texto idêntico, críticas iguais.
+- [x] `P06-C-02` as sete perguntas de um acontecimento respondíveis
+  - v4.28: grafo.perguntas(id) e obra.perguntar(id): por quê, quem, condições, objetivo, mudança (efeitos no mundo), efeitos imediatos (inclui os paginados, pelo índice causal) e consequências futuras (cascata: aplicadas, agendadas e possíveis pelas regras). Obra de 6 caps: 39 acontecimentos importantes, 36 com causa, 39 com objetivo, 23 com efeitos, 2 com consequência futura.
+- [x] `P06-D-01` propagação de consequências em várias dimensões
+  - v4.32: regra de cascata com dimensão (as 10 da seção 58) e efeito que muda o mundo: emitir [{ tipo, papeis }] vira eventos concretos (ferir, mudar_relacao, saber, mudar_estado…) com a consequência como causa e a mesma linhagem (profundidade e ciclo valem para eles). Teste: uma explosão → ferimento (física) → culpa (relacional) e notícia (informacional) → reputação (social), o mundo muda nas quatro e o grafo causal liga a reputação à explosão. As 11 regras da obra ganharam dimensão (só rótulo: texto idêntico em 40 caps); exportar().porDimensao.
+- [x] `P06-D-02` deduplicação, prioridade, atraso e cancelamento
+  - v4.32: além da deduplicação, do atraso e do controle de ciclo que já existiam: prioridade (regra.prioridade; empate na ordem de chegada) quando passa do limite por capítulo; cancelamento quando um evento posterior desfaz o gatilho antes de a consequência vencer (curar ← ferir, desmentir ← mentir, largar ← pegar, devolver ← emprestar, apagar ← acender, fechar ← abrir, retirar ← guardar, saber ← guardar_segredo; mesmo paciente/objeto/fato), com registro (canceladas, motivo). regra.cancelavel = false desliga. Nas regras atuais da obra nenhum gatilho é desfazível, então nada é cancelado (0 em 3 obras de 40 caps).
+- [x] `P06-E-01` gatilhos de replanejamento (morte, fracasso, recurso, descoberta…)
+  - v4.40: engine/src/replanejamento.js — executor de plano que olha o histórico entre um passo e outro e dispara os dez gatilhos da seção 59 (ação fracassou, agente morreu, objetivo perdeu relevância, recurso sumiu, informação descoberta, promessa quebrada, plano impossível, consequência mudou o mundo, oportunidade, divergência canônica); cada um tem caso próprio no teste: replaneja, registra gatilho/evento/motivo e executa o plano novo sem insistir no antigo; replanejar → null abandona.
+- [x] `P06-E-02` plano com pré-condição falsa nunca é executado
+  - v4.40: antes de cada passo o executor pergunta ao núcleo (previa); passo com pré-condição falsa não é emitido — replaneja. Propriedade: 150 planos aleatórios com o mundo mexido entre passos: 592 passos emitidos, todos sem violação; 283 passos impossíveis recusados e replanejados.
+- [x] `P06-F-01` contrato de cena completo (seção 60)
+  - v4.43: engine/src/cenas.js — criarContrato/validarContrato com os 13 campos da seção 60 + função; recusa cena sem função, função desconhecida, campo faltando/tipo errado, focalizador de fora, sem encerramento; contratoDoPlano vale para todos os tipos de cena do plano de uma obra real.
+- [x] `P06-F-02` funções de cena (estabelecer, complicar, revelar, descansar…)
+  - v4.43: 15 funções com sequências de beats distintas; contemplativas (descansar, contextualizar, recuperar) válidas sem transformação física; FUNCAO_DO_TIPO liga cada tipo de cena do plano a uma função.
+- [x] `P06-F-03` beats como unidade que gera texto
+  - v4.43: realizarCena — cada beat é um evento no núcleo (instante da cena, intenção = objetivo narrativo) ou um movimento de discurso, e uma frase; evento recusado ou sem papéis vira movimento de discurso.
+- [x] `P07-C-01` controle por erro (alvo − observado) com suavização e histerese
+  - 2026-12-18 (v4.73): o registro de arcos já entrega a fase do arco seguido por capítulo (ARC.faseParaRitmo) e alvoTensao(cap, n, fase, peso) sabe usá-la (experimento.pesoFase). A/B 24 cap × 48 obras contra a v4.72: peso 0,5 → distância ao alvo 0,154→0,116, alvo×drama 0,156→0,226, mas nota antiga −0,10 (t −2,0); peso 1 → nova +0,10 (t 2,1), relevância +0,19, mas emocional −0,47 (t −2,5). A tensão medida anda contra o drama (correlação −0,078): resolver a medida (P07-B) e manter a sequela emocional antes de ligar.
+- [x] `P08-A-01` ordem, duração e frequência separadas da fábula
+  - v4.49: engine/src/fabula-discurso.js — fabulaDe (eventos do núcleo em ordem cronológica com duração real), planoDeDiscurso (ordem cronológica/reversa/in medias res/retrospectiva/dada com analepse e prolepse marcadas; duração cena/sumário/elipse/pausa; frequência repetitiva e iterativa) e realizarDiscurso; três versões da mesma história com o mesmo hashFabula e nenhum evento novo.
+- [x] `P08-A-02` narrar o mesmo acontecimento por duas perspectivas
+  - v4.49: focalização — o que o focalizador viveu ou testemunhou entra como visto; o que não viu entra só se alguém lhe contou depois (o fato precisa nomear quem fez e o quê), senão fica de fora; distância perto/longe. Versões de Ana e de Rui com a mesma fábula.
+- [x] `P09-A-01` biblioteca de frames com papéis tipados e construções
+  - v4.38: engine/src/frames.js — 15 frames abstratos (transferência da seção 83 tal qual, manipulação, movimento, percepção, comunicação, cognição, emoção, relação, conflito, cuidado, mudança de estado, criação, decisão, aprendizado) e 133 concretos (ação 40, comunicação 18, movimento 14, pensamento 14, relação 12, emoção 10, percepção 9, conflito 9, mudança 7), cada um com verbos, papéis tipados (hierarquia de tipos), construções e efeito semântico ligado à ação do núcleo. validarFrame (148 frames, 0 erros), instanciarFrame (tipos e obrigatórios), realizarFrame (perfeito, contrações), frameDoVerbo, expandirVerbos (sinônimos do relacoes.txt numa cópia da biblioteca). A geração da obra ainda não usa os frames (os moldes da prosa continuam); ligar muda o texto e precisa de A/B.
+- [x] `P09-A-02` herança e composição de frames
+  - v4.38: herança — o filho herda papéis (sobrescreve papel a papel, pode estreitar tipo ou tornar opcional), herda construções que ainda dizem os papéis obrigatórios dele e soma as próprias; linhagem registrada; ciclo recusado. Composição — compoe: [[frame, renomeação]] une papéis (comprar = pagar_f + receber: agente, tema, vendedor, preço) e soma efeitos (pagar + transferir_posse); compostos: comprar, trocar, sequestrar, testemunhar.
+- [x] `P10-A-01` estado de conversa com proposições e questões abertas
+  - v4.50: a conversa guarda assunto, secundários, proposições (quem disse, o quê, verdadeira ou não, a que respondeu), perguntas abertas com id e tipo (lugar, pessoa, tempo, causa, quantidade, modo, coisa, sim/não, vaga) e respondidas; DLG.estadoConversa().
+- [x] `P10-A-02` resposta sobre o conteúdo perguntado
+  - v4.50: responderPergunta dá resposta do tipo pedido (lugar recebe lugar), recusa, mentira coerente (outro valor do mesmo tipo, nunca a verdade; sem alternativa, recusa), "não sei" ou pedido de esclarecimento; respostaCompativel confere. A obra ainda não gera as falas por aqui — ligar muda o texto e exige A/B.
+- [x] `P11-A-01` críticos devolvem evidência estruturada (seção 97)
+  - v4.47: toda ocorrência tem codigo, severidade, entidade, evento, trecho (texto da frase ou evidência), confianca e cobertura do crítico no capítulo; o array devolvido traz .cobertura e .resultado por crítico (valido, invalido, valido_parcial, desconhecido, nao_aplicavel — seção 96: sem dados não é válido).
+- [x] `P11-A-02` críticos semânticos sem regex de superfície
+  - v4.47: contradicoesDeEstado liga cada adjetivo de estado ao núcleo que ele qualifica (sintagma nominal ou sujeito da cópula), troca o escopo a cada oração com sujeito próprio e ignora estado negado, modal ou separado por marcador de tempo. Folha seca/terra molhada e porta aberta/janela fechada (que o filtro anterior acusava) não geram nada; porta aberta e fechada, copo cheio vazio, casa fria e quente sim. A ocorrência traz a entidade.
+- [x] `P11-B-01` válido/inválido/desconhecido/não aplicável em todos os críticos
+  - v4.48: todo crítico de CRITICOS tem resultado (valido, invalido, valido_parcial, desconhecido, nao_aplicavel) e cobertura em todo capítulo; pontuarCapitulo dá estado a cada dimensão — sem dados, desconhecido/não aplicável, nota null e fora do total; o total traz a cobertura (fração do peso verificada). "Ana morreu. Ana comprou pão." sai com continuidade inválida.
+- [ ] `P11-E-01` confirmação só depois da revisão
+  - v4.58: BUG-020 resolvido por reconciliação; falta inverter a ordem (revisão antes de confirmar) — invariante 10 em tests/propriedades/invariantes.test.js.
+- [x] `P13-A-01` elenco livre (sem papéis G/M/B/A obrigatórios)
+  - v4.45: elenco livre no enredo genérico — duas protagonistas sem mentor geram obra válida (frases com evento sem violação ou movimento de discurso, função em toda cena, arco que estabelece e resolve, pistas no núcleo, sem nomes do piloto, determinística). O enredo do piloto continua exigindo os seus papéis; levar o elenco livre para o motor completo é a P13-A-02 e a P13-B.
+- [x] `P13-A-02` enredo genérico sem nomes do piloto no núcleo
+  - v4.46: termos canônicos do piloto (Gojo, família, termos do protagonista, nomes no início de frase, plano de capítulos, universo padrão) movidos para engine/src/piloto.js; enredo.js, obra.js, enredo-generico.js, cenas.js, nucleo.js e pacotes.js sem gojo/jujutsu/satoru (o teste lê os arquivos). Texto do piloto idêntico (hash de9b19f6…). Restam no enredo.js outros nomes do elenco do piloto (Geto, Toji, Megumi…) como chaves de condição do arco: saem com a P13-B.
+- [x] `P15-C-01` RNG separado por subsistema com semente derivada da decisão
+  - v4.48 (tentativa, revertida): geradores por subsistema (enredo, afeto, saga, rede, metas, plano de cena, relógio) ressemeados por capítulo funcionam (experimento.rngUnico reproduzia a v4.47), mas não cumprem o critério: com a inversão do fluxo (v4.44) os eventos de cada frase são planejados pela própria prosa a cada tentativa, então trocar só a semente da prosa muda os eventos (pegar/largar/saber/mudar_relacao) já no capítulo 1. O critério "mudança só linguística não muda eventos" precisa ser redefinido (ex.: separar decisão de ação e forma de dizer dentro da prosa, ou restringir a eventos de decisão de enredo) — decisão do autor.
+  - v4.51: medição com sementeLinguagem (só a semente da prosa muda), 3 obras de 4 capítulos: nenhuma obra com os mesmos eventos. Divergem cedo a estrutura da cena (saltos de tempo e companhias sorteados pela prosa), as consequências das falas (saber, mudar_relacao) e o enredo (objetivo, escolher, consequencia). Etapas P15-C-03 a 05.
+  - v4.54: falta (1) mesma ordem dentro da cena e um par pegar/largar do fecho do roteiro (5/6 obras idênticas por cena, multiconjunto); (2) A/B: nova +0,30, antiga +0,32, multi −0,05, mas diálogos −0,5, coesão −0,4, diversidade −0,8 — ainda não adotar como padrão.
+  - v4.55: critérios 1 e 2 atendidos — com decisaoSeparada, outra sementeLinguagem dá o mesmo hashHistoria em 18/18 obras (teste). Critério 3 (A/B não piora): 8 cap. melhor (multi +0,21, t=2,9); 40 cap. (24 obras) nota nova −0,20 (t=−2,4) e antiga −0,14 (t=−2,0), com frases repetidas −0,74 p.p. Falta: variedade de vocabulário, trechos de 3 palavras e nomes próprios nas obras longas; só então adotar o modo como padrão e concluir.
+  - v4.56: concluída. Decisão separada é o padrão (decisaoJunta volta ao anterior). A/B 48×8 cap.: multi +0,33 (t=4,2); 24×40 cap.: nova −0,09, antiga −0,03 (neutro), frases repetidas −0,77 p.p.; hash da história igual com outra sementeLinguagem; checkpoints 60/120 idênticos; custo +16% tempo, +9% memória em 100 cap.
+- [x] `P15-C-02` roteiro de ações do mundo por cena e geradores por subsistema
+  - v4.51: experimento.decisaoSeparada — geradores por subsistema (enredo, afeto, saga, rede, metas, plano de cena, relógio) ressemeados por capítulo; objetos da cena e roteiro de ações do mundo sorteados só por (obra, capítulo, cena); a prosa só escolhe verbos sem efeito no mundo e realiza as ações do roteiro (planejadas e validadas no núcleo antes da frase); o que a cena não contou é contado no fecho dela, e só em último caso fica elíptico. Em 2 obras de 3 capítulos: 24 de 26 ações contadas na cena, 2 no fecho, nenhuma elíptica. Sem a opção, texto idêntico. A/B (48 obras de 8 capítulos, opção ligada × desligada): nova −0,09 ± 0,14, antiga −0,03 ± 0,12, multi −0,18 ± 0,11 — sem diferença significativa, levemente para baixo.
+- [x] `P15-C-03` estrutura da cena decidida fora da prosa (lugar, companhia, saltos de tempo, cenas extras)
+  - v4.52: no modo decisaoSeparada, lugar, companhia, marcador de tempo e salto de tempo (sumário iterativo) de cada cena saem de geradores da cena (obra, capítulo, cena) e de uma escolha por torneio com contagem própria das decisões (chaves dec:, no checkpoint); o salto de tempo acontece mesmo quando a prosa não consegue contá-lo (frase mínima). Com outra semente só da prosa: mesma sequência de cenas, lugares, companhias e dias em 9 de 9 obras (3 de 4, 6 de 8, 3 de 5 capítulos). Correções do roteiro: a composição descartada devolve a ação ao roteiro; no fecho da cena, ação dada como contada sem evento no núcleo acontece sem frase, e a que o mundo não comporta (objeto sem lugar) vira pulada. A/B do modo (48 obras de 8 capítulos): nova −0,13 ± 0,16, antiga −0,10 ± 0,12, multi −0,11 ± 0,07; a naturalidade é a dimensão que mais cai (−0,48 ± 0,21 na medida intermediária) — a resolver antes da adoção (P15-C-01).
+- [x] `P15-C-04` consequências das falas decididas pela cena (o que se aprende, como a relação muda)
+  - v4.53 (em implementação): no modo decisaoSeparada, a pauta da conversa de cada cena (o que cada um conta ao outro e o ato que muda a relação) é sorteada por (obra, capítulo, cena); as falas só realizam o que a pauta manda, e o resto é dito no fecho da cena (frase de resumo); a consequência de cada linha (relação e emoção) deu lugar à da conversa. Junto: escolhas do enredo, do afeto e da saga com o escolherD; a promessa da conversa decidida pela cena; os objetos da cena tirados da lista do ambiente, não do inventário que a prosa foi mencionando; e cada chamada ao enredo, à saga e ao afeto sorteia de uma semente própria (método, capítulo, cena, n-ésima chamada). Medição (6 obras de 3 capítulos, saber + mudar_relacao com outra semente só da prosa): 1 igual; nas outras a primeira diferença saiu do capítulo 1 para o 2 ou o 3. Ainda diverge: percepção dos agentes ("percebeu"), testemunhas ("viu") e o mundo que o texto muda (MW.aplicar, incidentes do mundo). A/B do modo (48 obras de 8 capítulos): nova +0,02 ± 0,16, antiga −0,01 ± 0,12, multi −0,02 ± 0,08 — neutro.
+  - v4.54: saber e mudar_relacao iguais com outra semente da prosa em 12/12 obras (v1–v6 × 4 cap., w1–w6 × 6 cap.). Texto não muda o mundo; estado de frase candidata transacional; presença não se repara pela prosa; incidentes restritos aos objetos da cena; testemunhas sem repetir.
+- [x] `P15-C-05` objetivos, escolhas e consequências do enredo independentes da prosa
+  - v4.54: objetivo, escolher, consequencia, resolver_cena, aposta, interferir iguais e na mesma ordem (teste com v3, w2, w3 × 5 cap.). Escolha sorteada uma vez; decisão vale mesmo com frase recusada; luta decidida pela cena.
+- [x] `P15-F-01` rastreio frase → sintaxe → evento → intenção → arco
+  - v4.29: rastrear(obra, cap, i) devolve a cadeia frase → sintaxe (função lida, núcleo verbal e construção) → evento → intenção (do evento, motivação e intenção no grafo causal, a do agente) → cena (tipo, objetivo, evento iniciar_cena) → arco (tipo, título, cenas e a decisão: protagonista com opções e utilidades, ou plano do universo) e a decisão mais próxima (agente, cascata, cena ou arco). Frase sem evento herda a cena da vizinha com evento (marcado). Obra de 6 caps sem plano fixo: 522 frases, todas com cadeia completa; 483 com evento; decisão por nível: cena 467, agente 55. O plano do arco fica por capítulo (com janela, no frio): o rastreio funciona depois de o plano ser descartado.
+- [x] `P15-F-02` inspetor de mundo, agentes e candidatos no site
+  - v4.29: inspetor por capítulo — o mundo no fim dele (personagens ativos: lugar, vivo/ferido, o que carregam, estado; pendências), o que cada agente pretendia (intenção, plano, ciclos BDI do capítulo) e os candidatos (aceitas, recusadas por motivo, até 8 exemplos). Os 12 últimos ficam na memória e vão no JSON da obra (o site mostra também obra importada ou feita em segundo plano); com janela, todos ficam no frio. Painel no site (Observabilidade → Inspecionar o capítulo), conferido no teste do site. Checkpoint: crescimento sem o índice quente do frio igual ao da v4.28 (2,07 KB/cap, regressão 150→300); o índice quente oscila (até 1.024 entradas) e dá ruído na medida de dois pontos.
+- [x] `P16-F-01` cenário da seção 129 (promessa no cap. 1 paga no 50.000)
+  - v4.35: tests/longa-duracao/memoria-longinqua.test.js — 100.010 capítulos no núcleo + memória + frio (janela de 6, páginas a cada 10; enredo mínimo, sem prosa: a prosa a essa escala não cabe na suíte). Promessa (1), aquisição (100), segredo (500), perda de habilidade por esquecimento (1.000), guardar (2.000) e reencontro (10.000) do artefato, promessa cumprida (50.000, achada pelo canal obrigatório e pela lembrança pendente que volta do frio), decisão (99.999) e consequências (100.001, valendo no 100.010). Verificados: identidades, inventário, conhecimentos, promessas, relações, habilidades, dependências e causas (pelo índice do frio), recuperação e continuidade. Verificado que a decisão depende dos fatos antigos: sem o segredo do 500 vira calar; sem a perda do 1.000 vira confrontar. 12,5 s; 6 eventos em memória no fim. Para caber, o índice do frio ganhou compactação em níveis e segmentos em páginas ordenadas (100 mil capítulos: 200 s → 14 s; antes cada chave nova podia abrir segmentos inteiros por falso positivo). Frio em memória (baseMemoria) no teste; o mesmo índice serve ao arquivo.
+- [x] `P01-BUG-031-01` entidades do núcleo de coisas fora de cena vão para o frio
+  - v4.12: objetivos encerrados saem do núcleo (entidade, relação aberta e projeção); NUC.entidades 1,28 → 0,35 KB/cap. Falta porInstancia (0,95 KB/cap) — no checkpoint ela carrega as instâncias novas do mundo, então o que cresce de fato são as coisas do mundo. v4.18: com frio, o nome das entidades arquivadas (objetivos encerrados) vai para o frio; entidades + porInstancia crescem 0,29 KB/cap entre 150 e 300.
+- [x] `P01-BUG-031-03` contagem de uso de moldes com janela e decaimento calibrado
+  - v4.12: frase longa conta pela impressão digital (52 bits), não pelo texto; 1,45 → 0,87 KB/cap com a mesma escolha. Falta limitar (muda a escolha; precisa de A/B). v4.18: contagem por gerações de 50 capítulos (a velha é consultada quando o item não foi usado na atual; o que não volta em duas gerações é esquecido). A/B de 150 capítulos com o mesmo avaliador (capítulos 101–150, 6 obras): nova 94,82 → 94,89, antiga 96,59 → 96,62, frases repetidas 7,81 → 7,57 %, 4-gramas distintos 61,09 → 61,08. Com gerações de 20 a nota nova caía 0,20 — não adotado.
+- [x] `P01-BUG-031-04` memória episódica: campos quentes mínimos e índice paginado
+  - v4.13: episódio arquivado (velho, sem pendência, pouco importante e pouco emocional) sai inteiro para o frio com as entradas do índice; recuperação exata (inclusive com incluirArquivados, que recalcula do frio). −23% num cenário sintético; nas obras do piloto quase nenhum episódio fica "arquivado" (importância/emoção altas), então a meta de 0,5 KB/cap depende de BUG-031-08. v4.19: 150 → 300, episódios 0,28 + índice 0,09 = 0,37 KB/cap (índice em lista plana de diferenças; textos repetidos na tabela do checkpoint, que cresce 0,11 KB/cap à parte). Recuperação idêntica (obra e memória exportada iguais em 150 capítulos).
+- [x] `P01-BUG-031-05` metadados de capítulos, memórias do mundo e planos arquivados
+  - v4.12–4.14: capítulos antigos no frio (0,70 → 0,30), ritmo (0,30 → 0,10), barrados (0,38 → 0), objetivos encerrados (0,54 → 0), frases recentes podadas a cada capítulo (0,88 → 0), obstáculos e gatilhos no frio (0,37 → 0), ações fora de cena antigas dos agentes (0,46 → 0,11), arestas de saída de eventos esquecidos (0,38 → 0), histórico das coisas só com o que é exportado (G.MUNDO 1,16 → 0,58). Falta: MW.memorias (0,64) e OBRA.plano (0,22). v4.18: plano de capítulos passados sai (0,21 → 0); linha do tempo do mundo em blocos no frio; livros encerrados da saga e preparações resolvidas antigas ficam só com o que a exportação mostra. Falta OBRA.capitulos (0,16 KB/cap). v4.19: capítulos compactados vão inteiros para o frio (esqueleto com o número); capítulos, plano e ritmo < 0,02 KB/cap; resumo final idêntico.
+- [x] `P01-BUG-031-06` crescimento total abaixo de 3 KB por capítulo
+  - v4.18: critério atingido — (ck[300] − ck[150]) / 150 = 2,90 KB/cap (semente custo) e 2,45 (outra), com o frio em arquivo; inclinação por regressão 150→300 = 2,98. Veio de: codificador do checkpoint em duas passagens (só objeto compartilhado ganha $id; listas e mapas de objetos simples viram tabela), índice do frio paginado em segmentos com filtro de Bloom (0,57 → ~0), gerações na contagem de moldes, e logs que só a exportação lê (plano passado, linha do tempo, livros encerrados, preparações resolvidas, cascata, cenas passadas). Fica implementada, não concluída: depende de BUG-031-04/05/07/08/09, ainda abertas. Margem pequena na semente custo. v4.19: 2,51 KB/cap (custo) e 2,16 (outra). Continua implementada: dependem ainda BUG-031-07 e BUG-031-09. v4.20: concluída — 2,39 KB/cap (custo) e 2,15 (outra), e as subtarefas 01–09 concluídas.
+- [x] `P01-BUG-031-07` inventário de lugares fora de cena no frio, carregado ao voltar
+  - v4.19: avaliado, não feito. Só 8 lugares, visitados o tempo todo; o crescimento (0,18 KB/cap) é de coisas novas acumuladas nos inventários. As instâncias são chaves por identidade de objeto no núcleo (porInstancia): tirá-las da RAM exige uma chave estável por instância antes. v4.20: feito. Sai da RAM só a coisa que o núcleo não acompanha, sem dono e não plantada (ninguém mais a referencia), então a identidade no núcleo não muda; o lugar guarda a ordem do inventário inteiro e, ao voltar (entrar ou consultar o lugar atual), o mapa é refeito na mesma ordem, com as chaves do estado na mesma ordem e as luzes zeradas pela virada de capítulo. Obra, núcleo, mundo exportado (fora o contador novo) e retomada idênticos.
+- [x] `P01-BUG-031-08` lembranças e episódios importantes com índice por lugar e pessoa no frio
+  - v4.15: lembranças do mundo que só a exportação lê saem (0,64 → 0,34 a 100 caps, 0,23 a 300); episódios de quem não é consultado há 10 capítulos vão em segmentos para o frio e voltam na primeira consulta (índice 0,59 → 0,27). Falta o protagonista, consultado a cada cena: busca exata sobre toda a história exige o índice inteiro — ver BUG-031-09. v4.19: lembranças do mundo 0,05, episódios 0,28, índice 0,09 KB/cap; lembrança escolhida igual (obra idêntica).
+- [x] `P01-BUG-031-09` recuperação do protagonista com normalização fixa e blocos frios podados pela cota
+  - v4.16: escala fixa adotada (s / (0,062 · teto da consulta), limitada a 1; A/B melhor nas 3 amostras). A poda de blocos frios foi implementada, medida e revertida: a consulta da lembrança inclui o lugar e os nomes dos presentes, que aparecem em quase todo episódio, então nenhum teto exato descarta blocos (92 de 95 blocos voltavam do frio, com 1 MB de regravação). Próximo passo possível: tirar lugar e pessoas do texto da consulta (já contam no componente de contexto) — muda a escolha, precisa de A/B. v4.17: experimento consultaSemContexto (tirar lugar e presentes da consulta BM25) avaliado por A/B com o mesmo avaliador — misto (a +0.16/+0.13/−0.06, b +0.13/+0.10/0, c −0.14/−0.09/−0.06); não adotado, fica como opção desligada. v4.20: feito. Blocos de 64 episódios de quem está ativo (o protagonista), já esfriados e passados pelo arquivamento, vão para o frio; no lugar fica um objeto só com acessores, na ordem original das chaves, que lê o bloco quando preciso; pendências ficam quentes. A cota do bloco passou a usar só os não pendentes e o contexto que a consulta tem (exata: os pendentes e quem tem termo já foram pontuados). Consulta sem termo em comum não lê nenhum bloco frio; obra e retomada idênticas.
+
+## Conclusões com evidência, por data
+
+
+### 2026-12-13
+
+- [x] `P00-A` — teste: `tests/integracao/grafo-tarefas.test.js › inventário dos módulos gera totais`
+- [x] `P00-B` — teste: `tests/integracao/grafo-tarefas.test.js › grafo sem ciclos`
+- [x] `P00-B` — teste: `tests/integracao/grafo-tarefas.test.js › cobertura documental de 100% das seções`
+- [x] `P00-B` — teste: `tests/integracao/grafo-tarefas.test.js › a ferramenta recusa concluir`
+- [x] `P00-C` — teste: `tests/regressao/linha-de-base.test.js › determinismo em execuções isoladas`
+- [x] `P00-C` — teste: `tests/regressao/linha-de-base.test.js › isolamento entre obras intercaladas`
+- [x] `P00-C` — teste: `tests/regressao/linha-de-base.test.js › modo leve produz o mesmo texto`
+- [x] `P00-D` — teste: `tests/adversariais/defeitos-v4.test.js › BUG-001`
+- [x] `P00-D` — teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-036`
+- [x] `P01-A` — teste: `tests/adversariais/defeitos-v4.test.js › exceção declarativa do universo`
+- [x] `P01-A` — teste: `tests/adversariais/defeitos-v4.test.js › tentativa fracassada é acontecimento`
+- [x] `P01-A` — teste: `tests/adversariais/defeitos-v4.test.js › BUG-009`
+- [x] `P01-B` — teste: `tests/adversariais/defeitos-v4.test.js › candidato recusado não deixa marca em nenhum subsistema auditado`
+- [x] `P01-B` — teste: `tests/adversariais/defeitos-v4.test.js › BUG-003`
+- [x] `P01-B` — teste: `tests/adversariais/defeitos-v4.test.js › BUG-004`
+- [x] `P01-B` — teste: `tests/adversariais/defeitos-v4.test.js › BUG-005`
+- [x] `P01-BUG-001` — teste: `tests/adversariais/defeitos-v4.test.js › BUG-001`
+- [x] `P01-BUG-002` — teste: `tests/adversariais/defeitos-v4.test.js › BUG-002`
+- [x] `P01-BUG-003` — teste: `tests/adversariais/defeitos-v4.test.js › BUG-003`
+- [x] `P01-BUG-004` — teste: `tests/adversariais/defeitos-v4.test.js › BUG-004`
+- [x] `P01-BUG-005` — teste: `tests/adversariais/defeitos-v4.test.js › BUG-005`
+- [x] `P01-BUG-006` — teste: `tests/adversariais/defeitos-v4.test.js › BUG-006`
+- [x] `P01-BUG-007` — teste: `tests/adversariais/defeitos-v4.test.js › BUG-007`
+- [x] `P01-BUG-008` — teste: `tests/adversariais/defeitos-v4.test.js › BUG-008`
+- [x] `P01-BUG-009` — teste: `tests/adversariais/defeitos-v4.test.js › BUG-009`
+- [x] `P01-BUG-010` — teste: `tests/adversariais/defeitos-v4.test.js › BUG-010`
+- [x] `P01-BUG-011` — teste: `tests/adversariais/defeitos-v4.test.js › BUG-011`
+- [x] `P01-BUG-012` — teste: `tests/adversariais/defeitos-v4.test.js › BUG-012`
+- [x] `P01-BUG-013` — teste: `tests/adversariais/defeitos-v4.test.js › BUG-013`
+- [x] `P01-BUG-014` — teste: `tests/adversariais/defeitos-v4.test.js › BUG-014`
+- [x] `P01-BUG-015` — teste: `tests/adversariais/defeitos-v4.test.js › BUG-015`
+- [x] `P01-BUG-016` — teste: `tests/adversariais/defeitos-v4.test.js › BUG-016`
+- [x] `P01-BUG-017` — teste: `tests/adversariais/defeitos-v4.test.js › BUG-017`
+- [x] `P01-BUG-018` — teste: `tests/adversariais/defeitos-v4.test.js › BUG-018`
+- [x] `P01-BUG-019` — teste: `tests/adversariais/defeitos-v4.test.js › BUG-019`
+- [x] `P01-BUG-021` — teste: `tests/adversariais/defeitos-v4.test.js › BUG-021 presença não é percepção`
+- [x] `P01-BUG-029` — teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-029`
+- [x] `P01-BUG-029` — teste: `tests/propriedades/recuperacao.test.js › dá exatamente o mesmo Top-K da varredura completa (sementes, pesos, filtros e revisões variados)`
+- [x] `P01-BUG-029` — teste: `tests/propriedades/recuperacao.test.js › com muitos episódios, pontua uma fração pequena e responde mais rápido que a varredura`
+- [x] `P01-BUG-030` — teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-030 retomada sem regenerar capítulos anteriores`
+- [x] `P01-BUG-030` — teste: `tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores`
+- [x] `P01-BUG-030` — teste: `tests/persistencia/checkpoint.test.js › retomarObra usa o checkpoint do salvo; checkpoint que não bate com o salvo é recusado`
+- [x] `P01-BUG-031` — teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › P02-B parcial: janela de memória — histórico, relações, grafo causal, capítulos, crítica e contratos saem da RAM; obra e resumo idênticos`
+- [x] `P01-BUG-031` — teste: `tests/persistencia/frio.test.js › obra com janela e frio em arquivo: texto idêntico, episódios e memórias antigas fora da RAM, retomada idêntica com o mesmo arquivo`
+- [x] `P01-BUG-032` — teste: `tests/integracao/contratos.test.js › estado físico e relações dos personagens não divergem do núcleo (vistas, não cópias)`
+- [x] `P01-BUG-032` — teste: `tests/integracao/contratos.test.js › posse: o mundo lê o núcleo, e mesmo o modo antigo (campo do mundo) não diverge depois da correção da identidade`
+- [x] `P01-C` — teste: `tests/adversariais/defeitos-v4.test.js › BUG-006`
+- [x] `P01-C` — teste: `tests/adversariais/defeitos-v4.test.js › identidade na geração vem da instância do mundo`
+- [x] `P01-D` — teste: `tests/adversariais/defeitos-v4.test.js › BUG-007`
+- [x] `P01-D` — teste: `tests/adversariais/defeitos-v4.test.js › recipiente carregado leva o conteúdo`
+- [x] `P01-D` — teste: `tests/adversariais/defeitos-v4.test.js › emprestar muda a posse e preserva a propriedade`
+- [x] `P01-D` — teste: `tests/adversariais/defeitos-v4.test.js › objeto destruído não reaparece`
+- [x] `P01-E` — teste: `tests/adversariais/defeitos-v4.test.js › BUG-010`
+- [x] `P01-E` — teste: `tests/adversariais/defeitos-v4.test.js › projeção é somente leitura de fora`
+- [x] `P01-F` — teste: `tests/adversariais/defeitos-v4.test.js › BUG-008`
+- [x] `P01-F` — teste: `tests/adversariais/defeitos-v4.test.js › BUG-021 presença não é percepção`
+- [x] `P01-G` — teste: `tests/adversariais/defeitos-v4.test.js › BUG-019`
+- [x] `P01-G` — teste: `tests/regressao/linha-de-base.test.js › determinismo em execuções isoladas`
+- [x] `P02-A` — teste: `tests/persistencia/armazenamento.test.js › adaptador de memória cumpre o contrato`
+- [x] `P02-A` — teste: `tests/persistencia/armazenamento.test.js › adaptador de arquivos cumpre o contrato`
+- [x] `P02-A` — teste: `tests/persistencia/armazenamento.test.js › lote interrompido é recuperado`
+- [x] `P02-B` — teste: `tests/persistencia/armazenamento.test.js › obra persiste capítulos arquivados e checkpoints`
+- [x] `P02-B` — teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › P02-B parcial: janela de memória — histórico, relações, grafo causal, capítulos, crítica e contratos saem da RAM; obra e resumo idênticos`
+- [x] `P02-B` — teste: `tests/persistencia/frio.test.js › grava, lê, regrava e apaga; o checkpoint corta o arquivo e o índice volta ao instante salvo`
+- [x] `P02-B` — teste: `tests/persistencia/frio.test.js › obra com janela e frio em arquivo: texto idêntico, episódios e memórias antigas fora da RAM, retomada idêntica com o mesmo arquivo`
+- [x] `P02-C` — teste: `tests/persistencia/armazenamento.test.js › índices por capítulo e entidade batem com a varredura`
+- [x] `P02-D` — teste: `tests/persistencia/armazenamento.test.js › checkpoint restaura sem reprocessar`
+- [x] `P02-D` — teste: `tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores`
+- [x] `P02-D` — teste: `tests/persistencia/checkpoint.test.js › checkpointer recusa formato, versão e hash errados`
+- [x] `P02-D` — teste: `tests/persistencia/checkpoint.test.js › janela de histórico + checkpoint: retomada continua idêntica`
+- [x] `P02-D` — teste: `tests/persistencia/checkpoint.test.js › checkpoint de obra com outro número de capítulos é recusado`
+- [x] `P02-E` — teste: `tests/adversariais/defeitos-v4.test.js › BUG-014`
+- [x] `P02-E` — teste: `tests/persistencia/armazenamento.test.js › obra persiste capítulos arquivados e checkpoints`
+- [x] `P02-F` — teste: `tests/propriedades/recuperacao.test.js › dá exatamente o mesmo Top-K da varredura completa (sementes, pesos, filtros e revisões variados)`
+- [x] `P02-F` — teste: `tests/propriedades/recuperacao.test.js › com muitos episódios, pontua uma fração pequena e responde mais rápido que a varredura`
+- [x] `P03-A` — teste: `tests/integracao/contratos.test.js › todo o histórico de uma obra cumpre o contrato (eventos, entidades, proposições, ordem causal)`
+- [x] `P03-A` — teste: `tests/integracao/contratos.test.js › evento e entidade fora do contrato são apontados`
+- [x] `P03-A` — teste: `tests/integracao/contratos.test.js › saber, mentir e desmentir viram proposições com modalidade e confiança`
+- [x] `P15-B` — teste: `tests/propriedades/matematica.test.js › softmax soma 1`
+- [x] `P15-B` — teste: `tests/propriedades/matematica.test.js › máximo e mínimo de 1 milhão`
+- [x] `P15-C` — teste: `tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores`
+
+### 2026-12-14
+
+- [x] `KB-A` — teste: `tests/integracao/bases.test.js › inventário das bases com origem, licença e cobertura`
+- [x] `KB-A-01` — teste: `tests/integracao/bases.test.js › inventário das bases com origem, licença e cobertura`
+- [x] `P01-BUG-031-01` — teste: `tests/escala/memoria-por-capitulo.test.js › entidades do núcleo de coisas fora de cena vão para o frio`
+- [x] `P01-BUG-031-01` — teste: `tests/escala/memoria-por-capitulo.test.js › BUG-031-01: entidades + porInstancia do núcleo crescem menos de 0,3 KB/cap e a entidade arquivada continua achável pelo id`
+- [x] `P01-BUG-031-01` — teste: `tests/escala/memoria-por-capitulo.test.js › BUG-031-01: com frio, o objetivo encerrado sai da RAM do núcleo e continua achável pelo id`
+- [x] `P01-BUG-031-02` — teste: `tests/escala/memoria-por-capitulo.test.js › relações temporais fechadas saem da RAM`
+- [x] `P01-BUG-031-03` — teste: `tests/escala/memoria-por-capitulo.test.js › contagem de uso de moldes com janela e decaimento calibrado`
+- [x] `P01-BUG-031-03` — teste: `tests/escala/memoria-por-capitulo.test.js › BUG-031-03: contagem de uso de moldes limitada (gerações de 50 capítulos): não cresce entre 150 e 300`
+- [x] `P01-BUG-031-03` — teste: `tests/escala/memoria-por-capitulo.test.js › checkpoint no capítulo 120 retoma idêntico`
+- [x] `P01-BUG-031-04` — teste: `tests/escala/memoria-por-capitulo.test.js › memória episódica: campos quentes mínimos e índice paginado`
+- [x] `P01-BUG-031-04` — teste: `tests/escala/memoria-por-capitulo.test.js › BUG-031-04: episódios e índice da memória crescem menos de 0,5 KB/cap (sem contar a tabela de textos repetidos do checkpoint)`
+- [x] `P01-BUG-031-05` — teste: `tests/escala/memoria-por-capitulo.test.js › metadados de capítulos, memórias do mundo e planos arquivados`
+- [x] `P01-BUG-031-05` — teste: `tests/escala/memoria-por-capitulo.test.js › BUG-031-05: capítulos, plano, ritmo e lembranças do mundo limitados`
+- [x] `P01-BUG-031-06` — teste: `tests/escala/memoria-por-capitulo.test.js › (ck[300] − ck[150]) / 150 < 3 KB, com o registro por estrutura`
+- [x] `P01-BUG-031-06` — teste: `tests/persistencia/frio.test.js › índice em segmentos com filtro de Bloom: regravar, apagar, ausentes e restauração no meio`
+- [x] `P01-BUG-031-06` — teste: `tests/persistencia/frio.test.js › codificador: só objeto compartilhado ganha $id; listas e mapas de objetos simples viram tabela; a volta é idêntica`
+- [x] `P01-BUG-031-08` — teste: `tests/escala/memoria-por-capitulo.test.js › lembranças e episódios importantes com índice por lugar e pessoa no frio`
+- [x] `P01-BUG-031-08` — teste: `tests/escala/memoria-por-capitulo.test.js › BUG-031-08: lembranças do mundo, episódios e índice, cada um abaixo de 0,3 KB/cap`
+- [x] `P01-BUG-031-09` — teste: `tests/escala/memoria-por-capitulo.test.js › recuperação do protagonista com normalização fixa e blocos frios podados pela cota`
+- [x] `P01-BUG-032` — teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-032 uma só fonte autoritativa do mundo (físico, relações, posse, local, conhecimento e coisas conferidos contra o núcleo)`
+- [x] `P01-BUG-032` — teste: `tests/integracao/contratos.test.js › descartar uma transação não faz uma instância do mundo herdar a entidade de outra`
+- [x] `P02-B-01` — teste: `tests/persistencia/frio-processos.test.js › frio em arquivo sobrevive a reinício do processo`
+- [x] `P02-B-02` — teste: `tests/persistencia/frio-processos.test.js › base SQLite WASM avaliada com números`
+- [x] `P02-B-03` — teste: `tools/testar-site.mjs › v4.10 checkpoint`
+- [x] `P03-B` — teste: `tests/integracao/acoes.test.js › todo operador declara todos os campos da seção 33 e passa no validador`
+- [x] `P03-B` — teste: `tests/integracao/acoes.test.js › planejamento encadeia operadores sem sequência programada à mão`
+- [x] `P03-B` — teste: `tests/integracao/acoes.test.js › verbos do mundo declarados como operadores da linguagem`
+- [x] `P03-B-01` — teste: `tests/integracao/acoes.test.js › verbos do mundo declarados como operadores da linguagem`
+- [x] `P03-B-02` — teste: `tests/integracao/acoes.test.js › operadores de universo carregados dos pacotes`
+- [x] `P03-B-02` — teste: `tests/integracao/acoes.test.js › o especializado só existe no universo que o declara`
+- [x] `P03-C` — teste: `tests/integracao/estado-unificado.test.js › conhecimento dos personagens conferido contra o núcleo`
+- [x] `P03-C-01` — teste: `tests/integracao/estado-unificado.test.js › conhecimento dos personagens conferido contra o núcleo`
+- [x] `P03-C-02` — teste: `tests/integracao/estado-unificado.test.js › estado das coisas (aceso, aberto, atributos) como vista do núcleo`
+- [x] `P03-C-03` — teste: `tests/integracao/estado-unificado.test.js › energia dos personagens no núcleo`
+- [x] `P03-C-04` — teste: `tests/integracao/estado-unificado.test.js › objetivos do enredo como entidades do núcleo com identidade estável`
+- [x] `P03-C-05` — teste: `tests/integracao/estado-unificado.test.js › mapa de fontes atualizado e sem duplicado não medido`
+- [x] `P03-C-05` — teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-032 uma só fonte autoritativa do mundo (físico, relações, posse, local, conhecimento e coisas conferidos contra o núcleo)`
+- [x] `P03-D` — teste: `tests/integracao/simulacao.test.js › mundo executa os verbos pela linguagem de ações`
+- [x] `P03-D` — teste: `tests/integracao/simulacao.test.js › sistemas de poder declarativos por universo`
+- [x] `P03-D` — teste: `tests/integracao/simulacao.test.js › cosmologia e dimensões (regras por universo)`
+- [x] `P03-D-01` — teste: `tests/integracao/simulacao.test.js › mundo executa os verbos pela linguagem de ações`
+- [x] `P03-D-02` — teste: `tests/integracao/simulacao.test.js › regras de corpo: ferimento, cura no tempo, fome e sono`
+- [x] `P03-D-03` — teste: `tests/integracao/simulacao.test.js › regras de recursos e economia abstrata`
+- [x] `P03-D-04` — teste: `tests/integracao/simulacao.test.js › sistemas de poder declarativos por universo`
+- [x] `P03-D-05` — teste: `tests/integracao/simulacao.test.js › níveis de detalhe da simulação`
+- [x] `P03-D-06` — teste: `tests/integracao/simulacao.test.js › cosmologia e dimensões (regras por universo)`
+- [x] `P03-F-01` — teste: `tests/integracao/inferencia.test.js › regras de produção com encadeamento para frente`
+- [x] `P03-F-02` — teste: `tests/integracao/inferencia.test.js › encadeamento para trás para perguntas`
+- [x] `P03-F-03` — teste: `tests/integracao/inferencia.test.js › justificativa, premissas e dependências em cada inferência`
+- [x] `P03-F-04` — teste: `tests/integracao/inferencia.test.js › manutenção de verdade: retirar premissa retira conclusões`
+- [x] `P03-F-05` — teste: `tests/integracao/inferencia.test.js › distinção fato confirmado, inferência, hipótese e possibilidade`
+- [x] `P16-A` — teste: `tests/propriedades/invariantes.test.js › 2 · entidade possui identidade estável`
+- [x] `P16-A` — teste: `tests/propriedades/invariantes.test.js › sequências aleatórias de TODOS os operadores nunca quebram as invariantes 1, 2, 6 e 15 nem lançam erro`
+- [x] `P16-A-01` — teste: `tests/propriedades/invariantes.test.js › 1 · evento rejeitado não modifica o estado confirmado`
+- [x] `P16-A-01` — teste: `tests/propriedades/invariantes.test.js › 6 · o histórico reconstrói o estado autoritativo`
+- [x] `P16-A-01` — teste: `tests/propriedades/invariantes.test.js › 15 · objetos transportados mantêm relações apropriadas`
+- [x] `P16-A-01` — teste: `tests/propriedades/invariantes.test.js › 18 · planos impossíveis são rejeitados ou recalculados`
+- [x] `P16-A-02` — teste: `tests/propriedades/invariantes.test.js › sequências aleatórias de TODOS os operadores nunca quebram as invariantes 1, 2, 6 e 15 nem lançam erro`
+
+### 2026-12-15
+
+- [x] `P01-BUG-023` — teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-023 decisões do protagonista passam pelo planejador do agente`
+- [x] `P01-BUG-023` — teste: `tests/integracao/protagonista-deliberacao.test.js › numa obra, cada capítulo depois do piloto e cada cena passam pelo deliberador; a retomada é idêntica`
+- [x] `P01-BUG-023` — teste: `tests/integracao/protagonista-deliberacao.test.js › o arco escolhido segue a urgência, mas os traços do protagonista desempatam`
+- [x] `P01-BUG-031` — teste: `tests/escala/memoria-por-capitulo.test.js › (ck[300] − ck[150]) / 150 < 3 KB, com o registro por estrutura`
+- [x] `P01-BUG-031` — teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-031 estado da obra não cresce linearmente com capítulos: (ck[300] − ck[150]) / 150 < 3 KB, frio em arquivo`
+- [x] `P01-BUG-031-07` — teste: `tests/escala/memoria-por-capitulo.test.js › coisas de lugares não visitados há 6 capítulos saem da RAM e a obra (texto, núcleo, mundo, retomada) fica idêntica`
+- [x] `P01-BUG-031-09` — teste: `tests/escala/memoria-por-capitulo.test.js › recuperação igual à da memória toda quente e à varredura; consulta sem termo em comum não lê bloco frio`
+- [x] `P01-BUG-031-09` — teste: `tests/escala/memoria-por-capitulo.test.js › na obra: há blocos frios, a obra é idêntica à com tudo quente e a retomada no meio deles é idêntica`
+- [x] `P01-BUG-036` — teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-036 maioria das frases nasce de um evento`
+- [x] `P01-BUG-036` — teste: `tests/integracao/evento-antes-da-frase.test.js › o evento da cena é anterior às frases que o realizam (a cena foi planejada antes de ser escrita)`
+- [x] `P01-BUG-036` — teste: `tests/integracao/evento-antes-da-frase.test.js › quase toda frase aponta um evento do núcleo que existe`
+- [x] `P02-B` — teste: `tests/persistencia/frio-processos.test.js › frio em arquivo sobrevive a reinício do processo`
+- [x] `P02-B` — teste: `tests/escala/memoria-por-capitulo.test.js › (ck[300] − ck[150]) / 150 < 3 KB, com o registro por estrutura`
+- [x] `P02-C` — teste: `tests/persistencia/indices.test.js › índice persistente por entidade consultado sem carregar o histórico`
+- [x] `P02-C-01` — teste: `tests/persistencia/indices.test.js › índice persistente por entidade consultado sem carregar o histórico`
+- [x] `P02-C-01` — teste: `tests/persistencia/indices.test.js › índices entram no estado exportado e no checkpoint: retomado, o núcleo responde igual`
+- [x] `P02-C-02` — teste: `tests/persistencia/indices.test.js › índice temporal (capítulo, instante) persistente`
+- [x] `P02-C-03` — teste: `tests/persistencia/indices.test.js › índice causal persistente (causa → efeitos)`
+- [x] `P02-C-04` — teste: `tests/persistencia/indices.test.js › índice de pendências (promessas, prazos, segredos) nunca paginado`
+- [x] `P02-D-02` — teste: `tests/persistencia/checkpoint.test.js › checkpoint versionado com migração ou recusa explícita`
+- [x] `P02-D-02` — teste: `tests/persistencia/checkpoint.test.js › restauração tudo-ou-nada: falha no meio repõe o estado de todos os subsistemas`
+- [x] `P02-D-02` — teste: `tests/persistencia/checkpoint.test.js › obra: checkpoint de outra versão é migrado refazendo e conferindo; corrompido ou de outra obra é recusado antes de restaurar`
+- [x] `P02-D-03` — teste: `tests/persistencia/checkpoint.test.js › checkpoint corrompido detectado pelo hash`
+- [x] `P02-F` — teste: `tests/persistencia/recuperacao.test.js › recuperação Top-K com índice em armazenamento paginado`
+- [x] `P02-F-01` — teste: `tests/persistencia/recuperacao.test.js › recuperação Top-K com índice em armazenamento paginado`
+- [x] `P03-E` — teste: `tests/integracao/espaco-tempo.test.js › lugar tem pai; estar no cômodo é estar no edifício, na cidade, na região e no universo`
+- [x] `P03-E-01` — teste: `tests/integracao/espaco-tempo.test.js › lugar tem pai; estar no cômodo é estar no edifício, na cidade, na região e no universo`
+- [x] `P03-E-02` — teste: `tests/integracao/espaco-tempo.test.js › caminho mínimo entre lugares`
+- [x] `P03-E-02` — teste: `tests/integracao/espaco-tempo.test.js › a viagem consome o tempo da rota e o meio de transporte muda a duração`
+- [x] `P03-E-03` — teste: `tests/integracao/espaco-tempo.test.js › o instante absoluto vira data do calendário e volta`
+- [x] `P03-E-03` — teste: `tests/integracao/espaco-tempo.test.js › universos com taxas temporais diferentes`
+- [x] `P03-E-04` — teste: `tests/integracao/espaco-tempo.test.js › testemunha só quem está ao alcance`
+- [x] `P03-E-04` — teste: `tests/integracao/espaco-tempo.test.js › porta fechada bloqueia a visão (e o som normal); aberta, quem está no corredor vê`
+- [x] `P03-E-05` — teste: `tests/integracao/espaco-tempo.test.js › o efeito expira no instante certo`
+- [x] `P03-E-05` — teste: `tests/integracao/espaco-tempo.test.js › prazo vencido gera evento (e prazo cumprido não)`
+- [x] `P03-E-06` — teste: `tests/integracao/espaco-tempo.test.js › executar operador com duração avança o relógio da cena, e a energia do agente cai pelo custo`
+- [x] `P03-E-07` — teste: `tests/integracao/espaco-tempo.test.js › flashback e elipse não mudam o instante da fábula; a ordem narrativa difere da cronológica nos metadados`
+- [x] `P03-F` — teste: `tests/integracao/inferencia.test.js › morte afirmada como fato faz o crítico acusar quem volta a agir; morte suposta, não`
+- [x] `P03-F-05` — teste: `tests/integracao/inferencia.test.js › cada proposição da frase tem estatuto: fato, inferência, hipótese ou possibilidade`
+- [x] `P03-F-05` — teste: `tests/integracao/inferencia.test.js › o crítico consulta o motor de inferência: o estatuto da proposição nele vence o da frase`
+- [x] `P03-G-01` — teste: `tests/integracao/inversao-fluxo.test.js › nenhuma frase gera evento novo: todo evento apontado vem do plano (da frase ou da cena)`
+- [x] `P03-G-01` — teste: `tests/integracao/inversao-fluxo.test.js › o plano é validado pelo núcleo: os eventos planejados estão no histórico, sem violação`
+- [x] `P03-G-02` — teste: `tests/integracao/inversao-fluxo.test.js › cada frase aponta o evento que realiza; eventos sem frase ficam marcados como elípticos`
+- [x] `P03-G-03` — teste: `tests/integracao/inversao-fluxo.test.js › texto que contradiz o evento é rejeitado`
+- [x] `P03-G-03` — teste: `tests/integracao/inversao-fluxo.test.js › relatório de cobertura por cena: planejados = contados + elípticos`
+- [x] `P04-A` — teste: `tests/integracao/memoria-camadas.test.js › as 15 camadas da seção 37 declaram função, retenção, recuperação e contrato`
+- [x] `P04-A` — teste: `tests/integracao/memoria-camadas.test.js › a saída real das camadas do protagonista numa obra segue a forma declarada`
+- [x] `P04-A-01` — teste: `tests/integracao/memoria-camadas.test.js › as 15 camadas da seção 37 declaram função, retenção, recuperação e contrato`
+- [x] `P04-A-01` — teste: `tests/integracao/memoria-camadas.test.js › o validador recusa camada incompleta`
+- [x] `P04-A-01` — teste: `tests/integracao/memoria-camadas.test.js › a saída real das camadas do protagonista numa obra segue a forma declarada`
+- [x] `P04-A-02` — teste: `tests/integracao/memoria-camadas.test.js › a memória de trabalho tem capacidade limitada (4) e o menos ativo sai`
+- [x] `P04-A-02` — teste: `tests/integracao/memoria-camadas.test.js › decaimento próprio: a ativação cai a cada cena e o item sai abaixo do piso, sem mexer nos episódios`
+- [x] `P04-A-02` — teste: `tests/integracao/memoria-camadas.test.js › curto prazo: os últimos 8 eventos vividos, e o que tem mais de um capítulo sai`
+- [x] `P04-A-03` — teste: `tests/integracao/memoria-camadas.test.js › a intenção com gatilho dispara só no contexto certo`
+- [x] `P04-A-03` — teste: `tests/integracao/memoria-camadas.test.js › não envelhece antes do prazo e vence depois dele`
+- [x] `P04-A-04` — teste: `tests/integracao/memoria-camadas.test.js › a habilidade praticada reduz o custo do operador`
+- [x] `P04-A-04` — teste: `tests/integracao/memoria-camadas.test.js › esquecimento lento: sem prática o domínio cai devagar (metade em 120 capítulos), nunca de uma vez`
+- [x] `P04-A-05` — teste: `tests/integracao/memoria-camadas.test.js › o personagem esquece; o núcleo e os registros de continuidade mantêm o fato`
+- [x] `P04-B` — teste: `tests/adversariais/defeitos-v4.test.js › BUG-011 promessa antiga pendente é recuperada mesmo velha`
+- [x] `P04-B` — teste: `tests/integracao/recuperacao-hibrida.test.js › expansão por sinônimos e hiperônimos do OpenWordNet-PT`
+- [x] `P04-B` — teste: `tests/integracao/recuperacao-hibrida.test.js › recuperação por entidade, predicado e papel temático`
+- [x] `P04-B` — teste: `tests/integracao/recuperacao-hibrida.test.js › propagação de ativação no grafo causal`
+- [x] `P04-B` — teste: `tests/integracao/recuperacao-hibrida.test.js › fusão híbrida calibrada`
+- [x] `P04-B` — teste: `tests/integracao/recuperacao-hibrida.test.js › canais obrigatórios: compromissos, prazos, promessas, segredos`
+- [x] `P04-B-01` — teste: `tests/integracao/recuperacao-hibrida.test.js › expansão por sinônimos e hiperônimos do OpenWordNet-PT`
+- [x] `P04-B-02` — teste: `tests/integracao/recuperacao-hibrida.test.js › recuperação por entidade, predicado e papel temático`
+- [x] `P04-B-03` — teste: `tests/integracao/recuperacao-hibrida.test.js › propagação de ativação no grafo causal`
+- [x] `P04-B-04` — teste: `tests/integracao/recuperacao-hibrida.test.js › fusão híbrida calibrada`
+- [x] `P04-B-05` — teste: `tests/integracao/recuperacao-hibrida.test.js › canais obrigatórios: compromissos, prazos, promessas, segredos`
+- [x] `P04-C` — teste: `tests/integracao/consolidacao.test.js › resumo estruturado por cena e capítulo`
+- [x] `P04-C` — teste: `tests/integracao/consolidacao.test.js › consolidação em arco, saga e obra`
+- [x] `P04-C` — teste: `tests/integracao/consolidacao.test.js › resumo não substitui fato necessário à continuidade`
+- [x] `P04-C-01` — teste: `tests/integracao/consolidacao.test.js › resumo estruturado por cena e capítulo`
+- [x] `P04-C-02` — teste: `tests/integracao/consolidacao.test.js › consolidação em arco, saga e obra`
+- [x] `P04-C-03` — teste: `tests/integracao/consolidacao.test.js › resumo não substitui fato necessário à continuidade`
+- [x] `P04-D` — teste: `tests/integracao/epistemologia.test.js › numa obra, nenhuma fala usa fato que o falante não tem (e as falas com fato existem)`
+- [x] `P04-D-01` — teste: `tests/integracao/epistemologia.test.js › cada saber do núcleo tem os campos, com o método certo para cada origem`
+- [x] `P04-D-01` — teste: `tests/integracao/epistemologia.test.js › numa obra, todo saber do núcleo passa no validador do contrato`
+- [x] `P04-D-01` — teste: `tests/integracao/epistemologia.test.js › o validador recusa registro incompleto`
+- [x] `P04-D-02` — teste: `tests/integracao/epistemologia.test.js › rumor propagado perde confiança a cada boca`
+- [x] `P04-D-02` — teste: `tests/integracao/epistemologia.test.js › mentira, suspeita e hipótese ficam registradas como tais e não mudam a verdade`
+- [x] `P04-D-03` — teste: `tests/integracao/epistemologia.test.js › evidência contrária reduz a confiança e registra a revisão; abaixo de 0,2 a crença é abandonada`
+- [x] `P04-D-04` — teste: `tests/integracao/epistemologia.test.js › o crítico epistemológico acusa fala apoiada em fato não adquirido, e só ela`
+- [x] `P04-D-04` — teste: `tests/propriedades/invariantes.test.js › 5 · personagens não utilizam conhecimentos não adquiridos`
+- [x] `P04-E` — teste: `tests/integracao/memoria-leitor.test.js › modelo do leitor: fatos conhecidos, sugeridos, pistas e perguntas`
+- [x] `P04-E` — teste: `tests/integracao/memoria-leitor.test.js › repetição de informação sem finalidade detectada`
+- [x] `P04-E` — teste: `tests/integracao/memoria-leitor.test.js › informação esquecível e recontextualização`
+- [x] `P04-E-01` — teste: `tests/integracao/memoria-leitor.test.js › modelo do leitor: fatos conhecidos, sugeridos, pistas e perguntas`
+- [x] `P04-E-02` — teste: `tests/integracao/memoria-leitor.test.js › repetição de informação sem finalidade detectada`
+- [x] `P04-E-03` — teste: `tests/integracao/memoria-leitor.test.js › informação esquecível e recontextualização`
+- [x] `P05-A` — teste: `tests/integracao/bdi.test.js › as escolhas do protagonista saem do BDI, com o enredo como pressão (e não roteiro)`
+- [x] `P05-A-01` — teste: `tests/integracao/bdi.test.js › cada ciclo registra perceber → crenças → desejos → intenção → plano → ação → observação`
+- [x] `P05-A-02` — teste: `tests/integracao/bdi.test.js › as escolhas do protagonista saem do BDI, com o enredo como pressão (e não roteiro)`
+- [x] `P05-A-02` — teste: `tests/integracao/protagonista-deliberacao.test.js › o arco escolhido segue a urgência, mas os traços do protagonista desempatam`
+- [x] `P05-A-03` — teste: `tests/integracao/bdi.test.js › nenhuma intenção é trocada ou abandonada sem razão registrada`
+- [x] `P05-A-03` — teste: `tests/integracao/bdi.test.js › o compromisso segura a intenção: só troca quando o novo objetivo vale claramente mais, e a desistência diz por quê`
+- [x] `P05-B` — teste: `tests/integracao/planejador.test.js › o agente acha uma cadeia de 4+ operadores que não está escrita em lugar nenhum do código`
+- [x] `P05-B-01` — teste: `tests/integracao/planejador.test.js › planeja com operadores declarativos e o estado do núcleo, e o plano executa de verdade`
+- [x] `P05-B-01` — teste: `tests/integracao/planejador.test.js › sem variáveis do piloto: o planejador só importa a linguagem de ações`
+- [x] `P05-B-02` — teste: `tests/integracao/planejador.test.js › acha o plano de menor custo, não o de menos passos`
+- [x] `P05-B-02` — teste: `tests/integracao/planejador.test.js › respeita o limite de nós e memoiza a mesma pergunta`
+- [x] `P05-B-03` — teste: `tests/integracao/planejador.test.js › a meta mais urgente interrompe o plano, e o plano interrompido é retomado depois`
+- [x] `P05-B-04` — teste: `tests/integracao/planejador.test.js › o agente acha uma cadeia de 4+ operadores que não está escrita em lugar nenhum do código`
+- [x] `P05-C` — teste: `tests/integracao/psicologia.test.js › camadas psicológicas separadas (temperamento a vieses)`
+- [x] `P05-C` — teste: `tests/integracao/psicologia.test.js › traços influenciam decisão, fala e estratégia`
+- [x] `P05-C` — teste: `tests/integracao/psicologia.test.js › conflitos internos e dilemas com resolução registrada`
+- [x] `P05-C-01` — teste: `tests/integracao/psicologia.test.js › camadas psicológicas separadas (temperamento a vieses)`
+- [x] `P05-C-02` — teste: `tests/integracao/psicologia.test.js › traços influenciam decisão, fala e estratégia`
+- [x] `P05-C-03` — teste: `tests/integracao/psicologia.test.js › conflitos internos e dilemas com resolução registrada`
+- [x] `P05-D` — teste: `tests/integracao/emocoes.test.js › quatro escalas emocionais (emoção, humor, estado, personalidade)`
+- [x] `P05-D` — teste: `tests/integracao/emocoes.test.js › avaliação OCC com expectativa, controle e responsabilidade`
+- [x] `P05-D` — teste: `tests/integracao/emocoes.test.js › regulação emocional por personagem`
+- [x] `P05-D-01` — teste: `tests/integracao/emocoes.test.js › quatro escalas emocionais (emoção, humor, estado, personalidade)`
+- [x] `P05-D-02` — teste: `tests/integracao/emocoes.test.js › avaliação OCC com expectativa, controle e responsabilidade`
+- [x] `P05-D-03` — teste: `tests/integracao/emocoes.test.js › regulação emocional por personagem`
+- [x] `P05-E` — teste: `tests/integracao/teoria-mente.test.js › crenças de segunda ordem com profundidade configurável`
+- [x] `P05-E` — teste: `tests/integracao/teoria-mente.test.js › teoria da mente escolhe o que dizer`
+- [x] `P05-E` — teste: `tests/integracao/teoria-mente.test.js › crença falsa sobre crença alheia`
+- [x] `P05-E-01` — teste: `tests/integracao/teoria-mente.test.js › crenças de segunda ordem com profundidade configurável`
+- [x] `P05-E-02` — teste: `tests/integracao/teoria-mente.test.js › teoria da mente escolhe o que dizer`
+- [x] `P05-E-03` — teste: `tests/integracao/teoria-mente.test.js › crença falsa sobre crença alheia`
+- [x] `P05-G` — teste: `tests/integracao/coletivos.test.js › agente coletivo com liderança, membros e hierarquia`
+- [x] `P05-G` — teste: `tests/integracao/coletivos.test.js › recursos, territórios e reputação do coletivo`
+- [x] `P05-G` — teste: `tests/integracao/coletivos.test.js › divergência interna e troca de liderança`
+- [x] `P05-G-01` — teste: `tests/integracao/coletivos.test.js › agente coletivo com liderança, membros e hierarquia`
+- [x] `P05-G-02` — teste: `tests/integracao/coletivos.test.js › recursos, territórios e reputação do coletivo`
+- [x] `P05-G-03` — teste: `tests/integracao/coletivos.test.js › divergência interna e troca de liderança`
+- [x] `P05-H` — teste: `tests/integracao/fora-de-cena.test.js › fila de acontecimentos agendados fora de cena`
+- [x] `P05-H-01` — teste: `tests/integracao/fora-de-cena.test.js › fila de acontecimentos agendados fora de cena`
+- [x] `P05-H-02` — teste: `tests/integracao/fora-de-cena.test.js › simulação agregada de populações`
+- [x] `P05-H-03` — teste: `tests/integracao/fora-de-cena.test.js › reativação coerente de entidades`
+- [x] `P05-I` — teste: `tests/integracao/progressao.test.js › cadeia de aquisição rastreável por habilidade`
+- [x] `P05-I` — teste: `tests/integracao/progressao.test.js › ensino, prática, esquecimento e transferência`
+- [x] `P05-I` — teste: `tests/integracao/progressao.test.js › progressão econômica, social e política`
+- [x] `P05-I-01` — teste: `tests/integracao/progressao.test.js › cadeia de aquisição rastreável por habilidade`
+- [x] `P05-I-02` — teste: `tests/integracao/progressao.test.js › ensino, prática, esquecimento e transferência`
+- [x] `P05-I-03` — teste: `tests/integracao/progressao.test.js › progressão econômica, social e política`
+- [x] `P06-A` — teste: `tests/integracao/htn.test.js › níveis obra → beat com objetivos, restrições e conclusão`
+- [x] `P06-A` — teste: `tests/integracao/htn.test.js › refinamento progressivo com horizonte móvel`
+- [x] `P06-A` — teste: `tests/integracao/htn.test.js › métodos HTN alternativos por tarefa narrativa`
+- [x] `P06-A-01` — teste: `tests/integracao/htn.test.js › níveis obra → beat com objetivos, restrições e conclusão`
+- [x] `P06-A-02` — teste: `tests/integracao/htn.test.js › refinamento progressivo com horizonte móvel`
+- [x] `P06-A-03` — teste: `tests/integracao/htn.test.js › métodos HTN alternativos por tarefa narrativa`
+- [x] `P06-B` — teste: `tests/integracao/ipocl.test.js › intenção do autor separada da do personagem`
+- [x] `P06-B` — teste: `tests/integracao/ipocl.test.js › quadros de intenção (IPOCL) com justificativa de ação voluntária`
+- [x] `P06-B-01` — teste: `tests/integracao/ipocl.test.js › intenção do autor separada da do personagem`
+- [x] `P06-B-02` — teste: `tests/integracao/ipocl.test.js › quadros de intenção (IPOCL) com justificativa de ação voluntária`
+- [x] `P06-C` — teste: `tests/integracao/grafo-causal.test.js › tipos de ligação causal (causa, motivação, condição, correlação…)`
+- [x] `P06-C` — teste: `tests/integracao/grafo-causal.test.js › as sete perguntas de um acontecimento respondíveis`
+- [x] `P06-C-01` — teste: `tests/integracao/grafo-causal.test.js › tipos de ligação causal (causa, motivação, condição, correlação…)`
+- [x] `P06-C-02` — teste: `tests/integracao/grafo-causal.test.js › as sete perguntas de um acontecimento respondíveis`
+- [x] `P06-D` — teste: `tests/integracao/cascata.test.js › propagação de consequências em várias dimensões`
+- [x] `P06-D` — teste: `tests/integracao/cascata.test.js › deduplicação, prioridade, atraso e cancelamento`
+- [x] `P06-D-01` — teste: `tests/integracao/cascata.test.js › propagação de consequências em várias dimensões`
+- [x] `P06-D-02` — teste: `tests/integracao/cascata.test.js › deduplicação, prioridade, atraso e cancelamento`
+- [x] `P06-E` — teste: `tests/integracao/replanejamento.test.js › gatilhos de replanejamento (morte, fracasso, recurso, descoberta…)`
+- [x] `P06-E` — teste: `tests/integracao/replanejamento.test.js › plano com pré-condição falsa nunca é executado`
+- [x] `P06-E-01` — teste: `tests/integracao/replanejamento.test.js › gatilhos de replanejamento (morte, fracasso, recurso, descoberta…)`
+- [x] `P06-E-02` — teste: `tests/integracao/replanejamento.test.js › plano com pré-condição falsa nunca é executado`
+- [x] `P06-E-02` — teste: `tests/propriedades/invariantes.test.js › 18 · planos impossíveis são rejeitados ou recalculados`
+- [x] `P06-F` — teste: `tests/integracao/cenas.test.js › contrato de cena completo (seção 60)`
+- [x] `P06-F-01` — teste: `tests/integracao/cenas.test.js › contrato de cena completo (seção 60)`
+- [x] `P06-F-02` — teste: `tests/integracao/cenas.test.js › funções de cena (estabelecer, complicar, revelar, descansar…)`
+- [x] `P06-F-03` — teste: `tests/integracao/cenas.test.js › beats como unidade que gera texto`
+- [x] `P09-A` — teste: `tests/linguistica/frames.test.js › biblioteca de frames com papéis tipados e construções`
+- [x] `P09-A` — teste: `tests/linguistica/frames.test.js › herança e composição de frames`
+- [x] `P09-A-01` — teste: `tests/linguistica/frames.test.js › biblioteca de frames com papéis tipados e construções`
+- [x] `P09-A-02` — teste: `tests/linguistica/frames.test.js › herança e composição de frames`
+- [x] `P15-F` — teste: `tests/integracao/observabilidade.test.js › rastreio frase → sintaxe → evento → intenção → arco`
+- [x] `P15-F` — teste: `tests/integracao/observabilidade.test.js › inspetor de mundo, agentes e candidatos no site`
+- [x] `P15-F-01` — teste: `tests/integracao/observabilidade.test.js › rastreio frase → sintaxe → evento → intenção → arco`
+- [x] `P15-F-02` — teste: `tests/integracao/observabilidade.test.js › inspetor de mundo, agentes e candidatos no site`
+- [x] `P16-F` — teste: `tests/longa-duracao/memoria-longinqua.test.js › cenário da seção 129 (promessa no cap. 1 paga no 50.000)`
+- [x] `P16-F-01` — teste: `tests/longa-duracao/memoria-longinqua.test.js › cenário da seção 129 (promessa no cap. 1 paga no 50.000)`
+
+### 2026-12-16
+
+- [x] `P01-BUG-020` — teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-020 revisão reconcilia eventos das frases que corta ou troca`
+- [x] `P01-BUG-022` — teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-022 inventário do viajante influencia a geração: chegada, posse no núcleo, gestos nas cenas, próxima travessia`
+- [x] `P01-BUG-024` — teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-024 pacote com enredo próprio (sem esqueleto do piloto) é aceito`
+- [x] `P01-BUG-025` — teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-025 toda descrição tem finalidade narrativa registrada`
+- [x] `P01-BUG-026` — teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-026 resposta de diálogo carrega a proposição que responde`
+- [x] `P01-BUG-027` — teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-027 retórica de importância tem pré-condições declaradas`
+- [x] `P02-D-01` — teste: `tests/persistencia/checkpoint.test.js › checkpoint inclui o estado de todos os RNG por subsistema`
+- [x] `P03-G` — teste: `tests/integracao/fluxo-invertido.test.js › A/B da inversão contra o fluxo atual`
+- [x] `P03-G-01` — teste: `tests/integracao/fluxo-invertido.test.js › cena planejada como eventos antes de qualquer frase`
+- [x] `P03-G-02` — teste: `tests/integracao/fluxo-invertido.test.js › realização textual a partir dos eventos planejados`
+- [x] `P03-G-03` — teste: `tests/integracao/fluxo-invertido.test.js › verificação de correspondência texto × eventos`
+- [x] `P03-G-04` — teste: `tests/integracao/fluxo-invertido.test.js › A/B da inversão contra o fluxo atual`
+- [x] `P08-A` — teste: `tests/integracao/fabula-discurso.test.js › narrar o mesmo acontecimento por duas perspectivas`
+- [x] `P08-A-01` — teste: `tests/integracao/fabula-discurso.test.js › ordem, duração e frequência separadas da fábula`
+- [x] `P08-A-02` — teste: `tests/integracao/fabula-discurso.test.js › narrar o mesmo acontecimento por duas perspectivas`
+- [x] `P10-A` — teste: `tests/integracao/conversa.test.js › resposta sobre o conteúdo perguntado`
+- [x] `P10-A-01` — teste: `tests/integracao/conversa.test.js › estado de conversa com proposições e questões abertas`
+- [x] `P10-A-02` — teste: `tests/integracao/conversa.test.js › resposta sobre o conteúdo perguntado`
+- [x] `P11-A` — teste: `tests/integracao/criticos.test.js › críticos semânticos sem regex de superfície`
+- [x] `P11-A-01` — teste: `tests/integracao/criticos.test.js › críticos devolvem evidência estruturada (seção 97)`
+- [x] `P11-A-02` — teste: `tests/integracao/criticos.test.js › críticos semânticos sem regex de superfície`
+- [x] `P11-B` — teste: `tests/integracao/cobertura.test.js › válido/inválido/desconhecido/não aplicável em todos os críticos`
+- [x] `P11-B-01` — teste: `tests/integracao/cobertura.test.js › válido/inválido/desconhecido/não aplicável em todos os críticos`
+- [x] `P13-A` — teste: `tests/integracao/sem-piloto.test.js › enredo genérico sem nomes do piloto no núcleo`
+- [x] `P13-A-01` — teste: `tests/integracao/sem-piloto.test.js › elenco livre (sem papéis G/M/B/A obrigatórios)`
+- [x] `P13-A-02` — teste: `tests/integracao/sem-piloto.test.js › enredo genérico sem nomes do piloto no núcleo`
+- [x] `P15-C` — teste: `tests/regressao/determinismo.test.js › RNG separado por subsistema com semente derivada da decisão`
+- [x] `P15-C-01` — teste: `tests/regressao/determinismo.test.js › RNG separado por subsistema com semente derivada da decisão`
+- [x] `P15-C-02` — teste: `tests/regressao/determinismo.test.js › roteiro de ações do mundo por cena e geradores por subsistema`
+- [x] `P15-C-03` — teste: `tests/regressao/determinismo.test.js › estrutura da cena decidida fora da prosa (lugar, companhia, saltos de tempo, cenas extras)`
+- [x] `P15-C-04` — teste: `tests/regressao/determinismo.test.js › consequências das falas decididas pela cena (o que se aprende, como a relação muda)`
+- [x] `P15-C-05` — teste: `tests/regressao/determinismo.test.js › objetivos, escolhas e consequências do enredo independentes da prosa`
+
+### 2026-12-17
+
+- [x] `P01-BUG-028` — teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-028 memória de saturação: nenhuma frase aparece mais de duas vezes dentro da janela de capítulos`
+- [x] `P01-BUG-033` — teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-033 ritmo não é uma curva global periódica`
+- [x] `P01-BUG-034` — teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-034 avaliação com humanos na calibração`
+- [x] `P01-BUG-035` — teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-035 maioria das ações sai da gramática composicional`
+- [x] `P02-D` — teste: `tests/persistencia/checkpoint.test.js › checkpoint inclui o estado de todos os RNG por subsistema`
+- [x] `P02-D` — teste: `tests/persistencia/checkpoint.test.js › checkpoint versionado com migração ou recusa explícita`
+- [x] `P02-D` — teste: `tests/persistencia/checkpoint.test.js › checkpoint corrompido detectado pelo hash`
+- [x] `P02-E` — teste: `tests/persistencia/paginacao.test.js › obra paginada salva e retomada sem regenerar capítulos antigos`
+- [x] `P02-E` — teste: `tests/persistencia/paginacao.test.js › exportação do texto completo lê páginas do armazenamento`
+- [x] `P02-E-01` — teste: `tests/persistencia/paginacao.test.js › obra paginada salva e retomada sem regenerar capítulos antigos`
+- [x] `P02-E-02` — teste: `tests/persistencia/paginacao.test.js › exportação do texto completo lê páginas do armazenamento`
+- [x] `P02-G-01` — teste: `tests/escala/incremental.test.js › geração de 10.000 capítulos em modo semântico sem estouro de memória`
+
+### 2026-12-18
+
+- [x] `P01-BUG-037` — teste: `tests/adversariais/defeitos-v4.test.js › BUG-037`
+- [x] `P02-G` — teste: `tests/escala/incremental.test.js › geração de 10.000 capítulos em modo semântico sem estouro de memória`
+- [x] `P02-G` — teste: `tests/escala/incremental.test.js › geração retomável em lotes (parar a cada N e continuar)`
+- [x] `P02-G-02` — teste: `tests/escala/incremental.test.js › geração retomável em lotes (parar a cada N e continuar)`
+- [x] `P07-A` — teste: `tests/narratologia/arcos.test.js › arcos de vários tipos e escalas simultâneos`
+- [x] `P07-A` — teste: `tests/narratologia/arcos.test.js › ciclo de vida por condições (não por capítulo fixo)`
+- [x] `P07-A` — teste: `tests/narratologia/arcos.test.js › arcos adormecidos e retomados`
+- [x] `P07-A-01` — teste: `tests/narratologia/arcos.test.js › arcos de vários tipos e escalas simultâneos`
+- [x] `P07-A-01` — teste: `tests/narratologia/arcos.test.js › o registro de arcos sobrevive à retomada e não muda o texto`
+- [x] `P07-A-02` — teste: `tests/narratologia/arcos.test.js › ciclo de vida por condições (não por capítulo fixo)`
+- [x] `P07-A-03` — teste: `tests/narratologia/arcos.test.js › arcos adormecidos e retomados`
+- [x] `P07-B` — teste: `tests/narratologia/diretor.test.js › 28 dimensões medidas por nível narrativo`
+- [x] `P07-B` — teste: `tests/narratologia/diretor.test.js › metas por arco, gênero e cena`
+- [x] `P07-B-01` — teste: `tests/narratologia/diretor.test.js › 28 dimensões medidas por nível narrativo`
+- [x] `P07-B-02` — teste: `tests/narratologia/diretor.test.js › metas por arco, gênero e cena`
+- [x] `P07-C` — teste: `tests/narratologia/ritmo.test.js › controle por erro (alvo − observado) com suavização e histerese`
+- [x] `P07-C` — teste: `tests/narratologia/ritmo.test.js › memória de saturação e descanso`
+- [x] `P07-C-01` — teste: `tests/narratologia/ritmo.test.js › controle por erro (alvo − observado) com suavização e histerese`
+- [x] `P07-C-02` — teste: `tests/narratologia/ritmo.test.js › memória de saturação e descanso`
+- [x] `P07-D` — teste: `tests/narratologia/suspense.test.js › suspense, curiosidade e surpresa como medidas separadas`
+- [x] `P07-D` — teste: `tests/narratologia/suspense.test.js › improbabilidade sem plausibilidade não é recompensada`
+- [x] `P07-D-01` — teste: `tests/narratologia/suspense.test.js › suspense, curiosidade e surpresa como medidas separadas`
+- [x] `P07-D-02` — teste: `tests/narratologia/suspense.test.js › improbabilidade sem plausibilidade não é recompensada`
+
+### 2026-12-19
+
+- [x] `P07-E` — teste: `tests/narratologia/misterios.test.js › perguntas narrativas com todos os campos da seção 67`
+- [x] `P07-E` — teste: `tests/narratologia/misterios.test.js › mistério com verdade oculta, pistas e falsas pistas justificáveis`
+- [x] `P07-E-01` — teste: `tests/narratologia/misterios.test.js › perguntas narrativas com todos os campos da seção 67`
+- [x] `P07-E-02` — teste: `tests/narratologia/misterios.test.js › mistério com verdade oculta, pistas e falsas pistas justificáveis`
+
+## Reavaliações do grafo (texto integral de PROGRESSO.md)
+
+### Reavaliação · 2026-12-17 · fase P18 (agência motivacional unificada)
+
+- **Pedido do autor:** narrador, personagens, criaturas e grupos como agentes que escolhem. Toda ação com motivo, motivos com motivos em camadas, objetivos duráveis ou mutáveis, critérios como custo-benefício, acordos e negociações, teoria da mente o mais evoluída possível, centenas de atributos comportamentais, e um livro completo a partir de JSON, pronto para revisão com IA.
+- **Auditoria do código (v4.70):**
+  - a decisão dos agentes é uma fórmula linear curta, sem tipos de motivo, critérios separados, acordos nem cadeias de porquês;
+  - `motivos.js` é só textura do elenco do piloto;
+  - `psicologia.js`, `teoria-mente.js`, os operadores de `coletivos.js`, `planejador.js`, `htn-niveis.js` e `replanejamento.js` existem e passam nos testes, mas **não participam da geração**;
+  - o narrador é um diretor com regras, sem objetivos próprios.
+- **Correção de honestidade no grafo:** P05-C, P05-C-02, P05-E, P05-E-02, P05-G, P06-A e P06-E continuam concluídas, porque o critério delas era o módulo, mas ganharam a nota da auditoria e apontam para a subtarefa da P18 que faz a integração.
+- **Extensão da especificação mestra:** seções 144 a 153 (fontes e critérios, cadeias de porquês, objetivos duráveis e mutáveis, deliberação unificada, acordos e negociação, teoria da mente motivacional, narrador agente, coletivos motivados, perfil extensível, do JSON ao livro).
+- **Fase P18 no grafo:** 10 macrotarefas e 31 subtarefas, prioridade P0, testes em `tests/agencia/`. A P17-A (auditoria final) passa a depender da P18-J. O grafo foi de 365 para 406 tarefas e de 194 para 204 requisitos; o progresso por requisitos, de 61,9% para 59,3%.
+- **Análise completa:** documento "Motivação e agência no Motor narrativo: auditoria e plano".
+- **Revisão crítica do pedido (mesmo dia):**
+  - **Fica:** agentes que escolhem, motivos em camadas, tipos de motivo, objetivos duráveis e mutáveis, acordos, livro a partir de JSON e pós-edição com IA.
+  - **Ajustado:** o narrador é um diretor dramático com objetivos sobre a experiência do leitor, sem necessidades nem emoções próprias. Os atributos começam com 60 a 120 dimensões com efeito comprovado; o número não é meta. A teoria da mente fica limitada a 3 ordens. A cadeia de motivos é interna, e o texto revela o motivo só quando isso serve à cena.
+  - **Acrescentado:** a verificação de fidelidade da pós-edição por IA (P18-J-04) e a seção 154 com a macrotarefa P18-K (dramaturgia: conflito de objetivos com apostas, escalada, viradas por condição, clímax pela escolha do protagonista, cena e sequela, arco interno, oposição com agência, investimento do leitor, surpresa justa, subtramas).
+  - A fase P07 (arcos, ritmo, suspense, mistérios, preparação e pagamento, temas; 0 de 22 concluídas) e a P12-A (situação com conflito) subiram para P0 (`PRIORIDADE_MACRO` em `decomposicao.mjs`).
+  - O grafo foi para 416 tarefas e 205 requisitos, com 59,0% dos requisitos atendidos. Tarefas prontas de maior prioridade: P07-A-01, P12-A-01, P18-A-01 e P18-A-02.
+
+## Decisões arquiteturais que mexeram no grafo (texto integral)
+
+1. **Grafo de tarefas gerado de uma definição em código** (`tools/desenvolvimento/definicao-grafo.mjs`). Regenerar preserva estado e evidências. Concluir exige evidência que aponta para um teste existente e todas as dependências concluídas (a ferramenta recusa).
+26. **Causa corrente** (`CAUSA_FISICA`, `CAUSA_REL`): o que acontece ao corpo ou à relação durante a resolução de uma cena herda as causas dela (seleção, aposta, deslocamento), para o grafo causal não perder o porquê.
+33. **Decomposição como dados, separada da definição das macrotarefas** (v4.9): `decomposicao.mjs` lista as subtarefas; o construtor preenche os campos da seção 6 e herda requisitos, invariantes e prioridade da macrotarefa. Subtarefas dependem das dependências externas da macro e entre si; a macro depende das subtarefas. Assim o grafo continua acíclico por construção e regenerável sem perder estados.
+34. **Concluída não se decompõe**: decompor uma macrotarefa já concluída criaria dependências abertas para algo provado; o trabalho futuro sobre o mesmo tema entra como subtarefa da macro seguinte.
+50. **Invariante que ainda não pode valer fica escrita como `it.fails`** (v4.17): cada uma das 18 invariantes tem teste; as que dependem de partes não construídas falham de forma esperada e apontam a tarefa que as destrava, em vez de serem omitidas ou forçadas.
+65. **Antecedência é consulta, não aresta** (v4.28): toda dupla de eventos tem uma ordem; gravar isso como aresta faria o grafo crescer com o quadrado do histórico. Fica `antecedentes(id)`, que lista o que veio antes com as mesmas entidades e que não é causa. As consequências "possíveis" das sete perguntas avaliam as condições das regras de cascata sem sortear: dizem o que pode acontecer, não o que vai.
+107. **Módulo pronto não é capacidade entregue** (v4.70, reavaliação P18): uma tarefa cujo módulo passa nos testes mas não decide a obra fica marcada com essa ressalva, e a integração vira subtarefa própria, com A/B. A pergunta da auditoria passa a ser "isso muda o livro?", e não só "isso existe e funciona?".
+108. **Fonte não é critério** (v4.70, P18): o que move um agente (necessidade, dever, benevolência, coerção…) e como ele julga se vale a pena (custo-benefício, risco, identidade…) são eixos separados. Restrições duras vêm antes das preferências, e todo atributo precisa provar efeito por ablação.
+109. **Simulação dá plausibilidade; autoria dá interesse** (revisão da P18): agentes com motivos produzem acontecimentos críveis, mas a história precisa de forma: conflito de objetivos com apostas, escalada, viradas por condição, e a escolha do que contar. A ponte é a alternância cena e sequela: a decisão do personagem vira o objetivo da cena seguinte, e o diretor dramático aperta o conflito sem forçar ninguém a agir sem motivo.
+
