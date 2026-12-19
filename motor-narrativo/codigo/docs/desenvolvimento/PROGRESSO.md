@@ -2,6 +2,31 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 91 · 2026-12-19 · v4.91.0 · P08-B-02 (progressão temática e informação conhecida/nova)
+
+- **Antes:** o discurso não sabia o que o leitor já conhecia. Um figurante apresentado como "um mensageiro sem brasão" podia voltar como "um mensageiro sem brasão" no mesmo capítulo, como se fosse outro. E a abertura de cena dependia de cada produtor: em 16 obras de 8 capítulos, das 160 aberturas, só 66 diziam quando e 42 diziam onde (9 abriam por uma descrição solta).
+- **O que foi feito** (`engine/src/discurso.js`):
+  - **Como a frase abre** (`inicioDaFrase`): pelo conhecido (pronome, nome, referente já apresentado), pela moldura (tempo, lugar ou uma moldura anteposta de até quatro palavras antes da vírgula: "Bem cedo,", "Sob a chuva fina,", "Assim que a chuva parou,"), pelo novo ("um X" ainda não apresentado) ou por um definido. Fica contado em `stats.inicios`. Nas obras, as frases que abrem pelo novo ficam abaixo de 3%.
+  - **Dado → novo:** os referentes apresentados com artigo indefinido ("um mensageiro sem brasão", "uma serva apressada") ficam conhecidos no capítulo. Se um deles volta a abrir uma frase como "um X", passa a "o X" (`stats.retomadas`). No capítulo seguinte, apresenta-se de novo. Falas não são mexidas.
+  - **Transição de cena explícita:** depois de uma quebra, a primeira frase (de transição, descrição ou ação) tem de dizer quando ou onde (marca de tempo, lugar com ou sem preposição, ou moldura anteposta). Se não diz, ganha "Mais tarde," (`stats.transicoesExplicitadas`). Como no incremento anterior, palavra desconhecida no começo (nome de outro universo) cancela a inserção.
+  - **Ajustes no caminho:**
+    - a primeira lista de marcas de tempo não conhecia "Nos dias seguintes", "No meio da tarde", "Bem cedo" nem "Assim que…", e produzia "Mais tarde, nos dias seguintes…";
+    - lugar sem preposição ("atravessou o pátio") não contava como lugar;
+    - sumário e avaliação ficaram fora da regra.
+  - Com `experimento.semProgressaoTematica`, nada disso acontece.
+- **A/B** (v4.90 × v4.91, mesmas sementes):
+  - 24 capítulos (48 obras): nova −0,01 ± 0,05; multi +0,03 ± 0,02; emocional +0,18 ± 0,13; diversidade +0,24 ± 0,20.
+  - 8 capítulos (48 obras): nova −0,03 ± 0,06; multi −0,03 ± 0,04; diálogos −0,15 ± 0,12.
+  - Nada é significativo em nenhum dos dois sentidos. A regra é da especificação e não piora, então fica ligada. O hash do piloto muda para `737dffe2…`.
+- **Teste:** `tests/integracao/plano-discursivo.test.js › progressão temática e informação conhecida/nova`:
+  - classificação da abertura (incluindo molduras antepostas);
+  - referente apresentado volta como definido; vale no capítulo; falas intocadas;
+  - transição explícita só quando falta, e não em sumário ou avaliação; nada com palavra desconhecida; experimento desligado;
+  - na obra (dois universos): toda abertura de cena diz quando, onde ou quem, e menos de 3% das frases abrem pelo novo.
+- **Suíte:** 545 testes passam, 2 falhas esperadas.
+- **Grafo:** P08-B-02 concluída, e com ela a macro P08-B (planejamento discursivo) e o requisito da seção 74. 417 tarefas, 255 concluídas, 65,5% dos requisitos atendidos.
+
+
 ## Incremento 90 · 2026-12-19 · v4.90.0 · P08-B-01 (relações retóricas decidem os conectivos)
 
 - **Antes:** o discurso (`discurso.js`) já inferia 16 relações entre frases vizinhas e retirava o conectivo que contradizia a relação conhecida. Mas a relação nunca escolhia conectivo nenhum: o conectivo só existia se o texto do enredo já trouxesse um. E, com a relação desconhecida, qualquer "mas" ficava, mesmo sem contraste nenhum. Em 6 obras de 12 capítulos, havia 154 concessões, 221 consequências e 32 contrastes sem marca.

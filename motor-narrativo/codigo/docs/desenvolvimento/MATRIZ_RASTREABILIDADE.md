@@ -74,7 +74,7 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-071 | TEMAS, MOTIVOS E SIMBOLISMOS | P07-G | concluida | sim | tests/narratologia/temas.test.js › tema principal e motivos influenciam escolhas sem menção forçada; tests/narratologia/temas.test.js › paralelismos e contrastes entre arcos |
 | REQ-SEC-072 | FUNDAMENTAÇÃO NARRATOLÓGICA OBRIGATÓRIA | P16-C | pendente | não | — |
 | REQ-SEC-073 | SEPARAÇÃO ENTRE FÁBULA E DISCURSO | P08-A | concluida | sim | tests/integracao/fabula-discurso.test.js › narrar o mesmo acontecimento por duas perspectivas |
-| REQ-SEC-074 | PLANEJAMENTO DISCURSIVO | P08-B | pendente | não | — |
+| REQ-SEC-074 | PLANEJAMENTO DISCURSIVO | P08-B | concluida | sim | tests/integracao/plano-discursivo.test.js › relações retóricas decidem os conectivos; tests/integracao/plano-discursivo.test.js › progressão temática e informação conhecida/nova |
 | REQ-SEC-075 | DRAMATIZAÇÃO | P08-C | pendente | não | — |
 | REQ-SEC-076 | PLAUSIBILIDADE PRAGMÁTICA | P08-C | pendente | não | — |
 | REQ-SEC-077 | INTENSIDADE RETÓRICA FUNDAMENTADA | P08-C | pendente | não | — |

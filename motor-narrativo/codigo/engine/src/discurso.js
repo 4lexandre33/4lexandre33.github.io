@@ -84,6 +84,24 @@ export function validarConectivo(texto, prev, meta, recentes = []) {
   return { texto: resto.charAt(0).toUpperCase() + resto.slice(1), retirado: true, conectivo: con, relacao: rel };
 }
 
+/**
+ * v4.91 · P08-B-02 (seção 74): progressão temática. Informação conhecida (dada) vem antes da nova: a frase abre pelo que o
+ * leitor já tem (pronome, nome conhecido, algo já mencionado, a moldura de tempo e lugar). Um referente que já apareceu deixa
+ * de ser "um X" e passa a ser "o X". E a mudança de cena é explícita: a primeira frase depois da quebra diz quando ou onde.
+ */
+export const MARCA_TEMPO = /^(Mais tarde|Depois|Logo|No dia seguinte|Na manhã|Na mesma|Naquela|Naquele|Na noite|Na tarde|À noite|À tarde|De manhã|Pela manhã|Ao amanhecer|Ao anoitecer|Ao entardecer|Ao cair|Horas|Dias|Duas horas|Dois dias|Três dias|Uma hora|Meia hora|Semanas|Quando|Enquanto|Antes|Perto d[ao]|No fim|No começo|Numa|Num|Na volta|No caminho|De volta|Ainda naquel|Já de noite|Já tarde|Ao meio-dia|Era |Fazia |Nos dias|No meio|Naqueles|Naquelas|Em seguida|Pouco depois|Minutos|Ao voltar|Ao chegar|Bem cedo|Cedo|Assim que|Logo que|Depois que|Antes que|Mal |Tarde da noite|De madrugada|De tarde|De noite|Ao fim|Mal o sol|Com o sol)/;
+/** Moldura anteposta: até quatro palavras antes da primeira vírgula, sem verbo de ação de pessoa ("Bem cedo,", "Sob a chuva fina,"). */
+const MOLDURA_ANTEPOSTA = /^(?![A-ZÁÉÍÓÚ]\p{Ll}+ (?:disse|olhou|foi|voltou))(?:\S+ ){0,3}\S+, /u;
+const MARCA_LUGAR = /\b(n[oa]s?|em|pel[oa]s?|ao|à|até|para [oa]s?|d[oa]s?|[oa]s?) (\p{L}+ )?(mansão|jardim|campo|quarto|cozinha|templo|corredor|pátio|rua|cidade|escola|estrada|varanda|sala|casa|porto|farol|praia|aldeia|mercado|ilha|cais|enfermaria|biblioteca|mata|floresta|portão|telhado|dojo|salão|vila|barco|vale|colina|rio|poço|celeiro|oficina|loja|solar|doca|píer|trapiche|armazém|capela|igreja|sobrado|quintal|horta|rochedo|enseada)\b/iu;
+/** Como a frase abre: pelo conhecido (pronome, nome, algo mencionado), pela moldura (tempo, lugar) ou pelo novo (indefinido). */
+export function inicioDaFrase(texto, { conhecidos = new Set(), re = null } = {}) {
+  const t = (texto || '').replace(/^[—«"\s]+/, '');
+  if (MARCA_TEMPO.test(t) || MOLDURA_ANTEPOSTA.test(t) || /^(N[oa]s?|Em|Pel[oa]|Lá|Ali|Aqui|Do lado|Dentro|Fora|Longe|Perto)\b/.test(t)) return 'moldura';
+  if (/^(Ele|Ela|Eles|Elas|Isso|Aquilo|Isto|Ninguém|Todos)\b/.test(t) || (re && re.exec(t))) return 'conhecido';
+  const ind = /^(Um|Uma|Uns|Umas) (\p{L}+(?: d[eao]s? \p{L}+)?)/u.exec(t); if (ind) return conhecidos.has(ind[2].toLowerCase()) ? 'conhecido-como-novo' : 'novo';
+  const def = /^(O|A|Os|As) (\p{L}+)/u.exec(t); if (def) return 'definido';
+  return 'outro';
+}
 const PESSOAS_RE = (P) => new RegExp(`^(${Object.values(P).flatMap((p) => [p.nome, ...(p.apelidos || [])]).filter(Boolean).sort((a, b) => b.length - a.length).map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})\\b`);
 /** Sujeito da frase (id do personagem) se ela começa por nome ou apelido. */
 export function sujeitoInicial(texto, P, cacheRe) {
@@ -146,9 +164,10 @@ export function refinarReferencia(texto, meta, prev, { P, re, estado }) {
   return out;
 }
 
-export function criarDiscurso({ P, rnd, gerar = true }) {
+export function criarDiscurso({ P, rnd, gerar = true, progressao = true }) {
   const re = PESSOAS_RE(P);
-  const stats = { conectivosRetirados: {}, conectivosMantidos: {}, conectivosGerados: {}, juncoes: {}, relacoes: {}, correferencia: {} };
+  const stats = { conectivosRetirados: {}, conectivosMantidos: {}, conectivosGerados: {}, juncoes: {}, relacoes: {}, correferencia: {}, inicios: {}, retomadas: 0, transicoesExplicitadas: 0 };
+  const conhecidos = new Set(); // v4.91: referentes já apresentados no capítulo ("aprendiz de jardineiro", "mensageiro sem brasão")
   /** O conectivo que a relação pede, se a frase pode recebê-lo. */
   function conectivoPara(t, meta, prev, recentes) {
     if (!prev || ['fala', 'quebra'].includes(meta.tipo) || /^[—"«]/.test(t) || ABRE_COM_CONECTIVO.test(t)) return null;
@@ -165,7 +184,7 @@ export function criarDiscurso({ P, rnd, gerar = true }) {
   const estado = { apelidoEm: new Map(), ultimaElipse: null, i: 0, semente: rnd };
   return exporEstado({
     re, stats, estado,
-    novoCapitulo() { estado.apelidoEm.clear(); estado.ultimaElipse = null; estado.i = 0; },
+    novoCapitulo() { estado.apelidoEm.clear(); estado.ultimaElipse = null; estado.i = 0; conhecidos.clear(); },
     /** Antes de aceitar a frase: conectivo e referência. Devolve o texto final. */
     preparar(texto, meta, prev, recentes) {
       let t = texto;
@@ -174,11 +193,19 @@ export function criarDiscurso({ P, rnd, gerar = true }) {
       t = v.texto;
       // v4.90 · P08-B-01: relação conhecida sem marca pode ganhar o conectivo que decorre dela (com taxa, nunca dois seguidos)
       if (gerar && !v.conectivo) { const g = conectivoPara(t, meta, prev, recentes); if (g) { t = g.texto; stats.conectivosGerados[g.conectivo] = (stats.conectivosGerados[g.conectivo] || 0) + 1; } }
+      if (progressao && meta.tipo !== 'fala' && !/^[—«"]/.test(t)) {
+        // dado → novo: referente já apresentado não volta como "um X"; vira "o X"
+        const ind = /^(Um|Uma|Uns|Umas) (\p{L}+(?: d[eao]s? \p{L}+)?)/u.exec(t);
+        if (ind && conhecidos.has(ind[2].toLowerCase())) { t = { Um: 'O', Uma: 'A', Uns: 'Os', Umas: 'As' }[ind[1]] + t.slice(ind[1].length); stats.retomadas++; }
+        // mudança de cena explícita: depois da quebra, a primeira frase diz quando ou onde (se não diz, ganha "Mais tarde,")
+        if (prev?.tipo === 'quebra' && ['transicao', 'descricao', 'acao'].includes(meta.tipo) && inicioDaFrase(t, { re }) !== 'moldura' && !MARCA_TEMPO.test(t) && !MARCA_LUGAR.test(t)) { const w0 = (t.match(/^\S+/) || [''])[0]; const nome = re.exec(t); if (PALAVRA_COMUM.test(w0) || nome) { t = 'Mais tarde, ' + (nome ? t : t.charAt(0).toLowerCase() + t.slice(1)); stats.transicoesExplicitadas++; } }
+        const k = inicioDaFrase(t, { conhecidos, re }); stats.inicios[k] = (stats.inicios[k] || 0) + 1;
+      }
       const r = refinarReferencia(t, meta, prev, { P, re, estado }); if (r.mudanca) { stats.correferencia[r.mudanca] = (stats.correferencia[r.mudanca] || 0) + 1; t = r.texto; }
       const rel = relacaoEntre(prev, meta); if (rel) stats.relacoes[rel] = (stats.relacoes[rel] || 0) + 1;
       return t;
     },
-    aceitou() { estado.i++; },
+    aceitou(texto = '') { estado.i++; if (progressao) for (const m of String(texto).matchAll(/\b(?:um|uma|uns|umas) (\p{L}+(?: d[eao]s? \p{L}+)?)/giu)) { conhecidos.add(m[1].toLowerCase()); if (conhecidos.size > 200) conhecidos.delete(conhecidos.values().next().value); } },
     juntar(a, b, op) { const j = juntar(a, b, { P, re, ...op }); if (j) stats.juncoes[j.juncao] = (stats.juncoes[j.juncao] || 0) + 1; return j; },
   }, { stats, estado }, {});
 }

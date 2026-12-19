@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-19T21:09:19.725Z",
+ "gerado": "2026-12-19T22:28:24.362Z",
  "estados": [
   "pendente",
   "pronta",
@@ -3134,8 +3134,19 @@
    "estimativaComplexidade": 6
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/plano-discursivo.test.js › relações retóricas decidem os conectivos",
+     "data": "2026-12-19"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/plano-discursivo.test.js › progressão temática e informação conhecida/nova",
+     "data": "2026-12-19"
+    }
+   ],
    "id": "P08-B",
    "fase": "P08",
    "titulo": "Planejamento discursivo",
@@ -14648,8 +14659,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/plano-discursivo.test.js › progressão temática e informação conhecida/nova",
+     "data": "2026-12-19"
+    }
+   ],
    "id": "P08-B-02",
    "fase": "P08",
    "titulo": "progressão temática e informação conhecida/nova",

@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-19 · v4.91.0 · Especificação mestra v6, incremento 91 (o leitor sabe o que já leu)
+
+Quando alguém aparece pela primeira vez, é "um mensageiro"; da segunda vez, é "o mensageiro". Parece pouco, mas é assim que o leitor entende que se trata da mesma pessoa. Agora o motor faz essa troca. E toda vez que a cena muda, a primeira frase diz quando ou onde estamos. Se não disser, o motor acrescenta um "Mais tarde,". Na avaliação, as notas ficaram praticamente iguais.
+
 ## 2026-12-19 · v4.90.0 · Especificação mestra v6, incremento 90 (o "mas" precisa de um motivo)
 
 Palavras como "porque", "mas" e "por isso" ligam as frases, e cada uma diz uma relação: causa, contraste, consequência. Agora o motor parte da relação para chegar à palavra. Se uma frase explica a outra, a ligação é "porque"; se contradiz, "mas". E um "mas" sem contraste nenhum passa a ser erro e é retirado. O motor também consegue pôr o conectivo no começo da frase sozinho, mas isso deixou o texto um pouco menos natural na avaliação, então fica desligado por enquanto. O livro sai igual.

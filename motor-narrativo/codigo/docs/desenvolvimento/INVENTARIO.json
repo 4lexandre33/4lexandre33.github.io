@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-19T21:08:55.130Z",
+ "gerado": "2026-12-19T22:27:57.744Z",
  "totais": {
   "modulos": 113,
-  "linhas": 24220,
-  "kb": 2132,
+  "linhas": 24247,
+  "kb": 2136,
   "obraKB": 279.7,
   "naGeracao": 65,
   "foraDaGeracao": [
@@ -680,9 +680,9 @@
    "exposto": true
   },
   "discurso.js": {
-   "linhas": 185,
-   "kb": 15,
-   "exportacoes": 9,
+   "linhas": 212,
+   "kb": 19,
+   "exportacoes": 11,
    "imports": [
     "morfologia.js",
     "serializacao.js"

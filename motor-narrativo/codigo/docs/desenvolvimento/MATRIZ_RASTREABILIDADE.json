@@ -1742,9 +1742,20 @@
    "P08-B"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/plano-discursivo.test.js › relações retóricas decidem os conectivos",
+    "data": "2026-12-19"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/plano-discursivo.test.js › progressão temática e informação conhecida/nova",
+    "data": "2026-12-19"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-075",

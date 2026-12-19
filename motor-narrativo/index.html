@@ -3753,7 +3753,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.90.0";
+  var VERSAO = "4.91.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -18908,8 +18908,10 @@ N11.extincao 0.5: sumir desaparecer
   __export(discurso_exports, {
     CONECTIVOS: () => CONECTIVOS,
     CONECTIVO_DA_RELACAO: () => CONECTIVO_DA_RELACAO,
+    MARCA_TEMPO: () => MARCA_TEMPO,
     RELACOES: () => RELACOES,
     criarDiscurso: () => criarDiscurso,
+    inicioDaFrase: () => inicioDaFrase,
     juntar: () => juntar,
     refinarReferencia: () => refinarReferencia,
     relacaoEntre: () => relacaoEntre,
@@ -18996,6 +18998,19 @@ N11.extincao 0.5: sumir desaparecer
     if (!resto) return { texto, retirado: false };
     return { texto: resto.charAt(0).toUpperCase() + resto.slice(1), retirado: true, conectivo: con, relacao: rel2 };
   }
+  var MARCA_TEMPO = /^(Mais tarde|Depois|Logo|No dia seguinte|Na manhã|Na mesma|Naquela|Naquele|Na noite|Na tarde|À noite|À tarde|De manhã|Pela manhã|Ao amanhecer|Ao anoitecer|Ao entardecer|Ao cair|Horas|Dias|Duas horas|Dois dias|Três dias|Uma hora|Meia hora|Semanas|Quando|Enquanto|Antes|Perto d[ao]|No fim|No começo|Numa|Num|Na volta|No caminho|De volta|Ainda naquel|Já de noite|Já tarde|Ao meio-dia|Era |Fazia |Nos dias|No meio|Naqueles|Naquelas|Em seguida|Pouco depois|Minutos|Ao voltar|Ao chegar|Bem cedo|Cedo|Assim que|Logo que|Depois que|Antes que|Mal |Tarde da noite|De madrugada|De tarde|De noite|Ao fim|Mal o sol|Com o sol)/;
+  var MOLDURA_ANTEPOSTA = /^(?![A-ZÁÉÍÓÚ]\p{Ll}+ (?:disse|olhou|foi|voltou))(?:\S+ ){0,3}\S+, /u;
+  var MARCA_LUGAR = /\b(n[oa]s?|em|pel[oa]s?|ao|à|até|para [oa]s?|d[oa]s?|[oa]s?) (\p{L}+ )?(mansão|jardim|campo|quarto|cozinha|templo|corredor|pátio|rua|cidade|escola|estrada|varanda|sala|casa|porto|farol|praia|aldeia|mercado|ilha|cais|enfermaria|biblioteca|mata|floresta|portão|telhado|dojo|salão|vila|barco|vale|colina|rio|poço|celeiro|oficina|loja|solar|doca|píer|trapiche|armazém|capela|igreja|sobrado|quintal|horta|rochedo|enseada)\b/iu;
+  function inicioDaFrase(texto, { conhecidos = /* @__PURE__ */ new Set(), re = null } = {}) {
+    const t2 = (texto || "").replace(/^[—«"\s]+/, "");
+    if (MARCA_TEMPO.test(t2) || MOLDURA_ANTEPOSTA.test(t2) || /^(N[oa]s?|Em|Pel[oa]|Lá|Ali|Aqui|Do lado|Dentro|Fora|Longe|Perto)\b/.test(t2)) return "moldura";
+    if (/^(Ele|Ela|Eles|Elas|Isso|Aquilo|Isto|Ninguém|Todos)\b/.test(t2) || re && re.exec(t2)) return "conhecido";
+    const ind = /^(Um|Uma|Uns|Umas) (\p{L}+(?: d[eao]s? \p{L}+)?)/u.exec(t2);
+    if (ind) return conhecidos.has(ind[2].toLowerCase()) ? "conhecido-como-novo" : "novo";
+    const def = /^(O|A|Os|As) (\p{L}+)/u.exec(t2);
+    if (def) return "definido";
+    return "outro";
+  }
   var PESSOAS_RE = (P4) => new RegExp(`^(${Object.values(P4).flatMap((p) => [p.nome, ...p.apelidos || []]).filter(Boolean).sort((a, b) => b.length - a.length).map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})\\b`);
   function sujeitoInicial(texto, P4, cacheRe) {
     const m = cacheRe.exec(texto);
@@ -19068,9 +19083,10 @@ N11.extincao 0.5: sumir desaparecer
     }
     return out;
   }
-  function criarDiscurso({ P: P4, rnd, gerar = true }) {
+  function criarDiscurso({ P: P4, rnd, gerar = true, progressao = true }) {
     const re = PESSOAS_RE(P4);
-    const stats = { conectivosRetirados: {}, conectivosMantidos: {}, conectivosGerados: {}, juncoes: {}, relacoes: {}, correferencia: {} };
+    const stats = { conectivosRetirados: {}, conectivosMantidos: {}, conectivosGerados: {}, juncoes: {}, relacoes: {}, correferencia: {}, inicios: {}, retomadas: 0, transicoesExplicitadas: 0 };
+    const conhecidos = /* @__PURE__ */ new Set();
     function conectivoPara(t2, meta, prev, recentes) {
       if (!prev || ["fala", "quebra"].includes(meta.tipo) || /^[—"«]/.test(t2) || ABRE_COM_CONECTIVO.test(t2)) return null;
       const rel2 = meta.relacao || relacaoEntre(prev, meta);
@@ -19096,6 +19112,7 @@ N11.extincao 0.5: sumir desaparecer
         estado2.apelidoEm.clear();
         estado2.ultimaElipse = null;
         estado2.i = 0;
+        conhecidos.clear();
       },
       /** Antes de aceitar a frase: conectivo e referência. Devolve o texto final. */
       preparar(texto, meta, prev, recentes) {
@@ -19110,6 +19127,23 @@ N11.extincao 0.5: sumir desaparecer
             stats.conectivosGerados[g.conectivo] = (stats.conectivosGerados[g.conectivo] || 0) + 1;
           }
         }
+        if (progressao && meta.tipo !== "fala" && !/^[—«"]/.test(t2)) {
+          const ind = /^(Um|Uma|Uns|Umas) (\p{L}+(?: d[eao]s? \p{L}+)?)/u.exec(t2);
+          if (ind && conhecidos.has(ind[2].toLowerCase())) {
+            t2 = { Um: "O", Uma: "A", Uns: "Os", Umas: "As" }[ind[1]] + t2.slice(ind[1].length);
+            stats.retomadas++;
+          }
+          if (prev?.tipo === "quebra" && ["transicao", "descricao", "acao"].includes(meta.tipo) && inicioDaFrase(t2, { re }) !== "moldura" && !MARCA_TEMPO.test(t2) && !MARCA_LUGAR.test(t2)) {
+            const w0 = (t2.match(/^\S+/) || [""])[0];
+            const nome = re.exec(t2);
+            if (PALAVRA_COMUM.test(w0) || nome) {
+              t2 = "Mais tarde, " + (nome ? t2 : t2.charAt(0).toLowerCase() + t2.slice(1));
+              stats.transicoesExplicitadas++;
+            }
+          }
+          const k = inicioDaFrase(t2, { conhecidos, re });
+          stats.inicios[k] = (stats.inicios[k] || 0) + 1;
+        }
         const r = refinarReferencia(t2, meta, prev, { P: P4, re, estado: estado2 });
         if (r.mudanca) {
           stats.correferencia[r.mudanca] = (stats.correferencia[r.mudanca] || 0) + 1;
@@ -19119,8 +19153,12 @@ N11.extincao 0.5: sumir desaparecer
         if (rel2) stats.relacoes[rel2] = (stats.relacoes[rel2] || 0) + 1;
         return t2;
       },
-      aceitou() {
+      aceitou(texto = "") {
         estado2.i++;
+        if (progressao) for (const m of String(texto).matchAll(/\b(?:um|uma|uns|umas) (\p{L}+(?: d[eao]s? \p{L}+)?)/giu)) {
+          conhecidos.add(m[1].toLowerCase());
+          if (conhecidos.size > 200) conhecidos.delete(conhecidos.values().next().value);
+        }
       },
       juntar(a, b, op2) {
         const j = juntar(a, b, { P: P4, re, ...op2 });
@@ -25761,7 +25799,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.90.0";
+  var VERSAO_CHECKPOINT = "4.91.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v) => verboDoMundo(v.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v) => !verboDoMundo(v.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -26539,7 +26577,7 @@ estudar de perto||peq fixo
     registrarLemas([.../* @__PURE__ */ new Set([...VERBOS.map((v) => v.inf), ...GESTOS.map((g) => g.inf), "olhar", "observar", "fitar", "encarar", "pegar", "segurar", "largar", "soltar", "andar", "caminhar", "sentar", "encostar", "suspirar", "sorrir", "pensar", "lembrar", "esperar", "tocar", "abrir", "fechar", "acender", "apagar", "virar", "girar", "falar", "perguntar", "responder", "parar", "ficar", "chegar", "entrar", "voltar", "levantar", "baixar", "falhar", "acabar", "mudar", "durar", "pesar", "doer", "ajudar", "cansar", "demorar", "parecer", "precisar"])]);
     const SEM_LING = !!opcoes.experimento?.semLinguagem;
     const LM = SEM_LING ? null : opcoes.modeloLinguagem || null;
-    const DISC = criarDiscurso({ P: P4, rnd: RNG("discurso"), gerar: !!opcoes.experimento?.conectivoDaRelacao });
+    const DISC = criarDiscurso({ P: P4, rnd: RNG("discurso"), gerar: !!opcoes.experimento?.conectivoDaRelacao, progressao: !opcoes.experimento?.semProgressaoTematica });
     const DLG = criarDialogo({ P: P4, rnd: RNG("dialogo"), AG: AG2, AF, rel: (a, b) => P4[a]?.rel?.[b], lm: LM });
     const DIV = criarDiversidade({ janela: 8 });
     const FOC = criarFocalizacao({ narrador: opcoes.narrador === "onisciente" ? "onisciente" : "limitado", focalizador: "G", distancia: opcoes.distanciaNarrativa ?? 0.4, rnd: RNG("focal"), nomesFocal: [P4.G.nome, ...P4.G.apelidos || []] });
@@ -27417,7 +27455,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         frases.push({ texto: t2, ...meta2 });
         if (CRIA) for (const w2 of t2.toLowerCase().match(/[\p{L}]+/gu) || []) CRIA.palavras.add(w2);
         if (!EXP.semLinguagem) {
-          DISC.aceitou();
+          DISC.aceitou(t2);
           DIV.aceitou(t2, meta2);
           if (meta2.dlg) {
             const { ato: a22, id: i0, com: c0, linha: l0 } = meta2.dlg;

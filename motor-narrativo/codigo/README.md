@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.91 · Progressão temática e informação conhecida/nova (especificação mestra v6, incremento 91)
+
+- O discurso guarda os referentes já apresentados no capítulo: "um mensageiro sem brasão" volta como "o mensageiro sem brasão". A primeira frase de cada cena diz quando ou onde (se não diz, ganha "Mais tarde,"). A abertura das frases é classificada em conhecido, moldura e novo (`discurso.inicios`). A/B neutro.
+
 ## v4.90 · Relações retóricas decidem os conectivos (especificação mestra v6, incremento 90)
 
 - Cada relação tem as suas formas (`CONECTIVO_DA_RELACAO`): causa → "porque" na junção de duas orações, contraste → "mas", concessão → "mesmo assim", consequência → "por isso". "Mas" sem relação conhecida e sem contraste no texto é erro e sai. Gerar o conectivo na abertura da frase pela relação fica no experimento `conectivoDaRelacao`: no A/B, a naturalidade caiu nas obras de 8 capítulos.

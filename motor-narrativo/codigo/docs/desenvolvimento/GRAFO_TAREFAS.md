@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 4.90.0
+- **Versão do motor:** 4.91.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-19T21:09:19.725Z
+- **Grafo gerado em:** 2026-12-19T22:28:24.362Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 253 de 417
-- **Requisitos:** 206, satisfeitos 134 (65%)
-- **Por estado:** concluida 253 · pendente 163 · implementada 1
+- **Concluídas:** 255 de 417
+- **Requisitos:** 206, satisfeitos 135 (65,5%)
+- **Por estado:** concluida 255 · pendente 161 · implementada 1
 
 ## Como usar (Claude Code)
 
@@ -34,7 +34,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [x] | [P05](#fase-p05) | AGENTES, PSICOLOGIA E SOCIEDADES | 37 | 37 |
 | [x] | [P06](#fase-p06) | PLANEJAMENTO NARRATIVO EMERGENTE | 20 | 20 |
 | [x] | [P07](#fase-p07) | NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS | 22 | 22 |
-| [ ] | [P08](#fase-p08) | NARRADOR, DISCURSO E DRAMATIZAÇÃO | 16 | 4 |
+| [ ] | [P08](#fase-p08) | NARRADOR, DISCURSO E DRAMATIZAÇÃO | 16 | 6 |
 | [ ] | [P09](#fase-p09) | GERAÇÃO DE LINGUAGEM NATURAL | 21 | 3 |
 | [ ] | [P10](#fase-p10) | DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA | 12 | 3 |
 | [ ] | [P11](#fase-p11) | CRÍTICA, AVALIAÇÃO E REESCRITA | 16 | 5 |
@@ -51,7 +51,11 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - [ ] `P12-A-01` (P0) situação = agentes + objetivos + recursos + restrições + conflito
 - [ ] `P18-A-01` (P0) catálogo de fontes motivacionais com definição operacional
 - [ ] `P18-A-02` (P0) critérios de avaliação separados das fontes
-- [ ] `P08-B-02` (P1) progressão temática e informação conhecida/nova
+- [ ] `P08-C-01` (P1) decisão mostrar/resumir/omitir por importância
+- [ ] `P08-C-03` (P1) plausibilidade pragmática das ações
+- [ ] `P08-C-04` (P1) intensidade retórica com pré-condição
+- [ ] `P08-D-01` (P1) primeira pessoa e terceira limitada restringem o que é dito
+- [ ] `P08-E-01` (P1) controle do que o leitor sabe decide revelações
 - [ ] `P11-C-01` (P1) seleção lexicográfica: restrições antes de preferências
 - [ ] `P13-B-01` (P1) pastas generos/, premissas/, sistemas/ e estilos/
 - [ ] `P15-A-01` (P1) obra.js dividido por responsabilidade com contratos
@@ -8611,7 +8615,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P08
 
-**NARRADOR, DISCURSO E DRAMATIZAÇÃO** — 4 de 16 tarefas concluídas.
+**NARRADOR, DISCURSO E DRAMATIZAÇÃO** — 6 de 16 tarefas concluídas.
 
 ### [x] P08-A · Separação fábula × discurso
 
@@ -8706,9 +8710,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Notas (correções, alterações, reaberturas, auditoria):**
   - v4.49: focalização — o que o focalizador viveu ou testemunhou entra como visto; o que não viu entra só se alguém lhe contou depois (o fato precisa nomear quem fez e o quê), senão fica de fora; distância perto/longe. Versões de Ana e de Rui com a mesma fábula.
 
-### [ ] P08-B · Planejamento discursivo
+### [x] P08-B · Planejamento discursivo
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P08-B`
 - **Tipo:** macrotarefa
 - **Fase:** P08 — NARRADOR, DISCURSO E DRAMATIZAÇÃO
@@ -8719,22 +8723,24 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 6
 - **Seções da especificação mestra:** 74
 - **Descrição:** Planejamento discursivo — requisitos: PLANEJAMENTO DISCURSIVO
-- **Dependências:** `P08-A` (concluída), `P08-B-01` (concluída), `P08-B-02` (pendente)
+- **Dependências:** `P08-A` (concluída), `P08-B-01` (concluída), `P08-B-02` (concluída)
 - **Subtarefas:** `P08-B-01`, `P08-B-02`
 - **Requisitos:** `REQ-SEC-074`
 - **Arquivos afetados:** `engine/src/discurso.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] todas as subtarefas concluídas com evidência
-  - [ ] requisitos da tarefa satisfeitos
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/plano-discursivo.test.js › relações retóricas decidem os conectivos`
-  - [ ] `tests/integracao/plano-discursivo.test.js › progressão temática e informação conhecida/nova`
+  - [x] `tests/integracao/plano-discursivo.test.js › relações retóricas decidem os conectivos`
+  - [x] `tests/integracao/plano-discursivo.test.js › progressão temática e informação conhecida/nova`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/plano-discursivo.test.js › relações retóricas decidem os conectivos` (2026-12-19)
+  - [x] teste: `tests/integracao/plano-discursivo.test.js › progressão temática e informação conhecida/nova` (2026-12-19)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [x] P08-B-01 · relações retóricas decidem os conectivos
@@ -8767,9 +8773,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - [x] teste: `tests/integracao/plano-discursivo.test.js › relações retóricas decidem os conectivos` (2026-12-19)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P08-B-02 · progressão temática e informação conhecida/nova
+#### [x] P08-B-02 · progressão temática e informação conhecida/nova
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P08-B-02`
 - **Tipo:** subtarefa
 - **Fase:** P08 — NARRADOR, DISCURSO E DRAMATIZAÇÃO
@@ -8785,15 +8791,16 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/discurso.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] frase começa pelo conhecido
-  - [ ] transições de cena explícitas
+  - [x] frase começa pelo conhecido
+  - [x] transições de cena explícitas
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/plano-discursivo.test.js › progressão temática e informação conhecida/nova`
+  - [x] `tests/integracao/plano-discursivo.test.js › progressão temática e informação conhecida/nova`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/plano-discursivo.test.js › progressão temática e informação conhecida/nova` (2026-12-19)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 ### [ ] P08-C · Dramatização, plausibilidade pragmática e retórica fundamentada
@@ -8809,7 +8816,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 16
 - **Seções da especificação mestra:** 75, 76, 77, 78
 - **Descrição:** Dramatização, plausibilidade pragmática e retórica fundamentada — requisitos: DRAMATIZAÇÃO; PLAUSIBILIDADE PRAGMÁTICA; INTENSIDADE RETÓRICA FUNDAMENTADA; DESCRIÇÃO CONTEXTUAL
-- **Dependências:** `P06-F` (concluída), `P08-B` (pendente), `P01-BUG-025` (concluída), `P01-BUG-027` (concluída), `P08-C-01` (pendente), `P08-C-02` (pendente), `P08-C-03` (pendente), `P08-C-04` (pendente)
+- **Dependências:** `P06-F` (concluída), `P08-B` (concluída), `P01-BUG-025` (concluída), `P01-BUG-027` (concluída), `P08-C-01` (pendente), `P08-C-02` (pendente), `P08-C-03` (pendente), `P08-C-04` (pendente)
 - **Subtarefas:** `P01-BUG-025`, `P01-BUG-027`, `P08-C-01`, `P08-C-02`, `P08-C-03`, `P08-C-04`
 - **Requisitos:** `REQ-SEC-075`, `REQ-SEC-076`, `REQ-SEC-077`, `REQ-SEC-078`
 - **Arquivos afetados:** —
@@ -8843,7 +8850,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Dramatização, plausibilidade pragmática e retórica fundamentada: decisão mostrar/resumir/omitir por importância.
-- **Dependências:** `P06-F` (concluída), `P08-B` (pendente)
+- **Dependências:** `P06-F` (concluída), `P08-B` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-075`, `REQ-SEC-076`, `REQ-SEC-077`, `REQ-SEC-078`
 - **Arquivos afetados:** —
@@ -8871,7 +8878,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Dramatização, plausibilidade pragmática e retórica fundamentada: dramatização intenção → fala → reação → mudança.
-- **Dependências:** `P06-F` (concluída), `P08-B` (pendente), `P08-C-01` (pendente)
+- **Dependências:** `P06-F` (concluída), `P08-B` (concluída), `P08-C-01` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-075`, `REQ-SEC-076`, `REQ-SEC-077`, `REQ-SEC-078`
 - **Arquivos afetados:** —
@@ -8900,7 +8907,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Dramatização, plausibilidade pragmática e retórica fundamentada: plausibilidade pragmática das ações.
-- **Dependências:** `P06-F` (concluída), `P08-B` (pendente), `P01-BUG-025` (concluída)
+- **Dependências:** `P06-F` (concluída), `P08-B` (concluída), `P01-BUG-025` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-075`, `REQ-SEC-076`, `REQ-SEC-077`, `REQ-SEC-078`
 - **Arquivos afetados:** —
@@ -8928,7 +8935,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 2
 - **Descrição:** Dramatização, plausibilidade pragmática e retórica fundamentada: intensidade retórica com pré-condição.
-- **Dependências:** `P06-F` (concluída), `P08-B` (pendente), `P01-BUG-027` (concluída)
+- **Dependências:** `P06-F` (concluída), `P08-B` (concluída), `P01-BUG-027` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-075`, `REQ-SEC-076`, `REQ-SEC-077`, `REQ-SEC-078`
 - **Arquivos afetados:** —
@@ -8958,7 +8965,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 6
 - **Seções da especificação mestra:** 80
 - **Descrição:** Focalização real (1ª pessoa, não confiável…) — requisitos: FOCALIZAÇÃO REAL
-- **Dependências:** `P04-D` (concluída), `P08-B` (pendente), `P08-D-01` (pendente), `P08-D-02` (pendente)
+- **Dependências:** `P04-D` (concluída), `P08-B` (concluída), `P08-D-01` (pendente), `P08-D-02` (pendente)
 - **Subtarefas:** `P08-D-01`, `P08-D-02`
 - **Requisitos:** `REQ-SEC-080`
 - **Arquivos afetados:** `engine/src/focalizacao.js`
@@ -8988,7 +8995,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Focalização real (1ª pessoa, não confiável…): primeira pessoa e terceira limitada restringem o que é dito.
-- **Dependências:** `P04-D` (concluída), `P08-B` (pendente)
+- **Dependências:** `P04-D` (concluída), `P08-B` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-080`
 - **Arquivos afetados:** `engine/src/focalizacao.js`
@@ -9016,7 +9023,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Focalização real (1ª pessoa, não confiável…): narrador não confiável com distância controlada.
-- **Dependências:** `P04-D` (concluída), `P08-B` (pendente), `P08-D-01` (pendente)
+- **Dependências:** `P04-D` (concluída), `P08-B` (concluída), `P08-D-01` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-080`
 - **Arquivos afetados:** `engine/src/focalizacao.js`
@@ -9045,7 +9052,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 3
 - **Seções da especificação mestra:** 79
 - **Descrição:** Informação do leitor — requisitos: CONTROLE DE INFORMAÇÃO DO LEITOR
-- **Dependências:** `P04-E` (concluída), `P08-B` (pendente), `P08-E-01` (pendente)
+- **Dependências:** `P04-E` (concluída), `P08-B` (concluída), `P08-E-01` (pendente)
 - **Subtarefas:** `P08-E-01`
 - **Requisitos:** `REQ-SEC-079`
 - **Arquivos afetados:** `engine/src/narrativa.js`
@@ -9074,7 +9081,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Informação do leitor: controle do que o leitor sabe decide revelações.
-- **Dependências:** `P04-E` (concluída), `P08-B` (pendente)
+- **Dependências:** `P04-E` (concluída), `P08-B` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-079`
 - **Arquivos afetados:** `engine/src/narrativa.js`
@@ -9498,7 +9505,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 3
 - **Seções da especificação mestra:** 87
 - **Descrição:** Correferência (Centering) — requisitos: CORREFERÊNCIA
-- **Dependências:** `P08-B` (pendente), `P09-B` (pendente), `P09-E-01` (pendente)
+- **Dependências:** `P08-B` (concluída), `P09-B` (pendente), `P09-E-01` (pendente)
 - **Subtarefas:** `P09-E-01`
 - **Requisitos:** `REQ-SEC-087`
 - **Arquivos afetados:** `engine/src/discurso.js`
@@ -9527,7 +9534,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Correferência (Centering): Centering: escolha de pronome, nome ou sujeito oculto.
-- **Dependências:** `P08-B` (pendente), `P09-B` (pendente)
+- **Dependências:** `P08-B` (concluída), `P09-B` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-087`
 - **Arquivos afetados:** `engine/src/discurso.js`
@@ -13560,7 +13567,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 10
 - **Seções da especificação mestra:** 150
 - **Descrição:** Narrador como diretor dramático — requisitos: O NARRADOR COMO DIRETOR DRAMÁTICO
-- **Dependências:** `P18-D` (pendente), `P08-B` (pendente), `P18-G-01` (pendente), `P18-G-02` (pendente), `P18-G-03` (pendente)
+- **Dependências:** `P18-D` (pendente), `P08-B` (concluída), `P18-G-01` (pendente), `P18-G-02` (pendente), `P18-G-03` (pendente)
 - **Subtarefas:** `P18-G-01`, `P18-G-02`, `P18-G-03`
 - **Requisitos:** `REQ-SEC-150`
 - **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/escritor.js`
@@ -13591,7 +13598,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Narrador como diretor dramático: objetivos do diretor dramático sobre a experiência do leitor.
-- **Dependências:** `P18-D` (pendente), `P08-B` (pendente)
+- **Dependências:** `P18-D` (pendente), `P08-B` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-150`
 - **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/escritor.js`
@@ -13620,7 +13627,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Narrador como diretor dramático: as 8 funções do narrador escolhidas por deliberação.
-- **Dependências:** `P18-D` (pendente), `P08-B` (pendente), `P18-G-01` (pendente)
+- **Dependências:** `P18-D` (pendente), `P08-B` (concluída), `P18-G-01` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-150`
 - **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/escritor.js`
@@ -13649,7 +13656,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Narrador como diretor dramático: nenhuma ação forçada sem motivo.
-- **Dependências:** `P18-D` (pendente), `P08-B` (pendente), `P18-G-02` (pendente)
+- **Dependências:** `P18-D` (pendente), `P08-B` (concluída), `P18-G-02` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-150`
 - **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/escritor.js`
@@ -14436,8 +14443,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `P16-C` (pendente)
 - [x] **REQ-SEC-073** (seção 73) SEPARAÇÃO ENTRE FÁBULA E DISCURSO — obrigatório
   - tarefas: `P08-A` ✓
-- [ ] **REQ-SEC-074** (seção 74) PLANEJAMENTO DISCURSIVO — obrigatório
-  - tarefas: `P08-B` (pendente)
+- [x] **REQ-SEC-074** (seção 74) PLANEJAMENTO DISCURSIVO — obrigatório
+  - tarefas: `P08-B` ✓
 - [ ] **REQ-SEC-075** (seção 75) DRAMATIZAÇÃO — obrigatório
   - tarefas: `P08-C` (pendente)
 - [ ] **REQ-SEC-076** (seção 76) PLAUSIBILIDADE PRAGMÁTICA — obrigatório
@@ -16792,7 +16799,10 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `P07-G-01` — teste: `tests/narratologia/temas.test.js › tema principal e motivos influenciam escolhas sem menção forçada`
 - [x] `P07-G-01` — teste: `tests/narratologia/temas.test.js › na obra: o tema aparece pelas escolhas, não por repetição`
 - [x] `P07-G-02` — teste: `tests/narratologia/temas.test.js › paralelismos e contrastes entre arcos`
+- [x] `P08-B` — teste: `tests/integracao/plano-discursivo.test.js › relações retóricas decidem os conectivos`
+- [x] `P08-B` — teste: `tests/integracao/plano-discursivo.test.js › progressão temática e informação conhecida/nova`
 - [x] `P08-B-01` — teste: `tests/integracao/plano-discursivo.test.js › relações retóricas decidem os conectivos`
+- [x] `P08-B-02` — teste: `tests/integracao/plano-discursivo.test.js › progressão temática e informação conhecida/nova`
 
 ## Reavaliações do grafo (texto integral de PROGRESSO.md)
 

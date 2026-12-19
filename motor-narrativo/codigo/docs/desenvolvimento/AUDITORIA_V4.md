@@ -7,7 +7,7 @@ Gerada por `tools/desenvolvimento/inventario.mjs` e `gerar-relatorios.mjs`.
 | Indicador | Auditoria anterior | Agora |
 |---|---:|---:|
 | Módulos JavaScript | — | 113 |
-| Linhas dos módulos | 16.650 | 24.220 |
+| Linhas dos módulos | 16.650 | 24.247 |
 | Tamanho de obra.js | 175 KB | 279.7 KB |
 | Módulos no caminho da geração (alcançáveis de obra.js) | — | 65 |
 
@@ -50,12 +50,12 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | combinacoes.js | 220 | 19.7 | 10 | 1 | não | Parte 29 · léxico combinatório: com quem cada palavra se combina. |
 | entidades.js | 219 | 10.5 | 1 | 1 | não | Reconhece o mundo da história: personagens (com e sem nome), criaturas, lugares, objetos, |
 | criticas.js | 216 | 29.3 | 7 | 5 | sim | Fase 7 · os 24 críticos especializados (seção 48) e a separação entre restrição obrigatória e preferência (seção 49). |
+| discurso.js | 212 | 19 | 11 | 4 | sim | Fase 6 · planejador de discurso e correferência (seções 37 e 40). |
 | frames.js | 206 | 24 | 13 | 1 | não | Motor narrativo — v4.38 · P09-A: frames semânticos (seção 83). |
 | rede.js | 200 | 15.8 | 2 | 3 | sim | Parte 28 · a rede: a camada 1 (operações narrativas) dentro do gerador. |
 | pacotes.js | 196 | 19 | 12 | 4 | sim | Motor narrativo — v4.0 · Pacotes de universo (Fase 8, seção 61). |
 | classes.js | 188 | 13.9 | 3 | 3 | não | Classes de palavras e papel semântico de cada palavra na narração. |
 | segmentar.js | 187 | 6.3 | 3 | 2 | não | T5 · Divide o texto em parágrafos e frases, guardando as posições no texto original. |
-| discurso.js | 185 | 15 | 9 | 4 | sim | Fase 6 · planejador de discurso e correferência (seções 37 e 40). |
 | personagens.js | 185 | 11.8 | 1 | 1 | não | Identificação de personagens. |
 | cenas.js | 179 | 17.8 | 11 | 2 | sim | Motor narrativo — v4.43 · P06-F: cenas funcionais (seção 60) — contrato de cena, funções de cena e beats. |
 | qualidade.js | 179 | 9.2 | 8 | 5 | sim | Qualidade do texto (v1.7): medidas objetivas comparadas a uma faixa de prosa humana. |
@@ -188,7 +188,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | P07-F | Preparação e pagamento com memória persistente | parcial | concluida |
 | P07-G | Temas, motivos e símbolos | superficial | concluida |
 | P08-A | Separação fábula × discurso | parcial | concluida |
-| P08-B | Planejamento discursivo | parcial | pendente |
+| P08-B | Planejamento discursivo | parcial | concluida |
 | P08-C | Dramatização, plausibilidade pragmática e retórica fundamentada | inexistente | pendente |
 | P08-D | Focalização real (1ª pessoa, não confiável…) | parcial | pendente |
 | P08-E | Informação do leitor | parcial | pendente |
