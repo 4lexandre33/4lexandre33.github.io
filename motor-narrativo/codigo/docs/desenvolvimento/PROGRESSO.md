@@ -2,6 +2,30 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 87 · 2026-12-19 · v4.87.0 · P05-F-01 (dimensões relacionais completas, do afeto à reputação)
+
+- **Antes:** as relações dos agentes tinham 18 das 19 dimensões da seção 51; faltava a **reputação**. A maioria das mudanças passava por `mudarRelacao`, com causa, mas duas eram escritas direto na relação do enredo, sem causa e sem registro: a confiança ganha quando o protagonista cumpria uma promessa (`enredo.js`) e a confiança perdida quando ele descobria uma mentira (`obra.js`). Além disso, o histórico guardava o delta pedido, não o aplicado: perto do limite de ±10, a soma do histórico não batia com o valor.
+- **O que foi feito:**
+  - **19 dimensões direcionais** (`agentes.js`): `reputacao` entra em `DIMENSOES`. É a fama de B aos olhos de A, então cada um tem a sua.
+  - **Atos públicos e fama real:** `AG.reputacao(alvo, delta, causa, cap, testemunhas)` muda sempre a fama real e muda a reputação percebida só em quem viu. Os atos vêm dos eventos:
+    - o protagonista vence ou falha numa luta ou num treino diante de testemunhas (+0,3 / −0,2);
+    - cumpre uma promessa (+0,5, para quem recebeu a promessa);
+    - um mentiroso é desmascarado (−1,5, para quem descobriu e para quem estava na cena; o evento `desmentir` passa a dizer quem mentiu).
+  - **Boatos** (`AG.fofocar`): a cada dois capítulos, quem confia em alguém (confiança ≥ 2) puxa um quarto da diferença entre a opinião dele e a sua sobre a fama de um terceiro, no máximo 6 vezes por capítulo e com a causa "ouviu de X sobre Y". Assim percepção e realidade podem divergir: a exportação mostra, para cada um, a fama real, a média percebida, a divergência, os últimos atos e quem pensa o quê.
+  - **Cada mudança com causa:** a mudança que chega sem causa é marcada ("sem causa registrada") e contada (`mudancasSemCausa`, zero nas obras). O histórico registra o delta de fato aplicado, e no limite nada é registrado, então a soma do histórico reconstrói cada valor. As duas escritas diretas do enredo passam pelo registro da obra (`registrarRel`), com causa ("Gojo cumpriu a promessa de levar doces da cidade", "descobriu que Kiyoshi tinha mentido"), e a promessa cumprida vira ato público na reputação.
+  - **Mesmo efeito de antes:** a primeira versão mandava essas duas mudanças pelo caminho completo (`mudarRel`: derivações nos agentes e cobrança adiada da mágoa). O texto mudou em 6 de 48 obras de 24 capítulos, com naturalidade −0,04 ± 0,02. Como a tarefa é rastrear, não mudar a dinâmica, `registrarRel` aplica o mesmo valor de antes e só registra.
+- **A/B** (v4.86 × v4.87, mesmas sementes): texto idêntico em todas as 48 obras de 24 capítulos e nas 48 de 8; o hash do piloto continua `53f77265…`. Com `experimento.relacoesSemCausa`, as duas escritas voltam a ser diretas.
+- **Teste:** `tests/integracao/relacoes.test.js › dimensões relacionais completas (afeto a reputação)`:
+  - as 19 dimensões, na ordem da seção 51;
+  - direcionalidade; causa obrigatória (a ausente é marcada e contada); no limite, nada registrado;
+  - a soma do histórico reconstrói cada valor;
+  - ato público muda só quem viu; boato com causa e a cada dois capítulos; fama real × percebida com divergência;
+  - na obra (dois universos): nenhuma mudança sem causa, atos públicos com causa e promessas cumpridas no registro.
+- **Teste antigo atualizado:** `engine/test/motor.test.js › relações em 19 dimensões…` (antes "18 dimensões") esperava 18.
+- **Suíte:** 541 testes passam, 2 falhas esperadas (a rodada completa deu 540 + o teste antigo, que passou sozinho depois de atualizado).
+- **Grafo:** P05-F-01 concluída; a P05-F-02 (percepção da relação diferente da realidade) fica pronta. 417 tarefas, 249 concluídas, 64,6% dos requisitos atendidos (o requisito da seção 51 fecha com a macro P05-F).
+
+
 ## Incremento 86 · 2026-12-19 · v4.86.0 · P07-F-02 (janela narrativa e alternativas de resolução)
 
 - **Antes:** quando passava a janela de uma preparação, ela virava "abandonada" (ou "expirada") e ficava por isso mesmo: não havia adiamento possível nem outra saída, e nada no texto dizia que aquele fio tinha sido largado. E o que ainda estava aberto quando o livro acabava (em 8 obras de 24 capítulos, 35 preparações: técnicas não dominadas, pistas sem resposta, promessas pendentes) simplesmente sumia.

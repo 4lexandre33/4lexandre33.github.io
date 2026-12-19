@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-19 · v4.87.0 · Especificação mestra v6, incremento 87 (o que os outros pensam de você)
+
+As relações entre personagens já tinham 18 dimensões, de afeto a hostilidade. Agora têm a 19ª: a reputação. Cada personagem tem a sua ideia da fama dos outros, formada pelo que viu (Gojo vencendo um treino, cumprindo uma promessa, um conselheiro sendo pego na mentira) e pelo que ouviu de quem confia. Por isso a fama que um personagem tem de verdade pode ser diferente da que os outros imaginam, e o motor registra essa diferença. Também passou a valer uma regra: nenhuma relação muda sem um motivo anotado. Duas mudanças antigas que escapavam disso foram corrigidas. O livro sai igual.
+
 ## 2026-12-19 · v4.86.0 · Especificação mestra v6, incremento 86 (nenhum fio esquecido)
 
 Todo livro deixa coisas plantadas, e nem todas chegam a ser colhidas. A diferença entre um bom livro e um descuidado é que, no bom, o autor sabe disso. Agora o motor também sabe. Cada coisa plantada tem um prazo e caminhos possíveis: pode esperar mais um pouco ou fechar de um jeito próprio (uma despedida, uma promessa que não vai ser cumprida, uma pista guardada sem resposta), e isso é dito no texto. No fim do livro, o que ficou em aberto não some: os dois fios mais importantes aparecem na última cena ("Ainda havia uma marca de mão queimada na pedra do templo, e Gojo não sabia o que aquilo queria dizer."). Na avaliação, os livros curtos melhoraram um pouco e os longos ficaram iguais.

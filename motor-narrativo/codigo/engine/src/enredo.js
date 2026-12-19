@@ -30,6 +30,7 @@ const PROMESSAS = { B: ['levar doces da cidade', 'deixar cuidar do ombro sem rec
 const ALIADOS = ['B2', 'B', 'M'];
 
 export function criarEnredo(P, rnd, escolher, opcoes = {}) {
+  const GANCHO = {}; // v4.87: quem a obra avisa quando o enredo muda uma relação (promessa cumprida → confiança, com causa)
   const O = new Objetivos();
   // v4.3 · condições de objetivo nomeadas (fábrica + argumentos): entram no checkpoint e são recriadas na retomada
   const FABRICAS = {
@@ -288,7 +289,7 @@ export function criarEnredo(P, rnd, escolher, opcoes = {}) {
   function inicioCapitulo(cap) {
     m.cap = cap;
     for (const p of O.abertos((g) => g.tipo === 'promessa')) {
-      if (cap <= p.prazo && rnd() < (P.G.ferido ? 0.2 : 0.45)) { m.promessasCumpridas.add(p.descricao); rel(p.para, 'G').confianca = Math.min(10, rel(p.para, 'G').confianca + 2); }
+      if (cap <= p.prazo && rnd() < (P.G.ferido ? 0.2 : 0.45)) { m.promessasCumpridas.add(p.descricao); if (GANCHO.cumprida) GANCHO.cumprida(p, cap); else rel(p.para, 'G').confianca = Math.min(10, rel(p.para, 'G').confianca + 2); } // v4.87 · P05-F-01: com o gancho, a mudança passa pelo registro com causa
     }
     const ts = reg(O.atualizar(m, cap, 'o tempo passou'));
     for (const t of ts) if (t.tipo === 'promessa' && t.para === 'frustrado') { const p = O.lista.find((x) => x.id === t.id); const r = rel(p.para, 'G'); r.confianca = Math.max(-10, r.confianca - 2); r.afeto = Math.max(-10, r.afeto - 1); }
@@ -373,5 +374,5 @@ export function criarEnredo(P, rnd, escolher, opcoes = {}) {
   function alvoAliado() { const g = O.abertos((x) => x.chave?.startsWith('aliado'))[0]; return g ? g.chave.slice(6) : ALIADOS.find((x) => !m.aliados.has(x)) || 'B2'; }
   function inicializar() { garantirMedios(1); transicoes.length = 0; }
 
-  return exporEstado({ FABRICAS, nomes, criar, registrar: (...ts) => { for (const t of ts) if (t) transicoes.push(t); }, O, mundo: m, foco, alvoAliado, iniciarCena, resolverCena, prometer, inicioCapitulo, decidir, sequela, arcoUrgente, definirViesRitmo: (f) => { viesRitmo = f; }, assuntos, falaDeFato, narrarPendentes, criarLongo, garantirMedios, inicializar, necessidade, rel }, { O, m, transicoes, necessidade, nomes }, { /* v4.44: nomes dos personagens gerados pela saga entram no checkpoint */ viesRitmo: [() => viesRitmo, (x) => { viesRitmo = x; }] });
+  return exporEstado({ definirGancho: (k, f) => { GANCHO[k] = f; }, FABRICAS, nomes, criar, registrar: (...ts) => { for (const t of ts) if (t) transicoes.push(t); }, O, mundo: m, foco, alvoAliado, iniciarCena, resolverCena, prometer, inicioCapitulo, decidir, sequela, arcoUrgente, definirViesRitmo: (f) => { viesRitmo = f; }, assuntos, falaDeFato, narrarPendentes, criarLongo, garantirMedios, inicializar, necessidade, rel }, { O, m, transicoes, necessidade, nomes }, { /* v4.44: nomes dos personagens gerados pela saga entram no checkpoint */ viesRitmo: [() => viesRitmo, (x) => { viesRitmo = x; }] });
 }

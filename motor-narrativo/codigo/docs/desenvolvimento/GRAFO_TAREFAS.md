@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 4.86.0
+- **Versão do motor:** 4.87.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-19T14:16:06.768Z
+- **Grafo gerado em:** 2026-12-19T15:58:49.003Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 248 de 417
+- **Concluídas:** 249 de 417
 - **Requisitos:** 206, satisfeitos 133 (64,6%)
-- **Por estado:** concluida 248 · pendente 168 · implementada 1
+- **Por estado:** concluida 249 · pendente 167 · implementada 1
 
 ## Como usar (Claude Code)
 
@@ -31,7 +31,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [x] | [P02](#fase-p02) | ESCALABILIDADE, ARMAZENAMENTO E PERSISTÊNCIA | 22 | 22 |
 | [x] | [P03](#fase-p03) | INVERSÃO SEMÂNTICA COMPLETA | 36 | 36 |
 | [x] | [P04](#fase-p04) | MEMÓRIA E CONHECIMENTO | 25 | 25 |
-| [ ] | [P05](#fase-p05) | AGENTES, PSICOLOGIA E SOCIEDADES | 37 | 33 |
+| [ ] | [P05](#fase-p05) | AGENTES, PSICOLOGIA E SOCIEDADES | 37 | 34 |
 | [x] | [P06](#fase-p06) | PLANEJAMENTO NARRATIVO EMERGENTE | 20 | 20 |
 | [x] | [P07](#fase-p07) | NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS | 22 | 22 |
 | [ ] | [P08](#fase-p08) | NARRADOR, DISCURSO E DRAMATIZAÇÃO | 16 | 3 |
@@ -51,7 +51,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - [ ] `P12-A-01` (P0) situação = agentes + objetivos + recursos + restrições + conflito
 - [ ] `P18-A-01` (P0) catálogo de fontes motivacionais com definição operacional
 - [ ] `P18-A-02` (P0) critérios de avaliação separados das fontes
-- [ ] `P05-F-01` (P1) dimensões relacionais completas (afeto a reputação)
+- [ ] `P05-F-02` (P1) percepção da relação diferente da realidade
 - [ ] `P08-B-01` (P1) relações retóricas decidem os conectivos
 - [ ] `P11-C-01` (P1) seleção lexicográfica: restrições antes de preferências
 - [ ] `P13-B-01` (P1) pastas generos/, premissas/, sistemas/ e estilos/
@@ -6117,7 +6117,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P05
 
-**AGENTES, PSICOLOGIA E SOCIEDADES** — 33 de 37 tarefas concluídas.
+**AGENTES, PSICOLOGIA E SOCIEDADES** — 34 de 37 tarefas concluídas.
 
 ### [x] P05-A · BDI universal incluindo o protagonista
 
@@ -6794,7 +6794,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 7
 - **Seções da especificação mestra:** 51
 - **Descrição:** Relacionamentos com causa rastreável — requisitos: RELACIONAMENTOS PROFUNDOS
-- **Dependências:** `P05-D` (concluída), `P05-E` (concluída), `P05-F-01` (pendente), `P05-F-02` (pendente), `P05-F-03` (pendente)
+- **Dependências:** `P05-D` (concluída), `P05-E` (concluída), `P05-F-01` (concluída), `P05-F-02` (pendente), `P05-F-03` (pendente)
 - **Subtarefas:** `P05-F-01`, `P05-F-02`, `P05-F-03`
 - **Requisitos:** `REQ-SEC-051`
 - **Arquivos afetados:** `engine/src/agentes.js`
@@ -6813,9 +6813,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:** —
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P05-F-01 · dimensões relacionais completas (afeto a reputação)
+#### [x] P05-F-01 · dimensões relacionais completas (afeto a reputação)
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P05-F-01`
 - **Tipo:** subtarefa
 - **Fase:** P05 — AGENTES, PSICOLOGIA E SOCIEDADES
@@ -6831,15 +6831,16 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/agentes.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] 19 dimensões direcionais
-  - [ ] cada mudança com causa
+  - [x] 19 dimensões direcionais
+  - [x] cada mudança com causa
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/relacoes.test.js › dimensões relacionais completas (afeto a reputação)`
+  - [x] `tests/integracao/relacoes.test.js › dimensões relacionais completas (afeto a reputação)`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/relacoes.test.js › dimensões relacionais completas (afeto a reputação)` (2026-12-19)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [ ] P05-F-02 · percepção da relação diferente da realidade
@@ -6854,7 +6855,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 2
 - **Descrição:** Relacionamentos com causa rastreável: percepção da relação diferente da realidade.
-- **Dependências:** `P05-D` (concluída), `P05-E` (concluída), `P05-F-01` (pendente)
+- **Dependências:** `P05-D` (concluída), `P05-E` (concluída), `P05-F-01` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-051`
 - **Arquivos afetados:** `engine/src/agentes.js`
@@ -16767,6 +16768,7 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 
 ### 2026-12-19
 
+- [x] `P05-F-01` — teste: `tests/integracao/relacoes.test.js › dimensões relacionais completas (afeto a reputação)`
 - [x] `P07-E` — teste: `tests/narratologia/misterios.test.js › perguntas narrativas com todos os campos da seção 67`
 - [x] `P07-E` — teste: `tests/narratologia/misterios.test.js › mistério com verdade oculta, pistas e falsas pistas justificáveis`
 - [x] `P07-E-01` — teste: `tests/narratologia/misterios.test.js › perguntas narrativas com todos os campos da seção 67`

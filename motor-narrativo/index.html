@@ -3753,7 +3753,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.86.0";
+  var VERSAO = "4.87.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -15283,6 +15283,7 @@ N11.extincao 0.5: sumir desaparecer
   var PROMESSAS = { B: ["levar doces da cidade", "deixar cuidar do ombro sem reclamar", "guardar o segredo de Shoko", "não esconder mais nenhum ferimento"], B2: ["ensinar o truque da moeda", "não lutar sozinho da próxima vez", "ajudar com a lição de caligrafia", "levar Megumi junto na próxima investigação"], M: ["voltar antes do toque de recolher", "treinar mesmo sem vontade", "não usar o Vermelho dentro da escola", "contar a verdade sobre o treino"] };
   var ALIADOS = ["B2", "B", "M"];
   function criarEnredo(P4, rnd, escolher2, opcoes = {}) {
+    const GANCHO = {};
     const O3 = new Objetivos();
     const FABRICAS = {
       nunca: () => () => false,
@@ -15721,7 +15722,8 @@ N11.extincao 0.5: sumir desaparecer
       for (const p of O3.abertos((g) => g.tipo === "promessa")) {
         if (cap6 <= p.prazo && rnd() < (P4.G.ferido ? 0.2 : 0.45)) {
           m.promessasCumpridas.add(p.descricao);
-          rel2(p.para, "G").confianca = Math.min(10, rel2(p.para, "G").confianca + 2);
+          if (GANCHO.cumprida) GANCHO.cumprida(p, cap6);
+          else rel2(p.para, "G").confianca = Math.min(10, rel2(p.para, "G").confianca + 2);
         }
       }
       const ts = reg(O3.atualizar(m, cap6, "o tempo passou"));
@@ -15821,7 +15823,9 @@ N11.extincao 0.5: sumir desaparecer
       garantirMedios(1);
       transicoes.length = 0;
     }
-    return exporEstado({ FABRICAS, nomes, criar, registrar: (...ts) => {
+    return exporEstado({ definirGancho: (k, f) => {
+      GANCHO[k] = f;
+    }, FABRICAS, nomes, criar, registrar: (...ts) => {
       for (const t2 of ts) if (t2) transicoes.push(t2);
     }, O: O3, mundo: m, foco, alvoAliado, iniciarCena, resolverCena, prometer, inicioCapitulo, decidir: decidir2, sequela, arcoUrgente, definirViesRitmo: (f) => {
       viesRitmo = f;
@@ -17504,7 +17508,7 @@ N11.extincao 0.5: sumir desaparecer
   });
   var TRACOS = ["ambicao", "curiosidade", "impulsividade", "prudencia", "empatia", "agressividade", "honestidade", "lealdade", "orgulho", "disciplina", "autocontrole", "inteligencia", "criatividade", "risco", "adaptabilidade", "sociabilidade", "paciencia", "competitividade"];
   var NECESSIDADES = ["fisica", "psicologica", "emocional", "social", "material", "intelectual", "existencial", "estrategica"];
-  var DIMENSOES = ["afeto", "confianca", "respeito", "medo", "rivalidade", "admiracao", "gratidao", "ressentimento", "dependencia", "obrigacao", "intimidade", "atracao", "inveja", "interesse", "divida", "autoridade", "lealdade", "hostilidade"];
+  var DIMENSOES = ["afeto", "confianca", "respeito", "medo", "rivalidade", "admiracao", "gratidao", "ressentimento", "dependencia", "obrigacao", "intimidade", "atracao", "inveja", "interesse", "divida", "autoridade", "lealdade", "hostilidade", "reputacao"];
   var ADJ = {
     debochado: { orgulho: 0.2, impulsividade: 0.15, sociabilidade: 0.1, autocontrole: -0.1 },
     curioso: { curiosidade: 0.3, criatividade: 0.1 },
@@ -17714,6 +17718,8 @@ N11.extincao 0.5: sumir desaparecer
     const A = {};
     const R3 = {};
     const historicoRel = [];
+    const fama = {};
+    const REP = { semCausa: 0, boatos: 0, atos: 0 };
     const tom = {};
     const agenda = [];
     const filaG = [];
@@ -17772,11 +17778,46 @@ N11.extincao 0.5: sumir desaparecer
         else if (dim === "confianca" && d < 0) m = 0.6 + 0.8 * t2.prudencia;
         else if (dim === "inveja") m = 0.4 + 1.2 * t2.competitividade;
       }
+      if (!causa) {
+        REP.semCausa++;
+        causa = "sem causa registrada";
+      }
       const r = rel2(a, b);
-      const dd = +(d * m).toFixed(2);
-      r[dim] = +Math.max(-10, Math.min(10, r[dim] + dd)).toFixed(2);
+      const antes = r[dim];
+      r[dim] = +Math.max(-10, Math.min(10, r[dim] + +(d * m).toFixed(2))).toFixed(2);
+      const dd = +(r[dim] - antes).toFixed(2);
+      if (!dd) return 0;
       historicoRel.push({ cap: cap6, de: nomeDe(a), para: nomeDe(b), dim, delta: dd, causa, evento });
       return dd;
+    }
+    function reputacao(alvo, delta, causa, cap6, testemunhas = [], evento = null) {
+      if (!P4[alvo] || !delta) return;
+      const f = fama[alvo] || (fama[alvo] = { soma: 0, atos: 0, ultimos: [] });
+      f.soma = +(f.soma + delta).toFixed(2);
+      f.atos++;
+      f.ultimos.push({ cap: cap6, delta, causa });
+      if (f.ultimos.length > 5) f.ultimos.shift();
+      REP.atos++;
+      for (const w of new Set(testemunhas)) if (w !== alvo && A[w]) mudarRelacao(w, alvo, "reputacao", delta, causa, cap6, evento);
+    }
+    function fofocar(cap6) {
+      if (cap6 % 2) return;
+      let n = 0;
+      const vivos = ids.filter((i) => A[i] && P4[i].vivo !== false).sort();
+      for (const a of vivos) for (const c of vivos) {
+        if (a === c || n >= 6 || (R3[c]?.[a]?.confianca || 0) < 2) continue;
+        for (const b of Object.keys(R3[a] || {}).sort()) {
+          if (b === c || n >= 6) continue;
+          const va = R3[a][b].reputacao || 0;
+          if (Math.abs(va) < 1) continue;
+          const vc = R3[c]?.[b]?.reputacao || 0;
+          if (Math.abs(va - vc) < 1) continue;
+          if (mudarRelacao(c, b, "reputacao", +(0.25 * (va - vc)).toFixed(2), `ouviu de ${nomeDe(a)} sobre ${nomeDe(b)}`, cap6)) {
+            n++;
+            REP.boatos++;
+          }
+        }
+      }
     }
     function deEnredo(a, b, campo, d, causa, cap6) {
       if (!A[a] || !A[b]) return;
@@ -17892,6 +17933,10 @@ N11.extincao 0.5: sumir desaparecer
           ((_b = tom[ag].naoSabe)[pa] || (_b[pa] = /* @__PURE__ */ new Set())).add(ev.papeis.fato);
           for (const w of presenca.get(k) || []) if (w !== ag && w !== pa && tom[w]) tom[w].suspeita.push({ de: ag, engana: pa, fato: ev.papeis.fato, cap: ev.instante.cap });
         }
+        if (ev.tipo === "desmentir" && pa && ev.papeis.mentiroso) {
+          const mt = idDe.get(ev.papeis.mentiroso) || ev.papeis.mentiroso;
+          reputacao(mt, -1.5, `descobriu que ${nomeDe(mt)} mentia`, ev.instante.cap, [pa, ...presenca.get(k) || []], ev.id);
+        }
         if (ev.tipo === "desmentir" && pa) {
           const c = A[pa].crencas.get(ev.papeis.falso);
           if (c) {
@@ -17915,6 +17960,11 @@ N11.extincao 0.5: sumir desaparecer
           praticar("G", tag, ["sim", "simMas"].includes(ev.papeis.resultado), ev.instante.cap, ev.intencao);
           const mestre = (ev.testemunhas || []).map((w) => idDe.get(w)).find((i) => i === "M");
           if (mestre && tag === "treino" && (A.M.habilidades.treino?.s || 0) > (A.G.habilidades.treino?.s || 0)) transmitir("M", "G", "treino", ev.instante.cap);
+          {
+            const vistos = (ev.testemunhas || []).map((w) => idDe.get(w)).filter(Boolean);
+            const res2 = ev.papeis.resultado;
+            if (vistos.length && ["sim", "nao"].includes(res2) && tag !== "social") reputacao("G", res2 === "sim" ? 0.3 : -0.2, `viu ${nomeDe("G")} ${res2 === "sim" ? "vencer" : "falhar"}${tag === "treino" ? " no treino" : ""}`, ev.instante.cap, vistos, ev.id);
+          }
           for (const w of ev.testemunhas || []) {
             const i = idDe.get(w);
             if (i && A[i] && ev.papeis.resultado === "sim" && tr(i).competitividade > 0.6 && ["antagonista", "figurante"].includes(A[i].papel)) mudarRelacao(i, "G", "inveja", 0.5, "viu o protagonista vencer", ev.instante.cap, ev.id);
@@ -18121,6 +18171,7 @@ N11.extincao 0.5: sumir desaparecer
     }
     function simular2(cap6, { relevantes: relevantes2 = [] } = {}) {
       perceber(cap6);
+      fofocar(cap6);
       nucleo?.definirInstante({ cap: cap6, cena: -1 });
       for (const ag of Object.values(A)) {
         if (P4[ag.id].vivo === false) {
@@ -18315,6 +18366,16 @@ N11.extincao 0.5: sumir desaparecer
         aprendizados: aprendizados.slice(-30),
         aprendizadosPorTipo: soma2(AF0.aprendizadosPorTipo, porTipo(aprendizados, "tipo")),
         mudancasDeRelacao: AF0.mudancas + historicoRel.length,
+        mudancasSemCausa: REP.semCausa,
+        // v4.87 · P05-F-01
+        reputacoes: Object.fromEntries(ids.filter((b) => fama[b] || ids.some((a) => R3[a]?.[b]?.reputacao)).map((b) => {
+          const vs = ids.filter((a) => a !== b && R3[a]?.[b]?.reputacao).map((a) => [nomeDe(a), R3[a][b].reputacao]);
+          const media2 = vs.length ? +(vs.reduce((x, [, v]) => x + v, 0) / (ids.length - 1)).toFixed(2) : 0;
+          const real = fama[b]?.soma || 0;
+          return [nomeDe(b), { real, percebidaMedia: media2, divergencia: +(media2 - real).toFixed(2), atos: fama[b]?.atos || 0, ultimosAtos: [...fama[b]?.ultimos || []], porQuem: Object.fromEntries(vs.sort((x, y) => Math.abs(y[1]) - Math.abs(x[1])).slice(0, 6)) }];
+        })),
+        boatos: REP.boatos,
+        atosPublicos: REP.atos,
         ultimasRelacoes: historicoRel.slice(-15),
         contraProtagonista: { emFila: filaG.length, agendadas: agenda.length },
         crencasFalsasDe2aOrdem: ToM.falsas().slice(0, 12),
@@ -18324,7 +18385,7 @@ N11.extincao 0.5: sumir desaparecer
     return exporEstado({ ultimaDecisaoArco: () => {
       const d = decisoesG[decisoesG.length - 1];
       return d ? { cap: d.cap, escolha: d.escolha, urgente: d.urgente, mudou: d.mudou, opcoes: d.opcoes.map((x) => [...x]), plano: d.plano ? [...d.plano] : null, dilema: d.dilema } : null;
-    }, compactar, FABRICAS, A, R: R3, tom, ToM, simular: simular2, perceber, interferenciaPara, devolver, noticiaDe, tendenciaResposta, deEnredo, mudarRelacao, custoPara, probPara, planejar: (id, pred) => planejarGOAP(A[id].estado, pred, ACOES_AGENTE, custoPara(id), { cache: cacheGOAP, cacheChave: assinatura2(id) }), exportar, decidirArco, deliberarCena, historicoRel, dilemas, aprendizados, acoes: acoesLog }, { A, R: R3, historicoRel, AF0, tom, agenda, filaG, dilemas, aprendizados, acoesLog, cacheGOAP, presenca, idDe, decisoesG, NDG, BDI }, { lidos: [() => lidos, (x) => {
+    }, compactar, FABRICAS, A, R: R3, tom, ToM, simular: simular2, perceber, interferenciaPara, devolver, noticiaDe, tendenciaResposta, deEnredo, reputacao, fofocar, mudarRelacao, custoPara, probPara, planejar: (id, pred) => planejarGOAP(A[id].estado, pred, ACOES_AGENTE, custoPara(id), { cache: cacheGOAP, cacheChave: assinatura2(id) }), exportar, decidirArco, deliberarCena, historicoRel, dilemas, aprendizados, acoes: acoesLog }, { A, R: R3, historicoRel, AF0, tom, agenda, filaG, dilemas, aprendizados, acoesLog, cacheGOAP, presenca, idDe, decisoesG, NDG, BDI, fama, REP }, { lidos: [() => lidos, (x) => {
       lidos = x;
     }], rnd: escalarRng(rnd) });
   }
@@ -25540,7 +25601,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.86.0";
+  var VERSAO_CHECKPOINT = "4.87.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v) => verboDoMundo(v.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v) => !verboDoMundo(v.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -25935,6 +25996,14 @@ estudar de perto||peq fixo
       var _a2;
       return (_a2 = P4[a].rel)[b] || (_a2[b] = { afeto: 0, confianca: 0, medo: 0, respeito: 0, rivalidade: 0 });
     };
+    const registrarRel = (a, b, campo, d, cap02, causa) => {
+      const r = rel2(a, b);
+      const antes = r[campo];
+      CAUSA_REL = { intencao: causa };
+      r[campo] = Math.max(-10, Math.min(10, r[campo] + d));
+      CAUSA_REL = null;
+      if (r[campo] !== antes) registro.push({ capitulo: cap02, entidade: P4[a].nome, componente: `relação com ${P4[b].nome} · ${campo}`, antes, depois: r[campo], causa });
+    };
     const mudarRel = (a, b, campo, d, cap02, causa) => {
       if (dentroDeTentativa) {
         const rAg = AG2.R[a]?.[b] ? { ...AG2.R[a][b] } : null;
@@ -25976,6 +26045,10 @@ estudar de perto||peq fixo
       return LI.avaliarResultado({ cap: cap6, arco: arco2, objetivo: g?.id ?? null, res: res2, dist, preparado, tipo });
     };
     const E2 = criarEnredo(P4, rndDe2("enredo"), (l, k, o) => DEC ? escolherD(l, "enr:" + k, rndDe2("enredo")) : escolher2(l, k, o), vetarResultado ? { ...opcoes, vetarResultado } : opcoes);
+    if (!opcoes.experimento?.relacoesSemCausa) E2.definirGancho("cumprida", (p, cap6) => {
+      registrarRel(p.para, "G", "confianca", 2, cap6, `${P4.G.nome} cumpriu a promessa de ${p.descricao}`);
+      AG2.reputacao("G", 0.5, `cumpriu a promessa de ${p.descricao}`, cap6, [p.para]);
+    });
     let capAtual = 1;
     const AF = criarAfeto(P4, rndDe2("afeto"), (l, k) => DEC ? escolherD(l, "af:" + k, rndDe2("afeto")) : escolher2(l, k), (a, b, campo, d, causa) => mudarRel(a, b, campo, d, capAtual, causa));
     const MOT = criarMotivos(P4, rnd, (l, k) => escolher2(l, k), (id) => E2.O.lista.find((g) => g.id === id));
@@ -28498,8 +28571,9 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         if (ativa && c + 1 >= ativa.desmentirEm && !EXP.semMentiras && (EXP.semNarrativa || ativa.pista && ativa.pista < c + 1)) {
           NI.revelar("mentira:" + ativa.cap, ativa.id, c + 1);
           ativa.desmentida = c + 1;
-          emitir("desmentir", { paciente: "G", fato: ativa.verdade, falso: ativa.mentira }, { intencao: "descoberta", causas: [] });
-          rel2("G", ativa.id).confianca = Math.max(-10, rel2("G", ativa.id).confianca - 3);
+          emitir("desmentir", { paciente: "G", fato: ativa.verdade, falso: ativa.mentira, ...EXP.relacoesSemCausa ? {} : { mentiroso: ativa.id } }, { intencao: "descoberta", causas: [] });
+          if (EXP.relacoesSemCausa) rel2("G", ativa.id).confianca = Math.max(-10, rel2("G", ativa.id).confianca - 3);
+          else registrarRel("G", ativa.id, "confianca", -3, c + 1, `descobriu que ${ativa.quem} tinha mentido`);
           frase(`${P4.G.nome} descobriu que ${ativa.quem} tinha mentido: ${ativa.verdade}.`, { tipo: "interior", quem: "G", funcao: "interiorizar", fonte: `mentira do cap. ${ativa.cap}` }, true);
           if (!EXP.semRede) frase(RD.reacao(ref("G"), c + 1, "mentira de " + ativa.quem), { tipo: "interior", quem: "G", reacao: true, funcao: "interiorizar" }, "medio");
           registro.push({ capitulo: c + 1, entidade: P4.G.nome, componente: "crença", antes: ativa.mentira, depois: ativa.verdade, causa: "a mentira veio à tona" });

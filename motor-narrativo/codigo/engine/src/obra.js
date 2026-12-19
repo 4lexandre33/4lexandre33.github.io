@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.86.0';
+export const VERSAO_CHECKPOINT = '4.87.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario, adaptarDados } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -466,6 +466,9 @@ export function* gerarObra(opcoes = {}) {
   let objLidos = 0; // objetivos: toda transição do registro de objetivos vira evento (promessas, metas, ameaças)
   const sincObjetivos = (O) => { if (!O?.log) return; for (; objLidos < (O.baseLog || 0) + O.log.length; objLidos++) { const x = O.log[objLidos - (O.baseLog || 0)]; emitir('objetivo', { agente: x.dono, objetivo: { id: x.id, descricao: x.descricao, tipo: x.tipo, dono: x.dono }, estado: x.para }, { intencao: x.causa || null }); } };
   const rel = (a, b) => (P[a].rel[b] ||= { afeto: 0, confianca: 0, medo: 0, respeito: 0, rivalidade: 0 });
+  // v4.87 · P05-F-01: mudança de relação do enredo que antes era escrita direto: agora passa pelo registro (com causa e pela
+  // vista do núcleo), sem as derivações nos agentes e sem a cobrança adiada — o mesmo efeito de antes, agora rastreável
+  const registrarRel = (a, b, campo, d, cap0, causa) => { const r = rel(a, b); const antes = r[campo]; CAUSA_REL = { intencao: causa }; r[campo] = Math.max(-10, Math.min(10, r[campo] + d)); CAUSA_REL = null; if (r[campo] !== antes) registro.push({ capitulo: cap0, entidade: P[a].nome, componente: `relação com ${P[b].nome} · ${campo}`, antes, depois: r[campo], causa }); };
   const mudarRel = (a, b, campo, d, cap0, causa) => { /* v4.7: o acontecimento sai da atribuição em r[campo] (vista do núcleo), com esta causa */ if (dentroDeTentativa) { const rAg = AG.R[a]?.[b] ? { ...AG.R[a][b] } : null; const nh = AG.historicoRel?.length ?? 0; const r0 = { ...rel(a, b) }; const nReg = registro.length; anotar(() => { if (rAg) Object.assign(AG.R[a][b], rAg); else if (AG.R[a]) delete AG.R[a][b]; if (AG.historicoRel) AG.historicoRel.length = nh; registro.length = nReg; }); /* a relação volta sozinha: o núcleo descarta a transação */ void r0; } AG.deEnredo(a, b, campo, d, causa, cap0); const r = rel(a, b); const antes = r[campo]; CAUSA_REL = { intencao: causa }; r[campo] = Math.max(-10, Math.min(10, r[campo] + d)); CAUSA_REL = null; registro.push({ capitulo: cap0, entidade: P[a].nome, componente: `relação com ${P[b].nome} · ${campo}`, antes, depois: r[campo], causa });
     // K2: mágoa grande não some — volta dias depois como cobrança
     if ((d <= -2 || (antes > -2 && r[campo] <= -2)) && ['afeto', 'confianca', 'respeito'].includes(campo) && (a === 'G' || b === 'G') && agenda.length < 40) agenda.push({ dia: REL.dia + 3 + Math.floor(rnd() * 6), quem: a === 'G' ? b : a, motivo: causa, desde: cap0 }); };
@@ -481,6 +484,7 @@ export function* gerarObra(opcoes = {}) {
     return LI.avaliarResultado({ cap, arco, objetivo: g?.id ?? null, res, dist, preparado, tipo });
   };
   const E = criarEnredo(P, rndDe('enredo'), (l, k, o) => (DEC ? escolherD(l, 'enr:' + k, rndDe('enredo')) : escolher(l, k, o)), vetarResultado ? { ...opcoes, vetarResultado } : opcoes);
+  if (!opcoes.experimento?.relacoesSemCausa) E.definirGancho('cumprida', (p, cap) => { registrarRel(p.para, 'G', 'confianca', 2, cap, `${P.G.nome} cumpriu a promessa de ${p.descricao}`); AG.reputacao('G', 0.5, `cumpriu a promessa de ${p.descricao}`, cap, [p.para]); }); // v4.87 · P05-F-01
   // Parte 23: afeto (emoção, humor, temperamento), motivos (16 desejos, hierarquia ser → ação), obstáculos e gatilhos
   let capAtual = 1;
   const AF = criarAfeto(P, rndDe('afeto'), (l, k) => (DEC ? escolherD(l, 'af:' + k, rndDe('afeto')) : escolher(l, k)), (a, b, campo, d, causa) => mudarRel(a, b, campo, d, capAtual, causa));
@@ -1514,7 +1518,7 @@ export function* gerarObra(opcoes = {}) {
         const dica = escolher(['ninguém mais confirmava a história', 'os detalhes mudavam cada vez que ele perguntava', 'havia marcas que contradiziam aquilo', 'um criado baixou os olhos quando o assunto surgiu'], 'dicaMentira');
         if (frase(`Uma coisa não fechava no que ${ativa.quem} tinha dito: ${dica}.`, { tipo: 'pista', quem: 'G', funcao: 'expor', fonte: 'mistério: pista da mentira' }, 'medio')) { ativa.pista = c + 1; ativa.dica = dica; const mm0 = NI.misterios.find((m) => m.id === 'mentira:' + ativa.cap); if (mm0) mm0.pistasVerdadeiras[0].texto = dica; NI.pista('mentira:' + ativa.cap, 0, c + 1); if (ativa.desmentirEm <= c + 1) ativa.desmentirEm = c + 2; }
       }
-      if (ativa && c + 1 >= ativa.desmentirEm && !EXP.semMentiras && (EXP.semNarrativa || (ativa.pista && ativa.pista < c + 1))) { NI.revelar('mentira:' + ativa.cap, ativa.id, c + 1); ativa.desmentida = c + 1; emitir('desmentir', { paciente: 'G', fato: ativa.verdade, falso: ativa.mentira }, { intencao: 'descoberta', causas: [] }); rel('G', ativa.id).confianca = Math.max(-10, rel('G', ativa.id).confianca - 3); frase(`${P.G.nome} descobriu que ${ativa.quem} tinha mentido: ${ativa.verdade}.`, { tipo: 'interior', quem: 'G', funcao: 'interiorizar', fonte: `mentira do cap. ${ativa.cap}` }, true); if (!EXP.semRede) frase(RD.reacao(ref('G'), c + 1, 'mentira de ' + ativa.quem), { tipo: 'interior', quem: 'G', reacao: true, funcao: 'interiorizar' }, 'medio'); registro.push({ capitulo: c + 1, entidade: P.G.nome, componente: 'crença', antes: ativa.mentira, depois: ativa.verdade, causa: 'a mentira veio à tona' }); }
+      if (ativa && c + 1 >= ativa.desmentirEm && !EXP.semMentiras && (EXP.semNarrativa || (ativa.pista && ativa.pista < c + 1))) { NI.revelar('mentira:' + ativa.cap, ativa.id, c + 1); ativa.desmentida = c + 1; emitir('desmentir', { paciente: 'G', fato: ativa.verdade, falso: ativa.mentira, ...(EXP.relacoesSemCausa ? {} : { mentiroso: ativa.id }) }, { intencao: 'descoberta', causas: [] }); if (EXP.relacoesSemCausa) rel('G', ativa.id).confianca = Math.max(-10, rel('G', ativa.id).confianca - 3); else registrarRel('G', ativa.id, 'confianca', -3, c + 1, `descobriu que ${ativa.quem} tinha mentido`); /* v4.87 · P05-F-01: pelo registro, com causa */ frase(`${P.G.nome} descobriu que ${ativa.quem} tinha mentido: ${ativa.verdade}.`, { tipo: 'interior', quem: 'G', funcao: 'interiorizar', fonte: `mentira do cap. ${ativa.cap}` }, true); if (!EXP.semRede) frase(RD.reacao(ref('G'), c + 1, 'mentira de ' + ativa.quem), { tipo: 'interior', quem: 'G', reacao: true, funcao: 'interiorizar' }, 'medio'); registro.push({ capitulo: c + 1, entidade: P.G.nome, componente: 'crença', antes: ativa.mentira, depois: ativa.verdade, causa: 'a mentira veio à tona' }); }
       else if (!ativa && c >= 2 && rndPC() < 0.14 && !EXP.semMentiras) {
         const cands = ['X', 'A', SG.livro?.oponente].filter((x) => x && P[x] && P[x].vivo !== false);
         if (cands.length) { const id = cands[Math.floor(rndPC() * cands.length)]; const mm = MENTIRAS[Math.floor(rndPC() * MENTIRAS.length)];

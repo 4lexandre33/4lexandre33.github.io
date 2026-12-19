@@ -26,7 +26,7 @@ import { exporEstado, escalarRng, fabricar } from './serializacao.js';
 
 export const TRACOS = ['ambicao', 'curiosidade', 'impulsividade', 'prudencia', 'empatia', 'agressividade', 'honestidade', 'lealdade', 'orgulho', 'disciplina', 'autocontrole', 'inteligencia', 'criatividade', 'risco', 'adaptabilidade', 'sociabilidade', 'paciencia', 'competitividade'];
 export const NECESSIDADES = ['fisica', 'psicologica', 'emocional', 'social', 'material', 'intelectual', 'existencial', 'estrategica'];
-export const DIMENSOES = ['afeto', 'confianca', 'respeito', 'medo', 'rivalidade', 'admiracao', 'gratidao', 'ressentimento', 'dependencia', 'obrigacao', 'intimidade', 'atracao', 'inveja', 'interesse', 'divida', 'autoridade', 'lealdade', 'hostilidade'];
+export const DIMENSOES = ['afeto', 'confianca', 'respeito', 'medo', 'rivalidade', 'admiracao', 'gratidao', 'ressentimento', 'dependencia', 'obrigacao', 'intimidade', 'atracao', 'inveja', 'interesse', 'divida', 'autoridade', 'lealdade', 'hostilidade', 'reputacao']; // v4.87 · P05-F-01: reputação (a fama de B aos olhos de A) completa as 19 da seção 51
 
 // adjetivo do elenco → deslocamento dos traços
 const ADJ = {
@@ -181,6 +181,8 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, 
   const A = {}; // estado dos agentes
   const R = {}; // relações: R[a][b] = { dim: valor }
   const historicoRel = []; // { cap, de, para, dim, delta, causa, evento }
+  // v4.87 · P05-F-01: a fama real de cada um (a soma dos atos públicos, testemunhados ou não) — a reputação percebida pode divergir dela
+  const fama = {}; const REP = { semCausa: 0, boatos: 0, atos: 0 };
   const tom = {}; // teoria da mente: tom[A] = { sabe: {B: Set(fato)}, naoSabe: {B: Set}, suspeita: [{de, engana}] }
   const agenda = []; // ações longas e consequências adiadas
   const filaG = []; // ações que atingem o protagonista e ainda não chegaram ao texto
@@ -216,9 +218,33 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, 
       else if (dim === 'confianca' && d < 0) m = 0.6 + 0.8 * t.prudencia;
       else if (dim === 'inveja') m = 0.4 + 1.2 * t.competitividade;
     }
-    const r = rel(a, b); const dd = +(d * m).toFixed(2); r[dim] = +Math.max(-10, Math.min(10, r[dim] + dd)).toFixed(2);
+    if (!causa) { REP.semCausa++; causa = 'sem causa registrada'; } // v4.87 · P05-F-01: toda mudança tem causa; a que chega sem é contada
+    const r = rel(a, b); const antes = r[dim]; r[dim] = +Math.max(-10, Math.min(10, r[dim] + +(d * m).toFixed(2))).toFixed(2); const dd = +(r[dim] - antes).toFixed(2);
+    if (!dd) return 0; // no limite, nada mudou: nada a registrar
     historicoRel.push({ cap, de: nomeDe(a), para: nomeDe(b), dim, delta: dd, causa, evento });
     return dd;
+  }
+  /**
+   * v4.87 · P05-F-01: ato público de `alvo`. A fama real muda sempre; a reputação percebida muda em quem viu (ou soube).
+   * Quem não viu só fica sabendo por boato (ver `fofocar`), então percepção e realidade podem divergir.
+   */
+  function reputacao(alvo, delta, causa, cap, testemunhas = [], evento = null) {
+    if (!P[alvo] || !delta) return;
+    const f = (fama[alvo] ||= { soma: 0, atos: 0, ultimos: [] }); f.soma = +(f.soma + delta).toFixed(2); f.atos++; f.ultimos.push({ cap, delta, causa }); if (f.ultimos.length > 5) f.ultimos.shift(); REP.atos++;
+    for (const w of new Set(testemunhas)) if (w !== alvo && A[w]) mudarRelacao(w, alvo, 'reputacao', delta, causa, cap, evento);
+  }
+  /** Boato: quem confia em alguém absorve parte da opinião dele sobre a fama de um terceiro (no máximo 6 por capítulo, a cada 2). */
+  function fofocar(cap) {
+    if (cap % 2) return; let n = 0;
+    const vivos = ids.filter((i) => A[i] && P[i].vivo !== false).sort();
+    for (const a of vivos) for (const c of vivos) {
+      if (a === c || n >= 6 || (R[c]?.[a]?.confianca || 0) < 2) continue;
+      for (const b of Object.keys(R[a] || {}).sort()) {
+        if (b === c || n >= 6) continue; const va = R[a][b].reputacao || 0; if (Math.abs(va) < 1) continue;
+        const vc = R[c]?.[b]?.reputacao || 0; if (Math.abs(va - vc) < 1) continue;
+        if (mudarRelacao(c, b, 'reputacao', +(0.25 * (va - vc)).toFixed(2), `ouviu de ${nomeDe(a)} sobre ${nomeDe(b)}`, cap)) { n++; REP.boatos++; }
+      }
+    }
   }
   // ligação com as 5 dimensões que o enredo já move, mais as derivadas (não simétricas)
   function deEnredo(a, b, campo, d, causa, cap) {
@@ -292,6 +318,7 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, 
         (tom[ag].naoSabe[pa] ||= new Set()).add(ev.papeis.fato); // quem mente crê que o outro não sabe a verdade
         for (const w of presenca.get(k) || []) if (w !== ag && w !== pa && tom[w]) tom[w].suspeita.push({ de: ag, engana: pa, fato: ev.papeis.fato, cap: ev.instante.cap });
       }
+      if (ev.tipo === 'desmentir' && pa && ev.papeis.mentiroso) { const mt = idDe.get(ev.papeis.mentiroso) || ev.papeis.mentiroso; reputacao(mt, -1.5, `descobriu que ${nomeDe(mt)} mentia`, ev.instante.cap, [pa, ...(presenca.get(k) || [])], ev.id); }
       if (ev.tipo === 'desmentir' && pa) {
         const c = A[pa].crencas.get(ev.papeis.falso); if (c) { c.valor = false; c.refutadaEm = ev.instante.cap; aprender(pa, 'crenca', `deixou de crer em "${ev.papeis.falso}"`, ev.instante.cap); }
         A[pa].crencas.set(ev.papeis.fato, { valor: true, fonte: 'descoberta', confianca: 1, desde: ev.instante.cap, evento: ev.id });
@@ -305,6 +332,7 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, 
         praticar('G', tag, ['sim', 'simMas'].includes(ev.papeis.resultado), ev.instante.cap, ev.intencao);
         const mestre = (ev.testemunhas || []).map((w) => idDe.get(w)).find((i) => i === 'M');
         if (mestre && tag === 'treino' && (A.M.habilidades.treino?.s || 0) > (A.G.habilidades.treino?.s || 0)) transmitir('M', 'G', 'treino', ev.instante.cap);
+        { const vistos = (ev.testemunhas || []).map((w) => idDe.get(w)).filter(Boolean); const res = ev.papeis.resultado; if (vistos.length && ['sim', 'nao'].includes(res) && tag !== 'social') reputacao('G', res === 'sim' ? 0.3 : -0.2, `viu ${nomeDe('G')} ${res === 'sim' ? 'vencer' : 'falhar'}${tag === 'treino' ? ' no treino' : ''}`, ev.instante.cap, vistos, ev.id); }
         for (const w of ev.testemunhas || []) { const i = idDe.get(w); if (i && A[i] && ev.papeis.resultado === 'sim' && tr(i).competitividade > 0.6 && ['antagonista', 'figurante'].includes(A[i].papel)) mudarRelacao(i, 'G', 'inveja', 0.5, 'viu o protagonista vencer', ev.instante.cap, ev.id); }
       }
       if (ev.tipo === 'ferir' && pa && A[pa]) { A[pa].necessidades.fisica = lim(A[pa].necessidades.fisica + 0.3, 0, 1); if (ag && A[ag]) mudarRelacao(pa, ag, 'medo', 1, 'foi ferido', ev.instante.cap, ev.id); }
@@ -433,7 +461,7 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, 
    * agregados (só necessidades) e, quando voltam a importar, recuperam os passos pendentes de uma vez (reativação).
    */
   function simular(cap, { relevantes = [] } = {}) {
-    perceber(cap);
+    perceber(cap); fofocar(cap);
     nucleo?.definirInstante({ cap, cena: -1 }); // o que acontece fora de cena fica no começo do capítulo, antes da primeira cena
     for (const ag of Object.values(A)) {
       if (P[ag.id].vivo === false) { ag.lod = 'inativo'; continue; }
@@ -564,10 +592,13 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, 
       bdi: { ciclos: BDI.ciclos, trocasDeIntencao: BDI.trocas, trocasPorRazao: { ...BDI.porRazao } },
       decisoesDoProtagonista: NDG.n, decisoesDeCena: NDG.cenas, cenasSemCaminho: NDG.cenasSemCaminho, decisoesQueMudaramOArco: NDG.mudou, dilemasDoProtagonista: NDG.dilemas, ultimasDecisoesDoProtagonista: decisoesG.slice(-10),
       porNivel: soma(AF0.porNivel, porTipo(acoesLog, 'lod')), ultimasAcoes: acoesLog.slice(-20), dilemas: dilemas.slice(-15), nDilemas: dilemas.length,
-      aprendizados: aprendizados.slice(-30), aprendizadosPorTipo: soma(AF0.aprendizadosPorTipo, porTipo(aprendizados, 'tipo')), mudancasDeRelacao: AF0.mudancas + historicoRel.length, ultimasRelacoes: historicoRel.slice(-15),
+      aprendizados: aprendizados.slice(-30), aprendizadosPorTipo: soma(AF0.aprendizadosPorTipo, porTipo(aprendizados, 'tipo')), mudancasDeRelacao: AF0.mudancas + historicoRel.length, mudancasSemCausa: REP.semCausa, // v4.87 · P05-F-01
+      reputacoes: Object.fromEntries(ids.filter((b) => fama[b] || ids.some((a) => R[a]?.[b]?.reputacao)).map((b) => { const vs = ids.filter((a) => a !== b && R[a]?.[b]?.reputacao).map((a) => [nomeDe(a), R[a][b].reputacao]); const media = vs.length ? +(vs.reduce((x, [, v]) => x + v, 0) / (ids.length - 1)).toFixed(2) : 0; const real = fama[b]?.soma || 0;
+        return [nomeDe(b), { real, percebidaMedia: media, divergencia: +(media - real).toFixed(2), atos: fama[b]?.atos || 0, ultimosAtos: [...(fama[b]?.ultimos || [])], porQuem: Object.fromEntries(vs.sort((x, y) => Math.abs(y[1]) - Math.abs(x[1])).slice(0, 6)) }]; })),
+      boatos: REP.boatos, atosPublicos: REP.atos, ultimasRelacoes: historicoRel.slice(-15),
       contraProtagonista: { emFila: filaG.length, agendadas: agenda.length }, crencasFalsasDe2aOrdem: ToM.falsas().slice(0, 12), suspeitas: Object.entries(tom).flatMap(([a, m]) => m.suspeita.map((s) => ({ quem: nomeDe(a), suspeita: `${nomeDe(s.de)} engana ${nomeDe(s.engana)}`, cap: s.cap }))).slice(0, 12),
     };
   }
 
-  return exporEstado({ ultimaDecisaoArco: () => { const d = decisoesG[decisoesG.length - 1]; return d ? { cap: d.cap, escolha: d.escolha, urgente: d.urgente, mudou: d.mudou, opcoes: d.opcoes.map((x) => [...x]), plano: d.plano ? [...d.plano] : null, dilema: d.dilema } : null; }, compactar, FABRICAS, A, R, tom, ToM, simular, perceber, interferenciaPara, devolver, noticiaDe, tendenciaResposta, deEnredo, mudarRelacao, custoPara, probPara, planejar: (id, pred) => planejarGOAP(A[id].estado, pred, ACOES_AGENTE, custoPara(id), { cache: cacheGOAP, cacheChave: assinatura(id) }), exportar, decidirArco, deliberarCena, historicoRel, dilemas, aprendizados, acoes: acoesLog }, { A, R, historicoRel, AF0, tom, agenda, filaG, dilemas, aprendizados, acoesLog, cacheGOAP, presenca, idDe, decisoesG, NDG, BDI }, { lidos: [() => lidos, (x) => { lidos = x; }], rnd: escalarRng(rnd) });
+  return exporEstado({ ultimaDecisaoArco: () => { const d = decisoesG[decisoesG.length - 1]; return d ? { cap: d.cap, escolha: d.escolha, urgente: d.urgente, mudou: d.mudou, opcoes: d.opcoes.map((x) => [...x]), plano: d.plano ? [...d.plano] : null, dilema: d.dilema } : null; }, compactar, FABRICAS, A, R, tom, ToM, simular, perceber, interferenciaPara, devolver, noticiaDe, tendenciaResposta, deEnredo, reputacao, fofocar, mudarRelacao, custoPara, probPara, planejar: (id, pred) => planejarGOAP(A[id].estado, pred, ACOES_AGENTE, custoPara(id), { cache: cacheGOAP, cacheChave: assinatura(id) }), exportar, decidirArco, deliberarCena, historicoRel, dilemas, aprendizados, acoes: acoesLog }, { A, R, historicoRel, AF0, tom, agenda, filaG, dilemas, aprendizados, acoesLog, cacheGOAP, presenca, idDe, decisoesG, NDG, BDI, fama, REP }, { lidos: [() => lidos, (x) => { lidos = x; }], rnd: escalarRng(rnd) });
 }

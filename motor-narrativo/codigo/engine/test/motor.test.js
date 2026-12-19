@@ -1419,12 +1419,12 @@ describe('v3.2 · agentes (Fase 4)', async () => {
     N.definirInstante({ cap: 2, cena: 0 }); N.emitir('desmentir', { paciente: 'G', fato: 'o clã sabia', falso: 'ninguém sabia' }); AG.perceber(2);
     expect(AG.ToM.falsas().some((f) => f.quem === 'Kiyoshi' && /não sabe/.test(f.cre))).toBe(true); // Kiyoshi ainda crê que ele não sabe
   });
-  it('relações em 18 dimensões: direcionais, com causa e modulação pela personalidade', () => {
+  it('relações em 19 dimensões: direcionais, com causa e modulação pela personalidade', () => {
     const P = elenco(); const AG = M.criarAgentes({ P, semente: 'r' });
     AG.A.G.tracos.orgulho = 0.9; AG.A.B.tracos.orgulho = 0.1;
     AG.deEnredo('G', 'X', 'confianca', -2, 'mentiu', 3); AG.deEnredo('B', 'X', 'confianca', -2, 'mentiu', 3);
     expect(AG.R.G.X.ressentimento).toBeGreaterThan(AG.R.B.X.ressentimento); expect(AG.R.X?.G?.ressentimento || 0).toBe(0);
-    expect(M.DIMENSOES).toHaveLength(18); expect(AG.historicoRel.at(-1)).toMatchObject({ causa: 'mentiu', cap: 3 });
+    expect(M.DIMENSOES).toHaveLength(19); /* v4.87 · P05-F-01: + reputação */ expect(AG.historicoRel.at(-1)).toMatchObject({ causa: 'mentiu', cap: 3 });
   });
   it('aprendizado: hábito por repetição, trauma por falha arriscada, abandono depois de falhas', () => {
     const P = elenco(); const AG = M.criarAgentes({ P, semente: 'a', simulados: ['B'] });

@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.87 · Relações em 19 dimensões, com causa (especificação mestra v6, incremento 87)
+
+- As relações dos agentes ganham a **reputação** (a fama de B aos olhos de A), a 19ª dimensão da seção 51. Atos públicos (vencer ou falhar diante de testemunhas, cumprir promessa, ser desmascarado) mudam a fama real e a reputação em quem viu, e o boato leva a opinião adiante por quem confia. Em `agentes.reputacoes`: fama real, média percebida e divergência. Toda mudança de relação tem causa (`mudancasSemCausa`), e as duas que o enredo escrevia direto agora passam pelo registro. O texto gerado não muda.
+
 ## v4.86 · Janela narrativa e alternativas de resolução (especificação mestra v6, incremento 86)
 
 - Cada tipo de preparação tem as próprias alternativas de resolução (`ALTERNATIVAS_PREP`): pode ser prorrogada uma vez, e, se a janela passar sem pagamento, fecha por um estado próprio (despedida, quebrada, arquivada…), que o texto diz. Toda saída fica registrada (`narrativa.preparacoes.resolucoes`). No fim do livro, o que ficou aberto é registrado com o motivo, e os dois fios mais relevantes são nomeados na última cena. A/B: com 8 capítulos, nova +0,010 (t 2,8); com 24, neutro.

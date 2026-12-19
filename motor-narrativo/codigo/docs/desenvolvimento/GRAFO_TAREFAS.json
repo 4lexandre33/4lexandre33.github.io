@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-19T14:16:06.768Z",
+ "gerado": "2026-12-19T15:58:49.003Z",
  "estados": [
   "pendente",
   "pronta",
@@ -12706,8 +12706,14 @@
    "notas": "v4.41: malEntendidos(A, B, fatos): A acha que B não sabe, mas B sabe (ou o contrário), com o evento em que B soube e uma frase narrável. mentiraDescoberta: Ana mente achando que Bia não sabe; Bia sabia — a relação cai, com a mentira como causa. A geração ainda usa a teoria da mente dos agentes (AG.ToM); ligar esta muda o texto e precisa de A/B."
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/relacoes.test.js › dimensões relacionais completas (afeto a reputação)",
+     "data": "2026-12-19"
+    }
+   ],
    "id": "P05-F-01",
    "fase": "P05",
    "titulo": "dimensões relacionais completas (afeto a reputação)",
