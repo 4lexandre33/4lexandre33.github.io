@@ -2,6 +2,27 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 85 · 2026-12-19 · v4.85.0 · P07-F-01 (preparações persistentes consultadas na memória)
+
+- **Antes:** as preparações (técnica a dominar, pista, personagem apresentado, promessa, mentira) viviam só no registro do diretor. O pagamento era uma mudança de estado. A seção 70 pede que a recuperação consulte memória persistente, não só o contexto recente, e nada do que foi plantado ficava guardado onde a memória da obra pudesse procurar.
+- **O que foi feito:**
+  - **Memória do narrador** (`engine/src/preparacoes-memoria.js`, novo): toda preparação com plantio vira um episódio pendente numa memória episódica própria, com o mesmo mecanismo da memória dos personagens (índice BM25, frio, canal de pendências). O episódio guarda a frase do plantio, o capítulo, o dia e o lugar. Pendência não envelhece nem é arquivada; quando o capítulo sai da janela, o texto vai para o frio (com prefixo próprio nas chaves).
+  - **Pagamento pela memória:** quando a preparação deixa de estar aberta, o plantio é procurado pelo conteúdo, como qualquer lembrança. Se o ranking não o trouxer, a consulta é direta, pelo índice do episódio. Depois a pendência é resolvida (`MEM.resolverPendente`) e sai do canal obrigatório. A preparação registra por onde a lembrança veio e a idade dela.
+  - **Novos na memória (`memoria.js`):** `resolverPendente(dono, idx)` e `episodio(idx)`, que lê do frio se for preciso.
+  - **Plantios na obra:** técnica ("o Azul ainda era só um nome que Gojo não sabia usar"), pista ("Gojo tinha encontrado …"), personagem apresentado, promessa ("Gojo tinha prometido …") e mentira ("Kiyoshi tinha garantido que …"). Em duas obras de 24 capítulos: 18 e 21 plantios; 11 e 18 lembrados no pagamento, todos pelo conteúdo, sem nenhuma falha.
+  - **Por que uma memória à parte:** a primeira versão gravava os plantios na memória dos personagens. O texto mudou em 23 de 48 obras (as estatísticas globais da busca mudam com os episódios novos, e com elas as lembranças narradas), e a relevância caiu: −0,07 ± 0,03 (t −2,3). Com a memória do narrador separada, o texto padrão sai idêntico à v4.84 nas 48 obras.
+  - **Eco do pagamento (experimento `ecoPreparacoes`, desligado):** numa cena quieta até três capítulos depois, o narrador lembra o plantio com o tempo que passou. Exemplos: "Meses antes, o Azul ainda era só um nome que Gojo não sabia usar. Agora era dele." e "Semanas antes, Gojo tinha prometido levar Megumi junto na próxima investigação. E não tinha cumprido."
+- **A/B** (v4.84 × v4.85, 24 capítulos, 48 obras):
+  - Padrão: texto idêntico nas 48 obras; o hash do piloto continua `9ebd7df1…`.
+  - Com o eco: emocional +0,29 ± 0,15 (t 1,9), mas nova −0,09 ± 0,05 e antiga −0,07 ± 0,04 (t ≈ −1,9). Por isso fica desligado.
+- **Teste:** `tests/narratologia/preparacao.test.js › preparações persistentes consultadas na memória`:
+  - pista plantada no capítulo 1; depois, 999 capítulos com 6 episódios parecidos por capítulo, 40 outras preparações pendentes e janela de memória de 6;
+  - o texto do plantio está no frio, e no capítulo 1000 o pagamento o acha pelo conteúdo (idade 999), com capítulo, dia, lugar e frase;
+  - a pendência paga sai do canal obrigatório, e a consulta pelo índice funciona quando o conteúdo não basta;
+  - na obra (dois universos): plantios lembrados sem falha, o eco só no experimento e o texto padrão igual com ou sem a memória do narrador.
+- **Suíte:** 539 testes passam, 2 falhas esperadas (o teste de memória de 300 capítulos continua abaixo dos limites com a memória do narrador).
+- **Grafo:** P07-F-01 concluída; a P07-F-02 (janela narrativa e alternativas de resolução) fica pronta e fecha a macro P07-F. 417 tarefas, 246 concluídas, 64,1% dos requisitos atendidos.
+
 ## Incremento 84 · 2026-12-19 · v4.84.0 · P07-G-02 (paralelismos e contrastes entre arcos)
 
 - **Antes:** cada arco era acompanhado sozinho. Nada notava que conquistar a confiança de Yaga e a de Shoko tinham a mesma forma, nem que o conselheiro tentou e perdeu pelo mesmo caminho em que o protagonista ganhou.

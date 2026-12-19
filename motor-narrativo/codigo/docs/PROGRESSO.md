@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-19 · v4.85.0 · Especificação mestra v6, incremento 85 (o que foi plantado não se perde)
+
+Uma promessa feita no começo do livro, uma pista achada num templo, uma técnica que o protagonista ainda não sabe usar: tudo isso é plantado para ser colhido depois. Agora o motor guarda cada plantio numa memória própria do narrador. Quando chega a hora de colher, ele procura lá, como quem se lembra, e acha mesmo que o plantio tenha sido feito mil capítulos antes e já esteja guardado no arquivo frio. O livro sai igual. Também ficou pronta uma frase que lembra o plantio na hora da colheita ("Meses antes, o Azul ainda era só um nome que Gojo não sabia usar. Agora era dele."). Ela fica desligada, porque na avaliação deixou a parte emocional melhor e o resto um pouco pior.
+
 ## 2026-12-19 · v4.84.0 · Especificação mestra v6, incremento 84 (histórias que rimam)
 
 Num bom livro, as partes conversam entre si: o protagonista ganha a confiança de dois mestres pelo mesmo caminho, ou o vilão tenta exatamente o que o herói tentou e perde. Agora o motor enxerga isso. Ele olha a forma de cada arco (por quais fases ele passou e como terminou) e aponta os pares que rimam e os que contrastam. O livro continua saindo igual: é uma leitura do que a história já fez. Também ficou pronta uma frase em que o protagonista percebe a rima ("Gojo se deu conta de que conquistar a confiança de Megumi e a de Yaga tinham sido, no fundo, a mesma história"). Ela fica desligada, porque na avaliação não deixou o texto melhor.

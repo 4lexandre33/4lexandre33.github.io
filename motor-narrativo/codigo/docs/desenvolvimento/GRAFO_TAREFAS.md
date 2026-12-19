@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 4.84.0
+- **Versão do motor:** 4.85.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-19T04:01:11.733Z
+- **Grafo gerado em:** 2026-12-19T05:20:47.017Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 245 de 417
+- **Concluídas:** 246 de 417
 - **Requisitos:** 206, satisfeitos 132 (64,1%)
-- **Por estado:** concluida 245 · pendente 171 · implementada 1
+- **Por estado:** concluida 246 · pendente 170 · implementada 1
 
 ## Como usar (Claude Code)
 
@@ -33,7 +33,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [x] | [P04](#fase-p04) | MEMÓRIA E CONHECIMENTO | 25 | 25 |
 | [ ] | [P05](#fase-p05) | AGENTES, PSICOLOGIA E SOCIEDADES | 37 | 33 |
 | [x] | [P06](#fase-p06) | PLANEJAMENTO NARRATIVO EMERGENTE | 20 | 20 |
-| [ ] | [P07](#fase-p07) | NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS | 22 | 19 |
+| [ ] | [P07](#fase-p07) | NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS | 22 | 20 |
 | [ ] | [P08](#fase-p08) | NARRADOR, DISCURSO E DRAMATIZAÇÃO | 16 | 3 |
 | [ ] | [P09](#fase-p09) | GERAÇÃO DE LINGUAGEM NATURAL | 21 | 3 |
 | [ ] | [P10](#fase-p10) | DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA | 12 | 3 |
@@ -48,7 +48,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Próximas tarefas prontas
 
-- [ ] `P07-F-01` (P0) preparações persistentes consultadas na memória
+- [ ] `P07-F-02` (P0) janela narrativa e alternativas de resolução
 - [ ] `P12-A-01` (P0) situação = agentes + objetivos + recursos + restrições + conflito
 - [ ] `P18-A-01` (P0) catálogo de fontes motivacionais com definição operacional
 - [ ] `P18-A-02` (P0) critérios de avaliação separados das fontes
@@ -7922,7 +7922,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P07
 
-**NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS** — 19 de 22 tarefas concluídas.
+**NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS** — 20 de 22 tarefas concluídas.
 
 ### [x] P07-A · Arcos hierárquicos e fractais
 
@@ -8432,7 +8432,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 5
 - **Seções da especificação mestra:** 70
 - **Descrição:** Preparação e pagamento com memória persistente — requisitos: PREPARAÇÃO E PAGAMENTO
-- **Dependências:** `P04-B` (concluída), `P07-E` (concluída), `P07-F-01` (pendente), `P07-F-02` (pendente)
+- **Dependências:** `P04-B` (concluída), `P07-E` (concluída), `P07-F-01` (concluída), `P07-F-02` (pendente)
 - **Subtarefas:** `P07-F-01`, `P07-F-02`
 - **Requisitos:** `REQ-SEC-070`
 - **Arquivos afetados:** `engine/src/narrativa.js`
@@ -8450,9 +8450,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:** —
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P07-F-01 · preparações persistentes consultadas na memória
+#### [x] P07-F-01 · preparações persistentes consultadas na memória
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P07-F-01`
 - **Tipo:** subtarefa
 - **Fase:** P07 — NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS
@@ -8468,14 +8468,15 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/narrativa.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] pagamento de preparação de 1.000 capítulos atrás com janela de memória
+  - [x] pagamento de preparação de 1.000 capítulos atrás com janela de memória
 - **Testes obrigatórios:**
-  - [ ] `tests/narratologia/preparacao.test.js › preparações persistentes consultadas na memória`
+  - [x] `tests/narratologia/preparacao.test.js › preparações persistentes consultadas na memória`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/narratologia/preparacao.test.js › preparações persistentes consultadas na memória` (2026-12-19)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [ ] P07-F-02 · janela narrativa e alternativas de resolução
@@ -8490,7 +8491,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 2
 - **Descrição:** Preparação e pagamento com memória persistente: janela narrativa e alternativas de resolução.
-- **Dependências:** `P04-B` (concluída), `P07-E` (concluída), `P07-F-01` (pendente)
+- **Dependências:** `P04-B` (concluída), `P07-E` (concluída), `P07-F-01` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-070`
 - **Arquivos afetados:** `engine/src/narrativa.js`
@@ -16768,6 +16769,7 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `P07-E` — teste: `tests/narratologia/misterios.test.js › mistério com verdade oculta, pistas e falsas pistas justificáveis`
 - [x] `P07-E-01` — teste: `tests/narratologia/misterios.test.js › perguntas narrativas com todos os campos da seção 67`
 - [x] `P07-E-02` — teste: `tests/narratologia/misterios.test.js › mistério com verdade oculta, pistas e falsas pistas justificáveis`
+- [x] `P07-F-01` — teste: `tests/narratologia/preparacao.test.js › preparações persistentes consultadas na memória`
 - [x] `P07-G` — teste: `tests/narratologia/temas.test.js › tema principal e motivos influenciam escolhas sem menção forçada`
 - [x] `P07-G` — teste: `tests/narratologia/temas.test.js › paralelismos e contrastes entre arcos`
 - [x] `P07-G-01` — teste: `tests/narratologia/temas.test.js › tema principal e motivos influenciam escolhas sem menção forçada`

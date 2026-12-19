@@ -483,6 +483,7 @@ var MotorNarrativo = (() => {
     DIMENSOES_DIRETOR: () => DIMENSOES3,
     DIMENSOES_RITMO: () => DIMENSOES_RITMO,
     DISCURSO: () => DISCURSO,
+    DONO_PREPARACOES: () => DONO_PREPARACOES,
     DURABILIDADE: () => DURABILIDADE,
     EFEITOS_NUCLEO: () => EFEITOS,
     EFEITOS_SEMANTICOS: () => EFEITOS_SEMANTICOS,
@@ -735,6 +736,7 @@ var MotorNarrativo = (() => {
     criarLRU: () => criarLRU,
     criarLeitorInformacional: () => criarLeitorInformacional,
     criarMemoria: () => criarMemoria,
+    criarMemoriaDePreparacoes: () => criarMemoriaDePreparacoes,
     criarMemoriaDoLeitor: () => criarMemoriaDoLeitor,
     criarMetas: () => criarMetas,
     criarModeloNgramas: () => criarModeloNgramas,
@@ -897,6 +899,7 @@ var MotorNarrativo = (() => {
     proposicaoDe: () => proposicaoDe,
     psiqueDoAgente: () => psiqueDoAgente,
     quadrosDeIntencao: () => quadrosDeIntencao,
+    quandoFoi: () => quandoFoi,
     rastrear: () => rastrear2,
     realizarAcao: () => realizar2,
     realizarCena: () => realizarCena,
@@ -3749,7 +3752,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.84.0";
+  var VERSAO = "4.85.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -22851,6 +22854,26 @@ ${corpo.join("\n\n")}`;
       camadas,
       acessibilidade,
       arquivado,
+      /** v4.85 · P07-F-01: a pendência foi resolvida (a preparação foi paga): sai do canal obrigatório e volta a envelhecer. */
+      resolverPendente(dono2, idx) {
+        const e = eps[idx];
+        if (!e || e.dono !== dono2 || !e.pendente) return false;
+        e.pendente = false;
+        const l = pendentesDe.get(dono2);
+        if (l) {
+          const k = l.indexOf(idx);
+          if (k >= 0) l.splice(k, 1);
+        }
+        return true;
+      },
+      /** v4.85 · P07-F-01: o episódio inteiro pelo índice, lido do frio se for preciso (consulta direta, sem ranking). */
+      episodio(idx) {
+        const e = eps[idx];
+        if (!e) return null;
+        if (e.seg) hidratar(e.dono);
+        const x = eps[idx];
+        return x.arq || x.frio ? completo(x) : { ...x };
+      },
       /** v4.21 · P04-A-04: domínio de um operador pela prática, em [0, 1): n/(n+4), que cai devagar sem prática (metade em 120 capítulos). */
       dominio(persId, opId, cap6 = trabalho.cap) {
         absorver();
@@ -25391,8 +25414,58 @@ ${corpo.join("\n\n")}`;
     }] });
   }
 
+  // engine/src/preparacoes-memoria.js
+  var DONO_PREPARACOES = "§narrador";
+  function quandoFoi(dias) {
+    if (dias == null) return "muito tempo antes";
+    if (dias < 2) return "pouco antes";
+    if (dias < 14) return "poucos dias antes";
+    if (dias < 60) return "semanas antes";
+    if (dias < 365) return "meses antes";
+    return dias < 730 ? "mais de um ano antes" : "anos antes";
+  }
+  function criarMemoriaDePreparacoes({ MEM, dono: dono2 = DONO_PREPARACOES } = {}) {
+    const est = { plantadas: 0, lembradas: 0, porRecuperacao: 0, porIndice: 0, falhas: 0, maiorIdade: 0 };
+    function plantar(p, { cap: cap6, texto, dia = null, lugar = null, com = [] }) {
+      if (!p || p.memoria || !texto) return null;
+      const e = MEM.gravar(dono2, { cap: cap6, dia, oque: texto, lugar, com, tema: "preparação " + p.tipo, prep: p.chave, pendente: true, importancia: 0.8, emo: 0.4 });
+      p.memoria = { dono: dono2, idx: e.idx, cap: cap6 };
+      est.plantadas++;
+      return e;
+    }
+    function lembrar(p, cap6, { texto = null } = {}) {
+      if (!p?.memoria) return null;
+      const q = texto || [p.descricao, p.origem, p.tipo].filter(Boolean).join(" ");
+      const r = MEM.recuperar(dono2, { texto: q, cap: cap6, incluirArquivados: true }, { limite: 6 });
+      let ep = r.find((x) => x.ep.prep === p.chave)?.ep;
+      let via = "recuperação";
+      if (!ep) {
+        ep = MEM.episodio(p.memoria.idx);
+        via = "índice";
+        if (ep && ep.prep !== p.chave) ep = null;
+      }
+      if (!ep) {
+        est.falhas++;
+        return null;
+      }
+      est.lembradas++;
+      if (via === "índice") est.porIndice++;
+      else est.porRecuperacao++;
+      const idade = cap6 - ep.cap;
+      est.maiorIdade = Math.max(est.maiorIdade, idade);
+      return { ep, via, idade };
+    }
+    function pagar(p, cap6, opc = {}) {
+      const m = lembrar(p, cap6, opc);
+      if (p?.memoria) MEM.resolverPendente(p.memoria.dono, p.memoria.idx);
+      return m;
+    }
+    const exportar = () => ({ ...est });
+    return exporEstado({ plantar, lembrar, pagar, exportar }, { est });
+  }
+
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.84.0";
+  var VERSAO_CHECKPOINT = "4.85.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v) => verboDoMundo(v.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v) => !verboDoMundo(v.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -25839,6 +25912,20 @@ estudar de perto||peq fixo
     const LI = criarLeitorInformacional();
     const PN = criarPerguntasNarrativas();
     const THM = opcoes.experimento?.semTema ? null : criarTemas({ perfil: MOT.perfil("G"), declarados: U.temas || null, genero: P4.G?.genero || "m", rnd: rndDe2("tema") });
+    const FRIO_PREP = FRIO && { gravar: (c, k, v) => FRIO.gravar("prep." + c, k, v), ler: (c, k) => FRIO.ler("prep." + c, k), apagar: (c, k) => FRIO.apagar("prep." + c, k), tem: (c, k) => FRIO.tem("prep." + c, k) };
+    const MEMP = opcoes.experimento?.semMemoriaPreparacoes ? null : criarMemoria({ frio: FRIO_PREP, normalizacaoFixa: 0.062 });
+    const PMEM = MEMP && criarMemoriaDePreparacoes({ MEM: MEMP });
+    const diaAgora = () => {
+      try {
+        return REL2.dia;
+      } catch {
+        return 0;
+      }
+    };
+    const plantarPrep = (p, texto, cap6) => {
+      if (PMEM && p && p.estado === "aberta" && !p.memoria) PMEM.plantar(p, { cap: cap6, texto, dia: diaAgora() });
+    };
+    const ecos = [];
     const PAR = opcoes.experimento?.semParalelos ? null : criarParalelos({ tema: THM?.principal ? TEMAS[THM.principal].chaves : null, protagonista: "G", nomeDe: (x) => P4[x]?.nome ?? x, narrar: !!opcoes.experimento?.reflexaoParalelos });
     const revelarMandante = (cap6, frase, escolher3) => {
       const mr = NI.revelar("mandante", "X", cap6);
@@ -26118,7 +26205,7 @@ estudar de perto||peq fixo
     const CAS = criarCascata({ nucleo: NUC, regras: REGRAS_CASCATA, ctx: { ehPersonagem: (i) => !!P4[i] }, rnd: RNG("cascata"), profundidadeMax: LIM.cascataProfundidade, porCapitulo: LIM.cascataPorCapitulo });
     const vistoCap = /* @__PURE__ */ new Map();
     const nomeSuspeito = (s) => s === "ramo" ? "alguém de um ramo rival da família" : P4[s]?.nome || s;
-    for (const tc of ["Azul", "Vermelho"]) if ((E2.mundo.controle?.[tc] ?? 1) === 0) NI.preparar({ tipo: "habilidade", chave: "tec:" + tc, origem: "técnica do clã", descricao: tc, relevancia: 0.6, janela: [1, nCap], demanda: "treino", recuperacao: fabricar(FAB, "recTecnica", tc) });
+    for (const tc of ["Azul", "Vermelho"]) if ((E2.mundo.controle?.[tc] ?? 1) === 0) plantarPrep(NI.preparar({ tipo: "habilidade", chave: "tec:" + tc, origem: "técnica do clã", descricao: tc, relevancia: 0.6, janela: [1, nCap], demanda: "treino", recuperacao: fabricar(FAB, "recTecnica", tc) }), `o ${tc} ainda era só um nome que ${P4.G.nome} não sabia usar`, 1);
     const capCompleto = (i) => capitulos[i]?.frioQ ? FRIO.ler("capq", capitulos[i].numero) : capitulos[i];
     const capitulos = [];
     let arquivadosAte = 0, compactadosAte = 0;
@@ -26465,7 +26552,7 @@ estudar de perto||peq fixo
       }],
       ...Object.fromEntries(Object.entries(RNGS).map(([k, r]) => ["rng:" + k, escalarRng(r)]))
     });
-    const SISTEMAS = { NUC, MEM, AG: AG2, NI, GC, CAS, E: E2, AF, MOT, OB, SG, ARC, DIM, LI, PN, ...THM ? { THM } : {}, ...PAR ? { PAR } : {}, DISC, DLG, DIV, FOC, G: G2, MW, REL: REL2, RD, MT, ...APR ? { APR } : {}, ...FRIO ? { FRIO } : {}, OBRA: ESTADO_OBRA };
+    const SISTEMAS = { NUC, MEM, AG: AG2, NI, GC, CAS, E: E2, AF, MOT, OB, SG, ARC, DIM, LI, PN, ...THM ? { THM } : {}, ...PAR ? { PAR } : {}, ...PMEM ? { MEMP, PMEM } : {}, DISC, DLG, DIV, FOC, G: G2, MW, REL: REL2, RD, MT, ...APR ? { APR } : {}, ...FRIO ? { FRIO } : {}, OBRA: ESTADO_OBRA };
     const CKA = Math.max(0, Math.floor(Number(opcoes.checkpointACada) || 0));
     const CTRL = opcoes.controle || null;
     const CKP = !(CKA || opcoes.retomar || CTRL) ? null : criarCheckpointer({ sistemas: SISTEMAS, estaticos: dadosDoMotor(), classes: { Objetivos }, versao: VERSAO_CHECKPOINT, referencias: { classe: resolver }, fabricas: { ...FAB, ...E2.FABRICAS, ...SG.FABRICAS, ...AG2.FABRICAS, ...NI.FABRICAS } });
@@ -26492,6 +26579,7 @@ estudar de perto||peq fixo
         arquivarPagina("relacoes", pad(ate), { ateCapitulo: ate, relacoes: rels });
       }
       OBS.episodiosNoFrio = (OBS.episodiosNoFrio || 0) + MEM.esfriar(ate);
+      MEMP?.esfriar(ate);
       if (!EXP.obstaculosQuentes) OB.compactar(ate, FRIO);
       const tObj = E2.O.compactarLog(ate, objLidos);
       if (!opcoes.experimento?.objetivosQuentes) E2.O.esfriar(FRIO, ate);
@@ -26629,6 +26717,7 @@ estudar de perto||peq fixo
         tFase = n;
       };
       const pc = planejar3(c);
+      MEMP?.definirTrabalho({ cap: c + 1 });
       if (alvoPalavras / pc.cenas.length < 260 && pc.cenas.length > 3) {
         const k = Math.max(3, Math.floor(alvoPalavras / 260));
         const ci = pc.cenas.indexOf(pc.central);
@@ -28328,7 +28417,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
               {
                 const mt0 = cont.mentiras[cont.mentiras.length - 1];
                 NI.criarMisterio({ id: "mentira:" + (c + 1), pergunta: `o que ${P4[id].nome} escondia`, verdade: id, pistas: [["(a definir)", "a história não se sustentava"]], suspeitos: [id], envolvidos: [id], conhecedores: [id] });
-                NI.preparar({ tipo: "segredo", chave: "mentira:" + (c + 1), origem: `mentira de ${P4[id].nome}`, descricao: mm.v, relevancia: 0.7, janela: [c + 1, mt0.desmentirEm + 4], recuperacao: fabricar(FAB, "recMentira", mt0) });
+                plantarPrep(NI.preparar({ tipo: "segredo", chave: "mentira:" + (c + 1), origem: `mentira de ${P4[id].nome}`, descricao: mm.v, relevancia: 0.7, janela: [c + 1, mt0.desmentirEm + 4], recuperacao: fabricar(FAB, "recMentira", mt0) }), `${P4[id].nome} tinha garantido que ${mm.m}`, c + 1);
                 if (NARRADOR !== "onisciente") NI.leitor.ocultados.add("mentira:" + (c + 1));
               }
               if (NARRADOR === "onisciente") {
@@ -28371,7 +28460,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
           garantirMisterio();
           for (let kp = pistasAoAbrir; kp < E2.mundo.pistas; kp++) {
             NI.pista("mandante", kp, c + 1);
-            NI.preparar({ tipo: "pista", chave: "pista:" + kp, origem: `cap ${c + 1}`, descricao: PISTAS[kp]?.[0], relevancia: 0.8, janela: [c + 1, c + 41], recuperacao: fabricar(FAB, "recMandante") });
+            plantarPrep(NI.preparar({ tipo: "pista", chave: "pista:" + kp, origem: `cap ${c + 1}`, descricao: PISTAS[kp]?.[0], relevancia: 0.8, janela: [c + 1, c + 41], recuperacao: fabricar(FAB, "recMandante") }), PISTAS[kp]?.[0] && `${P4.G.nome} tinha encontrado ${PISTAS[kp][0]}`, c + 1);
           }
           if (E2.mundo.pistas >= PISTAS.length) revelarMandante(c + 1, frase, escolher2);
         }
@@ -28464,7 +28553,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         if (expos) frase(exposicaoDe(ctx.outro), { tipo: "exposicao", quem: ctx.outro, funcao: "expor", fonte: "ficha de " + P4[ctx.outro].nome }, true);
         if (expos) {
           const id0 = ctx.outro, c0 = c + 1, pp = P4[id0];
-          NI.preparar({ tipo: "personagem", chave: "pers:" + id0, origem: `apresentado no cap. ${c0}`, descricao: pp.nome, relevancia: pp.papel === "antagonista" ? 0.8 : pp.metas?.length ? 0.6 : 0.35, janela: [c0 + 1, c0 + 10], demanda: "conversa", outro: id0, recuperacao: fabricar(FAB, "recRetorno", id0, c0) });
+          plantarPrep(NI.preparar({ tipo: "personagem", chave: "pers:" + id0, origem: `apresentado no cap. ${c0}`, descricao: pp.nome, relevancia: pp.papel === "antagonista" ? 0.8 : pp.metas?.length ? 0.6 : 0.35, janela: [c0 + 1, c0 + 10], demanda: "conversa", outro: id0, recuperacao: fabricar(FAB, "recRetorno", id0, c0) }), `${pp.nome} tinha aparecido pela primeira vez`, c0);
         } else if (!EXP.semNarrativa && !EXP.f5SemLinhas && ctx.outro && P4[ctx.outro] && vistoCap.has(ctx.outro) && c + 1 - vistoCap.get(ctx.outro) > 6) {
           if (frase(`Fazia semanas que ${P4.G.nome} não via ${P4[ctx.outro].nome}; a última vez tinha sido ${c + 1 - vistoCap.get(ctx.outro) > 12 ? "numa outra estação" : "antes de tudo aquilo"}.`, { tipo: "orientacao", quem: ctx.outro, funcao: "expor", fonte: "leitor: contexto" }, "medio")) NI.leitor.contextualizados++;
         }
@@ -28518,6 +28607,15 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         if (THM && EXP.motivoTema) {
           const mt = THM.motivo(c + 1, tipo, MOT.crenca("G"), P4.G.nome);
           if (mt && frase(mt.texto, { tipo: "interior", quem: "G", funcao: "interiorizar", fonte: `tema: motivo ${mt.motivo} (${mt.polo === "neg" ? "polo de partida" : "polo de chegada"})` })) THM.registrarMotivo(c + 1, tipo, mt);
+        }
+        if (PMEM && EXP.ecoPreparacoes && ["interior", "pausa", "viagem"].includes(tipo) && ctx.ecoCap !== c + 1) {
+          while (ecos.length && c + 1 - ecos[0].cap > 3) ecos.shift();
+          const ec = ecos[0];
+          const fecho = ec && { habilidade: "Agora era dele.", pista: "Só agora aquilo fazia sentido.", segredo: `Era mentira: ${ec.extra}.`, promessa: ec.estado === "quebrada" ? "E não tinha cumprido." : "E tinha cumprido." }[ec.tipo];
+          if (ec && fecho && frase(`${quandoFoi(ec.dias).replace(/^./, (x) => x.toUpperCase())}, ${ec.oque}. ${fecho}`, { tipo: "interior", quem: "G", funcao: "interiorizar", fonte: `preparação: eco (${ec.tipo}, ${ec.estado})` })) {
+            ecos.shift();
+            ctx.ecoCap = c + 1;
+          }
         }
         if (PAR && EXP.reflexaoParalelos && ["interior", "pausa", "viagem"].includes(tipo)) {
           const rp = PAR.reflexao(c + 1);
@@ -28866,11 +28964,24 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
             focoMoveu: !!focoId && AC.movidos.includes("arco:" + focoId)
           } });
         }
-        for (const g of E2.O.lista) if (g.tipo === "promessa" && !NI.preps.has("prom:" + g.id)) NI.preparar({ tipo: "promessa", chave: "prom:" + g.id, origem: `promessa a ${g.paraNome || g.para}`, descricao: g.descricao, relevancia: 0.7, janela: [g.criadoEm, (g.prazo ?? g.criadoEm + 4) + 1], resolucoes: ["cumprida", "quebrada"], demanda: "conversa", outro: g.para, recuperacao: fabricar(FAB, "recPromessa", g) });
+        for (const g of E2.O.lista) if (g.tipo === "promessa" && !NI.preps.has("prom:" + g.id)) plantarPrep(NI.preparar({ tipo: "promessa", chave: "prom:" + g.id, origem: `promessa a ${g.paraNome || g.para}`, descricao: g.descricao, relevancia: 0.7, janela: [g.criadoEm, (g.prazo ?? g.criadoEm + 4) + 1], resolucoes: ["cumprida", "quebrada"], demanda: "conversa", outro: g.para, recuperacao: fabricar(FAB, "recPromessa", g) }), `${P4.G.nome} tinha prometido ${g.descricao}`, g.criadoEm);
         for (const f of frases) NI.lerFrase(f, c + 1);
         NI.leitor.expectativas = new Set([...NI.preps.values()].filter((x) => x.estado === "aberta").map((x) => x.chave));
         NI.revisarPreparacoes(c + 1);
         GC.atualizar();
+        if (PMEM) for (const p of NI.preps.values()) {
+          if (!p.memoria || p.memoria.fim != null || p.estado === "aberta") continue;
+          const m = PMEM.pagar(p, c + 1);
+          p.memoria.fim = c + 1;
+          if (m) {
+            p.memoria.via = m.via;
+            p.memoria.idade = m.idade;
+            if (p.relevancia >= 0.5 && ["paga", "revelada", "cumprida", "quebrada"].includes(p.estado)) {
+              ecos.push({ cap: c + 1, tipo: p.tipo, estado: p.estado, oque: m.ep.oque, dias: m.ep.dia != null ? diaAgora() - m.ep.dia : null, extra: p.descricao });
+              if (ecos.length > 8) ecos.shift();
+            }
+          }
+        }
       }
       marcar("fecho");
       if (opcoes.auditarFontes) auditarFontes(c + 1);
@@ -29050,7 +29161,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       Object.assign(x, FRIO.ler("cap", x.numero));
       delete x.frioCap;
     }
-    const saida = { universo: U.nome, universoId: U.id, versaoPacote: U.versao, multiverso, canone, aprendizado, criatividade, observabilidade, nucleo, memoria, agentes, narrativa, arcosNarrativos: ARC.exportar(), temas: THM ? THM.exportar() : null, paralelos: PAR ? PAR.exportar() : null, dimensoes: DIM.exportar(), leitorInformacional: LI.exportar(), perguntasNarrativas: PN.exportar(), linguagem, critica, rede, metas, capitulos, registro, estado: estado2, objetivos, afeto, mundo: mundo2, narrador, arco, continuidade, personagens: aliases, palavras: capitulos.reduce((s, c) => s + c.palavras, 0) };
+    const saida = { universo: U.nome, universoId: U.id, versaoPacote: U.versao, multiverso, canone, aprendizado, criatividade, observabilidade, nucleo, memoria, agentes, narrativa, arcosNarrativos: ARC.exportar(), temas: THM ? THM.exportar() : null, preparacoesNaMemoria: PMEM ? PMEM.exportar() : null, paralelos: PAR ? PAR.exportar() : null, dimensoes: DIM.exportar(), leitorInformacional: LI.exportar(), perguntasNarrativas: PN.exportar(), linguagem, critica, rede, metas, capitulos, registro, estado: estado2, objetivos, afeto, mundo: mundo2, narrador, arco, continuidade, personagens: aliases, palavras: capitulos.reduce((s, c) => s + c.palavras, 0) };
     const VD = VOC2.ativo ? (x) => adaptarDados(x, VOC2.adaptar) : (x) => x;
     if (VOC2.ativo) {
       for (const k of Object.keys(saida)) if (k !== "capitulos") saida[k] = VD(saida[k]);

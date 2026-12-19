@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.85 · Preparações na memória persistente (especificação mestra v6, incremento 85)
+
+- O plantio de cada preparação (técnica, pista, personagem, promessa, mentira) vira um episódio pendente na memória do narrador, que vai para o frio quando sai da janela. O pagamento procura o plantio na memória pelo conteúdo e acha mesmo mil capítulos depois (`obra.preparacoesNaMemoria`). O texto padrão não muda. O eco narrado do pagamento fica no experimento `ecoPreparacoes`: no A/B, a nota emocional subiu, mas as globais caíram.
+
 ## v4.84 · Paralelismos e contrastes entre arcos (especificação mestra v6, incremento 84)
 
 - `obra.paralelos`: os arcos que rimam (eco: o mesmo dono e a mesma forma; espelho: donos diferentes) e os que contrastam (o mesmo começo, desfechos opostos), pela forma de cada arco (as fases por que passou e o desfecho). A detecção não muda o texto. A reflexão do protagonista sobre o paralelo fica no experimento `reflexaoParalelos`: no A/B, não melhorou nenhuma nota.

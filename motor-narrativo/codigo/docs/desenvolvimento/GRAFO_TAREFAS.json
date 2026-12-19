@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-19T04:01:11.733Z",
+ "gerado": "2026-12-19T05:20:47.017Z",
  "estados": [
   "pendente",
   "pronta",
@@ -14301,8 +14301,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/narratologia/preparacao.test.js › preparações persistentes consultadas na memória",
+     "data": "2026-12-19"
+    }
+   ],
    "id": "P07-F-01",
    "fase": "P07",
    "titulo": "preparações persistentes consultadas na memória",

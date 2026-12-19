@@ -1,11 +1,11 @@
 {
- "gerado": "2026-12-19T04:00:52.947Z",
+ "gerado": "2026-12-19T05:20:22.585Z",
  "totais": {
-  "modulos": 112,
-  "linhas": 23952,
-  "kb": 2101,
-  "obraKB": 272.3,
-  "naGeracao": 64,
+  "modulos": 113,
+  "linhas": 24027,
+  "kb": 2108,
+  "obraKB": 275.6,
+  "naGeracao": 65,
   "foraDaGeracao": [
    "analiseobra.js",
    "armazenamento.js",
@@ -973,8 +973,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 812,
-   "kb": 47,
+   "linhas": 813,
+   "kb": 47.1,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1097,7 +1097,8 @@
     "leitor-informacional.js",
     "perguntas-narrativas.js",
     "temas.js",
-    "paralelos.js"
+    "paralelos.js",
+    "preparacoes-memoria.js"
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
@@ -1298,8 +1299,8 @@
    "exposto": true
   },
   "memoria.js": {
-   "linhas": 489,
-   "kb": 46.3,
+   "linhas": 493,
+   "kb": 47,
    "exportacoes": 10,
    "imports": [
     "serializacao.js"
@@ -1471,8 +1472,8 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 1938,
-   "kb": 272.3,
+   "linhas": 1956,
+   "kb": 275.6,
    "exportacoes": 6,
    "imports": [
     "escritor.js",
@@ -1530,6 +1531,7 @@
     "perguntas-narrativas.js",
     "temas.js",
     "paralelos.js",
+    "preparacoes-memoria.js",
     "catalogos/index.js"
    ],
    "importadoPor": [
@@ -1691,6 +1693,22 @@
    ],
    "responsabilidade": "Fase 7 · pontuação multidimensional (seção 50), restrições obrigatórias (49) e calibração das métricas.",
    "mencoesTeste": 3,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "preparacoes-memoria.js": {
+   "linhas": 52,
+   "kb": 3.1,
+   "exportacoes": 3,
+   "imports": [
+    "serializacao.js"
+   ],
+   "importadoPor": [
+    "index.js",
+    "obra.js"
+   ],
+   "responsabilidade": "Preparações na memória persistente (seção 70 · P07-F-01).",
+   "mencoesTeste": 0,
    "naGeracao": true,
    "exposto": true
   },
@@ -2021,6 +2039,7 @@
     "obstaculos.js",
     "paralelos.js",
     "perguntas-narrativas.js",
+    "preparacoes-memoria.js",
     "prosa.js",
     "rede.js",
     "saga.js",

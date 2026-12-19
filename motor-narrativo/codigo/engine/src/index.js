@@ -809,3 +809,4 @@ export { criarLeitorInformacional, prever as preverLeitor, entropia, surpresaDe,
 export { criarPerguntasNarrativas, CAMPOS_PERGUNTA, LIMITE_ESTAGNACAO } from './perguntas-narrativas.js'; // v4.81 · P07-E-01
 export { criarTemas, temasDoPerfil, TEMAS } from './temas.js'; // v4.83 · P07-G-01
 export { criarParalelos, detectarParalelos, formaDoArco, semelhancaForma, juntarTitulos } from './paralelos.js'; // v4.84 · P07-G-02
+export { criarMemoriaDePreparacoes, quandoFoi, DONO_PREPARACOES } from './preparacoes-memoria.js'; // v4.85 · P07-F-01

@@ -332,6 +332,10 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
 
   return exporEstado({
     gravar, recuperar, lembrancaPara, consolidar, buscarResumos, conhecimento, camadas, acessibilidade, arquivado,
+    /** v4.85 · P07-F-01: a pendência foi resolvida (a preparação foi paga): sai do canal obrigatório e volta a envelhecer. */
+    resolverPendente(dono, idx) { const e = eps[idx]; if (!e || e.dono !== dono || !e.pendente) return false; e.pendente = false; const l = pendentesDe.get(dono); if (l) { const k = l.indexOf(idx); if (k >= 0) l.splice(k, 1); } return true; },
+    /** v4.85 · P07-F-01: o episódio inteiro pelo índice, lido do frio se for preciso (consulta direta, sem ranking). */
+    episodio(idx) { const e = eps[idx]; if (!e) return null; if (e.seg) hidratar(e.dono); const x = eps[idx]; return x.arq || x.frio ? completo(x) : { ...x }; },
     /** v4.21 · P04-A-04: domínio de um operador pela prática, em [0, 1): n/(n+4), que cai devagar sem prática (metade em 120 capítulos). */
     dominio(persId, opId, cap = trabalho.cap) { absorver(); const x = AGG.get(nucleo?.pers(persId) ?? persId)?.op?.[opId]; if (!x) return 0; return +((x.n / (x.n + 4)) / (1 + Math.max(0, cap - x.ultimo) / 120)).toFixed(4); },
     esquecer(dono, idx) { if ((porDono.get(dono) || []).includes(idx)) esquecidos.add(idx); },
