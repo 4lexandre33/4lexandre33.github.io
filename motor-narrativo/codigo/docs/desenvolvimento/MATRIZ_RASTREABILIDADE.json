@@ -1227,9 +1227,25 @@
    "P05-F"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/relacoes.test.js › dimensões relacionais completas (afeto a reputação)",
+    "data": "2026-12-19"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/relacoes.test.js › percepção da relação diferente da realidade",
+    "data": "2026-12-19"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/relacoes.test.js › eventos transformadores e evolução gradual",
+    "data": "2026-12-19"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-052",

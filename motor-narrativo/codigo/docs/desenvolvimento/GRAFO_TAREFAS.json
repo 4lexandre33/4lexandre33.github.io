@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-19T17:20:29.099Z",
+ "gerado": "2026-12-19T19:06:23.483Z",
  "estados": [
   "pendente",
   "pronta",
@@ -2121,8 +2121,24 @@
    "estimativaComplexidade": 8
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/relacoes.test.js › dimensões relacionais completas (afeto a reputação)",
+     "data": "2026-12-19"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/relacoes.test.js › percepção da relação diferente da realidade",
+     "data": "2026-12-19"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/relacoes.test.js › eventos transformadores e evolução gradual",
+     "data": "2026-12-19"
+    }
+   ],
    "id": "P05-F",
    "fase": "P05",
    "titulo": "Relacionamentos com causa rastreável",
@@ -12793,8 +12809,14 @@
    "estimativaComplexidade": 2
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/relacoes.test.js › eventos transformadores e evolução gradual",
+     "data": "2026-12-19"
+    }
+   ],
    "id": "P05-F-03",
    "fase": "P05",
    "titulo": "eventos transformadores e evolução gradual",

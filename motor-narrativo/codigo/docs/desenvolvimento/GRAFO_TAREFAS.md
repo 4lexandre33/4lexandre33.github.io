@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 4.88.0
+- **Versão do motor:** 4.89.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-19T17:20:29.099Z
+- **Grafo gerado em:** 2026-12-19T19:06:23.483Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 250 de 417
-- **Requisitos:** 206, satisfeitos 133 (64,6%)
-- **Por estado:** concluida 250 · pendente 166 · implementada 1
+- **Concluídas:** 252 de 417
+- **Requisitos:** 206, satisfeitos 134 (65%)
+- **Por estado:** concluida 252 · pendente 164 · implementada 1
 
 ## Como usar (Claude Code)
 
@@ -31,7 +31,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [x] | [P02](#fase-p02) | ESCALABILIDADE, ARMAZENAMENTO E PERSISTÊNCIA | 22 | 22 |
 | [x] | [P03](#fase-p03) | INVERSÃO SEMÂNTICA COMPLETA | 36 | 36 |
 | [x] | [P04](#fase-p04) | MEMÓRIA E CONHECIMENTO | 25 | 25 |
-| [ ] | [P05](#fase-p05) | AGENTES, PSICOLOGIA E SOCIEDADES | 37 | 35 |
+| [x] | [P05](#fase-p05) | AGENTES, PSICOLOGIA E SOCIEDADES | 37 | 37 |
 | [x] | [P06](#fase-p06) | PLANEJAMENTO NARRATIVO EMERGENTE | 20 | 20 |
 | [x] | [P07](#fase-p07) | NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS | 22 | 22 |
 | [ ] | [P08](#fase-p08) | NARRADOR, DISCURSO E DRAMATIZAÇÃO | 16 | 3 |
@@ -51,7 +51,6 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - [ ] `P12-A-01` (P0) situação = agentes + objetivos + recursos + restrições + conflito
 - [ ] `P18-A-01` (P0) catálogo de fontes motivacionais com definição operacional
 - [ ] `P18-A-02` (P0) critérios de avaliação separados das fontes
-- [ ] `P05-F-03` (P1) eventos transformadores e evolução gradual
 - [ ] `P08-B-01` (P1) relações retóricas decidem os conectivos
 - [ ] `P11-C-01` (P1) seleção lexicográfica: restrições antes de preferências
 - [ ] `P13-B-01` (P1) pastas generos/, premissas/, sistemas/ e estilos/
@@ -6117,7 +6116,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P05
 
-**AGENTES, PSICOLOGIA E SOCIEDADES** — 35 de 37 tarefas concluídas.
+**AGENTES, PSICOLOGIA E SOCIEDADES** — 37 de 37 tarefas concluídas.
 
 ### [x] P05-A · BDI universal incluindo o protagonista
 
@@ -6781,9 +6780,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Notas (correções, alterações, reaberturas, auditoria):**
   - v4.41: malEntendidos(A, B, fatos): A acha que B não sabe, mas B sabe (ou o contrário), com o evento em que B soube e uma frase narrável. mentiraDescoberta: Ana mente achando que Bia não sabe; Bia sabia — a relação cai, com a mentira como causa. A geração ainda usa a teoria da mente dos agentes (AG.ToM); ligar esta muda o texto e precisa de A/B.
 
-### [ ] P05-F · Relacionamentos com causa rastreável
+### [x] P05-F · Relacionamentos com causa rastreável
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P05-F`
 - **Tipo:** macrotarefa
 - **Fase:** P05 — AGENTES, PSICOLOGIA E SOCIEDADES
@@ -6794,23 +6793,26 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 7
 - **Seções da especificação mestra:** 51
 - **Descrição:** Relacionamentos com causa rastreável — requisitos: RELACIONAMENTOS PROFUNDOS
-- **Dependências:** `P05-D` (concluída), `P05-E` (concluída), `P05-F-01` (concluída), `P05-F-02` (concluída), `P05-F-03` (pendente)
+- **Dependências:** `P05-D` (concluída), `P05-E` (concluída), `P05-F-01` (concluída), `P05-F-02` (concluída), `P05-F-03` (concluída)
 - **Subtarefas:** `P05-F-01`, `P05-F-02`, `P05-F-03`
 - **Requisitos:** `REQ-SEC-051`
 - **Arquivos afetados:** `engine/src/agentes.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] todas as subtarefas concluídas com evidência
-  - [ ] requisitos da tarefa satisfeitos
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/relacoes.test.js › dimensões relacionais completas (afeto a reputação)`
-  - [ ] `tests/integracao/relacoes.test.js › percepção da relação diferente da realidade`
-  - [ ] `tests/integracao/relacoes.test.js › eventos transformadores e evolução gradual`
+  - [x] `tests/integracao/relacoes.test.js › dimensões relacionais completas (afeto a reputação)`
+  - [x] `tests/integracao/relacoes.test.js › percepção da relação diferente da realidade`
+  - [x] `tests/integracao/relacoes.test.js › eventos transformadores e evolução gradual`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/relacoes.test.js › dimensões relacionais completas (afeto a reputação)` (2026-12-19)
+  - [x] teste: `tests/integracao/relacoes.test.js › percepção da relação diferente da realidade` (2026-12-19)
+  - [x] teste: `tests/integracao/relacoes.test.js › eventos transformadores e evolução gradual` (2026-12-19)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [x] P05-F-01 · dimensões relacionais completas (afeto a reputação)
@@ -6873,9 +6875,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - [x] teste: `tests/integracao/relacoes.test.js › percepção da relação diferente da realidade` (2026-12-19)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P05-F-03 · eventos transformadores e evolução gradual
+#### [x] P05-F-03 · eventos transformadores e evolução gradual
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P05-F-03`
 - **Tipo:** subtarefa
 - **Fase:** P05 — AGENTES, PSICOLOGIA E SOCIEDADES
@@ -6891,15 +6893,16 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/agentes.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] traição muda confiança de uma vez
-  - [ ] convivência muda devagar
+  - [x] traição muda confiança de uma vez
+  - [x] convivência muda devagar
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/relacoes.test.js › eventos transformadores e evolução gradual`
+  - [x] `tests/integracao/relacoes.test.js › eventos transformadores e evolução gradual`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/relacoes.test.js › eventos transformadores e evolução gradual` (2026-12-19)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 ### [x] P05-G · Agentes coletivos
@@ -13288,7 +13291,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 11
 - **Seções da especificação mestra:** 148
 - **Descrição:** Acordos, reciprocidade e negociação — requisitos: ACORDOS, RECIPROCIDADE E NEGOCIAÇÃO
-- **Dependências:** `P18-D` (pendente), `P05-F` (pendente), `P18-E-01` (pendente), `P18-E-02` (pendente), `P18-E-03` (pendente), `P18-E-04` (pendente)
+- **Dependências:** `P18-D` (pendente), `P05-F` (concluída), `P18-E-01` (pendente), `P18-E-02` (pendente), `P18-E-03` (pendente), `P18-E-04` (pendente)
 - **Subtarefas:** `P18-E-01`, `P18-E-02`, `P18-E-03`, `P18-E-04`
 - **Requisitos:** `REQ-SEC-148`
 - **Arquivos afetados:** `engine/src/nucleo.js`, `engine/src/agentes.js`
@@ -13320,7 +13323,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Acordos, reciprocidade e negociação: acordo como entidade do núcleo.
-- **Dependências:** `P18-D` (pendente), `P05-F` (pendente)
+- **Dependências:** `P18-D` (pendente), `P05-F` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-148`
 - **Arquivos afetados:** `engine/src/nucleo.js`, `engine/src/agentes.js`
@@ -13349,7 +13352,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Acordos, reciprocidade e negociação: avaliação do acordo por valor esperado e reavaliação.
-- **Dependências:** `P18-D` (pendente), `P05-F` (pendente), `P18-E-01` (pendente)
+- **Dependências:** `P18-D` (pendente), `P05-F` (concluída), `P18-E-01` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-148`
 - **Arquivos afetados:** `engine/src/nucleo.js`, `engine/src/agentes.js`
@@ -13378,7 +13381,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Acordos, reciprocidade e negociação: negociação com propostas e concessões.
-- **Dependências:** `P18-D` (pendente), `P05-F` (pendente), `P18-E-02` (pendente)
+- **Dependências:** `P18-D` (pendente), `P05-F` (concluída), `P18-E-02` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-148`
 - **Arquivos afetados:** `engine/src/nucleo.js`, `engine/src/agentes.js`
@@ -13407,7 +13410,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 2
 - **Descrição:** Acordos, reciprocidade e negociação: quebra e traição com consequência.
-- **Dependências:** `P18-D` (pendente), `P05-F` (pendente), `P18-E-03` (pendente)
+- **Dependências:** `P18-D` (pendente), `P05-F` (concluída), `P18-E-03` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-148`
 - **Arquivos afetados:** `engine/src/nucleo.js`, `engine/src/agentes.js`
@@ -14386,8 +14389,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `P05-D` ✓
 - [x] **REQ-SEC-050** (seção 50) TEORIA DA MENTE — obrigatório
   - tarefas: `P05-E` ✓
-- [ ] **REQ-SEC-051** (seção 51) RELACIONAMENTOS PROFUNDOS — obrigatório
-  - tarefas: `P05-F` (pendente)
+- [x] **REQ-SEC-051** (seção 51) RELACIONAMENTOS PROFUNDOS — obrigatório
+  - tarefas: `P05-F` ✓
 - [x] **REQ-SEC-052** (seção 52) AGENTES COLETIVOS — obrigatório
   - tarefas: `P05-G` ✓
 - [x] **REQ-SEC-053** (seção 53) SIMULAÇÃO FORA DE CENA — obrigatório
@@ -16769,8 +16772,12 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 
 ### 2026-12-19
 
+- [x] `P05-F` — teste: `tests/integracao/relacoes.test.js › dimensões relacionais completas (afeto a reputação)`
+- [x] `P05-F` — teste: `tests/integracao/relacoes.test.js › percepção da relação diferente da realidade`
+- [x] `P05-F` — teste: `tests/integracao/relacoes.test.js › eventos transformadores e evolução gradual`
 - [x] `P05-F-01` — teste: `tests/integracao/relacoes.test.js › dimensões relacionais completas (afeto a reputação)`
 - [x] `P05-F-02` — teste: `tests/integracao/relacoes.test.js › percepção da relação diferente da realidade`
+- [x] `P05-F-03` — teste: `tests/integracao/relacoes.test.js › eventos transformadores e evolução gradual`
 - [x] `P07-E` — teste: `tests/narratologia/misterios.test.js › perguntas narrativas com todos os campos da seção 67`
 - [x] `P07-E` — teste: `tests/narratologia/misterios.test.js › mistério com verdade oculta, pistas e falsas pistas justificáveis`
 - [x] `P07-E-01` — teste: `tests/narratologia/misterios.test.js › perguntas narrativas com todos os campos da seção 67`

@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-19 · v4.89.0 · Especificação mestra v6, incremento 89 (confiança se constrói devagar e se perde de uma vez)
+
+Agora as relações mudam como na vida. Conversas e gestos mudam pouco por vez, e quem passa tempo junto vai se aproximando aos poucos. Uma traição (uma mentira descoberta, um golpe de quem se confiava) muda tudo de uma vez e deixa marca: por um tempo, as tentativas de reconquistar a confiança rendem só um terço do normal. O livro sai igual por enquanto. Essa é a base para as próximas etapas mostrarem relações que amadurecem e se rompem.
+
 ## 2026-12-19 · v4.88.0 · Especificação mestra v6, incremento 88 (o que cada um acha que o outro sente)
 
 Na vida, e nos bons livros, ninguém sabe ao certo o que o outro sente. Agora cada personagem tem dois retratos de cada relação: o que o outro sente de verdade e o que ele acha que o outro sente. O segundo só muda pelo que dá para perceber: uma conversa, um gesto, uma raiva que escapa. Uma mentira pode enganar ("ele acha que o conselheiro confia nele"), e a descoberta da mentira desfaz o engano. Nos livros de teste, os vilões subestimam o quanto o herói os detesta. O livro sai igual; isso fica pronto para as próximas etapas usarem.

@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.89 · Eventos transformadores e evolução gradual (especificação mestra v6, incremento 89)
+
+- As relações mudam devagar: no máximo 1,5 por dimensão por capítulo pelo caminho comum, e quem divide cenas se aproxima aos poucos (convivência). A traição (mentira desmascarada, ferimento vindo de quem se confiava) muda de uma vez e deixa cicatriz: por 8 capítulos, a confiança volta só a 30%. Em `agentes.evolucao`. O texto gerado não muda.
+
 ## v4.88 · Percepção da relação diferente da realidade (especificação mestra v6, incremento 88)
 
 - Cada personagem tem uma estimativa do que o outro sente por ele, separada do que o outro sente de fato. Ela só se move pelo que dá para ver (o que foi dito ou feito diante dele aparece, raiva e gratidão escapam em parte, o que é pensado sozinho não aparece), pela mentira, que engana, e pela revelação, que corrige. Em `agentes.percepcao`: as maiores divergências, os enganos e as correções. O texto gerado não muda.

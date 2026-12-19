@@ -8,7 +8,7 @@ const P0 = () => ({ G: { id: 'G', nome: 'Gojo', tracos: [] }, S: { id: 'S', nome
 describe('relacionamentos com causa rastreável', () => {
   it('dimensões relacionais completas (afeto a reputação)', { timeout: 600000 }, () => {
     expect(M.DIMENSOES).toEqual(['afeto', 'confianca', 'respeito', 'medo', 'rivalidade', 'admiracao', 'gratidao', 'ressentimento', 'dependencia', 'obrigacao', 'intimidade', 'atracao', 'inveja', 'interesse', 'divida', 'autoridade', 'lealdade', 'hostilidade', 'reputacao']);
-    const AG = M.criarAgentes({ P: P0(), semente: 't' });
+    const AG = M.criarAgentes({ P: P0(), semente: 't', evolucaoRelacional: false }); // a evolução gradual (P05-F-03) tem teste próprio
     // direcional: o que Shoko sente por Gojo não é o que Gojo sente por Shoko
     AG.mudarRelacao('S', 'G', 'afeto', 3, 'cuidou do ombro dela', 1); AG.mudarRelacao('G', 'S', 'medo', 1, 'viu o que ela faz com um bisturi', 1);
     expect(AG.R.S.G.afeto).toBeGreaterThan(0); expect(AG.R.G.S.afeto).toBe(0); expect(AG.R.G.S.medo).toBeGreaterThan(0);
@@ -47,7 +47,7 @@ describe('relacionamentos com causa rastreável', () => {
     }
   });
   it('percepção da relação diferente da realidade', { timeout: 600000 }, () => {
-    const AG = M.criarAgentes({ P: P0(), semente: 'p' });
+    const AG = M.criarAgentes({ P: P0(), semente: 'p', evolucaoRelacional: false });
     // o que é dito ou feito diante do outro chega à percepção dele (em parte); o que é só sentido, não
     AG.mudarRelacao('S', 'G', 'afeto', 2, 'conversa: consolar', 1); expect(AG.perc.G.S.afeto).toBeCloseTo(1.4, 2);
     AG.mudarRelacao('S', 'G', 'confianca', -4, 'raiva: o que ele escondeu', 2); expect(AG.perc.G.S.confianca).toBeCloseTo(-1.2, 2); // raiva escapa um pouco (0,3)
@@ -71,5 +71,39 @@ describe('relacionamentos com causa rastreável', () => {
     expect(pc.enganos).toBeGreaterThan(0); expect(pc.correcoes).toBeGreaterThan(0);
     expect(pc.divergencias.some((d) => d.dim === 'hostilidade' && d.sobre === 'Gojo' && d.diferenca < -3)).toBe(true);
     for (const h of pc.ultimas) expect(h.causa).toBeTruthy();
+  });
+  it('eventos transformadores e evolução gradual', { timeout: 600000 }, () => {
+    const AG = M.criarAgentes({ P: P0(), semente: 'e' });
+    for (const a of Object.values(AG.A)) Object.assign(a.tracos, { prudencia: 0.5, empatia: 0.5, orgulho: 0.5, risco: 0.5, competitividade: 0.5 }); // modulação neutra (×1)
+    // gradual: no mesmo capítulo, um par e uma dimensão mudam no máximo 1,5 pelo caminho comum; o excesso é contido e contado
+    for (let k = 0; k < 4; k++) AG.mudarRelacao('G', 'X', 'confianca', 1, 'conversa: elogiar', 1);
+    expect(AG.R.G.X.confianca).toBe(1.5); expect(AG.exportar().evolucao.contidas).toBe(3); // a 2ª foi cortada pela metade; a 3ª e a 4ª, inteiras
+    for (let k = 0; k < 4; k++) AG.mudarRelacao('G', 'X', 'confianca', 1, 'conversa: elogiar', 2);
+    expect(AG.R.G.X.confianca).toBe(3); // no capítulo seguinte, mais 1,5
+    // traição: muda de uma vez, sem limite, e fica marcada como transformadora
+    const d = AG.mudarRelacao('G', 'X', 'confianca', -7, 'traição: Xis mentiu', 3, null, { transformador: true });
+    expect(d).toBe(-7); expect(AG.R.G.X.confianca).toBe(-4); expect(AG.historicoRel.at(-1)).toMatchObject({ causa: 'traição: Xis mentiu', transformador: true, delta: -7 });
+    // a cicatriz: por 8 capítulos, a confiança volta a 30%; depois, no ritmo normal
+    AG.mudarRelacao('G', 'X', 'confianca', 1, 'conversa: desculpar-se', 5); expect(AG.R.G.X.confianca).toBe(-3.7);
+    AG.mudarRelacao('G', 'X', 'confianca', -1, 'conversa: acusar', 6); expect(AG.R.G.X.confianca).toBe(-4.7); // na mesma direção da ferida, normal
+    AG.mudarRelacao('G', 'X', 'confianca', 1, 'conversa: desculpar-se', 12); expect(AG.R.G.X.confianca).toBe(-3.7);
+    expect(AG.exportar().evolucao).toMatchObject({ transformadores: 1, cicatrizadas: 1 });
+    // o ponto de partida (papel inicial) não é evolução: entra inteiro
+    AG.mudarRelacao('S', 'G', 'lealdade', 8, 'papel inicial', 0); expect(AG.R.S.G.lealdade).toBe(8);
+    // convivência: quem dividiu cena no capítulo anterior se aproxima devagar (afeto 0,15 e intimidade 0,1, menos perto do máximo)
+    AG.presenca.set('6:1', new Set(['G', 'M'])); AG.conviver(7);
+    expect(AG.R.G.M.afeto).toBe(0.15); expect(AG.R.M.G.intimidade).toBe(0.1); expect(AG.historicoRel.at(-1).causa).toBe('convivência');
+    AG.mudarRelacao('G', 'S', 'hostilidade', 4, 'papel inicial', 0); AG.presenca.set('7:1', new Set(['G', 'S'])); AG.conviver(8);
+    expect(AG.R.G.S.afeto).toBe(0); // hostilidade entre os dois: a convivência não aproxima
+    let n = 0; for (let c = 8; c < 40; c++) { AG.presenca.set(`${c}:1`, new Set(['G', 'M'])); AG.conviver(c + 1); n++; }
+    expect(AG.R.G.M.afeto).toBeGreaterThan(3); expect(AG.R.G.M.afeto).toBeLessThan(4.5); // 33 capítulos juntos: devagar, e cada vez mais devagar
+
+    // na obra: a mentira descoberta é traição (de uma vez); o resto muda aos poucos, e a convivência soma
+    const o = M.escreverObra({ capitulos: 24, semente: 'r6', universo: 'jujutsu', palavras: 1500 }); const e = o.agentes.evolucao;
+    expect(e.transformadores).toBeGreaterThan(0); expect(e.ultimosTransformadores.some((x) => /^traição: .* mentiu$/.test(x.causa) && x.dim === 'confianca' && x.pedido <= -3)).toBe(true); // −4 ou mais, modulado pela prudência
+    expect(e.contidas).toBeGreaterThan(0); expect(e.conviveu).toBeGreaterThan(20);
+    // sem a evolução (experimento), nada disso acontece
+    const s0 = M.escreverObra({ capitulos: 8, semente: 'r6', universo: 'jujutsu', palavras: 1200, experimento: { semEvolucaoRelacional: true } }).agentes.evolucao;
+    expect(s0).toMatchObject({ contidas: 0, transformadores: 0, conviveu: 0 });
   });
 });

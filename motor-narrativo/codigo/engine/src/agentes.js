@@ -167,7 +167,7 @@ const FORA_DE_CENA = {
   conviver: (n) => `${n} vinha de um almoço com gente do colégio, de humor melhor que o de costume.`,
 };
 
-export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, simulados = null, fatorPlanejamento = 1, limiteCacheGOAP = 512 } = {}) {
+export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, simulados = null, fatorPlanejamento = 1, limiteCacheGOAP = 512, evolucaoRelacional = true } = {}) {
   const rnd = rndDe(semente + '|agentes');
   const FABRICAS = { // v4.3 · funções guardadas no estado, recriadas pelo nome na retomada
     agConfirmarInterferencia: (x, cap) => () => { // o protagonista percebeu: agora ele sabe, e a relação muda
@@ -185,6 +185,10 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, 
   const fama = {}; const REP = { semCausa: 0, boatos: 0, atos: 0 };
   // v4.88 · P05-F-02: o que A acha que B sente por ele — perc[A][B][dim] estima R[B][A][dim]; a percepção só se move pelo que A
   // vê (o que B diz ou faz diante dele) e pelo que mentiras e revelações lhe contam. Fica registrada ao lado da relação real
+  // v4.89 · P05-F-03: evolução gradual (por capítulo, cada par e dimensão muda no máximo LIMITE_GRADUAL pelo caminho comum; a
+  // convivência soma devagar) e eventos transformadores (traição: de uma vez, sem limite, e deixam cicatriz — o que vai na
+  // direção contrária volta a 30% por 8 capítulos)
+  const LIMITE_GRADUAL = 1.5; const gradual = new Map(); const cicatriz = {}; const EVO = { contidas: 0, transformadores: 0, conviveu: 0, cicatrizadas: 0 }; const transformadosLog = [];
   const perc = {}; const historicoPerc = []; const PERC = { mudancas: 0, enganos: 0, correcoes: 0, ocultas: {} };
   const tom = {}; // teoria da mente: tom[A] = { sabe: {B: Set(fato)}, naoSabe: {B: Set}, suspeita: [{de, engana}] }
   const agenda = []; // ações longas e consequências adiadas
@@ -211,7 +215,7 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, 
 
   const rel = (a, b) => ((R[a] ||= {})[b] ||= Object.fromEntries(DIMENSOES.map((d) => [d, 0])));
   /** Muda uma dimensão de relação com causa rastreável; a personalidade de quem sente modula o tamanho. */
-  function mudarRelacao(a, b, dim, d, causa, cap, evento = null) {
+  function mudarRelacao(a, b, dim, d, causa, cap, evento = null, { transformador = false } = {}) {
     if (!P[a] || !P[b] || a === b || !d) return 0;
     const t = A[a]?.tracos; let m = 1;
     if (t) {
@@ -222,9 +226,16 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, 
       else if (dim === 'inveja') m = 0.4 + 1.2 * t.competitividade;
     }
     if (!causa) { REP.semCausa++; causa = 'sem causa registrada'; } // v4.87 · P05-F-01: toda mudança tem causa; a que chega sem é contada
-    const r = rel(a, b); const antes = r[dim]; r[dim] = +Math.max(-10, Math.min(10, r[dim] + +(d * m).toFixed(2))).toFixed(2); const dd = +(r[dim] - antes).toFixed(2);
+    let x = +(d * m).toFixed(2);
+    if (evolucaoRelacional && cap != null && causa !== 'papel inicial') { // o ponto de partida não é evolução
+      const ci = cicatriz[a]?.[b]?.[dim]; if (ci && cap <= ci.ate && Math.sign(x) !== ci.sinal && !transformador) { x = +(x * 0.3).toFixed(2); EVO.cicatrizadas++; } // a ferida reabre o caminho devagar
+      if (transformador) { EVO.transformadores++; transformadosLog.push({ cap, de: nomeDe(a), para: nomeDe(b), dim, pedido: x, causa }); if (transformadosLog.length > 20) transformadosLog.shift(); ((cicatriz[a] ||= {})[b] ||= {})[dim] = { ate: cap + 8, sinal: Math.sign(x), causa }; }
+      else { const k = `${a}|${b}|${dim}|${cap}`; const ja = gradual.get(k) || 0; const cabe = Math.sign(x) * Math.max(0, LIMITE_GRADUAL - Math.abs(ja)); const usa = Math.abs(x) > Math.abs(cabe) ? cabe : x; if (usa !== x) EVO.contidas++; x = +usa.toFixed(2); if (x) gradual.set(k, +(ja + x).toFixed(2)); if (gradual.size > 400) for (const kk of gradual.keys()) { if (+kk.slice(kk.lastIndexOf('|') + 1) < cap) gradual.delete(kk); else break; } }
+      if (!x) return 0;
+    }
+    const r = rel(a, b); const antes = r[dim]; r[dim] = +Math.max(-10, Math.min(10, r[dim] + x)).toFixed(2); const dd = +(r[dim] - antes).toFixed(2);
     if (!dd) return 0; // no limite, nada mudou: nada a registrar
-    historicoRel.push({ cap, de: nomeDe(a), para: nomeDe(b), dim, delta: dd, causa, evento });
+    historicoRel.push({ cap, de: nomeDe(a), para: nomeDe(b), dim, delta: dd, causa, evento, ...(transformador ? { transformador: true } : {}) });
     const v = visibilidade(causa, dim); if (v) mudarPercepcao(b, a, dim, +(dd * v).toFixed(2), 'percebeu: ' + causa, cap); else if (DIM_PERC.includes(dim)) { const pf = (causa.split(':')[0] || '').slice(0, 30); PERC.ocultas[pf] = +((PERC.ocultas[pf] || 0) + Math.abs(dd)).toFixed(2); } // v4.88: o que se viu; o resto fica oculto (contado por causa)
     return dd;
   }
@@ -236,6 +247,17 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, 
     if (!P[alvo] || !delta) return;
     const f = (fama[alvo] ||= { soma: 0, atos: 0, ultimos: [] }); f.soma = +(f.soma + delta).toFixed(2); f.atos++; f.ultimos.push({ cap, delta, causa }); if (f.ultimos.length > 5) f.ultimos.shift(); REP.atos++;
     for (const w of new Set(testemunhas)) if (w !== alvo && A[w]) mudarRelacao(w, alvo, 'reputacao', delta, causa, cap, evento);
+  }
+  /**
+   * v4.89 · P05-F-03: convivência — quem dividiu cenas no capítulo anterior, sem hostilidade entre si, se aproxima devagar
+   * (afeto e intimidade, com retorno decrescente perto do máximo). Cada par, uma vez por capítulo.
+   */
+  function conviver(cap) {
+    const pares = new Set();
+    for (const [k, s0] of presenca) { if (+k.slice(0, k.indexOf(':')) !== cap - 1) continue; const l = [...s0].filter((i) => A[i] && P[i].vivo !== false).sort(); for (let i = 0; i < l.length; i++) for (let j = 0; j < l.length; j++) if (i !== j) pares.add(l[i] + '|' + l[j]); }
+    for (const pr of [...pares].sort()) { const [a, b] = pr.split('|'); const r = rel(a, b); if (r.hostilidade >= 3 || r.medo >= 5) continue;
+      const da = +(0.15 * (1 - Math.max(0, r.afeto) / 10)).toFixed(2), di = +(0.1 * (1 - Math.max(0, r.intimidade) / 10)).toFixed(2);
+      if (mudarRelacao(a, b, 'afeto', da, 'convivência', cap)) EVO.conviveu++; mudarRelacao(a, b, 'intimidade', di, 'convivência', cap); }
   }
   /** Boato: quem confia em alguém absorve parte da opinião dele sobre a fama de um terceiro (no máximo 6 por capítulo, a cada 2). */
   function fofocar(cap) {
@@ -352,6 +374,7 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, 
         mudarPercepcao(pa, ag, 'lealdade', 1, `${nomeDe(ag)} contou que ${ev.papeis.falso}`, ev.instante.cap);
       }
       if (ev.tipo === 'desmentir' && pa && ev.papeis.mentiroso) { const mt = idDe.get(ev.papeis.mentiroso) || ev.papeis.mentiroso; reputacao(mt, -1.5, `descobriu que ${nomeDe(mt)} mentia`, ev.instante.cap, [pa, ...(presenca.get(k) || [])], ev.id);
+        if (evolucaoRelacional && A[pa] && A[mt]) { const c0 = R[pa]?.[mt]?.confianca || 0; mudarRelacao(pa, mt, 'confianca', -Math.max(4, c0 + 2), `traição: ${nomeDe(mt)} mentiu`, ev.instante.cap, ev.id, { transformador: true }); } // v4.89 · P05-F-03: de uma vez
         if (A[pa] && A[mt]) { const pr = percDe(pa, mt); let corrigiu = false; for (const d of ['confianca', 'lealdade', 'afeto']) { const real = R[mt]?.[pa]?.[d] || 0; if (pr[d] - real > 0.5 && mudarPercepcao(pa, mt, d, +(real - pr[d]).toFixed(2), `descobriu que ${nomeDe(mt)} mentia`, ev.instante.cap)) corrigiu = true; } if (corrigiu) PERC.correcoes++; } }
       if (ev.tipo === 'desmentir' && pa) {
         const c = A[pa].crencas.get(ev.papeis.falso); if (c) { c.valor = false; c.refutadaEm = ev.instante.cap; aprender(pa, 'crenca', `deixou de crer em "${ev.papeis.falso}"`, ev.instante.cap); }
@@ -369,7 +392,7 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, 
         { const vistos = (ev.testemunhas || []).map((w) => idDe.get(w)).filter(Boolean); const res = ev.papeis.resultado; if (vistos.length && ['sim', 'nao'].includes(res) && tag !== 'social') reputacao('G', res === 'sim' ? 0.3 : -0.2, `viu ${nomeDe('G')} ${res === 'sim' ? 'vencer' : 'falhar'}${tag === 'treino' ? ' no treino' : ''}`, ev.instante.cap, vistos, ev.id); }
         for (const w of ev.testemunhas || []) { const i = idDe.get(w); if (i && A[i] && ev.papeis.resultado === 'sim' && tr(i).competitividade > 0.6 && ['antagonista', 'figurante'].includes(A[i].papel)) mudarRelacao(i, 'G', 'inveja', 0.5, 'viu o protagonista vencer', ev.instante.cap, ev.id); }
       }
-      if (ev.tipo === 'ferir' && pa && A[pa]) { A[pa].necessidades.fisica = lim(A[pa].necessidades.fisica + 0.3, 0, 1); if (ag && A[ag]) mudarRelacao(pa, ag, 'medo', 1, 'foi ferido', ev.instante.cap, ev.id); }
+      if (ev.tipo === 'ferir' && pa && A[pa]) { A[pa].necessidades.fisica = lim(A[pa].necessidades.fisica + 0.3, 0, 1); if (ag && A[ag]) { mudarRelacao(pa, ag, 'medo', 1, 'foi ferido', ev.instante.cap, ev.id); const c0 = R[pa]?.[ag]?.confianca || 0; if (evolucaoRelacional && c0 >= 3) mudarRelacao(pa, ag, 'confianca', -(c0 + 3), `traição: ${nomeDe(ag)} o feriu`, ev.instante.cap, ev.id, { transformador: true }); } } // v4.89: ferido por quem confiava
     }
   }
 
@@ -495,7 +518,7 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, 
    * agregados (só necessidades) e, quando voltam a importar, recuperam os passos pendentes de uma vez (reativação).
    */
   function simular(cap, { relevantes = [] } = {}) {
-    perceber(cap); fofocar(cap);
+    perceber(cap); fofocar(cap); if (evolucaoRelacional) conviver(cap);
     nucleo?.definirInstante({ cap, cena: -1 }); // o que acontece fora de cena fica no começo do capítulo, antes da primeira cena
     for (const ag of Object.values(A)) {
       if (P[ag.id].vivo === false) { ag.lod = 'inativo'; continue; }
@@ -629,11 +652,11 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, 
       aprendizados: aprendizados.slice(-30), aprendizadosPorTipo: soma(AF0.aprendizadosPorTipo, porTipo(aprendizados, 'tipo')), mudancasDeRelacao: AF0.mudancas + historicoRel.length, mudancasSemCausa: REP.semCausa, // v4.87 · P05-F-01
       reputacoes: Object.fromEntries(ids.filter((b) => fama[b] || ids.some((a) => R[a]?.[b]?.reputacao)).map((b) => { const vs = ids.filter((a) => a !== b && R[a]?.[b]?.reputacao).map((a) => [nomeDe(a), R[a][b].reputacao]); const media = vs.length ? +(vs.reduce((x, [, v]) => x + v, 0) / (ids.length - 1)).toFixed(2) : 0; const real = fama[b]?.soma || 0;
         return [nomeDe(b), { real, percebidaMedia: media, divergencia: +(media - real).toFixed(2), atos: fama[b]?.atos || 0, ultimosAtos: [...(fama[b]?.ultimos || [])], porQuem: Object.fromEntries(vs.sort((x, y) => Math.abs(y[1]) - Math.abs(x[1])).slice(0, 6)) }]; })),
-      boatos: REP.boatos, atosPublicos: REP.atos,
+      boatos: REP.boatos, atosPublicos: REP.atos, evolucao: { ...EVO, limiteGradual: LIMITE_GRADUAL, ultimosTransformadores: transformadosLog.slice(-10) }, /* v4.89 · P05-F-03 */
       percepcao: { ocultasPorCausa: Object.fromEntries(Object.entries(PERC.ocultas).sort((a, b) => b[1] - a[1]).slice(0, 12)), mudancas: PERC.mudancas, enganos: PERC.enganos, correcoes: PERC.correcoes, divergencias: divergencias().slice(0, 15), totalDivergencias: divergencias().length, ultimas: historicoPerc.slice(-15) }, /* v4.88 · P05-F-02 */ ultimasRelacoes: historicoRel.slice(-15),
       contraProtagonista: { emFila: filaG.length, agendadas: agenda.length }, crencasFalsasDe2aOrdem: ToM.falsas().slice(0, 12), suspeitas: Object.entries(tom).flatMap(([a, m]) => m.suspeita.map((s) => ({ quem: nomeDe(a), suspeita: `${nomeDe(s.de)} engana ${nomeDe(s.engana)}`, cap: s.cap }))).slice(0, 12),
     };
   }
 
-  return exporEstado({ ultimaDecisaoArco: () => { const d = decisoesG[decisoesG.length - 1]; return d ? { cap: d.cap, escolha: d.escolha, urgente: d.urgente, mudou: d.mudou, opcoes: d.opcoes.map((x) => [...x]), plano: d.plano ? [...d.plano] : null, dilema: d.dilema } : null; }, compactar, FABRICAS, A, R, tom, ToM, simular, perceber, interferenciaPara, devolver, noticiaDe, tendenciaResposta, deEnredo, reputacao, fofocar, mudarPercepcao, divergencias, perc, historicoPerc, mudarRelacao, custoPara, probPara, planejar: (id, pred) => planejarGOAP(A[id].estado, pred, ACOES_AGENTE, custoPara(id), { cache: cacheGOAP, cacheChave: assinatura(id) }), exportar, decidirArco, deliberarCena, historicoRel, dilemas, aprendizados, acoes: acoesLog }, { A, R, historicoRel, AF0, tom, agenda, filaG, dilemas, aprendizados, acoesLog, cacheGOAP, presenca, idDe, decisoesG, NDG, BDI, fama, REP, perc, historicoPerc, PERC }, { lidos: [() => lidos, (x) => { lidos = x; }], rnd: escalarRng(rnd) });
+  return exporEstado({ ultimaDecisaoArco: () => { const d = decisoesG[decisoesG.length - 1]; return d ? { cap: d.cap, escolha: d.escolha, urgente: d.urgente, mudou: d.mudou, opcoes: d.opcoes.map((x) => [...x]), plano: d.plano ? [...d.plano] : null, dilema: d.dilema } : null; }, compactar, FABRICAS, A, R, tom, ToM, simular, perceber, interferenciaPara, devolver, noticiaDe, tendenciaResposta, deEnredo, reputacao, fofocar, conviver, cicatriz, presenca, mudarPercepcao, divergencias, perc, historicoPerc, mudarRelacao, custoPara, probPara, planejar: (id, pred) => planejarGOAP(A[id].estado, pred, ACOES_AGENTE, custoPara(id), { cache: cacheGOAP, cacheChave: assinatura(id) }), exportar, decidirArco, deliberarCena, historicoRel, dilemas, aprendizados, acoes: acoesLog }, { A, R, historicoRel, AF0, tom, agenda, filaG, dilemas, aprendizados, acoesLog, cacheGOAP, presenca, idDe, decisoesG, NDG, BDI, fama, REP, perc, historicoPerc, PERC, gradual, cicatriz, EVO, transformadosLog }, { lidos: [() => lidos, (x) => { lidos = x; }], rnd: escalarRng(rnd) });
 }

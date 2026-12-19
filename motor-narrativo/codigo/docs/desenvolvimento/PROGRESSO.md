@@ -2,6 +2,28 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 89 · 2026-12-19 · v4.89.0 · P05-F-03 (eventos transformadores e evolução gradual)
+
+- **Antes:** toda mudança de relação entrava inteira, do tamanho pedido, viesse de uma frase dita numa conversa ou de uma traição. Nada mudava devagar só porque dois personagens conviviam, e nada distinguia o evento que muda uma relação de uma vez dos que a mudam aos poucos.
+- **O que foi feito** (`engine/src/agentes.js`):
+  - **Evolução gradual:** pelo caminho comum, cada par e dimensão muda no máximo 1,5 por capítulo. O excesso é contido e contado (`evolucao.contidas`). O ponto de partida ("papel inicial") não conta como evolução e entra inteiro.
+  - **Convivência:** quem dividiu cena no capítulo anterior, sem hostilidade (< 3) nem medo forte (< 5) entre si, se aproxima devagar: +0,15 de afeto e +0,1 de intimidade por capítulo, cada vez menos perto do máximo, com a causa "convivência". Em 33 capítulos juntos, o afeto vai de 0 a pouco mais de 3.
+  - **Eventos transformadores** (`{ transformador: true }`): mudam de uma vez, sem limite, ficam marcados no histórico e deixam **cicatriz**. Por 8 capítulos, o que vai na direção contrária à ferida volta só a 30%.
+    - Traição por mentira: quando a mentira é desmascarada, a confiança de quem foi enganado cai pelo menos 4 (ou a confiança que tinha + 2).
+    - Traição por ferimento: quem é ferido por alguém em quem confiava (confiança ≥ 3) perde toda essa confiança e mais 3.
+  - **Exportação** (`agentes.evolucao`): contidas, transformadores, convivências, cicatrizes acionadas e os últimos eventos transformadores. Com `experimento.semEvolucaoRelacional`, volta o comportamento antigo.
+  - Em 3 obras de 24 capítulos: 25 a 34 mudanças contidas, 87 a 107 aproximações por convivência e, na obra em que Kiyoshi mente e é desmascarado, a traição "Kiyoshi mentiu" derruba de uma vez a confiança de Gojo nele.
+- **A/B** (v4.88 × v4.89, mesmas sementes): texto idêntico nas 48 obras de 24 capítulos e nas 48 de 8. A relação dos agentes ainda não decide o que é narrado nessas obras; ela muda o estado que a simulação e as próximas etapas leem. O hash do piloto continua `53f77265…`.
+- **Testes antigos ajustados:** os dois testes de unidade da P05-F-01 e da P05-F-02 usam mudanças grandes num mesmo capítulo para testar outras coisas (limites, percepção); eles passam a criar os agentes com `evolucaoRelacional: false`. As partes de obra continuam no padrão.
+- **Teste:** `tests/integracao/relacoes.test.js › eventos transformadores e evolução gradual`:
+  - limite por capítulo, com o excesso contado; traição de uma vez, marcada como transformadora;
+  - cicatriz a 30% por 8 capítulos e depois ritmo normal; o ponto de partida inteiro;
+  - convivência devagar e com retorno decrescente, e não entre hostis;
+  - na obra, traição pela mentira e convivência; no experimento, nada disso.
+- **Suíte:** 543 testes passam, 2 falhas esperadas.
+- **Grafo:** P05-F-03 concluída, e com ela a macro P05-F (relacionamentos com causa rastreável) e o requisito da seção 51. 417 tarefas, 252 concluídas, 65,0% dos requisitos atendidos.
+
+
 ## Incremento 88 · 2026-12-19 · v4.88.0 · P05-F-02 (percepção da relação diferente da realidade)
 
 - **Antes:** cada agente tinha só a relação real (o que A sente por B). Nada guardava o que A acha que B sente por ele, então não havia como um personagem se enganar sobre outro. A seção 51 pede diferenças entre percepção e realidade.
