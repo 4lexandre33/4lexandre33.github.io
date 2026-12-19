@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.90 · Relações retóricas decidem os conectivos (especificação mestra v6, incremento 90)
+
+- Cada relação tem as suas formas (`CONECTIVO_DA_RELACAO`): causa → "porque" na junção de duas orações, contraste → "mas", concessão → "mesmo assim", consequência → "por isso". "Mas" sem relação conhecida e sem contraste no texto é erro e sai. Gerar o conectivo na abertura da frase pela relação fica no experimento `conectivoDaRelacao`: no A/B, a naturalidade caiu nas obras de 8 capítulos.
+
 ## v4.89 · Eventos transformadores e evolução gradual (especificação mestra v6, incremento 89)
 
 - As relações mudam devagar: no máximo 1,5 por dimensão por capítulo pelo caminho comum, e quem divide cenas se aproxima aos poucos (convivência). A traição (mentira desmascarada, ferimento vindo de quem se confiava) muda de uma vez e deixa cicatriz: por 8 capítulos, a confiança volta só a 30%. Em `agentes.evolucao`. O texto gerado não muda.

@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.89.0';
+export const VERSAO_CHECKPOINT = '4.90.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario, adaptarDados } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -634,7 +634,7 @@ export function* gerarObra(opcoes = {}) {
   registrarLemas([...new Set([...VERBOS_PROSA.map((v) => v.inf), ...GESTOS_PROSA.map((g) => g.inf), 'olhar', 'observar', 'fitar', 'encarar', 'pegar', 'segurar', 'largar', 'soltar', 'andar', 'caminhar', 'sentar', 'encostar', 'suspirar', 'sorrir', 'pensar', 'lembrar', 'esperar', 'tocar', 'abrir', 'fechar', 'acender', 'apagar', 'virar', 'girar', 'falar', 'perguntar', 'responder', 'parar', 'ficar', 'chegar', 'entrar', 'voltar', 'levantar', 'baixar', 'falhar', 'acabar', 'mudar', 'durar', 'pesar', 'doer', 'ajudar', 'cansar', 'demorar', 'parecer', 'precisar'])]);
   const SEM_LING = !!opcoes.experimento?.semLinguagem;
   const LM = SEM_LING ? null : opcoes.modeloLinguagem || null;
-  const DISC = criarDiscurso({ P, rnd: RNG('discurso') });
+  const DISC = criarDiscurso({ P, rnd: RNG('discurso'), gerar: !!opcoes.experimento?.conectivoDaRelacao }); // v4.90 · P08-B-01: gerar o conectivo pela relação fica no experimento (A/B: naturalidade caiu com 8 capítulos)
   const DLG = criarDialogo({ P, rnd: RNG('dialogo'), AG, AF, rel: (a, b) => P[a]?.rel?.[b], lm: LM });
   const DIV = criarDiversidade({ janela: 8 });
   const FOC = criarFocalizacao({ narrador: opcoes.narrador === 'onisciente' ? 'onisciente' : 'limitado', focalizador: 'G', distancia: opcoes.distanciaNarrativa ?? 0.4, rnd: RNG('focal'), nomesFocal: [P.G.nome, ...(P.G.apelidos || [])] });

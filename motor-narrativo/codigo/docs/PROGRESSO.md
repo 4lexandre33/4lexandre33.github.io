@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-19 · v4.90.0 · Especificação mestra v6, incremento 90 (o "mas" precisa de um motivo)
+
+Palavras como "porque", "mas" e "por isso" ligam as frases, e cada uma diz uma relação: causa, contraste, consequência. Agora o motor parte da relação para chegar à palavra. Se uma frase explica a outra, a ligação é "porque"; se contradiz, "mas". E um "mas" sem contraste nenhum passa a ser erro e é retirado. O motor também consegue pôr o conectivo no começo da frase sozinho, mas isso deixou o texto um pouco menos natural na avaliação, então fica desligado por enquanto. O livro sai igual.
+
 ## 2026-12-19 · v4.89.0 · Especificação mestra v6, incremento 89 (confiança se constrói devagar e se perde de uma vez)
 
 Agora as relações mudam como na vida. Conversas e gestos mudam pouco por vez, e quem passa tempo junto vai se aproximando aos poucos. Uma traição (uma mentira descoberta, um golpe de quem se confiava) muda tudo de uma vez e deixa marca: por um tempo, as tentativas de reconquistar a confiança rendem só um terço do normal. O livro sai igual por enquanto. Essa é a base para as próximas etapas mostrarem relações que amadurecem e se rompem.

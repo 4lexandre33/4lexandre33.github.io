@@ -24,6 +24,26 @@ export const CONECTIVOS = {
   'por fim': ['resolucao'], enfim: ['resolucao'], 'no fim': ['resolucao'],
   'enquanto isso': ['sequencia'], 'ao mesmo tempo': ['sequencia'],
 };
+/**
+ * v4.90 · P08-B-01 (seção 74): o conectivo decorre da relação. Para cada relação, as formas no começo da frase e na junção de
+ * duas orações. A taxa é a chance de a relação ganhar conectivo quando ainda não tem (o resto fica implícito, como na prosa
+ * humana, que deixa muita relação sem marca). Causa não abre frase ("Porque…" solto é fragmento): só entra na junção.
+ */
+export const CONECTIVO_DA_RELACAO = {
+  causa: { inicio: [], juncao: [' porque '], taxa: 0 },
+  explicacao: { inicio: [], juncao: [' porque ', ' — '], taxa: 0 },
+  justificativa: { inicio: ['Afinal,'], juncao: [' porque '], taxa: 0.1 },
+  consequencia: { inicio: ['Por isso,', 'Com isso,'], juncao: [', e por isso ', '; por isso, '], taxa: 0.12 },
+  contraste: { inicio: ['Mas', 'Só que'], juncao: [', mas ', '; só que '], taxa: 0.35 },
+  concessao: { inicio: ['Mesmo assim,', 'Ainda assim,'], juncao: [', mas mesmo assim ', '; ainda assim, '], taxa: 0.3 },
+  evidencia: { inicio: ['De fato,'], juncao: [' — '], taxa: 0.08 },
+  resolucao: { inicio: ['No fim,'], juncao: ['; no fim, '], taxa: 0 },
+};
+const PALAVRA_COMUM = /^(Ele|Ela|Eles|Elas|O|A|Os|As|Um|Uma|Ninguém|Alguém|Nada|Tudo|Havia|Houve|Foi|Era|Não|Isso|Aquilo|Na|No|Nas|Nos|Com|Sem|Para|Pela|Pelo|Mais|Todo|Toda|Todos|Ninguem|Dessa|Desta|Daquela|Daquele|Aquela|Aquele|Essa|Esse|Esta|Este|Seu|Sua)$/;
+const ABRE_COM_CONECTIVO = /^(e|então|depois|agora|ainda|já|só|mas|porém|enfim|afinal|por isso|com isso|mesmo assim|de fato)\b/i;
+/** Relações de contraste e concessão precisam de prova: se a relação não é conhecida, o texto tem de mostrar o contraste. */
+const CONTRASTIVOS = new Set(['mas', 'porém', 'no entanto', 'entretanto', 'contudo', 'só que', 'mesmo assim', 'ainda assim', 'apesar disso']);
+const negativa = (t) => /\b(não|nunca|nada|ninguém|nem|sem)\b/i.test(t || '');
 const RE_CON = new RegExp(`^(${Object.keys(CONECTIVOS).sort((a, b) => b.length - a.length).join('|')})\\b,?\\s*`, 'i');
 
 /** Relação entre a frase anterior e a atual, pelo que cada uma é. null = não dá para afirmar. */
@@ -54,6 +74,9 @@ export function validarConectivo(texto, prev, meta, recentes = []) {
   const m = RE_CON.exec(texto); if (!m) return { texto, retirado: false };
   const con = m[1].toLowerCase(); const rel = relacaoEntre(prev, meta);
   let ok = rel == null ? true : CONECTIVOS[con].includes(rel);
+  // v4.90 · P08-B-01: contraste sem relação é erro — com a relação desconhecida, só fica se o texto mostra o contraste
+  // (uma das duas frases nega e a outra afirma); senão sai
+  if (rel == null && CONTRASTIVOS.has(con) && negativa(prev?.texto) === negativa(texto.slice(m[0].length))) ok = false;
   if (['por fim', 'enfim', 'no fim'].includes(con)) { const seq = recentes.slice(-3); ok = seq.length >= 2 && seq.every((f) => f.tipo === 'acao' && f.quem === meta.quem); }
   if (rel === 'transicao' && ['contraste', 'concessao', 'consequencia'].some((r) => CONECTIVOS[con].includes(r))) ok = false;
   if (ok) return { texto, retirado: false, conectivo: con, relacao: rel };
@@ -72,9 +95,11 @@ export function sujeitoInicial(texto, P, cacheRe) {
  * Junção de uma frase composta pela relação entre as partes. a, b: textos (b ainda com maiúscula).
  * Devolve { texto, relacao, juncao } ou null se a junção não se sustenta.
  */
-export function juntar(a, b, { P, re, foraDisponivel = false, escolher = (l) => l[0] }) {
+export function juntar(a, b, { P, re, foraDisponivel = false, escolher = (l) => l[0], relacao = null }) {
   const sa = sujeitoInicial(a, P, re), sb = sujeitoInicial(b, P, re);
   const corpoA = a.replace(/\.$/, '');
+  // v4.90 · P08-B-01: relação conhecida entre as partes decide a junção (causa → "porque", contraste → "mas"…)
+  if (relacao && CONECTIVO_DA_RELACAO[relacao]?.juncao.length) { const j = escolher(CONECTIVO_DA_RELACAO[relacao].juncao); const bm = sb ? b : b.charAt(0).toLowerCase() + b.slice(1); return { texto: corpoA + j + bm, relacao, juncao: j.trim() || '—' }; }
   if (sa && sb && sa === sb) { // mesmo sujeito: coordenação com elipse
     const nome = re.exec(b)[1]; const resto = b.slice(nome.length).trim();
     const v = resto.split(/\s/)[0]; if (!lematizar(v) || /^(se|não|nunca|já)$/.test(v)) return null;
@@ -121,9 +146,22 @@ export function refinarReferencia(texto, meta, prev, { P, re, estado }) {
   return out;
 }
 
-export function criarDiscurso({ P, rnd }) {
+export function criarDiscurso({ P, rnd, gerar = true }) {
   const re = PESSOAS_RE(P);
-  const stats = { conectivosRetirados: {}, conectivosMantidos: {}, juncoes: {}, relacoes: {}, correferencia: {} };
+  const stats = { conectivosRetirados: {}, conectivosMantidos: {}, conectivosGerados: {}, juncoes: {}, relacoes: {}, correferencia: {} };
+  /** O conectivo que a relação pede, se a frase pode recebê-lo. */
+  function conectivoPara(t, meta, prev, recentes) {
+    if (!prev || ['fala', 'quebra'].includes(meta.tipo) || /^[—"«]/.test(t) || ABRE_COM_CONECTIVO.test(t)) return null;
+    const rel = meta.relacao || relacaoEntre(prev, meta); const C = rel && CONECTIVO_DA_RELACAO[rel]; if (!C || !C.inicio.length || !C.taxa) return null;
+    if (!meta.relacao && rel === 'consequencia' && !['consequencia', 'sequela', 'pendencia'].includes(meta.tipo)) return null; // o desfecho que falha não é 'por isso': às vezes é só o que se vê
+    if (recentes.slice(-3).some((f) => RE_CON.test(f.texto || '') || ABRE_COM_CONECTIVO.test(f.texto || ''))) return null; // dois seguidos, não
+    if (rnd() >= C.taxa) return null;
+    // a primeira palavra só vai para minúscula se for palavra comum conhecida; nome próprio (de qualquer universo) fica como está
+    const w0 = (t.match(/^\S+/) || [''])[0]; const comum = PALAVRA_COMUM.test(w0); const nome = re.exec(t);
+    if (!comum && !nome) return null;
+    const con = C.inicio[Math.floor(rnd() * C.inicio.length)]; const corpo = comum ? t.charAt(0).toLowerCase() + t.slice(1) : t;
+    return { texto: `${con} ${corpo}`, conectivo: con.replace(/,$/, '').toLowerCase(), relacao: rel };
+  }
   const estado = { apelidoEm: new Map(), ultimaElipse: null, i: 0, semente: rnd };
   return exporEstado({
     re, stats, estado,
@@ -134,6 +172,8 @@ export function criarDiscurso({ P, rnd }) {
       const v = validarConectivo(t, prev, meta, recentes);
       if (v.conectivo) (v.retirado ? stats.conectivosRetirados : stats.conectivosMantidos)[v.conectivo] = ((v.retirado ? stats.conectivosRetirados : stats.conectivosMantidos)[v.conectivo] || 0) + 1;
       t = v.texto;
+      // v4.90 · P08-B-01: relação conhecida sem marca pode ganhar o conectivo que decorre dela (com taxa, nunca dois seguidos)
+      if (gerar && !v.conectivo) { const g = conectivoPara(t, meta, prev, recentes); if (g) { t = g.texto; stats.conectivosGerados[g.conectivo] = (stats.conectivosGerados[g.conectivo] || 0) + 1; } }
       const r = refinarReferencia(t, meta, prev, { P, re, estado }); if (r.mudanca) { stats.correferencia[r.mudanca] = (stats.correferencia[r.mudanca] || 0) + 1; t = r.texto; }
       const rel = relacaoEntre(prev, meta); if (rel) stats.relacoes[rel] = (stats.relacoes[rel] || 0) + 1;
       return t;

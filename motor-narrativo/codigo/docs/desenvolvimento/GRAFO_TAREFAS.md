@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 4.89.0
+- **Versão do motor:** 4.90.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-19T19:06:23.483Z
+- **Grafo gerado em:** 2026-12-19T21:09:19.725Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 252 de 417
+- **Concluídas:** 253 de 417
 - **Requisitos:** 206, satisfeitos 134 (65%)
-- **Por estado:** concluida 252 · pendente 164 · implementada 1
+- **Por estado:** concluida 253 · pendente 163 · implementada 1
 
 ## Como usar (Claude Code)
 
@@ -34,7 +34,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [x] | [P05](#fase-p05) | AGENTES, PSICOLOGIA E SOCIEDADES | 37 | 37 |
 | [x] | [P06](#fase-p06) | PLANEJAMENTO NARRATIVO EMERGENTE | 20 | 20 |
 | [x] | [P07](#fase-p07) | NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS | 22 | 22 |
-| [ ] | [P08](#fase-p08) | NARRADOR, DISCURSO E DRAMATIZAÇÃO | 16 | 3 |
+| [ ] | [P08](#fase-p08) | NARRADOR, DISCURSO E DRAMATIZAÇÃO | 16 | 4 |
 | [ ] | [P09](#fase-p09) | GERAÇÃO DE LINGUAGEM NATURAL | 21 | 3 |
 | [ ] | [P10](#fase-p10) | DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA | 12 | 3 |
 | [ ] | [P11](#fase-p11) | CRÍTICA, AVALIAÇÃO E REESCRITA | 16 | 5 |
@@ -51,7 +51,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - [ ] `P12-A-01` (P0) situação = agentes + objetivos + recursos + restrições + conflito
 - [ ] `P18-A-01` (P0) catálogo de fontes motivacionais com definição operacional
 - [ ] `P18-A-02` (P0) critérios de avaliação separados das fontes
-- [ ] `P08-B-01` (P1) relações retóricas decidem os conectivos
+- [ ] `P08-B-02` (P1) progressão temática e informação conhecida/nova
 - [ ] `P11-C-01` (P1) seleção lexicográfica: restrições antes de preferências
 - [ ] `P13-B-01` (P1) pastas generos/, premissas/, sistemas/ e estilos/
 - [ ] `P15-A-01` (P1) obra.js dividido por responsabilidade com contratos
@@ -8611,7 +8611,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P08
 
-**NARRADOR, DISCURSO E DRAMATIZAÇÃO** — 3 de 16 tarefas concluídas.
+**NARRADOR, DISCURSO E DRAMATIZAÇÃO** — 4 de 16 tarefas concluídas.
 
 ### [x] P08-A · Separação fábula × discurso
 
@@ -8719,7 +8719,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 6
 - **Seções da especificação mestra:** 74
 - **Descrição:** Planejamento discursivo — requisitos: PLANEJAMENTO DISCURSIVO
-- **Dependências:** `P08-A` (concluída), `P08-B-01` (pendente), `P08-B-02` (pendente)
+- **Dependências:** `P08-A` (concluída), `P08-B-01` (concluída), `P08-B-02` (pendente)
 - **Subtarefas:** `P08-B-01`, `P08-B-02`
 - **Requisitos:** `REQ-SEC-074`
 - **Arquivos afetados:** `engine/src/discurso.js`
@@ -8737,9 +8737,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:** —
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P08-B-01 · relações retóricas decidem os conectivos
+#### [x] P08-B-01 · relações retóricas decidem os conectivos
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P08-B-01`
 - **Tipo:** subtarefa
 - **Fase:** P08 — NARRADOR, DISCURSO E DRAMATIZAÇÃO
@@ -8755,15 +8755,16 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/discurso.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] conectivo sai da relação (causa → "porque")
-  - [ ] contraste sem relação é erro
+  - [x] conectivo sai da relação (causa → "porque")
+  - [x] contraste sem relação é erro
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/plano-discursivo.test.js › relações retóricas decidem os conectivos`
+  - [x] `tests/integracao/plano-discursivo.test.js › relações retóricas decidem os conectivos`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/plano-discursivo.test.js › relações retóricas decidem os conectivos` (2026-12-19)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [ ] P08-B-02 · progressão temática e informação conhecida/nova
@@ -8778,7 +8779,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Planejamento discursivo: progressão temática e informação conhecida/nova.
-- **Dependências:** `P08-A` (concluída), `P08-B-01` (pendente)
+- **Dependências:** `P08-A` (concluída), `P08-B-01` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-074`
 - **Arquivos afetados:** `engine/src/discurso.js`
@@ -16791,6 +16792,7 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `P07-G-01` — teste: `tests/narratologia/temas.test.js › tema principal e motivos influenciam escolhas sem menção forçada`
 - [x] `P07-G-01` — teste: `tests/narratologia/temas.test.js › na obra: o tema aparece pelas escolhas, não por repetição`
 - [x] `P07-G-02` — teste: `tests/narratologia/temas.test.js › paralelismos e contrastes entre arcos`
+- [x] `P08-B-01` — teste: `tests/integracao/plano-discursivo.test.js › relações retóricas decidem os conectivos`
 
 ## Reavaliações do grafo (texto integral de PROGRESSO.md)
 

@@ -3753,7 +3753,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.89.0";
+  var VERSAO = "4.90.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -18907,6 +18907,7 @@ N11.extincao 0.5: sumir desaparecer
   var discurso_exports = {};
   __export(discurso_exports, {
     CONECTIVOS: () => CONECTIVOS,
+    CONECTIVO_DA_RELACAO: () => CONECTIVO_DA_RELACAO,
     RELACOES: () => RELACOES,
     criarDiscurso: () => criarDiscurso,
     juntar: () => juntar,
@@ -18945,6 +18946,20 @@ N11.extincao 0.5: sumir desaparecer
     "enquanto isso": ["sequencia"],
     "ao mesmo tempo": ["sequencia"]
   };
+  var CONECTIVO_DA_RELACAO = {
+    causa: { inicio: [], juncao: [" porque "], taxa: 0 },
+    explicacao: { inicio: [], juncao: [" porque ", " — "], taxa: 0 },
+    justificativa: { inicio: ["Afinal,"], juncao: [" porque "], taxa: 0.1 },
+    consequencia: { inicio: ["Por isso,", "Com isso,"], juncao: [", e por isso ", "; por isso, "], taxa: 0.12 },
+    contraste: { inicio: ["Mas", "Só que"], juncao: [", mas ", "; só que "], taxa: 0.35 },
+    concessao: { inicio: ["Mesmo assim,", "Ainda assim,"], juncao: [", mas mesmo assim ", "; ainda assim, "], taxa: 0.3 },
+    evidencia: { inicio: ["De fato,"], juncao: [" — "], taxa: 0.08 },
+    resolucao: { inicio: ["No fim,"], juncao: ["; no fim, "], taxa: 0 }
+  };
+  var PALAVRA_COMUM = /^(Ele|Ela|Eles|Elas|O|A|Os|As|Um|Uma|Ninguém|Alguém|Nada|Tudo|Havia|Houve|Foi|Era|Não|Isso|Aquilo|Na|No|Nas|Nos|Com|Sem|Para|Pela|Pelo|Mais|Todo|Toda|Todos|Ninguem|Dessa|Desta|Daquela|Daquele|Aquela|Aquele|Essa|Esse|Esta|Este|Seu|Sua)$/;
+  var ABRE_COM_CONECTIVO = /^(e|então|depois|agora|ainda|já|só|mas|porém|enfim|afinal|por isso|com isso|mesmo assim|de fato)\b/i;
+  var CONTRASTIVOS = /* @__PURE__ */ new Set(["mas", "porém", "no entanto", "entretanto", "contudo", "só que", "mesmo assim", "ainda assim", "apesar disso"]);
+  var negativa = (t2) => /\b(não|nunca|nada|ninguém|nem|sem)\b/i.test(t2 || "");
   var RE_CON = new RegExp(`^(${Object.keys(CONECTIVOS).sort((a, b) => b.length - a.length).join("|")})\\b,?\\s*`, "i");
   function relacaoEntre(prev, cur) {
     if (!prev || prev.tipo === "quebra" || cur.tipo === "quebra") return "transicao";
@@ -18970,6 +18985,7 @@ N11.extincao 0.5: sumir desaparecer
     const con = m[1].toLowerCase();
     const rel2 = relacaoEntre(prev, meta);
     let ok = rel2 == null ? true : CONECTIVOS[con].includes(rel2);
+    if (rel2 == null && CONTRASTIVOS.has(con) && negativa(prev?.texto) === negativa(texto.slice(m[0].length))) ok = false;
     if (["por fim", "enfim", "no fim"].includes(con)) {
       const seq = recentes.slice(-3);
       ok = seq.length >= 2 && seq.every((f) => f.tipo === "acao" && f.quem === meta.quem);
@@ -18986,9 +19002,14 @@ N11.extincao 0.5: sumir desaparecer
     if (!m) return null;
     return Object.keys(P4).find((k) => P4[k].nome === m[1] || (P4[k].apelidos || []).includes(m[1])) || null;
   }
-  function juntar(a, b, { P: P4, re, foraDisponivel = false, escolher: escolher2 = (l) => l[0] }) {
+  function juntar(a, b, { P: P4, re, foraDisponivel = false, escolher: escolher2 = (l) => l[0], relacao = null }) {
     const sa = sujeitoInicial(a, P4, re), sb = sujeitoInicial(b, P4, re);
     const corpoA = a.replace(/\.$/, "");
+    if (relacao && CONECTIVO_DA_RELACAO[relacao]?.juncao.length) {
+      const j2 = escolher2(CONECTIVO_DA_RELACAO[relacao].juncao);
+      const bm = sb ? b : b.charAt(0).toLowerCase() + b.slice(1);
+      return { texto: corpoA + j2 + bm, relacao, juncao: j2.trim() || "—" };
+    }
     if (sa && sb && sa === sb) {
       const nome = re.exec(b)[1];
       const resto = b.slice(nome.length).trim();
@@ -19047,9 +19068,25 @@ N11.extincao 0.5: sumir desaparecer
     }
     return out;
   }
-  function criarDiscurso({ P: P4, rnd }) {
+  function criarDiscurso({ P: P4, rnd, gerar = true }) {
     const re = PESSOAS_RE(P4);
-    const stats = { conectivosRetirados: {}, conectivosMantidos: {}, juncoes: {}, relacoes: {}, correferencia: {} };
+    const stats = { conectivosRetirados: {}, conectivosMantidos: {}, conectivosGerados: {}, juncoes: {}, relacoes: {}, correferencia: {} };
+    function conectivoPara(t2, meta, prev, recentes) {
+      if (!prev || ["fala", "quebra"].includes(meta.tipo) || /^[—"«]/.test(t2) || ABRE_COM_CONECTIVO.test(t2)) return null;
+      const rel2 = meta.relacao || relacaoEntre(prev, meta);
+      const C2 = rel2 && CONECTIVO_DA_RELACAO[rel2];
+      if (!C2 || !C2.inicio.length || !C2.taxa) return null;
+      if (!meta.relacao && rel2 === "consequencia" && !["consequencia", "sequela", "pendencia"].includes(meta.tipo)) return null;
+      if (recentes.slice(-3).some((f) => RE_CON.test(f.texto || "") || ABRE_COM_CONECTIVO.test(f.texto || ""))) return null;
+      if (rnd() >= C2.taxa) return null;
+      const w0 = (t2.match(/^\S+/) || [""])[0];
+      const comum = PALAVRA_COMUM.test(w0);
+      const nome = re.exec(t2);
+      if (!comum && !nome) return null;
+      const con = C2.inicio[Math.floor(rnd() * C2.inicio.length)];
+      const corpo = comum ? t2.charAt(0).toLowerCase() + t2.slice(1) : t2;
+      return { texto: `${con} ${corpo}`, conectivo: con.replace(/,$/, "").toLowerCase(), relacao: rel2 };
+    }
     const estado2 = { apelidoEm: /* @__PURE__ */ new Map(), ultimaElipse: null, i: 0, semente: rnd };
     return exporEstado({
       re,
@@ -19066,6 +19103,13 @@ N11.extincao 0.5: sumir desaparecer
         const v = validarConectivo(t2, prev, meta, recentes);
         if (v.conectivo) (v.retirado ? stats.conectivosRetirados : stats.conectivosMantidos)[v.conectivo] = ((v.retirado ? stats.conectivosRetirados : stats.conectivosMantidos)[v.conectivo] || 0) + 1;
         t2 = v.texto;
+        if (gerar && !v.conectivo) {
+          const g = conectivoPara(t2, meta, prev, recentes);
+          if (g) {
+            t2 = g.texto;
+            stats.conectivosGerados[g.conectivo] = (stats.conectivosGerados[g.conectivo] || 0) + 1;
+          }
+        }
         const r = refinarReferencia(t2, meta, prev, { P: P4, re, estado: estado2 });
         if (r.mudanca) {
           stats.correferencia[r.mudanca] = (stats.correferencia[r.mudanca] || 0) + 1;
@@ -25717,7 +25761,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.89.0";
+  var VERSAO_CHECKPOINT = "4.90.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v) => verboDoMundo(v.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v) => !verboDoMundo(v.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -26495,7 +26539,7 @@ estudar de perto||peq fixo
     registrarLemas([.../* @__PURE__ */ new Set([...VERBOS.map((v) => v.inf), ...GESTOS.map((g) => g.inf), "olhar", "observar", "fitar", "encarar", "pegar", "segurar", "largar", "soltar", "andar", "caminhar", "sentar", "encostar", "suspirar", "sorrir", "pensar", "lembrar", "esperar", "tocar", "abrir", "fechar", "acender", "apagar", "virar", "girar", "falar", "perguntar", "responder", "parar", "ficar", "chegar", "entrar", "voltar", "levantar", "baixar", "falhar", "acabar", "mudar", "durar", "pesar", "doer", "ajudar", "cansar", "demorar", "parecer", "precisar"])]);
     const SEM_LING = !!opcoes.experimento?.semLinguagem;
     const LM = SEM_LING ? null : opcoes.modeloLinguagem || null;
-    const DISC = criarDiscurso({ P: P4, rnd: RNG("discurso") });
+    const DISC = criarDiscurso({ P: P4, rnd: RNG("discurso"), gerar: !!opcoes.experimento?.conectivoDaRelacao });
     const DLG = criarDialogo({ P: P4, rnd: RNG("dialogo"), AG: AG2, AF, rel: (a, b) => P4[a]?.rel?.[b], lm: LM });
     const DIV = criarDiversidade({ janela: 8 });
     const FOC = criarFocalizacao({ narrador: opcoes.narrador === "onisciente" ? "onisciente" : "limitado", focalizador: "G", distancia: opcoes.distanciaNarrativa ?? 0.4, rnd: RNG("focal"), nomesFocal: [P4.G.nome, ...P4.G.apelidos || []] });

@@ -2,6 +2,34 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 90 · 2026-12-19 · v4.90.0 · P08-B-01 (relações retóricas decidem os conectivos)
+
+- **Antes:** o discurso (`discurso.js`) já inferia 16 relações entre frases vizinhas e retirava o conectivo que contradizia a relação conhecida. Mas a relação nunca escolhia conectivo nenhum: o conectivo só existia se o texto do enredo já trouxesse um. E, com a relação desconhecida, qualquer "mas" ficava, mesmo sem contraste nenhum. Em 6 obras de 12 capítulos, havia 154 concessões, 221 consequências e 32 contrastes sem marca.
+- **O que foi feito:**
+  - **Conectivo que decorre da relação** (`CONECTIVO_DA_RELACAO`): para cada relação, as formas de abertura de frase, as formas de junção entre duas orações e a taxa com que a relação ganha marca (a prosa humana deixa muita relação implícita).
+    - Exemplos: causa → " porque " (só na junção, porque "Porque…" solto é fragmento); contraste → "Mas", "Só que", ", mas "; concessão → "Mesmo assim,", "Ainda assim,"; consequência → "Por isso,", "Com isso,", ", e por isso ".
+    - Toda forma gerada é reconhecida de volta como expressão da mesma relação (o teste confere a tabela contra `CONECTIVOS`).
+  - **Junção pela relação:** `juntar(a, b, { relacao })` usa a junção da relação: "Gojo ficou em silêncio porque não sabia o que responder.", "Gojo tentou de novo, mas o Azul não veio."
+  - **Abertura pela relação** (`preparar`, opção `gerar`): a frase com relação conhecida e sem marca pode receber o conectivo dela. Nunca em fala, em frase que já abre com marcador nem quando uma das três anteriores abriu com conectivo. A relação declarada pelo produtor (`meta.relacao`) tem precedência sobre a inferida. Consequência só marca sequelas e consequências, não desfechos.
+    - Nome próprio fica com maiúscula. Palavra desconhecida no começo (pode ser nome de outro universo) cancela o conectivo: a primeira versão escrevia "Ainda assim, tomé…", e o avaliador, ao ver o nome em minúscula, deixou de reconhecê-lo e marcou 13 "maiúsculas depois de vírgula" no capítulo (a nota caiu de 95 para 35).
+  - **Contraste sem relação é erro:** com a relação desconhecida, "mas", "porém", "só que", "mesmo assim" e os demais contrastivos só ficam se o texto mostra o contraste (uma das duas frases nega e a outra afirma). Senão saem, e o crítico discursivo, que usa a mesma função, os aponta.
+- **A/B** (v4.89 × v4.90, mesmas sementes):
+  - Padrão: texto idêntico nas 48 obras de 8 capítulos. A regra do contraste não encontrou nenhum caso no texto atual, que não abre frases com contrastivo sem relação. Hash do piloto: `53f77265…`.
+  - Conectivo gerado (experimento `conectivoDaRelacao`), com o nome corrigido:
+    - 24 capítulos: nova −0,05 ± 0,07; relevância +0,08 ± 0,04; +138 palavras;
+    - 8 capítulos: multi −0,05 ± 0,04 e naturalidade −0,26 ± 0,13 (t −2,0);
+    - com metade das taxas, naturalidade −0,30 ± 0,15.
+  - Por isso a geração fica desligada, e o que vai no padrão é a junção pela relação e a regra do contraste.
+- **Teste:** `tests/integracao/plano-discursivo.test.js › relações retóricas decidem os conectivos`:
+  - a tabela é coerente com os conectivos reconhecidos; causa só na junção;
+  - junção por causa, contraste e consequência; abertura por contraste inferido e concessão;
+  - maiúscula de nome e palavra desconhecida; nada de dois seguidos, de fala ou de marcador já presente; taxa;
+  - geração desligada por padrão; contraste sem relação retirado, ou mantido quando o texto o prova;
+  - relação conhecida decide; na obra, no experimento, conectivos nunca em fala.
+- **Suíte:** 544 testes passam, 2 falhas esperadas.
+- **Grafo:** P08-B-01 concluída; a P08-B-02 (progressão temática e informação conhecida/nova) fica pronta e fecha a macro P08-B. 417 tarefas, 253 concluídas, 65,0% dos requisitos atendidos.
+
+
 ## Incremento 89 · 2026-12-19 · v4.89.0 · P05-F-03 (eventos transformadores e evolução gradual)
 
 - **Antes:** toda mudança de relação entrava inteira, do tamanho pedido, viesse de uma frase dita numa conversa ou de uma traição. Nada mudava devagar só porque dois personagens conviviam, e nada distinguia o evento que muda uma relação de uma vez dos que a mudam aos poucos.
