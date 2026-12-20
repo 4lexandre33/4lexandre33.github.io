@@ -1,11 +1,11 @@
 {
- "gerado": "2026-12-20T19:52:35.091Z",
+ "gerado": "2026-12-20T22:08:51.259Z",
  "totais": {
   "modulos": 116,
-  "linhas": 24733,
-  "kb": 2189,
+  "linhas": 24769,
+  "kb": 2194,
   "obraKB": 288,
-  "naGeracao": 68,
+  "naGeracao": 69,
   "foraDaGeracao": [
    "analiseobra.js",
    "armazenamento.js",
@@ -44,7 +44,6 @@
    "personagens.js",
    "planejador.js",
    "preprocessar.js",
-   "psicologia.js",
    "re.js",
    "recuperacao-hibrida.js",
    "registro.js",
@@ -95,13 +94,14 @@
    "exposto": true
   },
   "agentes.js": {
-   "linhas": 703,
-   "kb": 68.3,
+   "linhas": 724,
+   "kb": 70.6,
    "exportacoes": 7,
    "imports": [
     "motivos.js",
     "criterios.js",
     "fontes.js",
+    "psicologia.js",
     "serializacao.js"
    ],
    "importadoPor": [
@@ -937,8 +937,8 @@
    "exposto": true
   },
   "fontes.js": {
-   "linhas": 135,
-   "kb": 16,
+   "linhas": 143,
+   "kb": 17.4,
    "exportacoes": 6,
    "imports": [
     "motivos.js"
@@ -1815,16 +1815,17 @@
    "exposto": true
   },
   "psicologia.js": {
-   "linhas": 163,
-   "kb": 12.9,
+   "linhas": 170,
+   "kb": 13.9,
    "exportacoes": 10,
    "imports": [],
    "importadoPor": [
+    "agentes.js",
     "index.js"
    ],
    "responsabilidade": "Motor narrativo — v4.37 · P05-C: psicologia computacional multicamadas (seções 47 e 48).",
    "mencoesTeste": 1,
-   "naGeracao": false,
+   "naGeracao": true,
    "exposto": true
   },
   "qualidade.js": {

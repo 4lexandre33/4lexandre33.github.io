@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 4.97.0
+- **Versão do motor:** 4.98.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-20T19:52:55.468Z
+- **Grafo gerado em:** 2026-12-20T22:09:14.651Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 262 de 417
-- **Requisitos:** 206, satisfeitos 139 (67,5%)
-- **Por estado:** concluida 262 · pendente 154 · implementada 1
+- **Concluídas:** 264 de 417
+- **Requisitos:** 206, satisfeitos 140 (68%)
+- **Por estado:** concluida 264 · pendente 152 · implementada 1
 
 ## Como usar (Claude Code)
 
@@ -44,12 +44,13 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [ ] | [P15](#fase-p15) | ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO | 18 | 9 |
 | [ ] | [P16](#fase-p16) | TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA | 19 | 5 |
 | [ ] | [P17](#fase-p17) | AUDITORIA FINAL E CONCLUSÃO INTEGRAL | 8 | 0 |
-| [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 2 |
+| [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 4 |
 
 ## Próximas tarefas prontas
 
 - [ ] `P12-A-01` (P0) situação = agentes + objetivos + recursos + restrições + conflito
-- [ ] `P18-A-03` (P0) impulso, hábito e compulsão como fontes explícitas
+- [ ] `P18-B-01` (P0) toda intenção voluntária com cadeia de motivos até a raiz
+- [ ] `P18-I-01` (P0) registro de atributos em famílias, declarado em dados
 - [ ] `P08-D-01` (P1) primeira pessoa e terceira limitada restringem o que é dito
 - [ ] `P08-E-01` (P1) controle do que o leitor sabe decide revelações
 - [ ] `P11-C-01` (P1) seleção lexicográfica: restrições antes de preferências
@@ -12782,11 +12783,11 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P18
 
-**AGÊNCIA MOTIVACIONAL UNIFICADA** — 2 de 51 tarefas concluídas.
+**AGÊNCIA MOTIVACIONAL UNIFICADA** — 4 de 51 tarefas concluídas.
 
-### [ ] P18-A · Fontes motivacionais e critérios de avaliação
+### [x] P18-A · Fontes motivacionais e critérios de avaliação
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P18-A`
 - **Tipo:** macrotarefa
 - **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
@@ -12797,23 +12798,26 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 8
 - **Seções da especificação mestra:** 144
 - **Descrição:** Fontes motivacionais e critérios de avaliação — requisitos: TAXONOMIA DE FONTES MOTIVACIONAIS E CRITÉRIOS DE AVALIAÇÃO
-- **Dependências:** `P05-C` (concluída), `P18-A-01` (concluída), `P18-A-02` (concluída), `P18-A-03` (pendente)
+- **Dependências:** `P05-C` (concluída), `P18-A-01` (concluída), `P18-A-02` (concluída), `P18-A-03` (concluída)
 - **Subtarefas:** `P18-A-01`, `P18-A-02`, `P18-A-03`
 - **Requisitos:** `REQ-SEC-144`
 - **Arquivos afetados:** `engine/src/motivos.js`, `engine/src/agentes.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] todas as subtarefas concluídas com evidência
-  - [ ] requisitos da tarefa satisfeitos
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
 - **Testes obrigatórios:**
-  - [ ] `tests/agencia/motivos.test.js › catálogo de fontes motivacionais com definição operacional`
-  - [ ] `tests/agencia/motivos.test.js › critérios de avaliação separados das fontes`
-  - [ ] `tests/agencia/motivos.test.js › impulso, hábito e compulsão como fontes explícitas`
+  - [x] `tests/agencia/motivos.test.js › catálogo de fontes motivacionais com definição operacional`
+  - [x] `tests/agencia/motivos.test.js › critérios de avaliação separados das fontes`
+  - [x] `tests/agencia/motivos.test.js › impulso, hábito e compulsão como fontes explícitas`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/agencia/motivos.test.js › catálogo de fontes motivacionais com definição operacional` (2026-12-20)
+  - [x] teste: `tests/agencia/motivos.test.js › critérios de avaliação separados das fontes` (2026-12-20)
+  - [x] teste: `tests/agencia/motivos.test.js › impulso, hábito e compulsão como fontes explícitas` (2026-12-20)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [x] P18-A-01 · catálogo de fontes motivacionais com definição operacional
@@ -12876,9 +12880,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - [x] teste: `tests/agencia/motivos.test.js › critérios de avaliação separados das fontes` (2026-12-20)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P18-A-03 · impulso, hábito e compulsão como fontes explícitas
+#### [x] P18-A-03 · impulso, hábito e compulsão como fontes explícitas
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P18-A-03`
 - **Tipo:** subtarefa
 - **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
@@ -12894,15 +12898,16 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/motivos.js`, `engine/src/agentes.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] ação impulsiva registrada com fonte e gatilho
-  - [ ] o crítico psicológico aceita a ação contra o traço quando a fonte explica
+  - [x] ação impulsiva registrada com fonte e gatilho
+  - [x] o crítico psicológico aceita a ação contra o traço quando a fonte explica
 - **Testes obrigatórios:**
-  - [ ] `tests/agencia/motivos.test.js › impulso, hábito e compulsão como fontes explícitas`
+  - [x] `tests/agencia/motivos.test.js › impulso, hábito e compulsão como fontes explícitas`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/agencia/motivos.test.js › impulso, hábito e compulsão como fontes explícitas` (2026-12-20)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 ### [ ] P18-B · Cadeias de porquês (grafo motivacional em camadas)
@@ -12918,7 +12923,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 9
 - **Seções da especificação mestra:** 145
 - **Descrição:** Cadeias de porquês (grafo motivacional em camadas) — requisitos: CADEIAS DE PORQUÊS (GRAFO MOTIVACIONAL EM CAMADAS)
-- **Dependências:** `P18-A` (pendente), `P18-B-01` (pendente), `P18-B-02` (pendente), `P18-B-03` (pendente)
+- **Dependências:** `P18-A` (concluída), `P18-B-01` (pendente), `P18-B-02` (pendente), `P18-B-03` (pendente)
 - **Subtarefas:** `P18-B-01`, `P18-B-02`, `P18-B-03`
 - **Requisitos:** `REQ-SEC-145`
 - **Arquivos afetados:** `engine/src/motivos.js`, `engine/src/causal.js`
@@ -12949,7 +12954,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Cadeias de porquês (grafo motivacional em camadas): toda intenção voluntária com cadeia de motivos até a raiz.
-- **Dependências:** `P18-A` (pendente)
+- **Dependências:** `P18-A` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-145`
 - **Arquivos afetados:** `engine/src/motivos.js`, `engine/src/causal.js`
@@ -12978,7 +12983,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Cadeias de porquês (grafo motivacional em camadas): níveis SER a AÇÃO para todos os agentes de qualquer universo.
-- **Dependências:** `P18-A` (pendente), `P18-B-01` (pendente)
+- **Dependências:** `P18-A` (concluída), `P18-B-01` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-145`
 - **Arquivos afetados:** `engine/src/motivos.js`, `engine/src/causal.js`
@@ -13007,7 +13012,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 2
 - **Descrição:** Cadeias de porquês (grafo motivacional em camadas): consultas por quê e para quê ligadas ao grafo causal.
-- **Dependências:** `P18-A` (pendente), `P18-B-02` (pendente)
+- **Dependências:** `P18-A` (concluída), `P18-B-02` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-145`
 - **Arquivos afetados:** `engine/src/motivos.js`, `engine/src/causal.js`
@@ -13156,7 +13161,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 15
 - **Seções da especificação mestra:** 147
 - **Descrição:** Deliberação unificada (psicologia e planejamento na geração) — requisitos: DELIBERAÇÃO UNIFICADA
-- **Dependências:** `P18-A` (pendente), `P18-C` (pendente), `P18-D-01` (pendente), `P18-D-02` (pendente), `P18-D-03` (pendente), `P18-D-04` (pendente)
+- **Dependências:** `P18-A` (concluída), `P18-C` (pendente), `P18-D-01` (pendente), `P18-D-02` (pendente), `P18-D-03` (pendente), `P18-D-04` (pendente)
 - **Subtarefas:** `P18-D-01`, `P18-D-02`, `P18-D-03`, `P18-D-04`
 - **Requisitos:** `REQ-SEC-147`
 - **Arquivos afetados:** `engine/src/agentes.js`, `engine/src/psicologia.js`, `engine/src/planejador.js`, `engine/src/htn-niveis.js`, `engine/src/replanejamento.js`
@@ -13188,7 +13193,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 5
 - **Descrição:** Deliberação unificada (psicologia e planejamento na geração): deliberador único para personagem, criatura, coletivo e narrador.
-- **Dependências:** `P18-A` (pendente), `P18-C` (pendente)
+- **Dependências:** `P18-A` (concluída), `P18-C` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-147`
 - **Arquivos afetados:** `engine/src/agentes.js`, `engine/src/psicologia.js`, `engine/src/planejador.js`, `engine/src/htn-niveis.js`, `engine/src/replanejamento.js`
@@ -13217,7 +13222,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Deliberação unificada (psicologia e planejamento na geração): psicologia multicamadas decidindo na geração.
-- **Dependências:** `P18-A` (pendente), `P18-C` (pendente), `P18-D-01` (pendente)
+- **Dependências:** `P18-A` (concluída), `P18-C` (pendente), `P18-D-01` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-147`
 - **Arquivos afetados:** `engine/src/agentes.js`, `engine/src/psicologia.js`, `engine/src/planejador.js`, `engine/src/htn-niveis.js`, `engine/src/replanejamento.js`
@@ -13246,7 +13251,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 2
 - **Descrição:** Deliberação unificada (psicologia e planejamento na geração): restrições duras antes de preferências.
-- **Dependências:** `P18-A` (pendente), `P18-C` (pendente), `P18-D-02` (pendente)
+- **Dependências:** `P18-A` (concluída), `P18-C` (pendente), `P18-D-02` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-147`
 - **Arquivos afetados:** `engine/src/agentes.js`, `engine/src/psicologia.js`, `engine/src/planejador.js`, `engine/src/htn-niveis.js`, `engine/src/replanejamento.js`
@@ -13275,7 +13280,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Deliberação unificada (psicologia e planejamento na geração): planejador de metas, HTN e replanejamento na geração.
-- **Dependências:** `P18-A` (pendente), `P18-C` (pendente), `P18-D-03` (pendente)
+- **Dependências:** `P18-A` (concluída), `P18-C` (pendente), `P18-D-03` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-147`
 - **Arquivos afetados:** `engine/src/agentes.js`, `engine/src/psicologia.js`, `engine/src/planejador.js`, `engine/src/htn-niveis.js`, `engine/src/replanejamento.js`
@@ -13781,7 +13786,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 10
 - **Seções da especificação mestra:** 152
 - **Descrição:** Perfil de agente extensível e ficha em JSON — requisitos: PERFIL DE AGENTE EXTENSÍVEL
-- **Dependências:** `P18-A` (pendente), `P18-I-01` (pendente), `P18-I-02` (pendente), `P18-I-03` (pendente)
+- **Dependências:** `P18-A` (concluída), `P18-I-01` (pendente), `P18-I-02` (pendente), `P18-I-03` (pendente)
 - **Subtarefas:** `P18-I-01`, `P18-I-02`, `P18-I-03`
 - **Requisitos:** `REQ-SEC-152`
 - **Arquivos afetados:** `engine/src/agentes.js`, `engine/src/schema.js`
@@ -13812,7 +13817,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 5
 - **Descrição:** Perfil de agente extensível e ficha em JSON: registro de atributos em famílias, declarado em dados.
-- **Dependências:** `P18-A` (pendente)
+- **Dependências:** `P18-A` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-152`
 - **Arquivos afetados:** `engine/src/agentes.js`, `engine/src/schema.js`
@@ -13841,7 +13846,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Perfil de agente extensível e ficha em JSON: ficha de agente em JSON com esquema e arquétipos.
-- **Dependências:** `P18-A` (pendente), `P18-I-01` (pendente)
+- **Dependências:** `P18-A` (concluída), `P18-I-01` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-152`
 - **Arquivos afetados:** `engine/src/agentes.js`, `engine/src/schema.js`
@@ -13870,7 +13875,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 2
 - **Descrição:** Perfil de agente extensível e ficha em JSON: evolução de atributos unificada no registro.
-- **Dependências:** `P18-A` (pendente), `P18-I-02` (pendente)
+- **Dependências:** `P18-A` (concluída), `P18-I-02` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-152`
 - **Arquivos afetados:** `engine/src/agentes.js`, `engine/src/schema.js`
@@ -14589,8 +14594,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `P00-B` ✓
 - [ ] **REQ-SEC-143** (seção 143) OBJETIVO DEFINITIVO — obrigatório
   - tarefas: `P17-D` (pendente)
-- [ ] **REQ-SEC-144** (seção 144) TAXONOMIA DE FONTES MOTIVACIONAIS E CRITÉRIOS DE AVALIAÇÃO — obrigatório
-  - tarefas: `P18-A` (pendente)
+- [x] **REQ-SEC-144** (seção 144) TAXONOMIA DE FONTES MOTIVACIONAIS E CRITÉRIOS DE AVALIAÇÃO — obrigatório
+  - tarefas: `P18-A` ✓
 - [ ] **REQ-SEC-145** (seção 145) CADEIAS DE PORQUÊS (GRAFO MOTIVACIONAL EM CAMADAS) — obrigatório
   - tarefas: `P18-B` (pendente)
 - [ ] **REQ-SEC-146** (seção 146) OBJETIVOS COM DURABILIDADE, MUTABILIDADE E REAVALIAÇÃO CONTÍNUA — obrigatório
@@ -16820,8 +16825,12 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `P08-C-02` — teste: `tests/integracao/dramatizacao.test.js › dramatização intenção → fala → reação → mudança`
 - [x] `P08-C-03` — teste: `tests/integracao/dramatizacao.test.js › plausibilidade pragmática das ações`
 - [x] `P08-C-04` — teste: `tests/integracao/dramatizacao.test.js › intensidade retórica com pré-condição`
+- [x] `P18-A` — teste: `tests/agencia/motivos.test.js › catálogo de fontes motivacionais com definição operacional`
+- [x] `P18-A` — teste: `tests/agencia/motivos.test.js › critérios de avaliação separados das fontes`
+- [x] `P18-A` — teste: `tests/agencia/motivos.test.js › impulso, hábito e compulsão como fontes explícitas`
 - [x] `P18-A-01` — teste: `tests/agencia/motivos.test.js › catálogo de fontes motivacionais com definição operacional`
 - [x] `P18-A-02` — teste: `tests/agencia/motivos.test.js › critérios de avaliação separados das fontes`
+- [x] `P18-A-03` — teste: `tests/agencia/motivos.test.js › impulso, hábito e compulsão como fontes explícitas`
 
 ## Reavaliações do grafo (texto integral de PROGRESSO.md)
 
@@ -16857,4 +16866,5 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 109. **Simulação dá plausibilidade; autoria dá interesse** (revisão da P18): agentes com motivos produzem acontecimentos críveis, mas a história precisa de forma: conflito de objetivos com apostas, escalada, viradas por condição, e a escolha do que contar. A ponte é a alternância cena e sequela: a decisão do personagem vira o objetivo da cena seguinte, e o diretor dramático aperta o conflito sem forçar ninguém a agir sem motivo.
 135. **Critério julga, fonte move; registrar antes de decidir** (P18-A-02): os critérios de avaliação ficam num módulo próprio e não leem a fonte motivacional, para que "por que quer" e "se vale a pena" possam ser explicados em separado. Na primeira etapa, eles só registram as escolhas: com notas, porquê e divergência, ficam visíveis sem mudar o texto. Usá-los para decidir piorou o A/B (diversidade −0,64), porque o perfil por categoria achata as opções. A decisão por critérios espera as fontes (P18-A-01) e a reavaliação contínua (seção 146).
 136. **Fonte por sinais do estado, sem sorteio, guardada no agente** (P18-A-01): cada fonte motivacional acende por sinais lidos do estado que o simulador já tem (necessidades, relações, valores, repetição), nunca por um sorteio próprio. Assim o registro não mexe na sequência aleatória nem no texto. O estado das fontes mora no próprio agente (`motivacao`), para entrar no checkpoint sem um pino novo. Fonte com subtipos (necessidade) responde pelo subtipo da categoria escolhida, para o porquê não ficar errado ("estar com alguém" porque "o corpo pede descanso").
+137. **O que não delibera explica o que contraria o traço** (P18-A-03): impulso, hábito e compulsão entram no crítico psicológico com o peso inteiro da intensidade, enquanto a fonte deliberada entra como motivação. A ação contra o traço é exatamente o caso em que o traço foi atropelado, e só o que age sem pesar faz isso. O hábito só responde pela ação que se repete, para que o porquê não minta.
 

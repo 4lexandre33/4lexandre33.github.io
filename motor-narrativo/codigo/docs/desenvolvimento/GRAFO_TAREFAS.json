@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-20T19:52:55.468Z",
+ "gerado": "2026-12-20T22:09:14.651Z",
  "estados": [
   "pendente",
   "pronta",
@@ -5681,8 +5681,24 @@
    "estimativaComplexidade": 2
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/motivos.test.js › catálogo de fontes motivacionais com definição operacional",
+     "data": "2026-12-20"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/motivos.test.js › critérios de avaliação separados das fontes",
+     "data": "2026-12-20"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/motivos.test.js › impulso, hábito e compulsão como fontes explícitas",
+     "data": "2026-12-20"
+    }
+   ],
    "id": "P18-A",
    "fase": "P18",
    "titulo": "Fontes motivacionais e critérios de avaliação",
@@ -18158,8 +18174,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/motivos.test.js › impulso, hábito e compulsão como fontes explícitas",
+     "data": "2026-12-20"
+    }
+   ],
    "id": "P18-A-03",
    "fase": "P18",
    "titulo": "impulso, hábito e compulsão como fontes explícitas",

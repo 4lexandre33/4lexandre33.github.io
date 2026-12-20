@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.98 · Impulso, hábito e compulsão como fontes explícitas (especificação mestra v6, incremento 98)
+
+- O impulso acende pelo que acabou de acontecer ("reagiu na hora"). O hábito vira compulsão quando continua contra o próprio valor ("não consegue parar de beber"). A ação repetida que virou hábito tem o hábito como fonte explícita. Cada ação contra um traço forte passa pelo crítico psicológico com a fonte como contexto: impulso e compulsão explicam, e a ação sem fonte que explique fica registrada como fora do personagem. O texto não muda.
+
 ## v4.97 · Fontes motivacionais (especificação mestra v6, incremento 97)
 
 - O novo `fontes.js` traz as 19 fontes da seção 144 (necessidade, desejo, dever, missão, benevolência, reciprocidade, lealdade, honra, justiça, medo, impulso, hábito, coerção, curiosidade, ideologia, emoção, norma, interesse e prazer). Cada uma tem gatilhos lidos do estado do agente, intensidade pelos traços, decaimento e o que a satisfaz. Toda escolha e toda ação dos agentes ficam com a fonte e o gatilho ("tem medo de Yaga", "quer subir"). Um universo pode trazer fontes próprias em `fontes.json`. O texto não muda.

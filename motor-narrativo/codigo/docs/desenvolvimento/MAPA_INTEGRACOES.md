@@ -6,7 +6,7 @@ Quem importa quem (gerado do código).
 |---|---|---|
 | acoes.js | nucleo.js | index.js, mundo.js, obra.js, pacotes.js, planejador.js |
 | afeto.js | serializacao.js | estaticos.js, index.js, obra.js |
-| agentes.js | motivos.js, criterios.js, fontes.js, serializacao.js | dialogo.js, estaticos.js, index.js, obra.js |
+| agentes.js | motivos.js, criterios.js, fontes.js, psicologia.js, serializacao.js | dialogo.js, estaticos.js, index.js, obra.js |
 | analiseobra.js | matematica.js, qualidade.js | index.js, index.js |
 | aprendizado.js | serializacao.js | index.js, obra.js |
 | arcos-narrativos.js | serializacao.js | index.js, obra.js |
@@ -97,7 +97,7 @@ Quem importa quem (gerado do código).
 | preparacoes-memoria.js | serializacao.js | index.js, obra.js |
 | preprocessar.js | lexico.js | camadas.js, classes.js, eventos.js, index.js, index.js, personagens.js |
 | prosa.js | serializacao.js, sintaxe.js, morfologia.js, seres.js | criticos.js, dialogo.js, enredo-generico.js, estaticos.js, leitorseres.js, multiverso.js, obra.js, obra.js |
-| psicologia.js | — | index.js |
+| psicologia.js | — | agentes.js, index.js |
 | qualidade.js | criticos.js | analiseobra.js, criticas.js, index.js, intencoes.js, pontuacao.js |
 | re.js | — | camadas.js, eventos.js, index.js, lexico.js, segmentar.js |
 | recuperacao-hibrida.js | lexico-grande.js | index.js |

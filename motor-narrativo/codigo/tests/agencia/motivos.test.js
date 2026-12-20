@@ -1,6 +1,35 @@
 import { describe, it, expect } from 'vitest';
 import * as M from '../../engine/src/index.js';
 
+// v4.98 · P18-A-03 (seção 144): impulso, hábito e compulsão como fontes explícitas
+describe('fontes que agem sem deliberar', () => {
+  it('impulso, hábito e compulsão como fontes explícitas', { timeout: 900000 }, () => {
+    expect(M.FONTES.impulso.gatilhos).toEqual(['provocado', 'impulsivo']); expect(M.FONTES.habito.gatilhos).toEqual(['compulsao', 'repeticao']); // no empate, a compulsão (mais grave) é o gatilho
+    for (const k of ['impulso', 'habito']) expect(M.FONTES[k].deliberada).toBe(false);
+    const base = { necessidades: { fisica: 0.1, material: 0.1, social: 0.1, intelectual: 0 }, tracos: { impulsividade: 0.9, autocontrole: 0.2, prudencia: 0.85, disciplina: 0.3 }, desejos: {}, gostos: {}, padroes: {}, papel: 'aliado', metas: 0, rel: {}, nomes: {}, feridos: [], ferido: false, fama: 0, repeticao: 0, acaoRepetida: null, habitos: [], dissonancias: 0, abalo: 0 };
+    // impulso: provocado (acabou de ser abalado), quem é impulsivo reage na hora; a ação impulsiva tem fonte e gatilho
+    const F = M.criarFontesAgente(); F.atualizar({ ...base, abalo: 2 }, 1);
+    const imp = F.fonteDe('violencia'); expect(imp).toMatchObject({ fonte: 'impulso', deliberada: false, gatilho: 'reagiu na hora ao que acabou de acontecer' }); expect(imp.intensidade).toBeGreaterThan(0.4);
+    const calmo = M.criarFontesAgente(); calmo.atualizar({ ...base, abalo: 2, tracos: { impulsividade: 0.1, autocontrole: 0.9 } }, 1); expect(calmo.ler('impulso')?.intensidade || 0).toBeLessThan(imp.intensidade / 3);
+    // hábito e compulsão: repetir vira hábito; repetir demais, ou depois de agir contra o valor, vira compulsão
+    const H = M.criarFontesAgente(); H.atualizar({ ...base, repeticao: 3, acaoRepetida: 'beber', habitos: ['beber'] }, 2); expect(H.ler('habito').gatilho).toBe('vem fazendo sempre a mesma coisa (beber)');
+    const C = M.criarFontesAgente(); C.atualizar({ ...base, repeticao: 8, acaoRepetida: 'beber', habitos: ['beber'], dissonancias: 2 }, 2); expect(C.ler('habito').gatilho).toBe('não consegue parar de beber'); expect(C.ler('habito').intensidade).toBeGreaterThan(H.ler('habito').intensidade);
+    // o crítico psicológico aceita a ação contra o traço quando a fonte explica — e só então
+    const prudente = M.criarPsique({ tracos: { prudencia: 0.9, autocontrole: 0.3 } }); const arriscada = { contra: { traco: 'prudencia', sentido: -1 } };
+    expect(M.criticoPsicologico(prudente, arriscada, {})).toMatchObject({ ok: false, codigo: 'PSI-FORA-DO-PERSONAGEM' });
+    const ok = M.criticoPsicologico(prudente, arriscada, { fonte: imp }); expect(ok.ok).toBe(true); expect(ok.motivo).toMatch(/instinto e impulso \(reagiu na hora/);
+    const ok2 = M.criticoPsicologico(M.criarPsique({ tracos: { disciplina: 0.9 } }), { contra: { traco: 'disciplina' } }, { fonte: C.ler('habito') }); expect(ok2.ok).toBe(true); expect(ok2.motivo).toMatch(/não consegue parar de beber/);
+    expect(M.criticoPsicologico(prudente, arriscada, { fonte: { fonte: 'impulso', nome: 'impulso', intensidade: 0.1, deliberada: false, gatilho: 'x' } }).ok).toBe(false); // fonte fraca não explica
+    // na obra: a ação repetida que virou hábito tem o hábito como fonte, com o gatilho dela; o hábito não explica outra ação
+    // e cada ação contra um traço forte passa pelo crítico, com a fonte e o motivo registrados (o texto não muda)
+    const o = M.escreverObra({ capitulos: 12, semente: 'r1', universo: 'jujutsu', palavras: 1500 }); const ac = o.agentes.ultimasAcoes;
+    const hab = ac.filter((a) => a.fonte === 'habito'); expect(hab.length).toBeGreaterThan(0);
+    for (const a of hab) expect(a.gatilho).toContain(a.acao.replace(/_/g, ' '));
+    const ct = o.agentes.fontesMotivacionais.contraTraco; expect(ct.aceitas + ct.foraDoPersonagem).toBe(ct.ultimas.length > 0 ? ct.aceitas + ct.foraDoPersonagem : 0);
+    for (const u of ct.ultimas) { expect(['honestidade', 'agressividade', 'prudencia', 'disciplina']).toContain(u.traco); expect(u.fonte).toBeTruthy(); expect(u.gatilho).toBeTruthy(); expect(u.motivo).toMatch(/contraria/); expect(typeof u.aceita).toBe('boolean'); }
+  });
+});
+
 // v4.97 · P18-A-01 (seção 144): o que move o agente, com definição operacional
 describe('fontes motivacionais', () => {
   it('catálogo de fontes motivacionais com definição operacional', { timeout: 600000 }, () => {

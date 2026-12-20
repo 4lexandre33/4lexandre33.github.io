@@ -34,8 +34,8 @@ export const FONTES = Object.freeze({
   honra: { nome: 'honra, identidade e autoimagem', definicao: 'manter a imagem de si e o nome diante dos outros', gatilhos: ['nomeManchado', 'desejoHonra'], intensidade: 0.5, tracos: { orgulho: 0.8 }, decaimento: 0.06, satisfazem: ['treino', 'violencia'], categorias: ['treino', 'violencia', 'politica'], deliberada: true, satisfacao: 'a imagem é restaurada' },
   justica: { nome: 'justiça, vingança e reparação', definicao: 'fazer pagar quem fez mal, reparar o que foi feito', gatilhos: ['ressentimento'], intensidade: 0.6, tracos: { agressividade: 0.4, empatia: -0.2 }, decaimento: 0.03, satisfazem: ['violencia'], categorias: ['violencia', 'politica'], deliberada: true, satisfacao: 'o culpado paga ou é perdoado' },
   medo: { nome: 'medo, aversão e evitação', definicao: 'evitar um perigo, uma pessoa, uma perda', gatilhos: ['temeAlguem', 'ferido'], intensidade: 0.7, tracos: { prudencia: 0.4, risco: -0.4 }, decaimento: 0.12, satisfazem: ['descanso'], categorias: ['descanso', 'engano', 'trabalho'], deliberada: false, satisfacao: 'o perigo fica longe' },
-  impulso: { nome: 'instinto e impulso', definicao: 'reação imediata, sem deliberar', gatilhos: ['impulsivo'], intensidade: 0.5, tracos: { impulsividade: 0.9, autocontrole: -0.5 }, decaimento: 0.5, satisfazem: [], categorias: ['violencia', 'social'], deliberada: false, satisfacao: 'passa sozinho, logo depois do ato' },
-  habito: { nome: 'hábito, compulsão e vício', definicao: 'repetir o que já fez tantas vezes que escapa ao controle', gatilhos: ['repeticao'], intensidade: 0.5, tracos: { disciplina: -0.2 }, decaimento: 0.1, satisfazem: [], categorias: ['treino', 'estudo', 'trabalho', 'social'], deliberada: false, satisfacao: 'só se quebra a sequência' },
+  impulso: { nome: 'instinto e impulso', definicao: 'reação imediata, sem deliberar', gatilhos: ['provocado', 'impulsivo'], intensidade: 0.5, tracos: { impulsividade: 0.9, autocontrole: -0.5 }, decaimento: 0.5, satisfazem: [], categorias: ['violencia', 'social'], deliberada: false, satisfacao: 'passa sozinho, logo depois do ato' },
+  habito: { nome: 'hábito, compulsão e vício', definicao: 'repetir o que já fez tantas vezes que escapa ao controle; compulsão quando repete mesmo contra o próprio valor', gatilhos: ['compulsao', 'repeticao'], intensidade: 0.5, tracos: { disciplina: -0.2 }, decaimento: 0.1, satisfazem: [], categorias: ['treino', 'estudo', 'trabalho', 'social'], deliberada: false, satisfacao: 'só se quebra a sequência' },
   coercao: { nome: 'coerção', definicao: 'agir sob ameaça, chantagem ou ordem de quem manda pela força', gatilhos: ['sobAutoridadeTemida'], intensidade: 0.7, tracos: { orgulho: -0.3 }, decaimento: 0.1, satisfazem: [], categorias: ['politica', 'trabalho', 'violencia'], deliberada: true, satisfacao: 'a ameaça some ou é enfrentada' },
   curiosidade: { nome: 'curiosidade e busca de conhecimento', definicao: 'querer entender o que não entende', gatilhos: ['naoEntende'], intensidade: 0.5, tracos: { curiosidade: 0.9 }, decaimento: 0.1, satisfazem: ['estudo'], categorias: ['estudo'], deliberada: true, satisfacao: 'entendeu' },
   ideologia: { nome: 'ideologia, fé e valores', definicao: 'agir pelo que acredita ser certo, mesmo contra o próprio interesse', gatilhos: ['valorForte'], intensidade: 0.5, tracos: { disciplina: 0.2 }, decaimento: 0.01, satisfazem: ['ideal'], categorias: ['ideal', 'politica', 'cuidado'], deliberada: true, satisfacao: 'o mundo fica mais perto do que acredita' },
@@ -63,7 +63,11 @@ export const SINAIS = Object.freeze({
   temeAlguem: (c) => { const [b, v] = maior(c.rel, (r) => r.medo || 0); return [lim(v / 6), b ? `tem medo de ${c.nomes[b] || b}` : '']; },
   ferido: (c) => [c.ferido ? 0.8 : 0, 'está ferido'],
   impulsivo: (c) => [lim((c.tracos.impulsividade ?? 0.5) * 1.6 - 0.6), 'é de agir sem pensar'],
-  repeticao: (c) => [lim(((c.repeticao ?? 0) - 1) / 4), 'vem fazendo sempre a mesma coisa'],
+  repeticao: (c) => [lim(((c.repeticao ?? 0) - 1) / 4), c.acaoRepetida ? `vem fazendo sempre a mesma coisa (${fala(c.acaoRepetida)})` : 'vem fazendo sempre a mesma coisa'],
+  // v4.98 · P18-A-03: compulsão = o hábito que continua mesmo depois de agir contra o próprio valor (dissonância), ou que passou muito da conta
+  compulsao: (c) => { const h = c.acaoRepetida && (c.habitos || []).includes(c.acaoRepetida); const v = h ? lim(((c.repeticao ?? 0) - 4) / 3 + (c.dissonancias ?? 0) * 0.35, 0, 1.6) : 0; /* a compulsão pode passar de 1: escapa ao controle mais que o hábito */ return [v, `não consegue parar de ${fala(c.acaoRepetida || 'repetir')}`]; },
+  // impulso disparado por algo que acabou de acontecer (um abalo, uma ferida), na medida da impulsividade
+  provocado: (c) => [lim(((c.abalo ?? 0) * 0.6 + (c.ferido ? 0.3 : 0)) * (0.4 + (c.tracos.impulsividade ?? 0.5))), (c.abalo ?? 0) > 0 ? 'reagiu na hora ao que acabou de acontecer' : 'reagiu na hora à dor'],
   sobAutoridadeTemida: (c) => { const [b, v] = maior(c.rel, (r) => Math.min(r.autoridade || 0, r.medo || 0)); return [lim(v / 4), b ? `${c.nomes[b] || b} manda e ele teme` : '']; },
   naoEntende: (c) => [Math.max(c.necessidades.intelectual ?? 0, lim((c.tracos.curiosidade ?? 0.5) - 0.3)), 'há algo que não entende'],
   valorForte: (c) => { const [v, n] = topo(Object.fromEntries(Object.entries(c.padroes).map(([k, x]) => [k, Math.abs(x)]))); return [v ? lim((n - 6) / 4) : 0, v ? `acredita em ${v}` : '']; },
@@ -73,6 +77,7 @@ export const SINAIS = Object.freeze({
   cansado: (c) => [lim((c.necessidades.fisica ?? 0) - 0.3), 'quer conforto'],
   gostoForte: (c) => { const [g, v] = topo(c.gostos); return [g ? lim((v - 5) / 5) : 0, g ? `gosta de ${g}` : '']; },
 });
+const fala = (acao) => String(acao).replace(/_/g, ' ').replace(/ G$/, ' o protagonista');
 const topo = (o = {}) => Object.entries(o).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0] || [null, 0];
 const maior = (rel = {}, f) => { let m = [null, 0]; for (const [b, r] of Object.entries(rel).sort((x, y) => x[0].localeCompare(y[0]))) { const v = f(r); if (v > m[1]) m = [b, v]; } return m; };
 
@@ -110,16 +115,17 @@ export function criarFontesAgente(fontes = FONTES, E = { at: {}, n: 0 }) {
     atualizar(c, cap) {
       for (const [id, f] of Object.entries(fontes)) {
         let melhor = [0, null]; const base = intensidadeBase(f, c.tracos); const pg = f.porCategoria ? {} : null;
-        for (const g of f.gatilhos) { const [v, txt] = SINAIS[g](c); if (v > melhor[0]) melhor = [v, txt]; if (pg && v > 0.05) pg[g] = [r3(base * v), txt]; }
-        const alvo = r3(base * melhor[0]); const x = at[id];
+        for (const g of f.gatilhos) { const [v, txt] = SINAIS[g](c); if (v > melhor[0]) melhor = [v, txt]; if (pg && v > 0.05) pg[g] = [r3(Math.min(1, base * v)), txt]; }
+        const alvo = r3(Math.min(1, base * melhor[0])); const x = at[id];
         if (alvo > 0.05 && (!x || alvo >= x.i)) { if (!x || x.i < 0.05) E.n++; at[id] = { i: alvo, gatilho: melhor[1], desde: x && x.i >= 0.05 ? x.desde : cap, ultimo: cap, ...(pg ? { pg } : {}) }; }
         else if (x) { x.i = r3(x.i * (1 - f.decaimento)); if (x.pg) for (const g of Object.keys(x.pg)) x.pg[g][0] = r3(x.pg[g][0] * (1 - f.decaimento)); if (x.i < 0.02) delete at[id]; }
       }
     },
     satisfazer(categoria, cap) { const apagadas = []; for (const [id, f] of Object.entries(fontes)) if (at[id] && f.satisfazem.includes(categoria)) { at[id].i = r3(at[id].i * 0.4); if (at[id].pg) for (const g of Object.keys(at[id].pg)) at[id].pg[g][0] = r3(at[id].pg[g][0] * 0.4); at[id].satisfeita = cap; apagadas.push(id); } return apagadas; },
-    fonteDe(categoria, { meta = false } = {}) {
+    fonteDe(categoria, { meta = false, excluir = [] } = {}) {
       let m = null;
       for (const [id, x] of Object.entries(at)) {
+        if (excluir.includes(id)) continue;
         const f = fontes[id]; let i = x.i; let gat = x.gatilho;
         // a fonte com sub-tipos (necessidade) responde pelo gatilho da categoria: a vontade de companhia não vem do corpo cansado
         if (f.porCategoria) { const g = f.porCategoria[categoria]; const sub = g && x.pg?.[g]; if (sub) { i = sub[0]; gat = sub[1]; } else i *= 0.25; }
@@ -128,6 +134,8 @@ export function criarFontesAgente(fontes = FONTES, E = { at: {}, n: 0 }) {
       return m && m.v > 0 ? { fonte: m.fonte, nome: fontes[m.fonte].nome, gatilho: m.gatilho, intensidade: m.intensidade, deliberada: m.deliberada } : { fonte: 'impulso', nome: fontes.impulso?.nome || 'impulso', gatilho: 'sem motivo maior: agiu no impulso', intensidade: 0, deliberada: false };
     },
     ativas(k = 3) { return Object.entries(at).sort((a, b) => b[1].i - a[1].i || a[0].localeCompare(b[0])).slice(0, k).map(([id, x]) => ({ fonte: id, intensidade: x.i, gatilho: x.gatilho, desde: x.desde })); },
+    /** A ativação de uma fonte: { fonte, nome, intensidade, gatilho, deliberada } ou null. */
+    ler(id) { const x = at[id]; const f = fontes[id]; return x && f ? { fonte: id, nome: f.nome, intensidade: x.i, gatilho: x.gatilho, deliberada: f.deliberada } : null; },
     ativacoes: () => E.n,
     estado: () => E,
   };

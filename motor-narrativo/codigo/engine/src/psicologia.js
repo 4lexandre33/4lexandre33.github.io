@@ -144,13 +144,20 @@ export function conflitoInterno(psi, { cap = 0, opcoes, limiar = 0.15, motivacao
 /**
  * C-03 · crítico psicológico com contexto: uma ação contra um traço forte é "fora do personagem" só quando nada no
  * contexto a explica (motivação forte, emoção do momento, pressão social, autocontrole esgotado).
- * acao: { contra: { traco, sentido: -1|1 } }, contexto: { motivacao (0..1), emocao (0..1), pressao (0..1) }.
+ * acao: { contra: { traco, sentido: -1|1 } }, contexto: { motivacao (0..1), emocao (0..1), pressao (0..1), fonte }.
+ * v4.98 · P18-A-03: `contexto.fonte` ({ fonte, nome, intensidade, gatilho, deliberada }) é a fonte motivacional da ação
+ * (fontes.js). Impulso, hábito e compulsão, as fontes que agem sem deliberar, explicam a ação contra o traço justamente
+ * porque passam por cima dele: o hábito de quem é disciplinado, o impulso de quem é prudente. Fonte deliberada (dever,
+ * medo de alguém, lealdade) entra como motivação comum.
  */
 export function criticoPsicologico(psi, acao, contexto = {}, cap = 0) {
   const t = acao.contra?.traco; if (!t) return { ok: true, motivo: 'a ação não contraria traço' };
   const forca = Math.abs(psi.traco(t, cap) - 0.5) * 2; // 0 (neutro) .. 1 (extremo)
   if (forca < 0.4) return { ok: true, motivo: `${t} é um traço fraco nesta pessoa (${forca.toFixed(2)}): agir contra não é sair do personagem` };
-  const explicacao = [['motivação', contexto.motivacao || 0], ['emoção do momento', (contexto.emocao || 0) * (1 - psi.ler('autocontrole', 'reserva', cap) * 0.5)], ['pressão social', (contexto.pressao || 0) * psi.traco('sociabilidade', cap)]].sort((a, b) => b[1] - a[1]);
+  const f = contexto.fonte; const fi = f && f.intensidade > 0 ? f.intensidade : 0;
+  // a fonte que não delibera vale por inteiro (e um pouco mais quando o autocontrole está gasto); a deliberada, como motivação
+  const fonteExp = f && fi ? [[f.deliberada === false ? `${f.nome || f.fonte} (${f.gatilho || 'sem gatilho'})` : `motivação: ${f.nome || f.fonte} (${f.gatilho || 'sem gatilho'})`, f.deliberada === false ? Math.min(1, fi * (1.15 - psi.ler('autocontrole', 'reserva', cap) * 0.3)) : fi * 0.9]] : [];
+  const explicacao = [...fonteExp, ['motivação', contexto.motivacao || 0], ['emoção do momento', (contexto.emocao || 0) * (1 - psi.ler('autocontrole', 'reserva', cap) * 0.5)], ['pressão social', (contexto.pressao || 0) * psi.traco('sociabilidade', cap)]].sort((a, b) => b[1] - a[1]);
   const peso = explicacao[0][1] + explicacao.slice(1).reduce((s, x) => s + x[1] * 0.3, 0);
   if (peso >= forca * 0.8) return { ok: true, motivo: `contraria ${t} (${forca.toFixed(2)}), explicado por ${explicacao[0][0]} (${explicacao[0][1].toFixed(2)})` };
   return { ok: false, codigo: 'PSI-FORA-DO-PERSONAGEM', motivo: `contraria ${t} (${forca.toFixed(2)}) sem motivo no contexto (maior: ${explicacao[0][0]} ${explicacao[0][1].toFixed(2)})` };

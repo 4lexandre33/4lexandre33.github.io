@@ -2,6 +2,34 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 98 · 2026-12-20 · v4.98.0 · P18-A-03 (impulso, hábito e compulsão como fontes explícitas)
+
+- **Antes:** o impulso só acendia pelo traço, sem relação com o momento. O hábito dava o gatilho da última ação repetida a qualquer ação: "conviver" saía com "vem fazendo sempre a mesma coisa (atender feridos)". Não havia compulsão, e o crítico psicológico (`criticoPsicologico`) ignorava a fonte.
+- **O que foi feito:**
+  - **`fontes.js`:**
+    - novo gatilho `provocado` para o impulso: ele acende quando o agente acabou de ser abalado ou ferido, na medida da impulsividade ("reagiu na hora ao que acabou de acontecer");
+    - novo gatilho `compulsao` para o hábito: é o hábito que continua depois de agir contra o próprio valor, ou que passou muito da conta ("não consegue parar de beber"). Pode passar do hábito comum, até 0,86, e vence no empate;
+    - o gatilho de repetição diz qual ação se repete;
+    - `fonteDe` ganhou `excluir`, e o novo `ler(fonte)` dá a ativação de uma fonte.
+  - **`agentes.js`:**
+    - o hábito só explica a ação que está sendo repetida;
+    - a ação que já virou hábito e se repete pela terceira vez tem o hábito, ou a compulsão, como fonte explícita, em qualquer categoria (r1: Yaga ensinando os alunos, Shoko atendendo os feridos);
+    - cada ação contra um traço forte (enganar sendo honesto, atacar sendo pacífico, arriscar sendo prudente, descansar por hábito sendo disciplinado) passa pelo crítico psicológico, com a fonte como contexto. O resultado sai em `fontesMotivacionais.contraTraco`: aceitas, fora do personagem, explicadas por fonte e as últimas 10 com motivo;
+    - o contador `dissonancias` por agente alimenta a compulsão.
+  - **`psicologia.js`:** o crítico recebe `contexto.fonte`. A fonte que não delibera (impulso, hábito, compulsão) conta por inteiro, e um pouco mais com o autocontrole gasto, porque passa por cima do traço. A fonte deliberada conta como motivação. O motivo aceito diz qual fonte explicou e o gatilho.
+- **O que a obra mostrou:**
+  - Nas sementes r1 a r7, as ações contra o traço foram de 0 a 5 por obra, todas de agentes prudentes arriscando (Toji, Brás) por missão (0,41). O crítico as marca como **fora do personagem**: a missão não chega a 0,8 da força do traço.
+  - Isso fica registrado, não mexe no texto. É uma pista para a reavaliação contínua (seção 146) e para os critérios decidirem com a fonte.
+  - Impulso dominante não apareceu nessas obras, porque não houve personagem impulsivo provocado. O caso é coberto no teste com um agente construído.
+- **Texto:** idêntico (hash do piloto 51b0f328). **Desempenho:** a memória por estrutura foi de 2,480 MB contra 2,481; o tempo ficou dentro do ruído.
+- **Teste:** `tests/agencia/motivos.test.js › impulso, hábito e compulsão como fontes explícitas`. Verifica:
+  - o impulso provocado vira a fonte de uma ação violenta, com gatilho, e é bem mais fraco em quem é calmo;
+  - o hábito dá lugar à compulsão;
+  - o crítico rejeita a ação arriscada do prudente sem fonte, aceita com o impulso ou a compulsão, e rejeita com um impulso fraco;
+  - na obra, as ações por hábito citam a própria ação, e cada ação contra o traço tem fonte, gatilho e motivo.
+- **Suíte:** 552 passaram, mais 2 falhas esperadas. **Site:** em duas partes, pelo mesmo pico de memória no passo v2.1; as duas passaram, com as retomadas de checkpoint IDÊNTICAS e nenhum erro.
+- **Fecha a macro P18-A** (REQ-SEC-144).
+
 ## Incremento 97 · 2026-12-20 · v4.97.0 · P18-A-01 (catálogo de fontes motivacionais com definição operacional)
 
 - **Antes:** o que move cada agente estava espalhado: necessidades em `agentes.js`, os 16 desejos em `motivos.js`, medo e dívida como dimensões de relação. Nenhuma escolha dizia de onde vinha.

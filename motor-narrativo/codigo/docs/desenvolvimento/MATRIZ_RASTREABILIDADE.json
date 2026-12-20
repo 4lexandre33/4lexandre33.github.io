@@ -2801,9 +2801,25 @@
    "P18-A"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/agencia/motivos.test.js › catálogo de fontes motivacionais com definição operacional",
+    "data": "2026-12-20"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/agencia/motivos.test.js › critérios de avaliação separados das fontes",
+    "data": "2026-12-20"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/agencia/motivos.test.js › impulso, hábito e compulsão como fontes explícitas",
+    "data": "2026-12-20"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-145",

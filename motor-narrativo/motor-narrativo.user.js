@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      4.97.0
+// @version      4.98.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -988,7 +988,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.97.0";
+  var VERSAO = "4.98.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -1199,20 +1199,20 @@ pousar|pardal libélula corvo vespa
     const mask = new Array(n).fill(false);
     const comecaComTravessao = /^[—–]|^-\s/.test(paragrafo);
     if (comecaComTravessao) {
-      let fala = true;
+      let fala2 = true;
       for (let i = 0; i < n; i++) {
         const c = paragrafo[i];
         const ehTravessao = TRAVESSOES.includes(c) || c === "-" && (i === 0 || paragrafo[i - 1] === " ") && paragrafo[i + 1] === " ";
         if (ehTravessao && i > 0) {
           const antes = paragrafo.slice(0, i).trimEnd();
           const depois = paragrafo.slice(i + 1).trimStart();
-          if (!fala && /[.!?…]$/.test(antes) && /^[A-ZÀ-Ý]/.test(depois)) {
-            fala = !u(/^(ele|ela|eles|elas|[A-ZÀ-Ý][\wÀ-ÿ]+\s+(se\s+)?\w+(ou|eu|iu|ava|ia)\b)/i).test(depois);
+          if (!fala2 && /[.!?…]$/.test(antes) && /^[A-ZÀ-Ý]/.test(depois)) {
+            fala2 = !u(/^(ele|ela|eles|elas|[A-ZÀ-Ý][\wÀ-ÿ]+\s+(se\s+)?\w+(ou|eu|iu|ava|ia)\b)/i).test(depois);
           } else {
-            fala = !fala;
+            fala2 = !fala2;
           }
         }
-        mask[i] = fala;
+        mask[i] = fala2;
       }
       return mask;
     }
@@ -1259,15 +1259,15 @@ pousar|pardal libélula corvo vespa
             if (mask[i]) falaN++;
           }
         }
-        const fala = letras ? falaN / letras : 0;
+        const fala2 = letras ? falaN / letras : 0;
         frases.push({
           texto: limpo,
           inicio: p.inicio + ini,
           fim: p.inicio + fim,
           paragrafo: iPar,
           // começa dentro de uma fala ("— Vamos? — disse ele.") ou é quase toda fala
-          tipo: mask[ini] && fala > 0.2 || fala >= 0.5 ? "dialogo" : "narracao",
-          fala
+          tipo: mask[ini] && fala2 > 0.2 || fala2 >= 0.5 ? "dialogo" : "narracao",
+          fala: fala2
         });
       }
     });
@@ -6598,9 +6598,9 @@ N11.extincao 0.5: sumir desaparecer
       if (L3 && L3.confianca >= 0.4 && L3.semelhanca >= SEM_MIN) add2(L3.n, L3.papel, 0.3 + 0.3 * L3.confianca, `protótipos (${Math.round(L3.confianca * 100)}%): parecida com "${L3.vizinhos[0].texto}"`, { prototipo: true });
     }
     if (f.tipo === "dialogo") {
-      const fala = falaPura(f);
-      if (u(/\b(vou te|vou lhe|vai pagar|vai se arrepender|se você|se der mais|ou eu|você vai morrer|eu te mato)\b/i).test(fala)) add2("N2", "ameaca", 0.62, "ameaça na fala");
-      else if (u(/\b(prometo|juro)\b/i).test(fala)) add2("N3", "intencao", 0.5, "promessa na fala");
+      const fala2 = falaPura(f);
+      if (u(/\b(vou te|vou lhe|vai pagar|vai se arrepender|se você|se der mais|ou eu|você vai morrer|eu te mato)\b/i).test(fala2)) add2("N2", "ameaca", 0.62, "ameaça na fala");
+      else if (u(/\b(prometo|juro)\b/i).test(fala2)) add2("N3", "intencao", 0.5, "promessa na fala");
     }
     return c;
   }
@@ -6816,7 +6816,7 @@ N11.extincao 0.5: sumir desaparecer
       out.ativas.push({ funcao: nome, d: FUNCAO_PARA_D[nome], sub: sub3 });
     }
     const rep = fn.representar || {};
-    const fala = f.tipo === "dialogo" || rep.ativo && ["fala_direta", "fala_relatada", "fala_livre"].includes(rep.subtipo);
+    const fala2 = f.tipo === "dialogo" || rep.ativo && ["fala_direta", "fala_relatada", "fala_livre"].includes(rep.subtipo);
     let d = FUNCAO_PARA_D[f.dominante] || "D1";
     let sub2 = null;
     let dominante = f.dominante;
@@ -6831,7 +6831,7 @@ N11.extincao 0.5: sumir desaparecer
       }
       out.controle = FUNCAO_PARA_D[f.dominante];
     }
-    if (fala) {
+    if (fala2) {
       d = "D5";
       if (f.tipo === "dialogo") {
         const t = falaPura(f);
@@ -6878,7 +6878,7 @@ N11.extincao 0.5: sumir desaparecer
       if (d === "D7" && !sub2) sub2 = "D7.1";
       if (d === "D8" && !sub2) sub2 = "D8.3";
     }
-    if (!fala && f.tipo === "narracao" && ANTES.test(f.texto) && /\b(fora|foram|tinha|tinham|havia|haviam|\p{L}+ara|\p{L}+era|\p{L}+ira)\b/u.test(f.texto) && !fn.interiorizar?.ativo) {
+    if (!fala2 && f.tipo === "narracao" && ANTES.test(f.texto) && /\b(fora|foram|tinha|tinham|havia|haviam|\p{L}+ara|\p{L}+era|\p{L}+ira)\b/u.test(f.texto) && !fn.interiorizar?.ativo) {
       d = "D3";
       sub2 = "D3.2";
     }
@@ -9103,8 +9103,8 @@ N11.extincao 0.5: sumir desaparecer
     honra: { nome: "honra, identidade e autoimagem", definicao: "manter a imagem de si e o nome diante dos outros", gatilhos: ["nomeManchado", "desejoHonra"], intensidade: 0.5, tracos: { orgulho: 0.8 }, decaimento: 0.06, satisfazem: ["treino", "violencia"], categorias: ["treino", "violencia", "politica"], deliberada: true, satisfacao: "a imagem é restaurada" },
     justica: { nome: "justiça, vingança e reparação", definicao: "fazer pagar quem fez mal, reparar o que foi feito", gatilhos: ["ressentimento"], intensidade: 0.6, tracos: { agressividade: 0.4, empatia: -0.2 }, decaimento: 0.03, satisfazem: ["violencia"], categorias: ["violencia", "politica"], deliberada: true, satisfacao: "o culpado paga ou é perdoado" },
     medo: { nome: "medo, aversão e evitação", definicao: "evitar um perigo, uma pessoa, uma perda", gatilhos: ["temeAlguem", "ferido"], intensidade: 0.7, tracos: { prudencia: 0.4, risco: -0.4 }, decaimento: 0.12, satisfazem: ["descanso"], categorias: ["descanso", "engano", "trabalho"], deliberada: false, satisfacao: "o perigo fica longe" },
-    impulso: { nome: "instinto e impulso", definicao: "reação imediata, sem deliberar", gatilhos: ["impulsivo"], intensidade: 0.5, tracos: { impulsividade: 0.9, autocontrole: -0.5 }, decaimento: 0.5, satisfazem: [], categorias: ["violencia", "social"], deliberada: false, satisfacao: "passa sozinho, logo depois do ato" },
-    habito: { nome: "hábito, compulsão e vício", definicao: "repetir o que já fez tantas vezes que escapa ao controle", gatilhos: ["repeticao"], intensidade: 0.5, tracos: { disciplina: -0.2 }, decaimento: 0.1, satisfazem: [], categorias: ["treino", "estudo", "trabalho", "social"], deliberada: false, satisfacao: "só se quebra a sequência" },
+    impulso: { nome: "instinto e impulso", definicao: "reação imediata, sem deliberar", gatilhos: ["provocado", "impulsivo"], intensidade: 0.5, tracos: { impulsividade: 0.9, autocontrole: -0.5 }, decaimento: 0.5, satisfazem: [], categorias: ["violencia", "social"], deliberada: false, satisfacao: "passa sozinho, logo depois do ato" },
+    habito: { nome: "hábito, compulsão e vício", definicao: "repetir o que já fez tantas vezes que escapa ao controle; compulsão quando repete mesmo contra o próprio valor", gatilhos: ["compulsao", "repeticao"], intensidade: 0.5, tracos: { disciplina: -0.2 }, decaimento: 0.1, satisfazem: [], categorias: ["treino", "estudo", "trabalho", "social"], deliberada: false, satisfacao: "só se quebra a sequência" },
     coercao: { nome: "coerção", definicao: "agir sob ameaça, chantagem ou ordem de quem manda pela força", gatilhos: ["sobAutoridadeTemida"], intensidade: 0.7, tracos: { orgulho: -0.3 }, decaimento: 0.1, satisfazem: [], categorias: ["politica", "trabalho", "violencia"], deliberada: true, satisfacao: "a ameaça some ou é enfrentada" },
     curiosidade: { nome: "curiosidade e busca de conhecimento", definicao: "querer entender o que não entende", gatilhos: ["naoEntende"], intensidade: 0.5, tracos: { curiosidade: 0.9 }, decaimento: 0.1, satisfazem: ["estudo"], categorias: ["estudo"], deliberada: true, satisfacao: "entendeu" },
     ideologia: { nome: "ideologia, fé e valores", definicao: "agir pelo que acredita ser certo, mesmo contra o próprio interesse", gatilhos: ["valorForte"], intensidade: 0.5, tracos: { disciplina: 0.2 }, decaimento: 0.01, satisfazem: ["ideal"], categorias: ["ideal", "politica", "cuidado"], deliberada: true, satisfacao: "o mundo fica mais perto do que acredita" },
@@ -9151,7 +9151,15 @@ N11.extincao 0.5: sumir desaparecer
     },
     ferido: (c) => [c.ferido ? 0.8 : 0, "está ferido"],
     impulsivo: (c) => [lim((c.tracos.impulsividade ?? 0.5) * 1.6 - 0.6), "é de agir sem pensar"],
-    repeticao: (c) => [lim(((c.repeticao ?? 0) - 1) / 4), "vem fazendo sempre a mesma coisa"],
+    repeticao: (c) => [lim(((c.repeticao ?? 0) - 1) / 4), c.acaoRepetida ? `vem fazendo sempre a mesma coisa (${fala(c.acaoRepetida)})` : "vem fazendo sempre a mesma coisa"],
+    // v4.98 · P18-A-03: compulsão = o hábito que continua mesmo depois de agir contra o próprio valor (dissonância), ou que passou muito da conta
+    compulsao: (c) => {
+      const h2 = c.acaoRepetida && (c.habitos || []).includes(c.acaoRepetida);
+      const v = h2 ? lim(((c.repeticao ?? 0) - 4) / 3 + (c.dissonancias ?? 0) * 0.35, 0, 1.6) : 0;
+      return [v, `não consegue parar de ${fala(c.acaoRepetida || "repetir")}`];
+    },
+    // impulso disparado por algo que acabou de acontecer (um abalo, uma ferida), na medida da impulsividade
+    provocado: (c) => [lim(((c.abalo ?? 0) * 0.6 + (c.ferido ? 0.3 : 0)) * (0.4 + (c.tracos.impulsividade ?? 0.5))), (c.abalo ?? 0) > 0 ? "reagiu na hora ao que acabou de acontecer" : "reagiu na hora à dor"],
     sobAutoridadeTemida: (c) => {
       const [b, v] = maior(c.rel, (r) => Math.min(r.autoridade || 0, r.medo || 0));
       return [lim(v / 4), b ? `${c.nomes[b] || b} manda e ele teme` : ""];
@@ -9170,6 +9178,7 @@ N11.extincao 0.5: sumir desaparecer
       return [g ? lim((v - 5) / 5) : 0, g ? `gosta de ${g}` : ""];
     }
   });
+  var fala = (acao) => String(acao).replace(/_/g, " ").replace(/ G$/, " o protagonista");
   var topo = (o = {}) => Object.entries(o).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0] || [null, 0];
   var maior = (rel2 = {}, f) => {
     let m = [null, 0];
