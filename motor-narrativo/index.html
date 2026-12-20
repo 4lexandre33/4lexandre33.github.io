@@ -3754,7 +3754,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.94.0";
+  var VERSAO = "4.95.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -25868,7 +25868,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.94.0";
+  var VERSAO_CHECKPOINT = "4.95.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v) => verboDoMundo(v.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v) => !verboDoMundo(v.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -27681,7 +27681,71 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
           const cq = DLG.consequencias(ato);
           if (cq.relacao) pauta.rel.push({ de: g() < 0.5 ? "G" : outro0, ato, campo: cq.relacao[0], delta: cq.relacao[1] });
         }
+        if (EXP.atoForcado && (!EXP.interlocutorForcado || P4[outro0].nome === EXP.interlocutorForcado) && !pauta.rel.length) {
+          const cq = DLG.consequencias(EXP.atoForcado);
+          if (cq.relacao) pauta.rel.push({ de: "G", ato: EXP.atoForcado, campo: cq.relacao[0], delta: cq.relacao[1] });
+        }
         return pauta;
+      };
+      const REACAO2 = { negativa: ["fechou a cara e não respondeu", "desviou o olhar e ficou quieto um tempo", "apertou os lábios, e a resposta não veio", "ouviu em silêncio, e alguma coisa no rosto se fechou", "virou o rosto para o outro lado", "cruzou os braços e não olhou mais para ele"], positiva: ["ficou em silêncio um instante, e o rosto se desfez um pouco", "baixou os olhos, sem saber o que fazer com aquilo", "demorou a responder, mas não desviou o olhar"], medo: ["deu meio passo para trás sem perceber", "engoliu em seco e não disse nada"] };
+      const CONSEQ_NEG = ["Pelo resto do dia, {O} quase não falou com {F}.", "Depois disso, {O} passou a responder {F} só com o necessário.", "Até a noite, {O} evitou ficar no mesmo cômodo que {F}."];
+      const usoReacao = /* @__PURE__ */ new Map();
+      const dramatizarAto = (ato, de, ouv, cap02) => {
+        if (!P4[de] || !P4[ouv]) return null;
+        const cq = DLG.consequencias(ato);
+        const val2 = ato === "ameacar" ? "medo" : (cq.emocao ?? (cq.relacao?.[1] ?? 0)) < 0 ? "negativa" : "positiva";
+        const dr = cont.dramatizacao || (cont.dramatizacao = { dramatizadas: 0, semFala: 0, porAto: {} });
+        let linha = null;
+        for (let tentativa = 0; tentativa < 3 && !linha; tentativa++) {
+          let l = DLG.realizar(ato, ctx.topico);
+          if (!l) break;
+          l = DLG.vozear(l, ato, de, ouv).texto;
+          const dic = DLG.dicendi(ato) || "disse";
+          const corpo = /[?!]$/.test(l) ? l : l.replace(/\.$/, "");
+          const [verbo, ...modo] = dic.split(", ");
+          if (frase(`— ${corpo} — ${verbo} ${P4[de].nome}${modo.length ? ", " + modo.join(", ") : ""}.`, { tipo: "fala", quem: de, para: ouv, ato, fonte: "dramatização: fala", funcao: "dialogar" }, "medio")) linha = l;
+        }
+        if (!linha) {
+          dr.semFala++;
+          return null;
+        }
+        DLG.registrar(ato, de, ouv, linha);
+        let respondeu = false;
+        if (val2 !== "positiva" && PARES[ato]) {
+          for (const resp of PARES[ato]) {
+            let l2 = DLG.realizar(resp, ctx.topico);
+            if (!l2) continue;
+            l2 = DLG.vozear(l2, resp, ouv, de).texto;
+            const c2 = /[?!]$/.test(l2) ? l2 : l2.replace(/\.$/, "");
+            const [v2, ...m2] = (DLG.dicendi(resp) || "respondeu").split(", ");
+            if (frase(`— ${c2} — ${v2} ${P4[ouv].nome}${m2.length ? ", " + m2.join(", ") : ""}.`, { tipo: "fala", quem: ouv, para: de, ato: resp, fonte: "dramatização: resposta", funcao: "dialogar" }, "medio")) {
+              DLG.registrar(resp, ouv, de, l2);
+              dr.respostas = (dr.respostas || 0) + 1;
+              respondeu = true;
+              break;
+            }
+          }
+        }
+        const formas2 = REACAO2[val2].filter((fm) => !respondeu || !/respond|resposta/.test(fm)).sort((x, y) => (usoReacao.get(x) || 0) - (usoReacao.get(y) || 0));
+        let reagiu = false;
+        for (const fm of formas2) {
+          for (const ab of ["", "Por um instante, "]) {
+            const nm = ab ? P4[ouv].nome : P4[ouv].nome;
+            if (frase(`${ab}${nm} ${fm}.`, { tipo: "acao", quem: ouv, fonte: "dramatização: reação", funcao: "representar" }, "medio")) {
+              reagiu = true;
+              usoReacao.set(fm, (usoReacao.get(fm) || 0) + 1);
+              break;
+            }
+          }
+          if (reagiu) break;
+        }
+        if (!reagiu) dr.semReacao = (dr.semReacao || 0) + 1;
+        if (val2 !== "positiva" && reagiu && !CONSEQ_NEG.map((c2) => c2.replace("{O}", P4[ouv].nome).replace("{F}", P4[de].nome)).some((c2) => frase(c2, { tipo: "consequencia", quem: ouv, fonte: "dramatização: consequência" }, "medio"))) dr.semConsequencia = (dr.semConsequencia || 0) + 1;
+        dr.dramatizadas++;
+        dr.porAto[ato] = (dr.porAto[ato] || 0) + 1;
+        (dr.ultimas || (dr.ultimas = [])).push({ cap: cap02, ato, de: P4[de].nome, para: P4[ouv].nome, linha });
+        if (dr.ultimas.length > 12) dr.ultimas.shift();
+        return { linha, val: val2 };
       };
       const fecharPauta = () => {
         if (!DEC || !PAUTA) return;
@@ -27708,8 +27772,11 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         }
         for (const r of Pt.rel) {
           const ouvinte = r.de === "G" ? Pt.outro : "G";
-          mudarRel(ouvinte, r.de, r.campo, r.delta, Pt.cap, "conversa: " + r.ato);
+          const dr = EXP.semDramatizacao || Math.abs(r.delta) < 1 || !EXP.dramatizarTodos && r.delta > 0 && r.campo !== "medo" ? null : dramatizarAto(r.ato, r.de, ouvinte, Pt.cap);
+          const causaR = "conversa: " + r.ato;
+          mudarRel(ouvinte, r.de, r.campo, r.delta, Pt.cap, causaR);
           NUC.confirmar();
+          if (dr) Object.assign(cont.dramatizacao.ultimas.at(-1), { campo: r.campo, delta: r.delta, causa: `${causaR} · fala: "${dr.linha.slice(0, 50)}"`, emocao: dr.val });
           const em2 = DLG.consequencias(r.ato).emocao;
           if (em2) AF.sentir({ quem: ouvinte, desej: em2, importancia: 0.35, causador: r.de, cap: Pt.cap, causa: "o que " + P4[r.de].nome + " disse" });
         }
@@ -29587,6 +29654,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       retorica: cont.retorica || null,
       pragmatica: cont.pragmatica || null,
       duracao: cont.duracao || null,
+      dramatizacao: EXP.semDramatizacao ? null : { dramatizadas: 0, semFala: 0, porAto: {}, ...cont.dramatizacao, ultimas: cont.dramatizacao?.ultimas || [] },
       finalidadesDescricao: cont.finalidades || null,
       descricoesSemFinalidade: cont.descricoesSemFinalidade || 0,
       // v4.60–61

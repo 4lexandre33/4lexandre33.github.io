@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.95 · Dramatização: intenção → fala → reação → mudança (especificação mestra v6, incremento 95)
+
+- O ato de fala que fere a relação (acusar, ameaçar) deixa de ser aplicado calado. Ele vira cena: a fala de quem diz, a resposta de quem ouve, a reação no gesto, a mudança de relação com a causa citando a fala e a consequência no resto do dia. A contagem fica em `continuidade.dramatizacao`. Os atos de afeto ficam no experimento `dramatizarTodos`. No A/B, com 8 capítulos, multi +0,08 (t +2,2), e com 24 capítulos, neutro.
+
 ## v4.94 · Mostrar, contar ou resumir pela importância (especificação mestra v6, incremento 94)
 
 - Cada cena recebe uma importância (pelo tipo e por ser a central do capítulo) e um modo: mostrar, contar ou resumir. O modo é registrado na quebra de cena e em `continuidade.duracao`. A redistribuição do espaço pelo modo (mais palavras para a importante, menos para a trivial) fica no experimento `duracaoPorImportancia`: no A/B, as notas pioraram. O texto padrão não muda.
