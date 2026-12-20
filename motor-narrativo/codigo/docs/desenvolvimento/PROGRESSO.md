@@ -2,6 +2,31 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 92 · 2026-12-19 · v4.92.0 · P08-C-04 (intensidade retórica com pré-condição)
+
+- **Antes:** a seção 77 já estava quase toda feita desde a v4.61 (BUG-027, `retorica.js`): as sete expressões de importância têm pré-condição, a destacável sai e a não destacável recusa a frase. "Então tudo mudou" pede um desfecho com evento transformador, e "pela primeira vez" pede que o mesmo tipo de evento do mesmo agente não tenha acontecido antes. Faltava uma coisa: a forma relativa, "pela primeira vez em dias/semanas/meses/anos/muito tempo", ficava de fora da verificação. E todas as afirmações de primeira vez que sobram no texto são dessa forma: 35 em 8 obras de 24 capítulos (por exemplo, "Ninguém o seguiu; pela primeira vez em dias, ele respirou fundo.").
+- **Caminho:** comecei escrevendo um módulo novo para a seção 77 antes de ver que `retorica.js` já a cobria. Desfiz o módulo, e a mudança ficou como extensão do que existia.
+- **O que foi feito** (`engine/src/retorica.js`, `obra.js`):
+  - **Pré-condição para a forma relativa** (`primeira_vez_relativa`): a afirmação é a oração que contém a expressão (`clausulaAfirmada`: "ele respirou fundo", não a frase inteira).
+    - Ela só se sustenta se nada parecido foi narrado, nem afirmado como primeira vez, dentro da janela que ela mesma declara, em dias da história: dias = 7, semanas = 30, meses = 180, anos = 730, muito tempo = 365 (`JANELA_PRIMEIRA_VEZ`).
+    - "Parecido" quer dizer pelo menos 70% das palavras de conteúdo da afirmação (e no mínimo duas) presentes na outra frase.
+    - Sem sustentação, a expressão sai e a frase fica: "Ninguém o seguiu; ele respirou fundo."
+  - **Histórico retórico** (`criarHistoricoRetorico`): as 1.500 frases narradas mais recentes e as afirmações de primeira vez, cada uma com o dia. Faz parte dos sistemas da obra (vai no checkpoint) e se desliga com `experimento.retoricaLivre`, como o resto da retórica.
+- **A/B** (v4.91 × v4.92, mesmas sementes):
+  - 24 capítulos: o texto muda em 22 das 48 obras; nova −0,03 ± 0,04, multi +0,01 ± 0,02, relevância +0,06 ± 0,03.
+  - 8 capítulos: muda em 8 das 48; nova +0,01 ± 0,01, multi −0,01 ± 0,01.
+  - Nada piora de forma significativa. O hash do piloto continua `737dffe2…`.
+- **Teste:** `tests/integracao/dramatizacao.test.js › intensidade retórica com pré-condição`:
+  - as oito pré-condições (as sete da seção 77 e a forma relativa);
+  - "pela primeira vez" contra o histórico de eventos (a destacável sai; a comparação "como quem faz isso pela primeira vez" não conta);
+  - a forma relativa dentro e fora da janela, e a mesma afirmação repetida só depois da janela;
+  - "então tudo mudou" só com desfecho transformador (falhar não transforma); "finalmente", "o pior ainda estava por vir" e "nunca mais foi o mesmo" com as suas pré-condições;
+  - na obra (dois universos): retórica verificada e nenhuma afirmação relativa repetida no mesmo capítulo.
+- **Teste antigo atualizado:** `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-027 …` listava as sete expressões e agora inclui a forma relativa.
+- **Suíte:** 546 testes passam, 2 falhas esperadas (a rodada completa deu 545 + o BUG-027, que passou com o arquivo inteiro depois de atualizado).
+- **Grafo:** P08-C-04 concluída. 417 tarefas, 256 concluídas, 65,5% dos requisitos atendidos (o requisito da seção 77 fecha com a macro P08-C).
+
+
 ## Incremento 91 · 2026-12-19 · v4.91.0 · P08-B-02 (progressão temática e informação conhecida/nova)
 
 - **Antes:** o discurso não sabia o que o leitor já conhecia. Um figurante apresentado como "um mensageiro sem brasão" podia voltar como "um mensageiro sem brasão" no mesmo capítulo, como se fosse outro. E a abertura de cena dependia de cada produtor: em 16 obras de 8 capítulos, das 160 aberturas, só 66 diziam quando e 42 diziam onde (9 abriam por uma descrição solta).

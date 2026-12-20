@@ -1,5 +1,9 @@
 # Progresso
 
+## 2026-12-19 · v4.92.0 · Especificação mestra v6, incremento 92 ("pela primeira vez em dias" tem de ser verdade)
+
+Expressões como "pela primeira vez", "então tudo mudou" e "finalmente" são promessas ao leitor, e o motor já conferia se cada uma era cumprida. Faltava conferir a forma mais usada no texto: "pela primeira vez em dias". Agora, se o personagem respirou fundo dois dias antes, o texto não diz que foi a primeira vez em dias: a expressão sai e a frase continua. Na avaliação, as notas ficaram praticamente iguais.
+
 ## 2026-12-19 · v4.91.0 · Especificação mestra v6, incremento 91 (o leitor sabe o que já leu)
 
 Quando alguém aparece pela primeira vez, é "um mensageiro"; da segunda vez, é "o mensageiro". Parece pouco, mas é assim que o leitor entende que se trata da mesma pessoa. Agora o motor faz essa troca. E toda vez que a cena muda, a primeira frase diz quando ou onde estamos. Se não disser, o motor acrescenta um "Mais tarde,". Na avaliação, as notas ficaram praticamente iguais.

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      4.91.0
+// @version      4.92.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -988,7 +988,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.91.0";
+  var VERSAO = "4.92.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -9326,6 +9326,8 @@ N11.extincao 0.5: sumir desaparecer
   var VALIDACAO_HUMANA = { "protocolo": "h1", "estado": "sem avaliações humanas", "avaliadores": 0, "itens": 0, "respostas": 0, "nota": "As notas do motor foram calibradas só contra estragos sintéticos; nenhuma foi validada por leitores. Para validar: node tools/avaliacao-humana/gerar-pagina.mjs, avaliar às cegas, e node tools/avaliacao-humana/analisar.mjs." };
 
   // engine/src/retorica.js
+  var RX_RELATIVA = /\bpela primeira vez em (dias|semanas|meses|anos|muito tempo)\b/i;
+  var VAZIAS6 = new Set("a o as os um uma de da do das dos em na no nas nos por pela pelo para com sem e ou mas que se ele ela seu sua lhe já ainda mais não só era foi tinha havia isso vez primeira ao à".split(" "));
   var TRANSFORMA = /* @__PURE__ */ new Set(["morrer", "ferir", "revelar", "trair", "desmentir", "interferir", "mentir"]);
   var relForte = (e) => e.tipo === "mudar_relacao" && Math.abs(+e.papeis?.delta || 0) >= 1.5;
   var consequenciaReal = (e) => e.tipo === "consequencia" && ["custo", "punicao", "alteracao", "propagacao", "recompensa"].includes(e.papeis?.papel);
@@ -9352,6 +9354,15 @@ N11.extincao 0.5: sumir desaparecer
       destacavel: /,? ?\bpela primeira vez\b,?/i,
       excecao: /\bcomo quem (faz|vê|ouve|sente)[^.]*pela primeira vez/i,
       verificar: (x) => x.eventos.length > 0 && x.eventos.every((e) => !x.jaAconteceu(e.tipo, e.papeis?.agente))
+    },
+    // v4.92 · P08-C-04: "pela primeira vez em dias/semanas/…" também é afirmação histórica, dentro da janela que ela declara
+    {
+      id: "primeira_vez_relativa",
+      expressao: "Pela primeira vez em dias",
+      requisito: "Verificação histórica (na janela declarada)",
+      rx: RX_RELATIVA,
+      destacavel: /,? ?\bpela primeira vez em (dias|semanas|meses|anos|muito tempo)\b,?/i,
+      verificar: (x, texto) => !x.historico || x.historico.sustenta(texto, x.dia)
     },
     {
       id: "finalmente",

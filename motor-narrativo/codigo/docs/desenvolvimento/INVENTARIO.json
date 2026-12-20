@@ -1,10 +1,10 @@
 {
- "gerado": "2026-12-19T22:27:57.744Z",
+ "gerado": "2026-12-20T00:00:39.053Z",
  "totais": {
   "modulos": 113,
-  "linhas": 24247,
-  "kb": 2136,
-  "obraKB": 279.7,
+  "linhas": 24282,
+  "kb": 2139,
+  "obraKB": 280,
   "naGeracao": 65,
   "foraDaGeracao": [
    "analiseobra.js",
@@ -1472,8 +1472,8 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 1976,
-   "kb": 279.7,
+   "linhas": 1978,
+   "kb": 280,
    "exportacoes": 6,
    "imports": [
     "escritor.js",
@@ -1866,10 +1866,12 @@
    "exposto": true
   },
   "retorica.js": {
-   "linhas": 67,
-   "kb": 4.6,
-   "exportacoes": 3,
-   "imports": [],
+   "linhas": 100,
+   "kb": 7.9,
+   "exportacoes": 7,
+   "imports": [
+    "serializacao.js"
+   ],
    "importadoPor": [
     "index.js",
     "obra.js"
@@ -2042,6 +2044,7 @@
     "preparacoes-memoria.js",
     "prosa.js",
     "rede.js",
+    "retorica.js",
     "saga.js",
     "semantica.js",
     "seres.js",

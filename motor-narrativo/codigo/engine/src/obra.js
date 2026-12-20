@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.91.0';
+export const VERSAO_CHECKPOINT = '4.92.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario, adaptarDados } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -48,7 +48,7 @@ import { criarFocalizacao } from './focalizacao.js';
 import { registrarLemas, contrairPrep } from './morfologia.js';
 import * as SX from './sintaxe.js';
 import { revisarCapitulo, selecionar } from './revisao.js';
-import { expressoesDe, fundamentar } from './retorica.js';
+import { expressoesDe, fundamentar, criarHistoricoRetorico } from './retorica.js';
 import { pontuarCapitulo, PESOS_INICIAIS } from './pontuacao.js';
 import { resumirCriticas } from './criticas.js';
 import { PESOS_CALIBRADOS, VERSAO_CALIBRACAO } from './dados/calibracao.js';
@@ -518,6 +518,7 @@ export function* gerarObra(opcoes = {}) {
       mantida: nomeDeOrigem(f.origem) ? `Ninguém tinha desmentido ${nomeDeOrigem(f.origem)}, e a mentira continuava de pé.` : null }[f.alternativa] || null; };
   const textoFioAberto = (p) => { const S = P.G.nome; const nome = p.outro && P[p.outro]?.nome;
     return { habilidade: `O ${p.descricao} ainda não era dele, mas um dia seria.`, pista: p.descricao ? `Ainda havia ${p.descricao}, e ${S} não sabia o que aquilo queria dizer.` : null, promessa: `Ainda faltava ${p.descricao}, e ${S} não tinha esquecido.`, personagem: nome && P[p.outro].vivo !== false ? `${S} pensou em ${nome}, que não via fazia tempo.` : null }[p.tipo] || null; };
+  const HR = opcoes.experimento?.retoricaLivre ? null : criarHistoricoRetorico(); // v4.92 · P08-C-04: o que já foi narrado (e afirmado como primeira vez), com o dia
   const PAR = opcoes.experimento?.semParalelos ? null : criarParalelos({ tema: THM?.principal ? TEMAS[THM.principal].chaves : null, protagonista: 'G', nomeDe: (x) => P[x]?.nome ?? x, narrar: !!opcoes.experimento?.reflexaoParalelos });
   // v4.82 · P07-E-02: revela o mandante (o diretor recusa se faltar pista) e explica as falsas pistas — no máximo duas, a dos
   // inocentes que mais pareceram culpados, com o que eles estavam de fato fazendo
@@ -787,7 +788,7 @@ export function* gerarObra(opcoes = {}) {
     objLidos: [() => objLidos, (x) => { objLidos = x; }], sitRef: [() => sitRef, (x) => { sitRef = x; }], capAtual: [() => capAtual, (x) => { capAtual = x; }],
     barradosK3: [() => barradosK3, (x) => { barradosK3 = x; }], local: [() => local, (x) => { local = x; }], arquivadosAte: [() => arquivadosAte, (x) => { arquivadosAte = x; }], compactadosAte: [() => compactadosAte, (x) => { compactadosAte = x; }],
     ...Object.fromEntries(Object.entries(RNGS).map(([k, r]) => ['rng:' + k, escalarRng(r)])) });
-  const SISTEMAS = { NUC, MEM, AG, NI, GC, CAS, E, AF, MOT, OB, SG, ARC, DIM, LI, PN, ...(THM ? { THM } : {}), ...(PAR ? { PAR } : {}), ...(PMEM ? { MEMP, PMEM } : {}), DISC, DLG, DIV, FOC, G, MW, REL, RD, MT, ...(APR ? { APR } : {}), ...(FRIO ? { FRIO } : {}), OBRA: ESTADO_OBRA };
+  const SISTEMAS = { NUC, MEM, AG, NI, GC, CAS, E, AF, MOT, OB, SG, ARC, DIM, LI, PN, ...(THM ? { THM } : {}), ...(PAR ? { PAR } : {}), ...(HR ? { HR } : {}), ...(PMEM ? { MEMP, PMEM } : {}), DISC, DLG, DIV, FOC, G, MW, REL, RD, MT, ...(APR ? { APR } : {}), ...(FRIO ? { FRIO } : {}), OBRA: ESTADO_OBRA };
   const CKA = Math.max(0, Math.floor(Number(opcoes.checkpointACada) || 0));
   const CTRL = opcoes.controle || null; // v4.3: { checkpoint, parar } — pedido do chamador (ex.: botão parar do site)
   const CKP = !(CKA || opcoes.retomar || CTRL) ? null : criarCheckpointer({ sistemas: SISTEMAS, estaticos: dadosDoMotor(), classes: { Objetivos }, versao: VERSAO_CHECKPOINT, referencias: { classe: resolverClasse }, fabricas: { ...FAB, ...E.FABRICAS, ...SG.FABRICAS, ...AG.FABRICAS, ...NI.FABRICAS } });
@@ -964,7 +965,7 @@ export function* gerarObra(opcoes = {}) {
     };
     // v4.61 · BUG-027: o que a cena já sabe para fundamentar uma expressão de importância
     const contextoRetorico = () => { const evs = (NUC.eventosDoCapitulo(c + 1) || []).filter((e) => e.instante.cena === cenaAtual); const antes = new Set(); for (const e of NUC.eventos || []) if (!(e.instante.cap === c + 1 && e.instante.cena === cenaAtual)) antes.add(e.tipo + '|' + e.papeis?.agente);
-      return { eventos: evs, resultado: ctx.resultadoCena ?? null, jaAconteceu: (tipo, ag) => antes.has(tipo + '|' + ag), objetivoVelho: !!ctx.objetivoVelho, pendenteFuturo: (CAS.pendentes || []).some((p) => p.em > c + 1) }; };
+      return { eventos: evs, resultado: ctx.resultadoCena ?? null, jaAconteceu: (tipo, ag) => antes.has(tipo + '|' + ag), objetivoVelho: !!ctx.objetivoVelho, pendenteFuturo: (CAS.pendentes || []).some((p) => p.em > c + 1), historico: HR, dia: REL.dia }; };
     const RET = (cont.retorica ||= { verificadas: 0, removidas: 0, recusadas: 0, avaliacoesRetiradas: 0, avaliacoesMantidas: 0 });
     const frase = (t, meta = {}, frouxo = false) => { if (t && !EXP.semSaturacao && saturada(t)) { if (meta.central || meta.evento) SAT.centraisRepetidas++; else { SAT.recusadas++; OBS.ultimo = 'frase saturada (janela de capítulos)'; return false; } } if (!EXP.retoricaLivre && t && meta.tipo !== 'avaliacao' && expressoesDe(t).length) { const r = fundamentar(t, { ...contextoRetorico(), tipoFrase: meta.tipo }); RET.verificadas += r.verificadas.length; RET.removidas += r.removidas.length; if (!r.ok) { RET.recusadas++; OBS.ultimo = 'retórica sem fundamento'; return false; } t = r.texto; } if (EXP.eventoAntes && SLOT?.usado && (EXP.planoPorUso ? SLOT.planos : SLOT.plano ? [SLOT.plano] : []).some((p) => contradizEvento(t, { tipo: verboDoMundo(p.v.inf)?.mundo?.evento, objetoNome: p.n.s }))) { cont.contradicoesRejeitadas = (cont.contradicoesRejeitadas || 0) + 1; if (DEC) { if (!EXP.semTransacao && MW.desfazerCandidato) MW.desfazerCandidato(); NUC.descartar(); } /* v4.56: a recusa também desfaz o que o candidato mexeu */ return false; } /* v4.26 · P03-G-03: o texto não pode desdizer o evento planejado */ OBS.ultimo = null; const c0 = OBS.contar(); const viol = !EXP.semNucleo && !meta.central && NUC.pendenteViolado(); if (viol) cont.criticos['PRE-CONDICAO'] = (cont.criticos['PRE-CONDICAO'] || 0) + 1; const t2 = viol ? null : criticar0(t, meta); if (t2 === null) { if (!EXP.semTransacao && MW.desfazerCandidato) MW.desfazerCandidato(); NUC.descartar(); OBS.ultimo = viol ? 'pré-condição pendente' : !t ? 'gerador sem candidato' : 'crítico local da frase'; OBS.rejeitar(t, meta, c0); return false; } t = t2; const ok = frase0(t, meta, frouxo); if (ok) marcarFrase(t); if (ok && meta.tipo === 'fala') ultimaFala = t; if (!EXP.semTransacao && MW.confirmarCandidato) (ok ? MW.confirmarCandidato() : MW.desfazerCandidato()); const n0 = NUC.totalEventos(); ok ? NUC.confirmar() : NUC.descartar(); if (ok) { const nv = NUC.totalEventos() > n0 ? NUC.eventosDesde(n0, n0 + 6).map((e) => e.id) : null; if (EXP.eventoAntes && frases.length) frases[frases.length - 1].idxCena ??= cenaAtual; if (nv && frases.length) { frases[frases.length - 1].ev = nv; frases[frases.length - 1].evOrigem = AVULSO.n ? 'plano' : 'propria'; } else if (cenaEv && frases.length && !EXP.semEventoDeCena) { frases[frases.length - 1].ev = [cenaEv]; frases[frases.length - 1].evOrigem = 'cena'; } } else OBS.rejeitar(t, meta, c0); AVULSO.n = 0; return ok; };
     // v4.56: com decisaoSeparada, o acontecimento decidido que a frase anterior acabou de contar fica ligado a ela (o leitor e os críticos veem a frase que o realiza)
@@ -1037,6 +1038,7 @@ export function* gerarObra(opcoes = {}) {
       comecos.set(ini, (comecos.get(ini) || 0) + 1); recentes.push(ini);
       somaTam += w.length; nTam++;
       frases.push({ texto: t, ...meta }); if (CRIA) for (const w of t.toLowerCase().match(/[\p{L}]+/gu) || []) CRIA.palavras.add(w);
+      if (HR && meta.tipo !== 'fala' && !/^—/.test(t)) HR.narrou(t, REL.dia); // v4.92 · P08-C-04
       if (!EXP.semLinguagem) { DISC.aceitou(t); DIV.aceitou(t, meta);
         if (meta.dlg) { const { ato: a22, id: i0, com: c0, linha: l0 } = meta.dlg; { let resp = DLG.registrar(a22, i0, c0, l0, { topico: ctx.topico }); if (!resp && /^(responder|admitir|recusar)/.test(a22)) { /* v4.50 · BUG-026: sem pergunta nem turno, a resposta é ao gesto do interlocutor (ou à situação) */ const k0 = frases.length - 1; let alvo = null; for (let k = k0 - 1; k >= Math.max(0, k0 - 8) && !alvo; k--) if (frases[k].quem === c0 && frases[k].tipo !== 'quebra') alvo = frases[k]; const ult = alvo || frases[k0 - 1]; if (ult) resp = { pergunta: null, texto: ult.texto.slice(0, 80), tipo: alvo ? (alvo.tipo === 'fala' ? 'turno' : 'gesto') : 'situacao', de: alvo ? c0 : null, modo: a22 }; } if (resp) frases[frases.length - 1].responde = resp; } const cqP = meta.dlg.cq; const cq = DEC ? {} : cqP || DLG.consequencias(a22); /* v4.52 · P15-C-04: com pauta, a consequência é da conversa (fecho da cena), não de cada linha */ if (cq.relacao && c0 && P[c0] && !cqP) mudarRel(c0, i0, cq.relacao[0], cq.relacao[1], c + 1, 'fala: ' + a22); if (cq.emocao && c0 && P[c0]) AF.sentir({ quem: c0, desej: cq.emocao, importancia: 0.35, causador: i0, cap: c + 1, causa: 'o que ' + P[i0].nome + ' disse' }); delete frases[frases.length - 1].dlg; } }
       antConteudo = new Set(frases.slice(-2).flatMap((f) => toks(f.texto)).filter((x) => x.length > 3 && !VAZIAS2.has(x)));

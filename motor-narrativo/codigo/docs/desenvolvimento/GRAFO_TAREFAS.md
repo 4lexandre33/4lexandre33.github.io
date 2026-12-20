@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 4.91.0
+- **Versão do motor:** 4.92.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-19T22:28:24.362Z
+- **Grafo gerado em:** 2026-12-20T00:02:53.336Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 255 de 417
+- **Concluídas:** 256 de 417
 - **Requisitos:** 206, satisfeitos 135 (65,5%)
-- **Por estado:** concluida 255 · pendente 161 · implementada 1
+- **Por estado:** concluida 256 · pendente 160 · implementada 1
 
 ## Como usar (Claude Code)
 
@@ -34,7 +34,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [x] | [P05](#fase-p05) | AGENTES, PSICOLOGIA E SOCIEDADES | 37 | 37 |
 | [x] | [P06](#fase-p06) | PLANEJAMENTO NARRATIVO EMERGENTE | 20 | 20 |
 | [x] | [P07](#fase-p07) | NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS | 22 | 22 |
-| [ ] | [P08](#fase-p08) | NARRADOR, DISCURSO E DRAMATIZAÇÃO | 16 | 6 |
+| [ ] | [P08](#fase-p08) | NARRADOR, DISCURSO E DRAMATIZAÇÃO | 16 | 7 |
 | [ ] | [P09](#fase-p09) | GERAÇÃO DE LINGUAGEM NATURAL | 21 | 3 |
 | [ ] | [P10](#fase-p10) | DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA | 12 | 3 |
 | [ ] | [P11](#fase-p11) | CRÍTICA, AVALIAÇÃO E REESCRITA | 16 | 5 |
@@ -53,7 +53,6 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - [ ] `P18-A-02` (P0) critérios de avaliação separados das fontes
 - [ ] `P08-C-01` (P1) decisão mostrar/resumir/omitir por importância
 - [ ] `P08-C-03` (P1) plausibilidade pragmática das ações
-- [ ] `P08-C-04` (P1) intensidade retórica com pré-condição
 - [ ] `P08-D-01` (P1) primeira pessoa e terceira limitada restringem o que é dito
 - [ ] `P08-E-01` (P1) controle do que o leitor sabe decide revelações
 - [ ] `P11-C-01` (P1) seleção lexicográfica: restrições antes de preferências
@@ -8615,7 +8614,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P08
 
-**NARRADOR, DISCURSO E DRAMATIZAÇÃO** — 6 de 16 tarefas concluídas.
+**NARRADOR, DISCURSO E DRAMATIZAÇÃO** — 7 de 16 tarefas concluídas.
 
 ### [x] P08-A · Separação fábula × discurso
 
@@ -8816,7 +8815,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 16
 - **Seções da especificação mestra:** 75, 76, 77, 78
 - **Descrição:** Dramatização, plausibilidade pragmática e retórica fundamentada — requisitos: DRAMATIZAÇÃO; PLAUSIBILIDADE PRAGMÁTICA; INTENSIDADE RETÓRICA FUNDAMENTADA; DESCRIÇÃO CONTEXTUAL
-- **Dependências:** `P06-F` (concluída), `P08-B` (concluída), `P01-BUG-025` (concluída), `P01-BUG-027` (concluída), `P08-C-01` (pendente), `P08-C-02` (pendente), `P08-C-03` (pendente), `P08-C-04` (pendente)
+- **Dependências:** `P06-F` (concluída), `P08-B` (concluída), `P01-BUG-025` (concluída), `P01-BUG-027` (concluída), `P08-C-01` (pendente), `P08-C-02` (pendente), `P08-C-03` (pendente), `P08-C-04` (concluída)
 - **Subtarefas:** `P01-BUG-025`, `P01-BUG-027`, `P08-C-01`, `P08-C-02`, `P08-C-03`, `P08-C-04`
 - **Requisitos:** `REQ-SEC-075`, `REQ-SEC-076`, `REQ-SEC-077`, `REQ-SEC-078`
 - **Arquivos afetados:** —
@@ -8923,9 +8922,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:** —
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P08-C-04 · intensidade retórica com pré-condição
+#### [x] P08-C-04 · intensidade retórica com pré-condição
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P08-C-04`
 - **Tipo:** subtarefa
 - **Fase:** P08 — NARRADOR, DISCURSO E DRAMATIZAÇÃO
@@ -8941,15 +8940,16 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** —
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] "pela primeira vez" exige verificação histórica
-  - [ ] "então tudo mudou" exige transformação
+  - [x] "pela primeira vez" exige verificação histórica
+  - [x] "então tudo mudou" exige transformação
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/dramatizacao.test.js › intensidade retórica com pré-condição`
+  - [x] `tests/integracao/dramatizacao.test.js › intensidade retórica com pré-condição`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/dramatizacao.test.js › intensidade retórica com pré-condição` (2026-12-20)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 ### [ ] P08-D · Focalização real (1ª pessoa, não confiável…)
@@ -16803,6 +16803,10 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `P08-B` — teste: `tests/integracao/plano-discursivo.test.js › progressão temática e informação conhecida/nova`
 - [x] `P08-B-01` — teste: `tests/integracao/plano-discursivo.test.js › relações retóricas decidem os conectivos`
 - [x] `P08-B-02` — teste: `tests/integracao/plano-discursivo.test.js › progressão temática e informação conhecida/nova`
+
+### 2026-12-20
+
+- [x] `P08-C-04` — teste: `tests/integracao/dramatizacao.test.js › intensidade retórica com pré-condição`
 
 ## Reavaliações do grafo (texto integral de PROGRESSO.md)
 

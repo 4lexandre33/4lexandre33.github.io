@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-19T22:28:24.362Z",
+ "gerado": "2026-12-20T00:02:53.336Z",
  "estados": [
   "pendente",
   "pronta",
@@ -14816,8 +14816,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/dramatizacao.test.js › intensidade retórica com pré-condição",
+     "data": "2026-12-20"
+    }
+   ],
    "id": "P08-C-04",
    "fase": "P08",
    "titulo": "intensidade retórica com pré-condição",

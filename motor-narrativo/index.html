@@ -3753,7 +3753,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.91.0";
+  var VERSAO = "4.92.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -24334,6 +24334,42 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/retorica.js
+  var JANELA_PRIMEIRA_VEZ = { dias: 7, semanas: 30, meses: 180, anos: 730, "muito tempo": 365 };
+  var RX_RELATIVA = /\bpela primeira vez em (dias|semanas|meses|anos|muito tempo)\b/i;
+  var VAZIAS6 = new Set("a o as os um uma de da do das dos em na no nas nos por pela pelo para com sem e ou mas que se ele ela seu sua lhe já ainda mais não só era foi tinha havia isso vez primeira ao à".split(" "));
+  var conteudoDe = (t2) => [...new Set((t2.replace(RX_RELATIVA, " ").replace(/\bpela primeira vez\b/i, " ").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").match(/\p{L}+/gu) || []).filter((w) => w.length > 2 && !VAZIAS6.has(w)))].sort();
+  var clausulaAfirmada = (t2) => {
+    const ps = t2.split(/[;—.!?]/);
+    return ps.find((x) => RX_RELATIVA.test(x) || /\bpela primeira vez\b/i.test(x)) || t2;
+  };
+  var parecido = (a, b) => {
+    if (a.length < 2 || b.length < 2) return false;
+    const B = new Set(b);
+    const c = a.filter((w) => B.has(w)).length;
+    return c >= 2 && c / a.length >= 0.7;
+  };
+  function criarHistoricoRetorico({ limite = 1500 } = {}) {
+    const narradas = [];
+    const afirmadas = [];
+    const est = { relativasSustentadas: 0, relativasRetiradas: 0 };
+    function sustenta(texto, dia) {
+      const m = RX_RELATIVA.exec(texto);
+      if (!m) return true;
+      const jan = JANELA_PRIMEIRA_VEZ[m[1].toLowerCase()] ?? 7;
+      const k = conteudoDe(clausulaAfirmada(texto));
+      const dentro = (x) => dia == null || x.dia == null || dia - x.dia <= jan;
+      return !afirmadas.some((x) => dentro(x) && parecido(k, x.k)) && !narradas.some((x) => dentro(x) && parecido(k, x.k));
+    }
+    function narrou(texto, dia) {
+      const af = RX_RELATIVA.test(texto) || /\bpela primeira vez\b/i.test(texto);
+      const k = conteudoDe(af ? clausulaAfirmada(texto) : texto);
+      if (k.length < 2) return;
+      (af ? afirmadas : narradas).push({ k, dia });
+      if (narradas.length > limite) narradas.shift();
+      if (afirmadas.length > 400) afirmadas.shift();
+    }
+    return exporEstado({ sustenta, narrou, est }, { narradas, afirmadas, est });
+  }
   var TRANSFORMA2 = /* @__PURE__ */ new Set(["morrer", "ferir", "revelar", "trair", "desmentir", "interferir", "mentir"]);
   var relForte = (e) => e.tipo === "mudar_relacao" && Math.abs(+e.papeis?.delta || 0) >= 1.5;
   var consequenciaReal = (e) => e.tipo === "consequencia" && ["custo", "punicao", "alteracao", "propagacao", "recompensa"].includes(e.papeis?.papel);
@@ -24360,6 +24396,15 @@ ${corpo.join("\n\n")}`;
       destacavel: /,? ?\bpela primeira vez\b,?/i,
       excecao: /\bcomo quem (faz|vê|ouve|sente)[^.]*pela primeira vez/i,
       verificar: (x) => x.eventos.length > 0 && x.eventos.every((e) => !x.jaAconteceu(e.tipo, e.papeis?.agente))
+    },
+    // v4.92 · P08-C-04: "pela primeira vez em dias/semanas/…" também é afirmação histórica, dentro da janela que ela declara
+    {
+      id: "primeira_vez_relativa",
+      expressao: "Pela primeira vez em dias",
+      requisito: "Verificação histórica (na janela declarada)",
+      rx: RX_RELATIVA,
+      destacavel: /,? ?\bpela primeira vez em (dias|semanas|meses|anos|muito tempo)\b,?/i,
+      verificar: (x, texto) => !x.historico || x.historico.sustenta(texto, x.dia)
     },
     {
       id: "finalmente",
@@ -24398,7 +24443,7 @@ ${corpo.join("\n\n")}`;
     let t2 = texto;
     const verificadas = [], removidas = [], falhas = [];
     for (const r of expressoesDe(texto)) {
-      if (r.verificar(x)) {
+      if (r.verificar(x, t2)) {
         verificadas.push(r.id);
         continue;
       }
@@ -25799,7 +25844,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.91.0";
+  var VERSAO_CHECKPOINT = "4.92.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v) => verboDoMundo(v.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v) => !verboDoMundo(v.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -26291,6 +26336,7 @@ estudar de perto||peq fixo
       const nome = p.outro && P4[p.outro]?.nome;
       return { habilidade: `O ${p.descricao} ainda não era dele, mas um dia seria.`, pista: p.descricao ? `Ainda havia ${p.descricao}, e ${S} não sabia o que aquilo queria dizer.` : null, promessa: `Ainda faltava ${p.descricao}, e ${S} não tinha esquecido.`, personagem: nome && P4[p.outro].vivo !== false ? `${S} pensou em ${nome}, que não via fazia tempo.` : null }[p.tipo] || null;
     };
+    const HR = opcoes.experimento?.retoricaLivre ? null : criarHistoricoRetorico();
     const PAR = opcoes.experimento?.semParalelos ? null : criarParalelos({ tema: THM?.principal ? TEMAS[THM.principal].chaves : null, protagonista: "G", nomeDe: (x) => P4[x]?.nome ?? x, narrar: !!opcoes.experimento?.reflexaoParalelos });
     const revelarMandante = (cap6, frase, escolher3) => {
       const mr = NI.revelar("mandante", "X", cap6);
@@ -26917,7 +26963,7 @@ estudar de perto||peq fixo
       }],
       ...Object.fromEntries(Object.entries(RNGS).map(([k, r]) => ["rng:" + k, escalarRng(r)]))
     });
-    const SISTEMAS = { NUC, MEM, AG: AG2, NI, GC, CAS, E: E2, AF, MOT, OB, SG, ARC, DIM, LI, PN, ...THM ? { THM } : {}, ...PAR ? { PAR } : {}, ...PMEM ? { MEMP, PMEM } : {}, DISC, DLG, DIV, FOC, G: G2, MW, REL: REL2, RD, MT, ...APR ? { APR } : {}, ...FRIO ? { FRIO } : {}, OBRA: ESTADO_OBRA };
+    const SISTEMAS = { NUC, MEM, AG: AG2, NI, GC, CAS, E: E2, AF, MOT, OB, SG, ARC, DIM, LI, PN, ...THM ? { THM } : {}, ...PAR ? { PAR } : {}, ...HR ? { HR } : {}, ...PMEM ? { MEMP, PMEM } : {}, DISC, DLG, DIV, FOC, G: G2, MW, REL: REL2, RD, MT, ...APR ? { APR } : {}, ...FRIO ? { FRIO } : {}, OBRA: ESTADO_OBRA };
     const CKA = Math.max(0, Math.floor(Number(opcoes.checkpointACada) || 0));
     const CTRL = opcoes.controle || null;
     const CKP = !(CKA || opcoes.retomar || CTRL) ? null : criarCheckpointer({ sistemas: SISTEMAS, estaticos: dadosDoMotor(), classes: { Objetivos }, versao: VERSAO_CHECKPOINT, referencias: { classe: resolver }, fabricas: { ...FAB, ...E2.FABRICAS, ...SG.FABRICAS, ...AG2.FABRICAS, ...NI.FABRICAS } });
@@ -27263,7 +27309,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         const evs = (NUC.eventosDoCapitulo(c + 1) || []).filter((e) => e.instante.cena === cenaAtual);
         const antes = /* @__PURE__ */ new Set();
         for (const e of NUC.eventos || []) if (!(e.instante.cap === c + 1 && e.instante.cena === cenaAtual)) antes.add(e.tipo + "|" + e.papeis?.agente);
-        return { eventos: evs, resultado: ctx.resultadoCena ?? null, jaAconteceu: (tipo, ag) => antes.has(tipo + "|" + ag), objetivoVelho: !!ctx.objetivoVelho, pendenteFuturo: (CAS.pendentes || []).some((p) => p.em > c + 1) };
+        return { eventos: evs, resultado: ctx.resultadoCena ?? null, jaAconteceu: (tipo, ag) => antes.has(tipo + "|" + ag), objetivoVelho: !!ctx.objetivoVelho, pendenteFuturo: (CAS.pendentes || []).some((p) => p.em > c + 1), historico: HR, dia: REL2.dia };
       };
       const RET = cont.retorica || (cont.retorica = { verificadas: 0, removidas: 0, recusadas: 0, avaliacoesRetiradas: 0, avaliacoesMantidas: 0 });
       const frase = (t2, meta2 = {}, frouxo = false) => {
@@ -27454,6 +27500,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         nTam++;
         frases.push({ texto: t2, ...meta2 });
         if (CRIA) for (const w2 of t2.toLowerCase().match(/[\p{L}]+/gu) || []) CRIA.palavras.add(w2);
+        if (HR && meta2.tipo !== "fala" && !/^—/.test(t2)) HR.narrou(t2, REL2.dia);
         if (!EXP.semLinguagem) {
           DISC.aceitou(t2);
           DIV.aceitou(t2, meta2);

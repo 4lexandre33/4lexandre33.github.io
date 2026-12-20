@@ -53,7 +53,8 @@ describe('defeitos arquiteturais v4.0', () => {
   it('BUG-027 retórica de importância tem pré-condições declaradas', () => {
     expect(M.RETORICA_PRECONDICOES).toBeDefined();
     // as sete da seção 77, cada uma com requisito e verificação
-    expect(M.RETORICA_PRECONDICOES.map((r) => r.expressao)).toEqual(['Então tudo mudou', 'O que ninguém esperava', 'Pela primeira vez', 'Finalmente', 'Nunca mais seria o mesmo', 'Naquele instante compreendeu', 'O pior ainda estava por vir']);
+    // v4.92 · P08-C-04: + a forma relativa de "pela primeira vez" (em dias/semanas/…), conferida na janela que declara
+    expect(M.RETORICA_PRECONDICOES.map((r) => r.expressao)).toEqual(['Então tudo mudou', 'O que ninguém esperava', 'Pela primeira vez', 'Pela primeira vez em dias', 'Finalmente', 'Nunca mais seria o mesmo', 'Naquele instante compreendeu', 'O pior ainda estava por vir']);
     const nada = { eventos: [], resultado: 'nao', tipoFrase: 'acao', jaAconteceu: () => true, objetivoVelho: false, pendenteFuturo: false };
     // sem fundamento: a destacável sai, a outra recusa a frase
     expect(M.fundamentar('Finalmente, Gojo abriu a porta.', nada)).toMatchObject({ texto: 'Gojo abriu a porta.', ok: true, removidas: ['finalmente'] });

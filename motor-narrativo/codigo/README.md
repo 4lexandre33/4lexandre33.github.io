@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.92 · Intensidade retórica com pré-condição (especificação mestra v6, incremento 92)
+
+- "Pela primeira vez em dias/semanas/…" agora também é conferido: a oração afirmada não pode ter sido narrada (nem afirmada como primeira vez) dentro da janela que a expressão declara, em dias da história. Sem sustentação, a expressão sai e a frase fica. As outras pré-condições da seção 77 ("então tudo mudou" pede transformação e as demais) seguem como na v4.61. A/B neutro.
+
 ## v4.91 · Progressão temática e informação conhecida/nova (especificação mestra v6, incremento 91)
 
 - O discurso guarda os referentes já apresentados no capítulo: "um mensageiro sem brasão" volta como "o mensageiro sem brasão". A primeira frase de cada cena diz quando ou onde (se não diz, ganha "Mais tarde,"). A abertura das frases é classificada em conhecido, moldura e novo (`discurso.inicios`). A/B neutro.
