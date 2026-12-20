@@ -85,3 +85,32 @@ describe('dramatização', () => {
     expect(d.media.resumir / d.media.mostrar).toBeGreaterThan(x.media.resumir / x.media.mostrar);
   });
 });
+// v4.95 · P08-C-02 (seção 75): intenção → fala → interpretação/reação → mudança emocional e de relação (com a causa) → consequência
+describe('dramatização de atos que mudam a relação', () => {
+  it('dramatização intenção → fala → reação → mudança', { timeout: 900000 }, () => {
+    // padrão: só o que fere vira cena (acusação, ameaça); com dramatizarTodos, também o afeto (consolar, agradecer)
+    let total = 0; let negativas = 0; let comConsequencia = 0; let semConsequencia = 0;
+    for (const [semente, universo] of [['r1', 'jujutsu'], ['r2', 'ilhas-de-sal'], ['r3', 'jujutsu']]) {
+      const o = M.escreverObra({ capitulos: 12, semente, universo, palavras: 1500 });
+      const d = o.continuidade.dramatizacao; expect(d).not.toBeNull(); total += d.dramatizadas;
+      // cada ato dramatizado tem fala, a relação muda com a causa citando a própria fala, e o trivial (|Δ| < 1) não vira cena
+      for (const u of d.ultimas) { expect(u.linha.length).toBeGreaterThan(3); expect(Math.abs(u.delta)).toBeGreaterThanOrEqual(1); expect(u.causa).toContain(u.ato); expect(u.causa).toContain(u.linha.slice(0, 20)); expect(u.ato).not.toBe('concordar'); expect(['acusar', 'ameacar']).toContain(u.ato); }
+      // no texto: a fala vem seguida da reação de quem ouviu; a ofensa (acusação/ameaça) deixa consequência no resto do dia
+      for (const c of o.capitulos) { const F = c.frases || []; for (let k = 0; k < F.length; k++) if (F[k].fonte === 'dramatização: fala') {
+        expect(F[k].texto).toMatch(/^— .+ — \S+ /); const r = F.slice(k + 1, k + 3).find((f) => f.fonte === 'dramatização: reação'); expect(r, F[k].texto).toBeTruthy();
+        const neg = d.ultimas.find((u) => F[k].texto.includes(u.linha.slice(0, 15)))?.emocao; if (neg && neg !== 'positiva') { negativas++; if (F.slice(k + 1, k + 4).some((f) => f.fonte === 'dramatização: consequência')) comConsequencia++; } } }
+      semConsequencia += d.semConsequencia || 0;
+      // desligado: volta o caminho silencioso
+      const x = M.escreverObra({ capitulos: 12, semente, universo, palavras: 1500, experimento: { semDramatizacao: true } }); expect(x.continuidade.dramatizacao).toBeNull();
+    }
+    expect(total).toBeGreaterThanOrEqual(1);
+    const t = M.escreverObra({ capitulos: 12, semente: 'r3', universo: 'jujutsu', palavras: 1500, experimento: { dramatizarTodos: true } }).continuidade.dramatizacao; expect(t.porAto.consolar || t.porAto.agradecer).toBeGreaterThan(0);
+    // a ofensa deixa consequência; quando os críticos recusam todas as formas, a falta é contada (nunca some calada)
+    expect(comConsequencia).toBeGreaterThan(0); expect(comConsequencia + semConsequencia).toBe(negativas);
+    // a ofensa de Yaga: com a ofensa forçada (acusar) entre Yaga e Gojo, a cena tem fala, reação e a relação muda com a causa
+    const o = M.escreverObra({ capitulos: 12, semente: 'r1', universo: 'jujutsu', palavras: 1500, experimento: { atoForcado: 'acusar', interlocutorForcado: 'Yaga' } });
+    const y = o.continuidade.dramatizacao.ultimas.filter((u) => u.ato === 'acusar' && [u.de, u.para].includes('Yaga'));
+    expect(y.length).toBeGreaterThan(0); expect(y[0].campo).toBe('confianca'); expect(y[0].delta).toBeLessThan(0); expect(y[0].emocao).toBe('negativa');
+    expect(negativas + y.length).toBeGreaterThan(0);
+  });
+});

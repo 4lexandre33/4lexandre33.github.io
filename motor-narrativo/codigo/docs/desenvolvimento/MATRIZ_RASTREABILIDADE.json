@@ -1764,9 +1764,30 @@
    "P08-C"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/dramatizacao.test.js › decisão mostrar/resumir/omitir por importância",
+    "data": "2026-12-20"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/dramatizacao.test.js › dramatização intenção → fala → reação → mudança",
+    "data": "2026-12-20"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/dramatizacao.test.js › plausibilidade pragmática das ações",
+    "data": "2026-12-20"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/dramatizacao.test.js › intensidade retórica com pré-condição",
+    "data": "2026-12-20"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-076",
@@ -1775,9 +1796,30 @@
    "P08-C"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/dramatizacao.test.js › decisão mostrar/resumir/omitir por importância",
+    "data": "2026-12-20"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/dramatizacao.test.js › dramatização intenção → fala → reação → mudança",
+    "data": "2026-12-20"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/dramatizacao.test.js › plausibilidade pragmática das ações",
+    "data": "2026-12-20"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/dramatizacao.test.js › intensidade retórica com pré-condição",
+    "data": "2026-12-20"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-077",
@@ -1786,9 +1828,30 @@
    "P08-C"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/dramatizacao.test.js › decisão mostrar/resumir/omitir por importância",
+    "data": "2026-12-20"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/dramatizacao.test.js › dramatização intenção → fala → reação → mudança",
+    "data": "2026-12-20"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/dramatizacao.test.js › plausibilidade pragmática das ações",
+    "data": "2026-12-20"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/dramatizacao.test.js › intensidade retórica com pré-condição",
+    "data": "2026-12-20"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-078",
@@ -1797,9 +1860,30 @@
    "P08-C"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/dramatizacao.test.js › decisão mostrar/resumir/omitir por importância",
+    "data": "2026-12-20"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/dramatizacao.test.js › dramatização intenção → fala → reação → mudança",
+    "data": "2026-12-20"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/dramatizacao.test.js › plausibilidade pragmática das ações",
+    "data": "2026-12-20"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/dramatizacao.test.js › intensidade retórica com pré-condição",
+    "data": "2026-12-20"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-079",

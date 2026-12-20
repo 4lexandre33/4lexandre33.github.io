@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-20 · v4.95.0 · Especificação mestra v6, incremento 95 (a ofensa vira cena)
+
+Antes, quando alguém acusava ou ameaçava outro personagem, o motor só mudava os números da relação, sem escrever nada. Agora a cena aparece. Primeiro vem a fala ("— Você sabia da herança e não disse nada, ancião Kiyoshi — acusou Gojo."). Depois, a resposta de quem ouviu ("— Não havia outro jeito — respondeu Kiyoshi."), a reação no gesto ("Kiyoshi desviou o olhar e ficou quieto um tempo.") e o que isso causou no resto do dia ("Até a noite, Kiyoshi evitou ficar no mesmo cômodo que Gojo."). A mudança na relação registra a fala que a causou. Também testei transformar em cena os gestos de carinho, como consolar e agradecer. Ficou repetitivo, então essa parte continua desligada por enquanto. Nas comparações, os diálogos melhoraram e nada piorou.
+
 ## 2026-12-20 · v4.94.0 · Especificação mestra v6, incremento 94 (o que merece espaço)
 
 Um bom autor demora na cena que importa e passa rápido pela que não importa. Agora o motor decide, para cada cena, se ela deve ser mostrada em detalhe, contada ou resumida, conforme a importância. Testei dar de fato mais espaço às cenas importantes e menos às triviais. O texto piorou, porque o motor ainda não tem o que escrever para encher uma cena importante maior, e acaba se repetindo. Por isso, por enquanto, a decisão é só registrada, e o livro sai igual. Ela fica pronta para a próxima etapa, que ensina o motor a dramatizar as cenas importantes.

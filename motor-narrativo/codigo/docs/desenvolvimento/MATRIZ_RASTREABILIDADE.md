@@ -75,10 +75,10 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-072 | FUNDAMENTAÇÃO NARRATOLÓGICA OBRIGATÓRIA | P16-C | pendente | não | — |
 | REQ-SEC-073 | SEPARAÇÃO ENTRE FÁBULA E DISCURSO | P08-A | concluida | sim | tests/integracao/fabula-discurso.test.js › narrar o mesmo acontecimento por duas perspectivas |
 | REQ-SEC-074 | PLANEJAMENTO DISCURSIVO | P08-B | concluida | sim | tests/integracao/plano-discursivo.test.js › relações retóricas decidem os conectivos; tests/integracao/plano-discursivo.test.js › progressão temática e informação conhecida/nova |
-| REQ-SEC-075 | DRAMATIZAÇÃO | P08-C | pendente | não | — |
-| REQ-SEC-076 | PLAUSIBILIDADE PRAGMÁTICA | P08-C | pendente | não | — |
-| REQ-SEC-077 | INTENSIDADE RETÓRICA FUNDAMENTADA | P08-C | pendente | não | — |
-| REQ-SEC-078 | DESCRIÇÃO CONTEXTUAL | P08-C | pendente | não | — |
+| REQ-SEC-075 | DRAMATIZAÇÃO | P08-C | concluida | sim | tests/integracao/dramatizacao.test.js › decisão mostrar/resumir/omitir por importância; tests/integracao/dramatizacao.test.js › dramatização intenção → fala → reação → mudança; tests/integracao/dramatizacao.test.js › plausibilidade pragmática das ações |
+| REQ-SEC-076 | PLAUSIBILIDADE PRAGMÁTICA | P08-C | concluida | sim | tests/integracao/dramatizacao.test.js › decisão mostrar/resumir/omitir por importância; tests/integracao/dramatizacao.test.js › dramatização intenção → fala → reação → mudança; tests/integracao/dramatizacao.test.js › plausibilidade pragmática das ações |
+| REQ-SEC-077 | INTENSIDADE RETÓRICA FUNDAMENTADA | P08-C | concluida | sim | tests/integracao/dramatizacao.test.js › decisão mostrar/resumir/omitir por importância; tests/integracao/dramatizacao.test.js › dramatização intenção → fala → reação → mudança; tests/integracao/dramatizacao.test.js › plausibilidade pragmática das ações |
+| REQ-SEC-078 | DESCRIÇÃO CONTEXTUAL | P08-C | concluida | sim | tests/integracao/dramatizacao.test.js › decisão mostrar/resumir/omitir por importância; tests/integracao/dramatizacao.test.js › dramatização intenção → fala → reação → mudança; tests/integracao/dramatizacao.test.js › plausibilidade pragmática das ações |
 | REQ-SEC-079 | CONTROLE DE INFORMAÇÃO DO LEITOR | P08-E, P04-E | pendente, concluida | não | tests/integracao/memoria-leitor.test.js › modelo do leitor: fatos conhecidos, sugeridos, pistas e perguntas; tests/integracao/memoria-leitor.test.js › repetição de informação sem finalidade detectada; tests/integracao/memoria-leitor.test.js › informação esquecível e recontextualização |
 | REQ-SEC-080 | FOCALIZAÇÃO REAL | P08-D | pendente | não | — |
 | REQ-SEC-081 | GRAMÁTICA COMPOSICIONAL COMO CAMINHO PRINCIPAL | P09-B | pendente | não | — |

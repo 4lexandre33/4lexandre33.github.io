@@ -2,6 +2,34 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 95 · 2026-12-20 · v4.95.0 · P08-C-02 (dramatização intenção → fala → reação → mudança)
+
+- **Antes:** o ato de fala que mexia na relação (a pauta da cena: acusar, ameaçar, consolar, agradecer…) era aplicado calado no fecho da cena: a relação mudava e a emoção era sentida, mas o leitor não via nem a fala nem a reação. Era o caso da seção 75: "Yaga se ofendeu com uma frase mal colocada e passou o resto do dia sem falar com ele", contado como resultado.
+- **O que foi feito** (`obra.js`, `dramatizarAto`):
+  - **Fala:** quem fala diz o ato (`DLG.realizar` + voz do personagem). São até três realizações, porque os moldes giram, antes de desistir. A fala leva `ato` e `para` e é registrada na conversa.
+  - **Resposta:** a fala que fere pede o par adjacente (acusar → justificar, admitir ou discordar). Quem ouviu responde curto.
+  - **Reação:** quem ouviu reage no gesto (fechar a cara, desviar o olhar…). As formas giram pelo uso, e a que diz "não respondeu" fica de fora quando houve resposta.
+  - **Mudança:** a relação muda com a causa `conversa: acusar`. A fala que a realizou fica ligada no registro da dramatização (`conversa: acusar · fala: "Você sabia da herança…"`). Não vai para o histórico da relação porque o hash da história não pode depender da semente de linguagem (`determinismo.test.js` pegou isso).
+  - **Consequência:** se feriu, a consequência no resto do dia ("Até a noite, Kiyoshi evitou ficar no mesmo cômodo que Gojo.").
+  - **Contagem:** em `continuidade.dramatizacao`: dramatizadas, por ato, respostas, sem fala, sem reação, sem consequência, e as últimas 12 com fala, campo, Δ e causa.
+  - **O que não vira cena:** o trivial (|Δ| < 1, como concordar).
+  - **Experimentos:** `dramatizarTodos` dramatiza também os atos de afeto; `semDramatizacao` volta ao caminho calado; `atoForcado` + `interlocutorForcado` é a sonda do teste, para forçar a ofensa com Yaga.
+- **A/B** (contra a v4.94, mesmas sementes):
+  - Todos os atos, primeira versão: com 24 capítulos, multi −0,12 (t −3,3); diálogos −0,47 e diversidade −0,46, porque as falas soltas não tinham ato nem resposta e "ficou em silêncio um instante" se repetia.
+  - Todos os atos, com ato, resposta e reação sem contradição: com 24 capítulos, multi −0,07 (t −1,9); diálogos −0,32.
+  - **Só os que ferem (padrão adotado):** com 24 capítulos, multi 0,00 (t 0,0), diálogos +0,15, sem queda significativa. Com 8 capítulos, multi **+0,079 ± 0,037 (t +2,2)**, diálogos +0,33, diversidade +0,54.
+  - O afeto dramatizado repetia as mesmas reações e fica no experimento.
+  - Novas linhas de base: I24dr4 e D8dr4. Hash do piloto: 51b0f328.
+- **Teste:** `tests/integracao/dramatizacao.test.js › dramatização intenção → fala → reação → mudança`:
+  - em três obras, cada ato dramatizado tem fala, a relação muda com |Δ| ≥ 1 e com a causa citando a fala, e o trivial não vira cena;
+  - no texto, a fala vem seguida da reação, e a ofensa deixa consequência ou a falta dela é contada;
+  - com `dramatizarTodos`, o afeto também vira cena;
+  - com `semDramatizacao`, o bloco some;
+  - na sonda, a ofensa entre Gojo e Yaga muda a confiança para baixo, com emoção negativa.
+- **Suíte:** 549 passaram, mais 2 falhas esperadas. Na primeira rodada, 2 falharam: o determinismo, pela causa com a fala, e o sem-piloto, por um comentário com o nome do protagonista. As duas foram corrigidas e reexecutadas com sucesso. O texto padrão não mudou com a correção (hash 51b0f328).
+- **Site:** o teste de ponta a ponta (`testar-site.mjs`) parou três vezes por falta de memória no passo v2.1, a obra de 6 capítulos no Chrome. Medido isoladamente, o Chrome chega a 5,1 GB de pico na v4.95 e a 5,8 GB na v4.94, e o pico do teste inteiro na v4.94 foi de 6,9 GB: é um limite antigo do ambiente (8 GB), não desta mudança. O teste foi rodado em duas partes: até "conflitos" passou; dali ao fim também, com retomadas IDÊNTICAS, checkpoint OPFS e IndexedDB IDÊNTICOS e nenhum erro. Fica registrado para ser tratado (o pico transitório de memória da obra no navegador).
+- **Fecha a macro P08-C** (REQ-SEC-075..078).
+
 ## Incremento 94 · 2026-12-20 · v4.94.0 · P08-C-01 (decisão mostrar/resumir/omitir por importância)
 
 - **Antes:** o espaço de cada cena era o mesmo: o alvo do capítulo dividido pelo número de cenas. Em 4 obras de 12 capítulos, uma pausa ficava com 363 palavras e um interior com 339, quase o mesmo que uma conversa (372) ou uma proposta (399). Os eventos planejados já eram todos contados (nenhum ficava elíptico), então a decisão que faltava era de duração, não de cobertura.

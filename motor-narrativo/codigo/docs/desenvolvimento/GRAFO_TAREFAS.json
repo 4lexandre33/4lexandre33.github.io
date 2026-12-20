@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-20T11:00:45.825Z",
+ "gerado": "2026-12-20T12:57:11.955Z",
  "estados": [
   "pendente",
   "pronta",
@@ -3187,8 +3187,29 @@
    "estimativaComplexidade": 6
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/dramatizacao.test.js › decisão mostrar/resumir/omitir por importância",
+     "data": "2026-12-20"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/dramatizacao.test.js › dramatização intenção → fala → reação → mudança",
+     "data": "2026-12-20"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/dramatizacao.test.js › plausibilidade pragmática das ações",
+     "data": "2026-12-20"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/dramatizacao.test.js › intensidade retórica com pré-condição",
+     "data": "2026-12-20"
+    }
+   ],
    "id": "P08-C",
    "fase": "P08",
    "titulo": "Dramatização, plausibilidade pragmática e retórica fundamentada",
@@ -14745,8 +14766,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/dramatizacao.test.js › dramatização intenção → fala → reação → mudança",
+     "data": "2026-12-20"
+    }
+   ],
    "id": "P08-C-02",
    "fase": "P08",
    "titulo": "dramatização intenção → fala → reação → mudança",

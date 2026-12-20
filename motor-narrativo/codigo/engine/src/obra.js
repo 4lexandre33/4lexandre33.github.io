@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.94.0';
+export const VERSAO_CHECKPOINT = '4.95.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario, adaptarDados } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -42,7 +42,7 @@ import { criarGrafoCausal, criarCascata } from './causal.js';
 import { resumirCapitulo, consolidarObra } from './consolidacao.js';
 import { PISTAS } from './enredo.js';
 import { criarDiscurso } from './discurso.js';
-import { criarDialogo, DO_ANTIGO, PELA_PROSA } from './dialogo.js';
+import { criarDialogo, DO_ANTIGO, PELA_PROSA, PARES } from './dialogo.js';
 import { criarDiversidade, ordenarPorColocacao, colocacao, repeticaoSemantica } from './semantica.js';
 import { criarFocalizacao } from './focalizacao.js';
 import { registrarLemas, contrairPrep } from './morfologia.js';
@@ -1098,12 +1098,44 @@ export function* gerarObra(opcoes = {}) {
       // v4.56: até dois fatos por direção, entre os assuntos que quem fala sabe e o outro não (antes: um, sorteado por E.falaDeFato)
       for (const [de, para] of [['G', outro0], [outro0, 'G']]) { const L = E.assuntos().filter((f) => sabe(de, f) && !sabe(para, f)).sort((x, y) => (x[1] < y[1] ? -1 : 1)); for (let j = 0; j < 2 && L.length; j++) { if (g() >= (j ? 0.45 : 0.75)) break; const f = L.splice(Math.floor(g() * L.length), 1)[0]; pauta.fatos.push({ de, para, fato: f[1], tupla: f }); } }
       const atos = ATOS_DA_CENA[tipo0] || []; if (atos.length && g() < 0.7) { const ato = atos[Math.floor(g() * atos.length)]; const cq = DLG.consequencias(ato); if (cq.relacao) pauta.rel.push({ de: g() < 0.5 ? 'G' : outro0, ato, campo: cq.relacao[0], delta: cq.relacao[1] }); }
+      /* v4.95: experimento de sonda — força um ato (p.ex. a frase mal colocada do protagonista que ofende o mestre) quando o interlocutor da cena é o indicado */
+      if (EXP.atoForcado && (!EXP.interlocutorForcado || P[outro0].nome === EXP.interlocutorForcado) && !pauta.rel.length) { const cq = DLG.consequencias(EXP.atoForcado); if (cq.relacao) pauta.rel.push({ de: 'G', ato: EXP.atoForcado, campo: cq.relacao[0], delta: cq.relacao[1] }); }
       return pauta;
+    };
+    // intenção → fala → interpretação/reação → mudança (emocional e de relação, aplicada por quem chama, com a causa) → consequência
+    const REACAO = { negativa: ['fechou a cara e não respondeu', 'desviou o olhar e ficou quieto um tempo', 'apertou os lábios, e a resposta não veio', 'ouviu em silêncio, e alguma coisa no rosto se fechou', 'virou o rosto para o outro lado', 'cruzou os braços e não olhou mais para ele'], positiva: ['ficou em silêncio um instante, e o rosto se desfez um pouco', 'baixou os olhos, sem saber o que fazer com aquilo', 'demorou a responder, mas não desviou o olhar'], medo: ['deu meio passo para trás sem perceber', 'engoliu em seco e não disse nada'] };
+    const CONSEQ_NEG = ['Pelo resto do dia, {O} quase não falou com {F}.', 'Depois disso, {O} passou a responder {F} só com o necessário.', 'Até a noite, {O} evitou ficar no mesmo cômodo que {F}.'];
+    const usoReacao = new Map();
+    const dramatizarAto = (ato, de, ouv, cap0) => {
+      if (!P[de] || !P[ouv]) return null; const cq = DLG.consequencias(ato); const val = ato === 'ameacar' ? 'medo' : (cq.emocao ?? (cq.relacao?.[1] ?? 0)) < 0 ? 'negativa' : 'positiva';
+      const dr = (cont.dramatizacao ||= { dramatizadas: 0, semFala: 0, porAto: {} }); let linha = null;
+      // a fala tenta até três realizações do ato (os moldes giram) antes de a cena ficar sem fala; aí volta o caminho silencioso
+      for (let tentativa = 0; tentativa < 3 && !linha; tentativa++) { let l = DLG.realizar(ato, ctx.topico); if (!l) break; l = DLG.vozear(l, ato, de, ouv).texto;
+        const dic = DLG.dicendi(ato) || 'disse'; const corpo = /[?!]$/.test(l) ? l : l.replace(/\.$/, ''); const [verbo, ...modo] = dic.split(', ');
+        if (frase(`— ${corpo} — ${verbo} ${P[de].nome}${modo.length ? ', ' + modo.join(', ') : ''}.`, { tipo: 'fala', quem: de, para: ouv, ato, fonte: 'dramatização: fala', funcao: 'dialogar' }, 'medio')) linha = l; }
+      if (!linha) { dr.semFala++; return null; }
+      DLG.registrar(ato, de, ouv, linha); let respondeu = false;
+      // a fala que fere ou ameaça pede resposta de volta (par adjacente): quem ouviu responde curto antes de a reação aparecer no gesto
+      if (val !== 'positiva' && PARES[ato]) { for (const resp of PARES[ato]) { let l2 = DLG.realizar(resp, ctx.topico); if (!l2) continue; l2 = DLG.vozear(l2, resp, ouv, de).texto; const c2 = /[?!]$/.test(l2) ? l2 : l2.replace(/\.$/, ''); const [v2, ...m2] = (DLG.dicendi(resp) || 'respondeu').split(', ');
+        if (frase(`— ${c2} — ${v2} ${P[ouv].nome}${m2.length ? ', ' + m2.join(', ') : ''}.`, { tipo: 'fala', quem: ouv, para: de, ato: resp, fonte: 'dramatização: resposta', funcao: 'dialogar' }, 'medio')) { DLG.registrar(resp, ouv, de, l2); dr.respostas = (dr.respostas || 0) + 1; respondeu = true; break; } } }
+      // a reação tenta as formas da lista (e uma abertura diferente) até uma passar pelos críticos; se nenhuma passar, conta
+      const formas = REACAO[val].filter((fm) => !respondeu || !/respond|resposta/.test(fm)).sort((x, y) => (usoReacao.get(x) || 0) - (usoReacao.get(y) || 0)); let reagiu = false;
+      for (const fm of formas) { for (const ab of ['', 'Por um instante, ']) { const nm = ab ? P[ouv].nome : P[ouv].nome; if (frase(`${ab}${nm} ${fm}.`, { tipo: 'acao', quem: ouv, fonte: 'dramatização: reação', funcao: 'representar' }, 'medio')) { reagiu = true; usoReacao.set(fm, (usoReacao.get(fm) || 0) + 1); break; } } if (reagiu) break; }
+      if (!reagiu) dr.semReacao = (dr.semReacao || 0) + 1;
+      if (val !== 'positiva' && reagiu && !CONSEQ_NEG.map((c) => c.replace('{O}', P[ouv].nome).replace('{F}', P[de].nome)).some((c) => frase(c, { tipo: 'consequencia', quem: ouv, fonte: 'dramatização: consequência' }, 'medio'))) dr.semConsequencia = (dr.semConsequencia || 0) + 1;
+      dr.dramatizadas++; dr.porAto[ato] = (dr.porAto[ato] || 0) + 1; (dr.ultimas ||= []).push({ cap: cap0, ato, de: P[de].nome, para: P[ouv].nome, linha }); if (dr.ultimas.length > 12) dr.ultimas.shift();
+      return { linha, val };
     };
     const fecharPauta = () => {
       if (!DEC || !PAUTA) return; const Pt = PAUTA; PAUTA = null;
       for (let j = Pt.prox; j < Pt.fatos.length; j++) { const x = Pt.fatos[j]; if (sabe(x.para, x.tupla)) continue; const nD = DIARIO.length; dentroDeTentativa++; try { ensinar(x.para, x.fato, 'ouviu de ' + P[x.de].nome); } finally { dentroDeTentativa--; } /* v4.56: o saber fica pendente e é confirmado com a frase que o conta (o leitor vê a frase ligada ao fato) */ const ok = frase(`${escolher(['Antes de se separarem', 'Mais tarde', 'No caminho de volta'], 'pautaQuando')}, ${P[x.de].nome} contou a ${P[x.para].nome} que ${x.fato}.`, { tipo: 'sumario', quem: x.de, fonte: 'pauta da cena', funcao: 'expor' }, 'medio'); DIARIO.length = Math.min(DIARIO.length, nD); /* o saber fica (com ou sem a frase): não há o que desfazer depois */ if (!ok) { ensinar(x.para, x.fato, 'ouviu de ' + P[x.de].nome); NUC.confirmar(); } if (ok) Pt.resumidos++; else Pt.elipticos++; }
-      for (const r of Pt.rel) { const ouvinte = r.de === 'G' ? Pt.outro : 'G'; mudarRel(ouvinte, r.de, r.campo, r.delta, Pt.cap, 'conversa: ' + r.ato); NUC.confirmar(); const em = DLG.consequencias(r.ato).emocao; if (em) AF.sentir({ quem: ouvinte, desej: em, importancia: 0.35, causador: r.de, cap: Pt.cap, causa: 'o que ' + P[r.de].nome + ' disse' }); }
+      for (const r of Pt.rel) { const ouvinte = r.de === 'G' ? Pt.outro : 'G';
+        // v4.95 · P08-C-02 (seção 75): o ato que fere a relação de forma importante (|Δ| ≥ 1: acusação, ameaça) é dramatizado (os de afeto só com dramatizarTodos; o A/B só aprovou os que ferem): a fala de quem diz,
+        // a reação de quem ouve (a interpretação no gesto) e, se feriu, a consequência no resto do dia; o trivial continua implícito
+        const dr = EXP.semDramatizacao || Math.abs(r.delta) < 1 || (!EXP.dramatizarTodos && r.delta > 0 && r.campo !== 'medo') ? null : dramatizarAto(r.ato, r.de, ouvinte, Pt.cap);
+        /* a causa na história é o ato (decisão); a fala que o realizou (prosa, outra semente de linguagem) fica ligada na dramatização, para a história não depender da linguagem */
+        const causaR = 'conversa: ' + r.ato; mudarRel(ouvinte, r.de, r.campo, r.delta, Pt.cap, causaR); NUC.confirmar();
+        if (dr) Object.assign(cont.dramatizacao.ultimas.at(-1), { campo: r.campo, delta: r.delta, causa: `${causaR} · fala: "${dr.linha.slice(0, 50)}"`, emocao: dr.val }); const em = DLG.consequencias(r.ato).emocao; if (em) AF.sentir({ quem: ouvinte, desej: em, importancia: 0.35, causador: r.de, cap: Pt.cap, causa: 'o que ' + P[r.de].nome + ' disse' }); }
       cont.pautaFatos = (cont.pautaFatos || 0) + Pt.fatos.length; cont.pautaDitos = (cont.pautaDitos || 0) + Pt.ditos; cont.pautaResumidos = (cont.pautaResumidos || 0) + Pt.resumidos; cont.pautaElipticos = (cont.pautaElipticos || 0) + Pt.elipticos;
     };
     const fecharRoteiro = () => {
@@ -1900,7 +1932,7 @@ export function* gerarObra(opcoes = {}) {
   // Parte 27: continuidade (relógio, presença, exceções, preparação e pagamento, consequências, mentiras, pendências)
   const continuidade = {
     relogio: REL.exportar(), narrador: NARRADOR, genero: opcoes.genero || U.genero || 'realista',
-    saturacao: cont.saturacao || null, retorica: cont.retorica || null, pragmatica: cont.pragmatica || null, duracao: cont.duracao || null, finalidadesDescricao: cont.finalidades || null, descricoesSemFinalidade: cont.descricoesSemFinalidade || 0, // v4.60–61
+    saturacao: cont.saturacao || null, retorica: cont.retorica || null, pragmatica: cont.pragmatica || null, duracao: cont.duracao || null, dramatizacao: EXP.semDramatizacao ? null : { dramatizadas: 0, semFala: 0, porAto: {}, ...cont.dramatizacao, ultimas: cont.dramatizacao?.ultimas || [] }, finalidadesDescricao: cont.finalidades || null, descricoesSemFinalidade: cont.descricoesSemFinalidade || 0, // v4.60–61
     chegadasNarradas: cont.chegadasNarradas, falasDeAusentesSemReparo: cont.falasDeAusentesSemReparo, curasPeloTempo: cont.curasPeloTempo, prenuncios: cont.prenuncios,
     cobrancas: cont.cobrancas, cobrancasPendentes: agenda.length, mentiras: cont.mentiras, ironias: cont.ironias, exposicoesFocalizadas: cont.exposicoesFocalizadas,
     excecoes: { usadas: mundo.excecoesUsadas, narradas: cont.excecoesNarradas, orcamentoPor10Caps: mundo.orcamentoExcecoes.limite },
