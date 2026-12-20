@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 4.93.0
+- **Versão do motor:** 4.94.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-20T03:40:26.678Z
+- **Grafo gerado em:** 2026-12-20T11:00:45.825Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 257 de 417
+- **Concluídas:** 258 de 417
 - **Requisitos:** 206, satisfeitos 135 (65,5%)
-- **Por estado:** concluida 257 · pendente 159 · implementada 1
+- **Por estado:** concluida 258 · pendente 158 · implementada 1
 
 ## Como usar (Claude Code)
 
@@ -34,7 +34,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [x] | [P05](#fase-p05) | AGENTES, PSICOLOGIA E SOCIEDADES | 37 | 37 |
 | [x] | [P06](#fase-p06) | PLANEJAMENTO NARRATIVO EMERGENTE | 20 | 20 |
 | [x] | [P07](#fase-p07) | NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS | 22 | 22 |
-| [ ] | [P08](#fase-p08) | NARRADOR, DISCURSO E DRAMATIZAÇÃO | 16 | 8 |
+| [ ] | [P08](#fase-p08) | NARRADOR, DISCURSO E DRAMATIZAÇÃO | 16 | 9 |
 | [ ] | [P09](#fase-p09) | GERAÇÃO DE LINGUAGEM NATURAL | 21 | 3 |
 | [ ] | [P10](#fase-p10) | DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA | 12 | 3 |
 | [ ] | [P11](#fase-p11) | CRÍTICA, AVALIAÇÃO E REESCRITA | 16 | 5 |
@@ -51,7 +51,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - [ ] `P12-A-01` (P0) situação = agentes + objetivos + recursos + restrições + conflito
 - [ ] `P18-A-01` (P0) catálogo de fontes motivacionais com definição operacional
 - [ ] `P18-A-02` (P0) critérios de avaliação separados das fontes
-- [ ] `P08-C-01` (P1) decisão mostrar/resumir/omitir por importância
+- [ ] `P08-C-02` (P1) dramatização intenção → fala → reação → mudança
 - [ ] `P08-D-01` (P1) primeira pessoa e terceira limitada restringem o que é dito
 - [ ] `P08-E-01` (P1) controle do que o leitor sabe decide revelações
 - [ ] `P11-C-01` (P1) seleção lexicográfica: restrições antes de preferências
@@ -8613,7 +8613,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P08
 
-**NARRADOR, DISCURSO E DRAMATIZAÇÃO** — 8 de 16 tarefas concluídas.
+**NARRADOR, DISCURSO E DRAMATIZAÇÃO** — 9 de 16 tarefas concluídas.
 
 ### [x] P08-A · Separação fábula × discurso
 
@@ -8814,7 +8814,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 16
 - **Seções da especificação mestra:** 75, 76, 77, 78
 - **Descrição:** Dramatização, plausibilidade pragmática e retórica fundamentada — requisitos: DRAMATIZAÇÃO; PLAUSIBILIDADE PRAGMÁTICA; INTENSIDADE RETÓRICA FUNDAMENTADA; DESCRIÇÃO CONTEXTUAL
-- **Dependências:** `P06-F` (concluída), `P08-B` (concluída), `P01-BUG-025` (concluída), `P01-BUG-027` (concluída), `P08-C-01` (pendente), `P08-C-02` (pendente), `P08-C-03` (concluída), `P08-C-04` (concluída)
+- **Dependências:** `P06-F` (concluída), `P08-B` (concluída), `P01-BUG-025` (concluída), `P01-BUG-027` (concluída), `P08-C-01` (concluída), `P08-C-02` (pendente), `P08-C-03` (concluída), `P08-C-04` (concluída)
 - **Subtarefas:** `P01-BUG-025`, `P01-BUG-027`, `P08-C-01`, `P08-C-02`, `P08-C-03`, `P08-C-04`
 - **Requisitos:** `REQ-SEC-075`, `REQ-SEC-076`, `REQ-SEC-077`, `REQ-SEC-078`
 - **Arquivos afetados:** —
@@ -8836,9 +8836,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:** —
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P08-C-01 · decisão mostrar/resumir/omitir por importância
+#### [x] P08-C-01 · decisão mostrar/resumir/omitir por importância
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P08-C-01`
 - **Tipo:** subtarefa
 - **Fase:** P08 — NARRADOR, DISCURSO E DRAMATIZAÇÃO
@@ -8854,14 +8854,15 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** —
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] acontecimento importante dramatizado; trivial resumido
+  - [x] acontecimento importante dramatizado; trivial resumido
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/dramatizacao.test.js › decisão mostrar/resumir/omitir por importância`
+  - [x] `tests/integracao/dramatizacao.test.js › decisão mostrar/resumir/omitir por importância`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/dramatizacao.test.js › decisão mostrar/resumir/omitir por importância` (2026-12-20)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [ ] P08-C-02 · dramatização intenção → fala → reação → mudança
@@ -8876,7 +8877,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Dramatização, plausibilidade pragmática e retórica fundamentada: dramatização intenção → fala → reação → mudança.
-- **Dependências:** `P06-F` (concluída), `P08-B` (concluída), `P08-C-01` (pendente)
+- **Dependências:** `P06-F` (concluída), `P08-B` (concluída), `P08-C-01` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-075`, `REQ-SEC-076`, `REQ-SEC-077`, `REQ-SEC-078`
 - **Arquivos afetados:** —
@@ -16806,6 +16807,7 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 
 ### 2026-12-20
 
+- [x] `P08-C-01` — teste: `tests/integracao/dramatizacao.test.js › decisão mostrar/resumir/omitir por importância`
 - [x] `P08-C-03` — teste: `tests/integracao/dramatizacao.test.js › plausibilidade pragmática das ações`
 - [x] `P08-C-04` — teste: `tests/integracao/dramatizacao.test.js › intensidade retórica com pré-condição`
 

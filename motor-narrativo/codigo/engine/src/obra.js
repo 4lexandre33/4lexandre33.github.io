@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.93.0';
+export const VERSAO_CHECKPOINT = '4.94.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario, adaptarDados } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -210,6 +210,8 @@ const MOLDES = {
   ordenar: ['Escute bem: {p}. Aja de acordo.', 'Não discuta. {P}.'],
   agradecer: ['Valeu. Eu sei que {p}, e mesmo assim você ficou.', 'Obrigado por lembrar que {p}.', 'Precisava ouvir isso: {p}.', 'Fico te devendo essa. No fundo, {p}.'],
 };
+/** v4.94 · P08-C-01: importância de base por tipo de cena (o confronto e a decisão pesam; a pausa e a viagem, pouco). */
+const IMPORTANCIA_TIPO_CENA = { luta: 0.8, decisao: 0.8, ameaca: 0.7, portal: 0.6, proposta: 0.6, alianca: 0.6, investigacao: 0.55, segredo: 0.55, politica: 0.5, conversa: 0.45, treino: 0.45, cura: 0.45, percepcao: 0.4, interior: 0.3, viagem: 0.25, pausa: 0.2 };
 const TEMA_CENA = { politica: 'cla', segredo: 'cla', treino: 'poder', percepcao: 'poder', ameaca: 'perigo', luta: 'perigo', investigacao: 'perigo', proposta: 'futuro', alianca: 'futuro', decisao: 'futuro', portal: 'futuro', conversa: 'amizade', pausa: 'amizade', cura: 'amizade' };
 const GESTO_COMB = { v: ['olhou para', 'desviou os olhos para', 'apontou com o queixo para', 'se virou para'], o: ['a janela', 'o chão', 'as próprias mãos', 'a porta', 'o teto', 'a xícara esquecida', 'o jardim lá fora', 'a sombra no canto'] };
 /** Falas por voz e por ato de fala. {A} = com quem fala. */
@@ -1406,6 +1408,13 @@ export function* gerarObra(opcoes = {}) {
     };
     const outroDe = (tipo) => (pc.saga && SG.companhia() && ['conversa', 'pausa', 'alianca', 'treino', 'viagem', 'investigacao'].includes(tipo) && (GD ? GD.outro() : rnd()) < 0.6 ? SG.companhia() : tipo === 'treino' ? 'M' : tipo === 'cura' ? 'B' : tipo === 'politica' || tipo === 'segredo' ? 'X' : tipo === 'alianca' ? (pc.com || 'B2') : ((l) => (GD ? escolherD(l, 'outro', GD.outro) : escolher(l, 'outro')))(['M', 'B', 'B2'].filter((x) => P[x]?.vivo)));
     const alvoCena = alvoPalavras / pc.cenas.length;
+    // v4.94 · P08-C-01 (seção 75): duração pela importância. Cada cena vale pelo tipo e por ser a central do capítulo; a importante
+    // é mostrada com mais espaço, a trivial é resumida (menos frases), e o total do capítulo se mantém. Experimento (desligado):
+    // no A/B, piorou as notas globais e os diálogos
+    const importanciaCena = (tp) => Math.min(1, (IMPORTANCIA_TIPO_CENA[tp] ?? 0.4) + (tp === pc.central ? 0.25 : 0));
+    const modoCena = (imp) => (imp >= 0.7 ? 'mostrar' : imp < 0.35 ? 'resumir' : 'contar');
+    const PESO_MODO = { mostrar: 1.3, contar: 1, resumir: 0.5 };
+    const alvoDaCena = (k) => { if (!EXP.duracaoPorImportancia) return alvoCena; const ws = cenas.map((tp) => PESO_MODO[modoCena(importanciaCena(tp))]); const soma = ws.reduce((a, x) => a + x, 0) || 1; return alvoPalavras * ws[k] / soma; };
     let meta = 0;
     // F2: funções com peso > 1 ganham frases extras a cada passo (interiorizar, descrever, representar, expor)
     const extrasDeFuncao = () => {
@@ -1565,8 +1574,9 @@ export function* gerarObra(opcoes = {}) {
       DEC_CENA = k; chamadasDec.clear();
       GD = DEC ? Object.fromEntries(['lugar', 'outro', 'quando', 'iter', 'plot', 'luta'].map((x) => [x, gerador(`${opcoes.semente ?? 'obra'}|estrutura:${x}|${c + 1}|${k}`)])) : null; // v4.52 · P15-C-03: a estrutura da cena sai de geradores da cena
       const lugar = lugarPara(tipo);
-      meta = palavras + alvoCena;
-      fecharRoteiro(); frases.push({ texto: '◇◇◇', tipo: 'quebra', funcao: 'estruturar', cena: tipo });
+      const impCena = importanciaCena(tipo), modo = modoCena(impCena), alvoK = alvoDaCena(k); // a decisão é sempre registrada; o espaço só muda no experimento duracaoPorImportancia
+      meta = palavras + alvoK; (cont.duracao ||= { mostrar: 0, contar: 0, resumir: 0 })[modo]++;
+      fecharRoteiro(); frases.push({ texto: '◇◇◇', tipo: 'quebra', funcao: 'estruturar', cena: tipo, modo, importancia: +impCena.toFixed(2) });
       ctx.tema = TEMA_CENA[tipo] || 'amizade'; ctx.cena = tipo;
       // Genette (duração): entre cenas, às vezes um sumário iterativo comprime dias em uma frase
       if (GD) { // v4.52 · P15-C-03: o salto de tempo é decisão da cena; a prosa só conta (ou diz o mínimo)
@@ -1624,7 +1634,7 @@ export function* gerarObra(opcoes = {}) {
       MT.obstaculo(obst, contra && contra !== 'inimigo' ? contra : null); // IM2/IM3: obstáculo passivo × oposição ativa com dono
       contratoAtual = NI.abrirContrato(c + 1, k, tipo, { estado: estadoNarr(ctx.outro), local: lugar.nome, instante: { dia: REL.dia }, participantes: [...MW.sit.presentes], objetivo: ini.g?.descricao, conflito: obst?.texto || (contra ? P[contra]?.nome || contra : null), disponiveis: [...P.G.saber].slice(-5), revelaveis: [...NI.preps.values()].filter((x) => x.estado === 'aberta' && x.demanda === tipo).map((x) => x.id) });
       const metaCena = meta;
-      if (tipo !== 'luta') meta = palavras + alvoCena * (0.5 + rnd() * 0.25);
+      if (tipo !== 'luta') meta = palavras + alvoK * (0.5 + rnd() * 0.25);
       (CENA[tipo] || CENA.interior)(ctx.outro || (ctx.outro = outroDe(tipo)));
       // v4.83 · P07-G-01: o motivo recorrente do tema, quando a cena comporta e já passou tempo desde o último (o polo segue a crença).
       // Experimento (desligado): no A/B, subiu a nota emocional mas baixou as notas globais
@@ -1890,7 +1900,7 @@ export function* gerarObra(opcoes = {}) {
   // Parte 27: continuidade (relógio, presença, exceções, preparação e pagamento, consequências, mentiras, pendências)
   const continuidade = {
     relogio: REL.exportar(), narrador: NARRADOR, genero: opcoes.genero || U.genero || 'realista',
-    saturacao: cont.saturacao || null, retorica: cont.retorica || null, pragmatica: cont.pragmatica || null, finalidadesDescricao: cont.finalidades || null, descricoesSemFinalidade: cont.descricoesSemFinalidade || 0, // v4.60–61
+    saturacao: cont.saturacao || null, retorica: cont.retorica || null, pragmatica: cont.pragmatica || null, duracao: cont.duracao || null, finalidadesDescricao: cont.finalidades || null, descricoesSemFinalidade: cont.descricoesSemFinalidade || 0, // v4.60–61
     chegadasNarradas: cont.chegadasNarradas, falasDeAusentesSemReparo: cont.falasDeAusentesSemReparo, curasPeloTempo: cont.curasPeloTempo, prenuncios: cont.prenuncios,
     cobrancas: cont.cobrancas, cobrancasPendentes: agenda.length, mentiras: cont.mentiras, ironias: cont.ironias, exposicoesFocalizadas: cont.exposicoesFocalizadas,
     excecoes: { usadas: mundo.excecoesUsadas, narradas: cont.excecoesNarradas, orcamentoPor10Caps: mundo.orcamentoExcecoes.limite },

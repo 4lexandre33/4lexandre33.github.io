@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.94 · Mostrar, contar ou resumir pela importância (especificação mestra v6, incremento 94)
+
+- Cada cena recebe uma importância (pelo tipo e por ser a central do capítulo) e um modo: mostrar, contar ou resumir. O modo é registrado na quebra de cena e em `continuidade.duracao`. A redistribuição do espaço pelo modo (mais palavras para a importante, menos para a trivial) fica no experimento `duracaoPorImportancia`: no A/B, as notas pioraram. O texto padrão não muda.
+
 ## v4.93 · Plausibilidade pragmática das ações (especificação mestra v6, incremento 93)
 
 - Ações estranhas no contexto são recusadas antes de entrar: tocar o que a mão não alcança ("tateando os telhados"), uma intenção interrompida por algo que não interrompe ("ia soprar a poeira, mas os telhados pingaram") e um hábito voluntário de uma ação trivial ("pisava no tapete sem que ninguém mandasse"). As recusas ficam em `continuidade.pragmatica`. A/B sem diferença significativa.

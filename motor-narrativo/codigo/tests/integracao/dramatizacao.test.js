@@ -70,4 +70,18 @@ describe('dramatização', () => {
       expect(x.continuidade.pragmatica).toBeNull();
     }
   });
+  it('decisão mostrar/resumir/omitir por importância', { timeout: 900000 }, () => {
+    // palavras por cena, agrupadas pelo modo decidido (a decisão vem na quebra de cena: modo e importância)
+    const medir = (exp) => { const W = { mostrar: [0, 0], contar: [0, 0], resumir: [0, 0] }; let decisoes = null;
+      for (const universo of ['jujutsu', 'ilhas-de-sal']) { const o = M.escreverObra({ capitulos: 8, semente: 'r1', universo, palavras: 1500, experimento: exp }); decisoes = o.continuidade.duracao;
+        for (const c of o.capitulos) { let m = null; for (const f of c.frases || []) { if (f.tipo === 'quebra') { expect(['mostrar', 'contar', 'resumir']).toContain(f.modo); expect(f.importancia).toBeGreaterThanOrEqual(0); m = f.modo; W[m][1]++; continue; } if (m) W[m][0] += f.texto.split(/\s+/).length; } } }
+      return { media: Object.fromEntries(Object.entries(W).map(([k, [w, n]]) => [k, n ? w / n : 0])), n: Object.fromEntries(Object.entries(W).map(([k, [, n]]) => [k, n])), decisoes }; };
+    // no experimento: o acontecimento importante é mostrado com mais espaço; o trivial, resumido (menos de dois terços do importante)
+    const x = medir({ duracaoPorImportancia: true });
+    expect(x.n.mostrar).toBeGreaterThan(0); expect(x.n.resumir).toBeGreaterThan(0);
+    expect(x.media.mostrar).toBeGreaterThan(x.media.contar); expect(x.media.resumir).toBeLessThan(x.media.contar); expect(x.media.resumir).toBeLessThan(x.media.mostrar * 0.66);
+    // no padrão: a decisão é tomada e registrada, mas o espaço continua uniforme (o A/B não aprovou a redistribuição)
+    const d = medir({}); expect(d.decisoes.mostrar + d.decisoes.contar + d.decisoes.resumir).toBeGreaterThan(0);
+    expect(d.media.resumir / d.media.mostrar).toBeGreaterThan(x.media.resumir / x.media.mostrar);
+  });
 });

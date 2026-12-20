@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-20 · v4.94.0 · Especificação mestra v6, incremento 94 (o que merece espaço)
+
+Um bom autor demora na cena que importa e passa rápido pela que não importa. Agora o motor decide, para cada cena, se ela deve ser mostrada em detalhe, contada ou resumida, conforme a importância. Testei dar de fato mais espaço às cenas importantes e menos às triviais. O texto piorou, porque o motor ainda não tem o que escrever para encher uma cena importante maior, e acaba se repetindo. Por isso, por enquanto, a decisão é só registrada, e o livro sai igual. Ela fica pronta para a próxima etapa, que ensina o motor a dramatizar as cenas importantes.
+
 ## 2026-12-20 · v4.93.0 · Especificação mestra v6, incremento 93 (ações que fazem sentido)
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.

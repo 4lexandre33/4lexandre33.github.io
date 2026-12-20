@@ -2,6 +2,26 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 94 · 2026-12-20 · v4.94.0 · P08-C-01 (decisão mostrar/resumir/omitir por importância)
+
+- **Antes:** o espaço de cada cena era o mesmo: o alvo do capítulo dividido pelo número de cenas. Em 4 obras de 12 capítulos, uma pausa ficava com 363 palavras e um interior com 339, quase o mesmo que uma conversa (372) ou uma proposta (399). Os eventos planejados já eram todos contados (nenhum ficava elíptico), então a decisão que faltava era de duração, não de cobertura.
+- **O que foi feito** (`obra.js`):
+  - **Importância da cena:** valor de base por tipo (`IMPORTANCIA_TIPO_CENA`: luta e decisão 0,8, ameaça 0,7, portal, proposta e aliança 0,6… interior 0,3, viagem 0,25, pausa 0,2), mais 0,25 se é a cena central do capítulo.
+  - **Modo:** a importância decide o modo: mostrar (≥ 0,7), contar (entre 0,35 e 0,7) ou resumir (< 0,35). A decisão vai na quebra de cena (`modo`, `importancia`) e é contada em `continuidade.duracao`.
+  - **Redistribuição (experimento `duracaoPorImportancia`):** o espaço do capítulo é redistribuído pelos pesos de cada modo (mostrar 1,3, contar 1, resumir 0,5), e o total se mantém. Com ela, a pausa cai para 265 palavras, o interior para 205 e a viagem para 242, e proposta, ameaça e aliança sobem para 450–500.
+- **A/B da redistribuição** (contra a v4.93, mesmas sementes):
+  - Pesos 1,3/1/0,5: com 24 capítulos, multi −0,13 ± 0,04 (t −3,2), antiga −0,17 (t −2,4), diálogos −0,80 ± 0,18; com 8 capítulos, multi −0,19 (t −4,0), nova −0,31 (t −2,7), diversidade −1,38.
+  - Pesos mais suaves (1,1/1/0,75), com 8 capítulos: nova −0,17, antiga −0,14, sem significância.
+  - Só resumir (1/1/0,6), com 8 capítulos: multi −0,10 (t −2,1), naturalidade −0,45.
+  - O que o motor sabe escrever numa cena importante não cresce com o espaço extra (as frases de enchimento se repetem), e a cena resumida perde o que a deixava variada. Por isso a redistribuição fica desligada, e no padrão a decisão é só registrada. O texto padrão é idêntico ao da v4.93 (hash do piloto: `2faf5418…`).
+- **Teste:** `tests/integracao/dramatizacao.test.js › decisão mostrar/resumir/omitir por importância`:
+  - toda cena traz o modo e a importância;
+  - no experimento, a cena mostrada tem mais palavras que a contada, e a resumida, menos de dois terços da mostrada;
+  - no padrão, a decisão é registrada e a proporção entre resumida e mostrada fica maior (espaço uniforme).
+- **Suíte:** 548 testes passam, 2 falhas esperadas.
+- **Grafo:** P08-C-01 concluída; a P08-C-02 (dramatização intenção → fala → reação → mudança) fica pronta e fecha a macro P08-C. 417 tarefas, 258 concluídas, 65,5% dos requisitos atendidos.
+
+
 ## Incremento 93 · 2026-12-20 · v4.93.0 · P08-C-03 (plausibilidade pragmática das ações)
 
 - **Antes:** as frases de enchimento combinavam verbo, objeto e causa só pela compatibilidade gramatical, e saíam os três casos que a seção 76 cita: a intenção interrompida por um detalhe do ambiente que não interrompe nada ("Gojo ia soprar a poeira do incenso apagado, mas os telhados tortos pingaram; ficou só na intenção."), o contato com o que está fora do alcance ("Gojo, tateando os telhados.") e o hábito voluntário de uma ação trivial ("ele pisava no tapete de palha sem que ninguém mandasse"). Verificando as frases finais de 6 obras de 12 capítulos, 104 de 8.634 caíam num desses casos, quase todas interrupções sem causa.

@@ -3754,7 +3754,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.93.0";
+  var VERSAO = "4.94.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -25868,7 +25868,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.93.0";
+  var VERSAO_CHECKPOINT = "4.94.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v) => verboDoMundo(v.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v) => !verboDoMundo(v.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -25943,6 +25943,7 @@ estudar de perto||peq fixo
       "{S} prometeu a si mesmo que ninguém que confiasse nele seria deixado para trás."
     ]
   };
+  var IMPORTANCIA_TIPO_CENA = { luta: 0.8, decisao: 0.8, ameaca: 0.7, portal: 0.6, proposta: 0.6, alianca: 0.6, investigacao: 0.55, segredo: 0.55, politica: 0.5, conversa: 0.45, treino: 0.45, cura: 0.45, percepcao: 0.4, interior: 0.3, viagem: 0.25, pausa: 0.2 };
   var TEMA_CENA = { politica: "cla", segredo: "cla", treino: "poder", percepcao: "poder", ameaca: "perigo", luta: "perigo", investigacao: "perigo", proposta: "futuro", alianca: "futuro", decisao: "futuro", portal: "futuro", conversa: "amizade", pausa: "amizade", cura: "amizade" };
   var MENTIRAS = [
     { m: "o selo do templo continuava inteiro", v: "o selo tinha sido rompido dias antes" },
@@ -28499,6 +28500,15 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       };
       const outroDe = (tipo) => pc.saga && SG.companhia() && ["conversa", "pausa", "alianca", "treino", "viagem", "investigacao"].includes(tipo) && (GD ? GD.outro() : rnd()) < 0.6 ? SG.companhia() : tipo === "treino" ? "M" : tipo === "cura" ? "B" : tipo === "politica" || tipo === "segredo" ? "X" : tipo === "alianca" ? pc.com || "B2" : ((l) => GD ? escolherD(l, "outro", GD.outro) : escolher2(l, "outro"))(["M", "B", "B2"].filter((x) => P4[x]?.vivo));
       const alvoCena2 = alvoPalavras / pc.cenas.length;
+      const importanciaCena = (tp) => Math.min(1, (IMPORTANCIA_TIPO_CENA[tp] ?? 0.4) + (tp === pc.central ? 0.25 : 0));
+      const modoCena = (imp) => imp >= 0.7 ? "mostrar" : imp < 0.35 ? "resumir" : "contar";
+      const PESO_MODO = { mostrar: 1.3, contar: 1, resumir: 0.5 };
+      const alvoDaCena = (k) => {
+        if (!EXP.duracaoPorImportancia) return alvoCena2;
+        const ws = cenas2.map((tp) => PESO_MODO[modoCena(importanciaCena(tp))]);
+        const soma2 = ws.reduce((a, x) => a + x, 0) || 1;
+        return alvoPalavras * ws[k] / soma2;
+      };
       let meta = 0;
       const extrasDeFuncao = () => {
         const vezes = (w) => {
@@ -28933,9 +28943,11 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         chamadasDec.clear();
         GD = DEC ? Object.fromEntries(["lugar", "outro", "quando", "iter", "plot", "luta"].map((x) => [x, gerador(`${opcoes.semente ?? "obra"}|estrutura:${x}|${c + 1}|${k}`)])) : null;
         const lugar = lugarPara(tipo);
-        meta = palavras5 + alvoCena2;
+        const impCena = importanciaCena(tipo), modo = modoCena(impCena), alvoK = alvoDaCena(k);
+        meta = palavras5 + alvoK;
+        (cont.duracao || (cont.duracao = { mostrar: 0, contar: 0, resumir: 0 }))[modo]++;
         fecharRoteiro();
-        frases.push({ texto: "◇◇◇", tipo: "quebra", funcao: "estruturar", cena: tipo });
+        frases.push({ texto: "◇◇◇", tipo: "quebra", funcao: "estruturar", cena: tipo, modo, importancia: +impCena.toFixed(2) });
         ctx.tema = TEMA_CENA[tipo] || "amizade";
         ctx.cena = tipo;
         if (GD) {
@@ -29056,7 +29068,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         MT.obstaculo(obst, contra && contra !== "inimigo" ? contra : null);
         contratoAtual = NI.abrirContrato(c + 1, k, tipo, { estado: estadoNarr(ctx.outro), local: lugar.nome, instante: { dia: REL2.dia }, participantes: [...MW.sit.presentes], objetivo: ini.g?.descricao, conflito: obst?.texto || (contra ? P4[contra]?.nome || contra : null), disponiveis: [...P4.G.saber].slice(-5), revelaveis: [...NI.preps.values()].filter((x) => x.estado === "aberta" && x.demanda === tipo).map((x) => x.id) });
         const metaCena = meta;
-        if (tipo !== "luta") meta = palavras5 + alvoCena2 * (0.5 + rnd() * 0.25);
+        if (tipo !== "luta") meta = palavras5 + alvoK * (0.5 + rnd() * 0.25);
         (CENA[tipo] || CENA.interior)(ctx.outro || (ctx.outro = outroDe(tipo)));
         if (THM && EXP.motivoTema) {
           const mt = THM.motivo(c + 1, tipo, MOT.crenca("G"), P4.G.nome);
@@ -29574,6 +29586,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       saturacao: cont.saturacao || null,
       retorica: cont.retorica || null,
       pragmatica: cont.pragmatica || null,
+      duracao: cont.duracao || null,
       finalidadesDescricao: cont.finalidades || null,
       descricoesSemFinalidade: cont.descricoesSemFinalidade || 0,
       // v4.60–61

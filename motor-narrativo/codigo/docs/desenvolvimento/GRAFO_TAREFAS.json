@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-20T03:40:26.678Z",
+ "gerado": "2026-12-20T11:00:45.825Z",
  "estados": [
   "pendente",
   "pronta",
@@ -14702,8 +14702,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/dramatizacao.test.js › decisão mostrar/resumir/omitir por importância",
+     "data": "2026-12-20"
+    }
+   ],
    "id": "P08-C-01",
    "fase": "P08",
    "titulo": "decisão mostrar/resumir/omitir por importância",
