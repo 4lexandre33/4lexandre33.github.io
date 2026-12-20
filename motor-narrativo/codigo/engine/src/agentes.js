@@ -23,6 +23,7 @@
  */
 import { PERFIS } from './motivos.js';
 import { CRITERIOS, avaliarOpcao, compararOpcoes, opcaoDoObjetivo } from './criterios.js';
+import { FONTES, criarFontesAgente } from './fontes.js';
 import { exporEstado, escalarRng, fabricar } from './serializacao.js';
 
 export const TRACOS = ['ambicao', 'curiosidade', 'impulsividade', 'prudencia', 'empatia', 'agressividade', 'honestidade', 'lealdade', 'orgulho', 'disciplina', 'autocontrole', 'inteligencia', 'criatividade', 'risco', 'adaptabilidade', 'sociabilidade', 'paciencia', 'competitividade'];
@@ -168,7 +169,7 @@ const FORA_DE_CENA = {
   conviver: (n) => `${n} vinha de um almoço com gente do colégio, de humor melhor que o de costume.`,
 };
 
-export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, simulados = null, fatorPlanejamento = 1, limiteCacheGOAP = 512, evolucaoRelacional = true, criterios = CRITERIOS, utilidadePorCriterios = false } = {}) { /* P18-A-02 */
+export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, simulados = null, fatorPlanejamento = 1, limiteCacheGOAP = 512, evolucaoRelacional = true, criterios = CRITERIOS, utilidadePorCriterios = false, fontes = FONTES } = {}) { /* P18-A-02 */
   const rnd = rndDe(semente + '|agentes');
   const FABRICAS = { // v4.3 · funções guardadas no estado, recriadas pelo nome na retomada
     agConfirmarInterferencia: (x, cap) => () => { // o protagonista percebeu: agora ele sabe, e a relação muda
@@ -318,7 +319,7 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, 
       id, nome: p.nome, papel: p.papel, tracos, tracosBase: { ...tracos }, evolucao: [],
       necessidades: Object.fromEntries(NECESSIDADES.map((n) => [n, 0.2])), crencas: new Map(), objetivos, intencao: null,
       estado: { recursos: 1, info_G: id === 'X' || id === 'M' ? 1 : 0, aliados: 0 }, habilidades: {}, estimativas: {}, habitos: {}, sequencia: { acao: null, n: 0 },
-      traumas: [], erros: [], marcas: {}, lod: 'resumido', ultimoTick: 0, ultimoContato: 0, pendentesAgregados: 0, ocupadoAte: 0, foraDeCena: [], narrados: new Set(),
+      motivacao: { at: {}, n: 0 }, traumas: [], erros: [], marcas: {}, lod: 'resumido', ultimoTick: 0, ultimoContato: 0, pendentesAgregados: 0, ocupadoAte: 0, foraDeCena: [], narrados: new Set(),
       simula: id !== 'G' && (!simulados || simulados.includes(id)),
     };
     tom[id] = { sabe: {}, naoSabe: {}, suspeita: [] };
@@ -447,12 +448,25 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, 
     for (const b of ids) if (b !== id) { conf[b] = Math.max(-1, Math.min(1, (R[id]?.[b]?.confianca || 0) / 10)); nomes[b] = nomeDe(b); }
     return { tracos: ag.tracos, padroes: pf.padroes || {}, desejos: pf.desejos || {}, ser: pf.ser || {}, recursos: ag.estado.recursos || 0, confianca: conf, nomes };
   }
+  // ───────── fontes motivacionais (seção 144, P18-A-01): o que move cada agente, com gatilho, intensidade e decaimento ─────────
+  const MOT = { satisfeitas: 0, porFonte: {}, atribuicoes: 0, semMotivoMaior: 0 };
+  const motiv = (id) => criarFontesAgente(fontes, (A[id].motivacao ||= { at: {}, n: 0 }));
+  function contextoFontes(id, cap) {
+    const ag = A[id]; const pf = perfis[id] || {}; const rel = {}; const nomes = {};
+    for (const b of ids) if (b !== id && R[id]?.[b]) { rel[b] = R[id][b]; nomes[b] = nomeDe(b); }
+    const abalo = transformadosLog.filter((x) => cap - x.cap <= 1 && (x.de === ag.nome || x.para === ag.nome)).length;
+    return { necessidades: ag.necessidades, tracos: ag.tracos, desejos: pf.desejos || {}, gostos: pf.gostos || {}, padroes: pf.padroes || {}, papel: ag.papel, metas: ag.objetivos.filter((o) => o.origem === 'meta' && o.estado === 'ativo').length,
+      rel, nomes, feridos: ids.filter((b) => P[b]?.ferido), ferido: !!P[id].ferido, fama: fama[id]?.soma || 0, repeticao: ag.sequencia.n, abalo };
+  }
+  function atualizarFontes(id, cap) { motiv(id).atualizar(contextoFontes(id, cap), cap); }
+  function fonteDaEscolha(id, o) { const f = motiv(id).fonteDe(o.categoria, { meta: o.origem === 'meta' }); MOT.atribuicoes++; MOT.porFonte[f.fonte] = (MOT.porFonte[f.fonte] || 0) + 1; if (!f.intensidade) MOT.semMotivoMaior++; return f; }
   function registrarAvaliacao(id, cap, cs, escolhido) {
     if (!cs.length) return null;
     const alt = cs.slice(0, 3); const ops = alt.map((c, i) => opcaoDoObjetivo(c.o, { alternativa: i === 0 ? (alt[1] ? opcaoDoObjetivo(alt[1].o).beneficio : null) : opcaoDoObjetivo(alt[0].o).beneficio }));
     const cmp = compararOpcoes(ops, paraCriterios(id), { criterios }); const esc = cmp.avaliacoes.find((x) => x.descricao === escolhido?.descricao) || cmp.avaliacoes[0];
     AVAL.n++; if (cmp.decisivo) AVAL.decisivo[cmp.decisivo] = (AVAL.decisivo[cmp.decisivo] || 0) + 1;
-    const reg = { cap, agente: id, quem: A[id].nome, escolha: escolhido?.descricao ?? null, nota: esc.nota, explicacao: esc.explicacao, melhorPelosCriterios: cmp.escolha, divergeDosCriterios: !!escolhido && cmp.escolha !== escolhido.descricao, decisivo: cmp.decisivo, porque: cmp.porque, notas: Object.fromEntries(Object.entries(esc.criterios).map(([k, v]) => [k, v.nota])) };
+    const fm = escolhido ? fonteDaEscolha(id, escolhido) : null;
+    const reg = { cap, agente: id, quem: A[id].nome, escolha: escolhido?.descricao ?? null, fonte: fm?.fonte ?? null, gatilho: fm?.gatilho ?? null, nota: esc.nota, explicacao: esc.explicacao, melhorPelosCriterios: cmp.escolha, divergeDosCriterios: !!escolhido && cmp.escolha !== escolhido.descricao, decisivo: cmp.decisivo, porque: cmp.porque, notas: Object.fromEntries(Object.entries(esc.criterios).map(([k, v]) => [k, v.nota])) };
     if (reg.divergeDosCriterios) AVAL.divergentes++; /* a escolha veio de outra coisa (necessidade urgente, compromisso): fica visível */
     AVAL.ultimas.push(reg); if (AVAL.ultimas.length > 30) AVAL.ultimas.shift();
     return reg;
@@ -498,6 +512,7 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, 
     for (const tg of a.tags) praticar(id, tg, ok, cap, ok ? '' : nome);
     if (ok) {
       ag.estado = aplicarEfe(ag.estado, a.efe); it.plano.shift();
+      if (satisfaz(ag.estado, o.pred) || (o.necessidade && a.necessidade === o.necessidade)) MOT.satisfeitas += motiv(id).satisfazer(o.categoria, cap).length; /* P18-A-01: cumprir apaga as fontes que a categoria satisfaz */
       for (const [k, v] of Object.entries(a.efe)) if (v === true && DURA[k]) ag.marcas[k] = cap;
       if (a.necessidade) ag.necessidades[a.necessidade] = +lim(ag.necessidades[a.necessidade] - 0.45, 0, 1).toFixed(3);
       if (a.tags.includes('descanso')) ag.estado.descansado = false; // descansar resolve agora, não para sempre
@@ -518,7 +533,8 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, 
       if (o.origem === 'meta' && o.falhas >= limite) { o.estado = 'abandonado'; o.encerradoEm = cap; trocarIntencao(id, null, `desistiu depois de ${o.falhas} falhas (limite ${limite}, pela disciplina e paciência)`, cap); aprender(id, 'abandono', `desistiu de ${o.descricao} depois de ${o.falhas} falhas`, cap); mudarTraco(id, 'adaptabilidade', 0.03, 'desistiu e mudou de rumo', cap); }
     }
     if (a.dur > 1) ag.ocupadoAte = cap + a.dur - 1;
-    const reg = { cap, agente: id, quem: ag.nome, acao: nome, objetivo: o.descricao, sucesso: ok, prob: +p.toFixed(2), lod: ag.lod };
+    const fa = motiv(id).fonteDe(o.categoria, { meta: o.origem === 'meta' }); /* até a ação sem motivo aparente tem fonte e gatilho */
+    const reg = { cap, agente: id, quem: ag.nome, acao: nome, objetivo: o.descricao, sucesso: ok, prob: +p.toFixed(2), lod: ag.lod, fonte: fa.fonte, gatilho: fa.gatilho };
     registrarCiclo(id, { cap, desejos: desejos0.filter((d, i) => i < 3 || d[0] === o.descricao), intencao: o.descricao, plano: planoAntes, acao: nome, observacao: ok ? 'sucesso' : 'falha', esperado: +p.toFixed(2) });
     acoesLog.push(reg);
     if (ok && a.visivel) ag.foraDeCena.push(reg);
@@ -549,6 +565,7 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, 
       const opositor = ag.papel === 'antagonista' || ag.objetivos.some((o) => o.estado === 'ativo' && ['violencia', 'politica'].includes(o.categoria));
       ag.lod = rel0 ? 'detalhado' : !opositor && cap - ag.ultimoContato > 5 ? 'agregado' : 'resumido';
       atualizarNecessidades(ag.id, cap);
+      atualizarFontes(ag.id, cap);
       for (const [k, c0] of Object.entries(ag.marcas)) if (cap - c0 >= DURA[k]) { ag.estado[k] = false; delete ag.marcas[k]; }
       if (cap % 4 === 0 && ag.estado.G_simpatiza > 0) ag.estado.G_simpatiza--; // a simpatia conquistada esfria sem contato
       if (!ag.simula) continue;
@@ -673,6 +690,7 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, 
       aprendizados: aprendizados.slice(-30), aprendizadosPorTipo: soma(AF0.aprendizadosPorTipo, porTipo(aprendizados, 'tipo')), mudancasDeRelacao: AF0.mudancas + historicoRel.length, mudancasSemCausa: REP.semCausa, // v4.87 · P05-F-01
       reputacoes: Object.fromEntries(ids.filter((b) => fama[b] || ids.some((a) => R[a]?.[b]?.reputacao)).map((b) => { const vs = ids.filter((a) => a !== b && R[a]?.[b]?.reputacao).map((a) => [nomeDe(a), R[a][b].reputacao]); const media = vs.length ? +(vs.reduce((x, [, v]) => x + v, 0) / (ids.length - 1)).toFixed(2) : 0; const real = fama[b]?.soma || 0;
         return [nomeDe(b), { real, percebidaMedia: media, divergencia: +(media - real).toFixed(2), atos: fama[b]?.atos || 0, ultimosAtos: [...(fama[b]?.ultimos || [])], porQuem: Object.fromEntries(vs.sort((x, y) => Math.abs(y[1]) - Math.abs(x[1])).slice(0, 6)) }]; })),
+      fontesMotivacionais: { catalogo: Object.keys(fontes), atribuicoes: MOT.atribuicoes, semMotivoMaior: MOT.semMotivoMaior, satisfeitas: MOT.satisfeitas, porFonte: { ...MOT.porFonte }, ativacoes: ids.reduce((s0, i) => s0 + (A[i].motivacao?.n || 0), 0), ativasPorAgente: Object.fromEntries(ids.filter((i) => A[i].motivacao && Object.keys(A[i].motivacao.at).length).map((i) => [nomeDe(i), motiv(i).ativas(3)])) }, /* P18-A-01 */
       criteriosDeAvaliacao: { avaliacoes: AVAL.n, divergentes: AVAL.divergentes, criterioDecisivo: { ...AVAL.decisivo }, ultimas: AVAL.ultimas.slice(-12), criterios: Object.keys(criterios) }, /* P18-A-02 */
       boatos: REP.boatos, atosPublicos: REP.atos, evolucao: { ...EVO, limiteGradual: LIMITE_GRADUAL, ultimosTransformadores: transformadosLog.slice(-10) }, /* v4.89 · P05-F-03 */
       percepcao: { ocultasPorCausa: Object.fromEntries(Object.entries(PERC.ocultas).sort((a, b) => b[1] - a[1]).slice(0, 12)), mudancas: PERC.mudancas, enganos: PERC.enganos, correcoes: PERC.correcoes, divergencias: divergencias().slice(0, 15), totalDivergencias: divergencias().length, ultimas: historicoPerc.slice(-15) }, /* v4.88 · P05-F-02 */ ultimasRelacoes: historicoRel.slice(-15),
@@ -680,5 +698,5 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, 
     };
   }
 
-  return exporEstado({ avaliar: (id, opcao) => avaliarOpcao(opcao, paraCriterios(id), { criterios }), comparar: (id, opcoes) => compararOpcoes(opcoes, paraCriterios(id), { criterios }), ultimaDecisaoArco: () => { const d = decisoesG[decisoesG.length - 1]; return d ? { cap: d.cap, escolha: d.escolha, urgente: d.urgente, mudou: d.mudou, opcoes: d.opcoes.map((x) => [...x]), plano: d.plano ? [...d.plano] : null, dilema: d.dilema } : null; }, compactar, FABRICAS, A, R, tom, ToM, simular, perceber, interferenciaPara, devolver, noticiaDe, tendenciaResposta, deEnredo, reputacao, fofocar, conviver, cicatriz, presenca, mudarPercepcao, divergencias, perc, historicoPerc, mudarRelacao, custoPara, probPara, planejar: (id, pred) => planejarGOAP(A[id].estado, pred, ACOES_AGENTE, custoPara(id), { cache: cacheGOAP, cacheChave: assinatura(id) }), exportar, decidirArco, deliberarCena, historicoRel, dilemas, aprendizados, acoes: acoesLog }, { A, R, historicoRel, AF0, tom, agenda, filaG, dilemas, aprendizados, acoesLog, cacheGOAP, presenca, idDe, decisoesG, NDG, BDI, fama, REP, perc, historicoPerc, PERC, gradual, cicatriz, EVO, transformadosLog, AVAL }, { lidos: [() => lidos, (x) => { lidos = x; }], rnd: escalarRng(rnd) });
+  return exporEstado({ fonteDe: (id, categoria, opt) => motiv(id).fonteDe(categoria, opt), fontesAtivas: (id, k) => motiv(id).ativas(k), avaliar: (id, opcao) => avaliarOpcao(opcao, paraCriterios(id), { criterios }), comparar: (id, opcoes) => compararOpcoes(opcoes, paraCriterios(id), { criterios }), ultimaDecisaoArco: () => { const d = decisoesG[decisoesG.length - 1]; return d ? { cap: d.cap, escolha: d.escolha, urgente: d.urgente, mudou: d.mudou, opcoes: d.opcoes.map((x) => [...x]), plano: d.plano ? [...d.plano] : null, dilema: d.dilema } : null; }, compactar, FABRICAS, A, R, tom, ToM, simular, perceber, interferenciaPara, devolver, noticiaDe, tendenciaResposta, deEnredo, reputacao, fofocar, conviver, cicatriz, presenca, mudarPercepcao, divergencias, perc, historicoPerc, mudarRelacao, custoPara, probPara, planejar: (id, pred) => planejarGOAP(A[id].estado, pred, ACOES_AGENTE, custoPara(id), { cache: cacheGOAP, cacheChave: assinatura(id) }), exportar, decidirArco, deliberarCena, historicoRel, dilemas, aprendizados, acoes: acoesLog }, { A, R, historicoRel, AF0, tom, agenda, filaG, dilemas, aprendizados, acoesLog, cacheGOAP, presenca, idDe, decisoesG, NDG, BDI, fama, REP, perc, historicoPerc, PERC, gradual, cicatriz, EVO, transformadosLog, AVAL, MOT }, { lidos: [() => lidos, (x) => { lidos = x; }], rnd: escalarRng(rnd) });
 }

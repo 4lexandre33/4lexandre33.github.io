@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-20 · v4.97.0 · Especificação mestra v6, incremento 97 (o que move cada personagem)
+
+Agora cada personagem tem registrado o que o move. São 19 tipos: necessidade, desejo, dever, missão, compaixão, gratidão, lealdade, honra, vingança, medo, impulso, hábito, ameaça de alguém, curiosidade, crença, emoção do momento, costume, ambição e conforto. Cada um acende por algo concreto ("tem medo de Yaga", "deve algo a Gojo", "há algo que não entende"), apaga aos poucos e some quando é satisfeito. Toda escolha e toda ação dos personagens agora diz de onde veio. Até a ação sem motivo aparente tem um: impulso, hábito ou emoção do momento. Por enquanto isso só fica registrado, sem mudar o livro; a próxima etapa vai juntar o que move com o modo de julgar.
+
 ## 2026-12-20 · v4.96.0 · Especificação mestra v6, incremento 96 (como cada personagem julga uma escolha)
 
 Agora o motor sabe dizer por que um personagem achou que uma escolha valia a pena. Cada opção passa por 12 perguntas: vale o custo? vai dar certo? o que perco se der errado? tem pressa? tenho como fazer? combina comigo? é certo? o que vão pensar? é a hora? o que deixo de fazer? dá para voltar atrás? confio em quem está junto? Cada pergunta tem uma resposta curta ("se der errado, o dano é grande", "não confia em Caio"). Um personagem prudente dá mais peso ao risco; um orgulhoso, ao que vão pensar. O que move o personagem (medo, dever, desejo) fica separado de como ele julga. Por enquanto as respostas só ficam registradas, sem mudar o livro. Quando testei usá-las para decidir, o texto ficou mais repetitivo, então isso espera a próxima etapa, o catálogo do que move cada personagem.

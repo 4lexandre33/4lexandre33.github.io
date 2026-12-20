@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      4.96.0
+// @version      4.97.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -988,7 +988,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.96.0";
+  var VERSAO = "4.97.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -9090,6 +9090,105 @@ N11.extincao 0.5: sumir desaparecer
     ideal: { beneficio: 0.7, custo: 0.5, chance: 0.35, risco: 0.5, reversivel: false, visivel: 0.8, reputacao: 0.2, valores: { justica: 1, liberdade: 0.5 }, identidade: ["idealismo", "livre"] }
   });
 
+  // engine/src/fontes.js
+  var lim = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  var FONTES = Object.freeze({
+    necessidade: { nome: "necessidade", definicao: "falta algo básico: corpo, segurança, pertencimento, estima ou realização", gatilhos: ["corpoEmFalta", "faltaRecursos", "solidao"], intensidade: 0.7, tracos: {}, decaimento: 0.15, satisfazem: ["descanso", "trabalho", "social"], categorias: ["descanso", "trabalho", "social"], porCategoria: { descanso: "corpoEmFalta", trabalho: "faltaRecursos", social: "solidao" }, deliberada: true, satisfacao: "a falta é suprida (descansa, junta recursos, encontra alguém)" },
+    desejo: { nome: "desejo", definicao: "um dos 16 desejos básicos, forte no perfil, puxa para um tipo de objetivo", gatilhos: ["desejoForte"], intensidade: 0.5, tracos: { ambicao: 0.3 }, decaimento: 0.05, satisfazem: [], categorias: ["treino", "estudo", "social", "politica", "cuidado", "ideal"], deliberada: true, satisfacao: "o desejo nunca se apaga de vez: diminui depois de cada objetivo cumprido" },
+    dever: { nome: "dever e obrigação", definicao: "uma promessa, dívida, papel ou juramento que obriga", gatilhos: ["obrigacao", "papelDeDever"], intensidade: 0.6, tracos: { disciplina: 0.5, lealdade: 0.3 }, decaimento: 0.04, satisfazem: ["cuidado", "trabalho"], categorias: ["cuidado", "trabalho", "politica"], deliberada: true, satisfacao: "a obrigação é cumprida ou desfeita" },
+    missao: { nome: "missão e vocação", definicao: "um propósito assumido, de longo prazo, que organiza a vida", gatilhos: ["metaDeVida"], intensidade: 0.6, tracos: { disciplina: 0.3, ambicao: 0.3 }, decaimento: 0.01, satisfazem: ["ideal"], categorias: ["ideal", "cuidado", "treino"], movesMetas: true, deliberada: true, satisfacao: "só a meta de vida cumprida" },
+    benevolencia: { nome: "benevolência e altruísmo", definicao: "ajudar sem esperar volta, por compaixão", gatilhos: ["alguemPrecisa"], intensidade: 0.5, tracos: { empatia: 0.8 }, decaimento: 0.2, satisfazem: ["cuidado"], categorias: ["cuidado", "social"], deliberada: true, satisfacao: "quem precisava foi ajudado" },
+    reciprocidade: { nome: "reciprocidade e acordo", definicao: "ajudar para ser ajudado, pagar o que recebeu, cumprir a troca", gatilhos: ["gratidao"], intensidade: 0.5, tracos: { honestidade: 0.4 }, decaimento: 0.08, satisfazem: ["social", "cuidado"], categorias: ["social", "cuidado"], deliberada: true, satisfacao: "a troca fica quite" },
+    lealdade: { nome: "lealdade e pertencimento", definicao: "estar ao lado de uma pessoa, família, grupo ou causa", gatilhos: ["vinculoForte"], intensidade: 0.6, tracos: { lealdade: 0.8 }, decaimento: 0.03, satisfazem: ["cuidado"], categorias: ["cuidado", "violencia", "social"], deliberada: true, satisfacao: "o vínculo está seguro" },
+    honra: { nome: "honra, identidade e autoimagem", definicao: "manter a imagem de si e o nome diante dos outros", gatilhos: ["nomeManchado", "desejoHonra"], intensidade: 0.5, tracos: { orgulho: 0.8 }, decaimento: 0.06, satisfazem: ["treino", "violencia"], categorias: ["treino", "violencia", "politica"], deliberada: true, satisfacao: "a imagem é restaurada" },
+    justica: { nome: "justiça, vingança e reparação", definicao: "fazer pagar quem fez mal, reparar o que foi feito", gatilhos: ["ressentimento"], intensidade: 0.6, tracos: { agressividade: 0.4, empatia: -0.2 }, decaimento: 0.03, satisfazem: ["violencia"], categorias: ["violencia", "politica"], deliberada: true, satisfacao: "o culpado paga ou é perdoado" },
+    medo: { nome: "medo, aversão e evitação", definicao: "evitar um perigo, uma pessoa, uma perda", gatilhos: ["temeAlguem", "ferido"], intensidade: 0.7, tracos: { prudencia: 0.4, risco: -0.4 }, decaimento: 0.12, satisfazem: ["descanso"], categorias: ["descanso", "engano", "trabalho"], deliberada: false, satisfacao: "o perigo fica longe" },
+    impulso: { nome: "instinto e impulso", definicao: "reação imediata, sem deliberar", gatilhos: ["impulsivo"], intensidade: 0.5, tracos: { impulsividade: 0.9, autocontrole: -0.5 }, decaimento: 0.5, satisfazem: [], categorias: ["violencia", "social"], deliberada: false, satisfacao: "passa sozinho, logo depois do ato" },
+    habito: { nome: "hábito, compulsão e vício", definicao: "repetir o que já fez tantas vezes que escapa ao controle", gatilhos: ["repeticao"], intensidade: 0.5, tracos: { disciplina: -0.2 }, decaimento: 0.1, satisfazem: [], categorias: ["treino", "estudo", "trabalho", "social"], deliberada: false, satisfacao: "só se quebra a sequência" },
+    coercao: { nome: "coerção", definicao: "agir sob ameaça, chantagem ou ordem de quem manda pela força", gatilhos: ["sobAutoridadeTemida"], intensidade: 0.7, tracos: { orgulho: -0.3 }, decaimento: 0.1, satisfazem: [], categorias: ["politica", "trabalho", "violencia"], deliberada: true, satisfacao: "a ameaça some ou é enfrentada" },
+    curiosidade: { nome: "curiosidade e busca de conhecimento", definicao: "querer entender o que não entende", gatilhos: ["naoEntende"], intensidade: 0.5, tracos: { curiosidade: 0.9 }, decaimento: 0.1, satisfazem: ["estudo"], categorias: ["estudo"], deliberada: true, satisfacao: "entendeu" },
+    ideologia: { nome: "ideologia, fé e valores", definicao: "agir pelo que acredita ser certo, mesmo contra o próprio interesse", gatilhos: ["valorForte"], intensidade: 0.5, tracos: { disciplina: 0.2 }, decaimento: 0.01, satisfazem: ["ideal"], categorias: ["ideal", "politica", "cuidado"], deliberada: true, satisfacao: "o mundo fica mais perto do que acredita" },
+    emocao: { nome: "emoção do momento", definicao: "raiva, paixão ou pânico que tomam a decisão", gatilhos: ["abalado"], intensidade: 0.6, tracos: { autocontrole: -0.6, impulsividade: 0.3 }, decaimento: 0.4, satisfazem: [], categorias: ["violencia", "social", "descanso"], deliberada: false, satisfacao: "a emoção baixa" },
+    norma: { nome: "norma social e expectativa alheia", definicao: "fazer o que esperam dele, o que o costume manda", gatilhos: ["costume"], intensidade: 0.4, tracos: { adaptabilidade: -0.4, sociabilidade: 0.2 }, decaimento: 0.03, satisfazem: ["politica", "trabalho"], categorias: ["politica", "trabalho", "social"], deliberada: true, satisfacao: "cumpriu o que se esperava" },
+    interesse: { nome: "interesse material, poder e status", definicao: "ganhar dinheiro, poder, posição", gatilhos: ["ambicioso", "faltaRecursos"], intensidade: 0.5, tracos: { ambicao: 0.8, competitividade: 0.3 }, decaimento: 0.05, satisfazem: ["politica", "trabalho"], categorias: ["politica", "trabalho", "engano"], deliberada: true, satisfacao: "ganhou o que queria (por um tempo)" },
+    prazer: { nome: "prazer e conforto", definicao: "buscar o que é bom e evitar o desconforto", gatilhos: ["cansado", "gostoForte"], intensidade: 0.4, tracos: { autocontrole: -0.3 }, decaimento: 0.2, satisfazem: ["descanso"], categorias: ["descanso", "social"], deliberada: false, satisfacao: "está à vontade" }
+  });
+  var SINAIS = Object.freeze({
+    corpoEmFalta: (c) => [c.necessidades.fisica ?? 0, "o corpo pede descanso"],
+    faltaRecursos: (c) => [c.necessidades.material ?? 0, "faltam recursos"],
+    solidao: (c) => [c.necessidades.social ?? 0, "está sozinho demais"],
+    desejoForte: (c) => {
+      const [d, v] = topo(c.desejos);
+      return [d ? lim((v - 5) / 5) : 0, d ? `deseja ${DESEJOS[d]?.nome || d}` : ""];
+    },
+    obrigacao: (c) => {
+      const [b, v] = maior(c.rel, (r) => Math.max(r.obrigacao || 0, r.divida || 0));
+      return [lim(v / 6), b ? `deve algo a ${c.nomes[b] || b}` : ""];
+    },
+    papelDeDever: (c) => [["mentor", "guardiao", "protetor", "curandeira", "curandeiro"].includes(c.papel) ? 0.6 : 0, `o papel de ${c.papel} obriga`],
+    metaDeVida: (c) => [c.metas > 0 ? 0.7 : 0, "tem uma meta de vida"],
+    alguemPrecisa: (c) => {
+      const [b, v] = maior(c.rel, (r) => r.afeto || 0);
+      return [b && c.feridos.includes(b) ? lim(0.5 + v / 10) : lim(v / 12), b ? `${c.nomes[b] || b} pode precisar dele` : ""];
+    },
+    gratidao: (c) => {
+      const [b, v] = maior(c.rel, (r) => r.gratidao || 0);
+      return [lim(v / 6), b ? `recebeu ajuda de ${c.nomes[b] || b}` : ""];
+    },
+    vinculoForte: (c) => {
+      const [b, v] = maior(c.rel, (r) => r.lealdade || r.afeto || 0);
+      return [lim(v / 8), b ? `está ligado a ${c.nomes[b] || b}` : ""];
+    },
+    nomeManchado: (c) => [lim(-(c.fama ?? 0) / 5), "o nome dele está manchado"],
+    desejoHonra: (c) => [lim(((c.desejos.honra ?? 0) - 5) / 5), "preza a honra"],
+    ressentimento: (c) => {
+      const [b, v] = maior(c.rel, (r) => Math.max(r.ressentimento || 0, r.hostilidade || 0));
+      return [lim(v / 6), b ? `guarda rancor de ${c.nomes[b] || b}` : ""];
+    },
+    temeAlguem: (c) => {
+      const [b, v] = maior(c.rel, (r) => r.medo || 0);
+      return [lim(v / 6), b ? `tem medo de ${c.nomes[b] || b}` : ""];
+    },
+    ferido: (c) => [c.ferido ? 0.8 : 0, "está ferido"],
+    impulsivo: (c) => [lim((c.tracos.impulsividade ?? 0.5) * 1.6 - 0.6), "é de agir sem pensar"],
+    repeticao: (c) => [lim(((c.repeticao ?? 0) - 1) / 4), "vem fazendo sempre a mesma coisa"],
+    sobAutoridadeTemida: (c) => {
+      const [b, v] = maior(c.rel, (r) => Math.min(r.autoridade || 0, r.medo || 0));
+      return [lim(v / 4), b ? `${c.nomes[b] || b} manda e ele teme` : ""];
+    },
+    naoEntende: (c) => [Math.max(c.necessidades.intelectual ?? 0, lim((c.tracos.curiosidade ?? 0.5) - 0.3)), "há algo que não entende"],
+    valorForte: (c) => {
+      const [v, n] = topo(Object.fromEntries(Object.entries(c.padroes).map(([k, x]) => [k, Math.abs(x)])));
+      return [v ? lim((n - 6) / 4) : 0, v ? `acredita em ${v}` : ""];
+    },
+    abalado: (c) => [lim((c.abalo ?? 0) / 3), "acabou de passar por algo que o abalou"],
+    costume: (c) => [lim(((c.padroes.tradicao ?? 0) + (c.padroes.obediencia ?? 0)) / 12), "é o que o costume manda"],
+    ambicioso: (c) => [lim((c.tracos.ambicao ?? 0.5) * 1.5 - 0.5), "quer subir"],
+    cansado: (c) => [lim((c.necessidades.fisica ?? 0) - 0.3), "quer conforto"],
+    gostoForte: (c) => {
+      const [g, v] = topo(c.gostos);
+      return [g ? lim((v - 5) / 5) : 0, g ? `gosta de ${g}` : ""];
+    }
+  });
+  var topo = (o = {}) => Object.entries(o).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0] || [null, 0];
+  var maior = (rel2 = {}, f) => {
+    let m = [null, 0];
+    for (const [b, r] of Object.entries(rel2).sort((x, y) => x[0].localeCompare(y[0]))) {
+      const v = f(r);
+      if (v > m[1]) m = [b, v];
+    }
+    return m;
+  };
+  function validarFonte(f) {
+    const e = [];
+    if (!f || typeof f !== "object") return ["deve ser um objeto"];
+    if (!Array.isArray(f.gatilhos) || !f.gatilhos.length) e.push('falta "gatilhos" (lista de sinais)');
+    else for (const g of f.gatilhos) if (!SINAIS[g]) e.push(`gatilho desconhecido "${g}"`);
+    if (f.intensidade != null && !(f.intensidade > 0 && f.intensidade <= 1)) e.push('"intensidade" deve estar entre 0 e 1');
+    if (f.decaimento != null && !(f.decaimento >= 0 && f.decaimento <= 1)) e.push('"decaimento" deve estar entre 0 e 1');
+    return e;
+  }
+
   // engine/src/dialogo.js
   var PAL = (l) => new RegExp(`(?<!\\p{L})(${l})(?!\\p{L})`, "u");
   var TIPOS_PERGUNTA = [
@@ -9182,6 +9281,10 @@ N11.extincao 0.5: sumir desaparecer
     const err = (arquivo, caminho, mensagem) => E2.push({ arquivo, caminho, mensagem });
     if (!p || typeof p !== "object") return [{ arquivo: "-", caminho: "-", mensagem: "o pacote precisa ser um objeto com um campo por arquivo (manifesto, personagens, lugares…)" }];
     for (const a of ["manifesto", "personagens", "lugares", "poderes", "regras", "vocabulario"]) if (p[a] == null && !(p.manifesto?.enredo === "generico" && ["poderes", "vocabulario"].includes(a))) err(a + ".json", "-", `arquivo obrigatório ausente: ${a}.json`);
+    if (p.fontes != null) {
+      if (typeof p.fontes !== "object" || Array.isArray(p.fontes)) err("fontes.json", "-", "deve ser um objeto { id: fonte }");
+      else for (const [id, f] of Object.entries(p.fontes)) for (const m2 of validarFonte(f)) err("fontes.json", id, m2);
+    }
     if (p.criterios != null) {
       if (typeof p.criterios !== "object" || Array.isArray(p.criterios)) err("criterios.json", "-", "deve ser um objeto { id: critério }");
       else for (const [id, c] of Object.entries(p.criterios)) {

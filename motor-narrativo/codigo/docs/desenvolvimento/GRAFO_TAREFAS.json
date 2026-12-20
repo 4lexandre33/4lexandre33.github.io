@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-20T18:14:00.656Z",
+ "gerado": "2026-12-20T19:52:55.468Z",
  "estados": [
   "pendente",
   "pronta",
@@ -18072,8 +18072,14 @@
    "estimativaComplexidade": 2
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/motivos.test.js › catálogo de fontes motivacionais com definição operacional",
+     "data": "2026-12-20"
+    }
+   ],
    "id": "P18-A-01",
    "fase": "P18",
    "titulo": "catálogo de fontes motivacionais com definição operacional",

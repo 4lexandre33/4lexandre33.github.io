@@ -746,6 +746,7 @@ export { criarInferencia, fatosDoNucleo, REGRAS_BASE } from './inferencia.js'; /
 export { criarMemoria, PESOS_RELEVANCIA, PESOS_LEMBRANCA, salvarObra, salvarObraPaginada, exportarTextoCompleto, exportarTextoPara, validarSalvo, retomarObra, hashTexto, VERSAO_SALVO } from './memoria.js';
 export { criarAgentes, planejarGOAP, personalidadeDe, ACOES_AGENTE, TRACOS, NECESSIDADES, DIMENSOES } from './agentes.js';
 export { CRITERIOS, avaliarOpcao, compararOpcoes, pesosDoAgente, estenderCriterios, opcaoDoObjetivo, PERFIL_CATEGORIA } from './criterios.js'; // P18-A-02
+export { FONTES, SINAIS, criarFontesAgente, estenderFontes, validarFonte, intensidadeBase } from './fontes.js'; // P18-A-01
 export { criarNarrativa, ALTERNATIVAS_PREP, buscarOrdem, pontuarSequencia, alvoTensao, alvoTensaoAntigo, arcoDoCapitulo, PRECEDE, TENSAO_CENA, TENSAO_ARCO, DIMENSOES_RITMO, TRANSFORMA } from './narrativa.js';
 export { criarGrafoCausal, criarCascata, TIPOS_LIGACAO, DIMENSOES as DIMENSOES_CONSEQUENCIA } from './causal.js';
 export { resumirEventos, resumirCapitulo, consolidar, consolidarObra } from './consolidacao.js';

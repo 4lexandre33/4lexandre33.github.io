@@ -1,6 +1,51 @@
 import { describe, it, expect } from 'vitest';
 import * as M from '../../engine/src/index.js';
 
+// v4.97 · P18-A-01 (seção 144): o que move o agente, com definição operacional
+describe('fontes motivacionais', () => {
+  it('catálogo de fontes motivacionais com definição operacional', { timeout: 600000 }, () => {
+    const IDS = ['necessidade', 'desejo', 'dever', 'missao', 'benevolencia', 'reciprocidade', 'lealdade', 'honra', 'justica', 'medo', 'impulso', 'habito', 'coercao', 'curiosidade', 'ideologia', 'emocao', 'norma', 'interesse', 'prazer'];
+    expect(Object.keys(M.FONTES)).toEqual(IDS);
+    for (const [id, f] of Object.entries(M.FONTES)) {
+      expect(f.definicao.length, id).toBeGreaterThan(15); expect(f.satisfacao.length, id).toBeGreaterThan(5);
+      expect(f.gatilhos.length, id).toBeGreaterThan(0); for (const g of f.gatilhos) expect(typeof M.SINAIS[g], `${id}.${g}`).toBe('function');
+      expect(f.intensidade).toBeGreaterThan(0); expect(f.intensidade).toBeLessThanOrEqual(1); expect(f.decaimento).toBeGreaterThanOrEqual(0); expect(f.decaimento).toBeLessThanOrEqual(1);
+      expect(M.validarFonte(f), id).toEqual([]);
+    }
+    // impulso, hábito, emoção e medo agem sem deliberar; o resto pesa
+    expect(['impulso', 'habito', 'emocao'].every((k) => M.FONTES[k].deliberada === false)).toBe(true); expect(M.FONTES.dever.deliberada).toBe(true);
+    // gatilho, intensidade pelos traços, decaimento e satisfação, num agente de teste
+    const base = { necessidades: { fisica: 0.1, material: 0.1, social: 0.1, intelectual: 0 }, tracos: { lealdade: 0.9, prudencia: 0.8, risco: 0.2, empatia: 0.5 }, desejos: {}, gostos: {}, padroes: {}, papel: 'aliado', metas: 0, rel: { Y: { medo: 6, afeto: 0 } }, nomes: { Y: 'Yaga' }, feridos: [], ferido: false, fama: 0, repeticao: 0, abalo: 0 };
+    const E = { at: {}, n: 0 }; const F = M.criarFontesAgente(M.FONTES, E);
+    F.atualizar(base, 1); expect(E.at.medo.gatilho).toBe('tem medo de Yaga'); expect(E.at.medo.desde).toBe(1);
+    const i1 = E.at.medo.i; expect(i1).toBeGreaterThan(M.FONTES.medo.intensidade); // o prudente sente mais medo
+    const ousado = M.intensidadeBase(M.FONTES.medo, { prudencia: 0.1, risco: 0.9 }); expect(ousado).toBeLessThan(i1);
+    F.atualizar({ ...base, rel: { Y: { medo: 0 } } }, 2); expect(E.at.medo.i).toBeCloseTo(i1 * (1 - M.FONTES.medo.decaimento), 3); // sem gatilho, decai
+    F.atualizar({ ...base, necessidades: { ...base.necessidades, fisica: 0.9 } }, 3); const antes = E.at.necessidade.i;
+    expect(F.satisfazer('descanso', 3)).toContain('necessidade'); expect(E.at.necessidade.i).toBeLessThan(antes * 0.5); // descansar satisfaz
+    // a fonte de uma escolha vem com gatilho; a necessidade responde pelo gatilho da categoria
+    // (um agente sem medo: com o medo ainda aceso, é ele que move o descanso — o que é correto)
+    const F2 = M.criarFontesAgente(); F2.atualizar({ ...base, rel: {}, necessidades: { ...base.necessidades, fisica: 0.9, social: 0.8 } }, 4); expect(F.fonteDe('descanso').fonte).toBe('medo');
+    expect(F2.fonteDe('social')).toMatchObject({ fonte: 'necessidade', gatilho: 'está sozinho demais' });
+    expect(F2.fonteDe('descanso')).toMatchObject({ fonte: 'necessidade', gatilho: 'o corpo pede descanso' });
+    // sem nada ativo, a ação ainda tem fonte e gatilho (impulso)
+    expect(M.criarFontesAgente().fonteDe('violencia')).toMatchObject({ fonte: 'impulso', deliberada: false }); expect(M.criarFontesAgente().fonteDe('violencia').gatilho).toBeTruthy();
+    // em dados, extensível por universo, e validado no pacote
+    const ext = M.estenderFontes({ fome_de_mar: { nome: 'chamado do mar', definicao: 'o mar chama quem nasceu na ilha', gatilhos: ['solidao'], intensidade: 0.6, decaimento: 0.1, categorias: ['social'], satisfacao: 'navegar' } });
+    expect(Object.keys(ext)).toContain('fome_de_mar'); expect(() => M.estenderFontes({ ruim: { gatilhos: ['inventado'] } })).toThrow(/gatilho desconhecido/);
+    const pac = structuredClone(M.PACOTES['ilhas-de-sal']); pac.fontes = { ruim: { gatilhos: [] } }; expect(M.validarPacote(pac).some((e) => e.arquivo === 'fontes.json')).toBe(true);
+    pac.fontes = { fome_de_mar: { nome: 'chamado do mar', gatilhos: ['solidao'], categorias: ['social'] } }; expect(M.validarPacote(pac)).toEqual([]);
+    // na obra: as escolhas e as ações dos agentes ficam com fonte e gatilho; o texto não muda (só registra)
+    const o = M.escreverObra({ capitulos: 8, semente: 'r1', universo: 'jujutsu', palavras: 1500 }); const fm = o.agentes.fontesMotivacionais;
+    expect(fm.catalogo).toEqual(IDS); expect(fm.atribuicoes).toBeGreaterThan(10); expect(Object.keys(fm.porFonte).length).toBeGreaterThan(2); expect(fm.satisfeitas).toBeGreaterThan(0);
+    for (const u of o.agentes.ultimasAcoes) { expect(IDS).toContain(u.fonte); expect(u.gatilho).toBeTruthy(); }
+    for (const u of o.agentes.criteriosDeAvaliacao.ultimas.filter((x) => x.escolha)) { expect(IDS).toContain(u.fonte); expect(u.gatilho).toBeTruthy(); }
+    for (const [, l] of Object.entries(fm.ativasPorAgente)) for (const x of l) { expect(IDS).toContain(x.fonte); expect(x.intensidade).toBeGreaterThan(0); expect(x.gatilho).toBeTruthy(); }
+    const p2 = structuredClone(M.PACOTES['ilhas-de-sal']); p2.fontes = { fome_de_mar: { nome: 'chamado do mar', definicao: 'o mar chama', gatilhos: ['solidao'], intensidade: 0.9, categorias: ['social'] } };
+    expect(M.escreverObra({ capitulos: 6, semente: 'r2', pacote: p2, palavras: 1200 }).agentes.fontesMotivacionais.catalogo).toContain('fome_de_mar');
+  });
+});
+
 // v4.96 · P18-A-02 (seção 144): os critérios de avaliação ficam separados das fontes motivacionais
 describe('critérios de avaliação', () => {
   it('critérios de avaliação separados das fontes', { timeout: 600000 }, () => {

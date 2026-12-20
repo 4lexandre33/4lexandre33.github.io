@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.96.0';
+export const VERSAO_CHECKPOINT = '4.97.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario, adaptarDados } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -43,6 +43,7 @@ import { resumirCapitulo, consolidarObra } from './consolidacao.js';
 import { PISTAS } from './enredo.js';
 import { criarDiscurso } from './discurso.js';
 import { estenderCriterios } from './criterios.js';
+import { estenderFontes } from './fontes.js';
 import { criarDialogo, DO_ANTIGO, PELA_PROSA, PARES } from './dialogo.js';
 import { criarDiversidade, ordenarPorColocacao, colocacao, repeticaoSemantica } from './semantica.js';
 import { criarFocalizacao } from './focalizacao.js';
@@ -401,7 +402,7 @@ export function* gerarObra(opcoes = {}) {
   const MEM = criarMemoria({ nucleo: NUC, frio: FRIO, normalizacaoFixa: opcoes.experimento?.normalizacaoMaximo ? null : (opcoes.experimento?.normalizacaoFixa ?? 0.062), consultaSemContexto: !!opcoes.experimento?.consultaSemContexto, blocosFrios: !opcoes.experimento?.blocosQuentes }); // v4.16 · BUG-031-09: escala fixa por padrão (A/B: melhor nas 3 amostras) // Fase 3: memória hierárquica sobre o histórico do núcleo
   // Fase 4: agentes BDI (necessidades, personalidade, GOAP, teoria da mente, relações em 18 dimensões, simulação fora de cena)
   const SIMULADOS = LIM.agentesDetalhados >= 99 ? null : ['A', 'A2', 'X', 'M', 'B', 'B2', ...Object.keys(P)].filter((k, i, a) => k !== 'G' && P[k] && a.indexOf(k) === i).slice(0, LIM.agentesDetalhados);
-  const AG = criarAgentes({ P, nucleo: NUC, semente: `${opcoes.semente ?? ''}|${U.nome}`, simulados: SIMULADOS, fatorPlanejamento: LIM.fatorPlanejamento, limiteCacheGOAP: opcoes.experimento?.limiteCacheGOAP ?? 512, evolucaoRelacional: !opcoes.experimento?.semEvolucaoRelacional, utilidadePorCriterios: !!opcoes.experimento?.utilidadePorCriterios, ...(U.origem?.criterios ? { criterios: estenderCriterios(U.origem.criterios) } : {}) });
+  const AG = criarAgentes({ P, nucleo: NUC, semente: `${opcoes.semente ?? ''}|${U.nome}`, simulados: SIMULADOS, fatorPlanejamento: LIM.fatorPlanejamento, limiteCacheGOAP: opcoes.experimento?.limiteCacheGOAP ?? 512, evolucaoRelacional: !opcoes.experimento?.semEvolucaoRelacional, utilidadePorCriterios: !!opcoes.experimento?.utilidadePorCriterios, ...(U.origem?.criterios ? { criterios: estenderCriterios(U.origem.criterios) } : {}), ...(U.origem?.fontes ? { fontes: estenderFontes(U.origem.fontes) } : {}) });
   if (VIAJ?.personalidade && AG.A.G) { Object.assign(AG.A.G.tracos, VIAJ.personalidade); Object.assign(AG.A.G.tracosBase, VIAJ.personalidade); }
   // Fase 5: inteligência narrativa (ritmo, HTN + busca em feixe, contratos de cena, preparação e pagamento, mistérios, leitor)
   const NI = criarNarrativa({ nCap, rnd: rndD, genero: opcoes.genero || U.genero || 'realista', largura: LIM.larguraFeixe, ritmoAntigo: !!opcoes.experimento?.ritmoAntigo, forcaRitmo: opcoes.experimento?.forcaRitmo ?? 3, faseDoCapitulo: opcoes.experimento?.ritmoPorPosicao ? null : (cap) => ARC.faseParaRitmo(cap), controleDiretor: opcoes.experimento?.controleAntigo || opcoes.experimento?.ritmoPorPosicao ? null : (cap) => { const sg = ARC.faseParaRitmo(cap); const ac = ARC.doCapitulo(cap - 1); const grande = ac.climax && (ac.climaxNiveis || []).some((n) => n !== 'subarco'); return { alvo: DIM.alvoDe(sg).tensao, medidas: DIM.ultimos(3).map((x) => ({ cap: x.cap, tensao: x.tensao, acao: x.acao, emocao: x.emocao })), arco: sg?.arco ?? null, fase: sg?.fase ?? null, climax: ac.climax ? (grande ? 'grande' : 'pequeno') : null }; }, /* v4.77 · P07-C-01 */ partes: { semDescompressao: !!opcoes.experimento?.semDescompressao, semSaturacao: !!opcoes.experimento?.semSaturacao, semMemoriaTipos: !opcoes.experimento?.memoriaTipos }, /* v4.78 · P07-C-02 */ pesoFase: opcoes.experimento?.pesoFase ?? 0 , semAlternativasPrep: !!opcoes.experimento?.semAlternativasPrep}); // A/B v4.73: ligar a fase ao alvo (0,5 ou 1) melhora o ritmo mas troca notas do texto (0,5: antiga −0,10, t −2,0; 1: emocional −0,47, t −2,5). Fica desligado até a P07-C-01 // v4.73 · P07-A-02: o ritmo segue a fase do arco

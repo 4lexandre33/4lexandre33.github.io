@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 4.96.0
+- **Versão do motor:** 4.97.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-20T18:14:00.656Z
+- **Grafo gerado em:** 2026-12-20T19:52:55.468Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 261 de 417
+- **Concluídas:** 262 de 417
 - **Requisitos:** 206, satisfeitos 139 (67,5%)
-- **Por estado:** concluida 261 · pendente 155 · implementada 1
+- **Por estado:** concluida 262 · pendente 154 · implementada 1
 
 ## Como usar (Claude Code)
 
@@ -44,12 +44,11 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [ ] | [P15](#fase-p15) | ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO | 18 | 9 |
 | [ ] | [P16](#fase-p16) | TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA | 19 | 5 |
 | [ ] | [P17](#fase-p17) | AUDITORIA FINAL E CONCLUSÃO INTEGRAL | 8 | 0 |
-| [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 1 |
+| [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 2 |
 
 ## Próximas tarefas prontas
 
 - [ ] `P12-A-01` (P0) situação = agentes + objetivos + recursos + restrições + conflito
-- [ ] `P18-A-01` (P0) catálogo de fontes motivacionais com definição operacional
 - [ ] `P18-A-03` (P0) impulso, hábito e compulsão como fontes explícitas
 - [ ] `P08-D-01` (P1) primeira pessoa e terceira limitada restringem o que é dito
 - [ ] `P08-E-01` (P1) controle do que o leitor sabe decide revelações
@@ -12783,7 +12782,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P18
 
-**AGÊNCIA MOTIVACIONAL UNIFICADA** — 1 de 51 tarefas concluídas.
+**AGÊNCIA MOTIVACIONAL UNIFICADA** — 2 de 51 tarefas concluídas.
 
 ### [ ] P18-A · Fontes motivacionais e critérios de avaliação
 
@@ -12798,7 +12797,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 8
 - **Seções da especificação mestra:** 144
 - **Descrição:** Fontes motivacionais e critérios de avaliação — requisitos: TAXONOMIA DE FONTES MOTIVACIONAIS E CRITÉRIOS DE AVALIAÇÃO
-- **Dependências:** `P05-C` (concluída), `P18-A-01` (pendente), `P18-A-02` (concluída), `P18-A-03` (pendente)
+- **Dependências:** `P05-C` (concluída), `P18-A-01` (concluída), `P18-A-02` (concluída), `P18-A-03` (pendente)
 - **Subtarefas:** `P18-A-01`, `P18-A-02`, `P18-A-03`
 - **Requisitos:** `REQ-SEC-144`
 - **Arquivos afetados:** `engine/src/motivos.js`, `engine/src/agentes.js`
@@ -12817,9 +12816,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:** —
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P18-A-01 · catálogo de fontes motivacionais com definição operacional
+#### [x] P18-A-01 · catálogo de fontes motivacionais com definição operacional
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P18-A-01`
 - **Tipo:** subtarefa
 - **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
@@ -12835,15 +12834,16 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/motivos.js`, `engine/src/agentes.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] 19 fontes (necessidade, desejo, dever, missão, benevolência, reciprocidade, lealdade, honra, justiça, medo, impulso, hábito/compulsão, coerção, curiosidade, ideologia, emoção, norma, interesse, prazer) com gatilho, intensidade, decaimento e satisfação
-  - [ ] em dados, extensível por universo
+  - [x] 19 fontes (necessidade, desejo, dever, missão, benevolência, reciprocidade, lealdade, honra, justiça, medo, impulso, hábito/compulsão, coerção, curiosidade, ideologia, emoção, norma, interesse, prazer) com gatilho, intensidade, decaimento e satisfação
+  - [x] em dados, extensível por universo
 - **Testes obrigatórios:**
-  - [ ] `tests/agencia/motivos.test.js › catálogo de fontes motivacionais com definição operacional`
+  - [x] `tests/agencia/motivos.test.js › catálogo de fontes motivacionais com definição operacional`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/agencia/motivos.test.js › catálogo de fontes motivacionais com definição operacional` (2026-12-20)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [x] P18-A-02 · critérios de avaliação separados das fontes
@@ -16820,6 +16820,7 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `P08-C-02` — teste: `tests/integracao/dramatizacao.test.js › dramatização intenção → fala → reação → mudança`
 - [x] `P08-C-03` — teste: `tests/integracao/dramatizacao.test.js › plausibilidade pragmática das ações`
 - [x] `P08-C-04` — teste: `tests/integracao/dramatizacao.test.js › intensidade retórica com pré-condição`
+- [x] `P18-A-01` — teste: `tests/agencia/motivos.test.js › catálogo de fontes motivacionais com definição operacional`
 - [x] `P18-A-02` — teste: `tests/agencia/motivos.test.js › critérios de avaliação separados das fontes`
 
 ## Reavaliações do grafo (texto integral de PROGRESSO.md)
@@ -16855,4 +16856,5 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 108. **Fonte não é critério** (v4.70, P18): o que move um agente (necessidade, dever, benevolência, coerção…) e como ele julga se vale a pena (custo-benefício, risco, identidade…) são eixos separados. Restrições duras vêm antes das preferências, e todo atributo precisa provar efeito por ablação.
 109. **Simulação dá plausibilidade; autoria dá interesse** (revisão da P18): agentes com motivos produzem acontecimentos críveis, mas a história precisa de forma: conflito de objetivos com apostas, escalada, viradas por condição, e a escolha do que contar. A ponte é a alternância cena e sequela: a decisão do personagem vira o objetivo da cena seguinte, e o diretor dramático aperta o conflito sem forçar ninguém a agir sem motivo.
 135. **Critério julga, fonte move; registrar antes de decidir** (P18-A-02): os critérios de avaliação ficam num módulo próprio e não leem a fonte motivacional, para que "por que quer" e "se vale a pena" possam ser explicados em separado. Na primeira etapa, eles só registram as escolhas: com notas, porquê e divergência, ficam visíveis sem mudar o texto. Usá-los para decidir piorou o A/B (diversidade −0,64), porque o perfil por categoria achata as opções. A decisão por critérios espera as fontes (P18-A-01) e a reavaliação contínua (seção 146).
+136. **Fonte por sinais do estado, sem sorteio, guardada no agente** (P18-A-01): cada fonte motivacional acende por sinais lidos do estado que o simulador já tem (necessidades, relações, valores, repetição), nunca por um sorteio próprio. Assim o registro não mexe na sequência aleatória nem no texto. O estado das fontes mora no próprio agente (`motivacao`), para entrar no checkpoint sem um pino novo. Fonte com subtipos (necessidade) responde pelo subtipo da categoria escolhida, para o porquê não ficar errado ("estar com alguém" porque "o corpo pede descanso").
 

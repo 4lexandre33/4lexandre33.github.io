@@ -1,11 +1,11 @@
 {
- "gerado": "2026-12-20T18:13:37.605Z",
+ "gerado": "2026-12-20T19:52:35.091Z",
  "totais": {
-  "modulos": 115,
-  "linhas": 24575,
-  "kb": 2170,
-  "obraKB": 287.9,
-  "naGeracao": 67,
+  "modulos": 116,
+  "linhas": 24733,
+  "kb": 2189,
+  "obraKB": 288,
+  "naGeracao": 68,
   "foraDaGeracao": [
    "analiseobra.js",
    "armazenamento.js",
@@ -95,12 +95,13 @@
    "exposto": true
   },
   "agentes.js": {
-   "linhas": 685,
-   "kb": 65.7,
+   "linhas": 703,
+   "kb": 68.3,
    "exportacoes": 7,
    "imports": [
     "motivos.js",
     "criterios.js",
+    "fontes.js",
     "serializacao.js"
    ],
    "importadoPor": [
@@ -935,6 +936,24 @@
    "naGeracao": true,
    "exposto": true
   },
+  "fontes.js": {
+   "linhas": 135,
+   "kb": 16,
+   "exportacoes": 6,
+   "imports": [
+    "motivos.js"
+   ],
+   "importadoPor": [
+    "agentes.js",
+    "index.js",
+    "obra.js",
+    "pacotes.js"
+   ],
+   "responsabilidade": "Fontes motivacionais (seção 144, P18-A-01) — O QUE move o agente; o COMO ele julga fica em criterios.js.",
+   "mencoesTeste": 0,
+   "naGeracao": true,
+   "exposto": true
+  },
   "fora-de-cena.js": {
    "linhas": 173,
    "kb": 13.7,
@@ -989,8 +1008,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 815,
-   "kb": 47.4,
+   "linhas": 816,
+   "kb": 47.5,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1060,6 +1079,7 @@
     "memoria.js",
     "agentes.js",
     "criterios.js",
+    "fontes.js",
     "narrativa.js",
     "causal.js",
     "consolidacao.js",
@@ -1384,6 +1404,7 @@
    "importadoPor": [
     "agentes.js",
     "estaticos.js",
+    "fontes.js",
     "index.js",
     "obra.js",
     "saga.js"
@@ -1490,8 +1511,8 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 2024,
-   "kb": 287.9,
+   "linhas": 2025,
+   "kb": 288,
    "exportacoes": 6,
    "imports": [
     "escritor.js",
@@ -1523,6 +1544,7 @@
     "enredo.js",
     "discurso.js",
     "criterios.js",
+    "fontes.js",
     "dialogo.js",
     "semantica.js",
     "focalizacao.js",
@@ -1598,10 +1620,11 @@
    "exposto": true
   },
   "pacotes.js": {
-   "linhas": 198,
-   "kb": 19.6,
+   "linhas": 201,
+   "kb": 20,
    "exportacoes": 12,
    "imports": [
+    "fontes.js",
     "morfologia.js",
     "acoes.js",
     "nucleo.js"

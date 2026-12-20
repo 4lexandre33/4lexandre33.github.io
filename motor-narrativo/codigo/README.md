@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.97 · Fontes motivacionais (especificação mestra v6, incremento 97)
+
+- O novo `fontes.js` traz as 19 fontes da seção 144 (necessidade, desejo, dever, missão, benevolência, reciprocidade, lealdade, honra, justiça, medo, impulso, hábito, coerção, curiosidade, ideologia, emoção, norma, interesse e prazer). Cada uma tem gatilhos lidos do estado do agente, intensidade pelos traços, decaimento e o que a satisfaz. Toda escolha e toda ação dos agentes ficam com a fonte e o gatilho ("tem medo de Yaga", "quer subir"). Um universo pode trazer fontes próprias em `fontes.json`. O texto não muda.
+
 ## v4.96 · Critérios de avaliação separados das fontes (especificação mestra v6, incremento 96)
 
 - O novo `criterios.js` traz os 12 critérios da seção 144: custo-benefício, sucesso, risco, urgência, viabilidade, identidade, moral, reputação, oportunidade, custo de oportunidade, reversibilidade e confiança. Cada um dá nota e explicação, com peso pelos traços do agente, e um universo pode acrescentar os seus em `criterios.json`. Toda escolha de objetivo dos agentes fica registrada com as notas, o porquê e se divergiu do que os critérios preferiam. O texto não muda. Decidir pelos critérios é o experimento `utilidadePorCriterios`, reprovado no A/B por ora.

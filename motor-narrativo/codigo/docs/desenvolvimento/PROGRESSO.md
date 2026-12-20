@@ -2,6 +2,40 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 97 · 2026-12-20 · v4.97.0 · P18-A-01 (catálogo de fontes motivacionais com definição operacional)
+
+- **Antes:** o que move cada agente estava espalhado: necessidades em `agentes.js`, os 16 desejos em `motivos.js`, medo e dívida como dimensões de relação. Nenhuma escolha dizia de onde vinha.
+- **O que foi feito:**
+  - **Novo módulo `engine/src/fontes.js`**, sem estado no módulo e sem sorteio:
+    - as 19 fontes da seção 144, em dados: necessidade, desejo, dever, missão, benevolência, reciprocidade, lealdade, honra, justiça, medo, impulso, hábito, coerção, curiosidade, ideologia, emoção, norma, interesse e prazer;
+    - cada fonte tem definição, gatilhos, intensidade base com o efeito dos traços, decaimento por capítulo, o que a satisfaz (categorias de objetivo), as categorias que costuma mover e se age sem deliberar (impulso, hábito, emoção, medo, prazer);
+    - os 25 sinais (`SINAIS`) leem o estado do agente: necessidades, desejos, valores, papel, metas, relações (medo, dívida, gratidão, rancor, autoridade), feridos, fama, repetição de ações e abalos recentes. Cada um devolve força e gatilho em português ("tem medo de Yaga", "deve algo a Gojo", "acredita em disciplina");
+    - `criarFontesAgente` aplica gatilho, decaimento e satisfação num objeto do agente e diz que fonte está por trás de uma escolha. A necessidade responde pelo gatilho da categoria: a vontade de companhia não vem do corpo cansado. A missão move também as metas de vida. Sem nada aceso, a ação ainda tem fonte e gatilho (impulso);
+    - `estenderFontes` e `validarFonte`: fontes de universo em `fontes.json`, validadas no pacote (gatilho conhecido, intensidade e decaimento entre 0 e 1).
+  - **`agentes.js`:**
+    - a cada capítulo, as fontes de cada agente são atualizadas;
+    - cumprir um objetivo satisfaz as fontes da categoria;
+    - cada escolha (no registro dos critérios) e cada ação (`ultimasAcoes`) levam fonte e gatilho;
+    - tudo sai em `agentes.fontesMotivacionais`: o catálogo, as atribuições por fonte, quantas satisfeitas, as ativações e as 3 fontes mais acesas de cada agente;
+    - o estado fica no agente, por isso entra no checkpoint;
+    - a API ganhou `fonteDe` e `fontesAtivas`.
+- **Exemplo (r1, Jujutsu):**
+  - Gojo: curiosidade 0,77 ("há algo que não entende"), lealdade 0,75 ("está ligado a Shoko"), necessidade 0,70;
+  - Yaga: necessidade, missão e ideologia ("acredita em disciplina");
+  - Kiyoshi apaga os rastros por interesse ("quer subir").
+- **Defeito pego pelo teste e corrigido:** satisfazer uma fonte com subtipos não apagava o subtipo, e a necessidade continuava respondendo pelo valor antigo.
+- **Texto:** idêntico, porque as fontes só registram (hash do piloto 51b0f328). **Desempenho:** a memória por estrutura, de 150 a 300 capítulos, foi de 2,481 MB contra 2,480; o tempo de 12 capítulos ficou dentro do ruído.
+- **Teste:** `tests/agencia/motivos.test.js › catálogo de fontes motivacionais com definição operacional`. Verifica:
+  - as 19 fontes, cada uma com definição, gatilhos válidos, intensidade, decaimento e satisfação;
+  - a intensidade pelos traços (o prudente sente mais medo);
+  - o decaimento sem gatilho e a satisfação pelo descanso;
+  - o gatilho por categoria e a fonte padrão sem motivo maior (impulso);
+  - a extensão e a validação do pacote;
+  - que toda ação e toda escolha na obra têm fonte e gatilho;
+  - uma fonte de pacote entrando no catálogo da obra.
+- **Suíte:** 551 passaram, mais 2 falhas esperadas. **Site:** em duas partes (o mesmo pico de memória no passo v2.1). Até "conflitos" passou; dali ao fim também, com as retomadas de checkpoint (contínua, OPFS e IndexedDB) IDÊNTICAS e nenhum erro.
+- **Fecha a macro P18-A?** Não: falta a P18-A-03.
+
 ## Incremento 96 · 2026-12-20 · v4.96.0 · P18-A-02 (critérios de avaliação separados das fontes)
 
 - **Antes:** o agente escolhia o objetivo por uma utilidade única, feita de ambição, necessidade estratégica, disciplina e falhas. Não havia como dizer por que uma opção valia a pena, e o que move o agente (fonte) se confundia com como ele julga (critério).

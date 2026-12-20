@@ -1,3 +1,4 @@
+import { validarFonte } from './fontes.js';
 /**
  * Motor narrativo — v4.0 · Pacotes de universo (Fase 8, seção 61).
  *
@@ -18,7 +19,7 @@ import { feminino } from './morfologia.js';
 export const VERSAO_FORMATO_PACOTE = 1;
 import { acoesDoPacote, validarOperador, OPERADORES } from './acoes.js';
 import { CONDICOES } from './nucleo.js';
-export const ARQUIVOS_PACOTE = ['manifesto', 'personagens', 'lugares', 'poderes', 'faccoes', 'cronologia', 'regras', 'eventos-canonicos', 'entidades', 'vocabulario', 'acoes', 'criterios'];
+export const ARQUIVOS_PACOTE = ['manifesto', 'personagens', 'lugares', 'poderes', 'faccoes', 'cronologia', 'regras', 'eventos-canonicos', 'entidades', 'vocabulario', 'acoes', 'criterios', 'fontes'];
 /** Papéis que o esqueleto de enredo do piloto usa (id → papel e gênero). */
 export const PAPEIS_PILOTO = { G: ['protagonista', 'm'], M: ['mentor', 'm'], B: ['aliado', 'f'], B2: ['aliado', 'm'], A: ['antagonista', 'm'], A2: ['antagonista', 'm'], X: ['figurante', 'm'] };
 export const AMBIENTES = ['casa', 'jardim', 'ruina', 'mato', 'escola', 'rua', 'campo'];
@@ -38,6 +39,8 @@ export function validarPacote(p) {
   if (!p || typeof p !== 'object') return [{ arquivo: '-', caminho: '-', mensagem: 'o pacote precisa ser um objeto com um campo por arquivo (manifesto, personagens, lugares…)' }];
   for (const a of ['manifesto', 'personagens', 'lugares', 'poderes', 'regras', 'vocabulario']) if (p[a] == null && !(p.manifesto?.enredo === 'generico' && ['poderes', 'vocabulario'].includes(a))) err(a + '.json', '-', `arquivo obrigatório ausente: ${a}.json`);
   // v4.9 · P03-B-02: operadores do universo (opcional) passam pelo mesmo validador da linguagem de ações
+  /* P18-A-01: fontes motivacionais próprias do universo (fontes.json) */
+  if (p.fontes != null) { if (typeof p.fontes !== 'object' || Array.isArray(p.fontes)) err('fontes.json', '-', 'deve ser um objeto { id: fonte }'); else for (const [id, f] of Object.entries(p.fontes)) for (const m of validarFonte(f)) err('fontes.json', id, m); }
   /* P18-A-02: critérios de avaliação próprios do universo (criterios.json): cada um lê um campo da opção */
   if (p.criterios != null) { if (typeof p.criterios !== 'object' || Array.isArray(p.criterios)) err('criterios.json', '-', 'deve ser um objeto { id: critério }'); else for (const [id, c] of Object.entries(p.criterios)) { if (!c || typeof c.entrada !== 'string') err('criterios.json', id, 'falta "entrada" (o campo da opção que o critério lê)'); if (c?.peso != null && !(typeof c.peso === 'number' && c.peso > 0)) err('criterios.json', id + '.peso', 'deve ser um número > 0'); } }
   if (p.acoes != null) { const { operadores, realizacoes } = acoesDoPacote(p); operadores.forEach((o, k) => { for (const m of validarOperador(o)) err('acoes.json', `operadores[${k}]`, m); if (OPERADORES.some((g) => g.id === o.id)) err('acoes.json', `operadores[${k}].id`, `${o.id} já é um operador genérico; use outro id ou só "realizacoes"`); }); (p.acoes.leis || []).forEach((l, k) => { const todos = [...OPERADORES, ...operadores]; if (!/^[a-z_]{2,40}$/.test(l.id || '')) err('acoes.json', `leis[${k}].id`, 'id da lei: letras minúsculas e _'); for (const o of l.proibe || []) if (!todos.some((x) => x.id === o)) err('acoes.json', `leis[${k}].proibe`, `operador desconhecido: ${o}`); for (const [o, cs] of Object.entries(l.exige || {})) { if (!todos.some((x) => x.id === o)) err('acoes.json', `leis[${k}].exige.${o}`, `operador desconhecido: ${o}`); for (const c of cs) if (!CONDICOES.has(c.tipo)) err('acoes.json', `leis[${k}].exige.${o}`, `condição desconhecida: ${c.tipo}`); } }); const sis = p.acoes.sistema; if (sis && !operadores.some((o) => o.id === sis.operador)) err('acoes.json', 'sistema.operador', `operador do sistema de poder não declarado: ${sis.operador}`); for (const id of Object.keys(realizacoes)) if (!OPERADORES.some((g) => g.id === id) && !operadores.some((o) => o.id === id)) err('acoes.json', `realizacoes.${id}`, `operador desconhecido: ${id}`); }
