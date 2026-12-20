@@ -1,11 +1,11 @@
 {
- "gerado": "2026-12-20T00:00:39.053Z",
+ "gerado": "2026-12-20T03:35:20.887Z",
  "totais": {
-  "modulos": 113,
-  "linhas": 24282,
-  "kb": 2139,
-  "obraKB": 280,
-  "naGeracao": 65,
+  "modulos": 114,
+  "linhas": 24337,
+  "kb": 2145,
+  "obraKB": 280.8,
+  "naGeracao": 66,
   "foraDaGeracao": [
    "analiseobra.js",
    "armazenamento.js",
@@ -973,8 +973,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 813,
-   "kb": 47.1,
+   "linhas": 814,
+   "kb": 47.2,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1098,6 +1098,7 @@
     "perguntas-narrativas.js",
     "temas.js",
     "paralelos.js",
+    "pragmatica.js",
     "preparacoes-memoria.js"
    ],
    "importadoPor": [],
@@ -1394,8 +1395,8 @@
    "exposto": true
   },
   "mundo.js": {
-   "linhas": 581,
-   "kb": 52.4,
+   "linhas": 582,
+   "kb": 52.7,
    "exportacoes": 14,
    "imports": [
     "seres.js",
@@ -1472,8 +1473,8 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 1978,
-   "kb": 280,
+   "linhas": 1981,
+   "kb": 280.8,
    "exportacoes": 6,
    "imports": [
     "escritor.js",
@@ -1531,6 +1532,7 @@
     "perguntas-narrativas.js",
     "temas.js",
     "paralelos.js",
+    "pragmatica.js",
     "preparacoes-memoria.js",
     "catalogos/index.js"
    ],
@@ -1693,6 +1695,20 @@
    ],
    "responsabilidade": "Fase 7 · pontuação multidimensional (seção 50), restrições obrigatórias (49) e calibração das métricas.",
    "mencoesTeste": 3,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "pragmatica.js": {
+   "linhas": 50,
+   "kb": 4.7,
+   "exportacoes": 2,
+   "imports": [],
+   "importadoPor": [
+    "index.js",
+    "obra.js"
+   ],
+   "responsabilidade": "Plausibilidade pragmática das ações (seção 76 · P08-C-03).",
+   "mencoesTeste": 1,
    "naGeracao": true,
    "exposto": true
   },

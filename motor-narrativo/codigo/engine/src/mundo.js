@@ -188,7 +188,7 @@ export function funcaoDe(f) {
 /**
  * @param U universo (lugares, elenco) · @param rnd · @param NOMES nomes da prosa · @param nomesDe (amb, cls) → nomes
  */
-export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 14, limiteCap = 999, genero = 'realista', orcamentoExcecoes = 3, frio = null, posseDe = null, lembrancasDoMundo = true, inventarioFrio = true, capitulosParaEsfriarLugar = 6 }) {
+export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 14, limiteCap = 999, genero = 'realista', orcamentoExcecoes = 3, frio = null, posseDe = null, lembrancasDoMundo = true, inventarioFrio = true, capitulosParaEsfriarLugar = 6, esfriarInventarioGrande = true }) {
   // v4.7 · BUG-032: com núcleo, quem carrega uma coisa é o que o núcleo diz (posseDe); sem ele, o campo da instância
   const donoDe = (i) => (posseDe ? posseDe(i) : i.dono);
   const lugares = new Map(); // nome → {nome, amb, tracos, inv: Map(s → inst), visitas, zonas}
@@ -509,7 +509,8 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
     if (!frio) return 0; let n = 0;
     let nl = 0; while (nl < linha.length && linha[nl].cap <= ateCap) nl++;
     if (nl >= 32) { frio.gravar('linha', ++LINF.blocos, linha.splice(0, nl)); n++; }
-    if (inventarioFrio) for (const x of lugares.values()) if (x.nome !== sit.lugar && (x.capVisita ?? 0) <= ateCap - capitulosParaEsfriarLugar) n += esfriarLugar(x);
+    // v4.93: lugar visitado há pouco, mas com inventário grande (mais de 40 coisas), também esfria o que está frio (o lugar atual, não)
+    if (inventarioFrio) for (const x of lugares.values()) if (x.nome !== sit.lugar && ((x.capVisita ?? 0) <= ateCap - capitulosParaEsfriarLugar || (esfriarInventarioGrande && x.inv.size > 40))) n += esfriarLugar(x);
     for (const m of Object.values(memorias)) for (let i = 0; i < m.length - 60; i++) { const e = m[i]; if (e.fk != null || e.cap > ateCap) continue; const fria = {}; for (const k of Object.keys(e)) if (!MQ.has(k)) { fria[k] = e[k]; delete e[k]; } e.fk = ++memSeq; frio.gravar('mem', e.fk, fria); n++; }
     return n;
   }

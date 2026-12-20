@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-20T00:02:53.336Z",
+ "gerado": "2026-12-20T03:40:26.678Z",
  "estados": [
   "pendente",
   "pronta",
@@ -14778,8 +14778,14 @@
    "estimativaComplexidade": 4
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/dramatizacao.test.js › plausibilidade pragmática das ações",
+     "data": "2026-12-20"
+    }
+   ],
    "id": "P08-C-03",
    "fase": "P08",
    "titulo": "plausibilidade pragmática das ações",

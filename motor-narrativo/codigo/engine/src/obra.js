@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '4.92.0';
+export const VERSAO_CHECKPOINT = '4.93.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario, adaptarDados } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -90,6 +90,7 @@ import { criarLeitorInformacional } from './leitor-informacional.js';
 import { criarPerguntasNarrativas } from './perguntas-narrativas.js';
 import { criarTemas, TEMAS } from './temas.js';
 import { criarParalelos } from './paralelos.js';
+import { verificarPragmatica } from './pragmatica.js';
 import { criarMemoriaDePreparacoes, quandoFoi } from './preparacoes-memoria.js';
 import { CATALOGOS } from './catalogos/index.js';
 // K1: palavras de emoção que não podem aparecer em frase comum se o humor do protagonista for o oposto
@@ -527,8 +528,9 @@ export function* gerarObra(opcoes = {}) {
     const mai = (t) => t.charAt(0).toUpperCase() + t.slice(1);
     for (const ex of (mr.explicacoes || []).filter((x) => x.explicacao && P[x.suspeito]).slice(0, 2)) {
       const varios = ex.evidencias > 1; const sinais = varios ? 'os sinais que pareciam apontar para ' : 'o sinal que parecia apontar para ';
-      const txt = mai(escolher([`agora as outras peças também se encaixavam: ${ex.explicacao}; ${sinais}${P[ex.suspeito].nome} nunca ${varios ? 'tiveram' : 'teve'} a ver com ${mr.pergunta}.`, `${sinais}${P[ex.suspeito].nome} se explicava${varios ? 'm' : ''} agora: ${ex.explicacao}, e nada daquilo tinha a ver com ${mr.pergunta}.`], 'explicaFalsa'));
-      if (frase(txt, { tipo: 'interior', quem: 'G', funcao: 'explicar', fonte: 'mistério: falsa pista explicada' }, 'medio')) ex.narrada = cap;
+      const formas = [`agora as outras peças também se encaixavam: ${ex.explicacao}; ${sinais}${P[ex.suspeito].nome} nunca ${varios ? 'tiveram' : 'teve'} a ver com ${mr.pergunta}.`, `${sinais}${P[ex.suspeito].nome} se explicava${varios ? 'm' : ''} agora: ${ex.explicacao}, e nada daquilo tinha a ver com ${mr.pergunta}.`];
+      const primeira = escolher(formas, 'explicaFalsa'); // v4.93: se a forma sorteada repete um trecho recente, tenta a outra
+      for (const f of [primeira, ...formas.filter((x) => x !== primeira)]) if (frase(mai(f), { tipo: 'interior', quem: 'G', funcao: 'explicar', central: true, fonte: 'mistério: falsa pista explicada' }, 'medio')) { ex.narrada = cap; break; }
     }
     return mr;
   };
@@ -694,7 +696,7 @@ export function* gerarObra(opcoes = {}) {
     ordenarObjetos: SEM_LING ? null : (v, cand) => ordenarPorColocacao(v, cand), escolheuObjeto: (v, n) => { const k = colocacao(v, n.s).classe; LING.colocacoes[k] = (LING.colocacoes[k] || 0) + 1; } };
   const G = criarProsa(rnd, escolher, HOOKS_PROSA);
   // Parte 25: o mundo como banco de dados — inventário persistente, requisitos, eventos, memória, exposição
-  const MW = criarMundo({ lembrancasDoMundo: !!opcoes.experimento?.memoriaAntiga, inventarioFrio: !opcoes.experimento?.inventarioQuente, posseDe: opcoes.experimento?.posseAntiga || opcoes.experimento?.semNucleo ? null : (i) => NUC.posseDeInstancia(i), /* v4.8 · BUG-032: a posse é do núcleo */ frio: FRIO, U, rnd: RNG('mundo'), NOMES: NOMES_PROSA, nomesDe: nomesDoAmbiente, P, genero: opcoes.genero || U.genero || 'realista', ...(opcoes.experimento?.capInv ? { capInv: opcoes.experimento.capInv } : {}), ...(opcoes.experimento?.limiteCap ? { limiteCap: opcoes.experimento.limiteCap } : {}) });
+  const MW = criarMundo({ esfriarInventarioGrande: !opcoes.experimento?.semEsfriarInventarioGrande, lembrancasDoMundo: !!opcoes.experimento?.memoriaAntiga, inventarioFrio: !opcoes.experimento?.inventarioQuente, posseDe: opcoes.experimento?.posseAntiga || opcoes.experimento?.semNucleo ? null : (i) => NUC.posseDeInstancia(i), /* v4.8 · BUG-032: a posse é do núcleo */ frio: FRIO, U, rnd: RNG('mundo'), NOMES: NOMES_PROSA, nomesDe: nomesDoAmbiente, P, genero: opcoes.genero || U.genero || 'realista', ...(opcoes.experimento?.capInv ? { capInv: opcoes.experimento.capInv } : {}), ...(opcoes.experimento?.limiteCap ? { limiteCap: opcoes.experimento.limiteCap } : {}) });
   // v4.44 · P03-G-04: o fluxo invertido é o padrão — cada ação da frase é planejada e validada no núcleo antes do texto,
   // confirmada com a frase aceita (sem elípticos), replanejada a cada tentativa e uma por oração. `fluxoAntigo` volta ao
   // fluxo da v4.43 (evento de cena antes das frases, a frase cria o próprio evento ao ser aceita).
@@ -986,6 +988,7 @@ export function* gerarObra(opcoes = {}) {
         if (!FOC.pode(meta)) return rej0('foco: o focalizador não pode saber');
         if (meta.tipo === 'interior' && meta.quem === 'G' && !meta.pensamento && !meta.paralela) { const pz = FOC.pensamento(t, 'G'); if (pz.modo !== 'livre') { t = pz.texto; meta = { ...meta, pensamentoModo: pz.modo }; } }
         if (!EXP.semDiscursoF6) t = DISC.preparar(t, meta, frases[frases.length - 1], frases.slice(-4));
+        if (!EXP.semPragmatica) { const pg = verificarPragmatica(t, meta); if (!pg.ok) { const PG = (cont.pragmatica ||= { recusadas: 0, porCaso: {} }); PG.recusadas++; PG.porCaso[pg.caso] = (PG.porCaso[pg.caso] || 0) + 1; return rej0(`pragmática: ${pg.caso}`); } } // v4.93 · P08-C-03 (motivo fixo por caso: o motivo detalhado com o trecho faria crescer o registro de recusas)
         if (!EXP.semDiversidade && !DIV.verificar(t, meta)) return rej0('repetição de sentido');
       }
       const kU = EXP.usadasTexto ? t : chaveMolde(t); // v4.19 · BUG-031: a frase recente é lembrada pela impressão digital (52 bits), não pelo texto
@@ -1887,7 +1890,7 @@ export function* gerarObra(opcoes = {}) {
   // Parte 27: continuidade (relógio, presença, exceções, preparação e pagamento, consequências, mentiras, pendências)
   const continuidade = {
     relogio: REL.exportar(), narrador: NARRADOR, genero: opcoes.genero || U.genero || 'realista',
-    saturacao: cont.saturacao || null, retorica: cont.retorica || null, finalidadesDescricao: cont.finalidades || null, descricoesSemFinalidade: cont.descricoesSemFinalidade || 0, // v4.60–61
+    saturacao: cont.saturacao || null, retorica: cont.retorica || null, pragmatica: cont.pragmatica || null, finalidadesDescricao: cont.finalidades || null, descricoesSemFinalidade: cont.descricoesSemFinalidade || 0, // v4.60–61
     chegadasNarradas: cont.chegadasNarradas, falasDeAusentesSemReparo: cont.falasDeAusentesSemReparo, curasPeloTempo: cont.curasPeloTempo, prenuncios: cont.prenuncios,
     cobrancas: cont.cobrancas, cobrancasPendentes: agenda.length, mentiras: cont.mentiras, ironias: cont.ironias, exposicoesFocalizadas: cont.exposicoesFocalizadas,
     excecoes: { usadas: mundo.excecoesUsadas, narradas: cont.excecoesNarradas, orcamentoPor10Caps: mundo.orcamentoExcecoes.limite },

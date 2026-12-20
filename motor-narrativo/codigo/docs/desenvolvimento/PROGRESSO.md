@@ -2,6 +2,33 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 93 · 2026-12-20 · v4.93.0 · P08-C-03 (plausibilidade pragmática das ações)
+
+- **Antes:** as frases de enchimento combinavam verbo, objeto e causa só pela compatibilidade gramatical, e saíam os três casos que a seção 76 cita: a intenção interrompida por um detalhe do ambiente que não interrompe nada ("Gojo ia soprar a poeira do incenso apagado, mas os telhados tortos pingaram; ficou só na intenção."), o contato com o que está fora do alcance ("Gojo, tateando os telhados.") e o hábito voluntário de uma ação trivial ("ele pisava no tapete de palha sem que ninguém mandasse"). Verificando as frases finais de 6 obras de 12 capítulos, 104 de 8.634 caíam num desses casos, quase todas interrupções sem causa.
+- **O que foi feito:**
+  - **Verificador** (`engine/src/pragmatica.js`, novo): `verificarPragmatica(texto, meta)` recusa a frase antes de ela entrar, e o produtor tenta outra forma.
+    - Contexto espacial (alcance): verbo de contato (tatear, tocar, alisar, segurar, apertar, puxar, cutucar, esfregar, pegar…) cujo complemento, até o "e" seguinte, é o que a mão não alcança (telhados, céu, nuvens, horizonte, estrelas, lua, sol, copas, torres, montanhas, mar…). O olhar e "de longe" não contam como contato.
+    - Finalidade e causa da interrupção: em "ia fazer X, mas Y; desistiu…", Y tem de poder interromper: um som súbito (estalou, rangeu, caiu, ecoou), alguém (chamou, chegou, voz, passos, porta), um impedimento (doeu, tropeçou) ou um motivo interno (vontade, coragem, medo). O ambiente contínuo (pingar, brilhar, farfalhar, cheirar, oscilar) não interrompe ninguém.
+    - Motivação do hábito: marca de prática voluntária ("sem que ninguém mandasse", "como um ritual", "até cansar", "sempre que podia") só com ação feita de propósito, não com contato trivial (pisar, encostar, esbarrar, respirar).
+    - Falas ficam de fora. As recusas ficam contadas por caso (`continuidade.pragmatica`), com um motivo fixo por caso no registro de recusas. Com `experimento.semPragmatica`, nada é verificado.
+  - **Efeitos encontrados no caminho** (a suíte pegou os três):
+    1. **Memória:** com mais recusas, as formas que entram no lugar instanciam mais objetos, e o inventário dos lugares visitados com frequência (`G.MUNDO.W`) passou a crescer 0,19 KB por capítulo. Antes, um lugar só esfriava (ia para o frio) quando ficava 6 capítulos sem visita. Agora também esfria o que está frio quando o inventário passa de 40 coisas (fora o lugar atual). O crescimento total voltou a 2,75 KB por capítulo (limite: 3).
+    2. **Explicação do mistério:** em duas obras de teste, a frase que explica a falsa pista era recusada por repetir um trecho recente, e o motor não tentava a outra forma. Agora, se a forma sorteada repete, tenta a outra, e a explicação é marcada como central (é o pagamento do mistério).
+    3. **Teste do fluxo invertido** (amostra fixa de 6 capítulos que compara dois fluxos antigos): passa a desligar a pragmática nos dois lados, para medir só a inversão do fluxo.
+  - **Tentativa desfeita:** filtrar a interrupção já na geração (sem "mas" ambiental, ou trocando-o por "ouviu o estalo…") piorou a naturalidade nas obras de 24 capítulos (−0,21 ± 0,10) e a nota multidimensional (t −2,0). Fica só a recusa na entrada da frase.
+- **A/B** (v4.92 × v4.93, configuração final, mesmas sementes): o texto muda bastante, porque as frases recusadas puxam outras formas.
+  - 24 capítulos (48 obras): nova +0,02 ± 0,09, antiga −0,05 ± 0,07, multi −0,04 ± 0,04, naturalidade −0,16 ± 0,11, coesão −0,06 ± 0,04, −94 palavras.
+  - 8 capítulos (48 obras): nova +0,13 ± 0,09, antiga −0,07 ± 0,08, multi −0,03 ± 0,06.
+  - Nada é significativo em nenhum dos dois sentidos. O avaliador não enxerga o defeito que a regra corrige (é de sentido, não de forma), então a regra fica ligada, com a ressalva registrada. O hash do piloto muda para `2faf5418…`.
+- **Teste:** `tests/integracao/dramatizacao.test.js › plausibilidade pragmática das ações`:
+  - os três casos da seção 76 recusados;
+  - as versões plausíveis aceitas (interrupção por alguém, por som súbito e por motivo interno; olhar o céu; tocar o muro e olhar o céu; treinar de propósito; costume sem marca voluntária);
+  - falas livres;
+  - na obra (dois universos): nenhuma frase final cai nos casos, as recusas ficam contadas e o experimento desliga.
+- **Suíte:** 547 testes passam, 2 falhas esperadas.
+- **Grafo:** P08-C-03 concluída. 417 tarefas, 257 concluídas, 65,5% dos requisitos atendidos (a seção 76 fecha com a macro P08-C, que ainda tem a P08-C-01 e a P08-C-02).
+
+
 ## Incremento 92 · 2026-12-19 · v4.92.0 · P08-C-04 (intensidade retórica com pré-condição)
 
 - **Antes:** a seção 77 já estava quase toda feita desde a v4.61 (BUG-027, `retorica.js`): as sete expressões de importância têm pré-condição, a destacável sai e a não destacável recusa a frase. "Então tudo mudou" pede um desfecho com evento transformador, e "pela primeira vez" pede que o mesmo tipo de evento do mesmo agente não tenha acontecido antes. Faltava uma coisa: a forma relativa, "pela primeira vez em dias/semanas/meses/anos/muito tempo", ficava de fora da verificação. E todas as afirmações de primeira vez que sobram no texto são dessa forma: 35 em 8 obras de 24 capítulos (por exemplo, "Ninguém o seguiu; pela primeira vez em dias, ele respirou fundo.").

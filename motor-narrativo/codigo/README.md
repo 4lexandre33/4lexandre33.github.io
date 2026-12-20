@@ -690,6 +690,14 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.93 · Plausibilidade pragmática das ações (especificação mestra v6, incremento 93)
+
+- Ações estranhas no contexto são recusadas antes de entrar: tocar o que a mão não alcança ("tateando os telhados"), uma intenção interrompida por algo que não interrompe ("ia soprar a poeira, mas os telhados pingaram") e um hábito voluntário de uma ação trivial ("pisava no tapete sem que ninguém mandasse"). As recusas ficam em `continuidade.pragmatica`. A/B sem diferença significativa.
+
+## v4.93 · Plausibilidade pragmática das ações (especificação mestra v6, incremento 93)
+
+- Ações estranhas no contexto são recusadas antes de entrar no texto: tocar o que a mão não alcança ("tateando os telhados"), uma intenção interrompida por algo que não interrompe ("ia soprar a poeira, mas os telhados pingaram") e um hábito voluntário de uma ação trivial ("pisava no tapete sem que ninguém mandasse"). As recusas ficam em `continuidade.pragmatica`. Junto: lugares com inventário grande também esfriam, e a explicação da falsa pista tenta a outra forma quando a primeira repete um trecho. A/B sem diferença significativa.
+
 ## v4.92 · Intensidade retórica com pré-condição (especificação mestra v6, incremento 92)
 
 - "Pela primeira vez em dias/semanas/…" agora também é conferido: a oração afirmada não pode ter sido narrada (nem afirmada como primeira vez) dentro da janela que a expressão declara, em dias da história. Sem sustentação, a expressão sai e a frase fica. As outras pré-condições da seção 77 ("então tudo mudou" pede transformação e as demais) seguem como na v4.61. A/B neutro.

@@ -1,6 +1,7 @@
 // v4.92 · P08-C-04 (seção 77): intensidade retórica com pré-condição
 import { describe, it, expect } from 'vitest';
 import * as M from '../../engine/src/index.js';
+import { verificarPragmatica } from '../../engine/src/pragmatica.js';
 import { fundamentar, expressoesDe, criarHistoricoRetorico, conteudoDe, JANELA_PRIMEIRA_VEZ, RETORICA_PRECONDICOES, clausulaAfirmada } from '../../engine/src/retorica.js';
 
 const x0 = (o = {}) => ({ eventos: [], resultado: null, jaAconteceu: () => false, objetivoVelho: false, pendenteFuturo: false, ...o });
@@ -42,6 +43,31 @@ describe('dramatização', () => {
       // e confere que nenhuma afirmação relativa repete uma afirmação relativa idêntica do mesmo capítulo
       o.capitulos.forEach((c) => { const vistos = new Set(); for (const f of c.frases || []) if (/pela primeira vez em /i.test(f.texto)) { const k = conteudoDe(f.texto).join(' '); expect(vistos.has(k), f.texto).toBe(false); vistos.add(k); } });
       expect(F.length).toBeGreaterThan(100); expect(Hx).toBeTruthy();
+    }
+  });
+  it('plausibilidade pragmática das ações', { timeout: 600000 }, () => {
+    const v = (t, tipo = 'acao') => verificarPragmatica(t, { tipo });
+    // os três casos da seção 76
+    expect(v('Gojo ia soprar a poeira do incenso apagado, mas os telhados tortos pingaram; ficou só na intenção.')).toMatchObject({ ok: false, caso: 'interrupcao' });
+    expect(v('Gojo, tateando os telhados.')).toMatchObject({ ok: false, caso: 'alcance' });
+    expect(v('Por quase um mês, ele pisava no tapete de palha sem que ninguém mandasse.', 'sumario')).toMatchObject({ ok: false, caso: 'habito' });
+    // as versões plausíveis passam: a interrupção que interrompe (som súbito, alguém, motivo interno), o olhar que alcança, a prática de propósito
+    expect(v('Gojo ia abrir a janela, mas alguém chamou no corredor; deixou para depois.').ok).toBe(true);
+    expect(v('Gojo ia segurar o pilão, mas a viga do teto estalou no andar de cima; riu da própria ideia.').ok).toBe(true);
+    expect(v('Gojo ia abrir a gaveta, mas a coragem sumiu; achou melhor não.').ok).toBe(true);
+    expect(v('Ele olhou os telhados.').ok).toBe(true); expect(v('Gojo tocou o muro e olhou o céu.').ok).toBe(true); // tocar o muro alcança; o céu é só olhado
+    expect(v('Por quase um mês, ele treinava no pátio sem que ninguém mandasse.', 'sumario').ok).toBe(true);
+    expect(v('Ele pisava no tapete de palha todo dia.', 'sumario').ok).toBe(true); // sem marca de prática voluntária, é só costume
+    // o personagem pode dizer o estranho; o narrador, não
+    expect(v('— Fiquei tateando os telhados a noite toda.', 'fala').ok).toBe(true);
+
+    // na obra (dois universos): nenhuma frase final cai nos casos; as recusas ficam contadas por caso; no experimento, voltam
+    for (const universo of ['jujutsu', 'ilhas-de-sal']) {
+      const o = M.escreverObra({ capitulos: 12, semente: 'r1', universo, palavras: 1500 });
+      for (const c of o.capitulos) for (const f of c.frases || []) expect(verificarPragmatica(f.texto, f).ok, f.texto).toBe(true);
+      expect(o.continuidade.pragmatica.recusadas).toBeGreaterThan(0); expect(Object.keys(o.continuidade.pragmatica.porCaso)).toContain('interrupcao');
+      const x = M.escreverObra({ capitulos: 12, semente: 'r1', universo, palavras: 1500, experimento: { semPragmatica: true } });
+      expect(x.continuidade.pragmatica).toBeNull();
     }
   });
 });

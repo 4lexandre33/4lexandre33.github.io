@@ -1,5 +1,13 @@
 # Progresso
 
+## 2026-12-19 · v4.93.0 · Especificação mestra v6, incremento 93 (ações que fazem sentido)
+
+Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
+
+## 2026-12-20 · v4.93.0 · Especificação mestra v6, incremento 93 (ações que fazem sentido)
+
+Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
+
 ## 2026-12-19 · v4.92.0 · Especificação mestra v6, incremento 92 ("pela primeira vez em dias" tem de ser verdade)
 
 Expressões como "pela primeira vez", "então tudo mudou" e "finalmente" são promessas ao leitor, e o motor já conferia se cada uma era cumprida. Faltava conferir a forma mais usada no texto: "pela primeira vez em dias". Agora, se o personagem respirou fundo dois dias antes, o texto não diz que foi a primeira vez em dias: a expressão sai e a frase continua. Na avaliação, as notas ficaram praticamente iguais.

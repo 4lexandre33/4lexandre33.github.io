@@ -993,6 +993,7 @@ var MotorNarrativo = (() => {
     verificarCheckpoint: () => verificarCheckpoint,
     verificarComportamentos: () => verificarComportamentos,
     verificarMolde: () => verificarMolde,
+    verificarPragmatica: () => verificarPragmatica,
     vetorDeSentido: () => vetorDeSentido
   });
 
@@ -3753,7 +3754,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.92.0";
+  var VERSAO = "4.93.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -14523,7 +14524,7 @@ N11.extincao 0.5: sumir desaparecer
         return f.paralela ? "focalizar" : "representar";
     }
   }
-  function criarMundo({ U, rnd, NOMES: NOMES2, nomesDe, P: P4, capInv = 999, inicial = 14, limiteCap = 999, genero = "realista", orcamentoExcecoes = 3, frio = null, posseDe = null, lembrancasDoMundo = true, inventarioFrio = true, capitulosParaEsfriarLugar = 6 }) {
+  function criarMundo({ U, rnd, NOMES: NOMES2, nomesDe, P: P4, capInv = 999, inicial = 14, limiteCap = 999, genero = "realista", orcamentoExcecoes = 3, frio = null, posseDe = null, lembrancasDoMundo = true, inventarioFrio = true, capitulosParaEsfriarLugar = 6, esfriarInventarioGrande = true }) {
     const donoDe = (i) => posseDe ? posseDe(i) : i.dono;
     const lugares = /* @__PURE__ */ new Map();
     const sit = { lugar: null, hora: "manha", clima: "seco", cap: 0, tipoCena: null, presentes: ["G"], pistas: [], aberto: false };
@@ -15113,7 +15114,7 @@ N11.extincao 0.5: sumir desaparecer
         n++;
       }
       if (inventarioFrio) {
-        for (const x of lugares.values()) if (x.nome !== sit.lugar && (x.capVisita ?? 0) <= ateCap - capitulosParaEsfriarLugar) n += esfriarLugar(x);
+        for (const x of lugares.values()) if (x.nome !== sit.lugar && ((x.capVisita ?? 0) <= ateCap - capitulosParaEsfriarLugar || esfriarInventarioGrande && x.inv.size > 40)) n += esfriarLugar(x);
       }
       for (const m of Object.values(memorias)) for (let i = 0; i < m.length - 60; i++) {
         const e = m[i];
@@ -25793,6 +25794,29 @@ ${corpo.join("\n\n")}`;
     }] });
   }
 
+  // engine/src/pragmatica.js
+  var CONTATO = /\b(tate|toc|alis|segur|apert|pux|empurr|cutuc|esfreg|acarici|apalp|pegou|pegava|pegar|pegando|agarr|desliz(ou|ava|ar|ando) os dedos|encost(ou|ava|ar|ando) a mão|pôs a mão|punha a mão)\w*/i;
+  var FORA_DO_ALCANCE = /\b(telhados?|céu|nuvens?|horizonte|estrelas?|lua|sol|copas?|cumeeiras?|beirais?|torres?|montanhas?|morros?|colinas?|mar|ondas|vale|telhado alto|teto alto|forro|campanário|mastro)\b/i;
+  var INTERRUPCAO = /\b(estalou|estalaram|rangeu|rangeram|caiu|caíram|quebrou|trincou|ecoou|explodiu|desabou|despencou|chamou|chamaram|gritou|gritaram|bateu|bateram|entrou|entraram|chegou|chegaram|apareceu|surgiu|ouviu|ouviram|tocou|soou|sino|voz|vozes|passos|barulho|estrondo|estalo|latido|porta|alguém|ninguém deixou|doeu|dor|pontada|tropeçou|escorregou|lembrou|percebeu|viu|notou|reparou|interromp|impediu|atrapalh|cortou|parou|desistiu|vontade|coragem|momento|ideia|medo|vergonha|cansaço|sono|fome|mudou)\b/i;
+  var RX_INTERROMPIDA = /\b(ia|iam) (\p{L}+)\b([^;]*?),? mas ([^;]+);\s*(desistiu|mudou de ideia|esqueceu o que fazia|deixou para depois|achou melhor não|ficou só na intenção|riu da própria ideia)/iu;
+  var VOLUNTARIO = /\b(sem que ninguém mandasse|como um ritual|até cansar|sempre que podia|por conta própria|de propósito)\b/i;
+  var TRIVIAL = /\b(pis(ava|ou|ar|ando)|olh(ava|ou) para|encost(ava|ou)|toc(ava|ou)|esbarr(ava|ou)|pass(ava|ou) (perto|pelo|pela|por)|respir(ava|ou)|pisc(ava|ou)|sent(ava|ou)-se no chão|ficava parado|cheir(ava|ou) o ar)\b/i;
+  function verificarPragmatica(texto, meta = {}) {
+    if (!texto || meta.tipo === "fala" || /^[—«"]/.test(texto)) return { ok: true };
+    for (const oracao of texto.split(/[;.!?]|, e |, mas /)) {
+      const m = CONTATO.exec(oracao);
+      if (!m) continue;
+      const resto = oracao.slice(m.index + m[0].length, m.index + m[0].length + 40).split(/ e | enquanto | depois /)[0];
+      if (FORA_DO_ALCANCE.test(resto) && !/\b(com os olhos|com o olhar|de longe)\b/i.test(oracao)) return { ok: false, caso: "alcance", motivo: `pragmática: "${m[0]}" com o que a mão não alcança` };
+    }
+    const it = RX_INTERROMPIDA.exec(texto);
+    if (it && !INTERRUPCAO.test(it[4])) return { ok: false, caso: "interrupcao", motivo: `pragmática: "${it[4].trim()}" não interrompe "${it[2]}${it[3]}"` };
+    if (VOLUNTARIO.test(texto) && TRIVIAL.test(texto)) {
+      for (const parte of texto.split(/, e |;/)) if (VOLUNTARIO.test(parte) && TRIVIAL.test(parte.slice(0, parte.search(VOLUNTARIO)))) return { ok: false, caso: "habito", motivo: `pragmática: "${parte.match(TRIVIAL)[0]}" não é prática que se faça "${parte.match(VOLUNTARIO)[0]}"` };
+    }
+    return { ok: true };
+  }
+
   // engine/src/preparacoes-memoria.js
   var DONO_PREPARACOES = "§narrador";
   function quandoFoi(dias) {
@@ -25844,7 +25868,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.92.0";
+  var VERSAO_CHECKPOINT = "4.93.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v) => verboDoMundo(v.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v) => !verboDoMundo(v.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -26345,8 +26369,12 @@ estudar de perto||peq fixo
       for (const ex of (mr.explicacoes || []).filter((x) => x.explicacao && P4[x.suspeito]).slice(0, 2)) {
         const varios = ex.evidencias > 1;
         const sinais = varios ? "os sinais que pareciam apontar para " : "o sinal que parecia apontar para ";
-        const txt = mai2(escolher3([`agora as outras peças também se encaixavam: ${ex.explicacao}; ${sinais}${P4[ex.suspeito].nome} nunca ${varios ? "tiveram" : "teve"} a ver com ${mr.pergunta}.`, `${sinais}${P4[ex.suspeito].nome} se explicava${varios ? "m" : ""} agora: ${ex.explicacao}, e nada daquilo tinha a ver com ${mr.pergunta}.`], "explicaFalsa"));
-        if (frase(txt, { tipo: "interior", quem: "G", funcao: "explicar", fonte: "mistério: falsa pista explicada" }, "medio")) ex.narrada = cap6;
+        const formas2 = [`agora as outras peças também se encaixavam: ${ex.explicacao}; ${sinais}${P4[ex.suspeito].nome} nunca ${varios ? "tiveram" : "teve"} a ver com ${mr.pergunta}.`, `${sinais}${P4[ex.suspeito].nome} se explicava${varios ? "m" : ""} agora: ${ex.explicacao}, e nada daquilo tinha a ver com ${mr.pergunta}.`];
+        const primeira = escolher3(formas2, "explicaFalsa");
+        for (const f of [primeira, ...formas2.filter((x) => x !== primeira)]) if (frase(mai2(f), { tipo: "interior", quem: "G", funcao: "explicar", central: true, fonte: "mistério: falsa pista explicada" }, "medio")) {
+          ex.narrada = cap6;
+          break;
+        }
       }
       return mr;
     };
@@ -26745,6 +26773,7 @@ estudar de perto||peq fixo
     };
     const G2 = criarProsa(rnd, escolher2, HOOKS_PROSA);
     const MW = criarMundo({
+      esfriarInventarioGrande: !opcoes.experimento?.semEsfriarInventarioGrande,
       lembrancasDoMundo: !!opcoes.experimento?.memoriaAntiga,
       inventarioFrio: !opcoes.experimento?.inventarioQuente,
       posseDe: opcoes.experimento?.posseAntiga || opcoes.experimento?.semNucleo ? null : (i) => NUC.posseDeInstancia(i),
@@ -27421,6 +27450,15 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
             }
           }
           if (!EXP.semDiscursoF6) t2 = DISC.preparar(t2, meta2, frases[frases.length - 1], frases.slice(-4));
+          if (!EXP.semPragmatica) {
+            const pg = verificarPragmatica(t2, meta2);
+            if (!pg.ok) {
+              const PG = cont.pragmatica || (cont.pragmatica = { recusadas: 0, porCaso: {} });
+              PG.recusadas++;
+              PG.porCaso[pg.caso] = (PG.porCaso[pg.caso] || 0) + 1;
+              return rej0(`pragmática: ${pg.caso}`);
+            }
+          }
           if (!EXP.semDiversidade && !DIV.verificar(t2, meta2)) return rej0("repetição de sentido");
         }
         const kU = EXP.usadasTexto ? t2 : chaveMolde(t2);
@@ -29535,6 +29573,7 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       genero: opcoes.genero || U.genero || "realista",
       saturacao: cont.saturacao || null,
       retorica: cont.retorica || null,
+      pragmatica: cont.pragmatica || null,
       finalidadesDescricao: cont.finalidades || null,
       descricoesSemFinalidade: cont.descricoesSemFinalidade || 0,
       // v4.60–61
