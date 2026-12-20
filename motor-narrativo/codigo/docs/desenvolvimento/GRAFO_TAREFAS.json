@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-20T12:57:11.955Z",
+ "gerado": "2026-12-20T18:14:00.656Z",
  "estados": [
   "pendente",
   "pronta",
@@ -18109,8 +18109,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/motivos.test.js › critérios de avaliação separados das fontes",
+     "data": "2026-12-20"
+    }
+   ],
    "id": "P18-A-02",
    "fase": "P18",
    "titulo": "critérios de avaliação separados das fontes",

@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.96 · Critérios de avaliação separados das fontes (especificação mestra v6, incremento 96)
+
+- O novo `criterios.js` traz os 12 critérios da seção 144: custo-benefício, sucesso, risco, urgência, viabilidade, identidade, moral, reputação, oportunidade, custo de oportunidade, reversibilidade e confiança. Cada um dá nota e explicação, com peso pelos traços do agente, e um universo pode acrescentar os seus em `criterios.json`. Toda escolha de objetivo dos agentes fica registrada com as notas, o porquê e se divergiu do que os critérios preferiam. O texto não muda. Decidir pelos critérios é o experimento `utilidadePorCriterios`, reprovado no A/B por ora.
+
 ## v4.95 · Dramatização: intenção → fala → reação → mudança (especificação mestra v6, incremento 95)
 
 - O ato de fala que fere a relação (acusar, ameaçar) deixa de ser aplicado calado. Ele vira cena: a fala de quem diz, a resposta de quem ouve, a reação no gesto, a mudança de relação com a causa citando a fala e a consequência no resto do dia. A contagem fica em `continuidade.dramatizacao`. Os atos de afeto ficam no experimento `dramatizarTodos`. No A/B, com 8 capítulos, multi +0,08 (t +2,2), e com 24 capítulos, neutro.

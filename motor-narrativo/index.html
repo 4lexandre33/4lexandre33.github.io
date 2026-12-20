@@ -475,6 +475,7 @@ var MotorNarrativo = (() => {
     COMPONENTES: () => COMPONENTES,
     CONDICOES_NUCLEO: () => CONDICOES,
     CONECTIVOS: () => CONECTIVOS,
+    CRITERIOS: () => CRITERIOS,
     CRITICOS: () => CRITICOS,
     DESEJOS: () => DESEJOS,
     DETECTORES: () => DETECTORES,
@@ -554,6 +555,7 @@ var MotorNarrativo = (() => {
     PARES: () => PARES,
     PASSOS_REVISAO: () => PASSOS,
     PECAS: () => PECAS2,
+    PERFIL_CATEGORIA: () => PERFIL_CATEGORIA,
     PERFIS: () => PERFIS,
     PESOS_CALIBRADOS: () => PESOS_CALIBRADOS,
     PESOS_HIBRIDOS: () => PESOS_HIBRIDOS,
@@ -660,6 +662,7 @@ var MotorNarrativo = (() => {
     assinatura: () => assinatura,
     avaliarCanone: () => avaliarCanone,
     avaliarOCC: () => avaliarOCC,
+    avaliarOpcao: () => avaliarOpcao,
     avaliarQualidade: () => avaliarQualidade,
     bancoDePrototipos: () => bancoDePrototipos,
     baseFrioArquivo: () => baseArquivo,
@@ -690,6 +693,7 @@ var MotorNarrativo = (() => {
     combinacoesCarregadas: () => combinacoesCarregadas,
     combinacoesDe: () => combinacoesDe,
     compararEstrutura: () => compararEstrutura,
+    compararOpcoes: () => compararOpcoes,
     compatibilidade: () => compatibilidade,
     compor: () => compor,
     concordarAdj: () => concordarAdj,
@@ -787,6 +791,7 @@ var MotorNarrativo = (() => {
     estatisticasRelacoes: () => estatisticasRelacoes,
     estatutoDe: () => estatutoDe,
     estenderClasses: () => estenderClasses,
+    estenderCriterios: () => estenderCriterios,
     estiloDeFala: () => estiloDeFala,
     estrategiaPsique: () => estrategia,
     excecaoNarrativa: () => excecaoNarrativa,
@@ -866,6 +871,7 @@ var MotorNarrativo = (() => {
     normalizarFicha: () => normalizarFicha,
     novaBiblioteca: () => novaBiblioteca,
     novidade: () => novidade,
+    opcaoDoObjetivo: () => opcaoDoObjetivo,
     operacaoDe: () => operacaoDe,
     operador: () => operador,
     ordenarPorColocacao: () => ordenarPorColocacao,
@@ -880,6 +886,7 @@ var MotorNarrativo = (() => {
     perfilVoz: () => perfilVoz,
     personalidadeDe: () => personalidadeDe,
     pesoObjetivo: () => pesoObjetivo,
+    pesosDoAgente: () => pesosDoAgente,
     planejar: () => planejar,
     planejarAEstrela: () => planejarAEstrela,
     planejarAcoes: () => planejar2,
@@ -3754,7 +3761,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.95.0";
+  var VERSAO = "4.96.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -16818,10 +16825,10 @@ N11.extincao 0.5: sumir desaparecer
       E2.O.tentativa(g, res2, cap6);
       const S = P4.G.nome;
       const T2 = [];
-      const lim3 = (t2) => t2.replace(/conseguiu conseguir /g, "conseguiu ").replace(/conseguisse conseguir /g, "conseguisse ");
+      const lim4 = (t2) => t2.replace(/conseguiu conseguir /g, "conseguiu ").replace(/conseguisse conseguir /g, "conseguisse ");
       if (g.central) {
         const D2 = DESFECHO_DA_OPERACAO[g.op] || DESFECHO_DA_OPERACAO._;
-        T2.push(lim3(esc2(D2[res2] || DESFECHO_DA_OPERACAO._[res2], "des" + g.op + res2).replace("{S}", S).replace("{X}", g.descricao)));
+        T2.push(lim4(esc2(D2[res2] || DESFECHO_DA_OPERACAO._[res2], "des" + g.op + res2).replace("{S}", S).replace("{X}", g.descricao)));
         const chave4 = "arco" + livro.n + "." + arco.n;
         if (res2 === "sim" || res2 === "simMas") {
           m.saga.prog[chave4] = (m.saga.prog[chave4] || 0) + 1;
@@ -16841,7 +16848,7 @@ N11.extincao 0.5: sumir desaparecer
           fecharArco(cap6);
         }
       } else {
-        T2.push(lim3(esc2(DESFECHO_DA_OPERACAO._[res2], "desApoio" + res2).replace("{S}", S).replace("{X}", g.descricao)));
+        T2.push(lim4(esc2(DESFECHO_DA_OPERACAO._[res2], "desApoio" + res2).replace("{S}", S).replace("{X}", g.descricao)));
         if (outro && P4[outro]) {
           const r = (_a = P4[outro].rel).G || (_a.G = { afeto: 0, confianca: 0, medo: 0, respeito: 0, rivalidade: 0 });
           const d = res2 === "sim" ? 1 : res2 === "naoEPior" ? -1 : 0;
@@ -17507,6 +17514,190 @@ N11.extincao 0.5: sumir desaparecer
     personalidadeDe: () => personalidadeDe,
     planejarGOAP: () => planejarGOAP
   });
+
+  // engine/src/criterios.js
+  var lim = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  var r3 = (x) => +x.toFixed(3);
+  var num = (x, d) => typeof x === "number" && Number.isFinite(x) ? x : d;
+  var CRITERIOS = Object.freeze({
+    custoBeneficio: { nome: "custo-benefício", definicao: "o ganho esperado pesa mais que o que a opção custa", peso: 1.2, tracos: { ambicao: 0.4, inteligencia: 0.3 } },
+    sucesso: { nome: "probabilidade de sucesso", definicao: "a chance de a opção dar certo", peso: 1, tracos: { prudencia: 0.4, risco: -0.4 } },
+    risco: { nome: "risco", definicao: "o tamanho do dano se der errado (nota alta = pouco risco)", peso: 1, tracos: { prudencia: 0.8, risco: -0.8, impulsividade: -0.4 } },
+    urgencia: { nome: "urgência", definicao: "quanto falta para ser tarde demais", peso: 0.8, tracos: { impulsividade: 0.4, paciencia: -0.4 } },
+    viabilidade: { nome: "viabilidade", definicao: "há recursos e caminho para executar", peso: 1.1, tracos: { inteligencia: 0.3, disciplina: 0.3 } },
+    identidade: { nome: "coerência com a identidade", definicao: "a opção combina com quem o agente acredita ser", peso: 0.9, tracos: { orgulho: 0.6, adaptabilidade: -0.4 } },
+    moral: { nome: "legitimidade moral", definicao: "a opção respeita os valores do agente", peso: 1, tracos: { honestidade: 0.5, empatia: 0.3, lealdade: 0.2 } },
+    reputacao: { nome: "custo social e de reputação", definicao: "o que os outros vão pensar, se virem", peso: 0.7, tracos: { orgulho: 0.6, sociabilidade: 0.4 } },
+    oportunidade: { nome: "oportunidade", definicao: "a janela está aberta agora", peso: 0.7, tracos: { adaptabilidade: 0.4, criatividade: 0.2 } },
+    custoOportunidade: { nome: "custo de oportunidade", definicao: "o que se perde de não fazer a melhor alternativa", peso: 0.8, tracos: { inteligencia: 0.4, ambicao: 0.2 } },
+    reversibilidade: { nome: "reversibilidade", definicao: "dá para voltar atrás se der errado", peso: 0.6, tracos: { prudencia: 0.6, impulsividade: -0.6 } },
+    confianca: { nome: "confiança nos envolvidos", definicao: "quem mais participa é de confiança", peso: 0.8, tracos: { empatia: 0.2, prudencia: 0.3, sociabilidade: 0.2 } }
+  });
+  var AVALIAR = {
+    custoBeneficio(o) {
+      const b = num(o.beneficio, 0.5);
+      const c = num(o.custo, 0.3);
+      const n = lim(0.5 + (b - c) * 0.8);
+      return { nota: n, explicacao: b >= c ? `o ganho (${pct(b)}) compensa o custo (${pct(c)})` : `custa mais (${pct(c)}) do que rende (${pct(b)})` };
+    },
+    sucesso(o) {
+      const p = num(o.chance, 0.5);
+      return { nota: p, explicacao: p >= 0.65 ? `deve dar certo (${pct(p)} de chance)` : p <= 0.35 ? `provavelmente falha (${pct(p)} de chance)` : `pode dar certo ou não (${pct(p)})` };
+    },
+    risco(o) {
+      const r = num(o.risco, 0.3);
+      const n = lim(1 - r);
+      return { nota: n, explicacao: r >= 0.6 ? `se der errado, o dano é grande (${pct(r)})` : r <= 0.25 ? "pouco a perder se der errado" : `há algum perigo (${pct(r)})` };
+    },
+    urgencia(o) {
+      if (o.prazo == null) return { nota: 0.4, explicacao: "não há pressa" };
+      const p = Math.max(0, o.prazo);
+      const n = lim(1 - p / 6);
+      return { nota: n, explicacao: p <= 1 ? "é agora ou nunca" : `há ${p} capítulos antes de ser tarde` };
+    },
+    viabilidade(o, a) {
+      if (o.caminho === false) return { nota: 0.05, explicacao: "não há caminho conhecido para fazer isso" };
+      const precisa = num(o.recursos, 0);
+      const tem = num(a.recursos, 0);
+      const n = lim((o.caminho === true ? 0.75 : 0.55) + (precisa ? Math.min(0.25, (tem - precisa) * 0.12) : 0.15));
+      return { nota: n, explicacao: precisa > tem ? `faltam recursos (tem ${tem}, precisa de ${precisa})` : o.caminho === true ? "há um caminho e os meios para segui-lo" : "parece possível com o que tem" };
+    },
+    identidade(o, a) {
+      const tags2 = o.identidade || [];
+      const ser = a.ser || {};
+      const des = a.desejos || {};
+      const casa = tags2.filter((t2) => t2 in ser || (des[t2] ?? 0) >= 6);
+      const contra = tags2.filter((t2) => (des[t2] ?? 5) <= 2);
+      const n = lim(0.5 + 0.25 * casa.length - 0.25 * contra.length);
+      return { nota: n, explicacao: casa.length ? `é coisa de quem ${a.ser?.[casa[0]] ? "quer " + a.ser[casa[0]] : "preza " + casa[0]}` : contra.length ? `destoa de quem é (${contra[0]})` : "nem combina nem destoa de quem é" };
+    },
+    moral(o, a) {
+      const val2 = o.valores || {};
+      const pad = a.padroes || {};
+      let s = 0;
+      let melhor = null;
+      let pior = null;
+      for (const [v, sinal2] of Object.entries(val2)) {
+        const w = (pad[v] ?? 0) / 10 * sinal2;
+        s += w;
+        if (!melhor || w > melhor[1]) melhor = [v, w];
+        if (!pior || w < pior[1]) pior = [v, w];
+      }
+      const n = lim(0.5 + s * 0.4);
+      return { nota: n, explicacao: pior && pior[1] < -0.2 ? `fere o que preza (${pior[0]})` : melhor && melhor[1] > 0.2 ? `é justo pelo que preza (${melhor[0]})` : "não pesa na consciência" };
+    },
+    reputacao(o) {
+      const vis = num(o.visivel, 0.5);
+      const d = num(o.reputacao, 0);
+      const n = lim(0.5 + d * vis * 0.9);
+      return { nota: n, explicacao: vis < 0.2 ? "ninguém vai saber" : d < -0.15 ? "vai pegar mal, se souberem" : d > 0.15 ? "melhora a imagem diante dos outros" : "não muda a imagem diante dos outros" };
+    },
+    oportunidade(o) {
+      if (o.janela == null) return { nota: 0.5, explicacao: "a ocasião não muda nada" };
+      const n = lim(num(o.janela, 0.5));
+      return { nota: n, explicacao: n >= 0.65 ? "a ocasião é agora" : n <= 0.35 ? "não é o momento" : "a ocasião é razoável" };
+    },
+    custoOportunidade(o) {
+      if (o.alternativa == null) return { nota: 0.6, explicacao: "não há alternativa melhor à vista" };
+      const alt = num(o.alternativa, 0);
+      const proprio = num(o.beneficio, 0.5);
+      const n = lim(0.5 + (proprio - alt) * 0.9);
+      return { nota: n, explicacao: alt > proprio + 0.05 ? `deixa de lado algo que valeria mais (${pct(alt)})` : "não perde nada melhor ao escolher isso" };
+    },
+    reversibilidade(o) {
+      const rv = o.reversivel;
+      const n = rv === false ? 0.15 : rv === true ? 0.85 : 0.5;
+      return { nota: n, explicacao: rv === false ? "não tem volta" : rv === true ? "dá para voltar atrás" : "talvez dê para desfazer" };
+    },
+    confianca(o, a) {
+      const env = o.envolvidos || [];
+      if (!env.length) return { nota: 0.6, explicacao: "não depende de mais ninguém" };
+      const cs = env.map((id) => [id, num(a.confianca?.[id], 0)]);
+      const media2 = cs.reduce((s, [, c]) => s + c, 0) / cs.length;
+      const pior = cs.reduce((m, c) => c[1] < m[1] ? c : m);
+      const n = lim(0.5 + media2 * 0.5);
+      return { nota: n, explicacao: pior[1] < -0.2 ? `não confia em ${a.nomes?.[pior[0]] || pior[0]}` : media2 > 0.2 ? "confia em quem está junto" : "não sabe bem se pode contar com os outros" };
+    }
+  };
+  var pct = (x) => `${Math.round(lim(x) * 100)}%`;
+  function estenderCriterios(extra = {}, base2 = CRITERIOS) {
+    const out = { ...base2 };
+    for (const [id, c] of Object.entries(extra || {})) {
+      if (!c || typeof c !== "object" || !c.entrada || typeof c.entrada !== "string") throw new Error(`critério ${id}: falta "entrada" (o campo da opção que ele lê)`);
+      out[id] = Object.freeze({ nome: c.nome || id, definicao: c.definicao || "", peso: num(c.peso, 0.7), tracos: { ...c.tracos || {} }, entrada: c.entrada, inverter: !!c.inverter, alto: c.alto || `${c.nome || id}: a favor`, baixo: c.baixo || `${c.nome || id}: contra` });
+    }
+    return Object.freeze(out);
+  }
+  function pesosDoAgente(a, criterios = CRITERIOS) {
+    const t2 = a.tracos || {};
+    const out = {};
+    for (const [id, c] of Object.entries(criterios)) {
+      let w = c.peso;
+      for (const [k, f] of Object.entries(c.tracos || {})) w *= 1 + f * ((t2[k] ?? 0.5) - 0.5) * 2;
+      out[id] = r3(Math.max(0.05, w));
+    }
+    return out;
+  }
+  function avaliarOpcao(opcao, agente, { criterios = CRITERIOS } = {}) {
+    const pesos = pesosDoAgente(agente, criterios);
+    const notas = {};
+    let soma2 = 0;
+    let pw = 0;
+    for (const [id, c] of Object.entries(criterios)) {
+      let res2;
+      if (AVALIAR[id] && !c.entrada) res2 = AVALIAR[id](opcao || {}, agente || {});
+      else {
+        const v = lim(num(opcao?.[c.entrada], 0.5));
+        const n = c.inverter ? 1 - v : v;
+        res2 = { nota: n, explicacao: n >= 0.5 ? c.alto : c.baixo };
+      }
+      const nota2 = r3(lim(res2.nota));
+      notas[id] = { nota: nota2, peso: pesos[id], explicacao: res2.explicacao, nome: c.nome };
+      soma2 += nota2 * pesos[id];
+      pw += pesos[id];
+    }
+    const nota = r3(pw ? soma2 / pw : 0.5);
+    const ordem = Object.entries(notas).map(([id, x]) => [id, (x.nota - 0.5) * x.peso]).sort((p, q) => q[1] - p[1] || p[0].localeCompare(q[0]));
+    const aFavor = ordem.filter(([, v]) => v > 0.05).slice(0, 2).map(([id]) => id);
+    const contra = ordem.filter(([, v]) => v < -0.05).slice(-2).reverse().map(([id]) => id);
+    const partes2 = [aFavor.length ? "a favor: " + aFavor.map((id) => notas[id].explicacao).join("; ") : null, contra.length ? "contra: " + contra.map((id) => notas[id].explicacao).join("; ") : null].filter(Boolean);
+    return { descricao: opcao?.descricao ?? null, nota, criterios: notas, aFavor, contra, explicacao: partes2.join(" · ") || "nada pesa muito nem a favor nem contra" };
+  }
+  function compararOpcoes(opcoes, agente, opt = {}) {
+    const av = opcoes.map((o) => avaliarOpcao(o, agente, opt)).map((x2, i) => ({ ...x2, ordem: i })).sort((a, b) => b.nota - a.nota || a.ordem - b.ordem);
+    const [x, y] = av;
+    let decisivo = null;
+    if (x && y) {
+      let m = -Infinity;
+      for (const id of Object.keys(x.criterios)) {
+        const d = (x.criterios[id].nota - y.criterios[id].nota) * x.criterios[id].peso;
+        if (d > m) {
+          m = d;
+          decisivo = id;
+        }
+      }
+    }
+    return { avaliacoes: av, escolha: x?.descricao ?? null, decisivo, porque: decisivo ? `${x.criterios[decisivo].nome}: ${x.criterios[decisivo].explicacao}` : x?.explicacao ?? null };
+  }
+  var PERFIL_CATEGORIA = Object.freeze({
+    violencia: { beneficio: 0.6, custo: 0.5, chance: 0.5, risco: 0.75, reversivel: false, visivel: 0.8, reputacao: -0.2, valores: { justica: 1, piedade: -1, cuidado: -1 }, identidade: ["forte", "vinganca", "poder"] },
+    cuidado: { beneficio: 0.6, custo: 0.3, chance: 0.65, risco: 0.2, reversivel: true, visivel: 0.5, reputacao: 0.4, valores: { cuidado: 1, lealdade: 1, piedade: 1 }, identidade: ["proteger", "familia", "curar", "formar"] },
+    social: { beneficio: 0.45, custo: 0.15, chance: 0.6, risco: 0.15, reversivel: true, visivel: 0.6, reputacao: 0.1, valores: { lealdade: 0.5 }, identidade: ["contato", "aceitacao"] },
+    politica: { beneficio: 0.6, custo: 0.3, chance: 0.45, risco: 0.4, reversivel: true, visivel: 0.4, reputacao: 0, valores: { tradicao: 0.5, obediencia: 0.5, liberdade: -0.5 }, identidade: ["poder", "status", "ordem"] },
+    engano: { beneficio: 0.55, custo: 0.2, chance: 0.5, risco: 0.45, reversivel: false, visivel: 0.3, reputacao: -0.6, valores: { verdade: -1, franqueza: -1, contrato: -0.5 }, identidade: ["poder"] },
+    estudo: { beneficio: 0.45, custo: 0.2, chance: 0.7, risco: 0.05, reversivel: true, visivel: 0.2, reputacao: 0.1, valores: {}, identidade: ["curiosidade"] },
+    treino: { beneficio: 0.5, custo: 0.35, chance: 0.75, risco: 0.15, reversivel: true, visivel: 0.3, reputacao: 0.1, valores: { disciplina: 1 }, identidade: ["forte", "exercicio", "livre"] },
+    descanso: { beneficio: 0.35, custo: 0.05, chance: 0.9, risco: 0.05, reversivel: true, visivel: 0.2, reputacao: 0, valores: {}, identidade: ["tranquilidade"] },
+    trabalho: { beneficio: 0.45, custo: 0.35, chance: 0.75, risco: 0.1, reversivel: true, visivel: 0.3, reputacao: 0.1, valores: { disciplina: 0.5, contrato: 0.5 }, identidade: ["poupanca", "ordem"] },
+    ideal: { beneficio: 0.7, custo: 0.5, chance: 0.35, risco: 0.5, reversivel: false, visivel: 0.8, reputacao: 0.2, valores: { justica: 1, liberdade: 0.5 }, identidade: ["idealismo", "livre"] }
+  });
+  function opcaoDoObjetivo(o, extra = {}) {
+    const base2 = PERFIL_CATEGORIA[o.categoria] || PERFIL_CATEGORIA.social;
+    const falhas = o.falhas || 0;
+    return { ...base2, descricao: o.descricao, categoria: o.categoria, chance: lim(base2.chance - 0.1 * falhas, 0.05, 0.95), ...extra };
+  }
+
+  // engine/src/agentes.js
   var TRACOS = ["ambicao", "curiosidade", "impulsividade", "prudencia", "empatia", "agressividade", "honestidade", "lealdade", "orgulho", "disciplina", "autocontrole", "inteligencia", "criatividade", "risco", "adaptabilidade", "sociabilidade", "paciencia", "competitividade"];
   var NECESSIDADES = ["fisica", "psicologica", "emocional", "social", "material", "intelectual", "existencial", "estrategica"];
   var DIMENSOES = ["afeto", "confianca", "respeito", "medo", "rivalidade", "admiracao", "gratidao", "ressentimento", "dependencia", "obrigacao", "intimidade", "atracao", "inveja", "interesse", "divida", "autoridade", "lealdade", "hostilidade", "reputacao"];
@@ -17565,13 +17756,13 @@ N11.extincao 0.5: sumir desaparecer
     verdade: { honestidade: 1 },
     liberdade: { adaptabilidade: 0.5 }
   };
-  var lim = (x, a = 0.05, b = 0.95) => Math.max(a, Math.min(b, x));
+  var lim2 = (x, a = 0.05, b = 0.95) => Math.max(a, Math.min(b, x));
   function personalidadeDe(p, perfil = PERFIS[p.id]) {
     const t2 = Object.fromEntries(TRACOS.map((k) => [k, 0.5]));
     for (const a of p.tracos || []) for (const [k, d] of Object.entries(ADJ[a] || {})) t2[k] += d;
     for (const [d, v] of Object.entries(perfil?.desejos || {})) for (const [k, w] of Object.entries(DES[d] || {})) t2[k] += (v - 5) * 0.03 * w;
     for (const [d, v] of Object.entries(perfil?.padroes || {})) for (const [k, w] of Object.entries(VAL[d] || {})) t2[k] += v * 0.02 * w;
-    for (const k of TRACOS) t2[k] = +lim(t2[k]).toFixed(3);
+    for (const k of TRACOS) t2[k] = +lim2(t2[k]).toFixed(3);
     return t2;
   }
   var ACOES_AGENTE = {
@@ -17698,7 +17889,7 @@ N11.extincao 0.5: sumir desaparecer
     estudar: (n) => `${n} tinha passado horas debruçado sobre registros antigos.`,
     conviver: (n) => `${n} vinha de um almoço com gente do colégio, de humor melhor que o de costume.`
   };
-  function criarAgentes({ P: P4, nucleo = null, semente = "", perfis = PERFIS, simulados = null, fatorPlanejamento = 1, limiteCacheGOAP = 512, evolucaoRelacional = true } = {}) {
+  function criarAgentes({ P: P4, nucleo = null, semente = "", perfis = PERFIS, simulados = null, fatorPlanejamento = 1, limiteCacheGOAP = 512, evolucaoRelacional = true, criterios = CRITERIOS, utilidadePorCriterios = false } = {}) {
     const rnd = rndDe(semente + "|agentes");
     const FABRICAS = {
       // v4.3 · funções guardadas no estado, recriadas pelo nome na retomada
@@ -18079,7 +18270,7 @@ N11.extincao 0.5: sumir desaparecer
           }
         }
         if (ev.tipo === "ferir" && pa && A[pa]) {
-          A[pa].necessidades.fisica = lim(A[pa].necessidades.fisica + 0.3, 0, 1);
+          A[pa].necessidades.fisica = lim2(A[pa].necessidades.fisica + 0.3, 0, 1);
           if (ag && A[ag]) {
             mudarRelacao(pa, ag, "medo", 1, "foi ferido", ev.instante.cap, ev.id);
             const c0 = R3[pa]?.[ag]?.confianca || 0;
@@ -18116,7 +18307,7 @@ N11.extincao 0.5: sumir desaparecer
     function mudarTraco(id, k, d, causa, cap6) {
       const t2 = tr(id);
       const antes = t2[k];
-      t2[k] = +lim(t2[k] + d).toFixed(3);
+      t2[k] = +lim2(t2[k] + d).toFixed(3);
       if (t2[k] !== antes) A[id].evolucao.push({ cap: cap6, traco: k, de: antes, para: t2[k], causa });
     }
     function praticar(id, tag, sucesso, cap6, oque = "") {
@@ -18146,9 +18337,9 @@ N11.extincao 0.5: sumir desaparecer
       const t2 = ag.tracos;
       const p = P4[id];
       const peso2 = { fisica: 1, psicologica: 1.4 - t2.risco, emocional: 0.6 + t2.empatia * 0.8, social: 0.4 + t2.sociabilidade * 1.2, material: 0.6 + t2.prudencia * 0.8, intelectual: 0.4 + t2.curiosidade * 1.2, existencial: 0.5 + t2.ambicao, estrategica: 0.4 + t2.ambicao * 0.6 + t2.competitividade * 0.4 };
-      for (const n of NECESSIDADES) ag.necessidades[n] = +lim(ag.necessidades[n] + DERIVA[n] * peso2[n] * passos, 0, 1).toFixed(3);
-      if (p.ferido || (p.energia ?? 100) < 40) ag.necessidades.fisica = lim(ag.necessidades.fisica + 0.2, 0, 1);
-      if (ag.traumas.some((x) => !x.superado)) ag.necessidades.psicologica = lim(ag.necessidades.psicologica + 0.05, 0, 1);
+      for (const n of NECESSIDADES) ag.necessidades[n] = +lim2(ag.necessidades[n] + DERIVA[n] * peso2[n] * passos, 0, 1).toFixed(3);
+      if (p.ferido || (p.energia ?? 100) < 40) ag.necessidades.fisica = lim2(ag.necessidades.fisica + 0.2, 0, 1);
+      if (ag.traumas.some((x) => !x.superado)) ag.necessidades.psicologica = lim2(ag.necessidades.psicologica + 0.05, 0, 1);
     }
     function candidatos2(id) {
       const ag = A[id];
@@ -18156,11 +18347,47 @@ N11.extincao 0.5: sumir desaparecer
       const out = [];
       for (const o of ag.objetivos) if (o.estado === "ativo" && !satisfaz(ag.estado, o.pred)) out.push({ o, u: +(0.45 + 0.25 * t2.ambicao + 0.2 * ag.necessidades.estrategica + 0.15 * t2.disciplina - 0.06 * o.falhas).toFixed(3) });
       for (const [n, [pred, cat]] of Object.entries(NEC_OBJ)) if (ag.necessidades[n] > 0.55 && !satisfaz(ag.estado, pred)) out.push({ o: { id: `${id}:nec:${n}`, descricao: { fisica: "recuperar as forças", material: "juntar recursos", intelectual: "entender o que está acontecendo", social: "estar com alguém" }[n], pred, categoria: cat, origem: "necessidade", necessidade: n, estado: "ativo", falhas: 0 }, u: +(0.25 + 0.6 * ag.necessidades[n] + (n === "fisica" ? 0.2 * t2.prudencia : 0) - (n === "fisica" ? 0.15 * t2.impulsividade : 0)).toFixed(3) });
+      if (utilidadePorCriterios) for (const c of out) c.u = +(0.6 * c.u + 0.4 * avaliarOpcao(opcaoDoObjetivo(c.o), paraCriterios(id), { criterios }).nota).toFixed(3);
       return out.sort((a, b) => b.u - a.u || a.o.id.localeCompare(b.o.id));
     }
-    function escolher2(id, cap6) {
+    const AVAL = { n: 0, divergentes: 0, decisivo: {}, ultimas: [] };
+    function paraCriterios(id) {
       const ag = A[id];
-      const c = candidatos2(id);
+      const pf = perfis[id] || {};
+      const conf = {};
+      const nomes = {};
+      for (const b of ids) if (b !== id) {
+        conf[b] = Math.max(-1, Math.min(1, (R3[id]?.[b]?.confianca || 0) / 10));
+        nomes[b] = nomeDe(b);
+      }
+      return { tracos: ag.tracos, padroes: pf.padroes || {}, desejos: pf.desejos || {}, ser: pf.ser || {}, recursos: ag.estado.recursos || 0, confianca: conf, nomes };
+    }
+    function registrarAvaliacao(id, cap6, cs, escolhido) {
+      if (!cs.length) return null;
+      const alt = cs.slice(0, 3);
+      const ops = alt.map((c, i) => opcaoDoObjetivo(c.o, { alternativa: i === 0 ? alt[1] ? opcaoDoObjetivo(alt[1].o).beneficio : null : opcaoDoObjetivo(alt[0].o).beneficio }));
+      const cmp = compararOpcoes(ops, paraCriterios(id), { criterios });
+      const esc2 = cmp.avaliacoes.find((x) => x.descricao === escolhido?.descricao) || cmp.avaliacoes[0];
+      AVAL.n++;
+      if (cmp.decisivo) AVAL.decisivo[cmp.decisivo] = (AVAL.decisivo[cmp.decisivo] || 0) + 1;
+      const reg = { cap: cap6, agente: id, quem: A[id].nome, escolha: escolhido?.descricao ?? null, nota: esc2.nota, explicacao: esc2.explicacao, melhorPelosCriterios: cmp.escolha, divergeDosCriterios: !!escolhido && cmp.escolha !== escolhido.descricao, decisivo: cmp.decisivo, porque: cmp.porque, notas: Object.fromEntries(Object.entries(esc2.criterios).map(([k, v]) => [k, v.nota])) };
+      if (reg.divergeDosCriterios) AVAL.divergentes++;
+      AVAL.ultimas.push(reg);
+      if (AVAL.ultimas.length > 30) AVAL.ultimas.shift();
+      return reg;
+    }
+    function escolher2(id, cap6) {
+      const c0 = candidatos2(id);
+      const r = escolher0(id, cap6, c0);
+      if (c0.length) {
+        const reg = registrarAvaliacao(id, cap6, c0, r);
+        const d = dilemas[dilemas.length - 1];
+        if (reg && d && d.agente === id && d.cap === cap6 && !d.criterios) d.criterios = { nota: reg.nota, porque: reg.porque, explicacao: reg.explicacao };
+      }
+      return r;
+    }
+    function escolher0(id, cap6, c) {
+      const ag = A[id];
       if (!c.length) return null;
       const [x, y] = c;
       if (ag.intencao && ag.intencao.objetivo !== x.o.id) {
@@ -18214,7 +18441,7 @@ N11.extincao 0.5: sumir desaparecer
         ag.estado = aplicarEfe(ag.estado, a.efe);
         it.plano.shift();
         for (const [k, v] of Object.entries(a.efe)) if (v === true && DURA[k]) ag.marcas[k] = cap6;
-        if (a.necessidade) ag.necessidades[a.necessidade] = +lim(ag.necessidades[a.necessidade] - 0.45, 0, 1).toFixed(3);
+        if (a.necessidade) ag.necessidades[a.necessidade] = +lim2(ag.necessidades[a.necessidade] - 0.45, 0, 1).toFixed(3);
         if (a.tags.includes("descanso")) ag.estado.descansado = false;
         if (o.necessidade && a.necessidade === o.necessidade) {
           for (const k of Object.keys(o.pred)) if (typeof o.pred[k] === "boolean") ag.estado[k] = false;
@@ -18227,7 +18454,7 @@ N11.extincao 0.5: sumir desaparecer
         }
         if (a.desonesta && ag.tracos.honestidade > 0.55) {
           aprender(id, "dissonancia", `agiu contra o próprio valor (${nome.replace(/_/g, " ")})`, cap6);
-          ag.necessidades.emocional = lim(ag.necessidades.emocional + 0.2, 0, 1);
+          ag.necessidades.emocional = lim2(ag.necessidades.emocional + 0.2, 0, 1);
           mudarTraco(id, "honestidade", -0.02, "racionalizou um engano", cap6);
         }
         if (o.origem === "meta" && satisfaz(ag.estado, o.pred)) {
@@ -18487,6 +18714,8 @@ N11.extincao 0.5: sumir desaparecer
           const real = fama[b]?.soma || 0;
           return [nomeDe(b), { real, percebidaMedia: media2, divergencia: +(media2 - real).toFixed(2), atos: fama[b]?.atos || 0, ultimosAtos: [...fama[b]?.ultimos || []], porQuem: Object.fromEntries(vs.sort((x, y) => Math.abs(y[1]) - Math.abs(x[1])).slice(0, 6)) }];
         })),
+        criteriosDeAvaliacao: { avaliacoes: AVAL.n, divergentes: AVAL.divergentes, criterioDecisivo: { ...AVAL.decisivo }, ultimas: AVAL.ultimas.slice(-12), criterios: Object.keys(criterios) },
+        /* P18-A-02 */
         boatos: REP.boatos,
         atosPublicos: REP.atos,
         evolucao: { ...EVO, limiteGradual: LIMITE_GRADUAL, ultimosTransformadores: transformadosLog.slice(-10) },
@@ -18499,10 +18728,10 @@ N11.extincao 0.5: sumir desaparecer
         suspeitas: Object.entries(tom).flatMap(([a, m]) => m.suspeita.map((s) => ({ quem: nomeDe(a), suspeita: `${nomeDe(s.de)} engana ${nomeDe(s.engana)}`, cap: s.cap }))).slice(0, 12)
       };
     }
-    return exporEstado({ ultimaDecisaoArco: () => {
+    return exporEstado({ avaliar: (id, opcao) => avaliarOpcao(opcao, paraCriterios(id), { criterios }), comparar: (id, opcoes) => compararOpcoes(opcoes, paraCriterios(id), { criterios }), ultimaDecisaoArco: () => {
       const d = decisoesG[decisoesG.length - 1];
       return d ? { cap: d.cap, escolha: d.escolha, urgente: d.urgente, mudou: d.mudou, opcoes: d.opcoes.map((x) => [...x]), plano: d.plano ? [...d.plano] : null, dilema: d.dilema } : null;
-    }, compactar, FABRICAS, A, R: R3, tom, ToM, simular: simular2, perceber, interferenciaPara, devolver, noticiaDe, tendenciaResposta, deEnredo, reputacao, fofocar, conviver, cicatriz, presenca, mudarPercepcao, divergencias, perc, historicoPerc, mudarRelacao, custoPara, probPara, planejar: (id, pred) => planejarGOAP(A[id].estado, pred, ACOES_AGENTE, custoPara(id), { cache: cacheGOAP, cacheChave: assinatura2(id) }), exportar, decidirArco, deliberarCena, historicoRel, dilemas, aprendizados, acoes: acoesLog }, { A, R: R3, historicoRel, AF0, tom, agenda, filaG, dilemas, aprendizados, acoesLog, cacheGOAP, presenca, idDe, decisoesG, NDG, BDI, fama, REP, perc, historicoPerc, PERC, gradual, cicatriz, EVO, transformadosLog }, { lidos: [() => lidos, (x) => {
+    }, compactar, FABRICAS, A, R: R3, tom, ToM, simular: simular2, perceber, interferenciaPara, devolver, noticiaDe, tendenciaResposta, deEnredo, reputacao, fofocar, conviver, cicatriz, presenca, mudarPercepcao, divergencias, perc, historicoPerc, mudarRelacao, custoPara, probPara, planejar: (id, pred) => planejarGOAP(A[id].estado, pred, ACOES_AGENTE, custoPara(id), { cache: cacheGOAP, cacheChave: assinatura2(id) }), exportar, decidirArco, deliberarCena, historicoRel, dilemas, aprendizados, acoes: acoesLog }, { A, R: R3, historicoRel, AF0, tom, agenda, filaG, dilemas, aprendizados, acoesLog, cacheGOAP, presenca, idDe, decisoesG, NDG, BDI, fama, REP, perc, historicoPerc, PERC, gradual, cicatriz, EVO, transformadosLog, AVAL }, { lidos: [() => lidos, (x) => {
       lidos = x;
     }], rnd: escalarRng(rnd) });
   }
@@ -20810,13 +21039,13 @@ N11.extincao 0.5: sumir desaparecer
   function correlacao(a, b) {
     const n = a.length;
     const ma = a.reduce((s, x) => s + x, 0) / n, mb = b.reduce((s, x) => s + x, 0) / n;
-    let num = 0, da = 0, db = 0;
+    let num2 = 0, da = 0, db = 0;
     for (let i = 0; i < n; i++) {
-      num += (a[i] - ma) * (b[i] - mb);
+      num2 += (a[i] - ma) * (b[i] - mb);
       da += (a[i] - ma) ** 2;
       db += (b[i] - mb) ** 2;
     }
-    return da && db ? num / Math.sqrt(da * db) : 0;
+    return da && db ? num2 / Math.sqrt(da * db) : 0;
   }
   var amostrarForma = (k, m = 100) => Array.from({ length: m }, (_, i) => FORMAS2[k].f(i / (m - 1)));
   function classificarCurva(valores, { k = 4 } = {}) {
@@ -21139,7 +21368,7 @@ N11.extincao 0.5: sumir desaparecer
 
   // engine/src/pacotes.js
   var VERSAO_FORMATO_PACOTE = 1;
-  var ARQUIVOS_PACOTE = ["manifesto", "personagens", "lugares", "poderes", "faccoes", "cronologia", "regras", "eventos-canonicos", "entidades", "vocabulario", "acoes"];
+  var ARQUIVOS_PACOTE = ["manifesto", "personagens", "lugares", "poderes", "faccoes", "cronologia", "regras", "eventos-canonicos", "entidades", "vocabulario", "acoes", "criterios"];
   var PAPEIS_PILOTO = { G: ["protagonista", "m"], M: ["mentor", "m"], B: ["aliado", "f"], B2: ["aliado", "m"], A: ["antagonista", "m"], A2: ["antagonista", "m"], X: ["figurante", "m"] };
   var AMBIENTES = ["casa", "jardim", "ruina", "mato", "escola", "rua", "campo"];
   var TIPOS_CENA_LUGAR = ["interior", "treino", "luta", "investigacao", "politica", "segredo", "cura", "viagem", "pausa", "conversa", "percepcao"];
@@ -21151,6 +21380,13 @@ N11.extincao 0.5: sumir desaparecer
     const err = (arquivo, caminho, mensagem) => E2.push({ arquivo, caminho, mensagem });
     if (!p || typeof p !== "object") return [{ arquivo: "-", caminho: "-", mensagem: "o pacote precisa ser um objeto com um campo por arquivo (manifesto, personagens, lugares…)" }];
     for (const a of ["manifesto", "personagens", "lugares", "poderes", "regras", "vocabulario"]) if (p[a] == null && !(p.manifesto?.enredo === "generico" && ["poderes", "vocabulario"].includes(a))) err(a + ".json", "-", `arquivo obrigatório ausente: ${a}.json`);
+    if (p.criterios != null) {
+      if (typeof p.criterios !== "object" || Array.isArray(p.criterios)) err("criterios.json", "-", "deve ser um objeto { id: critério }");
+      else for (const [id, c] of Object.entries(p.criterios)) {
+        if (!c || typeof c.entrada !== "string") err("criterios.json", id, 'falta "entrada" (o campo da opção que o critério lê)');
+        if (c?.peso != null && !(typeof c.peso === "number" && c.peso > 0)) err("criterios.json", id + ".peso", "deve ser um número > 0");
+      }
+    }
     if (p.acoes != null) {
       const { operadores, realizacoes } = acoesDoPacote(p);
       operadores.forEach((o, k) => {
@@ -23090,9 +23326,9 @@ ${corpo.join("\n\n")}`;
       }
     };
     const podarCurto = (g) => {
-      const lim3 = trabalho.cap - CURTO_CAPS;
+      const lim4 = trabalho.cap - CURTO_CAPS;
       let n = 0;
-      while (n < g.curto.length && g.curto[n].cap < lim3) n++;
+      while (n < g.curto.length && g.curto[n].cap < lim4) n++;
       if (n) g.curto.splice(0, n);
     };
     function absorver() {
@@ -23941,7 +24177,7 @@ ${corpo.join("\n\n")}`;
   // engine/src/pontuacao.js
   var PESOS_INICIAIS = { causal: 18, continuidade: 17, personagens: 15, naturalidade: 15, coesao: 10, dialogos: 8, relevancia: 7, emocional: 5, diversidade: 5 };
   var NOMES_DIMENSAO = { causal: "coerência causal", continuidade: "continuidade e consistência", personagens: "personagens e motivações", naturalidade: "naturalidade linguística", coesao: "coesão textual", dialogos: "qualidade dos diálogos", relevancia: "relevância narrativa", emocional: "impacto emocional", diversidade: "diversidade" };
-  var lim2 = (x) => Math.max(0, Math.min(100, x));
+  var lim3 = (x) => Math.max(0, Math.min(100, x));
   var FUNCIONAIS = /* @__PURE__ */ new Set(["nucleo", "obstaculo", "fala", "interferencia", "consequencia", "orientacao", "pista", "aposta", "sequela", "pendencia", "exposicao", "incidente", "memoria"]);
   function pontuarCapitulo(cap6, { est = {}, ocorrencias = null, pesos = PESOS_INICIAIS } = {}) {
     const ocs = ocorrencias || criticarCapitulo(cap6, est);
@@ -23964,7 +24200,7 @@ ${corpo.join("\n\n")}`;
         D2[d].nota -= q;
         mot(d, `${os.length} ocorrência(s) dos críticos (${[...new Set(os.map((o) => o.codigo))].slice(0, 4).join(", ")}): −${q.toFixed(1)}`);
       }
-      D2[d].nota = +lim2(D2[d].nota).toFixed(1);
+      D2[d].nota = +lim3(D2[d].nota).toFixed(1);
     };
     {
       const c = est.causal || {};
@@ -24914,7 +25150,7 @@ ${corpo.join("\n\n")}`;
     return RECOMENDA.filter(([k, s]) => s * (erro[k] ?? 0) > limiar).map(([k, s, o]) => ({ acao: o, dimensao: k, erro: erro[k] })).sort((a, b) => Math.abs(b.erro) - Math.abs(a.erro));
   }
   var sat = (x, k) => x <= 0 ? 0 : 1 - Math.exp(-x / k);
-  var r3 = (x) => +Math.max(0, Math.min(1, x)).toFixed(3);
+  var r32 = (x) => +Math.max(0, Math.min(1, x)).toFixed(3);
   var AMBIENTE2 = /* @__PURE__ */ new Set(["iniciar_cena", "viver_fora_de_cena", "agir_fora_de_cena"]);
   var FISICOS = /* @__PURE__ */ new Set(["mover", "pegar", "largar", "ferir", "curar", "mudar_estado", "tecnica_amaldicoada", "interferir", "tecnica"]);
   var RES = { nao: 0.7, naoEPior: 1.2, simMas: 0.4, sim: 0.15 };
@@ -24969,18 +25205,18 @@ ${corpo.join("\n\n")}`;
       for (let i = 1; i < emo.length; i++) if (emo[i].valencia > 0.2 && emo[i - 1].valencia < -0.2) alivio++;
       v.comedia = sat(0.7 * F.filter((f) => /ironia|humor|piada/.test(f.fonte || "")).length + 0.5 * alivio, 1.5);
     }
-    v.atmosfera = r3(3 * F.filter((f) => f.funcao === "descrever" || f.tipo === "descricao").length / Math.max(1, F.length) - 0.3);
+    v.atmosfera = r32(3 * F.filter((f) => f.funcao === "descrever" || f.tipo === "descricao").length / Math.max(1, F.length) - 0.3);
     v.progressao = sat(sum(res2, (e) => ({ sim: 1, simMas: 0.6 }[e.papeis?.resultado] || 0) * w(e)) + (arcos.avancos || 0) + 0.8 * (arcos.parciais || 0) + de("objetivo").filter((e) => e.papeis?.estado === "concluido").length, 5);
     v.satisfacao = sat(0.6 * (q.respondidas || 0) + (ctx.pagas || 0) + 1.5 * (ctx.reveladosConsistentes || 0) + 1.5 * (arcos.resolvidos || 0), 4);
     v.frustracao = sat(sum(res2, (e) => ({ nao: 0.7, naoEPior: 1 }[e.papeis?.resultado] || 0) * w(e)) + 0.6 * (q.perdidas || 0) + 1.5 * (arcos.frustrados || 0) + de("objetivo").filter((e) => ["frustrado", "impossivel"].includes(e.papeis?.estado)).length, 3);
-    v.descanso = r3((1 - v.tensao) * (1 - v.acao) * 0.7 + 0.3 * sat(sum(cur, w) + emo.filter((f) => f.valencia > 0.2).length * 0.3, 2));
+    v.descanso = r32((1 - v.tensao) * (1 - v.acao) * 0.7 + 0.3 * sat(sum(cur, w) + emo.filter((f) => f.valencia > 0.2).length * 0.3, 2));
     {
       const sig = /* @__PURE__ */ new Set([...F.map((f) => "o:" + (f.op || "")).filter((x) => x !== "o:"), ...E2.map((e) => "t:" + e.tipo), ...E2.map((e) => "l:" + (e.local || "")).filter((x) => x !== "l:"), ...E2.map((e) => "a:" + (e.agente || "")).filter((x) => x !== "a:")]);
       const ant = new Set((ctx.assinaturasAnteriores || []).flat());
       let inter = 0;
       for (const x of sig) if (ant.has(x)) inter++;
       const uni = sig.size + ant.size - inter;
-      v.novidade = r3(ant.size ? 1 - inter / Math.max(1, uni) : 0.5);
+      v.novidade = r32(ant.size ? 1 - inter / Math.max(1, uni) : 0.5);
       v.__assinatura = [...sig];
     }
     v.complexidade = sat(new Set(E2.filter((e) => narrados.has(e.id)).map((e) => e.agente).filter(Boolean)).size + 0.5 * (arcos.ativos || 0) + 0.2 * (q.abertasTotal || 0), 8);
@@ -24988,22 +25224,22 @@ ${corpo.join("\n\n")}`;
     {
       const ant = ctx.intensosAnteriores || [];
       const agora = Math.max(v.tensao, v.acao, v.emocao) > 0.8 ? 1 : 0;
-      v.saturacao = r3((agora + ant.slice(-2).reduce((a, x) => a + x, 0)) / 3 * (agora ? 1 : 0.5));
+      v.saturacao = r32((agora + ant.slice(-2).reduce((a, x) => a + x, 0)) / 3 * (agora ? 1 : 0.5));
       v.__intenso = agora;
     }
     v.preparacao = sat(0.8 * (ctx.preparadas || 0) + 0.5 * (ctx.pistas || 0) + 0.4 * F.filter((f) => /^N8\.pendencia/.test(f.op || "")).length + 0.2 * (q.abertas || 0), 2);
     {
       const nuc = F.filter((f) => ["nucleo", "obstaculo", "acao", "selecao"].includes(f.tipo));
-      v.direcionamento = r3(0.5 * (ctx.focoMoveu ? 1 : 0) + 0.5 * Math.min(1, 3 * (nuc.length ? nuc.filter((f) => f.objetivo || f.central).length / nuc.length : 0)));
+      v.direcionamento = r32(0.5 * (ctx.focoMoveu ? 1 : 0) + 0.5 * Math.min(1, 3 * (nuc.length ? nuc.filter((f) => f.objetivo || f.central).length / nuc.length : 0)));
     }
     v.impacto = sat(sum(fer, w) + 1.5 * de("objetivo").filter((e) => ["concluido", "frustrado", "impossivel", "abandonado"].includes(e.papeis?.estado)).length + 2 * (arcos.climax || 0) + sum(rel2, (e) => 0.3 * Math.abs(e.papeis?.delta ?? 0) * w(e)) + 0.2 * sum(de("mudar_estado"), w), 8);
     {
       const ids = new Set(E2.map((e) => e.id));
       const comCausa = E2.filter((e) => (e.causas || []).some((c) => !ids.has(c)));
       const antigas = q.respondidasAntigas || 0;
-      v.continuidade = r3(E2.length ? 0.8 * sat(comCausa.length / E2.length, 0.25) + Math.min(0.2, 0.1 * antigas) : 0);
+      v.continuidade = r32(E2.length ? 0.8 * sat(comCausa.length / E2.length, 0.25) + Math.min(0.2, 0.1 * antigas) : 0);
     }
-    for (const k of DIMENSOES3) v[k] = r3(v[k]);
+    for (const k of DIMENSOES3) v[k] = r32(v[k]);
     return v;
   }
   function criarDimensoes({ janela = 60, maxArcos = 60, genero = "drama", metasUniverso = null } = {}) {
@@ -25354,12 +25590,12 @@ ${corpo.join("\n\n")}`;
         q.fase = a.fase;
         if (["resolvida", "perdida", "abandonada"].includes(q.estado)) continue;
         const parada = cap6 - q.ultimaProgressao;
-        const lim3 = limites[a.nivel] ?? limites.arco;
+        const lim4 = limites[a.nivel] ?? limites.arco;
         if (q.escaladaEm != null && q.ultimaProgressao > q.escaladaEm) {
           q.estado = "progredindo";
           q.escaladas = 0;
           q.escaladaEm = null;
-        } else if (parada < lim3) q.estado = q.escaladaEm != null ? "escalada" : parada <= 2 ? "progredindo" : "aberta";
+        } else if (parada < lim4) q.estado = q.escaladaEm != null ? "escalada" : parada <= 2 ? "progredindo" : "aberta";
         else if (g && g.estado !== "suspenso" && (q.escaladaEm == null || cap6 - q.escaladaEm >= 4)) {
           if (a.nivel === "subarco" && q.escaladas >= 2) {
             if (q.resolucaoPedida == null) {
@@ -25868,7 +26104,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "4.95.0";
+  var VERSAO_CHECKPOINT = "4.96.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v) => verboDoMundo(v.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v) => !verboDoMundo(v.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -26082,7 +26318,7 @@ estudar de perto||peq fixo
     const NUC = criarNucleo({ universo: U.nome, personagens: P4, frio: opcoes.experimento?.entidadesForaQuentes ? null : FRIO });
     const MEM = criarMemoria({ nucleo: NUC, frio: FRIO, normalizacaoFixa: opcoes.experimento?.normalizacaoMaximo ? null : opcoes.experimento?.normalizacaoFixa ?? 0.062, consultaSemContexto: !!opcoes.experimento?.consultaSemContexto, blocosFrios: !opcoes.experimento?.blocosQuentes });
     const SIMULADOS = LIM.agentesDetalhados >= 99 ? null : ["A", "A2", "X", "M", "B", "B2", ...Object.keys(P4)].filter((k, i, a) => k !== "G" && P4[k] && a.indexOf(k) === i).slice(0, LIM.agentesDetalhados);
-    const AG2 = criarAgentes({ P: P4, nucleo: NUC, semente: `${opcoes.semente ?? ""}|${U.nome}`, simulados: SIMULADOS, fatorPlanejamento: LIM.fatorPlanejamento, limiteCacheGOAP: opcoes.experimento?.limiteCacheGOAP ?? 512, evolucaoRelacional: !opcoes.experimento?.semEvolucaoRelacional });
+    const AG2 = criarAgentes({ P: P4, nucleo: NUC, semente: `${opcoes.semente ?? ""}|${U.nome}`, simulados: SIMULADOS, fatorPlanejamento: LIM.fatorPlanejamento, limiteCacheGOAP: opcoes.experimento?.limiteCacheGOAP ?? 512, evolucaoRelacional: !opcoes.experimento?.semEvolucaoRelacional, utilidadePorCriterios: !!opcoes.experimento?.utilidadePorCriterios, ...U.origem?.criterios ? { criterios: estenderCriterios(U.origem.criterios) } : {} });
     if (VIAJ?.personalidade && AG2.A.G) {
       Object.assign(AG2.A.G.tracos, VIAJ.personalidade);
       Object.assign(AG2.A.G.tracosBase, VIAJ.personalidade);
@@ -29882,15 +30118,15 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
         }
       });
     }
-    const pct = (a, b) => +(100 * a / Math.max(1, b)).toFixed(1);
+    const pct2 = (a, b) => +(100 * a / Math.max(1, b)).toFixed(1);
     const cad = obra.afeto.cadeias || [];
     return {
-      Q1_reacaoAposNucleo: pct(reag, nuc),
-      Q2_viradasSemCausa: pct(flipsSem, Math.max(1, emo)),
-      Q3_congruencia: pct(cong, cong + inc),
-      Q4_objetivosLigadosAoSer: pct(cad.filter((x) => x.cadeia.some((n) => n.startsWith("ser:"))).length, cad.length),
+      Q1_reacaoAposNucleo: pct2(reag, nuc),
+      Q2_viradasSemCausa: pct2(flipsSem, Math.max(1, emo)),
+      Q3_congruencia: pct2(cong, cong + inc),
+      Q4_objetivosLigadosAoSer: pct2(cad.filter((x) => x.cadeia.some((n) => n.startsWith("ser:"))).length, cad.length),
       Q5_obstaculos: obra.afeto.obstaculos,
-      Q6_pensamentosComGatilho: pct(gat, inter),
+      Q6_pensamentosComGatilho: pct2(gat, inter),
       pensamentosRepetidos: [...pens.values()].filter((x) => x > 1).length,
       frasesDeEmocao: emo,
       modos,

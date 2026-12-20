@@ -6,10 +6,10 @@ Gerada por `tools/desenvolvimento/inventario.mjs` e `gerar-relatorios.mjs`.
 
 | Indicador | Auditoria anterior | Agora |
 |---|---:|---:|
-| Módulos JavaScript | — | 114 |
-| Linhas dos módulos | 16.650 | 24.378 |
-| Tamanho de obra.js | 175 KB | 287.5 KB |
-| Módulos no caminho da geração (alcançáveis de obra.js) | — | 66 |
+| Módulos JavaScript | — | 115 |
+| Linhas dos módulos | 16.650 | 24.575 |
+| Tamanho de obra.js | 175 KB | 287.9 KB |
+| Módulos no caminho da geração (alcançáveis de obra.js) | — | 67 |
 
 Módulos fora do caminho da geração (usados pela análise de texto do site, pela API ou sem uso): analiseobra.js, armazenamento.js, avaliacao-humana.js, biblioteca.js, camadas.js, casar.js, catalogo.js, classes.js, combinacoes.js, conjugar.js, continuidade.js, contratos.js, correferencia.js, detectores/index.js, emocoes-multitemporais.js, emocoes.js, entidades.js, estrutura.js, eventos.js, fabula-discurso.js, fora-de-cena.js, frames.js, htn-niveis.js, index.js, inferencia.js, intencoes.js, ipocl.js, leitorseres.js, lexico-grande.js, lexico.js, lotes.js, memoria-contratos.js, memoria-leitor.js, observabilidade.js, personagens.js, planejador.js, preprocessar.js, psicologia.js, re.js, recuperacao-hibrida.js, registro.js, replanejamento.js, schema.js, segmentar.js, sentido.js, sugestoes.js, taxonomia3.js, teoria-mente.js.
 
@@ -17,13 +17,13 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 
 | Módulo | Linhas | KB | Exportações | Importado por | Na geração | Responsabilidade declarada |
 |---|---:|---:|---:|---:|---|---|
-| obra.js | 2022 | 287.5 | 6 | 4 | sim | Motor narrativo — v1.6 · A obra: capítulos longos escritos pelo próprio algoritmo (sem IA na prosa). |
+| obra.js | 2024 | 287.9 | 6 | 4 | sim | Motor narrativo — v1.6 · A obra: capítulos longos escritos pelo próprio algoritmo (sem IA na prosa). |
 | camadas.js | 1519 | 105.4 | 12 | 2 | não | Norma C · reconhecimento das 5 camadas da narrativa. |
 | prosa.js | 951 | 67.1 | 30 | 8 | sim | Motor narrativo — v1.7 · Gramática de frase (prosa composicional). |
 | escritor.js | 818 | 60.9 | 18 | 3 | sim | Escritor determinístico: da ficha à história. |
-| index.js | 814 | 47.2 | 10 | 0 | não | T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional. |
+| index.js | 815 | 47.4 | 10 | 0 | não | T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional. |
+| agentes.js | 685 | 65.7 | 7 | 4 | sim | Fase 4 · agentes (seções 19–26 da especificação v4). |
 | lexico-grande.js | 675 | 35.5 | 27 | 11 | não | Léxico grande: mais de 300 mil verbetes do português com classe gramatical e categoria de sentido. |
-| agentes.js | 663 | 62.9 | 7 | 4 | sim | Fase 4 · agentes (seções 19–26 da especificação v4). |
 | mundo.js | 582 | 52.7 | 14 | 4 | sim | Motor narrativo — v2.1 · O mundo como banco de dados (Parte 25). |
 | nucleo.js | 515 | 64.6 | 16 | 8 | sim | Fase 2 da especificação v4 · núcleo semântico. |
 | eventos.js | 509 | 29.3 | 3 | 1 | não | E1–E9 · Acontecimentos (eventos) da história. |
@@ -53,7 +53,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | discurso.js | 212 | 19 | 11 | 4 | sim | Fase 6 · planejador de discurso e correferência (seções 37 e 40). |
 | frames.js | 206 | 24 | 13 | 1 | não | Motor narrativo — v4.38 · P09-A: frames semânticos (seção 83). |
 | rede.js | 200 | 15.8 | 2 | 3 | sim | Parte 28 · a rede: a camada 1 (operações narrativas) dentro do gerador. |
-| pacotes.js | 196 | 19 | 12 | 4 | sim | Motor narrativo — v4.0 · Pacotes de universo (Fase 8, seção 61). |
+| pacotes.js | 198 | 19.6 | 12 | 4 | sim | Motor narrativo — v4.0 · Pacotes de universo (Fase 8, seção 61). |
 | classes.js | 188 | 13.9 | 3 | 3 | não | Classes de palavras e papel semântico de cada palavra na narração. |
 | segmentar.js | 187 | 6.3 | 3 | 2 | não | T5 · Divide o texto em parágrafos e frases, guardando as posições no texto original. |
 | personagens.js | 185 | 11.8 | 1 | 1 | não | Identificação de personagens. |
@@ -61,6 +61,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | qualidade.js | 179 | 9.2 | 8 | 5 | sim | Qualidade do texto (v1.7): medidas objetivas comparadas a uma faixa de prosa humana. |
 | temas.js | 177 | 12.2 | 4 | 2 | sim | Temas e motivos (seção 71 · P07-G-01). |
 | fora-de-cena.js | 173 | 13.7 | 1 | 1 | não | Motor narrativo — v4.42 · P05-H: simulação fora de cena com agendamento (seção 53). |
+| criterios.js | 170 | 13.9 | 7 | 3 | sim | Critérios de avaliação (seção 144, P18-A-02) — separados das fontes motivacionais. |
 | emocoes.js | 167 | 13.5 | 2 | 2 | não | Leitor de emoções, motivos, gatilhos, oposição, obstáculos e necessidade em QUALQUER texto (Parte 23, faixa 161). |
 | catalogo.js | 166 | 15.5 | 4 | 4 | não | Catálogo do mundo narrativo: o que existe na história, por categoria e subtipo. |
 | psicologia.js | 163 | 12.9 | 10 | 1 | não | Motor narrativo — v4.37 · P05-C: psicologia computacional multicamadas (seções 47 e 48). |

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      4.95.0
+// @version      4.96.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -988,7 +988,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.95.0";
+  var VERSAO = "4.96.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -9062,6 +9062,34 @@ N11.extincao 0.5: sumir desaparecer
     cura: [O2("P4", 2, "Ele não queria admitir o quanto estava machucado.", { superar: "deixou Shoko ver o ferimento inteiro", aceitar: "admitiu, a contragosto" }, "o ferimento piorou escondido", "orgulho")]
   };
 
+  // engine/src/criterios.js
+  var CRITERIOS = Object.freeze({
+    custoBeneficio: { nome: "custo-benefício", definicao: "o ganho esperado pesa mais que o que a opção custa", peso: 1.2, tracos: { ambicao: 0.4, inteligencia: 0.3 } },
+    sucesso: { nome: "probabilidade de sucesso", definicao: "a chance de a opção dar certo", peso: 1, tracos: { prudencia: 0.4, risco: -0.4 } },
+    risco: { nome: "risco", definicao: "o tamanho do dano se der errado (nota alta = pouco risco)", peso: 1, tracos: { prudencia: 0.8, risco: -0.8, impulsividade: -0.4 } },
+    urgencia: { nome: "urgência", definicao: "quanto falta para ser tarde demais", peso: 0.8, tracos: { impulsividade: 0.4, paciencia: -0.4 } },
+    viabilidade: { nome: "viabilidade", definicao: "há recursos e caminho para executar", peso: 1.1, tracos: { inteligencia: 0.3, disciplina: 0.3 } },
+    identidade: { nome: "coerência com a identidade", definicao: "a opção combina com quem o agente acredita ser", peso: 0.9, tracos: { orgulho: 0.6, adaptabilidade: -0.4 } },
+    moral: { nome: "legitimidade moral", definicao: "a opção respeita os valores do agente", peso: 1, tracos: { honestidade: 0.5, empatia: 0.3, lealdade: 0.2 } },
+    reputacao: { nome: "custo social e de reputação", definicao: "o que os outros vão pensar, se virem", peso: 0.7, tracos: { orgulho: 0.6, sociabilidade: 0.4 } },
+    oportunidade: { nome: "oportunidade", definicao: "a janela está aberta agora", peso: 0.7, tracos: { adaptabilidade: 0.4, criatividade: 0.2 } },
+    custoOportunidade: { nome: "custo de oportunidade", definicao: "o que se perde de não fazer a melhor alternativa", peso: 0.8, tracos: { inteligencia: 0.4, ambicao: 0.2 } },
+    reversibilidade: { nome: "reversibilidade", definicao: "dá para voltar atrás se der errado", peso: 0.6, tracos: { prudencia: 0.6, impulsividade: -0.6 } },
+    confianca: { nome: "confiança nos envolvidos", definicao: "quem mais participa é de confiança", peso: 0.8, tracos: { empatia: 0.2, prudencia: 0.3, sociabilidade: 0.2 } }
+  });
+  var PERFIL_CATEGORIA = Object.freeze({
+    violencia: { beneficio: 0.6, custo: 0.5, chance: 0.5, risco: 0.75, reversivel: false, visivel: 0.8, reputacao: -0.2, valores: { justica: 1, piedade: -1, cuidado: -1 }, identidade: ["forte", "vinganca", "poder"] },
+    cuidado: { beneficio: 0.6, custo: 0.3, chance: 0.65, risco: 0.2, reversivel: true, visivel: 0.5, reputacao: 0.4, valores: { cuidado: 1, lealdade: 1, piedade: 1 }, identidade: ["proteger", "familia", "curar", "formar"] },
+    social: { beneficio: 0.45, custo: 0.15, chance: 0.6, risco: 0.15, reversivel: true, visivel: 0.6, reputacao: 0.1, valores: { lealdade: 0.5 }, identidade: ["contato", "aceitacao"] },
+    politica: { beneficio: 0.6, custo: 0.3, chance: 0.45, risco: 0.4, reversivel: true, visivel: 0.4, reputacao: 0, valores: { tradicao: 0.5, obediencia: 0.5, liberdade: -0.5 }, identidade: ["poder", "status", "ordem"] },
+    engano: { beneficio: 0.55, custo: 0.2, chance: 0.5, risco: 0.45, reversivel: false, visivel: 0.3, reputacao: -0.6, valores: { verdade: -1, franqueza: -1, contrato: -0.5 }, identidade: ["poder"] },
+    estudo: { beneficio: 0.45, custo: 0.2, chance: 0.7, risco: 0.05, reversivel: true, visivel: 0.2, reputacao: 0.1, valores: {}, identidade: ["curiosidade"] },
+    treino: { beneficio: 0.5, custo: 0.35, chance: 0.75, risco: 0.15, reversivel: true, visivel: 0.3, reputacao: 0.1, valores: { disciplina: 1 }, identidade: ["forte", "exercicio", "livre"] },
+    descanso: { beneficio: 0.35, custo: 0.05, chance: 0.9, risco: 0.05, reversivel: true, visivel: 0.2, reputacao: 0, valores: {}, identidade: ["tranquilidade"] },
+    trabalho: { beneficio: 0.45, custo: 0.35, chance: 0.75, risco: 0.1, reversivel: true, visivel: 0.3, reputacao: 0.1, valores: { disciplina: 0.5, contrato: 0.5 }, identidade: ["poupanca", "ordem"] },
+    ideal: { beneficio: 0.7, custo: 0.5, chance: 0.35, risco: 0.5, reversivel: false, visivel: 0.8, reputacao: 0.2, valores: { justica: 1, liberdade: 0.5 }, identidade: ["idealismo", "livre"] }
+  });
+
   // engine/src/dialogo.js
   var PAL = (l) => new RegExp(`(?<!\\p{L})(${l})(?!\\p{L})`, "u");
   var TIPOS_PERGUNTA = [
@@ -9154,6 +9182,13 @@ N11.extincao 0.5: sumir desaparecer
     const err = (arquivo, caminho, mensagem) => E2.push({ arquivo, caminho, mensagem });
     if (!p || typeof p !== "object") return [{ arquivo: "-", caminho: "-", mensagem: "o pacote precisa ser um objeto com um campo por arquivo (manifesto, personagens, lugares…)" }];
     for (const a of ["manifesto", "personagens", "lugares", "poderes", "regras", "vocabulario"]) if (p[a] == null && !(p.manifesto?.enredo === "generico" && ["poderes", "vocabulario"].includes(a))) err(a + ".json", "-", `arquivo obrigatório ausente: ${a}.json`);
+    if (p.criterios != null) {
+      if (typeof p.criterios !== "object" || Array.isArray(p.criterios)) err("criterios.json", "-", "deve ser um objeto { id: critério }");
+      else for (const [id, c] of Object.entries(p.criterios)) {
+        if (!c || typeof c.entrada !== "string") err("criterios.json", id, 'falta "entrada" (o campo da opção que o critério lê)');
+        if (c?.peso != null && !(typeof c.peso === "number" && c.peso > 0)) err("criterios.json", id + ".peso", "deve ser um número > 0");
+      }
+    }
     if (p.acoes != null) {
       const { operadores, realizacoes } = acoesDoPacote(p);
       operadores.forEach((o, k) => {

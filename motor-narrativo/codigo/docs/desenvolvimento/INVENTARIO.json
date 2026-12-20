@@ -1,11 +1,11 @@
 {
- "gerado": "2026-12-20T12:54:50.365Z",
+ "gerado": "2026-12-20T18:13:37.605Z",
  "totais": {
-  "modulos": 114,
-  "linhas": 24378,
-  "kb": 2152,
-  "obraKB": 287.5,
-  "naGeracao": 66,
+  "modulos": 115,
+  "linhas": 24575,
+  "kb": 2170,
+  "obraKB": 287.9,
+  "naGeracao": 67,
   "foraDaGeracao": [
    "analiseobra.js",
    "armazenamento.js",
@@ -95,11 +95,12 @@
    "exposto": true
   },
   "agentes.js": {
-   "linhas": 663,
-   "kb": 62.9,
+   "linhas": 685,
+   "kb": 65.7,
    "exportacoes": 7,
    "imports": [
     "motivos.js",
+    "criterios.js",
     "serializacao.js"
    ],
    "importadoPor": [
@@ -523,6 +524,21 @@
    ],
    "responsabilidade": "Motor narrativo — v4.0 · Criatividade combinatória e conteúdo novo (Fase 8, seções 55 e 56).",
    "mencoesTeste": 4,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "criterios.js": {
+   "linhas": 170,
+   "kb": 13.9,
+   "exportacoes": 7,
+   "imports": [],
+   "importadoPor": [
+    "agentes.js",
+    "index.js",
+    "obra.js"
+   ],
+   "responsabilidade": "Critérios de avaliação (seção 144, P18-A-02) — separados das fontes motivacionais.",
+   "mencoesTeste": 0,
    "naGeracao": true,
    "exposto": true
   },
@@ -973,8 +989,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 814,
-   "kb": 47.2,
+   "linhas": 815,
+   "kb": 47.4,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1043,6 +1059,7 @@
     "inferencia.js",
     "memoria.js",
     "agentes.js",
+    "criterios.js",
     "narrativa.js",
     "causal.js",
     "consolidacao.js",
@@ -1473,8 +1490,8 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 2022,
-   "kb": 287.5,
+   "linhas": 2024,
+   "kb": 287.9,
    "exportacoes": 6,
    "imports": [
     "escritor.js",
@@ -1505,6 +1522,7 @@
     "consolidacao.js",
     "enredo.js",
     "discurso.js",
+    "criterios.js",
     "dialogo.js",
     "semantica.js",
     "focalizacao.js",
@@ -1580,8 +1598,8 @@
    "exposto": true
   },
   "pacotes.js": {
-   "linhas": 196,
-   "kb": 19,
+   "linhas": 198,
+   "kb": 19.6,
    "exportacoes": 12,
    "imports": [
     "morfologia.js",

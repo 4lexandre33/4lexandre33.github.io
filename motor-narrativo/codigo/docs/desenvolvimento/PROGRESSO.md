@@ -2,6 +2,31 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 96 · 2026-12-20 · v4.96.0 · P18-A-02 (critérios de avaliação separados das fontes)
+
+- **Antes:** o agente escolhia o objetivo por uma utilidade única, feita de ambição, necessidade estratégica, disciplina e falhas. Não havia como dizer por que uma opção valia a pena, e o que move o agente (fonte) se confundia com como ele julga (critério).
+- **O que foi feito:**
+  - **Novo módulo `engine/src/criterios.js`**, sem estado:
+    - os 12 critérios da seção 144, em dados (nome, definição, peso base, efeito dos traços): custo-benefício, probabilidade de sucesso, risco, urgência, viabilidade, coerência com a identidade, legitimidade moral, custo social e de reputação, oportunidade, custo de oportunidade, reversibilidade e confiança nos envolvidos;
+    - `avaliarOpcao(opção, agente)`: cada critério dá uma nota de 0 a 1 e uma explicação ("se der errado, o dano é grande (80%)", "não confia em Caio", "fere o que preza (verdade)"). A nota final é a média pesada, com o que mais pesou a favor e contra;
+    - `pesosDoAgente`: o peso vem dos traços (o prudente pesa o risco quatro vezes mais que o ousado);
+    - `compararOpcoes`: dá a escolha e o critério que decidiu;
+    - `PERFIL_CATEGORIA` e `opcaoDoObjetivo`: transformam um objetivo do simulador em opção;
+    - `estenderCriterios`: critérios declarativos de universo, que leem um campo da opção.
+  - **Separação das fontes:** nenhum critério lê a fonte. A mesma opção com fonte "medo" ou "dever" recebe as mesmas notas.
+  - **`agentes.js`:** cada escolha de objetivo registra as notas dos 12 critérios, o porquê e se a escolha divergiu do que os critérios preferiam (`divergeDosCriterios`, quando decidiu a necessidade urgente ou o compromisso). Os dilemas ganham o campo `criterios`. Tudo isso sai em `agentes.criteriosDeAvaliacao`: avaliações, divergentes, critério decisivo por contagem e as últimas 12. O estado fica no checkpoint (`AVAL`). A API ganhou `avaliar(id, opção)` e `comparar(id, opções)`.
+  - **`pacotes.js`:** `criterios.json` opcional no universo, validado (cada critério precisa de `entrada`; o peso tem de ser maior que 0).
+- **Texto:** idêntico, porque os critérios só registram (hash do piloto 51b0f328).
+- **Experimento `utilidadePorCriterios`:** a utilidade passa a misturar 40% da nota dos critérios. No A/B com 8 capítulos contra D8dr4, multi caiu −0,072 (t −2,0), diversidade −0,64 e naturalidade −0,14. Reprovado: fica como experimento. Os perfis por categoria ainda são grossos demais para decidir sozinhos; falta a fonte motivacional, da P18-A-01, entrar na decisão.
+- **Desempenho:** a memória por estrutura, de 150 a 300 capítulos, ficou igual (2,48 MB contra 2,48). O tempo de 12 capítulos ficou dentro do ruído (cerca de 2,0 a 2,4 s nos dois lados).
+- **Suíte:** 550 passaram, mais 2 falhas esperadas. **Site:** de novo em duas partes, pelo mesmo pico de memória da v4.95 no passo v2.1. Até "conflitos" passou; dali ao fim também, com retomadas IDÊNTICAS e nenhum erro.
+- **Teste:** `tests/agencia/motivos.test.js › critérios de avaliação separados das fontes`. Verifica:
+  - os 12 critérios, cada um com nota e explicação;
+  - que a fonte não muda nada;
+  - os pesos pelos traços e a comparação com o critério decisivo;
+  - os critérios de universo e a validação do pacote;
+  - o registro na obra e um critério de pacote entrando na avaliação dos agentes.
+
 ## Incremento 95 · 2026-12-20 · v4.95.0 · P08-C-02 (dramatização intenção → fala → reação → mudança)
 
 - **Antes:** o ato de fala que mexia na relação (a pauta da cena: acusar, ameaçar, consolar, agradecer…) era aplicado calado no fecho da cena: a relação mudava e a emoção era sentida, mas o leitor não via nem a fala nem a reação. Era o caso da seção 75: "Yaga se ofendeu com uma frase mal colocada e passou o resto do dia sem falar com ele", contado como resultado.
