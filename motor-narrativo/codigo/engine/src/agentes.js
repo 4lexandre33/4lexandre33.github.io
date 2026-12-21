@@ -21,7 +21,7 @@
  * Sem estado de módulo: tudo vive na instância de criarAgentes. Usa um gerador próprio, derivado da semente, para não
  * mexer nos sorteios da prosa.
  */
-import { PERFIS } from './motivos.js';
+import { perfisDoElenco } from './motivos.js';
 import { CRITERIOS, avaliarOpcao, compararOpcoes, opcaoDoObjetivo } from './criterios.js';
 import { FONTES, criarFontesAgente } from './fontes.js';
 import { criticoPsicologico, psiqueDoAgente } from './psicologia.js';
@@ -65,7 +65,7 @@ const VAL = {
 const lim = (x, a = 0.05, b = 0.95) => Math.max(a, Math.min(b, x));
 
 /** Personalidade inicial de um personagem (determinística). */
-export function personalidadeDe(p, perfil = PERFIS[p.id]) {
+export function personalidadeDe(p, perfil = p?.perfil ?? null) {
   const t = Object.fromEntries(TRACOS.map((k) => [k, 0.5]));
   for (const a of p.tracos || []) for (const [k, d] of Object.entries(ADJ[a] || {})) t[k] += d;
   for (const [d, v] of Object.entries(perfil?.desejos || {})) for (const [k, w] of Object.entries(DES[d] || {})) t[k] += (v - 5) * 0.03 * w;
@@ -171,7 +171,7 @@ const FORA_DE_CENA = {
   conviver: (n) => `${n} vinha de um almoço com gente do colégio, de humor melhor que o de costume.`,
 };
 
-export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, simulados = null, fatorPlanejamento = 1, limiteCacheGOAP = 512, evolucaoRelacional = true, criterios = CRITERIOS, utilidadePorCriterios = false, fontes = FONTES } = {}) { /* P18-A-02 */
+export function criarAgentes({ P, nucleo = null, semente = '', perfis = perfisDoElenco(P), simulados = null, fatorPlanejamento = 1, limiteCacheGOAP = 512, evolucaoRelacional = true, criterios = CRITERIOS, utilidadePorCriterios = false, fontes = FONTES } = {}) { /* P18-A-02 */
   const rnd = rndDe(semente + '|agentes');
   const FABRICAS = { // v4.3 · funções guardadas no estado, recriadas pelo nome na retomada
     agConfirmarInterferencia: (x, cap) => () => { // o protagonista percebeu: agora ele sabe, e a relação muda
@@ -477,10 +477,10 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, 
     return { traco: contra, aceita: r.ok, motivo: r.motivo };
   }
   // v4.99 · P18-B-01 (seção 145): toda intenção voluntária e toda ação com cadeia de motivos até a raiz, verificada
-  const PQ = { verificadas: 0, invalidas: 0, ciclos: 0, profundidade: 0, porRaiz: {}, exemplos: [], erros: [] };
+  const PQ = { verificadas: 0, invalidas: 0, ciclos: 0, profundidade: 0, porRaiz: {}, porNivel: {}, agentesComSer: {}, exemplos: [], erros: [] };
   function porqueDe(id, acao, o, fa) {
-    const cad = construirCadeia({ acao, objetivo: o, fonte: fa, agente: { nome: A[id].nome, papel: A[id].papel, ser: perfis[id]?.ser } }); const v = validarCadeia(cad);
-    PQ.verificadas++; PQ.profundidade += cad.length; const r = cad[cad.length - 1]; PQ.porRaiz[r.tipo] = (PQ.porRaiz[r.tipo] || 0) + 1;
+    const cad = construirCadeia({ acao, objetivo: o, fonte: fa, agente: { nome: A[id].nome, papel: A[id].papel, ser: perfis[id]?.ser, serDaMeta: perfis[id]?.serDaMeta } }); const v = validarCadeia(cad);
+    PQ.verificadas++; PQ.profundidade += cad.length; for (const n of cad) PQ.porNivel[n.nivel] = (PQ.porNivel[n.nivel] || 0) + 1; if (cad.some((n) => n.nivel === 'ser')) PQ.agentesComSer[A[id].nome] = true; const r = cad[cad.length - 1]; PQ.porRaiz[r.tipo] = (PQ.porRaiz[r.tipo] || 0) + 1;
     if (!v.ok) { PQ.invalidas++; if (v.erros.some((e) => e.startsWith('ciclo'))) PQ.ciclos++; if (PQ.erros.length < 10) PQ.erros.push({ quem: A[id].nome, acao, erros: v.erros }); }
     const txt = lerCadeia(cad); if (acao) { PQ.exemplos.push({ quem: A[id].nome, porque: txt }); if (PQ.exemplos.length > 8) PQ.exemplos.shift(); }
     return txt;
@@ -722,7 +722,7 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = PERFIS, 
       aprendizados: aprendizados.slice(-30), aprendizadosPorTipo: soma(AF0.aprendizadosPorTipo, porTipo(aprendizados, 'tipo')), mudancasDeRelacao: AF0.mudancas + historicoRel.length, mudancasSemCausa: REP.semCausa, // v4.87 · P05-F-01
       reputacoes: Object.fromEntries(ids.filter((b) => fama[b] || ids.some((a) => R[a]?.[b]?.reputacao)).map((b) => { const vs = ids.filter((a) => a !== b && R[a]?.[b]?.reputacao).map((a) => [nomeDe(a), R[a][b].reputacao]); const media = vs.length ? +(vs.reduce((x, [, v]) => x + v, 0) / (ids.length - 1)).toFixed(2) : 0; const real = fama[b]?.soma || 0;
         return [nomeDe(b), { real, percebidaMedia: media, divergencia: +(media - real).toFixed(2), atos: fama[b]?.atos || 0, ultimosAtos: [...(fama[b]?.ultimos || [])], porQuem: Object.fromEntries(vs.sort((x, y) => Math.abs(y[1]) - Math.abs(x[1])).slice(0, 6)) }]; })),
-      cadeiasDeMotivos: { verificadas: PQ.verificadas, semCadeia: PQ.invalidas, ciclos: PQ.ciclos, profundidadeMedia: PQ.verificadas ? +(PQ.profundidade / PQ.verificadas).toFixed(2) : 0, porRaiz: { ...PQ.porRaiz }, exemplos: PQ.exemplos.slice(-5), erros: PQ.erros.slice() }, /* P18-B-01 */
+      cadeiasDeMotivos: { verificadas: PQ.verificadas, semCadeia: PQ.invalidas, ciclos: PQ.ciclos, profundidadeMedia: PQ.verificadas ? +(PQ.profundidade / PQ.verificadas).toFixed(2) : 0, porRaiz: { ...PQ.porRaiz }, porNivel: { ...PQ.porNivel }, agentesComSer: Object.keys(PQ.agentesComSer).sort(), perfisGerados: ids.filter((i) => perfis[i]?.gerado).map(nomeDe), exemplos: PQ.exemplos.slice(-5), erros: PQ.erros.slice() }, /* P18-B-01 */
       fontesMotivacionais: { catalogo: Object.keys(fontes), atribuicoes: MOT.atribuicoes, semMotivoMaior: MOT.semMotivoMaior, satisfeitas: MOT.satisfeitas, porFonte: { ...MOT.porFonte }, ativacoes: ids.reduce((s0, i) => s0 + (A[i].motivacao?.n || 0), 0), contraTraco: { aceitas: CT.aceitas, foraDoPersonagem: CT.fora, explicadasPor: { ...CT.porFonte }, ultimas: CT.ultimas.slice(-10) }, /* P18-A-03 */ ativasPorAgente: Object.fromEntries(ids.filter((i) => A[i].motivacao && Object.keys(A[i].motivacao.at).length).map((i) => [nomeDe(i), motiv(i).ativas(3)])) }, /* P18-A-01 */
       criteriosDeAvaliacao: { avaliacoes: AVAL.n, divergentes: AVAL.divergentes, criterioDecisivo: { ...AVAL.decisivo }, ultimas: AVAL.ultimas.slice(-12), criterios: Object.keys(criterios) }, /* P18-A-02 */
       boatos: REP.boatos, atosPublicos: REP.atos, evolucao: { ...EVO, limiteGradual: LIMITE_GRADUAL, ultimosTransformadores: transformadosLog.slice(-10) }, /* v4.89 · P05-F-03 */

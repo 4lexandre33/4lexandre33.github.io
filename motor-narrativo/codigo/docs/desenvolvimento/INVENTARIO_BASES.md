@@ -12,10 +12,10 @@ Gerado por `tools/desenvolvimento/inventario-bases.mjs` em 2026-12-21. Total: 24
 | `lexico/relacoes.txt` | 2.1 MB | 70314 | OpenWordNet-PT + antônimos do WordNet de Princeton | CC BY-SA 4.0 / WordNet License | sinônimos, antônimos, hiperônimos, partes, causa (recuperação e desambiguação) | engine/src/lexico-grande.js, engine/src/recuperacao-hibrida.js |
 | `engine/src/dados/calibracao.js` | 2 KB | 7 | gerado por tools/calibrar.mjs (estragos sintéticos) | próprio | pesos calibrados do avaliador | engine/src/index.js, engine/src/obra.js |
 | `engine/src/dados/colocacoes.js` | 33 KB | 5 | gerado de lexico/combinacoes.txt por tools/construir-colocacoes.mjs | derivado (só contagens) | colocações verbo→objeto com logDice; sentido típico de objetos | engine/src/estaticos.js, engine/src/obra.js, engine/src/semantica.js |
-| `engine/src/dados/pacotes.js` | 28 KB | 2 | gerado de universos/<id>/*.json por tools/construir-pacotes.mjs | próprio (frases originais) | universos (elenco, lugares, poderes, regras, ações) | engine/src/index.js, engine/src/multiverso.js, engine/src/obra.js, engine/src/seres.js, engine/src/universos.js |
+| `engine/src/dados/pacotes.js` | 31 KB | 2 | gerado de universos/<id>/*.json por tools/construir-pacotes.mjs | próprio (frases originais) | universos (elenco, lugares, poderes, regras, ações) | engine/src/index.js, engine/src/multiverso.js, engine/src/obra.js, engine/src/perfis-piloto.js, engine/src/seres.js, engine/src/universos.js |
 | `engine/src/dados/validacao-humana.js` | 0 KB | 2 | gerado por tools/avaliacao-humana/analisar.mjs (respostas de avaliadores humanos; hoje nenhuma) | próprio | estado da validação humana do avaliador | engine/src/index.js, engine/src/pontuacao.js |
 | `universos/ilhas-de-sal/` | 19 KB | — | escrito para o motor | próprio | pacote de universo (11 arquivos: acoes, cronologia, entidades, eventos-canonicos, faccoes, lugares, manifesto, personagens, poderes, regras, vocabulario) | engine/src/dados/pacotes.js |
-| `universos/jujutsu/` | 20 KB | — | escrito para o motor | próprio | pacote de universo (11 arquivos: acoes, cronologia, entidades, eventos-canonicos, faccoes, lugares, manifesto, personagens, poderes, regras, vocabulario) | engine/src/dados/pacotes.js |
+| `universos/jujutsu/` | 23 KB | — | escrito para o motor | próprio | pacote de universo (12 arquivos: acoes, cronologia, entidades, eventos-canonicos, faccoes, lugares, manifesto, perfis, personagens, poderes, regras, vocabulario) | engine/src/dados/pacotes.js |
 
 ## Cobertura declarada nos cabeçalhos
 
@@ -25,7 +25,7 @@ Gerado por `tools/desenvolvimento/inventario-bases.mjs` em 2026-12-21. Total: 24
 - `lexico/ngramas.txt`: ngramas-motor-narrativo 1 · frases 274859 · palavras 4449362
 - `lexico/relacoes.txt`: relacoes-motor-narrativo 1 · palavras 35206
 - `universos/ilhas-de-sal/`: arquivos 11
-- `universos/jujutsu/`: arquivos 11
+- `universos/jujutsu/`: arquivos 12
 
 ## Pendências
 

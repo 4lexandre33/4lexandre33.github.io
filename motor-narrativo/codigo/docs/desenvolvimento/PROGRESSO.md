@@ -2,6 +2,37 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 100 · 2026-12-21 · v5.0.0 · P18-B-02 (níveis SER a AÇÃO para todos os agentes de qualquer universo)
+
+- **Antes:** os perfis motivacionais (desejos, padrões, SER, ferida, crença falsa, arco) eram uma constante `PERFIS` dentro de `motivos.js`, escrita para o elenco do piloto. Qualquer universo com os mesmos ids herdava os perfis do Jujutsu: Bento, mestre de quilha, tinha o SER "formar feiticeiros que sobrevivam". Nas Ilhas de Sal, nenhuma cadeia de porquês passava pelo SER.
+- **O que foi feito:**
+  - **Perfis viram dados do universo.** Os do piloto saíram de `motivos.js` para `universos/jujutsu/perfis.json`. O pacote aceita `perfis.json` opcional, validado: cada perfil precisa de `desejos` e de ao menos um `ser`, e o arco é positivo, negativo ou plano. `PERFIS` continua exportado para compatibilidade, lido do pacote, em `perfis-piloto.js`. `motivos.js` não tem mais perfil fixo nem termo do piloto.
+  - **`gerarPerfil(ficha)`:** quando o universo não declara perfis, o perfil é gerado da ficha, sem sorteio.
+    - os adjetivos dos traços dão desejos e padrões (severo dá ordem e disciplina; pragmático dá poupança e contrato);
+    - as metas dão desejos e o SER: a meta é o PROJETO e o SER é a identidade por trás dela ("formar navegantes" → "deixar quem ensinou pronto para viver sem ele"), com `serDaMeta` ligando um ao outro;
+    - o papel dá ferida, crença falsa, necessidade e arco, em texto próprio e sem gênero, escolhidos pelo nome.
+  - **`perfisDoElenco(P, pacote)`:** usa `perfis.json` (quem não está nele fica sem perfil, como figurante), ou o campo `perfil` da ficha, ou o perfil gerado. `criarMotivos`, `criarAgentes` e a obra recebem esses perfis. Sem pacote, `criarAgentes` gera perfis em vez de cair nos do piloto.
+  - **`porques.js`:** o SER da cadeia vem primeiro da ligação meta → SER do perfil, depois da categoria.
+  - **`agentes.cadeiasDeMotivos`:** ganhou contagem por nível, agentes com SER na cadeia e perfis gerados.
+- **Nas obras:** Ilhas de Sal r1 teve 110 cadeias, 0 sem cadeia, níveis ação, sequência, projeto (80), SER (80) e raiz, e 6 de 7 agentes com SER na cadeia; antes, nenhum. O Jujutsu continua com os perfis declarados, nenhum gerado.
+- **Texto:** o Jujutsu ficou idêntico (hash por universo 1805e7c1). As Ilhas de Sal mudaram (81008366 → f1082cc3), porque os perfis gerados entram em temas, dilemas e escolhas.
+- **A/B** (só a metade das Ilhas muda):
+  - 24 capítulos: multi −0,028 ± 0,028 (t −1,0), diálogos −0,16 ± 0,10 (t −1,6), sem nenhuma queda significativa;
+  - 8 capítulos: multi +0,005 (t +0,2), tudo dentro do ruído;
+  - **aprovado como neutro**, pelo ganho de coerência: as Ilhas deixam de usar os perfis de outro universo;
+  - o diálogo nas Ilhas com 24 capítulos fica de olho.
+- **Desempenho:** a memória por estrutura foi igual (2,478 MB); o tempo ficou dentro do ruído.
+- **Versão maior (5.0.0):** `motivos.js` não exporta mais `PERFIS`, que agora vem de `index.js`/`perfis-piloto.js`, e `criarMotivos` recebe os perfis.
+- **Teste:** `tests/agencia/porques.test.js › níveis SER a AÇÃO para todos os agentes de qualquer universo`. Verifica:
+  - o código de `motivos.js` sem `PERFIS` nem termos do piloto;
+  - os perfis do Jujutsu vindos do pacote;
+  - os perfis gerados das Ilhas, determinísticos, com SER, desejos, padrões e arco;
+  - `perfis.json` declarado (quem não está nele fica sem perfil) e a validação;
+  - a obra das Ilhas com todos os níveis da cadeia e o SER de 3 ou mais agentes, sem termo do piloto;
+  - o piloto sem perfis gerados.
+- **Suíte:** na primeira rodada, 552 passaram, 2 falharam e houve as 2 falhas esperadas. Os dois testes antigos de `motor.test.js` dependiam do perfil do piloto como padrão (`personalidadeDe(P.A)` e `criarMotivos(P, …)` sem perfis). Agora passam `M.PERFIS` explicitamente, como pede a mudança de API, e passaram reexecutados.
+- **Site:** em duas partes, pelo mesmo pico de memória no passo v2.1; as duas passaram, com as retomadas de checkpoint IDÊNTICAS e nenhum erro.
+
 ## Incremento 99 · 2026-12-21 · v4.99.0 · P18-B-01 (toda intenção voluntária com cadeia de motivos até a raiz)
 
 - **Antes:** só os objetivos do enredo do protagonista tinham cadeia até o SER (`motivos.cadeia`). As ações e intenções dos agentes tinham fonte e gatilho (v4.97), mas nenhuma cadeia: nada garantia que todo porquê chegasse a uma raiz.

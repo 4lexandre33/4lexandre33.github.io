@@ -981,7 +981,7 @@ describe('v1.9 — coração: afeto, motivos, obstáculos, gatilhos, leitor de e
     expect(A.dominante('G', 0.5)).toBeNull(); expect(Math.abs(A.valencia('G') - h0)).toBeLessThan(Math.abs(h1 - h0));
   });
   it('motivos: cadeia do concreto ao SER, dilema e crença falsa', () => {
-    const MOT = M.criarMotivos(P, () => 0.3, esc);
+    const MOT = M.criarMotivos(P, () => 0.3, esc, undefined, M.PERFIS); // v5.0: os perfis do piloto vêm do universo
     const pai = { chave: 'mandante', dono: 'G', escala: 'medio', descricao: 'descobrir quem pagou o assassino' };
     const g = { dono: 'G', escala: 'curto', descricao: 'achar a próxima pista', pai };
     const c = MOT.cadeia(g); expect(c.map((n) => n.nivel)).toEqual(['cena', 'arco', 'ser']); expect(c[2].descricao).toBe('ser livre');
@@ -1385,7 +1385,8 @@ describe('v3.2 · agentes (Fase 4)', async () => {
   const elenco = () => { const P = {}; for (const p of Object.values(UNIVERSOS)[0].elenco) P[p.id] = { ...p, vivo: true, energia: 100 }; return P; };
   it('personalidade vem do elenco e do perfil e pesa no custo das ações', () => {
     const P = elenco();
-    expect(M.personalidadeDe(P.A).honestidade).toBeLessThan(0.3); expect(M.personalidadeDe(P.A2).empatia).toBeLessThan(0.3); expect(M.personalidadeDe(P.G).curiosidade).toBeGreaterThan(0.8);
+    // v5.0: sem perfil, a personalidade vem só dos traços da ficha; o perfil do piloto agora é dado do universo (M.PERFIS)
+    expect(M.personalidadeDe(P.A, M.PERFIS.A).honestidade).toBeLessThan(0.3); expect(M.personalidadeDe(P.A2, M.PERFIS.A2).empatia).toBeLessThan(0.3); expect(M.personalidadeDe(P.G, M.PERFIS.G).curiosidade).toBeGreaterThan(0.8);
     const AG = M.criarAgentes({ P, semente: 'x' });
     AG.A.B.tracos.honestidade = 0.9; AG.A.A.tracos.honestidade = 0.1;
     const sub = M.ACOES_AGENTE.subornar; expect(AG.custoPara('B')('subornar', sub)).toBeGreaterThan(AG.custoPara('A')('subornar', sub));

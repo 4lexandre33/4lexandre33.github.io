@@ -2,7 +2,7 @@
 import { describe, it, expect } from 'vitest';
 import * as M from '../../engine/src/index.js';
 import { criarNarrativa } from '../../engine/src/narrativa.js';
-import { PERFIS } from '../../engine/src/motivos.js';
+import { PERFIS } from '../../engine/src/perfis-piloto.js';
 
 describe('temas e motivos', () => {
   it('tema principal e motivos influenciam escolhas sem menção forçada', () => {

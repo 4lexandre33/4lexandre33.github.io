@@ -176,7 +176,7 @@
   },
   {
    "arquivo": "engine/src/dados/pacotes.js",
-   "bytes": 28495,
+   "bytes": 31319,
    "linhas": 2,
    "origem": "gerado de universos/<id>/*.json por tools/construir-pacotes.mjs",
    "licenca": "próprio (frases originais)",
@@ -187,6 +187,7 @@
     "engine/src/index.js",
     "engine/src/multiverso.js",
     "engine/src/obra.js",
+    "engine/src/perfis-piloto.js",
     "engine/src/seres.js",
     "engine/src/universos.js",
     "tools/construir-pacotes.mjs"
@@ -226,14 +227,14 @@
   },
   {
    "arquivo": "universos/jujutsu/",
-   "bytes": 20371,
+   "bytes": 23215,
    "linhas": null,
    "origem": "escrito para o motor",
    "licenca": "próprio",
    "fontesNoArquivo": null,
-   "funcao": "pacote de universo (11 arquivos: acoes, cronologia, entidades, eventos-canonicos, faccoes, lugares, manifesto, personagens, poderes, regras, vocabulario)",
+   "funcao": "pacote de universo (12 arquivos: acoes, cronologia, entidades, eventos-canonicos, faccoes, lugares, manifesto, perfis, personagens, poderes, regras, vocabulario)",
    "cobertura": {
-    "arquivos": 11
+    "arquivos": 12
    },
    "usadaPor": [
     "engine/src/dados/pacotes.js"
@@ -241,6 +242,6 @@
    "usadaNoMotor": true
   }
  ],
- "totalBytes": 24783892,
+ "totalBytes": 24789560,
  "problemas": []
 }

@@ -1,10 +1,10 @@
 {
- "gerado": "2026-12-21T11:05:27.954Z",
+ "gerado": "2026-12-21T12:22:23.523Z",
  "totais": {
-  "modulos": 117,
-  "linhas": 24860,
-  "kb": 2201,
-  "obraKB": 288,
+  "modulos": 118,
+  "linhas": 24934,
+  "kb": 2211,
+  "obraKB": 288.2,
   "naGeracao": 70,
   "foraDaGeracao": [
    "analiseobra.js",
@@ -41,6 +41,7 @@
    "memoria-contratos.js",
    "memoria-leitor.js",
    "observabilidade.js",
+   "perfis-piloto.js",
    "personagens.js",
    "planejador.js",
    "preprocessar.js",
@@ -95,7 +96,7 @@
   },
   "agentes.js": {
    "linhas": 736,
-   "kb": 72,
+   "kb": 72.4,
    "exportacoes": 7,
    "imports": [
     "motivos.js",
@@ -619,11 +620,12 @@
   },
   "dados/pacotes.js": {
    "linhas": 3,
-   "kb": 27.5,
+   "kb": 30.2,
    "exportacoes": 1,
    "imports": [],
    "importadoPor": [
     "index.js",
+    "perfis-piloto.js",
     "universos.js"
    ],
    "responsabilidade": "",
@@ -1010,8 +1012,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 817,
-   "kb": 47.6,
+   "linhas": 819,
+   "kb": 47.8,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1057,6 +1059,7 @@
     "emocoes.js",
     "afeto.js",
     "motivos.js",
+    "perfis-piloto.js",
     "obstaculos.js",
     "analiseobra.js",
     "catalogos/index.js",
@@ -1398,9 +1401,9 @@
    "exposto": true
   },
   "motivos.js": {
-   "linhas": 139,
-   "kb": 12.4,
-   "exportacoes": 4,
+   "linhas": 202,
+   "kb": 18.2,
+   "exportacoes": 5,
    "imports": [
     "serializacao.js"
    ],
@@ -1409,6 +1412,7 @@
     "estaticos.js",
     "fontes.js",
     "index.js",
+    "obra.js",
     "obra.js",
     "saga.js"
    ],
@@ -1514,8 +1518,8 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 2025,
-   "kb": 288,
+   "linhas": 2027,
+   "kb": 288.2,
    "exportacoes": 6,
    "imports": [
     "escritor.js",
@@ -1547,6 +1551,7 @@
     "enredo.js",
     "discurso.js",
     "criterios.js",
+    "motivos.js",
     "fontes.js",
     "dialogo.js",
     "semantica.js",
@@ -1623,8 +1628,8 @@
    "exposto": true
   },
   "pacotes.js": {
-   "linhas": 201,
-   "kb": 20,
+   "linhas": 203,
+   "kb": 20.7,
    "exportacoes": 12,
    "imports": [
     "fontes.js",
@@ -1657,6 +1662,21 @@
    "responsabilidade": "Paralelismos e contrastes entre arcos (seção 71 · P07-G-02).",
    "mencoesTeste": 0,
    "naGeracao": true,
+   "exposto": true
+  },
+  "perfis-piloto.js": {
+   "linhas": 5,
+   "kb": 0.2,
+   "exportacoes": 1,
+   "imports": [
+    "dados/pacotes.js"
+   ],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Compatibilidade: os perfis do elenco do piloto, lidos dos dados do universo (universos/jujutsu/perfis.json).",
+   "mencoesTeste": 1,
+   "naGeracao": false,
    "exposto": true
   },
   "perguntas-narrativas.js": {
@@ -1744,7 +1764,7 @@
   },
   "porques.js": {
    "linhas": 78,
-   "kb": 5,
+   "kb": 5.2,
    "exportacoes": 7,
    "imports": [
     "causal.js"

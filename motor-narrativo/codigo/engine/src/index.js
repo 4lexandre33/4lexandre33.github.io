@@ -721,7 +721,9 @@ export { analisarObra, analisarCapitulo, medidasDeSentido } from './analiseobra.
 export { analisarIntencoes } from './intencoes.js';
 export { analisarEmocoes, FAMILIAS as FAMILIAS_EMOCAO } from './emocoes.js';
 export { criarAfeto, EMOCOES, TEMPERAMENTO, TIPOS_PENSAMENTO } from './afeto.js';
-export { criarMotivos, DESEJOS, PERFIS, CAMADAS } from './motivos.js';
+export { criarMotivos, DESEJOS, CAMADAS, gerarPerfil, perfisDoElenco } from './motivos.js';
+/** Perfis do elenco do piloto (agora dados do universo jujutsu: universos/jujutsu/perfis.json). */
+export { PERFIS } from './perfis-piloto.js';
 export { criarObstaculos, OBSTACULOS, GATILHOS, GRAUS, CLASSES as CLASSES_OBSTACULO } from './obstaculos.js';
 export { medidasAfetivas } from './analiseobra.js';
 export { CATALOGOS, PLANOS, resumoDosCatalogos, contarPlanos, PAPEIS, VINCULOS, OPERACOES } from './catalogos/index.js';

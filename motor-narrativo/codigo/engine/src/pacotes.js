@@ -19,7 +19,7 @@ import { feminino } from './morfologia.js';
 export const VERSAO_FORMATO_PACOTE = 1;
 import { acoesDoPacote, validarOperador, OPERADORES } from './acoes.js';
 import { CONDICOES } from './nucleo.js';
-export const ARQUIVOS_PACOTE = ['manifesto', 'personagens', 'lugares', 'poderes', 'faccoes', 'cronologia', 'regras', 'eventos-canonicos', 'entidades', 'vocabulario', 'acoes', 'criterios', 'fontes'];
+export const ARQUIVOS_PACOTE = ['manifesto', 'personagens', 'lugares', 'poderes', 'faccoes', 'cronologia', 'regras', 'eventos-canonicos', 'entidades', 'vocabulario', 'acoes', 'criterios', 'fontes', 'perfis'];
 /** Papéis que o esqueleto de enredo do piloto usa (id → papel e gênero). */
 export const PAPEIS_PILOTO = { G: ['protagonista', 'm'], M: ['mentor', 'm'], B: ['aliado', 'f'], B2: ['aliado', 'm'], A: ['antagonista', 'm'], A2: ['antagonista', 'm'], X: ['figurante', 'm'] };
 export const AMBIENTES = ['casa', 'jardim', 'ruina', 'mato', 'escola', 'rua', 'campo'];
@@ -39,6 +39,8 @@ export function validarPacote(p) {
   if (!p || typeof p !== 'object') return [{ arquivo: '-', caminho: '-', mensagem: 'o pacote precisa ser um objeto com um campo por arquivo (manifesto, personagens, lugares…)' }];
   for (const a of ['manifesto', 'personagens', 'lugares', 'poderes', 'regras', 'vocabulario']) if (p[a] == null && !(p.manifesto?.enredo === 'generico' && ['poderes', 'vocabulario'].includes(a))) err(a + '.json', '-', `arquivo obrigatório ausente: ${a}.json`);
   // v4.9 · P03-B-02: operadores do universo (opcional) passam pelo mesmo validador da linguagem de ações
+  /* P18-B-02: perfis motivacionais do elenco (perfis.json): { id: { desejos, padroes, gostos, ser, ferida, mentira, necessidade, arco } } */
+  if (p.perfis != null) { if (typeof p.perfis !== 'object' || Array.isArray(p.perfis)) err('perfis.json', '-', 'deve ser um objeto { id: perfil }'); else for (const [id, f] of Object.entries(p.perfis)) { if (!f || typeof f.desejos !== 'object' || Array.isArray(f.desejos)) err('perfis.json', id, 'falta "desejos" (objeto desejo → 0–10)'); if (!f?.ser || typeof f.ser !== 'object' || !Object.keys(f.ser).length) err('perfis.json', id, 'falta "ser" (ao menos uma identidade)'); if (f?.arco != null && !['positivo', 'negativo', 'plano'].includes(f.arco)) err('perfis.json', id + '.arco', 'deve ser positivo, negativo ou plano'); } }
   /* P18-A-01: fontes motivacionais próprias do universo (fontes.json) */
   if (p.fontes != null) { if (typeof p.fontes !== 'object' || Array.isArray(p.fontes)) err('fontes.json', '-', 'deve ser um objeto { id: fonte }'); else for (const [id, f] of Object.entries(p.fontes)) for (const m of validarFonte(f)) err('fontes.json', id, m); }
   /* P18-A-02: critérios de avaliação próprios do universo (criterios.json): cada um lê um campo da opção */

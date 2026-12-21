@@ -35,7 +35,7 @@ const fala = (s) => String(s || '').replace(/_/g, ' ').replace(/ G$/, ' o protag
 
 /**
  * Monta a cadeia de uma ação. `acao`: nome da ação; `objetivo`: { id, descricao, categoria, origem };
- * `fonte`: { fonte, nome, gatilho } (fontes.js); `agente`: { nome, papel, ser: { chave: descrição } }.
+ * `fonte`: { fonte, nome, gatilho } (fontes.js); `agente`: { nome, papel, ser: { chave: descrição }, serDaMeta?: { meta: chave } }.
  */
 export function construirCadeia({ acao, objetivo, fonte, agente = {} }) {
   const nos = [];
@@ -43,7 +43,7 @@ export function construirCadeia({ acao, objetivo, fonte, agente = {} }) {
   if (objetivo) nos.push({ nivel: objetivo.origem === 'meta' ? 'projeto' : 'sequencia', chave: 'obj:' + (objetivo.id || objetivo.descricao), descricao: objetivo.descricao });
   // SER: a identidade que um projeto serve, se o perfil a declara (a necessidade do momento não passa pelo SER)
   if (objetivo?.origem === 'meta' && agente.ser) {
-    const ks = SER_DA_CATEGORIA[objetivo.categoria] || []; const k = ks.find((x) => agente.ser[x]) || null;
+    const ks = SER_DA_CATEGORIA[objetivo.categoria] || []; const k = (agente.serDaMeta?.[objetivo.descricao] && agente.ser[agente.serDaMeta[objetivo.descricao]] ? agente.serDaMeta[objetivo.descricao] : null) || ks.find((x) => agente.ser[x]) || null;
     if (k && agente.ser[k] !== objetivo.descricao) nos.push({ nivel: 'ser', chave: 'ser:' + k, descricao: agente.ser[k] }); /* quando o projeto é a própria identidade, não repete */
   }
   const f = fonte?.fonte || 'impulso'; const tipo = RAIZ_DA_FONTE[f] || 'identidade';

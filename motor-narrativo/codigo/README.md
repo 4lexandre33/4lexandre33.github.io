@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.0 · Perfis motivacionais do universo ou gerados da ficha; SER a AÇÃO em qualquer universo (especificação mestra v6, incremento 100)
+
+- Os perfis motivacionais (desejos, padrões, SER, ferida, crença falsa, arco) saíram do código: os do piloto estão em `universos/jujutsu/perfis.json`. Um universo que não os traz ganha perfis gerados das fichas (traços, metas, papel). Assim, toda cadeia de porquês vai de AÇÃO a PROJETO, SER e raiz em qualquer universo. As Ilhas de Sal deixam de herdar os perfis do Jujutsu. Mudança incompatível: `PERFIS` agora é exportado por `index.js`, e não mais por `motivos.js`.
+
 ## v4.99 · Cadeias de porquês até a raiz (especificação mestra v6, incremento 99)
 
 - Cada ação e cada intenção dos agentes ganha a cadeia de motivos até uma raiz (valor, identidade, necessidade básica, instinto ou pressão externa), verificada sem ciclos. Exemplo: "descansar ← recuperar as forças ← necessidade básica: o corpo pede descanso". A invariante (zero sem cadeia) é conferida a cada ação e sai em `agentes.cadeiasDeMotivos`. O texto não muda.
