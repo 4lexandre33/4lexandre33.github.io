@@ -1,10 +1,10 @@
 {
- "gerado": "2026-12-21T12:22:23.523Z",
+ "gerado": "2026-12-21T14:38:29.798Z",
  "totais": {
   "modulos": 118,
-  "linhas": 24934,
-  "kb": 2211,
-  "obraKB": 288.2,
+  "linhas": 25001,
+  "kb": 2218,
+  "obraKB": 289.2,
   "naGeracao": 70,
   "foraDaGeracao": [
    "analiseobra.js",
@@ -95,8 +95,8 @@
    "exposto": true
   },
   "agentes.js": {
-   "linhas": 736,
-   "kb": 72.4,
+   "linhas": 740,
+   "kb": 73.2,
    "exportacoes": 7,
    "imports": [
     "motivos.js",
@@ -344,8 +344,8 @@
    "exposto": true
   },
   "causal.js": {
-   "linhas": 229,
-   "kb": 25.1,
+   "linhas": 232,
+   "kb": 25.4,
    "exportacoes": 5,
    "imports": [
     "serializacao.js"
@@ -1362,8 +1362,8 @@
    "exposto": true
   },
   "metas.js": {
-   "linhas": 91,
-   "kb": 7.2,
+   "linhas": 99,
+   "kb": 8.9,
    "exportacoes": 5,
    "imports": [
     "serializacao.js"
@@ -1518,8 +1518,8 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 2027,
-   "kb": 288.2,
+   "linhas": 2029,
+   "kb": 289.2,
    "exportacoes": 6,
    "imports": [
     "escritor.js",
@@ -1553,6 +1553,7 @@
     "criterios.js",
     "motivos.js",
     "fontes.js",
+    "porques.js",
     "dialogo.js",
     "semantica.js",
     "focalizacao.js",
@@ -1763,15 +1764,17 @@
    "exposto": true
   },
   "porques.js": {
-   "linhas": 78,
-   "kb": 5.2,
-   "exportacoes": 7,
+   "linhas": 128,
+   "kb": 8.8,
+   "exportacoes": 9,
    "imports": [
-    "causal.js"
+    "causal.js",
+    "serializacao.js"
    ],
    "importadoPor": [
     "agentes.js",
-    "index.js"
+    "index.js",
+    "obra.js"
    ],
    "responsabilidade": "Cadeias de porquês (seção 145, P18-B-01): toda intenção voluntária tem um motivo, e todo motivo tem motivo, até uma raiz.",
    "mencoesTeste": 0,
@@ -2138,6 +2141,7 @@
     "obstaculos.js",
     "paralelos.js",
     "perguntas-narrativas.js",
+    "porques.js",
     "preparacoes-memoria.js",
     "prosa.js",
     "rede.js",

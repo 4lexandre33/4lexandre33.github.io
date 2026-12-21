@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.0.0
+- **Versão do motor:** 5.1.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-21T12:22:48.129Z
+- **Grafo gerado em:** 2026-12-21T14:38:55.140Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 266 de 417
-- **Requisitos:** 206, satisfeitos 140 (68%)
-- **Por estado:** concluida 266 · pendente 150 · implementada 1
+- **Concluídas:** 268 de 417
+- **Requisitos:** 206, satisfeitos 141 (68,4%)
+- **Por estado:** concluida 268 · pendente 148 · implementada 1
 
 ## Como usar (Claude Code)
 
@@ -44,12 +44,12 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [ ] | [P15](#fase-p15) | ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO | 18 | 9 |
 | [ ] | [P16](#fase-p16) | TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA | 19 | 5 |
 | [ ] | [P17](#fase-p17) | AUDITORIA FINAL E CONCLUSÃO INTEGRAL | 8 | 0 |
-| [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 6 |
+| [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 8 |
 
 ## Próximas tarefas prontas
 
 - [ ] `P12-A-01` (P0) situação = agentes + objetivos + recursos + restrições + conflito
-- [ ] `P18-B-03` (P0) consultas por quê e para quê ligadas ao grafo causal
+- [ ] `P18-C-01` (P0) durabilidade e mutabilidade dos objetivos
 - [ ] `P18-I-01` (P0) registro de atributos em famílias, declarado em dados
 - [ ] `P08-D-01` (P1) primeira pessoa e terceira limitada restringem o que é dito
 - [ ] `P08-E-01` (P1) controle do que o leitor sabe decide revelações
@@ -12783,7 +12783,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P18
 
-**AGÊNCIA MOTIVACIONAL UNIFICADA** — 6 de 51 tarefas concluídas.
+**AGÊNCIA MOTIVACIONAL UNIFICADA** — 8 de 51 tarefas concluídas.
 
 ### [x] P18-A · Fontes motivacionais e critérios de avaliação
 
@@ -12910,9 +12910,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - [x] teste: `tests/agencia/motivos.test.js › impulso, hábito e compulsão como fontes explícitas` (2026-12-20)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-### [ ] P18-B · Cadeias de porquês (grafo motivacional em camadas)
+### [x] P18-B · Cadeias de porquês (grafo motivacional em camadas)
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P18-B`
 - **Tipo:** macrotarefa
 - **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
@@ -12923,23 +12923,26 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 9
 - **Seções da especificação mestra:** 145
 - **Descrição:** Cadeias de porquês (grafo motivacional em camadas) — requisitos: CADEIAS DE PORQUÊS (GRAFO MOTIVACIONAL EM CAMADAS)
-- **Dependências:** `P18-A` (concluída), `P18-B-01` (concluída), `P18-B-02` (concluída), `P18-B-03` (pendente)
+- **Dependências:** `P18-A` (concluída), `P18-B-01` (concluída), `P18-B-02` (concluída), `P18-B-03` (concluída)
 - **Subtarefas:** `P18-B-01`, `P18-B-02`, `P18-B-03`
 - **Requisitos:** `REQ-SEC-145`
 - **Arquivos afetados:** `engine/src/motivos.js`, `engine/src/causal.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] todas as subtarefas concluídas com evidência
-  - [ ] requisitos da tarefa satisfeitos
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
 - **Testes obrigatórios:**
-  - [ ] `tests/agencia/porques.test.js › toda intenção voluntária com cadeia de motivos até a raiz`
-  - [ ] `tests/agencia/porques.test.js › níveis SER a AÇÃO para todos os agentes de qualquer universo`
-  - [ ] `tests/agencia/porques.test.js › consultas por quê e para quê ligadas ao grafo causal`
+  - [x] `tests/agencia/porques.test.js › toda intenção voluntária com cadeia de motivos até a raiz`
+  - [x] `tests/agencia/porques.test.js › níveis SER a AÇÃO para todos os agentes de qualquer universo`
+  - [x] `tests/agencia/porques.test.js › consultas por quê e para quê ligadas ao grafo causal`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/agencia/porques.test.js › toda intenção voluntária com cadeia de motivos até a raiz` (2026-12-21)
+  - [x] teste: `tests/agencia/porques.test.js › níveis SER a AÇÃO para todos os agentes de qualquer universo` (2026-12-21)
+  - [x] teste: `tests/agencia/porques.test.js › consultas por quê e para quê ligadas ao grafo causal` (2026-12-21)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [x] P18-B-01 · toda intenção voluntária com cadeia de motivos até a raiz
@@ -13002,9 +13005,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - [x] teste: `tests/agencia/porques.test.js › níveis SER a AÇÃO para todos os agentes de qualquer universo` (2026-12-21)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P18-B-03 · consultas por quê e para quê ligadas ao grafo causal
+#### [x] P18-B-03 · consultas por quê e para quê ligadas ao grafo causal
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P18-B-03`
 - **Tipo:** subtarefa
 - **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
@@ -13020,15 +13023,16 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/motivos.js`, `engine/src/causal.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] porQue(ação) devolve a cadeia em níveis
-  - [ ] o narrador revela o motivo só quando serve à cena (subtexto); proporção de ações com motivo explicado medida e limitada
+  - [x] porQue(ação) devolve a cadeia em níveis
+  - [x] o narrador revela o motivo só quando serve à cena (subtexto); proporção de ações com motivo explicado medida e limitada
 - **Testes obrigatórios:**
-  - [ ] `tests/agencia/porques.test.js › consultas por quê e para quê ligadas ao grafo causal`
+  - [x] `tests/agencia/porques.test.js › consultas por quê e para quê ligadas ao grafo causal`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/agencia/porques.test.js › consultas por quê e para quê ligadas ao grafo causal` (2026-12-21)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 ### [ ] P18-C · Objetivos com durabilidade, mutabilidade e reavaliação
@@ -13044,7 +13048,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 8
 - **Seções da especificação mestra:** 146
 - **Descrição:** Objetivos com durabilidade, mutabilidade e reavaliação — requisitos: OBJETIVOS COM DURABILIDADE, MUTABILIDADE E REAVALIAÇÃO CONTÍNUA
-- **Dependências:** `P18-B` (pendente), `P18-C-01` (pendente), `P18-C-02` (pendente), `P18-C-03` (pendente)
+- **Dependências:** `P18-B` (concluída), `P18-C-01` (pendente), `P18-C-02` (pendente), `P18-C-03` (pendente)
 - **Subtarefas:** `P18-C-01`, `P18-C-02`, `P18-C-03`
 - **Requisitos:** `REQ-SEC-146`
 - **Arquivos afetados:** `engine/src/objetivos.js`, `engine/src/metas.js`
@@ -13075,7 +13079,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Objetivos com durabilidade, mutabilidade e reavaliação: durabilidade e mutabilidade dos objetivos.
-- **Dependências:** `P18-B` (pendente)
+- **Dependências:** `P18-B` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-146`
 - **Arquivos afetados:** `engine/src/objetivos.js`, `engine/src/metas.js`
@@ -13104,7 +13108,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Objetivos com durabilidade, mutabilidade e reavaliação: reavaliação contínua com compromisso e custo de abandono.
-- **Dependências:** `P18-B` (pendente), `P18-C-01` (pendente)
+- **Dependências:** `P18-B` (concluída), `P18-C-01` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-146`
 - **Arquivos afetados:** `engine/src/objetivos.js`, `engine/src/metas.js`
@@ -13133,7 +13137,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 2
 - **Descrição:** Objetivos com durabilidade, mutabilidade e reavaliação: transformações de objetivo com motivo.
-- **Dependências:** `P18-B` (pendente), `P18-C-02` (pendente)
+- **Dependências:** `P18-B` (concluída), `P18-C-02` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-146`
 - **Arquivos afetados:** `engine/src/objetivos.js`, `engine/src/metas.js`
@@ -14207,7 +14211,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Dramaturgia: do motivo ao drama: arco interno para qualquer universo.
-- **Dependências:** `P18-D` (pendente), `P12-A` (pendente), `P07-A` (concluída), `P18-B` (pendente)
+- **Dependências:** `P18-D` (pendente), `P12-A` (pendente), `P07-A` (concluída), `P18-B` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-154`
 - **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/enredo.js`, `engine/src/metas.js`, `engine/src/objetivos.js`
@@ -14598,8 +14602,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `P17-D` (pendente)
 - [x] **REQ-SEC-144** (seção 144) TAXONOMIA DE FONTES MOTIVACIONAIS E CRITÉRIOS DE AVALIAÇÃO — obrigatório
   - tarefas: `P18-A` ✓
-- [ ] **REQ-SEC-145** (seção 145) CADEIAS DE PORQUÊS (GRAFO MOTIVACIONAL EM CAMADAS) — obrigatório
-  - tarefas: `P18-B` (pendente)
+- [x] **REQ-SEC-145** (seção 145) CADEIAS DE PORQUÊS (GRAFO MOTIVACIONAL EM CAMADAS) — obrigatório
+  - tarefas: `P18-B` ✓
 - [ ] **REQ-SEC-146** (seção 146) OBJETIVOS COM DURABILIDADE, MUTABILIDADE E REAVALIAÇÃO CONTÍNUA — obrigatório
   - tarefas: `P18-C` (pendente)
 - [ ] **REQ-SEC-147** (seção 147) DELIBERAÇÃO UNIFICADA — obrigatório
@@ -16836,8 +16840,12 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 
 ### 2026-12-21
 
+- [x] `P18-B` — teste: `tests/agencia/porques.test.js › toda intenção voluntária com cadeia de motivos até a raiz`
+- [x] `P18-B` — teste: `tests/agencia/porques.test.js › níveis SER a AÇÃO para todos os agentes de qualquer universo`
+- [x] `P18-B` — teste: `tests/agencia/porques.test.js › consultas por quê e para quê ligadas ao grafo causal`
 - [x] `P18-B-01` — teste: `tests/agencia/porques.test.js › toda intenção voluntária com cadeia de motivos até a raiz`
 - [x] `P18-B-02` — teste: `tests/agencia/porques.test.js › níveis SER a AÇÃO para todos os agentes de qualquer universo`
+- [x] `P18-B-03` — teste: `tests/agencia/porques.test.js › consultas por quê e para quê ligadas ao grafo causal`
 
 ## Reavaliações do grafo (texto integral de PROGRESSO.md)
 
@@ -16876,4 +16884,5 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 137. **O que não delibera explica o que contraria o traço** (P18-A-03): impulso, hábito e compulsão entram no crítico psicológico com o peso inteiro da intensidade, enquanto a fonte deliberada entra como motivação. A ação contra o traço é exatamente o caso em que o traço foi atropelado, e só o que age sem pesar faz isso. O hábito só responde pela ação que se repete, para que o porquê não minta.
 138. **A cadeia nasce da fonte, e a fonte dá a raiz** (P18-B-01): em vez de um grafo de motivos separado, a cadeia de cada ação é montada na hora a partir do que já existe (ação, objetivo, SER do perfil, fonte com gatilho) e é verificada antes de ser registrada. A raiz é o tipo da fonte. Assim, nenhuma ação fica sem porquê, porque a fonte padrão sem nada aceso é o impulso, cuja raiz é instinto, e nenhuma cadeia pode ter ciclo, porque cada nível só aponta para cima. Repetir, mesmo muito, é hábito; compulsão exige dissonância.
 139. **Perfil é dado do universo; sem dado, nasce da ficha** (P18-B-02): o perfil motivacional sai do código e vai para o pacote (`perfis.json`). Quando o universo não o traz, ele é gerado do que a ficha já tem: traços em adjetivos, metas e papel. A meta vira PROJETO e a identidade por trás dela vira SER, em texto distinto, para que a cadeia tenha os dois níveis. O universo que declara perfis decide quem os tem, e o resto fica como figurante, para o piloto não mudar.
+140. **O porquê inteiro por dentro, o subtexto atrás de experimento** (P18-B-03): as consultas por quê e para quê saem do índice das cadeias, e o grafo causal as recebe por uma função, não por cópia. Assim o grafo não guarda motivo nenhum, só pergunta. A política do narrador (revelar na primeira vez, subtexto na repetição, proporção limitada) existe e mede por padrão. Ela só passa a decidir o texto com `subtextoDeMotivo`, porque narrar a repetição que antes era recusada muda o capítulo inteiro (efeito borboleta) e nenhuma das três variantes passou em "melhorar sem piorar" nos dois tamanhos. Para o subtexto virar padrão, falta a seção 146 (reavaliação) dar à repetição um conteúdo novo para narrar.
 

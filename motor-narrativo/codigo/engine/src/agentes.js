@@ -25,7 +25,7 @@ import { perfisDoElenco } from './motivos.js';
 import { CRITERIOS, avaliarOpcao, compararOpcoes, opcaoDoObjetivo } from './criterios.js';
 import { FONTES, criarFontesAgente } from './fontes.js';
 import { criticoPsicologico, psiqueDoAgente } from './psicologia.js';
-import { construirCadeia, validarCadeia, lerCadeia } from './porques.js';
+import { construirCadeia, validarCadeia, lerCadeia, criarIndiceDePorques } from './porques.js';
 import { exporEstado, escalarRng, fabricar } from './serializacao.js';
 
 export const TRACOS = ['ambicao', 'curiosidade', 'impulsividade', 'prudencia', 'empatia', 'agressividade', 'honestidade', 'lealdade', 'orgulho', 'disciplina', 'autocontrole', 'inteligencia', 'criatividade', 'risco', 'adaptabilidade', 'sociabilidade', 'paciencia', 'competitividade'];
@@ -478,10 +478,12 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = perfisDo
   }
   // v4.99 · P18-B-01 (seção 145): toda intenção voluntária e toda ação com cadeia de motivos até a raiz, verificada
   const PQ = { verificadas: 0, invalidas: 0, ciclos: 0, profundidade: 0, porRaiz: {}, porNivel: {}, agentesComSer: {}, exemplos: [], erros: [] };
+  const PQI = { ultima: {}, desce: {} }; const indicePQ = () => criarIndiceDePorques(PQI);
   function porqueDe(id, acao, o, fa) {
     const cad = construirCadeia({ acao, objetivo: o, fonte: fa, agente: { nome: A[id].nome, papel: A[id].papel, ser: perfis[id]?.ser, serDaMeta: perfis[id]?.serDaMeta } }); const v = validarCadeia(cad);
     PQ.verificadas++; PQ.profundidade += cad.length; for (const n of cad) PQ.porNivel[n.nivel] = (PQ.porNivel[n.nivel] || 0) + 1; if (cad.some((n) => n.nivel === 'ser')) PQ.agentesComSer[A[id].nome] = true; const r = cad[cad.length - 1]; PQ.porRaiz[r.tipo] = (PQ.porRaiz[r.tipo] || 0) + 1;
     if (!v.ok) { PQ.invalidas++; if (v.erros.some((e) => e.startsWith('ciclo'))) PQ.ciclos++; if (PQ.erros.length < 10) PQ.erros.push({ quem: A[id].nome, acao, erros: v.erros }); }
+    if (v.ok) indicePQ().registrar(id, cad); /* P18-B-03: índice para as consultas por quê / para quê */
     const txt = lerCadeia(cad); if (acao) { PQ.exemplos.push({ quem: A[id].nome, porque: txt }); if (PQ.exemplos.length > 8) PQ.exemplos.shift(); }
     return txt;
   }
@@ -731,5 +733,7 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = perfisDo
     };
   }
 
-  return exporEstado({ fonteDe: (id, categoria, opt) => motiv(id).fonteDe(categoria, opt), fontesAtivas: (id, k) => motiv(id).ativas(k), avaliar: (id, opcao) => avaliarOpcao(opcao, paraCriterios(id), { criterios }), comparar: (id, opcoes) => compararOpcoes(opcoes, paraCriterios(id), { criterios }), ultimaDecisaoArco: () => { const d = decisoesG[decisoesG.length - 1]; return d ? { cap: d.cap, escolha: d.escolha, urgente: d.urgente, mudou: d.mudou, opcoes: d.opcoes.map((x) => [...x]), plano: d.plano ? [...d.plano] : null, dilema: d.dilema } : null; }, compactar, FABRICAS, A, R, tom, ToM, simular, perceber, interferenciaPara, devolver, noticiaDe, tendenciaResposta, deEnredo, reputacao, fofocar, conviver, cicatriz, presenca, mudarPercepcao, divergencias, perc, historicoPerc, mudarRelacao, custoPara, probPara, planejar: (id, pred) => planejarGOAP(A[id].estado, pred, ACOES_AGENTE, custoPara(id), { cache: cacheGOAP, cacheChave: assinatura(id) }), exportar, decidirArco, deliberarCena, historicoRel, dilemas, aprendizados, acoes: acoesLog }, { A, R, historicoRel, AF0, tom, agenda, filaG, dilemas, aprendizados, acoesLog, cacheGOAP, presenca, idDe, decisoesG, NDG, BDI, fama, REP, perc, historicoPerc, PERC, gradual, cicatriz, EVO, transformadosLog, AVAL, MOT, CT, PQ }, { lidos: [() => lidos, (x) => { lidos = x; }], rnd: escalarRng(rnd) });
+  return exporEstado({ porQue: (id, acao) => indicePQ().porQue(id, acao), paraQue: (id, chave, prof) => indicePQ().paraQue(id, chave, prof),
+    /** por quê de um evento do núcleo (agir_fora_de_cena): a cadeia da ação daquele agente */ porQueEvento: (e) => { if (!e || e.tipo !== 'agir_fora_de_cena' || !e.agente) return null; const ag = A[e.agente] ? e.agente : String(nucleo?.entidadePorId?.(e.agente)?.chave || '').split(':').slice(1).join(':'); if (!A[ag]) return null; e = { ...e, agente: ag }; const acao = String(e.intencao || '').split(' · ')[0]; return acao ? indicePQ().porQue(e.agente, acao) : null; },
+    fonteDe: (id, categoria, opt) => motiv(id).fonteDe(categoria, opt), fontesAtivas: (id, k) => motiv(id).ativas(k), avaliar: (id, opcao) => avaliarOpcao(opcao, paraCriterios(id), { criterios }), comparar: (id, opcoes) => compararOpcoes(opcoes, paraCriterios(id), { criterios }), ultimaDecisaoArco: () => { const d = decisoesG[decisoesG.length - 1]; return d ? { cap: d.cap, escolha: d.escolha, urgente: d.urgente, mudou: d.mudou, opcoes: d.opcoes.map((x) => [...x]), plano: d.plano ? [...d.plano] : null, dilema: d.dilema } : null; }, compactar, FABRICAS, A, R, tom, ToM, simular, perceber, interferenciaPara, devolver, noticiaDe, tendenciaResposta, deEnredo, reputacao, fofocar, conviver, cicatriz, presenca, mudarPercepcao, divergencias, perc, historicoPerc, mudarRelacao, custoPara, probPara, planejar: (id, pred) => planejarGOAP(A[id].estado, pred, ACOES_AGENTE, custoPara(id), { cache: cacheGOAP, cacheChave: assinatura(id) }), exportar, decidirArco, deliberarCena, historicoRel, dilemas, aprendizados, acoes: acoesLog }, { A, R, historicoRel, AF0, tom, agenda, filaG, dilemas, aprendizados, acoesLog, cacheGOAP, presenca, idDe, decisoesG, NDG, BDI, fama, REP, perc, historicoPerc, PERC, gradual, cicatriz, EVO, transformadosLog, AVAL, MOT, CT, PQ, PQI }, { lidos: [() => lidos, (x) => { lidos = x; }], rnd: escalarRng(rnd) });
 }

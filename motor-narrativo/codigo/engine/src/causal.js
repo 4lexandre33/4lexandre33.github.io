@@ -30,7 +30,7 @@ const SIGNIFICATIVOS = new Set(['resolver_cena', 'ferir', 'morrer', 'interferir'
 const palavras = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').split(/[^a-z]+/).filter((w) => w.length >= 5);
 
 const FINAIS_OBJ = new Set(['concluido', 'frustrado', 'abandonado', 'impossivel', 'cumpridoPorOutro', 'substituido', 'alterado', 'cancelado', 'cumprido']);
-export function criarGrafoCausal(nucleo, { semPoda = false } = {}) {
+export function criarGrafoCausal(nucleo, { semPoda = false, motivos = null } = {}) {
   const arestas = []; const entrada = new Map(); const saida = new Map(); let lidos = 0;
   const correlacoes = []; const coincidencias = []; const suspeitas = [];
   const ultimoMover = new Map(); const ultimoPegar = new Map(); const ultimaFerida = new Map(); const mentiras = new Map(); const ativouObjetivo = new Map();
@@ -92,6 +92,8 @@ export function criarGrafoCausal(nucleo, { semPoda = false } = {}) {
     return false;
   }
   /** Por que este evento aconteceu: a árvore de causas (sem correlação nem coincidência). */
+  /** v5.1 · P18-B-03: o porquê de dentro do agente (a cadeia de motivos até a raiz), quando o evento é a ação de um agente. */
+  const motivoDe = (id) => { atualizar(); const e = porId.get(id) || nucleo.buscarEvento?.(id); return e && motivos ? motivos(e) : null; };
   function porQue(id, prof = 3) {
     atualizar(); const e = porId.get(id); if (!e) return null;
     const rec = (x, d) => ({ id: x, tipo: porId.get(x)?.tipo, intencao: porId.get(x)?.intencao || null, cap: porId.get(x)?.instante.cap, causas: d <= 0 ? [] : (entrada.get(x) || []).filter((a) => POR_QUE.has(a.tipo)).slice(0, 4).map((a) => ({ relacao: a.tipo, base: a.base, ...rec(a.de, d - 1) })) });
@@ -119,6 +121,7 @@ export function criarGrafoCausal(nucleo, { semPoda = false } = {}) {
     return {
       evento: ev(id),
       porQue: porQue(id),
+      ...(motivos && motivoDe(id) ? { motivo: motivoDe(id) } : {}),
       quem,
       condicoes: ent.filter((a) => CONDICOES.has(a.tipo)).map((a) => ({ relacao: a.tipo, base: a.base, ...ev(a.de) })),
       objetivo,
@@ -160,7 +163,7 @@ export function criarGrafoCausal(nucleo, { semPoda = false } = {}) {
     filtrar(coincidencias, (x) => ids.has(x.cena), (x) => { if (FORA.exemplosCoincidencia.length < 5) FORA.exemplosCoincidencia.push(x); FORA.coincidencias++; });
     filtrar(suspeitas, (x) => ids.has(x.para), (x) => { if (FORA.exemplosSuspeitas.length < 5) FORA.exemplosSuspeitas.push(x); FORA.suspeitas++; });
   }
-  return exporEstado({ esquecer, atualizar, porQue, caminho, exportar, doCapitulo, antecedentes, ligacoes, perguntas, arestas, coincidencias, correlacoes }, { arestas, entrada, saida, correlacoes, coincidencias, suspeitas, ultimoNoObjeto, decisao, ultimoMover, ultimoPegar, ultimaFerida, mentiras, ativouObjetivo, ativouPorNome, ultimaCena, tentativaOk, saberes, porCena, foraDeCena, cenasG, porId, idsCap, FORA }, { lidos: [() => lidos, (x) => { lidos = x; }] });
+  return exporEstado({ esquecer, atualizar, porQue, motivoDe, caminho, exportar, doCapitulo, antecedentes, ligacoes, perguntas, arestas, coincidencias, correlacoes }, { arestas, entrada, saida, correlacoes, coincidencias, suspeitas, ultimoNoObjeto, decisao, ultimoMover, ultimoPegar, ultimaFerida, mentiras, ativouObjetivo, ativouPorNome, ultimaCena, tentativaOk, saberes, porCena, foraDeCena, cenasG, porId, idsCap, FORA }, { lidos: [() => lidos, (x) => { lidos = x; }] });
 }
 
 /**

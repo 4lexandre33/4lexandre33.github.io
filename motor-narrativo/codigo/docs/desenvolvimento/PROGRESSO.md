@@ -2,6 +2,34 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 101 · 2026-12-21 · v5.1.0 · P18-B-03 (consultas por quê e para quê ligadas ao grafo causal)
+
+- **Antes:** cada ação tinha sua cadeia de motivos (v4.99), mas não havia como perguntar "por que ele fez isso?" a partir de um acontecimento, nem "o que isto motiva?". Toda interferência de agente narrada dizia o motivo ("Kiyoshi queria controlar o herdeiro…"), sempre, inclusive na repetição. Quando a repetição era recusada pelo crítico, o ato sumia do texto.
+- **O que foi feito:**
+  - **`porques.js` → `criarIndiceDePorques`:** guarda por agente a última cadeia de cada ação e as ligações de cada nó para os de baixo, em objetos simples, limitados pelo número finito de ações e objetivos. Tem duas consultas:
+    - `porQue(agente, ação)` devolve a cadeia em níveis, da ação à raiz;
+    - `paraQue(agente, nó)` devolve a árvore do que um objetivo, SER ou raiz motiva.
+  - **`agentes.js`:** a API ganhou `porQue`, `paraQue` e `porQueEvento(e)`. Este último resolve a entidade do núcleo (`ent_…` → `pers:ID`) para o agente e devolve a cadeia da ação do evento `agir_fora_de_cena`. O índice entra no checkpoint (`PQI`).
+  - **`causal.js`:** `criarGrafoCausal(nucleo, { motivos })` ganhou `motivoDe(id)`, e `perguntas(id)` traz `motivo`: o porquê de dentro do agente, ao lado das causas de fora. Sem a ligação, nada é inventado. A obra liga o grafo aos agentes.
+  - **Política do narrador (`criarPoliticaDeMotivo`):** revela o motivo na primeira vez que o leitor vê aquele agente agir por aquele motivo, ou numa cena importante, sempre dentro de um limite de proporção (0,5; a primeira vez tem folga até 0,75). Na repetição, usa o subtexto: a mesma interferência sem o porquê, com três formas por tipo, giradas sem sorteio ("Alguém tinha falado com o conselho antes dele, e o nome de Kiyoshi apareceu mais de uma vez."). A política conta só o que foi de fato narrado e informa narradas, explicadas, subtexto, omitidas e proporção em `continuidade.motivosNarrados`. Também pode calar a repetição recente (`janelaSilencio`).
+- **A/B do subtexto como padrão** (contra a v5.0):
+  - **Subtexto sempre:**
+    - com 24 capítulos, nada significativo (diversidade −0,34 ± 0,21);
+    - com 8 capítulos, diversidade −0,42 ± 0,13, significativa nas sementes a1 a a24, e neutra nas sementes novas a25 a a48 (−0,05 ± 0,12);
+    - a queda vem do efeito borboleta: a interferência que antes era recusada passa a entrar e muda o resto do capítulo.
+  - **Calar a repetição por 8 capítulos:** com 8 capítulos, igual ao anterior; com 24, relevância −0,10 ± 0,04.
+  - **Calar sempre:** relevância −0,07 ± 0,03.
+  - Nenhuma variante passou em "melhorar sem piorar" nos dois tamanhos.
+  - **Decisão:** o subtexto fica no experimento `subtextoDeMotivo`. Por padrão, a política só mede (proporção 1,0: tudo explicado, como antes). O texto padrão ficou idêntico à v5.0 nos dois universos.
+- **Desempenho:** a memória por estrutura foi de 2,481 MB contra 2,478; o tempo ficou dentro do ruído.
+- **Teste:** `tests/agencia/porques.test.js › consultas por quê e para quê ligadas ao grafo causal`. Verifica:
+  - por quê em níveis e para quê sem duplicar;
+  - o motivo de dentro do agente nas perguntas do grafo causal sobre um `agir_fora_de_cena` real, e nada sem a ligação;
+  - a política: primeira vez revela, repetição em subtexto, proporção no limite, cena importante;
+  - na obra, o padrão mede (1,0) e o experimento limita, com o subtexto no texto.
+- **Suíte:** 555 passaram, mais 2 falhas esperadas. **Site:** em duas partes, pelo mesmo pico de memória no passo v2.1; as duas passaram, com as retomadas de checkpoint IDÊNTICAS e nenhum erro.
+- **Fecha a macro P18-B** (REQ-SEC-145).
+
 ## Incremento 100 · 2026-12-21 · v5.0.0 · P18-B-02 (níveis SER a AÇÃO para todos os agentes de qualquer universo)
 
 - **Antes:** os perfis motivacionais (desejos, padrões, SER, ferida, crença falsa, arco) eram uma constante `PERFIS` dentro de `motivos.js`, escrita para o elenco do piloto. Qualquer universo com os mesmos ids herdava os perfis do Jujutsu: Bento, mestre de quilha, tinha o SER "formar feiticeiros que sobrevivam". Nas Ilhas de Sal, nenhuma cadeia de porquês passava pelo SER.

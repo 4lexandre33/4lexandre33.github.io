@@ -2828,9 +2828,25 @@
    "P18-B"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/agencia/porques.test.js › toda intenção voluntária com cadeia de motivos até a raiz",
+    "data": "2026-12-21"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/agencia/porques.test.js › níveis SER a AÇÃO para todos os agentes de qualquer universo",
+    "data": "2026-12-21"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/agencia/porques.test.js › consultas por quê e para quê ligadas ao grafo causal",
+    "data": "2026-12-21"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-146",

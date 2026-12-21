@@ -145,7 +145,7 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-142 | RELATÓRIO DE CADA INCREMENTO | P00-B | concluida | sim | tests/integracao/grafo-tarefas.test.js › grafo sem ciclos; tests/integracao/grafo-tarefas.test.js › cobertura documental de 100% das seções; tests/integracao/grafo-tarefas.test.js › a ferramenta recusa concluir |
 | REQ-SEC-143 | OBJETIVO DEFINITIVO | P17-D | pendente | não | — |
 | REQ-SEC-144 | TAXONOMIA DE FONTES MOTIVACIONAIS E CRITÉRIOS DE AVALIAÇÃO | P18-A | concluida | sim | tests/agencia/motivos.test.js › catálogo de fontes motivacionais com definição operacional; tests/agencia/motivos.test.js › critérios de avaliação separados das fontes; tests/agencia/motivos.test.js › impulso, hábito e compulsão como fontes explícitas |
-| REQ-SEC-145 | CADEIAS DE PORQUÊS (GRAFO MOTIVACIONAL EM CAMADAS) | P18-B | pendente | não | — |
+| REQ-SEC-145 | CADEIAS DE PORQUÊS (GRAFO MOTIVACIONAL EM CAMADAS) | P18-B | concluida | sim | tests/agencia/porques.test.js › toda intenção voluntária com cadeia de motivos até a raiz; tests/agencia/porques.test.js › níveis SER a AÇÃO para todos os agentes de qualquer universo; tests/agencia/porques.test.js › consultas por quê e para quê ligadas ao grafo causal |
 | REQ-SEC-146 | OBJETIVOS COM DURABILIDADE, MUTABILIDADE E REAVALIAÇÃO CONTÍNUA | P18-C | pendente | não | — |
 | REQ-SEC-147 | DELIBERAÇÃO UNIFICADA | P18-D | pendente | não | — |
 | REQ-SEC-148 | ACORDOS, RECIPROCIDADE E NEGOCIAÇÃO | P18-E | pendente | não | — |

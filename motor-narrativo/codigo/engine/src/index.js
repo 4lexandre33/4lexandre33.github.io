@@ -749,7 +749,7 @@ export { criarMemoria, PESOS_RELEVANCIA, PESOS_LEMBRANCA, salvarObra, salvarObra
 export { criarAgentes, planejarGOAP, personalidadeDe, ACOES_AGENTE, TRACOS, NECESSIDADES, DIMENSOES } from './agentes.js';
 export { CRITERIOS, avaliarOpcao, compararOpcoes, pesosDoAgente, estenderCriterios, opcaoDoObjetivo, PERFIL_CATEGORIA } from './criterios.js'; // P18-A-02
 export { FONTES, SINAIS, criarFontesAgente, estenderFontes, validarFonte, intensidadeBase } from './fontes.js'; // P18-A-01
-export { RAIZES, NOME_RAIZ, RAIZ_DA_FONTE, construirCadeia, validarCadeia, lerCadeia, ligacoesMotivacionais } from './porques.js'; // P18-B-01
+export { RAIZES, NOME_RAIZ, RAIZ_DA_FONTE, construirCadeia, validarCadeia, lerCadeia, ligacoesMotivacionais, criarIndiceDePorques, criarPoliticaDeMotivo } from './porques.js'; // P18-B-01, P18-B-03
 export { criarNarrativa, ALTERNATIVAS_PREP, buscarOrdem, pontuarSequencia, alvoTensao, alvoTensaoAntigo, arcoDoCapitulo, PRECEDE, TENSAO_CENA, TENSAO_ARCO, DIMENSOES_RITMO, TRANSFORMA } from './narrativa.js';
 export { criarGrafoCausal, criarCascata, TIPOS_LIGACAO, DIMENSOES as DIMENSOES_CONSEQUENCIA } from './causal.js';
 export { resumirEventos, resumirCapitulo, consolidar, consolidarObra } from './consolidacao.js';

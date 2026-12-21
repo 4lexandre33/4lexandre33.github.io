@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-21 · v5.1.0 · Especificação mestra v6, incremento 101 (perguntar por quê e para quê)
+
+Agora dá para perguntar ao motor por que um personagem fez algo. Ele responde em camadas: a ação, o objetivo, quem a pessoa quer ser e o motivo de fundo. Também dá para perguntar o contrário: o que um objetivo faz o personagem fazer. Testei ainda um narrador mais discreto, que conta o motivo de um personagem só na primeira vez e depois deixa o leitor deduzir. Nas comparações ele não melhorou o livro (às vezes piorou um pouco), então ficou guardado como opção e o livro continua igual.
+
 ## 2026-12-21 · v5.0.0 · Especificação mestra v6, incremento 100 (cada universo com o seu elenco)
 
 Antes, os personagens das Ilhas de Sal usavam, por dentro, a personalidade do elenco de Jujutsu. Agora cada universo traz a personalidade dos seus personagens. Quando não traz, o motor a monta a partir da ficha de cada um: o jeito (severo, leal, pragmático), as metas e o papel na história. Bento, o mestre de quilha, quer "formar navegantes" porque quer "deixar quem ensinou pronto para viver sem ele". O livro de Jujutsu ficou igual. O das Ilhas mudou um pouco, e as comparações não acusaram piora.

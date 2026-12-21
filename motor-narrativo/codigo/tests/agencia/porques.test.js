@@ -68,3 +68,39 @@ describe('níveis SER a AÇÃO em qualquer universo', () => {
     expect(M.escreverObra({ capitulos: 4, semente: 'r1', universo: 'jujutsu', palavras: 1200 }).agentes.cadeiasDeMotivos.perfisGerados).toEqual([]);
   });
 });
+
+// v5.1 · P18-B-03 (seção 145): consultas por quê / para quê, ligadas ao grafo causal; o narrador só revela o motivo quando serve
+describe('consultas por quê e para quê', () => {
+  it('consultas por quê e para quê ligadas ao grafo causal', { timeout: 900000 }, () => {
+    // índice: por quê (para cima, em níveis) e para quê (para baixo, o que um nó motiva)
+    const I = M.criarIndiceDePorques(); const ag = { ser: { formar: 'formar feiticeiros que sobrevivam' } };
+    const c1 = M.construirCadeia({ acao: 'ensinar_alunos', objetivo: { id: 'Y:m0', descricao: 'formar feiticeiros', categoria: 'cuidado', origem: 'meta' }, fonte: { fonte: 'ideologia', gatilho: 'acredita em disciplina' }, agente: ag });
+    const c2 = M.construirCadeia({ acao: 'treinar_alunos', objetivo: { id: 'Y:m0', descricao: 'formar feiticeiros', categoria: 'cuidado', origem: 'meta' }, fonte: { fonte: 'ideologia', gatilho: 'acredita em disciplina' }, agente: ag });
+    I.registrar('Y', c1); I.registrar('Y', c2); I.registrar('Y', c1);
+    expect(I.porQue('Y', 'ensinar_alunos')).toEqual([{ nivel: 'acao', descricao: 'ensinar alunos' }, { nivel: 'projeto', descricao: 'formar feiticeiros' }, { nivel: 'ser', descricao: 'formar feiticeiros que sobrevivam' }, { nivel: 'raiz', descricao: 'acredita em disciplina', raiz: 'valor' }]);
+    expect(I.porQue('Y', 'nada')).toBeNull(); expect(I.porQue('Z', 'ensinar_alunos')).toBeNull();
+    const pq = I.paraQue('Y', 'obj:Y:m0'); expect(pq.motiva.map((x) => x.chave).sort()).toEqual(['acao:ensinar_alunos', 'acao:treinar_alunos']);
+    expect(I.paraQue('Y', 'ser:formar').motiva[0].motiva.length).toBe(2); expect(I.estado().desce['Y|obj:Y:m0']).toHaveLength(2); // sem duplicar
+    // ligado ao grafo causal: o porquê de dentro do agente aparece nas perguntas de um evento agir_fora_de_cena
+    const P0 = { G: { id: 'G', nome: 'Gojo', tracos: [] }, S: { id: 'S', nome: 'Shoko', tracos: [], metas: ['curar quem chega ferido'], papel: 'aliado' }, X: { id: 'X', nome: 'Xis', tracos: ['ambicioso'], metas: ['controlar o herdeiro'], papel: 'figurante' } };
+    const NUC = M.criarNucleo(); const AG = M.criarAgentes({ P: P0, semente: 't', nucleo: NUC }); const GC = M.criarGrafoCausal(NUC, { motivos: (e) => AG.porQueEvento(e) });
+    for (let c = 1; c <= 10; c++) AG.simular(c, { relevantes: ['S', 'X'] });
+    const ev = NUC.eventos.find((e) => e.tipo === 'agir_fora_de_cena'); expect(ev).toBeTruthy();
+    const mot = GC.motivoDe(ev.id); expect(mot[0].nivel).toBe('acao'); expect(mot.at(-1).nivel).toBe('raiz'); expect(M.RAIZES).toContain(mot.at(-1).raiz);
+    expect(GC.perguntas(ev.id).motivo).toEqual(mot); expect(GC.porQue(ev.id)).toBeTruthy();
+    expect(M.criarGrafoCausal(NUC).perguntas(ev.id).motivo).toBeUndefined(); // sem ligação, nada inventado
+    expect(AG.paraQue('S', 'obj:S:m0').motiva.length).toBeGreaterThan(0);
+    // política do narrador: revela na primeira vez de cada motivo, cala o porquê na repetição (subtexto), respeita o limite
+    const POL = M.criarPoliticaDeMotivo(undefined, { limite: 0.4 }); const seq = [];
+    for (const [agente, motivo] of [['A', 'm1'], ['B', 'm2'], ['A', 'm1'], ['A', 'm1'], ['C', 'm3'], ['A', 'm1'], ['B', 'm2'], ['A', 'm1'], ['B', 'm2'], ['A', 'm1']]) { const r = POL.decidir({ agente, motivo }); POL.registrar({ agente, motivo, revelou: r }); seq.push(r); }
+    expect(seq.slice(0, 2)).toEqual([true, true]); expect(seq[2]).toBe(false); // repetição: subtexto
+    const rel = POL.relatorio(); expect(rel.narradas).toBe(10); expect(rel.proporcao).toBeLessThanOrEqual(0.4); expect(rel.explicadas + rel.subtexto).toBe(10);
+    expect(POL.decidir({ agente: 'A', motivo: 'm1', importancia: 0.9 })).toBe(true); // cena importante pode repetir o porquê, dentro do limite
+    // na obra: o padrão mede (o A/B não aprovou o subtexto como padrão); com o experimento, limita e o texto mostra o subtexto
+    const base = M.escreverObra({ capitulos: 24, semente: 'r3', universo: 'jujutsu', palavras: 1500 }).continuidade.motivosNarrados;
+    expect(base.narradas).toBeGreaterThan(2); expect(base.proporcao).toBe(1);
+    const o = M.escreverObra({ capitulos: 24, semente: 'r3', universo: 'jujutsu', palavras: 1500, experimento: { subtextoDeMotivo: true } }); const r = o.continuidade.motivosNarrados;
+    expect(r.narradas).toBeGreaterThan(2); expect(r.subtexto).toBeGreaterThan(0); expect(r.proporcao).toBeLessThanOrEqual(0.75); expect(r.proporcao).toBeLessThan(base.proporcao);
+    const txt = o.capitulos.map((c) => c.texto).join('\n'); expect(txt).toMatch(/Um desconhecido trouxe um recado de Geto: queria conversar, sem pressa e sem testemunhas\.(?! Quem queria)/);
+  });
+});

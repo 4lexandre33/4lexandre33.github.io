@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-21T12:22:48.129Z",
+ "gerado": "2026-12-21T14:38:55.140Z",
  "estados": [
   "pendente",
   "pronta",
@@ -5743,8 +5743,24 @@
    "estimativaComplexidade": 8
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/porques.test.js › toda intenção voluntária com cadeia de motivos até a raiz",
+     "data": "2026-12-21"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/porques.test.js › níveis SER a AÇÃO para todos os agentes de qualquer universo",
+     "data": "2026-12-21"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/porques.test.js › consultas por quê e para quê ligadas ao grafo causal",
+     "data": "2026-12-21"
+    }
+   ],
    "id": "P18-B",
    "fase": "P18",
    "titulo": "Cadeias de porquês (grafo motivacional em camadas)",
@@ -18305,8 +18321,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/porques.test.js › consultas por quê e para quê ligadas ao grafo causal",
+     "data": "2026-12-21"
+    }
+   ],
    "id": "P18-B-03",
    "fase": "P18",
    "titulo": "consultas por quê e para quê ligadas ao grafo causal",

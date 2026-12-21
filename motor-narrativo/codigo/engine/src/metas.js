@@ -59,11 +59,19 @@ const INTERF = {
   // Fase 4: só chega pelo agente que de fato tentou se aproximar fora de cena (não entra no sorteio antigo)
   recado: (ch, meta) => `Um desconhecido trouxe um recado de ${ch}: queria conversar, sem pressa e sem testemunhas. Quem queria ${meta} sabia esperar.`,
 };
+/** v5.1 · P18-B-03 (seção 145): a mesma interferência sem dizer o motivo (subtexto): o leitor vê o ato e infere o porquê. */
+const INTERF_SUBTEXTO = {
+  capanga: [(ch) => `Naquela semana, gente de ${ch} rondou a casa sem esconder que vigiava.`, (ch) => `Os mesmos dois homens de ${ch} voltaram a aparecer na esquina, como quem não tem pressa.`, (ch) => `Alguém da gente de ${ch} passou a dormir perto demais da casa.`],
+  apoio: [(ch) => `Alguém tinha falado com o conselho antes dele, e o nome de ${ch} apareceu mais de uma vez.`, (ch) => `No conselho, as portas que antes se abriam ficaram encostadas; ${ch} tinha passado por ali primeiro.`, (ch) => `Dois conselheiros mudaram de ideia na mesma semana, e os dois tinham jantado com ${ch}.`],
+  boato: [(ch) => `Corria pela casa um boato sobre ele, e não era difícil adivinhar de onde vinha: ${ch}.`, (ch) => `A história que contavam dele tinha mudado de novo, e quem a contava primeiro era sempre alguém perto de ${ch}.`, (ch) => `Ninguém disse o nome de ${ch}, mas o boato tinha o jeito dele.`],
+  armadilha: [(ch) => `${ch} não apareceu, mas deixou o caminho preparado.`, (ch) => `O caminho estava limpo demais, do jeito que ${ch} gostava de deixar.`, (ch) => `Havia marcas de ${ch} no caminho, frescas, e nenhum sinal dele.`],
+  recado: [(ch) => `Um desconhecido trouxe um recado de ${ch}: queria conversar, sem pressa e sem testemunhas.`, (ch) => `Chegou outro recado de ${ch}, mais curto que o primeiro.`, (ch) => `${ch} mandou dizer que a conversa continuava de pé.`],
+};
 const TIPO_INTERF = { 'vilão': ['capanga', 'boato', 'armadilha'], tenente: ['armadilha', 'capanga'], 'mercenário': ['armadilha'], rival: ['apoio', 'boato'], 'aliado ambíguo': ['boato'], capanga: ['armadilha'] };
 
 export function criarMetas({ rnd }) {
   const pick = (l) => l[Math.floor(rnd() * l.length)];
-  const apostas = [], pressoes = [], interferencias = [], obstaculos = { passivo: 0, ativo: 0, comDono: 0 }, pov = {};
+  const apostas = [], pressoes = [], interferencias = [], obstaculos = { passivo: 0, ativo: 0, comDono: 0 }, pov = {}, subtexto = {};
   return exporEstado({
     apostas, pressoes, interferencias, obstaculos, pov,
     aposta(tipo, sujeito, g, cap) { const a = pick(APOSTA[tipo] || APOSTA._); return { texto: pick(MOLDE_APOSTA)(a, sujeito).replace(/^./, (x) => x.toUpperCase()), registrar: () => { if (g) g.aposta ||= a; apostas.push({ cap, tipo, aposta: a, objetivo: g?.descricao }); } }; },
@@ -76,9 +84,9 @@ export function criarMetas({ rnd }) {
       return { texto: INTERF[tipo](p.nome, meta), tipo, papel, direta: false, registrar: () => interferencias.push({ cap, quem: p.nome, papel, tipo, meta }) };
     },
     /** Fase 4: a interferência que um agente realmente executou fora de cena (tipo e meta vêm da simulação, sem sorteio). */
-    interferenciaDe(p, tipo, meta) {
-      const papel = papelDeOposicao(p) || 'opositor'; const f = INTERF[tipo]; if (!f) return null;
-      return { texto: f(p.nome, meta || (p.metas || [])[0] || 'tirar o herdeiro do caminho'), tipo, papel, direta: false, registrar: () => interferencias.push({ cap: null, quem: p.nome, papel, tipo, meta, simulada: true }) };
+    interferenciaDe(p, tipo, meta, { revelar = true } = {}) {
+      const papel = papelDeOposicao(p) || 'opositor'; const vs = INTERF_SUBTEXTO[tipo]; const f = revelar ? INTERF[tipo] : vs && vs[(subtexto[tipo] = (subtexto[tipo] ?? -1) + 1) % vs.length]; if (!f) return null; /* o subtexto gira as formas, sem sorteio */
+      return { texto: f(p.nome, meta || (p.metas || [])[0] || 'tirar o herdeiro do caminho'), tipo, papel, direta: false, revelou: revelar, registrar: () => interferencias.push({ cap: null, quem: p.nome, papel, tipo, meta, simulada: true, motivo: revelar ? 'explicado' : 'subtexto' }) };
     },
     obstaculo(o, dono) { if (!o) return; o.ativo ? obstaculos.ativo++ : obstaculos.passivo++; if (o.ativo && dono) obstaculos.comDono++; },
     focaliza(id) { pov[id] = (pov[id] || 0) + 1; },
@@ -86,5 +94,5 @@ export function criarMetas({ rnd }) {
       const papeis = Object.fromEntries(Object.entries(P).map(([id, p]) => [p.nome, papelDeOposicao(p)]).filter(([, x]) => x));
       return { apostas: apostas.slice(-30), nApostas: apostas.length, pressoes: pressoes.slice(-20), nPressoes: pressoes.length, interferencias: interferencias.slice(-30), nInterferencias: interferencias.length, obstaculos, papeisDeOposicao: papeis, pov };
     },
-  }, { apostas, pressoes, interferencias, obstaculos, pov }, {});
+  }, { apostas, pressoes, interferencias, obstaculos, pov, subtexto }, {});
 }
