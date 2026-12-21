@@ -2,6 +2,28 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 99 · 2026-12-21 · v4.99.0 · P18-B-01 (toda intenção voluntária com cadeia de motivos até a raiz)
+
+- **Antes:** só os objetivos do enredo do protagonista tinham cadeia até o SER (`motivos.cadeia`). As ações e intenções dos agentes tinham fonte e gatilho (v4.97), mas nenhuma cadeia: nada garantia que todo porquê chegasse a uma raiz.
+- **O que foi feito:**
+  - **Novo módulo `engine/src/porques.js`**, sem estado:
+    - **Raízes:** as cinco da seção 145 (valor, identidade, necessidade básica, instinto e pressão externa), com o mapa fonte → raiz. Necessidade dá necessidade básica. Dever, norma e coerção dão pressão externa. Impulso, medo, emoção, hábito e prazer dão instinto. Ideologia, justiça, benevolência e reciprocidade dão valor. O resto dá identidade.
+    - **`construirCadeia`:** a cadeia vai de AÇÃO → objetivo (SEQUÊNCIA, se é necessidade do momento; PROJETO, se é meta de vida) → SER (a identidade que o projeto serve, se o perfil a declara e não repete o projeto) → RAIZ (pela fonte, com o gatilho).
+    - **`validarCadeia`:** confere a invariante. A cadeia termina numa raiz conhecida, tem de 2 a 6 nós, todos com texto, sem nó repetido (sem ciclos) e sem raiz no meio.
+    - **`lerCadeia`:** escreve "ensinar alunos ← formar feiticeiros ← formar feiticeiros que sobrevivam ← instinto: vem fazendo sempre a mesma coisa (ensinar alunos)".
+    - **`ligacoesMotivacionais`:** dá as ligações do tipo "motivacao" do grafo causal ("por que"), uma por degrau.
+  - **`agentes.js`:** cada ação (`ultimasAcoes[].porque`) e cada intenção escolhida (`criteriosDeAvaliacao.ultimas[].porque`) ganha a cadeia, verificada na hora. O resultado sai em `agentes.cadeiasDeMotivos`: verificadas, sem cadeia, ciclos, profundidade média, contagem por raiz, exemplos e erros. O estado entra no checkpoint.
+- **Correção na compulsão (P18-A-03):** a cadeia mostrou que Yaga ensinava "por compulsão" só por repetir todo dia. Agora a compulsão exige ter agido contra o próprio valor (dissonância); rotina longa sozinha é hábito. Um teste novo cobre isso.
+- **Nas obras:** r1 (Jujutsu) teve 106 cadeias, 0 sem cadeia, 0 ciclos, profundidade média 2,84, raízes em identidade, instinto, pressão e necessidade. r2 (Ilhas de Sal) teve 100 cadeias, todas válidas.
+- **Texto:** idêntico (hash do piloto 51b0f328). **Desempenho:** a memória por estrutura foi de 2,478 MB contra 2,481; o tempo ficou dentro do ruído.
+- **Teste:** `tests/agencia/porques.test.js › toda intenção voluntária com cadeia de motivos até a raiz`. Verifica:
+  - a raiz de cada fonte;
+  - as cadeias de projeto (com SER), de necessidade, de dever e de impulso sem fonte;
+  - as cinco recusas da validação;
+  - as ligações causais;
+  - a invariante em duas obras de universos diferentes: zero sem cadeia, zero ciclos, toda ação com "← raiz: motivo".
+- **Suíte:** 553 passaram, mais 2 falhas esperadas. **Site:** em duas partes, pelo mesmo pico de memória no passo v2.1; as duas passaram, com as retomadas de checkpoint IDÊNTICAS e nenhum erro.
+
 ## Incremento 98 · 2026-12-20 · v4.98.0 · P18-A-03 (impulso, hábito e compulsão como fontes explícitas)
 
 - **Antes:** o impulso só acendia pelo traço, sem relação com o momento. O hábito dava o gatilho da última ação repetida a qualquer ação: "conviver" saía com "vem fazendo sempre a mesma coisa (atender feridos)". Não havia compulsão, e o crítico psicológico (`criticoPsicologico`) ignorava a fonte.

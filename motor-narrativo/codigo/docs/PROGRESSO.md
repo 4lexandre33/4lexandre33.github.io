@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-21 · v4.99.0 · Especificação mestra v6, incremento 99 (por quê, até o fundo)
+
+Agora toda ação de um personagem tem um "por quê" que vai até o fundo. Exemplo: Yaga ensina os alunos porque quer formar feiticeiros, porque o que ele mais quer é que eles sobrevivam, e porque já virou o jeito dele. O fundo é sempre de cinco tipos: um valor, quem a pessoa é, uma necessidade básica, um instinto ou uma pressão de fora. O motor confere em cada ação que a corrente chega ao fundo e não anda em círculo. Nas obras de teste, nenhuma ação ficou sem porquê. Também corrigi um detalhe: repetir a mesma coisa todo dia é hábito, não compulsão. Compulsão é continuar mesmo depois de ter agido contra os próprios valores.
+
 ## 2026-12-20 · v4.98.0 · Especificação mestra v6, incremento 98 (impulso, hábito e compulsão)
 
 Três coisas que movem as pessoas sem que elas pensem agora ficam claras. O impulso é a reação na hora a algo que acabou de acontecer. O hábito é fazer de novo o que já se fez muitas vezes. A compulsão é o hábito que não para, mesmo quando a pessoa já sabe que é errado. Quando um personagem age contra o próprio jeito, como um prudente que arrisca ou um honesto que mente, o motor confere se algo explica. Se foi impulso ou compulsão, faz sentido. Se nada explica, a ação fica marcada como "fora do personagem". Nas obras de teste, os prudentes que arriscaram pela missão de vida ficaram marcados assim, e isso vai ajudar nas próximas etapas.

@@ -4,7 +4,7 @@ import * as M from '../../engine/src/index.js';
 // v4.98 · P18-A-03 (seção 144): impulso, hábito e compulsão como fontes explícitas
 describe('fontes que agem sem deliberar', () => {
   it('impulso, hábito e compulsão como fontes explícitas', { timeout: 900000 }, () => {
-    expect(M.FONTES.impulso.gatilhos).toEqual(['provocado', 'impulsivo']); expect(M.FONTES.habito.gatilhos).toEqual(['compulsao', 'repeticao']); // no empate, a compulsão (mais grave) é o gatilho
+    expect(M.FONTES.impulso.gatilhos).toEqual(['provocado', 'impulsivo']); expect(M.FONTES.habito.gatilhos).toEqual(['repeticao', 'compulsao']); // repetir muito não é compulsão: só com dissonância ou muito além da conta
     for (const k of ['impulso', 'habito']) expect(M.FONTES[k].deliberada).toBe(false);
     const base = { necessidades: { fisica: 0.1, material: 0.1, social: 0.1, intelectual: 0 }, tracos: { impulsividade: 0.9, autocontrole: 0.2, prudencia: 0.85, disciplina: 0.3 }, desejos: {}, gostos: {}, padroes: {}, papel: 'aliado', metas: 0, rel: {}, nomes: {}, feridos: [], ferido: false, fama: 0, repeticao: 0, acaoRepetida: null, habitos: [], dissonancias: 0, abalo: 0 };
     // impulso: provocado (acabou de ser abalado), quem é impulsivo reage na hora; a ação impulsiva tem fonte e gatilho
@@ -14,6 +14,7 @@ describe('fontes que agem sem deliberar', () => {
     // hábito e compulsão: repetir vira hábito; repetir demais, ou depois de agir contra o valor, vira compulsão
     const H = M.criarFontesAgente(); H.atualizar({ ...base, repeticao: 3, acaoRepetida: 'beber', habitos: ['beber'] }, 2); expect(H.ler('habito').gatilho).toBe('vem fazendo sempre a mesma coisa (beber)');
     const C = M.criarFontesAgente(); C.atualizar({ ...base, repeticao: 8, acaoRepetida: 'beber', habitos: ['beber'], dissonancias: 2 }, 2); expect(C.ler('habito').gatilho).toBe('não consegue parar de beber'); expect(C.ler('habito').intensidade).toBeGreaterThan(H.ler('habito').intensidade);
+    const R = M.criarFontesAgente(); R.atualizar({ ...base, repeticao: 7, acaoRepetida: 'ensinar_alunos', habitos: ['ensinar_alunos'] }, 2); expect(R.ler('habito').gatilho).toBe('vem fazendo sempre a mesma coisa (ensinar alunos)');
     // o crítico psicológico aceita a ação contra o traço quando a fonte explica — e só então
     const prudente = M.criarPsique({ tracos: { prudencia: 0.9, autocontrole: 0.3 } }); const arriscada = { contra: { traco: 'prudencia', sentido: -1 } };
     expect(M.criticoPsicologico(prudente, arriscada, {})).toMatchObject({ ok: false, codigo: 'PSI-FORA-DO-PERSONAGEM' });

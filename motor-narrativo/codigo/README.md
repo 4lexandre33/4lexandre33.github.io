@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v4.99 · Cadeias de porquês até a raiz (especificação mestra v6, incremento 99)
+
+- Cada ação e cada intenção dos agentes ganha a cadeia de motivos até uma raiz (valor, identidade, necessidade básica, instinto ou pressão externa), verificada sem ciclos. Exemplo: "descansar ← recuperar as forças ← necessidade básica: o corpo pede descanso". A invariante (zero sem cadeia) é conferida a cada ação e sai em `agentes.cadeiasDeMotivos`. O texto não muda.
+
 ## v4.98 · Impulso, hábito e compulsão como fontes explícitas (especificação mestra v6, incremento 98)
 
 - O impulso acende pelo que acabou de acontecer ("reagiu na hora"). O hábito vira compulsão quando continua contra o próprio valor ("não consegue parar de beber"). A ação repetida que virou hábito tem o hábito como fonte explícita. Cada ação contra um traço forte passa pelo crítico psicológico com a fonte como contexto: impulso e compulsão explicam, e a ação sem fonte que explique fica registrada como fora do personagem. O texto não muda.

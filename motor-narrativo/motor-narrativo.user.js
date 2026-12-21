@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      4.98.0
+// @version      4.99.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -988,7 +988,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "4.98.0";
+  var VERSAO = "4.99.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -9104,7 +9104,7 @@ N11.extincao 0.5: sumir desaparecer
     justica: { nome: "justiça, vingança e reparação", definicao: "fazer pagar quem fez mal, reparar o que foi feito", gatilhos: ["ressentimento"], intensidade: 0.6, tracos: { agressividade: 0.4, empatia: -0.2 }, decaimento: 0.03, satisfazem: ["violencia"], categorias: ["violencia", "politica"], deliberada: true, satisfacao: "o culpado paga ou é perdoado" },
     medo: { nome: "medo, aversão e evitação", definicao: "evitar um perigo, uma pessoa, uma perda", gatilhos: ["temeAlguem", "ferido"], intensidade: 0.7, tracos: { prudencia: 0.4, risco: -0.4 }, decaimento: 0.12, satisfazem: ["descanso"], categorias: ["descanso", "engano", "trabalho"], deliberada: false, satisfacao: "o perigo fica longe" },
     impulso: { nome: "instinto e impulso", definicao: "reação imediata, sem deliberar", gatilhos: ["provocado", "impulsivo"], intensidade: 0.5, tracos: { impulsividade: 0.9, autocontrole: -0.5 }, decaimento: 0.5, satisfazem: [], categorias: ["violencia", "social"], deliberada: false, satisfacao: "passa sozinho, logo depois do ato" },
-    habito: { nome: "hábito, compulsão e vício", definicao: "repetir o que já fez tantas vezes que escapa ao controle; compulsão quando repete mesmo contra o próprio valor", gatilhos: ["compulsao", "repeticao"], intensidade: 0.5, tracos: { disciplina: -0.2 }, decaimento: 0.1, satisfazem: [], categorias: ["treino", "estudo", "trabalho", "social"], deliberada: false, satisfacao: "só se quebra a sequência" },
+    habito: { nome: "hábito, compulsão e vício", definicao: "repetir o que já fez tantas vezes que escapa ao controle; compulsão quando repete mesmo contra o próprio valor", gatilhos: ["repeticao", "compulsao"], intensidade: 0.5, tracos: { disciplina: -0.2 }, decaimento: 0.1, satisfazem: [], categorias: ["treino", "estudo", "trabalho", "social"], deliberada: false, satisfacao: "só se quebra a sequência" },
     coercao: { nome: "coerção", definicao: "agir sob ameaça, chantagem ou ordem de quem manda pela força", gatilhos: ["sobAutoridadeTemida"], intensidade: 0.7, tracos: { orgulho: -0.3 }, decaimento: 0.1, satisfazem: [], categorias: ["politica", "trabalho", "violencia"], deliberada: true, satisfacao: "a ameaça some ou é enfrentada" },
     curiosidade: { nome: "curiosidade e busca de conhecimento", definicao: "querer entender o que não entende", gatilhos: ["naoEntende"], intensidade: 0.5, tracos: { curiosidade: 0.9 }, decaimento: 0.1, satisfazem: ["estudo"], categorias: ["estudo"], deliberada: true, satisfacao: "entendeu" },
     ideologia: { nome: "ideologia, fé e valores", definicao: "agir pelo que acredita ser certo, mesmo contra o próprio interesse", gatilhos: ["valorForte"], intensidade: 0.5, tracos: { disciplina: 0.2 }, decaimento: 0.01, satisfazem: ["ideal"], categorias: ["ideal", "politica", "cuidado"], deliberada: true, satisfacao: "o mundo fica mais perto do que acredita" },
@@ -9152,10 +9152,11 @@ N11.extincao 0.5: sumir desaparecer
     ferido: (c) => [c.ferido ? 0.8 : 0, "está ferido"],
     impulsivo: (c) => [lim((c.tracos.impulsividade ?? 0.5) * 1.6 - 0.6), "é de agir sem pensar"],
     repeticao: (c) => [lim(((c.repeticao ?? 0) - 1) / 4), c.acaoRepetida ? `vem fazendo sempre a mesma coisa (${fala(c.acaoRepetida)})` : "vem fazendo sempre a mesma coisa"],
-    // v4.98 · P18-A-03: compulsão = o hábito que continua mesmo depois de agir contra o próprio valor (dissonância), ou que passou muito da conta
+    // v4.98 · P18-A-03 (ajustado na v4.99): compulsão = o hábito que continua depois de agir contra o próprio valor (dissonância); rotina longa sozinha é hábito
     compulsao: (c) => {
       const h2 = c.acaoRepetida && (c.habitos || []).includes(c.acaoRepetida);
-      const v = h2 ? lim(((c.repeticao ?? 0) - 4) / 3 + (c.dissonancias ?? 0) * 0.35, 0, 1.6) : 0;
+      const d = c.dissonancias ?? 0;
+      const v = h2 && d > 0 ? lim(0.6 + d * 0.35 + Math.max(0, ((c.repeticao ?? 0) - 4) / 6), 0, 1.6) : 0;
       return [v, `não consegue parar de ${fala(c.acaoRepetida || "repetir")}`];
     },
     // impulso disparado por algo que acabou de acontecer (um abalo, uma ferida), na medida da impulsividade
@@ -9197,6 +9198,31 @@ N11.extincao 0.5: sumir desaparecer
     if (f.decaimento != null && !(f.decaimento >= 0 && f.decaimento <= 1)) e.push('"decaimento" deve estar entre 0 e 1');
     return e;
   }
+
+  // engine/src/porques.js
+  var RAIZES = Object.freeze(["valor", "identidade", "necessidade", "instinto", "pressao"]);
+  var NOME_RAIZ = Object.freeze({ valor: "valor", identidade: "identidade", necessidade: "necessidade básica", instinto: "instinto", pressao: "pressão externa" });
+  var RAIZ_DA_FONTE = Object.freeze({
+    necessidade: "necessidade",
+    prazer: "instinto",
+    impulso: "instinto",
+    medo: "instinto",
+    emocao: "instinto",
+    habito: "instinto",
+    dever: "pressao",
+    norma: "pressao",
+    coercao: "pressao",
+    ideologia: "valor",
+    justica: "valor",
+    benevolencia: "valor",
+    reciprocidade: "valor",
+    desejo: "identidade",
+    missao: "identidade",
+    honra: "identidade",
+    lealdade: "identidade",
+    interesse: "identidade",
+    curiosidade: "identidade"
+  });
 
   // engine/src/dialogo.js
   var PAL = (l) => new RegExp(`(?<!\\p{L})(${l})(?!\\p{L})`, "u");

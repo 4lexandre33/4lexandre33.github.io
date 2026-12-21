@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-20T22:09:14.651Z",
+ "gerado": "2026-12-21T11:10:53.435Z",
  "estados": [
   "pendente",
   "pronta",
@@ -18218,8 +18218,14 @@
    "estimativaComplexidade": 2
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/porques.test.js › toda intenção voluntária com cadeia de motivos até a raiz",
+     "data": "2026-12-21"
+    }
+   ],
    "id": "P18-B-01",
    "fase": "P18",
    "titulo": "toda intenção voluntária com cadeia de motivos até a raiz",

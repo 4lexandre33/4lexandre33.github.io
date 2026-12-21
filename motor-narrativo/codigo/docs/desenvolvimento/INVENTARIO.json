@@ -1,11 +1,11 @@
 {
- "gerado": "2026-12-20T22:08:51.259Z",
+ "gerado": "2026-12-21T11:05:27.954Z",
  "totais": {
-  "modulos": 116,
-  "linhas": 24769,
-  "kb": 2194,
+  "modulos": 117,
+  "linhas": 24860,
+  "kb": 2201,
   "obraKB": 288,
-  "naGeracao": 69,
+  "naGeracao": 70,
   "foraDaGeracao": [
    "analiseobra.js",
    "armazenamento.js",
@@ -94,14 +94,15 @@
    "exposto": true
   },
   "agentes.js": {
-   "linhas": 724,
-   "kb": 70.6,
+   "linhas": 736,
+   "kb": 72,
    "exportacoes": 7,
    "imports": [
     "motivos.js",
     "criterios.js",
     "fontes.js",
     "psicologia.js",
+    "porques.js",
     "serializacao.js"
    ],
    "importadoPor": [
@@ -351,7 +352,8 @@
    "importadoPor": [
     "estaticos.js",
     "index.js",
-    "obra.js"
+    "obra.js",
+    "porques.js"
    ],
    "responsabilidade": "Fase 5 · grafo causal e consequências em cascata (seções 30 e 31 da especificação v4).",
    "mencoesTeste": 3,
@@ -938,7 +940,7 @@
   },
   "fontes.js": {
    "linhas": 143,
-   "kb": 17.4,
+   "kb": 17.6,
    "exportacoes": 6,
    "imports": [
     "motivos.js"
@@ -1008,8 +1010,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 816,
-   "kb": 47.5,
+   "linhas": 817,
+   "kb": 47.6,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1080,6 +1082,7 @@
     "agentes.js",
     "criterios.js",
     "fontes.js",
+    "porques.js",
     "narrativa.js",
     "causal.js",
     "consolidacao.js",
@@ -1736,6 +1739,22 @@
    ],
    "responsabilidade": "Fase 7 · pontuação multidimensional (seção 50), restrições obrigatórias (49) e calibração das métricas.",
    "mencoesTeste": 3,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "porques.js": {
+   "linhas": 78,
+   "kb": 5,
+   "exportacoes": 7,
+   "imports": [
+    "causal.js"
+   ],
+   "importadoPor": [
+    "agentes.js",
+    "index.js"
+   ],
+   "responsabilidade": "Cadeias de porquês (seção 145, P18-B-01): toda intenção voluntária tem um motivo, e todo motivo tem motivo, até uma raiz.",
+   "mencoesTeste": 0,
    "naGeracao": true,
    "exposto": true
   },
