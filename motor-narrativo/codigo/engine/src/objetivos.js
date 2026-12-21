@@ -17,15 +17,34 @@
 export const ESTADOS = {
   latente: 'latente', ativo: 'ativo', andamento: 'em andamento', suspenso: 'suspenso', alterado: 'alterado',
   concluido: 'concluído', frustrado: 'frustrado', abandonado: 'abandonado', impossivel: 'impossível',
-  cumpridoPorOutro: 'cumprido por outro', substituido: 'substituído',
+  cumpridoPorOutro: 'cumprido por outro', substituido: 'substituído', expirado: 'expirado',
 };
-export const FINAIS = new Set(['concluido', 'frustrado', 'abandonado', 'impossivel', 'cumpridoPorOutro', 'substituido', 'alterado']);
+
+/**
+ * v5.3 · P18-C-01 (seção 146): durabilidade × mutabilidade.
+ * Durabilidade: momentâneo (some se não for feito logo), temporário (vale enquanto a condição durar), duradouro, permanente.
+ * Mutabilidade: imutável (permanente só muda por acontecimento transformador, com causa), revisável, condicional
+ * (vale enquanto `validoEnquanto` for verdade). Sem declaração, vêm da escala e do tipo, e as regras novas só valem para o
+ * que foi declarado (expiração) ou para o permanente imutável (que já não era abandonado por falhas).
+ */
+export const DURABILIDADES = Object.freeze(['momentaneo', 'temporario', 'duradouro', 'permanente']);
+export const MUTABILIDADES = Object.freeze(['imutavel', 'revisavel', 'condicional']);
+/** Mudanças de vontade: o que o permanente imutável só aceita com um acontecimento transformador. */
+export const MUDANCAS_DE_VONTADE = new Set(['alterado', 'abandonado', 'substituido']);
+export function classificarObjetivo(o) {
+  const durabilidade = o.durabilidade || (o.tipo === 'necessidade' ? 'momentaneo' : o.tipo === 'ameaca' ? 'temporario' : o.tipo === 'promessa' ? 'duradouro' : { curto: 'temporario', medio: 'duradouro', longo: 'permanente' }[o.escala] || 'duradouro');
+  const mutabilidade = o.mutabilidade || (o.validoEnquanto ? 'condicional' : durabilidade === 'permanente' ? 'imutavel' : o.tipo === 'promessa' || o.tipo === 'ameaca' ? 'condicional' : 'revisavel');
+  if (!DURABILIDADES.includes(durabilidade)) throw new Error(`durabilidade desconhecida: ${durabilidade}`);
+  if (!MUTABILIDADES.includes(mutabilidade)) throw new Error(`mutabilidade desconhecida: ${mutabilidade}`);
+  return { durabilidade, mutabilidade };
+}
+export const FINAIS = new Set(['concluido', 'frustrado', 'abandonado', 'impossivel', 'cumpridoPorOutro', 'substituido', 'alterado', 'expirado']);
 /** Campos que a geração consulta em objetivos encerrados (o resto pode ir para o frio). */
-export const QUENTES_OBJ = new Set(['id', 'chave', 'estado', 'dono', 'tipo', 'escala', 'descricao', 'pai', 'para', 'paraNome', 'criadoEm', 'atualizadoEm', 'viraram', 'substitui', 'compacto', 'frio']);
+export const QUENTES_OBJ = new Set(['id', 'chave', 'estado', 'dono', 'tipo', 'escala', 'durabilidade', 'mutabilidade', 'descricao', 'pai', 'para', 'paraNome', 'criadoEm', 'atualizadoEm', 'viraram', 'substitui', 'compacto', 'frio']);
 export const RESULTADOS = { sim: 'sim', nao: 'não', simMas: 'sim, mas', naoEPior: 'não, e pior' };
 
 export class Objetivos {
-  constructor() { this.lista = []; this.log = []; this.seq = 0; this.baseLog = 0; this.foraPorEstado = {}; } // v4.12: foraPorEstado = encerrados que saíram da lista // v4.4: log[0] é a transição absoluta nº baseLog
+  constructor() { this.lista = []; this.log = []; this.seq = 0; this.baseLog = 0; this.foraPorEstado = {}; this.mudancas = { recusadas: 0, transformadas: 0, expirados: 0, recusas: [] }; } // v4.12: foraPorEstado = encerrados que saíram da lista // v4.4: log[0] é a transição absoluta nº baseLog
   /** v4.4 · BUG-031: tira da memória as transições já lidas (índice absoluto < lidas) de capítulos ≤ ateCap. */
   /** Objetivo pelo id: a lista está em ordem de criação (o1, o2…), então a busca é binária. */
   porId(id) { const n = Number(String(id).slice(1)); let a = 0, b = this.lista.length - 1; while (a <= b) { const m = (a + b) >> 1; const v = Number(this.lista[m].id.slice(1)); if (v === n) return this.lista[m]; if (v < n) a = m + 1; else b = m - 1; } return this.lista.find((x) => x.id === id) || null; }
@@ -44,6 +63,7 @@ export class Objetivos {
    */
   criar(o, cap, causa = 'decisão') {
     const g = { id: 'o' + (++this.seq), estado: 'ativo', tentativas: [], falhas: 0, custo: 0, criadoEm: cap, prioridade: 5, valor: 6, tipo: 'objetivo', ...o };
+    Object.assign(g, classificarObjetivo(g)); /* P18-C-01 */
     this.lista.push(g);
     this.log.push({ cap, id: g.id, dono: g.dono, descricao: g.descricao, escala: g.escala, tipo: g.tipo, paraNome: g.paraNome, de: null, para: 'ativo', causa });
     return g;
@@ -75,6 +95,12 @@ export class Objetivos {
   abertos(filtro = () => true) { return this.lista.filter((g) => !FINAIS.has(g.estado) && filtro(g)); }
   transicao(g, para, cap, causa, extra = {}) {
     if (g.estado === para) return null;
+    // P18-C-01: o permanente imutável não muda de vontade (desistir, trocar, mudar de forma) sem um acontecimento transformador
+    if (g.durabilidade === 'permanente' && g.mutabilidade === 'imutavel' && MUDANCAS_DE_VONTADE.has(para) && !extra.transformador) {
+      const M = (this.mudancas ||= { recusadas: 0, transformadas: 0, expirados: 0, recusas: [] }); M.recusadas++; M.recusas.push({ cap, id: g.id, descricao: g.descricao, para, causa }); if (M.recusas.length > 20) M.recusas.shift();
+      return null;
+    }
+    if (extra.transformador) (this.mudancas ||= { recusadas: 0, transformadas: 0, expirados: 0, recusas: [] }).transformadas++;
     const t = { cap, id: g.id, chave: g.chave, dono: g.dono, descricao: g.descricao, escala: g.escala, tipo: g.tipo, paraNome: g.paraNome, de: g.estado, para, causa, ...extra };
     g.estado = para; g.atualizadoEm = cap;
     this.log.push(t);
@@ -88,11 +114,20 @@ export class Objetivos {
     if (g.estado === 'ativo') this.transicao(g, 'andamento', cap, 'primeira tentativa');
   }
   /** Muda o objeto (informação nova): o antigo fica "alterado" e nasce o novo, ligado a ele. */
-  alterar(g, novo, cap, causa) {
-    this.transicao(g, 'alterado', cap, causa);
+  alterar(g, novo, cap, causa, extra = {}) {
+    if (!this.transicao(g, 'alterado', cap, causa, extra)) return null; /* recusado: permanente imutável sem transformador */
     const n = this.criar({ ...novo, pai: g.pai, substitui: g.id }, cap, causa);
     g.viraram = n.id;
     return n;
+  }
+  /**
+   * P18-C-01: mudar um objetivo permanente. Só com um acontecimento transformador (o evento e a causa): sem ele, nada muda.
+   * `novo` = null desfaz o objetivo (abandonado); com `novo`, ele muda de forma (alterado → nasce o novo, ligado).
+   */
+  transformar(g, novo, cap, transformador) {
+    if (!transformador || !transformador.causa) return null;
+    const extra = { transformador: { evento: transformador.evento ?? null, causa: transformador.causa } };
+    return novo ? this.alterar(g, novo, cap, transformador.causa, extra) : this.transicao(g, 'abandonado', cap, transformador.causa, extra);
   }
   /**
    * Reavalia todos os objetivos abertos contra o mundo. Devolve as transições que aconteceram.
@@ -106,6 +141,9 @@ export class Objetivos {
         const porOutro = g.dono && mundo.ultimoAgente && mundo.ultimoAgente !== g.dono && g.tipo !== 'promessa' && g.aceitaOutro !== false && g.checarAutor;
         t = this.transicao(g, porOutro ? 'cumpridoPorOutro' : 'concluido', cap, causa, porOutro ? { quem: mundo.ultimoAgente } : {});
       } else if (g.impossivel && g.impossivel(mundo)) t = this.transicao(g, 'impossivel', cap, causa);
+      // P18-C-01: o condicional expira quando a condição que o sustentava acaba; o momentâneo declarado, quando passa a hora
+      else if (g.validoEnquanto && !g.validoEnquanto(mundo)) { t = this.transicao(g, 'expirado', cap, g.motivoValidade || 'a condição que o sustentava acabou'); if (t) this.mudancas.expirados++; }
+      else if (g.expiraEm != null && cap > g.expiraEm) { t = this.transicao(g, 'expirado', cap, 'a hora passou'); if (t) this.mudancas.expirados++; }
       else if (g.prazo && cap > g.prazo) t = this.transicao(g, 'frustrado', cap, 'prazo vencido');
       else if (!g.semAbandono && g.escala !== 'longo' && g.tipo !== 'ameaca' && g.tipo !== 'promessa' && g.falhas >= (g.escala === 'curto' ? 2 : 5) && g.custo > g.valor * 1.5) t = this.transicao(g, 'abandonado', cap, 'falhas e custo maiores que o valor');
       else if (g.pre && !g.pre(mundo)) { if (g.estado !== 'suspenso') t = this.transicao(g, 'suspenso', cap, g.motivoPre || 'falta uma condição'); }
@@ -145,6 +183,7 @@ export function narrarTransicao(t, nomes, esc) {
     impossivel: [`Já não havia como ${d}: ${t.causa}.`],
     cumpridoPorOutro: [`${Q} fez o que ${S} queria: ${d}.`],
     substituido: [`${cap1(d)} ficou para trás, trocado por algo mais urgente.`],
+    expirado: [`A vontade de ${d} passou junto com o que a sustentava.`, `${cap1(d)} já não fazia sentido: ${t.causa}.`],
   }[t.para] || [];
   return F.length ? (esc ? esc(F, 'tr' + t.para) : F[0]) : null;
 }

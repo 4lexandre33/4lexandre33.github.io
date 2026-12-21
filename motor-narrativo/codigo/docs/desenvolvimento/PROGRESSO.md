@@ -2,6 +2,35 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 103 · 2026-12-21 · v5.3.0 · P18-C-01 (durabilidade e mutabilidade dos objetivos)
+
+- **Antes:** os objetivos tinham escala (curto, médio, longo) e tipo, e a regra de abandono por falhas poupava o longo. Mas nada impedia que outra parte do motor fizesse um objetivo de vida desistir, ser trocado ou mudar de forma sem motivo, e não havia objetivo que valesse enquanto durasse uma condição.
+- **O que foi feito:**
+  - **`objetivos.js`: durabilidade × mutabilidade.**
+    - Durabilidade: momentâneo, temporário, duradouro ou permanente. Mutabilidade: imutável, revisável ou condicional.
+    - `classificarObjetivo` deriva as duas da escala, do tipo e da condição (longo → permanente imutável; médio → duradouro revisável; curto → temporário; necessidade → momentâneo; promessa → duradouro condicional; com `validoEnquanto` → condicional). O que for declarado prevalece, e valor desconhecido é recusado.
+    - Todo objetivo criado já nasce classificado, e os dois campos ficam quentes na compactação.
+  - **Permanente imutável:** a mudança de vontade (abandonado, alterado, substituído) é recusada sem acontecimento transformador. `transicao` devolve null e conta a recusa com a causa alegada.
+    - Fracassar ou ficar impossível não é mudar de vontade, então continua valendo.
+    - `transformar(g, novo|null, cap, { evento, causa })` é o único caminho: sem causa, nada muda. Com causa, o objetivo é abandonado ou muda de forma, e o transformador fica registrado na transição.
+  - **Temporário:** o condicional expira quando `validoEnquanto` fica falso, com causa (`motivoValidade`). O momentâneo declarado (`expiraEm`) expira quando a hora passa.
+    - O estado novo, `expirado`, é final e tem narração própria ("A vontade de ficar em casa passou junto com o que a sustentava.").
+    - O núcleo, o grafo causal, a consolidação e os arcos passaram a tratá-lo como final.
+  - **`metas.js`:** o peso pela durabilidade declarada, para objetivo sem escala, usa os mesmos valores da escala.
+  - **`continuidade.objetivosDuraveis`:** contagem por durabilidade e por mutabilidade, recusas, transformações e expirações.
+- **Nas obras** (r1, Jujutsu, 24 capítulos): 124 objetivos (105 temporários, 16 duradouros, 2 permanentes, 1 momentâneo). Nenhuma recusa: nenhum caminho do motor tentou mudar um permanente sem causa.
+- **Texto:** idêntico nos dois universos (hashes por universo iguais à v5.2; hash do piloto 14b9e2da), porque as regras novas só valem para o que é declarado. **Desempenho:** a memória por estrutura foi de 2,521 MB contra 2,509; o tempo ficou dentro do ruído.
+- **Teste:** `tests/agencia/objetivos-duraveis.test.js › durabilidade e mutabilidade dos objetivos`. Verifica:
+  - a classificação e as 12 combinações;
+  - as três recusas do permanente sem transformador, e que fracassar ou ficar impossível continua valendo;
+  - a transformação com evento e causa;
+  - que o revisável muda sem transformador;
+  - a expiração do condicional e do momentâneo, com narração, e que o permanente condicional também expira;
+  - o peso;
+  - na obra dos dois universos: tudo classificado, zero recusas.
+- **Suíte:** 557 passaram, mais 2 falhas esperadas. **Site:** o teste completo rodou inteiro, com as três retomadas IDÊNTICAS e só o erro ERR_TUNNEL esperado do sandbox.
+- **Fecha a macro P12-A** (subtarefa P12-A-01 concluída na v5.2).
+
 ## Incremento 102 · 2026-12-21 · v5.2.0 · P12-A-01 (situação = agentes + objetivos + recursos + restrições + conflito)
 
 - **Antes:** `compor` (v4.0) sorteava peças soltas (quem, ação, obstáculo, lugar, consequência) e só aparecia no relatório (`criatividade.ideias`). As cenas do capítulo vinham das listas fixas de cada tipo de capítulo, com a conversa genérica preenchida por quem estivesse à mão.

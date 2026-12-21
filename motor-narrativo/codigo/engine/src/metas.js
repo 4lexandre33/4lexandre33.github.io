@@ -12,10 +12,12 @@
 
 import { exporEstado, escalarRng } from './serializacao.js';
 export const DURABILIDADE = { curto: 1, medio: 2, longo: 3 };
+/** v5.3 · P18-C-01: o peso pela durabilidade declarada (mesmos valores da escala: momentâneo e temporário 1, duradouro 2, permanente 3). */
+export const PESO_DURABILIDADE = { momentaneo: 1, temporario: 1, duradouro: 2, permanente: 3 };
 /** OB1 · peso de um objetivo para decidir o que pesa mais agora. */
 export function pesoObjetivo(g, cap, urgencia = 0) {
   if (!g) return 0;
-  return +((g.valor ?? 6) * (DURABILIDADE[g.escala] || 1) + urgencia + (g.aposta ? 3 : 0) + (g.prazo && cap != null ? Math.max(0, 4 - (g.prazo - cap)) : 0)).toFixed(1);
+  return +((g.valor ?? 6) * ((g.escala ? DURABILIDADE[g.escala] : PESO_DURABILIDADE[g.durabilidade]) || 1) + urgencia + (g.aposta ? 3 : 0) + (g.prazo && cap != null ? Math.max(0, 4 - (g.prazo - cap)) : 0)).toFixed(1);
 }
 
 const APOSTA = {

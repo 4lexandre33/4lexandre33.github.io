@@ -2216,10 +2216,16 @@
    "P09-G"
   ],
   "estados": [
-   "pendente",
+   "concluida",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/situacoes.test.js › situação = agentes + objetivos + recursos + restrições + conflito",
+    "data": "2026-12-21"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-104",
@@ -2228,9 +2234,15 @@
    "P12-A"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/situacoes.test.js › situação = agentes + objetivos + recursos + restrições + conflito",
+    "data": "2026-12-21"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-105",

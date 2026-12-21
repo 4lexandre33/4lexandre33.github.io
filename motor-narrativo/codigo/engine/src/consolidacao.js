@@ -14,7 +14,7 @@
 const ACONTECIMENTOS = new Set(['resolver_cena', 'consequencia', 'ferir', 'curar', 'morrer', 'mentir', 'desmentir', 'interferir', 'escolher', 'agir_fora_de_cena', 'destruir', 'emprestar', 'devolver', 'transferir_propriedade', 'guardar_segredo', 'evidencia_contraria']);
 const PESO = { morrer: 5, resolver_cena: 4, consequencia: 3, ferir: 3, mentir: 3, desmentir: 3, destruir: 3, interferir: 2, escolher: 2, guardar_segredo: 2, curar: 2, evidencia_contraria: 2, agir_fora_de_cena: 1, emprestar: 1, devolver: 1, transferir_propriedade: 1 };
 const MUDANCAS = new Set(['fisico', 'dono', 'esta_em', 'relacao', 'objetivo', 'estado', 'destruido', 'proprietario', 'contido']);
-const FINAIS = new Set(['concluido', 'cumprido', 'frustrado', 'abandonado', 'cancelado', 'impossivel', 'cumpridoPorOutro', 'substituido', 'alterado']);
+const FINAIS = new Set(['concluido', 'cumprido', 'frustrado', 'abandonado', 'cancelado', 'impossivel', 'cumpridoPorOutro', 'substituido', 'alterado', 'expirado']);
 
 function nomeador(N) { return (x) => (typeof x === 'string' && x.startsWith('ent_') ? N.entidadePorId?.(x)?.nome ?? x : x ?? null); }
 

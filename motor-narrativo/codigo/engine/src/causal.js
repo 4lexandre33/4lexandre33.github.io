@@ -29,7 +29,7 @@ const CONDICOES = new Set(['condicao_necessaria', 'condicao_suficiente', 'depend
 const SIGNIFICATIVOS = new Set(['resolver_cena', 'ferir', 'morrer', 'interferir', 'desmentir', 'curar', 'escolher', 'consequencia']);
 const palavras = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').split(/[^a-z]+/).filter((w) => w.length >= 5);
 
-const FINAIS_OBJ = new Set(['concluido', 'frustrado', 'abandonado', 'impossivel', 'cumpridoPorOutro', 'substituido', 'alterado', 'cancelado', 'cumprido']);
+const FINAIS_OBJ = new Set(['concluido', 'frustrado', 'abandonado', 'impossivel', 'cumpridoPorOutro', 'substituido', 'alterado', 'cancelado', 'cumprido', 'expirado']);
 export function criarGrafoCausal(nucleo, { semPoda = false, motivos = null } = {}) {
   const arestas = []; const entrada = new Map(); const saida = new Map(); let lidos = 0;
   const correlacoes = []; const coincidencias = []; const suspeitas = [];

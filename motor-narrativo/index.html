@@ -489,6 +489,7 @@ var MotorNarrativo = (() => {
     DISCURSO: () => DISCURSO,
     DONO_PREPARACOES: () => DONO_PREPARACOES,
     DURABILIDADE: () => DURABILIDADE,
+    DURABILIDADES: () => DURABILIDADES,
     EFEITOS_NUCLEO: () => EFEITOS,
     EFEITOS_SEMANTICOS: () => EFEITOS_SEMANTICOS,
     EIXOS_REGRAS: () => EIXOS_REGRAS,
@@ -535,6 +536,8 @@ var MotorNarrativo = (() => {
     MODALIDADES: () => MODALIDADES,
     MODELOS_PAPEL: () => MODELOS_PAPEL,
     MOMENTOS: () => MOMENTOS,
+    MUDANCAS_DE_VONTADE: () => MUDANCAS_DE_VONTADE,
+    MUTABILIDADES: () => MUTABILIDADES,
     NATUREZA: () => NATUREZA,
     NECESSIDADES: () => NECESSIDADES,
     NIVEIS_ARCO: () => NIVEIS_ARCO,
@@ -694,6 +697,7 @@ var MotorNarrativo = (() => {
     catalogoDeCombinacoes: () => catalogoDeCombinacoes,
     classeDe: () => classeDe,
     classificarCurva: () => classificarCurva,
+    classificarObjetivo: () => classificarObjetivo,
     coberturaDeEventos: () => cobertura,
     codificar: () => codificar,
     colocacao: () => colocacao,
@@ -3782,7 +3786,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.2.0";
+  var VERSAO = "5.3.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -13259,7 +13263,7 @@ N11.extincao 0.5: sumir desaparecer
       }
       return saem;
     }
-    const OBJ_FINAIS = /* @__PURE__ */ new Set(["concluido", "frustrado", "abandonado", "impossivel", "cumpridoPorOutro", "substituido", "alterado", "cancelado", "cumprido"]);
+    const OBJ_FINAIS = /* @__PURE__ */ new Set(["concluido", "frustrado", "abandonado", "impossivel", "cumpridoPorOutro", "substituido", "alterado", "cancelado", "cumprido", "expirado"]);
     function paginarRelacoes(ateCap) {
       const saem = [];
       for (const [n, r] of relacoes) if (r.fim ? r.fim.cap <= ateCap : r.inicio.cap <= ateCap && r.p !== "cre" && !FUNCIONAIS2.has(r.p.split(".")[0])) {
@@ -13979,11 +13983,15 @@ N11.extincao 0.5: sumir desaparecer
   // engine/src/objetivos.js
   var objetivos_exports = {};
   __export(objetivos_exports, {
+    DURABILIDADES: () => DURABILIDADES,
     ESTADOS: () => ESTADOS2,
     FINAIS: () => FINAIS,
+    MUDANCAS_DE_VONTADE: () => MUDANCAS_DE_VONTADE,
+    MUTABILIDADES: () => MUTABILIDADES,
     Objetivos: () => Objetivos,
     QUENTES_OBJ: () => QUENTES_OBJ,
     RESULTADOS: () => RESULTADOS,
+    classificarObjetivo: () => classificarObjetivo,
     narrarTransicao: () => narrarTransicao
   });
   var ESTADOS2 = {
@@ -13997,10 +14005,21 @@ N11.extincao 0.5: sumir desaparecer
     abandonado: "abandonado",
     impossivel: "impossível",
     cumpridoPorOutro: "cumprido por outro",
-    substituido: "substituído"
+    substituido: "substituído",
+    expirado: "expirado"
   };
-  var FINAIS = /* @__PURE__ */ new Set(["concluido", "frustrado", "abandonado", "impossivel", "cumpridoPorOutro", "substituido", "alterado"]);
-  var QUENTES_OBJ = /* @__PURE__ */ new Set(["id", "chave", "estado", "dono", "tipo", "escala", "descricao", "pai", "para", "paraNome", "criadoEm", "atualizadoEm", "viraram", "substitui", "compacto", "frio"]);
+  var DURABILIDADES = Object.freeze(["momentaneo", "temporario", "duradouro", "permanente"]);
+  var MUTABILIDADES = Object.freeze(["imutavel", "revisavel", "condicional"]);
+  var MUDANCAS_DE_VONTADE = /* @__PURE__ */ new Set(["alterado", "abandonado", "substituido"]);
+  function classificarObjetivo(o) {
+    const durabilidade = o.durabilidade || (o.tipo === "necessidade" ? "momentaneo" : o.tipo === "ameaca" ? "temporario" : o.tipo === "promessa" ? "duradouro" : { curto: "temporario", medio: "duradouro", longo: "permanente" }[o.escala] || "duradouro");
+    const mutabilidade = o.mutabilidade || (o.validoEnquanto ? "condicional" : durabilidade === "permanente" ? "imutavel" : o.tipo === "promessa" || o.tipo === "ameaca" ? "condicional" : "revisavel");
+    if (!DURABILIDADES.includes(durabilidade)) throw new Error(`durabilidade desconhecida: ${durabilidade}`);
+    if (!MUTABILIDADES.includes(mutabilidade)) throw new Error(`mutabilidade desconhecida: ${mutabilidade}`);
+    return { durabilidade, mutabilidade };
+  }
+  var FINAIS = /* @__PURE__ */ new Set(["concluido", "frustrado", "abandonado", "impossivel", "cumpridoPorOutro", "substituido", "alterado", "expirado"]);
+  var QUENTES_OBJ = /* @__PURE__ */ new Set(["id", "chave", "estado", "dono", "tipo", "escala", "durabilidade", "mutabilidade", "descricao", "pai", "para", "paraNome", "criadoEm", "atualizadoEm", "viraram", "substitui", "compacto", "frio"]);
   var RESULTADOS = { sim: "sim", nao: "não", simMas: "sim, mas", naoEPior: "não, e pior" };
   var Objetivos = class {
     constructor() {
@@ -14009,6 +14028,7 @@ N11.extincao 0.5: sumir desaparecer
       this.seq = 0;
       this.baseLog = 0;
       this.foraPorEstado = {};
+      this.mudancas = { recusadas: 0, transformadas: 0, expirados: 0, recusas: [] };
     }
     // v4.12: foraPorEstado = encerrados que saíram da lista // v4.4: log[0] é a transição absoluta nº baseLog
     /** v4.4 · BUG-031: tira da memória as transições já lidas (índice absoluto < lidas) de capítulos ≤ ateCap. */
@@ -14050,6 +14070,7 @@ N11.extincao 0.5: sumir desaparecer
      */
     criar(o, cap6, causa = "decisão") {
       const g = { id: "o" + ++this.seq, estado: "ativo", tentativas: [], falhas: 0, custo: 0, criadoEm: cap6, prioridade: 5, valor: 6, tipo: "objetivo", ...o };
+      Object.assign(g, classificarObjetivo(g));
       this.lista.push(g);
       this.log.push({ cap: cap6, id: g.id, dono: g.dono, descricao: g.descricao, escala: g.escala, tipo: g.tipo, paraNome: g.paraNome, de: null, para: "ativo", causa });
       return g;
@@ -14130,6 +14151,14 @@ N11.extincao 0.5: sumir desaparecer
     }
     transicao(g, para, cap6, causa, extra = {}) {
       if (g.estado === para) return null;
+      if (g.durabilidade === "permanente" && g.mutabilidade === "imutavel" && MUDANCAS_DE_VONTADE.has(para) && !extra.transformador) {
+        const M2 = this.mudancas || (this.mudancas = { recusadas: 0, transformadas: 0, expirados: 0, recusas: [] });
+        M2.recusadas++;
+        M2.recusas.push({ cap: cap6, id: g.id, descricao: g.descricao, para, causa });
+        if (M2.recusas.length > 20) M2.recusas.shift();
+        return null;
+      }
+      if (extra.transformador) (this.mudancas || (this.mudancas = { recusadas: 0, transformadas: 0, expirados: 0, recusas: [] })).transformadas++;
       const t2 = { cap: cap6, id: g.id, chave: g.chave, dono: g.dono, descricao: g.descricao, escala: g.escala, tipo: g.tipo, paraNome: g.paraNome, de: g.estado, para, causa, ...extra };
       g.estado = para;
       g.atualizadoEm = cap6;
@@ -14144,11 +14173,20 @@ N11.extincao 0.5: sumir desaparecer
       if (g.estado === "ativo") this.transicao(g, "andamento", cap6, "primeira tentativa");
     }
     /** Muda o objeto (informação nova): o antigo fica "alterado" e nasce o novo, ligado a ele. */
-    alterar(g, novo, cap6, causa) {
-      this.transicao(g, "alterado", cap6, causa);
+    alterar(g, novo, cap6, causa, extra = {}) {
+      if (!this.transicao(g, "alterado", cap6, causa, extra)) return null;
       const n = this.criar({ ...novo, pai: g.pai, substitui: g.id }, cap6, causa);
       g.viraram = n.id;
       return n;
+    }
+    /**
+     * P18-C-01: mudar um objetivo permanente. Só com um acontecimento transformador (o evento e a causa): sem ele, nada muda.
+     * `novo` = null desfaz o objetivo (abandonado); com `novo`, ele muda de forma (alterado → nasce o novo, ligado).
+     */
+    transformar(g, novo, cap6, transformador) {
+      if (!transformador || !transformador.causa) return null;
+      const extra = { transformador: { evento: transformador.evento ?? null, causa: transformador.causa } };
+      return novo ? this.alterar(g, novo, cap6, transformador.causa, extra) : this.transicao(g, "abandonado", cap6, transformador.causa, extra);
     }
     /**
      * Reavalia todos os objetivos abertos contra o mundo. Devolve as transições que aconteceram.
@@ -14162,7 +14200,13 @@ N11.extincao 0.5: sumir desaparecer
           const porOutro = g.dono && mundo2.ultimoAgente && mundo2.ultimoAgente !== g.dono && g.tipo !== "promessa" && g.aceitaOutro !== false && g.checarAutor;
           t2 = this.transicao(g, porOutro ? "cumpridoPorOutro" : "concluido", cap6, causa, porOutro ? { quem: mundo2.ultimoAgente } : {});
         } else if (g.impossivel && g.impossivel(mundo2)) t2 = this.transicao(g, "impossivel", cap6, causa);
-        else if (g.prazo && cap6 > g.prazo) t2 = this.transicao(g, "frustrado", cap6, "prazo vencido");
+        else if (g.validoEnquanto && !g.validoEnquanto(mundo2)) {
+          t2 = this.transicao(g, "expirado", cap6, g.motivoValidade || "a condição que o sustentava acabou");
+          if (t2) this.mudancas.expirados++;
+        } else if (g.expiraEm != null && cap6 > g.expiraEm) {
+          t2 = this.transicao(g, "expirado", cap6, "a hora passou");
+          if (t2) this.mudancas.expirados++;
+        } else if (g.prazo && cap6 > g.prazo) t2 = this.transicao(g, "frustrado", cap6, "prazo vencido");
         else if (!g.semAbandono && g.escala !== "longo" && g.tipo !== "ameaca" && g.tipo !== "promessa" && g.falhas >= (g.escala === "curto" ? 2 : 5) && g.custo > g.valor * 1.5) t2 = this.transicao(g, "abandonado", cap6, "falhas e custo maiores que o valor");
         else if (g.pre && !g.pre(mundo2)) {
           if (g.estado !== "suspenso") t2 = this.transicao(g, "suspenso", cap6, g.motivoPre || "falta uma condição");
@@ -14203,7 +14247,8 @@ N11.extincao 0.5: sumir desaparecer
       abandonado: [`${S} desistiu de ${d}; custava mais do que valia.`],
       impossivel: [`Já não havia como ${d}: ${t2.causa}.`],
       cumpridoPorOutro: [`${Q} fez o que ${S} queria: ${d}.`],
-      substituido: [`${cap12(d)} ficou para trás, trocado por algo mais urgente.`]
+      substituido: [`${cap12(d)} ficou para trás, trocado por algo mais urgente.`],
+      expirado: [`A vontade de ${d} passou junto com o que a sustentava.`, `${cap12(d)} já não fazia sentido: ${t2.causa}.`]
     }[t2.para] || [];
     return F.length ? esc2 ? esc2(F, "tr" + t2.para) : F[0] : null;
   }
@@ -18128,7 +18173,7 @@ N11.extincao 0.5: sumir desaparecer
   var CONDICOES2 = /* @__PURE__ */ new Set(["condicao_necessaria", "condicao_suficiente", "dependencia"]);
   var SIGNIFICATIVOS = /* @__PURE__ */ new Set(["resolver_cena", "ferir", "morrer", "interferir", "desmentir", "curar", "escolher", "consequencia"]);
   var palavras3 = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").split(/[^a-z]+/).filter((w) => w.length >= 5);
-  var FINAIS_OBJ = /* @__PURE__ */ new Set(["concluido", "frustrado", "abandonado", "impossivel", "cumpridoPorOutro", "substituido", "alterado", "cancelado", "cumprido"]);
+  var FINAIS_OBJ = /* @__PURE__ */ new Set(["concluido", "frustrado", "abandonado", "impossivel", "cumpridoPorOutro", "substituido", "alterado", "cancelado", "cumprido", "expirado"]);
   function criarGrafoCausal(nucleo, { semPoda = false, motivos = null } = {}) {
     const arestas = [];
     const entrada = /* @__PURE__ */ new Map();
@@ -21503,14 +21548,16 @@ N11.extincao 0.5: sumir desaparecer
   __export(metas_exports, {
     DURABILIDADE: () => DURABILIDADE,
     PAPEIS_OPOSICAO: () => PAPEIS_OPOSICAO,
+    PESO_DURABILIDADE: () => PESO_DURABILIDADE,
     criarMetas: () => criarMetas,
     papelDeOposicao: () => papelDeOposicao,
     pesoObjetivo: () => pesoObjetivo
   });
   var DURABILIDADE = { curto: 1, medio: 2, longo: 3 };
+  var PESO_DURABILIDADE = { momentaneo: 1, temporario: 1, duradouro: 2, permanente: 3 };
   function pesoObjetivo(g, cap6, urgencia = 0) {
     if (!g) return 0;
-    return +((g.valor ?? 6) * (DURABILIDADE[g.escala] || 1) + urgencia + (g.aposta ? 3 : 0) + (g.prazo && cap6 != null ? Math.max(0, 4 - (g.prazo - cap6)) : 0)).toFixed(1);
+    return +((g.valor ?? 6) * ((g.escala ? DURABILIDADE[g.escala] : PESO_DURABILIDADE[g.durabilidade]) || 1) + urgencia + (g.aposta ? 3 : 0) + (g.prazo && cap6 != null ? Math.max(0, 4 - (g.prazo - cap6)) : 0)).toFixed(1);
   }
   var APOSTA = {
     luta: ["alguém ia sair ferido por culpa dele", "quem estava atrás dele pagaria pelo erro", "a maldição continuaria solta"],
@@ -24527,7 +24574,7 @@ ${corpo.join("\n\n")}`;
   var ACONTECIMENTOS = /* @__PURE__ */ new Set(["resolver_cena", "consequencia", "ferir", "curar", "morrer", "mentir", "desmentir", "interferir", "escolher", "agir_fora_de_cena", "destruir", "emprestar", "devolver", "transferir_propriedade", "guardar_segredo", "evidencia_contraria"]);
   var PESO = { morrer: 5, resolver_cena: 4, consequencia: 3, ferir: 3, mentir: 3, desmentir: 3, destruir: 3, interferir: 2, escolher: 2, guardar_segredo: 2, curar: 2, evidencia_contraria: 2, agir_fora_de_cena: 1, emprestar: 1, devolver: 1, transferir_propriedade: 1 };
   var MUDANCAS = /* @__PURE__ */ new Set(["fisico", "dono", "esta_em", "relacao", "objetivo", "estado", "destruido", "proprietario", "contido"]);
-  var FINAIS3 = /* @__PURE__ */ new Set(["concluido", "cumprido", "frustrado", "abandonado", "cancelado", "impossivel", "cumpridoPorOutro", "substituido", "alterado"]);
+  var FINAIS3 = /* @__PURE__ */ new Set(["concluido", "cumprido", "frustrado", "abandonado", "cancelado", "impossivel", "cumpridoPorOutro", "substituido", "alterado", "expirado"]);
   function nomeador(N) {
     return (x) => typeof x === "string" && x.startsWith("ent_") ? N.entidadePorId?.(x)?.nome ?? x : x ?? null;
   }
@@ -25573,7 +25620,7 @@ ${corpo.join("\n\n")}`;
     for (const [t2, re] of PISTAS_TIPO) if (re.test(d)) return t2;
     return DESEJO_TIPO[g.desejo] || "pessoal";
   }
-  var FINAIS4 = { concluido: "resolvido", cumpridoPorOutro: "resolvido", frustrado: "frustrado", abandonado: "abandonado", impossivel: "impossivel", substituido: "substituido", alterado: "substituido" };
+  var FINAIS4 = { concluido: "resolvido", cumpridoPorOutro: "resolvido", frustrado: "frustrado", abandonado: "abandonado", impossivel: "impossivel", substituido: "substituido", expirado: "abandonado", alterado: "substituido" };
   var DECISIVOS = /* @__PURE__ */ new Set(["concluido", "cumpridoPorOutro", "frustrado", "impossivel"]);
   function criarArcos({ nomeDe = (x) => x, limiteAdormecido = 8 } = {}) {
     const arcos = /* @__PURE__ */ new Map();
@@ -26936,7 +26983,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "5.2.0";
+  var VERSAO_CHECKPOINT = "5.3.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v) => verboDoMundo(v.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v) => !verboDoMundo(v.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -30766,6 +30813,15 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       duracao: cont.duracao || null,
       motivosNarrados: MOTIVO_NARRADO.relatorio(),
       /* P18-B-03 */
+      objetivosDuraveis: (() => {
+        const pd = {}, pm = {};
+        for (const g of E2.O.lista) {
+          pd[g.durabilidade] = (pd[g.durabilidade] || 0) + 1;
+          pm[g.mutabilidade] = (pm[g.mutabilidade] || 0) + 1;
+        }
+        return { porDurabilidade: pd, porMutabilidade: pm, recusadas: E2.O.mudancas?.recusadas || 0, transformadas: E2.O.mudancas?.transformadas || 0, expirados: E2.O.mudancas?.expirados || 0, recusas: (E2.O.mudancas?.recusas || []).slice(-5) };
+      })(),
+      /* P18-C-01 */
       situacoesCompostas: !EXP.semCenasPorSituacao ? { compostas: SIT.compostas, invalidas: SIT.invalidas, usadas: SIT.usadas, narradas: SIT.narradas, porConflito: { ...SIT.porConflito }, ultimas: SIT.ultimas.slice() } : null,
       /* P12-A-01 */
       dramatizacao: EXP.semDramatizacao ? null : { dramatizadas: 0, semFala: 0, porAto: {}, ...cont.dramatizacao, ultimas: cont.dramatizacao?.ultimas || [] },

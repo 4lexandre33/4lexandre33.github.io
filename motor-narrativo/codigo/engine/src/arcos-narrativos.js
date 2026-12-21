@@ -64,7 +64,7 @@ export function tipoDeArco(g) {
   return DESEJO_TIPO[g.desejo] || 'pessoal';
 }
 
-const FINAIS = { concluido: 'resolvido', cumpridoPorOutro: 'resolvido', frustrado: 'frustrado', abandonado: 'abandonado', impossivel: 'impossivel', substituido: 'substituido', alterado: 'substituido' };
+const FINAIS = { concluido: 'resolvido', cumpridoPorOutro: 'resolvido', frustrado: 'frustrado', abandonado: 'abandonado', impossivel: 'impossivel', substituido: 'substituido', expirado: 'abandonado', alterado: 'substituido' };
 const DECISIVOS = new Set(['concluido', 'cumpridoPorOutro', 'frustrado', 'impossivel']); // abandono e substituição interrompem: sem clímax
 
 /**

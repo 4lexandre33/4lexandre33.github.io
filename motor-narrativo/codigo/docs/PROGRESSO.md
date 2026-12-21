@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-21 · v5.3.0 · Especificação mestra v6, incremento 103 (vontades que duram e vontades que passam)
+
+Agora cada objetivo de um personagem diz quanto tempo dura e se pode mudar. Ele pode ser de um instante, de uma fase, de muito tempo ou da vida toda. Pode também ser fixo, revisável ou válido só enquanto algo durar. Um objetivo de vida, como vingar o irmão, não pode simplesmente ser largado: o motor recusa, a menos que aconteça algo que transforme o personagem, e isso fica registrado com o motivo. Já "ficar em casa enquanto chove" acaba sozinho quando a chuva para. O livro não mudou: é uma garantia nova por baixo.
+
 ## 2026-12-21 · v5.2.0 · Especificação mestra v6, incremento 102 (cenas que nascem da situação)
 
 Antes, as conversas de cada capítulo seguiam uma lista fixa, com quem estivesse por perto. Agora o motor olha a situação do momento: quem quer o quê, quem desconfia de quem, quem está ferido, onde dá para a cena acontecer. Com isso ele monta a cena: se Geto quer atrair Gojo para o seu lado, a cena vira um encontro político com Geto. Se Shoko está cuidando de feridos e Gojo se machucou, vira uma cena de cura. Nas comparações, os livros ganharam força emocional nos testes longos. Nenhuma medida piorou de forma clara, mas a naturalidade do texto oscilou um pouco para baixo, e vou acompanhar.

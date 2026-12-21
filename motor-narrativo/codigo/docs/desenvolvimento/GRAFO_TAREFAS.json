@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-21T18:19:37.934Z",
+ "gerado": "2026-12-21T21:25:37.511Z",
  "estados": [
   "pendente",
   "pronta",
@@ -4139,8 +4139,14 @@
    "estimativaComplexidade": 5
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/situacoes.test.js › situação = agentes + objetivos + recursos + restrições + conflito",
+     "data": "2026-12-21"
+    }
+   ],
    "id": "P12-A",
    "fase": "P12",
    "titulo": "Composição de situações integrada",
@@ -18371,8 +18377,14 @@
    "estimativaComplexidade": 2
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/objetivos-duraveis.test.js › durabilidade e mutabilidade dos objetivos",
+     "data": "2026-12-21"
+    }
+   ],
    "id": "P18-C-01",
    "fase": "P18",
    "titulo": "durabilidade e mutabilidade dos objetivos",

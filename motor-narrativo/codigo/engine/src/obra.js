@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '5.2.0';
+export const VERSAO_CHECKPOINT = '5.3.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario, adaptarDados } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -1947,7 +1947,7 @@ export function* gerarObra(opcoes = {}) {
   // Parte 27: continuidade (relógio, presença, exceções, preparação e pagamento, consequências, mentiras, pendências)
   const continuidade = {
     relogio: REL.exportar(), narrador: NARRADOR, genero: opcoes.genero || U.genero || 'realista',
-    saturacao: cont.saturacao || null, retorica: cont.retorica || null, pragmatica: cont.pragmatica || null, duracao: cont.duracao || null, motivosNarrados: MOTIVO_NARRADO.relatorio(), /* P18-B-03 */ situacoesCompostas: !EXP.semCenasPorSituacao ? { compostas: SIT.compostas, invalidas: SIT.invalidas, usadas: SIT.usadas, narradas: SIT.narradas, porConflito: { ...SIT.porConflito }, ultimas: SIT.ultimas.slice() } : null, /* P12-A-01 */ dramatizacao: EXP.semDramatizacao ? null : { dramatizadas: 0, semFala: 0, porAto: {}, ...cont.dramatizacao, ultimas: cont.dramatizacao?.ultimas || [] }, finalidadesDescricao: cont.finalidades || null, descricoesSemFinalidade: cont.descricoesSemFinalidade || 0, // v4.60–61
+    saturacao: cont.saturacao || null, retorica: cont.retorica || null, pragmatica: cont.pragmatica || null, duracao: cont.duracao || null, motivosNarrados: MOTIVO_NARRADO.relatorio(), /* P18-B-03 */ objetivosDuraveis: (() => { const pd = {}, pm = {}; for (const g of E.O.lista) { pd[g.durabilidade] = (pd[g.durabilidade] || 0) + 1; pm[g.mutabilidade] = (pm[g.mutabilidade] || 0) + 1; } return { porDurabilidade: pd, porMutabilidade: pm, recusadas: E.O.mudancas?.recusadas || 0, transformadas: E.O.mudancas?.transformadas || 0, expirados: E.O.mudancas?.expirados || 0, recusas: (E.O.mudancas?.recusas || []).slice(-5) }; })(), /* P18-C-01 */ situacoesCompostas: !EXP.semCenasPorSituacao ? { compostas: SIT.compostas, invalidas: SIT.invalidas, usadas: SIT.usadas, narradas: SIT.narradas, porConflito: { ...SIT.porConflito }, ultimas: SIT.ultimas.slice() } : null, /* P12-A-01 */ dramatizacao: EXP.semDramatizacao ? null : { dramatizadas: 0, semFala: 0, porAto: {}, ...cont.dramatizacao, ultimas: cont.dramatizacao?.ultimas || [] }, finalidadesDescricao: cont.finalidades || null, descricoesSemFinalidade: cont.descricoesSemFinalidade || 0, // v4.60–61
     chegadasNarradas: cont.chegadasNarradas, falasDeAusentesSemReparo: cont.falasDeAusentesSemReparo, curasPeloTempo: cont.curasPeloTempo, prenuncios: cont.prenuncios,
     cobrancas: cont.cobrancas, cobrancasPendentes: agenda.length, mentiras: cont.mentiras, ironias: cont.ironias, exposicoesFocalizadas: cont.exposicoesFocalizadas,
     excecoes: { usadas: mundo.excecoesUsadas, narradas: cont.excecoesNarradas, orcamentoPor10Caps: mundo.orcamentoExcecoes.limite },

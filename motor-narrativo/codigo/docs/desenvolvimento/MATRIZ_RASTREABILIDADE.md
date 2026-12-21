@@ -103,8 +103,8 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-100 | AVALIAÇÃO MULTIOBJETIVO | P11-C | pendente | não | — |
 | REQ-SEC-101 | REESCRITA REAL EM MÚLTIPLOS NÍVEIS | P11-D | pendente | não | — |
 | REQ-SEC-102 | CONFIRMAÇÃO APÓS VALIDAÇÃO | P11-E | pendente | não | — |
-| REQ-SEC-103 | SATURAÇÃO NARRATIVA IDENTIFICADA | P12-A, P09-G | pendente, pendente | não | — |
-| REQ-SEC-104 | COMPOSIÇÃO DE SITUAÇÕES | P12-A | pendente | não | — |
+| REQ-SEC-103 | SATURAÇÃO NARRATIVA IDENTIFICADA | P12-A, P09-G | concluida, pendente | não | tests/integracao/situacoes.test.js › situação = agentes + objetivos + recursos + restrições + conflito |
+| REQ-SEC-104 | COMPOSIÇÃO DE SITUAÇÕES | P12-A | concluida | sim | tests/integracao/situacoes.test.js › situação = agentes + objetivos + recursos + restrições + conflito |
 | REQ-SEC-105 | OPERADORES DE CRIATIVIDADE | P12-B | pendente | não | — |
 | REQ-SEC-106 | GERAÇÃO DE CONCEITOS NOVOS | P12-C | pendente | não | — |
 | REQ-SEC-107 | EXPLORAÇÃO PROBABILÍSTICA CONTROLADA | P12-D | pendente | não | — |

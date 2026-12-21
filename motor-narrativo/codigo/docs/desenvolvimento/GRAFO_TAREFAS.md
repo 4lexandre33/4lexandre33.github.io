@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.2.0
+- **Versão do motor:** 5.3.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-21T18:19:37.934Z
+- **Grafo gerado em:** 2026-12-21T21:25:37.511Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 269 de 417
-- **Requisitos:** 206, satisfeitos 141 (68,4%)
-- **Por estado:** concluida 269 · pendente 147 · implementada 1
+- **Concluídas:** 271 de 417
+- **Requisitos:** 206, satisfeitos 142 (68,9%)
+- **Por estado:** concluida 271 · pendente 145 · implementada 1
 
 ## Como usar (Claude Code)
 
@@ -38,17 +38,17 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [ ] | [P09](#fase-p09) | GERAÇÃO DE LINGUAGEM NATURAL | 21 | 3 |
 | [ ] | [P10](#fase-p10) | DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA | 12 | 3 |
 | [ ] | [P11](#fase-p11) | CRÍTICA, AVALIAÇÃO E REESCRITA | 16 | 5 |
-| [ ] | [P12](#fase-p12) | CRIATIVIDADE COMBINATÓRIA E PROBABILIDADES | 8 | 1 |
+| [ ] | [P12](#fase-p12) | CRIATIVIDADE COMBINATÓRIA E PROBABILIDADES | 8 | 2 |
 | [ ] | [P13](#fase-p13) | UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO | 13 | 3 |
 | [ ] | [P14](#fase-p14) | APRENDIZADO E ADAPTAÇÃO | 6 | 0 |
 | [ ] | [P15](#fase-p15) | ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO | 18 | 9 |
 | [ ] | [P16](#fase-p16) | TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA | 19 | 5 |
 | [ ] | [P17](#fase-p17) | AUDITORIA FINAL E CONCLUSÃO INTEGRAL | 8 | 0 |
-| [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 8 |
+| [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 9 |
 
 ## Próximas tarefas prontas
 
-- [ ] `P18-C-01` (P0) durabilidade e mutabilidade dos objetivos
+- [ ] `P18-C-02` (P0) reavaliação contínua com compromisso e custo de abandono
 - [ ] `P18-I-01` (P0) registro de atributos em famílias, declarado em dados
 - [ ] `P08-D-01` (P1) primeira pessoa e terceira limitada restringem o que é dito
 - [ ] `P08-E-01` (P1) controle do que o leitor sabe decide revelações
@@ -64,6 +64,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - [ ] `KB-D-01` (P2) bibliotecas de situações, conflitos e dilemas com pré-condições
 - [ ] `P09-B-01` (P2) realização intenção → frame → sintaxe → morfologia
 - [ ] `P10-B-01` (P2) 26 atos de fala com conteúdo, intenção e efeitos
+- [ ] `P12-B-01` (P2) 15 operadores criativos sobre estruturas semânticas
 
 # Fases, macrotarefas e subtarefas
 
@@ -10589,11 +10590,11 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P12
 
-**CRIATIVIDADE COMBINATÓRIA E PROBABILIDADES** — 1 de 8 tarefas concluídas.
+**CRIATIVIDADE COMBINATÓRIA E PROBABILIDADES** — 2 de 8 tarefas concluídas.
 
-### [ ] P12-A · Composição de situações integrada
+### [x] P12-A · Composição de situações integrada
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P12-A`
 - **Tipo:** macrotarefa
 - **Fase:** P12 — CRIATIVIDADE COMBINATÓRIA E PROBABILIDADES
@@ -10610,15 +10611,16 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/criatividade.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] todas as subtarefas concluídas com evidência
-  - [ ] requisitos da tarefa satisfeitos
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/situacoes.test.js › situação = agentes + objetivos + recursos + restrições + conflito`
+  - [x] `tests/integracao/situacoes.test.js › situação = agentes + objetivos + recursos + restrições + conflito`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/situacoes.test.js › situação = agentes + objetivos + recursos + restrições + conflito` (2026-12-21)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [x] P12-A-01 · situação = agentes + objetivos + recursos + restrições + conflito
@@ -10664,7 +10666,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 4
 - **Seções da especificação mestra:** 105
 - **Descrição:** Operadores criativos — requisitos: OPERADORES DE CRIATIVIDADE
-- **Dependências:** `P12-A` (pendente), `P12-B-01` (pendente)
+- **Dependências:** `P12-A` (concluída), `P12-B-01` (pendente)
 - **Subtarefas:** `P12-B-01`
 - **Requisitos:** `REQ-SEC-105`
 - **Arquivos afetados:** `engine/src/criatividade.js`
@@ -10694,7 +10696,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Operadores criativos: 15 operadores criativos sobre estruturas semânticas.
-- **Dependências:** `P12-A` (pendente)
+- **Dependências:** `P12-A` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-105`
 - **Arquivos afetados:** `engine/src/criatividade.js`
@@ -12783,7 +12785,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P18
 
-**AGÊNCIA MOTIVACIONAL UNIFICADA** — 8 de 51 tarefas concluídas.
+**AGÊNCIA MOTIVACIONAL UNIFICADA** — 9 de 51 tarefas concluídas.
 
 ### [x] P18-A · Fontes motivacionais e critérios de avaliação
 
@@ -13048,7 +13050,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 8
 - **Seções da especificação mestra:** 146
 - **Descrição:** Objetivos com durabilidade, mutabilidade e reavaliação — requisitos: OBJETIVOS COM DURABILIDADE, MUTABILIDADE E REAVALIAÇÃO CONTÍNUA
-- **Dependências:** `P18-B` (concluída), `P18-C-01` (pendente), `P18-C-02` (pendente), `P18-C-03` (pendente)
+- **Dependências:** `P18-B` (concluída), `P18-C-01` (concluída), `P18-C-02` (pendente), `P18-C-03` (pendente)
 - **Subtarefas:** `P18-C-01`, `P18-C-02`, `P18-C-03`
 - **Requisitos:** `REQ-SEC-146`
 - **Arquivos afetados:** `engine/src/objetivos.js`, `engine/src/metas.js`
@@ -13067,9 +13069,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:** —
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P18-C-01 · durabilidade e mutabilidade dos objetivos
+#### [x] P18-C-01 · durabilidade e mutabilidade dos objetivos
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P18-C-01`
 - **Tipo:** subtarefa
 - **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
@@ -13085,15 +13087,16 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/objetivos.js`, `engine/src/metas.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] momentâneo, temporário, duradouro, permanente × imutável, revisável, condicional
-  - [ ] permanente só muda por acontecimento transformador com causa; temporário expira com a condição
+  - [x] momentâneo, temporário, duradouro, permanente × imutável, revisável, condicional
+  - [x] permanente só muda por acontecimento transformador com causa; temporário expira com a condição
 - **Testes obrigatórios:**
-  - [ ] `tests/agencia/objetivos-duraveis.test.js › durabilidade e mutabilidade dos objetivos`
+  - [x] `tests/agencia/objetivos-duraveis.test.js › durabilidade e mutabilidade dos objetivos`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/agencia/objetivos-duraveis.test.js › durabilidade e mutabilidade dos objetivos` (2026-12-21)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [ ] P18-C-02 · reavaliação contínua com compromisso e custo de abandono
@@ -13108,7 +13111,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Objetivos com durabilidade, mutabilidade e reavaliação: reavaliação contínua com compromisso e custo de abandono.
-- **Dependências:** `P18-B` (concluída), `P18-C-01` (pendente)
+- **Dependências:** `P18-B` (concluída), `P18-C-01` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-146`
 - **Arquivos afetados:** `engine/src/objetivos.js`, `engine/src/metas.js`
@@ -14059,7 +14062,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 26
 - **Seções da especificação mestra:** 154
 - **Descrição:** Dramaturgia: do motivo ao drama — requisitos: DRAMATURGIA: DO MOTIVO AO DRAMA
-- **Dependências:** `P18-D` (pendente), `P12-A` (pendente), `P07-A` (concluída), `P18-K-01` (pendente), `P18-K-02` (pendente), `P18-K-03` (pendente), `P18-K-04` (pendente), `P18-K-05` (pendente), `P18-K-06` (pendente), `P18-K-07` (pendente), `P18-K-08` (pendente)
+- **Dependências:** `P18-D` (pendente), `P12-A` (concluída), `P07-A` (concluída), `P18-K-01` (pendente), `P18-K-02` (pendente), `P18-K-03` (pendente), `P18-K-04` (pendente), `P18-K-05` (pendente), `P18-K-06` (pendente), `P18-K-07` (pendente), `P18-K-08` (pendente)
 - **Subtarefas:** `P18-K-01`, `P18-K-02`, `P18-K-03`, `P18-K-04`, `P18-K-05`, `P18-K-06`, `P18-K-07`, `P18-K-08`
 - **Requisitos:** `REQ-SEC-154`
 - **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/enredo.js`, `engine/src/metas.js`, `engine/src/objetivos.js`
@@ -14095,7 +14098,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Dramaturgia: do motivo ao drama: conflito nasce de objetivos incompatíveis, com apostas ditas antes.
-- **Dependências:** `P18-D` (pendente), `P12-A` (pendente), `P07-A` (concluída)
+- **Dependências:** `P18-D` (pendente), `P12-A` (concluída), `P07-A` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-154`
 - **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/enredo.js`, `engine/src/metas.js`, `engine/src/objetivos.js`
@@ -14124,7 +14127,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Dramaturgia: do motivo ao drama: escalada por tentativa e desfecho.
-- **Dependências:** `P18-D` (pendente), `P12-A` (pendente), `P07-A` (concluída), `P18-K-01` (pendente)
+- **Dependências:** `P18-D` (pendente), `P12-A` (concluída), `P07-A` (concluída), `P18-K-01` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-154`
 - **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/enredo.js`, `engine/src/metas.js`, `engine/src/objetivos.js`
@@ -14153,7 +14156,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Dramaturgia: do motivo ao drama: viradas por condição e clímax pela escolha do protagonista.
-- **Dependências:** `P18-D` (pendente), `P12-A` (pendente), `P07-A` (concluída), `P18-K-02` (pendente)
+- **Dependências:** `P18-D` (pendente), `P12-A` (concluída), `P07-A` (concluída), `P18-K-02` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-154`
 - **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/enredo.js`, `engine/src/metas.js`, `engine/src/objetivos.js`
@@ -14182,7 +14185,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Dramaturgia: do motivo ao drama: cena e sequela.
-- **Dependências:** `P18-D` (pendente), `P12-A` (pendente), `P07-A` (concluída), `P18-K-01` (pendente)
+- **Dependências:** `P18-D` (pendente), `P12-A` (concluída), `P07-A` (concluída), `P18-K-01` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-154`
 - **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/enredo.js`, `engine/src/metas.js`, `engine/src/objetivos.js`
@@ -14211,7 +14214,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Dramaturgia: do motivo ao drama: arco interno para qualquer universo.
-- **Dependências:** `P18-D` (pendente), `P12-A` (pendente), `P07-A` (concluída), `P18-B` (concluída)
+- **Dependências:** `P18-D` (pendente), `P12-A` (concluída), `P07-A` (concluída), `P18-B` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-154`
 - **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/enredo.js`, `engine/src/metas.js`, `engine/src/objetivos.js`
@@ -14240,7 +14243,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Dramaturgia: do motivo ao drama: oposição com agência.
-- **Dependências:** `P18-D` (pendente), `P12-A` (pendente), `P07-A` (concluída), `P18-K-01` (pendente)
+- **Dependências:** `P18-D` (pendente), `P12-A` (concluída), `P07-A` (concluída), `P18-K-01` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-154`
 - **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/enredo.js`, `engine/src/metas.js`, `engine/src/objetivos.js`
@@ -14269,7 +14272,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Dramaturgia: do motivo ao drama: investimento do leitor e surpresa justa.
-- **Dependências:** `P18-D` (pendente), `P12-A` (pendente), `P07-A` (concluída), `P18-K-03` (pendente)
+- **Dependências:** `P18-D` (pendente), `P12-A` (concluída), `P07-A` (concluída), `P18-K-03` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-154`
 - **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/enredo.js`, `engine/src/metas.js`, `engine/src/objetivos.js`
@@ -14298,7 +14301,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Dramaturgia: do motivo ao drama: subtramas entrelaçadas que convergem.
-- **Dependências:** `P18-D` (pendente), `P12-A` (pendente), `P07-A` (concluída), `P18-K-03` (pendente)
+- **Dependências:** `P18-D` (pendente), `P12-A` (concluída), `P07-A` (concluída), `P18-K-03` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-154`
 - **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/enredo.js`, `engine/src/metas.js`, `engine/src/objetivos.js`
@@ -14519,9 +14522,9 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [ ] **REQ-SEC-102** (seção 102) CONFIRMAÇÃO APÓS VALIDAÇÃO — obrigatório
   - tarefas: `P11-E` (pendente)
 - [ ] **REQ-SEC-103** (seção 103) SATURAÇÃO NARRATIVA IDENTIFICADA — obrigatório
-  - tarefas: `P12-A` (pendente), `P09-G` (pendente)
-- [ ] **REQ-SEC-104** (seção 104) COMPOSIÇÃO DE SITUAÇÕES — obrigatório
-  - tarefas: `P12-A` (pendente)
+  - tarefas: `P12-A` ✓, `P09-G` (pendente)
+- [x] **REQ-SEC-104** (seção 104) COMPOSIÇÃO DE SITUAÇÕES — obrigatório
+  - tarefas: `P12-A` ✓
 - [ ] **REQ-SEC-105** (seção 105) OPERADORES DE CRIATIVIDADE — obrigatório
   - tarefas: `P12-B` (pendente)
 - [ ] **REQ-SEC-106** (seção 106) GERAÇÃO DE CONCEITOS NOVOS — obrigatório
@@ -16840,6 +16843,7 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 
 ### 2026-12-21
 
+- [x] `P12-A` — teste: `tests/integracao/situacoes.test.js › situação = agentes + objetivos + recursos + restrições + conflito`
 - [x] `P12-A-01` — teste: `tests/integracao/situacoes.test.js › situação = agentes + objetivos + recursos + restrições + conflito`
 - [x] `P18-B` — teste: `tests/agencia/porques.test.js › toda intenção voluntária com cadeia de motivos até a raiz`
 - [x] `P18-B` — teste: `tests/agencia/porques.test.js › níveis SER a AÇÃO para todos os agentes de qualquer universo`
@@ -16847,6 +16851,7 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `P18-B-01` — teste: `tests/agencia/porques.test.js › toda intenção voluntária com cadeia de motivos até a raiz`
 - [x] `P18-B-02` — teste: `tests/agencia/porques.test.js › níveis SER a AÇÃO para todos os agentes de qualquer universo`
 - [x] `P18-B-03` — teste: `tests/agencia/porques.test.js › consultas por quê e para quê ligadas ao grafo causal`
+- [x] `P18-C-01` — teste: `tests/agencia/objetivos-duraveis.test.js › durabilidade e mutabilidade dos objetivos`
 
 ## Reavaliações do grafo (texto integral de PROGRESSO.md)
 
@@ -16886,4 +16891,5 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 138. **A cadeia nasce da fonte, e a fonte dá a raiz** (P18-B-01): em vez de um grafo de motivos separado, a cadeia de cada ação é montada na hora a partir do que já existe (ação, objetivo, SER do perfil, fonte com gatilho) e é verificada antes de ser registrada. A raiz é o tipo da fonte. Assim, nenhuma ação fica sem porquê, porque a fonte padrão sem nada aceso é o impulso, cuja raiz é instinto, e nenhuma cadeia pode ter ciclo, porque cada nível só aponta para cima. Repetir, mesmo muito, é hábito; compulsão exige dissonância.
 139. **Perfil é dado do universo; sem dado, nasce da ficha** (P18-B-02): o perfil motivacional sai do código e vai para o pacote (`perfis.json`). Quando o universo não o traz, ele é gerado do que a ficha já tem: traços em adjetivos, metas e papel. A meta vira PROJETO e a identidade por trás dela vira SER, em texto distinto, para que a cadeia tenha os dois níveis. O universo que declara perfis decide quem os tem, e o resto fica como figurante, para o piloto não mudar.
 140. **O porquê inteiro por dentro, o subtexto atrás de experimento** (P18-B-03): as consultas por quê e para quê saem do índice das cadeias, e o grafo causal as recebe por uma função, não por cópia. Assim o grafo não guarda motivo nenhum, só pergunta. A política do narrador (revelar na primeira vez, subtexto na repetição, proporção limitada) existe e mede por padrão. Ela só passa a decidir o texto com `subtextoDeMotivo`, porque narrar a repetição que antes era recusada muda o capítulo inteiro (efeito borboleta) e nenhuma das três variantes passou em "melhorar sem piorar" nos dois tamanhos. Para o subtexto virar padrão, falta a seção 146 (reavaliação) dar à repetição um conteúdo novo para narrar.
+142. **Mudar de vontade é diferente de não conseguir** (P18-C-01): o permanente imutável recusa desistir, trocar ou mudar de forma sem um acontecimento transformador com causa. Fracassar, ficar impossível ou expirar pela própria condição não são mudanças de vontade e passam. A classificação é derivada do que já existe (escala, tipo, condição), e as regras novas só valem para o declarado. Assim o motor ganha a garantia sem mudar uma vírgula do texto.
 

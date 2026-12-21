@@ -397,7 +397,7 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
   /** v4.4 · BUG-031: saem da memória as relações encerradas em capítulos ≤ ateCap e as permanentes (saber, tentar, vínculo)
    * começadas até lá — só consultas de história as liam; ficam as funcionais abertas (podem ser encerradas) e as crenças
    * abertas (podem ser desmentidas). Devolve as que saíram, para quem as arquiva. */
-  const OBJ_FINAIS = new Set(['concluido', 'frustrado', 'abandonado', 'impossivel', 'cumpridoPorOutro', 'substituido', 'alterado', 'cancelado', 'cumprido']);
+  const OBJ_FINAIS = new Set(['concluido', 'frustrado', 'abandonado', 'impossivel', 'cumpridoPorOutro', 'substituido', 'alterado', 'cancelado', 'cumprido', 'expirado']);
   function paginarRelacoes(ateCap) {
     const saem = []; for (const [n, r] of relacoes) if (r.fim ? r.fim.cap <= ateCap : (r.inicio.cap <= ateCap && r.p !== 'cre' && !FUNCIONAIS.has(r.p.split('.')[0]))) { relacoes.delete(n); saem.push(r); if (!r.fim) abertasFora++; }
     // v4.12 · BUG-031-01: objetivo em estado final não muda mais — a relação aberta, a entrada da projeção e a ficha da entidade
