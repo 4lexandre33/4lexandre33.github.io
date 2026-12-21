@@ -2,6 +2,58 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 102 · 2026-12-21 · v5.2.0 · P12-A-01 (situação = agentes + objetivos + recursos + restrições + conflito)
+
+- **Antes:** `compor` (v4.0) sorteava peças soltas (quem, ação, obstáculo, lugar, consequência) e só aparecia no relatório (`criatividade.ideias`). As cenas do capítulo vinham das listas fixas de cada tipo de capítulo, com a conversa genérica preenchida por quem estivesse à mão.
+- **O que foi feito:**
+  - **Novo `comporSituacao` em `criatividade.js`.** Ele monta a situação com o que existe na obra agora:
+    - **agentes:** o protagonista e um agente vivo com objetivo, vindo de `agentes.paraSituacao`, a nova API com objetivo atual, recursos, relação com G e fonte;
+    - **objetivos:** o do outro e o do protagonista;
+    - **recursos:** os de cada um;
+    - **restrições:** vivo, lugar do universo compatível com a cena e protagonista ferido (não treina; o cuidado vira cura);
+    - **conflito:** oposição (hostilidade ou antagonista), disputa (o objetivo do outro tem o protagonista como alvo), divergência (desconfiança) ou cooperação;
+    - **informação:** se o protagonista sabe o que o outro quer;
+    - **consequências:** as possíveis pelo tipo de conflito.
+  - **Tipo de cena:** sai da categoria do objetivo (política → política, engano → segredo, estudo → investigação, ideal → aliança…). Vence a situação válida de maior força dramática: conflito, hostilidade e intensidade da fonte, menos a repetição (o mesmo outro logo em seguida perde força).
+  - **No plano, antes de qualquer evento:** em cada capítulo, a primeira conversa genérica do plano vira a cena de uma situação composta, com o tipo de cena e o participante. Assim o invariante "todo evento vem do plano" continua valendo. O sorteio da escolha usa semente própria (`…|situacao|cap`), e a história não depende da linguagem. A pausa fica, porque é o respiro do capítulo. O estado (`SIT`) entra no checkpoint, e o registro sai em `continuidade.situacoesCompostas`.
+  - **Experimentos:**
+    - a premissa em frase própria (`premissaDaSituacao`: "Geto tinha um plano próprio, atrair Gojo para o seu lado, e Gojo estava no meio dele.") fica em `premissaSituacao`;
+    - `semCenasPorSituacao` volta ao plano antigo.
+- **Caminho até a versão final:**
+  1. **Primeira versão**, que trocava a cena na hora de abri-la, com premissa:
+     - A/B: com 24 capítulos, naturalidade −0,24 ± 0,11 (t −2,2). Reprovada.
+  2. **Sem premissa, trocando conversa e pausa na hora da cena:**
+     - A/B: com 24 capítulos, emocional +0,60 ± 0,22; com 8, neutro.
+     - A suíte pegou **9 falhas**:
+       - trocar a cena depois do plano quebrava "nenhuma frase gera evento novo" e o determinismo entre sementes de linguagem;
+       - também quebrava o estado unificado e a memória por capítulo (9,02 KB/cap, contra o limite de 8,5);
+       - trocar a pausa tirava o lugar da reflexão de paralelos.
+  3. **Versão final:** a composição passou para o plano, só na conversa.
+- **A/B da versão final** (contra a v5.1):
+  - **24 capítulos:** emocional **+0,47 ± 0,23 (t +2,0)**, naturalidade −0,17 ± 0,11 (t −1,5), multi −0,017 (t −0,5);
+  - **8 capítulos:** multi −0,078 ± 0,060 (t −1,3), naturalidade −0,31 ± 0,19 (t −1,6), diversidade −0,44 ± 0,47;
+  - nenhuma queda significativa, mas a naturalidade tende a cair nos dois tamanhos. Fica de olho, e a próxima tarefa de situações deve medir isso;
+  - novas linhas de base: I24st3 e D8st3. Hash do piloto: 14b9e2da. O texto mudou nos dois universos.
+- **Correções que a mudança expôs:**
+  - **Teste do mistério:** só aceitava o plural ("nunca tiveram"), e o motor também escreve "nunca teve". O teste passou a aceitar as duas formas.
+  - **Explicação de falsa pista:** se a revisão tirasse a explicação do capítulo, ela continuava contando como narrada. Agora é reconciliada (`cont.explicacoesTiradasNaRevisao`).
+- **Achado anterior registrado (não corrigido aqui):** a falsa pista de Severo nas Ilhas de Sal diz "trazer **Gojo** para o lado dele". O objetivo `recrutar` de `enredo.js` usa `PROTAGONISTA_PILOTO`, e aparece no texto quando a explicação é narrada. Foi para LIMITACOES_CONHECIDAS.md.
+- **Nas obras:**
+  - r1 (Jujutsu): 7 situações em 12 capítulos (Geto, Toji, Kiyoshi, Megumi, Shoko), com aliança, conversa e política.
+  - r2 (Ilhas de Sal): 8 situações, com treino para Bento e conversa com Brás.
+- **Desempenho:**
+  - **Memória por estrutura:** 2,509 MB contra 2,478, dentro do ruído.
+  - **Memória por capítulo** (teste BUG-031): 8,21 KB/cap, abaixo do limite de 8,5.
+  - **Tempo:** dentro do ruído.
+- **Teste:** `tests/integracao/situacoes.test.js › situação = agentes + objetivos + recursos + restrições + conflito`. Verifica:
+  - todos os elementos tirados do estado;
+  - a cena que muda com o objetivo e com o protagonista ferido;
+  - o conflito pela relação;
+  - as três restrições que invalidam;
+  - a novidade e a premissa;
+  - na obra dos dois universos: situações usadas, combinações variadas, elementos completos, o outro no capítulo e os dois experimentos.
+- **Suíte (versão final):** 556 passaram, mais 2 falhas esperadas. **Site:** desta vez o teste completo rodou inteiro, sem estourar a memória: todos os passos, com as retomadas IDÊNTICAS e só o erro ERR_TUNNEL esperado do sandbox. A segunda parte, rodada de novo, deu nenhum erro.
+
 ## Incremento 101 · 2026-12-21 · v5.1.0 · P18-B-03 (consultas por quê e para quê ligadas ao grafo causal)
 
 - **Antes:** cada ação tinha sua cadeia de motivos (v4.99), mas não havia como perguntar "por que ele fez isso?" a partir de um acontecimento, nem "o que isto motiva?". Toda interferência de agente narrada dizia o motivo ("Kiyoshi queria controlar o herdeiro…"), sempre, inclusive na repetição. Quando a repetição era recusada pelo crítico, o ato sumia do texto.

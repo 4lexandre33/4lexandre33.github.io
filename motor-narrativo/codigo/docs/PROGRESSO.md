@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-21 · v5.2.0 · Especificação mestra v6, incremento 102 (cenas que nascem da situação)
+
+Antes, as conversas de cada capítulo seguiam uma lista fixa, com quem estivesse por perto. Agora o motor olha a situação do momento: quem quer o quê, quem desconfia de quem, quem está ferido, onde dá para a cena acontecer. Com isso ele monta a cena: se Geto quer atrair Gojo para o seu lado, a cena vira um encontro político com Geto. Se Shoko está cuidando de feridos e Gojo se machucou, vira uma cena de cura. Nas comparações, os livros ganharam força emocional nos testes longos. Nenhuma medida piorou de forma clara, mas a naturalidade do texto oscilou um pouco para baixo, e vou acompanhar.
+
 ## 2026-12-21 · v5.1.0 · Especificação mestra v6, incremento 101 (perguntar por quê e para quê)
 
 Agora dá para perguntar ao motor por que um personagem fez algo. Ele responde em camadas: a ação, o objetivo, quem a pessoa quer ser e o motivo de fundo. Também dá para perguntar o contrário: o que um objetivo faz o personagem fazer. Testei ainda um narrador mais discreto, que conta o motivo de um personagem só na primeira vez e depois deixa o leitor deduzir. Nas comparações ele não melhorou o livro (às vezes piorou um pouco), então ficou guardado como opção e o livro continua igual.

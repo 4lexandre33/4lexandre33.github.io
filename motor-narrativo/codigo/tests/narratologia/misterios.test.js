@@ -67,7 +67,7 @@ describe('perguntas narrativas', () => {
       const o = M.escreverObra({ capitulos: 30, semente: s, universo: u, palavras: 1200, leve: true }); const mm = o.narrativaAPI.NI.misterios.find((x) => x.id === 'mandante');
       expect(mm.revelacaoFinal).not.toBeNull(); expect(mm.consistente).toBe(true); for (const p of mm.pistasVerdadeiras) expect(p.narrada).toBeLessThanOrEqual(mm.revelacaoFinal.cap);
       for (const e of mm.evidenciasAmbiguas.filter((x) => x.falsa)) expect(e.explicacao).toBeTruthy();
-      for (const ex of mm.explicacoes) if (ex.narrada) { explicadas++; const c = o.capitulos[ex.narrada - 1].texto; expect(c).toMatch(/nunca tive|se explicava/); }
+      for (const ex of mm.explicacoes) if (ex.narrada) { explicadas++; const c = o.capitulos[ex.narrada - 1].texto; expect(c).toMatch(/nunca tiveram|nunca teve|se explicava/); /* v5.2: o singular ("nunca teve") também é forma do motor */ }
       for (const x of o.narrativaAPI.NI.misterios) if (x.revelacaoFinal) expect(x.consistente).toBe(true);
     }
     expect(explicadas).toBeGreaterThan(0);

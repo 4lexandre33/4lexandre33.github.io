@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      5.1.0
+// @version      5.2.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -988,7 +988,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.1.0";
+  var VERSAO = "5.2.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -9473,6 +9473,15 @@ N11.extincao 0.5: sumir desaparecer
   }
   var DET_M2F = { o: "a", os: "as", um: "uma", uns: "umas", do: "da", dos: "das", no: "na", nos: "nas", ao: "à", aos: "às", pelo: "pela", pelos: "pelas", num: "numa", dum: "duma", este: "esta", estes: "estas", esse: "essa", esses: "essas", aquele: "aquela", aqueles: "aquelas", deste: "desta", desse: "dessa", daquele: "daquela", neste: "nesta", nesse: "nessa", naquele: "naquela", seu: "sua", seus: "suas", meu: "minha", meus: "minhas", teu: "tua", nosso: "nossa", nossos: "nossas", todo: "toda", todos: "todas", outro: "outra", outros: "outras", algum: "alguma", nenhum: "nenhuma", próprio: "própria", mesmo: "mesma", velho: "velha", novo: "nova", antigo: "antiga", primeiro: "primeira", último: "última", pequeno: "pequena", único: "única", cujo: "cuja", qualquer: "qualquer" };
   var DET_F2M = Object.fromEntries(Object.entries(DET_M2F).map(([a, b]) => [b, a]));
+
+  // engine/src/criatividade.js
+  var CENA_DA_CATEGORIA = Object.freeze({ cuidado: "conversa", violencia: "conversa", politica: "politica", engano: "segredo", estudo: "investigacao", treino: "treino", trabalho: "conversa", social: "conversa", descanso: "pausa", ideal: "alianca" });
+  var CONSEQ_DO_CONFLITO = Object.freeze({
+    oposicao: ["um inimigo que lembra", "um segredo exposto", "uma suspeita a mais", "um ferimento"],
+    disputa: ["uma dívida com alguém", "o preço é alto", "uma aliança frágil", "uma promessa feita"],
+    divergencia: ["uma aliança frágil", "uma suspeita a mais", "uma promessa feita", "uma pista nova"],
+    cooperacao: ["uma promessa feita", "uma dívida com alguém", "uma pista nova", "uma aliança frágil"]
+  });
 
   // engine/src/frio.js
   var cod = new TextEncoder();

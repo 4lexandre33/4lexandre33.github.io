@@ -127,3 +127,59 @@ export function gerarObjeto({ rnd = Math.random, nome, dono = null, origem = nul
   const PROP = ['velho', 'quebrado', 'escondido', 'valioso', 'marcado', 'emprestado'];
   return { id: 'O_' + nome.replace(/\s+/g, '_'), nome, tipo: 'objeto', propriedades: [PROP[Math.floor(rnd() * PROP.length)]], origem, dono, funcao, gerado: true };
 }
+
+// ── v5.2 · P12-A-01 (seções 103–104): situação integrada ao estado da obra ─────────────────────────────────
+/** Cena que cada categoria de objetivo pede (a situação escolhe o tipo de cena; não há sequência pronta). */
+export const CENA_DA_CATEGORIA = Object.freeze({ cuidado: 'conversa', violencia: 'conversa', politica: 'politica', engano: 'segredo', estudo: 'investigacao', treino: 'treino', trabalho: 'conversa', social: 'conversa', descanso: 'pausa', ideal: 'alianca' });
+/** Consequências possíveis por tipo de conflito (o desfecho escolhe entre elas). */
+export const CONSEQ_DO_CONFLITO = Object.freeze({
+  oposicao: ['um inimigo que lembra', 'um segredo exposto', 'uma suspeita a mais', 'um ferimento'],
+  disputa: ['uma dívida com alguém', 'o preço é alto', 'uma aliança frágil', 'uma promessa feita'],
+  divergencia: ['uma aliança frágil', 'uma suspeita a mais', 'uma promessa feita', 'uma pista nova'],
+  cooperacao: ['uma promessa feita', 'uma dívida com alguém', 'uma pista nova', 'uma aliança frágil'],
+});
+
+/**
+ * Compõe uma situação a partir do que existe na obra agora: agentes (com o objetivo que perseguem), objetivos (o do outro e o
+ * do protagonista), recursos, restrições (vivo, lugar compatível, estado do protagonista, novidade), conflito (das relações
+ * e dos objetivos), informação (o que o protagonista sabe do outro) e consequências. Devolve a situação válida de maior
+ * força dramática, ou null. Pura: `candidatos` vem do simulador (agentes.paraSituacao).
+ * protagonista: { id, nome, objetivo, ferido, recursos }.
+ */
+export function comporSituacao({ P = {}, U = {}, protagonista, candidatos = [], historico = [], rnd = Math.random } = {}) {
+  const ambs = new Set((U.lugares || []).flatMap((l) => l.amb)); const tentadas = []; const g = protagonista || { id: 'G' };
+  for (const x of candidatos) {
+    if (!x || !x.objetivo || x.id === g.id) continue;
+    const r = x.relG || {}; const host = (r.hostilidade || 0) + (r.ressentimento || 0); const conf = r.confianca || 0;
+    const conflito = host >= 2 || x.papel === 'antagonista' ? 'oposicao' : x.objetivo.alvo === g.id ? 'disputa' : conf < 0 ? 'divergencia' : 'cooperacao';
+    let cena = CENA_DA_CATEGORIA[x.objetivo.categoria] || 'conversa'; if (x.objetivo.categoria === 'cuidado' && g.ferido) cena = 'cura';
+    const restricoes = []; const problemas = [];
+    if (P[x.id]?.vivo === false) problemas.push(`${x.nome} está morto`);
+    if (g.ferido && ['treino', 'luta'].includes(cena)) problemas.push(`${g.nome || 'o protagonista'} está ferido demais para ${cena}`);
+    const ambCena = (PECAS.acoes[{ investigacao: 'investigar', treino: 'treinar', politica: 'negociar', segredo: 'esconder', cura: 'cuidar' }[cena]] || { lugar: [...ambs] }).lugar.filter((a) => ambs.has(a));
+    if (!ambCena.length) problemas.push(`nenhum lugar do universo serve para ${cena}`); else restricoes.push(`só onde dá: ${ambCena.join(', ')}`);
+    if ((x.recursos || 0) <= 0) restricoes.push(`${x.nome} não tem recursos de sobra`);
+    if (g.ferido) restricoes.push(`${g.nome || 'o protagonista'} está ferido`);
+    const assin = [x.id, cena, conflito].join('|'); const repetida = historico.filter((h) => h.assinatura === assin).length; const recente = historico.slice(-3).filter((h) => h.assinatura?.startsWith(x.id + '|')).length; /* novidade: o mesmo outro de novo logo em seguida perde força */
+    const forca = +(({ oposicao: 1, disputa: 0.8, divergencia: 0.6, cooperacao: 0.35 })[conflito] + Math.min(0.3, host * 0.05) + (x.fonte?.intensidade || 0) * 0.2 - repetida * 0.2 - recente * 0.45).toFixed(3);
+    tentadas.push({ assinatura: assin, agentes: [g.id, x.id], agente: x.id, nomeAgente: x.nome, objetivos: { dele: x.objetivo.descricao, protagonista: g.objetivo || null }, categoria: x.objetivo.categoria,
+      recursos: { [x.id]: x.recursos || 0, [g.id]: g.recursos ?? null }, restricoes, conflito, informacao: conf > 2 ? 'o protagonista sabe o que ele quer' : 'o protagonista não sabe o que ele quer',
+      consequencias: CONSEQ_DO_CONFLITO[conflito], cena, amb: ambCena[0] || null, fonte: x.fonte?.fonte || null, forca, problemas, valida: !problemas.length });
+  }
+  const validas = tentadas.filter((s) => s.valida).sort((a, b) => b.forca - a.forca || a.agente.localeCompare(b.agente));
+  if (!validas.length) return { situacao: null, tentadas: tentadas.length, invalidas: tentadas.length };
+  const topo = validas.filter((s) => s.forca >= validas[0].forca - 0.05); const s = topo.length > 1 ? topo[Math.floor(rnd() * topo.length)] : validas[0];
+  return { situacao: { ...s, consequencia: s.consequencias[Math.floor(rnd() * s.consequencias.length)] }, tentadas: tentadas.length, invalidas: tentadas.length - validas.length };
+}
+
+/** Frase de premissa da cena composta: o que o outro quer, e por que isso esbarra no protagonista (texto montado, sem modelo de cena). */
+export function premissaDaSituacao(s, { nomeG = 'ele', vez = 0 } = {}) {
+  const quer = s.objetivos.dele; const n = s.nomeAgente;
+  const F = {
+    oposicao: [`${n} tinha um plano próprio, ${quer}, e ${nomeG} estava no meio dele.`, `O que ${n} queria, ${quer}, passava por cima de ${nomeG}, e os dois sabiam disso.`, `${n} não tinha desistido de ${quer}, e ${nomeG} continuava sendo o obstáculo.`],
+    disputa: [`${n} queria ${quer}, e para isso precisava de ${nomeG}, quisesse ele ou não.`, `Para ${quer}, ${n} contava com ${nomeG}, e não ia aceitar um não fácil.`],
+    divergencia: [`${n} andava ocupado em ${quer}, e não parecia disposto a contar por quê.`, `Fazia dias que ${n} só pensava em ${quer}, sem dizer a ninguém o motivo.`],
+    cooperacao: [`${n} estava empenhado em ${quer}, e qualquer ajuda servia.`, `${n} precisava de mãos para ${quer}, e ${nomeG} estava por perto.`],
+  }[s.conflito] || [`${n} queria ${quer}.`];
+  return F[vez % F.length];
+}

@@ -790,7 +790,7 @@ export { validarPacote, carregarPacote, criarVocabulario, termosDoUniverso, Paco
 export { PACOTES } from './dados/pacotes.js';
 export { compatibilidade, adaptarTecnica, exportarViajante, adaptarViajante, frasesDeChegada, avaliarCanone, aplicarCanoneAoPlano } from './multiverso.js';
 export { configVazia, registrarAvaliacoes, registrarCorrecoes, registrarCriticas, mesclar, promover, construcoesRejeitadas, regrasValidas, criarAplicador, bigramas, bracoDe, trechoTrocado, amostraBeta, FORMATO_APRENDIZADO } from './aprendizado.js';
-export { compor, analogia, novidade, validarSituacao, gerarNome, gerarPersonagem, gerarLugar, gerarObjeto, resumir as resumirSituacao, PECAS } from './criatividade.js';
+export { compor, analogia, novidade, validarSituacao, gerarNome, gerarPersonagem, gerarLugar, gerarObjeto, resumir as resumirSituacao, PECAS, comporSituacao, premissaDaSituacao, CENA_DA_CATEGORIA, CONSEQ_DO_CONFLITO } from './criatividade.js';
 export { LIMITES_PADRAO, validarLimites, criarLRU } from './limites.js';
 import { rastrear as rastrear0 } from './observabilidade.js';
 /** v4.29 · P15-F-01: rastreio com a análise sintática da frase (o analisador fica aqui para não haver ciclo de import). */

@@ -469,12 +469,14 @@ var MotorNarrativo = (() => {
     CAMPOS_PERGUNTA: () => CAMPOS_PERGUNTA,
     CATALOGOS: () => CATALOGOS,
     CATEGORIAS: () => CATEGORIAS,
+    CENA_DA_CATEGORIA: () => CENA_DA_CATEGORIA,
     CLASSES: () => CLASSES,
     CLASSES_ENTIDADE: () => CLASSES_ENTIDADE,
     CLASSES_OBSTACULO: () => CLASSES3,
     COMPONENTES: () => COMPONENTES,
     CONDICOES_NUCLEO: () => CONDICOES,
     CONECTIVOS: () => CONECTIVOS,
+    CONSEQ_DO_CONFLITO: () => CONSEQ_DO_CONFLITO,
     CRITERIOS: () => CRITERIOS,
     CRITICOS: () => CRITICOS,
     DESEJOS: () => DESEJOS,
@@ -701,6 +703,7 @@ var MotorNarrativo = (() => {
     compararOpcoes: () => compararOpcoes,
     compatibilidade: () => compatibilidade,
     compor: () => compor,
+    comporSituacao: () => comporSituacao,
     concordarAdj: () => concordarAdj,
     conferirCamadas: () => conferirCamadas,
     configVazia: () => configVazia,
@@ -915,6 +918,7 @@ var MotorNarrativo = (() => {
     pontuar: () => pontuar,
     pontuarCapitulo: () => pontuarCapitulo,
     pontuarSequencia: () => pontuarSequencia,
+    premissaDaSituacao: () => premissaDaSituacao,
     preverLeitor: () => prever,
     problemasDeForma: () => problemasDeForma,
     promover: () => promover,
@@ -3778,7 +3782,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.1.0";
+  var VERSAO = "5.2.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -19806,6 +19810,14 @@ N11.extincao 0.5: sumir desaparecer
       };
     }
     return exporEstado({
+      /** P12-A-01: o que a composição de situações precisa de um agente (objetivo atual, recursos, relação com G, fonte) */
+      paraSituacao: (id) => {
+        const ag = A[id];
+        if (!ag || ag.ativo === false) return null;
+        const it = ag.intencao;
+        const o = it && ag.objetivos.find((x) => x.id === it.objetivo) || ag.objetivos.find((x) => x.estado === "ativo");
+        return { id, nome: ag.nome, papel: ag.papel, objetivo: o ? { descricao: o.descricao, categoria: o.categoria, origem: o.origem, alvo: o.alvo ?? null } : null, recursos: ag.estado.recursos || 0, relG: { ...R3[id]?.G || {} }, fonte: o ? motiv(id).fonteDe(o.categoria, { meta: o.origem === "meta" }) : null };
+      },
       porQue: (id, acao) => indicePQ().porQue(id, acao),
       paraQue: (id, chave4, prof2) => indicePQ().paraQue(id, chave4, prof2),
       /** por quê de um evento do núcleo (agir_fora_de_cena): a cadeia da ação daquele agente */
@@ -22526,14 +22538,18 @@ N11.extincao 0.5: sumir desaparecer
   // engine/src/criatividade.js
   var criatividade_exports = {};
   __export(criatividade_exports, {
+    CENA_DA_CATEGORIA: () => CENA_DA_CATEGORIA,
+    CONSEQ_DO_CONFLITO: () => CONSEQ_DO_CONFLITO,
     PECAS: () => PECAS2,
     analogia: () => analogia,
     compor: () => compor,
+    comporSituacao: () => comporSituacao,
     gerarLugar: () => gerarLugar,
     gerarNome: () => gerarNome,
     gerarObjeto: () => gerarObjeto,
     gerarPersonagem: () => gerarPersonagem,
     novidade: () => novidade,
+    premissaDaSituacao: () => premissaDaSituacao,
     resumir: () => resumir,
     validarSituacao: () => validarSituacao
   });
@@ -22654,6 +22670,75 @@ N11.extincao 0.5: sumir desaparecer
   function gerarObjeto({ rnd = Math.random, nome, dono: dono2 = null, origem = null, funcao = "pista" }) {
     const PROP = ["velho", "quebrado", "escondido", "valioso", "marcado", "emprestado"];
     return { id: "O_" + nome.replace(/\s+/g, "_"), nome, tipo: "objeto", propriedades: [PROP[Math.floor(rnd() * PROP.length)]], origem, dono: dono2, funcao, gerado: true };
+  }
+  var CENA_DA_CATEGORIA = Object.freeze({ cuidado: "conversa", violencia: "conversa", politica: "politica", engano: "segredo", estudo: "investigacao", treino: "treino", trabalho: "conversa", social: "conversa", descanso: "pausa", ideal: "alianca" });
+  var CONSEQ_DO_CONFLITO = Object.freeze({
+    oposicao: ["um inimigo que lembra", "um segredo exposto", "uma suspeita a mais", "um ferimento"],
+    disputa: ["uma dívida com alguém", "o preço é alto", "uma aliança frágil", "uma promessa feita"],
+    divergencia: ["uma aliança frágil", "uma suspeita a mais", "uma promessa feita", "uma pista nova"],
+    cooperacao: ["uma promessa feita", "uma dívida com alguém", "uma pista nova", "uma aliança frágil"]
+  });
+  function comporSituacao({ P: P4 = {}, U = {}, protagonista, candidatos: candidatos2 = [], historico = [], rnd = Math.random } = {}) {
+    const ambs = new Set((U.lugares || []).flatMap((l) => l.amb));
+    const tentadas = [];
+    const g = protagonista || { id: "G" };
+    for (const x of candidatos2) {
+      if (!x || !x.objetivo || x.id === g.id) continue;
+      const r = x.relG || {};
+      const host = (r.hostilidade || 0) + (r.ressentimento || 0);
+      const conf = r.confianca || 0;
+      const conflito = host >= 2 || x.papel === "antagonista" ? "oposicao" : x.objetivo.alvo === g.id ? "disputa" : conf < 0 ? "divergencia" : "cooperacao";
+      let cena = CENA_DA_CATEGORIA[x.objetivo.categoria] || "conversa";
+      if (x.objetivo.categoria === "cuidado" && g.ferido) cena = "cura";
+      const restricoes = [];
+      const problemas = [];
+      if (P4[x.id]?.vivo === false) problemas.push(`${x.nome} está morto`);
+      if (g.ferido && ["treino", "luta"].includes(cena)) problemas.push(`${g.nome || "o protagonista"} está ferido demais para ${cena}`);
+      const ambCena = (PECAS2.acoes[{ investigacao: "investigar", treino: "treinar", politica: "negociar", segredo: "esconder", cura: "cuidar" }[cena]] || { lugar: [...ambs] }).lugar.filter((a) => ambs.has(a));
+      if (!ambCena.length) problemas.push(`nenhum lugar do universo serve para ${cena}`);
+      else restricoes.push(`só onde dá: ${ambCena.join(", ")}`);
+      if ((x.recursos || 0) <= 0) restricoes.push(`${x.nome} não tem recursos de sobra`);
+      if (g.ferido) restricoes.push(`${g.nome || "o protagonista"} está ferido`);
+      const assin = [x.id, cena, conflito].join("|");
+      const repetida = historico.filter((h) => h.assinatura === assin).length;
+      const recente = historico.slice(-3).filter((h) => h.assinatura?.startsWith(x.id + "|")).length;
+      const forca = +({ oposicao: 1, disputa: 0.8, divergencia: 0.6, cooperacao: 0.35 }[conflito] + Math.min(0.3, host * 0.05) + (x.fonte?.intensidade || 0) * 0.2 - repetida * 0.2 - recente * 0.45).toFixed(3);
+      tentadas.push({
+        assinatura: assin,
+        agentes: [g.id, x.id],
+        agente: x.id,
+        nomeAgente: x.nome,
+        objetivos: { dele: x.objetivo.descricao, protagonista: g.objetivo || null },
+        categoria: x.objetivo.categoria,
+        recursos: { [x.id]: x.recursos || 0, [g.id]: g.recursos ?? null },
+        restricoes,
+        conflito,
+        informacao: conf > 2 ? "o protagonista sabe o que ele quer" : "o protagonista não sabe o que ele quer",
+        consequencias: CONSEQ_DO_CONFLITO[conflito],
+        cena,
+        amb: ambCena[0] || null,
+        fonte: x.fonte?.fonte || null,
+        forca,
+        problemas,
+        valida: !problemas.length
+      });
+    }
+    const validas = tentadas.filter((s2) => s2.valida).sort((a, b) => b.forca - a.forca || a.agente.localeCompare(b.agente));
+    if (!validas.length) return { situacao: null, tentadas: tentadas.length, invalidas: tentadas.length };
+    const topo2 = validas.filter((s2) => s2.forca >= validas[0].forca - 0.05);
+    const s = topo2.length > 1 ? topo2[Math.floor(rnd() * topo2.length)] : validas[0];
+    return { situacao: { ...s, consequencia: s.consequencias[Math.floor(rnd() * s.consequencias.length)] }, tentadas: tentadas.length, invalidas: tentadas.length - validas.length };
+  }
+  function premissaDaSituacao(s, { nomeG = "ele", vez = 0 } = {}) {
+    const quer = s.objetivos.dele;
+    const n = s.nomeAgente;
+    const F = {
+      oposicao: [`${n} tinha um plano próprio, ${quer}, e ${nomeG} estava no meio dele.`, `O que ${n} queria, ${quer}, passava por cima de ${nomeG}, e os dois sabiam disso.`, `${n} não tinha desistido de ${quer}, e ${nomeG} continuava sendo o obstáculo.`],
+      disputa: [`${n} queria ${quer}, e para isso precisava de ${nomeG}, quisesse ele ou não.`, `Para ${quer}, ${n} contava com ${nomeG}, e não ia aceitar um não fácil.`],
+      divergencia: [`${n} andava ocupado em ${quer}, e não parecia disposto a contar por quê.`, `Fazia dias que ${n} só pensava em ${quer}, sem dizer a ninguém o motivo.`],
+      cooperacao: [`${n} estava empenhado em ${quer}, e qualquer ajuda servia.`, `${n} precisava de mãos para ${quer}, e ${nomeG} estava por perto.`]
+    }[s.conflito] || [`${n} queria ${quer}.`];
+    return F[vez % F.length];
   }
 
   // engine/src/estaticos.js
@@ -26851,7 +26936,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "5.1.0";
+  var VERSAO_CHECKPOINT = "5.2.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v) => verboDoMundo(v.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v) => !verboDoMundo(v.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -27092,6 +27177,7 @@ estudar de perto||peq fixo
       semAlternativasPrep: !!opcoes.experimento?.semAlternativasPrep
     });
     const GC = criarGrafoCausal(NUC, { semPoda: !!opcoes.experimento?.causalCompleto, motivos: (e) => AG2.porQueEvento(e) });
+    const SIT = { compostas: 0, invalidas: 0, usadas: 0, narradas: 0, porConflito: {}, porCena: {}, historico: [], ultimas: [] };
     const MOTIVO_NARRADO = criarPoliticaDeMotivo(void 0, { limite: opcoes.experimento?.limiteMotivoExplicado ?? 0.5, janelaRepeticao: opcoes.experimento?.janelaSilencio ?? 0 });
     let dentroDeTentativa = 0;
     const emissoesEmTentativa = {};
@@ -27359,6 +27445,7 @@ estudar de perto||peq fixo
         const primeira = escolher3(formas2, "explicaFalsa");
         for (const f of [primeira, ...formas2.filter((x) => x !== primeira)]) if (frase(mai2(f), { tipo: "interior", quem: "G", funcao: "explicar", central: true, fonte: "mistério: falsa pista explicada" }, "medio")) {
           ex.narrada = cap6;
+          ex.textoNarrado = mai2(f);
           break;
         }
       }
@@ -27949,7 +28036,7 @@ estudar de perto||peq fixo
       }
     }
     let local = U.lugares[0];
-    const ESTADO_OBRA = exporEstado({}, { RASTRO, INT_CENA, relPares, relExtras, P: P4, U, plano, ARCO, ARCO_POR_TIPO, capitulos, registro, REGISTRO_VIAJANTE, emissoesEmTentativa, DIARIO, saberes, escolhasPelaCrenca, ultimoPorPai, pensadosObra, adaptacoes, ultimosArcos, titulosUsados, usadas, usoMolde, usoMoldeVelho, SATURACAO, vistoCap, LING, CRIT, OBS, HASHES, resumoFrases, cont, agenda, protegidos, PESO: PESO2, SEGREDOS: SEGREDOS2, REGRAS_CASCATA, ...CRIA ? { CRIA } : {} }, {
+    const ESTADO_OBRA = exporEstado({}, { RASTRO, INT_CENA, relPares, relExtras, P: P4, U, plano, ARCO, ARCO_POR_TIPO, capitulos, registro, REGISTRO_VIAJANTE, emissoesEmTentativa, DIARIO, saberes, escolhasPelaCrenca, ultimoPorPai, pensadosObra, adaptacoes, ultimosArcos, titulosUsados, usadas, usoMolde, usoMoldeVelho, SATURACAO, vistoCap, LING, CRIT, OBS, HASHES, resumoFrases, cont, agenda, protegidos, PESO: PESO2, SEGREDOS: SEGREDOS2, REGRAS_CASCATA, SIT, ...CRIA ? { CRIA } : {} }, {
       dentroDeTentativa: [() => {
         if (dentroDeTentativa) throw new Error("checkpoint dentro de um candidato");
         return 0;
@@ -28149,6 +28236,19 @@ estudar de perto||peq fixo
         const ci = pc.cenas.indexOf(pc.central);
         const manter = new Set(pc.cenas.map((_, i) => i).filter((i) => i < k - (ci >= k ? 1 : 0)).concat(ci >= 0 ? [ci] : []));
         pc.cenas = pc.cenas.filter((_, i) => manter.has(i));
+      }
+      if (!EXP.semCenasPorSituacao && !NI.demandas.some((x) => x.outro && !x.usada && x.ate >= c + 1)) {
+        const iS = pc.cenas.findIndex((t2, i) => t2 === "conversa" && (i > 0 || pc.cenas.length < 3) && t2 !== pc.central);
+        if (iS >= 0) {
+          const sc = comporSituacao({ P: P4, U, protagonista: { id: "G", nome: P4.G.nome, ferido: !!P4.G.ferido, recursos: null, objetivo: E2.O.abertos((g02) => g02.dono === "G")[0]?.descricao || null }, candidatos: Object.keys(P4).filter((i) => i !== "G" && P4[i].vivo !== false).map((i) => AG2.paraSituacao(i)), historico: SIT.historico, rnd: gerador(`${opcoes.semente ?? "obra"}|situacao|${c + 1}`) });
+          SIT.compostas++;
+          SIT.invalidas += sc.invalidas || 0;
+          if (sc.situacao) {
+            pc.cenas = pc.cenas.map((t2, i) => i === iS ? sc.situacao.cena : t2);
+            SIT.porCena = { [iS]: sc.situacao };
+            pc.situacao = { agente: sc.situacao.agente, cena: sc.situacao.cena, conflito: sc.situacao.conflito };
+          }
+        }
       }
       THM?.registrarPlano(c + 1, pc.cenas, pc.metodo || null);
       {
@@ -30054,7 +30154,23 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
           continue;
         }
         ctx.outro = ["treino", "cura", "politica", "segredo", "alianca", "pausa", "conversa"].includes(tipo) ? outroDe(tipo) : null;
-        if (!EXP.semNarrativa && ["conversa", "pausa"].includes(tipo)) {
+        const sitK = SIT.porCena[k]?.cena === tipo ? SIT.porCena[k] : null;
+        if (SIT.porCena[k]) delete SIT.porCena[k];
+        if (sitK) {
+          if (P4[sitK.agente]?.vivo !== false) {
+            ctx.outro = sitK.agente;
+            ctx.situacao = sitK;
+            const ok = !EXP.premissaSituacao ? false : frase(premissaDaSituacao(sitK, { nomeG: P4.G.nome, vez: SIT.porConflito[sitK.conflito] || 0 }), { tipo: "premissa", quem: sitK.agente, fonte: "situação composta", funcao: "expor" }, "medio");
+            SIT.historico.push({ assinatura: sitK.assinatura, cap: c + 1 });
+            if (SIT.historico.length > 30) SIT.historico.shift();
+            SIT.usadas++;
+            if (ok) SIT.narradas++;
+            SIT.porConflito[sitK.conflito] = (SIT.porConflito[sitK.conflito] || 0) + 1;
+            SIT.ultimas.push({ cap: c + 1, cena: sitK.cena, agente: sitK.nomeAgente, conflito: sitK.conflito, objetivo: sitK.objetivos.dele, consequencia: sitK.consequencia, restricoes: sitK.restricoes, informacao: sitK.informacao });
+            if (SIT.ultimas.length > 10) SIT.ultimas.shift();
+          }
+        }
+        if (!EXP.semNarrativa && !sitK && ["conversa", "pausa"].includes(tipo)) {
           const d = NI.demandas.find((x) => x.outro && !x.usada && x.ate >= c + 1 && x.outro !== "G" && P4[x.outro] && P4[x.outro].vivo !== false);
           if (d) {
             ctx.outro = d.outro;
@@ -30388,6 +30504,10 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
             for (const f of frases) if (f.revisao && f.texto) marcarSaturacao(f.texto);
           }
           texto = rv.texto;
+          for (const mx of NI.misterios) for (const ex of mx.explicacoes || []) if (ex.narrada === c + 1 && ex.textoNarrado && !texto.includes(ex.textoNarrado.slice(0, 40))) {
+            ex.narrada = null;
+            cont.explicacoesTiradasNaRevisao = (cont.explicacoesTiradasNaRevisao || 0) + 1;
+          }
           palavras5 = frases.reduce((a, f) => a + (f.tipo === "quebra" ? 0 : contar(f.texto)), 0);
           for (const e of rv.edicoes) {
             const k = e.revertida ? "revertidas" : e.passo;
@@ -30646,6 +30766,8 @@ ${t2}`).some((o) => o.codigo === "DIAL-ECO")) {
       duracao: cont.duracao || null,
       motivosNarrados: MOTIVO_NARRADO.relatorio(),
       /* P18-B-03 */
+      situacoesCompostas: !EXP.semCenasPorSituacao ? { compostas: SIT.compostas, invalidas: SIT.invalidas, usadas: SIT.usadas, narradas: SIT.narradas, porConflito: { ...SIT.porConflito }, ultimas: SIT.ultimas.slice() } : null,
+      /* P12-A-01 */
       dramatizacao: EXP.semDramatizacao ? null : { dramatizadas: 0, semFala: 0, porAto: {}, ...cont.dramatizacao, ultimas: cont.dramatizacao?.ultimas || [] },
       finalidadesDescricao: cont.finalidades || null,
       descricoesSemFinalidade: cont.descricoesSemFinalidade || 0,

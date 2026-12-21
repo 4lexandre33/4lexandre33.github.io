@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-21T14:38:55.140Z",
+ "gerado": "2026-12-21T18:19:37.934Z",
  "estados": [
   "pendente",
   "pronta",
@@ -16289,8 +16289,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/situacoes.test.js › situação = agentes + objetivos + recursos + restrições + conflito",
+     "data": "2026-12-21"
+    }
+   ],
    "id": "P12-A-01",
    "fase": "P12",
    "titulo": "situação = agentes + objetivos + recursos + restrições + conflito",

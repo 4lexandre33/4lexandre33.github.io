@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.2 · Situações compostas do estado da obra (especificação mestra v6, incremento 102)
+
+- A cada capítulo, a conversa genérica do plano vira a cena de uma situação composta, decidida no plano, antes de qualquer evento. Ela junta um agente com o objetivo que ele persegue, os recursos, as restrições (vivo, lugar possível, protagonista ferido), o conflito com o protagonista, o que o protagonista sabe e as consequências possíveis. O tipo da cena sai do objetivo, e a escolha favorece o conflito forte e evita repetir o mesmo outro. No A/B com 24 capítulos, emocional +0,47 (t +2,0), sem queda significativa; a naturalidade fica em observação.
+
 ## v5.1 · Consultas por quê e para quê; política do narrador para o motivo (especificação mestra v6, incremento 101)
 
 - `porQue(agente, ação)` dá a cadeia de motivos em níveis, e `paraQue(agente, nó)` dá o que um objetivo, identidade ou raiz motiva. O grafo causal responde o porquê de dentro do agente nas perguntas de um acontecimento. O narrador tem uma política para o motivo: revela na primeira vez, deixa a repetição em subtexto e limita a proporção. Por padrão ela só mede; o subtexto no texto é o experimento `subtextoDeMotivo`, que não foi aprovado no A/B.

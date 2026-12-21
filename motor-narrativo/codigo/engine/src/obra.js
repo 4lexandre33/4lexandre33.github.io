@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '5.1.0';
+export const VERSAO_CHECKPOINT = '5.2.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario, adaptarDados } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -26,7 +26,7 @@ import { UNIVERSO_PADRAO, PROTAGONISTA_PILOTO, FAMILIA_PILOTO, TERMOS_DO_PROTAGO
 import { criarAplicador } from './aprendizado.js';
 import { validarLimites } from './limites.js';
 import { hashTexto, VERSAO_SALVO } from './memoria.js';
-import { gerarPersonagem, compor } from './criatividade.js';
+import { gerarPersonagem, compor, comporSituacao, premissaDaSituacao } from './criatividade.js';
 import { exportarViajante, frasesDeChegada, avaliarCanone, aplicarCanoneAoPlano } from './multiverso.js';
 
 import { criarEnredo } from './enredo.js';
@@ -410,6 +410,7 @@ export function* gerarObra(opcoes = {}) {
   // Fase 5: inteligência narrativa (ritmo, HTN + busca em feixe, contratos de cena, preparação e pagamento, mistérios, leitor)
   const NI = criarNarrativa({ nCap, rnd: rndD, genero: opcoes.genero || U.genero || 'realista', largura: LIM.larguraFeixe, ritmoAntigo: !!opcoes.experimento?.ritmoAntigo, forcaRitmo: opcoes.experimento?.forcaRitmo ?? 3, faseDoCapitulo: opcoes.experimento?.ritmoPorPosicao ? null : (cap) => ARC.faseParaRitmo(cap), controleDiretor: opcoes.experimento?.controleAntigo || opcoes.experimento?.ritmoPorPosicao ? null : (cap) => { const sg = ARC.faseParaRitmo(cap); const ac = ARC.doCapitulo(cap - 1); const grande = ac.climax && (ac.climaxNiveis || []).some((n) => n !== 'subarco'); return { alvo: DIM.alvoDe(sg).tensao, medidas: DIM.ultimos(3).map((x) => ({ cap: x.cap, tensao: x.tensao, acao: x.acao, emocao: x.emocao })), arco: sg?.arco ?? null, fase: sg?.fase ?? null, climax: ac.climax ? (grande ? 'grande' : 'pequeno') : null }; }, /* v4.77 · P07-C-01 */ partes: { semDescompressao: !!opcoes.experimento?.semDescompressao, semSaturacao: !!opcoes.experimento?.semSaturacao, semMemoriaTipos: !opcoes.experimento?.memoriaTipos }, /* v4.78 · P07-C-02 */ pesoFase: opcoes.experimento?.pesoFase ?? 0 , semAlternativasPrep: !!opcoes.experimento?.semAlternativasPrep}); // A/B v4.73: ligar a fase ao alvo (0,5 ou 1) melhora o ritmo mas troca notas do texto (0,5: antiga −0,10, t −2,0; 1: emocional −0,47, t −2,5). Fica desligado até a P07-C-01 // v4.73 · P07-A-02: o ritmo segue a fase do arco
   const GC = criarGrafoCausal(NUC, { semPoda: !!opcoes.experimento?.causalCompleto, motivos: (e) => AG.porQueEvento(e) }); /* P18-B-03: por quê de dentro do agente */
+  const SIT = { compostas: 0, invalidas: 0, usadas: 0, narradas: 0, porConflito: {}, porCena: {}, historico: [], ultimas: [] }; /* P12-A-01: situações compostas (estado da obra, entra no checkpoint) */
   const MOTIVO_NARRADO = criarPoliticaDeMotivo(undefined, { limite: opcoes.experimento?.limiteMotivoExplicado ?? 0.5, janelaRepeticao: opcoes.experimento?.janelaSilencio ?? 0 }); /* subtexto atrás do experimento subtextoDeMotivo (o A/B não aprovou como padrão); sem ele, a política só mede */ /* P18-B-03: o narrador revela o motivo só quando serve */ // grafo causal tipado sobre o histórico do núcleo
   let dentroDeTentativa = 0; const emissoesEmTentativa = {}; const DIARIO = []; // diário do candidato: desfaz o que ele mudou fora do núcleo
   const anotar = (fn) => { if (dentroDeTentativa && !EXP.semTransacaoProsa && !planejando) DIARIO.push(fn); }; // v4.2 · P01-B: rastreia emissão definitiva feita por candidato
@@ -538,7 +539,7 @@ export function* gerarObra(opcoes = {}) {
       const varios = ex.evidencias > 1; const sinais = varios ? 'os sinais que pareciam apontar para ' : 'o sinal que parecia apontar para ';
       const formas = [`agora as outras peças também se encaixavam: ${ex.explicacao}; ${sinais}${P[ex.suspeito].nome} nunca ${varios ? 'tiveram' : 'teve'} a ver com ${mr.pergunta}.`, `${sinais}${P[ex.suspeito].nome} se explicava${varios ? 'm' : ''} agora: ${ex.explicacao}, e nada daquilo tinha a ver com ${mr.pergunta}.`];
       const primeira = escolher(formas, 'explicaFalsa'); // v4.93: se a forma sorteada repete um trecho recente, tenta a outra
-      for (const f of [primeira, ...formas.filter((x) => x !== primeira)]) if (frase(mai(f), { tipo: 'interior', quem: 'G', funcao: 'explicar', central: true, fonte: 'mistério: falsa pista explicada' }, 'medio')) { ex.narrada = cap; break; }
+      for (const f of [primeira, ...formas.filter((x) => x !== primeira)]) if (frase(mai(f), { tipo: 'interior', quem: 'G', funcao: 'explicar', central: true, fonte: 'mistério: falsa pista explicada' }, 'medio')) { ex.narrada = cap; ex.textoNarrado = mai(f); break; }
     }
     return mr;
   };
@@ -793,7 +794,7 @@ export function* gerarObra(opcoes = {}) {
   let local = U.lugares[0];
   // v4.3 · P02-D/BUG-030: checkpoint completo — todos os subsistemas, o estado da obra e os geradores aleatórios.
   // A retomada constrói o motor de novo com a mesma configuração, preenche o estado no lugar e segue do capítulo salvo.
-  const ESTADO_OBRA = exporEstado({}, { RASTRO, INT_CENA, relPares, relExtras, P, U, plano, ARCO, ARCO_POR_TIPO, capitulos, registro, REGISTRO_VIAJANTE, emissoesEmTentativa, DIARIO, saberes, escolhasPelaCrenca, ultimoPorPai, pensadosObra, adaptacoes, ultimosArcos, titulosUsados, usadas, usoMolde, usoMoldeVelho, SATURACAO, vistoCap, LING, CRIT, OBS, HASHES, resumoFrases, cont, agenda, protegidos, PESO, SEGREDOS, REGRAS_CASCATA, ...(CRIA ? { CRIA } : {}) }, {
+  const ESTADO_OBRA = exporEstado({}, { RASTRO, INT_CENA, relPares, relExtras, P, U, plano, ARCO, ARCO_POR_TIPO, capitulos, registro, REGISTRO_VIAJANTE, emissoesEmTentativa, DIARIO, saberes, escolhasPelaCrenca, ultimoPorPai, pensadosObra, adaptacoes, ultimosArcos, titulosUsados, usadas, usoMolde, usoMoldeVelho, SATURACAO, vistoCap, LING, CRIT, OBS, HASHES, resumoFrases, cont, agenda, protegidos, PESO, SEGREDOS, REGRAS_CASCATA, SIT, ...(CRIA ? { CRIA } : {}) }, {
     dentroDeTentativa: [() => { if (dentroDeTentativa) throw new Error('checkpoint dentro de um candidato'); return 0; }, () => {}],
     objLidos: [() => objLidos, (x) => { objLidos = x; }], sitRef: [() => sitRef, (x) => { sitRef = x; }], capAtual: [() => capAtual, (x) => { capAtual = x; }],
     barradosK3: [() => barradosK3, (x) => { barradosK3 = x; }], local: [() => local, (x) => { local = x; }], arquivadosAte: [() => arquivadosAte, (x) => { arquivadosAte = x; }], compactadosAte: [() => compactadosAte, (x) => { compactadosAte = x; }],
@@ -853,6 +854,13 @@ export function* gerarObra(opcoes = {}) {
     MEMP?.definirTrabalho({ cap: c + 1 }); // v4.85 · P07-F-01: o relógio da memória do narrador
     // v6 · BUG-017: cada cena tem um custo mínimo de texto; com meta curta, o capítulo fica com menos cenas (a central e as primeiras)
     if (alvoPalavras / pc.cenas.length < 260 && pc.cenas.length > 3) { const k = Math.max(3, Math.floor(alvoPalavras / 260)); const ci = pc.cenas.indexOf(pc.central); const manter = new Set(pc.cenas.map((_, i) => i).filter((i) => i < k - (ci >= k ? 1 : 0)).concat(ci >= 0 ? [ci] : [])); pc.cenas = pc.cenas.filter((_, i) => manter.has(i)); }
+    // v5.2 · P12-A-01 (seção 104): a primeira conversa genérica do plano vira a cena de uma situação composta do estado
+    // da obra (padrão desde o A/B; semCenasPorSituacao volta ao plano antigo). A decisão entra no plano, antes de qualquer evento.
+    if (!EXP.semCenasPorSituacao && !NI.demandas.some((x) => x.outro && !x.usada && x.ate >= c + 1)) {
+      const iS = pc.cenas.findIndex((t, i) => t === 'conversa' && (i > 0 || pc.cenas.length < 3) && t !== pc.central); /* a pausa fica: é o respiro do capítulo (e onde cabem a reflexão e o paralelo) */
+      if (iS >= 0) { const sc = comporSituacao({ P, U, protagonista: { id: 'G', nome: P.G.nome, ferido: !!P.G.ferido, recursos: null, objetivo: E.O.abertos((g0) => g0.dono === 'G')[0]?.descricao || null }, candidatos: Object.keys(P).filter((i) => i !== 'G' && P[i].vivo !== false).map((i) => AG.paraSituacao(i)), historico: SIT.historico, rnd: gerador(`${opcoes.semente ?? 'obra'}|situacao|${c + 1}`) });
+        SIT.compostas++; SIT.invalidas += sc.invalidas || 0; if (sc.situacao) { pc.cenas = pc.cenas.map((t, i) => (i === iS ? sc.situacao.cena : t)); SIT.porCena = { [iS]: sc.situacao }; pc.situacao = { agente: sc.situacao.agente, cena: sc.situacao.cena, conflito: sc.situacao.conflito }; } }
+    }
     THM?.registrarPlano(c + 1, pc.cenas, pc.metodo || null); // v4.83 · P07-G-01: o tema lê as cenas que o capítulo vai de fato ter (piloto, saga ou planejador)
     // Fase 4: o mundo anda antes do capítulo; quem o plano do capítulo traz é simulado em detalhe
     { const js = JSON.stringify(pc); AG.simular(c + 1, { relevantes: Object.keys(P).filter((id) => id !== 'G' && js.includes(`"${id}"`)) }); }
@@ -1631,7 +1639,8 @@ export function* gerarObra(opcoes = {}) {
       if (tipo === 'paralela') { cenaParalela(); AF.decair(0.6); continue; }
       // objetivo curto da cena (Swain: objetivo → obstáculo → desfecho) ligado a um objetivo maior
       ctx.outro = ['treino', 'cura', 'politica', 'segredo', 'alianca', 'pausa', 'conversa'].includes(tipo) ? outroDe(tipo) : null;
-      if (!EXP.semNarrativa && ['conversa', 'pausa'].includes(tipo)) { const d = NI.demandas.find((x) => x.outro && !x.usada && x.ate >= c + 1 && x.outro !== 'G' && P[x.outro] && P[x.outro].vivo !== false); if (d) { ctx.outro = d.outro; d.usada = c + 1; } }
+      const sitK = SIT.porCena[k]?.cena === tipo ? SIT.porCena[k] : null; if (SIT.porCena[k]) delete SIT.porCena[k]; if (sitK) { if (P[sitK.agente]?.vivo !== false) { ctx.outro = sitK.agente; ctx.situacao = sitK; const ok = !EXP.premissaSituacao ? false : frase(premissaDaSituacao(sitK, { nomeG: P.G.nome, vez: SIT.porConflito[sitK.conflito] || 0 }), { tipo: 'premissa', quem: sitK.agente, fonte: 'situação composta', funcao: 'expor' }, 'medio'); SIT.historico.push({ assinatura: sitK.assinatura, cap: c + 1 }); if (SIT.historico.length > 30) SIT.historico.shift(); SIT.usadas++; if (ok) SIT.narradas++; SIT.porConflito[sitK.conflito] = (SIT.porConflito[sitK.conflito] || 0) + 1; SIT.ultimas.push({ cap: c + 1, cena: sitK.cena, agente: sitK.nomeAgente, conflito: sitK.conflito, objetivo: sitK.objetivos.dele, consequencia: sitK.consequencia, restricoes: sitK.restricoes, informacao: sitK.informacao }); if (SIT.ultimas.length > 10) SIT.ultimas.shift(); } }
+      if (!EXP.semNarrativa && !sitK && ['conversa', 'pausa'].includes(tipo)) { const d = NI.demandas.find((x) => x.outro && !x.usada && x.ate >= c + 1 && x.outro !== 'G' && P[x.outro] && P[x.outro].vivo !== false); if (d) { ctx.outro = d.outro; d.usada = c + 1; } }
       const contra = tipo === 'luta' && pc.saga ? 'inimigo' : tipo === 'luta' ? (pc.contra === 'A2' && E.mundo.toji === 'ativo' ? 'A2' : pc.contra === 'A' && !E.mundo.getoContido ? 'A' : 'inimigo') : null;
       // gatilho da cena (G2/G3): o que a põe em movimento
       const gTipo = contra ? 'ameaca' : tipo === 'decisao' ? 'decisao' : (tipo === 'investigacao' && E.mundo.pistas > 0) ? 'informacao' : (k > 0 && (ctx.resultado === 'nao' || ctx.resultado === 'naoEPior')) ? 'consequencia' : (ctx.outro && !ctx.vistos?.has(ctx.outro)) ? 'chegada' : E.O.abertos((g) => g.tipo === 'promessa' && g.prazo && g.prazo - (c + 1) <= 1).length ? 'prazo' : null;
@@ -1815,7 +1824,7 @@ export function* gerarObra(opcoes = {}) {
         const estourou = LIM.msPorCapitulo && Date.now() - OBS.t0Cap > LIM.msPorCapitulo; if (estourou) OBS.orcamentoEstourado++;
         const rv = revisarCapitulo(capC, { est: estCrit, montar, P, maxRodadas: estourou ? 0 : LIM.rodadasRevisao, evitar: EXP.semSaturacao ? null : saturada, eventoDe: (id) => { const e = NUC.eventoPorId(id); return e ? { tipo: e.tipo, objetoNome: e.papeis?.objeto ? NUC.entidadePorId?.(e.papeis.objeto)?.nome : undefined } : null; } });
         { const R = (CRIT.revisao.reconciliados ||= { mantida: 0, removida: 0, desfeita: 0, conferida: 0, perdidos: 0 }); for (const x of rv.reconciliados) R[x.acao] = (R[x.acao] || 0) + 1; R.perdidos += rv.eventosPerdidos.length; } // v4.58 · BUG-020
-        frases.splice(0, frases.length, ...rv.frases); if (!EXP.semSaturacao) for (const f of frases) if (f.revisao && f.texto) marcarSaturacao(f.texto); texto = rv.texto; palavras = frases.reduce((a, f) => a + (f.tipo === 'quebra' ? 0 : contar(f.texto)), 0);
+        frases.splice(0, frases.length, ...rv.frases); if (!EXP.semSaturacao) for (const f of frases) if (f.revisao && f.texto) marcarSaturacao(f.texto); texto = rv.texto; /* v5.2: a explicação da falsa pista que a revisão tirou deixa de contar como narrada */ for (const mx of NI.misterios) for (const ex of mx.explicacoes || []) if (ex.narrada === c + 1 && ex.textoNarrado && !texto.includes(ex.textoNarrado.slice(0, 40))) { ex.narrada = null; cont.explicacoesTiradasNaRevisao = (cont.explicacoesTiradasNaRevisao || 0) + 1; } palavras = frases.reduce((a, f) => a + (f.tipo === 'quebra' ? 0 : contar(f.texto)), 0);
         for (const e of rv.edicoes) { const k = e.revertida ? 'revertidas' : e.passo; CRIT.revisao.edicoes[k] = (CRIT.revisao.edicoes[k] || 0) + 1; if (!e.revertida) CRIT.revisao.porCodigo[e.codigo] = (CRIT.revisao.porCodigo[e.codigo] || 0) + 1; }
         CRIT.revisao.rodadas += rv.rodadas; if (rv.convergiu) CRIT.revisao.convergiu++; CRIT.revisao.palavrasRemovidas += rv.palavrasRemovidas;
         pont = pontuarCapitulo({ ...capC, frases, texto }, { est: estCrit, pesos: PESOS_CRIT });
@@ -1938,7 +1947,7 @@ export function* gerarObra(opcoes = {}) {
   // Parte 27: continuidade (relógio, presença, exceções, preparação e pagamento, consequências, mentiras, pendências)
   const continuidade = {
     relogio: REL.exportar(), narrador: NARRADOR, genero: opcoes.genero || U.genero || 'realista',
-    saturacao: cont.saturacao || null, retorica: cont.retorica || null, pragmatica: cont.pragmatica || null, duracao: cont.duracao || null, motivosNarrados: MOTIVO_NARRADO.relatorio(), /* P18-B-03 */ dramatizacao: EXP.semDramatizacao ? null : { dramatizadas: 0, semFala: 0, porAto: {}, ...cont.dramatizacao, ultimas: cont.dramatizacao?.ultimas || [] }, finalidadesDescricao: cont.finalidades || null, descricoesSemFinalidade: cont.descricoesSemFinalidade || 0, // v4.60–61
+    saturacao: cont.saturacao || null, retorica: cont.retorica || null, pragmatica: cont.pragmatica || null, duracao: cont.duracao || null, motivosNarrados: MOTIVO_NARRADO.relatorio(), /* P18-B-03 */ situacoesCompostas: !EXP.semCenasPorSituacao ? { compostas: SIT.compostas, invalidas: SIT.invalidas, usadas: SIT.usadas, narradas: SIT.narradas, porConflito: { ...SIT.porConflito }, ultimas: SIT.ultimas.slice() } : null, /* P12-A-01 */ dramatizacao: EXP.semDramatizacao ? null : { dramatizadas: 0, semFala: 0, porAto: {}, ...cont.dramatizacao, ultimas: cont.dramatizacao?.ultimas || [] }, finalidadesDescricao: cont.finalidades || null, descricoesSemFinalidade: cont.descricoesSemFinalidade || 0, // v4.60–61
     chegadasNarradas: cont.chegadasNarradas, falasDeAusentesSemReparo: cont.falasDeAusentesSemReparo, curasPeloTempo: cont.curasPeloTempo, prenuncios: cont.prenuncios,
     cobrancas: cont.cobrancas, cobrancasPendentes: agenda.length, mentiras: cont.mentiras, ironias: cont.ironias, exposicoesFocalizadas: cont.exposicoesFocalizadas,
     excecoes: { usadas: mundo.excecoesUsadas, narradas: cont.excecoesNarradas, orcamentoPor10Caps: mundo.orcamentoExcecoes.limite },

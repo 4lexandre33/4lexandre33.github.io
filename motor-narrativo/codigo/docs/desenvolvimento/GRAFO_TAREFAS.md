@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.1.0
+- **Versão do motor:** 5.2.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-21T14:38:55.140Z
+- **Grafo gerado em:** 2026-12-21T18:19:37.934Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 268 de 417
+- **Concluídas:** 269 de 417
 - **Requisitos:** 206, satisfeitos 141 (68,4%)
-- **Por estado:** concluida 268 · pendente 148 · implementada 1
+- **Por estado:** concluida 269 · pendente 147 · implementada 1
 
 ## Como usar (Claude Code)
 
@@ -38,7 +38,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [ ] | [P09](#fase-p09) | GERAÇÃO DE LINGUAGEM NATURAL | 21 | 3 |
 | [ ] | [P10](#fase-p10) | DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA | 12 | 3 |
 | [ ] | [P11](#fase-p11) | CRÍTICA, AVALIAÇÃO E REESCRITA | 16 | 5 |
-| [ ] | [P12](#fase-p12) | CRIATIVIDADE COMBINATÓRIA E PROBABILIDADES | 8 | 0 |
+| [ ] | [P12](#fase-p12) | CRIATIVIDADE COMBINATÓRIA E PROBABILIDADES | 8 | 1 |
 | [ ] | [P13](#fase-p13) | UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO | 13 | 3 |
 | [ ] | [P14](#fase-p14) | APRENDIZADO E ADAPTAÇÃO | 6 | 0 |
 | [ ] | [P15](#fase-p15) | ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO | 18 | 9 |
@@ -48,7 +48,6 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Próximas tarefas prontas
 
-- [ ] `P12-A-01` (P0) situação = agentes + objetivos + recursos + restrições + conflito
 - [ ] `P18-C-01` (P0) durabilidade e mutabilidade dos objetivos
 - [ ] `P18-I-01` (P0) registro de atributos em famílias, declarado em dados
 - [ ] `P08-D-01` (P1) primeira pessoa e terceira limitada restringem o que é dito
@@ -10590,7 +10589,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P12
 
-**CRIATIVIDADE COMBINATÓRIA E PROBABILIDADES** — 0 de 8 tarefas concluídas.
+**CRIATIVIDADE COMBINATÓRIA E PROBABILIDADES** — 1 de 8 tarefas concluídas.
 
 ### [ ] P12-A · Composição de situações integrada
 
@@ -10605,7 +10604,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 3
 - **Seções da especificação mestra:** 103, 104
 - **Descrição:** Composição de situações integrada — requisitos: SATURAÇÃO NARRATIVA IDENTIFICADA; COMPOSIÇÃO DE SITUAÇÕES
-- **Dependências:** `P06-F` (concluída), `P12-A-01` (pendente)
+- **Dependências:** `P06-F` (concluída), `P12-A-01` (concluída)
 - **Subtarefas:** `P12-A-01`
 - **Requisitos:** `REQ-SEC-103`, `REQ-SEC-104`
 - **Arquivos afetados:** `engine/src/criatividade.js`
@@ -10622,9 +10621,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:** —
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P12-A-01 · situação = agentes + objetivos + recursos + restrições + conflito
+#### [x] P12-A-01 · situação = agentes + objetivos + recursos + restrições + conflito
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P12-A-01`
 - **Tipo:** subtarefa
 - **Fase:** P12 — CRIATIVIDADE COMBINATÓRIA E PROBABILIDADES
@@ -10640,15 +10639,16 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/criatividade.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] situação composta gera cena válida
-  - [ ] sem sequência pronta
+  - [x] situação composta gera cena válida
+  - [x] sem sequência pronta
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/situacoes.test.js › situação = agentes + objetivos + recursos + restrições + conflito`
+  - [x] `tests/integracao/situacoes.test.js › situação = agentes + objetivos + recursos + restrições + conflito`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/situacoes.test.js › situação = agentes + objetivos + recursos + restrições + conflito` (2026-12-21)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 ### [ ] P12-B · Operadores criativos
@@ -16840,6 +16840,7 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 
 ### 2026-12-21
 
+- [x] `P12-A-01` — teste: `tests/integracao/situacoes.test.js › situação = agentes + objetivos + recursos + restrições + conflito`
 - [x] `P18-B` — teste: `tests/agencia/porques.test.js › toda intenção voluntária com cadeia de motivos até a raiz`
 - [x] `P18-B` — teste: `tests/agencia/porques.test.js › níveis SER a AÇÃO para todos os agentes de qualquer universo`
 - [x] `P18-B` — teste: `tests/agencia/porques.test.js › consultas por quê e para quê ligadas ao grafo causal`
