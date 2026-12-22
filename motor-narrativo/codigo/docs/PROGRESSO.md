@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-22 · v5.15.0 · Especificação mestra v6, incremento 115 (o que os outros querem)
+
+Agora os personagens têm opinião sobre o que os outros querem e por quê. Quando alguém ajuda um ferido, quem já desconfiava dele acha que foi por interesse, quem gosta dele acha que foi por bondade, e quem é neutro fica com a leitura mais comum. Quem ouve a história de outro fica com a versão de quem contou. O motor sabe o motivo verdadeiro, e quando alguém leu errado isso vira um mal-entendido que a história pode usar. Por exemplo: "Rui achava que Lia queria cuidar do ferido por interesse; era por lealdade." Desconfiar sem razão pode até piorar a relação. Isso vai até um nível de "ele acha que ela acha", e não mais fundo, para não confundir o leitor. O livro continua igual por enquanto.
+
 ## 2026-12-22 · v5.14.0 · Especificação mestra v6, incremento 114 (quem quebra a palavra paga por isso)
 
 Agora quebrar um acordo tem consequência:

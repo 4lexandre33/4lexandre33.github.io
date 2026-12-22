@@ -2,6 +2,29 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 115 · 2026-12-22 · v5.15.0 · P18-F-01 (crença sobre desejos e motivos alheios)
+
+- **Antes:** a teoria da mente (v4.41) modelava o que A acha que B SABE. Não havia crença sobre o que B QUER nem por quê. O erro de leitura de motivo não existia como matéria de história.
+- **O que foi feito em `engine/src/mente-motivacional.js` (novo, estado só na instância):**
+  - **Crença com caminho de mentes:** `[A, B]` quer dizer que A acredita que B quer X porque Y (2ª ordem, o padrão). `[A, B, C]` quer dizer que A acredita que B acredita que C quer X porque Y (3ª ordem, o máximo).
+  - **Profundidade:** a configurada vai de 2 a 3. O que passa dela é descartado e contado. A 4ª ordem é recusada com o motivo. Ninguém acredita sobre si mesmo no meio do caminho.
+  - **`lerMotivo(categoria, relacao)`:** quem vê uma ação lê o motivo comum da categoria (`LEITURA_POR_CATEGORIA`: cuidado → benevolência, engano → interesse…), torcido pela relação. Quem desconfia (confiança ≤ −3) lê interesse; quem gosta (afeto ≥ 4) lê benevolência, ou lealdade com afeto ≥ 7.
+  - **`observar`:** cada testemunha lê o motivo pela própria relação com quem agiu. Em 3ª ordem, quem viu junto acredita que o outro leu igual. Com o motivo real conhecido (a fonte da cadeia de porquês), a crença é conferida.
+  - **`contar`:** quem ouve passa a acreditar na versão de quem contou, não na verdade. A crença guarda a leitura anterior. Em 3ª ordem, nascem as crenças cruzadas: quem ouviu sabe que o outro acredita, e quem contou sabe que o outro ouviu.
+  - **`errosDeLeitura()`:** as crenças conferidas que leram outro motivo, com o tipo (suspeita injusta, confiança enganada, motivo trocado), o evento e a frase ("Rui achava que Lia queria cuidar do ferido por interesse; era por lealdade.").
+  - **`conflito(N, erro)`:** o erro vira acontecimento do núcleo. Quem suspeitou injustamente perde confiança; quem foi enganado ganha confiança, até descobrir. A frase vai como intenção e o que a pessoa viu vai como causa, uma vez por erro.
+  - **`estimativa(A, B, quer, padrão)`:** o que A acha do limite de B, a crença que a negociação da v5.13 precisa.
+- **Texto:** idêntico (a geração ainda não usa; isso é a P18-F-02). Hashes por universo iguais; piloto 14b9e2da. **Desempenho:** memória 2,523 MB por estrutura; 8,21 KB por capítulo; tempo dentro do ruído.
+- **Teste:** `tests/agencia/mente-motivacional.test.js › crença sobre desejos e motivos alheios`. Verifica:
+  - a profundidade (2 a 3); três testemunhas lendo o mesmo ato de três jeitos pela relação, e quem age não acreditando sobre si;
+  - a 3ª ordem descartada no padrão; a 4ª recusada com o motivo;
+  - contar passando a versão de quem conta;
+  - os erros de leitura dos três tipos, com a frase, virando acontecimento com causa;
+  - em 3ª ordem, quem viu junto e as crenças cruzadas de contar;
+  - a estimativa para negociar;
+  - com agentes simulados, o motivo real vindo da fonte de cada ação.
+- **Suíte:** 569 passaram, mais 2 falhas esperadas. **Site:** o teste completo rodou inteiro, com as três retomadas IDÊNTICAS e só o erro ERR_TUNNEL esperado do sandbox.
+
 ## Incremento 114 · 2026-12-22 · v5.14.0 · P18-E-04 (quebra e traição com consequência)
 
 - **Antes:** quebrar um acordo mudava só o estado do acordo e a chance de cumprir usada nos outros acordos (v5.12). Ninguém perdia confiança, ninguém ficava devendo, e quem soube da quebra não mudava de opinião.

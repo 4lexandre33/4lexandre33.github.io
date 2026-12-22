@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-22T21:24:19.225Z",
+ "gerado": "2026-12-22T22:17:22.299Z",
  "totais": {
-  "modulos": 122,
-  "linhas": 25929,
-  "kb": 2319,
+  "modulos": 123,
+  "linhas": 26044,
+  "kb": 2328,
   "obraKB": 293.3,
   "naGeracao": 74,
   "foraDaGeracao": [
@@ -40,6 +40,7 @@
    "lotes.js",
    "memoria-contratos.js",
    "memoria-leitor.js",
+   "mente-motivacional.js",
    "observabilidade.js",
    "perfis-piloto.js",
    "personagens.js",
@@ -1088,8 +1089,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 823,
-   "kb": 48.8,
+   "linhas": 824,
+   "kb": 49,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1162,6 +1163,7 @@
     "atributos.js",
     "dados/atributos.js",
     "acordos.js",
+    "mente-motivacional.js",
     "deliberador.js",
     "criterios.js",
     "fontes.js",
@@ -1439,6 +1441,19 @@
    "responsabilidade": "Fase 3 da especificação v4 · memória hierárquica, recuperação por relevância, consolidação, epistemologia e",
    "mencoesTeste": 5,
    "naGeracao": true,
+   "exposto": true
+  },
+  "mente-motivacional.js": {
+   "linhas": 114,
+   "kb": 8.9,
+   "exportacoes": 5,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Teoria da mente motivacional (seção 149, P18-F-01): o que cada um acredita que os outros QUEREM e POR QUÊ.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
    "exposto": true
   },
   "metas.js": {

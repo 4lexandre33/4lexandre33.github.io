@@ -531,6 +531,7 @@ var MotorNarrativo = (() => {
     GENEROS: () => GENEROS,
     GESTOS_POR_EMOCAO: () => GESTOS_POR_EMOCAO,
     GRAUS: () => GRAUS,
+    LEITURA_POR_CATEGORIA: () => LEITURA_POR_CATEGORIA,
     LIMIAR_VETO: () => LIMIAR_VETO,
     LIMITES_PADRAO: () => LIMITES_PADRAO,
     LIMITE_ESTAGNACAO: () => LIMITE_ESTAGNACAO,
@@ -587,6 +588,8 @@ var MotorNarrativo = (() => {
     PRECEDE: () => PRECEDE,
     PRECEDENCIA: () => PRECEDENCIA,
     PRIMITIVAS: () => PRIMITIVAS,
+    PROFUNDIDADE_MAXIMA_MOTIVOS: () => PROFUNDIDADE_MAXIMA,
+    PROFUNDIDADE_MOTIVOS: () => PROFUNDIDADE_PADRAO,
     PROTOCOLO_HUMANO: () => PROTOCOLO_HUMANO,
     PacoteInvalido: () => PacoteInvalido,
     RAIZES: () => RAIZES,
@@ -783,6 +786,7 @@ var MotorNarrativo = (() => {
     criarMemoria: () => criarMemoria,
     criarMemoriaDePreparacoes: () => criarMemoriaDePreparacoes,
     criarMemoriaDoLeitor: () => criarMemoriaDoLeitor,
+    criarMenteMotivacional: () => criarMenteMotivacional,
     criarMetas: () => criarMetas,
     criarModeloNgramas: () => criarModeloNgramas,
     criarMotivos: () => criarMotivos,
@@ -895,6 +899,7 @@ var MotorNarrativo = (() => {
     lerCadeia: () => lerCadeia,
     lerCheckpoint: () => lerCheckpoint,
     lerDeliberacao: () => lerDeliberacao,
+    lerMotivo: () => lerMotivo,
     lerSentido: () => lerSentido,
     lexicoCarregado: () => lexicoCarregado,
     ligacoesMotivacionais: () => ligacoesMotivacionais,
@@ -3829,7 +3834,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.14.0";
+  var VERSAO = "5.15.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -28057,7 +28062,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "5.14.0";
+  var VERSAO_CHECKPOINT = "5.15.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v2) => verboDoMundo(v2.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v2) => !verboDoMundo(v2.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -32800,6 +32805,121 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
     { id: "mesmo_lugar", se: [{ s: "?a", p: "esta_em", o: "?l" }, { s: "?b", p: "esta_em", o: "?l" }], entao: { s: "?a", p: "pode_ver", o: "?b" }, estatuto: "possibilidade" },
     { id: "pode_contar", se: [{ s: "?a", p: "sabe", o: "?f" }, { s: "?a", p: "pode_ver", o: "?b" }], entao: { s: "?b", p: "pode_saber", o: "?f" }, estatuto: "possibilidade" }
   ];
+
+  // engine/src/mente-motivacional.js
+  var PROFUNDIDADE_PADRAO = 2;
+  var PROFUNDIDADE_MAXIMA = 3;
+  var LEITURA_POR_CATEGORIA = Object.freeze({ cuidado: "benevolencia", social: "necessidade", violencia: "honra", engano: "interesse", politica: "interesse", estudo: "curiosidade", treino: "missao", trabalho: "necessidade", ideal: "ideologia", descanso: "necessidade" });
+  var MOTIVOS_SUSPEITOS = /* @__PURE__ */ new Set(["interesse", "coercao", "impulso"]);
+  function lerMotivo(categoria, relacao = {}) {
+    const c2 = relacao.confianca ?? 0;
+    const af = relacao.afeto ?? 0;
+    const comum = LEITURA_POR_CATEGORIA[categoria] || "interesse";
+    if (c2 <= -3) return { porque: "interesse", vies: "desconfiança", comum };
+    if (af >= 4 && ["cuidado", "social", "trabalho", "violencia"].includes(categoria)) return { porque: af >= 7 ? "lealdade" : "benevolencia", vies: "afeto", comum };
+    return { porque: comum, vies: null, comum };
+  }
+  function criarMenteMotivacional({ profundidade = PROFUNDIDADE_PADRAO, relacaoDe = () => ({}), nomeDe = (x) => x, limite = 2e4 } = {}) {
+    if (!Number.isInteger(profundidade) || profundidade < 2 || profundidade > PROFUNDIDADE_MAXIMA) throw new Error(`profundidade ${profundidade}: de 2 a ${PROFUNDIDADE_MAXIMA} (A acredita que B quer…; até A acredita que B acredita que C quer…)`);
+    const crencas = /* @__PURE__ */ new Map();
+    const custo = { guardadas: 0, recusadasAcimaDoMaximo: 0, descartadasPorProfundidade: 0, descartadasPorLimite: 0 };
+    const recusas = [];
+    const conflitos = [];
+    const chave4 = (caminho, quer) => caminho.join(">") + "|" + quer;
+    function guardar(caminho, { quer, porque, real = null, evento = null, origem = "declarada", cap: cap6 = null, valor = null }) {
+      if (!Array.isArray(caminho) || caminho.length < 2) {
+        recusas.push({ caminho, motivo: "é preciso alguém que acredita e alguém sobre quem" });
+        return null;
+      }
+      if (caminho.length > PROFUNDIDADE_MAXIMA) {
+        custo.recusadasAcimaDoMaximo++;
+        recusas.push({ caminho: caminho.map(nomeDe), motivo: `${caminho.length}ª ordem: o máximo é ${PROFUNDIDADE_MAXIMA} (A acredita que B acredita que C quer…)` });
+        return null;
+      }
+      if (caminho.length > profundidade) {
+        custo.descartadasPorProfundidade++;
+        return null;
+      }
+      if (caminho.some((x, i) => i && x === caminho[i - 1])) {
+        recusas.push({ caminho: caminho.map(nomeDe), motivo: "alguém acreditando sobre si mesmo no meio do caminho" });
+        return null;
+      }
+      const k = chave4(caminho, quer);
+      const velha = crencas.get(k);
+      if (!velha && crencas.size >= limite) {
+        custo.descartadasPorLimite++;
+        return null;
+      }
+      const c2 = { caminho: [...caminho], quer, porque, real, correta: real == null ? null : real === porque, evento, origem, cap: cap6, valor, antes: velha ? velha.porque : null };
+      crencas.set(k, c2);
+      if (!velha) custo.guardadas++;
+      return c2;
+    }
+    function observar({ quem: B, categoria, quer, real = null, testemunhas = [], evento = null, cap: cap6 = null, valor = null }) {
+      const T2 = [...new Set(testemunhas)].filter((t3) => t3 && t3 !== B);
+      const out = [];
+      for (const A of T2) {
+        const l = lerMotivo(categoria, relacaoDe(A, B) || {});
+        const c2 = guardar([A, B], { quer, porque: l.porque, real, evento, origem: l.vies ? `viu, e leu pela ${l.vies}` : "viu", cap: cap6, valor });
+        if (c2) out.push(c2);
+        if (profundidade >= 3) {
+          for (const C2 of T2) if (C2 !== A) guardar([A, C2, B], { quer, porque: l.porque, real: null, evento, origem: "viram juntos", cap: cap6, valor });
+        }
+      }
+      return out;
+    }
+    function contar2({ de: A, para: C2, sobre: B, quer, evento = null, cap: cap6 = null }) {
+      const c2 = crencas.get(chave4([A, B], quer));
+      if (!c2 || C2 === B) return null;
+      const nova = guardar([C2, B], { quer, porque: c2.porque, real: c2.real, evento, origem: `ouviu de ${nomeDe(A)}`, cap: cap6, valor: c2.valor });
+      if (profundidade >= 3) {
+        guardar([C2, A, B], { quer, porque: c2.porque, real: null, evento, origem: "ouviu", cap: cap6, valor: c2.valor });
+        guardar([A, C2, B], { quer, porque: c2.porque, real: null, evento, origem: "contou", cap: cap6, valor: c2.valor });
+      }
+      return nova;
+    }
+    function acredita(caminho, quer = null) {
+      const pref = caminho.join(">") + "|";
+      if (quer != null) return crencas.get(pref + quer) || null;
+      return [...crencas.entries()].filter(([k]) => k.startsWith(pref)).map(([, c2]) => c2);
+    }
+    function errosDeLeitura() {
+      return [...crencas.values()].filter((c2) => c2.correta === false).map((c2) => {
+        const [A, B] = c2.caminho;
+        const suspeita = MOTIVOS_SUSPEITOS.has(c2.porque) && !MOTIVOS_SUSPEITOS.has(c2.real);
+        return {
+          quem: nomeDe(A),
+          sobre: nomeDe(B),
+          quer: c2.quer,
+          achava: c2.porque,
+          verdade: c2.real,
+          evento: c2.evento,
+          origem: c2.origem,
+          tipo: suspeita ? "suspeita injusta" : MOTIVOS_SUSPEITOS.has(c2.real) && !MOTIVOS_SUSPEITOS.has(c2.porque) ? "confiança enganada" : "motivo trocado",
+          narracao: `${nomeDe(A)} achava que ${nomeDe(B)} queria ${c2.quer} por ${c2.porque}; era por ${c2.real}.`
+        };
+      });
+    }
+    function conflito(N, erro, { delta = 2 } = {}) {
+      const k = erro.quem + "|" + erro.sobre + "|" + erro.quer;
+      if (conflitos.some((x) => x.chave === k)) return null;
+      const d2 = erro.tipo === "suspeita injusta" ? -delta : erro.tipo === "confiança enganada" ? delta : 0;
+      if (!d2) return null;
+      const ev = N.emitir("mudar_relacao", { agente: erro.quem, paciente: erro.sobre, delta: d2 }, { campo: "confianca", causas: erro.evento ? [erro.evento] : [], intencao: erro.narracao });
+      conflitos.push({ chave: k, evento: ev, ...erro, delta: d2 });
+      return ev;
+    }
+    const estimativa = (A, B, quer, padrao = null) => crencas.get(chave4([A, B], quer))?.valor ?? padrao;
+    return { guardar, observar, contar: contar2, acredita, errosDeLeitura, conflito, estimativa, get custo() {
+      return { ...custo };
+    }, get recusas() {
+      return recusas.map((r) => ({ ...r }));
+    }, get conflitos() {
+      return conflitos.map((c2) => ({ ...c2 }));
+    }, get tamanho() {
+      return crencas.size;
+    }, profundidade };
+  }
 
   // engine/src/memoria-leitor.js
   var IMPORTANCIA2 = { fato: 0.8, fonte: 0.5, acontecimento: 0.4, pista: 0.9, pergunta: 0.7 };

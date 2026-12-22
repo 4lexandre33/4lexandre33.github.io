@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-22T21:24:53.195Z",
+ "gerado": "2026-12-22T22:19:31.693Z",
  "estados": [
   "pendente",
   "pronta",
@@ -18942,8 +18942,14 @@
    "estimativaComplexidade": 2
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/mente-motivacional.test.js › crença sobre desejos e motivos alheios",
+     "data": "2026-12-22"
+    }
+   ],
    "id": "P18-F-01",
    "fase": "P18",
    "titulo": "crença sobre desejos e motivos alheios",

@@ -1,0 +1,51 @@
+// v5.15 · P18-F-01 (seção 149): crença sobre desejos e motivos alheios, até a 3ª ordem
+import { describe, it, expect } from 'vitest';
+import * as M from '../../engine/src/index.js';
+
+describe('teoria da mente motivacional', () => {
+  it('crença sobre desejos e motivos alheios', () => {
+    const rel = { 'Rui>Lia': { confianca: -5 }, 'Ana>Lia': { afeto: 8 } };
+    const nomes = { Rui: 'Rui', Lia: 'Lia', Ana: 'Ana', Caio: 'Caio' };
+    const mk = (profundidade) => M.criarMenteMotivacional({ profundidade, relacaoDe: (a, b) => rel[a + '>' + b] || {}, nomeDe: (x) => nomes[x] ?? x });
+    expect(M.PROFUNDIDADE_MOTIVOS).toBe(2); expect(M.PROFUNDIDADE_MAXIMA_MOTIVOS).toBe(3);
+    expect(() => mk(4)).toThrow(/de 2 a 3/); expect(() => mk(1)).toThrow(/de 2 a 3/);
+    // "A acredita que B quer X porque Y": cada um lê o motivo pela própria relação com quem agiu
+    const MM = mk(2);
+    const vistos = MM.observar({ quem: 'Lia', categoria: 'cuidado', quer: 'cuidar do ferido', real: 'lealdade', testemunhas: ['Rui', 'Ana', 'Caio', 'Lia'], evento: 'ev_000010', cap: 3 });
+    expect(vistos).toHaveLength(3);
+    expect(MM.acredita(['Rui', 'Lia'], 'cuidar do ferido')).toMatchObject({ porque: 'interesse', real: 'lealdade', correta: false, origem: 'viu, e leu pela desconfiança' });
+    expect(MM.acredita(['Ana', 'Lia'], 'cuidar do ferido')).toMatchObject({ porque: 'lealdade', correta: true, origem: 'viu, e leu pela afeto' });
+    expect(MM.acredita(['Caio', 'Lia'], 'cuidar do ferido')).toMatchObject({ porque: 'benevolencia', correta: false, origem: 'viu' });
+    expect(MM.acredita(['Lia', 'Lia'], 'cuidar do ferido')).toBeNull();
+    expect(MM.errosDeLeitura().find((e) => e.quem === 'Caio')).toMatchObject({ achava: 'benevolencia', verdade: 'lealdade', tipo: 'motivo trocado' });
+    // 2ª ordem por padrão: a 3ª é descartada (contada); acima de 3 é recusada com o motivo
+    expect(MM.acredita(['Rui', 'Ana', 'Lia'])).toEqual([]); expect(MM.custo.descartadasPorProfundidade).toBe(0);
+    expect(MM.guardar(['Rui', 'Ana', 'Lia'], { quer: 'x', porque: 'interesse' })).toBeNull(); expect(MM.custo.descartadasPorProfundidade).toBe(1);
+    expect(MM.guardar(['Rui', 'Ana', 'Caio', 'Lia'], { quer: 'x', porque: 'interesse' })).toBeNull();
+    expect(MM.recusas.at(-1).motivo).toBe('4ª ordem: o máximo é 3 (A acredita que B acredita que C quer…)');
+    // contar: Rui diz a Caio por que Lia ajudou (a versão dele, não a verdade)
+    MM.contar({ de: 'Rui', para: 'Caio', sobre: 'Lia', quer: 'cuidar do ferido', evento: 'ev_000011' });
+    expect(MM.acredita(['Caio', 'Lia'], 'cuidar do ferido')).toMatchObject({ porque: 'interesse', origem: 'ouviu de Rui', antes: 'benevolencia' });
+    // erro de leitura de motivo vira conflito narrável
+    const erros = MM.errosDeLeitura(); expect(erros.map((e) => [e.quem, e.achava, e.verdade, e.tipo]).sort()).toEqual([['Caio', 'interesse', 'lealdade', 'suspeita injusta'], ['Rui', 'interesse', 'lealdade', 'suspeita injusta']]);
+    expect(erros.find((e) => e.quem === 'Rui').narracao).toBe('Rui achava que Lia queria cuidar do ferido por interesse; era por lealdade.');
+    // …e acontecimento do núcleo: quem suspeitou injustamente perde confiança, com o que viu como causa
+    const N = M.criarNucleo({ universo: 'teste' }); N.definirInstante({ cap: 3 }); const ev0 = N.emitir('mudar_estado', { agente: 'Lia', objeto: 'ferida', estado: 'limpa' });
+    const er = { ...erros.find((e) => e.quem === 'Rui'), evento: ev0 }; const c = MM.conflito(N, er);
+    expect(N.eventoPorId(c).causas).toEqual([ev0]); expect(N.eventoPorId(c).intencao).toMatch(/Rui achava que Lia/); expect(N.relacaoDe('Rui', 'Lia', 'confianca')).toBe(-2); expect(MM.conflito(N, er)).toBeNull();
+    // 3ª ordem (máximo): quem viu junto acredita que o outro leu do mesmo jeito; contar cria as crenças cruzadas
+    const M3 = mk(3); M3.observar({ quem: 'Lia', categoria: 'engano', quer: 'esconder o mapa', real: 'medo', testemunhas: ['Rui', 'Ana'] });
+    expect(M3.acredita(['Rui', 'Ana', 'Lia'], 'esconder o mapa')).toMatchObject({ porque: 'interesse', origem: 'viram juntos' });
+    expect(M3.acredita(['Ana', 'Rui', 'Lia'], 'esconder o mapa')).toMatchObject({ porque: 'interesse' });
+    M3.contar({ de: 'Rui', para: 'Caio', sobre: 'Lia', quer: 'esconder o mapa' }); expect(M3.acredita(['Caio', 'Rui', 'Lia'], 'esconder o mapa')).toMatchObject({ origem: 'ouviu' }); expect(M3.acredita(['Rui', 'Caio', 'Lia'], 'esconder o mapa')).toMatchObject({ origem: 'contou' });
+    expect(M3.errosDeLeitura().find((e) => e.quem === 'Rui')).toMatchObject({ achava: 'interesse', verdade: 'medo', tipo: 'suspeita injusta' });
+    // o que A acha que B aceita (para negociar)
+    M3.guardar(['Rui', 'Lia'], { quer: 'vender o barco', porque: 'necessidade', valor: 0.6 }); expect(M3.estimativa('Rui', 'Lia', 'vender o barco', 0.5)).toBe(0.6); expect(M3.estimativa('Ana', 'Lia', 'vender o barco', 0.5)).toBe(0.5);
+    // com os agentes simulados: o motivo real vem da fonte de cada ação (cadeia de porquês), e quem viu erra ou acerta
+    const AG = M.criarAgentes({ P: { G: { nome: 'G', papel: 'protagonista' }, X: { nome: 'X', papel: 'aliado' }, Y: { nome: 'Y', papel: 'aliado' } }, semente: 's' });
+    for (let c = 1; c <= 6; c++) AG.simular(c, { relevantes: ['X', 'Y'] });
+    const MA = M.criarMenteMotivacional({ relacaoDe: (a, b) => AG.R[a]?.[b] || {} });
+    for (const a of AG.exportar().ultimasAcoes) MA.observar({ quem: a.agente, categoria: M.ACOES_AGENTE[a.acao].tags[0] === 'investigar' ? 'estudo' : M.ACOES_AGENTE[a.acao].tags[0], quer: a.objetivo, real: a.fonte, testemunhas: ['G'], cap: a.cap });
+    expect(MA.tamanho).toBeGreaterThan(0); expect(MA.acredita(['G', 'X']).every((c) => c.correta !== null)).toBe(true);
+  });
+});

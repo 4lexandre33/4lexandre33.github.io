@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.15 · O que cada um acha que os outros querem (especificação mestra v6, incremento 115)
+
+- Crenças do tipo "A acredita que B quer X porque Y", até a 3ª ordem ("A acredita que B acredita que C quer…"; a 4ª é recusada). Quem vê alguém agir lê o motivo pela relação que tem com ele: quem desconfia vê interesse, quem gosta vê bondade ou lealdade. Quem ouve contar fica com a versão de quem contou. Quando o motivo real é conhecido, a leitura errada vira um mal-entendido registrado, com a frase, e pode virar acontecimento (a suspeita injusta tira confiança). O texto não muda.
+
 ## v5.14 · Quebra e traição com consequência (especificação mestra v6, incremento 114)
 
 - Quebrar um acordo tira confiança de quem foi lesado, deixa dívida do que foi recebido e não pago, e baixa a reputação de quem quebrou para cada terceiro que fica sabendo. Se a outra parte já tinha cumprido, ou havia garantia ou testemunha, é traição e pesa mais. Quem só fica sabendo depois, porque alguém contou, ajusta quando fica sabendo. Cada consequência é um evento com a quebra como causa. O texto não muda.
