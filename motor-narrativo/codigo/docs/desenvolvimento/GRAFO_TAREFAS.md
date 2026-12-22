@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.8.0
+- **Versão do motor:** 5.9.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-22T14:53:08.803Z
+- **Grafo gerado em:** 2026-12-22T16:14:33.642Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 277 de 417
+- **Concluídas:** 278 de 417
 - **Requisitos:** 206, satisfeitos 143 (69,4%)
-- **Por estado:** concluida 277 · pendente 139 · implementada 1
+- **Por estado:** concluida 278 · pendente 138 · implementada 1
 
 ## Como usar (Claude Code)
 
@@ -44,11 +44,11 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [ ] | [P15](#fase-p15) | ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO | 18 | 9 |
 | [ ] | [P16](#fase-p16) | TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA | 19 | 5 |
 | [ ] | [P17](#fase-p17) | AUDITORIA FINAL E CONCLUSÃO INTEGRAL | 8 | 0 |
-| [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 15 |
+| [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 16 |
 
 ## Próximas tarefas prontas
 
-- [ ] `P18-D-03` (P0) restrições duras antes de preferências
+- [ ] `P18-D-04` (P0) planejador de metas, HTN e replanejamento na geração
 - [ ] `P18-I-02` (P0) ficha de agente em JSON com esquema e arquétipos
 - [ ] `P08-D-01` (P1) primeira pessoa e terceira limitada restringem o que é dito
 - [ ] `P08-E-01` (P1) controle do que o leitor sabe decide revelações
@@ -12785,7 +12785,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P18
 
-**AGÊNCIA MOTIVACIONAL UNIFICADA** — 15 de 51 tarefas concluídas.
+**AGÊNCIA MOTIVACIONAL UNIFICADA** — 16 de 51 tarefas concluídas.
 
 ### [x] P18-A · Fontes motivacionais e critérios de avaliação
 
@@ -13175,7 +13175,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 15
 - **Seções da especificação mestra:** 147
 - **Descrição:** Deliberação unificada (psicologia e planejamento na geração) — requisitos: DELIBERAÇÃO UNIFICADA
-- **Dependências:** `P18-A` (concluída), `P18-C` (concluída), `P18-D-01` (concluída), `P18-D-02` (concluída), `P18-D-03` (pendente), `P18-D-04` (pendente)
+- **Dependências:** `P18-A` (concluída), `P18-C` (concluída), `P18-D-01` (concluída), `P18-D-02` (concluída), `P18-D-03` (concluída), `P18-D-04` (pendente)
 - **Subtarefas:** `P18-D-01`, `P18-D-02`, `P18-D-03`, `P18-D-04`
 - **Requisitos:** `REQ-SEC-147`
 - **Arquivos afetados:** `engine/src/agentes.js`, `engine/src/psicologia.js`, `engine/src/planejador.js`, `engine/src/htn-niveis.js`, `engine/src/replanejamento.js`
@@ -13256,9 +13256,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Notas (correções, alterações, reaberturas, auditoria):**
   - v5.8 (2026-12-22): integrada atrás de experimentos (psicologia, conflitoNaGeracao). O A/B não mostrou ganho que se repetisse (peso 0,3: diálogos +0,29 em 24 capítulos, −0,16 em 8; conflito: neutro), então o padrão não mudou. A parte "A/B melhorar" do critério fica em aberto: reabrir quando houver medida de coerência de personagem (P18-J).
 
-#### [ ] P18-D-03 · restrições duras antes de preferências
+#### [x] P18-D-03 · restrições duras antes de preferências
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P18-D-03`
 - **Tipo:** subtarefa
 - **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
@@ -13274,15 +13274,16 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/agentes.js`, `engine/src/psicologia.js`, `engine/src/planejador.js`, `engine/src/htn-niveis.js`, `engine/src/replanejamento.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] opção que viola dever absoluto nunca vence por pontos
-  - [ ] empate de critérios vira dilema registrado
+  - [x] opção que viola dever absoluto nunca vence por pontos
+  - [x] empate de critérios vira dilema registrado
 - **Testes obrigatórios:**
-  - [ ] `tests/agencia/deliberacao.test.js › restrições duras antes de preferências`
+  - [x] `tests/agencia/deliberacao.test.js › restrições duras antes de preferências`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/agencia/deliberacao.test.js › restrições duras antes de preferências` (2026-12-22)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [ ] P18-D-04 · planejador de metas, HTN e replanejamento na geração
@@ -13297,7 +13298,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Deliberação unificada (psicologia e planejamento na geração): planejador de metas, HTN e replanejamento na geração.
-- **Dependências:** `P18-A` (concluída), `P18-C` (concluída), `P18-D-03` (pendente)
+- **Dependências:** `P18-A` (concluída), `P18-C` (concluída), `P18-D-03` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-147`
 - **Arquivos afetados:** `engine/src/agentes.js`, `engine/src/psicologia.js`, `engine/src/planejador.js`, `engine/src/htn-niveis.js`, `engine/src/replanejamento.js`
@@ -16873,6 +16874,7 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `P18-C-03` — teste: `tests/agencia/objetivos-duraveis.test.js › transformações de objetivo com motivo`
 - [x] `P18-D-01` — teste: `tests/agencia/deliberacao.test.js › deliberador único para personagem, criatura, coletivo e narrador`
 - [x] `P18-D-02` — teste: `tests/agencia/deliberacao.test.js › psicologia multicamadas decidindo na geração`
+- [x] `P18-D-03` — teste: `tests/agencia/deliberacao.test.js › restrições duras antes de preferências`
 - [x] `P18-I-01` — teste: `tests/agencia/perfil.test.js › registro de atributos em famílias, declarado em dados`
 
 ## Reavaliações do grafo (texto integral de PROGRESSO.md)
@@ -16919,4 +16921,5 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 145. **Um atributo de agente só existe se muda alguma coisa, e isso é provado, não declarado** (P18-I-01): o registro de atributos fica em dados, mas cada dimensão passa por uma ablação que roda o próprio motor com o valor neutro e com os extremos, em cada lugar onde ela diz ter efeito. O que não muda nada é recusado com o motivo, inclusive o que vem do pacote do gênero. Assim as quatro necessidades que o simulador guardava sem ler ficam de fora até que alguém as use, e um gênero não pode encher o perfil de rótulos decorativos.
 146. **Um só caminho de decisão; o que muda por tipo de agente são os dados** (P18-D-01): personagem, criatura, coletivo e narrador decidem pelo mesmo `deliberar` (fontes → opções → critérios → escolha com explicação e sacrifício). A criatura tem menos critérios, o narrador tem critérios sobre o leitor, e o coletivo junta as deliberações dos membros pela regra do grupo. As decisões que já existiam entram com a sua conta antiga como "pressão de fora" (base) e peso 0 para os critérios: passam pelo caminho único e ganham explicação sem mudar o texto. O peso dos critérios só vira padrão quando um A/B mostrar ganho.
 147. **A psique é montada na hora, não guardada** (P18-D-02): a psique de um agente para decidir sai dos traços, dos valores do perfil e de vieses tirados dos traços, a cada escolha. Assim não há estado novo para o checkpoint nem para a compactação, e o que muda o agente (traços, perfil) já está guardado. A integração na decisão fica atrás de experimentos (`psicologia`, `conflitoNaGeracao`), porque o A/B não mostrou ganho que se repetisse em dois conjuntos de sementes; o registro na obra mostra o que a psique teria mudado.
+148. **Dever absoluto é valor no máximo, e a restrição é por ordem, não por peso** (P18-D-03): um dever não precisa de lista própria de proibições. Ele é um valor que o personagem preza no máximo (padrão ≥ 9), ou um dever declarado no perfil, e uma opção o fere quando contraria esse valor com força total. A restrição não é uma penalidade de pontos, que uma opção muito boa poderia pagar: é uma ordem. Quem fere vai para o fim, e só fica se todas ferem. O empate de critérios é guardado à parte dos dilemas narrados para não mexer na hesitação, que lê aquela lista.
 

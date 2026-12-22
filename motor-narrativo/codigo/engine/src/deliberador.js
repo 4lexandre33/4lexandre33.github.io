@@ -50,6 +50,24 @@ export function criteriosDoTipo(tipo, criterios = CRITERIOS) {
   return criterios;
 }
 
+/** Valor a partir do qual vira dever absoluto (os padrões vão de −10 a 10). */
+export const DEVER_MINIMO = 9;
+/**
+ * P18-D-03: os deveres absolutos do agente: os declarados (`agente.deveres`, nomes de valor ou de dever) e os valores que
+ * ele preza no máximo (padrão ≥ DEVER_MINIMO). Quem tem verdade 9 não mente; quem tem piedade 9 não fere.
+ */
+export function deveresDe(agente) {
+  const d = new Set(agente?.deveres || []);
+  for (const [v, x] of Object.entries(agente?.padroes || {})) if (typeof x === 'number' && x >= DEVER_MINIMO) d.add(v);
+  return [...d].sort();
+}
+/** Os deveres que uma opção fere: os marcados nela (`viola`) e os valores que ela contraria com força total (valor ≤ −1). */
+export function violacoesDe(opcao, deveres) {
+  const set = new Set(deveres || []); const out = new Set((opcao?.viola || []).filter((x) => set.has(x)));
+  for (const [v, w] of Object.entries(opcao?.valores || {})) if (w <= -1 && set.has(v)) out.add(v);
+  return [...out].sort();
+}
+
 /** A fonte ativa que explica uma opção: a declarada na opção, ou a mais forte do agente que move aquela categoria. */
 function fonteDaOpcao(o, fontes) {
   if (o.fonte) return typeof o.fonte === 'string' ? { fonte: o.fonte, intensidade: null, gatilho: null } : o.fonte;
@@ -66,10 +84,10 @@ function fonteDaOpcao(o, fontes) {
  */
 export function deliberar(agente, opcoes, { tipo = 'personagem', criterios, fontes = [], base = null, pesoCriterios = 1, empate = 0.03 } = {}) {
   if (!TIPOS_DE_AGENTE.includes(tipo) || tipo === 'coletivo') throw new Error(`deliberar: tipo ${tipo} (o coletivo usa deliberarColetivo)`);
-  const crit = criteriosDoTipo(tipo, criterios); const deveres = new Set(agente?.deveres || []);
+  const crit = criteriosDoTipo(tipo, criterios); const deveres = tipo === 'narrador' ? [] : deveresDe(agente);
   const avs = (opcoes || []).map((o, i) => {
     const av = avaliarOpcao(o, tipo === 'narrador' ? { tracos: {} } : agente || {}, { criterios: crit });
-    const viola = (o.viola || []).filter((d) => deveres.has(d)); const b = num(base?.[i], 0);
+    const viola = violacoesDe(o, deveres); const b = num(base?.[i], 0);
     return { ordem: i, descricao: o.descricao ?? String(i), categoria: o.categoria ?? null, fonte: fonteDaOpcao(o, fontes), viola, base: r3(b), nota: av.nota, pontos: r3(b + pesoCriterios * av.nota), aFavor: av.aFavor, contra: av.contra, explicacao: av.explicacao, criterios: av.criterios };
   });
   if (!avs.length) return { tipo, quem: agente?.nome ?? null, escolha: null, ranking: [], explicacao: 'nenhuma opção', sacrificio: null, dilema: null, recusadasPorDever: [], todasViolam: false };

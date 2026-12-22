@@ -2,6 +2,23 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 109 · 2026-12-22 · v5.9.0 · P18-D-03 (restrições duras antes de preferências)
+
+- **Antes:** o deliberador (v5.7) já punha por último a opção que fere um dever, mas só lia deveres passados à mão (`agente.deveres`), e cada opção precisava vir marcada com `viola`. Os agentes da obra não tinham deveres, e a escolha de objetivo podia preferir, por pontos, um objetivo que contraria o valor mais forte do personagem. O empate de critérios não ficava registrado.
+- **O que foi feito:**
+  - **`deliberador.js`:** `deveresDe(agente)` junta os deveres declarados e os valores que o agente preza no máximo (padrão ≥ `DEVER_MINIMO` = 9). `violacoesDe(opcao, deveres)` junta os marcados em `viola` e os valores que a opção contraria com força total (≤ −1). `deliberar` passa a usar os dois.
+  - **`agentes.js`, escolha de objetivo:** a restrição dura vem antes das preferências. Os candidatos que ferem um dever do agente vão para o fim da lista, por mais que valham, e só ficam se todos ferem. Toda opção barrada que teria vencido fica registrada com o dever ferido, quanto valia e o que ficou no lugar.
+  - **Perfil:** `perfis.json` pode declarar `deveres`.
+  - **Empate de critérios:** quando as duas melhores opções ficam a menos de 0,01 na nota dos critérios, vira um dilema registrado. Ficam as duas opções, as notas, a escolha, o sacrificado e como desempatou (pela utilidade, por outra escolha ou por hesitação). Esse registro fica numa lista própria: a lista de dilemas narrados não muda, para não mexer na hesitação nem no texto.
+  - **Exportação:** `agentes.deveres` traz os deveres por agente, as barradas, as vezes em que todas feriam, a contagem por dever, os empates de critérios e os últimos dilemas.
+- **Na obra:** no Jujutsu os deveres saem dos perfis: Gojo, liberdade; Yaga, disciplina; Megumi, lealdade; Geto, proteção dos fortes; Toji, contrato; Kiyoshi, obediência e tradição. Nenhum objetivo hoje contraria esses valores com força total, então nada foi barrado e o texto não mudou (hashes iguais; piloto 14b9e2da). Os empates de critérios aparecem: 31 em 24 capítulos no Jujutsu e 21 nas Ilhas de Sal. **Desempenho:** memória 2,523 MB por estrutura; 8,21 KB por capítulo; tempo dentro do ruído.
+- **Teste:** `tests/agencia/deliberacao.test.js › restrições duras antes de preferências`. Verifica:
+  - os deveres declarados e os tirados dos valores; as violações por `viola` e por valor contrariado;
+  - no deliberador, a mentira com mais pontos perdendo para quem tem verdade 9, dita na explicação; e o caso em que todas ferem;
+  - num simulador mínimo, a mesma personagem escolhendo enganar sem o dever e não escolhendo nunca com verdade 9, com a barrada registrada e valendo mais que a que ficou;
+  - na obra, os deveres por agente e os empates de critérios registrados como dilema.
+- **Suíte:** 563 passaram, mais 2 falhas esperadas. **Site:** o teste completo rodou inteiro, com as três retomadas IDÊNTICAS e só o erro ERR_TUNNEL esperado do sandbox.
+
 ## Incremento 108 · 2026-12-22 · v5.8.0 · P18-D-02 (psicologia multicamadas decidindo na geração)
 
 - **Antes:** `psicologia.js` (v4.37) tinha decisão por traços, valores e vieses, e também conflito interno com hesitação e sacrifício de valores. Na obra, só o crítico psicológico era usado (v4.98). As escolhas de objetivo dos agentes vinham da fórmula linear de `agentes.js`, e o dilema tinha uma regra própria de hesitação.

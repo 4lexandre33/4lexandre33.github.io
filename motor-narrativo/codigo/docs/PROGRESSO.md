@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-22 · v5.9.0 · Especificação mestra v6, incremento 109 (o que um personagem não faz)
+
+Agora, quando um personagem preza muito uma coisa, ela vira uma regra que ele não quebra. Isso vale para quem preza a verdade, a lealdade ou o que prometeu. Quem preza a verdade acima de tudo não escolhe enganar, mesmo quando enganar seria muito mais vantajoso; só se não houver outro jeito, e isso fica dito. Também passou a ficar anotado quando duas opções valem exatamente o mesmo para o personagem: o que ele escolheu, o que deixou e o que desempatou. No livro de hoje nenhum personagem chegou a ser barrado, porque ninguém tinha um objetivo contra o próprio valor mais forte, então o livro continua igual.
+
 ## 2026-12-22 · v5.8.0 · Especificação mestra v6, incremento 108 (a personalidade pesando nas escolhas)
 
 Os personagens agora têm, na hora de escolher o que fazer, uma "psique": os traços, o que prezam e alguns vieses comuns. Os vieses são achar que vai dar certo, ter medo de perder e preferir deixar como está, e saem do jeito de cada um. Uma curandeira que preza o cuidado vai atender um ferido mesmo cansada. Um prudente que hesitaria entre duas coisas vai em frente quando tem um motivo forte, e o que ele deixou de lado fica anotado. Testei deixar isso decidir de verdade, com dois conjuntos de histórias. Num deles os diálogos melhoraram, mas no outro não, e a qualidade geral ficou igual. Por isso ficou como opção: o livro continua igual, e o motor anota o que a personalidade teria mudado.

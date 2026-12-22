@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-22T14:49:53.154Z",
+ "gerado": "2026-12-22T16:12:06.950Z",
  "totais": {
   "modulos": 121,
-  "linhas": 25537,
-  "kb": 2280,
+  "linhas": 25571,
+  "kb": 2283,
   "obraKB": 293.3,
   "naGeracao": 73,
   "foraDaGeracao": [
@@ -95,8 +95,8 @@
    "exposto": true
   },
   "agentes.js": {
-   "linhas": 819,
-   "kb": 86.7,
+   "linhas": 835,
+   "kb": 89,
    "exportacoes": 8,
    "imports": [
     "motivos.js",
@@ -690,9 +690,9 @@
    "exposto": true
   },
   "deliberador.js": {
-   "linhas": 128,
-   "kb": 11.2,
-   "exportacoes": 8,
+   "linhas": 146,
+   "kb": 12.2,
+   "exportacoes": 11,
    "imports": [
     "criterios.js"
    ],
@@ -1073,7 +1073,7 @@
   },
   "index.js": {
    "linhas": 822,
-   "kb": 48.4,
+   "kb": 48.5,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",

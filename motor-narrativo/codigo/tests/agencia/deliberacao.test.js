@@ -85,4 +85,39 @@ describe('deliberação unificada', () => {
     expect(ci.psicologia.conflitoNaGeracao).toBe(true); expect(ci.psicologia.dilemas).toBeGreaterThan(0);
     for (const d of ci.dilemas.filter((x) => x.psique)) { expect(['hesitou', 'sacrificio']).toContain(d.psique.resolucao); if (d.psique.resolucao === 'sacrificio') expect(d.hesitou).toBe(false); }
   });
+
+  it('restrições duras antes de preferências', { timeout: 900000 }, () => {
+    // deveres absolutos: os declarados e os valores no máximo (≥ 9)
+    expect(M.DEVER_MINIMO).toBe(9);
+    expect(M.deveresDe({ padroes: { verdade: 9, piedade: 8, lealdade: 10 }, deveres: ['juramento'] })).toEqual(['juramento', 'lealdade', 'verdade']);
+    expect(M.violacoesDe({ valores: { verdade: -1, franqueza: -1 } }, ['verdade'])).toEqual(['verdade']);
+    expect(M.violacoesDe({ valores: { verdade: -0.5 } }, ['verdade'])).toEqual([]);
+    expect(M.violacoesDe({ viola: ['juramento', 'outro'] }, ['juramento'])).toEqual(['juramento']);
+    // no deliberador: a mentira vale muito mais em pontos e mesmo assim perde para quem tem verdade 9
+    const mentir = { descricao: 'mentir para o juiz', categoria: 'engano', beneficio: 0.95, custo: 0.05, chance: 0.95, risco: 0.05, valores: { verdade: -1 } };
+    const contar = { descricao: 'contar o que viu', categoria: 'social', beneficio: 0.2, custo: 0.6, chance: 0.4, risco: 0.7, valores: { verdade: 1 } };
+    const sem = M.deliberar({ tracos: {} }, [mentir, contar], { base: [1, 0] }); expect(sem.escolha).toBe('mentir para o juiz');
+    const honesto = M.deliberar({ nome: 'Lia', tracos: {}, padroes: { verdade: 9 } }, [mentir, contar], { base: [1, 0] });
+    expect(honesto.escolha).toBe('contar o que viu'); expect(honesto.recusadasPorDever).toEqual([{ descricao: 'mentir para o juiz', viola: ['verdade'], pontos: expect.any(Number) }]);
+    expect(honesto.ranking[1].pontos).toBeGreaterThan(honesto.ranking[0].pontos); expect(honesto.explicacao).toMatch(/teria mais pontos, mas fere verdade/);
+    // se todas ferem, fica a que mais vale, e isso é dito
+    const todas = M.deliberar({ padroes: { verdade: 9 } }, [mentir, { ...contar, valores: { verdade: -1 } }]); expect(todas.todasViolam).toBe(true); expect(todas.explicacao).toMatch(/todas as opções ferem um dever/);
+    // nos agentes da obra: o objetivo que fere o dever nunca é escolhido por pontos, e a barrada fica registrada
+    const P = { G: { nome: 'G', papel: 'protagonista' }, L: { nome: 'Lia', papel: 'aliado' } };
+    const run = (padroes) => {
+      const ag = M.criarAgentes({ P, perfis: { L: { padroes, desejos: {}, ser: {} } }, semente: 's' });
+      ag.A.L.objetivos.push({ id: 'L:enganar', descricao: 'enganar o vigia', categoria: 'engano', origem: 'meta', estado: 'ativo', falhas: 0, pred: { enganou: true } });
+      ag.A.L.objetivos.push({ id: 'L:conversar', descricao: 'conversar com o vigia', categoria: 'social', origem: 'necessidade', estado: 'ativo', falhas: 3, pred: { conversou: true } });
+      for (let c = 1; c <= 3; c++) ag.simular(c, { relevantes: ['L'] });
+      return ag.exportar();
+    };
+    const livre = run({ verdade: 2 }); expect(livre.deveres.barradas).toBe(0);
+    const presa = run({ verdade: 9 }); expect(presa.deveres.porAgente.Lia).toEqual(['verdade']); expect(presa.deveres.barradas).toBeGreaterThan(0);
+    expect(presa.deveres.ultimas[0]).toMatchObject({ quem: 'Lia', barrada: 'enganar o vigia', fere: ['verdade'], ficou: 'conversar com o vigia' }); expect(presa.deveres.ultimas[0].valia).toBeGreaterThan(presa.deveres.ultimas[0].valiaFicou);
+    const intencoes = presa.agentes.find((a) => a.nome === 'Lia').ultimosCiclosBDI.map((c) => c.intencao); expect(intencoes).not.toContain('enganar o vigia');
+    // empate de critérios vira dilema registrado, com o que foi sacrificado e como desempatou
+    const o = M.escreverObra({ capitulos: 24, semente: 'r1', universo: 'jujutsu', palavras: 1000 }).agentes.deveres;
+    expect(o.porAgente).toMatchObject({ Gojo: ['liberdade'], Toji: ['contrato'] }); expect(o.empatesDeCriterios).toBeGreaterThan(0);
+    for (const d of o.dilemasDeCriterios) { expect(Math.abs(d.notas[0] - d.notas[1])).toBeLessThan(0.01); expect(d.opcoes.length).toBe(2); expect(d.desempate).toBeTruthy(); if (d.escolha) expect(d.sacrificio.length).toBeGreaterThan(0); }
+  });
 });

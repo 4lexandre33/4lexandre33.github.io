@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.9 · Restrições duras antes de preferências (especificação mestra v6, incremento 109)
+
+- O valor que um personagem preza no máximo (9 ou 10), ou um dever declarado no perfil, vira dever absoluto. Um objetivo que o contraria com força total nunca é escolhido por pontos, só se não houver outro, e cada objetivo barrado fica registrado com o dever e o que ficou no lugar. O empate entre os critérios vira um dilema registrado, com o sacrificado e o desempate. O texto não muda.
+
 ## v5.8 · Psicologia multicamadas na decisão dos agentes (especificação mestra v6, incremento 108)
 
 - A psicologia (traços, valores do perfil e vieses tirados dos traços: otimismo, aversão à perda, status quo, confirmação, ancoragem) avalia cada escolha de objetivo dos agentes, e o conflito interno avalia cada dilema: a motivação forte vence a hesitação, e os valores sacrificados ficam registrados. Com os experimentos `psicologia` (peso) e `conflitoNaGeracao`, isso decide; o A/B foi neutro em dois conjuntos de sementes, então o padrão continua o de antes. O texto não muda.

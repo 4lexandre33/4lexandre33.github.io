@@ -23,7 +23,7 @@
  */
 import { perfisDoElenco } from './motivos.js';
 import { CRITERIOS, avaliarOpcao, compararOpcoes, opcaoDoObjetivo } from './criterios.js';
-import { deliberar, lerDeliberacao } from './deliberador.js';
+import { deliberar, lerDeliberacao, deveresDe, violacoesDe } from './deliberador.js';
 import { FONTES, criarFontesAgente } from './fontes.js';
 import { criticoPsicologico, psiqueDoAgente, decidir as decidirPsique, conflitoInterno } from './psicologia.js';
 import { construirCadeia, validarCadeia, lerCadeia, criarIndiceDePorques } from './porques.js';
@@ -442,6 +442,13 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = perfisDo
 
   // ───────── P18-D-02: a psique de cada agente, feita na hora dos traços, dos valores do perfil e de vieses tirados dos traços ─────────
   const PSI = { avaliacoes: 0, mudouEscolha: 0, dilemas: 0, hesitacoes: 0, motivacaoVenceu: 0, sacrificios: 0, valoresSacrificados: {}, ultimas: [] };
+  const DEV = { barradas: 0, todasFeriam: 0, porDever: {}, ultimas: [], empatesDeCriterios: 0, dilemasDeCriterios: [] };
+  const vistosDev = new Set();
+  function registrarDever(id, fere, ficou) {
+    const ch = id + '|' + fere.o.id + '|' + (ficou?.o.id ?? '-'); if (vistosDev.has(ch)) return; vistosDev.add(ch); if (vistosDev.size > 400) vistosDev.clear();
+    if (!ficou) { DEV.todasFeriam++; return; } DEV.barradas++; for (const v of fere.viola) DEV.porDever[v] = (DEV.porDever[v] || 0) + 1;
+    DEV.ultimas.push({ quem: A[id].nome, barrada: fere.o.descricao, fere: fere.viola, valia: fere.u, ficou: ficou.o.descricao, valiaFicou: ficou.u }); if (DEV.ultimas.length > 12) DEV.ultimas.shift();
+  }
   const TRACO_DA_CATEGORIA = { violencia: { agressividade: 1, competitividade: 0.4 }, cuidado: { empatia: 1, lealdade: 0.4 }, social: { sociabilidade: 1 }, politica: { ambicao: 0.8, competitividade: 0.5 }, engano: { criatividade: 0.6, honestidade: -1 }, estudo: { curiosidade: 1 }, treino: { disciplina: 1, competitividade: 0.3 }, descanso: { prudencia: 0.5, paciencia: 0.5 }, trabalho: { disciplina: 0.8, prudencia: 0.3 }, ideal: { orgulho: 0.5, lealdade: 0.5, ambicao: 0.3 } };
   function psiqueDe(id) {
     const ag = A[id]; const t = ag.tracos; const pd = perfis[id]?.padroes || {}; const c = (x) => +Math.max(0, Math.min(1, x)).toFixed(3);
@@ -462,14 +469,21 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = perfisDo
     if (out.length) { const ps = psiqueDe(id); const it = ag.intencao?.objetivo; for (const c of out) { const d = decidirPsique(ps, [opcaoPsique(c.o, c.o.id === it)]); c.psi = d.utilidades[0][1]; c.psiPorque = d.porque; if (pesoPsique) c.u = +(c.u + pesoPsique * c.psi).toFixed(3); } PSI.avaliacoes += out.length; }
     // v4.96 · P18-A-02: com utilidadePorCriterios, a utilidade mistura a nota dos critérios de avaliação (experimento)
     if (utilidadePorCriterios) for (const c of out) c.u = +(0.6 * c.u + 0.4 * avaliarOpcao(opcaoDoObjetivo(c.o), paraCriterios(id), { criterios }).nota).toFixed(3);
-    return out.sort((a, b) => b.u - a.u || a.o.id.localeCompare(b.o.id));
+    out.sort((a, b) => b.u - a.u || a.o.id.localeCompare(b.o.id));
+    // P18-D-03 (seção 147): restrição dura antes de preferência. A opção que fere um dever absoluto do agente vai para o fim,
+    // por mais que valha; só é escolhida se todas ferem (e isso fica dito)
+    const dv = deveresDe(paraCriterios(id)); if (!dv.length || !out.length) return out;
+    for (const c of out) c.viola = violacoesDe(opcaoDoObjetivo(c.o), dv);
+    const ok = out.filter((c) => !c.viola.length); if (ok.length === out.length) return out;
+    const fere = out.filter((c) => c.viola.length); if (fere[0] === out[0]) registrarDever(id, fere[0], ok[0] || null);
+    return [...ok, ...fere];
   }
   // ───────── critérios de avaliação (seção 144): separados das fontes; cada escolha fica com as notas e o porquê ─────────
   const AVAL = { n: 0, divergentes: 0, decisivo: {}, ultimas: [] };
   function paraCriterios(id) {
     const ag = A[id]; const pf = perfis[id] || {}; const conf = {}; const nomes = {};
     for (const b of ids) if (b !== id) { conf[b] = Math.max(-1, Math.min(1, (R[id]?.[b]?.confianca || 0) / 10)); nomes[b] = nomeDe(b); }
-    return { tracos: ag.tracos, padroes: pf.padroes || {}, desejos: pf.desejos || {}, ser: pf.ser || {}, recursos: ag.estado.recursos || 0, confianca: conf, nomes };
+    return { tracos: ag.tracos, padroes: pf.padroes || {}, desejos: pf.desejos || {}, ser: pf.ser || {}, deveres: pf.deveres || [], recursos: ag.estado.recursos || 0, confianca: conf, nomes };
   }
   // ───────── fontes motivacionais (seção 144, P18-A-01): o que move cada agente, com gatilho, intensidade e decaimento ─────────
   const MOT = { satisfeitas: 0, porFonte: {}, atribuicoes: 0, semMotivoMaior: 0 };
@@ -517,6 +531,7 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = perfisDo
     AVAL.n++; if (cmp.decisivo) AVAL.decisivo[cmp.decisivo] = (AVAL.decisivo[cmp.decisivo] || 0) + 1;
     const fm = escolhido ? fonteDaEscolha(id, escolhido) : null;
     const reg = { cap, agente: id, quem: A[id].nome, escolha: escolhido?.descricao ?? null, fonte: fm?.fonte ?? null, gatilho: fm?.gatilho ?? null, porque: escolhido ? porqueDe(id, null, escolhido, fm) : null, nota: esc.nota, explicacao: esc.explicacao, melhorPelosCriterios: cmp.escolha, divergeDosCriterios: !!escolhido && cmp.escolha !== escolhido.descricao, decisivo: cmp.decisivo, porque: cmp.porque, notas: Object.fromEntries(Object.entries(esc.criterios).map(([k, v]) => [k, v.nota])) };
+    { const [p1, p2] = cmp.avaliacoes; if (p2 && Math.abs(p1.nota - p2.nota) < 0.01) { DEV.empatesDeCriterios++; DEV.dilemasDeCriterios.push({ cap, quem: A[id].nome, opcoes: [p1.descricao, p2.descricao], notas: [p1.nota, p2.nota], escolha: escolhido?.descricao ?? null, sacrificio: escolhido ? [p1.descricao, p2.descricao].filter((x) => x !== escolhido.descricao) : null, desempate: !escolhido ? 'hesitou' : [p1.descricao, p2.descricao].includes(escolhido.descricao) ? 'a utilidade (fonte e necessidade) desempatou' : 'escolheu outra coisa, pela utilidade' }); if (DEV.dilemasDeCriterios.length > 12) DEV.dilemasDeCriterios.shift(); reg.empateDeCriterios = true; } } /* P18-D-03 */
     if (reg.divergeDosCriterios) AVAL.divergentes++; /* a escolha veio de outra coisa (necessidade urgente, compromisso): fica visível */
     AVAL.ultimas.push(reg); if (AVAL.ultimas.length > 30) AVAL.ultimas.shift();
     return reg;
@@ -801,6 +816,7 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = perfisDo
       reavaliacoes: { total: REAV.n, trocas: REAV.trocas, mantidas: REAV.mantidas, retidasPeloCusto: REAV.retidasPeloCusto, custoNaDecisao: custoDeAbandonoLigado, porMotivo: { ...REAV.porMotivo }, ultimas: REAV.ultimas.slice(-10) }, /* P18-C-02 */
       cadeiasDeMotivos: { verificadas: PQ.verificadas, semCadeia: PQ.invalidas, ciclos: PQ.ciclos, profundidadeMedia: PQ.verificadas ? +(PQ.profundidade / PQ.verificadas).toFixed(2) : 0, porRaiz: { ...PQ.porRaiz }, porNivel: { ...PQ.porNivel }, agentesComSer: Object.keys(PQ.agentesComSer).sort(), perfisGerados: ids.filter((i) => perfis[i]?.gerado).map(nomeDe), exemplos: PQ.exemplos.slice(-5), erros: PQ.erros.slice() }, /* P18-B-01 */
       fontesMotivacionais: { catalogo: Object.keys(fontes), atribuicoes: MOT.atribuicoes, semMotivoMaior: MOT.semMotivoMaior, satisfeitas: MOT.satisfeitas, porFonte: { ...MOT.porFonte }, ativacoes: ids.reduce((s0, i) => s0 + (A[i].motivacao?.n || 0), 0), contraTraco: { aceitas: CT.aceitas, foraDoPersonagem: CT.fora, explicadasPor: { ...CT.porFonte }, ultimas: CT.ultimas.slice(-10) }, /* P18-A-03 */ ativasPorAgente: Object.fromEntries(ids.filter((i) => A[i].motivacao && Object.keys(A[i].motivacao.at).length).map((i) => [nomeDe(i), motiv(i).ativas(3)])) }, /* P18-A-01 */
+      deveres: { porAgente: Object.fromEntries(ids.map((i) => [nomeDe(i), deveresDe(paraCriterios(i))]).filter(([, d]) => d.length)), barradas: DEV.barradas, todasFeriam: DEV.todasFeriam, porDever: { ...DEV.porDever }, ultimas: DEV.ultimas.slice(-10), empatesDeCriterios: DEV.empatesDeCriterios, dilemasDeCriterios: DEV.dilemasDeCriterios.slice(-10) }, /* P18-D-03 */
       psicologia: { peso: pesoPsique, conflitoNaGeracao, avaliacoes: PSI.avaliacoes, mudouEscolha: PSI.mudouEscolha, dilemas: PSI.dilemas, hesitacoes: PSI.hesitacoes, motivacaoVenceuHesitacao: PSI.motivacaoVenceu, sacrificios: PSI.sacrificios, valoresSacrificados: { ...PSI.valoresSacrificados }, ultimas: PSI.ultimas.slice(-10) }, /* P18-D-02 */
       deliberacao: { total: DELIB.n, porOrigem: { ...DELIB.porOrigem }, dilemas: DELIB.dilemas, comFonte: DELIB.comFonte, mudadasPelosCriterios: DELIB.mudadasPelosCriterios, pesoCriterios: deliberadorCriterios, ultimas: DELIB.ultimas.slice(-10) }, /* P18-D-01 */
       criteriosDeAvaliacao: { avaliacoes: AVAL.n, divergentes: AVAL.divergentes, criterioDecisivo: { ...AVAL.decisivo }, ultimas: AVAL.ultimas.slice(-12), criterios: Object.keys(criterios) }, /* P18-A-02 */
@@ -814,5 +830,5 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = perfisDo
     paraSituacao: (id) => { const ag = A[id]; if (!ag || ag.ativo === false) return null; const it = ag.intencao; const o = (it && ag.objetivos.find((x) => x.id === it.objetivo)) || ag.objetivos.find((x) => x.estado === 'ativo'); return { id, nome: ag.nome, papel: ag.papel, objetivo: o ? { descricao: o.descricao, categoria: o.categoria, origem: o.origem, alvo: o.alvo ?? null } : null, recursos: ag.estado.recursos || 0, relG: { ...(R[id]?.G || {}) }, fonte: o ? motiv(id).fonteDe(o.categoria, { meta: o.origem === 'meta' }) : null }; },
     porQue: (id, acao) => indicePQ().porQue(id, acao), paraQue: (id, chave, prof) => indicePQ().paraQue(id, chave, prof),
     /** por quê de um evento do núcleo (agir_fora_de_cena): a cadeia da ação daquele agente */ porQueEvento: (e) => { if (!e || e.tipo !== 'agir_fora_de_cena' || !e.agente) return null; const ag = A[e.agente] ? e.agente : String(nucleo?.entidadePorId?.(e.agente)?.chave || '').split(':').slice(1).join(':'); if (!A[ag]) return null; e = { ...e, agente: ag }; const acao = String(e.intencao || '').split(' · ')[0]; return acao ? indicePQ().porQue(e.agente, acao) : null; },
-    fonteDe: (id, categoria, opt) => motiv(id).fonteDe(categoria, opt), fontesAtivas: (id, k) => motiv(id).ativas(k), avaliar: (id, opcao) => avaliarOpcao(opcao, paraCriterios(id), { criterios }), comparar: (id, opcoes) => compararOpcoes(opcoes, paraCriterios(id), { criterios }), ultimaDecisaoArco: () => { const d = decisoesG[decisoesG.length - 1]; return d ? { cap: d.cap, escolha: d.escolha, urgente: d.urgente, mudou: d.mudou, opcoes: d.opcoes.map((x) => [...x]), plano: d.plano ? [...d.plano] : null, dilema: d.dilema } : null; }, compactar, FABRICAS, A, R, tom, ToM, simular, perceber, interferenciaPara, devolver, noticiaDe, tendenciaResposta, deEnredo, reputacao, fofocar, conviver, cicatriz, presenca, mudarPercepcao, divergencias, perc, historicoPerc, mudarRelacao, custoPara, probPara, planejar: (id, pred) => planejarGOAP(A[id].estado, pred, ACOES_AGENTE, custoPara(id), { cache: cacheGOAP, cacheChave: assinatura(id) }), exportar, decidirArco, deliberarCena, historicoRel, dilemas, aprendizados, acoes: acoesLog }, { A, R, historicoRel, AF0, tom, agenda, filaG, dilemas, aprendizados, acoesLog, cacheGOAP, presenca, idDe, decisoesG, NDG, BDI, fama, REP, perc, historicoPerc, PERC, gradual, cicatriz, EVO, transformadosLog, AVAL, MOT, CT, PQ, PQI, REAV, DELIB, PSI }, { lidos: [() => lidos, (x) => { lidos = x; }], rnd: escalarRng(rnd) });
+    fonteDe: (id, categoria, opt) => motiv(id).fonteDe(categoria, opt), fontesAtivas: (id, k) => motiv(id).ativas(k), avaliar: (id, opcao) => avaliarOpcao(opcao, paraCriterios(id), { criterios }), comparar: (id, opcoes) => compararOpcoes(opcoes, paraCriterios(id), { criterios }), ultimaDecisaoArco: () => { const d = decisoesG[decisoesG.length - 1]; return d ? { cap: d.cap, escolha: d.escolha, urgente: d.urgente, mudou: d.mudou, opcoes: d.opcoes.map((x) => [...x]), plano: d.plano ? [...d.plano] : null, dilema: d.dilema } : null; }, compactar, FABRICAS, A, R, tom, ToM, simular, perceber, interferenciaPara, devolver, noticiaDe, tendenciaResposta, deEnredo, reputacao, fofocar, conviver, cicatriz, presenca, mudarPercepcao, divergencias, perc, historicoPerc, mudarRelacao, custoPara, probPara, planejar: (id, pred) => planejarGOAP(A[id].estado, pred, ACOES_AGENTE, custoPara(id), { cache: cacheGOAP, cacheChave: assinatura(id) }), exportar, decidirArco, deliberarCena, historicoRel, dilemas, aprendizados, acoes: acoesLog }, { A, R, historicoRel, AF0, tom, agenda, filaG, dilemas, aprendizados, acoesLog, cacheGOAP, presenca, idDe, decisoesG, NDG, BDI, fama, REP, perc, historicoPerc, PERC, gradual, cicatriz, EVO, transformadosLog, AVAL, MOT, CT, PQ, PQI, REAV, DELIB, PSI, DEV, vistosDev }, { lidos: [() => lidos, (x) => { lidos = x; }], rnd: escalarRng(rnd) });
 }
