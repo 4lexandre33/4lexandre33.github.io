@@ -32,6 +32,8 @@ export const ACOES_ACORDO = {
   vencer_acordo: { pre: [{ tipo: 'acordo_estado', objeto: '$acordo', valor: 'vigente' }], efe: [{ tipo: 'acordo', objeto: 'vencer' }] },
 };
 
+const num = (x, d) => (x == null || x === '' || !Number.isFinite(Number(x)) ? d : Number(x));
+const r3 = (x) => +x.toFixed(3);
 const parte = (a, id) => !!a && a.partes.includes(id);
 const vivo = (estado) => ACORDO_VIGENTES.includes(estado);
 
@@ -43,8 +45,8 @@ export function aplicarAcordo(E, op, p, ev) {
     if (A[id] && !ACORDO_FINAIS.includes(A[id].estado)) return; // já existe e vale
     const partes = [p.agente, p.destinatario ?? p.paciente].filter(Boolean);
     A[id] = { id, partes, proponente: p.agente, prestacoes: [], prazo: p.prazo != null ? Number(p.prazo) : null, garantias: [], testemunhas: [...new Set(ev.testemunhas || [])], estado: 'proposto', desde: cap, historico: [] };
-    if (p.prestacao) A[id].prestacoes.push({ de: p.agente, para: partes[1] ?? null, oque: String(p.prestacao), feita: false, em: null });
-    if (p.contrapartida && partes[1]) A[id].prestacoes.push({ de: partes[1], para: p.agente, oque: String(p.contrapartida), feita: false, em: null, contrapartida: true });
+    if (p.prestacao) A[id].prestacoes.push({ de: p.agente, para: partes[1] ?? null, oque: String(p.prestacao), feita: false, em: null, valor: num(p.valor, 0.5) });
+    if (p.contrapartida && partes[1]) A[id].prestacoes.push({ de: partes[1], para: p.agente, oque: String(p.contrapartida), feita: false, em: null, contrapartida: true, valor: num(p.preco, 0.5) });
     if (p.garantia) A[id].garantias.push({ de: p.agente, oque: String(p.garantia) });
     marcar(A[id], 'proposto'); return;
   }
@@ -125,4 +127,96 @@ export function criarPendenciasDeAcordo(N, MEM, { chaveDe = (id) => String(N.ent
     return { ...reg };
   }
   return { sincronizar, get registro() { return { ...reg }; }, episodios: (id) => ({ ...(gravados[id] || {}) }) };
+}
+
+// ───────── P18-E-02 (seção 148): avaliação por valor esperado e reavaliação ─────────
+
+/** Fontes que bastam sozinhas para ajudar sem troca (o "outra fonte basta" da seção 148). */
+export const FONTES_SEM_TROCA = Object.freeze(['benevolencia', 'lealdade', 'dever']);
+
+/**
+ * Valor esperado de um acordo para uma parte: o que recebe × confiança na outra parte × chance de a outra cumprir,
+ * menos o que custa (o que ela mesma dá). `confianca` e `prob` em 0..1.
+ */
+export function valorEsperado({ recebe = 0, custa = 0, confianca = 0.5, prob = 0.5 } = {}) {
+  return r3(num(recebe, 0) * Math.max(0, Math.min(1, num(confianca, 0.5))) * Math.max(0, Math.min(1, num(prob, 0.5))) - num(custa, 0));
+}
+
+/**
+ * A ajuda B por troca só se compensa (valor esperado > 0), ou se outra fonte basta (benevolência, lealdade ou dever
+ * com intensidade ≥ limiar). Devolve { valorEsperado, compensa, porOutraFonte, aceita, explicacao }.
+ */
+export function avaliarAcordo({ recebe = 0, custa = 0, confianca = 0.5, prob = 0.5, fontes = {}, limiarFonte = 0.5 } = {}) {
+  const ve = valorEsperado({ recebe, custa, confianca, prob }); const compensa = ve > 0;
+  const outra = FONTES_SEM_TROCA.map((f) => [f, num(fontes[f], 0)]).filter(([, i]) => i >= limiarFonte).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0] || null;
+  const conta = `${r3(num(recebe, 0))} × confiança ${r3(num(confianca, 0.5))} × chance ${r3(num(prob, 0.5))} − custo ${r3(num(custa, 0))} = ${ve}`;
+  const explicacao = compensa ? `compensa: ${conta}` : outra ? `não compensa (${conta}), mas ${outra[0]} basta (${r3(outra[1])})` : `não compensa: ${conta}, e nenhuma outra fonte basta`;
+  return { valorEsperado: ve, compensa, porOutraFonte: compensa ? null : outra?.[0] ?? null, aceita: compensa || !!outra, explicacao };
+}
+
+/** Chance de uma parte cumprir, pelo que ela fez nos acordos do núcleo (cumpridos × quebrados), puxada para o prior. */
+export function probabilidadeDeCumprir(N, parteId, { prior = 0.6, peso = 2 } = {}) {
+  let s = 0, f = 0;
+  for (const a of Object.values(N.estadoInterno.acordos || {})) {
+    if (!a.partes.includes(parteId)) continue;
+    if (a.estado === 'quebrado' && a.quebradoPor === parteId) f++;
+    else if (a.prestacoes.some((x) => x.de === parteId && x.feita)) s++;
+    else if (a.estado === 'vencido' && a.prestacoes.some((x) => x.de === parteId && !x.feita)) f++;
+  }
+  return r3((s + prior * peso) / (s + f + peso));
+}
+
+/** O que a parte recebe e o que custa num acordo (soma dos valores das prestações ainda não feitas). */
+export function termosPara(a, parteId) {
+  let recebe = 0, custa = 0;
+  for (const x of a.prestacoes) { if (x.feita) continue; if (x.para === parteId) recebe += num(x.valor, 0.5); if (x.de === parteId) custa += num(x.valor, 0.5); }
+  return { recebe: r3(recebe), custa: r3(custa) };
+}
+
+/**
+ * Reavaliação a cada acontecimento relevante. `perfilDe(parteId, outroId)` → { confianca (0..1), fontes { benevolencia,
+ * lealdade, dever } } (quem chama sabe ler relações e motivos; o padrão é neutro). `observar()` lê os eventos novos do
+ * núcleo; um evento é relevante para um acordo vigente quando envolve uma das partes e mexe no que entra na conta:
+ * outra parte quebrou um acordo (chance de cumprir), relação entre as partes mudou (confiança), alguém morreu ou foi
+ * ferido, uma prestação foi feita ou o acordo foi renegociado (termos). Cada reavaliação fica registrada com o antes, o
+ * depois, o evento e a decisão: manter, ou "deixaria de cumprir" quando o acordo deixou de compensar e nenhuma outra
+ * fonte basta (quem decide quebrar é o agente; aqui só se registra).
+ */
+export function criarAvaliadorDeAcordos(N, { perfilDe = () => ({ confianca: 0.5, fontes: {} }), prior = 0.6 } = {}) {
+  let lidos = N.totalEventos(); const ultima = {}; const registro = []; const R = { reavaliacoes: 0, mudaramDeLado: 0, relevantes: 0, ignorados: 0 };
+  const nomeDe = (x) => N.entidadePorId(x)?.nome ?? x;
+  function avaliar(id, p) {
+    const a = N.estadoInterno.acordos?.[id]; const outro = a.partes.find((q) => q !== p); const pf = perfilDe(p, outro) || {};
+    return { ...avaliarAcordo({ ...termosPara(a, p), confianca: pf.confianca ?? 0.5, prob: probabilidadeDeCumprir(N, outro, { prior }), fontes: pf.fontes || {} }), outro };
+  }
+  function relevantePara(ev, a) {
+    const env = new Set([ev.agente, ...Object.values(ev.papeis || {}), ...(ev.efeitos || []).flatMap((f) => [f.sujeito, f.objeto])].filter(Boolean));
+    if (!a.partes.some((q) => env.has(q))) return null;
+    if (ev.tipo === 'quebrar_acordo' && ev.papeis.acordo !== a.id) return `${nomeDe(ev.agente)} quebrou outro acordo`;
+    if ((ev.efeitos || []).some((f) => f.tipo === 'relacao' && a.partes.includes(f.sujeito) && a.partes.includes(f.objeto))) return 'a relação entre as partes mudou';
+    if ((ev.efeitos || []).some((f) => f.tipo === 'fisico' && a.partes.includes(f.sujeito))) return `${nomeDe((ev.efeitos || []).find((f) => f.tipo === 'fisico').sujeito)} ${(ev.efeitos || []).find((f) => f.tipo === 'fisico').objeto === 'vivo' ? 'morreu' : 'foi ferido'}`;
+    if (['cumprir_prestacao', 'renegociar_acordo', 'aderir_acordo', 'dar_garantia'].includes(ev.tipo) && ev.papeis.acordo === a.id) return { cumprir_prestacao: 'uma prestação foi feita', renegociar_acordo: 'os termos mudaram', aderir_acordo: 'entrou mais uma parte', dar_garantia: 'veio uma garantia' }[ev.tipo];
+    if (ev.tipo === 'aceitar_acordo' && ev.papeis.acordo === a.id) return 'o acordo foi aceito';
+    return null;
+  }
+  // o ponto de partida: os acordos que já valem quando o avaliador começa
+  for (const [id, a] of Object.entries(N.estadoInterno.acordos || {})) if (vivo(a.estado)) for (const p of a.partes) ultima[id + '|' + p] = avaliar(id, p);
+  function observar() {
+    const novos = N.eventosDesde(lidos); lidos = N.totalEventos(); const out = [];
+    for (const ev of novos) {
+      let algum = false;
+      for (const [id, a] of Object.entries(N.estadoInterno.acordos || {})) {
+        if (!vivo(a.estado)) continue; const motivo = relevantePara(ev, a); if (!motivo) continue; algum = true;
+        for (const p of a.partes) {
+          const k = id + '|' + p; const antes = ultima[k] || null; const depois = avaliar(id, p); ultima[k] = depois; R.reavaliacoes++;
+          const mudou = !!antes && antes.aceita !== depois.aceita; if (mudou) R.mudaramDeLado++;
+          const r = { cap: ev.instante?.cap ?? null, acordo: nomeDe(id), parte: nomeDe(p), evento: ev.id, motivo, antes: antes ? antes.valorEsperado : null, depois: depois.valorEsperado, aceita: depois.aceita, porOutraFonte: depois.porOutraFonte, decisao: depois.aceita ? 'manter' : 'deixaria de cumprir', explicacao: depois.explicacao, mudou };
+          registro.push(r); if (registro.length > 60) registro.shift(); out.push(r);
+        }
+      }
+      if (algum) R.relevantes++; else R.ignorados++;
+    }
+    return out;
+  }
+  return { observar, avaliar: (acordoChave, parte) => { const id = String(acordoChave).startsWith('ent_') ? acordoChave : N.acharEntidade('acordo:' + acordoChave); const p = String(parte).startsWith('ent_') ? parte : N.acharEntidade(parte); return avaliar(id, p); }, get registro() { return registro.map((x) => ({ ...x })); }, get contagem() { return { ...R }; } };
 }

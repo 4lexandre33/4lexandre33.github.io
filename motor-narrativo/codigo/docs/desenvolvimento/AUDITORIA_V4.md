@@ -7,7 +7,7 @@ Gerada por `tools/desenvolvimento/inventario.mjs` e `gerar-relatorios.mjs`.
 | Indicador | Auditoria anterior | Agora |
 |---|---:|---:|
 | Módulos JavaScript | — | 122 |
-| Linhas dos módulos | 16.650 | 25.728 |
+| Linhas dos módulos | 16.650 | 25.827 |
 | Tamanho de obra.js | 175 KB | 293.3 KB |
 | Módulos no caminho da geração (alcançáveis de obra.js) | — | 74 |
 
@@ -20,8 +20,8 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | obra.js | 2039 | 293.3 | 6 | 4 | sim | Motor narrativo — v1.6 · A obra: capítulos longos escritos pelo próprio algoritmo (sem IA na prosa). |
 | camadas.js | 1519 | 105.4 | 12 | 2 | não | Norma C · reconhecimento das 5 camadas da narrativa. |
 | prosa.js | 951 | 67.1 | 30 | 8 | sim | Motor narrativo — v1.7 · Gramática de frase (prosa composicional). |
-| agentes.js | 858 | 93.4 | 8 | 5 | sim | Fase 4 · agentes (seções 19–26 da especificação v4). |
-| index.js | 823 | 48.7 | 10 | 0 | não | T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional. |
+| agentes.js | 863 | 94.5 | 8 | 5 | sim | Fase 4 · agentes (seções 19–26 da especificação v4). |
+| index.js | 823 | 48.8 | 10 | 0 | não | T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional. |
 | escritor.js | 818 | 60.9 | 18 | 3 | sim | Escritor determinístico: da ficha à história. |
 | lexico-grande.js | 675 | 35.5 | 27 | 11 | não | Léxico grande: mais de 300 mil verbetes do português com classe gramatical e categoria de sentido. |
 | mundo.js | 582 | 52.7 | 14 | 4 | sim | Motor narrativo — v2.1 · O mundo como banco de dados (Parte 25). |
@@ -47,6 +47,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | arcos-narrativos.js | 232 | 22.3 | 7 | 2 | sim | Motor narrativo — v4.71 · P07-A-01: arcos narrativos simultâneos, de vários tipos e escalas (seções 62 e 63). |
 | causal.js | 232 | 25.4 | 5 | 4 | sim | Fase 5 · grafo causal e consequências em cascata (seções 30 e 31 da especificação v4). |
 | morfologia.js | 231 | 18.8 | 13 | 10 | sim | Fase 6 · morfologia do português do Brasil (seção 36: verbos irregulares e particularidades do PB). |
+| acordos.js | 223 | 18.2 | 16 | 3 | sim | Acordos como entidade do núcleo (seção 148, P18-E-01). |
 | serializacao.js | 222 | 20.8 | 12 | 32 | sim | Motor narrativo — v4.3 · Serialização de grafos de estado (P02-D, BUG-030). |
 | combinacoes.js | 220 | 19.7 | 10 | 1 | não | Parte 29 · léxico combinatório: com quem cada palavra se combina. |
 | entidades.js | 219 | 10.5 | 1 | 1 | não | Reconhece o mundo da história: personagens (com e sem nome), criaturas, lugares, objetos, |
@@ -79,7 +80,6 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | recuperacao-hibrida.js | 138 | 9.4 | 5 | 1 | não | Motor narrativo — v4.31 · P04-B: recuperação associativa híbrida (léxica, semântica, estrutural e causal). |
 | aprendizado.js | 137 | 10.7 | 14 | 2 | sim | Motor narrativo — v4.0 · Aprendizado por feedback (Fase 8, seção 52). |
 | multiverso.js | 137 | 11.6 | 7 | 3 | sim | Motor narrativo — v4.0 · Multiverso e fidelidade canônica (Fase 8, seções 62 e 63). |
-| acordos.js | 129 | 11 | 10 | 2 | sim | Acordos como entidade do núcleo (seção 148, P18-E-01). |
 | obstaculos.js | 128 | 13.4 | 5 | 3 | sim | Obstáculos passivos, oposição ativa e gatilhos (Parte 23, faixas 156–158). |
 | porques.js | 128 | 8.8 | 9 | 3 | sim | Cadeias de porquês (seção 145, P18-B-01): toda intenção voluntária tem um motivo, e todo motivo tem motivo, até uma raiz. |
 | memoria-contratos.js | 127 | 12.4 | 5 | 1 | não | Motor narrativo — v4.21 · P04-A-01 · contratos das 15 camadas de memória (seção 37 da especificação mestra). |

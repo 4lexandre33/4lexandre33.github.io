@@ -2,6 +2,32 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 112 · 2026-12-22 · v5.12.0 · P18-E-02 (avaliação do acordo por valor esperado e reavaliação)
+
+- **Antes:** o acordo existia no núcleo (v5.11), mas ninguém o avaliava. Não havia conta de quanto ele vale para cada parte, nem regra para aceitar sem troca, nem reação quando a outra parte se mostrava pouco confiável.
+- **O que foi feito em `acordos.js` (sem estado no módulo):**
+  - **`valorEsperado`:** o que a parte recebe × confiança na outra parte × chance de a outra cumprir, menos o que custa (seção 148).
+  - **`avaliarAcordo`:** a ajuda por troca só vale se compensa (valor esperado > 0), ou se outra fonte basta: benevolência, lealdade ou dever com intensidade ≥ 0,5. A explicação mostra a conta ("1 × confiança 0.8 × chance 0.75 − custo 0.3 = 0.3") ou a fonte que bastou ("mas lealdade basta (0.7)").
+  - **`probabilidadeDeCumprir`:** a chance sai do que a parte fez nos acordos do núcleo. Contam os acordos que ela cumpriu, os que quebrou e os que deixou vencer, puxados para um prior de 0,6.
+  - **`termosPara`:** o que cada parte recebe e quanto custa, somando os valores das prestações ainda não feitas. Os valores vêm dos papéis `valor` (a prestação) e `preco` (a contrapartida) da proposta, com 0,5 por padrão.
+  - **`criarAvaliadorDeAcordos(N, { perfilDe })`:** começa com a avaliação dos acordos que já valem e lê os eventos novos do núcleo. Um evento é relevante para um acordo vigente quando envolve uma parte e mexe na conta:
+    - a outra parte quebrou outro acordo;
+    - a relação entre as partes mudou;
+    - uma parte morreu ou foi ferida;
+    - uma prestação foi feita, ou o acordo foi aceito, renegociado, recebeu adesão ou garantia.
+  - **Registro da reavaliação:** cada uma guarda o valor antes e depois, o evento, o motivo, a decisão (manter, ou "deixaria de cumprir" quando o acordo deixou de compensar e nenhuma outra fonte basta) e se a parte mudou de lado. Os eventos irrelevantes são contados e ignorados. Quem decide quebrar é o agente (P18-E-04): aqui só se registra.
+- **`agentes.js`:** `perfilParaAcordo(id, outro)` e `avaliarAcordo(id, outro, termos)`. A confiança vem da relação (de −10..10 para 0..1), a chance vem da honestidade do outro (0,3 + 0,6 × honestidade), e as fontes que bastam vêm das fontes motivacionais do agente.
+- **Texto:** idêntico (a geração ainda não cria acordos; hashes por universo iguais; piloto 14b9e2da). **Desempenho:** memória 2,523 MB por estrutura; 8,21 KB por capítulo; tempo dentro do ruído.
+- **Teste:** `tests/agencia/acordos.test.js › avaliação do acordo por valor esperado e reavaliação`. Verifica:
+  - a conta do valor esperado; a troca que compensa, a que não compensa e a lealdade bastando; o interesse não bastando;
+  - a chance de cumprir caindo quando Lia quebra dois acordos;
+  - o evento irrelevante ignorado;
+  - o acordo de Tomé com Lia reavaliado a cada quebra, com o motivo, passando a "deixaria de cumprir" e marcado como mudança de lado;
+  - a relação e a prestação feita disparando reavaliação;
+  - a lealdade mantendo um acordo que não compensa;
+  - nos agentes, a confiança da relação subindo o valor esperado.
+- **Suíte:** 566 passaram, mais 2 falhas esperadas. **Site:** o teste completo rodou inteiro, com as três retomadas IDÊNTICAS e só o erro ERR_TUNNEL esperado do sandbox.
+
 ## Incremento 111 · 2026-12-22 · v5.11.0 · P18-E-01 (acordo como entidade do núcleo)
 
 - **Antes:** o núcleo só conhecia promessas, como objetivos com `tipoObjetivo: 'promessa'`. Não havia partes, prestações de cada lado, contrapartida, prazo, garantias nem testemunhas, e não havia estados de acordo. A pendência de promessa da memória não tinha ligação com acordos.

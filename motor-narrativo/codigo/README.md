@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.12 · Acordos pesados por valor esperado e reavaliados (especificação mestra v6, incremento 112)
+
+- Cada parte pesa o acordo pelo que recebe × confiança × chance de a outra cumprir, menos o que custa. Ajuda por troca só se compensa, a não ser que benevolência, lealdade ou dever bastem. A chance de cumprir sai do que a outra parte fez nos acordos anteriores. A cada acontecimento relevante (outra quebra, relação que muda, ferimento, prestação feita), o acordo é reavaliado e o registro diz se ainda vale a pena. O texto não muda.
+
 ## v5.11 · Acordos no núcleo (especificação mestra v6, incremento 111)
 
 - O acordo é uma entidade do núcleo, com partes, prestações e contrapartidas, prazo, garantias, testemunhas e estado (proposto, aceito, em curso, cumprido, quebrado, renegociado, vencido). Cada mudança vem de um evento: propor, aceitar, aderir, dar garantia, cumprir, quebrar, renegociar e vencer. O acordo vigente fica na memória de cada parte como pendência, que volta em toda consulta até o acordo terminar. O texto não muda: a geração passa a usar acordos nas próximas tarefas.

@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-22T18:05:42.649Z",
+ "gerado": "2026-12-22T19:09:11.170Z",
  "totais": {
   "modulos": 122,
-  "linhas": 25728,
-  "kb": 2300,
+  "linhas": 25827,
+  "kb": 2308,
   "obraKB": 293.3,
   "naGeracao": 74,
   "foraDaGeracao": [
@@ -78,11 +78,12 @@
    "exposto": true
   },
   "acordos.js": {
-   "linhas": 129,
-   "kb": 11,
-   "exportacoes": 10,
+   "linhas": 223,
+   "kb": 18.2,
+   "exportacoes": 16,
    "imports": [],
    "importadoPor": [
+    "agentes.js",
     "index.js",
     "nucleo.js"
    ],
@@ -109,13 +110,14 @@
    "exposto": true
   },
   "agentes.js": {
-   "linhas": 858,
-   "kb": 93.4,
+   "linhas": 863,
+   "kb": 94.5,
    "exportacoes": 8,
    "imports": [
     "motivos.js",
     "criterios.js",
     "deliberador.js",
+    "acordos.js",
     "fontes.js",
     "psicologia.js",
     "porques.js",
@@ -1087,7 +1089,7 @@
   },
   "index.js": {
    "linhas": 823,
-   "kb": 48.7,
+   "kb": 48.8,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",

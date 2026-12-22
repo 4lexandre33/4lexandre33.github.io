@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-22 · v5.12.0 · Especificação mestra v6, incremento 112 (vale a pena o acordo?)
+
+Agora cada personagem faz a conta de um acordo: o que vai receber, o quanto confia no outro e a chance de o outro cumprir, menos o que vai ter que dar. Só entra numa troca que compensa. A exceção é quando outro motivo basta, como a lealdade a um amigo, a vontade de ajudar ou um dever. A chance de o outro cumprir vem do que ele já fez: quem quebra acordos fica com fama de não cumprir. Sempre que algo importante acontece, o personagem refaz a conta. Por exemplo, quando descobre que o parceiro quebrou outro acordo ou quando a relação dos dois piora. Fica anotado se o acordo ainda vale a pena para ele. O livro continua igual por enquanto.
+
 ## 2026-12-22 · v5.11.0 · Especificação mestra v6, incremento 111 (acordos)
 
 O motor agora sabe o que é um acordo entre personagens: quem combinou com quem, o que cada um deve ao outro, até quando, o que ficou de garantia e quem viu. O acordo pode estar proposto, aceito, em andamento, cumprido, quebrado, renegociado ou vencido. Tudo fica registrado: quando mudou, por quem e por quê. Enquanto vale, o acordo fica na memória de cada personagem como algo pendente, que ele não esquece, mesmo que o assunto seja outro. Por enquanto é só a base, e o livro continua igual. Nos próximos passos os personagens vão propor, pesar, negociar e quebrar acordos na história.

@@ -5,9 +5,9 @@ Quem importa quem (gerado do código).
 | Módulo | Importa | É importado por |
 |---|---|---|
 | acoes.js | nucleo.js | index.js, mundo.js, obra.js, pacotes.js, planejador.js |
-| acordos.js | — | index.js, nucleo.js |
+| acordos.js | — | agentes.js, index.js, nucleo.js |
 | afeto.js | serializacao.js | estaticos.js, index.js, obra.js |
-| agentes.js | motivos.js, criterios.js, deliberador.js, fontes.js, psicologia.js, porques.js, serializacao.js | atributos.js, dialogo.js, estaticos.js, index.js, obra.js |
+| agentes.js | motivos.js, criterios.js, deliberador.js, acordos.js, fontes.js, psicologia.js, porques.js, serializacao.js | atributos.js, dialogo.js, estaticos.js, index.js, obra.js |
 | analiseobra.js | matematica.js, qualidade.js | index.js, index.js |
 | aprendizado.js | serializacao.js | index.js, obra.js |
 | arcos-narrativos.js | serializacao.js | index.js, obra.js |
