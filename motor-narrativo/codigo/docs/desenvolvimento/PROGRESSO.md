@@ -2,6 +2,31 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 105 · 2026-12-22 · v5.5.0 · P18-C-03 (transformações de objetivo com motivo)
+
+- **Antes:** um objetivo só podia ser concluído, frustrado, abandonado, suspenso por pré-condição, alterado, substituído ou ficar impossível. Não dava para especializá-lo num passo mais preciso, adiá-lo até uma hora marcada nem entregá-lo a outro. Nenhuma transformação exigia saber qual acontecimento a causou.
+- **O que foi feito em `objetivos.js`:** novo `transformarObjetivo(g, tipo, cap, { evento, motivo, novo, para, ate, transformador })`, com as transformações da seção 146. Cada uma exige acontecimento e motivo; sem um dos dois, nada muda e a recusa fica registrada.
+  - **substituir:** o antigo fica "substituído"; o novo nasce ligado a ele (`substitui`).
+  - **generalizar:** o antigo fica "alterado"; nasce um objetivo mais amplo (`generaliza`).
+  - **especializar:** nasce um passo mais preciso, filho do original (`pai`, `especializa`), e o original continua.
+  - **adiar:** fica suspenso até o capítulo `ate` e volta sozinho ("chegou a hora que tinha sido marcada").
+  - **delegar:** outro (`para`) passa a persegui-lo com a mesma condição. Se o outro conseguir, o original conta como cumprido por outro.
+  - **abandonar, frustrar, concluir:** os finais, com o acontecimento na transição.
+  - **Permanente imutável:** pela regra da P18-C-01, só aceita substituir, generalizar e abandonar com `transformador: true`. Especializar não muda a vontade e passa.
+  - **Registro:** cada transformação, feita ou recusada, vai para `transformacoes` (últimas 60), com acontecimento, motivo e o objetivo novo.
+  - **`narrarTransformacao`:** dá a frase de cada uma ("Consertar o barco passou para as mãos de Tomé: Tomé entende de quilha.").
+  - **Na compactação:** `adiadoAte`, `delegadoA`, `aceitaOutro` e `checarAutor` passaram a ser campos quentes.
+- **Texto:** idêntico, porque é API nova e o fluxo atual não a chama (hashes por universo iguais aos da v5.4). **Desempenho:** a memória por estrutura foi de 2,522 MB; o tempo ficou dentro do ruído.
+- **Teste:** `tests/agencia/objetivos-duraveis.test.js › transformações de objetivo com motivo`. Verifica:
+  - a recusa sem acontecimento ou sem motivo, e a transformação desconhecida;
+  - cada uma das oito transformações, com seus efeitos: o adiado volta na hora e o delegado cumprido pelo outro;
+  - a recusa no objetivo já encerrado;
+  - o permanente imutável (só com transformador, e especializar passa);
+  - o registro com acontecimento e motivo em todas;
+  - as frases.
+- **Suíte:** 559 passaram, mais 2 falhas esperadas. **Site:** o teste completo rodou inteiro, com as três retomadas IDÊNTICAS e só o erro ERR_TUNNEL esperado do sandbox.
+- **Fecha a macro P18-C** (REQ-SEC-146).
+
 ## Incremento 104 · 2026-12-21 · v5.4.0 · P18-C-02 (reavaliação contínua com compromisso e custo de abandono)
 
 - **Antes:** a cada escolha, o agente comparava a intenção atual com a melhor alternativa e só trocava se o ganho passasse de um compromisso pelos traços (0,1 + 0,15 × disciplina). Faltavam três coisas:

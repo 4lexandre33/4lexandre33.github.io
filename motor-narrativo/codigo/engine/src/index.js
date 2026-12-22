@@ -735,7 +735,7 @@ export { criarRelogio, distancia, MOMENTOS } from './tempo.js';
 export { acharExcecao, usarExcecao, excecaoNarrativa, modificar, passarCena, GENEROS, PRECEDENCIA } from './seres.js';
 export { temAnacronismo, ANACRONISMOS } from './mundo.js';
 export { FORMAS, NOMES_FORMAS, arcoEmocional, classificarCurva, arcoDosDesfechos, sorteAlvo, suavizarDCT } from './arcos.js';
-export { Objetivos, ESTADOS, narrarTransicao, DURABILIDADES, MUTABILIDADES, MUDANCAS_DE_VONTADE, classificarObjetivo } from './objetivos.js';
+export { Objetivos, ESTADOS, narrarTransicao, DURABILIDADES, MUTABILIDADES, MUDANCAS_DE_VONTADE, classificarObjetivo, TRANSFORMACOES, narrarTransformacao } from './objetivos.js';
 export { criarEnredo } from './enredo.js';
 export { gerarObra } from './obra.js';
 export { criarRede, operacaoDe } from './rede.js';

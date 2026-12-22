@@ -2867,9 +2867,25 @@
    "P18-C"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/agencia/objetivos-duraveis.test.js › durabilidade e mutabilidade dos objetivos",
+    "data": "2026-12-22"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/agencia/objetivos-duraveis.test.js › reavaliação contínua com compromisso e custo de abandono",
+    "data": "2026-12-22"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/agencia/objetivos-duraveis.test.js › transformações de objetivo com motivo",
+    "data": "2026-12-22"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-147",

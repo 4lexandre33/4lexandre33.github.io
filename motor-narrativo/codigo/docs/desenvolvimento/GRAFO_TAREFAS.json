@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-22T02:28:52.141Z",
+ "gerado": "2026-12-22T09:23:00.737Z",
  "estados": [
   "pendente",
   "pronta",
@@ -5811,8 +5811,24 @@
    "estimativaComplexidade": 9
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/objetivos-duraveis.test.js › durabilidade e mutabilidade dos objetivos",
+     "data": "2026-12-22"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/objetivos-duraveis.test.js › reavaliação contínua com compromisso e custo de abandono",
+     "data": "2026-12-22"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/objetivos-duraveis.test.js › transformações de objetivo com motivo",
+     "data": "2026-12-22"
+    }
+   ],
    "id": "P18-C",
    "fase": "P18",
    "titulo": "Objetivos com durabilidade, mutabilidade e reavaliação",
@@ -18464,8 +18480,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/objetivos-duraveis.test.js › transformações de objetivo com motivo",
+     "data": "2026-12-22"
+    }
+   ],
    "id": "P18-C-03",
    "fase": "P18",
    "titulo": "transformações de objetivo com motivo",

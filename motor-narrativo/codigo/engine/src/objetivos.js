@@ -31,6 +31,8 @@ export const DURABILIDADES = Object.freeze(['momentaneo', 'temporario', 'duradou
 export const MUTABILIDADES = Object.freeze(['imutavel', 'revisavel', 'condicional']);
 /** Mudanças de vontade: o que o permanente imutável só aceita com um acontecimento transformador. */
 export const MUDANCAS_DE_VONTADE = new Set(['alterado', 'abandonado', 'substituido']);
+/** P18-C-03: as transformações de objetivo (seção 146). */
+export const TRANSFORMACOES = Object.freeze(['substituir', 'generalizar', 'especializar', 'adiar', 'delegar', 'abandonar', 'frustrar', 'concluir']);
 export function classificarObjetivo(o) {
   const durabilidade = o.durabilidade || (o.tipo === 'necessidade' ? 'momentaneo' : o.tipo === 'ameaca' ? 'temporario' : o.tipo === 'promessa' ? 'duradouro' : { curto: 'temporario', medio: 'duradouro', longo: 'permanente' }[o.escala] || 'duradouro');
   const mutabilidade = o.mutabilidade || (o.validoEnquanto ? 'condicional' : durabilidade === 'permanente' ? 'imutavel' : o.tipo === 'promessa' || o.tipo === 'ameaca' ? 'condicional' : 'revisavel');
@@ -40,11 +42,11 @@ export function classificarObjetivo(o) {
 }
 export const FINAIS = new Set(['concluido', 'frustrado', 'abandonado', 'impossivel', 'cumpridoPorOutro', 'substituido', 'alterado', 'expirado']);
 /** Campos que a geração consulta em objetivos encerrados (o resto pode ir para o frio). */
-export const QUENTES_OBJ = new Set(['id', 'chave', 'estado', 'dono', 'tipo', 'escala', 'durabilidade', 'mutabilidade', 'descricao', 'pai', 'para', 'paraNome', 'criadoEm', 'atualizadoEm', 'viraram', 'substitui', 'compacto', 'frio']);
+export const QUENTES_OBJ = new Set(['id', 'chave', 'estado', 'dono', 'tipo', 'escala', 'durabilidade', 'mutabilidade', 'adiadoAte', 'delegadoA', 'aceitaOutro', 'checarAutor', 'descricao', 'pai', 'para', 'paraNome', 'criadoEm', 'atualizadoEm', 'viraram', 'substitui', 'compacto', 'frio']);
 export const RESULTADOS = { sim: 'sim', nao: 'não', simMas: 'sim, mas', naoEPior: 'não, e pior' };
 
 export class Objetivos {
-  constructor() { this.lista = []; this.log = []; this.seq = 0; this.baseLog = 0; this.foraPorEstado = {}; this.mudancas = { recusadas: 0, transformadas: 0, expirados: 0, recusas: [] }; } // v4.12: foraPorEstado = encerrados que saíram da lista // v4.4: log[0] é a transição absoluta nº baseLog
+  constructor() { this.lista = []; this.log = []; this.seq = 0; this.baseLog = 0; this.foraPorEstado = {}; this.mudancas = { recusadas: 0, transformadas: 0, expirados: 0, recusas: [] }; this.transformacoes = []; } // v4.12: foraPorEstado = encerrados que saíram da lista // v4.4: log[0] é a transição absoluta nº baseLog
   /** v4.4 · BUG-031: tira da memória as transições já lidas (índice absoluto < lidas) de capítulos ≤ ateCap. */
   /** Objetivo pelo id: a lista está em ordem de criação (o1, o2…), então a busca é binária. */
   porId(id) { const n = Number(String(id).slice(1)); let a = 0, b = this.lista.length - 1; while (a <= b) { const m = (a + b) >> 1; const v = Number(this.lista[m].id.slice(1)); if (v === n) return this.lista[m]; if (v < n) a = m + 1; else b = m - 1; } return this.lista.find((x) => x.id === id) || null; }
@@ -146,11 +148,42 @@ export class Objetivos {
       else if (g.expiraEm != null && cap > g.expiraEm) { t = this.transicao(g, 'expirado', cap, 'a hora passou'); if (t) this.mudancas.expirados++; }
       else if (g.prazo && cap > g.prazo) t = this.transicao(g, 'frustrado', cap, 'prazo vencido');
       else if (!g.semAbandono && g.escala !== 'longo' && g.tipo !== 'ameaca' && g.tipo !== 'promessa' && g.falhas >= (g.escala === 'curto' ? 2 : 5) && g.custo > g.valor * 1.5) t = this.transicao(g, 'abandonado', cap, 'falhas e custo maiores que o valor');
+      else if (g.adiadoAte != null && g.estado === 'suspenso') { if (cap >= g.adiadoAte) { delete g.adiadoAte; t = this.transicao(g, 'andamento', cap, 'chegou a hora que tinha sido marcada'); } } /* P18-C-03: adiado volta sozinho na hora */
       else if (g.pre && !g.pre(mundo)) { if (g.estado !== 'suspenso') t = this.transicao(g, 'suspenso', cap, g.motivoPre || 'falta uma condição'); }
       else if (g.estado === 'suspenso') t = this.transicao(g, 'andamento', cap, 'a condição voltou');
       if (t) feitas.push(t);
     }
     return feitas;
+  }
+  /**
+   * v5.5 · P18-C-03 (seção 146): transformações de objetivo, cada uma com o acontecimento e o motivo (sem um dos dois, nada muda).
+   *  - substituir: troca por outro (o antigo fica "substituído", o novo nasce ligado: substitui);
+   *  - generalizar: o objetivo vira um mais amplo (o antigo fica "alterado", o novo nasce ligado: generaliza);
+   *  - especializar: nasce um objetivo mais preciso, filho do antigo (que continua ativo);
+   *  - adiar: fica suspenso até o capítulo `ate`, e volta sozinho;
+   *  - delegar: outro (`para`) passa a persegui-lo; o original continua, e conta como cumprido se o outro conseguir;
+   *  - abandonar, frustrar, concluir: os finais, com o acontecimento registrado.
+   * O permanente imutável só aceita substituir, generalizar e abandonar se o acontecimento for transformador
+   * (`transformador: true`), pela regra da P18-C-01. Toda transformação feita ou recusada fica em `this.transformacoes`.
+   */
+  transformarObjetivo(g, tipo, cap, { evento = null, motivo = null, novo = null, para = null, ate = null, transformador = false } = {}) {
+    const T = (this.transformacoes ||= []); const reg = (r) => { T.push({ cap, tipo, id: g.id, descricao: g.descricao, evento, motivo, ...r }); if (T.length > 60) T.shift(); return r; };
+    if (!TRANSFORMACOES.includes(tipo)) throw new Error(`transformação desconhecida: ${tipo}`);
+    if (!evento || !motivo) return reg({ feita: false, recusa: 'sem acontecimento e motivo' }) && null;
+    if (FINAIS.has(g.estado)) return reg({ feita: false, recusa: `o objetivo já está ${ESTADOS[g.estado]}` }) && null;
+    const extra = { evento, ...(transformador ? { transformador: { evento, causa: motivo } } : {}) };
+    let r = null;
+    if (tipo === 'substituir' || tipo === 'generalizar') {
+      if (!novo) throw new Error(`${tipo} precisa do objetivo novo`);
+      if (tipo === 'substituir') { const t = this.transicao(g, 'substituido', cap, motivo, extra); if (t) { const n = this.criar({ ...novo, pai: novo.pai ?? g.pai, substitui: g.id }, cap, motivo); g.viraram = n.id; r = n; } }
+      else r = this.alterar(g, { escala: g.escala, dono: g.dono, ...novo, generaliza: g.id }, cap, motivo, extra);
+    } else if (tipo === 'especializar') { if (!novo) throw new Error('especializar precisa do objetivo novo'); r = this.criar({ dono: g.dono, escala: 'curto', ...novo, pai: g.id, especializa: g.id }, cap, motivo); (g.especializacoes ||= []).push(r.id); }
+    else if (tipo === 'adiar') { if (!(ate > cap)) throw new Error('adiar precisa de um capítulo futuro (ate)'); g.adiadoAte = ate; r = this.transicao(g, 'suspenso', cap, motivo, extra) || (g.estado === 'suspenso' ? g : null); }
+    else if (tipo === 'delegar') { if (!para || para === g.dono) throw new Error('delegar precisa de outro dono (para)'); r = this.criar({ dono: para, escala: g.escala, tipo: g.tipo === 'promessa' ? 'objetivo' : g.tipo, descricao: g.descricao, condicao: g.condicao, impossivel: g.impossivel, prazo: g.prazo, valor: g.valor, delegadoPor: g.dono, delega: g.id }, cap, motivo); g.delegadoA = para; g.aceitaOutro = true; g.checarAutor = true; }
+    else r = this.transicao(g, { abandonar: 'abandonado', frustrar: 'frustrado', concluir: 'concluido' }[tipo], cap, motivo, extra);
+    if (!r) return reg({ feita: false, recusa: g.durabilidade === 'permanente' && g.mutabilidade === 'imutavel' ? 'permanente imutável: só com acontecimento transformador' : 'a transição não aconteceu' }) && null;
+    reg({ feita: true, novo: r !== g && r?.id && r.id !== g.id ? r.id : null, para, ate });
+    return r;
   }
   /** Prioridade dinâmica: urgência (prazo perto), ameaça (oponente forte), valor. */
   urgencia(g, cap) {
@@ -188,3 +221,13 @@ export function narrarTransicao(t, nomes, esc) {
   return F.length ? (esc ? esc(F, 'tr' + t.para) : F[0]) : null;
 }
 const cap1 = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
+
+/** P18-C-03: a frase de uma transformação feita (o motivo e quem; o acontecimento fica no registro). */
+export function narrarTransformacao(tr, nomes = {}) {
+  if (!tr?.feita) return null; const d = tr.descricao; const m = tr.motivo; const q = (id) => nomes[id] || id;
+  return ({
+    substituir: `${cap1(d)} ficou para trás: ${m}.`, generalizar: `${cap1(d)} virou parte de algo maior: ${m}.`, especializar: `Para ${d}, era preciso começar por um passo mais preciso: ${m}.`,
+    adiar: `${cap1(d)} ficou para depois, para o capítulo ${tr.ate}: ${m}.`, delegar: `${cap1(d)} passou para as mãos de ${q(tr.para)}: ${m}.`,
+    abandonar: `${cap1(d)} foi deixado de lado: ${m}.`, frustrar: `${cap1(d)} não deu certo: ${m}.`, concluir: `${cap1(d)}: feito. ${cap1(m)}.`,
+  })[tr.tipo] || null;
+}

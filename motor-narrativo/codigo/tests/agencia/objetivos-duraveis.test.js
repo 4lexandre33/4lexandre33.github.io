@@ -71,3 +71,46 @@ describe('reavaliação contínua', () => {
     expect(new Set(lims.values()).size).toBeGreaterThan(1); /* cada agente tem o seu limiar (0,1 + 0,15 × disciplina) */ for (const [, l] of lims) expect(Math.round((l - 0.1) / 0.15 * 1000) / 1000).toBeGreaterThanOrEqual(0);
   });
 });
+
+// v5.5 · P18-C-03 (seção 146): transformações de objetivo, cada uma com acontecimento e motivo
+describe('transformações de objetivo', () => {
+  it('transformações de objetivo com motivo', () => {
+    expect(M.TRANSFORMACOES).toEqual(['substituir', 'generalizar', 'especializar', 'adiar', 'delegar', 'abandonar', 'frustrar', 'concluir']);
+    const O = new M.Objetivos(); const ev = (n) => ({ evento: 'ev-' + n });
+    const novoObj = (d, extra = {}) => O.criar({ dono: 'G', escala: 'medio', descricao: d, ...extra }, 1);
+    // sem acontecimento ou sem motivo, nada muda (e a recusa fica registrada)
+    const a = novoObj('achar o mapa'); expect(O.transformarObjetivo(a, 'abandonar', 2, { motivo: 'cansou' })).toBeNull(); expect(O.transformarObjetivo(a, 'abandonar', 2, ev(1))).toBeNull();
+    expect(a.estado).toBe('ativo'); expect(O.transformacoes.at(-1)).toMatchObject({ tipo: 'abandonar', feita: false, recusa: 'sem acontecimento e motivo' });
+    expect(() => O.transformarObjetivo(a, 'esquecer', 2, { evento: 'e', motivo: 'm' })).toThrow(/desconhecida/);
+    // substituir
+    const n1 = O.transformarObjetivo(a, 'substituir', 3, { evento: 'ev-2', motivo: 'o mapa queimou no incêndio', novo: { descricao: 'achar quem desenhou o mapa' } });
+    expect(a.estado).toBe('substituido'); expect(n1.substitui).toBe(a.id); expect(O.log.find((t) => t.id === a.id && t.para === 'substituido')).toMatchObject({ causa: 'o mapa queimou no incêndio', evento: 'ev-2' });
+    // generalizar: o objetivo vira parte de um maior
+    const b = novoObj('vencer o torneio'); const n2 = O.transformarObjetivo(b, 'generalizar', 4, { evento: 'ev-3', motivo: 'percebeu que queria era respeito', novo: { descricao: 'ser respeitado na escola' } });
+    expect(b.estado).toBe('alterado'); expect(n2.generaliza).toBe(b.id); expect(n2.descricao).toBe('ser respeitado na escola');
+    // especializar: nasce um passo mais preciso, filho do original, que continua ativo
+    const c = novoObj('proteger a vila'); const n3 = O.transformarObjetivo(c, 'especializar', 5, { evento: 'ev-4', motivo: 'o ataque vem pelo norte', novo: { descricao: 'fechar a passagem do norte' } });
+    expect(c.estado).toBe('ativo'); expect(n3).toMatchObject({ pai: c.id, especializa: c.id, escala: 'curto' }); expect(c.especializacoes).toEqual([n3.id]);
+    // adiar: suspenso até a hora, e volta sozinho
+    const d = novoObj('falar com o pai'); O.transformarObjetivo(d, 'adiar', 6, { evento: 'ev-5', motivo: 'o pai viajou', ate: 9 }); expect(d.estado).toBe('suspenso');
+    O.atualizar({}, 7); O.atualizar({}, 8); expect(d.estado).toBe('suspenso'); O.atualizar({}, 9); expect(d.estado).toBe('andamento'); expect(d.adiadoAte).toBeUndefined();
+    expect(() => O.transformarObjetivo(novoObj('x'), 'adiar', 6, { evento: 'e', motivo: 'm', ate: 5 })).toThrow(/futuro/);
+    // delegar: outro persegue; quando o outro consegue, o original conta como cumprido por outro
+    let pronto = false; const e = novoObj('consertar o barco', { condicao: () => pronto }); const n5 = O.transformarObjetivo(e, 'delegar', 10, { evento: 'ev-6', motivo: 'Tomé entende de quilha', para: 'B' });
+    expect(n5).toMatchObject({ dono: 'B', delega: e.id, delegadoPor: 'G', descricao: 'consertar o barco' }); expect(e.delegadoA).toBe('B'); pronto = true;
+    const fe = O.atualizar({ ultimoAgente: 'B' }, 11); expect(fe.find((t) => t.id === e.id).para).toBe('cumpridoPorOutro'); expect(fe.find((t) => t.id === n5.id).para).toBe('concluido');
+    // abandonar, frustrar, concluir: com o acontecimento na transição
+    for (const [tp, est] of [['abandonar', 'abandonado'], ['frustrar', 'frustrado'], ['concluir', 'concluido']]) { const g = novoObj('meta ' + tp); expect(O.transformarObjetivo(g, tp, 12, { evento: 'ev-' + tp, motivo: 'motivo de ' + tp })).toBeTruthy(); expect(g.estado).toBe(est); expect(O.log.at(-1)).toMatchObject({ id: g.id, evento: 'ev-' + tp, causa: 'motivo de ' + tp }); }
+    expect(O.transformarObjetivo(a, 'concluir', 13, { evento: 'e', motivo: 'm' })).toBeNull(); expect(O.transformacoes.at(-1).recusa).toMatch(/já está substituído/);
+    // permanente imutável: só com acontecimento transformador
+    const p = O.criar({ dono: 'G', escala: 'longo', descricao: 'vingar o irmão' }, 1);
+    expect(O.transformarObjetivo(p, 'abandonar', 14, { evento: 'ev-9', motivo: 'cansou de odiar' })).toBeNull(); expect(O.transformacoes.at(-1).recusa).toMatch(/permanente imutável/); expect(p.estado).toBe('ativo');
+    expect(O.transformarObjetivo(p, 'especializar', 14, { evento: 'ev-9', motivo: 'o assassino está no porto', novo: { descricao: 'ir ao porto' } })).toBeTruthy(); // especializar não muda a vontade
+    expect(O.transformarObjetivo(p, 'generalizar', 15, { evento: 'ev-10', motivo: 'viu que o irmão queria justiça, não sangue', novo: { descricao: 'fazer justiça pelo irmão' }, transformador: true })).toBeTruthy(); expect(p.estado).toBe('alterado');
+    // cada transformação feita tem acontecimento e motivo no registro, e uma frase
+    const feitas = O.transformacoes.filter((t) => t.feita); expect(new Set(feitas.map((t) => t.tipo))).toEqual(new Set(M.TRANSFORMACOES));
+    for (const t of feitas) { expect(t.evento).toBeTruthy(); expect(t.motivo).toBeTruthy(); expect(M.narrarTransformacao(t, { B: 'Tomé' })).toContain(t.tipo === 'concluir' ? 'Motivo de concluir' : t.motivo); }
+    expect(M.narrarTransformacao(feitas.find((t) => t.tipo === 'delegar'), { B: 'Tomé' })).toBe('Consertar o barco passou para as mãos de Tomé: Tomé entende de quilha.');
+    expect(M.narrarTransformacao(feitas.find((t) => t.tipo === 'adiar'))).toBe('Falar com o pai ficou para depois, para o capítulo 9: o pai viajou.');
+  });
+});

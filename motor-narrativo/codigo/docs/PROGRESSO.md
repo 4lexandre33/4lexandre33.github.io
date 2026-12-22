@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-22 · v5.5.0 · Especificação mestra v6, incremento 105 (o que acontece com um objetivo)
+
+Um objetivo de personagem agora pode mudar de oito formas. Pode ser trocado por outro, virar parte de algo maior, se tornar um passo mais preciso, ficar para depois (e voltar sozinho na hora marcada), passar para as mãos de outra pessoa, ser largado, dar errado ou ser cumprido. Toda mudança precisa dizer o que aconteceu e por quê; sem isso, nada muda. Por enquanto é uma ferramenta nova, e o livro continua igual.
+
 ## 2026-12-21 · v5.4.0 · Especificação mestra v6, incremento 104 (pensar duas vezes antes de largar)
 
 Agora, quando algo importante acontece com um personagem, ele reconsidera o que está fazendo. Pode ser alguém que o decepcionou, um plano que deu errado ou um ferimento. Ele só muda de rumo se a nova opção valer bem mais. Quem é disciplinado segura mais o compromisso. Quem já investiu muito tempo e esforço custa mais a largar, principalmente se for paciente e pouco flexível. Cada uma dessas reconsiderações fica anotada com o motivo e a decisão. Testei também fazer o peso do que já foi investido decidir a troca: a qualidade ficou igual, mas algumas histórias de teste mudaram, como uma mentira importante que deixou de acontecer. Por isso essa parte ficou como opção e o livro continua igual.

@@ -7,7 +7,7 @@ Gerada por `tools/desenvolvimento/inventario.mjs` e `gerar-relatorios.mjs`.
 | Indicador | Auditoria anterior | Agora |
 |---|---:|---:|
 | Módulos JavaScript | — | 118 |
-| Linhas dos módulos | 16.650 | 25.136 |
+| Linhas dos módulos | 16.650 | 25.179 |
 | Tamanho de obra.js | 175 KB | 292.8 KB |
 | Módulos no caminho da geração (alcançáveis de obra.js) | — | 70 |
 
@@ -43,6 +43,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | saga.js | 238 | 21.5 | 1 | 3 | sim | Saga — motivos decidem o enredo em obras longas (Parte 24, faixas 174–176). |
 | detectores/index.js | 235 | 11.8 | 9 | 2 | não | T8–T15 · Os 8 detectores, um por função do narrador. |
 | dimensoes.js | 234 | 25.1 | 12 | 2 | sim | De onde cada dimensão é calculada (documentação e teste leem daqui). |
+| objetivos.js | 234 | 19.4 | 12 | 4 | sim | Motor narrativo — v1.8 · Objetivos (o que cada um quer, precisa, prometeu) e o ciclo de vida deles. |
 | arcos-narrativos.js | 232 | 22.3 | 7 | 2 | sim | Motor narrativo — v4.71 · P07-A-01: arcos narrativos simultâneos, de vários tipos e escalas (seções 62 e 63). |
 | causal.js | 232 | 25.4 | 5 | 4 | sim | Fase 5 · grafo causal e consequências em cascata (seções 30 e 31 da especificação v4). |
 | morfologia.js | 231 | 18.8 | 13 | 10 | sim | Fase 6 · morfologia do português do Brasil (seção 36: verbos irregulares e particularidades do PB). |
@@ -55,7 +56,6 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | pacotes.js | 203 | 20.7 | 12 | 4 | sim | Motor narrativo — v4.0 · Pacotes de universo (Fase 8, seção 61). |
 | motivos.js | 202 | 18.2 | 5 | 7 | sim | Motivos — do abstrato ao concreto (Parte 23, faixas 153–155). |
 | rede.js | 200 | 15.8 | 2 | 3 | sim | Parte 28 · a rede: a camada 1 (operações narrativas) dentro do gerador. |
-| objetivos.js | 191 | 14.7 | 10 | 4 | sim | Motor narrativo — v1.8 · Objetivos (o que cada um quer, precisa, prometeu) e o ciclo de vida deles. |
 | classes.js | 188 | 13.9 | 3 | 3 | não | Classes de palavras e papel semântico de cada palavra na narração. |
 | segmentar.js | 187 | 6.3 | 3 | 2 | não | T5 · Divide o texto em parágrafos e frases, guardando as posições no texto original. |
 | criatividade.js | 186 | 15.5 | 14 | 3 | sim | Motor narrativo — v4.0 · Criatividade combinatória e conteúdo novo (Fase 8, seções 55 e 56). |
@@ -252,7 +252,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | P17-D | Relatório final | inexistente | pendente |
 | P18-A | Fontes motivacionais e critérios de avaliação | inexistente | concluida |
 | P18-B | Cadeias de porquês (grafo motivacional em camadas) | superficial | concluida |
-| P18-C | Objetivos com durabilidade, mutabilidade e reavaliação | parcial | pendente |
+| P18-C | Objetivos com durabilidade, mutabilidade e reavaliação | parcial | concluida |
 | P18-D | Deliberação unificada (psicologia e planejamento na geração) | desconectado | pendente |
 | P18-E | Acordos, reciprocidade e negociação | inexistente | pendente |
 | P18-F | Teoria da mente motivacional na geração | desconectado | pendente |

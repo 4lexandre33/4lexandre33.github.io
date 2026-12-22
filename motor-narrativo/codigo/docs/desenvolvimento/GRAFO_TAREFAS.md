@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.4.0
+- **Versão do motor:** 5.5.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-22T02:28:52.141Z
+- **Grafo gerado em:** 2026-12-22T09:23:00.737Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 272 de 417
-- **Requisitos:** 206, satisfeitos 142 (68,9%)
-- **Por estado:** concluida 272 · pendente 144 · implementada 1
+- **Concluídas:** 274 de 417
+- **Requisitos:** 206, satisfeitos 143 (69,4%)
+- **Por estado:** concluida 274 · pendente 142 · implementada 1
 
 ## Como usar (Claude Code)
 
@@ -44,11 +44,11 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [ ] | [P15](#fase-p15) | ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO | 18 | 9 |
 | [ ] | [P16](#fase-p16) | TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA | 19 | 5 |
 | [ ] | [P17](#fase-p17) | AUDITORIA FINAL E CONCLUSÃO INTEGRAL | 8 | 0 |
-| [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 10 |
+| [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 12 |
 
 ## Próximas tarefas prontas
 
-- [ ] `P18-C-03` (P0) transformações de objetivo com motivo
+- [ ] `P18-D-01` (P0) deliberador único para personagem, criatura, coletivo e narrador
 - [ ] `P18-I-01` (P0) registro de atributos em famílias, declarado em dados
 - [ ] `P08-D-01` (P1) primeira pessoa e terceira limitada restringem o que é dito
 - [ ] `P08-E-01` (P1) controle do que o leitor sabe decide revelações
@@ -12785,7 +12785,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P18
 
-**AGÊNCIA MOTIVACIONAL UNIFICADA** — 10 de 51 tarefas concluídas.
+**AGÊNCIA MOTIVACIONAL UNIFICADA** — 12 de 51 tarefas concluídas.
 
 ### [x] P18-A · Fontes motivacionais e critérios de avaliação
 
@@ -13037,9 +13037,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - [x] teste: `tests/agencia/porques.test.js › consultas por quê e para quê ligadas ao grafo causal` (2026-12-21)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-### [ ] P18-C · Objetivos com durabilidade, mutabilidade e reavaliação
+### [x] P18-C · Objetivos com durabilidade, mutabilidade e reavaliação
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P18-C`
 - **Tipo:** macrotarefa
 - **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
@@ -13050,23 +13050,26 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 8
 - **Seções da especificação mestra:** 146
 - **Descrição:** Objetivos com durabilidade, mutabilidade e reavaliação — requisitos: OBJETIVOS COM DURABILIDADE, MUTABILIDADE E REAVALIAÇÃO CONTÍNUA
-- **Dependências:** `P18-B` (concluída), `P18-C-01` (concluída), `P18-C-02` (concluída), `P18-C-03` (pendente)
+- **Dependências:** `P18-B` (concluída), `P18-C-01` (concluída), `P18-C-02` (concluída), `P18-C-03` (concluída)
 - **Subtarefas:** `P18-C-01`, `P18-C-02`, `P18-C-03`
 - **Requisitos:** `REQ-SEC-146`
 - **Arquivos afetados:** `engine/src/objetivos.js`, `engine/src/metas.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] todas as subtarefas concluídas com evidência
-  - [ ] requisitos da tarefa satisfeitos
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
 - **Testes obrigatórios:**
-  - [ ] `tests/agencia/objetivos-duraveis.test.js › durabilidade e mutabilidade dos objetivos`
-  - [ ] `tests/agencia/objetivos-duraveis.test.js › reavaliação contínua com compromisso e custo de abandono`
-  - [ ] `tests/agencia/objetivos-duraveis.test.js › transformações de objetivo com motivo`
+  - [x] `tests/agencia/objetivos-duraveis.test.js › durabilidade e mutabilidade dos objetivos`
+  - [x] `tests/agencia/objetivos-duraveis.test.js › reavaliação contínua com compromisso e custo de abandono`
+  - [x] `tests/agencia/objetivos-duraveis.test.js › transformações de objetivo com motivo`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/agencia/objetivos-duraveis.test.js › durabilidade e mutabilidade dos objetivos` (2026-12-22)
+  - [x] teste: `tests/agencia/objetivos-duraveis.test.js › reavaliação contínua com compromisso e custo de abandono` (2026-12-22)
+  - [x] teste: `tests/agencia/objetivos-duraveis.test.js › transformações de objetivo com motivo` (2026-12-22)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [x] P18-C-01 · durabilidade e mutabilidade dos objetivos
@@ -13129,9 +13132,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - [x] teste: `tests/agencia/objetivos-duraveis.test.js › reavaliação contínua com compromisso e custo de abandono` (2026-12-22)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P18-C-03 · transformações de objetivo com motivo
+#### [x] P18-C-03 · transformações de objetivo com motivo
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P18-C-03`
 - **Tipo:** subtarefa
 - **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
@@ -13147,15 +13150,16 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/objetivos.js`, `engine/src/metas.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] substituir, generalizar, especializar, adiar, delegar, abandonar
-  - [ ] cada uma com acontecimento e motivo
+  - [x] substituir, generalizar, especializar, adiar, delegar, abandonar
+  - [x] cada uma com acontecimento e motivo
 - **Testes obrigatórios:**
-  - [ ] `tests/agencia/objetivos-duraveis.test.js › transformações de objetivo com motivo`
+  - [x] `tests/agencia/objetivos-duraveis.test.js › transformações de objetivo com motivo`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/agencia/objetivos-duraveis.test.js › transformações de objetivo com motivo` (2026-12-22)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 ### [ ] P18-D · Deliberação unificada (psicologia e planejamento na geração)
@@ -13171,7 +13175,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 15
 - **Seções da especificação mestra:** 147
 - **Descrição:** Deliberação unificada (psicologia e planejamento na geração) — requisitos: DELIBERAÇÃO UNIFICADA
-- **Dependências:** `P18-A` (concluída), `P18-C` (pendente), `P18-D-01` (pendente), `P18-D-02` (pendente), `P18-D-03` (pendente), `P18-D-04` (pendente)
+- **Dependências:** `P18-A` (concluída), `P18-C` (concluída), `P18-D-01` (pendente), `P18-D-02` (pendente), `P18-D-03` (pendente), `P18-D-04` (pendente)
 - **Subtarefas:** `P18-D-01`, `P18-D-02`, `P18-D-03`, `P18-D-04`
 - **Requisitos:** `REQ-SEC-147`
 - **Arquivos afetados:** `engine/src/agentes.js`, `engine/src/psicologia.js`, `engine/src/planejador.js`, `engine/src/htn-niveis.js`, `engine/src/replanejamento.js`
@@ -13203,7 +13207,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 5
 - **Descrição:** Deliberação unificada (psicologia e planejamento na geração): deliberador único para personagem, criatura, coletivo e narrador.
-- **Dependências:** `P18-A` (concluída), `P18-C` (pendente)
+- **Dependências:** `P18-A` (concluída), `P18-C` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-147`
 - **Arquivos afetados:** `engine/src/agentes.js`, `engine/src/psicologia.js`, `engine/src/planejador.js`, `engine/src/htn-niveis.js`, `engine/src/replanejamento.js`
@@ -13232,7 +13236,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Deliberação unificada (psicologia e planejamento na geração): psicologia multicamadas decidindo na geração.
-- **Dependências:** `P18-A` (concluída), `P18-C` (pendente), `P18-D-01` (pendente)
+- **Dependências:** `P18-A` (concluída), `P18-C` (concluída), `P18-D-01` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-147`
 - **Arquivos afetados:** `engine/src/agentes.js`, `engine/src/psicologia.js`, `engine/src/planejador.js`, `engine/src/htn-niveis.js`, `engine/src/replanejamento.js`
@@ -13261,7 +13265,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 2
 - **Descrição:** Deliberação unificada (psicologia e planejamento na geração): restrições duras antes de preferências.
-- **Dependências:** `P18-A` (concluída), `P18-C` (pendente), `P18-D-02` (pendente)
+- **Dependências:** `P18-A` (concluída), `P18-C` (concluída), `P18-D-02` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-147`
 - **Arquivos afetados:** `engine/src/agentes.js`, `engine/src/psicologia.js`, `engine/src/planejador.js`, `engine/src/htn-niveis.js`, `engine/src/replanejamento.js`
@@ -13290,7 +13294,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Deliberação unificada (psicologia e planejamento na geração): planejador de metas, HTN e replanejamento na geração.
-- **Dependências:** `P18-A` (concluída), `P18-C` (pendente), `P18-D-03` (pendente)
+- **Dependências:** `P18-A` (concluída), `P18-C` (concluída), `P18-D-03` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-147`
 - **Arquivos afetados:** `engine/src/agentes.js`, `engine/src/psicologia.js`, `engine/src/planejador.js`, `engine/src/htn-niveis.js`, `engine/src/replanejamento.js`
@@ -14608,8 +14612,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `P18-A` ✓
 - [x] **REQ-SEC-145** (seção 145) CADEIAS DE PORQUÊS (GRAFO MOTIVACIONAL EM CAMADAS) — obrigatório
   - tarefas: `P18-B` ✓
-- [ ] **REQ-SEC-146** (seção 146) OBJETIVOS COM DURABILIDADE, MUTABILIDADE E REAVALIAÇÃO CONTÍNUA — obrigatório
-  - tarefas: `P18-C` (pendente)
+- [x] **REQ-SEC-146** (seção 146) OBJETIVOS COM DURABILIDADE, MUTABILIDADE E REAVALIAÇÃO CONTÍNUA — obrigatório
+  - tarefas: `P18-C` ✓
 - [ ] **REQ-SEC-147** (seção 147) DELIBERAÇÃO UNIFICADA — obrigatório
   - tarefas: `P18-D` (pendente)
 - [ ] **REQ-SEC-148** (seção 148) ACORDOS, RECIPROCIDADE E NEGOCIAÇÃO — obrigatório
@@ -16856,7 +16860,11 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 
 ### 2026-12-22
 
+- [x] `P18-C` — teste: `tests/agencia/objetivos-duraveis.test.js › durabilidade e mutabilidade dos objetivos`
+- [x] `P18-C` — teste: `tests/agencia/objetivos-duraveis.test.js › reavaliação contínua com compromisso e custo de abandono`
+- [x] `P18-C` — teste: `tests/agencia/objetivos-duraveis.test.js › transformações de objetivo com motivo`
 - [x] `P18-C-02` — teste: `tests/agencia/objetivos-duraveis.test.js › reavaliação contínua com compromisso e custo de abandono`
+- [x] `P18-C-03` — teste: `tests/agencia/objetivos-duraveis.test.js › transformações de objetivo com motivo`
 
 ## Reavaliações do grafo (texto integral de PROGRESSO.md)
 
@@ -16898,4 +16906,5 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 140. **O porquê inteiro por dentro, o subtexto atrás de experimento** (P18-B-03): as consultas por quê e para quê saem do índice das cadeias, e o grafo causal as recebe por uma função, não por cópia. Assim o grafo não guarda motivo nenhum, só pergunta. A política do narrador (revelar na primeira vez, subtexto na repetição, proporção limitada) existe e mede por padrão. Ela só passa a decidir o texto com `subtextoDeMotivo`, porque narrar a repetição que antes era recusada muda o capítulo inteiro (efeito borboleta) e nenhuma das três variantes passou em "melhorar sem piorar" nos dois tamanhos. Para o subtexto virar padrão, falta a seção 146 (reavaliação) dar à repetição um conteúdo novo para narrar.
 142. **Mudar de vontade é diferente de não conseguir** (P18-C-01): o permanente imutável recusa desistir, trocar ou mudar de forma sem um acontecimento transformador com causa. Fracassar, ficar impossível ou expirar pela própria condição não são mudanças de vontade e passam. A classificação é derivada do que já existe (escala, tipo, condição), e as regras novas só valem para o declarado. Assim o motor ganha a garantia sem mudar uma vírgula do texto.
 143. **O investido mora no objetivo, a reavaliação nasce do acontecimento** (P18-C-02): a reavaliação não roda no relógio. Ela é marcada pelo que aconteceu ao agente (relação, objetivo, ferimento, transformação) e registrada com o motivo, para que toda troca ou permanência tenha porquê. O custo de abandono é guardado no objetivo (passos, tempo), não na intenção: a intenção é refeita a cada replanejamento, e o que se investiu não pode sumir com ela. Na decisão, ele fica no experimento `custoDeAbandono`: o A/B foi neutro, e como padrão ele mudava a história de sementes de teste (a mentira de Kiyoshi em r6 sumia) sem ganho de qualidade.
+144. **Toda transformação de objetivo tem acontecimento e motivo, e nenhuma é silenciosa** (P18-C-03): as oito transformações da seção 146 passam por uma só porta, que recusa sem acontecimento ou sem motivo e registra tanto o que fez quanto o que recusou. Especializar e delegar não encerram o objetivo: criam outro ligado a ele, para que a cadeia de porquês (v4.99) e o "cumprido por outro" continuem verdadeiros.
 

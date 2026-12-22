@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.5 · Transformações de objetivo com acontecimento e motivo (especificação mestra v6, incremento 105)
+
+- `transformarObjetivo` aplica as oito transformações da seção 146: substituir, generalizar, especializar, adiar (com volta na hora marcada), delegar (cumprido por outro quando o outro consegue), abandonar, frustrar e concluir. Cada uma exige o acontecimento e o motivo e fica registrada, e o objetivo permanente só muda com acontecimento transformador. O texto não muda.
+
 ## v5.4 · Reavaliação contínua com compromisso e custo de abandono (especificação mestra v6, incremento 104)
 
 - Todo acontecimento relevante para um agente marca uma reavaliação: uma relação que mudou de verdade, um objetivo dele que terminou, um ferimento, algo transformador. A intenção atual é comparada com a melhor alternativa pelos critérios, e o agente só troca se o ganho passar do compromisso, que vem da disciplina. O custo do que já investiu, pesado pela paciência e pela adaptabilidade, é medido e registrado; no experimento `custoDeAbandono`, ele entra na decisão (A/B neutro). Cada reavaliação fica registrada com a decisão por extenso. O texto não muda.

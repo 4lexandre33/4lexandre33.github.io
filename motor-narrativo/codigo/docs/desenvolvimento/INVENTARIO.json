@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-22T02:27:02.963Z",
+ "gerado": "2026-12-22T09:16:16.283Z",
  "totais": {
   "modulos": 118,
-  "linhas": 25136,
-  "kb": 2237,
+  "linhas": 25179,
+  "kb": 2242,
   "obraKB": 292.8,
   "naGeracao": 70,
   "foraDaGeracao": [
@@ -1502,9 +1502,9 @@
    "exposto": true
   },
   "objetivos.js": {
-   "linhas": 191,
-   "kb": 14.7,
-   "exportacoes": 10,
+   "linhas": 234,
+   "kb": 19.4,
+   "exportacoes": 12,
    "imports": [],
    "importadoPor": [
     "enredo.js",
