@@ -3786,7 +3786,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.3.0";
+  var VERSAO = "5.4.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -18897,7 +18897,7 @@ N11.extincao 0.5: sumir desaparecer
     estudar: (n) => `${n} tinha passado horas debruçado sobre registros antigos.`,
     conviver: (n) => `${n} vinha de um almoço com gente do colégio, de humor melhor que o de costume.`
   };
-  function criarAgentes({ P: P4, nucleo = null, semente = "", perfis = perfisDoElenco(P4), simulados = null, fatorPlanejamento = 1, limiteCacheGOAP = 512, evolucaoRelacional = true, criterios = CRITERIOS, utilidadePorCriterios = false, fontes = FONTES } = {}) {
+  function criarAgentes({ P: P4, nucleo = null, semente = "", perfis = perfisDoElenco(P4), simulados = null, fatorPlanejamento = 1, limiteCacheGOAP = 512, evolucaoRelacional = true, criterios = CRITERIOS, utilidadePorCriterios = false, fontes = FONTES, custoDeAbandono: custoDeAbandonoLigado = false } = {}) {
     const rnd = rndDe(semente + "|agentes");
     const FABRICAS = {
       // v4.3 · funções guardadas no estado, recriadas pelo nome na retomada
@@ -18975,6 +18975,7 @@ N11.extincao 0.5: sumir desaparecer
       var _a;
       return (_a = R3[a] || (R3[a] = {}))[b] || (_a[b] = Object.fromEntries(DIMENSOES2.map((d) => [d, 0])));
     };
+    const REAV = { n: 0, trocas: 0, mantidas: 0, retidasPeloCusto: 0, porMotivo: {}, pendente: {}, ultimas: [] };
     function mudarRelacao(a, b, dim, d, causa, cap6, evento = null, { transformador = false } = {}) {
       var _a;
       if (!P4[a] || !P4[b] || a === b || !d) return 0;
@@ -19022,6 +19023,7 @@ N11.extincao 0.5: sumir desaparecer
       const antes = r[dim];
       r[dim] = +Math.max(-10, Math.min(10, r[dim] + x)).toFixed(2);
       const dd = +(r[dim] - antes).toFixed(2);
+      if ((Math.abs(dd) >= 1 || transformador) && causa !== "papel inicial") marcarRelevante(a, transformador ? `algo mudou de vez com ${nomeDe(b)}` : `${{ respeito: "o respeito por", afeto: "o afeto por", medo: "o medo de", confianca: "a confiança em", ressentimento: "o ressentimento contra", hostilidade: "a hostilidade contra", gratidao: "a gratidão a", divida: "a dívida com", lealdade: "a lealdade a", inveja: "a inveja de" }[dim] || `a relação (${dim}) com`} ${nomeDe(b)} mudou`, cap6);
       if (!dd) return 0;
       historicoRel.push({ cap: cap6, de: nomeDe(a), para: nomeDe(b), dim, delta: dd, causa, evento, ...transformador ? { transformador: true } : {} });
       const v = visibilidade(causa, dim);
@@ -19260,6 +19262,7 @@ N11.extincao 0.5: sumir desaparecer
           if (o && ["concluido", "cumprido", "frustrado", "impossivel", "abandonado", "cancelado"].includes(ev.papeis.estado)) {
             o.estado = ev.papeis.estado;
             o.encerradoEm = ev.instante.cap;
+            marcarRelevante(ag, `${o.descricao}: ${ev.papeis.estado}`, ev.instante.cap);
             if (A[ag].intencao?.objetivo === o.id) trocarIntencao(ag, null, "o enredo encerrou o objetivo (" + ev.papeis.estado + ")", ev.instante.cap);
           }
         }
@@ -19452,6 +19455,9 @@ N11.extincao 0.5: sumir desaparecer
       return txt;
     }
     function atualizarFontes(id, cap6) {
+      const fer = !!P4[id]?.ferido;
+      if (fer && !A[id].feridoVisto) marcarRelevante(id, "ferimento", cap6);
+      A[id].feridoVisto = fer;
       motiv(id).atualizar(contextoFontes(id, cap6), cap6);
     }
     function fonteDaEscolha(id, o) {
@@ -19476,9 +19482,54 @@ N11.extincao 0.5: sumir desaparecer
       if (AVAL.ultimas.length > 30) AVAL.ultimas.shift();
       return reg;
     }
+    function marcarRelevante(id, motivo, cap6) {
+      var _a;
+      if (!A[id]) return;
+      const l = (_a = REAV.pendente)[id] || (_a[id] = []);
+      if (l.length < 4 && !l.includes(motivo)) l.push(motivo);
+    }
+    function custoDeAbandono(id, cap6) {
+      const it = A[id].intencao;
+      if (!it || /^(arco|cena):/.test(String(it.objetivo))) return 0;
+      const t2 = A[id].tracos;
+      const o = A[id].objetivos.find((x) => x.id === it.objetivo);
+      if (!o) return 0;
+      return +Math.min(0.25, (0.012 * Math.min(10, o.passos || 0) + 8e-3 * Math.min(10, Math.max(0, cap6 - (o.investidoDesde ?? cap6)))) * (0.5 + t2.paciencia) * (0.6 + 0.8 * (1 - t2.adaptabilidade))).toFixed(3);
+    }
+    const limiarCompromisso = (id) => +(0.1 + 0.15 * A[id].tracos.disciplina).toFixed(3);
+    function reavaliar(id, cap6, c, escolhido) {
+      const motivos = REAV.pendente[id];
+      if (!motivos?.length) return null;
+      delete REAV.pendente[id];
+      const ag = A[id];
+      const atual = ag.intencao && c.find((z) => z.o.id === ag.intencao.objetivo);
+      const melhorOutra = c.find((z) => !atual || z.o.id !== atual.o.id);
+      if (!atual || !melhorOutra) return null;
+      const pc = paraCriterios(id);
+      const na = avaliarOpcao(opcaoDoObjetivo(atual.o), pc, { criterios }).nota;
+      const nb = avaliarOpcao(opcaoDoObjetivo(melhorOutra.o), pc, { criterios }).nota;
+      const ganho = +(melhorOutra.u - atual.u).toFixed(3);
+      const lim5 = limiarCompromisso(id);
+      const custo = custoDeAbandono(id, cap6);
+      const trocou = !!escolhido && escolhido.id !== atual.o.id;
+      const retidaPeloCusto = !trocou && ganho >= lim5 && ganho < lim5 + custo;
+      REAV.n++;
+      if (trocou) REAV.trocas++;
+      else REAV.mantidas++;
+      if (retidaPeloCusto) REAV.retidasPeloCusto++;
+      for (const m of motivos) {
+        const k = /^algo mudou de vez/.test(m) ? "transformador" : m === "ferimento" ? "ferimento" : / mudou$/.test(m) ? "relação: " + m.split(" ")[1] : "objetivo terminou";
+        REAV.porMotivo[k] = (REAV.porMotivo[k] || 0) + 1;
+      }
+      const reg = { cap: cap6, quem: ag.nome, motivos: [...motivos], atual: atual.o.descricao, alternativa: melhorOutra.o.descricao, ganho, limiar: lim5, custoAbandono: custo, criterios: { atual: na, alternativa: nb }, trocou, decisao: trocou ? `trocou: a alternativa valia ${ganho} a mais (limiar ${lim5}${custoDeAbandonoLigado ? ` + custo ${custo}` : ""})` : ganho < lim5 ? `manteve: o ganho (${ganho}) não passa do compromisso (${lim5})` : `manteve: o ganho (${ganho}) não paga o compromisso e o que já investiu (${lim5} + ${custo})` };
+      REAV.ultimas.push(reg);
+      if (REAV.ultimas.length > 20) REAV.ultimas.shift();
+      return reg;
+    }
     function escolher2(id, cap6) {
       const c0 = candidatos2(id);
       const r = escolher0(id, cap6, c0);
+      reavaliar(id, cap6, c0, r);
       if (c0.length) {
         const reg = registrarAvaliacao(id, cap6, c0, r);
         const d = dilemas[dilemas.length - 1];
@@ -19492,7 +19543,7 @@ N11.extincao 0.5: sumir desaparecer
       const [x, y] = c;
       if (ag.intencao && ag.intencao.objetivo !== x.o.id) {
         const atual = c.find((z) => z.o.id === ag.intencao.objetivo);
-        if (atual && x.u - atual.u < 0.1 + 0.15 * ag.tracos.disciplina) return atual.o;
+        if (atual && x.u - atual.u < limiarCompromisso(id) + (custoDeAbandonoLigado ? custoDeAbandono(id, cap6) : 0)) return atual.o;
       }
       if (y && x.u - y.u < 0.12 && opostos(x.o.categoria, y.o.categoria)) {
         const hesita = ag.tracos.prudencia + ag.tracos.paciencia > ag.tracos.impulsividade + 0.7 && !dilemas.some((d2) => d2.agente === id && d2.cap === cap6 - 1);
@@ -19594,6 +19645,8 @@ N11.extincao 0.5: sumir desaparecer
         if (h && h.intensidade >= 0.25) fa = h;
       }
       const reg = { cap: cap6, agente: id, quem: ag.nome, acao: nome, objetivo: o.descricao, sucesso: ok, prob: +p.toFixed(2), lod: ag.lod, fonte: fa.fonte, gatilho: fa.gatilho };
+      o.passos = (o.passos || 0) + 1;
+      o.investidoDesde ?? (o.investidoDesde = cap6);
       const ct = contraTraco(id, a, nome, fa, cap6);
       if (ct) reg.contraTraco = ct;
       reg.porque = porqueDe(id, nome, o, fa);
@@ -19826,6 +19879,8 @@ N11.extincao 0.5: sumir desaparecer
           const real = fama[b]?.soma || 0;
           return [nomeDe(b), { real, percebidaMedia: media2, divergencia: +(media2 - real).toFixed(2), atos: fama[b]?.atos || 0, ultimosAtos: [...fama[b]?.ultimos || []], porQuem: Object.fromEntries(vs.sort((x, y) => Math.abs(y[1]) - Math.abs(x[1])).slice(0, 6)) }];
         })),
+        reavaliacoes: { total: REAV.n, trocas: REAV.trocas, mantidas: REAV.mantidas, retidasPeloCusto: REAV.retidasPeloCusto, custoNaDecisao: custoDeAbandonoLigado, porMotivo: { ...REAV.porMotivo }, ultimas: REAV.ultimas.slice(-10) },
+        /* P18-C-02 */
         cadeiasDeMotivos: { verificadas: PQ.verificadas, semCadeia: PQ.invalidas, ciclos: PQ.ciclos, profundidadeMedia: PQ.verificadas ? +(PQ.profundidade / PQ.verificadas).toFixed(2) : 0, porRaiz: { ...PQ.porRaiz }, porNivel: { ...PQ.porNivel }, agentesComSer: Object.keys(PQ.agentesComSer).sort(), perfisGerados: ids.filter((i) => perfis[i]?.gerado).map(nomeDe), exemplos: PQ.exemplos.slice(-5), erros: PQ.erros.slice() },
         /* P18-B-01 */
         fontesMotivacionais: {
@@ -19915,7 +19970,7 @@ N11.extincao 0.5: sumir desaparecer
       dilemas,
       aprendizados,
       acoes: acoesLog
-    }, { A, R: R3, historicoRel, AF0, tom, agenda, filaG, dilemas, aprendizados, acoesLog, cacheGOAP, presenca, idDe, decisoesG, NDG, BDI, fama, REP, perc, historicoPerc, PERC, gradual, cicatriz, EVO, transformadosLog, AVAL, MOT, CT, PQ, PQI }, { lidos: [() => lidos, (x) => {
+    }, { A, R: R3, historicoRel, AF0, tom, agenda, filaG, dilemas, aprendizados, acoesLog, cacheGOAP, presenca, idDe, decisoesG, NDG, BDI, fama, REP, perc, historicoPerc, PERC, gradual, cicatriz, EVO, transformadosLog, AVAL, MOT, CT, PQ, PQI, REAV }, { lidos: [() => lidos, (x) => {
       lidos = x;
     }], rnd: escalarRng(rnd) });
   }
@@ -26983,7 +27038,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "5.3.0";
+  var VERSAO_CHECKPOINT = "5.4.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v) => verboDoMundo(v.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v) => !verboDoMundo(v.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -27198,7 +27253,21 @@ estudar de perto||peq fixo
     const MEM = criarMemoria({ nucleo: NUC, frio: FRIO, normalizacaoFixa: opcoes.experimento?.normalizacaoMaximo ? null : opcoes.experimento?.normalizacaoFixa ?? 0.062, consultaSemContexto: !!opcoes.experimento?.consultaSemContexto, blocosFrios: !opcoes.experimento?.blocosQuentes });
     const SIMULADOS = LIM.agentesDetalhados >= 99 ? null : ["A", "A2", "X", "M", "B", "B2", ...Object.keys(P4)].filter((k, i, a) => k !== "G" && P4[k] && a.indexOf(k) === i).slice(0, LIM.agentesDetalhados);
     const PERFIS_ELENCO = perfisDoElenco(P4, U.origem);
-    const AG2 = criarAgentes({ P: P4, perfis: PERFIS_ELENCO, nucleo: NUC, semente: `${opcoes.semente ?? ""}|${U.nome}`, simulados: SIMULADOS, fatorPlanejamento: LIM.fatorPlanejamento, limiteCacheGOAP: opcoes.experimento?.limiteCacheGOAP ?? 512, evolucaoRelacional: !opcoes.experimento?.semEvolucaoRelacional, utilidadePorCriterios: !!opcoes.experimento?.utilidadePorCriterios, ...U.origem?.criterios ? { criterios: estenderCriterios(U.origem.criterios) } : {}, ...U.origem?.fontes ? { fontes: estenderFontes(U.origem.fontes) } : {} });
+    const AG2 = criarAgentes({
+      P: P4,
+      perfis: PERFIS_ELENCO,
+      nucleo: NUC,
+      semente: `${opcoes.semente ?? ""}|${U.nome}`,
+      simulados: SIMULADOS,
+      fatorPlanejamento: LIM.fatorPlanejamento,
+      limiteCacheGOAP: opcoes.experimento?.limiteCacheGOAP ?? 512,
+      evolucaoRelacional: !opcoes.experimento?.semEvolucaoRelacional,
+      utilidadePorCriterios: !!opcoes.experimento?.utilidadePorCriterios,
+      custoDeAbandono: !!opcoes.experimento?.custoDeAbandono,
+      /* P18-C-02: experimento (A/B neutro; como padrão mudava a história de sementes de teste sem ganho) */
+      ...U.origem?.criterios ? { criterios: estenderCriterios(U.origem.criterios) } : {},
+      ...U.origem?.fontes ? { fontes: estenderFontes(U.origem.fontes) } : {}
+    });
     if (VIAJ?.personalidade && AG2.A.G) {
       Object.assign(AG2.A.G.tracos, VIAJ.personalidade);
       Object.assign(AG2.A.G.tracosBase, VIAJ.personalidade);

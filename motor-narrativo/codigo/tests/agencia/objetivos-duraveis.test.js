@@ -44,3 +44,30 @@ describe('objetivos duráveis', () => {
     }
   });
 });
+
+// v5.4 · P18-C-02 (seção 146): reavaliação contínua com compromisso e custo de abandono
+describe('reavaliação contínua', () => {
+  it('reavaliação contínua com compromisso e custo de abandono', { timeout: 900000 }, () => {
+    const run = (exp = {}, semente = 'r2', universo = 'ilhas-de-sal') => M.escreverObra({ capitulos: 24, semente, universo, palavras: 1500, experimento: exp }).agentes.reavaliacoes;
+    // reavalia a cada acontecimento relevante (relação que mudou de verdade, objetivo que terminou, ferimento, algo transformador)
+    // padrão: reavalia e registra, decide pelo compromisso; com custoDeAbandono (experimento, A/B neutro), o custo entra na decisão
+    const r = run({ custoDeAbandono: true }); expect(r.total).toBeGreaterThan(5); expect(r.custoNaDecisao).toBe(true); expect(r.trocas + r.mantidas).toBe(r.total);
+    for (const k of Object.keys(r.porMotivo)) expect(k).toMatch(/^(relação: |objetivo terminou|ferimento|transformador)/);
+    // cada reavaliação registrada: motivo, intenção atual × melhor alternativa, pelos critérios, ganho, limiar, custo de abandono e decisão
+    for (const u of r.ultimas) {
+      expect(u.motivos.length).toBeGreaterThan(0); expect(u.atual).toBeTruthy(); expect(u.alternativa).toBeTruthy(); expect(u.atual).not.toBe(u.alternativa);
+      expect(u.criterios.atual).toBeGreaterThan(0); expect(u.criterios.alternativa).toBeGreaterThan(0); expect(u.limiar).toBeGreaterThanOrEqual(0.1); expect(u.limiar).toBeLessThanOrEqual(0.25); expect(u.custoAbandono).toBeGreaterThanOrEqual(0);
+      // troca só além do limiar (compromisso + custo do que já investiu)
+      if (u.trocou) expect(u.ganho).toBeGreaterThanOrEqual(u.limiar + u.custoAbandono); else expect(u.decisao).toMatch(/^manteve: /);
+      if (!u.trocou && u.ganho >= u.limiar) expect(u.decisao).toMatch(/não paga o compromisso e o que já investiu/);
+    }
+    expect(r.ultimas.some((u) => u.custoAbandono > 0)).toBe(true);
+    // o custo de abandono segura intenções que, sem ele, seriam trocadas; sem o custo, a decisão volta à regra antiga (só o compromisso)
+    expect(r.retidasPeloCusto).toBeGreaterThan(0); const sem = run(); expect(sem.custoNaDecisao).toBe(false); expect(sem.retidasPeloCusto).toBe(0); expect(sem.total).toBeGreaterThan(5); for (const u of sem.ultimas) if (u.trocou) expect(u.ganho).toBeGreaterThanOrEqual(u.limiar);
+    // o limiar depende dos traços: disciplina sobe o compromisso; paciência sobe e adaptabilidade baixa o custo do que já investiu
+    const AG = M.criarAgentes({ P: { G: { id: 'G', nome: 'G' }, A: { id: 'A', nome: 'A' }, B: { id: 'B', nome: 'B' } }, semente: 'x', custoDeAbandono: true });
+    for (let c = 1; c <= 6; c++) AG.simular(c, { relevantes: ['A', 'B'] }); const ex = AG.exportar(); expect(ex.reavaliacoes).toBeTruthy(); expect(ex.reavaliacoes.custoNaDecisao).toBe(true);
+    const r1 = run({ custoDeAbandono: true }, 'r1', 'jujutsu'); const lims = new Map(); for (const u of [...r.ultimas, ...r1.ultimas]) lims.set(u.quem, u.limiar);
+    expect(new Set(lims.values()).size).toBeGreaterThan(1); /* cada agente tem o seu limiar (0,1 + 0,15 × disciplina) */ for (const [, l] of lims) expect(Math.round((l - 0.1) / 0.15 * 1000) / 1000).toBeGreaterThanOrEqual(0);
+  });
+});

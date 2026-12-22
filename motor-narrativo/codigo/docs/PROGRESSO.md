@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-21 · v5.4.0 · Especificação mestra v6, incremento 104 (pensar duas vezes antes de largar)
+
+Agora, quando algo importante acontece com um personagem, ele reconsidera o que está fazendo. Pode ser alguém que o decepcionou, um plano que deu errado ou um ferimento. Ele só muda de rumo se a nova opção valer bem mais. Quem é disciplinado segura mais o compromisso. Quem já investiu muito tempo e esforço custa mais a largar, principalmente se for paciente e pouco flexível. Cada uma dessas reconsiderações fica anotada com o motivo e a decisão. Testei também fazer o peso do que já foi investido decidir a troca: a qualidade ficou igual, mas algumas histórias de teste mudaram, como uma mentira importante que deixou de acontecer. Por isso essa parte ficou como opção e o livro continua igual.
+
 ## 2026-12-21 · v5.3.0 · Especificação mestra v6, incremento 103 (vontades que duram e vontades que passam)
 
 Agora cada objetivo de um personagem diz quanto tempo dura e se pode mudar. Ele pode ser de um instante, de uma fase, de muito tempo ou da vida toda. Pode também ser fixo, revisável ou válido só enquanto algo durar. Um objetivo de vida, como vingar o irmão, não pode simplesmente ser largado: o motor recusa, a menos que aconteça algo que transforme o personagem, e isso fica registrado com o motivo. Já "ficar em casa enquanto chove" acaba sozinho quando a chuva para. O livro não mudou: é uma garantia nova por baixo.

@@ -1,13 +1,13 @@
 {
- "gerado": "2026-12-21T21:25:37.664Z",
+ "gerado": "2026-12-22T02:28:52.351Z",
  "requisitos": 206,
  "requisitosSatisfeitos": 142,
  "progressoPorRequisitos": 68.9,
  "tarefas": 417,
- "concluidas": 271,
+ "concluidas": 272,
  "porEstado": {
-  "concluida": 271,
-  "pendente": 145,
+  "concluida": 272,
+  "pendente": 144,
   "implementada": 1
  },
  "porFase": {
@@ -108,8 +108,8 @@
   },
   "P18": {
    "total": 51,
-   "concluidas": 9,
-   "avancadas": 9
+   "concluidas": 10,
+   "avancadas": 10
   }
  }
 }

@@ -2,6 +2,40 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 104 · 2026-12-21 · v5.4.0 · P18-C-02 (reavaliação contínua com compromisso e custo de abandono)
+
+- **Antes:** a cada escolha, o agente comparava a intenção atual com a melhor alternativa e só trocava se o ganho passasse de um compromisso pelos traços (0,1 + 0,15 × disciplina). Faltavam três coisas:
+  - nada ligava a reavaliação ao que tinha acabado de acontecer;
+  - o que o agente já tinha investido não pesava;
+  - nada ficava registrado.
+- **O que foi feito em `agentes.js`:**
+  - **Acontecimento relevante:** marca uma reavaliação pendente para o agente. Conta como relevante:
+    - uma relação que mudou de verdade (|Δ| ≥ 1, fora o papel inicial), como "o respeito por Tomé mudou";
+    - um objetivo dele que terminou;
+    - um ferimento novo;
+    - algo transformador.
+  - **Reavaliação na escolha:** com uma pendente, a intenção atual é comparada com a melhor alternativa, pela utilidade e pelos critérios (`avaliarOpcao`, v4.96). O registro guarda os motivos, a intenção atual e a alternativa com a nota dos critérios, o ganho, o limiar (compromisso pela disciplina), o custo de abandono e a decisão por extenso ("manteve: o ganho (0.249) não paga o compromisso e o que já investiu (0.175 + 0.163)").
+  - **Custo de abandono:** é o investido, que mora no próprio objetivo (passos dados, capítulos desde o começo). A paciência aumenta o peso dele, e a adaptabilidade diminui, até 0,25.
+  - **Saída:** `agentes.reavaliacoes` traz total, trocas, mantidas, retidas pelo custo, contagem por motivo e as últimas 10. O estado (`REAV`) entra no checkpoint.
+  - **Na decisão:** por padrão, a troca segue o compromisso pelos traços, e o custo de abandono é medido e registrado ao lado. Com o experimento `custoDeAbandono`, a troca só passa se o ganho pagar compromisso + custo.
+- **Por que o custo ficou no experimento:**
+  - **A/B do custo na decisão** (contra a v5.3): neutro nos dois tamanhos (24 capítulos: multi −0,002 ± 0,025; 8 capítulos: multi −0,002 ± 0,022, diálogos −0,10 ± 0,06, t −1,7). Ele foi adotado como padrão numa primeira rodada.
+  - **Suíte:** pegou 4 falhas de história em sementes de teste:
+    - em r6, a mentira de Kiyoshi deixou de acontecer, e sumiram o engano, a correção e a traição;
+    - o ritmo ficou mais longe do alvo do arco;
+    - a dramatização ficou sem consequência narrada.
+  - **Tentativa de correção:** formas de consequência sem os nomes. Com 8 capítulos, emocional caiu −0,17 ± 0,08 (t −2,1). Reprovado e revertido.
+  - **Decisão:** sem ganho no A/B, mudar a história não se paga. O custo fica no experimento `custoDeAbandono`, e o texto padrão é idêntico ao da v5.3 nos dois universos (hashes por universo iguais; hash do piloto 14b9e2da).
+- **Nas obras** (r2, Ilhas de Sal, 24 capítulos, com o experimento): 14 reavaliações. Uma intenção foi retida pelo custo: Severo seguiu tentando atrair Tomé para o seu lado, com ganho 0,249 contra compromisso 0,175 mais o investido 0,163. Os motivos foram respeito, afeto, medo, confiança e um objetivo encerrado.
+- **Desempenho:** a memória por estrutura (2,52 MB) e por capítulo (8,22 KB, limite 8,5) e o tempo ficaram dentro do ruído.
+- **Teste:** `tests/agencia/objetivos-duraveis.test.js › reavaliação contínua com compromisso e custo de abandono`. Verifica:
+  - a reavaliação a cada acontecimento relevante, com motivos das quatro classes;
+  - cada registro completo, com os critérios;
+  - a troca só além do limiar (e de limiar + custo com o experimento), e a manutenção explicada;
+  - intenções retidas pelo custo com o experimento, e nenhuma no padrão;
+  - o limiar próprio de cada agente pelos traços.
+- **Suíte (versão final):** 558 passaram, mais 2 falhas esperadas. O teste antigo "o diretor estende a obra além do piloto" estourou o limite padrão de 5 s numa rodada. Ele escreve 16 capítulos e leva de 3 a 4,5 s nesta máquina, igual na v5.3, então ganhou limite explícito de 30 s. **Site:** o teste completo rodou inteiro, com as três retomadas IDÊNTICAS e só o erro ERR_TUNNEL esperado do sandbox.
+
 ## Incremento 103 · 2026-12-21 · v5.3.0 · P18-C-01 (durabilidade e mutabilidade dos objetivos)
 
 - **Antes:** os objetivos tinham escala (curto, médio, longo) e tipo, e a regra de abandono por falhas poupava o longo. Mas nada impedia que outra parte do motor fizesse um objetivo de vida desistir, ser trocado ou mudar de forma sem motivo, e não havia objetivo que valesse enquanto durasse uma condição.

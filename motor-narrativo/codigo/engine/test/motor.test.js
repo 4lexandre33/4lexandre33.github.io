@@ -867,7 +867,7 @@ describe('v1.6 · correferência e obra longa pelo algoritmo', async () => {
     expect(o.registro.some((x) => x.entidade === 'Gojo' && x.depois === 'ferido')).toBe(false);
     const f = M.escreverObra({ capitulos: 2, semente: 'd', palavras: 1500, fixos: [{ capitulo: 2, titulo: 'Fixado pelo autor' }] });
     expect(f.capitulos[1].titulo).toContain('Fixado pelo autor');
-  });
+  }, 30000); // v5.4: escreve 16 capítulos; leva 3–4,5 s nesta máquina (igual na v5.3), perto do limite padrão de 5 s
 });
 
 describe('v1.7 · qualidade da prosa e narratologia', async () => {

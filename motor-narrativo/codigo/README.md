@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.4 · Reavaliação contínua com compromisso e custo de abandono (especificação mestra v6, incremento 104)
+
+- Todo acontecimento relevante para um agente marca uma reavaliação: uma relação que mudou de verdade, um objetivo dele que terminou, um ferimento, algo transformador. A intenção atual é comparada com a melhor alternativa pelos critérios, e o agente só troca se o ganho passar do compromisso, que vem da disciplina. O custo do que já investiu, pesado pela paciência e pela adaptabilidade, é medido e registrado; no experimento `custoDeAbandono`, ele entra na decisão (A/B neutro). Cada reavaliação fica registrada com a decisão por extenso. O texto não muda.
+
 ## v5.3 · Objetivos com durabilidade e mutabilidade (especificação mestra v6, incremento 103)
 
 - Todo objetivo tem durabilidade (momentâneo, temporário, duradouro, permanente) e mutabilidade (imutável, revisável, condicional). O objetivo permanente só muda com um acontecimento transformador com causa (`transformar`); sem isso, desistir, trocar ou mudar de forma é recusado. O condicional expira quando acaba a condição que o sustentava (estado novo `expirado`). O texto não muda.

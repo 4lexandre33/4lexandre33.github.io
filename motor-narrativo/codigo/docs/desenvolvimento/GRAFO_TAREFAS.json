@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-21T21:25:37.511Z",
+ "gerado": "2026-12-22T02:28:52.141Z",
  "estados": [
   "pendente",
   "pronta",
@@ -18420,8 +18420,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/objetivos-duraveis.test.js › reavaliação contínua com compromisso e custo de abandono",
+     "data": "2026-12-22"
+    }
+   ],
    "id": "P18-C-02",
    "fase": "P18",
    "titulo": "reavaliação contínua com compromisso e custo de abandono",
