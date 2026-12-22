@@ -1,11 +1,11 @@
 {
- "gerado": "2026-12-22T11:42:44.591Z",
+ "gerado": "2026-12-22T13:26:30.284Z",
  "totais": {
-  "modulos": 120,
-  "linhas": 25362,
-  "kb": 2260,
-  "obraKB": 293.1,
-  "naGeracao": 72,
+  "modulos": 121,
+  "linhas": 25513,
+  "kb": 2275,
+  "obraKB": 293.2,
+  "naGeracao": 73,
   "foraDaGeracao": [
    "analiseobra.js",
    "armazenamento.js",
@@ -95,12 +95,13 @@
    "exposto": true
   },
   "agentes.js": {
-   "linhas": 773,
-   "kb": 78.7,
+   "linhas": 795,
+   "kb": 82.3,
    "exportacoes": 8,
    "imports": [
     "motivos.js",
     "criterios.js",
+    "deliberador.js",
     "fontes.js",
     "psicologia.js",
     "porques.js",
@@ -564,6 +565,7 @@
    "importadoPor": [
     "agentes.js",
     "atributos.js",
+    "deliberador.js",
     "index.js",
     "obra.js"
    ],
@@ -683,6 +685,22 @@
     "pontuacao.js"
    ],
    "responsabilidade": "",
+   "mencoesTeste": 0,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "deliberador.js": {
+   "linhas": 128,
+   "kb": 11.2,
+   "exportacoes": 8,
+   "imports": [
+    "criterios.js"
+   ],
+   "importadoPor": [
+    "agentes.js",
+    "index.js"
+   ],
+   "responsabilidade": "Deliberador único (seção 147, P18-D-01): o mesmo caminho de decisão para personagem, criatura, agente coletivo e narrador.",
    "mencoesTeste": 0,
    "naGeracao": true,
    "exposto": true
@@ -1054,8 +1072,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 821,
-   "kb": 48.3,
+   "linhas": 822,
+   "kb": 48.4,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1127,6 +1145,7 @@
     "agentes.js",
     "atributos.js",
     "dados/atributos.js",
+    "deliberador.js",
     "criterios.js",
     "fontes.js",
     "porques.js",
@@ -1564,7 +1583,7 @@
   },
   "obra.js": {
    "linhas": 2039,
-   "kb": 293.1,
+   "kb": 293.2,
    "exportacoes": 6,
    "imports": [
     "escritor.js",

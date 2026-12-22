@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.7 · Deliberador único (especificação mestra v6, incremento 107)
+
+- Personagem, criatura, agente coletivo e narrador decidem pelo mesmo caminho: as fontes que movem, as opções, os critérios e a escolha, com o que mais pesou e o que foi sacrificado. A opção que fere um dever absoluto nunca vence por pontos, e o empate vira dilema. A escolha do arco, a cena do protagonista e a resposta no diálogo passam por ele, e cada decisão fica registrada com explicação. O peso dos critérios na escolha ficou como experimento (`deliberadorCriterios`), porque o A/B foi neutro. O texto não muda.
+
 ## v5.6 · Registro de atributos em famílias, com efeito provado (especificação mestra v6, incremento 106)
 
 - Os atributos de um personagem estão agora listados em dados: 73 dimensões em dez famílias (traços, valores, desejos, necessidades, medos, hábitos, competências, crenças centrais, papéis e estilos). Cada uma diz o que muda (decisão, fala, percepção ou emoção) e por onde. Uma ablação roda o motor com o neutro e com os extremos e recusa a dimensão que não muda nada. O pacote do universo pode acrescentar dimensões próprias do gênero (`atributos.json`), com a mesma prova. O texto não muda.

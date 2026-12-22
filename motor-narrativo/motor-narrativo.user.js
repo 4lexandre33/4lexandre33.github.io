@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      5.6.0
+// @version      5.7.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -1000,7 +1000,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.6.0";
+  var VERSAO = "5.7.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -9417,6 +9417,14 @@ N11.extincao 0.5: sumir desaparecer
     }
   };
   var pct = (x) => `${Math.round(lim(x) * 100)}%`;
+  function estenderCriterios(extra = {}, base = CRITERIOS) {
+    const out = { ...base };
+    for (const [id, c2] of Object.entries(extra || {})) {
+      if (!c2 || typeof c2 !== "object" || !c2.entrada || typeof c2.entrada !== "string") throw new Error(`critério ${id}: falta "entrada" (o campo da opção que ele lê)`);
+      out[id] = Object.freeze({ nome: c2.nome || id, definicao: c2.definicao || "", peso: num(c2.peso, 0.7), tracos: { ...c2.tracos || {} }, entrada: c2.entrada, inverter: !!c2.inverter, alto: c2.alto || `${c2.nome || id}: a favor`, baixo: c2.baixo || `${c2.nome || id}: contra` });
+    }
+    return Object.freeze(out);
+  }
   function pesosDoAgente(a, criterios = CRITERIOS) {
     const t2 = a.tracos || {};
     const out = {};
@@ -9464,6 +9472,19 @@ N11.extincao 0.5: sumir desaparecer
     trabalho: { beneficio: 0.45, custo: 0.35, chance: 0.75, risco: 0.1, reversivel: true, visivel: 0.3, reputacao: 0.1, valores: { disciplina: 0.5, contrato: 0.5 }, identidade: ["poupanca", "ordem"] },
     ideal: { beneficio: 0.7, custo: 0.5, chance: 0.35, risco: 0.5, reversivel: false, visivel: 0.8, reputacao: 0.2, valores: { justica: 1, liberdade: 0.5 }, identidade: ["idealismo", "livre"] }
   });
+
+  // engine/src/deliberador.js
+  var TIPOS_DE_AGENTE = Object.freeze(["personagem", "criatura", "coletivo", "narrador"]);
+  var REGRAS_COLETIVAS = Object.freeze(["lider", "voto", "conselho"]);
+  var CRITERIOS_CRIATURA = Object.freeze(Object.fromEntries(["sucesso", "risco", "urgencia", "viabilidade", "oportunidade"].map((k) => [k, CRITERIOS[k]])));
+  var CRITERIOS_NARRADOR = estenderCriterios({
+    clareza: { nome: "clareza", definicao: "o leitor entende o que aconteceu", peso: 1.1, entrada: "clareza", alto: "o leitor entende o que se passou", baixo: "o leitor ficaria perdido" },
+    tensao: { nome: "tensão", definicao: "o leitor sente o que está em jogo", peso: 1, entrada: "tensao", alto: "mantém a tensão", baixo: "afrouxa a tensão" },
+    curiosidade: { nome: "curiosidade", definicao: "o leitor quer saber o que vem", peso: 0.9, entrada: "curiosidade", alto: "deixa uma pergunta no ar", baixo: "não deixa pergunta" },
+    empatia: { nome: "empatia", definicao: "o leitor se importa com quem age", peso: 0.9, entrada: "empatia", alto: "aproxima o leitor do personagem", baixo: "afasta o leitor do personagem" },
+    surpresaJusta: { nome: "surpresa justa", definicao: "surpreende com o que foi preparado", peso: 0.8, entrada: "surpresa", alto: "surpreende com o que foi preparado", baixo: "surpreende sem preparo, ou não surpreende" },
+    pagamento: { nome: "pagamento de promessas", definicao: "cumpre o que a história prometeu", peso: 1, entrada: "pagamento", alto: "paga uma promessa da história", baixo: "deixa a promessa esperando" }
+  }, {});
 
   // engine/src/fontes.js
   var lim2 = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));

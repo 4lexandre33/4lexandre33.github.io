@@ -2,6 +2,32 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 107 · 2026-12-22 · v5.7.0 · P18-D-01 (deliberador único para personagem, criatura, coletivo e narrador)
+
+- **Antes:** cada lugar decidia do seu jeito. `decidirArco` ordenava os arcos por uma conta própria. `deliberarCena` recebia uma opção só e não explicava nada. O diálogo escolhia entre responder, recusar e desviar por uma árvore de condições. Os critérios de avaliação (v4.96) só eram registrados ao lado das escolhas dos agentes. Não havia caminho de decisão para criatura, coletivo nem narrador.
+- **O que foi feito:**
+  - **`engine/src/deliberador.js` (novo, sem estado):** `deliberar(agente, opcoes, { tipo, criterios, fontes, base, pesoCriterios, empate })` faz o caminho da seção 147. Passa pelas fontes ativas, pelas opções e pelos critérios e devolve a escolha com a explicação (a fonte que move, a pressão de fora e os critérios a favor). Devolve também o sacrifício: a melhor opção deixada de lado e o critério em que ela era melhor.
+  - **Pontuação:** `base + pesoCriterios × nota`. A base é a pressão que vem de fora, por exemplo a urgência do enredo.
+  - **Restrições duras primeiro:** a opção que fere um dever absoluto do agente (`viola` ∩ `deveres`) nunca vence por pontos, e a explicação diz isso. Quando as duas melhores ficam a menos de `empate`, há dilema.
+  - **Os tipos mudam os dados, não o caminho:**
+    - **criatura:** só os critérios de instinto (sucesso, risco, urgência, viabilidade, oportunidade);
+    - **narrador:** seis critérios sobre a experiência do leitor (clareza, tensão, curiosidade, empatia, surpresa justa, pagamento de promessas), lidos da opção;
+    - **coletivo:** `deliberarColetivo` faz cada membro deliberar com o próprio perfil e junta pela regra (líder, voto, conselho), dizendo quem queria outra coisa;
+    - `lerDeliberacao` dá a frase da decisão.
+  - **`agentes.js`:** `decidirArco` passa a ordenar os arcos pelo deliberador, com a utilidade de antes como base; o GOAP continua conferindo o caminho. `deliberarCena` passa a sua opção, com o caminho do GOAP. `tendenciaResposta` (o diálogo) põe as três respostas no deliberador, com a regra antiga como base. Tudo fica em `agentes.deliberacao`: total por origem, dilemas, quantas decisões têm fonte e as últimas com explicação, sacrifício e frase.
+- **A/B do peso dos critérios (24 capítulos, 48 obras, contra I24st3), experimento `deliberadorCriterios: 2`:**
+  - nota nova −0,020 ± 0,017 (t −1,17); antiga −0,017 ± 0,015 (t −1,17); multi +0,006 (t 0,66);
+  - por dimensão, nada significativo: diálogos +0,10 ± 0,05; naturalidade −0,02 ± 0,03; diversidade −0,05 ± 0,09.
+  - Não melhorou, então pela regra do A/B o peso dos critérios fica em experimento. Por padrão o peso é 0: a escolha é a de antes, e os critérios só explicam.
+- **Texto:** idêntico (hashes por universo 1733873aa021 e cdad68682e45; piloto 14b9e2da). **Desempenho:** memória por estrutura 2,518 MB (antes 2,522); por capítulo 8,21 KB; tempo dentro do ruído.
+- **Teste:** `tests/agencia/deliberacao.test.js › deliberador único para personagem, criatura, coletivo e narrador`. Verifica:
+  - os quatro tipos; personagem prudente × ousado escolhendo diferente, com fonte, explicação, sacrifício e frase;
+  - criatura só com critérios de instinto; narrador com os critérios do leitor;
+  - coletivo por voto, líder e conselho, com os contrários; regra desconhecida recusada;
+  - dever absoluto vencendo os pontos; empate como dilema; base com peso 0;
+  - na obra, arco, cena e diálogo passando pelo deliberador, com a escolha do arco igual à registrada pelo protagonista; e o experimento.
+- **Suíte:** 561 passaram, mais 2 falhas esperadas. **Site:** o teste completo rodou inteiro, com as três retomadas IDÊNTICAS e só o erro ERR_TUNNEL esperado do sandbox.
+
 ## Incremento 106 · 2026-12-22 · v5.6.0 · P18-I-01 (registro de atributos em famílias, declarado em dados)
 
 - **Antes:** os atributos de um agente estavam espalhados pelo código: traços em `agentes.js`, valores e desejos em `motivos.js`, necessidades no simulador, competências como tags de prática. Nenhum lugar listava quais existem, o que cada um muda, nem provava que mudam alguma coisa. Quatro necessidades (psicológica, emocional, existencial, estratégica) eram guardadas e nunca lidas.

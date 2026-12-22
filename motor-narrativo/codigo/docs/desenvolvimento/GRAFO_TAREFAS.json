@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-22T11:46:35.848Z",
+ "gerado": "2026-12-22T13:28:21.646Z",
  "estados": [
   "pendente",
   "pronta",
@@ -18524,8 +18524,14 @@
    "estimativaComplexidade": 2
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/deliberacao.test.js › deliberador único para personagem, criatura, coletivo e narrador",
+     "data": "2026-12-22"
+    }
+   ],
    "id": "P18-D-01",
    "fase": "P18",
    "titulo": "deliberador único para personagem, criatura, coletivo e narrador",

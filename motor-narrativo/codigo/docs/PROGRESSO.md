@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-22 · v5.7.0 · Especificação mestra v6, incremento 107 (um jeito só de decidir)
+
+Agora toda decisão passa pelo mesmo caminho: a de um personagem, a de um bicho, a de um grupo e a do narrador. O caminho é sempre o mesmo: o que move quem decide, as opções que existem, como cada uma é julgada e a escolha. Cada decisão diz o que mais pesou e o que ficou para trás. Um bicho julga só por instinto. Um grupo decide pelo líder, por voto ou em conselho, e fica registrado quem queria outra coisa. O narrador julga pelo que o leitor vai sentir. Quem jurou não abandonar alguém não foge, mesmo que fugir pareça melhor. A escolha do arco, as cenas do protagonista e as respostas nos diálogos já passam por esse caminho. Testei deixar os critérios pesarem mais na escolha do arco: a qualidade ficou igual, então isso ficou como opção, e o livro continua igual.
+
 ## 2026-12-22 · v5.6.0 · Especificação mestra v6, incremento 106 (cada característica precisa fazer diferença)
 
 Agora existe uma lista única de tudo o que pode descrever um personagem: traços de personalidade, valores, desejos, necessidades, medos, hábitos, habilidades, crenças, papel e jeito de falar. São 73 itens, e cada um diz o que muda no personagem: o que ele decide, como fala, o que percebe ou o que sente. O motor não confia na palavra: testa cada item com o valor no meio e nos extremos e confere se algo muda de verdade. Quatro necessidades que o motor guardava mas nunca usava foram barradas por isso. Um universo novo pode acrescentar características próprias, que passam pelo mesmo teste. O livro continua igual.

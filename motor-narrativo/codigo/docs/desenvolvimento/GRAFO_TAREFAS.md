@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.6.0
+- **Versão do motor:** 5.7.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-22T11:46:35.848Z
+- **Grafo gerado em:** 2026-12-22T13:28:21.646Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 275 de 417
+- **Concluídas:** 276 de 417
 - **Requisitos:** 206, satisfeitos 143 (69,4%)
-- **Por estado:** concluida 275 · pendente 141 · implementada 1
+- **Por estado:** concluida 276 · pendente 140 · implementada 1
 
 ## Como usar (Claude Code)
 
@@ -44,11 +44,11 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [ ] | [P15](#fase-p15) | ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO | 18 | 9 |
 | [ ] | [P16](#fase-p16) | TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA | 19 | 5 |
 | [ ] | [P17](#fase-p17) | AUDITORIA FINAL E CONCLUSÃO INTEGRAL | 8 | 0 |
-| [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 13 |
+| [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 14 |
 
 ## Próximas tarefas prontas
 
-- [ ] `P18-D-01` (P0) deliberador único para personagem, criatura, coletivo e narrador
+- [ ] `P18-D-02` (P0) psicologia multicamadas decidindo na geração
 - [ ] `P18-I-02` (P0) ficha de agente em JSON com esquema e arquétipos
 - [ ] `P08-D-01` (P1) primeira pessoa e terceira limitada restringem o que é dito
 - [ ] `P08-E-01` (P1) controle do que o leitor sabe decide revelações
@@ -12785,7 +12785,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P18
 
-**AGÊNCIA MOTIVACIONAL UNIFICADA** — 13 de 51 tarefas concluídas.
+**AGÊNCIA MOTIVACIONAL UNIFICADA** — 14 de 51 tarefas concluídas.
 
 ### [x] P18-A · Fontes motivacionais e critérios de avaliação
 
@@ -13175,7 +13175,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 15
 - **Seções da especificação mestra:** 147
 - **Descrição:** Deliberação unificada (psicologia e planejamento na geração) — requisitos: DELIBERAÇÃO UNIFICADA
-- **Dependências:** `P18-A` (concluída), `P18-C` (concluída), `P18-D-01` (pendente), `P18-D-02` (pendente), `P18-D-03` (pendente), `P18-D-04` (pendente)
+- **Dependências:** `P18-A` (concluída), `P18-C` (concluída), `P18-D-01` (concluída), `P18-D-02` (pendente), `P18-D-03` (pendente), `P18-D-04` (pendente)
 - **Subtarefas:** `P18-D-01`, `P18-D-02`, `P18-D-03`, `P18-D-04`
 - **Requisitos:** `REQ-SEC-147`
 - **Arquivos afetados:** `engine/src/agentes.js`, `engine/src/psicologia.js`, `engine/src/planejador.js`, `engine/src/htn-niveis.js`, `engine/src/replanejamento.js`
@@ -13195,9 +13195,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:** —
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P18-D-01 · deliberador único para personagem, criatura, coletivo e narrador
+#### [x] P18-D-01 · deliberador único para personagem, criatura, coletivo e narrador
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P18-D-01`
 - **Tipo:** subtarefa
 - **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
@@ -13213,15 +13213,16 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/agentes.js`, `engine/src/psicologia.js`, `engine/src/planejador.js`, `engine/src/htn-niveis.js`, `engine/src/replanejamento.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] fontes → opções → critérios → escolha com explicação e sacrifício
-  - [ ] decidirArco, deliberarCena e o diálogo passam por ele
+  - [x] fontes → opções → critérios → escolha com explicação e sacrifício
+  - [x] decidirArco, deliberarCena e o diálogo passam por ele
 - **Testes obrigatórios:**
-  - [ ] `tests/agencia/deliberacao.test.js › deliberador único para personagem, criatura, coletivo e narrador`
+  - [x] `tests/agencia/deliberacao.test.js › deliberador único para personagem, criatura, coletivo e narrador`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/agencia/deliberacao.test.js › deliberador único para personagem, criatura, coletivo e narrador` (2026-12-22)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [ ] P18-D-02 · psicologia multicamadas decidindo na geração
@@ -13236,7 +13237,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Deliberação unificada (psicologia e planejamento na geração): psicologia multicamadas decidindo na geração.
-- **Dependências:** `P18-A` (concluída), `P18-C` (concluída), `P18-D-01` (pendente)
+- **Dependências:** `P18-A` (concluída), `P18-C` (concluída), `P18-D-01` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-147`
 - **Arquivos afetados:** `engine/src/agentes.js`, `engine/src/psicologia.js`, `engine/src/planejador.js`, `engine/src/htn-niveis.js`, `engine/src/replanejamento.js`
@@ -16866,6 +16867,7 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `P18-C` — teste: `tests/agencia/objetivos-duraveis.test.js › transformações de objetivo com motivo`
 - [x] `P18-C-02` — teste: `tests/agencia/objetivos-duraveis.test.js › reavaliação contínua com compromisso e custo de abandono`
 - [x] `P18-C-03` — teste: `tests/agencia/objetivos-duraveis.test.js › transformações de objetivo com motivo`
+- [x] `P18-D-01` — teste: `tests/agencia/deliberacao.test.js › deliberador único para personagem, criatura, coletivo e narrador`
 - [x] `P18-I-01` — teste: `tests/agencia/perfil.test.js › registro de atributos em famílias, declarado em dados`
 
 ## Reavaliações do grafo (texto integral de PROGRESSO.md)
@@ -16910,4 +16912,5 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 143. **O investido mora no objetivo, a reavaliação nasce do acontecimento** (P18-C-02): a reavaliação não roda no relógio. Ela é marcada pelo que aconteceu ao agente (relação, objetivo, ferimento, transformação) e registrada com o motivo, para que toda troca ou permanência tenha porquê. O custo de abandono é guardado no objetivo (passos, tempo), não na intenção: a intenção é refeita a cada replanejamento, e o que se investiu não pode sumir com ela. Na decisão, ele fica no experimento `custoDeAbandono`: o A/B foi neutro, e como padrão ele mudava a história de sementes de teste (a mentira de Kiyoshi em r6 sumia) sem ganho de qualidade.
 144. **Toda transformação de objetivo tem acontecimento e motivo, e nenhuma é silenciosa** (P18-C-03): as oito transformações da seção 146 passam por uma só porta, que recusa sem acontecimento ou sem motivo e registra tanto o que fez quanto o que recusou. Especializar e delegar não encerram o objetivo: criam outro ligado a ele, para que a cadeia de porquês (v4.99) e o "cumprido por outro" continuem verdadeiros.
 145. **Um atributo de agente só existe se muda alguma coisa, e isso é provado, não declarado** (P18-I-01): o registro de atributos fica em dados, mas cada dimensão passa por uma ablação que roda o próprio motor com o valor neutro e com os extremos, em cada lugar onde ela diz ter efeito. O que não muda nada é recusado com o motivo, inclusive o que vem do pacote do gênero. Assim as quatro necessidades que o simulador guardava sem ler ficam de fora até que alguém as use, e um gênero não pode encher o perfil de rótulos decorativos.
+146. **Um só caminho de decisão; o que muda por tipo de agente são os dados** (P18-D-01): personagem, criatura, coletivo e narrador decidem pelo mesmo `deliberar` (fontes → opções → critérios → escolha com explicação e sacrifício). A criatura tem menos critérios, o narrador tem critérios sobre o leitor, e o coletivo junta as deliberações dos membros pela regra do grupo. As decisões que já existiam entram com a sua conta antiga como "pressão de fora" (base) e peso 0 para os critérios: passam pelo caminho único e ganham explicação sem mudar o texto. O peso dos critérios só vira padrão quando um A/B mostrar ganho.
 
