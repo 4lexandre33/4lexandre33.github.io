@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-22 · v5.8.0 · Especificação mestra v6, incremento 108 (a personalidade pesando nas escolhas)
+
+Os personagens agora têm, na hora de escolher o que fazer, uma "psique": os traços, o que prezam e alguns vieses comuns. Os vieses são achar que vai dar certo, ter medo de perder e preferir deixar como está, e saem do jeito de cada um. Uma curandeira que preza o cuidado vai atender um ferido mesmo cansada. Um prudente que hesitaria entre duas coisas vai em frente quando tem um motivo forte, e o que ele deixou de lado fica anotado. Testei deixar isso decidir de verdade, com dois conjuntos de histórias. Num deles os diálogos melhoraram, mas no outro não, e a qualidade geral ficou igual. Por isso ficou como opção: o livro continua igual, e o motor anota o que a personalidade teria mudado.
+
 ## 2026-12-22 · v5.7.0 · Especificação mestra v6, incremento 107 (um jeito só de decidir)
 
 Agora toda decisão passa pelo mesmo caminho: a de um personagem, a de um bicho, a de um grupo e a do narrador. O caminho é sempre o mesmo: o que move quem decide, as opções que existem, como cada uma é julgada e a escolha. Cada decisão diz o que mais pesou e o que ficou para trás. Um bicho julga só por instinto. Um grupo decide pelo líder, por voto ou em conselho, e fica registrado quem queria outra coisa. O narrador julga pelo que o leitor vai sentir. Quem jurou não abandonar alguém não foge, mesmo que fugir pareça melhor. A escolha do arco, as cenas do protagonista e as respostas nos diálogos já passam por esse caminho. Testei deixar os critérios pesarem mais na escolha do arco: a qualidade ficou igual, então isso ficou como opção, e o livro continua igual.

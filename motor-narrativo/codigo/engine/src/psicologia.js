@@ -164,6 +164,6 @@ export function criticoPsicologico(psi, acao, contexto = {}, cap = 0) {
 }
 
 /** Adaptador: a psique a partir de um agente da obra (traços e necessidades que os agentes já têm). */
-export function psiqueDoAgente(ag, { valores = {} } = {}) {
-  return criarPsique({ tracos: { ...ag.tracos, risco: ag.tracos?.risco ?? ag.tracos?.toleranciaRisco ?? 0.5 }, valores: { honestidade: (ag.tracos?.honestidade ?? 0.5) - 0.5, lealdade: (ag.tracos?.lealdade ?? 0.5) - 0.5, ...valores }, base: { necessidades: { ...(ag.necessidades || {}) } } }, { nome: ag.nome });
+export function psiqueDoAgente(ag, { valores = {}, vieses } = {}) {
+  return criarPsique({ tracos: { ...ag.tracos, risco: ag.tracos?.risco ?? ag.tracos?.toleranciaRisco ?? 0.5 }, valores: { honestidade: (ag.tracos?.honestidade ?? 0.5) - 0.5, lealdade: (ag.tracos?.lealdade ?? 0.5) - 0.5, ...valores }, vieses, base: { necessidades: { ...(ag.necessidades || {}) } } }, { nome: ag.nome });
 }

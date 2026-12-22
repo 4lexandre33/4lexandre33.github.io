@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.8 · Psicologia multicamadas na decisão dos agentes (especificação mestra v6, incremento 108)
+
+- A psicologia (traços, valores do perfil e vieses tirados dos traços: otimismo, aversão à perda, status quo, confirmação, ancoragem) avalia cada escolha de objetivo dos agentes, e o conflito interno avalia cada dilema: a motivação forte vence a hesitação, e os valores sacrificados ficam registrados. Com os experimentos `psicologia` (peso) e `conflitoNaGeracao`, isso decide; o A/B foi neutro em dois conjuntos de sementes, então o padrão continua o de antes. O texto não muda.
+
 ## v5.7 · Deliberador único (especificação mestra v6, incremento 107)
 
 - Personagem, criatura, agente coletivo e narrador decidem pelo mesmo caminho: as fontes que movem, as opções, os critérios e a escolha, com o que mais pesou e o que foi sacrificado. A opção que fere um dever absoluto nunca vence por pontos, e o empate vira dilema. A escolha do arco, a cena do protagonista e a resposta no diálogo passam por ele, e cada decisão fica registrada com explicação. O peso dos critérios na escolha ficou como experimento (`deliberadorCriterios`), porque o A/B foi neutro. O texto não muda.

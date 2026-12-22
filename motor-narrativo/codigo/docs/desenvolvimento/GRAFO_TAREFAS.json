@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-22T13:28:21.646Z",
+ "gerado": "2026-12-22T14:53:08.803Z",
  "estados": [
   "pendente",
   "pronta",
@@ -18571,8 +18571,14 @@
    "estimativaComplexidade": 5
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/deliberacao.test.js › psicologia multicamadas decidindo na geração",
+     "data": "2026-12-22"
+    }
+   ],
    "id": "P18-D-02",
    "fase": "P18",
    "titulo": "psicologia multicamadas decidindo na geração",
@@ -18610,7 +18616,10 @@
    ],
    "migracao": null,
    "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
-   "estimativaComplexidade": 4
+   "estimativaComplexidade": 4,
+   "notas": [
+    "v5.8 (2026-12-22): integrada atrás de experimentos (psicologia, conflitoNaGeracao). O A/B não mostrou ganho que se repetisse (peso 0,3: diálogos +0,29 em 24 capítulos, −0,16 em 8; conflito: neutro), então o padrão não mudou. A parte \"A/B melhorar\" do critério fica em aberto: reabrir quando houver medida de coerência de personagem (P18-J)."
+   ]
   },
   {
    "estado": "pendente",

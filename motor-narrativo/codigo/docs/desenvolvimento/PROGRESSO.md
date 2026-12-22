@@ -2,6 +2,34 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 108 · 2026-12-22 · v5.8.0 · P18-D-02 (psicologia multicamadas decidindo na geração)
+
+- **Antes:** `psicologia.js` (v4.37) tinha decisão por traços, valores e vieses, e também conflito interno com hesitação e sacrifício de valores. Na obra, só o crítico psicológico era usado (v4.98). As escolhas de objetivo dos agentes vinham da fórmula linear de `agentes.js`, e o dilema tinha uma regra própria de hesitação.
+- **O que foi feito em `agentes.js`:**
+  - **Psique de cada agente:** `psiqueDe(id)` monta a psique na hora, sem estado novo a guardar. Usa os traços do agente, os valores do perfil (padrões ÷ 10) e cinco vieses tirados dos traços:
+    - otimismo, do risco e da ambição;
+    - aversão à perda, da prudência;
+    - status quo, da paciência contra a adaptabilidade;
+    - confirmação, do orgulho;
+    - ancoragem, do inverso da criatividade.
+  - **Escolha de objetivo:** cada candidato vira uma opção da psique (`opcaoPsique`), com os traços da categoria, os valores que ela toca, o risco, o ganho, a perda se for irreversível e o status quo se for a intenção atual. `decidir` de psicologia.js dá a utilidade e o porquê. Com o experimento `psicologia` (peso), essa utilidade soma à de antes; cada escolha que a psique mudou fica registrada com o porquê ("valor cuidado 0.8, ganho 0.45, traço empatia 0.32").
+  - **Dilema:** passa por `conflitoInterno`. Uma fonte deliberada forte (≥ 0,6) vence a hesitação do prudente, e os valores que a opção deixada defendia ficam como sacrificados. Com o experimento `conflitoNaGeracao`, isso decide o dilema; sem ele, só registra.
+  - **Registro:** `agentes.psicologia` traz avaliações, escolhas mudadas, dilemas, hesitações, vezes em que a motivação venceu a hesitação, valores sacrificados e as últimas mudanças.
+  - **`psiqueDoAgente`** passou a aceitar `vieses`.
+- **A/B (mesmo avaliador, mesmas sementes):**
+  - **`psicologia: 0.15`**, 24 capítulos, 48 obras: nota nova +0,036 ± 0,071 (t 0,50); emocional −0,21 ± 0,20; nada significativo.
+  - **`psicologia: 0.3`**, 24 capítulos: nota nova −0,019 ± 0,079; multi +0,055 ± 0,038 (t 1,44); diálogos +0,29 ± 0,13 (t ≈ 2,2).
+  - **`psicologia: 0.3`, conferido em 8 capítulos (sementes a1..a24, contra D8st3):** o ganho não se repetiu. Nota nova −0,028 ± 0,106; diálogos −0,16 ± 0,16; emocional −0,23 ± 0,29.
+  - **`conflitoNaGeracao`**, 24 capítulos: nota nova −0,042 ± 0,046 (t −0,90); diálogos −0,10 ± 0,07; mudou a nota de 27 das 48 obras, sem ganho.
+  - **Conclusão:** nenhuma variante melhorou de forma que se repetisse. Pela regra do A/B, as duas integrações ficam como experimento, e o padrão continua o de antes. A psicologia avalia e registra cada escolha e cada dilema na geração; decidir de fato depende do experimento.
+- **Texto:** idêntico (hashes por universo iguais; piloto 14b9e2da). **Desempenho:** memória por estrutura 2,523 MB; por capítulo 8,21 KB; tempo dentro do ruído, mesmo montando a psique a cada escolha.
+- **Teste:** `tests/agencia/deliberacao.test.js › psicologia multicamadas decidindo na geração`. Verifica:
+  - num simulador mínimo, com peso, quem preza o cuidado e tem empatia vai curar mesmo cansado, com o porquê; sem peso, nada muda e tudo é avaliado;
+  - os vieses tirados dos traços: o prudente e paciente mantém, o ousado arrisca;
+  - o conflito interno: o prudente hesita, e com motivação sacrifica;
+  - na obra, com o experimento, cada mudança vem explicada; sem ele, o padrão; com `conflitoNaGeracao`, cada dilema guarda a resolução da psique.
+- **Suíte:** 562 passaram, mais 2 falhas esperadas. **Site:** o teste completo rodou inteiro, com as três retomadas IDÊNTICAS e só o erro ERR_TUNNEL esperado do sandbox.
+
 ## Incremento 107 · 2026-12-22 · v5.7.0 · P18-D-01 (deliberador único para personagem, criatura, coletivo e narrador)
 
 - **Antes:** cada lugar decidia do seu jeito. `decidirArco` ordenava os arcos por uma conta própria. `deliberarCena` recebia uma opção só e não explicava nada. O diálogo escolhia entre responder, recusar e desviar por uma árvore de condições. Os critérios de avaliação (v4.96) só eram registrados ao lado das escolhas dos agentes. Não havia caminho de decisão para criatura, coletivo nem narrador.

@@ -2,6 +2,7 @@
 import { describe, it, expect } from 'vitest';
 import * as M from '../../engine/src/index.js';
 
+const PESO_PADRAO = 0;
 const tr = (x = {}) => ({ ...Object.fromEntries(M.TRACOS.map((k) => [k, 0.5])), ...x });
 
 describe('deliberação unificada', () => {
@@ -49,5 +50,39 @@ describe('deliberação unificada', () => {
     const ag = M.criarAgentes({ P: { G: { nome: 'G', papel: 'protagonista' }, X: { nome: 'X', papel: 'aliado' } }, semente: 's' });
     const tend = ag.tendenciaResposta('X', 'G'); expect(['responder', 'recusar', 'desviar']).toContain(tend); expect(ag.exportar().deliberacao.porOrigem.dialogo).toBe(1);
     const e = M.escreverObra({ capitulos: 12, semente: 'r1', universo: 'jujutsu', palavras: 1500, experimento: { deliberadorCriterios: 2 } }).agentes.deliberacao; expect(e.pesoCriterios).toBe(2); expect(e.porOrigem.arco).toBeGreaterThan(0);
+  });
+
+  it('psicologia multicamadas decidindo na geração', { timeout: 900000 }, () => {
+    const P = { G: { nome: 'G', papel: 'protagonista' }, C: { nome: 'Cura', papel: 'aliado' } };
+    const perfis = { C: { padroes: { cuidado: 9 }, desejos: {}, ser: {} } };
+    const run = (psicologia, tracos) => {
+      const ag = M.criarAgentes({ P, perfis, semente: 's', psicologia });
+      Object.assign(ag.A.C.tracos, tracos); ag.A.C.necessidades.fisica = 0.75;
+      ag.A.C.objetivos.push({ id: 'C:curar', descricao: 'curar quem chega ferido', categoria: 'cuidado', origem: 'meta', estado: 'ativo', falhas: 0, pred: { curados: '>=1' } });
+      for (let c = 1; c <= 4; c++) ag.simular(c, { relevantes: ['C'] });
+      return ag.exportar();
+    };
+    // traços e valores (psicologia.js) entram na escolha: quem preza o cuidado e tem empatia vai curar mesmo cansado
+    const tr = { empatia: 0.95, prudencia: 0.4, paciencia: 0.4, impulsividade: 0.5 };
+    const sem = run(0, tr); const com = run(0.3, tr);
+    expect(sem.psicologia.peso).toBe(0); expect(sem.psicologia.avaliacoes).toBeGreaterThan(0); expect(sem.psicologia.mudouEscolha).toBe(0);
+    expect(com.psicologia.peso).toBe(0.3); expect(com.psicologia.mudouEscolha).toBeGreaterThan(0);
+    const u = com.psicologia.ultimas[0]; expect(u).toMatchObject({ quem: 'Cura', escolha: 'curar quem chega ferido' }); expect(u.porque).toMatch(/valor cuidado/);
+    // vieses: a psique do agente tem vieses tirados dos traços (o prudente pesa mais a perda; o paciente fica com o que tem)
+    const ps = (t) => { const a = { tracos: { ...Object.fromEntries(M.TRACOS.map((k) => [k, 0.5])), ...t } }; return M.psiqueDoAgente(a, { vieses: { aversaoPerda: 0.3 + 0.5 * ((t.prudencia ?? 0.5) - 0.5), statusQuo: 0.3 + 0.4 * ((t.paciencia ?? 0.5) - 0.5) } }); };
+    const op = [{ id: 'arriscar', ganho: 0.8, perda: 0.5 }, { id: 'manter', manter: true }];
+    expect(M.decidirPsique(ps({ prudencia: 0.95, paciencia: 0.95 }), op).escolha).toBe('manter');
+    expect(M.decidirPsique(ps({ prudencia: 0.05, paciencia: 0.05, ambicao: 0.95 }), op).escolha).toBe('arriscar');
+    // conflito interno: o dilema do agente passa por conflitoInterno; uma fonte forte vence a hesitação do prudente
+    expect(M.conflitoInterno(ps({ prudencia: 0.9, paciencia: 0.9, impulsividade: 0.1 }), { opcoes: [{ id: 'a', ganho: 0.5 }, { id: 'b', ganho: 0.5 }] }).resolucao).toBe('hesitou');
+    expect(M.conflitoInterno(ps({ prudencia: 0.9, paciencia: 0.9, impulsividade: 0.1 }), { opcoes: [{ id: 'a', ganho: 0.5 }, { id: 'b', ganho: 0.5 }], motivacao: 'dever' }).resolucao).toBe('sacrificio');
+    // na obra: com o peso escolhido pelo A/B, a psicologia decide e cada mudança fica explicada; sem o experimento, o texto é o de antes
+    const o = M.escreverObra({ capitulos: 12, semente: 'r2', universo: 'jujutsu', palavras: 1500, experimento: { psicologia: 0.3 } }).agentes.psicologia;
+    expect(o.mudouEscolha).toBeGreaterThan(0); for (const x of o.ultimas) { expect(x.escolha).not.toBe(x.semPsique); expect(x.porque.length).toBeGreaterThan(3); }
+    expect(M.escreverObra({ capitulos: 3, semente: 'r2', universo: 'jujutsu', palavras: 1000 }).agentes.psicologia).toMatchObject({ peso: PESO_PADRAO, conflitoNaGeracao: false });
+    // o conflito interno decidindo os dilemas da obra (experimento conflitoNaGeracao): cada dilema guarda a resolução da psique
+    const ci = M.escreverObra({ capitulos: 24, semente: 'r3', universo: 'jujutsu', palavras: 1000, experimento: { conflitoNaGeracao: true } }).agentes;
+    expect(ci.psicologia.conflitoNaGeracao).toBe(true); expect(ci.psicologia.dilemas).toBeGreaterThan(0);
+    for (const d of ci.dilemas.filter((x) => x.psique)) { expect(['hesitou', 'sacrificio']).toContain(d.psique.resolucao); if (d.psique.resolucao === 'sacrificio') expect(d.hesitou).toBe(false); }
   });
 });
