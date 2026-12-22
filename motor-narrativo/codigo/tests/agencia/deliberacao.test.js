@@ -3,6 +3,7 @@ import { describe, it, expect } from 'vitest';
 import * as M from '../../engine/src/index.js';
 
 const PESO_PADRAO = 0;
+const PLANOS_PADRAO = false;
 const tr = (x = {}) => ({ ...Object.fromEntries(M.TRACOS.map((k) => [k, 0.5])), ...x });
 
 describe('deliberação unificada', () => {
@@ -119,5 +120,29 @@ describe('deliberação unificada', () => {
     const o = M.escreverObra({ capitulos: 24, semente: 'r1', universo: 'jujutsu', palavras: 1000 }).agentes.deveres;
     expect(o.porAgente).toMatchObject({ Gojo: ['liberdade'], Toji: ['contrato'] }); expect(o.empatesDeCriterios).toBeGreaterThan(0);
     for (const d of o.dilemasDeCriterios) { expect(Math.abs(d.notas[0] - d.notas[1])).toBeLessThan(0.01); expect(d.opcoes.length).toBe(2); expect(d.desempate).toBeTruthy(); if (d.escolha) expect(d.sacrificio.length).toBeGreaterThan(0); }
+  });
+
+  it('planejador de metas, HTN e replanejamento na geração', { timeout: 900000 }, () => {
+    const P = { G: { nome: 'G', papel: 'protagonista' }, L: { nome: 'Lia', papel: 'aliado' } };
+    const mk = (planosDeMetas) => { const ag = M.criarAgentes({ P, perfis: { L: { padroes: {}, desejos: {}, ser: {} } }, semente: 's', planosDeMetas }); ag.A.L.objetivos.length = 0; return ag; };
+    // falha de plano dispara replanejamento registrado (gatilho acao_fracassou, vocabulário de replanejamento.js);
+    // sem plano direto, o método alternativo (HTN) decompõe o objetivo por partes
+    const falha = (f) => { const ag = mk(f); const L = ag.A.L; L.objetivos.push({ id: 'L:barco', descricao: 'juntar dinheiro para o barco', categoria: 'trabalho', origem: 'meta', estado: 'ativo', falhas: 0, pred: { recursos: '>=6', barco_pronto: true } }); L.estimativas.trabalhar = { s: 0, f: 40 }; for (let c = 1; c <= 4; c++) ag.simular(c, { relevantes: ['L'] }); return ag.exportar().planos; };
+    const sem = falha(false); expect(sem.metasConcorrentes).toBe(false); expect(sem.porMetodo['sem plano']).toBeGreaterThan(0); expect(sem.porGatilho.acao_fracassou).toBeUndefined();
+    const com = falha(true); expect(com.porMetodo['por partes: recursos']).toBeGreaterThan(0); expect(com.porGatilho.acao_fracassou).toBeGreaterThan(0); expect(com.falhasQueReplanejaram).toBe(com.porGatilho.acao_fracassou);
+    const r = com.ultimos.find((x) => x.gatilho === 'acao_fracassou'); expect(r).toMatchObject({ quem: 'Lia', motivo: 'trabalhar falhou', objetivo: 'juntar dinheiro para o barco' }); expect(r.antes.length).toBeGreaterThan(0); expect(r.depois.length).toBeGreaterThan(0); expect(typeof r.mudou).toBe('boolean');
+    for (const g of Object.keys(com.porGatilho)) expect([...M.GATILHOS_REPLANEJAMENTO, 'objetivo_mudou', 'plano_concluido']).toContain(g);
+    // metas concorrentes (executor de metas de planejador.js): a meta urgente suspende o plano em curso; ao voltar, retoma o que faltava
+    const ag = mk(true); const L = ag.A.L; L.objetivos.push({ id: 'L:juntar', descricao: 'juntar dinheiro', categoria: 'trabalho', origem: 'meta', estado: 'ativo', falhas: 0, pred: { recursos: '>=6' } });
+    const vistos = [];
+    for (let c = 1; c <= 5; c++) { if (c === 2) { L.necessidades.fisica = 1; L.estado.descansado = false; Object.assign(L.tracos, { disciplina: 0, ambicao: 0, prudencia: 1 }); } ag.simular(c, { relevantes: ['L'] }); vistos.push([L.intencao?.descricao, JSON.stringify(L.suspensos || {})]); }
+    expect(vistos[1][0]).toBe('recuperar as forças'); expect(JSON.parse(vistos[1][1])['L:juntar']).toMatchObject({ plano: ['trabalhar', 'trabalhar'], por: 'recuperar as forças' });
+    const pl = ag.exportar().planos; expect(pl.suspensos).toBeGreaterThan(0); expect(pl.retomados).toBeGreaterThan(0); expect(pl.porMetodo.retomado).toBeGreaterThan(0);
+    expect(pl.ultimos.find((x) => x.metodo === 'retomado').motivo).toMatch(/suspenso desde o capítulo 2 por recuperar as forças/);
+    // na obra: sem o experimento, o texto é o de antes e cada replanejamento é registrado; a falha só insiste no mesmo passo
+    const o = M.escreverObra({ capitulos: 24, semente: 'r1', universo: 'jujutsu', palavras: 1000 }).agentes.planos;
+    expect(o.metasConcorrentes).toBe(PLANOS_PADRAO); expect(o.total).toBeGreaterThan(0); expect(o.falhasQueInsistiram).toBeGreaterThan(0); expect(o.falhasQueReplanejaram).toBe(0);
+    const e = M.escreverObra({ capitulos: 24, semente: 'r1', universo: 'jujutsu', palavras: 1000, experimento: { planosDeMetas: true } }).agentes.planos;
+    expect(e.falhasQueReplanejaram).toBeGreaterThan(0); expect(e.falhasQueInsistiram).toBe(0);
   });
 });

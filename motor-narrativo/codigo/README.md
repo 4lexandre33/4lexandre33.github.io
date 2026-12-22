@@ -690,6 +690,14 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.10 · Planos com metas concorrentes, métodos alternativos e replanejamento registrado (especificação mestra v6, incremento 110)
+
+- Todo replanejamento dos agentes fica registrado com o gatilho (ação fracassou, plano impossível, objetivo mudou, plano concluído), os planos de antes e de depois, e o motivo. Com o experimento `planosDeMetas`:
+  - a meta urgente suspende o plano em curso, que é retomado depois;
+  - o objetivo sem plano direto é decomposto por partes;
+  - a falha de um passo dispara replanejamento.
+- O A/B foi neutro em dois conjuntos de sementes. O texto não muda.
+
 ## v5.9 · Restrições duras antes de preferências (especificação mestra v6, incremento 109)
 
 - O valor que um personagem preza no máximo (9 ou 10), ou um dever declarado no perfil, vira dever absoluto. Um objetivo que o contraria com força total nunca é escolhido por pontos, só se não houver outro, e cada objetivo barrado fica registrado com o dever e o que ficou no lugar. O empate entre os critérios vira um dilema registrado, com o sacrificado e o desempate. O texto não muda.

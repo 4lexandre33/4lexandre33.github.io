@@ -2894,9 +2894,30 @@
    "P18-D"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/agencia/deliberacao.test.js › deliberador único para personagem, criatura, coletivo e narrador",
+    "data": "2026-12-22"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/agencia/deliberacao.test.js › psicologia multicamadas decidindo na geração",
+    "data": "2026-12-22"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/agencia/deliberacao.test.js › restrições duras antes de preferências",
+    "data": "2026-12-22"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/agencia/deliberacao.test.js › planejador de metas, HTN e replanejamento na geração",
+    "data": "2026-12-22"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-148",

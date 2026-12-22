@@ -4,6 +4,15 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-22 · v5.10.0 · Especificação mestra v6, incremento 110 (planos que se adaptam)
+
+Agora o motor anota cada vez que um personagem refaz um plano: por que refez (deu errado, ficou impossível, mudou de objetivo, terminou), como era o plano antes e como ficou. Há também um modo novo, que liguei só para teste:
+- quem é interrompido por algo urgente guarda o que estava fazendo e retoma depois de onde parou;
+- quem não acha um jeito de conseguir tudo de uma vez faz uma parte primeiro;
+- quem falha numa tentativa repensa o plano em vez de insistir.
+
+Testei esse modo em dois conjuntos de histórias e a qualidade ficou igual, então ele ficou como opção e o livro continua igual. Com isso termina o bloco sobre como os personagens decidem.
+
 ## 2026-12-22 · v5.9.0 · Especificação mestra v6, incremento 109 (o que um personagem não faz)
 
 Agora, quando um personagem preza muito uma coisa, ela vira uma regra que ele não quebra. Isso vale para quem preza a verdade, a lealdade ou o que prometeu. Quem preza a verdade acima de tudo não escolhe enganar, mesmo quando enganar seria muito mais vantajoso; só se não houver outro jeito, e isso fica dito. Também passou a ficar anotado quando duas opções valem exatamente o mesmo para o personagem: o que ele escolheu, o que deixou e o que desempatou. No livro de hoje nenhum personagem chegou a ser barrado, porque ninguém tinha um objetivo contra o próprio valor mais forte, então o livro continua igual.

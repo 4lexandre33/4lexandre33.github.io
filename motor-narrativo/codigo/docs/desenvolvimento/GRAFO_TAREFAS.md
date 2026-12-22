@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.9.0
+- **Versão do motor:** 5.10.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-22T16:14:33.642Z
+- **Grafo gerado em:** 2026-12-22T17:14:32.551Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 278 de 417
-- **Requisitos:** 206, satisfeitos 143 (69,4%)
-- **Por estado:** concluida 278 · pendente 138 · implementada 1
+- **Concluídas:** 280 de 417
+- **Requisitos:** 206, satisfeitos 144 (69,9%)
+- **Por estado:** concluida 280 · pendente 136 · implementada 1
 
 ## Como usar (Claude Code)
 
@@ -44,12 +44,17 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [ ] | [P15](#fase-p15) | ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO | 18 | 9 |
 | [ ] | [P16](#fase-p16) | TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA | 19 | 5 |
 | [ ] | [P17](#fase-p17) | AUDITORIA FINAL E CONCLUSÃO INTEGRAL | 8 | 0 |
-| [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 16 |
+| [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 18 |
 
 ## Próximas tarefas prontas
 
-- [ ] `P18-D-04` (P0) planejador de metas, HTN e replanejamento na geração
+- [ ] `P18-E-01` (P0) acordo como entidade do núcleo
+- [ ] `P18-F-01` (P0) crença sobre desejos e motivos alheios
+- [ ] `P18-G-01` (P0) objetivos do diretor dramático sobre a experiência do leitor
+- [ ] `P18-H-01` (P0) coletivos decidindo na geração
 - [ ] `P18-I-02` (P0) ficha de agente em JSON com esquema e arquétipos
+- [ ] `P18-K-01` (P0) conflito nasce de objetivos incompatíveis, com apostas ditas antes
+- [ ] `P18-K-05` (P0) arco interno para qualquer universo
 - [ ] `P08-D-01` (P1) primeira pessoa e terceira limitada restringem o que é dito
 - [ ] `P08-E-01` (P1) controle do que o leitor sabe decide revelações
 - [ ] `P11-C-01` (P1) seleção lexicográfica: restrições antes de preferências
@@ -12785,7 +12790,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P18
 
-**AGÊNCIA MOTIVACIONAL UNIFICADA** — 16 de 51 tarefas concluídas.
+**AGÊNCIA MOTIVACIONAL UNIFICADA** — 18 de 51 tarefas concluídas.
 
 ### [x] P18-A · Fontes motivacionais e critérios de avaliação
 
@@ -13162,9 +13167,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - [x] teste: `tests/agencia/objetivos-duraveis.test.js › transformações de objetivo com motivo` (2026-12-22)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-### [ ] P18-D · Deliberação unificada (psicologia e planejamento na geração)
+### [x] P18-D · Deliberação unificada (psicologia e planejamento na geração)
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P18-D`
 - **Tipo:** macrotarefa
 - **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
@@ -13175,24 +13180,28 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 15
 - **Seções da especificação mestra:** 147
 - **Descrição:** Deliberação unificada (psicologia e planejamento na geração) — requisitos: DELIBERAÇÃO UNIFICADA
-- **Dependências:** `P18-A` (concluída), `P18-C` (concluída), `P18-D-01` (concluída), `P18-D-02` (concluída), `P18-D-03` (concluída), `P18-D-04` (pendente)
+- **Dependências:** `P18-A` (concluída), `P18-C` (concluída), `P18-D-01` (concluída), `P18-D-02` (concluída), `P18-D-03` (concluída), `P18-D-04` (concluída)
 - **Subtarefas:** `P18-D-01`, `P18-D-02`, `P18-D-03`, `P18-D-04`
 - **Requisitos:** `REQ-SEC-147`
 - **Arquivos afetados:** `engine/src/agentes.js`, `engine/src/psicologia.js`, `engine/src/planejador.js`, `engine/src/htn-niveis.js`, `engine/src/replanejamento.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] todas as subtarefas concluídas com evidência
-  - [ ] requisitos da tarefa satisfeitos
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
 - **Testes obrigatórios:**
-  - [ ] `tests/agencia/deliberacao.test.js › deliberador único para personagem, criatura, coletivo e narrador`
-  - [ ] `tests/agencia/deliberacao.test.js › psicologia multicamadas decidindo na geração`
-  - [ ] `tests/agencia/deliberacao.test.js › restrições duras antes de preferências`
-  - [ ] `tests/agencia/deliberacao.test.js › planejador de metas, HTN e replanejamento na geração`
+  - [x] `tests/agencia/deliberacao.test.js › deliberador único para personagem, criatura, coletivo e narrador`
+  - [x] `tests/agencia/deliberacao.test.js › psicologia multicamadas decidindo na geração`
+  - [x] `tests/agencia/deliberacao.test.js › restrições duras antes de preferências`
+  - [x] `tests/agencia/deliberacao.test.js › planejador de metas, HTN e replanejamento na geração`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/agencia/deliberacao.test.js › deliberador único para personagem, criatura, coletivo e narrador` (2026-12-22)
+  - [x] teste: `tests/agencia/deliberacao.test.js › psicologia multicamadas decidindo na geração` (2026-12-22)
+  - [x] teste: `tests/agencia/deliberacao.test.js › restrições duras antes de preferências` (2026-12-22)
+  - [x] teste: `tests/agencia/deliberacao.test.js › planejador de metas, HTN e replanejamento na geração` (2026-12-22)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [x] P18-D-01 · deliberador único para personagem, criatura, coletivo e narrador
@@ -13286,9 +13295,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - [x] teste: `tests/agencia/deliberacao.test.js › restrições duras antes de preferências` (2026-12-22)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P18-D-04 · planejador de metas, HTN e replanejamento na geração
+#### [x] P18-D-04 · planejador de metas, HTN e replanejamento na geração
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P18-D-04`
 - **Tipo:** subtarefa
 - **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
@@ -13304,16 +13313,18 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/agentes.js`, `engine/src/psicologia.js`, `engine/src/planejador.js`, `engine/src/htn-niveis.js`, `engine/src/replanejamento.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] planos dos agentes pelo A* de metas e HTN existentes
-  - [ ] falha de plano dispara replanejamento registrado
+  - [x] planos dos agentes pelo A* de metas e HTN existentes
+  - [x] falha de plano dispara replanejamento registrado
 - **Testes obrigatórios:**
-  - [ ] `tests/agencia/deliberacao.test.js › planejador de metas, HTN e replanejamento na geração`
+  - [x] `tests/agencia/deliberacao.test.js › planejador de metas, HTN e replanejamento na geração`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/agencia/deliberacao.test.js › planejador de metas, HTN e replanejamento na geração` (2026-12-22)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v5.10 (2026-12-22): metas concorrentes, método por partes e replanejamento na falha atrás do experimento planosDeMetas (A/B neutro em 24 e em 8 capítulos); o registro de todo replanejamento é padrão.
 
 ### [ ] P18-E · Acordos, reciprocidade e negociação
 
@@ -13328,7 +13339,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 11
 - **Seções da especificação mestra:** 148
 - **Descrição:** Acordos, reciprocidade e negociação — requisitos: ACORDOS, RECIPROCIDADE E NEGOCIAÇÃO
-- **Dependências:** `P18-D` (pendente), `P05-F` (concluída), `P18-E-01` (pendente), `P18-E-02` (pendente), `P18-E-03` (pendente), `P18-E-04` (pendente)
+- **Dependências:** `P18-D` (concluída), `P05-F` (concluída), `P18-E-01` (pendente), `P18-E-02` (pendente), `P18-E-03` (pendente), `P18-E-04` (pendente)
 - **Subtarefas:** `P18-E-01`, `P18-E-02`, `P18-E-03`, `P18-E-04`
 - **Requisitos:** `REQ-SEC-148`
 - **Arquivos afetados:** `engine/src/nucleo.js`, `engine/src/agentes.js`
@@ -13360,7 +13371,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Acordos, reciprocidade e negociação: acordo como entidade do núcleo.
-- **Dependências:** `P18-D` (pendente), `P05-F` (concluída)
+- **Dependências:** `P18-D` (concluída), `P05-F` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-148`
 - **Arquivos afetados:** `engine/src/nucleo.js`, `engine/src/agentes.js`
@@ -13389,7 +13400,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Acordos, reciprocidade e negociação: avaliação do acordo por valor esperado e reavaliação.
-- **Dependências:** `P18-D` (pendente), `P05-F` (concluída), `P18-E-01` (pendente)
+- **Dependências:** `P18-D` (concluída), `P05-F` (concluída), `P18-E-01` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-148`
 - **Arquivos afetados:** `engine/src/nucleo.js`, `engine/src/agentes.js`
@@ -13418,7 +13429,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Acordos, reciprocidade e negociação: negociação com propostas e concessões.
-- **Dependências:** `P18-D` (pendente), `P05-F` (concluída), `P18-E-02` (pendente)
+- **Dependências:** `P18-D` (concluída), `P05-F` (concluída), `P18-E-02` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-148`
 - **Arquivos afetados:** `engine/src/nucleo.js`, `engine/src/agentes.js`
@@ -13447,7 +13458,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 2
 - **Descrição:** Acordos, reciprocidade e negociação: quebra e traição com consequência.
-- **Dependências:** `P18-D` (pendente), `P05-F` (concluída), `P18-E-03` (pendente)
+- **Dependências:** `P18-D` (concluída), `P05-F` (concluída), `P18-E-03` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-148`
 - **Arquivos afetados:** `engine/src/nucleo.js`, `engine/src/agentes.js`
@@ -13477,7 +13488,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 9
 - **Seções da especificação mestra:** 149
 - **Descrição:** Teoria da mente motivacional na geração — requisitos: TEORIA DA MENTE MOTIVACIONAL
-- **Dependências:** `P18-D` (pendente), `P05-E` (concluída), `P18-F-01` (pendente), `P18-F-02` (pendente), `P18-F-03` (pendente)
+- **Dependências:** `P18-D` (concluída), `P05-E` (concluída), `P18-F-01` (pendente), `P18-F-02` (pendente), `P18-F-03` (pendente)
 - **Subtarefas:** `P18-F-01`, `P18-F-02`, `P18-F-03`
 - **Requisitos:** `REQ-SEC-149`
 - **Arquivos afetados:** `engine/src/teoria-mente.js`, `engine/src/dialogo.js`
@@ -13508,7 +13519,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Teoria da mente motivacional na geração: crença sobre desejos e motivos alheios.
-- **Dependências:** `P18-D` (pendente), `P05-E` (concluída)
+- **Dependências:** `P18-D` (concluída), `P05-E` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-149`
 - **Arquivos afetados:** `engine/src/teoria-mente.js`, `engine/src/dialogo.js`
@@ -13537,7 +13548,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Teoria da mente motivacional na geração: teoria da mente decidindo falas e mentiras na geração.
-- **Dependências:** `P18-D` (pendente), `P05-E` (concluída), `P18-F-01` (pendente)
+- **Dependências:** `P18-D` (concluída), `P05-E` (concluída), `P18-F-01` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-149`
 - **Arquivos afetados:** `engine/src/teoria-mente.js`, `engine/src/dialogo.js`
@@ -13566,7 +13577,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Teoria da mente motivacional na geração: persuasão e coerção mudam motivos alheios.
-- **Dependências:** `P18-D` (pendente), `P05-E` (concluída), `P18-F-02` (pendente)
+- **Dependências:** `P18-D` (concluída), `P05-E` (concluída), `P18-F-02` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-149`
 - **Arquivos afetados:** `engine/src/teoria-mente.js`, `engine/src/dialogo.js`
@@ -13596,7 +13607,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 10
 - **Seções da especificação mestra:** 150
 - **Descrição:** Narrador como diretor dramático — requisitos: O NARRADOR COMO DIRETOR DRAMÁTICO
-- **Dependências:** `P18-D` (pendente), `P08-B` (concluída), `P18-G-01` (pendente), `P18-G-02` (pendente), `P18-G-03` (pendente)
+- **Dependências:** `P18-D` (concluída), `P08-B` (concluída), `P18-G-01` (pendente), `P18-G-02` (pendente), `P18-G-03` (pendente)
 - **Subtarefas:** `P18-G-01`, `P18-G-02`, `P18-G-03`
 - **Requisitos:** `REQ-SEC-150`
 - **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/escritor.js`
@@ -13627,7 +13638,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Narrador como diretor dramático: objetivos do diretor dramático sobre a experiência do leitor.
-- **Dependências:** `P18-D` (pendente), `P08-B` (concluída)
+- **Dependências:** `P18-D` (concluída), `P08-B` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-150`
 - **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/escritor.js`
@@ -13656,7 +13667,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Narrador como diretor dramático: as 8 funções do narrador escolhidas por deliberação.
-- **Dependências:** `P18-D` (pendente), `P08-B` (concluída), `P18-G-01` (pendente)
+- **Dependências:** `P18-D` (concluída), `P08-B` (concluída), `P18-G-01` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-150`
 - **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/escritor.js`
@@ -13685,7 +13696,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Narrador como diretor dramático: nenhuma ação forçada sem motivo.
-- **Dependências:** `P18-D` (pendente), `P08-B` (concluída), `P18-G-02` (pendente)
+- **Dependências:** `P18-D` (concluída), `P08-B` (concluída), `P18-G-02` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-150`
 - **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/escritor.js`
@@ -13715,7 +13726,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 7
 - **Seções da especificação mestra:** 151
 - **Descrição:** Agentes coletivos motivados na geração — requisitos: AGENTES COLETIVOS MOTIVADOS
-- **Dependências:** `P18-D` (pendente), `P05-G` (concluída), `P18-H-01` (pendente), `P18-H-02` (pendente)
+- **Dependências:** `P18-D` (concluída), `P05-G` (concluída), `P18-H-01` (pendente), `P18-H-02` (pendente)
 - **Subtarefas:** `P18-H-01`, `P18-H-02`
 - **Requisitos:** `REQ-SEC-151`
 - **Arquivos afetados:** `engine/src/coletivos.js`, `engine/src/agentes.js`
@@ -13745,7 +13756,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Agentes coletivos motivados na geração: coletivos decidindo na geração.
-- **Dependências:** `P18-D` (pendente), `P05-G` (concluída)
+- **Dependências:** `P18-D` (concluída), `P05-G` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-151`
 - **Arquivos afetados:** `engine/src/coletivos.js`, `engine/src/agentes.js`
@@ -13774,7 +13785,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Agentes coletivos motivados na geração: motivos coletivos e conflito membro × grupo.
-- **Dependências:** `P18-D` (pendente), `P05-G` (concluída), `P18-H-01` (pendente)
+- **Dependências:** `P18-D` (concluída), `P05-G` (concluída), `P18-H-01` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-151`
 - **Arquivos afetados:** `engine/src/coletivos.js`, `engine/src/agentes.js`
@@ -14072,7 +14083,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 26
 - **Seções da especificação mestra:** 154
 - **Descrição:** Dramaturgia: do motivo ao drama — requisitos: DRAMATURGIA: DO MOTIVO AO DRAMA
-- **Dependências:** `P18-D` (pendente), `P12-A` (concluída), `P07-A` (concluída), `P18-K-01` (pendente), `P18-K-02` (pendente), `P18-K-03` (pendente), `P18-K-04` (pendente), `P18-K-05` (pendente), `P18-K-06` (pendente), `P18-K-07` (pendente), `P18-K-08` (pendente)
+- **Dependências:** `P18-D` (concluída), `P12-A` (concluída), `P07-A` (concluída), `P18-K-01` (pendente), `P18-K-02` (pendente), `P18-K-03` (pendente), `P18-K-04` (pendente), `P18-K-05` (pendente), `P18-K-06` (pendente), `P18-K-07` (pendente), `P18-K-08` (pendente)
 - **Subtarefas:** `P18-K-01`, `P18-K-02`, `P18-K-03`, `P18-K-04`, `P18-K-05`, `P18-K-06`, `P18-K-07`, `P18-K-08`
 - **Requisitos:** `REQ-SEC-154`
 - **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/enredo.js`, `engine/src/metas.js`, `engine/src/objetivos.js`
@@ -14108,7 +14119,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Dramaturgia: do motivo ao drama: conflito nasce de objetivos incompatíveis, com apostas ditas antes.
-- **Dependências:** `P18-D` (pendente), `P12-A` (concluída), `P07-A` (concluída)
+- **Dependências:** `P18-D` (concluída), `P12-A` (concluída), `P07-A` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-154`
 - **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/enredo.js`, `engine/src/metas.js`, `engine/src/objetivos.js`
@@ -14137,7 +14148,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Dramaturgia: do motivo ao drama: escalada por tentativa e desfecho.
-- **Dependências:** `P18-D` (pendente), `P12-A` (concluída), `P07-A` (concluída), `P18-K-01` (pendente)
+- **Dependências:** `P18-D` (concluída), `P12-A` (concluída), `P07-A` (concluída), `P18-K-01` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-154`
 - **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/enredo.js`, `engine/src/metas.js`, `engine/src/objetivos.js`
@@ -14166,7 +14177,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Dramaturgia: do motivo ao drama: viradas por condição e clímax pela escolha do protagonista.
-- **Dependências:** `P18-D` (pendente), `P12-A` (concluída), `P07-A` (concluída), `P18-K-02` (pendente)
+- **Dependências:** `P18-D` (concluída), `P12-A` (concluída), `P07-A` (concluída), `P18-K-02` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-154`
 - **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/enredo.js`, `engine/src/metas.js`, `engine/src/objetivos.js`
@@ -14195,7 +14206,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Dramaturgia: do motivo ao drama: cena e sequela.
-- **Dependências:** `P18-D` (pendente), `P12-A` (concluída), `P07-A` (concluída), `P18-K-01` (pendente)
+- **Dependências:** `P18-D` (concluída), `P12-A` (concluída), `P07-A` (concluída), `P18-K-01` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-154`
 - **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/enredo.js`, `engine/src/metas.js`, `engine/src/objetivos.js`
@@ -14224,7 +14235,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Dramaturgia: do motivo ao drama: arco interno para qualquer universo.
-- **Dependências:** `P18-D` (pendente), `P12-A` (concluída), `P07-A` (concluída), `P18-B` (concluída)
+- **Dependências:** `P18-D` (concluída), `P12-A` (concluída), `P07-A` (concluída), `P18-B` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-154`
 - **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/enredo.js`, `engine/src/metas.js`, `engine/src/objetivos.js`
@@ -14253,7 +14264,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Dramaturgia: do motivo ao drama: oposição com agência.
-- **Dependências:** `P18-D` (pendente), `P12-A` (concluída), `P07-A` (concluída), `P18-K-01` (pendente)
+- **Dependências:** `P18-D` (concluída), `P12-A` (concluída), `P07-A` (concluída), `P18-K-01` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-154`
 - **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/enredo.js`, `engine/src/metas.js`, `engine/src/objetivos.js`
@@ -14282,7 +14293,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Dramaturgia: do motivo ao drama: investimento do leitor e surpresa justa.
-- **Dependências:** `P18-D` (pendente), `P12-A` (concluída), `P07-A` (concluída), `P18-K-03` (pendente)
+- **Dependências:** `P18-D` (concluída), `P12-A` (concluída), `P07-A` (concluída), `P18-K-03` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-154`
 - **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/enredo.js`, `engine/src/metas.js`, `engine/src/objetivos.js`
@@ -14311,7 +14322,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Dramaturgia: do motivo ao drama: subtramas entrelaçadas que convergem.
-- **Dependências:** `P18-D` (pendente), `P12-A` (concluída), `P07-A` (concluída), `P18-K-03` (pendente)
+- **Dependências:** `P18-D` (concluída), `P12-A` (concluída), `P07-A` (concluída), `P18-K-03` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-154`
 - **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/enredo.js`, `engine/src/metas.js`, `engine/src/objetivos.js`
@@ -14619,8 +14630,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `P18-B` ✓
 - [x] **REQ-SEC-146** (seção 146) OBJETIVOS COM DURABILIDADE, MUTABILIDADE E REAVALIAÇÃO CONTÍNUA — obrigatório
   - tarefas: `P18-C` ✓
-- [ ] **REQ-SEC-147** (seção 147) DELIBERAÇÃO UNIFICADA — obrigatório
-  - tarefas: `P18-D` (pendente)
+- [x] **REQ-SEC-147** (seção 147) DELIBERAÇÃO UNIFICADA — obrigatório
+  - tarefas: `P18-D` ✓
 - [ ] **REQ-SEC-148** (seção 148) ACORDOS, RECIPROCIDADE E NEGOCIAÇÃO — obrigatório
   - tarefas: `P18-E` (pendente)
 - [ ] **REQ-SEC-149** (seção 149) TEORIA DA MENTE MOTIVACIONAL — obrigatório
@@ -16392,6 +16403,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - v4.35: tests/longa-duracao/memoria-longinqua.test.js — 100.010 capítulos no núcleo + memória + frio (janela de 6, páginas a cada 10; enredo mínimo, sem prosa: a prosa a essa escala não cabe na suíte). Promessa (1), aquisição (100), segredo (500), perda de habilidade por esquecimento (1.000), guardar (2.000) e reencontro (10.000) do artefato, promessa cumprida (50.000, achada pelo canal obrigatório e pela lembrança pendente que volta do frio), decisão (99.999) e consequências (100.001, valendo no 100.010). Verificados: identidades, inventário, conhecimentos, promessas, relações, habilidades, dependências e causas (pelo índice do frio), recuperação e continuidade. Verificado que a decisão depende dos fatos antigos: sem o segredo do 500 vira calar; sem a perda do 1.000 vira confrontar. 12,5 s; 6 eventos em memória no fim. Para caber, o índice do frio ganhou compactação em níveis e segmentos em páginas ordenadas (100 mil capítulos: 200 s → 14 s; antes cada chave nova podia abrir segmentos inteiros por falso positivo). Frio em memória (baseMemoria) no teste; o mesmo índice serve ao arquivo.
 - [x] `P18-D-02` psicologia multicamadas decidindo na geração
   - v5.8 (2026-12-22): integrada atrás de experimentos (psicologia, conflitoNaGeracao). O A/B não mostrou ganho que se repetisse (peso 0,3: diálogos +0,29 em 24 capítulos, −0,16 em 8; conflito: neutro), então o padrão não mudou. A parte "A/B melhorar" do critério fica em aberto: reabrir quando houver medida de coerência de personagem (P18-J).
+- [x] `P18-D-04` planejador de metas, HTN e replanejamento na geração
+  - v5.10 (2026-12-22): metas concorrentes, método por partes e replanejamento na falha atrás do experimento planosDeMetas (A/B neutro em 24 e em 8 capítulos); o registro de todo replanejamento é padrão.
 - [x] `P01-BUG-031-01` entidades do núcleo de coisas fora de cena vão para o frio
   - v4.12: objetivos encerrados saem do núcleo (entidade, relação aberta e projeção); NUC.entidades 1,28 → 0,35 KB/cap. Falta porInstancia (0,95 KB/cap) — no checkpoint ela carrega as instâncias novas do mundo, então o que cresce de fato são as coisas do mundo. v4.18: com frio, o nome das entidades arquivadas (objetivos encerrados) vai para o frio; entidades + porInstancia crescem 0,29 KB/cap entre 150 e 300.
 - [x] `P01-BUG-031-03` contagem de uso de moldes com janela e decaimento calibrado
@@ -16872,9 +16885,14 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `P18-C` — teste: `tests/agencia/objetivos-duraveis.test.js › transformações de objetivo com motivo`
 - [x] `P18-C-02` — teste: `tests/agencia/objetivos-duraveis.test.js › reavaliação contínua com compromisso e custo de abandono`
 - [x] `P18-C-03` — teste: `tests/agencia/objetivos-duraveis.test.js › transformações de objetivo com motivo`
+- [x] `P18-D` — teste: `tests/agencia/deliberacao.test.js › deliberador único para personagem, criatura, coletivo e narrador`
+- [x] `P18-D` — teste: `tests/agencia/deliberacao.test.js › psicologia multicamadas decidindo na geração`
+- [x] `P18-D` — teste: `tests/agencia/deliberacao.test.js › restrições duras antes de preferências`
+- [x] `P18-D` — teste: `tests/agencia/deliberacao.test.js › planejador de metas, HTN e replanejamento na geração`
 - [x] `P18-D-01` — teste: `tests/agencia/deliberacao.test.js › deliberador único para personagem, criatura, coletivo e narrador`
 - [x] `P18-D-02` — teste: `tests/agencia/deliberacao.test.js › psicologia multicamadas decidindo na geração`
 - [x] `P18-D-03` — teste: `tests/agencia/deliberacao.test.js › restrições duras antes de preferências`
+- [x] `P18-D-04` — teste: `tests/agencia/deliberacao.test.js › planejador de metas, HTN e replanejamento na geração`
 - [x] `P18-I-01` — teste: `tests/agencia/perfil.test.js › registro de atributos em famílias, declarado em dados`
 
 ## Reavaliações do grafo (texto integral de PROGRESSO.md)
@@ -16922,4 +16940,5 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 146. **Um só caminho de decisão; o que muda por tipo de agente são os dados** (P18-D-01): personagem, criatura, coletivo e narrador decidem pelo mesmo `deliberar` (fontes → opções → critérios → escolha com explicação e sacrifício). A criatura tem menos critérios, o narrador tem critérios sobre o leitor, e o coletivo junta as deliberações dos membros pela regra do grupo. As decisões que já existiam entram com a sua conta antiga como "pressão de fora" (base) e peso 0 para os critérios: passam pelo caminho único e ganham explicação sem mudar o texto. O peso dos critérios só vira padrão quando um A/B mostrar ganho.
 147. **A psique é montada na hora, não guardada** (P18-D-02): a psique de um agente para decidir sai dos traços, dos valores do perfil e de vieses tirados dos traços, a cada escolha. Assim não há estado novo para o checkpoint nem para a compactação, e o que muda o agente (traços, perfil) já está guardado. A integração na decisão fica atrás de experimentos (`psicologia`, `conflitoNaGeracao`), porque o A/B não mostrou ganho que se repetisse em dois conjuntos de sementes; o registro na obra mostra o que a psique teria mudado.
 148. **Dever absoluto é valor no máximo, e a restrição é por ordem, não por peso** (P18-D-03): um dever não precisa de lista própria de proibições. Ele é um valor que o personagem preza no máximo (padrão ≥ 9), ou um dever declarado no perfil, e uma opção o fere quando contraria esse valor com força total. A restrição não é uma penalidade de pontos, que uma opção muito boa poderia pagar: é uma ordem. Quem fere vai para o fim, e só fica se todas ferem. O empate de critérios é guardado à parte dos dilemas narrados para não mexer na hesitação, que lê aquela lista.
+149. **Os agentes usam a semântica dos planejadores, não o estado do núcleo** (P18-D-04): `planejarAEstrela` e `criarExecutorDePlano` trabalham sobre o estado do núcleo e os operadores de `acoes.js`. Os agentes simulados vivem num estado abstrato (recursos, informação, aliados), com as ações de agente. Em vez de levar cada agente para o núcleo, o que custaria memória e tempo por capítulo, a simulação dos agentes usa as mesmas regras desses módulos: metas concorrentes com suspensão e retomada, métodos alternativos por decomposição, e gatilhos de replanejamento com o mesmo vocabulário. O que muda o plano fica atrás do experimento `planosDeMetas`, porque o A/B foi neutro.
 

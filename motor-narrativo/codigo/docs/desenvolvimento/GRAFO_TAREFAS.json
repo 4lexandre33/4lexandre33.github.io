@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-22T16:14:33.642Z",
+ "gerado": "2026-12-22T17:14:32.551Z",
  "estados": [
   "pendente",
   "pronta",
@@ -5873,8 +5873,29 @@
    "estimativaComplexidade": 8
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/deliberacao.test.js › deliberador único para personagem, criatura, coletivo e narrador",
+     "data": "2026-12-22"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/deliberacao.test.js › psicologia multicamadas decidindo na geração",
+     "data": "2026-12-22"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/deliberacao.test.js › restrições duras antes de preferências",
+     "data": "2026-12-22"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/deliberacao.test.js › planejador de metas, HTN e replanejamento na geração",
+     "data": "2026-12-22"
+    }
+   ],
    "id": "P18-D",
    "fase": "P18",
    "titulo": "Deliberação unificada (psicologia e planejamento na geração)",
@@ -18670,8 +18691,14 @@
    "estimativaComplexidade": 2
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/deliberacao.test.js › planejador de metas, HTN e replanejamento na geração",
+     "data": "2026-12-22"
+    }
+   ],
    "id": "P18-D-04",
    "fase": "P18",
    "titulo": "planejador de metas, HTN e replanejamento na geração",
@@ -18709,7 +18736,10 @@
    ],
    "migracao": null,
    "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
-   "estimativaComplexidade": 4
+   "estimativaComplexidade": 4,
+   "notas": [
+    "v5.10 (2026-12-22): metas concorrentes, método por partes e replanejamento na falha atrás do experimento planosDeMetas (A/B neutro em 24 e em 8 capítulos); o registro de todo replanejamento é padrão."
+   ]
   },
   {
    "estado": "pendente",

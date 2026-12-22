@@ -2,6 +2,34 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 110 · 2026-12-22 · v5.10.0 · P18-D-04 (planejador de metas, HTN e replanejamento na geração)
+
+- **Antes:** os agentes planejavam com o GOAP (um A* sobre as ações de agente).
+  - Quando trocavam de objetivo, o plano em curso era perdido.
+  - Quando um passo falhava, o mesmo passo era tentado de novo no capítulo seguinte, sem replanejar.
+  - Quando o objetivo não tinha plano direto, ele ficava sem intenção.
+  - O executor de metas de `planejador.js`, os métodos alternativos de `htn-niveis.js` e os gatilhos de `replanejamento.js` só existiam nos testes de cada módulo.
+- **O que foi feito em `agentes.js`:**
+  - **Registro de todo replanejamento:** cada um fica registrado com o gatilho, no vocabulário de `replanejamento.js` (`acao_fracassou`, `plano_impossivel`), mais `objetivo_mudou` e `plano_concluido` para as trocas comuns. O registro guarda o plano de antes e o de depois, se mudou, o método e o motivo.
+  - **Metas concorrentes (como no executor de metas):** quando uma meta mais urgente toma a intenção, o plano em curso fica suspenso com o que faltava, quem o suspendeu e desde quando (até 4 por agente). Ao voltar ao objetivo, o plano é retomado se o próximo passo ainda vale, ou replanejado se o mundo mudou.
+  - **Métodos alternativos (como no HTN):** sem plano direto, o objetivo é decomposto por partes, planejando a primeira condição que falta que tem caminho. A recusa do método direto e o método escolhido ficam no registro.
+  - **Falha de passo:** com o experimento, dispara replanejamento no passo seguinte, e o custo aprendido com a falha pode mudar o plano. Sem o experimento, o agente insiste no mesmo passo, e isso também fica contado.
+  - **Experimento `planosDeMetas`:** liga a retomada sem replanejar, o método por partes e o replanejamento na falha. Sem ele, os planos são os de antes, e o registro diz quando o plano novo era igual ao suspenso (retomado) ou diferente (replanejado ao retomar).
+  - **Exportação:** `agentes.planos` traz o total, a contagem por gatilho e por método, os suspensos e retomados, as falhas que replanejaram, que mudaram o plano e que insistiram, os sem plano e os últimos registros.
+- **A/B do experimento `planosDeMetas` (mesmo avaliador, mesmas sementes):**
+  - **24 capítulos (contra I24st3):** nota nova −0,004 ± 0,014; emocional +0,06 ± 0,03; diversidade +0,09 ± 0,07.
+  - **8 capítulos (a1..a24, contra D8st3):** nota nova +0,008 ± 0,010; emocional 0,00; diversidade −0,07 ± 0,07.
+  - **Conclusão:** o ganho em emoção não se repetiu. É neutro nos dois conjuntos e não melhora, então pela regra fica como experimento. Numa obra de 24 capítulos, das 15 falhas que replanejaram só 1 mudou o plano: as ações de agente têm poucas alternativas, e o efeito no texto é pequeno.
+- **Texto:** idêntico (hashes por universo iguais; piloto 14b9e2da). **Desempenho:** memória 2,523 MB por estrutura; 8,21 KB por capítulo; tempo dentro do ruído.
+- **Teste:** `tests/agencia/deliberacao.test.js › planejador de metas, HTN e replanejamento na geração`. Verifica:
+  - num simulador mínimo, a falha disparando replanejamento com o gatilho `acao_fracassou`, os planos de antes e de depois e o motivo; sem o experimento, a falha não replaneja;
+  - o objetivo sem plano direto resolvido por partes ("por partes: recursos");
+  - os gatilhos dentro do vocabulário de `replanejamento.js`;
+  - a meta urgente suspendendo o plano em curso com o que faltava, e a volta retomando-o, com o motivo;
+  - na obra, os replanejamentos registrados; sem o experimento as falhas insistem, e com ele replanejam.
+- **Fecha a macro P18-D** (REQ-SEC-147).
+- **Suíte:** 564 passaram, mais 2 falhas esperadas. **Site:** o teste completo rodou inteiro, com as três retomadas IDÊNTICAS e só o erro ERR_TUNNEL esperado do sandbox.
+
 ## Incremento 109 · 2026-12-22 · v5.9.0 · P18-D-03 (restrições duras antes de preferências)
 
 - **Antes:** o deliberador (v5.7) já punha por último a opção que fere um dever, mas só lia deveres passados à mão (`agente.deveres`), e cada opção precisava vir marcada com `viola`. Os agentes da obra não tinham deveres, e a escolha de objetivo podia preferir, por pontos, um objetivo que contraria o valor mais forte do personagem. O empate de critérios não ficava registrado.
