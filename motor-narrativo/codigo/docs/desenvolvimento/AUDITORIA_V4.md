@@ -7,7 +7,7 @@ Gerada por `tools/desenvolvimento/inventario.mjs` e `gerar-relatorios.mjs`.
 | Indicador | Auditoria anterior | Agora |
 |---|---:|---:|
 | Módulos JavaScript | — | 122 |
-| Linhas dos módulos | 16.650 | 25.873 |
+| Linhas dos módulos | 16.650 | 25.929 |
 | Tamanho de obra.js | 175 KB | 293.3 KB |
 | Módulos no caminho da geração (alcançáveis de obra.js) | — | 74 |
 
@@ -33,11 +33,11 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | camadas-dados.js | 436 | 38.6 | 30 | 4 | sim | Norma C · tabelas das 5 camadas da narrativa. |
 | enredo.js | 379 | 38.1 | 2 | 4 | sim | Motor narrativo — v1.8 · Enredo por objetivos (esqueleto do piloto; termos canônicos em piloto.js). |
 | afeto.js | 338 | 25.2 | 7 | 3 | sim | Afeto — emoção, humor e temperamento de cada personagem (Parte 23, faixa 159). |
+| acordos.js | 325 | 28.9 | 20 | 3 | sim | Acordos como entidade do núcleo (seção 148, P18-E-01). |
 | sugestoes.js | 321 | 19 | 3 | 1 | não | Sugestões durante a escrita, por regra (sem IA, instantâneas). |
 | estrutura.js | 294 | 18.5 | 2 | 2 | não | Motor narrativo — v1.4 · Estrutura em níveis: arco ⊃ ato ⊃ sequência ⊃ cena ⊃ beat. |
 | continuidade.js | 281 | 19.3 | 5 | 2 | não | Motor narrativo — v1.5 · Continuidade: o mundo da história como entidades com componentes (modelo ECS). |
 | acoes.js | 270 | 35.3 | 16 | 5 | sim | Motor narrativo — v4.8 · Linguagem universal de ações (P03-B, seção 33 da especificação mestra). |
-| acordos.js | 269 | 24.3 | 17 | 3 | sim | Acordos como entidade do núcleo (seção 148, P18-E-01). |
 | dialogo.js | 263 | 26.8 | 9 | 4 | sim | Fase 6 · diálogos com estado, voz individual e subtexto (seções 41, 42 e 43). |
 | catalogos/index.js | 260 | 33.2 | 10 | 4 | sim | Catálogos do abstrato ao concreto (Parte 24, faixas 167–173). Todos os esquemas foram escritos para o motor. |
 | seres.js | 253 | 23.2 | 23 | 7 | sim | Motor narrativo — v2.2 · Seres e coisas: atributos, comportamentos, herança e polimorfismo (Parte 26). |
@@ -258,7 +258,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | P18-B | Cadeias de porquês (grafo motivacional em camadas) | superficial | concluida |
 | P18-C | Objetivos com durabilidade, mutabilidade e reavaliação | parcial | concluida |
 | P18-D | Deliberação unificada (psicologia e planejamento na geração) | desconectado | concluida |
-| P18-E | Acordos, reciprocidade e negociação | inexistente | pendente |
+| P18-E | Acordos, reciprocidade e negociação | inexistente | concluida |
 | P18-F | Teoria da mente motivacional na geração | desconectado | pendente |
 | P18-G | Narrador como diretor dramático | inexistente | pendente |
 | P18-H | Agentes coletivos motivados na geração | desconectado | pendente |

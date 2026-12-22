@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-22T20:22:31.181Z",
+ "gerado": "2026-12-22T21:24:19.225Z",
  "totais": {
   "modulos": 122,
-  "linhas": 25873,
-  "kb": 2314,
+  "linhas": 25929,
+  "kb": 2319,
   "obraKB": 293.3,
   "naGeracao": 74,
   "foraDaGeracao": [
@@ -78,9 +78,9 @@
    "exposto": true
   },
   "acordos.js": {
-   "linhas": 269,
-   "kb": 24.3,
-   "exportacoes": 17,
+   "linhas": 325,
+   "kb": 28.9,
+   "exportacoes": 20,
    "imports": [],
    "importadoPor": [
     "agentes.js",

@@ -4,6 +4,15 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-22 · v5.14.0 · Especificação mestra v6, incremento 114 (quem quebra a palavra paga por isso)
+
+Agora quebrar um acordo tem consequência:
+- quem foi enganado deixa de confiar em quem quebrou;
+- se já tinha pago, fica com o outro devendo;
+- quem viu a quebra passa a pensar pior de quem quebrou.
+
+Quando a vítima já tinha cumprido a parte dela, ou quando havia garantia ou testemunha, é traição e pesa mais. Quem não viu só muda de opinião quando alguém conta, e aí muda na hora. Cada consequência fica anotada com a quebra como causa. Com isso fecha o bloco de acordos: os personagens propõem, pesam, negociam, cumprem e quebram. O livro continua igual por enquanto, até a geração da história passar a usar isso.
+
 ## 2026-12-22 · v5.13.0 · Especificação mestra v6, incremento 113 (pechinchar)
 
 Agora dois personagens podem negociar um acordo. Cada um começa pelo que acha que o outro aceita. Quem cobra pede alto se acha que o outro pode pagar, e quem paga oferece baixo se acha que o outro aceita pouco. Depois vão cedendo, cada vez menos, até se encontrarem. Quem tem pressa cede mais e sai perdendo. Se o mínimo que um aceita é maior que o máximo que o outro paga, não tem acordo, e isso fica registrado com o motivo. Todas as ofertas ficam anotadas em ordem. O livro continua igual por enquanto.

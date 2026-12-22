@@ -761,6 +761,7 @@ var MotorNarrativo = (() => {
     criarCalendario: () => criarCalendario,
     criarCascata: () => criarCascata,
     criarCheckpointer: () => criarCheckpointer,
+    criarConsequenciasDeQuebra: () => criarConsequenciasDeQuebra,
     criarContrato: () => criarContrato,
     criarDialogo: () => criarDialogo,
     criarDimensoes: () => criarDimensoes,
@@ -857,6 +858,7 @@ var MotorNarrativo = (() => {
     fabricar: () => fabricar,
     fabulaDe: () => fabulaDe,
     faltaDaMeta: () => faltaDaMeta,
+    fatoDaQuebra: () => fatoDaQuebra,
     fatosDoNucleo: () => fatosDoNucleo,
     feminino: () => feminino,
     flexionarComo: () => flexionarComo,
@@ -966,6 +968,7 @@ var MotorNarrativo = (() => {
     psiqueDoAgente: () => psiqueDoAgente,
     quadrosDeIntencao: () => quadrosDeIntencao,
     quandoFoi: () => quandoFoi,
+    quebrarAcordo: () => quebrarAcordo,
     rastrear: () => rastrear2,
     realizarAcao: () => realizar2,
     realizarCena: () => realizarCena,
@@ -3826,7 +3829,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.13.0";
+  var VERSAO = "5.14.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -12320,7 +12323,8 @@ N11.extincao 0.5: sumir desaparecer
     aderir_acordo: { pre: [{ tipo: "vivo", sujeito: "$paciente" }], efe: [{ tipo: "acordo", objeto: "aderir" }] },
     dar_garantia: { pre: [{ tipo: "parte_acordo", sujeito: "$agente", objeto: "$acordo" }], efe: [{ tipo: "acordo", objeto: "garantir" }] },
     cumprir_prestacao: { pre: [{ tipo: "parte_acordo", sujeito: "$agente", objeto: "$acordo" }, { tipo: "acordo_estado", objeto: "$acordo", valor: "vigente" }], efe: [{ tipo: "acordo", objeto: "cumprir" }] },
-    quebrar_acordo: { pre: [{ tipo: "parte_acordo", sujeito: "$agente", objeto: "$acordo" }, { tipo: "acordo_estado", objeto: "$acordo", valor: "vigente" }], efe: [{ tipo: "acordo", objeto: "quebrar" }] },
+    quebrar_acordo: { pre: [{ tipo: "parte_acordo", sujeito: "$agente", objeto: "$acordo" }, { tipo: "acordo_estado", objeto: "$acordo", valor: "vigente" }], efe: [{ tipo: "acordo", objeto: "quebrar" }, { tipo: "sabe", sujeito: "$agente", objeto: "$fato" }] },
+    // P18-E-04: a quebra é um fato (quem viu passa a saber)
     renegociar_acordo: { pre: [{ tipo: "parte_acordo", sujeito: "$agente", objeto: "$acordo" }], efe: [{ tipo: "acordo", objeto: "renegociar" }] },
     vencer_acordo: { pre: [{ tipo: "acordo_estado", objeto: "$acordo", valor: "vigente" }], efe: [{ tipo: "acordo", objeto: "vencer" }] },
     recusar_acordo: { pre: [{ tipo: "parte_acordo", sujeito: "$agente", objeto: "$acordo" }, { tipo: "acordo_estado", objeto: "$acordo", valor: "proposto" }], efe: [{ tipo: "acordo", objeto: "recusar" }] }
@@ -12657,6 +12661,64 @@ N11.extincao 0.5: sumir desaparecer
       ofertas.push({ rodada: ofertas.length + 1, quem: vez, oferta: vez === a ? oA : oB, tipo: "recusa", crenca: null });
     }
     return { acordo: nome, ofertas, resultado, preco: preco != null ? r3(preco) : null, zona, motivo: resultado === "acordo" ? `fecharam em ${r3(preco)}` : zona ? "as rodadas acabaram antes de se encontrarem" : `as zonas não se cruzam (${a} quer ao menos ${r3(lA)}; ${b} paga no máximo ${r3(lB)})` };
+  }
+  var fatoDaQuebra = (nome) => `quebra do acordo ${nome}`;
+  function quebrarAcordo(N, { agente, acordo: nome, motivo = null, testemunhas = [], causas = [] }) {
+    const fato = fatoDaQuebra(nome);
+    const ev = N.emitir("quebrar_acordo", { agente, acordo: nome, motivo, fato }, { testemunhas, causas, intencao: `${agente} quebrou o acordo ${nome}${motivo ? ": " + motivo : ""}` });
+    if (!ev) return null;
+    const id = N.acharEntidade("acordo:" + nome);
+    const a = N.estadoInterno.acordos?.[id];
+    const quem = N.acharEntidade(agente);
+    for (const v2 of a?.partes || []) if (v2 !== quem) N.emitir("saber", { agente: v2, fato }, { causas: [ev], intencao: `${N.entidadePorId(v2)?.nome} soube da quebra` });
+    return ev;
+  }
+  function criarConsequenciasDeQuebra(N, { confianca = 3, confiancaTraicao = 5, reputacao = 1, reputacaoTraicao = 2 } = {}) {
+    let lidos = N.totalEventos();
+    const quebras = [];
+    const feitos = /* @__PURE__ */ new Set();
+    const registro = [];
+    const nomeDe = (x) => N.entidadePorId(x)?.nome ?? x;
+    const emitirRel = (de, para, campo, delta, ev, intencao) => {
+      const e = N.emitir("mudar_relacao", { agente: de, paciente: para, delta }, { campo, causas: [ev], intencao });
+      registro.push({ evento: e, causa: ev, de: nomeDe(de), sobre: nomeDe(para), campo, delta, intencao });
+      return e;
+    };
+    function aplicar(q) {
+      const a = N.estadoInterno.acordos?.[q.acordo];
+      if (!a) return;
+      for (const v2 of a.partes) {
+        if (v2 === q.quem || feitos.has(q.ev + "|v|" + v2)) continue;
+        feitos.add(q.ev + "|v|" + v2);
+        emitirRel(v2, q.quem, "confianca", -(q.traicao ? confiancaTraicao : confianca), q.ev, `${nomeDe(v2)} deixou de confiar em ${nomeDe(q.quem)}: ${q.traicao ? "traição" : "quebrou o acordo"} ${nomeDe(q.acordo)}`);
+        const deve = r3(a.prestacoes.filter((x) => x.de === v2 && x.para === q.quem && x.feita).reduce((t3, x) => t3 + num(x.valor, 0.5), 0) - a.prestacoes.filter((x) => x.de === q.quem && x.para === v2 && x.feita).reduce((t3, x) => t3 + num(x.valor, 0.5), 0));
+        if (deve > 0) emitirRel(v2, q.quem, "divida", deve, q.ev, `${nomeDe(q.quem)} ficou devendo a ${nomeDe(v2)} o que recebeu e não pagou (${deve})`);
+      }
+      for (const t3 of N.estadoInterno.saber[q.fato] || []) {
+        if (t3 === q.quem || a.partes.includes(t3) || feitos.has(q.ev + "|r|" + t3)) continue;
+        feitos.add(q.ev + "|r|" + t3);
+        emitirRel(t3, q.quem, "reputacao", -(q.traicao ? reputacaoTraicao : reputacao), q.ev, `${nomeDe(t3)} soube que ${nomeDe(q.quem)} ${q.traicao ? "traiu" : "quebrou"} o acordo ${nomeDe(q.acordo)}`);
+      }
+    }
+    function observar() {
+      const novos = N.eventosDesde(lidos);
+      lidos = N.totalEventos();
+      const antes = registro.length;
+      for (const ev of novos) if (ev.tipo === "quebrar_acordo" && ev.estadoAcao !== "fracassada") {
+        const a = N.estadoInterno.acordos?.[ev.papeis.acordo];
+        if (!a || a.estado !== "quebrado") continue;
+        const traicao = a.prestacoes.some((x) => x.de !== ev.agente && x.feita) || a.garantias.length > 0 || a.testemunhas.length > 0;
+        quebras.push({ ev: ev.id, acordo: ev.papeis.acordo, quem: ev.agente, fato: ev.papeis.fato || fatoDaQuebra(nomeDe(ev.papeis.acordo)), traicao });
+      }
+      for (const q of quebras) aplicar(q);
+      lidos = N.totalEventos();
+      return registro.slice(antes);
+    }
+    return { observar, get registro() {
+      return registro.map((x) => ({ ...x }));
+    }, get quebras() {
+      return quebras.map((q) => ({ ...q, acordo: nomeDe(q.acordo), quem: nomeDe(q.quem) }));
+    } };
   }
 
   // engine/src/espaco-tempo.js
@@ -27995,7 +28057,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "5.13.0";
+  var VERSAO_CHECKPOINT = "5.14.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v2) => verboDoMundo(v2.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v2) => !verboDoMundo(v2.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`

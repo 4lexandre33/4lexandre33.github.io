@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.13.0
+- **Versão do motor:** 5.14.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-22T20:26:02.561Z
+- **Grafo gerado em:** 2026-12-22T21:24:53.195Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 283 de 417
-- **Requisitos:** 206, satisfeitos 144 (69,9%)
-- **Por estado:** concluida 283 · pendente 133 · implementada 1
+- **Concluídas:** 285 de 417
+- **Requisitos:** 206, satisfeitos 145 (70,4%)
+- **Por estado:** concluida 285 · pendente 131 · implementada 1
 
 ## Como usar (Claude Code)
 
@@ -44,11 +44,10 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [ ] | [P15](#fase-p15) | ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO | 18 | 9 |
 | [ ] | [P16](#fase-p16) | TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA | 19 | 5 |
 | [ ] | [P17](#fase-p17) | AUDITORIA FINAL E CONCLUSÃO INTEGRAL | 8 | 0 |
-| [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 21 |
+| [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 23 |
 
 ## Próximas tarefas prontas
 
-- [ ] `P18-E-04` (P0) quebra e traição com consequência
 - [ ] `P18-F-01` (P0) crença sobre desejos e motivos alheios
 - [ ] `P18-G-01` (P0) objetivos do diretor dramático sobre a experiência do leitor
 - [ ] `P18-H-01` (P0) coletivos decidindo na geração
@@ -12790,7 +12789,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P18
 
-**AGÊNCIA MOTIVACIONAL UNIFICADA** — 21 de 51 tarefas concluídas.
+**AGÊNCIA MOTIVACIONAL UNIFICADA** — 23 de 51 tarefas concluídas.
 
 ### [x] P18-A · Fontes motivacionais e critérios de avaliação
 
@@ -13326,9 +13325,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Notas (correções, alterações, reaberturas, auditoria):**
   - v5.10 (2026-12-22): metas concorrentes, método por partes e replanejamento na falha atrás do experimento planosDeMetas (A/B neutro em 24 e em 8 capítulos); o registro de todo replanejamento é padrão.
 
-### [ ] P18-E · Acordos, reciprocidade e negociação
+### [x] P18-E · Acordos, reciprocidade e negociação
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P18-E`
 - **Tipo:** macrotarefa
 - **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
@@ -13339,24 +13338,28 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 11
 - **Seções da especificação mestra:** 148
 - **Descrição:** Acordos, reciprocidade e negociação — requisitos: ACORDOS, RECIPROCIDADE E NEGOCIAÇÃO
-- **Dependências:** `P18-D` (concluída), `P05-F` (concluída), `P18-E-01` (concluída), `P18-E-02` (concluída), `P18-E-03` (concluída), `P18-E-04` (pendente)
+- **Dependências:** `P18-D` (concluída), `P05-F` (concluída), `P18-E-01` (concluída), `P18-E-02` (concluída), `P18-E-03` (concluída), `P18-E-04` (concluída)
 - **Subtarefas:** `P18-E-01`, `P18-E-02`, `P18-E-03`, `P18-E-04`
 - **Requisitos:** `REQ-SEC-148`
 - **Arquivos afetados:** `engine/src/nucleo.js`, `engine/src/agentes.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] todas as subtarefas concluídas com evidência
-  - [ ] requisitos da tarefa satisfeitos
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
 - **Testes obrigatórios:**
-  - [ ] `tests/agencia/acordos.test.js › acordo como entidade do núcleo`
-  - [ ] `tests/agencia/acordos.test.js › avaliação do acordo por valor esperado e reavaliação`
-  - [ ] `tests/agencia/acordos.test.js › negociação com propostas e concessões`
-  - [ ] `tests/agencia/acordos.test.js › quebra e traição com consequência`
+  - [x] `tests/agencia/acordos.test.js › acordo como entidade do núcleo`
+  - [x] `tests/agencia/acordos.test.js › avaliação do acordo por valor esperado e reavaliação`
+  - [x] `tests/agencia/acordos.test.js › negociação com propostas e concessões`
+  - [x] `tests/agencia/acordos.test.js › quebra e traição com consequência`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/agencia/acordos.test.js › acordo como entidade do núcleo` (2026-12-22)
+  - [x] teste: `tests/agencia/acordos.test.js › avaliação do acordo por valor esperado e reavaliação` (2026-12-22)
+  - [x] teste: `tests/agencia/acordos.test.js › negociação com propostas e concessões` (2026-12-22)
+  - [x] teste: `tests/agencia/acordos.test.js › quebra e traição com consequência` (2026-12-22)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [x] P18-E-01 · acordo como entidade do núcleo
@@ -13449,9 +13452,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - [x] teste: `tests/agencia/acordos.test.js › negociação com propostas e concessões` (2026-12-22)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P18-E-04 · quebra e traição com consequência
+#### [x] P18-E-04 · quebra e traição com consequência
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P18-E-04`
 - **Tipo:** subtarefa
 - **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
@@ -13467,15 +13470,16 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/nucleo.js`, `engine/src/agentes.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] quebra muda confiança, dívida e reputação com causa
-  - [ ] terceiros que sabem ajustam
+  - [x] quebra muda confiança, dívida e reputação com causa
+  - [x] terceiros que sabem ajustam
 - **Testes obrigatórios:**
-  - [ ] `tests/agencia/acordos.test.js › quebra e traição com consequência`
+  - [x] `tests/agencia/acordos.test.js › quebra e traição com consequência`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/agencia/acordos.test.js › quebra e traição com consequência` (2026-12-22)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 ### [ ] P18-F · Teoria da mente motivacional na geração
@@ -13937,7 +13941,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 14
 - **Seções da especificação mestra:** 153
 - **Descrição:** Do JSON ao livro, pronto para revisão — requisitos: DO JSON AO LIVRO, PRONTO PARA REVISÃO
-- **Dependências:** `P18-E` (pendente), `P18-F` (pendente), `P18-G` (pendente), `P18-H` (pendente), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente), `P18-J-01` (pendente), `P18-J-02` (pendente), `P18-J-03` (pendente), `P18-J-04` (pendente)
+- **Dependências:** `P18-E` (concluída), `P18-F` (pendente), `P18-G` (pendente), `P18-H` (pendente), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente), `P18-J-01` (pendente), `P18-J-02` (pendente), `P18-J-03` (pendente), `P18-J-04` (pendente)
 - **Subtarefas:** `P18-J-01`, `P18-J-02`, `P18-J-03`, `P18-J-04`
 - **Requisitos:** `REQ-SEC-153`
 - **Arquivos afetados:** `engine/src/obra.js`
@@ -13969,7 +13973,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 5
 - **Descrição:** Do JSON ao livro, pronto para revisão: premissa e fichas em JSON geram obra completa em outro gênero.
-- **Dependências:** `P18-E` (pendente), `P18-F` (pendente), `P18-G` (pendente), `P18-H` (pendente), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente)
+- **Dependências:** `P18-E` (concluída), `P18-F` (pendente), `P18-G` (pendente), `P18-H` (pendente), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-153`
 - **Arquivos afetados:** `engine/src/obra.js`
@@ -13998,7 +14002,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Do JSON ao livro, pronto para revisão: exportação anotada para pós-edição com IA.
-- **Dependências:** `P18-E` (pendente), `P18-F` (pendente), `P18-G` (pendente), `P18-H` (pendente), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente)
+- **Dependências:** `P18-E` (concluída), `P18-F` (pendente), `P18-G` (pendente), `P18-H` (pendente), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-153`
 - **Arquivos afetados:** `engine/src/obra.js`
@@ -14027,7 +14031,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Do JSON ao livro, pronto para revisão: benchmark de agência.
-- **Dependências:** `P18-E` (pendente), `P18-F` (pendente), `P18-G` (pendente), `P18-H` (pendente), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente), `P18-J-02` (pendente)
+- **Dependências:** `P18-E` (concluída), `P18-F` (pendente), `P18-G` (pendente), `P18-H` (pendente), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente), `P18-J-02` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-153`
 - **Arquivos afetados:** `engine/src/obra.js`
@@ -14056,7 +14060,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Do JSON ao livro, pronto para revisão: verificação de fidelidade da pós-edição por IA.
-- **Dependências:** `P18-E` (pendente), `P18-F` (pendente), `P18-G` (pendente), `P18-H` (pendente), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente), `P18-J-02` (pendente)
+- **Dependências:** `P18-E` (concluída), `P18-F` (pendente), `P18-G` (pendente), `P18-H` (pendente), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente), `P18-J-02` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-153`
 - **Arquivos afetados:** `engine/src/obra.js`
@@ -14635,8 +14639,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `P18-C` ✓
 - [x] **REQ-SEC-147** (seção 147) DELIBERAÇÃO UNIFICADA — obrigatório
   - tarefas: `P18-D` ✓
-- [ ] **REQ-SEC-148** (seção 148) ACORDOS, RECIPROCIDADE E NEGOCIAÇÃO — obrigatório
-  - tarefas: `P18-E` (pendente)
+- [x] **REQ-SEC-148** (seção 148) ACORDOS, RECIPROCIDADE E NEGOCIAÇÃO — obrigatório
+  - tarefas: `P18-E` ✓
 - [ ] **REQ-SEC-149** (seção 149) TEORIA DA MENTE MOTIVACIONAL — obrigatório
   - tarefas: `P18-F` (pendente)
 - [ ] **REQ-SEC-150** (seção 150) O NARRADOR COMO DIRETOR DRAMÁTICO — obrigatório
@@ -16896,9 +16900,14 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `P18-D-02` — teste: `tests/agencia/deliberacao.test.js › psicologia multicamadas decidindo na geração`
 - [x] `P18-D-03` — teste: `tests/agencia/deliberacao.test.js › restrições duras antes de preferências`
 - [x] `P18-D-04` — teste: `tests/agencia/deliberacao.test.js › planejador de metas, HTN e replanejamento na geração`
+- [x] `P18-E` — teste: `tests/agencia/acordos.test.js › acordo como entidade do núcleo`
+- [x] `P18-E` — teste: `tests/agencia/acordos.test.js › avaliação do acordo por valor esperado e reavaliação`
+- [x] `P18-E` — teste: `tests/agencia/acordos.test.js › negociação com propostas e concessões`
+- [x] `P18-E` — teste: `tests/agencia/acordos.test.js › quebra e traição com consequência`
 - [x] `P18-E-01` — teste: `tests/agencia/acordos.test.js › acordo como entidade do núcleo`
 - [x] `P18-E-02` — teste: `tests/agencia/acordos.test.js › avaliação do acordo por valor esperado e reavaliação`
 - [x] `P18-E-03` — teste: `tests/agencia/acordos.test.js › negociação com propostas e concessões`
+- [x] `P18-E-04` — teste: `tests/agencia/acordos.test.js › quebra e traição com consequência`
 - [x] `P18-I-01` — teste: `tests/agencia/perfil.test.js › registro de atributos em famílias, declarado em dados`
 
 ## Reavaliações do grafo (texto integral de PROGRESSO.md)
@@ -16950,4 +16959,5 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 150. **O acordo é entidade do núcleo, e a pendência na memória é derivada** (P18-E-01): o estado do acordo mora no núcleo e só muda por evento, como as organizações (v4.36), para que o checkpoint, a validação do histórico e o "por quê" valham para acordos sem código novo. A memória não guarda o acordo. Guarda um episódio pendente por parte, criado e resolvido a partir do estado do núcleo. Assim o canal obrigatório traz o acordo enquanto ele vale, e não há duas verdades sobre o mesmo acordo.
 151. **A chance de cumprir é aprendida do histórico do núcleo, e a reavaliação só registra** (P18-E-02): a probabilidade de a outra parte cumprir não é um número fixo. Ela vem do que essa parte fez em acordos anteriores, puxado para um prior, de modo que uma quebra pesa em todos os acordos dela, como reputação. O avaliador lê os eventos novos e reavalia só os acordos que o evento toca. Ele não quebra nada: decide "manter" ou "deixaria de cumprir" e deixa a ação para o agente e para a P18-E-04, onde a quebra ganha consequência.
 152. **Negociar é trocar ofertas sobre o mesmo acordo, não criar acordos novos** (P18-E-03): a negociação usa os operadores que já existiam. A proposta abre, e a renegociação enquanto o acordo está proposto é a contraproposta ou a concessão. Assim cada oferta é um evento com causa e motivo, e a sequência fica no próprio acordo. O único acréscimo é o estado final `recusado`, porque nenhum dos sete estados da especificação descreve a proposta que não vingou. A crença sobre o limite do outro é um número dado por quem chama; a teoria da mente motivacional (P18-F) vai fornecê-la.
+153. **A reputação muda por saber, não por estar perto** (P18-E-04): a quebra é um fato do núcleo, e só quem sabe desse fato ajusta a reputação de quem quebrou. Saber vem de testemunhar a quebra, ser parte do acordo ou ouvir alguém contar. Testemunhar o acordo sendo feito não basta. Assim a fofoca e o segredo da quebra viram matéria de história, e a reputação muda pelo mesmo caminho do resto do saber, com causa.
 

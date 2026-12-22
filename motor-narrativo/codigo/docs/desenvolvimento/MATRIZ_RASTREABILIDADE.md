@@ -148,7 +148,7 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-145 | CADEIAS DE PORQUÊS (GRAFO MOTIVACIONAL EM CAMADAS) | P18-B | concluida | sim | tests/agencia/porques.test.js › toda intenção voluntária com cadeia de motivos até a raiz; tests/agencia/porques.test.js › níveis SER a AÇÃO para todos os agentes de qualquer universo; tests/agencia/porques.test.js › consultas por quê e para quê ligadas ao grafo causal |
 | REQ-SEC-146 | OBJETIVOS COM DURABILIDADE, MUTABILIDADE E REAVALIAÇÃO CONTÍNUA | P18-C | concluida | sim | tests/agencia/objetivos-duraveis.test.js › durabilidade e mutabilidade dos objetivos; tests/agencia/objetivos-duraveis.test.js › reavaliação contínua com compromisso e custo de abandono; tests/agencia/objetivos-duraveis.test.js › transformações de objetivo com motivo |
 | REQ-SEC-147 | DELIBERAÇÃO UNIFICADA | P18-D | concluida | sim | tests/agencia/deliberacao.test.js › deliberador único para personagem, criatura, coletivo e narrador; tests/agencia/deliberacao.test.js › psicologia multicamadas decidindo na geração; tests/agencia/deliberacao.test.js › restrições duras antes de preferências |
-| REQ-SEC-148 | ACORDOS, RECIPROCIDADE E NEGOCIAÇÃO | P18-E | pendente | não | — |
+| REQ-SEC-148 | ACORDOS, RECIPROCIDADE E NEGOCIAÇÃO | P18-E | concluida | sim | tests/agencia/acordos.test.js › acordo como entidade do núcleo; tests/agencia/acordos.test.js › avaliação do acordo por valor esperado e reavaliação; tests/agencia/acordos.test.js › negociação com propostas e concessões |
 | REQ-SEC-149 | TEORIA DA MENTE MOTIVACIONAL | P18-F | pendente | não | — |
 | REQ-SEC-150 | O NARRADOR COMO DIRETOR DRAMÁTICO | P18-G | pendente | não | — |
 | REQ-SEC-151 | AGENTES COLETIVOS MOTIVADOS | P18-H | pendente | não | — |

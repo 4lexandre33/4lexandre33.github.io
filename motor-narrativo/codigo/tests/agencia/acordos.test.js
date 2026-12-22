@@ -106,4 +106,31 @@ describe('acordos, reciprocidade e negociação', () => {
     expect(sem.ofertas.filter((o) => o.quem === 'Tomé').every((o) => o.oferta >= 0.7)).toBe(true); expect(sem.ofertas.filter((o) => o.quem === 'Lia').every((o) => o.oferta <= 0.5)).toBe(true);
     expect(sem.ofertas.at(-1).tipo).toBe('recusa'); expect(M.acordo(N2, 'barco').estado).toBe('recusado'); expect(M.ACORDO_FINAIS).toContain('recusado'); expect(N2.consultas.acordosPendentes()).toEqual([]);
   });
+
+  it('quebra e traição com consequência', () => {
+    const N = M.criarNucleo({ universo: 'teste' }); N.definirInstante({ cap: 1 });
+    N.emitir('propor_acordo', { agente: 'Tomé', destinatario: 'Lia', acordo: 'barco', prestacao: 'consertar o barco', contrapartida: 'pagar em peixe', valor: 0.4, preco: 0.8 }, { testemunhas: ['Bento'] });
+    N.emitir('aceitar_acordo', { agente: 'Lia', acordo: 'barco' });
+    N.emitir('propor_acordo', { agente: 'Caio', destinatario: 'Lia', acordo: 'redes', prestacao: 'emprestar redes', contrapartida: 'devolver' }); N.emitir('aceitar_acordo', { agente: 'Lia', acordo: 'redes' });
+    const C = M.criarConsequenciasDeQuebra(N);
+    // Lia paga adiantado; Tomé quebra na frente de Caio: é traição (a outra parte já tinha cumprido, havia testemunha)
+    N.definirInstante({ cap: 2 }); N.emitir('cumprir_prestacao', { agente: 'Lia', acordo: 'barco' });
+    const q = M.quebrarAcordo(N, { agente: 'Tomé', acordo: 'barco', motivo: 'achou serviço melhor', testemunhas: ['Caio'] });
+    expect(M.acordo(N, 'barco')).toMatchObject({ estado: 'quebrado', quebradoPor: 'Tomé' }); expect(N.estadoInterno.saber[M.fatoDaQuebra('barco')].map((x) => N.entidadePorId(x).nome).sort()).toEqual(['Caio', 'Lia', 'Tomé']);
+    const cs = C.observar();
+    // confiança e dívida de quem foi lesado, reputação de quem viu — cada uma com a quebra como causa
+    expect(cs.map((x) => [x.de, x.campo, x.delta])).toEqual([['Lia', 'confianca', -5], ['Lia', 'divida', 0.8], ['Caio', 'reputacao', -2]]);
+    for (const x of cs) { expect(x.causa).toBe(q); expect(N.eventoPorId(x.evento).causas).toContain(q); }
+    expect(N.relacaoDe('Lia', 'Tomé', 'confianca')).toBe(-5); expect(N.relacaoDe('Lia', 'Tomé', 'divida')).toBe(0.8); expect(N.relacaoDe('Caio', 'Tomé', 'reputacao')).toBe(-2);
+    expect(cs[1].intencao).toMatch(/Tomé ficou devendo a Lia o que recebeu e não pagou/); expect(C.quebras[0]).toMatchObject({ quem: 'Tomé', acordo: 'barco', traicao: true });
+    // quem viu o acordo ser feito mas não a quebra não sabe e não ajusta — até alguém contar
+    expect(N.relacaoDe('Bento', 'Tomé', 'reputacao')).toBe(0); expect(C.observar()).toEqual([]);
+    N.emitir('contar', { agente: 'Caio', paciente: 'Bento', fato: M.fatoDaQuebra('barco') });
+    expect(C.observar().map((x) => [x.de, x.campo, x.delta])).toEqual([['Bento', 'reputacao', -2]]); expect(C.observar()).toEqual([]);
+    // a quebra pesa nos outros acordos de quem quebrou (chance de cumprir) e uma quebra simples (sem traição) pesa menos
+    expect(M.probabilidadeDeCumprir(N, N.acharEntidade('Tomé'))).toBeLessThan(0.6);
+    N.emitir('quebrar_acordo', { agente: 'Lia', acordo: 'redes', fato: M.fatoDaQuebra('redes') }); const cs2 = C.observar();
+    expect(cs2.map((x) => [x.de, x.campo, x.delta])).toEqual([['Caio', 'confianca', -3]]);
+    expect(M.validarHistorico(N).erros).toEqual([]);
+  });
 });

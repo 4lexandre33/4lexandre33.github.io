@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.14 · Quebra e traição com consequência (especificação mestra v6, incremento 114)
+
+- Quebrar um acordo tira confiança de quem foi lesado, deixa dívida do que foi recebido e não pago, e baixa a reputação de quem quebrou para cada terceiro que fica sabendo. Se a outra parte já tinha cumprido, ou havia garantia ou testemunha, é traição e pesa mais. Quem só fica sabendo depois, porque alguém contou, ajusta quando fica sabendo. Cada consequência é um evento com a quebra como causa. O texto não muda.
+
 ## v5.13 · Negociação com propostas e concessões (especificação mestra v6, incremento 113)
 
 - Dois personagens negociam o preço de um acordo: cada um abre pelo que acha que o outro aceita, as contrapropostas e concessões ficam registradas em sequência no acordo, e quem é impaciente cede mais. Se o que um exige e o que o outro aceita não se cruzam, não há acordo, e o acordo fica recusado com o motivo. O texto não muda.

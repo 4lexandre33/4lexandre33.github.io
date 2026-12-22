@@ -2,6 +2,27 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 114 · 2026-12-22 · v5.14.0 · P18-E-04 (quebra e traição com consequência)
+
+- **Antes:** quebrar um acordo mudava só o estado do acordo e a chance de cumprir usada nos outros acordos (v5.12). Ninguém perdia confiança, ninguém ficava devendo, e quem soube da quebra não mudava de opinião.
+- **O que foi feito em `acordos.js`:**
+  - **A quebra vira um fato:** `quebrar_acordo` passou a ter o efeito `sabe` sobre o fato da quebra. `quebrarAcordo(N, { agente, acordo, motivo, testemunhas })` emite a quebra: as testemunhas veem e as outras partes ficam sabendo, cada uma por um evento com a quebra como causa.
+  - **`criarConsequenciasDeQuebra(N)`** lê os eventos novos e aplica as consequências. Cada uma é um `mudar_relacao` com a quebra como causa e a intenção por extenso:
+    - **confiança:** quem foi lesado perde −3 em quem quebrou, ou −5 se foi traição (a outra parte já tinha cumprido, ou havia garantia ou testemunhas do acordo);
+    - **dívida:** quem quebrou fica devendo o valor do que recebeu e não pagou, no campo `divida` da relação de quem foi lesado;
+    - **reputação:** cada terceiro que sabe da quebra baixa a reputação de quem quebrou em −1, ou −2 se foi traição.
+  - **Quem fica sabendo depois:** quem só viu o acordo ser feito não ajusta nada. Quem fica sabendo depois, porque alguém contou, ajusta quando fica sabendo. Cada pessoa ajusta uma vez por quebra.
+- **Texto:** idêntico (a geração ainda não cria acordos; hashes por universo iguais; piloto 14b9e2da). **Desempenho:** memória 2,523 MB por estrutura; 8,21 KB por capítulo; tempo dentro do ruído.
+- **Teste:** `tests/agencia/acordos.test.js › quebra e traição com consequência`. Verifica:
+  - a traição (Lia já tinha pago; Tomé quebrou na frente de Caio): confiança −5 e dívida 0,8 de Lia, e reputação −2 em Caio, cada uma com a quebra como causa;
+  - quem sabe do fato da quebra;
+  - Bento, que viu o acordo mas não a quebra, sem mudança até Caio contar, e ajustando uma vez só;
+  - a chance de Tomé cumprir caindo;
+  - uma quebra simples (sem traição) pesando −3;
+  - o histórico pelo contrato do núcleo.
+- **Fecha a macro P18-E** (REQ-SEC-148).
+- **Suíte:** 568 passaram, mais 2 falhas esperadas. **Site:** o teste completo rodou inteiro, com as três retomadas IDÊNTICAS e só o erro ERR_TUNNEL esperado do sandbox.
+
 ## Incremento 113 · 2026-12-22 · v5.13.0 · P18-E-03 (negociação com propostas e concessões)
 
 - **Antes:** o acordo nascia proposto e era aceito ou não, sem contraproposta nem concessão. Não havia como registrar que as partes não chegaram a acordo.

@@ -27,7 +27,7 @@ export const ACOES_ACORDO = {
   aderir_acordo: { pre: [{ tipo: 'vivo', sujeito: '$paciente' }], efe: [{ tipo: 'acordo', objeto: 'aderir' }] },
   dar_garantia: { pre: [{ tipo: 'parte_acordo', sujeito: '$agente', objeto: '$acordo' }], efe: [{ tipo: 'acordo', objeto: 'garantir' }] },
   cumprir_prestacao: { pre: [{ tipo: 'parte_acordo', sujeito: '$agente', objeto: '$acordo' }, { tipo: 'acordo_estado', objeto: '$acordo', valor: 'vigente' }], efe: [{ tipo: 'acordo', objeto: 'cumprir' }] },
-  quebrar_acordo: { pre: [{ tipo: 'parte_acordo', sujeito: '$agente', objeto: '$acordo' }, { tipo: 'acordo_estado', objeto: '$acordo', valor: 'vigente' }], efe: [{ tipo: 'acordo', objeto: 'quebrar' }] },
+  quebrar_acordo: { pre: [{ tipo: 'parte_acordo', sujeito: '$agente', objeto: '$acordo' }, { tipo: 'acordo_estado', objeto: '$acordo', valor: 'vigente' }], efe: [{ tipo: 'acordo', objeto: 'quebrar' }, { tipo: 'sabe', sujeito: '$agente', objeto: '$fato' }] }, // P18-E-04: a quebra é um fato (quem viu passa a saber)
   renegociar_acordo: { pre: [{ tipo: 'parte_acordo', sujeito: '$agente', objeto: '$acordo' }], efe: [{ tipo: 'acordo', objeto: 'renegociar' }] },
   vencer_acordo: { pre: [{ tipo: 'acordo_estado', objeto: '$acordo', valor: 'vigente' }], efe: [{ tipo: 'acordo', objeto: 'vencer' }] },
   recusar_acordo: { pre: [{ tipo: 'parte_acordo', sujeito: '$agente', objeto: '$acordo' }, { tipo: 'acordo_estado', objeto: '$acordo', valor: 'proposto' }], efe: [{ tipo: 'acordo', objeto: 'recusar' }] }, // P18-E-03: sem acordo
@@ -265,4 +265,60 @@ export function negociar(N, { acordo: nome, a, b, prestacao, contrapartida, valo
   }
   if (!resultado) { resultado = 'sem acordo'; N.emitir('recusar_acordo', { agente: vez, acordo: nome, motivo: 'as rodadas acabaram' }); ofertas.push({ rodada: ofertas.length + 1, quem: vez, oferta: vez === a ? oA : oB, tipo: 'recusa', crenca: null }); }
   return { acordo: nome, ofertas, resultado, preco: preco != null ? r3(preco) : null, zona, motivo: resultado === 'acordo' ? `fecharam em ${r3(preco)}` : zona ? 'as rodadas acabaram antes de se encontrarem' : `as zonas não se cruzam (${a} quer ao menos ${r3(lA)}; ${b} paga no máximo ${r3(lB)})` };
+}
+
+// ───────── P18-E-04 (seção 148): quebra e traição com consequência ─────────
+
+/** O fato que nasce de quebrar um acordo (o que testemunhas e quem ouvir contar passam a saber). */
+export const fatoDaQuebra = (nome) => `quebra do acordo ${nome}`;
+
+/** Quebra um acordo como fato: as testemunhas veem e as outras partes ficam sabendo. Devolve o evento da quebra. */
+export function quebrarAcordo(N, { agente, acordo: nome, motivo = null, testemunhas = [], causas = [] }) {
+  const fato = fatoDaQuebra(nome);
+  const ev = N.emitir('quebrar_acordo', { agente, acordo: nome, motivo, fato }, { testemunhas, causas, intencao: `${agente} quebrou o acordo ${nome}${motivo ? ': ' + motivo : ''}` });
+  if (!ev) return null;
+  const id = N.acharEntidade('acordo:' + nome); const a = N.estadoInterno.acordos?.[id]; const quem = N.acharEntidade(agente);
+  for (const v of a?.partes || []) if (v !== quem) N.emitir('saber', { agente: v, fato }, { causas: [ev], intencao: `${N.entidadePorId(v)?.nome} soube da quebra` });
+  return ev;
+}
+
+/**
+ * Consequências com causa (cada uma é um evento do núcleo com a quebra como causa):
+ *  - quem foi lesado (as outras partes) perde confiança em quem quebrou: −3, ou −5 se foi traição (ele já tinha feito a
+ *    parte dele, ou havia garantia ou testemunhas do acordo);
+ *  - dívida: quem quebrou fica devendo o valor do que recebeu e não pagou (relação 'divida' de quem foi lesado);
+ *  - reputação: cada terceiro que SABE da quebra (testemunhas, quem ouviu contar) baixa a reputação de quem quebrou
+ *    (−1, ou −2 se foi traição) — e quem fica sabendo depois ajusta quando fica sabendo.
+ * `criarConsequenciasDeQuebra(N)` lê os eventos novos (`observar()`) e aplica uma vez por pessoa e quebra.
+ */
+export function criarConsequenciasDeQuebra(N, { confianca = 3, confiancaTraicao = 5, reputacao = 1, reputacaoTraicao = 2 } = {}) {
+  let lidos = N.totalEventos(); const quebras = []; const feitos = new Set(); const registro = [];
+  const nomeDe = (x) => N.entidadePorId(x)?.nome ?? x;
+  const emitirRel = (de, para, campo, delta, ev, intencao) => { const e = N.emitir('mudar_relacao', { agente: de, paciente: para, delta }, { campo, causas: [ev], intencao }); registro.push({ evento: e, causa: ev, de: nomeDe(de), sobre: nomeDe(para), campo, delta, intencao }); return e; };
+  function aplicar(q) {
+    const a = N.estadoInterno.acordos?.[q.acordo]; if (!a) return;
+    // vítimas: confiança e dívida, uma vez
+    for (const v of a.partes) {
+      if (v === q.quem || feitos.has(q.ev + '|v|' + v)) continue; feitos.add(q.ev + '|v|' + v);
+      emitirRel(v, q.quem, 'confianca', -(q.traicao ? confiancaTraicao : confianca), q.ev, `${nomeDe(v)} deixou de confiar em ${nomeDe(q.quem)}: ${q.traicao ? 'traição' : 'quebrou o acordo'} ${nomeDe(q.acordo)}`);
+      const deve = r3(a.prestacoes.filter((x) => x.de === v && x.para === q.quem && x.feita).reduce((t, x) => t + num(x.valor, 0.5), 0) - a.prestacoes.filter((x) => x.de === q.quem && x.para === v && x.feita).reduce((t, x) => t + num(x.valor, 0.5), 0));
+      if (deve > 0) emitirRel(v, q.quem, 'divida', deve, q.ev, `${nomeDe(q.quem)} ficou devendo a ${nomeDe(v)} o que recebeu e não pagou (${deve})`);
+    }
+    // terceiros que sabem: reputação, uma vez cada (quem fica sabendo depois entra quando souber)
+    for (const t of N.estadoInterno.saber[q.fato] || []) {
+      if (t === q.quem || a.partes.includes(t) || feitos.has(q.ev + '|r|' + t)) continue; feitos.add(q.ev + '|r|' + t);
+      emitirRel(t, q.quem, 'reputacao', -(q.traicao ? reputacaoTraicao : reputacao), q.ev, `${nomeDe(t)} soube que ${nomeDe(q.quem)} ${q.traicao ? 'traiu' : 'quebrou'} o acordo ${nomeDe(q.acordo)}`);
+    }
+  }
+  function observar() {
+    const novos = N.eventosDesde(lidos); lidos = N.totalEventos(); const antes = registro.length;
+    for (const ev of novos) if (ev.tipo === 'quebrar_acordo' && ev.estadoAcao !== 'fracassada') {
+      const a = N.estadoInterno.acordos?.[ev.papeis.acordo]; if (!a || a.estado !== 'quebrado') continue;
+      const traicao = a.prestacoes.some((x) => x.de !== ev.agente && x.feita) || a.garantias.length > 0 || a.testemunhas.length > 0;
+      quebras.push({ ev: ev.id, acordo: ev.papeis.acordo, quem: ev.agente, fato: ev.papeis.fato || fatoDaQuebra(nomeDe(ev.papeis.acordo)), traicao });
+    }
+    for (const q of quebras) aplicar(q); // as quebras antigas também: alguém pode ter ficado sabendo agora
+    lidos = N.totalEventos(); return registro.slice(antes);
+  }
+  return { observar, get registro() { return registro.map((x) => ({ ...x })); }, get quebras() { return quebras.map((q) => ({ ...q, acordo: nomeDe(q.acordo), quem: nomeDe(q.quem) })); } };
 }
