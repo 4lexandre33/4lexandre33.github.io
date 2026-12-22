@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.11 · Acordos no núcleo (especificação mestra v6, incremento 111)
+
+- O acordo é uma entidade do núcleo, com partes, prestações e contrapartidas, prazo, garantias, testemunhas e estado (proposto, aceito, em curso, cumprido, quebrado, renegociado, vencido). Cada mudança vem de um evento: propor, aceitar, aderir, dar garantia, cumprir, quebrar, renegociar e vencer. O acordo vigente fica na memória de cada parte como pendência, que volta em toda consulta até o acordo terminar. O texto não muda: a geração passa a usar acordos nas próximas tarefas.
+
 ## v5.10 · Planos com metas concorrentes, métodos alternativos e replanejamento registrado (especificação mestra v6, incremento 110)
 
 - Todo replanejamento dos agentes fica registrado com o gatilho (ação fracassou, plano impossível, objetivo mudou, plano concluído), os planos de antes e de depois, e o motivo. Com o experimento `planosDeMetas`:

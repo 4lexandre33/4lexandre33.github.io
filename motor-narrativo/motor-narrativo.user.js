@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      5.10.0
+// @version      5.11.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -1000,7 +1000,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.10.0";
+  var VERSAO = "5.11.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -8255,9 +8255,15 @@ N11.extincao 0.5: sumir desaparecer
     return { mapa: Object.fromEntries(mapa), ligacoes: unicas };
   }
 
+  // engine/src/acordos.js
+  var ESTADOS_ACORDO = Object.freeze(["proposto", "aceito", "em_curso", "cumprido", "quebrado", "renegociado", "vencido"]);
+  var ACORDO_FINAIS = Object.freeze(["cumprido", "quebrado", "vencido"]);
+  var ACORDO_VIGENTES = Object.freeze(["aceito", "em_curso", "renegociado"]);
+  var DE = { aceitar: ["proposto"], cumprir: ACORDO_VIGENTES, quebrar: ACORDO_VIGENTES, renegociar: ["proposto", ...ACORDO_VIGENTES], vencer: ACORDO_VIGENTES, garantir: ["proposto", ...ACORDO_VIGENTES], aderir: ["proposto", ...ACORDO_VIGENTES] };
+
   // engine/src/nucleo.js
-  var CONDICOES = /* @__PURE__ */ new Set(["vivo", "ferido", "livre_ou_dono", "existe", "cabe", "portador", "estado_igual", "minimo", "sabe", "no_lugar", "nao_ferido", "maximo", "lei", "membro", "caixa", "apoio_faccao", "saldo"]);
-  var EFEITOS = /* @__PURE__ */ new Set(["esta_em", "dono", "estado", "fisico", "sabe", "cre", "revisa", "refuta", "relacao", "objetivo", "tentou", "contido", "proprietario", "devolve", "destruido", "incrementa", "tempo_corpo", "et", "segredo", "habilidade", "ensino", "org"]);
+  var CONDICOES = /* @__PURE__ */ new Set(["vivo", "ferido", "livre_ou_dono", "existe", "cabe", "portador", "estado_igual", "minimo", "sabe", "no_lugar", "nao_ferido", "maximo", "lei", "membro", "caixa", "apoio_faccao", "saldo", "parte_acordo", "acordo_estado"]);
+  var EFEITOS = /* @__PURE__ */ new Set(["esta_em", "dono", "estado", "fisico", "sabe", "cre", "revisa", "refuta", "relacao", "objetivo", "tentou", "contido", "proprietario", "devolve", "destruido", "incrementa", "tempo_corpo", "et", "segredo", "habilidade", "ensino", "org", "acordo"]);
 
   // engine/src/acoes.js
   var vivo = (p = "agente") => ({ tipo: "vivo", sujeito: "$" + p });

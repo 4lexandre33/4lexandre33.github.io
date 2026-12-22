@@ -1,5 +1,6 @@
 import { exporEstado } from './serializacao.js';
 import { aplicarColetivo, ACOES_COLETIVAS, checarColetivo } from './coletivos.js';
+import { aplicarAcordo, ACOES_ACORDO, checarAcordo, acordosPendentes } from './acordos.js';
 import { aplicarEspacoTempo, ACOES_ESPACO_TEMPO, prazosVencidos, dentroDe as dentroDeET, rota as rotaET, perceptores as perceptoresET } from './espaco-tempo.js';
 /**
  * Fase 2 da especificação v4 · núcleo semântico.
@@ -78,8 +79,8 @@ export const ACOES = {
   ganhar_influencia: { pre: [], efe: [{ tipo: 'incrementa', sujeito: '$paciente', objeto: 'influencia', valor: '$valor' }] },
 };
 /** Tipos de condição que o núcleo sabe checar; um operador registrado só pode usar estes. */
-export const CONDICOES = new Set(['vivo', 'ferido', 'livre_ou_dono', 'existe', 'cabe', 'portador', 'estado_igual', 'minimo', 'sabe', 'no_lugar', 'nao_ferido', 'maximo', 'lei', 'membro', 'caixa', 'apoio_faccao', 'saldo']); // v4.8 · P03-B: condições declarativas (v4.10: maximo)
-export const EFEITOS = new Set(['esta_em', 'dono', 'estado', 'fisico', 'sabe', 'cre', 'revisa', 'refuta', 'relacao', 'objetivo', 'tentou', 'contido', 'proprietario', 'devolve', 'destruido', 'incrementa', 'tempo_corpo', 'et', 'segredo', 'habilidade', 'ensino', 'org']);
+export const CONDICOES = new Set(['vivo', 'ferido', 'livre_ou_dono', 'existe', 'cabe', 'portador', 'estado_igual', 'minimo', 'sabe', 'no_lugar', 'nao_ferido', 'maximo', 'lei', 'membro', 'caixa', 'apoio_faccao', 'saldo', 'parte_acordo', 'acordo_estado']); // v4.8 · P03-B: condições declarativas (v4.10: maximo)
+export const EFEITOS = new Set(['esta_em', 'dono', 'estado', 'fisico', 'sabe', 'cre', 'revisa', 'refuta', 'relacao', 'objetivo', 'tentou', 'contido', 'proprietario', 'devolve', 'destruido', 'incrementa', 'tempo_corpo', 'et', 'segredo', 'habilidade', 'ensino', 'org', 'acordo']);
 
 const congelar = (o) => { if (o && typeof o === 'object' && !Object.isFrozen(o)) { Object.freeze(o); for (const v of Object.values(o)) congelar(v); } return o; };
 // v4.22 · P04-D-01: todo saber do núcleo nasce com proveniência — fonte (quem contou; null = o próprio), evidência (o evento),
@@ -155,6 +156,7 @@ export function aplicarEvento(E, ev) {
       case 'tempo_corpo': { const x = (E.estado[s] ||= {}); const h = Number(f.valor) || 0; if (!f.rotina) { x.fome = (Number(x.fome) || 0) + h; x.sono = (Number(x.sono) || 0) + h; } /* rotina: comeu e dormiu como de costume (simulação agregada fora de cena) */
         if (x.gravidade > 0) { x.recuperacao = (Number(x.recuperacao) || 0) + h; while (x.recuperacao >= 24 && x.gravidade > 0) { x.recuperacao -= 24; x.gravidade--; } if (x.gravidade === 0) { delete x.recuperacao; if (E.fisico[s]?.ferido) E.fisico[s].ferido = false; } } break; }
       case 'et': aplicarEspacoTempo(E, o, ev.papeis || {}); break;
+      case 'acordo': aplicarAcordo(E, o, ev.papeis || {}, ev); break; // P18-E-01
       case 'org': aplicarColetivo(E, o, ev.papeis || {}, ev); break; // v4.36 · P05-G // v4.24 · P03-E: espaço e tempo
       case 'incrementa': { const x = (E.estado[s] ||= {}); x[o] = (Number(x[o]) || 0) + (Number(f.valor) || 0) * (f.fator ?? 1); break; } // v4.8 · P03-B: atributo numérico (domínio, recurso, reputação)
       case 'fisico': (E.fisico[s] ||= { vivo: true, ferido: false })[o] = f.valor; if (o === 'vivo' && f.valor === false) for (const [k, v] of Object.entries(E.posse)) if (v === s) delete E.posse[k]; break; // inferência: quem morre deixa de possuir
@@ -203,7 +205,7 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
   const idxS = new Map(), idxP = new Map(), idxO = new Map(); const abertaPor = new Map();
   const DURAS = new Set(['vivo', 'ferido', 'existe', 'portador', 'cabe', 'lei', 'membro', 'caixa', 'apoio_faccao', 'saldo']); // v4.36: coletivos // v4.10: lei do universo também é impossibilidade // impossibilidades físicas (posse alheia continua aviso)
   const violacoes = []; const rejeitados = []; const AUD = { violacoes: 0, rejeitados: 0, porTipo: {}, exemplos: [] }; const entidadesFora = new Map(); // id → nome das entidades arquivadas (objetivos encerrados) // v4.12 · BUG-031: o que já saiu da RAM (contagens e os primeiros exemplos) // tentativas recusadas pela autoridade do núcleo (não entram no histórico)
-  const ops = new Map(Object.entries({ ...ACOES, ...ACOES_ESPACO_TEMPO, ...ACOES_COLETIVAS })); // operadores conhecidos desta obra (BUG-009); v4.24: espaço e tempo
+  const ops = new Map(Object.entries({ ...ACOES, ...ACOES_ESPACO_TEMPO, ...ACOES_COLETIVAS, ...ACOES_ACORDO })); // operadores conhecidos desta obra (BUG-009); v4.24: espaço e tempo
   let entTx = []; // entidades criadas pela transação aberta (BUG-005: descartar apaga)
   const LEITURA = { set() { throw new TypeError('histórico do núcleo é somente leitura'); }, deleteProperty() { throw new TypeError('histórico do núcleo é somente leitura'); }, defineProperty() { throw new TypeError('histórico do núcleo é somente leitura'); } };
   let instanteAtual = { cap: 0, cena: 0, dia: 0, m: 0 };
@@ -269,7 +271,8 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
       case 'cabe': { /* v4.17 · P16-A inv. 15: nada cabe dentro de si mesmo nem dentro do que está dentro dele */ for (let r = o, k = 0; r != null && k < 64; r = E.contido[r], k++) if (r === s) return false; const cap = entidades.get(o)?.capacidade; if (cap == null) return true; let n = 0; for (const [, r] of Object.entries(E.contido)) if (r === o) n++; for (const ev of pend) for (const x of ev.efeitos) if (x.tipo === 'contido' && x.objeto === o) n++; return n < cap; }
       // v4.8 · P03-B: condições declarativas da linguagem de ações (brandas: viram violação registrada, não recusa)
       case 'estado_igual': return estadoTx(s)[o] === c.valor;
-      case 'membro': case 'caixa': case 'apoio_faccao': case 'saldo': return checarColetivo(E, c.tipo, s, o, resolver(c.valor, papeis)); // v4.36 · P05-G
+      case 'membro': case 'caixa': case 'apoio_faccao': case 'saldo': return checarColetivo(E, c.tipo, s, o, resolver(c.valor, papeis));
+      case 'parte_acordo': case 'acordo_estado': return checarAcordo(E, c.tipo, s, o, resolver(c.valor, papeis)); // P18-E-01 // v4.36 · P05-G
       case 'lei': return false; // v4.10 · P03-D-06: o universo proíbe o operador (a lei vem do pacote)
       case 'maximo': return (Number(estadoTx(s)[o]) || 0) <= Number(resolver(c.valor, papeis)); // v4.10 · P03-D-02: fome, sono… abaixo do limite
       case 'minimo': return (Number(estadoTx(s)[o]) || 0) >= Number(resolver(c.valor, papeis)); // v4.10: o mínimo pode vir de um papel ($custo)
@@ -342,7 +345,7 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
     const papeis = {};
     for (const [k, v] of Object.entries(papeis0)) {
       if (v == null) continue;
-      papeis[k] = typeof v === 'string' && v.startsWith('ent_') && entidades.has(v) ? v : ['agente', 'paciente', 'destinatario'].includes(k) ? pers(v) : ['local', 'destino', 'origem', 'pai'].includes(k) ? entidade('lugar:' + v, { classe: 'lugar', nome: v }) : ['objeto', 'recipiente'].includes(k) && typeof v === 'object' && v.instancia ? (papeis.local = entidade('lugar:' + v.lugar, { classe: 'lugar', nome: v.lugar }), idDaInstancia(v)) : k === 'objeto' && typeof v === 'object' ? (papeis.local = entidade('lugar:' + v.lugar, { classe: 'lugar', nome: v.lugar }), entidade(`obj:${v.lugar}#${v.nome}`, { classe: 'objeto', nome: v.nome, prototipo: v.nome })) : k === 'objetivo' && typeof v === 'object' ? entidade('obj_' + v.id, { classe: 'objetivo', nome: v.descricao, tipoObjetivo: v.tipo || 'objetivo', dono: v.dono ? pers(v.dono) : null }) : v;
+      papeis[k] = typeof v === 'string' && v.startsWith('ent_') && entidades.has(v) ? v : k === 'acordo' ? entidade('acordo:' + v, { classe: 'acordo', nome: String(v) }) : ['agente', 'paciente', 'destinatario'].includes(k) ? pers(v) : ['local', 'destino', 'origem', 'pai'].includes(k) ? entidade('lugar:' + v, { classe: 'lugar', nome: v }) : ['objeto', 'recipiente'].includes(k) && typeof v === 'object' && v.instancia ? (papeis.local = entidade('lugar:' + v.lugar, { classe: 'lugar', nome: v.lugar }), idDaInstancia(v)) : k === 'objeto' && typeof v === 'object' ? (papeis.local = entidade('lugar:' + v.lugar, { classe: 'lugar', nome: v.lugar }), entidade(`obj:${v.lugar}#${v.nome}`, { classe: 'objeto', nome: v.nome, prototipo: v.nome })) : k === 'objetivo' && typeof v === 'object' ? entidade('obj_' + v.id, { classe: 'objetivo', nome: v.descricao, tipoObjetivo: v.tipo || 'objetivo', dono: v.dono ? pers(v.dono) : null }) : v;
     }
     return papeis;
   }
@@ -433,6 +436,7 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
     quemSabe: (fato) => Object.entries(E.saber).filter(([f]) => f.toLowerCase().includes(String(fato).toLowerCase())).map(([f, q]) => ({ fato: f, sabem: q.map(nomeDe), creemNaMentira: (E.cre[f] || []).map(nomeDe) })),
     ondeEstava: (pessoa, cap) => { const id = acharEnt(pessoa, 'personagem')[0]?.id; if (!id) return null; let onde = null; for (const r of relacoes.values()) if (r.s === id && r.p === 'esta_em' && r.inicio.cap <= cap) onde = r; return onde ? { pessoa: nomeDe(id), lugar: nomeDe(onde.o), desde: onde.inicio } : null; },
     porQue: (evId, prof = 4) => { const cad = []; let fila = [evId]; const visto = new Set(); while (fila.length && cad.length < 20 && prof-- > 0) { const prox = []; for (const id of fila) { if (visto.has(id)) continue; visto.add(id); const ev = evPorId.get(id) || log.find((x) => x.id === id); if (!ev) continue; cad.push({ id: ev.id, tipo: ev.tipo, cap: ev.instante.cap, intencao: ev.intencao, fonte: ev.fonte }); prox.push(...ev.causas); } fila = prox; } return cad; },
+    acordosPendentes: (opt) => acordosPendentes({ estadoInterno: E, entidadePorId: (x) => entidades.get(x), acharEntidade: (k) => porChave.get(k) ?? null }, opt), /* P18-E-01 */
     promessasPendentes: () => Object.entries(E.objetivos).filter(([id, est]) => !['concluido', 'frustrado', 'abandonado', 'cancelado', 'cumprido'].includes(est) && entidades.get(id)?.tipoObjetivo === 'promessa').map(([id]) => nomeDe(id)),
     objetivosAtivos: (dono = null) => Object.entries(E.objetivos).filter(([id, est]) => !['concluido', 'frustrado', 'abandonado', 'cancelado', 'cumprido'].includes(est) && (!dono || entidades.get(id)?.dono === dono)).map(([id]) => ({ objetivo: nomeDe(id), tipo: entidades.get(id)?.tipoObjetivo })),
     dependentesDe: (fato) => log.filter((ev) => ev.papeis.fato && String(ev.papeis.fato).includes(fato)).map((ev) => ({ id: ev.id, tipo: ev.tipo, cap: ev.instante.cap })),
@@ -476,7 +480,7 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
     pendencias: C_pend,
     indicesPersistentes: () => !!frio,
     // v4.31 · P04-B-02: procura sem criar — chave de personagem, id ou nome exato
-    acharEntidade: (v) => { if (v == null) return null; const t = String(v); if (t.startsWith('ent_')) return entidades.has(t) ? t : null; const k = porChave.get('pers:' + t); if (k) return k; for (const e of entidades.values()) if (e.nome === t) return e.id; return null; }, capAtual: () => instanteAtual.cap ?? 0,
+    acharEntidade: (v) => { if (v == null) return null; const t = String(v); if (t.startsWith('ent_')) return entidades.has(t) ? t : null; if (t.includes(':') && porChave.has(t)) return porChave.get(t); const k = porChave.get('pers:' + t); if (k) return k; for (const e of entidades.values()) if (e.nome === t) return e.id; return null; }, capAtual: () => instanteAtual.cap ?? 0,
     // v4.29 · P15-F-02: retrato do mundo para o inspetor — cada personagem (lugar, vivo, ferido, o que carrega, estado) e as pendências
     retrato: (ids = null) => ({ instante: { ...instanteAtual }, personagens: (ids ? ids.map((k) => entidades.get(typeof k === 'string' && k.startsWith('ent_') ? k : porChave.get('pers:' + k))).filter(Boolean) : [...entidades.values()].filter((e) => e.classe === 'personagem').slice(0, 24)).map((e) => ({ id: e.id, nome: e.nome, lugar: E.local[e.id] ? nomeDe(E.local[e.id]) : null, vivo: E.fisico[e.id]?.vivo !== false, ferido: !!E.fisico[e.id]?.ferido, carrega: Object.entries(E.posse).filter(([, d]) => d === e.id).map(([o]) => nomeDe(o)).slice(0, 8), estado: Object.fromEntries(Object.entries(E.estado[e.id] || {}).filter(([, v]) => typeof v !== 'object').slice(0, 8)) })),
       pendencias: (({ promessas, prazos, segredos }) => ({ promessas: promessas.map((x) => x.nome), prazos: prazos.map((x) => x.descricao || x.id), segredos: segredos.length }))(C_pend()), eventos: baseLog + log.length }),

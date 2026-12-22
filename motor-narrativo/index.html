@@ -446,8 +446,11 @@ var MotorNarrativo = (() => {
   var index_exports = {};
   __export(index_exports, {
     ACOES: () => ACOES,
+    ACOES_ACORDO: () => ACOES_ACORDO,
     ACOES_AGENTE: () => ACOES_AGENTE,
     ACOES_COLETIVAS: () => ACOES_COLETIVAS,
+    ACORDO_FINAIS: () => ACORDO_FINAIS,
+    ACORDO_VIGENTES: () => ACORDO_VIGENTES,
     ADJ_ATRIBUTO: () => ADJ_ATRIBUTO,
     AFFORDANCES: () => AFFORDANCES,
     ALTERNATIVAS_PREP: () => ALTERNATIVAS_PREP,
@@ -500,6 +503,7 @@ var MotorNarrativo = (() => {
     EMOCOES: () => EMOCOES3,
     ESTADOS: () => ESTADOS2,
     ESTADOS_ACAO: () => ESTADOS_ACAO,
+    ESTADOS_ACORDO: () => ESTADOS_ACORDO,
     ESTADOS_HTN: () => ESTADOS_HTN,
     ESTRAGOS: () => ESTRAGOS,
     EVENTOS: () => EVENTOS,
@@ -644,6 +648,8 @@ var MotorNarrativo = (() => {
     acharExcecao: () => acharExcecao,
     acoesDoPacote: () => acoesDoPacote,
     acoesSemIntencao: () => acoesSemIntencao,
+    acordo: () => acordo,
+    acordosPendentes: () => acordosPendentes,
     adaptarTecnica: () => adaptarTecnica,
     adaptarViajante: () => adaptarViajante,
     adjetivoCabe: () => adjetivoCabe,
@@ -670,6 +676,7 @@ var MotorNarrativo = (() => {
     analogia: () => analogia,
     anatomia: () => anatomia,
     animar: () => animar,
+    aplicarAcordo: () => aplicarAcordo,
     aplicarCanoneAoPlano: () => aplicarCanoneAoPlano,
     aplicarEvento: () => aplicarEvento,
     apoioDaFaccao: () => apoioDaFaccao,
@@ -708,6 +715,7 @@ var MotorNarrativo = (() => {
     casar: () => casar,
     catalogoDeCombinacoes: () => catalogoDeCombinacoes,
     chanceDeSucesso: () => chanceDeSucesso,
+    checarAcordo: () => checarAcordo,
     classeDe: () => classeDe,
     classificarCurva: () => classificarCurva,
     classificarObjetivo: () => classificarObjetivo,
@@ -779,6 +787,7 @@ var MotorNarrativo = (() => {
     criarNucleo: () => criarNucleo,
     criarObstaculos: () => criarObstaculos,
     criarParalelos: () => criarParalelos,
+    criarPendenciasDeAcordo: () => criarPendenciasDeAcordo,
     criarPerguntasNarrativas: () => criarPerguntasNarrativas,
     criarPlanejadorHTN: () => criarPlanejadorHTN,
     criarPoliticaDeMotivo: () => criarPoliticaDeMotivo,
@@ -1043,6 +1052,7 @@ var MotorNarrativo = (() => {
     validarSituacao: () => validarSituacao,
     validarUniverso: () => validarUniverso,
     valorDe: () => valorDe,
+    vencerAcordos: () => vencerAcordos,
     verboDoMundo: () => verboDoMundo,
     verificarCheckpoint: () => verificarCheckpoint,
     verificarComportamentos: () => verificarComportamentos,
@@ -3809,7 +3819,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.10.0";
+  var VERSAO = "5.11.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -12292,6 +12302,177 @@ N11.extincao 0.5: sumir desaparecer
     return { nome, regra: o.regra, lider: n(o.lider), membros: Object.entries(o.membros).map(([id, m]) => ({ nome: n(id), posto: m.posto, peso: peso(m), faccao: m.faccao ? n(m.faccao) : null })), conselho: o.conselho.map(n), recursos: o.recursos, territorios: o.territorios.map(n), reputacao: o.reputacao, faccoes: Object.values(o.faccoes).map((f) => ({ lider: n(f.lider), motivo: f.motivo, apoio: apoioDaFaccao(N.estadoInterno, nome, f.lider) })), lideres: o.lideres.map((l) => ({ ...l, lider: n(l.lider), derrubado: l.derrubado ? n(l.derrubado) : void 0 })), decisoes: o.decisoes };
   }
 
+  // engine/src/acordos.js
+  var ESTADOS_ACORDO = Object.freeze(["proposto", "aceito", "em_curso", "cumprido", "quebrado", "renegociado", "vencido"]);
+  var ACORDO_FINAIS = Object.freeze(["cumprido", "quebrado", "vencido"]);
+  var ACORDO_VIGENTES = Object.freeze(["aceito", "em_curso", "renegociado"]);
+  var DE = { aceitar: ["proposto"], cumprir: ACORDO_VIGENTES, quebrar: ACORDO_VIGENTES, renegociar: ["proposto", ...ACORDO_VIGENTES], vencer: ACORDO_VIGENTES, garantir: ["proposto", ...ACORDO_VIGENTES], aderir: ["proposto", ...ACORDO_VIGENTES] };
+  var ACOES_ACORDO = {
+    propor_acordo: { pre: [{ tipo: "vivo", sujeito: "$agente" }], efe: [{ tipo: "acordo", objeto: "propor" }] },
+    aceitar_acordo: { pre: [{ tipo: "vivo", sujeito: "$agente" }, { tipo: "parte_acordo", sujeito: "$agente", objeto: "$acordo" }, { tipo: "acordo_estado", objeto: "$acordo", valor: "proposto" }], efe: [{ tipo: "acordo", objeto: "aceitar" }] },
+    aderir_acordo: { pre: [{ tipo: "vivo", sujeito: "$paciente" }], efe: [{ tipo: "acordo", objeto: "aderir" }] },
+    dar_garantia: { pre: [{ tipo: "parte_acordo", sujeito: "$agente", objeto: "$acordo" }], efe: [{ tipo: "acordo", objeto: "garantir" }] },
+    cumprir_prestacao: { pre: [{ tipo: "parte_acordo", sujeito: "$agente", objeto: "$acordo" }, { tipo: "acordo_estado", objeto: "$acordo", valor: "vigente" }], efe: [{ tipo: "acordo", objeto: "cumprir" }] },
+    quebrar_acordo: { pre: [{ tipo: "parte_acordo", sujeito: "$agente", objeto: "$acordo" }, { tipo: "acordo_estado", objeto: "$acordo", valor: "vigente" }], efe: [{ tipo: "acordo", objeto: "quebrar" }] },
+    renegociar_acordo: { pre: [{ tipo: "parte_acordo", sujeito: "$agente", objeto: "$acordo" }], efe: [{ tipo: "acordo", objeto: "renegociar" }] },
+    vencer_acordo: { pre: [{ tipo: "acordo_estado", objeto: "$acordo", valor: "vigente" }], efe: [{ tipo: "acordo", objeto: "vencer" }] }
+  };
+  var parte = (a, id) => !!a && a.partes.includes(id);
+  var vivo = (estado2) => ACORDO_VIGENTES.includes(estado2);
+  function aplicarAcordo(E2, op2, p, ev) {
+    const A = E2.acordos || (E2.acordos = {});
+    const cap6 = ev.instante?.cap ?? null;
+    const id = p.acordo;
+    if (!id) return;
+    const marcar = (a2, estado2, extra = {}) => {
+      a2.historico.push({ estado: estado2, cap: cap6, evento: ev.id ?? null, por: p.agente ?? null, motivo: p.motivo ?? null, ...extra });
+      if (a2.historico.length > 30) a2.historico.splice(1, 1);
+      if (estado2 !== a2.estado && ESTADOS_ACORDO.includes(estado2)) a2.estado = estado2;
+    };
+    if (op2 === "propor") {
+      if (A[id] && !ACORDO_FINAIS.includes(A[id].estado)) return;
+      const partes2 = [p.agente, p.destinatario ?? p.paciente].filter(Boolean);
+      A[id] = { id, partes: partes2, proponente: p.agente, prestacoes: [], prazo: p.prazo != null ? Number(p.prazo) : null, garantias: [], testemunhas: [...new Set(ev.testemunhas || [])], estado: "proposto", desde: cap6, historico: [] };
+      if (p.prestacao) A[id].prestacoes.push({ de: p.agente, para: partes2[1] ?? null, oque: String(p.prestacao), feita: false, em: null });
+      if (p.contrapartida && partes2[1]) A[id].prestacoes.push({ de: partes2[1], para: p.agente, oque: String(p.contrapartida), feita: false, em: null, contrapartida: true });
+      if (p.garantia) A[id].garantias.push({ de: p.agente, oque: String(p.garantia) });
+      marcar(A[id], "proposto");
+      return;
+    }
+    const a = A[id];
+    if (!a) return;
+    if (DE[op2] && !DE[op2].includes(a.estado)) {
+      a.historico.push({ estado: a.estado, cap: cap6, evento: ev.id ?? null, por: p.agente ?? null, recusado: op2, motivo: `não dá para ${op2} um acordo ${a.estado}` });
+      return;
+    }
+    for (const t3 of ev.testemunhas || []) if (!a.testemunhas.includes(t3)) a.testemunhas.push(t3);
+    switch (op2) {
+      case "aderir": {
+        const q = p.paciente;
+        if (q && !a.partes.includes(q)) {
+          a.partes.push(q);
+          if (p.prestacao) a.prestacoes.push({ de: q, para: p.destinatario ?? a.proponente, oque: String(p.prestacao), feita: false, em: null });
+        }
+        marcar(a, a.estado, { aderiu: q });
+        break;
+      }
+      case "aceitar":
+        marcar(a, "aceito");
+        break;
+      case "garantir":
+        a.garantias.push({ de: p.agente, oque: String(p.garantia ?? "a palavra") });
+        marcar(a, a.estado, { garantia: String(p.garantia ?? "a palavra") });
+        break;
+      case "cumprir": {
+        const x = a.prestacoes.find((y) => y.de === p.agente && !y.feita && (!p.prestacao || y.oque === String(p.prestacao)));
+        if (x) {
+          x.feita = true;
+          x.em = ev.id ?? null;
+          x.cap = cap6;
+        }
+        marcar(a, a.prestacoes.length && a.prestacoes.every((y) => y.feita) ? "cumprido" : "em_curso", { prestacao: x?.oque ?? null });
+        break;
+      }
+      case "quebrar":
+        a.quebradoPor = p.agente ?? null;
+        marcar(a, "quebrado");
+        break;
+      case "renegociar": {
+        const antes = { prazo: a.prazo, prestacoes: a.prestacoes.map((y) => ({ ...y })) };
+        if (p.prazo != null) a.prazo = Number(p.prazo);
+        if (p.prestacao) {
+          const x = a.prestacoes.find((y) => y.de === p.agente && !y.feita);
+          if (x) x.oque = String(p.prestacao);
+          else a.prestacoes.push({ de: p.agente, para: a.partes.find((q) => q !== p.agente) ?? null, oque: String(p.prestacao), feita: false, em: null });
+        }
+        if (p.contrapartida) {
+          const outro = a.partes.find((q) => q !== p.agente);
+          const x = a.prestacoes.find((y) => y.de === outro && !y.feita);
+          if (x) x.oque = String(p.contrapartida);
+          else if (outro) a.prestacoes.push({ de: outro, para: p.agente, oque: String(p.contrapartida), feita: false, em: null, contrapartida: true });
+        }
+        marcar(a, a.estado === "proposto" ? "proposto" : "renegociado", { antes });
+        break;
+      }
+      case "vencer":
+        marcar(a, "vencido");
+        break;
+    }
+  }
+  function checarAcordo(E2, tipo, s, o, valor) {
+    const a = E2.acordos?.[o];
+    if (tipo === "parte_acordo") return parte(a, s);
+    if (tipo === "acordo_estado") return !!a && (valor === "vigente" ? vivo(a.estado) : a.estado === valor);
+    return true;
+  }
+  function acordo(N, chaveOuId) {
+    const id = String(chaveOuId).startsWith("ent_") ? chaveOuId : N.acharEntidade?.("acordo:" + chaveOuId) ?? chaveOuId;
+    const a = N.estadoInterno.acordos?.[id];
+    if (!a) return null;
+    const n = (x) => x == null ? null : N.entidadePorId(x)?.nome ?? x;
+    return {
+      id,
+      nome: n(id),
+      partes: a.partes.map(n),
+      proponente: n(a.proponente),
+      prestacoes: a.prestacoes.map((x) => ({ de: n(x.de), para: n(x.para), oque: x.oque, feita: x.feita, cap: x.cap ?? null, contrapartida: !!x.contrapartida })),
+      prazo: a.prazo,
+      garantias: a.garantias.map((g) => ({ de: n(g.de), oque: g.oque })),
+      testemunhas: a.testemunhas.map(n),
+      estado: a.estado,
+      desde: a.desde,
+      quebradoPor: n(a.quebradoPor ?? null),
+      historico: a.historico.map((h) => ({ ...h, por: n(h.por) }))
+    };
+  }
+  function acordosPendentes(N, { cap: cap6 = null, de = null } = {}) {
+    const out = [];
+    for (const [id, a] of Object.entries(N.estadoInterno.acordos || {})) {
+      if (!vivo(a.estado)) continue;
+      const quem = de != null ? N.acharEntidade?.("pers:" + de) ?? de : null;
+      if (quem && !a.partes.includes(quem)) continue;
+      out.push({ ...acordo(N, id), falta: a.prestacoes.filter((x) => !x.feita).map((x) => ({ de: N.entidadePorId(x.de)?.nome ?? x.de, oque: x.oque })), restam: a.prazo != null && cap6 != null ? a.prazo - cap6 : null });
+    }
+    return out;
+  }
+  function vencerAcordos(N, cap6, { causas = [] } = {}) {
+    const out = [];
+    for (const [id, a] of Object.entries(N.estadoInterno.acordos || {})) if (vivo(a.estado) && a.prazo != null && cap6 > a.prazo) {
+      const ev = N.emitir("vencer_acordo", { acordo: id, motivo: `o prazo (capítulo ${a.prazo}) passou sem tudo cumprido` }, { causas, intencao: `o acordo ${N.entidadePorId(id)?.nome ?? id} venceu` });
+      if (ev) out.push(ev);
+    }
+    return out;
+  }
+  function criarPendenciasDeAcordo(N, MEM, { chaveDe = (id) => String(N.entidadePorId(id)?.chave ?? id).replace(/^pers:/, "") } = {}) {
+    const gravados = {};
+    const reg = { gravadas: 0, resolvidas: 0 };
+    function sincronizar(cap6 = null) {
+      for (const [id, a] of Object.entries(N.estadoInterno.acordos || {})) {
+        const g = gravados[id] || (gravados[id] = {});
+        const nome = N.entidadePorId(id)?.nome ?? id;
+        if (vivo(a.estado)) for (const p of a.partes) {
+          const dono2 = chaveDe(p);
+          if (g[dono2] != null) continue;
+          const outros = a.partes.filter((q) => q !== p).map(chaveDe);
+          const deve = a.prestacoes.filter((x) => x.de === p && !x.feita).map((x) => x.oque);
+          const recebe = a.prestacoes.filter((x) => x.para === p && !x.feita).map((x) => x.oque);
+          const e = MEM.gravar(dono2, { cap: cap6 ?? a.desde, oque: `acordo ${nome}: ${deve.length ? "deve " + deve.join(", ") : "nada a dar"}${recebe.length ? "; espera " + recebe.join(", ") : ""}${a.prazo != null ? ` até o capítulo ${a.prazo}` : ""}`, com: outros, tema: "acordo", resultado: "pendente", importancia: 0.7, pendente: true, acordo: id });
+          g[dono2] = e.idx;
+          reg.gravadas++;
+        }
+        else if (ACORDO_FINAIS.includes(a.estado)) for (const [dono2, idx] of Object.entries(g)) {
+          if (idx == null) continue;
+          if (MEM.resolverPendente(dono2, idx)) reg.resolvidas++;
+          g[dono2] = null;
+        }
+      }
+      return { ...reg };
+    }
+    return { sincronizar, get registro() {
+      return { ...reg };
+    }, episodios: (id) => ({ ...gravados[id] || {} }) };
+  }
+
   // engine/src/espaco-tempo.js
   var TIPOS_LUGAR = ["universo", "regiao", "cidade", "edificio", "comodo", "lugar"];
   var MEIOS = { a_pe: 1, cavalo: 0.35, carroca: 0.6, barco: 0.5, carro: 0.12, trem: 0.1, voo: 0.05 };
@@ -12539,8 +12720,8 @@ N11.extincao 0.5: sumir desaparecer
     mudar_posto: { pre: [], efe: [{ tipo: "estado", sujeito: "$paciente", objeto: "posto", valor: "$posto" }] },
     ganhar_influencia: { pre: [], efe: [{ tipo: "incrementa", sujeito: "$paciente", objeto: "influencia", valor: "$valor" }] }
   };
-  var CONDICOES = /* @__PURE__ */ new Set(["vivo", "ferido", "livre_ou_dono", "existe", "cabe", "portador", "estado_igual", "minimo", "sabe", "no_lugar", "nao_ferido", "maximo", "lei", "membro", "caixa", "apoio_faccao", "saldo"]);
-  var EFEITOS = /* @__PURE__ */ new Set(["esta_em", "dono", "estado", "fisico", "sabe", "cre", "revisa", "refuta", "relacao", "objetivo", "tentou", "contido", "proprietario", "devolve", "destruido", "incrementa", "tempo_corpo", "et", "segredo", "habilidade", "ensino", "org"]);
+  var CONDICOES = /* @__PURE__ */ new Set(["vivo", "ferido", "livre_ou_dono", "existe", "cabe", "portador", "estado_igual", "minimo", "sabe", "no_lugar", "nao_ferido", "maximo", "lei", "membro", "caixa", "apoio_faccao", "saldo", "parte_acordo", "acordo_estado"]);
+  var EFEITOS = /* @__PURE__ */ new Set(["esta_em", "dono", "estado", "fisico", "sabe", "cre", "revisa", "refuta", "relacao", "objetivo", "tentou", "contido", "proprietario", "devolve", "destruido", "incrementa", "tempo_corpo", "et", "segredo", "habilidade", "ensino", "org", "acordo"]);
   var congelar = (o) => {
     if (o && typeof o === "object" && !Object.isFrozen(o)) {
       Object.freeze(o);
@@ -12727,6 +12908,10 @@ N11.extincao 0.5: sumir desaparecer
         case "et":
           aplicarEspacoTempo(E2, o, ev.papeis || {});
           break;
+        case "acordo":
+          aplicarAcordo(E2, o, ev.papeis || {}, ev);
+          break;
+        // P18-E-01
         case "org":
           aplicarColetivo(E2, o, ev.papeis || {}, ev);
           break;
@@ -12844,7 +13029,7 @@ N11.extincao 0.5: sumir desaparecer
     const rejeitados = [];
     const AUD = { violacoes: 0, rejeitados: 0, porTipo: {}, exemplos: [] };
     const entidadesFora = /* @__PURE__ */ new Map();
-    const ops = new Map(Object.entries({ ...ACOES, ...ACOES_ESPACO_TEMPO, ...ACOES_COLETIVAS }));
+    const ops = new Map(Object.entries({ ...ACOES, ...ACOES_ESPACO_TEMPO, ...ACOES_COLETIVAS, ...ACOES_ACORDO }));
     let entTx = [];
     const LEITURA = { set() {
       throw new TypeError("histórico do núcleo é somente leitura");
@@ -13012,7 +13197,10 @@ N11.extincao 0.5: sumir desaparecer
         case "apoio_faccao":
         case "saldo":
           return checarColetivo(E2, c2.tipo, s, o, resolver2(c2.valor, papeis));
-        // v4.36 · P05-G
+        case "parte_acordo":
+        case "acordo_estado":
+          return checarAcordo(E2, c2.tipo, s, o, resolver2(c2.valor, papeis));
+        // P18-E-01 // v4.36 · P05-G
         case "lei":
           return false;
         // v4.10 · P03-D-06: o universo proíbe o operador (a lei vem do pacote)
@@ -13195,7 +13383,7 @@ N11.extincao 0.5: sumir desaparecer
       const papeis = {};
       for (const [k, v2] of Object.entries(papeis0)) {
         if (v2 == null) continue;
-        papeis[k] = typeof v2 === "string" && v2.startsWith("ent_") && entidades.has(v2) ? v2 : ["agente", "paciente", "destinatario"].includes(k) ? pers(v2) : ["local", "destino", "origem", "pai"].includes(k) ? entidade("lugar:" + v2, { classe: "lugar", nome: v2 }) : ["objeto", "recipiente"].includes(k) && typeof v2 === "object" && v2.instancia ? (papeis.local = entidade("lugar:" + v2.lugar, { classe: "lugar", nome: v2.lugar }), idDaInstancia(v2)) : k === "objeto" && typeof v2 === "object" ? (papeis.local = entidade("lugar:" + v2.lugar, { classe: "lugar", nome: v2.lugar }), entidade(`obj:${v2.lugar}#${v2.nome}`, { classe: "objeto", nome: v2.nome, prototipo: v2.nome })) : k === "objetivo" && typeof v2 === "object" ? entidade("obj_" + v2.id, { classe: "objetivo", nome: v2.descricao, tipoObjetivo: v2.tipo || "objetivo", dono: v2.dono ? pers(v2.dono) : null }) : v2;
+        papeis[k] = typeof v2 === "string" && v2.startsWith("ent_") && entidades.has(v2) ? v2 : k === "acordo" ? entidade("acordo:" + v2, { classe: "acordo", nome: String(v2) }) : ["agente", "paciente", "destinatario"].includes(k) ? pers(v2) : ["local", "destino", "origem", "pai"].includes(k) ? entidade("lugar:" + v2, { classe: "lugar", nome: v2 }) : ["objeto", "recipiente"].includes(k) && typeof v2 === "object" && v2.instancia ? (papeis.local = entidade("lugar:" + v2.lugar, { classe: "lugar", nome: v2.lugar }), idDaInstancia(v2)) : k === "objeto" && typeof v2 === "object" ? (papeis.local = entidade("lugar:" + v2.lugar, { classe: "lugar", nome: v2.lugar }), entidade(`obj:${v2.lugar}#${v2.nome}`, { classe: "objeto", nome: v2.nome, prototipo: v2.nome })) : k === "objetivo" && typeof v2 === "object" ? entidade("obj_" + v2.id, { classe: "objetivo", nome: v2.descricao, tipoObjetivo: v2.tipo || "objetivo", dono: v2.dono ? pers(v2.dono) : null }) : v2;
       }
       return papeis;
     }
@@ -13385,6 +13573,8 @@ N11.extincao 0.5: sumir desaparecer
         }
         return cad;
       },
+      acordosPendentes: (opt) => acordosPendentes({ estadoInterno: E2, entidadePorId: (x) => entidades.get(x), acharEntidade: (k) => porChave.get(k) ?? null }, opt),
+      /* P18-E-01 */
       promessasPendentes: () => Object.entries(E2.objetivos).filter(([id, est]) => !["concluido", "frustrado", "abandonado", "cancelado", "cumprido"].includes(est) && entidades.get(id)?.tipoObjetivo === "promessa").map(([id]) => nomeDe(id)),
       objetivosAtivos: (dono2 = null) => Object.entries(E2.objetivos).filter(([id, est]) => !["concluido", "frustrado", "abandonado", "cancelado", "cumprido"].includes(est) && (!dono2 || entidades.get(id)?.dono === dono2)).map(([id]) => ({ objetivo: nomeDe(id), tipo: entidades.get(id)?.tipoObjetivo })),
       dependentesDe: (fato) => log.filter((ev) => ev.papeis.fato && String(ev.papeis.fato).includes(fato)).map((ev) => ({ id: ev.id, tipo: ev.tipo, cap: ev.instante.cap })),
@@ -13542,6 +13732,7 @@ N11.extincao 0.5: sumir desaparecer
         if (v2 == null) return null;
         const t3 = String(v2);
         if (t3.startsWith("ent_")) return entidades.has(t3) ? t3 : null;
+        if (t3.includes(":") && porChave.has(t3)) return porChave.get(t3);
         const k = porChave.get("pers:" + t3);
         if (k) return k;
         for (const e of entidades.values()) if (e.nome === t3) return e.id;
@@ -13672,7 +13863,7 @@ N11.extincao 0.5: sumir desaparecer
   }
 
   // engine/src/acoes.js
-  var vivo = (p = "agente") => ({ tipo: "vivo", sujeito: "$" + p });
+  var vivo2 = (p = "agente") => ({ tipo: "vivo", sujeito: "$" + p });
   var naoFerido = (p = "agente") => ({ tipo: "nao_ferido", sujeito: "$" + p });
   var temObj = (p = "agente", o = "objeto") => ({ tipo: "portador", sujeito: "$" + p, objeto: "$" + o });
   var existe = (o = "objeto") => ({ tipo: "existe", sujeito: "$" + o });
@@ -13695,95 +13886,95 @@ N11.extincao 0.5: sumir desaparecer
   var FAMILIAS3 = ["movimento", "manipulacao", "percepcao", "comunicacao", "cognicao", "aprendizado", "producao", "economia", "sociedade", "poder", "investigacao", "emocao", "relacoes", "organizacao", "conhecimento"];
   var OPERADORES = [
     // ── movimento
-    op("caminhar", "movimento", { papeis: { destino: P(["lugar"]) }, pre: [vivo()], efe: [em("agente", "destino")], duracao: { min: 1, max: 3, unidade: "momento" }, custo: { energia: 3 }, interrupcao: ["ferido(agente)"], realizacoes: ["{agente} caminhou até {destino}.", "{agente} foi a pé até {destino}."] }),
-    op("viajar", "movimento", { categoria: "parametrizado", papeis: { destino: P(["lugar"]), instrumento: P(["objeto", "texto"], false) }, pre: [vivo(), naoFerido(), ...descansado()], efe: [em("agente", "destino")], duracao: { min: 1, max: 5, unidade: "dia" }, custo: { energia: 20, tempo: 1 }, risco: 0.1, probabilidade: 0.9, falha: [estado("agente", "atrasado", true)], interrupcao: ["ferido(agente)", "tempestade"], realizacoes: ["{agente} viajou até {destino}{ de instrumento}.", "Foram dias de estrada até {destino}."] }),
-    op("fugir", "movimento", { papeis: { destino: P(["lugar"]), paciente: P(["personagem"], false) }, pre: [vivo()], efe: [em("agente", "destino"), estado("agente", "fugitivo", true)], custo: { energia: 15 }, risco: 0.3, probabilidade: 0.7, falha: [{ tipo: "fisico", sujeito: "$agente", objeto: "ferido", valor: true }], consequencias: ["quem perseguia passa a procurar"], realizacoes: ["{agente} fugiu para {destino}.", "Sem olhar para trás, {agente} correu até {destino}."] }),
-    op("seguir", "movimento", { papeis: { paciente: P(["personagem"]), destino: P(["lugar"]) }, pre: [vivo(), vivo("paciente")], efe: [em("agente", "destino")], observavel: "oculto", risco: 0.15, probabilidade: 0.85, realizacoes: ["{agente} seguiu {paciente} sem ser visto até {destino}."] }),
-    op("alcancar", "movimento", { papeis: { paciente: P(["personagem"]) }, pre: [vivo(), vivo("paciente")], efe: [estado("agente", "alcancou", "$paciente")], probabilidade: 0.7, realizacoes: ["{agente} alcançou {paciente}."] }),
+    op("caminhar", "movimento", { papeis: { destino: P(["lugar"]) }, pre: [vivo2()], efe: [em("agente", "destino")], duracao: { min: 1, max: 3, unidade: "momento" }, custo: { energia: 3 }, interrupcao: ["ferido(agente)"], realizacoes: ["{agente} caminhou até {destino}.", "{agente} foi a pé até {destino}."] }),
+    op("viajar", "movimento", { categoria: "parametrizado", papeis: { destino: P(["lugar"]), instrumento: P(["objeto", "texto"], false) }, pre: [vivo2(), naoFerido(), ...descansado()], efe: [em("agente", "destino")], duracao: { min: 1, max: 5, unidade: "dia" }, custo: { energia: 20, tempo: 1 }, risco: 0.1, probabilidade: 0.9, falha: [estado("agente", "atrasado", true)], interrupcao: ["ferido(agente)", "tempestade"], realizacoes: ["{agente} viajou até {destino}{ de instrumento}.", "Foram dias de estrada até {destino}."] }),
+    op("fugir", "movimento", { papeis: { destino: P(["lugar"]), paciente: P(["personagem"], false) }, pre: [vivo2()], efe: [em("agente", "destino"), estado("agente", "fugitivo", true)], custo: { energia: 15 }, risco: 0.3, probabilidade: 0.7, falha: [{ tipo: "fisico", sujeito: "$agente", objeto: "ferido", valor: true }], consequencias: ["quem perseguia passa a procurar"], realizacoes: ["{agente} fugiu para {destino}.", "Sem olhar para trás, {agente} correu até {destino}."] }),
+    op("seguir", "movimento", { papeis: { paciente: P(["personagem"]), destino: P(["lugar"]) }, pre: [vivo2(), vivo2("paciente")], efe: [em("agente", "destino")], observavel: "oculto", risco: 0.15, probabilidade: 0.85, realizacoes: ["{agente} seguiu {paciente} sem ser visto até {destino}."] }),
+    op("alcancar", "movimento", { papeis: { paciente: P(["personagem"]) }, pre: [vivo2(), vivo2("paciente")], efe: [estado("agente", "alcancou", "$paciente")], probabilidade: 0.7, realizacoes: ["{agente} alcançou {paciente}."] }),
     // ── corpo (v4.10 · P03-D-02): o tempo passa no corpo; comer e dormir zeram fome e sono; ferimento tem gravidade
     op("passar_tempo", "movimento", { papeis: { horas: P(["numero"]) }, pre: [], efe: [{ tipo: "tempo_corpo", sujeito: "$agente", valor: "$horas" }], observavel: "oculto", realizacoes: ["As horas passaram para {agente}."] }),
     // v4.10 · P03-D-05: nível de detalhe — fora de cena o personagem vive em nível agregado (rotina: come e dorme); ao voltar
     // à cena recebe de uma vez o que passou (ferimento grave cura pelos dias), coerente com a simulação detalhada
     op("viver_fora_de_cena", "movimento", { papeis: { horas: P(["numero"]), dia: P(["numero"]) }, pre: [], efe: [{ tipo: "tempo_corpo", sujeito: "$agente", valor: "$horas", rotina: true }, estado("agente", "vistoDia", "$dia")], observavel: "oculto", realizacoes: ["O tempo passou para {agente} longe dali."] }),
-    op("comer", "producao", { papeis: { objeto: P(["objeto", "texto"], false) }, pre: [vivo()], efe: [estado("agente", "fome", 0)], realizacoes: ["{agente} comeu.", "{agente} matou a fome."] }),
-    op("dormir", "emocao", { papeis: {}, pre: [vivo()], efe: [estado("agente", "sono", 0)], duracao: { min: 6, max: 9, unidade: "hora" }, realizacoes: ["{agente} dormiu.", "{agente} caiu no sono."] }),
-    op("ferir_gravemente", "manipulacao", { papeis: { paciente: P(["personagem"]), grau: P(["numero"]) }, pre: [vivo(), vivo("paciente")], efe: [{ tipo: "fisico", sujeito: "$paciente", objeto: "ferido", valor: true }, estado("paciente", "gravidade", "$grau")], realizacoes: ["{agente} feriu {paciente}."] }),
+    op("comer", "producao", { papeis: { objeto: P(["objeto", "texto"], false) }, pre: [vivo2()], efe: [estado("agente", "fome", 0)], realizacoes: ["{agente} comeu.", "{agente} matou a fome."] }),
+    op("dormir", "emocao", { papeis: {}, pre: [vivo2()], efe: [estado("agente", "sono", 0)], duracao: { min: 6, max: 9, unidade: "hora" }, realizacoes: ["{agente} dormiu.", "{agente} caiu no sono."] }),
+    op("ferir_gravemente", "manipulacao", { papeis: { paciente: P(["personagem"]), grau: P(["numero"]) }, pre: [vivo2(), vivo2("paciente")], efe: [{ tipo: "fisico", sujeito: "$paciente", objeto: "ferido", valor: true }, estado("paciente", "gravidade", "$grau")], realizacoes: ["{agente} feriu {paciente}."] }),
     // ── manipulação
-    op("pegar_coisa", "manipulacao", { papeis: { objeto: P(["objeto"]) }, pre: [vivo(), existe(), livre()], efe: [dono("objeto", "agente")], realizacoes: ["{agente} pegou {objeto}.", "{agente} recolheu {objeto} do chão."] }),
-    op("entregar", "manipulacao", { categoria: "composto", papeis: { objeto: P(["objeto"]), destinatario: P(["personagem"]) }, pre: [vivo(), temObj(), junto("agente", "destinatario")], efe: [dono("objeto", "destinatario")], passos: [{ op: "pegar_coisa", papeis: { objeto: "objeto" }, seNecessario: true }, { op: "dar", papeis: { objeto: "objeto", destinatario: "destinatario" } }], realizacoes: ["{agente} entregou {objeto} a {destinatario}."] }),
-    op("dar", "manipulacao", { papeis: { objeto: P(["objeto"]), destinatario: P(["personagem"]) }, pre: [vivo(), temObj()], efe: [dono("objeto", "destinatario")], realizacoes: ["{agente} deu {objeto} a {destinatario}.", "{agente} pôs {objeto} nas mãos de {destinatario}."] }),
-    op("carregar", "manipulacao", { papeis: { objeto: P(["objeto"]), destino: P(["lugar"]) }, pre: [vivo(), temObj(), naoFerido()], efe: [em("agente", "destino")], custo: { energia: 8 }, realizacoes: ["{agente} carregou {objeto} até {destino}."] }),
-    op("guardar_coisa", "manipulacao", { papeis: { objeto: P(["objeto"]), recipiente: P(["objeto"]) }, pre: [vivo(), existe(), existe("recipiente"), { tipo: "cabe", sujeito: "$objeto", objeto: "$recipiente" }], efe: [{ tipo: "contido", sujeito: "$objeto", objeto: "$recipiente" }], realizacoes: ["{agente} guardou {objeto} dentro de {recipiente}."] }),
-    op("quebrar", "manipulacao", { papeis: { objeto: P(["objeto"]) }, pre: [vivo(), existe()], efe: [{ tipo: "destruido", sujeito: "$objeto" }], risco: 0.05, consequencias: ["o dono pode cobrar"], realizacoes: ["{agente} quebrou {objeto}.", "{objeto} se partiu nas mãos de {agente}."] }),
+    op("pegar_coisa", "manipulacao", { papeis: { objeto: P(["objeto"]) }, pre: [vivo2(), existe(), livre()], efe: [dono("objeto", "agente")], realizacoes: ["{agente} pegou {objeto}.", "{agente} recolheu {objeto} do chão."] }),
+    op("entregar", "manipulacao", { categoria: "composto", papeis: { objeto: P(["objeto"]), destinatario: P(["personagem"]) }, pre: [vivo2(), temObj(), junto("agente", "destinatario")], efe: [dono("objeto", "destinatario")], passos: [{ op: "pegar_coisa", papeis: { objeto: "objeto" }, seNecessario: true }, { op: "dar", papeis: { objeto: "objeto", destinatario: "destinatario" } }], realizacoes: ["{agente} entregou {objeto} a {destinatario}."] }),
+    op("dar", "manipulacao", { papeis: { objeto: P(["objeto"]), destinatario: P(["personagem"]) }, pre: [vivo2(), temObj()], efe: [dono("objeto", "destinatario")], realizacoes: ["{agente} deu {objeto} a {destinatario}.", "{agente} pôs {objeto} nas mãos de {destinatario}."] }),
+    op("carregar", "manipulacao", { papeis: { objeto: P(["objeto"]), destino: P(["lugar"]) }, pre: [vivo2(), temObj(), naoFerido()], efe: [em("agente", "destino")], custo: { energia: 8 }, realizacoes: ["{agente} carregou {objeto} até {destino}."] }),
+    op("guardar_coisa", "manipulacao", { papeis: { objeto: P(["objeto"]), recipiente: P(["objeto"]) }, pre: [vivo2(), existe(), existe("recipiente"), { tipo: "cabe", sujeito: "$objeto", objeto: "$recipiente" }], efe: [{ tipo: "contido", sujeito: "$objeto", objeto: "$recipiente" }], realizacoes: ["{agente} guardou {objeto} dentro de {recipiente}."] }),
+    op("quebrar", "manipulacao", { papeis: { objeto: P(["objeto"]) }, pre: [vivo2(), existe()], efe: [{ tipo: "destruido", sujeito: "$objeto" }], risco: 0.05, consequencias: ["o dono pode cobrar"], realizacoes: ["{agente} quebrou {objeto}.", "{objeto} se partiu nas mãos de {agente}."] }),
     // ── verbos que a prosa aplica às coisas do mundo (P03-B-01): `mundo` diz quais infinitivos realizam o operador, qual
     // evento o núcleo recebe e o que muda na instância — mundo.js e obra.js leem daqui (antes eram tabelas próprias)
-    op("acender", "manipulacao", { papeis: { objeto: P(["objeto"]) }, pre: [vivo()], efe: [estado("objeto", "aceso", true)], mundo: { verbos: ["acender"], evento: "acender", estado: { aceso: true } }, realizacoes: ["{agente} acendeu {objeto}."] }),
-    op("apagar", "manipulacao", { papeis: { objeto: P(["objeto"]) }, pre: [vivo()], efe: [estado("objeto", "aceso", false)], mundo: { verbos: ["apagar"], evento: "apagar", estado: { aceso: false } }, realizacoes: ["{agente} apagou {objeto}."] }),
-    op("abrir", "manipulacao", { papeis: { objeto: P(["objeto"]) }, pre: [vivo()], efe: [estado("objeto", "aberto", true)], mundo: { verbos: ["abrir"], evento: "abrir", estado: { aberto: true } }, realizacoes: ["{agente} abriu {objeto}."] }),
-    op("fechar", "manipulacao", { papeis: { objeto: P(["objeto"]) }, pre: [vivo()], efe: [estado("objeto", "aberto", false)], mundo: { verbos: ["fechar"], evento: "fechar", estado: { aberto: false } }, realizacoes: ["{agente} fechou {objeto}."] }),
-    op("pegar", "manipulacao", { papeis: { objeto: P(["objeto"]) }, pre: [vivo(), existe(), livre()], efe: [dono("objeto", "agente")], mundo: { verbos: ["pegar", "segurar", "guardar", "recolher", "esconder", "erguer"], evento: "pegar", posse: "agente" }, realizacoes: ["{agente} pegou {objeto}."] }),
-    op("largar", "manipulacao", { papeis: { objeto: P(["objeto"]) }, pre: [vivo()], efe: [dono("objeto", null)], mundo: { verbos: ["largar", "devolver", "chutar", "espalhar"], evento: "largar", posse: null }, realizacoes: ["{agente} largou {objeto}."] }),
+    op("acender", "manipulacao", { papeis: { objeto: P(["objeto"]) }, pre: [vivo2()], efe: [estado("objeto", "aceso", true)], mundo: { verbos: ["acender"], evento: "acender", estado: { aceso: true } }, realizacoes: ["{agente} acendeu {objeto}."] }),
+    op("apagar", "manipulacao", { papeis: { objeto: P(["objeto"]) }, pre: [vivo2()], efe: [estado("objeto", "aceso", false)], mundo: { verbos: ["apagar"], evento: "apagar", estado: { aceso: false } }, realizacoes: ["{agente} apagou {objeto}."] }),
+    op("abrir", "manipulacao", { papeis: { objeto: P(["objeto"]) }, pre: [vivo2()], efe: [estado("objeto", "aberto", true)], mundo: { verbos: ["abrir"], evento: "abrir", estado: { aberto: true } }, realizacoes: ["{agente} abriu {objeto}."] }),
+    op("fechar", "manipulacao", { papeis: { objeto: P(["objeto"]) }, pre: [vivo2()], efe: [estado("objeto", "aberto", false)], mundo: { verbos: ["fechar"], evento: "fechar", estado: { aberto: false } }, realizacoes: ["{agente} fechou {objeto}."] }),
+    op("pegar", "manipulacao", { papeis: { objeto: P(["objeto"]) }, pre: [vivo2(), existe(), livre()], efe: [dono("objeto", "agente")], mundo: { verbos: ["pegar", "segurar", "guardar", "recolher", "esconder", "erguer"], evento: "pegar", posse: "agente" }, realizacoes: ["{agente} pegou {objeto}."] }),
+    op("largar", "manipulacao", { papeis: { objeto: P(["objeto"]) }, pre: [vivo2()], efe: [dono("objeto", null)], mundo: { verbos: ["largar", "devolver", "chutar", "espalhar"], evento: "largar", posse: null }, realizacoes: ["{agente} largou {objeto}."] }),
     // ── percepção
-    op("observar", "percepcao", { papeis: { tema: P(["personagem", "objeto", "lugar"]), fato: P(["texto"], false) }, pre: [vivo()], efe: [aprende("agente", "fato")], observavel: "oculto", realizacoes: ["{agente} observou {tema} com atenção.", "{agente} reparou em {tema}."] }),
-    op("ouvir", "percepcao", { papeis: { fato: P(["texto"]) }, pre: [vivo()], efe: [aprende("agente", "fato")], observavel: "oculto", realizacoes: ["{agente} ouviu que {fato}."] }),
-    op("reconhecer", "percepcao", { papeis: { paciente: P(["personagem"]), fato: P(["texto"]) }, pre: [vivo(), junto("agente", "paciente")], efe: [aprende("agente", "fato")], probabilidade: 0.8, realizacoes: ["{agente} reconheceu {paciente}."] }),
-    op("procurar", "percepcao", { papeis: { objeto: P(["objeto"]), local: P(["lugar"]) }, pre: [vivo()], efe: [estado("agente", "procurou", "$objeto")], duracao: { min: 1, max: 4, unidade: "momento" }, probabilidade: 0.6, falha: [estado("agente", "frustrado", true)], realizacoes: ["{agente} procurou {objeto} por {local}."] }),
+    op("observar", "percepcao", { papeis: { tema: P(["personagem", "objeto", "lugar"]), fato: P(["texto"], false) }, pre: [vivo2()], efe: [aprende("agente", "fato")], observavel: "oculto", realizacoes: ["{agente} observou {tema} com atenção.", "{agente} reparou em {tema}."] }),
+    op("ouvir", "percepcao", { papeis: { fato: P(["texto"]) }, pre: [vivo2()], efe: [aprende("agente", "fato")], observavel: "oculto", realizacoes: ["{agente} ouviu que {fato}."] }),
+    op("reconhecer", "percepcao", { papeis: { paciente: P(["personagem"]), fato: P(["texto"]) }, pre: [vivo2(), junto("agente", "paciente")], efe: [aprende("agente", "fato")], probabilidade: 0.8, realizacoes: ["{agente} reconheceu {paciente}."] }),
+    op("procurar", "percepcao", { papeis: { objeto: P(["objeto"]), local: P(["lugar"]) }, pre: [vivo2()], efe: [estado("agente", "procurou", "$objeto")], duracao: { min: 1, max: 4, unidade: "momento" }, probabilidade: 0.6, falha: [estado("agente", "frustrado", true)], realizacoes: ["{agente} procurou {objeto} por {local}."] }),
     // ── comunicação
-    op("perguntar", "comunicacao", { papeis: { paciente: P(["personagem"]), tema: P(["texto"]) }, pre: [vivo(), vivo("paciente"), junto()], efe: [estado("agente", "perguntou", "$tema")], realizacoes: ["{agente} perguntou a {paciente} sobre {tema}."] }),
-    op("explicar", "comunicacao", { papeis: { paciente: P(["personagem"]), fato: P(["texto"]) }, pre: [vivo(), sabe("agente", "fato"), junto()], efe: [aprende("paciente", "fato")], realizacoes: ["{agente} explicou a {paciente} que {fato}."] }),
-    op("ensinar", "comunicacao", { categoria: "parametrizado", papeis: { paciente: P(["personagem"]), tema: P(["texto"]) }, pre: [vivo(), junto(), minimo("agente", "dominio", 3)], efe: [soma("paciente", "dominio", 1)], duracao: { min: 1, max: 7, unidade: "dia" }, custo: { energia: 10, tempo: 1 }, realizacoes: ["{agente} ensinou {tema} a {paciente}."] }),
-    op("negociar", "comunicacao", { papeis: { paciente: P(["personagem"]), tema: P(["texto"]) }, pre: [vivo(), vivo("paciente"), junto()], efe: [estado("agente", "acordo", "$tema")], risco: 0.2, probabilidade: 0.5, falha: [rel("paciente", "agente", "confianca", -1)], realizacoes: ["{agente} negociou com {paciente} sobre {tema}."] }),
+    op("perguntar", "comunicacao", { papeis: { paciente: P(["personagem"]), tema: P(["texto"]) }, pre: [vivo2(), vivo2("paciente"), junto()], efe: [estado("agente", "perguntou", "$tema")], realizacoes: ["{agente} perguntou a {paciente} sobre {tema}."] }),
+    op("explicar", "comunicacao", { papeis: { paciente: P(["personagem"]), fato: P(["texto"]) }, pre: [vivo2(), sabe("agente", "fato"), junto()], efe: [aprende("paciente", "fato")], realizacoes: ["{agente} explicou a {paciente} que {fato}."] }),
+    op("ensinar", "comunicacao", { categoria: "parametrizado", papeis: { paciente: P(["personagem"]), tema: P(["texto"]) }, pre: [vivo2(), junto(), minimo("agente", "dominio", 3)], efe: [soma("paciente", "dominio", 1)], duracao: { min: 1, max: 7, unidade: "dia" }, custo: { energia: 10, tempo: 1 }, realizacoes: ["{agente} ensinou {tema} a {paciente}."] }),
+    op("negociar", "comunicacao", { papeis: { paciente: P(["personagem"]), tema: P(["texto"]) }, pre: [vivo2(), vivo2("paciente"), junto()], efe: [estado("agente", "acordo", "$tema")], risco: 0.2, probabilidade: 0.5, falha: [rel("paciente", "agente", "confianca", -1)], realizacoes: ["{agente} negociou com {paciente} sobre {tema}."] }),
     // ── cognição
-    op("deduzir", "cognicao", { papeis: { fato: P(["texto"]), evidencia: P(["texto"], false) }, pre: [vivo()], efe: [aprende("agente", "fato")], observavel: "oculto", probabilidade: 0.7, realizacoes: ["{agente} juntou as peças: {fato}."] }),
-    op("recordar", "cognicao", { papeis: { fato: P(["texto"]) }, pre: [vivo(), sabe("agente", "fato")], efe: [estado("agente", "lembrou", "$fato")], observavel: "oculto", realizacoes: ["{agente} lembrou que {fato}."] }),
-    op("suspeitar", "cognicao", { papeis: { paciente: P(["personagem"]), fato: P(["texto"]) }, pre: [vivo()], efe: [{ tipo: "cre", sujeito: "$agente", objeto: "$fato" }], observavel: "oculto", realizacoes: ["{agente} passou a suspeitar de {paciente}."] }),
-    op("comparar", "cognicao", { papeis: { tema: P(["objeto", "texto"]), objeto: P(["objeto", "texto"]) }, pre: [vivo()], efe: [estado("agente", "comparou", "$tema")], observavel: "oculto", realizacoes: ["{agente} comparou {tema} com {objeto}."] }),
+    op("deduzir", "cognicao", { papeis: { fato: P(["texto"]), evidencia: P(["texto"], false) }, pre: [vivo2()], efe: [aprende("agente", "fato")], observavel: "oculto", probabilidade: 0.7, realizacoes: ["{agente} juntou as peças: {fato}."] }),
+    op("recordar", "cognicao", { papeis: { fato: P(["texto"]) }, pre: [vivo2(), sabe("agente", "fato")], efe: [estado("agente", "lembrou", "$fato")], observavel: "oculto", realizacoes: ["{agente} lembrou que {fato}."] }),
+    op("suspeitar", "cognicao", { papeis: { paciente: P(["personagem"]), fato: P(["texto"]) }, pre: [vivo2()], efe: [{ tipo: "cre", sujeito: "$agente", objeto: "$fato" }], observavel: "oculto", realizacoes: ["{agente} passou a suspeitar de {paciente}."] }),
+    op("comparar", "cognicao", { papeis: { tema: P(["objeto", "texto"]), objeto: P(["objeto", "texto"]) }, pre: [vivo2()], efe: [estado("agente", "comparou", "$tema")], observavel: "oculto", realizacoes: ["{agente} comparou {tema} com {objeto}."] }),
     // ── aprendizado
-    op("estudar", "aprendizado", { papeis: { tema: P(["texto"]) }, pre: [vivo()], efe: [soma("agente", "dominio", 1)], duracao: { min: 1, max: 3, unidade: "dia" }, custo: { energia: 6, tempo: 1 }, realizacoes: ["{agente} estudou {tema}."] }),
-    op("praticar", "aprendizado", { categoria: "parametrizado", papeis: { tema: P(["texto"]) }, pre: [vivo(), naoFerido(), ...descansado()], efe: [soma("agente", "dominio", 1)], custo: { energia: 12 }, risco: 0.1, probabilidade: 0.8, falha: [soma("agente", "cansaco", 1)], realizacoes: ["{agente} praticou {tema} até o corpo pedir trégua."] }),
-    op("dominar", "aprendizado", { papeis: { tema: P(["texto"]) }, pre: [vivo(), minimo("agente", "dominio", 5)], efe: [estado("agente", "domina", "$tema")], realizacoes: ["{agente} enfim dominou {tema}."] }),
+    op("estudar", "aprendizado", { papeis: { tema: P(["texto"]) }, pre: [vivo2()], efe: [soma("agente", "dominio", 1)], duracao: { min: 1, max: 3, unidade: "dia" }, custo: { energia: 6, tempo: 1 }, realizacoes: ["{agente} estudou {tema}."] }),
+    op("praticar", "aprendizado", { categoria: "parametrizado", papeis: { tema: P(["texto"]) }, pre: [vivo2(), naoFerido(), ...descansado()], efe: [soma("agente", "dominio", 1)], custo: { energia: 12 }, risco: 0.1, probabilidade: 0.8, falha: [soma("agente", "cansaco", 1)], realizacoes: ["{agente} praticou {tema} até o corpo pedir trégua."] }),
+    op("dominar", "aprendizado", { papeis: { tema: P(["texto"]) }, pre: [vivo2(), minimo("agente", "dominio", 5)], efe: [estado("agente", "domina", "$tema")], realizacoes: ["{agente} enfim dominou {tema}."] }),
     // ── produção
-    op("fabricar", "producao", { papeis: { objeto: P(["objeto"]), recurso: P(["texto"], false) }, pre: [vivo()], efe: [dono("objeto", "agente"), estado("objeto", "feito", true)], recursos: ["material"], duracao: { min: 1, max: 5, unidade: "dia" }, custo: { energia: 15, tempo: 2 }, probabilidade: 0.8, realizacoes: ["{agente} fabricou {objeto}."] }),
-    op("reparar", "producao", { papeis: { objeto: P(["objeto"]) }, pre: [vivo(), existe()], efe: [estado("objeto", "quebrado", false)], probabilidade: 0.75, realizacoes: ["{agente} consertou {objeto}."] }),
-    op("modificar", "producao", { papeis: { objeto: P(["objeto"]), tema: P(["texto"]) }, pre: [vivo(), existe(), temObj()], efe: [estado("objeto", "modificado", "$tema")], realizacoes: ["{agente} modificou {objeto}: {tema}."] }),
-    op("cultivar", "producao", { papeis: { local: P(["lugar"]), tema: P(["texto"]) }, pre: [vivo()], efe: [soma("local", "colheita", 1)], duracao: { min: 7, max: 60, unidade: "dia" }, realizacoes: ["{agente} cultivou {tema} em {local}."] }),
+    op("fabricar", "producao", { papeis: { objeto: P(["objeto"]), recurso: P(["texto"], false) }, pre: [vivo2()], efe: [dono("objeto", "agente"), estado("objeto", "feito", true)], recursos: ["material"], duracao: { min: 1, max: 5, unidade: "dia" }, custo: { energia: 15, tempo: 2 }, probabilidade: 0.8, realizacoes: ["{agente} fabricou {objeto}."] }),
+    op("reparar", "producao", { papeis: { objeto: P(["objeto"]) }, pre: [vivo2(), existe()], efe: [estado("objeto", "quebrado", false)], probabilidade: 0.75, realizacoes: ["{agente} consertou {objeto}."] }),
+    op("modificar", "producao", { papeis: { objeto: P(["objeto"]), tema: P(["texto"]) }, pre: [vivo2(), existe(), temObj()], efe: [estado("objeto", "modificado", "$tema")], realizacoes: ["{agente} modificou {objeto}: {tema}."] }),
+    op("cultivar", "producao", { papeis: { local: P(["lugar"]), tema: P(["texto"]) }, pre: [vivo2()], efe: [soma("local", "colheita", 1)], duracao: { min: 7, max: 60, unidade: "dia" }, realizacoes: ["{agente} cultivou {tema} em {local}."] }),
     // ── economia
-    op("comprar", "economia", { papeis: { objeto: P(["objeto"]), paciente: P(["personagem"]), preco: P(["numero"]) }, pre: [vivo(), minimo("agente", "dinheiro", "$preco")], efe: [dono("objeto", "agente"), soma("agente", "dinheiro", "$preco", -1), soma("paciente", "dinheiro", "$preco")], realizacoes: ["{agente} comprou {objeto} de {paciente}."] }),
-    op("vender", "economia", { papeis: { objeto: P(["objeto"]), paciente: P(["personagem"]), preco: P(["numero"]) }, pre: [vivo(), temObj(), minimo("paciente", "dinheiro", "$preco")], efe: [dono("objeto", "paciente"), soma("agente", "dinheiro", "$preco"), soma("paciente", "dinheiro", "$preco", -1)], realizacoes: ["{agente} vendeu {objeto} a {paciente}."] }),
-    op("emprestar_dinheiro", "economia", { papeis: { paciente: P(["personagem"]), preco: P(["numero"]) }, pre: [vivo(), minimo("agente", "dinheiro", "$preco")], efe: [soma("agente", "dinheiro", "$preco", -1), soma("paciente", "dinheiro", "$preco"), soma("paciente", "divida", "$preco")], consequencias: ["dívida a cobrar"], realizacoes: ["{agente} emprestou dinheiro a {paciente}."] }),
-    op("investir", "economia", { papeis: { tema: P(["texto"]), preco: P(["numero"]) }, pre: [vivo(), minimo("agente", "dinheiro", "$preco")], efe: [soma("agente", "dinheiro", "$preco", -1), soma("agente", "investido", "$preco"), estado("agente", "investiu", "$tema")], risco: 0.4, probabilidade: 0.6, falha: [estado("agente", "perdeu", "$tema")], realizacoes: ["{agente} pôs o que tinha em {tema}."] }),
+    op("comprar", "economia", { papeis: { objeto: P(["objeto"]), paciente: P(["personagem"]), preco: P(["numero"]) }, pre: [vivo2(), minimo("agente", "dinheiro", "$preco")], efe: [dono("objeto", "agente"), soma("agente", "dinheiro", "$preco", -1), soma("paciente", "dinheiro", "$preco")], realizacoes: ["{agente} comprou {objeto} de {paciente}."] }),
+    op("vender", "economia", { papeis: { objeto: P(["objeto"]), paciente: P(["personagem"]), preco: P(["numero"]) }, pre: [vivo2(), temObj(), minimo("paciente", "dinheiro", "$preco")], efe: [dono("objeto", "paciente"), soma("agente", "dinheiro", "$preco"), soma("paciente", "dinheiro", "$preco", -1)], realizacoes: ["{agente} vendeu {objeto} a {paciente}."] }),
+    op("emprestar_dinheiro", "economia", { papeis: { paciente: P(["personagem"]), preco: P(["numero"]) }, pre: [vivo2(), minimo("agente", "dinheiro", "$preco")], efe: [soma("agente", "dinheiro", "$preco", -1), soma("paciente", "dinheiro", "$preco"), soma("paciente", "divida", "$preco")], consequencias: ["dívida a cobrar"], realizacoes: ["{agente} emprestou dinheiro a {paciente}."] }),
+    op("investir", "economia", { papeis: { tema: P(["texto"]), preco: P(["numero"]) }, pre: [vivo2(), minimo("agente", "dinheiro", "$preco")], efe: [soma("agente", "dinheiro", "$preco", -1), soma("agente", "investido", "$preco"), estado("agente", "investiu", "$tema")], risco: 0.4, probabilidade: 0.6, falha: [estado("agente", "perdeu", "$tema")], realizacoes: ["{agente} pôs o que tinha em {tema}."] }),
     // ── sociedade
-    op("contratar", "sociedade", { papeis: { paciente: P(["personagem"]), tema: P(["texto"]), preco: P(["numero"]) }, pre: [vivo(), vivo("paciente"), minimo("agente", "dinheiro", "$preco")], efe: [estado("paciente", "trabalha_para", "$agente"), soma("agente", "dinheiro", "$preco", -1), soma("paciente", "dinheiro", "$preco")], realizacoes: ["{agente} contratou {paciente} para {tema}."] }),
-    op("aliar", "sociedade", { papeis: { paciente: P(["personagem"]) }, pre: [vivo(), vivo("paciente"), junto()], efe: [estado("agente", "aliado", "$paciente"), rel("paciente", "agente", "confianca", 1)], probabilidade: 0.6, realizacoes: ["{agente} e {paciente} selaram uma aliança."] }),
-    op("nomear", "sociedade", { papeis: { paciente: P(["personagem"]), tema: P(["texto"]) }, pre: [vivo()], efe: [estado("paciente", "cargo", "$tema")], realizacoes: ["{agente} nomeou {paciente} {tema}."] }),
-    op("promover", "sociedade", { papeis: { paciente: P(["personagem"]) }, pre: [vivo()], efe: [soma("paciente", "posto", 1)], realizacoes: ["{agente} promoveu {paciente}."] }),
+    op("contratar", "sociedade", { papeis: { paciente: P(["personagem"]), tema: P(["texto"]), preco: P(["numero"]) }, pre: [vivo2(), vivo2("paciente"), minimo("agente", "dinheiro", "$preco")], efe: [estado("paciente", "trabalha_para", "$agente"), soma("agente", "dinheiro", "$preco", -1), soma("paciente", "dinheiro", "$preco")], realizacoes: ["{agente} contratou {paciente} para {tema}."] }),
+    op("aliar", "sociedade", { papeis: { paciente: P(["personagem"]) }, pre: [vivo2(), vivo2("paciente"), junto()], efe: [estado("agente", "aliado", "$paciente"), rel("paciente", "agente", "confianca", 1)], probabilidade: 0.6, realizacoes: ["{agente} e {paciente} selaram uma aliança."] }),
+    op("nomear", "sociedade", { papeis: { paciente: P(["personagem"]), tema: P(["texto"]) }, pre: [vivo2()], efe: [estado("paciente", "cargo", "$tema")], realizacoes: ["{agente} nomeou {paciente} {tema}."] }),
+    op("promover", "sociedade", { papeis: { paciente: P(["personagem"]) }, pre: [vivo2()], efe: [soma("paciente", "posto", 1)], realizacoes: ["{agente} promoveu {paciente}."] }),
     // ── poder (genérico; cada universo especializa)
-    op("ativar", "poder", { papeis: { tema: P(["texto"]) }, pre: [vivo(), minimo("agente", "dominio", 1)], efe: [estado("agente", "ativo", "$tema")], custo: { energia: 10 }, risco: 0.1, probabilidade: 0.9, realizacoes: ["{agente} ativou {tema}."] }),
-    op("canalizar", "poder", { papeis: { tema: P(["texto"]) }, pre: [vivo(), naoFerido()], efe: [soma("agente", "carga", 1)], custo: { energia: 15 }, realizacoes: ["{agente} canalizou {tema}."] }),
-    op("absorver", "poder", { papeis: { tema: P(["texto"]) }, pre: [vivo()], efe: [soma("agente", "carga", 2)], risco: 0.25, probabilidade: 0.7, falha: [{ tipo: "fisico", sujeito: "$agente", objeto: "ferido", valor: true }], realizacoes: ["{agente} absorveu {tema}."] }),
-    op("neutralizar", "poder", { papeis: { paciente: P(["personagem"]), tema: P(["texto"]) }, pre: [vivo(), junto(), minimo("agente", "carga", 1)], efe: [estado("paciente", "neutralizado", true), soma("agente", "carga", -1)], probabilidade: 0.6, realizacoes: ["{agente} neutralizou {tema} de {paciente}."] }),
+    op("ativar", "poder", { papeis: { tema: P(["texto"]) }, pre: [vivo2(), minimo("agente", "dominio", 1)], efe: [estado("agente", "ativo", "$tema")], custo: { energia: 10 }, risco: 0.1, probabilidade: 0.9, realizacoes: ["{agente} ativou {tema}."] }),
+    op("canalizar", "poder", { papeis: { tema: P(["texto"]) }, pre: [vivo2(), naoFerido()], efe: [soma("agente", "carga", 1)], custo: { energia: 15 }, realizacoes: ["{agente} canalizou {tema}."] }),
+    op("absorver", "poder", { papeis: { tema: P(["texto"]) }, pre: [vivo2()], efe: [soma("agente", "carga", 2)], risco: 0.25, probabilidade: 0.7, falha: [{ tipo: "fisico", sujeito: "$agente", objeto: "ferido", valor: true }], realizacoes: ["{agente} absorveu {tema}."] }),
+    op("neutralizar", "poder", { papeis: { paciente: P(["personagem"]), tema: P(["texto"]) }, pre: [vivo2(), junto(), minimo("agente", "carga", 1)], efe: [estado("paciente", "neutralizado", true), soma("agente", "carga", -1)], probabilidade: 0.6, realizacoes: ["{agente} neutralizou {tema} de {paciente}."] }),
     // ── investigação
-    op("coletar_evidencia", "investigacao", { papeis: { local: P(["lugar"]), fato: P(["texto"]) }, pre: [vivo()], efe: [aprende("agente", "fato"), soma("agente", "pistas", 1)], probabilidade: 0.7, realizacoes: ["Em {local}, {agente} achou um indício: {fato}."] }),
-    op("testar_hipotese", "investigacao", { papeis: { fato: P(["texto"]) }, pre: [vivo(), minimo("agente", "pistas", 2)], efe: [aprende("agente", "fato")], probabilidade: 0.6, falha: [estado("agente", "hipotese_descartada", "$fato")], realizacoes: ["{agente} pôs a hipótese à prova: {fato}."] }),
+    op("coletar_evidencia", "investigacao", { papeis: { local: P(["lugar"]), fato: P(["texto"]) }, pre: [vivo2()], efe: [aprende("agente", "fato"), soma("agente", "pistas", 1)], probabilidade: 0.7, realizacoes: ["Em {local}, {agente} achou um indício: {fato}."] }),
+    op("testar_hipotese", "investigacao", { papeis: { fato: P(["texto"]) }, pre: [vivo2(), minimo("agente", "pistas", 2)], efe: [aprende("agente", "fato")], probabilidade: 0.6, falha: [estado("agente", "hipotese_descartada", "$fato")], realizacoes: ["{agente} pôs a hipótese à prova: {fato}."] }),
     // ── emoção
-    op("expressar", "emocao", { papeis: { tema: P(["texto"]), paciente: P(["personagem"], false) }, pre: [vivo()], efe: [estado("agente", "expressou", "$tema")], realizacoes: ["{agente} deixou {tema} aparecer."] }),
-    op("regular", "emocao", { papeis: { tema: P(["texto"]) }, pre: [vivo()], efe: [estado("agente", "regulou", "$tema")], observavel: "oculto", realizacoes: ["{agente} respirou fundo e segurou {tema}."] }),
-    op("reprimir", "emocao", { papeis: { tema: P(["texto"]) }, pre: [vivo()], efe: [soma("agente", "tensao", 1)], observavel: "oculto", consequencias: ["a tensão volta depois"], realizacoes: ["{agente} engoliu {tema}."] }),
-    op("superar", "emocao", { papeis: { tema: P(["texto"]) }, pre: [vivo()], efe: [estado("agente", "superou", "$tema")], duracao: { min: 7, max: 90, unidade: "dia" }, realizacoes: ["{agente} deixou {tema} para trás."] }),
+    op("expressar", "emocao", { papeis: { tema: P(["texto"]), paciente: P(["personagem"], false) }, pre: [vivo2()], efe: [estado("agente", "expressou", "$tema")], realizacoes: ["{agente} deixou {tema} aparecer."] }),
+    op("regular", "emocao", { papeis: { tema: P(["texto"]) }, pre: [vivo2()], efe: [estado("agente", "regulou", "$tema")], observavel: "oculto", realizacoes: ["{agente} respirou fundo e segurou {tema}."] }),
+    op("reprimir", "emocao", { papeis: { tema: P(["texto"]) }, pre: [vivo2()], efe: [soma("agente", "tensao", 1)], observavel: "oculto", consequencias: ["a tensão volta depois"], realizacoes: ["{agente} engoliu {tema}."] }),
+    op("superar", "emocao", { papeis: { tema: P(["texto"]) }, pre: [vivo2()], efe: [estado("agente", "superou", "$tema")], duracao: { min: 7, max: 90, unidade: "dia" }, realizacoes: ["{agente} deixou {tema} para trás."] }),
     // ── relações
-    op("aproximar", "relacoes", { papeis: { paciente: P(["personagem"]) }, pre: [vivo(), junto()], efe: [rel("agente", "paciente", "afeto", 1)], realizacoes: ["{agente} se aproximou de {paciente}."] }),
-    op("reconciliar", "relacoes", { papeis: { paciente: P(["personagem"]) }, pre: [vivo(), vivo("paciente"), junto()], efe: [rel("agente", "paciente", "confianca", 2), rel("paciente", "agente", "confianca", 2)], probabilidade: 0.5, falha: [rel("paciente", "agente", "confianca", -1)], realizacoes: ["{agente} e {paciente} fizeram as pazes."] }),
-    op("afastar", "relacoes", { papeis: { paciente: P(["personagem"]) }, pre: [vivo()], efe: [rel("agente", "paciente", "afeto", -1)], realizacoes: ["{agente} se afastou de {paciente}."] }),
+    op("aproximar", "relacoes", { papeis: { paciente: P(["personagem"]) }, pre: [vivo2(), junto()], efe: [rel("agente", "paciente", "afeto", 1)], realizacoes: ["{agente} se aproximou de {paciente}."] }),
+    op("reconciliar", "relacoes", { papeis: { paciente: P(["personagem"]) }, pre: [vivo2(), vivo2("paciente"), junto()], efe: [rel("agente", "paciente", "confianca", 2), rel("paciente", "agente", "confianca", 2)], probabilidade: 0.5, falha: [rel("paciente", "agente", "confianca", -1)], realizacoes: ["{agente} e {paciente} fizeram as pazes."] }),
+    op("afastar", "relacoes", { papeis: { paciente: P(["personagem"]) }, pre: [vivo2()], efe: [rel("agente", "paciente", "afeto", -1)], realizacoes: ["{agente} se afastou de {paciente}."] }),
     // ── organização
-    op("fundar", "organizacao", { papeis: { tema: P(["texto"]) }, pre: [vivo()], efe: [estado("agente", "fundou", "$tema")], duracao: { min: 30, max: 365, unidade: "dia" }, realizacoes: ["{agente} fundou {tema}."] }),
-    op("administrar", "organizacao", { papeis: { tema: P(["texto"]) }, pre: [vivo()], efe: [soma("agente", "influencia", 1)], realizacoes: ["{agente} administrou {tema}."] }),
-    op("expandir", "organizacao", { papeis: { tema: P(["texto"]) }, pre: [vivo(), minimo("agente", "influencia", 2)], efe: [soma("agente", "influencia", 2)], risco: 0.2, probabilidade: 0.7, realizacoes: ["{agente} expandiu {tema}."] }),
-    op("dissolver", "organizacao", { papeis: { tema: P(["texto"]) }, pre: [vivo()], efe: [estado("agente", "dissolveu", "$tema")], realizacoes: ["{agente} dissolveu {tema}."] }),
-    op("ressuscitar", "poder", { categoria: "parametrizado", papeis: { paciente: P(["personagem"]) }, pre: [vivo()], efe: [{ tipo: "fisico", sujeito: "$paciente", objeto: "vivo", valor: true }], risco: 0.5, probabilidade: 0.3, realizacoes: ["{agente} trouxe {paciente} de volta."] }),
+    op("fundar", "organizacao", { papeis: { tema: P(["texto"]) }, pre: [vivo2()], efe: [estado("agente", "fundou", "$tema")], duracao: { min: 30, max: 365, unidade: "dia" }, realizacoes: ["{agente} fundou {tema}."] }),
+    op("administrar", "organizacao", { papeis: { tema: P(["texto"]) }, pre: [vivo2()], efe: [soma("agente", "influencia", 1)], realizacoes: ["{agente} administrou {tema}."] }),
+    op("expandir", "organizacao", { papeis: { tema: P(["texto"]) }, pre: [vivo2(), minimo("agente", "influencia", 2)], efe: [soma("agente", "influencia", 2)], risco: 0.2, probabilidade: 0.7, realizacoes: ["{agente} expandiu {tema}."] }),
+    op("dissolver", "organizacao", { papeis: { tema: P(["texto"]) }, pre: [vivo2()], efe: [estado("agente", "dissolveu", "$tema")], realizacoes: ["{agente} dissolveu {tema}."] }),
+    op("ressuscitar", "poder", { categoria: "parametrizado", papeis: { paciente: P(["personagem"]) }, pre: [vivo2()], efe: [{ tipo: "fisico", sujeito: "$paciente", objeto: "vivo", valor: true }], risco: 0.5, probabilidade: 0.3, realizacoes: ["{agente} trouxe {paciente} de volta."] }),
     // ── conhecimento
-    op("descobrir", "conhecimento", { papeis: { fato: P(["texto"]) }, pre: [vivo()], efe: [aprende("agente", "fato")], realizacoes: ["{agente} descobriu que {fato}."] }),
-    op("compreender", "conhecimento", { papeis: { fato: P(["texto"]) }, pre: [vivo(), sabe("agente", "fato")], efe: [estado("agente", "compreendeu", "$fato")], observavel: "oculto", realizacoes: ["Só então {agente} entendeu o que significava {fato}."] }),
-    op("transmitir", "conhecimento", { papeis: { paciente: P(["personagem"]), fato: P(["texto"]) }, pre: [vivo(), sabe("agente", "fato"), junto()], efe: [aprende("paciente", "fato")], realizacoes: ["{agente} contou a {paciente} que {fato}."] })
+    op("descobrir", "conhecimento", { papeis: { fato: P(["texto"]) }, pre: [vivo2()], efe: [aprende("agente", "fato")], realizacoes: ["{agente} descobriu que {fato}."] }),
+    op("compreender", "conhecimento", { papeis: { fato: P(["texto"]) }, pre: [vivo2(), sabe("agente", "fato")], efe: [estado("agente", "compreendeu", "$fato")], observavel: "oculto", realizacoes: ["Só então {agente} entendeu o que significava {fato}."] }),
+    op("transmitir", "conhecimento", { papeis: { paciente: P(["personagem"]), fato: P(["texto"]) }, pre: [vivo2(), sabe("agente", "fato"), junto()], efe: [aprende("paciente", "fato")], realizacoes: ["{agente} contou a {paciente} que {fato}."] })
   ];
   var CAMPOS = ["id", "familia", "categoria", "papeis", "pre", "efe", "falha", "duracao", "custo", "recursos", "risco", "probabilidade", "consequencias", "interrupcao", "observavel", "universos", "realizacoes"];
   function validarOperador(o) {
@@ -15965,10 +16156,10 @@ N11.extincao 0.5: sumir desaparecer
       if (m.fenda > 0) L3.push(["f", "fenda no ar", [`aparece mais vezes agora`, `reage aos Seis Olhos`, m.passagem ? "já foi atravessada uma vez" : "ainda não foi atravessada"]]);
       return L3;
     }
-    const DE = { A2: ["contrato"], A: ["proposta do Geto", "fenda no ar"], X: ["desconfiança do ancião", "contrato", "última pista"] };
+    const DE2 = { A2: ["contrato"], A: ["proposta do Geto", "fenda no ar"], X: ["desconfiança do ancião", "contrato", "última pista"] };
     function falaDeFato(quem) {
       let L3 = assuntos();
-      if (DE[quem]) L3 = L3.filter((x) => DE[quem].includes(x[1]));
+      if (DE2[quem]) L3 = L3.filter((x) => DE2[quem].includes(x[1]));
       return L3.length ? escolher2(L3, "assuntoVivo", { efemero: true }) : null;
     }
     function narrarPendentes() {
@@ -27555,7 +27746,7 @@ ${corpo.join("\n\n")}`;
     const it = RX_INTERROMPIDA.exec(texto);
     if (it && !INTERRUPCAO.test(it[4])) return { ok: false, caso: "interrupcao", motivo: `pragmática: "${it[4].trim()}" não interrompe "${it[2]}${it[3]}"` };
     if (VOLUNTARIO.test(texto) && TRIVIAL.test(texto)) {
-      for (const parte of texto.split(/, e |;/)) if (VOLUNTARIO.test(parte) && TRIVIAL.test(parte.slice(0, parte.search(VOLUNTARIO)))) return { ok: false, caso: "habito", motivo: `pragmática: "${parte.match(TRIVIAL)[0]}" não é prática que se faça "${parte.match(VOLUNTARIO)[0]}"` };
+      for (const parte2 of texto.split(/, e |;/)) if (VOLUNTARIO.test(parte2) && TRIVIAL.test(parte2.slice(0, parte2.search(VOLUNTARIO)))) return { ok: false, caso: "habito", motivo: `pragmática: "${parte2.match(TRIVIAL)[0]}" não é prática que se faça "${parte2.match(VOLUNTARIO)[0]}"` };
     }
     return { ok: true };
   }
@@ -27611,7 +27802,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "5.10.0";
+  var VERSAO_CHECKPOINT = "5.11.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v2) => verboDoMundo(v2.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v2) => !verboDoMundo(v2.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -31915,8 +32106,8 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
         if (!atual.lema) atual.total += +c2[2];
       } else if (c2[0] === "F") {
         const m = /* @__PURE__ */ new Map();
-        for (const parte of c2.slice(2)) {
-          const [rel2, tot, lista5] = parte.split("=");
+        for (const parte2 of c2.slice(2)) {
+          const [rel2, tot, lista5] = parte2.split("=");
           m.set(rel2, { tot: +tot, itens: (lista5 || "").split(" ").filter(Boolean).map((x) => {
             const [b, bc, n] = x.split("/");
             return { b, bc, n: +n };
@@ -32135,9 +32326,9 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
         nota = x ? 0.6 : 0.5;
         fonte = x ? "herdada pela classe" : "desconhecida";
       } else if (x) {
-        const parte = x.sents.find(([s]) => s === (B.sentido || B.cls))?.[1] || 0;
-        if (parte >= 0.05) {
-          nota = 0.6 + Math.min(0.3, parte);
+        const parte2 = x.sents.find(([s]) => s === (B.sentido || B.cls))?.[1] || 0;
+        if (parte2 >= 0.05) {
+          nota = 0.6 + Math.min(0.3, parte2);
           fonte = "herdada pelo sentido";
         } else {
           const cl = A.sentido ? CS.get(A.sentido + "	" + A.cls)?.rel.get(rel2) : null;
@@ -32926,9 +33117,9 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
       const pop = populacoes.get(nome);
       if (!pop.individuos.has(e)) return false;
       const g = N.estadoDe(e, "grupo");
-      const vivo2 = N.fisicoDe(e)?.vivo !== false;
+      const vivo3 = N.fisicoDe(e)?.vivo !== false;
       pop.individuos.delete(e);
-      if (vivo2 && pop.grupos.includes(g)) pop.cont[g]++;
+      if (vivo3 && pop.grupos.includes(g)) pop.cont[g]++;
       else pop.total--;
       return true;
     }
@@ -34077,8 +34268,8 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
         if (Number.isFinite(v2)) (dados[_a = r2.item] || (dados[_a] = [])).push(v2);
       }
       const medias = Object.fromEntries(Object.entries(dados).map(([k, v2]) => [k, media(v2)]));
-      const parte = (lista5) => lista5.filter((k) => medias[k] != null && automatico[k]?.[d2.automatica] != null).map((k) => [medias[k], automatico[k][d2.automatica]]);
-      const cal = parte(itens.filter((_, i) => i % 2 === 0)), val2 = parte(itens.filter((_, i) => i % 2 === 1));
+      const parte2 = (lista5) => lista5.filter((k) => medias[k] != null && automatico[k]?.[d2.automatica] != null).map((k) => [medias[k], automatico[k][d2.automatica]]);
+      const cal = parte2(itens.filter((_, i) => i % 2 === 0)), val2 = parte2(itens.filter((_, i) => i % 2 === 1));
       const rho = (ps) => ps.length >= 4 ? spearman(ps.map((p) => p[0]), ps.map((p) => p[1])) : null;
       porDim[d2.id] = {
         automatica: d2.automatica,
@@ -34440,8 +34631,8 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
   }
 
   // engine/src/contratos.js
-  var CLASSES_ENTIDADE = /* @__PURE__ */ new Set(["personagem", "lugar", "objeto", "objetivo", "fato", "grupo", "conceito"]);
-  var PAPEIS_TEMATICOS = /* @__PURE__ */ new Set(["organizacao", "regra", "proposta", "habilidade", "intensidade", "posto", "dimensao", "agente", "paciente", "tema", "destinatario", "objeto", "recipiente", "local", "origem", "destino", "instrumento", "fato", "falso", "objetivo", "resultado", "estado", "delta", "valor", "papel", "campo", "alvo", "quem", "de", "para", "motivo", "descricao", "forca", "tipo", "escolhida", "descartada", "atributo", "custo", "preco", "horas", "grau", "evidencia", "recurso", "dia"]);
+  var CLASSES_ENTIDADE = /* @__PURE__ */ new Set(["personagem", "lugar", "objeto", "objetivo", "fato", "grupo", "conceito", "acordo"]);
+  var PAPEIS_TEMATICOS = /* @__PURE__ */ new Set(["organizacao", "regra", "proposta", "habilidade", "intensidade", "posto", "dimensao", "agente", "paciente", "tema", "destinatario", "objeto", "recipiente", "local", "origem", "destino", "instrumento", "fato", "falso", "objetivo", "resultado", "estado", "delta", "valor", "papel", "campo", "alvo", "quem", "de", "para", "motivo", "descricao", "forca", "tipo", "escolhida", "descartada", "atributo", "custo", "preco", "horas", "grau", "evidencia", "recurso", "dia", "acordo", "prestacao", "contrapartida", "prazo", "garantia"]);
   var MODALIDADES = /* @__PURE__ */ new Set(["fato", "crenca", "falso", "refutado", "possivel", "hipotese"]);
   var RX_ENT = /^ent_\d{5,}$/;
   var RX_EV = /^ev_\d{6,}$/;

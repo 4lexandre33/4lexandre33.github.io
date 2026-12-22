@@ -1,11 +1,11 @@
 {
- "gerado": "2026-12-22T17:13:49.320Z",
+ "gerado": "2026-12-22T18:05:42.649Z",
  "totais": {
-  "modulos": 121,
-  "linhas": 25594,
-  "kb": 2288,
+  "modulos": 122,
+  "linhas": 25728,
+  "kb": 2300,
   "obraKB": 293.3,
-  "naGeracao": 73,
+  "naGeracao": 74,
   "foraDaGeracao": [
    "analiseobra.js",
    "armazenamento.js",
@@ -74,6 +74,20 @@
    ],
    "responsabilidade": "Motor narrativo — v4.8 · Linguagem universal de ações (P03-B, seção 33 da especificação mestra).",
    "mencoesTeste": 4,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "acordos.js": {
+   "linhas": 129,
+   "kb": 11,
+   "exportacoes": 10,
+   "imports": [],
+   "importadoPor": [
+    "index.js",
+    "nucleo.js"
+   ],
+   "responsabilidade": "Acordos como entidade do núcleo (seção 148, P18-E-01).",
+   "mencoesTeste": 1,
    "naGeracao": true,
    "exposto": true
   },
@@ -498,7 +512,7 @@
   },
   "contratos.js": {
    "linhas": 101,
-   "kb": 7.5,
+   "kb": 7.6,
    "exportacoes": 8,
    "imports": [
     "nucleo.js"
@@ -1072,8 +1086,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 822,
-   "kb": 48.5,
+   "linhas": 823,
+   "kb": 48.7,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1145,6 +1159,7 @@
     "agentes.js",
     "atributos.js",
     "dados/atributos.js",
+    "acordos.js",
     "deliberador.js",
     "criterios.js",
     "fontes.js",
@@ -1542,12 +1557,13 @@
    "exposto": true
   },
   "nucleo.js": {
-   "linhas": 515,
-   "kb": 64.6,
+   "linhas": 519,
+   "kb": 65.2,
    "exportacoes": 16,
    "imports": [
     "serializacao.js",
     "coletivos.js",
+    "acordos.js",
     "espaco-tempo.js"
    ],
    "importadoPor": [

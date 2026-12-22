@@ -2,6 +2,28 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 111 · 2026-12-22 · v5.11.0 · P18-E-01 (acordo como entidade do núcleo)
+
+- **Antes:** o núcleo só conhecia promessas, como objetivos com `tipoObjetivo: 'promessa'`. Não havia partes, prestações de cada lado, contrapartida, prazo, garantias nem testemunhas, e não havia estados de acordo. A pendência de promessa da memória não tinha ligação com acordos.
+- **O que foi feito:**
+  - **`engine/src/acordos.js` (novo, sem estado):** o acordo é uma entidade de classe `acordo`, com estado em `E.acordos[id]`. Guarda as partes, o proponente, as prestações (quem deve o quê a quem, feita ou não, em que evento e capítulo, marcando qual é a contrapartida), o prazo, as garantias, as testemunhas, o estado e o histórico (estado, capítulo, evento, quem fez e motivo).
+  - **Estados:** proposto, aceito, em curso, cumprido, quebrado, renegociado, vencido.
+  - **Operadores do núcleo**, com o efeito novo `acordo` e as condições `parte_acordo` e `acordo_estado`: `propor_acordo`, `aceitar_acordo` (só uma parte aceita, e só o proposto), `aderir_acordo` (mais uma parte, com a sua prestação), `dar_garantia`, `cumprir_prestacao` (em curso, e cumprido quando tudo foi feito), `quebrar_acordo` (guarda quem quebrou e por quê), `renegociar_acordo` (termos novos, com os de antes no histórico) e `vencer_acordo`.
+  - **Transições:** uma transição inválida não muda o estado e fica no histórico como recusa.
+  - **Consultas:** `acordo(N, nome)` dá o retrato com nomes. `acordosPendentes(N, { cap, de })` dá o que falta e quanto falta para o prazo, e está também nas consultas do núcleo. `vencerAcordos(N, cap)` emite o vencimento dos que passaram do prazo.
+  - **Canal obrigatório da memória:** `criarPendenciasDeAcordo(N, MEM)` grava, para cada parte de um acordo vigente, um episódio pendente com o que deve, o que espera e o prazo. O canal obrigatório devolve esse episódio em toda consulta, seja qual for o ranking. Quando o acordo é cumprido, quebrado ou vence, a pendência é resolvida e sai do canal.
+  - **Contratos:** a classe `acordo` e os papéis `acordo`, `prestacao`, `contrapartida`, `prazo` e `garantia` entraram no contrato de entidades e eventos. `acharEntidade` passou a aceitar a chave completa (`acordo:…`).
+- **Texto:** idêntico, porque a geração ainda não emite acordos; isso vem na P18-E-02 e na P18-E-03. Hashes por universo iguais; piloto 14b9e2da. **Desempenho:** memória 2,523 MB por estrutura; 8,21 KB por capítulo; tempo dentro do ruído.
+- **Teste:** `tests/agencia/acordos.test.js › acordo como entidade do núcleo`. Verifica:
+  - a proposta com partes, prestação e contrapartida, prazo, garantia e testemunhas, numa entidade de classe `acordo`;
+  - só uma parte poder aceitar (pré-condição do núcleo); o proposto ainda não é pendência;
+  - depois de aceito, a pendência das duas partes voltando numa consulta de outro assunto, no meio de 40 episódios mais parecidos com a pergunta;
+  - em curso e cumprido, com a pendência resolvida;
+  - a transição inválida recusada no histórico;
+  - quebra com autor e motivo; adesão de terceiro, garantia, renegociação com os termos antigos e vencimento pelo prazo;
+  - o histórico inteiro passando pelo contrato de eventos e entidades.
+- **Suíte:** 565 passaram, mais 2 falhas esperadas. **Site:** o teste completo rodou inteiro, com as três retomadas IDÊNTICAS e só o erro ERR_TUNNEL esperado do sandbox.
+
 ## Incremento 110 · 2026-12-22 · v5.10.0 · P18-D-04 (planejador de metas, HTN e replanejamento na geração)
 
 - **Antes:** os agentes planejavam com o GOAP (um A* sobre as ações de agente).

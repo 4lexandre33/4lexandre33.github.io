@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-22 · v5.11.0 · Especificação mestra v6, incremento 111 (acordos)
+
+O motor agora sabe o que é um acordo entre personagens: quem combinou com quem, o que cada um deve ao outro, até quando, o que ficou de garantia e quem viu. O acordo pode estar proposto, aceito, em andamento, cumprido, quebrado, renegociado ou vencido. Tudo fica registrado: quando mudou, por quem e por quê. Enquanto vale, o acordo fica na memória de cada personagem como algo pendente, que ele não esquece, mesmo que o assunto seja outro. Por enquanto é só a base, e o livro continua igual. Nos próximos passos os personagens vão propor, pesar, negociar e quebrar acordos na história.
+
 ## 2026-12-22 · v5.10.0 · Especificação mestra v6, incremento 110 (planos que se adaptam)
 
 Agora o motor anota cada vez que um personagem refaz um plano: por que refez (deu errado, ficou impossível, mudou de objetivo, terminou), como era o plano antes e como ficou. Há também um modo novo, que liguei só para teste:
