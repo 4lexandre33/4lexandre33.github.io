@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '5.15.0';
+export const VERSAO_CHECKPOINT = '5.16.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario, adaptarDados } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -34,6 +34,7 @@ import { criarMundo, funcaoDe, consultarMundo } from './mundo.js';
 import { criarRede, operacaoDe } from './rede.js';
 import { criarMetas, pesoObjetivo, papelDeOposicao } from './metas.js';
 import { rejeitarCandidato, criticoDialogo } from './criticos.js';
+import { criarTeoriaDaMente } from './teoria-mente.js';
 import { criarNucleo } from './nucleo.js';
 import { criarMemoria } from './memoria.js';
 import { criarAgentes } from './agentes.js';
@@ -721,6 +722,9 @@ export function* gerarObra(opcoes = {}) {
   const resumoFrases = { funcoes: {}, nF: 0, total: 0, comOp: 0, porOperacao: {}, matriz: {} };
   const MT = criarMetas({ rnd: rndDe('metas') }); envolverDecisao('rede', RD); envolverDecisao('metas', MT); // Parte 29: aposta, urgência, oposição com papéis e objetivos próprios, POV // Parte 28: perguntas, seleções e consequências (a camada 1 no gerador)
   const cont = { criticos: {}, chegadasNarradas: 0, falasDeAusentesSemReparo: 0, curasPeloTempo: 0, prenuncios: 0, cobrancas: [], mentiras: [], ironias: 0, exposicoesFocalizadas: 0, excecoesNarradas: 0, comoSoube: {} };
+  // P18-F-02 (seção 149): com o experimento teoriaNaFala, a teoria da mente (teoria-mente.js) decide o que se conta, o que se cala e quando mentir: pelo que quem fala ACHA que o outro sabe, não pela verdade
+  const TOM = EXP.teoriaNaFala ? criarTeoriaDaMente(NUC, { profundidade: 2 }) : null; if (TOM) cont.teoriaDaMente = { consultas: 0, contou: 0, naoRepetiu: 0, repetiuSemSaber: 0, ocultou: 0, mentiu: 0, calou: 0 };
+  const achaQueSabe = (de, para, fato) => { cont.teoriaDaMente.consultas++; return TOM.cre([de, para], fato).valor === 'sabe'; };
   const agenda = []; // K2: consequências marcadas para um dia
   const sincronizarHora = () => { MW.sit.hora = REL.hora(); MW.sit.dia = REL.dia; };
   MW.exp = EXP;
@@ -1107,11 +1111,18 @@ export function* gerarObra(opcoes = {}) {
     // sorteada por (obra, capítulo, cena) no começo da cena; as falas só realizam. O que a cena não chegou a dizer é dito no
     // fecho dela, numa frase de resumo (ou sem frase, em último caso)
     const ATOS_DA_CENA = { conversa: ['concordar', 'consolar', 'discordar'], pausa: ['concordar', 'agradecer'], alianca: ['concordar', 'agradecer'], treino: ['concordar', 'discordar'], politica: ['discordar', 'acusar'], segredo: ['acusar', 'discordar'], cura: ['agradecer', 'consolar'], ameaca: ['ameacar'], luta: ['ameacar'] };
+    /** P18-F-02: quem fala conta o que ACHA que o outro não sabe (2ª ordem), cala o próprio segredo e não repete o que acha que o outro já sabe. */
+    const escolhaDaFala = (de, para, f) => {
+      const T = cont.teoriaDaMente; const seg = NUC.estadoInterno.segredos?.[f[1]]; const eDe = NUC.acharEntidade(de);
+      if (seg && eDe && seg.guardioes.includes(eDe)) { T.ocultou++; return false; }
+      if (achaQueSabe(de, para, f[1])) { T.naoRepetiu++; return false; }
+      if (sabe(para, f)) T.repetiuSemSaber++; else T.contou++; return true;
+    };
     const montarPauta = (c0, k0, tipo0, outro0) => {
       const g = gerador(`${opcoes.semente ?? 'obra'}|pauta|${c0 + 1}|${k0}`); const pauta = { fatos: [], rel: [], prox: 0, cap: c0 + 1, cena: k0, outro: outro0, ditos: 0, resumidos: 0, elipticos: 0 };
       if (!outro0 || !P[outro0]) return pauta;
       // v4.56: até dois fatos por direção, entre os assuntos que quem fala sabe e o outro não (antes: um, sorteado por E.falaDeFato)
-      for (const [de, para] of [['G', outro0], [outro0, 'G']]) { const L = E.assuntos().filter((f) => sabe(de, f) && !sabe(para, f)).sort((x, y) => (x[1] < y[1] ? -1 : 1)); for (let j = 0; j < 2 && L.length; j++) { if (g() >= (j ? 0.45 : 0.75)) break; const f = L.splice(Math.floor(g() * L.length), 1)[0]; pauta.fatos.push({ de, para, fato: f[1], tupla: f }); } }
+      for (const [de, para] of [['G', outro0], [outro0, 'G']]) { const L = E.assuntos().filter((f) => sabe(de, f) && (TOM ? (EXP.teoriaNaFala === 'registro' ? (escolhaDaFala(de, para, f), !sabe(para, f)) : escolhaDaFala(de, para, f)) : !sabe(para, f))).sort((x, y) => (x[1] < y[1] ? -1 : 1)); for (let j = 0; j < 2 && L.length; j++) { if (g() >= (j ? 0.45 : 0.75)) break; const f = L.splice(Math.floor(g() * L.length), 1)[0]; pauta.fatos.push({ de, para, fato: f[1], tupla: f }); } }
       const atos = ATOS_DA_CENA[tipo0] || []; if (atos.length && g() < 0.7) { const ato = atos[Math.floor(g() * atos.length)]; const cq = DLG.consequencias(ato); if (cq.relacao) pauta.rel.push({ de: g() < 0.5 ? 'G' : outro0, ato, campo: cq.relacao[0], delta: cq.relacao[1] }); }
       /* v4.95: experimento de sonda — força um ato (p.ex. a frase mal colocada do protagonista que ofende o mestre) quando o interlocutor da cena é o indicado */
       if (EXP.atoForcado && (!EXP.interlocutorForcado || P[outro0].nome === EXP.interlocutorForcado) && !pauta.rel.length) { const cq = DLG.consequencias(EXP.atoForcado); if (cq.relacao) pauta.rel.push({ de: 'G', ato: EXP.atoForcado, campo: cq.relacao[0], delta: cq.relacao[1] }); }
@@ -1143,7 +1154,7 @@ export function* gerarObra(opcoes = {}) {
     };
     const fecharPauta = () => {
       if (!DEC || !PAUTA) return; const Pt = PAUTA; PAUTA = null;
-      for (let j = Pt.prox; j < Pt.fatos.length; j++) { const x = Pt.fatos[j]; if (sabe(x.para, x.tupla)) continue; const nD = DIARIO.length; dentroDeTentativa++; try { ensinar(x.para, x.fato, 'ouviu de ' + P[x.de].nome); } finally { dentroDeTentativa--; } /* v4.56: o saber fica pendente e é confirmado com a frase que o conta (o leitor vê a frase ligada ao fato) */ const ok = frase(`${escolher(['Antes de se separarem', 'Mais tarde', 'No caminho de volta'], 'pautaQuando')}, ${P[x.de].nome} contou a ${P[x.para].nome} que ${x.fato}.`, { tipo: 'sumario', quem: x.de, fonte: 'pauta da cena', funcao: 'expor' }, 'medio'); DIARIO.length = Math.min(DIARIO.length, nD); /* o saber fica (com ou sem a frase): não há o que desfazer depois */ if (!ok) { ensinar(x.para, x.fato, 'ouviu de ' + P[x.de].nome); NUC.confirmar(); } if (ok) Pt.resumidos++; else Pt.elipticos++; }
+      for (let j = Pt.prox; j < Pt.fatos.length; j++) { const x = Pt.fatos[j]; if (sabe(x.para, x.tupla)) { if (TOM) { dentroDeTentativa++; try { emitir('contar', { agente: x.de, paciente: x.para, fato: x.fato }, { intencao: 'já sabia' }); } finally { dentroDeTentativa--; } } continue; } const nD = DIARIO.length; dentroDeTentativa++; try { ensinar(x.para, x.fato, 'ouviu de ' + P[x.de].nome, x.de); } finally { dentroDeTentativa--; } /* v4.56: o saber fica pendente e é confirmado com a frase que o conta (o leitor vê a frase ligada ao fato) */ const ok = frase(`${escolher(['Antes de se separarem', 'Mais tarde', 'No caminho de volta'], 'pautaQuando')}, ${P[x.de].nome} contou a ${P[x.para].nome} que ${x.fato}.`, { tipo: 'sumario', quem: x.de, fonte: 'pauta da cena', funcao: 'expor' }, 'medio'); DIARIO.length = Math.min(DIARIO.length, nD); /* o saber fica (com ou sem a frase): não há o que desfazer depois */ if (!ok) { ensinar(x.para, x.fato, 'ouviu de ' + P[x.de].nome); NUC.confirmar(); } if (ok) Pt.resumidos++; else Pt.elipticos++; }
       for (const r of Pt.rel) { const ouvinte = r.de === 'G' ? Pt.outro : 'G';
         // v4.95 · P08-C-02 (seção 75): o ato que fere a relação de forma importante (|Δ| ≥ 1: acusação, ameaça) é dramatizado (os de afeto só com dramatizarTodos; o A/B só aprovou os que ferem): a fala de quem diz,
         // a reação de quem ouve (a interpretação no gesto) e, se feriu, a consequência no resto do dia; o trivial continua implícito
@@ -1259,7 +1270,7 @@ export function* gerarObra(opcoes = {}) {
     // K3: ninguém fala do que não sabe. O protagonista sabe o que viveu; os antagonistas, o que é deles;
     // os outros só depois de estar na cena em que aconteceu ou de ouvir alguém contar
     const sabe = (id, f) => id === 'G' || ['A2', 'A', 'X'].includes(id) || !!saberes[f[1]]?.has(id);
-    const ensinar = (id, nome, como = 'ouviu') => { emitir('saber', { agente: id, fato: nome }, { intencao: como }); const tinha = saberes[nome]?.has(id); (saberes[nome] ||= new Set()).add(id); const k = (cont.comoSoube[nome] ||= {}); const n = P[id]?.nome || id; const novo = !k[n]; if (novo) k[n] = { como, dia: REL.dia, cap: c + 1 }; anotar(() => { if (!tinha) saberes[nome]?.delete(id); if (novo) delete k[n]; }); };
+    const ensinar = (id, nome, como = 'ouviu', de = null) => { if (TOM && de && P[de]) emitir('contar', { agente: de, paciente: id, fato: nome }, { intencao: como }); else emitir('saber', { agente: id, fato: nome }, { intencao: como }); const tinha = saberes[nome]?.has(id); (saberes[nome] ||= new Set()).add(id); const k = (cont.comoSoube[nome] ||= {}); const n = P[id]?.nome || id; const novo = !k[n]; if (novo) k[n] = { como, dia: REL.dia, cap: c + 1 }; anotar(() => { if (!tinha) saberes[nome]?.delete(id); if (novo) delete k[n]; }); };
     const fatoPara = (id) => { const f = E.falaDeFato(id); if (!f) return null; if (sabe(id, f)) return f; ctx.barradosK3 = (ctx.barradosK3 || 0) + 1; barradosK3++; return null; };
     const reagir = (quem, ev, { modo = null, causa = null, chance = 1 } = {}) => {
       const d = AF.sentir({ ...ev, quem, cap: c + 1 });
@@ -1385,10 +1396,10 @@ export function* gerarObra(opcoes = {}) {
       let cqPlano = null;
       if (EXP.eventoAntes && SLOT && !EXP.semPlanoNaFala && EXP.planoTransacional) {
         // plano transacional: o que a fala transmite e muda é emitido (validado) antes da linha e confirmado com a frase
-        if (fato && com) { ensinar(com, fato[1], 'ouviu de ' + P[id].nome); SLOT.usado = true; if (DEC && pautaJ >= 0) SLOT.pautaJ = pautaJ; }
+        if (fato && com) { ensinar(com, fato[1], 'ouviu de ' + P[id].nome, id); SLOT.usado = true; if (DEC && pautaJ >= 0) SLOT.pautaJ = pautaJ; }
         if (ato22 && com && P[com] && !DEC) { if (!SLOT.cq || SLOT.cq.ato !== ato22) SLOT.cq = { ato: ato22, ...DLG.consequencias(ato22) }; cqPlano = SLOT.cq; if (cqPlano.relacao) { mudarRel(com, id, cqPlano.relacao[0], cqPlano.relacao[1], c + 1, 'fala: ' + ato22); SLOT.usado = true; } }
       } else if (EXP.eventoAntes && SLOT && !EXP.semPlanoNaFala) {
-        if (fato && com && !SLOT.fatos.has(com + '|' + fato[1])) { comoPlano(() => ensinar(com, fato[1], 'ouviu de ' + P[id].nome)); SLOT.fatos.add(com + '|' + fato[1]); }
+        if (fato && com && !SLOT.fatos.has(com + '|' + fato[1])) { comoPlano(() => ensinar(com, fato[1], 'ouviu de ' + P[id].nome, id)); SLOT.fatos.add(com + '|' + fato[1]); }
         if (fato && com) SLOT.usado = true;
         if (ato22 && com && P[com] && !SLOT.rel) { cqPlano = DLG.consequencias(ato22); SLOT.rel = true; if (cqPlano.relacao) { comoPlano(() => mudarRel(com, id, cqPlano.relacao[0], cqPlano.relacao[1], c + 1, 'fala: ' + ato22)); SLOT.usado = true; } }
       }
@@ -1399,7 +1410,7 @@ export function* gerarObra(opcoes = {}) {
       if (ato22 && linha) { const vz = DLG.vozear(linha, ato22, id, com); linha = vz.texto; subtexto = DLG.subtexto(ato22, id, com); }
       const dlg = ato22 ? { ato: ato22, id, com, linha, ...(cqPlano ? { cq: cqPlano } : {}) } : null; // registrado só se a fala entrar no texto (frase0)
       ctx.falaComFato = !!fato;
-      if (fato && com && linha && !(EXP.eventoAntes && SLOT && !EXP.semPlanoNaFala)) ensinar(com, fato[1], 'ouviu de ' + P[id].nome); // quem ouve passa a saber (K3)
+      if (fato && com && linha && !(EXP.eventoAntes && SLOT && !EXP.semPlanoNaFala)) ensinar(com, fato[1], 'ouviu de ' + P[id].nome, id); // quem ouve passa a saber (K3)
       if (!linha) return false;
       const semPonto = linha.replace(/\.$/, '');
       const nome = P[id].nome;
@@ -1583,8 +1594,9 @@ export function* gerarObra(opcoes = {}) {
       else if (!ativa && c >= 2 && rndPC() < 0.14 && !EXP.semMentiras) {
         const cands = ['X', 'A', SG.livro?.oponente].filter((x) => x && P[x] && P[x].vivo !== false);
         if (cands.length) { const id = cands[Math.floor(rndPC() * cands.length)]; const mm = MENTIRAS[Math.floor(rndPC() * MENTIRAS.length)];
-          if (frase(`— ${mm.m.replace(/^./, (x) => x.toUpperCase())}. Pode confiar — garantiu ${P[id].nome}.`, { tipo: 'fala', quem: id, funcao: 'enunciar', fonte: 'mentira' }, true)) {
-            emitir('mentir', { agente: id, paciente: 'G', fato: mm.v, falso: mm.m }, { intencao: 'enganar' });
+          if (TOM && achaQueSabe(id, 'G', mm.v)) cont.teoriaDaMente.calou++; /* P18-F-02: a mentira seria pega — quem mentiria acha que o protagonista sabe a verdade */
+          else if (frase(`— ${mm.m.replace(/^./, (x) => x.toUpperCase())}. Pode confiar — garantiu ${P[id].nome}.`, { tipo: 'fala', quem: id, funcao: 'enunciar', fonte: 'mentira' }, true)) {
+            emitir('mentir', { agente: id, paciente: 'G', fato: mm.v, falso: mm.m }, { intencao: 'enganar' }); if (TOM) cont.teoriaDaMente.mentiu++;
             cont.mentiras.push({ cap: c + 1, id, quem: P[id].nome, mentira: mm.m, verdade: mm.v, desmentirEm: c + 3 + Math.floor(rndPC() * 5), desmentida: null });
             { const mt0 = cont.mentiras[cont.mentiras.length - 1]; NI.criarMisterio({ id: 'mentira:' + (c + 1), pergunta: `o que ${P[id].nome} escondia`, verdade: id, pistas: [['(a definir)', 'a história não se sustentava']], suspeitos: [id], envolvidos: [id], conhecedores: [id] });
               plantarPrep(NI.preparar({ tipo: 'segredo', chave: 'mentira:' + (c + 1), origem: `mentira de ${P[id].nome}`, descricao: mm.v, relevancia: 0.7, janela: [c + 1, mt0.desmentirEm + 4], recuperacao: fabricar(FAB, 'recMentira', mt0) }), `${P[id].nome} tinha garantido que ${mm.m}`, c + 1);
@@ -1950,7 +1962,7 @@ export function* gerarObra(opcoes = {}) {
     relogio: REL.exportar(), narrador: NARRADOR, genero: opcoes.genero || U.genero || 'realista',
     saturacao: cont.saturacao || null, retorica: cont.retorica || null, pragmatica: cont.pragmatica || null, duracao: cont.duracao || null, motivosNarrados: MOTIVO_NARRADO.relatorio(), /* P18-B-03 */ registroDeAtributos: (() => { const r = estenderAtributos(U.origem?.atributos || []); return { total: r.total, porFamilia: r.porFamilia, doGenero: (U.origem?.atributos || []).length, recusadas: r.recusadas.map((x) => x.chave + ': ' + x.motivo) }; })(), /* P18-I-01 */ objetivosDuraveis: (() => { const pd = {}, pm = {}; for (const g of E.O.lista) { pd[g.durabilidade] = (pd[g.durabilidade] || 0) + 1; pm[g.mutabilidade] = (pm[g.mutabilidade] || 0) + 1; } return { porDurabilidade: pd, porMutabilidade: pm, recusadas: E.O.mudancas?.recusadas || 0, transformadas: E.O.mudancas?.transformadas || 0, expirados: E.O.mudancas?.expirados || 0, recusas: (E.O.mudancas?.recusas || []).slice(-5) }; })(), /* P18-C-01 */ situacoesCompostas: !EXP.semCenasPorSituacao ? { compostas: SIT.compostas, invalidas: SIT.invalidas, usadas: SIT.usadas, narradas: SIT.narradas, porConflito: { ...SIT.porConflito }, ultimas: SIT.ultimas.slice() } : null, /* P12-A-01 */ dramatizacao: EXP.semDramatizacao ? null : { dramatizadas: 0, semFala: 0, porAto: {}, ...cont.dramatizacao, ultimas: cont.dramatizacao?.ultimas || [] }, finalidadesDescricao: cont.finalidades || null, descricoesSemFinalidade: cont.descricoesSemFinalidade || 0, // v4.60–61
     chegadasNarradas: cont.chegadasNarradas, falasDeAusentesSemReparo: cont.falasDeAusentesSemReparo, curasPeloTempo: cont.curasPeloTempo, prenuncios: cont.prenuncios,
-    cobrancas: cont.cobrancas, cobrancasPendentes: agenda.length, mentiras: cont.mentiras, ironias: cont.ironias, exposicoesFocalizadas: cont.exposicoesFocalizadas,
+    cobrancas: cont.cobrancas, cobrancasPendentes: agenda.length, mentiras: cont.mentiras, ironias: cont.ironias, ...(cont.teoriaDaMente ? { teoriaDaMente: { ...cont.teoriaDaMente, crencas: TOM.tamanho, custo: { ...TOM.custo } } } : {}), /* P18-F-02 */ exposicoesFocalizadas: cont.exposicoesFocalizadas,
     excecoes: { usadas: mundo.excecoesUsadas, narradas: cont.excecoesNarradas, orcamentoPor10Caps: mundo.orcamentoExcecoes.limite },
     plantados: { total: mundo.plantados.length, colhidos: mundo.plantados.filter((x) => x.colhido).length, abertos: mundo.plantados.filter((x) => !x.colhido).slice(-20) },
     comoSoube: cont.comoSoube,

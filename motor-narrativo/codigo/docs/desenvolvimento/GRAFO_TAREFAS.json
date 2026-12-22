@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-22T22:19:31.693Z",
+ "gerado": "2026-12-22T23:22:29.786Z",
  "estados": [
   "pendente",
   "pronta",
@@ -18986,8 +18986,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/mente-motivacional.test.js › teoria da mente decidindo falas e mentiras na geração",
+     "data": "2026-12-22"
+    }
+   ],
    "id": "P18-F-02",
    "fase": "P18",
    "titulo": "teoria da mente decidindo falas e mentiras na geração",
@@ -19022,7 +19028,10 @@
    ],
    "migracao": null,
    "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
-   "estimativaComplexidade": 3
+   "estimativaComplexidade": 3,
+   "notas": [
+    "v5.16 (2026-12-22): a fala consulta a teoria da mente só com o experimento teoriaNaFala; o A/B piorou a emoção (−0,42 ± 0,17), então o padrão continua escolhendo pela verdade. Reabrir quando o \"eu já sabia\" for narrado como cena."
+   ]
   },
   {
    "estado": "pendente",

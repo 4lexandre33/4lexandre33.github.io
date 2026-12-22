@@ -1,11 +1,11 @@
 {
- "gerado": "2026-12-22T22:17:22.299Z",
+ "gerado": "2026-12-22T23:18:56.085Z",
  "totais": {
   "modulos": 123,
-  "linhas": 26044,
-  "kb": 2328,
-  "obraKB": 293.3,
-  "naGeracao": 74,
+  "linhas": 26058,
+  "kb": 2330,
+  "obraKB": 295.2,
+  "naGeracao": 75,
   "foraDaGeracao": [
    "analiseobra.js",
    "armazenamento.js",
@@ -54,8 +54,7 @@
    "segmentar.js",
    "sentido.js",
    "sugestoes.js",
-   "taxonomia3.js",
-   "teoria-mente.js"
+   "taxonomia3.js"
   ]
  },
  "modulos": {
@@ -1615,8 +1614,8 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 2039,
-   "kb": 293.3,
+   "linhas": 2051,
+   "kb": 295.2,
    "exportacoes": 6,
    "imports": [
     "escritor.js",
@@ -1639,6 +1638,7 @@
     "rede.js",
     "metas.js",
     "criticos.js",
+    "teoria-mente.js",
     "nucleo.js",
     "memoria.js",
     "agentes.js",
@@ -2338,16 +2338,17 @@
    "exposto": true
   },
   "teoria-mente.js": {
-   "linhas": 93,
-   "kb": 7,
+   "linhas": 95,
+   "kb": 7.3,
    "exportacoes": 2,
    "imports": [],
    "importadoPor": [
-    "index.js"
+    "index.js",
+    "obra.js"
    ],
    "responsabilidade": "Motor narrativo — v4.41 · P05-E: teoria da mente configurável (crenças sobre crenças, seção 50).",
    "mencoesTeste": 0,
-   "naGeracao": false,
+   "naGeracao": true,
    "exposto": true
   },
   "universos.js": {

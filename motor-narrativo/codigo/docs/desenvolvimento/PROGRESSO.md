@@ -2,6 +2,31 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 116 · 2026-12-22 · v5.16.0 · P18-F-02 (teoria da mente decidindo falas e mentiras na geração)
+
+- **Antes:** a pauta de cada cena (v4.56) escolhia o que um personagem conta a outro pela verdade: "quem fala sabe e o outro não sabe". Era uma escolha onisciente, porque quem fala não tem como saber o que o outro sabe. A mentira era sorteada sem perguntar se o mentiroso achava que seria pego. A teoria da mente (v4.41) só existia nos testes do módulo.
+- **O que foi feito (experimento `teoriaNaFala`):**
+  - **`obra.js`:** com o experimento, a obra cria a teoria da mente sobre o núcleo da obra.
+    - **A pauta da cena consulta a teoria da mente:** quem fala conta o que ACHA que o outro não sabe (2ª ordem), não repete o que acha que o outro já sabe e cala o próprio segredo.
+    - **Repetir sem saber:** quando quem fala acha que o outro não sabe, mas ele sabe, o fato é contado assim mesmo e a vez fica contada como "repetiu sem saber".
+    - **Contar vira `contar`:** contar numa conversa passa a ser o evento `contar` (os dois ficam sabendo que o outro sabe), em vez de `saber`. Também quando o outro já sabia, para que o falante aprenda que ele sabe.
+    - **A mentira só sai se o mentiroso acha que o protagonista não sabe a verdade:** senão, cala (a mentira seria pega).
+    - **Registro:** `continuidade.teoriaDaMente` traz consultas, contou, não repetiu, repetiu sem saber, ocultou, mentiu, calou e o tamanho e custo das crenças.
+  - **Modo `registro`:** consulta e registra tudo, mas a escolha segue a verdade.
+  - **`teoria-mente.js`:** a leitura dos eventos passou a usar os índices globais (`eventosDesde`/`totalEventos`), para continuar certa quando o núcleo tira capítulos antigos da memória. Antes, ela lia pelo índice da janela, que muda quando o núcleo pagina.
+- **A/B (24 capítulos, 48 obras, contra I24st3):**
+  - **`teoriaNaFala: true`:** nota nova −0,045 ± 0,075 (t −0,60); diálogos +0,08 ± 0,15; **emocional −0,42 ± 0,17 (t ≈ −2,5, pior)**; diversidade −0,17 ± 0,27. Numa obra de 8 capítulos foram 7 fatos contados, 50 não repetidos e 30 repetidos sem saber: escolher pelo que se acha muda quais fatos chegam a cada um, e isso mexe nas cenas que pesam na emoção.
+  - **`teoriaNaFala: 'registro'`:** texto idêntico nas 48 obras. A piora vem da escolha, não dos eventos. Mas a memória por estrutura sobe de 2,52 para 2,87 MB (+14 %), por causa das crenças guardadas.
+  - **Conclusão:** pela regra (melhorar sem piorar), os dois modos ficam em experimento. O padrão continua escolhendo pela verdade. A teoria da mente decide na geração só com o experimento.
+- **Texto padrão:** idêntico (hashes por universo iguais; piloto 14b9e2da). **Desempenho padrão:** memória 2,523 MB por estrutura; 8,21 KB por capítulo; tempo dentro do ruído.
+- **Teste:** `tests/agencia/mente-motivacional.test.js › teoria da mente decidindo falas e mentiras na geração`. Verifica:
+  - não repetir o que se contou;
+  - mentir quando acha que o outro não sabe e calar quando acha que sabe;
+  - a leitura certa depois de o núcleo paginar;
+  - na obra com o experimento, as consultas e as decisões pela crença;
+  - o modo `registro` com o mesmo texto de antes.
+- **Suíte:** 570 passaram, mais 2 falhas esperadas. **Site:** o teste completo rodou inteiro, com as três retomadas IDÊNTICAS e só o erro ERR_TUNNEL esperado do sandbox.
+
 ## Incremento 115 · 2026-12-22 · v5.15.0 · P18-F-01 (crença sobre desejos e motivos alheios)
 
 - **Antes:** a teoria da mente (v4.41) modelava o que A acha que B SABE. Não havia crença sobre o que B QUER nem por quê. O erro de leitura de motivo não existia como matéria de história.

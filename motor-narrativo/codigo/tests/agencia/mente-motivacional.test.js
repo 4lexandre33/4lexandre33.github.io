@@ -49,3 +49,27 @@ describe('teoria da mente motivacional', () => {
     expect(MA.tamanho).toBeGreaterThan(0); expect(MA.acredita(['G', 'X']).every((c) => c.correta !== null)).toBe(true);
   });
 });
+
+describe('teoria da mente na geração', () => {
+  it('teoria da mente decidindo falas e mentiras na geração', { timeout: 900000 }, () => {
+    // a decisão: contar o que acha que o outro não sabe, não repetir o que acha que ele sabe, calar a mentira que seria pega
+    const N = M.criarNucleo({ universo: 'teste' }); N.definirInstante({ cap: 1 }); const T = M.criarTeoriaDaMente(N);
+    N.emitir('saber', { agente: 'Rui', fato: 'o barco afundou' }); N.emitir('saber', { agente: 'Rui', fato: 'o mapa é falso' });
+    N.emitir('contar', { agente: 'Rui', paciente: 'Lia', fato: 'o barco afundou' });
+    const f = T.escolherFala('Rui', 'Lia', [{ fato: 'o barco afundou' }, { fato: 'o mapa é falso', interesse: 'enganar', falso: 'o mapa é verdadeiro' }]);
+    expect(f.map((x) => x.acao)).toEqual(['não repetir', 'mentir']);
+    N.emitir('contar', { agente: 'Rui', paciente: 'Lia', fato: 'o mapa é falso' });
+    expect(T.escolherFala('Rui', 'Lia', [{ fato: 'o mapa é falso', interesse: 'enganar', falso: 'o mapa é verdadeiro' }])[0]).toMatchObject({ acao: 'calar' });
+    // a leitura continua certa depois que o núcleo tira capítulos antigos da memória
+    N.definirInstante({ cap: 5 }); N.paginar(4); expect(N.primeiroEmMemoria()).toBeGreaterThan(0); N.emitir('contar', { agente: 'Ana', paciente: 'Rui', fato: 'a ponte caiu' });
+    expect(T.cre(['Rui', 'Ana'], 'a ponte caiu').valor).toBe('sabe'); expect(T.cre(['Rui', 'Lia'], 'o mapa é falso').valor).toBe('sabe');
+    // na obra (experimento teoriaNaFala): a pauta da cena escolhe pelo que quem fala ACHA que o outro sabe
+    const o = M.escreverObra({ capitulos: 12, semente: 'r1', universo: 'jujutsu', palavras: 1500, experimento: { teoriaNaFala: true } }).continuidade.teoriaDaMente;
+    expect(o.consultas).toBeGreaterThan(0); expect(o.naoRepetiu).toBeGreaterThan(0); expect(o.contou).toBeGreaterThan(0); expect(o.crencas).toBeGreaterThan(0);
+    expect(o.consultas).toBeGreaterThanOrEqual(o.contou + o.naoRepetiu + o.repetiuSemSaber + o.ocultou);
+    // 'registro': consulta e registra, mas a escolha segue a verdade (o texto não muda); sem o experimento, nada disso existe
+    const sem = M.escreverObra({ capitulos: 4, semente: 'r1', universo: 'jujutsu', palavras: 1000 }); const reg = M.escreverObra({ capitulos: 4, semente: 'r1', universo: 'jujutsu', palavras: 1000, experimento: { teoriaNaFala: 'registro' } });
+    expect(sem.continuidade.teoriaDaMente).toBeUndefined(); expect(reg.continuidade.teoriaDaMente.consultas).toBeGreaterThan(0);
+    expect(reg.capitulos.map((c) => c.texto)).toEqual(sem.capitulos.map((c) => c.texto));
+  });
+});

@@ -4,6 +4,15 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-22 · v5.16.0 · Especificação mestra v6, incremento 116 (falar pelo que se acha que o outro sabe)
+
+Testei fazer os personagens decidirem o que contar pelo que acham que o outro sabe, e não pelo que o motor sabe:
+- não repetem o que acham que o outro já sabe;
+- guardam o próprio segredo;
+- só mentem se acham que não vão ser pegos.
+
+É mais realista, mas a avaliação mostrou que o livro perdeu emoção. Muitas vezes o personagem contava ao outro algo que ele já sabia, e isso tomava o lugar de novidades. Por isso ficou como opção, e o livro continua igual. Também corrigi uma falha: a memória de "quem acha que quem sabe o quê" se perdia quando o motor guardava os capítulos antigos fora da memória.
+
 ## 2026-12-22 · v5.15.0 · Especificação mestra v6, incremento 115 (o que os outros querem)
 
 Agora os personagens têm opinião sobre o que os outros querem e por quê. Quando alguém ajuda um ferido, quem já desconfiava dele acha que foi por interesse, quem gosta dele acha que foi por bondade, e quem é neutro fica com a leitura mais comum. Quem ouve a história de outro fica com a versão de quem contou. O motor sabe o motivo verdadeiro, e quando alguém leu errado isso vira um mal-entendido que a história pode usar. Por exemplo: "Rui achava que Lia queria cuidar do ferido por interesse; era por lealdade." Desconfiar sem razão pode até piorar a relação. Isso vai até um nível de "ele acha que ela acha", e não mais fundo, para não confundir o leitor. O livro continua igual por enquanto.

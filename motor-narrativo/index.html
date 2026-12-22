@@ -3834,7 +3834,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.15.0";
+  var VERSAO = "5.16.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -25841,6 +25841,111 @@ ${corpo.join("\n\n")}`;
     return r.value;
   }
 
+  // engine/src/teoria-mente.js
+  function criarTeoriaDaMente(N, { profundidade = 2, limite = 5e4 } = {}) {
+    const crencas = /* @__PURE__ */ new Map();
+    let lidos = 0;
+    const custo = { guardadas: 0, descartadasPorProfundidade: 0, descartadasPorLimite: 0 };
+    const chave4 = (caminho, prop) => caminho.join(">") + "|" + prop;
+    const por = (k) => k == null ? null : N.acharEntidade(k) ?? k;
+    function guardar(caminho, prop, evento) {
+      if (caminho.length > profundidade) {
+        custo.descartadasPorProfundidade++;
+        return;
+      }
+      const k = chave4(caminho, prop);
+      if (crencas.has(k)) return;
+      if (crencas.size >= limite) {
+        custo.descartadasPorLimite++;
+        return;
+      }
+      crencas.set(k, { caminho: [...caminho], prop, evento });
+      custo.guardadas++;
+    }
+    function comum(grupo2, prop, evento) {
+      const g = [...new Set(grupo2)].filter(Boolean);
+      const andar = (caminho) => {
+        guardar(caminho, prop, evento);
+        if (caminho.length >= profundidade) return;
+        for (const o of g) if (o !== caminho[caminho.length - 1]) andar([...caminho, o]);
+      };
+      for (const a of g) andar([a]);
+    }
+    function atualizar() {
+      const evs = N.eventosDesde ? N.eventosDesde(lidos) : N.eventos.slice(lidos);
+      const fim = N.totalEventos ? N.totalEventos() : N.eventos.length;
+      for (let i = 0; i < evs.length; i++) {
+        const e = evs[i];
+        const p = e.papeis || {};
+        const T2 = (e.testemunhas || []).filter((t3) => N.estado.fisico?.[t3]?.vivo !== false);
+        if (e.tipo === "saber" && p.fato) {
+          guardar([e.agente ?? p.agente], "sabe:" + p.fato, e.id);
+          continue;
+        }
+        if (e.tipo === "mentir" && p.falso) {
+          const a = e.agente, b = p.paciente;
+          guardar([b], "cre:" + p.falso, e.id);
+          guardar([a, b], "cre:" + p.falso, e.id);
+          guardar([a], "sabe:" + (p.fato ?? ""), e.id);
+          continue;
+        }
+        if (e.tipo === "contar" && p.fato) {
+          comum([e.agente, p.paciente, ...T2], "sabe:" + p.fato, e.id);
+          continue;
+        }
+        if (p.fato && e.observavel !== "oculto" && T2.length) comum(T2, "sabe:" + p.fato, e.id);
+      }
+      lidos = fim;
+    }
+    const tem = (caminho, prop) => {
+      atualizar();
+      return crencas.get(chave4(caminho.map(por), prop)) || null;
+    };
+    function cre(caminho, fato, falso = null) {
+      if (caminho.length > profundidade) return { valor: "fora da profundidade", profundidade };
+      const s = tem(caminho, "sabe:" + fato);
+      if (s) return { valor: "sabe", evento: s.evento };
+      if (falso) {
+        const c2 = tem(caminho, "cre:" + falso);
+        if (c2) return { valor: "cre falso", evento: c2.evento };
+      }
+      return { valor: "não sabe" };
+    }
+    function escolherFala(A, B, assuntos) {
+      return assuntos.map(({ fato, interesse = "revelar", falso = null }) => {
+        const bSabe = cre([A, B], fato).valor === "sabe";
+        const aSabe = cre([A], fato).valor === "sabe";
+        if (!aSabe) return { fato, acao: "nada a dizer", porque: `${nome(A)} não sabe disso` };
+        if (interesse === "esconder") return bSabe ? { fato, acao: "não adianta esconder", porque: `${nome(A)} acha que ${nome(B)} já sabe` } : { fato, acao: "ocultar", porque: `${nome(A)} acha que ${nome(B)} não sabe, e não lhe convém contar` };
+        if (interesse === "enganar") return bSabe ? { fato, acao: "calar", porque: `a mentira seria pega: ${nome(A)} acha que ${nome(B)} sabe a verdade` } : { fato, acao: "mentir", diz: falso, porque: `${nome(A)} acha que ${nome(B)} não sabe a verdade e lhe convém que creia em outra coisa` };
+        return bSabe ? { fato, acao: "não repetir", porque: `${nome(A)} acha que ${nome(B)} já sabe` } : { fato, acao: "contar", porque: `${nome(A)} acha que ${nome(B)} não sabe` };
+      });
+    }
+    const nome = (k) => N.entidadePorId(por(k))?.nome ?? k;
+    function malEntendidos(A, B, fatos) {
+      const out = [];
+      for (const f of fatos) {
+        const pensa = cre([A, B], f).valor;
+        const real = (N.estado.saber?.[f] || []).includes(por(B));
+        const ev = real ? N.eventos.find((e) => e.papeis?.fato === f && (e.agente === por(B) && e.tipo === "saber" || (e.testemunhas || []).includes(por(B)) || e.papeis?.paciente === por(B))) : null;
+        if (pensa !== "sabe" && real) out.push({ tipo: "acha que não sabe", fato: f, quem: nome(A), sobre: nome(B), verdade: `${nome(B)} sabe`, desde: ev?.id ?? null, narracao: `${nome(A)} agia como se ${nome(B)} não soubesse que ${f}; ${nome(B)} sabia desde o capítulo ${ev?.instante?.cap ?? "?"}.` });
+        if (pensa === "sabe" && !real) out.push({ tipo: "acha que sabe", fato: f, quem: nome(A), sobre: nome(B), verdade: `${nome(B)} não sabe`, narracao: `${nome(A)} achava que ${nome(B)} já sabia que ${f}, e não disse nada.` });
+      }
+      return out;
+    }
+    return { cre, escolherFala, malEntendidos, atualizar, custo, get tamanho() {
+      atualizar();
+      return crencas.size;
+    } };
+  }
+  function mentiraDescoberta(N, tom, A, B, fato, falso) {
+    const real = (N.estado.saber?.[fato] || []).includes(N.acharEntidade(B));
+    const ev = N.emitir("mentir", { agente: A, paciente: B, fato, falso }, { intencao: `fazer ${B} crer que ${falso}` });
+    if (!real) return { descoberta: false, evento: ev };
+    const desc = N.emitir("mudar_relacao", { agente: B, paciente: A, delta: -3 }, { intencao: `percebeu a mentira: já sabia que ${fato}`, causas: [ev] });
+    return { descoberta: true, evento: ev, reacao: desc, malEntendido: tom.malEntendidos(A, B, [fato])[0] || null };
+  }
+
   // engine/src/consolidacao.js
   var ACONTECIMENTOS = /* @__PURE__ */ new Set(["resolver_cena", "consequencia", "ferir", "curar", "morrer", "mentir", "desmentir", "interferir", "escolher", "agir_fora_de_cena", "destruir", "emprestar", "devolver", "transferir_propriedade", "guardar_segredo", "evidencia_contraria"]);
   var PESO = { morrer: 5, resolver_cena: 4, consequencia: 3, ferir: 3, mentir: 3, desmentir: 3, destruir: 3, interferir: 2, escolher: 2, guardar_segredo: 2, curar: 2, evidencia_contraria: 2, agir_fora_de_cena: 1, emprestar: 1, devolver: 1, transferir_propriedade: 1 };
@@ -28062,7 +28167,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "5.15.0";
+  var VERSAO_CHECKPOINT = "5.16.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v2) => verboDoMundo(v2.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v2) => !verboDoMundo(v2.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -29016,6 +29121,12 @@ estudar de perto||peq fixo
     envolverDecisao("rede", RD);
     envolverDecisao("metas", MT);
     const cont = { criticos: {}, chegadasNarradas: 0, falasDeAusentesSemReparo: 0, curasPeloTempo: 0, prenuncios: 0, cobrancas: [], mentiras: [], ironias: 0, exposicoesFocalizadas: 0, excecoesNarradas: 0, comoSoube: {} };
+    const TOM2 = EXP.teoriaNaFala ? criarTeoriaDaMente(NUC, { profundidade: 2 }) : null;
+    if (TOM2) cont.teoriaDaMente = { consultas: 0, contou: 0, naoRepetiu: 0, repetiuSemSaber: 0, ocultou: 0, mentiu: 0, calou: 0 };
+    const achaQueSabe = (de, para, fato) => {
+      cont.teoriaDaMente.consultas++;
+      return TOM2.cre([de, para], fato).valor === "sabe";
+    };
     const agenda = [];
     const sincronizarHora = () => {
       MW.sit.hora = REL2.hora();
@@ -29892,12 +30003,28 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
         HOOKS_PROSA.verbosPermitidos = () => lista5;
       }
       const ATOS_DA_CENA = { conversa: ["concordar", "consolar", "discordar"], pausa: ["concordar", "agradecer"], alianca: ["concordar", "agradecer"], treino: ["concordar", "discordar"], politica: ["discordar", "acusar"], segredo: ["acusar", "discordar"], cura: ["agradecer", "consolar"], ameaca: ["ameacar"], luta: ["ameacar"] };
+      const escolhaDaFala = (de, para, f) => {
+        const T2 = cont.teoriaDaMente;
+        const seg = NUC.estadoInterno.segredos?.[f[1]];
+        const eDe = NUC.acharEntidade(de);
+        if (seg && eDe && seg.guardioes.includes(eDe)) {
+          T2.ocultou++;
+          return false;
+        }
+        if (achaQueSabe(de, para, f[1])) {
+          T2.naoRepetiu++;
+          return false;
+        }
+        if (sabe2(para, f)) T2.repetiuSemSaber++;
+        else T2.contou++;
+        return true;
+      };
       const montarPauta = (c0, k0, tipo0, outro0) => {
         const g = gerador(`${opcoes.semente ?? "obra"}|pauta|${c0 + 1}|${k0}`);
         const pauta = { fatos: [], rel: [], prox: 0, cap: c0 + 1, cena: k0, outro: outro0, ditos: 0, resumidos: 0, elipticos: 0 };
         if (!outro0 || !P4[outro0]) return pauta;
         for (const [de, para] of [["G", outro0], [outro0, "G"]]) {
-          const L3 = E2.assuntos().filter((f) => sabe2(de, f) && !sabe2(para, f)).sort((x, y) => x[1] < y[1] ? -1 : 1);
+          const L3 = E2.assuntos().filter((f) => sabe2(de, f) && (TOM2 ? EXP.teoriaNaFala === "registro" ? (escolhaDaFala(de, para, f), !sabe2(para, f)) : escolhaDaFala(de, para, f) : !sabe2(para, f))).sort((x, y) => x[1] < y[1] ? -1 : 1);
           for (let j = 0; j < 2 && L3.length; j++) {
             if (g() >= (j ? 0.45 : 0.75)) break;
             const f = L3.splice(Math.floor(g() * L3.length), 1)[0];
@@ -29982,11 +30109,21 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
         PAUTA = null;
         for (let j = Pt.prox; j < Pt.fatos.length; j++) {
           const x = Pt.fatos[j];
-          if (sabe2(x.para, x.tupla)) continue;
+          if (sabe2(x.para, x.tupla)) {
+            if (TOM2) {
+              dentroDeTentativa++;
+              try {
+                emitir("contar", { agente: x.de, paciente: x.para, fato: x.fato }, { intencao: "já sabia" });
+              } finally {
+                dentroDeTentativa--;
+              }
+            }
+            continue;
+          }
           const nD = DIARIO.length;
           dentroDeTentativa++;
           try {
-            ensinar(x.para, x.fato, "ouviu de " + P4[x.de].nome);
+            ensinar(x.para, x.fato, "ouviu de " + P4[x.de].nome, x.de);
           } finally {
             dentroDeTentativa--;
           }
@@ -30372,9 +30509,10 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
         } else if (t3.tipo === "promessa" && t3.para === "frustrado") reagir("G", { desej: -0.6, importancia: 0.6, causador: "self", justo: -0.6, origem: "promessa" }, { chance: 0.8 });
       };
       const sabe2 = (id, f) => id === "G" || ["A2", "A", "X"].includes(id) || !!saberes[f[1]]?.has(id);
-      const ensinar = (id, nome, como = "ouviu") => {
+      const ensinar = (id, nome, como = "ouviu", de = null) => {
         var _a2;
-        emitir("saber", { agente: id, fato: nome }, { intencao: como });
+        if (TOM2 && de && P4[de]) emitir("contar", { agente: de, paciente: id, fato: nome }, { intencao: como });
+        else emitir("saber", { agente: id, fato: nome }, { intencao: como });
         const tinha = saberes[nome]?.has(id);
         (saberes[nome] || (saberes[nome] = /* @__PURE__ */ new Set())).add(id);
         const k = (_a2 = cont.comoSoube)[nome] || (_a2[nome] = {});
@@ -30633,7 +30771,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
         let cqPlano = null;
         if (EXP.eventoAntes && SLOT && !EXP.semPlanoNaFala && EXP.planoTransacional) {
           if (fato && com) {
-            ensinar(com, fato[1], "ouviu de " + P4[id].nome);
+            ensinar(com, fato[1], "ouviu de " + P4[id].nome, id);
             SLOT.usado = true;
             if (DEC2 && pautaJ >= 0) SLOT.pautaJ = pautaJ;
           }
@@ -30647,7 +30785,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
           }
         } else if (EXP.eventoAntes && SLOT && !EXP.semPlanoNaFala) {
           if (fato && com && !SLOT.fatos.has(com + "|" + fato[1])) {
-            comoPlano(() => ensinar(com, fato[1], "ouviu de " + P4[id].nome));
+            comoPlano(() => ensinar(com, fato[1], "ouviu de " + P4[id].nome, id));
             SLOT.fatos.add(com + "|" + fato[1]);
           }
           if (fato && com) SLOT.usado = true;
@@ -30686,7 +30824,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
         }
         const dlg = ato22 ? { ato: ato22, id, com, linha, ...cqPlano ? { cq: cqPlano } : {} } : null;
         ctx.falaComFato = !!fato;
-        if (fato && com && linha && !(EXP.eventoAntes && SLOT && !EXP.semPlanoNaFala)) ensinar(com, fato[1], "ouviu de " + P4[id].nome);
+        if (fato && com && linha && !(EXP.eventoAntes && SLOT && !EXP.semPlanoNaFala)) ensinar(com, fato[1], "ouviu de " + P4[id].nome, id);
         if (!linha) return false;
         const semPonto2 = linha.replace(/\.$/, "");
         const nome = P4[id].nome;
@@ -31176,8 +31314,10 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
           if (cands.length) {
             const id = cands[Math.floor(rndPC() * cands.length)];
             const mm = MENTIRAS[Math.floor(rndPC() * MENTIRAS.length)];
-            if (frase(`— ${mm.m.replace(/^./, (x) => x.toUpperCase())}. Pode confiar — garantiu ${P4[id].nome}.`, { tipo: "fala", quem: id, funcao: "enunciar", fonte: "mentira" }, true)) {
+            if (TOM2 && achaQueSabe(id, "G", mm.v)) cont.teoriaDaMente.calou++;
+            else if (frase(`— ${mm.m.replace(/^./, (x) => x.toUpperCase())}. Pode confiar — garantiu ${P4[id].nome}.`, { tipo: "fala", quem: id, funcao: "enunciar", fonte: "mentira" }, true)) {
               emitir("mentir", { agente: id, paciente: "G", fato: mm.v, falso: mm.m }, { intencao: "enganar" });
+              if (TOM2) cont.teoriaDaMente.mentiu++;
               cont.mentiras.push({ cap: c2 + 1, id, quem: P4[id].nome, mentira: mm.m, verdade: mm.v, desmentirEm: c2 + 3 + Math.floor(rndPC() * 5), desmentida: null });
               {
                 const mt0 = cont.mentiras[cont.mentiras.length - 1];
@@ -31938,6 +32078,8 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
       cobrancasPendentes: agenda.length,
       mentiras: cont.mentiras,
       ironias: cont.ironias,
+      ...cont.teoriaDaMente ? { teoriaDaMente: { ...cont.teoriaDaMente, crencas: TOM2.tamanho, custo: { ...TOM2.custo } } } : {},
+      /* P18-F-02 */
       exposicoesFocalizadas: cont.exposicoesFocalizadas,
       excecoes: { usadas: mundo2.excecoesUsadas, narradas: cont.excecoesNarradas, orcamentoPor10Caps: mundo2.orcamentoExcecoes.limite },
       plantados: { total: mundo2.plantados.length, colhidos: mundo2.plantados.filter((x) => x.colhido).length, abertos: mundo2.plantados.filter((x) => !x.colhido).slice(-20) },
@@ -33102,109 +33244,6 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
       return { ok: !!p, emitidos, registro, plano: p };
     }
     return { executar: executar3, observar, registro };
-  }
-
-  // engine/src/teoria-mente.js
-  function criarTeoriaDaMente(N, { profundidade = 2, limite = 5e4 } = {}) {
-    const crencas = /* @__PURE__ */ new Map();
-    let lidos = 0;
-    const custo = { guardadas: 0, descartadasPorProfundidade: 0, descartadasPorLimite: 0 };
-    const chave4 = (caminho, prop) => caminho.join(">") + "|" + prop;
-    const por = (k) => k == null ? null : N.acharEntidade(k) ?? k;
-    function guardar(caminho, prop, evento) {
-      if (caminho.length > profundidade) {
-        custo.descartadasPorProfundidade++;
-        return;
-      }
-      const k = chave4(caminho, prop);
-      if (crencas.has(k)) return;
-      if (crencas.size >= limite) {
-        custo.descartadasPorLimite++;
-        return;
-      }
-      crencas.set(k, { caminho: [...caminho], prop, evento });
-      custo.guardadas++;
-    }
-    function comum(grupo2, prop, evento) {
-      const g = [...new Set(grupo2)].filter(Boolean);
-      const andar = (caminho) => {
-        guardar(caminho, prop, evento);
-        if (caminho.length >= profundidade) return;
-        for (const o of g) if (o !== caminho[caminho.length - 1]) andar([...caminho, o]);
-      };
-      for (const a of g) andar([a]);
-    }
-    function atualizar() {
-      const evs = N.eventos;
-      for (; lidos < evs.length; lidos++) {
-        const e = evs[lidos];
-        const p = e.papeis || {};
-        const T2 = (e.testemunhas || []).filter((t3) => N.estado.fisico?.[t3]?.vivo !== false);
-        if (e.tipo === "saber" && p.fato) {
-          guardar([e.agente ?? p.agente], "sabe:" + p.fato, e.id);
-          continue;
-        }
-        if (e.tipo === "mentir" && p.falso) {
-          const a = e.agente, b = p.paciente;
-          guardar([b], "cre:" + p.falso, e.id);
-          guardar([a, b], "cre:" + p.falso, e.id);
-          guardar([a], "sabe:" + (p.fato ?? ""), e.id);
-          continue;
-        }
-        if (e.tipo === "contar" && p.fato) {
-          comum([e.agente, p.paciente, ...T2], "sabe:" + p.fato, e.id);
-          continue;
-        }
-        if (p.fato && e.observavel !== "oculto" && T2.length) comum(T2, "sabe:" + p.fato, e.id);
-      }
-    }
-    const tem = (caminho, prop) => {
-      atualizar();
-      return crencas.get(chave4(caminho.map(por), prop)) || null;
-    };
-    function cre(caminho, fato, falso = null) {
-      if (caminho.length > profundidade) return { valor: "fora da profundidade", profundidade };
-      const s = tem(caminho, "sabe:" + fato);
-      if (s) return { valor: "sabe", evento: s.evento };
-      if (falso) {
-        const c2 = tem(caminho, "cre:" + falso);
-        if (c2) return { valor: "cre falso", evento: c2.evento };
-      }
-      return { valor: "não sabe" };
-    }
-    function escolherFala(A, B, assuntos) {
-      return assuntos.map(({ fato, interesse = "revelar", falso = null }) => {
-        const bSabe = cre([A, B], fato).valor === "sabe";
-        const aSabe = cre([A], fato).valor === "sabe";
-        if (!aSabe) return { fato, acao: "nada a dizer", porque: `${nome(A)} não sabe disso` };
-        if (interesse === "esconder") return bSabe ? { fato, acao: "não adianta esconder", porque: `${nome(A)} acha que ${nome(B)} já sabe` } : { fato, acao: "ocultar", porque: `${nome(A)} acha que ${nome(B)} não sabe, e não lhe convém contar` };
-        if (interesse === "enganar") return bSabe ? { fato, acao: "calar", porque: `a mentira seria pega: ${nome(A)} acha que ${nome(B)} sabe a verdade` } : { fato, acao: "mentir", diz: falso, porque: `${nome(A)} acha que ${nome(B)} não sabe a verdade e lhe convém que creia em outra coisa` };
-        return bSabe ? { fato, acao: "não repetir", porque: `${nome(A)} acha que ${nome(B)} já sabe` } : { fato, acao: "contar", porque: `${nome(A)} acha que ${nome(B)} não sabe` };
-      });
-    }
-    const nome = (k) => N.entidadePorId(por(k))?.nome ?? k;
-    function malEntendidos(A, B, fatos) {
-      const out = [];
-      for (const f of fatos) {
-        const pensa = cre([A, B], f).valor;
-        const real = (N.estado.saber?.[f] || []).includes(por(B));
-        const ev = real ? N.eventos.find((e) => e.papeis?.fato === f && (e.agente === por(B) && e.tipo === "saber" || (e.testemunhas || []).includes(por(B)) || e.papeis?.paciente === por(B))) : null;
-        if (pensa !== "sabe" && real) out.push({ tipo: "acha que não sabe", fato: f, quem: nome(A), sobre: nome(B), verdade: `${nome(B)} sabe`, desde: ev?.id ?? null, narracao: `${nome(A)} agia como se ${nome(B)} não soubesse que ${f}; ${nome(B)} sabia desde o capítulo ${ev?.instante?.cap ?? "?"}.` });
-        if (pensa === "sabe" && !real) out.push({ tipo: "acha que sabe", fato: f, quem: nome(A), sobre: nome(B), verdade: `${nome(B)} não sabe`, narracao: `${nome(A)} achava que ${nome(B)} já sabia que ${f}, e não disse nada.` });
-      }
-      return out;
-    }
-    return { cre, escolherFala, malEntendidos, atualizar, custo, get tamanho() {
-      atualizar();
-      return crencas.size;
-    } };
-  }
-  function mentiraDescoberta(N, tom, A, B, fato, falso) {
-    const real = (N.estado.saber?.[fato] || []).includes(N.acharEntidade(B));
-    const ev = N.emitir("mentir", { agente: A, paciente: B, fato, falso }, { intencao: `fazer ${B} crer que ${falso}` });
-    if (!real) return { descoberta: false, evento: ev };
-    const desc = N.emitir("mudar_relacao", { agente: B, paciente: A, delta: -3 }, { intencao: `percebeu a mentira: já sabia que ${fato}`, causas: [ev] });
-    return { descoberta: true, evento: ev, reacao: desc, malEntendido: tom.malEntendidos(A, B, [fato])[0] || null };
   }
 
   // engine/src/emocoes-multitemporais.js

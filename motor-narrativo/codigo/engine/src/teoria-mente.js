@@ -34,9 +34,10 @@ export function criarTeoriaDaMente(N, { profundidade = 2, limite = 50000 } = {})
     for (const a of g) andar([a]);
   }
   function atualizar() {
-    const evs = N.eventos;
-    for (; lidos < evs.length; lidos++) {
-      const e = evs[lidos]; const p = e.papeis || {}; const T = (e.testemunhas || []).filter((t) => N.estado.fisico?.[t]?.vivo !== false);
+    // P18-F-02: lê pelos índices globais (eventosDesde), para continuar certo quando o núcleo tira capítulos antigos da memória
+    const evs = N.eventosDesde ? N.eventosDesde(lidos) : N.eventos.slice(lidos); const fim = N.totalEventos ? N.totalEventos() : N.eventos.length;
+    for (let i = 0; i < evs.length; i++) {
+      const e = evs[i]; const p = e.papeis || {}; const T = (e.testemunhas || []).filter((t) => N.estado.fisico?.[t]?.vivo !== false);
       if (e.tipo === 'saber' && p.fato) { guardar([e.agente ?? p.agente], 'sabe:' + p.fato, e.id); continue; }
       if (e.tipo === 'mentir' && p.falso) {
         const a = e.agente, b = p.paciente; guardar([b], 'cre:' + p.falso, e.id); guardar([a, b], 'cre:' + p.falso, e.id); guardar([a], 'sabe:' + (p.fato ?? ''), e.id); continue;
@@ -44,6 +45,7 @@ export function criarTeoriaDaMente(N, { profundidade = 2, limite = 50000 } = {})
       if (e.tipo === 'contar' && p.fato) { comum([e.agente, p.paciente, ...T], 'sabe:' + p.fato, e.id); continue; }
       if (p.fato && e.observavel !== 'oculto' && T.length) comum(T, 'sabe:' + p.fato, e.id);
     }
+    lidos = fim;
   }
   const tem = (caminho, prop) => { atualizar(); return crencas.get(chave(caminho.map(por), prop)) || null; };
   /** O que `caminho` acredita sobre o fato: 'sabe', 'cre falso' (se `falso` dado e crido), ou 'não sabe' (do ponto de vista dele). */

@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.15.0
+- **Versão do motor:** 5.16.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-22T22:19:31.693Z
+- **Grafo gerado em:** 2026-12-22T23:22:29.786Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 286 de 417
+- **Concluídas:** 287 de 417
 - **Requisitos:** 206, satisfeitos 145 (70,4%)
-- **Por estado:** concluida 286 · pendente 130 · implementada 1
+- **Por estado:** concluida 287 · pendente 129 · implementada 1
 
 ## Como usar (Claude Code)
 
@@ -44,11 +44,11 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [ ] | [P15](#fase-p15) | ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO | 18 | 9 |
 | [ ] | [P16](#fase-p16) | TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA | 19 | 5 |
 | [ ] | [P17](#fase-p17) | AUDITORIA FINAL E CONCLUSÃO INTEGRAL | 8 | 0 |
-| [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 24 |
+| [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 25 |
 
 ## Próximas tarefas prontas
 
-- [ ] `P18-F-02` (P0) teoria da mente decidindo falas e mentiras na geração
+- [ ] `P18-F-03` (P0) persuasão e coerção mudam motivos alheios
 - [ ] `P18-G-01` (P0) objetivos do diretor dramático sobre a experiência do leitor
 - [ ] `P18-H-01` (P0) coletivos decidindo na geração
 - [ ] `P18-I-02` (P0) ficha de agente em JSON com esquema e arquétipos
@@ -12789,7 +12789,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P18
 
-**AGÊNCIA MOTIVACIONAL UNIFICADA** — 24 de 51 tarefas concluídas.
+**AGÊNCIA MOTIVACIONAL UNIFICADA** — 25 de 51 tarefas concluídas.
 
 ### [x] P18-A · Fontes motivacionais e critérios de avaliação
 
@@ -13495,7 +13495,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 9
 - **Seções da especificação mestra:** 149
 - **Descrição:** Teoria da mente motivacional na geração — requisitos: TEORIA DA MENTE MOTIVACIONAL
-- **Dependências:** `P18-D` (concluída), `P05-E` (concluída), `P18-F-01` (concluída), `P18-F-02` (pendente), `P18-F-03` (pendente)
+- **Dependências:** `P18-D` (concluída), `P05-E` (concluída), `P18-F-01` (concluída), `P18-F-02` (concluída), `P18-F-03` (pendente)
 - **Subtarefas:** `P18-F-01`, `P18-F-02`, `P18-F-03`
 - **Requisitos:** `REQ-SEC-149`
 - **Arquivos afetados:** `engine/src/teoria-mente.js`, `engine/src/dialogo.js`
@@ -13544,9 +13544,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - [x] teste: `tests/agencia/mente-motivacional.test.js › crença sobre desejos e motivos alheios` (2026-12-22)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P18-F-02 · teoria da mente decidindo falas e mentiras na geração
+#### [x] P18-F-02 · teoria da mente decidindo falas e mentiras na geração
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P18-F-02`
 - **Tipo:** subtarefa
 - **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
@@ -13562,16 +13562,18 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/teoria-mente.js`, `engine/src/dialogo.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] diálogo da obra consulta teoria-mente.js para ocultar, revelar e mentir
-  - [ ] A/B
+  - [x] diálogo da obra consulta teoria-mente.js para ocultar, revelar e mentir
+  - [x] A/B
 - **Testes obrigatórios:**
-  - [ ] `tests/agencia/mente-motivacional.test.js › teoria da mente decidindo falas e mentiras na geração`
+  - [x] `tests/agencia/mente-motivacional.test.js › teoria da mente decidindo falas e mentiras na geração`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/agencia/mente-motivacional.test.js › teoria da mente decidindo falas e mentiras na geração` (2026-12-22)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v5.16 (2026-12-22): a fala consulta a teoria da mente só com o experimento teoriaNaFala; o A/B piorou a emoção (−0,42 ± 0,17), então o padrão continua escolhendo pela verdade. Reabrir quando o "eu já sabia" for narrado como cena.
 
 #### [ ] P18-F-03 · persuasão e coerção mudam motivos alheios
 
@@ -13585,7 +13587,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Teoria da mente motivacional na geração: persuasão e coerção mudam motivos alheios.
-- **Dependências:** `P18-D` (concluída), `P05-E` (concluída), `P18-F-02` (pendente)
+- **Dependências:** `P18-D` (concluída), `P05-E` (concluída), `P18-F-02` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-149`
 - **Arquivos afetados:** `engine/src/teoria-mente.js`, `engine/src/dialogo.js`
@@ -16413,6 +16415,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - v5.8 (2026-12-22): integrada atrás de experimentos (psicologia, conflitoNaGeracao). O A/B não mostrou ganho que se repetisse (peso 0,3: diálogos +0,29 em 24 capítulos, −0,16 em 8; conflito: neutro), então o padrão não mudou. A parte "A/B melhorar" do critério fica em aberto: reabrir quando houver medida de coerência de personagem (P18-J).
 - [x] `P18-D-04` planejador de metas, HTN e replanejamento na geração
   - v5.10 (2026-12-22): metas concorrentes, método por partes e replanejamento na falha atrás do experimento planosDeMetas (A/B neutro em 24 e em 8 capítulos); o registro de todo replanejamento é padrão.
+- [x] `P18-F-02` teoria da mente decidindo falas e mentiras na geração
+  - v5.16 (2026-12-22): a fala consulta a teoria da mente só com o experimento teoriaNaFala; o A/B piorou a emoção (−0,42 ± 0,17), então o padrão continua escolhendo pela verdade. Reabrir quando o "eu já sabia" for narrado como cena.
 - [x] `P01-BUG-031-01` entidades do núcleo de coisas fora de cena vão para o frio
   - v4.12: objetivos encerrados saem do núcleo (entidade, relação aberta e projeção); NUC.entidades 1,28 → 0,35 KB/cap. Falta porInstancia (0,95 KB/cap) — no checkpoint ela carrega as instâncias novas do mundo, então o que cresce de fato são as coisas do mundo. v4.18: com frio, o nome das entidades arquivadas (objetivos encerrados) vai para o frio; entidades + porInstancia crescem 0,29 KB/cap entre 150 e 300.
 - [x] `P01-BUG-031-03` contagem de uso de moldes com janela e decaimento calibrado
@@ -16910,6 +16914,7 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `P18-E-03` — teste: `tests/agencia/acordos.test.js › negociação com propostas e concessões`
 - [x] `P18-E-04` — teste: `tests/agencia/acordos.test.js › quebra e traição com consequência`
 - [x] `P18-F-01` — teste: `tests/agencia/mente-motivacional.test.js › crença sobre desejos e motivos alheios`
+- [x] `P18-F-02` — teste: `tests/agencia/mente-motivacional.test.js › teoria da mente decidindo falas e mentiras na geração`
 - [x] `P18-I-01` — teste: `tests/agencia/perfil.test.js › registro de atributos em famílias, declarado em dados`
 
 ## Reavaliações do grafo (texto integral de PROGRESSO.md)
@@ -16963,4 +16968,5 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 152. **Negociar é trocar ofertas sobre o mesmo acordo, não criar acordos novos** (P18-E-03): a negociação usa os operadores que já existiam. A proposta abre, e a renegociação enquanto o acordo está proposto é a contraproposta ou a concessão. Assim cada oferta é um evento com causa e motivo, e a sequência fica no próprio acordo. O único acréscimo é o estado final `recusado`, porque nenhum dos sete estados da especificação descreve a proposta que não vingou. A crença sobre o limite do outro é um número dado por quem chama; a teoria da mente motivacional (P18-F) vai fornecê-la.
 153. **A reputação muda por saber, não por estar perto** (P18-E-04): a quebra é um fato do núcleo, e só quem sabe desse fato ajusta a reputação de quem quebrou. Saber vem de testemunhar a quebra, ser parte do acordo ou ouvir alguém contar. Testemunhar o acordo sendo feito não basta. Assim a fofoca e o segredo da quebra viram matéria de história, e a reputação muda pelo mesmo caminho do resto do saber, com causa.
 154. **A leitura de motivo é enviesada pela relação, e a verdade só serve para conferir** (P18-F-01): ninguém vê o motivo de outro. Quem observa lê pelo que a ação costuma querer dizer, torcido pela relação: quem desconfia vê interesse, quem gosta vê bondade ou lealdade. O motivo real, quando o motor sabe, não entra na crença. Ele só confere a crença e transforma a leitura errada em erro narrável. A profundidade fica em 2 por padrão e no máximo 3 (seção 149): a 4ª ordem é recusada, não guardada.
+155. **O que se conta na cena continua escolhido pela verdade enquanto a crença não melhorar o texto** (P18-F-02): decidir a fala pelo que quem fala acha que o outro sabe é o certo em teoria, mas no A/B piorou a emoção de forma significativa. Repetir o que o outro já sabe toma o lugar de fatos novos nas cenas que pesam. Por isso a decisão pela crença fica atrás do experimento `teoriaNaFala`, e o modo `registro` (mesmo texto, +14 % de memória) também. A crença no padrão volta quando houver como narrar o "eu já sabia", que transforma a repetição em cena em vez de redundância.
 

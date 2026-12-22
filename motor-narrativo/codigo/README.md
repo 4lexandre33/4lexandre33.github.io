@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.16 · Teoria da mente na fala, como experimento (especificação mestra v6, incremento 116)
+
+- Com o experimento `teoriaNaFala`, o que cada personagem conta numa cena sai do que ele ACHA que o outro sabe: não repete o que acha que o outro já sabe, cala o próprio segredo, e só mente se acha que a mentira não será pega. Contar vira um evento que os dois lembram. O A/B piorou a emoção (−0,42), então o padrão continua escolhendo pela verdade. O modo `registro` consulta e registra sem mudar o texto, com 14 % a mais de memória.
+
 ## v5.15 · O que cada um acha que os outros querem (especificação mestra v6, incremento 115)
 
 - Crenças do tipo "A acredita que B quer X porque Y", até a 3ª ordem ("A acredita que B acredita que C quer…"; a 4ª é recusada). Quem vê alguém agir lê o motivo pela relação que tem com ele: quem desconfia vê interesse, quem gosta vê bondade ou lealdade. Quem ouve contar fica com a versão de quem contou. Quando o motivo real é conhecido, a leitura errada vira um mal-entendido registrado, com a frase, e pode virar acontecimento (a suspeita injusta tira confiança). O texto não muda.
