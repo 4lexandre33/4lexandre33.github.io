@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.12.0
+- **Versão do motor:** 5.13.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-22T19:10:19.555Z
+- **Grafo gerado em:** 2026-12-22T20:26:02.561Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 282 de 417
+- **Concluídas:** 283 de 417
 - **Requisitos:** 206, satisfeitos 144 (69,9%)
-- **Por estado:** concluida 282 · pendente 134 · implementada 1
+- **Por estado:** concluida 283 · pendente 133 · implementada 1
 
 ## Como usar (Claude Code)
 
@@ -44,11 +44,11 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [ ] | [P15](#fase-p15) | ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO | 18 | 9 |
 | [ ] | [P16](#fase-p16) | TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA | 19 | 5 |
 | [ ] | [P17](#fase-p17) | AUDITORIA FINAL E CONCLUSÃO INTEGRAL | 8 | 0 |
-| [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 20 |
+| [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 21 |
 
 ## Próximas tarefas prontas
 
-- [ ] `P18-E-03` (P0) negociação com propostas e concessões
+- [ ] `P18-E-04` (P0) quebra e traição com consequência
 - [ ] `P18-F-01` (P0) crença sobre desejos e motivos alheios
 - [ ] `P18-G-01` (P0) objetivos do diretor dramático sobre a experiência do leitor
 - [ ] `P18-H-01` (P0) coletivos decidindo na geração
@@ -12790,7 +12790,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P18
 
-**AGÊNCIA MOTIVACIONAL UNIFICADA** — 20 de 51 tarefas concluídas.
+**AGÊNCIA MOTIVACIONAL UNIFICADA** — 21 de 51 tarefas concluídas.
 
 ### [x] P18-A · Fontes motivacionais e critérios de avaliação
 
@@ -13339,7 +13339,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 11
 - **Seções da especificação mestra:** 148
 - **Descrição:** Acordos, reciprocidade e negociação — requisitos: ACORDOS, RECIPROCIDADE E NEGOCIAÇÃO
-- **Dependências:** `P18-D` (concluída), `P05-F` (concluída), `P18-E-01` (concluída), `P18-E-02` (concluída), `P18-E-03` (pendente), `P18-E-04` (pendente)
+- **Dependências:** `P18-D` (concluída), `P05-F` (concluída), `P18-E-01` (concluída), `P18-E-02` (concluída), `P18-E-03` (concluída), `P18-E-04` (pendente)
 - **Subtarefas:** `P18-E-01`, `P18-E-02`, `P18-E-03`, `P18-E-04`
 - **Requisitos:** `REQ-SEC-148`
 - **Arquivos afetados:** `engine/src/nucleo.js`, `engine/src/agentes.js`
@@ -13419,9 +13419,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - [x] teste: `tests/agencia/acordos.test.js › avaliação do acordo por valor esperado e reavaliação` (2026-12-22)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P18-E-03 · negociação com propostas e concessões
+#### [x] P18-E-03 · negociação com propostas e concessões
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P18-E-03`
 - **Tipo:** subtarefa
 - **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
@@ -13437,15 +13437,16 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/nucleo.js`, `engine/src/agentes.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] ofertas registradas em sequência, usando o que cada um acha que o outro quer
-  - [ ] sem acordo quando as zonas não se cruzam
+  - [x] ofertas registradas em sequência, usando o que cada um acha que o outro quer
+  - [x] sem acordo quando as zonas não se cruzam
 - **Testes obrigatórios:**
-  - [ ] `tests/agencia/acordos.test.js › negociação com propostas e concessões`
+  - [x] `tests/agencia/acordos.test.js › negociação com propostas e concessões`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/agencia/acordos.test.js › negociação com propostas e concessões` (2026-12-22)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [ ] P18-E-04 · quebra e traição com consequência
@@ -13460,7 +13461,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 2
 - **Descrição:** Acordos, reciprocidade e negociação: quebra e traição com consequência.
-- **Dependências:** `P18-D` (concluída), `P05-F` (concluída), `P18-E-03` (pendente)
+- **Dependências:** `P18-D` (concluída), `P05-F` (concluída), `P18-E-03` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-148`
 - **Arquivos afetados:** `engine/src/nucleo.js`, `engine/src/agentes.js`
@@ -16897,6 +16898,7 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `P18-D-04` — teste: `tests/agencia/deliberacao.test.js › planejador de metas, HTN e replanejamento na geração`
 - [x] `P18-E-01` — teste: `tests/agencia/acordos.test.js › acordo como entidade do núcleo`
 - [x] `P18-E-02` — teste: `tests/agencia/acordos.test.js › avaliação do acordo por valor esperado e reavaliação`
+- [x] `P18-E-03` — teste: `tests/agencia/acordos.test.js › negociação com propostas e concessões`
 - [x] `P18-I-01` — teste: `tests/agencia/perfil.test.js › registro de atributos em famílias, declarado em dados`
 
 ## Reavaliações do grafo (texto integral de PROGRESSO.md)
@@ -16947,4 +16949,5 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 149. **Os agentes usam a semântica dos planejadores, não o estado do núcleo** (P18-D-04): `planejarAEstrela` e `criarExecutorDePlano` trabalham sobre o estado do núcleo e os operadores de `acoes.js`. Os agentes simulados vivem num estado abstrato (recursos, informação, aliados), com as ações de agente. Em vez de levar cada agente para o núcleo, o que custaria memória e tempo por capítulo, a simulação dos agentes usa as mesmas regras desses módulos: metas concorrentes com suspensão e retomada, métodos alternativos por decomposição, e gatilhos de replanejamento com o mesmo vocabulário. O que muda o plano fica atrás do experimento `planosDeMetas`, porque o A/B foi neutro.
 150. **O acordo é entidade do núcleo, e a pendência na memória é derivada** (P18-E-01): o estado do acordo mora no núcleo e só muda por evento, como as organizações (v4.36), para que o checkpoint, a validação do histórico e o "por quê" valham para acordos sem código novo. A memória não guarda o acordo. Guarda um episódio pendente por parte, criado e resolvido a partir do estado do núcleo. Assim o canal obrigatório traz o acordo enquanto ele vale, e não há duas verdades sobre o mesmo acordo.
 151. **A chance de cumprir é aprendida do histórico do núcleo, e a reavaliação só registra** (P18-E-02): a probabilidade de a outra parte cumprir não é um número fixo. Ela vem do que essa parte fez em acordos anteriores, puxado para um prior, de modo que uma quebra pesa em todos os acordos dela, como reputação. O avaliador lê os eventos novos e reavalia só os acordos que o evento toca. Ele não quebra nada: decide "manter" ou "deixaria de cumprir" e deixa a ação para o agente e para a P18-E-04, onde a quebra ganha consequência.
+152. **Negociar é trocar ofertas sobre o mesmo acordo, não criar acordos novos** (P18-E-03): a negociação usa os operadores que já existiam. A proposta abre, e a renegociação enquanto o acordo está proposto é a contraproposta ou a concessão. Assim cada oferta é um evento com causa e motivo, e a sequência fica no próprio acordo. O único acréscimo é o estado final `recusado`, porque nenhum dos sete estados da especificação descreve a proposta que não vingou. A crença sobre o limite do outro é um número dado por quem chama; a teoria da mente motivacional (P18-F) vai fornecê-la.
 

@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.13 · Negociação com propostas e concessões (especificação mestra v6, incremento 113)
+
+- Dois personagens negociam o preço de um acordo: cada um abre pelo que acha que o outro aceita, as contrapropostas e concessões ficam registradas em sequência no acordo, e quem é impaciente cede mais. Se o que um exige e o que o outro aceita não se cruzam, não há acordo, e o acordo fica recusado com o motivo. O texto não muda.
+
 ## v5.12 · Acordos pesados por valor esperado e reavaliados (especificação mestra v6, incremento 112)
 
 - Cada parte pesa o acordo pelo que recebe × confiança × chance de a outra cumprir, menos o que custa. Ajuda por troca só se compensa, a não ser que benevolência, lealdade ou dever bastem. A chance de cumprir sai do que a outra parte fez nos acordos anteriores. A cada acontecimento relevante (outra quebra, relação que muda, ferimento, prestação feita), o acordo é reavaliado e o registro diz se ainda vale a pena. O texto não muda.

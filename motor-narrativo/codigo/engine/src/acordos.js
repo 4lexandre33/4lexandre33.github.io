@@ -14,11 +14,11 @@
  * Módulo sem estado: o estado do acordo mora no núcleo; o elo com a memória mora na instância criada.
  */
 
-export const ESTADOS_ACORDO = Object.freeze(['proposto', 'aceito', 'em_curso', 'cumprido', 'quebrado', 'renegociado', 'vencido']);
-export const ACORDO_FINAIS = Object.freeze(['cumprido', 'quebrado', 'vencido']);
+export const ESTADOS_ACORDO = Object.freeze(['proposto', 'aceito', 'em_curso', 'cumprido', 'quebrado', 'renegociado', 'vencido', 'recusado']);
+export const ACORDO_FINAIS = Object.freeze(['cumprido', 'quebrado', 'vencido', 'recusado']);
 export const ACORDO_VIGENTES = Object.freeze(['aceito', 'em_curso', 'renegociado']);
 /** De que estado cada operação pode partir. */
-const DE = { aceitar: ['proposto'], cumprir: ACORDO_VIGENTES, quebrar: ACORDO_VIGENTES, renegociar: ['proposto', ...ACORDO_VIGENTES], vencer: ACORDO_VIGENTES, garantir: ['proposto', ...ACORDO_VIGENTES], aderir: ['proposto', ...ACORDO_VIGENTES] };
+const DE = { aceitar: ['proposto'], cumprir: ACORDO_VIGENTES, quebrar: ACORDO_VIGENTES, renegociar: ['proposto', ...ACORDO_VIGENTES], vencer: ACORDO_VIGENTES, recusar: ['proposto'], garantir: ['proposto', ...ACORDO_VIGENTES], aderir: ['proposto', ...ACORDO_VIGENTES] };
 
 /** Operadores do núcleo (registrados junto com as ações). Papéis: acordo, agente, destinatario/paciente, prestacao, contrapartida, prazo, garantia, motivo. */
 export const ACOES_ACORDO = {
@@ -30,6 +30,7 @@ export const ACOES_ACORDO = {
   quebrar_acordo: { pre: [{ tipo: 'parte_acordo', sujeito: '$agente', objeto: '$acordo' }, { tipo: 'acordo_estado', objeto: '$acordo', valor: 'vigente' }], efe: [{ tipo: 'acordo', objeto: 'quebrar' }] },
   renegociar_acordo: { pre: [{ tipo: 'parte_acordo', sujeito: '$agente', objeto: '$acordo' }], efe: [{ tipo: 'acordo', objeto: 'renegociar' }] },
   vencer_acordo: { pre: [{ tipo: 'acordo_estado', objeto: '$acordo', valor: 'vigente' }], efe: [{ tipo: 'acordo', objeto: 'vencer' }] },
+  recusar_acordo: { pre: [{ tipo: 'parte_acordo', sujeito: '$agente', objeto: '$acordo' }, { tipo: 'acordo_estado', objeto: '$acordo', valor: 'proposto' }], efe: [{ tipo: 'acordo', objeto: 'recusar' }] }, // P18-E-03: sem acordo
 };
 
 const num = (x, d) => (x == null || x === '' || !Number.isFinite(Number(x)) ? d : Number(x));
@@ -48,6 +49,7 @@ export function aplicarAcordo(E, op, p, ev) {
     if (p.prestacao) A[id].prestacoes.push({ de: p.agente, para: partes[1] ?? null, oque: String(p.prestacao), feita: false, em: null, valor: num(p.valor, 0.5) });
     if (p.contrapartida && partes[1]) A[id].prestacoes.push({ de: partes[1], para: p.agente, oque: String(p.contrapartida), feita: false, em: null, contrapartida: true, valor: num(p.preco, 0.5) });
     if (p.garantia) A[id].garantias.push({ de: p.agente, oque: String(p.garantia) });
+    A[id].ofertas = [{ rodada: 1, quem: p.agente, valor: num(p.valor, 0.5), preco: num(p.preco, 0.5), cap, evento: ev.id ?? null, motivo: p.motivo ?? null }];
     marcar(A[id], 'proposto'); return;
   }
   const a = A[id]; if (!a) return;
@@ -66,11 +68,14 @@ export function aplicarAcordo(E, op, p, ev) {
     case 'renegociar': {
       const antes = { prazo: a.prazo, prestacoes: a.prestacoes.map((y) => ({ ...y })) };
       if (p.prazo != null) a.prazo = Number(p.prazo);
+      if (p.preco != null || p.valor != null) { for (const y of a.prestacoes) { if (y.feita) continue; if (p.preco != null && y.contrapartida) y.valor = num(p.preco, y.valor); if (p.valor != null && !y.contrapartida) y.valor = num(p.valor, y.valor); } }
+      if (a.estado === 'proposto') (a.ofertas ||= []).push({ rodada: (a.ofertas?.length || 0) + 1, quem: p.agente, valor: a.prestacoes.find((y) => !y.contrapartida)?.valor ?? null, preco: a.prestacoes.find((y) => y.contrapartida)?.valor ?? null, cap, evento: ev.id ?? null, motivo: p.motivo ?? null });
       if (p.prestacao) { const x = a.prestacoes.find((y) => y.de === p.agente && !y.feita); if (x) x.oque = String(p.prestacao); else a.prestacoes.push({ de: p.agente, para: a.partes.find((q) => q !== p.agente) ?? null, oque: String(p.prestacao), feita: false, em: null }); }
       if (p.contrapartida) { const outro = a.partes.find((q) => q !== p.agente); const x = a.prestacoes.find((y) => y.de === outro && !y.feita); if (x) x.oque = String(p.contrapartida); else if (outro) a.prestacoes.push({ de: outro, para: p.agente, oque: String(p.contrapartida), feita: false, em: null, contrapartida: true }); }
       marcar(a, a.estado === 'proposto' ? 'proposto' : 'renegociado', { antes }); break;
     }
     case 'vencer': marcar(a, 'vencido'); break;
+    case 'recusar': marcar(a, 'recusado'); break;
   }
 }
 
@@ -86,8 +91,8 @@ export function checarAcordo(E, tipo, s, o, valor) {
 export function acordo(N, chaveOuId) {
   const id = String(chaveOuId).startsWith('ent_') ? chaveOuId : N.acharEntidade?.('acordo:' + chaveOuId) ?? chaveOuId;
   const a = N.estadoInterno.acordos?.[id]; if (!a) return null; const n = (x) => (x == null ? null : N.entidadePorId(x)?.nome ?? x);
-  return { id, nome: n(id), partes: a.partes.map(n), proponente: n(a.proponente), prestacoes: a.prestacoes.map((x) => ({ de: n(x.de), para: n(x.para), oque: x.oque, feita: x.feita, cap: x.cap ?? null, contrapartida: !!x.contrapartida })),
-    prazo: a.prazo, garantias: a.garantias.map((g) => ({ de: n(g.de), oque: g.oque })), testemunhas: a.testemunhas.map(n), estado: a.estado, desde: a.desde, quebradoPor: n(a.quebradoPor ?? null), historico: a.historico.map((h) => ({ ...h, por: n(h.por) })) };
+  return { id, nome: n(id), partes: a.partes.map(n), proponente: n(a.proponente), prestacoes: a.prestacoes.map((x) => ({ de: n(x.de), para: n(x.para), oque: x.oque, feita: x.feita, cap: x.cap ?? null, contrapartida: !!x.contrapartida, ...(x.valor != null ? { valor: x.valor } : {}) })),
+    prazo: a.prazo, garantias: a.garantias.map((g) => ({ de: n(g.de), oque: g.oque })), testemunhas: a.testemunhas.map(n), estado: a.estado, desde: a.desde, quebradoPor: n(a.quebradoPor ?? null), ofertas: (a.ofertas || []).map((o) => ({ ...o, quem: n(o.quem) })), historico: a.historico.map((h) => ({ ...h, por: n(h.por) })) };
 }
 
 /** Acordos ainda sem desfecho (aceitos, em curso, renegociados), com o que falta e quanto falta para o prazo. */
@@ -219,4 +224,45 @@ export function criarAvaliadorDeAcordos(N, { perfilDe = () => ({ confianca: 0.5,
     return out;
   }
   return { observar, avaliar: (acordoChave, parte) => { const id = String(acordoChave).startsWith('ent_') ? acordoChave : N.acharEntidade('acordo:' + acordoChave); const p = String(parte).startsWith('ent_') ? parte : N.acharEntidade(parte); return avaliar(id, p); }, get registro() { return registro.map((x) => ({ ...x })); }, get contagem() { return { ...R }; } };
+}
+
+// ───────── P18-E-03 (seção 148): negociação com propostas, contrapropostas e concessões ─────────
+
+/**
+ * Negociação de um termo (o preço: o valor da contrapartida que B dá a A pela prestação de A).
+ * Cada lado tem o seu limite (A não aceita menos que `limiteA`; B não paga mais que `limiteB`), mas não conhece o do
+ * outro: usa o que ACHA que o outro aceita (`crencaA` = o que A acha que B paga no máximo; `crencaB` = o que B acha que
+ * A aceita no mínimo). A abre pedindo o que acha que B aguenta (nunca abaixo do próprio limite); B responde com o que
+ * acha que A aceita (nunca acima do próprio). A cada rodada, quem recebe a oferta aceita se ela é tão boa quanto a que
+ * faria a seguir; senão concede uma fração da distância até o próprio limite (`concessaoA/B`: quem é impaciente concede
+ * mais) e revê a crença sobre o outro pela oferta que ouviu. Quando os dois já estão no limite e as ofertas não se
+ * cruzam, não há acordo: as zonas não se cruzam. Tudo emitido no núcleo: a abertura é `propor_acordo`, cada
+ * contraproposta e concessão é `renegociar_acordo` (as ofertas ficam no acordo, em sequência), o fim é `aceitar_acordo`
+ * ou `recusar_acordo`. Devolve { acordo, ofertas, resultado: 'acordo' | 'sem acordo', preco, zona, motivo }.
+ */
+export function negociar(N, { acordo: nome, a, b, prestacao, contrapartida, valor = 0.5, limiteA, limiteB, crencaA, crencaB, concessaoA = 0.4, concessaoB = 0.4, rodadas = 8, prazo = null }) {
+  const lA = num(limiteA, 0.5), lB = num(limiteB, 0.5); let cA = num(crencaA, lA), cB = num(crencaB, lB);
+  const zona = lA <= lB ? [r3(lA), r3(lB)] : null; const ofertas = [];
+  let oA = r3(Math.max(lA, cA)); // o que A pede: o que acha que B aguenta, nunca abaixo do próprio limite
+  N.emitir('propor_acordo', { agente: a, destinatario: b, acordo: nome, prestacao, contrapartida, valor, preco: oA, prazo, motivo: `abre pelo que acha que ${b} paga (${r3(cA)})` });
+  ofertas.push({ rodada: 1, quem: a, oferta: oA, tipo: 'abertura', crenca: r3(cA) });
+  let oB = null; let vez = b; let resultado = null; let preco = null;
+  for (let r = 2; r <= rodadas * 2 + 1 && !resultado; r++) {
+    if (vez === b) {
+      let proxima = oB == null ? r3(Math.min(lB, cB)) : r3(Math.min(lB, oB + concessaoB * (lB - oB))); if (lB - proxima < 0.02) proxima = r3(lB);
+      if (oA <= proxima || oA <= lB && oB != null && oA - oB < 0.005) { resultado = 'acordo'; preco = oA; N.emitir('aceitar_acordo', { agente: b, acordo: nome }); ofertas.push({ rodada: r, quem: b, oferta: oA, tipo: 'aceite', crenca: r3(cB) }); break; }
+      const usadaB = r3(cB); cB = Math.max(cB, Math.min(oA, cB + 0.5 * (oA - cB))); // ouvir A pedir alto puxa a crença sobre o mínimo de A
+      if (oB != null && proxima === oB && oA > lB) { resultado = 'sem acordo'; N.emitir('recusar_acordo', { agente: b, acordo: nome, motivo: `${a} não baixa de ${oA} e ${b} não paga mais que ${r3(lB)}` }); ofertas.push({ rodada: r, quem: b, oferta: oB, tipo: 'recusa', crenca: r3(cB) }); break; }
+      const tipo = oB == null ? 'contraproposta' : 'concessao'; oB = proxima;
+      N.emitir('renegociar_acordo', { agente: b, acordo: nome, preco: oB, motivo: tipo === 'contraproposta' ? `responde pelo que acha que ${a} aceita (${r3(cB)})` : 'cede um pouco' }); ofertas.push({ rodada: r, quem: b, oferta: oB, tipo, crenca: usadaB, crencaDepois: r3(cB) }); vez = a;
+    } else {
+      let proxima = r3(Math.max(lA, oA - concessaoA * (oA - lA))); if (proxima - lA < 0.02) proxima = r3(lA);
+      if (oB >= proxima) { resultado = 'acordo'; preco = oB; N.emitir('renegociar_acordo', { agente: a, acordo: nome, preco: oB, motivo: 'fica com a oferta' }); N.emitir('aceitar_acordo', { agente: a, acordo: nome }); ofertas.push({ rodada: r, quem: a, oferta: oB, tipo: 'aceite', crenca: r3(cA) }); break; }
+      const usadaA = r3(cA); cA = Math.min(cA, Math.max(oB, cA - 0.5 * (cA - oB))); // ouvir B oferecer baixo puxa a crença sobre o máximo de B
+      if (proxima === oA && oB < lA) { resultado = 'sem acordo'; N.emitir('recusar_acordo', { agente: a, acordo: nome, motivo: `${b} não passa de ${oB} e ${a} não aceita menos que ${r3(lA)}` }); ofertas.push({ rodada: r, quem: a, oferta: oA, tipo: 'recusa', crenca: r3(cA) }); break; }
+      oA = proxima; N.emitir('renegociar_acordo', { agente: a, acordo: nome, preco: oA, motivo: 'cede um pouco' }); ofertas.push({ rodada: r, quem: a, oferta: oA, tipo: 'concessao', crenca: usadaA, crencaDepois: r3(cA) }); vez = b;
+    }
+  }
+  if (!resultado) { resultado = 'sem acordo'; N.emitir('recusar_acordo', { agente: vez, acordo: nome, motivo: 'as rodadas acabaram' }); ofertas.push({ rodada: ofertas.length + 1, quem: vez, oferta: vez === a ? oA : oB, tipo: 'recusa', crenca: null }); }
+  return { acordo: nome, ofertas, resultado, preco: preco != null ? r3(preco) : null, zona, motivo: resultado === 'acordo' ? `fecharam em ${r3(preco)}` : zona ? 'as rodadas acabaram antes de se encontrarem' : `as zonas não se cruzam (${a} quer ao menos ${r3(lA)}; ${b} paga no máximo ${r3(lB)})` };
 }

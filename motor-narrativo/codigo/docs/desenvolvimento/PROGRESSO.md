@@ -2,6 +2,29 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 113 · 2026-12-22 · v5.13.0 · P18-E-03 (negociação com propostas e concessões)
+
+- **Antes:** o acordo nascia proposto e era aceito ou não, sem contraproposta nem concessão. Não havia como registrar que as partes não chegaram a acordo.
+- **O que foi feito em `acordos.js`:**
+  - **`negociar(N, { acordo, a, b, prestacao, contrapartida, limiteA, limiteB, crencaA, crencaB, concessaoA, concessaoB, rodadas })`** negocia um termo: o preço, ou seja, o valor da contrapartida.
+    - Cada lado tem o seu limite e não conhece o do outro. Usa o que acha que o outro aceita.
+    - A abre pedindo o que acha que B aguenta, nunca abaixo do próprio limite. B responde com o que acha que A aceita, nunca acima do próprio.
+    - A cada rodada, quem recebe a oferta aceita se ela é tão boa quanto a que faria a seguir. Senão, concede uma fração da distância até o próprio limite (quem é impaciente concede mais) e revê o que acha do outro pela oferta que ouviu.
+    - Quando os dois estão no limite e as ofertas não se cruzam, não há acordo: as zonas não se cruzam.
+  - **No núcleo:** a abertura é `propor_acordo`, cada contraproposta ou concessão é `renegociar_acordo`, e o fim é `aceitar_acordo` ou o novo `recusar_acordo`. As ofertas ficam no acordo, em sequência (`ofertas`: rodada, quem, valor, preço, capítulo, evento e motivo).
+  - **Estado novo `recusado`:** é final. A especificação lista sete estados; faltava um para a proposta que não vingou.
+  - **Renegociação:** passou a mudar também os valores (`preco`, `valor`). O retrato do acordo mostra o valor de cada prestação.
+  - **Retorno:** as ofertas, com a crença usada e a crença depois de ouvir o outro; o resultado; o preço; a zona de acordo, quando existe; e o motivo ("as zonas não se cruzam (Tomé quer ao menos 0.7; Lia paga no máximo 0.5)").
+- **Texto:** idêntico (a geração ainda não negocia; hashes por universo iguais; piloto 14b9e2da). **Desempenho:** memória 2,523 MB por estrutura; 8,21 KB por capítulo; tempo dentro do ruído.
+- **Teste:** `tests/agencia/acordos.test.js › negociação com propostas e concessões`. Verifica:
+  - a sequência de ofertas, das aberturas pelo que cada um acha do outro até se cruzarem, com concessões cada vez menores;
+  - as ofertas guardadas no acordo, cada uma com o seu evento, e o preço combinado;
+  - a crença mudando o resultado: quem acha que o outro paga pouco abre baixo e fecha mais barato;
+  - o impaciente fechando pior para si;
+  - sem acordo quando as zonas não se cruzam: ninguém passa do próprio limite, o acordo termina recusado e sai das pendências;
+  - o histórico pelo contrato do núcleo.
+- **Suíte:** 567 passaram, mais 2 falhas esperadas. **Site:** o teste completo rodou inteiro, com as três retomadas IDÊNTICAS e só o erro ERR_TUNNEL esperado do sandbox.
+
 ## Incremento 112 · 2026-12-22 · v5.12.0 · P18-E-02 (avaliação do acordo por valor esperado e reavaliação)
 
 - **Antes:** o acordo existia no núcleo (v5.11), mas ninguém o avaliava. Não havia conta de quanto ele vale para cada parte, nem regra para aceitar sem troca, nem reação quando a outra parte se mostrava pouco confiável.

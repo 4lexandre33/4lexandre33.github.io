@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-22 · v5.13.0 · Especificação mestra v6, incremento 113 (pechinchar)
+
+Agora dois personagens podem negociar um acordo. Cada um começa pelo que acha que o outro aceita. Quem cobra pede alto se acha que o outro pode pagar, e quem paga oferece baixo se acha que o outro aceita pouco. Depois vão cedendo, cada vez menos, até se encontrarem. Quem tem pressa cede mais e sai perdendo. Se o mínimo que um aceita é maior que o máximo que o outro paga, não tem acordo, e isso fica registrado com o motivo. Todas as ofertas ficam anotadas em ordem. O livro continua igual por enquanto.
+
 ## 2026-12-22 · v5.12.0 · Especificação mestra v6, incremento 112 (vale a pena o acordo?)
 
 Agora cada personagem faz a conta de um acordo: o que vai receber, o quanto confia no outro e a chance de o outro cumprir, menos o que vai ter que dar. Só entra numa troca que compensa. A exceção é quando outro motivo basta, como a lealdade a um amigo, a vontade de ajudar ou um dever. A chance de o outro cumprir vem do que ele já fez: quem quebra acordos fica com fama de não cumprir. Sempre que algo importante acontece, o personagem refaz a conta. Por exemplo, quando descobre que o parceiro quebrou outro acordo ou quando a relação dos dois piora. Fica anotado se o acordo ainda vale a pena para ele. O livro continua igual por enquanto.

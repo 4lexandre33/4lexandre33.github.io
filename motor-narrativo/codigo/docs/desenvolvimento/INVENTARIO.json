@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-22T19:09:11.170Z",
+ "gerado": "2026-12-22T20:22:31.181Z",
  "totais": {
   "modulos": 122,
-  "linhas": 25827,
-  "kb": 2308,
+  "linhas": 25873,
+  "kb": 2314,
   "obraKB": 293.3,
   "naGeracao": 74,
   "foraDaGeracao": [
@@ -78,9 +78,9 @@
    "exposto": true
   },
   "acordos.js": {
-   "linhas": 223,
-   "kb": 18.2,
-   "exportacoes": 16,
+   "linhas": 269,
+   "kb": 24.3,
+   "exportacoes": 17,
    "imports": [],
    "importadoPor": [
     "agentes.js",
@@ -88,7 +88,7 @@
     "nucleo.js"
    ],
    "responsabilidade": "Acordos como entidade do núcleo (seção 148, P18-E-01).",
-   "mencoesTeste": 1,
+   "mencoesTeste": 2,
    "naGeracao": true,
    "exposto": true
   },

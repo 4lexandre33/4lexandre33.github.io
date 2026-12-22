@@ -5,13 +5,13 @@ import * as M from '../../engine/src/index.js';
 describe('acordos, reciprocidade e negociação', () => {
   it('acordo como entidade do núcleo', () => {
     const N = M.criarNucleo({ universo: 'teste' }); const MEM = M.criarMemoria({ nucleo: N }); const PEN = M.criarPendenciasDeAcordo(N, MEM);
-    expect([...M.ESTADOS_ACORDO]).toEqual(['proposto', 'aceito', 'em_curso', 'cumprido', 'quebrado', 'renegociado', 'vencido']);
+    expect([...M.ESTADOS_ACORDO]).toEqual(['proposto', 'aceito', 'em_curso', 'cumprido', 'quebrado', 'renegociado', 'vencido', 'recusado']);
     N.definirInstante({ cap: 1 });
     // proposta: partes, prestação, contrapartida, prazo, garantia e testemunhas, como entidade de classe 'acordo'
     const ev = N.emitir('propor_acordo', { agente: 'Tomé', destinatario: 'Lia', acordo: 'conserto do barco', prestacao: 'consertar o barco', contrapartida: 'três redes de pesca', prazo: 5, garantia: 'a palavra do pai' }, { testemunhas: ['Bento'] });
     let a = M.acordo(N, 'conserto do barco'); expect(N.entidadePorId(a.id).classe).toBe('acordo');
     expect(a).toMatchObject({ partes: ['Tomé', 'Lia'], proponente: 'Tomé', prazo: 5, testemunhas: ['Bento'], estado: 'proposto', garantias: [{ de: 'Tomé', oque: 'a palavra do pai' }] });
-    expect(a.prestacoes).toEqual([{ de: 'Tomé', para: 'Lia', oque: 'consertar o barco', feita: false, cap: null, contrapartida: false }, { de: 'Lia', para: 'Tomé', oque: 'três redes de pesca', feita: false, cap: null, contrapartida: true }]);
+    expect(a.prestacoes).toEqual([{ de: 'Tomé', para: 'Lia', oque: 'consertar o barco', feita: false, cap: null, contrapartida: false, valor: 0.5 }, { de: 'Lia', para: 'Tomé', oque: 'três redes de pesca', feita: false, cap: null, contrapartida: true, valor: 0.5 }]);
     expect(a.historico[0]).toMatchObject({ estado: 'proposto', evento: ev, por: 'Tomé' });
     // só uma parte aceita (pré-condição do núcleo); proposto ainda não é pendência
     expect(N.previa('aceitar_acordo', { agente: 'Bento', acordo: 'conserto do barco' })).toEqual(['parte_acordo']);
@@ -83,5 +83,27 @@ describe('acordos, reciprocidade e negociação', () => {
     const baixo = AG.avaliarAcordo('X', 'G', { recebe: 1, custa: 0.35 }); AG.R.X.G = { ...(AG.R.X.G || {}), confianca: 8 }; const alto = AG.avaliarAcordo('X', 'G', { recebe: 1, custa: 0.35 });
     expect(alto.confianca).toBeGreaterThan(baixo.confianca); expect(alto.valorEsperado).toBeGreaterThan(baixo.valorEsperado);
     expect(Object.keys(AG.perfilParaAcordo('X', 'G').fontes)).toEqual(['benevolencia', 'lealdade', 'dever']);
+  });
+
+  it('negociação com propostas e concessões', () => {
+    const neg = (o) => { const N = M.criarNucleo({ universo: 'teste' }); N.definirInstante({ cap: 2 }); return { N, r: M.negociar(N, { acordo: 'barco', a: 'Tomé', b: 'Lia', prestacao: 'consertar o barco', contrapartida: 'pagar em peixe', limiteA: 0.4, limiteB: 0.8, crencaA: 0.9, crencaB: 0.3, ...o }) }; };
+    // ofertas em sequência: abertura pelo que cada um acha que o outro aceita, contraproposta, concessões até se cruzarem
+    const { N, r } = neg({});
+    expect(r).toMatchObject({ resultado: 'acordo', preco: 0.58, zona: [0.4, 0.8] });
+    expect(r.ofertas.map((o) => [o.quem, o.tipo, o.oferta])).toEqual([['Tomé', 'abertura', 0.9], ['Lia', 'contraproposta', 0.3], ['Tomé', 'concessao', 0.7], ['Lia', 'concessao', 0.5], ['Tomé', 'concessao', 0.58], ['Lia', 'aceite', 0.58]]);
+    expect(r.ofertas[0].crenca).toBe(0.9); expect(r.ofertas[1].crenca).toBe(0.3); expect(r.ofertas[1].crencaDepois).toBeGreaterThan(0.3); /* ouvir o outro muda o que se acha dele */
+    for (let i = 2; i < r.ofertas.length; i++) if (r.ofertas[i].tipo === 'concessao') expect(Math.abs(r.ofertas[i].oferta - r.ofertas[i - 1].oferta)).toBeLessThan(Math.abs(r.ofertas[i - 2].oferta - r.ofertas[i - 1].oferta));
+    // no núcleo: as ofertas ficam no acordo, em sequência, cada uma num evento; o acordo fechado tem o preço combinado
+    const a = M.acordo(N, 'barco'); expect(a.estado).toBe('aceito'); expect(a.ofertas.map((o) => [o.quem, o.preco])).toEqual([['Tomé', 0.9], ['Lia', 0.3], ['Tomé', 0.7], ['Lia', 0.5], ['Tomé', 0.58]]);
+    expect(new Set(a.ofertas.map((o) => o.evento)).size).toBe(5); expect(a.prestacoes.find((x) => x.contrapartida).valor).toBe(0.58); expect(M.validarHistorico(N).erros).toEqual([]);
+    // a crença sobre o outro muda o resultado: quem acha que o outro paga pouco abre baixo e fecha mais barato
+    const modesto = neg({ crencaA: 0.6, crencaB: 0.5 }).r; expect(modesto.resultado).toBe('acordo'); expect(modesto.ofertas[0].oferta).toBe(0.6); expect(modesto.preco).toBeLessThan(r.preco);
+    // quem é impaciente concede mais e fecha pior para si
+    const apressado = neg({ concessaoA: 0.8 }).r; expect(apressado.resultado).toBe('acordo'); expect(apressado.preco).toBeLessThan(r.preco);
+    // sem acordo quando as zonas não se cruzam: cada um vai até o próprio limite e para
+    const { N: N2, r: sem } = neg({ limiteA: 0.7, limiteB: 0.5 });
+    expect(sem).toMatchObject({ resultado: 'sem acordo', preco: null, zona: null }); expect(sem.motivo).toBe('as zonas não se cruzam (Tomé quer ao menos 0.7; Lia paga no máximo 0.5)');
+    expect(sem.ofertas.filter((o) => o.quem === 'Tomé').every((o) => o.oferta >= 0.7)).toBe(true); expect(sem.ofertas.filter((o) => o.quem === 'Lia').every((o) => o.oferta <= 0.5)).toBe(true);
+    expect(sem.ofertas.at(-1).tipo).toBe('recusa'); expect(M.acordo(N2, 'barco').estado).toBe('recusado'); expect(M.ACORDO_FINAIS).toContain('recusado'); expect(N2.consultas.acordosPendentes()).toEqual([]);
   });
 });
