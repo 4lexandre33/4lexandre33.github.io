@@ -141,6 +141,27 @@
    "usadaNoMotor": true
   },
   {
+   "arquivo": "engine/src/dados/atributos.js",
+   "bytes": 9013,
+   "linhas": 74,
+   "origem": "escrito para o motor (P18-I-01; cada dimensão provada por ablação em engine/src/atributos.js)",
+   "licenca": "próprio",
+   "fontesNoArquivo": null,
+   "funcao": "registro de atributos do agente em dez famílias, com efeito causal declarado",
+   "cobertura": {},
+   "usadaPor": [
+    "engine/src/atributos.js",
+    "engine/src/entidades.js",
+    "engine/src/index.js",
+    "engine/src/mundo.js",
+    "engine/src/obra.js",
+    "engine/src/pacotes.js",
+    "engine/src/prosa.js",
+    "engine/src/seres.js"
+   ],
+   "usadaNoMotor": true
+  },
+  {
    "arquivo": "engine/src/dados/calibracao.js",
    "bytes": 2094,
    "linhas": 7,
@@ -242,6 +263,6 @@
    "usadaNoMotor": true
   }
  ],
- "totalBytes": 24789560,
+ "totalBytes": 24798573,
  "problemas": []
 }

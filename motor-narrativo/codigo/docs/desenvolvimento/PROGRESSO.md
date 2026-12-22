@@ -2,6 +2,24 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 106 · 2026-12-22 · v5.6.0 · P18-I-01 (registro de atributos em famílias, declarado em dados)
+
+- **Antes:** os atributos de um agente estavam espalhados pelo código: traços em `agentes.js`, valores e desejos em `motivos.js`, necessidades no simulador, competências como tags de prática. Nenhum lugar listava quais existem, o que cada um muda, nem provava que mudam alguma coisa. Quatro necessidades (psicológica, emocional, existencial, estratégica) eram guardadas e nunca lidas.
+- **O que foi feito:**
+  - **`engine/src/dados/atributos.js`:** 73 dimensões em dez famílias. São 18 traços, 12 valores, 16 desejos, 4 necessidades, 2 medos, 3 hábitos, 12 competências, 3 crenças centrais, 1 papel e 2 estilos. Cada uma declara faixa (ou valores, ou texto), neutro, sonda e os efeitos causais `{ em, via, descricao }`, onde `em` é decisão, fala, percepção ou emoção. `SEM_EFEITO` lista as quatro necessidades sem leitor, com o motivo.
+  - **`engine/src/atributos.js`:** `SONDAS` ligam cada família às funções reais do motor que ela deveria mudar: `pesosDoAgente`, `intensidadeBase`, `criarFontesAgente`, `perfilVoz`, `criticoPsicologico`, `personalidadeDe`, `avaliarOpcao`, `chanceDeSucesso`, `criarMotivos`, `temasDoPerfil` e `gerarPerfil`. `ablacao(dim)` compara o neutro com cada extremo em cada lugar declarado. `montarRegistro` recusa a declaração inválida, a repetida e a que não mostra efeito em algum lugar declarado, dizendo onde. `estenderAtributos` acrescenta as dimensões do gênero.
+  - **`agentes.js`:** a chance de sucesso virou `chanceDeSucesso(prior, estimativa, pratica)`, exportada, e `probPara` usa ela. A conta é a mesma.
+  - **Pacotes:** o universo pode trazer `atributos.json`, validado pela mesma regra; na obra, `continuidade.registroDeAtributos` mostra total, famílias, quantas vieram do gênero e as recusadas.
+- **Texto:** idêntico (hashes por universo iguais aos da v5.5; o piloto continua 14b9e2da). **Desempenho:** memória por estrutura 2,522 MB, igual; por capítulo 8,23 KB (limite 8,5); montar o registro leva cerca de 18 ms por obra; o tempo da obra ficou dentro do ruído.
+- **Teste:** `tests/agencia/perfil.test.js › registro de atributos em famílias, declarado em dados`. Verifica:
+  - entre 60 e 120 dimensões, nas dez famílias, sem recusa;
+  - efeito declarado e provado pela ablação em cada lugar, e os quatro lugares cobertos;
+  - exemplos concretos: prudência pesa o risco, ironia muda a voz, prática aumenta a chance;
+  - as quatro necessidades sem leitor recusadas, e um efeito declarado no lugar errado recusado;
+  - declaração inválida e repetida recusadas;
+  - traço inventado sem uso recusado; valor do gênero aceito pelo pacote e mostrado na obra.
+- **Suíte:** 560 passaram, mais 2 falhas esperadas (na primeira rodada, o inventário de bases acusou `dados/atributos.js` sem origem declarada; declarada, o teste passou). **Site:** o teste completo rodou inteiro, com as três retomadas IDÊNTICAS e só o erro ERR_TUNNEL esperado do sandbox.
+
 ## Incremento 105 · 2026-12-22 · v5.5.0 · P18-C-03 (transformações de objetivo com motivo)
 
 - **Antes:** um objetivo só podia ser concluído, frustrado, abandonado, suspenso por pré-condição, alterado, substituído ou ficar impossível. Não dava para especializá-lo num passo mais preciso, adiá-lo até uma hora marcada nem entregá-lo a outro. Nenhuma transformação exigia saber qual acontecimento a causou.

@@ -1,11 +1,11 @@
 {
- "gerado": "2026-12-22T09:16:16.283Z",
+ "gerado": "2026-12-22T11:42:44.591Z",
  "totais": {
-  "modulos": 118,
-  "linhas": 25179,
-  "kb": 2242,
-  "obraKB": 292.8,
-  "naGeracao": 70,
+  "modulos": 120,
+  "linhas": 25362,
+  "kb": 2260,
+  "obraKB": 293.1,
+  "naGeracao": 72,
   "foraDaGeracao": [
    "analiseobra.js",
    "armazenamento.js",
@@ -95,9 +95,9 @@
    "exposto": true
   },
   "agentes.js": {
-   "linhas": 769,
-   "kb": 78.4,
-   "exportacoes": 7,
+   "linhas": 773,
+   "kb": 78.7,
+   "exportacoes": 8,
    "imports": [
     "motivos.js",
     "criterios.js",
@@ -107,6 +107,7 @@
     "serializacao.js"
    ],
    "importadoPor": [
+    "atributos.js",
     "dialogo.js",
     "estaticos.js",
     "index.js",
@@ -194,6 +195,30 @@
    "responsabilidade": "Motor narrativo — v4.2 · Armazenamento hierárquico (P02-A/P02-B, seção 24).",
    "mencoesTeste": 0,
    "naGeracao": false,
+   "exposto": true
+  },
+  "atributos.js": {
+   "linhas": 98,
+   "kb": 8.7,
+   "exportacoes": 7,
+   "imports": [
+    "dados/atributos.js",
+    "criterios.js",
+    "fontes.js",
+    "dialogo.js",
+    "psicologia.js",
+    "agentes.js",
+    "motivos.js",
+    "temas.js"
+   ],
+   "importadoPor": [
+    "index.js",
+    "obra.js",
+    "pacotes.js"
+   ],
+   "responsabilidade": "Registro de atributos em famílias, declarado em dados (seção 152, P18-I-01).",
+   "mencoesTeste": 1,
+   "naGeracao": true,
    "exposto": true
   },
   "avaliacao-humana.js": {
@@ -538,6 +563,7 @@
    "imports": [],
    "importadoPor": [
     "agentes.js",
+    "atributos.js",
     "index.js",
     "obra.js"
    ],
@@ -586,6 +612,20 @@
    ],
    "responsabilidade": "v2.6 · críticos especializados (seção 48 da especificação), primeira leva.",
    "mencoesTeste": 2,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "dados/atributos.js": {
+   "linhas": 75,
+   "kb": 8.6,
+   "exportacoes": 2,
+   "imports": [],
+   "importadoPor": [
+    "atributos.js",
+    "index.js"
+   ],
+   "responsabilidade": "Registro de atributos do agente (seção 152, P18-I-01) — DADOS.",
+   "mencoesTeste": 0,
    "naGeracao": true,
    "exposto": true
   },
@@ -675,6 +715,7 @@
     "serializacao.js"
    ],
    "importadoPor": [
+    "atributos.js",
     "estaticos.js",
     "index.js",
     "obra.js"
@@ -949,6 +990,7 @@
    ],
    "importadoPor": [
     "agentes.js",
+    "atributos.js",
     "index.js",
     "obra.js",
     "pacotes.js"
@@ -1012,8 +1054,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 819,
-   "kb": 48,
+   "linhas": 821,
+   "kb": 48.3,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1083,6 +1125,8 @@
     "inferencia.js",
     "memoria.js",
     "agentes.js",
+    "atributos.js",
+    "dados/atributos.js",
     "criterios.js",
     "fontes.js",
     "porques.js",
@@ -1409,6 +1453,7 @@
    ],
    "importadoPor": [
     "agentes.js",
+    "atributos.js",
     "estaticos.js",
     "fontes.js",
     "index.js",
@@ -1518,8 +1563,8 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 2038,
-   "kb": 292.8,
+   "linhas": 2039,
+   "kb": 293.1,
    "exportacoes": 6,
    "imports": [
     "escritor.js",
@@ -1554,6 +1599,7 @@
     "motivos.js",
     "fontes.js",
     "porques.js",
+    "atributos.js",
     "dialogo.js",
     "semantica.js",
     "focalizacao.js",
@@ -1629,10 +1675,11 @@
    "exposto": true
   },
   "pacotes.js": {
-   "linhas": 203,
-   "kb": 20.7,
+   "linhas": 206,
+   "kb": 21.2,
    "exportacoes": 12,
    "imports": [
+    "atributos.js",
     "fontes.js",
     "morfologia.js",
     "acoes.js",
@@ -1863,6 +1910,7 @@
    "imports": [],
    "importadoPor": [
     "agentes.js",
+    "atributos.js",
     "index.js"
    ],
    "responsabilidade": "Motor narrativo — v4.37 · P05-C: psicologia computacional multicamadas (seções 47 e 48).",
@@ -2213,6 +2261,7 @@
     "serializacao.js"
    ],
    "importadoPor": [
+    "atributos.js",
     "index.js",
     "obra.js"
    ],

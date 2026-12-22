@@ -65,6 +65,10 @@ const VAL = {
 const lim = (x, a = 0.05, b = 0.95) => Math.max(a, Math.min(b, x));
 
 /** Personalidade inicial de um personagem (determinística). */
+/** Chance de sucesso: prior da ação + histórico (sucessos/falhas) + prática na tag (a competência, até 4). Pura (P18-I-01: sonda). */
+export function chanceDeSucesso(prior, estimativa = { s: 0, f: 0 }, pratica = 0) {
+  const e = estimativa || { s: 0, f: 0 }; return Math.min(0.97, (prior * 2 + e.s) / (2 + e.s + e.f) + 0.04 * Math.min(4, pratica));
+}
 export function personalidadeDe(p, perfil = p?.perfil ?? null) {
   const t = Object.fromEntries(TRACOS.map((k) => [k, 0.5]));
   for (const a of p.tracos || []) for (const [k, d] of Object.entries(ADJ[a] || {})) t[k] += d;
@@ -352,7 +356,7 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = perfisDo
   function probPara(id, nome, a) {
     const e = A[id].estimativas[nome] || { s: 0, f: 0 };
     const pratica = Math.max(...a.tags.map((tg) => A[id].habilidades[tg]?.s || 0), 0);
-    return Math.min(0.97, (a.prob * 2 + e.s) / (2 + e.s + e.f) + 0.04 * Math.min(4, pratica));
+    return chanceDeSucesso(a.prob, e, pratica);
   }
 
   // ───────── perceber: lê o núcleo desde a última vez (crenças, teoria da mente, objetivos do enredo) ─────────

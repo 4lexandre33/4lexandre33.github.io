@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-22T09:23:00.737Z",
+ "gerado": "2026-12-22T11:46:35.848Z",
  "estados": [
   "pendente",
   "pronta",
@@ -19155,8 +19155,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/perfil.test.js › registro de atributos em famílias, declarado em dados",
+     "data": "2026-12-22"
+    }
+   ],
    "id": "P18-I-01",
    "fase": "P18",
    "titulo": "registro de atributos em famílias, declarado em dados",

@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.5.0
+- **Versão do motor:** 5.6.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-22T09:23:00.737Z
+- **Grafo gerado em:** 2026-12-22T11:46:35.848Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 274 de 417
+- **Concluídas:** 275 de 417
 - **Requisitos:** 206, satisfeitos 143 (69,4%)
-- **Por estado:** concluida 274 · pendente 142 · implementada 1
+- **Por estado:** concluida 275 · pendente 141 · implementada 1
 
 ## Como usar (Claude Code)
 
@@ -44,12 +44,12 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [ ] | [P15](#fase-p15) | ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO | 18 | 9 |
 | [ ] | [P16](#fase-p16) | TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA | 19 | 5 |
 | [ ] | [P17](#fase-p17) | AUDITORIA FINAL E CONCLUSÃO INTEGRAL | 8 | 0 |
-| [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 12 |
+| [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 13 |
 
 ## Próximas tarefas prontas
 
 - [ ] `P18-D-01` (P0) deliberador único para personagem, criatura, coletivo e narrador
-- [ ] `P18-I-01` (P0) registro de atributos em famílias, declarado em dados
+- [ ] `P18-I-02` (P0) ficha de agente em JSON com esquema e arquétipos
 - [ ] `P08-D-01` (P1) primeira pessoa e terceira limitada restringem o que é dito
 - [ ] `P08-E-01` (P1) controle do que o leitor sabe decide revelações
 - [ ] `P11-C-01` (P1) seleção lexicográfica: restrições antes de preferências
@@ -12785,7 +12785,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P18
 
-**AGÊNCIA MOTIVACIONAL UNIFICADA** — 12 de 51 tarefas concluídas.
+**AGÊNCIA MOTIVACIONAL UNIFICADA** — 13 de 51 tarefas concluídas.
 
 ### [x] P18-A · Fontes motivacionais e critérios de avaliação
 
@@ -13800,7 +13800,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 10
 - **Seções da especificação mestra:** 152
 - **Descrição:** Perfil de agente extensível e ficha em JSON — requisitos: PERFIL DE AGENTE EXTENSÍVEL
-- **Dependências:** `P18-A` (concluída), `P18-I-01` (pendente), `P18-I-02` (pendente), `P18-I-03` (pendente)
+- **Dependências:** `P18-A` (concluída), `P18-I-01` (concluída), `P18-I-02` (pendente), `P18-I-03` (pendente)
 - **Subtarefas:** `P18-I-01`, `P18-I-02`, `P18-I-03`
 - **Requisitos:** `REQ-SEC-152`
 - **Arquivos afetados:** `engine/src/agentes.js`, `engine/src/schema.js`
@@ -13819,9 +13819,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:** —
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P18-I-01 · registro de atributos em famílias, declarado em dados
+#### [x] P18-I-01 · registro de atributos em famílias, declarado em dados
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P18-I-01`
 - **Tipo:** subtarefa
 - **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
@@ -13837,15 +13837,16 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/agentes.js`, `engine/src/schema.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] de 60 a 120 dimensões iniciais (traços, valores, necessidades, desejos, medos, hábitos, competências, crenças centrais, papéis, estilos), extensível por gênero
-  - [ ] cada uma com efeito causal declarado; ablação mostra o efeito; dimensão sem efeito é recusada
+  - [x] de 60 a 120 dimensões iniciais (traços, valores, necessidades, desejos, medos, hábitos, competências, crenças centrais, papéis, estilos), extensível por gênero
+  - [x] cada uma com efeito causal declarado; ablação mostra o efeito; dimensão sem efeito é recusada
 - **Testes obrigatórios:**
-  - [ ] `tests/agencia/perfil.test.js › registro de atributos em famílias, declarado em dados`
+  - [x] `tests/agencia/perfil.test.js › registro de atributos em famílias, declarado em dados`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/agencia/perfil.test.js › registro de atributos em famílias, declarado em dados` (2026-12-22)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [ ] P18-I-02 · ficha de agente em JSON com esquema e arquétipos
@@ -13860,7 +13861,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Perfil de agente extensível e ficha em JSON: ficha de agente em JSON com esquema e arquétipos.
-- **Dependências:** `P18-A` (concluída), `P18-I-01` (pendente)
+- **Dependências:** `P18-A` (concluída), `P18-I-01` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-152`
 - **Arquivos afetados:** `engine/src/agentes.js`, `engine/src/schema.js`
@@ -16865,6 +16866,7 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `P18-C` — teste: `tests/agencia/objetivos-duraveis.test.js › transformações de objetivo com motivo`
 - [x] `P18-C-02` — teste: `tests/agencia/objetivos-duraveis.test.js › reavaliação contínua com compromisso e custo de abandono`
 - [x] `P18-C-03` — teste: `tests/agencia/objetivos-duraveis.test.js › transformações de objetivo com motivo`
+- [x] `P18-I-01` — teste: `tests/agencia/perfil.test.js › registro de atributos em famílias, declarado em dados`
 
 ## Reavaliações do grafo (texto integral de PROGRESSO.md)
 
@@ -16907,4 +16909,5 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 142. **Mudar de vontade é diferente de não conseguir** (P18-C-01): o permanente imutável recusa desistir, trocar ou mudar de forma sem um acontecimento transformador com causa. Fracassar, ficar impossível ou expirar pela própria condição não são mudanças de vontade e passam. A classificação é derivada do que já existe (escala, tipo, condição), e as regras novas só valem para o declarado. Assim o motor ganha a garantia sem mudar uma vírgula do texto.
 143. **O investido mora no objetivo, a reavaliação nasce do acontecimento** (P18-C-02): a reavaliação não roda no relógio. Ela é marcada pelo que aconteceu ao agente (relação, objetivo, ferimento, transformação) e registrada com o motivo, para que toda troca ou permanência tenha porquê. O custo de abandono é guardado no objetivo (passos, tempo), não na intenção: a intenção é refeita a cada replanejamento, e o que se investiu não pode sumir com ela. Na decisão, ele fica no experimento `custoDeAbandono`: o A/B foi neutro, e como padrão ele mudava a história de sementes de teste (a mentira de Kiyoshi em r6 sumia) sem ganho de qualidade.
 144. **Toda transformação de objetivo tem acontecimento e motivo, e nenhuma é silenciosa** (P18-C-03): as oito transformações da seção 146 passam por uma só porta, que recusa sem acontecimento ou sem motivo e registra tanto o que fez quanto o que recusou. Especializar e delegar não encerram o objetivo: criam outro ligado a ele, para que a cadeia de porquês (v4.99) e o "cumprido por outro" continuem verdadeiros.
+145. **Um atributo de agente só existe se muda alguma coisa, e isso é provado, não declarado** (P18-I-01): o registro de atributos fica em dados, mas cada dimensão passa por uma ablação que roda o próprio motor com o valor neutro e com os extremos, em cada lugar onde ela diz ter efeito. O que não muda nada é recusado com o motivo, inclusive o que vem do pacote do gênero. Assim as quatro necessidades que o simulador guardava sem ler ficam de fora até que alguém as use, e um gênero não pode encher o perfil de rótulos decorativos.
 

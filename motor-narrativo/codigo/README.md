@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.6 · Registro de atributos em famílias, com efeito provado (especificação mestra v6, incremento 106)
+
+- Os atributos de um personagem estão agora listados em dados: 73 dimensões em dez famílias (traços, valores, desejos, necessidades, medos, hábitos, competências, crenças centrais, papéis e estilos). Cada uma diz o que muda (decisão, fala, percepção ou emoção) e por onde. Uma ablação roda o motor com o neutro e com os extremos e recusa a dimensão que não muda nada. O pacote do universo pode acrescentar dimensões próprias do gênero (`atributos.json`), com a mesma prova. O texto não muda.
+
 ## v5.5 · Transformações de objetivo com acontecimento e motivo (especificação mestra v6, incremento 105)
 
 - `transformarObjetivo` aplica as oito transformações da seção 146: substituir, generalizar, especializar, adiar (com volta na hora marcada), delegar (cumprido por outro quando o outro consegue), abandonar, frustrar e concluir. Cada uma exige o acontecimento e o motivo e fica registrada, e o objetivo permanente só muda com acontecimento transformador. O texto não muda.

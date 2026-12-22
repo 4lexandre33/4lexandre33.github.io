@@ -746,7 +746,9 @@ export { OPERADORES, FAMILIAS as FAMILIAS_ACAO, validarOperador, instalarAcoes, 
 export { topK } from './memoria.js';
 export { criarInferencia, fatosDoNucleo, REGRAS_BASE } from './inferencia.js'; // v4.13 · P03-F
 export { criarMemoria, PESOS_RELEVANCIA, PESOS_LEMBRANCA, salvarObra, salvarObraPaginada, exportarTextoCompleto, exportarTextoPara, validarSalvo, retomarObra, hashTexto, VERSAO_SALVO } from './memoria.js';
-export { criarAgentes, planejarGOAP, personalidadeDe, ACOES_AGENTE, TRACOS, NECESSIDADES, DIMENSOES } from './agentes.js';
+export { criarAgentes, planejarGOAP, personalidadeDe, chanceDeSucesso, ACOES_AGENTE, TRACOS, NECESSIDADES, DIMENSOES } from './agentes.js';
+export { FAMILIAS as FAMILIAS_ATRIBUTO, EFEITOS as LUGARES_DE_EFEITO, SONDAS, validarDimensao, ablacao, montarRegistro, estenderAtributos } from './atributos.js'; // P18-I-01
+export { ATRIBUTOS, SEM_EFEITO } from './dados/atributos.js';
 export { CRITERIOS, avaliarOpcao, compararOpcoes, pesosDoAgente, estenderCriterios, opcaoDoObjetivo, PERFIL_CATEGORIA } from './criterios.js'; // P18-A-02
 export { FONTES, SINAIS, criarFontesAgente, estenderFontes, validarFonte, intensidadeBase } from './fontes.js'; // P18-A-01
 export { RAIZES, NOME_RAIZ, RAIZ_DA_FONTE, construirCadeia, validarCadeia, lerCadeia, ligacoesMotivacionais, criarIndiceDePorques, criarPoliticaDeMotivo } from './porques.js'; // P18-B-01, P18-B-03

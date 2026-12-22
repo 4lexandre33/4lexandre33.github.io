@@ -21,6 +21,7 @@ const DECL = {
   'engine/src/dados/calibracao.js': { origem: 'gerado por tools/calibrar.mjs (estragos sintéticos)', licenca: 'próprio', funcao: 'pesos calibrados do avaliador' },
   'engine/src/dados/validacao-humana.js': { origem: 'gerado por tools/avaliacao-humana/analisar.mjs (respostas de avaliadores humanos; hoje nenhuma)', licenca: 'próprio', funcao: 'estado da validação humana do avaliador' },
   'engine/src/dados/pacotes.js': { origem: 'gerado de universos/<id>/*.json por tools/construir-pacotes.mjs', licenca: 'próprio (frases originais)', funcao: 'universos (elenco, lugares, poderes, regras, ações)' },
+  'engine/src/dados/atributos.js': { origem: 'escrito para o motor (P18-I-01; cada dimensão provada por ablação em engine/src/atributos.js)', licenca: 'próprio', funcao: 'registro de atributos do agente em dez famílias, com efeito causal declarado' },
 };
 
 const contarLinhas = (txt) => { let n = 0; for (let i = 0; i < txt.length; i++) if (txt.charCodeAt(i) === 10) n++; return n; };

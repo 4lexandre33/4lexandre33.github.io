@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-22 · v5.6.0 · Especificação mestra v6, incremento 106 (cada característica precisa fazer diferença)
+
+Agora existe uma lista única de tudo o que pode descrever um personagem: traços de personalidade, valores, desejos, necessidades, medos, hábitos, habilidades, crenças, papel e jeito de falar. São 73 itens, e cada um diz o que muda no personagem: o que ele decide, como fala, o que percebe ou o que sente. O motor não confia na palavra: testa cada item com o valor no meio e nos extremos e confere se algo muda de verdade. Quatro necessidades que o motor guardava mas nunca usava foram barradas por isso. Um universo novo pode acrescentar características próprias, que passam pelo mesmo teste. O livro continua igual.
+
 ## 2026-12-22 · v5.5.0 · Especificação mestra v6, incremento 105 (o que acontece com um objetivo)
 
 Um objetivo de personagem agora pode mudar de oito formas. Pode ser trocado por outro, virar parte de algo maior, se tornar um passo mais preciso, ficar para depois (e voltar sozinho na hora marcada), passar para as mãos de outra pessoa, ser largado, dar errado ou ser cumprido. Toda mudança precisa dizer o que aconteceu e por quê; sem isso, nada muda. Por enquanto é uma ferramenta nova, e o livro continua igual.
