@@ -1,11 +1,11 @@
 {
- "gerado": "2026-12-23T19:36:02.865Z",
+ "gerado": "2026-12-23T20:25:51.319Z",
  "totais": {
-  "modulos": 127,
-  "linhas": 26652,
-  "kb": 2394,
-  "obraKB": 302.4,
-  "naGeracao": 79,
+  "modulos": 128,
+  "linhas": 26762,
+  "kb": 2406,
+  "obraKB": 302.5,
+  "naGeracao": 80,
   "foraDaGeracao": [
    "analiseobra.js",
    "armazenamento.js",
@@ -212,6 +212,20 @@
    "responsabilidade": "Motor narrativo — v4.2 · Armazenamento hierárquico (P02-A/P02-B, seção 24).",
    "mencoesTeste": 0,
    "naGeracao": false,
+   "exposto": true
+  },
+  "atos-fala.js": {
+   "linhas": 82,
+   "kb": 9.7,
+   "exportacoes": 4,
+   "imports": [],
+   "importadoPor": [
+    "dialogo.js",
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.28 · P10-B-01: os 26 atos de fala (seção 92) com conteúdo, intenção, destinatário,",
+   "mencoesTeste": 0,
+   "naGeracao": true,
    "exposto": true
   },
   "atributos.js": {
@@ -748,10 +762,11 @@
    "exposto": true
   },
   "dialogo.js": {
-   "linhas": 263,
-   "kb": 26.8,
+   "linhas": 264,
+   "kb": 27,
    "exportacoes": 9,
    "imports": [
+    "atos-fala.js",
     "prosa.js",
     "agentes.js",
     "serializacao.js"
@@ -1131,8 +1146,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 829,
-   "kb": 49.8,
+   "linhas": 831,
+   "kb": 50,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1271,7 +1286,9 @@
     "paralelos.js",
     "pragmatica.js",
     "preparacoes-memoria.js",
-    "orcamentos.js"
+    "pontuacao.js",
+    "orcamentos.js",
+    "atos-fala.js"
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
@@ -1678,7 +1695,7 @@
   },
   "obra.js": {
    "linhas": 2094,
-   "kb": 302.4,
+   "kb": 302.5,
    "exportacoes": 6,
    "imports": [
     "escritor.js",
@@ -1927,9 +1944,9 @@
    "exposto": true
   },
   "pontuacao.js": {
-   "linhas": 122,
-   "kb": 14.3,
-   "exportacoes": 5,
+   "linhas": 144,
+   "kb": 16,
+   "exportacoes": 8,
    "imports": [
     "dados/validacao-humana.js",
     "qualidade.js",
@@ -1937,6 +1954,7 @@
     "semantica.js"
    ],
    "importadoPor": [
+    "index.js",
     "index.js",
     "obra.js",
     "revisao.js"
@@ -2166,8 +2184,8 @@
    "exposto": true
   },
   "revisao.js": {
-   "linhas": 97,
-   "kb": 10.2,
+   "linhas": 100,
+   "kb": 10.7,
    "exportacoes": 3,
    "imports": [
     "criticas.js",

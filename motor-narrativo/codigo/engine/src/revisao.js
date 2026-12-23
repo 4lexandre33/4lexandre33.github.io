@@ -13,7 +13,7 @@
  * a frase ligada a eventos (`f.ev`) quando é a última que os conta, e toda troca de texto é conferida contra o evento.
  */
 import { criticarCapitulo, resumirCriticas } from './criticas.js';
-import { pontuarCapitulo } from './pontuacao.js';
+import { pontuarCapitulo, compararLexicografico, aceitaRevisao } from './pontuacao.js';
 import { contradiz } from './correspondencia.js';
 
 const COM_EVENTO = new Set(['nucleo', 'consequencia', 'interferencia', 'pista', 'obstaculo', 'aposta', 'pendencia', 'orientacao', 'exposicao', 'memoria', 'incidente', 'quebra', 'titulo']);
@@ -24,7 +24,7 @@ export const PASSOS = ['estrutura semântica', 'regras do mundo', 'agentes', 'ca
  * Revisa um capítulo. cap: { numero, frases, texto, plano }; est: estado para os críticos; montar(frases) → texto.
  * P: personagens (para nomes). Devolve { frases, texto, edicoes, rodadas, antes, depois, validacoes, convergiu }.
  */
-export function revisarCapitulo(cap, { est = {}, montar, P = {}, maxRodadas = 3, orcamentoRemocao = 0.015, eventoDe = null, evitar = null } = {}) {
+export function revisarCapitulo(cap, { est = {}, montar, P = {}, maxRodadas = 3, orcamentoRemocao = 0.015, eventoDe = null, evitar = null, lexicografica = false } = {}) {
   let frases = cap.frases.map((f) => ({ ...f }));
   // v4.58 · BUG-020: a revisão corre depois que os eventos das frases já foram confirmados no núcleo; por isso ela
   // reconcilia: não apaga a última frase que conta um acontecimento (só a da cena, que muitas carregam, pode sair) e
@@ -71,7 +71,7 @@ export function revisarCapitulo(cap, { est = {}, montar, P = {}, maxRodadas = 3,
     for (const [k, nf] of inserir.sort((a, b) => b[0] - a[0])) { const pos = fs.indexOf(novo[k]); if (pos >= 0) fs.splice(pos + 1, 0, nf); }
     // 14 reavaliação: a rodada só vale se a nota não cair e as restrições obrigatórias não piorarem
     const tent = avaliar(fs);
-    if (tent.p.total + 1e-9 < atual.p.total || tent.p.duras > atual.p.duras) { edicoes.push(...ed.map((e) => ({ ...e, revertida: true }))); convergiu = true; break; }
+    if (lexicografica ? !aceitaRevisao({ duras: atual.p.duras, total: atual.p.total - 1e-9 }, tent.p) : (tent.p.total + 1e-9 < atual.p.total || tent.p.duras > atual.p.duras)) { /* P11-C-01: lexicográfica = tirar contradição dura vale mais que nota */ edicoes.push(...ed.map((e) => ({ ...e, revertida: true }))); convergiu = true; break; }
     const ganho = tent.p.total - atual.p.total; frases = fs; atual = tent; edicoes.push(...ed.map((e) => ({ ...e, rodada: rodadas })));
     if (ganho < 0.05) { convergiu = true; break; }
   }
@@ -91,6 +91,9 @@ export function selecionar(gerar, avaliar, { complexidade = 0.3, min = 2, max = 
   const n = Math.max(min, Math.min(max, Math.round(min + complexidade * (max - min))));
   const cands = []; for (let i = 0; i < n; i++) { const t = gerar(); if (t && !cands.includes(t)) cands.push(t); }
   if (!cands.length) return { melhor: null, gerados: 0, notas: [] };
-  const notas = cands.map((t) => avaliar(t)); let b = 0; for (let i = 1; i < cands.length; i++) if (notas[i] > notas[b]) b = i;
+  const notas = cands.map((t) => avaliar(t)); let b = 0;
+  /* v5.28 · P11-C-01: avaliar pode devolver { duras, total }: aí a ordem é lexicográfica (restrições antes de preferências) */
+  if (notas.some((x) => x && typeof x === 'object')) { for (let i = 1; i < cands.length; i++) if (compararLexicografico(notas[i], notas[b]) < 0) b = i; }
+  else for (let i = 1; i < cands.length; i++) if (notas[i] > notas[b]) b = i;
   return { melhor: cands[b], nota: notas[b], gerados: cands.length, notas };
 }

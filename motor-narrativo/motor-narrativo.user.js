@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      5.27.0
+// @version      5.28.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -1000,7 +1000,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.27.0";
+  var VERSAO = "5.28.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -9492,6 +9492,37 @@ N11.extincao 0.5: sumir desaparecer
     ],
     cura: [O2("P4", 2, "Ele não queria admitir o quanto estava machucado.", { superar: "deixou Shoko ver o ferimento inteiro", aceitar: "admitiu, a contragosto" }, "o ferimento piorou escondido", "orgulho")]
   };
+
+  // engine/src/atos-fala.js
+  var ATOS_DE_FALA2 = Object.freeze({
+    perguntar: { intencao: "obter uma informação", conteudo: "pergunta", destinatario: "quem sabe", interpretacoes: ["curiosidade", "desconfiança", "teste"], efeitos: [["resposta", "abre"]] },
+    responder: { intencao: "fechar a pergunta feita", conteudo: "proposição", destinatario: "quem perguntou", interpretacoes: ["franqueza", "evasiva"], efeitos: [["resposta", "fecha"], ["crenca", "conteudo"]] },
+    informar: { intencao: "fazer o outro saber", conteudo: "proposição", destinatario: "quem não sabe", interpretacoes: ["ajuda", "exibição"], efeitos: [["crenca", "conteudo"]] },
+    solicitar: { intencao: "que o outro faça algo, podendo recusar", conteudo: "ação", destinatario: "quem pode fazer", interpretacoes: ["necessidade", "abuso"], efeitos: [["obrigacao", "pedido"]] },
+    ordenar: { intencao: "que o outro faça algo, sem escolha", conteudo: "ação", destinatario: "subordinado", interpretacoes: ["autoridade", "arrogância"], efeitos: [["obrigacao", "ordem"], ["relacao", "respeito", -0.5]] },
+    prometer: { intencao: "se comprometer com um ato futuro", conteudo: "ação futura do falante", destinatario: "quem se beneficia", interpretacoes: ["sinceridade", "promessa vazia"], efeitos: [["compromisso", "conteudo"], ["relacao", "confianca", 0.5]] },
+    concordar: { intencao: "aderir ao que foi dito", conteudo: "proposição anterior", destinatario: "quem disse", interpretacoes: ["acordo", "conformismo"], efeitos: [["relacao", "afeto", 0.5]] },
+    discordar: { intencao: "opor-se ao que foi dito", conteudo: "proposição anterior", destinatario: "quem disse", interpretacoes: ["honestidade", "hostilidade"], efeitos: [["relacao", "confianca", -0.5]] },
+    recusar: { intencao: "não fazer o que foi pedido", conteudo: "pedido anterior", destinatario: "quem pediu", interpretacoes: ["firmeza", "desfeita"], efeitos: [["obrigacao", "desfaz"], ["relacao", "confianca", -0.5]] },
+    negociar: { intencao: "trocar uma coisa por outra", conteudo: "proposta de troca", destinatario: "a outra parte", interpretacoes: ["pragmatismo", "chantagem"], efeitos: [["compromisso", "condicional"], ["relacao", "interesse", 1]] },
+    acusar: { intencao: "atribuir culpa", conteudo: "proposição sobre o ouvinte", destinatario: "o acusado", interpretacoes: ["justiça", "ataque"], efeitos: [["relacao", "confianca", -1], ["crenca", "conteudo"]] },
+    justificar: { intencao: "dar a razão de um ato", conteudo: "motivo", destinatario: "quem cobra", interpretacoes: ["explicação", "desculpa"], efeitos: [["crenca", "conteudo"], ["relacao", "confianca", 0.3]] },
+    corrigir: { intencao: "trocar uma crença errada pela certa", conteudo: "proposição que substitui outra", destinatario: "quem errou", interpretacoes: ["ajuda", "pedantismo"], efeitos: [["crenca", "substitui"]] },
+    mentir: { intencao: "fazer o outro crer no falso", conteudo: "proposição falsa", destinatario: "o enganado", interpretacoes: ["proteção", "manipulação"], efeitos: [["crenca", "falsa"]] },
+    provocar: { intencao: "irritar ou testar", conteudo: "alfinetada", destinatario: "o provocado", interpretacoes: ["brincadeira", "hostilidade"], efeitos: [["relacao", "hostilidade", 0.5]] },
+    consolar: { intencao: "aliviar a dor do outro", conteudo: "conforto", destinatario: "quem sofre", interpretacoes: ["carinho", "pena"], efeitos: [["relacao", "afeto", 1]] },
+    ameacar: { intencao: "fazer o outro temer uma consequência", conteudo: "condição e castigo", destinatario: "o ameaçado", interpretacoes: ["blefe", "aviso sério"], efeitos: [["medo", 1], ["relacao", "confianca", -1]] },
+    persuadir: { intencao: "mudar a opinião do outro", conteudo: "argumento", destinatario: "quem discorda", interpretacoes: ["razão", "manipulação"], efeitos: [["crenca", "conteudo"], ["relacao", "influencia", 0.5]] },
+    admitir: { intencao: "reconhecer algo contra si", conteudo: "proposição sobre o falante", destinatario: "quem desconfiava", interpretacoes: ["honestidade", "estratégia"], efeitos: [["crenca", "conteudo"], ["relacao", "confianca", 0.5]] },
+    desviar: { intencao: "fugir do assunto", conteudo: "outro assunto", destinatario: "quem perguntou", interpretacoes: ["constrangimento", "segredo"], efeitos: [["tema", "muda"], ["relacao", "suspeita", 0.5]] },
+    interromper: { intencao: "tomar o turno", conteudo: "qualquer", destinatario: "quem falava", interpretacoes: ["urgência", "falta de respeito"], efeitos: [["relacao", "respeito", -0.5]] },
+    ensinar: { intencao: "transmitir uma habilidade ou um saber", conteudo: "saber", destinatario: "aprendiz", interpretacoes: ["generosidade", "condescendência"], efeitos: [["crenca", "conteudo"], ["relacao", "gratidao", 0.5]] },
+    explicar: { intencao: "tornar compreensível", conteudo: "como ou por quê", destinatario: "quem não entendeu", interpretacoes: ["paciência", "pedantismo"], efeitos: [["crenca", "conteudo"]] },
+    revelar: { intencao: "contar um segredo", conteudo: "proposição oculta", destinatario: "quem não devia saber até agora", interpretacoes: ["confiança", "traição de outro"], efeitos: [["crenca", "segredo"], ["relacao", "confianca", 1]] },
+    agradecer: { intencao: "reconhecer um favor", conteudo: "favor recebido", destinatario: "quem ajudou", interpretacoes: ["gratidão", "formalidade"], efeitos: [["relacao", "afeto", 1], ["compromisso", "divida_cumprida"]] },
+    encerrar: { intencao: "terminar a conversa", conteudo: "despedida", destinatario: "todos", interpretacoes: ["conclusão", "fuga"], efeitos: [["tema", "fecha"]] }
+  });
+  var NOMES_ATOS_DE_FALA = Object.freeze(Object.keys(ATOS_DE_FALA2));
 
   // engine/src/deliberador.js
   var TIPOS_DE_AGENTE = Object.freeze(["personagem", "criatura", "coletivo", "narrador"]);

@@ -690,6 +690,11 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.28 · Restrições antes de estilo e os 26 atos de fala (especificação mestra v6, incremento 128)
+
+- Na escolha entre versões de uma frase ou de um capítulo, o que tem menos contradições graves vence sempre, e a nota de estilo só desempata. A revisão aceita tirar uma contradição mesmo que a nota caia.
+- Os 26 atos de fala (perguntar, prometer, ameaçar, revelar, ensinar…) têm intenção, conteúdo, destinatário, interpretações e efeitos. A promessa cria um compromisso, a ameaça cria medo, a mentira cria uma crença falsa. O texto das obras não mudou.
+
 ## v5.27 · Orçamentos por subsistema (especificação mestra v6, incremento 127)
 
 - Os agentes fora de cena, a cascata de consequências e a revisão podem ter um orçamento de tempo por capítulo (`orcamentos`). O subsistema que estoura termina o capítulo normalmente e faz menos no seguinte. Depois de 3 capítulos dentro do orçamento, volta ao normal. Tudo fica registrado em `observabilidade.orcamentos`. Sem orçamento, a obra sai igual.

@@ -11,6 +11,7 @@
  * partir da personalidade (Fase 4), dos traços do elenco e da relação com quem ouve.
  * Subtexto: o que se diz, o que se quer, o que se esconde, a emoção sentida e a mostrada, e se o outro percebe.
  */
+import { ATOS_DE_FALA } from './atos-fala.js';
 import { ASSUNTOS } from './prosa.js';
 import { personalidadeDe } from './agentes.js';
 import { exporEstado, escalarRng } from './serializacao.js';
@@ -239,7 +240,7 @@ export function criarDialogo({ P, rnd, AG = null, AF = null, rel = () => ({}) })
   }
   /** Consequências da fala, por ato: o que muda na informação, na emoção e na relação. */
   function consequencias(ato) {
-    const out = { relacao: null, emocao: null, informa: false };
+    const out = { relacao: null, emocao: null, informa: false, efeitos: ATOS_DE_FALA[ato]?.efeitos ?? [], intencao: ATOS_DE_FALA[ato]?.intencao ?? null }; /* P10-B-01: os efeitos declarados do ato */
     if (['informar', 'admitir', 'corrigir', 'responder'].includes(ato)) out.informa = true;
     if (ato === 'consolar') { out.emocao = 0.3; out.relacao = ['afeto', 1]; }
     if (ato === 'acusar') { out.emocao = -0.3; out.relacao = ['confianca', -1]; }

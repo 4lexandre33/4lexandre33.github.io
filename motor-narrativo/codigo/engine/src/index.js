@@ -825,4 +825,6 @@ export { criarTemas, temasDoPerfil, TEMAS } from './temas.js'; // v4.83 · P07-G
 export { criarParalelos, detectarParalelos, formaDoArco, semelhancaForma, juntarTitulos } from './paralelos.js'; // v4.84 · P07-G-02
 export { verificarPragmatica } from './pragmatica.js'; // v4.93 · P08-C-03
 export { criarMemoriaDePreparacoes, quandoFoi, DONO_PREPARACOES } from './preparacoes-memoria.js'; // v4.85 · P07-F-01
+export { compararLexicografico, escolherLexicografico, aceitaRevisao } from './pontuacao.js'; // P11-C-01
 export { SUBSISTEMAS_ORCAMENTO, DEGRADACAO, NIVEL_MAXIMO, validarOrcamentos, criarOrcamentos } from './orcamentos.js'; // P15-D-01
+export { ATOS_DE_FALA, NOMES_ATOS_DE_FALA, aplicarAto, estadoDeConversaVazio } from './atos-fala.js'; // P10-B-01

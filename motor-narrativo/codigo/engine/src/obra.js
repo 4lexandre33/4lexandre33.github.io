@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '5.27.0';
+export const VERSAO_CHECKPOINT = '5.28.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario, adaptarDados } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -1867,7 +1867,7 @@ export function* gerarObra(opcoes = {}) {
       let pont;
       if (!EXP.semCritica && !EXP.semRevisao) {
         const estourou = LIM.msPorCapitulo && Date.now() - OBS.t0Cap > LIM.msPorCapitulo; if (estourou) OBS.orcamentoEstourado++;
-        const revisar = (nv) => revisarCapitulo(capC, { est: estCrit, montar, P, maxRodadas: estourou || nv >= 2 ? 0 : Math.max(0, LIM.rodadasRevisao - nv), evitar: EXP.semSaturacao ? null : saturada, eventoDe: (id) => { const e = NUC.eventoPorId(id); return e ? { tipo: e.tipo, objetoNome: e.papeis?.objeto ? NUC.entidadePorId?.(e.papeis.objeto)?.nome : undefined } : null; } });
+        const revisar = (nv) => revisarCapitulo(capC, { est: estCrit, montar, P, maxRodadas: estourou || nv >= 2 ? 0 : Math.max(0, LIM.rodadasRevisao - nv), lexicografica: EXP.revisaoLexicografica !== false, /* P11-C-01: A/B neutro (texto idêntico em 48 obras) */ evitar: EXP.semSaturacao ? null : saturada, eventoDe: (id) => { const e = NUC.eventoPorId(id); return e ? { tipo: e.tipo, objetoNome: e.papeis?.objeto ? NUC.entidadePorId?.(e.papeis.objeto)?.nome : undefined } : null; } });
         const rv = ORC ? ORC.medir('revisao', c + 1, revisar) : revisar(0); /* v5.27 · P15-D-01 */
         { const R = (CRIT.revisao.reconciliados ||= { mantida: 0, removida: 0, desfeita: 0, conferida: 0, perdidos: 0 }); for (const x of rv.reconciliados) R[x.acao] = (R[x.acao] || 0) + 1; R.perdidos += rv.eventosPerdidos.length; } // v4.58 · BUG-020
         frases.splice(0, frases.length, ...rv.frases); if (!EXP.semSaturacao) for (const f of frases) if (f.revisao && f.texto) marcarSaturacao(f.texto); texto = rv.texto; /* v5.2: a explicação da falsa pista que a revisão tirou deixa de contar como narrada */ for (const mx of NI.misterios) for (const ex of mx.explicacoes || []) if (ex.narrada === c + 1 && ex.textoNarrado && !texto.includes(ex.textoNarrado.slice(0, 40))) { ex.narrada = null; cont.explicacoesTiradasNaRevisao = (cont.explicacoesTiradasNaRevisao || 0) + 1; } palavras = frases.reduce((a, f) => a + (f.tipo === 'quebra' ? 0 : contar(f.texto)), 0);

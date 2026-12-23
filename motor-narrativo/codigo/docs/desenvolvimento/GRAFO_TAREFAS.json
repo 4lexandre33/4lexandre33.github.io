@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-23T19:37:20.825Z",
+ "gerado": "2026-12-23T20:26:56.851Z",
  "estados": [
   "pendente",
   "pronta",
@@ -15779,8 +15779,14 @@
    ]
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/atos-fala.test.js › 26 atos de fala com conteúdo, intenção e efeitos",
+     "data": "2026-12-23"
+    }
+   ],
    "id": "P10-B-01",
    "fase": "P10",
    "titulo": "26 atos de fala com conteúdo, intenção e efeitos",
@@ -16142,8 +16148,14 @@
    ]
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/multiobjetivo.test.js › seleção lexicográfica: restrições antes de preferências",
+     "data": "2026-12-23"
+    }
+   ],
    "id": "P11-C-01",
    "fase": "P11",
    "titulo": "seleção lexicográfica: restrições antes de preferências",

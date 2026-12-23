@@ -16,6 +16,28 @@ import { medirTexto, avaliarQualidade, FAIXA_HUMANA } from './qualidade.js';
 import { criticarCapitulo } from './criticas.js';
 import { repeticaoSemantica } from './semantica.js';
 
+/**
+ * v5.28 · P11-C-01: comparação lexicográfica — restrições antes de preferências. Menos violações duras vence sempre;
+ * a nota (estilo e as demais preferências) só desempata entre os que violam o mesmo tanto. Violação inválida (NaN,
+ * ausente num objeto que diz ter violações) conta como infinita; nota inválida como a pior. → < 0 se a for melhor.
+ */
+export function compararLexicografico(a, b) {
+  const v = (x) => { const d = x?.duras ?? (Array.isArray(x?.violacoes) ? x.violacoes.length : 0); return typeof d === 'number' && Number.isFinite(d) && d >= 0 ? d : Infinity; };
+  const n = (x) => (typeof x?.total === 'number' && Number.isFinite(x.total) ? x.total : -Infinity);
+  const dv = v(a) - v(b); if (dv) return Number.isNaN(dv) ? 0 : dv;
+  const dn = n(b) - n(a); return Number.isNaN(dn) ? 0 : dn;
+}
+/** Escolhe entre candidatos { duras|violacoes, total } pela ordem lexicográfica, com o motivo. A ordem entre iguais é a de entrada. */
+export function escolherLexicografico(cands = []) {
+  if (!cands.length) return { melhor: null, ordem: [], motivo: 'nenhum candidato' };
+  const ordem = cands.map((c, i) => [c, i]).sort((x, y) => compararLexicografico(x[0], y[0]) || x[1] - y[1]).map(([c]) => c);
+  const [m, s] = ordem; const dur = (x) => x.duras ?? x.violacoes?.length ?? 0;
+  const motivo = !s ? 'único candidato' : dur(m) < dur(s) ? `violou menos restrições duras (${dur(m)} contra ${dur(s)})` : `${dur(m) ? `${dur(m)} violações duras como o segundo` : 'sem violações duras'}; venceu pela nota (${m.total} contra ${s.total})`;
+  return { melhor: m, ordem, motivo };
+}
+/** Revisão: a tentativa é aceita se não for pior pela ordem lexicográfica (tirar uma contradição dura vale mais que nota). */
+export const aceitaRevisao = (atual, tentativa) => compararLexicografico(tentativa, atual) <= 0;
+
 export const PESOS_INICIAIS = { causal: 18, continuidade: 17, personagens: 15, naturalidade: 15, coesao: 10, dialogos: 8, relevancia: 7, emocional: 5, diversidade: 5 };
 export const NOMES_DIMENSAO = { causal: 'coerência causal', continuidade: 'continuidade e consistência', personagens: 'personagens e motivações', naturalidade: 'naturalidade linguística', coesao: 'coesão textual', dialogos: 'qualidade dos diálogos', relevancia: 'relevância narrativa', emocional: 'impacto emocional', diversidade: 'diversidade' };
 const lim = (x) => Math.max(0, Math.min(100, x));

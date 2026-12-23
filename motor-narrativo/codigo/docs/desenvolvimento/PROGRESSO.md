@@ -2,6 +2,43 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 128 · 2026-12-23 · v5.28.0 · P11-C-01 (seleção lexicográfica) e P10-B-01 (26 atos de fala)
+
+### P11-C-01 · restrições antes de preferências
+
+- **Antes:** a pontuação de capítulo já punha um teto de 60 na nota quando havia uma contradição dura. Mas a comparação entre versões e candidatos era só pela nota total, e um capítulo com contradição e nota 60 vencia um capítulo limpo com nota 55. A revisão recusava a edição que aumentava as contradições, mas também recusava a que tirava uma contradição e baixava a nota.
+- **O que foi feito em `pontuacao.js`:**
+  - **`compararLexicografico(a, b)`:** menos violações duras vence sempre, e a nota só desempata. Violação inválida conta como infinita, e nota inválida como a pior.
+  - **`escolherLexicografico(candidatos)`:** devolve a ordem e o motivo ("violou menos restrições duras (1 contra 2)", ou "sem violações duras; venceu pela nota (63 contra 41)").
+  - **`aceitaRevisao(atual, tentativa)`:** aceita a tentativa que não seja pior por essa ordem.
+- **`revisao.js`:**
+  - `selecionar` aceita `avaliar` que devolve `{ duras, total }` e então escolhe pela ordem lexicográfica. Com número, o comportamento é o antigo.
+  - `revisarCapitulo({ lexicografica })` aceita tirar uma contradição dura mesmo que a nota caia.
+- **A/B (`revisaoLexicografica`, 8 capítulos, 24 sementes × 2 universos, mesmo avaliador):** texto idêntico nas 48 obras. Nas obras medidas, nenhuma edição tirava uma contradição baixando a nota. Por isso virou o padrão: é a regra certa e não piora nada. `experimento: { revisaoLexicografica: false }` volta ao antigo.
+- **Teste:** `tests/integracao/multiobjetivo.test.js › seleção lexicográfica: restrições antes de preferências`.
+
+### P10-B-01 · os 26 atos de fala
+
+- **Antes:** o diálogo tinha 22 atos, e só 8 tinham consequência (relação, emoção, informação). Faltavam ensinar, explicar e revelar, da seção 92. Agradecer existia só no vocabulário antigo.
+- **O que foi feito:**
+  - **`engine/src/atos-fala.js` (novo):** os 26 atos (os 25 da seção 92 mais agradecer). Cada um tem intenção, conteúdo, destinatário, interpretações possíveis e efeitos declarados: compromisso, obrigação, medo, crença (verdadeira, falsa, segredo, substituída), pergunta aberta ou fechada, relação e tema.
+  - **`aplicarAto(estado, ato, { falante, ouvinte, conteudo, cap })`:** aplica os efeitos a um estado de conversa explícito e devolve um novo, sem tocar no recebido. Ato desconhecido ou sem falante é recusado com motivo.
+  - **No diálogo do motor:** `consequencias(ato)` passa a devolver também os efeitos declarados e a intenção.
+- **Teste:** `tests/integracao/atos-fala.test.js › 26 atos de fala com conteúdo, intenção e efeitos`. Verifica que:
+  - todo ato muda o estado;
+  - a promessa cria compromisso e o agradecimento o cumpre;
+  - a ameaça cria medo;
+  - a ordem cria obrigação e a recusa a desfaz;
+  - a mentira cria crença falsa e a correção a substitui;
+  - a pergunta abre e a resposta fecha;
+  - revelar marca segredo, e desviar e encerrar mudam o assunto.
+
+### Comum
+
+- **Texto:** idêntico (hashes 7e9a7f316c27, 6e65cb8ef11e; piloto cdfc5529).
+- **Limitação:** os efeitos dos atos ainda não alimentam o estado da obra além do que já alimentavam (relação, emoção, informação). O compromisso e o medo criados pela fala vivem no estado de conversa de `aplicarAto`. Ligá-los aos agentes muda o texto e pede A/B próprio.
+- **Suíte:** 585 passaram, mais 2 falhas esperadas.
+
 ## Incremento 127 · 2026-12-23 · v5.27.0 · P15-D-01 (orçamentos adaptativos por subsistema)
 
 - **Antes:** havia só um orçamento de tempo global (`msPorCapitulo`). Quando estourava, o capítulo pulava a revisão. Os outros subsistemas caros (agentes fora de cena e cascata de consequências) não tinham orçamento.

@@ -459,6 +459,7 @@ var MotorNarrativo = (() => {
     ARQUETIPOS: () => ARQUETIPOS,
     ARQUIVOS_PACOTE: () => ARQUIVOS_PACOTE,
     ATMOSFERAS: () => ATMOSFERAS,
+    ATOS_DE_FALA: () => ATOS_DE_FALA2,
     ATOS_FALA: () => ATOS,
     ATRIBUTOS: () => ATRIBUTOS,
     AUC_CALIBRACAO: () => AUC,
@@ -560,6 +561,7 @@ var MotorNarrativo = (() => {
     NIVEIS_HABILIDADE: () => NIVEIS_HABILIDADE,
     NIVEIS_HTN: () => NIVEIS_HTN,
     NIVEL_MAXIMO: () => NIVEL_MAXIMO,
+    NOMES_ATOS_DE_FALA: () => NOMES_ATOS_DE_FALA,
     NOMES_DIMENSAO: () => NOMES_DIMENSAO,
     NOMES_FORMAS: () => NOMES_FORMAS,
     NOMES_PILOTO: () => NOMES_PILOTO,
@@ -662,6 +664,7 @@ var MotorNarrativo = (() => {
     VOZES_FICHA: () => VOZES_FICHA,
     ablacao: () => ablacao,
     absurdo: () => absurdo,
+    aceitaRevisao: () => aceitaRevisao,
     acharExcecao: () => acharExcecao,
     acoesDoPacote: () => acoesDoPacote,
     acoesSemIntencao: () => acoesSemIntencao,
@@ -694,6 +697,7 @@ var MotorNarrativo = (() => {
     anatomia: () => anatomia,
     animar: () => animar,
     aplicarAcordo: () => aplicarAcordo,
+    aplicarAto: () => aplicarAto,
     aplicarCanoneAoPlano: () => aplicarCanoneAoPlano,
     aplicarEvento: () => aplicarEvento,
     apoioDaFaccao: () => apoioDaFaccao,
@@ -743,6 +747,7 @@ var MotorNarrativo = (() => {
     combinacoesCarregadas: () => combinacoesCarregadas,
     combinacoesDe: () => combinacoesDe,
     compararEstrutura: () => compararEstrutura,
+    compararLexicografico: () => compararLexicografico,
     compararOpcoes: () => compararOpcoes,
     compatibilidade: () => compatibilidade,
     compor: () => compor,
@@ -850,10 +855,12 @@ var MotorNarrativo = (() => {
     elencoDasFichas: () => elencoDasFichas,
     entropia: () => entropia,
     errosDeForma: () => errosDeForma,
+    escolherLexicografico: () => escolherLexicografico,
     escrever: () => escrever,
     escreverLonga: () => escreverLonga,
     escreverObra: () => escreverObra,
     especificos: () => especificos,
+    estadoDeConversaVazio: () => estadoDeConversaVazio,
     estadoNaFrase: () => estadoNaFrase,
     estadoValidacao: () => estadoValidacao,
     estatisticasCombinacoes: () => estatisticasCombinacoes,
@@ -3864,7 +3871,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.27.0";
+  var VERSAO = "5.28.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -18477,6 +18484,105 @@ N11.extincao 0.5: sumir desaparecer
     tipoDePergunta: () => tipoDePergunta
   });
 
+  // engine/src/atos-fala.js
+  var ATOS_DE_FALA2 = Object.freeze({
+    perguntar: { intencao: "obter uma informação", conteudo: "pergunta", destinatario: "quem sabe", interpretacoes: ["curiosidade", "desconfiança", "teste"], efeitos: [["resposta", "abre"]] },
+    responder: { intencao: "fechar a pergunta feita", conteudo: "proposição", destinatario: "quem perguntou", interpretacoes: ["franqueza", "evasiva"], efeitos: [["resposta", "fecha"], ["crenca", "conteudo"]] },
+    informar: { intencao: "fazer o outro saber", conteudo: "proposição", destinatario: "quem não sabe", interpretacoes: ["ajuda", "exibição"], efeitos: [["crenca", "conteudo"]] },
+    solicitar: { intencao: "que o outro faça algo, podendo recusar", conteudo: "ação", destinatario: "quem pode fazer", interpretacoes: ["necessidade", "abuso"], efeitos: [["obrigacao", "pedido"]] },
+    ordenar: { intencao: "que o outro faça algo, sem escolha", conteudo: "ação", destinatario: "subordinado", interpretacoes: ["autoridade", "arrogância"], efeitos: [["obrigacao", "ordem"], ["relacao", "respeito", -0.5]] },
+    prometer: { intencao: "se comprometer com um ato futuro", conteudo: "ação futura do falante", destinatario: "quem se beneficia", interpretacoes: ["sinceridade", "promessa vazia"], efeitos: [["compromisso", "conteudo"], ["relacao", "confianca", 0.5]] },
+    concordar: { intencao: "aderir ao que foi dito", conteudo: "proposição anterior", destinatario: "quem disse", interpretacoes: ["acordo", "conformismo"], efeitos: [["relacao", "afeto", 0.5]] },
+    discordar: { intencao: "opor-se ao que foi dito", conteudo: "proposição anterior", destinatario: "quem disse", interpretacoes: ["honestidade", "hostilidade"], efeitos: [["relacao", "confianca", -0.5]] },
+    recusar: { intencao: "não fazer o que foi pedido", conteudo: "pedido anterior", destinatario: "quem pediu", interpretacoes: ["firmeza", "desfeita"], efeitos: [["obrigacao", "desfaz"], ["relacao", "confianca", -0.5]] },
+    negociar: { intencao: "trocar uma coisa por outra", conteudo: "proposta de troca", destinatario: "a outra parte", interpretacoes: ["pragmatismo", "chantagem"], efeitos: [["compromisso", "condicional"], ["relacao", "interesse", 1]] },
+    acusar: { intencao: "atribuir culpa", conteudo: "proposição sobre o ouvinte", destinatario: "o acusado", interpretacoes: ["justiça", "ataque"], efeitos: [["relacao", "confianca", -1], ["crenca", "conteudo"]] },
+    justificar: { intencao: "dar a razão de um ato", conteudo: "motivo", destinatario: "quem cobra", interpretacoes: ["explicação", "desculpa"], efeitos: [["crenca", "conteudo"], ["relacao", "confianca", 0.3]] },
+    corrigir: { intencao: "trocar uma crença errada pela certa", conteudo: "proposição que substitui outra", destinatario: "quem errou", interpretacoes: ["ajuda", "pedantismo"], efeitos: [["crenca", "substitui"]] },
+    mentir: { intencao: "fazer o outro crer no falso", conteudo: "proposição falsa", destinatario: "o enganado", interpretacoes: ["proteção", "manipulação"], efeitos: [["crenca", "falsa"]] },
+    provocar: { intencao: "irritar ou testar", conteudo: "alfinetada", destinatario: "o provocado", interpretacoes: ["brincadeira", "hostilidade"], efeitos: [["relacao", "hostilidade", 0.5]] },
+    consolar: { intencao: "aliviar a dor do outro", conteudo: "conforto", destinatario: "quem sofre", interpretacoes: ["carinho", "pena"], efeitos: [["relacao", "afeto", 1]] },
+    ameacar: { intencao: "fazer o outro temer uma consequência", conteudo: "condição e castigo", destinatario: "o ameaçado", interpretacoes: ["blefe", "aviso sério"], efeitos: [["medo", 1], ["relacao", "confianca", -1]] },
+    persuadir: { intencao: "mudar a opinião do outro", conteudo: "argumento", destinatario: "quem discorda", interpretacoes: ["razão", "manipulação"], efeitos: [["crenca", "conteudo"], ["relacao", "influencia", 0.5]] },
+    admitir: { intencao: "reconhecer algo contra si", conteudo: "proposição sobre o falante", destinatario: "quem desconfiava", interpretacoes: ["honestidade", "estratégia"], efeitos: [["crenca", "conteudo"], ["relacao", "confianca", 0.5]] },
+    desviar: { intencao: "fugir do assunto", conteudo: "outro assunto", destinatario: "quem perguntou", interpretacoes: ["constrangimento", "segredo"], efeitos: [["tema", "muda"], ["relacao", "suspeita", 0.5]] },
+    interromper: { intencao: "tomar o turno", conteudo: "qualquer", destinatario: "quem falava", interpretacoes: ["urgência", "falta de respeito"], efeitos: [["relacao", "respeito", -0.5]] },
+    ensinar: { intencao: "transmitir uma habilidade ou um saber", conteudo: "saber", destinatario: "aprendiz", interpretacoes: ["generosidade", "condescendência"], efeitos: [["crenca", "conteudo"], ["relacao", "gratidao", 0.5]] },
+    explicar: { intencao: "tornar compreensível", conteudo: "como ou por quê", destinatario: "quem não entendeu", interpretacoes: ["paciência", "pedantismo"], efeitos: [["crenca", "conteudo"]] },
+    revelar: { intencao: "contar um segredo", conteudo: "proposição oculta", destinatario: "quem não devia saber até agora", interpretacoes: ["confiança", "traição de outro"], efeitos: [["crenca", "segredo"], ["relacao", "confianca", 1]] },
+    agradecer: { intencao: "reconhecer um favor", conteudo: "favor recebido", destinatario: "quem ajudou", interpretacoes: ["gratidão", "formalidade"], efeitos: [["relacao", "afeto", 1], ["compromisso", "divida_cumprida"]] },
+    encerrar: { intencao: "terminar a conversa", conteudo: "despedida", destinatario: "todos", interpretacoes: ["conclusão", "fuga"], efeitos: [["tema", "fecha"]] }
+  });
+  var NOMES_ATOS_DE_FALA = Object.freeze(Object.keys(ATOS_DE_FALA2));
+  var estadoDeConversaVazio = () => ({ compromissos: [], obrigacoes: [], medos: {}, crencas: [], perguntas: [], relacoes: {}, tema: null, historico: [] });
+  function aplicarAto(estado0, ato, { falante, ouvinte = null, conteudo = null, verdadeiro = true, cap: cap6 = null } = {}) {
+    var _a;
+    const A = ATOS_DE_FALA2[ato];
+    if (!A) return { estado: estado0, efeitos: [], recusado: `ato de fala desconhecido: ${ato}` };
+    if (!falante) return { estado: estado0, efeitos: [], recusado: "ato de fala sem falante" };
+    const e = JSON.parse(JSON.stringify(estado0 || estadoDeConversaVazio()));
+    const ef = [];
+    const rel2 = (dim, d2) => {
+      var _a2, _b;
+      const r = (_b = (_a2 = e.relacoes)[ouvinte] || (_a2[ouvinte] = {}))[falante] || (_b[falante] = {});
+      r[dim] = +((r[dim] || 0) + d2).toFixed(2);
+      ef.push(`${ouvinte} → ${falante}: ${dim} ${d2 > 0 ? "+" : ""}${d2}`);
+    };
+    for (const [tipo, a, b] of A.efeitos) {
+      if (tipo === "compromisso") {
+        if (a === "divida_cumprida") {
+          const i = e.compromissos.findIndex((c2) => c2.de === ouvinte && c2.com === falante && c2.estado === "aberto");
+          if (i >= 0) {
+            e.compromissos[i].estado = "cumprido";
+            ef.push(`compromisso de ${ouvinte} cumprido`);
+          }
+          continue;
+        }
+        e.compromissos.push({ de: falante, com: ouvinte, oque: conteudo, condicional: a === "condicional", estado: "aberto", desde: cap6 });
+        ef.push(`${falante} se comprometeu: ${conteudo}`);
+      } else if (tipo === "obrigacao") {
+        if (a === "desfaz") {
+          const o = [...e.obrigacoes].reverse().find((x) => x.de === falante && x.estado === "aberta");
+          if (o) {
+            o.estado = "recusada";
+            ef.push(`${falante} recusou: ${o.oque}`);
+          }
+          continue;
+        }
+        e.obrigacoes.push({ de: ouvinte, por: falante, oque: conteudo, tipo: a, estado: "aberta", desde: cap6 });
+        ef.push(`${ouvinte} recebeu ${a === "ordem" ? "uma ordem" : "um pedido"}: ${conteudo}`);
+      } else if (tipo === "medo") {
+        const m = (_a = e.medos)[ouvinte] || (_a[ouvinte] = {});
+        m[falante] = +((m[falante] || 0) + a).toFixed(2);
+        ef.push(`${ouvinte} passou a temer ${falante}`);
+      } else if (tipo === "crenca") {
+        const falsa = a === "falsa" || verdadeiro === false;
+        if (a === "substitui") e.crencas = e.crencas.filter((c2) => !(c2.quem === ouvinte && c2.fato?.sobre != null && c2.fato.sobre === conteudo?.sobre));
+        e.crencas.push({ quem: ouvinte, fato: conteudo, fonte: falante, verdadeira: !falsa, segredo: a === "segredo", desde: cap6 });
+        ef.push(`${ouvinte} passou a crer${falsa ? " (no falso)" : ""}: ${typeof conteudo === "object" ? JSON.stringify(conteudo) : conteudo}`);
+      } else if (tipo === "resposta") {
+        if (a === "abre") {
+          e.perguntas.push({ de: falante, para: ouvinte, oque: conteudo, estado: "aberta" });
+          ef.push(`pergunta aberta para ${ouvinte}`);
+        } else {
+          const q = [...e.perguntas].reverse().find((x) => x.para === falante && x.estado === "aberta");
+          if (q) {
+            q.estado = "respondida";
+            ef.push(`pergunta de ${q.de} respondida`);
+          }
+        }
+      } else if (tipo === "relacao") rel2(a, b);
+      else if (tipo === "tema") {
+        const antes = e.tema;
+        e.tema = a === "fecha" ? null : conteudo ?? null;
+        ef.push(a === "fecha" ? "conversa encerrada" : `assunto mudou${antes ? ` de ${antes}` : ""}`);
+      }
+    }
+    e.historico.push({ ato, falante, ouvinte, cap: cap6, intencao: A.intencao });
+    if (e.historico.length > 50) e.historico.shift();
+    return { estado: e, efeitos: ef };
+  }
+
   // engine/src/agentes.js
   var agentes_exports = {};
   __export(agentes_exports, {
@@ -21439,7 +21545,7 @@ N11.extincao 0.5: sumir desaparecer
       return { participantes: [...c2.participantes], assunto: c2.assunto, secundarios: c2.secundarios.map((x) => x), proposicoes: (c2.proposicoes || []).map((x) => ({ ...x })), abertas: c2.pendentes.map((q) => ({ ...q })), respondidas: c2.respostas.map((r) => ({ ...r })), turnos: c2.turnos, encerrada: c2.encerrada };
     }
     function consequencias(ato) {
-      const out = { relacao: null, emocao: null, informa: false };
+      const out = { relacao: null, emocao: null, informa: false, efeitos: ATOS_DE_FALA2[ato]?.efeitos ?? [], intencao: ATOS_DE_FALA2[ato]?.intencao ?? null };
       if (["informar", "admitir", "corrigir", "responder"].includes(ato)) out.informa = true;
       if (ato === "consolar") {
         out.emocao = 0.3;
@@ -26985,6 +27091,26 @@ ${corpo.join("\n\n")}`;
   var VALIDACAO_HUMANA = { "protocolo": "h1", "estado": "sem avaliações humanas", "avaliadores": 0, "itens": 0, "respostas": 0, "nota": "As notas do motor foram calibradas só contra estragos sintéticos; nenhuma foi validada por leitores. Para validar: node tools/avaliacao-humana/gerar-pagina.mjs, avaliar às cegas, e node tools/avaliacao-humana/analisar.mjs." };
 
   // engine/src/pontuacao.js
+  function compararLexicografico(a, b) {
+    const v2 = (x) => {
+      const d2 = x?.duras ?? (Array.isArray(x?.violacoes) ? x.violacoes.length : 0);
+      return typeof d2 === "number" && Number.isFinite(d2) && d2 >= 0 ? d2 : Infinity;
+    };
+    const n = (x) => typeof x?.total === "number" && Number.isFinite(x.total) ? x.total : -Infinity;
+    const dv = v2(a) - v2(b);
+    if (dv) return Number.isNaN(dv) ? 0 : dv;
+    const dn = n(b) - n(a);
+    return Number.isNaN(dn) ? 0 : dn;
+  }
+  function escolherLexicografico(cands = []) {
+    if (!cands.length) return { melhor: null, ordem: [], motivo: "nenhum candidato" };
+    const ordem = cands.map((c2, i) => [c2, i]).sort((x, y) => compararLexicografico(x[0], y[0]) || x[1] - y[1]).map(([c2]) => c2);
+    const [m, s] = ordem;
+    const dur = (x) => x.duras ?? x.violacoes?.length ?? 0;
+    const motivo = !s ? "único candidato" : dur(m) < dur(s) ? `violou menos restrições duras (${dur(m)} contra ${dur(s)})` : `${dur(m) ? `${dur(m)} violações duras como o segundo` : "sem violações duras"}; venceu pela nota (${m.total} contra ${s.total})`;
+    return { melhor: m, ordem, motivo };
+  }
+  var aceitaRevisao = (atual, tentativa) => compararLexicografico(tentativa, atual) <= 0;
   var PESOS_INICIAIS = { causal: 18, continuidade: 17, personagens: 15, naturalidade: 15, coesao: 10, dialogos: 8, relevancia: 7, emocional: 5, diversidade: 5 };
   var NOMES_DIMENSAO = { causal: "coerência causal", continuidade: "continuidade e consistência", personagens: "personagens e motivações", naturalidade: "naturalidade linguística", coesao: "coesão textual", dialogos: "qualidade dos diálogos", relevancia: "relevância narrativa", emocional: "impacto emocional", diversidade: "diversidade" };
   var lim4 = (x) => Math.max(0, Math.min(100, x));
@@ -27246,7 +27372,7 @@ ${corpo.join("\n\n")}`;
   var COM_EVENTO = /* @__PURE__ */ new Set(["nucleo", "consequencia", "interferencia", "pista", "obstaculo", "aposta", "pendencia", "orientacao", "exposicao", "memoria", "incidente", "quebra", "titulo"]);
   var DESVIOS = ["A pergunta ficou no ar.", "Ninguém respondeu.", "A pergunta ficou sem resposta.", "O silêncio respondeu pela outra parte.", "Não houve resposta, só um gesto vago."];
   var PASSOS = ["estrutura semântica", "regras do mundo", "agentes", "causalidade", "continuidade", "discurso", "realização", "gramática", "correferência", "redundâncias", "transições", "naturalidade", "diálogos", "reavaliação", "versão final"];
-  function revisarCapitulo(cap6, { est = {}, montar, P: P4 = {}, maxRodadas = 3, orcamentoRemocao = 0.015, eventoDe = null, evitar = null } = {}) {
+  function revisarCapitulo(cap6, { est = {}, montar, P: P4 = {}, maxRodadas = 3, orcamentoRemocao = 0.015, eventoDe = null, evitar = null, lexicografica = false } = {}) {
     let frases = cap6.frases.map((f) => ({ ...f }));
     const reconciliados = [];
     const evsDa = (f) => (f.ev || []).filter((id) => f.evOrigem !== "cena");
@@ -27346,7 +27472,7 @@ ${corpo.join("\n\n")}`;
         if (pos >= 0) fs.splice(pos + 1, 0, nf);
       }
       const tent = avaliar2(fs);
-      if (tent.p.total + 1e-9 < atual.p.total || tent.p.duras > atual.p.duras) {
+      if (lexicografica ? !aceitaRevisao({ duras: atual.p.duras, total: atual.p.total - 1e-9 }, tent.p) : tent.p.total + 1e-9 < atual.p.total || tent.p.duras > atual.p.duras) {
         edicoes.push(...ed.map((e) => ({ ...e, revertida: true })));
         convergiu = true;
         break;
@@ -27376,7 +27502,9 @@ ${corpo.join("\n\n")}`;
     if (!cands.length) return { melhor: null, gerados: 0, notas: [] };
     const notas = cands.map((t3) => avaliar2(t3));
     let b = 0;
-    for (let i = 1; i < cands.length; i++) if (notas[i] > notas[b]) b = i;
+    if (notas.some((x) => x && typeof x === "object")) {
+      for (let i = 1; i < cands.length; i++) if (compararLexicografico(notas[i], notas[b]) < 0) b = i;
+    } else for (let i = 1; i < cands.length; i++) if (notas[i] > notas[b]) b = i;
     return { melhor: cands[b], nota: notas[b], gerados: cands.length, notas };
   }
 
@@ -28722,7 +28850,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "5.27.0";
+  var VERSAO_CHECKPOINT = "5.28.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v2) => verboDoMundo(v2.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v2) => !verboDoMundo(v2.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -32394,10 +32522,19 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
         if (!EXP.semCritica && !EXP.semRevisao) {
           const estourou = LIM.msPorCapitulo && Date.now() - OBS.t0Cap > LIM.msPorCapitulo;
           if (estourou) OBS.orcamentoEstourado++;
-          const revisar = (nv) => revisarCapitulo(capC, { est: estCrit, montar, P: P4, maxRodadas: estourou || nv >= 2 ? 0 : Math.max(0, LIM.rodadasRevisao - nv), evitar: EXP.semSaturacao ? null : saturada, eventoDe: (id) => {
-            const e = NUC.eventoPorId(id);
-            return e ? { tipo: e.tipo, objetoNome: e.papeis?.objeto ? NUC.entidadePorId?.(e.papeis.objeto)?.nome : void 0 } : null;
-          } });
+          const revisar = (nv) => revisarCapitulo(capC, {
+            est: estCrit,
+            montar,
+            P: P4,
+            maxRodadas: estourou || nv >= 2 ? 0 : Math.max(0, LIM.rodadasRevisao - nv),
+            lexicografica: EXP.revisaoLexicografica !== false,
+            /* P11-C-01: A/B neutro (texto idêntico em 48 obras) */
+            evitar: EXP.semSaturacao ? null : saturada,
+            eventoDe: (id) => {
+              const e = NUC.eventoPorId(id);
+              return e ? { tipo: e.tipo, objetoNome: e.papeis?.objeto ? NUC.entidadePorId?.(e.papeis.objeto)?.nome : void 0 } : null;
+            }
+          });
           const rv = ORC ? ORC.medir("revisao", c2 + 1, revisar) : revisar(0);
           {
             const R3 = (_a = CRIT.revisao).reconciliados || (_a.reconciliados = { mantida: 0, removida: 0, desfeita: 0, conferida: 0, perdidos: 0 });

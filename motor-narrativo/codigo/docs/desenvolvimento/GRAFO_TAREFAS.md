@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.27.0
+- **Versão do motor:** 5.28.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-23T19:37:20.825Z
+- **Grafo gerado em:** 2026-12-23T20:26:56.851Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 303 de 417
+- **Concluídas:** 305 de 417
 - **Requisitos:** 206, satisfeitos 149 (72,3%)
-- **Por estado:** concluida 303 · pendente 113 · implementada 1
+- **Por estado:** concluida 305 · pendente 111 · implementada 1
 
 ## Como usar (Claude Code)
 
@@ -36,8 +36,8 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [x] | [P07](#fase-p07) | NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS | 22 | 22 |
 | [ ] | [P08](#fase-p08) | NARRADOR, DISCURSO E DRAMATIZAÇÃO | 16 | 11 |
 | [ ] | [P09](#fase-p09) | GERAÇÃO DE LINGUAGEM NATURAL | 21 | 3 |
-| [ ] | [P10](#fase-p10) | DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA | 12 | 3 |
-| [ ] | [P11](#fase-p11) | CRÍTICA, AVALIAÇÃO E REESCRITA | 16 | 5 |
+| [ ] | [P10](#fase-p10) | DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA | 12 | 4 |
+| [ ] | [P11](#fase-p11) | CRÍTICA, AVALIAÇÃO E REESCRITA | 16 | 6 |
 | [ ] | [P12](#fase-p12) | CRIATIVIDADE COMBINATÓRIA E PROBABILIDADES | 8 | 2 |
 | [ ] | [P13](#fase-p13) | UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO | 13 | 3 |
 | [ ] | [P14](#fase-p14) | APRENDIZADO E ADAPTAÇÃO | 6 | 0 |
@@ -52,14 +52,14 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - [ ] `P18-K-05` (P0) arco interno para qualquer universo
 - [ ] `P08-D-01` (P1) primeira pessoa e terceira limitada restringem o que é dito
 - [ ] `P08-E-01` (P1) controle do que o leitor sabe decide revelações
-- [ ] `P11-C-01` (P1) seleção lexicográfica: restrições antes de preferências
+- [ ] `P11-C-02` (P1) fronteira de Pareto entre candidatos válidos
 - [ ] `P13-B-01` (P1) pastas generos/, premissas/, sistemas/ e estilos/
 - [ ] `P15-A-01` (P1) obra.js dividido por responsabilidade com contratos
 - [ ] `KB-B-01` (P2) valência e frames verbais a partir das bases existentes
 - [ ] `KB-C-01` (P2) relações conceituais integradas à recuperação e à desambiguação
 - [ ] `KB-D-01` (P2) bibliotecas de situações, conflitos e dilemas com pré-condições
 - [ ] `P09-B-01` (P2) realização intenção → frame → sintaxe → morfologia
-- [ ] `P10-B-01` (P2) 26 atos de fala com conteúdo, intenção e efeitos
+- [ ] `P10-B-02` (P2) pares adjacentes e reparação conversacional
 - [ ] `P12-B-01` (P2) 15 operadores criativos sobre estruturas semânticas
 
 # Fases, macrotarefas e subtarefas
@@ -9731,7 +9731,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P10
 
-**DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA** — 3 de 12 tarefas concluídas.
+**DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA** — 4 de 12 tarefas concluídas.
 
 ### [x] P10-A · Conversação proposicional
 
@@ -9840,7 +9840,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 6
 - **Seções da especificação mestra:** 92
 - **Descrição:** Atos de fala com conteúdo — requisitos: ATOS DE FALA
-- **Dependências:** `P10-A` (concluída), `P10-B-01` (pendente), `P10-B-02` (pendente)
+- **Dependências:** `P10-A` (concluída), `P10-B-01` (concluída), `P10-B-02` (pendente)
 - **Subtarefas:** `P10-B-01`, `P10-B-02`
 - **Requisitos:** `REQ-SEC-092`
 - **Arquivos afetados:** `engine/src/dialogo.js`
@@ -9858,9 +9858,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:** —
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P10-B-01 · 26 atos de fala com conteúdo, intenção e efeitos
+#### [x] P10-B-01 · 26 atos de fala com conteúdo, intenção e efeitos
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P10-B-01`
 - **Tipo:** subtarefa
 - **Fase:** P10 — DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA
@@ -9876,14 +9876,15 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/dialogo.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cada ato muda estado (promessa cria compromisso, ameaça cria medo)
+  - [x] cada ato muda estado (promessa cria compromisso, ameaça cria medo)
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/atos-fala.test.js › 26 atos de fala com conteúdo, intenção e efeitos`
+  - [x] `tests/integracao/atos-fala.test.js › 26 atos de fala com conteúdo, intenção e efeitos`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/atos-fala.test.js › 26 atos de fala com conteúdo, intenção e efeitos` (2026-12-23)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [ ] P10-B-02 · pares adjacentes e reparação conversacional
@@ -9898,7 +9899,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 2
 - **Descrição:** Atos de fala com conteúdo: pares adjacentes e reparação conversacional.
-- **Dependências:** `P10-A` (concluída), `P10-B-01` (pendente)
+- **Dependências:** `P10-A` (concluída), `P10-B-01` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-092`
 - **Arquivos afetados:** `engine/src/dialogo.js`
@@ -10092,7 +10093,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P11
 
-**CRÍTICA, AVALIAÇÃO E REESCRITA** — 5 de 16 tarefas concluídas.
+**CRÍTICA, AVALIAÇÃO E REESCRITA** — 6 de 16 tarefas concluídas.
 
 ### [x] P11-A · Críticos estruturados com semântica
 
@@ -10270,7 +10271,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 5
 - **Seções da especificação mestra:** 98, 100
 - **Descrição:** Avaliação multiobjetivo lexicográfica — requisitos: RESTRIÇÕES OBRIGATÓRIAS E PREFERÊNCIAS; AVALIAÇÃO MULTIOBJETIVO
-- **Dependências:** `P11-B` (concluída), `P11-C-01` (pendente), `P11-C-02` (pendente)
+- **Dependências:** `P11-B` (concluída), `P11-C-01` (concluída), `P11-C-02` (pendente)
 - **Subtarefas:** `P11-C-01`, `P11-C-02`
 - **Requisitos:** `REQ-SEC-098`, `REQ-SEC-100`
 - **Arquivos afetados:** `engine/src/pontuacao.js`
@@ -10288,9 +10289,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:** —
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P11-C-01 · seleção lexicográfica: restrições antes de preferências
+#### [x] P11-C-01 · seleção lexicográfica: restrições antes de preferências
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P11-C-01`
 - **Tipo:** subtarefa
 - **Fase:** P11 — CRÍTICA, AVALIAÇÃO E REESCRITA
@@ -10306,14 +10307,15 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/pontuacao.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] estilo excelente não compensa contradição grave
+  - [x] estilo excelente não compensa contradição grave
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/multiobjetivo.test.js › seleção lexicográfica: restrições antes de preferências`
+  - [x] `tests/integracao/multiobjetivo.test.js › seleção lexicográfica: restrições antes de preferências`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/multiobjetivo.test.js › seleção lexicográfica: restrições antes de preferências` (2026-12-23)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [ ] P11-C-02 · fronteira de Pareto entre candidatos válidos
@@ -10328,7 +10330,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 2
 - **Descrição:** Avaliação multiobjetivo lexicográfica: fronteira de Pareto entre candidatos válidos.
-- **Dependências:** `P11-B` (concluída), `P11-C-01` (pendente)
+- **Dependências:** `P11-B` (concluída), `P11-C-01` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-098`, `REQ-SEC-100`
 - **Arquivos afetados:** `engine/src/pontuacao.js`
@@ -16936,6 +16938,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 
 ### 2026-12-23
 
+- [x] `P10-B-01` — teste: `tests/integracao/atos-fala.test.js › 26 atos de fala com conteúdo, intenção e efeitos`
+- [x] `P11-C-01` — teste: `tests/integracao/multiobjetivo.test.js › seleção lexicográfica: restrições antes de preferências`
 - [x] `P15-B-01` — teste: `tests/propriedades/matematica.test.js › auditoria de todas as fórmulas listadas na seção 121`
 - [x] `P15-D-01` — teste: `tests/escala/combinatoria.test.js › orçamentos adaptativos por subsistema com comportamento seguro`
 - [x] `P16-C-01` — teste: `tests/narratologia/dramaturgia.test.js › testes de arco, clímax e pagamento`
