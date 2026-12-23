@@ -37,4 +37,30 @@ describe('o narrador como agente', () => {
     // o narrador não é personagem: não tem valores nem traços na decisão
     expect(D.registro.length).toBe(6); expect(D.contagem.decisoes).toBe(6); expect(D.contagem.porObjetivo.clareza).toBeGreaterThan(0);
   });
+
+  it('as 8 funções do narrador escolhidas por deliberação', { timeout: 900000 }, () => {
+    expect(Object.keys(M.FUNCAO_SERVE).sort()).toEqual([...M.FUNCOES_NARRADOR].sort());
+    // cada função serve a objetivos do diretor; a deliberação do capítulo explica a distribuição e decide o que o próximo pede
+    const D = M.criarDiretor(); const contagem = { representar: 30, enunciar: 20, descrever: 25, interiorizar: 1, estruturar: 8 };
+    const leitor = M.leitorDoCapitulo({ contagem, novosNomes: 3, capsSemConflito: 2 }); expect(leitor).toMatchObject({ confusao: 0.75, tensaoParadaHa: 2, repeticao: 0 }); expect(leitor.empatiaBaixa).toBeGreaterThan(0.7);
+    const dl = M.deliberarFuncoes(D, { cap: 4, contagem, leitor });
+    expect(dl.explica.interiorizar).toMatchObject({ frases: 1, serve: 'empatia' }); expect(dl.explica.representar.serve).toBe('clareza'); /* com o leitor confuso, até a ação serve à clareza */
+    expect([...dl.pede].sort()).toEqual([...M.FUNCOES_NARRADOR].sort()); expect(dl.primeiro).toBe(dl.pede[0]); expect(dl.motivo).toMatch(new RegExp('^' + dl.primeiro)); expect(dl.urgencias.length).toBeGreaterThan(0);
+    // o leitor com pouca empatia e confuso pede interiorizar ou expor antes de descrever, que já sobrou
+    expect(dl.pede.indexOf('descrever')).toBeGreaterThan(Math.min(dl.pede.indexOf('interiorizar'), dl.pede.indexOf('expor')));
+    const calmo = M.deliberarFuncoes(M.criarDiretor(), { cap: 4, contagem: { representar: 10, interiorizar: 10, expor: 10 }, leitor: M.leitorDoCapitulo({ contagem: { representar: 10, interiorizar: 10, expor: 10 }, capsSemConflito: 4 }) });
+    expect(calmo.pede.indexOf('representar')).toBeLessThan(calmo.pede.indexOf('interiorizar')); expect(calmo.explica.representar.serve).toBe('tensão');
+    // na obra: cada capítulo tem a distribuição explicada e o pedido do diretor, com motivo
+    const o = M.escreverObra({ capitulos: 6, semente: 'r1', universo: 'jujutsu', palavras: 1500 }); const nd = o.narrador.diretor;
+    expect(nd.porCapitulo).toHaveLength(6); for (const c of nd.porCapitulo) { expect(Object.keys(c.explica).length).toBeGreaterThan(3); for (const x of Object.values(c.explica)) expect(M.OBJETIVOS_DIRETOR.map((y) => y.nome)).toContain(x.serve); expect(c.pede).toHaveLength(8); expect(c.motivo.length).toBeGreaterThan(5); }
+    expect(nd.contagem.decisoes).toBe(6); expect(Object.values(nd.porCapitulo.at(-1).explica).reduce((a, x) => a + x.parte, 0)).toBeCloseTo(100, 0);
+    // não por sorteio: o peso que o autor dá a uma função vira cota cumprida por conta, sempre igual, com o motivo do corte
+    const a = M.escreverObra({ capitulos: 3, semente: 'r2', universo: 'jujutsu', palavras: 1500, funcoes: { descrever: 0.2 } }); const b = M.escreverObra({ capitulos: 3, semente: 'r2', universo: 'jujutsu', palavras: 1500, funcoes: { descrever: 0.2 } });
+    expect(a.capitulos.map((c) => c.texto)).toEqual(b.capitulos.map((c) => c.texto)); const ct = a.narrador.diretor.cortes; expect(ct.cortou).toBeGreaterThan(0);
+    const fr = ct.manteve / (ct.manteve + ct.cortou); expect(fr).toBeGreaterThan(0.02); expect(fr).toBeLessThan(0.08);
+    expect(a.narrador.proporcao.descrever).toBeLessThan(M.escreverObra({ capitulos: 3, semente: 'r2', universo: 'jujutsu', palavras: 1500 }).narrador.proporcao.descrever);
+    // com o experimento diretorNasFuncoes, o pedido do diretor contém as funções do fim da lista no capítulo seguinte
+    const e = M.escreverObra({ capitulos: 4, semente: 'r1', universo: 'jujutsu', palavras: 1500, experimento: { diretorNasFuncoes: true } }).narrador.diretor; expect(e.experimento).toBe(true); expect(e.cortes.cortou).toBeGreaterThan(0); expect(nd.experimento).toBe(false);
+  });
 });
+

@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-23 · v5.19.0 · Especificação mestra v6, incremento 119 (por que o capítulo ficou assim)
+
+O narrador tem oito jeitos de contar: mostrar a ação, dar a fala, descrever, entrar na cabeça do personagem, explicar, organizar o texto, mudar o foco e comentar. Agora, no fim de cada capítulo, o motor diz quanto de cada um foi usado e para quê. Por exemplo: "21 % entrando na cabeça dos personagens, para o leitor se importar com eles". Ele também diz o que o próximo capítulo precisa. Se o leitor pode estar perdido, pede mais explicação; se faz tempo que não acontece nada tenso, pede ação. Testei fazer o narrador cortar o que sobrou, mas o livro ficou mais pobre, então isso ficou só como opção. Também tirei o sorteio que havia quando o autor pedia menos de um jeito de contar: agora é uma cota fixa, que sai igual toda vez.
+
 ## 2026-12-23 · v5.18.0 · Especificação mestra v6, incremento 118 (o narrador pensa no leitor)
 
 Agora o narrador tem objetivos próprios, e todos são sobre quem está lendo: que o leitor entenda, sinta a tensão, fique curioso, se importe com os personagens, seja surpreendido de um jeito justo e veja as promessas da história cumpridas. Também cuidam do tema, do ritmo e do estilo. Esses objetivos têm uma ordem de importância, mas o momento muda tudo. Se o leitor pode estar perdido, explicar vira o mais importante. Se a história está parada há muitas cenas, a tensão vira o mais importante. E há duas coisas que o narrador nunca faz, por mais efeito que dessem: contradizer o mundo (um morto voltar a falar) ou fazer um personagem agir contra o que ele é sem motivo. O livro continua igual: no próximo passo o narrador passa a usar isso para escolher como contar cada trecho.

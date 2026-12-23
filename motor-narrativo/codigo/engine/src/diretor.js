@@ -92,3 +92,42 @@ export function criarDiretor({ prioridades, restricoes = RESTRICOES_DIRETOR, coe
   }
   return { decidir, get registro() { return registro.map((r) => ({ ...r })); }, get contagem() { return JSON.parse(JSON.stringify(cont)); }, restricoes: [...restricoes], prioridades: prioridades || OBJETIVOS_DIRETOR.map((o) => o.id) };
 }
+
+// ───────── P18-G-02 (seção 150): as 8 funções do narrador escolhidas por deliberação ─────────
+
+/** A que objetivo do diretor cada função do narrador serve (0..1 por objetivo; o que falta conta 0,3). */
+export const FUNCAO_SERVE = Object.freeze({
+  representar: { tensao: 0.85, clareza: 0.6, ritmo: 0.55, curiosidade: 0.5 },
+  enunciar: { empatia: 0.65, voz: 0.7, clareza: 0.45, tensao: 0.5 },
+  descrever: { clareza: 0.55, voz: 0.65, tema: 0.35, ritmo: 0.4 },
+  interiorizar: { empatia: 0.9, tema: 0.55, curiosidade: 0.35 },
+  expor: { clareza: 0.9, pagamento: 0.5 },
+  estruturar: { ritmo: 0.85, clareza: 0.5 },
+  focalizar: { curiosidade: 0.75, empatia: 0.5, surpresa: 0.45 },
+  avaliar: { tema: 0.85, voz: 0.55, pagamento: 0.4 },
+});
+const CAMPOS = ['clareza', 'tensao', 'curiosidade', 'empatia', 'surpresa', 'pagamento', 'tema', 'ritmo', 'voz'];
+/** A opção de deliberação de uma função (os campos que os critérios do diretor leem). */
+export const opcaoDaFuncao = (fn, fator = 1) => ({ descricao: fn, ...Object.fromEntries(CAMPOS.map((k) => [k, +((FUNCAO_SERVE[fn]?.[k] ?? 0.3) * fator).toFixed(3)])) });
+
+/**
+ * O estado do leitor estimado pelo capítulo que acabou (todos 0..1 ou contagens):
+ *   contagem: { função: frases }, novosNomes (quantos personagens apareceram pela primeira vez), capsSemConflito.
+ */
+export function leitorDoCapitulo({ contagem = {}, novosNomes = 0, capsSemConflito = 0 } = {}) {
+  const tot = Object.values(contagem).reduce((a, b) => a + b, 0) || 1; const share = (f) => (contagem[f] || 0) / tot;
+  const topo = Math.max(...Object.values(contagem).map((v) => v / tot), 0);
+  return { confusao: +Math.min(1, novosNomes / 4).toFixed(3), tensaoParadaHa: capsSemConflito, repeticao: +Math.max(0, (topo - 0.5) * 2).toFixed(3), empatiaBaixa: +Math.max(0, 1 - share('interiorizar') / 0.05).toFixed(3) };
+}
+
+/**
+ * O diretor no fim de cada capítulo: explica a distribuição das funções (cada função → o objetivo a que mais serviu,
+ * com os pesos daquele momento) e decide o que o próximo capítulo pede (a ordem das 8 funções, deliberada), com motivo.
+ */
+export function deliberarFuncoes(diretor, { cap = null, contagem = {}, leitor = {} } = {}) {
+  const crit = criteriosDoDiretor(leitor, { prioridades: diretor.prioridades }); const tot = Object.values(contagem).reduce((a, b) => a + b, 0) || 1;
+  const explica = {};
+  for (const [fn, n] of Object.entries(contagem)) { if (!FUNCAO_SERVE[fn]) continue; const o = opcaoDaFuncao(fn); const melhor = Object.entries(crit).map(([id, c]) => [id, c.nome, o[c.entrada] * c.peso]).sort((a, b) => b[2] - a[2] || a[0].localeCompare(b[0]))[0]; explica[fn] = { frases: n, parte: +(100 * n / tot).toFixed(1), serve: melhor[1] }; }
+  const d = diretor.decidir(Object.keys(FUNCAO_SERVE).map((fn) => opcaoDaFuncao(fn, 1 - 0.5 * ((contagem[fn] || 0) / tot))), { leitor, cap, sobre: 'as funções do próximo capítulo' });
+  return { cap, explica, pede: d.pontos.map(([fn]) => fn), primeiro: d.escolha, objetivo: d.objetivo, motivo: d.motivo, urgencias: d.urgencias, leitor };
+}

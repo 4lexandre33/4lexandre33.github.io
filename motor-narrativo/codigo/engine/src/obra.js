@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '5.18.0';
+export const VERSAO_CHECKPOINT = '5.19.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario, adaptarDados } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -35,6 +35,7 @@ import { criarRede, operacaoDe } from './rede.js';
 import { criarMetas, pesoObjetivo, papelDeOposicao } from './metas.js';
 import { rejeitarCandidato, criticoDialogo } from './criticos.js';
 import { criarTeoriaDaMente } from './teoria-mente.js';
+import { criarDiretor, leitorDoCapitulo, deliberarFuncoes } from './diretor.js';
 import { criarNucleo } from './nucleo.js';
 import { criarMemoria } from './memoria.js';
 import { criarAgentes } from './agentes.js';
@@ -724,6 +725,8 @@ export function* gerarObra(opcoes = {}) {
   const cont = { criticos: {}, chegadasNarradas: 0, falasDeAusentesSemReparo: 0, curasPeloTempo: 0, prenuncios: 0, cobrancas: [], mentiras: [], ironias: 0, exposicoesFocalizadas: 0, excecoesNarradas: 0, comoSoube: {} };
   // P18-F-02 (seção 149): com o experimento teoriaNaFala, a teoria da mente (teoria-mente.js) decide o que se conta, o que se cala e quando mentir: pelo que quem fala ACHA que o outro sabe, não pela verdade
   const TOM = EXP.teoriaNaFala ? criarTeoriaDaMente(NUC, { profundidade: 2 }) : null; if (TOM) cont.teoriaDaMente = { consultas: 0, contou: 0, naoRepetiu: 0, repetiuSemSaber: 0, ocultou: 0, mentiu: 0, calou: 0 };
+  // P18-G-02 (seção 150): o diretor dramático explica a distribuição das 8 funções de cada capítulo e delibera o que o próximo pede
+  const DIRETOR = criarDiretor(); const NARR = { porCapitulo: [], nomesVistos: new Set(), capsSemConflito: 0, contidas: new Set(), contadorContencao: {}, cotas: {}, decisoesDeCorte: { manteve: 0, cortou: 0 } };
   const achaQueSabe = (de, para, fato) => { cont.teoriaDaMente.consultas++; return TOM.cre([de, para], fato).valor === 'sabe'; };
   const agenda = []; // K2: consequências marcadas para um dia
   const sincronizarHora = () => { MW.sit.hora = REL.hora(); MW.sit.dia = REL.dia; };
@@ -1039,7 +1042,11 @@ export function* gerarObra(opcoes = {}) {
       const ausente = meta.quem && P[meta.quem] && meta.quem !== 'G' && ['fala', 'acao'].includes(meta.tipo) && !meta.paralela && ctx.cena && ctx.cena !== 'abertura' && !MW.sit.presentes.includes(meta.quem);
       // F2: pesos das funções do narrador
       const fn = funcaoDe(meta);
-      if (PESO[fn] < 1 && !meta.central && !meta.objetivo && !['nucleo', 'quebra', 'transicao', 'selecao', 'consequencia', 'pendencia', 'aposta', 'pressao', 'interferencia'].includes(meta.tipo) && rnd() > PESO[fn] * PESO[fn]) return rej0('função narrativa de peso baixo (sorteio)');
+      const protegida = meta.central || meta.objetivo || ['nucleo', 'quebra', 'transicao', 'selecao', 'consequencia', 'pendencia', 'aposta', 'pressao', 'interferencia'].includes(meta.tipo);
+      // P18-G-02: a função de peso baixo não é mais sorteada: a cota (peso²) é cumprida por conta, sem acaso, e o corte fica com o motivo
+      if (PESO[fn] < 1 && !protegida) { const q = (NARR.cotas[fn] ||= { vistas: 0, mantidas: 0 }); q.vistas++; if (q.mantidas + 1 > q.vistas * PESO[fn] * PESO[fn] + 1e-9) { NARR.decisoesDeCorte.cortou++; return rej0(`função ${fn} acima da cota do autor (peso ${PESO[fn]})`); } q.mantidas++; NARR.decisoesDeCorte.manteve++; }
+      // com o experimento diretorNasFuncoes, a função que o diretor mandou conter no capítulo passa uma vez sim, uma vez não
+      if (EXP.diretorNasFuncoes && NARR.contidas.has(fn) && !protegida) { const k = (NARR.contadorContencao[fn] = (NARR.contadorContencao[fn] || 0) + 1); if (k % 2 === 0) { NARR.decisoesDeCorte.cortou++; return rej0(`o diretor conteve ${fn} neste capítulo`); } }
       if (!checar(t, frouxo, meta.tipo === 'fala')) return rej0('repetição de trecho ou começo');
       if (ausente && DEC) return rej0('quem fala ou age não está na cena (a presença é decidida pela cena, não pela prosa)'); // v4.54 · P15-C-04
       if (ausente) {
@@ -1915,6 +1922,14 @@ export function* gerarObra(opcoes = {}) {
     // Z2: modo leve (obras muito longas): depois de entregue, o capítulo guarda só o texto e as frases de núcleo
     // v2.6 · 4.7: as estatísticas guardam um resumo mínimo de cada frase ANTES do modo leve descartar os metadados
     for (const f of capitulos[capitulos.length - 1].frases) { const R = resumoFrases; const fn = f.funcao || funcaoDe(f); R.funcoes[fn] = (R.funcoes[fn] || 0) + 1; R.nF++; if (f.tipo === 'quebra') continue; R.total++; if (!f.op) continue; R.comOp++; const n = f.op.split('.')[0]; R.porOperacao[n] = (R.porOperacao[n] || 0) + 1; (R.matriz[n] ||= {})[fn || '—'] = (R.matriz[n][fn || '—'] || 0) + 1; }
+    { // P18-G-02: o diretor no fim do capítulo — explica a distribuição e decide o que o próximo pede
+      const cc = capitulos[capitulos.length - 1]; const contagem = {}; let novos = 0; let conflito = false;
+      for (const f of cc.frases) { const fn = f.funcao || funcaoDe(f); contagem[fn] = (contagem[fn] || 0) + 1; if (f.quem && P[f.quem] && !NARR.nomesVistos.has(f.quem)) { NARR.nomesVistos.add(f.quem); novos++; } if (['obstaculo', 'incidente', 'aposta', 'pressao', 'interferencia'].includes(f.tipo)) conflito = true; }
+      NARR.capsSemConflito = conflito ? 0 : NARR.capsSemConflito + 1;
+      const dl = deliberarFuncoes(DIRETOR, { cap: cc.n ?? capitulos.length, contagem, leitor: leitorDoCapitulo({ contagem, novosNomes: Math.max(0, novos - (capitulos.length === 1 ? 2 : 0)), capsSemConflito: NARR.capsSemConflito }) });
+      NARR.porCapitulo.push(dl); if (NARR.porCapitulo.length > 30) NARR.porCapitulo.shift();
+      NARR.contidas = new Set(dl.pede.slice(-2).filter((fn) => !['representar', 'enunciar'].includes(fn))); NARR.contadorContencao = {};
+    }
     if (opcoes.leve) { const cc = capitulos[capitulos.length - 1]; cc.frases = cc.frases.filter((f) => f.tipo === 'nucleo').map((f) => ({ tipo: f.tipo, texto: f.texto, resultado: f.resultado, ...(f.paralela ? { paralela: true } : {}) })); }
     // v4.3/v4.4 · BUG-031: janela de memória — o que pertence a capítulos anteriores aos N últimos sai da RAM para o
     // armazenamento (ou para `arquivarHistorico`); cada subsistema guarda só o que a geração ainda consulta e os totais
@@ -1954,7 +1969,7 @@ export function* gerarObra(opcoes = {}) {
   const classesUsadas = new Set(['pessoa']); for (const L of mundo.lugares) for (const i of L.inventario) if (i.classe) classesUsadas.add(i.classe);
   mundo.classes = Object.fromEntries([...classesUsadas].map((k) => { const R = resolverClasse(k); return [k, { animado: R.animado, linhagem: R.linhagem, comportamentos: Object.fromEntries(Object.entries(R.comportamentos).map(([n, b]) => [n, { verbos: b.verbos, de: R.origem[n] }])), bloqueios: [...new Set(R.bloqueios.map((b) => b.porque))], atributos: Object.keys(R.atributos) }]; }));
   const funcoes = resumoFrases.funcoes; const nF = resumoFrases.nF;
-  const narrador = { pesos: PESO, proporcao: Object.fromEntries(Object.entries(funcoes).map(([k, v]) => [k, +(100 * v / Math.max(1, nF)).toFixed(1)])) };
+  const narrador = { diretor: { porCapitulo: NARR.porCapitulo.slice(-12).map((x) => ({ cap: x.cap, explica: x.explica, pede: x.pede, objetivo: x.objetivo, motivo: x.motivo, urgencias: x.urgencias })), contagem: DIRETOR.contagem, cortes: { ...NARR.decisoesDeCorte }, experimento: !!EXP.diretorNasFuncoes }, pesos: PESO, proporcao: Object.fromEntries(Object.entries(funcoes).map(([k, v]) => [k, +(100 * v / Math.max(1, nF)).toFixed(1)])) };
   const arco = capitulos.length >= 4 ? { alvo: FORMA, desfechos: arcoDosDesfechos({ capitulos }), texto: arcoEmocional(capitulos.map((x) => (x.compacto ? x.valorEmocional : x.texto))) } : { alvo: FORMA };
   G.definirMundo(null);
   // Parte 27: continuidade (relógio, presença, exceções, preparação e pagamento, consequências, mentiras, pendências)

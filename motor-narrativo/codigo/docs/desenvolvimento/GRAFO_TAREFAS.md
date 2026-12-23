@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.18.0
+- **Versão do motor:** 5.19.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-23T03:35:24.418Z
+- **Grafo gerado em:** 2026-12-23T09:52:36.079Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 290 de 417
+- **Concluídas:** 291 de 417
 - **Requisitos:** 206, satisfeitos 146 (70,9%)
-- **Por estado:** concluida 290 · pendente 126 · implementada 1
+- **Por estado:** concluida 291 · pendente 125 · implementada 1
 
 ## Como usar (Claude Code)
 
@@ -44,11 +44,11 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [ ] | [P15](#fase-p15) | ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO | 18 | 9 |
 | [ ] | [P16](#fase-p16) | TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA | 19 | 5 |
 | [ ] | [P17](#fase-p17) | AUDITORIA FINAL E CONCLUSÃO INTEGRAL | 8 | 0 |
-| [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 28 |
+| [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 29 |
 
 ## Próximas tarefas prontas
 
-- [ ] `P18-G-02` (P0) as 8 funções do narrador escolhidas por deliberação
+- [ ] `P18-G-03` (P0) nenhuma ação forçada sem motivo
 - [ ] `P18-H-01` (P0) coletivos decidindo na geração
 - [ ] `P18-I-02` (P0) ficha de agente em JSON com esquema e arquétipos
 - [ ] `P18-K-01` (P0) conflito nasce de objetivos incompatíveis, com apostas ditas antes
@@ -12788,7 +12788,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P18
 
-**AGÊNCIA MOTIVACIONAL UNIFICADA** — 28 de 51 tarefas concluídas.
+**AGÊNCIA MOTIVACIONAL UNIFICADA** — 29 de 51 tarefas concluídas.
 
 ### [x] P18-A · Fontes motivacionais e critérios de avaliação
 
@@ -13620,7 +13620,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 10
 - **Seções da especificação mestra:** 150
 - **Descrição:** Narrador como diretor dramático — requisitos: O NARRADOR COMO DIRETOR DRAMÁTICO
-- **Dependências:** `P18-D` (concluída), `P08-B` (concluída), `P18-G-01` (concluída), `P18-G-02` (pendente), `P18-G-03` (pendente)
+- **Dependências:** `P18-D` (concluída), `P08-B` (concluída), `P18-G-01` (concluída), `P18-G-02` (concluída), `P18-G-03` (pendente)
 - **Subtarefas:** `P18-G-01`, `P18-G-02`, `P18-G-03`
 - **Requisitos:** `REQ-SEC-150`
 - **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/escritor.js`
@@ -13669,9 +13669,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - [x] teste: `tests/agencia/narrador-agente.test.js › objetivos do diretor dramático sobre a experiência do leitor` (2026-12-23)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P18-G-02 · as 8 funções do narrador escolhidas por deliberação
+#### [x] P18-G-02 · as 8 funções do narrador escolhidas por deliberação
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P18-G-02`
 - **Tipo:** subtarefa
 - **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
@@ -13687,16 +13687,18 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/escritor.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar e avaliar por objetivo, não por sorteio
-  - [ ] distribuição explicável por capítulo; A/B
+  - [x] representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar e avaliar por objetivo, não por sorteio
+  - [x] distribuição explicável por capítulo; A/B
 - **Testes obrigatórios:**
-  - [ ] `tests/agencia/narrador-agente.test.js › as 8 funções do narrador escolhidas por deliberação`
+  - [x] `tests/agencia/narrador-agente.test.js › as 8 funções do narrador escolhidas por deliberação`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/agencia/narrador-agente.test.js › as 8 funções do narrador escolhidas por deliberação` (2026-12-23)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - v5.19 (2026-12-23): o diretor explica a distribuição e decide o pedido do próximo capítulo; o peso do autor virou cota sem sorteio. O pedido agindo por corte de frases (experimento diretorNasFuncoes) piorou o A/B; levar o pedido ao planejamento dos beats.
 
 #### [ ] P18-G-03 · nenhuma ação forçada sem motivo
 
@@ -13710,7 +13712,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Narrador como diretor dramático: nenhuma ação forçada sem motivo.
-- **Dependências:** `P18-D` (concluída), `P08-B` (concluída), `P18-G-02` (pendente)
+- **Dependências:** `P18-D` (concluída), `P08-B` (concluída), `P18-G-02` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-150`
 - **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/escritor.js`
@@ -16421,6 +16423,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - v5.10 (2026-12-22): metas concorrentes, método por partes e replanejamento na falha atrás do experimento planosDeMetas (A/B neutro em 24 e em 8 capítulos); o registro de todo replanejamento é padrão.
 - [x] `P18-F-02` teoria da mente decidindo falas e mentiras na geração
   - v5.16 (2026-12-22): a fala consulta a teoria da mente só com o experimento teoriaNaFala; o A/B piorou a emoção (−0,42 ± 0,17), então o padrão continua escolhendo pela verdade. Reabrir quando o "eu já sabia" for narrado como cena.
+- [x] `P18-G-02` as 8 funções do narrador escolhidas por deliberação
+  - v5.19 (2026-12-23): o diretor explica a distribuição e decide o pedido do próximo capítulo; o peso do autor virou cota sem sorteio. O pedido agindo por corte de frases (experimento diretorNasFuncoes) piorou o A/B; levar o pedido ao planejamento dos beats.
 - [x] `P01-BUG-031-01` entidades do núcleo de coisas fora de cena vão para o frio
   - v4.12: objetivos encerrados saem do núcleo (entidade, relação aberta e projeção); NUC.entidades 1,28 → 0,35 KB/cap. Falta porInstancia (0,95 KB/cap) — no checkpoint ela carrega as instâncias novas do mundo, então o que cresce de fato são as coisas do mundo. v4.18: com frio, o nome das entidades arquivadas (objetivos encerrados) vai para o frio; entidades + porInstancia crescem 0,29 KB/cap entre 150 e 300.
 - [x] `P01-BUG-031-03` contagem de uso de moldes com janela e decaimento calibrado
@@ -16928,6 +16932,7 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `P18-F` — teste: `tests/agencia/mente-motivacional.test.js › persuasão e coerção mudam motivos alheios`
 - [x] `P18-F-03` — teste: `tests/agencia/mente-motivacional.test.js › persuasão e coerção mudam motivos alheios`
 - [x] `P18-G-01` — teste: `tests/agencia/narrador-agente.test.js › objetivos do diretor dramático sobre a experiência do leitor`
+- [x] `P18-G-02` — teste: `tests/agencia/narrador-agente.test.js › as 8 funções do narrador escolhidas por deliberação`
 
 ## Reavaliações do grafo (texto integral de PROGRESSO.md)
 
@@ -16983,4 +16988,5 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 155. **O que se conta na cena continua escolhido pela verdade enquanto a crença não melhorar o texto** (P18-F-02): decidir a fala pelo que quem fala acha que o outro sabe é o certo em teoria, mas no A/B piorou a emoção de forma significativa. Repetir o que o outro já sabe toma o lugar de fatos novos nas cenas que pesam. Por isso a decisão pela crença fica atrás do experimento `teoriaNaFala`, e o modo `registro` (mesmo texto, +14 % de memória) também. A crença no padrão volta quando houver como narrar o "eu já sabia", que transforma a repetição em cena em vez de redundância.
 156. **Persuadir é dar ao outro um objetivo com a fonte que o impôs** (P18-F-03): a persuasão não mexe direto no que o alvo faz. Ela cria um objetivo com origem, autor, meio e uma fonte forçada, e acende essa fonte com o gatilho. Daí em diante o agente decide e age pelo caminho de sempre: escolha de objetivo, plano e passo. Cada ação desse objetivo responde "por quê" com a fonte imposta, e a coerção é visível na cadeia até a raiz "pressão". Assim a seção 149 ("quem age coagido age com a fonte coerção registrada") vale sem um caminho de decisão especial.
 157. **O narrador decide pelo mesmo deliberador, com prioridade e urgência, e a coerência é ordem, não peso** (P18-G-01): o diretor dramático não tem um caminho de decisão próprio. Usa o deliberador único com critérios que são os seus objetivos sobre o leitor. A prioridade dá o peso de base, e o estado do leitor multiplica (urgência), para que a ordem "clareza antes de voz" valha quando nada pede o contrário e ceda quando o leitor precisa de outra coisa. A coerência entra como dever absoluto. Quando nenhuma opção é coerente, o diretor recusa todas em vez de escolher a menos ruim, porque a seção 150 diz que essas restrições nunca são quebradas.
+158. **A função de cada frase continua vindo do plano da cena; o diretor explica e pede, e não corta** (P18-G-02): as frases nascem dos beats da cena, e cada uma já tem função por isso. O diretor delibera no fim do capítulo: explica a distribuição pelos objetivos e decide o que o próximo capítulo pede. Cortar frases para obedecer ao pedido (experimento `diretorNasFuncoes`) piorou o texto no A/B, porque tira conteúdo. Por isso o pedido ainda não age no padrão. O lugar certo para ele agir é o planejamento dos beats, pedindo mais de uma função antes de escrever. O único sorteio que havia (o peso do autor) virou cota por conta, sem acaso.
 

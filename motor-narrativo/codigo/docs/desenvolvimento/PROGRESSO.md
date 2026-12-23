@@ -2,6 +2,37 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 119 · 2026-12-23 · v5.19.0 · P18-G-02 (as 8 funções do narrador escolhidas por deliberação)
+
+- **Antes:** a função de cada frase saía do tipo da frase. Quando o autor dava a uma função um peso menor que 1 (`opcoes.funcoes`), cada frase dela era sorteada (`rnd() > peso²` → corta). Nada explicava por que um capítulo tinha a distribuição que tinha.
+- **O que foi feito:**
+  - **`diretor.js`:**
+    - `FUNCAO_SERVE` diz a que objetivos do diretor cada uma das 8 funções serve (representar → tensão e clareza; interiorizar → empatia e tema; estruturar → ritmo; focalizar → curiosidade…).
+    - `leitorDoCapitulo` estima o estado do leitor pelo capítulo que acabou: confusão (personagens novos), tensão parada (capítulos sem obstáculo, pressão nem aposta), repetição (função dominante acima de 50 %) e empatia baixa (pouca interiorização).
+    - `deliberarFuncoes(diretor, …)` explica a distribuição: cada função leva a parte do capítulo e o objetivo a que mais serviu com os pesos daquele momento. Também decide, pelo deliberador, a ordem das 8 funções para o próximo capítulo, com o objetivo que decidiu, o sacrificado e as urgências.
+  - **`obra.js`:**
+    - **Diretor por obra:** no fim de cada capítulo, a distribuição explicada e o pedido do diretor vão para `narrador.diretor.porCapitulo`, com a contagem de decisões.
+    - **O peso do autor deixou de ser sorteio:** vira cota cumprida por conta (fica a fração peso² das frases dessa função), sempre igual para a mesma semente, e cada corte tem o motivo ("função descrever acima da cota do autor").
+    - **Experimento `diretorNasFuncoes`:** as duas funções do fim do pedido (fora representar e enunciar) passam uma vez sim, uma vez não no capítulo seguinte.
+- **A/B do experimento `diretorNasFuncoes` (24 capítulos, 48 obras, contra I24st3):** pior.
+  - nota nova −0,105 ± 0,076; antiga −0,189 ± 0,049 (t −3,8); multi −0,085 ± 0,033 (t −2,6);
+  - 295 palavras a menos por obra; emocional −0,50 ± 0,18.
+  - Conter uma função corta conteúdo, e o capítulo fica mais pobre. Pela regra, fica em experimento.
+- **Padrão:**
+  - **Texto:** idêntico, porque sem `opcoes.funcoes` nunca houve sorteio. Hashes por universo iguais; piloto 14b9e2da.
+  - **Com `opcoes.funcoes`:** a cota não usa mais o gerador de números, então quem usa pesos vê um texto diferente do da versão anterior, igual a cada vez. A mesma limitação de antes continua: com peso 0,5 a proporção quase não cai, porque a frase cortada é trocada por outra candidata; com 0,2 cai pela metade.
+  - **Desempenho:** memória 2,523 MB por estrutura; 8,21 KB por capítulo; tempo dentro do ruído.
+- **Teste:** `tests/agencia/narrador-agente.test.js › as 8 funções do narrador escolhidas por deliberação`. Verifica:
+  - cada função servindo a objetivos;
+  - o leitor do capítulo estimado;
+  - a distribuição explicada, com a ação servindo à clareza quando o leitor está confuso e à tensão quando não está;
+  - o pedido com as 8 funções, motivo e urgências, e o leitor confuso e distante pedindo interiorizar ou expor antes de descrever;
+  - a tensão parada pondo representar na frente;
+  - na obra, os 6 capítulos explicados;
+  - a cota do autor igual a cada vez, perto de peso², baixando a proporção;
+  - o experimento contendo funções.
+- **Suíte:** 573 passaram, mais 2 falhas esperadas. **Site:** o teste completo travou duas vezes no passo da saga (o núcleo do sistema matou um processo por falta de memória no primeiro), depois de todos os passos anteriores passarem. O passo da saga sozinho passou em 28 s (a v5.18 leva 26 s no mesmo passo), e a segunda parte do teste, rodada à parte, deu as três retomadas IDÊNTICAS. É o mesmo limite de memória do ambiente visto desde a v4.94.
+
 ## Incremento 118 · 2026-12-23 · v5.18.0 · P18-G-01 (objetivos do diretor dramático sobre a experiência do leitor)
 
 - **Antes:** o deliberador (v5.7) já tinha o tipo "narrador", com seis critérios sobre o leitor. Mas não havia prioridade entre eles, nem tema, ritmo e voz, nem urgência pelo estado do leitor, e as restrições de coerência não valiam para o narrador (os deveres dele saíam vazios).

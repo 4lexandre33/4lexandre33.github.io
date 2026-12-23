@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.19 · As funções do narrador explicadas e pedidas pelo diretor (especificação mestra v6, incremento 119)
+
+- No fim de cada capítulo, o diretor explica por que o capítulo ficou com a distribuição que tem: cada uma das 8 funções do narrador, com sua parte e o objetivo do leitor a que serviu. Ele também decide, com motivo, o que o próximo capítulo pede, pelo estado do leitor (confuso, sem tensão, distante, com repetição). O peso que o autor dá a uma função não é mais sorteado: vira uma cota cumprida, igual a cada vez. Cortar funções a pedido do diretor ficou como experimento (`diretorNasFuncoes`), porque piorou o texto. O texto padrão não muda.
+
 ## v5.18 · O narrador como diretor dramático (especificação mestra v6, incremento 118)
 
 - O narrador tem nove objetivos sobre a experiência do leitor, em ordem de prioridade (clareza, tensão, curiosidade, empatia, surpresa justa, pagamento de promessas, tema, ritmo e voz), e duas restrições que nunca quebra (coerência do mundo e dos personagens). O estado do leitor muda a urgência de cada objetivo: o leitor confuso pede clareza, a tensão parada pede tensão. Cada decisão passa pelo deliberador e registra o objetivo que decidiu e o que foi sacrificado. A opção incoerente nunca vence, e se todas são incoerentes, nenhuma é escolhida. O texto não muda.

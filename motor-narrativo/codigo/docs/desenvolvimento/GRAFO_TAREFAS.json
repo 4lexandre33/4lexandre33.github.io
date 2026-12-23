@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-23T03:35:24.418Z",
+ "gerado": "2026-12-23T09:52:36.079Z",
  "estados": [
   "pendente",
   "pronta",
@@ -19139,8 +19139,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/narrador-agente.test.js › as 8 funções do narrador escolhidas por deliberação",
+     "data": "2026-12-23"
+    }
+   ],
    "id": "P18-G-02",
    "fase": "P18",
    "titulo": "as 8 funções do narrador escolhidas por deliberação",
@@ -19175,7 +19181,10 @@
    ],
    "migracao": null,
    "rollback": "reverter o commit; dados persistidos antigos continuam legíveis",
-   "estimativaComplexidade": 4
+   "estimativaComplexidade": 4,
+   "notas": [
+    "v5.19 (2026-12-23): o diretor explica a distribuição e decide o pedido do próximo capítulo; o peso do autor virou cota sem sorteio. O pedido agindo por corte de frases (experimento diretorNasFuncoes) piorou o A/B; levar o pedido ao planejamento dos beats."
+   ]
   },
   {
    "estado": "pendente",

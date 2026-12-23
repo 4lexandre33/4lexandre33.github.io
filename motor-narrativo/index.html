@@ -523,6 +523,7 @@ var MotorNarrativo = (() => {
     FORMATO_APRENDIZADO: () => FORMATO_APRENDIZADO,
     FORMATO_CHECKPOINT: () => FORMATO_CHECKPOINT,
     FUNCAO_DO_TIPO: () => FUNCAO_DO_TIPO,
+    FUNCAO_SERVE: () => FUNCAO_SERVE,
     FUNCOES: () => FUNCOES,
     FUNCOES_CENA: () => FUNCOES_CENA,
     FUNCOES_NARRADOR: () => FUNCOES_NARRADOR,
@@ -822,6 +823,7 @@ var MotorNarrativo = (() => {
     decodificar: () => decodificar,
     deliberar: () => deliberar,
     deliberarColetivo: () => deliberarColetivo,
+    deliberarFuncoes: () => deliberarFuncoes,
     dentroDe: () => dentroDe,
     descarregarCombinacoes: () => descarregarCombinacoes,
     descreverEvento: () => descreverEvento,
@@ -898,6 +900,7 @@ var MotorNarrativo = (() => {
     intensidadeBase: () => intensidadeBase,
     juntar: () => juntar,
     juntarTitulos: () => juntarTitulos,
+    leitorDoCapitulo: () => leitorDoCapitulo,
     lemasDeOperacao: () => lemasDeOperacao,
     lematizar: () => lematizar,
     lerCadeia: () => lerCadeia,
@@ -937,6 +940,7 @@ var MotorNarrativo = (() => {
     normalizarFicha: () => normalizarFicha,
     novaBiblioteca: () => novaBiblioteca,
     novidade: () => novidade,
+    opcaoDaFuncao: () => opcaoDaFuncao,
     opcaoDoObjetivo: () => opcaoDoObjetivo,
     operacaoDe: () => operacaoDe,
     operador: () => operador,
@@ -3840,7 +3844,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.18.0";
+  var VERSAO = "5.19.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -26016,6 +26020,133 @@ ${corpo.join("\n\n")}`;
     return { descoberta: true, evento: ev, reacao: desc, malEntendido: tom.malEntendidos(A, B, [fato])[0] || null };
   }
 
+  // engine/src/diretor.js
+  var r35 = (x) => +x.toFixed(3);
+  var OBJETIVOS_DIRETOR = Object.freeze([
+    { id: "clareza", nome: "clareza", entrada: "clareza", definicao: "o leitor entende o que aconteceu e quem fez" },
+    { id: "tensao", nome: "tensão", entrada: "tensao", definicao: "o leitor sente o que está em jogo" },
+    { id: "curiosidade", nome: "curiosidade", entrada: "curiosidade", definicao: "o leitor quer saber o que vem" },
+    { id: "empatia", nome: "empatia", entrada: "empatia", definicao: "o leitor se importa com quem age" },
+    { id: "surpresaJusta", nome: "surpresa justa", entrada: "surpresa", definicao: "surpreende com o que foi preparado" },
+    { id: "pagamento", nome: "pagamento de promessas", entrada: "pagamento", definicao: "cumpre o que a história prometeu" },
+    { id: "tema", nome: "tema", entrada: "tema", definicao: "a cena toca a pergunta da história" },
+    { id: "ritmo", nome: "ritmo", entrada: "ritmo", definicao: "alterna e não repete o que acabou de fazer" },
+    { id: "voz", nome: "voz", entrada: "voz", definicao: "soa como este narrador" }
+  ]);
+  var RESTRICOES_DIRETOR = Object.freeze(["coerencia_mundo", "coerencia_personagens"]);
+  var pesoDaPrioridade = (i, n = OBJETIVOS_DIRETOR.length) => r35(1.4 - 0.8 * i / Math.max(1, n - 1));
+  function urgencias(leitor = {}) {
+    const u2 = Object.fromEntries(OBJETIVOS_DIRETOR.map((o) => [o.id, 1]));
+    const porque = [];
+    const sobe = (id, f, motivo) => {
+      if (f > 1.001) {
+        u2[id] = r35(u2[id] * f);
+        porque.push(`${OBJETIVOS_DIRETOR.find((o) => o.id === id).nome} ×${r35(f)}: ${motivo}`);
+      }
+    };
+    if (leitor.confusao) sobe("clareza", 1 + 1.5 * Math.min(1, leitor.confusao), "o leitor pode estar perdido");
+    if (leitor.tensaoParadaHa) sobe("tensao", 1 + 0.25 * Math.min(4, leitor.tensaoParadaHa), `a tensão está parada há ${leitor.tensaoParadaHa} cenas`);
+    if (leitor.promessasVelhas) sobe("pagamento", 1 + 0.3 * Math.min(4, leitor.promessasVelhas), `${leitor.promessasVelhas} promessas esperando`);
+    if (leitor.repeticao) sobe("ritmo", 1 + 1.5 * Math.min(1, leitor.repeticao), "a história está se repetindo");
+    if (leitor.empatiaBaixa) sobe("empatia", 1 + Math.min(1, leitor.empatiaBaixa), "o leitor está longe do protagonista");
+    if (leitor.surpresasSemPreparo) {
+      u2.surpresaJusta = r35(u2.surpresaJusta / (1 + 0.5 * leitor.surpresasSemPreparo));
+      porque.push(`surpresa justa ÷${r35(1 + 0.5 * leitor.surpresasSemPreparo)}: já houve surpresa sem preparo`);
+    }
+    return { urgencias: u2, porque };
+  }
+  function criteriosDoDiretor(leitor = {}, { prioridades = OBJETIVOS_DIRETOR.map((o) => o.id) } = {}) {
+    const { urgencias: u2 } = urgencias(leitor);
+    const ordem = prioridades.filter((id) => OBJETIVOS_DIRETOR.some((o) => o.id === id));
+    const extra = {};
+    for (const o of OBJETIVOS_DIRETOR) {
+      const i = ordem.indexOf(o.id);
+      extra[o.id] = { nome: o.nome, definicao: o.definicao, entrada: o.entrada, peso: r35((i < 0 ? 0.3 : pesoDaPrioridade(i, ordem.length)) * u2[o.id]), alto: `serve à ${o.nome}`, baixo: `pouco faz pela ${o.nome}` };
+    }
+    return estenderCriterios(extra, {});
+  }
+  function criarDiretor({ prioridades, restricoes = RESTRICOES_DIRETOR, coerencia = null, nome = "o narrador" } = {}) {
+    const registro = [];
+    const cont = { decisoes: 0, recusadasPorCoerencia: 0, semOpcaoCoerente: 0, conflitos: 0, porObjetivo: {} };
+    function decidir2(opcoes, { leitor = {}, cap: cap6 = null, sobre = "a próxima cena" } = {}) {
+      const crit = criteriosDoDiretor(leitor, { prioridades });
+      const { porque: urg } = urgencias(leitor);
+      const ops = opcoes.map((o) => ({ ...o, viola: [.../* @__PURE__ */ new Set([...o.viola || [], ...coerencia ? coerencia(o) || [] : []])].filter((v2) => restricoes.includes(v2)) }));
+      const d2 = deliberar({ nome, deveres: [...restricoes] }, ops, { tipo: "narrador", criterios: crit, empate: 0.02 });
+      cont.decisoes++;
+      cont.recusadasPorCoerencia += d2.recusadasPorDever.length;
+      if (d2.todasViolam) {
+        cont.semOpcaoCoerente++;
+        const r2 = { cap: cap6, sobre, escolha: null, recusa: "todas as opções ferem a coerência", recusadas: d2.recusadasPorDever, urgencias: urg };
+        registro.push(r2);
+        return r2;
+      }
+      const x = d2.avaliacoes[d2.indice];
+      const y = d2.ranking[1] ? d2.avaliacoes[d2.ranking[1].indice] : null;
+      let decidiu = null, sacrificado = null;
+      if (y) {
+        const dif = Object.keys(x.criterios).map((k) => [k, (x.criterios[k].nota - y.criterios[k].nota) * x.criterios[k].peso]).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+        decidiu = dif[0][1] > 0 ? dif[0][0] : null;
+        sacrificado = dif.at(-1)[1] < 0 ? dif.at(-1)[0] : null;
+        if (decidiu && sacrificado) cont.conflitos++;
+      } else decidiu = Object.entries(x.criterios).sort((a, b) => b[1].nota * b[1].peso - a[1].nota * a[1].peso)[0][0];
+      if (decidiu) cont.porObjetivo[decidiu] = (cont.porObjetivo[decidiu] || 0) + 1;
+      const nomeObj = (k) => OBJETIVOS_DIRETOR.find((o) => o.id === k)?.nome ?? k;
+      const r = {
+        cap: cap6,
+        sobre,
+        escolha: d2.escolha,
+        objetivo: decidiu ? nomeObj(decidiu) : null,
+        sacrificado: sacrificado ? nomeObj(sacrificado) : null,
+        deixou: d2.sacrificio?.descricao ?? null,
+        dilema: !!d2.dilema,
+        recusadas: d2.recusadasPorDever,
+        urgencias: urg,
+        pontos: d2.ranking.map((o) => [o.descricao, o.pontos]),
+        motivo: `${d2.escolha}${decidiu ? `, pela ${nomeObj(decidiu)}` : ""}${sacrificado ? `, sacrificando a ${nomeObj(sacrificado)}` : ""}${d2.recusadasPorDever.length ? `; recusou ${d2.recusadasPorDever.map((o) => o.descricao + " (fere " + o.viola.join(", ") + ")").join("; ")}` : ""}`
+      };
+      registro.push(r);
+      if (registro.length > 40) registro.shift();
+      return r;
+    }
+    return { decidir: decidir2, get registro() {
+      return registro.map((r) => ({ ...r }));
+    }, get contagem() {
+      return JSON.parse(JSON.stringify(cont));
+    }, restricoes: [...restricoes], prioridades: prioridades || OBJETIVOS_DIRETOR.map((o) => o.id) };
+  }
+  var FUNCAO_SERVE = Object.freeze({
+    representar: { tensao: 0.85, clareza: 0.6, ritmo: 0.55, curiosidade: 0.5 },
+    enunciar: { empatia: 0.65, voz: 0.7, clareza: 0.45, tensao: 0.5 },
+    descrever: { clareza: 0.55, voz: 0.65, tema: 0.35, ritmo: 0.4 },
+    interiorizar: { empatia: 0.9, tema: 0.55, curiosidade: 0.35 },
+    expor: { clareza: 0.9, pagamento: 0.5 },
+    estruturar: { ritmo: 0.85, clareza: 0.5 },
+    focalizar: { curiosidade: 0.75, empatia: 0.5, surpresa: 0.45 },
+    avaliar: { tema: 0.85, voz: 0.55, pagamento: 0.4 }
+  });
+  var CAMPOS2 = ["clareza", "tensao", "curiosidade", "empatia", "surpresa", "pagamento", "tema", "ritmo", "voz"];
+  var opcaoDaFuncao = (fn, fator = 1) => ({ descricao: fn, ...Object.fromEntries(CAMPOS2.map((k) => [k, +((FUNCAO_SERVE[fn]?.[k] ?? 0.3) * fator).toFixed(3)])) });
+  function leitorDoCapitulo({ contagem = {}, novosNomes = 0, capsSemConflito = 0 } = {}) {
+    const tot = Object.values(contagem).reduce((a, b) => a + b, 0) || 1;
+    const share = (f) => (contagem[f] || 0) / tot;
+    const topo2 = Math.max(...Object.values(contagem).map((v2) => v2 / tot), 0);
+    return { confusao: +Math.min(1, novosNomes / 4).toFixed(3), tensaoParadaHa: capsSemConflito, repeticao: +Math.max(0, (topo2 - 0.5) * 2).toFixed(3), empatiaBaixa: +Math.max(0, 1 - share("interiorizar") / 0.05).toFixed(3) };
+  }
+  function deliberarFuncoes(diretor, { cap: cap6 = null, contagem = {}, leitor = {} } = {}) {
+    const crit = criteriosDoDiretor(leitor, { prioridades: diretor.prioridades });
+    const tot = Object.values(contagem).reduce((a, b) => a + b, 0) || 1;
+    const explica = {};
+    for (const [fn, n] of Object.entries(contagem)) {
+      if (!FUNCAO_SERVE[fn]) continue;
+      const o = opcaoDaFuncao(fn);
+      const melhor = Object.entries(crit).map(([id, c2]) => [id, c2.nome, o[c2.entrada] * c2.peso]).sort((a, b) => b[2] - a[2] || a[0].localeCompare(b[0]))[0];
+      explica[fn] = { frases: n, parte: +(100 * n / tot).toFixed(1), serve: melhor[1] };
+    }
+    const d2 = diretor.decidir(Object.keys(FUNCAO_SERVE).map((fn) => opcaoDaFuncao(fn, 1 - 0.5 * ((contagem[fn] || 0) / tot))), { leitor, cap: cap6, sobre: "as funções do próximo capítulo" });
+    return { cap: cap6, explica, pede: d2.pontos.map(([fn]) => fn), primeiro: d2.escolha, objetivo: d2.objetivo, motivo: d2.motivo, urgencias: d2.urgencias, leitor };
+  }
+
   // engine/src/consolidacao.js
   var ACONTECIMENTOS = /* @__PURE__ */ new Set(["resolver_cena", "consequencia", "ferir", "curar", "morrer", "mentir", "desmentir", "interferir", "escolher", "agir_fora_de_cena", "destruir", "emprestar", "devolver", "transferir_propriedade", "guardar_segredo", "evidencia_contraria"]);
   var PESO = { morrer: 5, resolver_cena: 4, consequencia: 3, ferir: 3, mentir: 3, desmentir: 3, destruir: 3, interferir: 2, escolher: 2, guardar_segredo: 2, curar: 2, evidencia_contraria: 2, agir_fora_de_cena: 1, emprestar: 1, devolver: 1, transferir_propriedade: 1 };
@@ -27475,7 +27606,7 @@ ${corpo.join("\n\n")}`;
     return RECOMENDA.filter(([k, s]) => s * (erro[k] ?? 0) > limiar).map(([k, s, o]) => ({ acao: o, dimensao: k, erro: erro[k] })).sort((a, b) => Math.abs(b.erro) - Math.abs(a.erro));
   }
   var sat = (x, k) => x <= 0 ? 0 : 1 - Math.exp(-x / k);
-  var r35 = (x) => +Math.max(0, Math.min(1, x)).toFixed(3);
+  var r36 = (x) => +Math.max(0, Math.min(1, x)).toFixed(3);
   var AMBIENTE2 = /* @__PURE__ */ new Set(["iniciar_cena", "viver_fora_de_cena", "agir_fora_de_cena"]);
   var FISICOS = /* @__PURE__ */ new Set(["mover", "pegar", "largar", "ferir", "curar", "mudar_estado", "tecnica_amaldicoada", "interferir", "tecnica"]);
   var RES = { nao: 0.7, naoEPior: 1.2, simMas: 0.4, sim: 0.15 };
@@ -27530,18 +27661,18 @@ ${corpo.join("\n\n")}`;
       for (let i = 1; i < emo.length; i++) if (emo[i].valencia > 0.2 && emo[i - 1].valencia < -0.2) alivio++;
       v2.comedia = sat(0.7 * F.filter((f) => /ironia|humor|piada/.test(f.fonte || "")).length + 0.5 * alivio, 1.5);
     }
-    v2.atmosfera = r35(3 * F.filter((f) => f.funcao === "descrever" || f.tipo === "descricao").length / Math.max(1, F.length) - 0.3);
+    v2.atmosfera = r36(3 * F.filter((f) => f.funcao === "descrever" || f.tipo === "descricao").length / Math.max(1, F.length) - 0.3);
     v2.progressao = sat(sum(res2, (e) => ({ sim: 1, simMas: 0.6 }[e.papeis?.resultado] || 0) * w(e)) + (arcos.avancos || 0) + 0.8 * (arcos.parciais || 0) + de("objetivo").filter((e) => e.papeis?.estado === "concluido").length, 5);
     v2.satisfacao = sat(0.6 * (q.respondidas || 0) + (ctx.pagas || 0) + 1.5 * (ctx.reveladosConsistentes || 0) + 1.5 * (arcos.resolvidos || 0), 4);
     v2.frustracao = sat(sum(res2, (e) => ({ nao: 0.7, naoEPior: 1 }[e.papeis?.resultado] || 0) * w(e)) + 0.6 * (q.perdidas || 0) + 1.5 * (arcos.frustrados || 0) + de("objetivo").filter((e) => ["frustrado", "impossivel"].includes(e.papeis?.estado)).length, 3);
-    v2.descanso = r35((1 - v2.tensao) * (1 - v2.acao) * 0.7 + 0.3 * sat(sum(cur, w) + emo.filter((f) => f.valencia > 0.2).length * 0.3, 2));
+    v2.descanso = r36((1 - v2.tensao) * (1 - v2.acao) * 0.7 + 0.3 * sat(sum(cur, w) + emo.filter((f) => f.valencia > 0.2).length * 0.3, 2));
     {
       const sig = /* @__PURE__ */ new Set([...F.map((f) => "o:" + (f.op || "")).filter((x) => x !== "o:"), ...E2.map((e) => "t:" + e.tipo), ...E2.map((e) => "l:" + (e.local || "")).filter((x) => x !== "l:"), ...E2.map((e) => "a:" + (e.agente || "")).filter((x) => x !== "a:")]);
       const ant = new Set((ctx.assinaturasAnteriores || []).flat());
       let inter = 0;
       for (const x of sig) if (ant.has(x)) inter++;
       const uni = sig.size + ant.size - inter;
-      v2.novidade = r35(ant.size ? 1 - inter / Math.max(1, uni) : 0.5);
+      v2.novidade = r36(ant.size ? 1 - inter / Math.max(1, uni) : 0.5);
       v2.__assinatura = [...sig];
     }
     v2.complexidade = sat(new Set(E2.filter((e) => narrados.has(e.id)).map((e) => e.agente).filter(Boolean)).size + 0.5 * (arcos.ativos || 0) + 0.2 * (q.abertasTotal || 0), 8);
@@ -27549,22 +27680,22 @@ ${corpo.join("\n\n")}`;
     {
       const ant = ctx.intensosAnteriores || [];
       const agora = Math.max(v2.tensao, v2.acao, v2.emocao) > 0.8 ? 1 : 0;
-      v2.saturacao = r35((agora + ant.slice(-2).reduce((a, x) => a + x, 0)) / 3 * (agora ? 1 : 0.5));
+      v2.saturacao = r36((agora + ant.slice(-2).reduce((a, x) => a + x, 0)) / 3 * (agora ? 1 : 0.5));
       v2.__intenso = agora;
     }
     v2.preparacao = sat(0.8 * (ctx.preparadas || 0) + 0.5 * (ctx.pistas || 0) + 0.4 * F.filter((f) => /^N8\.pendencia/.test(f.op || "")).length + 0.2 * (q.abertas || 0), 2);
     {
       const nuc = F.filter((f) => ["nucleo", "obstaculo", "acao", "selecao"].includes(f.tipo));
-      v2.direcionamento = r35(0.5 * (ctx.focoMoveu ? 1 : 0) + 0.5 * Math.min(1, 3 * (nuc.length ? nuc.filter((f) => f.objetivo || f.central).length / nuc.length : 0)));
+      v2.direcionamento = r36(0.5 * (ctx.focoMoveu ? 1 : 0) + 0.5 * Math.min(1, 3 * (nuc.length ? nuc.filter((f) => f.objetivo || f.central).length / nuc.length : 0)));
     }
     v2.impacto = sat(sum(fer, w) + 1.5 * de("objetivo").filter((e) => ["concluido", "frustrado", "impossivel", "abandonado"].includes(e.papeis?.estado)).length + 2 * (arcos.climax || 0) + sum(rel2, (e) => 0.3 * Math.abs(e.papeis?.delta ?? 0) * w(e)) + 0.2 * sum(de("mudar_estado"), w), 8);
     {
       const ids = new Set(E2.map((e) => e.id));
       const comCausa = E2.filter((e) => (e.causas || []).some((c2) => !ids.has(c2)));
       const antigas = q.respondidasAntigas || 0;
-      v2.continuidade = r35(E2.length ? 0.8 * sat(comCausa.length / E2.length, 0.25) + Math.min(0.2, 0.1 * antigas) : 0);
+      v2.continuidade = r36(E2.length ? 0.8 * sat(comCausa.length / E2.length, 0.25) + Math.min(0.2, 0.1 * antigas) : 0);
     }
-    for (const k of DIMENSOES3) v2[k] = r35(v2[k]);
+    for (const k of DIMENSOES3) v2[k] = r36(v2[k]);
     return v2;
   }
   function criarDimensoes({ janela = 60, maxArcos = 60, genero = "drama", metasUniverso = null } = {}) {
@@ -28237,7 +28368,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "5.18.0";
+  var VERSAO_CHECKPOINT = "5.19.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v2) => verboDoMundo(v2.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v2) => !verboDoMundo(v2.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -29193,6 +29324,8 @@ estudar de perto||peq fixo
     const cont = { criticos: {}, chegadasNarradas: 0, falasDeAusentesSemReparo: 0, curasPeloTempo: 0, prenuncios: 0, cobrancas: [], mentiras: [], ironias: 0, exposicoesFocalizadas: 0, excecoesNarradas: 0, comoSoube: {} };
     const TOM2 = EXP.teoriaNaFala ? criarTeoriaDaMente(NUC, { profundidade: 2 }) : null;
     if (TOM2) cont.teoriaDaMente = { consultas: 0, contou: 0, naoRepetiu: 0, repetiuSemSaber: 0, ocultou: 0, mentiu: 0, calou: 0 };
+    const DIRETOR = criarDiretor();
+    const NARR2 = { porCapitulo: [], nomesVistos: /* @__PURE__ */ new Set(), capsSemConflito: 0, contidas: /* @__PURE__ */ new Set(), contadorContencao: {}, cotas: {}, decisoesDeCorte: { manteve: 0, cortou: 0 } };
     const achaQueSabe = (de, para, fato) => {
       cont.teoriaDaMente.consultas++;
       return TOM2.cre([de, para], fato).valor === "sabe";
@@ -29833,6 +29966,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
         return false;
       };
       const frase0 = (t3, meta2 = {}, frouxo = false) => {
+        var _a2;
         if (!t3) return rej0("gerador sem candidato");
         t3 = cap5(contrair4(t3.replace(/\s+/g, " ").replace(/\s([,.;:!?])/g, "$1").replace(/,\./g, ".").replace(/\.\./g, ".").trim()));
         if (!t3) return false;
@@ -29904,7 +30038,24 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
         }
         const ausente = meta2.quem && P4[meta2.quem] && meta2.quem !== "G" && ["fala", "acao"].includes(meta2.tipo) && !meta2.paralela && ctx.cena && ctx.cena !== "abertura" && !MW.sit.presentes.includes(meta2.quem);
         const fn = funcaoDe(meta2);
-        if (PESO2[fn] < 1 && !meta2.central && !meta2.objetivo && !["nucleo", "quebra", "transicao", "selecao", "consequencia", "pendencia", "aposta", "pressao", "interferencia"].includes(meta2.tipo) && rnd() > PESO2[fn] * PESO2[fn]) return rej0("função narrativa de peso baixo (sorteio)");
+        const protegida = meta2.central || meta2.objetivo || ["nucleo", "quebra", "transicao", "selecao", "consequencia", "pendencia", "aposta", "pressao", "interferencia"].includes(meta2.tipo);
+        if (PESO2[fn] < 1 && !protegida) {
+          const q = (_a2 = NARR2.cotas)[fn] || (_a2[fn] = { vistas: 0, mantidas: 0 });
+          q.vistas++;
+          if (q.mantidas + 1 > q.vistas * PESO2[fn] * PESO2[fn] + 1e-9) {
+            NARR2.decisoesDeCorte.cortou++;
+            return rej0(`função ${fn} acima da cota do autor (peso ${PESO2[fn]})`);
+          }
+          q.mantidas++;
+          NARR2.decisoesDeCorte.manteve++;
+        }
+        if (EXP.diretorNasFuncoes && NARR2.contidas.has(fn) && !protegida) {
+          const k = NARR2.contadorContencao[fn] = (NARR2.contadorContencao[fn] || 0) + 1;
+          if (k % 2 === 0) {
+            NARR2.decisoesDeCorte.cortou++;
+            return rej0(`o diretor conteve ${fn} neste capítulo`);
+          }
+        }
         if (!checar(t3, frouxo, meta2.tipo === "fala")) return rej0("repetição de trecho ou começo");
         if (ausente && DEC2) return rej0("quem fala ou age não está na cena (a presença é decidida pela cena, não pela prosa)");
         if (ausente) {
@@ -32059,6 +32210,27 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
         R3.porOperacao[n] = (R3.porOperacao[n] || 0) + 1;
         ((_b = R3.matriz)[n] || (_b[n] = {}))[fn || "—"] = (R3.matriz[n][fn || "—"] || 0) + 1;
       }
+      {
+        const cc = capitulos[capitulos.length - 1];
+        const contagem = {};
+        let novos = 0;
+        let conflito = false;
+        for (const f of cc.frases) {
+          const fn = f.funcao || funcaoDe(f);
+          contagem[fn] = (contagem[fn] || 0) + 1;
+          if (f.quem && P4[f.quem] && !NARR2.nomesVistos.has(f.quem)) {
+            NARR2.nomesVistos.add(f.quem);
+            novos++;
+          }
+          if (["obstaculo", "incidente", "aposta", "pressao", "interferencia"].includes(f.tipo)) conflito = true;
+        }
+        NARR2.capsSemConflito = conflito ? 0 : NARR2.capsSemConflito + 1;
+        const dl = deliberarFuncoes(DIRETOR, { cap: cc.n ?? capitulos.length, contagem, leitor: leitorDoCapitulo({ contagem, novosNomes: Math.max(0, novos - (capitulos.length === 1 ? 2 : 0)), capsSemConflito: NARR2.capsSemConflito }) });
+        NARR2.porCapitulo.push(dl);
+        if (NARR2.porCapitulo.length > 30) NARR2.porCapitulo.shift();
+        NARR2.contidas = new Set(dl.pede.slice(-2).filter((fn) => !["representar", "enunciar"].includes(fn)));
+        NARR2.contadorContencao = {};
+      }
       if (opcoes.leve) {
         const cc = capitulos[capitulos.length - 1];
         cc.frases = cc.frases.filter((f) => f.tipo === "nucleo").map((f) => ({ tipo: f.tipo, texto: f.texto, resultado: f.resultado, ...f.paralela ? { paralela: true } : {} }));
@@ -32107,7 +32279,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
     }));
     const funcoes = resumoFrases.funcoes;
     const nF = resumoFrases.nF;
-    const narrador = { pesos: PESO2, proporcao: Object.fromEntries(Object.entries(funcoes).map(([k, v2]) => [k, +(100 * v2 / Math.max(1, nF)).toFixed(1)])) };
+    const narrador = { diretor: { porCapitulo: NARR2.porCapitulo.slice(-12).map((x) => ({ cap: x.cap, explica: x.explica, pede: x.pede, objetivo: x.objetivo, motivo: x.motivo, urgencias: x.urgencias })), contagem: DIRETOR.contagem, cortes: { ...NARR2.decisoesDeCorte }, experimento: !!EXP.diretorNasFuncoes }, pesos: PESO2, proporcao: Object.fromEntries(Object.entries(funcoes).map(([k, v2]) => [k, +(100 * v2 / Math.max(1, nF)).toFixed(1)])) };
     const arco = capitulos.length >= 4 ? { alvo: FORMA, desfechos: arcoDosDesfechos({ capitulos }), texto: arcoEmocional(capitulos.map((x) => x.compacto ? x.valorEmocional : x.texto)) } : { alvo: FORMA };
     G2.definirMundo(null);
     const continuidade = {
@@ -33133,102 +33305,6 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
     }, profundidade };
   }
 
-  // engine/src/diretor.js
-  var r36 = (x) => +x.toFixed(3);
-  var OBJETIVOS_DIRETOR = Object.freeze([
-    { id: "clareza", nome: "clareza", entrada: "clareza", definicao: "o leitor entende o que aconteceu e quem fez" },
-    { id: "tensao", nome: "tensão", entrada: "tensao", definicao: "o leitor sente o que está em jogo" },
-    { id: "curiosidade", nome: "curiosidade", entrada: "curiosidade", definicao: "o leitor quer saber o que vem" },
-    { id: "empatia", nome: "empatia", entrada: "empatia", definicao: "o leitor se importa com quem age" },
-    { id: "surpresaJusta", nome: "surpresa justa", entrada: "surpresa", definicao: "surpreende com o que foi preparado" },
-    { id: "pagamento", nome: "pagamento de promessas", entrada: "pagamento", definicao: "cumpre o que a história prometeu" },
-    { id: "tema", nome: "tema", entrada: "tema", definicao: "a cena toca a pergunta da história" },
-    { id: "ritmo", nome: "ritmo", entrada: "ritmo", definicao: "alterna e não repete o que acabou de fazer" },
-    { id: "voz", nome: "voz", entrada: "voz", definicao: "soa como este narrador" }
-  ]);
-  var RESTRICOES_DIRETOR = Object.freeze(["coerencia_mundo", "coerencia_personagens"]);
-  var pesoDaPrioridade = (i, n = OBJETIVOS_DIRETOR.length) => r36(1.4 - 0.8 * i / Math.max(1, n - 1));
-  function urgencias(leitor = {}) {
-    const u2 = Object.fromEntries(OBJETIVOS_DIRETOR.map((o) => [o.id, 1]));
-    const porque = [];
-    const sobe = (id, f, motivo) => {
-      if (f > 1.001) {
-        u2[id] = r36(u2[id] * f);
-        porque.push(`${OBJETIVOS_DIRETOR.find((o) => o.id === id).nome} ×${r36(f)}: ${motivo}`);
-      }
-    };
-    if (leitor.confusao) sobe("clareza", 1 + 1.5 * Math.min(1, leitor.confusao), "o leitor pode estar perdido");
-    if (leitor.tensaoParadaHa) sobe("tensao", 1 + 0.25 * Math.min(4, leitor.tensaoParadaHa), `a tensão está parada há ${leitor.tensaoParadaHa} cenas`);
-    if (leitor.promessasVelhas) sobe("pagamento", 1 + 0.3 * Math.min(4, leitor.promessasVelhas), `${leitor.promessasVelhas} promessas esperando`);
-    if (leitor.repeticao) sobe("ritmo", 1 + 1.5 * Math.min(1, leitor.repeticao), "a história está se repetindo");
-    if (leitor.empatiaBaixa) sobe("empatia", 1 + Math.min(1, leitor.empatiaBaixa), "o leitor está longe do protagonista");
-    if (leitor.surpresasSemPreparo) {
-      u2.surpresaJusta = r36(u2.surpresaJusta / (1 + 0.5 * leitor.surpresasSemPreparo));
-      porque.push(`surpresa justa ÷${r36(1 + 0.5 * leitor.surpresasSemPreparo)}: já houve surpresa sem preparo`);
-    }
-    return { urgencias: u2, porque };
-  }
-  function criteriosDoDiretor(leitor = {}, { prioridades = OBJETIVOS_DIRETOR.map((o) => o.id) } = {}) {
-    const { urgencias: u2 } = urgencias(leitor);
-    const ordem = prioridades.filter((id) => OBJETIVOS_DIRETOR.some((o) => o.id === id));
-    const extra = {};
-    for (const o of OBJETIVOS_DIRETOR) {
-      const i = ordem.indexOf(o.id);
-      extra[o.id] = { nome: o.nome, definicao: o.definicao, entrada: o.entrada, peso: r36((i < 0 ? 0.3 : pesoDaPrioridade(i, ordem.length)) * u2[o.id]), alto: `serve à ${o.nome}`, baixo: `pouco faz pela ${o.nome}` };
-    }
-    return estenderCriterios(extra, {});
-  }
-  function criarDiretor({ prioridades, restricoes = RESTRICOES_DIRETOR, coerencia = null, nome = "o narrador" } = {}) {
-    const registro = [];
-    const cont = { decisoes: 0, recusadasPorCoerencia: 0, semOpcaoCoerente: 0, conflitos: 0, porObjetivo: {} };
-    function decidir2(opcoes, { leitor = {}, cap: cap6 = null, sobre = "a próxima cena" } = {}) {
-      const crit = criteriosDoDiretor(leitor, { prioridades });
-      const { porque: urg } = urgencias(leitor);
-      const ops = opcoes.map((o) => ({ ...o, viola: [.../* @__PURE__ */ new Set([...o.viola || [], ...coerencia ? coerencia(o) || [] : []])].filter((v2) => restricoes.includes(v2)) }));
-      const d2 = deliberar({ nome, deveres: [...restricoes] }, ops, { tipo: "narrador", criterios: crit, empate: 0.02 });
-      cont.decisoes++;
-      cont.recusadasPorCoerencia += d2.recusadasPorDever.length;
-      if (d2.todasViolam) {
-        cont.semOpcaoCoerente++;
-        const r2 = { cap: cap6, sobre, escolha: null, recusa: "todas as opções ferem a coerência", recusadas: d2.recusadasPorDever, urgencias: urg };
-        registro.push(r2);
-        return r2;
-      }
-      const x = d2.avaliacoes[d2.indice];
-      const y = d2.ranking[1] ? d2.avaliacoes[d2.ranking[1].indice] : null;
-      let decidiu = null, sacrificado = null;
-      if (y) {
-        const dif = Object.keys(x.criterios).map((k) => [k, (x.criterios[k].nota - y.criterios[k].nota) * x.criterios[k].peso]).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-        decidiu = dif[0][1] > 0 ? dif[0][0] : null;
-        sacrificado = dif.at(-1)[1] < 0 ? dif.at(-1)[0] : null;
-        if (decidiu && sacrificado) cont.conflitos++;
-      } else decidiu = Object.entries(x.criterios).sort((a, b) => b[1].nota * b[1].peso - a[1].nota * a[1].peso)[0][0];
-      if (decidiu) cont.porObjetivo[decidiu] = (cont.porObjetivo[decidiu] || 0) + 1;
-      const nomeObj = (k) => OBJETIVOS_DIRETOR.find((o) => o.id === k)?.nome ?? k;
-      const r = {
-        cap: cap6,
-        sobre,
-        escolha: d2.escolha,
-        objetivo: decidiu ? nomeObj(decidiu) : null,
-        sacrificado: sacrificado ? nomeObj(sacrificado) : null,
-        deixou: d2.sacrificio?.descricao ?? null,
-        dilema: !!d2.dilema,
-        recusadas: d2.recusadasPorDever,
-        urgencias: urg,
-        pontos: d2.ranking.map((o) => [o.descricao, o.pontos]),
-        motivo: `${d2.escolha}${decidiu ? `, pela ${nomeObj(decidiu)}` : ""}${sacrificado ? `, sacrificando a ${nomeObj(sacrificado)}` : ""}${d2.recusadasPorDever.length ? `; recusou ${d2.recusadasPorDever.map((o) => o.descricao + " (fere " + o.viola.join(", ") + ")").join("; ")}` : ""}`
-      };
-      registro.push(r);
-      if (registro.length > 40) registro.shift();
-      return r;
-    }
-    return { decidir: decidir2, get registro() {
-      return registro.map((r) => ({ ...r }));
-    }, get contagem() {
-      return JSON.parse(JSON.stringify(cont));
-    }, restricoes: [...restricoes], prioridades: prioridades || OBJETIVOS_DIRETOR.map((o) => o.id) };
-  }
-
   // engine/src/memoria-leitor.js
   var IMPORTANCIA2 = { fato: 0.8, fonte: 0.5, acontecimento: 0.4, pista: 0.9, pergunta: 0.7 };
   var NIVEL = { pergunta: 0, sugerido: 1, pista: 1, conhecido: 2 };
@@ -34012,7 +34088,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
   // engine/src/htn-niveis.js
   var NIVEIS_HTN = ["obra", "macroera", "era", "megassaga", "saga", "volume", "arco", "subarco", "capitulo", "cena", "sequencia", "beat", "acontecimento"];
   var prof = (n) => NIVEIS_HTN.indexOf(n);
-  var CAMPOS2 = ["objetivos", "restricoes", "dependencias", "estado", "conclusao", "alternativas", "orcamento"];
+  var CAMPOS3 = ["objetivos", "restricoes", "dependencias", "estado", "conclusao", "alternativas", "orcamento"];
   var ESTADOS_HTN = ["esboco", "detalhado", "em_curso", "concluido", "falhou", "recolhido"];
   var ARCOS = ["treino", "investigacao", "luta", "conversa", "aliado"];
   var CENAS_DO_ARCO = { treino: ["treino", "conversa", "treino"], investigacao: ["investigacao", "percepcao", "conversa"], luta: ["ameaca", "luta", "cura"], conversa: ["conversa", "proposta", "decisao"], aliado: ["conversa", "treino", "decisao"] };
@@ -34237,7 +34313,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
   function validarPlanoHTN(nos) {
     const erros = [];
     for (const x of nos.values()) {
-      for (const c2 of CAMPOS2) if (x[c2] == null || Array.isArray(x[c2]) && ["objetivos", "alternativas"].includes(c2) && !x[c2].length) erros.push(`${x.id}: falta ${c2}`);
+      for (const c2 of CAMPOS3) if (x[c2] == null || Array.isArray(x[c2]) && ["objetivos", "alternativas"].includes(c2) && !x[c2].length) erros.push(`${x.id}: falta ${c2}`);
       if (!ESTADOS_HTN.includes(x.estado)) erros.push(`${x.id}: estado desconhecido ${x.estado}`);
       if (prof(x.nivel) < 0) erros.push(`${x.id}: nível desconhecido ${x.nivel}`);
       for (const d2 of x.dependencias || []) if (!nos.has(d2)) erros.push(`${x.id}: depende de ${d2}, que não existe`);
