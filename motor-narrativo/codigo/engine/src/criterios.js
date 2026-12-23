@@ -47,7 +47,7 @@ const AVALIAR = {
     return { nota: n, explicacao: r >= 0.6 ? `se der errado, o dano é grande (${pct(r)})` : r <= 0.25 ? 'pouco a perder se der errado' : `há algum perigo (${pct(r)})` };
   },
   urgencia(o) {
-    if (o.prazo == null) return { nota: 0.4, explicacao: 'não há pressa' };
+    if (o.prazo == null || Number.isNaN(o.prazo)) return { nota: 0.4, explicacao: 'não há pressa' }; /* P15-B-01: prazo NaN = sem prazo */
     const p = Math.max(0, o.prazo); const n = lim(1 - p / 6);
     return { nota: n, explicacao: p <= 1 ? 'é agora ou nunca' : `há ${p} capítulos antes de ser tarde` };
   },
@@ -109,7 +109,7 @@ export function estenderCriterios(extra = {}, base = CRITERIOS) {
 /** Peso de cada critério para este agente: o peso base mudado pelos traços (centrados em 0,5). */
 export function pesosDoAgente(a, criterios = CRITERIOS) {
   const t = a.tracos || {}; const out = {};
-  for (const [id, c] of Object.entries(criterios)) { let w = c.peso; for (const [k, f] of Object.entries(c.tracos || {})) w *= 1 + f * ((t[k] ?? 0.5) - 0.5) * 2; out[id] = r3(Math.max(0.05, w)); }
+  for (const [id, c] of Object.entries(criterios)) { let w = c.peso; for (const [k, f] of Object.entries(c.tracos || {})) w *= 1 + f * (lim(num(t[k], 0.5)) - 0.5) * 2; out[id] = r3(Math.max(0.05, w)); } /* P15-B-01: traço inválido ou fora de [0, 1] conta como neutro ou no limite */
   return out;
 }
 

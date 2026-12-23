@@ -20,11 +20,13 @@ export function criarEmocional({ autocontrole = 0.5, tolerancia = 1.5, personali
   const pers = { neuroticismo: 0.5, afabilidade: 0.5, abertura: 0.5, ...personalidade };
   const emo = new Map(); const humor = { valencia: { v: 0, t: 0 }, ativacao: { v: 0, t: 0 } }; const estado = { estresse: { v: 0, t: 0 }, tensao: { v: 0, t: 0 } };
   const registro = []; const repeticoes = new Map();
-  const dec = (x, cap, escala) => +(x.v * 0.5 ** (Math.max(0, cap - x.t) / MEIAS_VIDAS[escala])).toFixed(4);
+  const dec = (x, cap, escala) => +(x.v * 0.5 ** ((Number.isFinite(cap) ? Math.max(0, cap - x.t) : 0) / MEIAS_VIDAS[escala])).toFixed(4); /* P15-B-01: capítulo inválido não decai */
   const somar = (x, d, cap, escala) => { x.v = +(dec(x, cap, escala) + d).toFixed(4); x.t = cap; };
 
   /** Sente uma emoção (já avaliada): regula, alimenta humor e estado, e pode mexer, devagar, na personalidade. */
   function sentir(emocao, intensidade, cap, motivo = null) {
+    intensidade = typeof intensidade === 'number' && Number.isFinite(intensidade) ? Math.max(0, Math.min(10, intensidade)) : 0; /* P15-B-01: intensidade inválida não contamina humor e estado */
+    if (!Number.isFinite(cap)) cap = 0;
     const sens = 0.6 + pers.neuroticismo * 0.8; const bruta = +(intensidade * sens).toFixed(4);
     const neg = !POSITIVAS.has(emocao);
     const expressa = neg ? +(bruta * (1 - autocontrole * 0.8)).toFixed(4) : bruta; const reprimida = +(bruta - expressa).toFixed(4);
@@ -54,6 +56,8 @@ export function criarEmocional({ autocontrole = 0.5, tolerancia = 1.5, personali
  * → [{ emocao, intensidade, porque }]
  */
 export function avaliarOCC(a) {
+  const pr = (x, d0) => (typeof x === 'number' && Number.isFinite(x) ? x : d0); /* P15-B-01: entradas fora da faixa vão ao limite; inválidas ao neutro */
+  a = { ...a, desejabilidade: Math.max(-1, Math.min(1, pr(a.desejabilidade, 0))), expectativa: Math.max(0, Math.min(1, pr(a.expectativa, 0.5))), controle: Math.max(0, Math.min(1, pr(a.controle, 0.5))), ...(a.alivioDe != null ? { alivioDe: Math.max(0, Math.min(1, pr(a.alivioDe, 0))) } : {}) };
   const d = a.desejabilidade ?? 0; const esp = a.expectativa ?? 0.5; const mag = Math.abs(d); const out = []; const pus = (e, i, p) => { if (i > 0.02) out.push({ emocao: e, intensidade: +i.toFixed(3), porque: p }); };
   if (a.futuro) { pus(d > 0 ? 'esperanca' : 'medo', mag * esp, `${d > 0 ? 'pode' : 'pode'} acontecer (expectativa ${esp})`); return out; }
   const surpresa = 1 - esp;

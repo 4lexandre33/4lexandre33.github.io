@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-23T17:44:49.089Z",
+ "gerado": "2026-12-23T18:49:46.513Z",
  "totais": {
-  "modulos": 126,
-  "linhas": 26570,
-  "kb": 2386,
+  "modulos": 127,
+  "linhas": 26648,
+  "kb": 2393,
   "obraKB": 301.7,
   "naGeracao": 78,
   "foraDaGeracao": [
@@ -43,6 +43,7 @@
    "memoria-leitor.js",
    "mente-motivacional.js",
    "observabilidade.js",
+   "orcamentos.js",
    "perfis-piloto.js",
    "personagens.js",
    "planejador.js",
@@ -110,8 +111,8 @@
    "exposto": true
   },
   "agentes.js": {
-   "linhas": 924,
-   "kb": 103.9,
+   "linhas": 927,
+   "kb": 104.2,
    "exportacoes": 8,
    "imports": [
     "motivos.js",
@@ -154,7 +155,7 @@
   },
   "aprendizado.js": {
    "linhas": 137,
-   "kb": 10.7,
+   "kb": 11,
    "exportacoes": 14,
    "imports": [
     "serializacao.js"
@@ -579,7 +580,7 @@
   },
   "criterios.js": {
    "linhas": 170,
-   "kb": 13.9,
+   "kb": 14.1,
    "exportacoes": 7,
    "imports": [],
    "importadoPor": [
@@ -821,8 +822,8 @@
    "exposto": true
   },
   "emocoes-multitemporais.js": {
-   "linhas": 68,
-   "kb": 5.9,
+   "linhas": 72,
+   "kb": 6.7,
    "exportacoes": 3,
    "imports": [],
    "importadoPor": [
@@ -1059,7 +1060,7 @@
   },
   "fontes.js": {
    "linhas": 143,
-   "kb": 17.6,
+   "kb": 17.7,
    "exportacoes": 6,
    "imports": [
     "motivos.js"
@@ -1105,7 +1106,7 @@
   },
   "frio.js": {
    "linhas": 116,
-   "kb": 10.3,
+   "kb": 10.2,
    "exportacoes": 3,
    "imports": [],
    "importadoPor": [
@@ -1336,7 +1337,7 @@
   },
   "leitor-informacional.js": {
    "linhas": 139,
-   "kb": 12.3,
+   "kb": 12.4,
    "exportacoes": 9,
    "imports": [
     "serializacao.js"
@@ -1442,9 +1443,9 @@
    "exposto": true
   },
   "matematica.js": {
-   "linhas": 19,
-   "kb": 1.8,
-   "exportacoes": 5,
+   "linhas": 23,
+   "kb": 2.2,
+   "exportacoes": 7,
    "imports": [],
    "importadoPor": [
     "analiseobra.js",
@@ -1454,7 +1455,7 @@
     "index.js"
    ],
    "responsabilidade": "Motor narrativo — v4.1 · utilidades numéricas seguras (P15-B, seção 121).",
-   "mencoesTeste": 1,
+   "mencoesTeste": 3,
    "naGeracao": true,
    "exposto": true
   },
@@ -1518,8 +1519,8 @@
    "exposto": true
   },
   "metas.js": {
-   "linhas": 101,
-   "kb": 9.2,
+   "linhas": 103,
+   "kb": 9.5,
    "exportacoes": 6,
    "imports": [
     "serializacao.js"
@@ -1617,8 +1618,8 @@
    "exposto": true
   },
   "narrativa.js": {
-   "linhas": 458,
-   "kb": 43.7,
+   "linhas": 460,
+   "kb": 43.9,
    "exportacoes": 12,
    "imports": [
     "serializacao.js"
@@ -1791,6 +1792,19 @@
    "mencoesTeste": 2,
    "naGeracao": true,
    "exposto": true
+  },
+  "orcamentos.js": {
+   "linhas": 63,
+   "kb": 4.3,
+   "exportacoes": 5,
+   "imports": [
+    "serializacao.js"
+   ],
+   "importadoPor": [],
+   "responsabilidade": "Motor narrativo — v5.27 · P15-D-01: orçamentos adaptativos por subsistema, com comportamento seguro.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": false
   },
   "pacotes.js": {
    "linhas": 206,
@@ -2306,6 +2320,7 @@
     "nucleo.js",
     "obra.js",
     "obstaculos.js",
+    "orcamentos.js",
     "paralelos.js",
     "perguntas-narrativas.js",
     "porques.js",

@@ -66,11 +66,13 @@ export function arcoDoCapitulo(cap) {
  * 4 a 8 capítulos continuam valendo.
  */
 export function alvoTensao(cap, nCap, fase = null, peso = 1) {
+  if (!Number.isFinite(cap)) cap = 1; if (!Number.isFinite(nCap)) nCap = Math.max(1, cap); if (!Number.isFinite(peso)) peso = 1; /* P15-B-01 */
+  if (fase && !Number.isFinite(fase.tensao)) fase = null;
   if (fase && typeof fase.tensao === 'number' && peso > 0) {
     // curva convexa: o meio do arco (desenvolvimento, complicação) fica perto da média da onda e só escalada, crise e
     // clímax sobem de verdade — com a fase linear o alvo ficava acima do texto e o controlador só sabia subir
     const lo = 0.2, hi = fase.nivel === 'volume' ? 0.86 : fase.nivel === 'arco' ? 0.8 : 0.72; const x = nCap > 1 ? (cap - 1) / (nCap - 1) : 0;
-    const pf = Math.max(0.1, Math.min(0.95, lo + (hi - lo) * Math.pow(fase.tensao, 1.6) + (nCap > 8 && x > 0.9 ? 0.12 : 0)));
+    const pf = Math.max(0.1, Math.min(0.95, lo + (hi - lo) * Math.pow(Math.max(0, fase.tensao), 1.6) + (nCap > 8 && x > 0.9 ? 0.12 : 0)));
     return peso >= 1 ? pf : peso * pf + (1 - peso) * alvoTensao(cap, nCap);
   }
   const a = arcoDoCapitulo(cap); const pc = 0.72;

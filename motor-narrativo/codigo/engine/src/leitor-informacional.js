@@ -33,7 +33,7 @@ const log2 = (x) => Math.log(x) / Math.LN2;
 /** Entropia de Shannon em bits de uma distribuição (normaliza). */
 export function entropia(ps) { const s = ps.reduce((a, x) => a + Math.max(0, x), 0); if (!s) return 0; let h = 0; for (const x of ps) { const p = Math.max(0, x) / s; if (p > 0) h -= p * log2(p); } return h; }
 /** Surpresa (bits) de um acontecimento de probabilidade p. */
-export const surpresaDe = (p) => -log2(Math.max(1e-6, Math.min(1, p)));
+export const surpresaDe = (p) => -log2(Math.max(1e-6, Math.min(1, typeof p === 'number' && !Number.isNaN(p) ? p : 0.5))); /* P15-B-01: probabilidade desconhecida (NaN) = 1 bit */
 
 /** Previsão do leitor para uma tentativa: expectativa da fase + o que ele viu no arco. */
 export function prever(fase, contagens = {}) {

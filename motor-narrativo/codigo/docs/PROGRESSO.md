@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-23 · v5.26.0 · Especificação mestra v6, incremento 126 (testes de enredo e conferência das contas)
+
+Dois reforços de segurança, sem mudar as histórias. O primeiro é uma bateria que gera três obras diferentes e confere que cada uma tem o que um enredo precisa: apresentação, escalada, clímax, desfecho, respiros, mistérios com pistas, coisas plantadas que voltam, tramas em paralelo e tramas que dormem e voltam. Confere também que a tensão sobe e desce sem ficar presa no alto, e que as histórias não seguem todas a mesma curva. O segundo é uma conferência das contas do motor (chances, pesos, emoções, tensão…) com valores absurdos. Ela achou uma conta que travava para sempre com um valor inválido e nove que deixavam passar "não é um número". Todas foram corrigidas.
+
 ## 2026-12-23 · v5.25.0 · Especificação mestra v6, incremento 125 (salvo estragado)
 
 Se o arquivo de uma obra salva chegar cortado, mexido ou vier de uma versão mais nova do motor, ele agora é recusado com uma explicação ("salvo truncado", "capítulo 2 alterado", "versão mais nova que a do motor"), em vez de dar erro. Um salvo feito por outra versão do motor ainda abre: o motor refaz os capítulos e confere que saíram iguais. O salvo bom continua retomando exatamente de onde parou.

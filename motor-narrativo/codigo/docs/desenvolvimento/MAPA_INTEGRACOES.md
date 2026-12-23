@@ -94,6 +94,7 @@ Quem importa quem (gerado do código).
 | obra.js | escritor.js, serializacao.js, acoes.js, objetivos.js, estaticos.js, frio.js, universos.js, pacotes.js, enredo-generico.js, piloto.js, aprendizado.js, limites.js, memoria.js, criatividade.js, multiverso.js, enredo.js, mundo.js, rede.js, metas.js, criticos.js, teoria-mente.js, diretor.js, intencao-autoral.js, coletivos.js, fontes.js, nucleo.js, memoria.js, agentes.js, narrativa.js, causal.js, consolidacao.js, enredo.js, discurso.js, criterios.js, motivos.js, fontes.js, porques.js, atributos.js, dialogo.js, semantica.js, focalizacao.js, morfologia.js, sintaxe.js, revisao.js, retorica.js, pontuacao.js, criticas.js, dados/calibracao.js, semantica.js, prosa.js, seres.js, tempo.js, arcos.js, correspondencia.js, prosa.js, afeto.js, motivos.js, obstaculos.js, saga.js, arcos-narrativos.js, dimensoes.js, leitor-informacional.js, perguntas-narrativas.js, temas.js, paralelos.js, pragmatica.js, preparacoes-memoria.js, catalogos/index.js | index.js, index.js, index.js, lotes.js |
 | observabilidade.js | criticas.js | index.js |
 | obstaculos.js | serializacao.js | estaticos.js, index.js, obra.js |
+| orcamentos.js | serializacao.js | — |
 | pacotes.js | atributos.js, fontes.js, morfologia.js, acoes.js, nucleo.js | index.js, multiverso.js, obra.js, universos.js |
 | paralelos.js | serializacao.js | index.js, obra.js |
 | perfis-piloto.js | dados/pacotes.js | index.js |
@@ -122,7 +123,7 @@ Quem importa quem (gerado do código).
 | semantica.js | morfologia.js, dados/colocacoes.js, serializacao.js | criticas.js, criticas.js, estaticos.js, index.js, obra.js, obra.js, pontuacao.js |
 | sentido.js | escritor.js, camadas-dados.js, lexico-grande.js, lexico-grande.js | camadas.js, index.js |
 | seres.js | serializacao.js | estaticos.js, index.js, index.js, leitorseres.js, mundo.js, obra.js, prosa.js |
-| serializacao.js | — | afeto.js, agentes.js, aprendizado.js, arcos-narrativos.js, causal.js, dialogo.js, dimensoes.js, discurso.js, enredo.js, enredo.js, focalizacao.js, index.js, leitor-informacional.js, memoria.js, metas.js, motivos.js, mundo.js, narrativa.js, nucleo.js, obra.js, obstaculos.js, paralelos.js, perguntas-narrativas.js, porques.js, preparacoes-memoria.js, prosa.js, rede.js, retorica.js, saga.js, semantica.js, seres.js, temas.js |
+| serializacao.js | — | afeto.js, agentes.js, aprendizado.js, arcos-narrativos.js, causal.js, dialogo.js, dimensoes.js, discurso.js, enredo.js, enredo.js, focalizacao.js, index.js, leitor-informacional.js, memoria.js, metas.js, motivos.js, mundo.js, narrativa.js, nucleo.js, obra.js, obstaculos.js, orcamentos.js, paralelos.js, perguntas-narrativas.js, porques.js, preparacoes-memoria.js, prosa.js, rede.js, retorica.js, saga.js, semantica.js, seres.js, temas.js |
 | sintaxe.js | morfologia.js | index.js, obra.js, prosa.js |
 | sugestoes.js | lexico.js, classes.js, lexico-grande.js, taxonomia3.js | index.js |
 | taxonomia3.js | — | index.js, sugestoes.js |

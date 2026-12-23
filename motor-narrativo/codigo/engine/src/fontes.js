@@ -101,7 +101,7 @@ export function validarFonte(f) {
 }
 
 /** Intensidade base da fonte para estes traços. */
-export function intensidadeBase(f, tracos = {}) { let v = f.intensidade; for (const [k, w] of Object.entries(f.tracos || {})) v *= 1 + w * ((tracos[k] ?? 0.5) - 0.5) * 2; return lim(v); }
+export function intensidadeBase(f, tracos = {}) { const fin = (x, d) => (typeof x === 'number' && Number.isFinite(x) ? x : d); let v = fin(f.intensidade, 0); for (const [k, w] of Object.entries(f.tracos || {})) v *= 1 + fin(w, 0) * (Math.max(0, Math.min(1, fin(tracos[k], 0.5))) - 0.5) * 2; return lim(v); } /* P15-B-01: entradas inválidas viram neutras */
 
 /**
  * Estado das fontes de um agente. `atualizar(contexto, cap)` aplica gatilhos e decaimento; `satisfazer(categoria, cap)`

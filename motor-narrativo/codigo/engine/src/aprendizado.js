@@ -107,7 +107,7 @@ export const regrasValidas = (cfg) => (cfg.correcoes || []).filter((r) => r.regr
 
 // amostra Beta por Gamma (Marsaglia-Tsang), determinística com o rnd dado
 function gama(k, rnd) { if (k < 1) return gama(k + 1, rnd) * Math.pow(rnd() || 1e-9, 1 / k); const d = k - 1 / 3, c = 1 / Math.sqrt(9 * d); for (;;) { let x, v; do { const u1 = rnd() || 1e-9, u2 = rnd(); x = Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2); v = 1 + c * x; } while (v <= 0); v = v * v * v; const u = rnd() || 1e-9; if (Math.log(u) < 0.5 * x * x + d - d * v + d * Math.log(v)) return d * v; } }
-export function amostraBeta(a, b, rnd) { const x = gama(a, rnd), y = gama(b, rnd); return x / (x + y); }
+export function amostraBeta(a, b, rnd) { /* P15-B-01: parâmetros inválidos ou ≤ 0 (que travavam o laço de Marsaglia-Tsang com NaN) viram o mínimo 1e-3 */ const ok = (x) => (typeof x === 'number' && Number.isFinite(x) && x > 1e-3 ? x : typeof x === 'number' && x === Infinity ? 1e9 : 1e-3); const x = gama(ok(a), rnd), y = gama(ok(b), rnd); return x + y > 0 ? x / (x + y) : 0.5; }
 
 /**
  * Aplicador para uma obra: `filtrar(texto, meta)` → { ok, texto, motivo }. Corrige pelas regras válidas, rejeita frase

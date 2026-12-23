@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.25.0
+- **Versão do motor:** 5.26.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-23T17:49:23.561Z
+- **Grafo gerado em:** 2026-12-23T18:51:42.703Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 300 de 417
+- **Concluídas:** 302 de 417
 - **Requisitos:** 206, satisfeitos 149 (72,3%)
-- **Por estado:** concluida 300 · pendente 116 · implementada 1
+- **Por estado:** concluida 302 · pendente 114 · implementada 1
 
 ## Como usar (Claude Code)
 
@@ -41,8 +41,8 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [ ] | [P12](#fase-p12) | CRIATIVIDADE COMBINATÓRIA E PROBABILIDADES | 8 | 2 |
 | [ ] | [P13](#fase-p13) | UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO | 13 | 3 |
 | [ ] | [P14](#fase-p14) | APRENDIZADO E ADAPTAÇÃO | 6 | 0 |
-| [ ] | [P15](#fase-p15) | ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO | 18 | 9 |
-| [ ] | [P16](#fase-p16) | TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA | 19 | 6 |
+| [ ] | [P15](#fase-p15) | ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO | 18 | 10 |
+| [ ] | [P16](#fase-p16) | TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA | 19 | 7 |
 | [ ] | [P17](#fase-p17) | AUDITORIA FINAL E CONCLUSÃO INTEGRAL | 8 | 0 |
 | [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 37 |
 
@@ -55,9 +55,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - [ ] `P11-C-01` (P1) seleção lexicográfica: restrições antes de preferências
 - [ ] `P13-B-01` (P1) pastas generos/, premissas/, sistemas/ e estilos/
 - [ ] `P15-A-01` (P1) obra.js dividido por responsabilidade com contratos
-- [ ] `P15-B-01` (P1) auditoria de todas as fórmulas listadas na seção 121
 - [ ] `P15-D-01` (P1) orçamentos adaptativos por subsistema com comportamento seguro
-- [ ] `P16-C-01` (P1) testes de arco, clímax e pagamento
 - [ ] `KB-B-01` (P2) valência e frames verbais a partir das bases existentes
 - [ ] `KB-C-01` (P2) relações conceituais integradas à recuperação e à desambiguação
 - [ ] `KB-D-01` (P2) bibliotecas de situações, conflitos e dilemas com pré-condições
@@ -11409,7 +11407,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P15
 
-**ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO** — 9 de 18 tarefas concluídas.
+**ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO** — 10 de 18 tarefas concluídas.
 
 ### [ ] P15-A · Refatoração arquitetural de obra.js
 
@@ -11512,7 +11510,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 3
 - **Seções da especificação mestra:** 121
 - **Descrição:** Auditoria matemática (NaN, overflow, spreads) — requisitos: AUDITORIA MATEMÁTICA COMPLETA
-- **Dependências:** `P15-B-01` (pendente)
+- **Dependências:** `P15-B-01` (concluída)
 - **Subtarefas:** `P15-B-01`
 - **Requisitos:** `REQ-SEC-121`
 - **Arquivos afetados:** —
@@ -11531,9 +11529,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - [x] teste: `tests/propriedades/matematica.test.js › máximo e mínimo de 1 milhão` (2026-12-13)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P15-B-01 · auditoria de todas as fórmulas listadas na seção 121
+#### [x] P15-B-01 · auditoria de todas as fórmulas listadas na seção 121
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P15-B-01`
 - **Tipo:** subtarefa
 - **Fase:** P15 — ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO
@@ -11549,15 +11547,16 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** —
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cada fórmula documentada com hipóteses
-  - [ ] testes de extremos
+  - [x] cada fórmula documentada com hipóteses
+  - [x] testes de extremos
 - **Testes obrigatórios:**
-  - [ ] `tests/propriedades/matematica.test.js › auditoria de todas as fórmulas listadas na seção 121`
+  - [x] `tests/propriedades/matematica.test.js › auditoria de todas as fórmulas listadas na seção 121`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/propriedades/matematica.test.js › auditoria de todas as fórmulas listadas na seção 121` (2026-12-23)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 ### [x] P15-C · Determinismo e RNG por subsistema e decisão
@@ -11976,7 +11975,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P16
 
-**TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA** — 6 de 19 tarefas concluídas.
+**TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA** — 7 de 19 tarefas concluídas.
 
 ### [x] P16-A · Testes adversariais e de propriedades (invariantes)
 
@@ -12144,7 +12143,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 3
 - **Seções da especificação mestra:** 72, 130, 140
 - **Descrição:** Testes narratológicos — requisitos: FUNDAMENTAÇÃO NARRATOLÓGICA OBRIGATÓRIA; TESTES DE ARCOS E DRAMATURGIA; EXEMPLO DE COMPORTAMENTO ESPERADO
-- **Dependências:** `P07-G` (concluída), `P16-C-01` (pendente)
+- **Dependências:** `P07-G` (concluída), `P16-C-01` (concluída)
 - **Subtarefas:** `P16-C-01`
 - **Requisitos:** `REQ-SEC-072`, `REQ-SEC-130`, `REQ-SEC-140`
 - **Arquivos afetados:** —
@@ -12161,9 +12160,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:** —
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P16-C-01 · testes de arco, clímax e pagamento
+#### [x] P16-C-01 · testes de arco, clímax e pagamento
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P16-C-01`
 - **Tipo:** subtarefa
 - **Fase:** P16 — TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA
@@ -12179,14 +12178,15 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** —
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] casos da seção 130 automatizados
+  - [x] casos da seção 130 automatizados
 - **Testes obrigatórios:**
-  - [ ] `tests/narratologia/dramaturgia.test.js › testes de arco, clímax e pagamento`
+  - [x] `tests/narratologia/dramaturgia.test.js › testes de arco, clímax e pagamento`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/narratologia/dramaturgia.test.js › testes de arco, clímax e pagamento` (2026-12-23)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 ### [ ] P16-D · Testes de persistência e corrupção
@@ -16936,6 +16936,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 
 ### 2026-12-23
 
+- [x] `P15-B-01` — teste: `tests/propriedades/matematica.test.js › auditoria de todas as fórmulas listadas na seção 121`
+- [x] `P16-C-01` — teste: `tests/narratologia/dramaturgia.test.js › testes de arco, clímax e pagamento`
 - [x] `P16-D-01` — teste: `tests/persistencia/corrupcao.test.js › corrupção e recuperação de salvos e frio`
 - [x] `P18-F` — teste: `tests/agencia/mente-motivacional.test.js › crença sobre desejos e motivos alheios`
 - [x] `P18-F` — teste: `tests/agencia/mente-motivacional.test.js › teoria da mente decidindo falas e mentiras na geração`

@@ -17,6 +17,8 @@ export const PESO_DURABILIDADE = { momentaneo: 1, temporario: 1, duradouro: 2, p
 /** OB1 · peso de um objetivo para decidir o que pesa mais agora. */
 export function pesoObjetivo(g, cap, urgencia = 0) {
   if (!g) return 0;
+  /* P15-B-01: valor, urgência e prazo não finitos viram o neutro (6, 0, sem prazo) */
+  const fin = (x, d) => (typeof x === 'number' && Number.isFinite(x) ? x : d); g = { ...g, valor: fin(g.valor, 6), prazo: fin(g.prazo, null) }; urgencia = fin(urgencia, 0); if (!Number.isFinite(cap)) cap = null;
   return +((g.valor ?? 6) * ((g.escala ? DURABILIDADE[g.escala] : PESO_DURABILIDADE[g.durabilidade]) || 1) + urgencia + (g.aposta ? 3 : 0) + (g.prazo && cap != null ? Math.max(0, 4 - (g.prazo - cap)) : 0)).toFixed(1);
 }
 

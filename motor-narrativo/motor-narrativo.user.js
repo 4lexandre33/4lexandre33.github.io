@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      5.25.0
+// @version      5.26.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -1000,7 +1000,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.25.0";
+  var VERSAO = "5.26.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -8290,7 +8290,7 @@ N11.extincao 0.5: sumir desaparecer
       return { nota: n, explicacao: r >= 0.6 ? `se der errado, o dano é grande (${pct(r)})` : r <= 0.25 ? "pouco a perder se der errado" : `há algum perigo (${pct(r)})` };
     },
     urgencia(o) {
-      if (o.prazo == null) return { nota: 0.4, explicacao: "não há pressa" };
+      if (o.prazo == null || Number.isNaN(o.prazo)) return { nota: 0.4, explicacao: "não há pressa" };
       const p = Math.max(0, o.prazo);
       const n = lim(1 - p / 6);
       return { nota: n, explicacao: p <= 1 ? "é agora ou nunca" : `há ${p} capítulos antes de ser tarde` };
@@ -8373,7 +8373,7 @@ N11.extincao 0.5: sumir desaparecer
     const out = {};
     for (const [id, c2] of Object.entries(criterios)) {
       let w = c2.peso;
-      for (const [k, f] of Object.entries(c2.tracos || {})) w *= 1 + f * ((t2[k] ?? 0.5) - 0.5) * 2;
+      for (const [k, f] of Object.entries(c2.tracos || {})) w *= 1 + f * (lim(num(t2[k], 0.5)) - 0.5) * 2;
       out[id] = r3(Math.max(0.05, w));
     }
     return out;
@@ -9616,8 +9616,9 @@ N11.extincao 0.5: sumir desaparecer
     return e;
   }
   function intensidadeBase(f, tracos = {}) {
-    let v2 = f.intensidade;
-    for (const [k, w] of Object.entries(f.tracos || {})) v2 *= 1 + w * ((tracos[k] ?? 0.5) - 0.5) * 2;
+    const fin = (x, d2) => typeof x === "number" && Number.isFinite(x) ? x : d2;
+    let v2 = fin(f.intensidade, 0);
+    for (const [k, w] of Object.entries(f.tracos || {})) v2 *= 1 + fin(w, 0) * (Math.max(0, Math.min(1, fin(tracos[k], 0.5))) - 0.5) * 2;
     return lim2(v2);
   }
   function criarFontesAgente(fontes = FONTES, E2 = { at: {}, n: 0 }) {
@@ -9869,8 +9870,11 @@ N11.extincao 0.5: sumir desaparecer
   };
   var lim3 = (x, a = 0.05, b = 0.95) => Math.max(a, Math.min(b, x));
   function chanceDeSucesso(prior, estimativa = { s: 0, f: 0 }, pratica = 0) {
+    const fin = (x, d2) => typeof x === "number" && Number.isFinite(x) ? x : d2;
     const e = estimativa || { s: 0, f: 0 };
-    return Math.min(0.97, (prior * 2 + e.s) / (2 + e.s + e.f) + 0.04 * Math.min(4, pratica));
+    const p0 = Math.max(0, Math.min(1, fin(prior, 0.5)));
+    const s = Math.max(0, fin(e.s, 0)), f = Math.max(0, fin(e.f, 0));
+    return Math.max(0, Math.min(0.97, (p0 * 2 + s) / (2 + s + f) + 0.04 * Math.min(4, Math.max(0, fin(pratica, 0)))));
   }
   function personalidadeDe(p, perfil = p?.perfil ?? null) {
     const t2 = Object.fromEntries(TRACOS.map((k) => [k, 0.5]));

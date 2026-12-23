@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-23T17:49:23.561Z",
+ "gerado": "2026-12-23T18:51:42.703Z",
  "estados": [
   "pendente",
   "pronta",
@@ -17235,8 +17235,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/propriedades/matematica.test.js › auditoria de todas as fórmulas listadas na seção 121",
+     "data": "2026-12-23"
+    }
+   ],
    "id": "P15-B-01",
    "fase": "P15",
    "titulo": "auditoria de todas as fórmulas listadas na seção 121",
@@ -17838,8 +17844,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/narratologia/dramaturgia.test.js › testes de arco, clímax e pagamento",
+     "data": "2026-12-23"
+    }
+   ],
    "id": "P16-C-01",
    "fase": "P16",
    "titulo": "testes de arco, clímax e pagamento",

@@ -2,6 +2,38 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 126 · 2026-12-23 · v5.26.0 · P16-C-01 (testes de arco, clímax e pagamento) e P15-B-01 (auditoria matemática)
+
+### P16-C-01 · os casos da seção 130 automatizados
+
+- **Teste novo:** `tests/narratologia/dramaturgia.test.js › testes de arco, clímax e pagamento`. É uma bateria de três obras com extensões, elencos e sementes diferentes: Jujutsu com 16 capítulos (r1), Ilhas de Sal com 12 (r2) e Jujutsu com 24 (r3).
+- **O que confere em cada obra:**
+  - apresentação: arcos abertos no começo e exposição no capítulo 1;
+  - as fases de incidente, desenvolvimento, escalada, clímax e consequência;
+  - crise: pergunta que escalou ou se perdeu;
+  - resolução: arcos fechados por desfecho e perguntas resolvidas;
+  - descanso, com o controle de ritmo descomprimindo depois do pico;
+  - reorientação;
+  - mistério com pistas narradas;
+  - preparação e pagamento: mais de 40% das preparações pagas dentro da obra;
+  - arcos paralelos e arcos adormecidos;
+  - alternância de intensidade: viradas da tensão e faixa larga;
+  - saturação: a tensão alta nunca se sustenta 4 capítulos seguidos.
+- **No conjunto:** cada obra tem ao menos uma retomada de arco. As curvas não são mecânicas: os intervalos entre fases variam, cada obra tem os clímax nos seus capítulos, e duas obras do mesmo universo não repetem a curva de tensão.
+- **Segundo teste:** `coerência temática nas obras da bateria`. Confere o tema principal vindo do perfil, os secundários distintos e as cenas do tema.
+- **Código:** só teste.
+
+### P15-B-01 · auditoria das fórmulas da seção 121
+
+- **Documento novo:** `docs/desenvolvimento/AUDITORIA_MATEMATICA.md`. É uma tabela com uma ou mais fórmulas para cada uma das 19 categorias (probabilidade, pesos, normalização, seleção, ranking, similaridade, relevância, memória, esquecimento, decaimento, emoção, ritmo, tensão, pressão, utilidade, recompensa, penalidade, aprendizado, calibração). Cada linha traz a fórmula, as hipóteses e o comportamento nos extremos.
+- **Teste:** `tests/propriedades/matematica.test.js › auditoria de todas as fórmulas listadas na seção 121`. Ele lê a tabela e confere que as 19 categorias estão lá e que cada função existe e é exportada pelo arquivo indicado. Depois roda cada uma com 0, −1, 1, 2, NaN, ±Infinity, ±10³⁰⁰, 10⁻³⁰⁰, undefined, null e texto, e confere que o resultado é finito e está na faixa.
+- **Defeitos encontrados e corrigidos:**
+  - `amostraBeta` com parâmetro NaN entrava em **laço infinito**;
+  - propagavam NaN ou infinito: `chanceDeSucesso`, `pesoObjetivo`, `pesosDoAgente`, `intensidadeBase`, `surpresaDe`, `alvoTensao` (tensão de fase negativa), `criarEmocional` (`sentir` e `ler`), `avaliarOCC` (desejabilidade infinita) e `avaliarOpcao` (prazo NaN).
+  - **A correção:** o valor inválido vira o neutro da fórmula e o que sai da faixa vai ao limite. Dentro da faixa, o resultado é o mesmo de antes.
+- **Texto:** idêntico (hashes por universo 7e9a7f316c27 e 6e65cb8ef11e; piloto cdfc5529). **Tempo:** igual ao da v5.25 (2,6 a 2,9 s por obra de medição).
+- **Suíte:** 582 passaram, mais 2 falhas esperadas.
+
 ## Incremento 125 · 2026-12-23 · v5.25.0 · P16-D-01 (corrupção e recuperação de salvos e frio)
 
 - **Antes:** já existiam as peças: `validarSalvo` (estrutura e hash por capítulo), `lerCheckpoint` e `verificarCheckpoint` (formato, versão, hash) e a impressão digital do frio. O frio já recusava arquivo truncado ("o arquivo tem X bytes, o checkpoint espera Y") e conteúdo trocado. Faltava uma porta única para ler um salvo guardado como texto: um arquivo cortado ao baixar fazia `JSON.parse` lançar.

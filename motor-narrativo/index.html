@@ -3859,7 +3859,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.25.0";
+  var VERSAO = "5.26.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -12240,7 +12240,7 @@ N11.extincao 0.5: sumir desaparecer
       return { nota: n, explicacao: r >= 0.6 ? `se der errado, o dano é grande (${pct(r)})` : r <= 0.25 ? "pouco a perder se der errado" : `há algum perigo (${pct(r)})` };
     },
     urgencia(o) {
-      if (o.prazo == null) return { nota: 0.4, explicacao: "não há pressa" };
+      if (o.prazo == null || Number.isNaN(o.prazo)) return { nota: 0.4, explicacao: "não há pressa" };
       const p = Math.max(0, o.prazo);
       const n = lim(1 - p / 6);
       return { nota: n, explicacao: p <= 1 ? "é agora ou nunca" : `há ${p} capítulos antes de ser tarde` };
@@ -12323,7 +12323,7 @@ N11.extincao 0.5: sumir desaparecer
     const out = {};
     for (const [id, c2] of Object.entries(criterios)) {
       let w = c2.peso;
-      for (const [k, f] of Object.entries(c2.tracos || {})) w *= 1 + f * ((t3[k] ?? 0.5) - 0.5) * 2;
+      for (const [k, f] of Object.entries(c2.tracos || {})) w *= 1 + f * (lim(num(t3[k], 0.5)) - 0.5) * 2;
       out[id] = r3(Math.max(0.05, w));
     }
     return out;
@@ -18730,8 +18730,9 @@ N11.extincao 0.5: sumir desaparecer
     return e;
   }
   function intensidadeBase(f, tracos = {}) {
-    let v2 = f.intensidade;
-    for (const [k, w] of Object.entries(f.tracos || {})) v2 *= 1 + w * ((tracos[k] ?? 0.5) - 0.5) * 2;
+    const fin = (x, d2) => typeof x === "number" && Number.isFinite(x) ? x : d2;
+    let v2 = fin(f.intensidade, 0);
+    for (const [k, w] of Object.entries(f.tracos || {})) v2 *= 1 + fin(w, 0) * (Math.max(0, Math.min(1, fin(tracos[k], 0.5))) - 0.5) * 2;
     return lim2(v2);
   }
   function criarFontesAgente(fontes = FONTES, E2 = { at: {}, n: 0 }) {
@@ -19562,8 +19563,11 @@ N11.extincao 0.5: sumir desaparecer
   };
   var lim3 = (x, a = 0.05, b = 0.95) => Math.max(a, Math.min(b, x));
   function chanceDeSucesso(prior, estimativa = { s: 0, f: 0 }, pratica = 0) {
+    const fin = (x, d2) => typeof x === "number" && Number.isFinite(x) ? x : d2;
     const e = estimativa || { s: 0, f: 0 };
-    return Math.min(0.97, (prior * 2 + e.s) / (2 + e.s + e.f) + 0.04 * Math.min(4, pratica));
+    const p0 = Math.max(0, Math.min(1, fin(prior, 0.5)));
+    const s = Math.max(0, fin(e.s, 0)), f = Math.max(0, fin(e.f, 0));
+    return Math.max(0, Math.min(0.97, (p0 * 2 + s) / (2 + s + f) + 0.04 * Math.min(4, Math.max(0, fin(pratica, 0)))));
   }
   function personalidadeDe(p, perfil = p?.perfil ?? null) {
     const t3 = Object.fromEntries(TRACOS.map((k) => [k, 0.5]));
@@ -21797,10 +21801,14 @@ N11.extincao 0.5: sumir desaparecer
     return { indice: b * 8 + j, inicio: ini, tamanho: L3, fase: L3 > 1 ? (cap6 - ini) / (L3 - 1) : 1, intensidade: 0.62 + 0.28 * hashU(b, 100 + j) };
   }
   function alvoTensao(cap6, nCap, fase = null, peso2 = 1) {
+    if (!Number.isFinite(cap6)) cap6 = 1;
+    if (!Number.isFinite(nCap)) nCap = Math.max(1, cap6);
+    if (!Number.isFinite(peso2)) peso2 = 1;
+    if (fase && !Number.isFinite(fase.tensao)) fase = null;
     if (fase && typeof fase.tensao === "number" && peso2 > 0) {
       const lo2 = 0.2, hi = fase.nivel === "volume" ? 0.86 : fase.nivel === "arco" ? 0.8 : 0.72;
       const x2 = nCap > 1 ? (cap6 - 1) / (nCap - 1) : 0;
-      const pf = Math.max(0.1, Math.min(0.95, lo2 + (hi - lo2) * Math.pow(fase.tensao, 1.6) + (nCap > 8 && x2 > 0.9 ? 0.12 : 0)));
+      const pf = Math.max(0.1, Math.min(0.95, lo2 + (hi - lo2) * Math.pow(Math.max(0, fase.tensao), 1.6) + (nCap > 8 && x2 > 0.9 ? 0.12 : 0)));
       return peso2 >= 1 ? pf : peso2 * pf + (1 - peso2) * alvoTensao(cap6, nCap);
     }
     const a = arcoDoCapitulo(cap6);
@@ -22715,6 +22723,10 @@ N11.extincao 0.5: sumir desaparecer
   var PESO_DURABILIDADE = { momentaneo: 1, temporario: 1, duradouro: 2, permanente: 3 };
   function pesoObjetivo(g, cap6, urgencia = 0) {
     if (!g) return 0;
+    const fin = (x, d2) => typeof x === "number" && Number.isFinite(x) ? x : d2;
+    g = { ...g, valor: fin(g.valor, 6), prazo: fin(g.prazo, null) };
+    urgencia = fin(urgencia, 0);
+    if (!Number.isFinite(cap6)) cap6 = null;
     return +((g.valor ?? 6) * ((g.escala ? DURABILIDADE[g.escala] : PESO_DURABILIDADE[g.durabilidade]) || 1) + urgencia + (g.aposta ? 3 : 0) + (g.prazo && cap6 != null ? Math.max(0, 4 - (g.prazo - cap6)) : 0)).toFixed(1);
   }
   var APOSTA = {
@@ -25095,8 +25107,9 @@ ${corpo.join("\n\n")}`;
     }
   }
   function amostraBeta(a, b, rnd) {
-    const x = gama(a, rnd), y = gama(b, rnd);
-    return x / (x + y);
+    const ok = (x2) => typeof x2 === "number" && Number.isFinite(x2) && x2 > 1e-3 ? x2 : typeof x2 === "number" && x2 === Infinity ? 1e9 : 1e-3;
+    const x = gama(ok(a), rnd), y = gama(ok(b), rnd);
+    return x + y > 0 ? x / (x + y) : 0.5;
   }
   function criarAplicador(cfg, { rnd = Math.random, nomes = [], reparar = false } = {}) {
     const rej = new Set(construcoesRejeitadas(cfg).map((x) => x.bigrama));
@@ -28107,7 +28120,7 @@ ${corpo.join("\n\n")}`;
     }
     return h;
   }
-  var surpresaDe = (p) => -log2(Math.max(1e-6, Math.min(1, p)));
+  var surpresaDe = (p) => -log2(Math.max(1e-6, Math.min(1, typeof p === "number" && !Number.isNaN(p) ? p : 0.5)));
   function prever(fase, contagens = {}) {
     const e = EXPECTATIVA_FASE[fase] || EXPECTATIVA_FASE._;
     const n = RESULTADOS2.reduce((a, r) => a + (contagens[r] || 0), 0);
@@ -28642,7 +28655,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "5.25.0";
+  var VERSAO_CHECKPOINT = "5.26.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v2) => verboDoMundo(v2.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v2) => !verboDoMundo(v2.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -33974,12 +33987,14 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
     const estado2 = { estresse: { v: 0, t: 0 }, tensao: { v: 0, t: 0 } };
     const registro = [];
     const repeticoes = /* @__PURE__ */ new Map();
-    const dec2 = (x, cap6, escala) => +(x.v * 0.5 ** (Math.max(0, cap6 - x.t) / MEIAS_VIDAS[escala])).toFixed(4);
+    const dec2 = (x, cap6, escala) => +(x.v * 0.5 ** ((Number.isFinite(cap6) ? Math.max(0, cap6 - x.t) : 0) / MEIAS_VIDAS[escala])).toFixed(4);
     const somar2 = (x, d2, cap6, escala) => {
       x.v = +(dec2(x, cap6, escala) + d2).toFixed(4);
       x.t = cap6;
     };
     function sentir(emocao, intensidade, cap6, motivo = null) {
+      intensidade = typeof intensidade === "number" && Number.isFinite(intensidade) ? Math.max(0, Math.min(10, intensidade)) : 0;
+      if (!Number.isFinite(cap6)) cap6 = 0;
       const sens = 0.6 + pers.neuroticismo * 0.8;
       const bruta = +(intensidade * sens).toFixed(4);
       const neg = !POSITIVAS2.has(emocao);
@@ -34025,6 +34040,8 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
     }, nome };
   }
   function avaliarOCC(a) {
+    const pr = (x, d0) => typeof x === "number" && Number.isFinite(x) ? x : d0;
+    a = { ...a, desejabilidade: Math.max(-1, Math.min(1, pr(a.desejabilidade, 0))), expectativa: Math.max(0, Math.min(1, pr(a.expectativa, 0.5))), controle: Math.max(0, Math.min(1, pr(a.controle, 0.5))), ...a.alivioDe != null ? { alivioDe: Math.max(0, Math.min(1, pr(a.alivioDe, 0))) } : {} };
     const d2 = a.desejabilidade ?? 0;
     const esp2 = a.expectativa ?? 0.5;
     const mag = Math.abs(d2);

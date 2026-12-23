@@ -690,6 +690,11 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.26 · Testes de dramaturgia e auditoria das fórmulas (especificação mestra v6, incremento 126)
+
+- Uma bateria de três obras confere os casos da seção 130: apresentação, escalada, clímax, resolução, descanso, mistérios, preparação e pagamento, arcos paralelos, adormecidos e retomados, alternância de intensidade, saturação e tema. Ela confere também que as curvas não se repetem de obra para obra.
+- As fórmulas do motor (probabilidade, pesos, emoção, tensão, utilidade e as outras da seção 121) estão documentadas em `docs/desenvolvimento/AUDITORIA_MATEMATICA.md` e testadas com valores extremos. A auditoria achou e corrigiu um laço infinito e nove fórmulas que deixavam passar NaN. O texto das obras não mudou.
+
 ## v5.25 · Salvo corrompido é recusado com motivo (especificação mestra v6, incremento 125)
 
 - Um salvo cortado ao baixar, de uma versão mais nova, com um capítulo mexido ou com o checkpoint corrompido é recusado com o motivo, sem quebrar a página. Um checkpoint de outra versão do motor só gera um aviso: a retomada refaz os capítulos e confere cada um.

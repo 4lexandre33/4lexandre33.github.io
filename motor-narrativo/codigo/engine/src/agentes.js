@@ -69,7 +69,10 @@ const lim = (x, a = 0.05, b = 0.95) => Math.max(a, Math.min(b, x));
 /** Personalidade inicial de um personagem (determinística). */
 /** Chance de sucesso: prior da ação + histórico (sucessos/falhas) + prática na tag (a competência, até 4). Pura (P18-I-01: sonda). */
 export function chanceDeSucesso(prior, estimativa = { s: 0, f: 0 }, pratica = 0) {
-  const e = estimativa || { s: 0, f: 0 }; return Math.min(0.97, (prior * 2 + e.s) / (2 + e.s + e.f) + 0.04 * Math.min(4, pratica));
+  /* P15-B-01: prior em [0, 1] (inválido → 0,5), contagens e prática não negativas e finitas; o resultado fica em [0, 0,97] */
+  const fin = (x, d) => (typeof x === 'number' && Number.isFinite(x) ? x : d);
+  const e = estimativa || { s: 0, f: 0 }; const p0 = Math.max(0, Math.min(1, fin(prior, 0.5))); const s = Math.max(0, fin(e.s, 0)), f = Math.max(0, fin(e.f, 0));
+  return Math.max(0, Math.min(0.97, (p0 * 2 + s) / (2 + s + f) + 0.04 * Math.min(4, Math.max(0, fin(pratica, 0)))));
 }
 export function personalidadeDe(p, perfil = p?.perfil ?? null) {
   const t = Object.fromEntries(TRACOS.map((k) => [k, 0.5]));
