@@ -1,11 +1,11 @@
 {
- "gerado": "2026-12-23T17:03:11.634Z",
+ "gerado": "2026-12-23T17:44:49.089Z",
  "totais": {
   "modulos": 126,
-  "linhas": 26552,
-  "kb": 2384,
+  "linhas": 26570,
+  "kb": 2386,
   "obraKB": 301.7,
-  "naGeracao": 77,
+  "naGeracao": 78,
   "foraDaGeracao": [
    "analiseobra.js",
    "armazenamento.js",
@@ -51,7 +51,6 @@
    "recuperacao-hibrida.js",
    "registro.js",
    "replanejamento.js",
-   "schema.js",
    "segmentar.js",
    "sentido.js",
    "sugestoes.js",
@@ -1106,7 +1105,7 @@
   },
   "frio.js": {
    "linhas": 116,
-   "kb": 10.2,
+   "kb": 10.3,
    "exportacoes": 3,
    "imports": [],
    "importadoPor": [
@@ -1133,7 +1132,7 @@
   },
   "index.js": {
    "linhas": 828,
-   "kb": 49.6,
+   "kb": 49.7,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1486,11 +1485,12 @@
    "exposto": true
   },
   "memoria.js": {
-   "linhas": 493,
-   "kb": 47,
-   "exportacoes": 10,
+   "linhas": 511,
+   "kb": 48.8,
+   "exportacoes": 11,
    "imports": [
-    "serializacao.js"
+    "serializacao.js",
+    "schema.js"
    ],
    "importadoPor": [
     "index.js",
@@ -2191,11 +2191,12 @@
    "imports": [],
    "importadoPor": [
     "index.js",
-    "index.js"
+    "index.js",
+    "memoria.js"
    ],
    "responsabilidade": "T1 · Esquema de saída do motor.",
    "mencoesTeste": 2,
-   "naGeracao": false,
+   "naGeracao": true,
    "exposto": true
   },
   "segmentar.js": {

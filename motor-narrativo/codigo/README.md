@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.25 · Salvo corrompido é recusado com motivo (especificação mestra v6, incremento 125)
+
+- Um salvo cortado ao baixar, de uma versão mais nova, com um capítulo mexido ou com o checkpoint corrompido é recusado com o motivo, sem quebrar a página. Um checkpoint de outra versão do motor só gera um aviso: a retomada refaz os capítulos e confere cada um.
+
 ## v5.24 · Toda mudança de atributo tem uma causa (especificação mestra v6, incremento 124)
 
 - Quando um personagem muda (fica mais prudente, ganha um hábito, se especializa, fica marcado por um fracasso ou o supera), o motor registra o que mudou, de quanto para quanto e qual acontecimento causou a mudança. Uma mudança pedida sem acontecimento é recusada. O texto das obras não mudou.

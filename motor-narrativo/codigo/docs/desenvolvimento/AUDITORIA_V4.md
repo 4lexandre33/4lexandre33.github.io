@@ -7,11 +7,11 @@ Gerada por `tools/desenvolvimento/inventario.mjs` e `gerar-relatorios.mjs`.
 | Indicador | Auditoria anterior | Agora |
 |---|---:|---:|
 | Módulos JavaScript | — | 126 |
-| Linhas dos módulos | 16.650 | 26.552 |
+| Linhas dos módulos | 16.650 | 26.570 |
 | Tamanho de obra.js | 175 KB | 301.7 KB |
-| Módulos no caminho da geração (alcançáveis de obra.js) | — | 77 |
+| Módulos no caminho da geração (alcançáveis de obra.js) | — | 78 |
 
-Módulos fora do caminho da geração (usados pela análise de texto do site, pela API ou sem uso): analiseobra.js, armazenamento.js, avaliacao-humana.js, biblioteca.js, camadas.js, casar.js, catalogo.js, classes.js, combinacoes.js, conjugar.js, continuidade.js, contratos.js, correferencia.js, detectores/index.js, emocoes-multitemporais.js, emocoes.js, entidades.js, estrutura.js, eventos.js, fabula-discurso.js, ficha.js, fora-de-cena.js, frames.js, htn-niveis.js, index.js, inferencia.js, intencoes.js, ipocl.js, leitorseres.js, lexico-grande.js, lexico.js, lotes.js, memoria-contratos.js, memoria-leitor.js, mente-motivacional.js, observabilidade.js, perfis-piloto.js, personagens.js, planejador.js, preprocessar.js, re.js, recuperacao-hibrida.js, registro.js, replanejamento.js, schema.js, segmentar.js, sentido.js, sugestoes.js, taxonomia3.js.
+Módulos fora do caminho da geração (usados pela análise de texto do site, pela API ou sem uso): analiseobra.js, armazenamento.js, avaliacao-humana.js, biblioteca.js, camadas.js, casar.js, catalogo.js, classes.js, combinacoes.js, conjugar.js, continuidade.js, contratos.js, correferencia.js, detectores/index.js, emocoes-multitemporais.js, emocoes.js, entidades.js, estrutura.js, eventos.js, fabula-discurso.js, ficha.js, fora-de-cena.js, frames.js, htn-niveis.js, index.js, inferencia.js, intencoes.js, ipocl.js, leitorseres.js, lexico-grande.js, lexico.js, lotes.js, memoria-contratos.js, memoria-leitor.js, mente-motivacional.js, observabilidade.js, perfis-piloto.js, personagens.js, planejador.js, preprocessar.js, re.js, recuperacao-hibrida.js, registro.js, replanejamento.js, segmentar.js, sentido.js, sugestoes.js, taxonomia3.js.
 
 ## Módulos
 
@@ -21,13 +21,13 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | camadas.js | 1519 | 105.4 | 12 | 2 | não | Norma C · reconhecimento das 5 camadas da narrativa. |
 | prosa.js | 951 | 67.1 | 30 | 8 | sim | Motor narrativo — v1.7 · Gramática de frase (prosa composicional). |
 | agentes.js | 924 | 103.9 | 8 | 5 | sim | Fase 4 · agentes (seções 19–26 da especificação v4). |
-| index.js | 828 | 49.6 | 10 | 0 | não | T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional. |
+| index.js | 828 | 49.7 | 10 | 0 | não | T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional. |
 | escritor.js | 818 | 60.9 | 18 | 3 | sim | Escritor determinístico: da ficha à história. |
 | lexico-grande.js | 675 | 35.5 | 27 | 11 | não | Léxico grande: mais de 300 mil verbetes do português com classe gramatical e categoria de sentido. |
 | mundo.js | 582 | 52.7 | 14 | 4 | sim | Motor narrativo — v2.1 · O mundo como banco de dados (Parte 25). |
 | nucleo.js | 519 | 65.2 | 16 | 8 | sim | Fase 2 da especificação v4 · núcleo semântico. |
+| memoria.js | 511 | 48.8 | 11 | 5 | sim | Fase 3 da especificação v4 · memória hierárquica, recuperação por relevância, consolidação, epistemologia e |
 | eventos.js | 509 | 29.3 | 3 | 1 | não | E1–E9 · Acontecimentos (eventos) da história. |
-| memoria.js | 493 | 47 | 10 | 5 | sim | Fase 3 da especificação v4 · memória hierárquica, recuperação por relevância, consolidação, epistemologia e |
 | biblioteca.js | 475 | 32.9 | 2 | 3 | não | L1–L9 · Biblioteca de palavras por função e subtipo. |
 | narrativa.js | 458 | 43.7 | 12 | 4 | sim | Fase 5 · inteligência narrativa (seções 27, 29, 32–35 e 57 da especificação v4). |
 | camadas-dados.js | 436 | 38.6 | 30 | 4 | sim | Norma C · tabelas das 5 camadas da narrativa. |
@@ -89,7 +89,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | espaco-tempo.js | 124 | 9.5 | 11 | 2 | sim | Motor narrativo — v4.24 · P03-E · espaço e tempo no núcleo. |
 | pontuacao.js | 122 | 14.3 | 5 | 3 | sim | Fase 7 · pontuação multidimensional (seção 50), restrições obrigatórias (49) e calibração das métricas. |
 | sintaxe.js | 120 | 9.5 | 14 | 3 | sim | Fase 6 · gramática composicional (seção 36): a frase sai de estruturas com traços, não de um molde fechado. |
-| frio.js | 116 | 10.2 | 3 | 2 | sim | Motor narrativo — v4.6 · Armazenamento frio síncrono (BUG-031). |
+| frio.js | 116 | 10.3 | 3 | 2 | sim | Motor narrativo — v4.6 · Armazenamento frio síncrono (BUG-031). |
 | mente-motivacional.js | 114 | 8.9 | 5 | 1 | não | Teoria da mente motivacional (seção 149, P18-F-01): o que cada um acredita que os outros QUEREM e POR QUÊ. |
 | semantica.js | 114 | 9 | 6 | 7 | sim | Fase 6 · diversidade semântica, léxico combinatório na seleção e modelo de linguagem não neural (seções 38, 39, 46). |
 | avaliacao-humana.js | 113 | 9.5 | 8 | 1 | não | v4.64 · BUG-034 (seções 101 e 105): validação humana da calibração dos avaliadores. |
@@ -114,7 +114,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | taxonomia3.js | 90 | 5.7 | 5 | 2 | não | Terceiro nível da taxonomia: subtipos dos subtipos. |
 | consolidacao.js | 89 | 8.5 | 4 | 2 | sim | Motor narrativo — v4.30 · P04-C: consolidação em níveis (cena → capítulo → arco → saga → obra). |
 | catalogos/esquema.js | 83 | 5 | 2 | 1 | sim | Motor de catálogos por esquema (Parte 24, faixa 167). |
-| schema.js | 82 | 2.5 | 4 | 2 | não | T1 · Esquema de saída do motor. |
+| schema.js | 82 | 2.5 | 4 | 3 | sim | T1 · Esquema de saída do motor. |
 | arcos.js | 80 | 6.6 | 8 | 3 | sim | Motor narrativo — v2.1 · As seis formas de arco emocional. |
 | dados/atributos.js | 75 | 8.6 | 2 | 3 | sim | Registro de atributos do agente (seção 152, P18-I-01) — DADOS. |
 | emocoes-multitemporais.js | 68 | 5.9 | 3 | 1 | não | Motor narrativo — v4.41 · P05-D: emoções em quatro escalas de tempo, avaliação OCC e regulação (seção 49). |

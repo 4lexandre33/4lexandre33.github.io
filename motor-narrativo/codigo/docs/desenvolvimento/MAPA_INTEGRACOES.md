@@ -81,7 +81,7 @@ Quem importa quem (gerado do código).
 | matematica.js | — | analiseobra.js, arcos.js, criatividade.js, escritor.js, index.js |
 | memoria-contratos.js | — | index.js |
 | memoria-leitor.js | — | index.js |
-| memoria.js | serializacao.js | index.js, index.js, lotes.js, obra.js, obra.js |
+| memoria.js | serializacao.js, schema.js | index.js, index.js, lotes.js, obra.js, obra.js |
 | mente-motivacional.js | — | index.js |
 | metas.js | serializacao.js | estaticos.js, index.js, obra.js |
 | morfologia.js | — | criticas.js, discurso.js, estaticos.js, focalizacao.js, index.js, obra.js, pacotes.js, prosa.js, semantica.js, sintaxe.js |
@@ -117,7 +117,7 @@ Quem importa quem (gerado do código).
 | retorica.js | serializacao.js | index.js, obra.js |
 | revisao.js | criticas.js, pontuacao.js, correspondencia.js | index.js, obra.js |
 | saga.js | catalogos/index.js, motivos.js, serializacao.js | estaticos.js, index.js, obra.js |
-| schema.js | — | index.js, index.js |
+| schema.js | — | index.js, index.js, memoria.js |
 | segmentar.js | re.js, lexico.js | index.js, index.js |
 | semantica.js | morfologia.js, dados/colocacoes.js, serializacao.js | criticas.js, criticas.js, estaticos.js, index.js, obra.js, obra.js, pontuacao.js |
 | sentido.js | escritor.js, camadas-dados.js, lexico-grande.js, lexico-grande.js | camadas.js, index.js |

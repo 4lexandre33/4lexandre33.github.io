@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.24.0
+- **Versão do motor:** 5.25.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-23T17:04:45.592Z
+- **Grafo gerado em:** 2026-12-23T17:49:23.561Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 299 de 417
+- **Concluídas:** 300 de 417
 - **Requisitos:** 206, satisfeitos 149 (72,3%)
-- **Por estado:** concluida 299 · pendente 117 · implementada 1
+- **Por estado:** concluida 300 · pendente 116 · implementada 1
 
 ## Como usar (Claude Code)
 
@@ -42,7 +42,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [ ] | [P13](#fase-p13) | UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO | 13 | 3 |
 | [ ] | [P14](#fase-p14) | APRENDIZADO E ADAPTAÇÃO | 6 | 0 |
 | [ ] | [P15](#fase-p15) | ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO | 18 | 9 |
-| [ ] | [P16](#fase-p16) | TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA | 19 | 5 |
+| [ ] | [P16](#fase-p16) | TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA | 19 | 6 |
 | [ ] | [P17](#fase-p17) | AUDITORIA FINAL E CONCLUSÃO INTEGRAL | 8 | 0 |
 | [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 37 |
 
@@ -58,7 +58,6 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - [ ] `P15-B-01` (P1) auditoria de todas as fórmulas listadas na seção 121
 - [ ] `P15-D-01` (P1) orçamentos adaptativos por subsistema com comportamento seguro
 - [ ] `P16-C-01` (P1) testes de arco, clímax e pagamento
-- [ ] `P16-D-01` (P1) corrupção e recuperação de salvos e frio
 - [ ] `KB-B-01` (P2) valência e frames verbais a partir das bases existentes
 - [ ] `KB-C-01` (P2) relações conceituais integradas à recuperação e à desambiguação
 - [ ] `KB-D-01` (P2) bibliotecas de situações, conflitos e dilemas com pré-condições
@@ -11977,7 +11976,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P16
 
-**TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA** — 5 de 19 tarefas concluídas.
+**TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA** — 6 de 19 tarefas concluídas.
 
 ### [x] P16-A · Testes adversariais e de propriedades (invariantes)
 
@@ -12203,7 +12202,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 3
 - **Seções da especificação mestra:** 27
 - **Descrição:** Testes de persistência e corrupção — requisitos: CHECKPOINTS REAIS
-- **Dependências:** `P02-G` (concluída), `P16-D-01` (pendente)
+- **Dependências:** `P02-G` (concluída), `P16-D-01` (concluída)
 - **Subtarefas:** `P16-D-01`
 - **Requisitos:** `REQ-SEC-027`
 - **Arquivos afetados:** —
@@ -12220,9 +12219,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:** —
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P16-D-01 · corrupção e recuperação de salvos e frio
+#### [x] P16-D-01 · corrupção e recuperação de salvos e frio
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P16-D-01`
 - **Tipo:** subtarefa
 - **Fase:** P16 — TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA
@@ -12238,14 +12237,15 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** —
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] arquivo truncado, hash errado e versão errada tratados
+  - [x] arquivo truncado, hash errado e versão errada tratados
 - **Testes obrigatórios:**
-  - [ ] `tests/persistencia/corrupcao.test.js › corrupção e recuperação de salvos e frio`
+  - [x] `tests/persistencia/corrupcao.test.js › corrupção e recuperação de salvos e frio`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** formato persistido muda: subir VERSAO_CHECKPOINT e recusar ou migrar o antigo com mensagem clara
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/persistencia/corrupcao.test.js › corrupção e recuperação de salvos e frio` (2026-12-23)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 ### [ ] P16-E · Testes de escala progressivos
@@ -16936,6 +16936,7 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 
 ### 2026-12-23
 
+- [x] `P16-D-01` — teste: `tests/persistencia/corrupcao.test.js › corrupção e recuperação de salvos e frio`
 - [x] `P18-F` — teste: `tests/agencia/mente-motivacional.test.js › crença sobre desejos e motivos alheios`
 - [x] `P18-F` — teste: `tests/agencia/mente-motivacional.test.js › teoria da mente decidindo falas e mentiras na geração`
 - [x] `P18-F` — teste: `tests/agencia/mente-motivacional.test.js › persuasão e coerção mudam motivos alheios`

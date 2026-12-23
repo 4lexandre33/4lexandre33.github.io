@@ -745,7 +745,7 @@ export { criarNucleo, aplicarEvento, ACOES, consultarNucleo, validarSaber, METOD
 export { OPERADORES, FAMILIAS as FAMILIAS_ACAO, validarOperador, instalarAcoes, operador, executar as executarAcao, realizar as realizarAcao, planejar as planejarAcoes, verboDoMundo, acoesDoPacote, reentrarEmCena, custoDoOperador } from './acoes.js'; // v4.8 · P03-B: linguagem universal de ações
 export { topK } from './memoria.js';
 export { criarInferencia, fatosDoNucleo, REGRAS_BASE } from './inferencia.js'; // v4.13 · P03-F
-export { criarMemoria, PESOS_RELEVANCIA, PESOS_LEMBRANCA, salvarObra, salvarObraPaginada, exportarTextoCompleto, exportarTextoPara, validarSalvo, retomarObra, hashTexto, VERSAO_SALVO } from './memoria.js';
+export { criarMemoria, PESOS_RELEVANCIA, PESOS_LEMBRANCA, salvarObra, salvarObraPaginada, exportarTextoCompleto, exportarTextoPara, validarSalvo, lerSalvo, retomarObra, hashTexto, VERSAO_SALVO } from './memoria.js';
 export { criarAgentes, planejarGOAP, personalidadeDe, chanceDeSucesso, ACOES_AGENTE, TRACOS, NECESSIDADES, DIMENSOES } from './agentes.js';
 export { FAMILIAS as FAMILIAS_ATRIBUTO, EFEITOS as LUGARES_DE_EFEITO, SONDAS, validarDimensao, ablacao, montarRegistro, estenderAtributos } from './atributos.js'; // P18-I-01
 export { ATRIBUTOS, SEM_EFEITO } from './dados/atributos.js';

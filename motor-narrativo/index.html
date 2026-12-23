@@ -918,6 +918,7 @@ var MotorNarrativo = (() => {
     lerCheckpoint: () => lerCheckpoint,
     lerDeliberacao: () => lerDeliberacao,
     lerMotivo: () => lerMotivo,
+    lerSalvo: () => lerSalvo,
     lerSentido: () => lerSentido,
     lexicoCarregado: () => lexicoCarregado,
     ligacoesMotivacionais: () => ligacoesMotivacionais,
@@ -3858,7 +3859,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.24.0";
+  var VERSAO = "5.25.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -26049,6 +26050,31 @@ ${corpo.join("\n\n")}`;
     }
     return { ok: !erros.length, erros };
   }
+  function lerSalvo(texto, { versaoMotor = null } = {}) {
+    if (texto == null || typeof texto === "string" && !texto.trim()) return { ok: false, motivo: "vazio", erros: ["salvo vazio"] };
+    let s;
+    try {
+      s = typeof texto === "string" ? JSON.parse(texto) : texto;
+    } catch {
+      return { ok: false, motivo: "truncado", erros: ["salvo truncado ou não é JSON (o arquivo pode ter sido cortado ao gravar ou baixar)"] };
+    }
+    if (!s || typeof s !== "object" || s.tipo !== "motor-narrativo/obra") return { ok: false, motivo: "formato", erros: ["não é uma obra salva do motor"] };
+    const v2 = validarSalvo(s);
+    if (!v2.ok) {
+      const e = v2.erros;
+      const motivo = e.some((x) => /mais nova que a do motor/.test(x)) ? "versao" : e.some((x) => /alterado ou corrompido|hash malformado|arquivado sem hash/.test(x)) ? "hash" : "estrutura";
+      return { ok: false, motivo, erros: e };
+    }
+    const avisos = [];
+    if (s.checkpoint) {
+      const vc = verificarCheckpoint(s.checkpoint, versaoMotor ?? VERSAO);
+      if (!vc.ok) {
+        if (vc.motivo !== "versao") return { ok: false, motivo: "checkpoint", erros: [vc.erro] };
+        avisos.push(vc.erro + ": a retomada refaz os capítulos e confere cada um pelo hash");
+      }
+    }
+    return { ok: true, salvo: s, erros: [], avisos };
+  }
   function* retomarObra(salvo, gerarObra2, extra = {}) {
     const v2 = validarSalvo(salvo);
     if (!v2.ok) throw new Error("salvo inválido: " + v2.erros.join("; "));
@@ -28616,7 +28642,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "5.24.0";
+  var VERSAO_CHECKPOINT = "5.25.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v2) => verboDoMundo(v2.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v2) => !verboDoMundo(v2.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`

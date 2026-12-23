@@ -16,7 +16,8 @@
  * Persistência (18): salvarObra / retomarObra — retomada por repetição determinística verificada por hash.
  */
 
-import { exporEstado, escalarRng } from './serializacao.js';
+import { exporEstado, escalarRng, verificarCheckpoint } from './serializacao.js';
+import { VERSAO as VERSAO_MOTOR } from './schema.js';
 export const PESOS_RELEVANCIA = { sim: 0.30, imp: 0.20, emo: 0.15, ctx: 0.15, rec: 0.10, pend: 0.10 };
 export const PESOS_LEMBRANCA = Object.freeze({ ...PESOS_RELEVANCIA, sim: PESOS_RELEVANCIA.sim + PESOS_RELEVANCIA.rec, rec: 0 });
 const VAZIAS = new Set('a o as os um uma de da do das dos em na no nas nos por pela pelo para com sem e ou que se mais ao à seu sua'.split(' '));
@@ -450,6 +451,23 @@ export function validarSalvo(s) {
     (s.capitulos || []).forEach((c, i) => { if (c.arquivado) { if (!s.hashes?.[i]) erros.push(`capítulo ${i + 1} arquivado sem hash`); return; } if (hashTexto(c.texto) !== s.hashes[i]) erros.push(`capítulo ${i + 1} alterado ou corrompido`); });
   }
   return { ok: !erros.length, erros };
+}
+/**
+ * v5.25 · P16-D-01: lê um salvo guardado como texto (arquivo, download, OPFS) e confere tudo antes de devolvê-lo.
+ * Nunca lança: texto vazio, cortado, de outro formato, de versão mais nova, com hash errado ou checkpoint que não confere
+ * vira { ok: false, motivo, erros }. motivo: 'vazio' | 'truncado' | 'formato' | 'versao' | 'hash' | 'estrutura' | 'checkpoint'.
+ * O checkpoint é conferido contra a versão deste motor: corrompido é recusado; de outra versão vira aviso (a retomada
+ * então refaz os capítulos e confere cada um pelo hash, como num salvo sem checkpoint).
+ */
+export function lerSalvo(texto, { versaoMotor = null } = {}) {
+  if (texto == null || (typeof texto === 'string' && !texto.trim())) return { ok: false, motivo: 'vazio', erros: ['salvo vazio'] };
+  let s; try { s = typeof texto === 'string' ? JSON.parse(texto) : texto; } catch { return { ok: false, motivo: 'truncado', erros: ['salvo truncado ou não é JSON (o arquivo pode ter sido cortado ao gravar ou baixar)'] }; }
+  if (!s || typeof s !== 'object' || s.tipo !== 'motor-narrativo/obra') return { ok: false, motivo: 'formato', erros: ['não é uma obra salva do motor'] };
+  const v = validarSalvo(s);
+  if (!v.ok) { const e = v.erros; const motivo = e.some((x) => /mais nova que a do motor/.test(x)) ? 'versao' : e.some((x) => /alterado ou corrompido|hash malformado|arquivado sem hash/.test(x)) ? 'hash' : 'estrutura'; return { ok: false, motivo, erros: e }; }
+  const avisos = [];
+  if (s.checkpoint) { const vc = verificarCheckpoint(s.checkpoint, versaoMotor ?? VERSAO_MOTOR); if (!vc.ok) { if (vc.motivo !== 'versao') return { ok: false, motivo: 'checkpoint', erros: [vc.erro] }; avisos.push(vc.erro + ': a retomada refaz os capítulos e confere cada um pelo hash'); } }
+  return { ok: true, salvo: s, erros: [], avisos };
 }
 /**
  * Retomada determinística: refaz a obra com a mesma configuração e semente, confere capítulo a capítulo os hashes

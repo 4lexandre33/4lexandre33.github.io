@@ -2,6 +2,31 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 125 · 2026-12-23 · v5.25.0 · P16-D-01 (corrupção e recuperação de salvos e frio)
+
+- **Antes:** já existiam as peças: `validarSalvo` (estrutura e hash por capítulo), `lerCheckpoint` e `verificarCheckpoint` (formato, versão, hash) e a impressão digital do frio. O frio já recusava arquivo truncado ("o arquivo tem X bytes, o checkpoint espera Y") e conteúdo trocado. Faltava uma porta única para ler um salvo guardado como texto: um arquivo cortado ao baixar fazia `JSON.parse` lançar.
+- **O que foi feito:**
+  - **`lerSalvo(texto)`** (`memoria.js`, exportado): lê e confere o salvo antes de devolvê-lo e nunca lança. Cada problema volta com um motivo:
+    - `vazio`;
+    - `truncado` ("salvo truncado ou não é JSON");
+    - `formato`;
+    - `versao` (salvo de um motor mais novo);
+    - `hash` (capítulo alterado ou hash malformado);
+    - `estrutura`;
+    - `checkpoint` (checkpoint corrompido).
+  - **Checkpoint de outra versão do motor:** não é corrupção, então vira um **aviso**. A retomada refaz os capítulos e confere cada um pelo hash.
+  - **Frio:** sem mudança de código. O teste novo cobre o arquivo truncado e o conteúdo trocado (mesmo tamanho, impressão digital diferente).
+- **Texto:** idêntico (piloto cdfc5529). A mudança só toca a leitura do salvo.
+- **Teste:** `tests/persistencia/corrupcao.test.js › corrupção e recuperação de salvos e frio`. Verifica:
+  - salvo cortado em três pontos e salvo vazio recusados com motivo; checkpoint cortado também;
+  - capítulo alterado, hash malformado e checkpoint mexido recusados; a retomada do checkpoint mexido também é recusada;
+  - salvo de versão mais nova recusado;
+  - checkpoint de outra versão do motor retoma idêntico, refazendo os capítulos;
+  - depois de todas as recusas, o salvo íntegro retoma idêntico à geração direta;
+  - frio em arquivo truncado e com conteúdo trocado recusado;
+  - frio em memória recupera o instante salvo.
+- **Suíte:** 580 passaram, mais 2 falhas esperadas. Na primeira rodada, `frio-processos` falhou porque uma mensagem nova de arquivo truncado no frio repetia uma checagem que já existia; a mudança foi desfeita e os dois arquivos de teste passaram de novo.
+
 ## Incremento 124 · 2026-12-23 · v5.24.0 · P18-I-03 (evolução de atributos unificada no registro)
 
 - **Antes:** cada tipo de mudança deixava rastro num lugar diferente. Os traços que mudavam iam para `evolucao` com uma causa em texto. Hábitos, especializações e traumas só apareciam nos aprendizados. Nenhuma dessas mudanças dizia qual acontecimento a tinha causado.

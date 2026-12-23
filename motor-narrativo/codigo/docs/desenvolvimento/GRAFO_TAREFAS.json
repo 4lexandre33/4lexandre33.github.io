@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-23T17:04:45.592Z",
+ "gerado": "2026-12-23T17:49:23.561Z",
  "estados": [
   "pendente",
   "pronta",
@@ -17873,8 +17873,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/persistencia/corrupcao.test.js › corrupção e recuperação de salvos e frio",
+     "data": "2026-12-23"
+    }
+   ],
    "id": "P16-D-01",
    "fase": "P16",
    "titulo": "corrupção e recuperação de salvos e frio",
