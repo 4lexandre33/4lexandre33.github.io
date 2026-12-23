@@ -1,11 +1,11 @@
 {
- "gerado": "2026-12-23T18:49:46.513Z",
+ "gerado": "2026-12-23T19:36:02.865Z",
  "totais": {
   "modulos": 127,
-  "linhas": 26648,
-  "kb": 2393,
-  "obraKB": 301.7,
-  "naGeracao": 78,
+  "linhas": 26652,
+  "kb": 2394,
+  "obraKB": 302.4,
+  "naGeracao": 79,
   "foraDaGeracao": [
    "analiseobra.js",
    "armazenamento.js",
@@ -43,7 +43,6 @@
    "memoria-leitor.js",
    "mente-motivacional.js",
    "observabilidade.js",
-   "orcamentos.js",
    "perfis-piloto.js",
    "personagens.js",
    "planejador.js",
@@ -388,7 +387,7 @@
   },
   "causal.js": {
    "linhas": 232,
-   "kb": 25.4,
+   "kb": 25.5,
    "exportacoes": 5,
    "imports": [
     "serializacao.js"
@@ -1132,8 +1131,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 828,
-   "kb": 49.7,
+   "linhas": 829,
+   "kb": 49.8,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1271,7 +1270,8 @@
     "temas.js",
     "paralelos.js",
     "pragmatica.js",
-    "preparacoes-memoria.js"
+    "preparacoes-memoria.js",
+    "orcamentos.js"
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
@@ -1677,8 +1677,8 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 2091,
-   "kb": 301.7,
+   "linhas": 2094,
+   "kb": 302.4,
    "exportacoes": 6,
    "imports": [
     "escritor.js",
@@ -1693,6 +1693,7 @@
     "piloto.js",
     "aprendizado.js",
     "limites.js",
+    "orcamentos.js",
     "memoria.js",
     "criatividade.js",
     "multiverso.js",
@@ -1800,11 +1801,14 @@
    "imports": [
     "serializacao.js"
    ],
-   "importadoPor": [],
+   "importadoPor": [
+    "index.js",
+    "obra.js"
+   ],
    "responsabilidade": "Motor narrativo — v5.27 · P15-D-01: orçamentos adaptativos por subsistema, com comportamento seguro.",
    "mencoesTeste": 0,
-   "naGeracao": false,
-   "exposto": false
+   "naGeracao": true,
+   "exposto": true
   },
   "pacotes.js": {
    "linhas": 206,

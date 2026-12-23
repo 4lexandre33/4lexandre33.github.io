@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.27 · Orçamentos por subsistema (especificação mestra v6, incremento 127)
+
+- Os agentes fora de cena, a cascata de consequências e a revisão podem ter um orçamento de tempo por capítulo (`orcamentos`). O subsistema que estoura termina o capítulo normalmente e faz menos no seguinte. Depois de 3 capítulos dentro do orçamento, volta ao normal. Tudo fica registrado em `observabilidade.orcamentos`. Sem orçamento, a obra sai igual.
+
 ## v5.26 · Testes de dramaturgia e auditoria das fórmulas (especificação mestra v6, incremento 126)
 
 - Uma bateria de três obras confere os casos da seção 130: apresentação, escalada, clímax, resolução, descanso, mistérios, preparação e pagamento, arcos paralelos, adormecidos e retomados, alternância de intensidade, saturação e tema. Ela confere também que as curvas não se repetem de obra para obra.

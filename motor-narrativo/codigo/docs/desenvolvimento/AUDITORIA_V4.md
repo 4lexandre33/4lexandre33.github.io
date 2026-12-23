@@ -7,21 +7,21 @@ Gerada por `tools/desenvolvimento/inventario.mjs` e `gerar-relatorios.mjs`.
 | Indicador | Auditoria anterior | Agora |
 |---|---:|---:|
 | Módulos JavaScript | — | 127 |
-| Linhas dos módulos | 16.650 | 26.648 |
-| Tamanho de obra.js | 175 KB | 301.7 KB |
-| Módulos no caminho da geração (alcançáveis de obra.js) | — | 78 |
+| Linhas dos módulos | 16.650 | 26.652 |
+| Tamanho de obra.js | 175 KB | 302.4 KB |
+| Módulos no caminho da geração (alcançáveis de obra.js) | — | 79 |
 
-Módulos fora do caminho da geração (usados pela análise de texto do site, pela API ou sem uso): analiseobra.js, armazenamento.js, avaliacao-humana.js, biblioteca.js, camadas.js, casar.js, catalogo.js, classes.js, combinacoes.js, conjugar.js, continuidade.js, contratos.js, correferencia.js, detectores/index.js, emocoes-multitemporais.js, emocoes.js, entidades.js, estrutura.js, eventos.js, fabula-discurso.js, ficha.js, fora-de-cena.js, frames.js, htn-niveis.js, index.js, inferencia.js, intencoes.js, ipocl.js, leitorseres.js, lexico-grande.js, lexico.js, lotes.js, memoria-contratos.js, memoria-leitor.js, mente-motivacional.js, observabilidade.js, orcamentos.js, perfis-piloto.js, personagens.js, planejador.js, preprocessar.js, re.js, recuperacao-hibrida.js, registro.js, replanejamento.js, segmentar.js, sentido.js, sugestoes.js, taxonomia3.js.
+Módulos fora do caminho da geração (usados pela análise de texto do site, pela API ou sem uso): analiseobra.js, armazenamento.js, avaliacao-humana.js, biblioteca.js, camadas.js, casar.js, catalogo.js, classes.js, combinacoes.js, conjugar.js, continuidade.js, contratos.js, correferencia.js, detectores/index.js, emocoes-multitemporais.js, emocoes.js, entidades.js, estrutura.js, eventos.js, fabula-discurso.js, ficha.js, fora-de-cena.js, frames.js, htn-niveis.js, index.js, inferencia.js, intencoes.js, ipocl.js, leitorseres.js, lexico-grande.js, lexico.js, lotes.js, memoria-contratos.js, memoria-leitor.js, mente-motivacional.js, observabilidade.js, perfis-piloto.js, personagens.js, planejador.js, preprocessar.js, re.js, recuperacao-hibrida.js, registro.js, replanejamento.js, segmentar.js, sentido.js, sugestoes.js, taxonomia3.js.
 
 ## Módulos
 
 | Módulo | Linhas | KB | Exportações | Importado por | Na geração | Responsabilidade declarada |
 |---|---:|---:|---:|---:|---|---|
-| obra.js | 2091 | 301.7 | 6 | 4 | sim | Motor narrativo — v1.6 · A obra: capítulos longos escritos pelo próprio algoritmo (sem IA na prosa). |
+| obra.js | 2094 | 302.4 | 6 | 4 | sim | Motor narrativo — v1.6 · A obra: capítulos longos escritos pelo próprio algoritmo (sem IA na prosa). |
 | camadas.js | 1519 | 105.4 | 12 | 2 | não | Norma C · reconhecimento das 5 camadas da narrativa. |
 | prosa.js | 951 | 67.1 | 30 | 8 | sim | Motor narrativo — v1.7 · Gramática de frase (prosa composicional). |
 | agentes.js | 927 | 104.2 | 8 | 5 | sim | Fase 4 · agentes (seções 19–26 da especificação v4). |
-| index.js | 828 | 49.7 | 10 | 0 | não | T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional. |
+| index.js | 829 | 49.8 | 10 | 0 | não | T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional. |
 | escritor.js | 818 | 60.9 | 18 | 3 | sim | Escritor determinístico: da ficha à história. |
 | lexico-grande.js | 675 | 35.5 | 27 | 11 | não | Léxico grande: mais de 300 mil verbetes do português com classe gramatical e categoria de sentido. |
 | mundo.js | 582 | 52.7 | 14 | 4 | sim | Motor narrativo — v2.1 · O mundo como banco de dados (Parte 25). |
@@ -46,7 +46,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | dimensoes.js | 234 | 25.1 | 12 | 2 | sim | De onde cada dimensão é calculada (documentação e teste leem daqui). |
 | objetivos.js | 234 | 19.4 | 12 | 4 | sim | Motor narrativo — v1.8 · Objetivos (o que cada um quer, precisa, prometeu) e o ciclo de vida deles. |
 | arcos-narrativos.js | 232 | 22.3 | 7 | 2 | sim | Motor narrativo — v4.71 · P07-A-01: arcos narrativos simultâneos, de vários tipos e escalas (seções 62 e 63). |
-| causal.js | 232 | 25.4 | 5 | 4 | sim | Fase 5 · grafo causal e consequências em cascata (seções 30 e 31 da especificação v4). |
+| causal.js | 232 | 25.5 | 5 | 4 | sim | Fase 5 · grafo causal e consequências em cascata (seções 30 e 31 da especificação v4). |
 | morfologia.js | 231 | 18.8 | 13 | 10 | sim | Fase 6 · morfologia do português do Brasil (seção 36: verbos irregulares e particularidades do PB). |
 | serializacao.js | 222 | 20.8 | 12 | 33 | sim | Motor narrativo — v4.3 · Serialização de grafos de estado (P02-D, BUG-030). |
 | combinacoes.js | 220 | 19.7 | 10 | 1 | não | Parte 29 · léxico combinatório: com quem cada palavra se combina. |
@@ -120,7 +120,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | emocoes-multitemporais.js | 72 | 6.7 | 3 | 1 | não | Motor narrativo — v4.41 · P05-D: emoções em quatro escalas de tempo, avaliação OCC e regulação (seção 49). |
 | intencoes.js | 67 | 4.5 | 1 | 2 | não | Motor narrativo — v1.8 · Leitor de intenções (objetivos em qualquer texto). |
 | replanejamento.js | 66 | 5.5 | 2 | 1 | não | Motor narrativo — v4.40 · P06-E: replanejamento autônomo (seção 59). |
-| orcamentos.js | 63 | 4.3 | 5 | 0 | não | Motor narrativo — v5.27 · P15-D-01: orçamentos adaptativos por subsistema, com comportamento seguro. |
+| orcamentos.js | 63 | 4.3 | 5 | 2 | sim | Motor narrativo — v5.27 · P15-D-01: orçamentos adaptativos por subsistema, com comportamento seguro. |
 | registro.js | 62 | 1.7 | 3 | 2 | não | T7 · Registro de detectores. |
 | tempo.js | 59 | 4.5 | 5 | 3 | sim | Motor narrativo — v2.3 · Relógio da história e distâncias (Parte 27, T1–T6, P1). |
 | correferencia.js | 57 | 3.6 | 2 | 2 | não | Motor narrativo — v1.6 · Correferência: quem é "ele", "ela", "o albino", "a ladra". |

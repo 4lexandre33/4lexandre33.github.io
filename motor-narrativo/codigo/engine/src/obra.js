@@ -18,13 +18,14 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '5.26.0';
+export const VERSAO_CHECKPOINT = '5.27.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario, adaptarDados } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
 import { UNIVERSO_PADRAO, PROTAGONISTA_PILOTO, FAMILIA_PILOTO, TERMOS_DO_PROTAGONISTA, TERMOS_DA_FAMILIA, NOMES_PILOTO, PLANO_PILOTO } from './piloto.js';
 import { criarAplicador } from './aprendizado.js';
 import { validarLimites } from './limites.js';
+import { criarOrcamentos } from './orcamentos.js';
 import { hashTexto, VERSAO_SALVO } from './memoria.js';
 import { gerarPersonagem, compor, comporSituacao, premissaDaSituacao } from './criatividade.js';
 import { exportarViajante, frasesDeChegada, avaliarCanone, aplicarCanoneAoPlano } from './multiverso.js';
@@ -340,6 +341,7 @@ export function* gerarObra(opcoes = {}) {
   // v4.0 · multiverso: um viajante (adaptarViajante) assume o papel de protagonista levando identidade e poderes adaptados
   const LIMV = validarLimites(opcoes.limites); if (LIMV.erros.length) throw new Error('limites inválidos: ' + LIMV.erros.join('; '));
   const LIM = LIMV.limites; // v4.0 · seção 68
+  const ORC = opcoes.orcamentos ? criarOrcamentos(opcoes.orcamentos, { relogio: opcoes.relogioOrcamento || Date.now }) : null; // v5.27 · P15-D-01
   const VIAJ = opcoes.viajante || null;
   // v4.59 · BUG-022: o que o viajante trouxe e ainda funciona: um nome do léxico (ou um nome feito na hora, com o mesmo formato)
   const PERTENCES = (VIAJ?.inventario || []).map((x) => (typeof x === 'string' ? { nome: x, funciona: true } : x)).filter((x) => x?.nome && x.funciona !== false).map((x) => NOMES_PROSA.find((n) => n.s === x.nome) || { g: /a$|ção$|dade$|gem$/.test(x.nome.split(' ')[0]) ? 'f' : 'm', s: x.nome, p: x.nome.replace(/^(\S+)/, '$1s'), cl: ['peq', 'mini'], amb: ['*'] });
@@ -825,7 +827,7 @@ export function* gerarObra(opcoes = {}) {
     objLidos: [() => objLidos, (x) => { objLidos = x; }], sitRef: [() => sitRef, (x) => { sitRef = x; }], capAtual: [() => capAtual, (x) => { capAtual = x; }],
     barradosK3: [() => barradosK3, (x) => { barradosK3 = x; }], local: [() => local, (x) => { local = x; }], arquivadosAte: [() => arquivadosAte, (x) => { arquivadosAte = x; }], compactadosAte: [() => compactadosAte, (x) => { compactadosAte = x; }],
     ...Object.fromEntries(Object.entries(RNGS).map(([k, r]) => ['rng:' + k, escalarRng(r)])) });
-  const SISTEMAS = { NUC, MEM, AG, NI, GC, CAS, E, AF, MOT, OB, SG, ARC, DIM, LI, PN, MOTIVO_NARRADO, ...(THM ? { THM } : {}), ...(PAR ? { PAR } : {}), ...(HR ? { HR } : {}), ...(PMEM ? { MEMP, PMEM } : {}), DISC, DLG, DIV, FOC, G, MW, REL, RD, MT, ...(APR ? { APR } : {}), ...(FRIO ? { FRIO } : {}), OBRA: ESTADO_OBRA };
+  const SISTEMAS = { NUC, MEM, AG, NI, GC, CAS, E, AF, MOT, OB, SG, ARC, DIM, LI, PN, MOTIVO_NARRADO, ...(THM ? { THM } : {}), ...(PAR ? { PAR } : {}), ...(HR ? { HR } : {}), ...(PMEM ? { MEMP, PMEM } : {}), DISC, DLG, DIV, FOC, G, MW, REL, RD, MT, ...(APR ? { APR } : {}), ...(FRIO ? { FRIO } : {}), ...(ORC ? { ORC } : {}), OBRA: ESTADO_OBRA };
   const CKA = Math.max(0, Math.floor(Number(opcoes.checkpointACada) || 0));
   const CTRL = opcoes.controle || null; // v4.3: { checkpoint, parar } — pedido do chamador (ex.: botão parar do site)
   const CKP = !(CKA || opcoes.retomar || CTRL) ? null : criarCheckpointer({ sistemas: SISTEMAS, estaticos: dadosDoMotor(), classes: { Objetivos }, versao: VERSAO_CHECKPOINT, referencias: { classe: resolverClasse }, fabricas: { ...FAB, ...E.FABRICAS, ...SG.FABRICAS, ...AG.FABRICAS, ...NI.FABRICAS } });
@@ -889,8 +891,8 @@ export function* gerarObra(opcoes = {}) {
     }
     THM?.registrarPlano(c + 1, pc.cenas, pc.metodo || null); // v4.83 · P07-G-01: o tema lê as cenas que o capítulo vai de fato ter (piloto, saga ou planejador)
     // Fase 4: o mundo anda antes do capítulo; quem o plano do capítulo traz é simulado em detalhe
-    { const js = JSON.stringify(pc); AG.simular(c + 1, { relevantes: Object.keys(P).filter((id) => id !== 'G' && js.includes(`"${id}"`)) }); }
-    if (!EXP.semNarrativa) CAS.aplicar(c + 1); else CAS.observar(c + 1);
+    { const js = JSON.stringify(pc); const rel = Object.keys(P).filter((id) => id !== 'G' && js.includes(`"${id}"`)); const sim = (nv) => AG.simular(c + 1, { relevantes: nv === 0 ? rel : nv === 1 ? rel.slice(0, 2) : [] }); if (ORC) ORC.medir('agentes', c + 1, sim); else sim(0); }
+    if (!EXP.semNarrativa) { if (ORC) ORC.medir('cascata', c + 1, (nv) => CAS.aplicar(c + 1, nv ? { limite: nv === 1 ? Math.max(1, Math.floor(LIM.cascataPorCapitulo / 2)) : 1 } : {})); else CAS.aplicar(c + 1); } else CAS.observar(c + 1);
     garantirMisterio();
     function garantirMisterio() { if (NI.misterios.some((m) => m.id === 'mandante') || !(E.O.lista.some((g) => g.chave === 'mandante') || (E.mundo.pistas || 0) > 0)) return; // o mistério nasce com a pergunta (ou com a primeira pista)
       NI.criarMisterio({ id: 'mandante', pergunta: 'quem pagou o assassino', verdade: 'X', pistas: PISTAS, suspeitos: ['X', 'A', 'ramo'], envolvidos: ['A2', 'X'], conhecedores: ['X', 'A2'], implica: fabricar(FAB, 'implicaMandante') });
@@ -1865,7 +1867,8 @@ export function* gerarObra(opcoes = {}) {
       let pont;
       if (!EXP.semCritica && !EXP.semRevisao) {
         const estourou = LIM.msPorCapitulo && Date.now() - OBS.t0Cap > LIM.msPorCapitulo; if (estourou) OBS.orcamentoEstourado++;
-        const rv = revisarCapitulo(capC, { est: estCrit, montar, P, maxRodadas: estourou ? 0 : LIM.rodadasRevisao, evitar: EXP.semSaturacao ? null : saturada, eventoDe: (id) => { const e = NUC.eventoPorId(id); return e ? { tipo: e.tipo, objetoNome: e.papeis?.objeto ? NUC.entidadePorId?.(e.papeis.objeto)?.nome : undefined } : null; } });
+        const revisar = (nv) => revisarCapitulo(capC, { est: estCrit, montar, P, maxRodadas: estourou || nv >= 2 ? 0 : Math.max(0, LIM.rodadasRevisao - nv), evitar: EXP.semSaturacao ? null : saturada, eventoDe: (id) => { const e = NUC.eventoPorId(id); return e ? { tipo: e.tipo, objetoNome: e.papeis?.objeto ? NUC.entidadePorId?.(e.papeis.objeto)?.nome : undefined } : null; } });
+        const rv = ORC ? ORC.medir('revisao', c + 1, revisar) : revisar(0); /* v5.27 · P15-D-01 */
         { const R = (CRIT.revisao.reconciliados ||= { mantida: 0, removida: 0, desfeita: 0, conferida: 0, perdidos: 0 }); for (const x of rv.reconciliados) R[x.acao] = (R[x.acao] || 0) + 1; R.perdidos += rv.eventosPerdidos.length; } // v4.58 · BUG-020
         frases.splice(0, frases.length, ...rv.frases); if (!EXP.semSaturacao) for (const f of frases) if (f.revisao && f.texto) marcarSaturacao(f.texto); texto = rv.texto; /* v5.2: a explicação da falsa pista que a revisão tirou deixa de contar como narrada */ for (const mx of NI.misterios) for (const ex of mx.explicacoes || []) if (ex.narrada === c + 1 && ex.textoNarrado && !texto.includes(ex.textoNarrado.slice(0, 40))) { ex.narrada = null; cont.explicacoesTiradasNaRevisao = (cont.explicacoesTiradasNaRevisao || 0) + 1; } palavras = frases.reduce((a, f) => a + (f.tipo === 'quebra' ? 0 : contar(f.texto)), 0);
         for (const e of rv.edicoes) { const k = e.revertida ? 'revertidas' : e.passo; CRIT.revisao.edicoes[k] = (CRIT.revisao.edicoes[k] || 0) + 1; if (!e.revertida) CRIT.revisao.porCodigo[e.codigo] = (CRIT.revisao.porCodigo[e.codigo] || 0) + 1; }
@@ -2029,7 +2032,7 @@ export function* gerarObra(opcoes = {}) {
   const criatividade = { figurantesNomeados: CRIA ? CRIA.gerados.map(({ nome, genero, oficio, funcao, origem, regras }) => ({ nome, genero, oficio, funcao, origem, regras })) : null, ideias: compor({ P, U, rnd: gerador(String(opcoes.semente ?? 'obra') + '|ideias'), n: 3 }) };
   const aprendizado = APR ? { versao: APR.versao, construcoesRejeitadas: APR.rejeitadas, regras: APR.regras, ...APR.stats } : null;
   const totMs = OBS.porCapitulo.reduce((x, y) => x + y.ms, 0);
-  const observabilidade = { limites: LIM, tempoTotalMs: totMs, msPorCapitulo: +(totMs / Math.max(1, OBS.porCapitulo.length)).toFixed(0), fases: OBS.fases, porCapitulo: OBS.porCapitulo.slice(-200), memoriaMB: OBS.memoriaMB, rejeicoesPorMotivo: OBS.motivos, rejeitadasAmostra: OBS.rejeitadas, inspetor: JSON.parse(JSON.stringify(OBS.inspetor)), orcamentoEstourado: OBS.orcamentoEstourado, vazamentos: OBS.vazamentos ? { ...OBS.vazamentos, emissoes: emissoesEmTentativa } : null, capitulosArquivados: OBS.arquivados, snapshots: OBS.snapshots, hashes: HASHES, eventos: NUC.totalEventos(), ...(JANELA_MEM ? { janelaMemoria: JANELA_MEM, paginas: OBS.paginas || 0, eventosPaginados: OBS.eventosPaginados || 0, relacoesPaginadas: OBS.relacoesPaginadas || 0, episodiosNoFrio: OBS.episodiosNoFrio || 0, memoriasNoFrio: OBS.memoriasNoFrio || 0, frio: FRIO?.estatisticas() || null } : {}), ...(OBS.retomadaEm != null ? { retomadaEm: OBS.retomadaEm } : {}), checkpoints: OBS.checkpoints || 0, ...(opcoes.auditarFontes ? { fontes: FONTES } : {}) };
+  const observabilidade = { limites: LIM, orcamentos: ORC ? ORC.exportar() : null, /* P15-D-01 */ tempoTotalMs: totMs, msPorCapitulo: +(totMs / Math.max(1, OBS.porCapitulo.length)).toFixed(0), fases: OBS.fases, porCapitulo: OBS.porCapitulo.slice(-200), memoriaMB: OBS.memoriaMB, rejeicoesPorMotivo: OBS.motivos, rejeitadasAmostra: OBS.rejeitadas, inspetor: JSON.parse(JSON.stringify(OBS.inspetor)), orcamentoEstourado: OBS.orcamentoEstourado, vazamentos: OBS.vazamentos ? { ...OBS.vazamentos, emissoes: emissoesEmTentativa } : null, capitulosArquivados: OBS.arquivados, snapshots: OBS.snapshots, hashes: HASHES, eventos: NUC.totalEventos(), ...(JANELA_MEM ? { janelaMemoria: JANELA_MEM, paginas: OBS.paginas || 0, eventosPaginados: OBS.eventosPaginados || 0, relacoesPaginadas: OBS.relacoesPaginadas || 0, episodiosNoFrio: OBS.episodiosNoFrio || 0, memoriasNoFrio: OBS.memoriasNoFrio || 0, frio: FRIO?.estatisticas() || null } : {}), ...(OBS.retomadaEm != null ? { retomadaEm: OBS.retomadaEm } : {}), checkpoints: OBS.checkpoints || 0, ...(opcoes.auditarFontes ? { fontes: FONTES } : {}) };
   const multiverso = VIAJ ? { viajante: VIAJ.identidade.nome, origem: VIAJ.origem.nome, destino: U.nome, relatorio: VIAJ.relatorio } : null;
   const canone = { ...avaliarCanone(U.eventosCanonicos, capitulos, { nivel: NIVEL_CANONE }), inseridosNoPlano: CANONE_PLANO.inseridos };
   for (const x of capitulos) if (x.frioCap) { Object.assign(x, FRIO.ler('cap', x.numero)); delete x.frioCap; } // v4.12: o resumo final volta inteiro

@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-23 · v5.27.0 · Especificação mestra v6, incremento 127 (quando o computador é lento)
+
+Agora dá para dar um limite de tempo por capítulo a três partes pesadas do motor: os personagens agindo fora de cena, as consequências em cadeia e a revisão do texto. Se uma delas passar do limite, ela termina o capítulo normalmente e no seguinte trabalha menos (simula menos personagens com detalhe, aplica menos consequências, revisa menos). Quando volta a caber no tempo, volta ao normal aos poucos. A história nunca trava nem fica pela metade, e cada ajuste fica anotado. Sem limite, nada muda.
+
 ## 2026-12-23 · v5.26.0 · Especificação mestra v6, incremento 126 (testes de enredo e conferência das contas)
 
 Dois reforços de segurança, sem mudar as histórias. O primeiro é uma bateria que gera três obras diferentes e confere que cada uma tem o que um enredo precisa: apresentação, escalada, clímax, desfecho, respiros, mistérios com pistas, coisas plantadas que voltam, tramas em paralelo e tramas que dormem e voltam. Confere também que a tensão sobe e desce sem ficar presa no alto, e que as histórias não seguem todas a mesma curva. O segundo é uma conferência das contas do motor (chances, pesos, emoções, tensão…) com valores absurdos. Ela achou uma conta que travava para sempre com um valor inválido e nove que deixavam passar "não é um número". Todas foram corrigidas.

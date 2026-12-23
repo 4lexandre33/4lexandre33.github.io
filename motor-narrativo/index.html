@@ -486,6 +486,7 @@ var MotorNarrativo = (() => {
     CRITERIOS_CRIATURA: () => CRITERIOS_CRIATURA,
     CRITERIOS_NARRADOR: () => CRITERIOS_NARRADOR,
     CRITICOS: () => CRITICOS,
+    DEGRADACAO: () => DEGRADACAO,
     DESEJOS: () => DESEJOS,
     DETECTORES: () => DETECTORES,
     DEVER_MINIMO: () => DEVER_MINIMO,
@@ -558,6 +559,7 @@ var MotorNarrativo = (() => {
     NIVEIS_ARCO: () => NIVEIS_ARCO,
     NIVEIS_HABILIDADE: () => NIVEIS_HABILIDADE,
     NIVEIS_HTN: () => NIVEIS_HTN,
+    NIVEL_MAXIMO: () => NIVEL_MAXIMO,
     NOMES_DIMENSAO: () => NOMES_DIMENSAO,
     NOMES_FORMAS: () => NOMES_FORMAS,
     NOMES_PILOTO: () => NOMES_PILOTO,
@@ -615,6 +617,7 @@ var MotorNarrativo = (() => {
     SINAIS: () => SINAIS,
     SONDAS: () => SONDAS,
     SUBSISTEMAS_DECISAO: () => SUBSISTEMAS_DECISAO,
+    SUBSISTEMAS_ORCAMENTO: () => SUBSISTEMAS_ORCAMENTO,
     SX: () => sintaxe_exports,
     SemEspaco: () => SemEspaco,
     TAXONOMIA: () => TAXONOMIA,
@@ -807,6 +810,7 @@ var MotorNarrativo = (() => {
     criarNarrativa: () => criarNarrativa,
     criarNucleo: () => criarNucleo,
     criarObstaculos: () => criarObstaculos,
+    criarOrcamentos: () => criarOrcamentos,
     criarParalelos: () => criarParalelos,
     criarPendenciasDeAcordo: () => criarPendenciasDeAcordo,
     criarPerguntasNarrativas: () => criarPerguntasNarrativas,
@@ -1083,6 +1087,7 @@ var MotorNarrativo = (() => {
     validarHistorico: () => validarHistorico,
     validarLimites: () => validarLimites,
     validarOperador: () => validarOperador,
+    validarOrcamentos: () => validarOrcamentos,
     validarPacote: () => validarPacote,
     validarPlanoHTN: () => validarPlanoHTN,
     validarProposicao: () => validarProposicao,
@@ -3859,7 +3864,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.26.0";
+  var VERSAO = "5.27.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -19295,7 +19300,7 @@ N11.extincao 0.5: sumir desaparecer
         }
       }
     }
-    function aplicar(cap6) {
+    function aplicar(cap6, { limite = porCapitulo } = {}) {
       observar(cap6);
       let n = 0;
       for (let guarda = 0; guarda < 4; guarda++) {
@@ -19303,7 +19308,7 @@ N11.extincao 0.5: sumir desaparecer
         if (!vence.length) break;
         for (const p of vence) {
           pendentes.splice(pendentes.indexOf(p), 1);
-          if (n >= porCapitulo) {
+          if (n >= limite) {
             bloqueadas.limite++;
             continue;
           }
@@ -25229,6 +25234,68 @@ ${corpo.join("\n\n")}`;
     };
   }
 
+  // engine/src/orcamentos.js
+  var SUBSISTEMAS_ORCAMENTO = Object.freeze(["agentes", "cascata", "revisao"]);
+  var DEGRADACAO = Object.freeze({
+    agentes: ["todos os relevantes simulam com detalhe", "só os 2 primeiros relevantes simulam com detalhe", "ninguém simula com detalhe (todos resumidos)"],
+    cascata: ["consequências até o limite do capítulo", "metade das consequências por capítulo", "só 1 consequência por capítulo"],
+    revisao: ["todas as rodadas de revisão", "uma rodada a menos", "revisão pulada"]
+  });
+  var NIVEL_MAXIMO = 2;
+  function validarOrcamentos(pedidos = {}) {
+    const orcamentos = {};
+    const erros = [];
+    for (const [k, v2] of Object.entries(pedidos || {})) {
+      if (!SUBSISTEMAS_ORCAMENTO.includes(k)) {
+        erros.push(`subsistema sem orçamento: ${k} (conhecidos: ${SUBSISTEMAS_ORCAMENTO.join(", ")})`);
+        continue;
+      }
+      if (typeof v2 !== "number" || !Number.isFinite(v2) || v2 < 0 || v2 > 6e5) {
+        erros.push(`orçamento de ${k} deve ser um número de 0 a 600000 ms (recebido: ${v2})`);
+        continue;
+      }
+      if (v2 > 0) orcamentos[k] = v2;
+    }
+    return { orcamentos, erros };
+  }
+  function criarOrcamentos(pedidos = {}, { relogio = Date.now, folga = 3 } = {}) {
+    const { orcamentos, erros } = validarOrcamentos(pedidos);
+    if (erros.length) throw new Error("orçamentos inválidos: " + erros.join("; "));
+    const est = Object.fromEntries(SUBSISTEMAS_ORCAMENTO.map((s) => [s, { nivel: 0, dentro: 0, estouros: 0, gastoTotal: 0, medicoes: 0 }]));
+    const registro = [];
+    const nivel = (sub2) => orcamentos[sub2] ? est[sub2].nivel : 0;
+    function medir(sub2, cap6, fn) {
+      if (!orcamentos[sub2]) return fn(0);
+      const e = est[sub2];
+      const n = e.nivel;
+      const t0 = relogio();
+      const r = fn(n);
+      const gasto = Math.max(0, relogio() - t0);
+      e.gastoTotal += gasto;
+      e.medicoes++;
+      if (gasto > orcamentos[sub2]) {
+        e.estouros++;
+        e.dentro = 0;
+        if (e.nivel < NIVEL_MAXIMO) {
+          e.nivel++;
+          registro.push({ cap: cap6, subsistema: sub2, gasto, orcamento: orcamentos[sub2], de: n, para: e.nivel, efeito: DEGRADACAO[sub2][e.nivel], motivo: "estourou o orçamento" });
+        } else registro.push({ cap: cap6, subsistema: sub2, gasto, orcamento: orcamentos[sub2], de: n, para: n, efeito: DEGRADACAO[sub2][n], motivo: "estourou no nível mais baixo (continua degradado, sem parar)" });
+      } else if (e.nivel > 0 && ++e.dentro >= folga) {
+        e.dentro = 0;
+        e.nivel--;
+        registro.push({ cap: cap6, subsistema: sub2, gasto, orcamento: orcamentos[sub2], de: n, para: e.nivel, efeito: DEGRADACAO[sub2][e.nivel], motivo: `${folga} capítulos dentro do orçamento` });
+      }
+      if (registro.length > 200) registro.splice(0, registro.length - 200);
+      return r;
+    }
+    return exporEstado({
+      nivel,
+      medir,
+      orcamentos,
+      exportar: () => ({ orcamentos: { ...orcamentos }, niveis: Object.fromEntries(SUBSISTEMAS_ORCAMENTO.map((s) => [s, nivel(s)])), porSubsistema: Object.fromEntries(Object.entries(est).filter(([s]) => orcamentos[s]).map(([s, e]) => [s, { estouros: e.estouros, medicoes: e.medicoes, gastoMedio: e.medicoes ? +(e.gastoTotal / e.medicoes).toFixed(1) : 0 }])), registro: registro.slice(-50).map((x) => ({ ...x })) })
+    }, { est, registro });
+  }
+
   // engine/src/memoria.js
   var PESOS_RELEVANCIA = { sim: 0.3, imp: 0.2, emo: 0.15, ctx: 0.15, rec: 0.1, pend: 0.1 };
   var PESOS_LEMBRANCA = Object.freeze({ ...PESOS_RELEVANCIA, sim: PESOS_RELEVANCIA.sim + PESOS_RELEVANCIA.rec, rec: 0 });
@@ -28655,7 +28722,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "5.26.0";
+  var VERSAO_CHECKPOINT = "5.27.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v2) => verboDoMundo(v2.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v2) => !verboDoMundo(v2.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -28801,6 +28868,7 @@ estudar de perto||peq fixo
     const LIMV = validarLimites(opcoes.limites);
     if (LIMV.erros.length) throw new Error("limites inválidos: " + LIMV.erros.join("; "));
     const LIM = LIMV.limites;
+    const ORC = opcoes.orcamentos ? criarOrcamentos(opcoes.orcamentos, { relogio: opcoes.relogioOrcamento || Date.now }) : null;
     const VIAJ = opcoes.viajante || null;
     const PERTENCES = (VIAJ?.inventario || []).map((x) => typeof x === "string" ? { nome: x, funciona: true } : x).filter((x) => x?.nome && x.funciona !== false).map((x) => NOMES.find((n) => n.s === x.nome) || { g: /a$|ção$|dade$|gem$/.test(x.nome.split(" ")[0]) ? "f" : "m", s: x.nome, p: x.nome.replace(/^(\S+)/, "$1s"), cl: ["peq", "mini"], amb: ["*"] });
     const U = VIAJ ? { ...U0, tecnicas: { ...U0.tecnicas, G: tecnicasDoViajante(VIAJ) }, termos: termosComViajante(U0, VIAJ) } : U0;
@@ -29840,7 +29908,7 @@ estudar de perto||peq fixo
       }],
       ...Object.fromEntries(Object.entries(RNGS).map(([k, r]) => ["rng:" + k, escalarRng(r)]))
     });
-    const SISTEMAS = { NUC, MEM, AG: AG2, NI, GC, CAS, E: E2, AF, MOT, OB, SG, ARC, DIM: DIM2, LI, PN, MOTIVO_NARRADO, ...THM ? { THM } : {}, ...PAR ? { PAR } : {}, ...HR ? { HR } : {}, ...PMEM ? { MEMP, PMEM } : {}, DISC, DLG, DIV, FOC, G: G2, MW, REL: REL2, RD, MT, ...APR ? { APR } : {}, ...FRIO ? { FRIO } : {}, OBRA: ESTADO_OBRA };
+    const SISTEMAS = { NUC, MEM, AG: AG2, NI, GC, CAS, E: E2, AF, MOT, OB, SG, ARC, DIM: DIM2, LI, PN, MOTIVO_NARRADO, ...THM ? { THM } : {}, ...PAR ? { PAR } : {}, ...HR ? { HR } : {}, ...PMEM ? { MEMP, PMEM } : {}, DISC, DLG, DIV, FOC, G: G2, MW, REL: REL2, RD, MT, ...APR ? { APR } : {}, ...FRIO ? { FRIO } : {}, ...ORC ? { ORC } : {}, OBRA: ESTADO_OBRA };
     const CKA = Math.max(0, Math.floor(Number(opcoes.checkpointACada) || 0));
     const CTRL = opcoes.controle || null;
     const CKP = !(CKA || opcoes.retomar || CTRL) ? null : criarCheckpointer({ sistemas: SISTEMAS, estaticos: dadosDoMotor(), classes: { Objetivos }, versao: VERSAO_CHECKPOINT, referencias: { classe: resolver }, fabricas: { ...FAB, ...E2.FABRICAS, ...SG.FABRICAS, ...AG2.FABRICAS, ...NI.FABRICAS } });
@@ -30028,10 +30096,15 @@ estudar de perto||peq fixo
       THM?.registrarPlano(c2 + 1, pc.cenas, pc.metodo || null);
       {
         const js = JSON.stringify(pc);
-        AG2.simular(c2 + 1, { relevantes: Object.keys(P4).filter((id) => id !== "G" && js.includes(`"${id}"`)) });
+        const rel3 = Object.keys(P4).filter((id) => id !== "G" && js.includes(`"${id}"`));
+        const sim = (nv) => AG2.simular(c2 + 1, { relevantes: nv === 0 ? rel3 : nv === 1 ? rel3.slice(0, 2) : [] });
+        if (ORC) ORC.medir("agentes", c2 + 1, sim);
+        else sim(0);
       }
-      if (!EXP.semNarrativa) CAS.aplicar(c2 + 1);
-      else CAS.observar(c2 + 1);
+      if (!EXP.semNarrativa) {
+        if (ORC) ORC.medir("cascata", c2 + 1, (nv) => CAS.aplicar(c2 + 1, nv ? { limite: nv === 1 ? Math.max(1, Math.floor(LIM.cascataPorCapitulo / 2)) : 1 } : {}));
+        else CAS.aplicar(c2 + 1);
+      } else CAS.observar(c2 + 1);
       garantirMisterio();
       const noticiasCap = /* @__PURE__ */ new Set();
       const mortosNoInicio = new Set(Object.keys(P4).filter((k) => P4[k].vivo === false));
@@ -32321,10 +32394,11 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
         if (!EXP.semCritica && !EXP.semRevisao) {
           const estourou = LIM.msPorCapitulo && Date.now() - OBS.t0Cap > LIM.msPorCapitulo;
           if (estourou) OBS.orcamentoEstourado++;
-          const rv = revisarCapitulo(capC, { est: estCrit, montar, P: P4, maxRodadas: estourou ? 0 : LIM.rodadasRevisao, evitar: EXP.semSaturacao ? null : saturada, eventoDe: (id) => {
+          const revisar = (nv) => revisarCapitulo(capC, { est: estCrit, montar, P: P4, maxRodadas: estourou || nv >= 2 ? 0 : Math.max(0, LIM.rodadasRevisao - nv), evitar: EXP.semSaturacao ? null : saturada, eventoDe: (id) => {
             const e = NUC.eventoPorId(id);
             return e ? { tipo: e.tipo, objetoNome: e.papeis?.objeto ? NUC.entidadePorId?.(e.papeis.objeto)?.nome : void 0 } : null;
           } });
+          const rv = ORC ? ORC.medir("revisao", c2 + 1, revisar) : revisar(0);
           {
             const R3 = (_a = CRIT.revisao).reconciliados || (_a.reconciliados = { mantida: 0, removida: 0, desfeita: 0, conferida: 0, perdidos: 0 });
             for (const x of rv.reconciliados) R3[x.acao] = (R3[x.acao] || 0) + 1;
@@ -32691,7 +32765,29 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
     const criatividade = { figurantesNomeados: CRIA ? CRIA.gerados.map(({ nome, genero, oficio, funcao, origem, regras }) => ({ nome, genero, oficio, funcao, origem, regras })) : null, ideias: compor({ P: P4, U, rnd: gerador(String(opcoes.semente ?? "obra") + "|ideias"), n: 3 }) };
     const aprendizado = APR ? { versao: APR.versao, construcoesRejeitadas: APR.rejeitadas, regras: APR.regras, ...APR.stats } : null;
     const totMs = OBS.porCapitulo.reduce((x, y) => x + y.ms, 0);
-    const observabilidade = { limites: LIM, tempoTotalMs: totMs, msPorCapitulo: +(totMs / Math.max(1, OBS.porCapitulo.length)).toFixed(0), fases: OBS.fases, porCapitulo: OBS.porCapitulo.slice(-200), memoriaMB: OBS.memoriaMB, rejeicoesPorMotivo: OBS.motivos, rejeitadasAmostra: OBS.rejeitadas, inspetor: JSON.parse(JSON.stringify(OBS.inspetor)), orcamentoEstourado: OBS.orcamentoEstourado, vazamentos: OBS.vazamentos ? { ...OBS.vazamentos, emissoes: emissoesEmTentativa } : null, capitulosArquivados: OBS.arquivados, snapshots: OBS.snapshots, hashes: HASHES, eventos: NUC.totalEventos(), ...JANELA_MEM ? { janelaMemoria: JANELA_MEM, paginas: OBS.paginas || 0, eventosPaginados: OBS.eventosPaginados || 0, relacoesPaginadas: OBS.relacoesPaginadas || 0, episodiosNoFrio: OBS.episodiosNoFrio || 0, memoriasNoFrio: OBS.memoriasNoFrio || 0, frio: FRIO?.estatisticas() || null } : {}, ...OBS.retomadaEm != null ? { retomadaEm: OBS.retomadaEm } : {}, checkpoints: OBS.checkpoints || 0, ...opcoes.auditarFontes ? { fontes: FONTES2 } : {} };
+    const observabilidade = {
+      limites: LIM,
+      orcamentos: ORC ? ORC.exportar() : null,
+      /* P15-D-01 */
+      tempoTotalMs: totMs,
+      msPorCapitulo: +(totMs / Math.max(1, OBS.porCapitulo.length)).toFixed(0),
+      fases: OBS.fases,
+      porCapitulo: OBS.porCapitulo.slice(-200),
+      memoriaMB: OBS.memoriaMB,
+      rejeicoesPorMotivo: OBS.motivos,
+      rejeitadasAmostra: OBS.rejeitadas,
+      inspetor: JSON.parse(JSON.stringify(OBS.inspetor)),
+      orcamentoEstourado: OBS.orcamentoEstourado,
+      vazamentos: OBS.vazamentos ? { ...OBS.vazamentos, emissoes: emissoesEmTentativa } : null,
+      capitulosArquivados: OBS.arquivados,
+      snapshots: OBS.snapshots,
+      hashes: HASHES,
+      eventos: NUC.totalEventos(),
+      ...JANELA_MEM ? { janelaMemoria: JANELA_MEM, paginas: OBS.paginas || 0, eventosPaginados: OBS.eventosPaginados || 0, relacoesPaginadas: OBS.relacoesPaginadas || 0, episodiosNoFrio: OBS.episodiosNoFrio || 0, memoriasNoFrio: OBS.memoriasNoFrio || 0, frio: FRIO?.estatisticas() || null } : {},
+      ...OBS.retomadaEm != null ? { retomadaEm: OBS.retomadaEm } : {},
+      checkpoints: OBS.checkpoints || 0,
+      ...opcoes.auditarFontes ? { fontes: FONTES2 } : {}
+    };
     const multiverso = VIAJ ? { viajante: VIAJ.identidade.nome, origem: VIAJ.origem.nome, destino: U.nome, relatorio: VIAJ.relatorio } : null;
     const canone = { ...avaliarCanone(U.eventosCanonicos, capitulos, { nivel: NIVEL_CANONE }), inseridosNoPlano: CANONE_PLANO.inseridos };
     for (const x of capitulos) if (x.frioCap) {

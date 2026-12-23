@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.26.0
+- **Versão do motor:** 5.27.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-23T18:51:42.703Z
+- **Grafo gerado em:** 2026-12-23T19:37:20.825Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 302 de 417
+- **Concluídas:** 303 de 417
 - **Requisitos:** 206, satisfeitos 149 (72,3%)
-- **Por estado:** concluida 302 · pendente 114 · implementada 1
+- **Por estado:** concluida 303 · pendente 113 · implementada 1
 
 ## Como usar (Claude Code)
 
@@ -41,7 +41,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [ ] | [P12](#fase-p12) | CRIATIVIDADE COMBINATÓRIA E PROBABILIDADES | 8 | 2 |
 | [ ] | [P13](#fase-p13) | UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO | 13 | 3 |
 | [ ] | [P14](#fase-p14) | APRENDIZADO E ADAPTAÇÃO | 6 | 0 |
-| [ ] | [P15](#fase-p15) | ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO | 18 | 10 |
+| [ ] | [P15](#fase-p15) | ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO | 18 | 11 |
 | [ ] | [P16](#fase-p16) | TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA | 19 | 7 |
 | [ ] | [P17](#fase-p17) | AUDITORIA FINAL E CONCLUSÃO INTEGRAL | 8 | 0 |
 | [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 37 |
@@ -55,7 +55,6 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - [ ] `P11-C-01` (P1) seleção lexicográfica: restrições antes de preferências
 - [ ] `P13-B-01` (P1) pastas generos/, premissas/, sistemas/ e estilos/
 - [ ] `P15-A-01` (P1) obra.js dividido por responsabilidade com contratos
-- [ ] `P15-D-01` (P1) orçamentos adaptativos por subsistema com comportamento seguro
 - [ ] `KB-B-01` (P2) valência e frames verbais a partir das bases existentes
 - [ ] `KB-C-01` (P2) relações conceituais integradas à recuperação e à desambiguação
 - [ ] `KB-D-01` (P2) bibliotecas de situações, conflitos e dilemas com pré-condições
@@ -11407,7 +11406,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P15
 
-**ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO** — 10 de 18 tarefas concluídas.
+**ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO** — 11 de 18 tarefas concluídas.
 
 ### [ ] P15-A · Refatoração arquitetural de obra.js
 
@@ -11774,7 +11773,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 5
 - **Seções da especificação mestra:** 123
 - **Descrição:** Controle combinatório adaptativo — requisitos: CONTROLE DE EXPLOSÃO COMBINATÓRIA
-- **Dependências:** `P06-A` (concluída), `P01-BUG-015` (concluída), `P15-D-01` (pendente)
+- **Dependências:** `P06-A` (concluída), `P01-BUG-015` (concluída), `P15-D-01` (concluída)
 - **Subtarefas:** `P01-BUG-015`, `P15-D-01`
 - **Requisitos:** `REQ-SEC-123`
 - **Arquivos afetados:** `engine/src/limites.js`
@@ -11792,9 +11791,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:** —
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P15-D-01 · orçamentos adaptativos por subsistema com comportamento seguro
+#### [x] P15-D-01 · orçamentos adaptativos por subsistema com comportamento seguro
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P15-D-01`
 - **Tipo:** subtarefa
 - **Fase:** P15 — ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO
@@ -11810,14 +11809,15 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/limites.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] orçamento estourado degrada com registro, nunca trava ou corrompe
+  - [x] orçamento estourado degrada com registro, nunca trava ou corrompe
 - **Testes obrigatórios:**
-  - [ ] `tests/escala/combinatoria.test.js › orçamentos adaptativos por subsistema com comportamento seguro`
+  - [x] `tests/escala/combinatoria.test.js › orçamentos adaptativos por subsistema com comportamento seguro`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/escala/combinatoria.test.js › orçamentos adaptativos por subsistema com comportamento seguro` (2026-12-23)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 ### [ ] P15-E · Paralelismo determinístico
@@ -16937,6 +16937,7 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 ### 2026-12-23
 
 - [x] `P15-B-01` — teste: `tests/propriedades/matematica.test.js › auditoria de todas as fórmulas listadas na seção 121`
+- [x] `P15-D-01` — teste: `tests/escala/combinatoria.test.js › orçamentos adaptativos por subsistema com comportamento seguro`
 - [x] `P16-C-01` — teste: `tests/narratologia/dramaturgia.test.js › testes de arco, clímax e pagamento`
 - [x] `P16-D-01` — teste: `tests/persistencia/corrupcao.test.js › corrupção e recuperação de salvos e frio`
 - [x] `P18-F` — teste: `tests/agencia/mente-motivacional.test.js › crença sobre desejos e motivos alheios`

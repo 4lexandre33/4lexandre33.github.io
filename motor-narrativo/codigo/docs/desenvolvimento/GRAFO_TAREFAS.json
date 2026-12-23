@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-23T18:51:42.703Z",
+ "gerado": "2026-12-23T19:37:20.825Z",
  "estados": [
   "pendente",
   "pronta",
@@ -17524,8 +17524,14 @@
    ]
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/escala/combinatoria.test.js › orçamentos adaptativos por subsistema com comportamento seguro",
+     "data": "2026-12-23"
+    }
+   ],
    "id": "P15-D-01",
    "fase": "P15",
    "titulo": "orçamentos adaptativos por subsistema com comportamento seguro",

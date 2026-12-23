@@ -2,6 +2,29 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 127 · 2026-12-23 · v5.27.0 · P15-D-01 (orçamentos adaptativos por subsistema)
+
+- **Antes:** havia só um orçamento de tempo global (`msPorCapitulo`). Quando estourava, o capítulo pulava a revisão. Os outros subsistemas caros (agentes fora de cena e cascata de consequências) não tinham orçamento.
+- **O que foi feito:**
+  - **`engine/src/orcamentos.js` (novo):** `criarOrcamentos({ agentes, cascata, revisao }, { relogio })`. Cada subsistema tem um orçamento em ms por capítulo e três níveis:
+    - **agentes:** todos os relevantes com detalhe → só 2 → todos resumidos;
+    - **cascata:** limite do capítulo → metade → 1 consequência;
+    - **revisão:** todas as rodadas → uma a menos → pulada.
+  - **Como reage a um estouro:** o subsistema **não é interrompido**, e o capítulo termina inteiro e consistente. No capítulo seguinte ele desce um nível. Depois de 3 capítulos dentro do orçamento, sobe um nível.
+  - **Registro:** cada mudança guarda o capítulo, o subsistema, o gasto, o orçamento, os níveis antes e depois, o efeito e o motivo. Um estouro no nível mais baixo também é registrado ("continua degradado, sem parar").
+  - **Estado e entrada:** o estado entra no checkpoint. `validarOrcamentos` recusa subsistema desconhecido e valor fora de 0 a 600000 ms.
+  - **`obra.js`:** `opcoes.orcamentos` liga os orçamentos, e `opcoes.relogioOrcamento` permite injetar o relógio. Sem orçamento, nada muda. A exportação é `observabilidade.orcamentos`.
+  - **`causal.js`:** `aplicar(cap, { limite })` aceita um limite menor por capítulo.
+- **Texto:** idêntico sem orçamento e com orçamento folgado (hashes 7e9a7f316c27, 6e65cb8ef11e; piloto cdfc5529). **Memória:** 2,762 MB por estrutura.
+- **Limitação:** o orçamento mede tempo de relógio. Com um orçamento apertado de verdade, o texto passa a depender da velocidade da máquina, o que é inerente a um orçamento de tempo. Para reproduzir uma obra, use o relógio injetado, sem orçamento, ou com orçamento folgado.
+- **Teste:** `tests/escala/combinatoria.test.js › orçamentos adaptativos por subsistema com comportamento seguro`. Verifica:
+  - orçamento folgado dá o mesmo texto de sem orçamento;
+  - estouro constante desce os três subsistemas um nível por capítulo até o mais baixo, registra tudo, e a obra sai inteira;
+  - o salvo é válido, e a retomada de um checkpoint sai idêntica;
+  - caro nos 3 primeiros capítulos e barato depois: degrada e volta, um nível por vez;
+  - orçamento inválido é recusado com motivo.
+- **Suíte:** 583 passaram, mais 2 falhas esperadas.
+
 ## Incremento 126 · 2026-12-23 · v5.26.0 · P16-C-01 (testes de arco, clímax e pagamento) e P15-B-01 (auditoria matemática)
 
 ### P16-C-01 · os casos da seção 130 automatizados

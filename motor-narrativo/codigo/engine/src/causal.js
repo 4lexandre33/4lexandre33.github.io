@@ -197,13 +197,13 @@ export function criarCascata({ nucleo, regras, ctx, rnd, profundidadeMax = 3, po
     }
   }
   /** Aplica o que venceu (até o limite do capítulo); cada aplicação emite um evento e é observada de novo. */
-  function aplicar(cap) {
+  function aplicar(cap, { limite = porCapitulo } = {}) { /* P15-D-01: o orçamento pode baixar o limite do capítulo */
     observar(cap); let n = 0;
     for (let guarda = 0; guarda < 4; guarda++) {
       const vence = pendentes.filter((p) => p.em <= cap).map((p, i) => [p, i]).sort((a, b) => (b[0].regra.prioridade || 0) - (a[0].regra.prioridade || 0) || a[1] - b[1]).map(([p]) => p); if (!vence.length) break; // v4.32 · P06-D-02: prioridade (empate: ordem de chegada)
       for (const p of vence) {
         pendentes.splice(pendentes.indexOf(p), 1);
-        if (n >= porCapitulo) { bloqueadas.limite++; continue; }
+        if (n >= limite) { bloqueadas.limite++; continue; }
         let r = null; try { r = p.regra.efeito(ctx, p.alvo, p, cap) || {}; } catch (err) { r = { erro: String(err.message || err) }; }
         if (r.cancelar) continue;
         n++;
