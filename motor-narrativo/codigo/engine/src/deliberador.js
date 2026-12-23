@@ -46,7 +46,7 @@ export const CRITERIOS_NARRADOR = estenderCriterios({
 /** Critérios de cada tipo de agente. */
 export function criteriosDoTipo(tipo, criterios = CRITERIOS) {
   if (tipo === 'criatura') return CRITERIOS_CRIATURA;
-  if (tipo === 'narrador') return CRITERIOS_NARRADOR;
+  if (tipo === 'narrador') return criterios && criterios !== CRITERIOS ? criterios : CRITERIOS_NARRADOR; // P18-G-01: o diretor dramático passa os seus
   return criterios;
 }
 
@@ -84,7 +84,7 @@ function fonteDaOpcao(o, fontes) {
  */
 export function deliberar(agente, opcoes, { tipo = 'personagem', criterios, fontes = [], base = null, pesoCriterios = 1, empate = 0.03 } = {}) {
   if (!TIPOS_DE_AGENTE.includes(tipo) || tipo === 'coletivo') throw new Error(`deliberar: tipo ${tipo} (o coletivo usa deliberarColetivo)`);
-  const crit = criteriosDoTipo(tipo, criterios); const deveres = tipo === 'narrador' ? [] : deveresDe(agente);
+  const crit = criteriosDoTipo(tipo, criterios); const deveres = tipo === 'narrador' ? [...(agente?.deveres || [])].sort() : deveresDe(agente); // o narrador não tem valores, só as restrições que nunca quebra
   const avs = (opcoes || []).map((o, i) => {
     const av = avaliarOpcao(o, tipo === 'narrador' ? { tracos: {} } : agente || {}, { criterios: crit });
     const viola = violacoesDe(o, deveres); const b = num(base?.[i], 0);

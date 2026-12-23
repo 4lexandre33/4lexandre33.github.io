@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.17.0
+- **Versão do motor:** 5.18.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-23T01:07:12.424Z
+- **Grafo gerado em:** 2026-12-23T03:35:24.418Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 289 de 417
+- **Concluídas:** 290 de 417
 - **Requisitos:** 206, satisfeitos 146 (70,9%)
-- **Por estado:** concluida 289 · pendente 127 · implementada 1
+- **Por estado:** concluida 290 · pendente 126 · implementada 1
 
 ## Como usar (Claude Code)
 
@@ -44,11 +44,11 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [ ] | [P15](#fase-p15) | ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO | 18 | 9 |
 | [ ] | [P16](#fase-p16) | TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA | 19 | 5 |
 | [ ] | [P17](#fase-p17) | AUDITORIA FINAL E CONCLUSÃO INTEGRAL | 8 | 0 |
-| [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 27 |
+| [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 28 |
 
 ## Próximas tarefas prontas
 
-- [ ] `P18-G-01` (P0) objetivos do diretor dramático sobre a experiência do leitor
+- [ ] `P18-G-02` (P0) as 8 funções do narrador escolhidas por deliberação
 - [ ] `P18-H-01` (P0) coletivos decidindo na geração
 - [ ] `P18-I-02` (P0) ficha de agente em JSON com esquema e arquétipos
 - [ ] `P18-K-01` (P0) conflito nasce de objetivos incompatíveis, com apostas ditas antes
@@ -12788,7 +12788,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P18
 
-**AGÊNCIA MOTIVACIONAL UNIFICADA** — 27 de 51 tarefas concluídas.
+**AGÊNCIA MOTIVACIONAL UNIFICADA** — 28 de 51 tarefas concluídas.
 
 ### [x] P18-A · Fontes motivacionais e critérios de avaliação
 
@@ -13620,7 +13620,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 10
 - **Seções da especificação mestra:** 150
 - **Descrição:** Narrador como diretor dramático — requisitos: O NARRADOR COMO DIRETOR DRAMÁTICO
-- **Dependências:** `P18-D` (concluída), `P08-B` (concluída), `P18-G-01` (pendente), `P18-G-02` (pendente), `P18-G-03` (pendente)
+- **Dependências:** `P18-D` (concluída), `P08-B` (concluída), `P18-G-01` (concluída), `P18-G-02` (pendente), `P18-G-03` (pendente)
 - **Subtarefas:** `P18-G-01`, `P18-G-02`, `P18-G-03`
 - **Requisitos:** `REQ-SEC-150`
 - **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/escritor.js`
@@ -13639,9 +13639,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:** —
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P18-G-01 · objetivos do diretor dramático sobre a experiência do leitor
+#### [x] P18-G-01 · objetivos do diretor dramático sobre a experiência do leitor
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P18-G-01`
 - **Tipo:** subtarefa
 - **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
@@ -13657,15 +13657,16 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/escritor.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] clareza, tensão, curiosidade, empatia, surpresa justa, pagamento, tema, ritmo e voz com prioridade
-  - [ ] restrições de coerência nunca quebradas; conflito entre objetivos resolvido pelo deliberador
+  - [x] clareza, tensão, curiosidade, empatia, surpresa justa, pagamento, tema, ritmo e voz com prioridade
+  - [x] restrições de coerência nunca quebradas; conflito entre objetivos resolvido pelo deliberador
 - **Testes obrigatórios:**
-  - [ ] `tests/agencia/narrador-agente.test.js › objetivos do diretor dramático sobre a experiência do leitor`
+  - [x] `tests/agencia/narrador-agente.test.js › objetivos do diretor dramático sobre a experiência do leitor`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/agencia/narrador-agente.test.js › objetivos do diretor dramático sobre a experiência do leitor` (2026-12-23)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [ ] P18-G-02 · as 8 funções do narrador escolhidas por deliberação
@@ -13680,7 +13681,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Narrador como diretor dramático: as 8 funções do narrador escolhidas por deliberação.
-- **Dependências:** `P18-D` (concluída), `P08-B` (concluída), `P18-G-01` (pendente)
+- **Dependências:** `P18-D` (concluída), `P08-B` (concluída), `P18-G-01` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-150`
 - **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/escritor.js`
@@ -16926,6 +16927,7 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `P18-F` — teste: `tests/agencia/mente-motivacional.test.js › teoria da mente decidindo falas e mentiras na geração`
 - [x] `P18-F` — teste: `tests/agencia/mente-motivacional.test.js › persuasão e coerção mudam motivos alheios`
 - [x] `P18-F-03` — teste: `tests/agencia/mente-motivacional.test.js › persuasão e coerção mudam motivos alheios`
+- [x] `P18-G-01` — teste: `tests/agencia/narrador-agente.test.js › objetivos do diretor dramático sobre a experiência do leitor`
 
 ## Reavaliações do grafo (texto integral de PROGRESSO.md)
 
@@ -16980,4 +16982,5 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 154. **A leitura de motivo é enviesada pela relação, e a verdade só serve para conferir** (P18-F-01): ninguém vê o motivo de outro. Quem observa lê pelo que a ação costuma querer dizer, torcido pela relação: quem desconfia vê interesse, quem gosta vê bondade ou lealdade. O motivo real, quando o motor sabe, não entra na crença. Ele só confere a crença e transforma a leitura errada em erro narrável. A profundidade fica em 2 por padrão e no máximo 3 (seção 149): a 4ª ordem é recusada, não guardada.
 155. **O que se conta na cena continua escolhido pela verdade enquanto a crença não melhorar o texto** (P18-F-02): decidir a fala pelo que quem fala acha que o outro sabe é o certo em teoria, mas no A/B piorou a emoção de forma significativa. Repetir o que o outro já sabe toma o lugar de fatos novos nas cenas que pesam. Por isso a decisão pela crença fica atrás do experimento `teoriaNaFala`, e o modo `registro` (mesmo texto, +14 % de memória) também. A crença no padrão volta quando houver como narrar o "eu já sabia", que transforma a repetição em cena em vez de redundância.
 156. **Persuadir é dar ao outro um objetivo com a fonte que o impôs** (P18-F-03): a persuasão não mexe direto no que o alvo faz. Ela cria um objetivo com origem, autor, meio e uma fonte forçada, e acende essa fonte com o gatilho. Daí em diante o agente decide e age pelo caminho de sempre: escolha de objetivo, plano e passo. Cada ação desse objetivo responde "por quê" com a fonte imposta, e a coerção é visível na cadeia até a raiz "pressão". Assim a seção 149 ("quem age coagido age com a fonte coerção registrada") vale sem um caminho de decisão especial.
+157. **O narrador decide pelo mesmo deliberador, com prioridade e urgência, e a coerência é ordem, não peso** (P18-G-01): o diretor dramático não tem um caminho de decisão próprio. Usa o deliberador único com critérios que são os seus objetivos sobre o leitor. A prioridade dá o peso de base, e o estado do leitor multiplica (urgência), para que a ordem "clareza antes de voz" valha quando nada pede o contrário e ceda quando o leitor precisa de outra coisa. A coerência entra como dever absoluto. Quando nenhuma opção é coerente, o diretor recusa todas em vez de escolher a menos ruim, porque a seção 150 diz que essas restrições nunca são quebradas.
 

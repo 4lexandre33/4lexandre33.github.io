@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.18 · O narrador como diretor dramático (especificação mestra v6, incremento 118)
+
+- O narrador tem nove objetivos sobre a experiência do leitor, em ordem de prioridade (clareza, tensão, curiosidade, empatia, surpresa justa, pagamento de promessas, tema, ritmo e voz), e duas restrições que nunca quebra (coerência do mundo e dos personagens). O estado do leitor muda a urgência de cada objetivo: o leitor confuso pede clareza, a tensão parada pede tensão. Cada decisão passa pelo deliberador e registra o objetivo que decidiu e o que foi sacrificado. A opção incoerente nunca vence, e se todas são incoerentes, nenhuma é escolhida. O texto não muda.
+
 ## v5.17 · Persuasão e coerção (especificação mestra v6, incremento 117)
 
 - Um personagem pode tentar convencer, comprar, ameaçar ou chantagear outro. A chance depende dos traços de quem é convencido, da relação com quem tenta e do que ele acredita: a ameaça precisa ser crível, e a chantagem só funciona se o outro acreditar que o segredo é sabido. Quando dá certo, o alvo passa a querer o que foi pedido, e quem foi coagido age com a coerção como motivo, registrada em cada ação. A coerção deixa medo e ressentimento, mesmo quando falha. O texto não muda.

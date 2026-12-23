@@ -751,6 +751,7 @@ export { FAMILIAS as FAMILIAS_ATRIBUTO, EFEITOS as LUGARES_DE_EFEITO, SONDAS, va
 export { ATRIBUTOS, SEM_EFEITO } from './dados/atributos.js';
 export { ESTADOS_ACORDO, ACORDO_FINAIS, ACORDO_VIGENTES, ACOES_ACORDO, aplicarAcordo, checarAcordo, acordo, acordosPendentes, vencerAcordos, criarPendenciasDeAcordo, FONTES_SEM_TROCA, valorEsperado, avaliarAcordo, probabilidadeDeCumprir, termosPara, criarAvaliadorDeAcordos, negociar, fatoDaQuebra, quebrarAcordo, criarConsequenciasDeQuebra } from './acordos.js'; // P18-E-01
 export { PROFUNDIDADE_PADRAO as PROFUNDIDADE_MOTIVOS, PROFUNDIDADE_MAXIMA as PROFUNDIDADE_MAXIMA_MOTIVOS, LEITURA_POR_CATEGORIA, lerMotivo, criarMenteMotivacional } from './mente-motivacional.js'; // P18-F-01
+export { OBJETIVOS_DIRETOR, RESTRICOES_DIRETOR, pesoDaPrioridade, urgencias as urgenciasDoDiretor, criteriosDoDiretor, criarDiretor } from './diretor.js'; // P18-G-01
 export { deliberar, deliberarColetivo, lerDeliberacao, deveresDe, violacoesDe, DEVER_MINIMO, criteriosDoTipo, TIPOS_DE_AGENTE, REGRAS_COLETIVAS, CRITERIOS_CRIATURA, CRITERIOS_NARRADOR } from './deliberador.js'; // P18-D-01
 export { CRITERIOS, avaliarOpcao, compararOpcoes, pesosDoAgente, estenderCriterios, opcaoDoObjetivo, PERFIL_CATEGORIA } from './criterios.js'; // P18-A-02
 export { FONTES, SINAIS, criarFontesAgente, estenderFontes, validarFonte, intensidadeBase } from './fontes.js'; // P18-A-01

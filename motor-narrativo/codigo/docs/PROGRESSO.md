@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-23 · v5.18.0 · Especificação mestra v6, incremento 118 (o narrador pensa no leitor)
+
+Agora o narrador tem objetivos próprios, e todos são sobre quem está lendo: que o leitor entenda, sinta a tensão, fique curioso, se importe com os personagens, seja surpreendido de um jeito justo e veja as promessas da história cumpridas. Também cuidam do tema, do ritmo e do estilo. Esses objetivos têm uma ordem de importância, mas o momento muda tudo. Se o leitor pode estar perdido, explicar vira o mais importante. Se a história está parada há muitas cenas, a tensão vira o mais importante. E há duas coisas que o narrador nunca faz, por mais efeito que dessem: contradizer o mundo (um morto voltar a falar) ou fazer um personagem agir contra o que ele é sem motivo. O livro continua igual: no próximo passo o narrador passa a usar isso para escolher como contar cada trecho.
+
 ## 2026-12-22 · v5.17.0 · Especificação mestra v6, incremento 117 (convencer, comprar, ameaçar, chantagear)
 
 Agora um personagem pode tentar fazer outro querer alguma coisa, de quatro jeitos: com um argumento, com uma oferta, com uma ameaça ou com uma chantagem. Se funciona ou não depende de quem está sendo convencido e da relação dos dois:

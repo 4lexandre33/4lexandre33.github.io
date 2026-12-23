@@ -2,6 +2,38 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 118 · 2026-12-23 · v5.18.0 · P18-G-01 (objetivos do diretor dramático sobre a experiência do leitor)
+
+- **Antes:** o deliberador (v5.7) já tinha o tipo "narrador", com seis critérios sobre o leitor. Mas não havia prioridade entre eles, nem tema, ritmo e voz, nem urgência pelo estado do leitor, e as restrições de coerência não valiam para o narrador (os deveres dele saíam vazios).
+- **O que foi feito:**
+  - **`engine/src/diretor.js` (novo, estado só na instância):** `OBJETIVOS_DIRETOR` tem nove objetivos em ordem de prioridade: clareza, tensão, curiosidade, empatia, surpresa justa, pagamento de promessas, tema, ritmo e voz. Cada objetivo é um critério declarativo lido da opção (0..1). `RESTRICOES_DIRETOR` são a coerência do mundo e a dos personagens.
+  - **Peso de cada objetivo:** a prioridade (`pesoDaPrioridade`: 1,4 no primeiro, até 0,6 no último) vezes a urgência dada pelo estado do leitor (`urgencias`):
+    - o leitor confuso pede clareza;
+    - a tensão parada há várias cenas pede tensão;
+    - as promessas velhas pedem pagamento;
+    - a repetição pede ritmo;
+    - o leitor distante pede empatia;
+    - a surpresa sem preparo já usada reduz o peso da próxima surpresa.
+
+    Cada urgência fica registrada com o motivo.
+  - **Prioridades por gênero:** um suspense pode pôr tensão na frente.
+  - **`criarDiretor({ prioridades, restricoes, coerencia })`:** a decisão passa pelo deliberador único (tipo narrador, com os critérios do diretor e as restrições como deveres).
+    - A opção que fere a coerência perde, por mais pontos que tenha.
+    - Se todas ferem, o diretor não escolhe nenhuma e devolve a recusa: coerência não se troca por efeito.
+    - `coerencia(opcao)` é o conferente do mundo dado por quem chama (morto não age; traço contrariado sem motivo).
+    - O registro de cada decisão traz a escolha, o objetivo que decidiu, o objetivo sacrificado, a opção deixada, as recusadas por coerência, as urgências e os pontos.
+  - **`deliberador.js`:** o tipo narrador aceita os critérios passados por quem chama e usa como deveres só as restrições declaradas. O narrador não tem valores.
+- **Texto:** idêntico (a geração ainda não chama o diretor; isso começa na P18-G-02, com as 8 funções). Hashes por universo iguais; piloto 14b9e2da. **Desempenho:** memória 2,523 MB por estrutura; 8,21 KB por capítulo; tempo dentro do ruído.
+- **Teste:** `tests/agencia/narrador-agente.test.js › objetivos do diretor dramático sobre a experiência do leitor`. Verifica:
+  - os nove objetivos em ordem e as duas restrições;
+  - pesos decrescentes; a mesma vantagem em clareza valendo mais que em voz;
+  - o conflito surpresa × clareza resolvido com o sacrificado registrado, e a mesma escolha se invertendo com o leitor confuso;
+  - a tensão parada e a repetição pedindo o ataque;
+  - a incoerência perdendo por mais pontos que tenha, achada pelo conferente;
+  - todas incoerentes e o diretor recusando;
+  - a ordem do suspense invertendo uma escolha.
+- **Suíte:** 572 passaram, mais 2 falhas esperadas. **Site:** o teste completo rodou inteiro, com as três retomadas IDÊNTICAS e só o erro ERR_TUNNEL esperado do sandbox.
+
 ## Incremento 117 · 2026-12-22 · v5.17.0 · P18-F-03 (persuasão e coerção mudam motivos alheios)
 
 - **Antes:** um agente só passava a querer algo pelos próprios objetivos, necessidades e metas. Ninguém convencia, comprava, ameaçava nem chantageava outro. A fonte `coercao` existia no catálogo (v4.97), mas só acendia pelo sinal de autoridade temida.

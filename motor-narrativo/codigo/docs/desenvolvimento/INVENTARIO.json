@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-23T01:02:42.701Z",
+ "gerado": "2026-12-23T03:32:58.652Z",
  "totais": {
-  "modulos": 123,
-  "linhas": 26098,
-  "kb": 2336,
+  "modulos": 124,
+  "linhas": 26194,
+  "kb": 2344,
   "obraKB": 295.2,
   "naGeracao": 75,
   "foraDaGeracao": [
@@ -21,6 +21,7 @@
    "contratos.js",
    "correferencia.js",
    "detectores/index.js",
+   "diretor.js",
    "emocoes-multitemporais.js",
    "emocoes.js",
    "entidades.js",
@@ -582,6 +583,7 @@
     "agentes.js",
     "atributos.js",
     "deliberador.js",
+    "diretor.js",
     "index.js",
     "obra.js"
    ],
@@ -707,13 +709,14 @@
   },
   "deliberador.js": {
    "linhas": 146,
-   "kb": 12.2,
+   "kb": 12.4,
    "exportacoes": 11,
    "imports": [
     "criterios.js"
    ],
    "importadoPor": [
     "agentes.js",
+    "diretor.js",
     "index.js"
    ],
    "responsabilidade": "Deliberador único (seção 147, P18-D-01): o mesmo caminho de decisão para personagem, criatura, agente coletivo e narrador.",
@@ -773,6 +776,22 @@
    "responsabilidade": "De onde cada dimensão é calculada (documentação e teste leem daqui).",
    "mencoesTeste": 1,
    "naGeracao": true,
+   "exposto": true
+  },
+  "diretor.js": {
+   "linhas": 95,
+   "kb": 8.1,
+   "exportacoes": 6,
+   "imports": [
+    "criterios.js",
+    "deliberador.js"
+   ],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "O narrador como diretor dramático (seção 150, P18-G-01).",
+   "mencoesTeste": 0,
+   "naGeracao": false,
    "exposto": true
   },
   "discurso.js": {
@@ -1088,8 +1107,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 824,
-   "kb": 49,
+   "linhas": 825,
+   "kb": 49.2,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1163,6 +1182,7 @@
     "dados/atributos.js",
     "acordos.js",
     "mente-motivacional.js",
+    "diretor.js",
     "deliberador.js",
     "criterios.js",
     "fontes.js",

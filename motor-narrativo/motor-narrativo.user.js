@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      5.17.0
+// @version      5.18.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -1000,7 +1000,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.17.0";
+  var VERSAO = "5.18.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -10572,6 +10572,20 @@ estudar de perto||peq fixo
 
   // engine/src/mente-motivacional.js
   var LEITURA_POR_CATEGORIA = Object.freeze({ cuidado: "benevolencia", social: "necessidade", violencia: "honra", engano: "interesse", politica: "interesse", estudo: "curiosidade", treino: "missao", trabalho: "necessidade", ideal: "ideologia", descanso: "necessidade" });
+
+  // engine/src/diretor.js
+  var OBJETIVOS_DIRETOR = Object.freeze([
+    { id: "clareza", nome: "clareza", entrada: "clareza", definicao: "o leitor entende o que aconteceu e quem fez" },
+    { id: "tensao", nome: "tensão", entrada: "tensao", definicao: "o leitor sente o que está em jogo" },
+    { id: "curiosidade", nome: "curiosidade", entrada: "curiosidade", definicao: "o leitor quer saber o que vem" },
+    { id: "empatia", nome: "empatia", entrada: "empatia", definicao: "o leitor se importa com quem age" },
+    { id: "surpresaJusta", nome: "surpresa justa", entrada: "surpresa", definicao: "surpreende com o que foi preparado" },
+    { id: "pagamento", nome: "pagamento de promessas", entrada: "pagamento", definicao: "cumpre o que a história prometeu" },
+    { id: "tema", nome: "tema", entrada: "tema", definicao: "a cena toca a pergunta da história" },
+    { id: "ritmo", nome: "ritmo", entrada: "ritmo", definicao: "alterna e não repete o que acabou de fazer" },
+    { id: "voz", nome: "voz", entrada: "voz", definicao: "soa como este narrador" }
+  ]);
+  var RESTRICOES_DIRETOR = Object.freeze(["coerencia_mundo", "coerencia_personagens"]);
 
   // engine/src/frames.js
   var P3 = (tipos, obrigatorio = true) => ({ obrigatorio, tipos: [].concat(tipos) });

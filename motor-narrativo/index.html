@@ -560,6 +560,7 @@ var MotorNarrativo = (() => {
     NOMES_PILOTO: () => NOMES_PILOTO,
     NOMES_REL: () => NOMES_REL,
     NOME_RAIZ: () => NOME_RAIZ,
+    OBJETIVOS_DIRETOR: () => OBJETIVOS_DIRETOR,
     OBSTACULOS: () => OBSTACULOS2,
     ONTOLOGIA: () => ONTOLOGIA,
     ONTOLOGIA_MUNDO: () => ONTOLOGIA2,
@@ -599,6 +600,7 @@ var MotorNarrativo = (() => {
     RELACOES: () => RELACOES,
     RELOGIOS: () => RELOGIOS,
     REQUISITOS: () => REQUISITOS,
+    RESTRICOES_DIRETOR: () => RESTRICOES_DIRETOR,
     RESULTADOS: () => RESULTADOS2,
     RETORICA_PRECONDICOES: () => RETORICA_PRECONDICOES,
     SEM_DADOS_HUMANOS: () => SEM_DADOS_HUMANOS,
@@ -768,6 +770,7 @@ var MotorNarrativo = (() => {
     criarContrato: () => criarContrato,
     criarDialogo: () => criarDialogo,
     criarDimensoes: () => criarDimensoes,
+    criarDiretor: () => criarDiretor,
     criarDiscurso: () => criarDiscurso,
     criarDiversidade: () => criarDiversidade,
     criarEmocional: () => criarEmocional,
@@ -809,6 +812,7 @@ var MotorNarrativo = (() => {
     criarTempoDoDiscurso: () => criarTempoDoDiscurso,
     criarTeoriaDaMente: () => criarTeoriaDaMente,
     criarVocabulario: () => criarVocabulario,
+    criteriosDoDiretor: () => criteriosDoDiretor,
     criteriosDoTipo: () => criteriosDoTipo,
     criticarCapitulo: () => criticarCapitulo,
     criticoPsicologico: () => criticoPsicologico,
@@ -948,6 +952,7 @@ var MotorNarrativo = (() => {
     perfilVoz: () => perfilVoz,
     perfisDoElenco: () => perfisDoElenco,
     personalidadeDe: () => personalidadeDe,
+    pesoDaPrioridade: () => pesoDaPrioridade,
     pesoObjetivo: () => pesoObjetivo,
     pesosDoAgente: () => pesosDoAgente,
     planejar: () => planejar,
@@ -1044,6 +1049,7 @@ var MotorNarrativo = (() => {
     trocarComConcordancia: () => trocarComConcordancia,
     trocarPessoa: () => trocarPessoa,
     unidadesDaFrase: () => unidadesDaFrase,
+    urgenciasDoDiretor: () => urgencias,
     usarExcecao: () => usarExcecao,
     validarCadeia: () => validarCadeia,
     validarCamada: () => validarCamada,
@@ -3834,7 +3840,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.17.0";
+  var VERSAO = "5.18.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -18376,7 +18382,7 @@ N11.extincao 0.5: sumir desaparecer
   }, {});
   function criteriosDoTipo(tipo, criterios = CRITERIOS) {
     if (tipo === "criatura") return CRITERIOS_CRIATURA;
-    if (tipo === "narrador") return CRITERIOS_NARRADOR;
+    if (tipo === "narrador") return criterios && criterios !== CRITERIOS ? criterios : CRITERIOS_NARRADOR;
     return criterios;
   }
   var DEVER_MINIMO = 9;
@@ -18399,7 +18405,7 @@ N11.extincao 0.5: sumir desaparecer
   function deliberar(agente, opcoes, { tipo = "personagem", criterios, fontes = [], base: base2 = null, pesoCriterios = 1, empate = 0.03 } = {}) {
     if (!TIPOS_DE_AGENTE.includes(tipo) || tipo === "coletivo") throw new Error(`deliberar: tipo ${tipo} (o coletivo usa deliberarColetivo)`);
     const crit = criteriosDoTipo(tipo, criterios);
-    const deveres = tipo === "narrador" ? [] : deveresDe(agente);
+    const deveres = tipo === "narrador" ? [...agente?.deveres || []].sort() : deveresDe(agente);
     const avs = (opcoes || []).map((o, i) => {
       const av = avaliarOpcao(o, tipo === "narrador" ? { tracos: {} } : agente || {}, { criterios: crit });
       const viola = violacoesDe(o, deveres);
@@ -28231,7 +28237,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "5.17.0";
+  var VERSAO_CHECKPOINT = "5.18.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v2) => verboDoMundo(v2.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v2) => !verboDoMundo(v2.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -33125,6 +33131,102 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
     }, get tamanho() {
       return crencas.size;
     }, profundidade };
+  }
+
+  // engine/src/diretor.js
+  var r36 = (x) => +x.toFixed(3);
+  var OBJETIVOS_DIRETOR = Object.freeze([
+    { id: "clareza", nome: "clareza", entrada: "clareza", definicao: "o leitor entende o que aconteceu e quem fez" },
+    { id: "tensao", nome: "tensão", entrada: "tensao", definicao: "o leitor sente o que está em jogo" },
+    { id: "curiosidade", nome: "curiosidade", entrada: "curiosidade", definicao: "o leitor quer saber o que vem" },
+    { id: "empatia", nome: "empatia", entrada: "empatia", definicao: "o leitor se importa com quem age" },
+    { id: "surpresaJusta", nome: "surpresa justa", entrada: "surpresa", definicao: "surpreende com o que foi preparado" },
+    { id: "pagamento", nome: "pagamento de promessas", entrada: "pagamento", definicao: "cumpre o que a história prometeu" },
+    { id: "tema", nome: "tema", entrada: "tema", definicao: "a cena toca a pergunta da história" },
+    { id: "ritmo", nome: "ritmo", entrada: "ritmo", definicao: "alterna e não repete o que acabou de fazer" },
+    { id: "voz", nome: "voz", entrada: "voz", definicao: "soa como este narrador" }
+  ]);
+  var RESTRICOES_DIRETOR = Object.freeze(["coerencia_mundo", "coerencia_personagens"]);
+  var pesoDaPrioridade = (i, n = OBJETIVOS_DIRETOR.length) => r36(1.4 - 0.8 * i / Math.max(1, n - 1));
+  function urgencias(leitor = {}) {
+    const u2 = Object.fromEntries(OBJETIVOS_DIRETOR.map((o) => [o.id, 1]));
+    const porque = [];
+    const sobe = (id, f, motivo) => {
+      if (f > 1.001) {
+        u2[id] = r36(u2[id] * f);
+        porque.push(`${OBJETIVOS_DIRETOR.find((o) => o.id === id).nome} ×${r36(f)}: ${motivo}`);
+      }
+    };
+    if (leitor.confusao) sobe("clareza", 1 + 1.5 * Math.min(1, leitor.confusao), "o leitor pode estar perdido");
+    if (leitor.tensaoParadaHa) sobe("tensao", 1 + 0.25 * Math.min(4, leitor.tensaoParadaHa), `a tensão está parada há ${leitor.tensaoParadaHa} cenas`);
+    if (leitor.promessasVelhas) sobe("pagamento", 1 + 0.3 * Math.min(4, leitor.promessasVelhas), `${leitor.promessasVelhas} promessas esperando`);
+    if (leitor.repeticao) sobe("ritmo", 1 + 1.5 * Math.min(1, leitor.repeticao), "a história está se repetindo");
+    if (leitor.empatiaBaixa) sobe("empatia", 1 + Math.min(1, leitor.empatiaBaixa), "o leitor está longe do protagonista");
+    if (leitor.surpresasSemPreparo) {
+      u2.surpresaJusta = r36(u2.surpresaJusta / (1 + 0.5 * leitor.surpresasSemPreparo));
+      porque.push(`surpresa justa ÷${r36(1 + 0.5 * leitor.surpresasSemPreparo)}: já houve surpresa sem preparo`);
+    }
+    return { urgencias: u2, porque };
+  }
+  function criteriosDoDiretor(leitor = {}, { prioridades = OBJETIVOS_DIRETOR.map((o) => o.id) } = {}) {
+    const { urgencias: u2 } = urgencias(leitor);
+    const ordem = prioridades.filter((id) => OBJETIVOS_DIRETOR.some((o) => o.id === id));
+    const extra = {};
+    for (const o of OBJETIVOS_DIRETOR) {
+      const i = ordem.indexOf(o.id);
+      extra[o.id] = { nome: o.nome, definicao: o.definicao, entrada: o.entrada, peso: r36((i < 0 ? 0.3 : pesoDaPrioridade(i, ordem.length)) * u2[o.id]), alto: `serve à ${o.nome}`, baixo: `pouco faz pela ${o.nome}` };
+    }
+    return estenderCriterios(extra, {});
+  }
+  function criarDiretor({ prioridades, restricoes = RESTRICOES_DIRETOR, coerencia = null, nome = "o narrador" } = {}) {
+    const registro = [];
+    const cont = { decisoes: 0, recusadasPorCoerencia: 0, semOpcaoCoerente: 0, conflitos: 0, porObjetivo: {} };
+    function decidir2(opcoes, { leitor = {}, cap: cap6 = null, sobre = "a próxima cena" } = {}) {
+      const crit = criteriosDoDiretor(leitor, { prioridades });
+      const { porque: urg } = urgencias(leitor);
+      const ops = opcoes.map((o) => ({ ...o, viola: [.../* @__PURE__ */ new Set([...o.viola || [], ...coerencia ? coerencia(o) || [] : []])].filter((v2) => restricoes.includes(v2)) }));
+      const d2 = deliberar({ nome, deveres: [...restricoes] }, ops, { tipo: "narrador", criterios: crit, empate: 0.02 });
+      cont.decisoes++;
+      cont.recusadasPorCoerencia += d2.recusadasPorDever.length;
+      if (d2.todasViolam) {
+        cont.semOpcaoCoerente++;
+        const r2 = { cap: cap6, sobre, escolha: null, recusa: "todas as opções ferem a coerência", recusadas: d2.recusadasPorDever, urgencias: urg };
+        registro.push(r2);
+        return r2;
+      }
+      const x = d2.avaliacoes[d2.indice];
+      const y = d2.ranking[1] ? d2.avaliacoes[d2.ranking[1].indice] : null;
+      let decidiu = null, sacrificado = null;
+      if (y) {
+        const dif = Object.keys(x.criterios).map((k) => [k, (x.criterios[k].nota - y.criterios[k].nota) * x.criterios[k].peso]).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+        decidiu = dif[0][1] > 0 ? dif[0][0] : null;
+        sacrificado = dif.at(-1)[1] < 0 ? dif.at(-1)[0] : null;
+        if (decidiu && sacrificado) cont.conflitos++;
+      } else decidiu = Object.entries(x.criterios).sort((a, b) => b[1].nota * b[1].peso - a[1].nota * a[1].peso)[0][0];
+      if (decidiu) cont.porObjetivo[decidiu] = (cont.porObjetivo[decidiu] || 0) + 1;
+      const nomeObj = (k) => OBJETIVOS_DIRETOR.find((o) => o.id === k)?.nome ?? k;
+      const r = {
+        cap: cap6,
+        sobre,
+        escolha: d2.escolha,
+        objetivo: decidiu ? nomeObj(decidiu) : null,
+        sacrificado: sacrificado ? nomeObj(sacrificado) : null,
+        deixou: d2.sacrificio?.descricao ?? null,
+        dilema: !!d2.dilema,
+        recusadas: d2.recusadasPorDever,
+        urgencias: urg,
+        pontos: d2.ranking.map((o) => [o.descricao, o.pontos]),
+        motivo: `${d2.escolha}${decidiu ? `, pela ${nomeObj(decidiu)}` : ""}${sacrificado ? `, sacrificando a ${nomeObj(sacrificado)}` : ""}${d2.recusadasPorDever.length ? `; recusou ${d2.recusadasPorDever.map((o) => o.descricao + " (fere " + o.viola.join(", ") + ")").join("; ")}` : ""}`
+      };
+      registro.push(r);
+      if (registro.length > 40) registro.shift();
+      return r;
+    }
+    return { decidir: decidir2, get registro() {
+      return registro.map((r) => ({ ...r }));
+    }, get contagem() {
+      return JSON.parse(JSON.stringify(cont));
+    }, restricoes: [...restricoes], prioridades: prioridades || OBJETIVOS_DIRETOR.map((o) => o.id) };
   }
 
   // engine/src/memoria-leitor.js
