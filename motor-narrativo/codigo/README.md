@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.17 · Persuasão e coerção (especificação mestra v6, incremento 117)
+
+- Um personagem pode tentar convencer, comprar, ameaçar ou chantagear outro. A chance depende dos traços de quem é convencido, da relação com quem tenta e do que ele acredita: a ameaça precisa ser crível, e a chantagem só funciona se o outro acreditar que o segredo é sabido. Quando dá certo, o alvo passa a querer o que foi pedido, e quem foi coagido age com a coerção como motivo, registrada em cada ação. A coerção deixa medo e ressentimento, mesmo quando falha. O texto não muda.
+
 ## v5.16 · Teoria da mente na fala, como experimento (especificação mestra v6, incremento 116)
 
 - Com o experimento `teoriaNaFala`, o que cada personagem conta numa cena sai do que ele ACHA que o outro sabe: não repete o que acha que o outro já sabe, cala o próprio segredo, e só mente se acha que a mentira não será pega. Contar vira um evento que os dois lembram. O A/B piorou a emoção (−0,42), então o padrão continua escolhendo pela verdade. O modo `registro` consulta e registra sem mudar o texto, com 14 % a mais de memória.

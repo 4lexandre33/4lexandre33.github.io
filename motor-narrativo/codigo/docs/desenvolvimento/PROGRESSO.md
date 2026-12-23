@@ -2,6 +2,34 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 117 · 2026-12-22 · v5.17.0 · P18-F-03 (persuasão e coerção mudam motivos alheios)
+
+- **Antes:** um agente só passava a querer algo pelos próprios objetivos, necessidades e metas. Ninguém convencia, comprava, ameaçava nem chantageava outro. A fonte `coercao` existia no catálogo (v4.97), mas só acendia pelo sinal de autoridade temida.
+- **O que foi feito em `agentes.js`:**
+  - **`chancePersuasao(de, alvo, meio, opt)`:** quatro meios (`TIPOS_PERSUASAO`), cada um com as três parcelas que mais pesaram:
+    - **argumento:** confiança em quem fala, adaptabilidade, orgulho (contra) e o valor do perfil a que o argumento apela;
+    - **oferta:** o que ganha menos o que custa, ambição, confiança, honestidade (contra);
+    - **ameaça:** a ameaça precisa ser crível (a força de quem ameaça e o medo que o alvo já tem dele), prudência, orgulho e agressividade (contra);
+    - **chantagem:** precisa de um segredo, e o alvo precisa acreditar que o outro sabe dele (senão a chance é mínima, com o motivo). Pesam o peso do segredo, prudência e orgulho (contra).
+  - **`persuadir(de, alvo, meio, objetivo, cap, opt)`:** se der certo, o alvo ganha o objetivo pedido, com a origem (`persuasao` ou `coercao`), quem pediu, o meio e a fonte que o impôs:
+    - argumento → o valor a que apela;
+    - oferta → interesse;
+    - ameaça e chantagem → coerção.
+
+    A fonte acende com o gatilho ("ameaçado por Kiyoshi"), e a mudança marca uma reavaliação.
+  - **O coagido age com a coerção:** a ação de um objetivo imposto tem como fonte a fonte que o impôs, com o gatilho. O hábito não toma o lugar dela, e a cadeia de porquês chega à raiz "pressão". O objetivo imposto pesa na escolha pela força dessa fonte.
+  - **Na relação:** a coerção deixa marca, com ou sem sucesso. Medo e ressentimento sobem, e a ameaça que fracassa deixa mais ressentimento. O argumento aceito aumenta a confiança. Cada mudança tem a tentativa como causa.
+  - **Exportação:** `agentes.persuasao` traz tentativas, sucessos, contagem por meio e as últimas tentativas, com chance, porquê e fonte.
+- **Texto:** idêntico (a geração ainda não chama a persuasão; hashes por universo iguais; piloto 14b9e2da). **Desempenho:** memória 2,523 MB por estrutura; 8,21 KB por capítulo; tempo dentro do ruído.
+- **Teste:** `tests/agencia/mente-motivacional.test.js › persuasão e coerção mudam motivos alheios`. Verifica:
+  - a chance pelos traços (orgulho), pela relação (medo, confiança) e pela crença (o valor a que apela, a ameaça crível, a chantagem sem segredo e a que o alvo não acredita);
+  - a ameaça que dá certo criando o objetivo imposto, com medo e ressentimento, e as ações de Lia tendo como fonte a coerção, com o gatilho e a cadeia até "pressão";
+  - a ameaça fracassada deixando ressentimento;
+  - o argumento que dá certo com a fonte do valor a que apela;
+  - o meio desconhecido recusado.
+- **Fecha a macro P18-F** (REQ-SEC-149).
+- **Suíte:** 571 passaram, mais 2 falhas esperadas. **Site:** o teste completo rodou inteiro, com as três retomadas IDÊNTICAS e só o erro ERR_TUNNEL esperado do sandbox.
+
 ## Incremento 116 · 2026-12-22 · v5.16.0 · P18-F-02 (teoria da mente decidindo falas e mentiras na geração)
 
 - **Antes:** a pauta de cada cena (v4.56) escolhia o que um personagem conta a outro pela verdade: "quem fala sabe e o outro não sabe". Era uma escolha onisciente, porque quem fala não tem como saber o que o outro sabe. A mentira era sorteada sem perguntar se o mentiroso achava que seria pego. A teoria da mente (v4.41) só existia nos testes do módulo.

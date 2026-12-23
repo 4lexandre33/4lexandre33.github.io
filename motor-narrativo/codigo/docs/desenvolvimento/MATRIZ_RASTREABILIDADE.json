@@ -2958,9 +2958,25 @@
    "P18-F"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/agencia/mente-motivacional.test.js › crença sobre desejos e motivos alheios",
+    "data": "2026-12-23"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/agencia/mente-motivacional.test.js › teoria da mente decidindo falas e mentiras na geração",
+    "data": "2026-12-23"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/agencia/mente-motivacional.test.js › persuasão e coerção mudam motivos alheios",
+    "data": "2026-12-23"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-150",

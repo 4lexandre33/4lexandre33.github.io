@@ -149,7 +149,7 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-146 | OBJETIVOS COM DURABILIDADE, MUTABILIDADE E REAVALIAÇÃO CONTÍNUA | P18-C | concluida | sim | tests/agencia/objetivos-duraveis.test.js › durabilidade e mutabilidade dos objetivos; tests/agencia/objetivos-duraveis.test.js › reavaliação contínua com compromisso e custo de abandono; tests/agencia/objetivos-duraveis.test.js › transformações de objetivo com motivo |
 | REQ-SEC-147 | DELIBERAÇÃO UNIFICADA | P18-D | concluida | sim | tests/agencia/deliberacao.test.js › deliberador único para personagem, criatura, coletivo e narrador; tests/agencia/deliberacao.test.js › psicologia multicamadas decidindo na geração; tests/agencia/deliberacao.test.js › restrições duras antes de preferências |
 | REQ-SEC-148 | ACORDOS, RECIPROCIDADE E NEGOCIAÇÃO | P18-E | concluida | sim | tests/agencia/acordos.test.js › acordo como entidade do núcleo; tests/agencia/acordos.test.js › avaliação do acordo por valor esperado e reavaliação; tests/agencia/acordos.test.js › negociação com propostas e concessões |
-| REQ-SEC-149 | TEORIA DA MENTE MOTIVACIONAL | P18-F | pendente | não | — |
+| REQ-SEC-149 | TEORIA DA MENTE MOTIVACIONAL | P18-F | concluida | sim | tests/agencia/mente-motivacional.test.js › crença sobre desejos e motivos alheios; tests/agencia/mente-motivacional.test.js › teoria da mente decidindo falas e mentiras na geração; tests/agencia/mente-motivacional.test.js › persuasão e coerção mudam motivos alheios |
 | REQ-SEC-150 | O NARRADOR COMO DIRETOR DRAMÁTICO | P18-G | pendente | não | — |
 | REQ-SEC-151 | AGENTES COLETIVOS MOTIVADOS | P18-H | pendente | não | — |
 | REQ-SEC-152 | PERFIL DE AGENTE EXTENSÍVEL | P18-I | pendente | não | — |

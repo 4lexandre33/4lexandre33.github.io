@@ -73,3 +73,36 @@ describe('teoria da mente na geração', () => {
     expect(reg.capitulos.map((c) => c.texto)).toEqual(sem.capitulos.map((c) => c.texto));
   });
 });
+
+describe('persuasão e coerção', () => {
+  it('persuasão e coerção mudam motivos alheios', () => {
+    const P = { G: { nome: 'G', papel: 'protagonista' }, K: { nome: 'Kiyoshi', papel: 'antagonista' }, L: { nome: 'Lia', papel: 'aliado' } };
+    const mk = (tr = {}, padroes = {}, semente = 's') => { const AG = M.criarAgentes({ P, semente, perfis: { L: { padroes, desejos: {}, ser: {} }, K: { padroes: {}, desejos: {}, ser: {} } } }); Object.assign(AG.A.L.tracos, tr); AG.A.L.objetivos.length = 0; return AG; };
+    const AG = mk({}, { justica: 9 }); expect([...AG.TIPOS_PERSUASAO]).toEqual(['argumento', 'oferta', 'ameaca', 'chantagem']);
+    // a chance sai dos traços de quem é convencido, da relação com quem tenta e do que ele acredita
+    const arg = AG.chancePersuasao('K', 'L', 'argumento', { apelo: 'justica' }); const argSem = AG.chancePersuasao('K', 'L', 'argumento', {}); expect(arg.chance).toBeGreaterThan(argSem.chance); expect(arg.porque.map((x) => x[0])).toContain('o valor a que apela');
+    const orgulhosa = mk({ orgulho: 0.95 }, { justica: 9 }).chancePersuasao('K', 'L', 'argumento', { apelo: 'justica' }); expect(orgulhosa.chance).toBeLessThan(arg.chance);
+    const ofBoa = AG.chancePersuasao('K', 'L', 'oferta', { oferta: 0.9, custo: 0.2 }); const ofRuim = AG.chancePersuasao('K', 'L', 'oferta', { oferta: 0.3, custo: 0.6 }); expect(ofBoa.chance).toBeGreaterThan(ofRuim.chance);
+    const ameacaFraca = AG.chancePersuasao('K', 'L', 'ameaca', { forca: 0.2 }); AG.mudarRelacao('L', 'K', 'medo', 9, 'teste', 0, null, { transformador: true }); const ameacaCrivel = AG.chancePersuasao('K', 'L', 'ameaca', { forca: 0.9 }); expect(ameacaCrivel.chance).toBeGreaterThan(ameacaFraca.chance);
+    expect(AG.chancePersuasao('K', 'L', 'chantagem', {})).toMatchObject({ chance: 0, motivo: 'chantagem sem segredo' });
+    expect(AG.chancePersuasao('K', 'L', 'chantagem', { segredo: { peso: 0.8 }, alvoCreQueSabe: false })).toMatchObject({ chance: 0.05, motivo: 'Lia não acredita que Kiyoshi saiba do segredo' });
+    expect(AG.chancePersuasao('K', 'L', 'chantagem', { segredo: { peso: 0.8 } }).chance).toBeGreaterThan(0.4); expect(() => AG.persuadir('K', 'L', 'suborno', {}, 1)).toThrow(/meio de persuasão desconhecido/);
+    // a coerção que dá certo: Lia passa a querer o que lhe foi imposto e age com a coerção como fonte
+    const C = mk({ prudencia: 0.95, orgulho: 0.05, agressividade: 0.1 }, {}, 's2'); C.mudarRelacao('L', 'K', 'medo', 9, 'teste', 0, null, { transformador: true }); const medo0 = C.R.L.K.medo; expect(medo0).toBeGreaterThan(5);
+    let r; for (let i = 0; i < 6 && !(r && r.sucesso); i++) r = C.persuadir('K', 'L', 'ameaca', { descricao: 'vigiar o protagonista', categoria: 'politica', pred: { info_G: '>=2' } }, 1, { forca: 0.95 });
+    expect(r).toMatchObject({ sucesso: true, fonte: 'coercao', de: 'Kiyoshi', alvo: 'Lia' }); expect(C.A.L.objetivos.find((o) => o.id === r.objetivoCriado)).toMatchObject({ origem: 'coercao', por: 'K', meio: 'ameaca', fonteForcada: 'coercao' });
+    expect(C.R.L.K.medo).toBeGreaterThan(medo0); expect(C.R.L.K.ressentimento).toBeGreaterThan(0);
+    for (let c = 1; c <= 5; c++) C.simular(c, { relevantes: ['L'] });
+    const acoes = C.exportar().ultimasAcoes.filter((a) => a.agente === 'L' && a.objetivo === 'vigiar o protagonista');
+    expect(acoes.length).toBeGreaterThan(0); for (const a of acoes) expect(a).toMatchObject({ fonte: 'coercao', gatilho: 'ameaçado por Kiyoshi' });
+    expect(acoes[0].porque).toMatch(/pressão/); expect(acoes[0].porque).toMatch(/Kiyoshi/);
+    // a tentativa que falha também fica registrada, e a ameaça fracassada deixa ressentimento
+    const F = mk({ orgulho: 0.95, agressividade: 0.95, prudencia: 0.05 }, {}, 's3'); let f; for (let i = 0; i < 6 && !(f && !f.sucesso); i++) f = F.persuadir('K', 'L', 'ameaca', { descricao: 'calar', categoria: 'politica', pred: {} }, 1, { forca: 0.1 });
+    expect(f).toMatchObject({ sucesso: false, fonte: null }); expect(F.R.L.K.ressentimento).toBeGreaterThan(0);
+    // persuasão por argumento: a fonte é o valor a que apela
+    const A2 = mk({ adaptabilidade: 0.95, orgulho: 0.05 }, { justica: 10 }, 's4'); A2.mudarRelacao('L', 'K', 'confianca', 8, 'teste', 0, null, { transformador: true }); let g; for (let i = 0; i < 6 && !(g && g.sucesso); i++) g = A2.persuadir('K', 'L', 'argumento', { descricao: 'denunciar o conselho', categoria: 'ideal', pred: { conselho: true } }, 1, { apelo: 'justica' });
+    expect(g).toMatchObject({ sucesso: true, fonte: 'justica' }); expect(A2.A.L.objetivos.find((o) => o.id === g.objetivoCriado).origem).toBe('persuasao');
+    expect(C.exportar().persuasao).toMatchObject({ tentativas: expect.any(Number), sucessos: 1, porTipo: { ameaca: { sucessos: 1 } } });
+  });
+});
+

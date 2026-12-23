@@ -4,6 +4,16 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-22 · v5.17.0 · Especificação mestra v6, incremento 117 (convencer, comprar, ameaçar, chantagear)
+
+Agora um personagem pode tentar fazer outro querer alguma coisa, de quatro jeitos: com um argumento, com uma oferta, com uma ameaça ou com uma chantagem. Se funciona ou não depende de quem está sendo convencido e da relação dos dois:
+- o orgulhoso resiste ao argumento;
+- quem prega a justiça cede a um argumento sobre justiça;
+- a ameaça só pega se for crível;
+- a chantagem só funciona se a pessoa acreditar que o outro sabe mesmo do segredo.
+
+Quando dá certo, o personagem passa a querer aquilo. Quando foi pela força, cada coisa que ele faz por isso fica marcada como coagida, com o nome de quem coagiu. Ameaçar deixa medo e ressentimento, mesmo quando não funciona. O livro continua igual até a história usar isso.
+
 ## 2026-12-22 · v5.16.0 · Especificação mestra v6, incremento 116 (falar pelo que se acha que o outro sabe)
 
 Testei fazer os personagens decidirem o que contar pelo que acham que o outro sabe, e não pelo que o motor sabe:

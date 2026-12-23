@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-22T23:22:29.786Z",
+ "gerado": "2026-12-23T01:07:12.424Z",
  "estados": [
   "pendente",
   "pronta",
@@ -6018,8 +6018,24 @@
    "estimativaComplexidade": 11
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/mente-motivacional.test.js › crença sobre desejos e motivos alheios",
+     "data": "2026-12-23"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/mente-motivacional.test.js › teoria da mente decidindo falas e mentiras na geração",
+     "data": "2026-12-23"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/mente-motivacional.test.js › persuasão e coerção mudam motivos alheios",
+     "data": "2026-12-23"
+    }
+   ],
    "id": "P18-F",
    "fase": "P18",
    "titulo": "Teoria da mente motivacional na geração",
@@ -19034,8 +19050,14 @@
    ]
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/mente-motivacional.test.js › persuasão e coerção mudam motivos alheios",
+     "data": "2026-12-23"
+    }
+   ],
    "id": "P18-F-03",
    "fase": "P18",
    "titulo": "persuasão e coerção mudam motivos alheios",

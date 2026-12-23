@@ -3834,7 +3834,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.16.0";
+  var VERSAO = "5.17.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -19976,6 +19976,65 @@ N11.extincao 0.5: sumir desaparecer
       BDI.ciclos++;
       return x;
     }
+    const PERS = { tentativas: 0, sucessos: 0, porTipo: {}, ultimas: [] };
+    const TIPOS_PERSUASAO = ["argumento", "oferta", "ameaca", "chantagem"];
+    function chancePersuasao(de, alvo, tipo, { apelo = null, oferta = 0.5, custo = 0.3, forca = 0.5, segredo = null, alvoCreQueSabe = true } = {}) {
+      const t3 = A[alvo].tracos;
+      const r = R3[alvo]?.[de] || {};
+      const pd = perfis[alvo]?.padroes || {};
+      const c2 = (x) => ((x ?? 0.5) - 0.5) * 2;
+      const conf = Math.max(-1, Math.min(1, (r.confianca || 0) / 10));
+      const medo = Math.max(0, Math.min(1, (r.medo || 0) / 10));
+      const parte2 = [];
+      const add2 = (k, v2) => {
+        parte2.push([k, +v2.toFixed(3)]);
+        return v2;
+      };
+      let p = 0;
+      if (tipo === "argumento") {
+        p = add2("base", 0.3) + add2("confiança em quem fala", 0.25 * conf) + add2("adaptabilidade", 0.15 * c2(t3.adaptabilidade)) + add2("orgulho", -0.15 * c2(t3.orgulho)) + add2("o valor a que apela", apelo && pd[apelo] != null ? 0.25 * Math.max(-1, Math.min(1, pd[apelo] / 10)) : 0);
+      } else if (tipo === "oferta") {
+        p = add2("base", 0.25) + add2("o que ganha menos o que custa", 0.5 * (oferta - custo)) + add2("ambição", 0.15 * c2(t3.ambicao)) + add2("confiança em quem oferece", 0.15 * conf) + add2("honestidade", -0.1 * c2(t3.honestidade));
+      } else if (tipo === "ameaca") {
+        const cred = Math.max(0, Math.min(1, 0.5 * forca + 0.5 * medo));
+        p = add2("base", 0.15) + add2("ameaça crível", 0.45 * cred) + add2("prudência", 0.15 * c2(t3.prudencia)) + add2("orgulho", -0.2 * c2(t3.orgulho)) + add2("agressividade", -0.15 * c2(t3.agressividade));
+      } else if (tipo === "chantagem") {
+        if (!segredo) return { chance: 0, porque: [["sem segredo", 0]], motivo: "chantagem sem segredo" };
+        if (!alvoCreQueSabe) return { chance: 0.05, porque: [["não acredita que o outro saiba", 0]], motivo: `${A[alvo].nome} não acredita que ${A[de].nome} saiba do segredo` };
+        p = add2("base", 0.2) + add2("o peso do segredo", 0.5 * Math.max(0, Math.min(1, segredo.peso ?? 0.6))) + add2("prudência", 0.15 * c2(t3.prudencia)) + add2("orgulho", -0.2 * c2(t3.orgulho));
+      }
+      return { chance: +Math.max(0.05, Math.min(0.95, p)).toFixed(3), porque: parte2.sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 3), motivo: null };
+    }
+    function persuadir(de, alvo, tipo, objetivo, cap6, opt = {}) {
+      var _a, _b;
+      if (!A[de] || !A[alvo] || de === alvo) return null;
+      if (!TIPOS_PERSUASAO.includes(tipo)) throw new Error(`meio de persuasão desconhecido: ${tipo} (${TIPOS_PERSUASAO.join(", ")})`);
+      const ch = chancePersuasao(de, alvo, tipo, opt);
+      const ok = ch.chance > 0.05 && rnd() < ch.chance;
+      PERS.tentativas++;
+      ((_a = PERS.porTipo)[tipo] || (_a[tipo] = { tentativas: 0, sucessos: 0 })).tentativas++;
+      const fonte = tipo === "ameaca" || tipo === "chantagem" ? "coercao" : tipo === "oferta" ? "interesse" : opt.apelo && fontes[opt.apelo] ? opt.apelo : "interesse";
+      const causa = `${A[de].nome} tentou ${{ argumento: "convencer", oferta: "comprar", ameaca: "ameaçar", chantagem: "chantagear" }[tipo]} ${A[alvo].nome}`;
+      let o = null;
+      if (ok) {
+        PERS.sucessos++;
+        PERS.porTipo[tipo].sucessos++;
+        o = { id: `${alvo}:${tipo}:${de}:${cap6}`, descricao: objetivo.descricao, categoria: objetivo.categoria || "social", pred: { ...objetivo.pred || {} }, origem: tipo === "argumento" || tipo === "oferta" ? "persuasao" : "coercao", estado: "ativo", falhas: 0, por: de, meio: tipo, fonteForcada: fonte, desde: cap6 };
+        A[alvo].objetivos.push(o);
+        const at = ((_b = A[alvo]).motivacao || (_b.motivacao = { at: {}, n: 0 })).at;
+        const gat = { argumento: `convencido por ${A[de].nome}`, oferta: `oferta de ${A[de].nome}`, ameaca: `ameaçado por ${A[de].nome}`, chantagem: `chantageado por ${A[de].nome}` }[tipo];
+        at[fonte] = { i: Math.max(at[fonte]?.i || 0, fontes[fonte]?.intensidade ?? 0.6), gatilho: gat, desde: at[fonte]?.desde ?? cap6, ultimo: cap6 };
+        marcarRelevante(alvo, "algo mudou de vez: " + causa, cap6);
+      }
+      if (tipo === "ameaca" || tipo === "chantagem") {
+        mudarRelacao(alvo, de, "medo", ok ? 2 : 1, causa, cap6);
+        mudarRelacao(alvo, de, "ressentimento", ok ? 2 : 3, causa, cap6);
+      } else if (tipo === "argumento" && ok) mudarRelacao(alvo, de, "confianca", 1, causa, cap6);
+      const reg = { cap: cap6, de: A[de].nome, alvo: A[alvo].nome, tipo, chance: ch.chance, sucesso: ok, porque: ch.porque, motivo: ch.motivo, objetivo: objetivo.descricao, fonte: ok ? fonte : null };
+      PERS.ultimas.push(reg);
+      if (PERS.ultimas.length > 15) PERS.ultimas.shift();
+      return { ...reg, objetivoCriado: o?.id ?? null };
+    }
     const PLN = { planos: 0, porGatilho: {}, porMetodo: {}, suspensos: 0, retomados: 0, replanejadosAoRetomar: 0, falhasQueReplanejaram: 0, falhasQueMudaramOPlano: 0, falhasQueInsistiram: 0, semPlano: 0, ultimos: [] };
     function registrarPlano(id, cap6, r) {
       PLN.planos++;
@@ -20081,7 +20140,7 @@ N11.extincao 0.5: sumir desaparecer
       const ag = A[id];
       const t3 = ag.tracos;
       const out = [];
-      for (const o of ag.objetivos) if (o.estado === "ativo" && !satisfaz(ag.estado, o.pred)) out.push({ o, u: +(0.45 + 0.25 * t3.ambicao + 0.2 * ag.necessidades.estrategica + 0.15 * t3.disciplina - 0.06 * o.falhas).toFixed(3) });
+      for (const o of ag.objetivos) if (o.estado === "ativo" && !satisfaz(ag.estado, o.pred)) out.push({ o, u: +(0.45 + 0.25 * t3.ambicao + 0.2 * ag.necessidades.estrategica + 0.15 * t3.disciplina - 0.06 * o.falhas + (o.fonteForcada ? 0.5 * (motiv(id).ler(o.fonteForcada)?.intensidade || 0) : 0)).toFixed(3) });
       for (const [n, [pred, cat]] of Object.entries(NEC_OBJ)) if (ag.necessidades[n] > 0.55 && !satisfaz(ag.estado, pred)) out.push({ o: { id: `${id}:nec:${n}`, descricao: { fisica: "recuperar as forças", material: "juntar recursos", intelectual: "entender o que está acontecendo", social: "estar com alguém" }[n], pred, categoria: cat, origem: "necessidade", necessidade: n, estado: "ativo", falhas: 0 }, u: +(0.25 + 0.6 * ag.necessidades[n] + (n === "fisica" ? 0.2 * t3.prudencia : 0) - (n === "fisica" ? 0.15 * t3.impulsividade : 0)).toFixed(3) });
       if (out.length) {
         const ps = psiqueDe(id);
@@ -20450,9 +20509,9 @@ N11.extincao 0.5: sumir desaparecer
         }
       }
       if (a.dur > 1) ag.ocupadoAte = cap6 + a.dur - 1;
-      let fa = motiv(id).fonteDe(o.categoria, { meta: o.origem === "meta" });
-      if (fa.fonte === "habito" && !(ag.sequencia.acao === nome && ag.sequencia.n >= 2)) fa = motiv(id).fonteDe(o.categoria, { meta: o.origem === "meta", excluir: ["habito"] });
-      if (ag.habitos[nome] != null && ag.sequencia.acao === nome && ag.sequencia.n >= 3) {
+      let fa = o.fonteForcada && motiv(id).ler(o.fonteForcada) ? { ...motiv(id).ler(o.fonteForcada), gatilho: motiv(id).ler(o.fonteForcada).gatilho } : motiv(id).fonteDe(o.categoria, { meta: o.origem === "meta" });
+      if (!o.fonteForcada && fa.fonte === "habito" && !(ag.sequencia.acao === nome && ag.sequencia.n >= 2)) fa = motiv(id).fonteDe(o.categoria, { meta: o.origem === "meta", excluir: ["habito"] });
+      if (!o.fonteForcada && ag.habitos[nome] != null && ag.sequencia.acao === nome && ag.sequencia.n >= 3) {
         const h = motiv(id).ler("habito");
         if (h && h.intensidade >= 0.25) fa = h;
       }
@@ -20737,6 +20796,8 @@ N11.extincao 0.5: sumir desaparecer
           ativasPorAgente: Object.fromEntries(ids.filter((i) => A[i].motivacao && Object.keys(A[i].motivacao.at).length).map((i) => [nomeDe(i), motiv(i).ativas(3)]))
         },
         /* P18-A-01 */
+        persuasao: { tentativas: PERS.tentativas, sucessos: PERS.sucessos, porTipo: JSON.parse(JSON.stringify(PERS.porTipo)), ultimas: PERS.ultimas.slice(-10) },
+        /* P18-F-03 */
         planos: { metasConcorrentes: planosDeMetas, total: PLN.planos, porGatilho: { ...PLN.porGatilho }, porMetodo: { ...PLN.porMetodo }, suspensos: PLN.suspensos, retomados: PLN.retomados, replanejadosAoRetomar: PLN.replanejadosAoRetomar, falhasQueReplanejaram: PLN.falhasQueReplanejaram, falhasQueMudaramOPlano: PLN.falhasQueMudaramOPlano, falhasQueInsistiram: PLN.falhasQueInsistiram, semPlano: PLN.semPlano, ultimos: PLN.ultimos.slice(-12) },
         /* P18-D-04 */
         deveres: { porAgente: Object.fromEntries(ids.map((i) => [nomeDe(i), deveresDe(paraCriterios(i))]).filter(([, d2]) => d2.length)), barradas: DEV.barradas, todasFeriam: DEV.todasFeriam, porDever: { ...DEV.porDever }, ultimas: DEV.ultimas.slice(-10), empatesDeCriterios: DEV.empatesDeCriterios, dilemasDeCriterios: DEV.dilemasDeCriterios.slice(-10) },
@@ -20781,6 +20842,9 @@ N11.extincao 0.5: sumir desaparecer
       },
       /** P18-E-02: o que o agente acha de um acordo com `outro`: confiança pela relação, chance pela honestidade do outro
        * (ou pela dada), e as fontes que bastam sem troca. `termos`: { recebe, custa, prob? }. */
+      persuadir,
+      chancePersuasao,
+      TIPOS_PERSUASAO,
       perfilParaAcordo: (id, outro) => ({ confianca: +Math.max(0, Math.min(1, 0.5 + (R3[id]?.[outro]?.confianca || 0) / 20)).toFixed(3), fontes: Object.fromEntries(FONTES_SEM_TROCA.map((f) => [f, motiv(id).ler(f)?.intensidade ?? 0])) }),
       avaliarAcordo: (id, outro, termos2 = {}) => {
         const pf = { confianca: +Math.max(0, Math.min(1, 0.5 + (R3[id]?.[outro]?.confianca || 0) / 20)).toFixed(3), fontes: Object.fromEntries(FONTES_SEM_TROCA.map((f) => [f, motiv(id).ler(f)?.intensidade ?? 0])) };
@@ -20827,7 +20891,7 @@ N11.extincao 0.5: sumir desaparecer
       dilemas,
       aprendizados,
       acoes: acoesLog
-    }, { A, R: R3, historicoRel, AF0, tom, agenda, filaG, dilemas, aprendizados, acoesLog, cacheGOAP, presenca, idDe, decisoesG, NDG, BDI, fama, REP, perc, historicoPerc, PERC: PERC2, gradual, cicatriz, EVO, transformadosLog, AVAL, MOT, CT, PQ, PQI, REAV, DELIB, PSI, DEV, vistosDev, PLN }, { lidos: [() => lidos, (x) => {
+    }, { A, R: R3, historicoRel, AF0, tom, agenda, filaG, dilemas, aprendizados, acoesLog, cacheGOAP, presenca, idDe, decisoesG, NDG, BDI, fama, REP, perc, historicoPerc, PERC: PERC2, gradual, cicatriz, EVO, transformadosLog, AVAL, MOT, CT, PQ, PQI, REAV, DELIB, PSI, DEV, vistosDev, PLN, PERS }, { lidos: [() => lidos, (x) => {
       lidos = x;
     }], rnd: escalarRng(rnd) });
   }
@@ -28167,7 +28231,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "5.16.0";
+  var VERSAO_CHECKPOINT = "5.17.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v2) => verboDoMundo(v2.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v2) => !verboDoMundo(v2.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`

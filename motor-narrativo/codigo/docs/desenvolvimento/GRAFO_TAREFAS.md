@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.16.0
+- **Versão do motor:** 5.17.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-22T23:22:29.786Z
+- **Grafo gerado em:** 2026-12-23T01:07:12.424Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 287 de 417
-- **Requisitos:** 206, satisfeitos 145 (70,4%)
-- **Por estado:** concluida 287 · pendente 129 · implementada 1
+- **Concluídas:** 289 de 417
+- **Requisitos:** 206, satisfeitos 146 (70,9%)
+- **Por estado:** concluida 289 · pendente 127 · implementada 1
 
 ## Como usar (Claude Code)
 
@@ -44,11 +44,10 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [ ] | [P15](#fase-p15) | ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO | 18 | 9 |
 | [ ] | [P16](#fase-p16) | TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA | 19 | 5 |
 | [ ] | [P17](#fase-p17) | AUDITORIA FINAL E CONCLUSÃO INTEGRAL | 8 | 0 |
-| [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 25 |
+| [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 27 |
 
 ## Próximas tarefas prontas
 
-- [ ] `P18-F-03` (P0) persuasão e coerção mudam motivos alheios
 - [ ] `P18-G-01` (P0) objetivos do diretor dramático sobre a experiência do leitor
 - [ ] `P18-H-01` (P0) coletivos decidindo na geração
 - [ ] `P18-I-02` (P0) ficha de agente em JSON com esquema e arquétipos
@@ -12789,7 +12788,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P18
 
-**AGÊNCIA MOTIVACIONAL UNIFICADA** — 25 de 51 tarefas concluídas.
+**AGÊNCIA MOTIVACIONAL UNIFICADA** — 27 de 51 tarefas concluídas.
 
 ### [x] P18-A · Fontes motivacionais e critérios de avaliação
 
@@ -13482,9 +13481,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - [x] teste: `tests/agencia/acordos.test.js › quebra e traição com consequência` (2026-12-22)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-### [ ] P18-F · Teoria da mente motivacional na geração
+### [x] P18-F · Teoria da mente motivacional na geração
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P18-F`
 - **Tipo:** macrotarefa
 - **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
@@ -13495,23 +13494,26 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 9
 - **Seções da especificação mestra:** 149
 - **Descrição:** Teoria da mente motivacional na geração — requisitos: TEORIA DA MENTE MOTIVACIONAL
-- **Dependências:** `P18-D` (concluída), `P05-E` (concluída), `P18-F-01` (concluída), `P18-F-02` (concluída), `P18-F-03` (pendente)
+- **Dependências:** `P18-D` (concluída), `P05-E` (concluída), `P18-F-01` (concluída), `P18-F-02` (concluída), `P18-F-03` (concluída)
 - **Subtarefas:** `P18-F-01`, `P18-F-02`, `P18-F-03`
 - **Requisitos:** `REQ-SEC-149`
 - **Arquivos afetados:** `engine/src/teoria-mente.js`, `engine/src/dialogo.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] todas as subtarefas concluídas com evidência
-  - [ ] requisitos da tarefa satisfeitos
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
 - **Testes obrigatórios:**
-  - [ ] `tests/agencia/mente-motivacional.test.js › crença sobre desejos e motivos alheios`
-  - [ ] `tests/agencia/mente-motivacional.test.js › teoria da mente decidindo falas e mentiras na geração`
-  - [ ] `tests/agencia/mente-motivacional.test.js › persuasão e coerção mudam motivos alheios`
+  - [x] `tests/agencia/mente-motivacional.test.js › crença sobre desejos e motivos alheios`
+  - [x] `tests/agencia/mente-motivacional.test.js › teoria da mente decidindo falas e mentiras na geração`
+  - [x] `tests/agencia/mente-motivacional.test.js › persuasão e coerção mudam motivos alheios`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/agencia/mente-motivacional.test.js › crença sobre desejos e motivos alheios` (2026-12-23)
+  - [x] teste: `tests/agencia/mente-motivacional.test.js › teoria da mente decidindo falas e mentiras na geração` (2026-12-23)
+  - [x] teste: `tests/agencia/mente-motivacional.test.js › persuasão e coerção mudam motivos alheios` (2026-12-23)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [x] P18-F-01 · crença sobre desejos e motivos alheios
@@ -13575,9 +13577,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Notas (correções, alterações, reaberturas, auditoria):**
   - v5.16 (2026-12-22): a fala consulta a teoria da mente só com o experimento teoriaNaFala; o A/B piorou a emoção (−0,42 ± 0,17), então o padrão continua escolhendo pela verdade. Reabrir quando o "eu já sabia" for narrado como cena.
 
-#### [ ] P18-F-03 · persuasão e coerção mudam motivos alheios
+#### [x] P18-F-03 · persuasão e coerção mudam motivos alheios
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P18-F-03`
 - **Tipo:** subtarefa
 - **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
@@ -13593,15 +13595,16 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/teoria-mente.js`, `engine/src/dialogo.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] argumento, oferta, ameaça e chantagem com sucesso por traços, relação e crença
-  - [ ] o coagido age com a fonte coerção
+  - [x] argumento, oferta, ameaça e chantagem com sucesso por traços, relação e crença
+  - [x] o coagido age com a fonte coerção
 - **Testes obrigatórios:**
-  - [ ] `tests/agencia/mente-motivacional.test.js › persuasão e coerção mudam motivos alheios`
+  - [x] `tests/agencia/mente-motivacional.test.js › persuasão e coerção mudam motivos alheios`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/agencia/mente-motivacional.test.js › persuasão e coerção mudam motivos alheios` (2026-12-23)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 ### [ ] P18-G · Narrador como diretor dramático
@@ -13944,7 +13947,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 14
 - **Seções da especificação mestra:** 153
 - **Descrição:** Do JSON ao livro, pronto para revisão — requisitos: DO JSON AO LIVRO, PRONTO PARA REVISÃO
-- **Dependências:** `P18-E` (concluída), `P18-F` (pendente), `P18-G` (pendente), `P18-H` (pendente), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente), `P18-J-01` (pendente), `P18-J-02` (pendente), `P18-J-03` (pendente), `P18-J-04` (pendente)
+- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (pendente), `P18-H` (pendente), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente), `P18-J-01` (pendente), `P18-J-02` (pendente), `P18-J-03` (pendente), `P18-J-04` (pendente)
 - **Subtarefas:** `P18-J-01`, `P18-J-02`, `P18-J-03`, `P18-J-04`
 - **Requisitos:** `REQ-SEC-153`
 - **Arquivos afetados:** `engine/src/obra.js`
@@ -13976,7 +13979,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 5
 - **Descrição:** Do JSON ao livro, pronto para revisão: premissa e fichas em JSON geram obra completa em outro gênero.
-- **Dependências:** `P18-E` (concluída), `P18-F` (pendente), `P18-G` (pendente), `P18-H` (pendente), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente)
+- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (pendente), `P18-H` (pendente), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-153`
 - **Arquivos afetados:** `engine/src/obra.js`
@@ -14005,7 +14008,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Do JSON ao livro, pronto para revisão: exportação anotada para pós-edição com IA.
-- **Dependências:** `P18-E` (concluída), `P18-F` (pendente), `P18-G` (pendente), `P18-H` (pendente), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente)
+- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (pendente), `P18-H` (pendente), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-153`
 - **Arquivos afetados:** `engine/src/obra.js`
@@ -14034,7 +14037,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Do JSON ao livro, pronto para revisão: benchmark de agência.
-- **Dependências:** `P18-E` (concluída), `P18-F` (pendente), `P18-G` (pendente), `P18-H` (pendente), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente), `P18-J-02` (pendente)
+- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (pendente), `P18-H` (pendente), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente), `P18-J-02` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-153`
 - **Arquivos afetados:** `engine/src/obra.js`
@@ -14063,7 +14066,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Do JSON ao livro, pronto para revisão: verificação de fidelidade da pós-edição por IA.
-- **Dependências:** `P18-E` (concluída), `P18-F` (pendente), `P18-G` (pendente), `P18-H` (pendente), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente), `P18-J-02` (pendente)
+- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (pendente), `P18-H` (pendente), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente), `P18-J-02` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-153`
 - **Arquivos afetados:** `engine/src/obra.js`
@@ -14644,8 +14647,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `P18-D` ✓
 - [x] **REQ-SEC-148** (seção 148) ACORDOS, RECIPROCIDADE E NEGOCIAÇÃO — obrigatório
   - tarefas: `P18-E` ✓
-- [ ] **REQ-SEC-149** (seção 149) TEORIA DA MENTE MOTIVACIONAL — obrigatório
-  - tarefas: `P18-F` (pendente)
+- [x] **REQ-SEC-149** (seção 149) TEORIA DA MENTE MOTIVACIONAL — obrigatório
+  - tarefas: `P18-F` ✓
 - [ ] **REQ-SEC-150** (seção 150) O NARRADOR COMO DIRETOR DRAMÁTICO — obrigatório
   - tarefas: `P18-G` (pendente)
 - [ ] **REQ-SEC-151** (seção 151) AGENTES COLETIVOS MOTIVADOS — obrigatório
@@ -16917,6 +16920,13 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `P18-F-02` — teste: `tests/agencia/mente-motivacional.test.js › teoria da mente decidindo falas e mentiras na geração`
 - [x] `P18-I-01` — teste: `tests/agencia/perfil.test.js › registro de atributos em famílias, declarado em dados`
 
+### 2026-12-23
+
+- [x] `P18-F` — teste: `tests/agencia/mente-motivacional.test.js › crença sobre desejos e motivos alheios`
+- [x] `P18-F` — teste: `tests/agencia/mente-motivacional.test.js › teoria da mente decidindo falas e mentiras na geração`
+- [x] `P18-F` — teste: `tests/agencia/mente-motivacional.test.js › persuasão e coerção mudam motivos alheios`
+- [x] `P18-F-03` — teste: `tests/agencia/mente-motivacional.test.js › persuasão e coerção mudam motivos alheios`
+
 ## Reavaliações do grafo (texto integral de PROGRESSO.md)
 
 ### Reavaliação · 2026-12-17 · fase P18 (agência motivacional unificada)
@@ -16969,4 +16979,5 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 153. **A reputação muda por saber, não por estar perto** (P18-E-04): a quebra é um fato do núcleo, e só quem sabe desse fato ajusta a reputação de quem quebrou. Saber vem de testemunhar a quebra, ser parte do acordo ou ouvir alguém contar. Testemunhar o acordo sendo feito não basta. Assim a fofoca e o segredo da quebra viram matéria de história, e a reputação muda pelo mesmo caminho do resto do saber, com causa.
 154. **A leitura de motivo é enviesada pela relação, e a verdade só serve para conferir** (P18-F-01): ninguém vê o motivo de outro. Quem observa lê pelo que a ação costuma querer dizer, torcido pela relação: quem desconfia vê interesse, quem gosta vê bondade ou lealdade. O motivo real, quando o motor sabe, não entra na crença. Ele só confere a crença e transforma a leitura errada em erro narrável. A profundidade fica em 2 por padrão e no máximo 3 (seção 149): a 4ª ordem é recusada, não guardada.
 155. **O que se conta na cena continua escolhido pela verdade enquanto a crença não melhorar o texto** (P18-F-02): decidir a fala pelo que quem fala acha que o outro sabe é o certo em teoria, mas no A/B piorou a emoção de forma significativa. Repetir o que o outro já sabe toma o lugar de fatos novos nas cenas que pesam. Por isso a decisão pela crença fica atrás do experimento `teoriaNaFala`, e o modo `registro` (mesmo texto, +14 % de memória) também. A crença no padrão volta quando houver como narrar o "eu já sabia", que transforma a repetição em cena em vez de redundância.
+156. **Persuadir é dar ao outro um objetivo com a fonte que o impôs** (P18-F-03): a persuasão não mexe direto no que o alvo faz. Ela cria um objetivo com origem, autor, meio e uma fonte forçada, e acende essa fonte com o gatilho. Daí em diante o agente decide e age pelo caminho de sempre: escolha de objetivo, plano e passo. Cada ação desse objetivo responde "por quê" com a fonte imposta, e a coerção é visível na cadeia até a raiz "pressão". Assim a seção 149 ("quem age coagido age com a fonte coerção registrada") vale sem um caminho de decisão especial.
 
